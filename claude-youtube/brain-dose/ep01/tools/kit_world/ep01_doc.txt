@@ -200,6 +200,7 @@
  *     drillT    s since the drill starts: a 1 s rattle in 6 drawings (stages 1-2) -> anchors.drill.bit.
  *     invite: true  the tiny wordless wedding card on a small lectern at x 1180 (inviteX) -> anchors.invite {x, y (the
  *               card's top centre: stamp it there), centre, w, h, lectern}.
+ *     inviteTop  the card's top y (default 596.4): the lectern is shortened to suit (lowest card top: floor - 106).
  *   columnCarry {rot, fill, line} a column drum, 150 x 64, set line art, lying on a shoulder; origin = the shoulder
  *            contact -> {gripF, gripB, left, right, top}.
  *   drill {t} the wing's drill on its own (origin = ground point), the same rattle -> {bit, grip}.
@@ -226,3 +227,27 @@
  *   counterBell {ring 0-1} 124 wide, brass dome on a dark base, origin = base bottom; ring = one ring in 6 drawings
  *            (plunger down, wobble, ring lines out) -> {top, dome, base, lines}.
  *   slicePlate (-> {fork, top}), pastry {kind 'bun' | 'cookies' | 'muffin' | 'loaf'}: the café's things.
+ *   §9-11 the fork, the appointment, the plate under glass, the bell -> the phone
+ *   forkHover {t, tap, dip, tilt} a dessert fork in 3/4, origin = the tines' tips (drive x/y/rot yourself); the
+ *            handle goes up and right (tilt .45, added to rot), 152 long at s = 1. t: a hover bob (the tips 0-4 px up,
+ *            on 2s) with a hesitant wobble; tap 0-1 = one tap in 4 drawings (up 12, down 4, contact on the origin,
+ *            rebound 7); dip 0-1 sinks it 34. -> {tines, grip, end}
+ *   POPW.appointmentBlock(g, x, y, w, h, {lift, skew, rot, alpha, lw}) the calendar appointment: a salmon block
+ *            (salmonDeep lip) with a slice-of-cake pictogram; x, y = its BOTTOM CENTRE. 230 x 160 on the floor, ~155 x
+ *            95 in a cell. lift 0-1 = picked up (shadow, +4%); skew = the lean while pushed. -> {centre, x, y, w, h,
+ *            left (push here), right, top (a mini voucher's bottom)}
+ *   plateUnderGlass {dome 0 (held domeFrom up, default 320) .. 1 | false, domeFrom, crumbs, line, plinth} an empty plate
+ *            (170 wide at s = 1) under the cake's dome (216 wide: s .7 = 150), origin = the surface it stands on (a
+ *            floor tile). plinth: true stands it on the cake's plinth (origin = the floor). -> {top, plate, dome, domeKnob}
+ *   phone {notif: {u}, t, bloom, halo, tiles} (wraps the base phone: without notif it draws exactly as before) the
+ *            §11 notification in Look B's A1 design: the base body and notch, a #26323F screen; u 0-.5 a white card
+ *            (moving-box pictogram: a cream carton, burnt tape; two grey bars) slides down from under the notch in 2
+ *            drawings, lands with a squash, holds; the #86CFEA glow round the card, the screen edge and the phone
+ *            (halo: false drops the outer one), breathing on t. bloom: alpha of Look B's wide glow (centre 32 above the
+ *            phone's, r 104 at s = 1; .42 at A1). -> {screen, notif {x, y, w, h, d}, pictogram, grip}
+ *   bellToPhone {u, to: {x, y, s, rot}, ring, t, bloom, halo} the café bell becomes the phone; origin = the bell's base
+ *            bottom. u 0 = counterBell(x, y, s), u 1 = phone(to.x, to.y, to.s, {notif: {u: 1}, rot: to.rot}), both call
+ *            for call (to defaults to {x, y - 60 s, 1.25 s}). The bell rings (u < .2), the dome flattens onto its base,
+ *            the slab rises, travels and grows into the phone's body (brass to ink) while the ring lines draw in round it
+ *            and turn into the glow; the screen lights at .62, the card lands by .92. ring: false (it has rung already):
+ *            flatten < .22, rise < .5, the card lands by .8. Step u yourself (8 drawings work).

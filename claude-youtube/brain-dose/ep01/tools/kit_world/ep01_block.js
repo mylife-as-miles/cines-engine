@@ -1480,6 +1480,182 @@
     else { g.beginPath(); g.moveTo(-44, 0); g.lineTo(44, 0); g.bezierCurveTo(52, -8, 46, -38, 26, -40); g.lineTo(-26, -40); g.bezierCurveTo(-46, -38, -52, -8, -44, 0); g.closePath(); g.fillStyle = col('butter'); g.fill(); g.stroke(); g.save(); g.lineWidth = lw * 0.9; for (const dx of [-20, 0, 20]) seg(g, dx - 7, -16, dx + 7, -32); g.restore(); }
   }
 
+  // ------------------------------------------------------------------ §9-11 (Look): fork, bell -> phone, plate under glass,
+  // the appointment block, and the phone's notification
+  const NOTIF = { body: '#1B1820', screen: '#2E4256', glow: '#86CFEA', tape: '#D9783F', bar: '#B8B0A4' };   // glow: this notification only
+  const lerpHex = (a, b, t) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  function devScale(g) { const m = g.getTransform(); return Math.max(1e-6, Math.hypot(m.a, m.b)); }
+  // a soft glow: the path filled in the glow colour through a blur sized in local units (falls back to plain alpha)
+  function softGlow(g, path, r, a, c) {
+    if (a <= 0) return; g.save(); g.globalAlpha *= a; g.fillStyle = c || NOTIF.glow;
+    if ('filter' in g) g.filter = `blur(${(r * devScale(g)).toFixed(2)}px)`;
+    g.fill(path); g.restore();
+  }
+  const rrPath = (x, y, w, h, r) => { const p = new Path2D(); p.moveTo(x + r, y); p.arcTo(x + w, y, x + w, y + h, r); p.arcTo(x + w, y + h, x, y + h, r); p.arcTo(x, y + h, x, y, r); p.arcTo(x, y, x + w, y, r); p.closePath(); return p; };
+  // the moving-box pictogram (wordless): a cream carton, flaps shut, burnt tape over the top and down the front.
+  // origin = its centre, sz = its width
+  function boxPicto(g, sz, lw) {
+    const k = sz / 100; g.save(); g.scale(k, k); g.lineWidth = lw / k; g.strokeStyle = C.black; g.lineJoin = 'round';
+    epPoly(g, [[-46, -14], [46, -14], [46, 44], [-46, 44]], col('cream'));
+    epPoly(g, [[-46, -14], [-30, -40], [62, -40], [46, -14]], col('cream')); epPoly(g, [[46, -14], [62, -40], [62, 20], [46, 44]], col('cream'));
+    g.save(); g.globalAlpha *= 0.16; g.fillStyle = C.black; g.beginPath(); g.moveTo(46, -14); g.lineTo(62, -40); g.lineTo(62, 20); g.lineTo(46, 44); g.closePath(); g.fill(); g.restore();
+    epPoly(g, [[3, -40], [17, -40], [7, -14], [-7, -14]], NOTIF.tape); epPoly(g, [[-7, -14], [7, -14], [7, 12], [-7, 12]], NOTIF.tape);
+    g.restore();
+  }
+  // the phone, front view, with a notification (Look, §11; the design of Look B's A1 screen): the base phone's body,
+  // screen and notch exactly (48 x 96 at s = 1, screen 40 x 82, ink #1B1820), the screen dark slate #26323F. notif.u
+  // 0-.5: a white card (33 x 21, the moving-box pictogram: a cream carton, burnt tape; two grey bars) slides down from
+  // under the notch in 2 drawings and lands with a squash (the 3rd), then holds; the #86CFEA glow comes up round the card,
+  // the screen edge and the phone (halo: false drops the outer halo), breathing softly on t. notif.u 0 = the dark screen,
+  // no card. bloom: alpha of a wide soft glow behind it (Look B's glow(): centre 32 above the phone's, r 104; .42 at A1).
+  // -> {screen, notif {x, y, w, h, d}, pictogram, grip}
+  const NOTIF_CARD = { y: -23.5, w: 33, h: 21, r: 5 }, NOTIF_D = [[-15, 0.97, 1.07, 0.45], [-4, 0.98, 1.04, 0.75], [1.4, 1.07, 0.86, 1], [0, 1, 1, 1]];
+  function notifPhoneDraw(g, o, lw) {
+    const n = o.notif || {}, u = typeof n === 'object' ? +(n.u == null ? 1 : n.u) : 1, d = u <= 0 ? -1 : u < 1 / 6 ? 0 : u < 2 / 6 ? 1 : u < 0.5 ? 2 : 3;
+    const f = F12(o.t || 0), br = d === 3 ? [1, 0.93, 0.86, 0.93][Math.floor(f / 2) % 4] : 1, gl = Math.max(d < 0 ? 0 : NOTIF_D[d][3] * br, o._glow || 0);
+    if (o.bloom > 0) { const gr = g.createRadialGradient(0, -32, 0, 0, -32, 104); gr.addColorStop(0, hexA(NOTIF.glow, Math.min(1, o.bloom))); gr.addColorStop(1, hexA(NOTIF.glow, 0)); g.fillStyle = gr; g.beginPath(); g.arc(0, -32, 104, 0, TAU); g.fill(); }
+    const body = rrPath(-24, -48, 48, 96, 10), scr = rrPath(-20, -41, 40, 82, 6);
+    if (o.halo !== false) softGlow(g, rrPath(-27, -51, 54, 102, 13), 11, 0.9 * gl);   // the halo round the phone
+    g.fillStyle = col(o.colour, 'black'); g.fill(body);
+    g.save(); g.clip(scr); g.globalAlpha *= o._screen == null ? 1 : o._screen;
+    g.fillStyle = NOTIF.screen; g.fillRect(-20, -41, 40, 82);
+    if (o.tiles) { g.save(); g.globalAlpha *= 0.1; g.fillStyle = C.white; for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) g.fill(rrPath(-14 + i * 11, -2 + j * 11, 7, 7, 2)); g.restore(); }
+    if (gl > 0) { g.save(); g.globalAlpha *= 0.85 * gl; g.strokeStyle = NOTIF.glow; g.lineWidth = 3.2; if ('filter' in g) g.filter = `blur(${(2.2 * devScale(g)).toFixed(2)}px)`; g.stroke(scr); g.restore(); }   // the screen edge
+    let card = null;
+    if (d >= 0) {
+      const [dy, sx, sy] = NOTIF_D[d], cy = NOTIF_CARD.y + dy, w = NOTIF_CARD.w, h = NOTIF_CARD.h;
+      g.save(); g.translate(0, cy); g.scale(sx, sy);
+      g.save(); g.globalAlpha *= 0.55 * gl; g.fillStyle = NOTIF.glow; g.fill(rrPath(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, NOTIF_CARD.r + 1)); g.restore();
+      softGlow(g, rrPath(-w / 2 - 2, -h / 2 - 2, w + 4, h + 4, NOTIF_CARD.r + 2), 3, gl);
+      const cp = rrPath(-w / 2, -h / 2, w, h, NOTIF_CARD.r); g.fillStyle = col('white'); g.fill(cp);
+      g.save(); g.translate(-8.5, 0.6); boxPicto(g, 12.5, Math.max(lw * 0.55, 0.6)); g.restore();
+      g.fillStyle = 'rgba(27,24,32,.22)'; g.fill(rrPath(1, -4.5, 12, 3, 1.5)); g.fill(rrPath(1, 1.5, 9, 3, 1.5));
+      g.restore();
+      card = { x: 0, y: cy, w: w * sx, h: h * sy, d };
+    }
+    g.restore();
+    g.fillStyle = col(o.colour, 'black'); rr(g, -7, -41, 14, 5, 2.5); g.fill();
+    const out = { screen: { x: 0, y: 0, w: 40, h: 82 }, grip: { x: 0, y: 30 } };
+    if (card) { out.notif = card; out.pictogram = { x: -8.5 * card.w / NOTIF_CARD.w, y: card.y }; }
+    return out;
+  }
+  // the café bell becomes the phone (§11), origin = the bell's base bottom (as counterBell). to: {x, y, s, rot} = where
+  // the phone ends (page px; default {x, y: y - 60 s, s: 1.25 s}). u 0 = counterBell(g, x, y, s, {}); u 1 =
+  // phone(g, to.x, to.y, to.s, {notif: {u: 1}, rot: to.rot, t, bloom, halo}), call for call. With the ring (default):
+  // .0-.2 the bell rings once; .2-.38 the dome flattens onto its base into a brass slab; .38-.62 the slab rises, travels
+  // and grows into the phone's body (brass to ink, the base melting away) while the ring lines draw in round it, turn
+  // glow-blue and become the halo; .62 the screen lights; then the card slides in and lands by .92. ring: false (it has
+  // rung already): flatten .0-.22, rise .22-.5, card lands by .8. Step u yourself (on 2s; 8 drawings work).
+  const B2P = { y: -60, k: 1.25 };
+  function outlinePts(segs, n) {   // resample a polyline (dense) to n points by arclength
+    const L = [0]; for (let i = 1; i < segs.length; i++) L.push(L[i - 1] + Math.hypot(segs[i][0] - segs[i - 1][0], segs[i][1] - segs[i - 1][1]));
+    const T = L[L.length - 1], out = []; let j = 1;
+    for (let i = 0; i < n; i++) { const s0 = T * i / n; while (j < L.length - 1 && L[j] < s0) j++; const a = segs[j - 1], b = segs[j], t = (s0 - L[j - 1]) / Math.max(1e-9, L[j] - L[j - 1]); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+    return out;
+  }
+  function arcPts(cx, cy, rx, ry, a0, a1, m) { const o = []; for (let i = 0; i <= m; i++) { const a = a0 + (a1 - a0) * i / m; o.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return o; }
+  const rrPts = (x0, y0, x1, y1, r) => outlinePts([[(x0 + x1) / 2, y1], [x0 + r, y1]].concat(arcPts(x0 + r, y1 - r, r, r, Math.PI / 2, Math.PI, 8), arcPts(x0 + r, y0 + r, r, r, Math.PI, Math.PI * 1.5, 8), arcPts(x1 - r, y0 + r, r, r, -Math.PI / 2, 0, 8), arcPts(x1 - r, y1 - r, r, r, 0, Math.PI / 2, 8), [[(x0 + x1) / 2, y1]]), 120);
+  const B2P_DOME = outlinePts([[0, -18], [-52, -18]].concat(arcPts(0, -18, 52, 48, Math.PI, TAU, 60), [[0, -18]]), 120), B2P_SLAB = [-58, -36, 58, -14, 11];
+  function bellToPhoneDraw(g, o, lw) {
+    const u = cl01(o.u), P = o._P || [0, B2P.y], k = o._k || B2P.k, rot = o._rot || 0, brass = col(o.colour, 'butter'), rg = o.ring !== false;
+    const T = rg ? { r: 0.2, f: 0.38, p: 0.62 } : { r: 0, f: 0.22, p: 0.5 };
+    if (u < T.r) return bellDraw(g, { ring: u / T.r, colour: o.colour }, lw);
+    if (u < T.p) {
+      const e1 = ez01((u - T.r) / (T.f - T.r)), e2 = ez01((u - T.f) / (T.p - T.f)), eAll = ez01((u - T.r) / (T.p - T.r));
+      const S = B2P_SLAB, Pb = [P[0] - 24 * k, P[1] - 48 * k, P[0] + 24 * k, P[1] + 48 * k, 10 * k], R5 = S.map((v, i) => v + (Pb[i] - v) * e2);
+      let pts; if (u < T.f) { const sl = rrPts(...S); pts = B2P_DOME.map((p, i) => [p[0] + (sl[i][0] - p[0]) * e1, p[1] + (sl[i][1] - p[1]) * e1]); } else pts = rrPts(...R5);
+      const cx = (R5[0] + R5[2]) / 2, cy = u < T.f ? -40 + 15 * e1 : (R5[1] + R5[3]) / 2, hw = (R5[2] - R5[0]) / 2, hh = u < T.f ? 30 : (R5[3] - R5[1]) / 2, kk = 1 + (k - 1) * e2;
+      if (e2 < 0.45) { g.save(); g.globalAlpha *= 1 - e2 / 0.45; rr(g, -62, -18, 124, 18, 7); g.fillStyle = col(o.base, 'black'); g.fill(); g.strokeStyle = C.black; g.lineWidth = lw; g.stroke(); g.restore(); }   // the base melts away
+      g.save(); if (rot && e2 > 0) { g.translate(cx, cy); g.rotate(rot * e2); g.translate(-cx, -cy); }
+      const shape = new Path2D(); pts.forEach((p, i) => i ? shape.lineTo(p[0], p[1]) : shape.moveTo(p[0], p[1])); shape.closePath();
+      softGlow(g, shape, 11 * k * e2, 0.9 * e2);
+      g.fillStyle = lerpHex(brass, NOTIF.body, e2); g.fill(shape); g.strokeStyle = C.black; g.lineWidth = lw * (1 - 0.6 * e2); g.stroke(shape);
+      if (e1 < 1) { g.save(); g.globalAlpha *= 0.55 * (1 - e1); g.strokeStyle = C.white; g.lineWidth = lw * 1.4; g.beginPath(); g.ellipse(0, -18, 38, 36 * (1 - 0.6 * e1), 0, Math.PI * 1.17, Math.PI * 1.42); g.stroke(); g.restore(); }   // the brass glint goes
+      if (e1 < 1) { const ty = -66 + 34 * e1; g.save(); g.globalAlpha *= 1 - e1; rr(g, -3.5, ty + 6, 7, 13 * (1 - e1) + 1, 2); g.fillStyle = brass; g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, ty + 5, 11, 4.5, 0, 0, TAU); g.fill(); g.stroke(); g.restore(); }   // the plunger presses in
+      // the ring lines: drawn back in round the shape, black -> glow, thicker, then dissolved into the halo
+      g.save(); g.lineCap = 'round'; g.strokeStyle = lerpHex('#1B1820', NOTIF.glow, Math.min(1, eAll * 1.5)); g.lineWidth = lw * (1.2 + eAll * 1.4) * kk; g.globalAlpha *= Math.min(1, eAll * 4) * (1 - ez01((eAll - 0.7) / 0.3));
+      for (const c of [-0.62, -Math.PI + 0.62]) for (let i = 0; i < 2; i++) { const pad = (26 - 12 * eAll + i * (13 - 5 * eAll)) * kk, sp = 0.3 + eAll * 0.45; g.beginPath(); g.ellipse(cx, cy, hw + pad, hh + pad, 0, c - sp, c + sp); g.stroke(); }
+      g.restore(); g.restore();
+      return { top: { x: cx, y: R5[1] }, centre: { x: cx, y: cy } };
+    }
+    g.save(); g.translate(P[0], P[1]); if (rot) g.rotate(rot); g.scale(k, k);
+    const a = notifPhoneDraw(g, { notif: { u: (u - T.p) / 0.6 }, t: o.t, colour: o.phoneColour, halo: o.halo, bloom: o.bloom, _glow: 1, _screen: u < T.p + 0.05 ? 0.55 : 1 }, lw / k);
+    g.restore();
+    const cs = Math.cos(rot), sn = Math.sin(rot), m = p => p && Object.assign({}, p, { x: P[0] + (p.x * cs - p.y * sn) * k, y: P[1] + (p.x * sn + p.y * cs) * k, w: p.w != null ? p.w * k : undefined, h: p.h != null ? p.h * k : undefined });
+    return { screen: m(a.screen), notif: m(a.notif), pictogram: m(a.pictogram), grip: m(a.grip), centre: { x: P[0], y: P[1] } };
+  }
+  // a dessert fork in 3/4 (§9), hovering: origin = the tines' tips; the handle goes up and right (tilt, rad, added to
+  // rot; default .45). t: a hover bob (the tips 0-4 px above the origin over 2 s, on 2s) with a small hesitant wobble;
+  // tap 0-1: one tap in 4 drawings (up 12, down 4, contact: the tips on the origin, rebound 7; no bob while tapping);
+  // dip 0-1 sinks it 34 px below (into a slice). 152 long at s = 1. -> {tines (where the tips are now), grip, end}
+  function forkHoverDraw(g, o, lw) {
+    const tp = o.tap != null && o.tap >= 0 && o.tap < 1 ? [-12, -4, 0, -7][Math.min(3, Math.floor(o.tap * 4 + 1e-6))] : null;
+    const f = F12(o.t || 0), ph = Math.floor(f / 2) / 12 * TAU, bob = o.t == null || tp != null ? 0 : -2 - 2 * Math.cos(ph), dip = cl01(o.dip) * 34, wob = o.t == null || tp != null ? 0 : 0.035 * Math.sin(ph * 2 + 0.7);
+    const tilt = (o.tilt == null ? 0.45 : o.tilt) + wob + (tp === 0 ? 0.03 : 0), ty = bob + dip + (tp || 0);
+    g.save(); g.translate(0, ty); g.rotate(tilt); g.strokeStyle = C.black; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    const metal = col(o.colour, 'white');
+    const handle = 'M -3 -58 C -3.2 -80 -6.6 -120 -6.8 -140 Q -6.8 -153 0 -153 Q 6.8 -153 6.8 -140 C 6.6 -120 3.2 -80 3 -58 Z';
+    const head = 'M -3 -58 L -3 -46 C -5 -42 -9.6 -38 -9.8 -31 L -9.8 -6 Q -9.8 0 -7.2 0 Q -5.3 0 -5.3 -4 L -5.3 -27 L -2.3 -27 L -2.3 -2 Q -2.3 1 0 1 Q 2.3 1 2.3 -2 L 2.3 -27 L 5.3 -27 L 5.3 -4 Q 5.3 0 7.2 0 Q 9.8 0 9.8 -6 L 9.8 -31 C 9.6 -38 5 -42 3 -46 L 3 -58 Z';
+    g.save(); g.translate(1.9, -0.9); epShape(g, handle, metal); epShape(g, head, metal); g.restore();   // the edge: the thickness seen in 3/4
+    g.save(); g.translate(1.9, -0.9); g.fillStyle = C.black; g.globalAlpha *= 0.22; g.fill(pth(handle)); g.fill(pth(head)); g.restore();
+    epShape(g, handle, metal); epShape(g, head, metal);
+    g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.85; g.lineWidth = lw * 0.9; g.beginPath(); g.moveTo(-3.6, -128); g.quadraticCurveTo(-4.2, -100, -1.8, -74); g.stroke(); g.beginPath(); g.moveTo(-7, -26); g.lineTo(-7, -9); g.stroke(); g.restore();
+    g.save(); g.globalAlpha *= 0.4; g.lineWidth = lw * 0.6; g.beginPath(); g.moveTo(-6.5, -34); g.quadraticCurveTo(0, -37, 6.5, -34); g.stroke(); g.restore();   // the head's curve
+    g.restore();
+    const R = (x, y) => ({ x: x * Math.cos(tilt) - y * Math.sin(tilt), y: ty + x * Math.sin(tilt) + y * Math.cos(tilt) });
+    return { tines: R(0, 0), grip: R(0, -118), end: R(0, -153) };
+  }
+  // an empty plate under glass (§11). origin = the surface the plate stands on (a floor tile); dome 0 (held domeFrom,
+  // default 320, up) .. 1 (down) | false; crumbs: true leaves three; line = the dome's edge (default white). At s = 1 the
+  // plate is 170 wide and the dome 216 (s .7 = a 150 dome). plinth: true stands it on the cake's plinth instead (origin
+  // = the floor; fill/line/panel/plaque as cakeDisplay). -> {top, plate, dome, domeKnob, plaque}
+  function emptyPlateTopDraw(g, o, lw) {   // a plate a little from above, origin = its foot
+    const rx = 85, ry = 30;
+    g.fillStyle = col(o.plate, 'white'); g.beginPath(); g.ellipse(0, -ry - 4, rx, ry, 0, 0, Math.PI); g.lineTo(-rx, -ry - 4); g.fill();
+    g.beginPath(); g.ellipse(0, -ry, rx * 0.86, 4, 0, 0, Math.PI); g.stroke();
+    g.beginPath(); g.ellipse(0, -ry - 4, rx, ry, 0, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.lineWidth = lw * 0.7; g.globalAlpha *= 0.55; g.beginPath(); g.ellipse(0, -ry - 4, rx * 0.62, ry * 0.6, 0, 0, TAU); g.stroke(); g.restore();
+    g.save(); g.strokeStyle = C.white; g.globalAlpha *= 0.8; g.lineWidth = lw * 1.2; g.beginPath(); g.ellipse(0, -ry - 4, rx * 0.8, ry * 0.76, 0, Math.PI * 1.1, Math.PI * 1.35); g.stroke(); g.restore();
+    if (o.crumbs) { g.fillStyle = col('butter'); for (const [cx, cy, r] of [[14, -30, 2.6], [22, -27, 1.8], [-8, -26, 2]]) { g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill(); g.lineWidth = lw * 0.5; g.stroke(); } g.lineWidth = lw; }
+    return { centre: { x: 0, y: -ry - 4 } };
+  }
+  function plateUnderGlassDraw(g, o, lw) {
+    const pl = o.plinth ? plinthDraw(g, { h: EP01.PLINTH_H, w: 220, line: o.line, fill: o.fill == null ? 'bottle' : o.fill, panel: o.panel }, lw) : { top: { x: 0, y: 0 } }, top = pl.top.y;
+    g.save(); g.translate(0, top); g.strokeStyle = C.black; g.lineWidth = lw; const p = emptyPlateTopDraw(g, o, lw); g.restore();
+    const out = { top: { x: 0, y: top }, plate: { x: 0, y: top + p.centre.y } };
+    if (o.dome !== false) { const dm = o.dome == null || o.dome === true ? 1 : cl01(o.dome), dy = top - (1 - dm) * (o.domeFrom == null ? 320 : +o.domeFrom); g.save(); g.translate(0, dy); const d = glassDomeDraw(g, { line: o.line, t: o.t }, lw); g.restore(); out.dome = { x: 0, y: dy }; out.domeKnob = { x: 0, y: dy + d.knob.y }; }
+    if (o.plaque && pl.plaque) { g.save(); g.translate(pl.plaque.x, pl.plaque.y); plaqueDraw(g, Object.assign({ size: PLAQUE_SET }, o.plaque), lw); g.restore(); out.plaque = { x: pl.plaque.x, y: pl.plaque.y }; }
+    return out;
+  }
+  // a slice of cake, wordless (the appointment's pictogram): a wedge side-on, origin = its centre, ~100 wide
+  function slicePicto(g, lw) {
+    g.strokeStyle = C.black; g.lineWidth = lw; g.lineJoin = 'round';
+    epPoly(g, [[-46, 26], [42, 26], [42, -20], [-46, 4]], col('butter'));
+    g.save(); g.strokeStyle = col('tomato'); g.lineWidth = lw * 1.8; seg(g, -42, 16, 38, 1); g.restore();
+    epPoly(g, [[-46, 4], [42, -20], [50, -26], [-38, -4]], col('white'));
+    epPoly(g, [[42, 26], [50, 20], [50, -26], [42, -20]], col('cream'));
+    g.fillStyle = col('tomato'); g.beginPath(); g.arc(28, -34, 9, 0, TAU); g.fill(); g.stroke();
+    epShape(g, 'M 30 -42 Q 36 -54 44 -50', null);
+  }
+  // the calendar appointment (§11): a salmon block (café salmon: it's the voucher's visit), a salmonDeep lip along the
+  // bottom, a slice-of-cake pictogram. POPW.appointmentBlock(g, x, y, w, h, {lift 0-1 (picked up: a shadow drops,
+  // it grows 4%), skew (rad, the lean while it's pushed), rot, alpha, lw}); x, y = its BOTTOM CENTRE (on the floor, or
+  // a calendar cell's bottom middle). 230 x 160 on the floor, ~155 x 95 in a cell. -> {centre, x, y (bottom centre),
+  // w, h, left (where a finger pushes), right, top (top centre: a mini voucher's bottom goes here)}
+  function appointmentBlock(g, x0, y0, w, h, o) {
+    o = o || {}; const x = x0 - w / 2, y = y0 - h, lw = o.lw || 2.5, lift = cl01(o.lift), cx = x0, cy = y + h / 2, r = Math.min(w, h) * 0.14;
+    g.save(); g.globalAlpha *= o.alpha == null ? 1 : cl01(o.alpha); g.lineJoin = 'round'; g.lineCap = 'round';
+    if (lift > 0) { g.save(); g.globalAlpha *= 0.22 * lift; g.fillStyle = C.black; rr(g, x + 6 * lift, y + 9 * lift, w, h, r); g.fill(); g.restore(); }
+    g.translate(cx, y + h); if (o.rot) g.rotate(o.rot); if (o.skew) g.transform(1, 0, -Math.tan(o.skew), 1, 0, 0); const sc = 1 + 0.04 * lift; g.scale(sc, sc); g.translate(0, -lift * 6);
+    g.strokeStyle = C.black; g.lineWidth = lw;
+    rr(g, -w / 2, -h, w, h, r); g.fillStyle = SAL.salmon; g.fill();
+    g.save(); rr(g, -w / 2, -h, w, h, r); g.clip(); g.fillStyle = SAL.deep; g.fillRect(-w / 2, -Math.max(5, h * 0.1), w, h); g.restore();
+    rr(g, -w / 2, -h, w, h, r); g.stroke();
+    const k = Math.min(w * 0.62, h * 0.62 * 1.25) / 100; g.save(); g.translate(0, -h * 0.53); g.scale(k, k); slicePicto(g, lw * 0.85 / k); g.restore();
+    g.restore();
+    return { centre: { x: cx, y: cy }, x: x0, y: y0, w, h, left: { x, y: cy }, right: { x: x + w, y: cy }, top: { x: cx, y: y - lift * 6 } };
+  }
+
   // rubber stamp, Look's construction (sheet 07, as BDR.stamp): terracotta double rule, Lato Black caps +8%, seeded
   // wear cut out of the ink; with t (s since it lands) it slams in over 3 drawings (135% faint, 92%, 100%) and holds.
   // size = cap px: 56 is the on-screen read size at 1080p. rot (rad) or angle (deg, keep within -10..+6).
@@ -1562,9 +1738,18 @@
     counterBell: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => bellDraw(g, o, lw)),
     slicePlate: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => slicePlateDraw(g, o, lw)),
     pastry: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => { pastryDraw(g, o.kind || 'bun', lw); return { top: { x: 0, y: -40 } }; }),
+    forkHover: (g, x, y, s, o) => prop(g, x, y, s, o, (g, o, lw) => forkHoverDraw(g, o, lw)),
+    bellToPhone: (g, x, y, s, o) => { o = o || {}; s = s || 1; const u = cl01(o.u), to = Object.assign({ x, y: y + B2P.y * s, s: B2P.k * s, rot: 0 }, o.to);
+      if (u <= 0) return PROPS.counterBell(g, x, y, s, Object.assign({}, o, { ring: undefined }));
+      if (u >= 1) return PROPS.phone(g, to.x, to.y, to.s, Object.assign({}, o, { notif: { u: 1 }, rot: to.rot, colour: o.phoneColour }));
+      return prop(g, x, y, s, Object.assign({}, o, { _P: [(to.x - x) / s, (to.y - y) / s], _k: to.s / s, _rot: (to.rot || 0) - (o.rot || 0) }), (g, o, lw) => bellToPhoneDraw(g, o, lw)); },
+    plateUnderGlass: (g, x, y, s, o) => prop(g, x, y, s, Object.assign({ lw: 2.75 }, o), (g, o, lw) => plateUnderGlassDraw(g, o, lw)),
+    appointmentBlock,
     tuesdayPage: (g, x, y, s, o) => popProp(tuesdayPageDraw)(g, x, y, s, o && o.lw == null ? Object.assign({}, o, { lw: 2.5 * Math.max(1, 0.6 * (s || 1)) }) : o),
   };
   Object.assign(PROPS, EP_PROPS);
+  // phone {notif: {u}, t, colour}: the §11 notification phone (see notifPhoneDraw); without notif, the base phone, untouched
+  { const basePhone = PROPS.phone; PROPS.phone = (g, x, y, s, o) => (o && o.notif) ? prop(g, x, y, s, o, (g, o, lw) => notifPhoneDraw(g, o, lw)) : basePhone(g, x, y, s, o); }
 
   // ------------------------------------------------------------------ staging marker (until POPP has Sam and the guard)
   // h = height in px; kind 'sam' | 'guard' (peaked cap; hatTilt in rad) | 'worker' (hard hat). Dashed, see-through.
@@ -1767,7 +1952,7 @@
     g.save(); g.translate(960, fl); const a = vitrineDraw(g, { h: EP01.PLINTH_H, w: 220, line: 'white', fill: bg, cushion: true, glass: o.glass == null ? 1 : o.glass, contents: exhibitContents('shoes', o), plaque: o.plaques === false ? null : PLAQUES.shoes }, lw2); g.restore();
     // §7: the tiny wordless wedding invitation, on a small lectern beside the case (invite: true)
     let invite = null;
-    if (o.invite) invite = wingLectern(g, o.inviteX || 1180, fl, F, lw);
+    if (o.invite) invite = wingLectern(g, o.inviteX || 1180, fl, F, lw, o.inviteTop);
     const anchors = { shoeSpot: { x: 960, y: fl + a.item.y }, drill, workers: stage === 1 || stage === 2 ? [{ x: 470, y: fl }, { x: 1440, y: fl }] : [], guard: { x: 1240, y: fl + 40 }, rope: { x: 790, y: 1002, w: 340 }, stage,
       pediment: { x: 960, y: pedTop }, columns: cols.map(cx => ({ x: cx, y: fl - 52 })) };
     if (invite) anchors.invite = invite;
@@ -1779,8 +1964,8 @@
     if (st >= 3 && o.rope !== false && cu < 1) { g.save(); if (cu) g.globalAlpha *= 1 - cu; g.translate(790, 1002); velvetRopeDraw(g, { span: 340 }, F.lw); g.restore(); }
   };
   // the lectern (set line art, place ink on the field) with the wedding card standing on its lip, leaning on the board
-  function wingLectern(g, lx, fl, F, lw) {
-    const bt = fl - 252;   // the board's front edge
+  function wingLectern(g, lx, fl, F, lw, top) {
+    const hh0 = CARD_SIZE.wedding[1] * 0.5 * 0.92, bt = top == null ? fl - 252 : Math.min(fl - 24, top + 8 + hh0);   // the board's front edge (inviteTop: the card's top, lectern shortened to suit)
     g.save(); g.strokeStyle = F.ink; g.lineWidth = lw;
     epPoly(g, [[lx - 50, fl], [lx + 50, fl], [lx + 38, fl - 14], [lx - 38, fl - 14]], F.bg);
     epPoly(g, [[lx - 10, fl - 14], [lx + 10, fl - 14], [lx + 8, bt], [lx - 8, bt]], F.bg);

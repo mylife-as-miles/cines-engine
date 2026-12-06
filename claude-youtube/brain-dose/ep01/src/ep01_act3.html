@@ -7,21 +7,25 @@
   Brain Dose Ep01, ACT 3 (§9-11, 03:06-04:36 in the script; Look). Built on src/ep01_act_template.html: window.draw('act3', t)
   with t on the EPISODE clock; frames [f0, f1) of design/acts.json; every beat hangs on a word (EP.say). Deterministic.
   Shots (continuous):
-    3A  from Act 2's last frame: the two vouchers (3 WEEKS / 2 MONTHS) in the café; "Which group...": a dessert fork
-        hovers between them (the prediction, held 1.75 s), settles over 2 MONTHS, taps it on "hungry"
-    3B  "A separate group of eighty students": the café slides up and away; BDR.sample: PREDICTION PANEL n = 80 (outline),
-        then FIELD EXPERIMENT n = 64 dividing into two groups of 32, stamped 3 WEEKS / 2 MONTHS; source [3], Experiment 4
-    3C  §10: push across to BDR.bars, ACTUAL REDEMPTION: 3 WEEKS 10 of 32 (31%), 2 MONTHS 2 of 32 (6%), equal axis 0-100%,
-        the café bell dings as each value lands; both held >= 4 s; the caveat; source [3], p. 940, Fig. 5
-    3D  §11: the chart page flips up like a calendar page onto the month (wordless: no letters, no dates); blocks fill
-        it ("work", "busy"); the café appointment sits on a Saturday; the source stays until the example
-    3E  "Sam moves his café visit": the Saturday column peels out of the month and lays itself down as a floor; Sam
-        shoves the café block from Saturday to Saturday until there are none left; the voucher fades; the guard puts
-        an empty plate under glass
-    3F  "Where, exactly...": an enormous blank future month (lavender pale) unfolds behind him; the café bell rings and
-        becomes a phone notification (the ~04:30 glow), handed to Act 4 (Look B)
-  Stand-ins (EP.standin) until the kit pieces land: the café, the fork, the counter bell, the appointment block, the
-  plate under glass, bell-to-phone, Sam's push_block_v2 (his v1 push meanwhile) and the guard's place_plate_v2.
+    3A  from Act 2's last frame (pixel-identical): the two vouchers (3 WEEKS / 2 MONTHS) in World's café; "Which
+        group...": a dessert fork hovers between them through the prediction hold, settles over 2 MONTHS, taps on "hungry"
+    3B  "A separate group of eighty students": the café slides up and away; BDR.sample: PREDICTION PANEL n = 80; on
+        "longer deadline" the panel's prediction as a thought bubble (a 2 MONTHS voucher: an illustration, not a result);
+        FIELD EXPERIMENT n = 64 dividing into two groups of 32, stamped 3 WEEKS / 2 MONTHS; source [3], Experiment 4
+    3C  §10 (mid-silence after "other students"): push across to BDR.bars, ACTUAL REDEMPTION: 3 WEEKS 10 of 32 (31%),
+        2 MONTHS 2 of 32 (6%), equal axis 0-100%, World's counter bell rings as each value lands; both held >= 4 s;
+        the caveat; source [3], p. 940, Fig. 5
+    3D  §11: the chart page flips up like a calendar page onto the month (wordless: no letters, no dates); the café
+        appointment pops onto a Saturday ("procrastination"), treats on Sundays ("enjoyable"), a hop ("pleasure"), work
+        blocks ("work"), the busy overflow ("busy"), a shudder ("later"); the source stays until "Sam"
+    3E  "Sam moves his café visit": the Saturday column peels out and lays itself down as a floor of four tiles; Sam
+        shoves the block on "Saturday", "Saturday", "until", "Saturdays"; past the last tile it tips off and drops; the
+        voucher is left on the last Saturday and fades on "left"; the guard puts an empty plate under glass on the first
+    3F  "Where, exactly...": an enormous blank future month (lavender pale) unfolds behind; the café bell rings ("extra")
+        and becomes the phone notification (#86CFEA), landing on Look B's Act 4 A1 framing (960, 650, s 5): a match cut
+  Stand-ins (EP.standin) until the kit pieces land: World forkHover, appointmentBlock, plateUnderGlass, bellToPhone (+ the
+  shared phone notification; Look B's screen copied meanwhile); Characters E push_block_v2 (his v1 push meanwhile) and
+  F place_plate_v2.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -55,7 +59,8 @@ T.panelIn = q12(w0(9, 'A separate'));               // the café slides up and a
 const C9 = { panel: q12(w0(9, 'eighty')) - T.panelIn, field: q12(w0(9, 'real vouchers')) - T.panelIn,
   split: q12(w0(9, 'sixty-four')) - T.panelIn, labels: q12(w0(9, 'other students') + 0.2) - T.panelIn, source: q12(w0(9, 'eighty')) - T.panelIn };
 // §10 03:36
-T.bars = EP.even(Math.round(((w1(9, 'students') + w0(10, 'Of')) / 2) * 24)) / 24;   // push across to the bars, mid-silence
+T.think = q12(w0(9, 'longer deadline'));             // the panel's prediction as a thought bubble (2 MONTHS)
+T.bars = EP.even(Math.round(((w1(9, 'other students') + w0(10, 'Of')) / 2) * 24)) / 24;   // push across to the bars, mid-silence
 const C10 = { axis: 0, title: 2 / 12, source: 0, bar1: q12(w0(10, 'ten')) - T.bars, bar2: q12(w0(10, 'only two')) - T.bars,
   caveat: q12(w0(10, 'small experiment')) - T.bars };
 T.ding1 = T.bars + C10.bar1 + 4 / 12; T.ding2 = T.bars + C10.bar2 + 4 / 12;   // the bell as each value lands
@@ -71,7 +76,8 @@ T.busy = q12(w0(11, 'busy'));                       // more: the month fills
 T.later = q12(w0(11, 'later'));                     // the café block shudders
 T.sam = q12(w0(11, 'Sam'));                         // the example begins: the source goes; the Saturday column peels out (10 drawings)
 T.floor = T.sam + 10 / 12;
-T.push = [q12(w0(11, 'from Saturday')), q12(w0(11, 'next Saturday')), q12(w0(11, 'until')), q12(w0(11, 'any Saturdays'))];
+T.shove = [q12(w0(11, 'Saturday', 1)), q12(w0(11, 'Saturday', 2)), q12(w0(11, 'until')), q12(w0(11, 'Saturdays'))];   // the shove lands on the words
+T.push = T.shove.map(x => x - EP.frameOfDrawing('push', 1) / 24);   // each push starts so its shove drawing hits the word
 T.fade = q12(w0(11, 'left'));                       // the voucher fades at expiry
 T.plate = q12(w0(11, 'left') - 0.4);                // the guard places an empty plate under glass
 T.month = q12(w0(11, 'Where'));                     // the enormous blank future month unfolds (8 + 8 drawings)
@@ -114,7 +120,25 @@ function shot3A(t, g) {
 }
 
 // ------------------------------------------------------------------ 3B: the sample; 3C: the bars
-function sampleAt(g, t) { BDR.sample(g, null, { t: t - T.panelIn, cues: C9 }); }
+function sampleAt(g, t) {
+  BDR.sample(g, null, { t: t - T.panelIn, cues: C9 });
+  // "They thought the longer deadline ...": the panel's prediction as a thought (an illustration, not a result): puffs
+  // rise from the grid, then a bubble with a 2 MONTHS voucher; it pops away as the field experiment arrives
+  if (t < T.think || t >= T.panelIn + C9.field + 2 / 12) return;
+  const d = dk(t, T.think), out = t >= T.panelIn + C9.field ? dk(t, T.panelIn + C9.field) + 1 : 0, sc = out ? [0.8, 0.4][out - 1] : 1;
+  g.save(); g.fillStyle = BT.white; g.strokeStyle = BT.forest; g.lineWidth = 3;
+  [[600, 560, 12], [650, 505, 18], [715, 445, 26]].forEach(([x, y, r], i) => { if (d >= i) { g.beginPath(); g.arc(x, y, r * sc, 0, Math.PI * 2); g.fill(); g.stroke(); } });
+  if (d >= 3) {
+    const b = d === 3 ? 0.7 : d === 4 ? 1.06 : 1, k = b * sc, cx = 880, cy = 330;
+    g.translate(cx, cy); g.scale(k, k);
+    g.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.moveTo(Math.cos(a) * 190 + 56, Math.sin(a) * 110); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, 0, Math.PI * 2); } g.fill();
+    g.beginPath(); g.ellipse(0, 0, 215, 135, 0, 0, Math.PI * 2); g.fill();
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; g.beginPath(); g.arc(Math.cos(a) * 190, Math.sin(a) * 110, 56, a - 1.2, a + 1.2); g.stroke(); }
+    const v = POPW.voucher(g, 0, -6, 0.62, { rot: 0.04, lw: 2.5 });
+    BDR.stamp(g, '2 MONTHS', v.stamp.x + 4, v.stamp.y + 28, { size: 26, angle: 6, colour: BT.terracotta, seed: 4 });
+  }
+  g.restore();
+}
 function barsAt(g, t, o) {
   BDR.bars(g, null, { t: t - T.bars, cues: o && o.noSource ? Object.assign({}, C10, { source: 1e6 }) : C10 });
   for (const [td, i] of [[T.ding1, 0], [T.ding2, 1]]) if (t >= td) {   // World 10 counterBell {ring}: by each value as it lands
@@ -181,12 +205,12 @@ function shot3D(t, g) {
   sourceStay(g, t);
 }
 // 3E: the Saturday column peels out of the month and lays itself down as a floor of four tiles
-const FLOOR = { y: 880, x0: 300, w: 335, gap: 20, h: 46 };
+const FLOOR = { y: 880, x0: 340, w: 335, gap: 20, h: 46 };
 const tileAt = i => ({ x: FLOOR.x0 + i * (FLOOR.w + FLOOR.gap), y: FLOOR.y, w: FLOOR.w, h: FLOOR.h });
-const FLOOR_END = tileAt(3).x + FLOOR.w;                  // 1700: past it there are no Saturdays
+const FLOOR_END = tileAt(3).x + FLOOR.w;                  // 1740: past it there are no Saturdays
 const BLOCK = { w: 230, h: 160 };
-const BELL = { x: 120, y: FLOOR.y, s: 0.9 };              // the café bell at the start of the floor (it becomes the phone)
-const SHOVE = T.push.map(tp => tp + EP.frameOfDrawing('push', 1) / 24);   // the shove drawing of each push
+const BELL = { x: 84, y: FLOOR.y, s: 0.9 };                // the café bell at the start of the floor (it becomes the phone)
+const SHOVE = T.shove;                                     // the shove drawing of each push
 T.fall = SHOVE[3] + 3 / 12;                               // the fourth shove puts it past the last Saturday: it tips and drops
 T.plateWalk = T.plate - 14 / 12;                          // the guard walks in from the left to the first Saturday
 function blockX(t) {   // the café block's left edge: one tile per shove, 3 drawings on 2s
@@ -313,6 +337,7 @@ function buildCues() {
   C.cue('fork.tap', T.tap + 2 / 12, 'foley', '"hungry": tink (and a second 4 drawings later)');
   C.cue('sample.in', T.panelIn, 'foley', 'the café slides up and away (ambience out); the sample graphic comes up');
   C.cue('sample.panel', T.panelIn + C9.panel, 'sync', '"eighty": PREDICTION PANEL n = 80; source [3], Experiment 4');
+  C.cue('sample.think', T.think, 'foley', '"longer deadline": the panel thinks 2 MONTHS (puff, puff, puff, bubble)');
   C.cue('sample.field', T.panelIn + C9.field, 'sync', '"real vouchers": FIELD EXPERIMENT n = 64');
   C.cue('sample.split', T.panelIn + C9.split, 'sync', '"sixty-four": the 64 divide into 32 / 32');
   C.cue('sample.stamps', T.panelIn + C9.labels, 'foley', '3 WEEKS / 2 MONTHS stamps on the groups');

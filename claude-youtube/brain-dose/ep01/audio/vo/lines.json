@@ -1,7 +1,7 @@
 {
  "file": "audio/vo/vo.wav",
  "sr": 48000,
- "duration": 48.747,
+ "duration": 465.05,
  "voice": "voice_6hu17124neiz",
  "model": "gemini-3.8-flash-tts",
  "head_s": 1.0,
@@ -25,7 +25,7 @@
    18.759,
    46.717
   ],
-  "duration": 48.747,
+  "duration": 465.05,
   "beats": {
    "Q1": [
     34.059,
@@ -39,7 +39,71 @@
     41.538,
     42.488
    ]
-  }
+  },
+  "P3": [
+   49.0,
+   72.34
+  ],
+  "P4": [
+   73.84,
+   93.9
+  ],
+  "P5": [
+   95.4,
+   120.0
+  ],
+  "P6": [
+   121.1,
+   147.26
+  ],
+  "P7": [
+   148.46,
+   158.02
+  ],
+  "P8": [
+   161.62,
+   187.13
+  ],
+  "P9": [
+   188.23,
+   217.81
+  ],
+  "P10": [
+   218.91,
+   250.75
+  ],
+  "P11": [
+   251.85,
+   280.7
+  ],
+  "P12": [
+   282.2,
+   308.12
+  ],
+  "P13": [
+   309.62,
+   347.52
+  ],
+  "P14": [
+   348.62,
+   369.51
+  ],
+  "P15": [
+   371.31,
+   382.44
+  ],
+  "P16": [
+   384.44,
+   411.56
+  ],
+  "P17": [
+   412.76,
+   428.58
+  ],
+  "P18": [
+   430.58,
+   444.05
+  ]
  },
  "lines": [
   {
@@ -291,6 +355,1791 @@
    ],
    "why": "no lift at the end (-0.8 st; t2 lifts +3.8 st); strongest earshot match",
    "gain_db": -0.82
+  },
+  {
+   "id": "P3_1",
+   "para": "P3",
+   "text": "Let's borrow something from the collection.",
+   "style": "calm, observational, a small smile",
+   "t0": 48.9,
+   "t1": 51.45,
+   "speech_t0": 49.0,
+   "speech_t1": 51.31,
+   "gap_before_s": 2.283,
+   "take": "audio/vo/takes/P3_1_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P3_1_t1.wav",
+    "audio/vo/takes/P3_1_t2.wav",
+    "audio/vo/takes/P3_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.97,
+   "gap_why": "lands \"Let's\" at 49.0 s (EP_LAND)"
+  },
+  {
+   "id": "P3_2",
+   "para": "P3",
+   "text": "Imagine you have a twelve-dollar bottle of wine. Tonight, a friend comes over for dinner.",
+   "style": "gentle, inviting",
+   "t0": 51.9,
+   "t1": 58.939,
+   "speech_t0": 51.91,
+   "speech_t1": 58.79,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P3_2_t9.wav",
+   "alternates": [
+    "audio/vo/takes/P3_2_t1.wav",
+    "audio/vo/takes/P3_2_t2.wav",
+    "audio/vo/takes/P3_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.23,
+   "tightened": [
+    {
+     "at": 3.7,
+     "was_s": 1.15,
+     "now_s": 0.249
+    },
+    {
+     "at": 5.63,
+     "was_s": 0.47,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Tonight,",
+     "read_s": 1.29,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P3_3",
+   "para": "P3",
+   "text": "There's food on the table, nothing particularly remarkable about the evening.",
+   "style": "calm, observational",
+   "t0": 59.38,
+   "t1": 63.88,
+   "speech_t0": 59.39,
+   "speech_t1": 63.73,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P3_3_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P3_3_t1.wav",
+    "audio/vo/takes/P3_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.13,
+   "tightened": [
+    {
+     "at": 1.3,
+     "was_s": 0.49,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P3_4",
+   "para": "P3",
+   "text": "Your friend is already there. You bought the bottle to enjoy it.",
+   "style": "gentle, matter-of-fact",
+   "t0": 64.32,
+   "t1": 68.71,
+   "speech_t0": 64.33,
+   "speech_t1": 68.56,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P3_4_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P3_4_t1.wav",
+    "audio/vo/takes/P3_4_t2.wav",
+    "audio/vo/takes/P3_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.2,
+   "tightened": [
+    {
+     "at": 2.14,
+     "was_s": 0.5,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "You",
+     "read_s": 0.95,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P3_5",
+   "para": "P3",
+   "text": "Would you open it, or save it for something better?",
+   "style": "gentle, a real question to the listener",
+   "t0": 69.12,
+   "t1": 72.47,
+   "speech_t0": 69.16,
+   "speech_t1": 72.34,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P3_5_t8.wav",
+   "alternates": [
+    "audio/vo/takes/P3_5_t1.wav",
+    "audio/vo/takes/P3_5_t2.wav",
+    "audio/vo/takes/P3_5_t3.wav"
+   ],
+   "why": "a question: its comma pause is taken out of the voiced-time pace (3.8), but its pace over the whole line is 2.78 w/s; the \"quiet question\" retake brings the pitch down to 96 Hz (the first six takes read 108-119)",
+   "gain_db": 1.33,
+   "tightened": [
+    {
+     "at": 0.93,
+     "was_s": 0.55,
+     "now_s": 0.251
+    },
+    {
+     "at": 1.95,
+     "was_s": 0.32,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P4_1",
+   "para": "P4",
+   "text": "Now imagine you saved it. Another dinner comes along.",
+   "style": "gentle, inviting",
+   "t0": 73.82,
+   "t1": 78.031,
+   "speech_t0": 73.84,
+   "speech_t1": 77.9,
+   "gap_before_s": 1.5,
+   "take": "audio/vo/takes/P4_1_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P4_1_t1.wav",
+    "audio/vo/takes/P4_1_t2.wav",
+    "audio/vo/takes/P4_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.68,
+   "gap_why": "script hold: the choice OPEN TONIGHT / SAVE IT sways, 1.5 s, music and the dinner go on",
+   "tightened": [
+    {
+     "at": 1.92,
+     "was_s": 0.66,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Another",
+     "read_s": 0.77,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P4_2",
+   "para": "P4",
+   "text": "The food's a little nicer. Same bottle.",
+   "style": "calm, matter-of-fact",
+   "t0": 78.5,
+   "t1": 81.861,
+   "speech_t0": 78.5,
+   "speech_t1": 81.7,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P4_2_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P4_2_t1.wav",
+    "audio/vo/takes/P4_2_t2.wav",
+    "audio/vo/takes/P4_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.18,
+   "tightened": [
+    {
+     "at": 1.81,
+     "was_s": 0.88,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Same",
+     "read_s": 0.97,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P4_3",
+   "para": "P4",
+   "text": "You remember turning it down last time.",
+   "style": "gentle, matter-of-fact",
+   "t0": 82.29,
+   "t1": 85.04,
+   "speech_t0": 82.3,
+   "speech_t1": 84.87,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P4_3_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P4_3_t1.wav",
+    "audio/vo/takes/P4_3_t2.wav",
+    "audio/vo/takes/P4_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -2.71
+  },
+  {
+   "id": "P4_4",
+   "para": "P4",
+   "text": "Are you more inclined to open it this time, or does it feel like this evening needs to be a little more special?",
+   "style": "gentle, a real question to the listener",
+   "t0": 85.46,
+   "t1": 94.04,
+   "speech_t0": 85.47,
+   "speech_t1": 93.9,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P4_4_t7.wav",
+   "alternates": [
+    "audio/vo/takes/P4_4_t1.wav",
+    "audio/vo/takes/P4_4_t2.wav",
+    "audio/vo/takes/P4_4_t3.wav"
+   ],
+   "why": "the long question, 3.16 w/s voiced (2.53 over the line), 92.5 Hz: the \"slow, deliberate\" retake; the first six ran up to 3.9",
+   "gain_db": 1.6,
+   "tightened": [
+    {
+     "at": 3.27,
+     "was_s": 0.81,
+     "now_s": 0.25
+    },
+    {
+     "at": 7.77,
+     "was_s": 0.33,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P5_1",
+   "para": "P5",
+   "text": "That little scenario is inspired by an experiment from consumer researchers Jacqueline Rifkin and Jonah Berger.",
+   "style": "clear, matter-of-fact",
+   "t0": 95.4,
+   "t1": 102.118,
+   "speech_t0": 95.4,
+   "speech_t1": 101.98,
+   "gap_before_s": 1.5,
+   "take": "audio/vo/takes/P5_1_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P5_1_t1.wav",
+    "audio/vo/takes/P5_1_t2.wav",
+    "audio/vo/takes/P5_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.1,
+   "gap_why": "script hold: the second choice, 1.5 s, glass clinks"
+  },
+  {
+   "id": "P5_2",
+   "para": "P5",
+   "text": "In their actual study, one group imagined deciding not to open the wine on a previous occasion.",
+   "style": "clear, matter-of-fact",
+   "t0": 102.57,
+   "t1": 109.03,
+   "speech_t0": 102.58,
+   "speech_t1": 108.64,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P5_2_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P5_2_t1.wav",
+    "audio/vo/takes/P5_2_t2.wav",
+    "audio/vo/takes/P5_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.24
+  },
+  {
+   "id": "P5_3",
+   "para": "P5",
+   "text": "The comparison group wasn't given that earlier decision.",
+   "style": "clear, matter-of-fact",
+   "t0": 109.23,
+   "t1": 112.15,
+   "speech_t0": 109.24,
+   "speech_t1": 111.95,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P5_3_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P5_3_t1.wav",
+    "audio/vo/takes/P5_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -2.2
+  },
+  {
+   "id": "P5_4",
+   "para": "P5",
+   "text": "When presented with another opportunity, the people who had imagined passing it up were more inclined to pass it up again.",
+   "style": "clear, matter-of-fact",
+   "t0": 112.52,
+   "t1": 120.28,
+   "speech_t0": 112.55,
+   "speech_t1": 120.0,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P5_4_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P5_4_t1.wav",
+    "audio/vo/takes/P5_4_t2.wav",
+    "audio/vo/takes/P5_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.47
+  },
+  {
+   "id": "P6_1",
+   "para": "P6",
+   "text": "Across six studies, the researchers found that deciding not to use something can make it feel more special, particularly when we're saving it for later.",
+   "style": "clear, matter-of-fact",
+   "t0": 121.05,
+   "t1": 130.409,
+   "speech_t0": 121.1,
+   "speech_t1": 130.27,
+   "gap_before_s": 1.1,
+   "take": "audio/vo/takes/P6_1_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P6_1_t1.wav",
+    "audio/vo/takes/P6_1_t2.wav",
+    "audio/vo/takes/P6_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.26,
+   "gap_why": "between paragraphs",
+   "tightened": [
+    {
+     "at": 6.88,
+     "was_s": 0.42,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P6_2",
+   "para": "P6",
+   "text": "They call this the specialness spiral.",
+   "style": "clear, matter-of-fact, naming it",
+   "t0": 130.81,
+   "t1": 133.319,
+   "speech_t0": 130.87,
+   "speech_t1": 133.16,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P6_2_t9.wav",
+   "alternates": [
+    "audio/vo/takes/P6_2_t1.wav",
+    "audio/vo/takes/P6_2_t2.wav",
+    "audio/vo/takes/P6_2_t3.wav"
+   ],
+   "why": "pyin reads every take of this line high (113-175 Hz; the term is stressed) and finds no voicing in t6, the scored pick; a second estimator (YIN on the loud frames) puts t9, read \"low and even\", at 92.7 Hz, the pilot's pitch (M1 94.4, W2 95.4), and t6 at 101; t9 is word-perfect at 2.51 w/s",
+   "gain_db": -0.49
+  },
+  {
+   "id": "P6_3",
+   "para": "P6",
+   "text": "The more special it feels, the fewer occasions seem worthy of it. So we save it again.",
+   "style": "calm, matter-of-fact",
+   "t0": 133.75,
+   "t1": 140.96,
+   "speech_t0": 133.76,
+   "speech_t1": 140.71,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P6_3_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P6_3_t1.wav",
+    "audio/vo/takes/P6_3_t2.wav",
+    "audio/vo/takes/P6_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.66,
+   "tightened": [
+    {
+     "at": 1.79,
+     "was_s": 0.34,
+     "now_s": 0.251
+    },
+    {
+     "at": 4.92,
+     "was_s": 0.62,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "So",
+     "read_s": 0.81,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P6_4",
+   "para": "P6",
+   "text": "One tiny decision becomes the reason for the next. And the spiral continues.",
+   "style": "calm, matter-of-fact, no lift at the end",
+   "t0": 141.19,
+   "t1": 147.41,
+   "speech_t0": 141.31,
+   "speech_t1": 147.26,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P6_4_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P6_4_t1.wav",
+    "audio/vo/takes/P6_4_t2.wav",
+    "audio/vo/takes/P6_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.57,
+   "tightened": [
+    {
+     "at": 1.98,
+     "was_s": 0.33,
+     "now_s": 0.251
+    },
+    {
+     "at": 4.42,
+     "was_s": 0.59,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "And",
+     "read_s": 1.1,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P7_1",
+   "para": "P7",
+   "text": "Nothing about Sam's shoes has changed. Not the material. Not the stitching. Not even the price.",
+   "style": "dry, deadpan, four flat statements",
+   "t0": 148.44,
+   "t1": 158.161,
+   "speech_t0": 148.46,
+   "speech_t1": 158.02,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/P7_1_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P7_1_t1.wav",
+    "audio/vo/takes/P7_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.16,
+   "gap_why": "the spiral match-cuts to Sam's shoes",
+   "tightened": [
+    {
+     "at": 2.55,
+     "was_s": 0.83,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.72,
+     "was_s": 0.4,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.97,
+     "was_s": 0.68,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Not",
+     "read_s": 0.97,
+     "now_s": 1.5,
+     "set": true
+    },
+    {
+     "before": "Not",
+     "read_s": 0.8,
+     "now_s": 1.5,
+     "set": true
+    },
+    {
+     "before": "Not",
+     "read_s": 0.8,
+     "now_s": 1.5,
+     "set": true
+    }
+   ]
+  },
+  {
+   "id": "P8_1",
+   "para": "P8",
+   "text": "There are perfectly good reasons to save something: maybe it's fragile, expensive to replace, or genuinely meaningful.",
+   "style": "gentle, matter-of-fact",
+   "t0": 161.56,
+   "t1": 170.639,
+   "speech_t0": 161.62,
+   "speech_t1": 170.13,
+   "gap_before_s": 3.6,
+   "take": "audio/vo/takes/P8_1_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P8_1_t1.wav",
+    "audio/vo/takes/P8_1_t2.wav",
+    "audio/vo/takes/P8_1_t3.wav"
+   ],
+   "why": "a little slower than the pilot (2.18 w/s voiced) because of the list's commas; word-perfect, 97.8 Hz, the closest timbre",
+   "gain_db": -0.2,
+   "gap_why": "after \"Not even the price.\" (Look asked 3.6 s): the guard ushers the workers out, a tiny wedding invitation slides in, the NOT TODAY stamp",
+   "tightened": [
+    {
+     "at": 3.05,
+     "was_s": 0.74,
+     "now_s": 0.25
+    },
+    {
+     "at": 7.2,
+     "was_s": 0.42,
+     "now_s": 0.249
+    },
+    {
+     "at": 7.94,
+     "was_s": 0.31,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P8_2",
+   "para": "P8",
+   "text": "But what if the thing you're saving isn't a thing at all?",
+   "style": "gentle, curious",
+   "t0": 170.67,
+   "t1": 175.469,
+   "speech_t0": 170.73,
+   "speech_t1": 175.31,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P8_2_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P8_2_t1.wav",
+    "audio/vo/takes/P8_2_t2.wav",
+    "audio/vo/takes/P8_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.67,
+   "tightened": [
+    {
+     "at": 2.67,
+     "was_s": 0.54,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P8_3",
+   "para": "P8",
+   "text": "Imagine someone hands you a voucher for free cake and a drink at a French pastry café.",
+   "style": "gentle, inviting",
+   "t0": 175.9,
+   "t1": 182.75,
+   "speech_t0": 175.91,
+   "speech_t1": 182.58,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P8_3_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P8_3_t1.wav",
+    "audio/vo/takes/P8_3_t2.wav",
+    "audio/vo/takes/P8_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.5
+  },
+  {
+   "id": "P8_4",
+   "para": "P8",
+   "text": "One group gets three weeks to use it. Another gets two months.",
+   "style": "calm, matter-of-fact",
+   "t0": 183.17,
+   "t1": 187.279,
+   "speech_t0": 183.18,
+   "speech_t1": 187.13,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P8_4_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P8_4_t1.wav",
+    "audio/vo/takes/P8_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.35,
+   "sentence_gaps": [
+    {
+     "before": "Another",
+     "read_s": 0.69,
+     "now_s": 0.69,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P9_1",
+   "para": "P9",
+   "text": "Which group do you think will actually eat the cake?",
+   "style": "gentle, a real question to the listener",
+   "t0": 188.21,
+   "t1": 192.17,
+   "speech_t0": 188.23,
+   "speech_t1": 191.95,
+   "gap_before_s": 1.1,
+   "take": "audio/vo/takes/P9_1_t9.wav",
+   "alternates": [
+    "audio/vo/takes/P9_1_t1.wav",
+    "audio/vo/takes/P9_1_t2.wav",
+    "audio/vo/takes/P9_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 2.29,
+   "gap_why": "between paragraphs"
+  },
+  {
+   "id": "P9_2",
+   "para": "P9",
+   "text": "Two months sounds like the safer bet. More chances to go, less pressure. You can even choose a day when you're particularly hungry.",
+   "style": "calm, reasonable, a small smile",
+   "t0": 193.65,
+   "t1": 202.58,
+   "speech_t0": 193.75,
+   "speech_t1": 202.43,
+   "gap_before_s": 1.8,
+   "take": "audio/vo/takes/P9_2_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P9_2_t1.wav",
+    "audio/vo/takes/P9_2_t2.wav",
+    "audio/vo/takes/P9_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.08,
+   "gap_why": "script hold: the prediction, 1.5-2 s, the fork and the café",
+   "tightened": [
+    {
+     "at": 2.34,
+     "was_s": 0.65,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.33,
+     "was_s": 0.42,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.88,
+     "was_s": 0.76,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "More",
+     "read_s": 0.92,
+     "now_s": 0.75,
+     "set": false
+    },
+    {
+     "before": "You",
+     "read_s": 1.22,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P9_3",
+   "para": "P9",
+   "text": "A separate group of eighty students made predictions about this very choice. They thought the longer deadline gave them a better chance of using the voucher.",
+   "style": "clear, matter-of-fact",
+   "t0": 203.0,
+   "t1": 213.118,
+   "speech_t0": 203.03,
+   "speech_t1": 212.92,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P9_3_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P9_3_t1.wav",
+    "audio/vo/takes/P9_3_t2.wav",
+    "audio/vo/takes/P9_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.09,
+   "tightened": [
+    {
+     "at": 5.22,
+     "was_s": 0.82,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "They",
+     "read_s": 0.91,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P9_4",
+   "para": "P9",
+   "text": "Then the researchers gave real vouchers to sixty-four other students.",
+   "style": "clear, matter-of-fact",
+   "t0": 213.51,
+   "t1": 217.937,
+   "speech_t0": 213.52,
+   "speech_t1": 217.81,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P9_4_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P9_4_t1.wav",
+    "audio/vo/takes/P9_4_t2.wav",
+    "audio/vo/takes/P9_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.47
+  },
+  {
+   "id": "P10_1",
+   "para": "P10",
+   "text": "Of the thirty-two people with three weeks, ten used it. About thirty-one percent.",
+   "style": "clear, matter-of-fact",
+   "t0": 218.88,
+   "t1": 224.598,
+   "speech_t0": 218.91,
+   "speech_t1": 224.4,
+   "gap_before_s": 1.1,
+   "take": "audio/vo/takes/P10_1_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P10_1_t1.wav",
+    "audio/vo/takes/P10_1_t2.wav",
+    "audio/vo/takes/P10_1_t3.wav"
+   ],
+   "why": "3.09 w/s voiced, at the edge of the pilot's pace band (3.08); 95.2 Hz; the slowest and lowest of six word-perfect takes",
+   "gain_db": -0.91,
+   "gap_why": "between paragraphs",
+   "tightened": [
+    {
+     "at": 2.62,
+     "was_s": 0.44,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "About",
+     "read_s": 0.56,
+     "now_s": 0.7,
+     "set": true
+    }
+   ]
+  },
+  {
+   "id": "P10_2",
+   "para": "P10",
+   "text": "Of the thirty-two people with two months, only two used it. About six percent.",
+   "style": "clear, matter-of-fact",
+   "t0": 225.3,
+   "t1": 231.21,
+   "speech_t0": 225.3,
+   "speech_t1": 230.96,
+   "gap_before_s": 0.9,
+   "take": "audio/vo/takes/P10_2_t7.wav",
+   "alternates": [
+    "audio/vo/takes/P10_2_t1.wav",
+    "audio/vo/takes/P10_2_t2.wav",
+    "audio/vo/takes/P10_2_t3.wav"
+   ],
+   "why": "3.2 w/s voiced (2.5 over the line), 98 Hz: the \"low and even\" retake, so it matches P10_1 (the first six read 103-116 Hz)",
+   "gain_db": -0.05,
+   "gap_why": "the first bar lands (3 weeks, 31%)",
+   "tightened": [
+    {
+     "at": 2.56,
+     "was_s": 0.46,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.4,
+     "was_s": 0.41,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "About",
+     "read_s": 0.73,
+     "now_s": 0.7,
+     "set": true
+    }
+   ]
+  },
+  {
+   "id": "P10_3",
+   "para": "P10",
+   "text": "The group with more time was less likely to get the cake.",
+   "style": "calm, matter-of-fact",
+   "t0": 232.1,
+   "t1": 236.77,
+   "speech_t0": 232.16,
+   "speech_t1": 236.58,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/P10_3_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P10_3_t1.wav",
+    "audio/vo/takes/P10_3_t2.wav",
+    "audio/vo/takes/P10_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.2,
+   "gap_why": "the second bar lands (2 months, 6%) with the café bell"
+  },
+  {
+   "id": "P10_4",
+   "para": "P10",
+   "text": "This was a real field experiment by Suzanne Shu and Ayelet Gneezy, published in 2010.",
+   "style": "clear, matter-of-fact",
+   "t0": 237.15,
+   "t1": 243.579,
+   "speech_t0": 237.18,
+   "speech_t1": 243.43,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P10_4_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P10_4_t1.wav",
+    "audio/vo/takes/P10_4_t2.wav",
+    "audio/vo/takes/P10_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.01,
+   "tightened": [
+    {
+     "at": 4.86,
+     "was_s": 0.37,
+     "now_s": 0.251
+    }
+   ]
+  },
+  {
+   "id": "P10_5",
+   "para": "P10",
+   "text": "Not a prediction. Actual voucher redemptions. It's a small experiment, but the reversal is striking.",
+   "style": "clear, matter-of-fact",
+   "t0": 244.01,
+   "t1": 250.909,
+   "speech_t0": 244.03,
+   "speech_t1": 250.75,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P10_5_t1.wav",
+   "alternates": [
+    "audio/vo/takes/P10_5_t2.wav",
+    "audio/vo/takes/P10_5_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.67,
+   "tightened": [
+    {
+     "at": 0.91,
+     "was_s": 0.39,
+     "now_s": 0.249
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Actual",
+     "read_s": 0.47,
+     "now_s": 0.5,
+     "set": false
+    },
+    {
+     "before": "It's",
+     "read_s": 0.52,
+     "now_s": 0.52,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P11_1",
+   "para": "P11",
+   "text": "They call the broader pattern procrastination of enjoyable experiences. Apparently, we can procrastinate on pleasure as well as work.",
+   "style": "clear, matter-of-fact, then dry",
+   "t0": 251.84,
+   "t1": 260.307,
+   "speech_t0": 251.85,
+   "speech_t1": 260.08,
+   "gap_before_s": 1.1,
+   "take": "audio/vo/takes/P11_1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/P11_1_t1.wav",
+    "audio/vo/takes/P11_1_t2.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.33,
+   "gap_why": "between paragraphs",
+   "tightened": [
+    {
+     "at": 4.7,
+     "was_s": 0.67,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Apparently,",
+     "read_s": 1.09,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P11_2",
+   "para": "P11",
+   "text": "In a follow-up, people who hadn't redeemed their vouchers tended to report being busy and thinking they could still go later.",
+   "style": "clear, matter-of-fact",
+   "t0": 260.67,
+   "t1": 268.87,
+   "speech_t0": 260.68,
+   "speech_t1": 268.73,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P11_2_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P11_2_t1.wav",
+    "audio/vo/takes/P11_2_t2.wav",
+    "audio/vo/takes/P11_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.85
+  },
+  {
+   "id": "P11_3",
+   "para": "P11",
+   "text": "Sam moves his café visit from Saturday to the next Saturday, until there aren't any Saturdays left.",
+   "style": "dry, a small smile",
+   "t0": 269.22,
+   "t1": 276.279,
+   "speech_t0": 269.33,
+   "speech_t1": 276.0,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P11_3_t3.wav",
+   "alternates": [
+    "audio/vo/takes/P11_3_t1.wav",
+    "audio/vo/takes/P11_3_t2.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.47,
+   "tightened": [
+    {
+     "at": 3.67,
+     "was_s": 0.39,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.93,
+     "was_s": 0.86,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P11_4",
+   "para": "P11",
+   "text": "Where, exactly, does Sam think he's getting all this extra time?",
+   "style": "dry, a light question",
+   "t0": 276.6,
+   "t1": 280.876,
+   "speech_t0": 276.6,
+   "speech_t1": 280.7,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P11_4_t1.wav",
+   "alternates": [
+    "audio/vo/takes/P11_4_t2.wav",
+    "audio/vo/takes/P11_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -2.02,
+   "tightened": [
+    {
+     "at": 0.55,
+     "was_s": 0.34,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P12_1",
+   "para": "P12",
+   "text": "Imagine a friend asks you to help them move house this afternoon.",
+   "style": "gentle, inviting",
+   "t0": 282.17,
+   "t1": 286.36,
+   "speech_t0": 282.2,
+   "speech_t1": 286.21,
+   "gap_before_s": 1.5,
+   "take": "audio/vo/takes/P12_1_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P12_1_t1.wav",
+    "audio/vo/takes/P12_1_t2.wav",
+    "audio/vo/takes/P12_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.05,
+   "gap_why": "the calendar unfolds into a blank future month; the bell becomes a phone notification"
+  },
+  {
+   "id": "P12_2",
+   "para": "P12",
+   "text": "You immediately remember the laundry, the groceries, the emails, and the fact that you haven't eaten.",
+   "style": "calm, listing them evenly",
+   "t0": 286.81,
+   "t1": 293.988,
+   "speech_t0": 286.81,
+   "speech_t1": 293.83,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P12_2_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P12_2_t1.wav",
+    "audio/vo/takes/P12_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.79,
+   "tightened": [
+    {
+     "at": 1.55,
+     "was_s": 0.38,
+     "now_s": 0.25
+    },
+    {
+     "at": 2.78,
+     "was_s": 0.77,
+     "now_s": 0.249
+    },
+    {
+     "at": 4.54,
+     "was_s": 0.71,
+     "now_s": 0.25
+    },
+    {
+     "at": 6.45,
+     "was_s": 0.62,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P12_3",
+   "para": "P12",
+   "text": "Then they ask if you can do it next month instead. Suddenly, you're a very generous person.",
+   "style": "dry, a small smile",
+   "t0": 294.42,
+   "t1": 301.2,
+   "speech_t0": 294.43,
+   "speech_t1": 300.91,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P12_3_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P12_3_t1.wav",
+    "audio/vo/takes/P12_3_t2.wav",
+    "audio/vo/takes/P12_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.44,
+   "tightened": [
+    {
+     "at": 3.33,
+     "was_s": 0.85,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.8,
+     "was_s": 0.33,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Suddenly,",
+     "read_s": 1.08,
+     "now_s": 0.8,
+     "set": true
+    }
+   ]
+  },
+  {
+   "id": "P12_4",
+   "para": "P12",
+   "text": "Next month is apparently inhabited by a version of you with no responsibilities. Meet Future Sam.",
+   "style": "dry, a small smile",
+   "t0": 301.49,
+   "t1": 308.258,
+   "speech_t0": 301.51,
+   "speech_t1": 308.12,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P12_4_t3.wav",
+   "alternates": [
+    "audio/vo/takes/P12_4_t1.wav",
+    "audio/vo/takes/P12_4_t2.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.53,
+   "tightened": [
+    {
+     "at": 4.99,
+     "was_s": 0.6,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Meet",
+     "read_s": 0.69,
+     "now_s": 0.8,
+     "set": true
+    }
+   ]
+  },
+  {
+   "id": "P13_1",
+   "para": "P13",
+   "text": "Psychologists Gal Zauberman and John Lynch studied this kind of expectation in a series of seven experiments.",
+   "style": "clear, matter-of-fact",
+   "t0": 309.61,
+   "t1": 316.13,
+   "speech_t0": 309.62,
+   "speech_t1": 315.98,
+   "gap_before_s": 1.5,
+   "take": "audio/vo/takes/P13_1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/P13_1_t1.wav",
+    "audio/vo/takes/P13_1_t2.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.05,
+   "gap_why": "Future Sam on his cloud: the tea, the signing"
+  },
+  {
+   "id": "P13_2",
+   "para": "P13",
+   "text": "Their framework is called resource slack.",
+   "style": "clear, matter-of-fact, naming it",
+   "t0": 316.52,
+   "t1": 319.709,
+   "speech_t0": 316.58,
+   "speech_t1": 319.38,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P13_2_t8.wav",
+   "alternates": [
+    "audio/vo/takes/P13_2_t1.wav",
+    "audio/vo/takes/P13_2_t2.wav",
+    "audio/vo/takes/P13_2_t3.wav"
+   ],
+   "why": "slow (1.97 w/s) for a six-word line that names the term; 86.8 Hz, the \"low and even\" retake (the first six read 103-124 Hz)",
+   "gain_db": 0.26
+  },
+  {
+   "id": "P13_3",
+   "para": "P13",
+   "text": "Think of it as the time or money you believe you can spare without neglecting something else.",
+   "style": "calm, explaining",
+   "t0": 319.88,
+   "t1": 326.551,
+   "speech_t0": 319.98,
+   "speech_t1": 326.38,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P13_3_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P13_3_t1.wav",
+    "audio/vo/takes/P13_3_t2.wav",
+    "audio/vo/takes/P13_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.22,
+   "tightened": [
+    {
+     "at": 2.73,
+     "was_s": 0.44,
+     "now_s": 0.252
+    },
+    {
+     "at": 4.63,
+     "was_s": 0.43,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P13_4",
+   "para": "P13",
+   "text": "In one experiment, students rated how much spare time and spare money they expected to have a month from now.",
+   "style": "clear, matter-of-fact",
+   "t0": 326.97,
+   "t1": 334.52,
+   "speech_t0": 326.98,
+   "speech_t1": 334.38,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P13_4_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P13_4_t1.wav",
+    "audio/vo/takes/P13_4_t2.wav",
+    "audio/vo/takes/P13_4_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.8,
+   "tightened": [
+    {
+     "at": 1.04,
+     "was_s": 0.5,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P13_5",
+   "para": "P13",
+   "text": "They expected more of both—but especially time. That was the general pattern across their research.",
+   "style": "clear, matter-of-fact",
+   "t0": 334.96,
+   "t1": 341.22,
+   "speech_t0": 334.98,
+   "speech_t1": 341.06,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P13_5_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P13_5_t1.wav",
+    "audio/vo/takes/P13_5_t2.wav",
+    "audio/vo/takes/P13_5_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.39,
+   "tightened": [
+    {
+     "at": 3.12,
+     "was_s": 0.62,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "That",
+     "read_s": 0.71,
+     "now_s": 0.71,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P13_6",
+   "para": "P13",
+   "text": "Today, you can see the appointments. Next month's inconveniences haven't introduced themselves yet.",
+   "style": "dry, a small smile",
+   "t0": 341.62,
+   "t1": 347.62,
+   "speech_t0": 341.66,
+   "speech_t1": 347.52,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P13_6_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P13_6_t1.wav",
+    "audio/vo/takes/P13_6_t2.wav",
+    "audio/vo/takes/P13_6_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.14,
+   "tightened": [
+    {
+     "at": 2.32,
+     "was_s": 0.63,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Next",
+     "read_s": 0.81,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P14_1",
+   "para": "P14",
+   "text": "So Future Sam accepts the moving day. He accepts another favour, a weekend project, and three completely unrelated invitations.",
+   "style": "dry, a small smile",
+   "t0": 348.62,
+   "t1": 359.16,
+   "speech_t0": 348.62,
+   "speech_t1": 359.01,
+   "gap_before_s": 1.1,
+   "take": "audio/vo/takes/P14_1_t5.wav",
+   "alternates": [
+    "audio/vo/takes/P14_1_t1.wav",
+    "audio/vo/takes/P14_1_t2.wav",
+    "audio/vo/takes/P14_1_t3.wav"
+   ],
+   "why": "deliberately dry and slow (2.1 w/s voiced) as it lists what Future Sam accepts; 95.2 Hz, word-perfect",
+   "gain_db": 0.41,
+   "gap_why": "between paragraphs",
+   "tightened": [
+    {
+     "at": 0.3,
+     "was_s": 0.35,
+     "now_s": 0.25
+    },
+    {
+     "at": 3.54,
+     "was_s": 0.43,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.49,
+     "was_s": 0.54,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "He",
+     "read_s": 0.6,
+     "now_s": 0.6,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P14_2",
+   "para": "P14",
+   "text": "He's also going to read those books, use that voucher, and finally wear the shoes.",
+   "style": "dry, a small smile",
+   "t0": 359.61,
+   "t1": 365.54,
+   "speech_t0": 359.61,
+   "speech_t1": 365.37,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P14_2_t3.wav",
+   "alternates": [
+    "audio/vo/takes/P14_2_t1.wav",
+    "audio/vo/takes/P14_2_t2.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.97,
+   "tightened": [
+    {
+     "at": 1.92,
+     "was_s": 0.66,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P14_3",
+   "para": "P14",
+   "text": "He's doing remarkably well, considering he hasn't arrived yet.",
+   "style": "dry, deadpan, no lift at the end",
+   "t0": 365.81,
+   "t1": 369.82,
+   "speech_t0": 365.97,
+   "speech_t1": 369.51,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P14_3_t1.wav",
+   "alternates": [
+    "audio/vo/takes/P14_3_t2.wav",
+    "audio/vo/takes/P14_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.38,
+   "tightened": [
+    {
+     "at": 1.79,
+     "was_s": 0.7,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P15_1",
+   "para": "P15",
+   "text": "Then next month becomes this month.",
+   "style": "calm, matter-of-fact",
+   "t0": 371.31,
+   "t1": 374.096,
+   "speech_t0": 371.31,
+   "speech_t1": 373.85,
+   "gap_before_s": 1.8,
+   "take": "audio/vo/takes/P15_1_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P15_1_t1.wav",
+    "audio/vo/takes/P15_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.06,
+   "gap_why": "script hold: Future Sam freezes and looks to camera once, 1.5 s, the teacup clink; the page flips to today"
+  },
+  {
+   "id": "P15_2",
+   "para": "P15",
+   "text": "The shoes feel more special than ever, and the day worthy of them is somehow still somewhere ahead.",
+   "style": "calm, quiet, no lift at the end",
+   "t0": 374.44,
+   "t1": 382.631,
+   "speech_t0": 374.45,
+   "speech_t1": 382.44,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P15_2_t1.wav",
+   "alternates": [
+    "audio/vo/takes/P15_2_t2.wav",
+    "audio/vo/takes/P15_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.34,
+   "tightened": [
+    {
+     "at": 2.73,
+     "was_s": 0.69,
+     "now_s": 0.25
+    },
+    {
+     "at": 7.06,
+     "was_s": 0.35,
+     "now_s": 0.251
+    }
+   ]
+  },
+  {
+   "id": "P16_1",
+   "para": "P16",
+   "text": "Welcome back to the museum. We've added a few new exhibits.",
+   "style": "calm, observational",
+   "t0": 384.33,
+   "t1": 389.55,
+   "speech_t0": 384.44,
+   "speech_t1": 389.08,
+   "gap_before_s": 2.0,
+   "take": "audio/vo/takes/P16_1_t8.wav",
+   "alternates": [
+    "audio/vo/takes/P16_1_t1.wav",
+    "audio/vo/takes/P16_1_t2.wav",
+    "audio/vo/takes/P16_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -1.0,
+   "gap_why": "the calendar fills, the two Sams merge, the grid becomes the museum floor plan; the opening theme returns quieter",
+   "tightened": [
+    {
+     "at": 2.36,
+     "was_s": 0.58,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "We've",
+     "read_s": 1.0,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P16_2",
+   "para": "P16",
+   "text": "A notebook for the ideas Sam was going to write down. A ticket for the trip he was going to take. A conversation he was going to have when things were less complicated.",
+   "style": "calm, observational, listing them evenly",
+   "t0": 389.62,
+   "t1": 403.269,
+   "speech_t0": 389.68,
+   "speech_t1": 403.1,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P16_2_t9.wav",
+   "alternates": [
+    "audio/vo/takes/P16_2_t1.wav",
+    "audio/vo/takes/P16_2_t2.wav",
+    "audio/vo/takes/P16_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 1.05,
+   "tightened": [
+    {
+     "at": 0.98,
+     "was_s": 0.43,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.53,
+     "was_s": 0.33,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.94,
+     "was_s": 0.56,
+     "now_s": 0.25
+    },
+    {
+     "at": 6.2,
+     "was_s": 0.62,
+     "now_s": 0.251
+    },
+    {
+     "at": 9.12,
+     "was_s": 0.92,
+     "now_s": 0.25
+    },
+    {
+     "at": 11.81,
+     "was_s": 0.6,
+     "now_s": 0.249
+    },
+    {
+     "at": 13.9,
+     "was_s": 0.47,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "A",
+     "read_s": 1.36,
+     "now_s": 0.8,
+     "set": true
+    },
+    {
+     "before": "A",
+     "read_s": 1.93,
+     "now_s": 0.8,
+     "set": true
+    }
+   ]
+  },
+  {
+   "id": "P16_3",
+   "para": "P16",
+   "text": "Some exhibits don't even have objects in them. Just little signs explaining what was supposed to happen.",
+   "style": "calm, quiet",
+   "t0": 403.57,
+   "t1": 412.01,
+   "speech_t0": 403.7,
+   "speech_t1": 411.56,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P16_3_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P16_3_t1.wav",
+    "audio/vo/takes/P16_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 1.59,
+   "tightened": [
+    {
+     "at": 3.23,
+     "was_s": 0.69,
+     "now_s": 0.249
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Just",
+     "read_s": 0.72,
+     "now_s": 0.72,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P17_1",
+   "para": "P17",
+   "text": "Welcome to the Museum of Someday. Admission is free.",
+   "style": "calm, observational",
+   "t0": 412.73,
+   "t1": 416.707,
+   "speech_t0": 412.76,
+   "speech_t1": 416.54,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/P17_1_t1.wav",
+   "alternates": [
+    "audio/vo/takes/P17_1_t2.wav",
+    "audio/vo/takes/P17_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 0.05,
+   "gap_why": "track past the tiny guard, dwarfed by the hall",
+   "tightened": [
+    {
+     "at": 2.8,
+     "was_s": 0.39,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Admission",
+     "read_s": 1.19,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P17_2",
+   "para": "P17",
+   "text": "The exhibits have one rule: please do not touch.",
+   "style": "calm, dry",
+   "t0": 417.12,
+   "t1": 421.29,
+   "speech_t0": 417.14,
+   "speech_t1": 421.14,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P17_2_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P17_2_t1.wav",
+    "audio/vo/takes/P17_2_t2.wav",
+    "audio/vo/takes/P17_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 1.01,
+   "tightened": [
+    {
+     "at": 2.08,
+     "was_s": 0.68,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "P17_3",
+   "para": "P17",
+   "text": "The shoes were never waiting for a better day on their own. Sam was deciding which days counted.",
+   "style": "calm, quiet, plain, no lift at the end",
+   "t0": 421.64,
+   "t1": 428.821,
+   "speech_t0": 421.74,
+   "speech_t1": 428.58,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/P17_3_t6.wav",
+   "alternates": [
+    "audio/vo/takes/P17_3_t1.wav",
+    "audio/vo/takes/P17_3_t2.wav",
+    "audio/vo/takes/P17_3_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 1.2,
+   "tightened": [
+    {
+     "at": 4.1,
+     "was_s": 0.58,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Sam",
+     "read_s": 1.13,
+     "now_s": 0.75,
+     "set": false
+    }
+   ]
+  },
+  {
+   "id": "P18_1",
+   "para": "P18",
+   "text": "It's Tuesday. Nothing is being celebrated. The weather is fairly unremarkable.",
+   "style": "calm, plain, quiet",
+   "t0": 430.48,
+   "t1": 437.58,
+   "speech_t0": 430.58,
+   "speech_t1": 437.42,
+   "gap_before_s": 2.0,
+   "take": "audio/vo/takes/P18_1_t2.wav",
+   "alternates": [
+    "audio/vo/takes/P18_1_t1.wav",
+    "audio/vo/takes/P18_1_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": 1.08,
+   "gap_why": "hold on the pristine shoes; match cut to the bedroom",
+   "tightened": [
+    {
+     "at": 0.81,
+     "was_s": 0.45,
+     "now_s": 0.25
+    },
+    {
+     "at": 1.27,
+     "was_s": 0.39,
+     "now_s": 0.25
+    },
+    {
+     "at": 3.16,
+     "was_s": 0.78,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.82,
+     "was_s": 0.31,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Nothing",
+     "read_s": 0.88,
+     "now_s": 1.1,
+     "set": true
+    },
+    {
+     "before": "The",
+     "read_s": 0.91,
+     "now_s": 1.2,
+     "set": true
+    }
+   ]
+  },
+  {
+   "id": "P18_2",
+   "para": "P18",
+   "text": "Sam has somewhere to be. The yellow shoes are still there.",
+   "style": "calm, plain, quiet, no lift at the end",
+   "t0": 438.92,
+   "t1": 444.189,
+   "speech_t0": 438.92,
+   "speech_t1": 444.05,
+   "gap_before_s": 1.5,
+   "take": "audio/vo/takes/P18_2_t4.wav",
+   "alternates": [
+    "audio/vo/takes/P18_2_t1.wav",
+    "audio/vo/takes/P18_2_t2.wav",
+    "audio/vo/takes/P18_2_t3.wav"
+   ],
+   "why": "best score in check.json (pick_ep)",
+   "gain_db": -0.01,
+   "gap_why": "Sam opens the box and lifts the pair; box rustle and room tone",
+   "tightened": [
+    {
+     "at": 1.81,
+     "was_s": 1.04,
+     "now_s": 0.249
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "The",
+     "read_s": 1.1,
+     "now_s": 1.6,
+     "set": true
+    }
+   ]
   }
  ],
  "trim": {
@@ -327,5 +2176,183 @@
   ],
   "removed_s": 0.799,
   "duration_untrimmed_s": 49.546
+ },
+ "episode": {
+  "about": "the whole episode: the pilot (P1-P2) copied sample for sample from vo_pilot.wav, then sections 3-18 (P3-P18), one take per line, placed by speech-to-speech gaps (tools/vo_ep01.py episode); digital silence between lines",
+  "pilot": {
+   "samples": 2339851,
+   "seconds": 48.747,
+   "identical": true,
+   "md5_int32": "b54b0e59673cf3631d77861d5537225e"
+  },
+  "land": {
+   "P3_1": 49.0
+  },
+  "gap_s": 0.6,
+  "paragraph_gap_s": 1.1,
+  "sentence_gap_range_s": [
+   0.5,
+   0.75
+  ],
+  "tail_s": 21.0,
+  "holds": [
+   {
+    "after": "W4",
+    "word": "promoted.",
+    "gap_s": 2.283,
+    "why": "lands \"Let's\" at 49.0 s (EP_LAND)"
+   },
+   {
+    "after": "P3_5",
+    "word": "better?",
+    "gap_s": 1.5,
+    "why": "script hold: the choice OPEN TONIGHT / SAVE IT sways, 1.5 s, music and the dinner go on"
+   },
+   {
+    "after": "P4_4",
+    "word": "special?",
+    "gap_s": 1.5,
+    "why": "script hold: the second choice, 1.5 s, glass clinks"
+   },
+   {
+    "after": "P5_4",
+    "word": "again.",
+    "gap_s": 1.1,
+    "why": "between paragraphs"
+   },
+   {
+    "after": "P6_4",
+    "word": "continues.",
+    "gap_s": 1.2,
+    "why": "the spiral match-cuts to Sam's shoes"
+   },
+   {
+    "after": "P7_1",
+    "word": "price.",
+    "gap_s": 3.6,
+    "why": "after \"Not even the price.\" (Look asked 3.6 s): the guard ushers the workers out, a tiny wedding invitation slides in, the NOT TODAY stamp"
+   },
+   {
+    "after": "P8_4",
+    "word": "months.",
+    "gap_s": 1.1,
+    "why": "between paragraphs"
+   },
+   {
+    "after": "P9_1",
+    "word": "cake?",
+    "gap_s": 1.8,
+    "why": "script hold: the prediction, 1.5-2 s, the fork and the café"
+   },
+   {
+    "after": "P9_4",
+    "word": "students.",
+    "gap_s": 1.1,
+    "why": "between paragraphs"
+   },
+   {
+    "after": "P10_2",
+    "word": "percent.",
+    "gap_s": 1.2,
+    "why": "the second bar lands (2 months, 6%) with the café bell"
+   },
+   {
+    "after": "P10_5",
+    "word": "striking.",
+    "gap_s": 1.1,
+    "why": "between paragraphs"
+   },
+   {
+    "after": "P11_4",
+    "word": "time?",
+    "gap_s": 1.5,
+    "why": "the calendar unfolds into a blank future month; the bell becomes a phone notification"
+   },
+   {
+    "after": "P12_4",
+    "word": "Sam.",
+    "gap_s": 1.5,
+    "why": "Future Sam on his cloud: the tea, the signing"
+   },
+   {
+    "after": "P13_6",
+    "word": "yet.",
+    "gap_s": 1.1,
+    "why": "between paragraphs"
+   },
+   {
+    "after": "P14_3",
+    "word": "yet.",
+    "gap_s": 1.8,
+    "why": "script hold: Future Sam freezes and looks to camera once, 1.5 s, the teacup clink; the page flips to today"
+   },
+   {
+    "after": "P15_2",
+    "word": "ahead.",
+    "gap_s": 2.0,
+    "why": "the calendar fills, the two Sams merge, the grid becomes the museum floor plan; the opening theme returns quieter"
+   },
+   {
+    "after": "P16_3",
+    "word": "happen.",
+    "gap_s": 1.2,
+    "why": "track past the tiny guard, dwarfed by the hall"
+   },
+   {
+    "after": "P17_3",
+    "word": "counted.",
+    "gap_s": 2.0,
+    "why": "hold on the pristine shoes; match cut to the bedroom"
+   },
+   {
+    "after": "P18_1",
+    "word": "unremarkable.",
+    "gap_s": 1.5,
+    "why": "Sam opens the box and lifts the pair; box rustle and room tone"
+   }
+  ],
+  "holds_inside_takes": [
+   {
+    "line": "P7_1",
+    "before": "Not",
+    "gap_s": 1.5
+   },
+   {
+    "line": "P7_1",
+    "before": "Not",
+    "gap_s": 1.5
+   },
+   {
+    "line": "P7_1",
+    "before": "Not",
+    "gap_s": 1.5
+   },
+   {
+    "line": "P18_1",
+    "before": "Nothing",
+    "gap_s": 1.1
+   },
+   {
+    "line": "P18_1",
+    "before": "The",
+    "gap_s": 1.2
+   },
+   {
+    "line": "P18_2",
+    "before": "The",
+    "gap_s": 1.6
+   }
+  ],
+  "level": {
+   "how": "M1's gain recovered from vo_pilot.wav; each new line levelled 70 % of the way to it, as assemble did",
+   "M1": {
+    "gain": 0.722035,
+    "level_db": -12.597922,
+    "residual_db": -121.6,
+    "gain_db_in_lines": 0.22
+   },
+   "check_W4_db": 0.0
+  },
+  "new_peak_dbfs": -2.65
  }
 }

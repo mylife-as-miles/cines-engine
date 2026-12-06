@@ -40,6 +40,8 @@ const B = {
   version: w0(12, 'a version of you'), noResp: w0(12, 'no responsibilities'), meet: w0(12, 'Meet Future Sam'), end12: sec(12).t1,
   // §13
   s13: sec(13).t0, names: w0(13, 'Gal Zauberman'), slack: w0(13, 'resource slack'), thinkOf: w0(13, 'Think of it'), spare: w0(13, 'you can spare'), oneExp: w0(13, 'In one experiment'),
+  expectation: w0(13, 'this kind of expectation'), seven: w0(13, 'seven experiments'), theTime: w0(13, 'the time or money'),
+  spareTime: w0(13, 'spare time and'), spareMoney: w0(13, 'spare money'),
   rated: w0(13, 'students rated'), monthFrom: w0(13, 'a month from now'), more: w0(13, 'more of both'),
   both: say(13, 'more of both').words[2].t0, especially: w0(13, 'especially time'), general: w0(13, 'general pattern'),
   today: w0(13, 'Today you can see'), appointments: w0(13, 'appointments'), inconv: w0(13, 'inconveniences'), end13: sec(13).t1,
@@ -53,9 +55,10 @@ const B = {
   ahead: w0(15, 'somewhere ahead'), aheadEnd: w1(15, 'somewhere ahead'), end15: sec(15).t1,
 };
 // derived beats (all on the 12 fps grid)
-B.pour0 = q12(B.end14) - 1.0;                 // pour drawings 0-1 (24 frames) lead into the freeze
-B.freeze = q12(B.end14);                      // pour drawing 2: the look to camera, deadpan, 36 frames = the script's 1.5 s
-B.clink = B.freeze + 1.5;                     // pour drawing 3: back to the pour; one teacup clink
+B.pour0 = q12(w0(14, 'Hes doing remarkably'));   // the pour starts on "He's doing remarkably well" (drawing 1 held, pouring, to the freeze)
+B.freeze = q12(w0(14, 'considering'));         // C1b cut: pour drawing 2, the look to camera, deadpan, held under "considering he hasn't arrived yet"
+B.clink = q12(Math.max(B.freeze + 1.5, B.end14)); // pour drawing 3: back to the pour; one teacup clink as the line ends
+B.flip = q12(B.clink + 0.25);                   // C2: the page lifts and swings at the lens, faster and faster; its last drawing is the cut to D1 on "Then"
 B.catch = q12(B.version + 0.42);              // Future Sam catches the moving-day card
 B.sign0 = q12(B.noResp - 0.08), B.sign1 = B.sign0 + 1.25;   // he signs (soft signing sounds)
 
@@ -68,8 +71,9 @@ const SHOTS = [
   { id: 'B1', t0: q12((B.end12 + B.s13) / 2), what: 'match: TODAY / NEXT MONTH calendars on cream; source [4]; caption' },
   { id: 'B2', t0: q12(B.oneExp - 0.08), what: 'expected slack gain, 1-10 ratings: TIME 8.2, MONEY 7.0, midpoint 5.5' },
   { id: 'B3', t0: q12(B.today - 0.08), what: 'the calendars again: obligations land on TODAY only' },
-  { id: 'C1', t0: q12((B.end13 + B.s14) / 2), what: 'the cloud medium: the lap stack grows; the pour; the deadpan look to camera' },
-  { id: 'C2', t0: Math.max(q12(B.clink + 0.5), q12(B.s15) - 8 / 12), what: 'the NEXT MONTH page flips toward camera, filling the frame' },
+  { id: 'C1', t0: q12((B.end13 + B.s14) / 2), what: 'the cloud medium: the lap stack grows, each item on its word; the pour' },
+  { id: 'C1b', t0: B.freeze, what: 'Future Sam close (2.2x): frozen mid-pour, he looks into camera, deadpan, 1.5 s; one clink' },
+  { id: 'C2', t0: B.flip, what: 'the NEXT MONTH page flips toward camera, filling the frame' },
   { id: 'D1', t0: q12(B.s15), what: 'TODAY: the page fills with chore blocks' },
   { id: 'D2', t0: 0, what: 'the merge: the cloud sinks, Future Sam slides into Sam, the stack falls into his arms' },
   { id: 'D3', t0: q12(B.worthy - 0.08), what: 'the calendar grid becomes the museum floor plan; push in on the yellow spot' },
@@ -277,15 +281,21 @@ const TODAY_ORDER = [2, 9, 15, 5, 12, 0, 18, 7, 13, 3, 16, 10, 1, 19, 6, 14, 8, 
 function todayBlocks(n) { return TODAY_ORDER.slice(0, clamp(n, 0, TODAY_ORDER.length)).map(i => TODAY_BLOCKS[i]); }
 function board(g, t, o) {
   fill(g, BT.cream);
-  calPage(g, BOARD.L.x, BOARD.L.y, 1, { title: 'TODAY', fill: BT.white, blocks: o.today || [], today: 5 });
+  calPage(g, BOARD.L.x, BOARD.L.y, 1, { title: 'TODAY', fill: BT.white, blocks: o.today || [], today: o.noToday ? null : 5 });
   calPage(g, BOARD.R.x, BOARD.R.y, 1, { title: 'NEXT MONTH', fill: BT.lavenderPale, blocks: [NM_BLOCK] });
   if (o.src != null) BDR.sourceCard(g, 96, 54, Object.assign({}, SRC4, { t: o.src }));
-  if (o.caption) BDR.label(g, 'RESOURCE SLACK = PERCEIVED SPARE CAPACITY', 960, 1004, { role: 'caption', align: 'center', colour: BT.forest, size: 36 });
+  if (o.caption) {   // o.caption: true | 0-1 (the share revealed, left to right: 'RESOURCE SLACK', then the rest)
+    g.save(); if (o.caption !== true) { const r = CAPW(); g.beginPath(); g.rect(0, 900, r.x + r.w * o.caption, 180); g.clip(); }
+    BDR.label(g, 'RESOURCE SLACK = PERCEIVED SPARE CAPACITY', 960, 1004, { role: 'caption', align: 'center', colour: BT.forest, size: 36 }); g.restore();
+  }
 }
-// "the time or money you believe you can spare": next month's empty days brighten, a row per step (on 2s, 4 drawings a row)
+let CAPR = null;   // the caption's box, and the share of it that 'RESOURCE SLACK' takes
+const CAPW = () => CAPR || (CAPR = (() => { const c = probeCtx(), full = BDR.label(c, 'RESOURCE SLACK = PERCEIVED SPARE CAPACITY', 960, 1004, { role: 'caption', align: 'center', size: 36 }),
+  part = BDR.label(c, 'RESOURCE SLACK', 0, 0, { role: 'caption', size: 36 }); return { x: full.x, w: full.w, part: (part.w + 8) / full.w }; })());
+// "the time or money you believe you can spare": next month's empty days brighten, a row per half second (on 2s)
 function spareWash(g, t) {
-  const d = dr(t, q12(B.thinkOf + 0.2)); if (d < 0) return;
-  const rows = Math.min(5, Math.floor(d / 4) + 1), cw = CAL.w / 7, rh = (CAL.h - 114) / 5;
+  const d = dr(t, q12(B.theTime)); if (d < 0) return;
+  const rows = Math.min(5, Math.floor(d / 6) + 1), cw = CAL.w / 7, rh = (CAL.h - 114) / 5;
   g.save(); g.translate(BOARD.R.x, BOARD.R.y); g.fillStyle = BT.white; g.globalAlpha = 0.62;
   for (let day = 1; day <= CAL.days; day++) {
     if (day === NM_BLOCK.day) continue;
@@ -294,12 +304,46 @@ function spareWash(g, t) {
   }
   g.restore();
 }
-function shotB1(t, g) { board(g, t, { src: t >= B.names ? t - B.names : null, caption: t >= q12(B.slack) }); spareWash(g, t); }
+// B1's beats (each on its word; no hold over ~3 s): today's ring, the source card, an arrow from today to next month
+// ("expectation"), the citation underlined ("seven experiments"), the caption in two parts, next month's empty days
+function arrowOn(g, t) {   // TODAY -> NEXT MONTH, plum, drawn on in 3 drawings
+  const d = dr(t, q12(B.expectation)); if (d < 0) return;
+  const k = Math.min(1, (d + 1) / 3), a = { x: 888, y: 520 }, c = { x: 960, y: 440 }, b = { x: 1030, y: 520 }, N = 24;
+  const at = u => ({ x: (1 - u) * (1 - u) * a.x + 2 * u * (1 - u) * c.x + u * u * b.x, y: (1 - u) * (1 - u) * a.y + 2 * u * (1 - u) * c.y + u * u * b.y });
+  g.save(); g.strokeStyle = BT.plum; g.lineWidth = 6; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+  for (let i = 0; i <= N * k; i++) { const p = at(i / N); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); } g.stroke();
+  if (k >= 1) { g.beginPath(); g.moveTo(b.x - 24, b.y - 14); g.lineTo(b.x, b.y); g.lineTo(b.x - 8, b.y - 27); g.stroke(); }
+  g.restore();
+}
+function citeLine(g, t) {   // under the source card, terracotta, 2 drawings
+  const d = dr(t, q12(B.seven)); if (d < 0) return;
+  const r = BDR.sourceCard(probeCtx(), 96, 54, SRC4); if (!r) return;
+  g.fillStyle = BT.terracotta; g.beginPath(); g.roundRect(r.x + 8, r.y + r.h + 8, (r.w - 8) * (d === 0 ? 0.5 : 1), 6, 3); g.fill();
+}
+function shotB1(t, g) {
+  const cap = t >= q12(B.thinkOf) ? true : t >= q12(B.slack - 0.1) ? CAPW().part : false;
+  board(g, t, { src: t >= B.names ? t - B.names : null, caption: cap, noToday: t < q12(B.s13) });
+  arrowOn(g, t); citeLine(g, t); spareWash(g, t);
+}
+// B2's build, a beat on each word (no hold over ~3 s): the rows on "rated"; a pointer under TIME on "spare time", under
+// MONEY on "spare money"; the 5.5 line on "a month from now"; TIME to 8.2 on "more"; MONEY to 7.0 on "both"; the gap
+// between them on "especially time" (the pointer back on TIME); both rows' gain over 5.5 shaded on "general pattern"
+const SX = v => 560 + 1080 * (v - 1) / 9;   // BDR.scale's x for a rating
 function shotB2(t, g) {
-  const t0 = SH.B2.t0;
-  BDR.scale(g, null, { t: t - t0, cues: { caption: 0, axis: B.rated - t0, mid: B.monthFrom - t0, a: B.more - t0, b: B.both - t0, source: 0.17 } });
-  const d = dr(t, q12(B.especially + 0.25));   // "especially time": an underline swipes under TIME (2 drawings)
-  if (d >= 0) { const w = [0.45, 1][Math.min(d, 1)] * 150; g.fillStyle = BT.terracotta; g.beginPath(); g.roundRect(500 - w, 548, w, 9, 4.5); g.fill(); }
+  const t0 = SH.B2.t0, c = x => q12(x) - t0;
+  BDR.scale(g, null, { t: t - t0, cues: { caption: 0, axis: c(B.rated), mid: c(B.monthFrom), a: c(B.more), b: c(B.both), source: 0.17 } });
+  // the shading: "the general pattern" (both rows, one step apart)
+  const dg = dr(t, q12(B.general));
+  if (dg >= 0) { g.save(); g.fillStyle = BT.forest; g.globalAlpha = 0.09;
+    [[520, 8.2], [720, 7.0]].forEach(([y, v], i) => { if (dg >= i * 2) g.fillRect(SX(5.5), y - 46, SX(v) - SX(5.5), 92); }); g.restore(); }
+  // the gap: a dashed guide up from MONEY's 7.0 to the TIME row, the stretch to 8.2 in terracotta
+  const dq = dr(t, q12(B.especially));
+  if (dq >= 0) { g.save(); g.strokeStyle = BT.terracotta; g.lineWidth = 4; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(SX(7.0), 700); g.lineTo(SX(7.0), dq === 0 ? 610 : 540); g.stroke(); g.restore();
+    if (dq >= 1) { g.fillStyle = BT.terracotta; g.fillRect(SX(7.0), 515, (SX(8.2) - 20 - SX(7.0)) * (dq === 1 ? 0.5 : 1), 10); } }
+  // the pointer under the row label: TIME ("spare time"), MONEY ("spare money"), TIME again ("especially")
+  const rows = [[B.spareTime, 548], [B.spareMoney, 748], [B.especially, 548]];
+  let cur = null; for (const r of rows) if (t >= q12(r[0])) cur = r;
+  if (cur && t < q12(B.general)) { const d = dr(t, q12(cur[0])), w = [0.45, 1][Math.min(d, 1)] * 150; g.fillStyle = BT.terracotta; g.beginPath(); g.roundRect(500 - w, cur[1], w, 9, 4.5); g.fill(); }
 }
 function shotB3(t, g) {
   const d = dr(t, q12(B.appointments));
@@ -307,8 +351,11 @@ function shotB3(t, g) {
 }
 
 // ------------------------------------------------------------------ C1: the cloud medium, the lap stack, the pour
-const ITEMS = [['moving', B.movingDay], ['favour', B.favour], ['project', B.project], ['invite_birthday', B.three], ['invite_dinner', B.unrelated],
-  ['invite_wedding', B.invitations], ['books', B.books], ['voucher', B.voucher], ['shoebox', B.shoes]].map(([k, tt]) => [k, q12(tt + 0.08)]);
+// each lands on its word (the noun): the drop's impact drawing (dropIn drawing 2) on the word
+const NOUN = p => { const w = say(14, p).words; return w[w.length - 1].t0; };
+const ITEMS = [['moving', NOUN('the moving')], ['favour', NOUN('another favour')], ['project', NOUN('weekend project')], ['invite_birthday', NOUN('three')],
+  ['invite_dinner', NOUN('unrelated')], ['invite_wedding', NOUN('invitations')], ['books', NOUN('those books')], ['voucher', NOUN('that voucher')],
+  ['shoebox', NOUN('the shoes')]].map(([k, tt]) => [k, q12(tt) - 2 / 12]);
 const STACK_S = 0.42;
 let PROBE_CTX = null; const probeCtx = () => PROBE_CTX || (PROBE_CTX = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d'));
 function lapAt(info, toSet) { const h = toSet(info.hip), st = toSet(info.seat); return { x: h.x + 92 * FS_S / 0.93, y: st.y - 26 * FS_S / 0.93 }; }
@@ -327,9 +374,23 @@ function fsC1(t) {
     const nod = t - last < 3 / 12 && t - last >= 1 / 12;   // a serene nod as each one lands
     return { pose: 'sip', drawing: 0, holdB: 'teapot', mod: nod ? { head: { tilt: 4 } } : undefined, t: t - SH.C1.t0 };
   }
-  return { pose: 'pour', t: t - B.pour0 };
+  // the pour: drawing 0, then 1 held (pouring) to the freeze with a slow nod; 2 the look (C1b); 3 back to the pour (the clink)
+  // (the cup and pot held out past the lap stack, so the pour reads over it)
+  const out = { aF: { h: [0.66, 0.36] }, aB: { h: [1.06, -0.02] } };
+  if (t < B.freeze) { const d = dr(t, B.pour0); return { pose: 'pour', drawing: d < 6 ? 0 : 1, mod: Object.assign({}, out, d >= 6 && Math.floor(d / 8) % 2 ? { head: { tilt: 3 } } : {}) }; }
+  return { pose: 'pour', drawing: t < B.clink ? 2 : 3, mod: out };
 }
 function camC1() { const C = cloudAnchors(), a = POPW.frameOn(C.seat.x + 150, C.seat.y - 90, 1.45); return { x: a.x, y: a.y, scale: 1.45 }; }
+let C1BC = null;
+function camC1b() {   // ~2.2x on Future Sam's head and teacup (the look to camera)
+  if (C1BC) return C1BC;
+  const C = cloudAnchors(), r = EP.probe('futuresam', { seat: C.seat, scale: FS_S, facing: 1, pose: 'pour', drawing: 2, follow: false });
+  const h = P(r.head), a = POPW.frameOn(h.x + 120, h.y + 100, 2.2);
+  return (C1BC = { x: a.x, y: a.y, scale: 2.2 });
+}
+function shotC1b(t, g) {
+  cloudScene(g, t, { cam: camC1b(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: (g2, C, info, toSet) => stackDraw(g2, t, lapAt(info, toSet)) });
+}
 function shotC1(t, g) {
   cloudScene(g, t, { cam: camC1(), fs: fsC1(t), calBlocks: [NM_BLOCK], after: (g2, C, info, toSet) => stackDraw(g2, t, lapAt(info, toSet)) });   // the pour pose carries the tea (no drawn stream)
 }
@@ -342,12 +403,13 @@ function flipBuf() {
   if (!FLIPBUF) { FLIPBUF = Object.assign(document.createElement('canvas'), { width: Math.ceil(PW), height: Math.ceil(PHh) + 20 }); }
   return FLIPBUF;
 }
-const FLIP = [0, 0, 12, 28, 42, 50];   // degrees per drawing: it swings up at the lens; the last fills the frame, then the cut
+// degrees per drawing (on 2s): two flat drawings, then it swings up at the lens, accelerating; the last reaches 50 and fills the frame, then the cut
+const flipDeg = d => { const n = Math.round((q12(B.s15) - B.flip) * 12), u = clamp((d - 2) / Math.max(1, n - 3), 0, 1); return 50 * Math.pow(u, 1.6); };
 function shotC2(t, g) {
   fill(g, SLATE);
   // beneath: this month's page (TODAY), clean
   calPage(g, PAGE.x, PAGE.y, PAGE.k, { title: 'TODAY', fill: BT.white, today: 5 });
-  const d = clamp(dr(t, SH.C2.t0), 0, FLIP.length - 1), th = FLIP[d] * Math.PI / 180;
+  const d = Math.max(0, dr(t, B.flip)), th = flipDeg(d) * Math.PI / 180;
   const buf = flipBuf(), q = buf.getContext('2d');
   q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, buf.width, buf.height);
   q.translate(0, 14); q.scale(PAGE.k, PAGE.k); BDR.calendar(q, 0, 0, CAL.w, CAL.h, { title: 'NEXT MONTH', fill: BT.lavenderPale, ink: BT.forest, first: CAL.first, days: CAL.days, blocks: [NM_BLOCK] });
@@ -447,7 +509,7 @@ function planShoes() {   // the plan's yellow spot in page px
 }
 
 // ------------------------------------------------------------------ the act
-const DRAW = { A1: shotA1, A2: shotA2, A3: shotA3, A4: shotA4, B1: shotB1, B2: shotB2, B3: shotB3, C1: shotC1, C2: shotC2, D1: shotD1, D2: shotD2, D3: shotD3 };
+const DRAW = { A1: shotA1, A2: shotA2, A3: shotA3, A4: shotA4, B1: shotB1, B2: shotB2, B3: shotB3, C1: shotC1, C1b: shotC1b, C2: shotC2, D1: shotD1, D2: shotD2, D3: shotD3 };
 function drawAct(t, g) {
   const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;
   DRAW[shotAt(t).id](t, g);
@@ -480,7 +542,7 @@ function buildCues() {
   C.cue('pour', B.pour0, 'foley', 'tea pouring');
   C.cue('freeze', B.freeze, 'sync', 'Future Sam freezes mid-pour and looks into camera, deadpan; hold 1.5 s (silence under it)');
   C.cue('clink', B.clink, 'foley', 'ONE teacup clink as he goes back to the pour');
-  C.cue('page.flip', SH.C2.t0 + 2 / 12, 'foley', 'the NEXT MONTH page flips toward camera (big paper whoosh)');
+  C.cue('page.flip', B.flip + 2 / 12, 'foley', 'the NEXT MONTH page lifts and swings at the lens, accelerating; the whoosh peaks on the cut to TODAY', { dur: +(q12(B.s15) - B.flip - 2 / 12).toFixed(3) });
   C.cue('blocks.fill', q12(B.thisMonth - 0.17), 'foley', 'TODAY fills with chore blocks, two per drawing (rapid ticks)');
   C.cue('cloud.sink', M.sink, 'foley', 'the cloud sinks and breaks into puffs (soft deflating)');
   C.cue('merge.slide', M.slide, 'sync', 'Future Sam slides into Sam');
