@@ -299,27 +299,36 @@ function shotG3(t, g) { const f = POPW.frameOn(SEAT.x + 170, 845, 3.0); wardrobe
 
 // ------------------------------------------------------------------ F1: the street: World's pavement (§19), low on the walking line
 // Sam strolls in place (screen x F1.x), the pavement scrolls under him at his stride; the front toe meets the lifted slab
-// (the lip, World's anchors.lip: the raised edge on the walking line) on B.toe: the first scuff, a two-drawing hitch.
+// (the lip, World's anchors.lip: the raised edge on the walking line) on B.toe: the first scuff.
+// Characters' P6: stroll_v2 (12 drawings on 2s, every planted foot planted at POPP.stride a drawing) and toe_catch_v2
+// (25: stroll_v2 0-9, 10 THE CATCH: leg F's toe stubs the lip, 11 the hitch, 12 free, 13 lands late, 14 the other foot
+// leaves, 15-24 = stroll_v2 2-11, then stroll_v2 0 again). Its drawing 10 lands on B.toe; the pavement keeps its stride.
 const F1 = { scale: S * 2.2, footY: 720, x: 560, z: 2.2 };   // x: the caught toe lands where F2's cushion keeps the guard in frame
 const F1CAM = { x: 0, y: F1.footY - 930 * F1.z, scale: F1.z };   // the walking line (y 930) two thirds down: railing behind the legs, a strip of road
-const F1ST = POPP.stride('sam', 'stroll', S);                     // place px per drawing
+const F1ST = POPP.stride('sam', 'stroll_v2', S);                  // place px per drawing
+const TC = { n: POPP._POSES.toe_catch_v2.keys.length, katch: 10 };
+function f1Pose(d) {   // F1 drawing d (on 2s from B.s19) -> {pose, drawing}
+  const k = d - (dr(B.toe, B.s19) - TC.katch);   // toe_catch_v2's own drawing
+  if (k < 0) return { pose: 'stroll_v2', drawing: ((k % 12) + 12) % 12 };   // runs into toe_catch_v2 0 (= stroll_v2 0)
+  if (k < TC.n) return { pose: 'toe_catch_v2', drawing: k };
+  return { pose: 'stroll_v2', drawing: (k - TC.n) % 12 };                   // toe_catch_v2 24 (= stroll_v2 11) runs into stroll_v2 0
+}
+const f1Fig = (d, shoes) => Object.assign({ x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, shoes, shoeLaces: 'tied', follow: false }, f1Pose(d));
 const F1LIP = 2400;
 let F1OFF = null;
 function f1Scroll(d) {
-  if (F1OFF == null) {   // the scroll that puts the lip's raised edge under the front toe on B.toe
+  if (F1OFF == null) {   // the scroll that puts the lip's raised edge at leg F's toe on the catch drawing (B.toe)
     const dt = dr(B.toe, B.s19), c = Object.assign(document.createElement('canvas'), { width: 4, height: 4 }).getContext('2d');
     const lip0 = POPW.pavement(c, Object.assign({ scroll: 0, lip: F1LIP }, F1CAM)).anchors.lip;
-    const toe = P(EP.probe('sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: dt % 8, shoes: 'yellow', follow: false }).toeF);
+    const toe = P(EP.probe('sam', f1Fig(dt, 'yellow')).toeF);
     F1OFF = (lip0.x - toe.x) / F1.z - dt * F1ST;
   }
   return d * F1ST + F1OFF;
 }
 function shotF1(t, g) {
-  const d = dr(t, B.s19);
+  const d = dr(t, B.s19), caught = t >= B.toe;
   POPW.pavement(g, Object.assign({ scroll: f1Scroll(d), lip: F1LIP, lw: 2.75 * F1.z }, F1CAM));
-  const caught = t >= B.toe, hitch = caught && t < B.toe + 2 / 12;
-  POPP.figure(g, 'sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: caught ? 'scuffed' : 'yellow', shoeLaces: 'tied',
-    scuff: caught ? 1 + (d % 2) : 0, follow: false, mod: hitch ? { lF: { a: -14 } } : undefined });
+  POPP.figure(g, 'sam', Object.assign(f1Fig(d, caught ? 'scuffed' : 'yellow'), { scuff: caught ? 1 + (d % 2) : 0 }));
 }
 const VAC_HOLD = 16 / 24;   // look_vacancy_v2 exposures 4, 6, 6, 24: drawing 3 (the held one) from local frame 16
 const F2FIX0 = 2 / 24;   // Characters' P7: hat_fix_v3 (from 5 deg, no pop) then look_vacancy_v2; its held drawing starts inside the first 2 s, the last 3 s hold
@@ -328,7 +337,7 @@ let F2C = null;
 function f2Cam() {   // the empty cushion where the scuffed toe was on F1's last frame (zoom 1.05: the guard whole, in frame)
   if (F2C) return F2C;
   const tl = B.ped - 1 / 24, d = dr(tl, B.s19);
-  const r = EP.probe('sam', { x: F1.x, y: F1.footY, scale: F1.scale, facing: 1, pose: 'stroll', drawing: d % 8, shoes: 'scuffed', follow: false });
+  const r = EP.probe('sam', f1Fig(d, 'scuffed'));
   const toe = P(r.toeF), z = 1.05, spot = { x: E01.SHOE_SPOT.x + 34, y: E01.SHOE_SPOT.y - 8 };
   return (F2C = { x: toe.x - spot.x * z, y: toe.y - spot.y * z, scale: z, toe });
 }
