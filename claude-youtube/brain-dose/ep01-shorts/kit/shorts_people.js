@@ -89,6 +89,8 @@
  *   circle_tuesday_v2 0:28, x 520 facing -1. The TUESDAY slip in his far hand (pairHeld = its centre, held.deg), the pen
  *                 rings the word (1-4), he bends and holds it to the guard at (420, 1250) (6-7), then pockets slip and
  *                 pen (8: held.pocket) and stands, nothing held (9).
+ *   carry_pair_v2 the walk 460 -> 770 facing +1 with the pair cradled at his chest (lift_v2 7 -> set_down_v2 0): stroll_v2's
+ *                 12-drawing loop on 2s, 32.5 page px a drawing at .93; pairHeld every drawing.
  *   set_down_v2   34.67 s, x 770 facing -1. From the pair cradled at his chest he crouches and sets it at (664, 1480)
  *                 (CONTACT on 3), lets go, stands for sit_lace (seat x 760). pairHeld on 0-3. 20 frames.
  */
@@ -552,6 +554,19 @@
     X(SAM1, { turn: .4, tuck: .6, head: { tilt: 10, dx: .03 }, expr: 'calm', fr: 6, settle: 1 })] };       // 9 hands at his sides
   HELD.circle_tuesday_v2 = [0, 0, 0, 0, 0, 0, -4, -2, 90].map(d => ({ deg: d })).concat([null]);
   HELD.circle_tuesday_v2[8].pocket = 1;   // 8: going into the pocket (draw it behind him, or not at all)
+
+  // ---- carry_pair_v2 (Look, after lift_v2 7 -> set_down_v2 0): the walk from the lid mark (460) to 770, facing +1, the pair
+  // cradled at his chest as lift_v2 7 (both palms up under the soles). stroll_v2's legs (12 drawings on 2s, planted feet,
+  // stride .11 leg a drawing: POPP.stride('sam', 'carry_pair_v2', .93) = 32.5 page px), its bob carried into the pair.
+  // info.pairHeld = the pair's ground point every drawing (World's 'display' pair unflipped at facing +1: the near hand
+  // under the near shoe, the far hand under the far one, as lift_v2's PAIRC mirrored).
+  const SVP0 = POSES.stroll_v2;
+  const CRP = (j) => { const dy = (.984 + SVP0.keys[j].root[1]) * 318, g = [119.4, -393.5 + dy], nF = add(g, [2 / S01, 6 / S01]), nB = add(g, [34 / S01, -14 / S01]);
+    return { aF: { at: 'aim', ap: nF, ao: [-.34, .04], s: 'relax', b: -1, r: 0, ra: -8, flip: false, hi: 'aim', po: sub(g, nF), z: 'front' },
+      aB: { at: 'aim', ap: nB, ao: [-.34, .04], s: 'relax', b: -1, r: 0, ra: -8, flip: true, hi: 'aim', z: 'back' } }; };
+  NEW.carry_pair_v2 = { loop: true, follow: true, stride: SVP0.stride, keys: SVP0.keys.map((k, j) => {
+    const q = JSON.parse(JSON.stringify(k)); delete q.aF; delete q.aB;
+    return Object.assign(q, { turn: .55, tuck: .65, lean: 3, head: { tilt: 20 + q.head.tilt, dx: .04 }, expr: 'calm' }, CRP(j)); }) };
 
   // ---- S5 set_down_v2 (34.67 s): after the carry, at x 770 now facing -1 (toward the box), the pair cradled at his chest
   // (as lift_v2 6): he crouches and sets it on the floor at (664, 1480), 106 px in front of him (CONTACT on 3), lets go
