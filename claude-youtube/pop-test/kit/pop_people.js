@@ -91,6 +91,8 @@
                   (g, {wrist, fist, angle, H, side}) drawn in page px. Keys may set q.cupTilt, q.potTilt,
                   q.spout (-1 = spout back toward the body).
        hatTilt    the guard's kepi tilt in degrees (0 straight; 4-6 "slightly crooked"; 9 knocked).
+   Blazer fields (the guard's spec): top.badge (brass shield on his left breast) and top.radio (black two-way radio
+       at the belt, short antenna); unset = not drawn. They are what make him read "security", not "doorman".
    Extra info: toeF, toeB (shoe toe tips), propF, propB (stamp face, pen tip, card centre, cup rim, spout tip),
        hatTop, view.
    Poses: turnaround (drawings 0-3: front, three-quarter, profile, back), reach_shoes, retreat, shoe_on, push,
@@ -792,7 +794,10 @@
       skin: '#e3a882', headK: [1.06, .98], face: { nose: 'beak', ear: 1, brow: 2, tache: 'pencil' },
       hair: { type: 'trim', color: '#cfc6b6' },
       hat: { type: 'kepi', color: '#c4553d', band: INK, braid: '#d8a84e', tilt: 0 },
-      top: { type: 'blazer', color: '#c4553d', shirt: '#f6eedc', buttons: '#d8a84e', cuff: '#d8a84e', sleeve: 1, ease: 10, sleeveEase: 6 },
+      // badge + radio: the two "security, not doorman" cues (a brass shield on his left breast, a black two-way radio
+      // clipped at the belt on his right hip, short antenna up), drawn in every view; the badge hides in the back view
+      top: { type: 'blazer', color: '#c4553d', shirt: '#f6eedc', buttons: '#d8a84e', cuff: '#d8a84e', sleeve: 1, ease: 10, sleeveEase: 6,
+        badge: '#d8a84e', radio: '#1e1c24' },
       bottom: { type: 'wide', color: '#2a2f3a', w: [38, 32, 30], cuff: 0, stripe: '#d8a84e', lines: '#15181f' },
       gloves: '#f6eedc',
       shoes: { type: 'lace', color: INK, sole: INK, shade: '#3a3440', lace: '#4a4450', polish: 1 },
@@ -2114,9 +2119,18 @@
         P.line(curve([V[2], atS(S, .1, vx + belly * .5), atS(S, lo + .03, vx + hw * .3)]), .9);
         for (const sb of [.40, .22]) P.shape(circ(...atS(S, sb, vx + 5 + (sb > .3 ? bust * .15 : belly * .4)), Math.max(3, b.sh * .1)), top.buttons || '#D8A84E', .45);
         P.line(seg(atS(S, lo + .24, off + hw * .1), atS(S, lo + .24, off + hw * .5)), .9);
+        // squared up, his hanging sleeves cover the chest sides: the badge drops beside the lapel point to stay in view
+        const tk = clamp((S.turn - .25) / .45, 0, 1);
+        if (top.badge) drawBadge(P, S, T, .54 + .16 * tk, off + ((b.chest + e) * kF + bust - off) * (.28 + .22 * tk), 1 - .42 * S.turn, top.badge);
       } else {
         P.line(curve([atS(S, 1.0, 0), atS(S, .4, 0), atS(S, lo, 0)]), .8);
         P.line(curve([atS(S, 1.0, -ch.neckW * .8), atS(S, .97, 0), atS(S, 1.0, ch.neckW * .8)]), .9);
+      }
+      if (top.radio) {
+        // his right hip (the near side when he faces screen right), inside the hanging sleeve; in profile it slides to
+        // the back of the hip, behind the arm; seen from behind it sits screen right
+        const kB = 1 - .38 * S.turn, tu = S.turn, rw = bk ? hw * .34 : off - (off + hw * kB) * (.34 + .16 * tu + .45 * Math.pow(tu, 6));
+        drawRadio(P, S, T, -.10, rw, bk ? 1 : -1, 1 - .35 * S.turn, top.radio);
       }
     } else if (top.type === 'puffer') {
       drawPuffer(P, g, ch, S);
@@ -2134,6 +2148,25 @@
       P.line(curve([atS(S, hem + .32, (b.hip + 10) * .22), atS(S, hem + .06, (b.hip + 22) * .3)]), .9);
       P.line(curve([atS(S, .76, -b.chest * .9), atS(S, .79, 0), atS(S, .76, b.chest * .9)]), .9);
     }
+  }
+  // the guard's two security cues, in torso px around a spine point (s0 along the spine, w0 across it; kw squeezes
+  // the width as the body turns). Badge: a brass shield with a stamped star. Radio: a black handset, a short
+  // antenna on its outer edge (side -1 | 1), a speaker grille and a knob.
+  function drawBadge(P, S, T, s0, w0, kw, col) {
+    const pt = (dx, dy, c) => { const q = atS(S, s0 + dy / T, w0 + dx * kw); if (c) q.push(1); return q; };
+    const W = 15, H = 18;
+    P.shape(blob([pt(-W / 2, H * .38, 1), pt(0, H * .52, 1), pt(W / 2, H * .38, 1), pt(W * .47, -H * .06), pt(0, -H * .5, 1), pt(-W * .47, -H * .06)]), col, .5);
+    const st = [];
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 1.5 : 3.7; st.push(pt(Math.cos(a) * r, -Math.sin(a) * r + H * .02 - 1)); }
+    P.shape(poly(st, true), '#9a6f2c', 0);
+  }
+  function drawRadio(P, S, T, s0, w0, side, kw, col) {
+    const pt = (dx, dy, c) => { const q = atS(S, s0 + dy / T, w0 + dx * kw); if (c) q.push(1); return q; };
+    const W = 13, H = 22, r = 3, ax = side * W * .26;
+    P.shape([capsule(pt(ax, H / 2 - 2), pt(ax, H / 2 + 11), 1.9, 1.7), circ(...pt(ax, H / 2 + 11.5), 2.5)], col, .4);
+    P.shape(poly([pt(-W / 2 + r, H / 2), pt(W / 2 - r, H / 2), pt(W / 2, H / 2 - r), pt(W / 2, -H / 2 + r), pt(W / 2 - r, -H / 2), pt(-W / 2 + r, -H / 2), pt(-W / 2, -H / 2 + r), pt(-W / 2, H / 2 - r)], true), col, .5);
+    P.shape(poly([pt(-side * W * .3 - 1.6, H / 2), pt(-side * W * .3 + 1.6, H / 2), pt(-side * W * .3 + 1.6, H / 2 + 3), pt(-side * W * .3 - 1.6, H / 2 + 3)], true), col, .35);
+    for (const y of [-H * .12, -H * .26, -H * .40]) P.line(seg(pt(-W * .28, y), pt(W * .28, y)), .7, '#6a6674');
   }
   function drawPrint(gg, S, ch, col) {
     const rnd = mulberry32(ch.seed * 101 + 7), T = S.T, b = ch.body;

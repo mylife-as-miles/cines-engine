@@ -1,0 +1,196 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>05 The museum</title>
+<!-- Environment sheet: the Museum of Someday. Gallery (00:00), the wing (02:22), the floor plan (06:04), the hall
+     (06:19-06:47) and the empty pedestal (07:27). Drawn by POPW (museum, museumWing, museumHall, floorPlan, vitrine)
+     and POPP (the guard, Sam). Render (from ep01/bible/):
+     node ../../../pop-test/tools/shoot.js pages/05_museum.html sheets/05_museum.png 2560 1440 600 -->
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../sheet.js"></script>
+<script>
+(async function () {
+  const g = document.getElementById('c').getContext('2d');
+  await SHEET.ready();
+  try { await POPW.loadEp01Fonts(); await document.fonts.ready; } catch (e) { /* plaques fall back */ }
+  const T = SHEET.T, C = POPW.C, E = POPW.EP01, S = E.SAM_SCALE;
+  const R = SHEET.frame(g, { no: 5, kicker: 'Environment', title: 'The museum', sub: 'the Museum of Someday · sparse line art on forest, a lot of empty field' });
+
+  // ------------------------------------------------------------------ helpers
+  function frame16(x, y, w, fn) {
+    const k = w / 1920, h = 1080 * k;
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); fn(k, x, y); g.restore();
+    g.save(); g.strokeStyle = T.ink; g.globalAlpha = 0.25; g.lineWidth = 1; g.strokeRect(x - 0.5, y - 0.5, w + 1, h + 1); g.restore();
+    return { k, h };
+  }
+  function cap(t, x, y, o) { SHEET.tag(g, t, x, y, Object.assign({ colour: T.ink, size: 15 }, o)); }
+  function sub(t, x, y, w, o) { return SHEET.text(g, t, x, y, w, Object.assign({ size: 16, colour: T.soft, lh: 21 }, o)); }
+  function callout(t, x, y, px, py, o) {          // a crew note on a frame: plum chip + leader to the point
+    o = o || {};
+    g.save(); g.font = `700 13px ${SHEET.SANS}`; if ('letterSpacing' in g) g.letterSpacing = '1.2px';
+    const s = t.toUpperCase(), w = g.measureText(s).width + 18, h = 24, x0 = o.align === 'right' ? x - w : x;
+    if (px != null) {                              // leader from the chip edge nearest the point
+      const sx = Math.max(x0 + 10, Math.min(x0 + w - 10, px)), sy = py < y ? y : py > y + h ? y + h : y + h / 2;
+      const ex = py >= y && py <= y + h ? (px < x0 ? x0 : x0 + w) : sx;
+      SHEET.arrow(g, ex, sy, px, py, { colour: T.plum, lw: 1.5 });
+    }
+    g.fillStyle = T.plum; g.beginPath(); g.roundRect(x0, y, w, h, 4); g.fill();
+    g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(s, x0 + 9, y + h / 2 + 1);
+    g.restore();
+  }
+  const guard = (o) => POPP.figure(g, 'guard', o);
+
+  // ================================================================== A. the gallery, 00:00
+  const A = { x: R.x, y: R.y, w: 960, h: 610 };
+  SHEET.panel(g, A.x, A.y, A.w, A.h, { label: 'Gallery · 00:00 · the opening track' });
+  {
+    const fx = A.x + 20, fy = A.y + 50; let PA;
+    const f = frame16(fx, fy, 920, (k, x, y) => {
+      PA = POPW.museum(g, { x, y, scale: k });
+      const a = PA.anchors.guard;
+      guard({ x: a.x, y: a.y, scale: S * a.scale * k, pose: 'guard_stand', facing: -1 });
+      PA.front();
+    });
+    const k = f.k, P = (px, py) => [fx + px * k, fy + py * k];
+    callout('Five marble panels, veined', P(40, 22)[0], P(40, 22)[1], ...P(190, 160));
+    callout('Ceiling spot per case', P(1240, 22)[0], P(1240, 22)[1], ...P(1344, 118));
+    callout('Plaques · sheet 07 spec', P(250, 1010)[0], P(250, 1010)[1], ...P(520, 760));
+    callout('Rope · ochre brass, terracotta', P(740, 1028)[0], P(740, 1028)[1], ...P(1000, 940));
+    callout('Guard · half Sam', P(1880, 1010)[0], P(1880, 1010)[1], ...P(1640, 900), { align: 'right' });
+    callout('Switch · 00:17', P(1880, 640)[0], P(1880, 640)[1], ...P(1836, 586), { align: 'right' });
+  }
+
+  // ================================================================== B. the hall, 06:19-06:47
+  const B = { x: A.x + A.w + 20, y: R.y, w: 920, h: 610 };
+  SHEET.panel(g, B.x, B.y, B.w, B.h, { label: 'The hall · 06:19 to 06:47 · enormous, echoing, mostly empty' });
+  {
+    const fx = B.x + 20, fy = B.y + 50; let PB;
+    const f = frame16(fx, fy, 880, (k, x, y) => {
+      PB = POPW.museumHall(g, { x, y, scale: k });
+      const a = PB.anchors.guard;
+      guard({ x: a.x, y: a.y, scale: S * a.scale * k, pose: 'look_up', hatTilt: 5, facing: -1 });
+    });
+    const k = f.k, P = (px, py) => [fx + px * k, fy + py * k], a = PB.anchors;
+    callout('Guard · 06:47 · dwarfed, hat 5° off', P(820, 790)[0], P(820, 790)[1], a.guard.x, a.guard.y + 4 * k);
+    callout('The shoes · the only yellow', P(1240, 250)[0], P(1240, 250)[1], a.shoes.x + 4, a.shoes.y - 10 * k);
+    const ex = a.exhibits;
+    const nb = ex.find(e => e.name === 'notebook'), tk = ex.find(e => e.name === 'ticket'), cv = ex.find(e => e.name === 'conversation'), hb = ex.find(e => e.name === 'hobby');
+    callout('Blank notebook', P(60, 900)[0], P(60, 900)[1], nb.item.x, nb.item.y);
+    callout('The Conversation · two empty seats', P(60, 960)[0], P(60, 960)[1], cv.x, cv.y - 40 * k);
+    callout('Mock ticket · illustrative', P(1880, 960)[0], P(1880, 960)[1], tk.item.x + 10, tk.item.y, { align: 'right' });
+    callout('Hobby supplies, sealed', P(1880, 900)[0], P(1880, 900)[1], hb.item.x + 4, hb.item.y, { align: 'right' });
+    void f;
+  }
+
+  // ================================================================== C. 9:16 re-staging
+  const Cp = { x: B.x + B.w + 20, y: R.y, w: R.x + R.w - (B.x + B.w + 20), h: 610 };
+  SHEET.panel(g, Cp.x, Cp.y, Cp.w, Cp.h, { label: '9:16 · re-staged' });
+  {
+    const th = 500, k = th / 1920, tw = 1080 * k, tx = Cp.x + 20, ty = Cp.y + 52;
+    g.save(); g.beginPath(); g.rect(tx, ty, tw, th); g.clip();
+    const P = POPW.museum(g, { x: tx, y: ty, scale: k, portrait: true });
+    const a = P.anchors.guard;
+    guard({ x: a.x, y: a.y, scale: S * a.scale * k, pose: 'guard_stand', facing: -1 });
+    P.front();
+    g.fillStyle = 'rgba(27,24,32,0.30)'; g.fillRect(tx, ty, tw, 240 * k); g.fillRect(tx, ty + 1500 * k, tw, 420 * k);
+    g.fillStyle = 'rgba(27,24,32,0.18)'; g.fillRect(tx + 950 * k, ty + 1000 * k, 130 * k, 500 * k);
+    g.strokeStyle = '#FAF6EC'; g.globalAlpha = 0.6; g.setLineDash([5, 5]); g.lineWidth = 1; g.strokeRect(tx + 60 * k, ty + 240 * k, 890 * k, 1260 * k);
+    g.restore();
+    g.save(); g.strokeStyle = T.ink; g.globalAlpha = 0.25; g.strokeRect(tx - 0.5, ty - 0.5, tw + 1, th + 1); g.restore();
+    const nx = tx + tw + 20, nw = Cp.x + Cp.w - nx - 16;
+    SHEET.notes(g, nx, Cp.y + 72, nw, [
+      'One bay under an arch: the shoes alone.',
+      'Case and plaque at 1.32x, inside the text-safe box.',
+      'Rope below, guard by the post, clear of the right rail.',
+      'Bottle and notebook leave the shot.',
+      '{portrait: true}',
+    ], { size: 15 });
+  }
+
+  // ================================================================== D. the wing, 02:22-02:36
+  const D = { x: R.x, y: R.y + 610 + 20, w: 1000, h: R.h - 630 };
+  SHEET.panel(g, D.x, D.y, D.w, D.h, { label: 'The wing · 02:22 · four build stages, one per dry phrase' });
+  {
+    const fw = 226, gap = 12, fy = D.y + 50, st = [
+      ['0 · "Nothing has changed."', 'The case alone.'],
+      ['1 · "Not the material."', 'Setting-out lines, bases, scaffold; the drill rattles.'],
+      ['2 · "Not the stitching."', 'Columns and architrave, two scaffolds.'],
+      ['3 · "Not even the price."', 'Pediment and cornice; rope; guard ushers the crew out.'],
+    ];
+    st.forEach(([t, d], i) => {
+      const x = D.x + 20 + i * (fw + gap);
+      frame16(x, fy, fw, (k, X, Y) => {
+        const P = POPW.museumWing(g, { x: X, y: Y, scale: k, stage: i });
+        const a = P.anchors;
+        (a.workers || []).forEach((w, j) => POPW.standIn(g, w.x, w.y, 540 * S * k, { kind: 'worker', facing: j ? -1 : 1 }));
+        if (i === 3) guard({ x: a.guard.x, y: a.guard.y, scale: S * k, pose: 'usher', facing: 1 });
+        P.front();
+      });
+      cap(t, x, fy + 127 + 26, { colour: T.plum, size: 13 });
+      sub(d, x, fy + 127 + 48, fw, { size: 15, lh: 19 });
+    });
+    SHEET.notes(g, D.x + 20, D.y + 50 + 127 + 110, D.w - 40, [
+      'POPW.museumWing(g, {stage: 0-3}). The case and the pair never move: SHOE_SPOT is the same pixel in every stage.',
+      'Hold each stage through its 1.5 s gap; cut on the phrase. Workers are dashed staging marks until the crew is cast.',
+      'Drill and bucket in moss, well away from the shoes. The NOT TODAY stamp gag plays after stage 3.',
+    ], { size: 16 });
+  }
+
+  // ================================================================== E. the floor plan, 06:04
+  const Ep = { x: D.x + D.w + 20, y: D.y, w: 480, h: D.h };
+  SHEET.panel(g, Ep.x, Ep.y, Ep.w, Ep.h, { label: 'Calendar to floor plan · 06:04' });
+  {
+    const ph = 140, pw = Math.round(ph * 1.29), xs = [Ep.x + 20, Ep.x + 20 + pw + 40], ys = [Ep.y + 64, Ep.y + 64 + ph + 40];
+    const t = ['0 · the month, chores', '1 · lines thicken', '2 · rooms, doors', '3 · cases, the pair'];
+    [0, 1, 2, 3].forEach(i => {
+      const x = xs[i % 2], y = ys[Math.floor(i / 2)];
+      POPW.floorPlan(g, x, y, pw, ph, { stage: i });
+      cap(t[i], x, y + ph + 22, { colour: T.plum, size: 13 });
+    });
+  }
+
+  // ================================================================== F. the empty pedestal, 07:27
+  const Fp = { x: Ep.x + Ep.w + 20, y: D.y, w: 460, h: D.h };
+  SHEET.panel(g, Fp.x, Fp.y, Fp.w, Fp.h, { label: 'Last shot · 07:27 · the empty pedestal' });
+  {
+    const fw = Fp.w - 40, fy = Fp.y + 50, Z = 2, fr = POPW.frameOn(1010, 700, Z);
+    frame16(Fp.x + 20, fy, fw, (k, X, Y) => {
+      const P = POPW.museum(g, { x: X + fr.x * k, y: Y + fr.y * k, scale: fr.scale * k, shoes: false, shoeGlass: 0, rope: false });
+      guard({ x: X + (960 + (1180 - 1010) * Z) * k, y: Y + (540 + (990 - 700) * Z) * k, scale: S * Z * k, pose: 'hat_fix', hatTilt: 5, facing: -1 });
+      P.front();
+    });
+    SHEET.notes(g, Fp.x + 20, fy + 1080 * fw / 1920 + 34, Fp.w - 40, [
+      'Match cut from the scuffed toe. Case glass off, velvet dented where the pair stood.',
+      'Guard fixes his hat (5°), looks at the vacancy. Hold 3 s.',
+      'POPW.museum(g, {shoes: false, shoeGlass: 0})',
+    ], { size: 16 });
+  }
+
+  // ================================================================== G. scale chart
+  const G = { x: Fp.x + Fp.w + 20, y: D.y, w: R.x + R.w - (Fp.x + Fp.w + 20), h: D.h };
+  SHEET.panel(g, G.x, G.y, G.w, G.h, { label: 'Scale · 1080p, one scale' });
+  {
+    const bx = G.x + 20, by = G.y + 50, bw = G.w - 40, bh = 280, k = 0.4, gy = by + bh - 22;
+    g.fillStyle = C.bottle; g.fillRect(bx, by, bw, bh);
+    g.save(); g.strokeStyle = C.white; g.lineWidth = 1.5; g.beginPath(); g.moveTo(bx, gy); g.lineTo(bx + bw, gy); g.stroke(); g.restore();
+    const vx = bx + 90;
+    const v = POPW.vitrine(g, vx, gy, k, { h: E.PLINTH_H, w: 220, cushion: true, line: 'white', fill: C.bottle, lw: 1.3,
+      contents: (g2, lw) => { POPW.shoes(g2, 0, 3, 1, { lw }); } });
+    const sm = POPP.figure(g, 'sam', { x: bx + 205, y: gy, scale: S * k, pose: 'turnaround', drawing: 1 });
+    const gm = guard({ x: bx + 290, y: gy, scale: S * k, pose: 'guard_stand', facing: -1 });
+    const line = (y, t, left) => {
+      g.save(); g.strokeStyle = '#F6EEDC'; g.globalAlpha = 0.55; g.setLineDash([5, 5]); g.lineWidth = 1; g.beginPath(); g.moveTo(bx + 6, y); g.lineTo(bx + bw - 6, y); g.stroke(); g.restore();
+      g.save(); g.fillStyle = '#F6EEDC'; g.font = `700 11px ${SHEET.SANS}`; g.textAlign = left ? 'left' : 'right'; g.fillText(t, left ? bx + 6 : bx + bw - 6, y - 4); g.restore();
+    };
+    line(sm.top, 'SAM 564');
+    line(gm.hatTop ? gm.hatTop[1] : gm.top, 'GUARD 274');
+    line(v.top.y, 'PLINTH 299', true);
+    sub('1080p px at SAM_SCALE 0.93. Plinth top 299 sits just above the kepi (274): he places things on tiptoe. Case 498, pair 121 long.', bx, by + bh + 24, bw, { size: 15, lh: 19 });
+  }
+
+  SHEET.done();
+})();
+</script>
+</body></html>

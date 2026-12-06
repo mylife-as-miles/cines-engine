@@ -146,7 +146,7 @@
  *   shoe {view:'side'|'threeQuarter'|'front'|'top'|'sole', battered, scuff (Look: 2-drawing ink mark at 60%, ~10 px
  *        at s = 1, alternates on twos with t; scuffFrame 0|1), foot (sock + trouser stub, side view), bow:false}
  *        s = 1: 121 px long (POPP Sam at scale S wears s = S * EP01.SAM_SHOE). -> {toe, heel, ankle, collar, laces, top}
- *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the far one), t}
+ *   shoes {pose:'display'|'box'|'side'|'top'|'sole'|'kicked', battered, scuff (on the LEFT shoe = the near one, as POPP leg F), t}
  *        'display' is THE pose: the museum case, the box, the 06:47 match cut. -> {left, right, scuff}
  *   batteredShoes {pose:'kicked'}   shoeBox {lid 0 closed .. 1 open (hinged at the back), contents 'shoes'|'battered'|
  *        'empty'|fn, tissue, part 'back'|'front'|'all', colour} no logo -> {inside (where the pair stands), lidFront,
@@ -1928,7 +1928,7 @@
   const SCUFF_D = [['M -5 -1 Q -1 -3.2 4.5 -1.8', 'M -2.5 1.6 L 2 0.9'], ['M -5 -1.6 Q 0 -2.6 5 -1', 'M -1.6 1.4 L 2.6 1.7']];
   function shoeCols(o) {
     const b = !!o.battered;
-    return { up: col(o.colour, b ? 'worn' : 'shoe'), shade: col(o.shade, b ? 'wornShade' : 'shoeShade'), sole: col(o.sole, b ? 'wornSole' : 'shoeShade'), lace: col(o.lace, b ? 'wornSole' : 'shoe') };
+    return { up: col(o.colour, b ? 'worn' : 'shoe'), shade: col(o.shade, b ? 'wornShade' : 'shoeShade'), sole: col(o.sole, b ? 'wornSole' : 'shoeShade'), lace: col(o.lace, b ? 'wornSole' : 'black') };   // ink laces (Characters' 01: the pair on Sam's feet)
   }
   function epLace(g, d, c, lw) { g.save(); g.lineCap = 'round'; g.lineWidth = lw * 1.7; g.strokeStyle = C.black; g.stroke(pth(d)); g.lineWidth = lw * 0.75; g.strokeStyle = c; g.stroke(pth(d)); g.restore(); }
   // the scuff: a 2-drawing ink mark at 60%, about 10 px at s = 1 (Look's spec); frame alternates on twos with t
@@ -1950,7 +1950,7 @@
     }
     // the foot: sock + trouser stub (side view only), drawn behind the shoe
     if (o.foot && view === 'side') {
-      epShape(g, 'M -55 -38 C -54 -62 -51 -84 -49 -104 L -15 -104 C -16 -82 -17 -58 -11 -36 Q -32 -31 -55 -38 Z', col(o.sock, 'white'));
+      epShape(g, 'M -55 -38 C -54 -62 -51 -84 -49 -104 L -15 -104 C -16 -82 -17 -58 -11 -36 Q -32 -31 -55 -38 Z', col(o.sock, '#CFC8BC'));   // Sam's oatmeal socks
     }
     epShape(g, worn ? worn.sole : V.sole, cl.sole);
     epShape(g, worn ? worn.up : V.up, cl.up);
@@ -1970,11 +1970,11 @@
     if (V.eyelets) for (const e of V.eyelets) { g.beginPath(); g.arc(e[0], e[1], 1.3, 0, TAU); g.fillStyle = cl.shade; g.fill(); g.lineWidth = lw * 0.45; g.stroke(); g.lineWidth = lw; }
     for (const d of V.laces || []) epLace(g, d, cl.lace, lw);
     if (V.bow && o.bow !== false) {
-      for (const L of V.bow.loops) { g.beginPath(); g.ellipse(L[0], L[1], L[2], L[3], L[4], 0, TAU); g.fillStyle = cl.lace; g.fill(); g.lineWidth = lw * 0.6; g.stroke(); }
+      for (const L of V.bow.loops) { g.beginPath(); g.ellipse(L[0], L[1], L[2], L[3], L[4], 0, TAU); g.fillStyle = cl.up; g.fill(); g.save(); g.lineWidth = lw * 1.3; g.strokeStyle = cl.lace; g.stroke(); g.restore(); }   // lace loops: rings of ink
       if (worn && worn.lace) epLace(g, worn.lace, cl.lace, lw); else for (const d of V.bow.ends) epLace(g, d, cl.lace, lw);
     }
     if (o.foot && view === 'side') {
-      epShape(g, 'M -61 -128 L -57 -84 Q -32 -78 -7 -84 L -3 -128 Z', col(o.trouser, '#46505E'));
+      epShape(g, 'M -61 -128 L -57 -84 Q -32 -78 -7 -84 L -3 -128 Z', col(o.trouser, '#3D3F45'));   // his charcoal trousers
       epStroke(g, 'M -56.6 -92 Q -32 -86.5 -7.4 -92', { w: lw * 0.55, alpha: 0.5 });
     }
     return V.a;
@@ -1993,10 +1993,12 @@
   function drawPair(g, o, lw) {
     const P = PAIR[o.pose] || PAIR.display, f = P.far, nr = P.near || [0, 0];
     g.save(); g.translate(f[0], f[1]); if (f[4]) g.rotate(f[4]); g.scale(f[5] ? -f[2] : f[2], f[2] * (f[3] || 1));
-    const aFar = drawShoe(g, P.view, Object.assign({}, o, { scuff: o.scuff, highlight: o.highlight }), lw / f[2]); g.restore();
+    // toes point screen right, so we see the pair from his left: the near shoe is the LEFT one, and it takes the scuff
+    // (POPP: leg F, his left when he walks screen right)
+    const aFar = drawShoe(g, P.view, Object.assign({}, o, { scuff: false }), lw / f[2]); g.restore();
     g.save(); g.translate(nr[0], nr[1]); if (P.nearRot) g.rotate(P.nearRot);
-    const aNear = drawShoe(g, P.view, Object.assign({}, o, { scuff: false }), lw); g.restore();
-    return { left: shoeAnchors(aFar, f[0], f[1], f[2], f[3]), right: shoeAnchors(aNear, nr[0], nr[1], 1), scuff: (SHOE_V[P.view].scuff ? ptA(SHOE_V[P.view].scuff, f[0], f[1], f[2], f[3]) : null) };
+    const aNear = drawShoe(g, P.view, Object.assign({}, o, { scuff: o.scuff, highlight: o.highlight }), lw); g.restore();
+    return { left: shoeAnchors(aNear, nr[0], nr[1], 1), right: shoeAnchors(aFar, f[0], f[1], f[2], f[3]), scuff: (SHOE_V[P.view].scuff ? ptA(SHOE_V[P.view].scuff, nr[0], nr[1], 1) : null) };
   }
 
   // ------------------------------------------------------------------ the shoe box (no logo), oblique from front-right-above
@@ -2737,11 +2739,29 @@
     museum: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumWing: { bg: 'bottle', ink: 'white', accent: 'tomato' }, museumHall: { bg: 'bottle', ink: 'white', accent: 'tomato' },
     wardrobe: { bg: 'sky', ink: 'white', accent: 'cream' }, bedroomToday: { bg: 'sky', ink: 'white', accent: 'cream' },
   });
-  const wardrobePlace = makePlace('wardrobe', { back: wardrobeBack, front: wardrobeFront, portrait: true });
+  // makePlace maps an anchor point to page px but not the points nested inside it (a case's item and plaque, the
+  // box's grips); the Ep01 places map those too, so every anchor they return is in page px.
+  function epPlace(name, def) {
+    const fn = makePlace(name, def);
+    return function (g, opts) {
+      const res = fn(g, opts), o = opts || {}, k = o.scale || 1, x = o.x || 0, y = o.y || 0;
+      const map = p => { const q = Object.assign({}, p); q.x = x + p.x * k; q.y = y + p.y * k; if (q.w != null) q.w *= k; if (q.h != null) q.h *= k; if (q.scale != null) q.scale *= k; if (q.top != null) q.top = y + p.top * k; return q; };
+      const walk = (n, inside) => {
+        if (n == null || typeof n !== 'object') return n;
+        if (Array.isArray(n)) return n.map(v => walk(v, inside));
+        const pt = typeof n.x === 'number' && typeof n.y === 'number', out = inside && pt ? map(n) : Object.assign({}, n);
+        for (const kk in out) if (out[kk] && typeof out[kk] === 'object') out[kk] = walk(n[kk], inside || pt);
+        return out;
+      };
+      res.anchors = walk(res.anchors, false);
+      return res;
+    };
+  }
+  const wardrobePlace = epPlace('wardrobe', { back: wardrobeBack, front: wardrobeFront, portrait: true });
   Object.assign(places, {
-    museum: makePlace('museum', { back: museumBack, front: museumFront, portrait: true }),
-    museumWing: makePlace('museumWing', { back: wingBack, front: wingFront }),
-    museumHall: makePlace('museumHall', { back: hallBack }),
+    museum: epPlace('museum', { back: museumBack, front: museumFront, portrait: true }),
+    museumWing: epPlace('museumWing', { back: wingBack, front: wingFront }),
+    museumHall: epPlace('museumHall', { back: hallBack }),
     wardrobe: wardrobePlace,
     // the 06:47 match cut: the wardrobe set framed close on SHOE_SPOT (same zoom as the museum hold), box open
     bedroomToday: function (g, opts) {
