@@ -182,7 +182,7 @@ door_shut       the brain's EXIT door swinging shut: earshot door/shut
 splash          the phone into the sink: earshot splash/plunge and two small bubbles
 photocopier     the photocopier spitting out speeches: earshot shredder/paper, its middle 2.4 s (heard as a photocopier)
 heart_pound     the walk back, heart pounding: One Too Many's beat (CC0) five times, 0.58 s apart
-clock_whir      the clock whirring down from 1:00 to 0:00 (One Too Many's tick and tock, easing out over 1.36 s)
+clock_whir      the clock whirring down from 1:00 to 0:00 (One Too Many's tick and tock, seven over 0.91 s)
 trap_snap       the trap's cage door snapping shut over the mic: earshot lock/latch over a soft thud
 
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
@@ -1405,12 +1405,13 @@ def fewwords(W):
     for k in range(8): place(y, onset(t1 if k % 2 == 0 else k1, 0.3), k * 0.5 + 0.005)
     W('clock_tick_loop', y, "One Too Many's tick1 and tock1 alternating, eight, 0.5 s apart: a 4.0 s loop", OTM_TICK, 'CC0')
 
-    # ---- the soft bell at 0:00: one small bell on E-flat6 with a little room
-    y = np.zeros(int(2.2 * SR))
-    place(y, bell(EB6, 1.8, 2.2, ((1, 1, 1), (2.76, 0.32, 2.2), (5.40, 0.12, 3.5), (8.93, 0.05, 5.0), (0.5, 0.15, 0.8))), 0.0)
+    # ---- the soft bell at 0:00: one small bell on E-flat6 with a little room. Preview 2 lands 0:00 on "zero" (180.43 s),
+    # 0.27 s before "seconds.", so the bell dies fast: 13 dB down by 0.3 s, 26 dB by 0.6 s (it decayed over 1.9 s before)
+    y = np.zeros(int(1.3 * SR))
+    place(y, bell(EB6, 1.1, 5.0, ((1, 1, 1), (2.76, 0.32, 1.8), (5.40, 0.12, 2.6), (8.93, 0.05, 3.5), (0.5, 0.12, 0.9))), 0.0)
     place(y, bp(rng(3).standard_normal(int(0.004 * SR)), 2000, 8000) * 0.3, 0.0)
-    W('clock_bell', fade(tail_trim(room(y, 0.6, 0.2)), 0.0005, 0.3),
-      'a small bell on E-flat6 (partials 1, 2.76, 5.40, 8.93 and 0.5), a 4 ms strike, a 0.6 s room')
+    W('clock_bell', fade(tail_trim(room(y, 0.3, 0.15)), 0.0005, 0.15),
+      'a small bell on E-flat6 (partials 1, 2.76, 5.40, 8.93 and 0.5), a 4 ms strike, dying in 0.6 s, a 0.3 s room')
 
     # ---- microphone feedback: a mic bump, then a howl on E-flat7 swelling in 0.55 s (5.5 Hz wobble, soft-clipped),
     # cut off as if the MC pulled the mic away
@@ -1474,17 +1475,15 @@ def fewwords(W):
     W('heart_pound', fade(y, 0.002, 0.2), "One Too Many's beat five times, 0.58 s apart, low-passed at 1.8 kHz",
       'otm/beat: "heartbeat-80bpm.wav" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/', 'CC0')
 
-    # ---- the clock whirring down from 1:00 to 0:00 in 1.36 s (preview 1: its digits ease out, 0:27 at 0.68 s, 0:04 at
-    # 1.10 s): a tick as the readout drops (remaining = 60 (1 - u)^1.5), never closer than 90 ms, tick and tock
-    # alternating, the last on 0:00 at 1.36 s. Closer ticks (35 or 60 ms) read as a drum roll; these read 97 % "a
-    # roulette wheel clicking, slowing to a stop"
-    T0 = 1.36; ts = [T0 * (1 - (n / 60) ** (1 / 1.5)) for n in range(59, -1, -1)]; keep = []
-    for t_ in ts:
-        if not keep or t_ - keep[-1] >= 0.09: keep.append(t_)
-    keep[-1] = T0; y = np.zeros(int(1.45 * SR))
+    # ---- the clock whirring down from 1:00 to 0:00. Preview 2 (film/seq/Q09): it un-pauses 0.45 s after "Back to the
+    # wedding" and the readout falls 60 -> 0 on an inOutSine over 0.91 s, landing on "zero", where the bell takes over.
+    # A tick each 7.5 s of readout (eight steps, the last one left to the bell): seven ticks, 73-94 ms apart in the
+    # middle, slower at both ends, tick and tock alternating. (Ticks 35 ms apart read as a drum roll.)
+    T0 = 0.91; keep = [T0 * np.arccos(1 - 2 * n / 8) / np.pi for n in range(1, 8)]
+    y = np.zeros(int(T0 * SR))
     for k, t_ in enumerate(keep): place(y, onset(t1 if k % 2 == 0 else k1, 0.12), t_)
-    W('clock_whir', fade(y, 0.001, 0.05), f"One Too Many's tick1 and tock1, {len(keep)} of them easing out over 1.36 s "
-      '(as the readout drops from 1:00 to 0:00, at least 90 ms apart)', OTM_TICK, 'CC0')
+    W('clock_whir', fade(y, 0.001, 0.02), f"One Too Many's tick1 and tock1, {len(keep)} of them over 0.91 s, quick in the middle "
+      '(as the readout falls from 1:00 to 0:00 on an ease in and out)', OTM_TICK, 'CC0')
 
     # ---- the trap's cage door snapping shut over the mic: a metal latch over the library's soft thud (a chain rattle
     # after it read as glass breaking)
