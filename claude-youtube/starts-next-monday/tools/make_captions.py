@@ -1,20 +1,21 @@
 """Build the captions and the chapter list from the narration's word times.
 
-  python3 tools/make_captions.py           -> publish/your_mum_discovers_whatsapp.en.srt and .vtt,
-                                              publish/chapters.txt (and the chapter lines in publish/description.md)
+  python3 tools/make_captions.py           -> publish/captions.srt and .vtt, publish/chapters.txt
+                                              (and the chapter lines in publish/description.md)
   python3 tools/make_captions.py --check   -> the same checks, nothing written
+  python3 tools/make_captions.py --check --list   -> and every caption with its times and its words' times
 
 Text comes from publish/captions.txt (one caption per line, " / " for a line break); times come from
 audio/vo/words.json (the narration's clock, written by tools/vo_edit.py), so after any change run vo_edit.py,
 then this.
 
 Whisper's artefacts are cleaned before matching: a word repeated where its windows overlapped (same word,
-starting before the previous one ends) is dropped, the second half of a split hyphenated word ("9 -minute")
-becomes a word of its own (captions are matched with hyphens read as spaces, so "nine-minute" is two words),
-FIXES rewrites single words to the captions' spelling and numbers, and SPOKEN corrects what it misheard (each
-checked by ear with Whisper medium.en on the whole take and on clips; see SPOKEN). A SPOKEN entry whose heard
-words are no longer in words.json (because vo_edit.py was fixed) is skipped with a note; one found more than
-once stops the tool.
+starting before the previous one ends) is dropped, a hyphenated word becomes two words, its span shared by
+length ("color-coded"; the second half of a split one, "9 -minute", becomes a word of its own), because
+captions are matched with hyphens read as spaces ("ten-minute" is two words), FIXES rewrites single words to
+the captions' spelling and numbers, and SPOKEN corrects what it misheard (each checked by ear; see SPOKEN). A
+SPOKEN entry whose heard words are no longer in words.json (because vo_edit.py was fixed) is skipped with a
+note; one found more than once stops the tool.
 
 Timing: a caption starts on its first word and ends on its last word's end (held END_HOLD longer where there
 is room), clipped to the next caption's start. Whisper's word starts drift by up to 0.3 s around pauses, so
@@ -22,8 +23,9 @@ each start is checked against the narration itself: if the caption starts in a s
 the voice that follows; if it starts inside the voice, it moves back to LEAD before where that stretch of voice
 began after a silence (never onto the previous word; at most SNAP_LATER later or SNAP_MAX earlier). A caption shorter than MIN_DUR
 then borrows time: first by starting the next caption a little later (never past its first word), then by
-starting a little earlier. The checks: no overlaps, every caption at least MIN_DUR, at most two lines of at
-most MAX_LINE characters; chapters start at 0:00, each on the second its first word's voice begins (checked
+starting a little earlier. The checks: no overlaps, every caption at least MIN_DUR and at most MAX_CPS
+characters a second, at most two lines of at most MAX_LINE characters, and every character line (QUOTED)
+inside quotation marks; chapters start at 0:00, each on the second its first word's voice begins (checked
 against the narration like the captions), and last at least 10 s.
 Stdlib, plus numpy for the onset check (skipped with a note if numpy or out/vo/narration.wav is missing).
 """
@@ -34,10 +36,11 @@ WORDS = os.path.join(ROOT, 'audio', 'vo', 'words.json')
 NARRATION = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
 PUB = os.path.join(ROOT, 'publish')
 TEXT = os.path.join(PUB, 'captions.txt')
-BASE = os.path.join(PUB, 'your_mum_discovers_whatsapp.en')
+BASE = os.path.join(PUB, 'captions')
 
 MIN_DUR = 1.2          # s, shortest caption
 MAX_LINE = 42          # characters per line
+MAX_CPS = 20.0         # characters a second (spaces and line breaks not counted), the most a caption may ask
 MAX_LINES = 2
 MAX_SHIFT = 0.3        # s, most a caption may lend to a short neighbour
 END_SCREEN = 8.0       # s of end screen after the last word (the video is narration + 8 s)
@@ -48,53 +51,38 @@ SNAP_LATER = 0.6       # s, the most it moves later (Whisper's starts run up to 
 END_HOLD = 0.4         # s, a caption stays this long after its last word when the next one is not due
 SILENT_DB, VOICE_DB = -50.0, -45.0   # dBFS per 10 ms; the take's floor is about -62, speech -10 to -30
 
-# Single words, on the whole token: British spelling, as the title "Your Mum" (vo_edit.py already writes "mum"
-# for Whisper's "mom"), and numbers one to ten in words ("Message three", the step "Three.", "ten people",
-# "nine minutes", "nine-minute"). "40 seconds" and "1998" stay figures.
-FIXES = [(r'^neighbor', 'neighbour'),
-         (r'^3(?=\W*$)', 'three'),
+# Single words, on the whole token. British spelling, as the series' captions ("Mum", "neighbour",
+# "travelled"): Whisper writes the American "color-coded" and "pajamas" (the same sounds). Numbers one to ten in
+# words ("wakes up at five", "ten pages", "the alarm rings at five", "wake up at nine", "ten minutes"); "14 domain
+# names" and "40 videos" stay figures.
+FIXES = [(r'^color', 'colour'),
+         (r'^pajamas', 'pyjamas'),
+         (r'^5(?=\W*$)', 'five'),
          (r'^9(?=\W*$)', 'nine'),
          (r'^10(?=\W*$)', 'ten')]
 
 # (what words.json has, what is said, times for the said words or None, how we know). With None, the times
 # carry over word for word when the counts match, else the heard span is shared out by length. The heard
-# words must occur exactly once. Checked by ear with Whisper medium.en: on the whole take (28 s windows, as
-# small.en was run) and on a clip around each doubtful word, and scored against candidate wordings (the
-# model's log-probability of each text given the clip).
-#
-# Checked and left as Whisper wrote them (medium.en on the whole take agrees with small.en word for word, apart
-# from its spellings "mom", "6", "10", "4", "9"; and on clips, the wording scored first): "It is a picture"
-# (not "It's": -0.37 against -4.28), "That is the first 40 seconds" (-0.30 against -3.82), "it is going to be
-# big" (-0.54 against -4.56), "maths" (-1.98 against "math" -2.45), "Everything? Everything." (a question, then
-# an answer), "That was it. That was the emergency." (statements, -0.30 against -11.07 as questions), and
-# "Okay, bye, bye, bye, bye, bye": five byes, as spoken (medium.en writes "bye-bye-bye-bye-bye"; five scores
-# -4.89, four -5.83, six -11.04). "Mum" is the title's spelling; both models write "Mom", their prior.
-SPOKEN = [
-    ('no high, just', 'no hi, just', None,
-     'both small.en and medium.en write "no high", and on the clip 78.2-82.6 medium.en scores "no high" (-3.45) '
-     'over "no hi" (-5.74): the same sound, and the models\' prior for the spelling. Far behind are "no hey" '
-     '(-13.0) and "no hello" (-14.7), so the word is that sound. It is the third thing the message lacks ("no '
-     'question mark, no reason, no hi"): the greeting. The times carry over'),
-    ('One word. Okay. Four minutes.', 'One word. OK. Four minutes.', None,
-     'spelling: the message Mum sends after four minutes of typing is "two letters", as the narrator says next, '
-     'so it is captioned as she typed it, "OK". The word spoken is the same'),
-]
+# words must occur exactly once.
+SPOKEN = []
+
+# The lines the narrator voices for a character: each must sit inside quotation marks in captions.txt (checked).
+# The brain (Q03) and Monday you (Q08); everything else is the narrator's own voice.
+QUOTED = ['Today is not a real Monday.', 'The week has already started badly.', "Let's do next Monday.",
+          'Finally.']
 
 # (title, words the chapter starts on; searched after the previous chapter's start). First is always 0:00.
 # Titles from the end of design/SEQUENCES.md; each starts on the floor of the second its first word's voice
-# begins, so no word is missed. "Message five: typing" starts on "Message five" (152.3 s), not at 2:30 as
-# SEQUENCES lists: the words at 2:30, "Anyway, call me", are the voice note's last line, in the chapter
-# before. "Keep one" starts on its own words (227.7 s), as SEQUENCES lists.
-CHAPTERS = [('Mum discovers the app', None),
-            ('Message one: the rose', 'Message one six in the morning'),
-            ('Message two: the forward', 'Message two a forwarded health tip'),
-            ('Message three: call me', 'Message three This is the dangerous one'),
-            ('A quick pause', 'Quick pause'),
-            ('Message four: the voice note', 'Okay back to it because the final boss'),
-            ('Message five: typing', 'Message five Mum is typing'),
-            ('Let me translate', 'But now let me translate'),
-            ('Three small things', 'So here is what to do'),
-            ('Keep one', 'Keep one So your mum discovered')]
+# begins, so no word is missed.
+CHAPTERS = [('Your life starts Monday', None),
+            ('Meet Monday you', 'Let me introduce you to Monday you'),
+            ('Monday arrives', 'Monday arrives The alarm rings'),
+            ('A quick pause', 'Quick pause If you have ever'),
+            ('The preparation trap', 'Now the preparation trap'),
+            ('Why you do it', 'And here is why you do it'),
+            ('The fix: three steps', 'So here is the fix Three steps'),
+            ('Monday you arrives', 'Now Monday you he arrives at last'),
+            ('Tell me', 'Now tell me what is the one thing')]
 
 
 def norm(s):
@@ -109,6 +97,14 @@ def clean_words(words):
         if w['w'].startswith('-') and out:                      # a hyphenated word split in two: its own word
             notes.append(f"split {out[-1]['w'] + w['w']!r} at {out[-1]['t0']:.2f} (hyphens read as spaces)")
             w['w'] = w['w'].lstrip('-')
+        parts = [x for x in w['w'].split('-') if x]
+        if len(parts) > 1:                                      # one hyphenated word: two, the span shared by length
+            t, total = w['t0'], sum(len(x) for x in parts)
+            notes.append(f"split {w['w']!r} at {w['t0']:.2f} (hyphens read as spaces)")
+            for x in parts:
+                d = (w['t1'] - w['t0']) * len(x) / total
+                out.append({'w': x, 't0': round(t, 3), 't1': round(t + d, 3)}); t += d
+            continue
         if out and norm(w['w']) == norm(out[-1]['w']) and w['t0'] < out[-1]['t1'] - 0.02:
             notes.append(f"dropped duplicate {w['w']!r} at {w['t0']:.2f} (overlaps {out[-1]['w']!r} "
                          f"{out[-1]['t0']:.2f}-{out[-1]['t1']:.2f})")
@@ -307,12 +303,26 @@ def time_captions(caps, video_end, db):
     return log
 
 
+def cps(c):
+    return len(c['text'].replace(' / ', '').replace(' ', '')) / (c['t1'] - c['t0'])
+
+
 def check(caps):
     errs = []
+    for q in QUOTED:                                  # each character line, inside quotation marks
+        hits = [c for c in caps if q in c['text']]
+        if not hits:
+            errs.append(f"character line {q!r} is not in captions.txt as written")
+        for c in hits:
+            k = c['text'].index(q)
+            if c['text'][:k].count('"') % 2 != 1 or c['text'][k + len(q):].count('"') % 2 != 1:
+                errs.append(f"character line {q!r} is not inside quotation marks: {c['text']!r}")
     for i, c in enumerate(caps):
         d = c['t1'] - c['t0']
         if d < MIN_DUR - 1e-6:
             errs.append(f"#{i + 1} {d:.2f} s is under {MIN_DUR} s: {c['text']!r} (merge it in captions.txt)")
+        if cps(c) > MAX_CPS:
+            errs.append(f"#{i + 1} asks {cps(c):.1f} characters a second (over {MAX_CPS:.0f}): {c['text']!r}")
         if len(c['lines']) > MAX_LINES:
             errs.append(f"#{i + 1} has {len(c['lines'])} lines: {c['text']!r}")
         for ln in c['lines']:
@@ -381,7 +391,12 @@ def main():
     durs = [c['t1'] - c['t0'] for c in caps]
     print(f"{len(caps)} captions, {caps[0]['t0']:.2f}-{caps[-1]['t1']:.2f} s; shortest {min(durs):.2f} s, longest "
           f"{max(durs):.2f} s; longest line {max(len(l) for c in caps for l in c['lines'])} characters; "
-          f"two-line captions {sum(len(c['lines']) == 2 for c in caps)}")
+          f"two-line captions {sum(len(c['lines']) == 2 for c in caps)}; fastest "
+          f"{max(cps(c) for c in caps):.1f} characters a second")
+    if '--list' in sys.argv:                          # every caption with its words' times, to check by eye
+        for i, c in enumerate(caps, 1):
+            print(f"  {i:3d} {c['t0']:7.2f}-{c['t1']:7.2f} ({c['t1'] - c['t0']:4.2f} s, {cps(c):4.1f} cps) "
+                  f"words {c['w'][0]['t0']:7.2f}-{c['w'][-1]['t1']:7.2f}  {typeset(c['text'])}")
     print('chapters (video ' + f"{video_end:.1f} s):")
     for (s, t, w0), ln in zip(rows, ch_lines):
         print(f"  {ln:32s} first word's voice at {w0:6.2f} s")

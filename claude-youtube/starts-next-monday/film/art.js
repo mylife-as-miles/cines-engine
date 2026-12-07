@@ -1,4 +1,8 @@
-/* FIRSTBORN IN AN AFRICAN HOME — the art adapter (global ART). Sequences never call the kits directly: they call c.set /
+/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY — the art adapter (global ART), as in every episode since Firstborn.
+   This episode's roles: you (ART.YOU = 'hero', Tuesday you), monday_you (the idealised hero), brain, fear; the cameos stranger, friend,
+   coworker, mum. Until kit/pov.js draws monday_you he is the hero recoloured (ART.VARIANTS.monday_you); variants may carry `extra`
+   character keys (a hat, glasses), which film/monday.js uses for the outfits the kit is still drawing.
+   (Originally:) the art adapter (global ART). Sequences never call the kits directly: they call c.set /
    c.setFront / c.fig / c.prop, which use the real art when it is loaded (SETS from kit/sets.js, POV.figure from kit/pov.js) and
    draw clean, labelled stand-ins when it is not, so the timeline always scrubs and the real art drops in without edits.
 
@@ -159,15 +163,18 @@
     // You've Changed's roles
     asker: 3, guilt: 13, adjuster: 5, adjuster2: 17, sulker: 15, disappearer: 16, secret: 6,
     // I Told One Person: "you" blinks as the hero does, whoever plays the role
-    you: 1, heroine: 1 };
+    you: 1, heroine: 1,
+    // POV: Your Entire Life Starts Next Monday: Monday you, the brain and Fear blink on their own schedules
+    monday_you: 19, brain: 20, fear: 21 };
   // a seed for any other id (dot-suffixed ids share their base's)
-  const seedOf = who => SEED[who] || SEED[String(who).split('.')[0]] || (9 + (FILM.hashStr(String(who)) % 40));
+  const seedOf = who => SEED[who] || SEED[String(who).split('.')[0]] || (/^(you|hero)_/.test(String(who)) ? 1 : 0) || (9 + (FILM.hashStr(String(who)) % 40));
   const EXPR_ALIAS = { beaming: 'happy', calm: 'neutral', honest: 'happy' };
   // the roles the sequences use -> the kit's ids: POV.ROLES[role] when the kit exports that map, else the first candidate that
   // POV.CAST has. 'mum' never resolves to POV.CAST.mum (that is Seven Days' mum, not this family's).
   // ---- I TOLD ONE PERSON: "you" is a role. The author is choosing between the series hero and a woman counterpart (the kit's
   // 'heroine', with hair variants as dot tokens, e.g. 'heroine.braids'). Swap this one line; every shot draws "you" through it.
   // YOUR MUM DISCOVERS WHATSAPP: "you" is the series hero, unchanged (the author: "we use our main hero here again")
+  // POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY: "you" (Tuesday you) is the series hero, unchanged (DECISIONS: "You invented him")
   ART.YOU = 'hero';
   ART.ROLES = {
     you: null,   // resolved from ART.YOU in ART.resolve (the hero stands in while the kit lacks the chosen id)
@@ -175,6 +182,8 @@
     // Your Mum Discovers WhatsApp: Mum is the Seven Days mum; Dad, Sis, Aunt and Cousin are the new international family
     // (kit ids dad, sis, aunt, cousin); until the kit draws them they are recoloured variants of the Seven Days faces (ART.VARIANTS)
     mum: ['mum'], dad: ['dad'], sis: ['sis'], aunt: ['aunt'], stranger: ['stranger'],
+    // POV: Your Entire Life Starts Next Monday (DECISIONS): Monday you (option A until the author picks), the brain, Fear
+    monday_you: ['monday_you'], brain: ['brain'], fear: ['fear'],
     sister: ['fb_sister', 'sister'], brother: ['fb_brother', 'brother'],
     auntie: ['fb_auntie', 'auntie'], auntie2: ['fb_auntie2', 'auntie2'], auntie3: ['fb_auntie3', 'auntie3'],
     uncle: ['fb_uncle1', 'uncle'], uncle2: ['fb_uncle2', 'uncle2'],
@@ -193,6 +202,9 @@
     sis: { base: 'heroine', top: ['#E37F78', '#C9675F'], skin: 'skin' },
     aunt: { base: 'mum', top: ['#8E5BA8', '#764A8E'], bottom: ['#3F5E7A', '#334D65'], hair: ['#3A2A22', '#2A1E18', '#4A372C'] },
     cousin: { base: 'friend', top: ['#5FAF6E', '#4C955A'], bottom: ['#4E6F99', '#405D82'] },
+    // POV: Your Entire Life Starts Next Monday: Monday you until kit/pov.js draws 'monday_you' (option A: a gold-and-cream tracksuit; the
+    // headband, glint and rim light are film/monday.js's stand-ins). A warm deep gold, never a highlighter yellow.
+    monday_you: { base: 'hero', top: ['#DDA23A', '#BF862A'], bottom: ['#FFF1D6', '#EAD8B6'], shoes: '#FFF1D6' },
   };
 
   const castHas = id => { const P = pov(); return !!(P && P.CAST && P.CAST[String(id).split('.')[0]]); };
@@ -215,6 +227,8 @@
     const b = P.CAST[v.base], o = Object.assign({}, b);
     if (v.top) o.top = Object.assign({}, b.top, { c: v.top[0], sh: v.top[1] }); if (v.bottom) o.bottom = Object.assign({}, b.bottom, { c: v.bottom[0], sh: v.bottom[1] });
     if (v.hair && b.hair) o.hair = Object.assign({}, b.hair, { c: v.hair[0], sh: v.hair[1], hi: v.hair[2] }); if (v.skin && P.C[v.skin]) o.skin = P.C[v.skin];
+    if (v.shoes && b.shoes) o.shoes = Object.assign({}, b.shoes, { c: v.shoes });
+    if (v.extra) Object.assign(o, v.extra);   // other character keys (hat, glasses, a top's kind): film/monday.js's outfit stand-ins
     return (variantCache[role] = o);
   }
   // ages: the kit draws them when it has POV.buildWho (it maps baby/newborn/toddler/kid/teen/adult/grown itself) or says so per entry

@@ -1,0 +1,102 @@
+# Caption text for captions.srt and .vtt. Rebuild with: python3 tools/make_captions.py
+#
+# One caption per line, in spoken order; " / " forces the line break (otherwise lines over 42 characters
+# are broken automatically). The words must match the narration's words (audio/vo/words.json, after the
+# tool applies FIXES and SPOKEN, its list of corrections), ignoring case, punctuation and hyphens: the tool
+# takes each caption's times from its words, so a re-timed narration re-times them. Changed words stop the
+# tool with the place to fix here.
+#
+# Style: one voice speaks everything, so there are no speaker names. The lines the narrator voices for a
+# character are in quotation marks (the tool checks them, QUOTED): the brain's "Today is not a real Monday.
+# The week has already started badly." and "Let's do next Monday.", and Monday you's "Finally." Each caption
+# of the brain's line is a whole sentence or two, so each has its own marks. Everything else is the narrator,
+# including "your" reasoning in the hook ("Not today, today is too messy."). Typographic quotes and
+# apostrophes are applied on output. The steps read alike: "One." "Two." "Three." with a full stop.
+#
+# British spelling, as the series' captions ("Mum", "neighbour", "travelled"): "colour-coded", "pyjamas"
+# (Whisper writes the American; the sounds are the same). Numbers one to ten in words ("wakes up at five",
+# "ten pages", "nine every day", "ten minutes"); "14 domain names" and "40 videos" stay figures. "Monday you",
+# "Tuesday you", "the Perfect Monday" and "the Ugly Tuesday version" are written as the brief writes them.
+#
+# Phrasing: a caption is a phrase, and a two-line caption breaks where the voice would (before "that", "by",
+# "because", "in a nicer outfit"). One-word beats too short to stand alone ride with their neighbour ("Quick
+# pause." stands; "Not on Monday. Right now." and "Nobody sees it. Nobody judges it." are one caption each).
+
+It is Tuesday,
+and you have decided / that your life changes on Monday.
+Not today, today is too messy.
+Monday, Monday is clean.
+Stay with me for four minutes.
+You will see why Monday never arrives,
+the lie your brain tells you,
+and a ten-minute trick / that starts the thing, today.
+Let me introduce you to Monday you.
+Monday you wakes up at five,
+drinks water, reads ten pages,
+answers every email, / smiles at strangers.
+Monday you is a legend.
+There is only one problem.
+Monday you does not exist.
+You invented him,
+and you are preparing for his arrival / like a president.
+New notebook, gym clothes,
+14 domain names, a ring light,
+a colour-coded calendar.
+Everything is ready.
+Except you.
+Monday arrives.
+The alarm rings at five.
+You look at it. It looks at you.
+And your brain very calmly says,
+"Today is not a real Monday. / The week has already started badly."
+"Let's do next Monday."
+And you agree. Of course you agree.
+It sounds so mature.
+That is how a Monday gets postponed.
+Due to Monday.
+Quick pause.
+If you have ever started something / next Monday, subscribe.
+I will remind you.
+Not on Monday. Right now.
+Now, the preparation trap.
+You are not lazy.
+You are very busy getting ready.
+You watch 40 videos / on how to wake up at five,
+and you wake up at nine every day, / informed.
+Buying the domain / is not starting the business.
+Buying running shoes is not running.
+Downloading the app is not meditating.
+It is shopping.
+Shopping that feels like progress.
+And here is why you do it.
+The Perfect Monday has no risk.
+Nobody sees it. Nobody judges it.
+It stays beautiful / because it never happens.
+But the Ugly Tuesday version?
+That one can fail.
+That one can be awkward.
+That one can be seen.
+So your brain protects you.
+It keeps the dream safe / by never letting it start.
+Perfect Monday is just fear / in a nicer outfit.
+So here is the fix.
+Three steps. Today.
+One. Shrink it to ten minutes.
+Not write the book. / Write one terrible sentence.
+Not get fit. / Put your shoes on and walk to the gate.
+Two. Start ugly.
+Tonight, in your pyjamas.
+Ugly and started / beats perfect and imaginary.
+Three. Make tomorrow start itself.
+Leave the notebook open on the desk, / put the shoes by the door.
+Make the next step easy.
+See, you just started / and nothing exploded.
+Now, Monday you, he arrives at last.
+He looks at Tuesday you, / who already did ten minutes,
+and he says one word.
+"Finally."
+Because the truth is / Monday you was never the hero.
+The hero was whoever started first.
+Now tell me, what is the one thing / you keep starting next Monday?
+Drop it below. I am collecting them.
+See you in the next one.
