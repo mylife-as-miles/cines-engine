@@ -157,7 +157,8 @@
           const pr = (ti) => t > ti && t < ti + 0.7;
           MON.you(c, { x: 1170, y: 900, s: MON.ahS(900), face: 1, pose: ITEMS.some(pr) ? 'explain' : 'stand', expr: t > T.president ? 'proud' : 'happy', look: [0.7, -0.1], turn: 0.3 });
           MON.hallFront(c, {});
-          if (t > T.domains + 0.4) { const a = c.anchor('arrivalsHall', 'item3', [1575, 626, 0.8]); MON.tag(c, a.x, a.y - 300, 'mondayme.io +13', T.domains + 0.4, { size: 48, from: 120 }); }
+          // the tag in screen space, above the book stack once the camera has settled (in world space the 1.8 zoom pushed it into the top edge)
+          if (t > T.domains + 0.4) { c.screen(); MON.tag(c, 1160, 250, 'mondayme.io +13', T.domains + 0.4, { size: 56, from: 120 }); }
         } },
       { at: T.ready, name: '"Everything is ready": a checklist ticks all five', in: MON.WIPE_L,
         draw(c) {

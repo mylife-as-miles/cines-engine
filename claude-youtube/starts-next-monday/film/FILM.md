@@ -19,10 +19,10 @@ The video is code (the "Seven Days of No" engine, copied). `FILM.renderAt(t)` dr
   - Stand-ins fill gaps in the kit: the poses `juggle`, `brace`, `strike`, `spring`, `drink`, `whiteboard` and `touch_gate`; the expressions in `EXPR_SUB`; and the holdings `cereal`, `marker` and `suitcase`.
   - `MON.prop(g, name, x, y, s, o)` takes a `POV.PROPS` name: `alarmClock {time, ring, face, look}`, `ringLight`, `gymClothes`, `shoebox {open}`, `trainers`, `suitcase`, `cereal`, `leaf {a}`, `cricket {t}`, `marker` or `notebook`.
 - **Rooms.**
-  - `MON.living`/`livingFront` (the mess, plus the calendar slot drawn by `MON.weekCal`: TUE ringed, MON circled, rays, glow).
+  - `MON.living`/`livingFront` (the mess, plus the calendar: TUE ringed, MON circled, rays, glow). When the kit's `living` honours `calendar`, `MON.kitCal(o.cal)` passes it on and the kit draws it; otherwise `MON.weekCal` draws the stand-in. `MON.calCentre()` gives the calendar's world centre, and `MON.calLoop(k)` gives the point on the red loop round MON (for the marker hand).
   - `MON.sofa(c, setOpts, figOpts)`.
   - `MON.bedroom` and `MON.bed(c, so, {sit, fig, duvet})`, with the alarm clock at the phone spot.
-  - `MON.museum`, `MON.desk` and `MON.hall`, each with its `…Front`. `MON.anchor(c, set, name)` falls back to `MON.MUSEUM`, `MON.DESK` and `MON.HALL`.
+  - `MON.museum`, `MON.desk` and `MON.hall`, each with its `…Front`. `MON.anchor(c, set, name)` falls back to `MON.MUSEUM`, `MON.DESK` and `MON.HALL`; `MON.anchorRaw(c, set, name)` returns the kit's whole anchor (for the museum's `case.clip`). The kit's desk sitter faces left (`face: -1`); draw `MON.deskFront(c, {parts: ['desk']})` over them.
   - `MON.street(c, o)` is the kit's front garden (`SETS.gate` via `street {gate: true}`). Draw `c.setFront('street', {gate: true})` after the figures. `MON.gatePath(c, u)` returns world px on the garden path, from the door step at u = 0 to the gate at u = 1. With `gate: false` you get the houses street; draw its `setFront` before the figures, because those are the houses' window frames.
   - `MON.softLiving`, `MON.softMuseum` and `MON.soften` give blurred backdrops for cards.
 - **The running gag: the ARRIVALS board.**
@@ -31,7 +31,8 @@ The video is code (the "Seven Days of No" engine, copied). `FILM.renderAt(t)` dr
   - `MON.boardCues(S, …)` places the `board_flap` cues on the entrance and every flip.
   - `MON.boardShot(c, o)` is the board over the dimmed arrivals hall, with `o.below(c)` for figures under it.
 - **Cards.** `MON.card(c, name, o)` calls the kit's `SETS.<name>`, or the stand-in `F.<name>` while the kit lacks it.
-  - The contract names are `timer`, `inbox`, `legend`, `checklist`, `videoGrid`, `cart`, `appDownload`, `receiptLong`, `progressBags`, `reminder`, `pauseIcon`, `scoreCards`, `bigBlock`, `typedLine`, `heroBadge`, `stepStone` and `trap`.
+  - The contract names are `timer`, `inbox`, `legend`, `checklist`, `videoGrid`, `cart`, `appDownload`, `receiptLong`, `progressBags`, `reminder`, `pauseIcon`, `scoreCards`, `bigBlock`, `typedLine`, `heroBadge`, `stepStone` and `trap`, plus `dayPage`, `labelTag` and `weekCalendar`.
+  - The kit grows a card until its text is at least 44 px on screen, so changing `scale` alone often moves little; pass `minText` inside scaled panels.
   - The engine passes `k` as the pop (0..1 in, 1..2 out) and one motion key, 0..1 (see `design/REQUESTS.md`).
 - **Staging helpers.**
   - `MON.dream`, `MON.spot`, `MON.hoverStamp`, `MON.freeze(c, key, at, k)` (the record-scratch freeze), `MON.tag`, `MON.comment`, `MON.strike` and `MON.endScreen`.

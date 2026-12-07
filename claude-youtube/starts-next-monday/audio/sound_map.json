@@ -45,9 +45,19 @@
   "music": {
    "score": "out/score.wav",
    "cover": "whole",
-   "level_db": -11.0,
+   "level_db": -8.5,
    "under_voice_db": 15.0,
-   "gain_db": [],
+   "gain_db": [
+    {
+     "at": {
+      "at": "See you in the next one",
+      "near": 207.6,
+      "off": 1.5
+     },
+     "db": 3.5,
+     "why": "the end screen: no voice, so the closing theme comes up 5 dB (its final chord rings out on its own)"
+    }
+   ],
    "why": "The score composed in code (tools/score_compose.py, audio/score/SCORE.md) plays whole, 0 s to the end screen's last frame: its own stop-downs on \"There is only one problem.\", \"Except you.\", \"You look at it.\", \"Due to Monday.\" and \"Quick pause.\", \"That one can be awkward.\", \"nothing exploded.\" and \"Finally,\"; the gaps between the cue sheet's music beds are not silences. Every music_* bed name maps here. Ducked 15 dB under the voice wherever it speaks; the cue sheet's silences mute it (their edges snapped onto the score's own stops); its ducks apply, except the one listed in mix.sheet_ducks_skip."
   },
   "flaps_spinning": {
@@ -109,7 +119,7 @@
   },
   "alarm_ring": {
    "file": "alarm_ring",
-   "rel_db": -10.0,
+   "rel_db": -11.1,
    "align": "start",
    "class": "story",
    "variants": [
@@ -196,7 +206,7 @@
   },
   "bell": {
    "file": "shop_bell",
-   "rel_db": -14.0,
+   "rel_db": -14.9,
    "align": "start",
    "class": "story",
    "why": "the reminder bell card jingles"
@@ -230,7 +240,7 @@
   },
   "birdsong": {
    "file": "dawn_birds",
-   "rel_db": -18.0,
+   "rel_db": -13.0,
    "align": "start",
    "class": "story",
    "why": "late morning outside (a robin; earshot hears birds singing in the morning, z +3.6, though the forced choice leans to a record scratch)"
@@ -252,7 +262,8 @@
    "rel_db": -10.5,
    "align": "start",
    "class": "story",
-   "why": "the ARRIVALS board: the same clatter every time it drops in or flips a row (the running gag)"
+   "why": "the ARRIVALS board: the same clatter every time it drops in or flips a row (the running gag)",
+   "heard_db": -10.0
   },
   "board_zones": {
    "rel_db": -21,
@@ -289,7 +300,7 @@
   "boss_sting": null,
   "box_lid": {
    "file": "thud",
-   "rel_db": -15.0,
+   "rel_db": -11.3,
    "align": "start",
    "class": "story",
    "why": "the shoebox lid set down (cardboard: a soft thud; earshot open/lift and chest/open read as a door knock or a drawer)"
@@ -342,7 +353,7 @@
   },
   "button_press": {
    "file": "subscribe_press",
-   "rel_db": -11.5,
+   "rel_db": -13.3,
    "align": "start",
    "class": "story"
   },
@@ -429,7 +440,7 @@
   },
   "card_flip": {
    "file": "flip",
-   "rel_db": -13.0,
+   "rel_db": -13.8,
    "align": "start",
    "class": "story"
   },
@@ -460,7 +471,7 @@
   },
   "carpet_unroll": {
    "file": "whoosh",
-   "rel_db": -16.0,
+   "rel_db": -10.2,
    "align": "start",
    "class": "story",
    "why": "the red carpet rolls out toward us: a long soft whoosh (a peel read as a zipper, a sweep as a whoosh anyway)"
@@ -474,7 +485,7 @@
   },
   "cash": {
    "file": "cash",
-   "rel_db": -11.0,
+   "rel_db": -12.1,
    "align": "start",
    "class": "story",
    "why": "\"It is shopping.\": the till (no real shop's sound)"
@@ -530,7 +541,7 @@
   },
   "choir_ahh": {
    "file": "choir_ahh",
-   "rel_db": -13.0,
+   "rel_db": -14.1,
    "align": "start",
    "class": "story",
    "why": "a little heavenly ahh: the plinth, the glass case"
@@ -549,7 +560,7 @@
   },
   "clock_flip": {
    "file": "board_tick",
-   "rel_db": -14.0,
+   "rel_db": -8.7,
    "align": "start",
    "class": "story",
    "why": "5:00 becomes 5:01: one flap of the board's kind"
@@ -636,7 +647,7 @@
   },
   "cricket": {
    "file": "crickets",
-   "rel_db": -13.0,
+   "rel_db": -10.7,
    "align": "start",
    "class": "story",
    "why": "\"That one can be awkward.\", in the stop-down: the silence is the joke"
@@ -663,14 +674,14 @@
   },
   "crunch": {
    "file": "crunch",
-   "rel_db": -12.0,
+   "rel_db": -10.0,
    "align": "start",
    "class": "story",
    "why": "\"Except you.\": a spoonful of cereal in the stop-down"
   },
   "curtain": {
    "file": "curtains",
-   "rel_db": -13.0,
+   "rel_db": -9.8,
    "align": "start",
    "class": "story"
   },
@@ -682,7 +693,7 @@
   },
   "cushion": {
    "file": "sofa_sit",
-   "rel_db": -16.0,
+   "rel_db": -11.8,
    "align": "start",
    "class": "story",
    "why": "you sit up on the sofa"
@@ -719,7 +730,7 @@
   },
   "ding": {
    "file": "ding",
-   "rel_db": -15.0,
+   "rel_db": -13.9,
    "align": "start",
    "class": "story",
    "variants": [
@@ -744,7 +755,7 @@
   },
   "door_latch": {
    "file": "door_pop",
-   "rel_db": -15.0,
+   "rel_db": -13.7,
    "align": "start",
    "class": "story"
   },
@@ -758,7 +769,7 @@
   },
   "doors_slide": {
    "file": "whoosh",
-   "rel_db": -16.0,
+   "rel_db": -9.0,
    "align": "start",
    "class": "story",
    "why": "the arrivals hall's doors part: a soft whoosh (earshot door/slide read as a vacuum cleaner, a made pneumatic door as a whoosh)"
@@ -821,7 +832,7 @@
   },
   "duvet": {
    "file": "hug_rustle",
-   "rel_db": -15.0,
+   "rel_db": -14.2,
    "align": "start",
    "class": "story",
    "why": "the duvet tucked over you (a cloth swish: earshot hears cloth whipping through the air)"
@@ -878,7 +889,7 @@
   },
   "footstep_echo": {
    "file": "footstep_echo",
-   "rel_db": -15.0,
+   "rel_db": -13.0,
    "align": "start",
    "class": "story"
   },
@@ -915,7 +926,7 @@
   },
   "freeze_frame": {
    "file": "camera_shutter",
-   "rel_db": -11.0,
+   "rel_db": -11.9,
    "align": "start",
    "class": "story",
    "why": "\"Quick pause.\": the frame freezes"
@@ -935,7 +946,7 @@
   },
   "gate_tap": {
    "file": "gate_tap",
-   "rel_db": -14.0,
+   "rel_db": -13.2,
    "align": "start",
    "class": "story"
   },
@@ -989,7 +1000,7 @@
   },
   "gulp": {
    "file": "water_pour",
-   "rel_db": -14.0,
+   "rel_db": -10.2,
    "align": "start",
    "class": "story",
    "why": "\"drinks water\": water poured into the tall glass (no gulp read as one)"
@@ -1172,7 +1183,7 @@
   },
   "laptop_open": {
    "file": "laptop_open",
-   "rel_db": -15.0,
+   "rel_db": -10.8,
    "align": "start",
    "class": "story"
   },
@@ -1201,7 +1212,7 @@
   },
   "marker_squeak": {
    "file": "chalk",
-   "rel_db": -15.0,
+   "rel_db": -12.3,
    "align": "start",
    "class": "story",
    "why": "the red marker on the calendar, the whiteboard, the crossings-out (a pen on a board, >99%; earshot's whiteboard marker read as a zipper)"
@@ -1280,7 +1291,7 @@
   },
   "notebook_set": {
    "file": "thud",
-   "rel_db": -15.0,
+   "rel_db": -8.9,
    "align": "start",
    "class": "story"
   },
@@ -1310,7 +1321,7 @@
   },
   "ooh_crowd_small": {
    "file": "gasp",
-   "rel_db": -13.0,
+   "rel_db": -12.0,
    "align": "start",
    "class": "story",
    "after_speech": 0.5,
@@ -1334,16 +1345,22 @@
    ],
    "n": 4,
    "gap": 0.1,
-   "rel_db": -16.0,
+   "rel_db": -13.8,
    "align": "start",
    "class": "story",
    "why": "a book riffles its pages (the library's page_flip reads as tearing)"
   },
   "page_turn": {
    "file": "flip",
-   "rel_db": -17.0,
+   "rel_db": -11.3,
    "align": "start",
-   "class": "story"
+   "class": "story",
+   "variants": [
+    {
+     "if_word": "^one",
+     "rel_db": -17.0
+    }
+   ]
   },
   "paper": {
    "rel_db": -21,
@@ -1365,7 +1382,7 @@
   },
   "pause_click": {
    "file": "play_click",
-   "rel_db": -12.0,
+   "rel_db": -13.6,
    "align": "start",
    "class": "story"
   },
@@ -1458,7 +1475,7 @@
     "pop_2",
     "pop_3"
    ],
-   "rel_db": -22.5,
+   "rel_db": -23.8,
    "align": "start",
    "class": "pop"
   },
@@ -1489,7 +1506,7 @@
   },
   "record_scratch": {
    "file": "record_scratch",
-   "rel_db": -8.0,
+   "rel_db": -12.1,
    "align": "start",
    "class": "impact",
    "why": "\"There is only one problem.\": the scratch that stops the band (the score stops on it)"
@@ -1554,7 +1571,7 @@
   },
   "rustle_bags": {
    "file": "crumple",
-   "rel_db": -17.0,
+   "rel_db": -15.4,
    "align": "start",
    "class": "story",
    "why": "paper shopping bags filling the bar"
@@ -1575,7 +1592,7 @@
   "sad_trombone_short": null,
   "scale_clunk": {
    "file": "drawer_close",
-   "rel_db": -9.5,
+   "rel_db": -7.0,
    "align": "start",
    "class": "impact",
    "why": "STARTED drops and the scales tip: a wooden clunk"
@@ -1624,7 +1641,7 @@
   },
   "shimmer": {
    "file": "fade_shimmer",
-   "rel_db": -16.0,
+   "rel_db": -15.0,
    "align": "start",
    "class": "story"
   },
@@ -1635,7 +1652,7 @@
    ],
    "n": 2,
    "gap": 0.18,
-   "rel_db": -16.0,
+   "rel_db": -11.1,
    "align": "start",
    "class": "story",
    "why": "the shoes set down by the door"
@@ -1654,7 +1671,7 @@
   },
   "shrink_zip": {
    "file": "shrink_zip",
-   "rel_db": -14.0,
+   "rel_db": -15.0,
    "align": "start",
    "class": "story",
    "why": "the huge block shrinks to a cube: a slide whistle down"
@@ -1777,13 +1794,13 @@
   },
   "sparkle": {
    "file": "bulb",
-   "rel_db": -13.0,
+   "rel_db": -11.9,
    "align": "start",
    "class": "story"
   },
   "spotlight": {
    "file": "spotlight",
-   "rel_db": -12.5,
+   "rel_db": -10.8,
    "align": "start",
    "class": "story",
    "why": "a big light switch thrown: the theatre, the glass case, the onlookers, the hero"
@@ -1838,14 +1855,14 @@
   },
   "stamp": {
    "file": "stamp",
-   "rel_db": -5.0,
+   "rel_db": -8.3,
    "align": "peak",
    "class": "impact",
    "why": "AGAIN stamped on the board"
   },
   "stamp_hover": {
    "file": "wobble",
-   "rel_db": -15.0,
+   "rel_db": -13.8,
    "align": "start",
    "class": "story",
    "why": "the FAIL stamp hovers, threatening"
@@ -1865,14 +1882,14 @@
   },
   "stare_sting": {
    "file": "stare_sting",
-   "rel_db": -11.0,
+   "rel_db": -11.9,
    "align": "start",
    "class": "story",
    "why": "the clock looks back, in the stop-down"
   },
   "step_tap": {
    "file": "step_1",
-   "rel_db": -16.0,
+   "rel_db": -12.1,
    "align": "start",
    "class": "story"
   },
@@ -1986,7 +2003,7 @@
   },
   "thud_soft": {
    "file": "thud",
-   "rel_db": -16.0,
+   "rel_db": -10.6,
    "align": "start",
    "class": "story",
    "why": "a thing lands on the welcome table"
@@ -2023,7 +2040,8 @@
       "near": 21.9
      },
      "loop_from_s": 0.0,
-     "cut_s": 0.05
+     "cut_s": 0.05,
+     "rel_db": -19.8
     },
     {
      "if_word": "^10$",
@@ -2033,12 +2051,13 @@
       "near": 145.9
      },
      "loop_from_s": 0.0,
-     "cut_s": 0.05
+     "cut_s": 0.05,
+     "rel_db": -19.8
     },
     {
      "if_word": "^(everything|is|ready)$",
      "file": "chalk_stroke",
-     "rel_db": -22.0
+     "rel_db": -23.5
     }
    ],
    "why": "a UI tick; the 10:00 timer ticks (clock_tick) until the cut and under the next beats; the checklist is ticked with a pen"
@@ -2077,7 +2096,7 @@
   },
   "tiny_hello": {
    "file": "tiny_hello",
-   "rel_db": -13.0,
+   "rel_db": -14.1,
    "align": "start",
    "class": "story",
    "why": "Fear, small and nervous, waves"
@@ -2198,7 +2217,7 @@
   },
   "vault_close": {
    "file": "vault_slam",
-   "rel_db": -10.0,
+   "rel_db": -7.3,
    "align": "start",
    "class": "impact",
    "why": "the vault door shuts on the dream (zip_lock locks it 0.35 s later)"
@@ -2326,7 +2345,7 @@
   },
   "zip_lock": {
    "file": "zip_lock",
-   "rel_db": -9.0,
+   "rel_db": -6.4,
    "align": "start",
    "class": "impact",
    "why": "the vault locks: the dial spins, two bolts"

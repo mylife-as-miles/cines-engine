@@ -1,52 +1,55 @@
-"""Listen to the finished mix with earshot: the music beds (on the music stem), the story's windows and the busiest
-narration windows (on the mix), the key effects over the voice, and the end screen. (I Told One Person's tool, re-written
-for Your Mum Discovers WhatsApp.)
+"""Listen to the finished mix with earshot: the score's sections (on the music stem), the story's windows and the busiest
+narration windows (on the mix), the key effects over the voice, and the end screen. (Your Mum Discovers WhatsApp's
+tool, re-written for POV: Your Entire Life Starts Next Monday: the music is the code score, so its sections come from
+audio/score/score_gm.json, past their edges and outside its stop-downs.)
 
-  python3 tools/listen_mix.py [--mix out/mix_test]     -> <mix dir>/listen.json   (one earshot process via tools/ears.py)
+  python3 tools/listen_mix.py [--mix out]     -> out/mix_listen.json   (one earshot process via tools/ears.py)
 
-Beds: each music span in report.json is matched (on stems/music.flac, past its fades) against what it must be (warm,
-playful and light / a held suspense note / tender and gentle / a close that ends on a chord) and what it must not be (a
-song with vocals, someone singing, chanting, a heavy drum beat, dark music). Narration: the three 8 s windows with the
-most effect cues, plus the windows the story leans on, each matched on the mix against 'a person talking over soft
-background music' with the ways it can fail as alternatives. Key effects: for each, a window around where report.json says
-it was placed, matched against 'a person talking, with <the effect>' and the same talking without it. The end screen:
-does the closing bed end on a final chord. Run it after build_mix.py, and never at the same time as a render or a mix
-(15 GB of RAM, no swap).
+Score sections: each section of 6 s or more is matched (on mix_stems/music.flac) against what it must be (warm, playful,
+light Afro-pop; the calm brain's soft lullaby; the sincere steady fix; the warm close) and what it must not be (a song
+with vocals, someone singing, chanting, a heavy drum beat, dark music, a generic synthesizer pad). Narration: the three
+8 s windows with the most effect cues, plus the windows the story leans on, each matched on the mix against 'a person
+talking over soft background music' with the ways it can fail as alternatives. Key effects: for each, a window around
+where mix_report.json says it was placed, matched against 'a person talking, with <the effect>' and the same talking
+without it. The end screen: does the closing theme end on a final chord. Run it after build_mix.py, and never at the
+same time as a render or a mix (15 GB of RAM, no swap).
 """
 import json, os, re, subprocess, sys, tempfile
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MIX = os.path.abspath(sys.argv[sys.argv.index('--mix') + 1]) if '--mix' in sys.argv else os.path.join(ROOT, 'out', 'mix')
+MIX = os.path.abspath(sys.argv[sys.argv.index('--mix') + 1]) if '--mix' in sys.argv else os.path.join(ROOT, 'out')
 EARSHOT_PY = os.environ.get('EARSHOT_PY', '/home/user/leonxlnx/earshot/.venv/bin/python')
-LIGHT = 'warm, playful, light background music with ukulele, pizzicato strings, acoustic guitar and a cheeky clarinet'
-BED_WANT = {'main_a': LIGHT, 'main_b': LIGHT,
-            'hold': 'comedic suspense music',
-            'tender': 'tender, gentle, heartfelt music with a soft nylon guitar, a felt piano and soft strings',
-            'end': 'warm, gentle, content music with guitar, ukulele and pizzicato that ends on a final chord'}
-BED_NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a choir singing', 'a heavy drum beat', 'a horror movie score']
+LIGHT = 'warm, playful, light Afro-pop background music with marimba, kalimba, shaker and plucked bass'
+SECTION_WANT = {'1': LIGHT, '2': LIGHT, '4': LIGHT,
+                '3': 'a soft, calm, gentle lullaby with clarinet and piano',
+                '5': 'playful, sneaky comedy music with pizzicato strings',
+                '6': 'warm, sincere, steady music with piano and a gentle pulse',
+                '7': 'a warm, hopeful build with horns',
+                '8': 'warm, triumphant, happy music that ends on a final chord',
+                '5 tender': 'tender, gentle music with a celesta and soft piano'}
+SECTION_NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a heavy drum beat', 'a horror movie score',
+               'a generic ambient synthesizer pad']
 VOICE_Q = 'a person talking over soft background music'
 VOICE_ALTS = ['background music drowning out a voice', 'loud sound effects drowning out a voice', 'a person talking with no music',
               'people chanting']
-STORY = [('the hook: Mum and the app, the phone hopping', 0.0, 8.0), ('the five cards, the heartbeat', 7.7, 16.6),
-         ('message one: 6 a.m., the buzz, the rose, the glitter', 16.6, 31.0), ('sent to you, the group, a number; the blessed stranger', 31.0, 45.4),
-         ('message two: the forward, the lemon halo', 45.4, 58.5), ('same mum, the chain letter, ten people', 58.5, 72.7),
-         ('message three: call me, the maths', 72.7, 90.3), ('the heart monitor, the scoreboard, have you eaten', 90.3, 99.3),
-         ('the emergency stop-down, quick pause, SUBSCRIBE', 97.0, 110.7), ('the final boss (stop-down), the voice note', 110.7, 125.1),
-         ('the kettle, the door, the rice', 125.0, 132.7), ('six topics, bye bye bye, anyway call me', 132.7, 152.3),
-         ('message five: typing, the hold', 152.3, 164.6), ('"Okay." (stop-down), the trombone, the delete run', 164.0, 172.8),
-         ('the translation', 172.8, 197.0), ('the heart; three small things', 197.0, 218.3), ('the voice note back; keep one', 218.3, 229.0),
-         ('so your mum discovered WhatsApp; the comments', 229.0, 243.6)]
+STORY = [('Tuesday, the calendar, MON circled', 0.0, 9.0), ('stay with me; the board drops in; the brain; the timer', 9.0, 21.9),
+         ('Monday you: the theatre, five, water, pages, email', 21.9, 30.0), ('a legend; the record scratch; does not exist', 30.0, 38.3),
+         ('you invented him; the arrivals hall; the welcome table', 38.2, 52.4), ('Except you (stop-down); Monday arrives; the alarm', 52.4, 59.6),
+         ('the calm brain; let\'s do next Monday', 59.6, 73.3), ('postponed; DUE TO MONDAY; quick pause', 73.3, 78.8),
+         ('subscribe; remind you; not on Monday', 78.6, 87.7), ('the preparation trap; juggling; 40 videos', 87.7, 99.0),
+         ('the domain, the shoes, the app; shopping', 99.0, 111.0), ('the museum; never arrives', 111.0, 122.0),
+         ('the ugly Tuesday; fail; awkward (stop-down); seen', 122.0, 128.9), ('the bodyguard; the vault; Fear in a nicer outfit', 128.9, 137.6),
+         ('the fix: three steps; shrink it', 137.6, 152.6), ('start ugly; the scales; make tomorrow start itself', 152.6, 175.9),
+         ('see, nothing exploded (stop-down)', 175.9, 181.3), ('Monday you arrives; finally', 181.3, 192.0),
+         ('the hero was whoever started first', 192.0, 199.9), ('tell me; the jar; see you', 199.9, 208.9)]
 # key effects over the voice: (cue names in the cue sheet, what it is, seconds before and after where it was placed)
-KEY_FX = [(('msg_card',), 'a message notification pop', 0.05, 0.6), (('buzz',), 'a phone vibrating on a table', 0.05, 1.2),
-          (('glitter_fall',), 'magical sparkles twinkling', 0.05, 2.0), (('angelic_chord',), 'a heavenly harp glissando', 0.05, 1.5),
-          (('ominous_sting',), 'a comedic dramatic sting', 0.05, 1.0), (('monitor_beeps',), 'a heart rate monitor beeping faster and faster', 0.05, 1.2),
-          (('crowd_cheer',), 'a crowd cheering', 0.05, 1.8), (('button_press',), 'a button pressed with a click and a chime', 0.05, 0.8),
-          (('whoosh',), 'a fast whoosh', 0.05, 0.5), (('boss_slam',), 'an 8-bit video game boss sound', 0.05, 1.6),
-          (('kettle_whistle',), 'a kettle whistling', 0.05, 1.8), (('door_slam',), 'a door slamming shut', 0.05, 0.6),
-          (('sad_trombone',), 'a sad trombone', 0.05, 1.8), (('keyboard_delete',), 'a keyboard key pressed repeatedly', 0.05, 1.4),
-          (('heart_pop',), 'a cute bubbly pop with a chime', 0.05, 0.6), (('drum_roll',), 'a snare drum roll', 0.05, 2.5),
-          (('card_drop',), 'a card dropped into a glass jar', 0.05, 0.5), (('meow',), 'a cat meowing', 0.05, 1.2)]
+KEY_FX = [(('board_flap',), 'small plastic flaps clattering', 0.05, 0.9), (('alarm_ring',), 'an alarm clock bell ringing', 0.05, 1.0),
+          (('record_scratch',), 'a record scratch', 0.05, 0.6), (('stamp',), 'a heavy stamp thud', 0.05, 0.5),
+          (('unzip',), 'a zipper', 0.05, 1.0), (('cash',), 'a cash register', 0.05, 1.2), (('zip_lock',), 'a heavy vault door locking', 0.05, 1.2),
+          (('cricket',), 'crickets chirping', 0.05, 1.5), (('spotlight',), 'a big light switch thrown', 0.05, 0.5),
+          (('stare_sting',), 'a short comic musical sting', 0.05, 1.0), (('choir_ahh',), 'a choir singing ahh', 0.05, 1.8),
+          (('tiny_hello',), 'two soft kalimba notes', 0.05, 0.7), (('card_drop_glass',), 'a card dropped into a glass jar', 0.05, 0.5)]
 
 
 def summary_pct(s):
@@ -55,14 +58,18 @@ def summary_pct(s):
 
 
 def main():
-    rep = json.load(open(os.path.join(MIX, 'report.json')))
-    mix, music = os.path.join(MIX, 'mum_mix.wav'), os.path.join(MIX, 'stems', 'music.flac')
-    jobs = []
-    for sp in rep['music']:
-        a, b = sp['t0'] + 2.0, sp['t1'] - 2.0
-        if b - a < 6 and sp['var'] != 'hold': continue
-        jobs.append({'key': f"bed {sp['var']} {sp['t0']:.1f}-{sp['t1']:.1f}", 'op': 'match', 'path': music, 'start': a, 'end': b,
-                     'query': BED_WANT[sp['var']], 'alts': BED_NOT})
+    rep = json.load(open(os.path.join(MIX, 'mix_report.json')))
+    mix, music = os.path.join(MIX, 'mix.wav'), os.path.join(MIX, 'mix_stems', 'music.flac')
+    gm = json.load(open(os.path.join(ROOT, 'audio', 'score', 'score_gm.json'))); jobs = []
+    stops = [(s_['cut'], s_['resume']) for s_ in gm['stops']]
+    for sec in gm['sections']:
+        name, a, b = sec['name'], sec['t0'] + 0.5, sec['t1'] - 0.5
+        for c, r in stops:                                   # the longest stretch of the section outside its stop-downs
+            if c < b and r > a: a, b = (a, c) if c - a >= b - r else (r, b)
+        if b - a < 6: continue
+        want = SECTION_WANT.get(name, SECTION_WANT.get(name.split()[0], LIGHT))
+        jobs.append({'key': f"score {name} {a:.1f}-{b:.1f}", 'op': 'match', 'path': music, 'start': a, 'end': b,
+                     'query': want, 'alts': SECTION_NOT})
     ts = np.array([c['placed_t'] for c in rep['effects']['cues']]); T = float(rep['total'])
     starts = np.arange(0, T - 16, 0.5); counts = [int(((ts >= s) & (ts < s + 8)).sum()) for s in starts]
     busy = []
@@ -95,8 +102,8 @@ def main():
         out[j['key']] = {'query': j.get('query'), 'forced_choice': fc, 'verdict': r.get('verdict'), 'z': r.get('z'), 'summary': s}
         top = ', '.join(f'{k} {v:g}%' for k, v in sorted(fc.items(), key=lambda kv: -kv[1])[:3])
         print(f"{j['key'][:80]:80s} {top if fc else s[:200]}")
-    json.dump(out, open(os.path.join(MIX, 'listen.json'), 'w'), indent=1)
-    print('wrote', os.path.relpath(os.path.join(MIX, 'listen.json'), ROOT))
+    json.dump(out, open(os.path.join(MIX, 'mix_listen.json'), 'w'), indent=1)
+    print('wrote', os.path.relpath(os.path.join(MIX, 'mix_listen.json'), ROOT))
 
 
 if __name__ == '__main__':
