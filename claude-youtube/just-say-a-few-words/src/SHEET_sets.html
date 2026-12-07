@@ -1,13 +1,14 @@
 <!doctype html><meta charset="utf-8"><title>Sets · Just Say a Few Words</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* POV: SOMEONE SAYS JUST SAY A FEW WORDS · SETS SHEET (reference, labels allowed). 1920 x 3496.
+/* POV: SOMEONE SAYS JUST SAY A FEW WORDS · SETS SHEET (reference, labels allowed). 1920 x 3946.
    Each panel is a full 1920 x 1080 frame drawn by the kit, shown here at a third. ?only=N draws panel N alone at full size (1920 x 1080),
    for full-size checks; panels are numbered in reading order from 1.
    Rows 1-2: THE CLOCK (SETS.speechClock) in its states. Rows 3-5: the reception hall (SETS.weddingHall), both views, the aisle stretch,
    the spot, the cake's face, with the cast at the set's anchors. Rows 6-7: the desert road, the 2009 classroom in sepia, the kitchen sink.
    Row 8: props (the cake, the mic stand, the trap baited with a mic) and a few cards (all of them on SHEET_cards.html).
-   Rendered with: node tools/shoot.js src/SHEET_sets.html <out.png> 1920 3496 900 90000, then converted to frames/sets_sheet.jpg */
+   Row 9: Q07's split: the podium room (weddingHall {podium}), the two rooms as the engine frames them, the softened room behind step cards.
+   Rendered with: node tools/shoot.js src/SHEET_sets.html <out.png> 1920 3946 900 90000, then converted to frames/sets_sheet.jpg */
 window.addEventListener('load', async () => {
   const Q = new URLSearchParams(location.search), ONLY = +(Q.get('only') || 0);
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
@@ -38,6 +39,19 @@ window.addEventListener('load', async () => {
     SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['mid'] }));
     if (cast) cast(g, r);
     sit(g, who('uncle', 'dad'), A.nearRB, wed()); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['near'] }));
+    return r;
+  };
+
+  // the podium room (front view): a speaker at the lectern, the room bored; drawn in the engine's order (head row, the speaker, then the
+  // mid row's fronts, which draw the lectern over the speaker), then SETS.podiumWash greys the figures as the room
+  const podium = (g) => {
+    const o = { podium: true, time: 0.6 }, r = SETS.weddingHall(g, o), A = r.anchors;
+    sit(g, who('bride', 'sis'), A.bride, wed({ expr: 'bored' })); sit(g, who('groom', 'coworker'), A.groom, wed({ expr: 'yawn' })); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['head'] }));
+    fig(g, who('mc', 'boss'), A.speaker, wed({ pose: 'explain', expr: 'neutral', facing: 1 }));
+    sit(g, who('child', 'fb_okafor_son'), A.childSeat, { expr: 'asleep' }); sit(g, 'aunt', A.frontRL, wed({ view: 'side', facing: -1, expr: 'tired' })); sit(g, 'friend', A.frontRB, wed({ expr: 'yawn' }));
+    SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['mid'] }));
+    sit(g, who('uncle', 'dad'), A.nearRB, wed({ expr: 'asleep' })); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['near'] }));
+    SETS.podiumWash(g, 1);
     return r;
   };
 
@@ -74,12 +88,29 @@ window.addEventListener('load', async () => {
     ['kitchen {sink: true}', 'Q08 · splash 0.2: the phone falls; you behind the island', (g) => { const o = { sink: true, splash: 0.2, time: 0.6 }, r = SETS.kitchen(g, o); fig(g, 'hero', r.anchors.you, { expr: 'aghast', facing: -1 }); SETS.kitchenFront(g, o); }],
     ['kitchen · the splash', 'Q08 · splash 0.45, cam zoom 1.8 on anchor splash', (g) => { const o = { sink: true, splash: 0.45, time: 0.6, cam: { x: 960, y: 600, zoom: 1.8 } }, r = SETS.kitchen(g, o); fig(g, 'hero', r.anchors.you, { expr: 'aghast', facing: -1 }); SETS.kitchenFront(g, o); }],
     // ---- props and a few cards
-    ['weddingCake · micStand', "cakeFace 'unimpressed', 'shock', 'smile', 'neutral'; the stand", (g) => { SETS.plain(g, {}); ['unimpressed', 'shock', 'smile', 'neutral'].forEach((f, i) => SETS.weddingCake(g, 300 + i * 380, 860, 1.25, { face: f, time: 0.4 })); SETS.micStand(g, 1760, 980, 0.95); }],
+    ['weddingCake · micStand', 'four cakeFaces; the stand', (g) => { SETS.plain(g, {}); ['unimpressed', 'shock', 'smile', 'neutral'].forEach((f, i) => SETS.weddingCake(g, 300 + i * 380, 860, 1.25, { face: f, time: 0.4 })); SETS.micStand(g, 1760, 980, 0.95); }],
     ['trap {bait: \'mic\'}', 'Q04 · a trap with a microphone; shut 0', (g) => { SETS.plain(g, {}); SETS.trap(g, { bait: 'mic', time: 0.6 }); }],
     ['the cards', 'all of them: frames/sets_cards.jpg', (g) => {
       SETS.plain(g, {}); const p = { prop: true, time: 0.6 };
       SETS.speechClock(g, 960, 600, 0.6, Object.assign({ secs: 90 }, p)); SETS.mistakeCard(g, 420, 300, 0.6, Object.assign({ n: 1, rot: -0.06 }, p));
       SETS.lifeRing(g, 1500, 330, 0.62, p); SETS.fewWords(g, 1440, 860, 0.55, Object.assign({ cross: 1 }, p)); SETS.panicLabel(g, 430, 840, 0.6, p);
+    }],
+    // ---- the split (Q07) and the softened room behind cards
+    ['weddingHall {podium: true}', 'Q07 · lectern; grey, cold, dim', (g) => podium(g)],
+    ['the split, as staged', "Q07 · 'stories hold a room' leaning in | 'speeches' at the podium", (g) => {
+      g.fillStyle = '#E9CFA5'; g.fillRect(0, 0, 1920, 1080);
+      const side = (rect, draw, rot) => { const [px, py, pw, ph] = rect, off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const og = off.getContext('2d'); og.lineCap = 'round'; og.lineJoin = 'round';
+        draw(og); g.save(); g.translate(px + pw / 2, py + ph / 2); g.rotate(rot); g.translate(-pw / 2, -ph / 2);
+        g.beginPath(); g.roundRect(12, 16, pw, ph, 30); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill();
+        g.save(); g.beginPath(); g.roundRect(0, 0, pw, ph, 30); g.clip(); const z = 1.15 * pw / 1920; g.translate(pw / 2, ph / 2); g.scale(z, z); g.translate(-960, -560); g.drawImage(off, 0, 0); g.restore();
+        g.beginPath(); g.roundRect(0, 0, pw, ph, 30); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.restore(); };
+      side([70, 110, 870, 640], (og) => { const r = guests({}, null)(og); }, -0.015);
+      side([980, 110, 870, 640], (og) => podium(og), 0.015);
+    }],
+    ['weddingHall {soft: true}', 'Q07 · blurred, veiled, no faces', (g) => {
+      const r = SETS.weddingHall(g, { soft: true, time: 0.6 });
+      [['STORY', 330], ['ONE POINT', 830], ['THANKS', 1330]].forEach(([t, x], i) => SETS.stepCard(g, { x, y: 520, scale: 0.55, n: i + 1, title: t, rot: (i - 1) * 0.03, time: 0.6 }));
+      fig(g, 'hero', { x: 1745, y: 1010, s: 0.62 }, { pose: 'point', facing: -1, expr: 'happy' });
     }],
   ];
 
@@ -88,7 +119,7 @@ window.addEventListener('load', async () => {
     const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round'; const p = P[ONLY - 1]; if (p && p[2]) p[2](g); window.FRAME_READY = true; return;
   }
   const W = 1920, TW = 608, TH = 342, GAP = 24, ROWH = TH + 52, HEAD = 100, SEC = 56;
-  const sections = [['THE CLOCK · SETS.speechClock · the running gag, its states', 6], ['THE RECEPTION HALL · SETS.weddingHall · with the cast at its anchors', 9], ['THE LONG WALK, THE FLASHBACKS · desertRoad, school {sepia}, kitchen {sink}', 6], ['PROPS AND CARDS', 3]];
+  const sections = [['THE CLOCK · SETS.speechClock · the running gag, its states', 6], ['THE RECEPTION HALL · SETS.weddingHall · with the cast at its anchors', 9], ['THE LONG WALK, THE FLASHBACKS · desertRoad, school {sepia}, kitchen {sink}', 6], ['PROPS AND CARDS', 3], ['THE SPLIT AND THE BACKDROP · weddingHall {podium}, {soft} (Q07)', 3]];
   const H = HEAD + sections.reduce((a, s) => a + SEC + Math.ceil(s[1] / 3) * ROWH, 0) + 20;
   document.documentElement.style.cssText = 'margin:0;background:#222;overflow:hidden'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block'; document.body.appendChild(cv);

@@ -37,7 +37,7 @@
       { at: T.one, name: '"One minute 30.": THE CLOCK reaches 1:30, its rim turning red', in: 'cut',
         draw(c) {
           const t = c.t;
-          FW.atMic(c, { cam: { x: 1240, y: 450, zoom: 2.0 }, you: { pose: 'hold_mic', expr: 'scared', sweat: 1, tremble: 1.5, look: [0.4, -0.2] } });
+          FW.atMic(c, { cam: { x: 1240, y: 450, zoom: 2.0 }, you: { pose: 'hold_mic', expr: 'scared', sweat: 1, tremble: 1.5, look: [0.4, -0.2] }, who: { uncle: { expr: 'bored' } } });
           FW.clock(c, { t0: OKAY, out: T.mistake - 0.45, secs: FW.clockSecs(t, [[0, 90, 'stop'], [T.thirty, 90, 'run']]), red: seg(t, T.thirty, T.thirty + 0.3) });
         } },
       { at: T.mistake, name: '"Mistake 3. The life story.": the MISTAKE 3 card stamps down', in: FW.WIPE,
@@ -50,7 +50,7 @@
       { at: T.letMe, name: '"Let me take you back to the year 2009.": you at the mic, misty-eyed (your mouth moves); a sepia frame pops up: 2009', in: FW.WIPE,
         draw(c) {
           const t = c.t;
-          FW.atMic(c, { cam: { x: 1240, y: 450, zoom: lerp(2.0, 2.1, seg(t, T.letMe, T.why)) }, you: { pose: 'mic_talk', talk: YOU_LINE, expr: 'serene', look: [0.3, -0.45], phase: t } });
+          FW.atMic(c, { cam: { x: 1240, y: 450, zoom: lerp(2.0, 2.1, seg(t, T.letMe, T.why)) }, you: { pose: 'mic_talk', talk: YOU_LINE, expr: 'serene', look: [0.3, -0.45], phase: t }, who: { uncle: { expr: 'bored' } } });
           c.screen(); FW.card(c, 'flashbackFrame', { x: 1390, y: 450, scale: 0.8, year: 2009, k: seg(t, T.y2009, T.y2009 + 0.35), time: t }); c.reset();
         } },
       { at: T.why, name: '"Why? Nobody asked.": the whole room, blank, in silence; you at the mic from behind', in: 'cut',
@@ -59,11 +59,12 @@
           c.camera({ x: 960, y: 500, zoom: lerp(1.0, 1.12, seg(t, T.why, T.couple, 'inOutSine')) });
           FW.guests(c, { you: false, all: { expr: 'deadpan', look: [0, 0.08] }, who: { child: { expr: 'flat' } }, speaker: { pose: 'mic_talk', phase: t } });
         } },
-      { at: T.couple, name: '"The couple did not ask, the cake did not ask.": the couple\'s polite smiles; the camera slides to the cake, unimpressed', in: 'cut',
+      { at: T.couple, name: '"The couple did not ask, the cake did not ask.": the couple\'s strained polite smiles, you still talking at the mic; the camera slides to the cake, unimpressed', in: 'cut',
         draw(c) {
           const t = c.t, p = seg(t, T.cake - 0.25, T.cake + 0.35, 'inOutCubic');
           c.camera({ x: lerp(960, 470, p), y: lerp(400, 420, p), zoom: lerp(2.4, 2.7, p) });
-          FW.front(c, { youAt: false, set: { cakeFace: 'unimpressed', cakeLook: [0.4, 0.1] }, who: { bride: { expr: 'polite', look: [0.1, 0.15] }, groom: { expr: 'polite', look: [-0.1, 0.15] } } });
+          FW.front(c, { youAt: 'mic', you: { pose: 'mic_talk', talk: [T.couple - 0.5, T.talking + 1], expr: 'serene', look: [-0.2, -0.3], phase: t }, set: { cakeFace: 'unimpressed', cakeLook: [0.4, 0.1] },
+            who: { bride: { expr: 'tight_smile', look: [0.45, 0.05] }, groom: { expr: 'tight_smile', look: [0.5, 0.05] } } });
         } },
       { at: T.talking, name: '"You are now talking about your primary school teacher.": the 2009 classroom in sepia, the teacher at the board, small you at a desk', in: FW.WIPE,
         draw(c) {

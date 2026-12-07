@@ -9,15 +9,19 @@
      guest with his teaspoon. Every option FW.fig does not use goes to POV.figure: micStand, heart/bpm, override (per limb), rise, talk.
    The hall: FW.hall(c, o) = SETS.weddingHall (view 'front' | 'guests', aisle 0..1, mic: false hides the stand, cakeFace). FW.an(c, name,
      view) reads its anchors. FW.front(c, o) is the head-table view: youAt 'seat' | 'mic' | 'aisle' (o.u) | false, who {role: opts},
-     all, mc, set. FW.guests(c, o) is the guests' view: you (false: your seat empty), plate, waiter {u}, speaker (you at the mic from
+     all, mc, set, stand (false: no mic stand). In the front view the mic spot sits FW.MIC_DX (480, at depth) right of centre, so your
+     head clears the couple's; FW.micStand draws the engine's own stand (beside you in a non-holding pose, under a held mic, else empty).
+     FW.moodExpr(role, t) is the room's base expression: the couple tight-smiled (Q02-Q06), polite (Q08), happy otherwise. FW.guests(c, o) is the guests' view: you (false: your seat empty), plate, waiter {u}, speaker (you at the mic from
      behind), lookAt, who, all. FW.atMic(c, o) and FW.atTable(c, o) add their cameras (o.cam). FW.sitAt(c, role, anchor, o) seats one
      figure; FW.SEATS says who sits where; FW.FACE holds the faces (table, mic) and your plate, for lookAt. FW.aisleAt(c, u) and
      FW.aisleShot(c, k) are the walk to the mic and its dolly zoom. FW.softFront / FW.softHall / FW.soften blur the room behind cards.
    Other places: FW.headRoom(c, o) the inside of your head (FW.HEAD anchors: door, brain, eyes; o.door 0..1 opens the EXIT door, o.slam;
      returns the doorway rect), FW.desert(c, o) and FW.roadAt (the long road), FW.school(c, o) + FW.sepia (2009), FW.kitchen(c, o).
    The running gag: FW.clock(c, o) is THE CLOCK (SETS.speechClock) in screen space at FW.CLOCK, the same entrance every time (it swings in
-     on its cable at o.t0; o.out lifts it away), o.secs, o.paused, o.red, o.done. FW.clockSecs(t, prog) runs the readout;
-     FW.clockCues(S, o) places clock_card on the entrance and the clock_tick bed while it runs.
+     on its cable at o.t0; o.out lifts it away), o.secs, o.paused, o.red, o.done; o.x, o.y, o.scale, o.minText (0: no minimum digit
+     size) move it. FW.CLOCK_WALL is the small wall spot for the guests view, framed with the camera FW.CAM_WALL so it hangs over empty
+     wall. FW.clockSecs(t, prog) runs the readout; FW.clockNow() is "now" (the clock starts); FW.clockCues(S, o) places clock_card on
+     the entrance and the clock_tick bed while it runs (o.x pans them).
    Cards: FW.card(c, name, o) = SETS[name] (or the stand-in FW.F[name]): o.x, o.y, o.scale, o.k (0..1 in, 1..2 out), o.time. The kit
      grows a card until its text meets its minimum; where a card is the subject, ask for about 1.12 or more so its smallest text is
      44 px tall (nameTags, applauseMeter, endlessScroll; commentJar 1.4).
@@ -314,11 +318,27 @@
     guests: { farLB: 'g_a', farRB: 'g_b', farLL: 'g_d', farRR: 'g_c', midLB: 'mum', midRB: 'cousin', midLR: 'g_e', yoursL: 'friend', yoursR: 'aunt', yoursB: 'you', nearLB: 'child', nearRB: 'uncle' },
     front: { headSeat1: 'bride', headSeat2: 'groom', frontLB: 'child', frontRB: 'mum', nearLB: 'you', nearRB: 'uncle' },
   };
+  // the mic spot is moved to stage right of the couple (review 1: at the kit's spot, X 0, your head sat in a touching row between the
+  // bride's and the groom's): in the front view the mic, its head, the speaker's mark and the MC move MIC_DX floor units right, at their own
+  // depth (x + MIC_DX * s), so they follow the aisle's stretch too. The set's own stand is always hidden; the engine draws its stand there.
+  FW.MIC_DX = 480;
+  const MIC_SHIFT = { mic: 1, micHead: 1, speaker: 1, mc: 1, aisleFar: 1 };
   FW.an = function (c, name, view) {
     const r = c && c.sets && c.sets.weddingHall, as = r && r.anchorsSet, v = view || (r && r.view) || 'guests';
     const fb = (FW.HALL[v] || {})[name] || FW.HALL.guests[name] || FW.HALL.front[name];
-    if (as && as[name]) return Object.assign({ seatDY: 224 }, fb || {}, as[name]);
-    return Object.assign({}, fb || { x: 960, y: 990, s: 1 });
+    const a = (as && as[name]) ? Object.assign({ seatDY: 224 }, fb || {}, as[name]) : Object.assign({}, fb || { x: 960, y: 990, s: 1 });
+    // (with o.podium the kit has already moved the speaker behind its lectern, downstage right)
+    if (v === 'front' && MIC_SHIFT[name] && !(r && r.podium && name === 'speaker')) a.x += FW.MIC_DX * a.s;
+    return a;
+  };
+  // the review-1 moods (the default faces where a shot names none): the couple's strained polite smile and the room's blank stare from
+  // "Three minutes" to the rescue plan (the bad speech), attentive smiles through the good speech until "build", then the laughs
+  FW.moodExpr = function (role, t) {
+    if (!FW._mood) { const q08 = FILM.W('let me show you'); FW._mood = { q02: FILM.W('three minutes', { after: FILM.W('the rest of your life') }), q07: FILM.W('okay pause'), q08, build: FILM.W('build', { after: q08 }) }; }
+    const M = FW._mood, couple = role === 'bride' || role === 'groom';
+    if (t >= M.q02 && t < M.q07) return couple ? 'tight_smile' : role === 'uncle' ? 'bored' : role === 'child' ? 'stare' : 'blank';
+    if (t >= M.q08 && t < M.build) return couple ? 'polite' : 'warm';
+    return 'happy';
   };
   FW.hall = (c, o) => c.set('weddingHall', o || {});
   // a figure seated on a seat anchor (its feet; the seat seatDY * s above), facing as the anchor says
@@ -328,7 +348,7 @@
   };
   // everyone's options for one guest: o.all (fn(role, a) or an object), o.lookAt (a point or fn(role, a)), then o.who[role]
   function guestOpts(o, role, a, t, i) {
-    const base = { expr: 'happy', phase: t * 1.3 + i * 0.37 };
+    const base = { expr: FW.moodExpr(role, t), phase: t * 1.3 + i * 0.37 };
     const all = typeof o.all === 'function' ? o.all(role, a, i) : o.all; const lk = typeof o.lookAt === 'function' ? o.lookAt(role, a, i) : o.lookAt;
     return Object.assign(base, all || {}, lk ? { lookAt: lk } : {}, (o.who || {})[role] || {});
   }
@@ -362,9 +382,13 @@
   // the room toward the head table. o: set (mic, aisle, cakeFace, cakeLook, spot, dim), seats, all, lookAt, who, mc (opts | false: the MC
   // beside the mic), youAt: 'seat' (default) | 'mic' (you at the mic with it in your hands; the stand's mic goes) | 'aisle' (o.u 0..1 from
   // your table's start mark to the mic; with set.aisle the room stretches behind) | false; you: your opts
+  // youAt 'mic': in a pose holding the mic (hold_mic, mic_talk) its stand is drawn under it (micStand, unless you.micStand is false); in any
+  // other pose (raise_glass) the stand, its mic in the clip, stands just behind you to the right. Else the empty stand stands at the mic spot.
+  const MIC_POSES = { hold_mic: 1, mic_talk: 1 };
+  FW.micStand = function (c, x, y, s, o) { return FW.prop(c.g, 'micStand', x, y, s, Object.assign({ h: 600, mic: true }, o || {})); };
   FW.front = function (c, o) {
     o = o || {}; const t = c.t, youAt = o.youAt == null ? 'seat' : o.youAt;
-    const set = Object.assign({ view: 'front' }, o.set || {}); if (youAt === 'mic' && set.mic == null) set.mic = false;
+    const set = Object.assign({ view: 'front' }, o.set || {}); set.mic = false;
     FW.hall(c, set);
     const seats = Object.assign({}, FW.SEATS.front, o.seats || {}); if (youAt !== 'seat') seats.nearLB = false;
     const out = { figs: {}, an: n => FW.an(c, n, 'front') }; let i = 0; const fr = { view: 'front', aisle: set.aisle || 0 };
@@ -372,8 +396,13 @@
       const go = role === 'you' ? Object.assign({ expr: 'happy' }, o.you || {}) : guestOpts(o, role, a, t, i++);
       out.figs[role] = FW.sitAt(c, role, a, Object.assign(role === 'bride' ? { look: [0.25, 0.1] } : role === 'groom' ? { look: [-0.25, 0.1] } : {}, go)); } };
     sitRow('head'); c.setFront('weddingHall', Object.assign({ rows: ['head'] }, fr));
+    const Mk = FW.an(c, 'mic', 'front');
     if (o.mc) { const M = FW.an(c, 'mc', 'front'); out.figs.mc = FW.fig(c, 'mc', Object.assign({ x: M.x, y: M.y, s: M.s, face: -1, pose: 'mic_talk', expr: 'happy', look: [-0.3, 0.15] }, o.mc)); }
-    if (youAt === 'mic') { const S = FW.an(c, 'speaker', 'front'); out.figs.you = FW.fig(c, 'you', Object.assign({ x: S.x, y: S.y, s: S.s, face: 1, pose: 'hold_mic', expr: 'worried' }, o.you || {})); }
+    if (youAt === 'mic') { const S = FW.an(c, 'speaker', 'front'), yo = Object.assign({ x: S.x, y: S.y, s: S.s, face: 1, pose: 'hold_mic', expr: 'worried' }, o.you || {});
+      const holds = typeof yo.pose === 'string' && MIC_POSES[yo.pose]; if (holds && yo.micStand == null) yo.micStand = true; if (yo.micStand === false) delete yo.micStand;
+      if (!holds && o.stand !== false) FW.micStand(c, Mk.x + 130 * Mk.s, Mk.y - 34 * Mk.s, Mk.s * 0.97, { ma: -0.45 });
+      out.figs.you = FW.fig(c, 'you', yo); }
+    else if (o.stand !== false) FW.micStand(c, Mk.x, Mk.y, Mk.s);
     sitRow('mid'); c.setFront('weddingHall', Object.assign({ rows: ['mid'] }, fr));
     sitRow('near'); c.setFront('weddingHall', Object.assign({ rows: ['near'] }, fr));
     if (youAt === 'aisle') { const p = FW.aisleAt(c, o.u || 0); out.figs.you = FW.fig(c, 'you', Object.assign({ x: p.x, y: p.y, s: p.s, face: 1, pose: 'walk', walk: t * 1.6, expr: 'worried' }, o.you || {})); out.aisle = p; }
@@ -391,7 +420,7 @@
   // your table in the guests view, the camera on it (o.cam; default your table, zoom 2.4); the rest as FW.guests
   FW.atTable = function (c, o) { o = Object.assign({}, o || {}); const cam = Object.assign({ x: 960, y: 470, zoom: 2.4 }, o.cam || {}); delete o.cam; c.camera(cam); return FW.guests(c, o); };
   // where faces are (world px): yours at your seat (guests view) and at the mic (front view), for lookAt
-  FW.FACE = { table: [955, 341], mic: [960, 300], plate: [947, 470] };
+  FW.FACE = { table: [955, 341], mic: [960 + FW.MIC_DX * 0.5333, 300], plate: [947, 470] };
 
   // ================================================================ the long walk: the aisle stretched (the dolly zoom), and the desert road
   // the aisle stretching (k 0..1): you at your table's start mark in the foreground, the far end of the room pulling away
@@ -473,10 +502,15 @@
   // screen space, one place and size every time (FW.CLOCK). The kit's speechClock does the entrance (o.k: it drops in on its cable, bounces,
   // swings and settles; 1..2 rises out); the engine feeds k from o.t0 and o.out so the entrance is the same every time.
   FW.CLOCK = { x: 1430, y: 430, scale: 0.78 };
+  // review 1: in the guests view the clock hangs over the empty wall above the heads, never over a face: the table shot framed by
+  // CAM_WALL (you left of centre, the wall above), the clock at CLOCK_WALL (Q01 "You have three minutes", Q02 "Three minutes")
+  FW.CAM_WALL = { x: 1100, y: 360, zoom: 1.7 }; FW.CLOCK_WALL = { x: 1460, y: 205, scale: 0.52, minText: 0 };   // (not grown: its digits ~72 px tall; its rim clears Uncle's head by ~40 px)
+  // the moment the clock starts ("The clock starts now."): it runs on from there, seen or not
+  FW.clockNow = () => FW._now || (FW._now = FILM.W('now', { after: FILM.W('the clock starts') }));
   FW.clock = function (c, o) {
     o = o || {}; const t = c.t, t0 = o.t0 == null ? c.shot.at : o.t0; if (t < t0 - 0.01) return null;
     const k = seg(t, t0, t0 + 1.1) + (o.out != null ? seg(t, o.out, o.out + 0.55) : 0); if (k >= 2) return null;
-    c.screen(); const r = FW.raw(c.g, 'speechClock', { x: o.x || FW.CLOCK.x, y: o.y || FW.CLOCK.y, scale: FW.CLOCK.scale, k, secs: o.secs, paused: o.paused, red: o.red, done: o.done, total: 180, time: t }, t); c.reset(); return r;
+    c.screen(); const r = FW.raw(c.g, 'speechClock', { x: o.x || FW.CLOCK.x, y: o.y || FW.CLOCK.y, scale: o.scale || FW.CLOCK.scale, k, secs: o.secs, paused: o.paused, red: o.red, done: o.done, total: 180, time: t, minText: o.minText }, t); c.reset(); return r;
   };
   // the readout from a program: [[t, secs, 'run' | 'stop' | 'fast']...]: from each key it holds ('stop'), counts down a second a second
   // ('run'), or whirrs down fast to the next key's value ('fast')
@@ -487,10 +521,11 @@
     return v;
   };
   FW.clockCues = function (S, o) {
-    S.cue('clock_card', o.t0, { x: FW.CLOCK.x, what: 'THE CLOCK swings in on its cable' + (o.what ? ': ' + o.what : '') });
-    (o.run || []).forEach(([a, b]) => S.bed('clock_tick', a, b, { x: FW.CLOCK.x, what: 'the clock ticking while it runs' }));
-    if (o.pause != null) S.cue('stamp', o.pause, { x: FW.CLOCK.x + 160, what: 'the PAUSE badge slams on, the clock freezes' });
-    if (o.out != null) S.cue('whoosh', o.out, { x: FW.CLOCK.x, what: 'the clock rises away' });
+    const x = o.x || FW.CLOCK.x;
+    S.cue('clock_card', o.t0, { x, what: 'THE CLOCK swings in on its cable' + (o.what ? ': ' + o.what : '') });
+    (o.run || []).forEach(([a, b]) => S.bed('clock_tick', a, b, { x, what: 'the clock ticking while it runs' }));
+    if (o.pause != null) S.cue('stamp', o.pause, { x: x + 160, what: 'the PAUSE badge slams on, the clock freezes' });
+    if (o.out != null) S.cue('whoosh', o.out, { x, what: 'the clock rises away' });
   };
 
   // ================================================================ cards: the kit's, else the stand-ins (drawn in the current transform)

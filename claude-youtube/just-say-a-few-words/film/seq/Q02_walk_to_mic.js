@@ -1,5 +1,5 @@
 /* Q02 · THE WALK TO THE MIC ("Three minutes." to "The brain has left the building.")
-   THE CLOCK swings in at 3:00 and runs; you rise from your chair (it scrapes). Your legs wobble like jelly. Everyone claps; giant
+   THE CLOCK swings in at 3:00 and runs; you rise from your chair (it scrapes). Your legs wobble like jelly, at your own table. Everyone claps; giant
    clapping hands fill the front of the frame, sound rings, you flinch. A close-up: the child at the front table, unblinking, a spoon
    in a fist. The aisle stretches away (the room pulls back, the mic stand shrinks). A desert road: you trudge with a water bottle,
    the camera pulls back to the sign, MIC 40 KM. THE CLOCK at 2:30: you at the mic, both hands on it (it howls). Inside your head: the
@@ -20,13 +20,18 @@
   const BRAIN_LINE = FILM.span('dont worry', 'opening', T.brain), YOU_LINE = FILM.span('good evening', null, T.andThen);
   const FACE = FW.FACE.table;
   const DOOR = FW.HEAD.door;
+  // the clock runs on from Q01's "now" (2:50 as it swings in, 2:49 a second later), over the wall as there
+  const NOW = FW.clockNow(), CLK = FW.CLOCK_WALL, TICK1 = NOW + Math.ceil(T.three - NOW);
+  // standing up, you step out in front of your own table (the guests view, between the near tables), so your legs can be seen wobbling
+  const OUT = { x: 1036, y: 783, s: 0.69 }, OUT_FACE = [1036, 310];
+  const standOut = (c, o) => FW.you(c, Object.assign({ x: OUT.x, y: OUT.y, s: OUT.s, face: 1 }, o));
 
   FILM.seq({
     id: 'Q02', title: 'The walk to the mic', chapter: 'The walk to the mic', from: T.three,
     sound(S) {
-      FW.clockCues(S, { t0: T.three, run: [[T.minutes, T.stand + 0.35]], out: T.stand + 0.3, what: '3:00, running' });
+      FW.clockCues(S, { t0: T.three, run: [[TICK1, T.stand + 0.35]], out: T.stand + 0.3, x: CLK.x, what: '2:50, still running from "now"' });
       S.cue('chair_scrape', T.up, { x: 620, what: 'you rise; the chair scrapes' });
-      S.cue('wobble', T.forget, { x: 640, what: 'your legs wobble like jelly' });
+      S.cue('wobble', T.forget, { x: OUT.x, what: 'your legs wobble like jelly, in front of your table' });
       S.cue('clap_crowd', T.claps + 0.2, { x: 960, what: 'everyone claps' });
       S.cue('clap_crowd', T.why1 + 0.1, { x: 960, what: 'the giant hands clap, the sound rings: too loud' });
       S.cue('stare_sting', T.staring, { x: 760, what: 'the child, unblinking' });
@@ -43,25 +48,25 @@
       S.cue('door_shut', T.building + 0.45, { x: DOOR.x, what: 'the EXIT door swings shut behind the brain' });
     },
     shots: [
-      { at: T.three, name: '"Three minutes. You stand up.": THE CLOCK swings in, running; you rise from your chair', in: FW.WIPE,
+      { at: T.three, name: '"Three minutes. You stand up.": THE CLOCK swings in over the wall, still running (2:50); you rise from your chair', in: FW.WIPE,
         draw(c) {
           const t = c.t, rise = seg(t, T.up - 0.15, T.up + 0.45, 'inOutSine');
-          FW.atTable(c, { cam: { x: 1130, y: 450, zoom: 2.0 }, lookAt: FACE, all: { expr: 'surprised' }, you: { rise, expr: 'scared', sweat: 0.6, tremble: 1, look: [0.5, -0.1] } });
-          FW.clock(c, { t0: T.three, out: T.stand + 0.3, secs: FW.clockSecs(t, [[0, 180, 'stop'], [T.minutes, 180, 'run']]) });
+          FW.atTable(c, { cam: FW.CAM_WALL, lookAt: FACE, all: { expr: 'surprised' }, you: { rise, expr: 'scared', sweat: 0.6, tremble: 1, look: [0.5, -0.1] } });
+          FW.clock(c, { t0: T.three, out: T.stand + 0.3, secs: FW.clockSecs(t, [[NOW, 180, 'run']]), x: CLK.x, y: CLK.y, scale: CLK.scale, minText: CLK.minText });
         } },
-      { at: T.legs, name: '"Your legs forget how to be legs.": you beside your table, your legs wobbling like jelly',
+      { at: T.legs, name: '"Your legs forget how to be legs.": you, just up, in front of your own table (your empty chair, your plate), your legs wobbling like jelly',
         draw(c) {
           const t = c.t, wob = seg(t, T.legs, T.forget + 0.2);
-          c.camera({ x: 640, y: 595, zoom: lerp(1.36, 1.42, seg(t, T.legs, T.claps)) });
-          FW.front(c, { youAt: false, all: { expr: 'surprised' }, lookAt: [424, 500] });
-          const S = FW.an(c, 'start', 'front');
-          FW.you(c, { x: S.x, y: S.y, s: S.s, face: 1, pose: 'jelly', wob, t, expr: 'scared', sweat: 0.8, look: [0.2, 0.35] });
+          c.camera({ x: 1000, y: 530, zoom: lerp(1.5, 1.6, seg(t, T.legs, T.claps)) });
+          FW.guests(c, { you: false, all: { expr: 'surprised' }, lookAt: OUT_FACE, who: { child: { expr: 'stare', spoon: true } },
+            between: row => { if (row === 'mid') standOut(c, { pose: 'jelly', wob, t, expr: 'scared', sweat: 0.8, look: [0.1, 0.4] }); } });
         } },
       { at: T.claps, name: '"Everyone claps, why is clapping so loud?": the room claps; giant hands clap in front of you, sound rings, you flinch', in: 'cut',
         draw(c) {
           const t = c.t, big = seg(t, T.why1 - 0.15, T.why1 + 0.25, 'outBack'), z = lerp(1.0, 1.35, seg(t, T.why1 - 0.2, T.why1 + 0.4, 'inOutSine'));
           c.camera({ x: 960, y: 470, zoom: z });
-          FW.guests(c, { all: { pose: 'clap', expr: 'delighted', t }, who: { child: { pose: 'clap', expr: 'stare' } }, you: { rise: 1, expr: t > T.why1 ? 'scared' : 'worried', tremble: big > 0 ? 3 : 1, look: [0, 0.2] } });
+          FW.guests(c, { all: { pose: 'clap', expr: 'delighted', t }, who: { child: { pose: 'clap', expr: 'stare' } }, you: false,
+            between: row => { if (row === 'mid') standOut(c, { pose: 'stand', expr: t > T.why1 ? 'scared' : 'worried', tremble: big > 0 ? 3 : 1, look: [0, 0.2] }); } });
           if (big > 0) { c.screen(); const k = 0.5 + 0.5 * Math.cos(t * 14);
             FW.rings(c.g, 960, 380, 120, t, big); FW.bigHand(c.g, 960, 1080 - 230 * big, 1.25, -1, k); FW.bigHand(c.g, 960, 1080 - 230 * big, 1.25, 1, k); c.reset(); }
         } },
@@ -69,7 +74,7 @@
         draw(c) {
           const t = c.t, z = lerp(2.5, 2.85, seg(t, T.child, T.mic, 'inOutSine'));
           c.camera({ x: 560, y: 470, zoom: z });
-          FW.guests(c, { all: { pose: 'clap', expr: 'happy', t }, who: { child: { pose: 'sit', expr: 'stare', spoon: true, look: [0.35, -0.05], nod: 0.08 * seg(t, T.staring, T.staring + 0.4) } }, you: { rise: 1, expr: 'worried' } });
+          FW.guests(c, { all: { pose: 'clap', expr: 'happy', t }, who: { child: { pose: 'sit', expr: 'stare', spoon: true, look: [0.35, -0.05], nod: 0.08 * seg(t, T.staring, T.staring + 0.4) } }, you: false });
         } },
       { at: T.mic, name: '"Why is the microphone so far away?": the aisle stretches; the mic stand shrinks into the distance', in: 'cut',
         draw(c) {
@@ -89,7 +94,7 @@
           const t = c.t, grab = t > T.holding;
           FW.atMic(c, { cam: { x: 1220, y: 460, zoom: 2.0 }, you: { pose: 'hold_mic', micStand: true, expr: 'scared', sweat: 1, tremble: grab ? 2 : 1, look: [0.2, 0] } });
           // shake lines round your grip on the mic (screen px, under the couple's faces, travelling only a little way out)
-          if (grab) { c.screen(); FW.rings(c.g, 462, 425, 105, t, 1 - seg(t, T.micW + 0.6, T.micW + 1.1), { spread: 0.3 }); c.reset(); }
+          if (grab) { c.screen(); FW.rings(c.g, 978, 425, 105, t, 1 - seg(t, T.micW + 0.6, T.micW + 1.1), { spread: 0.3 }); c.reset(); }
           FW.clock(c, { t0: T.two, out: T.brain - 0.85, secs: FW.clockSecs(t, [[0, 150, 'stop'], [T.thirty, 150, 'run']]) });
         } },
       { at: T.brain, name: '"Your brain says, don\'t worry, I have an opening.": inside your head, the brain, calm, holds up his card', in: FW.WIPE,
@@ -98,12 +103,13 @@
           c.camera({ x: 900, y: 560, zoom: lerp(1.0, 1.08, seg(t, T.brain, T.andThen)) });
           FW.headRoom(c, {});
           const B = FW.HEAD.brain;
-          FW.brain(c, { x: B.x, y: B.y, s: B.s, face: 1, pose: card ? 'hold_card' : undefined, card: card ? { label: 'OPENING' } : null, expr: 'calm', talk: BRAIN_LINE, phase: t, look: [0.3, -0.1] });
+          // the mug in his left hand from the start ('mugL'), so it stays there when the card comes up in his right (no jump)
+          FW.brain(c, { x: B.x, y: B.y, s: B.s, face: 1, pose: card ? 'hold_card' : undefined, hold: 'mugL', card: card ? { label: 'OPENING' } : null, expr: 'calm', talk: BRAIN_LINE, phase: t, look: [0.3, -0.1] });
         } },
       { at: T.andThen, name: '"And then it says, good evening.": you at the mic: "Good evening." (your mouth moves)', in: 'cut',
         draw(c) {
           const t = c.t;
-          FW.atMic(c, { cam: { x: 960, y: 420, zoom: lerp(2.5, 2.7, seg(t, T.andThen, T.nothing)) }, you: { pose: 'hold_mic', talk: YOU_LINE, expr: t > YOU_LINE[1] ? 'worried' : 'polite', sweat: 0.8, look: [0, 0.1] } });
+          FW.atMic(c, { cam: { x: 1150, y: 420, zoom: lerp(2.5, 2.7, seg(t, T.andThen, T.nothing)) }, you: { pose: 'hold_mic', talk: YOU_LINE, expr: t > YOU_LINE[1] ? 'worried' : 'polite', sweat: 0.8, look: [0, 0.1] } });
         } },
       { at: T.nothing, name: '"And then nothing,": the brain\'s card flips over: blank', in: 'cut',
         draw(c) {
@@ -111,7 +117,7 @@
           c.camera({ x: 900, y: 560, zoom: 1.12 });
           FW.headRoom(c, {});
           const B = FW.HEAD.brain;
-          FW.brain(c, { x: B.x, y: B.y, s: B.s, face: 1, pose: 'hold_card', card: { label: 'OPENING', blank: seg(t, T.nothingW, T.nothingW + 0.25) }, expr: t > T.nothingW + 0.2 ? 'confused' : 'calm', look: [-0.3, -0.3] });
+          FW.brain(c, { x: B.x, y: B.y, s: B.s, face: 1, pose: 'hold_card', hold: 'mugL', card: { label: 'OPENING', blank: seg(t, T.nothingW, T.nothingW + 0.25) }, expr: t > T.nothingW + 0.2 ? 'confused' : 'calm', look: [-0.3, -0.3] });
         } },
       { at: T.silence, name: '"Silence.": the whole room silent and staring; a tumbleweed rolls across the dance floor; a cricket on your table', in: 'cut',
         draw(c) {

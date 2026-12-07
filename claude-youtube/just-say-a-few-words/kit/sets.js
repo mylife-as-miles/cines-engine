@@ -197,6 +197,13 @@
                weddingHallFront: nothing by default; o.rows (front 'mid' | 'near' | 'head'; guests 'far' | 'mid' | 'near') or o.tables: true
                redraw those table fronts over seated figures; o.mic 'front' draws the set's stand in front of you.
                SETS.weddingCake(g, x, y, s, {face, look, time}), SETS.micStand(g, x, y, s) alone.
+               o.podium (true | 0..1): the speech room of the split: no stand; a lectern downstage right (X 470, Z 1.55) with a speech
+               and a gooseneck mic, the room greyed (colour drained, colder, dimmer) and a cold light on the lectern; the guests view takes
+               the grade only. Anchors podium {w, top} (the lectern's foot), speaker (moved behind the lectern: his head clears the
+               couple's), podiumMic, micStand (the old mic spot); result.podium, result.tint. weddingHallFront draws the lectern (graded)
+               with the 'mid' row (or with no rows), over the speaker. SETS.podiumWash(g, k, {rect}) greys figures drawn after the set.
+               o.soft (true | 0..1 veil | {veil (0.4), blur (14)}): the room blurred and veiled with a cream wash, no people: the backdrop
+               for cards (Q07's step cards), as the MISTAKE cards have; takes view, cakeFace, podium; anchors as the sharp room's.
      desertRoad   a straight road to the horizon across flat sand, telegraph poles, dunes, a green sign (o.sign ['MIC', '40 KM'] or o.km) with
                a mic glyph, a tiny mic stand at the vanishing point, heat shimmer and a mirage with o.time. Anchors near, mid, far, left, center,
                right, sign {w, h}, signFoot, mic; result.roadAt(u, X) (u 0 near .. 1 far, for a trudge). desertRoadFront: nothing.
@@ -218,6 +225,11 @@
      stopwatch {secs (counting up), total}. earlyBadge {text ('ENDED\nEARLY!')}. bulletCollapse {collapse 0..1, from ('10 POINTS'), to
      ('1 POINT')}. nameTags {names (['NIA', 'LEO']), band ('THANK YOU')}. bellRing {ring 0..1, buoy}. basketPhone {wobble}. heartThump
      {bpm, label}. Reused as they are: stepCard, subscribeButton, commentJar, weekCalendar, timer, pauseIcon, plain, trap.
+     Phone text: every card above, and timer and stepCard, grow (glyphIn, GLYPH_MIN 50) until the capitals of their smallest label are
+     >= 50 px tall on screen; at their default sizes the older cards are unchanged, they only grow when drawn small (a timer at 0.55, a
+     step card at 0.55 draws at about 0.9, 483 x 716 px: centre them >= 500 px apart). The new cards' labels: SPEECH 76 px, PART n 72,
+     MAX 68, ENDED EARLY 72, the name tags' band 68. stepCard {icon: 'chair' | 'nameTag'} (new icons); a title with THANK or SIT gets the
+     chair by itself.
    Sheets: src/SHEET_sets.html, src/SHEET_cards.html (?only=N: one panel at full size) -> frames/sets_sheet.jpg, frames/sets_cards.jpg. */
 (function (global) {
   'use strict';
@@ -3687,6 +3699,11 @@
   // key labels (titles, amounts) at least MIN_KEY = 64 px (letters ~45 px tall at 1080p). If the caller's scale would make them smaller,
   // the whole card grows; text is never shrunk to fit: cards widen to their longest line instead. o.minText: 0 turns the growth off.
   const MIN_TEXT = 48, MIN_KEY = 64;
+  // glyphIn (Just Say a Few Words): the same entrance, but the card grows so the CAPITALS of its smallest label (font minFont) are at
+  // least GLYPH_MIN = 50 px tall on screen, measured as the eye does (Nunito's capitals and figures are ~0.735 of the font size; MIN_KEY's
+  // 64 px font gives only ~47 px letters). At a scale where its letters already meet that, nothing grows, so scale 1 draws as before.
+  const GLYPH_MIN = 50, CAP_RATIO = 0.735;
+  function glyphIn(g, o, defX, defY, minFont) { return cardIn(g, o, defX, defY, minFont ? minFont * CAP_RATIO * MIN_TEXT / GLYPH_MIN : 0, 0); }
   function devScale(g) { const m = g.getTransform ? g.getTransform() : null; return m ? Math.hypot(m.a, m.b) : 1; }
   function cardIn(g, o, defX, defY, minFont, keyFont) {
     const k = o.k == null ? 1 : o.k, kin = clamp(k), kout = clamp(k - 1);
@@ -5285,6 +5302,22 @@
     else if (kind === 'scales') { line(g, 0, -50, 0, 44, 9); line(g, 0, -50, 0, 44, 5, '#E9B949'); line(g, -70, -40, 70, -40, 9); line(g, -70, -40, 70, -40, 5, '#E9B949'); for (const sx of [-1, 1]) { line(g, sx * 70, -40, sx * 52, 6, 3); line(g, sx * 70, -40, sx * 88, 6, 3); g.beginPath(); g.moveTo(sx * 70 - 30, 6); g.lineTo(sx * 70 + 30, 6); g.quadraticCurveTo(sx * 70, 34, sx * 70 - 30, 6); g.closePath(); paint(g, '#E9B949', 4); } rrP(g, -34, 40, 68, 14, 6); paint(g, '#C98A3E', 4); }
     else if (kind === 'phone' || kind === 'mic' || kind === 'rose' || kind === 'typing' || kind === 'forward') mumIcon(g, kind, 0, 0, kind === 'rose' ? 84 : 76);   // (Your Mum Discovers WhatsApp)
     else if (kind === 'speech') { rrP(g, -70, -48, 140, 84, 30); paint(g, '#FFFFFF', 5); polyP(g, [-34, 34, -50, 62, -10, 36]); paint(g, '#FFFFFF', 5); rrP(g, -66, -44, 132, 76, 26); paint(g, '#FFFFFF', 0); for (const dx of [-32, 0, 32]) { ellP(g, dx, -6, 9, 9); paint(g, INK, 0); } }
+    else if (kind === 'chair') {   // (Just Say a Few Words) a gold banquet chair, a red heart on its back: thank them, then sit down
+      const GD = '#E3B55C', GS = '#C89B44', CU = '#FFF8EC';
+      for (const sx of [-1, 1]) shape(g, () => rrP(g, sx * 50 - 7, -14, 14, 104, 6), GS, 5);
+      shape(g, () => rrP(g, -60, -126, 120, 112, 18), GD, 5, GS, () => rectP(g, 30, -126, 30, 112));
+      rrP(g, -40, -106, 80, 72, 12); paint(g, CU, 4);
+      heartIcon(g, 0, -70, 0.52, '#E5534B');
+      shape(g, () => polyP(g, [-62, -12, 62, -12, 78, 22, -78, 22]), CU, 5, '#EFE2CC', () => polyP(g, [-70, 6, 70, 6, 78, 22, -78, 22]));
+      shape(g, () => rrP(g, -80, 20, 160, 20, 6), GD, 5, GS, () => rectP(g, -80, 32, 160, 8));
+      for (const sx of [-1, 1]) shape(g, () => rrP(g, sx * 68 - 8, 38, 16, 84, 6), GD, 5, GS, () => rectP(g, sx * 68, 38, 8, 84));
+    }
+    else if (kind === 'nameTag') {   // (Just Say a Few Words) a name tag on a lanyard clip, a heart where the name goes
+      g.rotate(-0.06); shape(g, () => rrP(g, -96, -66, 192, 132, 16), '#FFFFFF', 5, '#F1ECE4', () => rectP(g, -96, 40, 192, 26));
+      clipDo(g, () => rrP(g, -96, -66, 192, 132, 16), () => { rectP(g, -96, -66, 192, 46); paint(g, '#E5534B', 0); });
+      rrP(g, -96, -66, 192, 132, 16); paint(g, null, 5); line(g, -96, -20, 96, -20, 4);
+      shape(g, () => rrP(g, -22, -86, 44, 28, 8), '#9AA3AA', 4); heartIcon(g, 0, 22, 0.62, '#E5534B');
+    }
     else { rrP(g, -80, -30, 160, 60, 30); paint(g, '#E37F78', 5); line(g, -70, 0, 70, 0, 4); for (let i = -6; i <= 6; i++) line(g, i * 10, -8, i * 10, 8, 3); shape(g, () => rrP(g, 62, -10, 34, 46, 8), '#C9CED3', 4); }
     g.restore();
   }
@@ -5293,14 +5326,14 @@
     const n = Math.max(1, Math.min(9, Math.round(o.n || 1))), title = o.title == null ? (STEP_TITLES[n - 1] || '') : String(o.title), TF = 76;
     const ws = title.split(' '), cut = ws.length >= 3 ? 2 : 1, rows = ws.length > 1 ? [ws.slice(0, cut).join(' '), ws.slice(cut).join(' ')] : [title];
     const w = Math.max(540, ...rows.map(r => ycMeasure(g, r, TF, 1000) + 90)), h = 800, col = o.color || STEP_COLS[(n - 1) % 3];
-    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, TF, TF); if (!st) return null;
+    const st = glyphIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, TF); if (!st) return null;   // (title letters >= 50 px; scale 1 unchanged)
     const x0 = -w / 2, y0 = -h / 2;
     if (o.lit) softEll(g, 0, 0, w * 0.75, h * 0.62, rgba(col, 0.6 * clamp(o.lit)));
     paperCard(g, x0, y0, w, h, { r: 40 });
     ellP(g, 0, y0 + 200, 134, 134); paint(g, col, LW.frame);
     g.font = font(1000, 200); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = INK; g.strokeText(String(n), 0, y0 + 212); g.fillStyle = '#FFFFFF'; g.fillText(String(n), 0, y0 + 212);
     rows.forEach((r, i) => ycText(g, r, 0, y0 + 430 + i * 88 - (rows.length - 1) * 20, TF, 1000, INK));
-    stepIcon(g, o.icon || STEP_ICONS[(n - 1) % 3], 0, y0 + h - 130, 1);
+    stepIcon(g, o.icon || (/\bTHANK|\bSIT\b/.test(title.toUpperCase()) ? 'chair' : STEP_ICONS[(n - 1) % 3]), 0, y0 + h - 130, 1);   // (THANK/SIT titles: the chair)
     if (o.dim) { rrP(g, x0, y0, w, h, 40); g.fillStyle = 'rgba(80,70,70,' + (0.5 * clamp(o.dim)).toFixed(3) + ')'; g.fill(); }
     return cardDone(g, st, w, h);
   };
@@ -8783,7 +8816,7 @@
   SETS.timer = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const total = o.total || 600, secs = clamp(o.secs == null ? total : +o.secs, 0, 5999), done = clamp(o.done === true ? 1 : (o.done || 0)), R = 262, w = 660, h = 760, cy = 40, TF = 104;
-    const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 540, TF); if (!st) return null;   // (Just Say a Few Words: digits >= 50 px tall on screen; scale 1 unchanged)
     const ring = done > 0 ? mix(X.teal, '#4FB36A', done) : X.teal;
     shape(g, () => rrP(g, -34, cy - R - 76, 68, 60, 10), '#3D3F48', LW.frame);
     shape(g, () => rrP(g, -70, cy - R - 108, 140, 42, 16), NM.orange, LW.frame, NM.orangeSh, () => rectP(g, -70, cy - R - 82, 140, 16));
@@ -9816,6 +9849,118 @@
     if (o.mic === 'front') live(g, whScaleXf(xf, st.k(1.75)), (g2) => whMicStand(g2, whX(0, WH_MIC.Z), whY(0, WH_MIC.Z), 0.92 / WH_MIC.Z));
     return result(xf, whAnchors('front', st), whY(0, 1.1), whY(0, st.Z(2.4)));
   };
+
+  // ---- o.podium (true | 0..1): a speech nobody wants (Q07's split, the right-hand room). The room goes grey, cooler and dimmer (colour
+  // drained, a cold multiply) with a cold light from above; in the front view the set's mic stand gives way to a wooden LECTERN at the
+  // mic spot (anchor podium = its foot; the speaker anchor stands just behind it). weddingHallFront draws the lectern over the speaker
+  // (with the 'mid' row, or with no rows); it takes o.podium, else the last weddingHall call's. The figures stay in colour unless you
+  // grey them too: SETS.podiumWash(g, k) after them (or pass them result.tint). The guests view takes the grade, no lectern.
+  // ---- o.soft (true | 0..1 veil | {veil (0.4), blur (14 px)}): the room blurred and veiled, no people: a backdrop for cards (cached;
+  // takes view, cakeFace, podium). The anchors are the same as the sharp room's.
+  // the lectern stands downstage right of the dance floor's centre, so the speaker's head is clear of the couple's (not in a row with them)
+  const WH_POD = { X: 470, Z: 1.55, speakerZ: 1.65, grey: '#8D98A8', cold: '#B9C3D3', tint: '#A9B3C2' };
+  let WH_LAST_POD = 0;
+  const whPodK = (v) => (v ? (v === true ? 1 : clamp(+v || 0)) : 0);
+  function whPodiumGrade(g, k, view) {
+    g.save(); g.beginPath(); g.rect(-W, -H, 3 * W, 3 * H);
+    g.globalCompositeOperation = 'color'; g.globalAlpha = 0.82 * k; g.fillStyle = WH_POD.grey; g.fill();
+    g.globalCompositeOperation = 'multiply'; g.globalAlpha = k; g.fillStyle = WH_POD.cold; g.fill();
+    g.restore();
+    if (view !== 'guests') {   // a cold light from above on the lectern
+      g.save(); g.globalCompositeOperation = 'screen'; const yb = whY(0, WH_POD.Z) + 30, lx = whX(WH_POD.X, WH_POD.Z), gr = g.createLinearGradient(0, 0, 0, yb);
+      gr.addColorStop(0, 'rgba(205,222,250,' + (0.05 * k).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(205,222,250,' + (0.26 * k).toFixed(3) + ')');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(lx - 70, -20); g.lineTo(lx + 50, -20); g.lineTo(lx + 260, yb); g.lineTo(lx - 260, yb); g.closePath(); g.fill();
+      g.beginPath(); g.ellipse(lx, yb - 30, 260, 42, 0, 0, TAU); g.fillStyle = 'rgba(205,222,250,' + (0.3 * k).toFixed(3) + ')'; g.fill(); g.restore();
+    }
+  }
+  // the lectern at the mic spot, seen from the room: a tapering wooden column, a slanted desk, a thick speech, a gooseneck mic (set px)
+  function whLectern(g) {
+    const Z = WH_POD.Z, X0 = WH_POD.X, pp = (...a) => { const r = []; for (let i = 0; i < a.length; i += 2) r.push(whX(X0 + a[i], Z), whY(a[i + 1], Z)); return r; };
+    const C = { body: '#80695A', bodySh: '#664F42', top: '#937B6B', trim: '#C2AE88', paper: '#FBFAF5', paperSh: '#E2DFD5' };
+    softEll(g, whX(X0, Z), whY(0, Z) + 4, 330 / Z, 34 / Z, 'rgba(40,40,60,0.28)');
+    shape(g, () => polyP(g, pp(-262, 0, 262, 0, 262, 46, -262, 46)), C.bodySh, LW.small);
+    shape(g, () => polyP(g, pp(-206, 46, 206, 46, 252, 500, -252, 500)), C.body, LW.frame, C.bodySh, () => polyP(g, pp(112, 46, 206, 46, 252, 500, 142, 500)));
+    polyP(g, pp(-140, 118, 140, 118, 176, 432, -176, 432)); paint(g, null, LW.detail, C.trim);
+    polyP(g, pp(-120, 140, 120, 140, 150, 410, -150, 410)); paint(g, null, 2.5, 'rgba(255,240,210,0.35)');
+    // the speech: a thick stack of pages on the desk, its edges showing over the lip
+    for (let i = 3; i >= 0; i--) { const dy = i * 7, dx = [0, 8, -6, 10][i]; shape(g, () => polyP(g, pp(-176 + dx, 560, 166 + dx, 560, 160 + dx, 576 + dy, -170 + dx, 576 + dy)), i ? C.paperSh : C.paper, 2.6); }
+    shape(g, () => polyP(g, pp(-300, 500, 300, 500, 288, 566, -288, 566)), C.top, LW.small, C.bodySh, () => polyP(g, pp(-300, 500, 300, 500, 297, 520, -297, 520)));
+    // the gooseneck mic, from the desk's right corner up toward the speaker's chin
+    const [ax, ay] = pp(232, 566), [bx, by] = pp(250, 660), [cx2, cy2] = pp(150, 690);
+    g.save(); g.lineCap = 'round'; g.beginPath(); g.moveTo(ax, ay); g.quadraticCurveTo(bx, by, cx2, cy2); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = '#4A4C55'; g.stroke(); g.restore();
+    shape(g, () => rrP(g, ax - 18, ay - 10, 36, 14, 5), '#4A4C55', LW.detail);
+    g.save(); g.translate(cx2, cy2); g.rotate(-2.6); shape(g, () => rrP(g, -8, -26, 16, 34, 7), '#9AA3AA', LW.detail, '#7E868D', () => rectP(g, 0, -26, 8, 34)); g.restore();
+  }
+  function whSoftHall(g, o, pk) {
+    const view = o.view === 'guests' ? 'guests' : 'front', xf = camXf(o.cam), res = devRes(g, xf);
+    const so = (o.soft && typeof o.soft === 'object') ? o.soft : {}, veil = clamp(so.veil != null ? +so.veil : (typeof o.soft === 'number' ? +o.soft : 0.4)), blur = so.blur != null ? Math.max(0, +so.blur) : 14;
+    const key = 'weddingHall|soft|' + view + '|' + veil.toFixed(2) + '|' + blur + '|' + (o.cakeFace || '') + '|' + pk.toFixed(2);
+    blit(g, xf, layer(key, res, (lg) => {
+      const cw = lg.canvas.width, ch = lg.canvas.height, m = Math.ceil(blur * res * 3) + 2;
+      const T = mkCanvas(cw, ch), tg = T.getContext('2d'); tg.scale(res, res); tg.lineJoin = 'round'; tg.lineCap = 'round';
+      if (view === 'guests') whGuests(tg);
+      else { const st = whStretch(0), oo = Object.assign({}, o, { mic: pk > 0 ? false : o.mic }); whFrontRoom(tg, st); whFrontBack(tg); whFrontMid(tg, oo); whFrontNear(tg); whLive(tg, oo, 'front', st); if (pk > 0) whLectern(tg); }
+      if (pk > 0) whPodiumGrade(tg, pk, view);
+      const Pd = mkCanvas(cw + 2 * m, ch + 2 * m), pg = Pd.getContext('2d'); pg.drawImage(T, 0, 0, cw + 2 * m, ch + 2 * m); pg.drawImage(T, m, m);   // edges padded
+      lg.save(); lg.setTransform(1, 0, 0, 1, 0, 0); if (blur > 0) lg.filter = 'blur(' + (blur * res).toFixed(1) + 'px)'; lg.drawImage(Pd, -m, -m); lg.filter = 'none';
+      lg.fillStyle = 'rgba(255,246,232,' + veil.toFixed(3) + ')'; lg.fillRect(0, 0, cw, ch); lg.restore();
+    }));
+    const st = whStretch(0), A = whAnchors(view, st);
+    if (view !== 'guests' && pk > 0) { const R = { anchors: {}, anchorsSet: A }; whPodAnchors(R, xf); }
+    return view === 'guests' ? result(xf, A, whY(0, 1.05), whY(0, 2.9), { view, soft: true, podium: pk, tint: pk > 0 ? WH_POD.tint : null })
+      : result(xf, A, whY(0, 1.1), whY(0, 2.4), { view, soft: true, podium: pk, tint: pk > 0 ? WH_POD.tint : null });
+  }
+  { const hall = SETS.weddingHall, hallF = SETS.weddingHallFront;
+    SETS.weddingHall = function (g, o) {
+      o = o || {}; const pk = whPodK(o.podium); WH_LAST_POD = pk;
+      if (o.soft) { refresh(); return whSoftHall(g, o, pk); }
+      if (!(pk > 0)) return hall(g, o);
+      const r = hall(g, Object.assign({}, o, { mic: false })), view = o.view === 'guests' ? 'guests' : 'front', xf = camXf(o.cam);
+      live(g, xf, (g2) => whPodiumGrade(g2, pk, view));
+      if (view === 'front') whPodAnchors(r, xf);
+      return Object.assign(r, { podium: pk, tint: WH_POD.tint });
+    };
+    SETS.weddingHallFront = function (g, o) {
+      o = o || {}; const r = hallF(g, o), view = o.view === 'guests' ? 'guests' : 'front';
+      const pk = o.podium != null ? whPodK(o.podium) : WH_LAST_POD, rows = o.rows || (o.tables ? ['mid', 'near'] : []);
+      if (view === 'front' && pk > 0 && (!rows.length || rows.indexOf('mid') >= 0)) {
+        const xf = camXf(o.cam), st = whStretch(o.aisle || 0);
+        blit(g, xf, whLecternLayer(pk, devRes(g, xf)), null, { x: 1030, y: 250, w: 480, h: 550 });
+        whPodAnchors(r, xf);
+      }
+      return r;
+    };
+  }
+  // anchors with the podium (front view, set px at aisle 0): podium = the lectern's foot {w: its top's width}; speaker = the feet of whoever
+  // speaks behind it (as before, now at the lectern); podiumMic = the gooseneck mic's head; micStand = where the stand was
+  function whPodAnchors(r, xf) {
+    const Z = WH_POD.Z, Zs = WH_POD.speakerZ, X0 = WH_POD.X, set = r.anchorsSet, scr = r.anchors;
+    const add = (nm, a) => { set[nm] = a; scr[nm] = Object.assign({}, a, { x: a.x * xf.z + xf.ox, y: a.y * xf.z + xf.oy, s: a.s * xf.z }); };
+    if (set.speaker) add('micStand', Object.assign({}, set.mic || set.speaker));
+    add('podium', { x: whX(X0, Z), y: whY(0, Z), s: 1 / Z, w: 600 / Z, top: whY(566, Z) });
+    add('speaker', { x: whX(X0, Zs), y: whY(0, Zs), s: 1 / Zs, facing: 1 });
+    add('podiumMic', { x: whX(X0 + 150, Z), y: whY(690, Z), s: 1 / Z });
+  }
+  // the lectern alone, graded as the podium room (cached): drawn on a scratch canvas, graded, then cut back to its own alpha
+  function whLecternLayer(k, res) {
+    return layer('weddingHall|lectern|' + k.toFixed(2), res, (lg) => {
+      const cw = lg.canvas.width, ch = lg.canvas.height, T = mkCanvas(cw, ch), tg = T.getContext('2d'); tg.scale(res, res); tg.lineJoin = 'round'; tg.lineCap = 'round'; whLectern(tg);
+      lg.save(); lg.setTransform(1, 0, 0, 1, 0, 0); lg.drawImage(T, 0, 0);
+      lg.globalCompositeOperation = 'color'; lg.globalAlpha = 0.82 * k; lg.fillStyle = WH_POD.grey; lg.fillRect(0, 0, cw, ch);
+      lg.globalCompositeOperation = 'multiply'; lg.globalAlpha = k; lg.fillStyle = WH_POD.cold; lg.fillRect(0, 0, cw, ch);
+      lg.globalCompositeOperation = 'destination-in'; lg.globalAlpha = 1; lg.drawImage(T, 0, 0); lg.restore();
+    });
+  }
+  // SETS.podiumWash(g, k, {rect}): grey what is drawn so far as the podium room is (colour drained, a little colder): call it after the
+  // figures of the podium shot, inside its panel (the panel's clip keeps it there). o.rect {x, y, w, h} in the caller's coordinates.
+  SETS.podiumWash = function (g, k, o) {
+    k = k == null ? 1 : clamp(+k); o = o || {}; if (!(k > 0)) return;
+    g.save();
+    if (o.rect) { g.beginPath(); g.rect(o.rect.x, o.rect.y, o.rect.w, o.rect.h); } else { g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(0, 0, g.canvas.width, g.canvas.height); }
+    g.globalCompositeOperation = 'color'; g.globalAlpha = 0.82 * k; g.fillStyle = WH_POD.grey; g.fill();
+    g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.6 * k; g.fillStyle = '#C8D0DC'; g.fill();
+    g.restore();
+  };
   // SETS.partyHall / SETS.party with {wedding: true} draw the reception hall (the older themes are untouched)
   { const ph = SETS.partyHall, phF = SETS.partyHallFront;
     SETS.partyHall = function (g, o) { return o && o.wedding ? SETS.weddingHall(g, o) : ph(g, o); };
@@ -10241,7 +10386,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const label = o.label == null ? 'MISTAKE' : String(o.label), n = o.n == null ? 1 : o.n, TF = 120, NF = 190;
     const tw = ycMeasure(g, label, TF, 1000) + 6 * label.length, w = tw + 380, h = 320;
-    const st = cardIn(g, o, 960, 520, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 520, TF); if (!st) return null;
     const path = () => rrP(g, -w / 2, -h / 2, w, h, 40);
     cardShadow(g, path, 14, 18, 0.3);
     shape(g, path, FW.red, LW.frame, FW.redSh, () => polyP(g, [-w / 2, h / 2 - 60, w / 2, h / 2 - 120, w / 2, h / 2 + 4, -w / 2, h / 2 + 4]));
@@ -10258,7 +10403,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const text = o.text == null ? 'PANIC!' : String(o.text), TF = 140, time = o.time || 0, sh = o.shake == null ? 1 : +o.shake;
     const tw = ycMeasure(g, text, TF, 1000) + 8 * text.length, rx = tw / 2 + 150, ry = 230;
-    const st = cardIn(g, o, 960, 420, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 420, TF); if (!st) return null;
     g.translate(Math.sin(time * 47) * 7 * sh, Math.cos(time * 39) * 4 * sh); g.rotate(Math.sin(time * 31) * 0.03 * sh);
     const burst = (k, n) => { g.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * TAU - Math.PI / 2, rr = i % 2 ? 0.8 : 1 + 0.05 * Math.sin(i * 2.7); g.lineTo(Math.cos(a) * rx * k * rr, Math.sin(a) * ry * k * rr); } g.closePath(); };
     cardShadow(g, () => burst(1, 16), 12, 16, 0.28);
@@ -10273,7 +10418,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const text = o.text === false ? null : (o.text == null ? 'RESCUE PLAN' : String(o.text)), TF = 84, time = o.time || 0, R = 300, r = 160;
     const tw = text ? ycMeasure(g, text, TF, 1000) + 6 * text.length : 0, w = Math.max(2 * R + 100, tw + 120), h = 2 * R + 100;
-    const st = cardIn(g, o, 960, 520, text ? TF : 0, text ? TF : 0); if (!st) return null;
+    const st = glyphIn(g, o, 960, 520, text ? TF : 0); if (!st) return null;
     g.translate(0, Math.sin(time * 1.6) * 10); g.rotate(Math.sin(time * 1.1) * 0.035);
     fwRing(g, R, r, (o.spin || 0) - 0.2);
     if (text) {
@@ -10288,21 +10433,22 @@
   // each page flying onto a growing pile.
   SETS.photocopier = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const label = o.label == null ? 'SPEECH' : String(o.label), time = o.time || 0, copies = Math.max(0, o.copies != null ? +o.copies : time * 1.6), PF = 56, PS = 0.9;
+    const label = o.label == null ? 'SPEECH' : String(o.label), time = o.time || 0, copies = Math.max(0, o.copies != null ? +o.copies : time * 1.6), PF = 76, PS = 0.9;
     const w = 1300, h = 760;
-    const st = cardIn(g, o, 960, 560, PF * PS, 0); if (!st) return null;
+    const st = glyphIn(g, o, 960, 560, PF * PS); if (!st) return null;
+    const PW = Math.max(340, ycMeasure(g, label, PF, 1000) + 64), PH = 430;   // a page wide enough for its title at 76 px (68 px on the pile)
     const MX = -230, page = (px, py, rot, sc) => {
       g.save(); g.translate(px, py); g.rotate(rot); g.scale(sc, sc);
-      shape(g, () => rrP(g, -130, -170, 260, 340, 10), '#FFFDF8', LW.small, '#EFE8DC', () => rectP(g, -130, 130, 260, 40));
-      ycText(g, label, 0, -112, PF, 1000, FW.navy);
-      g.strokeStyle = '#B9C0C6'; g.lineWidth = 10; g.beginPath(); for (let i = 0; i < 4; i++) { const yy = -40 + i * 46, ww = [200, 170, 190, 120][i]; g.moveTo(-100, yy); g.lineTo(-100 + ww, yy); } g.stroke();
+      shape(g, () => rrP(g, -PW / 2, -PH / 2, PW, PH, 10), '#FFFDF8', LW.small, '#EFE8DC', () => rectP(g, -PW / 2, PH / 2 - 44, PW, 44));
+      ycText(g, label, 0, -PH / 2 + 72, PF, 1000, FW.navy);
+      g.strokeStyle = '#B9C0C6'; g.lineWidth = 12; g.beginPath(); for (let i = 0; i < 4; i++) { const yy = -PH / 2 + 160 + i * 52, ww = [0.8, 0.66, 0.74, 0.46][i] * (PW - 84); g.moveTo(-PW / 2 + 42, yy); g.lineTo(-PW / 2 + 42 + ww, yy); } g.stroke();
       g.restore();
     };
     softEll(g, MX + 40, 300, 460, 40, 'rgba(70,40,20,0.3)');
     // the pile of copies on the right
     const landed = Math.floor(copies), PILE = { x: 440, y: 150 };
     const stack = Math.min(landed, 14);
-    for (let i = 0; i < Math.max(0, stack - 5); i++) { rrP(g, PILE.x - 120, PILE.y + 148 - i * 7, 240, 10, 4); paint(g, '#FFFDF8', 2.4); }
+    for (let i = 0; i < Math.max(0, stack - 5); i++) { rrP(g, PILE.x - PW * PS * 0.47, PILE.y + PH * PS / 2 + 4 - i * 7, PW * PS * 0.94, 10, 4); paint(g, '#FFFDF8', 2.4); }
     for (let i = Math.max(0, landed - 5); i < landed; i++) { const lvl = Math.min(i, 14) - Math.max(0, landed - 5) + Math.max(0, stack - 5); page(PILE.x + Math.sin(i * 2.3) * 14, PILE.y - lvl * 7 + 10, Math.sin(i * 1.7) * 0.05, PS); }
     // the machine
     shape(g, () => rrP(g, MX - 300, -60, 600, 360, 24), '#E9E2D4', LW.frame, '#D6CDBD', () => rectP(g, MX - 300, 220, 600, 80));
@@ -10331,7 +10477,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const N = o.count || 4, n = o.n == null ? N : +o.n, ticked = +(o.ticked || 0), text = o.text == null ? 'DITTO!' : String(o.text), TF = 84;
     const bw = Math.max(380, ycMeasure(g, text, TF, 1000) + 90), bh = 210, gap = bw + 50, w = gap * (N - 1) + bw + 40, h = bh + 120;
-    const st = cardIn(g, o, 960, 300, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 300, TF); if (!st) return null;
     for (let i = 0; i < N; i++) {
       const kb = clamp(n - i); if (kb <= 0) continue;
       const e = easeOutBack(clamp(kb / 0.7)), bx = (i - (N - 1) / 2) * gap;
@@ -10351,7 +10497,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const text = o.text == null ? '#' + (o.n == null ? 5 : o.n) : String(o.text), TF = 130, time = o.time || 0;
     const R = Math.max(170, ycMeasure(g, text, TF, 1000) / 2 + 60), w = 2 * R + 60, h = 2 * R + 300;
-    const st = cardIn(g, o, 960, 500, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 500, TF); if (!st) return null;
     g.rotate(Math.sin(time * 1.4) * 0.04);
     for (const sd of [-1, 1]) {
       g.save(); g.rotate(sd * 0.22);
@@ -10372,7 +10518,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const text = o.text == null ? 'SAID EVERYTHING I WANTED TO SAY' : String(o.text), TF = 72, sung = clamp(o.sung != null ? +o.sung : (o.progress != null ? +o.progress : 0.5));
     const tw = ycMeasure(g, text, TF, 1000), w = Math.max(1100, tw + 300), h = 170;
-    const st = cardIn(g, Object.assign({ rot: 0 }, o), 960, 930, TF, TF); if (!st) return null;
+    const st = glyphIn(g, Object.assign({ rot: 0 }, o), 960, 930, TF); if (!st) return null;
     const path = () => rrP(g, -w / 2, -h / 2, w, h, 44);
     cardShadow(g, path, 10, 14, 0.3);
     shape(g, path, FW.panel, LW.frame, FW.panelSh, () => rectP(g, -w / 2, h / 2 - 30, w, 30));
@@ -10392,7 +10538,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const label = o.label == null ? 'A FEW WORDS' : String(o.label), n = o.n == null ? 3 : o.n, TF = 100, NF = 190;
     const tw = ycMeasure(g, label, TF, 1000), w = tw + 520, h = 360;
-    const st = cardIn(g, o, 960, 500, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 500, TF); if (!st) return null;
     paperCard(g, -w / 2, -h / 2, w, h, { r: 40 });
     const tx = -w / 2 + 70 + tw / 2; ycText(g, label, tx, 10, TF, 1000, FW.navy);
     ycText(g, '=', tx + tw / 2 + 70, 2, 120, 1000, FW.navy);
@@ -10405,14 +10551,14 @@
   // a paper scroll from a wooden roller that never ends: PART 1, PART 2 ... PART 47. Default centre (960, 540).
   SETS.endlessScroll = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const time = o.time || 0, un = clamp(o.unroll != null ? +o.unroll : 1), feed = o.feed != null ? +o.feed : time * 90 * (o.speed == null ? 1 : +o.speed), PF = 56;
+    const time = o.time || 0, un = clamp(o.unroll != null ? +o.unroll : 1), feed = o.feed != null ? +o.feed : time * 90 * (o.speed == null ? 1 : +o.speed), PF = 72;
     const w = 820, h = 1080, top = -470, pw = 700, yb = top + 60 + easeOutCubic(un) * 1150;
-    const st = cardIn(g, Object.assign({ rot: 0 }, o), 960, 540, PF, 0); if (!st) return null;
+    const st = glyphIn(g, Object.assign({ rot: 0 }, o), 960, 540, PF); if (!st) return null;
     // the paper, its text scrolling up, the roll at its foot
     cardShadow(g, () => rectP(g, -pw / 2, top, pw, yb - top), 12, 0, 0.22);
     shape(g, () => rectP(g, -pw / 2, top, pw, yb - top), '#FFF8E8', LW.small, '#F1E4C8', () => rectP(g, pw / 2 - 60, top, 60, yb - top));
     clipDo(g, () => rectP(g, -pw / 2, top + 30, pw, yb - top - 30), () => {
-      const RH = 74, j0 = Math.floor(feed / RH) - 1;
+      const RH = 80, j0 = Math.floor(feed / RH) - 1;
       for (let j = j0; j < j0 + 18; j++) {
         if (j < 0) continue; const yy = top + 110 + j * RH - feed; if (yy > yb + 40) break;
         if (j % 6 === 0) { ycText(g, 'PART ' + (j / 6 + 1), -pw / 2 + 60, yy, PF, 1000, FW.red, 'left'); continue; }
@@ -10436,7 +10582,7 @@
   // orange date stamp; default centre (1390, 450), 720 x 500 at scale 1; o.k pops it in like every card. Returns its rect and photo.
   function fwFlashCard(g, o) {
     const time = o.time || 0, year = o.year == null ? '2009' : String(o.year), TF = 150, w = 720, h = 500, B = 34;
-    const st = cardIn(g, o, 1390, 450, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 1390, 450, TF); if (!st) return null;
     g.rotate(Math.sin(time * 1.1) * 0.015);
     const deck = (x0, y0, ww, hh, seed, j) => {
       const r = rng(seed), step = 18, pts = [];
@@ -10515,7 +10661,7 @@
     const sign = o.sign == null ? 'EXIT' : String(o.sign), TF = 80, op = clamp(o.open || 0), time = o.time || 0;
     const w = 760, h = 1000, DW = 430, DH = 700, fy = 410, dx0 = -DW / 2, dy0 = fy - DH;
     const M0 = g.getTransform ? g.getTransform() : null;
-    const st = cardIn(g, Object.assign({ rot: 0 }, o), 960, 540, TF, TF); if (!st) return null;
+    const st = glyphIn(g, Object.assign({ rot: 0 }, o), 960, 540, TF); if (!st) return null;
     // the wall panel and the floor strip
     const wall = () => rrP(g, -w / 2, -h / 2, w, h, 36);
     cardShadow(g, wall, 12, 16, 0.25);
@@ -10576,7 +10722,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const label = o.label == null ? 'APPLAUSE' : String(o.label), TF = 72, time = o.time || 0, lv = clamp(o.level != null ? +o.level : 0.6), max = lv >= 0.95;
     const w = 940, h = 640, R = 380, cy = 150;
-    const st = cardIn(g, o, 960, 520, 56, TF); if (!st) return null;
+    const MF = 68, st = glyphIn(g, o, 960, 520, MF); if (!st) return null;
     const path = () => rrP(g, -w / 2, -h / 2, w, h, 44);
     cardShadow(g, path, 12, 16, 0.28);
     shape(g, path, FW.navy, LW.frame, '#284452', () => rectP(g, -w / 2, h / 2 - 34, w, 34));
@@ -10588,9 +10734,9 @@
     g.lineCap = 'round';
     g.beginPath(); g.arc(0, cy, R, Math.PI, TAU); g.closePath(); paint(g, null, LW.frame);
     // MAX at the red end
-    const mx = Math.cos(-0.36) * (R - 140), my = cy + Math.sin(-0.36) * (R - 140) - 6, fl = max ? 0.6 + 0.4 * Math.sin(time * 14) : 0;
+    const mx = Math.cos(-0.36) * (R - 162), my = cy + Math.sin(-0.36) * (R - 162) - 6, fl = max ? 0.6 + 0.4 * Math.sin(time * 14) : 0;
     if (max) softEll(g, mx, my, 90, 60, 'rgba(240,80,60,' + (0.5 * fl).toFixed(3) + ')');
-    ycText(g, 'MAX', mx, my, 56, 1000, max ? FW.red : 'rgba(229,83,75,0.35)');
+    ycText(g, 'MAX', mx, my, MF, 1000, max ? FW.red : 'rgba(229,83,75,0.35)');
     // the needle
     const na = Math.PI + (0.04 + 0.92 * lv) * Math.PI + (max ? Math.sin(time * 23) * 0.03 : Math.sin(time * 3) * 0.008);
     line(g, 0, cy, Math.cos(na) * (R - 50), cy + Math.sin(na) * (R - 50), 14 + 2 * LW.detail, INK); line(g, 0, cy, Math.cos(na) * (R - 50), cy + Math.sin(na) * (R - 50), 14, FW.red);
@@ -10604,7 +10750,7 @@
     const label = o.label == null ? 'WORDS' : String(o.label), N = o.n == null ? 48 : +o.n, v = Math.round(N * clamp(o.count == null ? 1 : +o.count)), DF = 180, TF = 84;
     const txt = String(v); g.save(); g.font = font(1000, DF); let cell = 0; for (const d of '0123456789') cell = Math.max(cell, g.measureText(d).width); g.restore();
     const nd = Math.max(2, String(N).length), dw = cell * nd, lw2 = ycMeasure(g, label, TF, 1000) + 6 * label.length, w = dw + lw2 + 220, h = 300;
-    const st = cardIn(g, o, 960, 520, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 520, TF); if (!st) return null;
     const path = () => rrP(g, -w / 2, -h / 2, w, h, 40);
     cardShadow(g, path, 12, 16, 0.3);
     shape(g, path, FW.panel, LW.frame, FW.panelSh, () => rectP(g, -w / 2, h / 2 - 30, w, 30));
@@ -10619,7 +10765,7 @@
   SETS.stopwatch = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const total = o.total || 60, secs = Math.max(0, o.secs == null ? 20 : +o.secs), R = 262, w = 660, h = 780, cy = 40, TF = 104;
-    const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 540, TF); if (!st) return null;
     shape(g, () => rrP(g, -34, cy - R - 76, 68, 60, 10), '#3D3F48', LW.frame);
     shape(g, () => rrP(g, -70, cy - R - 108, 140, 42, 16), FW.teal, LW.frame, FW.tealSh, () => rectP(g, -70, cy - R - 82, 140, 16));
     g.save(); g.translate(0, cy); g.rotate(0.78); shape(g, () => rrP(g, -22, -R - 62, 44, 52, 10), FW.teal, LW.frame); g.restore();
@@ -10640,9 +10786,9 @@
   // earlyBadge {text ('ENDED\nEARLY!')}: a gold starburst seal with slowly turning rays and a small stopwatch.
   SETS.earlyBadge = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const lines = (o.text == null ? 'ENDED\nEARLY!' : String(o.text)).split('\n'), time = o.time || 0, F1 = 64, F2 = 104;
+    const lines = (o.text == null ? 'ENDED\nEARLY!' : String(o.text)).split('\n'), time = o.time || 0, F1 = 72, F2 = 104;
     const tw = Math.max(...lines.map((l, i) => ycMeasure(g, l, i === lines.length - 1 ? F2 : F1, 1000))), R = Math.max(250, tw / 2 + 90), w = 2 * R + 120, h = 2 * R + 120;
-    const st = cardIn(g, o, 960, 500, lines.length > 1 ? F1 : F2, F2); if (!st) return null;
+    const st = glyphIn(g, o, 960, 500, lines.length > 1 ? F1 : F2); if (!st) return null;
     g.save(); g.rotate(time * 0.25); g.globalAlpha *= 0.5;
     for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R + 70, a, a + TAU / 28); g.closePath(); g.fillStyle = '#FFE7A0'; g.fill(); }
     g.restore();
@@ -10660,7 +10806,7 @@
     o = cardArgs(x, y, s, o); refresh();
     const c = clamp(o.collapse != null ? +o.collapse : 0), from = o.from == null ? '10 POINTS' : String(o.from), to = o.to == null ? '1 POINT' : String(o.to), TF = 80;
     const e = easeInOut(clamp(c / 0.85)), w = 820, h = lerp(900, 540, e), top = -h / 2;
-    const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 540, TF); if (!st) return null;
     paperCard(g, -w / 2, -h / 2, w, h, { r: 36, band: FW.navy, bandH: 150 });
     // the title flips over from one label to the other
     const hx = clamp((c - 0.4) / 0.3), fl = hx < 0.5 ? 1 - 2 * hx : 2 * hx - 1;
@@ -10686,9 +10832,9 @@
   // nameTags {names (['NIA', 'LEO']), band ('THANK YOU')}: two stick-on name tags, a heart between them.
   SETS.nameTags = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const names = (o.names || ['NIA', 'LEO']).map(String), band = o.band == null ? 'THANK YOU' : String(o.band), BF = 56, NF = 140, time = o.time || 0;
+    const names = (o.names || ['NIA', 'LEO']).map(String), band = o.band == null ? 'THANK YOU' : String(o.band), BF = 68, NF = 140, time = o.time || 0;
     const tw = Math.max(440, ...names.map(nm => ycMeasure(g, nm, NF, 1000) + 100), ycMeasure(g, band, BF, 1000) + 80), th = 360, gap = 120, w = names.length * tw + (names.length - 1) * gap + 40, h = th + 80;
-    const st = cardIn(g, o, 960, 520, BF, NF); if (!st) return null;
+    const st = glyphIn(g, o, 960, 520, BF); if (!st) return null;
     names.forEach((nm, i) => {
       const cx = (i - (names.length - 1) / 2) * (tw + gap), rot = (i % 2 ? 1 : -1) * 0.05;
       g.save(); g.translate(cx, 0); g.rotate(rot);
@@ -10705,7 +10851,7 @@
   SETS.bellRing = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const time = o.time || 0, ring = clamp(o.ring == null ? 1 : +o.ring), R = 260, w = 2 * R + 200, h = 2 * R + 80;
-    const st = cardIn(g, o, 960, 500, 0, 0); if (!st) return null;
+    const st = glyphIn(g, o, 960, 500, 0); if (!st) return null;
     cardShadow(g, () => ellP(g, 0, 0, R, R), 12, 16, 0.25);
     shape(g, () => ellP(g, 0, 0, R, R), FW.cream, LW.frame, FW.creamSh, () => ellP(g, R * 0.25, R * 0.3, R * 0.95, R * 0.9));
     const sw = ring * 0.32 * Math.sin(time * 15);
@@ -10733,7 +10879,7 @@
   SETS.basketPhone = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const time = o.time || 0, wb = o.wobble == null ? 1 : +o.wobble, PW = 440, PH = 800, w = PW + 60, h = PH + 60;
-    const st = cardIn(g, o, 960, 540, 0, 0); if (!st) return null;
+    const st = glyphIn(g, o, 960, 540, 0); if (!st) return null;
     const body = () => rrP(g, -PW / 2, -PH / 2, PW, PH, 64);
     cardShadow(g, body, 14, 18, 0.3);
     shape(g, body, '#2E3038', LW.frame, '#22242A', () => rectP(g, PW / 2 - 50, -PH / 2, 50, PH));
@@ -10772,7 +10918,7 @@
     const time = o.time || 0, bpm = o.bpm || 140, label = o.label ? String(o.label) : null, TF = 72;
     const ph = (time * bpm / 60) % 1, bump = (t0) => { const u = (ph - t0) / 0.14; return u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0; }, beat = Math.max(bump(0), 0.7 * bump(0.2));
     const w = 640, h = label ? 720 : 600;
-    const st = cardIn(g, o, 960, 500, label ? TF : 0, label ? TF : 0); if (!st) return null;
+    const st = glyphIn(g, o, 960, 500, label ? TF : 0); if (!st) return null;
     const sc = 4.2 * (1 + 0.16 * beat);
     if (beat > 0.2) for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { g.beginPath(); g.arc(0, -20, 300 + i * 40, sd < 0 ? Math.PI * 0.85 : -Math.PI * 0.15, sd < 0 ? Math.PI * 1.15 : Math.PI * 0.15); g.lineWidth = 12; g.strokeStyle = rgba(FW.red, beat * 0.8); g.stroke(); }
     g.save(); g.scale(sc / 4.2, sc / 4.2);

@@ -10,7 +10,7 @@
   const { seg, ease, lerp, clamp } = FILM;
   const T = {
     wedding: W('you are at a wedding'), eating: W('you are eating'), minding: W('you are minding'), then: W('then the mc'), mc: W('mc'), name: W('name'),
-    please: W('please come'), few: W('few words'), youHave: W('you have three'), starts: W('starts'), stay: W('stay with me'), me: W('me'),
+    please: W('please come'), few: W('few words'), youHave: W('you have three'), starts: W('starts'), now: W('now', { after: W('starts') }), stay: W('stay with me'), me: W('me'),
     youWill: W('you will see'), panic: W('panic'), three: W('the three mistakes'), mistakes: W('mistakes'), andA: W('and a rescue'), rescue: W('rescue plan'),
     event: W('any event'), life: W('life'), next: FILM.W('three minutes', { after: FILM.W('the rest of your life') }),
   };
@@ -19,7 +19,10 @@
   // eating: the fork from the plate to the mouth and back every 1.5 s; the mouth chews after each bite
   const eat = (t, t0, per) => { const u = (((t - t0) / (per || 1.5)) % 1 + 1) % 1; const bite = u < 0.4 ? ease.inOutSine(u / 0.4) : u < 0.55 ? 1 : 1 - ease.inOutSine((u - 0.55) / 0.45);
     return { bite, mouth: u > 0.55 ? 0.12 + 0.12 * Math.abs(Math.sin((u - 0.55) * 22)) : 0 }; };
-  const CLOCK = t => FW.clockSecs(t, [[0, 180, 'stop'], [T.starts, 180, 'run']]);
+  // the clock starts on "now" and runs on from there, offscreen too: Q02 picks it up at 2:50 (FW.clockNow)
+  const CLOCK = t => FW.clockSecs(t, [[0, 180, 'stop'], [T.now, 180, 'run']]);
+  // over the empty wall above the heads (review 1: never over Uncle or you), the same place in Q02's first shot
+  const CLK = FW.CLOCK_WALL;
 
   FILM.seq({
     id: 'Q01', title: 'The MC says your name', chapter: 'The MC says your name', from: 0,
@@ -27,9 +30,9 @@
       S.bed('music', 0, FILM.total, { mood: 'the score composed in code (audio/score/SCORE.md), played whole: the warm wedding groove, then the panic' });
       S.cue('spotlight', T.name + 0.08, { x: 960, what: 'a spotlight swings onto you mid-chew' });
       S.cue('whoosh', T.few + 0.12, { x: 960, what: 'every head in the room snaps round to you' });
-      FW.clockCues(S, { t0: T.youHave, run: [[T.starts, T.youWill - 0.3]], out: T.youWill - 0.75, what: '3:00, it starts on "starts"' });
+      FW.clockCues(S, { t0: T.youHave, run: [[T.now, T.youWill - 0.3]], out: T.youWill - 0.75, x: CLK.x, what: '3:00, it starts on "now"' });
       S.cue('gulp', T.me, { x: 700, what: 'you swallow' });
-      S.cue('stamp', T.panic, { x: 1350, what: 'the PANIC label slapped on' });
+      S.cue('stamp', T.panic, { x: 960, what: 'the PANIC label slapped on over your head' });
       S.cue('pop', T.three + 0.14, { x: 960, what: 'a stack of MISTAKE cards' });
       S.cue('whoosh', T.mistakes, { x: 960, what: 'the three cards fan out' });
       S.cue('ding', T.rescue + 0.28, { x: 1240, what: 'the life ring lands' });
@@ -55,7 +58,7 @@
       { at: T.then, name: '"Then the MC says your name.": the MC at the front lifts his mic', in: 'cut',
         draw(c) {
           const t = c.t, up = seg(t, T.mc - 0.1, T.mc + 0.35);
-          c.camera({ x: 1150, y: 440, zoom: lerp(2.0, 2.2, seg(t, T.then, T.name)) });
+          c.camera({ x: 1220, y: 440, zoom: lerp(2.0, 2.2, seg(t, T.then, T.name)) });
           FW.front(c, { youAt: false, mc: { pose: up > 0.5 ? 'mic_talk' : 'stand', expr: 'happy', look: [-0.4, 0.1], phase: t * 0.8 }, all: { expr: 'happy' } });
         } },
       { at: T.name, name: '"name.": the spotlight swings onto you mid-chew; you freeze, the fork at your mouth',
@@ -67,7 +70,7 @@
       { at: T.please, name: '"Please come and say a few words.": the MC speaks into his mic, his free hand toward you',
         draw(c) {
           const t = c.t;
-          c.camera({ x: 1180, y: 430, zoom: lerp(2.3, 2.5, seg(t, T.please, T.few)) });
+          c.camera({ x: 1270, y: 430, zoom: lerp(2.3, 2.5, seg(t, T.please, T.few)) });
           FW.front(c, { youAt: false, mc: { pose: 'mic_talk', talk: MC_LINE, expr: 'happy', look: [-0.5, 0.15], phase: t }, all: { expr: 'happy' } });
         } },
       { at: T.few, name: '"few words": every head in the room snaps round to you in the spotlight',
@@ -77,19 +80,20 @@
             all: { expr: turned ? 'surprised' : 'happy' }, lookAt: turned ? FACE : null });
           FW.spot(c, FACE[0], 640, 1, { dark: 0.42, w0: 70, w1: 210, top: 0 });
         } },
-      { at: T.youHave, name: '"You have three minutes.": THE CLOCK swings in, 3:00; "starts": it runs; "Stay with me": you swallow',
+      { at: T.youHave, name: '"You have three minutes.": THE CLOCK swings in over the wall, 3:00; "now": it runs; "Stay with me": you swallow',
         draw(c) {
           const t = c.t, gulp = Math.sin(Math.PI * seg(t, T.me, T.me + 0.35));
-          FW.atTable(c, { cam: { x: 1130, y: 470, zoom: 2.0 }, plate: { steam: 1 }, lookAt: FACE, all: { expr: 'surprised' },
+          FW.atTable(c, { cam: FW.CAM_WALL, plate: { steam: 1 }, lookAt: FACE, all: { expr: 'surprised' },
             you: { pose: 'sit', expr: t > T.stay ? 'worried' : 'scared', sweat: seg(t, T.starts, T.starts + 1), dy: -10 * gulp, tremble: 1.2, look: [0.5, -0.2] } });
           FW.spot(c, FACE[0], 640, 1, { dark: 0.42, w0: 70, w1: 210, top: 0 });
-          FW.clock(c, { t0: T.youHave, out: T.youWill - 0.75, secs: CLOCK(t) });
+          FW.clock(c, { t0: T.youHave, out: T.youWill - 0.75, secs: CLOCK(t), x: CLK.x, y: CLK.y, scale: CLK.scale, minText: CLK.minText });
         } },
-      { at: T.youWill, name: '"You will see the panic,": close on you; a PANIC label slapped on beside your face', in: 'cut',
+      { at: T.youWill, name: '"You will see the panic,": close on you, your table-mates staring, shocked; a PANIC label slapped on beside your face', in: 'cut',
         draw(c) {
           const t = c.t, st = FILM.stamp(t, T.panic, { from: 2.2, amp: 12 });
-          FW.atTable(c, { cam: { x: 955, y: 380, zoom: lerp(3.3, 3.5, seg(t, T.youWill, T.three)) }, you: { pose: 'sit', expr: 'scared', sweat: 1, tremble: 2.5, look: [0.1, -0.1] }, lookAt: FACE });
-          if (st.on) { c.screen(); c.g.save(); c.g.globalAlpha = st.a; FW.card(c, 'panicLabel', { x: 1390 + st.dx, y: 300 + st.dy, scale: 0.78 * st.s, rot: 0.1, k: 1 }); c.g.restore(); c.reset(); }
+          FW.atTable(c, { cam: { x: 955, y: 380, zoom: lerp(3.3, 3.5, seg(t, T.youWill, T.three)) }, you: { pose: 'sit', expr: 'scared', sweat: 1, tremble: 2.5, look: [0.1, -0.1] }, lookAt: FACE, all: { expr: 'shocked', noBlink: true } });
+          // the PANIC label goes over your head, clear of every face
+          if (st.on) { c.screen(); c.g.save(); c.g.globalAlpha = st.a; FW.card(c, 'panicLabel', { x: 960 + st.dx, y: 128 + st.dy, scale: 0.78 * st.s, rot: 0.06, k: 1 }); c.g.restore(); c.reset(); }
           c.impact(T.panic, 0.3, 10);
         } },
       { at: T.three, name: '"the three mistakes everyone makes": a stack of red MISTAKE cards fans out, 1, 2, 3', in: FW.WIPE,

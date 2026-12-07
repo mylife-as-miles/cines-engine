@@ -49,11 +49,11 @@ window.addEventListener('load', async () => {
     ['applauseMeter · polite', '{level: 0.35}', card('applauseMeter', { level: 0.35 })],
     // ---- reused
     ['trap', "Q04 · {bait: 'mic'}: a trap with a microphone", card('trap', { bait: 'mic' })],
-    ['stepCard', "Q07 · {n: 1, 2, 3, title: 'A TINY STORY' …}", (g) => { SETS.plain(g, {}); [1, 2, 3].forEach((n, i) => SETS.stepCard(g, 960 + (i - 1) * 600, 540, 0.85, { n, title: ['A TINY STORY', 'ONE POINT', 'THANK THEM'][i], time: 0.6 })); }],
+    ['stepCard · over the soft hall', "Q07 · THANKS: the chair", (g) => { SETS.weddingHall(g, { soft: true, time: 0.6 }); [1, 2, 3].forEach((n, i) => SETS.stepCard(g, 450 + i * 500, 520, 0.55, { n, title: ['STORY', 'ONE POINT', 'THANKS'][i], rot: (i - 1) * 0.03, time: 0.6 })); }],
     ['subscribeButton', 'Q05 · {press: 0.6}', card('subscribeButton', { press: 0.6 })],
     ['commentJar', "Q10 · {n: 3.4, label, comment}", card('commentJar', { n: 3.4, label: 'WORST\nMOMENTS', comment: "I said 'happy birthday' at a wedding", name: 'a viewer' })],
     ['weekCalendar', "Q07 · this week ringed ({today: 'TUE'})", card('weekCalendar', { today: 'TUE' })],
-    ['timer · pauseIcon', 'Q07 · {secs: 90, total: 90}; the pause sign', (g) => { SETS.plain(g, {}); SETS.timer(g, 620, 540, 0.9, { secs: 90, total: 90, time: 0.6 }); SETS.pauseIcon(g, 1380, 540, 1, { time: 0.6 }); }],
+    ['timer · pauseIcon', 'Q07 · 0.42, 0.55: digits grow to 50 px', (g) => { SETS.plain(g, {}); SETS.timer(g, 420, 540, 0.42, { secs: 90, total: 90, time: 0.6 }); SETS.timer(g, 960, 540, 0.55, { secs: 10, total: 10, time: 0.6 }); SETS.pauseIcon(g, 1530, 540, 1, { time: 0.6 }); }],
   ];
 
   if (ONLY) {
