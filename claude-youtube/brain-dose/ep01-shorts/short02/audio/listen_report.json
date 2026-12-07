@@ -96,9 +96,9 @@
   "audio": "aac 48000 Hz 2 ch 268 kb/s",
   "audio_s": 55.0,
   "picture_frames": 1320,
-  "video_md5": "MD5=c42ba226507067046250e3d00cd5a3a9",
+  "video_md5": "MD5=1e3781a93974d24ec17a91a1d092b7c1",
   "picture_md5": "MD5=1e3781a93974d24ec17a91a1d092b7c1",
-  "video_identical": false,
+  "video_identical": true,
   "integrated_lufs": -14.04,
   "true_peak_dbtp": -2.25,
   "ffmpeg_ebur128": {
