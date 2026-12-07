@@ -182,6 +182,8 @@ door_shut       the brain's EXIT door swinging shut: earshot door/shut
 splash          the phone into the sink: earshot splash/plunge and two small bubbles
 photocopier     the photocopier spitting out speeches: earshot shredder/paper, its middle 2.4 s (heard as a photocopier)
 heart_pound     the walk back, heart pounding: One Too Many's beat (CC0) five times, 0.58 s apart
+clock_whir      the clock whirring down from 1:00 to 0:00 (One Too Many's tick and tock, easing out over 1.36 s)
+trap_snap       the trap's cage door snapping shut over the mic: earshot lock/latch over a soft thud
 
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
@@ -1472,6 +1474,23 @@ def fewwords(W):
     W('heart_pound', fade(y, 0.002, 0.2), "One Too Many's beat five times, 0.58 s apart, low-passed at 1.8 kHz",
       'otm/beat: "heartbeat-80bpm.wav" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/', 'CC0')
 
+    # ---- the clock whirring down from 1:00 to 0:00 in 1.36 s (preview 1: its digits ease out, 0:27 at 0.68 s, 0:04 at
+    # 1.10 s): a tick as the readout drops (remaining = 60 (1 - u)^1.5), never closer than 90 ms, tick and tock
+    # alternating, the last on 0:00 at 1.36 s. Closer ticks (35 or 60 ms) read as a drum roll; these read 97 % "a
+    # roulette wheel clicking, slowing to a stop"
+    T0 = 1.36; ts = [T0 * (1 - (n / 60) ** (1 / 1.5)) for n in range(59, -1, -1)]; keep = []
+    for t_ in ts:
+        if not keep or t_ - keep[-1] >= 0.09: keep.append(t_)
+    keep[-1] = T0; y = np.zeros(int(1.45 * SR))
+    for k, t_ in enumerate(keep): place(y, onset(t1 if k % 2 == 0 else k1, 0.12), t_)
+    W('clock_whir', fade(y, 0.001, 0.05), f"One Too Many's tick1 and tock1, {len(keep)} of them easing out over 1.36 s "
+      '(as the readout drops from 1:00 to 0:00, at least 90 ms apart)', OTM_TICK, 'CC0')
+
+    # ---- the trap's cage door snapping shut over the mic: a metal latch over the library's soft thud (a chain rattle
+    # after it read as glass breaking)
+    y = np.zeros(int(0.6 * SR)); place(y, onset(es('lock/latch', 1, 3)), 0.0); place(y, onset(lib('thud'), 0.3) * 0.6, 0.005)
+    W('trap_snap', fade(tail_trim(y), 0.001, 0.08), 'earshot lock/latch (take 1 of 3) over the library thud (earshot '
+      'book/place) at -4.4 dB, 5 ms later', ES_SRC, ES_LIC)
 
 if __name__ == '__main__':
     main()

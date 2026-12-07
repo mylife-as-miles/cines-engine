@@ -33,7 +33,8 @@ KEY_FX = [(('clock_card',), 'a heavy sign swinging down on a chain and clanking 
           (('tumbleweed',), 'a lonely desert wind howling', 0.05, 2.5), (('door_shut',), 'a door swinging shut with a latch click', 0.05, 1.0),
           (('photocopier',), 'a photocopier making copies', 0.05, 2.4), (('splash',), 'something dropped into water, a splash', 0.05, 1.0),
           (('crowd_laugh',), 'a group of people laughing', 0.05, 2.5), (('cheer',), 'a crowd cheering', 0.05, 2.0),
-          (('heartbeat',), 'a heart pounding', 0.05, 2.6), (('bell',), 'a bell ding', 0.05, 1.2), (('stamp',), 'a heavy thud', 0.05, 0.5)]
+          (('heartbeat',), 'a heart pounding', 0.05, 2.6), (('bell',), 'a bell ding', 0.05, 1.2), (('stamp',), 'a heavy thud', 0.05, 0.5),
+          (('trap_snap',), 'a trap snapping shut', 0.1, 0.6)]
 
 
 def summary_pct(s):

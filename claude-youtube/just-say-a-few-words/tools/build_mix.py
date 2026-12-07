@@ -5,8 +5,9 @@
 """Mix POV: Someone Says Just Say a Few Words's soundtrack: the author's narration, the score composed in code and the
 effects, mastered for YouTube. (POV: Your Entire Life Starts Next Monday's build_mix.py; new here: an effect bed's
 xf_s sets its loop crossfade (the clock's tick bed loops a 4.0 s take of eight ticks with 5 ms, so the ticks stay 0.5 s
-apart across the seam; the default is 1 s, for washes like crickets) and right_offset 0.0 plays the same take on both
-sides. Monday's, new there:
+apart across the seam; the default is 1 s, for washes like crickets), right_offset 0.0 plays the same take on both
+sides, and a bed's variants switch it by the word nearest its start (if_word: on "wedding," the clock whirs down from
+1:00 to 0:00 instead of ticking). Monday's, new there:
 - a music bed with "score" (beds.music: {"score": "out/score.wav", "cover": "whole"}) plays the code score
   (tools/score_build.py) whole, from 0 s to the end, at level_db re the voice; the gaps between the cue sheet's music
   beds are not stop-downs (the score has its own, on the same words) and audio/score_plan.json is not needed;
@@ -225,6 +226,15 @@ def word_t(phrase, lo, hi):
     for i in range(len(w) - len(p) + 1):
         if nm[i:i + len(p)] == p and lo - 0.5 <= w[i]['t0'] <= hi + 0.5: return float(w[i]['t0'])
     raise SystemExit(f'sound_map: phrase {phrase!r} not spoken between {lo:.2f} and {hi:.2f} s')
+
+
+def _words():
+    """words.json's words and their normalised spellings (loaded once)"""
+    global _W
+    if _W is None:
+        w = json.load(open(os.path.join(ROOT, 'audio', 'vo', 'words.json')))['words']
+        _W = (w, [re.sub(r"[^a-z0-9']", '', x['w'].lower()) for x in w])
+    return _W
 
 
 def word_near(phrase, near, tol=4.0):
@@ -542,6 +552,11 @@ def main():
     for b in sorted(sheet_beds, key=lambda b: b['t0']):
         m = bed_entry(M, b['name'])
         if not (isinstance(m, dict) and 'file' in m): continue
+        if m.get('variants'):                                          # e.g. the clock whirring down to 0:00, not ticking
+            wl, wn = _words(); k = min(range(len(wl)), key=lambda i: abs(wl[i]['t0'] - b['t0']))
+            for var in m['variants']:
+                if var.get('if_word') and re.match(var['if_word'], wn[k]):
+                    m = dict(m, **{kk: vv for kk, vv in var.items() if not kk.startswith('if_')}); break
         r = snd(m['file'])
         if not r: continue
         y = r[0]; a, z = b['t0'], b['t1']

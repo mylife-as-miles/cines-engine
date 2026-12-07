@@ -1450,5 +1450,17 @@
   "licence": "CC0",
   "how": "One Too Many's beat five times, 0.58 s apart, low-passed at 1.8 kHz",
   "dur_s": 3.0
+ },
+ "clock_whir": {
+  "source": "otm/tick1, tock1: \"Clock_Tick_Tock_Loop.wav\" by michael_grinnell, https://freesound.org/people/michael_grinnell/sounds/464402/",
+  "licence": "CC0",
+  "how": "One Too Many's tick1 and tock1, 14 of them easing out over 1.36 s (as the readout drops from 1:00 to 0:00, at least 90 ms apart)",
+  "dur_s": 1.45
+ },
+ "trap_snap": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot lock/latch (take 1 of 3) over the library thud (earshot book/place) at -4.4 dB, 5 ms later",
+  "dur_s": 0.262
  }
 }

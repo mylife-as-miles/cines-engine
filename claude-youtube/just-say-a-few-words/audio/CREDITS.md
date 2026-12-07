@@ -32,7 +32,7 @@ The score was composed in code for this video (`tools/score_compose.py`; see `au
 
 ## Effects new for this video
 
-These 13 are made by `tools/synth_sfx.py --fewwords`. Each was checked with earshot (`audio/sfx/check.json`).
+These 15 are made by `tools/synth_sfx.py --fewwords`. Each was checked with earshot (`audio/sfx/check.json`).
 
 ### Synthesised in code (no licence needed)
 
@@ -49,6 +49,7 @@ These 13 are made by `tools/synth_sfx.py --fewwords`. Each was checked with ears
 | `chair_scrape` | "Chair Scrape mp3" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/ |
 | `crowd_laugh` | "crowd_laughing.wav" by isohoo, https://freesound.org/people/isohoo/sounds/503620/ |
 | `heart_pound` | "heartbeat-80bpm.wav" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/ |
+| `clock_whir` | "Clock_Tick_Tock_Loop.wav" by michael_grinnell, freesound 464402 (its tick and tock, easing out) |
 
 ### earshot renders
 
@@ -64,12 +65,13 @@ These 13 are made by `tools/synth_sfx.py --fewwords`. Each was checked with ears
 | `door_shut` | `door/shut` | "Apartment door, closing #3", BigSoundBank, https://bigsoundbank.com/apartment-door-closing-3-s2423.html |
 | `splash` | `splash/plunge` | "Splash-eau-goudron1.wav" by rombart, https://freesound.org/people/rombart/sounds/186748 |
 | `photocopier` | `shredder/paper` | "Paper shredder" by giddster, https://freesound.org/people/giddster/sounds/360488/ |
+| `trap_snap` | `lock/latch`; with the library's `thud` (`book/place`) | "rpg-audio/metalLatch" by Kenney, https://kenney.nl/assets/rpg-audio<br>"rpg-audio/bookPlace1" and "bookPlace2" by Kenney |
 
 ## Effects reused from the library
 
 These were made for earlier videos and are credited in full in `audio/CREDITS_whatsapp.md`.
 
-**Synthesised in `tools/synth_sfx.py`** (no licence needed): `pop`, `pop_2`, `pop_3`, `whoosh`, `swell`, `ding`, `bulb` (also the frost sparkle), `wobble`, `phone_buzz`.
+**Synthesised in `tools/synth_sfx.py`** (no licence needed): `pop`, `pop_2`, `pop_3`, `whoosh`, `swell`, `ding`, `bulb` (also the sparkle), `wobble`, `phone_buzz`, `click` (the stopwatch ticks), `gulp`.
 
 **Played on FluidR3_GM** (Frank Wen, MIT) through fluidsynth: `stare_sting` (a pizzicato "dum", a xylophone "tink") and `tiny_hello` (two kalimba notes, the child's wave).
 
@@ -81,7 +83,10 @@ These were made for earlier videos and are credited in full in `audio/CREDITS_wh
 | `crickets` | `night/crickets` | "Campaign at Night #4" by Joseph Sardin, BigSoundBank |
 | `tumbleweed` | `wind/window` (made in code), `step/leaves` | "Feet in leaves #2", BigSoundBank, https://bigsoundbank.com/feet-in-leaves-2-s2889.html |
 | `chalk` (the calendar ringed) | `pencil/write` | "Pencil #2", BigSoundBank |
-| `shop_bell`, `subscribe_press` | `bell/shop`, `switch/push` | Made in code by earshot; no recording. |
+| `shop_bell`, `subscribe_press`, `typing_taps` | `bell/shop`, `switch/push`, `type/light` | Made in code by earshot; no recording. |
+| `flip` (the card flip), `unroll` (the endless scroll) | `paper/card`, `tape/peel` | Made in code by earshot; no recording. |
+| `yawn` | `yawn/person` | "Yawn #1", BigSoundBank, https://bigsoundbank.com/yawn-1-s1406.html |
+| `play_click` (pause the clock) | `click/mouse` | "left mouse click" by Gee-Jay, https://freesound.org/people/Gee-Jay/sounds/172503; "Raspberry Mouse, Single Click", BigSoundBank, https://bigsoundbank.com/raspberry-mouse-single-click-s1735.html |
 
 **One Too Many's committed recordings** (CC0, from Freesound):
 
@@ -91,8 +96,10 @@ These were made for earlier videos and are credited in full in `audio/CREDITS_wh
 | `clock_tick` | "Clock_Tick_Tock_Loop.wav" by michael_grinnell, freesound 464402 |
 | `clink` | "Glass Clink2.m4a" by RoyalRose, https://freesound.org/people/RoyalRose/sounds/560297/ |
 | `chairs` | "Chair Scrape mp3" by ME_Studios_Official, freesound 656682 |
+| `footsteps` (your walk to the mic) | "WoodType_1_Footstep_MensDressShoe_.wav" by monte32, https://freesound.org/people/monte32/sounds/405115/; "Wood Floor Classic Shoe Footstep 1_10" by Joao_Janz, https://freesound.org/people/Joao_Janz/sounds/504020/ |
+| `jar_drop` (the cards dropped in the jar) | "Cards Sounds" by uEffects, https://freesound.org/people/uEffects/sounds/208790/; "Glass Clink2.m4a" by RoyalRose, freesound 560297 |
 
-**Description line, ready to use:** Sound effects made in code and with earshot (MIT), learned from CC0 recordings by BigSoundBank, Kenney and Freesound contributors (michael_grinnell, ME_Studios_Official, isohoo, loudernoises, OwlStorm, SoundsExciting, rombart, giddster, abstraktgeneriert, RoyalRose and others; full list in the production's audio/CREDITS.md).
+**Description line, ready to use:** Sound effects made in code and with earshot (MIT), learned from CC0 recordings by BigSoundBank, Kenney and Freesound contributors (michael_grinnell, ME_Studios_Official, isohoo, loudernoises, OwlStorm, SoundsExciting, rombart, giddster, abstraktgeneriert, RoyalRose, monte32, Joao_Janz, uEffects, Gee-Jay and others; full list in the production's audio/CREDITS.md).
 
 ## The tools that listened
 

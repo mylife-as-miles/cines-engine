@@ -3635,5 +3635,37 @@
   "best_alt_pct": 0.5,
   "pass": true,
   "summary": "heart_pound.flac: 'a heart pounding' -> strong (z +3.9; would rank #1 among 322 vocabulary descriptions; cosine 0.35). Forced choice vs your alternatives: 'a heart pounding' 100%, 'footsteps' <1%, 'a drum' <1%, 'a knock on a door' <1%, 'a bass guitar' <1%, 'a heavy thud' <1%. It sounds most like: 'a punchy kick drum pattern' (z +3.5), 'a heartbeat' (z +3.5), 'a kick drum' (z +3.3), 'a deep sub bass' (z +3.3). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "clock_whir": {
+  "query": "a roulette wheel clicking, slowing to a stop",
+  "alts": [
+   "typing on a keyboard",
+   "a woodpecker",
+   "a drum roll",
+   "a printer printing",
+   "rain"
+  ],
+  "verdict": "strong",
+  "z": 4.07,
+  "forced_choice_pct": 97.0,
+  "best_alt_pct": 3.0,
+  "pass": true,
+  "summary": "clock_whir.flac: 'a roulette wheel clicking, slowing to a stop' -> strong (z +4.0; would rank #1 among 322 vocabulary descriptions; cosine 0.38). Forced choice vs your alternatives: 'a roulette wheel clicking, slowing to a stop' 97%, 'typing on a keyboard' <1%, 'a woodpecker' <1%, 'a drum roll' 3%, 'a printer printing' <1%, 'rain' <1%. It sounds most like: 'a snare roll' (z +3.4), 'an old typewriter' (z +2.9), 'a record scratch' (z +2.8), 'dominoes falling' (z +2.6). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "trap_snap": {
+  "query": "a trap snapping shut",
+  "alts": [
+   "a gunshot",
+   "a door knock",
+   "a camera shutter",
+   "a stapler",
+   "glass breaking"
+  ],
+  "verdict": "strong",
+  "z": 3.16,
+  "forced_choice_pct": 99.0,
+  "best_alt_pct": 1.0,
+  "pass": true,
+  "summary": "trap_snap.flac: 'a trap snapping shut' -> strong (z +3.1; would rank #3 among 322 vocabulary descriptions; cosine 0.26). Forced choice vs your alternatives: 'a trap snapping shut' 99%, 'a gunshot' <1%, 'a door knock' <1%, 'a camera shutter' <1%, 'a stapler' 1%, 'glass breaking' <1%. It sounds most like: 'crisp hi-hats' (z +3.2), 'a box lid closing' (z +3.2), 'a can opening' (z +3.0), 'a snare hit' (z +2.9). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
  }
 }

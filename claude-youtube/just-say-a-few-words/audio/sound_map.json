@@ -80,7 +80,17 @@
    "fo": 0.12,
    "right_offset": 0.0,
    "xf_s": 0.005,
-   "why": "THE CLOCK running: One Too Many's tick and tock (CC0) 0.5 s apart, looped seamlessly (a 4.0 s take, 5 ms crossfade) from the bed's first frame, the same on both sides, centred"
+   "why": "THE CLOCK running: One Too Many's tick and tock (CC0) 0.5 s apart, looped seamlessly (a 4.0 s take, 5 ms crossfade) from the bed's first frame, the same on both sides, centred",
+   "variants": [
+    {
+     "if_word": "^wedding",
+     "file": "clock_whir",
+     "fi": 0.0,
+     "fo": 0.02,
+     "xf_s": 0.005,
+     "why": "\"Back to the wedding, zero seconds.\": the clock whirs from 1:00 down to 0:00 in 1.36 s, so its ticks ease out instead of keeping time"
+    }
+   ]
   },
   "footsteps": {
    "file": "footsteps",
@@ -123,8 +133,9 @@
    "rel_db": -10.5,
    "align": "start",
    "class": "story",
-   "why": "THE CLOCK swings in on its cable, the same entrance every time (whoosh, chain, a clunk with a ting in key, a creak, two ticks), at one fixed level as heard, 11 dB under the voice",
-   "heard_db": -11.0
+   "why": "THE CLOCK swings in on its cable, the same entrance every time (whoosh, chain, a clunk with a ting in key, a creak, two ticks), at one fixed level as heard, 11 dB under the voice; 0.15 s early, so its clunk (0.42 s in) lands as the card reaches the bottom of its swing on preview 1",
+   "heard_db": -11.0,
+   "offset_s": -0.15
   },
   "bell": {
    "file": "shop_bell",
@@ -159,7 +170,7 @@
    "rel_db": -14.0,
    "align": "start",
    "class": "story",
-   "after_speech": 0.3,
+   "after_speech": 0.9,
    "why": "you grab the mic and it howls (E-flat7, in key), in the breath after \"holding the microphone.\""
   },
   "chair_scrape": {
@@ -167,7 +178,14 @@
    "rel_db": -10.5,
    "align": "start",
    "class": "story",
-   "why": "\"You stand up.\": the chair scrapes back"
+   "why": "\"You stand up.\": the chair scrapes back; sitting down (\"sit\", \"end.\") is the softer chairs",
+   "variants": [
+    {
+     "if_word": "^(sit|end)",
+     "file": "chairs",
+     "rel_db": -14.0
+    }
+   ]
   },
   "clap_crowd": {
    "file": "clap_crowd",
@@ -182,13 +200,13 @@
      "class": "impact"
     },
     {
-     "if_word": "^(loud|clapping)$",
+     "if_word": "^(loud|clapping|why)$",
      "file": "clap_loud",
      "rel_db": -6.0,
      "class": "impact"
     }
    ],
-   "why": "the wedding crowd applauding (single claps over a small audience); \"why is clapping so loud?\" is clap_loud, an impact in the breath after it"
+   "why": "the wedding crowd applauding; the giant hands of \"why is clapping so loud?\" (preview 1: they clap from \"why\", 29.74 s) are clap_loud, an impact"
   },
   "clap_loud": {
    "file": "clap_loud",
@@ -209,7 +227,7 @@
    "rel_db": -11.0,
    "align": "start",
    "class": "story",
-   "after_speech": 0.3,
+   "after_speech": 0.9,
    "why": "the guests laugh, in the breath after the line"
   },
   "laugh": {
@@ -217,23 +235,22 @@
    "rel_db": -11.0,
    "align": "start",
    "class": "story",
-   "after_speech": 0.3
+   "after_speech": 0.9
   },
   "cheer": {
    "file": "cheer",
    "rel_db": -11.0,
    "align": "start",
    "class": "story",
-   "after_speech": 0.3,
-   "why": "\"Someone cheers.\": a small crowd cheer, in the breath after it"
+   "why": "\"Someone cheers.\": Uncle's arms go up at 185.08 (preview 1), so the cheer starts there and swells into the cut",
+   "offset_s": -0.1
   },
   "tumbleweed": {
    "file": "tumbleweed",
    "rel_db": -15.0,
    "align": "start",
    "class": "story",
-   "after_speech": 0.8,
-   "why": "\"Silence.\": a lonely wind and a tumbleweed, in the score's stop-down"
+   "why": "the stop-down after \"And then nothing.\": the tumbleweed rolls in from the cut (preview 1, 50.5 s), its roll peaking mid-floor"
   },
   "cricket": {
    "file": "crickets",
@@ -245,10 +262,10 @@
   "door_shut": {
    "file": "door_shut",
    "rel_db": -10.0,
-   "align": "start",
+   "align": "peak",
    "class": "story",
-   "after_speech": 0.4,
-   "why": "the brain leaves through the EXIT door and it swings shut with a latch, in the stop-down"
+   "why": "the EXIT door swings shut behind the brain: its latch (0.94 s into the sound) on the frame the door closes (preview 1, 53.25 s)",
+   "offset_s": 0.06
   },
   "splash": {
    "file": "splash",
@@ -1008,7 +1025,14 @@
    "align": "start",
    "class": "pop"
   },
-  "gulp": null,
+  "gulp": {
+   "file": "gulp",
+   "rel_db": -18.0,
+   "align": "start",
+   "class": "pop",
+   "why": "\"Stay with me.\": you swallow. Preview 1 cuts to your face at 15.61 and your eyes shut at 15.90, so the gulp sits 0.76 s after the sheet's cue, on that frame",
+   "offset_s": 0.76
+  },
   "halo_ting": {
    "rel_db": -19,
    "align": "start",
@@ -1432,16 +1456,7 @@
    "align": "start",
    "class": "pop"
   },
-  "rice_bubble": {
-   "rel_db": -19.5,
-   "align": "start",
-   "class": "pop",
-   "cycle": [
-    "pop",
-    "pop_2",
-    "pop_3"
-   ]
-  },
+  "rice_bubble": null,
   "ring_once": {
    "file": "mobile_ring",
    "rel_db": -16.5,
@@ -1965,12 +1980,11 @@
    "class": "pop"
   },
   "typing": {
-   "rel_db": -20,
+   "file": "typing_taps",
+   "rel_db": -20.0,
    "align": "start",
    "class": "pop",
-   "file": "typing",
-   "per_n_s": 0.115,
-   "n": 8
+   "why": "the comment types itself in (earshot taps, not the Stable Audio take)"
   },
   "typing_blip": {
    "rel_db": -11.5,
@@ -2146,7 +2160,13 @@
    "class": "story"
   },
   "trap": null,
-  "trap_snap": null,
+  "trap_snap": {
+   "file": "trap_snap",
+   "rel_db": -8.0,
+   "align": "peak",
+   "class": "impact",
+   "why": "the trap's cage door snaps shut over the mic (the score's brass \"DUN\" answers in the breath)"
+  },
   "karaoke": null,
   "waiter": null,
   "one": null,
@@ -2416,13 +2436,9 @@
   "clock_bell_soft": "clock_bell"
  },
  "silent_on_purpose": {
-  "trap": "the score plays it: the trap's brass hit (C, E-flat, G-flat) after \"a trap with a microphone.\"",
-  "trap_snap": "the score plays it (see trap)",
-  "karaoke": "the score plays it: the karaoke organ under \"mouthing it with you\"",
-  "waiter": "the score plays it: the waiter's tiptoe walks past in the flashback waltz",
-  "one": "\"One.\": the score plays it, one vibraphone B-flat5 in the breath",
-  "gulp": "\"Stay with me.\": a swallow would talk over the line; the picture carries it",
-  "nobody": "\"Why? Nobody asked.\": the score's stop-down is the joke; the crickets are kept for \"Silence.\"",
-  "rooms": "room tone stays silent, as in the series: under the narration and the score it only adds mud; the mix's faint air floor keeps the stop-downs alive"
+  "karaoke": "the score plays it: the karaoke organ in the breath after \"mouthing it with you\"",
+  "waiter": "the score plays it: the waiter's pizzicato tiptoe from \"A waiter walks past\"",
+  "rooms": "room tone stays silent, as in the series: under the narration and the score it only adds mud; the mix's faint air floor keeps the stop-downs alive",
+  "rice_bubble": "your plate's steam thinning: the score sags into C minor under it; a pop would make the thinning an event"
  }
 }

@@ -259,6 +259,9 @@ CHECKS = {
                'glass breaking', 'a gunshot']),
     'photocopier': ('a photocopier making copies', ['a printer printing', 'a sewing machine', 'a train passing', 'a typewriter', 'a fax machine']),
     'heart_pound': ('a heart pounding', ['footsteps', 'a drum', 'a knock on a door', 'a bass guitar', 'a heavy thud']),
+    'clock_whir': ('a roulette wheel clicking, slowing to a stop', ['typing on a keyboard', 'a woodpecker', 'a drum roll',
+                   'a printer printing', 'rain']),
+    'trap_snap': ('a trap snapping shut', ['a gunshot', 'a door knock', 'a camera shutter', 'a stapler', 'glass breaking']),
 }
 
 
