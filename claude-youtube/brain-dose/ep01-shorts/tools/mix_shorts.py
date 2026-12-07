@@ -70,7 +70,7 @@ def plan_path(short):
 
 def paths(short, C=None):
     B = lambda *p: os.path.join(SH, short, *p)
-    x = (C or {}).get('suffix', '')           # a plan's "suffix" names every output apart: short03_r2_mix.flac, out/short03_r2.mp4
+    x = (C or {}).get('suffix', '')           # a plan's "suffix" names every output apart: short03_alt_score_mix.flac, out/short03_alt_score_clean.mp4
     P = {'plan': plan_path(short), 'cues': B('design', 'cues.json'), 'vo': B('audio', 'vo', 'vo.wav'),
          'words': B('audio', 'vo', 'words.json'), 'wav': B('audio', f'{short}{x}_mix.wav'), 'flac': B('audio', f'{short}{x}_mix.flac'),
          'stems': B('audio', 'stems' + x), 'report': B('audio', f'mix_report{x}.json'), 'listen': B('audio', f'listen_report{x}.json'),
