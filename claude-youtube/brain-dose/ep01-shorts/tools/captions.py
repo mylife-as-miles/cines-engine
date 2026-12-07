@@ -35,9 +35,9 @@ STYLE = {
     'font': os.path.join(BD, 'kit', 'fonts', 'Lato-Black.woff2'),   # the channel's face (bible sheet 07: Lato), Black 900
     'size': 84,               # px at 1080 wide
     'stroke': 11,             # the ink outline, round joins (FreeType stroker)
-    'word_gap': 30,           # px between words (a space plus room for two outlines)
+    'word_gap': 28,           # px between words (a space plus room for two outlines)
     'line_h': 98,             # baseline to baseline when a chunk needs two lines
-    'max_w': 800,             # widest line of text at scale 1.0 (1.06 on the pop still fits x 60-950)
+    'max_w': 860,             # widest line, outline included, at scale 1.0 (the pop's overshoot shrinks so it still fits x 60-950)
     'paper': (0xFA, 0xF6, 0xEC), 'ochre': (0xD8, 0xA8, 0x4E), 'ink': (0x1B, 0x18, 0x20),   # bible: paper, ochre, ink
     'shadow': {'dx': 0, 'dy': 7, 'blur': 7, 'alpha': 0.42},
     'pop': [0.85, 1.06],      # scale on the chunk's first two frames, then 1.0 (on ones)
@@ -63,6 +63,7 @@ DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'sl
 
 # words that bind to what follows: a chunk should not end on one (strong) or would rather not (mild)
 WEAK = {w: 2.5 for w in 'a an the to of in into for and or but by your my their his her its our as at on with from than if so when while'.split()}
+WEAK.update({w: 1.5 for w in 'i you we they he she'.split()})
 WEAK.update({w: 1.0 for w in 'is are was were be can will that more less some every another what how not just don\'t isn\'t make give take read move start ask stop pick choose looked'.split()})
 
 
@@ -98,10 +99,11 @@ def load(short):
     return words, cfg, frames
 
 
+NOSEG = {}
 def segment(cfg, t):
     for s in cfg.get('segments', []):
         if s['t0'] <= t < s['t1']: return s
-    return {}
+    return NOSEG
 
 
 _FONTS = {}
@@ -125,8 +127,8 @@ def chunk_run(ws, cfg, end_t):
             c = ws[j:i]; last = c[-1]
             if any(key(w) in brk for w in c[:-1]): continue                    # a forced break inside: not allowed
             if i < n and key(last) in join: continue                          # a forced join across this end
-            if line_w([w['text'] for w in c]) > STYLE['max_w'] + 2 * STYLE['stroke'] and k > 1: continue
-            cost = 1.0 + {1: 1.2, 2: 0.2, 3: 0.0}[k]
+            if line_w([w['text'] for w in c]) > STYLE['max_w'] and k > 1: continue
+            cost = 1.0 + {1: 1.2, 2: 0.2, 3: 0.0}[k] + (0.6 if k == 1 and len(last['text']) < 6 else 0)   # a short word alone flickers
             if any(re.search(r'[,.;:?!\u2014]$', w['w']) for w in c[:-1]): cost += 3.0     # break at punctuation
             if i < n and not re.search(r'[,.;:?!\u2014]$', last['w']): cost += WEAK.get(last['w'].lower().strip(',.?'), 0)
             vis = (ws[i]['t0'] if i < n else end_t) - c[0]['t0']
@@ -157,8 +159,9 @@ def plan(short):
         for c in chunk_run(r, cfg, end_t):
             chunks.append({'words': c, 'band': c[0]['band'], 'y': c[0]['seg'].get('y'), 'why': c[0]['seg'].get('why', '')})
     # timing: on at the frame holding the first word's t0; off at the next chunk, or hold after the last word on a long gap
+    for ch in chunks: ch['f0'] = ch['words'][0]['f0']
     for k, ch in enumerate(chunks):
-        ws = ch['words']; ch['f0'] = ws[0]['f0']
+        ws = ch['words']
         nxt = chunks[k + 1]['f0'] if k + 1 < len(chunks) else frames
         if ws[-1]['gap'] >= STYLE['clear_gap'] or k + 1 == len(chunks):
             ch['f1'] = min(nxt, fr(ws[-1]['t1'] + STYLE['hold']) + 1)
@@ -166,12 +169,13 @@ def plan(short):
             ch['f1'] = nxt
         ch['text'] = ' '.join(w['text'] for w in ws)
         ch['lines'] = lines_for([w['text'] for w in ws])
+        ch['key'] = (short, ch['f0'], ch['text'], ch['band'], ch['y'], tuple(map(tuple, ch['lines'])))   # tiles are cached by content
     vis = [c for c in chunks if c['band'] != 'hidden']
     return {'short': short, 'frames': frames, 'chunks': chunks, 'visible': vis, 'words': words, 'cfg': cfg}
 
 
 def lines_for(texts):
-    if line_w(texts) <= STYLE['max_w'] + 2 * STYLE['stroke'] or len(texts) == 1: return [list(range(len(texts)))]
+    if line_w(texts) <= STYLE['max_w'] or len(texts) == 1: return [list(range(len(texts)))]
     best = None
     for s in range(1, len(texts)):
         a, b = line_w(texts[:s]), line_w(texts[s:])
@@ -183,7 +187,7 @@ def lines_for(texts):
 _TILES = {}
 def tile(ch, active):
     """RGBA tile of a chunk at scale 1.0, the word `active` (index in the chunk) in ochre. Returns (img, anchor x, y)."""
-    k = (id(ch), active)
+    k = (ch['key'], active)
     if k in _TILES: return _TILES[k]
     S, f = STYLE, font()
     texts = [w['text'] for w in ch['words']]
@@ -216,6 +220,13 @@ def tile(ch, active):
     return _TILES[k]
 
 
+def fit_scale(ch):
+    """The largest scale at which the chunk (outline and shadow included) still fits the 890 px safe width."""
+    img, ax, ay = tile(ch, 0); bb = img.getchannel('A').getbbox()
+    half = max(ax - bb[0], bb[2] - ax)
+    return min((STYLE['cx'] - SAFE['x0']) / half, (SAFE['x1'] - STYLE['cx']) / half) - 0.002
+
+
 def band_y(p, ch):
     return ch['y'] if ch.get('y') else p['cfg']['bands'][ch['band']]
 
@@ -226,6 +237,7 @@ def state(p, n):
         if ch['f0'] <= n < ch['f1']:
             a = max(i for i, w in enumerate(ch['words']) if w['f0'] <= n or i == 0)
             k = n - ch['f0']; s = STYLE['pop'][k] if k < len(STYLE['pop']) else 1.0
+            if s > 1.0: s = min(s, fit_scale(ch))
             return ch, a, s
     return None
 
@@ -251,7 +263,7 @@ def layer_frame(p, n, cache={}):
     st = state(p, n)
     cw, chh = CANVAS[2] - CANVAS[0], CANVAS[3] - CANVAS[1]
     if st is None: return None
-    k = (p['short'], id(st[0]), st[1], st[2])
+    k = (st[0]['key'], st[1], st[2])
     if cache.get('k') == k: return cache['v']
     img, x, y = place(p, st)
     can = Image.new('RGBA', (cw, chh), (0, 0, 0, 0)); can.paste(img, (x - CANVAS[0], y - CANVAS[1]))
@@ -364,55 +376,59 @@ def cmd_sheet(short, preview=False, src=None, out=None, scale=0.25, cols=8):
 
 
 BOARD = {   # frames for the style board: (seconds, note); the last of each row is the busy one
-    'short01': [(1.6, 'opening line, lower band under the guard\'s face'), (11.3, 'source card up top, caption low'),
-                (36.3, 'lacing: upper band keeps hands and shoes clear'), (24.1, 'busy: cards up top, the guard\'s deal mid-frame')],
-    'short02': [(0.65, 'opening line over the crowded month'), (15.6, 'the board: source card up top'),
-                (33.3, 'card shot: upper band (the card is not word for word)'), (6.0, 'busy: Future Sam\'s one look to camera')],
-    'short03': [(0.9, 'the stare: caption under the eyes'), (16.0, 'examiner: source card and tag up top'),
-                (40.4, 'conversation: caption on the bodies, faces clear'), (24.6, 'busy: gaze screen, Sam\'s face lower left')],
+    'short01': [(1.0, 'the opening line, under the guard\'s face'), (12.1, 'source card up top, caption low'),
+                (36.6, 'lacing: upper band, hands and shoes clear'), (24.65, 'busy: two cards up, the guard\'s deck')],
+    'short02': [(0.8, 'the opening line over the crowded month'), (16.6, 'the board: source card, tiny Sam left'),
+                (33.3, 'card shot: upper band over the cloud'), (49.6, 'busy: the catch, the knees give; upper band')],
+    'short03': [(1.0, 'the stare: under the eyes'), (15.8, 'examiner: source card and tag up top'),
+                (24.4, 'busy: gaze screen, Sam\'s face lower left'), (34.9, 'office: under the board, clerks low')],
 }
 
 
 def cmd_board(out, shorts=('short01', 'short02', 'short03')):
-    sc = 0.42; cw, chh = int(W * sc), int(H * sc); lab = 40; zoom_w = 700
+    sc = 0.42; cw, chh = int(W * sc), int(H * sc); lab = 40; zoom_w = 720
     rows = []
     for short in shorts:
         p = plan(short); want = [fr(t) for t, _ in BOARD[short]]
-        got = dict(frames_of(P(short, 'out', f'{short}_part.mkv'), want))
-        cells = []
-        for (t, note), f in zip(BOARD[short], want):
-            im = composite(p, f, got[f]); st = state(p, f)
-            cells.append((im, f, note, st))
-        rows.append((short, cells))
-    width = 4 * cw + zoom_w + 50
-    hdr = 150
-    board = Image.new('RGB', (width, hdr + len(rows) * (chh + lab + 50)), (24, 22, 28))
+        c0 = state(p, want[0])[0]; pops = [c0['f0'] + k for k in range(len(STYLE['pop']) + 1)]
+        got = dict(frames_of(P(short, 'out', f'{short}_part.mkv'), want + pops))
+        cells = [(composite(p, f, got[f]), f, note, state(p, f)) for (t, note), f in zip(BOARD[short], want)]
+        popc = [(composite(p, f, got[f]), f, state(p, f)) for f in pops]
+        rows.append((short, p, cells, popc))
+    width = 4 * (cw + 10) + zoom_w + 40
+    hdr = 160; rh = chh + lab + 56
+    board = Image.new('RGB', (width, hdr + len(rows) * rh), (24, 22, 28))
     d = ImageDraw.Draw(board)
     S = STYLE
     d.text((20, 16), 'Brain Dose Shorts 01-03: caption style board (captions over the current pictures)', fill=(250, 246, 236), font=_font_ui(34))
-    d.text((20, 64), f'Lato Black {S["size"]} px, sentence case; paper #FAF6EC, spoken word ochre #D8A84E; ink outline #1B1820 {S["stroke"]} px, round joins; '
-                     f'soft ink shadow {S["shadow"]["dy"]} px down, blur {S["shadow"]["blur"]}, {int(S["shadow"]["alpha"] * 100)} %', fill=(220, 220, 220), font=_font_ui(20))
-    d.text((20, 94), f'1-3 words a chunk, one line; pop in {S["pop"][0]} -> {S["pop"][1]} -> 1.0 over 3 frames; centre x {S["cx"]}; '
-                     f'magenta = text-safe box (x 60-950, y 240-1500), red = button rail. Right column: one caption at 100 %.', fill=(220, 220, 220), font=_font_ui(20))
-    for r, (short, cells) in enumerate(rows):
-        y = hdr + r * (chh + lab + 50)
-        d.text((20, y), short, fill=(255, 220, 120), font=_font_ui(26))
+    d.text((20, 66), f'Lato Black {S["size"]} px (the channel\'s face), sentence case; words paper #FAF6EC, the spoken word ochre #D8A84E; ink #1B1820 outline {S["stroke"]} px, '
+                     f'round joins; soft ink shadow {S["shadow"]["dy"]} px down, blur {S["shadow"]["blur"]}, {int(S["shadow"]["alpha"] * 100)} %.', fill=(225, 225, 225), font=_font_ui(20))
+    d.text((20, 96), f'1-3 words a chunk, one line, centred on x {S["cx"]}; pop in over 3 frames ({S["pop"][0]}, {S["pop"][1]}, 1.0); the spoken word turns ochre on the frame holding its t0. '
+                     f'Bands: lower (centre y 1395), upper (y 390-450).', fill=(225, 225, 225), font=_font_ui(20))
+    d.text((20, 126), 'Magenta: text-safe box x 60-950, y 240-1500. Red: button rail. Right: the first caption of each row at 100 %, and its pop (frames 1-3, then the hold).',
+           fill=(225, 225, 225), font=_font_ui(20))
+    zx = 20 + 4 * (cw + 10) + 10
+    for r, (short, p, cells, popc) in enumerate(rows):
+        y = hdr + r * rh
+        d.text((20, y + 4), short, fill=(255, 220, 120), font=_font_ui(26))
         for k, (im, f, note, st) in enumerate(cells):
             g = im.copy(); dd = ImageDraw.Draw(g)
             dd.rectangle([SAFE['x0'], SAFE['y0'], SAFE['x1'], SAFE['y1']], outline=(255, 0, 255), width=3)
             dd.rectangle([SAFE['rail_x'], SAFE['rail_y'], W - 1, H - 421], outline=(255, 40, 40), width=3)
             x = 20 + k * (cw + 10)
-            board.paste(g.resize((cw, chh), Image.LANCZOS), (x, y + 36))
-            d.text((x, y + 40 + chh), f'{tc(f)} f{f}  {note}', fill=(230, 230, 230), font=_font_ui(15))
-        # zoom: the first cell's caption at 100 %
+            board.paste(g.resize((cw, chh), Image.LANCZOS), (x, y + 40))
+            d.text((x, y + 44 + chh), f'{tc(f)} f{f}', fill=(255, 220, 120), font=_font_ui(15))
+            d.text((x, y + 62 + chh), note, fill=(230, 230, 230), font=_font_ui(15))
         im, f, note, st = cells[0]
-        if st:
-            img, x0, y0 = place(plan(short), st)
-            bx = ink_box(img, x0, y0)
-            cx0 = max(0, (bx[0] + bx[2]) // 2 - zoom_w // 2); cy0 = max(0, (bx[1] + bx[3]) // 2 - 150)
-            z = im.crop((cx0, cy0, cx0 + zoom_w, cy0 + 300))
-            board.paste(z, (20 + 4 * (cw + 10) + 10, y + 36))
-            d.text((20 + 4 * (cw + 10) + 10, y + 342), f'100 %: {tc(f)} f{f}', fill=(230, 230, 230), font=_font_ui(15))
+        img, x0, y0 = place(p, st); bx = ink_box(img, x0, y0)
+        cx0 = min(W - zoom_w, max(0, (bx[0] + bx[2]) // 2 - zoom_w // 2)); cy0 = max(0, (bx[1] + bx[3]) // 2 - 130)
+        board.paste(im.crop((cx0, cy0, cx0 + zoom_w, cy0 + 260)), (zx, y + 40))
+        d.text((zx, y + 304), f'100 %: "{st[0]["text"]}", {tc(f)} f{f}', fill=(230, 230, 230), font=_font_ui(15))
+        pw = zoom_w // len(popc)
+        for k, (pim, pf, pst) in enumerate(popc):
+            c = pim.crop((cx0, cy0, cx0 + zoom_w, cy0 + 260)).resize((pw - 6, int(260 * (pw - 6) / zoom_w)), Image.LANCZOS)
+            board.paste(c, (zx + k * pw, y + 330))
+            d.text((zx + k * pw, y + 334 + c.height), f'f{pf} x{pst[2]:.2f}', fill=(230, 230, 230), font=_font_ui(14))
     board.save(out, quality=88); print('board', out, board.size)
 
 
@@ -481,7 +497,7 @@ def layer_checks(p):
     for n in range(p['frames']):
         st = state(p, n)
         if st is None: continue
-        k = (id(st[0]), st[1], st[2])
+        k = (st[0]['key'], st[1], st[2])
         if k in seen: continue
         img, x, y = place(p, st); bx = ink_box(img, x, y); seen[k] = bx; boxes.append((n, st[0]['text'], bx))
         if bx[0] < SAFE['x0'] or bx[2] > SAFE['x1'] or bx[1] < SAFE['y0'] or bx[3] > SAFE['y1'] or (bx[2] > SAFE['rail_x'] and bx[3] > SAFE['rail_y']):

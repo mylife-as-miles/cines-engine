@@ -183,14 +183,16 @@ const CONV = { scale: 2.8, sam: [262, 1470], partner: [872, 1470] };
 // Sam's near (front) arm hangs from the shoulder seam. The kit's hanging hands bend the elbow back, which swings the cream
 // upper sleeve from the front shoulder diagonally across the navy vest (a sling; a shawl in the close-ups). The elbow goes
 // straight under the shoulder (k, arm lengths) and the forearm keeps the hand's direction from there (each half .5).
-const SLEEVE_K = [.03, .49];
+const SLEEVE_K = [.03, .49], SLEEVE_HX = .22;
 function sleeveFix(o) {
   const def = POPP._POSES[o.pose], key = def && def.keys[o.drawing || 0];
   if (!key) return o;
   const q = Object.assign({}, key.aF || {}, (o.mod && o.mod.aF) || {});
   if (!q.h || q.at || q.tb || q.k || q.kn || q.ft || q.tk || q.fl || q.z === 'back') return o;
   const d = [q.h[0] - SLEEVE_K[0], q.h[1] - SLEEVE_K[1]], n = Math.hypot(d[0], d[1]) || 1;
-  const h = [SLEEVE_K[0] + d[0] / n * .5, SLEEVE_K[1] + d[1] / n * .5];
+  let h = [SLEEVE_K[0] + d[0] / n * .5, SLEEVE_K[1] + d[1] / n * .5];
+  // a raised gesture hand would now reach across the gap to her: it opens lower, at his side, no further forward than .22
+  if (h[0] > SLEEVE_HX) { const dx = SLEEVE_HX - SLEEVE_K[0]; h = [SLEEVE_HX, SLEEVE_K[1] + Math.sqrt(.25 - dx * dx)]; }
   return Object.assign({}, o, { mod: Object.assign({}, o.mod || {}, { aF: Object.assign({}, (o.mod && o.mod.aF) || {}, { k: SLEEVE_K, h }) }) });
 }
 const samMark = o => sleeveFix(Object.assign({ anchor: 'waist', x: CONV.sam[0], y: CONV.sam[1], scale: CONV.scale, facing: 1 }, o));
@@ -268,16 +270,18 @@ const samTWO1 = track([
   { t0: 0, pose: 's03_sam_listen', play: true },
   { t0: T.dots - 2 / 12, pose: 's03_sam_blank', play: true },      // about to answer, the jolt lands on T.dots
 ]);
-// the far hand's in-between on the way down from the release (above his head) to his side: out past the ear
-const DROP_B = { h: [-.34, -.16], s: 'relax', b: 1, r: -40, z: 'back' };
+// the far hand's two in-betweens on the way down from the release (above his head) to his side: an arc out past the
+// ear, then out at shoulder height, so the arm never drops from over his head to his hip in one drawing
+const DROP_B1 = { h: [-.26, -.56], s: 'relax', b: 1, r: -70, z: 'back' }, DROP_B2 = { h: [-.40, -.14], s: 'relax', b: 1, r: -35, z: 'back' };
 const samTWO2 = track([
   { t0: T.conv, pose: 's03_sam_listen', play: true },
   { t0: T.aside, pose: 's03_sam_look_aside', play: true },
   { t0: T.reach, pose: 's03_sam_reach_bubble', seq: [0, 1] },     // the far hand up to the bubble, open
   { t0: T.grab, pose: 's03_sam_reach_bubble', d: 2 },              // grabs it (holds)
   { t0: T.pullIn, pose: 's03_sam_reach_bubble', seq: [3, 4, 4, 5] },      // the pull, in over his head, lets go
-  { t0: T.pullIn + 4 / 12, pose: 's03_sam_reach_bubble', d: 6, o: { mod: { aB: DROP_B } } },   // the hand drops past his ear
-  { t0: T.pullIn + 5 / 12, pose: 's03_sam_reach_bubble', d: 6 },       // down at his side
+  { t0: T.pullIn + 4 / 12, pose: 's03_sam_reach_bubble', d: 6, o: { mod: { aB: DROP_B1 } } },   // the hand arcs down past his ear
+  { t0: T.pullIn + 5 / 12, pose: 's03_sam_reach_bubble', d: 6, o: { mod: { aB: DROP_B2 } } },   // out at shoulder height
+  { t0: T.pullIn + 6 / 12, pose: 's03_sam_reach_bubble', d: 6 },       // down at his side
   { t0: T.turnBack, pose: 's03_sam_reach_bubble', d: 7 },          // attention back on the partner (no camera glance)
   { t0: T.turnBack + 8 / 12, pose: 's03_sam_listen', play: true,      // listening: the slow breath, and a blink now and then
     of: (d, tl, t) => (dr(t, T.blinkS1) === 0 || dr(t, T.blinkS2) === 0) ? { expr: 'sleepy' } : {} },
@@ -427,8 +431,8 @@ function shotWALL(t, g) {
 const SEATS = { sam: { x: 300, y: 1330 }, ex: { x: 800, y: 1330 } };
 // Sets' examiner table top (the kit hooks' default too); depth .92 foreshortens the thighs (and the table reach) so the
 // two pairs of knees part by about 40 px, and SEAT_FEET tucks the feet back under each chair so the shoes never meet
-const EX_TABLE = { top: 1230, depth: .92 };
-const SEAT_FEET = { lF: { f: [.24, 0] }, lB: { f: [.30, 0] } };
+const EX_TABLE = { top: 1230 };
+const SEAT_FEET = { lF: { f: [.15, 0] }, lB: { f: [.21, 0] } };
 const seatLegs = o => Object.assign(o, { mod: Object.assign({}, o.mod || {}, SEAT_FEET) });
 const EX_AIMS = { show: [620, 880], stack: [900, 1228], pile: [560, 1228] };
 const CARD_LV = [1, 2, 4];   // card 1 easy, card 2 harder, card 3 hardest ("?" and density only)

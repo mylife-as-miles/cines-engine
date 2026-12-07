@@ -7,48 +7,38 @@
  "frames": 1320,
  "integrated_lufs": -14.02,
  "true_peak_dbtp": -2.3,
- "master_gain_db": 12.25,
- "limiter_max_db": 0.77,
+ "master_gain_db": 12.24,
+ "limiter_max_db": 0.76,
  "limiter_over_1db_ms": 0,
  "limiter_deepest": [
   {
-   "t": 24.245,
-   "db": 0.77,
+   "t": 24.244,
+   "db": 0.76,
    "what": "vo"
   },
   {
-   "t": 51.986,
-   "db": 0.62,
+   "t": 38.587,
+   "db": 0.6,
    "what": "vo"
   },
   {
-   "t": 38.586,
-   "db": 0.61,
-   "what": "vo"
-  },
-  {
-   "t": 31.795,
-   "db": 0.52,
-   "what": "vo"
-  },
-  {
-   "t": 24.651,
-   "db": 0.5,
+   "t": 31.798,
+   "db": 0.51,
    "what": "vo"
   }
  ],
  "stems_lufs": {
   "vo": -14.09,
-  "music": -29.17,
-  "fx": -31.01,
-  "bed": -48.57
+  "music": -29.18,
+  "fx": -31.97,
+  "bed": -48.58
  },
  "voice_over_music_lu_while_speaking": {
   "median": 14.6,
   "p10": 10.9,
   "p90": 19.0
  },
- "mono_lufs": -14.03,
+ "mono_lufs": -14.02,
  "lr_correlation": 0.996,
  "voice": {
   "deess_max_db": 10.0,
@@ -1675,7 +1665,7 @@
    "pan": 0.0,
    "verb": null,
    "governor_db": 0.0,
-   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff) (1 of 3)",
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff); all three held at the under-words level, so the ring stays even and the middle pulse does not jump 5 dB into \"With\" (1 of 3)",
    "fx_loud_db": -23.1,
    "over_voice_or_music_db": -11.8,
    "attack_s": 50.6767,
@@ -1696,21 +1686,21 @@
    "start": 51.6667,
    "align": "start",
    "class": "story",
-   "rel_db": -7.0,
-   "on_word": false,
-   "gain_db": -24.4,
+   "rel_db": -12.0,
+   "on_word": true,
+   "gain_db": -29.4,
    "peak_capped": false,
    "pan": 0.0,
    "verb": null,
    "governor_db": 0.0,
-   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff) (2 of 3)",
-   "fx_loud_db": -18.1,
-   "over_voice_or_music_db": -5.4,
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff); all three held at the under-words level, so the ring stays even and the middle pulse does not jump 5 dB into \"With\" (2 of 3)",
+   "fx_loud_db": -23.1,
+   "over_voice_or_music_db": -10.6,
    "attack_s": 51.6767,
    "attack_frame": 1240,
    "main_s": 51.7362,
    "main_frame": 1241,
-   "unmasked_db": 31.9,
+   "unmasked_db": 26.9,
    "unmasked_band_hz": 2540
   },
   {
@@ -1731,7 +1721,7 @@
    "pan": 0.0,
    "verb": null,
    "governor_db": 0.0,
-   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff) (3 of 3)",
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff); all three held at the under-words level, so the ring stays even and the middle pulse does not jump 5 dB into \"With\" (3 of 3)",
    "fx_loud_db": -23.1,
    "over_voice_or_music_db": -10.5,
    "attack_s": 52.6767,
@@ -1798,7 +1788,7 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.22,
+    "aac_true_peak_dbtp": -2.23,
     "aac_ffmpeg_peak_dbtp": -2.2
    }
   ]

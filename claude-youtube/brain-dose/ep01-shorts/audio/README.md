@@ -8,9 +8,14 @@ three are mixed to -14 LUFS integrated, with a true peak at or under -2.0 dBTP m
 
 | Short | Picture | Narration | Music | Beds | Loudness and peak (AAC) |
 |---|---|---|---|---|---|
-| 01 The Specialness Spiral | 1110 frames, 46.25 s | 46.52 s; the words run 0.30-45.02 | Ep01's E2 from 3.59 s, placed so its anchor beat lands on the key click and cut dead on the cut to E; then E1's first downbeat on that cut. E1's second downbeat (the minuet's bar 2) is the button, and its ring fades over the last 0.3 s | room to the cut to E, then the hall hush | -14.0 LUFS, -2.23 dBTP; limiter 0.11 dB |
-| 02 The Illusion of Future You | 1320 frames, 55.0 s | 55.42 s; the words run 0.30-53.92, and the silent tail is cut at the picture's end | Ep01's R4, two pieces: cloud A on W1 (fading over the cut to the board), cloud C from W2, cut dead on the merge's sink | birdsong, out on the sink, back after it | -14.0 LUFS, -2.25 dBTP; limiter 0.76 dB |
+| 01 The Specialness Spiral | 1110 frames, 46.25 s | 46.52 s; the words run 0.30-45.02 | Ep01's E2 from 3.59 s, placed so its anchor beat lands on the key click and cut dead on the cut to E; then E1's first downbeat on that cut. E1's second downbeat (the minuet's bar 2) is the button, and its ring fades over the last 0.3 s | room to the cut to E, then the hall hush | -14.0 LUFS, -2.21 dBTP; limiter 0.11 dB |
+| 02 The Illusion of Future You | 1320 frames, 55.0 s | 55.42 s; the words run 0.30-53.92, and the silent tail is cut at the picture's end | Ep01's R4, two pieces: cloud A on W1 (fading over the cut to the board), cloud C from W2, cut dead on the merge's sink | birdsong, out on the sink, back after it | -14.0 LUFS, -2.23 dBTP; limiter 0.76 dB |
 | 03 Why Eye Contact Makes Your Mind Go Blank | 1124 frames, 46.833 s | 46.81 s; the words run 0.30-45.61 | its own score, made in code (below) | room, the filing office (office cut to TWO2), room | -14.0 LUFS, -2.18 dBTP; limiter 0.98 dB |
+
+Short 01 opens on the guard's two heel clicks (Ep01's heel_1 and heel_2, f2 and f8): the first alone on frame 2 as the
+hook, the second under the start of "Imagine", 10 dB under the voice's peak and 20 dB under its RMS. Short 02's phone
+rings one pulse of the ring per buzz burst on the picture (50.67, 51.67, 52.67 s, the third cut where he turns it
+over), all three at the under-words level.
 
 In all three:
 - Whisper, run over the finished mix, hears every word.

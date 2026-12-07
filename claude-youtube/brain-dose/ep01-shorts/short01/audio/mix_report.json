@@ -14,7 +14,7 @@
  "stems_lufs": {
   "vo": -14.02,
   "music": -29.03,
-  "fx": -32.02,
+  "fx": -32.04,
   "bed": -50.87
  },
  "voice_over_music_lu_while_speaking": {
@@ -102,6 +102,56 @@
   }
  ],
  "cues": [
+  {
+   "sound": "heel_1",
+   "at": "s01.guard.click1",
+   "t": 0.0833,
+   "frame": 2,
+   "start": 0.0383,
+   "align": "onset",
+   "class": "small",
+   "rel_db": -12.0,
+   "on_word": false,
+   "gain_db": -17.8,
+   "peak_capped": false,
+   "pan": 0.0,
+   "verb": null,
+   "governor_db": 0.0,
+   "why": "the guard clicks his heels on the first frames, on duty (Ep01's small hard heel click): a sharp tick before the first word",
+   "fx_loud_db": -23.0,
+   "over_voice_or_music_db": -11.8,
+   "attack_s": 0.0833,
+   "attack_frame": 2,
+   "main_s": 0.0833,
+   "main_frame": 2,
+   "unmasked_db": 52.9,
+   "unmasked_band_hz": 800
+  },
+  {
+   "sound": "heel_2",
+   "at": "s01.guard.click2",
+   "t": 0.3333,
+   "frame": 8,
+   "start": 0.3013,
+   "align": "onset",
+   "class": "small",
+   "rel_db": -17.0,
+   "on_word": true,
+   "gain_db": -23.6,
+   "peak_capped": false,
+   "pan": 0.0,
+   "verb": null,
+   "governor_db": 0.0,
+   "why": "his second heel click, under the start of 'Imagine' (the other take, so the pair is not a copy)",
+   "fx_loud_db": -28.0,
+   "over_voice_or_music_db": -19.5,
+   "attack_s": 0.3333,
+   "attack_frame": 8,
+   "main_s": 0.3333,
+   "main_frame": 8,
+   "unmasked_db": 9.4,
+   "unmasked_band_hz": 635
+  },
   {
    "sound": "slap_2",
    "at": "s01.form.slam",
@@ -1074,7 +1124,7 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.23,
+    "aac_true_peak_dbtp": -2.21,
     "aac_ffmpeg_peak_dbtp": -2.2
    }
   ]
@@ -1091,8 +1141,6 @@
    "integrated_lufs": -14.0,
    "lra_lu": 3.0,
    "true_peak_dbtp": -2.2
-  },
-  "remuxed_from": "short01/out/short01_clean.mp4",
-  "video_md5": "MD5=361a5b91d5963828f9c44253fa0affbd"
+  }
  }
 }

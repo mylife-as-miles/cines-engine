@@ -1,0 +1,48 @@
+{
+ "short": "short03",
+ "note": "Burned-in captions (tools/captions.py). bands: the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y of their own, or hidden. Words are named text@t0 from audio/vo/words.json.",
+ "bands": {
+  "lower": 1395,
+  "upper": 450
+ },
+ "default": "lower",
+ "segments": [
+  {
+   "t0": 4.5,
+   "t1": 6.5,
+   "band": "hidden",
+   "why": "'17 x 19' pops in under the eyes with 'seventeen' and shows the question; the stare and the arithmetic hold after it stay caption-free"
+  },
+  {
+   "t0": 21.8,
+   "t1": 31.0,
+   "band": "upper",
+   "why": "gaze screen: Sam's face sits in the lower band; the caption goes between the tag and the monitor, and stays there into the office (clerks and trays low)"
+  },
+  {
+   "t0": 32.97,
+   "t1": 33.8,
+   "band": "hidden",
+   "why": "the board GAZE AVERSION: looking away drops in with 'gaze aversion' and shows the words"
+  },
+  {
+   "t0": 34.0,
+   "t1": 36.0,
+   "band": "upper",
+   "y": 782,
+   "why": "under the board, over the top row of drawers: the clerks resume low (a card into the tray)"
+  }
+ ],
+ "display": {
+  "seventeen@4.58": "17",
+  "times@5.37": "×",
+  "nineteen@5.89": "19?"
+ },
+ "break_after": [
+  "contact@11.14",
+  "make@12.01",
+  "So@36.32",
+  "time@37.31"
+ ],
+ "join_after": []
+}

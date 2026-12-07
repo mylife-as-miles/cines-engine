@@ -1,0 +1,32 @@
+{
+ "short": "short01",
+ "note": "Burned-in captions (tools/captions.py). bands: the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y of their own, or hidden. Words are named text@t0 from audio/vo/words.json.",
+ "bands": {
+  "lower": 1395,
+  "upper": 390
+ },
+ "default": "lower",
+ "segments": [
+  {
+   "t0": 18.9,
+   "t1": 20.6,
+   "band": "hidden",
+   "why": "THE SPECIALNESS SPIRAL appears on 'specialness' and shows the words being spoken"
+  },
+  {
+   "t0": 34.0,
+   "t1": 46.25,
+   "band": "upper",
+   "why": "from 'You don't have to': the lacing (hands and shoes low), the walk out in the shoes, then the guard beside the jewels in the lower band"
+  }
+ ],
+ "display": {},
+ "break_after": [
+  "permission@1.27",
+  "filing@7.56",
+  "choose@29.09",
+  "be@39.83",
+  "the@44.04"
+ ],
+ "join_after": []
+}
