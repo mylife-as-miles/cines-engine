@@ -391,6 +391,20 @@
    "what": "the wardrobe: the reach, the form, the paper out of the window, the cases"
   },
   {
+   "id": "s01.guard.click1",
+   "t": 0.083,
+   "frame": 2,
+   "kind": "foley",
+   "what": "the guard clicks his heels, on duty from the first frame (a small sharp heel click)"
+  },
+  {
+   "id": "s01.guard.click2",
+   "t": 0.333,
+   "frame": 8,
+   "kind": "foley",
+   "what": "the guard clicks his heels again, then holds proud"
+  },
+  {
    "id": "s01.sam.reach",
    "t": 1.25,
    "frame": 30,
