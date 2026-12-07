@@ -1,9 +1,11 @@
 {
  "short": "short03",
- "note": "Burned-in captions (tools/captions.py). bands: the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y of their own, or hidden. Words are named text@t0 from audio/vo/words.json.",
+ "note": "Burned-in captions (tools/captions.py). bands: the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. Words are named text@t0 from audio/vo/words.json.",
  "bands": {
   "lower": 1395,
-  "upper": 450
+  "screen": 1410,
+  "office": 630,
+  "drawers": 782
  },
  "default": "lower",
  "segments": [
@@ -15,21 +17,28 @@
   },
   {
    "t0": 21.8,
-   "t1": 31.0,
-   "band": "upper",
-   "why": "gaze screen: Sam's face sits in the lower band; the caption goes between the tag and the monitor, and stays there into the office (clerks and trays low)"
+   "t1": 27.2,
+   "band": "screen",
+   "x": 645,
+   "max_w": 580,
+   "why": "shot CMP, the gaze screen: the source card (y 290-406) and its tag (410-470) sit on the monitor (top 515), and Sam's face fills the lower left (x up to 305; 433 in the push-in), so the caption goes in the empty blue under the monitor base (ends y 1336), right of his face: centre x 645, lines up to 580 px"
+  },
+  {
+   "t0": 27.2,
+   "t1": 32.97,
+   "band": "office",
+   "why": "the office until the board: between the ceiling (hatch y 490-530, CONCEPTUAL METAPHOR tag bottom 466) and the cabinets (top 730), clear of the giant eyes (from y 790) and the clerks low; the eyes whip up through the hatch on f782-f785 under 'is called'"
   },
   {
    "t0": 32.97,
    "t1": 33.8,
    "band": "hidden",
-   "why": "the board GAZE AVERSION: looking away drops in with 'gaze aversion' and shows the words"
+   "why": "the board GAZE AVERSION: looking away drops in with 'gaze aversion' (y 524-705) and shows the words"
   },
   {
    "t0": 34.0,
    "t1": 36.0,
-   "band": "upper",
-   "y": 782,
+   "band": "drawers",
    "why": "under the board, over the top row of drawers: the clerks resume low (a card into the tray)"
   }
  ],
@@ -42,7 +51,9 @@
   "contact@11.14",
   "make@12.01",
   "So@36.32",
-  "time@37.31"
+  "time@37.31",
+  "gaze@24.58",
+  "slowed@25.14"
  ],
  "join_after": []
 }

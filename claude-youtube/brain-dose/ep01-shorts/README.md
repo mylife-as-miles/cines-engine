@@ -68,6 +68,34 @@ The renders stay local in `shortNN/out/` (gitignored); the mixes and stems are c
 
 For each Short, the video stream is byte-identical to its checked silent picture, and Whisper hears the narration word for word with 0-frame sync.
 
+### Round 2 (2026-12-07): outside-review fixes and captions
+
+**Review notes.** Each director checked every note against full-size frames and fixed the real ones. Lengths, word-locked beats and cue ids stayed the same.
+- **01:**
+  - The lacing hips now stay on the bench.
+  - A half-rise on standing.
+  - The source card is two lines at y 316, with 36 px type.
+  - A heel-click hook from frame 0, with sound.
+- **02:**
+  - A hand-size phone, which rings on each buzz.
+  - The book held at the chest.
+  - A teetering stack on a small cloud.
+  - The merge no longer clips through Sam.
+  - A push-in on the fall.
+- **03:**
+  - The sleeve sits on the shoulder.
+  - The wall eye is now the partner's pair, with brows.
+  - The knees are 76 px apart.
+  - The bubble-drop in-betweens.
+  - The 4.5 s and 2.25 s still stretches are broken up.
+  - The source cards are at y 292, 1.15× bigger.
+
+**Files.** `shortNN.mp4` is now the **captioned** delivery, burned from the lossless `shortNN_part.mkv`. Its AAC is stream-copied from `shortNN_clean.mp4`, which is the uncaptioned delivery and Sound's home.
+- Every captioned file's audio is byte-identical to its clean file's: −14.0 LUFS, −2.2 dBTP.
+- The subtitles for upload are `shortNN.srt` and `.vtt`.
+- `short03_r2.mp4` and `short03_r2_clean.mp4` are the captioned and clean comparison with Ep01's R2.
+- The caption tool is `tools/captions.py`, and placement is set in `shortNN/design/captions.json`.
+
 ## Release (proposed in the PDF, not promised)
 
 1. Episode 01 first.

@@ -866,13 +866,14 @@
   "true_peak_dbtp": -2.3
  },
  "mp4": {
-  "file": "short03/out/short03_r2.mp4",
+  "file": "short03/out/short03_r2_clean.mp4",
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
    "lra_lu": 2.8,
    "true_peak_dbtp": -2.2
   },
-  "remuxed_from": "short03/out/short03_r2.mp4",
-  "video_md5": "MD5=efb9ac3fed20622ec88a79fcaec8cc13"
+  "video_md5": "MD5=efb9ac3fed20622ec88a79fcaec8cc13",
+  "audio_md5": "MD5=29a3d784e9ff1fb308f2893eb36ebbd4",
+  "note": "the R2 comparison mix, unchanged, on the final picture"
  }
 }

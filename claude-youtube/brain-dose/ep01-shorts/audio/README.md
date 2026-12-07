@@ -23,10 +23,12 @@ In all three:
 - The sync lag of the voice and effects is 0 frames.
 - The reports are in `shortNN/audio/mix_report.json` and `listen_report.json`.
 
-`short03/out/short03_r2.mp4` keeps Short 03 with Ep01's R2 in place of its own score, for comparison:
+`short03/out/short03_r2_clean.mp4` keeps Short 03 with Ep01's R2 in place of its own score, for comparison (`short03_r2.mp4` is its captioned copy, Captions'):
 - R2 enters on the pull-back and fades from s03.two2.turnBack to the snap - 0.25 s;
 - -14.0 LUFS, -2.22 dBTP;
 - plan `short03/audio/mix_plan_r2.json`, outputs with the suffix `_r2`.
+
+Nothing in Sound's tools writes a captioned `shortNN.mp4` or `short03_r2.mp4`: a re-mix goes to the `_clean` file.
 
 ## Rebuild
 
@@ -39,7 +41,7 @@ paid `speak`/`retake` steps, which ran with `python3`. The tools import Ep01's (
 | Narration (paid; refuses without `--go` and past the budget of 102) | `tools/vo_shorts.py speak --go`, `check`, `retake --go` (flagged lines only, at most 8), `check <ids>`, `assemble` | `audio/vo/takes/` and the ledger `requests.jsonl`, `audio/vo/check.json`, `shortNN/audio/vo/vo.wav`, `words.json`, `lines.json` |
 | Effects | `tools/foley_shorts.py cand`, `rank`, `final` | `audio/gen/` (gitignored), `audio/sfx/*.flac`, `audio/sfx/plan.json` |
 | Short 03 score | `tools/score_short03.py cand`, `rank`, `final kalimba_xtilt` (re-run `final` whenever `short03/design/cues.json` changes) | `audio/gen/score_s03/` (gitignored), `short03/audio/score/short03_score.flac`, `score_events.json` |
-| Mix | `tools/mix_shorts.py shortNN --mux --listen` (`--plan short03/audio/mix_plan_r2.json` for the comparison) | `shortNN/audio/shortNN_mix.flac`, `stems/`, `mix_report.json`, `listen_report.json`; `out/shortNN_clean.mp4` (the comparison keeps `out/short03_r2.mp4`) |
+| Mix | `tools/mix_shorts.py shortNN --mux --listen` (`--plan short03/audio/mix_plan_r2.json` for the comparison) | `shortNN/audio/shortNN_mix.flac`, `stems/`, `mix_report.json`, `listen_report.json`; `out/shortNN_clean.mp4` (the comparison: `out/short03_r2_clean.mp4`) |
 | Picture fixed, no cue moved | `tools/mix_shorts.py shortNN --remux`: the AAC stream-copied from `_clean` onto the new picture (refuses if the length changed) | `out/shortNN_clean.mp4`, `mix_report.json` (`mp4`) |
 
 The mix plans (`shortNN/audio/mix_plan.json`) place every sound by a cue id from the director's
