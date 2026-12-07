@@ -45,6 +45,24 @@
    "gain_db": [
     {
      "at": {
+      "at": "Everyone claps",
+      "near": 28.38,
+      "off": -0.3
+     },
+     "db": -5.0,
+     "why": "\"Everyone claps, why is clapping so loud?\": the score's shaker and congas read as part of the applause, so the music steps back 5 dB under the claps"
+    },
+    {
+     "at": {
+      "at": "Why is the microphone",
+      "near": 33.88,
+      "off": -0.2
+     },
+     "db": 0.0,
+     "why": "back to its level for the long walk"
+    },
+    {
+     "at": {
       "at": "See you in the next one",
       "near": 205.84,
       "off": 1.5
@@ -57,7 +75,7 @@
   },
   "clock_tick": {
    "file": "clock_tick_loop",
-   "rel_db": -24.0,
+   "rel_db": -19.0,
    "fi": 0.0,
    "fo": 0.12,
    "right_offset": 0.0,
@@ -102,7 +120,7 @@
  "cues": {
   "clock_card": {
    "file": "clock_card",
-   "rel_db": -11.0,
+   "rel_db": -10.5,
    "align": "start",
    "class": "story",
    "why": "THE CLOCK swings in on its cable, the same entrance every time: whoosh, chain, clunk with a ting in key, a creak, two ticks"
@@ -116,14 +134,14 @@
     {
      "if_word": "^(zero|seconds)$",
      "file": "clock_bell",
-     "rel_db": -12.0
+     "rel_db": -9.0
     }
    ],
    "why": "the subscribe bell card jingles (the series' shop bell); on \"zero seconds\" the clock's soft bell on E-flat6"
   },
   "clock_bell": {
    "file": "clock_bell",
-   "rel_db": -12.0,
+   "rel_db": -9.0,
    "align": "start",
    "class": "story",
    "why": "the clock at 0:00: one small bell on E-flat6"
@@ -145,7 +163,7 @@
   },
   "chair_scrape": {
    "file": "chair_scrape",
-   "rel_db": -12.0,
+   "rel_db": -10.5,
    "align": "start",
    "class": "story",
    "why": "\"You stand up.\": the chair scrapes back"
@@ -159,13 +177,13 @@
     {
      "if_kind": "loud",
      "file": "clap_loud",
-     "rel_db": -7.5,
+     "rel_db": -6.0,
      "class": "impact"
     },
     {
      "if_word": "^(loud|clapping)$",
      "file": "clap_loud",
-     "rel_db": -7.5,
+     "rel_db": -6.0,
      "class": "impact"
     }
    ],
@@ -173,7 +191,7 @@
   },
   "clap_loud": {
    "file": "clap_loud",
-   "rel_db": -7.5,
+   "rel_db": -6.0,
    "align": "start",
    "class": "impact",
    "after_speech": 0.3,
@@ -210,7 +228,7 @@
   },
   "tumbleweed": {
    "file": "tumbleweed",
-   "rel_db": -12.5,
+   "rel_db": -15.0,
    "align": "start",
    "class": "story",
    "after_speech": 0.8,
@@ -218,7 +236,7 @@
   },
   "cricket": {
    "file": "crickets",
-   "rel_db": -12.0,
+   "rel_db": -15.0,
    "align": "start",
    "class": "story",
    "why": "\"Silence.\": crickets, in the score's stop-down: the silence is the joke"
@@ -240,7 +258,7 @@
   },
   "photocopier": {
    "file": "photocopier",
-   "rel_db": -15.0,
+   "rel_db": -13.5,
    "align": "start",
    "class": "story",
    "why": "a photocopier spitting out identical speeches, under \"Copying the person before you.\""
@@ -260,7 +278,7 @@
   },
   "stamp": {
    "file": "stamp",
-   "rel_db": -8.3,
+   "rel_db": -5.8,
    "align": "peak",
    "class": "impact",
    "why": "the MISTAKE cards, the PANIC label, the PAUSE badge, the EARLY badge"

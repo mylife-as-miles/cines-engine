@@ -96,9 +96,9 @@
       return Object.assign(STAND(P, o), { lean: 0.05 * s3 * w, head: { tilt: 0.07 * s3 * w }, legL: { a: (-0.1 + 0.22 * s1) * w, k: (0.35 + 0.3 * s2) * w }, legR: { a: (0.1 + 0.22 * s2) * w, k: (0.35 + 0.3 * s1) * w },
         armR: { a: 1.3 + 0.18 * s3 * w, e: 0.4, hand: 'open', flip: 1 }, armL: { a: -1.3 + 0.18 * s3 * w, e: -0.4, hand: 'open', flip: -1 } }); },
     // both hands on the mic at the mouth
-    hold_mic: (P, o) => Object.assign(STAND(P, o), { armR: { ik: [40, -236], bend: -1, ul: 0.9, fl: 0.9, hand: 'fist', flip: -1, hrot: 1.1 }, armL: { ik: [26, -206], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -1.1 } }),
+    hold_mic: (P, o) => Object.assign(STAND(P, o), { armR: { ik: [44, -212], bend: -1, ul: 0.9, fl: 0.9, hand: 'fist', flip: -1, hrot: 1.1 }, armL: { ik: [30, -184], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -1.1 } }),
     // one hand on the mic, the other gesturing
-    mic_talk: (P, o) => { const t = o.t || 0; return Object.assign(STAND(P, o), { armR: { ik: [44, -244], bend: -1, ul: 0.9, fl: 0.9, hand: 'fist', flip: -1, hrot: 1.1 }, armL: { a: -1.05 - 0.2 * Math.sin(t * 2.7), e: -1.05 + 0.22 * Math.sin(t * 3.3), hand: 'open', flip: -1 } }); },
+    mic_talk: (P, o) => { const t = o.t || 0; return Object.assign(STAND(P, o), { armR: { ik: [48, -220], bend: -1, ul: 0.9, fl: 0.9, hand: 'fist', flip: -1, hrot: 1.1 }, armL: { a: -1.05 - 0.2 * Math.sin(t * 2.7), e: -1.05 + 0.22 * Math.sin(t * 3.3), hand: 'open', flip: -1 } }); },
     // the long walk: a slow stride, bent forward, the head down (the water bottle drawn in the near hand)
     trudge: (P, o) => Object.assign(P.POSES.walk(Object.assign({}, o, { stride: 0.42 })), { lean: 0.15, head: { sink: 10, nod: 0.25 } }),
     // eating at the table: the fork from the plate (bite 0) to the mouth (bite 1)
@@ -181,7 +181,7 @@
     delete o.dress;
     // the waiter's tray: the kit's holding when it has it, else his near hand up by the shoulder and the stand-in tray on it
     const tray = o.tray && !holdHas('tray'); if (o.tray && !tray) o.hold = 'tray'; delete o.tray;
-    if (tray) o.override = Object.assign({}, o.override || {}, { armR: { a: 2.3, e: 1.8, hand: 'open', flip: 1, ik: null } });
+    if (tray) o.override = Object.assign({}, o.override || {}, { armR: { ik: [176, -250], bend: 1, ul: 0.95, fl: 0.95, hand: 'open', flip: 1, hrot: -1.5 } });
     const fo = figOpts(who, Object.assign(extra, o));
     const f = figDraw(c, who, fo);
     if (tray && f.A) FW.prop(c.g, 'tray', f.A.handR[0], f.A.handR[1] - 10 * (o.s || 1), 0.8 * (o.s || 1), {});
@@ -191,8 +191,10 @@
   };
   FW.you = (c, o) => FW.fig(c, 'you', o);
   FW.child = function (c, o) {
-    o = Object.assign({ hold: 'spoon' }, o || {}); const kit = castHas('child');
-    if (o.pose === 'wave') o.hold = null;
+    o = Object.assign({}, o || {}); const kit = castHas('child');
+    // o.spoon: a spoon held upright in a fist at the chest (the staring child)
+    if (o.spoon && holdHas('spoon') && o.pose !== 'wave') { o.hold = 'spoon'; o.override = Object.assign({ armR: { ik: [70, -150], bend: 1, ul: 0.92, fl: 0.9, hand: 'fist', flip: 1, hrot: 0 } }, o.override || {}); }
+    delete o.spoon;
     if (!kit) { stood('child (stand-in: a small sis in a party dress)'); o.age = 'kid'; }
     if (o.expr === 'stare') { o.noBlink = true; if (!exprHas('stare')) o.expr = 'surprised'; }
     if (!o.hold) delete o.hold;
@@ -212,7 +214,7 @@
       if (f.A && card) FW.heldCard(g, f.A.handR[0] + (o.face || 1) * 30 * s, f.A.handR[1] - 120 * s, 0.62 * s, card, t);
       return f;
     }
-    if (pose === 'hold_card') { fo.card = card && card.label; fo.blank = card && card.blank; }
+    if (pose === 'hold_card') fo.card = card && card.blank > 0.5 ? '' : ((card && card.label) || 'OPENING');
     if (pose === 'walk_out' && !brainPoseHas('walk_out')) {
       stood('brain pose walk_out (stand-in)'); fo.pose = 'stand'; if (fo.hold === undefined) fo.hold = 'mug';
       const ph = (o.walk != null ? o.walk : t * 2.2) * Math.PI; const bob = Math.abs(Math.sin(ph)) * 16 * s, tilt = Math.sin(ph) * 0.06;
@@ -292,287 +294,160 @@
   };
   FW.plate = function (c, x, y, s, o) { return FW.prop(c.g, 'plateRice', x, y, s, Object.assign({ t: c.t }, FW.riceAt(c.t), o || {})); };
 
-  // ================================================================ the reception hall: the stand-in for SETS.weddingHall while the kit lacks it
+  // ================================================================ the reception hall (SETS.weddingHall), in its two views
+  // 'front': toward the head table (the flower arch, the couple seated behind it, the cake at the left, the mic stand mid-floor, the doors at
+  // the right, a table each side in the middle and near rows). 'guests': the room from the dance floor (your table in the middle, the
+  // child's at the near left, Uncle's at the near right). Seated figures sit on the kit's seat anchors (the feet, with the seat seatDY above);
+  // the tables are drawn again over them row by row (weddingHallFront rows), back to front, so each row covers the one behind. While the
+  // kit lacks the set, partyHall dressed for a wedding stands in with these anchors (FW.HALL, measured from the kit's set).
+  ART.SET_STANDIN.weddingHall = { set: 'partyHall', opts: { theme: 'wedding' } };
   const A = (x, y, s, ex) => Object.assign({ x, y, s: s || 1 }, ex || {});
+  const SEATA = (x, y, s, row, ex) => Object.assign({ x, y, s, row, seatDY: 224, view: 'front' }, ex || {});
+  const SIDE = f => ({ view: 'side', facing: f });
   FW.HALL = {
-    floor: A(960, 700), headTable: A(960, 560, 0.47, { w: 540 }), bride: A(888, 744, 0.46), groom: A(1032, 750, 0.48), cake: A(1380, 640, 0.75), doors: A(230, 700, 0.5),
-    mic: A(700, 852, 0.66), dance: A(960, 790), yourTable: A(400, 942, 0.92, { rx: 262, ry: 54 }), childTable: A(1520, 942, 0.92, { rx: 262, ry: 54 }),
-    backTableL: A(300, 772, 0.5, { rx: 160, ry: 30 }), backTableR: A(1640, 772, 0.5, { rx: 160, ry: 30 }), yourSeat: A(400, 942, 0.92), childSeat: A(1520, 942, 0.92),
-    aisleNear: A(560, 1010, 0.95), aisleFar: A(700, 860, 0.66), left: A(420, 990), center: A(960, 990), right: A(1500, 990),
+    front: { headSeat1: SEATA(860, 563, 0.43, 'head'), headSeat2: SEATA(1060, 563, 0.43, 'head'), mic: A(960, 688, 0.56), micHead: A(934, 295, 0.56), speaker: A(960, 668, 0.53),
+      mc: A(1240, 650, 0.5), start: A(424, 925, 0.89), frontLB: SEATA(200, 654, 0.51, 'mid'), frontRB: SEATA(1718, 654, 0.51, 'mid'), nearLB: SEATA(205, 758, 0.66, 'near'),
+      nearRB: SEATA(1713, 758, 0.66, 'near'), cake: A(455, 466, 0.37), headTable: A(960, 434, 0.47), doors: A(1688, 594, 0.42), center: A(960, 908, 0.87) },
+    guests: { yoursB: SEATA(960, 636, 0.48, 'mid'), yoursL: SEATA(757, 655, 0.51, 'mid', SIDE(1)), yoursR: SEATA(1163, 655, 0.51, 'mid', SIDE(-1)), yoursPlate: A(947, 493, 0.54),
+      yours: A(960, 507, 0.54), midLB: SEATA(323, 636, 0.48, 'mid'), midRB: SEATA(1597, 636, 0.48, 'mid'), midLR: SEATA(492, 655, 0.51, 'mid', SIDE(-1)),
+      farLB: SEATA(593, 562, 0.37, 'far'), farRB: SEATA(1117, 562, 0.37, 'far'), farLL: SEATA(453, 571, 0.39, 'far', SIDE(1)), farRR: SEATA(1279, 571, 0.39, 'far', SIDE(-1)),
+      nearLB: SEATA(527, 758, 0.66, 'near'), nearRB: SEATA(1393, 758, 0.66, 'near'), waiterL: A(-148, 743, 0.63), waiterR: A(2068, 743, 0.63), speaker: A(1490, 1014, 1.02), center: A(960, 966, 0.95) },
   };
-  const ANAMES = { yourTable: ['yourTable', 'table'], childTable: ['childTable'], backTableL: ['backTableL', 'tableL'], backTableR: ['backTableR', 'tableR'], yourSeat: ['yourSeat', 'seat'],
-    childSeat: ['childSeat', 'child'], mic: ['mic', 'micStand'], headTable: ['headTable', 'highTable'], bride: ['bride', 'highSeat1'], groom: ['groom', 'highSeat2'], cake: ['cake'], doors: ['doors', 'door'] };
-  FW.an = function (c, name) {
-    const r = c && c.sets && c.sets.weddingHall, as = r && r.anchorsSet;
-    if (as) for (const n of (ANAMES[name] || [name])) if (as[n]) return Object.assign({}, FW.HALL[name] || {}, as[n]);
-    return Object.assign({}, FW.HALL[name] || { x: 960, y: 990, s: 1 });
+  // who sits where (anchor -> role); a shot overrides with o.seats {anchor: role | false}
+  FW.SEATS = {
+    guests: { farLB: 'g_a', farRB: 'g_b', farLL: 'g_d', farRR: 'g_c', midLB: 'mum', midRB: 'cousin', midLR: 'g_e', yoursL: 'friend', yoursR: 'aunt', yoursB: 'you', nearLB: 'child', nearRB: 'uncle' },
+    front: { headSeat1: 'bride', headSeat2: 'groom', frontLB: 'child', frontRB: 'mum', nearLB: 'you', nearRB: 'uncle' },
   };
-  const HC = { wall: '#F4DEC2', wallSh: '#E6C9A5', panel: '#EFD4B4', floor: '#C98E62', floorSh: '#B77D53', parquet: '#E2AE78', parquetSh: '#CF9963', cloth: '#FFF8EC', clothSh: '#EFE2CC',
-    gold: '#F4BF54', goldSh: '#DCA640', coral: '#E37F78', coralSh: '#C9665F', pink: '#F3A3B6', leaf: '#87A26A', leafSh: '#6F8C57', drape: '#FFF4E3', drapeSh: '#EBDCC6', teal: '#3A8594', tealSh: '#2F7280' };
-  FW.HC = HC;
-  function flowerBall(q, x, y, r, seed) {
-    const R = FILM.rng('fw|fl' + seed), cols = [HC.coral, HC.cloth, HC.gold, HC.pink];
-    for (let i = 0; i < 4; i++) { const a = i * 1.6 + 0.3; q.beginPath(); q.ellipse(x + Math.cos(a) * r * 0.8, y + Math.sin(a) * r * 0.6, r * 0.55, r * 0.22, a, 0, TAU); inked(q, HC.leaf, 2); }
-    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + R(), d = i ? r * 0.5 : 0, fx = x + Math.cos(a) * d, fy = y + Math.sin(a) * d * 0.8, fr = r * (0.34 + R() * 0.1);
-      ell(q, fx, fy, fr, fr); inked(q, cols[i % 4], 2); ell(q, fx, fy, fr * 0.35, fr * 0.35); q.fillStyle = cols[(i + 2) % 4]; q.fill(); }
-  }
-  FW.flowerBall = flowerBall;
-  // a round banquet table: (T.x, T.y) the top's centre, rx, ry; the cloth falls to `foot` (the floor, or past the frame for the front row)
-  function roundTable(q, T, foot, o) {
-    o = o || {}; const lw = 4.5 * Math.max(0.6, T.s || 1);
-    q.beginPath(); q.moveTo(T.x - T.rx, T.y); q.lineTo(T.x - T.rx * 1.02, foot); q.quadraticCurveTo(T.x, foot + T.ry * 0.8, T.x + T.rx * 1.02, foot); q.lineTo(T.x + T.rx, T.y); q.closePath(); inked(q, HC.cloth, lw);
-    q.save(); q.clip(); q.fillStyle = HC.clothSh; q.fillRect(T.x + T.rx * 0.35, T.y, T.rx, foot - T.y + 80); q.strokeStyle = 'rgba(28,28,28,0.18)'; q.lineWidth = 2.5;
-    for (let i = -3; i <= 3; i++) { q.beginPath(); q.moveTo(T.x + i * T.rx * 0.26, T.y + T.ry * 0.9); q.lineTo(T.x + i * T.rx * 0.3, foot + 20); q.stroke(); } q.restore();
-    // a gold sash band below the top
-    q.beginPath(); q.ellipse(T.x, T.y + T.ry * 0.5, T.rx * 1.005, T.ry * 0.95, 0, 0.08, Math.PI - 0.08); q.lineWidth = 10 * (T.s || 1); q.strokeStyle = HC.gold; q.stroke();
-    ell(q, T.x, T.y, T.rx, T.ry); inked(q, HC.cloth, lw);
-    if (o.setting !== false) for (const u of [-0.62, 0.62]) { ell(q, T.x + u * T.rx, T.y + T.ry * 0.25, T.rx * 0.17, T.ry * 0.3); inked(q, '#FFFFFF', 2.5); }
-    if (o.vase !== false) { const vx = T.x + T.rx * 0.82, vy = T.y - T.ry * 0.1, s = T.s || 1; rr(q, vx - 12 * s, vy - 40 * s, 24 * s, 40 * s, 6 * s); inked(q, 'rgba(220,240,248,0.95)', 2.5); flowerBall(q, vx, vy - 52 * s, 26 * s, T.x); }
-  }
-  FW.roundTable = roundTable;
-  function hallWall(q) {
-    q.fillStyle = HC.wall; q.fillRect(0, 0, W, 712);
-    q.strokeStyle = HC.wallSh; q.lineWidth = 4; for (let x = 60; x < W; x += 180) { q.strokeRect(x, 230, 120, 380); }
-    q.save(); q.filter = 'blur(50px)'; q.fillStyle = 'rgba(255,240,210,0.55)'; ell(q, 960, 380, 620, 300); q.fill(); q.restore();
-    // tall windows with soft evening light, the double doors at the left
-    for (const x of [470, 1630]) { rr(q, x - 70, 160, 140, 420, 70); inked(q, '#F7C79A', 4.5); q.save(); rr(q, x - 70, 160, 140, 420, 70); q.clip(); q.fillStyle = '#F59B54'; ell(q, x, 600, 120, 120); q.fill(); q.restore(); line(q, x, 170, x, 580, 4); line(q, x - 70, 360, x + 70, 360, 4); }
-    const D = FW.HALL.doors; rr(q, D.x - 110, 330, 220, 382, 10); inked(q, '#B9774B', 5); line(q, D.x, 336, D.x, 712, 4.5); for (const sd of [-1, 1]) { rr(q, D.x + sd * 56 - 30, 380, 60, 120, 8); inked(q, '#C98A55', 3); ell(q, D.x + sd * 16, 540, 7, 7); inked(q, HC.gold, 2.5); }
-    rr(q, D.x - 130, 312, 260, 26, 8); inked(q, '#C98A55', 4);
-    // a garland of lights along the top
-    q.beginPath(); for (let i = 0; i <= 12; i++) { const x0 = -40 + i * 170; q.moveTo(x0, 40); q.quadraticCurveTo(x0 + 85, 110, x0 + 170, 40); } q.lineWidth = 4; q.strokeStyle = '#5A5550'; q.stroke();
-    for (let i = 0; i < 12; i++) for (let j = 1; j < 4; j++) { const x0 = -40 + i * 170, u = j / 4, x = x0 + 170 * u, y = 40 + 2 * u * (1 - u) * 70; ell(q, x, y + 10, 9, 11); inked(q, '#FFE7A0', 2); }
-  }
-  function hallFloor(q, foot) {
-    q.fillStyle = HC.floor; q.fillRect(0, 700, W, H - 700 + 60); line(q, 0, 700, W, 700, 5);
-    q.strokeStyle = HC.floorSh; q.lineWidth = 3; for (let i = -10; i <= 10; i++) { q.beginPath(); q.moveTo(960 + i * 60, 700); q.lineTo(960 + i * 260, H + 40); q.stroke(); }
-    const Dn = FW.HALL.dance; ell(q, Dn.x, Dn.y, 430, 74); inked(q, HC.parquet, 4.5); q.save(); ell(q, Dn.x, Dn.y, 430, 74); q.clip(); q.strokeStyle = HC.parquetSh; q.lineWidth = 3; for (let i = -12; i <= 12; i++) { q.beginPath(); q.moveTo(Dn.x + i * 40, Dn.y - 80); q.lineTo(Dn.x + i * 60, Dn.y + 80); q.stroke(); } q.restore();
-  }
-  function arch(q) {
-    rr(q, 720, 120, 480, 600, 40); q.fillStyle = HC.drape; q.fill(); q.save(); rr(q, 720, 120, 480, 600, 40); q.clip(); q.fillStyle = HC.drapeSh; for (let x = 730; x < 1200; x += 60) q.fillRect(x + 30, 120, 16, 600); q.restore();
-    q.beginPath(); q.moveTo(760, 700); q.lineTo(760, 370); q.arc(960, 370, 200, Math.PI, 0); q.lineTo(1160, 700); q.lineWidth = 26; q.strokeStyle = INK; q.stroke(); q.lineWidth = 16; q.strokeStyle = HC.leaf; q.stroke();
-    for (let i = 0; i <= 14; i++) { const u = i / 14; let x, y; if (u < 0.3) { x = 760; y = 690 - u / 0.3 * 320; } else if (u > 0.7) { x = 1160; y = 370 + (u - 0.7) / 0.3 * 320; } else { const a = Math.PI + (u - 0.3) / 0.4 * Math.PI; x = 960 + Math.cos(a) * 200; y = 370 + Math.sin(a) * 200; } flowerBall(q, x, y, 30, i); }
-  }
-  function headTableBack(q) {
-    const T = FW.HALL.headTable, x0 = T.x - T.w / 2, x1 = T.x + T.w / 2;
-    rr(q, x0, T.y, T.w, 130, 6); inked(q, HC.cloth, 5); q.save(); rr(q, x0, T.y, T.w, 130, 6); q.clip(); q.fillStyle = HC.clothSh; q.fillRect(x0, T.y + 100, T.w, 30); q.restore();
-    for (let i = 0; i < 6; i++) { const a = x0 + i * T.w / 6; q.beginPath(); q.moveTo(a, T.y + 8); q.quadraticCurveTo(a + T.w / 12, T.y + 60, a + T.w / 6, T.y + 8); q.lineWidth = 14; q.strokeStyle = INK; q.stroke(); q.lineWidth = 9; q.strokeStyle = HC.gold; q.stroke(); }
-    rr(q, x0 - 10, T.y - 10, T.w + 20, 18, 6); inked(q, HC.cloth, 4); flowerBall(q, T.x, T.y - 22, 30, 99);
-  }
-  // the three-tier cake on its little round table; o.face 0..1 gives it a face (o.look, o.expr 'flat' | 'smile')
-  FW.cake = function (q, x, y, s, o) {
-    o = o || {}; q.save(); q.translate(x, y); q.scale(s, s); q.lineJoin = 'round';
-    const tier = (w, h, yb, col) => { rr(q, -w / 2, yb - h, w, h, 14); inked(q, col, 5); q.beginPath(); for (let i = 0; i <= 8; i++) { const xx = -w / 2 + i * w / 8; if (i === 0) q.moveTo(xx, yb - h + 4); else q.quadraticCurveTo(xx - w / 16, yb - h + 26, xx, yb - h + 4); } q.lineWidth = 5; q.strokeStyle = '#FFFFFF'; q.stroke(); };
-    tier(220, 96, 0, '#FFF8EC'); tier(164, 84, -96, '#FFF4E3'); tier(112, 72, -180, '#FFF8EC');
-    for (const [fx, fy] of [[-70, -30], [60, -120], [-30, -200]]) { ell(q, fx, fy, 14, 14); inked(q, HC.coral, 3); }
-    line(q, -16, -252, -8, -290, 4); line(q, 16, -252, 8, -290, 4); GFX.heart(q, -8, -300, 0.32, HC.coral); GFX.heart(q, 12, -296, 0.3, HC.gold);
-    const fk = clamp(o.face || 0, 0, 1);
-    if (fk > 0) { q.save(); q.globalAlpha *= fk; const lk = o.look || [0, 0];
-      for (const sd of [-1, 1]) { const ex = sd * 30; ell(q, ex, -140, 13, 14); inked(q, '#FFFFFF', 3.5); ell(q, ex + 5 * lk[0], -137 + 4 * lk[1], 6, 7); q.fillStyle = INK; q.fill(); line(q, ex - 14, -162 + (o.expr === 'flat' ? sd * 2 : 0), ex + 14, -160 - (o.expr === 'flat' ? sd * 4 : 0), 4.5); }
-      if (o.expr === 'smile') { q.beginPath(); q.arc(0, -118, 16, 0.2, Math.PI - 0.2); q.lineWidth = 4.5; q.strokeStyle = INK; q.stroke(); } else line(q, -16, -112, 16, -114, 4.5);
-      q.restore(); }
-    q.restore();
+  FW.an = function (c, name, view) {
+    const r = c && c.sets && c.sets.weddingHall, as = r && r.anchorsSet, v = view || (r && r.view) || 'guests';
+    const fb = (FW.HALL[v] || {})[name] || FW.HALL.guests[name] || FW.HALL.front[name];
+    if (as && as[name]) return Object.assign({ seatDY: 224 }, fb || {}, as[name]);
+    return Object.assign({}, fb || { x: 960, y: 990, s: 1 });
   };
-  function hallBack(q) {
-    hallWall(q); hallFloor(q); arch(q); headTableBack(q);
-    const CK = FW.HALL.cake; roundTable(q, { x: CK.x, y: CK.y, rx: 120, ry: 26, s: 0.6 }, 712, { setting: false, vase: false });
-    for (const k of ['backTableL', 'backTableR']) roundTable(q, FW.HALL[k], FW.HALL[k].y + 70);
-    for (const k of ['yourTable', 'childTable']) roundTable(q, FW.HALL[k], H + 40, { vase: k === 'childTable' });
-  }
-  // cached at twice the frame's resolution so a camera can come in to about 2x and stay crisp
-  const hallLayer = () => FILM.cache('fw|hall|back', q => { q.scale(2, 2); q.lineJoin = 'round'; q.lineCap = 'round'; hallBack(q); }, W * 2, H * 2);
-  ART.PH_SETS.weddingHall = function (c, o) {
-    stoodSet('weddingHall (stand-in)'); const g = c.g, aisle = clamp(o.aisle || 0, 0, 1);
-    if (aisle > 0) aisleBack(g, aisle, c.t); else g.drawImage(hallLayer(), 0, 0, W, H);
-    if (aisle <= 0) { const CK = FW.HALL.cake; FW.cake(g, CK.x, CK.y - 4, CK.s, { face: o.cakeFace, look: o.cakeLook, expr: o.cakeExpr });
-      if (o.mic !== false) { const M = FW.HALL.mic; FW.prop(g, 'micStand', M.x + 70 * M.s, M.y, M.s, {}); } }
-    if (o.dim) { g.save(); g.fillStyle = `rgba(30,20,40,${0.45 * o.dim})`; g.fillRect(-W, -H, 3 * W, 3 * H); g.restore(); }
-    return { anchorsSet: FW.HALL, floorY: 700 };
-  };
-  ART.PH_FRONTS.weddingHall = function () { return { anchorsSet: FW.HALL }; };
-  // the aisle stretched (the dolly zoom): the far end of the room shrinks toward the vanishing point while the near floor stays; more
-  // tables line the lengthening runner
-  function aisleBack(g, k, t) {
-    const f = lerp(1, 0.22, ease.inOutCubic(k)), vp = [700, 640];
-    g.save(); g.fillStyle = HC.floor; g.fillRect(-W, 0, 3 * W, 2 * H); g.restore();
-    // the runner: from the near end to the far end
-    const far = [vp[0] + (FW.HALL.mic.x - vp[0]) * f, vp[1] + (FW.HALL.mic.y - vp[1]) * f];
-    g.beginPath(); g.moveTo(far[0] - 50 * f, far[1]); g.lineTo(far[0] + 50 * f, far[1]); g.lineTo(820, H + 40); g.lineTo(380, H + 40); g.closePath(); inked(g, '#C9443D', 5);
-    g.save(); g.translate(vp[0], vp[1]); g.scale(f, f); g.translate(-vp[0], -vp[1]); g.drawImage(hallLayer(), 0, 0, W, 712, 0, 0, W, 712 / 2);
-    g.restore();
-    // the far room: wall, arch, head table, the mic stand, scaled about the vanishing point (cached half-res layer for speed)
-    g.save(); g.translate(vp[0], vp[1]); g.scale(f, f); g.translate(-vp[0], -vp[1]);
-    g.drawImage(hallLayer(), 0, 0, W * 2, 712 * 2, 0, 0, W, 712); line(g, -W, 700, 2 * W, 700, 5 / f);
-    const M = FW.HALL.mic; FW.prop(g, 'micStand', M.x, M.y, M.s, {}); g.restore();
-    // tables along the runner, nearer ones bigger (rows appear as the aisle lengthens)
-    const n = 6; for (let i = n - 1; i >= 0; i--) { const u = (i + 0.5) / n, z = lerp(1, f, Math.pow(u, 0.7)); if (z > 0.98 && i) continue; const y = lerp(1000, far[1], Math.pow(u, 0.7)), dx = lerp(560, 420 * f, Math.pow(u, 0.7));
-      for (const sd of [-1, 1]) roundTable(g, { x: lerp(600, far[0], Math.pow(u, 0.7)) + sd * dx, y, rx: 210 * z, ry: 40 * z, s: z }, y + 160 * z, { setting: false, vase: false }); }
-  }
   FW.hall = (c, o) => c.set('weddingHall', o || {});
-  FW.hallFront = (c, o) => c.setFront('weddingHall', o || {});
-
-  // ================================================================ people at tables
-  // clip to what stands above a table top (the region above its centre line, outside the top's ellipse): a figure behind the table
-  FW.behind = function (c, T, fn) { const g = c.g; g.save(); g.beginPath(); g.rect(-6000, -6000, 14000, 6000 + T.y); g.ellipse(T.x, T.y, T.rx, T.ry, 0, 0, TAU); g.clip('evenodd'); const r = fn(); g.restore(); return r; };
-  FW.behindLine = function (c, y, fn) { const g = c.g; g.save(); g.beginPath(); g.rect(-6000, -6000, 14000, 6000 + y); g.clip(); const r = fn(); g.restore(); return r; };
-  // a guest seated behind a round table: drawn standing, lowered so the table top meets the waist, clipped at the top (o.x, o.s, o.rise 0..1
-  // lifts them to standing; the kit's sit_eat, when it has it, sits on the seat instead)
-  FW.SEAT_K = 0.47;
-  FW.seated = function (c, role, T, o) {
-    o = Object.assign({}, o || {}); const s = o.s || T.s || 1, x = o.x == null ? T.x : o.x, rise = clamp(o.rise || 0, 0, 1); delete o.rise;
-    if (o.pose === 'sit_eat' && poseHas('sit_eat')) return FW.behind(c, T, () => FW.fig(c, role, Object.assign({ x, y: T.y + 300 * s, s, seatAt: { x, y: T.y + 40 * s } }, o)));
-    const y = T.y + FW.SEAT_K * 800 * s * (1 - rise);
-    return FW.behind(c, T, () => FW.fig(c, role, Object.assign({ x, y, s }, o)));
+  // a figure seated on a seat anchor (its feet; the seat seatDY * s above), facing as the anchor says
+  FW.sitAt = function (c, role, a, o) {
+    o = Object.assign({}, o || {}); const view = a.view === 'side' ? 'side' : 'front';
+    return FW.fig(c, role, Object.assign({ x: a.x, y: a.y, s: a.s, face: a.facing || 1, seated: view, seatAt: { x: a.x, y: a.y - (a.seatDY || 224) * a.s } }, o));
   };
-
-  // ================================================================ the whole room, staged: the couple, the guests at their tables, the MC
-  // o: cam, set (opts), you {pose, expr, ...} | false, youAt ('table' | 'mic' | {x, y}), mc {…} | false, guests: per-role overrides
-  // {friend: {...}}, lookAt (every guest's eyes on one point), waiter {x, ...}, plate (your plate: {steam...} | false), child {...}
-  FW.YOUR_TABLE = [['friend', -0.66, 0.9], ['aunt', 0.66, 0.9]];
-  FW.CHILD_TABLE = [['uncle', -0.64, 0.94], ['cousin', 0.64, 0.92]];
-  FW.BACK_L = [['mum', -0.5], ['g_a', 0.5]]; FW.BACK_R = [['g_b', -0.5], ['g_c', 0.5]];
-  FW.hallScene = function (c, o) {
-    o = o || {}; const t = c.t, gs = o.guests || {}, look = o.lookAt;
-    const r = FW.hall(c, Object.assign({ mic: o.youAt !== 'mic' && !o.micGone }, o.set || {}));
-    const G = (role, def) => Object.assign({}, def, look ? { lookAt: typeof look === 'function' ? look(role) : look } : {}, gs[role] || {});
-    // the couple behind the head table
-    const HT = FW.an(c, 'headTable'), B = FW.an(c, 'bride'), Gr = FW.an(c, 'groom');
-    const couple = Object.assign({ bride: {}, groom: {} }, o.couple || {});
-    FW.behindLine(c, HT.y + 2, () => { FW.fig(c, 'bride', Object.assign({ x: B.x, y: B.y, s: B.s, face: 1, expr: 'happy', look: [0.3, 0.1] }, G('bride', {}), couple.bride)); FW.fig(c, 'groom', Object.assign({ x: Gr.x, y: Gr.y, s: Gr.s, face: -1, expr: 'happy', look: [-0.3, 0.1] }, G('groom', {}), couple.groom)); });
-    // the back tables
-    for (const [key, list] of [['backTableL', FW.BACK_L], ['backTableR', FW.BACK_R]]) { const T = FW.an(c, key); list.forEach(([role, u], i) => FW.seated(c, role, T, Object.assign({ x: T.x + u * T.rx, s: T.s, face: u < 0 ? 1 : -1, expr: 'happy', phase: t * 1.4 + i }, G(role, {})))); }
-    // the MC at the front with his hand mic (before you are called)
-    if (o.mc) { const M = FW.an(c, 'mic'); FW.fig(c, 'mc', Object.assign({ x: M.x - 150 * M.s, y: M.y, s: M.s, face: 1, pose: 'mic_talk', expr: 'happy', look: [0.6, 0.1] }, o.mc)); }
-    // the child's table
-    const CT = FW.an(c, 'childTable'), CS = FW.an(c, 'childSeat');
-    FW.CHILD_TABLE.forEach(([role, u, ks]) => FW.seated(c, role, CT, Object.assign({ x: CT.x + u * CT.rx, s: CS.s * ks, face: u < 0 ? 1 : -1, expr: 'happy' }, G(role, {}))));
-    if (o.child !== false) FW.behind(c, CT, () => FW.child(c, Object.assign({ x: CS.x, y: CT.y + 200 * CS.s, s: CS.s, face: -1, expr: 'happy' }, look ? { lookAt: typeof look === 'function' ? look('child') : look } : {}, o.child || {})));
-    // your table
-    const YT = FW.an(c, 'yourTable'), YS = FW.an(c, 'yourSeat');
-    FW.YOUR_TABLE.forEach(([role, u, ks]) => FW.seated(c, role, YT, Object.assign({ x: YT.x + u * YT.rx, s: YS.s * ks, face: u < 0 ? 1 : -1, expr: 'happy' }, G(role, {}))));
-    let you = null;
-    if (o.you !== false && (o.youAt || 'table') === 'table') you = FW.seated(c, 'you', YT, Object.assign({ x: YS.x, s: YS.s, face: 1, expr: 'happy' }, o.you || {}));
-    else if (o.you !== false && typeof o.youAt === 'object') you = FW.fig(c, 'you', Object.assign({ x: o.youAt.x, y: o.youAt.y, s: o.youAt.s || 0.7, face: 1 }, o.you || {}));
-    // the waiter crossing
-    if (o.waiter) { const w = o.waiter; FW.fig(c, 'waiter', Object.assign({ y: 880, s: 0.78, face: 1, pose: 'walk', tray: true, expr: 'happy' }, w)); }
-    if (o.youAt === 'mic' && o.you !== false) { const M = FW.an(c, 'mic'); you = FW.fig(c, 'you', Object.assign({ x: M.x, y: M.y, s: M.s, face: 1, pose: 'hold_mic', expr: 'worried' }, o.you || {})); FW.prop(c.g, 'micStand', M.x + 26 * M.s, M.y + 4, M.s, { mic: false }); }
-    FW.hallFront(c, o.set || {});
-    // the plates on the tables (yours with the rice gag)
-    if (o.plate !== false) FW.plate(c, YS.x, YT.y + YT.ry * 0.42, 0.62 * YS.s, o.plate || {});
-    FW.prop(c.g, 'plateRice', CS.x, CT.y + CT.ry * 0.42, 0.56 * CS.s, { steam: 0.6, t });
-    return { set: r, you, YT, YS, CT, CS, HT };
+  // everyone's options for one guest: o.all (fn(role, a) or an object), o.lookAt (a point or fn(role, a)), then o.who[role]
+  function guestOpts(o, role, a, t, i) {
+    const base = { expr: 'happy', phase: t * 1.3 + i * 0.37 };
+    const all = typeof o.all === 'function' ? o.all(role, a, i) : o.all; const lk = typeof o.lookAt === 'function' ? o.lookAt(role, a, i) : o.lookAt;
+    return Object.assign(base, all || {}, lk ? { lookAt: lk } : {}, (o.who || {})[role] || {});
+  }
+  // the room from the dance floor, with its guests. o: set (extra set opts: dim, spot), seats (overrides), all, lookAt, who {role: opts},
+  // you (your opts at your seat; false: the seat empty), plate (your rice: opts | false), waiter {u 0..1, ...} (crossing the room between the
+  // middle and near rows), between(row, A) (drawn after each row's tables), speaker (you at the mic from behind, in the foreground: opts)
+  FW.guests = function (c, o) {
+    o = o || {}; const t = c.t;
+    FW.hall(c, Object.assign({ view: 'guests' }, o.set || {}));
+    const seats = Object.assign({}, FW.SEATS.guests, o.seats || {}); if (o.you === false) seats.yoursB = false;
+    const out = { figs: {}, an: n => FW.an(c, n, 'guests') }; let i = 0;
+    for (const row of ['far', 'mid', 'near']) {
+      for (const k in seats) {
+        const role = seats[k]; if (!role) continue; const a = FW.an(c, k, 'guests'); if ((a.row || 'mid') !== row) continue;
+        const go = role === 'you' ? Object.assign({ expr: 'happy' }, o.you || {}) : guestOpts(o, role, a, t, i++);
+        // you rising from your seat (o.you.rise 0..1): drawn standing, lowered behind the table until you are up
+        if (role === 'you' && go.rise != null) { const rz = clamp(go.rise, 0, 1); out.figs.you = FW.fig(c, 'you', Object.assign({ x: a.x, y: a.y + (1 - ease.inOutSine(rz)) * 150 * a.s, s: a.s, face: 1, pose: 'stand_up' }, go)); }
+        else out.figs[role] = FW.sitAt(c, role, a, go);
+      }
+      c.setFront('weddingHall', { view: 'guests', rows: [row] });
+      if (row === 'mid' && o.plate !== false) { const P = FW.an(c, 'yoursPlate', 'guests'); out.plate = P; FW.plate(c, P.x, P.y + 2, 0.27 * (P.s / 0.54), o.plate || {}); }
+      if (row === 'mid' && o.waiter) { const w = o.waiter, L = FW.an(c, 'waiterL', 'guests'), R = FW.an(c, 'waiterR', 'guests'), u = clamp(w.u, 0, 1), wo = Object.assign({}, w); delete wo.u;
+        out.figs.waiter = FW.fig(c, 'waiter', Object.assign({ x: lerp(L.x, R.x, u), y: L.y, s: L.s, face: 1, pose: 'walk', walk: t * 1.6, tray: true, expr: 'happy', look: [-0.2, 0.1] }, wo)); }
+      if (o.between) o.between(row, out);
+    }
+    if (o.speaker) { const S = FW.an(c, 'speaker', 'guests'); out.figs.you = FW.fig(c, 'you', Object.assign({ x: S.x, y: S.y, s: S.s, face: -1, view: 'back', pose: 'hold_mic' }, o.speaker)); }
+    return out;
   };
-  // you at your table, closer: the camera on your table; o.cam {zoom, dx, dy}; the rest as hallScene
-  FW.tableCam = function (c, o) { const YT = FW.an(c, 'yourTable'); o = o || {}; c.camera({ x: YT.x + (o.dx || 0), y: YT.y - 220 * YT.s + (o.dy || 0), zoom: o.zoom || 1.9 }); };
-  FW.micCam = function (c, o) { const M = FW.an(c, 'mic'); o = o || {}; c.camera({ x: M.x + (o.dx || 0), y: M.y - 330 * M.s + (o.dy || 0), zoom: o.zoom || 1.7 }); };
-  // guests' backs at the bottom of the frame (the audience in front of you at the mic), in screen space
-  FW.audience = function (c, o) {
-    o = o || {}; const g = c.g; c.screen(); const list = o.who || ['friend', 'uncle', 'aunt'], xs = o.xs || [260, 1000, 1700];
-    list.forEach((role, i) => FW.fig(c, role, { x: xs[i], y: 1080 + 470, s: 1.05, face: i % 2 ? -1 : 1, view: 'back', pose: (o.pose && o.pose(i)) || 'stand', tag: false }));
-    c.reset();
+  // the room toward the head table. o: set (mic, aisle, cakeFace, cakeLook, spot, dim), seats, all, lookAt, who, mc (opts | false: the MC
+  // beside the mic), youAt: 'seat' (default) | 'mic' (you at the mic with it in your hands; the stand's mic goes) | 'aisle' (o.u 0..1 from
+  // your table's start mark to the mic; with set.aisle the room stretches behind) | false; you: your opts
+  FW.front = function (c, o) {
+    o = o || {}; const t = c.t, youAt = o.youAt == null ? 'seat' : o.youAt;
+    const set = Object.assign({ view: 'front' }, o.set || {}); if (youAt === 'mic' && set.mic == null) set.mic = false;
+    FW.hall(c, set);
+    const seats = Object.assign({}, FW.SEATS.front, o.seats || {}); if (youAt !== 'seat') seats.nearLB = false;
+    const out = { figs: {}, an: n => FW.an(c, n, 'front') }; let i = 0; const fr = { view: 'front', aisle: set.aisle || 0 };
+    const sitRow = row => { for (const k in seats) { const role = seats[k]; if (!role) continue; const a = FW.an(c, k, 'front'); if ((a.row || 'head') !== row) continue;
+      const go = role === 'you' ? Object.assign({ expr: 'happy' }, o.you || {}) : guestOpts(o, role, a, t, i++);
+      out.figs[role] = FW.sitAt(c, role, a, Object.assign(role === 'bride' ? { look: [0.25, 0.1] } : role === 'groom' ? { look: [-0.25, 0.1] } : {}, go)); } };
+    sitRow('head'); c.setFront('weddingHall', Object.assign({ rows: ['head'] }, fr));
+    if (o.mc) { const M = FW.an(c, 'mc', 'front'); out.figs.mc = FW.fig(c, 'mc', Object.assign({ x: M.x, y: M.y, s: M.s, face: -1, pose: 'mic_talk', expr: 'happy', look: [-0.3, 0.15] }, o.mc)); }
+    if (youAt === 'mic') { const S = FW.an(c, 'speaker', 'front'); out.figs.you = FW.fig(c, 'you', Object.assign({ x: S.x, y: S.y, s: S.s, face: 1, pose: 'hold_mic', expr: 'worried' }, o.you || {})); }
+    sitRow('mid'); c.setFront('weddingHall', Object.assign({ rows: ['mid'] }, fr));
+    sitRow('near'); c.setFront('weddingHall', Object.assign({ rows: ['near'] }, fr));
+    if (youAt === 'aisle') { const p = FW.aisleAt(c, o.u || 0); out.figs.you = FW.fig(c, 'you', Object.assign({ x: p.x, y: p.y, s: p.s, face: 1, pose: 'walk', walk: t * 1.6, expr: 'worried' }, o.you || {})); out.aisle = p; }
+    if (o.between) o.between('front', out);
+    return out;
   };
+  // your path from your table's start mark to the mic, in world px (the kit's perspective: x = 960 + X / Z, y = 300 + 700 / Z, s = 1 / Z)
+  FW.aisleAt = function (c, u) { const S = FW.an(c, 'start', 'front'), M = FW.an(c, 'speaker', 'front'), e = clamp(u, 0, 1);
+    const z0 = 1 / S.s, z1 = 1 / M.s, z = lerp(z0, z1, e), X0 = (S.x - 960) * z0, X1 = (M.x - 960) * z1, X = lerp(X0, X1, e);
+    const y = lerp(S.y, M.y, (1 / z - 1 / z0) / (1 / z1 - 1 / z0)); return { x: 960 + X / z, y, s: 1 / z * (S.s * z0) }; };
 
-  // ================================================================ the long walk: the dolly zoom down the aisle, and the desert road
-  // the aisle stretching (k 0..1): you near the camera at the bottom-left, the mic far away down the runner
+  // ================================================================ the long walk: the aisle stretched (the dolly zoom), and the desert road
+  // the aisle stretching (k 0..1): you at your table's start mark in the foreground, the far end of the room pulling away
   FW.aisleShot = function (c, k, o) {
-    o = o || {}; const t = c.t; const kitAisle = SK('weddingHall') && FW.setOptHas('weddingHall', 'aisle', 1);
-    const r = FW.hall(c, { aisle: k, mic: true });
-    if (kitAisle) stoodSet('');
-    FW.fig(c, 'you', Object.assign({ x: 470, y: 1270, s: 1.15, face: 1, pose: 'stand', expr: 'scared', lookAt: [760, 500], tremble: 2 }, o.you || {}));
+    o = o || {}; const r = FW.front(c, Object.assign({ youAt: false, set: Object.assign({ aisle: k }, o.set || {}) }, o.front || {}));
+    const S = FW.an(c, 'start', 'front'), M = FW.an(c, 'micHead', 'front');
+    r.figs.you = FW.fig(c, 'you', Object.assign({ x: S.x, y: S.y, s: S.s, face: 1, pose: 'stand', expr: 'scared', lookAt: [M.x, M.y], tremble: 1.5 }, o.you || {}));
     return r;
   };
-  // the desert road to the horizon (the stand-in for SETS.desertRoad): o.sign 0..1 (MIC 40 KM rises into view), o.scroll (the road's
-  // dashes moving as you walk), o.t; anchors road (you, walking), sign
-  FW.DESERT = { road: A(960, 1000, 1), sign: A(1460, 820, 1), horizon: A(960, 470) };
+  // the desert road to the horizon (the stand-in for SETS.desertRoad): o.sign 0..1 (MIC 40 KM rises into view), o.scroll (the road's dashes
+  // moving as you walk); anchors road (you, walking), sign, horizon
+  FW.DESERT = { road: A(760, 1000, 1), sign: A(1460, 840, 1), horizon: A(960, 470) };
   ART.PH_SETS.desertRoad = function (c, o) {
     stoodSet('desertRoad (stand-in)'); const g = c.g, t = c.t, sc = o.scroll || 0, hz = 470;
     g.drawImage(FILM.cache('fw|desert', q => {
+      q.lineJoin = 'round'; q.lineCap = 'round';
       const sky = q.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#F6B26B'); sky.addColorStop(1, '#FCE3B0'); q.fillStyle = sky; q.fillRect(0, 0, W, hz + 2);
-      q.fillStyle = '#FFF1C8'; ell(q, 1460, 190, 90, 90); q.fill(); q.lineWidth = 5; q.strokeStyle = 'rgba(28,28,28,0.25)'; q.stroke();
-      // far mesas
-      q.beginPath(); q.moveTo(0, hz); q.lineTo(80, hz - 70); q.lineTo(260, hz - 74); q.lineTo(320, hz); q.moveTo(1500, hz); q.lineTo(1570, hz - 110); q.lineTo(1800, hz - 112); q.lineTo(1900, hz); q.closePath(); inked(q, '#E1985E', 4);
+      ell(q, 1500, 180, 90, 90); inked(q, '#FFF1C8', 5);
+      q.beginPath(); q.moveTo(0, hz); q.lineTo(80, hz - 70); q.lineTo(260, hz - 74); q.lineTo(320, hz); q.closePath(); inked(q, '#E1985E', 4);
+      q.beginPath(); q.moveTo(1440, hz); q.lineTo(1530, hz - 110); q.lineTo(1780, hz - 112); q.lineTo(1880, hz); q.closePath(); inked(q, '#E1985E', 4);
       const sand = q.createLinearGradient(0, hz, 0, H); sand.addColorStop(0, '#EFC27F'); sand.addColorStop(1, '#E4A863'); q.fillStyle = sand; q.fillRect(0, hz, W, H - hz); line(q, 0, hz, W, hz, 5);
-      q.beginPath(); q.moveTo(950, hz); q.lineTo(970, hz); q.lineTo(1440, H + 20); q.lineTo(480, H + 20); q.closePath(); inked(q, '#7B7470', 5);
-      for (const [x, y, s] of [[300, 760, 1], [1650, 640, 0.7], [180, 560, 0.5], [1760, 900, 1.2]]) { q.beginPath(); q.moveTo(x - 60 * s, y); q.quadraticCurveTo(x - 50 * s, y - 50 * s, x, y - 52 * s); q.quadraticCurveTo(x + 56 * s, y - 46 * s, x + 64 * s, y); q.closePath(); inked(q, '#C98C5A', 4); }
+      q.beginPath(); q.moveTo(950, hz); q.lineTo(970, hz); q.lineTo(1440, H + 20); q.lineTo(480, H + 20); q.closePath(); inked(q, '#8A817B', 5);
+      for (const [x, y, s] of [[260, 760, 1], [1690, 640, 0.7], [180, 560, 0.5], [1760, 930, 1.2]]) { q.beginPath(); q.moveTo(x - 60 * s, y); q.quadraticCurveTo(x - 50 * s, y - 50 * s, x, y - 52 * s); q.quadraticCurveTo(x + 56 * s, y - 46 * s, x + 64 * s, y); q.closePath(); inked(q, '#C98C5A', 4); }
     }), 0, 0);
-    // the centre dashes, moving toward you
     for (let i = 0; i < 12; i++) { const u = ((i / 12) + sc) % 1, p = Math.pow(u, 2.2), y = lerp(hz + 4, H + 60, p), w = lerp(2, 28, p), h = lerp(4, 90, p); rr(g, 960 - w / 2, y - h / 2, w, h, w / 2); g.fillStyle = '#FFF4DA'; g.fill(); }
-    // heat shimmer above the road
-    g.save(); g.globalAlpha = 0.45; g.strokeStyle = '#FFF8E4'; g.lineWidth = 4; for (let j = 0; j < 4; j++) { g.beginPath(); for (let x = 600; x <= 1320; x += 20) { const y = hz - 10 - j * 16 + Math.sin(x * 0.04 + t * 6 + j) * 5; if (x === 600) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); } g.restore();
-    // the sign
+    g.save(); g.globalAlpha = 0.5; g.strokeStyle = '#FFF8E4'; g.lineWidth = 4; for (let j = 0; j < 4; j++) { g.beginPath(); for (let x = 600; x <= 1320; x += 20) { const y = hz - 10 - j * 16 + Math.sin(x * 0.04 + t * 6 + j) * 5; if (x === 600) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); } g.restore();
     const sk = clamp(o.sign == null ? 1 : o.sign, 0, 1);
-    if (sk > 0) { const S = FW.DESERT.sign, rise = (1 - ease.outBack(sk, 1.6)) * 300; g.save(); g.translate(S.x, S.y + rise);
+    if (sk > 0) { const S = FW.DESERT.sign, rise = (1 - ease.outBack(sk, 1.6)) * 320; g.save(); g.beginPath(); g.rect(0, 0, W, S.y + 6); g.clip(); g.translate(S.x, S.y + rise);
       line(g, -110, 0, -110, -300, 18); line(g, -110, 0, -110, -300, 9, '#9C6A48'); line(g, 110, 0, 110, -300, 18); line(g, 110, 0, 110, -300, 9, '#9C6A48');
-      rr(g, -220, -420, 440, 180, 18); inked(g, C.teal, 6); rr(g, -206, -406, 412, 152, 12); g.lineWidth = 4; g.strokeStyle = '#FFFFFF'; g.stroke();
-      text(g, 'MIC', 0, -362, { size: 64, weight: 900, color: '#FFFFFF', letter: 4 }); text(g, '40 KM', 0, -290, { size: 72, weight: 900, color: '#FFFFFF', letter: 2 }); g.restore(); }
+      rr(g, -220, -440, 440, 200, 18); inked(g, C.teal, 6); rr(g, -206, -426, 412, 172, 12); g.lineWidth = 4; g.strokeStyle = '#FFFFFF'; g.stroke();
+      text(g, 'MIC', 0, -380, { size: 64, weight: 900, color: '#FFFFFF', letter: 4 }); text(g, '40 KM', 0, -300, { size: 76, weight: 900, color: '#FFFFFF', letter: 2 }); g.restore(); }
     return { anchorsSet: FW.DESERT, floorY: 1000 };
   };
   FW.desert = (c, o) => c.set('desertRoad', o || {});
 
   // ================================================================ inside your head: the brain's little room
-  // the cutaway: your skull's wall round the frame, a cosy room, two round eye windows on the right looking out at the hall, the EXIT door
-  // at the back (left). o.door 0..1 (the door's swing, the kit's exitDoor card when it has it), o.blink (the windows' lids), o.view (the
-  // windows show the hall softened). Returns the anchors {floor, door, eyes}.
-  FW.HEAD = { floor: A(960, 900, 1.25), door: A(330, 880, 1), eye1: A(1530, 360), eye2: A(1640, 610), brainSpot: A(880, 900, 1.25) };
-  FW.head = function (c, o) {
+  // the cutaway: your skull's wall round the frame, a cosy room, two round eye windows on the right looking out at the hall, the EXIT door at
+  // the back (left). o.door 0..1 (the door's swing: the kit's exitDoor card when it has it), o.blink (the windows' lids). Returns the anchors.
+  FW.HEAD = { floor: A(960, 930, 1), door: A(330, 900, 1), eye1: A(1540, 330), eye2: A(1560, 640), brain: A(900, 930, 1.1) };
+  FW.headRoom = function (c, o) {
     o = o || {}; const g = c.g, t = c.t;
     g.drawImage(FILM.cache('fw|head|room', q => {
       q.lineJoin = 'round'; q.lineCap = 'round';
-      q.fillStyle = '#F2D1BA'; q.fillRect(0, 0, W, H);
-      // the skull's inner wall: a huge round room
+      q.fillStyle = '#EBC3A6'; q.fillRect(0, 0, W, H);
       ell(q, 900, 560, 1180, 820); q.fillStyle = '#F7E0CC'; q.fill(); q.save(); q.filter = 'blur(40px)'; q.fillStyle = 'rgba(255,244,228,0.7)'; ell(q, 900, 420, 640, 360); q.fill(); q.restore();
-      ell(q, 900, 560, 1180, 820); q.lineWidth = 60; q.strokeStyle = '#FCEBCB'; q.stroke(); q.lineWidth = 6; q.strokeStyle = INK; ell(q, 900, 560, 1150, 790); q.stroke();
-      // a floorboard band and a round rug
-      q.fillStyle = '#C99A7A'; q.fillRect(0, 900, W, 200); line(q, 0, 900, W, 900, 5); q.strokeStyle = '#B5856A'; q.lineWidth = 3; for (let x = -40; x < W; x += 120) { q.beginPath(); q.moveTo(x, 900); q.lineTo(x - 60, H); q.stroke(); }
-      ell(q, 900, 960, 330, 46); inked(q, '#E37F78', 5); ell(q, 900, 960, 250, 32); q.lineWidth = 4; q.strokeStyle = '#F4BF54'; q.stroke();
-      // a lamp and a little armchair: the brain lives here
-      line(q, 1240, 900, 1240, 600, 8); q.beginPath(); q.moveTo(1180, 600); q.lineTo(1300, 600); q.lineTo(1270, 520); q.lineTo(1210, 520); q.closePath(); inked(q, '#F4BF54', 5);
-      rr(q, 1100, 780, 190, 120, 30); inked(q, '#3A8594', 5); rr(q, 1080, 720, 230, 90, 30); inked(q, '#3A8594', 5);
-      // a framed picture (a tiny hero) and a bookshelf
-      rr(q, 560, 300, 170, 200, 10); inked(q, '#C98A55', 5); rr(q, 578, 318, 134, 164, 6); inked(q, '#BFDCE6', 3); ell(q, 645, 380, 30, 30); inked(q, '#FCEBCB', 3); rr(q, 615, 410, 60, 60, 20); inked(q, '#3A8594', 3);
+      q.lineWidth = 7; q.strokeStyle = INK; ell(q, 900, 560, 1150, 790); q.stroke();
+      q.fillStyle = '#C99A7A'; q.fillRect(0, 930, W, 160); line(q, 0, 930, W, 930, 5); q.strokeStyle = '#B5856A'; q.lineWidth = 3; for (let x = -40; x < W; x += 120) { q.beginPath(); q.moveTo(x, 930); q.lineTo(x - 60, H); q.stroke(); }
+      ell(q, 900, 985, 330, 40); inked(q, '#E37F78', 5); ell(q, 900, 985, 250, 28); q.lineWidth = 4; q.strokeStyle = '#F4BF54'; q.stroke();
+      line(q, 1220, 930, 1220, 640, 8); q.beginPath(); q.moveTo(1160, 640); q.lineTo(1280, 640); q.lineTo(1250, 560); q.lineTo(1190, 560); q.closePath(); inked(q, '#F4BF54', 5);
+      rr(q, 610, 300, 170, 200, 10); inked(q, '#C98A55', 5); rr(q, 628, 318, 134, 164, 6); inked(q, '#BFDCE6', 3); ell(q, 695, 380, 30, 30); inked(q, '#FCEBCB', 3); rr(q, 665, 410, 60, 60, 20); inked(q, '#3A8594', 3);
     }), 0, 0);
-    // the eye windows on the hall (round, with lids that blink)
     const bl = o.blink != null ? o.blink : FILM.blink(t, 1);
-    for (const [k, r] of [['eye1', 120], ['eye2', 120]]) { const E = FW.HEAD[k];
-      g.save(); ell(g, E.x, E.y, r, r); g.clip(); g.drawImage(FILM.cache('fw|head|view', q => { const fc = FW.fakeC(q, 0); FW.hallScene(fc, { mc: false, you: false }); }), E.x - r * 1.9, E.y - r * 1.1, r * 3.8, r * 2.14);
-      if (bl > 0.5) { g.fillStyle = '#FCEBCB'; g.fillRect(E.x - r, E.y - r, 2 * r, 2 * r); } g.restore();
-      ell(g, E.x, E.y, r, r); g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 16; g.strokeStyle = '#FFFFFF'; g.stroke();
-      line(g, E.x - r, E.y, E.x + r, E.y, 6); line(g, E.x, E.y - r, E.x, E.y + r, 6); }
-    // the EXIT door at the back wall
-    const D = FW.HEAD.door; FW.card(c, 'exitDoor', { x: D.x, y: D.y, scale: 1, k: 1, open: o.door || 0, time: t });
+    for (const k of ['eye1', 'eye2']) { const E = FW.HEAD[k], r = 118;
+      g.save(); ell(g, E.x, E.y, r, r); g.clip(); g.drawImage(FILM.cache('fw|head|view', q => { const fc = FW.fakeC(q, 0); FW.front(fc, { youAt: false, mc: false }); }), E.x - r * 1.9, E.y - r * 1.07, r * 3.8, r * 2.14);
+      if (bl > 0.5) { g.fillStyle = '#F2CDB0'; g.fillRect(E.x - r, E.y - r, 2 * r, 2 * r); line(g, E.x - r, E.y + 10, E.x + r, E.y + 10, 5); } g.restore();
+      ell(g, E.x, E.y, r, r); g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 16; g.strokeStyle = '#FFFFFF'; g.stroke(); }
+    const D = FW.HEAD.door; FW.card(c, 'exitDoor', { x: D.x, y: D.y, scale: 0.95, k: 1, open: o.door || 0, time: t });
     return FW.HEAD;
   };
-
-  // ================================================================ crowds: rows of guests behind tables whose heads turn
-  // two rows, back first, front-facing, seated behind long tables. o.lookAt: a point, or fn(role, i, x) -> point; o.pose / o.expr:
-  // a name or fn(role, i); o.mouth: fn(role, i) -> 0..1; o.dy: fn(role, i) px; o.skip: roles left out; o.bg: fn(c) (default the
-  // softened hall); o.tablesOnly.
-  FW.CROWD = [
-    { y: 600, s: 0.5, xs: [250, 560, 870, 1180, 1490, 1780], who: ['g_a', 'mum', 'g_b', 'cousin', 'g_c', 'g_d'] },
-    { y: 880, s: 0.72, xs: [300, 760, 1180, 1620], who: ['friend', 'uncle', 'aunt', 'g_e'] },
-  ];
-  function longTable(g, y, s, x0, x1) {
-    const d = 46 * s; g.beginPath(); g.moveTo(x0, y - d); g.lineTo(x1, y - d); g.lineTo(x1 + 30, y + 8); g.lineTo(x0 - 30, y + 8); g.closePath(); inked(g, HC.cloth, 4.5);
-    rr(g, x0 - 30, y + 8, x1 - x0 + 60, 420 * s, 4); inked(g, HC.cloth, 4.5); g.save(); rr(g, x0 - 30, y + 8, x1 - x0 + 60, 420 * s, 4); g.clip(); g.fillStyle = HC.clothSh; for (let x = x0; x < x1; x += 120) g.fillRect(x + 60, y + 8, 20, 500 * s); g.restore();
-    g.beginPath(); for (let x = x0 - 30; x <= x1 + 30; x += 110) { g.moveTo(x, y + 14); g.quadraticCurveTo(x + 55, y + 60 * s, x + 110, y + 14); } g.lineWidth = 9 * s + 4; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9 * s; g.strokeStyle = HC.gold; g.stroke();
-  }
-  FW.crowd = function (c, o) {
-    o = o || {}; const t = c.t, g = c.g; const skip = new Set(o.skip || []); const out = {};
-    if (o.bg !== false) (o.bg || FW.softHall)(c);
-    FW.CROWD.forEach((row, ri) => {
-      const ys = row.y, s = row.s;
-      FW.behindLine(c, ys - 46 * s + 6, () => row.who.forEach((role, i) => {
-        if (skip.has(role)) return; const x = row.xs[i];
-        const lk = typeof o.lookAt === 'function' ? o.lookAt(role, i + ri * 10, x) : o.lookAt;
-        const pose = typeof o.pose === 'function' ? o.pose(role, i + ri * 10) : (o.pose || 'stand'), expr = typeof o.expr === 'function' ? o.expr(role, i + ri * 10) : (o.expr || 'happy');
-        const fo = { x, y: ys + 0.42 * 800 * s + (o.dy ? o.dy(role, i + ri * 10) : 0), s, face: x < 960 ? 1 : -1, pose, expr, phase: t * 1.3 + i * 0.37 };
-        if (lk) fo.lookAt = lk; if (o.mouth) fo.mouth = o.mouth(role, i + ri * 10); if (o.extra) Object.assign(fo, o.extra(role, i + ri * 10) || {});
-        out[role] = FW.fig(c, role, fo);
-      }));
-      longTable(g, ys, s, 80, W - 80);
-      if (o.onTable) o.onTable(ri, ys, s);
-    });
-    return out;
-  };
+  // the hall softened behind cards: the room from the dance floor with its guests, blurred and veiled (cached)
+  FW.softHall = function (c, veil, blur) { veil = veil == null ? 0.35 : veil; blur = blur == null ? 12 : blur; FW.soften(c, 'hall|' + veil + '|' + blur, q => { const fc = FW.fakeC(q, 0); FW.guests(fc, { plate: false }); }, blur, veil); };
+  FW.softFront = function (c, veil, blur) { veil = veil == null ? 0.35 : veil; blur = blur == null ? 12 : blur; FW.soften(c, 'front|' + veil + '|' + blur, q => { const fc = FW.fakeC(q, 0); FW.front(fc, { youAt: false, mc: false }); }, blur, veil); };
 
   // ================================================================ the 2009 flashback and the kitchen
   // the classroom (the kit's school, o.sepia when it draws it); the frame toned sepia after the figures with FW.sepia
@@ -706,11 +581,11 @@
   };
   // ---- A FEW WORDS = 3, the 3 struck through (o.cross 0..1)
   F.fewWords = function (g, o) {
-    if (!enter(g, o)) return; const w = 1100, h = 330, n = o.n == null ? 3 : o.n, cr = clamp(o.cross || 0, 0, 1);
+    if (!enter(g, o)) return; const w = 1180, h = 330, n = o.n == null ? 3 : o.n, cr = clamp(o.cross || 0, 0, 1);
     shadowRR(g, -w / 2, -h / 2, w, h, 36); rr(g, -w / 2, -h / 2, w, h, 36); inked(g, C.paper, 7);
-    text(g, 'A FEW WORDS', -w / 2 + 70, 8, { size: 96, weight: 900, align: 'left', color: INK, letter: 2 }); text(g, '=', 230, 8, { size: 110, weight: 900, color: C.grey });
-    if (n !== '' && n != null) text(g, String(n), 380, 14, { size: 190, weight: 900, color: C.teal });
-    if (cr > 0) { const e = ease.outCubic(cr); line(g, 300, 90, 300 + 170 * e, 90 - 170 * e, 22, INK); line(g, 300, 90, 300 + 170 * e, 90 - 170 * e, 14, C.red); }
+    text(g, 'A FEW WORDS', -w / 2 + 60, 8, { size: 88, weight: 900, align: 'left', color: INK, letter: 1 }); text(g, '=', 270, 8, { size: 110, weight: 900, color: C.grey });
+    if (n !== '' && n != null) text(g, String(n), 420, 14, { size: 190, weight: 900, color: C.teal });
+    if (cr > 0) { const e = ease.outCubic(cr); line(g, 345, 90, 345 + 160 * e, 90 - 170 * e, 22, INK); line(g, 345, 90, 345 + 160 * e, 90 - 170 * e, 14, C.red); }
   };
   // ---- the endless scroll: a paper scroll unrolling down past the frame (o.len 0..1)
   F.endlessScroll = function (g, o) {
@@ -809,11 +684,8 @@
   };
   // a context for drawing a whole scene into a cache canvas (blurred backdrops, the eye windows)
   FW.fakeC = function (q, t) { const fc = { g: q, t: t || 0, lt: 0, st: 0, sets: {}, after: [], _cam: null, shot: { at: 0 } }; fc.fig = (w, o) => ART.fig(fc, w, o || {}); fc.set = (n, o) => ART.set(fc, n, o || {}); fc.setFront = (n, o) => ART.setFront(fc, n, o || {}); fc.anchor = (s, n, fb) => ART.anchor(s, n, fb, fc); fc.camera = () => { }; fc.reset = () => { }; fc.screen = () => { }; return fc; };
-  // a soft veil and blur of any room (the sincere beats, the end screen), cached
+  // a soft veil and blur of any room (behind cards, the end screen), cached
   FW.soften = function (c, key, draw, blur, veil) { const cv = FILM.cache('fw|soft|' + key, q => { q.filter = `blur(${blur == null ? 10 : blur}px)`; draw(q); q.filter = 'none'; q.fillStyle = `rgba(255,246,230,${veil == null ? 0.35 : veil})`; q.fillRect(0, 0, W, H); }); c.g.drawImage(cv, 0, 0); };
-  FW.softHall = function (c, veil, blur) { FW.soften(c, 'hall|' + (veil == null ? 0.35 : veil) + '|' + (blur == null ? 12 : blur), q => { const fc = FW.fakeC(q, 0); FW.hallScene(fc, { mc: false, you: false, plate: false }); }, blur == null ? 12 : blur, veil); };
-  // the hall without people, blurred (behind crowds, whose own guests are drawn sharp)
-  FW.softRoom = function (c) { FW.soften(c, 'room', q => { const fc = FW.fakeC(q, 0); ART.set(fc, 'weddingHall', {}); }, 14, 0.3); };
   // freeze the frame the timeline showed at t (drained grey), for "Quick pause"
   FW.freeze = function (c, key, at, k) { const cv = FILM.cache('fw|freeze|' + key, q => { FILM.drawShotTime(q, at); }); const g = c.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(cv, 0, 0); g.restore(); if (k > 0) YC.drain(c, k); };
   // a framed inset (a memory beside you at the mic): rect [x, y, w, h] in screen px, its scene drawn by fn() through a camera {x, y, zoom}

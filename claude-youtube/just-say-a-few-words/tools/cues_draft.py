@@ -42,13 +42,16 @@ def at(phrase, near, off=0.0):
     return round(W[i]['t0'] + off, 3)
 
 
-def end_of(phrase, near, off=0.0):
-    """t1 of the last word of `phrase`, the occurrence nearest `near`, plus off"""
+def last(phrase, near, off=0.0):
+    """t0 of the last word of `phrase`, the occurrence nearest `near`, plus off. A cue meant for the breath after a line
+    sits here with p.after_speech: the mix moves it to where the narration's envelope stops (words.json's t1 is only the
+    next word's t0, so it cannot say where a word ends)"""
     p = [re.sub(r"[^a-z0-9']", '', x.lower()) for x in phrase.split()]
     hits = [i for i in range(len(W) - len(p) + 1) if NORM[i:i + len(p)] == p]
     if not hits: raise SystemExit(f'phrase not found: {phrase!r}')
     i = min(hits, key=lambda i: abs(W[i]['t0'] - near))
-    return round(W[i + len(p) - 1]['t1'] + off, 3)
+    if abs(W[i]['t0'] - near) > 4: raise SystemExit(f'{phrase!r} is at {W[i]["t0"]}, not near {near}')
+    return round(W[i + len(p) - 1]['t0'] + off, 3)
 
 
 def main():
@@ -68,19 +71,20 @@ def main():
     bed('music', 0.0, TOTAL, {'mood': 'the score composed in code (audio/score/SCORE.md), played whole'})
 
     # ---- THE CLOCK: its entrance, its tick bed while it runs, its PAUSE badge and its bell ----
-    def clock(t0, run=None, pause=None, bell=None):
+    def clock(t0, run=None, pause=None, bell=None, pause_after=None):
         add('clock_card', t0, CLOCK_X, what='THE CLOCK swings in on its cable')
         if run: bed('clock_tick', run[0], run[1], {'what': 'the clock ticking while it runs'})
-        if pause is not None: add('stamp', pause, CLOCK_X + 0.08, what='the PAUSE badge slams on, the clock freezes')
-        if bell is not None: add('bell', bell, CLOCK_X, what='0:00, a soft bell')
+        if pause is not None: add('stamp', pause, CLOCK_X + 0.08, what='the PAUSE badge slams on, the clock freezes',
+                                  **({'after_speech': pause_after} if pause_after else {}))
+        if bell is not None: add('bell', bell, CLOCK_X, after_speech=0.9, what='0:00, a soft bell')
     clock(at('You have three minutes', 11.28), run=(at('now', 13.56), at('You will see', 15.6)))          # 3:00, "starts now"
     clock(at('Three minutes', 23.7), run=(at('minutes', 23.92, 0.1), at('You stand up', 24.78)))          # 3:00 running
     clock(at('Two minutes 30', 40.42), run=(at('30', 40.82), at('you are holding', 41.68)))               # 2:30
     clock(at('Quick pause', 78.32), pause=at('pause', 78.5))                                               # PAUSED
     clock(at('back to the clock', 86.44), run=(at('clock', 86.98, 0.3), at('Mistake 3', 89.7)))           # running again, into 1:30
-    clock(at('Okay pause the clock', 117.74), pause=end_of('pause the clock', 118.42, 0.1))               # PAUSED, frozen
+    clock(at('Okay pause the clock', 117.74), pause=last('pause the clock', 118.42), pause_after=0.9)               # PAUSED, frozen
     clock(at('Back to the wedding', 179.02), run=(at('the wedding', 179.46), at('zero seconds', 180.38, 0.3)),
-          bell=end_of('zero seconds', 180.38, 0.05))                                                       # running out: 0:00, the bell
+          bell=last('zero seconds', 180.38))                                                       # running out: 0:00, the bell
 
     # ---- Q01 The MC says your name ----
     add('spotlight', at('name', 7.46), 0.62, what='a spotlight swings onto you mid-chew')
@@ -93,16 +97,16 @@ def main():
     add('chair_scrape', at('stand up', 24.88), 0.45, what='you rise; the chair scrapes')
     add('wobble', at('legs forget', 25.92, 0.1), 0.5, what='your legs wobble like jelly')
     add('clap_crowd', at('Everyone claps', 28.38, 0.2), 0.5, what='everyone claps')
-    add('clap_crowd', end_of('so loud', 30.38), 0.5, kind='loud', after_speech=0.3, what='giant clapping hands, sound rings, you flinch')
-    add('stare_sting', end_of('staring at you', 32.44), 0.7, after_speech=0.3, what='the child at the front table, unblinking')
+    add('clap_crowd', last('so loud', 30.38), 0.5, kind='loud', after_speech=0.9, what='giant clapping hands, sound rings, you flinch')
+    add('stare_sting', last('staring at you', 32.44), 0.7, after_speech=0.9, what='the child at the front table, unblinking')
     add('swell', at('so far away', 34.92), 0.5, what='the aisle stretches, the mic stand shrinks into the distance')
     add('pop', at('40 kilometers', 38.4), 0.7, what='the sign: MIC 40 KM')
-    add('mic_feedback', end_of('holding the microphone', 42.02), 0.5, after_speech=0.3, what='you grab the mic: it howls')
+    add('mic_feedback', last('holding the microphone', 42.02), 0.5, after_speech=1.0, what='you grab the mic: it howls')
     add('pop', at("don't worry", 44.02), 0.6, what='the brain holds up a card')
     add('pop', at('then nothing', 49.26), 0.6, what="the brain's card is blank")
-    add('tumbleweed', end_of('Silence', 50.44), 0.7, after_speech=0.4, what='Silence.: a tumbleweed rolls through')
-    add('cricket', end_of('Silence', 50.44, 0.1), 0.3, what='Silence.: a cricket')
-    add('door_shut', end_of('left the building', 52.22), 0.75, after_speech=0.4, what='the brain walks out through an EXIT door; it swings shut')
+    add('tumbleweed', last('Silence', 50.44), 0.7, after_speech=0.9, what='Silence.: a tumbleweed rolls through')
+    add('cricket', last('Silence', 50.44, 0.1), 0.3, after_speech=0.9, what='Silence.: a cricket')
+    add('door_shut', last('left the building', 52.22), 0.75, after_speech=1.0, what='the brain walks out through an EXIT door; it swings shut')
 
     # ---- Q03 Mistake one: copying ----
     add('stamp', at('1', 54.38), 0.5, what='the MISTAKE 1 card')
@@ -138,23 +142,23 @@ def main():
     add('pop', at('Step three', 140.96), 0.7, what='step card 3')
     add('pop', at('by name', 142.62), 0.5, what='name tags')
     add('clap_crowd', at('the crowd wants', 146.08), 0.5, gain_db=-4, what='an applause meter at its peak')
-    add('ding', end_of('whole secret', 148.64), 0.5, after_speech=0.3, what='a small key')
+    add('ding', last('whole secret', 148.64), 0.5, after_speech=0.9, what='a small key')
 
     # ---- Q08 How it sounds ----
     add('spotlight', at('Let me show', 150.5), 0.5, what='back at the mic, calm, the spotlight')
     add('splash', at('water', 155.98), 0.5, what='the phone drops into a sink')
     add('pop', at('one place', 162.48), 0.5, what='a phone holding all the icons')
-    add('crowd_laugh', end_of('one backup', 166.7), 0.5, after_speech=0.3, gain_db=-5, what='the bride and groom laugh and lean together')
+    add('crowd_laugh', last('one backup', 166.7), 0.5, after_speech=0.9, gain_db=-5, what='the bride and groom laugh and lean together')
     add('clink', at('Congratulations', 168.46, 0.3), 0.55, what='you raise a glass')
-    add('crowd_laugh', end_of('enjoy the rice', 169.94), 0.5, after_speech=0.3, what='the guests laugh; the rice steams')
+    add('crowd_laugh', last('enjoy the rice', 169.94), 0.5, after_speech=0.9, what='the guests laugh; the rice steams')
     add('pop', at('50 words', 172.92), 0.4, what='a word counter: 48 WORDS')
     add('clock_tick', at('20 seconds', 174.52), 0.6, what='a stopwatch at 0:20')
     add('stamp', at('early', 177.34), 0.6, what='the EARLY badge')
-    add('clap_crowd', end_of('ended early', 177.1), 0.5, after_speech=0.3, what='applause')
+    add('clap_crowd', last('ended early', 177.1), 0.5, after_speech=0.9, what='applause')
 
     # ---- Q09 Back to the wedding ----
-    add('crowd_laugh', end_of('room laughs', 183.44), 0.5, after_speech=0.3, what='the room laughs')
-    add('cheer', end_of('Someone cheers', 184.88), 0.35, after_speech=0.3, what='Uncle cheers')
+    add('crowd_laugh', last('room laughs', 183.44), 0.5, after_speech=0.9, what='the room laughs')
+    add('cheer', last('Someone cheers', 184.88), 0.35, after_speech=0.9, what='Uncle cheers')
     add('tiny_hello', at('waves at you', 186.52), 0.3, what='the child, now waving')
     add('heartbeat', at('heart pounding', 189.12), 0.5, what='you walk back, a heart thumping in your chest')
     add('chairs', at('sit', 190.18), 0.45, gain_db=-3, what='you sit')

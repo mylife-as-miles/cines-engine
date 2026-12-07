@@ -411,8 +411,10 @@
     }
     if (P && spec) {
       let pose = op.pose || 'stand';
-      if (typeof pose === 'string' && !P.POSES[pose] && NEW_POSES.has(pose)) { ART.placeholders.pose = ART.placeholders.pose || {}; ART.placeholders.pose[pose + ' (engine stand-in)'] = 1; }
-      if (typeof pose === 'string' && !P.POSES[pose]) { const ex = EXTRA[pose] || EXTRA[{ running: 'run', typing: 'type' }[pose]]; pose = ex ? (oo => ex(P, oo)) : (P.POSES[POSE_ALIAS[pose]] ? POSE_ALIAS[pose] : 'stand'); }
+      // the brain's own poses (POV.FEATURES.brainPoses: hold_card, ...) go to the kit by name, never to the engine's human stand-ins
+      const brainPose = spec === 'brain' && typeof pose === 'string' && !!(P.FEATURES && (P.FEATURES.brainPoses || []).includes(pose));
+      if (!brainPose && typeof pose === 'string' && !P.POSES[pose] && NEW_POSES.has(pose)) { ART.placeholders.pose = ART.placeholders.pose || {}; ART.placeholders.pose[pose + ' (engine stand-in)'] = 1; }
+      if (!brainPose && typeof pose === 'string' && !P.POSES[pose]) { const ex = EXTRA[pose] || EXTRA[{ running: 'run', typing: 'type' }[pose]]; pose = ex ? (oo => ex(P, oo)) : (P.POSES[POSE_ALIAS[pose]] ? POSE_ALIAS[pose] : 'stand'); }
       const phase = op.phase != null ? op.phase : op.walk != null ? op.walk / 2 : (op.pose === 'wave' ? t * 1.4 : op.pose === 'clap' ? t * 2.2 : (op.pose === 'swoon' || op.pose === 'sneeze') ? 1 : 0);
       const po = { x: op.x, y: op.y, scale: drawS, facing: op.face, pose, phase, expr: EXPR_ALIAS[op.expr] || op.expr || 'neutral', look: op.look, blink: op.blink, mouth: op.mouth,
         turn: op.turn, nod: op.nod, holding: op.hold, tint: op.tint || null, shadow: op.shadow === false ? null : (op.shadow || (op.y < H + 40 ? 'rgba(140,70,20,0.18)' : null)),
@@ -422,7 +424,7 @@
       if (age && kitAge) po.age = age;
       if (vr && age && kitAge && P.buildWho) { po.age = age; }
       for (const k in op) if (!OWN.has(k) && !(k in po)) po[k] = op[k];
-      if (op.pose && typeof op.pose === 'string' && EXTRA[op.pose] === undefined && !P.POSES[op.pose] && !POSE_ALIAS[op.pose] && !ART._poseWarned[op.pose]) { ART._poseWarned[op.pose] = 1; ART.placeholders.pose = ART.placeholders.pose || {}; ART.placeholders.pose[op.pose] = 1; }
+      if (!brainPose && op.pose && typeof op.pose === 'string' && EXTRA[op.pose] === undefined && !P.POSES[op.pose] && !POSE_ALIAS[op.pose] && !ART._poseWarned[op.pose]) { ART._poseWarned[op.pose] = 1; ART.placeholders.pose = ART.placeholders.pose || {}; ART.placeholders.pose[op.pose] = 1; }
       try { out = P.figure(g, spec, po); } catch (e) { FILM.warn('POV.figure(' + who + '): ' + e.message); out = null; }
     }
     if (!out) { ART.placeholders.fig[who] = 1; placeholderFig(g, who, Object.assign({}, op, { s: drawS })); out = placeholderAnchors(Object.assign({}, op, { s: drawS })); }

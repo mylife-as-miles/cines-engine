@@ -260,27 +260,27 @@
    }
   },
   {
-   "t": 31.7,
+   "t": 30.68,
    "name": "clap_crowd",
    "seq": "Q02",
    "x": 0.5,
-   "word": "Why",
-   "word_t": 31.7,
+   "word": "loud?",
+   "word_t": 30.68,
    "p": {
     "kind": "loud",
-    "after_speech": 0.3,
+    "after_speech": 0.9,
     "what": "giant clapping hands, sound rings, you flinch"
    }
   },
   {
-   "t": 33.88,
+   "t": 33.06,
    "name": "stare_sting",
    "seq": "Q02",
    "x": 0.7,
-   "word": "Why",
-   "word_t": 33.88,
+   "word": "you?",
+   "word_t": 33.06,
    "p": {
-    "after_speech": 0.3,
+    "after_speech": 0.9,
     "what": "the child at the front table, unblinking"
    }
   },
@@ -318,14 +318,14 @@
    }
   },
   {
-   "t": 43.42,
+   "t": 42.44,
    "name": "mic_feedback",
    "seq": "Q02",
    "x": 0.5,
-   "word": "Your",
-   "word_t": 43.42,
+   "word": "microphone.",
+   "word_t": 42.44,
    "p": {
-    "after_speech": 0.3,
+    "after_speech": 1.0,
     "what": "you grab the mic: it howls"
    }
   },
@@ -352,37 +352,38 @@
    }
   },
   {
-   "t": 51.46,
+   "t": 50.44,
    "name": "tumbleweed",
    "seq": "Q02",
    "x": 0.7,
-   "word": "The",
-   "word_t": 51.46,
+   "word": "Silence.",
+   "word_t": 50.44,
    "p": {
-    "after_speech": 0.4,
+    "after_speech": 0.9,
     "what": "Silence.: a tumbleweed rolls through"
    }
   },
   {
-   "t": 51.56,
+   "t": 50.54,
    "name": "cricket",
    "seq": "Q02",
    "x": 0.3,
-   "word": "brain",
-   "word_t": 51.62,
+   "word": "Silence.",
+   "word_t": 50.44,
    "p": {
+    "after_speech": 0.9,
     "what": "Silence.: a cricket"
    }
   },
   {
-   "t": 54.16,
+   "t": 52.74,
    "name": "door_shut",
    "seq": "Q02",
    "x": 0.75,
-   "word": "Mistake",
-   "word_t": 54.22,
+   "word": "building.",
+   "word_t": 52.74,
    "p": {
-    "after_speech": 0.4,
+    "after_speech": 1.0,
     "what": "the brain walks out through an EXIT door; it swings shut"
    }
   },
@@ -607,14 +608,15 @@
    }
   },
   {
-   "t": 119.74,
+   "t": 118.82,
    "name": "stamp",
    "seq": "Q07",
    "x": 0.58,
-   "word": "Here",
-   "word_t": 119.64,
+   "word": "clock.",
+   "word_t": 118.82,
    "p": {
-    "what": "the PAUSE badge slams on, the clock freezes"
+    "what": "the PAUSE badge slams on, the clock freezes",
+    "after_speech": 0.9
    }
   },
   {
@@ -762,14 +764,14 @@
    }
   },
   {
-   "t": 150.5,
+   "t": 148.78,
    "name": "ding",
-   "seq": "Q08",
+   "seq": "Q07",
    "x": 0.5,
-   "word": "Let",
-   "word_t": 150.5,
+   "word": "secret.",
+   "word_t": 148.78,
    "p": {
-    "after_speech": 0.3,
+    "after_speech": 0.9,
     "what": "a small key"
    }
   },
@@ -807,14 +809,14 @@
    }
   },
   {
-   "t": 168.46,
+   "t": 166.96,
    "name": "crowd_laugh",
    "seq": "Q08",
    "x": 0.5,
-   "word": "Congratulations,",
-   "word_t": 168.46,
+   "word": "backup.",
+   "word_t": 166.96,
    "p": {
-    "after_speech": 0.3,
+    "after_speech": 0.9,
     "gain_db": -5,
     "what": "the bride and groom laugh and lean together"
    }
@@ -831,14 +833,14 @@
    }
   },
   {
-   "t": 172.04,
+   "t": 170.52,
    "name": "crowd_laugh",
    "seq": "Q08",
    "x": 0.5,
-   "word": "That",
-   "word_t": 172.04,
+   "word": "rice.",
+   "word_t": 170.52,
    "p": {
-    "after_speech": 0.3,
+    "after_speech": 0.9,
     "what": "the guests laugh; the rice steams"
    }
   },
@@ -876,6 +878,18 @@
    }
   },
   {
+   "t": 177.34,
+   "name": "clap_crowd",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "early.",
+   "word_t": 177.34,
+   "p": {
+    "after_speech": 0.9,
+    "what": "applause"
+   }
+  },
+  {
    "t": 179.02,
    "name": "clock_card",
    "seq": "Q09",
@@ -887,49 +901,38 @@
    }
   },
   {
-   "t": 179.02,
-   "name": "clap_crowd",
-   "seq": "Q09",
-   "x": 0.5,
-   "word": "Back",
-   "word_t": 179.02,
-   "p": {
-    "after_speech": 0.3,
-    "what": "applause"
-   }
-  },
-  {
-   "t": 181.81,
+   "t": 180.7,
    "name": "bell",
    "seq": "Q09",
    "x": 0.5,
-   "word": "You",
-   "word_t": 181.76,
+   "word": "seconds.",
+   "word_t": 180.7,
    "p": {
+    "after_speech": 0.9,
     "what": "0:00, a soft bell"
    }
   },
   {
-   "t": 184.88,
+   "t": 183.72,
    "name": "crowd_laugh",
    "seq": "Q09",
    "x": 0.5,
-   "word": "Someone",
-   "word_t": 184.88,
+   "word": "laughs.",
+   "word_t": 183.72,
    "p": {
-    "after_speech": 0.3,
+    "after_speech": 0.9,
     "what": "the room laughs"
    }
   },
   {
-   "t": 185.88,
+   "t": 185.12,
    "name": "cheer",
    "seq": "Q09",
    "x": 0.35,
-   "word": "A",
-   "word_t": 185.88,
+   "word": "cheers.",
+   "word_t": 185.12,
    "p": {
-    "after_speech": 0.3,
+    "after_speech": 0.9,
     "what": "Uncle cheers"
    }
   },

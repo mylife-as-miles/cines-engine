@@ -9777,6 +9777,362 @@
     SETS.partyFront = function (g, o) { return o && o.wedding ? SETS.weddingHallFront(g, o) : paF(g, o); }; }
   SETS.weddingCake = (g, x, y, s, o) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; const r = whCake(g, x, y, s || 1, o || {}); g.restore(); return r; };
 
+  // ---------------------------------------------------------------- SEPIA (the 2009 flashback)
+  // fwTone: the hue and saturation of an opaque area become sepia (its luminosity is kept) and the blacks fade a little; k 0..1.
+  function fwTone(g, k, x, y, w, h) {
+    k = clamp(k); if (!(k > 0)) return;
+    g.save(); g.globalCompositeOperation = 'color'; g.globalAlpha = k; g.fillStyle = FW.sepia; g.fillRect(x, y, w, h);
+    g.globalCompositeOperation = 'screen'; g.globalAlpha = 1; g.fillStyle = 'rgba(92,58,26,' + (0.42 * k).toFixed(3) + ')'; g.fillRect(x, y, w, h); g.restore();
+  }
+  // fwToneDraw: draw() toned sepia without touching what is around it (a scratch canvas carries the drawing's alpha); for cached layers
+  function fwToneDraw(g, k, draw) {
+    const m = g.getTransform(), cw = g.canvas.width, ch = g.canvas.height, T = mkCanvas(cw, ch), tg = T.getContext('2d');
+    tg.setTransform(m); tg.lineJoin = 'round'; tg.lineCap = 'round'; draw(tg); tg.setTransform(1, 0, 0, 1, 0, 0);
+    const T2 = mkCanvas(cw, ch), t2 = T2.getContext('2d'); t2.drawImage(T, 0, 0); fwTone(t2, k, 0, 0, cw, ch);
+    t2.globalCompositeOperation = 'destination-in'; t2.drawImage(T, 0, 0);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(T2, 0, 0); g.restore();
+  }
+  // SETS.sepiaWash(g, k, o): tone everything drawn so far sepia (the whole canvas, in device pixels; o.rect {x, y, w, h} in the caller's
+  // coordinates instead), with a soft brown vignette (o.vignette false: none). Call it after the figures of a flashback shot.
+  SETS.sepiaWash = function (g, k, o) {
+    k = k == null ? 1 : clamp(+k); o = o || {}; if (!(k > 0)) return;
+    g.save();
+    if (o.rect) { fwTone(g, k, o.rect.x, o.rect.y, o.rect.w, o.rect.h); g.restore(); return; }
+    const cw = g.canvas ? g.canvas.width : W, ch = g.canvas ? g.canvas.height : H;
+    g.setTransform(1, 0, 0, 1, 0, 0); fwTone(g, k, 0, 0, cw, ch);
+    if (o.vignette !== false) {
+      const gr = g.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.38, cw / 2, ch / 2, Math.hypot(cw, ch) * 0.56);
+      gr.addColorStop(0, 'rgba(70,40,16,0)'); gr.addColorStop(1, 'rgba(70,40,16,' + (0.5 * k).toFixed(3) + ')'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch);
+    }
+    g.restore();
+  };
+  // school {sepia: true | 0..1}: the classroom toned sepia (cached; the clock's hands too); result.sepia = k, result.tint for figures.
+  // schoolFront {sepia}: the front desk toned the same. Without sepia both draw exactly as before.
+  { const schoolOld = SETS.school, schoolFrontOld = SETS.schoolFront;
+    const sepK = (o) => (o && o.sepia ? Math.round((o.sepia === true ? 1 : clamp(+o.sepia)) * 10) / 10 : 0);
+    const TINT = '#D9C29E';
+    SETS.school = function (g, o) {
+      const k = sepK(o); if (!(k > 0)) return schoolOld(g, o);
+      const xf = camXf(o.cam);
+      if (o.view === 'board' || o.view === 'stage') { const r = schoolOld(g, o); live(g, xf, (g2) => fwTone(g2, k, 0, 0, W, H)); return Object.assign(r, { tint: TINT, sepia: k }); }
+      blit(g, xf, layer('school|class|' + (o.sky || 'day') + '|sepia' + k, devRes(g, xf), (lg) => { classStatic(lg, o); fwTone(lg, k, 0, 0, W, H); }));
+      live(g, xf, (g2) => { clockHands(g2, 690, 80, 46, o.clock != null ? o.clock : 10.4); clipDo(g2, () => ellP(g2, 690, 80, 50, 50), () => fwTone(g2, k, 630, 20, 120, 120)); });
+      return result(xf, classAnchors(), 985, SC.FY, { tint: TINT, sepia: k });
+    };
+    SETS.schoolFront = function (g, o) {
+      const k = sepK(o); if (!(k > 0) || o.view === 'board' || o.view === 'stage') return schoolFrontOld(g, o);
+      const xf = camXf(o.cam);
+      if (o.desk !== false) blit(g, xf, layer('schoolFront|sepia' + k, devRes(g, xf), (lg) => fwToneDraw(lg, k, (tg) => schoolDesk(tg, DESK2[0], DESK2[1], DESK2[2], true))), null, { x: 1400, y: 500, w: 520, h: 540 });
+      return result(xf, classAnchors(), 985, SC.FY, { tint: TINT, sepia: k });
+    };
+  }
+
+  // ---------------------------------------------------------------- DESERT ROAD (it feels like 40 kilometres)
+  // SETS.desertRoad(g, o): a straight two-lane road to a hazy horizon across flat sand, telegraph poles on the left, low dunes, a white sun,
+  // a green road sign on the right (o.sign: its lines, default ['MIC', '40 KM']; o.km: just the number), and a tiny mic stand glinting where
+  // the road meets the sky (o.mic false: none). o.time: heat shimmer along the horizon, a mirage on the road, the glint. o.cam.
+  // Anchors: near, mid, far (on the road, walking away), left, center, right, sign (the board's centre), signFoot, mic (the tiny stand's
+  // foot). result.roadAt(u, X): a point on the road, u 0 (near, Z 1.5) to 1 (far, Z 12), X across (default -150: the left lane), for a trudge.
+  // SETS.desertRoadFront: nothing stands in front (returns the same result).
+  const DR = { HY: 470, D: 800, RW: 900, sand: '#F3C690', sandFar: '#F7DDB6', sandNear: '#EDB47A', road: '#6E6568', roadFar: '#A2969A', shoulder: '#E3AD77',
+    line: '#F6D77E', edge: '#F7EBD3', pole: '#9A6A47', poleSh: '#7A5136', dune: '#F1C79C', duneSh: '#E6B282', sign: '#2E8C7E', signSh: '#257063', post: '#AEB5BB', postSh: '#8E979E' };
+  const drX = (X, Z) => 960 + X / Z, drY = (Y, Z) => DR.HY + (DR.D - Y) / Z;
+  const DR_SIGN = { X: 1210, Z: 1.9, w: 1000, h: 560, lift: 760 };
+  function drSignBoard() { const Z = DR_SIGN.Z, cx = drX(DR_SIGN.X, Z), w = DR_SIGN.w / Z, h = DR_SIGN.h / Z, y1 = drY(DR_SIGN.lift, Z); return { cx, w, h, y0: y1 - h, y1, s: 1 / Z }; }
+  function drStatic(g, o) {
+    const HY = DR.HY;
+    // the sky, the sun, the haze along the horizon
+    const sk = g.createLinearGradient(0, 0, 0, HY + 10); sk.addColorStop(0, '#86CADB'); sk.addColorStop(0.6, '#CDE8E0'); sk.addColorStop(1, '#FFE8C0');
+    g.fillStyle = sk; g.fillRect(0, 0, W, HY + 12);
+    softEll(g, 1480, 150, 340, 340, 'rgba(255,246,214,0.7)'); softEll(g, 1480, 150, 170, 170, 'rgba(255,252,236,0.9)');
+    ellP(g, 1480, 150, 84, 84); g.fillStyle = '#FFFCEE'; g.fill();
+    // low dunes along the horizon (one skyline, so one clean outline), kept clear of the vanishing point
+    const humps = [[60, 300, 58], [380, 240, 40], [640, 200, 24], [1290, 230, 28], [1580, 280, 52], [1860, 230, 40]];
+    const sky = (x) => { let h = 0; for (const [cx, hw, hh] of humps) { const u = (x - cx) / hw; if (Math.abs(u) < 1) h = Math.max(h, hh * Math.pow(1 - u * u, 1.5)); } return HY - h; };
+    g.beginPath(); g.moveTo(-10, HY + 2); for (let x = -10; x <= W + 10; x += 6) g.lineTo(x, sky(x)); g.lineTo(W + 10, HY + 2); g.closePath();
+    g.fillStyle = DR.dune; g.fill();
+    clipDo(g, () => { g.beginPath(); g.moveTo(-10, HY + 2); for (let x = -10; x <= W + 10; x += 6) g.lineTo(x, sky(x)); g.lineTo(W + 10, HY + 2); g.closePath(); }, () => {
+      for (const [cx, hw, hh] of humps) { g.beginPath(); g.moveTo(cx + hw * 0.05, HY - hh); g.quadraticCurveTo(cx + hw * 0.45, HY - hh * 0.5, cx + hw, HY + 2); g.lineTo(cx + hw * 0.2, HY + 2); g.closePath(); g.fillStyle = DR.duneSh; g.fill(); }
+    });
+    g.beginPath(); for (let x = -10; x <= W + 10; x += 6) { const y = sky(x); if (x === -10) g.moveTo(x, y); else g.lineTo(x, y); } g.lineWidth = LW.detail; g.strokeStyle = rgba(INK, 0.55); g.stroke();
+    // the sand: lighter into the distance, a few ripples, stones and dry tufts (fewer near the road)
+    const sd = g.createLinearGradient(0, HY, 0, H); sd.addColorStop(0, DR.sandFar); sd.addColorStop(0.3, DR.sand); sd.addColorStop(1, DR.sandNear);
+    g.fillStyle = sd; g.fillRect(0, HY, W, H - HY);
+    line(g, 0, HY, W, HY, LW.detail, rgba(INK, 0.4));
+    const r = rng(41);
+    g.strokeStyle = 'rgba(190,120,60,0.35)'; g.lineCap = 'round';
+    for (let i = 0; i < 46; i++) {
+      const Z = 1.3 + Math.pow(r(), 1.6) * 16, X = (r() * 2 - 1) * 5600; if (Math.abs(X) < DR.RW + 260) continue;
+      const x = drX(X, Z), y = drY(0, Z), w = (400 + r() * 700) / Z; g.lineWidth = Math.max(1.5, 7 / Z);
+      g.beginPath(); g.moveTo(x - w / 2, y); g.quadraticCurveTo(x, y - 40 / Z, x + w / 2, y + 6 / Z); g.stroke();
+    }
+    for (let i = 0; i < 26; i++) {
+      const Z = 1.35 + Math.pow(r(), 1.4) * 9, X = (r() < 0.5 ? -1 : 1) * (DR.RW + 300 + r() * 2600), x = drX(X, Z), y = drY(0, Z), s = 1 / Z;
+      if (x < -60 || x > W + 60) continue;
+      if (r() < 0.55) {   // a stone
+        const rw = (60 + r() * 90) * s, rh = rw * (0.45 + r() * 0.2);
+        softEll(g, x + rw * 0.2, y + 2 * s, rw * 1.1, rh * 0.3, 'rgba(150,90,40,0.3)');
+        shape(g, () => { g.beginPath(); g.moveTo(x - rw, y); g.quadraticCurveTo(x - rw * 0.9, y - rh, x - rw * 0.1, y - rh); g.quadraticCurveTo(x + rw * 0.8, y - rh * 0.9, x + rw, y); g.closePath(); }, '#D9A378', Math.max(1.5, LW.small * s * 1.2), '#C48C62', () => rectP(g, x + rw * 0.1, y - rh, rw, rh));
+      } else {               // a dry tuft
+        g.strokeStyle = '#B7894F'; g.lineWidth = Math.max(1.5, 7 * s);
+        g.beginPath(); for (let j = -3; j <= 3; j++) { g.moveTo(x + j * 8 * s, y); g.quadraticCurveTo(x + j * 14 * s, y - 50 * s, x + j * 26 * s, y - (70 + Math.abs(j) * -6) * s); } g.stroke();
+      }
+    }
+    // the road: a packed shoulder, the asphalt (hazier far off), its edges, the edge lines and the centre dashes
+    const Zn = DR.D / (H - HY + 30), Zf = 600;
+    const quad = (X0, X1) => polyP(g, [drX(X0, Zn), drY(0, Zn), drX(X1, Zn), drY(0, Zn), drX(X1, Zf), drY(0, Zf), drX(X0, Zf), drY(0, Zf)]);
+    quad(-DR.RW - 170, DR.RW + 170); g.fillStyle = DR.shoulder; g.fill();
+    const rg = g.createLinearGradient(0, H, 0, HY); rg.addColorStop(0, DR.road); rg.addColorStop(0.75, '#80767A'); rg.addColorStop(1, DR.roadFar);
+    quad(-DR.RW, DR.RW); g.fillStyle = rg; g.fill();
+    clipDo(g, () => quad(-DR.RW, DR.RW), () => {   // sun-bleached patches and a few cracks
+      const rr = rng(77);
+      for (let i = 0; i < 9; i++) { const Z = 1.4 + rr() * 5, X = (rr() * 2 - 1) * 700, x = drX(X, Z), y = drY(0, Z); softEll(g, x, y, 300 / Z, 40 / Z, 'rgba(255,240,220,0.10)'); }
+      g.strokeStyle = 'rgba(40,30,35,0.35)'; g.lineWidth = 3;
+      for (let i = 0; i < 6; i++) { const Z = 1.35 + rr() * 2.5, X = (rr() * 2 - 1) * 760, x = drX(X, Z), y = drY(0, Z); g.beginPath(); g.moveTo(x, y); g.lineTo(x + 40 / Z, y - 8 / Z); g.lineTo(x + 70 / Z, y + 4 / Z); g.lineTo(x + 120 / Z, y - 4 / Z); g.stroke(); }
+    });
+    for (const sx of [-1, 1]) { line(g, drX(sx * DR.RW, Zn), drY(0, Zn), drX(sx * DR.RW, Zf), drY(0, Zf), LW.small, rgba(INK, 0.8)); }
+    for (const sx of [-1, 1]) { polyP(g, [drX(sx * (DR.RW - 80), Zn), drY(0, Zn), drX(sx * (DR.RW - 44), Zn), drY(0, Zn), drX(sx * (DR.RW - 44), Zf), drY(0, Zf), drX(sx * (DR.RW - 80), Zf), drY(0, Zf)]); g.fillStyle = DR.edge; g.fill(); }
+    for (let Z0 = Zn - 0.3; Z0 < 70; Z0 += 1.8) {
+      const Z1 = Z0 + 0.9; polyP(g, [drX(-26, Z0), drY(0, Z0), drX(26, Z0), drY(0, Z0), drX(26, Z1), drY(0, Z1), drX(-26, Z1), drY(0, Z1)]); g.fillStyle = DR.line; g.fill();
+      if (Z0 < 6) { g.lineWidth = Math.max(1, 3 / Z0); g.strokeStyle = rgba(INK, 0.5); g.stroke(); }
+    }
+    // telegraph poles down the left, wires sagging between them
+    const poles = []; for (let Z = 2.0; Z < 60; Z *= 1.32) poles.push(Z);
+    const PX = -1400, PH = 2700, top = (Z) => ({ x: drX(PX, Z), y: drY(PH - 180, Z) });
+    g.lineCap = 'round';
+    for (let i = poles.length - 1; i >= 0; i--) {
+      const Z = poles[i], s = 1 / Z, x = drX(PX, Z), yb = drY(0, Z), yt = drY(PH, Z);
+      if (i < poles.length - 1) for (const dx of [-240, 0, 240]) {
+        const a = { x: drX(PX + dx, Z), y: drY(PH - 200, Z) }, Zb = poles[i + 1], b = { x: drX(PX + dx, Zb), y: drY(PH - 200, Zb) };
+        g.beginPath(); g.moveTo(a.x, a.y); g.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + 160 / ((Z + Zb) / 2), b.x, b.y); g.lineWidth = Math.max(1.2, 6 * s); g.strokeStyle = 'rgba(60,45,40,0.75)'; g.stroke();
+      }
+      softEll(g, x + 20 * s, yb, 90 * s, 14 * s, 'rgba(150,90,40,0.3)');
+      shape(g, () => rrP(g, x - 34 * s, yt, 68 * s, yb - yt, 14 * s), DR.pole, Math.max(1.2, LW.small * s * 1.4), DR.poleSh, () => rectP(g, x + 8 * s, yt, 30 * s, yb - yt));
+      shape(g, () => rrP(g, x - 300 * s, drY(PH - 230, Z), 600 * s, 50 * s, 10 * s), DR.pole, Math.max(1.2, LW.small * s * 1.4), DR.poleSh);
+      for (const dx of [-240, 0, 240]) { ellP(g, drX(PX + dx, Z), drY(PH - 200, Z) - 16 * s, 18 * s, 22 * s); paint(g, '#E9E2D4', Math.max(1, LW.detail * s)); }
+    }
+    // the sign, on two posts on the right shoulder
+    const B = drSignBoard(), ps = B.s, lines = o.sign ? [].concat(o.sign).map(String) : ['MIC', (o.km != null ? o.km : 40) + ' KM'];
+    for (const dx of [-0.3, 0.3]) {
+      const px = B.cx + dx * B.w, yb = drY(0, DR_SIGN.Z);
+      softEll(g, px + 30 * ps, yb, 80 * ps, 14 * ps, 'rgba(150,90,40,0.3)');
+      shape(g, () => rrP(g, px - 22 * ps, B.y0 + 40 * ps, 44 * ps, yb - B.y0 - 40 * ps, 10 * ps), DR.post, LW.small, DR.postSh, () => rectP(g, px + 4 * ps, B.y0, 18 * ps, yb - B.y0));
+    }
+    cardShadow(g, () => rrP(g, B.cx - B.w / 2, B.y0, B.w, B.h, 26 * ps), 8, 12, 0.22);
+    shape(g, () => rrP(g, B.cx - B.w / 2, B.y0, B.w, B.h, 26 * ps), DR.sign, LW.frame, DR.signSh, () => rectP(g, B.cx - B.w / 2, B.y1 - 30 * ps, B.w, 30 * ps));
+    rrP(g, B.cx - B.w / 2 + 16 * ps, B.y0 + 16 * ps, B.w - 32 * ps, B.h - 32 * ps, 16 * ps); paint(g, null, 7, '#F7F1E3');
+    const n = lines.length, fpx = Math.min(112, (B.h - 70) / n / 1.02), lh = fpx * 1.02;
+    lines.forEach((ln, i) => {
+      const yy = B.y0 + B.h / 2 + (i - (n - 1) / 2) * lh + fpx * 0.04, isMic = /^MIC\b/.test(ln) && i === 0;
+      const tw = ycMeasure(g, ln, fpx, 1000) + 4 * ln.length, ox = isMic ? 40 : 0;
+      spaced(g, 4); ycText(g, ln, B.cx + ox + 2, yy, fpx, 1000, '#F7F1E3'); spaced(g, 0);
+      if (isMic) micGlyph(g, B.cx + ox - tw / 2 - 52, yy - 4, 2.1, '#F7F1E3');
+    });
+    // the tiny mic stand where the road meets the sky
+    if (o.mic !== false) whMicStand(g, 960, drY(0, 34), 0.05);
+  }
+  function drAnchors() {
+    const P = (X, Z, ex) => Object.assign({ x: drX(X, Z), y: drY(0, Z), s: 1 / Z }, ex || {}), B = drSignBoard();
+    return { near: P(-160, 1.55, { facing: 1 }), mid: P(-130, 2.6), far: P(-90, 6), left: P(-520, 1.6), center: P(0, 1.6), right: P(520, 1.6),
+      sign: { x: B.cx, y: (B.y0 + B.y1) / 2, s: B.s, w: B.w, h: B.h }, signFoot: P(DR_SIGN.X, DR_SIGN.Z), mic: P(0, 34, { s: 0.05 }) };
+  }
+  SETS.desertRoad = function (g, o) {
+    o = o || {}; refresh(); const xf = camXf(o.cam), time = o.time != null ? o.time : (o.t || 0);
+    const key = 'desertRoad|' + (o.sign ? [].concat(o.sign).join('/') : (o.km != null ? o.km : 40)) + '|' + (o.mic === false ? 'n' : 'm');
+    const c = layer(key, devRes(g, xf), (lg) => drStatic(lg, o)), res = c.width / W;
+    blit(g, xf, c);
+    if (o.shimmer !== false) live(g, xf, (g2) => {
+      // heat shimmer: thin slices of the horizon band slide sideways
+      for (let y = DR.HY - 40; y < DR.HY + 44; y += 2) {
+        const f = clamp(1 - Math.abs(y + 1 - DR.HY) / 42); if (f <= 0) continue;
+        const dx = (Math.sin(y * 0.31 + time * 6.1) * 1.6 + Math.sin(y * 0.11 - time * 2.7) * 0.9) * f * f / xf.z;
+        g2.drawImage(c, 0, Math.round(y * res), c.width, Math.round(2 * res), dx, y, W, 2);
+      }
+      // the mirage: a silver sheen on the far road
+      const Zn = 9, Zf = 40, pu = 0.55 + 0.45 * Math.sin(time * 1.7);
+      clipDo(g2, () => polyP(g2, [drX(-DR.RW, Zn), drY(0, Zn), drX(DR.RW, Zn), drY(0, Zn), drX(DR.RW, Zf), drY(0, Zf), drX(-DR.RW, Zf), drY(0, Zf)]), () => {
+        const gr = g2.createLinearGradient(0, drY(0, Zf), 0, drY(0, Zn)); gr.addColorStop(0, 'rgba(214,236,244,' + (0.75 * pu).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(214,236,244,0)');
+        g2.fillStyle = gr; g2.fillRect(0, drY(0, Zf) - 2, W, drY(0, Zn) - drY(0, Zf) + 4);
+      });
+      if (o.mic !== false) { const tw = 0.5 + 0.5 * Math.sin(time * 4.1); sparkle(g2, 966, drY(0, 34) - 40, 6 + 7 * tw, '#FFFFFF', time * 0.6); }
+    });
+    const A = drAnchors();
+    const roadAt = (u, X) => { const Z = lerp(1.5, 12, clamp(u)), XX = X == null ? -150 : X; return { x: drX(XX, Z) * xf.z + xf.ox, y: drY(0, Z) * xf.z + xf.oy, s: xf.z / Z, face: 1 }; };
+    return result(xf, A, drY(0, 1.6), DR.HY, { roadAt });
+  };
+  SETS.desertRoadFront = function (g, o) { o = o || {}; const xf = camXf(o.cam); return result(xf, drAnchors(), drY(0, 1.6), DR.HY); };
+
+  // ---------------------------------------------------------------- KITCHEN SINK (last week my phone fell into water)
+  // SETS.kitchen(g, {sink: true}) (or view 'sink'; also SETS.kitchenSink): a bright fitted kitchen seen across an island with a steel sink
+  // full of soapy water: a window over the back counter, upper cupboards, two pendant lamps. You stand BEHIND the island (anchor you: the
+  // feet, hidden by it), between kitchen and kitchenFront. SETS.kitchenFront(g, {sink: true, splash, from, phone, time}): the island,
+  // the sink and its tap, then the phone: o.splash 0..1 (0-0.32 it falls from o.from (default the anchor phoneFrom, your hand) turning
+  // over; at 0.32 it hits: a crown of water, flying drops that land on the worktop, rings spreading, the phone sinking under the water
+  // with a few bubbles). o.phone false: no phone. o.time: the water's sheen and a drip from the tap. Anchors: you, phoneFrom, splash
+  // (where it lands), sink, tap, left, center, right. Without sink/view 'sink', kitchen and kitchenFront draw the older kitchen as before.
+  const KS = { wall: '#F6E4C6', wallSh: '#EAD2AE', tile: '#FDF6EA', tileLine: '#E3D2B4', cab: '#3A8594', cabSh: '#2F7280', upper: '#F4ECE0', upperSh: '#E3D7C6',
+    top: '#EFE8DE', topSh: '#DCD2C4', edge: '#CFC4B5', steel: '#C9D1D7', steelSh: '#AAB4BC', deep: '#8F9AA3', water: '#A6D8E6', waterSh: '#8CC7D9', floor: '#D9A070' };
+  const KS_S = { x: 930, yb: 654, yf: 718, wb: 480, wf: 540, lip: 22 };   // the basin's opening: centre, back and front edges, widths, back wall
+  const KS_HIT = { x: 960, y: 694 }, KS_FROM = { x: 1050, y: 452 };
+  function ksOpening(g, inset) { const i = inset || 0, S = KS_S; polyP(g, [S.x - S.wb / 2 + i, S.yb + i * 0.4, S.x + S.wb / 2 - i, S.yb + i * 0.4, S.x + S.wf / 2 - i, S.yf - i * 0.4, S.x - S.wf / 2 + i, S.yf - i * 0.4]); }
+  function ksWater(g) { const S = KS_S; polyP(g, [S.x - S.wb / 2 + 10, S.yb + S.lip, S.x + S.wb / 2 - 10, S.yb + S.lip, S.x + S.wf / 2 - 8, S.yf - 6, S.x - S.wf / 2 + 8, S.yf - 6]); }
+  function ksBack(g) {
+    // the wall, the tiled splashback, upper cupboards, the window, the back counter
+    rectP(g, 0, 0, W, 700); paint(g, KS.wall, 0);
+    wallBand(g, KS.wall, KS.wallSh, [0, 0, W, 330], [-20, 90, 700, 20, 1300, 20, W + 20, 90]);
+    rectP(g, 0, 330, W, 230); paint(g, KS.tile, 0);
+    g.strokeStyle = KS.tileLine; g.lineWidth = 2.5; g.beginPath();
+    for (let y = 330, row = 0; y <= 560; y += 46, row++) { g.moveTo(0, y); g.lineTo(W, y); for (let x = (row % 2) * 46; x < W; x += 92) { g.moveTo(x, y); g.lineTo(x, Math.min(560, y + 46)); } } g.stroke();
+    line(g, 0, 330, W, 330, LW.small);
+    // window (left of centre): a plain white frame, a day sky, a plant on the sill
+    const wx = 300, wy = 70, ww = 470, wh = 380;
+    shape(g, () => rectP(g, wx - 22, wy - 22, ww + 44, wh + 44), '#FFFDF8', LW.big, '#EEE7DB', () => rectP(g, wx + ww, wy - 22, 22, wh + 44));
+    clipDo(g, () => rectP(g, wx, wy, ww, wh), () => sky(g, wx, wy, ww, wh, 'day', 13));
+    rectP(g, wx, wy, ww, wh); paint(g, null, LW.small);
+    shape(g, () => rectP(g, wx + ww / 2 - 8, wy, 16, wh), '#FFFDF8', LW.small); shape(g, () => rectP(g, wx, wy + wh * 0.42 - 8, ww, 16), '#FFFDF8', LW.small);
+    shape(g, () => rrP(g, wx - 40, wy + wh + 8, ww + 80, 26, 6), '#FFFDF8', LW.small, '#EEE7DB', () => rectP(g, wx - 40, wy + wh + 24, ww + 80, 10));
+    plant(g, wx + 90, wy + wh + 10, 0.42, { pot: '#E9845A', potSh: '#D06F48' });
+    // upper cupboards to the right
+    for (let i = 0; i < 3; i++) {
+      const x0 = 1240 + i * 226; shape(g, () => rrP(g, x0, 40, 214, 270, 8), KS.upper, LW.small, KS.upperSh, () => rectP(g, x0, 280, 214, 30));
+      rrP(g, x0 + 18, 58, 178, 234, 6); paint(g, null, 2.5, rgba(INK, 0.3)); shape(g, () => rrP(g, x0 + (i % 2 ? 22 : 170), 230, 12, 48, 6), '#B9C0C6', LW.detail);
+    }
+    shape(g, () => rectP(g, 1220, 22, W - 1200, 22), KS.upperSh, LW.small);
+    // the back counter: worktop, drawers; a kettle, a jar of spoons, a chopping board
+    shape(g, () => rectP(g, -10, 546, W + 20, 22), KS.top, LW.small, KS.topSh, () => rectP(g, -10, 560, W + 20, 8));
+    rectP(g, -10, 568, W + 20, 140); paint(g, KS.cab, LW.small);
+    for (let x = 30; x < W; x += 300) { rrP(g, x, 586, 280, 110, 6); paint(g, null, 2.5, rgba(INK, 0.35)); shape(g, () => rrP(g, x + 110, 604, 60, 12, 6), '#B9C0C6', LW.detail); }
+    g.save(); g.translate(1560, 546); shape(g, () => { g.beginPath(); g.moveTo(-70, 0); g.lineTo(-60, -120); g.quadraticCurveTo(0, -150, 60, -120); g.lineTo(70, 0); g.closePath(); }, '#E9845A', LW.small, '#D06F48', () => rectP(g, 20, -150, 60, 160));
+    g.beginPath(); g.moveTo(-58, -110); g.quadraticCurveTo(-110, -100, -96, -60); g.lineWidth = 12 + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = 12; g.strokeStyle = '#D06F48'; g.stroke();
+    shape(g, () => rrP(g, -30, -160, 60, 22, 10), '#2F4F5E', LW.detail); g.restore();
+    shape(g, () => rrP(g, 1760, 440, 90, 106, 14), '#FFFDF8', LW.small, '#EEE7DB', () => rectP(g, 1820, 440, 30, 106));
+    for (const [dx, a] of [[-18, -0.2], [6, 0.05], [26, 0.25]]) { g.save(); g.translate(1805 + dx, 446); g.rotate(a); shape(g, () => rrP(g, -6, -110, 12, 110, 6), '#B9C0C6', LW.detail); shape(g, () => { g.beginPath(); g.ellipse(0, -118, 16, 22, 0, 0, TAU); }, '#C98A55', LW.detail); g.restore(); }
+    g.save(); g.translate(120, 546); g.rotate(-0.12); shape(g, () => rrP(g, -60, -220, 120, 220, 20), '#D9A06A', LW.small, '#C48B5E', () => rectP(g, 20, -220, 40, 220)); ellP(g, 0, -190, 12, 12); paint(g, KS.wall, LW.detail); g.restore();
+    // pendant lamps
+    for (const px of [560, 1400]) {
+      line(g, px, -10, px, 112, 4, INK);
+      shape(g, () => { g.beginPath(); g.moveTo(px - 26, 112); g.lineTo(px + 26, 112); g.lineTo(px + 74, 178); g.lineTo(px - 74, 178); g.closePath(); }, '#2F4F5E', LW.small, '#284452', () => rectP(g, px + 20, 100, 60, 90));
+      ellP(g, px, 180, 30, 8); g.fillStyle = '#FFF4C8'; g.fill(); softEll(g, px, 200, 120, 50, 'rgba(255,240,190,0.4)');
+    }
+    // the floor (mostly under the island)
+    rectP(g, 0, 700, W, H - 700); paint(g, KS.floor, 0); line(g, 0, 700, W, 700, LW.small);
+  }
+  function ksFront(g) {
+    const S = KS_S;
+    // the island: its worktop (seen from above), the edge, the teal cupboards below, a tea towel on the rail
+    softFill(g, 14, 'rgba(70,40,20,0.25)', () => rectP(g, 20, 630, W - 40, 30));
+    const T0 = 640, T1 = 732, E = 760;
+    shape(g, () => polyP(g, [110, T0, W - 110, T0, W - 30, T1, 30, T1]), KS.top, LW.small, KS.topSh, () => polyP(g, [30, T1 - 14, W - 30, T1 - 14, W - 30, T1, 30, T1]));
+    shape(g, () => rectP(g, 30, T1, W - 60, E - T1), KS.edge, LW.small, '#BDB1A0', () => rectP(g, 30, E - 8, W - 60, 8));
+    shape(g, () => rectP(g, 46, E, W - 92, H - E + 20), KS.cab, LW.big, KS.cabSh, () => rectP(g, 46, E, W - 92, 26));
+    for (let i = 0; i < 6; i++) { const x0 = 70 + i * 300; rrP(g, x0, E + 40, 280, 320, 8); paint(g, null, 3, rgba(INK, 0.35)); }
+    shape(g, () => rrP(g, 70, E + 52, W - 140, 14, 7), '#B9C0C6', LW.detail);
+    g.save(); g.translate(1460, E + 58); shape(g, () => { g.beginPath(); g.moveTo(-90, 0); g.lineTo(90, 0); g.lineTo(84, 210); g.quadraticCurveTo(0, 226, -84, 210); g.closePath(); }, '#F6F0E6', LW.small, '#E5DCCD', () => rectP(g, 40, 0, 50, 230));
+    g.strokeStyle = FW.red; g.lineWidth = 9; g.beginPath(); for (const yy of [150, 172]) { g.moveTo(-86, yy); g.lineTo(86, yy); } g.stroke(); g.restore();
+    // the sink: a brushed-steel rim, the back inner wall, the water
+    shape(g, () => ksOpening(g, -14), KS.steel, LW.small, KS.steelSh, () => polyP(g, [S.x - S.wf / 2 - 14, S.yf, S.x + S.wf / 2 + 14, S.yf, S.x + S.wf / 2 + 14, S.yf + 20, S.x - S.wf / 2 - 14, S.yf + 20]));
+    ksOpening(g, 0); g.fillStyle = KS.deep; g.fill();
+    clipDo(g, () => ksOpening(g, 0), () => {
+      const gr = g.createLinearGradient(0, S.yb, 0, S.yb + S.lip); gr.addColorStop(0, '#7C8790'); gr.addColorStop(1, '#A3ADB5'); g.fillStyle = gr; g.fillRect(S.x - S.wf / 2, S.yb, S.wf, S.lip + 4);
+      ksWater(g); g.fillStyle = KS.water; g.fill();
+      const wg = g.createLinearGradient(0, S.yb + S.lip, 0, S.yf); wg.addColorStop(0, 'rgba(120,180,200,0.45)'); wg.addColorStop(1, 'rgba(255,255,255,0.15)'); ksWater(g); g.fillStyle = wg; g.fill();
+      // a plate's rim breaking the surface, suds along the edges
+      g.beginPath(); g.ellipse(S.x + 150, S.yb + 44, 70, 14, -0.1, Math.PI * 1.05, Math.PI * 1.95); g.lineWidth = 9 + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = 9; g.strokeStyle = '#FFFDF8'; g.stroke();
+      const r = rng(5); for (let i = 0; i < 22; i++) { const u = r(), side = r() < 0.5, x = side ? S.x - S.wb / 2 + 20 + r() * 70 : S.x + S.wb / 2 - 20 - r() * 70, y = S.yb + S.lip + 4 + u * 36, rr = 5 + r() * 8; ellP(g, x, y, rr, rr * 0.8); paint(g, '#FFFFFF', 1.6, rgba(INK, 0.6)); }
+    });
+    ksOpening(g, 0); paint(g, null, LW.small);
+    // the tap: a gooseneck from the back-left corner
+    const tx = S.x - S.wb / 2 + 40, ty = S.yb - 10;
+    shape(g, () => { g.beginPath(); g.ellipse(tx, ty, 30, 9, 0, 0, TAU); }, KS.steelSh, LW.small);
+    g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx, 520); g.bezierCurveTo(tx, 440, tx + 120, 440, tx + 120, 520); g.lineTo(tx + 120, 544);
+    g.lineWidth = 22 + 2 * LW.small; g.strokeStyle = INK; g.stroke(); g.lineWidth = 22; g.strokeStyle = KS.steel; g.stroke();
+    g.beginPath(); g.moveTo(tx + 5, ty - 4); g.lineTo(tx + 5, 520); g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,0.7)'; g.stroke();
+    shape(g, () => rrP(g, tx + 108, 538, 24, 16, 4), KS.steelSh, LW.detail);
+    shape(g, () => rrP(g, tx + 14, 580, 50, 14, 7), KS.steelSh, LW.detail);
+    // soap and a sponge on the right
+    const bx = S.x + S.wf / 2 + 120;
+    softEll(g, bx + 10, 690, 50, 10, 'rgba(70,40,20,0.25)');
+    shape(g, () => { g.beginPath(); g.moveTo(bx - 36, 690); g.lineTo(bx - 32, 600); g.quadraticCurveTo(bx, 584, bx + 32, 600); g.lineTo(bx + 36, 690); g.closePath(); }, '#8ED08E', LW.small, '#73B873', () => rectP(g, bx + 12, 580, 30, 120));
+    shape(g, () => rrP(g, bx - 10, 566, 20, 30, 6), '#FFFDF8', LW.detail); shape(g, () => rrP(g, bx - 3, 554, 26, 12, 5), '#FFFDF8', LW.detail);
+    g.beginPath(); g.moveTo(bx, 626); g.quadraticCurveTo(bx - 16, 648, bx, 660); g.quadraticCurveTo(bx + 16, 648, bx, 626); paint(g, '#FFFFFF', 0);
+    shape(g, () => rrP(g, bx + 80, 662, 120, 40, 10), '#F4BF54', LW.small, '#DCA640', () => rectP(g, bx + 80, 662, 120, 14));
+    rectP(g, bx + 80, 662, 120, 14); paint(g, '#5B8749', 0); rrP(g, bx + 80, 662, 120, 40, 10); paint(g, null, LW.small);
+  }
+  function ksAnchors() {
+    return { you: { x: 1040, y: 1000, s: 1, facing: -1 }, phoneFrom: { x: KS_FROM.x, y: KS_FROM.y, s: 1 }, splash: { x: KS_HIT.x, y: KS_HIT.y, s: 1 }, sink: { x: KS_S.x, y: (KS_S.yb + KS_S.yf) / 2, s: 1 },
+      tap: { x: KS_S.x - KS_S.wb / 2 + 160, y: 544, s: 1 }, left: { x: 520, y: 1000, s: 1 }, center: { x: 960, y: 1000, s: 1 }, right: { x: 1400, y: 1000, s: 1 } };
+  }
+  function ksPhone(g, x, y, s, rot, glow) {
+    g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+    shape(g, () => rrP(g, -26, -50, 52, 100, 10), '#2E3038', LW.small);
+    rrP(g, -20, -42, 40, 80, 5); g.fillStyle = mix('#3A4A5A', '#BFF0F4', glow == null ? 1 : glow); g.fill();
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { rrP(g, -14 + j * 16, -34 + i * 18, 12, 12, 3); g.fillStyle = ['#F4BF54', '#E5534B', '#77CC81', '#7BAFE1', '#F2917F', '#3A8594'][i * 2 + j]; g.fill(); }
+    g.restore();
+  }
+  function ksSplash(g, o, time) {
+    const sp = clamp(o.splash || 0), HIT = 0.32, from = o.from || KS_FROM, P = KS_HIT, S = KS_S;
+    if (o.phone !== false && sp > 0 && sp < HIT) {
+      const u = sp / HIT, x = lerp(from.x, P.x, u), y = from.y + (P.y - 30 - from.y) * u * u, rot = -0.3 + u * 2.7;
+      g.save(); g.globalAlpha *= 0.5; g.strokeStyle = '#FFFFFF'; g.lineWidth = 5; for (const dx of [-24, 0, 24]) line(g, x + dx, y - 70 - 40 * u, x + dx * 0.8, y - 150 - 60 * u, 5, rgba(INK, 0.35)); g.restore();
+      ksPhone(g, x, y, 0.95, rot, 1);
+      return;
+    }
+    if (sp < HIT) { if (o.phone === false || sp <= 0) return; }
+    const v = clamp((sp - HIT) / (1 - HIT)), tt = v * 1.6;
+    // under the surface: the phone sinking, its screen dimming; rings spreading
+    clipDo(g, () => ksWater(g), () => {
+      if (o.phone !== false) { g.save(); g.globalAlpha *= 0.85 - 0.45 * v; ksPhone(g, P.x + 6 * v, P.y + 4 + 10 * v, 0.95 * (1 - 0.15 * v), 1.57 + 0.15 * v, 1 - v); g.restore();
+        ksWater(g); g.fillStyle = 'rgba(150,205,222,' + (0.35 + 0.3 * v).toFixed(3) + ')'; g.fill(); }
+      for (let i = 0; i < 3; i++) { const w = clamp(v * 1.3 - i * 0.18); if (w <= 0 || w >= 1) continue; const rx = 30 + w * 300; g.beginPath(); g.ellipse(P.x, P.y, rx, rx * 0.16, 0, 0, TAU); g.lineWidth = 5 * (1 - w) + 1; g.strokeStyle = 'rgba(255,255,255,' + (0.9 * (1 - w)).toFixed(3) + ')'; g.stroke(); }
+      for (let i = 0; i < 5; i++) { const b = clamp((v - 0.15 - i * 0.12) / 0.3); if (b <= 0 || b >= 1) continue; const bx = P.x + (i - 2) * 14 + Math.sin(i * 2.1) * 8, br = 5 + 5 * Math.sin(b * Math.PI); ellP(g, bx, P.y - 2, br, br * 0.8); paint(g, 'rgba(255,255,255,0.85)', 1.5, rgba(INK, 0.5)); }
+    });
+    // the crown: a ring of water rising and falling back
+    const ck = clamp(v / 0.42);
+    if (ck < 1) {
+      const hgt = 150 * Math.sin(Math.PI * ck) * (1 - 0.3 * ck), rx = 54 + 70 * ck, ry = rx * 0.2, n = 9;
+      g.save();
+      g.beginPath(); g.moveTo(P.x - rx, P.y);
+      for (let i = 0; i <= n; i++) { const u = i / n, x = P.x - rx + 2 * rx * u, peak = hgt * (0.6 + 0.4 * Math.sin(i * 2.3 + 1)) * (0.75 + 0.25 * Math.sin(u * Math.PI)); g.lineTo(x - rx / n * 0.5, P.y - peak * 0.62); g.lineTo(x, P.y - peak); }
+      g.lineTo(P.x + rx, P.y); g.ellipse(P.x, P.y, rx, ry, 0, 0, Math.PI, false); g.closePath();
+      g.fillStyle = 'rgba(196,234,244,0.88)'; g.fill(); g.lineWidth = LW.small; g.strokeStyle = INK; g.stroke();
+      g.beginPath(); g.moveTo(P.x - rx * 0.5, P.y - hgt * 0.15); g.quadraticCurveTo(P.x - rx * 0.45, P.y - hgt * 0.5, P.x - rx * 0.3, P.y - hgt * 0.6); g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke();
+      g.restore();
+    }
+    // the drops: thrown up and out, falling back; those that land on the worktop leave a wet spot
+    const r = rng(23);
+    for (let i = 0; i < 16; i++) {
+      const vx = (r() < 0.5 ? -1 : 1) * (120 + r() * 420), vy = -(420 + r() * 620), sz = 7 + r() * 9, t0 = r() * 0.12, t = tt - t0; if (t <= 0) continue;
+      const x = P.x + vx * t, y = P.y - 20 + vy * t + 0.5 * 2400 * t * t, landY = x > S.x - S.wf / 2 - 10 && x < S.x + S.wf / 2 + 10 ? P.y : 640 + ((i * 37) % 80);
+      if (y >= landY && vy + 2400 * t > 0) {
+        if (landY !== P.y) { const tl = (-(vy) + Math.sqrt(vy * vy + 2 * 2400 * (landY - P.y + 20))) / 2400, xl = P.x + vx * tl; g.beginPath(); g.ellipse(xl, landY, sz * 1.6, sz * 0.45, 0, 0, TAU); g.fillStyle = 'rgba(150,200,220,' + (0.55 * (1 - v * 0.6)).toFixed(3) + ')'; g.fill(); }
+        continue;
+      }
+      const vyy = vy + 2400 * t, a = Math.atan2(vyy, vx);
+      g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(-sz * 2, 0); g.quadraticCurveTo(-sz * 0.6, -sz * 0.9, 0, -sz); g.arc(0, 0, sz, -Math.PI / 2, Math.PI / 2); g.quadraticCurveTo(-sz * 0.6, sz * 0.9, -sz * 2, 0); g.closePath();
+      g.fillStyle = '#C9ECF5'; g.fill(); g.lineWidth = 2.4; g.strokeStyle = INK; g.stroke(); g.restore();
+    }
+  }
+  SETS.kitchenSink = function (g, o) {
+    o = o || {}; refresh(); const xf = camXf(o.cam);
+    blit(g, xf, layer('kitchenSink|back', devRes(g, xf), (lg) => ksBack(lg)));
+    return result(xf, ksAnchors(), 1000, 700);
+  };
+  SETS.kitchenSinkFront = function (g, o) {
+    o = o || {}; refresh(); const xf = camXf(o.cam), time = o.time != null ? o.time : (o.t || 0);
+    blit(g, xf, layer('kitchenSink|front', devRes(g, xf), (lg) => ksFront(lg)), null, { x: 0, y: 420, w: W, h: H - 420 });
+    live(g, xf, (g2) => {
+      // the water's sheen, a drip gathering at the spout and falling
+      clipDo(g2, () => ksWater(g2), () => { for (let i = 0; i < 3; i++) { const x = KS_S.x - 160 + i * 150 + 18 * Math.sin(time * 1.3 + i * 2); g2.beginPath(); g2.moveTo(x - 40, KS_S.yb + 40 + i * 6); g2.quadraticCurveTo(x, KS_S.yb + 34 + i * 6, x + 40, KS_S.yb + 40 + i * 6); g2.lineWidth = 4; g2.strokeStyle = 'rgba(255,255,255,0.6)'; g2.stroke(); } });
+      const dp = (time * 0.7) % 1, dx = KS_S.x - KS_S.wb / 2 + 160, dy = dp < 0.7 ? 556 + 4 * (dp / 0.7) : 556 + (dp - 0.7) / 0.3 * 120;
+      if (dy < KS_S.yb + 30) { ellP(g2, dx, dy, 5, 7); paint(g2, '#C9ECF5', 2, INK); }
+      ksSplash(g2, o, time);
+    });
+    return result(xf, ksAnchors(), 1000, 700);
+  };
+  { const kOld = SETS.kitchen, kFOld = SETS.kitchenFront, isSink = (o) => !!(o && (o.sink || o.view === 'sink'));
+    SETS.kitchen = function (g, o) { return isSink(o) ? SETS.kitchenSink(g, o) : kOld(g, o); };
+    SETS.kitchenFront = function (g, o) { return isSink(o) ? SETS.kitchenSinkFront(g, o) : kFOld(g, o); }; }
+
   // ================================================================ exports
   SETS.W = W; SETS.H = H;
   SETS.ready = ready;
