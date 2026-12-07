@@ -1,0 +1,400 @@
+{
+ "file": "short01/audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 46.52,
+ "target_s": 48,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's)",
+ "head_s": 0.3,
+ "tail_s": 1.5,
+ "gap_s": 0.4,
+ "row_gap_s": 0.55,
+ "sentence_gap_range_s": [
+  0.3,
+  0.45
+ ],
+ "beat_s": {
+  "S1_9": 0.6
+ },
+ "holds": {},
+ "level": {
+  "how": "each line 70 % of the way to the median loud level of all the Shorts' picks; one peak gain for all (the loudest Short peaks at -3 dBFS); the mix sets the level",
+  "peak_dbfs": -3.55
+ },
+ "pace": {
+  "words": 108,
+  "speech_s": 44.72,
+  "wpm_first_to_last_word": 144.9,
+  "wpm_explanatory_rows_median": 161.3,
+  "target_wpm": [
+   150,
+   155
+  ],
+  "how": "words / (first word start to last word end), per script row and over the Short"
+ },
+ "rows": [
+  {
+   "row": "00:00-00:10",
+   "pdf": "00:00-00:10",
+   "speech_t0": 0.3,
+   "speech_t1": 9.19,
+   "words": 22,
+   "wpm": 148.5,
+   "explanatory": true,
+   "lines": [
+    "S1_1",
+    "S1_2"
+   ]
+  },
+  {
+   "row": "00:10-00:19",
+   "pdf": "00:10-00:19",
+   "speech_t0": 9.74,
+   "speech_t1": 17.66,
+   "words": 22,
+   "wpm": 166.7,
+   "explanatory": true,
+   "lines": [
+    "S1_3"
+   ]
+  },
+  {
+   "row": "00:19-00:23",
+   "pdf": "00:19-00:23",
+   "speech_t0": 18.21,
+   "speech_t1": 21.93,
+   "words": 10,
+   "wpm": 161.3,
+   "explanatory": true,
+   "lines": [
+    "S1_4"
+   ]
+  },
+  {
+   "row": "00:23-00:28",
+   "pdf": "00:23-00:28",
+   "speech_t0": 22.48,
+   "speech_t1": 26.73,
+   "words": 12,
+   "wpm": 169.4,
+   "explanatory": false,
+   "lines": [
+    "S1_5",
+    "S1_6"
+   ]
+  },
+  {
+   "row": "00:28-00:36",
+   "pdf": "00:28-00:36",
+   "speech_t0": 27.28,
+   "speech_t1": 33.67,
+   "words": 18,
+   "wpm": 169.0,
+   "explanatory": true,
+   "lines": [
+    "S1_7"
+   ]
+  },
+  {
+   "row": "00:36-00:44",
+   "pdf": "00:36-00:44",
+   "speech_t0": 34.22,
+   "speech_t1": 41.14,
+   "words": 18,
+   "wpm": 156.1,
+   "explanatory": true,
+   "lines": [
+    "S1_8"
+   ]
+  },
+  {
+   "row": "00:44-00:48",
+   "pdf": "00:44-00:48",
+   "speech_t0": 41.69,
+   "speech_t1": 45.02,
+   "words": 6,
+   "wpm": 108.1,
+   "explanatory": false,
+   "lines": [
+    "S1_9"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "S1_1",
+   "row": "00:00-00:10",
+   "kind": "explain",
+   "text": "Imagine needing permission to use something you already own.",
+   "style": "gentle, inviting",
+   "t0": 0.27,
+   "t1": 4.3,
+   "speech_t0": 0.3,
+   "speech_t1": 4.09,
+   "gap_before_s": 0.3,
+   "take": "audio/vo/takes/S1_1_t6.wav",
+   "alternates": [
+    "audio/vo/takes/S1_1_t1.wav",
+    "audio/vo/takes/S1_1_t2.wav",
+    "audio/vo/takes/S1_1_t3.wav",
+    "audio/vo/takes/S1_1_t4.wav",
+    "audio/vo/takes/S1_1_t5.wav"
+   ],
+   "why": "pace slow 2.31 w/s",
+   "gain_db": -4.88
+  },
+  {
+   "id": "S1_2",
+   "row": "00:00-00:10",
+   "kind": "explain",
+   "text": "Every time you save something for later, you're quietly filing that exact paperwork.",
+   "style": "dry, a small smile",
+   "t0": 4.46,
+   "t1": 9.44,
+   "speech_t0": 4.49,
+   "speech_t1": 9.19,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S1_2_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S1_2_t2.wav",
+    "audio/vo/takes/S1_2_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.45
+  },
+  {
+   "id": "S1_3",
+   "row": "00:10-00:19",
+   "kind": "explain",
+   "text": "Researchers Jacqueline Rifkin and Jonah Berger found that saving an ordinary object can make it feel more special—and harder to use.",
+   "style": "clear, matter-of-fact",
+   "t0": 9.72,
+   "t1": 17.84,
+   "speech_t0": 9.74,
+   "speech_t1": 17.66,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S1_3_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S1_3_t1.wav",
+    "audio/vo/takes/S1_3_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.66,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S1_4",
+   "row": "00:19-00:23",
+   "kind": "explain",
+   "text": "It's called the specialness spiral. Here's how to interrupt it.",
+   "style": "clear, matter-of-fact, naming it, low and even",
+   "t0": 18.17,
+   "t1": 21.999,
+   "speech_t0": 18.21,
+   "speech_t1": 21.93,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S1_4_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S1_4_t2.wav",
+    "audio/vo/takes/S1_4_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.8,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 2.38,
+     "was_s": 0.78,
+     "now_s": 0.249
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Here's",
+     "read_s": 0.86,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S1_5",
+   "row": "00:23-00:28",
+   "kind": "explain",
+   "text": "Pick something you've been saving.",
+   "style": "gentle, matter-of-fact",
+   "t0": 22.32,
+   "t1": 24.099,
+   "speech_t0": 22.48,
+   "speech_t1": 23.95,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S1_5_t4.wav",
+   "alternates": [
+    "audio/vo/takes/S1_5_t1.wav",
+    "audio/vo/takes/S1_5_t2.wav",
+    "audio/vo/takes/S1_5_t3.wav",
+    "audio/vo/takes/S1_5_t5.wav",
+    "audio/vo/takes/S1_5_t6.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.07,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S1_6",
+   "row": "00:23-00:28",
+   "kind": "question",
+   "text": "What exact occasion are you waiting for?",
+   "style": "gentle, a quiet question to the listener, low and even",
+   "t0": 24.34,
+   "t1": 26.86,
+   "speech_t0": 24.35,
+   "speech_t1": 26.73,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S1_6_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S1_6_t1.wav",
+    "audio/vo/takes/S1_6_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.67
+  },
+  {
+   "id": "S1_7",
+   "row": "00:28-00:36",
+   "kind": "explain",
+   "text": "If you can't name one, choose an ordinary day. Give it a date. Make it easy to use.",
+   "style": "calm, plain, matter-of-fact",
+   "t0": 27.26,
+   "t1": 33.81,
+   "speech_t0": 27.28,
+   "speech_t1": 33.67,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S1_7_t4.wav",
+   "alternates": [
+    "audio/vo/takes/S1_7_t1.wav",
+    "audio/vo/takes/S1_7_t2.wav",
+    "audio/vo/takes/S1_7_t3.wav",
+    "audio/vo/takes/S1_7_t5.wav",
+    "audio/vo/takes/S1_7_t6.wav"
+   ],
+   "why": "pace fast 3.38 w/s",
+   "gain_db": -5.03,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 3.51,
+     "was_s": 0.73,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.37,
+     "was_s": 0.63,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Give",
+     "read_s": 0.89,
+     "now_s": 0.45,
+     "beat": false
+    },
+    {
+     "before": "Make",
+     "read_s": 1.06,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S1_8",
+   "row": "00:36-00:44",
+   "kind": "explain",
+   "text": "You don't have to stop appreciating special things. Just stop waiting for every moment to be special enough.",
+   "style": "gentle, plain, no lift at the end",
+   "t0": 34.2,
+   "t1": 41.41,
+   "speech_t0": 34.22,
+   "speech_t1": 41.14,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S1_8_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S1_8_t1.wav",
+    "audio/vo/takes/S1_8_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.19,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 2.86,
+     "was_s": 0.51,
+     "now_s": 0.25
+    },
+    {
+     "at": 6.09,
+     "was_s": 0.49,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Just",
+     "read_s": 0.66,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S1_9",
+   "row": "00:44-00:48",
+   "kind": "pair",
+   "text": "They're shoes. Not the crown jewels.",
+   "style": "dry, deadpan: a plain statement, a beat, then a flat answer, no lift at the end",
+   "t0": 41.68,
+   "t1": 45.148,
+   "speech_t0": 41.69,
+   "speech_t1": 45.02,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S1_9_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S1_9_t2.wav",
+    "audio/vo/takes/S1_9_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.88,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 0.44,
+     "was_s": 0.45,
+     "now_s": 0.25
+    },
+    {
+     "at": 1.71,
+     "was_s": 0.91,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Not",
+     "read_s": 1.01,
+     "now_s": 0.6,
+     "beat": true
+    }
+   ]
+  }
+ ],
+ "md5_f32": "aba099128f3294ad15daded55358cf5f",
+ "whisper": {
+  "word_errors": 0,
+  "words": 108,
+  "ops": [],
+  "text": "Imagine needing permission to use something you already own. Every time you save something for later, you're quietly filing that exact paperwork. Researchers Jacqueline Rifkin and Jonah Berger found that saving an ordinary object can make it feel more special and harder to use. It's called the specialness spiral. Here's how to interrupt it. Pick something you've been saving. What exact occasion are you waiting for? If you can't name one, choose an ordinary day. Give it a date. Make it easy to use. You don't have to stop appreciating special things. Just stop waiting for every moment to be special enough. They're shoes, not the crown jewels."
+ }
+}

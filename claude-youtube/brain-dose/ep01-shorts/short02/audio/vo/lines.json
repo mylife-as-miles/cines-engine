@@ -1,0 +1,454 @@
+{
+ "file": "short02/audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 55.42,
+ "target_s": 54,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's)",
+ "head_s": 0.3,
+ "tail_s": 1.5,
+ "gap_s": 0.4,
+ "row_gap_s": 0.55,
+ "sentence_gap_range_s": [
+  0.3,
+  0.45
+ ],
+ "beat_s": {
+  "S2_1": 0.55,
+  "S2_8": 0.55
+ },
+ "holds": {},
+ "level": {
+  "how": "each line 70 % of the way to the median loud level of all the Shorts' picks; one peak gain for all (the loudest Short peaks at -3 dBFS); the mix sets the level",
+  "peak_dbfs": -3.0
+ },
+ "pace": {
+  "words": 123,
+  "speech_s": 53.62,
+  "wpm_first_to_last_word": 137.6,
+  "wpm_explanatory_rows_median": 163.7,
+  "target_wpm": [
+   150,
+   155
+  ],
+  "how": "words / (first word start to last word end), per script row and over the Short"
+ },
+ "rows": [
+  {
+   "row": "00:00-00:05",
+   "pdf": "00:00-00:05",
+   "speech_t0": 0.3,
+   "speech_t1": 5.96,
+   "words": 12,
+   "wpm": 127.2,
+   "explanatory": false,
+   "lines": [
+    "S2_1"
+   ]
+  },
+  {
+   "row": "00:05-00:13",
+   "pdf": "00:05-00:13",
+   "speech_t0": 6.51,
+   "speech_t1": 12.92,
+   "words": 18,
+   "wpm": 168.5,
+   "explanatory": true,
+   "lines": [
+    "S2_2"
+   ]
+  },
+  {
+   "row": "00:13-00:22",
+   "pdf": "00:13-00:22",
+   "speech_t0": 13.47,
+   "speech_t1": 22.5,
+   "words": 23,
+   "wpm": 152.8,
+   "explanatory": true,
+   "lines": [
+    "S2_3"
+   ]
+  },
+  {
+   "row": "00:22-00:27",
+   "pdf": "00:22-00:27",
+   "speech_t0": 23.05,
+   "speech_t1": 27.42,
+   "words": 12,
+   "wpm": 164.8,
+   "explanatory": true,
+   "lines": [
+    "S2_4"
+   ]
+  },
+  {
+   "row": "00:27-00:33",
+   "pdf": "00:27-00:33",
+   "speech_t0": 27.97,
+   "speech_t1": 34.59,
+   "words": 13,
+   "wpm": 117.8,
+   "explanatory": false,
+   "lines": [
+    "S2_5"
+   ]
+  },
+  {
+   "row": "00:33-00:43",
+   "pdf": "00:33-00:43",
+   "speech_t0": 35.14,
+   "speech_t1": 43.57,
+   "words": 23,
+   "wpm": 163.7,
+   "explanatory": true,
+   "lines": [
+    "S2_6"
+   ]
+  },
+  {
+   "row": "00:43-00:49",
+   "pdf": "00:43-00:49",
+   "speech_t0": 44.12,
+   "speech_t1": 50.01,
+   "words": 13,
+   "wpm": 132.4,
+   "explanatory": true,
+   "lines": [
+    "S2_7"
+   ]
+  },
+  {
+   "row": "00:49-00:54",
+   "pdf": "00:49-00:54",
+   "speech_t0": 50.56,
+   "speech_t1": 53.92,
+   "words": 9,
+   "wpm": 160.7,
+   "explanatory": false,
+   "lines": [
+    "S2_8"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "S2_1",
+   "row": "00:00-00:05",
+   "kind": "pair",
+   "text": "There's someone you've been exploiting your entire life. And unfortunately, it's you.",
+   "style": "dry, a small smile: a setup, a beat, then a flat answer",
+   "t0": 0.22,
+   "t1": 6.069,
+   "speech_t0": 0.3,
+   "speech_t1": 5.96,
+   "gap_before_s": 0.3,
+   "take": "audio/vo/takes/S2_1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S2_1_t1.wav",
+    "audio/vo/takes/S2_1_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.69,
+   "tightened": [
+    {
+     "at": 2.63,
+     "was_s": 0.81,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.03,
+     "was_s": 0.6,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.49,
+     "was_s": 0.66,
+     "now_s": 0.25
+    },
+    {
+     "at": 6.16,
+     "was_s": 0.46,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "And",
+     "read_s": 0.88,
+     "now_s": 0.55,
+     "beat": true
+    }
+   ]
+  },
+  {
+   "id": "S2_2",
+   "row": "00:05-00:13",
+   "kind": "explain",
+   "text": "You'll work out next week. Read that book next month. Take that trip when things finally settle down.",
+   "style": "dry, listing them evenly",
+   "t0": 6.39,
+   "t1": 13.196,
+   "speech_t0": 6.51,
+   "speech_t1": 12.92,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S2_2_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S2_2_t1.wav",
+    "audio/vo/takes/S2_2_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.91,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 1.61,
+     "was_s": 0.82,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.39,
+     "was_s": 0.66,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Read",
+     "read_s": 1.05,
+     "now_s": 0.45,
+     "beat": false
+    },
+    {
+     "before": "Take",
+     "read_s": 1.28,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S2_3",
+   "row": "00:13-00:22",
+   "kind": "explain",
+   "text": "Across seven experiments, researchers Zauberman and Lynch found that we tend to expect more spare time in the future than we have today.",
+   "style": "clear, matter-of-fact",
+   "t0": 13.47,
+   "t1": 22.64,
+   "speech_t0": 13.47,
+   "speech_t1": 22.5,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S2_3_t5.wav",
+   "alternates": [
+    "audio/vo/takes/S2_3_t1.wav",
+    "audio/vo/takes/S2_3_t2.wav",
+    "audio/vo/takes/S2_3_t3.wav",
+    "audio/vo/takes/S2_3_t4.wav",
+    "audio/vo/takes/S2_3_t6.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.39,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 7.79,
+     "was_s": 0.35,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S2_4",
+   "row": "00:22-00:27",
+   "kind": "explain",
+   "text": "This is explained by something called resource slack. But here's the problem.",
+   "style": "clear, matter-of-fact, naming it, low and even",
+   "t0": 23.05,
+   "t1": 27.567,
+   "speech_t0": 23.05,
+   "speech_t1": 27.42,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S2_4_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S2_4_t2.wav",
+    "audio/vo/takes/S2_4_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.39,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 2.93,
+     "was_s": 0.72,
+     "now_s": 0.25
+    },
+    {
+     "at": 3.87,
+     "was_s": 0.45,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "But",
+     "read_s": 0.94,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S2_5",
+   "row": "00:27-00:33",
+   "kind": "question",
+   "text": "Before postponing something, ask yourself one question: what will actually be different then?",
+   "style": "gentle, a quiet question to the listener, low and even",
+   "t0": 27.97,
+   "t1": 34.76,
+   "speech_t0": 27.97,
+   "speech_t1": 34.59,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S2_5_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S2_5_t1.wav",
+    "audio/vo/takes/S2_5_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.73,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 2.19,
+     "was_s": 0.4,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.42,
+     "was_s": 0.73,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S2_6",
+   "row": "00:33-00:43",
+   "kind": "explain",
+   "text": "If nothing is changing, make room for it now. Move another commitment, start smaller, or give it a realistic place in your calendar.",
+   "style": "calm, plain, matter-of-fact",
+   "t0": 35.11,
+   "t1": 43.7,
+   "speech_t0": 35.14,
+   "speech_t1": 43.57,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S2_6_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S2_6_t1.wav",
+    "audio/vo/takes/S2_6_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.56,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 3.02,
+     "was_s": 0.76,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.06,
+     "was_s": 0.36,
+     "now_s": 0.25
+    },
+    {
+     "at": 6.54,
+     "was_s": 0.36,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Move",
+     "read_s": 0.97,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S2_7",
+   "row": "00:43-00:49",
+   "kind": "explain",
+   "text": "Because tomorrow isn't inhabited by a more organized, less exhausted version of you.",
+   "style": "dry, a small smile",
+   "t0": 44.02,
+   "t1": 50.2,
+   "speech_t0": 44.12,
+   "speech_t1": 50.01,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S2_7_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S2_7_t1.wav",
+    "audio/vo/takes/S2_7_t2.wav",
+    "audio/vo/takes/S2_7_t4.wav",
+    "audio/vo/takes/S2_7_t5.wav",
+    "audio/vo/takes/S2_7_t6.wav"
+   ],
+   "why": "pace slow 2.36 w/s",
+   "gain_db": -4.06,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 2.75,
+     "was_s": 0.36,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S2_8",
+   "row": "00:49-00:54",
+   "kind": "pair",
+   "text": "It's just you. With another day's worth of problems.",
+   "style": "dry, deadpan: a plain statement, a beat, then a flat answer, quiet, no lift at the end",
+   "t0": 50.54,
+   "t1": 54.171,
+   "speech_t0": 50.56,
+   "speech_t1": 53.92,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S2_8_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S2_8_t1.wav",
+    "audio/vo/takes/S2_8_t3.wav",
+    "audio/vo/takes/S2_8_t4.wav",
+    "audio/vo/takes/S2_8_t5.wav",
+    "audio/vo/takes/S2_8_t6.wav"
+   ],
+   "why": "pitch low 83.9 Hz",
+   "gain_db": -3.22,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 1.29,
+     "was_s": 0.45,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "With",
+     "read_s": 0.96,
+     "now_s": 0.55,
+     "beat": true
+    }
+   ]
+  }
+ ],
+ "md5_f32": "f80e47bc8098b680fa2e59d8bffb819a",
+ "whisper": {
+  "word_errors": 0,
+  "words": 123,
+  "ops": [],
+  "text": "There's someone you've been exploiting your entire life, and unfortunately, it's you. You'll work out next week, read that book next month, take that trip when things finally settle down. Across seven experiments, researchers Zauberman and Lynch found that we tend to expect more spare time in the future than we have today. This is explained by something called resource slack, but here's the problem. Before postponing something, ask yourself one question. What will actually be different then? If nothing is changing, make room for it now. Move another commitment, start smaller, or give it a realistic place in your calendar. Because tomorrow isn't inhabited by a more organized, less exhausted version of you. It's just you with another day's worth of problems."
+ }
+}

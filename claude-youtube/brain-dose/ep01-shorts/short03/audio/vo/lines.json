@@ -1,0 +1,376 @@
+{
+ "file": "short03/audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 46.81,
+ "target_s": 48,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's)",
+ "head_s": 0.3,
+ "tail_s": 1.2,
+ "gap_s": 0.4,
+ "row_gap_s": 0.55,
+ "sentence_gap_range_s": [
+  0.3,
+  0.45
+ ],
+ "beat_s": {},
+ "holds": {
+  "S3_2": {
+   "gap_s": 1.8,
+   "why": "the editorial hold after the arithmetic question (the PDF: 2.0 s at most): the tiny blink and the tick",
+   "max_s": 2.0
+  }
+ },
+ "level": {
+  "how": "each line 70 % of the way to the median loud level of all the Shorts' picks; one peak gain for all (the loudest Short peaks at -3 dBFS); the mix sets the level",
+  "peak_dbfs": -4.06
+ },
+ "pace": {
+  "words": 103,
+  "speech_s": 45.31,
+  "wpm_first_to_last_word": 136.4,
+  "wpm_explanatory_rows_median": 155.75,
+  "target_wpm": [
+   150,
+   155
+  ],
+  "how": "words / (first word start to last word end), per script row and over the Short"
+ },
+ "rows": [
+  {
+   "row": "00:00-00:08",
+   "pdf": "00:00-00:08",
+   "speech_t0": 0.3,
+   "speech_t1": 6.41,
+   "words": 13,
+   "wpm": 127.7,
+   "explanatory": false,
+   "lines": [
+    "S3_1",
+    "S3_2"
+   ]
+  },
+  {
+   "row": "00:08-00:14",
+   "pdf": "00:08-00:14",
+   "speech_t0": 8.21,
+   "speech_t1": 13.03,
+   "words": 13,
+   "wpm": 161.8,
+   "explanatory": false,
+   "lines": [
+    "S3_3",
+    "S3_4"
+   ]
+  },
+  {
+   "row": "00:14-00:24",
+   "pdf": "00:14-00:24",
+   "speech_t0": 13.58,
+   "speech_t1": 21.51,
+   "words": 23,
+   "wpm": 174.0,
+   "explanatory": true,
+   "lines": [
+    "S3_5"
+   ]
+  },
+  {
+   "row": "00:24-00:33",
+   "pdf": "00:24-00:33",
+   "speech_t0": 22.06,
+   "speech_t1": 30.64,
+   "words": 21,
+   "wpm": 146.9,
+   "explanatory": true,
+   "lines": [
+    "S3_6"
+   ]
+  },
+  {
+   "row": "00:33-00:38",
+   "pdf": "00:33-00:38",
+   "speech_t0": 31.19,
+   "speech_t1": 35.77,
+   "words": 12,
+   "wpm": 157.2,
+   "explanatory": true,
+   "lines": [
+    "S3_7"
+   ]
+  },
+  {
+   "row": "00:38-00:45",
+   "pdf": "00:38-00:45",
+   "speech_t0": 36.32,
+   "speech_t1": 42.93,
+   "words": 17,
+   "wpm": 154.3,
+   "explanatory": true,
+   "lines": [
+    "S3_8"
+   ]
+  },
+  {
+   "row": "00:45-00:48",
+   "pdf": "00:45-00:48",
+   "speech_t0": 43.48,
+   "speech_t1": 45.61,
+   "words": 4,
+   "wpm": 112.7,
+   "explanatory": false,
+   "lines": [
+    "S3_9"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "S3_1",
+   "row": "00:00-00:08",
+   "kind": "direct",
+   "text": "Stare straight into these eyes. Don't look away.",
+   "style": "dry, deadpan, two plain instructions, low and even",
+   "t0": 0.28,
+   "t1": 3.56,
+   "speech_t0": 0.3,
+   "speech_t1": 3.41,
+   "gap_before_s": 0.3,
+   "take": "audio/vo/takes/S3_1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S3_1_t1.wav",
+    "audio/vo/takes/S3_1_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.38,
+   "tightened": [
+    {
+     "at": 1.96,
+     "was_s": 0.31,
+     "now_s": 0.25
+    },
+    {
+     "at": 2.28,
+     "was_s": 0.41,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Don't",
+     "read_s": 0.85,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S3_2",
+   "row": "00:00-00:08",
+   "kind": "question",
+   "text": "What is seventeen times nineteen?",
+   "style": "dry, a plain question to the listener, low and even",
+   "t0": 3.81,
+   "t1": 6.559,
+   "speech_t0": 3.81,
+   "speech_t1": 6.41,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S3_2_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S3_2_t1.wav",
+    "audio/vo/takes/S3_2_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.92
+  },
+  {
+   "id": "S3_3",
+   "row": "00:08-00:14",
+   "kind": "question",
+   "text": "Did your eyes just try to escape?",
+   "style": "dry, a light question",
+   "t0": 8.21,
+   "t1": 10.699,
+   "speech_t0": 8.21,
+   "speech_t1": 10.49,
+   "gap_before_s": 1.8,
+   "take": "audio/vo/takes/S3_3_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S3_3_t2.wav",
+    "audio/vo/takes/S3_3_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.88,
+   "gap_why": "the editorial hold after the arithmetic question (the PDF: 2.0 s at most): the tiny blink and the tick"
+  },
+  {
+   "id": "S3_4",
+   "row": "00:08-00:14",
+   "kind": "explain",
+   "text": "Eye contact can make thinking harder.",
+   "style": "clear, matter-of-fact",
+   "t0": 10.89,
+   "t1": 13.17,
+   "speech_t0": 10.89,
+   "speech_t1": 13.03,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S3_4_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S3_4_t2.wav",
+    "audio/vo/takes/S3_4_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.69
+  },
+  {
+   "id": "S3_5",
+   "row": "00:14-00:24",
+   "kind": "explain",
+   "text": "Across five experiments, people looked away more often as questions got harder. In some of those tests, looking away even improved their performance.",
+   "style": "clear, matter-of-fact",
+   "t0": 13.58,
+   "t1": 21.64,
+   "speech_t0": 13.58,
+   "speech_t1": 21.51,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S3_5_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S3_5_t2.wav",
+    "audio/vo/takes/S3_5_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.28,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 4.27,
+     "was_s": 0.73,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "In",
+     "read_s": 0.75,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S3_6",
+   "row": "00:24-00:33",
+   "kind": "explain",
+   "text": "In a 2016 study, direct gaze slowed people down, but only when finding and choosing the right word were both difficult.",
+   "style": "clear, matter-of-fact",
+   "t0": 22.06,
+   "t1": 30.858,
+   "speech_t0": 22.06,
+   "speech_t1": 30.64,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S3_6_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S3_6_t2.wav",
+    "audio/vo/takes/S3_6_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.87,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S3_7",
+   "row": "00:33-00:38",
+   "kind": "explain",
+   "text": "That looking away is called gaze aversion. It can help reduce distractions.",
+   "style": "clear, matter-of-fact, naming it, low and even",
+   "t0": 31.17,
+   "t1": 35.919,
+   "speech_t0": 31.19,
+   "speech_t1": 35.77,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S3_7_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S3_7_t1.wav",
+    "audio/vo/takes/S3_7_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.91,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 2.68,
+     "was_s": 0.65,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "It",
+     "read_s": 0.78,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S3_8",
+   "row": "00:38-00:45",
+   "kind": "explain",
+   "text": "So the next time someone looks away while answering you, don't assume they're nervous, lying, or bored.",
+   "style": "calm, plain, matter-of-fact",
+   "t0": 36.3,
+   "t1": 43.309,
+   "speech_t0": 36.32,
+   "speech_t1": 42.93,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S3_8_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S3_8_t2.wav",
+    "audio/vo/takes/S3_8_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.87,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 3.46,
+     "was_s": 0.33,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.1,
+     "was_s": 0.4,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S3_9",
+   "row": "00:45-00:48",
+   "kind": "closer",
+   "text": "Sometimes, they're just thinking.",
+   "style": "dry, plain, quiet, no lift at the end",
+   "t0": 43.38,
+   "t1": 45.83,
+   "speech_t0": 43.48,
+   "speech_t1": 45.61,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S3_9_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S3_9_t2.wav",
+    "audio/vo/takes/S3_9_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.62,
+   "gap_why": "between rows"
+  }
+ ],
+ "md5_f32": "05fe1000dbb8793df8b351a3bf43e7a8",
+ "whisper": {
+  "word_errors": 0,
+  "words": 104,
+  "ops": [],
+  "text": "Stare straight into these eyes. Don't look away. What is 17 times 19? Did your eyes just try to escape? Eye contact can make thinking harder. Across five experiments, people looked away more often as questions got harder. In some of those tests, looking away even improved their performance. In a 2016 study, direct gaze slowed people down, but only when finding and choosing the right word were both difficult. That looking away is called gaze aversion. It can help reduce distractions. So the next time someone looks away while answering you, don't assume they're nervous, lying, or bored. Sometimes they're just thinking."
+ }
+}

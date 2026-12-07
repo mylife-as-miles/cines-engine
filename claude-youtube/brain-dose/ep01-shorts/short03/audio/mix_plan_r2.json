@@ -1,0 +1,322 @@
+{
+ "about": "Short 03, Why Eye Contact Makes Your Mind Go Blank (1152 frames = 48.0 s). Read by tools/mix_shorts.py. Times are cue ids from short03/design/cues.json (the Short 03 director), [id, offset s], or seconds; pans from the sheet's x. The R2 comparison mix, kept beside the delivered one (out/short03_r2.mp4); the music is Ep01's score (no new request): the stare and the arithmetic hold are dry (room tone and one tick); R2, Ep01's inquiry music, comes in on the pull back and is gone before the bubble snaps.",
+ "classes": {
+  "hero": -4.0,
+  "story": -7.0,
+  "small": -12.0,
+  "texture": -19.0
+ },
+ "over_words_db": -5.0,
+ "hp_default": 80,
+ "voice": {
+  "hp": 70,
+  "comp_ratio": 3.0,
+  "comp_below_p95_db": 7.0,
+  "attack_s": 0.004,
+  "release_s": 0.12,
+  "plr_db": 10.0,
+  "deess": {
+   "f": 4500,
+   "pct": 80,
+   "ratio": 1.0,
+   "max_db": 10
+  },
+  "why": "Ep01's chain unchanged (same narrator, model and style annotations)"
+ },
+ "reverb": {},
+ "music": {
+  "under_voice_lu": 15.0,
+  "gap_swell_db": 3.0,
+  "ride": 0.3,
+  "dyn": {
+   "ratio": 2.0,
+   "below_p95": 6.0,
+   "att": 0.005,
+   "rel": 0.15,
+   "plr": 10.0
+  },
+  "hold": [],
+  "duck": [],
+  "pieces": [
+   {
+    "name": "inquiry",
+    "take": "R2",
+    "src": [
+     0.0,
+     45.0
+    ],
+    "anchor_src": 0.093,
+    "snap": true,
+    "at": "s03.cut.TWO1",
+    "fade_out": [
+     "s03.two2.turnBack",
+     [
+      "s03.end.snap",
+      -0.25
+     ]
+    ],
+    "why": "R2 from its sparse plucked opening, its first downbeat on the pull back out of the stare; inside its passing window (0-45 s); fades over the last line so the bubble snap lands dry"
+   }
+  ]
+ },
+ "beds": [
+  {
+   "sound": "room",
+   "from": 0.0,
+   "to": "s03.cut.OFFICE",
+   "fade_out_s": 0.4,
+   "rel_lu": -36.0,
+   "why": "the conversation's room tone: alone under the stare and the arithmetic hold (the PDF's quiet room tone)"
+  },
+  {
+   "sound": "office",
+   "from": "s03.cut.OFFICE",
+   "to": "s03.cut.TWO2",
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.3,
+   "rel_lu": -33.0,
+   "why": "inside Sam's head: the filing office's still air"
+  },
+  {
+   "sound": "room",
+   "from": "s03.cut.TWO2",
+   "to": "end",
+   "fade_in_s": 0.3,
+   "cut_at": "end",
+   "cut": "dead",
+   "rel_lu": -36.0,
+   "why": "back in the conversation to the hard cut"
+  }
+ ],
+ "cues": [
+  {
+   "at": "s03.ecu.blink",
+   "sound": "clock_tick",
+   "class": "small",
+   "align": "onset",
+   "trim_db": -3.0,
+   "pan": 0.0,
+   "why": "the tiny blink: the quiet room-tone tick in the hold"
+  },
+  {
+   "at": "s03.ecu.pullback",
+   "sound": "whoosh_soft",
+   "class": "story",
+   "pan": 0.13,
+   "why": "pull back: the eyes rush away"
+  },
+  {
+   "at": "s03.two.dots",
+   "sound": "pluck_D5",
+   "class": "texture",
+   "align": "onset",
+   "pan": -0.06,
+   "repeat": {
+    "n": 3,
+    "every": 0.166666667,
+    "sounds": [
+     "pluck_D5",
+     "pluck_C5",
+     "pluck_Bb4"
+    ],
+    "step_db": -1.0
+   },
+   "why": "the bubble empties: three dots slip out and fall, two drawings apart (in R2's C minor)"
+  },
+  {
+   "at": "s03.face.escape",
+   "sound": "pupil_slip",
+   "class": "story",
+   "pan": -0.09,
+   "why": "PUPIL SLIP: the pupils pop out and hop off screen left"
+  },
+  {
+   "at": "s03.wall.run",
+   "sound": "scurry",
+   "class": "small",
+   "align": "onset",
+   "pan": [
+    0.2,
+    0.03
+   ],
+   "why": "two pupils scurry in from the right on tiny feet"
+  },
+  {
+   "at": "s03.wall.duck",
+   "sound": "whoosh_soft",
+   "class": "texture",
+   "pan": 0.01,
+   "dur": 0.3,
+   "why": "they duck behind the thin wall"
+  },
+  {
+   "at": "s03.wall.duck2",
+   "sound": "whoosh_soft",
+   "class": "texture",
+   "pan": 0.01,
+   "dur": 0.3,
+   "trim_db": -1.0,
+   "why": "the looming eye turns; they duck again"
+  },
+  {
+   "at": "s03.face.zip",
+   "sound": "zip_in",
+   "class": "story",
+   "pan": -0.09,
+   "why": "the pupils zip back into his eye, a little ping"
+  },
+  {
+   "at": "s03.exam.card1",
+   "sound": "shuffle",
+   "class": "small",
+   "align": "start",
+   "skip_s": 0.7,
+   "pan": 0.06,
+   "why": "card shuffle: the examiner raises card 1 (the riffle's end and its snap)"
+  },
+  {
+   "at": "s03.exam.file1",
+   "sound": "paper_slide",
+   "class": "small",
+   "align": "onset",
+   "pan": 0.01,
+   "trim_db": -2.0,
+   "why": "card 1 laid on the done pile"
+  },
+  {
+   "at": "s03.exam.card2",
+   "sound": "shuffle",
+   "class": "small",
+   "align": "start",
+   "skip_s": 0.7,
+   "pan": 0.06,
+   "why": "card 2"
+  },
+  {
+   "at": "s03.exam.file2",
+   "sound": "paper_slide",
+   "class": "small",
+   "align": "onset",
+   "pan": 0.01,
+   "trim_db": -2.0,
+   "why": "card 2 to the pile"
+  },
+  {
+   "at": "s03.exam.card3",
+   "sound": "shuffle",
+   "class": "small",
+   "align": "start",
+   "skip_s": 0.7,
+   "pan": 0.06,
+   "why": "card 3, the hardest"
+  },
+  {
+   "at": "s03.exam.file3",
+   "sound": "paper_slide",
+   "class": "small",
+   "align": "onset",
+   "pan": 0.01,
+   "trim_db": -2.0,
+   "why": "card 3 to the pile"
+  },
+  {
+   "at": "s03.cmp.selA",
+   "sound": "pen",
+   "class": "small",
+   "align": "start",
+   "dur": 0.4,
+   "pan": 0.09,
+   "trim_db": -2.0,
+   "why": "averted gaze: the word circled, quick"
+  },
+  {
+   "at": "s03.cmp.selD",
+   "sound": "pen",
+   "class": "small",
+   "align": "start",
+   "dur": 0.4,
+   "pan": 0.09,
+   "trim_db": -2.0,
+   "why": "direct gaze: the word circled, late"
+  },
+  {
+   "at": "s03.office.in",
+   "sound": "whoosh_soft",
+   "class": "small",
+   "pan": 0.01,
+   "trim_db": -2.0,
+   "why": "the office opens out of his head (iris)"
+  },
+  {
+   "at": "s03.office.find",
+   "sound": "drawer",
+   "class": "story",
+   "pan": -0.19,
+   "why": "a worker pulls a drawer: the giant eye is in the way"
+  },
+  {
+   "at": "s03.office.diff",
+   "sound": "bump",
+   "class": "small",
+   "pan": 0.0,
+   "why": "the eyes loom a little closer: the cabinets rattle (Ep01's light rattle and knock)"
+  },
+  {
+   "at": "s03.office.withdraw",
+   "sound": "whoosh_soft",
+   "class": "small",
+   "pan": 0.0,
+   "why": "the eyes withdraw up out of the office"
+  },
+  {
+   "at": "s03.office.label",
+   "sound": "flip",
+   "class": "small",
+   "pan": -0.02,
+   "trim_db": -2.0,
+   "why": "the board flips: GAZE AVERSION"
+  },
+  {
+   "at": "s03.office.resume",
+   "sound": "drawer",
+   "class": "small",
+   "pan": -0.13,
+   "trim_db": -4.0,
+   "why": "workers calmly resume: a drawer"
+  },
+  {
+   "at": [
+    "s03.office.resume",
+    0.4
+   ],
+   "sound": "paper_slide",
+   "class": "texture",
+   "align": "onset",
+   "pan": 0.09,
+   "repeat": {
+    "n": 3,
+    "every": 0.6,
+    "alt_db": -1.5,
+    "pan_step": -0.1
+   },
+   "why": "cards tray to tray"
+  },
+  {
+   "at": "s03.two2.grab",
+   "sound": "cork_squeak",
+   "class": "small",
+   "pan": -0.22,
+   "trim_db": -2.0,
+   "why": "he grabs his bubble (a soft squeak)"
+  },
+  {
+   "at": "s03.end.snap",
+   "sound": "bubble_snap",
+   "class": "hero",
+   "align": "onset",
+   "pan": -0.06,
+   "why": "SPEECH-BUBBLE SNAP: 323"
+  }
+ ],
+ "suffix": "_r2"
+}

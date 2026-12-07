@@ -62,12 +62,19 @@ WHAT = {   # for the forced choice: what each story or hero sound should be hear
     'card_1': 'a paper card flicked', 'pat': 'a paper card landing softly', 'sip': 'a sip of tea', 'birds': 'birdsong'}
 
 
+def plan_path(short):
+    """--plan FILE (relative to ep01-shorts) picks another plan, e.g. a version kept for comparison; else the Short's own"""
+    a = sys.argv
+    return os.path.join(SH, a[a.index('--plan') + 1]) if '--plan' in a else os.path.join(SH, short, 'audio', 'mix_plan.json')
+
+
 def paths(short, C=None):
     B = lambda *p: os.path.join(SH, short, *p)
-    P = {'plan': B('audio', 'mix_plan.json'), 'cues': B('design', 'cues.json'), 'vo': B('audio', 'vo', 'vo.wav'),
-         'words': B('audio', 'vo', 'words.json'), 'wav': B('audio', f'{short}_mix.wav'), 'flac': B('audio', f'{short}_mix.flac'),
-         'stems': B('audio', 'stems'), 'report': B('audio', 'mix_report.json'), 'listen': B('audio', 'listen_report.json'),
-         'm4a': B('audio', f'{short}_aac.tmp.m4a'), 'picture': B('out', f'{short}_picture.mp4'), 'mp4': B('out', f'{short}.mp4')}
+    x = (C or {}).get('suffix', '')           # a plan's "suffix" names every output apart: short03_r2_mix.flac, out/short03_r2.mp4
+    P = {'plan': plan_path(short), 'cues': B('design', 'cues.json'), 'vo': B('audio', 'vo', 'vo.wav'),
+         'words': B('audio', 'vo', 'words.json'), 'wav': B('audio', f'{short}{x}_mix.wav'), 'flac': B('audio', f'{short}{x}_mix.flac'),
+         'stems': B('audio', 'stems' + x), 'report': B('audio', f'mix_report{x}.json'), 'listen': B('audio', f'listen_report{x}.json'),
+         'm4a': B('audio', f'{short}{x}_aac.tmp.m4a'), 'picture': B('out', f'{short}_picture.mp4'), 'mp4': B('out', f'{short}{x}.mp4')}
     for k in ('picture', 'mp4'):
         if C and C.get(k): P[k] = B(C[k])
     return P
@@ -78,6 +85,20 @@ def sfx_path(name):
         p = os.path.join(d, name + '.flac')
         if os.path.exists(p): return p
     raise FileNotFoundError(f'no sound {name} in the Shorts\' library or Ep01\'s')
+
+
+def music_track(pieces, E, N, irs):
+    """Ep01's music_track, plus pieces from a file of this production ("file", relative to ep01-shorts: a score made here)"""
+    takes = {}; out = np.zeros((N, 2)); log = []; marks = {}
+    for p in sorted(pieces, key=lambda p: 'splice_to' in p):
+        key = p.get('file') or p['take']
+        if key not in takes:
+            takes[key] = load(os.path.join(SH, p['file'])) if p.get('file') else load(os.path.join(EP01, 'audio', 'score', p['take'] + '.mp3'))
+        i0, seg, line = mf.place_piece(p, takes[key], E, N, marks)
+        seg = mf.filt(seg, p, irs)[:N - i0]
+        out[i0:i0 + len(seg)] += seg; log.append(line)
+    log.sort()
+    return out, log, marks
 
 
 def clock(P, words):
@@ -171,7 +192,7 @@ def mix(short):
         # ---- music (Ep01's score, placed piece by piece)
         M = C['music']
         if M.get('pieces'):
-            music, mlog, marks = mf.music_track(M['pieces'], E, N, irs)
+            music, mlog, marks = music_track(M['pieces'], E, N, irs)
             music, m_dyn = bx.bus_comp(music, **M['dyn'])
             Lm = lufs(music)
             stc = loud_curve(music, 3.0); live = stc > -60

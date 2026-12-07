@@ -133,13 +133,28 @@ def run_jobs(jobs):
     if spent + len(jobs) > budget():
         raise SystemExit(f'{spent} requests in the ledger + {len(jobs)} would pass the budget of {budget()}')
     print(len(jobs), 'requests;', spent, 'in the ledger before', flush=True)
+    import threading
+    stop = threading.Event()                  # a cap or quota answer stops the run: nothing queued after it is sent, nothing retried
+
+    def one(l, n):
+        if stop.is_set():
+            raise RuntimeError('not sent: the run stopped after a cap or quota answer')
+        try:
+            return vo.speak_one(l, n)
+        except Exception as e:
+            if re.search(r'429|quota|rate.?limit|resource.?exhausted|\bcap\b', str(e), re.I):
+                stop.set()
+            raise
+
     with ThreadPoolExecutor(3) as ex:
-        futs = {ex.submit(vo.speak_one, l, n): (l['id'], n) for l, n in jobs}
+        futs = {ex.submit(one, l, n): (l['id'], n) for l, n in jobs}
         for f, (lid, n) in futs.items():
             try:
                 print(lid, n, f.result()[1], flush=True)
             except Exception as e:
                 print(lid, n, 'FAILED', e, flush=True)
+    if stop.is_set():
+        raise SystemExit('stopped on a cap or quota answer; not retried')
 
 
 def ids():
