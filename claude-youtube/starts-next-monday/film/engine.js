@@ -329,6 +329,14 @@
     const S = { cue: (name, t, p) => ev.cues.push({ name, t, p: p || {} }), bed: (name, t0, t1, p) => ev.beds.push({ name, t0, t1, p: p || {} }),
       silence: (t0, t1) => ev.silences.push({ t0, t1 }), duck: (t0, t1, level) => ev.ducks.push({ t0, t1, level }), seq };
     if (seq.sound) { try { seq.sound(S); } catch (e) { warn(seq.id + ' sound: ' + e.message); } }
+    // every wipe transition gets the contract's 'wipe' cue: a whoosh placed on the same moment becomes it, else one is added
+    (seq.shots || []).forEach(sh => {
+      const tr = sh.in, ty = tr && (typeof tr === 'string' ? tr : tr.type); if (ty !== 'wipe' || sh.at == null) return;
+      if (ev.cues.some(c => c.name === 'wipe' && Math.abs(c.t - sh.at) < 0.2)) return;
+      const wh = ev.cues.find(c => c.name === 'whoosh' && Math.abs(c.t - sh.at) < 0.2);
+      if (wh) wh.name = 'wipe'; else ev.cues.push({ name: 'wipe', t: sh.at, p: { x: W / 2, what: 'the orange wipe' } });
+    });
+    ev.cues.sort((a, b) => a.t - b.t);
     return (seq._score = ev);
   };
   // every sequence's sound events in global (narration) seconds, with each cue's nearest spoken word as a spotting note
