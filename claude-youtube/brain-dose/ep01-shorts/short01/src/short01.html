@@ -91,6 +91,7 @@ const reachMod = (d, k) => { const f = REACH_FIT[d]; if (!f) return undefined; c
 const RETREAT_MOD = { 0: { smear: [{ limb: 'aF', from: [.97 * .66, .16 + .34 * .3], via: [.62, .62], type: 'multi', n: 2 }] } };
 const REACH_LEN = plen('reach_v2'), RETREAT_LEN = plen('retreat_v2'), LIFT_LEN = plen('lift_v2');
 B.recoil = q12(B.slam + 1 / 12);
+B.walkIn = Math.max(B.walkIn, q12(B.recoil + (RETREAT_LEN - 8) / 24));   // the recoil plays out (its last 8 frames are a settle) before he walks back in
 B.walkEnd = B.walkIn + Math.round((MARK.x - WRITE_X) / STRIDE) / 12;
 B.liftPair = B.lift + fod('lift_v2', 4) / 24;                  // the pair comes up out of the box
 B.cradle = B.lift + fod('lift_v2', 7) / 24;
@@ -425,6 +426,8 @@ B.sit = Math.max(B.sit, B.carryEnd + fod(SETD, 6) / 24);
 B.shoesOn = Math.max(B.shoesOn, q12(B.sit + 0.5));
 B.lace = Math.max(B.lace, q12(B.sit + plen('sit_lace') / 24));
 B.laceEnd = q12(B.lace + plen('lace_v2') / 24);
+B.stand = Math.max(B.stand, q12(B.laceEnd));                   // never before the bow is tied
+B.exit = Math.max(B.exit, q12(B.stand + 1));
 B.glance = q12(B.stand + 6 / 12);
 B.exitN = Math.ceil((1180 - UP_X) / STROLL);
 const ringOf = d => d < 1 ? 0 : d >= 5 ? 1 : [0.12, 0.38, 0.64, 0.88][d - 1];   // the pen ring, drawn with the pen (circle 1-4)

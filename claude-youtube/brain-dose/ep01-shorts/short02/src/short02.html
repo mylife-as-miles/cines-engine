@@ -247,7 +247,7 @@ function fsAt(t) {   // -> {pose, drawing | t, cupOnSaucer, card}
   // §4: sips while it all lands and the cloud goes down; on "But" the cup goes down on the saucer (CLINK); the note card
   if (t < B.cup0) return { pose: 'sip_loop', t: fl12(t) - q12(B.s4) };
   if (t < B.drop0) { const d = segDrawing('cup_down', [[B.cup0, 0]], t); return { pose: 'cup_down', drawing: d, cupOnSaucer: d >= 3 }; }
-  if (t < B.s6 - 0.1) {
+  if (t < SH.E.t0 - 1e-6) {
     const d = segDrawing('note_drop', [[B.drop0, 0, 6], [B.cardGo, 7, 9], [B.catch, 10]], t);
     return { pose: 'note_drop', drawing: d, cupOnSaucer: d <= 10, card: d >= 3 && d <= 7 };
   }
@@ -307,12 +307,12 @@ function samAt(t) {   // -> figure opts (+ held: {kind, ...}) in set px
   }
   // §4: he looks up at the cloud coming down; §5 the card: hands up, caught at the chest, read
   if (t < B.cardGo) return Object.assign(base, { pose: 'look_up_v2', t: fl12(t) - q12(B.s4) });
-  if (t < B.s6 - 0.1) {
+  if (t < SH.E.t0 - 1e-6) {
     const d = segDrawing('card_catch_read', [[B.cardGo, 0, 2], [B.catch, 3]], t), h = PS.held('card_catch_read', d, 1);
     return Object.assign(base, { pose: 'card_catch_read', drawing: d, card: h ? h.rot : null });
   }
   // §6: at the calendar: pulls a block, sets it a week later, the book into the cleared square, a step back
-  if (t < B.s7 - 0.1) {
+  if (t < SH.M.t0 - 1e-6) {
     const d = segDrawing('calendar_clear', [[q12(B.s6), 0, 0], [B.reach, 1, 2], [B.lift, 3, 3], [q12(B.lift + 4 / 24), 4, 4], [B.moved, 5, 5], [B.book, 6, 6], [B.up, 7, 7], [B.placed, 8, 9], [B.stepBack, 10]], t);
     // aimF = the cleared square throughout: 4-5 set the block one row down (MOVE_TO = CLEAR + a week, 73 page px lower),
     // upright, baked by Characters
