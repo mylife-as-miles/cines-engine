@@ -104,7 +104,7 @@
       { at: T.fix, name: '"So here is the fix": the music steadies; your desk in the evening, you at the laptop; you turn to us', in: MON.WIPE, push: { from: 1.0, to: 1.05, x: 900, y: 460 },
         draw(c) { const t = c.t; c.camera({ x: 860, y: 520, zoom: 1.15 });
           const look = seg(t, T.fix + 0.5, T.fix + 0.9);
-          seatFig(c, { tod: 'evening', laptop: 'open', screen: 'blank', time: t }, look > 0.5 ? { pose: 'sit', expr: 'serene', look: [0.1, 0], turn: 0.35 } : { pose: 'type', k: (t * 0.8) % 1, expr: 'focus' });
+          seatFig(c, { tod: 'evening', laptop: 'open', screen: 'blank', time: t }, look > 0.5 ? { pose: 'sit', expr: 'serene', look: [0.1, 0], turn: 0.35 } : { pose: 'type', k: (t * 0.5) % 1, expr: 'focus' });
           tracker(c); } },
       { at: T.three, name: '"Three steps. Today. One. Shrink it to 10 minutes.": closer at the desk; the three numbers slide into the corner, TODAY; step one lights, SHRINK IT on its word; the 10:00 timer lands on the desk and ticks', in: 'cut', push: { from: 1.0, to: 1.06, x: 1060, y: 420 },
         draw(c) { const t = c.t; c.camera({ x: 930, y: 470, zoom: 1.5 });
@@ -118,7 +118,7 @@
           const typing = t > T.writeOne + 0.2, k = seg(t, SHRINK0, SHRINK1);
           MON.desk(c, { tod: 'evening', laptop: 'open', typeK: seg(t, TYPE0, TYPE1), time: t });
           const a = MON.anchor(c, 'desk', 'seat');
-          MON.you(c, Object.assign({ x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: -1, view: 'side' }, typing ? Object.assign({ pose: 'type', k: (t * 0.8) % 1, expr: 'focus' }, typeAt(c))
+          MON.you(c, Object.assign({ x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: -1, view: 'side' }, typing ? Object.assign({ pose: 'type', k: (t * 0.5) % 1, expr: 'focus' }, typeAt(c))
             : { pose: sitBack, expr: k > 0.6 ? 'amused' : 'worried', look: [-0.8, -0.4], turn: 0.3 }));
           MON.deskFront(c, { tod: 'evening', parts: ['desk'], laptop: 'open', typeK: seg(t, TYPE0, TYPE1), time: t });
           // the block stands on the desk's left end in front of the lamp, big enough to loom over you, then shrinks to a cube
@@ -167,8 +167,8 @@
         draw(c) { const t = c.t, g = c.g; c.camera({ x: 930, y: 500, zoom: 1.3 });
           const placed = t >= T.desk;
           MON.desk(c, { tod: 'night', notebook: placed ? 'open' : false, notebookKind: 'scruffy', lines: 1, time: t });
-          // you step up to the desk with it, bend and set it down open (the kit's place: the hand carries it onto the target), then show it
-          const y = 985, s = dkS(y), x = lerp(1130, NB[0] + 200 * s, ease.inOutSine(seg(t, T.leave, T.leave + 0.8)));
+          // you stand at the desk with it, bend and set it down open (the kit's place: the hand carries it onto the target), then show it
+          const y = 985, s = dkS(y), x = NB[0] + 250 * s;   // Characters: 250 px * s from a desk-high target keeps the arm long (he stands, no slide)
           const rk = seg(t, T.desk - 0.6, T.desk), shown = t > T.desk + 0.25;
           MON.you(c, Object.assign({ x, y, s, face: -1, outfit: 'pajamas' }, placed ? (shown ? { pose: 'present', at: NB, expr: 'proud', look: [0.3, 0], turn: 0.45 } : { pose: 'place', reach: 1, target: NB, expr: 'focus' })
             : t < T.desk - 0.6 ? { pose: 'stand', hold: 'carry', item: ITEM_NB, expr: 'focus', look: [-0.6, 0.5] } : { pose: 'place', reach: rk, target: NB, item: ITEM_NB, expr: 'focus' }));

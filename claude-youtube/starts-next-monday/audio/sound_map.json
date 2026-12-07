@@ -1679,7 +1679,7 @@
    "align": "start",
    "class": "story",
    "why": "you set your trainers down on the mat: two soft steps, 0.12 s apart (One Too Many's step2 and step4, CC0): 98 % 'shoes set down on the floor' against a door knock, a book, a clap, a kick drum (step1 + step3 0.18 s apart read as a door knock, 62 %)",
-   "heard_db": -13.5
+   "heard_db": -12.5
   },
   "shop_bell": {
    "rel_db": -13,
@@ -2832,6 +2832,12 @@
    "t": 184.98,
    "at": 185.38,
    "why": "the doors open behind the held board; it starts to rise at frame 4450 and the open doors show from there"
+  },
+  {
+   "cue": "shoes_set",
+   "t": 171.98,
+   "at": 171.94,
+   "why": "your hands set the trainers on the mat at 171.93 (frame 4127 shows them down); 40 ms ahead of the score's kalimba and piano at 171.98, which masked the shoes on the cue"
   }
  ],
  "sync_why": "Cues placed on the frame where their action first shows on preview 3's picture (out/preview3_picture.mp4, checked frame by frame), instead of the cue's time plus the sound's offset_s. The board's drop-ins now show 3-4.5 frames after their cues, so the fixed 2-frame offset would let the clatter lead the picture by up to 3 frames. Re-measure when the Engine re-times a shot."

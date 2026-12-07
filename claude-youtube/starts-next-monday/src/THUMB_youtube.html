@@ -1,0 +1,377 @@
+<!doctype html><meta charset="utf-8"><title>Starts Next Monday thumbnails</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY · YouTube thumbnails (Test & Compare), drawn as illustrated posters with the production's kits, in
+   the idiom of the series' earlier posters (your-mum-discovers-whatsapp/src/THUMB_youtube.html). One big figure with a bold expression, 2 to 4
+   words in heavy outlined type at the top, nothing in the bottom-right corner (the timestamp). Drawn at 1920x1080, delivered 1280x720.
+   Concepts: publish/titles.md ("Top three, with their thumbnails").
+     ?v=board      POSTPONED. AGAIN.     "the board": the ARRIVALS board's split-flap tiles are the headline, the last two flaps mid-flip, AGAIN.
+                                         beneath; "you" in pajamas with one sock (below the frame), the cereal bowl on one palm and the spoon in
+                                         your mouth, shrugging at us with the biggest guilty grin; the red carpet runs from the bottom edge up
+                                         into the sunburst under the board; the welcome table behind, laid and waiting (the new notebook, the gym
+                                         clothes, a stack of domain tabs with no legible name, the ring light).    (pairs with title 1)
+     ?v=brain      TODAY DOESN'T COUNT   "the calm brain": the brain (nude, the author's pick; its default tone), big at left in his cardigan,
+                                         half-lidded, a small serene smile, the mug of tea in one hand, the other calmly pulling the duvet up over
+                                         "you", who peeks out with one eye, guiltily relieved; the alarm clock rings 5:00 on the bedside table,
+                                         shaking and outraged, and nobody looks at it. A dawn sunburst, deep teal at the edges, orange behind him.
+                                                                                                                   (pairs with title 2)
+     ?v=imaginary  100% IMAGINARY        "Monday you": option A (gold-and-cream tracksuit, headband, glint, rim light) in his strike pose, big at
+                                         centre in a spotlight, solid to the waist and a dotted outline below it, fading out on the stage floor;
+                                         "you", small at the left in the teal hoodie, the marker still in your hand, gazing up at him, starstruck.
+                                                                                                                   (pairs with title 3)
+   Test & Compare runs all three under title 1, "POV: Your Entire Life Starts Next Monday"; no poster shows a word of it (POSTPONED, AGAIN /
+   TODAY, DOESN'T, COUNT / 100%, IMAGINARY; the only other marks are the clock's 5:00 and unreadable tab scribbles). Everything is invented.
+   Render: node tools/shoot.js "src/THUMB_youtube.html?v=board" <png> 1280 720 1500, then JPG (quality 92) and delete the PNG; files
+   thumbs/thumb_1_board.jpg, thumb_2_brain.jpg, thumb_3_imaginary.jpg, and the sheet thumbs/thumbs_sheet.jpg (each at full size and 320 px).
+   ?guide=1 marks the timestamp corner; ?grid=1 draws a 100 px grid; ?full=1 renders at 1920x1080. The other query numbers are the layout
+   knobs used while composing; their defaults are the delivered posters. Drawn here, not in the kits: the sunbursts, the hook type, the poster's
+   split-flap row (the board's own colours; SETS.arrivals has no single-row form), the carpet strip, the welcome table, the tab stack, the
+   spoon in the mouth, the bed, pillow, duvet and bedside table, the clock's angry brows, the stage floor, the spotlight and Monday you's chunky
+   dotted half (the kit's dots are 4 px here and vanish at 320 px). The cast (hero, brain, monday_you), their poses and faces, the cereal
+   bowl, the gym clothes, notebook, ring light, mug and alarm clock come live from the kits: re-render after a change to them. */
+window.addEventListener('load', async () => {
+  const Q = new URLSearchParams(location.search);
+  const v = ({ 1: 'board', a: 'board', 2: 'brain', b: 'brain', 3: 'imaginary', c: 'imaginary' })[(Q.get('v') || 'board').toLowerCase()] || (Q.get('v') || 'board').toLowerCase();
+  if (SETS.ready) await SETS.ready();
+  const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+  const C = POV.C, INK = POV.C.ink;
+  const mkCanvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.lineCap = 'round'; x.lineJoin = 'round'; return [c, x]; };
+  const [work, g] = mkCanvas();
+  const [, dry] = mkCanvas();                              // a scratch canvas: draw a figure once to read its anchors
+  const FLW = 7.6;                                         // figure outline at 1920 (the posters' heavier line)
+  const P = k => Q.get(k) != null ? +Q.get(k) : null;
+  const D = (k, d) => { const x = P(k); return x == null ? d : x; };
+
+  // ------------------------------------------------------------------ helpers (as in the last episode's posters)
+  const rr = (x, y, w, h, r) => { const p = new Path2D(); p.roundRect(x, y, w, h, r); return p; };
+  const circ = (x, y, r) => { const p = new Path2D(); p.arc(x, y, r, 0, TAU); return p; };
+  const ellp = (x, y, rx, ry, a) => { const p = new Path2D(); p.ellipse(x, y, rx, ry, a || 0, 0, TAU); return p; };
+  const poly = (pts, close) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); if (close !== false) p.closePath(); return p; };
+  const fs = (p, fill, lw, ink) => { if (fill) { g.fillStyle = fill; g.fill(p); } if (lw) { g.lineWidth = lw; g.strokeStyle = ink || INK; g.stroke(p); } };
+  const line = (pts, lw, col) => { const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); g.lineWidth = lw; g.strokeStyle = col || INK; g.stroke(p); };
+  const rgba = POV.rgba, lerp = POV.lerp, clamp = POV.clamp;
+  function shade(p, fill, sh, shP, lw) { fs(p, fill); if (sh && shP) { g.save(); g.clip(p); fs(shP, sh); g.restore(); } if (lw) fs(p, null, lw); }
+  function rays(cx, cy, col, n, rot) {
+    g.fillStyle = col; const R = 3200, st = TAU / n;
+    for (let i = 0; i < n; i++) { const a = (rot || 0) + i * st; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a + st / 2) * R, cy + Math.sin(a + st / 2) * R); g.closePath(); g.fill(); }
+  }
+  // a sunburst over a radial gradient (stops: [[t, colour], ...] out to radius r), its lighter rays in `ray`
+  function burstGrad(cx, cy, r, stops, n, rot, ray) {
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); stops.forEach(([t, c]) => gr.addColorStop(t, c)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    rays(cx, cy, ray, n, rot);
+  }
+  function glow(cx, cy, r, col, a) { const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  function vignette(col, a) { const gr = g.createRadialGradient(W / 2, H * 0.48, H * 0.42, W / 2, H * 0.5, H * 1.05); gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(1, rgba(col, a)); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+
+  // heavy hook type: the production's Nunito at its heaviest, a thick ink outline and a flat ink drop; o.key + o.keyCol: a coloured band
+  // inside the ink (the gold outline of 100% IMAGINARY)
+  function hookFont(size) { g.font = SETS.font(1000, size); if ('letterSpacing' in g) g.letterSpacing = Math.round(size * 0.015) + 'px'; }
+  function measure(str, size) { g.save(); hookFont(size); const w = g.measureText(str).width; g.restore(); return w; }
+  function hook(str, x, y, size, fill, o) {
+    o = o || {};
+    g.save(); g.translate(x, y); g.rotate(o.rot || 0); hookFont(size);
+    g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    const lw = size * (o.stroke || 0.21), d = size * 0.085;
+    g.lineWidth = lw; g.strokeStyle = g.fillStyle = o.drop || 'rgba(50,20,10,0.5)'; g.strokeText(str, d * 0.25, d); g.fillText(str, d * 0.25, d);
+    g.strokeStyle = o.ink || INK; g.strokeText(str, 0, 0);
+    if (o.key) { g.lineWidth = size * o.key; g.strokeStyle = o.keyCol || '#FFFFFF'; g.strokeText(str, 0, 0); }
+    g.fillStyle = fill; g.fillText(str, 0, 0);
+    g.restore();
+  }
+  function hookLine(parts, cx, y, size, o) {
+    const ws = parts.map(p => measure(p[0], size)), tw = ws.reduce((a, b) => a + b, 0);
+    let x = cx - tw / 2; const spans = [];
+    parts.forEach((p, i) => { hook(p[0], x, y, size, p[1], o); spans.push([x, x + ws[i]]); x += ws[i]; });
+    return { x0: cx - tw / 2, x1: cx + tw / 2, spans };
+  }
+  function ticks(cx, cy, list, lw, col) { list.forEach(([a, r0, r1]) => line([[cx + Math.cos(a) * r0, cy + Math.sin(a) * r0], [cx + Math.cos(a) * r1, cy + Math.sin(a) * r1]], lw, col)); }
+  function sparkle(x, y, r, col, lw) {
+    const p = new Path2D(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU - PI / 2, q = i % 2 ? r * 0.32 : r; p.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } p.closePath();
+    fs(p, col || '#FFFFFF', lw == null ? Math.max(3, r * 0.14) : lw);
+  }
+  // a figure placed by its head: the head's centre lands on (hx, hy) when it stands upright
+  const feetY = (who, hy, s) => hy + 700 * s * ((POV.CAST[who] && POV.CAST[who].h) || 1);
+  const CREAM = '#FFF3DC';
+
+  // ================================================================== 1 · POSTPONED. AGAIN.  ("the board")
+  // the board's split-flap colours (kit/sets.js ARR), for the poster's one row of tiles
+  const ARR = { body: '#26313A', bodySh: '#1F2830', flap: '#1A2026', flapTop: '#232A31', split: '#07090B', pin: '#4A5560', text: '#FFF3DC' };
+  function flapGlyph(ch, cx, m, F, tw, col) {
+    if (!ch || ch === ' ') return;
+    g.font = SETS.font(1000, F); const w = g.measureText(ch).width, sx = Math.min(0.92, (tw - F * 0.12) / Math.max(1, w));
+    g.save(); g.translate(cx, m); g.scale(sx, 1); g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(ch, 0, F * 0.36); g.restore();
+  }
+  // one tile at (x, y), w x h: `a` showing before, `b` after, ph 0..1 of the flap falling (>= 1: b settled). As the board's arrTile, at poster size.
+  function flapTile(x, y, w, h, a, b, ph, F, col) {
+    const m = y + h / 2, cx = x + w / 2, r = w * 0.07;
+    fs(rr(x, y, w, h, r), ARR.flap); fs(rr(x, y, w, h / 2, [r, r, 0, 0]), ARR.flapTop);
+    const half = (top, ch) => { g.save(); g.beginPath(); g.rect(x, top ? y : m, w, h / 2); g.clip(); flapGlyph(ch, cx, m, F, w, col); g.restore(); };
+    if (ph >= 1 || a === b) flapGlyph(b, cx, m, F, w, col);
+    else {
+      half(true, b); half(false, a);
+      const up = ph < 0.5, sy = Math.max(0.001, Math.abs(Math.cos(ph * PI)));
+      g.save(); g.translate(0, m); g.scale(1, sy); g.translate(0, -m);
+      if (up) { fs(rr(x, y, w, h / 2, [r, r, 0, 0]), ARR.flapTop); half(true, a); fs(rr(x, y, w, h / 2, [r, r, 0, 0]), 'rgba(0,0,0,' + (0.6 * ph).toFixed(3) + ')'); }
+      else { fs(rr(x, m, w, h / 2, [0, 0, r, r]), ARR.flap); half(false, b); fs(rr(x, m, w, h / 2, [0, 0, r, r]), 'rgba(255,255,255,' + (0.2 * (1 - ph)).toFixed(3) + ')'); }
+      g.restore();
+      // the falling flap's lip, a bright edge where it catches the light
+      const ly = up ? m - (h / 2) * sy : m + (h / 2) * sy; if (!up) fs(rr(x, ly, w, y + h - ly, [0, 0, r, r]), 'rgba(0,0,0,0.45)'); line([[x + 6, ly], [x + w - 6, ly]], 3, 'rgba(255,255,255,0.25)');
+    }
+    fs(rr(x, m - 2.5, w, 5, 0), ARR.split);
+    for (const px of [x + 4, x + w - 4]) fs(rr(px - 3, m - 8, 6, 16, 2), ARR.pin);
+  }
+  // the row: the board's dark rail and its tiles; flips {i: [from, ph]}; returns the rail's rect
+  function flapRow(text, cx, y0, tw, th, gap, F, flips) {
+    const n = text.length, pad = Math.round(tw * 0.14), w = n * tw + (n - 1) * gap, x0 = cx - w / 2;
+    const rail = rr(x0 - pad, y0 - pad, w + 2 * pad, th + 2 * pad, pad * 1.1);
+    g.save(); g.translate(8, 14); fs(rail, 'rgba(80,30,10,0.35)'); g.restore();
+    shade(rail, ARR.body, ARR.bodySh, rr(x0 - pad, y0 + th * 0.5, w + 2 * pad, th, 0), FLW * 1.15);
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * (tw + gap), f = flips[i];
+      flapTile(x, y0, tw, th, f ? f[0] : text[i], text[i], f ? f[1] : 1, F, ARR.text);
+      if (f) {   // motion ticks off the tile's sides
+        [[-1, 0.3], [-1, 0.62], [1, 0.3], [1, 0.62]].forEach(([sd, k], j) => { if (sd < 0 && i > 0 && !flips[i - 1]) return; const xx = sd < 0 ? x - gap * 0.5 : x + tw + gap * 0.5;
+          if (sd > 0 && i === n - 1) line([[xx + 10, y0 + th * k], [xx + 34, y0 + th * k - 10 * (j % 2 ? -1 : 1)]], 7, CREAM); });
+      }
+    }
+    return { x0: x0 - pad, x1: x0 + w + pad, y0: y0 - pad, y1: y0 + th + pad };
+  }
+  // the welcome table: a cream cloth with a red runner (the arrivals hall's), its top a shallow trapezoid
+  function welcomeTable(x0, x1, top, front, bot) {
+    const cx = (x0 + x1) / 2, cloth = '#FFFDF6', clothSh = '#EFE6D6', red = '#C8323A', redSh = '#A3262E';
+    fs(ellp(cx, bot + 10, (x1 - x0) * 0.6, 26), 'rgba(120,50,20,0.28)');
+    const fr = new Path2D(); fr.moveTo(x0, front); fr.lineTo(x1, front); fr.lineTo(x1 + 10, bot); for (let i = 0; i <= 12; i++) { const xx = x1 + 10 - (x1 - x0 + 20) * i / 12; fr.quadraticCurveTo(xx + (x1 - x0) / 24, bot + 16, xx, bot); } fr.closePath();
+    shade(fr, cloth, clothSh, rr(x0 - 10, bot - 56, x1 - x0 + 30, 80, 0), FLW * 0.9);
+    g.save(); g.clip(fr); line([[cx - 90, front], [cx - 90, bot + 20]], 1, 'rgba(0,0,0,0)'); g.restore();
+    g.strokeStyle = rgba(INK, 0.16); g.lineWidth = 3; g.beginPath(); for (let i = 1; i < 12; i++) { const xx = x0 + (x1 - x0) * i / 12; g.moveTo(xx, front + 34); g.lineTo(xx + (i - 6) * 1.4, bot - 8); } g.stroke();
+    shade(rr(cx - 92, front, 184, bot - front, 0), red, redSh, rr(cx + 46, front, 46, bot - front, 0), FLW * 0.6);
+    line([[cx - 80, bot - 20], [cx + 80, bot - 20]], 7, '#F4BF54');
+    shade(poly([[x0 + 16, top], [x1 - 16, top], [x1, front], [x0, front]]), cloth, clothSh, poly([[x0 + 10, front - 10], [x1, front - 10], [x1, front], [x0, front]]), FLW * 0.9);
+    shade(poly([[cx - 74, top], [cx + 74, top], [cx + 92, front], [cx - 92, front]]), red, redSh, null, FLW * 0.5);
+  }
+  // the stack of domain tabs (as SETS.tableItem 'domains', with grey scribbles for names, so no name is legible); (x, y) = bottom centre
+  function tabStack(x, y, s) {
+    const cols = ['#FFF3D9', '#D2E4FA', '#FDE3E1', '#E3F2F1', '#FFE3A6'], tabs = ['#F08A3E', '#3A8594', '#E37F78', '#7BAFE1', '#77CC81', '#B7A9C9'];
+    g.save(); g.translate(x, y); g.scale(s, s);
+    fs(ellp(0, 2, 84, 11), 'rgba(70,40,20,0.25)');
+    for (let i = 0; i < 12; i++) {
+      const yy = -i * 15, off = Math.sin(i * 2.3) * 7;
+      fs(rr(-64 + off + (i % 2 ? 44 : -12), yy - 25, 32, 16, 4), tabs[i % tabs.length], 3);
+      fs(rr(-76 + off, yy - 15, 152, 15, 3), cols[i % cols.length], 3);
+    }
+    const ty = -12 * 15 - 15, tx = Math.sin(12 * 2.3) * 7;
+    fs(rr(tx - 76, ty, 152, 15, 3), '#FFFFFF', 3); line([[tx - 50, ty + 7.5], [tx + 34, ty + 7.5]], 4, '#9BB0BB');
+    g.restore();
+  }
+  function drawBoard() {
+    const VX = D('vx', 960), VY = D('vy', 300);                       // the vanishing point: the carpet runs up into the light under the board
+    burstGrad(VX, VY, 1500, [[0, '#FFF0B8'], [0.14, '#FFD27A'], [0.34, '#FCAE4E'], [0.6, '#F08A3A'], [1, '#D9652C']], 30, 0.02, 'rgba(255,255,255,0.13)');
+    glow(VX, VY + 40, 520, '#FFF6D8', 0.5);
+    vignette('#8A3510', 0.3);
+
+    // the red carpet, from the bottom edge up to the board: a strip that shares the rays' vanishing point, gold trim at its edges
+    const CB = D('cb', 760), CW = D('cw', 470), CT = D('ct', 352), cAt = (y, sd) => { const k = (y - VY) / (H + 40 - VY); return lerp(VX, CB, k) + sd * CW * k; };
+    const crp = poly([[cAt(CT, -1), CT], [cAt(CT, 1), CT], [cAt(H + 40, 1), H + 40], [cAt(H + 40, -1), H + 40]]);
+    shade(crp, '#C8323A', '#A3262E', poly([[cAt(CT, 0.45), CT], [cAt(CT, 1), CT], [cAt(H + 40, 1), H + 40], [cAt(H + 40, 0.45), H + 40]]));
+    g.save(); g.clip(crp); for (let i = 0; i < 9; i++) { const y = CT + (H - CT) * Math.pow(i / 9, 1.6); line([[cAt(y, -1), y], [cAt(y, 1), y]], 2 + 3 * i / 9, 'rgba(120,10,20,0.16)'); } g.restore();
+    [-1, 1].forEach(sd => { line([[cAt(CT, sd * 0.86), CT], [cAt(H + 40, sd * 0.86), H + 40]], 9, '#F4BF54'); });
+    fs(crp, null, FLW * 0.8);
+
+    // the welcome table, laid and waiting
+    const TX0 = D('tx0', 1290), TX1 = D('tx1', 1880), TT = D('tt', 640), TF = D('tf', 684), TB = D('tb', 900), IY = D('iy', 664), IS = D('is', 1.15);
+    welcomeTable(TX0, TX1, TT, TF, TB);
+    SETS.tableItem(g, 'ringLight', D('i4', 1790), IY - 6, D('irs', 1.12));
+    tabStack(D('i3', 1652), IY + 2, IS * 0.8);
+    SETS.tableItem(g, 'gymClothes', D('i2', 1514), IY, IS);
+    SETS.tableItem(g, 'notebook', D('i1', 1372), IY + 4, IS);
+
+    // "you", big at left of centre: pajamas, the cereal bowl on one palm, the spoon in your mouth, the biggest guilty grin
+    const YX = D('yx', 640), YHY = D('yhy', 610), YS = D('ys', 1.75), YY = feetY('hero', YHY, YS);
+    const yo = { x: YX, y: YY, scale: YS, facing: 1, pose: 'shrug', outfit: 'pajamas', socks: 'one', lw: FLW, turn: D('ytu', 0.06), look: [D('ylx', 0), D('yly', 0.05)],
+      expr: { brows: { lift: D('bl', 0.22), tilt: D('bt', 0.2), arch: D('ba', 0.26) }, eyes: { r: D('er', 1.08), pupil: 1.05, gloss: 1 }, mouth: { k: 'grin', w: D('mw', 0.36) }, rosy: 1 },
+      override: { head: { tilt: D('yti', 0.12) },
+        armL: { ik: [D('alx', -205), D('aly', -175)], bend: D('alb', -1), hand: 'open', flip: -1, hrot: D('alr', 1.1) },   // the shrug: elbows down, palms up
+        armR: { ik: [D('arx', 205), D('ary', -170)], bend: D('arb', 1), hand: 'open', flip: 1, hrot: D('arr', 0.2) } } };
+    const Y = POV.figure(g, 'hero', yo);
+    // the bowl on his palm (the near-side hand, toward the table), no spoon in it
+    const hb = Y.handR, BS = D('bs', 1.5);
+    POV.PROPS.cereal(g, hb[0] + D('bwx', 4), hb[1] + D('bwy', -40), { s: BS, spoon: false, lw: FLW * 0.9, a: D('bwa', -0.06) });
+    // the spoon in his mouth: the handle out of the corner of the grin, the bowl of it inside
+    { const R = Y.headR, mx = Y.mouth[0] + R * D('spx', 0.2), my = Y.mouth[1] + R * D('spy', 0.02), a = D('spa', 0.42), L = R * D('spl', 0.95);
+      const e = [mx + Math.cos(a) * L, my + Math.sin(a) * L];
+      // a teaspoon's handle: thin at the lips, flaring to a rounded paddle at its end
+      g.save(); g.translate(mx, my); g.rotate(a); const hw0 = R * 0.045, hw1 = R * 0.085, pr = R * 0.12;
+      const hp = new Path2D(); hp.moveTo(0, -hw0); hp.lineTo(L - pr, -hw1); hp.arc(L - pr * 0.3, 0, pr, -PI * 0.62, PI * 0.62); hp.lineTo(L - pr, hw1); hp.lineTo(0, hw0); hp.closePath();
+      fs(hp, '#D5DADF', FLW * 0.75); g.save(); g.clip(hp); fs(rr(0, hw0 * 0.2, L + pr, R * 0.2, 0), '#AEB5BD'); g.restore(); fs(hp, null, FLW * 0.75);
+      line([[R * 0.12, -hw0 * 0.3], [L - pr * 0.6, -hw1 * 0.45]], R * 0.025, 'rgba(255,255,255,0.85)');
+      g.restore(); }
+
+    // the board: the status itself across the top, the last two flaps still falling; AGAIN. beneath
+    const F = D('ff', 196), TW = D('tw', 158), TH = D('th', 214);
+    flapRow('POSTPONED.', 960, D('ry', 40), TW, TH, D('gap', 12), F, { 8: [' ', D('ph1', 0.74)], 9: [' ', D('ph2', 0.86)] });
+    hook('AGAIN.', D('ax', 1010), D('ay', 448), D('as', 168), CREAM, { rot: D('ar', -0.04), drop: 'rgba(90,30,10,0.5)' });
+  }
+
+  // ================================================================== 2 · TODAY DOESN'T COUNT  ("the calm brain")
+  const BED = { wood: '#9C6A48', woodSh: '#86593C', woodLt: '#B9824F', duvet: '#E37F78', duvetSh: '#C9655F', duvetHi: '#F2A49B', sheet: '#FFF8EE', sheetSh: '#EADFCF' };
+  // the alarm clock's outraged brows: the kit's clock drawn wide-eyed, its own brows painted out and two angry ones drawn in (same transform)
+  function clockAngry(x, y, s, t, a) {
+    const o = { s, ring: 1, t, face: true, expr: 'wide', time: '5:00', lw: FLW * 0.9, a, look: [D('clx', -0.7), D('cly', 0.2)] };
+    POV.PROPS.alarmClock(g, x, y, o);
+    const rg = 1, shake = rg * 0.07 * Math.sin(t * 58), hop = rg * 5 * Math.abs(Math.sin(t * 29)), cy = -104, R = 74, lw = o.lw / s;
+    g.save(); g.translate(x, y); g.scale(s, s); g.rotate(a || 0); g.translate(0, -hop); g.rotate(shake);
+    g.save(); g.clip(circ(0, cy, R * 0.79 - lw * 0.5)); fs(rr(-42, cy - 62, 84, 22, 0), '#FFFDF4'); g.restore();
+    g.lineCap = 'round';
+    [-1, 1].forEach(sd => { const cx = sd * 24, by = cy - 18 - 16 - 8; line([[cx - sd * 13, by + 7], [cx + sd * 12, by - 5]], lw * 1.5, INK); });
+    g.restore();
+  }
+  function drawBrain() {
+    const BX0 = D('bx', 560), BY0 = D('by', 520);
+    burstGrad(BX0, BY0, 1650, [[0, '#FFE6B0'], [0.12, '#FFC680'], [0.3, '#F79A5C'], [0.5, '#C9806E'], [0.7, '#4F8E95'], [1, '#1F5866']], 30, 0.03, 'rgba(255,255,255,0.11)');
+    vignette('#0F3440', 0.3);
+
+    // the brain, read first on the scratch canvas for its duvet hand
+    const SX = D('sx', 540), SY = D('sy', 1062), SS = D('ss', 2.3);
+    const bo = { x: SX, y: SY, scale: SS, facing: 1, pose: 'tuck', hold: Q.get('hold') || 'mug', lw: FLW, turn: D('btu', 0.28), expr: 'calm', look: [D('blx', -0.1), D('bly', 0.05)], t: D('st', 0.35) };
+    const B0 = POV.figure(dry, 'brain', bo);
+    const HX = B0.handL[0], HYd = B0.handL[1];                          // his hand on the duvet's corner
+
+    // the bed, from its foot: the headboard, the pillow, "you" peeking out, the duvet pulled up to your nose
+    const YX = D('yx', 1250), YHY = D('yhy', 610), YS = D('ys', 1.3), EDGE = D('edge', 0.42);     // EDGE: the duvet's top at the face, in head radii below its centre
+    const L = FLW;
+    // headboard
+    { const HBW = D('hbw', 380), x0 = YX - HBW, x1 = YX + HBW, top = YHY - 330, bot = YHY + 340;
+      const hb = new Path2D(); hb.moveTo(x0, bot); hb.lineTo(x0, top + 140); hb.bezierCurveTo(x0, top - 10, YX - HBW * 0.52, top - 24, YX, top - 24); hb.bezierCurveTo(YX + HBW * 0.52, top - 24, x1, top - 10, x1, top + 140); hb.lineTo(x1, bot); hb.closePath();
+      shade(hb, BED.wood, BED.woodSh, rr(x1 - 120, top - 60, 140, 800, 0), L);
+      const hi = new Path2D(); hi.moveTo(x0 + 50, bot); hi.lineTo(x0 + 50, top + 150); hi.bezierCurveTo(x0 + 50, top + 46, YX - HBW * 0.45, top + 30, YX, top + 30); hi.bezierCurveTo(YX + HBW * 0.45, top + 30, x1 - 50, top + 46, x1 - 50, top + 150); hi.lineTo(x1 - 50, bot); hi.closePath();
+      fs(hi, BED.woodLt, L * 0.6); }
+    // pillow
+    const pl = POV.spl([[YX - 290, YHY + 200, 1], [YX - 306, YHY + 60], [YX - 270, YHY - 74], [YX - 150, YHY - 108], [YX, YHY - 116], [YX + 150, YHY - 108], [YX + 270, YHY - 74], [YX + 306, YHY + 60], [YX + 290, YHY + 200, 1]], true, 0.9);
+    shade(pl, BED.sheet, BED.sheetSh, ellp(YX + 80, YHY + 190, 330, 90), L);
+    // the bedside table and the clock (beside the headboard, before the duvet)
+    const TBX = D('tbx', 1760), TBY = D('tby', 640);
+    fs(ellp(TBX, TBY + 380, 130, 18), 'rgba(20,50,60,0.25)');
+    shade(rr(TBX - 22, TBY + 20, 44, 360, 8), BED.wood, BED.woodSh, rr(TBX + 2, TBY + 20, 22, 360, 0), L * 0.85);
+    shade(rr(TBX - 124, TBY - 8, 248, 38, 16), BED.woodLt, BED.wood, rr(TBX - 124, TBY + 16, 248, 16, 0), L * 0.85);
+    clockAngry(TBX, TBY - 6, D('cks', 1.12), D('ckt', 0.21), D('cka', -0.04));
+    // "you": one eye open over the duvet, guiltily relieved
+    const yTop = x => {                                                // the duvet's top edge: pulled up at the brain's hand, at your nose in the middle
+      const rest = YHY + 128 * YS * EDGE + 0.00012 * Math.pow(x - YX, 2), lift = Math.exp(-Math.pow((x - HX) / 190, 2));
+      return lerp(rest, HYd + 16, lift);
+    };
+    g.save(); g.beginPath(); g.rect(0, 0, W, yTop(YX) + 30); g.clip();
+    POV.figure(g, 'hero', { x: YX, y: feetY('hero', YHY, YS), scale: YS, lw: L, turn: D('yt', 0.12), look: [D('ylx', -0.55), D('yly', 0.05)],
+      expr: { brows: { lift: D('ybl', 0.1), tilt: D('ybt', 0.2), arch: 0.1 }, eyeR: { k: 'closed' }, eyes: { r: 1.1, lid: D('yld', 0.22), lidTilt: 0.06, pupil: 1.1 }, mouth: { k: Q.get('ymk') || 'smile', w: D('ymw', 0.13), c: D('ymc', 0.06) }, rosy: 1 },
+      override: { head: { tilt: D('yti', 0.1) } } });
+    g.restore();
+    // the duvet: from its top edge down past the bottom of the frame, dots, the turned-down sheet band, folds toward the brain's hand
+    const xl = Math.min(HX - 40, YX - 470), xr = W + 40, top = []; for (let x = xl; x <= xr; x += 10) top.push([x, yTop(x)]);
+    const dv = poly(top.concat([[xr, H + 40], [xl - 30, H + 40]]));
+    shade(dv, BED.duvet, BED.duvetSh, poly([[xl - 40, H - 120], [W + 40, H - 170], [W + 40, H + 40], [xl - 40, H + 40]]));
+    g.save(); g.clip(dv); g.fillStyle = BED.duvetHi; for (let i = 0; i < 70; i++) { const x = xl + (i * 137) % (xr - xl), y = yTop(x) + 70 + ((i * 53) % 420); g.fill(circ(x, y, 12)); } g.restore();
+    const band = poly(top.concat(top.slice().reverse().map(([x, y]) => [x, y + 52])));
+    g.save(); g.clip(dv); shade(band, BED.sheet, BED.sheetSh, poly(top.map(([x, y]) => [x, y + 36]).concat(top.slice().reverse().map(([x, y]) => [x, y + 56]))), L * 0.75); g.restore();
+    fs(dv, null, L);
+    // folds running from the pulled corner
+    g.save(); g.clip(dv); [[0.2, 300, 70], [0.5, 250, 40]].forEach(([a, len, bend]) => { const p = new Path2D(), x0 = HX + 30, y0 = yTop(HX + 30) + 64; p.moveTo(x0, y0); p.quadraticCurveTo(x0 + len * 0.55, y0 + bend, x0 + len * Math.cos(a), y0 + len * Math.sin(a) + bend);
+      g.lineWidth = 16; g.strokeStyle = BED.duvetSh; g.stroke(p); g.lineWidth = L * 0.55; g.strokeStyle = rgba(INK, 0.55); g.stroke(p); }); g.restore();
+
+    // the brain, big at left: half-lidded, a small serene smile, the mug in one hand and the duvet in the other
+    POV.figure(g, 'brain', bo);
+
+    hookLine([['TODAY DOESN’T COUNT', CREAM]], D('tx', 960), D('ty', 196), D('ts', 134), { drop: 'rgba(10,40,50,0.5)' });
+  }
+
+  // ================================================================== 3 · 100% IMAGINARY  ("Monday you")
+  // the outline of a figure's layer, traced (as the kit's dotted gag) and drawn as chunky dots that survive 320 px; keep(x, y) -> 0..1 alpha
+  function traceLayer(cv, step) {
+    const w = Math.ceil(W / step) + 4, h = Math.ceil(H / step) + 4, [mc, mg] = [document.createElement('canvas'), null];
+    mc.width = w; mc.height = h; const x2 = mc.getContext('2d', { willReadFrequently: true }); x2.drawImage(cv, 0, 0, W, H, 2, 2, W / step, H / step);
+    const d = x2.getImageData(0, 0, w, h).data, A0 = new Uint8Array(w * h), A1 = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) A0[i] = d[i * 4 + 3] > 70 ? 1 : 0;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; A1[i] = A0[i] | A0[i - 1] | A0[i + 1] | A0[i - w] | A0[i + w]; }
+    let s = -1; for (let i = 0; i < w * h; i++) if (A1[i]) { s = i; break; } if (s < 0) return [];
+    const DX = [-1, -1, 0, 1, 1, 1, 0, -1], DY = [0, -1, -1, -1, 0, 1, 1, 1], idx = (dx, dy) => { for (let k = 0; k < 8; k++) if (DX[k] === dx && DY[k] === dy) return k; return 0; };
+    let cx = s % w, cy = (s / w) | 0, b = 0; const pts = [[cx, cy]], sx = cx, sy = cy; let second = null;
+    for (let st = 0; st < w * h * 2; st++) {
+      let found = false;
+      for (let i = 1; i <= 8; i++) { const k = (b + i) % 8, nx = cx + DX[k], ny = cy + DY[k];
+        if (nx >= 0 && ny >= 0 && nx < w && ny < h && A1[ny * w + nx]) { const kb = (b + i - 1) % 8; b = idx(cx + DX[kb] - nx, cy + DY[kb] - ny); cx = nx; cy = ny; found = true; break; } }
+      if (!found) break;
+      if (!second) second = [cx, cy]; else if (cx === second[0] && cy === second[1] && pts[pts.length - 1][0] === sx && pts[pts.length - 1][1] === sy) break;
+      pts.push([cx, cy]);
+    }
+    return pts.map(([x, y]) => [(x - 2 + 0.5) * step, (y - 2 + 0.5) * step]);
+  }
+  function chunkyDots(pts, sp, r, col, keep) {
+    const n = pts.length; if (n < 6) return;
+    const sm = pts.map((p, i) => { let x = 0, y = 0; for (let k = -3; k <= 3; k++) { const q = pts[(i + k + n) % n]; x += q[0]; y += q[1]; } return [x / 7, y / 7]; });
+    let acc = sp * 0.5;
+    for (let i = 0; i < n; i++) { const a = sm[i], b2 = sm[(i + 1) % n], Lg = Math.hypot(b2[0] - a[0], b2[1] - a[1]); let u = 0;
+      while (acc + (Lg - u) >= sp) { u += sp - acc; acc = 0; const t = Lg ? u / Lg : 0, x = a[0] + (b2[0] - a[0]) * t, y = a[1] + (b2[1] - a[1]) * t, k = keep(x, y);
+        if (k > 0.02) { g.globalAlpha = k; g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); } }
+      acc += Lg - u; }
+    g.globalAlpha = 1;
+  }
+  // the stage floor from y0 down: warm boards, their seams running to the vanishing point
+  function stageFloor(y0, vx) {
+    fs(rr(-10, y0, W + 20, H - y0 + 10, 0), '#C97B45');
+    g.save(); g.beginPath(); g.rect(0, y0, W, H - y0); g.clip();
+    for (let i = -14; i <= 14; i++) { const xb = vx + i * 190; line([[vx + i * 46, y0], [xb, H + 10]], 3.5, 'rgba(110,50,20,0.35)'); }
+    let y = y0 + 26, h = 26; while (y < H) { line([[0, y], [W, y]], 2.5, 'rgba(110,50,20,0.22)'); h *= 1.45; y += h; }
+    g.restore();
+    fs(rr(-10, y0 - 8, W + 20, 16, 0), '#A9612F'); line([[0, y0 - 8], [W, y0 - 8]], FLW * 0.8); line([[0, y0 + 8], [W, y0 + 8]], 3, 'rgba(60,20,0,0.4)');
+  }
+  function drawImaginary() {
+    const MX = D('mx', 1060), MHY = D('mhy', 392), MS = D('ms', 1.1), MY = feetY('monday_you', MHY, MS), FY = D('fy', 884);
+    burstGrad(MX, MHY + 40, 1600, [[0, '#FFF6CC'], [0.13, '#FFE08A'], [0.32, '#FBBE57'], [0.56, '#F2953F'], [1, '#D7682E']], 30, 0.01, 'rgba(255,255,255,0.14)');
+    vignette('#7A3510', 0.28);
+    stageFloor(FY, MX);
+    // the spotlight cone from above, its pool on the boards
+    g.save(); g.globalCompositeOperation = 'screen';
+    const SR = D('sr', 430), cone = new Path2D(); cone.moveTo(MX - SR * 0.3, -20); cone.lineTo(MX + SR * 0.3, -20); cone.lineTo(MX + SR, FY + 90); cone.ellipse(MX, FY + 90, SR, SR * 0.2, 0, 0, PI); cone.closePath();
+    const cg = g.createLinearGradient(0, 0, 0, FY + 100); cg.addColorStop(0, 'rgba(255,248,220,0.5)'); cg.addColorStop(1, 'rgba(255,248,220,0.18)'); g.fillStyle = cg; g.fill(cone);
+    g.restore();
+    fs(ellp(MX, FY + 90, SR, SR * 0.2), 'rgba(255,246,214,0.4)');
+
+    // Monday you: solid to the waist, a dotted outline below it that fades out toward the floor
+    const mo = { x: MX, y: MY, scale: MS, facing: 1, pose: 'strike', lw: FLW, expr: 'heroic', look: [0, 0.05], t: D('mt', 0.4), turn: D('mtu', 0) };
+    const [Ac, Ag] = mkCanvas(), [Bc, Bg] = mkCanvas();
+    const M = POV.figure(Ag, 'monday_you', mo);
+    POV.figure(Bg, 'monday_you', Object.assign({}, mo, { glow: 0 }));
+    const WY = M.pelvis[1] + D('wy', 40) * MS, WF = D('wf', 40);       // the waist line and the width of its fade
+    const fadeTop = y => clamp((WY + WF - y) / (2 * WF), 0, 1);           // 1 above the waist, 0 below
+    const LY0 = D('ly0', 0.4), fadeLegs = y => clamp(1 - (y - WY) / ((H - WY) * (1 - LY0) + 1) + LY0 * 0, 0, 1);
+    // the dotted half: a faint ghost of the legs, then the dots
+    g.save(); g.globalAlpha = D('ghost', 0.18);
+    { const [Gc, Gg] = mkCanvas(); Gg.drawImage(Bc, 0, 0); Gg.globalCompositeOperation = 'destination-in'; const gr = Gg.createLinearGradient(0, WY - WF, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(WF * 2 / (H - WY + WF), 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0.25)'); Gg.fillStyle = gr; Gg.fillRect(0, 0, W, H); g.drawImage(Gc, 0, 0); }
+    g.restore();
+    const pts = traceLayer(Bc, D('step', 2));
+    chunkyDots(pts, D('dsp', 30), D('dr', 7.2), INK, (x, y) => (1 - fadeTop(y)) * clamp(1 - Math.max(0, y - (WY + 80)) / D('dfl', 300) * (1 - D('dmin', 0.35)), D('dmin', 0.35), 1));
+    // the solid half, the rim light with it
+    Ag.globalCompositeOperation = 'destination-in'; { const gr = Ag.createLinearGradient(0, WY - WF, 0, WY + WF); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); Ag.fillStyle = gr; Ag.fillRect(0, 0, W, H); }
+    g.drawImage(Ac, 0, 0);
+    // a gleam on the glint
+    sparkle(M.headTop[0] + M.headR * D('gx', 0.62), M.headTop[1] + M.headR * D('gy', 0.22), D('gr', 30), '#FFFFFF', 3);
+
+    // "you", small at the left: the marker still in your hand, gazing up at him, starstruck
+    const YX = D('yx', 340), YS = D('ys', 0.74), YY = D('yy', FY + 150);
+    const Y = POV.figure(g, 'hero', { x: YX, y: YY, scale: YS, facing: 1, holding: 'marker', lw: FLW * 0.85, expr: Q.get('yex') || 'delighted', lookAt: [M.head[0], M.head[1]], turn: D('ytu', 0.18),
+      override: { head: { tilt: D('yti', -0.12) } } });
+    [[1.3, -1.05, 26], [-1.25, -0.8, 20], [1.6, -0.2, 16]].forEach(([dx, dy, r], i) => sparkle(Y.head[0] + Y.headR * dx, Y.head[1] + Y.headR * dy, r, i % 2 ? '#FFF3B0' : '#FFFFFF'));
+
+    // the label: cream, on a gold outline darker than his gold, inside the ink
+    hookLine([['100% IMAGINARY', CREAM]], D('tx', 960), D('ty', 200), D('ts', 172), { key: D('tk', 0.1), keyCol: '#9A6410', drop: 'rgba(90,40,10,0.5)' });
+  }
+
+  ({ board: drawBoard, brain: drawBrain, imaginary: drawImaginary }[v] || drawBoard)();
+
+  if (Q.get('grid')) { g.save(); g.lineWidth = 1; g.font = '18px sans-serif'; g.textBaseline = 'top'; for (let x = 0; x <= W; x += 100) { g.strokeStyle = x % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.fillStyle = '#000'; g.fillText(x, x + 3, 3); } for (let y = 0; y <= H; y += 100) { g.strokeStyle = y % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = '#000'; g.fillText(y, 3, y + 3); } g.restore(); }
+  if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }
+  const full = Q.get('full'), ow = full ? W : (P('w') || 1280), oh = full ? H : Math.round(ow * 9 / 16);
+  const out = document.createElement('canvas'); out.width = ow; out.height = oh; document.body.appendChild(out);
+  const o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high'; o.drawImage(work, 0, 0, out.width, out.height);
+  window.FRAME_READY = true;
+});
+</script>

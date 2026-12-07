@@ -54,7 +54,7 @@ KEY_FX = [(('board_flap',), 'small plastic flaps clattering', 0.05, 0.9), (('ala
           # preview 3's restaged chapter 7 and the fix round's other new actions (a fifth element: only these files)
           (('tick',), 'a clock ticking', 0.05, 2.2, ('timer_tick+timer_tock',)), (('type_keys',), 'typing on a keyboard', 0.05, 1.6, ('typing_taps',)),
           (('search_typed',), 'typing on a keyboard', 0.05, 0.6), (('notebook_set',), 'a book put down on a table', 0.05, 0.4),
-          (('shoes_set',), 'shoes set down on the floor', 0.05, 0.5), (('pop',), 'a small click', 0.05, 0.4, ('rec_start',)),
+          (('shoes_set',), 'shoes set down on the floor', 0.05, 0.5), (('pop',), 'a small click', 0.05, 0.4, ('play_click',)),
           (('tracker_title',), 'a card slapped down on a table', 0.15, 0.3), (('page_turn',), 'a pencil writing on paper', 0.05, 1.2, ('chalk',)),
           (('doors_slide',), 'a whoosh', 0.05, 0.6)]
 
