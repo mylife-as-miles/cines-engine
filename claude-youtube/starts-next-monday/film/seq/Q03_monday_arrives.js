@@ -109,9 +109,9 @@
           room(c, LAMP, { expr: 'asleep', glasses: 'reading' }, { clock: { time: '5:01', look: [0.7, 0.2] }, brain: { hold: 'mug', glasses: 'reading', expr: 'calm_closed' } });
           c.screen(); c.g.fillStyle = `rgba(30,24,44,${0.3 * seg(t, T.thatIs, T.thatIs + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
           const r = MON.board(c, { t0: T.thatIs, state: 'postponed', prev: 'arriving', tFlip: T.postponed, reason: 'DUE TO MONDAY', tReason: T.due });
-          // AGAIN lands at the end of the remark row (the kit's reason rect), beside DUE TO MONDAY, clear of the other rows
+          // AGAIN lands under the remark row (the kit's reason rect), over the filler rows, so POSTPONED and DUE TO MONDAY stay clear
           c.screen(); const rs = r && r.reason, st = r && r.rows && r.rows[0] ? r.rows[0].status : { x: 1180, y: 160, w: 560, h: 74 };
-          if (rs) STAGE.stamp(c, Math.min(rs.x + rs.w - 210, 1600), rs.y + rs.h * 0.5, T.due + 0.75, 'AGAIN', { size: 88, rot: -0.12 });
+          if (rs) STAGE.stamp(c, 1380, rs.y + rs.h + 140, T.due + 0.75, 'AGAIN', { size: 100, rot: -0.12 });
           else STAGE.stamp(c, st.x + st.w * 0.5, st.y + 330, T.due + 0.75, 'AGAIN', { size: 110, rot: -0.12 });
           c.reset();
         } },

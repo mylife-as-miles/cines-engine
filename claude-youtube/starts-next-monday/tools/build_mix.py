@@ -338,7 +338,7 @@ def main():
     M = json.load(open(os.path.join(ROOT, 'audio', 'sound_map.json'))); MX = M['mix']
     T = float(cs['total']); N = int(round(T * SR)); missing = set()
     report = {'cuesheet': os.path.relpath(cs_path, ROOT), 'draft': draft, 'total': T, 'music': 'none (--no-music)' if no_music else None}
-    name = 'mix_nomusic' if no_music else 'mix'
+    outname = 'mix_nomusic' if no_music else 'mix'
     if not no_music: os.makedirs(os.path.join(OUT, 'mix_stems'), exist_ok=True)
 
     # ---------------- 1. voice ----------------
@@ -661,7 +661,7 @@ def main():
         g_total = tp_limiter_gain(mix * undb(gain_db), MX['true_peak_ceiling_dbtp'])
     final = mix * (undb(gain_db) * g_total)[:, None]
     for k in stems: stems[k] = stems[k] * (undb(gain_db) * g_total)[:, None]
-    out_wav = os.path.join(OUT, name + '.wav')
+    out_wav = os.path.join(OUT, outname + '.wav')
     sf.write(out_wav, final.astype(np.float32), SR, subtype='PCM_24')
     if not no_music:
         for k, x in stems.items(): sf.write(os.path.join(OUT, 'mix_stems', k + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
@@ -700,7 +700,7 @@ def main():
     meas['stereo']['mix']['mono_downmix_lufs'] = round(lufs(mono), 2)
     meas['voice_lufs_in_mix'] = round(lufs(stems['voice']), 1)
     report['master'] = meas; report['missing'] = sorted(missing)
-    json.dump(report, open(os.path.join(OUT, name + '_report.json'), 'w'), indent=1)
+    json.dump(report, open(os.path.join(OUT, outname + '_report.json'), 'w'), indent=1)
     print(f"cue sheet: {report['cuesheet']}{' (DRAFT)' if draft else ''}; voice {raw_lufs:.1f} -> {Lv:.1f} LUFS (comp {max_gr:.1f} dB)")
     print(f"beds: {len(placed)} spans; speech regions {len(regs)}; max duck {duck.min():.1f} dB; effects {len(fxlog)}")
     print(f"master: {meas['integrated_lufs']} LUFS, TP {meas['true_peak_dbtp']} dBTP, sample peak {meas['sample_peak_dbfs']} dBFS, "
@@ -709,7 +709,7 @@ def main():
           f"end screen {meas['end_screen_music_lufs']} LUFS; voice in mix {meas['voice_lufs_in_mix']} LUFS")
     if missing: print('MISSING:', ', '.join(sorted(missing)))
     print('effects as heard re voice: ' + ', '.join(f"{k} median {v['median']} dB ({v['min']} to {v['max']}, n {v['n']})" for k, v in heard_sum.items()))
-    print(f"wrote {os.path.relpath(out_wav, ROOT)}{'' if no_music else ', mix_stems/{voice,music,fx}.flac'}, {name}_report.json")
+    print(f"wrote {os.path.relpath(out_wav, ROOT)}{'' if no_music else ', mix_stems/{voice,music,fx}.flac'}, {outname}_report.json")
 
 
 if __name__ == '__main__':

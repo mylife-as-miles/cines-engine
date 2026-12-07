@@ -46,9 +46,9 @@
           const fy = MON.you(c, { x: YX, y: FY, s: ahS(FY) * 0.95, face: -1, pose: nbk > 0 ? 'hold_card' : 'hands_clasped', expr: t > T.ten ? 'proud' : 'hopeful', look: [-0.7, 0], turn: 0.3 });
           if (nbk > 0 && fy && fy.A && fy.A.handL && fy.A.handR && MON.has('notebookProp')) {
             const hx = (fy.A.handL[0] + fy.A.handR[0]) / 2, hy = (fy.A.handL[1] + fy.A.handR[1]) / 2;
-            SETS.notebookProp(c.g, hx, hy - 30, 0.62 * nbk, { kind: 'new', open: true, text: SENT, time: t }); }
+            SETS.notebookProp(c.g, hx, hy - 30, 0.85 * nbk, { kind: 'new', open: true, text: SENT, time: t }); }
           MON.hallFront(c, {});
-          MON.card(c, 'timer', { x: 1650, y: 600, scale: 0.38, k: seg(t, T.who + 0.1, T.who + 0.45), secs: 0, done: seg(t, T.ten, T.ten + 0.4), time: t });
+          MON.card(c, 'timer', { x: 1590, y: 600, scale: 0.38, k: seg(t, T.who + 0.1, T.who + 0.45), secs: 0, done: seg(t, T.ten, T.ten + 0.4), time: t });
         } },
       { at: T.finally - 0.3, name: '"Finally,": Monday you, warm, says it (his mouth moves)', in: 'cut', push: { from: 1.0, to: 1.05, x: 760, y: 360 },
         draw(c) {

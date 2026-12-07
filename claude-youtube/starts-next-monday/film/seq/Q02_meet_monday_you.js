@@ -95,8 +95,9 @@
           });
           panel(c, 3, T.answers, { x: 960, y: 540, zoom: 1.05 }, () => {
             YC.ground(c, 'mint');
-            MON.card(c, 'inbox', { x: 1230, y: 520, scale: 1.0, minText: 44, k: 1, n: Math.round(lerp(99, 0, ease.inOutSine(seg(t, T.answers + 0.2, T.email + 0.5)))), time: t });
-            MON.monday(c, { x: 400, y: 1010, s: 0.9, face: 1, pose: t > T.email + 0.5 ? 'thumbs_up' : 'stand', expr: 'heroic', glow: 0.6 });
+            // the kit's inbox card keeps its text 44 px on screen, so in a panel it fills the frame: the card alone, centred
+            if (!MON.has('inbox')) MON.monday(c, { x: 400, y: 1010, s: 0.9, face: 1, pose: t > T.email + 0.5 ? 'thumbs_up' : 'stand', expr: 'heroic', glow: 0.6 });
+            MON.card(c, 'inbox', { x: MON.has('inbox') ? 960 : 1230, y: 540, scale: 1.0, minText: 44, k: 1, n: Math.round(lerp(99, 0, ease.inOutSine(seg(t, T.answers + 0.2, T.email + 0.5)))), time: t });
           });
         } },
       { at: T.smiles, name: '"smiles at strangers": the street; a stranger, startled, then delighted', in: MON.WIPE,
