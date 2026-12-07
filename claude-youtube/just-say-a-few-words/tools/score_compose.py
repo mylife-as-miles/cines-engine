@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
-"""POV: Your Entire Life Starts Next Monday: the score, written note by note as data on the narration clock.
+"""POV: Someone Says Just Say a Few Words: the score, written note by note as data on the narration clock.
 
     /home/user/leonxlnx/earshot/.venv/bin/python -I tools/score_compose.py      (from the production folder)
 
 Writes audio/score/score_events.json (TWELVE's sampler: upright piano, grand piano, cello; rendered by
 tools/score_render.py with TWELVE's bank read in place) and audio/score/score_gm.json (the band that bank lacks,
-General MIDI through fluidsynth and FluidR3_GM: marimba, kalimba, acoustic bass, pizzicato strings, clarinet,
-bassoon, muted trumpet, brass, vibraphone and glockenspiel, timpani, hand percussion). tools/score_build.py renders
-both and masters out/score.wav. The plan, section by section, is audio/score/SCORE.md.
+General MIDI through fluidsynth and FluidR3_GM: kalimba, marimba, highlife guitar, acoustic bass, pizzicato strings,
+clarinet, bassoon, muted trumpet, horns and brass, vibraphone, glockenspiel, xylophone, celesta, harp, a karaoke organ,
+timpani, hand percussion). tools/score_build.py renders both and masters out/score.wav. The plan, section by section,
+is audio/score/SCORE.md. (The method is Starts Next Monday's tools/score_compose.py, itself TWELVE's and The D-Word's:
+the helpers below are Monday's; the sections, stop-downs and checks are this episode's.)
 
 Nothing here is a typed time. Every section, stop-down, lick and sting hangs off a spoken word: `on()` is where a
 phrase starts, snapped to the narration's envelope (out/vo/narration.wav), and `pause_after()` / `pause_before()` are
 the breaths around it, also from the envelope (words.json's word ends run on into the pauses). Re-time the voice and
 the score follows.
 
-All in E-flat major (C minor is its relative). Afro-pop, light: a kalimba and marimba figure, shaker and congas, an
-acoustic bass that bounces or walks, pizzicato strings, the upright piano's oom-pah. The brain's calm lines are a
-clarinet (a bassoon nods with him); the preparation trap's cheek is a muted trumpet; Monday you gets brass. The
-ARRIVALS board has its own three-note chime (vibraphone and glockenspiel), rising while he is expected and arriving,
-falling when he is postponed, left hanging on "never arrives". Leads play only in the narrator's breaths.
+All in E-flat major (C minor is its relative). The wedding is a warm Afro-pop groove (a kalimba hook, highlife guitar,
+congas and shaker, a bouncing bass); the walk to the mic is a comic tension in C minor that grows until it stops dead
+on "Silence."; the three mistakes are cheeky (a walking bass, a muted trumpet in the breaths, a honk for each mistake:
+one, two, three); the life story is a long-winded celesta waltz that sags into the cold rice; the rescue plan is steady
+and sincere (a layer joins at each step); the demo speech lifts gently; back at the wedding the groove comes home and
+the video ends on its own E-flat chord on the end screen. The music stops dead (the clock's own pause) on "Silence.",
+"Quick pause.", "Why? Nobody asked.", "Okay, pause the clock." and "The rice is cold." Leads play only in the
+narrator's breaths.
 
 The checks at the end print `checks: all clear` or the problems found.
 """
@@ -471,6 +476,105 @@ def brass_hit(t, top, dur, v=1.0, crash=True, timp='Eb2', low=('Eb3', 'Bb3')):
         dr(t, KICK, 90 * v, exact=True, tag='hit')
 
 
+
+# ==== this episode's own instruments, figures and helpers ==============================================================
+XYLO, ORGAN = 13, 16
+LEAD_STEMS |= {'xylo', 'organ'}
+
+
+class Waltz(Grid):
+    """Whole bars of 3/4 (12 steps a bar), for the life story."""
+
+    def __init__(s, name, t0, t1, bpm, swing=0.0):
+        n = max(1, int(round((t1 - t0) / (180.0 / bpm))))
+        s.name, s.t0, s.t1, s.n = name, t0, t1, n
+        s.bar = (t1 - t0) / n
+        s.bpm = 180.0 / s.bar
+        s.swing = swing
+        s.st = s.bar / 12
+
+
+def waltz(*a, **k):
+    G = Waltz(*a, **k)
+    GRIDS.append(G)
+    return G
+
+
+def breath_lick(stem, prog, a, b, seq, v=1.0, lead=0.04, tail=0.06, **kw):
+    """A lick fitted into the breath a..b: squeezed (never stretched) so its last note ends `tail` s before the voice."""
+    end = seq[-1][0] + seq[-1][1]
+    k = min(1.0, (b - a - lead - tail) / end)
+    lick(stem, prog, a + lead, [(dt * k, d * k, n, vv) for dt, d, n, vv in seq], v, **kw)
+
+
+def honks(a, b, n):
+    """MISTAKE n: n quick muted-trumpet honks on B-flat4 and a sag to G4, one honk for each mistake, in the breath."""
+    step = min(0.13, (b - a - 0.25) / (n + 1))
+    seq = [(k * step, step * 0.7, 'Bb4', 88) for k in range(n)] + \
+          [(n * step, max(0.08, min(0.3, b - a - 0.1 - n * step)), 'G4', 84)]
+    lick('mute', MUTE, a + 0.03, seq, tag='honk')
+
+
+def nervous(G, bars, prog, v=1.0):
+    """The panic's pizzicato: scurrying eighths on the chord, the root on the beat."""
+    for b in bars:
+        c = chord_at(prog, b)
+        tt = tones(c, 'G3', 'G4')
+        for k, idx in enumerate([0, 2, 1, 2, 0, 2, 1, -1]):
+            g('pizz', PIZZ, G.t(b, 2 * k), 0.9 * G.st, tt[idx % len(tt)], (62 if k % 2 == 0 else 46) * v, ch=c)
+
+
+def bass_stab(G, bars, prog, v=1.0):
+    """A sneaky bass: short root stabs on the off-beats, the fifth before the bar line."""
+    for b in bars:
+        c = chord_at(prog, b)
+        r = root(c)
+        fifth = r + 7 if r + 7 <= m('Bb2') else r - 5
+        for st, n, vv in [(0, r, 88), (3, r, 58), (6, r, 72), (8, r, 84), (11, r, 58), (14, fifth, 70)]:
+            g('bass', ABASS, G.t(b, st), 1.2 * G.st, n, vv * v, ch=c)
+
+
+def bass_heart(G, bars, prog, v=1.0):
+    """Lub-dub: the bass as a pounding heart (two quick notes on 1 and on 3)."""
+    for b in bars:
+        for st in (0, 8):
+            c = chord_at(prog, b, st)
+            g('bass', ABASS, G.t(b, st), 1.0 * G.st, root(c), 92 * v, ch=c)
+            g('bass', ABASS, G.t(b, st + 2), 1.4 * G.st, root(c), 70 * v, ch=c)
+
+
+def hook(G, bars, prog, v=1.0):
+    """The wedding hook on the kalimba: an arpeggio up and a turn, a little brighter than the series' figure."""
+    for b in bars:
+        c = chord_at(prog, b)
+        tt = tones(c, 'Bb4', 'Bb5')
+        top = tones(c, 'C6', 'Eb6')[:1] or tt[-1:]
+        fig = [(0, tt[0], 1.0), (2, tt[1], 0.75), (4, tt[2], 0.85), (6, top[0], 1.0), (7, tt[-1], 0.7),
+               (10, tt[2], 0.85), (12, tt[1], 0.75), (14, tt[2], 0.8)]
+        for st, n, a in fig:
+            if st == 7 and b % 2 == 1:
+                continue
+            g('kalimba', KALIMBA, G.t(b, st), 1.8 * G.st, n, 66 * a * v, ch=c)
+
+
+def waltz_band(G, bars, prog, v=1.0, tune=True, upright=True):
+    """The life story's waltz: a pizzicato oom-pah-pah, the upright's soft chords on 2 and 3, a dutiful celesta tune
+    that goes nowhere (down the chord and back, every bar the same shape)."""
+    for b in bars:
+        c = chord_at(prog, b)
+        g('bass', ABASS, G.t(b, 0), 3.4 * G.st, root(c), 70 * v, ch=c)
+        for st in (4, 8):
+            for n in tones(c, 'G3', 'G4')[:3]:
+                g('pizz', PIZZ, G.t(b, st), 1.4 * G.st, n, 42 * v, ch=c)
+            if upright:
+                s('piano_upright', G.t(b, st), 1.5 * G.st, tones(c, 'Bb3', 'Bb4')[1], 0.16 * v, release=0.12, pan=-0.1,
+                  ch=c)
+        if tune:
+            tt = tones(c, 'Eb5', 'Eb6')
+            for st, idx, vv in [(0, -1, 58), (4, 1, 48), (6, 0, 44), (8, 1, 50)]:
+                g('celesta', CELESTA, G.t(b, st), (3.6 if st == 0 else 1.8) * G.st, tt[idx % len(tt)], vv * v, ch=c)
+
+
 # ==== the stop-downs (the music stops dead and the joke lands in silence) ==============================================
 STOPS = []   # (name, cut, resume, the line that must land in silence)
 
@@ -480,375 +584,435 @@ def stop(name, cut, resume, line):
 
 
 # ======================================================================================================================
-# 1  THE PLAYFUL SETUP   0:00 to "Let me introduce you"
+# 1  THE WEDDING: a warm Afro-pop groove from the first word to the MC's "Please come"
 # ======================================================================================================================
-A1 = on('Let me introduce')
-S1 = grid('1 setup', 0.0, A1, 110)
-P1 = ['Eb', 'Ab', 'Cm', 'Bb', 'Eb', 'Ab', 'Cm', 'Bb', 'Ab', 'Bb']
-t_stay = on('Stay with me')
-kalimba(S1, range(S1.n), P1, 0.85)
-shaker(S1, range(1, S1.n), 0.8)
+PLEASE = on('Please come')
+S1 = grid('1 the wedding', 0.0, PLEASE, 112)
+P1 = ['Eb', 'Ab', 'Bb', 'Eb']
+hook(S1, range(S1.n), P1, 0.9)
+guitar(S1, range(S1.n), P1, 0.85)
+shaker(S1, range(S1.n), 0.75)
 bass_afro(S1, range(1, S1.n), P1, 0.9)
-upright_bounce(S1, S1.bars(S1.t(2)), P1, 0.8)
-marimba(S1, S1.bars(t_stay - 0.3), P1, 0.8)
-congas(S1, S1.bars(t_stay - 0.3), 0.8)
-# "Monday is clean.": the dream bubble sparkles (a glockenspiel run up the E-flat pentatonic, in the breath)
-a, b = pause_after('Monday is clean')
-lick('chimes', GLOCK, a + 0.04, [(k * 0.06, 0.3, n, 52 + 4 * k) for k, n in
-                                 enumerate(['Bb5', 'C6', 'Eb6', 'F6', 'G6', 'Bb6'])])
-# "why Monday never arrives": the board drops in; its chime, rising, hopeful, left on the fifth: EXPECTED
-a, b = pause_after('why Monday never arrives')
-chime(a + 0.03, ['Eb5', 'G5', 'Bb5'], step=0.1, until=b)
-# "the lie your brain tells you": the brain's clarinet says hello (two lazy notes)
-a, b = pause_after('your brain tells you')
-lick('reeds', CLAR, a + 0.04, [(0.0, 0.16, 'Bb4', 70), (0.18, 0.28, 'G4', 62)])
-# into the introduction: a marimba run up in the last breath
-a, b = pause_before('Let me introduce')
-run = ['Bb4', 'C5', 'D5', 'Eb5', 'F5', 'G5']
-lick('marimba', MARIMBA, a + 0.05, [(k * min(0.1, (b - a - 0.25) / 6), 0.12, n, 60 + 5 * k) for k, n in enumerate(run)])
+congas(S1, range(1, S1.n), 0.75)
+upright_bounce(S1, range(2, S1.n), P1, 0.7)
+# "You are at a wedding.": wedding bells in the breath (vibes and a glockenspiel, ding-dong, E-flat and B-flat)
+a, b = pause_after('You are at a wedding')
+breath_lick('chimes', VIBES, a, b, [(0.0, 0.18, 'Eb6', 70), (0.17, 0.25, 'Bb5', 64)])
+breath_lick('chimes', GLOCK, a, b, [(0.0, 0.14, 'Eb6', 40), (0.17, 0.2, 'Bb5', 36)])
+# "You are minding your own business.": a contented marimba run up
+a, b = pause_after('minding your own business')
+breath_lick('marimba', MARIMBA, a, b, [(k * 0.07, 0.1, n, 56 + 5 * k) for k, n in enumerate(['Eb5', 'F5', 'G5', 'Bb5', 'C6', 'Eb6'])])
+# "Then the MC says your name.": the spotlight swings round; a ride swell into the band dropping out
+a, b = pause_after('says your name')
+cym_swell(a + 0.05, PLEASE - 0.05, 10, 58)
 
-# ======================================================================================================================
-# 2  MONDAY YOU: the grand entrance, the legend, the record scratch; the preparations "like a president"
-# ======================================================================================================================
-# "Let me introduce you to Monday you." over a snare and timpani roll; the brass's ta-DAA lands in the breath after it
-hit_a, hit_b = pause_after('introduce you to Monday you')
-snare_roll(A1 + 0.05, hit_a - 0.02, 18, 62)
-timp_roll(A1 + 0.4, hit_a - 0.02, 'Bb1', 30, 70)
-g('brass', BRASS, hit_a + 0.02, 0.1, 'Bb4', 88, exact=True, tag='pickup')
-brass_hit(hit_a + 0.14, ['Eb4', 'G4', 'Bb4', 'Eb5'], min(0.45, hit_b - hit_a))
-
-A2 = on('Monday you wakes')
-SCRATCH = on('There is only one problem')
-S2 = grid('2 Monday you', A2, SCRATCH, 112)
-P2 = ['Eb', 'Ab', 'Eb/G', 'Bb', 'Eb']
-bass_oompah(S2, range(S2.n), P2, 0.95)
-upright_bounce(S2, range(S2.n), P2, 0.9)
-pizz_chops(S2, range(S2.n), P2, 0.9)
-shaker(S2, range(S2.n), 0.7)
-sticks(S2, range(S2.n), 0.9)
-for b in range(S2.n):
-    g('timp', TIMP, S2.t(b, 0), 0.3, 'Eb2' if b % 2 == 0 else 'Bb1', 64)
-# every achievement gets a tiny brass "pah!" in the breath after it (wakes at five, water, pages, emails, strangers)
-legend_a, legend_b = pause_after('Monday you is a legend')
-for k, (a, b) in enumerate(pauses_between(A2 + 0.5, legend_a - 0.5, 0.28)):
-    top = [['G4', 'Bb4', 'Eb5'], ['Ab4', 'C5', 'Eb5'], ['G4', 'Bb4', 'Eb5'], ['Bb4', 'D5', 'F5'], ['Bb4', 'Eb5', 'G5']][k % 5]
-    for n in top:
-        g('brass', BRASS, a + 0.03, 0.14, n, 76, exact=True, tag='pah')
-# "Monday you is a legend.": ta-da-DAAA, held into the record scratch, which stops the band dead
-lick('brass', TPT, legend_a + 0.03, [(0.0, 0.1, 'G4', 82), (0.12, 0.1, 'Bb4', 86)])
-brass_hit(legend_a + 0.27, ['Eb4', 'G4', 'Bb4', 'Eb5', 'G5'], SCRATCH - legend_a - 0.27 + 0.02, 1.05)
-stop('scratch', SCRATCH, pause_after('does not exist')[0], 'There is only one problem.')
-
-# "Monday you does not exist.": the IMAGINARY sting, a muted trumpet deflating (wah-waaah), in the breath after it
-a, b = pause_after('does not exist')
-lick('mute', MUTE, a + 0.02, [(0.0, 0.17, 'G4', 92)])
-lick('mute', MUTE, a + 0.21, [(0.0, 0.5, 'Gb4', 88)], chrom='wah',
-     bends=[(0.12 + k * 0.03, -int(4096 * k / 10)) for k in range(11)])
-# "You invented him": two pizzicato question marks, then a roll under "preparing for his arrival like a president"
-a, b = pause_after('You invented him')
-lick('pizz', PIZZ, a + 0.05, [(0.0, 0.1, 'Eb5', 62), (0.28, 0.1, 'D5', 58)])
-A2c = on('like a president')
-pres_a, pres_b = pause_after('like a president')
-snare_roll(b + 0.1, pres_a - 0.02, 14, 50)
-timp_roll(b + 0.3, pres_a - 0.02, 'Bb1', 24, 58)
-# the herald: three trumpet pickups and a fanfare chord, in the breath after "president"
-lick('brass', TPT, pres_a + 0.02, [(k * 0.085, 0.07, 'Bb4', 86) for k in range(3)])
-brass_hit(pres_a + 0.27, ['Eb4', 'G4', 'Bb4', 'Eb5'], min(0.4, pres_b - pres_a - 0.2), crash=False)
-# the welcome table fills (notebook, gym clothes, 14 domains, a ring light, a colour-coded calendar): a regal bounce
-# that grows, a roll under "Everything is ready", the big chord in the breath after "ready" held until "Except"
-EXCEPT = on('Except you')
-ready_a, ready_b = pause_after('Everything is ready')
-cal_a, _ = pause_after('color-coded calendar')
-S2c = grid('2 the preparations', pres_b, cal_a, 112)
-P2c = ['Eb', 'Ab', 'Bb', 'Bb']
-for b in range(S2c.n):
-    grow = 0.8 + 0.3 * b / max(1, S2c.n - 1)
-    bass_oompah(S2c, [b], P2c, grow)
-    upright_bounce(S2c, [b], P2c, grow)
-    pizz_chops(S2c, [b], P2c, grow)
-    marimba(S2c, [b], P2c, 0.8 * grow)
-    shaker(S2c, [b], 0.75 * grow)
-    sticks(S2c, [b], grow)
-snare_roll(cal_a, ready_a - 0.02, 26, 78)
-timp_roll(cal_a + 0.2, ready_a - 0.02, 'Bb1', 40, 82)
-g('bass', ABASS, cal_a, ready_a - cal_a - 0.05, 'Bb1', 74)
-brass_hit(ready_a + 0.02, ['Eb4', 'G4', 'Bb4', 'Eb5', 'G5'], EXCEPT - ready_a - 0.06, 1.1)
-g('bass', ABASS, ready_a + 0.02, EXCEPT - ready_a - 0.06, 'Eb2', 96, exact=True)
-rolled('piano_upright', ready_a + 0.02, EXCEPT - ready_a - 0.06, ['Eb2', 'Bb2', 'Eb3', 'G4', 'Bb4', 'Eb5'], 0.3,
-       roll=0.02, release=0.06)
-# "Except you.": everything stops; the hard cut to the sofa, the pajamas, the cereal, in silence
-MON_ARR = on('Monday arrives')
-stop('except', EXCEPT - 0.03, MON_ARR, 'Except you.')
-
-# ======================================================================================================================
-# 3  MONDAY MORNING, AND THE CALM BRAIN
-# ======================================================================================================================
-BRAIN = on('And your brain')
-S3a = grid('3 the morning', MON_ARR, BRAIN, 92)
-# the board flips NOW ARRIVING: the chime, eager, four notes up
-a, b = pause_after('Monday arrives')
-chime(a + 0.02, ['Bb4', 'Eb5', 'G5', 'Bb5'], step=0.075, until=b)
-# the alarm and the staring contest: a pizzicato clock, tick-tock, and a low bass "dum" in each stare
-LOOK = on('You look at it')
-for b_ in range(S3a.n):
+# ---- 1b  the MC's "Please come and say a few words": the band drops to a held breath, a ticking pizzicato ----------
+STAY = on('Stay with me')
+S1b = grid('1 the MC calls you', PLEASE, STAY, 104, swing=0.0)
+g('bass', ABASS, PLEASE + 0.02, S1b.t(S1b.n) - PLEASE - 0.1, 'Bb1', 62, exact=True)
+for b_ in range(S1b.n):
     for k in range(4):
-        tt = S3a.t(b_, 4 * k)
-        if a + 0.35 < tt < LOOK - 0.2:
-            g('pizz', PIZZ, tt, 0.1, 'Bb3' if k % 2 == 0 else 'Eb4', 46)
-g('bass', ABASS, a + 0.35, LOOK - a - 0.45, 'Eb2', 54)
-# "You look at it. It looks at you.": the staring contest is silent (the Engine's silence; its stare sting plays in it)
-stop('stare', LOOK - 0.03, BRAIN, 'You look at it.')
+        g('pizz', PIZZ, S1b.t(b_, 4 * k), 0.12, 'Bb3' if k % 2 == 0 else 'Eb4', 44 + 3 * b_)
+timp_roll(PLEASE + 0.2, pause_after('say a few words', near=9.5)[0] - 0.05, 'Bb1', 14, 40)
+# "...say a few words.": the comic "dun, dun" (pizzicato and bass, low) in the breath after it
+a, b = pause_after('say a few words', near=9.5)
+lick('bass', ABASS, a + 0.05, [(0.0, 0.18, 'Bb1', 96), (0.26, 0.3, 'Eb2', 100)])
+lick('timp', TIMP, a + 0.05, [(0.0, 0.2, 'Bb1', 86), (0.26, 0.3, 'Eb2', 92)])
+# "You have three minutes.": the clock's tick-tock on the xylophone
+a, b = pause_after('You have three minutes')
+breath_lick('xylo', XYLO, a, b, [(0.0, 0.08, 'Bb5', 70), (0.2, 0.08, 'Eb5', 66)])
+# "The clock starts now.": the tick-tock again, and the marimba hurries into the preview
+a, b = pause_after('The clock starts now')
+breath_lick('xylo', XYLO, a, b, [(0.0, 0.08, 'Bb5', 72), (0.16, 0.08, 'Eb5', 68), (0.32, 0.08, 'Bb5', 72)])
 
-DUE = on('Due to Monday')
-S3 = grid('3 the calm brain', BRAIN, DUE, 88, swing=0.16)
-P3 = ['Abmaj7', 'Gm7', 'Fm7', ('Bbsus', 'Bb7'), 'Abmaj7', ('Fm7', 'Bb7')]
-upright_lazy(S3, range(S3.n), P3, 0.95)
-bass_long(S3, range(S3.n), P3, 0.8)
+# ---- 1c  the preview ("You will see the panic, the three mistakes, a rescue plan"): the groove back, lighter --------
+THREE = on('Three minutes', near=23.8)
+S1c = grid('1 the preview', STAY, THREE, 112)
+P1c = ['Eb', 'Cm', 'Ab', 'Bb']
+hook(S1c, range(S1c.n), P1c, 0.7)
+shaker(S1c, range(S1c.n), 0.6)
+bass_afro(S1c, range(S1c.n), P1c, 0.75)
+marimba(S1c, range(1, S1c.n), P1c, 0.6)
+# "the three mistakes everyone makes,": three xylophone notes falling
+a, b = pause_after('mistakes everyone makes')
+breath_lick('xylo', XYLO, a, b, [(0.0, 0.07, 'Bb5', 70), (0.09, 0.07, 'G5', 66), (0.18, 0.12, 'Eb5', 64)], lead=0.03, tail=0.03)
+# "...for the rest of your life.": a marimba run up, cut dead into "Three minutes."
+a, b = pause_after('the rest of your life')
+breath_lick('marimba', MARIMBA, a, b, [(k * 0.08, 0.1, n, 56 + 5 * k) for k, n in enumerate(['Bb4', 'C5', 'D5', 'Eb5', 'F5', 'G5'])])
+g('perc', DRUM, b - 0.16, 0.06, SNARE, 56, exact=True)
+
+# ======================================================================================================================
+# 2  THE WALK TO THE MIC: a comic tension in C minor that grows, layer by layer, until it stops dead on "Silence."
+# ======================================================================================================================
+WALK = on('You walk', near=37.0)
+S2 = grid('2 the walk', THREE, WALK, 116)
+P2 = ['Cm', 'Ab', 'Fm', 'G7']
+CLAPS = on('Everyone claps')
+for b in range(S2.n):
+    grow = 0.78 + 0.3 * b / max(1, S2.n - 1)
+    nervous(S2, [b], P2, grow)
+    bass_stab(S2, [b], P2, grow)
+    sticks(S2, [b], 0.8 * grow)
+    if S2.t(b) >= CLAPS - 0.4:
+        congas(S2, [b], 0.85 * grow)
+        shaker(S2, [b], 0.7 * grow)
+        g('timp', TIMP, S2.t(b, 0), 0.3, 'C2', 70 * grow)
+# "Your legs forget how to be legs.": a wobbling bassoon (a trill that cannot stand up)
+a, b = pause_after('how to be legs')
+breath_lick('reeds', BASSOON, a, b, [(k * 0.07, 0.07, ['G3', 'Ab3'][k % 2], 78) for k in range(9)])
+# "why is clapping so loud?": the brass honks back, too loud
+a, b = pause_after('clapping so loud')
+breath_lick('brass', BRASS, a, b, [(0.0, 0.12, 'C4', 84), (0.16, 0.24, 'Eb4', 90)])
+# "Why is a child staring at you?": a pizzicato "dum" and a xylophone "tink"
+a, b = pause_after('a child staring at you')
+lick('bass', ABASS, a + 0.04, [(0.0, 0.2, 'C2', 92)])
+breath_lick('xylo', XYLO, a + 0.16, b, [(0.0, 0.2, 'Eb6', 74)])
+# "Why is the microphone so far away?": the aisle stretches (a ride swell), and a horn sags into the distance
+FAR = on('Why is the microphone')
+cym_swell(FAR + 0.2, pause_after('so far away')[0] - 0.05, 6, 40)
+a, b = pause_after('so far away')
+breath_lick('brass', HORN, a, b, [(0.0, 0.25, 'G4', 70), (0.3, 0.4, 'D4', 64)])
+
+# ---- 2b  "You walk, it feels like 40 kilometers.": the desert trudge, half time, heavy feet ------------------------
+TWO30 = on('Two minutes 30')
+S2b = grid('2 the 40 km trudge', WALK, TWO30, 116, swing=0.0)
+P2b = ['Cm', 'Fm']
+for b in range(S2b.n):
+    for st in (0, 8):
+        c = chord_at(P2b, b, st)
+        g('bass', ABASS, S2b.t(b, st), 3.0 * S2b.st, root(c), 92)
+        g('timp', TIMP, S2b.t(b, st), 0.4, 'C2' if c == 'Cm' else 'F2', 76)
+        for n in tones(c, 'G3', 'G4')[:3]:
+            g('pizz', PIZZ, S2b.t(b, st + 4), 1.0 * S2b.st, n, 48)
+    for st in range(0, 16, 4):
+        dr(S2b.t(b, st + 2), SHAKER, 40)
+# the breath after "40 kilometers.": the muted trumpet, exhausted (wah-wah, sagging)
+a, b = pause_after('like 40 kilometers')
+breath_lick('mute', MUTE, a, b, [(0.0, 0.18, 'G4', 84), (0.24, 0.5, 'F4', 80)],
+            bends=[(0.3 + j * 0.03, -int(2400 * j / 12)) for j in range(13)])
+
+# ---- 2c  "Two minutes 30, you are holding the microphone.": arrival; the brain's calm clarinet; "And then nothing," --
+SIL = on('Silence')
+S2c = grid('2 the microphone', TWO30, SIL, 124)
+P2c = ['Cm', 'Ab', 'Bb', 'G7']
+BRAIN = on('Your brain says')
+EVEN = on('And then it says')
+NOTHING = on('And then nothing')
+for b in range(S2c.n):
+    t = S2c.t(b)
+    if t < BRAIN - 0.3:                                  # holding the mic: the full panic
+        nervous(S2c, [b], P2c, 1.0)
+        bass_stab(S2c, [b], P2c, 1.0)
+        congas(S2c, [b], 0.9)
+        sticks(S2c, [b], 0.9)
+        g('timp', TIMP, t, 0.3, 'C2', 80)
+    elif t < NOTHING - 0.3:                              # the brain, calm: the band thins to a pulse
+        bass_long(S2c, [b], P2c, 0.7)
+        for st in (0, 4, 8, 12):
+            g('pizz', PIZZ, S2c.t(b, st), 0.12, 'G3' if st % 8 == 0 else 'C4', 40)
+# "Two minutes 30,": a timpani and low brass "DUN" for the clock, in the breath
+a, b = pause_after('Two minutes 30')
+brass_hit(a + 0.04, ['C4', 'Eb4', 'G4'], min(0.3, b - a - 0.12), 0.85, crash=False, timp='C2', low=('C3', 'G3'))
+# "...holding the microphone.": a vibes "ding" (you made it)
+a, b = pause_after('holding the microphone')
+breath_lick('chimes', VIBES, a, b, [(0.0, 0.12, 'Bb5', 64), (0.12, 0.25, 'Eb6', 70)])
+# "Your brain says, don't worry, I have an opening.": the brain's calm clarinet (Starts Next Monday's brain)
+a, b = pause_after('I have an opening')
+breath_lick('reeds', CLAR, a, b, [(0.0, 0.2, 'Bb4', 66), (0.22, 0.2, 'G4', 60), (0.44, 0.3, 'Eb4', 56)])
+lick('reeds', BASSOON, a + 0.04, [(0.0, 0.18, 'Eb3', 60)])
+# "And then it says, good evening.": a polite little "good eve-ning" on the clarinet
+a, b = pause_after('says good evening')
+breath_lick('reeds', CLAR, a, b, [(0.0, 0.16, 'G4', 60), (0.2, 0.16, 'F4', 56), (0.4, 0.3, 'Eb4', 54)])
+# "And then nothing,": a snare and timpani roll swelling under it, cut dead on "Silence."
+snare_roll(NOTHING - 0.05, SIL - 0.04, 16, 70)
+timp_roll(NOTHING, SIL - 0.04, 'G1', 22, 74)
+g('bass', ABASS, NOTHING, SIL - NOTHING - 0.06, 'G1', 66, exact=True)
+# "Silence." ... "The brain has left the building.": no music at all (the cricket, the tumbleweed, the EXIT door)
+MIS1 = on('Mistake 1')
+stop('silence', SIL - 0.03, MIS1, 'Silence.')
+
+# ======================================================================================================================
+# 3  THE MISTAKES, ONE AND TWO: cheeky and light (a walking bass, a muted trumpet in the breaths, a honk per mistake)
+# ======================================================================================================================
+QP = on('Quick pause')
+S3 = grid('3 mistakes one and two', MIS1, QP, 116)
+P3 = ['Eb', 'Gm7', 'Ab', 'Bb7', 'Eb', 'C7', 'Fm7', 'Bb7']
+TRAP = on('A few words is a trap')
 for b in range(S3.n):
-    for st in range(0, 16, 2):
-        dr(S3.t(b, st), SHAKER, (40 if st % 4 == 2 else 24) * 0.8)
-# the brain's calm voice: a clarinet in each breath (he speaks softly, he nods, he yawns); a bassoon agrees
-brain_lines = [
-    ('calmly says', [(0.0, 0.22, 'F4', 66), (0.24, 0.22, 'Eb4', 60), (0.48, 0.3, 'C4', 56)]),
-    ('not a real Monday', [(0.0, 0.18, 'G4', 64), (0.2, 0.32, 'F4', 58)]),
-    ("Let's do next Monday", [(0.0, 0.2, 'Bb4', 66), (0.22, 0.2, 'G4', 60), (0.44, 0.42, 'Eb4', 56)]),
-    ('And you agree', [(0.0, 0.16, 'G4', 64), (0.2, 0.24, 'Eb4', 58)]),
-    ('Of course you agree', [(0.0, 0.16, 'Bb3', 62), (0.2, 0.24, 'Eb4', 58)]),
-]
-for ph, seq in brain_lines:
-    a, b = pause_after(ph)
-    room = b - a - 0.08
-    k = min(1.0, room / (seq[-1][0] + seq[-1][1]))
-    lick('reeds', CLAR, a + 0.04, [(dt * k, d * k, n, v) for dt, d, n, v in seq])
-a, b = pause_after('sounds so mature')
-lick('reeds', BASSOON, a + 0.04, [(0.0, 0.18, 'Eb3', 74), (0.22, 0.18, 'F3', 70), (0.44, 0.32, 'G3', 72)])
-lick('reeds', CLAR, a + 0.04, [(0.0, 0.18, 'G4', 50), (0.22, 0.18, 'Ab4', 48), (0.44, 0.32, 'Bb4', 50)])
-# the board flips POSTPONED: the chime falls, to the minor
-a, b = pause_after('gets postponed')
-chime(a + 0.02, ['G5', 'Eb5', 'C5'], step=0.12, until=b)
-# "Due to Monday.": stop. "Quick pause." is said into the same silence (the music is on pause)
-RESUME4 = on('If you have ever started')
-stop('due', DUE - 0.03, RESUME4, 'Due to Monday.')
+    bass_walk(S3, [b], P3, 0.92)
+    shaker(S3, [b], 0.75)
+    sticks(S3, [b], 0.85)
+    if b >= 1:
+        marimba(S3, [b], P3, 0.7)
+        congas(S3, [b], 0.7)
+    if b >= 2:
+        pizz_chops(S3, [b], P3, 0.75)
+# "Mistake 1.": one honk
+a, b = pause_after('Mistake 1')
+honks(a, b, 1)
+# "The previous speaker said everything I wanted to say.": a lick, and the clarinet copies it, note for note
+a, b = pause_after('everything I wanted to say')
+cp = [(0.0, 0.1, 'Bb4', 84), (0.12, 0.1, 'C5', 84), (0.24, 0.14, 'Eb5', 90)]
+breath_lick('mute', MUTE, a, b, cp, tail=0.5)
+breath_lick('reeds', CLAR, a + 0.44, b, cp, lead=0.04, tail=0.06, v=0.82)
+# "You are the fifth.": a fifth, E-flat up to B-flat, on the vibes
+a, b = pause_after('You are the fifth')
+breath_lick('chimes', VIBES, a, b, [(0.0, 0.15, 'Eb5', 66), (0.17, 0.3, 'Bb5', 70)], lead=0.03, tail=0.03)
+# "...they are mouthing it with you.": the karaoke organ plays the sing-along, a little drum fill under it
+a, b = pause_after('mouthing it with you')
+breath_lick('organ', ORGAN, a, b, [(0.0, 0.2, 'Bb4', 70), (0.24, 0.2, 'C5', 70), (0.48, 0.4, 'Eb5', 74)])
+breath_lick('organ', ORGAN, a, b, [(0.0, 0.2, 'G4', 56), (0.24, 0.2, 'Ab4', 56), (0.48, 0.4, 'G4', 58)])
+for k in range(6):
+    dr(a + 0.5 + k * 0.07, SNARE, 40 + 6 * k, exact=True, tag='fill')
+# "Mistake 2.": two honks
+a, b = pause_after('Mistake 2')
+honks(a, b, 2)
+# "You believe a few words means a few words.": three notes (a few words = 3)
+a, b = pause_after('means a few words')
+breath_lick('xylo', XYLO, a, b, [(0.0, 0.08, 'Eb5', 70), (0.11, 0.08, 'F5', 70), (0.22, 0.16, 'G5', 74)])
+# "It does not.": the muted trumpet deflates (wah-waaah)
+a, b = pause_after('It does not')
+breath_lick('mute', MUTE, a, b, [(0.0, 0.15, 'G4', 92), (0.19, 0.32, 'Gb4', 88)], chrom='wah',
+            bends=[(0.1 + k * 0.025, -int(4096 * k / 10)) for k in range(11)])
+# "A few words is a trap with a microphone.": the trap snaps; a low brass and timpani "DUN", then the band stops
+a, b = pause_after('trap with a microphone')
+brass_hit(a + 0.14, ['C4', 'Eb4', 'Gb4'], min(0.35, b - a - 0.3), 0.8, crash=False, timp='C2', low=('C3', 'Gb3'))
+for e in GM[-6:]:
+    if e['midi'] % 12 == 6:
+        e['chrom'] = 'trap'                               # the trap's diminished snap (G-flat)
+# "Quick pause.": the music pauses with the clock
+SUB = on('If you have ever')
+stop('pause', QP - 0.03, SUB, 'Quick pause.')
 
 # ======================================================================================================================
-# 4  THE PREPARATION TRAP: the subscribe vamp, then cheeky and busy
+# 4  THE SUBSCRIBE VAMP, and "Okay, back to the clock."
 # ======================================================================================================================
-TRAP = on('Now the preparation trap')
-S4a = grid('4 the subscribe vamp', RESUME4, TRAP, 104)
-P4a = ['Eb', 'Ab', 'Eb', 'Bb']
-kalimba(S4a, range(S4a.n), P4a, 0.7)
-shaker(S4a, range(S4a.n), 0.6)
-bass_afro(S4a, range(S4a.n), P4a, 0.75)
-# the long breath after "Right now.": a conga fill and a marimba run up into the trap
-a, b = pause_after('Right now')
-for k in range(int((b - a - 0.15) / 0.11)):
-    dr(a + 0.05 + k * 0.11, [CONGA_OPEN, CONGA_MUTE, CONGA_OPEN, CONGA_LO][k % 4], 50 + 3 * k, exact=True)
-run = ['Bb3', 'C4', 'D4', 'Eb4', 'F4', 'G4', 'Ab4', 'Bb4']
-lick('marimba', MARIMBA, b - 0.05 - len(run) * 0.09, [(k * 0.09, 0.1, n, 56 + 4 * k) for k, n in enumerate(run)])
-
-WHY = on('And here is why you do it')
-S4 = grid('4 the preparation trap', TRAP, WHY, 116)
-P4 = ['Eb', 'Cm7', 'Fm7', 'Bb7', 'Eb', 'C7', 'Fm7', 'Bb7', 'Ab', 'Bb7', 'Eb']
-bass_walk(S4, range(S4.n), P4, 0.95)
-shaker(S4, range(S4.n), 0.85)
-congas(S4, range(S4.n), 0.9)
-sticks(S4, range(S4.n), 0.9)
-marimba(S4, range(S4.n), P4, 0.75)
-pizz_chops(S4, range(1, S4.n), P4, 0.8)
-# the muted trumpet's cheek, one lick per breath (a run, a shrug, a fall), never over a word
-trap_licks = [
-    [(0.0, 0.1, 'Bb4', 84), (0.12, 0.1, 'C5', 82), (0.24, 0.24, 'Eb5', 92)],
-    [(0.0, 0.08, 'G4', 80), (0.09, 0.08, 'Ab4', 80), (0.18, 0.08, 'Bb4', 82), (0.27, 0.08, 'C5', 84),
-     (0.36, 0.18, 'Eb5', 90)],
-    [(0.0, 0.14, 'Eb5', 86), (0.18, 0.4, 'Bb4', 80)],
-    [(0.0, 0.1, 'F4', 82), (0.14, 0.18, 'Bb4', 88)],
-    [(0.0, 0.1, 'G4', 82), (0.14, 0.18, 'C5', 88)],
-    [(0.0, 0.1, 'Ab4', 82), (0.14, 0.1, 'Bb4', 84), (0.28, 0.2, 'Eb5', 90)],
-    [(0.0, 0.1, 'Eb5', 84), (0.12, 0.1, 'D5', 82), (0.24, 0.1, 'C5', 80), (0.36, 0.1, 'Bb4', 78), (0.48, 0.3, 'G4', 76)],
-]
-shopping_a, _ = pause_after('It is shopping')   # the till rings there (an effect): no lick
-k = 0
-for a, b in pauses_between(TRAP + 0.5, WHY + 0.1, 0.45):
-    if abs(a - shopping_a) < 0.05:
-        continue
-    if abs(a - pause_after('feels like progress')[0]) < 0.05:
-        # STARTED 0%: the muted trumpet deflates, wah-wah-wah-waaah (the cue sheet's sad trombone is this)
-        lick('mute', MUTE, a + 0.03, [(0.0, 0.16, 'Bb4', 88), (0.19, 0.16, 'A4', 84), (0.38, 0.16, 'Ab4', 82)],
-             chrom='wah')
-        lick('mute', MUTE, a + 0.6, [(0.0, min(0.4, b - a - 0.66), 'G4', 84)],
-             bends=[(0.08 + j * 0.03, int(500 * np.sin(j * 1.3))) for j in range(10)])
-        continue
-    seq = trap_licks[k % len(trap_licks)]
-    if seq[-1][0] + seq[-1][1] <= b - a - 0.06:
-        lick('mute', MUTE, a + 0.03, seq)
-        k += 1
+ONE30 = on('One minute 30')
+S4 = grid('4 the subscribe vamp', SUB, ONE30, 104)
+P4 = ['Eb', 'Ab', 'Eb', 'Bb']
+hook(S4, range(S4.n), P4, 0.6)
+shaker(S4, range(S4.n), 0.55)
+bass_afro(S4, range(S4.n), P4, 0.7)
+a, b = pause_after('back to the clock')
+breath_lick('xylo', XYLO, a, b, [(0.0, 0.07, 'Bb5', 70), (0.15, 0.07, 'Eb5', 66), (0.3, 0.07, 'Bb5', 70), (0.45, 0.07, 'Eb5', 66)], tail=0.4)
+run = ['Bb4', 'C5', 'D5', 'Eb5', 'F5', 'G5']
+lick('marimba', MARIMBA, b - 0.06 - len(run) * 0.06, [(k * 0.06, 0.08, n, 54 + 5 * k) for k, n in enumerate(run)])
 
 # ======================================================================================================================
-# 5  WHY YOU DO IT: softer and curious; tender on "fear in a nicer outfit"
+# 5  MISTAKE THREE: THE LIFE STORY. The red zone, then a long-winded celesta waltz that sags into the cold rice
 # ======================================================================================================================
-FEAR = on('Perfect Monday is just fear')
-S5 = grid('5 why you do it', WHY, FEAR, 96, swing=0.0)
-P5 = ['Cm', 'Ab', 'Fm', 'G7', 'Cm', 'Ab', 'Fm', 'Bb', 'Bb']
-GUARD = on('So your brain protects you')
-pizz_tiptoe(S5, range(S5.n), P5, 0.9)
+BACK2009 = on('Let me take you back')
+S5 = grid('5 one minute 30', ONE30, BACK2009, 124)
+P5 = ['Cm', 'G7']
 for b in range(S5.n):
-    c = chord_at(P5, b)
-    if S5.t(b) < GUARD - 0.5:
-        g('bass', ABASS, S5.t(b, 0), 3 * S5.st, root(c), 70, ch=c)
-        g('bass', ABASS, S5.t(b, 8), 3 * S5.st, root(c), 56, ch=c)
-    if b % 2 == 0:
-        top = tones(c, 'C6', 'C7')
-        g('celesta', CELESTA, S5.t(b, 0), 0.6, top[1 % len(top)], 54, ch=c)
-        g('celesta', CELESTA, S5.t(b, 6), 0.5, top[0], 44, ch=c)
-    rolled('piano_upright', S5.t(b, 0), 0.5 * S5.bar, tones(c, 'G3', 'G4')[:3], 0.16, roll=0.04, release=0.3,
-           ch=c, pan=-0.1)
-# the curious clarinet ("And here is why you do it.")
-a, b = pause_after('why you do it')
-lick('reeds', CLAR, a + 0.05, [(0.0, 0.2, 'C4', 60), (0.22, 0.2, 'Eb4', 62), (0.44, 0.2, 'G4', 64),
-                               (0.66, 0.4, 'Ab4', 62)])
-# the board flips NEVER ARRIVES: the chime falls to the fifth and is left there, unresolved
-a, b = pause_after('it never happens')
-chime(a + 0.03, ['Bb5', 'F5', 'D5'], step=0.14, until=b)
-# "That one can be awkward.": the cricket gets the room (the band drops right down for it)
-stop('awkward', on('That one can be awkward') - 0.03, on('That one can be seen'), 'That one can be awkward.')
-# "So your brain protects you.": the bodyguard's walk, low and slinky, under it
-for b in S5.bars(GUARD - 0.5):
-    for st, n in [(0, 'C2'), (3, 'C2'), (6, 'G1'), (8, 'Bb1'), (11, 'C2'), (14, 'G1')]:
-        g('bass', ABASS, S5.t(b, st), 1.4 * S5.st, n, 74)
-# "Perfect Monday is just fear in a nicer outfit.": tender. The grand, rolled, with a cello under it
-FIX = on('So here is the fix')
-tl = FIX - FEAR
-# (earshot heard the first version, minor chords rolled slowly, as a sad solo piano: now major, with a soft pulse of
-# eighths and a celesta line falling home above the voice)
-CH['Fm9'] = (5, [5, 8, 0, 3, 7])
-for k, (c, n, cel) in enumerate([('Abadd9', 'Ab2', 'G5'), ('Eb/G', 'G2', 'F5'), ('Fm9', 'F2', 'Eb5'),
-                                  ('Bbsus', 'Bb2', 'D5')]):
-    t = FEAR + k * tl / 4
-    rolled('piano', t, tl / 4 + 0.3, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Eb5')[:4], 0.2, roll=0.06,
-           release=0.8, pan=0.05, send=0.3)
-    for j in range(1, 4):
-        for x in tones(c, 'Eb4', 'Bb4')[:2]:
-            s('piano', t + j * tl / 16, tl / 16 - 0.03, x, 0.12, release=0.2, pan=0.05, send=0.3, exact=True)
-    s('cello', t, tl / 4 - 0.02, n, 0.44, attack=0.25, release=0.7, gain_db=-1, pan=-0.2, send=0.3, lp_hz=2600)
-    g('celesta', CELESTA, t + 0.05, tl / 4 - 0.1, cel, 46, exact=True)
-s('piano', FEAR + 3 * tl / 4 + tl / 8, tl / 8, 'Ab4', 0.2, release=0.6, send=0.3, exact=True)   # sus4 -> 3: Bb7
+    nervous(S5, [b], P5, 1.0)
+    bass_stab(S5, [b], P5, 0.95)
+    sticks(S5, [b], 0.9)
+    g('timp', TIMP, S5.t(b, 0), 0.3, 'C2', 82)
+a, b = pause_after('One minute 30')
+brass_hit(a + 0.04, ['C4', 'Eb4', 'G4'], min(0.3, b - a - 0.12), 0.8, crash=False, timp='C2', low=('C3', 'G3'))
+a, b = pause_after('Mistake 3')
+honks(a, b, 3)
+# "The life story.": a harp glissando down into the flashback
+a, b = pause_after('The life story')
+gl = ['Eb7', 'C7', 'Bb6', 'G6', 'F6', 'Eb6', 'C6', 'Bb5', 'G5', 'F5', 'Eb5']
+breath_lick('harp', HARP, a, b, [(k * 0.05, 0.4, n, 58 + 2 * k) for k, n in enumerate(gl)])
+# "Let me take you back to the year 2009.": the flashback waltz begins (sepia: celesta, pizzicato, the upright)
+WHY = on('Why', near=95.6)
+S5b = waltz('5 the flashback waltz', BACK2009, WHY, 120)
+P5b = ['Eb', 'Bb7', 'Eb']
+waltz_band(S5b, range(S5b.n), P5b, 0.85)
+# "Why? Nobody asked.": stop
+COUPLE = on('The couple did not')
+stop('nobody', WHY - 0.03, COUPLE, 'Nobody asked.')
+
+# ---- 5c  the life story drags on: the couple, the cake, the primary school teacher, Uncle's watch, the waiter -------
+SAD = on('And the saddest part')
+S5c = waltz('5 the life story', COUPLE, SAD, 126)
+P5c = ['Eb', 'Bb7', 'Bb7', 'Eb', 'Ab', 'Eb', 'Bb7', 'Eb']
+WAITER = on('A waiter walks past')
+waltz_band(S5c, S5c.bars(None, WAITER - 0.2), P5c, 0.85)
+# "A waiter walks past with a tray": the waiter's own little tiptoe takes over (staccato pizzicato, no tune)
+for b in S5c.bars(WAITER - 0.2):
+    c = chord_at(P5c, b)
+    g('bass', ABASS, S5c.t(b, 0), 2.0 * S5c.st, root(c), 62, ch=c)
+    for st, idx in [(0, 0), (2, 1), (4, 2), (6, 1), (8, 2), (10, -1)]:
+        g('pizz', PIZZ, S5c.t(b, st), 0.7 * S5c.st, tones(c, 'Bb3', 'Bb4')[idx], 52, ch=c)
+# the breaths of the life story: a bassoon yawns ("the couple did not ask"), the cake shrugs
+a, b = pause_after('the couple did not ask')
+breath_lick('reeds', BASSOON, a, b, [(0.0, 0.2, 'Bb2', 70), (0.24, 0.24, 'Eb3', 64)], tail=0.04)
+a, b = pause_after('the cake did not ask')
+breath_lick('reeds', BASSOON, a, b, [(0.0, 0.25, 'G3', 66), (0.3, 0.4, 'Eb3', 60)])
+# "Uncle checks his watch,": tick-tock (xylophone)
+a, b = pause_after('Uncle checks his watch')
+breath_lick('xylo', XYLO, a, b, [(0.0, 0.06, 'Bb5', 62), (0.16, 0.06, 'Eb5', 58)], lead=0.03, tail=0.03)
+# "someone's phone lights up.": a tiny glockenspiel ping
+a, b = pause_after("someone's phone lights up")
+breath_lick('chimes', GLOCK, a, b, [(0.0, 0.25, 'Bb6', 50)])
+# "...more attention than you.": every head follows the waiter (xylophone, left, right, left)
+a, b = pause_after('more attention than you')
+breath_lick('xylo', XYLO, a, b, [(k * 0.16, 0.08, n, 64) for k, n in enumerate(['G5', 'Eb5', 'G5', 'Eb5'])])
+
+# ---- 5d  "And the saddest part, the rice is getting cold": the waltz sags into C minor, slower, thinner -------------
+OKAY = on('Okay pause the clock')
+SADEND, _ = pause_after('watching the rice not you')
+S5d = waltz('5 the rice is getting cold', SAD, SADEND, 100)
+P5d = ['Cm', 'Fm', 'G7', 'Cm']
+waltz_band(S5d, range(S5d.n), P5d, 0.7, upright=False)
+for b in range(S5d.n):
+    c = chord_at(P5d, b)
+    s('cello', S5d.t(b, 0), S5d.bar - 0.08, root(c, 'C2', 'B2'), 0.3, attack=0.25, release=0.5, gain_db=-4, pan=-0.2,
+      send=0.25, lp_hz=2400, ch=c)
+# "...not you.": wah-wah-wah-waaah (the muted trumpet)
+a, b = SADEND, OKAY
+lick('mute', MUTE, a + 0.03, [(0.0, 0.15, 'Bb4', 86), (0.18, 0.15, 'A4', 82), (0.36, 0.15, 'Ab4', 80)], chrom='wah')
+lick('mute', MUTE, a + 0.57, [(0.0, max(0.1, min(0.34, b - a - 0.66)), 'G4', 82)],
+     bends=[(0.06 + j * 0.03, int(500 * np.sin(j * 1.3))) for j in range(9)])
+# "Okay, pause the clock.": stop
+PLAN = on('Here is the rescue plan')
+stop('pause_clock', OKAY - 0.03, PLAN, 'pause the clock.')
 
 # ======================================================================================================================
-# 6  THE FIX: steadier and sincere; a layer joins at each step
+# 6  THE RESCUE PLAN: steadier and sincere; a layer joins at each step
 # ======================================================================================================================
-BRACE_CUT, _ = pause_after('you just started and')
-S6 = grid('6 the fix', FIX, BRACE_CUT, 96, swing=0.06)
-P6 = ['Eb', 'Bb/D', 'Cm', 'Ab', 'Eb/G', 'Ab', 'Fm7', 'Bb']
-ONE = on('One Shrink it')
-TWO = on('Two start ugly')
-THREE = on('Three make tomorrow')
-SEE = on('See you just started')
-upright_steady(S6, S6.bars(None, SEE - 0.1), P6, 1.0)
-for b in S6.bars(None, SEE - 0.1):
+SHOW = on('Let me show you how')
+S6 = grid('6 the rescue plan', PLAN, SHOW, 96, swing=0.06)
+P6 = ['Eb', 'Ab', 'Cm', 'Bb', 'Ab', 'Eb/G', 'Fm7', 'Bb']
+ST1 = on('Step one')
+ST2 = on('Step two')
+ST3 = on('Step three')
+SECRET = on('That is the whole secret')
+upright_steady(S6, range(S6.n), P6, 1.0)
+for b in range(S6.n):
     for st in (0, 8):
         g('bass', ABASS, S6.t(b, st), 7.2 * S6.st, root(chord_at(P6, b, st)), 72 if st == 0 else 58)
-shaker(S6, S6.bars(ONE - 0.2, SEE - 0.1), 0.55)
-marimba(S6, S6.bars(TWO - 0.2, SEE - 0.1), P6, 0.55)
-kalimba(S6, S6.bars(THREE - 0.2, SEE - 0.1), P6, 0.55)
-for b in S6.bars(THREE - 0.2, SEE - 0.1):
+shaker(S6, S6.bars(ST1 - 0.3), 0.5)
+marimba(S6, S6.bars(ST2 - 0.3), P6, 0.5)
+hook(S6, S6.bars(ST3 - 0.3), P6, 0.45)
+for b in S6.bars(ST3 - 0.3):
     c = chord_at(P6, b)
     s('cello', S6.t(b, 0), S6.bar - 0.1, root(c, 'Eb2', 'D3'), 0.3, attack=0.3, release=0.6, gain_db=-4, pan=-0.2,
       send=0.25, lp_hz=2400)
-# each step is announced by a little rising figure in the breath before it, one step higher each time
-for k, ph in enumerate(['One Shrink it', 'Two start ugly', 'Three make tomorrow']):
+# each step is announced by a kalimba figure in the breath before it, a step higher each time
+for k, ph in enumerate(['Step one', 'Step two', 'Step three']):
     a, b = pause_before(ph)
-    figs = [['Eb5', 'F5', 'G5'], ['F5', 'G5', 'Ab5'], ['G5', 'Ab5', 'Bb5']]
-    lick('chimes', VIBES, max(a + 0.05, b - 0.62), [(j * 0.16, 0.3 if j == 2 else 0.14, n, 62 + 4 * j)
-                                                   for j, n in enumerate(figs[k])])
-a, b = pause_after('next step easy')
-lick('chimes', VIBES, a + 0.1, [(0.0, 0.14, 'Bb4', 58), (0.18, 0.14, 'C5', 60), (0.36, 0.5, 'Eb5', 64)])
-# "See, you just started and": you brace; a roll swells under it, and the band stops before the blast that never comes
-a, b = pause_after('See', near=176.0)
-snare_roll(a + 0.05, BRACE_CUT - 0.02, 12, 72)
-timp_roll(a + 0.1, BRACE_CUT - 0.02, 'Bb1', 20, 78)
-g('bass', ABASS, SEE, BRACE_CUT - SEE - 0.04, 'Bb1', 60)
-NOW8 = on('Now Monday you he arrives')
-stop('nothing', BRACE_CUT, NOW8, 'nothing exploded.')
+    figs = [['Eb5', 'G5'], ['F5', 'Ab5'], ['G5', 'Bb5']]
+    breath_lick('chimes', VIBES, max(a, b - 0.6), b, [(0.0, 0.16, figs[k][0], 62), (0.2, 0.3, figs[k][1], 68)], tail=0.08)
+# "Three steps under 90 seconds.": three soft pizzicato notes
+a, b = pause_after('under 90 seconds')
+lick('pizz', PIZZ, a + 0.05, [(0.0, 0.1, 'Eb4', 54), (0.14, 0.1, 'G4', 56), (0.28, 0.14, 'Bb4', 58)])
+# "One.": one clear note
+a, b = pause_after('One', near=139.6)
+breath_lick('chimes', VIBES, a, b, [(0.0, 0.5, 'Bb5', 70)])
+# "That is the whole secret.": a small cadence on the vibes (a key turning home)
+a, b = pause_after('That is the whole secret')
+breath_lick('chimes', VIBES, a, b, [(0.0, 0.14, 'Bb4', 58), (0.18, 0.14, 'C5', 60), (0.36, 0.6, 'Eb5', 64)])
 
 # ======================================================================================================================
-# 7  A WARM BUILD: Monday you arrives; "Finally"; to "The hero was whoever started first"
+# 7  THE DEMO SPEECH: a gentle lift (the grand, the cello, a soft pulse; the kalimba and shaker join for the couple)
 # ======================================================================================================================
-WORD_CUT, _ = pause_after('says one word')
-S7 = grid('7 he arrives', NOW8, WORD_CUT, 92, swing=0.06)
-P7 = ['Ab', 'Bb', ('Gm', 'Cm')]
-upright_steady(S7, range(S7.n), P7, 1.0)
-bass_afro(S7, range(S7.n), P7, 0.75)
-shaker(S7, range(S7.n), 0.55)
-congas(S7, range(S7.n), 0.45)
+BACKW = on('Back to the wedding')
+S7 = grid('7 the demo speech', SHOW, BACKW, 88, swing=0.0)
+P7 = ['Eb', 'Ab', 'Cm', 'Bb', 'Ab', 'Eb/G', 'Fm7', 'Bb', 'Eb', 'Eb']
+COUPLE2 = on('So to the couple')
+CONGR = on('Congratulations')
+UNDER = on('That is under 50 words')
 for b in range(S7.n):
+    t = S7.t(b)
     for st in (0, 8):
         c = chord_at(P7, b, st)
-        s('cello', S7.t(b, st), S7.bar / 2 - 0.08, root(c, 'Eb2', 'D3'), 0.34, attack=0.2, release=0.5, gain_db=-3,
-          pan=-0.2, send=0.25, lp_hz=2600)
-# the board flips ARRIVED: the chime goes all the way home
-a, b = pause_after('he arrives at last')
-chime(a + 0.02, ['Eb5', 'G5', 'Bb5', 'Eb6'], step=0.07, until=b)
-# "and he says one word.": stop. "Finally," alone. Then back, warmer, building
-FIN_A, FIN_B = pause_after('Finally')
-stop('finally', WORD_CUT, FIN_A + 0.03, 'Finally,')
-HERO = on('The hero was whoever')
-S7b = grid('7 the build', FIN_A + 0.03, HERO, 100, swing=0.0)
-P7b = [('Ab', 'Bb'), ('Cm', 'Bb/D')]
-for b in range(S7b.n):
-    for st in (0, 8):
-        c = chord_at(P7b, b, st)
-        rolled('piano', S7b.t(b, st), S7b.bar / 2 + 0.2, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Bb4')[:3],
-               min(0.36, 0.22 + 0.04 * (2 * b + st / 8)), roll=0.04, release=0.5, send=0.28)
-    for st in range(0, 16, 2):
-        dr(S7b.t(b, st), SHAKER, (30 if st % 4 else 22) + 5 * b)
-# (no double bass here: earshot heard the build with it as a heavy hip-hop bass; the cello and the piano carry it)
-upright_steady(S7b, range(S7b.n), P7b, 0.7, lh=False)
-for k, n in enumerate(['Ab2', 'Bb2', 'C3', 'D3']):
-    s('cello', S7b.t(0) + k * S7b.bar / 2, S7b.bar / 2 - 0.02, n, 0.3 + 0.04 * k, attack=0.2, release=0.4,
-      gain_db=-3, pan=-0.2, send=0.25, lp_hz=2600)
-lick('brass', HORN, FIN_A + 0.06, [(0.0, min(1.0, FIN_B - FIN_A - 0.15), n, 60) for n in ['Ab3', 'C4', 'Eb4']])
-cym_swell(S7b.t(S7b.n - 1, 8), HERO - 0.03, 8, 46)
+        rolled('piano', S7.t(b, st), S7.bar / 2 + 0.15, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Bb4')[:3],
+               0.2 + (0.06 if t >= COUPLE2 - 0.3 else 0.0), roll=0.05, release=0.5, send=0.28)
+        g('bass', ABASS, S7.t(b, st), 7.0 * S7.st, root(c), 60 if t < COUPLE2 - 0.3 else 70)
+    if t >= COUPLE2 - 0.3:
+        hook(S7, [b], P7, 0.45)
+        for st in range(0, 16, 2):
+            dr(S7.t(b, st), SHAKER, 26 if st % 4 else 34)
+    c = chord_at(P7, b)
+    s('cello', t, S7.bar - 0.1, root(c, 'Eb2', 'D3'), 0.3 if t < COUPLE2 else 0.36, attack=0.3, release=0.6, gain_db=-3,
+      pan=-0.2, send=0.25, lp_hz=2400)
+# "Let me show you how it sounds.": the spotlight; a held breath on the vibes
+a, b = pause_after('show you how it sounds')
+breath_lick('chimes', VIBES, a, b, [(0.0, 0.5, 'G5', 52)], tail=0.3)
+# "...enjoy the rice.": the toast lands: the horns, warm, and a cymbal for the glasses going up
+a, b = pause_after('enjoy the rice')
+lick('brass', HORN, a + 0.06, [(0.0, min(0.9, b - a - 0.2), n, 70) for n in ['Eb4', 'G4', 'Bb4']])
+dr(a + 0.06, SPLASH, 44, exact=True)
+lick('kalimba', KALIMBA, a + 0.1, [(k * 0.1, 0.8, n, 60) for k, n in enumerate(['Bb5', 'Eb6', 'G6'])])
+# "...because you ended early.": a marimba run up into "Back to the wedding"
+a, b = pause_after('you ended early')
+run = ['Bb4', 'C5', 'D5', 'Eb5', 'F5', 'G5', 'Bb5']
+lick('marimba', MARIMBA, b - 0.08 - len(run) * 0.07, [(k * 0.07, 0.1, n, 54 + 5 * k) for k, n in enumerate(run)])
 
 # ======================================================================================================================
-# 8  THE HERO, AND THE CLOSING PHRASE on its own E-flat chord on the end screen
+# 8  BACK TO THE WEDDING: the groove comes home; the walk back on a pounding heart; stop on "The rice is cold."
+# ======================================================================================================================
+RICE = on('The rice is cold')
+S8 = grid('8 back to the wedding', BACKW, RICE, 112)
+P8 = ['Eb', 'Ab', 'Bb', 'Eb', 'Cm', 'Ab', 'Bb']
+HEART = on('You walk back')
+BITE = on('You take one bite')
+for b in range(S8.n):
+    t = S8.t(b)
+    if t < HEART - 0.3:
+        hook(S8, [b], P8, 0.85)
+        guitar(S8, [b], P8, 0.85)
+        shaker(S8, [b], 0.75)
+        bass_afro(S8, [b], P8, 0.9)
+        congas(S8, [b], 0.8)
+        upright_bounce(S8, [b], P8, 0.7)
+    elif t < BITE - 0.3:                                  # "heart pounding": the bass beats lub-dub, the shaker hurries
+        bass_heart(S8, [b], P8, 0.9)
+        shaker(S8, [b], 0.6)
+    else:                                                 # "You take one bite.": just the bass, softly
+        g('bass', ABASS, t, 0.5 * S8.bar, root(chord_at(P8, b)), 60)
+# "zero seconds.": the clock's bell rings in the breath (an effect): the band leaves it a beat (no lead)
+# "and sit.": a soft pizzicato landing
+a, b = pause_after('heart pounding and sit')
+lick('pizz', PIZZ, a + 0.05, [(0.0, 0.2, 'Eb3', 66), (0.0, 0.2, 'Bb3', 56)])
+# "The rice is cold.": stop
+GREAT = on('but you were great')
+stop('rice', RICE - 0.03, GREAT, 'The rice is cold.')
+
+# ======================================================================================================================
+# 9  "BUT YOU WERE GREAT.": the warm arrival; the groove home under the question; the close on its own chord
 # ======================================================================================================================
 FINAL = round(TOTAL - 5.0, 3)
-S8 = grid('8 the hero and the close', HERO, FINAL, 104, swing=0.08)
-P8 = ['Eb', 'Ab/Eb', 'Eb', 'Ab', 'Cm', 'Bb', ('Ab', 'Bb')]
-# the arrival on "The hero": a warm E-flat, the grand, the cello and the bass (no brass over the words)
-rolled('piano', HERO, S8.bar * 2, ['Eb2', 'Bb2', 'G3', 'Bb3', 'Eb4', 'G4'], 0.36, roll=0.035, release=1.0, send=0.3)
-s('cello', HERO, S8.bar * 2 - 0.1, 'Eb2', 0.42, attack=0.15, release=0.8, gain_db=-2, pan=-0.2, send=0.25, lp_hz=2600)
-g('bass', ABASS, HERO, S8.bar - 0.05, 'Eb2', 64, exact=True)
-g('bass', ABASS, S8.t(1), S8.bar - 0.05, 'Eb2', 76)
-rolled('piano', S8.t(1), S8.bar, ['Ab2', 'C3', 'Eb3', 'Ab3', 'C4'], 0.26, roll=0.04, release=0.8, send=0.3)
-dr(HERO, SPLASH, 40, exact=True)
-lick('kalimba', KALIMBA, HERO + 0.1, [(k * 0.12, 0.9, n, 58) for k, n in enumerate(['Bb5', 'Eb6', 'G6'])])
-# in the breath after "started first": the horns sing the hero home
-a, b = pause_after('whoever started first')
-lick('brass', HORN, a + 0.05, [(0.0, 0.3, 'G4', 78), (0.32, 0.3, 'Ab4', 80), (0.64, min(0.7, b - a - 0.75), 'Bb4', 84)])
-lick('brass', HORN, a + 0.05, [(0.0, 0.3, 'Eb4', 66), (0.32, 0.3, 'Eb4', 66), (0.64, min(0.7, b - a - 0.75), 'G4', 70)])
-# "Now tell me...": the setup's groove comes home, softly, under the question and the goodbye
-for b in S8.bars(S8.t(2), S8.t(S8.n - 1)):
-    pr = P8
-    kalimba(S8, [b], pr, 0.7)
-    shaker(S8, [b], 0.6)
-    bass_afro(S8, [b], pr, 0.75)
-    upright_bounce(S8, [b], pr, 0.75)
-    if b >= 4:
-        marimba(S8, [b], pr, 0.6)
-        congas(S8, [b], 0.6)
+S9 = grid('9 you were great and the close', GREAT, FINAL, 108, swing=0.08)
+P9 = ['Eb', 'Ab/Eb', 'Eb', 'Ab', 'Cm', 'Bb', ('Ab', 'Bb')]
+rolled('piano', GREAT, S9.bar * 2, ['Eb2', 'Bb2', 'G3', 'Bb3', 'Eb4', 'G4'], 0.36, roll=0.035, release=1.0, send=0.3)
+s('cello', GREAT, S9.bar * 2 - 0.1, 'Eb2', 0.42, attack=0.15, release=0.8, gain_db=-2, pan=-0.2, send=0.25, lp_hz=2600)
+g('bass', ABASS, GREAT, S9.bar - 0.05, 'Eb2', 66, exact=True)
+g('bass', ABASS, S9.t(1), S9.bar - 0.05, 'Ab1', 74)
+rolled('piano', S9.t(1), S9.bar, ['Ab2', 'C3', 'Eb3', 'Ab3', 'C4'], 0.26, roll=0.04, release=0.8, send=0.3)
+dr(GREAT, SPLASH, 40, exact=True)
+lick('kalimba', KALIMBA, GREAT + 0.1, [(k * 0.12, 0.9, n, 58) for k, n in enumerate(['Bb5', 'Eb6', 'G6'])])
+# in the breath after "you were great.": the horns sing it home
+a, b = pause_after('you were great')
+breath_lick('brass', HORN, a, b, [(0.0, 0.3, 'G4', 78), (0.32, 0.3, 'Ab4', 80), (0.64, 0.5, 'Bb4', 84)])
+breath_lick('brass', HORN, a, b, [(0.0, 0.3, 'Eb4', 66), (0.32, 0.3, 'Eb4', 66), (0.64, 0.5, 'G4', 70)])
+# "Now tell me...": the wedding groove comes home, softly, under the question and the goodbye
+for b in S9.bars(S9.t(2), S9.t(S9.n - 1)):
+    hook(S9, [b], P9, 0.7)
+    shaker(S9, [b], 0.6)
+    bass_afro(S9, [b], P9, 0.75)
+    upright_bounce(S9, [b], P9, 0.7)
+    if b >= 3:
+        guitar(S9, [b], P9, 0.7)
+        congas(S9, [b], 0.6)
 # the closing phrase (the end screen): Ab, Bb, home
-lastb = S8.n - 1
+lastb = S9.n - 1
 for st, c, top in [(0, 'Ab', ['Ab4', 'C5', 'Eb5']), (8, 'Bb', ['Bb4', 'D5', 'F5'])]:
     for n in top:
-        g('brass', HORN, S8.t(lastb, st), 7.4 * S8.st, n, 74 if S8.t(lastb, st) > LAST_WORD_END else 50)
-    rolled('piano', S8.t(lastb, st), 7.6 * S8.st, [root(c, 'Ab1', 'G2')] + tones(c, 'Eb3', 'D4')[:3], 0.3,
+        g('brass', HORN, S9.t(lastb, st), 7.4 * S9.st, n, 74 if S9.t(lastb, st) > LAST_WORD_END else 50)
+    rolled('piano', S9.t(lastb, st), 7.6 * S9.st, [root(c, 'Ab1', 'G2')] + tones(c, 'Eb3', 'D4')[:3], 0.3,
            roll=0.04, release=0.4, send=0.28)
-    g('bass', ABASS, S8.t(lastb, st), 7.4 * S8.st, root(c), 84)
-marimba(S8, [lastb], [('Ab', 'Bb')], 0.7)
+    g('bass', ABASS, S9.t(lastb, st), 7.4 * S9.st, root(c), 84)
+marimba(S9, [lastb], [('Ab', 'Bb')], 0.7)
+guitar(S9, [lastb], [('Ab', 'Bb')], 0.6)
 for k, n in enumerate([CONGA_MUTE, CONGA_OPEN, CONGA_MUTE, CONGA_OPEN]):     # a light conga pickup into the chord
-    dr(S8.t(lastb, 12 + k), n, 44 + 5 * k, exact=True)
-# the last chord: E-flat, everyone, ringing out over the end screen
+    dr(S9.t(lastb, 12 + k), n, 44 + 5 * k, exact=True)
+# the last chord: E-flat, everyone, ringing out over the end screen (wedding bells on top)
 RING = TOTAL - FINAL - 0.9
 rolled('piano', FINAL, RING, ['Eb1', 'Eb2', 'Bb2', 'Eb3', 'G3', 'Bb3', 'Eb4', 'G4', 'Bb4', 'Eb5'], 0.4, roll=0.03,
        release=0.4, send=0.32)
@@ -858,14 +1022,16 @@ for n in ['Eb4', 'G4', 'Bb4']:
 g('bass', ABASS, FINAL, 2.5, 'Eb1', 92, exact=True)
 for n in ['Eb5', 'G5', 'Bb5', 'Eb6']:
     g('chimes', VIBES, FINAL + 0.05, 3.0, n, 58, exact=True)
+lick('chimes', GLOCK, FINAL + 0.45, [(0.0, 0.6, 'Eb6', 40), (0.3, 0.9, 'Bb5', 36)])
 g('marimba', MARIMBA, FINAL, 0.6, 'Eb4', 74, exact=True)
 g('marimba', MARIMBA, FINAL, 0.6, 'Bb4', 70, exact=True)
 g('kalimba', KALIMBA, FINAL, 1.2, 'Eb5', 70, exact=True)
+g('guitar', GUITAR, FINAL, 0.8, 'G4', 56, exact=True)
 dr(FINAL, SPLASH, 44, exact=True)
 lick('kalimba', KALIMBA, FINAL + 0.12, [(k * 0.09, 0.8, n, 66) for k, n in enumerate(['Eb5', 'G5', 'Bb5', 'Eb6'])])
 
 # ======================================================================================================================
-# the master lane: stop-downs, the cricket's room, the ending
+# the master lane: stop-downs, the ending
 # ======================================================================================================================
 ALL = [[0.0, -8.0], [1.8, 0.0]]
 for st in STOPS:
@@ -892,13 +1058,13 @@ for e in SAMP:
     e['gain_db'] = round(e['gain_db'] + INST_DB[e['inst']], 2)
 GM.sort(key=lambda e: (e['t'], e['stem'], e['midi']))
 SAMP.sort(key=lambda e: (e['t'], e['midi']))
-samp = {"sr": 48000, "length_s": TOTAL, "seed": 7, "events": [{k: v for k, v in e.items() if k not in ('tag', 'chrom')}
+samp = {"sr": 48000, "length_s": TOTAL, "seed": 7, "events": [{k: v for k, v in e.items() if k not in ('tag', 'chrom', 'ch')}
                                                             for e in SAMP],
         "beds": [], "automation": [{"inst": "ALL", "points": ALL}], "reverb": {"default": "room"}}
 gm = {"sr": 48000, "length_s": TOTAL, "soundfont": "/usr/share/sounds/sf2/FluidR3_GM.sf2", "notes": GM,
       "all": ALL, "stops": STOPS, "speech": SPEECH,
-      "sections": [dict(name=G.name, t0=round(G.t0, 3), t1=round(G.t1, 3), bars=G.n, bpm=round(G.bpm, 1))
-                   for G in GRIDS]}
+      "sections": [dict(name=G.name, t0=round(G.t0, 3), t1=round(G.t1, 3), bars=G.n, bpm=round(G.bpm, 1),
+                        meter='3/4' if isinstance(G, Waltz) else '4/4') for G in GRIDS]}
 
 # ======================================================================================================================
 # checks
@@ -931,8 +1097,13 @@ if last > TOTAL - 0.2:
     problems.append('sound until %.2f s; the video ends at %.2f' % (last, TOTAL))
 if ALL[-1][1] > -100 or [p for p in ALL if p[0] >= TOTAL - 0.15 and p[1] > -100]:
     problems.append('the master lane is open at the end')
+# every section and stop hangs off the words: a section starts at 0 or on a phrase's onset (or a stop's resume)
+onsets = {round(s0, 2) for s0, _ in SPEECH}
+for G in GRIDS:
+    if G.t0 > 0.01 and round(G.t0, 2) not in onsets and not any(abs(G.t0 - st['resume']) < 0.01 for st in STOPS):
+        problems.append('section "%s" starts at %.2f, not on a spoken phrase' % (G.name, G.t0))
 # the stop-downs: the line lands in silence, nothing is written across a stop
-need = {'Except you.', 'Due to Monday.', 'nothing exploded.', 'Finally,'}
+need = {'Silence.', 'Nobody asked.', 'pause the clock.', 'The rice is cold.'}
 have = {st['line'] for st in STOPS}
 if need - have:
     problems.append('missing stop-downs: %s' % sorted(need - have))
@@ -940,12 +1111,15 @@ for st in STOPS:
     for e in GM + SAMP:
         if e['t'] < st['resume'] - 0.02 and e['t'] + e['dur'] > st['cut'] + 0.001:
             problems.append('%s at %.2f sounds across the stop "%s"' % (e.get('stem', e.get('inst')), e['t'], st['line']))
-    i, j = find(st['line'].rstrip('.,'), near=st['cut'] + 1.0)
+    ln = st['line'].rstrip('.,')
+    i, j = find(ln, near=st['cut'] + 1.0)
     line0 = WORDS[i]['t0']
-    line1 = span_end(st['line'].rstrip('.,'), near=st['cut'] + 1.0)
-    if not (st['cut'] <= on(st['line'].rstrip('.,'), near=st['cut'] + 1.0) + 0.02 and line1 <= st['resume'] + 0.02):
+    line1 = span_end(ln, near=st['cut'] + 1.0)
+    if not (st['cut'] <= on(ln, near=st['cut'] + 1.0) + 0.02 and line1 <= st['resume'] + 0.02):
         problems.append('the stop "%s" (%.2f-%.2f) does not hold the whole line (%.2f-%.2f)' % (
             st['line'], st['cut'], st['resume'], line0, line1))
+    if st['resume'] - st['cut'] < 0.8:
+        problems.append('the stop "%s" is only %.2f s long' % (st['line'], st['resume'] - st['cut']))
 # nothing loud in the voice's band under speech: leads only in the breaths, the band soft under the words
 for e in GM:
     if e['stem'] in LEAD_STEMS and e['tag'] not in ('hit',):
@@ -963,16 +1137,23 @@ for e in SAMP:
     if 55 <= e['midi'] <= 90 and speaking(e['t'], e['t'] + e['dur']) > 0.1 and e['vel'] > 0.45:
         problems.append('%s %s at %.2f is loud (vel %.2f) in the voice band under words' % (
             e['inst'], e['midi'], e['t'], e['vel']))
+# the mistakes are counted: one honk, two honks, three honks
+for k, ph in [(1, 'Mistake 1'), (2, 'Mistake 2'), (3, 'Mistake 3')]:
+    a, b = pause_after(ph)
+    n_ = sum(1 for e in GM if e['tag'] == 'honk' and a <= e['t'] < b and e['midi'] == m('Bb4'))
+    if n_ != k:
+        problems.append('"%s" has %d honks, not %d' % (ph, n_, k))
 
 os.makedirs(os.path.dirname(OUT_SAMP), exist_ok=True)
 json.dump(samp, open(OUT_SAMP, 'w'), indent=0)
 json.dump(gm, open(OUT_GM, 'w'), indent=0)
 if '-q' not in sys.argv:
     for G in GRIDS:
-        print('%-26s %7.2f-%7.2f  %2d bars at %5.1f BPM' % (G.name, G.t0, G.t1, G.n, G.bpm))
+        print('%-30s %7.2f-%7.2f  %2d bars at %5.1f BPM%s' % (G.name, G.t0, G.t1, G.n, G.bpm,
+                                                              ' (3/4)' if isinstance(G, Waltz) else ''))
     for st in STOPS:
-        print('stop %-8s %7.2f-%7.2f  "%s" (%d notes of the band left out)' % (st['name'], st['cut'], st['resume'],
-                                                                               st['line'], st['dropped']))
+        print('stop %-12s %7.2f-%7.2f  "%s" (%d notes of the band left out)' % (st['name'], st['cut'], st['resume'],
+                                                                                 st['line'], st['dropped']))
 from collections import Counter
 print('%d GM notes (%s); %d sampler notes (%s); last sound %.2f s of %.2f; %.1f%% of note-time diatonic' % (
     len(GM), ', '.join('%s %d' % kv for kv in sorted(Counter(e['stem'] for e in GM).items())), len(SAMP),

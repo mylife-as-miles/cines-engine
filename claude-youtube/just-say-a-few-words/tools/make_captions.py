@@ -11,23 +11,26 @@ then this.
 
 Whisper's artefacts are cleaned before matching: a word repeated where its windows overlapped (same word,
 starting before the previous one ends) is dropped, a hyphenated word becomes two words, its span shared by
-length ("color-coded"; the second half of a split one, "9 -minute", becomes a word of its own), because
-captions are matched with hyphens read as spaces ("ten-minute" is two words), FIXES rewrites single words to
-the captions' spelling and numbers, SPOKEN corrects what it misheard (each checked by ear; see SPOKEN), and
-STARTS moves a few word starts to where they are spoken (measured; see STARTS). A SPOKEN entry whose heard
-words are no longer in words.json (because vo_edit.py was fixed) is skipped with a note; one found more than
-once stops the tool.
+length (the second half of a split one, "9 -minute", becomes a word of its own), because captions are matched
+with hyphens read as spaces ("just-say-a-few-words" is five words), FIXES rewrites single words to the
+captions' spelling and numbers ("Mistake 1" -> "Mistake one"), SPOKEN corrects what it misheard (each checked
+by ear; see SPOKEN), and STARTS moves a few word starts to where they are spoken (measured; see STARTS). A
+SPOKEN entry whose heard words are no longer in words.json (because vo_edit.py was fixed) is skipped with a
+note; one found more than once stops the tool.
 
 Timing: a caption starts on its first word and ends on its last word's end (held END_HOLD longer where there
 is room), clipped to the next caption's start; a gap under MIN_GAP is closed, so no caption blinks. Whisper's
 word starts drift by up to 0.3 s around pauses, so each start is checked against the narration itself: if the
 caption starts in a silence, it moves to LEAD before the voice that follows; if it starts inside the voice, it
 moves back to LEAD before where that stretch of voice began after a silence (never onto the previous word; at
-most SNAP_LATER later or SNAP_MAX earlier). A caption shorter than MIN_DUR then borrows time: first by starting
-the next caption a little later (never past its first word), then by starting a little earlier. The checks: no overlaps, every caption at least MIN_DUR and at most MAX_CPS
-characters a second, at most two lines of at most MAX_LINE characters, and every character line (QUOTED)
-inside quotation marks; chapters start at 0:00, each on the second its first word's voice begins (checked
-against the narration like the captions), and last at least 10 s.
+most SNAP_LATER later or SNAP_MAX earlier). A caption shorter than MIN_DUR then borrows time: first from the
+silence after it, then by starting earlier into the silence the narration has before it (measured), then by
+starting the next caption a little later (never past its first word), then by starting earlier still. The
+checks: no overlaps, every caption at least MIN_DUR and at most MAX_CPS
+characters a second, at most two lines of at most MAX_LINE characters, every character line (QUOTED) inside
+quotation marks, and no other quotation marks but those round a character line or a phrase named as a phrase
+(MENTIONS); chapters start at 0:00, each on the second its first word's voice begins (checked against the
+narration like the captions), and last at least 10 s.
 Stdlib, plus numpy for the onset check (skipped with a note if numpy or out/vo/narration.wav is missing).
 """
 import json, math, os, re, sys, wave
@@ -53,23 +56,17 @@ END_HOLD = 0.4         # s, a caption stays this long after its last word when t
 MIN_GAP = 0.125        # s, three frames at 24 fps: a shorter gap between two captions is closed (no blink)
 SILENT_DB, VOICE_DB = -50.0, -45.0   # dBFS per 10 ms; the take's floor is about -62, speech -10 to -30
 
-# Single words, on the whole token. US spelling, at the author's request (2026-12-07), as Whisper writes it
-# ("color-coded", "pajamas"). Numbers one to ten in
-# words ("wakes up at five", "ten pages", "the alarm rings at five", "wake up at nine", "ten minutes"); "14 domain
-# names" and "40 videos" stay figures.
-FIXES = [(r'^5(?=\W*$)', 'five'),
-         (r'^9(?=\W*$)', 'nine'),
+# Single words, on the whole token. US spelling, at the author's request (DECISIONS, "Captions"), as Whisper
+# writes it ("kilometers"). Numbers one to ten in words ("Mistake one", "Ten seconds", "not ten points"), as
+# Whisper already writes "Step one" and "zero seconds"; 2009, 30, 40, 50, 90 and 20 stay figures.
+FIXES = [(r'^1(?=\W*$)', 'one'),
+         (r'^2(?=\W*$)', 'two'),
+         (r'^3(?=\W*$)', 'three'),
          (r'^10(?=\W*$)', 'ten')]
 
 # (what words.json has, what is said, times for the said words or None, how we know). With None, the times
 # carry over word for word when the counts match, else the heard span is shared out by length. The heard
 # words must occur exactly once.
-#
-# None needed: Whisper medium.en, run on the whole take (28 s windows, as small.en was), agrees with the captions
-# word for word (475 of 475, after its spellings "color", "pajamas", "5", "10", "9"), including the doubtful
-# ones: "Finally, because the truth is" (the brief has no "because"; both models hear it, and the forced
-# alignment below places it at 192.26-192.48 s), "It is shopping. Shopping that feels" (the second "Shopping"
-# has no length in words.json; it is spoken, 108.40-108.72 s), "Let's do next Monday", "Due to Monday".
 SPOKEN = []
 
 # (words around it, which of them, its start in words.json, its start as spoken, how we know). Whisper small.en
@@ -79,39 +76,45 @@ SPOKEN = []
 # frames) and Whisper medium.en; only caption starts more than 0.4 s off are corrected. An entry whose word no
 # longer starts at its old time (a re-timed narration) is skipped with a note: measure it again.
 STARTS = [
-    ('messy Monday Monday is', 1, 7.64, 7.28,
-     '"messy" ends at 6.7 s, silence to 7.15, "Monday" from 7.2 (medium.en 7.24): the caption was 0.36 s late'),
-    ('pages answers every', 1, 28.28, 28.84,
-     '"pages" ends at 28.45 s, silence to 28.8, "answers" from 28.8 (medium.en 28.80)'),
-    ('strangers Monday you is a legend', 1, 31.78, 32.74,
-     'a 0.8 s pause after "strangers" (to 32.3 s), a breath, then "Monday" from 32.7'),
-    ('him and you are preparing', 1, 39.58, 40.48,
-     '"him" ends at 39.6 s; a breath at 40.2; "and" from 40.3-40.5 (medium.en 40.28)'),
-    ('president new notebook', 1, 43.22, 43.98,
-     '"president" ends at 43.25 s, silence to 43.85, "new" from 43.9 (medium.en 43.90)'),
-    ('light a color coded', 1, 47.96, 48.40,
-     '"light" ends at 47.95 s; "a" from 48.35 (medium.en 48.32)'),
-    ('five and you wake up at nine', 1, 95.58, 96.16,
-     '"five" fades by 95.9 s, silence to 96.1, "and" from 96.12 (medium.en hears it from 95.76, in the fade)'),
+    ('cold and everyone is watching', 1, 113.98, 114.44,
+     '"cold" ends at 114.04 s, silence to 114.43, "and" from 114.44 (forced 114.46): the caption was 0.46 s early'),
+    ('backup Congratulations and please', 1, 168.46, 167.93,
+     '"backup" ends at 167.42 s, silence to 167.92, "Congratulations" from 167.93 (forced 167.94): the caption '
+     'was 0.52 s late'),
+    ('early Back to the wedding', 1, 179.02, 179.19,
+     '"early" ends at 177.68 s; a breath 178.73-179.08 (-25 to -45 dB), which the onset check took for the voice; '
+     '"Back" from 179.19 (forced 179.18)'),
 ]
 
 # The lines the narrator voices for a character: each must sit inside quotation marks in captions.txt (checked).
-# The brain (Q03) and Monday you (Q08); everything else is the narrator's own voice.
-QUOTED = ['Today is not a real Monday.', 'The week has already started badly.', "Let's do next Monday.",
-          'Finally.']
+# The MC (Q01), the brain (Q02), and you: at the mic (Q02, Q03), in the life story (Q06) and the demo speech (Q08).
+# Everything else is the narrator's own voice.
+QUOTED = ['Please come and say a few words.',
+          "Don't worry, I have an opening.",
+          'Good evening.',
+          'The previous speaker said everything I wanted to say.',
+          'Let me take you back to the year 2009.',
+          'Last week my phone fell into water and I thought my life was over.',
+          'It turned out the real problem was that I had everything in one place.',
+          'So to the couple, build a marriage with more than one backup.',
+          'Congratulations, and please, enjoy the rice.']
+
+# Phrases the narration names as phrases, which may also sit in quotation marks (any case): You believe "a few
+# words" means a few words. Any other quoted text fails the check.
+MENTIONS = ['a few words']
 
 # (title, words the chapter starts on; searched after the previous chapter's start). First is always 0:00.
 # Titles from the end of design/SEQUENCES.md; each starts on the floor of the second its first word's voice
-# begins, so no word is missed.
-CHAPTERS = [('Your life starts Monday', None),
-            ('Meet Monday you', 'Let me introduce you to Monday you'),
-            ('Monday arrives', 'Monday arrives The alarm rings'),
+# begins, so no word is missed. Mistakes one and two share a chapter: mistake two alone is under 10 s.
+CHAPTERS = [('The MC says your name', None),
+            ('The walk to the mic', 'Three minutes You stand up'),
+            ('Mistakes one and two', 'Mistake one Copying the person'),
             ('A quick pause', 'Quick pause If you have ever'),
-            ('The preparation trap', 'Now the preparation trap'),
-            ('Why you do it', 'And here is why you do it'),
-            ('The fix: three steps', 'So here is the fix Three steps'),
-            ('Monday you arrives', 'Now Monday you he arrives at last'),
-            ('Tell me', 'Now tell me what is the one thing')]
+            ('Mistake three: the life story', 'One minute 30 Mistake three'),
+            ('The rescue plan', 'Okay pause the clock'),
+            ('How it sounds', 'Let me show you how it sounds'),
+            ('Back to the wedding', 'Back to the wedding zero seconds'),
+            ('Tell me', 'Now tell me what is the worst')]
 
 
 def norm(s):
@@ -298,6 +301,15 @@ def voice_onset(db, t):
     return None
 
 
+def silent_before(db, t):
+    """How long the narration has been silent (every 10 ms frame under SILENT_DB) just before t, in s."""
+    k = min(int(round(t * 100)), len(db)) - 1
+    n = 0
+    while k - n >= 0 and db[k - n] < SILENT_DB:
+        n += 1
+    return n / 100
+
+
 def time_captions(caps, video_end, db):
     log, later, earlier = [], [], []
     for i, c in enumerate(caps):
@@ -310,8 +322,8 @@ def time_captions(caps, video_end, db):
             s = min(s, c['t0'] + SNAP_LATER, c['w'][0]['t1'])
             later.append(s - c['t0']); c['t0'] = s
         elif s < c['t0'] - 0.005 and i:
-            prv = caps[i - 1]                    # never onto the previous word, and the previous caption keeps MIN_DUR
-            s = max(s, c['t0'] - SNAP_MAX, prv['w'][-1]['t0'] + 0.3, prv['t0'] + MIN_DUR)
+            prv = caps[i - 1]                    # never onto the previous word (a previous caption left short
+            s = max(s, c['t0'] - SNAP_MAX, prv['w'][-1]['t0'] + 0.3)   # borrows below, from silence first)
             if s < c['t0'] - 0.005:
                 earlier.append(c['t0'] - s); c['t0'] = s
     for moved, how in ((later, 'later'), (earlier, 'earlier')):
@@ -332,6 +344,14 @@ def time_captions(caps, video_end, db):
         free = min(need, nxt['t0'] - c['t1'])                       # silence before the next caption
         if free > 0:
             c['t1'] += free; need -= free
+        if need > 1e-6 and prv and db is not None:                  # start earlier, into the silence the narration
+            s = max(0.0, min(need, MAX_SHIFT, silent_before(db, c['t0']) - 0.05,   # has before this caption
+                             (prv['t1'] - prv['t0']) - MIN_DUR, c['t0'] - (prv['w'][-1]['t0'] + 0.3)))
+            if s >= 0.005:
+                c['t0'] -= s; need -= s; prv['t1'] = min(prv['t1'], c['t0'])
+                log.append(f"{typeset(c['text'])!r}: starts {s:.2f} s earlier, in the pause before it")
+        if need <= 1e-6:
+            continue
         fw = nxt['w'][0]                                            # start the next one later, within its first word
         s = max(0.0, min(need, MAX_SHIFT, fw['t0'] + 0.75 * (fw['t1'] - fw['t0']) - nxt['t0'],
                          (nxt['t1'] - nxt['t0']) - MIN_DUR))
@@ -356,16 +376,30 @@ def cps(c):
     return len(c['text'].replace(' / ', '').replace(' ', '')) / (c['t1'] - c['t0'])
 
 
+def flat(c):
+    """The caption's text on one line (a forced break read as a space)."""
+    return c['text'].replace(' / ', ' ')
+
+
 def check(caps):
     errs = []
     for q in QUOTED:                                  # each character line, inside quotation marks
-        hits = [c for c in caps if q in c['text']]
+        hits = [c for c in caps if q in flat(c)]
         if not hits:
             errs.append(f"character line {q!r} is not in captions.txt as written")
         for c in hits:
-            k = c['text'].index(q)
-            if c['text'][:k].count('"') % 2 != 1 or c['text'][k + len(q):].count('"') % 2 != 1:
+            s = flat(c)
+            k = s.index(q)
+            if s[:k].count('"') % 2 != 1 or s[k + len(q):].count('"') % 2 != 1:
                 errs.append(f"character line {q!r} is not inside quotation marks: {c['text']!r}")
+    for i, c in enumerate(caps):                      # and nothing else in quotation marks but a named phrase
+        s = flat(c)
+        if s.count('"') % 2:
+            errs.append(f"#{i + 1} has an unpaired quotation mark: {c['text']!r}")
+        for span in re.findall(r'"([^"]*)"', s):
+            if span not in QUOTED and span.lower() not in MENTIONS:
+                errs.append(f"#{i + 1} quotes {span!r}, which is neither a character line (QUOTED) nor a named "
+                            f"phrase (MENTIONS)")
     for i, c in enumerate(caps):
         d = c['t1'] - c['t0']
         if d < MIN_DUR - 1e-6:

@@ -1,0 +1,105 @@
+# Caption text for captions.srt and .vtt. Rebuild with: python3 tools/make_captions.py
+#
+# One caption per line, in spoken order; " / " forces the line break (otherwise lines over 42 characters
+# are broken automatically). The words must match the narration's words (audio/vo/words.json, after the
+# tool applies FIXES and SPOKEN, its list of corrections), ignoring case, punctuation and hyphens: the tool
+# takes each caption's times from its words, so a re-timed narration re-times them. Changed words stop the
+# tool with the place to fix here.
+#
+# Style: one voice speaks everything, so there are no speaker names. The lines the narrator voices for a
+# character are in quotation marks (the tool checks them, QUOTED):
+# - the MC's "Please come and say a few words.";
+# - the brain's "Don't worry, I have an opening.";
+# - your own: "Good evening." at the mic, "The previous speaker said everything I wanted to say.", "Let me
+#   take you back to the year 2009.", and the demo speech, from "Good evening. Last week my phone fell into
+#   water" to "enjoy the rice." Each caption of the demo is a whole sentence, so each has its own marks.
+# The only other quotation marks name the MC's phrase as a phrase: You believe "a few words" means a few
+# words; "A few words" is a trap with a microphone (MENTIONS in the tool). The closing question hyphenates it,
+# as the brief does: "the worst just-say-a-few-words moment". Typographic quotes and apostrophes are applied
+# on output.
+#
+# US spelling, at the author's request (DECISIONS, "Captions"): "kilometers". Numbers one to ten in words
+# ("Mistake one", "Ten seconds", "not ten points", "zero seconds", as "Step one" is spoken); 2009, 30, 40,
+# 50, 90 and 20 stay figures, and the clock is written as it is said ("Two minutes 30", "One minute 30").
+#
+# Phrasing: a caption is a phrase, and a two-line caption breaks where the voice would. One-word beats too
+# short to stand alone ride with their neighbor ("Three minutes. You stand up.", "Mistake one. / Copying the
+# person before you.", "The room laughs. Someone cheers."); "Quick pause.", "Mistake two.", "Good evening."
+# and "One." stand alone, as the picture does.
+
+You are at a wedding.
+You are eating rice.
+You are minding your own business.
+Then the MC says your name.
+"Please come and say a few words."
+You have three minutes.
+The clock starts now.
+Stay with me. You will see the panic,
+the three mistakes everyone makes,
+and a rescue plan you can use / at any event for the rest of your life.
+Three minutes. You stand up.
+Your legs forget how to be legs.
+Everyone claps. / Why is clapping so loud?
+Why is a child staring at you?
+Why is the microphone so far away?
+You walk. It feels like 40 kilometers.
+Two minutes 30, / you are holding the microphone.
+Your brain says, / "Don't worry, I have an opening."
+And then it says, "Good evening."
+And then nothing. Silence.
+The brain has left the building.
+Mistake one. / Copying the person before you.
+"The previous speaker said / everything I wanted to say."
+Wow, four speakers / have already said that tonight.
+You are the fifth.
+The crowd has heard it so many times, / they are mouthing it with you.
+Mistake two.
+You believe "a few words" / means a few words.
+It does not.
+"A few words" is a trap / with a microphone.
+Quick pause.
+If you have ever been caught / with a microphone and no plan, subscribe.
+Then you will know when / the next rescue plan is coming.
+Okay, back to the clock.
+One minute 30.
+Mistake three. The life story.
+"Let me take you back / to the year 2009."
+Why? Nobody asked.
+The couple did not ask, / the cake did not ask.
+You are now talking about / your primary school teacher.
+Uncle checks his watch, / someone's phone lights up.
+A waiter walks past with a tray / and gets more attention than you.
+And the saddest part, / the rice is getting cold,
+and everyone is watching the rice, / not you.
+Okay, pause the clock.
+Here is the rescue plan.
+Three steps under 90 seconds.
+Step one, a tiny story. / Ten seconds.
+Something real / that happened to you this week.
+Stories hold a room / better than speeches.
+Step two, one point.
+What did that story teach you?
+Say it in one sentence, / not ten points.
+One.
+Step three, thank them by name / and sit down.
+End before the crowd wants you to end.
+That is the whole secret.
+Let me show you how it sounds.
+"Good evening."
+"Last week my phone fell into water / and I thought my life was over."
+"It turned out the real problem was / that I had everything in one place."
+"So to the couple, build a marriage / with more than one backup."
+"Congratulations, / and please, enjoy the rice."
+That is under 50 words, / about 20 seconds,
+and they will clap / because you ended early.
+Back to the wedding, / zero seconds.
+You say your three steps.
+The room laughs. Someone cheers.
+A child waves at you.
+You walk back, heart pounding, / and sit.
+You take one bite.
+The rice is cold, / but you were great.
+Now tell me, what is the worst
+just-say-a-few-words moment / you have ever had?
+Drop it below. I am collecting them.
+See you in the next one.

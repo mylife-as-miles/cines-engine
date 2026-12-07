@@ -9184,6 +9184,141 @@
       g.restore(); return r;
     };
   }
+  // ================================================================ POV: SOMEONE SAYS JUST SAY A FEW WORDS: the seventh video's sets and cards
+  // The API is listed in the header at the top of this file. Everything here is new, or a new option on an older piece that changes nothing
+  // unless it is passed (school: sepia; trap: bait 'mic').
+  const FW = { navy: '#2F4F5E', panel: '#26313A', panelSh: '#1F2830', cream: '#FFF8EC', creamSh: '#EFE2CC', led: '#FFF3DC', ledRed: '#FF7466', ledIce: '#A8E2EA', ledGold: '#FFCB52',
+    red: '#E5534B', redSh: '#C9433C', redPale: '#F7B9AE', redMid: '#F2917F', gold: '#F4BF54', goldSh: '#DCA640', ice: '#BFE6EF', teal: '#3A8594', tealSh: '#2F7280',
+    sepia: '#A47A4E', sepiaPale: '#E9D4B0' };
+
+  // ---------------------------------------------------------------- THE CLOCK (the running gag)
+  // SETS.speechClock(g, x, y, s, o) or (g, o): a round stage clock hung on a cable, with a big digital readout. o.secs (remaining, 180 -> 0;
+  // a fraction ticks the hand on with a small spring at each whole second), o.total (180: one turn of the dial), o.label (overrides the
+  // readout text). The dial: 36 ticks (a long one every 30 s), the red zone marked from 1:30 (the dial's second half), and the red sweep:
+  // the elapsed time filled in pale red behind a red hand. o.red 0..1 (default: 1 at 1:30 or under, else 0): the rim, the sweep and the digits
+  // turn red, a red glow pulses with o.time. o.paused (true or 0..1): a pause badge pops on the rim, the face frosts, the digits go icy and a
+  // PAUSED plate swings under the clock (o.pausedLabel; false: no plate). o.done (true or 0..1): 0:00, the sweep turns gold, a bell pops on
+  // top and rings (o.ring 0..1, default 1: its ring lines and shake, with o.time), soft rays. o.k 0..1: it swings in from the top on its cable
+  // (a drop, a bounce and a decaying swing; 1..2 rises out); o.time (s): the idle sway, the colon's pulse, the red glow, the bell.
+  // Digits are 120 px tall or more on screen (the clock grows; o.minText 0 / o.prop turns that off). Default centre (960, 470), radius 320
+  // at scale 1. Returns {x, y, w, h, face {x, y, r}, readout {x, y, w, h}, bell {x, y}} in the caller's coordinates.
+  const SPC = { R: 280, RIM: 40, DF: 176, MIN_DIGIT: 120 };
+  function clockDigitH(g) { g.save(); g.font = font(1000, SPC.DF); const m = g.measureText('0'); g.restore(); const h = (m.actualBoundingBoxAscent || 0) + (m.actualBoundingBoxDescent || 0); return h > 10 ? h : SPC.DF * 0.71; }
+  function domeBell(g, x, y, s, col, colSh) {   // a brass dome bell on a little post (the clock's alarm bell), (x, y) = the post's foot
+    g.save(); g.translate(x, y); g.scale(s, s);
+    shape(g, () => rrP(g, -8, -40, 16, 44, 6), '#9AA3AA', LW.small);
+    shape(g, () => { g.beginPath(); g.moveTo(-70, -34); g.bezierCurveTo(-70, -110, -40, -128, 0, -128); g.bezierCurveTo(40, -128, 70, -110, 70, -34); g.closePath(); }, col, LW.frame, colSh, () => rectP(g, 22, -140, 60, 120));
+    shape(g, () => rrP(g, -80, -42, 160, 16, 8), colSh, LW.small);
+    ellP(g, 0, -136, 11, 11); paint(g, col, LW.small);
+    g.beginPath(); g.ellipse(-30, -92, 9, 20, 0.5, 0, TAU); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fill();
+    g.restore();
+  }
+  SETS.speechClock = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const P = SPC, R = P.R, RO = R + P.RIM, total = o.total || 180, time = o.time || 0;
+    const secs = clamp(o.secs == null ? total : +o.secs, 0, 5999);
+    const done = clamp(o.done === true ? 1 : (o.done || 0)), paused = clamp(o.paused === true ? 1 : (o.paused || 0));
+    const red = clamp(o.red == null ? (secs <= 90.0001 && done < 1 ? 1 : 0) : +o.red) * (1 - done);
+    const running = paused <= 0 && done <= 0;
+    const k = o.k == null ? 1 : o.k, kin = clamp(k), kout = clamp(k - 1);
+    if (kin <= 0 || kout >= 1) return null;
+    const M0 = g.getTransform ? g.getTransform() : null;
+    const want = o.minText == null ? MIN_TEXT : o.minText, ds = devScale(g) * (o.scale || 1);
+    const grow = want > 0 ? Math.max(1, P.MIN_DIGIT / (clockDigitH(g) * ds)) : 1, sc = (o.scale || 1) * grow;
+    const cx = o.x == null ? 960 : o.x, cy = o.y == null ? 470 : o.y, top = -60, L = cy - top;
+    const away = (cy - top) + (RO + 140) * sc;
+    const drop = -(1 - easeOutBack(clamp(kin / 0.75))) * away - easeInCubic(kout) * away;
+    const swing = (kin < 1 ? 0.16 * Math.sin(kin * 15) * Math.pow(1 - kin, 1.3) : 0) + 0.006 * Math.sin(time * 1.3) - 0.05 * kout;
+    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+    g.translate(cx, top); g.rotate(swing); g.translate(0, L + drop); g.scale(sc, sc);
+    const rimC = mix(mix(NM.orange, FW.red, red), FW.gold, done), rimSh = mix(mix(NM.orangeSh, FW.redSh, red), FW.goldSh, done);
+    // the glow behind (red zone pulse; the done rays)
+    if (red > 0) { const pu = 0.55 + 0.45 * Math.sin(time * 5); softEll(g, 0, 0, RO + 120, RO + 120, 'rgba(240,80,60,' + (0.34 * red * pu).toFixed(3) + ')'); }
+    if (done > 0) {
+      g.save(); g.rotate(time * 0.15); g.globalAlpha *= 0.55 * done;
+      for (let i = 0; i < 16; i++) { const a0 = i / 16 * TAU; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, RO + 190, a0, a0 + TAU / 32); g.closePath(); g.fillStyle = '#FFE7A0'; g.fill(); }
+      g.restore(); softEll(g, 0, 0, RO + 90, RO + 90, 'rgba(255,226,140,' + (0.45 * done).toFixed(3) + ')');
+    }
+    // the cable, its clamp and the hanger
+    const cableTop = -(L + drop) / sc - 40;
+    line(g, 0, cableTop, 0, -RO - 34, 10, INK); line(g, 0, cableTop, 0, -RO - 34, 4.5, '#7E868D');
+    shape(g, () => rrP(g, -26, -RO - 50, 52, 30, 10), '#5E6064', LW.small);
+    shape(g, () => rrP(g, -46, -RO - 26, 92, 34, 12), rimC, LW.small, rimSh, () => rectP(g, -46, -RO - 6, 92, 14));
+    // the PAUSED plate hangs under the clock on two short chains (drawn first: the clock overlaps the chains' tops)
+    const plateLabel = o.pausedLabel === false ? null : (o.pausedLabel == null ? 'PAUSED' : String(o.pausedLabel));
+    if (paused > 0 && plateLabel) {
+      const pk = easeOutBack(clamp(paused / 0.7)), tw = ycMeasure(g, plateLabel, 72, 1000), pw = tw + 90, ph = 112, py = RO + 40 + 40 * pk;
+      g.save(); g.translate(0, RO - 30); g.rotate(0.05 * Math.sin(time * 1.9) + (1 - clamp(paused / 0.7)) * 0.3); g.scale(pk, pk); g.translate(0, -(RO - 30));
+      for (const sd of [-1, 1]) { line(g, sd * pw * 0.32, RO - 30, sd * pw * 0.32, py, 7, INK); line(g, sd * pw * 0.32, RO - 30, sd * pw * 0.32, py, 3, '#AEB5BB'); }
+      cardShadow(g, () => rrP(g, -pw / 2, py, pw, ph, 22), 8, 12, 0.25);
+      shape(g, () => rrP(g, -pw / 2, py, pw, ph, 22), FW.navy, LW.frame, '#284452', () => rectP(g, -pw / 2, py + ph - 26, pw, 26));
+      spaced(g, 6); ycText(g, plateLabel, 3, py + ph / 2 + 2, 72, 1000, '#FFFFFF'); spaced(g, 0);
+      g.restore();
+    }
+    // the body: a shadow, the rim with its bolts, the face
+    cardShadow(g, () => ellP(g, 0, 0, RO, RO), 12, 18, 0.28);
+    shape(g, () => ellP(g, 0, 0, RO, RO), rimC, LW.frame, rimSh, () => ellP(g, 34, 46, RO - 10, RO - 16));
+    g.save(); g.translate(-RO * 0.52, -RO * 0.64); g.rotate(-0.6); ellP(g, 0, 0, 46, 13); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill(); g.restore();
+    for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2; ellP(g, Math.cos(a) * (R + P.RIM / 2), Math.sin(a) * (R + P.RIM / 2), 7, 7); paint(g, rimSh, LW.detail); }
+    ellP(g, 0, 0, R, R); paint(g, '#FFFDF6', LW.small);
+    // the sweep (elapsed, from 12 o'clock): pale red, deeper in the red zone, gold when done
+    const sInt = Math.ceil(secs - 1e-6), since = clamp(sInt - secs), spring = running && secs < total ? 0.035 * Math.exp(-since * 9) * Math.sin(since * 30) : 0;
+    const el = done > 0 ? 1 : clamp((total - sInt) / total), a0 = -Math.PI / 2, aH = a0 + el * TAU + spring;
+    const sweepC = mix(mix(FW.redPale, FW.redMid, red), '#FFE08A', done);
+    if (el > 0.0005) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R - 2, a0, aH); g.closePath(); g.fillStyle = sweepC; g.fill(); }
+    // the red zone: the dial's second half marked along the edge, brighter as it goes live
+    if (done < 1) { g.beginPath(); g.arc(0, 0, R - 11, Math.PI / 2, Math.PI * 1.5); g.lineWidth = 14; g.lineCap = 'butt'; g.strokeStyle = rgba(FW.red, (0.45 + 0.55 * red) * (1 - done)); g.stroke(); g.lineCap = 'round'; }
+    for (let i = 0; i < 36; i++) { const a = a0 + i / 36 * TAU, maj = i % 6 === 0, r0 = R - (maj ? 64 : 42), r1 = R - 22; line(g, Math.cos(a) * r0, Math.sin(a) * r0, Math.cos(a) * r1, Math.sin(a) * r1, maj ? 9 : 4.5, maj ? FW.navy : '#9AA3AA'); }
+    // the frost of a pause
+    if (paused > 0) {
+      ellP(g, 0, 0, R - 3, R - 3); g.fillStyle = 'rgba(205,236,246,' + (0.5 * paused).toFixed(3) + ')'; g.fill();
+      for (const [fx, fy, fr] of [[-R * 0.55, -R * 0.5, 30], [R * 0.6, R * 0.45, 24], [-R * 0.42, R * 0.62, 18], [R * 0.2, -R * 0.72, 16]]) sparkle(g, fx, fy, fr * paused, '#FFFFFF', 0.4);
+    }
+    // the hand (behind the readout: it shows between the panel and the rim)
+    line(g, 0, 0, Math.cos(aH) * (R - 30), Math.sin(aH) * (R - 30), 16 + 2 * LW.detail, INK); line(g, 0, 0, Math.cos(aH) * (R - 30), Math.sin(aH) * (R - 30), 16, done > 0 ? FW.goldSh : FW.red);
+    ellP(g, Math.cos(aH) * (R - 30), Math.sin(aH) * (R - 30), 11, 11); paint(g, done > 0 ? FW.goldSh : FW.red, LW.detail);
+    // the readout: fixed digit cells on a dark panel
+    const label = o.label != null ? String(o.label) : mmss(done > 0 && o.secs == null ? 0 : secs);
+    g.font = font(1000, P.DF); let cell = 0; for (const d of '0123456789') cell = Math.max(cell, g.measureText(d).width); const colW = g.measureText(':').width + 6;
+    const cw = [...label].map(ch => /[0-9]/.test(ch) ? cell : (ch === ':' ? colW : g.measureText(ch).width));
+    const tw = cw.reduce((a, b) => a + b, 0), dh = clockDigitH(g), pw = Math.max(380, tw + 76), ph = dh + 96, py = -ph / 2 + 4;
+    cardShadow(g, () => rrP(g, -pw / 2, py, pw, ph, 34), 6, 10, 0.3);
+    shape(g, () => rrP(g, -pw / 2, py, pw, ph, 34), FW.panel, LW.frame, FW.panelSh, () => rectP(g, -pw / 2, py + ph - 24, pw, 24));
+    rrP(g, -pw / 2 + 14, py + 14, pw - 28, ph - 28, 24); paint(g, null, 3, 'rgba(255,255,255,0.14)');
+    const ledC = mix(mix(mix(FW.led, FW.ledRed, red), FW.ledIce, paused), FW.ledGold, done);
+    const colA = running ? 0.4 + 0.6 * (0.5 + 0.5 * Math.cos(time * TAU)) : 1;
+    let px = -tw / 2; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    [...label].forEach((ch, i) => {
+      const mid = px + cw[i] / 2, by = dh / 2 + 4;
+      g.save(); if (ch === ':') g.globalAlpha *= colA;
+      g.font = font(1000, P.DF); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillText(ch, mid + 4, by + 6); g.fillStyle = ledC; g.fillText(ch, mid, by);
+      g.restore(); px += cw[i];
+    });
+    // the pause badge on the rim
+    if (paused > 0) {
+      const pk = easeOutBack(clamp(paused / 0.6)), bx = RO * 0.74, by = -RO * 0.74;
+      g.save(); g.translate(bx, by); g.scale(pk, pk); g.rotate(-0.08);
+      cardShadow(g, () => ellP(g, 0, 0, 86, 86), 6, 10, 0.3);
+      ellP(g, 0, 0, 86, 86); paint(g, FW.navy, LW.frame); ellP(g, 0, 0, 72, 72); paint(g, null, 4, 'rgba(255,255,255,0.4)');
+      for (const bx2 of [-36, 10]) shape(g, () => rrP(g, bx2, -42, 26, 84, 8), '#FFFFFF', LW.small, '#E3E7EA', () => rectP(g, bx2 + 16, -42, 10, 84));
+      g.restore();
+    }
+    // the bell (done): on top beside the hanger; it pops in, shakes and rings
+    let bellAt = null;
+    if (done > 0) {
+      const bk = easeOutBack(clamp(done / 0.5)), ring = o.ring == null ? 1 : clamp(o.ring), bx = RO * 0.58, byy = -RO * 0.8;
+      const shake = ring * (0.16 * Math.sin(time * 26) * (0.55 + 0.45 * Math.sin(time * 3.1)) + (done < 1 ? 0.2 * Math.sin(done * 30) * (1 - done) : 0));
+      g.save(); g.translate(bx, byy); g.rotate(0.62 + shake); g.scale(bk, bk);
+      domeBell(g, 0, 0, 0.95, FW.gold, FW.goldSh);
+      if (ring > 0) { g.lineCap = 'round'; for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { const ph2 = (time * 1.6 + i * 0.5) % 1; g.beginPath(); g.arc(0, -84, 96 + i * 30 + ph2 * 16, sd > 0 ? -0.55 : Math.PI - 0.55, sd > 0 ? 0.55 : Math.PI + 0.55); g.lineWidth = 9; g.strokeStyle = rgba(INK, ring * (1 - ph2 * 0.6)); g.stroke(); } }
+      g.restore(); bellAt = localToCaller(g, M0, bx, byy - 80);
+    }
+    const c0 = localToCaller(g, M0, 0, 0), rd = rectToCaller(g, M0, -pw / 2, py, pw, ph);
+    g.restore();
+    const S = sc;
+    return { x: c0.x - RO * S, y: c0.y - RO * S, w: 2 * RO * S, h: 2 * RO * S, face: { x: c0.x, y: c0.y, r: R * S }, readout: rd, bell: bellAt, scale: S };
+  };
+
   // ================================================================ exports
   SETS.W = W; SETS.H = H;
   SETS.ready = ready;
