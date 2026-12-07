@@ -1,11 +1,77 @@
 <!doctype html><meta charset="utf-8"><title>Monday You · Casting</title>
-<script src="../kit/pov.js"></script>
+<script src="../kit/pov.js">
+// ---- ?poses: the new poses, holdings and props
+function drawPoses(g, W, K) {
+  const { INK, SH, F, label, band, fig } = K;
+  const rect = (x, y, w, h, fill, lw) => { g.fillStyle = fill; g.fillRect(x, y, w, h); g.lineWidth = lw || 3.4; g.strokeStyle = INK; g.strokeRect(x, y, w, h); };
+  g.fillStyle = INK; g.font = `900 40px ${F}`; g.textAlign = 'left';
+  // ---- row 1: the hero's and Monday you's new poses (scale 0.6)
+  let y0 = 0, base = 690;
+  band(y0, 800, '#FFFFFF', '');
+  g.fillStyle = INK; g.font = `900 36px ${F}`; g.textAlign = 'left'; g.fillText('STARTS NEXT MONDAY · NEW POSES, HOLDINGS AND PROPS (scale 0.6)', 40, 56);
+  fig('hero', { x: 200, y: base, pose: 'juggle', phase: 0.06 }); label('JUGGLE', 200, base + 50, "pose 'juggle' (phase, items)");
+  fig('hero', { x: 500, y: base, pose: 'brace', phase: 0.1 }); label('BRACE', 500, base + 50, "pose 'brace'");
+  fig('monday_you', { x: 740, y: base, pose: 'strike' }); label('STRIKE', 740, base + 50, "'monday_you', pose 'strike'");
+  fig('monday_you.b', { x: 1000, y: base, pose: 'strike' }); label('STRIKE (B)', 1000, base + 50, 'the cape billows');
+  { const A = fig('monday_you', { x: 1260, y: base, pose: 'spring', phase: 0.5, shadow: SH }); label('SPRING', 1260, base + 50, "pose 'spring' (phase 0.5)"); }
+  fig('hero', { x: 1500, y: base, pose: 'drink', phase: 0.3 }); label('DRINK', 1500, base + 50, "pose 'drink' (tall glass)");
+  fig('hero', { x: 1740, y: base, pose: 'nod', phase: 0.5, glasses: 'reading' }); label('NOD', 1740, base + 50, "pose 'nod', glasses 'reading'");
+
+  // ---- row 2: board, gate, tuck, arms wide, holdings
+  y0 = 800; base = y0 + 640;
+  band(y0, 760, '#F4EFE6', "WHITEBOARD (anchors.tool) · TOUCH_GATE · TUCK · ARMS_WIDE · HOLDING suitcase, cereal, trainers, tall_glass, marker");
+  { rect(330, y0 + 90, 170, 420, '#FFFFFF', 4); const A = fig('hero', { x: 190, y: base, pose: 'whiteboard', phase: 0.2 }); if (A && A.tool) { g.fillStyle = '#D33'; g.beginPath(); g.arc(A.tool[0], A.tool[1], 6, 0, 7); g.fill(); } label('WHITEBOARD', 230, base + 50, "pose 'whiteboard'"); }
+  { const A = fig('hero', { x: 600, y: base, pose: 'touch_gate' }); const hx = A ? A.handR[0] : 720, hy = A ? A.handR[1] : base - 200; g.lineWidth = 4; g.strokeStyle = INK; g.fillStyle = '#C98E5A';
+    [hx + 10, hx + 60, hx + 110].forEach(x => { g.fillRect(x - 7, hy + 6, 14, base - hy - 6); g.strokeRect(x - 7, hy + 6, 14, base - hy - 6); }); g.fillRect(hx - 6, hy + 4, 130, 16); g.strokeRect(hx - 6, hy + 4, 130, 16); label('TOUCH_GATE', 650, base + 50, 'anchors.handR on the gate'); }
+  fig('hero', { x: 900, y: base, pose: 'tuck' }); label('TUCK', 930, base + 50, "pose 'tuck'");
+  fig('hero', { x: 1150, y: base, pose: 'arms_wide' }); label('ARMS_WIDE', 1150, base + 50, "pose 'arms_wide'");
+  fig('monday_you', { x: 1420, y: base, pose: 'walk', phase: 0.2, holding: 'suitcase', expr: 'warm' }); label('SUITCASE', 1400, base + 50, "walk, holding 'suitcase'");
+  fig('hero', { x: 1600, y: base, holding: 'cereal', outfit: 'pajamas', socks: 'one', expr: 'tired' }); label('CEREAL', 1600, base + 50, "holding 'cereal'");
+  fig('hero', { x: 1790, y: base, holding: 'trainers', expr: 'happy' }); label('TRAINERS', 1790, base + 50, "holding 'trainers'");
+
+  // ---- row 3: more holdings, the brain's poses, Fear
+  y0 = 1560; base = y0 + 560;
+  band(y0, 680, '#FFFFFF', "HOLDING tall_glass, marker · THE BRAIN: stand, nod, tuck, arms_wide, talk, reading glasses · FEAR: scared, happy, tremble");
+  fig('hero', { x: 130, y: base, holding: 'tall_glass' }); label('TALL_GLASS', 130, base + 50, "holding 'tall_glass'");
+  fig('hero', { x: 340, y: base, holding: 'marker', hat: 'grad_cap', expr: 'smug' }); label('MARKER', 340, base + 50, "holding 'marker', grad cap");
+  fig('brain', { x: 560, y: base }); label('STAND', 560, base + 50, "'brain'");
+  fig('brain', { x: 770, y: base, pose: 'nod', phase: 0.5, glasses: 'reading' }); label('NOD', 770, base + 50, "pose 'nod', reading");
+  fig('brain', { x: 990, y: base, pose: 'tuck' }); label('TUCK', 990, base + 50, "pose 'tuck'");
+  fig('brain', { x: 1230, y: base, pose: 'arms_wide' }); label('ARMS_WIDE', 1230, base + 50, "pose 'arms_wide'");
+  fig('brain', { x: 1450, y: base, holding: 'sip', mouth: 0.6, expr: 'calm' }); label('TALKS', 1450, base + 50, 'mouth 0.6');
+  fig('fear', { x: 1620, y: base, expr: 'scared', tremble: 1, t: 0.31 }); label('SCARED', 1620, base + 50, 'tremble');
+  fig('fear', { x: 1790, y: base, expr: 'happy', pose: 'wave', phase: 0.6 }); label('HAPPY', 1790, base + 50, "expr 'happy'");
+
+  // ---- row 4: props
+  y0 = 2240; base = y0 + 250;
+  band(y0, 320, '#F4EFE6', "PROPS: alarmClock (5:00 wide · 5:01 stare · ringing · face false 9:00) · ringLight · gymClothes · shoebox (open 0, 1) · trainers · suitcase · cereal · leaf · cricket · marker · tallGlass");
+  const S = 0.6;
+  POV.alarmClock(g, 80, base, { s: S, time: '5:00' });
+  POV.alarmClock(g, 210, base, { s: S, time: '5:01', expr: 'stare', look: [-0.3, 0] });
+  POV.alarmClock(g, 340, base, { s: S, time: '5:00', ring: 1, t: 0.37 });
+  POV.alarmClock(g, 470, base, { s: S, time: '9:00', face: false });
+  POV.ringLight(g, 590, base, { s: S });
+  POV.ringLight(g, 690, base, { s: S * 0.52, stand: 'tripod' });
+  POV.gymClothes(g, 800, base, { s: S });
+  POV.shoebox(g, 950, base, { s: S });
+  POV.shoebox(g, 1120, base, { s: S, open: 1 });
+  POV.trainers(g, 1270, base, { s: S });
+  POV.suitcase(g, 1390, base, { s: S * 0.75, c: '#F3DDB0', band: '#DDA33A' });
+  POV.cereal(g, 1510, base - 40, { s: S });
+  POV.leaf(g, 1600, base - 60, { s: S * 1.2, t: 0.4 });
+  POV.cricket(g, 1690, base, { s: S, chirp: 1, t: 0.2 });
+  POV.marker(g, 1780, base - 50, { s: S, a: 0.5 }); POV.marker(g, 1820, base - 50, { s: S, cap: true, c: '#C0504D', a: 0.3 });
+  POV.tallGlass(g, 1880, base - 60, { s: S, level: 0.7 });
+}
+</script>
 <script>
 /* STARTS NEXT MONDAY · CASTING: Monday you (three options beside the hero), the brain, Fear, the hero in pajamas and in a grad cap,
    Monday you dotted (IMAGINARY) and unzipping. 1920 x 2460. Band 1 at scale 0.86; bands 2 and 3 all at scale 0.6 so the sizes compare.
-   Rendered with: node tools/shoot.js src/SHEET_monday.html <out.png> 1920 2460 900, then converted to frames/chars_monday_sheet.jpg */
+   Rendered with: node tools/shoot.js src/SHEET_monday.html <out.png> 1920 2460 900, then converted to frames/chars_monday_sheet.jpg
+   With ?poses: the new poses, holdings and props (1920 x 2560), rendered the same way to frames/chars_poses.jpg */
 window.addEventListener('load', () => {
-  const W = 1920, H = 2460;
+  const POSES_MODE = /poses/.test(location.search);
+  const W = 1920, H = POSES_MODE ? 2560 : 2460;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
   const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -15,11 +81,12 @@ window.addEventListener('load', () => {
   const band = (y0, h, col, title) => { g.fillStyle = col; g.fillRect(0, y0, W, h); if (title) { g.fillStyle = 'rgba(28,28,28,0.6)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText(title, 28, y0 + 40); } };
   const fig = (who, o) => { try { return POV.figure(g, who, Object.assign({ scale: 0.6, shadow: SH, t: 1.3 }, o)); } catch (e) { errs.push(who + ': ' + e.message); g.fillStyle = '#D33'; g.font = `800 20px ${F}`; g.textAlign = 'center'; g.fillText('ERROR ' + e.message, o.x, o.y - 200); } };
 
+  if (POSES_MODE) { drawPoses(g, W, { INK, SH, F, label, band, fig }); if (errs.length) console.error(errs.join('\n')); window.FRAME_READY = true; return; }
   // ---- band 1: the choice
   let y0 = 0, base = 940;
   band(y0, 1090, '#FFFFFF', '');
   g.fillStyle = INK; g.font = `900 40px ${F}`; g.textAlign = 'left'; g.fillText('MONDAY YOU: THREE OPTIONS, BESIDE THE HERO (Tuesday you)', 40, 64);
-  g.fillStyle = '#6B6B6B'; g.font = `600 24px ${F}`; g.fillText('The idealised hero: his own head and face, a little taller and broader, a glint on his head and a gold rim light (opts.glow 0..1). A is the default.', 40, 104);
+  g.fillStyle = '#6B6B6B'; g.font = `600 24px ${F}`; g.fillText('The idealised hero: his own head and face, a little taller and broader, a glint on his head and a gold rim light (opts.glow 0..1). The author picked A (the default); B and C stay in the kit for this sheet.', 40, 104);
   [['hero', 'THE HERO', 'Tuesday you, as he is', { expr: 'neutral' }],
    ['monday_you', "A · 'monday_you'", 'gold-and-cream tracksuit, headband', { expr: 'heroic', pose: 'stand' }],
    ['monday_you.b', "B · 'monday_you.b'", 'the caped gym hero (sunrise emblem)', { expr: 'heroic', capeWind: 0.35 }],
