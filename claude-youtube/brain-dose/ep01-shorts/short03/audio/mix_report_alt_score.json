@@ -1,65 +1,55 @@
 {
- "about": "tools/mix_shorts.py short03; plan short03/audio/mix_plan_r2.json; clock short03/design/cues.json",
+ "about": "tools/mix_shorts.py short03; plan short03/audio/mix_plan_alt_score.json; clock short03/design/cues.json",
  "fast_preview": false,
  "stale_clock": [],
  "duration_s": 46.833333333333336,
  "samples": 2248000,
  "frames": 1124,
- "integrated_lufs": -14.01,
+ "integrated_lufs": -14.0,
  "true_peak_dbtp": -2.3,
- "master_gain_db": 12.0,
- "limiter_max_db": 0.71,
+ "master_gain_db": 12.03,
+ "limiter_max_db": 0.98,
  "limiter_over_1db_ms": 0,
  "limiter_deepest": [
   {
-   "t": 34.27,
-   "db": 0.71,
+   "t": 25.894,
+   "db": 0.98,
    "what": "vo"
   },
   {
-   "t": 16.336,
-   "db": 0.71,
+   "t": 27.295,
+   "db": 0.74,
    "what": "vo"
   },
   {
-   "t": 34.81,
-   "db": 0.7,
+   "t": 16.53,
+   "db": 0.6,
    "what": "vo"
   },
   {
-   "t": 37.895,
-   "db": 0.69,
+   "t": 15.416,
+   "db": 0.6,
    "what": "vo"
   },
   {
-   "t": 33.036,
-   "db": 0.61,
-   "what": "vo"
-  },
-  {
-   "t": 38.824,
-   "db": 0.58,
-   "what": "vo"
-  },
-  {
-   "t": 10.283,
+   "t": 42.749,
    "db": 0.56,
    "what": "vo"
   }
  ],
  "stems_lufs": {
-  "vo": -14.07,
-  "music": -29.17,
-  "fx": -31.54,
-  "bed": -49.39
+  "vo": -14.02,
+  "music": -28.86,
+  "fx": -31.51,
+  "bed": -49.35
  },
  "voice_over_music_lu_while_speaking": {
-  "median": 15.8,
-  "p10": 11.5,
-  "p90": 20.4
+  "median": 16.0,
+  "p10": 11.3,
+  "p90": 28.3
  },
- "mono_lufs": -14.01,
- "lr_correlation": 0.989,
+ "mono_lufs": -14.0,
+ "lr_correlation": 0.999,
  "voice": {
   "deess_max_db": 10.0,
   "deess_ms_over_3db": 5907,
@@ -70,27 +60,27 @@
   "cut_from_vo_tail_peak_dbfs": null
  },
  "music_dyn": {
-  "comp_max_gr_db": 5.2,
-  "limiter_max_db": 2.52
+  "comp_max_gr_db": 7.2,
+  "limiter_max_db": 6.68
  },
  "music_edit": [
-  "  8.199- 45.417  inquiry: R2 0.000-37.218 (offset +8.199), fade ['s03.two2.turnBack', ['s03.end.snap', -0.25]]"
+  "  0.000- 46.000  score: S03 0.000-46.000 (offset +0.000)"
  ],
  "music_pieces": {
-  "inquiry": {
-   "take": "R2",
+  "score": {
+   "take": "S03",
    "timeline": [
-    8.199,
-    45.417
+    0.0,
+    46.0
    ],
    "take_span": [
     0.0,
-    37.218
+    46.0
    ],
-   "offset": 8.199,
-   "anchor_take": 0.051,
-   "anchor_at": 8.25,
-   "start_attack_tl": 8.25
+   "offset": 0.0,
+   "anchor_take": 0.0,
+   "anchor_at": 0.0,
+   "start_attack_tl": 0.0
   }
  },
  "music_ducks": [],
@@ -170,13 +160,13 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "the bubble empties: three dots slip out and fall, two drawings apart (in R2's C minor) (1 of 3)",
-   "fx_loud_db": -35.0,
-   "over_voice_or_music_db": -22.4,
+   "fx_loud_db": -35.1,
+   "over_voice_or_music_db": -22.5,
    "attack_s": 8.5,
    "attack_frame": 204,
    "main_s": 8.5,
    "main_frame": 204,
-   "unmasked_db": 9.2,
+   "unmasked_db": 12.5,
    "unmasked_band_hz": 635
   },
   {
@@ -199,12 +189,12 @@
    "governor_db": 0.0,
    "why": "the bubble empties: three dots slip out and fall, two drawings apart (in R2's C minor) (2 of 3)",
    "fx_loud_db": -36.0,
-   "over_voice_or_music_db": -23.7,
+   "over_voice_or_music_db": -23.6,
    "attack_s": 8.6667,
    "attack_frame": 208,
    "main_s": 8.6667,
    "main_frame": 208,
-   "unmasked_db": -0.5,
+   "unmasked_db": -7.7,
    "unmasked_band_hz": 504
   },
   {
@@ -232,7 +222,7 @@
    "attack_frame": 212,
    "main_s": 8.8769,
    "main_frame": 213,
-   "unmasked_db": -11.7,
+   "unmasked_db": -12.5,
    "unmasked_band_hz": 504
   },
   {
@@ -251,13 +241,13 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "PUPIL SLIP: the pupils pop out and hop off screen left",
-   "fx_loud_db": -23.2,
-   "over_voice_or_music_db": -10.5,
+   "fx_loud_db": -23.0,
+   "over_voice_or_music_db": -10.6,
    "attack_s": 9.9383,
    "attack_frame": 238,
    "main_s": 10.0234,
    "main_frame": 240,
-   "unmasked_db": 19.5,
+   "unmasked_db": 20.3,
    "unmasked_band_hz": 3200
   },
   {
@@ -283,9 +273,9 @@
    "over_voice_or_music_db": -14.9,
    "attack_s": 10.75,
    "attack_frame": 258,
-   "main_s": 10.9617,
-   "main_frame": 263,
-   "unmasked_db": -8.9,
+   "main_s": 10.75,
+   "main_frame": 258,
+   "unmasked_db": -9.7,
    "unmasked_band_hz": 400
   },
   {
@@ -305,7 +295,7 @@
    "governor_db": 0.0,
    "why": "they duck behind the thin wall",
    "fx_loud_db": -35.1,
-   "over_voice_or_music_db": -21.9,
+   "over_voice_or_music_db": -22.0,
    "attack_s": 10.9557,
    "attack_frame": 262,
    "main_s": 11.0233,
@@ -335,7 +325,7 @@
    "attack_frame": 302,
    "main_s": 12.69,
    "main_frame": 304,
-   "unmasked_db": 4.7,
+   "unmasked_db": 5.0,
    "unmasked_band_hz": 5080
   },
   {
@@ -360,8 +350,8 @@
    "attack_frame": 314,
    "main_s": 13.19,
    "main_frame": 316,
-   "unmasked_db": 42.5,
-   "unmasked_band_hz": 800
+   "unmasked_db": 44.3,
+   "unmasked_band_hz": 1008
   },
   {
    "sound": "shuffle",
@@ -379,9 +369,9 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "card shuffle: the examiner raises card 1 (the riffle's end and its snap)",
-   "fx_loud_db": -28.1,
-   "over_voice_or_music_db": -14.8,
-   "attack_s": 14.0667,
+   "fx_loud_db": -28.0,
+   "over_voice_or_music_db": -14.9,
+   "attack_s": 14.0607,
    "attack_frame": 337,
    "main_s": 14.3019,
    "main_frame": 343,
@@ -405,12 +395,12 @@
    "governor_db": 0.0,
    "why": "card 1 laid on the done pile",
    "fx_loud_db": -30.0,
-   "over_voice_or_music_db": -19.0,
+   "over_voice_or_music_db": -18.8,
    "attack_s": 15.25,
    "attack_frame": 366,
    "main_s": 15.383,
    "main_frame": 369,
-   "unmasked_db": 15.8,
+   "unmasked_db": 15.6,
    "unmasked_band_hz": 10159
   },
   {
@@ -435,7 +425,7 @@
    "attack_frame": 379,
    "main_s": 16.052,
    "main_frame": 385,
-   "unmasked_db": 18.8,
+   "unmasked_db": 19.5,
    "unmasked_band_hz": 5080
   },
   {
@@ -460,8 +450,8 @@
    "attack_frame": 402,
    "main_s": 16.883,
    "main_frame": 405,
-   "unmasked_db": 6.3,
-   "unmasked_band_hz": 8063
+   "unmasked_db": 9.4,
+   "unmasked_band_hz": 400
   },
   {
    "sound": "shuffle",
@@ -479,13 +469,13 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "card 3, the hardest",
-   "fx_loud_db": -28.0,
-   "over_voice_or_music_db": -13.8,
+   "fx_loud_db": -28.2,
+   "over_voice_or_music_db": -13.9,
    "attack_s": 17.3107,
    "attack_frame": 415,
    "main_s": 17.5519,
    "main_frame": 421,
-   "unmasked_db": 12.8,
+   "unmasked_db": 12.7,
    "unmasked_band_hz": 5080
   },
   {
@@ -510,8 +500,8 @@
    "attack_frame": 504,
    "main_s": 21.133,
    "main_frame": 507,
-   "unmasked_db": 19.8,
-   "unmasked_band_hz": 4032
+   "unmasked_db": 15.6,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "pen",
@@ -529,7 +519,7 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "averted gaze: the word circled, quick",
-   "fx_loud_db": -30.0,
+   "fx_loud_db": -30.2,
    "over_voice_or_music_db": -16.9,
    "attack_s": 25.1947,
    "attack_frame": 604,
@@ -555,12 +545,12 @@
    "governor_db": 0.0,
    "why": "direct gaze: the word circled, late",
    "fx_loud_db": -30.0,
-   "over_voice_or_music_db": -16.2,
+   "over_voice_or_music_db": -15.9,
    "attack_s": 25.9447,
    "attack_frame": 622,
    "main_s": 26.1086,
    "main_frame": 626,
-   "unmasked_db": 17.3,
+   "unmasked_db": 25.3,
    "unmasked_band_hz": 10159
   },
   {
@@ -579,14 +569,14 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "the office opens out of his head (iris)",
-   "fx_loud_db": -30.2,
-   "over_voice_or_music_db": -20.6,
+   "fx_loud_db": -30.0,
+   "over_voice_or_music_db": -20.4,
    "attack_s": 27.1204,
    "attack_frame": 650,
    "main_s": 27.19,
    "main_frame": 652,
-   "unmasked_db": 12.9,
-   "unmasked_band_hz": 8063
+   "unmasked_db": 15.2,
+   "unmasked_band_hz": 2540
   },
   {
    "sound": "drawer",
@@ -610,8 +600,8 @@
    "attack_frame": 658,
    "main_s": 27.6066,
    "main_frame": 662,
-   "unmasked_db": 12.5,
-   "unmasked_band_hz": 1600
+   "unmasked_db": 23.6,
+   "unmasked_band_hz": 400
   },
   {
    "sound": "bump",
@@ -630,12 +620,12 @@
    "governor_db": 0.0,
    "why": "the eyes loom a little closer: the cabinets rattle (Ep01's light rattle and knock)",
    "fx_loud_db": -28.0,
-   "over_voice_or_music_db": -11.9,
+   "over_voice_or_music_db": -12.0,
    "attack_s": 30.1598,
    "attack_frame": 723,
    "main_s": 30.193,
    "main_frame": 724,
-   "unmasked_db": 9.9,
+   "unmasked_db": 10.0,
    "unmasked_band_hz": 10159
   },
   {
@@ -655,12 +645,12 @@
    "governor_db": 0.0,
    "why": "the eyes withdraw up out of the office",
    "fx_loud_db": -28.0,
-   "over_voice_or_music_db": -13.2,
+   "over_voice_or_music_db": -13.3,
    "attack_s": 32.3704,
    "attack_frame": 776,
    "main_s": 32.44,
    "main_frame": 778,
-   "unmasked_db": 4.6,
+   "unmasked_db": 5.2,
    "unmasked_band_hz": 1270
   },
   {
@@ -680,12 +670,12 @@
    "governor_db": 0.0,
    "why": "the board flips: GAZE AVERSION",
    "fx_loud_db": -30.0,
-   "over_voice_or_music_db": -18.4,
+   "over_voice_or_music_db": -18.5,
    "attack_s": 32.6448,
    "attack_frame": 783,
    "main_s": 32.94,
    "main_frame": 790,
-   "unmasked_db": 24.9,
+   "unmasked_db": 25.5,
    "unmasked_band_hz": 5080
   },
   {
@@ -710,8 +700,8 @@
    "attack_frame": 816,
    "main_s": 34.19,
    "main_frame": 820,
-   "unmasked_db": 10.6,
-   "unmasked_band_hz": 1270
+   "unmasked_db": 11.6,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "paper_slide",
@@ -732,14 +722,14 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "cards tray to tray (1 of 3)",
-   "fx_loud_db": -35.2,
+   "fx_loud_db": -35.0,
    "over_voice_or_music_db": -21.5,
    "attack_s": 34.65,
    "attack_frame": 831,
    "main_s": 34.783,
    "main_frame": 834,
-   "unmasked_db": 11.4,
-   "unmasked_band_hz": 8063
+   "unmasked_db": 14.8,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "paper_slide",
@@ -766,7 +756,7 @@
    "attack_frame": 846,
    "main_s": 35.383,
    "main_frame": 849,
-   "unmasked_db": 13.7,
+   "unmasked_db": 14.7,
    "unmasked_band_hz": 8063
   },
   {
@@ -794,8 +784,8 @@
    "attack_frame": 860,
    "main_s": 35.983,
    "main_frame": 863,
-   "unmasked_db": 28.0,
-   "unmasked_band_hz": 10159
+   "unmasked_db": 41.1,
+   "unmasked_band_hz": 5080
   },
   {
    "sound": "cork_squeak",
@@ -814,12 +804,12 @@
    "governor_db": 0.0,
    "why": "he grabs his bubble (a soft squeak)",
    "fx_loud_db": -30.0,
-   "over_voice_or_music_db": -17.8,
-   "attack_s": 38.9798,
+   "over_voice_or_music_db": -17.9,
+   "attack_s": 38.9768,
    "attack_frame": 935,
    "main_s": 39.1606,
    "main_frame": 939,
-   "unmasked_db": 0.8,
+   "unmasked_db": 1.8,
    "unmasked_band_hz": 5080
   },
   {
@@ -854,26 +844,26 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.22,
+    "aac_true_peak_dbtp": -2.18,
     "aac_ffmpeg_peak_dbtp": -2.2
    }
   ]
  },
- "file": "short03/audio/short03_r2_mix.wav",
+ "file": "short03/audio/short03_alt_score_mix.wav",
  "ffmpeg_ebur128": {
   "integrated_lufs": -14.0,
   "lra_lu": 2.8,
   "true_peak_dbtp": -2.3
  },
  "mp4": {
-  "file": "short03/out/short03_r2_clean.mp4",
+  "file": "short03/out/short03_alt_score_clean.mp4",
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
    "lra_lu": 2.8,
    "true_peak_dbtp": -2.2
   },
-  "video_md5": "MD5=efb9ac3fed20622ec88a79fcaec8cc13",
-  "audio_md5": "MD5=29a3d784e9ff1fb308f2893eb36ebbd4",
-  "note": "the R2 comparison mix, unchanged, on the final picture"
- }
+  "remuxed_from": "short03/out/short03_alt_score_clean.mp4",
+  "video_md5": "MD5=efb9ac3fed20622ec88a79fcaec8cc13"
+ },
+ "renamed": "2026-12-07: the author chose R2 for Short 03; outputs renamed with no re-mix: this was the main mix, now the kept alternate (suffix _alt_score)"
 }

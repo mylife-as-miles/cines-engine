@@ -1,5 +1,6 @@
 {
- "about": "Short 03, Why Eye Contact Makes Your Mind Go Blank (1124 frames = 46.833 s). Read by tools/mix_shorts.py. Times are cue ids from short03/design/cues.json (the Short 03 director), [id, offset s], or seconds; pans from the sheet's x. The R2 comparison mix, kept beside the delivered one; the music is Ep01's score (no new request): the stare and the arithmetic hold are dry (room tone and one tick); R2, Ep01's inquiry music, comes in on the pull back and is gone before the bubble snaps. Its uncaptioned home is out/short03_r2_clean.mp4, like the deliveries; out/short03_r2.mp4 is Captions' captioned comparison.",
+ "about": "Short 03 (1124 frames = 46.833 s), the kept alternate: the same mix as mix_plan.json with Short 03's own score, made in code (tools/score_short03.py: earshot note designs on the film's clock, no paid request) in place of Ep01's R2: the stare and the arithmetic hold are dry (room tone and one tick); it comes in on the pull back, tilts under the office while the eyes block the cabinets, settles when the clerks resume and is out before the bubble snaps. The suffix names its outputs apart: short03_alt_score_mix.flac, stems_alt_score/, mix_report_alt_score.json and out/short03_alt_score_clean.mp4 (out/short03_alt_score.mp4 is Captions' captioned copy). Not delivered.",
+ "suffix": "_alt_score",
  "classes": {
   "hero": -4.0,
   "story": -7.0,
@@ -39,23 +40,16 @@
   "duck": [],
   "pieces": [
    {
-    "name": "inquiry",
-    "take": "R2",
+    "name": "score",
+    "take": "S03",
+    "file": "short03/audio/score/short03_score.flac",
     "src": [
      0.0,
-     45.0
+     46.0
     ],
-    "anchor_src": 0.093,
-    "snap": true,
-    "at": "s03.cut.TWO1",
-    "fade_out": [
-     "s03.two2.turnBack",
-     [
-      "s03.end.snap",
-      -0.25
-     ]
-    ],
-    "why": "R2 from its sparse plucked opening, its first downbeat on the pull back out of the stare; inside its passing window (0-45 s); fades over the last line so the bubble snap lands dry"
+    "anchor_src": 0.0,
+    "at": 0.0,
+    "why": "rendered on the film's own clock from the cue sheet (tools/score_short03.py final), so it is placed at 0 as is (src runs to 46.0 s, past its last sound at 45.42 s, and fits the 46.833 s cut): silent through the stare and the hold, in on s03.cut.TWO1, out by s03.end.snap - 0.25 s"
    }
   ]
  },
@@ -317,6 +311,5 @@
    "pan": -0.06,
    "why": "SPEECH-BUBBLE SNAP: 323"
   }
- ],
- "suffix": "_r2"
+ ]
 }
