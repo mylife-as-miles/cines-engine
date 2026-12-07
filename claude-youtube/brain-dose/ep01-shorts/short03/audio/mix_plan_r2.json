@@ -1,5 +1,5 @@
 {
- "about": "Short 03, Why Eye Contact Makes Your Mind Go Blank (1152 frames = 48.0 s). Read by tools/mix_shorts.py. Times are cue ids from short03/design/cues.json (the Short 03 director), [id, offset s], or seconds; pans from the sheet's x. The R2 comparison mix, kept beside the delivered one (out/short03_r2.mp4); the music is Ep01's score (no new request): the stare and the arithmetic hold are dry (room tone and one tick); R2, Ep01's inquiry music, comes in on the pull back and is gone before the bubble snaps.",
+ "about": "Short 03, Why Eye Contact Makes Your Mind Go Blank (1152 frames = 48.0 s). Read by tools/mix_shorts.py. Times are cue ids from short03/design/cues.json (the Short 03 director), [id, offset s], or seconds; pans from the sheet's x. The R2 comparison mix, kept beside the delivered one (out/short03_r2.mp4); the music is Ep01's score (no new request): the stare and the arithmetic hold are dry (room tone and one tick); R2, Ep01's inquiry music, comes in on the pull back and is gone before the bubble snaps. It is a comparison, not a delivery, so it keeps its own name (out/short03_r2.mp4) rather than _clean.",
  "classes": {
   "hero": -4.0,
   "story": -7.0,
@@ -318,5 +318,6 @@
    "why": "SPEECH-BUBBLE SNAP: 323"
   }
  ],
- "suffix": "_r2"
+ "suffix": "_r2",
+ "mp4": "out/short03_r2.mp4"
 }

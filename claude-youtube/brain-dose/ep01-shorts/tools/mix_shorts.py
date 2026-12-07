@@ -74,7 +74,9 @@ def paths(short, C=None):
     P = {'plan': plan_path(short), 'cues': B('design', 'cues.json'), 'vo': B('audio', 'vo', 'vo.wav'),
          'words': B('audio', 'vo', 'words.json'), 'wav': B('audio', f'{short}{x}_mix.wav'), 'flac': B('audio', f'{short}{x}_mix.flac'),
          'stems': B('audio', 'stems' + x), 'report': B('audio', f'mix_report{x}.json'), 'listen': B('audio', f'listen_report{x}.json'),
-         'm4a': B('audio', f'{short}{x}_aac.tmp.m4a'), 'picture': B('out', f'{short}_picture.mp4'), 'mp4': B('out', f'{short}{x}.mp4')}
+         'm4a': B('audio', f'{short}{x}_aac.tmp.m4a'), 'picture': B('out', f'{short}_picture.mp4'), 'mp4': B('out', f'{short}{x}_clean.mp4')}
+    # the mix's home is out/shortNN_clean.mp4: the uncaptioned delivery, its video identical to the picture. out/shortNN.mp4
+    # belongs to Captions (burned in over shortNN_part.mkv, with the AAC stream-copied from _clean), so nothing here writes it
     for k in ('picture', 'mp4'):
         if C and C.get(k): P[k] = B(C[k])
     return P
@@ -318,9 +320,29 @@ def mix(short):
     return rep
 
 
-def md5(f):
-    return subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-map', '0:v:0', '-c', 'copy', '-f', 'md5', '-'],
+def md5(f, stream='0:v:0'):
+    return subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-map', stream, '-c', 'copy', '-f', 'md5', '-'],
                           capture_output=True, text=True, check=True).stdout.strip()
+
+
+def remux(short, src=None):
+    """a picture fix that moved no cue: put the delivered AAC, stream-copied (never re-encoded, so the loudness and peak
+    stay as measured), on the current picture, into out/shortNN_clean.mp4. The AAC comes from _clean itself, or from src"""
+    C = json.load(open(plan_path(short))); P = paths(short, C); src = src or P['mp4']
+    frames = json.load(open(P['cues']))['frames']
+    pv = int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets',
+                             '-of', 'csv=p=0', P['picture']], capture_output=True, text=True, check=True).stdout)
+    assert pv == frames, f'the picture has {pv} frames, the cue sheet {frames}: a length change needs a re-mix, not a remux'
+    tmp = P['mp4'][:-4] + '.mux_tmp.mp4'
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', P['picture'], '-i', src, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',
+                    '-movflags', '+faststart', tmp], check=True)
+    assert md5(tmp) == md5(P['picture']), 'the muxed video stream differs from the picture'
+    assert md5(tmp, '0:a:0') == md5(src, '0:a:0'), 'the AAC stream changed'
+    os.replace(tmp, P['mp4'])
+    rep = json.load(open(P['report'])); rep['mp4'] = {'file': os.path.relpath(P['mp4'], SH), 'ffmpeg_ebur128': ebur128(P['mp4']),
+                                                       'remuxed_from': os.path.relpath(src, SH), 'video_md5': md5(P['mp4'])}
+    json.dump(rep, open(P['report'], 'w'), indent=1, default=float)
+    print('remux', rep['mp4'], flush=True)
 
 
 # ------------------------------------------------------------------ hearing it
@@ -396,5 +418,7 @@ def listen(short):
 
 if __name__ == '__main__':
     short = sys.argv[1]; assert short in SHORTS, f'one of {SHORTS}'
+    if '--remux' in sys.argv:                   # --remux [--from out/shortNN.mp4]: the picture changed, no cue moved
+        a = sys.argv; remux(short, os.path.join(SH, short, a[a.index('--from') + 1]) if '--from' in a else None); sys.exit()
     if not ('--listen' in sys.argv and '--only-listen' in sys.argv): mix(short)
     if '--listen' in sys.argv: listen(short)

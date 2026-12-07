@@ -1086,11 +1086,13 @@
   "true_peak_dbtp": -2.3
  },
  "mp4": {
-  "file": "short01/out/short01.mp4",
+  "file": "short01/out/short01_clean.mp4",
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
    "lra_lu": 3.0,
    "true_peak_dbtp": -2.2
-  }
+  },
+  "remuxed_from": "short01/out/short01.mp4",
+  "video_md5": "MD5=4352b5c78c8aadc6c02c587761277b9d"
  }
 }
