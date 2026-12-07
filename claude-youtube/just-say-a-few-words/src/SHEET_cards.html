@@ -25,7 +25,7 @@ window.addEventListener('load', async () => {
     ['lyricBar', 'Q03 · {text, sung: 0.55}: the sung part gold, a ball hops', card('lyricBar', { sung: 0.55 })],
     ['fewWords', 'Q04 · {n: 3, cross: 0}: A FEW WORDS = 3', card('fewWords', { n: 3 })],
     ['endlessScroll', 'Q04 · {unroll: 1, time}: PART 1, PART 2 … scrolling on', card('endlessScroll', { unroll: 1, time: 9 })],
-    ['flashbackFrame', "Q06 · {year: 2009}: tones the shot sepia, dated", (g) => { SETS.weddingHall(g, { view: 'guests' }); SETS.flashbackFrame(g, { year: 2009, time: 0.6 }); }],
+    ['flashbackFrame', "Q06 · {x, y, scale: 0.8}: the photo pops up", (g) => { SETS.weddingHall(g, { cam: { x: 1240, y: 450, zoom: 2 } }); SETS.flashbackFrame(g, { x: 1390, y: 450, scale: 0.8, year: 2009, time: 0.6 }); }],
     ['exitDoor', 'Q02 · {open: 0.7}: swings away; returns doorway, floor', card('exitDoor', { open: 0.7 })],
     ['tumbleweed', 'Q02 · {roll: 0.45}: across the frame, bouncing, dust', card('tumbleweed', { roll: 0.45 })],
     ['applauseMeter', "Q07 · {level: 1}: MAX lights, the needle trembles", card('applauseMeter', { level: 1, time: 0.2 })],

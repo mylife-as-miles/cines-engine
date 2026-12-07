@@ -212,7 +212,8 @@
      titles >= 64 px, lines >= 48 px on screen): mistakeCard {n, label}. panicLabel {text, shake}. lifeRing {text ('RESCUE PLAN'), spin}.
      photocopier {copies (pages out; default time * 1.6), label ('SPEECH')}. speechBubbleRow {n, ticked, text ('DITTO!'), count (4)}.
      numberTag {n, text}. lyricBar {text, sung 0..1}. fewWords {n (3), cross 0..1, label}. endlessScroll {unroll 0..1, feed, speed, time}.
-     flashbackFrame(g, {year, wash}) (full frame, over the shot) -> inner. exitDoor {open 0..1, slam, sign} -> doorway, floor.
+     flashbackFrame {year, x, y, scale} (a card: an old photo with the year, default (1390, 450)); without x/y/scale (g, {year, wash}) a
+     full-frame old-photo border over the shot -> inner. exitDoor {open 0..1, slam, sign} -> doorway, floor.
      tumbleweed {roll 0..1, x0, x1, y, seed}. applauseMeter {level 0..1, label}. wordCounter {n (48), count 0..1, label}.
      stopwatch {secs (counting up), total}. earlyBadge {text ('ENDED\nEARLY!')}. bulletCollapse {collapse 0..1, from ('10 POINTS'), to
      ('1 POINT')}. nameTags {names (['NIA', 'LEO']), band ('THANK YOU')}. bellRing {ring 0..1, buoy}. basketPhone {wobble}. heartThump
@@ -10430,7 +10431,49 @@
   };
   // flashbackFrame {year (2009), wash (1: tone what is under it sepia; 0: none), time}: a full-frame old photograph over the shot: a cream
   // deckle-edged border, corner mounts, flickering scratches, the year in a camera's orange date stamp. o.k 0..1 settles it in, 1..2 out.
+  // With o.x, o.y or o.scale (or (g, x, y, s, o), or o.card) it is a CARD instead: an old photo that pops up beside you (Q06, "the year
+  // 2009"): a deckle-edged cream print, a little sepia classroom in it (board, desks), flickering scratches and the year big in the
+  // orange date stamp; default centre (1390, 450), 720 x 500 at scale 1; o.k pops it in like every card. Returns its rect and photo.
+  function fwFlashCard(g, o) {
+    const time = o.time || 0, year = o.year == null ? '2009' : String(o.year), TF = 150, w = 720, h = 500, B = 34;
+    const st = cardIn(g, o, 1390, 450, TF, TF); if (!st) return null;
+    g.rotate(Math.sin(time * 1.1) * 0.015);
+    const deck = (x0, y0, ww, hh, seed, j) => {
+      const r = rng(seed), step = 18, pts = [];
+      for (let x = x0; x <= x0 + ww; x += step) pts.push([x, y0 + r() * j]);
+      for (let y = y0; y <= y0 + hh; y += step) pts.push([x0 + ww - r() * j, y]);
+      for (let x = x0 + ww; x >= x0; x -= step) pts.push([x, y0 + hh - r() * j]);
+      for (let y = y0 + hh; y >= y0; y -= step) pts.push([x0 + r() * j, y]);
+      g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const q of pts) g.lineTo(q[0], q[1]); g.closePath();
+    };
+    const outer = () => deck(-w / 2, -h / 2, w, h, 23, 7);
+    cardShadow(g, outer, 10, 14, 0.28);
+    shape(g, outer, '#F3E6CC', LW.frame, '#E2CFAA', () => rectP(g, -w / 2, h / 2 - 34, w, 40));
+    const px = -w / 2 + B, py = -h / 2 + B, pw = w - 2 * B, ph = h - 2 * B;
+    clipDo(g, () => rectP(g, px, py, pw, ph), () => {
+      rectP(g, px, py, pw, ph); paint(g, '#D8B98C', 0);
+      rectP(g, px, py + ph * 0.7, pw, ph * 0.3); paint(g, '#B88E62', 0);
+      line(g, px, py + ph * 0.7, px + pw, py + ph * 0.7, 3, 'rgba(70,44,24,0.45)');
+      rectP(g, px + pw * 0.1, py + ph * 0.12, pw * 0.58, ph * 0.38); paint(g, '#6E4E34', 4, 'rgba(70,44,24,0.7)');
+      g.strokeStyle = 'rgba(240,224,196,0.7)'; g.lineWidth = 4;
+      for (let i = 0; i < 3; i++) { const yy = py + ph * (0.2 + i * 0.09); g.beginPath(); for (let x = 0; x <= pw * (0.4 - i * 0.07); x += 12) g.lineTo(px + pw * 0.14 + x, yy + Math.sin(x * 0.2 + i) * 4); g.stroke(); }
+      rectP(g, px + pw * 0.48, py + ph * 0.18, pw * 0.14, ph * 0.22); paint(g, null, 3, 'rgba(240,224,196,0.6)');
+      for (const [dx, dw] of [[0.06, 0.24], [0.72, 0.22]]) { rectP(g, px + pw * dx, py + ph * 0.6, pw * dw, ph * 0.08); paint(g, '#8E6640', 3, 'rgba(70,44,24,0.6)'); rectP(g, px + pw * (dx + 0.02), py + ph * 0.68, 8, ph * 0.22); paint(g, '#8E6640', 0); rectP(g, px + pw * (dx + dw - 0.03), py + ph * 0.68, 8, ph * 0.22); paint(g, '#8E6640', 0); }
+      const vg = g.createRadialGradient(0, 0, 80, 0, 0, 420); vg.addColorStop(0, 'rgba(255,240,210,0.25)'); vg.addColorStop(1, 'rgba(90,56,26,0.55)'); g.fillStyle = vg; g.fillRect(px, py, pw, ph);
+      const fr = rng(3 + Math.floor(time * 12) * 5); g.strokeStyle = 'rgba(255,246,226,0.55)'; g.lineWidth = 2;
+      for (let i = 0; i < 3; i++) { const sx = px + fr() * pw, y0 = py + fr() * ph * 0.4; g.beginPath(); g.moveTo(sx, y0); g.lineTo(sx + (fr() - 0.5) * 8, y0 + 120 + fr() * 220); g.stroke(); }
+      for (let i = 0; i < 8; i++) { ellP(g, px + fr() * pw, py + fr() * ph, 1.5 + fr() * 2.5, 1.5 + fr() * 2.5); g.fillStyle = fr() < 0.5 ? 'rgba(60,36,16,0.45)' : 'rgba(255,246,226,0.6)'; g.fill(); }
+    });
+    rectP(g, px, py, pw, ph); paint(g, null, 3, rgba(INK, 0.55));
+    for (const [cx, cy, sx, sy] of [[px, py, 1, 1], [px + pw, py, -1, 1], [px, py + ph, 1, -1], [px + pw, py + ph, -1, -1]]) { polyP(g, [cx - sx * 8, cy - sy * 8, cx + sx * 70, cy - sy * 8, cx - sx * 8, cy + sy * 70]); paint(g, '#3A2A20', LW.detail); }
+    g.save(); g.font = font(1000, TF); g.textAlign = 'center'; g.textBaseline = 'alphabetic'; spaced(g, 8);
+    const by = py + ph - 44; g.lineJoin = 'round'; g.strokeStyle = '#3A2414'; g.lineWidth = 12; g.strokeText(year, 0, by);
+    g.shadowColor = 'rgba(255,130,40,0.85)'; g.shadowBlur = 22; g.fillStyle = '#FF9A3C'; g.fillText(year, 0, by); g.shadowBlur = 0; spaced(g, 0); g.restore();
+    return cardDone(g, st, w, h);
+  }
   SETS.flashbackFrame = function (g, o) {
+    if (typeof o === 'number') { refresh(); return fwFlashCard(g, cardArgs(arguments[1], arguments[2], arguments[3], arguments[4])); }
+    if (o && typeof o === 'object' && (o.x != null || o.y != null || o.scale != null || o.card)) { refresh(); return fwFlashCard(g, o); }
     o = (o && typeof o === 'object') ? o : {}; refresh();
     const k = o.k == null ? 1 : o.k, kin = clamp(k), kout = clamp(k - 1), a = clamp(kin / 0.3) * (1 - easeInCubic(kout)); if (a <= 0.001) return null;
     const time = o.time || 0, year = o.year == null ? '2009' : String(o.year), wash = o.wash == null ? 1 : clamp(+o.wash), B = 54;
