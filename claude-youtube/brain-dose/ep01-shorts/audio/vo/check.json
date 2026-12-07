@@ -1,0 +1,463 @@
+{
+ "rank_query": "a calm, warm male narrator speaking clearly and unhurried, close to the microphone",
+ "lines": {
+  "S1_1": {
+   "short": "short01",
+   "kind": "explain",
+   "text": "Imagine needing permission to use something you already own.",
+   "style": "gentle, inviting",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S1_1_t1.wav",
+     "speech_s": 3.92,
+     "wps_line": 2.3,
+     "f0_median": 120.0,
+     "f0_p90_p10": 1.9,
+     "peak": 0.806,
+     "rate_wps": 2.43,
+     "timbre_dist": 3.94,
+     "flags": [
+      "pitch high 120.0 Hz",
+      "pace slow 2.43 w/s"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 5.19,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.0)",
+     "pre_score": -7.208,
+     "heard": "Imagine needing permission to use something you already own.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.208
+    },
+    {
+     "file": "audio/vo/takes/S1_1_t2.wav",
+     "speech_s": 4.11,
+     "wps_line": 2.19,
+     "f0_median": 101.5,
+     "f0_p90_p10": 1.93,
+     "peak": 0.771,
+     "rate_wps": 2.34,
+     "timbre_dist": 3.64,
+     "flags": [
+      "pace slow 2.34 w/s"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 4.11,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -2.298,
+     "heard": "Imagine needing permission to use something you already own.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.298
+    },
+    {
+     "file": "audio/vo/takes/S1_1_t3.wav",
+     "speech_s": 3.91,
+     "wps_line": 2.3,
+     "f0_median": 105.4,
+     "f0_p90_p10": 1.75,
+     "peak": 0.799,
+     "rate_wps": 2.3,
+     "timbre_dist": 4.26,
+     "flags": [
+      "pitch high 105.4 Hz",
+      "pace slow 2.3 w/s",
+      "timbre 4.26 dB off"
+     ],
+     "style": "gentle, inviting",
+     "rank_z": 4.46,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -8.584,
+     "heard": "Imagine needing permission to use something you already own.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -8.584
+    }
+   ],
+   "pick": 2,
+   "retake": true,
+   "why": "pace slow 2.34 w/s"
+  },
+  "S1_2": {
+   "short": "short01",
+   "kind": "explain",
+   "text": "Every time you save something for later, you're quietly filing that exact paperwork.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S1_2_t1.wav",
+     "speech_s": 4.86,
+     "wps_line": 2.67,
+     "f0_median": 92.5,
+     "f0_p90_p10": 1.49,
+     "peak": 0.85,
+     "rate_wps": 2.8,
+     "timbre_dist": 1.67,
+     "flags": [],
+     "style": "dry, a small smile",
+     "rank_z": 4.64,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": 3.313,
+     "heard": "Every time you save something for later, you're quietly filing that exact paperwork.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.313
+    },
+    {
+     "file": "audio/vo/takes/S1_2_t2.wav",
+     "speech_s": 5.19,
+     "wps_line": 2.5,
+     "f0_median": 103.9,
+     "f0_p90_p10": 1.71,
+     "peak": 0.852,
+     "rate_wps": 2.64,
+     "timbre_dist": 2.54,
+     "flags": [
+      "pace slow 2.64 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 5.05,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -0.304
+    },
+    {
+     "file": "audio/vo/takes/S1_2_t3.wav",
+     "speech_s": 5.91,
+     "wps_line": 2.2,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.6,
+     "peak": 0.868,
+     "rate_wps": 2.42,
+     "timbre_dist": 1.77,
+     "flags": [
+      "pace slow 2.42 w/s"
+     ],
+     "style": "dry, a small smile",
+     "rank_z": 3.84,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -1.313
+    }
+   ],
+   "pick": 1,
+   "retake": false,
+   "why": "best score"
+  },
+  "S1_3": {
+   "short": "short01",
+   "kind": "explain",
+   "text": "Researchers Jacqueline Rifkin and Jonah Berger found that saving an ordinary object can make it feel more special—and harder to use.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S1_3_t1.wav",
+     "speech_s": 8.65,
+     "wps_line": 2.54,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.5,
+     "peak": 0.87,
+     "rate_wps": 2.69,
+     "timbre_dist": 1.72,
+     "flags": [
+      "pace slow 2.69 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.33,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -0.174
+    },
+    {
+     "file": "audio/vo/takes/S1_3_t2.wav",
+     "speech_s": 8.0,
+     "wps_line": 2.75,
+     "f0_median": 101.5,
+     "f0_p90_p10": 1.92,
+     "peak": 0.845,
+     "rate_wps": 2.88,
+     "timbre_dist": 1.37,
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 5.8,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 4.607,
+     "heard": "Researchers Jacqueline Rifkin and Jonah Berger found that saving an ordinary object can make it feel more special and harder to use.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.607
+    },
+    {
+     "file": "audio/vo/takes/S1_3_t3.wav",
+     "speech_s": 8.76,
+     "wps_line": 2.51,
+     "f0_median": 88.9,
+     "f0_p90_p10": 1.46,
+     "peak": 0.835,
+     "rate_wps": 2.74,
+     "timbre_dist": 1.76,
+     "flags": [
+      "pace slow 2.74 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.95,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -0.686
+    }
+   ],
+   "pick": 2,
+   "retake": false,
+   "why": "best score"
+  },
+  "S1_4": {
+   "short": "short01",
+   "kind": "explain",
+   "text": "It's called the specialness spiral. Here's how to interrupt it.",
+   "style": "clear, matter-of-fact, naming it, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S1_4_t1.wav",
+     "speech_s": 4.12,
+     "wps_line": 2.43,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.51,
+     "peak": 0.918,
+     "rate_wps": 3.0,
+     "timbre_dist": 3.19,
+     "flags": [],
+     "style": "clear, matter-of-fact, naming it, low and even",
+     "rank_z": 3.59,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 1.863,
+     "heard": "It's called the specialness spiral. Here's how to interrupt it.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.863
+    },
+    {
+     "file": "audio/vo/takes/S1_4_t2.wav",
+     "speech_s": 4.14,
+     "wps_line": 2.42,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.52,
+     "peak": 0.856,
+     "rate_wps": 3.15,
+     "timbre_dist": 2.92,
+     "flags": [],
+     "style": "clear, matter-of-fact, naming it, low and even",
+     "rank_z": 3.51,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 1.746
+    },
+    {
+     "file": "audio/vo/takes/S1_4_t3.wav",
+     "speech_s": 4.36,
+     "wps_line": 2.29,
+     "f0_median": 114.6,
+     "f0_p90_p10": 1.49,
+     "peak": 0.845,
+     "rate_wps": 3.09,
+     "timbre_dist": 3.46,
+     "flags": [
+      "pitch high 114.6 Hz"
+     ],
+     "style": "clear, matter-of-fact, naming it, low and even",
+     "rank_z": 3.07,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -4.102
+    }
+   ],
+   "pick": 1,
+   "retake": false,
+   "why": "best score"
+  },
+  "S1_5": {
+   "short": "short01",
+   "kind": "explain",
+   "text": "Pick something you've been saving.",
+   "style": "gentle, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S1_5_t1.wav",
+     "speech_s": 1.95,
+     "wps_line": 2.56,
+     "f0_median": 101.5,
+     "f0_p90_p10": 1.79,
+     "peak": 0.844,
+     "rate_wps": 2.56,
+     "timbre_dist": 3.5,
+     "flags": [
+      "pace slow 2.56 w/s"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 4.06,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -1.838,
+     "heard": "Pick something you've been saving.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.838
+    },
+    {
+     "file": "audio/vo/takes/S1_5_t2.wav",
+     "speech_s": 2.02,
+     "wps_line": 2.48,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.57,
+     "peak": 0.81,
+     "rate_wps": 2.48,
+     "timbre_dist": 4.38,
+     "flags": [
+      "pace slow 2.48 w/s",
+      "timbre 4.38 dB off"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 4.51,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -4.916,
+     "heard": "Pick something you've been saving.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.916
+    },
+    {
+     "file": "audio/vo/takes/S1_5_t3.wav",
+     "speech_s": 1.77,
+     "wps_line": 2.82,
+     "f0_median": 129.4,
+     "f0_p90_p10": 1.61,
+     "peak": 0.81,
+     "rate_wps": 2.82,
+     "timbre_dist": 4.01,
+     "flags": [
+      "pitch high 129.4 Hz"
+     ],
+     "style": "gentle, matter-of-fact",
+     "rank_z": 2.55,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.6)",
+     "pre_score": -7.889,
+     "heard": "Pick something you've been saving.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.889
+    }
+   ],
+   "pick": 1,
+   "retake": true,
+   "why": "pace slow 2.56 w/s"
+  },
+  "S1_6": {
+   "short": "short01",
+   "kind": "question",
+   "text": "What exact occasion are you waiting for?",
+   "style": "gentle, a quiet question to the listener, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S1_6_t1.wav",
+     "speech_s": 2.63,
+     "wps_line": 2.66,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.75,
+     "peak": 0.841,
+     "rate_wps": 2.93,
+     "timbre_dist": 4.13,
+     "flags": [],
+     "style": "gentle, a quiet question to the listener, low and even",
+     "rank_z": 3.52,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": 0.935
+    },
+    {
+     "file": "audio/vo/takes/S1_6_t2.wav",
+     "speech_s": 2.4,
+     "wps_line": 2.92,
+     "f0_median": 87.3,
+     "f0_p90_p10": 1.56,
+     "peak": 0.803,
+     "rate_wps": 2.92,
+     "timbre_dist": 3.17,
+     "flags": [],
+     "style": "gentle, a quiet question to the listener, low and even",
+     "rank_z": 3.72,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": 1.533,
+     "heard": "What exact occasion are you waiting for?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.533
+    },
+    {
+     "file": "audio/vo/takes/S1_6_t3.wav",
+     "speech_s": 2.7,
+     "wps_line": 2.59,
+     "f0_median": 130.9,
+     "f0_p90_p10": 2.39,
+     "peak": 0.686,
+     "rate_wps": 2.85,
+     "timbre_dist": 4.0,
+     "flags": [
+      "pitch high 130.9 Hz"
+     ],
+     "style": "gentle, a quiet question to the listener, low and even",
+     "rank_z": 4.27,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -6.24
+    }
+   ],
+   "pick": 2,
+   "retake": false,
+   "why": "best score"
+  }
+ },
+ "ep01_ref": {
+  "about": "Ep01's picked takes (all 68 lines): the voice the Shorts must match",
+  "takes": 68,
+  "f0_median": 94.8,
+  "f0_p10_p90": [
+   87.4,
+   101.2
+  ],
+  "rate_wps": 2.74,
+  "rate_p10_p90": [
+   2.44,
+   3.01
+  ],
+  "timbre_db": [
+   5.39,
+   7.72,
+   3.37,
+   8.51,
+   8.24,
+   4.54,
+   4.55,
+   2.68,
+   -0.25,
+   -0.62,
+   -0.62,
+   -2.65,
+   -3.3,
+   -7.13,
+   -7.13,
+   -9.27,
+   -8.03,
+   -4.69,
+   -1.35
+  ],
+  "timbre_dist_p90": 3.23
+ }
+}
