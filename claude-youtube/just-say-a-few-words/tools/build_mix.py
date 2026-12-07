@@ -2,26 +2,33 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "scipy", "soundfile", "pyloudnorm"]
 # ///
-"""Mix Your Mum Discovers WhatsApp's soundtrack: the author's narration, the music beds and the effects, mastered for
-YouTube. (I Told One Person's build_mix.py; new here: a cue's p.until (the drum roll until "Okay.", the delete key until
-"delete?") loops the sound from its loop_from_s and cuts it there with a cut_s fade; the output is out/mix/mum_mix.wav.
-Before that, You've Changed's build_mix.py, itself Firstborn's and Seven Days of No's: the music follows a timeline of spoken words in
-the sound map, effect beds are placed from the cue sheet's beds, and every effect's level as heard is reported. New here:
-a music bed with "cover": "timeline" plays wherever the timeline says, whatever stretches of the cue sheet carry a music
-bed (the Engine's sheet has none under Q02 and a 0.2 s gap at the end screen); a stepped cue's p.spread (seconds from
-its first step to its last) sets the gap between its p.n steps, so the street's twelve windows fill the span the picture
-gives them; the output is out/mix/told_mix.wav.)
+"""Mix POV: Your Entire Life Starts Next Monday's soundtrack: the author's narration, the score composed in code and the
+effects, mastered for YouTube. (Your Mum Discovers WhatsApp's build_mix.py; new here:
+- a music bed with "score" (beds.music: {"score": "out/score.wav", "cover": "whole"}) plays the code score
+  (tools/score_build.py) whole, from 0 s to the end, at level_db re the voice; the gaps between the cue sheet's music
+  beds are not stop-downs (the score has its own, on the same words) and audio/score_plan.json is not needed;
+- the cue sheet's silences still mute the music, but an edge within mix.silence_snap_s of one of the score's own stops
+  (audio/score/score_gm.json) moves onto it, so the music comes back where the score was written to (the voice's onset,
+  not the word's transcript time); a cue-sheet duck listed in mix.sheet_ducks_skip (with why) is not applied;
+- a cue (or variant) with "until_at": {"at": phrase, "near": s} lasts until that spoken phrase, like p.until;
+- --no-music builds the effects-only mix (out/mix_nomusic.wav), the music bus left empty.
+Before that, I Told One Person's: a cue's p.until (the drum roll until "Okay.") loops the sound from its loop_from_s and
+cuts it there with a cut_s fade; You've Changed's, Firstborn's and Seven Days of No's: the music follows a timeline of
+spoken words in the sound map, effect beds are placed from the cue sheet's beds, every effect's level as heard is
+reported; a stepped cue's p.spread sets the gap between its p.n steps.)
 
-  uv run tools/build_mix.py [--sheet audio/cues_draft.json] [--out out/mix_test]
-      -> out/mix/mum_mix.wav (48 kHz stereo, 24-bit), out/mix/stems/{voice,music,fx}.flac, out/mix/report.json
+  uv run tools/build_mix.py [--no-music] [--sheet audio/cues_draft.json] [--out out/mix_test]
+      -> out/mix.wav (48 kHz stereo, 24-bit), out/mix_stems/{voice,music,fx}.flac, out/mix_report.json
+      -> with --no-music: out/mix_nomusic.wav, out/mix_nomusic_report.json (no stems)
 
 Reads the cue sheet the engine writes (out/cuesheet.json: named beds and cues on the clock), or audio/cues_draft.json
-(tools/cues_draft.py, drafted from design/SEQUENCES.md) until it exists; audio/score_plan.json (which take and window each
-music bed is); audio/sound_map.json (which file and level each cue is, and the mix settings). Nothing is placed by hand.
+(tools/cues_draft.py, drafted from design/SEQUENCES.md) until it exists; audio/sound_map.json (which file and level each
+cue is, the music, and the mix settings); out/score.wav (or a Lyria timeline in audio/score_plan.json, as before).
+Nothing is placed by hand.
 
 1. Voice: out/vo/narration.wav from 0 s (high-pass 70 Hz, a gentle 2:1 compressor on the loudest syllables). Its
    integrated loudness Lv is the reference every other level is set against.
-2. Music: where the cue sheet has a music bed, the sound map's music timeline (beds.music.timeline: segments from one
+2. Music: the code score whole (above); or, where the cue sheet has a music bed, the sound map's music timeline (beds.music.timeline: segments from one
    spoken phrase to another, each a variation of audio/score_plan.json or null for a stop-down) says which variation
    plays; adjacent spans of one variation are joined. Each span is a window of its take, pitch-shifted into the shared
    key (E-flat major; score_plan beds), at level_db re Lv (plus a segment's gain_db), with its fades centred on the span's
@@ -54,7 +61,7 @@ import pyloudnorm as pyln
 
 SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, 'out', 'mix')
+OUT = os.path.join(ROOT, 'out')
 undb = lambda d: 10 ** (np.asarray(d) / 20)
 meter = pyln.Meter(SR)
 # ITU-R BS.1770 K-weighting at 48 kHz (shelf, then high-pass)
@@ -248,12 +255,14 @@ def music_spans(cs, M, T, missing, report):
     comes back after a short gap (a freeze) resumes where it stopped. Fades: a crossfade centred on the turn where one
     variation meets another, inside the span at a gap (a stop-down or a freeze), none at the video's end (the closing
     take ends on its own chord)."""
-    MX = M['mix']; xf = MX['crossfade_s']; segs = []; ignored = []; cover = []; timeline = None; full = False
+    MX = M['mix']; xf = MX['crossfade_s']; segs = []; ignored = []; cover = []; timeline = None; full = False; score = None
     for b in sorted(cs['beds'], key=lambda b: b['t0']):
         m = bed_entry(M, b['name'])
         if m == 'missing': missing.add('bed ' + b['name']); continue
         if m is None: continue
         if isinstance(m, dict) and 'file' in m: continue                      # an effect bed (placed with the effects)
+        if isinstance(m, dict) and 'score' in m:                              # the code score, whole
+            score = m; cover.append((b['t0'], b['t1'])); continue
         if isinstance(m, dict) and 'timeline' in m:                           # the music follows the spoken timeline
             timeline = m['timeline']; cover.append((b['t0'], b['t1'])); full = m.get('cover') == 'timeline'; continue
         spec = m if isinstance(m, str) else m['by_seq'].get(b['seq'], m.get('default'))
@@ -265,6 +274,16 @@ def music_spans(cs, M, T, missing, report):
             a, z = max(a, b['t0']), min(z, b['t1'])
             if part.get('var') and z > a:
                 segs.append({'var': part['var'], 't0': a, 't1': z, 'fi': part.get('fi', b['p'].get('fi')), 'fo': part.get('fo', b['p'].get('fo')), 'gain_db': b['p'].get('gain_db', 0)})
+    if score is not None:
+        cov = []
+        for a, z in sorted(cover):
+            if cov and a <= cov[-1][1] + 0.05: cov[-1][1] = max(cov[-1][1], z)
+            else: cov.append([a, z])
+        report['music_cover'] = [[round(a, 2), round(z, 2)] for a, z in cov]
+        report['music_cover_used'] = 'the code score whole, 0 s to the end (its own stop-downs; the gaps between the sheet\'s beds are not silences)'
+        gp = [(0.0, 0.0)] + [(anchor_t(g['at'], T), float(g['db'])) for g in score.get('gain_db', [])]   # softer or louder passages
+        report['music_gain_db'] = [[round(t, 2), g] for t, g in gp]
+        return [{'var': 'score', 't0': 0.0, 't1': T, 'a': 0.0, 'b': T, 'fi': 0.0, 'fo': 0.0, 'gpts': gp, 'score': score}]
     if timeline is not None:
         cov = []                                                              # the cue sheet's music beds, joined
         for a, z in sorted(cover):
@@ -313,10 +332,14 @@ def main():
     draft = not os.path.exists(cs_path)
     if draft: cs_path = os.path.join(ROOT, 'audio', 'cues_draft.json')
     draft = draft or cs_path.endswith('cues_draft.json')
-    cs = normalise(json.load(open(cs_path))); plan = json.load(open(os.path.join(ROOT, 'audio', 'score_plan.json')))
+    no_music = '--no-music' in sys.argv
+    sp_path = os.path.join(ROOT, 'audio', 'score_plan.json')
+    cs = normalise(json.load(open(cs_path))); plan = json.load(open(sp_path)) if os.path.exists(sp_path) else {}
     M = json.load(open(os.path.join(ROOT, 'audio', 'sound_map.json'))); MX = M['mix']
-    T = float(cs['total']); N = int(round(T * SR)); missing = set(); report = {'cuesheet': os.path.relpath(cs_path, ROOT), 'draft': draft, 'total': T}
-    os.makedirs(os.path.join(OUT, 'stems'), exist_ok=True)
+    T = float(cs['total']); N = int(round(T * SR)); missing = set()
+    report = {'cuesheet': os.path.relpath(cs_path, ROOT), 'draft': draft, 'total': T, 'music': 'none (--no-music)' if no_music else None}
+    outname = 'mix_nomusic' if no_music else 'mix'
+    if not no_music: os.makedirs(os.path.join(OUT, 'mix_stems'), exist_ok=True)
 
     # ---------------- 1. voice ----------------
     vc = MX['voice']
@@ -332,9 +355,23 @@ def main():
 
     # ---------------- 2. music beds ----------------
     music = np.zeros((N, 2)); cache = {}; placed = []
-    spans = music_spans(cs, M, T, missing, report)
+    spans = [] if no_music else music_spans(cs, M, T, missing, report)
     fresh = {}
     for i, sp in enumerate(spans):
+        if sp['var'] == 'score':                                            # the code score, whole, from 0 s
+            e = sp['score']; path = os.path.join(ROOT, e['score'])
+            if not os.path.exists(path): missing.add('score ' + e['score']); continue
+            x = load(path, 2); x = x * undb(Lv + e['level_db'] - lufs(x)); n = min(N, len(x))
+            gp = sp['gpts']; gdb = np.full(N, gp[0][1])                  # gain breakpoints, 1 s raised-cosine turns
+            for (tb, gb), (_, ga) in zip(gp[1:], gp[:-1]):
+                k0 = int(round((tb - 0.5) * SR)); k1 = int(round((tb + 0.5) * SR)); k0c, k1c = max(0, k0), min(N, k1)
+                if k1c > k0c: gdb[k0c:k1c] = ga + (gb - ga) * raised(k1 - k0)[k0c - k0:k1c - k0]
+                gdb[max(0, k1):] = gb
+            music[:n] += x[:n] * undb(gdb[:n])[:, None]
+            sp['under'] = float(e.get('under_voice_db', MX['music_under_voice_db']))
+            placed.append({'var': 'score', 'file': e['score'], 't0': 0.0, 't1': round(T, 2), 'score_s': round(len(x) / SR, 2),
+                           'level_db': e['level_db'], 'gain_db': [[round(t, 2), g] for t, g in gp]})
+            continue
         e = plan.get('beds', {}).get(sp['var'])
         if not e: missing.add('score bed ' + sp['var']); continue
         path = take_path(e['take'])
@@ -373,7 +410,7 @@ def main():
         placed.append({'var': sp['var'], 'take': e['take'], 't0': round(sp['t0'], 2), 't1': round(sp['t1'], 2), 'fi': sp['fi'], 'fo': sp['fo'],
                        'gain_db': [[round(t, 2), g] for t, g in sp['gpts']],
                        'from_take_s': round(src0 / SR / tscale, 2), 'resume': sp.get('resume') is not None, 'level_db': e['level_db']})
-    report['music'] = placed
+    report['music'] = placed if not no_music else 'none (--no-music)'
 
     # ---------------- 3. ducking ----------------
     rate = 100; nc = int(T * rate) + 1; tt = np.arange(nc) / rate
@@ -428,12 +465,32 @@ def main():
             else: i += 1
     ctrl = undb(duck + bloom)
     report['bloom'] = {'db': MX.get('bloom_db', 0), 'gaps': len(blooms), 'spans': blooms}
+    skip = MX.get('sheet_ducks_skip', []); ducks_used = []
     for x in cs.get('ducks', []):                                          # a level <= 0 is in dB (the engine's -12), else a factor
+        why = next((s_['why'] for s_ in skip if abs(float(s_['t0']) - x['t0']) < 0.15), None)
+        ducks_used.append({'t0': x['t0'], 't1': x['t1'], 'level': x['level'], 'applied': why is None, **({'why_not': why} if why else {})})
+        if why: continue
         lvl = float(undb(float(x['level']))) if float(x['level']) <= 0 else float(x['level'])
         c0 = np.interp(tt, [x['t0'] - 0.3, x['t0'], x['t1'], x['t1'] + 0.3], [1, lvl, lvl, 1])
         ctrl = np.minimum(ctrl, c0)
-    sil = [(x['t0'], x['t1']) for x in cs.get('silences', [])]; mute = np.ones(nc)
-    for a, b2 in sil: mute = np.minimum(mute, np.interp(tt, [a - 0.05, a, b2, b2 + 0.3], [1, 0, 0, 1]))
+    report['sheet_ducks'] = ducks_used
+    # the sheet's silences; an edge within silence_snap_s of one of the code score's own stops moves onto it (the score
+    # was cut on the same words, at the voice's onset rather than the transcript's word time)
+    stops = []
+    gm_json = os.path.join(ROOT, 'audio', 'score', 'score_gm.json')
+    if spans and spans[0]['var'] == 'score' and os.path.exists(gm_json):
+        stops = [(float(s_['cut']), float(s_['resume'])) for s_ in json.load(open(gm_json)).get('stops', [])]
+    snap = float(MX.get('silence_snap_s', 0.0)); sil = []; sil_log = []
+    for x in cs.get('silences', []):
+        a, b2 = x['t0'], x['t1']; fin, fout = 0.05, 0.3
+        for c0_, r0_ in stops:
+            if c0_ < b2 and r0_ > a:                                            # the score is already stopped inside it
+                if r0_ <= b2 + 0.01 and b2 - r0_ <= snap: b2 = r0_; fout = 0.01  # back on the score's own downbeat
+                if c0_ >= a - 0.01 and c0_ - a <= snap: a = c0_; fin = 0.01
+        sil.append((a, b2, fin, fout)); sil_log.append({'sheet': [round(x['t0'], 2), round(x['t1'], 2)], 'used': [round(a, 2), round(b2, 2)]})
+    report['sheet_silences'] = sil_log
+    mute = np.ones(nc)
+    for a, b2, fin, fout in sil: mute = np.minimum(mute, np.interp(tt, [a - fin, a, b2, b2 + fout], [1, 0, 0, 1]))
     music *= np.interp(np.arange(N) / SR, tt, ctrl * mute)[:, None]
     # where someone speaks, a gentle presence dip in the music (zero-phase, so the blend in and out is clean): room for
     # the consonants without pulling the whole bed down further
@@ -516,6 +573,8 @@ def main():
             if (var.get('if_kind') and p.get('kind') == var['if_kind']) or (var.get('if_word') and re.match(var['if_word'], wd)):
                 e = dict(e, **{kk: vv for kk, vv in var.items() if not kk.startswith('if_')}); e.pop('cycle', None) if 'file' in var else None; break
         if e.get('mute'): dropped.append([c['name'], c['t'], 'muted by a variant']); continue
+        until_t = float(p['until']) if p.get('until') is not None else None   # the cue's own end, or a spoken phrase's
+        if e.get('until_at'): until_t = word_near(e['until_at']['at'], e['until_at']['near'])
         if 'steps' in e:                                                        # n steps at the cue's own gap (or spread over p.spread s)
             nst = int(p.get('n', e['n'])); gap = float(p.get('gap', e['gap']))
             if p.get('spread') and nst > 1 and 'gap' not in p: gap = float(p['spread']) / (nst - 1)
@@ -536,8 +595,8 @@ def main():
                 want = int(int(p.get('n') or e['n']) * e['per_n_s'] * SR); xf = int(0.08 * SR)
                 if want > len(y): y = loop_window(y[:, None], 0, want, (int(0.15 * SR), len(y)), xf)[:, 0]
                 y = y[:want].copy(); f = min(len(y) // 3, int(0.08 * SR)); y[-f:] *= raised(f, False)
-            elif p.get('until') is not None and float(p['until']) > c['t']:      # a cue that lasts until a moment (the drum roll
-                want = int((float(p['until']) - c['t']) * SR)                     # until "Okay.", the delete key until "delete?"):
+            elif until_t is not None and until_t > c['t']:                     # a cue that lasts until a moment (the drum roll
+                want = int((until_t - c['t']) * SR)                               # until "Okay.", the delete key until "delete?"):
                 if want > len(y):                                                 # looped from its sustained part, cut dead there
                     lp0 = int(float(e.get('loop_from_s', 0.25)) * SR); y = loop_window(y[:, None], 0, want, (lp0, len(y)), int(0.08 * SR))[:, 0]
                 y = y[:want].copy(); f = min(len(y) // 3, int(float(e.get('cut_s', 0.03)) * SR)); y[-f:] *= raised(f, False)
@@ -602,9 +661,10 @@ def main():
         g_total = tp_limiter_gain(mix * undb(gain_db), MX['true_peak_ceiling_dbtp'])
     final = mix * (undb(gain_db) * g_total)[:, None]
     for k in stems: stems[k] = stems[k] * (undb(gain_db) * g_total)[:, None]
-    out_wav = os.path.join(OUT, 'mum_mix.wav')
+    out_wav = os.path.join(OUT, outname + '.wav')
     sf.write(out_wav, final.astype(np.float32), SR, subtype='PCM_24')
-    for k, x in stems.items(): sf.write(os.path.join(OUT, 'stems', k + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
+    if not no_music:
+        for k, x in stems.items(): sf.write(os.path.join(OUT, 'mix_stems', k + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
     # measure: ffmpeg's ebur128 (integrated, LRA, true peak), the limiter's work, the music under the voice
     r = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', out_wav, '-af', 'ebur128=peak=true+sample', '-f', 'null', '-'],
                        capture_output=True, text=True).stderr
@@ -640,7 +700,7 @@ def main():
     meas['stereo']['mix']['mono_downmix_lufs'] = round(lufs(mono), 2)
     meas['voice_lufs_in_mix'] = round(lufs(stems['voice']), 1)
     report['master'] = meas; report['missing'] = sorted(missing)
-    json.dump(report, open(os.path.join(OUT, 'report.json'), 'w'), indent=1)
+    json.dump(report, open(os.path.join(OUT, outname + '_report.json'), 'w'), indent=1)
     print(f"cue sheet: {report['cuesheet']}{' (DRAFT)' if draft else ''}; voice {raw_lufs:.1f} -> {Lv:.1f} LUFS (comp {max_gr:.1f} dB)")
     print(f"beds: {len(placed)} spans; speech regions {len(regs)}; max duck {duck.min():.1f} dB; effects {len(fxlog)}")
     print(f"master: {meas['integrated_lufs']} LUFS, TP {meas['true_peak_dbtp']} dBTP, sample peak {meas['sample_peak_dbfs']} dBFS, "
@@ -649,7 +709,7 @@ def main():
           f"end screen {meas['end_screen_music_lufs']} LUFS; voice in mix {meas['voice_lufs_in_mix']} LUFS")
     if missing: print('MISSING:', ', '.join(sorted(missing)))
     print('effects as heard re voice: ' + ', '.join(f"{k} median {v['median']} dB ({v['min']} to {v['max']}, n {v['n']})" for k, v in heard_sum.items()))
-    print(f'wrote {os.path.relpath(OUT, ROOT)}/mum_mix.wav, stems/{{voice,music,fx}}.flac, report.json')
+    print(f"wrote {os.path.relpath(out_wav, ROOT)}{'' if no_music else ', mix_stems/{voice,music,fx}.flac'}, {outname}_report.json")
 
 
 if __name__ == '__main__':
