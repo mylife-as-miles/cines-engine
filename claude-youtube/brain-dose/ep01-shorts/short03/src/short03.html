@@ -99,8 +99,8 @@ function buildT() {
   T.pullIn = q12(Math.max(Wd('S3_8', "don't"), T.grab + 2 / 12));   // brings it back over his head
   T.turnBack = q12(Math.max(Wd('S3_8', 'nervous'), T.pullIn + 6 / 12));   // attention back to the partner
   T.snap = q12(We('S3_9', 'thinking') + 0.08);          // the bubble snaps into place: 323 (1s)
-  T.recog = T.snap + 6 / 12;                            // a tiny beat of recognition
-  T.end = Math.max(48.0, q12(T.snap + 1.17));           // hard cut
+  T.recog = T.snap + 4 / 12;                            // a tiny beat of recognition: both settle 8 frames before the cut
+  T.end = q12(T.snap + 1.17);                           // hard cut: the locked script's rhythm, not the PDF's 48 s estimate (loops tight)
   T.frames = Math.round(T.end * 24);
 }
 buildT();
@@ -662,7 +662,7 @@ const BOARD = [
   ['4b', () => T.choose + .2, 'inside his head: eyes block the cabinets'],
   ['5', () => T.resume + .9, '33-38 s eyes gone, clerks sort; label'],
   ['6', () => T.pullIn + 2 / 12, '38-45 s looks aside, retrieves the bubble'],
-  ['7', () => T.snap + .6, '45-48 s 323'],
+  ['7', () => T.snap + .6, 'end: 323'],
 ];
 window.T = T; window.SHOTS = SHOTS; window.BOARD = BOARD.map(([id, f, label]) => ({ id, t: Math.round(f() * 24) / 24, label }));
 S03.boot({ modes: { short03: film }, cues: buildCues });
