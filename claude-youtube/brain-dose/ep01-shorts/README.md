@@ -45,6 +45,12 @@ Short 03 is standalone: the Ep01 colour roles below bind Shorts 01 and 02. Short
 - **Acting:** stamping belongs only to the guard; direct-to-camera looks belong only to Future Sam. Tuesday is not a victory, with no victory pose. Future Sam is one month ahead, not older, and calm (no squash or smears).
 - **Never:** an intro logo, a spoken call to action, motivational delivery, chapter cards, logos or brands, or a real app shown.
 - **On-screen text** comes from the script only: the labels, card texts and source cards it names.
+- **Captions** (the author's request, 2026-12-07): TikTok-style burned-in captions of the narration, 1–3 words at a time, with the spoken word highlighted.
+  - They are timed from `shortNN/audio/vo/words.json` and placed per `shortNN/design/captions.json`.
+  - They stay inside the text safe zone, and never cover a face, a card or a citation.
+  - They never use #F8CC00, glow blue or lavender.
+  - The uncaptioned cuts are kept as `shortNN_clean.mp4`, and `.srt`/`.vtt` files are made for upload.
+  - Owner: Captions (`tools/captions.*`).
 - **The claim:** the advice is research-inspired, not a proven clinical intervention.
 - **Timing:** the PDF's timecodes are provisional. Cues are data, re-timed to the recorded narration once it exists.
 - **Delivery:** H.264 yuv420p bt709 with AAC 48 kHz; −14 LUFS integrated, ≤ −2.0 dBTP on the AAC.
