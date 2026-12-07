@@ -1,0 +1,563 @@
+#!/usr/bin/env python3
+"""Captions: the burned-in, word-by-word caption layer for the Brain Dose Shorts 01-03.
+
+Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
+
+  python3 tools/captions.py plan   short01 [...]      chunks and timing table; writes out/shortNN.srt, .vtt, _captions.json
+  python3 tools/captions.py sheet  short01 [--preview] contact sheet of every chunk at its first full frame
+                                                      (--preview composites over shortNN_part.mkv without encoding)
+  python3 tools/captions.py board  OUT.jpg            style board: about four frames per Short, captions on the pictures
+  python3 tools/captions.py render short01 [...]      captioned out/shortNN.mp4 (and short03_r2.mp4 for short03)
+  python3 tools/captions.py check  short01 [...]      frame count, tags, audio md5, loudness, safe area, colours, sync
+
+What it reads, per Short:
+  shortNN/audio/vo/words.json    the per-word timing (t0, t1, line): the only clock the captions follow
+  shortNN/design/captions.json   bands, per-segment placement (lower | upper | hidden), display swaps, break overrides
+  shortNN/out/shortNN_part.mkv   the director's lossless picture: the only video source, so H.264 is encoded once
+  shortNN/out/shortNN_clean.mp4  the uncaptioned delivery: its AAC is stream-copied (never re-encoded); never written here
+                                 (short03_r2_clean.mp4 for the R2 comparison mix)
+
+The layer is drawn in Python and piped as raw RGBA into ffmpeg's overlay (no PNG dumps). The overlay is an 890 x 1260
+canvas placed at (60, 240), so nothing the tool draws can land outside the text-safe box x 60-950, y 240-1500, or in
+the button rail (x > 950). `check` still measures every rendered caption state against those limits.
+"""
+import json, math, os, re, subprocess, sys, hashlib, shutil, tempfile
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+SH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # ep01-shorts/
+BD = os.path.dirname(SH)                                                    # brain-dose/
+SCRATCH = os.environ.get('CAPTIONS_TMP') or tempfile.gettempdir()
+FPS, W, H = 24, 1080, 1920
+
+# ------------------------------------------------------------------ the look (one style for all three Shorts)
+STYLE = {
+    'font': os.path.join(BD, 'kit', 'fonts', 'Lato-Black.woff2'),   # the channel's face (bible sheet 07: Lato), Black 900
+    'size': 84,               # px at 1080 wide
+    'stroke': 11,             # the ink outline, round joins (FreeType stroker)
+    'word_gap': 30,           # px between words (a space plus room for two outlines)
+    'line_h': 98,             # baseline to baseline when a chunk needs two lines
+    'max_w': 800,             # widest line of text at scale 1.0 (1.06 on the pop still fits x 60-950)
+    'paper': (0xFA, 0xF6, 0xEC), 'ochre': (0xD8, 0xA8, 0x4E), 'ink': (0x1B, 0x18, 0x20),   # bible: paper, ochre, ink
+    'shadow': {'dx': 0, 'dy': 7, 'blur': 7, 'alpha': 0.42},
+    'pop': [0.85, 1.06],      # scale on the chunk's first two frames, then 1.0 (on ones)
+    'cx': 505,                # centre x (x 60-950 is the text-safe box)
+    'hold': 0.25,             # a caption clears this long after its last word when a long gap or the end follows
+    'clear_gap': 0.6,         # gaps at least this long between words clear the caption
+    'max_pause': 0.35,        # a chunk never runs across a pause longer than this
+    'max_words': 3,
+}
+SAFE = {'x0': 60, 'x1': 950, 'y0': 240, 'y1': 1500, 'rail_x': 950, 'rail_y': 1000}
+CANVAS = (SAFE['x0'], SAFE['y0'], SAFE['x1'], SAFE['y1'])                  # the overlay's box in the frame
+BANNED = {'shoe yellow #F8CC00': (0xF8, 0xCC, 0x00), 'shoe shade #E0B000': (0xE0, 0xB0, 0x00), 'glow #86CFEA': (0x86, 0xCF, 0xEA),
+          'glow pale #CDEFFA': (0xCD, 0xEF, 0xFA), 'lavender #B7A6E3': (0xB7, 0xA6, 0xE3), 'lavender pale #E4DCF6': (0xE4, 0xDC, 0xF6),
+          'lavender deep #8F7CC2': (0x8F, 0x7C, 0xC2), 'kit lilac #B08FEA': (0xB0, 0x8F, 0xEA), 'kit lilac #9C8AB0': (0x9C, 0x8A, 0xB0)}
+
+SHORTS = {
+    'short01': {'clean': ['short01_clean.mp4'], 'out': ['short01.mp4']},
+    'short02': {'clean': ['short02_clean.mp4'], 'out': ['short02.mp4']},
+    'short03': {'clean': ['short03_clean.mp4', 'short03_r2_clean.mp4'], 'out': ['short03.mp4', 'short03_r2.mp4']},
+}
+DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
+            '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart']
+
+# words that bind to what follows: a chunk should not end on one (strong) or would rather not (mild)
+WEAK = {w: 2.5 for w in 'a an the to of in into for and or but by your my their his her its our as at on with from than if so when while'.split()}
+WEAK.update({w: 1.0 for w in 'is are was were be can will that more less some every another what how not just don\'t isn\'t make give take read move start ask stop pick choose looked'.split()})
+
+
+def P(short, *a): return os.path.join(SH, short, *a)
+def fr(t): return int(math.floor(t * FPS + 1e-6))                       # the frame that contains time t
+def tc(f): s = f / FPS; return f'{int(s // 60):02d}:{s % 60:06.3f}'
+
+
+# ------------------------------------------------------------------ words and chunks
+def display(w):
+    """Caption text for one spoken word: curly apostrophes, no trailing commas, stops, colons or dashes; '?' kept."""
+    s = w.replace("'", '\u2019')
+    return re.sub(r'[\s,.;:!\u2014\u2013-]+$', '', s)
+
+
+def key(w): return f"{re.sub(r'[^A-Za-z0-9]', '', w['w'])}@{w['t0']:.2f}"
+
+
+def load(short):
+    words = json.load(open(P(short, 'audio', 'vo', 'words.json')))
+    cfg = json.load(open(P(short, 'design', 'captions.json')))
+    cues = json.load(open(P(short, 'design', 'cues.json')))
+    frames = int(cues['frames'])
+    keys = {key(w): i for i, w in enumerate(words)}
+    for k in list(cfg.get('display', {})) + cfg.get('break_after', []) + cfg.get('join_after', []):
+        if k not in keys: sys.exit(f'{short}/design/captions.json names {k!r}, which is not a word in words.json')
+    for i, w in enumerate(words):
+        w['i'] = i; w['text'] = cfg.get('display', {}).get(key(w), display(w['w']))
+        w['gap'] = (words[i + 1]['t0'] - w['t1']) if i + 1 < len(words) else 99
+        w['f0'] = fr(w['t0'])
+        seg = segment(cfg, w['t0'])
+        w['band'] = seg.get('band', cfg.get('default', 'lower')); w['seg'] = seg
+    return words, cfg, frames
+
+
+def segment(cfg, t):
+    for s in cfg.get('segments', []):
+        if s['t0'] <= t < s['t1']: return s
+    return {}
+
+
+_FONTS = {}
+def font(size=None):
+    size = size or STYLE['size']
+    if size not in _FONTS: _FONTS[size] = ImageFont.truetype(STYLE['font'], size)
+    return _FONTS[size]
+
+
+def line_w(texts): return sum(font().getlength(t) for t in texts) + STYLE['word_gap'] * (len(texts) - 1) + 2 * STYLE['stroke']
+
+
+def chunk_run(ws, cfg, end_t):
+    """Split one run of words (same line, no pause over max_pause, one band) into chunks of 1-3 words by least cost."""
+    n = len(ws); best = [0.0] + [math.inf] * n; back = [0] * (n + 1)
+    brk = set(cfg.get('break_after', [])); join = set(cfg.get('join_after', []))
+    for i in range(1, n + 1):
+        for k in range(1, STYLE['max_words'] + 1):
+            j = i - k
+            if j < 0: break
+            c = ws[j:i]; last = c[-1]
+            if any(key(w) in brk for w in c[:-1]): continue                    # a forced break inside: not allowed
+            if i < n and key(last) in join: continue                          # a forced join across this end
+            if line_w([w['text'] for w in c]) > STYLE['max_w'] + 2 * STYLE['stroke'] and k > 1: continue
+            cost = 1.0 + {1: 1.2, 2: 0.2, 3: 0.0}[k]
+            if any(re.search(r'[,.;:?!\u2014]$', w['w']) for w in c[:-1]): cost += 3.0     # break at punctuation
+            if i < n and not re.search(r'[,.;:?!\u2014]$', last['w']): cost += WEAK.get(last['w'].lower().strip(',.?'), 0)
+            vis = (ws[i]['t0'] if i < n else end_t) - c[0]['t0']
+            if vis < 0.3: cost += 2.5
+            elif vis < 0.5: cost += 0.8
+            if c[-1]['t1'] - c[0]['t0'] > 1.8: cost += 1.0
+            if best[j] + cost < best[i]: best[i] = best[j] + cost; back[i] = j
+    out, i = [], n
+    while i > 0: out.append(ws[back[i]:i]); i = back[i]
+    return out[::-1]
+
+
+def plan(short):
+    words, cfg, frames = load(short)
+    # runs: break at a new narration line, a pause over max_pause, a change of band, or a forced break
+    runs, cur = [], []
+    for w in words:
+        if cur:
+            p = cur[-1]
+            if w['line'] != p['line'] or (w['t0'] - p['t1']) > STYLE['max_pause'] or w['band'] != p['band'] or w['seg'] is not p['seg']:
+                runs.append(cur); cur = []
+        cur.append(w)
+    runs.append(cur)
+    chunks = []
+    for ri, r in enumerate(runs):
+        end_t = r[-1]['t1'] + STYLE['hold']
+        if ri + 1 < len(runs): end_t = min(end_t if r[-1]['gap'] >= STYLE['clear_gap'] else 99, runs[ri + 1][0]['t0'])
+        for c in chunk_run(r, cfg, end_t):
+            chunks.append({'words': c, 'band': c[0]['band'], 'y': c[0]['seg'].get('y'), 'why': c[0]['seg'].get('why', '')})
+    # timing: on at the frame holding the first word's t0; off at the next chunk, or hold after the last word on a long gap
+    for k, ch in enumerate(chunks):
+        ws = ch['words']; ch['f0'] = ws[0]['f0']
+        nxt = chunks[k + 1]['f0'] if k + 1 < len(chunks) else frames
+        if ws[-1]['gap'] >= STYLE['clear_gap'] or k + 1 == len(chunks):
+            ch['f1'] = min(nxt, fr(ws[-1]['t1'] + STYLE['hold']) + 1)
+        else:
+            ch['f1'] = nxt
+        ch['text'] = ' '.join(w['text'] for w in ws)
+        ch['lines'] = lines_for([w['text'] for w in ws])
+    vis = [c for c in chunks if c['band'] != 'hidden']
+    return {'short': short, 'frames': frames, 'chunks': chunks, 'visible': vis, 'words': words, 'cfg': cfg}
+
+
+def lines_for(texts):
+    if line_w(texts) <= STYLE['max_w'] + 2 * STYLE['stroke'] or len(texts) == 1: return [list(range(len(texts)))]
+    best = None
+    for s in range(1, len(texts)):
+        a, b = line_w(texts[:s]), line_w(texts[s:])
+        if best is None or max(a, b) < best[0]: best = (max(a, b), s)
+    s = best[1]; return [list(range(s)), list(range(s, len(texts)))]
+
+
+# ------------------------------------------------------------------ drawing one caption state
+_TILES = {}
+def tile(ch, active):
+    """RGBA tile of a chunk at scale 1.0, the word `active` (index in the chunk) in ochre. Returns (img, anchor x, y)."""
+    k = (id(ch), active)
+    if k in _TILES: return _TILES[k]
+    S, f = STYLE, font()
+    texts = [w['text'] for w in ch['words']]
+    widths = [f.getlength(t) for t in texts]
+    asc = -f.getbbox('H', anchor='ls')[1]                                  # cap height above the baseline
+    pad = S['stroke'] + S['shadow']['blur'] * 3 + abs(S['shadow']['dy']) + 6
+    lws = [sum(widths[i] for i in ln) + S['word_gap'] * (len(ln) - 1) for ln in ch['lines']]
+    tw = int(math.ceil(max(lws))) + 2 * pad; th = int(S['line_h'] * (len(ch['lines']) - 1) + asc + 30) + 2 * pad
+    stroke_m = Image.new('L', (tw, th)); fills = {c: Image.new('L', (tw, th)) for c in ('paper', 'ochre')}
+    ds = ImageDraw.Draw(stroke_m); df = {c: ImageDraw.Draw(m) for c, m in fills.items()}
+    base0 = pad + asc                                                       # the first line's baseline in the tile
+    for li, ln in enumerate(ch['lines']):
+        x = (tw - lws[li]) / 2; y = base0 + li * S['line_h']
+        for i in ln:
+            ds.text((x, y), texts[i], font=f, anchor='ls', fill=255, stroke_width=S['stroke'], stroke_fill=255)
+            df['ochre' if i == active else 'paper'].text((x, y), texts[i], font=f, anchor='ls', fill=255)
+            x += widths[i] + S['word_gap']
+    sh = S['shadow']
+    shadow = Image.new('L', (tw, th)); shadow.paste(stroke_m, (sh['dx'], sh['dy']))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(sh['blur'])).point(lambda v: int(round(v * sh['alpha'])))
+    img = Image.new('RGBA', (tw, th), S['ink'] + (0,))
+    img = Image.alpha_composite(img, Image.merge('RGBA', [*(Image.new('L', (tw, th), c) for c in S['ink']), shadow]))
+    img = Image.alpha_composite(img, Image.merge('RGBA', [*(Image.new('L', (tw, th), c) for c in S['ink']), stroke_m]))
+    for c in ('paper', 'ochre'):
+        img = Image.alpha_composite(img, Image.merge('RGBA', [*(Image.new('L', (tw, th), v) for v in S[c]), fills[c]]))
+    # the anchor: the tile point that sits on the band's line centre (middle of the cap height of the band-side line)
+    nl = len(ch['lines'])
+    ay = base0 - asc / 2 + (S['line_h'] * (nl - 1) if ch['band'] == 'lower' else 0)
+    _TILES[k] = (img, tw / 2, ay)
+    return _TILES[k]
+
+
+def band_y(p, ch):
+    return ch['y'] if ch.get('y') else p['cfg']['bands'][ch['band']]
+
+
+def state(p, n):
+    """What the layer shows on frame n: (chunk, active word index, scale) or None."""
+    for ch in p['visible']:
+        if ch['f0'] <= n < ch['f1']:
+            a = max(i for i, w in enumerate(ch['words']) if w['f0'] <= n or i == 0)
+            k = n - ch['f0']; s = STYLE['pop'][k] if k < len(STYLE['pop']) else 1.0
+            return ch, a, s
+    return None
+
+
+def place(p, st):
+    """The state's RGBA image and its top-left in frame coordinates (scaled about the anchor)."""
+    ch, a, s = st
+    img, ax, ay = tile(ch, a)
+    if s != 1.0:
+        w2, h2 = max(1, round(img.width * s)), max(1, round(img.height * s))
+        img = img.convert('RGBa').resize((w2, h2), Image.LANCZOS).convert('RGBA'); ax, ay = ax * s, ay * s
+    return img, round(STYLE['cx'] - ax), round(band_y(p, ch) - ay)
+
+
+def ink_box(img, x, y):
+    """Bounding box (frame coords, inclusive-exclusive) of every pixel the state draws (alpha > 0)."""
+    bb = img.getchannel('A').getbbox()
+    return None if bb is None else (x + bb[0], y + bb[1], x + bb[2], y + bb[3])
+
+
+def layer_frame(p, n, cache={}):
+    """The overlay canvas (890 x 1260 RGBA bytes) for frame n."""
+    st = state(p, n)
+    cw, chh = CANVAS[2] - CANVAS[0], CANVAS[3] - CANVAS[1]
+    if st is None: return None
+    k = (p['short'], id(st[0]), st[1], st[2])
+    if cache.get('k') == k: return cache['v']
+    img, x, y = place(p, st)
+    can = Image.new('RGBA', (cw, chh), (0, 0, 0, 0)); can.paste(img, (x - CANVAS[0], y - CANVAS[1]))
+    cache['k'], cache['v'] = k, can.tobytes()
+    return cache['v']
+
+
+# ------------------------------------------------------------------ subtitles (sentence level, for upload)
+def sentences(p):
+    out, cur = [], []
+    for w in p['words']:
+        cur.append(w)
+        if re.search(r'[.?!]$', w['w']): out.append(cur); cur = []
+    if cur: out.append(cur)
+    res = []
+    for k, s in enumerate(out):
+        txt = ''
+        for w in s: txt += (w['w'] if not txt or txt.endswith('\u2014') else ' ' + w['w'])
+        txt = txt.replace("'", '\u2019')
+        t0 = s[0]['t0']; t1 = s[-1]['t1'] + STYLE['hold']
+        if k + 1 < len(out): t1 = min(t1, out[k + 1][0]['t0'] - 0.001)
+        res.append((t0, min(t1, p['frames'] / FPS), txt))
+    return res
+
+
+def write_subs(p):
+    short = p['short']; subs = sentences(p)
+    # the sentences must join back into each narration line's text exactly (apostrophes made typographic)
+    lines = json.load(open(P(short, 'audio', 'vo', 'lines.json')))['lines']
+    script = ' '.join(l['text'] for l in lines).replace("'", '\u2019').replace('\u2019', '\u2019')
+    joined = ' '.join(s[2] for s in subs)
+    assert joined == script.replace("'", '\u2019'), f'{short}: subtitle text differs from lines.json\n{joined}\n{script}'
+    def ts(t, sep): ms = int(round(t * 1000)); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}{sep}{ms % 1000:03d}'
+    srt = ''.join(f'{i + 1}\n{ts(a, ",")} --> {ts(b, ",")}\n{t}\n\n' for i, (a, b, t) in enumerate(subs))
+    vtt = 'WEBVTT\n\n' + ''.join(f'{ts(a, ".")} --> {ts(b, ".")}\n{t}\n\n' for a, b, t in subs)
+    for ext, s in (('srt', srt), ('vtt', vtt)):
+        open(P(short, 'out', f'{short}.{ext}'), 'w', encoding='utf-8').write(s)
+    return subs
+
+
+def cmd_plan(shorts):
+    for short in shorts:
+        p = plan(short)
+        print(f'== {short}: {len(p["words"])} words, {len(p["chunks"])} chunks ({len(p["visible"])} shown), {p["frames"]} frames')
+        for c in p['chunks']:
+            ws = c['words']; dur = (c['f1'] - c['f0']) / FPS
+            lines = ' / '.join(' '.join(ws[i]['text'] for i in ln) for ln in c['lines'])
+            print(f"  f{c['f0']:4d}-{c['f1']:4d} {tc(c['f0'])} {dur:4.2f}s {c['band']:6s} {lines}")
+        subs = write_subs(p)
+        print(f'  subtitles: {len(subs)} sentences -> {short}/out/{short}.srt, .vtt')
+        dump = [{'text': c['text'], 'band': c['band'], 'f0': c['f0'], 'f1': c['f1'], 't0': round(c['f0'] / FPS, 3),
+                 'words': [{'text': w['text'], 'f0': w['f0'], 't0': w['t0']} for w in c['words']]} for c in p['chunks']]
+        json.dump({'short': short, 'style': {k: v for k, v in STYLE.items() if k != 'font'}, 'chunks': dump},
+                  open(P(short, 'out', f'{short}_captions.json'), 'w'), indent=1)
+
+
+# ------------------------------------------------------------------ frames from a video
+def frames_of(src, want, scale=1.0):
+    """Yield (n, PIL RGB image) for the wanted frame numbers, decoding the file once."""
+    want = sorted(set(want)); i = 0
+    w2, h2 = int(W * scale), int(H * scale)
+    vf = ['-vf', f'scale={w2}:{h2}:flags=area'] if scale != 1.0 else []
+    pr = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', src, *vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    n = 0; sz = w2 * h2 * 3
+    while i < len(want):
+        b = pr.stdout.read(sz)
+        if len(b) < sz: break
+        if n == want[i]: yield n, Image.frombuffer('RGB', (w2, h2), b).copy(); i += 1
+        n += 1
+    pr.kill(); pr.wait()
+
+
+def composite(p, n, img):
+    st = state(p, n)
+    if st is None: return img
+    lay, x, y = place(p, st)
+    out = img.convert('RGBA'); out.alpha_composite(lay, (x, y)); return out.convert('RGB')
+
+
+# ------------------------------------------------------------------ contact sheet and board
+def _font_ui(size): return ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', size)
+
+
+def cmd_sheet(short, preview=False, src=None, out=None, scale=0.25, cols=8):
+    p = plan(short)
+    src = src or (P(short, 'out', f'{short}_part.mkv') if preview else P(short, 'out', f'{short}.mp4'))
+    out = out or P(short, 'out', f'{short}_captions_sheet{"_preview" if preview else ""}.jpg')
+    items = []                                                              # (frame, chunk)
+    for c in p['visible']: items.append((min(c['f0'] + len(STYLE['pop']), c['f1'] - 1), c))
+    cw, chh = int(W * scale), int(H * scale); lab = 46
+    rows = (len(items) + cols - 1) // cols
+    sheet = Image.new('RGB', (cols * cw, 70 + rows * (chh + lab)), (24, 22, 28))
+    d = ImageDraw.Draw(sheet); f1, f2 = _font_ui(22), _font_ui(15)
+    d.text((10, 10), f'{short}: every caption chunk at its first full frame ({"preview over the lossless picture" if preview else os.path.basename(src)}); '
+                     f'magenta = text-safe box x 60-950, y 240-1500; red = button rail', fill=(240, 240, 240), font=f1)
+    got = dict(frames_of(src, [f for f, _ in items]))
+    for k, (f, c) in enumerate(items):
+        im = got[f]
+        if preview: im = composite(p, f, im)
+        dd = ImageDraw.Draw(im)
+        dd.rectangle([SAFE['x0'], SAFE['y0'], SAFE['x1'], SAFE['y1']], outline=(255, 0, 255), width=4)
+        dd.rectangle([SAFE['rail_x'], SAFE['rail_y'], W - 1, H - 421], outline=(255, 40, 40), width=4)
+        im = im.resize((cw, chh), Image.LANCZOS)
+        x, y = (k % cols) * cw, 70 + (k // cols) * (chh + lab)
+        sheet.paste(im, (x, y))
+        d.text((x + 6, y + chh + 3), f'{k + 1:02d} {tc(f)} f{f} {c["band"]}', fill=(255, 220, 120), font=f2)
+        d.text((x + 6, y + chh + 22), c['text'][:34], fill=(235, 235, 235), font=f2)
+    sheet.save(out, quality=86); print('sheet', os.path.relpath(out, SH), sheet.size, len(items), 'chunks')
+    return out
+
+
+BOARD = {   # frames for the style board: (seconds, note); the last of each row is the busy one
+    'short01': [(1.6, 'opening line, lower band under the guard\'s face'), (11.3, 'source card up top, caption low'),
+                (36.3, 'lacing: upper band keeps hands and shoes clear'), (24.1, 'busy: cards up top, the guard\'s deal mid-frame')],
+    'short02': [(0.65, 'opening line over the crowded month'), (15.6, 'the board: source card up top'),
+                (33.3, 'card shot: upper band (the card is not word for word)'), (6.0, 'busy: Future Sam\'s one look to camera')],
+    'short03': [(0.9, 'the stare: caption under the eyes'), (16.0, 'examiner: source card and tag up top'),
+                (40.4, 'conversation: caption on the bodies, faces clear'), (24.6, 'busy: gaze screen, Sam\'s face lower left')],
+}
+
+
+def cmd_board(out, shorts=('short01', 'short02', 'short03')):
+    sc = 0.42; cw, chh = int(W * sc), int(H * sc); lab = 40; zoom_w = 700
+    rows = []
+    for short in shorts:
+        p = plan(short); want = [fr(t) for t, _ in BOARD[short]]
+        got = dict(frames_of(P(short, 'out', f'{short}_part.mkv'), want))
+        cells = []
+        for (t, note), f in zip(BOARD[short], want):
+            im = composite(p, f, got[f]); st = state(p, f)
+            cells.append((im, f, note, st))
+        rows.append((short, cells))
+    width = 4 * cw + zoom_w + 50
+    hdr = 150
+    board = Image.new('RGB', (width, hdr + len(rows) * (chh + lab + 50)), (24, 22, 28))
+    d = ImageDraw.Draw(board)
+    S = STYLE
+    d.text((20, 16), 'Brain Dose Shorts 01-03: caption style board (captions over the current pictures)', fill=(250, 246, 236), font=_font_ui(34))
+    d.text((20, 64), f'Lato Black {S["size"]} px, sentence case; paper #FAF6EC, spoken word ochre #D8A84E; ink outline #1B1820 {S["stroke"]} px, round joins; '
+                     f'soft ink shadow {S["shadow"]["dy"]} px down, blur {S["shadow"]["blur"]}, {int(S["shadow"]["alpha"] * 100)} %', fill=(220, 220, 220), font=_font_ui(20))
+    d.text((20, 94), f'1-3 words a chunk, one line; pop in {S["pop"][0]} -> {S["pop"][1]} -> 1.0 over 3 frames; centre x {S["cx"]}; '
+                     f'magenta = text-safe box (x 60-950, y 240-1500), red = button rail. Right column: one caption at 100 %.', fill=(220, 220, 220), font=_font_ui(20))
+    for r, (short, cells) in enumerate(rows):
+        y = hdr + r * (chh + lab + 50)
+        d.text((20, y), short, fill=(255, 220, 120), font=_font_ui(26))
+        for k, (im, f, note, st) in enumerate(cells):
+            g = im.copy(); dd = ImageDraw.Draw(g)
+            dd.rectangle([SAFE['x0'], SAFE['y0'], SAFE['x1'], SAFE['y1']], outline=(255, 0, 255), width=3)
+            dd.rectangle([SAFE['rail_x'], SAFE['rail_y'], W - 1, H - 421], outline=(255, 40, 40), width=3)
+            x = 20 + k * (cw + 10)
+            board.paste(g.resize((cw, chh), Image.LANCZOS), (x, y + 36))
+            d.text((x, y + 40 + chh), f'{tc(f)} f{f}  {note}', fill=(230, 230, 230), font=_font_ui(15))
+        # zoom: the first cell's caption at 100 %
+        im, f, note, st = cells[0]
+        if st:
+            img, x0, y0 = place(plan(short), st)
+            bx = ink_box(img, x0, y0)
+            cx0 = max(0, (bx[0] + bx[2]) // 2 - zoom_w // 2); cy0 = max(0, (bx[1] + bx[3]) // 2 - 150)
+            z = im.crop((cx0, cy0, cx0 + zoom_w, cy0 + 300))
+            board.paste(z, (20 + 4 * (cw + 10) + 10, y + 36))
+            d.text((20 + 4 * (cw + 10) + 10, y + 342), f'100 %: {tc(f)} f{f}', fill=(230, 230, 230), font=_font_ui(15))
+    board.save(out, quality=88); print('board', out, board.size)
+
+
+# ------------------------------------------------------------------ render
+def md5_stream(f, sel):
+    return subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-map', f'0:{sel}:0', '-c', 'copy', '-f', 'md5', '-'],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
+def cmd_render(short):
+    p = plan(short); write_subs(p)
+    out_dir = P(short, 'out'); part = os.path.join(out_dir, f'{short}_part.mkv')
+    cleans = [os.path.join(out_dir, c) for c in SHORTS[short]['clean']]
+    for c in cleans:
+        if not os.path.exists(c): sys.exit(f'missing {os.path.relpath(c, SH)}: the uncaptioned delivery must be kept as the clean file first')
+    nf = p['frames']
+    tmp = os.path.join(SCRATCH, f'{short}_captioned_picture.mp4')
+    vf = (f'[0:v]settb=1/{FPS},setpts=N[m];[1:v]settb=1/{FPS},setpts=N[o];'
+          f'[m][o]overlay=x={CANVAS[0]}:y={CANVAS[1]}:format=gbrp:alpha=straight:eof_action=pass:repeatlast=0,'
+          f'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]')
+    enc = [a for a in DELIVERY if a is not None]
+    enc = enc[enc.index('-c:v'):]
+    cw, chh = CANVAS[2] - CANVAS[0], CANVAS[3] - CANVAS[1]
+    cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', part, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{cw}x{chh}', '-framerate', str(FPS), '-i', '-',
+           '-filter_complex', vf, '-map', '[v]', '-frames:v', str(nf), *enc, tmp]
+    print('render', short, nf, 'frames ->', tmp, flush=True)
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    empty = bytes(cw * chh * 4)
+    for n in range(nf):
+        b = layer_frame(p, n)
+        pr.stdin.write(b if b is not None else empty)
+    pr.stdin.close()
+    if pr.wait(): sys.exit('ffmpeg failed')
+    for c, o in zip(cleans, SHORTS[short]['out']):
+        dst = os.path.join(out_dir, o); t2 = dst[:-4] + '.mux_tmp.mp4'
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', tmp, '-i', c, '-map', '0:v:0', '-map', '1:a:0', '-c', 'copy',
+                        '-movflags', '+faststart', t2], check=True)
+        assert md5_stream(t2, 'a') == md5_stream(c, 'a'), 'audio stream changed in the mux'
+        assert md5_stream(t2, 'v') == md5_stream(tmp, 'v'), 'video stream changed in the mux'
+        os.replace(t2, dst); print('  wrote', os.path.relpath(dst, SH), 'video from', os.path.basename(part), '+ AAC copied from', os.path.basename(c))
+    os.remove(tmp)
+
+
+# ------------------------------------------------------------------ checks
+def probe(f):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries',
+                        'stream=index,codec_type,codec_name,profile,pix_fmt,width,height,r_frame_rate,nb_read_packets,duration,'
+                        'color_space,color_primaries,color_transfer,color_range,sample_rate,channels:format=duration',
+                        '-of', 'json', f], capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def loudness(f):
+    r = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', f, '-map', '0:a:0', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    tail = r.stderr[r.stderr.rfind('Summary:'):]
+    i = float(re.search(r'I:\s+(-?[\d.]+) LUFS', tail).group(1)); tp = float(re.search(r'Peak:\s+(-?[\d.]+) dBFS', tail).group(1))
+    return i, tp
+
+
+def layer_checks(p):
+    """Every distinct caption state: its drawn box inside the safe area, and only paper/ochre/ink (and their mixes)."""
+    seen = {}; boxes = []; bad = []
+    pal = np.array([STYLE['paper'], STYLE['ochre']], float); ink = np.array(STYLE['ink'], float)
+    worst = {k: 1e9 for k in BANNED}; off_family = 0; npx = 0
+    for n in range(p['frames']):
+        st = state(p, n)
+        if st is None: continue
+        k = (id(st[0]), st[1], st[2])
+        if k in seen: continue
+        img, x, y = place(p, st); bx = ink_box(img, x, y); seen[k] = bx; boxes.append((n, st[0]['text'], bx))
+        if bx[0] < SAFE['x0'] or bx[2] > SAFE['x1'] or bx[1] < SAFE['y0'] or bx[3] > SAFE['y1'] or (bx[2] > SAFE['rail_x'] and bx[3] > SAFE['rail_y']):
+            bad.append((n, st[0]['text'], bx))
+        a = np.asarray(img, float); m = a[..., 3] > 0; c = a[..., :3][m]; npx += len(c)
+        for name, col in BANNED.items(): worst[name] = min(worst[name], float(np.sqrt(((c - np.array(col)) ** 2).sum(1)).min()))
+        # distance of each colour to the segments ink-paper and ink-ochre (antialiasing makes only these mixes)
+        dmin = np.full(len(c), 1e9)
+        for q in pal:
+            v = q - ink; t = np.clip(((c - ink) @ v) / (v @ v), 0, 1)
+            dmin = np.minimum(dmin, np.sqrt(((c - (ink + t[:, None] * v)) ** 2).sum(1)))
+        off_family += int((dmin > 3.0).sum())
+    ext = (min(b[2][0] for b in boxes), min(b[2][1] for b in boxes), max(b[2][2] for b in boxes), max(b[2][3] for b in boxes)) if boxes else None
+    return {'states': len(seen), 'extent': ext, 'outside': bad, 'banned_min_rgb_distance': {k: round(v, 1) for k, v in worst.items()},
+            'pixels': npx, 'pixels_off_paper_ochre_ink_mixes': off_family}
+
+
+def sync_check(p, out_mp4):
+    """Decode the captioned file and the lossless picture side by side: the caption must be present on exactly the planned frames."""
+    sc = 0.25; w2, h2 = int(W * sc), int(H * sc); sz = w2 * h2 * 3
+    a = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', out_mp4, '-vf', f'scale={w2}:{h2}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    b = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', P(p['short'], 'out', f'{p["short"]}_part.mkv'), '-vf', f'scale={w2}:{h2}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    miss = []; n = 0; outside = 0
+    y0, y1, x0, x1 = int(SAFE['y0'] * sc), int(SAFE['y1'] * sc), int(SAFE['x0'] * sc), int(SAFE['x1'] * sc)
+    while True:
+        ba, bb = a.stdout.read(sz), b.stdout.read(sz)
+        if len(ba) < sz or len(bb) < sz: break
+        da = np.abs(np.frombuffer(ba, np.uint8).reshape(h2, w2, 3).astype(int) - np.frombuffer(bb, np.uint8).reshape(h2, w2, 3).astype(int)).max(2)
+        inside = (da[y0:y1, x0:x1] > 48).sum(); tot = (da > 48).sum(); outside = max(outside, int(tot - inside))
+        has = inside > 40; want = state(p, n) is not None
+        if has != want: miss.append(n)
+        n += 1
+    a.kill(); b.kill()
+    return {'frames_compared': n, 'frames_where_presence_differs_from_plan': miss[:20], 'count': len(miss), 'max_changed_px_outside_safe_box_at_quarter_scale': outside}
+
+
+def cmd_check(short):
+    p = plan(short); res = {'short': short}
+    lc = layer_checks(p); res['layer'] = lc
+    print(f'== {short}: {lc["states"]} caption states; drawn extent x {lc["extent"][0]}-{lc["extent"][2]}, y {lc["extent"][1]}-{lc["extent"][3]}; '
+          f'outside safe area: {len(lc["outside"])}; colours off the paper/ochre/ink mixes: {lc["pixels_off_paper_ochre_ink_mixes"]} of {lc["pixels"]} px')
+    print('   nearest any caption pixel comes to a banned colour (RGB distance):', lc['banned_min_rgb_distance'])
+    pic = probe(P(short, 'out', f'{short}_part.mkv'))
+    for c, o in zip(SHORTS[short]['clean'], SHORTS[short]['out']):
+        f, cf = P(short, 'out', o), P(short, 'out', c)
+        pr = probe(f); v = [s for s in pr['streams'] if s['codec_type'] == 'video'][0]; au = [s for s in pr['streams'] if s['codec_type'] == 'audio'][0]
+        cv = [s for s in probe(cf)['streams'] if s['codec_type'] == 'video'][0]
+        r = {'file': o, 'frames': int(v['nb_read_packets']), 'want_frames': p['frames'], 'video_s': float(v['duration']), 'clean_video_s': float(cv['duration']),
+             'format_s': float(pr['format']['duration']), 'codec': f"{v['codec_name']} {v['profile']} {v['pix_fmt']} {v['width']}x{v['height']} {v['r_frame_rate']}",
+             'tags': f"{v.get('color_space')}/{v.get('color_primaries')}/{v.get('color_transfer')}/{v.get('color_range')}",
+             'audio': f"{au['codec_name']} {au['sample_rate']} Hz {au['channels']} ch {float(au['duration']):.3f} s"}
+        r['audio_md5'] = md5_stream(f, 'a'); r['clean_audio_md5'] = md5_stream(cf, 'a'); r['audio_identical'] = r['audio_md5'] == r['clean_audio_md5']
+        r['loudness'] = loudness(f); r['clean_loudness'] = loudness(cf)
+        ok = (r['frames'] == p['frames'] and abs(r['video_s'] - p['frames'] / FPS) < 1e-3 and r['tags'] == 'bt709/bt709/bt709/tv'
+              and r['codec'].startswith('h264 High yuv420p 1080x1920 24/1') and r['audio_identical'] and r['loudness'] == r['clean_loudness']
+              and r['loudness'][1] <= -2.0 and abs(r['loudness'][0] + 14.0) <= 0.05)
+        r['ok'] = ok; res.setdefault('files', []).append(r)
+        print(f"   {o}: {r['frames']}/{p['frames']} frames, {r['video_s']:.3f} s (clean {r['clean_video_s']:.3f}); {r['codec']}; {r['tags']}; {r['audio']}")
+        print(f"      audio {r['audio_md5']} == clean {r['audio_identical']}; {r['loudness'][0]} LUFS, {r['loudness'][1]} dBTP (clean {r['clean_loudness']}) -> {'OK' if ok else 'FAIL'}")
+    sc = sync_check(p, P(short, 'out', SHORTS[short]['out'][0])); res['sync'] = sc
+    print(f"   sync: {sc['frames_compared']} frames compared with the lossless picture; caption presence differs from the plan on {sc['count']} "
+          f"{sc['frames_where_presence_differs_from_plan']}; changed pixels outside the safe box: {sc['max_changed_px_outside_safe_box_at_quarter_scale']}")
+    json.dump(res, open(P(short, 'out', f'{short}_captions_check.json'), 'w'), indent=1, default=str)
+    return res
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a: sys.exit(__doc__)
+    cmd, rest = a[0], [x for x in a[1:] if not x.startswith('--')]
+    if cmd == 'plan': cmd_plan(rest or list(SHORTS))
+    elif cmd == 'sheet':
+        for s in rest or list(SHORTS): cmd_sheet(s, preview='--preview' in a)
+    elif cmd == 'board': cmd_board(rest[0] if rest else os.path.join(SCRATCH, 'captions_board.jpg'))
+    elif cmd == 'render':
+        for s in rest or list(SHORTS): cmd_render(s)
+    elif cmd == 'check':
+        for s in rest or list(SHORTS): cmd_check(s)
+    else: sys.exit(__doc__)

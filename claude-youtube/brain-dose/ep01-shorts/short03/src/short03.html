@@ -176,7 +176,20 @@ function bug(g, x, y, s, o) {
 // ===================================================================================== marks
 // conversation two-shot (TWO1, TWO2, the FACE close-ups): waist-up, a touch bigger than Cast's default marks
 const CONV = { scale: 2.8, sam: [262, 1470], partner: [872, 1470] };
-const samMark = o => Object.assign({ anchor: 'waist', x: CONV.sam[0], y: CONV.sam[1], scale: CONV.scale, facing: 1 }, o);
+// Sam's near (front) arm hangs from the shoulder seam. The kit's hanging hands bend the elbow back, which swings the cream
+// upper sleeve from the front shoulder diagonally across the navy vest (a sling; a shawl in the close-ups). The elbow goes
+// straight under the shoulder (k, arm lengths) and the forearm keeps the hand's direction from there (each half .5).
+const SLEEVE_K = [.03, .49];
+function sleeveFix(o) {
+  const def = POPP._POSES[o.pose], key = def && def.keys[o.drawing || 0];
+  if (!key) return o;
+  const q = Object.assign({}, key.aF || {}, (o.mod && o.mod.aF) || {});
+  if (!q.h || q.at || q.tb || q.k || q.kn || q.ft || q.tk || q.fl || q.z === 'back') return o;
+  const d = [q.h[0] - SLEEVE_K[0], q.h[1] - SLEEVE_K[1]], n = Math.hypot(d[0], d[1]) || 1;
+  const h = [SLEEVE_K[0] + d[0] / n * .5, SLEEVE_K[1] + d[1] / n * .5];
+  return Object.assign({}, o, { mod: Object.assign({}, o.mod || {}, { aF: Object.assign({}, (o.mod && o.mod.aF) || {}, { k: SLEEVE_K, h }) }) });
+}
+const samMark = o => sleeveFix(Object.assign({ anchor: 'waist', x: CONV.sam[0], y: CONV.sam[1], scale: CONV.scale, facing: 1 }, o));
 const partMark = o => Object.assign({ anchor: 'waist', x: CONV.partner[0], y: CONV.partner[1], scale: CONV.scale, facing: -1 }, o);
 // Sam's bubble: home (where 323 lands), lost (upper left, fully in frame, tail toward his head), near (released, empty)
 const BUB = { x: 430, y: 480, w: 380, h: 250, rot: 0 };
@@ -374,12 +387,14 @@ function shotFACE(t, g, back) {
 }
 
 // ---- the pupil wall
+const WALL_EYES = { s: .78, gap: 400 };
 function shotWALL(t, g) {
   const res = KW.pupilWall(g, { t }), A = res.anchors;
   // the looming eye above (the partner's), turning toward the pupils when they peek
   const look = on(t, T.duck2) ? [-.1, .75] : on(t, T.peek) ? [-.05, .55] : [.35, .2];
   const blink = [1, 2, 1][dr(t, T.duck) - 3] || 0;
-  KP.giantEyes(g, A.eye.x, A.eye.y, .95, { n: 1, look, lid: on(t, T.duck2) ? .12 : 0, blink, dilate: .4 });
+  // the partner's stare from the opening (the same pair, brows and all), so it never reads as Sam's eye with its pupil in
+  KP.giantEyes(g, A.eye.x, A.eye.y, WALL_EYES.s, { n: 2, gap: WALL_EYES.gap, look, lid: on(t, T.duck2) ? .12 : 0, blink, dilate: .4, brows: true });
   // the pupils: run in from the right along the ground, behind the wall; peek over the top; duck again
   const k = dr(t, T.wall), runN = Math.max(2, D12(T.duck) - D12(T.wall)), bs = 2.6;
   for (const i of [0, 1]) {
@@ -396,7 +411,11 @@ function shotWALL(t, g) {
 
 // ---- the examiner set: Cast's default marks (seats 300 / 800, scale 1.3), framed by a push
 const SEATS = { sam: { x: 300, y: 1330 }, ex: { x: 800, y: 1330 } };
-const EX_TABLE = { top: 1230 };   // Sets' examiner table top (the kit hooks' default too)
+// Sets' examiner table top (the kit hooks' default too); depth .92 foreshortens the thighs (and the table reach) so the
+// two pairs of knees part by about 40 px, and SEAT_FEET tucks the feet back under each chair so the shoes never meet
+const EX_TABLE = { top: 1230, depth: .92 };
+const SEAT_FEET = { lF: { f: [.24, 0] }, lB: { f: [.30, 0] } };
+const seatLegs = o => Object.assign(o, { mod: Object.assign({}, o.mod || {}, SEAT_FEET) });
 const EX_AIMS = { show: [620, 880], stack: [900, 1228], pile: [560, 1228] };
 const CARD_LV = [1, 2, 4];   // card 1 easy, card 2 harder, card 3 hardest ("?" and density only)
 const examTrack = track([
@@ -434,10 +453,11 @@ function shotEXAM(t, g) {
   const lw = LW / cam.k;
   const set = KW.examiner(g, { t, lw });
   // Sets' table top: Cast's seated keys rest each pair of forearms on its own side of it (no hands meeting mid-table)
-  const so = Object.assign({ seat: SEATS.sam, table: EX_TABLE, scale: 1.3, facing: 1, lw }, samExam(t));
+  const so = seatLegs(Object.assign({ seat: SEATS.sam, table: EX_TABLE, scale: 1.3, facing: 1, lw }, samExam(t)));
   const lv = CARD_LV[cardNow(t)];
   const eo = Object.assign({ seat: SEATS.ex, table: EX_TABLE, scale: 1.3, facing: -1, lw, aims: EX_AIMS,
     holdF: (gg, a) => { const c = a.card; KW.questionCard(gg, c.x, c.y, c.w / 300, { level: lv, rot: c.rot || 0, lw }); } }, examTrack(t));
+  seatLegs(eo);
   fig(g, 'sam', so); fig(g, 'examiner', eo);
   set.front(g);
   fig(g, 'sam', Object.assign({ layer: 'table' }, so)); fig(g, 'examiner', Object.assign({ layer: 'table' }, eo));
@@ -463,8 +483,8 @@ function shotCMP(t, g) {
   KW.gazeScreen(g, SCREEN.x, SCREEN.y, SCREEN.s, { t, select: sel, lw });
   // Sam in the foreground, lower left, head up toward the screen (eyes on it; a blink every few seconds)
   const bl = ((dr(t, T.cmp) + 7) % 40) < 1;
-  fig(g, 'sam', { anchor: 'waist', x: CMP_SAM.x, y: CMP_SAM.y, scale: CMP_SAM.scale, facing: 1, pose: 's03_sam_listen', drawing: 0, lw,
-    mod: { head: { tilt: -14 } }, expr: bl ? 'sleepy' : 'neutral', gaze: bl ? null : [.75, -.75] });
+  fig(g, 'sam', sleeveFix({ anchor: 'waist', x: CMP_SAM.x, y: CMP_SAM.y, scale: CMP_SAM.scale, facing: 1, pose: 's03_sam_listen', drawing: 0, lw,
+    mod: { head: { tilt: -14 } }, expr: bl ? 'sleepy' : 'neutral', gaze: bl ? null : [.75, -.75] }));
   g.restore();
   // the tag wipes off before the push so the growing monitor never sits behind text mid-read; the card stays on top
   research(g, t, { src: 2, srcT: T.src2, tag: 'reconstruction', tagT: -1, tagOff: T.tagOff });
@@ -473,7 +493,7 @@ function shotCMP(t, g) {
 // ---- the office inside Sam's head (a metaphor, never anatomy)
 // Framed 90 px lower than the set's own layout and the hatch nudged 50 px down, so the hatch clears source [2] + the
 // tag (frame y 420 vs the tag's 392) and the tray beat stays above the bottom chrome (hands and cards < y 1500).
-const OFF_SHIFT = 90, HATCH = { x0: 300, x1: 780, y0: 330, y1: 390 };
+const OFF_SHIFT = 90, HATCH = { x0: 300, x1: 780, y0: 360, y1: 420 };   // frame y 450-510: clear of the source card (to 410)
 const OFF_CAM = { k: 1, px: 540, py: 960 - OFF_SHIFT, fx: 540, fy: 960 };
 const EYES_O = { s: 1.0, gap: 460, dy: -40 };
 const CLERK_S = .48;
@@ -486,7 +506,7 @@ function shotOFFICE(t, g) {
     g.save(); g.beginPath(); g.arc(540, 960, r, 0, 7); g.clip(); officeScene(t, g); g.restore();
     g.save(); g.strokeStyle = C.line; g.lineWidth = LW * 1.4; g.beginPath(); g.arc(540, 960, r, 0, 7); g.stroke(); g.restore();
   } else officeScene(t, g);
-  research(g, t, { src: 2, srcT: -1, tag: 'metaphor', tagT: T.office + 5 / 12 });
+  research(g, t, { src: 2, srcT: -1, tag: 'metaphor', tagT: T.office + 5 / 12, tagBeside: true });
 }
 const DR_A = 3, DR_C = 15;   // clerk A works cabinet 0's bottom drawer, clerk C cabinet 3's
 const clerkA = track([
@@ -555,21 +575,29 @@ function officeScene(t, g) {
 }
 
 // ---- source cards and tags (world kit: BDR's own look, the script's text exactly), top-left in the text-safe box
+// The card sits 60 px under the top chrome (y 300, not 252) and 1.15x with the journal on its own line (BDR's Shorts
+// stack): the citation reads at 30 px (about 11 pt on a phone) and card [1] still ends inside x 950.
+const SRC = { x: 60, y: 300, s: 1.15, gap: 12 };
 function research(g, t, o) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  g.translate(SRC.x, SRC.y); g.scale(SRC.s, SRC.s); g.translate(-SRC.x, -SRC.y);
   const st = o.srcT < 0 ? null : t - o.srcT;
-  if (st == null || st >= 0) KW.sourceCard(g, o.src, 60, 252, st == null ? {} : { t: st });
+  const card = KW.sourceCard(off(), o.src, SRC.x, SRC.y, { stack: true });   // the whole card's box (card units)
+  if (st == null || st >= 0) KW.sourceCard(g, o.src, SRC.x, SRC.y, Object.assign({ stack: true }, st == null ? {} : { t: st }));
   // ILLUSTRATIVE RECONSTRUCTION solid cream (it sits over set lines in the examiner push); CONCEPTUAL METAPHOR outline
   const look = o.tag === 'reconstruction' ? { kind: 'solid', ink: C.ink } : {};
   const tagO = Object.assign(look, o.tagT < 0 ? {} : { t: t - o.tagT });
+  // the tag under the card, or beside it (the office: its ceiling hatch is under the card)
+  const tb = o.tag ? KW.tag(off(), o.tag, 0, 0, Object.assign({}, look)) : null;
+  const tx = o.tagBeside ? card.x + card.w + 16 : SRC.x, ty = o.tagBeside ? card.y + card.h / 2 : card.y + card.h + SRC.gap + (tb ? tb.h / 2 : 0);
   // tagOff: a stepped wipe back into the left margin (2/3, 1/3, gone), the card's wipe-on in reverse
   const vis = o.tagOff == null ? 1 : 1 - prog(t, o.tagOff, 2);
   if (o.tag && vis > 0 && (o.tagT < 0 || t >= o.tagT)) {
     if (vis < 1) {
-      const box = KW.tag(off(), o.tag, 60, 372, Object.assign({}, tagO));
+      const box = KW.tag(off(), o.tag, tx, ty, Object.assign({}, tagO));
       g.beginPath(); g.rect(0, 0, box.x + (box.w + 8) * vis, 1920); g.clip();
     }
-    KW.tag(g, o.tag, 60, 372, tagO);
+    KW.tag(g, o.tag, tx, ty, tagO);
   }
   g.restore();
 }
