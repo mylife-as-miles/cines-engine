@@ -103,12 +103,12 @@
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: 600, zoom: 1.15 });
           const r = MON.street(c, { gate: false }), L = c.anchor('street', 'left', [560, 990, 1]);
+          c.setFront('street', { view: 'houses' });   // the window frames and shutters belong to the houses, behind the pavement
           const wk = FILM.walk(t, T.smiles - 0.2, T.strangers - 0.2, 420, 760, { s: L.s });
           MON.monday(c, { x: wk.x, y: L.y, s: L.s, face: 1, pose: wk.moving ? 'walk' : 'wave', walk: wk.walk, expr: 'heroic', look: [0.6, 0], glow: 0.7, phase: t * 1.4 });
           const ws = FILM.walk(t, T.smiles - 0.2, T.strangers - 0.3, 1500, 1260, { s: L.s }), jolt = Math.sin(seg(t, T.strangers - 0.15, T.strangers + 0.25) * Math.PI) * 30;
           c.fig('stranger', { x: ws.x, y: L.y, s: L.s, face: -1, pose: ws.moving ? 'walk' : (t > T.strangers + 0.5 ? 'hand_chest' : 'stand'), walk: ws.walk, dy: -jolt, expr: t < T.strangers - 0.15 ? 'neutral' : t < T.strangers + 0.5 ? 'surprised' : 'delighted', look: [-0.5, 0] });
           if (t > T.strangers + 0.5) GFX.heart(c.g, ws.x - 40, L.y - 900 * L.s, 0.9 * ease.outBack(seg(t, T.strangers + 0.5, T.strangers + 0.8), 2));
-          c.setFront('street', { view: 'houses' });
         } },
       { at: T.legendAt, name: '"Monday you is a legend": on a plinth, gleaming; the LEGEND plate', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 500 },
         draw(c) {

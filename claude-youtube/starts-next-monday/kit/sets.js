@@ -7746,8 +7746,9 @@
   // SETS.arrivals(g, x, y, s, o) or (g, o): a split-flap ARRIVALS board hanging on two cables. Columns of flap tiles (64 px letters, caps 46 px
   // tall: it reads on a phone): who (12 tiles), time (9), status (13): o.cols [12, 9, 13] keeps one width at every appearance (1740 px at
   // scale 1, centre default (960, 360)). o.rows [{who, time, status, from (the status it flips from; '' = blank), strike 0..1 (a red marker
-  // line through the time: MON struck), count (POSTPONED x40: the number flips, a fraction is the next one arriving), spin (true: the time
-  // flaps never settle, with o.time), blink (true by default for NOW ...: the status pulses), color}] MONDAY YOU first (gold), then fillers
+  // line through the time: MON struck), count (POSTPONED x40: the number flips, a fraction is the next one arriving), spin (true, or steps
+  // per second, default 1.25: the time keeps flipping on through the Mondays to come, MON 05:00, MON 14DEC, MON 21DEC..., with o.time;
+  // each holds a moment so a still reads; spinList to change them), blink (true by default for NOW ...: the status pulses), color}] MONDAY YOU first (gold), then fillers
   // (default NEW YEAR YOU CANCELLED, SUMMER BODY DELAYED, TIDY YOU ON HOLD). o.flip 0..1, or an array per row: the status cells flip from
   // row.from to row.status (each tile runs through a few seeded letters, left to right; deterministic from the value). o.boot 0..1 (default
   // 1): every cell flips in from blank (the clatter of the entrance). o.reason ('DUE TO MONDAY'): the remark line under the first row (always
@@ -7786,15 +7787,16 @@
   function arrChar(seed, i, k) { const r = rng((seed * 977 + i * 61 + k * 13) >>> 0); r(); return ARR_FLAPS[Math.floor(r() * ARR_FLAPS.length)]; }
   // a cell of n tiles flipping from the string `from` to `to` as u runs 0..1. o: {seed, colFrom, colTo, direct (one flap, no letters run
   // through: a counter), stagger, spin (flaps per second: never settles), time}
+  // the Mondays to come, in the airline date style (no month/day order to misread), for a time cell that keeps flipping: MON 05:00, then
+  // MON 14DEC, MON 21DEC ... (from 14 December, the first Monday after the episode's Tuesday; no Date: a month table)
+  const ARR_MONDAYS = (() => { const M = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], N = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], out = ['MON 05:00'];
+    let d = 14, m = 11; for (let i = 0; i < 40; i++) { out.push('MON ' + String(d).padStart(2, '0') + M[m]); d += 7; if (d > N[m]) { d -= N[m]; m = (m + 1) % 12; } } return out; })();
   function arrCell(g, x, y, n, from, to, u, o) {
     const pitch = ARR.TW + ARR.GAP;
     for (let i = 0; i < n; i++) {
       const tx = x + i * pitch, a = from[i] || ' ', b = to[i] || ' ';
       let pa = b, pb = b, ph = 1, ca = o.colTo, cb = o.colTo;
-      if (o.spin && b !== ' ') {
-        const tt = (o.time || 0) * o.spin + i * 0.37 + (o.seed % 7) * 0.11, k = Math.floor(tt);
-        pa = arrChar(o.seed, i, k); pb = arrChar(o.seed, i, k + 1); ph = (tt - k) * 1.6;
-      } else if (a !== b && u < 1) {
+      if (a !== b && u < 1) {
         const R = rng((o.seed * 131 + i * 17 + 7) >>> 0); R();
         const d0 = (o.stagger == null ? 0.36 : o.stagger) * (n > 1 ? i / (n - 1) : 0) + R() * 0.05, L = o.direct ? 0.5 : 0.58, v = clamp((u - d0) / L);
         if (v <= 0) { pa = pb = a; cb = o.colFrom; }
@@ -7851,7 +7853,11 @@
       const seed = 11 + i * 7;
       // who and time: steady, flipping in from blank with the boot
       arrCell(g, cx0, yy, cols[0], pad('', cols[0]), pad(r.who, cols[0]), boot, { seed, colFrom: P.text, colTo: first ? P.gold : P.dim });
-      arrCell(g, cx1, yy, cols[1], pad('', cols[1]), pad(r.time, cols[1]), boot, { seed: seed + 1, colFrom: P.text, colTo: P.text, spin: r.spin ? (r.spin === true ? 7 : r.spin) : 0, time });
+      const sp = r.spin ? (r.spin === true ? 1.25 : +r.spin) : 0;
+      if (sp && boot >= 1) {   // spin: the time keeps flipping on through the Mondays to come; each date holds a moment, so a still reads
+        const list = r.spinList || ARR_MONDAYS, tt = Math.max(0, time) * sp, j = Math.floor(tt), L = list.length;
+        arrCell(g, cx1, yy, cols[1], pad(list[j % L], cols[1]), pad(list[(j + 1) % L], cols[1]), clamp((tt - j) / 0.45), { seed: seed + 1, colFrom: P.text, colTo: P.text, direct: true, stagger: 0.3 });
+      } else arrCell(g, cx1, yy, cols[1], pad('', cols[1]), pad(r.time, cols[1]), boot, { seed: seed + 1, colFrom: P.text, colTo: P.text });
       // status: from -> status with the flip (and the boot); a count flips its digits
       let sFrom = r.from == null ? r.status : r.from, sTo = r.status, u = r.from == null ? 1 : flipOf(i), direct = false;
       if (r.count != null) {

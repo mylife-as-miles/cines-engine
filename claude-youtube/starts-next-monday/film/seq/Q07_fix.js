@@ -67,11 +67,12 @@
       { at: T.notFit, name: '"Not get fit. Put your shoes on and walk to the gate.": the street; you walk to the front gate and touch it', in: MON.WIPE,
         draw(c) {
           const t = c.t; c.camera({ x: 960, y: 560, zoom: 1.1 });
-          const r = MON.street(c, {}), gt = MON.gate(), L = c.anchor('street', 'left', [420, 990, 1]);
-          const wk = FILM.walk(t, T.shoesOn + 0.2, T.gate - 0.1, 360, gt.x - 220, { s: L.s });
+          MON.street(c, {});
+          // out of the front door and along the garden path to the gate (the kit's path; the stand-in walks straight)
+          const wk = FILM.walk(t, T.shoesOn + 0.2, T.gate - 0.1, 0, 1000, { s: 0.85 }), p = MON.gatePath(c, 0.05 + 0.77 * wk.u);
           const touch = t > T.gate;
-          MON.you(c, { x: wk.x, y: L.y, s: L.s, face: 1, pose: wk.moving ? 'walk' : touch ? 'touch_gate' : 'stand', walk: wk.walk, expr: touch ? 'proud' : 'firm', look: [0.6, 0], turn: 0.2 });
-          c.setFront('street', { view: 'houses' });
+          MON.you(c, { x: p.x, y: p.y, s: p.s, face: 1, pose: wk.moving ? 'walk' : touch ? 'touch_gate' : 'stand', walk: wk.walk, expr: touch ? 'proud' : 'firm', look: [0.6, 0], turn: 0.2 });
+          c.setFront('street', { gate: true });
         } },
       { at: T.two, name: '"Two, start ugly.": step 2', in: MON.WIPE,
         draw(c) { const t = c.t; YC.ground(c, 'mint'); MON.card(c, 'stepCard', Object.assign({ x: 960, y: 540, scale: 0.8, k: seg(t, T.two, T.two + 0.3), lit: 1, time: t }, STEPS[1])); } },
@@ -105,12 +106,12 @@
         } },
       { at: T.see, name: '"See, you just started and nothing exploded.": by the gate you brace for a blast; nothing; one leaf drifts down', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 520 },
         draw(c) {
-          const t = c.t; c.camera({ x: 1000, y: 580, zoom: 1.35 });
-          MON.street(c, {}); const gt = MON.gate(), L = c.anchor('street', 'left', [420, 990, 1]);
+          const t = c.t; c.camera({ x: 1120, y: 540, zoom: 1.2 });
+          MON.street(c, {}); const p = MON.gatePath(c, 0.82);
           const brace = t > T.started - 0.1 && t < T.exploded + 0.6;
-          MON.you(c, { x: gt.x - 240, y: L.y, s: L.s, face: 1, pose: brace ? 'brace' : 'stand', expr: brace ? 'squeeze' : t > T.exploded ? 'puzzled' : 'neutral', look: t > T.exploded + 0.6 ? [0.3, -0.8] : [0, 0], tremble: brace ? 1.2 : 0 });
-          c.setFront('street', { view: 'houses' });
-          const lu = seg(t, T.exploded, T.next); if (lu > 0) MON.prop(c.g, 'leaf', gt.x - 120 + Math.sin(lu * 9) * 90, lerp(300, 960, lu), 0.9, { a: Math.sin(lu * 9) * 0.8 });
+          MON.you(c, { x: p.x, y: p.y, s: p.s, face: 1, pose: brace ? 'brace' : 'stand', expr: brace ? 'squeeze' : t > T.exploded ? 'puzzled' : 'neutral', look: t > T.exploded + 0.6 ? [0.3, -0.8] : [0, 0], tremble: brace ? 1.2 : 0 });
+          c.setFront('street', { gate: true });
+          const lu = seg(t, T.exploded, T.next); if (lu > 0) MON.prop(c.g, 'leaf', p.x + 60 + Math.sin(lu * 9) * 90, lerp(240, p.y - 40, lu), 0.9, { a: Math.sin(lu * 9) * 0.8 });
         } },
     ],
   });

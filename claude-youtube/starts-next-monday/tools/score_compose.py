@@ -711,11 +711,19 @@ for b in S5.bars(GUARD - 0.5):
 # "Perfect Monday is just fear in a nicer outfit.": tender. The grand, rolled, with a cello under it
 FIX = on('So here is the fix')
 tl = FIX - FEAR
-for k, (c, n) in enumerate([('Abadd9', 'Ab2'), ('Eb/G', 'G2'), ('Fm7', 'F2'), ('Bbsus', 'Bb2')]):
+# (earshot heard the first version, minor chords rolled slowly, as a sad solo piano: now major, with a soft pulse of
+# eighths and a celesta line falling home above the voice)
+CH['Fm9'] = (5, [5, 8, 0, 3, 7])
+for k, (c, n, cel) in enumerate([('Abadd9', 'Ab2', 'G5'), ('Eb/G', 'G2', 'F5'), ('Fm9', 'F2', 'Eb5'),
+                                  ('Bbsus', 'Bb2', 'D5')]):
     t = FEAR + k * tl / 4
-    rolled('piano', t, tl / 4 + 0.3, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Eb5')[:4], 0.22, roll=0.06,
+    rolled('piano', t, tl / 4 + 0.3, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Eb5')[:4], 0.2, roll=0.06,
            release=0.8, pan=0.05, send=0.3)
-    s('cello', t, tl / 4 - 0.02, n, 0.46, attack=0.25, release=0.7, gain_db=-1, pan=-0.2, send=0.3, lp_hz=2600)
+    for j in range(1, 4):
+        for x in tones(c, 'Eb4', 'Bb4')[:2]:
+            s('piano', t + j * tl / 16, tl / 16 - 0.03, x, 0.12, release=0.2, pan=0.05, send=0.3, exact=True)
+    s('cello', t, tl / 4 - 0.02, n, 0.44, attack=0.25, release=0.7, gain_db=-1, pan=-0.2, send=0.3, lp_hz=2600)
+    g('celesta', CELESTA, t + 0.05, tl / 4 - 0.1, cel, 46, exact=True)
 s('piano', FEAR + 3 * tl / 4 + tl / 8, tl / 8, 'Ab4', 0.2, release=0.6, send=0.3, exact=True)   # sus4 -> 3: Bb7
 
 # ======================================================================================================================
@@ -791,7 +799,7 @@ for k, n in enumerate(['Ab2', 'Bb2', 'C3', 'D3']):
     s('cello', S7b.t(0) + k * S7b.bar / 2, S7b.bar / 2 - 0.02, n, 0.3 + 0.04 * k, attack=0.2, release=0.4,
       gain_db=-3, pan=-0.2, send=0.25, lp_hz=2600)
 lick('brass', HORN, FIN_A + 0.06, [(0.0, min(1.0, FIN_B - FIN_A - 0.15), n, 60) for n in ['Ab3', 'C4', 'Eb4']])
-cym_swell(S7b.t(S7b.n - 1, 4), HERO - 0.03, 10, 70)
+cym_swell(S7b.t(S7b.n - 1, 8), HERO - 0.03, 8, 46)
 
 # ======================================================================================================================
 # 8  THE HERO, AND THE CLOSING PHRASE on its own E-flat chord on the end screen
@@ -800,12 +808,13 @@ FINAL = round(TOTAL - 5.0, 3)
 S8 = grid('8 the hero and the close', HERO, FINAL, 104, swing=0.08)
 P8 = ['Eb', 'Ab/Eb', 'Eb', 'Ab', 'Cm', 'Bb', ('Ab', 'Bb')]
 # the arrival on "The hero": a warm E-flat, the grand, the cello and the bass (no brass over the words)
-rolled('piano', HERO, S8.bar * 2, ['Eb1', 'Eb2', 'Bb2', 'G3', 'Bb3', 'Eb4'], 0.40, roll=0.035, release=1.0, send=0.3)
+rolled('piano', HERO, S8.bar * 2, ['Eb2', 'Bb2', 'G3', 'Bb3', 'Eb4', 'G4'], 0.36, roll=0.035, release=1.0, send=0.3)
 s('cello', HERO, S8.bar * 2 - 0.1, 'Eb2', 0.42, attack=0.15, release=0.8, gain_db=-2, pan=-0.2, send=0.25, lp_hz=2600)
-g('bass', ABASS, HERO, S8.bar - 0.05, 'Eb2', 90, exact=True)
+g('bass', ABASS, HERO, S8.bar - 0.05, 'Eb2', 74, exact=True)
 g('bass', ABASS, S8.t(1), S8.bar - 0.05, 'Eb2', 76)
 rolled('piano', S8.t(1), S8.bar, ['Ab2', 'C3', 'Eb3', 'Ab3', 'C4'], 0.26, roll=0.04, release=0.8, send=0.3)
-dr(HERO, SPLASH, 50, exact=True)
+dr(HERO, SPLASH, 40, exact=True)
+lick('kalimba', KALIMBA, HERO + 0.1, [(k * 0.12, 0.9, n, 58) for k, n in enumerate(['Bb5', 'Eb6', 'G6'])])
 # in the breath after "started first": the horns sing the hero home
 a, b = pause_after('whoever started first')
 lick('brass', HORN, a + 0.05, [(0.0, 0.3, 'G4', 78), (0.32, 0.3, 'Ab4', 80), (0.64, min(0.7, b - a - 0.75), 'Bb4', 84)])

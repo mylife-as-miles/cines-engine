@@ -49,7 +49,7 @@
       { at: T.finally - 0.3, name: '"Finally,": Monday you, warm, says it (his mouth moves)', in: 'cut', push: { from: 1.0, to: 1.05, x: 760, y: 360 },
         draw(c) {
           const t = c.t; c.camera({ x: MX + 140, y: 420, zoom: 2.1 });
-          MON.hall(c, { carpet: 1, doors: 1, board: { rows: MON.boardRows('arrived') } });
+          MON.hall(c, { carpet: 1, doors: 1, board: false });   // no board cut by the top of the close-up
           MON.monday(c, { x: MX, y: FY, s: ahS(FY) * 0.95, face: 1, pose: 'stand', hold: 'suitcase', expr: 'warm', talk: FIN, look: [0.6, 0], turn: 0.3, glow: 1, nod: FILM.nod(t, [FIN[1] + 0.2]) * 0.3 });
           MON.hallFront(c, {});
         } },

@@ -617,6 +617,12 @@
     g.restore();
   }
   MON.gate = () => MON._gate || MON.GATE;
+  // a point on the front-garden path (the kit's gate set: u 0 the door step, 1 the gate) in world px; the stand-in walks straight
+  MON.gatePath = function (c, u) {
+    const r = c.sets && c.sets.street;
+    if (r && r.pathAt && r.toScreen) { const p = r.pathAt(u), o0 = r.toScreen(0, 0), z = r.zoom || 1; return { x: (p.x - o0.x) / z, y: (p.y - o0.y) / z, s: p.s / z }; }
+    const L = c.anchor('street', 'left', [420, 990, 1]), gt = MON.gate(); return { x: lerp(360, gt.x - 220, u), y: L.y, s: L.s };
+  };
 
   // ================================================================ cards: the kit's, else the stand-ins (drawn in the current transform)
   MON.card = function (c, name, o) { return MON.raw(c.g, name, Object.assign({}, o || {}), c.t); };

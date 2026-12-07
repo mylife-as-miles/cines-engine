@@ -155,7 +155,7 @@
      dotted outline of the silhouette with a faint ghost inside: the IMAGINARY gag; opts.dotColor); opts.unzip 0..1 (the zip runs down to
      0.8, then the jacket parts: Fear inside, peeking at 0.5, waving at 1; opts.fearPose, fearExpr; Monday you's face keeps its smile).
      brain: a small brain with arms and legs (about 0.45 of the hero at the same scale), very calm and half-lidded, in a teal cardigan and
-     slippers; opts.tone 'rose' (default) | 'nude' | 'caramel' | 'raspberry' | 'candy' | {c, sh, hi, fold, brow}; opts.outfit 'cardigan' |
+     slippers; opts.tone 'nude' (default) | 'caramel' | 'rose' | 'raspberry' | 'candy' | {c, sh, hi, fold, brow}; opts.outfit 'cardigan' |
      'bodyguard' (black suit, sunglasses, earpiece; also 'brain.bodyguard'); holding (or hold) 'mug' | 'sip'; poses stand, wave, nod (phase),
      tuck (both hands on a duvet), arms_wide; expr (default 'calm'), mouth (talk), blink, look, lookAt, turn, glasses 'reading', alpha, tint.
      fear: small, shy, nervous, lavender (about 0.3 of the hero); pose 'stand' | 'wave' (phase); expr 'nervous' (default) | 'shy' | 'scared'
@@ -3644,7 +3644,7 @@
     // option C: the sharp executive
     cSuit: '#2E495A', cSuitSh: '#233A48', cShoe: '#4E3222',
     // the brain: pink, in a soft teal cardigan (your colour) and slippers; the bodyguard in a black suit
-    brain: '#DC8E9D', brainSh: '#C27483', brainHi: '#EEB8C2', brainFold: '#9C5265', brainBrow: '#5A2A38',   // = BRAIN_TONES.rose (the default tone)
+    brain: '#DDAE8F', brainSh: '#C38E72', brainHi: '#F4D9C6', brainFold: '#935A40', brainBrow: '#5C3826',   // = BRAIN_TONES.nude (the default tone)
     brainCard: '#62A6AF', brainCardSh: '#4D9099', brainRib: '#4D9099', brainButton: '#FFF2D6', slipper: '#B4563F', slipperSh: '#97452F', slipperFluff: '#FFF3E4',
     guard: '#2B2D33', guardSh: '#1E2025', guardShirt: '#FFFFFF', shades: '#1A1B20', earWire: '#E9EDF0',
     // Fear: lavender, only on Fear
@@ -3967,16 +3967,16 @@
   // = the ground between the feet, y down; s = 1: 360 px tall. The face sits low on the front of the brain, the cardigan round its lower part.
   // POV.figure(g, 'brain', {x, y, scale, facing, outfit: 'cardigan' | 'bodyguard', pose: stand | wave | nod | tuck | arms_wide, holding (or hold):
   //   'mug' | 'sip', expr (default 'calm'), mouth (talk), blink, look, lookAt, turn, nod, phase, glasses: 'reading', tint, shadow, alpha, lw})
-  // the brain's tone (opts.tone): fill, shadow, highlight, fold lines, brows. Two nudes and two deeper pinks; 'rose' is the default
-  // (it reads as "a brain" at phone size, clear of the hero's cream skin and of Fear's lavender). 'candy': the first pink. Or pass {c, sh, hi, fold, brow}.
+  // the brain's tone (opts.tone): fill, shadow (also the band inside the outline that keeps it apart from the hero's cream skin), highlight,
+  // fold lines, brows. Two nudes and two deeper pinks; 'nude' is the default (the author's pick). 'candy': the first pink. Or pass {c, sh, hi, fold, brow}.
   const BRAIN_TONES = {
-    nude: { c: '#DDAE8F', sh: '#C69276', hi: '#EFD0BB', fold: '#A46F55', brow: '#5C3826' },
+    nude: { c: '#DDAE8F', sh: '#C38E72', hi: '#F4D9C6', fold: '#935A40', brow: '#5C3826' },
     caramel: { c: '#C78D66', sh: '#AC7352', hi: '#DFB08F', fold: '#86523A', brow: '#4A2B1C' },
     rose: { c: '#DC8E9D', sh: '#C27483', hi: '#EEB8C2', fold: '#9C5265', brow: '#5A2A38' },
     raspberry: { c: '#C56A80', sh: '#A9546A', hi: '#DE99A9', fold: '#82364B', brow: '#4A1E2C' },
     candy: { c: '#F3A9B9', sh: '#DE8BA1', hi: '#FBD3DC', fold: '#C9708A', brow: '#6E3346' },
   };
-  const BRAIN_TONE_DEFAULT = 'rose';
+  const BRAIN_TONE_DEFAULT = 'nude';
   function brainTone(t) { return t && typeof t === 'object' ? Object.assign({}, BRAIN_TONES[BRAIN_TONE_DEFAULT], t) : BRAIN_TONES[t] || BRAIN_TONES[BRAIN_TONE_DEFAULT]; }
   const BRN = { cy: -232, rx: 150, ry: 128, hipY: -100, sh: 138, shY: -178, up: 60, fo: 54, arm: 30, fy: -246, R: 90 };
   let BRAIN_PATH = null;
@@ -3991,11 +3991,17 @@
     }
     return (BRAIN_PATH = spl(pts, true, 0.95));
   }
-  const BRAIN_FOLDS = [   // the gyri: squiggles on the crown and the sides, clear of the face
-    [[-20, -346], [-30, -326], [-14, -310], [-26, -294]], [[22, -348], [34, -330], [18, -312], [30, -298]],
-    [[-122, -300], [-96, -312], [-70, -298], [-52, -320], [-40, -340]], [[118, -302], [92, -314], [70, -300], [54, -322], [44, -342]],
-    [[-142, -246], [-120, -256], [-112, -236], [-96, -248]], [[140, -246], [120, -258], [112, -238], [98, -250]],
-    [[-100, -334], [-84, -346], [-66, -340]], [[98, -336], [82, -348], [66, -342]], [[-146, -206], [-128, -214], [-122, -196]], [[146, -206], [128, -214], [122, -196]],
+  const BRAIN_FOLDS = [   // the sulci: meandering curves over each hemisphere's crown and down its sides, clear of the face
+    [[-12, -350], [-26, -342], [-34, -352], [-50, -344], [-60, -354], [-74, -348]],
+    [[-10, -322], [-26, -330], [-40, -318], [-56, -326], [-72, -314], [-90, -322], [-100, -340], [-116, -332]],
+    [[-84, -298], [-100, -306], [-116, -294], [-134, -302], [-144, -288]],
+    [[-148, -264], [-132, -272], [-120, -258], [-132, -246], [-120, -232], [-138, -222]],
+    [[-96, -350], [-112, -344], [-124, -322], [-140, -316]],
+    [[14, -346], [28, -354], [40, -340], [56, -350], [70, -340], [82, -352]],
+    [[12, -318], [30, -326], [44, -312], [62, -320], [76, -306], [96, -314], [106, -332], [124, -326]],
+    [[86, -296], [104, -302], [118, -290], [138, -298], [148, -284]],
+    [[150, -260], [134, -268], [122, -254], [136, -242], [124, -228], [140, -218]],
+    [[100, -352], [114, -340], [132, -330]],
   ];
   const BRAIN_POSES = {
     stand: o => ({ armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [156, -90], bend: 1, hand: 'relax', hrot: -0.1 } }),
@@ -4052,10 +4058,11 @@
     fs(g, body, F.skinC, 0);
     g.save(); g.clip(body);
     g.fillStyle = c(TN.sh); g.fill(ell(-BRN.rx - 40, BRN.cy + 10, 78, 160)); g.fill(ell(BRN.rx * 0.1, BRN.cy + BRN.ry + 34, 190, 60));
-    g.fillStyle = c(TN.hi); g.fill(ell(78, -322, 26, 11, -0.5)); g.fill(ell(110, -296, 12, 7, -0.9));
-    // the fissure and the folds
-    polyline(g, quadPts([0, -356], [-6, -332], [2, -306], 6), ld * 1.05, c(TN.fold));
-    BRAIN_FOLDS.forEach(fp => strokeP(g, spl(fp, false), ld * 1.05, c(TN.fold)));
+    strokeP(g, body, 18, c(TN.sh));   // a shadow band just inside the outline: the brain stays apart from cream skin and pale walls
+    g.fillStyle = c(TN.hi); g.fill(ell(76, -324, 30, 12, -0.5)); g.fill(ell(112, -298, 12, 7, -0.9));
+    // the central fissure and the sulci
+    strokeP(g, spl([[0, -364], [-4, -344], [3, -324], [-1, -300]], false), lw * 1.1, c(TN.fold));
+    BRAIN_FOLDS.forEach(fp => strokeP(g, spl(fp, false), lw * 0.82, c(TN.fold)));
     // the cardigan (or the bodyguard's jacket) round the lower part: a V neck, buttons (or a shirt and tie), a ribbed hem
     const nk = new Path2D(); nk.moveTo(-200, -206); nk.quadraticCurveTo(-70, -192, -30, -184); nk.lineTo(0, -152); nk.lineTo(30, -184); nk.quadraticCurveTo(70, -192, 200, -206); nk.lineTo(200, 40); nk.lineTo(-200, 40); nk.closePath();
     fs(g, nk, card, 0); g.save(); g.clip(nk); g.fillStyle = cardSh; g.fill(ell(-BRN.rx - 30, -120, 70, 120)); g.restore();

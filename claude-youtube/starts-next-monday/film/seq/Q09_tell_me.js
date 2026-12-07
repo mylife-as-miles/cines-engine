@@ -28,8 +28,8 @@
       { at: T.drop, name: '"Drop it below, I am collecting them": comment cards drop into the jar labelled NEXT MONDAY', in: MON.WIPE,
         draw(c) {
           const t = c.t; MON.softLiving(c, 'evening', 0.45, 12);
-          MON.card(c, 'commentJar', { x: 1220, y: 540, scale: 0.9, k: seg(t, T.drop, T.drop + 0.3), n: clamp((t - T.drop - 0.3) / 0.6, 0, 4), label: 'NEXT\nMONDAY', comment: 'learning guitar', name: '@viewer', time: t });
-          MON.you(c, { x: 480, y: 1000, s: 0.95, face: 1, pose: t > T.collecting ? 'thumbs_up' : 'point', expr: 'happy', look: [0.6, -0.1], turn: 0.25 });
+          MON.card(c, 'commentJar', { x: 1200, y: 560, scale: 0.79, k: seg(t, T.drop, T.drop + 0.3), n: clamp((t - T.drop - 0.3) / 0.6, 0, 4), label: 'NEXT\nMONDAY', comment: 'learning guitar', name: '@viewer', time: t });
+          MON.you(c, { x: 300, y: 1000, s: 0.92, face: 1, pose: t > T.collecting ? 'thumbs_up' : 'point', expr: 'happy', look: [0.6, -0.1], turn: 0.25 });
         } },
       { at: T.see, name: '"See you in the next one": you wave', in: 'cut',
         draw(c) {

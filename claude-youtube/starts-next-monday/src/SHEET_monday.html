@@ -131,10 +131,10 @@ function drawTones(g, W, H, K) {
   band(0, H, '#F4EFE6', '');
   g.fillStyle = INK; g.font = `900 36px ${F}`; g.textAlign = 'left'; g.fillText("THE BRAIN'S TONE (opts.tone): two nudes, two deeper pinks · scale 0.6, and at phone size (0.2) below", 40, 56);
   const base = 600, T = POV.FEATURES && POV.CAST ? null : null; void T;
-  const tones = [['nude', 'NUDE', 'warm beige-tan'], ['caramel', 'CARAMEL', 'deeper caramel-nude'], ['rose', 'ROSE (default)', 'dusty rose'], ['raspberry', 'RASPBERRY', 'muted raspberry-rose']];
-  const HEX = { nude: '#DDAE8F · #C69276 · fold #A46F55', caramel: '#C78D66 · #AC7352 · fold #86523A', rose: '#DC8E9D · #C27483 · fold #9C5265', raspberry: '#C56A80 · #A9546A · fold #82364B' };
+  const tones = [['nude', 'NUDE (default)', 'warm beige-tan'], ['caramel', 'CARAMEL', 'deeper caramel-nude'], ['rose', 'ROSE', 'dusty rose'], ['raspberry', 'RASPBERRY', 'muted raspberry-rose']];
+  const HEX = { nude: '#DDAE8F · #C38E72 · fold #935A40', caramel: '#C78D66 · #AC7352 · fold #86523A', rose: '#DC8E9D · #C27483 · fold #9C5265', raspberry: '#C56A80 · #A9546A · fold #82364B' };
   fig('hero', { x: 140, y: base, expr: 'neutral' }); label('THE HERO', 140, base + 50, 'skin #FCEBCB');
-  tones.forEach(([k, l, sub], i) => { const x = 420 + i * 330; if (k === 'rose') { g.fillStyle = '#FBF3E3'; g.fillRect(x - 160, 90, 320, 610); }
+  tones.forEach(([k, l, sub], i) => { const x = 420 + i * 330; if (k === 'nude') { g.fillStyle = '#FBF3E3'; g.fillRect(x - 160, 90, 320, 610); }
     fig('brain', { x, y: base, holding: 'mug', tone: k, t: 0.4 }); label(l, x, base + 50, sub + '\n' + HEX[k]); });
   fig('fear', { x: 1800, y: base }); label('FEAR', 1800, base + 50, 'lavender #BBA6E4');
   // phone size: the same at a third of the scale
@@ -142,5 +142,8 @@ function drawTones(g, W, H, K) {
   fig('hero', { x: 200, y: y2, scale: 0.2, shadow: null });
   tones.forEach(([k], i) => fig('brain', { x: 300 + i * 90, y: y2, scale: 0.2, holding: 'mug', tone: k, shadow: null }));
   fig('fear', { x: 680, y: y2, scale: 0.2, shadow: null });
+  g.fillStyle = 'rgba(28,28,28,0.6)'; g.font = `800 20px ${F}`; g.fillText('SHARING A SHOT (nude, overlapping the hero)', 860, y2 - 80);
+  fig('hero', { x: 1000, y: y2, scale: 0.2, shadow: null, expr: 'neutral' }); fig('brain', { x: 1036, y: y2, scale: 0.2, holding: 'mug', shadow: null });
+  fig('hero', { x: 1300, y: y2 + 20, scale: 0.42, shadow: null, expr: 'neutral' }); fig('brain', { x: 1380, y: y2 + 20, scale: 0.42, holding: 'sip', shadow: null });
 }
 </script>
