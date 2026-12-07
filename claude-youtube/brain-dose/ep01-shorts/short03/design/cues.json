@@ -4,8 +4,8 @@
  "fps": 24,
  "width": 1080,
  "height": 1920,
- "frames": 1152,
- "duration": 48,
+ "frames": 1124,
+ "duration": 46.833,
  "vo": "audio/vo/words.json",
  "provisional": false,
  "clock": "Short clock: t = 0 is the first frame = 0.000 s of short03 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
@@ -599,16 +599,16 @@
   },
   {
    "id": "s03.end.recog",
-   "t": 46.167,
-   "frame": 1108,
+   "t": 46,
+   "frame": 1104,
    "kind": "sync",
    "what": "a tiny beat of recognition (her small nod, his closed smile)",
    "x": 700
   },
   {
    "id": "s03.end.cut",
-   "t": 48,
-   "frame": 1152,
+   "t": 46.833,
+   "frame": 1124,
    "kind": "cut",
    "what": "hard cut: end of the Short (no bumper)",
    "x": 540
@@ -670,9 +670,9 @@
   "pullIn": 40,
   "turnBack": 40.75,
   "snap": 45.667,
-  "recog": 46.167,
-  "end": 48,
-  "frames": 1152
+  "recog": 46,
+  "end": 46.833,
+  "frames": 1124
  },
  "hold": {
   "after_question": 1.84,

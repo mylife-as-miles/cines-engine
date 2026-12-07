@@ -522,16 +522,18 @@ function heldLaces(g, info, tt, k) {   // Look B's: the two ends from the shoe's
 }
 
 // ------------------------------------------------------------------ E: the guard beside the crown jewels (the museum, forest)
-// the rig blinks on drawing fr when (fr + seed * 7) % 43 == 0 (the guard's seed 97): one slow blink in the closing hold,
-// 2.42 s after the hat fix (drawing 29), so the last tableau is not a frozen frame
-const BLINK_E = (((9 - 29) % 43) + 43) % 43;
+// the rig blinks on drawing fr = floor(t * 12) when (fr + seed * 7) % 43 == 0 (the guard's seed 97). Once hat_fix_v2 has
+// settled (its last drawing holds), its clock is advanced so that one blink falls 2.42 s after the hat fix (drawing 29):
+// the closing tableau is not a frozen frame. The drawing itself does not change.
+const HAT_LEN = plen('hat_fix_v2') / 24, BLINK_E = ((((9 - 29) % 43) + 43) % 43) / 12;
+const hatClock = tl => tl < HAT_LEN ? tl : tl + BLINK_E;
 function shotE(t, g) {
   const jewels = kit('jewelsInCase');
   const M = POPW.museum(g, { portrait: true, x: 0, y: 0, scale: 1, lw: 2.75, shoes: false, shoeGlass: 0, plaques: false, lights: true, t: fl12(t) });
   const A = M.anchors, v = A.vitrines.find(x => x.item === 'shoes') || A.vitrines[0];
   if (jewels) WS.jewelsInCase(g, M, { lw: 2.75 }); else S01.standin(g, 'crown jewels', v.x - 120, v.y - 150, 240, 150);
   const hat = t >= B.hat;
-  figure(g, 'guard', { x: v.x + 250, y: A.guard.y, scale: S * 1.32, facing: -1, pose: hat ? 'hat_fix_v2' : 'guard_stand', t: hat ? t - B.hat : t, expr: 'proud', offset: hat ? BLINK_E : 0 }, { x: 0, y: 0, scale: 1 });
+  figure(g, 'guard', { x: v.x + 250, y: A.guard.y, scale: S * 1.32, facing: -1, pose: hat ? 'hat_fix_v2' : 'guard_stand', t: hat ? hatClock(t - B.hat) : t, expr: 'proud' }, { x: 0, y: 0, scale: 1 });
   if (M.front) M.front();
 }
 
