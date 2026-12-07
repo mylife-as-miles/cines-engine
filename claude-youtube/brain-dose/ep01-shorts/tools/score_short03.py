@@ -47,6 +47,10 @@ CANDS = {
     'kalimba_tick': {'lead': ('pluck/kalimba_soft', -6.0, 0.10, 0, 1.6), 'pulse': ('tick/wood', -17.0, -0.12, 0, 0.2),
                      'bass': ('note/pluck_bass', -9.0, 0.0, 0, 0.6),
                      'why': 'the thumb piano over a dry wooden tick on every quaver (the clock of the stare, kept going)'},
+    'kalimba_xtilt': {'lead': ('pluck/kalimba_soft', -6.0, 0.10, 0, 1.6), 'pulse': ('note/wood_block', -15.0, -0.12, 0, 0.25),
+                      'bass': ('note/pluck_bass', -9.0, 0.0, 0, 0.6), 'tilt_lead': ('note/xylophone', -10.0, 0.18, 12, 0.5),
+                      'why': 'the kalimba candidate, but the stuck figure under the office turns to a dry, brittle xylophone an '
+                             'octave up (the clerk between two word cards), then the thumb piano comes back with the clerks'},
 }
 
 # the figure, A dorian: (eighth-note slot in the bar, MIDI, velocity); A4 = 69
@@ -153,7 +157,8 @@ def render(cand, ev, meta):
     from scipy import signal
     N = int(round(meta['frames_s'] * SR)); y = np.zeros((N, 2))
     for e in ev:
-        snd, gdb, pan, octv, ring = CANDS[cand][e['part']]
+        C = CANDS[cand]
+        snd, gdb, pan, octv, ring = C['tilt_lead'] if (e['part'] == 'lead' and 'tilt_lead' in C and e['why'].startswith('the tilt')) else C[e['part']]
         x = note(snd, e['midi'] + octv, seed=1 + (e['midi'] % 3 if e['part'] == 'pulse' else 0))
         if e.get('cents'):                                                  # varispeed: flat by this much
             r = 2 ** (e['cents'] / 1200); x = np.interp(np.arange(0, len(x) - 1, r), np.arange(len(x)), x)
