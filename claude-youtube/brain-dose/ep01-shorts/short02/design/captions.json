@@ -3,10 +3,17 @@
  "note": "Burned-in captions (tools/captions.py). bands: the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y of their own, or hidden. Words are named text@t0 from audio/vo/words.json.",
  "bands": {
   "lower": 1395,
+  "mid": 905,
   "upper": 390
  },
  "default": "lower",
  "segments": [
+  {
+   "t0": 13.333,
+   "t1": 22.917,
+   "band": "mid",
+   "why": "shot BD, the board: his filled month below is the point of the shot, so the caption sits on the empty bottom row of Future Sam's month (ink y 853-984), clear of the lavender blocks, the lower calendar, tiny Sam, Future Sam and the source card"
+  },
   {
    "t0": 24.95,
    "t1": 25.9,
@@ -20,10 +27,10 @@
    "why": "shot C: the card WHAT WILL BE DIFFERENT THEN? fills the lower middle (not word for word: the voice says 'actually')"
   },
   {
-   "t0": 48.25,
+   "t0": 46.6,
    "t1": 55.0,
    "band": "upper",
-   "why": "from 'less exhausted': the catch (his knees give) and then the pile, the phone and the book fill the lower middle; the sky above is empty"
+   "why": "from 'a more organized': Future Sam has come down out of the upper band; the merge, the catch (his knees give) and then the pile, the phone and the book fill the lower middle; the sky above is empty"
   }
  ],
  "display": {},

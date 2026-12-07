@@ -8,16 +8,22 @@
  "default": "lower",
  "segments": [
   {
+   "t0": 0.0,
+   "t1": 1.25,
+   "band": "upper",
+   "why": "the hook: the guard's heel clicks (f2, f8) and landings (f4, f10) sit in the lower band, so 'Imagine needing' (f7-f30) goes up over the window; the lower band starts with 'permission', long before the form unrolls (from about 4.5 s)"
+  },
+  {
    "t0": 18.9,
    "t1": 20.6,
    "band": "hidden",
    "why": "THE SPECIALNESS SPIRAL appears on 'specialness' and shows the words being spoken"
   },
   {
-   "t0": 34.0,
+   "t0": 27.25,
    "t1": 46.25,
    "band": "upper",
-   "why": "from 'You don't have to': the lacing (hands and shoes low), the walk out in the shoes, then the guard beside the jewels in the lower band"
+   "why": "shot D from its cut (the guard on his stool at the dresser and the hands low: Tuesday circled, the case unlocked, the pair to the bench, the lacing) and shot E (the guard beside the jewels low): one band for both shots"
   }
  ],
  "display": {},
@@ -28,5 +34,12 @@
   "be@39.83",
   "the@44.04"
  ],
- "join_after": []
+ "join_after": [],
+ "subs": {
+  "break_after": [
+   "Berger@11.80",
+   "object@13.93"
+  ],
+  "why": "the 132-character Rifkin & Berger sentence reads best as who / what they found / the effect"
+ }
 }

@@ -3,7 +3,8 @@
 
 Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
 
-  python3 tools/captions.py plan   short01 [...]      chunks and timing table; writes out/shortNN.srt, .vtt, _captions.json
+  python3 tools/captions.py plan   short01 [...]      chunks and timing table; writes out/shortNN.srt, .vtt (sentence cues, split
+                                                      when over 84 characters or 6 s; two lines of 42 at most), _captions.json
   python3 tools/captions.py sheet  short01 [--preview] contact sheet of every chunk at its first full frame
                                                       (--preview composites over shortNN_part.mkv without encoding)
   python3 tools/captions.py board  OUT.jpg            style board: about four frames per Short, captions on the pictures
@@ -270,34 +271,103 @@ def layer_frame(p, n, cache={}):
     return cache['v']
 
 
-# ------------------------------------------------------------------ subtitles (sentence level, for upload)
+# ------------------------------------------------------------------ subtitles (for upload: sentences, split when long)
+# A cue is a sentence of the narration, unless it runs over max_chars or max_s: then it splits at its best phrase
+# boundaries (or where captions.json "subs": {"break_after": [...]} says). Every cue is one line, or two lines of about
+# `line` characters (up to line_max, at a cost). The text is the narration exactly, on the narration's word times.
+SUBS = {'max_chars': 84, 'max_s': 6.0, 'line': 42, 'line_max': 44, 'min_s': 1.2}
+STARTS = set('and but or that because while when than as in to for with by so if'.split())   # good words to open a cue or line
+PARTICLES = set('away down up out off back'.split())                                          # never strand one from its verb
+
+
+def wjoin(ws):
+    """The narration text of a run of words (no space after an em dash; apostrophes typographic)."""
+    txt = ''
+    for w in ws: txt += (w['w'] if not txt or txt.endswith('\u2014') else ' ' + w['w'])
+    return txt.replace("'", '\u2019')
+
+
+def bare(w): return w['w'].lower().strip(',.?!;:\u2014')
+
+
+def brk_cost(a, b):
+    """How poor a cue or line break between words a and b is: 0 after punctuation, more after a word that binds forward."""
+    if re.search(r'[,;:?!\u2014]$', a['w']): return 0.0
+    c = 1.0 + WEAK.get(bare(a), 0) + (1.5 if bare(b) in PARTICLES else 0)
+    return c - (0.6 if bare(b) in STARTS else 0)
+
+
+def wrap(ws, line):
+    """The best layout of a cue's words on one line, or on two lines of about `line` characters: (cost, [line words, ...])."""
+    over = lambda n: 0.0 if n <= line else (0.5 * (n - line) if n <= SUBS['line_max'] else math.inf)
+    if len(wjoin(ws)) <= line: return 0.0, [ws]
+    best = None
+    for i in range(1, len(ws)):
+        a, b = wjoin(ws[:i]), wjoin(ws[i:])
+        c = brk_cost(ws[i - 1], ws[i]) + abs(len(a) - len(b)) / 30 + over(len(a)) + over(len(b))
+        if c < math.inf and (best is None or c < best[0]): best = (c, [ws[:i], ws[i:]])
+    return best
+
+
+def split_sentence(ws, line):
+    """Least-cost split of one sentence into cues that each fit max_chars, max_s and two lines (None if none fits)."""
+    n = len(ws); best = [0.0] + [math.inf] * n; back = [None] * (n + 1)
+    for j in range(1, n + 1):
+        for i in range(j):
+            if best[i] == math.inf: continue
+            c = ws[i:j]; dur = c[-1]['t1'] + STYLE['hold'] - c[0]['t0']
+            if len(wjoin(c)) > SUBS['max_chars'] or dur > SUBS['max_s']: continue
+            wr = wrap(c, line)
+            if wr is None: continue
+            cost = 4.0 + wr[0] + (1.5 * brk_cost(ws[j - 1], ws[j]) if j < n else 0) + (1.5 if dur < SUBS['min_s'] else 0)
+            if best[i] + cost < best[j]: best[j] = best[i] + cost; back[j] = (i, wr[1])
+    if best[n] == math.inf: return None
+    out, j = [], n
+    while j > 0: i, lines = back[j]; out.append(lines); j = i
+    return out[::-1]
+
+
 def sentences(p):
-    out, cur = [], []
+    """The subtitle cues: [(t0, t1, [line text, ...], [words])], on the narration's word times."""
+    forced = set(p['cfg'].get('subs', {}).get('break_after', []))
+    keys = {key(w) for w in p['words']}
+    for k in forced:
+        if k not in keys: sys.exit(f'{p["short"]}/design/captions.json subs.break_after names {k!r}, which is not a word in words.json')
+    sents, cur = [], []
     for w in p['words']:
         cur.append(w)
-        if re.search(r'[.?!]$', w['w']): out.append(cur); cur = []
-    if cur: out.append(cur)
+        if re.search(r'[.?!]$', w['w']) or key(w) in forced: sents.append(cur); cur = []
+    if cur: sents.append(cur)
+    cues = []
+    for s in sents:
+        for line in (SUBS['line'], SUBS['line'] + 4, SUBS['line'] + 8):     # "about 42": relax only if nothing fits at all
+            parts = split_sentence(s, line)
+            if parts: break
+        assert parts, f'{p["short"]}: no subtitle layout fits: {wjoin(s)}'
+        cues += parts
     res = []
-    for k, s in enumerate(out):
-        txt = ''
-        for w in s: txt += (w['w'] if not txt or txt.endswith('\u2014') else ' ' + w['w'])
-        txt = txt.replace("'", '\u2019')
-        t0 = s[0]['t0']; t1 = s[-1]['t1'] + STYLE['hold']
-        if k + 1 < len(out): t1 = min(t1, out[k + 1][0]['t0'] - 0.001)
-        res.append((t0, min(t1, p['frames'] / FPS), txt))
+    for k, lines in enumerate(cues):
+        ws = [w for ln in lines for w in ln]
+        t0 = ws[0]['t0']; t1 = ws[-1]['t1'] + STYLE['hold']
+        if k + 1 < len(cues): t1 = min(t1, cues[k + 1][0][0]['t0'] - 0.001)
+        res.append((t0, min(t1, p['frames'] / FPS), [wjoin(ln) for ln in lines], ws))
     return res
 
 
 def write_subs(p):
     short = p['short']; subs = sentences(p)
-    # the sentences must join back into each narration line's text exactly (apostrophes made typographic)
+    # the cues must join back into the narration lines' text exactly (apostrophes made typographic)
     lines = json.load(open(P(short, 'audio', 'vo', 'lines.json')))['lines']
-    script = ' '.join(l['text'] for l in lines).replace("'", '\u2019').replace('\u2019', '\u2019')
-    joined = ' '.join(s[2] for s in subs)
-    assert joined == script.replace("'", '\u2019'), f'{short}: subtitle text differs from lines.json\n{joined}\n{script}'
+    script = ' '.join(l['text'] for l in lines).replace("'", '\u2019')
+    joined = wjoin([w for s in subs for w in s[3]])
+    assert joined == script, f'{short}: subtitle text differs from lines.json\n{joined}\n{script}'
+    for a, b, ls, ws in subs:
+        assert len(ls) <= 2 and len(' '.join(ls)) <= SUBS['max_chars'] + 1 and max(map(len, ls)) <= SUBS['line_max'] \
+            and ws[-1]['t1'] + STYLE['hold'] - ws[0]['t0'] <= SUBS['max_s'] + 1e-6, ls
     def ts(t, sep): ms = int(round(t * 1000)); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}{sep}{ms % 1000:03d}'
-    srt = ''.join(f'{i + 1}\n{ts(a, ",")} --> {ts(b, ",")}\n{t}\n\n' for i, (a, b, t) in enumerate(subs))
-    vtt = 'WEBVTT\n\n' + ''.join(f'{ts(a, ".")} --> {ts(b, ".")}\n{t}\n\n' for a, b, t in subs)
+    body = lambda ls: '\n'.join(ls)
+    srt = ''.join(f'{i + 1}\n{ts(a, ",")} --> {ts(b, ",")}\n{body(ls)}\n\n' for i, (a, b, ls, _) in enumerate(subs))
+    vtt = 'WEBVTT\n\n' + ''.join(f'{ts(a, ".")} --> {ts(b, ".")}\n{body(ls)}\n\n' for a, b, ls, _ in subs)
     for ext, s in (('srt', srt), ('vtt', vtt)):
         open(P(short, 'out', f'{short}.{ext}'), 'w', encoding='utf-8').write(s)
     return subs
@@ -312,7 +382,9 @@ def cmd_plan(shorts):
             lines = ' / '.join(' '.join(ws[i]['text'] for i in ln) for ln in c['lines'])
             print(f"  f{c['f0']:4d}-{c['f1']:4d} {tc(c['f0'])} {dur:4.2f}s {c['band']:6s} {lines}")
         subs = write_subs(p)
-        print(f'  subtitles: {len(subs)} sentences -> {short}/out/{short}.srt, .vtt')
+        print(f'  subtitles: {len(subs)} cues -> {short}/out/{short}.srt, .vtt')
+        for a, b, ls, ws in subs:
+            print(f'    {a:6.2f}-{b:6.2f} {b - a:4.2f}s {len(" ".join(ls)):3d}c  ' + ' | '.join(ls))
         dump = [{'text': c['text'], 'band': c['band'], 'f0': c['f0'], 'f1': c['f1'], 't0': round(c['f0'] / FPS, 3),
                  'words': [{'text': w['text'], 'f0': w['f0'], 't0': w['t0']} for w in c['words']]} for c in p['chunks']]
         json.dump({'short': short, 'style': {k: v for k, v in STYLE.items() if k != 'font'}, 'chunks': dump},

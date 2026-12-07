@@ -183,7 +183,7 @@ const CONV = { scale: 2.8, sam: [262, 1470], partner: [872, 1470] };
 // Sam's near (front) arm hangs from the shoulder seam. The kit's hanging hands bend the elbow back, which swings the cream
 // upper sleeve from the front shoulder diagonally across the navy vest (a sling; a shawl in the close-ups). The elbow goes
 // straight under the shoulder (k, arm lengths) and the forearm keeps the hand's direction from there (each half .5).
-const SLEEVE_K = [.03, .49], SLEEVE_HX = .22;
+const SLEEVE_K = [.03, .49], SLEEVE_HX = .08;
 function sleeveFix(o) {
   const def = POPP._POSES[o.pose], key = def && def.keys[o.drawing || 0];
   if (!key) return o;
@@ -191,7 +191,7 @@ function sleeveFix(o) {
   if (!q.h || q.at || q.tb || q.k || q.kn || q.ft || q.tk || q.fl || q.z === 'back') return o;
   const d = [q.h[0] - SLEEVE_K[0], q.h[1] - SLEEVE_K[1]], n = Math.hypot(d[0], d[1]) || 1;
   let h = [SLEEVE_K[0] + d[0] / n * .5, SLEEVE_K[1] + d[1] / n * .5];
-  // a raised gesture hand would now reach across the gap to her: it opens lower, at his side, no further forward than .22
+  // a raised gesture hand would now reach across the gap to her: it opens lower, at his side, no further forward than .08 (clear of her, even in the pushed-in first frames)
   if (h[0] > SLEEVE_HX) { const dx = SLEEVE_HX - SLEEVE_K[0]; h = [SLEEVE_HX, SLEEVE_K[1] + Math.sqrt(.25 - dx * dx)]; }
   return Object.assign({}, o, { mod: Object.assign({}, o.mod || {}, { aF: Object.assign({}, (o.mod && o.mod.aF) || {}, { k: SLEEVE_K, h }) }) });
 }
@@ -270,17 +270,19 @@ const samTWO1 = track([
   { t0: 0, pose: 's03_sam_listen', play: true },
   { t0: T.dots - 2 / 12, pose: 's03_sam_blank', play: true },      // about to answer, the jolt lands on T.dots
 ]);
-// the far hand's two in-betweens on the way down from the release (above his head) to his side: an arc out past the
-// ear, then out at shoulder height, so the arm never drops from over his head to his hip in one drawing
-const DROP_B1 = { h: [-.26, -.56], s: 'relax', b: 1, r: -70, z: 'back' }, DROP_B2 = { h: [-.40, -.14], s: 'relax', b: 1, r: -35, z: 'back' };
+// the far hand's two in-betweens on the way down from the release (above his head) to his side, so the arm never drops
+// from over his head to his hip in one drawing. Sam's far shoulder is about 120 px from the frame edge, so the elbow
+// leads down behind his back (k, arm lengths) instead of swinging out to the side: the hand passes the back of his
+// head, then hangs behind his back, then lands at his side. Everything stays in frame.
+const DROP_B1 = { h: [0, -.30], k: [-.06, .12], s: 'relax', b: 1, r: -150, z: 'back' }, DROP_B2 = { h: [-.10, .20], k: [-.06, -.02], s: 'relax', b: 1, r: -30, z: 'back' };
 const samTWO2 = track([
   { t0: T.conv, pose: 's03_sam_listen', play: true },
   { t0: T.aside, pose: 's03_sam_look_aside', play: true },
   { t0: T.reach, pose: 's03_sam_reach_bubble', seq: [0, 1] },     // the far hand up to the bubble, open
   { t0: T.grab, pose: 's03_sam_reach_bubble', d: 2 },              // grabs it (holds)
   { t0: T.pullIn, pose: 's03_sam_reach_bubble', seq: [3, 4, 4, 5] },      // the pull, in over his head, lets go
-  { t0: T.pullIn + 4 / 12, pose: 's03_sam_reach_bubble', d: 6, o: { mod: { aB: DROP_B1 } } },   // the hand arcs down past his ear
-  { t0: T.pullIn + 5 / 12, pose: 's03_sam_reach_bubble', d: 6, o: { mod: { aB: DROP_B2 } } },   // out at shoulder height
+  { t0: T.pullIn + 4 / 12, pose: 's03_sam_reach_bubble', d: 6, o: { mod: { aB: DROP_B1 } } },   // the hand at the back of his head, the elbow down
+  { t0: T.pullIn + 5 / 12, pose: 's03_sam_reach_bubble', d: 6, o: { mod: { aB: DROP_B2 } } },   // hanging behind his back
   { t0: T.pullIn + 6 / 12, pose: 's03_sam_reach_bubble', d: 6 },       // down at his side
   { t0: T.turnBack, pose: 's03_sam_reach_bubble', d: 7 },          // attention back on the partner (no camera glance)
   { t0: T.turnBack + 8 / 12, pose: 's03_sam_listen', play: true,      // listening: the slow breath, and a blink now and then
@@ -429,8 +431,9 @@ function shotWALL(t, g) {
 
 // ---- the examiner set: Cast's default marks (seats 300 / 800, scale 1.3), framed by a push
 const SEATS = { sam: { x: 300, y: 1330 }, ex: { x: 800, y: 1330 } };
-// Sets' examiner table top (the kit hooks' default too); depth .92 foreshortens the thighs (and the table reach) so the
-// two pairs of knees part by about 40 px, and SEAT_FEET tucks the feet back under each chair so the shoes never meet
+// Sets' examiner table top (the kit hooks' default too). SEAT_FEET tucks both sitters' feet back toward their chairs
+// (lF .15, lB .21 arm lengths, from Cast's .40 / .47), which pulls the knees in: the two dark trouser silhouettes part
+// (knees about 76 px apart, shoes about 40 px) instead of meeting under the table
 const EX_TABLE = { top: 1230 };
 const SEAT_FEET = { lF: { f: [.15, 0] }, lB: { f: [.21, 0] } };
 const seatLegs = o => Object.assign(o, { mod: Object.assign({}, o.mod || {}, SEAT_FEET) });
@@ -509,9 +512,10 @@ function shotCMP(t, g) {
 }
 
 // ---- the office inside Sam's head (a metaphor, never anatomy)
-// Framed 90 px lower than the set's own layout and the hatch nudged 50 px down, so the hatch clears source [2] + the
-// tag (frame y 420 vs the tag's 392) and the tray beat stays above the bottom chrome (hands and cards < y 1500).
-const OFF_SHIFT = 90, HATCH = { x0: 300, x1: 780, y0: 360, y1: 420 };   // frame y 450-510: clear of the source card (to 410)
+// Framed 110 px lower than the set's own layout, and the hatch shaft starts 20 px lower (y0 380), so the hatch (frame
+// y 490-530) clears source [2] + its tag under it (to y 466; at 1.15x there is no room for the tag beside the card
+// inside x 950) and the tray beat stays above the bottom chrome (hands and cards < y 1500).
+const OFF_SHIFT = 110, HATCH = { x0: 300, x1: 780, y0: 380, y1: 420 };
 const OFF_CAM = { k: 1, px: 540, py: 960 - OFF_SHIFT, fx: 540, fy: 960 };
 const EYES_O = { s: 1.0, gap: 460, dy: -40 };
 const CLERK_S = .48;
@@ -524,7 +528,7 @@ function shotOFFICE(t, g) {
     g.save(); g.beginPath(); g.arc(540, 960, r, 0, 7); g.clip(); officeScene(t, g); g.restore();
     g.save(); g.strokeStyle = C.line; g.lineWidth = LW * 1.4; g.beginPath(); g.arc(540, 960, r, 0, 7); g.stroke(); g.restore();
   } else officeScene(t, g);
-  research(g, t, { src: 2, srcT: -1, tag: 'metaphor', tagT: T.office + 5 / 12, tagBeside: true });
+  research(g, t, { src: 2, srcT: -1, tag: 'metaphor', tagT: T.office + 5 / 12 });
 }
 const DR_A = 3, DR_C = 15;   // clerk A works cabinet 0's bottom drawer, clerk C cabinet 3's
 const clerkA = track([
@@ -593,9 +597,10 @@ function officeScene(t, g) {
 }
 
 // ---- source cards and tags (world kit: BDR's own look, the script's text exactly), top-left in the text-safe box
-// The card sits 60 px under the top chrome (y 300, not 252) and 1.15x with the journal on its own line (BDR's Shorts
-// stack): the citation reads at 30 px (about 11 pt on a phone) and card [1] still ends inside x 950.
-const SRC = { x: 60, y: 300, s: 1.15, gap: 12 };
+// The card sits 52 px under the top chrome (y 292, not 252) and 1.15x with the journal on its own line (BDR's Shorts
+// stack): the citation reads at 30 px (about 11 pt on a phone) and card [1] still ends inside x 950. Card y 292-402,
+// the tag under it y 411-466.
+const SRC = { x: 60, y: 292, s: 1.15, gap: 8 };
 function research(g, t, o) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
   g.translate(SRC.x, SRC.y); g.scale(SRC.s, SRC.s); g.translate(-SRC.x, -SRC.y);
