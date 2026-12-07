@@ -586,23 +586,31 @@ def layer_checks(p):
             'pixels': npx, 'pixels_off_paper_ochre_ink_mixes': off_family}
 
 
-def sync_check(p, out_mp4):
-    """Decode the captioned file and the lossless picture side by side: the caption must be present on exactly the planned frames."""
+def sync_check(p, out_mp4, clean_mp4):
+    """Decode the captioned file, the lossless picture and the uncaptioned delivery side by side. The uncaptioned file is the
+    baseline: H.264 itself moves some thin line-art pixels past the threshold, so a caption counts as present where the
+    captioned file differs from the lossless picture by clearly more than the uncaptioned delivery does. It must be present
+    on exactly the planned frames, and outside the safe box the captioned file may differ no more than the baseline does."""
     sc = 0.25; w2, h2 = int(W * sc), int(H * sc); sz = w2 * h2 * 3
-    a = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', out_mp4, '-vf', f'scale={w2}:{h2}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-    b = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', P(p['short'], 'out', f'{p["short"]}_part.mkv'), '-vf', f'scale={w2}:{h2}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-    miss = []; n = 0; outside = 0
+    dec = lambda f: subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', f, '-vf', f'scale={w2}:{h2}:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    a, b, c = dec(out_mp4), dec(P(p['short'], 'out', f'{p["short"]}_part.mkv')), dec(clean_mp4)
+    miss = []; n = 0; outside = [0, 0]; margin = 150; low = 10 ** 9
     y0, y1, x0, x1 = int(SAFE['y0'] * sc), int(SAFE['y1'] * sc), int(SAFE['x0'] * sc), int(SAFE['x1'] * sc)
+    img = lambda buf: np.frombuffer(buf, np.uint8).reshape(h2, w2, 3).astype(int)
     while True:
-        ba, bb = a.stdout.read(sz), b.stdout.read(sz)
-        if len(ba) < sz or len(bb) < sz: break
-        da = np.abs(np.frombuffer(ba, np.uint8).reshape(h2, w2, 3).astype(int) - np.frombuffer(bb, np.uint8).reshape(h2, w2, 3).astype(int)).max(2)
-        inside = (da[y0:y1, x0:x1] > 48).sum(); tot = (da > 48).sum(); outside = max(outside, int(tot - inside))
-        has = inside > 40; want = state(p, n) is not None
+        ba, bb, bc = a.stdout.read(sz), b.stdout.read(sz), c.stdout.read(sz)
+        if len(ba) < sz or len(bb) < sz or len(bc) < sz: break
+        ref = img(bb); da = np.abs(img(ba) - ref).max(2) > 48; dc = np.abs(img(bc) - ref).max(2) > 48
+        ins = [int(d[y0:y1, x0:x1].sum()) for d in (da, dc)]
+        for k, d in enumerate((da, dc)): outside[k] = max(outside[k], int(d.sum()) - ins[k])
+        has = ins[0] - ins[1] > margin; want = state(p, n) is not None
+        if want: low = min(low, ins[0] - ins[1])
         if has != want: miss.append(n)
         n += 1
-    a.kill(); b.kill()
-    return {'frames_compared': n, 'frames_where_presence_differs_from_plan': miss[:20], 'count': len(miss), 'max_changed_px_outside_safe_box_at_quarter_scale': outside}
+    for pr in (a, b, c): pr.kill(); pr.wait()
+    return {'frames_compared': n, 'frames_where_presence_differs_from_plan': miss[:20], 'count': len(miss),
+            'weakest_caption_frame_px_over_baseline': low, 'margin_px': margin,
+            'max_changed_px_outside_safe_box_at_quarter_scale': outside[0], 'same_for_uncaptioned_delivery': outside[1]}
 
 
 def cmd_check(short):
@@ -628,9 +636,12 @@ def cmd_check(short):
         r['ok'] = ok; res.setdefault('files', []).append(r)
         print(f"   {o}: {r['frames']}/{p['frames']} frames, {r['video_s']:.3f} s (clean {r['clean_video_s']:.3f}); {r['codec']}; {r['tags']}; {r['audio']}")
         print(f"      audio {r['audio_md5']} == clean {r['audio_identical']}; {r['loudness'][0]} LUFS, {r['loudness'][1]} dBTP (clean {r['clean_loudness']}) -> {'OK' if ok else 'FAIL'}")
-    sc = sync_check(p, P(short, 'out', SHORTS[short]['out'][0])); res['sync'] = sc
-    print(f"   sync: {sc['frames_compared']} frames compared with the lossless picture; caption presence differs from the plan on {sc['count']} "
-          f"{sc['frames_where_presence_differs_from_plan']}; changed pixels outside the safe box: {sc['max_changed_px_outside_safe_box_at_quarter_scale']}")
+    for c, o in zip(SHORTS[short]['clean'], SHORTS[short]['out']):
+        sc = sync_check(p, P(short, 'out', o), P(short, 'out', c)); res.setdefault('sync', {})[o] = sc
+        print(f"   sync {o}: {sc['frames_compared']} frames against the lossless picture (baseline {c}); caption presence differs from the plan on "
+              f"{sc['count']} {sc['frames_where_presence_differs_from_plan']}; weakest caption frame {sc['weakest_caption_frame_px_over_baseline']} px "
+              f"over the baseline (margin {sc['margin_px']}); changed px outside the safe box {sc['max_changed_px_outside_safe_box_at_quarter_scale']} "
+              f"(uncaptioned delivery: {sc['same_for_uncaptioned_delivery']})")
     json.dump(res, open(P(short, 'out', f'{short}_captions_check.json'), 'w'), indent=1, default=str)
     return res
 
