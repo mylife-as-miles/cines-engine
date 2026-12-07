@@ -60,7 +60,7 @@
       S.bed('music_comedy_b', T.notExistAt, T.except, { mood: 'back in, a sly tiptoe for the imaginary guy, then pomp for the arrivals hall from "like a president"' });
       S.cue('poof', T.exist - 0.1, { x: 960, what: 'he turns into a dotted outline' }); S.cue('whoosh', T.exist + 0.5, { x: 1350, what: 'the IMAGINARY tag slides in' });
       S.cue('marker_squeak', T.invented, { x: 1150, what: 'the marker finishing the drawing' }); S.cue('sparkle', T.him + 0.2, { x: 1300 });
-      S.cue('carpet_unroll', T.arrival - 0.6, { x: 960, what: 'the red carpet unrolls toward us' }); S.cue('board_flap', T.preparing + 0.3, { x: 960, what: 'the wall board clatters in: EXPECTED (it reads EXPECTED from the first second in the hall)' }); S.cue('fanfare_small', T.president + 0.1, { x: 960, what: 'a tiny pompous fanfare' });
+      S.cue('carpet_unroll', T.arrival - 0.6, { x: 960, what: 'the red carpet unrolls toward us' }); S.cue('board_flap', T.preparing, { x: 960, what: 'the wall board clatters in as the hall wipes in: EXPECTED, readable within half a second' }); S.cue('fanfare_small', T.president + 0.1, { x: 960, what: 'a tiny pompous fanfare' });
       ITEMS.forEach((ti, i) => S.cue('thud_soft', ti + 0.25, { x: 1330 + i * 122, what: 'a thing lands on the welcome table' }));
       for (let i = 0; i < 5; i++) S.cue('tick', T.ready + 0.15 + i * 0.22, { x: 900, what: 'a checklist tick' }); S.cue('ding', T.ready + 1.3, { x: 900 });
       S.silence(T.except - 0.05, T.next); S.cue('crunch', T.except + 0.35, { x: 860, what: 'a spoonful of cereal, in the silence' });
@@ -151,9 +151,9 @@
       { at: T.preparing, name: '"preparing for his arrival like a president": the arrivals hall, the carpet unrolls, the wall board EXPECTED; the five things land on the table on their words', in: MON.WIPE,
         draw(c) {
           const t = c.t, u = ease.inOutSine(seg(t, T.notebook - 0.7, T.notebook - 0.1));
-          c.camera({ x: lerp(960, 1290, u), y: lerp(540, 548, u), zoom: lerp(1.0, 1.58, u) });
+          c.camera({ x: lerp(960, 1290, u), y: lerp(540, 548, u), zoom: lerp(1.0, 1.5, u) });
           const items = ITEMS.map(ti => seg(t, ti - 0.1, ti + 0.6));
-          MON.hall(c, { carpet: seg(t, T.arrival - 0.7, T.president + 1.2), board: { rows: MON.boardRows('expected'), boot: seg(t, T.preparing + 0.3, T.preparing + 1.2) }, items, time: t });
+          MON.hall(c, { carpet: seg(t, T.arrival - 0.7, T.president + 1.2), board: { rows: MON.boardRows('expected'), boot: seg(t, T.preparing, T.preparing + 0.45) }, items, time: t });
           const R = c.anchor('arrivalsHall', 'right', [1600, 1010, 1.02]);
           const pr = (ti) => t > ti && t < ti + 0.7;
           MON.you(c, { x: 1045, y: 850, s: MON.ahS(850), face: 1, pose: ITEMS.some(pr) ? 'explain' : 'stand', expr: t > T.president ? 'proud' : 'happy', look: [0.7, -0.1], turn: 0.3 });

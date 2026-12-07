@@ -73,7 +73,7 @@
         } },
       { at: T.wake9, name: '"and you wake up at 9 every day, informed": the bedroom at 9:00; the board drops in (POSTPONED ×40) and lifts; you sit up in a graduation cap', in: 'cut',
         draw(c) {
-          const t = c.t; c.camera({ x: 760, y: 455, zoom: 1.3 });
+          const t = c.t; c.camera({ x: 760, y: 420, zoom: 1.3 });
           const capped = t > T.informed;
           MON.bed(c, { tod: 'day', phone: false, clock: false }, { sit: t > T.wake9 + 0.4, duvet: 0.85, fig: { expr: capped ? 'smug' : 'tired', look: [0, 0], hat: capped ? 'grad_cap' : undefined, dy: capped ? -16 * (1 - ease.outBack(seg(t, T.informed, T.informed + 0.3), 2)) : 0 } });
           const a = c.anchor('bedroom', 'phone', [349, 628, 1]); MON.prop(c.g, 'alarmClock', a.x + 40, a.y + 6, 0.62, { t, time: '9:00', ring: t < T.wake9 + 0.7 ? 1 : 0, face: false });

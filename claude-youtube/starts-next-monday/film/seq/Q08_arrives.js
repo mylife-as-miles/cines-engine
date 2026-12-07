@@ -18,15 +18,12 @@
   const ahS = y => MON.ahS(y);
   // the two of them at the front, each outside the rope line (review 1: a rope ran through your legs): Monday you at the left, you at the right
   const MX = 520, YX = 1420, FY = 995;
-  // the board holds ARRIVED TUE, settled once MON is struck (T.last + 0.45), for 1.5 s before it lifts (review 1: it showed for 0.5 s);
-  // then the doors open on Monday you, who walks in; the two-shot comes on "already" (S2)
-  const OUT = T.last + 1.95, DOORS = OUT - 0.05, S2 = T.who + 0.5;
-  // the dimming is a warm-grey scrim over everything but the spotlight (review 1: a multiply tint darkened Monday you's skin)
-  function scrim(c, sx, k) {
-    if (k <= 0) return; const g = c.g, r = 260 * ahS(FY); g.save(); g.fillStyle = `rgba(62,54,50,${(0.42 * k).toFixed(3)})`;
-    g.beginPath(); g.rect(-400, -400, 2720, 1880); g.moveTo(sx - r * 0.4, -20); g.lineTo(sx + r * 0.4, -20); g.lineTo(sx + r, FY); g.ellipse(sx, FY, r, r * 0.26, 0, 0, Math.PI); g.closePath();
-    g.fill('evenodd'); g.restore();
-  }
+  // the board holds ARRIVED TUE, readable from the end of its flip (T.arrives + 0.9), for 1.5 s before it rises (review 1: it showed for
+  // 0.5 s); the doors open behind it as it starts to rise, so Monday you is there as it clears (about 4 s from the cut); the two-shot
+  // comes on "already" (S2)
+  const OUT = T.arrives + 2.45, DOORS = OUT - 0.35, S2 = T.who + 0.5;
+  // review 1: a multiply tint over Monday you read as a darker skin. Now only the hall is dimmed (the set's own dim, under the figures);
+  // the spotlight carries the focus and both of you keep your own colours
 
   FILM.seq({
     id: 'Q08', title: 'Monday you arrives', chapter: 'Monday you arrives', from: T.now,
@@ -43,7 +40,7 @@
         draw(c) {
           const t = c.t, out = OUT, doors = seg(t, DOORS, DOORS + 0.6);
           const wk = seg(t, DOORS + 0.3, S2 + 0.2), y = lerp(712, 860, ease.inOutSine(wk));
-          MON.boardShot(c, { t0: T.now, state: 'arrived', prev: 'never', tFlip: T.arrives + 0.1, tStrike: T.last, out, hall: { doors, board: false },
+          MON.boardShot(c, { t0: T.now, state: 'arrived', prev: 'never', tFlip: T.arrives + 0.1, tStrike: T.last, out, hall: { doors, board: false }, board: { focusRow: 0, focus: seg(t, T.last, T.last + 0.4) },
             below: cc => { if (doors > 0.4) MON.monday(cc, { x: 960, y, s: ahS(y), face: -1, pose: wk > 0 && wk < 1 ? 'walk' : 'stand', walk: wk * 3, hold: 'suitcase', expr: 'warm', glow: 1 }); } });
         } },
       { at: S2, name: '"(who) already did ten minutes": Monday you looks at you in your teal hoodie; the timer done; your one sentence', in: 'cut', push: { from: 1.0, to: 1.05, x: 980, y: 520 },
@@ -77,13 +74,12 @@
       { at: T.heroAt, name: '"The hero was whoever started first": the spotlight swings onto you; a small HERO badge. Held', in: 'cut', push: { from: 1.0, to: 1.06, x: 1200, y: 480 },
         draw(c) {
           const t = c.t, sw = ease.inOutSine(seg(t, T.heroAt, T.whoever + 0.3)), sx = lerp(330, YX, sw);
-          MON.hall(c, { carpet: 1, doors: 1, board: { rows: MON.boardRows('arrived') }, dim: 0.35, spot: { x: sx, y: FY, k: 1, r: 260 } });
+          MON.hall(c, { carpet: 1, doors: 1, board: { rows: MON.boardRows('arrived') }, dim: 0.6, spot: { x: sx, y: FY, k: 1, r: 260 } });
           MON.monday(c, { x: 330, y: FY, s: ahS(FY) * 0.95, face: 1, pose: t > T.first ? 'clap' : 'stand', hold: t > T.first ? null : 'suitcase', expr: 'warm', look: [0.8, 0], turn: 0.3, glow: 0 });
-          const fy = MON.you(c, { x: YX, y: FY, s: ahS(FY) * 0.95, face: -1, pose: 'stand', expr: t > T.first ? 'touched' : 'surprised', look: [-0.3, -0.2], turn: 0.15 });
+          // the HERO rosette pinned on your chest (the kit's opts.rosette; review 1: it floated beside your head), its word about 52 px
+          const rk = seg(t, T.first - 0.1, T.first + 0.3);
+          MON.you(c, { x: YX, y: FY, s: ahS(FY) * 0.95, face: -1, pose: 'stand', expr: t > T.first ? 'touched' : 'surprised', look: [-0.3, -0.2], turn: 0.15, rosette: rk > 0 ? { text: 'HERO', k: rk, s: 1.2 } : null });
           MON.hallFront(c, {});
-          scrim(c, sx, 1);
-          // the HERO rosette pinned to your chest (review 1: it floated beside your head)
-          const ch = MON.chest(fy, -1, ahS(FY) * 0.95); if (ch) MON.card(c, 'heroBadge', { x: ch.x, y: ch.y, scale: 0.42, rot: 0.05, k: seg(t, T.first - 0.1, T.first + 0.3), time: t });
         } },
     ],
   });

@@ -73,7 +73,7 @@
         } },
       { at: T.lie, name: '"the lie your brain tells you": the brain on the coffee table, mug in hand, gives a tiny innocent wave; you surprised at the edge', in: MON.WIPE,
         draw(c) {
-          const t = c.t; c.camera({ x: 1000, y: 610, zoom: 1.55 });
+          const t = c.t; c.camera({ x: 1000, y: 600, zoom: 1.35 });   // review 1: the top of the frame cut your head
           MON.living(c, Object.assign({ cal: calOpts(t) }, EVE));
           const a = c.anchor('living', 'sofa_seat_r');
           MON.you(c, { x: a.x, y: 990, s: a.s, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', expr: 'surprised', look: [1, 0.3], turn: 0.35, tint: ART.tintFor(c, 'living') });

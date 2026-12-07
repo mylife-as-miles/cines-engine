@@ -65,9 +65,16 @@
   }
 
   // ---- you at the desk (seated behind it, the desk's front drawn over the knees); so: the desk options, fo: the figure options
+  // the kit's 'type' pose takes its keys and screen as world points: the desk's keyboard, keysL/keysR and screen anchors (or o.keysAt)
   const seatFig = (c, so, fo) => { MON.desk(c, so); const a = MON.anchor(c, 'desk', 'seat');
-    const f = MON.you(c, Object.assign({ x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: -1, pose: 'sit', view: 'side', expr: 'serene', look: [-0.3, 0.2], turn: 0.3 }, fo || {}));
-    MON.deskFront(c, Object.assign({ parts: ['desk'] }, so)); return f; };
+    fo = Object.assign({ x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: -1, pose: 'sit', view: 'side', expr: 'serene', look: [-0.3, 0.2], turn: 0.3 }, fo || {});
+    if (fo.pose === 'type') Object.assign(fo, typeAt(c, fo.keysAt));
+    const f = MON.you(c, fo); MON.deskFront(c, Object.assign({ parts: ['desk'] }, so)); return f; };
+  const typeAt = (c, keys) => { const A = n => { const p = MON.anchor(c, 'desk', n); return p ? [p.x, p.y] : null; };
+    return keys ? { keysAt: keys, screenAt: keys, look: undefined, turn: undefined } : { keysAt: A('keyboard'), keysL: A('keysL'), keysR: A('keysR'), screenAt: A('screen'), look: undefined, turn: undefined }; };
+  // what you carry and set down (the kit's carry and place draw it in your hand, its bottom centre at (x, y), s your scale)
+  const ITEM_NB = (g, x, y, s) => notebookOpen(g, x, y, 0.56 * s, 0, { kind: 'scruffy', lines: 1 });
+  const ITEM_SHOES = (g, x, y, s) => MON.prop(g, 'trainers', x, y, 0.62 * s, { c: '#3A8594' });
   // a seated "explaining" pose: the near hand up, counting
   const sitTalk = (fingerUp) => o => { const P = POV.POSES.sit(Object.assign({}, o, { view: 'side', turn: 0 }));
     return Object.assign(P, { head: { tilt: -0.04 }, armL: { a: -0.9 + (fingerUp ? -0.5 : 0), e: -1.6, hand: fingerUp ? 'point' : 'open', flip: -1, hrot: fingerUp ? -0.4 : 0.3 } }); };
@@ -75,8 +82,8 @@
   const sitBack = o => Object.assign(POV.POSES.sit(Object.assign({}, o, { view: 'side', turn: 0 })), { lean: -0.12, head: { tilt: -0.08 } });
   const notebookOpen = (g, x, y, s, t, o) => { if (MON.has('notebookProp')) SETS.notebookProp(g, x, y, s, Object.assign({ open: true, time: t }, o || {})); else MON.prop(g, 'notebook', x, y - 60 * s, s, {}); };
   const dkS = y => (y - 400) / 565;
-  // a body-space reach for a figure at (x, y) scale s, facing f, toward world (wx, wy); hipY: the pelvis height above the feet (body units)
-  const reachTo = (x, y, s, f, wx, wy, hipY) => [(wx - x) * f / s, (wy - (y - (hipY == null ? 330 : hipY) * s)) / s];
+  // the notebook's place on the desk (the desk kit's open notebook, no laptop) and the trainers' place on the doormat
+  const NB = [850, 606], MAT = [1580, 834];
 
   FILM.seq({
     id: 'Q07', title: 'The fix: three steps', chapter: 'The fix: three steps', from: T.fix,
@@ -97,26 +104,27 @@
       { at: T.fix, name: '"So here is the fix": the music steadies; your desk in the evening, you at the laptop; you turn to us', in: MON.WIPE, push: { from: 1.0, to: 1.05, x: 900, y: 460 },
         draw(c) { const t = c.t; c.camera({ x: 860, y: 520, zoom: 1.15 });
           const look = seg(t, T.fix + 0.5, T.fix + 0.9);
-          seatFig(c, { tod: 'evening', laptop: 'open', screen: 'blank', time: t }, { pose: look > 0.5 ? 'sit' : 'type_desk', phase: t, expr: 'serene', look: [lerp(-0.6, 0.1, look), lerp(0.3, 0, look)], turn: lerp(0.1, 0.35, look) });
+          seatFig(c, { tod: 'evening', laptop: 'open', screen: 'blank', time: t }, look > 0.5 ? { pose: 'sit', expr: 'serene', look: [0.1, 0], turn: 0.35 } : { pose: 'type', k: (t * 0.8) % 1, expr: 'focus' });
           tracker(c); } },
       { at: T.three, name: '"Three steps. Today. One. Shrink it to 10 minutes.": closer at the desk; the three numbers slide into the corner, TODAY; step one lights, SHRINK IT on its word; the 10:00 timer lands on the desk and ticks', in: 'cut', push: { from: 1.0, to: 1.06, x: 1060, y: 420 },
         draw(c) { const t = c.t; c.camera({ x: 930, y: 470, zoom: 1.5 });
           const count = t > T.one && t < T.ten + 0.2;
           seatFig(c, { tod: 'evening', laptop: 'open', screen: 'blank', time: t }, { pose: sitTalk(count), expr: t > T.today ? (t > T.ten + 0.3 ? 'happy' : 'firm') : 'hopeful', look: t > T.ten + 0.3 ? [-0.8, 0.2] : [0.1, -0.1], turn: t > T.ten + 0.3 ? 0.1 : 0.4, nod: FILM.nod(t, [T.today + 0.1, T.one + 0.1]) * 0.5 });
           // the timer on the desk (left of the laptop), ticking from the moment it lands
-          const lk = seg(t, T.ten, T.ten + 0.35); if (lk > 0) MON.card(c, 'timer', { x: 668, y: 470, scale: 0.36, k: lk, secs: 600 - Math.max(0, t - (T.ten + 0.35)), time: t, minText: 0 });
+          const lk = seg(t, T.ten, T.ten + 0.35); if (lk > 0) MON.card(c, 'timer', { x: 668, y: 470, scale: 0.36, k: lk, secs: 600 - Math.max(0, t - T.ten) - 0.85, time: t, minText: 0 });   // 10:00 as it lands, 9:59 a beat later (review 1: it never ticked)
           tracker(c); } },
       { at: T.notWrite, name: '"Not write the book. Write one terrible sentence.": the huge WRITE THE BOOK block looms on the desk, you lean away; it shrinks to a small 10 MIN cube; you lean in and type; "It was a Tuesday." types itself in the corner', in: 'cut', push: { from: 1.0, to: 1.08, x: 1000, y: 470 },
         draw(c) { const t = c.t, g = c.g; c.camera({ x: 880, y: 470, zoom: 1.32 });
           const typing = t > T.writeOne + 0.2, k = seg(t, SHRINK0, SHRINK1);
           MON.desk(c, { tod: 'evening', laptop: 'open', typeK: seg(t, TYPE0, TYPE1), time: t });
-          // the block sits on the desk's left end, big enough to loom over you, then shrinks to a cube
-          MON.card(c, 'bigBlock', { x: 690, y: 610 - 410 * 0.62, scale: 0.62, k: seg(t, T.notWrite - 0.05, T.notWrite + 0.25), shrink: k, minText: 0 });
           const a = MON.anchor(c, 'desk', 'seat');
-          MON.you(c, { x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: -1, pose: typing ? 'type_desk' : sitBack, view: 'side', phase: t,
-            expr: typing ? 'concentrate' : (k > 0.6 ? 'amused' : 'worried'), look: typing ? [-0.6, 0.4] : [-0.8, -0.4], turn: typing ? 0.15 : 0.3 });
+          MON.you(c, Object.assign({ x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: -1, view: 'side' }, typing ? Object.assign({ pose: 'type', k: (t * 0.8) % 1, expr: 'focus' }, typeAt(c))
+            : { pose: sitBack, expr: k > 0.6 ? 'amused' : 'worried', look: [-0.8, -0.4], turn: 0.3 }));
           MON.deskFront(c, { tod: 'evening', parts: ['desk'], laptop: 'open', typeK: seg(t, TYPE0, TYPE1), time: t });
-          const tk = seg(t, T.writeOne + 0.1, T.writeOne + 0.4); if (tk > 0) { c.screen(); MON.card(c, 'typedLine', { x: 1490, y: 190, scale: 0.56, k: tk, text: SENT, type: seg(t, TYPE0, TYPE1), time: t, minText: 0 }); c.reset(); }
+          // the block stands on the desk's left end in front of the lamp, big enough to loom over you, then shrinks to a cube
+          MON.card(c, 'bigBlock', { x: 690, y: 610 - 410 * 0.62, scale: 0.62, k: seg(t, T.notWrite - 0.05, T.notWrite + 0.25), shrink: k, minText: 0 });
+          // your sentence, typed, in the lower left corner (clear of your face and the tracker)
+          const tk = seg(t, T.writeOne + 0.1, T.writeOne + 0.4); if (tk > 0) { c.screen(); MON.card(c, 'typedLine', { x: 500, y: 900, scale: 0.56, k: tk, text: SENT, type: seg(t, TYPE0, TYPE1), time: t, minText: 0 }); c.reset(); }
           tracker(c); } },
       { at: T.notFit, name: '"Not get fit. Put your shoes on and walk to the gate.": your front garden; you walk to the gate and touch it', in: MON.WIPE, push: { from: 1.0, to: 1.05, x: 1100, y: 560 },
         draw(c) {
@@ -132,53 +140,54 @@
         draw(c) { const t = c.t; c.camera({ x: 1000, y: 540, zoom: 1.12 });
           MON.desk(c, { tod: 'night', time: t });
           const wk = FILM.walk(t, T.two + 0.1, T.startUgly + 1.0, 1640, 1230, { s: dkS(985) }), y = 985;
-          MON.you(c, { x: wk.x, y, s: dkS(y), face: -1, pose: wk.moving ? 'walk' : 'stand', walk: wk.walk * 0.8, outfit: 'pajamas', hold: 'notebook', expr: t > T.startUgly + 0.4 ? 'cheeky' : 'tired', look: t > T.startUgly + 0.4 ? [0.3, -0.1] : [-0.5, 0.3], turn: t > T.startUgly + 0.4 ? 0.45 : 0.2 });
+          MON.you(c, { x: wk.x, y, s: dkS(y), face: -1, pose: wk.moving ? 'walk' : 'stand', walk: wk.walk * 0.8, outfit: 'pajamas', hold: 'carry', item: ITEM_NB, expr: t > T.startUgly + 0.4 ? 'cheeky' : 'tired', look: t > T.startUgly + 0.4 ? [0.3, -0.1] : [-0.5, 0.3], turn: t > T.startUgly + 0.4 ? 0.45 : 0.2 });
           tracker(c); } },
-      { at: T.tonight, name: '"Tonight, in your pajamas.": at the desk at night, in your pajamas, you scribble in the scruffy notebook', in: 'cut', push: { from: 1.0, to: 1.06, x: 900, y: 520 },
-        draw(c) { const t = c.t; c.camera({ x: 960, y: 520, zoom: 1.5 });
+      { at: T.tonight, name: '"Tonight, in your pajamas.": at the desk at night, in your pajamas, you scribble in the scruffy notebook', in: 'cut', push: { from: 1.0, to: 1.06, x: 900, y: 360 },
+        draw(c) { const t = c.t; c.camera({ x: 960, y: 480, zoom: 1.45 });
           const a = MON.anchor(c, 'desk', 'seat'), so = { tod: 'night', notebook: 'open', notebookKind: 'scruffy', lines: 0.25 + 0.75 * seg(t, T.pj, T.uglyStarted), time: t };
-          seatFig(c, so, { pose: 'type_desk', phase: t * 0.6, reach: [228, -150], outfit: 'pajamas', expr: t > T.pj ? 'concentrate' : 'tired', look: [-0.9, 0.6], turn: 0.1 });
+          seatFig(c, so, { pose: 'type', k: (t * 0.5) % 1, keysAt: [NB[0] + 20, NB[1] - 8], outfit: 'pajamas', expr: t > T.pj ? 'focus' : 'tired' });
           tracker(c); } },
       { at: T.uglyStarted, name: '"Ugly and started beats perfect and imaginary.": you beside the scales in the night room; STARTED drops, the scales tip; you gasp, then cheer', in: MON.WIPE, push: { from: 1.0, to: 1.05, x: 900, y: 520 },
         draw(c) { const t = c.t, g = c.g;
           MON.soften(c, 'desk|night', q => { if (MON.has('desk')) SETS.desk(q, { tod: 'night' }); else { q.fillStyle = '#4A4466'; q.fillRect(0, 0, 1920, 1080); } }, 8, 0.08);
           const tip = ease.outBack(seg(t, T.beats - 0.1, T.beats + 0.5), 1.6);
           MON.card(c, 'scales', { x: 1290, y: 560, scale: 0.92, k: seg(t, T.uglyStarted - 0.1, T.uglyStarted + 0.25), tilt: -0.85 * tip, left: 'STARTED', right: 'IMAGINARY', leftItem: 'scruffy', rightItem: 'imaginary', time: t, minText: 0 });
-          const gasp = t > T.beats && t < T.beats + 0.7, cheer = t >= T.beats + 0.7;
-          MON.you(c, { x: 400, y: 1010, s: 0.86, face: 1, outfit: 'pajamas', pose: cheer ? (t > T.imaginary + 0.2 ? 'thumbs_up' : 'clap') : gasp ? 'hand_mouth' : 'think', phase: t * 1.5,
-            expr: cheer ? 'delighted' : gasp ? 'surprised' : 'puzzled', look: [0.8, -0.1], turn: 0.3, nod: FILM.nod(t, [T.imaginary + 0.3]) * 0.4 });
+          // you react beside it (the kit's react_beside, looking at the scales): a slow nod, a jolt as STARTED drops, a clap, a chuckle at IMAGINARY
+          const gasp = t > T.beats && t < T.beats + 0.75, clap = t >= T.beats + 0.75 && t < T.imaginary, chuckle = t >= T.imaginary, at = [1290, 600];
+          MON.you(c, { x: 430, y: 1015, s: 0.94, face: 1, outfit: 'pajamas', pose: clap ? 'clap' : 'react_beside', at, mood: gasp ? 'surprised' : chuckle ? 'amused' : 'nod', phase: (t * 0.55) % 1,
+            expr: clap ? 'delighted' : gasp ? 'surprised' : chuckle ? 'amused' : 'approving' });
           tracker(c); } },
-      { at: T.threeStep, name: '"Three, make tomorrow start itself.": by the desk at night, you hold the notebook and look to the door; step three lights, SET UP TOMORROW on its word', in: MON.WIPE, push: { from: 1.0, to: 1.06, x: 1150, y: 500 },
-        draw(c) { const t = c.t; c.camera({ x: 1080, y: 540, zoom: 1.2 });
+      { at: T.threeStep, name: '"Three, make tomorrow start itself.": by the desk at night, you hold the notebook and look to the door; step three lights, SET UP TOMORROW on its word', in: MON.WIPE, push: { from: 1.0, to: 1.06, x: 1150, y: 300 },
+        draw(c) { const t = c.t; c.camera({ x: 1080, y: 520, zoom: 1.15 });
           MON.desk(c, { tod: 'night', time: t });
           const toDoor = t > T.make + 0.2 && t < T.itself + 0.6;
-          MON.you(c, { x: 1150, y: 985, s: dkS(985), face: toDoor ? 1 : -1, outfit: 'pajamas', pose: 'stand', hold: 'notebook', expr: t > T.itself ? 'firm' : 'hopeful', look: toDoor ? [0.8, -0.1] : [-0.4, 0.4], turn: 0.3, nod: FILM.nod(t, [T.itself + 0.1]) * 0.5 });
+          MON.you(c, { x: 1150, y: 985, s: dkS(985), face: toDoor ? 1 : -1, outfit: 'pajamas', pose: 'stand', hold: 'carry', item: ITEM_NB, expr: t > T.itself ? 'firm' : 'hopeful', look: toDoor ? [0.8, -0.1] : [-0.4, 0.4], turn: 0.3, nod: FILM.nod(t, [T.itself + 0.1]) * 0.5 });
           tracker(c); } },
-      { at: T.leave, name: '"Leave the notebook open on the desk,": you lay the notebook open on the desk with both hands', in: 'cut', push: { from: 1.0, to: 1.05, x: 900, y: 560 },
-        draw(c) { const t = c.t, g = c.g; c.camera({ x: 930, y: 600, zoom: 1.4 });
+      { at: T.leave, name: '"Leave the notebook open on the desk,": you lay the notebook open on the desk with both hands', in: 'cut', push: { from: 1.0, to: 1.05, x: 1000, y: 300 },
+        draw(c) { const t = c.t, g = c.g; c.camera({ x: 930, y: 500, zoom: 1.3 });
           const placed = t >= T.desk;
           MON.desk(c, { tod: 'night', notebook: placed ? 'open' : false, notebookKind: 'scruffy', lines: 1, time: t });
-          const x = lerp(1110, 1020, ease.inOutSine(seg(t, T.leave, T.leave + 0.8))), y = 985, s = dkS(y), nb = { x: 850, y: 606 };
-          const rk = ease.inOutSine(seg(t, T.desk - 0.55, T.desk)) * (1 - ease.inOutSine(seg(t, T.desk + 0.15, T.desk + 0.6)));
-          const reach = reachTo(x, y, s, -1, nb.x + 30, nb.y - 18);
-          const f = MON.you(c, { x, y, s, face: -1, outfit: 'pajamas', pose: 'place_down', reach, reachK: 0.08 + 0.92 * rk, expr: placed ? 'proud' : 'concentrate', look: placed ? [0.2, 0] : [-0.6, 0.6], turn: placed ? 0.4 : 0.2 });
-          // the notebook in your hands until it lies on the desk
-          if (!placed && f && f.A && f.A.handL && f.A.handR) { const hx = (f.A.handL[0] + f.A.handR[0]) / 2, hy = (f.A.handL[1] + f.A.handR[1]) / 2;
-            notebookOpen(g, lerp(hx - 40, nb.x, rk), lerp(hy + 20, nb.y, rk), 0.58, t, { kind: 'scruffy', lines: 1 }); }
+          // you step up to the desk with it, bend and set it down open (the kit's place: the hand carries it onto the target), then show it
+          const y = 985, s = dkS(y), x = lerp(1130, NB[0] + 200 * s, ease.inOutSine(seg(t, T.leave, T.leave + 0.8)));
+          const rk = seg(t, T.desk - 0.6, T.desk), shown = t > T.desk + 0.25;
+          MON.you(c, Object.assign({ x, y, s, face: -1, outfit: 'pajamas' }, placed ? (shown ? { pose: 'present', at: NB, expr: 'proud', look: [0.3, 0], turn: 0.45 } : { pose: 'place', reach: 1, target: NB, expr: 'focus' })
+            : t < T.desk - 0.6 ? { pose: 'stand', hold: 'carry', item: ITEM_NB, expr: 'focus', look: [-0.6, 0.5] } : { pose: 'place', reach: rk, target: NB, item: ITEM_NB, expr: 'focus' }));
           tracker(c); } },
-      { at: T.putShoes, name: '"put the shoes by the door.": at the door you crouch and set your trainers on the mat', in: 'cut', push: { from: 1.0, to: 1.05, x: 1500, y: 640 },
-        draw(c) { const t = c.t; c.camera({ x: 1440, y: 620, zoom: 1.45 });
-          MON.desk(c, { tod: 'night', notebook: 'open', notebookKind: 'scruffy', lines: 1, shoes: ease.outCubic(seg(t, SHOES0 + 0.05, SHOES1)), time: t });
-          const wk = FILM.walk(t, T.putShoes, SHOES0 - 0.35, 1270, 1420, { s: dkS(935) }), y = lerp(985, 935, wk.u), s = dkS(y);
-          const ck = ease.inOutSine(seg(t, SHOES0 - 0.35, SHOES0)) * (1 - ease.inOutSine(seg(t, SHOES1 + 0.2, SHOES1 + 0.6)));
-          const set = t >= SHOES0 + 0.05;
-          MON.you(c, { x: wk.x, y, s, face: 1, outfit: 'pajamas', pose: wk.moving ? 'walk' : 'crouch_set', walk: wk.walk, reachK: ck, hold: set ? null : 'trainers',
-            expr: t > SHOES1 + 0.3 ? 'proud' : 'concentrate', look: t > SHOES1 + 0.3 ? [-0.2, -0.2] : [0.6, 0.6], turn: t > SHOES1 + 0.3 ? 0.4 : 0.2 });
+      { at: T.putShoes, name: '"put the shoes by the door.": at the door you crouch and set your trainers on the mat', in: 'cut', push: { from: 1.0, to: 1.05, x: 1400, y: 300 },
+        draw(c) { const t = c.t, g = c.g; c.camera({ x: 1440, y: 560, zoom: 1.25 });
+          MON.desk(c, { tod: 'night', notebook: 'open', notebookKind: 'scruffy', lines: 1, time: t });
+          // you carry your trainers to the door, bend down and set them on the mat (the kit's place, knees bending to the floor)
+          const y = 935, s = dkS(y), wk = FILM.walk(t, T.putShoes, SHOES0 - 0.4, 1240, MAT[0] - 200 * s, { s }), set = t >= SHOES1;
+          const rk = seg(t, SHOES0 - 0.4, SHOES1), up = seg(t, SHOES1 + 0.1, SHOES1 + 0.5);
+          if (set) ITEM_SHOES(g, MAT[0], MAT[1], s);
+          MON.you(c, Object.assign({ x: wk.x, y, s, face: 1, outfit: 'pajamas' }, wk.moving || t < SHOES0 - 0.4 ? { pose: 'walk', walk: wk.walk, hold: 'carry', item: ITEM_SHOES, expr: 'focus', look: [0.6, 0.4] }
+            : !set ? { pose: 'place', reach: rk, target: MAT, item: ITEM_SHOES, expr: 'focus' }
+            : up < 1 ? { pose: 'place', reach: 1 - up, target: MAT, expr: 'focus' } : { pose: 'present', at: MAT, expr: 'proud', look: [-0.1, -0.1], turn: 0.4 }));
           tracker(c, { corner: 'tl' }); } },
       { at: T.easy, name: '"Make the next step easy.": morning, your garden path; you step up onto a low step stone, easily', in: MON.WIPE, push: { from: 1.0, to: 1.05, x: 960, y: 600 },
-        draw(c) { const t = c.t; c.camera({ x: 900, y: 600, zoom: 1.25 });
+        draw(c) { const t = c.t; c.camera({ x: 900, y: 540, zoom: 1.15 });
           MON.street(c, {});
-          const p0 = MON.gatePath(c, 0.12), p1 = MON.gatePath(c, 0.5), sx = p1.x + 60, sy = p1.y + 10, ss = p1.s * 0.42;
+          const p0 = MON.gatePath(c, 0.12), p1 = MON.gatePath(c, 0.5), sx = p1.x + 40, sy = p1.y + 6, ss = p1.s * 0.62;
           MON.card(c, 'stepStone', { x: sx, y: sy, scale: ss, k: 1, minText: 0 });
           const wk = FILM.walk(t, T.easy + 0.1, T.easyWord, p0.x, p1.x - 170 * p1.s, { s: p1.s }), st = ease.inOutSine(seg(t, T.easyWord, T.easyWord + 0.55));
           const x = lerp(wk.x, sx, st), y = lerp(lerp(p0.y, p1.y, wk.u), sy - 30 * ss, st) - Math.sin(st * Math.PI) * 40 * p1.s;

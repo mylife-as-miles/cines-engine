@@ -103,28 +103,8 @@
     touch_gate: (P, o) => Object.assign(STAND(P, o), { lean: 0.05, armR: { a: 1.3, e: 0.12, hand: 'open', flip: 1, hrot: -0.3 } }),
     // juggling: both hands up at chest height, palms up, bobbing in turn
     juggle: (P, o) => { const ph = (o.t || 0) * 6; return Object.assign(STAND(P, o), { head: { tilt: -0.08 }, armR: { a: 0.85 + 0.3 * Math.sin(ph), e: 1.5, hand: 'open', flip: 1, hrot: -1.2 }, armL: { a: -0.85 - 0.3 * Math.sin(ph + Math.PI), e: -1.5, hand: 'open', flip: -1, hrot: 1.2 } }); },
-    // fix round (requested from Characters): seated at a desk (view 'side'), leaning in, both hands on the keys at o.reach (body space from
-    // the pelvis; default the desk kit's keyboard from its seat) tapping with o.phase (seconds); a reach at the notebook makes it writing
-    type_desk: (P, o) => { const ph = (o.phase || 0) * 11, r = o.reach || [150, -164], b = k => 7 * Math.max(0, Math.sin(ph + k));
-      return Object.assign(P.POSES.sit(Object.assign({}, o, { view: 'side', turn: 0 })), { lean: 0.1, head: { tilt: 0.1, nod: 0.35 },
-        armL: { ik: [r[0] + 12, r[1] + 4 - b(2.1)], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 0.25 },
-        armR: { ik: [r[0] - 22, r[1] - b(0)], bend: -1, ul: 0.95, hand: 'flat', flip: -1, hrot: 0.25 } }); },
-    // standing, bent a little at the waist, both hands out at o.reach (body space; default a desk top in front) setting something down;
-    // o.reachK 0..1 brings the hands from the chest to there
-    place_down: (P, o) => { const r = o.reach || [160, -30], k = o.reachK == null ? 1 : clamp(o.reachK, 0, 1);
-      return Object.assign(STAND(P, o), { lean: 0.2 * k, head: { tilt: 0.1 * k, nod: 0.3 * k },
-        armL: { ik: [lerp(40, r[0] - 34, k), lerp(-100, r[1] + 6, k)], bend: 1, hand: 'hold', flip: -1, hrot: 0.5 },
-        armR: { ik: [lerp(64, r[0], k), lerp(-110, r[1], k)], bend: -1, hand: 'hold', flip: -1, hrot: 0.5 },
-        legL: { a: -0.06, k: 0.08 * k }, legR: { a: 0.1, k: 0.1 * k } }); },
-    // crouched low on bent knees, leaning in, both hands down in front at o.reach (body space) setting something on the floor; o.reachK 0..1
-    crouch_set: (P, o) => { const r = o.reach || [170, 70], k = o.reachK == null ? 1 : clamp(o.reachK, 0, 1);
-      return { stance: 'side', ground: true, lean: 0.55 * k, head: { tilt: 0.12 * k, turn: 0.3 },
-        legR: { pts: [[12, -4], [lerp(20, 130, k), lerp(140, 40, k)], [lerp(16, 60, k), lerp(276, 160, k)]], z: 'back', foot: 0 },
-        legL: { pts: [[-10, 4], [lerp(-6, 110, k), lerp(140, 70, k)], [lerp(-8, 20, k), lerp(276, 160, k)]], foot: 0.1 },
-        armL: { ik: [lerp(40, r[0] - 36, k), lerp(-60, r[1] + 4, k)], bend: 1, hand: 'hold', flip: -1, hrot: 0.6 },
-        armR: { ik: [lerp(60, r[0], k), lerp(-70, r[1], k)], bend: -1, hand: 'hold', flip: -1, hrot: 0.6 } }; },
   };
-  const NEW_HERO_POSES = new Set(['juggle', 'brace', 'strike', 'spring', 'drink', 'whiteboard', 'touch_gate', 'type_desk', 'place_down', 'crouch_set']);
+  const NEW_HERO_POSES = new Set(['juggle', 'brace', 'strike', 'spring', 'drink', 'whiteboard', 'touch_gate']);
   const EXPR_SUB = { awkward: 'guilty', frazzled: 'worried', proud_soft: 'proud', determined: 'firm', calm: 'serene', warm: 'sweet' };
   // a holding the kit lacks -> one it has (the prop itself is drawn by MON.fig from the hand)
   const HOLD_SUB = { cereal: { hold: 'spoon', draw: 'cereal' }, marker: { hold: null, draw: 'marker' }, suitcase: { hold: null, draw: 'suitcase' }, notebook_open: { hold: 'book' } };
@@ -170,12 +150,6 @@
     return f;
   };
   MON.head = f => ART.head(null, f);
-  // a point on the chest of a drawn figure (a pin, a badge): a third of the way from the neck to the pelvis, a little toward the facing side
-  MON.chest = function (f, face, s) {
-    if (!f || !f.A || !f.A.head || !f.A.pelvis) return null; const A = f.A, r = A.headR || 100 * (s || 1);
-    const nx = A.head[0], ny = A.head[1] + r * 1.05, px = A.pelvis[0], py = A.pelvis[1];
-    return { x: lerp(nx, px, 0.4) + (face || 1) * 18 * (s || 1), y: lerp(ny, py, 0.36) };
-  };
 
   // ================================================================ Monday you
   // the gold rim light behind him, the glint on his head, the headband: the stand-ins while the kit lacks 'monday_you' (or the option)

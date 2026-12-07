@@ -24,7 +24,8 @@
       { at: T.quick, name: '"Quick pause.": the board frozen, drained, under a big pause sign', in: 'cut',
         draw(c) {
           const t = c.t; MON.freeze(c, 'q04', T.quick - 0.06, 1);
-          c.screen(); MON.card(c, 'pauseIcon', { x: 960, y: 540, scale: 1, k: seg(t, T.quick + 0.08, T.quick + 0.4) }); c.reset();
+          // the pause sign over the bedside table, between the brain and you (review 1: no face hidden)
+          c.screen(); MON.card(c, 'pauseIcon', { x: 690, y: 700, scale: 1, k: seg(t, T.quick + 0.08, T.quick + 0.4) }); c.reset();
         } },
       { at: T.ifYou, name: '"If you have ever started something next Monday, subscribe": the subscribe sticker, pressed by your finger', in: MON.WIPE,
         draw(c) {

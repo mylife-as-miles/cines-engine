@@ -1,14 +1,16 @@
 <!doctype html><meta charset="utf-8"><title>Monday You · Casting</title>
 <script src="../kit/pov.js"></script>
+<script src="../kit/sets.js"></script>
 <script>
 /* STARTS NEXT MONDAY · CASTING: Monday you (three options beside the hero), the brain, Fear, the hero in pajamas and in a grad cap,
    Monday you dotted (IMAGINARY) and unzipping. 1920 x 2460. Band 1 at scale 0.86; bands 2 and 3 all at scale 0.6 so the sizes compare.
    Rendered with: node tools/shoot.js src/SHEET_monday.html <out.png> 1920 2460 900, then converted to frames/chars_monday_sheet.jpg
-   With ?poses: the new poses, holdings and props (1920 x 3160), rendered the same way to frames/chars_poses.jpg
+   With ?poses: the new poses, holdings and props, then review 1's acting poses, the rosette and the hero at the desk set (1920 x 6600),
+   rendered the same way (node tools/shoot.js "src/SHEET_monday.html?poses" <out.png> 1920 6600 900 40000) to frames/chars_poses.jpg
    With ?tones: the brain's tones beside the hero and Fear (1920 x 1160), to frames/chars_brain_tones.jpg */
 window.addEventListener('load', () => {
   const POSES_MODE = /poses/.test(location.search), TONES_MODE = /tones/.test(location.search);
-  const W = 1920, H = POSES_MODE ? 3160 : TONES_MODE ? 1160 : 2460;
+  const W = 1920, H = POSES_MODE ? 6600 : TONES_MODE ? 1160 : 2460;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
   const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -19,7 +21,8 @@ window.addEventListener('load', () => {
   const fig = (who, o) => { try { return POV.figure(g, who, Object.assign({ scale: 0.6, shadow: SH, t: 1.3 }, o)); } catch (e) { errs.push(who + ': ' + e.message); g.fillStyle = '#D33'; g.font = `800 20px ${F}`; g.textAlign = 'center'; g.fillText('ERROR ' + e.message, o.x, o.y - 200); } };
 
   if (TONES_MODE) { drawTones(g, W, H, { INK, SH, F, label, band, fig }); if (errs.length) console.error(errs.join('\n')); window.FRAME_READY = true; return; }
-  if (POSES_MODE) { drawPoses(g, W, { INK, SH, F, label, band, fig }); if (errs.length) console.error(errs.join('\n')); window.FRAME_READY = true; return; }
+  if (POSES_MODE) { (async () => { try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* fallback fonts */ }
+    try { drawPoses(g, W, { INK, SH, F, label, band, fig, errs }); } catch (e) { errs.push(e.stack); } if (errs.length) console.error(errs.join('\n')); window.FRAME_READY = true; })(); return; }
   // ---- band 1: the choice
   let y0 = 0, base = 940;
   band(y0, 1090, '#FFFFFF', '');
@@ -129,6 +132,74 @@ function drawPoses(g, W, K) {
   POV.cricket(g, 1690, base, { s: S, chirp: 1, t: 0.2 });
   POV.marker(g, 1780, base - 50, { s: S, a: 0.5 }); POV.marker(g, 1820, base - 50, { s: S, cap: true, c: '#C0504D', a: 0.3 });
   POV.tallGlass(g, 1880, base - 60, { s: S, level: 0.7 });
+
+  // ================= review 1: the hero acts (scale 0.6). Magenta = anchors.placeAt, blue = anchors.chest.
+  const dot = (p, c) => { if (!p) return; g.fillStyle = c; g.beginPath(); g.arc(p[0], p[1], 6, 0, 7); g.fill(); };
+  const plinth = (x, h, w) => { rect(x - w / 2, base - h, w, h, '#FBF6EC', 3.4); return [x, base - h]; };
+  // ---- row 6: react_beside, present, carry
+  y0 = 3160; base = y0 + 640;
+  band(y0, 760, '#F4EFE6', "REVIEW 1 · REACT_BESIDE (opts.at: the head and eyes follow it; mood amused · surprised · nod) · PRESENT (an open palm toward opts.at) · CARRY (both hands)");
+  { const t = plinth(345, 200, 130), C = POV.alarmClock(g, t[0], t[1], { s: 0.5, time: '5:00', expr: 'smug' });
+    fig('hero', { x: 160, y: base, pose: 'react_beside', mood: 'amused', at: C.center, phase: 0.12 }); label('REACT_BESIDE', 230, base + 50, "mood 'amused', at the clock"); }
+  { const t = plinth(760, 200, 150); POV.shoebox(g, t[0] - 10, t[1], { s: 0.5, open: 1 });
+    fig('hero', { x: 570, y: base, pose: 'react_beside', mood: 'surprised', at: [t[0], t[1] - 40] }); label('REACT_BESIDE', 650, base + 50, "mood 'surprised'"); }
+  { const t = plinth(1165, 200, 140); POV.trainers(g, t[0], t[1], { s: 0.55 });
+    fig('hero', { x: 980, y: base, pose: 'react_beside', mood: 'nod', phase: 0.5, at: [t[0], t[1] - 30] }); label('REACT_BESIDE', 1060, base + 50, "mood 'nod' (phase 0.5)"); }
+  { const t = plinth(1595, 200, 130), ny = t[1] - 52 * 0.62; POV.notebook(g, t[0], ny, { s: 0.62, closed: true });
+    fig('hero', { x: 1390, y: base, pose: 'present', at: [t[0], ny], expr: 'happy' }); label('PRESENT', 1480, base + 50, 'an open palm toward opts.at'); }
+  { const A = fig('hero', { x: 1820, y: base, pose: 'carry', item: 'shoebox' }); label('CARRY', 1820, base + 50, "item 'shoebox'"); if (A) dot(A.placeAt, '#E0F'); }
+
+  // ---- row 7: place (reach 0, 0.5, 1 onto a table; onto the floor), carrying while walking
+  y0 = 3920; base = y0 + 640;
+  band(y0, 760, '#FFFFFF', "PLACE: setting a thing down at opts.target (reach 0 · 0.5 · 1 to a table; to the floor, the knees bend) · HOLDING 'carry' while walking · magenta = anchors.placeAt");
+  [[0, 150], [0.5, 500], [1, 850]].forEach(([reach, x]) => { const t = plinth(x + 150, 250, 130);
+    const A = fig('hero', { x, y: base, pose: 'place', reach, target: t, item: 'notebook' }); if (A) dot(A.placeAt, '#E0F');
+    label('PLACE', x + 70, base + 50, 'reach ' + reach + ", item 'notebook'"); });
+  { const T = [1370, base], A = fig('hero', { x: 1220, y: base, pose: 'place', reach: 1, target: T, item: 'trainers' }); if (A) dot(A.placeAt, '#E0F'); label('PLACE', 1270, base + 50, "to the floor, item 'trainers'"); }
+  fig('hero', { x: 1580, y: base, pose: 'walk', phase: 0.2, holding: 'carry', item: 'notebook' }); label('WALK + CARRY', 1580, base + 50, "holding 'carry', item 'notebook'");
+  fig('hero', { x: 1800, y: base, pose: 'walk', phase: 0.7, holding: 'carry', item: 'shoebox', facing: -1 }); label('WALK + CARRY', 1800, base + 50, "item 'shoebox', facing -1");
+
+  // ---- row 8: the HERO rosette, pinned at anchors.chest on every pose and outfit
+  y0 = 4680; base = y0 + 640;
+  band(y0, 760, '#F4EFE6', "opts.rosette: the HERO rosette pinned at anchors.chest (blue): standing, turned, walking, leaning to place, in pajamas behind clapping hands, on Monday you; none on the back view");
+  { const A = fig('hero', { x: 150, y: base, rosette: true, expr: 'touched' }); if (A) dot(A.chest, '#2060E0'); label('ROSETTE', 150, base + 50, 'rosette: true'); }
+  fig('hero', { x: 430, y: base, facing: -1, rosette: true, pose: 'react_beside', mood: 'nod', phase: 0.4, at: [240, base - 330], expr: 'touched' }); label('TURNED', 430, base + 50, "facing -1, react_beside 'nod'");
+  fig('hero', { x: 690, y: base, rosette: true, pose: 'walk', phase: 0.3 }); label('WALKING', 690, base + 50, "pose 'walk'");
+  { const t = plinth(1060, 250, 110); fig('hero', { x: 920, y: base, rosette: 0.5, pose: 'place', reach: 1, target: t, item: 'notebook' }); label('LEANING', 960, base + 50, 'place, rosette 0.5 (popping in)'); }
+  fig('hero', { x: 1270, y: base, rosette: true, outfit: 'pajamas', pose: 'clap', phase: 0.3 }); label('PAJAMAS', 1270, base + 50, "pose 'clap'");
+  fig('monday_you', { x: 1540, y: base, rosette: true, glow: 0.6, pose: 'strike' }); label('MONDAY YOU', 1540, base + 50, "pose 'strike', glow 0.6");
+  fig('hero', { x: 1790, y: base, rosette: true, view: 'back' }); label('BACK VIEW', 1790, base + 50, 'no rosette');
+
+  // ---- row 9: the hero at the desk set (SETS.desk at 1920 x 1080, shown at half size)
+  y0 = 5440;
+  band(y0, 1160, '#2A2A2A', '');
+  g.fillStyle = '#F4EFE6'; g.font = `800 22px ${F}`; g.textAlign = 'left';
+  g.fillText("AT THE DESK SET (SETS.desk, half size): type (k, keysL / keysR, screenAt) · type_pause with the rosette · place the notebook from standDesk · place the trainers from standDoor", 28, y0 + 40);
+  if (!window.SETS || !SETS.desk) { g.fillText('kit/sets.js did not load', 28, y0 + 120); return; }
+  const lt = (hex, k) => { if (!hex || hex[0] !== '#') return null; const n = parseInt(hex.slice(1), 16), m = v => Math.round(255 - (255 - v) * (k || 0.2)); return '#' + [m(n >> 16 & 255), m(n >> 8 & 255), m(n & 255)].map(v => v.toString(16).padStart(2, '0')).join(''); };
+  const figOn = (c, who, o) => { try { return POV.figure(c, who, Object.assign({ t: 1.3 }, o)); } catch (e) { K.errs.push(who + ': ' + e.message); } };
+  const panel = (px, py, cap, draw) => {
+    const off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const og = off.getContext('2d'); og.lineCap = 'round'; og.lineJoin = 'round';
+    try { draw(og); } catch (e) { K.errs.push('desk panel: ' + e.message); }
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(off, px, py, 950, 534);
+    g.font = `800 20px ${F}`; const w = g.measureText(cap).width + 24; g.fillStyle = 'rgba(255,255,255,0.88)'; g.fillRect(px + 12, py + 12, w, 34); g.fillStyle = INK; g.textAlign = 'left'; g.fillText(cap, px + 24, py + 36);
+  };
+  const py0 = y0 + 64, py1 = py0 + 546;
+  panel(7, py0, "pose 'type', k 0.3, night", (og) => {
+    const o = { tod: 'night', laptop: 'open', typeK: 0.6, time: 1.2 }, r = SETS.desk(og, o), A = r.anchors;
+    figOn(og, 'hero', { x: A.seat.x, y: 985, scale: A.seat.s, seatAt: A.seat, facing: -1, pose: 'type', k: 0.3, keysL: A.keysL, keysR: A.keysR, screenAt: A.screen, tint: lt(r.tint) });
+    SETS.deskFront(og, Object.assign({ parts: ['desk'] }, o)); });
+  panel(963, py0, "pose 'type_pause', rosette, sunset", (og) => {
+    const o = { tod: 'sunset', laptop: 'open', typeK: 1, time: 2 }, r = SETS.desk(og, o), A = r.anchors;
+    figOn(og, 'hero', { x: A.seat.x, y: 985, scale: A.seat.s, seatAt: A.seat, facing: -1, pose: 'type_pause', keysL: A.keysL, keysR: A.keysR, screenAt: A.screen, rosette: true, tint: lt(r.tint) });
+    SETS.deskFront(og, Object.assign({ parts: ['desk'] }, o)); });
+  panel(7, py1, "pose 'place', reach 1, target anchors.notebook", (og) => {
+    const o = { tod: 'sunset', laptop: 'open' }, r = SETS.desk(og, o), A = r.anchors, st = A.standDesk;
+    figOn(og, 'hero', { x: st.x, y: st.y, scale: st.s, facing: st.facing, pose: 'place', reach: 1, target: A.notebook, tint: lt(r.tint),
+      item: (g2, ix, iy) => SETS.notebookProp(g2, ix, iy, 0.58, { kind: 'new', open: true, text: 'It was a Tuesday.' }) }); });
+  panel(963, py1, "pose 'place', reach 0.75, target anchors.shoes, day", (og) => {
+    const o = { tod: 'day' }, r = SETS.desk(og, o), A = r.anchors, st = A.standDoor;
+    figOn(og, 'hero', { x: st.x, y: st.y, scale: st.s, facing: st.facing, pose: 'place', reach: 0.75, target: A.shoes, item: 'trainers', itemS: 1.3, tint: lt(r.tint) }); });
 }
 // ---- ?tones: the brain's tones, cardigan and mug, beside the hero (skin) and Fear (lavender), at the sheet's scale and at phone size
 function drawTones(g, W, H, K) {

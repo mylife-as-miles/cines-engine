@@ -70,7 +70,7 @@
           const t = c.t, g = c.g; c.camera({ x: 520, y: 520, zoom: 2.0 });
           room(c, LAMP, { expr: 'tired', look: [-1, -0.1] }, { clock: { look: [0.6, 0.1] }, brain: { hold: 'mug', talk: TALK, expr: 'calm', look: [0.8, 0.1] } });
           c.reset();
-          if (MON.has('dayPage')) MON.card(c, 'dayPage', { x: 1560, y: 520, scale: 0.7, rot: 0.05, k: seg(t, T.today + 0.2, T.today + 0.55), day: 'MON', tag: t > T.real ? '(not real)' : false, time: t });
+          if (MON.has('dayPage')) MON.card(c, 'dayPage', { x: 1560, y: 520, scale: 0.7, rot: 0.05, k: seg(t, T.today + 0.2, T.today + 0.55), day: 'MON', tag: '(not real)', tagK: seg(t, T.real, T.real + 0.3), time: t });
           else { const k = ease.outBack(seg(t, T.today + 0.2, T.today + 0.55), 1.6);
             if (k > 0) { g.save(); g.translate(1430, 470); g.rotate(0.06); g.scale(k, k);
               GFX.rr(g, -190, -220, 380, 420, 22); GFX.inked(g, '#FFFFFF', 6); GFX.rr(g, -190, -220, 380, 96, 22); GFX.inked(g, '#E5534B', 6);
