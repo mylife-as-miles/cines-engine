@@ -8,7 +8,7 @@ Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
   python3 tools/captions.py sheet  short01 [--preview] contact sheet of every chunk at its first full frame
                                                       (--preview composites over shortNN_part.mkv without encoding)
   python3 tools/captions.py board  OUT.jpg            style board: about four frames per Short, captions on the pictures
-  python3 tools/captions.py render short01 [...]      captioned out/shortNN.mp4 (and short03_r2.mp4 for short03)
+  python3 tools/captions.py render short01 [...]      captioned out/shortNN.mp4 (and short03_alt_score.mp4 for short03)
   python3 tools/captions.py check  short01 [...]      frame count, tags, audio md5, loudness, safe area, colours, sync
 
 What it reads, per Short:
@@ -17,7 +17,8 @@ What it reads, per Short:
                                  display swaps, break overrides, subtitle break overrides
   shortNN/out/shortNN_part.mkv   the director's lossless picture: the only video source, so H.264 is encoded once
   shortNN/out/shortNN_clean.mp4  the uncaptioned delivery: its AAC is stream-copied (never re-encoded); never written here
-                                 (short03_r2_clean.mp4 for the R2 comparison mix)
+                                 (short03: short03_clean.mp4 carries Episode 01's music, the author's choice;
+                                 short03_alt_score_clean.mp4 the code-score alternative)
 
 The layer is drawn in Python and piped as raw RGBA into ffmpeg's overlay (no PNG dumps). The overlay is an 890 x 1260
 canvas placed at (60, 240), so nothing the tool draws can land outside the text-safe box x 60-950, y 240-1500, or in
@@ -58,7 +59,7 @@ BANNED = {'shoe yellow #F8CC00': (0xF8, 0xCC, 0x00), 'shoe shade #E0B000': (0xE0
 SHORTS = {
     'short01': {'clean': ['short01_clean.mp4'], 'out': ['short01.mp4']},
     'short02': {'clean': ['short02_clean.mp4'], 'out': ['short02.mp4']},
-    'short03': {'clean': ['short03_clean.mp4', 'short03_r2_clean.mp4'], 'out': ['short03.mp4', 'short03_r2.mp4']},
+    'short03': {'clean': ['short03_clean.mp4', 'short03_alt_score_clean.mp4'], 'out': ['short03.mp4', 'short03_alt_score.mp4']},
 }
 DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart']
