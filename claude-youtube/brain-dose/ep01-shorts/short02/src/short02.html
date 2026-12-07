@@ -42,7 +42,7 @@ const PILE_S = 0.40;                              // the pile's items (the props
 const BOOK_S = 0.38;                              // Sam's one book (fits a wall-calendar cell)
 const CARD_S = 0.85;                              // the note card: 221 x 153 (reads at 45 px in the C close-up)
 const PHONE_S = 1.2;
-const END = 54;                                   // the hard cut (the PDF's 54 s target): 1296 frames
+const END = Math.max(54, Math.ceil((say('S2_8').t1 + 1.0) * 12) / 12);   // the hard cut: ~1 s after the last word (the reading held), on a drawing; never under the PDF's 54 s
 const W0 = (id, p, k) => say(id, p, k).t0, W1 = (id, p, k) => say(id, p, k).t1;
 
 // ------------------------------------------------------------------ the timeline: every beat hangs on a phrase
