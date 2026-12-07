@@ -10133,6 +10133,558 @@
     SETS.kitchen = function (g, o) { return isSink(o) ? SETS.kitchenSink(g, o) : kOld(g, o); };
     SETS.kitchenFront = function (g, o) { return isSink(o) ? SETS.kitchenSinkFront(g, o) : kFOld(g, o); }; }
 
+  // ---------------------------------------------------------------- the cards (all (g, x, y, s, o) or (g, o); o.k is the entrance as every card)
+  // a hand mic: a mesh ball on a tapered dark handle; (x, y) = the ball's centre, the handle pointing down at rot 0
+  function fwHandMic(g, x, y, s, rot) {
+    g.save(); g.translate(x, y); g.rotate(rot || 0); g.scale(s, s);
+    shape(g, () => { g.beginPath(); g.moveTo(-26, 34); g.lineTo(26, 34); g.lineTo(16, 220); g.quadraticCurveTo(0, 232, -16, 220); g.closePath(); }, '#2E3038', LW.small, '#22242A', () => rectP(g, 6, 20, 30, 220));
+    shape(g, () => rrP(g, -34, 24, 68, 26, 10), '#9AA3AA', LW.small, '#7E868D', () => rectP(g, -34, 40, 68, 10));
+    ellP(g, 0, -20, 50, 54); g.fillStyle = '#B7BEC5'; g.fill();
+    clipDo(g, () => ellP(g, 0, -20, 50, 54), () => {
+      ellP(g, 20, -4, 46, 52); g.fillStyle = '#9AA2AA'; g.fill();
+      g.strokeStyle = rgba(INK, 0.35); g.lineWidth = 2.4; g.beginPath(); for (let i = -5; i <= 5; i++) { g.moveTo(i * 10, -80); g.lineTo(i * 10, 40); g.moveTo(-60, -20 + i * 10); g.lineTo(60, -20 + i * 10); } g.stroke();
+    });
+    ellP(g, 0, -20, 50, 54); paint(g, null, LW.small);
+    g.beginPath(); g.ellipse(-20, -44, 9, 16, 0.5, 0, TAU); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fill();
+    g.restore();
+  }
+  // trap {bait: 'mic'}: the cage's bait is a hand mic lying on the floor plate, glinting (notebookProp kind 'mic'; every other bait as before)
+  { const nbOld = notebookProp;
+    notebookProp = function (g, x, y, s, o) {
+      if (!o || o.kind !== 'mic') return nbOld(g, x, y, s, o);
+      const time = o.time || 0; g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'round'; g.lineCap = 'round';
+      softEll(g, 10, 4, 170, 22, 'rgba(60,40,20,0.3)');
+      fwHandMic(g, -70, -46, 0.82, -1.42);
+      for (const [sx, sy, ph] of [[-96, -96, 0], [-40, -70, 1.7], [90, -40, 3.1]]) { const tw = 0.5 + 0.5 * Math.sin(time * 4 + ph); sparkle(g, sx, sy, 8 + 12 * tw, '#FFFFFF', time * 0.5 + ph); }
+      g.restore();
+    };
+  }
+  // the red and white ring of a life buoy (outer R, inner r), turned by rot; a rope loops round it
+  function fwRing(g, R, r, rot, rope) {
+    const ring = () => { g.beginPath(); g.arc(0, 0, R, 0, TAU); g.moveTo(r, 0); g.arc(0, 0, r, 0, TAU, true); };
+    cardShadow(g, ring, 10, 16, 0.25);
+    g.save(); ring(); g.clip('evenodd');
+    for (let i = 0; i < 8; i++) { const a0 = rot + i * TAU / 8; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R + 4, a0, a0 + TAU / 8); g.closePath(); g.fillStyle = i % 2 ? '#FFFAF0' : FW.red; g.fill(); }
+    g.beginPath(); g.arc(R * 0.18, R * 0.22, (R + r) / 2 + 8, -0.3, Math.PI * 0.9); g.lineWidth = (R - r) * 0.55; g.strokeStyle = 'rgba(120,40,30,0.18)'; g.stroke();
+    g.beginPath(); g.arc(-R * 0.1, -R * 0.12, (R + r) / 2, Math.PI * 1.05, Math.PI * 1.45); g.lineWidth = (R - r) * 0.2; g.strokeStyle = 'rgba(255,255,255,0.5)'; g.stroke();
+    g.restore();
+    ring(); g.lineWidth = LW.frame; g.strokeStyle = INK; g.stroke();
+    if (rope !== false) {
+      for (let i = 0; i < 4; i++) {
+        const a0 = rot + TAU / 16 + i * TAU / 4, a1 = a0 + TAU / 4 - 0.02;
+        const p = (a, rr) => [Math.cos(a) * rr, Math.sin(a) * rr];
+        g.beginPath(); const [x0, y0] = p(a0, R - 6), [x1, y1] = p(a1, R - 6), [cx, cy] = p((a0 + a1) / 2, R + 46);
+        g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.lineWidth = 14 + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = 14; g.strokeStyle = '#E9D9B5'; g.stroke();
+        for (const a of [a0, a1]) { const [bx, by] = p(a, R - 4); g.save(); g.translate(bx, by); g.rotate(a); shape(g, () => rrP(g, -24, -12, 48, 24, 8), '#E9D9B5', LW.detail); g.restore(); }
+      }
+    }
+  }
+  // mistakeCard {n (1), label ('MISTAKE')}: a red warning card, the word in cream and the number in a cream disc.
+  SETS.mistakeCard = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'MISTAKE' : String(o.label), n = o.n == null ? 1 : o.n, TF = 120, NF = 190;
+    const tw = ycMeasure(g, label, TF, 1000) + 6 * label.length, w = tw + 380, h = 320;
+    const st = cardIn(g, o, 960, 520, TF, TF); if (!st) return null;
+    const path = () => rrP(g, -w / 2, -h / 2, w, h, 40);
+    cardShadow(g, path, 14, 18, 0.3);
+    shape(g, path, FW.red, LW.frame, FW.redSh, () => polyP(g, [-w / 2, h / 2 - 60, w / 2, h / 2 - 120, w / 2, h / 2 + 4, -w / 2, h / 2 + 4]));
+    rrP(g, -w / 2 + 20, -h / 2 + 20, w - 40, h - 40, 26); paint(g, null, 5, 'rgba(255,248,236,0.75)');
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ellP(g, sx * (w / 2 - 44), sy * (h / 2 - 44), 9, 9); paint(g, FW.redPale, LW.detail); }
+    const tx = -w / 2 + 70 + tw / 2;
+    spaced(g, 6); ycText(g, label, tx + 4, 10, TF, 1000, FW.cream); spaced(g, 0);
+    const nx = w / 2 - 170; ellP(g, nx, 0, 124, 124); paint(g, FW.cream, LW.frame);
+    ycText(g, String(n), nx + 2, 14, NF, 1000, FW.red);
+    return cardDone(g, st, w, h);
+  };
+  // panicLabel {text ('PANIC!'), shake (1)}: a red starburst sticker that trembles with o.time.
+  SETS.panicLabel = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const text = o.text == null ? 'PANIC!' : String(o.text), TF = 140, time = o.time || 0, sh = o.shake == null ? 1 : +o.shake;
+    const tw = ycMeasure(g, text, TF, 1000) + 8 * text.length, rx = tw / 2 + 150, ry = 230;
+    const st = cardIn(g, o, 960, 420, TF, TF); if (!st) return null;
+    g.translate(Math.sin(time * 47) * 7 * sh, Math.cos(time * 39) * 4 * sh); g.rotate(Math.sin(time * 31) * 0.03 * sh);
+    const burst = (k, n) => { g.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * TAU - Math.PI / 2, rr = i % 2 ? 0.8 : 1 + 0.05 * Math.sin(i * 2.7); g.lineTo(Math.cos(a) * rx * k * rr, Math.sin(a) * ry * k * rr); } g.closePath(); };
+    cardShadow(g, () => burst(1, 16), 12, 16, 0.28);
+    burst(1, 16); paint(g, FW.gold, LW.frame);
+    burst(0.86, 16); paint(g, FW.red, LW.small);
+    spaced(g, 8); g.save(); g.lineJoin = 'round'; g.font = font(1000, TF); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 14; g.strokeStyle = FW.redSh; g.strokeText(text, 4, 12); g.restore();
+    ycText(g, text, 4, 10, TF, 1000, FW.cream); spaced(g, 0);
+    return cardDone(g, st, rx * 2, ry * 2);
+  };
+  // lifeRing {text ('RESCUE PLAN'; false: none), spin (radians), time}: a life buoy bobbing, a navy plate across it.
+  SETS.lifeRing = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const text = o.text === false ? null : (o.text == null ? 'RESCUE PLAN' : String(o.text)), TF = 84, time = o.time || 0, R = 300, r = 160;
+    const tw = text ? ycMeasure(g, text, TF, 1000) + 6 * text.length : 0, w = Math.max(2 * R + 100, tw + 120), h = 2 * R + 100;
+    const st = cardIn(g, o, 960, 520, text ? TF : 0, text ? TF : 0); if (!st) return null;
+    g.translate(0, Math.sin(time * 1.6) * 10); g.rotate(Math.sin(time * 1.1) * 0.035);
+    fwRing(g, R, r, (o.spin || 0) - 0.2);
+    if (text) {
+      const pw = tw + 100, ph = 128;
+      cardShadow(g, () => rrP(g, -pw / 2, -ph / 2, pw, ph, 30), 8, 12, 0.28);
+      shape(g, () => rrP(g, -pw / 2, -ph / 2, pw, ph, 30), FW.navy, LW.frame, '#284452', () => rectP(g, -pw / 2, ph / 2 - 26, pw, 26));
+      spaced(g, 6); ycText(g, text, 3, 6, TF, 1000, '#FFFFFF'); spaced(g, 0);
+    }
+    return cardDone(g, st, w, h);
+  };
+  // photocopier {copies (pages out so far; default o.time * 1.6), label ('SPEECH')}: a copier spitting out the same speech again and again,
+  // each page flying onto a growing pile.
+  SETS.photocopier = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'SPEECH' : String(o.label), time = o.time || 0, copies = Math.max(0, o.copies != null ? +o.copies : time * 1.6), PF = 56, PS = 0.9;
+    const w = 1300, h = 760;
+    const st = cardIn(g, o, 960, 560, PF * PS, 0); if (!st) return null;
+    const MX = -230, page = (px, py, rot, sc) => {
+      g.save(); g.translate(px, py); g.rotate(rot); g.scale(sc, sc);
+      shape(g, () => rrP(g, -130, -170, 260, 340, 10), '#FFFDF8', LW.small, '#EFE8DC', () => rectP(g, -130, 130, 260, 40));
+      ycText(g, label, 0, -112, PF, 1000, FW.navy);
+      g.strokeStyle = '#B9C0C6'; g.lineWidth = 10; g.beginPath(); for (let i = 0; i < 4; i++) { const yy = -40 + i * 46, ww = [200, 170, 190, 120][i]; g.moveTo(-100, yy); g.lineTo(-100 + ww, yy); } g.stroke();
+      g.restore();
+    };
+    softEll(g, MX + 40, 300, 460, 40, 'rgba(70,40,20,0.3)');
+    // the pile of copies on the right
+    const landed = Math.floor(copies), PILE = { x: 440, y: 150 };
+    const stack = Math.min(landed, 14);
+    for (let i = 0; i < Math.max(0, stack - 5); i++) { rrP(g, PILE.x - 120, PILE.y + 148 - i * 7, 240, 10, 4); paint(g, '#FFFDF8', 2.4); }
+    for (let i = Math.max(0, landed - 5); i < landed; i++) { const lvl = Math.min(i, 14) - Math.max(0, landed - 5) + Math.max(0, stack - 5); page(PILE.x + Math.sin(i * 2.3) * 14, PILE.y - lvl * 7 + 10, Math.sin(i * 1.7) * 0.05, PS); }
+    // the machine
+    shape(g, () => rrP(g, MX - 300, -60, 600, 360, 24), '#E9E2D4', LW.frame, '#D6CDBD', () => rectP(g, MX - 300, 220, 600, 80));
+    shape(g, () => rrP(g, MX - 280, 30, 560, 70, 12), '#D6CDBD', LW.small);
+    shape(g, () => rrP(g, MX - 260, 120, 520, 60, 10), '#F4EFE6', LW.small); shape(g, () => rrP(g, MX - 40, 140, 80, 16, 8), '#9AA3AA', LW.detail);
+    shape(g, () => rrP(g, MX - 260, 200, 520, 60, 10), '#F4EFE6', LW.small); shape(g, () => rrP(g, MX - 40, 220, 80, 16, 8), '#9AA3AA', LW.detail);
+    // the scan light under the lid, sweeping
+    const sx = MX - 240 + 480 * (0.5 + 0.5 * Math.sin(time * 5));
+    shape(g, () => rrP(g, MX - 320, -110, 640, 56, 14), '#5E6064', LW.frame, '#474950', () => rectP(g, MX - 320, -70, 640, 16));
+    softEll(g, sx, -56, 70, 16, 'rgba(160,255,200,0.9)'); rectP(g, sx - 8, -60, 16, 10); g.fillStyle = '#DFFFEA'; g.fill();
+    // the control panel and the out slot on the right side
+    shape(g, () => rrP(g, MX + 120, -150, 200, 70, 14), '#3D3F48', LW.small);
+    rrP(g, MX + 136, -138, 100, 46, 8); paint(g, '#BFF0D8', LW.detail);
+    ellP(g, MX + 278, -115, 20, 20); paint(g, '#77CC81', LW.detail);
+    shape(g, () => polyP(g, [MX + 300, -20, MX + 420, 20, MX + 420, 50, MX + 300, 30]), '#BDB4A4', LW.small);
+    // the page in flight
+    const u = copies - landed; if (u > 0.001) {
+      const e = easeOutCubic(u), px = lerp(MX + 360, PILE.x, e), py = lerp(-60, PILE.y - Math.min(landed, 14) * 7, e) - Math.sin(u * Math.PI) * 140, rot = lerp(-0.5, 0.03, e);
+      page(px, py, rot, PS * lerp(0.6, 1, e));
+    }
+    return cardDone(g, st, w, h);
+  };
+  // speechBubbleRow {n (bubbles shown, 0..4; a fraction pops the next), ticked (0..4: a green tick on each in turn), text ('DITTO!'), count (4)}:
+  // a row of identical speech bubbles, tails down, to hang over a row of speakers. Default centre (960, 300).
+  SETS.speechBubbleRow = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const N = o.count || 4, n = o.n == null ? N : +o.n, ticked = +(o.ticked || 0), text = o.text == null ? 'DITTO!' : String(o.text), TF = 84;
+    const bw = Math.max(380, ycMeasure(g, text, TF, 1000) + 90), bh = 210, gap = bw + 50, w = gap * (N - 1) + bw + 40, h = bh + 120;
+    const st = cardIn(g, o, 960, 300, TF, TF); if (!st) return null;
+    for (let i = 0; i < N; i++) {
+      const kb = clamp(n - i); if (kb <= 0) continue;
+      const e = easeOutBack(clamp(kb / 0.7)), bx = (i - (N - 1) / 2) * gap;
+      g.save(); g.translate(bx, bh / 2 + 40); g.scale(e, e); g.translate(0, -(bh / 2 + 40)); g.globalAlpha *= clamp(kb / 0.2);
+      const tail = () => { g.beginPath(); g.moveTo(-60, bh / 2 - 10); g.lineTo(-70, bh / 2 + 70); g.lineTo(10, bh / 2 - 10); g.closePath(); };
+      cardShadow(g, () => { rrP(g, -bw / 2, -bh / 2, bw, bh, 60); }, 10, 14, 0.22);
+      tail(); paint(g, '#FFFDF8', LW.frame); rrP(g, -bw / 2, -bh / 2, bw, bh, 60); paint(g, '#FFFDF8', LW.frame);
+      g.beginPath(); g.moveTo(-58, bh / 2 - 14); g.lineTo(8, bh / 2 - 14); g.lineWidth = 12; g.strokeStyle = '#FFFDF8'; g.stroke();
+      ycText(g, text, 2, 8, TF, 1000, FW.navy);
+      tickBadge(g, bw / 2 - 20, -bh / 2 + 10, 50, clamp(ticked - i), '#4FB36A');
+      g.restore();
+    }
+    return cardDone(g, st, w, h);
+  };
+  // numberTag {n (5), text (default '#' + n)}: a teal prize rosette with two ribbon tails, swinging a little with o.time.
+  SETS.numberTag = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const text = o.text == null ? '#' + (o.n == null ? 5 : o.n) : String(o.text), TF = 130, time = o.time || 0;
+    const R = Math.max(170, ycMeasure(g, text, TF, 1000) / 2 + 60), w = 2 * R + 60, h = 2 * R + 300;
+    const st = cardIn(g, o, 960, 500, TF, TF); if (!st) return null;
+    g.rotate(Math.sin(time * 1.4) * 0.04);
+    for (const sd of [-1, 1]) {
+      g.save(); g.rotate(sd * 0.22);
+      shape(g, () => polyP(g, [-50, 0, 50, 0, 50, R + 230, 0, R + 190, -50, R + 230]), sd < 0 ? FW.teal : FW.gold, LW.frame, sd < 0 ? FW.tealSh : FW.goldSh, () => rectP(g, 10, 0, 40, R + 240));
+      g.restore();
+    }
+    const sc = () => { g.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU, rr = R * (i % 2 ? 0.93 : 1); g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); };
+    cardShadow(g, sc, 10, 14, 0.28);
+    shape(g, sc, FW.teal, LW.frame, FW.tealSh, () => ellP(g, R * 0.22, R * 0.26, R * 0.95, R * 0.9));
+    ellP(g, 0, 0, R - 44, R - 44); paint(g, FW.cream, LW.small);
+    ellP(g, 0, 0, R - 60, R - 60); paint(g, null, 3, FW.gold);
+    ycText(g, text, 3, 10, TF, 1000, FW.navy);
+    return cardDone(g, st, w, h);
+  };
+  // lyricBar {text ('SAID EVERYTHING I WANTED TO SAY'), sung (0..1: the part already sung turns gold, a ball bouncing on the words)}: a
+  // karaoke bar. Default centre (960, 930).
+  SETS.lyricBar = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const text = o.text == null ? 'SAID EVERYTHING I WANTED TO SAY' : String(o.text), TF = 72, sung = clamp(o.sung != null ? +o.sung : (o.progress != null ? +o.progress : 0.5));
+    const tw = ycMeasure(g, text, TF, 1000), w = Math.max(1100, tw + 300), h = 170;
+    const st = cardIn(g, Object.assign({ rot: 0 }, o), 960, 930, TF, TF); if (!st) return null;
+    const path = () => rrP(g, -w / 2, -h / 2, w, h, 44);
+    cardShadow(g, path, 10, 14, 0.3);
+    shape(g, path, FW.panel, LW.frame, FW.panelSh, () => rectP(g, -w / 2, h / 2 - 30, w, 30));
+    rrP(g, -w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 32); paint(g, null, 3, 'rgba(255,255,255,0.14)');
+    const note = (nx, ny, sc2) => { g.save(); g.translate(nx, ny); g.scale(sc2, sc2); g.fillStyle = FW.gold; g.strokeStyle = FW.gold; ellP(g, -10, 22, 16, 12); g.fill(); ellP(g, 30, 14, 16, 12); g.fill(); g.lineWidth = 7; g.beginPath(); g.moveTo(4, 22); g.lineTo(4, -26); g.lineTo(44, -34); g.lineTo(44, 14); g.stroke(); g.restore(); };
+    note(-w / 2 + 70, -6, 1); note(w / 2 - 90, -6, 1);
+    const x0 = -tw / 2;
+    ycText(g, text, 0, 6, TF, 1000, 'rgba(255,243,220,0.55)');
+    if (sung > 0) clipDo(g, () => rectP(g, x0 - 4, -h / 2, tw * sung + 4, h), () => ycText(g, text, 0, 6, TF, 1000, FW.ledGold));
+    // the ball hops from word to word
+    const words = text.split(/\s+/).length, ph = sung * words, bxx = x0 + tw * sung, hop = Math.abs(Math.sin(ph * Math.PI)) * 46;
+    if (sung > 0 && sung < 1) { softEll(g, bxx, -h / 2 - 4, 22, 6, 'rgba(0,0,0,0.25)'); ellP(g, bxx, -h / 2 - 30 - hop, 20, 20); paint(g, FW.red, LW.small); }
+    return cardDone(g, st, w, h);
+  };
+  // fewWords {n (3), cross 0..1 (a red cross over the number), label ('A FEW WORDS')}: "A FEW WORDS = 3" on a paper card.
+  SETS.fewWords = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'A FEW WORDS' : String(o.label), n = o.n == null ? 3 : o.n, TF = 100, NF = 190;
+    const tw = ycMeasure(g, label, TF, 1000), w = tw + 520, h = 360;
+    const st = cardIn(g, o, 960, 500, TF, TF); if (!st) return null;
+    paperCard(g, -w / 2, -h / 2, w, h, { r: 40 });
+    const tx = -w / 2 + 70 + tw / 2; ycText(g, label, tx, 10, TF, 1000, FW.navy);
+    ycText(g, '=', tx + tw / 2 + 70, 2, 120, 1000, FW.navy);
+    const nx = w / 2 - 170; ellP(g, nx, 0, 120, 120); paint(g, FW.gold, LW.frame);
+    ycText(g, String(n), nx + 2, 14, NF, 1000, FW.navy);
+    crossMark(g, nx, 0, 104, clamp(o.cross || 0), FW.red);
+    return cardDone(g, st, w, h);
+  };
+  // endlessScroll {unroll 0..1 (the roll drops away past the bottom), feed (px the text has scrolled; default o.time * 90 * speed), speed}:
+  // a paper scroll from a wooden roller that never ends: PART 1, PART 2 ... PART 47. Default centre (960, 540).
+  SETS.endlessScroll = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const time = o.time || 0, un = clamp(o.unroll != null ? +o.unroll : 1), feed = o.feed != null ? +o.feed : time * 90 * (o.speed == null ? 1 : +o.speed), PF = 56;
+    const w = 820, h = 1080, top = -470, pw = 700, yb = top + 60 + easeOutCubic(un) * 1150;
+    const st = cardIn(g, Object.assign({ rot: 0 }, o), 960, 540, PF, 0); if (!st) return null;
+    // the paper, its text scrolling up, the roll at its foot
+    cardShadow(g, () => rectP(g, -pw / 2, top, pw, yb - top), 12, 0, 0.22);
+    shape(g, () => rectP(g, -pw / 2, top, pw, yb - top), '#FFF8E8', LW.small, '#F1E4C8', () => rectP(g, pw / 2 - 60, top, 60, yb - top));
+    clipDo(g, () => rectP(g, -pw / 2, top + 30, pw, yb - top - 30), () => {
+      const RH = 74, j0 = Math.floor(feed / RH) - 1;
+      for (let j = j0; j < j0 + 18; j++) {
+        if (j < 0) continue; const yy = top + 110 + j * RH - feed; if (yy > yb + 40) break;
+        if (j % 6 === 0) { ycText(g, 'PART ' + (j / 6 + 1), -pw / 2 + 60, yy, PF, 1000, FW.red, 'left'); continue; }
+        const r = rng(j * 7 + 3); g.strokeStyle = '#B9AE9A'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); let xx = -pw / 2 + 60;
+        while (xx < pw / 2 - 120) { const ww = 50 + r() * 110; g.moveTo(xx, yy); g.lineTo(Math.min(pw / 2 - 70, xx + ww), yy); xx += ww + 26; } g.stroke();
+      }
+    });
+    if (yb < h / 2 + 80) {
+      shape(g, () => rrP(g, -pw / 2 - 16, yb - 40, pw + 32, 80, 38), '#FFF1D6', LW.small, '#EAD9B6', () => rectP(g, -pw / 2 - 16, yb + 6, pw + 32, 40));
+      g.beginPath(); g.ellipse(-pw / 2 - 16, yb, 16, 38, 0, 0, TAU); paint(g, '#EAD9B6', LW.detail);
+    }
+    // the wooden roller with its knobs
+    shape(g, () => rrP(g, -w / 2 + 20, top - 34, w - 40, 64, 30), '#C98A55', LW.frame, '#A8703F', () => rectP(g, -w / 2 + 20, top + 6, w - 40, 26));
+    for (const sd of [-1, 1]) shape(g, () => ellP(g, sd * (w / 2 - 4), top - 2, 34, 42), '#A8703F', LW.frame, '#8A5A33', () => rectP(g, sd * (w / 2 - 4), top - 40, 40, 80));
+    return cardDone(g, st, w, h);
+  };
+  // flashbackFrame {year (2009), wash (1: tone what is under it sepia; 0: none), time}: a full-frame old photograph over the shot: a cream
+  // deckle-edged border, corner mounts, flickering scratches, the year in a camera's orange date stamp. o.k 0..1 settles it in, 1..2 out.
+  SETS.flashbackFrame = function (g, o) {
+    o = (o && typeof o === 'object') ? o : {}; refresh();
+    const k = o.k == null ? 1 : o.k, kin = clamp(k), kout = clamp(k - 1), a = clamp(kin / 0.3) * (1 - easeInCubic(kout)); if (a <= 0.001) return null;
+    const time = o.time || 0, year = o.year == null ? '2009' : String(o.year), wash = o.wash == null ? 1 : clamp(+o.wash), B = 54;
+    g.save(); g.globalAlpha *= a; g.lineJoin = 'round'; g.lineCap = 'round';
+    if (wash > 0) fwTone(g, wash * a, 0, 0, W, H);
+    const vg = g.createRadialGradient(W / 2, H / 2, 380, W / 2, H / 2, 1150); vg.addColorStop(0, 'rgba(70,40,16,0)'); vg.addColorStop(1, 'rgba(70,40,16,0.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    // flicker: a few scratches and specks that change twelve times a second
+    const fr = rng(1 + Math.floor(time * 12) * 7);
+    g.strokeStyle = 'rgba(255,246,226,0.5)'; g.lineWidth = 2;
+    for (let i = 0; i < 3; i++) { const sx = B + fr() * (W - 2 * B), y0 = fr() * H * 0.5; g.beginPath(); g.moveTo(sx, y0); g.lineTo(sx + (fr() - 0.5) * 10, y0 + 200 + fr() * 500); g.stroke(); }
+    for (let i = 0; i < 14; i++) { ellP(g, B + fr() * (W - 2 * B), B + fr() * (H - 2 * B), 1.5 + fr() * 3, 1.5 + fr() * 3); g.fillStyle = fr() < 0.5 ? 'rgba(60,36,16,0.45)' : 'rgba(255,246,226,0.55)'; g.fill(); }
+    // the border settles in from a little larger
+    const sc = 1 + 0.1 * (1 - easeOutCubic(clamp(kin / 0.6)));
+    g.translate(W / 2, H / 2); g.scale(sc, sc); g.translate(-W / 2, -H / 2);
+    const deckle = () => {
+      g.beginPath(); g.rect(-200, -200, W + 400, H + 400);
+      const pts = []; const r = rng(11), step = 22;
+      for (let x = B; x <= W - B; x += step) pts.push([x, B + r() * 6]);
+      for (let y2 = B; y2 <= H - B; y2 += step) pts.push([W - B - r() * 6, y2]);
+      for (let x = W - B; x >= B; x -= step) pts.push([x, H - B - r() * 6]);
+      for (let y2 = H - B; y2 >= B; y2 -= step) pts.push([B + r() * 6, y2]);
+      g.moveTo(pts[0][0], pts[0][1]); for (const p of pts) g.lineTo(p[0], p[1]); g.closePath();
+    };
+    deckle(); g.fillStyle = '#F3E6CC'; g.fill('evenodd');
+    deckle(); g.save(); g.clip('evenodd'); g.fillStyle = 'rgba(160,120,70,0.25)'; g.fillRect(0, H - 40, W, 40); g.fillRect(W - 30, 0, 30, H); g.restore();
+    g.lineWidth = 3; g.strokeStyle = rgba(INK, 0.55); deckle(); g.stroke();
+    for (const [cx, cy, sx, sy] of [[B, B, 1, 1], [W - B, B, -1, 1], [B, H - B, 1, -1], [W - B, H - B, -1, -1]]) { polyP(g, [cx - sx * 6, cy - sy * 6, cx + sx * 96, cy - sy * 6, cx - sx * 6, cy + sy * 96]); paint(g, '#3A2A20', LW.detail); }
+    // the date stamp
+    g.save(); g.font = font(1000, 96); g.textAlign = 'right'; g.textBaseline = 'alphabetic'; spaced(g, 8);
+    g.shadowColor = 'rgba(255,130,40,0.8)'; g.shadowBlur = 18; g.fillStyle = '#FF9A3C'; g.fillText(year, W - B - 70, H - B - 54); g.shadowBlur = 0; spaced(g, 0); g.restore();
+    g.restore();
+    return { x: 0, y: 0, w: W, h: H, inner: { x: B, y: B, w: W - 2 * B, h: H - 2 * B } };
+  };
+  // exitDoor {open 0..1 (the door swings in, away from us; the doorway glows), slam 0..1 (impact lines after it shuts), sign ('EXIT')}:
+  // a door in a wall panel with a green exit sign. Returns, besides its rect, doorway {x, y, w, h} and floor (y) in the caller's
+  // coordinates (to clip a figure walking out). Default centre (960, 540).
+  SETS.exitDoor = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const sign = o.sign == null ? 'EXIT' : String(o.sign), TF = 80, op = clamp(o.open || 0), time = o.time || 0;
+    const w = 760, h = 1000, DW = 430, DH = 700, fy = 410, dx0 = -DW / 2, dy0 = fy - DH;
+    const M0 = g.getTransform ? g.getTransform() : null;
+    const st = cardIn(g, Object.assign({ rot: 0 }, o), 960, 540, TF, TF); if (!st) return null;
+    // the wall panel and the floor strip
+    const wall = () => rrP(g, -w / 2, -h / 2, w, h, 36);
+    cardShadow(g, wall, 12, 16, 0.25);
+    shape(g, wall, '#F4E3C4', LW.frame, '#E8D2AC', () => rectP(g, -w / 2, fy, w, h / 2 - fy + 4));
+    clipDo(g, wall, () => { rectP(g, -w / 2, fy, w, 200); g.fillStyle = '#C98A55'; g.fill(); line(g, -w / 2, fy, w / 2, fy, LW.small); });
+    // the doorway: light from outside, a stripe of floor
+    rectP(g, dx0, dy0, DW, DH); const lg = g.createLinearGradient(0, dy0, 0, fy); lg.addColorStop(0, '#FFFBEA'); lg.addColorStop(1, '#FFE7A8'); g.fillStyle = lg; g.fill();
+    softEll(g, 0, fy - 200, 260, 300, 'rgba(255,255,255,0.6)');
+    // the leaf, hinged on the left, swinging away
+    const ang = op * Math.PI * 0.45, lw2 = DW * Math.cos(ang), shrink = 60 * Math.sin(ang);
+    if (lw2 > 2) {
+      const pts = [dx0, dy0, dx0 + lw2, dy0 + shrink * 0.6, dx0 + lw2, fy - shrink * 0.4, dx0, fy];
+      shape(g, () => polyP(g, pts), mix(FW.teal, '#1F4F58', op * 0.35), LW.small, FW.tealSh, () => polyP(g, [dx0, fy - 60, dx0 + lw2, fy - 60 - shrink * 0.2, dx0 + lw2, fy, dx0, fy]));
+      const by = dy0 + DH * 0.52; g.lineWidth = 16 + 2 * LW.detail; g.strokeStyle = INK; g.beginPath(); g.moveTo(dx0 + lw2 * 0.12, by); g.lineTo(dx0 + lw2 * 0.88, by + shrink * 0.1); g.stroke(); g.lineWidth = 16; g.strokeStyle = '#C9CED3'; g.stroke();
+      shape(g, () => rrP(g, dx0 + lw2 * 0.3, dy0 + 90 + shrink * 0.1, lw2 * 0.4, 130, 6), 'rgba(255,253,246,0.9)', LW.detail);
+    }
+    // the frame
+    for (const [fx, fy0, fw, fh] of [[dx0 - 26, dy0 - 26, 26, DH + 26], [dx0 + DW, dy0 - 26, 26, DH + 26], [dx0 - 26, dy0 - 26, DW + 52, 26]]) shape(g, () => rectP(g, fx, fy0, fw, fh), '#E9E2D4', LW.small, '#D6CDBD', () => rectP(g, fx + fw * 0.6, fy0, fw * 0.4, fh));
+    // the sign: a green box, a running figure heading for a door, the word
+    const tw = ycMeasure(g, sign, TF, 1000) + 6 * sign.length, sw = tw + 160, sh2 = 120, sy = dy0 - 60 - sh2;
+    line(g, -sw * 0.3, sy - 34, -sw * 0.3, sy, 5); line(g, sw * 0.3, sy - 34, sw * 0.3, sy, 5);
+    shape(g, () => rrP(g, -sw / 2, sy, sw, sh2, 16), '#2E9A5E', LW.frame, '#25804D', () => rectP(g, -sw / 2, sy + sh2 - 20, sw, 20));
+    softEll(g, 0, sy + sh2 / 2, sw * 0.6, sh2 * 0.8, 'rgba(120,255,170,0.25)');
+    const fx2 = -sw / 2 + 62, fy2 = sy + sh2 / 2; g.strokeStyle = '#FFFFFF'; g.lineWidth = 7; g.lineCap = 'round';
+    ellP(g, fx2 + 6, fy2 - 30, 8, 8); g.fillStyle = '#FFFFFF'; g.fill();
+    g.beginPath(); g.moveTo(fx2 + 2, fy2 - 18); g.lineTo(fx2 - 4, fy2 + 6); g.lineTo(fx2 - 18, fy2 + 26); g.moveTo(fx2 - 4, fy2 + 6); g.lineTo(fx2 + 12, fy2 + 26); g.moveTo(fx2 - 16, fy2 - 6); g.lineTo(fx2 + 2, fy2 - 16); g.lineTo(fx2 + 18, fy2 - 4); g.stroke();
+    spaced(g, 6); ycText(g, sign, 40, sy + sh2 / 2 + 6, TF, 1000, '#FFFFFF'); spaced(g, 0);
+    // the slam
+    const sl = clamp(o.slam || 0);
+    if (sl > 0 && op < 0.05) { g.save(); g.globalAlpha *= 1 - sl; for (let i = 0; i < 6; i++) { const a2 = -Math.PI / 2 + (i - 2.5) * 0.35, r0 = DH * 0.62 + sl * 60; line(g, Math.cos(a2) * r0, fy - DH / 2 + Math.sin(a2) * r0 * 0.9, Math.cos(a2) * (r0 + 70), fy - DH / 2 + Math.sin(a2) * (r0 + 70) * 0.9, 9, INK); } g.restore(); }
+    const p0 = localToCaller(g, M0, dx0, dy0), p1 = localToCaller(g, M0, dx0 + DW, fy);
+    return cardDone(g, st, w, h, { doorway: { x: p0.x, y: p0.y, w: p1.x - p0.x, h: p1.y - p0.y }, floor: p1.y });
+  };
+  // tumbleweed {roll 0..1 (across from x0 (-220) to x1 (2140), bouncing and turning), x, y (the ground, 930), scale, time, seed}: a dry
+  // tumbleweed with dust puffs where it lands. With no roll it sits at o.x, turning with o.time.
+  SETS.tumbleweed = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const k = o.k == null ? 1 : o.k, a = clamp(k / 0.15) * (1 - clamp(k - 1)); if (a <= 0.001) return null;
+    const sc = o.scale || 1, R = 120 * sc, gy = o.y == null ? 930 : o.y, time = o.time || 0;
+    const roll = o.roll != null ? clamp(+o.roll) : null, x0 = o.x0 == null ? -220 : o.x0, x1 = o.x1 == null ? W + 220 : o.x1;
+    const cx = roll != null ? lerp(x0, x1, roll) : (o.x == null ? 960 : o.x), hops = 5, ph = roll != null ? roll * hops : time * 1.2;
+    const hop = Math.abs(Math.sin(ph * Math.PI)) * 80 * sc, rot = roll != null ? (cx - x0) / R : time * 2;
+    g.save(); g.globalAlpha *= a; g.lineJoin = 'round'; g.lineCap = 'round';
+    softEll(g, cx, gy, R * (1.0 - hop / (260 * sc)), R * 0.16, 'rgba(110,70,30,0.3)');
+    const land = Math.abs(Math.sin(ph * Math.PI)); if (land < 0.35) { const pu = 1 - land / 0.35; for (const sd of [-1, 1]) softEll(g, cx - sd * R * 0.9, gy - 18 * sc, R * 0.5 * pu + 8, R * 0.22 * pu + 4, 'rgba(225,190,140,' + (0.6 * pu).toFixed(3) + ')'); }
+    g.translate(cx, gy - R - hop); g.rotate(rot);
+    ellP(g, 0, 0, R, R); g.fillStyle = 'rgba(196,150,90,0.22)'; g.fill();
+    for (const [col, lw, n] of [[INK, 5.5 * sc, 26], ['#B48A56', 3 * sc, 26]]) {
+      const rr = rng(o.seed || 9); g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+      for (let i = 0; i < n; i++) { const a0 = rr() * TAU, a1 = a0 + 1.2 + rr() * 2.2, r0 = R * (0.35 + rr() * 0.65), cxx = (rr() - 0.5) * R * 0.5, cyy = (rr() - 0.5) * R * 0.5; g.moveTo(cxx + Math.cos(a0) * r0, cyy + Math.sin(a0) * r0); g.arc(cxx, cyy, r0, a0, a1); }
+      g.stroke();
+    }
+    g.restore();
+    return { x: cx - R, y: gy - 2 * R - hop, w: 2 * R, h: 2 * R };
+  };
+  // applauseMeter {level 0..1 (the needle; at 0.95 and over MAX lights and it trembles), label ('APPLAUSE')}: a VU gauge on a navy plate.
+  SETS.applauseMeter = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'APPLAUSE' : String(o.label), TF = 72, time = o.time || 0, lv = clamp(o.level != null ? +o.level : 0.6), max = lv >= 0.95;
+    const w = 940, h = 640, R = 380, cy = 150;
+    const st = cardIn(g, o, 960, 520, 56, TF); if (!st) return null;
+    const path = () => rrP(g, -w / 2, -h / 2, w, h, 44);
+    cardShadow(g, path, 12, 16, 0.28);
+    shape(g, path, FW.navy, LW.frame, '#284452', () => rectP(g, -w / 2, h / 2 - 34, w, 34));
+    // the dial: ten segments from green to red
+    g.save(); g.beginPath(); g.arc(0, cy, R, Math.PI, TAU); g.closePath(); g.fillStyle = '#FFFDF6'; g.fill(); g.restore();
+    const cols = ['#77CC81', '#77CC81', '#9ED36A', '#C6D85A', '#F4D14E', '#F4BF54', '#F2A048', '#F07F45', '#E5534B', '#D63F3A'];
+    for (let i = 0; i < 10; i++) { const a0 = Math.PI + i / 10 * Math.PI + 0.012, a1 = Math.PI + (i + 1) / 10 * Math.PI - 0.012, lit = lv >= (i + 0.5) / 10;
+      g.beginPath(); g.arc(0, cy, R - 30, a0, a1); g.lineWidth = 70; g.lineCap = 'butt'; g.strokeStyle = lit ? cols[i] : mix(cols[i], '#FFFDF6', 0.72); g.stroke(); }
+    g.lineCap = 'round';
+    g.beginPath(); g.arc(0, cy, R, Math.PI, TAU); g.closePath(); paint(g, null, LW.frame);
+    // MAX at the red end
+    const mx = Math.cos(-0.36) * (R - 140), my = cy + Math.sin(-0.36) * (R - 140) - 6, fl = max ? 0.6 + 0.4 * Math.sin(time * 14) : 0;
+    if (max) softEll(g, mx, my, 90, 60, 'rgba(240,80,60,' + (0.5 * fl).toFixed(3) + ')');
+    ycText(g, 'MAX', mx, my, 56, 1000, max ? FW.red : 'rgba(229,83,75,0.35)');
+    // the needle
+    const na = Math.PI + (0.04 + 0.92 * lv) * Math.PI + (max ? Math.sin(time * 23) * 0.03 : Math.sin(time * 3) * 0.008);
+    line(g, 0, cy, Math.cos(na) * (R - 50), cy + Math.sin(na) * (R - 50), 14 + 2 * LW.detail, INK); line(g, 0, cy, Math.cos(na) * (R - 50), cy + Math.sin(na) * (R - 50), 14, FW.red);
+    ellP(g, 0, cy, 30, 30); paint(g, '#3D3F48', LW.small);
+    spaced(g, 6); ycText(g, label, 3, cy + 100, TF, 1000, '#FFFFFF'); spaced(g, 0);
+    return cardDone(g, st, w, h);
+  };
+  // wordCounter {n (48), count 0..1 (counts up to n; default 1), label ('WORDS')}: big LED digits on a dark panel and the label.
+  SETS.wordCounter = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const label = o.label == null ? 'WORDS' : String(o.label), N = o.n == null ? 48 : +o.n, v = Math.round(N * clamp(o.count == null ? 1 : +o.count)), DF = 180, TF = 84;
+    const txt = String(v); g.save(); g.font = font(1000, DF); let cell = 0; for (const d of '0123456789') cell = Math.max(cell, g.measureText(d).width); g.restore();
+    const nd = Math.max(2, String(N).length), dw = cell * nd, lw2 = ycMeasure(g, label, TF, 1000) + 6 * label.length, w = dw + lw2 + 220, h = 300;
+    const st = cardIn(g, o, 960, 520, TF, TF); if (!st) return null;
+    const path = () => rrP(g, -w / 2, -h / 2, w, h, 40);
+    cardShadow(g, path, 12, 16, 0.3);
+    shape(g, path, FW.panel, LW.frame, FW.panelSh, () => rectP(g, -w / 2, h / 2 - 30, w, 30));
+    rrP(g, -w / 2 + 16, -h / 2 + 16, dw + 80, h - 32, 28); paint(g, '#1A2128', 3, 'rgba(255,255,255,0.14)');
+    const dx = -w / 2 + 56; g.font = font(1000, DF); g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let i = 0; i < nd; i++) { const ch = txt.padStart(nd, ' ')[i]; g.fillStyle = 'rgba(255,243,220,0.08)'; g.fillText('8', dx + cell * (i + 0.5), 14); if (ch !== ' ') { g.fillStyle = FW.led; g.fillText(ch, dx + cell * (i + 0.5), 14); } }
+    spaced(g, 6); ycText(g, label, w / 2 - 50 - lw2 / 2, 8, TF, 1000, FW.ledGold); spaced(g, 0);
+    return cardDone(g, st, w, h);
+  };
+  // stopwatch {secs (elapsed, 20), total (60: one turn), run (true: the hand ticks on with o.time)}: a stopwatch counting UP: the sweep
+  // fills from 12 o'clock, the readout (0:20) at 104 px on a pill.
+  SETS.stopwatch = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const total = o.total || 60, secs = Math.max(0, o.secs == null ? 20 : +o.secs), R = 262, w = 660, h = 780, cy = 40, TF = 104;
+    const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
+    shape(g, () => rrP(g, -34, cy - R - 76, 68, 60, 10), '#3D3F48', LW.frame);
+    shape(g, () => rrP(g, -70, cy - R - 108, 140, 42, 16), FW.teal, LW.frame, FW.tealSh, () => rectP(g, -70, cy - R - 82, 140, 16));
+    g.save(); g.translate(0, cy); g.rotate(0.78); shape(g, () => rrP(g, -22, -R - 62, 44, 52, 10), FW.teal, LW.frame); g.restore();
+    cardShadow(g, () => ellP(g, 0, cy, R + 34, R + 34), 12, 18);
+    shape(g, () => ellP(g, 0, cy, R + 34, R + 34), FW.teal, LW.frame, FW.tealSh, () => ellP(g, 40, cy + 60, R + 20, R + 10));
+    ellP(g, 0, cy, R, R); paint(g, '#FFFDF6', LW.small);
+    const f = (secs % total) / total + (secs >= total && secs % total === 0 ? 1 : 0), a0 = -Math.PI / 2;
+    if (f > 0) { g.beginPath(); g.moveTo(0, cy); g.arc(0, cy, R - 8, a0, a0 + TAU * f); g.closePath(); g.fillStyle = '#CFEDEA'; g.fill(); }
+    for (let i = 0; i < 60; i++) { const a = a0 + i / 60 * TAU, maj = i % 5 === 0; line(g, Math.cos(a) * (R - (maj ? 48 : 34)), cy + Math.sin(a) * (R - (maj ? 48 : 34)), Math.cos(a) * (R - 20), cy + Math.sin(a) * (R - 20), maj ? 7 : 3, maj ? FW.navy : '#9AA3AA'); }
+    const ha = a0 + f * TAU;
+    line(g, 0, cy, Math.cos(ha) * (R - 40), cy + Math.sin(ha) * (R - 40), 12 + 2 * LW.detail); line(g, 0, cy, Math.cos(ha) * (R - 40), cy + Math.sin(ha) * (R - 40), 12, FW.red);
+    ellP(g, 0, cy, 18, 18); paint(g, FW.red, LW.detail);
+    const t = Math.floor(secs + 1e-6), label = o.label != null ? String(o.label) : Math.floor(t / 60) + ':' + pad2(t % 60), tw = ycMeasure(g, label, TF, 1000);
+    shape(g, () => rrP(g, -tw / 2 - 26, cy + 40, tw + 52, 110, 30), FW.cream, LW.small, FW.creamSh, () => rectP(g, -tw / 2 - 26, cy + 128, tw + 52, 22));
+    ycText(g, label, 0, cy + 98, TF, 1000, FW.navy);
+    return cardDone(g, st, w, h);
+  };
+  // earlyBadge {text ('ENDED\nEARLY!')}: a gold starburst seal with slowly turning rays and a small stopwatch.
+  SETS.earlyBadge = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const lines = (o.text == null ? 'ENDED\nEARLY!' : String(o.text)).split('\n'), time = o.time || 0, F1 = 64, F2 = 104;
+    const tw = Math.max(...lines.map((l, i) => ycMeasure(g, l, i === lines.length - 1 ? F2 : F1, 1000))), R = Math.max(250, tw / 2 + 90), w = 2 * R + 120, h = 2 * R + 120;
+    const st = cardIn(g, o, 960, 500, lines.length > 1 ? F1 : F2, F2); if (!st) return null;
+    g.save(); g.rotate(time * 0.25); g.globalAlpha *= 0.5;
+    for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R + 70, a, a + TAU / 28); g.closePath(); g.fillStyle = '#FFE7A0'; g.fill(); }
+    g.restore();
+    const burst = () => { g.beginPath(); for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, rr = i % 2 ? R * 0.9 : R; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); };
+    cardShadow(g, burst, 10, 14, 0.28);
+    shape(g, burst, FW.gold, LW.frame, FW.goldSh, () => ellP(g, R * 0.2, R * 0.25, R * 0.92, R * 0.85));
+    ellP(g, 0, 0, R * 0.78, R * 0.78); paint(g, FW.cream, LW.small);
+    // a small stopwatch over the words
+    const sy = -R * 0.5; ellP(g, 0, sy, 30, 30); paint(g, '#FFFFFF', LW.small); line(g, 0, sy, 0, sy - 18, 5); line(g, 0, sy, 14, sy + 6, 5); shape(g, () => rrP(g, -8, sy - 46, 16, 14, 4), FW.navy, LW.detail);
+    const n = lines.length; lines.forEach((l, i) => { const f = i === n - 1 ? F2 : F1; ycText(g, l, 2, 30 + (i - (n - 1)) * (F1 + 14) + (i === n - 1 ? 20 : 0), f, 1000, i === n - 1 ? FW.red : FW.navy); });
+    return cardDone(g, st, w, h);
+  };
+  // bulletCollapse {collapse 0..1 (ten bullet points slide together into one), from ('10 POINTS'), to ('1 POINT')}: a list card.
+  SETS.bulletCollapse = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const c = clamp(o.collapse != null ? +o.collapse : 0), from = o.from == null ? '10 POINTS' : String(o.from), to = o.to == null ? '1 POINT' : String(o.to), TF = 80;
+    const w = 820, h = 900, top = -h / 2;
+    const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
+    paperCard(g, -w / 2, -h / 2, w, h, { r: 36, band: FW.navy, bandH: 150 });
+    const hx = clamp((c - 0.45) / 0.2);
+    if (hx < 1) ycText(g, from, 0, top + 78, TF, 1000, rgba('#FFFFFF', 1 - hx));
+    if (hx > 0) ycText(g, to, 0, top + 78, TF, 1000, rgba(FW.ledGold, hx));
+    const e = easeInOut(clamp(c / 0.85)), mid = top + 150 + 340, KEEP = 4;
+    for (let i = 0; i < 10; i++) {
+      if (i === KEEP) continue;
+      const y0 = top + 200 + i * 64, yy = lerp(y0, mid, e), al = 1 - clamp((e - 0.6) / 0.4); if (al <= 0) continue;
+      g.save(); g.globalAlpha *= al;
+      ellP(g, -w / 2 + 90, yy, 14, 14); paint(g, FW.teal, LW.detail);
+      const ww = [420, 360, 480, 300, 0, 440, 380, 460, 330, 400][i]; g.beginPath(); g.moveTo(-w / 2 + 130, yy); g.lineTo(-w / 2 + 130 + ww, yy); g.lineWidth = 18; g.strokeStyle = '#C9C2B8'; g.lineCap = 'round'; g.stroke();
+      g.restore();
+    }
+    const y0 = top + 200 + KEEP * 64, yy = lerp(y0, mid, e), pop = 1 + 0.35 * easeOutBack(clamp((c - 0.8) / 0.2));
+    const fin = clamp((c - 0.8) / 0.2);
+    g.save(); g.translate(-w / 2 + 90, yy); g.scale(pop, pop);
+    if (fin > 0) { g.save(); g.globalAlpha *= fin; g.rotate(-0.02); rrP(g, 30, -30, 470 * fin, 60, 14); g.fillStyle = 'rgba(244,191,84,0.6)'; g.fill(); g.restore(); }
+    ellP(g, 0, 0, 18, 18); paint(g, FW.red, LW.small);
+    const bl = lerp(300, 420, fin); g.beginPath(); g.moveTo(50, 0); g.lineTo(50 + bl, 0); g.lineWidth = lerp(18, 30, fin); g.strokeStyle = mix('#C9C2B8', FW.navy, clamp((c - 0.6) / 0.4)); g.lineCap = 'round'; g.stroke();
+    g.restore();
+    return cardDone(g, st, w, h);
+  };
+  // nameTags {names (['NIA', 'LEO']), band ('THANK YOU')}: two stick-on name tags, a heart between them.
+  SETS.nameTags = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const names = (o.names || ['NIA', 'LEO']).map(String), band = o.band == null ? 'THANK YOU' : String(o.band), BF = 56, NF = 140, time = o.time || 0;
+    const tw = Math.max(440, ...names.map(nm => ycMeasure(g, nm, NF, 1000) + 100), ycMeasure(g, band, BF, 1000) + 80), th = 360, gap = 120, w = names.length * tw + (names.length - 1) * gap + 40, h = th + 80;
+    const st = cardIn(g, o, 960, 520, BF, NF); if (!st) return null;
+    names.forEach((nm, i) => {
+      const cx = (i - (names.length - 1) / 2) * (tw + gap), rot = (i % 2 ? 1 : -1) * 0.05;
+      g.save(); g.translate(cx, 0); g.rotate(rot);
+      paperCard(g, -tw / 2, -th / 2, tw, th, { r: 30, band: FW.red, bandH: 110, fill: '#FFFFFF', sh: '#F1ECE4' });
+      spaced(g, 5); ycText(g, band, 3, -th / 2 + 58, BF, 1000, '#FFFFFF'); spaced(g, 0);
+      ycText(g, nm, 0, 70, NF, 1000, FW.navy);
+      g.restore();
+    });
+    if (names.length === 2) { const b = 1 + 0.08 * Math.max(0, Math.sin(time * 6)); heartIcon(g, 0, 20, 1.1 * b, FW.red); }
+    return cardDone(g, st, w, h);
+  };
+  // bellRing {ring 0..1 (1: swinging, ringing lines), buoy (true: a small life ring hangs on the card)}: the notification bell on a cream
+  // disc, a red dot, ringing with o.time.
+  SETS.bellRing = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const time = o.time || 0, ring = clamp(o.ring == null ? 1 : +o.ring), R = 260, w = 2 * R + 200, h = 2 * R + 80;
+    const st = cardIn(g, o, 960, 500, 0, 0); if (!st) return null;
+    cardShadow(g, () => ellP(g, 0, 0, R, R), 12, 16, 0.25);
+    shape(g, () => ellP(g, 0, 0, R, R), FW.cream, LW.frame, FW.creamSh, () => ellP(g, R * 0.25, R * 0.3, R * 0.95, R * 0.9));
+    const sw = ring * 0.32 * Math.sin(time * 15);
+    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const al = ring * (0.5 + 0.5 * Math.sin(time * 15 + i)); if (al <= 0.05) continue; g.beginPath(); g.arc(0, -10, 150 + i * 34, sd < 0 ? Math.PI * 0.82 : -Math.PI * 0.18, sd < 0 ? Math.PI * 1.18 : Math.PI * 0.18); g.lineWidth = 10; g.strokeStyle = rgba(FW.goldSh, al); g.stroke(); }
+    g.save(); g.translate(0, -150); g.rotate(sw); g.translate(0, 150); bellIcon(g, 0, 10, 2.6, FW.gold); g.restore();
+    ellP(g, R * 0.52, -R * 0.52, 44, 44); paint(g, FW.red, LW.small);
+    if (o.buoy !== false) { g.save(); g.translate(R * 0.78, R * 0.62); g.rotate(Math.sin(time * 1.3) * 0.08); fwRing(g, 110, 58, -0.2, false); g.restore(); }
+    return cardDone(g, st, w, h);
+  };
+  // a small glyph for an app egg: chat, camera, note, calendar, heart, pin, mail
+  function fwGlyph(g, kind, x, y, s) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineWidth = 6; g.strokeStyle = INK; g.fillStyle = '#FFFFFF'; g.lineJoin = 'round'; g.lineCap = 'round';
+    switch (kind) {
+      case 'chat': rrP(g, -24, -20, 48, 32, 10); g.fill(); g.stroke(); polyP(g, [-10, 12, -16, 24, 2, 12], true); g.stroke(); break;
+      case 'camera': rrP(g, -26, -16, 52, 36, 8); g.fill(); g.stroke(); ellP(g, 0, 2, 10, 10); g.stroke(); rectP(g, -10, -24, 20, 8); g.stroke(); break;
+      case 'note': ellP(g, -10, 14, 9, 7); g.fillStyle = INK; g.fill(); ellP(g, 14, 8, 9, 7); g.fill(); g.beginPath(); g.moveTo(-2, 14); g.lineTo(-2, -20); g.lineTo(22, -26); g.lineTo(22, 8); g.stroke(); break;
+      case 'calendar': rrP(g, -24, -20, 48, 42, 6); g.fill(); g.stroke(); line(g, -24, -8, 24, -8, 6); for (const [cx, cy] of [[-10, 4], [4, 4], [-10, 14], [4, 14]]) { rectP(g, cx, cy - 3, 6, 6); g.fillStyle = INK; g.fill(); } break;
+      case 'heart': heartIcon(g, 0, 2, 0.45, FW.red); break;
+      case 'pin': g.beginPath(); g.moveTo(0, 26); g.bezierCurveTo(-30, -6, -18, -28, 0, -28); g.bezierCurveTo(18, -28, 30, -6, 0, 26); g.closePath(); g.fillStyle = FW.red; g.fill(); g.stroke(); ellP(g, 0, -10, 7, 7); g.fillStyle = '#FFFFFF'; g.fill(); break;
+      default: rrP(g, -26, -18, 52, 36, 6); g.fill(); g.stroke(); polyP(g, [-26, -16, 0, 4, 26, -16], true); g.stroke();
+    }
+    g.restore();
+  }
+  // basketPhone {wobble (1)}: everything in one place: a phone whose screen holds a wicker basket of eggs, each egg an app.
+  SETS.basketPhone = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const time = o.time || 0, wb = o.wobble == null ? 1 : +o.wobble, PW = 440, PH = 800, w = PW + 60, h = PH + 60;
+    const st = cardIn(g, o, 960, 540, 0, 0); if (!st) return null;
+    const body = () => rrP(g, -PW / 2, -PH / 2, PW, PH, 64);
+    cardShadow(g, body, 14, 18, 0.3);
+    shape(g, body, '#2E3038', LW.frame, '#22242A', () => rectP(g, PW / 2 - 50, -PH / 2, 50, PH));
+    const sx0 = -PW / 2 + 26, sy0 = -PH / 2 + 60, sw = PW - 52, shh = PH - 120;
+    rrP(g, sx0, sy0, sw, shh, 30); const bg = g.createLinearGradient(0, sy0, 0, sy0 + shh); bg.addColorStop(0, '#D9F1F4'); bg.addColorStop(1, '#FFF3DC'); g.fillStyle = bg; g.fill();
+    shape(g, () => rrP(g, -50, -PH / 2 + 24, 100, 18, 9), '#1A1C22', 0);
+    clipDo(g, () => rrP(g, sx0, sy0, sw, shh, 30), () => {
+      const by = sy0 + shh - 70, bw2 = sw - 30;
+      // the handle behind the eggs
+      g.beginPath(); g.ellipse(0, by - 150, bw2 / 2 - 20, 250, 0, Math.PI, TAU); g.lineWidth = 22 + 2 * LW.small; g.strokeStyle = INK; g.stroke(); g.lineWidth = 22; g.strokeStyle = '#C98A55'; g.stroke();
+      // the eggs, piled
+      const eggs = [[-110, -10, 'chat', '#F7B9AE'], [0, -2, 'camera', '#BFE6EF'], [110, -10, 'note', '#F6E3A8'], [-56, -112, 'calendar', '#CDEBC6'], [56, -112, 'heart', '#FFFFFF'], [0, -212, 'pin', '#F2DCC2'], [-150, -110, 'mail', '#D6E6FA'], [150, -104, 'chat', '#FFE0B8']];
+      for (let i = eggs.length - 1; i >= 0; i--) {
+        const [ex, ey, kind, col] = eggs[i], wob = Math.sin(time * 3 + i * 1.7) * 0.06 * wb;
+        g.save(); g.translate(ex, by - 150 + ey + 50); g.rotate(wob);
+        shape(g, () => { g.beginPath(); g.moveTo(0, -66); g.bezierCurveTo(44, -66, 54, 6, 54, 20); g.bezierCurveTo(54, 52, 30, 64, 0, 64); g.bezierCurveTo(-30, 64, -54, 52, -54, 20); g.bezierCurveTo(-54, 6, -44, -66, 0, -66); g.closePath(); }, col, LW.small, mix(col, '#000000', 0.08), () => ellP(g, 20, 20, 46, 60));
+        g.beginPath(); g.ellipse(-20, -30, 8, 16, 0.4, 0, TAU); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill();
+        fwGlyph(g, kind, 0, 6, 0.95);
+        g.restore();
+      }
+      // the basket: woven bands
+      const bx0 = -bw2 / 2, btop = by - 120;
+      shape(g, () => { g.beginPath(); g.moveTo(bx0, btop); g.lineTo(-bx0, btop); g.lineTo(-bx0 - 24, by + 60); g.lineTo(bx0 + 24, by + 60); g.closePath(); }, '#D9A06A', LW.small, '#C48B5E', () => rectP(g, -bx0 - 60, btop, 60, 200));
+      g.save(); g.beginPath(); g.moveTo(bx0, btop); g.lineTo(-bx0, btop); g.lineTo(-bx0 - 24, by + 60); g.lineTo(bx0 + 24, by + 60); g.closePath(); g.clip();
+      g.strokeStyle = rgba(INK, 0.45); g.lineWidth = 3; for (let yy = btop + 30; yy < by + 60; yy += 30) { g.beginPath(); g.moveTo(bx0 - 10, yy); g.lineTo(-bx0 + 10, yy); g.stroke(); }
+      for (let r2 = 0; r2 < 8; r2++) for (let xx = bx0 + (r2 % 2) * 22; xx < -bx0; xx += 44) { const yy = btop + r2 * 30; rrP(g, xx + 3, yy + 4, 34, 22, 8); g.fillStyle = 'rgba(255,240,210,0.25)'; g.fill(); }
+      g.restore();
+      shape(g, () => rrP(g, bx0 - 12, btop - 18, bw2 + 24, 34, 16), '#C98A55', LW.small, '#A8703F', () => rectP(g, bx0 - 12, btop + 4, bw2 + 24, 12));
+    });
+    rrP(g, sx0, sy0, sw, shh, 30); paint(g, null, LW.small);
+    return cardDone(g, st, w, h);
+  };
+  // heartThump {bpm (140), label (none; e.g. 'BA-DUM')}: a big red heart beating twice per beat, motion lines on each thump.
+  SETS.heartThump = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const time = o.time || 0, bpm = o.bpm || 140, label = o.label ? String(o.label) : null, TF = 72;
+    const ph = (time * bpm / 60) % 1, bump = (t0) => { const u = (ph - t0) / 0.14; return u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0; }, beat = Math.max(bump(0), 0.7 * bump(0.2));
+    const w = 640, h = label ? 720 : 600;
+    const st = cardIn(g, o, 960, 500, label ? TF : 0, label ? TF : 0); if (!st) return null;
+    const sc = 4.2 * (1 + 0.16 * beat);
+    if (beat > 0.2) for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) { g.beginPath(); g.arc(0, -20, 300 + i * 40, sd < 0 ? Math.PI * 0.85 : -Math.PI * 0.15, sd < 0 ? Math.PI * 1.15 : Math.PI * 0.15); g.lineWidth = 12; g.strokeStyle = rgba(FW.red, beat * 0.8); g.stroke(); }
+    g.save(); g.scale(sc / 4.2, sc / 4.2);
+    cardShadow(g, () => { g.save(); g.scale(4.2, 4.2); g.beginPath(); g.moveTo(0, 34); g.bezierCurveTo(-62, -6, -40, -62, 0, -28); g.bezierCurveTo(40, -62, 62, -6, 0, 34); g.closePath(); g.restore(); }, 12, 16, 0.28);
+    heartIcon(g, 0, 0, 4.2, FW.red);
+    g.beginPath(); g.ellipse(-90, -110, 26, 44, -0.6, 0, TAU); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fill();
+    g.restore();
+    if (label) { spaced(g, 6); ycText(g, label, 3, 250, TF, 1000, FW.red); spaced(g, 0); }
+    return cardDone(g, st, w, h);
+  };
+
   // ================================================================ exports
   SETS.W = W; SETS.H = H;
   SETS.ready = ready;

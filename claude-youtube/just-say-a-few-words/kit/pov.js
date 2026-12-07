@@ -4038,8 +4038,9 @@
     if (opts.shadow) { g.fillStyle = opts.shadow; g.fill(ell(0, 0, 112, 14)); }
     const card = c(guard ? C.guard : C.brainCard), cardSh = c(guard ? C.guardSh : C.brainCardSh), legC = guard ? c(C.guard) : F.skinC;
     // legs and slippers (or black trousers and shoes)
-    [-1, 1].forEach(sg => { const hx = sg * 40 + q * 14, ax = sg * 46 + q * 16; tube(g, [[hx, BRN.hipY + 6], [ax, -22]], 28, legC, lw);
-      g.save(); g.translate(ax, -14); g.scale(sg * (1 - q * 0.3) || 1, 1);
+    [-1, 1].forEach(sg => { const lg = pose.legs ? pose.legs[sg < 0 ? 0 : 1] : null, hx = sg * 40 + q * 14, ax = sg * 46 + q * 16 + (lg ? lg[0] : 0), ly = lg ? lg[1] : 0;   // pose.legs: [[dx, lift] x2] (walk_out)
+      tube(g, [[hx, BRN.hipY + 6], [ax, -22 - ly]], 28, legC, lw);
+      g.save(); g.translate(ax, -14 - ly); g.scale(sg * (1 - q * 0.3) || 1, 1);
       if (guard) { const sh = new Path2D('M -12,-8 C -18,2 -19,10 -18,14 Q -18,18 -13,18 L 32,18 Q 40,18 39,11 C 37,5 30,3 22,1 C 14,0 9,-3 6,-8 Z'); fs(g, sh, c(C.shades), lw); g.fillStyle = 'rgba(255,255,255,0.2)'; g.fill(ell(20, 6, 9, 3, -0.2)); }
       else { const sl = new Path2D('M -14,-6 C -21,2 -22,12 -20,16 Q -19,20 -13,20 L 34,20 Q 44,20 43,12 C 42,4 32,0 22,-2 C 12,-4 6,-6 2,-8 Z'); fs(g, sl, c(C.slipper), lw); g.save(); g.clip(sl); g.fillStyle = c(C.slipperSh); g.fillRect(-30, 12, 80, 10); g.restore(); strokeP(g, sl, lw);
         fs(g, ell(6, -4, 20, 8), c(C.slipperFluff), lw * 0.7); }
@@ -4656,9 +4657,6 @@
   // the roles, by id (each is a CAST entry too, so POV.figure(g, 'mc', o) works)
   const FW_ROLES = { mc: 'boss', bride: 'sis', groom: 'coworker', uncle: 'dad', waiter: 'stranger', speaker1: 'friend', speaker2: 'aunt', speaker3: 'cousin', speaker4: 'mum' };
   Object.keys(FW_ROLES).forEach(r => { CAST[r] = OUTFITS.wedding(CAST[FW_ROLES[r]]); });
-  // ---- the brain holds up a cue card: 'OPENING' (opts.card: its text; '' or false: blank)
-  BRAIN_POSES.hold_card = o => ({ armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [178, -244], bend: 1, hand: 'fist', flip: 1, hrot: 0 },
-    prop: { k: 'cueCard', hand: 'R', off: [10, -2], s: 1, text: o.card == null ? 'OPENING' : (o.card || ''), thumb: C.brain }, expr: 'calm' });
   // a cue card: (x, y) = the grip at the middle of its bottom edge; s = 1: 220 x 140. o.text (fitted, never mirrored), o.thumb (a thumb over the edge)
   PROPS.cueCard = function (g, x, y, o) {
     o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, c = h => tc(o, h), W2 = o.w || 220, H2 = o.h || 140;
@@ -4673,6 +4671,366 @@
     if (o.thumb) fs(g, ell(-4, 4, 12, 17, 0.15), c(o.thumb), lw * 0.85);
     g.restore();
   };
+
+  // ================================================================ Just Say a Few Words: hands, faces, poses, holdings, props
+  Object.assign(C, {
+    fwMic: '#2E3038', fwMicHi: '#4A4D57', fwMesh: '#C9CED4', fwMeshSh: '#AEB4BB', fwMeshLine: '#8F969E', fwStand: '#3D3F48', fwStandHi: '#5A5D68',
+    fwPlate: '#FFFFFF', fwPlateSh: '#E3E7EB', fwRice: '#FBF8F0', fwRiceSh: '#ECE5D6', fwGrain: '#E4DCC8', fwRiceCold: '#EEF3F6', fwFrost: '#D8EEF6',
+    fwSteel: '#C4CAD0', fwSteelHi: '#E6EAEE', fwTray: '#C9CED4', fwTraySh: '#AAB1B8', fwGlass: '#EAF6F8', fwBubbly: '#F3D27A', fwBubblySh: '#E3BD5C',
+    fwBottle: '#E3F2F7', fwWater: '#BFE3EC', fwCap: '#3A8594', fwLabel: '#F2A07B', fwSink: '#9FD3E0', fwSinkSh: '#86C2D2',
+    fwStrap: '#5A3E2E', fwWatch: '#FFF8EA', fwHeart: '#E5534B', fwHeartSh: '#C9403A', fwChalk: '#FBFAF5', fwCard: '#FFF8EA', fwCardSh: '#EFE4CF',
+  });
+  Object.assign(HANDS, {
+    one: HANDS.point,   // three_steps: one finger, two (peace), three
+    three: { f: [[10.5, 0.3, 32, 0], [3.5, 0.04, 33, 0], [-3.6, -0.22, 31, 0], [-10.6, 0.12, 13, 1.6]], t: [14, 13, -0.35, 17, 0.75] },
+  });
+  // faces a pose defines (merged over whatever expr is passed): the laugh, the cheer, the yawn
+  const FW_FACE = {
+    laugh: { brows: { lift: 0.08, tilt: 0.05, arch: 0.36 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.36 }, cheeks: 1 },
+    cheer: { brows: { lift: 0.12, tilt: 0, arch: 0.4 }, eyes: { k: 'happy' }, mouth: { k: 'grin', w: 0.33 }, cheeks: 1 },
+    yawn: { brows: { lift: 0.04, tilt: 0.14, arch: 0.12 }, eyes: { k: 'closed' }, mouth: { k: 'yawn', w: 0.15, h: 0.25 } },
+  };
+  Object.assign(EXPR, {
+    laugh: FW_FACE.laugh, cheer: FW_FACE.cheer, yawn: FW_FACE.yawn,
+    aghast: { brows: { lift: 0.14, tilt: 0.18, arch: 0.1, thick: 1.2 }, eyes: { r: 1.22, pupil: 0.55 }, worry: 1, mouth: { k: 'o', w: 0.1, h: 0.17 } },
+    blank: { brows: { lift: 0, tilt: 0, arch: 0.08 }, eyes: { lid: 0.18, pupil: 0.9 }, mouth: { k: 'flat', w: 0.1 } },
+    bored: { brows: { lift: -0.02, tilt: 0.04, arch: 0.06 }, eyes: { lid: 0.52, lidTilt: 0.06, pupil: 1 }, mouth: { k: 'flat', w: 0.13 } },
+    unimpressed: { browL: { lift: -0.03, tilt: -0.06, arch: 0.06 }, browR: { lift: 0.03, tilt: 0, arch: 0.18 }, eyes: { lid: 0.42, pupil: 1 }, mouth: { k: 'flat', w: 0.14 }, look: [0.6, 0] },
+    nervous: { brows: { lift: 0.05, tilt: 0.16, arch: 0.1 }, eyes: { r: 1.06, pupil: 0.9 }, mouth: { k: 'wavy', w: 0.15 } },
+    relieved: { brows: { lift: 0.04, tilt: 0.12, arch: 0.2 }, eyes: { k: 'closed' }, mouth: { k: 'smile', w: 0.26, c: 0.11 } },
+    proud_soft: { brows: { lift: 0.04, tilt: 0.06, arch: 0.3 }, eyes: { r: 1, pupil: 1.1, gloss: 1, lower: 0.12 }, mouth: { k: 'smile', w: 0.25, c: 0.11 }, rosy: 1 },
+    panic: { brows: { lift: 0.06, tilt: 0.22, arch: 0.05, thick: 1.4 }, eyes: { r: 1.3, pupil: 0.5 }, worry: 1, mouth: { k: 'scream', w: 0.26, h: 0.18 } },
+    content: { brows: { lift: 0.02, tilt: 0.04, arch: 0.24 }, eyes: { k: 'closed' }, mouth: { k: 'smile', w: 0.24, c: 0.11 }, rosy: 1 },
+    impatient: { brows: { lift: -0.05, tilt: -0.12, arch: 0.04, thick: 1.2 }, eyes: { lid: 0.32, lidTilt: -0.2, pupil: 1 }, mouth: { k: 'flat', w: 0.15 }, look: [0.2, 0.5] },
+    rapt: { brows: { lift: 0.08, tilt: 0.06, arch: 0.3 }, eyes: { r: 1.08, pupil: 1.25, gloss: 1 }, mouth: { k: 'smile', w: 0.16, c: 0.05 } },
+  });
+  const fwT = o => (o.t != null ? +o.t : (o.phase || 0) * 2), smooth01 = u => u * u * (3 - 2 * u);
+  // ---- the hero's poses (and anyone's): every one takes t (seconds) for its small motion
+  Object.assign(POSES, {
+    // rising out of the chair, the feet planted: rise 0 (seated, seat as 'sit') .. 1 (standing); (x, y) = the feet on the floor, as 'sit'.
+    // Front view: the hands push on the table top (o.tableY, default 300 px above the floor) and the head ducks; view 'side': the hips swing
+    // forward over the feet, the body leans in, the hands push on the knees, then hang
+    stand_up: o => {
+      const u = clamp(o.rise != null ? +o.rise : 0.5, 0, 1), e = smooth01(u), seat = o.seat == null ? 200 : +o.seat, py = lerp(-(seat + 24), RIG.pelvisY, e), floorY = -54 - py, push = Math.sin(PI * u);
+      if (o.view === 'side') {
+        const px = 150 * e, ax = 176 - px, L1 = lerp(166, RIG.thigh, e), L2 = lerp(160, RIG.shin, e);
+        const leg = (H, A, z) => { const K = ik2(H, A, L1, L2, -1, false)[0]; return Object.assign({ pts: [H, K, A], foot: 0 }, z ? { z } : {}); };
+        const LL = leg([-10, 4], [ax - 8, floorY]), LR = leg([12, -4], [ax + 8, floorY], 'back'), kn = LL.pts[1], hk = smooth01(clamp((u - 0.62) / 0.38, 0, 1));
+        const tgt = d => lerp2([kn[0] + 8 + d, kn[1] - 24], [26 + d, 36], hk);
+        return { stance: 'side', ground: false, pelvis: { x: px, y: py }, lean: 0.52 * push, head: { turn: 0.3, nod: 0.15 * push }, legL: LL, legR: LR,
+          armL: { ik: tgt(0), bend: 1, ul: 0.95, hand: hk > 0.5 ? 'relax' : 'flat', flip: -1, hrot: 0.3 * (1 - hk) }, armR: { ik: tgt(14), bend: 1, ul: 0.95, hand: hk > 0.5 ? 'relax' : 'flat', flip: -1, hrot: 0.3 * (1 - hk), z: 'back' } };
+      }
+      const tY = (o.tableY != null ? -o.tableY : -300) - py;
+      const leg = s => ({ pts: [[s * 34, 4], [s * lerp(44, 33, e), lerp(42, 140, e)], [s * 40, floorY]], foot: 0 });
+      return { stance: 'front', ground: false, pelvis: { y: py }, shoulders: 8 * push, head: { nod: 0.4 * push, sink: 8 * push }, legL: leg(-1), legR: leg(1),
+        armL: { ik: [-92, Math.min(tY, 26)], bend: 1, hand: 'flat', flip: 1, hrot: -0.5 }, armR: { ik: [92, Math.min(tY, 26)], bend: -1, hand: 'flat', flip: -1, hrot: 0.5 } };
+    },
+    // jelly legs: the knees knock and bow by turns, the arms out for balance, a sweat bead; wob 0..1 (default 1), t
+    jelly: o => {
+      const t = fwT(o), w = clamp(o.wob == null ? 1 : +o.wob, 0, 1), sL = Math.sin(t * 9), sR = Math.sin(t * 9 + 2.2), sb = Math.sin(t * 6.3);
+      const leg = (sg, s) => ({ a: sg * 0.03 - sg * 0.13 * w * s, k: -sg * 0.32 * w * s });
+      return { stance: 'front', ground: true, lean: 0.04 * sb * w, head: { tilt: -0.06 * sb * w }, sweat: 0.7 * w, fwJelly: w,
+        legL: leg(-1, sL), legR: leg(1, sR),
+        armL: { a: -1.2 - 0.18 * sb * w, e: -0.3 + 0.2 * sL * w, hand: 'open' }, armR: { a: 1.2 + 0.18 * Math.sin(t * 6.3 + 1.4) * w, e: 0.3 - 0.2 * sR * w, hand: 'open' } };
+    },
+    // both hands round a hand mic held up under the chin (opts.micStand: its stand under it, the mic in its clip)
+    hold_mic: o => Object.assign({ stance: 'front', head: { nod: 0.06 }, fwMic: 1,
+      armR: { ik: [26, -206], bend: -1, ul: 0.9, fl: 0.9, hand: 'fist', flip: -1, hrot: 0.2 }, armL: { ik: [6, -166], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -0.3 },
+      prop: { k: 'mic', hand: 'R', along: 19, off: [0, 0], a: -0.18, s: 1, tipLen: 66 } }, STAND_LEGS),
+    // talking into the mic held in the far hand, the near hand gesturing, palm up (t)
+    mic_talk: o => { const t = fwT(o), g1 = Math.sin(t * 2.3), g2 = Math.sin(t * 1.7 + 0.6);
+      return Object.assign({ stance: 'front', head: { tilt: 0.025 * g1 }, fwMic: 1,
+        armL: { ik: [-22, -200], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -0.2 },
+        armR: { ik: [176 + 12 * g1, -136 + 16 * g2], bend: 1, hand: 'open', flip: 1, hrot: -0.35 + 0.15 * g2 },
+        prop: { k: 'mic', hand: 'L', along: 19, a: 0.3, s: 1, tipLen: 66 } }, STAND_LEGS); },
+    // the long walk: a short heavy stride, bent forward, head down, sweating, a water bottle in the near hand (phase, stride)
+    trudge: o => { const w = POSES.walk(Object.assign({}, o, { stride: o.stride || 0.24 })), s = Math.sin(TAU * (o.phase || 0));
+      return Object.assign(w, { lean: 0.17, head: { turn: 0.25, nod: 0.32, sink: 10, tilt: 0.03 }, sweat: o.sweat != null ? o.sweat : 0.8,
+        face: { brows: { lift: 0.02, tilt: 0.13, arch: 0.08 }, eyes: { lid: 0.42, lidTilt: 0.12, lower: 0.1 } },
+        armL: { a: -0.04 - 0.08 * s, e: 0.06, hand: 'hold', flip: 1, hs: 1.05 }, armR: { a: 0.08 + 0.12 * (0.5 - 0.5 * s), e: 0.2, hand: 'relax', hs: 1.05 },
+        prop: { k: 'waterBottle', hand: 'L', along: 18, a: 0.06, s: 0.85 } }); },
+    // seated at the table, eating: bite 0 (the fork at the plate) .. 1 (at the mouth); seated like 'sit' (seat, seatAt), view 'front' by
+    // default; opts.plate draws the plate (o.steam, o.cold) at o.plateAt (pelvis space, default [20, -10]); the mouth opens for the fork
+    sit_eat: o => {
+      const b = clamp(o.bite == null ? 0 : +o.bite, 0, 1), e = smooth01(b), base = POSES.sit(Object.assign({}, o, { view: o.view || 'front' })), pa = o.plateAt || [20, -10];
+      const wr = [lerp(pa[0] + 24, 36, e), lerp(pa[1] - 12, -238, e)], open = b > 0.55 && b < 0.98;
+      return Object.assign(base, { head: { nod: 0.3 * (1 - e) - 0.05 * e, tilt: 0.04 * e }, face: open ? { mouth: { k: 'o', w: 0.075, h: 0.1 } } : undefined,
+        armL: { ik: [-70, -18], bend: 1, ul: 0.9, hand: 'flat', flip: 1, hrot: 0.35 }, armR: { ik: wr, bend: -1, ul: 0.9, fl: 0.92, hand: 'fist', flip: -1, hrot: 0.1 },
+        prop: { k: 'fork', hand: 'R', along: 16, align: true, a: 0, s: 0.95, rice: b > 0.08 && b < 0.97, tipLen: 70 },
+        prop2: o.plate ? { k: 'plateRice', at: [pa[0], pa[1] + 8], s: 0.62, steam: o.steam, cold: o.cold, frost: o.frost, t: o.t } : undefined });
+    },
+    // a toast: the near hand raises a flute beside the head (t: a small bob)
+    raise_glass: o => { const t = fwT(o), bob = 0.05 * Math.sin(t * 3.1);
+      return Object.assign({ stance: 'front', head: { tilt: -0.04 }, armL: STAND_ARML, armR: { a: 2.28 + bob, e: 0.45, hand: 'hold', flip: 1, hrot: -0.15 },
+        prop: { k: 'glassRaise', hand: 'R', along: 16, a: 0.1, s: 1, tipLen: 100 } }, STAND_LEGS); },
+    // counting the steps on the fingers, the hand raised beside the head, palm out: n 1..3
+    three_steps: o => { const n = Math.round(clamp(o.n == null ? 1 : +o.n, 1, 3));
+      return Object.assign({ stance: 'front', head: { tilt: 0.04 }, armL: STAND_ARML, armR: { a: 2.05, e: 0.85, hand: ['one', 'peace', 'three'][n - 1], flip: 1, hrot: -0.1, hs: 1.08 } }, STAND_LEGS); },
+    // standing stiff, fists clenched, the heart thumping on the chest (any pose takes opts.heart: 0..1 or true; opts.bpm, default 150)
+    heart_pound: o => Object.assign({ stance: 'front', shoulders: 6, heart: 1, armL: { a: -0.14, e: 0.12, hand: 'fist', hs: 1 }, armR: { a: 0.14, e: -0.12, hand: 'fist', hs: 1 } }, STAND_LEGS),
+    // ---- the crowd (any guest; each also a holding of the same name: arms and face over another pose, as 'sit')
+    laugh: o => { const t = fwT(o), sh = Math.sin(t * 15), bo = Math.abs(Math.sin(t * 7.5));
+      return Object.assign({ stance: 'front', lean: -0.04 - 0.03 * bo, shoulders: 6 * bo, head: { tilt: -0.06 + 0.04 * sh, nod: -0.15 }, face: FW_FACE.laugh,
+        armR: { ik: [22, -96], bend: -1, ul: 0.9, hand: 'flat', flip: -1, hrot: 0.7 }, armL: { a: -0.24, e: -0.3 - 0.2 * bo, hand: 'open' } }, STAND_LEGS); },
+    cheer: o => { const t = fwT(o), p1 = Math.sin(t * 9), p2 = Math.sin(t * 9 + 1), hop = Math.max(0, Math.sin(t * 4.5));
+      return Object.assign({ stance: 'front', pelvis: [0, -14 * hop], head: { tilt: -0.05, nod: -0.1 }, face: FW_FACE.cheer,
+        armR: { a: 2.62 + 0.12 * p1, e: 0.3, hand: 'fist', flip: 1, hs: 1.08 }, armL: { a: -2.62 - 0.12 * p2, e: -0.3, hand: 'fist', flip: -1, hs: 1.08 } }, STAND_LEGS); },
+    // the crowd mouthing the speech along with you, bored stiff, arms folded: an 'o' that opens and closes with t
+    mouth_along: o => { const t = fwT(o), m = Math.abs(Math.sin(t * 7.3));
+      return Object.assign({ stance: 'front', head: { tilt: 0.02 * Math.sin(t * 3.6), nod: 0.05 },
+        face: { brows: { lift: -0.02, tilt: 0.02, arch: 0.08 }, eyes: { lid: 0.46, lidTilt: 0.04, pupil: 1 }, mouth: { k: 'o', w: 0.05 + 0.05 * m, h: 0.03 + 0.1 * m } } }, STAND_LEGS, ARMS.folded()); },
+    // the head (and the eyes) turned toward a point: opts.lookAt (caller space) turns it; or o.look [x, y] (-1..1), default [0.6, 0]
+    turn_head: o => { const lk = o.look && o.look.length ? o.look : [0.6, 0], lx = clamp(+lk[0] || 0, -1, 1);
+      return Object.assign({ stance: 'front', lean: 0.03 * lx, head: { turn: 0.62 * lx, tilt: -0.04 * lx }, look: lk, armL: STAND_ARML, armR: STAND_ARMR }, STAND_LEGS); },
+    // Uncle: the wrist up, looking down at the watch, the other forefinger tapping it (t)
+    check_watch: o => { const t = fwT(o), tap = Math.max(0, Math.sin(t * 11));
+      return Object.assign({ stance: 'front', head: { nod: 0.5, tilt: 0.06, turn: -0.12 }, face: { brows: { lift: -0.05, tilt: -0.1, arch: 0.05, thick: 1.15 }, look: [-0.1, 0.8] },
+        armL: { ik: [22, -168], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -0.25 },
+        armR: { ik: [58 - 4 * tap, -206 + 10 * tap], bend: -1, ul: 0.9, fl: 0.85, hand: 'point', flip: -1, hrot: 0.75 },
+        prop: { k: 'watch', hand: 'L', along: -10, align: true, a: 0, s: 1, over: true } }, STAND_LEGS); },
+    // a big yawn: eyes shut, mouth wide, the head back, one arm stretched up
+    yawn: o => { const t = fwT(o), st = 0.06 * Math.sin(t * 1.3);
+      return Object.assign({ stance: 'front', lean: -0.03, head: { tilt: -0.08, nod: -0.3 }, face: FW_FACE.yawn,
+        armL: { a: -2.78 - st, e: -0.22, hand: 'fist', flip: -1 }, armR: STAND_ARMR }, STAND_LEGS); },
+    // the crowd leaning in to a story (lean_in is the door-frame lean): tipped toward the facing side, the head turned that way, rapt
+    lean_forward: o => Object.assign({ stance: 'front', lean: 0.12, head: { turn: 0.35, tilt: 0.06 }, face: { brows: { lift: 0.08, tilt: 0.06, arch: 0.3 }, eyes: { r: 1.08, pupil: 1.25, gloss: 1 } },
+      armL: { ik: [-6, 22], bend: 1, hand: 'flat', flip: 1, hrot: 0.2 }, armR: { ik: [8, 30], bend: -1, hand: 'clasp', flip: -1, hrot: -0.5 } }, STAND_LEGS),
+    // the teacher writing on a board to her facing side, the chalk in her raised hand
+    chalkboard: o => { const t = fwT(o), w = Math.sin(t * 5);
+      return Object.assign({ stance: 'front', head: { turn: 0.5, tilt: -0.05 }, armL: STAND_ARML,
+        armR: { ik: [196 + 10 * w, -306 + 6 * Math.cos(t * 5)], bend: 1, hand: 'pinch', flip: 1, hrot: -0.3 }, prop: { k: 'chalk', hand: 'R', along: 26, a: 0.9, s: 1, over: true } }, STAND_LEGS); },
+  });
+  // ---- holdings: the waiter's tray, the bride's bouquet, the child's teaspoon, chalk; the crowd poses as arms over another pose
+  const fwArms = (p, src) => { const o = {}; ['armL', 'armR', 'prop', 'face'].forEach(k => { if (src[k]) o[k] = src[k]; }); if (src.head) o.head = Object.assign({}, p.head, src.head); return o; };
+  Object.assign(HOLD, {
+    tray: p => ({ armR: { a: 2.2, e: 0.95, ul: 0.95, hand: 'flat', flip: 1, hrot: 1.45 }, prop: { k: 'tray', hand: 'R', along: 20, off: [0, -6], a: 0, s: 1, over: true } }),
+    bouquet: p => ({ armL: { ik: [-14, -66], bend: 1, fl: 0.8, hand: 'fist', flip: 1, hrot: -0.3 }, armR: { ik: [16, -62], bend: -1, fl: 0.8, hand: 'fist', flip: -1, hrot: 0.3 },
+      prop: { k: 'bouquet', at: [2, -62], s: 1 } }),
+    teaspoon: (p, o) => (o && o.pose === 'wave') || (p.armR && p.armR.hand === 'open' && p.armR.a > 1.5)
+      ? { armL: { ik: [-72, -120], bend: 1, fl: 0.72, hand: 'fist', flip: 1, hrot: -0.25 }, prop: { k: 'teaspoon', hand: 'L', along: 14, a: 0.12, empty: true, s: 1 } }
+      : { armR: { ik: [72, -120], bend: -1, fl: 0.72, hand: 'fist', flip: -1, hrot: 0.25 }, prop: { k: 'teaspoon', hand: 'R', along: 14, a: -0.12, empty: true, s: 1 } },
+    chalk: (p, o) => fwArms(p, POSES.chalkboard(o || {})),
+    clap: (p, o) => fwArms(p, POSES.clap(o || {})), laugh: (p, o) => fwArms(p, POSES.laugh(o || {})), cheer: (p, o) => fwArms(p, POSES.cheer(o || {})),
+    check_watch: (p, o) => fwArms(p, POSES.check_watch(o || {})), yawn: (p, o) => fwArms(p, POSES.yawn(o || {})), mouth_along: (p, o) => fwArms(p, POSES.mouth_along(o || {})),
+    mic: (p, o) => fwArms(p, POSES.mic_talk(o || {})), mic_both: (p, o) => fwArms(p, POSES.hold_mic(o || {})), glass: (p, o) => fwArms(p, POSES.raise_glass(o || {})),
+    water_bottle: (p, o) => ({ armL: { a: -0.06, e: 0.06, hand: 'hold', flip: 1, hs: 1.05 }, prop: { k: 'waterBottle', hand: 'L', along: 18, a: 0.06, s: 0.85 } }),
+  });
+  // ---- the brain: hold_card (opts.card: the text, default 'OPENING'; '' or false: blank; opts.blank 0..1 turns it over to its blank back)
+  //      and walk_out (his mug in one hand, the other swinging, the slippers stepping: phase, or t)
+  BRAIN_POSES.hold_card = o => ({ armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [178, -244], bend: 1, hand: 'fist', flip: 1, hrot: 0 },
+    prop: { k: 'cueCard', hand: 'R', off: [10, -2], s: 1, text: o.card == null ? 'OPENING' : (o.card || ''), blank: o.blank, thumb: brainTone(o.tone).c }, expr: 'calm' });
+  BRAIN_POSES.walk_out = o => {
+    const ph = TAU * (o.phase || (o.t || 0) * 1.1), s = Math.sin(ph), c2 = Math.cos(ph);
+    return { q: 0.55, bodyRot: 0.03 * s, legs: [[24 * s, 9 * Math.max(0, c2)], [-24 * s, 9 * Math.max(0, -c2)]],
+      armL: { ik: [-150 + 26 * s, -96], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [100, -112], bend: -1, hand: 'fist', flip: -1, hrot: -0.2 },
+      prop: { k: 'mug', hand: 'R', off: [-6, -26], s: 1.05, steam: 0.15, handle: 1 }, expr: 'calm' };
+  };
+  // ---- props (each (g, x, y, o) with o.s, o.a, o.tint, o.lw)
+  PROPS.mic = function (g, x, y, o) {   // a hand mic: (x, y) = the grip (the upper hand), the mesh head toward -y; s = 1: about 150 px long
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const body = new Path2D(); body.moveTo(-13, -40); body.lineTo(13, -40); body.lineTo(9, 60); body.quadraticCurveTo(0, 66, -9, 60); body.closePath();
+    fs(g, body, c(C.fwMic), 0); g.save(); g.clip(body); g.fillStyle = c(C.fwMicHi); g.fillRect(-9, -40, 6, 104); g.restore(); strokeP(g, body, lw);
+    fs(g, rrect(-15, -48, 30, 13, 3), c(C.fwSteel), lw * 0.8);
+    const hd = circ(0, -68, 25); fs(g, hd, c(C.fwMesh), 0);
+    g.save(); g.clip(hd); g.fillStyle = c(C.fwMeshSh); g.fill(ell(13, -58, 20, 24)); g.strokeStyle = c(C.fwMeshLine); g.lineWidth = ld * 0.6;
+    for (let i = -3; i <= 3; i++) { g.stroke(P([[i * 8, -100], [i * 8, -36]], false)); g.stroke(P([[-30, -68 + i * 8], [30, -68 + i * 8]], false)); }
+    g.fillStyle = 'rgba(255,255,255,0.75)'; g.fill(ell(-9, -80, 7, 5, -0.5)); g.restore(); strokeP(g, hd, lw);
+    g.restore();
+  };
+  // a mic stand: (x, y) = the base on the floor; o.h the clip's height (default 520); o.mic (default true) a mic in the clip, tilted o.ma
+  // (default -0.3). Returns { clip, mic (its head), base } in the caller's space.
+  PROPS.micStand = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, c = h => tc(o, h), h = o.h || 520, ma = o.ma != null ? o.ma : -0.3;
+    g.save(); g.translate(x, y); g.scale(s, s);
+    fs(g, ell(0, -8, 64, 13), c(C.fwStand), lw); g.fillStyle = c(C.fwStandHi); g.fill(ell(-14, -12, 26, 4));
+    tube(g, [[0, -14], [0, -h * 0.55]], 15, c(C.fwStand), lw); tube(g, [[0, -h * 0.55], [0, -h + 6]], 9, c(C.fwSteel), lw * 0.9);
+    fs(g, rrect(-12, -h * 0.55 - 12, 24, 22, 5), c(C.fwStand), lw * 0.8);
+    g.save(); g.translate(0, -h); g.rotate(ma); fs(g, rrect(-12, -26, 24, 30, 6), c(C.fwStand), lw * 0.8); g.restore();
+    const mg = rot([0, -44], ma); if (o.mic !== false) PROPS.mic(g, mg[0], mg[1] - h, { a: ma, s: 1, lw: lw * 1.0, tint: o.tint });
+    g.restore();
+    const hp = rot([0, -112], ma);
+    return { clip: [x, y - h * s], mic: [x + hp[0] * s, y + (hp[1] - h) * s], base: [x, y] };
+  };
+  // the plate of rice: (x, y) = the plate's centre; s = 1: 224 px wide. o.steam 0..1 (0 none .. 1 three wisps; 0.33 one), o.t moves it;
+  // o.cold: no steam, the rice gone pale, a frost sparkle (o.frost 0..1)
+  PROPS.plateRice = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), t = o.t || 0, cold = !!o.cold;
+    const st = cold ? 0 : clamp(o.steam == null ? 1 : +o.steam, 0, 1), fr = cold ? (o.frost == null ? 1 : clamp(+o.frost, 0, 1)) : clamp(+o.frost || 0, 0, 1);
+    g.save(); g.translate(x, y); g.scale(s, s);
+    const plate = ell(0, 4, 112, 30); fs(g, plate, c(C.fwPlate), 0); g.save(); g.clip(plate); g.fillStyle = c(C.fwPlateSh); g.fill(ell(0, 22, 116, 22)); g.restore(); strokeP(g, plate, lw);
+    strokeP(g, ell(0, 1, 80, 19), ld * 0.8, c(C.fwPlateSh));
+    const mound = new Path2D(); mound.moveTo(-68, 6); mound.bezierCurveTo(-62, -36, -26, -58, 0, -58); mound.bezierCurveTo(26, -58, 62, -36, 68, 6); mound.quadraticCurveTo(0, 20, -68, 6); mound.closePath();
+    fs(g, mound, c(cold ? C.fwRiceCold : C.fwRice), 0);
+    g.save(); g.clip(mound); g.fillStyle = c(C.fwRiceSh); g.fill(ell(44, 0, 40, 46)); const r = rng('rice');
+    g.fillStyle = c(C.fwGrain); for (let i = 0; i < 30; i++) g.fill(ell(-56 + 112 * r(), -52 + 58 * r(), 6, 2.6, r() * PI));
+    if (fr > 0) { g.fillStyle = rgba(C.fwFrost, 0.5 * fr); g.fillRect(-80, -70, 160, 90); }
+    g.restore(); strokeP(g, mound, lw);
+    for (let i = 0; i < 3; i++) {   // the steam: wisps rising and swaying, fading in one by one as o.steam grows
+      const a = clamp(st * 3 - i, 0, 1); if (a <= 0) continue;
+      const x0 = [-6, -34, 26][i], pts = []; for (let k = 0; k <= 7; k++) { const yy = -66 - k * 17; pts.push([x0 + 11 * Math.sin(k * 0.85 - t * 3.1 + i * 2.1) * (0.4 + k / 9), yy]); }
+      g.save(); g.globalAlpha *= a; polyline(g, pts, 9 + ld * 1.4, rgba('#1c1c1c', 0.28)); polyline(g, pts, 9, c('#FFFFFF')); g.restore();
+    }
+    if (fr > 0) { g.save(); g.globalAlpha *= fr; sparkle4(g, 34, -46, 15, c('#FFFFFF'), ld); sparkle4(g, -32, -30, 9, c('#FFFFFF'), ld * 0.8); sparkle4(g, 6, -70, 7, c(C.fwFrost), ld * 0.7); g.restore(); }
+    g.restore();
+  };
+  PROPS.fork = function (g, x, y, o) {   // (x, y) = the grip, the tines toward -y; s = 1: 120 px. o.rice: a bite of rice on the tines
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    tube(g, [[0, 44], [0, -30]], 10, c(C.fwSteel), lw * 0.8);
+    fs(g, P([[-12, -46], [12, -46], [6, -28], [-6, -28]]), c(C.fwSteel), lw * 0.8);
+    [-9, -3, 3, 9].forEach(tx => { polyline(g, [[tx, -46], [tx, -72]], 4 + lw * 1.4); polyline(g, [[tx, -46], [tx, -72]], 4, c(C.fwSteelHi)); });
+    if (o.rice) { const b = new Path2D(); b.moveTo(-15, -58); b.quadraticCurveTo(-12, -78, 0, -79); b.quadraticCurveTo(12, -78, 15, -58); b.quadraticCurveTo(0, -52, -15, -58); b.closePath(); fs(g, b, c(C.fwRice), ld * 0.9); }
+    g.restore();
+  };
+  // a round serving tray held flat, seen from the side: (x, y) = the middle of its underside (on the palm); s = 1: 210 px wide.
+  // o.items: 'flutes' (default, three glasses) | 'canapes' | 'none'
+  PROPS.tray = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), items = o.items || 'flutes';
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    fs(g, ell(0, -12, 105, 15), c(C.fwTray), lw);
+    if (items === 'flutes') [-56, 0, 56].forEach((fx, i) => PROPS.glassRaise(g, fx, -14, { anchor: 'base', s: 0.62, level: 0.78, t: o.t, lw: lw * 0.85 * 0.62 * s, tint: o.tint, seed: i }));
+    else if (items === 'canapes') [[-54, -18], [-18, -20], [18, -19], [54, -18]].forEach(([cx, cy], i) => { fs(g, rrect(cx - 15, cy - 12, 30, 14, 5), c('#E9C46A'), ld); fs(g, ell(cx, cy - 13, 9, 6), c(i % 2 ? '#7FA36B' : '#E5534B'), ld * 0.8); });
+    const band = new Path2D(); band.moveTo(-105, -12); band.quadraticCurveTo(0, 14, 105, -12); band.lineTo(105, -2); band.quadraticCurveTo(0, 24, -105, -2); band.closePath();
+    fs(g, band, c(C.fwTraySh), lw * 0.85);
+    g.restore();
+  };
+  // a champagne flute: (x, y) = the stem where the fingers hold it (o.anchor 'base': the foot); s = 1: about 190 px tall. o.level 0..1, o.t
+  PROPS.glassRaise = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), lv = o.level == null ? 0.72 : clamp(+o.level, 0, 1), t = o.t || 0;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s); if (o.anchor === 'base') g.translate(0, -40);
+    const bowl = new Path2D(); bowl.moveTo(-22, -150); bowl.lineTo(22, -150); bowl.bezierCurveTo(22, -100, 18, -64, 0, -50); bowl.bezierCurveTo(-18, -64, -22, -100, -22, -150); bowl.closePath();
+    fs(g, bowl, c(C.fwGlass), 0);
+    if (lv > 0.01) { g.save(); g.clip(bowl); const yl = -50 - 96 * lv; g.translate(0, yl); g.rotate(-(o.a || 0)); g.fillStyle = c(C.fwBubbly); g.fillRect(-200, 0, 400, 300); g.fillStyle = c(C.fwBubblySh); g.fillRect(-200, 0, 400, 5); g.restore();
+      g.save(); g.clip(bowl); g.fillStyle = 'rgba(255,255,255,0.85)'; const r = rng('bubbles' + (o.seed || 0)); for (let i = 0; i < 6; i++) { const bx = -12 + 24 * r(), by = -58 - ((r() * 90 + t * 60) % (96 * lv)); g.fill(circ(bx, by, 2.2)); } g.restore(); }
+    g.save(); g.clip(bowl); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill(P([[-16, -146], [-10, -146], [-11, -80], [-15, -92]])); g.restore();
+    strokeP(g, bowl, lw); strokeP(g, ell(0, -150, 22, 4.5), lw * 0.7);
+    tube(g, [[0, -52], [0, 36]], 7, c(C.fwGlass), lw * 0.8); fs(g, ell(0, 38, 28, 6), c(C.fwGlass), lw * 0.85);
+    g.restore();
+  };
+  // a plain plastic water bottle: (x, y) = its middle (the grip), the cap toward -y; s = 1: about 190 px. o.level 0..1 (default 0.7)
+  PROPS.waterBottle = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), lv = o.level == null ? 0.7 : clamp(+o.level, 0, 1);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const b = new Path2D(); b.moveTo(-12, -86); b.lineTo(12, -86); b.lineTo(12, -76); b.bezierCurveTo(24, -66, 26, -54, 26, -40); b.lineTo(26, 68); b.quadraticCurveTo(26, 80, 14, 80); b.lineTo(-14, 80); b.quadraticCurveTo(-26, 80, -26, 68); b.lineTo(-26, -40); b.bezierCurveTo(-26, -54, -24, -66, -12, -76); b.closePath();
+    fs(g, b, c(C.fwBottle), 0);
+    if (lv > 0.01) { g.save(); g.clip(b); g.translate(0, 80 - 150 * lv); g.rotate(-(o.a || 0)); g.fillStyle = c(C.fwWater); g.fillRect(-200, 0, 400, 300); g.restore(); }
+    g.save(); g.clip(b); g.fillStyle = c(C.fwLabel); g.fillRect(-30, -20, 60, 40); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillRect(-19, -60, 6, 130); g.restore();
+    polyline(g, [[-26, -20], [26, -20]], ld); polyline(g, [[-26, 20], [26, 20]], ld); strokeP(g, b, lw);
+    fs(g, rrect(-14, -104, 28, 20, 4), c(C.fwCap), lw * 0.85); [-7, 0, 7].forEach(cx => polyline(g, [[cx, -101], [cx, -88]], ld * 0.6, c(mix(C.fwCap, '#000000', 0.25))));
+    g.restore();
+  };
+  // the phone into the sink: (x, y) = where it meets the water's surface; s = 1: the water 300 px wide. o.k 0..1: falling (to 0.35), the
+  // splash (0.35..0.7), sunk under the water with bubbles (0.6..1); o.water (default true) draws the water's surface patch; o.t moves it
+  PROPS.phoneSplash = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), k = clamp(o.k == null ? 0.5 : +o.k, 0, 1), t = o.t || 0;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const water = ell(0, 0, 150, 34), u = clamp(k / 0.35, 0, 1), sp = clamp((k - 0.35) / 0.35, 0, 1), sink = clamp((k - 0.55) / 0.45, 0, 1);
+    if (o.water !== false) { fs(g, water, c(C.fwSink), lw); g.save(); g.clip(water); g.fillStyle = c(C.fwSinkSh); g.fill(ell(0, 26, 160, 26)); g.restore(); }
+    if (k >= 0.35) { g.save(); g.clip(water); [0, 1, 2].forEach(i => { const rk = clamp(sp * 1.3 - i * 0.22, 0, 1); if (rk > 0) strokeP(g, ell(0, 4, 20 + 120 * rk, 5 + 24 * rk), ld * 0.9, rgba('#FFFFFF', 0.9 * (1 - rk))); }); g.restore(); }
+    if (k < 0.35) PROPS.phone(g, 0, lerp(-300, -30, u * u), { a: lerp(-0.6, 0.15, u), s: 1.5, lw: lw * 1.5, tint: o.tint });   // falling
+    else {   // in the water: only what is under the surface shows, paler; it sinks and drifts
+      g.save(); g.clip(water); g.globalAlpha *= lerp(0.95, 0.55, sink); PROPS.phone(g, 6 * sink, lerp(-6, 14, sink), { a: 0.15 + 1.2 * sink, s: 1.5 * lerp(1, 0.86, sink), lw: lw * 1.5, tint: o.tint }); g.restore();
+      g.save(); g.clip(water); g.fillStyle = rgba(C.fwSink, 0.45); g.fill(water); g.restore();
+      if (sink > 0) { const r = rng('splashBubbles'); for (let i = 0; i < 7; i++) { const bx = -40 + 80 * r(), by = -((r() * 40 + t * 70 + i * 13) % 60); fs(g, circ(bx, by + 4, 3 + 3 * r()), rgba('#FFFFFF', 0.85), ld * 0.6); } }
+    }
+    if (sp > 0 && sp < 1) {   // the crown: droplets thrown up and out, falling back
+      const a = Math.sin(PI * sp); const r = rng('crown');
+      for (let i = 0; i < 11; i++) { const ang = -PI / 2 + (i - 5) * 0.27 + (r() - 0.5) * 0.1, dd = (60 + 80 * r()) * sp, hh = (110 + 70 * r()) * a;
+        const px = Math.cos(ang) * dd * 1.6, py = -hh * (0.5 + 0.5 * Math.cos(ang + PI / 2)); fs(g, ell(px, py, 8 * (1 - 0.4 * sp), 11 * (1 - 0.4 * sp), ang), c('#FFFFFF'), ld * 0.8); }
+      const cr = new Path2D(); cr.moveTo(-50, 0); cr.quadraticCurveTo(-40, -60 * a, -24, -46 * a); cr.lineTo(-12, -74 * a); cr.lineTo(0, -50 * a); cr.lineTo(14, -78 * a); cr.lineTo(26, -48 * a); cr.quadraticCurveTo(42, -62 * a, 50, 0); cr.closePath();
+      fs(g, cr, rgba('#FFFFFF', 0.9), ld);
+    }
+    g.restore();
+  };
+  // a wristwatch on the wrist: (x, y) = the face's centre, the strap along local x (aligned, it crosses the forearm); s = 1: a 30 px face
+  PROPS.watch = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    fs(g, rrect(-25, -9, 50, 18, 6), c(C.fwStrap), lw * 0.8); fs(g, circ(0, 0, 15), c(C.fwWatch), lw * 0.85);
+    polyline(g, [[0, 0], [0, -10]], ld); polyline(g, [[0, 0], [7, 3]], ld); fs(g, rrect(14, -3, 6, 6, 2), c(C.fwSteel), ld * 0.6);
+    g.restore();
+  };
+  PROPS.chalk = function (g, x, y, o) {   // a stick of chalk: (x, y) = its middle; s = 1: 34 px
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s); fs(g, rrect(-5, -17, 10, 34, 3), c(C.fwChalk), lw * 0.8); g.restore();
+  };
+  PROPS.bouquet = function (g, x, y, o) {   // the bride's posy: (x, y) = where the hands hold the stems; s = 1: about 150 px wide
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    fs(g, P([[-16, -10], [16, -10], [10, 62], [-10, 62]]), c('#7FA36B'), lw * 0.8); fs(g, rrect(-19, -6, 38, 16, 4), c(C.fwPeach), lw * 0.7);
+    [[-58, -34], [58, -34], [-40, -70], [40, -70], [0, -86]].forEach(([lx, ly]) => fs(g, ell(lx, ly, 18, 9, Math.atan2(ly, lx) + PI / 2), c('#7FA36B'), ld * 0.8));
+    const fl = [[0, -48, 26, '#FFFDF6'], [-34, -40, 22, '#F6C6B4'], [34, -40, 22, '#F2A07B'], [-18, -70, 21, '#F2A07B'], [18, -70, 21, '#FFFDF6'], [-46, -16, 18, '#FFFDF6'], [46, -16, 18, '#F6C6B4'], [0, -16, 20, '#F6C6B4']];
+    fl.forEach(([fx, fy, r, col]) => { fs(g, circ(fx, fy, r), c(col), lw * 0.75); polyline(g, quadPts([fx - r * 0.45, fy + r * 0.1], [fx, fy - r * 0.45], [fx + r * 0.45, fy + r * 0.1], 6), ld * 0.6, c(mix(col, '#9C3B3B', 0.35))); });
+    g.restore();
+  };
+  // the cue card: also turned over (o.blank 0..1: it flips about its vertical axis to the blank back)
+  { const cueCard0 = PROPS.cueCard;
+    PROPS.cueCard = function (g, x, y, o) {
+      o = o || {}; const bl = clamp(+o.blank || 0, 0, 1); if (bl <= 0) return cueCard0(g, x, y, o);
+      const sx = Math.max(0.06, Math.abs(Math.cos(bl * PI))); g.save(); g.translate(x, y); g.scale(sx, 1);
+      cueCard0(g, 0, 0, Object.assign({}, o, bl > 0.5 ? { text: '', c: o.backC || C.fwCardSh, sh: '#E2D5BC' } : {}, { thumb: null })); g.restore();
+      if (o.thumb) { const s = o.s || 1; g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s); fs(g, ell(-4, 4, 12, 17, 0.15), tc(o, o.thumb), ((o.lw || LW.figure * 0.85) / s) * 0.85); g.restore(); }
+    };
+  }
+  // ---- drawn with the figure: the heart (pose heart_pound, or opts.heart), the jelly legs' wobble marks, the stand under a held mic
+  // (opts.micStand); anchors mic (its head), fork (the tines), glass (the bowl), plate, bottle (device px). The child holds a teaspoon.
+  function fwHeart(g, x, y, r, k, lw) {
+    const p = new Path2D(); p.moveTo(x, y + r * 0.9); p.bezierCurveTo(x - r * 1.5, y - r * 0.1, x - r * 0.85, y - r * 1.15, x, y - r * 0.45); p.bezierCurveTo(x + r * 0.85, y - r * 1.15, x + r * 1.5, y - r * 0.1, x, y + r * 0.9); p.closePath();
+    fs(g, p, C.fwHeart, 0); g.save(); g.clip(p); g.fillStyle = C.fwHeartSh; g.fill(ell(x - r * 0.55, y + r * 0.35, r * 0.8, r * 0.9)); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill(ell(x + r * 0.45, y - r * 0.5, r * 0.22, r * 0.14, -0.6)); g.restore();
+    strokeP(g, p, lw);
+    if (k > 0.3) { g.save(); g.globalAlpha *= clamp((k - 0.3) / 0.5, 0, 1); [-1, 1].forEach(sd => [-0.5, 0, 0.5].forEach(a => { const a0 = (sd > 0 ? 0 : PI) + a * sd, r0 = r * 1.55, r1 = r * 2.05;
+      polyline(g, [[x + Math.cos(a0) * r0, y + Math.sin(a0) * r0 * 0.9], [x + Math.cos(a0) * r1, y + Math.sin(a0) * r1 * 0.9]], lw * 0.8); })); g.restore(); }
+  }
+  const FW_ANCH = { mic: [0, -68], fork: [0, -70], glassRaise: [0, -100], plateRice: [0, 0], waterBottle: [0, 0], tray: [0, -12] }, FW_ANAME = { glassRaise: 'glass', plateRice: 'plate', waterBottle: 'bottle' };
+  { const drawProp1 = drawProp;
+    drawProp = function (F, pr, J) {   // eslint-disable-line no-func-assign
+      const cap = F.opts && F.opts._fwCap;
+      if (cap && FW_ANCH[pr.k]) {
+        let at = pr.at, a = pr.a || 0; const arm = pr.hand ? (pr.hand === 'L' ? J.armL : J.armR) : null;
+        if (arm) { const d = dir(arm.ha), off = pr.off || [0, 0], k = pr.along != null ? pr.along : 30; at = [arm.Wr[0] + d[0] * k + off[0], arm.Wr[1] + d[1] * k + off[1]]; if (pr.align) a = (pr.a || 0) + PI - arm.ha; }
+        if (pr.headAt && F.headPt) { at = F.headPt(pr.headAt, pr.hface); a += F.headRot; }
+        if (at) { const sp = pr.s || 1, q = rot([FW_ANCH[pr.k][0] * sp, FW_ANCH[pr.k][1] * sp], a), m = F.g.getTransform().transformPoint(new DOMPoint(at[0] + q[0], at[1] + q[1]));
+          cap[FW_ANAME[pr.k] || pr.k] = [m.x, m.y]; if (pr.k === 'mic') cap._mic = { at, a, s: sp }; }
+      }
+      return drawProp1(F, pr, J);
+    };
+  }
+  const FW_HOOK = { heart_pound: 1, jelly: 1, hold_mic: 1, mic_talk: 1, sit_eat: 1, raise_glass: 1, trudge: 1, check_watch: 1 };
+  const FW_HOLDS = { tray: 1, mic: 1, mic_both: 1, glass: 1, water_bottle: 1, teaspoon: 1 };
+  function fwDraw(g, J, F, o, cap) {   // pelvis space, after the un-lean (opts.drawProp's moment: over the props, under the front arms)
+    const pose = F.pose || {}, lean = pose.lean || 0, t = o.t || 0;
+    if (o.micStand && cap._mic) {
+      const m = cap._mic, bot = rot([0, 62 * m.s], m.a), cx = m.at[0] + bot[0], cy = m.at[1] + bot[1], fy = Math.max(J.legL.A[1], J.legR.A[1]) + 54;
+      PROPS.micStand(g, cx, fy, { h: Math.max(80, fy - cy + 24), mic: false, lw: F.lw * 0.9, tint: F.tint });
+    }
+    const hk = o.heart != null ? (o.heart === true ? 1 : clamp(+o.heart || 0, 0, 1)) : (pose.heart || 0);
+    if (hk > 0) {
+      const ph = (t * (o.bpm || 150) / 60) % 1, beat = Math.max(Math.exp(-ph * 14), 0.6 * Math.exp(-Math.abs(ph - 0.22) * 18)), ch = rot(pose.stance === 'side' ? [36, -196] : [26, -192], lean);
+      fwHeart(g, ch[0], ch[1], 24 * (1 + 0.3 * beat * hk), beat * hk, F.lw * 0.85);
+    }
+    const jw = pose.fwJelly || 0;
+    if (jw > 0.05) { g.save(); g.globalAlpha *= clamp(jw * 1.4, 0, 1);
+      [J.legL, J.legR].forEach(L => { const sd = L.sg, w = 0.5 + 0.5 * Math.sin(t * 9 + (sd > 0 ? 2.2 : 0));
+        [0, 1].forEach(i => polyline(g, quadPts([L.K[0] + sd * (34 + i * 14), L.K[1] - 22], [L.K[0] + sd * (42 + i * 14 + 6 * w), L.K[1]], [L.K[0] + sd * (34 + i * 14), L.K[1] + 22], 6), F.ld * 1.1)); });
+      g.restore(); }
+  }
+  { const figure2 = figure;
+    const merge = (out, cap) => { if (out && cap) for (const k in cap) if (k[0] !== '_' && !(k in out)) out[k] = cap[k]; return out; };
+    figure = function (g, who, opts) {   // eslint-disable-line no-func-assign
+      opts = opts || {};
+      if (opts._fw) return merge(figure2(g, who, opts), opts._fwCap);
+      if (typeof who === 'string' && /^child(\.|$)/.test(who) && opts.spoon !== false) {   // the child holds a teaspoon (the engine's 'spoon' means it)
+        const pz = typeof opts.pose === 'string' ? opts.pose : (opts.pose ? '' : 'stand');
+        if (opts.holding === 'spoon' || (opts.holding == null && /^(stand|wave|turn_head|walk|sit)$/.test(pz))) opts = Object.assign({}, opts, { holding: 'teaspoon' });
+      }
+      const pz = typeof opts.pose === 'string' ? opts.pose : '';
+      if (!(FW_HOOK[pz] || opts.heart || opts.micStand || (opts.holding && FW_HOLDS[opts.holding]))) return figure2(g, who, opts);
+      const cap = {}, user = opts.drawProp, o0 = opts;
+      const out = figure2(g, who, Object.assign({}, opts, { _fw: true, _fwCap: cap, drawProp: (g2, J, F) => { fwDraw(g2, J, F, o0, cap); if (user) user(g2, J, F); } }));
+      return merge(out, cap);
+    };
+  }
 
   // ================================================================ export
   const POV = global.POV || {};
@@ -4720,7 +5078,15 @@
   Object.assign(POV.FEATURES, {
     roles: Object.assign({}, POV.ROLES), wedding: Object.assign({}, ...Object.keys(FW_ROLES).map(r => ({ [FW_ROLES[r]]: r }))),
     weddingHow: "role id (POV.CAST.mc, bride, groom, uncle, waiter, speaker1..4) = outfit 'wedding' on the face ('boss.wedding' or opts.outfit 'wedding')",
+    micOpts: ['s', 'a', 'tint', 'lw'], micStandOpts: ['h', 'mic', 'ma', 's', 'tint', 'lw'], plateRiceOpts: ['steam', 'cold', 'frost', 't', 's', 'tint', 'lw'],
+    forkOpts: ['rice', 's', 'a', 'tint', 'lw'], trayOpts: ['items', 't', 's', 'a', 'tint', 'lw'], glassRaiseOpts: ['anchor', 'level', 't', 's', 'a', 'tint', 'lw'],
+    waterBottleOpts: ['level', 's', 'a', 'tint', 'lw'], phoneSplashOpts: ['k', 'water', 't', 's', 'a', 'tint', 'lw'], watchOpts: ['s', 'a', 'tint', 'lw'],
+    cueCardOpts: ['text', 'blank', 'thumb', 'w', 'h', 'c', 's', 'a', 'tint', 'lw'], bouquetOpts: ['s', 'a', 'tint', 'lw'], chalkOpts: ['s', 'a', 'tint', 'lw'],
+    brainOpts: ['card', 'blank'], fwPoseOpts: { stand_up: ['rise', 'seat', 'view', 'tableY'], jelly: ['wob', 't'], sit_eat: ['bite', 'seat', 'seatAt', 'plate', 'plateAt', 'steam', 'cold'],
+      three_steps: ['n'], heart_pound: ['bpm'], hold_mic: ['micStand'], turn_head: ['look', 'lookAt'], trudge: ['phase', 'stride', 'sweat'] },
   });
+  POV.FEATURES.opts.push('rise', 'wob', 'bite', 'n', 'heart', 'bpm', 'micStand', 'plate', 'plateAt', 'steam', 'cold', 'frost', 'tableY', 'card', 'blank', 'spoon');
+  POV.FEATURES.anchors.push('mic', 'fork', 'glass', 'plate', 'bottle', 'tray');
   const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };
   POV.supports = (kind, name) => { const l = POV.FEATURES[FEAT_KEY[kind] || kind]; return !!(l && l.includes(name)); };
   global.POV = POV;

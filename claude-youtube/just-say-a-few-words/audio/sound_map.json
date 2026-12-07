@@ -75,7 +75,7 @@
   },
   "clock_tick": {
    "file": "clock_tick_loop",
-   "rel_db": -19.0,
+   "rel_db": -17.0,
    "fi": 0.0,
    "fo": 0.12,
    "right_offset": 0.0,
