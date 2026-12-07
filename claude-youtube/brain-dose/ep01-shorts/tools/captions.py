@@ -185,28 +185,30 @@ def lines_for(texts):
 
 # ------------------------------------------------------------------ drawing one caption state
 _TILES = {}
-def tile(ch, active):
-    """RGBA tile of a chunk at scale 1.0, the word `active` (index in the chunk) in ochre. Returns (img, anchor x, y)."""
-    k = (ch['key'], active)
+def tile(ch, active, scale=1.0):
+    """RGBA tile of a chunk, the word `active` (index in the chunk) in ochre, drawn at `scale` (the pop frames are drawn,
+    not resampled, so every pixel stays a mix of ink with paper or ochre). Returns (img, anchor x, anchor y)."""
+    k = (ch['key'], active, scale)
     if k in _TILES: return _TILES[k]
-    S, f = STYLE, font()
+    S, f = STYLE, font(STYLE['size'] * scale if scale != 1.0 else None)
+    sw, gap, lh = S['stroke'] * scale, S['word_gap'] * scale, S['line_h'] * scale
+    sh = {'dx': S['shadow']['dx'] * scale, 'dy': S['shadow']['dy'] * scale, 'blur': S['shadow']['blur'] * scale, 'alpha': S['shadow']['alpha']}
     texts = [w['text'] for w in ch['words']]
     widths = [f.getlength(t) for t in texts]
     asc = -f.getbbox('H', anchor='ls')[1]                                  # cap height above the baseline
-    pad = S['stroke'] + S['shadow']['blur'] * 3 + abs(S['shadow']['dy']) + 6
-    lws = [sum(widths[i] for i in ln) + S['word_gap'] * (len(ln) - 1) for ln in ch['lines']]
-    tw = int(math.ceil(max(lws))) + 2 * pad; th = int(S['line_h'] * (len(ch['lines']) - 1) + asc + 30) + 2 * pad
+    pad = int(math.ceil(sw + sh['blur'] * 3 + abs(sh['dy']) + 6))
+    lws = [sum(widths[i] for i in ln) + gap * (len(ln) - 1) for ln in ch['lines']]
+    tw = int(math.ceil(max(lws))) + 2 * pad; th = int(lh * (len(ch['lines']) - 1) + asc + 30 * scale) + 2 * pad
     stroke_m = Image.new('L', (tw, th)); fills = {c: Image.new('L', (tw, th)) for c in ('paper', 'ochre')}
     ds = ImageDraw.Draw(stroke_m); df = {c: ImageDraw.Draw(m) for c, m in fills.items()}
     base0 = pad + asc                                                       # the first line's baseline in the tile
     for li, ln in enumerate(ch['lines']):
-        x = (tw - lws[li]) / 2; y = base0 + li * S['line_h']
+        x = (tw - lws[li]) / 2; y = base0 + li * lh
         for i in ln:
-            ds.text((x, y), texts[i], font=f, anchor='ls', fill=255, stroke_width=S['stroke'], stroke_fill=255)
+            ds.text((x, y), texts[i], font=f, anchor='ls', fill=255, stroke_width=sw, stroke_fill=255)
             df['ochre' if i == active else 'paper'].text((x, y), texts[i], font=f, anchor='ls', fill=255)
-            x += widths[i] + S['word_gap']
-    sh = S['shadow']
-    shadow = Image.new('L', (tw, th)); shadow.paste(stroke_m, (sh['dx'], sh['dy']))
+            x += widths[i] + gap
+    shadow = Image.new('L', (tw, th)); shadow.paste(stroke_m, (round(sh['dx']), round(sh['dy'])))
     shadow = shadow.filter(ImageFilter.GaussianBlur(sh['blur'])).point(lambda v: int(round(v * sh['alpha'])))
     img = Image.new('RGBA', (tw, th), S['ink'] + (0,))
     img = Image.alpha_composite(img, Image.merge('RGBA', [*(Image.new('L', (tw, th), c) for c in S['ink']), shadow]))
@@ -215,7 +217,7 @@ def tile(ch, active):
         img = Image.alpha_composite(img, Image.merge('RGBA', [*(Image.new('L', (tw, th), v) for v in S[c]), fills[c]]))
     # the anchor: the tile point that sits on the band's line centre (middle of the cap height of the band-side line)
     nl = len(ch['lines'])
-    ay = base0 - asc / 2 + (S['line_h'] * (nl - 1) if ch['band'] == 'lower' else 0)
+    ay = base0 - asc / 2 + (lh * (nl - 1) if ch['band'] == 'lower' else 0)
     _TILES[k] = (img, tw / 2, ay)
     return _TILES[k]
 
@@ -245,10 +247,7 @@ def state(p, n):
 def place(p, st):
     """The state's RGBA image and its top-left in frame coordinates (scaled about the anchor)."""
     ch, a, s = st
-    img, ax, ay = tile(ch, a)
-    if s != 1.0:
-        w2, h2 = max(1, round(img.width * s)), max(1, round(img.height * s))
-        img = img.convert('RGBa').resize((w2, h2), Image.LANCZOS).convert('RGBA'); ax, ay = ax * s, ay * s
+    img, ax, ay = tile(ch, a, s)
     return img, round(STYLE['cx'] - ax), round(band_y(p, ch) - ay)
 
 
