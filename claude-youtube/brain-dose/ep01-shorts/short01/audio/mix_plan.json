@@ -72,11 +72,11 @@
     "fade_out": [
      [
       "end",
-      -0.06
+      -0.3
      ],
      "end"
     ],
-    "why": "E1's first downbeat on the cut to the guard and the crown jewels: the museum minuet, three seconds, then the hard cut to black"
+    "why": "E1's first downbeat on the cut to the guard and the crown jewels: the museum minuet's first bar, then its second downbeat (E1 3.29 s, about 0.47 s before the cut at 46.25 s) as the button; its ring is faded over the last 0.3 s into the hard cut, so nothing is chopped mid-note"
    }
   ]
  },

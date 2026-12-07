@@ -7,9 +7,9 @@
  "width": 1080,
  "height": 1920,
  "f0": 0,
- "f1": 1152,
- "frames": 1152,
- "t1": 48,
+ "f1": 1110,
+ "frames": 1110,
+ "t1": 46.25,
  "timing": {
   "provisional": false,
   "source": "short01/audio/vo/words.json (vo.wav 46.52 s; first word 0.30 s, last word ends 45.02 s)",
@@ -262,10 +262,10 @@
     0
    ],
    "end": [
-    48,
-    null,
-    null,
-    0
+    46.25,
+    "L7",
+    "jewels",
+    "end + 1.17"
    ]
   }
  },
@@ -721,8 +721,8 @@
   },
   {
    "id": "s01.end",
-   "t": 47.958,
-   "frame": 1151,
+   "t": 46.208,
+   "frame": 1109,
    "kind": "cut",
    "what": "hard cut to black: the last frame"
   }
