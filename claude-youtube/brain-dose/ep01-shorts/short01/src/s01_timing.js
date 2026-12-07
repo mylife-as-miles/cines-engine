@@ -4,7 +4,7 @@
 window.S01_TIMING = {
   provisional: false,
   source: 'short01/audio/vo/words.json (vo.wav 46.52 s; first word 0.30 s, last word ends 45.02 s)',
-  frames: 1152,   // 48.000 s
+  frames: 1110,   // 46.250 s: the hard cut 1.17 s after the last word ends (45.02 s)
   lines: [
     { id: 'L1', t0: 0.3, t1: 9.19, takes: ["S1_1", "S1_2"], text: "Imagine needing permission to use something you already own. Every time you save something for later, you’re quietly filing that exact paperwork." },
     { id: 'L2', t0: 9.74, t1: 17.66, takes: ["S1_3"], text: "Researchers Jacqueline Rifkin and Jonah Berger found that saving an ordinary object can make it feel more special—and harder to use." },
@@ -57,6 +57,6 @@ window.S01_TIMING = {
     exit:       [41.69, "L7", "They’re", 0],
     jewels:     [43.45, "L7", "Not", -0.3],
     hat:        [44.16, "L7", "crown", 0],
-    end:        [48.0, null, null, 0],
+    end:        [46.25, "L7", "jewels", "end + 1.17"],
   },
 };
