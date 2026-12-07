@@ -29,21 +29,28 @@ overlaps the next, or if a character line has lost its quotation marks; or if a 
 
 ## What was checked
 
-- **Words:** every caption's words match `audio/vo/words.json` (the tool's alignment), and were compared with a
-  second, independent hearing of the whole take (Whisper medium.en); see the notes in `captions.txt`.
-- **Timing:** 78 captions from 0.00 to 209.22 s, 1.20 s to 6.10 s each, the fastest at 15.3 characters a second,
-  the longest line 39 characters; no caption changes in the middle of a word, and no voice goes uncaptioned.
+- **Words:** every caption's words match `audio/vo/words.json` (the tool's alignment), and a second, independent
+  hearing of the whole take (Whisper medium.en) agrees word for word, 475 of 475, including "Finally, because"
+  and the repeated "Shopping"; see SPOKEN in the tool.
+- **Timing:** the captions' own words were forced onto the narration (wav2vec2, CTC alignment) and every caption
+  checked against where its first and last words are spoken: none appears after its first word or leaves before
+  its last. Seven starts that Whisper had up to 1 s early or late were corrected (STARTS in the tool, each
+  checked on the take's level contour). 78 captions from 0.00 to 209.22 s, 1.20 s to 6.10 s each, the fastest
+  at 15.3 characters a second, the longest line 39 characters; no voiced moment goes uncaptioned, and no gap
+  between captions is shorter than three frames.
 - **Character lines** in quotation marks: the brain's "Today is not a real Monday. The week has already started
   badly." and "Let's do next Monday.", and Monday you's "Finally."
 - **Chapters:** nine, the first at 0:00, each starting on the second its first word's voice begins and lasting at
   least 10 s ("A quick pause" is exactly 10 s, 1:17 to 1:27). They match `design/SEQUENCES.md`.
-- **Brands:** none named in any file here; the domains in the thumbnail notes are invented.
+- **Brands:** none in the title, captions, tags or thumbnail ideas. The description's credits name the music's
+  sample libraries, as their licences ask.
 
 ## Open, for the author
 
 - **Narration credit:** "the author's recording [credit to confirm]" in the description.
-- **Music and effects lines:** follow the series; confirm them against `audio/CREDITS.md` once the Sound agent has
-  written it (no Lyria take has been requested yet).
+- **Music and effects lines:** the music is composed in code (no Lyria, as the author asked), and its sample
+  libraries are credited as *The D-Word* credits them (two are CC BY 3.0 and must be named); the effects line
+  follows the series library. Confirm both against `audio/CREDITS.md` once the Sound agent has written it.
 - **Spelling:** the captions are British, as the series' ("colour-coded", "pyjamas"); the brief and Whisper write
   the American. One line in `FIXES` in the tool changes it back.
 - **Monday you's design:** the thumbnail notes assume option A (the gold-and-cream tracksuit), as the build does.

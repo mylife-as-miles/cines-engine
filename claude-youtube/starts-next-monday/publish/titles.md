@@ -25,7 +25,7 @@ prop is invented: no real logo, site, app or shop.
 | 2 ★ | Why Monday Never Arrives | 24 | The narrator's own promise at 0:12 ("You will see why Monday never arrives"). A question everyone has lived and nobody has answered, in four words; the video answers it twice, once as a joke (the board flipping to POSTPONED) and once honestly (fear in a nicer outfit). The shortest title here, so it reads whole at any size. |
 | 3 ★ | You're Not Lazy. You're Waiting for Monday. | 43 | The preparation trap (1:27) as a kindness: it takes the viewer's side before the click ("You are not lazy"), which is the video's tone, and it names the habit. "Not lazy" is how people who procrastinate search for help, so it reaches viewers who wouldn't type "POV". A phone keeps "You're Not Lazy. You're Waiting for…". |
 | 4 | Monday You Does Not Exist | 25 | The reveal at 0:36, and the strangest sentence in the video, so it makes people curious. But "Monday you" is the video's own coinage: a stranger may not parse it at a glance. It would also echo the "100% IMAGINARY" poster's idea. |
-| 5 | Perfect Monday Is Just Fear in a Nicer Outfit | 46 | The honest turn at 2:13, and the most quotable line: good for a Short or a post. As the video's title it gives away the insight before the click, and it sounds like self-help, hiding that the first half is comedy. |
+| 5 | Perfect Monday Is Just Fear in a Nicer Outfit | 45 | The honest turn at 2:13, and the most quotable line: good for a Short or a post. As the video's title it gives away the insight before the click, and it sounds like self-help, hiding that the first half is comedy. |
 | 6 | The 10-Minute Trick That Beats "Next Monday" | 44 | The fix (2:21) as a promise of something useful. It would bring viewers who want the steps, but it reads like a productivity video and hides the cartoon and the jokes. |
 | 7 | POV: You Postponed Your Life, Due to Monday | 43 | The board's gag ("That is how a Monday gets postponed. Due to Monday."). Funny once you have seen the board; before the click, "Due to Monday" reads as a typo. Better as on-screen text, where it lives. |
 | 8 | I'll Start Next Monday | 22 | The phrase itself, and the most searched. But it is crowded with other videos, says nothing about the cartoon or the turn, and sounds like a vlog. |
@@ -45,7 +45,7 @@ The thumbnail, "the board":
   a spoon in his mouth. He shrugs at the viewer with the biggest guilty grin he has, eyebrows up: caught, and
   not sorry.
 - **Behind him,** the welcome table is laid and waiting: the new notebook, the gym clothes, the ring light, and
-  a stack of domain tabs (invented names such as `mondayme.io`, too small to read and with no real site).
+  a stack of domain tabs (invented names, too small to read, and no real site's).
 - **The bottom-right corner** is plain carpet and sunburst.
 
 Why it works: the title is the plan, and the poster is how the plan always goes. Everyone knows that grin.

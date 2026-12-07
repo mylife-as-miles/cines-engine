@@ -9,9 +9,11 @@ Before posting:
 - **Narration credit:** confirm it. The credit says "the author's recording". If someone else voiced it, name
   them on the "Narration" line and in the how-it-was-made line. If it is a synthetic voice, say so there and see
   "Altered or synthetic content" below. Then delete the bracket.
-- **Music:** the line follows the series (Lyria 3.5, with SynthID). No music has been requested yet: the Lyria
-  takes wait for the author's go. Check the line against this video's `audio/CREDITS.md` once the Sound agent has
-  written it, and change it if the music is made another way.
+- **Music:** the author asked for the episode's own music, composed in code as in *TWELVE* and *The D-Word*,
+  so there is no Lyria and no SynthID line (`design/DECISIONS.md`, "Music"). The score is played by TWELVE's
+  sampler and the Fluid R3 GM soundfont. Two of the sample libraries are CC BY 3.0, which asks for credit where
+  the video is published, so the description names them, worded as in *The D-Word*'s README. Once the Sound
+  agent has written `audio/CREDITS.md`, keep only the instruments the score really uses.
 - **Sound effects:** check the line against `audio/CREDITS.md` too. It should say which effects are new and
   where they come from. The line below follows the series library, as credited in *Your Mum Discovers WhatsApp*
   (`audio/CREDITS_whatsapp.md`).
@@ -32,12 +34,12 @@ Meet Monday you: he wakes at five, reads ten pages, answers every email, and he 
 
 What is the one thing you keep starting next Monday? Drop it in the comments. I am collecting them.
 
-How this was made: animated in code, frame by frame, to the author's narration, with music generated with Lyria.
+How this was made: animated in code, frame by frame, to the author's narration, with music composed in code for this video.
 
 Written by Osita Miles
 Narration: the author's recording [credit to confirm]
 Animated and mixed with Claude
-Music: generated with Lyria 3.5 (Google DeepMind); the audio carries a SynthID watermark.
+Music: composed in code for this video. Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0). Double bass: tonejs-instruments by Nicholaus P. Brosowsky (CC BY 3.0), recorded by Versilian Studios. Cello and upright piano: VSCO 2 Community Edition by Versilian Studios (CC0). Other instruments and stings: the Fluid R3 GM soundfont by Frank Wen (MIT).
 Sound effects: made in code with earshot from public-domain recordings and CC0 instrument notes; Stable Audio 3.0 Small (Stability AI Community License); CC0 recordings from Freesound and BigSoundBank.
 Font: Nunito (SIL Open Font License)
 
@@ -73,8 +75,8 @@ your entire life starts next monday, starts next monday, i will start next monda
 - **Category:** Comedy (Film & Animation also fits).
 - **Language:** English, for the video and the captions.
 - **Altered or synthetic content:** no, if the narration is a real person's recording. The picture is clearly
-  animated, and the description says how it was made and that the music is generated. Switch it on only if the
-  voice is a synthetic copy of a real person.
+  animated, and the description says how it was made. Switch it on only if the voice is a synthetic copy of a
+  real person.
 - **Brands:** none. The video site, the shop, the domains (invented names) and the meditation app on screen are
   all made up, and the title, narration and tags name none, so the description needs no not-affiliated line.
 - **Chapters:** YouTube reads them from the description.
