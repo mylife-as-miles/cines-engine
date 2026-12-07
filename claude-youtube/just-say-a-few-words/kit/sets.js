@@ -9268,7 +9268,7 @@
     if (el > 0.0005) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R - 2, a0, aH); g.closePath(); g.fillStyle = sweepC; g.fill(); }
     // the red zone: the dial's second half marked along the edge, brighter as it goes live
     if (done < 1) { g.beginPath(); g.arc(0, 0, R - 11, Math.PI / 2, Math.PI * 1.5); g.lineWidth = 14; g.lineCap = 'butt'; g.strokeStyle = rgba(FW.red, (0.45 + 0.55 * red) * (1 - done)); g.stroke(); g.lineCap = 'round'; }
-    for (let i = 0; i < 36; i++) { const a = a0 + i / 36 * TAU, maj = i % 6 === 0, r0 = R - (maj ? 64 : 42), r1 = R - 22; line(g, Math.cos(a) * r0, Math.sin(a) * r0, Math.cos(a) * r1, Math.sin(a) * r1, maj ? 9 : 4.5, maj ? FW.navy : '#9AA3AA'); }
+    for (let i = 0; i < 36; i++) { const a = a0 + i / 36 * TAU, maj = i % 6 === 0, r0 = R - (maj ? 48 : 36), r1 = R - 20; line(g, Math.cos(a) * r0, Math.sin(a) * r0, Math.cos(a) * r1, Math.sin(a) * r1, maj ? 9 : 4.5, maj ? FW.navy : '#9AA3AA'); }
     // the frost of a pause
     if (paused > 0) {
       ellP(g, 0, 0, R - 3, R - 3); g.fillStyle = 'rgba(205,236,246,' + (0.5 * paused).toFixed(3) + ')'; g.fill();

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Render and master the score: out/score.wav (48 kHz, 24-bit stereo, the video's full length) and its stems.
+"""POV: Someone Says Just Say a Few Words (Starts Next Monday's score_build.py; the xylophone and the karaoke organ
+added to the balance). Render and master the score: out/score.wav (48 kHz, 24-bit stereo, the video's full length) and its stems.
 
     /home/user/leonxlnx/earshot/.venv/bin/python -I tools/score_build.py [--no-stems] [--only-gm]
 
@@ -35,11 +36,14 @@ TARGET_LUFS = -20.0
 CEIL_DBTP = -3.0
 # balance of the GM stems against the sampler part (dB), their pan (-1..1) and room send
 STEM_DB = {'perc': 0.0, 'bass': 0.0, 'marimba': -5.0, 'kalimba': 4.0, 'guitar': -6.0, 'pizz': -2.0,
-           'celesta': 0.0, 'reeds': -1.0, 'mute': -2.0, 'brass': -9.0, 'timp': -4.0, 'chimes': 0.0, 'harp': -4.0}
+           'celesta': 0.0, 'reeds': -1.0, 'mute': -2.0, 'brass': -9.0, 'timp': -4.0, 'chimes': 0.0, 'harp': -4.0,
+           'xylo': -4.0, 'organ': -8.0}
 PAN = {'perc': 0.0, 'bass': 0.0, 'marimba': -0.3, 'kalimba': 0.3, 'guitar': -0.4, 'pizz': 0.25, 'celesta': 0.35,
-       'reeds': -0.15, 'mute': 0.2, 'brass': 0.0, 'timp': -0.1, 'chimes': 0.15, 'harp': 0.3}
+       'reeds': -0.15, 'mute': 0.2, 'brass': 0.0, 'timp': -0.1, 'chimes': 0.15, 'harp': 0.3, 'xylo': 0.2,
+       'organ': -0.2}
 SEND = {'perc': 0.10, 'bass': 0.05, 'marimba': 0.18, 'kalimba': 0.2, 'guitar': 0.15, 'pizz': 0.2, 'celesta': 0.3,
-        'reeds': 0.22, 'mute': 0.2, 'brass': 0.25, 'timp': 0.2, 'chimes': 0.3, 'harp': 0.25}
+        'reeds': 0.22, 'mute': 0.2, 'brass': 0.25, 'timp': 0.2, 'chimes': 0.3, 'harp': 0.25, 'xylo': 0.15,
+        'organ': 0.2}
 EARSHOT_PY = '/home/user/leonxlnx/earshot/.venv/bin/python'
 
 
