@@ -39,7 +39,7 @@
         } },
       { at: T.changes - 0.3, name: '"your life changes on Monday": your hand circles MON in red marker; little rays burst round it', in: 'cut', push: { from: 1.0, to: 1.04, x: 1000, y: 380 },
         draw(c) {
-          const t = c.t, g = c.g, cal = MON.calCentre(); c.camera({ x: cal.x, y: cal.y + 30, zoom: 2.4 });
+          const t = c.t, g = c.g, cal = MON.calCentre(); c.camera({ x: cal.x, y: cal.y, zoom: 2.4 });
           MON.living(c, Object.assign({ cal: calOpts(t) }, EVE));
           // the hand with the marker follows the loop's end, then lifts away
           const ck = seg(t, T.monday - 0.45, T.monday + 0.55), p = MON.calLoop(ck), mx = p.x, my = p.y;

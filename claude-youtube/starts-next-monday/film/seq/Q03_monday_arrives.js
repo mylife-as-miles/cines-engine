@@ -70,7 +70,7 @@
           const t = c.t, g = c.g; c.camera({ x: 520, y: 520, zoom: 2.0 });
           room(c, LAMP, { expr: 'tired', look: [-1, -0.1] }, { clock: { look: [0.6, 0.1] }, brain: { hold: 'mug', talk: TALK, expr: 'calm', look: [0.8, 0.1] } });
           c.reset();
-          if (MON.has('dayPage')) MON.card(c, 'dayPage', { x: 1440, y: 520, scale: 0.85, rot: 0.05, k: seg(t, T.today + 0.2, T.today + 0.55), day: 'MON', tag: t > T.real ? '(not real)' : false, time: t });
+          if (MON.has('dayPage')) MON.card(c, 'dayPage', { x: 1560, y: 520, scale: 0.7, rot: 0.05, k: seg(t, T.today + 0.2, T.today + 0.55), day: 'MON', tag: t > T.real ? '(not real)' : false, time: t });
           else { const k = ease.outBack(seg(t, T.today + 0.2, T.today + 0.55), 1.6);
             if (k > 0) { g.save(); g.translate(1430, 470); g.rotate(0.06); g.scale(k, k);
               GFX.rr(g, -190, -220, 380, 420, 22); GFX.inked(g, '#FFFFFF', 6); GFX.rr(g, -190, -220, 380, 96, 22); GFX.inked(g, '#E5534B', 6);
@@ -109,8 +109,11 @@
           room(c, LAMP, { expr: 'asleep', glasses: 'reading' }, { clock: { time: '5:01', look: [0.7, 0.2] }, brain: { hold: 'mug', glasses: 'reading', expr: 'calm_closed' } });
           c.screen(); c.g.fillStyle = `rgba(30,24,44,${0.3 * seg(t, T.thatIs, T.thatIs + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
           const r = MON.board(c, { t0: T.thatIs, state: 'postponed', prev: 'arriving', tFlip: T.postponed, reason: 'DUE TO MONDAY', tReason: T.due });
-          c.screen(); const st = r && r.rows && r.rows[0] ? r.rows[0].status : { x: 1180, y: 160, w: 560, h: 74 };
-          STAGE.stamp(c, st.x + st.w * 0.5, st.y + 330, T.due + 0.75, 'AGAIN', { size: 110, rot: -0.12 }); c.reset();
+          // AGAIN lands at the end of the remark row (the kit's reason rect), beside DUE TO MONDAY, clear of the other rows
+          c.screen(); const rs = r && r.reason, st = r && r.rows && r.rows[0] ? r.rows[0].status : { x: 1180, y: 160, w: 560, h: 74 };
+          if (rs) STAGE.stamp(c, Math.min(rs.x + rs.w - 210, 1600), rs.y + rs.h * 0.5, T.due + 0.75, 'AGAIN', { size: 88, rot: -0.12 });
+          else STAGE.stamp(c, st.x + st.w * 0.5, st.y + 330, T.due + 0.75, 'AGAIN', { size: 110, rot: -0.12 });
+          c.reset();
         } },
     ],
   });

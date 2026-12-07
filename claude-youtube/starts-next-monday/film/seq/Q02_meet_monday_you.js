@@ -85,7 +85,7 @@
             MON.monday(c, { x: 1180 + 220 * ease.outCubic(j), y: 990 - up, s: 0.8, face: 1, pose: j > 0 && j < 1 ? 'spring' : 'strike', expr: 'heroic', glow: 0.6, shadow: false });
             MON.prop(c.g, 'alarmClock', 420, 640, 0.75, { t, time: '5:00', ring: t < T.five + 0.6 ? 1 : 0, face: false });
           });
-          panel(c, 1, T.drinks, { x: 960, y: 520, zoom: 2.0 }, () => {
+          panel(c, 1, T.drinks, { x: 960, y: 440, zoom: 1.6 }, () => {
             YC.ground(c, 'sky');
             MON.monday(c, { x: 960, y: 1060, s: 1, face: 1, pose: 'drink', sip: ease.inOutSine(seg(t, T.drinks + 0.1, T.drinks + 0.6)) * (1 - ease.inOutSine(seg(t, T.reads - 0.6, T.reads - 0.2))), expr: t > T.drinks + 0.2 && t < T.reads - 0.4 ? 'calm_closed' : 'heroic', glow: 0.6 });
           });
@@ -95,8 +95,8 @@
           });
           panel(c, 3, T.answers, { x: 960, y: 540, zoom: 1.05 }, () => {
             YC.ground(c, 'mint');
-            MON.card(c, 'inbox', { x: 1160, y: 520, scale: 1.25, k: 1, n: Math.round(lerp(99, 0, ease.inOutSine(seg(t, T.answers + 0.2, T.email + 0.5)))), time: t });
-            MON.monday(c, { x: 430, y: 1010, s: 0.95, face: 1, pose: t > T.email + 0.5 ? 'thumbs_up' : 'stand', expr: 'heroic', glow: 0.6 });
+            MON.card(c, 'inbox', { x: 1230, y: 520, scale: 1.0, minText: 44, k: 1, n: Math.round(lerp(99, 0, ease.inOutSine(seg(t, T.answers + 0.2, T.email + 0.5)))), time: t });
+            MON.monday(c, { x: 400, y: 1010, s: 0.9, face: 1, pose: t > T.email + 0.5 ? 'thumbs_up' : 'stand', expr: 'heroic', glow: 0.6 });
           });
         } },
       { at: T.smiles, name: '"smiles at strangers": the street; a stranger, startled, then delighted', in: MON.WIPE,
@@ -115,7 +115,7 @@
           const t = c.t; YC.ground(c, 'sand'); const g = c.g;
           g.save(); g.globalAlpha = 0.25; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + t * 0.08; g.beginPath(); g.moveTo(960, 420); g.arc(960, 420, 1500, a, a + 0.12); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill(); } g.restore();
           // the kit's plinth stands from the start, its brass plate blank until "legend"; Monday you on its top anchor
-          const lg = MON.has('legend') ? MON.card(c, 'legend', { x: 960, y: 790, scale: 0.8, k: 1, text: t < T.legend - 0.05 ? ' ' : 'LEGEND', time: t }) : null;
+          const lg = MON.has('legend') ? MON.card(c, 'legend', { x: 960, y: 750, scale: 0.8, k: 1, text: t < T.legend - 0.05 ? ' ' : 'LEGEND', time: t }) : null;
           if (lg && lg.top) MON.monday(c, { x: lg.top.x, y: lg.top.y, s: lg.top.s, face: 1, pose: 'strike', expr: 'heroic', glow: 1, shadow: false });
           else { plinth(g, 960, 700, 1); MON.monday(c, { x: 960, y: 700, s: 0.72, face: 1, pose: 'strike', expr: 'heroic', glow: 1, shadow: false });
             MON.card(c, 'legend', { x: 960, y: 880, scale: 0.9, k: seg(t, T.legend - 0.2, T.legend + 0.2) }); }

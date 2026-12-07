@@ -41,10 +41,14 @@
         draw(c) {
           const t = c.t; MON.hall(c, { carpet: 1, doors: 1, board: { rows: MON.boardRows('arrived') } });
           MON.monday(c, { x: MX, y: FY, s: ahS(FY) * 0.95, face: 1, pose: 'stand', hold: 'suitcase', expr: t > T.says ? 'touched' : 'warm', look: [0.7, 0.1], turn: 0.35, glow: 1 });
-          MON.you(c, { x: YX, y: FY, s: ahS(FY) * 0.95, face: -1, pose: 'hands_clasped', expr: t > T.ten ? 'proud' : 'hopeful', look: [-0.7, 0], turn: 0.3 });
+          // you hold your notebook open at the one sentence (a card here would cover a face); the timer, done, beside you
+          const nbk = ease.outBack(seg(t, T.ten + 0.2, T.ten + 0.55), 1.4);
+          const fy = MON.you(c, { x: YX, y: FY, s: ahS(FY) * 0.95, face: -1, pose: nbk > 0 ? 'hold_card' : 'hands_clasped', expr: t > T.ten ? 'proud' : 'hopeful', look: [-0.7, 0], turn: 0.3 });
+          if (nbk > 0 && fy && fy.A && fy.A.handL && fy.A.handR && MON.has('notebookProp')) {
+            const hx = (fy.A.handL[0] + fy.A.handR[0]) / 2, hy = (fy.A.handL[1] + fy.A.handR[1]) / 2;
+            SETS.notebookProp(c.g, hx, hy - 30, 0.62 * nbk, { kind: 'new', open: true, text: SENT, time: t }); }
           MON.hallFront(c, {});
-          MON.card(c, 'timer', { x: 1660, y: 600, scale: 0.42, k: seg(t, T.who + 0.1, T.who + 0.45), secs: 0, done: seg(t, T.ten, T.ten + 0.4), time: t });
-          MON.card(c, 'typedLine', { x: 1280, y: 220, scale: 0.53, k: seg(t, T.ten + 0.2, T.ten + 0.55), text: SENT, type: 1, time: t });
+          MON.card(c, 'timer', { x: 1650, y: 600, scale: 0.38, k: seg(t, T.who + 0.1, T.who + 0.45), secs: 0, done: seg(t, T.ten, T.ten + 0.4), time: t });
         } },
       { at: T.finally - 0.3, name: '"Finally,": Monday you, warm, says it (his mouth moves)', in: 'cut', push: { from: 1.0, to: 1.05, x: 760, y: 360 },
         draw(c) {

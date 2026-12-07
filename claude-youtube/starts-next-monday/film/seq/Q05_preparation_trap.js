@@ -44,7 +44,7 @@
     },
     shots: [
       { at: T.trap, name: '"Now the preparation trap": a big cage trap propped on a stick, a shiny notebook as the bait', in: MON.WIPE, push: { from: 1.0, to: 1.06, x: 960, y: 600 },
-        draw(c) { const t = c.t; YC.ground(c, 'peach'); MON.card(c, 'trap', { x: 960, y: 560, scale: 1.05, k: seg(t, T.trap, T.trap + 0.35), time: t }); } },
+        draw(c) { const t = c.t; YC.ground(c, 'peach'); MON.card(c, 'trap', { x: 960, y: 590, scale: 0.85, k: seg(t, T.trap, T.trap + 0.35), time: t }); } },
       { at: T.lazyAt, name: '"You are not lazy": a LAZY label beside you, crossed off', in: 'cut',
         draw(c) {
           const t = c.t, g = c.g; YC.ground(c, 'cream');
@@ -63,7 +63,7 @@
       { at: T.watch, name: '"You watch 40 videos on how to wake up at 5": a laptop with a generic video grid, the counter running to 40', in: MON.WIPE,
         draw(c) {
           const t = c.t; YC.ground(c, 'sky');
-          MON.card(c, 'videoGrid', { x: 960, y: 500, scale: 0.98, k: seg(t, T.watch, T.watch + 0.3), n: Math.max(1, Math.round(lerp(1, 40, ease.inOutSine(seg(t, T.forty - 0.3, T.wake5 + 0.4))))), time: t });
+          MON.card(c, 'videoGrid', { x: 960, y: 570, scale: 0.85, k: seg(t, T.watch, T.watch + 0.3), n: Math.max(1, Math.round(lerp(1, 40, ease.inOutSine(seg(t, T.forty - 0.3, T.wake5 + 0.4))))), time: t });
         } },
       { at: T.wake9, name: '"and you wake up at 9 every day, informed": the bedroom at 9:00; the board drops in (POSTPONED ×40) and lifts; you sit up in a graduation cap', in: 'cut',
         draw(c) {

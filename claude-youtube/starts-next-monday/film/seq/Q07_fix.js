@@ -24,8 +24,9 @@
   // you at the desk (seated behind it; the desk's front drawn after you)
   function atDesk(c, so, fo, mid) {
     MON.desk(c, so); const a = MON.anchor(c, 'desk', 'seat');
-    const f = MON.you(c, Object.assign({ x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit', expr: 'serene', look: [0.3, 0.3], turn: 0.4 }, fo || {}));
-    MON.deskFront(c, so); if (mid) mid(f); return f;
+    // the kit's chair is at the desk's right end: the sitter faces left, toward the desk; the desk is drawn again over the knees
+    const f = MON.you(c, Object.assign({ x: a.x, y: 985, s: a.s || 1, seatAt: { x: a.x, y: a.y }, face: -1, pose: 'sit', expr: 'serene', look: [0.3, 0.3], turn: 0.4 }, fo || {}));
+    MON.deskFront(c, Object.assign({ parts: ['desk'] }, so)); if (mid) mid(f); return f;
   }
   const notebookOpen = (g, x, y, s, t, o) => { if (MON.has('notebookProp')) SETS.notebookProp(g, x, y, s, Object.assign({ open: true, time: t }, o || {})); else MON.prop(g, 'notebook', x, y - 60 * s, s, {}); };
 
@@ -61,7 +62,7 @@
           MON.card(c, 'timer', { x: 1350, y: 520, scale: 1, k: seg(t, T.ten - 0.1, T.ten + 0.3), secs: 600 - Math.max(0, t - T.ten - 0.2), time: t });
         } },
       { at: T.notWrite, name: '"Not write the book": the huge WRITE THE BOOK block shrinks to a small cube', in: 'cut',
-        draw(c) { const t = c.t; YC.ground(c, 'sand'); MON.card(c, 'bigBlock', { x: 920, y: 600, scale: 1.05, k: 1, shrink: seg(t, T.book + 0.3, T.book + 1.3) }); } },
+        draw(c) { const t = c.t; YC.ground(c, 'sand'); MON.card(c, 'bigBlock', { x: 920, y: 560, scale: 1.0, k: 1, shrink: seg(t, T.book + 0.3, T.book + 1.3) }); } },
       { at: T.writeOne, name: '"Write one terrible sentence": the screen types it: "It was a Tuesday."', in: 'cut', push: { from: 1.0, to: 1.04, x: 960, y: 520 },
         draw(c) { const t = c.t; YC.ground(c, 'sky'); MON.card(c, 'typedLine', { x: 960, y: 520, scale: 1.05, k: 1, text: SENT, type: seg(t, T.writeOne + 0.5, T.sentence + 0.5), time: t }); } },
       { at: T.notFit, name: '"Not get fit. Put your shoes on and walk to the gate.": the street; you walk to the front gate and touch it', in: MON.WIPE,
@@ -91,10 +92,12 @@
         draw(c) {
           const t = c.t, u = ease.inOutSine(seg(t, T.putShoes - 0.5, T.putShoes + 0.3));
           c.camera({ x: lerp(760, 1380, u), y: 620, zoom: 1.55 });
-          MON.desk(c, { tod: 'evening' }); MON.deskFront(c, { tod: 'evening' });
+          // your teal trainers are the kit's (o.shoes: set down on the mat); the notebook drops open onto the desk
+          const sk = ease.outCubic(seg(t, T.door - 0.4, T.door + 0.1)), kitShoes = MON.setOptHas('desk', 'shoes', 1, { tod: 'evening' });
+          MON.desk(c, { tod: 'evening', shoes: kitShoes ? sk : 0 }); MON.deskFront(c, { tod: 'evening' });
           const nb = MON.anchor(c, 'desk', 'notebook'), sh = MON.anchor(c, 'desk', 'shoes');
           const nk = ease.outCubic(seg(t, T.desk - 0.5, T.desk)); if (nk > 0) notebookOpen(c.g, nb.x + 40, nb.y + 4 - 40 * (1 - nk), 1.0, t, { kind: 'new', text: SENT });
-          const sk = ease.outCubic(seg(t, T.door - 0.4, T.door + 0.1)); if (sk > 0) MON.prop(c.g, 'trainers', sh.x, sh.y - 60 * (1 - sk), 0.75, {});
+          if (!kitShoes && sk > 0) MON.prop(c.g, 'trainers', sh.x, sh.y - 60 * (1 - sk), 0.75, {});
           if (t > T.door - 0.6 && t < T.door + 0.6) MUM.finger(c.g, sh.x + 40, sh.y - 120, seg(t, T.door - 0.6, T.door - 0.3) * (1 - seg(t, T.door + 0.2, T.door + 0.6)), 0, 0.8);
         } },
       { at: T.easy, name: '"Make the next step easy.": a low step stone; you step onto it, easily', in: MON.WIPE,
