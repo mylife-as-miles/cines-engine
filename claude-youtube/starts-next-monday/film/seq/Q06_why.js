@@ -56,8 +56,11 @@
         draw(c) { const t = c.t; gallery(c, { glow: 0.25 + 0.3 * seg(t, T.perfect - 0.5, T.perfect) }); } },
       { at: T.perfect, name: '"The Perfect Monday has no risk": Monday you in the glass case on a plinth, spotless', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 420 },
         draw(c) { const t = c.t; c.camera({ x: 960, y: 480, zoom: 1.5 }); gallery(c, { glow: 0.7 }); GFX.sparkles(c.g, 960, 380, 200, t, 5, '#FFFFFF'); } },
-      { at: T.sees, name: '"Nobody sees it": the empty bench', in: 'cut', push: { from: 1.0, to: 1.05, x: 1500, y: 700 },
-        draw(c) { const t = c.t; c.camera({ x: 1450, y: 640, zoom: 1.8 }); gallery(c, { glow: 0.6 }); } },
+      { at: T.sees, name: '"Nobody sees it": the empty bench', in: 'cut', push: { from: 1.0, to: 1.05, x: 420, y: 820 },
+        draw(c) {
+          // the kit's bench is at the front left; the stand-in room's at the right
+          const kit = ART.hasSet('museum'); c.camera(kit ? { x: 600, y: 720, zoom: 1.6 } : { x: 1450, y: 640, zoom: 1.8 }); gallery(c, { glow: 0.6 });
+        } },
       { at: T.judges, name: '"Nobody judges it": three judges\' score cards turned round to face the wall', in: 'cut',
         draw(c) { const t = c.t; MON.softMuseum(c); MON.card(c, 'scoreCards', { x: 960, y: 560, scale: 1, k: 1, turned: seg(t, T.judges + 0.2, T.judges + 1.0) }); } },
       { at: T.beautiful, name: '"It stays beautiful because it never happens": the case glows; the board drops in: NEVER ARRIVES, the flaps never settling', in: 'cut',

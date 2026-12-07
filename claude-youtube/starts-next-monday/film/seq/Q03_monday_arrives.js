@@ -52,7 +52,7 @@
         } },
       { at: T.look, name: '"You look at it.": you, wide awake under the duvet, staring at the clock (a slow push)', in: 'cut', push: { from: 1.0, to: 1.08, x: 900, y: 560 },
         draw(c) {
-          const t = c.t; c.camera({ x: 760, y: 590, zoom: 2.2 });
+          const t = c.t; c.camera({ x: 700, y: 590, zoom: 2.2 });
           room(c, NIGHT, { expr: 'deadpan', look: [-1, -0.2], blink: 0 }, { clock: { look: [0.9, 0.1], stare: 1 } });
         } },
       { at: T.looksAt, name: '"It looks at you.": the clock stares back (a slow push)', in: 'cut', push: { from: 1.0, to: 1.08, x: 400, y: 520 },

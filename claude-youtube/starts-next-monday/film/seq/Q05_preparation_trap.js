@@ -68,7 +68,7 @@
         draw(c) {
           const t = c.t; c.camera({ x: 760, y: 540, zoom: 1.35 });
           const capped = t > T.informed;
-          MON.bed(c, { tod: 'day', phone: false, clock: false }, { sit: t > T.wake9 + 0.4, fig: { expr: capped ? 'smug' : 'tired', look: [0, 0], hat: capped ? 'grad_cap' : undefined, dy: capped ? -16 * (1 - ease.outBack(seg(t, T.informed, T.informed + 0.3), 2)) : 0 } });
+          MON.bed(c, { tod: 'day', phone: false, clock: false }, { sit: t > T.wake9 + 0.4, duvet: 0.85, fig: { expr: capped ? 'smug' : 'tired', look: [0, 0], hat: capped ? 'grad_cap' : undefined, dy: capped ? -16 * (1 - ease.outBack(seg(t, T.informed, T.informed + 0.3), 2)) : 0 } });
           const a = c.anchor('bedroom', 'phone', [349, 628, 1]); MON.prop(c.g, 'alarmClock', a.x + 40, a.y + 6, 0.62, { t, time: '9:00', ring: t < T.wake9 + 0.7 ? 1 : 0, face: false });
           MON.board(c, { t0: T.nine, state: 'x40', count: 39 + seg(t, T.everyDay + 0.3, T.everyDay + 0.6), out: T.informed - 0.35 });
         } },

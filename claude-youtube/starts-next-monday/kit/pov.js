@@ -4007,7 +4007,7 @@
     stand: o => ({ armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [156, -90], bend: 1, hand: 'relax', hrot: -0.1 } }),
     wave: o => { const w = Math.sin(TAU * (o.phase || 0)); return { armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [206 + 8 * w, -296], bend: 1, hand: 'open', flip: 1, hrot: 0.35 + 0.22 * w }, bodyRot: -0.03 }; },
     nod: o => { const k = o.phase != null ? 0.5 - 0.5 * Math.cos(TAU * o.phase) : 1; return Object.assign(BRAIN_POSES.stand(o), { bodyRot: 0.1 * k, nodK: k, expr: 'calm_closed' }); },
-    tuck: o => ({ q: 0.65, bodyRot: 0.3, shL: [112, -192], armR: { ik: [226, -92], bend: -1, hand: 'flat', flip: -1, hrot: -1.1 }, armL: { ik: [196, -112], bend: -1, hand: 'flat', flip: -1, hrot: -1.1, z: 'back' }, expr: 'calm' }),   // both hands on the duvet, the far arm behind
+    tuck: o => ({ q: 0.65, bodyRot: 0.3, shL: [112, -192], armR: { ik: [255, -174], bend: 1, hand: 'flat', flip: -1, hrot: -0.2 }, armL: { ik: [212, -187], bend: 1, hand: 'flat', flip: -1, hrot: -0.2, z: 'back' }, expr: 'calm' }),   // leaning in, both hands out flat on the duvet at about hip height (targets in the leaning body's frame), the far arm behind
     arms_wide: o => ({ armL: { ik: [-262, -238], bend: -1, hand: 'open', flip: -1, hrot: 0.3 }, armR: { ik: [262, -238], bend: 1, hand: 'open', flip: 1, hrot: -0.3 }, expr: 'firm' }),
   };
   BRAIN_POSES.hold_phone = BRAIN_POSES.stand;

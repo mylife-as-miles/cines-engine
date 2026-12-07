@@ -79,10 +79,10 @@
       { at: T.wakesAt, name: 'His day, panel by panel: springs out of bed at 5:00; gulps a tall glass; flips a book; runs his inbox down to 0', in: 'cut',
         draw(c) {
           const t = c.t; YC.ground(c, 'cream');
-          panel(c, 0, T.wakesAt, { x: 1000, y: 640, zoom: 1.5 }, () => {
+          panel(c, 0, T.wakesAt, { x: 960, y: 545, zoom: 1.0 }, () => {   // the whole room, so the spring keeps his head in the panel
             MUM.bedroom(c, { tod: 'dawn', phone: false, clock: false }); MUM.bedroomFront(c, { tod: 'dawn', duvet: 0.3 });
-            const j = seg(t, T.five - 0.25, T.five + 0.55), up = Math.sin(j * Math.PI) * 220;
-            MON.monday(c, { x: 1180 + 220 * ease.outCubic(j), y: 990 - up, s: 0.88, face: 1, pose: j > 0 && j < 1 ? 'spring' : 'strike', expr: 'heroic', glow: 0.6, shadow: false });
+            const j = seg(t, T.five - 0.25, T.five + 0.55), up = Math.sin(j * Math.PI) * 150;
+            MON.monday(c, { x: 1180 + 220 * ease.outCubic(j), y: 990 - up, s: 0.8, face: 1, pose: j > 0 && j < 1 ? 'spring' : 'strike', expr: 'heroic', glow: 0.6, shadow: false });
             MON.prop(c.g, 'alarmClock', 420, 640, 0.75, { t, time: '5:00', ring: t < T.five + 0.6 ? 1 : 0, face: false });
           });
           panel(c, 1, T.drinks, { x: 960, y: 520, zoom: 2.0 }, () => {

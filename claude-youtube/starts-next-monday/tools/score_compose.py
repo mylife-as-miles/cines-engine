@@ -589,15 +589,15 @@ S3a = grid('3 the morning', MON_ARR, BRAIN, 92)
 a, b = pause_after('Monday arrives')
 chime(a + 0.02, ['Bb4', 'Eb5', 'G5', 'Bb5'], step=0.075, until=b)
 # the alarm and the staring contest: a pizzicato clock, tick-tock, and a low bass "dum" in each stare
+LOOK = on('You look at it')
 for b_ in range(S3a.n):
     for k in range(4):
         tt = S3a.t(b_, 4 * k)
-        if tt > a + 0.35:
+        if a + 0.35 < tt < LOOK - 0.2:
             g('pizz', PIZZ, tt, 0.1, 'Bb3' if k % 2 == 0 else 'Eb4', 46)
-g('bass', ABASS, a + 0.35, BRAIN - a - 0.6, 'Eb2', 54)
-for pa, pb in pauses_between(on('You look at it') - 0.1, BRAIN, 0.35):
-    g('bass', ABASS, pa + 0.04, 0.3, 'Bb1', 84, exact=True, tag='stare')
-    g('pizz', PIZZ, pa + 0.04, 0.3, 'Bb2', 70, exact=True, tag='stare')
+g('bass', ABASS, a + 0.35, LOOK - a - 0.45, 'Eb2', 54)
+# "You look at it. It looks at you.": the staring contest is silent (the Engine's silence; its stare sting plays in it)
+stop('stare', LOOK - 0.03, BRAIN, 'You look at it.')
 
 DUE = on('Due to Monday')
 S3 = grid('3 the calm brain', BRAIN, DUE, 88, swing=0.16)
@@ -671,6 +671,13 @@ k = 0
 for a, b in pauses_between(TRAP + 0.5, WHY + 0.1, 0.45):
     if abs(a - shopping_a) < 0.05:
         continue
+    if abs(a - pause_after('feels like progress')[0]) < 0.05:
+        # STARTED 0%: the muted trumpet deflates, wah-wah-wah-waaah (the cue sheet's sad trombone is this)
+        lick('mute', MUTE, a + 0.03, [(0.0, 0.16, 'Bb4', 88), (0.19, 0.16, 'A4', 84), (0.38, 0.16, 'Ab4', 82)],
+             chrom='wah')
+        lick('mute', MUTE, a + 0.6, [(0.0, min(0.4, b - a - 0.66), 'G4', 84)],
+             bends=[(0.08 + j * 0.03, int(500 * np.sin(j * 1.3))) for j in range(10)])
+        continue
     seq = trap_licks[k % len(trap_licks)]
     if seq[-1][0] + seq[-1][1] <= b - a - 0.06:
         lick('mute', MUTE, a + 0.03, seq)
@@ -703,7 +710,7 @@ lick('reeds', CLAR, a + 0.05, [(0.0, 0.2, 'C4', 60), (0.22, 0.2, 'Eb4', 62), (0.
 a, b = pause_after('it never happens')
 chime(a + 0.03, ['Bb5', 'F5', 'D5'], step=0.14, until=b)
 # "That one can be awkward.": the cricket gets the room (the band drops right down for it)
-awk_a, awk_b = pause_after('can be awkward')
+stop('awkward', on('That one can be awkward') - 0.03, on('That one can be seen'), 'That one can be awkward.')
 # "So your brain protects you.": the bodyguard's walk, low and slinky, under it
 for b in S5.bars(GUARD - 0.5):
     for st, n in [(0, 'C2'), (3, 'C2'), (6, 'G1'), (8, 'Bb1'), (11, 'C2'), (14, 'G1')]:
@@ -863,17 +870,21 @@ lick('kalimba', KALIMBA, FINAL + 0.12, [(k * 0.09, 0.8, n, 66) for k, n in enume
 ALL = [[0.0, -8.0], [1.8, 0.0]]
 for st in STOPS:
     ALL += [[st['cut'] - 0.05, 0.0], [st['cut'], -120.0], [st['resume'] - 0.02, -120.0], [st['resume'], 0.0]]
-ALL += [[awk_a - 0.08, 0.0], [awk_a + 0.06, -20.0], [awk_b - 0.05, -20.0], [awk_b + 0.25, 0.0]]
 ALL += [[TOTAL - 1.4, 0.0], [TOTAL - 0.3, -40.0], [TOTAL - 0.15, -120.0], [TOTAL, -120.0]]
 ALL.sort(key=lambda p: p[0])
 for k in range(1, len(ALL)):
     assert ALL[k][0] >= ALL[k - 1][0]
 
-# notes that would ring into a stop are cut short at it (a stop is dead silence, tails and all)
+# a stop is dead silence, tails and all: notes that would ring into it are cut short at it, and the band's patterns
+# lose what they would have played inside it
 for st in STOPS:
     for e in GM + SAMP:
         if e['t'] < st['cut'] and e['t'] + e['dur'] > st['cut'] - 0.02:
             e['dur'] = round(max(0.03, st['cut'] - e['t'] - 0.02), 4)
+    inside = lambda e: st['cut'] - 0.001 <= e['t'] < st['resume'] - 0.02
+    st['dropped'] = sum(1 for e in GM + SAMP if inside(e))
+    GM[:] = [e for e in GM if not inside(e)]
+    SAMP[:] = [e for e in SAMP if not inside(e)]
 
 # the sampler's instruments against each other (the GM band is balanced in tools/score_build.py)
 INST_DB = {'piano': -4.0, 'piano_upright': 0.0, 'cello': 0.0}
@@ -960,7 +971,8 @@ if '-q' not in sys.argv:
     for G in GRIDS:
         print('%-26s %7.2f-%7.2f  %2d bars at %5.1f BPM' % (G.name, G.t0, G.t1, G.n, G.bpm))
     for st in STOPS:
-        print('stop %-8s %7.2f-%7.2f  "%s"' % (st['name'], st['cut'], st['resume'], st['line']))
+        print('stop %-8s %7.2f-%7.2f  "%s" (%d notes of the band left out)' % (st['name'], st['cut'], st['resume'],
+                                                                               st['line'], st['dropped']))
 from collections import Counter
 print('%d GM notes (%s); %d sampler notes (%s); last sound %.2f s of %.2f; %.1f%% of note-time diatonic' % (
     len(GM), ', '.join('%s %d' % kv for kv in sorted(Counter(e['stem'] for e in GM).items())), len(SAMP),
