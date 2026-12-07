@@ -220,13 +220,13 @@ CHECKS = {
     # POV: Your Entire Life Starts Next Monday (CLAP does not know "split-flap": the board is asked for as plastic flaps)
     'board_flap': ('a cascade of small plastic flaps clattering, like dominoes falling', ['a machine gun', 'a drum roll',
                    'a ratchet', 'rain', 'applause', 'a typewriter', 'a woodpecker', 'a helicopter', 'a doorbell']),
-    'board_spin': ('small plastic flaps clattering on and on', ['a machine gun', 'a drum roll', 'a ratchet', 'rain',
-                   'a helicopter', 'a typewriter']),
+    'board_spin': ('a cascade of small plastic flaps clattering, like dominoes falling', ['a machine gun', 'a drum roll',
+                   'a ratchet', 'rain', 'applause', 'a typewriter', 'a woodpecker', 'a helicopter', 'a doorbell']),
     'board_tick': ('a single small plastic click', ['a gunshot', 'a water drop', 'a door knock', 'a kiss']),
-    'alarm_ring': ('an alarm clock ringing', ['a fire alarm', 'a telephone ringing', 'a doorbell', 'a school bell',
-                   'a smoke detector beeping']),
-    'alarm_ring_short': ('an alarm clock ringing', ['a fire alarm', 'a telephone ringing', 'a doorbell', 'a school bell',
-                         'a smoke detector beeping']),
+    'alarm_ring': ('an old mechanical alarm clock bell ringing', ['a fire alarm', 'a telephone ringing', 'a doorbell',
+                   'a school bell', 'a smoke detector beeping', 'a bicycle bell']),
+    'alarm_ring_short': ('an old mechanical alarm clock bell ringing', ['a fire alarm', 'a telephone ringing', 'a doorbell',
+                         'a school bell', 'a smoke detector beeping', 'a bicycle bell']),
     'record_scratch': ('a record scratch', ['a zipper', 'a car skidding', 'a cat hissing', 'a door creaking']),
     'unzip': ('a zipper being unzipped', ['a record scratch', 'tearing paper', 'a cat hissing', 'a ratchet']),
     'cash': ('a cash register opening with a bell', ['a doorbell', 'a typewriter', 'a bicycle bell', 'coins dropping']),
@@ -234,7 +234,8 @@ CHECKS = {
                  'a cash register', 'a door knock', 'a drum fill']),
     'stare_sting': ('a short comic musical sting', ['a doorbell', 'a gunshot', 'a door knock', 'a notification chime']),
     'choir_ahh': ('a choir singing a heavenly ahh', ['a synthesizer pad', 'a siren', 'an organ', 'wind blowing']),
-    'tiny_hello': ('a few soft harp notes', ['a doorbell', 'a notification chime', 'a music box', 'a phone ringing']),
+    'tiny_hello': ('two soft kalimba notes', ['a doorbell', 'a notification chime', 'a phone ringing', 'a xylophone',
+                   'a music box', 'a ukulele']),
 }
 
 

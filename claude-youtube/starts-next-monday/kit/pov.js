@@ -165,7 +165,7 @@
      0..1, or the pose's), wristbands, footShoes [back, front], glint, glow, readingGlasses; tops tracksuit, athletic, suit, pjtop; bottoms
      stripe (a side stripe) and stripes (pinstripes); shoes 'sock' and 'bare' (low: 1).
    poses: juggle (phase; opts.items, default ring light, trainers, notebook, laptop), brace (eyes squeezed; phase trembles), strike (fists on
-     hips), spring (the leap out of bed; phase 0..1), drink (a tall glass, head back; phase empties it), whiteboard (marker up on the facing
+     hips), spring (the leap out of bed; phase 0..1), drink (a tall glass: sip 0..1 raises it from the chest to the lips, base up, head back; phase empties it), whiteboard (marker up on the facing
      side; anchors.tool), touch_gate (mid-step, a flat hand on a hip-high rail; anchors.handR), nod (phase), tuck, arms_wide.
    holding: suitcase (a rolling case pulled by the back hand, tilted to touch the floor; cream and gold for Monday you; opts.suitcase {c, band}),
      cereal (bowl on the palm, a spoonful to the mouth), tall_glass, marker, trainers.   expr: calm, calm_closed, sheepish, heroic, squeeze, warm, juggling.
@@ -4411,8 +4411,8 @@
     // pulling a rolling case behind (the back hand; it trails behind the facing side)
     suitcase: p => ({ armL: { ik: [-118, 4], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: 0.1 }, suitcaseHeld: true }),   // drawn by figure(): tilted so its wheels touch the floor
     // a bowl of cereal on the flat of the back hand, the spoon in the other
-    cereal: p => ({ armL: { ik: [-30, -104], bend: 1, fl: 0.6, hand: 'flat', flip: 1, hrot: -1.45 }, armR: { ik: [58, -256], bend: 1, ul: 0.3, fl: 0.85, hand: 'fist', flip: 1, hrot: 0.15 },
-      prop: { k: 'cereal', at: [-14, -122], s: 0.9, under: 'L', spoon: false }, prop2: { k: 'teaspoon', hand: 'R', along: 22, align: true, a: 0, s: 0.85 } }),
+    cereal: p => ({ armL: { ik: [-34, -98], bend: 1, fl: 0.6, hand: 'flat', flip: 1, hrot: -1.45 }, armR: { ik: [58, -256], bend: 1, ul: 0.3, fl: 0.85, hand: 'fist', flip: 1, hrot: 0.15 },
+      prop: { k: 'cereal', at: [-14, -122], s: 0.9, over: true, spoon: false }, prop2: { k: 'teaspoon', hand: 'R', along: 22, align: true, a: 0, s: 0.85 } }),
     // a tall glass held at the chest (pose 'drink' raises it)
     tall_glass: p => ({ armR: { ik: [46, -138], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'tallGlass', hand: 'R', along: 28, off: [2, -14], s: 0.8 } }),
     // a whiteboard marker held up (pose 'whiteboard' writes with it)
@@ -4449,9 +4449,12 @@
     spring: o => { const k = o.phase == null ? 1 : Math.sin(PI * clamp(o.phase, 0, 1)); return { stance: 'front', ground: true, lift: 30 + 120 * k, expr: 'heroic', capeWind: 0.5 + 0.4 * k, head: { tilt: -0.04, nod: -0.2 },
       armL: { a: -2.55, e: -0.2, hand: 'open', flip: -1, hrot: 0 }, armR: { a: 2.55, e: 0.2, hand: 'open', flip: 1, hrot: 0 },
       legL: { a: -0.3 - 0.4 * k, k: -0.25 - 0.95 * k, foot: 0.2 }, legR: { a: 0.3 + 0.4 * k, k: 0.25 + 0.95 * k, foot: 0.2 } }; },
-    // one gulp from a tall glass, head back (phase 0..1 empties it)
-    drink: o => { const k = o.phase == null ? 0.4 : clamp(o.phase, 0, 1); return Object.assign({ stance: 'front', expr: 'calm_closed', head: { tilt: -0.14, nod: -0.2 }, armL: STAND_ARML,
-      armR: { hik: [58, 112], bend: 1, ul: 0.95, fl: 0.9, hand: 'hold', flip: -1, hrot: -0.5 }, prop: { k: 'tallGlass', headAt: [40, 96], a: -0.72, s: 0.9, level: 0.92 - 0.8 * k } }, STAND_LEGS); },
+    // a gulp from a tall glass: o.sip 0..1 raises it from the chest to the lips (default 1), tipped base-up, the head back; phase 0..1 empties it
+    drink: o => { const k = o.phase == null ? 0.4 : clamp(o.phase, 0, 1), lv = 0.92 - 0.8 * k, sp = o.sip == null ? 1 : clamp(o.sip === true ? 1 : +o.sip || 0, 0, 1), e = sp * sp * (3 - 2 * sp);
+      if (e < 0.001) return Object.assign({ stance: 'front', armL: STAND_ARML, armR: { ik: [46, -138], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'tallGlass', hand: 'R', along: 28, off: [2, -14], s: 0.8, level: lv } }, STAND_LEGS);
+      return Object.assign({ stance: 'front', expr: e > 0.6 ? 'calm_closed' : undefined, head: { tilt: -0.1 * e, nod: -0.2 * e }, armL: STAND_ARML,
+        armR: { hik: lerp2([64, 236], [96, 60], e), bend: 1, ul: 0.95, fl: 0.9, hand: 'hold', flip: -1, hrot: -0.4 },
+        prop: { k: 'tallGlass', headAt: lerp2([58, 226], [74, 40], e), a: -1.8 * e, s: 0.86, level: lv } }, STAND_LEGS); },
     // writing high on a whiteboard on the facing side, marker in hand (phase circles the hand); anchors.tool = the marker's tip
     whiteboard: o => { const ph = o.phase || 0, j = [9 * Math.cos(TAU * ph), 7 * Math.sin(TAU * ph * 2)]; return Object.assign({ stance: 'front', torso3q: 0.55, expr: 'concentrate', head: { turn: 0.55, tilt: -0.05, nod: -0.15 },
       armL: STAND_ARML, armR: { ik: [206 + j[0], -268 + j[1]], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: -1, hrot: 0.1 }, prop: { k: 'marker', hand: 'R', along: 30, align: true, s: 0.85, tipLen: 66 } }, STAND_LEGS); },
@@ -4462,7 +4465,7 @@
     nod: o => { const k = o.phase == null ? 1 : 0.5 - 0.5 * Math.cos(TAU * o.phase); return Object.assign({ stance: 'front', expr: 'calm', head: { nod: 0.55 * k, sink: 10 * k }, armL: STAND_ARML, armR: STAND_ARMR }, STAND_LEGS); },
     // bending over a bed to tuck a duvet in with both hands, on the facing side
     tuck: o => ({ stance: 'side', ground: true, lean: 0.42, expr: 'calm', head: { turn: 0.3, nod: 0.45, tilt: 0.1 },
-      armL: { ik: [204, 52], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -0.5 }, armR: { ik: [236, 36], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -0.5, z: 'back' },
+      armR: { ik: [204, 52], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -0.5 }, armL: { ik: [236, 36], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -0.5, z: 'back' },
       legL: { a: 0.06, k: 0 }, legR: { a: -0.12, k: 0, z: 'back' } }),
     // arms out wide, open hands: blocking the way (the bodyguard)
     arms_wide: o => ({ stance: 'front', ground: true, expr: 'firm', armL: { a: -1.68, e: -0.14, hand: 'open', flip: -1 }, armR: { a: 1.68, e: 0.14, hand: 'open', flip: 1 },

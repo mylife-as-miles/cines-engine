@@ -1213,31 +1213,38 @@ def monday(W):
     W('board_flap', board(42), 'the ARRIVALS board: 14 split-flap modules, 3-10 flips each at 12-20 a second, slowing onto their '
       'letters (seed 42); every flap a plastic key tick (earshot tick/key, seed 11, its first 25 ms, -1..+4 semitones) under a made '
       'flap (a resonant 1 ms tick, a papery slap, a tiny body), high-passed 400 Hz, low-passed 7 kHz, a 0.2 s room', ES_SRC, ES_LIC)
-    r = rng(51); y = np.zeros(int(3.3 * SR))
-    for m in range(14):
-        t = r.uniform(0, 0.08); hz = r.uniform(12, 20)
-        while t < 3.0: place(y, flap(r, m) * r.uniform(0.4, 1.0), t); t += 1 / hz * r.uniform(0.7, 1.3)
-    W('board_spin', fade(room(lp(hp(y, 400), 7000), 0.2, 0.15)[: int(3.0 * SR)], 0.03, 0.05),
-      'the board\'s flaps spinning on without landing (NEVER ARRIVES): the same flaps, 14 modules flipping on for 3 s (a loop)',
-      ES_SRC, ES_LIC)
+    # spinning on: overlapping cascades (8 modules each, a fresh seed every 0.35-0.6 s). A steady spin of all 14 modules
+    # read as a machine gun or a ratchet (earshot); cascades keep the board's own sound
+    r = rng(61); y = np.zeros(int(4.5 * SR)); t = 0.0; sd = 100
+    while t < 3.0: place(y, board(sd, n_mod=8) * r.uniform(0.7, 1.0), t); t += r.uniform(0.35, 0.6); sd += 1
+    W('board_spin', fade(y[: int(3.0 * SR)], 0.03, 0.05),
+      'the board\'s flaps spinning on without landing (NEVER ARRIVES): overlapping cascades of the same flaps (8 modules '
+      'each, seeds 100+, every 0.35-0.6 s), 3 s (a loop)', ES_SRC, ES_LIC)
     W('board_tick', fade(lp(hp(room(flap(rng(7), 3), 0.2, 0.15), 400), 7000), 0.0003, 0.02),
       'one flap of the board falling (the clock\'s 5:00 becoming 5:01)', ES_SRC, ES_LIC)
 
-    # ---- the alarm clock: a twin-bell clock, the hammer striking two small steel bells in turn 16 times a second; each
-    # bell a hemispherical bell's partials (1, 2.32, 3.98, 5.6); G7 and E-flat7, so it rings in the score's key
-    def alarm(dur, rate=16.0, f1=3136.0, f2=2489.0, seed=4):
-        r = rng(seed); y = np.zeros(int((dur + 0.6) * SR))
+    # ---- the alarm clock: a twin-bell clock, the hammer striking two small steel bells in turn 18 times a second; each
+    # bell a steel cup's inharmonic partials (1, 2.76, 5.40, 8.93), on G6 and B-flat6 so it rings in the score's key; under
+    # it the hammer arm's buzz (the strike train through a 300-1500 Hz case) and a rattle of the case gated at the strike
+    # rate. Purer, higher bells (G7/E-flat7, 16 a second) read as a bicycle bell or a success chime (earshot)
+    def alarm(dur, rate=18.0, f1=1568.0, f2=1865.0, seed=4):
+        r = rng(seed); y = np.zeros(int((dur + 0.6) * SR)); times = []
         def strike(f, g):
             t = np.arange(int(0.5 * SR)) / SR; x = np.zeros_like(t)
-            for rt, gg, k in ((1.0, 1.0, 1.0), (2.32, 0.45, 1.6), (3.98, 0.22, 2.4), (5.6, 0.1, 3.2)):
-                x += gg * np.sin(2 * np.pi * f * rt * t + r.uniform(0, 6)) * np.exp(-7 * k * t)
-            return (x + 0.5 * bp(r.standard_normal(len(t)), 2000, 7000) * np.exp(-t / 0.0015)) * g
+            for rt, gg, k in ((1.0, 1.0, 1.0), (2.76, 0.6, 1.4), (5.40, 0.35, 2.0), (8.93, 0.18, 2.8)):
+                x += gg * np.sin(2 * np.pi * f * rt * t + r.uniform(0, 6)) * np.exp(-4 * k * t)
+            return (x + 0.8 * bp(r.standard_normal(len(t)), 2000, 7000) * np.exp(-t / 0.0015)) * g
         t = 0.0; i = 0
         while t < dur:
-            place(y, strike(f1 if i % 2 == 0 else f2, r.uniform(0.75, 1.0)), t); i += 1; t += 1 / rate * r.uniform(0.93, 1.07)
+            place(y, strike(f1 if i % 2 == 0 else f2, r.uniform(0.75, 1.0)), t); times.append(t); i += 1
+            t += 1 / rate * r.uniform(0.93, 1.07)
+        tt = np.arange(len(y)) / SR; env = lp((tt < dur).astype(float), 30); pt = np.zeros(len(y))
+        for t0 in times: pt[int(t0 * SR)] = 1
+        y += 0.3 * norm(bp(pt, 300, 1500)) * env
+        y += 0.4 * 0.3 * norm(bp(r.standard_normal(len(y)), 1500, 5000)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * rate * tt))) * env
         return fade(tail_trim(lp(y, 9000)), 0.001, 0.12)
-    W('alarm_ring', alarm(1.4), 'a twin-bell alarm clock ringing 1.4 s (the hammer between G7 and E-flat7 bells, 16 strikes a '
-      'second), its last ring damped: 5:00 in the dark until "You look at it"')
+    W('alarm_ring', alarm(1.4), 'a twin-bell alarm clock ringing 1.4 s (the hammer between G6 and B-flat6 steel bells, 18 '
+      'strikes a second, with the hammer\'s buzz and the case\'s rattle), its last ring damped: 5:00 in the dark')
     W('alarm_ring_short', alarm(0.5, seed=5), 'the same alarm clock, half a second (Monday you springs up at five; 9:00)')
 
     # ---- earshot's recordings (seed 11, takes chosen by earshot; the losers in audio/README.md)
@@ -1282,11 +1289,12 @@ def monday(W):
     W('choir_ahh', fade(tail_trim(room(x, 0.6, 0.25)), 0.02, 0.35), 'a little heavenly "ahh": General MIDI choir aahs on E-flat '
       'major (B-flat3 E-flat4 G4 B-flat4) swelling in over 0.3 s, a glockenspiel B-flat6 on top (FluidR3_GM via fluidsynth)',
       'fluidsynth 2.3 with FluidR3_GM.sf2 (Frank Wen)', 'MIT (FluidR3_GM soundfont)')
-    # Fear's tiny nervous hello: three shy harp notes (earshot's real harp)
-    from earshot.synth import phrase
-    h = phrase.play([(0, 'Eb6', 0.55), (0.11, 'F6', 0.5), (0.22, 'Eb6', 0.6)], 'harp', rng(7), vel=0.4).mean(axis=1)
-    W('tiny_hello', fade(h[: int(0.9 * SR)], 0.001, 0.3), 'three shy harp notes, E-flat6 F6 E-flat6, 0.11 s apart (earshot\'s '
-      'real harp, VCSL CC0): Fear\'s small nervous wave', ES_SRC, ES_LIC)
+    # Fear's tiny nervous hello: a kalimba "hel-lo", B-flat5 down to G5 (the score's kalimba). Three harp notes read as
+    # a ukulele or a music box (earshot)
+    x = gm([N(0.0, 0.3, 108, 82, 72), N(0.16, 0.5, 108, 79, 68)], 1.0, 'hello')
+    W('tiny_hello', fade(x[: int(0.9 * SR)], 0.001, 0.3), 'a shy kalimba "hel-lo": B-flat5 then G5 0.16 s later (General MIDI '
+      'kalimba, FluidR3_GM via fluidsynth): Fear\'s small nervous wave', 'fluidsynth 2.3 with FluidR3_GM.sf2 (Frank Wen)',
+      'MIT (FluidR3_GM soundfont)')
 
 
 if __name__ == '__main__':

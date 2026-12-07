@@ -8709,8 +8709,8 @@
   // ring runs down with secs, the hand sweeping once a minute, the readout at 120 px on a pill.
   SETS.timer = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const total = o.total || 600, secs = clamp(o.secs == null ? total : +o.secs, 0, 5999), done = clamp(o.done === true ? 1 : (o.done || 0)), R = 240, w = 600, h = 700, cy = 40;
-    const st = cardIn(g, o, 960, 540, 120, 120); if (!st) return null;
+    const total = o.total || 600, secs = clamp(o.secs == null ? total : +o.secs, 0, 5999), done = clamp(o.done === true ? 1 : (o.done || 0)), R = 262, w = 660, h = 760, cy = 40, TF = 104;
+    const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
     const ring = done > 0 ? mix(X.teal, '#4FB36A', done) : X.teal;
     shape(g, () => rrP(g, -34, cy - R - 76, 68, 60, 10), '#3D3F48', LW.frame);
     shape(g, () => rrP(g, -70, cy - R - 108, 140, 42, 16), NM.orange, LW.frame, NM.orangeSh, () => rectP(g, -70, cy - R - 82, 140, 16));
@@ -8725,9 +8725,9 @@
     const ha = -Math.PI / 2 + (((total - secs) % 60) / 60) * TAU;
     line(g, 0, cy, Math.cos(ha) * (R - 70), cy + Math.sin(ha) * (R - 70), 12 + 2 * LW.detail); line(g, 0, cy, Math.cos(ha) * (R - 70), cy + Math.sin(ha) * (R - 70), 12, NM.red);
     ellP(g, 0, cy, 18, 18); paint(g, NM.red, LW.detail);
-    const label = o.label != null ? String(o.label) : mmss(done > 0 && o.secs == null ? total : secs), tw = ycMeasure(g, label, 120, 1000);
-    shape(g, () => rrP(g, -tw / 2 - 30, cy + 40, tw + 60, 124, 30), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, -tw / 2 - 30, cy + 140, tw + 60, 24));
-    ycText(g, label, 0, cy + 106, 120, 1000, done > 0 ? '#2E8A4C' : NM.navy);
+    const label = o.label != null ? String(o.label) : mmss(done > 0 && o.secs == null ? total : secs), tw = ycMeasure(g, label, TF, 1000);
+    shape(g, () => rrP(g, -tw / 2 - 26, cy + 34, tw + 52, 110, 30), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, -tw / 2 - 26, cy + 122, tw + 52, 22));
+    ycText(g, label, 0, cy + 92, TF, 1000, done > 0 ? '#2E8A4C' : NM.navy);
     tickBadge(g, R * 0.78, cy - R * 0.78, 74, done, '#4FB36A');
     return cardDone(g, st, w, h);
   };
@@ -8816,18 +8816,18 @@
   const THUMBS = ['sun', 'clock', 'five', 'bed', 'run', 'cup', 'moon', 'list', 'book'];
   SETS.videoGrid = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const n = Math.max(0, o.n == null ? 40 : +o.n), q = o.query == null ? 'WAKE UP AT 5' : String(o.query), w = 1500, h = 940, time = o.time || 0;
-    const st = cardIn(g, o, 960, 560, 52, 96); if (!st) return null;
-    const sx0 = -620, sy0 = -430, sw = 1240, sh = 740;
+    const n = Math.max(0, o.n == null ? 40 : +o.n), q = o.query == null ? 'WAKE UP AT 5' : String(o.query), w = 1500, h = 1000, time = o.time || 0;
+    const st = cardIn(g, o, 960, 570, 52, 96); if (!st) return null;
+    const sx0 = -620, sy0 = -400, sw = 1240, sh = 740;
     cardShadow(g, () => rrP(g, sx0 - 30, sy0 - 30, sw + 60, sh + 60, 40), 14, 20);
     shape(g, () => rrP(g, sx0 - 30, sy0 - 30, sw + 60, sh + 60, 40), '#3D3F48', LW.frame);
     rrP(g, sx0, sy0, sw, sh, 16); paint(g, '#F6F2EA', LW.small);
     shape(g, () => polyP(g, [sx0 - 90, sy0 + sh + 34, sx0 + sw + 90, sy0 + sh + 34, sx0 + sw + 150, sy0 + sh + 90, sx0 - 150, sy0 + sh + 90]), '#C9CED3', LW.frame, '#AEB5BB', () => rectP(g, sx0 - 160, sy0 + sh + 70, sw + 320, 30));
     rrP(g, -90, sy0 + sh + 34, 180, 16, 8); paint(g, '#AEB5BB', 0);
     // the search bar
-    shape(g, () => rrP(g, -460, sy0 + 24, 920, 84, 42), '#FFFFFF', LW.small);
-    ellP(g, -404, sy0 + 62, 18, 18); paint(g, null, 6); line(g, -391, sy0 + 76, -374, sy0 + 92, 7);
-    ycText(g, q, -350, sy0 + 68, 52, 1000, NM.navy, 'left');
+    shape(g, () => rrP(g, -540, sy0 + 24, 900, 84, 42), '#FFFFFF', LW.small);
+    ellP(g, -484, sy0 + 62, 18, 18); paint(g, null, 6); line(g, -471, sy0 + 76, -454, sy0 + 92, 7);
+    ycText(g, q, -430, sy0 + 68, 52, 1000, NM.navy, 'left');
     // the grid
     const tw = 360, th = 176, gx = 30, gy = 22, gx0 = -(3 * tw + 2 * gx) / 2, gy0 = sy0 + 132, watched = o.watched == null ? (n > 0 ? 9 : 0) : o.watched;
     for (let i = 0; i < 9; i++) {
@@ -8836,7 +8836,7 @@
       if (i < watched) { rrP(g, tx + 14, ty + th - 22, tw - 28, 10, 5); g.fillStyle = 'rgba(0,0,0,0.2)'; g.fill(); rrP(g, tx + 14, ty + th - 22, (tw - 28) * (0.7 + 0.3 * ((i * 37) % 10) / 10), 10, 5); g.fillStyle = X.teal; g.fill(); }
     }
     // the counter badge
-    const v = Math.floor(n), bx = sx0 + sw - 40, by = sy0 - 60, bw = 330, bh = 210;
+    const v = Math.floor(n), bx = sx0 + sw - 20, by = sy0 + 4, bw = 330, bh = 210;
     g.save(); g.translate(bx, by); g.rotate(0.06);
     cardShadow(g, () => rrP(g, -bw / 2, -bh / 2, bw, bh, 34), 10, 14);
     shape(g, () => rrP(g, -bw / 2, -bh / 2, bw, bh, 34), NM.orange, LW.frame, NM.orangeSh, () => rectP(g, -bw / 2, bh / 2 - 34, bw, 34));
@@ -8877,7 +8877,7 @@
     const bt = -150, bb = 170, bl = -330, br = 360, iron = '#4A4C55';
     softEll(g, 20, 340, 420, 26, 'rgba(70,40,20,0.3)');
     // the card in the basket, tilted, behind the front wires
-    g.save(); g.translate(30, -170); g.rotate(-0.08); g.scale(0.62, 0.62); domainBody(g, Math.max(820, ycMeasure(g, domain, 96, 1000) + 280), 300, domain, null, 96); g.restore();
+    g.save(); g.translate(20, -236); g.rotate(-0.07); g.scale(0.66, 0.66); domainBody(g, Math.max(820, ycMeasure(g, domain, 96, 1000) + 280), 300, domain, null, 96); g.restore();
     // basket: back rim, wires, front rim
     const quad = [bl, bt, br, bt, br - 40, bb, bl + 50, bb];
     polyP(g, quad); g.fillStyle = 'rgba(160,170,178,0.22)'; g.fill();
@@ -8892,13 +8892,13 @@
     crossMark(g, 0, 40, 300, clamp(o.cross || 0), NM.red);
     return cardDone(g, st, w, h);
   };
-  // appDownload {k 0..1 (the download), name ('OMMM': an invented meditation app)}: a phone with an app page: a lotus icon, the name, a
-  // progress bar and its percentage (64 px); at 1 an OPEN button nobody presses.
+  // appDownload {t 0..1 (the download; o.k stays the pop, as every card), name ('OMMM': an invented meditation app)}: a phone with an
+  // app page: a lotus icon, the name, a progress bar and its percentage (72 px) over LOADING; at t 1 an OPEN button nobody presses.
   SETS.appDownload = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const k = clamp(o.k2 != null ? o.k2 : (o.t != null ? o.t : (o.k == null ? 1 : Math.min(1, o.k)))), name = o.name == null ? 'OMMM' : String(o.name), w = 540, h = 980;
+    const k = clamp(o.progress != null ? o.progress : (o.t != null ? o.t : 1)), name = o.name == null ? 'OMMM' : String(o.name), w = 540, h = 980;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0.03 : o.rot }), 960, 540, 56, 72); if (!st) return null;
-    const pct = o.progress == null ? k : clamp(o.progress);
+    const pct = k;
     cardShadow(g, () => rrP(g, -w / 2, -h / 2, w, h, 70), 14, 20);
     shape(g, () => rrP(g, -w / 2, -h / 2, w, h, 70), '#3D3F48', LW.frame);
     rrP(g, -w / 2 + 28, -h / 2 + 60, w - 56, h - 120, 34); paint(g, '#F6F2EA', LW.small);
@@ -8924,7 +8924,7 @@
   SETS.receiptLong = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const items = o.items || RECEIPT_ITEMS, maxL = o.len || 2400, t = o.t == null ? 1 : clamp(o.t), len = 150 + (maxL - 150) * easeOutCubic(t), rw = 620, LF = 56;
-    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 70, LF, 72); if (!st) return null;
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 120, LF, 72); if (!st) return null;
     const paper = () => { g.beginPath(); g.moveTo(-rw / 2, 0); g.lineTo(rw / 2, 0); g.lineTo(rw / 2, len); for (let i = 0; i <= 20; i++) g.lineTo(rw / 2 - rw * i / 20, len + (i % 2 ? 14 : 0)); g.closePath(); };
     shape(g, paper, '#FFFFFF', LW.frame, '#F1EDE6', () => rectP(g, rw / 2 - 50, 0, 50, len + 20));
     clipDo(g, paper, () => {
@@ -8937,9 +8937,9 @@
     shape(g, () => rrP(g, -rw / 2 - 70, -96, rw + 140, 110, 26), '#3D3F48', LW.frame, '#2E3036', () => rectP(g, -rw / 2 - 70, -20, rw + 140, 34));
     rrP(g, -rw / 2 - 16, -10, rw + 32, 18, 9); paint(g, '#15171B', 0);
     ellP(g, rw / 2 + 30, -60, 12, 12); paint(g, '#77CC81', LW.detail);
-    return cardDone(g, st, rw + 140, len + 110);
+    const rr = cardDone(g, st, rw + 140, len + 110); return Object.assign(rr, { y: st.y - 96 * st.sc, slot: { x: st.x, y: st.y } });
   };
-  // progressBags {k 0..1 (the bar fills with shopping bags), label ('STARTED 0%')}: a progress bar stuffed with shopping bags whose label
+  // progressBags {t 0..1 (the bar fills with shopping bags; default 1), label ('STARTED 0%')}: a progress bar stuffed with shopping bags whose label
   // still reads STARTED 0%.
   function shopBag(g, x, y, s, col, hcol) {
     g.save(); g.translate(x, y); g.scale(s, s);
@@ -8956,20 +8956,32 @@
     const bx = -w / 2 + 70, by = -30, bw = w - 140, bh = 190;
     rrP(g, bx, by, bw, bh, 40); paint(g, '#EDE3D3', 0);
     clipDo(g, () => rrP(g, bx, by, bw, bh, 40), () => {
-      const cols = ['#E5534B', '#F4BF54', '#3A8594', '#F08A3E', '#7BAFE1', '#77CC81', '#E37F78'], step = 104, nB = Math.ceil(bw / step) + 1, fillW = bw * k;
+      const cols = ['#E5534B', '#F4BF54', '#3A8594', '#F08A3E', '#7BAFE1', '#77CC81', '#E37F78'], step = 120, nB = Math.ceil(bw / step) + 1, fillW = bw * k;
       rectP(g, bx, by, fillW, bh); paint(g, '#FBE7CF', 0);
-      for (let i = 0; i < nB; i++) { const cx = bx + 56 + i * step, e = clamp((fillW - (cx - bx) + 60) / 80); if (e <= 0) break; const sc = easeOutBack(e) * 1.05; shopBag(g, cx, by + bh - 20, sc, cols[i % cols.length], i % 2 ? '#FFFFFF' : '#F6E3C5'); shopBag(g, cx + 50, by + bh + 8, sc * 0.9, cols[(i + 3) % cols.length]); }
+      for (const row of [0, 1]) for (let i = 0; i < nB; i++) { const cx = bx + 60 + i * step + (row ? 0 : 60), e = clamp((fillW - (cx - bx) + 60) / 80); if (e <= 0) break; const sc = easeOutBack(e) * (row ? 1.12 : 0.98); shopBag(g, cx, by + bh - (row ? 18 : 62), sc, cols[(i * 2 + row * 3) % cols.length], (i + row) % 2 ? '#FFFFFF' : '#F6E3C5'); }
     });
     rrP(g, bx, by, bw, bh, 40); paint(g, null, LW.frame);
     return cardDone(g, st, w, h);
   };
-  // reminder {when ('MON' | 'NOW' or any text), strike 0..1 (a red marker line through it), time (the bell rings), title ('REMINDER')}
+  // reminder {when ('MON' | 'NOW' or any text), strike 0..1 (a red marker line through it), toNow 0..1 (the struck word drops away and
+  // NOW pops in its place, the disc turning green: Q04), time (the bell rings), title ('REMINDER')}
   SETS.reminder = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const when = o.when == null ? 'MON' : String(o.when), title = o.title == null ? 'REMINDER' : String(o.title), WF = 140, TF = 64, time = o.time || 0;
-    const w = Math.max(900, 360 + Math.max(ycMeasure(g, when, WF, 1000), ycMeasure(g, title, TF, 1000)) + 80), h = 380, now = /NOW/.test(when);
+    const tn = clamp(o.toNow || 0), w = Math.max(900, 360 + Math.max(ycMeasure(g, when, WF, 1000), ycMeasure(g, title, TF, 1000), tn > 0 ? ycMeasure(g, 'NOW', WF, 1000) : 0) + 80), h = 380, now = /NOW/.test(when);
     const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
     paperCard(g, -w / 2, -h / 2, w, h, { r: 46 });
+    if (tn > 0 && !now) {
+      const ix = -w / 2 + 170, tx = -w / 2 + 330, u1 = easeInCubic(clamp(tn / 0.5)), u2 = clamp((tn - 0.4) / 0.6);
+      ellP(g, ix, 0, 120, 120); paint(g, mix(NM.orange, '#4FB36A', clamp(tn / 0.7)), LW.frame);
+      g.save(); g.translate(ix, 4); g.rotate(Math.sin(time * TAU * 3) * 0.16); bellIcon(g, 0, 0, 1.35, NM.gold); g.restore();
+      ycText(g, title, tx, -86, TF, 1000, '#7A7F86', 'left');
+      clipDo(g, () => rectP(g, tx - 40, -40, w / 2 - tx + 20, h / 2 + 30), () => {
+        if (u1 < 1) { g.save(); g.translate(0, u1 * 200); g.rotate(u1 * 0.2); ycText(g, when, tx, 66, WF, 1000, NM.navy, 'left'); const ww = ycMeasure(g, when, WF, 1000); markerStroke(g, [tx - 20, 90, tx + ww * 0.5, 50, tx + ww + 24, 36], 1, '#E5392E', 18); g.restore(); }
+      });
+      if (u2 > 0) { const e = easeOutBack(u2), pw = ycMeasure(g, 'NOW', WF, 1000); g.save(); g.translate(tx + pw / 2, 66); g.scale(e, e); ycText(g, 'NOW', -pw / 2, 0, WF, 1000, '#2E8A4C', 'left'); g.restore(); }
+      return cardDone(g, st, w, h);
+    }
     const ix = -w / 2 + 170; ellP(g, ix, 0, 120, 120); paint(g, now ? '#4FB36A' : NM.orange, LW.frame);
     g.save(); g.translate(ix, 4); g.rotate(Math.sin(time * TAU * 3) * 0.16); bellIcon(g, 0, 0, 1.35, NM.gold); g.restore();
     const tx = -w / 2 + 330;
@@ -9005,24 +9017,25 @@
     });
     return cardDone(g, st, w, h);
   };
-  // bigBlock {k 0..1 (shrinks), big ('WRITE\nTHE BOOK'), small ('10 MIN')}: a huge stone block that shrinks to a small, friendly cube.
+  // bigBlock {t 0..1 (shrinks; default 0: big), big ('WRITE\nTHE BOOK'), small ('10 MIN')}: a huge grey stone block that shrinks to a
+  // small, friendly teal cube; the words swap half way.
   SETS.bigBlock = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const big = (o.big == null ? 'WRITE\nTHE BOOK' : String(o.big)).split('\n'), small = o.small == null ? '10 MIN' : String(o.small), w = 1000, h = 900;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, 64, 64); if (!st) return null;
     const k = easeInOut(clamp(o.shrink != null ? o.shrink : (o.t != null ? o.t : 0))), S = lerp(700, 300, k), D = S * 0.18, base = h / 2 - 40, x0 = -S / 2 - D / 2, y0 = base - S;
-    const face = mix('#D9C7AE', '#7FC4C9', clamp((k - 0.45) / 0.4)), side = dark(face, 0.84), top = mix(face, '#FFFFFF', 0.25);
+    const face = mix('#C9C2B8', '#7FC4C9', clamp((k - 0.45) / 0.4)), side = dark(face, 0.84), top = mix(face, '#FFFFFF', 0.25);
     softEll(g, 0, base + 6, S * 0.7, 26 + S * 0.03, 'rgba(70,40,20,0.3)');
     shape(g, () => polyP(g, [x0, y0, x0 + D, y0 - D, x0 + S + D, y0 - D, x0 + S, y0]), top, LW.frame);
     shape(g, () => polyP(g, [x0 + S, y0, x0 + S + D, y0 - D, x0 + S + D, base - D, x0 + S, base]), side, LW.frame);
     shape(g, () => rectP(g, x0, y0, S, S), face, LW.frame, dark(face, 0.92), () => polyP(g, [x0, y0 + S * 0.8, x0 + S, y0 + S * 0.62, x0 + S, y0 + S, x0, y0 + S]));
-    if (k < 0.5) { g.strokeStyle = rgba(INK, 0.3); g.lineWidth = 4; g.beginPath(); g.moveTo(x0 + S * 0.1, y0 + S * 0.3); g.lineTo(x0 + S * 0.22, y0 + S * 0.38); g.lineTo(x0 + S * 0.2, y0 + S * 0.5); g.moveTo(x0 + S * 0.86, y0 + S * 0.7); g.lineTo(x0 + S * 0.74, y0 + S * 0.82); g.stroke(); }
+    if (k < 0.5) { g.strokeStyle = rgba(INK, 0.3); g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0 + S * 0.1); g.lineTo(x0 + S * 0.08, y0 + S * 0.14); g.lineTo(x0 + S * 0.1, y0 + S * 0.22); g.moveTo(x0 + S, y0 + S * 0.8); g.lineTo(x0 + S * 0.9, y0 + S * 0.86); g.lineTo(x0 + S * 0.86, y0 + S * 0.96); g.moveTo(x0 + S * 0.42, y0); g.lineTo(x0 + S * 0.46, y0 + S * 0.07); g.stroke(); }
     const a1 = 1 - clamp((k - 0.5) / 0.15), a2 = clamp((k - 0.6) / 0.15);
     if (a1 > 0) { g.save(); g.globalAlpha *= a1; const px = Math.min(S * 0.2, ...big.map(l => (S - 60) / Math.max(1, ycMeasure(g, l, 100, 1000)) * 100)); big.forEach((l, i) => ycText(g, l, x0 + S / 2, y0 + S / 2 + (i - (big.length - 1) / 2) * px * 1.08, px, 1000, '#3D3F48')); g.restore(); }
     if (a2 > 0) { g.save(); g.globalAlpha *= a2; const px = Math.max(64, Math.min(S * 0.24, (S - 40) / Math.max(1, ycMeasure(g, small, 100, 1000)) * 100)); ycText(g, small, x0 + S / 2, y0 + S / 2, px, 1000, '#FFFFFF'); g.restore(); }
     return cardDone(g, st, w, h);
   };
-  // typedLine {text ('It was a Tuesday.'), t 0..1 (typed letter by letter), time (the cursor blinks)}: a plain writing window, 84 px.
+  // typedLine {text ('It was a Tuesday.'), t 0..1 (typed letter by letter; default 1), time (the cursor blinks)}: a plain writing window, 84 px.
   SETS.typedLine = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const text = o.text == null ? 'It was a Tuesday.' : String(o.text), w = 1320, h = 480, time = o.time || 0;
@@ -9034,7 +9047,6 @@
     line(g, -w / 2, -h / 2 + 80, w / 2, -h / 2 + 80, LW.small);
     for (let i = 0; i < 3; i++) { ellP(g, -w / 2 + 50 + i * 40, -h / 2 + 40, 12, 12); paint(g, ['#E37F78', '#F4BF54', '#77CC81'][i], 3); }
     rrP(g, -w / 2 + 200, -h / 2 + 26, 300, 28, 14); paint(g, '#D9D0C1', 0);
-    for (let i = 0; i < 3; i++) { rrP(g, -w / 2 + 90, 120 + i * 50, w * (i === 2 ? 0.35 : 0.7), 12, 6); g.fillStyle = '#EEE9E0'; g.fill(); }
     const px = fitFont(g, text, 800, 84, w - 200, 56), tx = -w / 2 + 90, ty = -10;
     g.font = font(800, px); const tw = g.measureText(shown).width;
     ycText(g, shown, tx, ty, px, 800, NM.navy, 'left');
@@ -9044,7 +9056,7 @@
   // heroBadge {text ('HERO'), time}: a gold rosette with ribbons and a glint.
   SETS.heroBadge = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const text = o.text == null ? 'HERO' : String(o.text), TF = 104, R = Math.max(180, ycMeasure(g, text, TF, 1000) / 2 + 50), time = o.time || 0, w = 2 * R + 140, h = 2 * R + 360;
+    const text = o.text == null ? 'HERO' : String(o.text), TF = 104, R = Math.max(180, ycMeasure(g, text, TF, 1000) / 2 + 50), time = o.time || 0, w = 2 * R + 140, h = 2 * Math.max(R + 50, R * 0.6 + 310);
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? -0.06 : o.rot }), 960, 480, TF, TF); if (!st) return null;
     for (const [sd, col] of [[-1, X.teal], [1, NM.orange]]) { g.save(); g.translate(sd * R * 0.36, R * 0.6); g.rotate(sd * 0.22); shape(g, () => polyP(g, [-56, 0, 56, 0, 56, 300, 0, 250, -56, 300]), col, LW.frame, dark(col, 0.86), () => rectP(g, 16, 0, 40, 300)); g.restore(); }
     cardShadow(g, () => ellP(g, 0, 0, R + 30, R + 30), 10, 14);
@@ -9068,31 +9080,35 @@
     if (label) ycText(g, label, 0, -130, 64, 1000, NM.navy);
     return cardDone(g, st, w, h);
   };
-  // trap {shut 0..1 (the door drops), bait ('shiny' notebook), time}: a cartoon cage trap with a shiny notebook as the bait.
+  // trap {shut 0..1 (the door drops and bounces), bait ('shiny': the notebook kind), time}: a cartoon wire cage trap, seen three-quarter,
+  // its door held up in two guides over the open front; the bait (a shiny notebook) sits on the floor plate inside. Default centre (960, 600).
   SETS.trap = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const w = 1100, h = 960, time = o.time || 0, sh = easeOutBounce(clamp(o.shut || 0));
-    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 560, 0, 0); if (!st) return null;
-    const F = { x0: -420, x1: 260, y0: -180, y1: 300 }, dx = 160, dy = -110, iron = '#4A4C55', wire = '#9AA3AA';
+    const w = 1100, h = 900, time = o.time || 0, sh = easeOutBounce(clamp(o.shut || 0));
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 600, 0, 0); if (!st) return null;
+    const F = { x0: -420, x1: 160, y0: -40, y1: 300 }, dx = 250, dy = -140, FH = F.y1 - F.y0, iron = '#4A4C55', wire = '#AEB5BB';
     const bars = (ax, ay, bx, by, cx, cy, n) => { g.beginPath(); for (let i = 1; i < n; i++) { const u = i / n; g.moveTo(lerp(ax, bx, u), lerp(ay, by, u)); g.lineTo(lerp(ax, bx, u) + cx, lerp(ay, by, u) + cy); } g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4; g.strokeStyle = wire; g.stroke(); };
-    softEll(g, -40, F.y1 + 10, 560, 50, 'rgba(70,40,20,0.3)');
-    // the back and the far side, then the floor plate and the bait, then the near side, top and the front frame
-    bars(F.x0 + dx, F.y0 + dy, F.x1 + dx, F.y0 + dy, 0, F.y1 - F.y0, 14);
-    shape(g, () => polyP(g, [F.x0, F.y1, F.x1, F.y1, F.x1 + dx, F.y1 + dy, F.x0 + dx, F.y1 + dy]), '#C9CED3', LW.small, '#AEB5BB', () => polyP(g, [F.x0, F.y1 - 14, F.x1, F.y1 - 14, F.x1, F.y1, F.x0, F.y1]));
-    notebookProp(g, (F.x0 + F.x1) / 2 + dx * 0.55, F.y1 + dy * 0.55 + 6, 1.1, { kind: o.bait || 'shiny', time });
-    bars(F.x1, F.y0, F.x1, F.y1, dx, dy, 9);
+    const frame = (pts) => { polyP(g, pts, true); g.lineWidth = 15; g.strokeStyle = INK; g.stroke(); g.lineWidth = 8; g.strokeStyle = iron; g.stroke(); };
+    softEll(g, (F.x0 + F.x1 + dx) / 2, F.y1 + dy / 2 + 30, 520, 70, 'rgba(70,40,20,0.3)');
+    // far side: the back panel and the floor plate, then the bait, then the near side, the top and the frame edges
+    bars(F.x0 + dx, F.y0 + dy, F.x1 + dx, F.y0 + dy, 0, FH, 13);
+    bars(F.x0 + dx, F.y0 + dy, F.x0 + dx, F.y1 + dy, F.x1 - F.x0, 0, 4);
+    shape(g, () => polyP(g, [F.x0, F.y1, F.x1, F.y1, F.x1 + dx, F.y1 + dy, F.x0 + dx, F.y1 + dy]), '#C9CED3', LW.small, '#B6BDC3', () => polyP(g, [F.x0, F.y1 - 12, F.x1, F.y1 - 12, F.x1, F.y1, F.x0, F.y1]));
+    rrP(g, (F.x0 + F.x1) / 2 + dx * 0.5 - 70, F.y1 + dy * 0.5 - 12, 140, 26, 8); paint(g, '#9AA3AA', LW.detail);
+    notebookProp(g, (F.x0 + F.x1) / 2 + dx * 0.5, F.y1 + dy * 0.5 + 4, 1.35, { kind: o.bait || 'shiny', time });
+    bars(F.x1, F.y0, F.x1, F.y1, dx, dy, 8);
     bars(F.x0, F.y0, F.x1, F.y0, dx, dy, 12);
-    g.lineWidth = 14; g.strokeStyle = INK; g.beginPath(); g.rect(F.x0, F.y0, F.x1 - F.x0, F.y1 - F.y0); g.moveTo(F.x1, F.y0); g.lineTo(F.x1 + dx, F.y0 + dy); g.lineTo(F.x1 + dx, F.y1 + dy); g.lineTo(F.x1, F.y1); g.moveTo(F.x0, F.y0); g.lineTo(F.x0 + dx, F.y0 + dy); g.lineTo(F.x1 + dx, F.y0 + dy); g.stroke();
-    g.lineWidth = 7; g.strokeStyle = iron; g.stroke();
-    // the door: a grid panel in two guides at the front, held up until it drops
-    const lift = (1 - sh) * 360, dyT = F.y0 - lift;
-    for (const gx of [F.x0 - 14, F.x1 + 14]) shape(g, () => rrP(g, gx - 9, F.y0 - 380, 18, F.y1 - F.y0 + 380, 8), iron, LW.small);
-    g.save(); rectP(g, F.x0 - 40, F.y0 - 420, F.x1 - F.x0 + 80, F.y1 - F.y0 + 420); g.clip();
-    rectP(g, F.x0, dyT, F.x1 - F.x0, F.y1 - F.y0); g.fillStyle = 'rgba(160,170,178,0.18)'; g.fill();
-    bars(F.x0, dyT, F.x1, dyT, 0, F.y1 - F.y0, 12); bars(F.x0, dyT, F.x0, dyT + F.y1 - F.y0, F.x1 - F.x0, 0, 5);
-    rectP(g, F.x0, dyT, F.x1 - F.x0, F.y1 - F.y0); paint(g, null, 12, INK); rectP(g, F.x0, dyT, F.x1 - F.x0, F.y1 - F.y0); paint(g, null, 6, iron);
-    g.restore();
-    if (sh < 0.5) { g.beginPath(); g.moveTo((F.x0 + F.x1) / 2, dyT); g.lineTo((F.x0 + F.x1) / 2 + 40, F.y0 - 420); g.lineTo(F.x1 + dx * 0.6, F.y0 + dy - 60); g.lineTo(F.x1 + dx * 0.4, F.y1 + dy * 0.6 - 40); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4; g.strokeStyle = wire; g.stroke(); }
+    frame([F.x0 + dx, F.y1 + dy, F.x0 + dx, F.y0 + dy, F.x1 + dx, F.y0 + dy, F.x1 + dx, F.y1 + dy, F.x1, F.y1]);
+    frame([F.x0, F.y0, F.x0 + dx, F.y0 + dy]); frame([F.x1, F.y0, F.x1 + dx, F.y0 + dy]);
+    frame([F.x0, F.y1, F.x0, F.y0, F.x1, F.y0, F.x1, F.y1, F.x0, F.y1]);
+    // the door: a wire panel in two guides that rise above the front; held up clear of the opening until it drops
+    const top = F.y0 - FH - 110, dyT = F.y0 - (1 - sh) * (FH + 90);
+    for (const gx of [F.x0 - 16, F.x1 + 16]) shape(g, () => rrP(g, gx - 10, top, 20, F.y1 - top, 8), iron, LW.small);
+    shape(g, () => rrP(g, F.x0 - 36, top - 22, F.x1 - F.x0 + 72, 30, 12), iron, LW.small);
+    rectP(g, F.x0 + 4, dyT, F.x1 - F.x0 - 8, FH); g.fillStyle = 'rgba(200,208,214,0.22)'; g.fill();
+    bars(F.x0, dyT, F.x1, dyT, 0, FH, 12); bars(F.x0, dyT, F.x0, dyT + FH, F.x1 - F.x0, 0, 4);
+    rectP(g, F.x0, dyT, F.x1 - F.x0, FH); paint(g, null, 20, INK); rectP(g, F.x0, dyT, F.x1 - F.x0, FH); paint(g, null, 11, NM.orange);
+    shape(g, () => rrP(g, (F.x0 + F.x1) / 2 - 40, dyT - 34, 80, 38, 14), NM.orange, LW.small);
     return cardDone(g, st, w, h);
   };
   // dayPage {day ('MON'), tag ('(not real)'; false: none)}: a tear-off calendar page; the tag in a small grey pill (52 px).
@@ -9107,7 +9123,7 @@
     if (tag) { const tw = ycMeasure(g, tag, 52, 800) + 50; g.save(); g.translate(60, 210); g.rotate(-0.05); shape(g, () => rrP(g, -tw / 2, -40, tw, 80, 40), '#ECE7DF', LW.small); ycText(g, tag, 0, 2, 52, 800, '#6B6B6B'); g.restore(); }
     return cardDone(g, st, w, h);
   };
-  // labelTag {text ('LAZY'), cross 0..1}: a luggage label on a string, crossed off.
+  // labelTag {text ('LAZY'), cross 0..1 (a red marker line through the word)}: a luggage label on a string, crossed off.
   SETS.labelTag = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const text = o.text == null ? 'LAZY' : String(o.text), TF = 120, w = Math.max(520, ycMeasure(g, text, TF, 1000) + 260), h = 300;
@@ -9117,7 +9133,7 @@
     ellP(g, -w / 2 + 70, 0, 22, 22); paint(g, '#FFFFFF', LW.small);
     g.beginPath(); g.moveTo(-w / 2 + 70, 0); g.bezierCurveTo(-w / 2 - 40, -40, -w / 2 - 60, -160, -w / 2 - 20, -220); g.lineWidth = 6; g.strokeStyle = '#7A6A50'; g.stroke();
     ycText(g, text, 50, 8, TF, 1000, NM.navy);
-    crossMark(g, 50, 6, Math.min(170, w * 0.3), clamp(o.cross || 0), NM.red);
+    const lw2 = ycMeasure(g, text, TF, 1000); markerStroke(g, [50 - lw2 / 2 - 30, 40, 50, 0, 50 + lw2 / 2 + 30, -26], clamp(o.cross || 0), '#E5392E', 20);
     return cardDone(g, st, w, h);
   };
   // scales (additive): o.leftItem / o.rightItem: a notebook kind ('scruffy', 'imaginary', 'shiny', 'new') or a function (g, x, y) sitting
