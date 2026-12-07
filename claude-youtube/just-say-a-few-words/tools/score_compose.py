@@ -609,11 +609,16 @@ cym_swell(a + 0.05, PLEASE - 0.05, 10, 58)
 # ---- 1b  the MC's "Please come and say a few words": the band drops to a held breath, a ticking pizzicato ----------
 STAY = on('Stay with me')
 S1b = grid('1 the MC calls you', PLEASE, STAY, 104, swing=0.0)
-g('bass', ABASS, PLEASE + 0.02, S1b.t(S1b.n) - PLEASE - 0.1, 'Bb1', 62, exact=True)
+# a game-show "thinking" hold: a pizzicato tick-tock on every beat, a plucked bass on 1 and 3, a soft shaker (earshot
+# heard the first version, a held low B-flat under a timpani roll, as "an orchestral film trailer", dark and tense)
 for b_ in range(S1b.n):
     for k in range(4):
-        g('pizz', PIZZ, S1b.t(b_, 4 * k), 0.12, 'Bb3' if k % 2 == 0 else 'Eb4', 44 + 3 * b_)
-timp_roll(PLEASE + 0.2, pause_after('say a few words', near=9.5)[0] - 0.05, 'Bb1', 14, 40)
+        g('pizz', PIZZ, S1b.t(b_, 4 * k), 0.12, 'Bb3' if k % 2 == 0 else 'Eb4', 46 + 3 * b_)
+        g('marimba', MARIMBA, S1b.t(b_, 4 * k + 2), 0.1, 'Bb4' if k % 2 == 0 else 'G4', 36 + 3 * b_)
+    g('bass', ABASS, S1b.t(b_, 0), 1.6 * S1b.st, 'Bb1', 70)
+    g('bass', ABASS, S1b.t(b_, 8), 1.6 * S1b.st, 'Eb2', 62)
+    for st in range(0, 16, 2):
+        dr(S1b.t(b_, st), SHAKER, 30 if st % 4 else 22)
 # "...say a few words.": the comic "dun, dun" (pizzicato and bass, low) in the breath after it
 a, b = pause_after('say a few words', near=9.5)
 lick('bass', ABASS, a + 0.05, [(0.0, 0.18, 'Bb1', 96), (0.26, 0.3, 'Eb2', 100)])
@@ -877,18 +882,21 @@ stop('pause_clock', OKAY - 0.03, PLAN, 'pause the clock.')
 # ======================================================================================================================
 SHOW = on('Let me show you how')
 S6 = grid('6 the rescue plan', PLAN, SHOW, 96, swing=0.06)
-P6 = ['Eb', 'Ab', 'Cm', 'Bb', 'Ab', 'Eb/G', 'Fm7', 'Bb']
+P6 = ['Eb', 'Bb/D', 'Ab', 'Bb', 'Eb', 'Ab', 'Fm7', 'Bb']
 ST1 = on('Step one')
 ST2 = on('Step two')
 ST3 = on('Step three')
 SECRET = on('That is the whole secret')
+# (earshot heard the first version, rolled minor chords and a lone pulse, as half "a sad solo piano": now major-led,
+# a soft shaker from the first bar, and a layer for each step: marimba at one, the kalimba at two, cello and congas at three)
 upright_steady(S6, range(S6.n), P6, 1.0)
 for b in range(S6.n):
     for st in (0, 8):
         g('bass', ABASS, S6.t(b, st), 7.2 * S6.st, root(chord_at(P6, b, st)), 72 if st == 0 else 58)
-shaker(S6, S6.bars(ST1 - 0.3), 0.5)
-marimba(S6, S6.bars(ST2 - 0.3), P6, 0.5)
-hook(S6, S6.bars(ST3 - 0.3), P6, 0.45)
+shaker(S6, range(S6.n), 0.45)
+marimba(S6, S6.bars(ST1 - 0.3), P6, 0.5)
+hook(S6, S6.bars(ST2 - 0.3), P6, 0.45)
+congas(S6, S6.bars(ST3 - 0.3), 0.45)
 for b in S6.bars(ST3 - 0.3):
     c = chord_at(P6, b)
     s('cello', S6.t(b, 0), S6.bar - 0.1, root(c, 'Eb2', 'D3'), 0.3, attack=0.3, release=0.6, gain_db=-4, pan=-0.2,
@@ -913,24 +921,29 @@ breath_lick('chimes', VIBES, a, b, [(0.0, 0.14, 'Bb4', 58), (0.18, 0.14, 'C5', 6
 # ======================================================================================================================
 BACKW = on('Back to the wedding')
 S7 = grid('7 the demo speech', SHOW, BACKW, 88, swing=0.0)
-P7 = ['Eb', 'Ab', 'Cm', 'Bb', 'Ab', 'Eb/G', 'Fm7', 'Bb', 'Eb', 'Eb']
+P7 = ['Eb', 'Ab', 'Bb', 'Eb', 'Ab', 'Eb/G', 'Ab', 'Bb', 'Eb', 'Eb']
 COUPLE2 = on('So to the couple')
 CONGR = on('Congratulations')
 UNDER = on('That is under 50 words')
+# (earshot heard the first version, the grand's rolled chords every half bar over a cello, as "a sad solo piano", 94 %:
+# now the upright's soft pulse of eighths, the grand once a bar and higher, a shaker from the start, the kalimba for the
+# couple and the marimba for "Congratulations")
+upright_steady(S7, range(S7.n), P7, 0.85)
 for b in range(S7.n):
     t = S7.t(b)
+    c = chord_at(P7, b)
+    rolled('piano', t, S7.bar * 0.6, tones(c, 'Eb4', 'Eb5')[:3], 0.2 + (0.05 if t >= COUPLE2 - 0.3 else 0.0), roll=0.04,
+           release=0.5, send=0.28)
     for st in (0, 8):
-        c = chord_at(P7, b, st)
-        rolled('piano', S7.t(b, st), S7.bar / 2 + 0.15, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Bb4')[:3],
-               0.2 + (0.06 if t >= COUPLE2 - 0.3 else 0.0), roll=0.05, release=0.5, send=0.28)
-        g('bass', ABASS, S7.t(b, st), 7.0 * S7.st, root(c), 60 if t < COUPLE2 - 0.3 else 70)
+        g('bass', ABASS, S7.t(b, st), 7.0 * S7.st, root(chord_at(P7, b, st)), 60 if t < COUPLE2 - 0.3 else 70)
+    for st in range(0, 16, 2):
+        dr(S7.t(b, st), SHAKER, (24 if st % 4 else 30) + (6 if t >= COUPLE2 - 0.3 else 0))
     if t >= COUPLE2 - 0.3:
         hook(S7, [b], P7, 0.45)
-        for st in range(0, 16, 2):
-            dr(S7.t(b, st), SHAKER, 26 if st % 4 else 34)
-    c = chord_at(P7, b)
-    s('cello', t, S7.bar - 0.1, root(c, 'Eb2', 'D3'), 0.3 if t < COUPLE2 else 0.36, attack=0.3, release=0.6, gain_db=-3,
-      pan=-0.2, send=0.25, lp_hz=2400)
+        s('cello', t, S7.bar - 0.1, root(c, 'Eb2', 'D3'), 0.32, attack=0.3, release=0.6, gain_db=-4, pan=-0.2,
+          send=0.25, lp_hz=2400)
+    if t >= CONGR - 0.3:
+        marimba(S7, [b], P7, 0.5)
 # "Let me show you how it sounds.": the spotlight; a held breath on the vibes
 a, b = pause_after('show you how it sounds')
 breath_lick('chimes', VIBES, a, b, [(0.0, 0.5, 'G5', 52)], tail=0.3)
