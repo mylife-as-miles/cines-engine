@@ -15,7 +15,9 @@ OUT = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
 # Whole-token fixes, applied wherever the token appears.
 FIX = {}
 # Fixes pinned to one source word (its t0): the replacement words with their own times. An empty list drops the word.
-FIX_AT = {}
+FIX_AT = {
+    182.06: [('your', 182.06, 182.24)],     # 'You say you\'re three steps': large-v3-turbo hears 'You say your three steps' (2026-12-07)
+}
 JOIN = {}   # e.g. {'color': 'color-coded'}: 'color' '-coded' -> one word spanning both
 
 
