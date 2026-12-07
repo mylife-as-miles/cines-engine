@@ -13,7 +13,8 @@ Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
 
 What it reads, per Short:
   shortNN/audio/vo/words.json    the per-word timing (t0, t1, line): the only clock the captions follow
-  shortNN/design/captions.json   bands, per-segment placement (lower | upper | hidden), display swaps, break overrides
+  shortNN/design/captions.json   bands, per-segment placement (a band, a y, an x centre and max_w of its own, or hidden),
+                                 display swaps, break overrides, subtitle break overrides
   shortNN/out/shortNN_part.mkv   the director's lossless picture: the only video source, so H.264 is encoded once
   shortNN/out/shortNN_clean.mp4  the uncaptioned delivery: its AAC is stream-copied (never re-encoded); never written here
                                  (short03_r2_clean.mp4 for the R2 comparison mix)
@@ -128,7 +129,7 @@ def chunk_run(ws, cfg, end_t):
             c = ws[j:i]; last = c[-1]
             if any(key(w) in brk for w in c[:-1]): continue                    # a forced break inside: not allowed
             if i < n and key(last) in join: continue                          # a forced join across this end
-            if line_w([w['text'] for w in c]) > STYLE['max_w'] and k > 1: continue
+            if line_w([w['text'] for w in c]) > ws[0]['seg'].get('max_w', STYLE['max_w']) and k > 1: continue
             cost = 1.0 + {1: 1.2, 2: 0.2, 3: 0.0}[k] + (0.6 if k == 1 and len(last['text']) < 6 else 0)   # a short word alone flickers
             if any(re.search(r'[,.;:?!\u2014]$', w['w']) for w in c[:-1]): cost += 3.0     # break at punctuation
             if i < n and not re.search(r'[,.;:?!\u2014]$', last['w']): cost += WEAK.get(last['w'].lower().strip(',.?'), 0)
@@ -158,7 +159,9 @@ def plan(short):
         end_t = r[-1]['t1'] + STYLE['hold']
         if ri + 1 < len(runs): end_t = min(end_t if r[-1]['gap'] >= STYLE['clear_gap'] else 99, runs[ri + 1][0]['t0'])
         for c in chunk_run(r, cfg, end_t):
-            chunks.append({'words': c, 'band': c[0]['band'], 'y': c[0]['seg'].get('y'), 'why': c[0]['seg'].get('why', '')})
+            sg = c[0]['seg']
+            chunks.append({'words': c, 'band': c[0]['band'], 'y': sg.get('y'), 'x': sg.get('x'), 'max_w': sg.get('max_w', STYLE['max_w']),
+                           'why': sg.get('why', '')})
     # timing: on at the frame holding the first word's t0; off at the next chunk, or hold after the last word on a long gap
     for ch in chunks: ch['f0'] = ch['words'][0]['f0']
     for k, ch in enumerate(chunks):
@@ -169,14 +172,14 @@ def plan(short):
         else:
             ch['f1'] = nxt
         ch['text'] = ' '.join(w['text'] for w in ws)
-        ch['lines'] = lines_for([w['text'] for w in ws])
-        ch['key'] = (short, ch['f0'], ch['text'], ch['band'], ch['y'], tuple(map(tuple, ch['lines'])))   # tiles are cached by content
+        ch['lines'] = lines_for([w['text'] for w in ws], ch['max_w'])
+        ch['key'] = (short, ch['f0'], ch['text'], ch['band'], ch['y'], ch['x'], tuple(map(tuple, ch['lines'])))   # tiles are cached by content
     vis = [c for c in chunks if c['band'] != 'hidden']
     return {'short': short, 'frames': frames, 'chunks': chunks, 'visible': vis, 'words': words, 'cfg': cfg}
 
 
-def lines_for(texts):
-    if line_w(texts) <= STYLE['max_w'] or len(texts) == 1: return [list(range(len(texts)))]
+def lines_for(texts, max_w=STYLE['max_w']):
+    if line_w(texts) <= max_w or len(texts) == 1: return [list(range(len(texts)))]
     best = None
     for s in range(1, len(texts)):
         a, b = line_w(texts[:s]), line_w(texts[s:])
@@ -227,7 +230,8 @@ def fit_scale(ch):
     """The largest scale at which the chunk (outline and shadow included) still fits the 890 px safe width."""
     img, ax, ay = tile(ch, 0); bb = img.getchannel('A').getbbox()
     half = max(ax - bb[0], bb[2] - ax)
-    return min((STYLE['cx'] - SAFE['x0']) / half, (SAFE['x1'] - STYLE['cx']) / half) - 0.002
+    cx = ch.get('x') or STYLE['cx']
+    return min((cx - SAFE['x0']) / half, (SAFE['x1'] - cx) / half) - 0.002
 
 
 def band_y(p, ch):
@@ -249,7 +253,7 @@ def place(p, st):
     """The state's RGBA image and its top-left in frame coordinates (scaled about the anchor)."""
     ch, a, s = st
     img, ax, ay = tile(ch, a, s)
-    return img, round(STYLE['cx'] - ax), round(band_y(p, ch) - ay)
+    return img, round((ch.get('x') or STYLE['cx']) - ax), round(band_y(p, ch) - ay)
 
 
 def ink_box(img, x, y):
