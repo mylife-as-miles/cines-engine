@@ -50,7 +50,7 @@ function buildT() {
   T.q17 = q12(Wd('S3_2', 'seventeen'));                 // "17 x 19" pops (whole), complete inside 3 drawings
   T.qEnd = We('S3_2', 'nineteen');
   T.blink = q12(T.qEnd + 0.75);                         // the tiny blink + room-tone tick
-  T.ecuOut = q12(T.qEnd + Math.min(HOLD, HOLD_MAX));    // pull back (2 smear drawings on 1s before the cut)
+  T.ecuOut = q12(Math.min(T.qEnd + Math.min(HOLD, HOLD_MAX), Wd('S3_3', 'Did')));   // pull back (2 smear drawings on 1s before the cut) by "Did"
   T.two = T.ecuOut;
   T.dots = q12(Math.max(T.two + 3 / 12, Wd('S3_3', 'Did')));   // Sam's jolt: the bubble's three dots slip out
   T.drift = T.dots + 4 / 12;                            // the empty bubble drifts off to the upper left
@@ -58,14 +58,14 @@ function buildT() {
   T.slide = T.face + 2 / 12;                            // the pupils slide to the back corner
   T.escape = q12(Math.max(T.slide + 2 / 12, Wd('S3_3', 'escape')));   // they pop out (1s) and hop off left
   T.wall = q12(We('S3_3', 'escape') + 0.25);            // cut: the wall; the pupils run in from the right
-  T.duck = q12(Wd('S3_4', 'Eye'));                      // they are behind the wall
+  T.duck = q12(Math.max(Wd('S3_4', 'Eye'), T.wall + 4 / 12));   // they are behind the wall (a 4-drawing run in at least)
   T.peek = q12(Wd('S3_4', 'thinking'));                 // they peek over the top
   T.duck2 = q12(Wd('S3_4', 'harder') + 0.1);            // the eye turns to them; they duck again
-  T.back = q12(We('S3_4', 'harder') + 0.35);            // cut: face close-up, the pupils zip back in (1s)
-  T.exam = q12(Wd('S3_5', 'Across') - 0.25);            // cut: the examiner set, card 1 already rising
+  T.back = q12(Math.max(T.duck2 + 4 / 12, We('S3_4', 'harder') + 0.05));   // cut: face close-up, the pupils zip back in (1s)
+  T.exam = q12(Math.max(Wd('S3_5', 'Across') - 0.25, T.back + 10 / 12));   // cut: the examiner set, card 1 rising (FACE2's zip, snap and settle take 9 drawings)
   T.card1 = T.exam;
   T.src1 = T.exam + 4 / 12; T.tagIR = T.exam + 8 / 12;
-  T.ans1 = q12(Wd('S3_5', 'experiments'));              // card 1 (easy): he answers looking at it
+  T.ans1 = q12(Math.max(Wd('S3_5', 'experiments'), T.exam + 6 / 12));   // card 1 (easy): he answers looking at it
   T.file1 = q12(Math.max(Wd('S3_5', 'people'), T.ans1 + 4 / 12));
   T.card2 = T.file1 + 5 / 12;                           // file (3 drawings) + take the next (2), then present
   T.glance2 = q12(Math.max(Wd('S3_5', 'more'), T.card2 + 4 / 12));   // card 2: a glance aside
@@ -77,8 +77,8 @@ function buildT() {
   T.away4 = q12(Wd('S3_5', 'looking'));                 // looks away again
   T.ans3 = q12(Wd('S3_5', 'improved'));                 // and the answer comes, still looking away
   T.file3 = q12(Math.max(Wd('S3_5', 'performance'), T.ans3 + 6 / 12));
-  T.nod = T.file3 + 10 / 12;
   T.cmp = q12(Wd('S3_6', 'In') - 0.2);                  // cut: the gaze screen (direct above, averted below)
+  T.nod = Math.max(T.file3 + 4 / 12, Math.min(T.file3 + 10 / 12, T.cmp - 4 / 12));   // the examiner's nod, seen before the cut
   T.src2 = T.cmp + 4 / 12;
   T.selA = q12(Wd('S3_6', 'slowed'));                   // averted panel: the word is circled
   T.selD = q12(We('S3_6', 'people', 1));                // direct panel: the same, a beat or two later (gentle)
@@ -610,7 +610,7 @@ function buildCues() {
   cue('wall.peek', T.peek, 'sync', 'they peek over the wall top', 560, 'S3_4 thinking');
   cue('wall.duck2', T.duck2, 'foley', 'the looming eye turns to them; they duck again', 560, 'S3_4 harder');
   cue('face.zip', T.back + 2 / 12, 'foley', 'the pupils zip back into his eye (1s): SNAP, then a blink', 560);
-  cue('exam.card1', T.card1, 'foley', 'card shuffle: the examiner raises card 1 (easy: two rules, one ?)', 620, 'S3_5 Across - 0.25');
+  cue('exam.card1', T.card1, 'foley', 'card shuffle: the examiner raises card 1 (easy: two rules, one ?)', 620, 'S3_5 Across (after FACE2 settles)');
   cue('exam.src1', T.src1, 'text', 'source card [1] wipes on, top left', 300);
   cue('exam.tagIR', T.tagIR, 'text', 'ILLUSTRATIVE RECONSTRUCTION tag', 260);
   cue('exam.ans1', T.ans1, 'sync', 'Sam answers straight away, looking at the card', 330, 'S3_5 experiments');

@@ -1,0 +1,834 @@
+{
+ "about": "Short 03's music, made in code by tools/score_short03.py (free; no paid request); on short03/design/cues.json's clock",
+ "cand": "kalimba_xtilt",
+ "why": "the kalimba candidate, but the stuck figure under the office turns to a dry, brittle xylophone an octave up (the clerk between two word cards), then the thumb piano comes back with the clerks",
+ "instruments": {
+  "lead": [
+   "pluck/kalimba_soft",
+   -6.0,
+   0.1,
+   0,
+   1.6
+  ],
+  "pulse": [
+   "note/wood_block",
+   -15.0,
+   -0.12,
+   0,
+   0.25
+  ],
+  "bass": [
+   "note/pluck_bass",
+   -9.0,
+   0.0,
+   0,
+   0.6
+  ],
+  "tilt_lead": [
+   "note/xylophone",
+   -10.0,
+   0.18,
+   12,
+   0.5
+  ]
+ },
+ "earshot": {
+  "why": "the kalimba candidate, but the stuck figure under the office turns to a dry, brittle xylophone an octave up (the clerk between two word cards), then the thumb piano comes back with the clerks",
+  "A": {
+   "p": 0.892,
+   "z": 3.21,
+   "alts": {
+    "a cheerful advertising jingle": 0.0,
+    "a music box lullaby": 0.075,
+    "a tense suspense film score": 0.004,
+    "playful pizzicato strings and a harp": 0.029
+   }
+  },
+  "tilt": {
+   "p": 0.604,
+   "z": 2.25,
+   "alts": {
+    "a cheerful advertising jingle": 0.001,
+    "a calm steady plucked melody": 0.182,
+    "a tense suspense film score": 0.212,
+    "silence in a quiet room": 0.0
+   }
+  },
+  "B": {
+   "p": 0.698,
+   "z": 2.54,
+   "alts": {
+    "a cheerful advertising jingle": 0.0,
+    "a music box lullaby": 0.083,
+    "a tense suspense film score": 0.016,
+    "playful pizzicato strings and a harp": 0.202
+   }
+  },
+  "score": 1.061
+ },
+ "checks": [
+  "all clear"
+ ],
+ "meta": {
+  "bpm": 91.07,
+  "bar_s": 2.6354,
+  "bars_to_office": 8,
+  "t_in": 7.333333333333333,
+  "t_office": 28.416666666666668,
+  "t_diff": 31.666666666666668,
+  "t_avert": 33.333333333333336,
+  "t_resume": 36.0,
+  "t_turn": 43.0,
+  "t_snap": 46.833333333333336,
+  "end_by": 46.583,
+  "frames_s": 48.0
+ },
+ "events": [
+  {
+   "t": 7.3306,
+   "part": "bass",
+   "midi": 45,
+   "vel": 0.782,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 7.3333,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.889,
+   "why": "A, the conversation and the examiner: bar I0"
+  },
+  {
+   "t": 7.3337,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.569,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 7.9892,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.374,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 8.654,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.364,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 9.3083,
+   "part": "lead",
+   "midi": 76,
+   "vel": 0.476,
+   "why": "A, the conversation and the examiner: bar I0"
+  },
+  {
+   "t": 9.3105,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.373,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 9.9573,
+   "part": "bass",
+   "midi": 50,
+   "vel": 0.794,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 9.9577,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.518,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 9.9686,
+   "part": "lead",
+   "midi": 74,
+   "vel": 0.598,
+   "why": "A, the conversation and the examiner: bar I1"
+  },
+  {
+   "t": 10.62,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.352,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 10.949,
+   "part": "lead",
+   "midi": 72,
+   "vel": 0.567,
+   "why": "A, the conversation and the examiner: bar I1"
+  },
+  {
+   "t": 11.2874,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.377,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 11.9302,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.398,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 12.5993,
+   "part": "bass",
+   "midi": 45,
+   "vel": 0.69,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 12.6035,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.574,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 12.6039,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.843,
+   "why": "A, the conversation and the examiner: bar Q1"
+  },
+  {
+   "t": 13.2634,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.395,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 13.5833,
+   "part": "lead",
+   "midi": 76,
+   "vel": 0.668,
+   "why": "A, the conversation and the examiner: bar Q1"
+  },
+  {
+   "t": 13.9223,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.389,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 13.9272,
+   "part": "bass",
+   "midi": 52,
+   "vel": 0.471,
+   "why": "A, the conversation and the examiner: the fifth"
+  },
+  {
+   "t": 14.2522,
+   "part": "lead",
+   "midi": 74,
+   "vel": 0.568,
+   "why": "A, the conversation and the examiner: bar Q1"
+  },
+  {
+   "t": 14.5714,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.378,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 14.5759,
+   "part": "lead",
+   "midi": 72,
+   "vel": 0.521,
+   "why": "A, the conversation and the examiner: bar Q1"
+  },
+  {
+   "t": 15.2403,
+   "part": "lead",
+   "midi": 71,
+   "vel": 0.834,
+   "why": "A, the conversation and the examiner: bar Q2"
+  },
+  {
+   "t": 15.243,
+   "part": "bass",
+   "midi": 40,
+   "vel": 0.706,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 15.2437,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.535,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 15.9024,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.381,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 15.9104,
+   "part": "lead",
+   "midi": 78,
+   "vel": 0.652,
+   "why": "A, the conversation and the examiner: bar Q2"
+  },
+  {
+   "t": 16.5501,
+   "part": "lead",
+   "midi": 76,
+   "vel": 0.585,
+   "why": "A, the conversation and the examiner: bar Q2"
+  },
+  {
+   "t": 16.5532,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.384,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 17.2134,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.358,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 17.8679,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.811,
+   "why": "A, the conversation and the examiner: bar P1"
+  },
+  {
+   "t": 17.8702,
+   "part": "bass",
+   "midi": 45,
+   "vel": 0.722,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 17.8744,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.571,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 18.538,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.398,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 19.1808,
+   "part": "bass",
+   "midi": 52,
+   "vel": 0.506,
+   "why": "A, the conversation and the examiner: the fifth"
+  },
+  {
+   "t": 19.1905,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.357,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 19.1915,
+   "part": "lead",
+   "midi": 72,
+   "vel": 0.56,
+   "why": "A, the conversation and the examiner: bar P1"
+  },
+  {
+   "t": 19.8584,
+   "part": "lead",
+   "midi": 71,
+   "vel": 0.475,
+   "why": "A, the conversation and the examiner: bar P1"
+  },
+  {
+   "t": 19.8607,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.399,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 20.5037,
+   "part": "bass",
+   "midi": 43,
+   "vel": 0.73,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 20.5078,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.524,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 20.838,
+   "part": "lead",
+   "midi": 67,
+   "vel": 0.567,
+   "why": "A, the conversation and the examiner: bar P2"
+  },
+  {
+   "t": 21.1732,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.396,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 21.498,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.707,
+   "why": "A, the conversation and the examiner: bar P2"
+  },
+  {
+   "t": 21.8321,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.379,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 22.4933,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.39,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 23.1488,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.546,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 23.1493,
+   "part": "lead",
+   "midi": 76,
+   "vel": 0.778,
+   "why": "A, the conversation and the examiner: bar V"
+  },
+  {
+   "t": 23.1593,
+   "part": "bass",
+   "midi": 48,
+   "vel": 0.726,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 23.8035,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.398,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 23.8068,
+   "part": "lead",
+   "midi": 74,
+   "vel": 0.562,
+   "why": "A, the conversation and the examiner: bar V"
+  },
+  {
+   "t": 24.1219,
+   "part": "lead",
+   "midi": 72,
+   "vel": 0.557,
+   "why": "A, the conversation and the examiner: bar V"
+  },
+  {
+   "t": 24.4598,
+   "part": "bass",
+   "midi": 55,
+   "vel": 0.508,
+   "why": "A, the conversation and the examiner: the fifth"
+  },
+  {
+   "t": 24.4667,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.399,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 24.7876,
+   "part": "lead",
+   "midi": 71,
+   "vel": 0.596,
+   "why": "A, the conversation and the examiner: bar V"
+  },
+  {
+   "t": 25.1219,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.39,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 25.7749,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.657,
+   "why": "A, the conversation and the examiner: bar W"
+  },
+  {
+   "t": 25.7777,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.546,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 25.7824,
+   "part": "bass",
+   "midi": 40,
+   "vel": 0.756,
+   "why": "A, the conversation and the examiner: bass"
+  },
+  {
+   "t": 26.4281,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.362,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 27.0938,
+   "part": "lead",
+   "midi": 64,
+   "vel": 0.569,
+   "why": "A, the conversation and the examiner: bar W"
+  },
+  {
+   "t": 27.1011,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.369,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 27.7629,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.368,
+   "why": "A, the conversation and the examiner: tick, tock"
+  },
+  {
+   "t": 28.4254,
+   "part": "bass",
+   "midi": 45,
+   "vel": 0.58,
+   "why": "the tilt: A, as the office opens"
+  },
+  {
+   "t": 28.4416,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.329,
+   "why": "the tilt: the pulse drags, beats drop"
+  },
+  {
+   "t": 28.7536,
+   "part": "lead",
+   "midi": 60,
+   "vel": 0.639,
+   "why": "the tilt: stuck between two notes, in threes against the bar",
+   "cents": -2.0
+  },
+  {
+   "t": 29.7534,
+   "part": "lead",
+   "midi": 59,
+   "vel": 0.566,
+   "why": "the tilt: stuck between two notes, in threes against the bar",
+   "cents": -8.1
+  },
+  {
+   "t": 29.823,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.359,
+   "why": "the tilt: the pulse drags, beats drop"
+  },
+  {
+   "t": 30.5398,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.355,
+   "why": "the tilt: the pulse drags, beats drop"
+  },
+  {
+   "t": 30.7852,
+   "part": "lead",
+   "midi": 60,
+   "vel": 0.547,
+   "why": "the tilt: stuck between two notes, in threes against the bar",
+   "cents": -14.5
+  },
+  {
+   "t": 31.3031,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.333,
+   "why": "the tilt: the pulse drags, beats drop"
+  },
+  {
+   "t": 31.6649,
+   "part": "bass",
+   "midi": 39,
+   "vel": 0.759,
+   "why": "the loom: E flat under A, the tritone, as the cabinets rattle"
+  },
+  {
+   "t": 31.8697,
+   "part": "lead",
+   "midi": 59,
+   "vel": 0.488,
+   "why": "the tilt: stuck between two notes, in threes against the bar",
+   "cents": -21.1
+  },
+  {
+   "t": 32.0773,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.357,
+   "why": "the tilt: the pulse drags, beats drop"
+  },
+  {
+   "t": 32.3207,
+   "part": "lead",
+   "midi": 70,
+   "vel": 0.427,
+   "why": "the loom: B flat against A"
+  },
+  {
+   "t": 33.4793,
+   "part": "bass",
+   "midi": 45,
+   "vel": 0.467,
+   "why": "the eyes look away: one soft low A"
+  },
+  {
+   "t": 35.9991,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.569,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 36.0004,
+   "part": "bass",
+   "midi": 45,
+   "vel": 0.709,
+   "why": "B, the clerks resume, the conversation: bass"
+  },
+  {
+   "t": 36.002,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.839,
+   "why": "B, the clerks resume, the conversation: bar Q1"
+  },
+  {
+   "t": 36.6516,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.356,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 36.9796,
+   "part": "lead",
+   "midi": 76,
+   "vel": 0.709,
+   "why": "B, the clerks resume, the conversation: bar Q1"
+  },
+  {
+   "t": 37.3147,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.392,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 37.3204,
+   "part": "bass",
+   "midi": 52,
+   "vel": 0.489,
+   "why": "B, the clerks resume, the conversation: the fifth"
+  },
+  {
+   "t": 37.6433,
+   "part": "lead",
+   "midi": 74,
+   "vel": 0.633,
+   "why": "B, the clerks resume, the conversation: bar Q1"
+  },
+  {
+   "t": 37.9764,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.377,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 37.981,
+   "part": "lead",
+   "midi": 72,
+   "vel": 0.554,
+   "why": "B, the clerks resume, the conversation: bar Q1"
+  },
+  {
+   "t": 38.632,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.551,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 38.6324,
+   "part": "lead",
+   "midi": 71,
+   "vel": 0.741,
+   "why": "B, the clerks resume, the conversation: bar Q2"
+  },
+  {
+   "t": 38.6395,
+   "part": "bass",
+   "midi": 40,
+   "vel": 0.75,
+   "why": "B, the clerks resume, the conversation: bass"
+  },
+  {
+   "t": 39.2925,
+   "part": "lead",
+   "midi": 78,
+   "vel": 0.6,
+   "why": "B, the clerks resume, the conversation: bar Q2"
+  },
+  {
+   "t": 39.3,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.386,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 39.9523,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.366,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 39.9533,
+   "part": "lead",
+   "midi": 76,
+   "vel": 0.573,
+   "why": "B, the clerks resume, the conversation: bar Q2"
+  },
+  {
+   "t": 40.6167,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.378,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 41.276,
+   "part": "bass",
+   "midi": 45,
+   "vel": 0.694,
+   "why": "B, the clerks resume, the conversation: bass"
+  },
+  {
+   "t": 41.2764,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.86,
+   "why": "B, the clerks resume, the conversation: bar P1"
+  },
+  {
+   "t": 41.2797,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.51,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 41.9196,
+   "part": "pulse",
+   "midi": 76,
+   "vel": 0.367,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 42.5825,
+   "part": "pulse",
+   "midi": 83,
+   "vel": 0.383,
+   "why": "B, the clerks resume, the conversation: tick, tock"
+  },
+  {
+   "t": 42.5938,
+   "part": "bass",
+   "midi": 52,
+   "vel": 0.527,
+   "why": "B, the clerks resume, the conversation: the fifth"
+  },
+  {
+   "t": 42.5976,
+   "part": "lead",
+   "midi": 72,
+   "vel": 0.568,
+   "why": "B, the clerks resume, the conversation: bar P1"
+  },
+  {
+   "t": 43.2524,
+   "part": "lead",
+   "midi": 69,
+   "vel": 0.675,
+   "why": "the close: the question left open"
+  },
+  {
+   "t": 44.223,
+   "part": "lead",
+   "midi": 76,
+   "vel": 0.567,
+   "why": "the close: the question left open"
+  },
+  {
+   "t": 44.8948,
+   "part": "lead",
+   "midi": 74,
+   "vel": 0.462,
+   "why": "the close: the question left open"
+  }
+ ]
+}

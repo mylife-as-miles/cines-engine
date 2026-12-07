@@ -54,7 +54,7 @@ const B = {
   s3: say('S2_3').t0, names: q12(W0('S2_3', 'researchers')), spare: q12(W0('S2_3', 'more spare time')), today: q12(W0('S2_3', 'today')),
   s4: say('S2_4').t0, explained: q12(W0('S2_4', 'explained')), something: q12(W0('S2_4', 'something called')), slack: q12(W0('S2_4', 'resource slack')),
   but: q12(W0('S2_4', 'But')), problem: q12(W0('S2_4', 'problem')),
-  s5: say('S2_5').t0, before: q12(W0('S2_5', 'Before')), release: q12(W0('S2_5', 'something')), question: q12(W0('S2_5', 'question')), what: q12(W0('S2_5', 'what will')),
+  s5: say('S2_5').t0, before: q12(W0('S2_5', 'Before')), release: q12(W0('S2_5', 'ask yourself')), question: q12(W0('S2_5', 'question')), what: q12(W0('S2_5', 'what will')),
   s6: say('S2_6').t0, room: q12(W0('S2_6', 'make room')), move: q12(W0('S2_6', 'Move another')), commitment: q12(W0('S2_6', 'commitment')),
   smaller: q12(W0('S2_6', 'start smaller')), giveIt: q12(W0('S2_6', 'give it')), place: q12(W0('S2_6', 'realistic place')), calendar: q12(W0('S2_6', 'calendar')),
   s7: say('S2_7').t0, tomorrow: q12(W0('S2_7', 'tomorrow')), inhabited: q12(W0('S2_7', 'inhabited')), organized: q12(W0('S2_7', 'organized')),
@@ -63,7 +63,7 @@ const B = {
 };
 // §1 the look (sip_look: 0 a sip, 1 the cup down a little, 2 the eye, 3 the head held 1.5 s, 4 the head back)
 B.look0 = q12(B.eye - 14 / 24);
-B.back = q12(B.head + 1.5);
+B.back = q12(Math.min(B.head + 1.5, q12(B.s2 - 0.1) - 4 / 24));   // held up to 1.5 s, and back before the cut to W1
 B.lookEnd = q12(B.back + 4 / 24);                        // sip_look 4 is the last of it: accept_s2's rest from here
 // §2 the tosses: released on their words (toss_up / toss_up_small at frame 10, toss_flick at frame 8), 10 drawings in the air
 const TOSS_AIR = 10;
@@ -102,7 +102,7 @@ ARRIVALS.forEach(a => a.start = a.from === 'sky' ? q12(a.land - SKY_N / 12) : a.
 // §4 the cloud descends under it (eased, on 2s); the cup goes down (cup_down: CLINK on its drawing 2, frame 8)
 B.descend0 = q12(B.s4 + 0.25); B.descend1 = q12(B.problem);
 B.cup0 = B.but; B.clink = q12(B.cup0 + 8 / 24);
-// §5 note_drop after cup_down (26 frames): 0-6 on its exposures (3 = the card out), 6 held, 7 RELEASE on "something",
+// §5 note_drop after cup_down (26 frames): 0-6 on its exposures (3 = the card out), 6 held, 7 RELEASE on "ask yourself",
 // 8-9 he watches it down (held to the catch), 10-13 back to the cup
 B.drop0 = q12(B.cup0 + 26 / 24); B.cardOut = q12(B.drop0 + S02.frameOfDrawing('note_drop', 3) / 24);
 B.cardGo = B.release; B.catch = B.question;
@@ -132,10 +132,10 @@ M.leaveT = i => M.landT(i) - FALL_N / 12;
 // §8 phone_down_read: 0-1 watches it ring, 2 the hand over it, 3 takes it, 4 on edge (the ring stops), 5 face down,
 // 6 the hand back, 7 the book up, 8 it opens, 9-10 reading, held to the hard cut
 B.ring = q12(B.s8 + 0.08);
-B.turn = q12(B.worth - 0.25);                            // phone_down_read 2
-B.ringOff = q12(B.turn + S02.frameOfDrawing('phone_down_read', 4) / 24 - S02.frameOfDrawing('phone_down_read', 2) / 24);
-B.down = q12(B.turn + 8 / 24 + 2 / 24);
 B.open = q12(B.problems + 0.17);                         // phone_down_read 8
+B.turn = q12(Math.min(B.worth - 0.25, B.open - (S02.frameOfDrawing('phone_down_read', 8) - S02.frameOfDrawing('phone_down_read', 2)) / 24));   // phone_down_read 2: 2-7 play out before the book opens
+B.ringOff = q12(B.turn + S02.frameOfDrawing('phone_down_read', 4) / 24 - S02.frameOfDrawing('phone_down_read', 2) / 24);
+B.down = q12(B.turn + (S02.frameOfDrawing('phone_down_read', 5) - S02.frameOfDrawing('phone_down_read', 2)) / 24);   // drawing 5: face down
 
 const SHOTS = [
   { id: 'A', t0: 0, what: 'wide: Future Sam sips on his cloud (next month, above); Present Sam below with his gym bag; the paperwork lands beside the cup' },
