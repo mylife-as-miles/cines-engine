@@ -43,7 +43,7 @@ MIN_DUR = 1.2          # s, shortest caption
 MAX_LINE = 42          # characters per line
 MAX_CPS = 20.0         # characters a second (spaces and line breaks not counted), the most a caption may ask
 MAX_LINES = 2
-MAX_SHIFT = 0.3        # s, most a caption may lend to a short neighbour
+MAX_SHIFT = 0.3        # s, most a caption may lend to a short neighbor
 END_SCREEN = 8.0       # s of end screen after the last word (the video is narration + 8 s)
 MIN_CHAPTER = 10.0     # s, YouTube's minimum
 LEAD = 0.10            # s, a caption appears this much before the voice
@@ -53,13 +53,11 @@ END_HOLD = 0.4         # s, a caption stays this long after its last word when t
 MIN_GAP = 0.125        # s, three frames at 24 fps: a shorter gap between two captions is closed (no blink)
 SILENT_DB, VOICE_DB = -50.0, -45.0   # dBFS per 10 ms; the take's floor is about -62, speech -10 to -30
 
-# Single words, on the whole token. British spelling, as the series' captions ("Mum", "neighbour",
-# "travelled"): Whisper writes the American "color-coded" and "pajamas" (the same sounds). Numbers one to ten in
+# Single words, on the whole token. US spelling, at the author's request (2026-12-07), as Whisper writes it
+# ("color-coded", "pajamas"). Numbers one to ten in
 # words ("wakes up at five", "ten pages", "the alarm rings at five", "wake up at nine", "ten minutes"); "14 domain
 # names" and "40 videos" stay figures.
-FIXES = [(r'^color', 'colour'),
-         (r'^pajamas', 'pyjamas'),
-         (r'^5(?=\W*$)', 'five'),
+FIXES = [(r'^5(?=\W*$)', 'five'),
          (r'^9(?=\W*$)', 'nine'),
          (r'^10(?=\W*$)', 'ten')]
 
@@ -91,7 +89,7 @@ STARTS = [
      '"him" ends at 39.6 s; a breath at 40.2; "and" from 40.3-40.5 (medium.en 40.28)'),
     ('president new notebook', 1, 43.22, 43.98,
      '"president" ends at 43.25 s, silence to 43.85, "new" from 43.9 (medium.en 43.90)'),
-    ('light a colour coded', 1, 47.96, 48.40,
+    ('light a color coded', 1, 47.96, 48.40,
      '"light" ends at 47.95 s; "a" from 48.35 (medium.en 48.32)'),
     ('five and you wake up at nine', 1, 95.58, 96.16,
      '"five" fades by 95.9 s, silence to 96.1, "and" from 96.12 (medium.en hears it from 95.76, in the fade)'),

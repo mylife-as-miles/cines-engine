@@ -51,6 +51,5 @@ overlaps the next, or if a character line has lost its quotation marks; or if a 
 - **Music and effects lines:** the music is composed in code (no Lyria, as the author asked), and its sample
   libraries are credited as *The D-Word* credits them (two are CC BY 3.0 and must be named); the effects line
   follows the series library. Confirm both against `audio/CREDITS.md` once the Sound agent has written it.
-- **Spelling:** the captions are British, as the series' ("colour-coded", "pyjamas"); the brief and Whisper write
-  the American. One line in `FIXES` in the tool changes it back.
+- **Spelling:** US, at the author's request (2026-12-07): "color-coded", "pajamas", as Whisper writes them.
 - **Monday you's design:** the thumbnail notes assume option A (the gold-and-cream tracksuit), as the build does.

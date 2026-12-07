@@ -13,13 +13,12 @@
 # including "your" reasoning in the hook ("Not today, today is too messy."). Typographic quotes and
 # apostrophes are applied on output. The steps read alike: "One." "Two." "Three." with a full stop.
 #
-# British spelling, as the series' captions ("Mum", "neighbour", "travelled"): "colour-coded", "pyjamas"
-# (Whisper writes the American; the sounds are the same). Numbers one to ten in words ("wakes up at five",
-# "ten pages", "nine every day", "ten minutes"); "14 domain names" and "40 videos" stay figures. "Monday you",
+# US spelling, at the author's request (2026-12-07): "color-coded", "pajamas", as Whisper writes them.
+# Numbers one to ten in words ("wakes up at five", "ten pages", "nine every day", "ten minutes"); "14 domain names" and "40 videos" stay figures. "Monday you",
 # "Tuesday you", "the Perfect Monday" and "the Ugly Tuesday version" are written as the brief writes them.
 #
 # Phrasing: a caption is a phrase, and a two-line caption breaks where the voice would (before "that", "by",
-# "because", "in a nicer outfit"). One-word beats too short to stand alone ride with their neighbour ("Quick
+# "because", "in a nicer outfit"). One-word beats too short to stand alone ride with their neighbor ("Quick
 # pause." stands; "Not on Monday. Right now." and "Nobody sees it. Nobody judges it." are one caption each).
 
 It is Tuesday,
@@ -41,7 +40,7 @@ You invented him,
 and you are preparing for his arrival / like a president.
 New notebook, gym clothes,
 14 domain names, a ring light,
-a colour-coded calendar.
+a color-coded calendar.
 Everything is ready.
 Except you.
 Monday arrives.
@@ -85,7 +84,7 @@ One. Shrink it to ten minutes.
 Not write the book. / Write one terrible sentence.
 Not get fit. / Put your shoes on and walk to the gate.
 Two. Start ugly.
-Tonight, in your pyjamas.
+Tonight, in your pajamas.
 Ugly and started / beats perfect and imaginary.
 Three. Make tomorrow start itself.
 Leave the notebook open on the desk, / put the shoes by the door.

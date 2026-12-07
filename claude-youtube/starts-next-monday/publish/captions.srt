@@ -80,7 +80,7 @@ New notebook, gym clothes,
 
 20
 00:00:48,260 --> 00:00:50,450
-a colour-coded calendar.
+a color-coded calendar.
 
 21
 00:00:50,450 --> 00:00:52,330
@@ -266,7 +266,7 @@ Two. Start ugly.
 
 64
 00:02:37,310 --> 00:02:39,840
-Tonight, in your pyjamas.
+Tonight, in your pajamas.
 
 65
 00:02:39,840 --> 00:02:44,490

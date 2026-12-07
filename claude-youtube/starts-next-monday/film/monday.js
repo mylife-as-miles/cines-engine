@@ -51,8 +51,18 @@
   const F_ = () => { const P = POVk(); return (P && P.FEATURES) || {}; };
   MON.optHas = name => { const F = F_(); return Array.isArray(F.opts) && F.opts.includes(name); };
   const outfitHas = name => { const P = POVk(); if (!P) return false; if (typeof P.supports === 'function' && P.supports('outfit', name)) return true; return !!(P.OUTFITS && (Array.isArray(P.OUTFITS) ? P.OUTFITS.includes(name) : P.OUTFITS[name])); };
-  const hatHas = name => { const F = F_(); if (Array.isArray(F.hats)) return F.hats.includes(name); return MON.optHas('hat') && (!F.hatKinds || F.hatKinds.includes(name)); };
-  const glassesHas = () => MON.optHas('glasses');
+  // does POV.figure draw this option? The kit's list when it names it; else a one-off probe: the figure drawn small with and without it
+  const fprobes = {};
+  MON.figOptHas = function (who, opt, val, base) {
+    const P = POVk(); if (!P) return false; const F = F_();
+    const key = who + '|' + opt + '|' + JSON.stringify(val) + '|' + JSON.stringify(base || {}); if (key in fprobes) return fprobes[key];
+    const draw = o => { const cv = FILM.makeCanvas(200, 240); const g = cv.getContext('2d'); try { P.figure(g, who, Object.assign({ x: 100, y: 228, scale: 0.17, pose: 'stand', expr: 'neutral', blink: 0, mouth: 0, shadow: null, glow: 0 }, base || {}, o)); } catch (e) { } return g.getImageData(0, 0, 200, 240).data; };
+    const a = draw({ [opt]: val }), b = draw({}); let d = 0;
+    for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) + Math.abs(a[i + 3] - b[i + 3]) > 40) d++;
+    return (fprobes[key] = d > 25);
+  };
+  const hatHas = name => { const F = F_(); if (Array.isArray(F.hats)) return F.hats.includes(name); return MON.figOptHas('hero', 'hat', name); };
+  const glassesHas = () => { const F = F_(); if (Array.isArray(F.glasses)) return F.glasses.includes('reading'); return MON.figOptHas('hero', 'glasses', 'reading'); };
   const propHas = name => { const P = POVk(); return !!(P && P.PROPS && typeof P.PROPS[name] === 'function'); };
   MON.propHas = propHas;
   // does a kit set draw this option? A one-off probe: the set drawn small with and without it (an unknown option changes nothing)
@@ -169,10 +179,11 @@
   function scr(i, g) { const w = g.canvas ? g.canvas.width : W, h = g.canvas ? g.canvas.height : H; let cv = scratch[i]; if (!cv || cv.width !== w || cv.height !== h) cv = scratch[i] = FILM.makeCanvas(w, h); const q = cv.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, w, h); return { cv, q }; }
   function dottedDraw(c, k, drawFig) {
     const g = c.g; const A = scr(0, g), B = scr(1, g);
-    A.q.setTransform(g.getTransform()); const c2 = Object.assign({}, c, { g: A.q }); const f = drawFig(c2);
+    A.q.setTransform(g.getTransform()); const c2 = Object.assign({}, c, { g: A.q }); c2.fig = (w, o) => ART.fig(c2, w, o || {});
+    const f = drawFig(c2);
     A.q.setTransform(1, 0, 0, 1, 0, 0);
     // the ghost: the figure washed pale
-    const ghostA = lerp(1, 0.22, k);
+    const ghostA = lerp(1, 0.25, k);
     // the ring: the silhouette spread by 7 px in 16 directions, minus the silhouette itself
     const S = scr(2, g); S.q.drawImage(A.cv, 0, 0); S.q.globalCompositeOperation = 'source-in'; S.q.fillStyle = '#5B4A86'; S.q.fillRect(0, 0, S.cv.width, S.cv.height);
     for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; B.q.drawImage(S.cv, Math.cos(a) * 8, Math.sin(a) * 8); }
@@ -180,8 +191,8 @@
     if (!dotPat) { const p = FILM.makeCanvas(26, 26), pq = p.getContext('2d'); pq.fillStyle = '#000'; pq.beginPath(); pq.arc(13, 13, 7.5, 0, TAU); pq.fill(); dotPat = p; }
     B.q.globalCompositeOperation = 'destination-in'; B.q.fillStyle = B.q.createPattern(dotPat, 'repeat'); B.q.fillRect(0, 0, B.cv.width, B.cv.height);
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalAlpha = ghostA; g.drawImage(A.cv, 0, 0);
-    if (k > 0) { g.globalAlpha = 0.85 * k; g.globalCompositeOperation = 'source-atop'; g.fillStyle = '#FBF6FF'; g.restore(); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = k; g.drawImage(B.cv, 0, 0); }
+    g.globalAlpha *= ghostA; g.drawImage(A.cv, 0, 0);
+    g.globalAlpha = k; g.drawImage(B.cv, 0, 0);
     g.restore(); return f;
   }
   // Fear inside the tracksuit: the zip opens down the chest (k 0..1) on a dark lavender gap, Fear peeking out of it
@@ -200,7 +211,8 @@
   MON.monday = function (c, o) {
     o = Object.assign({ face: 1, s: 1 }, o || {}); const t = c.t, g = c.g, kit = castHas('monday_you');
     const glow = o.glow == null ? 1 : clamp(o.glow, 0, 1), dotted = clamp(o.dotted || 0, 0, 1), unzip = clamp(o.unzip || 0, 0, 1);
-    const kitGlow = kit && MON.optHas('glow'), kitDot = kit && MON.optHas('dotted'), kitUnzip = kit && MON.optHas('unzip');
+    const kitGlow = kit && (MON.optHas('glow') || MON.figOptHas('monday_you', 'glow', 1)), kitDot = kit && (MON.optHas('dotted') || MON.figOptHas('monday_you', 'dotted', 1)),
+      kitUnzip = kit && (MON.optHas('unzip') || MON.figOptHas('monday_you', 'unzip', 1));
     if (!kit) stood('monday_you (stand-in: the hero in gold, headband, glint, rim light)');
     if (!kitGlow) rimGlow(g, o.x + (o.dx || 0), o.y + (o.dy || 0), o.s, glow * (1 - dotted));
     const fo = Object.assign({}, o); delete fo.glow; delete fo.dotted; delete fo.unzip; delete fo.fearWave;

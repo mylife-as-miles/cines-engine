@@ -66,7 +66,7 @@ your entire life starts next monday, starts next monday, i will start next monda
     than 15.3 characters a second;
   - the brain's lines ("Today is not a real Monday. The week has already started badly." and "Let's do next
     Monday.") and Monday you's "Finally." in quotation marks;
-  - British spelling ("colour-coded", "pyjamas"), and numbers to ten in words ("wakes up at five", "ten pages",
+  - US spelling ("color-coded", "pajamas"), and numbers to ten in words ("wakes up at five", "ten pages",
     "ten minutes"); "14 domain names" and "40 videos" stay figures.
 
   `publish/captions.txt` is the plain transcript, one caption a line (" / " marks a line break), and the source

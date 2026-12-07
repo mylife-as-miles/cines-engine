@@ -7988,12 +7988,12 @@
   // SETS.arrivalsHallFront: the nearest pair of rope posts (for people standing behind the ropes).
   const AH = { FY: 700, HY: 420, wall: '#F6E3C5', wallSh: '#E9C99D', base: '#3A8594', baseSh: '#2F7280', floor: '#EFD4AC', floorLine: '#D9BA8C', floorSh: '#CFA978',
     pillar: '#EAD2AD', pillarSh: '#D9BA90', glass: '#CFE8E6', glassSh: '#B5D8D6', frame: '#3A8594', frameSh: '#2F7280', cloth: '#FFFDF6', clothSh: '#EFE6D6',
-    door: { x0: 800, x1: 1120, top: 290 }, table: { x0: 1316, x1: 1884, top: 612, front: 640, bot: 884 }, board: { x: 960, y: 142, s: 0.4 } };
+    door: { x0: 800, x1: 1120, top: 322 }, table: { x0: 1270, x1: 1880, top: 612, front: 640, bot: 884 }, board: { x: 960, y: 140, s: 0.38 } };
   const ahS = (y) => (y - AH.HY) / 580;                                   // figure scale at floor y
   const ahHW = (y) => 104 * (y - AH.HY) / (AH.FY - AH.HY);               // the carpet's half width at floor y
   const AH_POSTS = [712, 792, 900, 1040];
   const AH_ITEMS = ['notebook', 'gymClothes', 'domains', 'ringLight', 'calendar'];
-  function ahItemX(i) { return 1384 + i * 108; }
+  function ahItemX(i) { return AH.table.x0 + 61 + i * 122; }
   function ahWindow(g, x0, y0, w, h, seed, tower) {
     clipDo(g, () => rectP(g, x0, y0, w, h), () => {
       sky(g, x0, y0, w, h, 'day', seed);
@@ -8059,12 +8059,12 @@
     line(g, 0, FY, W, FY, LW.arch);
     // the banner
     if (o.banner !== false) {
-      const text = o.banner == null ? 'WELCOME' : String(o.banner); g.font = font(1000, 76); spaced(g, 8); const tw = g.measureText(text).width; spaced(g, 0);
-      const bw = Math.max(420, tw + 100), bx = 1545 - bw / 2, by = 64;
-      g.beginPath(); g.moveTo(1290, 40); g.quadraticCurveTo(1545, 72, 1800, 40); g.lineWidth = 4; g.strokeStyle = '#7A6A50'; g.stroke();
+      const text = o.banner == null ? 'WELCOME' : String(o.banner); g.font = font(1000, 68); spaced(g, 6); const tw = g.measureText(text).width; spaced(g, 0);
+      const bw = Math.max(380, tw + 70), bx = Math.max(1312, Math.min(1832 - bw, 1572 - bw / 2)), by = 56;
+      g.beginPath(); g.moveTo(1300, 30); g.quadraticCurveTo(bx + bw / 2, 66, 1844, 30); g.lineWidth = 4; g.strokeStyle = '#7A6A50'; g.stroke();
       shape(g, () => { g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + bw, by); g.lineTo(bx + bw, by + 110); g.lineTo(bx + bw - 30, by + 96); g.lineTo(bx + 30, by + 96); g.lineTo(bx, by + 110); g.closePath(); }, NM.carpet, LW.small, NM.carpetSh, () => rectP(g, bx, by + 80, bw, 40));
       rectP(g, bx + 10, by + 10, bw - 20, 72); paint(g, null, 3, NM.gold);
-      spaced(g, 8); ycText(g, text, bx + bw / 2 + 4, by + 48, 76, 1000, '#FFF4E0'); spaced(g, 0);
+      spaced(g, 6); ycText(g, text, bx + bw / 2 + 3, by + 47, 68, 1000, '#FFF4E0'); spaced(g, 0);
     }
     ahTable(g);
   }
@@ -8113,7 +8113,7 @@
       const items = o.items, kinds = o.itemKinds || AH_ITEMS;
       if (items != null && items !== false) for (let i = 0; i < 5; i++) { const k = Array.isArray(items) ? (items[i] || 0) : clamp(items - i); if (k > 0) tableItem(g2, kinds[i], ahItemX(i), 626, 0.8, { k, time }); }
       const dim = clamp(o.dim || 0), sp = o.spot;
-      if (dim > 0) { g2.save(); g2.fillStyle = 'rgba(40,24,40,' + (0.55 * dim).toFixed(3) + ')'; if (sp && sp.k > 0) { const sy = sp.y || 1000, rr = (sp.r || 230) * ahS(sy); g2.beginPath(); g2.rect(0, 0, W, H); g2.moveTo((sp.x || 960) - rr * 0.4, -10); g2.lineTo((sp.x || 960) + rr * 0.4, -10); g2.lineTo((sp.x || 960) + rr, sy); g2.lineTo((sp.x || 960) - rr, sy); g2.closePath(); g2.fill('evenodd'); } else g2.fillRect(0, 0, W, H); g2.restore(); }
+      if (dim > 0) { g2.save(); g2.fillStyle = 'rgba(40,24,40,' + (0.55 * dim).toFixed(3) + ')'; g2.beginPath(); g2.rect(0, 0, W, H); if (sp && sp.k > 0) { const sy = sp.y || 1000; conePath(g2, sp.x == null ? 960 : sp.x, sy, (sp.r || 230) * ahS(sy), true); } g2.fill('evenodd'); g2.restore(); }
       if (sp && sp.k > 0) spotCone(g2, sp.x == null ? 960 : sp.x, sp.y || 1000, (sp.r || 230) * ahS(sp.y || 1000), clamp(sp.k));
     });
     return result(xf, ahAnchors(), 1000, AH.FY, { tint: o.dim > 0.3 ? mix('#FFFFFF', '#9A8AA8', clamp(o.dim)) : null });
@@ -8124,10 +8124,13 @@
     return result(xf, ahAnchors(), 1000, AH.FY);
   };
   // a spotlight from above onto a floor point (x, y), pool radius r, k 0..1 (screen-lit; draws in the current transform)
+  function conePath(g, x, y, r, add) {   // a light cone from the top edge to an elliptical pool at (x, y)
+    if (!add) g.beginPath(); g.moveTo(x - r * 0.4, -20); g.lineTo(x + r * 0.4, -20); g.lineTo(x + r, y); g.ellipse(x, y, r, r * 0.26, 0, 0, Math.PI); g.closePath();
+  }
   function spotCone(g, x, y, r, k) {
     g.save(); g.globalCompositeOperation = 'screen';
     const gr = g.createLinearGradient(0, -20, 0, y); gr.addColorStop(0, 'rgba(255,246,214,' + (0.55 * k).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,246,214,' + (0.22 * k).toFixed(3) + ')');
-    polyP(g, [x - r * 0.4, -20, x + r * 0.4, -20, x + r, y, x - r, y]); g.fillStyle = gr; g.fill(); g.restore();
+    conePath(g, x, y, r); g.fillStyle = gr; g.fill(); g.restore();
     softEll(g, x, y, r * 1.05, r * 0.26, 'rgba(255,246,214,' + (0.6 * k).toFixed(3) + ')');
   }
   SETS.spotCone = (g, x, y, r, k) => { refresh(); spotCone(g, x, y, r, k == null ? 1 : k); };

@@ -41,7 +41,7 @@ The thumbnail, "the board":
   outline. No row label: the title already says Monday, and the status is the joke.
 - **Background:** a warm orange and gold sunburst, the arrivals hall's red carpet running from the bottom edge
   to the board.
-- **"You,"** big at left of centre, is on the carpet in pyjamas with one sock, a bowl of cereal in one hand and
+- **"You,"** big at left of center, is on the carpet in pajamas with one sock, a bowl of cereal in one hand and
   a spoon in his mouth. He shrugs at the viewer with the biggest guilty grin he has, eyebrows up: caught, and
   not sorry.
 - **Behind him,** the welcome table is laid and waiting: the new notebook, the gym clothes, the ring light, and
@@ -55,10 +55,10 @@ Why it works: the title is the plan, and the poster is how the plan always goes.
 The thumbnail, "the calm brain":
 - **The words at the top:** **TODAY DOESN'T COUNT**, in heavy outlined Nunito, cream with a dark outline.
 - **Background:** a soft dawn sunburst, deep teal at the edges warming to orange behind the brain.
-- **The brain,** drawn big for once at left of centre, in his cardigan, eyes half-lidded, a small serene smile.
+- **The brain,** drawn big for once at left of center, in his cardigan, eyes half-lidded, a small serene smile.
   He sips tea from his mug with one hand and, with the other, calmly pulls the duvet up over you: the most
   reasonable villain in the world.
-- **"You,"** under the duvet at right of centre, peeks out with one eye, guiltily relieved.
+- **"You,"** under the duvet at right of center, peeks out with one eye, guiltily relieved.
 - **The alarm clock** (`alarmClock` with its face) rings at 5:00 on the bedside table, shaking, its face
   outraged, and nobody looks at it.
 - **The bottom-right corner** is plain duvet.
@@ -73,7 +73,7 @@ The thumbnail, "Monday you":
 - **The words at the top:** **100% IMAGINARY**, heavy outlined, cream on a gold outline that is darker than
   Monday you's gold, so it reads as a label, not a highlight.
 - **Background:** a gold and orange sunburst with a spotlight cone, as on the theatre stage (0:22).
-- **Monday you,** big at centre in his `strike` pose, a gleaming grin, the glint on his head, his gold rim light
+- **Monday you,** big at center in his `strike` pose, a gleaming grin, the glint on his head, his gold rim light
   on, is half drawn: from the waist down he is the dotted outline of the IMAGINARY gag (0:37), with nothing
   inside.
 - **"You,"** small at the left in the teal hoodie, gazes up at him with the marker still in your hand, starstruck:
