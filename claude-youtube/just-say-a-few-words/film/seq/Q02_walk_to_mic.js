@@ -118,14 +118,14 @@
           c.camera({ x: 960, y: 540, zoom: 1.0 });
           FW.guests(c, { all: { expr: 'flat', look: [0, 0.1] }, you: false, speaker: { pose: 'hold_mic', tremble: 1 }, plate: { steam: 0.85 },
             between: (row) => { if (row === 'mid') FW.prop(c.g, 'cricket', 1010, 498, 0.5, { t, time: t }); } });
-          FW.card(c, 'tumbleweed', { x: lerp(-200, 2100, u), y: 900 - Math.abs(Math.sin(t * 5)) * 60, scale: 0.9, rot: t * 5, k: 1 });
+          FW.card(c, 'tumbleweed', { roll: u, y: 930, scale: 0.9, k: 1, time: t });
         } },
       { at: T.left, name: '"The brain has left the building.": the brain walks out through the EXIT door with his mug; it swings shut', in: 'cut',
         draw(c) {
           const t = c.t, B = FW.HEAD.brain, w = seg(t, T.left, T.building + 0.1, 'inOutSine'), gone = seg(t, T.building + 0.05, T.building + 0.35);
           const open = seg(t, T.building - 0.45, T.building - 0.1) * (1 - seg(t, T.building + 0.35, T.building + 0.55, 'inCubic'));
           c.camera({ x: 900, y: 560, zoom: 1.0 });
-          FW.headRoom(c, { door: open });
+          FW.headRoom(c, { door: open, slam: seg(t, T.building + 0.5, T.building + 1.2) });
           if (gone < 1) { c.g.save(); c.g.globalAlpha *= 1 - gone; FW.brain(c, { x: lerp(B.x, DOOR.x + 20, w), y: B.y - 10 * gone, s: B.s * (1 - 0.12 * gone), face: -1, pose: 'walk_out', hold: 'mug', walk: t * 2.2, expr: 'calm' }); c.g.restore(); }
           c.impact(T.building + 0.5, 0.3, 8);
         } },

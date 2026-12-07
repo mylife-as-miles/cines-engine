@@ -22,7 +22,7 @@
       S.cue('subscribe_press', T.subscribe + 0.1, { x: 1360, what: 'the subscribe sticker pressed' });
       S.cue('ding', T.subscribe + 0.3, { x: 1360 });
       S.cue('bell', T.know, { x: 700, what: 'the bell card rings' });
-      S.cue('pop', T.rescue, { x: 1280, what: 'the life ring beside it' });
+      S.cue('pop', T.rescue, { x: 1180, what: 'a small life ring hangs on the bell card' });
       FW.clockCues(S, { t0: T.okay, run: [[T.clock, T.next + 1.2]], what: 'still paused, then running again on "clock"' });
       S.cue('pause_click', T.clock, { x: FW.CLOCK.x, what: 'the clock un-pauses' });
     },
@@ -46,8 +46,8 @@
         draw(c) {
           const t = c.t;
           YC.ground(c, 'sky');
-          FW.card(c, 'bellRing', { x: 640, y: 520, scale: 1.0, k: seg(t, T.know - 0.3, T.know), time: t });
-          FW.card(c, 'lifeRing', { x: 1300, y: 520 + 8 * Math.sin(t * 1.5), scale: 0.78, k: seg(t, T.rescue, T.rescue + 0.35), time: t });
+          FW.card(c, 'bellRing', { x: 1180, y: 520, scale: 1.05, k: seg(t, T.then, T.then + 0.35), ring: seg(t, T.know - 0.1, T.know + 0.2) * (1 - seg(t, T.coming + 0.6, T.coming + 1.2)), buoy: t > T.rescue, time: t });
+          FW.you(c, { x: 480, y: 1000, s: 0.9, face: 1, pose: t > T.rescue ? 'thumbs_up' : 'point', expr: t > T.rescue ? 'happy' : 'hopeful', look: [0.6, -0.2], turn: 0.2, phase: t });
         } },
       { at: T.okay, name: '"Okay, back to the clock.": THE CLOCK swings in, still paused; on "clock" it un-pauses and whirrs down to 1:30', in: FW.WIPE,
         draw(c) {

@@ -175,6 +175,48 @@
      bigBlock {shrink | t, big, small}. typedLine {text, type | t}. heroBadge {text}. stepStone {label}. trap {snap | shut, bait}. dayPage
      {day, tag ('(not real)')}. labelTag {text ('LAZY'), cross}. (a | b: either key; the first is the engine's.)
      scales takes o.leftItem / o.rightItem (a notebook kind or a function (g, x, y)) on its pans.
+
+   JUST SAY A FEW WORDS additions (all backward compatible: every older set, prop and card draws pixel-identically, checked against the
+   previous kit; the wrapped partyHall, party, school, kitchen and notebookProp only change when a new option is passed). Details sit by
+   each piece, in the last section before the exports.
+   The running gag: SETS.speechClock(g, x, y, s, o) or (g, o): a round stage clock with a digital readout, o.secs (180 -> 0, shown m:ss),
+     a sweep, o.red (true or auto from 1:30 down; the sweep and digits go red), o.paused (a PAUSED plate swings under it; o.pausedLabel),
+     o.done (0:00, gold sweep, a bell on top rings with o.ring), o.k (swings in on its cable), o.time. Digits >= 120 px on screen.
+     -> {face, readout, bell}.
+   Sets ({floorY, anchors, tint, ...}, o.cam as above; <name>Front where something stands in front of figures):
+     weddingHall  (also partyHall / party with o.wedding) o.view 'front' (from the back of the room: the flower arch, the head table on a
+               riser, the three-tier cake, the dance floor, the mic stand, round tables) | 'guests' (the reverse: seated guests' tables,
+               the doors); o.aisle 0..1 (front: the room stretches away for the dolly zoom, your end stays), o.mic false (no stand: you hold
+               it), o.cakeFace (true | 'unimpressed' | 'smile' | 'shock' | 'neutral'), o.cakeLook [x, y], o.dim 0..1, o.spot {x, y, r, k}, o.time.
+               Every table is drawn in the back layer. Anchors: each table T {x, y (top centre), rx, ry, s}, its seats TB (behind), TL, TR
+               (feet, seatDY 224: seat point = y - 224 s) and TPlate; front view also headSeat1/2 (= bride, groom), headTable, head, arch, cake,
+               mic (the stand's foot), micHead, speaker (where you stand to speak), mc, doors, start, left, center, right; aliases yourTable,
+               yourSeat, childTable, childSeat, backTableL/R, aisleNear, aisleFar. Guests view: yourTable, yourSeat(L/R), yourPlate, childTable,
+               childSeat, uncleSeat, backTableL/R, doors, waiterL/R, speaker, aisleNear, aisleFar, left, center, right. Anchors follow o.aisle.
+               result.aisleAt(u) (front: your walk from your table, 0, to the mic, 1), result.waiterAt(u) (guests: across the room).
+               weddingHallFront: nothing by default; o.rows (front 'mid' | 'near' | 'head'; guests 'far' | 'mid' | 'near') or o.tables: true
+               redraw those table fronts over seated figures; o.mic 'front' draws the set's stand in front of you.
+               SETS.weddingCake(g, x, y, s, {face, look, time}), SETS.micStand(g, x, y, s) alone.
+     desertRoad   a straight road to the horizon across flat sand, telegraph poles, dunes, a green sign (o.sign ['MIC', '40 KM'] or o.km) with
+               a mic glyph, a tiny mic stand at the vanishing point, heat shimmer and a mirage with o.time. Anchors near, mid, far, left, center,
+               right, sign {w, h}, signFoot, mic; result.roadAt(u, X) (u 0 near .. 1 far, for a trudge). desertRoadFront: nothing.
+     school    o.sepia (true | 0..1): the 2009 flashback, toned sepia (cached; the clock's hands too); returns sepia, tint. schoolFront too.
+               With sepia the wall clock moves left of the board (100, 250), off the teacher's head; o.clockX / o.clockY move it, o.clock
+               false hides it (class view, with or without sepia); anchors.clock follows.
+     SETS.sepiaWash(g, k, {rect, vignette}): tones everything drawn so far sepia; call it after a flashback's figures.
+     kitchen   o.sink (or view 'sink'; also kitchenSink / kitchenSinkFront): a fitted kitchen across an island with a sink of soapy water;
+               you stand behind the island, between kitchen and kitchenFront. kitchenFront {sink, splash 0..1, from, phone, time}: the phone
+               falls (0-0.32), splashes (a crown, drops, rings), sinks. Anchors you, phoneFrom, splash, sink, tap, left, center, right.
+   Props: notebookProp {kind: 'mic'} (a hand mic, sparkling: trap {bait: 'mic'} uses it).
+   Cards (SETS.<card>(g, x, y, scale, o); o.k is the entrance (0..1 in, 1..2 out) as on every card; each card's action has its own key;
+     titles >= 64 px, lines >= 48 px on screen): mistakeCard {n, label}. panicLabel {text, shake}. lifeRing {text ('RESCUE PLAN'), spin}.
+     photocopier {copies (pages out; default time * 1.6), label ('SPEECH')}. speechBubbleRow {n, ticked, text ('DITTO!'), count (4)}.
+     numberTag {n, text}. lyricBar {text, sung 0..1}. fewWords {n (3), cross 0..1, label}. endlessScroll {unroll 0..1, feed, speed, time}.
+     flashbackFrame(g, {year, wash}) (full frame, over the shot) -> inner. exitDoor {open 0..1, slam, sign} -> doorway, floor.
+     tumbleweed {roll 0..1, x0, x1, y, seed}. applauseMeter {level 0..1, label}. wordCounter {n (48), count 0..1, label}.
+     stopwatch {secs (counting up), total}. earlyBadge {text ('ENDED\nEARLY!')}. bulletCollapse {collapse 0..1, from ('10 POINTS'), to
+     ('1 POINT')}. nameTags {names (['NIA', 'LEO']), band ('THANK YOU')}. bellRing {ring 0..1, buoy}. basketPhone {wobble}. heartThump
+     {bpm, label}. Reused as they are: stepCard, subscribeButton, commentJar, weekCalendar, timer, pauseIcon, plain, trap.
    Sheets: src/SHEET_sets.html, src/SHEET_cards.html (?only=N: one panel at full size) -> frames/sets_sheet.jpg, frames/sets_cards.jpg. */
 (function (global) {
   'use strict';
@@ -2623,7 +2665,8 @@
     shape(g, () => rectP(g, 180, 536, 1020, 18), P.frame, LW.small, P.frameSh, () => rectP(g, 180, 546, 1020, 8));
     for (const [cx, c] of [[300, '#FFFFFF'], [330, '#F4BF54'], [360, '#FFFFFF']]) shape(g, () => rrP(g, cx, 526, 22, 9, 4), c, 1.6);
     shape(g, () => rrP(g, 1020, 514, 80, 24, 5), '#6E4A3A', LW.detail); shape(g, () => rectP(g, 1024, 532, 72, 8), '#F2EDE4', 1.4);
-    clockFaceRim(g, 690, 80, 46, '#A3ADB8', mix(P.wall, P.wallSh, 0.9));
+    const ck = o._clockAt === undefined ? [690, 80] : o._clockAt;   // (_clockAt: set only by the school wrapper; null: no clock)
+    if (ck) clockFaceRim(g, ck[0], ck[1], 46, '#A3ADB8', mix(P.wall, P.wallSh, 0.9));
     // a chart beside the board: coloured blocks, no letters
     shape(g, () => rectP(g, 1230, 200, 160, 220), '#FFFDF6', LW.small, '#EFE6D6', () => rectP(g, 1360, 200, 30, 220));
     for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { rrP(g, 1248 + c * 44, 220 + r * 48, 34, 36, 6); paint(g, ['#E5534B', '#F4BF54', '#7BAFE1', '#77CC81'][(r + c) % 4], 1.4); }
@@ -9438,13 +9481,15 @@
     softFill(g, 10, 'rgba(255,226,170,' + (0.8 * clamp(open || 0)).toFixed(3) + ')', () => rectP(g, x0 + w * 0.2, y0 + h * 0.1, w * 0.6, h * 0.9));
     const leaf = (lx, lw) => {
       shape(g, () => rectP(g, lx, y0, lw, h), WH.door, LW.small, WH.doorSh, () => rectP(g, lx + lw * 0.78, y0, lw * 0.22, h));
-      rectP(g, lx + lw * 0.16, y0 + h * 0.5, lw * 0.68, h * 0.38); paint(g, null, LW.detail, rgba(INK, 0.6));
-      ellP(g, lx + lw / 2, y0 + h * 0.26, lw * 0.26, lw * 0.26); paint(g, '#F6D9A4', LW.detail);
+      // two raised panels, no round windows: a seated head often sits in front of these doors, and a porthole over it reads as a hat
+      rectP(g, lx + lw * 0.16, y0 + h * 0.08, lw * 0.68, h * 0.5); paint(g, null, LW.detail, rgba(INK, 0.6));
+      rectP(g, lx + lw * 0.16, y0 + h * 0.65, lw * 0.68, h * 0.25); paint(g, null, LW.detail, rgba(INK, 0.6));
     };
     leaf(x0, w / 2);
     const k = clamp(open || 0), rw = w / 2 * (1 - 0.85 * k);
     if (rw > 2) leaf(x0 + w / 2, rw);
-    for (const hx of [x0 + w / 2 - w * 0.06, x0 + w / 2 + w * 0.06]) if (hx < x0 + w / 2 + rw) { rrP(g, hx - w * 0.015, y0 + h * 0.46, w * 0.03, h * 0.09, 3); paint(g, WH.gold, LW.detail); }
+    // swing doors: brass kick plates at the foot, no handles (a handle by the seam sits beside the head of whoever is seated in front)
+    for (const [lx, lw] of [[x0, w / 2], [x0 + w / 2, rw]]) if (lw > 2) { rectP(g, lx + lw * 0.08, y0 + h * 0.915, lw * 0.84, h * 0.055); paint(g, WH.gold, LW.detail); }
   }
   // ---------------------------------------------------------------- the cake: three tiers, piped borders, a cascade of flowers, an optional face
   // (x, y) = the bottom tier's base centre, s = scale (1: 300 units wide at the base). face: false | true | 'unimpressed' | 'smile' |
@@ -9723,6 +9768,8 @@
     if (dim > 0) { g2.save(); g2.fillStyle = 'rgba(40,24,40,' + (0.55 * dim).toFixed(3) + ')'; g2.beginPath(); g2.rect(-W, -H, 3 * W, 3 * H); if (sp && sp.k > 0) conePath(g2, sp.x == null ? 960 : sp.x, sp.y || 1000, (sp.r || 200) * clamp((sp.y - WH.HY) / WH.D, 0.2, 1.2), true); g2.fill('evenodd'); g2.restore(); }
     if (sp && sp.k > 0) spotCone(g2, sp.x == null ? 960 : sp.x, sp.y || 1000, (sp.r || 200) * clamp(((sp.y || 1000) - WH.HY) / WH.D, 0.2, 1.2), clamp(sp.k));
   }
+  // SETS.weddingHall(g, {view 'front' | 'guests', aisle 0..1, mic false, cakeFace, cakeLook, dim, spot, time, cam}): the options and every anchor
+  // are listed in the header (JUST SAY A FEW WORDS). Table anchors are the top's centre with rx, ry; seat anchors are the FEET (seatDY 224).
   SETS.weddingHall = function (g, o) {
     o = o || {}; refresh(); const xf = camXf(o.cam), view = o.view === 'guests' ? 'guests' : 'front', res = devRes(g, xf), mk = whKey(o);
     if (view === 'guests') {
@@ -9811,13 +9858,22 @@
   { const schoolOld = SETS.school, schoolFrontOld = SETS.schoolFront;
     const sepK = (o) => (o && o.sepia ? Math.round((o.sepia === true ? 1 : clamp(+o.sepia)) * 10) / 10 : 0);
     const TINT = '#D9C29E';
+    // the wall clock: (690, 80) as before, except with sepia, where it moves to the wall left of the board (SCH_CLOCK) so it never sits over
+    // the teacher's head (anchor teacher, x 700); the teacher's table stands below it, so no one stands under it. o.clockX / o.clockY move it
+    // (set px), o.clock false hides it (both in the class view, with or without sepia); anchors.clock follows.
+    const SCH_CLOCK = [100, 250];
     SETS.school = function (g, o) {
-      const k = sepK(o); if (!(k > 0)) return schoolOld(g, o);
+      const k = sepK(o), cls = !(o && (o.view === 'board' || o.view === 'stage'));
+      const moved = cls && o && (o.clockX != null || o.clockY != null || o.clock === false);
+      if (!(k > 0) && !moved) return schoolOld(g, o);
       const xf = camXf(o.cam);
-      if (o.view === 'board' || o.view === 'stage') { const r = schoolOld(g, o); live(g, xf, (g2) => fwTone(g2, k, 0, 0, W, H)); return Object.assign(r, { tint: TINT, sepia: k }); }
-      blit(g, xf, layer('school|class|' + (o.sky || 'day') + '|sepia' + k, devRes(g, xf), (lg) => { classStatic(lg, o); fwTone(lg, k, 0, 0, W, H); }));
-      live(g, xf, (g2) => { clockHands(g2, 690, 80, 46, o.clock != null ? o.clock : 10.4); clipDo(g2, () => ellP(g2, 690, 80, 50, 50), () => fwTone(g2, k, 630, 20, 120, 120)); });
-      return result(xf, classAnchors(), 985, SC.FY, { tint: TINT, sepia: k });
+      if (!cls) { const r = schoolOld(g, o); live(g, xf, (g2) => fwTone(g2, k, 0, 0, W, H)); return Object.assign(r, { tint: TINT, sepia: k }); }
+      const ck = o.clock === false ? null : [o.clockX != null ? +o.clockX : (k > 0 ? SCH_CLOCK[0] : 690), o.clockY != null ? +o.clockY : (k > 0 ? SCH_CLOCK[1] : 80)];
+      blit(g, xf, layer('school|class|' + (o.sky || 'day') + '|sepia' + k + '|' + (ck ? ck.join(',') : 'noclock'), devRes(g, xf),
+        (lg) => { classStatic(lg, Object.assign({}, o, { _clockAt: ck })); if (k > 0) fwTone(lg, k, 0, 0, W, H); }));
+      if (ck) live(g, xf, (g2) => { clockHands(g2, ck[0], ck[1], 46, o.clock != null ? o.clock : 10.4); if (k > 0) clipDo(g2, () => ellP(g2, ck[0], ck[1], 50, 50), () => fwTone(g2, k, ck[0] - 60, ck[1] - 60, 120, 120)); });
+      const A = classAnchors(); if (ck) A.clock = { x: ck[0], y: ck[1], s: 1, r: 46 }; else delete A.clock;
+      return result(xf, A, 985, SC.FY, k > 0 ? { tint: TINT, sepia: k } : {});
     };
     SETS.schoolFront = function (g, o) {
       const k = sepK(o); if (!(k > 0) || o.view === 'board' || o.view === 'stage') return schoolFrontOld(g, o);

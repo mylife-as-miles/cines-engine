@@ -84,6 +84,10 @@ async function posesSheet() {
   const T = 1.3, S = 0.5;
   const fig = (who, o) => POV.figure(g, who, Object.assign({ scale: S, shadow: SH, t: T }, o));
   const table = (x, fy, s) => { g.save(); g.globalAlpha = 0.45; g.fillStyle = '#C98B5B'; g.fillRect(x - 120 * s, fy - 300 * s, 240 * s, 300 * s); g.globalAlpha = 1; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 130 * s, fy - 300 * s); g.lineTo(x + 130 * s, fy - 300 * s); g.stroke(); g.restore(); };
+  // seated as the engine stages it: the table behind, the figure clipped at the table top
+  const atTable = (cx, fy, o) => { const ty = fy - 300 * S; g.fillStyle = '#DDB089'; g.fillRect(cx - 112, ty, 224, 300 * S);
+    g.save(); g.beginPath(); g.rect(cx - cw / 2, 0, cw, ty); g.clip(); fig('hero', Object.assign({ x: cx, y: fy }, o)); g.restore();
+    g.save(); g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 116, ty); g.lineTo(cx + 116, ty); g.stroke(); g.restore(); };
   g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 90);
   txt('JUST SAY A FEW WORDS  ·  POSES, HOLDINGS, PROPS', 40, 62, 40, INK, 900, 'left');
   txt('scale 0.5 · t = 1.3', W - 40, 60, 24, '#6B6B6B', 700, 'right');
@@ -105,9 +109,9 @@ async function posesSheet() {
   ]);
   // row 1: eating, the toast, the steps, the heart
   row(1, [
-    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'sit_eat', bite: 0, plate: true, steam: 1, expr: 'happy' }); table(cx, fy, S); lab(cx, fy + 62, 'sit_eat', 'bite 0, plate'); },
-    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'sit_eat', bite: 0.75, plate: true, steam: 0.33, expr: 'happy' }); table(cx, fy, S); lab(cx, fy + 62, 'sit_eat', 'bite 0.75'); },
-    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'sit_eat', bite: 1, plate: true, cold: true, expr: 'content' }); table(cx, fy, S); lab(cx, fy + 62, 'sit_eat', 'bite 1, cold'); },
+    (cx, fy) => { atTable(cx, fy, { pose: 'sit_eat', bite: 0, plate: true, steam: 1, expr: 'happy' }); lab(cx, fy + 62, 'sit_eat', 'bite 0, plate'); },
+    (cx, fy) => { atTable(cx, fy, { pose: 'sit_eat', bite: 0.75, plate: true, steam: 0.33, expr: 'happy' }); lab(cx, fy + 62, 'sit_eat', 'bite 0.75'); },
+    (cx, fy) => { atTable(cx, fy, { pose: 'sit_eat', bite: 1, plate: true, cold: true, expr: 'content' }); lab(cx, fy + 62, 'sit_eat', 'bite 1, cold'); },
     (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'raise_glass', expr: 'happy' }); lab(cx, fy + 62, 'raise_glass'); },
     (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'three_steps', n: 1, expr: 'happy' }); lab(cx, fy + 62, 'three_steps', 'n 1'); },
     (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'three_steps', n: 2, expr: 'happy' }); lab(cx, fy + 62, 'three_steps', 'n 2'); },

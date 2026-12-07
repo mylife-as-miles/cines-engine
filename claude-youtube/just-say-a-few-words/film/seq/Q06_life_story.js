@@ -92,7 +92,7 @@
       { at: T.saddest, name: '"the rice is getting cold and everyone is watching the rice, not you.": your plate at your empty seat, its steam thinning; every eye on it; then the camera pulls back to you at the mic', in: FW.WIPE,
         draw(c) {
           const t = c.t, back = seg(t, T.notYou - 0.15, T.notYou + 0.55, 'inOutCubic'), eyes = t > T.everyone + 0.1;
-          c.camera({ x: lerp(950, 960, back), y: lerp(470, 540, back), zoom: lerp(lerp(2.3, 2.6, seg(t, T.saddest, T.notYou)), 1.0, back) });
+          c.camera({ x: lerp(950, 960, back), y: lerp(450, 540, back), zoom: lerp(lerp(2.9, 3.3, seg(t, T.saddest, T.notYou)), 1.0, back) });
           FW.guests(c, { you: false, lookAt: eyes ? PLATE : null, all: { expr: eyes ? 'surprised' : 'tired' }, who: { child: { expr: eyes ? 'stare' : 'flat' } }, speaker: back > 0 ? { pose: 'hold_mic', tremble: 0.6 } : null });
         } },
     ],

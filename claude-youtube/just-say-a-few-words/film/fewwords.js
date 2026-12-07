@@ -214,7 +214,7 @@
       if (f.A && card) FW.heldCard(g, f.A.handR[0] + (o.face || 1) * 30 * s, f.A.handR[1] - 120 * s, 0.62 * s, card, t);
       return f;
     }
-    if (pose === 'hold_card') fo.card = card && card.blank > 0.5 ? '' : ((card && card.label) || 'OPENING');
+    fo.t = t; if (pose === 'hold_card') { fo.card = (card && card.label) || 'OPENING'; fo.blank = (card && card.blank) || 0; }
     if (pose === 'walk_out' && !brainPoseHas('walk_out')) {
       stood('brain pose walk_out (stand-in)'); fo.pose = 'stand'; if (fo.hold === undefined) fo.hold = 'mug';
       const ph = (o.walk != null ? o.walk : t * 2.2) * Math.PI; const bob = Math.abs(Math.sin(ph)) * 16 * s, tilt = Math.sin(ph) * 0.06;
@@ -328,7 +328,7 @@
   // a figure seated on a seat anchor (its feet; the seat seatDY * s above), facing as the anchor says
   FW.sitAt = function (c, role, a, o) {
     o = Object.assign({}, o || {}); const view = a.view === 'side' ? 'side' : 'front';
-    return FW.fig(c, role, Object.assign({ x: a.x, y: a.y, s: a.s, face: a.facing || 1, seated: view, seatAt: { x: a.x, y: a.y - (a.seatDY || 224) * a.s } }, o));
+    return FW.fig(c, role, Object.assign({ x: a.x, y: a.y, s: a.s, face: a.facing || 1, seated: view, seat: a.seatDY || 224, tableY: 320, seatAt: { x: a.x, y: a.y - (a.seatDY || 224) * a.s } }, o));
   };
   // everyone's options for one guest: o.all (fn(role, a) or an object), o.lookAt (a point or fn(role, a)), then o.who[role]
   function guestOpts(o, role, a, t, i) {
@@ -349,7 +349,9 @@
         const role = seats[k]; if (!role) continue; const a = FW.an(c, k, 'guests'); if ((a.row || 'mid') !== row) continue;
         const go = role === 'you' ? Object.assign({ expr: 'happy' }, o.you || {}) : guestOpts(o, role, a, t, i++);
         // you rising from your seat (o.you.rise 0..1): drawn standing, lowered behind the table until you are up
-        if (role === 'you' && go.rise != null) { const rz = clamp(go.rise, 0, 1); out.figs.you = FW.fig(c, 'you', Object.assign({ x: a.x, y: a.y + (1 - ease.inOutSine(rz)) * 150 * a.s, s: a.s, face: 1, pose: 'stand_up' }, go)); }
+        if (role === 'you' && go.rise != null) { const rz = clamp(go.rise, 0, 1);
+          if (poseHas('stand_up')) out.figs.you = FW.fig(c, 'you', Object.assign({ x: a.x, y: a.y, s: a.s, face: 1, pose: 'stand_up', seat: a.seatDY || 224, tableY: 320, seatAt: { x: a.x, y: a.y - (a.seatDY || 224) * a.s } }, go, { rise: rz }));
+          else out.figs.you = FW.fig(c, 'you', Object.assign({ x: a.x, y: a.y + (1 - ease.inOutSine(rz)) * 150 * a.s, s: a.s, face: 1, pose: 'stand_up' }, go)); }
         else out.figs[role] = FW.sitAt(c, role, a, go);
       }
       c.setFront('weddingHall', { view: 'guests', rows: [row] });
@@ -453,7 +455,7 @@
       g.save(); ell(g, E.x, E.y, r, r); g.clip(); g.drawImage(FILM.cache('fw|head|view', q => { const fc = FW.fakeC(q, 0); FW.front(fc, { youAt: false, mc: false }); }), E.x - r * 1.9, E.y - r * 1.07, r * 3.8, r * 2.14);
       if (bl > 0.5) { g.fillStyle = '#F2CDB0'; g.fillRect(E.x - r, E.y - r, 2 * r, 2 * r); line(g, E.x - r, E.y + 10, E.x + r, E.y + 10, 5); } g.restore();
       ell(g, E.x, E.y, r, r); g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 16; g.strokeStyle = '#FFFFFF'; g.stroke(); }
-    const D = FW.HEAD.door; FW.card(c, 'exitDoor', { x: D.x, y: D.y, scale: 0.95, k: 1, open: o.door || 0, time: t });
+    const D = FW.HEAD.door; FW.card(c, 'exitDoor', { x: D.x, y: D.y, scale: 0.95, k: 1, open: o.door || 0, slam: o.slam || 0, time: t });
     return FW.HEAD;
   };
   // the hall softened behind cards: the room from the dance floor with its guests, blurred and veiled (cached)
@@ -689,9 +691,9 @@
     if (k <= 0) return; o = o || {}; const g = c.g, w0 = o.w0 || 80, w1 = o.w1 || 300, top = o.top == null ? -400 : o.top;
     if (o.dark) { g.save(); g.fillStyle = `rgba(20,16,30,${o.dark * k})`; g.beginPath(); g.rect(-3000, -3000, 8000, 8000); g.moveTo(x - w0, top); g.lineTo(x - w1, y); g.ellipse(x, y, w1, 50, 0, Math.PI, 0, true); g.lineTo(x + w0, top); g.closePath(); g.fill('evenodd'); g.restore(); }
     g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = k;
-    const gr = g.createLinearGradient(0, top, 0, y); gr.addColorStop(0, 'rgba(255,244,210,0.75)'); gr.addColorStop(1, 'rgba(255,244,210,0.25)');
+    const gr = g.createLinearGradient(0, top, 0, y); gr.addColorStop(0, 'rgba(255,244,210,0.42)'); gr.addColorStop(1, 'rgba(255,244,210,0.1)');
     g.fillStyle = gr; g.beginPath(); g.moveTo(x - w0, top); g.lineTo(x + w0, top); g.lineTo(x + w1, y); g.lineTo(x - w1, y); g.closePath(); g.fill();
-    ell(g, x, y, w1, 50); g.fillStyle = 'rgba(255,240,200,0.6)'; g.fill(); g.restore();
+    ell(g, x, y, w1, 50); g.fillStyle = 'rgba(255,240,200,0.35)'; g.fill(); g.restore();
   };
   // a context for drawing a whole scene into a cache canvas (blurred backdrops, the eye windows)
   FW.fakeC = function (q, t) { const fc = { g: q, t: t || 0, lt: 0, st: 0, sets: {}, after: [], _cam: null, shot: { at: 0 } }; fc.fig = (w, o) => ART.fig(fc, w, o || {}); fc.set = (n, o) => ART.set(fc, n, o || {}); fc.setFront = (n, o) => ART.setFront(fc, n, o || {}); fc.anchor = (s, n, fb) => ART.anchor(s, n, fb, fc); fc.camera = () => { }; fc.reset = () => { }; fc.screen = () => { }; return fc; };

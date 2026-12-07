@@ -172,7 +172,28 @@
    Props: POV.alarmClock(g, x, y, {time '5:00', ring 0..1, t, face (eyes that look: look, blink, expr wide|stare|smug|shut), s}) returns
      {center, eyes, top}; ringLight {stand desk|tripod|none, on}; gymClothes; shoebox {open 0..1, shoes}; trainers {c, single}; suitcase
      {anchor 'handle', handle, c, band, tag} returns {grip, wheels}; cereal {spoon}; teaspoon; leaf {t: it flutters}; cricket {chirp, t};
-     marker {c, cap}; tallGlass {level}. (x, y) for each is described where it is defined. */
+     marker {c, cap}; tallGlass {level}. (x, y) for each is described where it is defined.
+
+   JUST SAY A FEW WORDS additions (all additive; every figure, pose and prop above renders pixel-identically; see src/SHEET_wedding.html
+   and its ?poses mode):
+   The wedding looks: a role id in CAST (POV.ROLES; POV.FEATURES.wedding maps face -> role): mc = boss (tux, bow tie), bride = sis (ivory
+     gown, veil, pearl comb), groom = coworker (navy suit, peach tie, boutonniere), uncle = dad (grey suit), waiter = stranger (waistcoat,
+     bow tie), speaker1..4 = friend, aunt, cousin, mum (smart clothes); the same as outfit 'wedding' on the face ('boss.wedding').
+     New faces: child (about five: mustard waistcoat, bow tie, shorts; expr 'stare' wide and unblinking; holding 'spoon' is a teaspoon, held by
+     default; pose 'wave' moves it to the other hand; spoon: false for none) and teacher (sage cardigan, chalk; the 2009 flashback).
+   poses (x, y = the feet on the floor unless said): stand_up {rise 0..1, seat, tableY, view 'side'} (the feet stay planted), jelly {wob, t},
+     hold_mic {micStand: the stand drawn under the mic}, mic_talk (t), trudge (phase; a water bottle), sit_eat {bite 0..1, seat/seatAt as
+     'sit', plate (draws plateRice), plateAt, steam, cold, tableY} (the fork goes from the rice to the mouth), raise_glass, three_steps {n 1..3},
+     heart_pound (any pose takes heart: 0..1 and bpm). Crowd poses: clap (the existing pose), laugh, cheer, mouth_along (t), turn_head {look
+     [x, y] or lookAt}, check_watch, yawn, lean_forward (lean_in stays the door-frame lean), chalkboard (the teacher).
+   holding: clap, laugh, cheer, mouth_along, check_watch, yawn (the crowd poses' arms and face over another pose, e.g. 'sit'), tray (three
+     flutes), bouquet, teaspoon, chalk, glass, mic, mic_both, water_bottle. Brain poses: hold_card {card
+     (label, default 'OPENING'), blank 0..1 (the card flips blank)} and walk_out (his mug; phase or t).
+   expr: stare, laugh, cheer, yawn, aghast, blank, bored, unimpressed, nervous, relieved, proud_soft, panic, content, impatient, rapt.
+     hands: one, three.  anchors (when drawn): mic, fork, glass, plate, bottle, tray, and tool (the fork's tines, the mic's head).
+   Props: mic (the grip; head up), micStand {h, mic, ma} (the foot) returns {clip, mic, base}, plateRice {steam 0..1, cold, frost, t} (the
+     plate's centre), fork {rice} (the grip; tines up), tray {items, t} (its underside), glassRaise {level, t} (the stem grip), waterBottle,
+     phoneSplash {k 0..1, water, t}, watch, chalk, bouquet, cueCard {text, blank, thumb}. */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
@@ -4736,7 +4757,7 @@
       const leg = (sg, s) => ({ a: sg * 0.03 - sg * 0.13 * w * s, k: -sg * 0.32 * w * s });
       return { stance: 'front', ground: true, lean: 0.04 * sb * w, head: { tilt: -0.06 * sb * w }, sweat: 0.7 * w, fwJelly: w,
         legL: leg(-1, sL), legR: leg(1, sR),
-        armL: { a: -0.85 - 0.14 * sb * w, e: -1.3 + 0.18 * sL * w, hand: 'open', flip: 1 }, armR: { a: 0.85 + 0.14 * Math.sin(t * 6.3 + 1.4) * w, e: 1.3 - 0.18 * sR * w, hand: 'open', flip: -1 } };
+        armL: { a: -0.42 - 0.1 * sb * w, e: -1.85 + 0.16 * sL * w, hand: 'open', flip: 1 }, armR: { a: 0.42 + 0.1 * Math.sin(t * 6.3 + 1.4) * w, e: 1.85 - 0.16 * sR * w, hand: 'open', flip: -1 } };
     },
     // both hands round a hand mic held up under the chin (opts.micStand: its stand under it, the mic in its clip)
     hold_mic: o => { const a = -0.15, ms = 1.1, G = [22, -182], G2 = [G[0] - Math.sin(a) * 42 * ms, G[1] + Math.cos(a) * 42 * ms];
@@ -4762,12 +4783,14 @@
     // default 300); the mouth opens for the fork
     sit_eat: o => {
       const b = clamp(o.bite == null ? 0 : +o.bite, 0, 1), e = smooth01(b), base = POSES.sit(Object.assign({}, o, { view: o.view || 'front' })), seat = o.seat == null ? 200 : +o.seat;
-      const pa = o.plateAt || [20, seat + 24 - (o.tableY != null ? +o.tableY : 300) + 16];   // on the table top, just in front
-      const wr = [lerp(pa[0] + 24, 36, e), lerp(pa[1] - 12, -238, e)], open = b > 0.55 && b < 0.98;
+      const tT = seat + 24 - (o.tableY != null ? +o.tableY : 300), pa = o.plateAt || [20, tT - 16];   // the plate's centre, resting on the table top
+      // the fist rides on the fork's grip: at bite 0 the elbow at the side, the forearm toward us (foreshortened), the tines in the rice;
+      // at bite 1 the tines at the mouth, the fork turning over toward the face on the way up
+      const th = lerp(4.12, TAU - 0.45, e), q = rot([0, -70 * 0.95], TAU - 0.45), G = lerp2([pa[0] + 60, pa[1] - 43], [-q[0], -316 - q[1]], e), fr = lerp(0.55, 0.92, e), open = b > 0.55 && b < 0.98;
       return Object.assign(base, { head: { nod: 0.3 * (1 - e) - 0.05 * e, tilt: 0.04 * e }, face: open ? { mouth: { k: 'o', w: 0.075, h: 0.1 } } : undefined,
-        armL: { ik: [-74, pa[1] - 6], bend: 1, ul: 0.9, hand: 'flat', flip: 1, hrot: 0.35 }, armR: { ik: wr, bend: -1, ul: 0.9, fl: 0.92, hand: 'fist', flip: -1, hrot: 0.1 },
-        prop: { k: 'fork', hand: 'R', along: 16, align: true, a: 0, s: 0.95, rice: b > 0.08 && b < 0.97, tipLen: 70 },
-        prop2: o.plate ? { k: 'plateRice', at: [pa[0], pa[1] + 8], s: 0.62, steam: o.steam, cold: o.cold, frost: o.frost, t: o.t } : undefined });
+        armL: { ik: [-72, pa[1] - 8], bend: 1, ul: 0.9, hand: 'flat', flip: 1, hrot: 0.35 }, armR: { ik: fwGrip('R', G, -1, 0.9, fr, 0.1), bend: -1, ul: 0.9, fl: fr, hand: 'fist', flip: -1, hrot: 0.1 },
+        prop: { k: 'fork', at: G, a: th, s: 0.95, rice: b > 0.08 && b < 0.97, tipLen: 70 },
+        prop2: o.plate ? { k: 'plateRice', at: pa, s: 0.62, steam: o.steam, cold: o.cold, frost: o.frost, t: o.t } : undefined });
     },
     // a toast: the near hand raises a flute beside the head (t: a small bob)
     raise_glass: o => { const t = fwT(o), bob = 0.05 * Math.sin(t * 3.1);
@@ -4808,7 +4831,7 @@
     // the teacher writing on a board to her facing side, the chalk in her raised hand
     chalkboard: o => { const t = fwT(o), w = Math.sin(t * 5);
       return Object.assign({ stance: 'front', head: { turn: 0.5, tilt: -0.05 }, armL: STAND_ARML,
-        armR: { ik: [196 + 10 * w, -306 + 6 * Math.cos(t * 5)], bend: 1, hand: 'pinch', flip: 1, hrot: -0.3 }, prop: { k: 'chalk', hand: 'R', along: 26, a: 0.9, s: 1, over: true } }, STAND_LEGS); },
+        armR: { ik: [196 + 10 * w, -306 + 6 * Math.cos(t * 5)], bend: 1, hand: 'pinch', flip: 1, hrot: -0.3 }, prop: { k: 'chalk', hand: 'R', along: 42, align: true, a: 0.5, s: 1.3, over: true } }, STAND_LEGS); },
   });
   // ---- holdings: the waiter's tray, the bride's bouquet, the child's teaspoon, chalk; the crowd poses as arms over another pose
   const fwArms = (p, src) => { const o = {}; ['armL', 'armR', 'prop', 'face'].forEach(k => { if (src[k]) o[k] = src[k]; }); if (src.head) o.head = Object.assign({}, p.head, src.head); return o; };

@@ -96,9 +96,10 @@
         draw(c) {
           const t = c.t, f = seg(t, T.mistakes, T.mistakes + 0.5, 'outBack');
           FW.softHall(c, 0.4, 14);
-          for (let i = 0; i < 3; i++) {
-            const x = lerp(960, 520 + i * 440, f), y = lerp(540, 520 + Math.abs(i - 1) * 40, f) + 6 * Math.sin(t * 1.8 + i), rot = lerp(0, (i - 1) * 0.12, f);
-            FW.card(c, 'mistakeCard', { n: i + 1, x, y, rot, scale: 0.6, k: seg(t, T.three + 0.14, T.three + 0.5) });
+          // a staircase: the stack splits into three cards stepping down from the top left
+          for (let i = 2; i >= 0; i--) {
+            const x = lerp(960, 640 + i * 320, f), y = lerp(540, 290 + i * 250, f) + 6 * Math.sin(t * 1.8 + i), rot = lerp(0, (i - 1) * 0.05, f);
+            FW.card(c, 'mistakeCard', { n: i + 1, x, y, rot, scale: 0.56, k: seg(t, T.three + 0.14, T.three + 0.5) });
           }
         } },
       { at: T.andA, name: '"and a rescue plan you can use at any event": a life ring drops in; you, small, brighten and give a thumbs up', in: FW.WIPE,

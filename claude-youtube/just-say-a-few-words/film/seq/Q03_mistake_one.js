@@ -14,7 +14,7 @@
   };
   const YOU_LINE = FILM.span('the previous speaker', 'say', T.previous);
   const TICKS = [T.four, T.speakers, T.already, T.said];
-  const FOUR = [['friend', 330], ['aunt', 750], ['cousin', 1170], ['mum', 1590]];
+  const FOUR = [['friend', 405], ['aunt', 775], ['cousin', 1145], ['mum', 1515]];   // under the kit row's bubbles (gap 430 at scale 0.86)
 
   FILM.seq({
     id: 'Q03', title: 'Mistake one: copying', chapter: 'Mistakes one and two', from: T.mistake,
@@ -37,7 +37,7 @@
         draw(c) {
           const t = c.t;
           YC.ground(c, 'cream');
-          FW.card(c, 'photocopier', { x: 860, y: 520, scale: 1.05, k: 1, k2: Math.max(0, (t - T.copying - 0.2) * 2.4), time: t });
+          FW.card(c, 'photocopier', { x: 900, y: 540, scale: 1.0, k: 1, copies: Math.max(0, (t - T.copying - 0.2) * 2.4), time: t });
         } },
       { at: T.previous, name: '"The previous speaker said everything I wanted to say.": you at the mic (your mouth moves)', in: FW.WIPE,
         draw(c) {
@@ -49,7 +49,7 @@
           const t = c.t, tk = TICKS.reduce((a, tt) => a + seg(t, tt, tt + 0.25), 0);
           FW.softFront(c, 0.45, 14);
           FOUR.forEach(([role, x], i) => FW.fig(c, role, { x, y: 1010, s: 0.6, face: i < 2 ? 1 : -1, pose: 'hold_mic', expr: 'happy', phase: t + i, nod: 0.12 * Math.sin(t * 2.4 + i * 1.3) }));
-          FW.card(c, 'speechBubbleRow', { x: 960, y: 300, scale: 0.86, gap: 488, ticked: tk, k: seg(t, T.wow, T.wow + 0.35), time: t });
+          FW.card(c, 'speechBubbleRow', { x: 960, y: 300, scale: 0.86, ticked: tk, k: seg(t, T.wow, T.wow + 0.35), time: t });
         } },
       { at: T.fifthAt, name: '"You are the fifth.": a #5 tag swings onto you at the mic', in: 'cut',
         draw(c) {
@@ -62,7 +62,7 @@
           const t = c.t, m = 0.15 + 0.55 * Math.abs(Math.sin(t * 7.5)), along = t > T.crowd + 0.6;
           c.camera({ x: 960, y: 520, zoom: lerp(1.0, 1.1, seg(t, T.crowd, T.next)) });
           FW.guests(c, { you: false, all: { expr: along ? 'flat' : 'deadpan', mouth: along ? m : 0, look: [0, 0.05] }, who: { child: { expr: 'flat', mouth: along ? m : 0 } }, speaker: { pose: 'hold_mic' } });
-          c.screen(); FW.card(c, 'lyricBar', { x: 820, y: 940, scale: 0.92, k: seg(t, T.crowd + 0.3, T.crowd + 0.7), k2: seg(t, T.mouthing - 0.3, T.next - 0.3), text: 'THE PREVIOUS SPEAKER SAID…', time: t }); c.reset();
+          c.screen(); FW.card(c, 'lyricBar', { x: 900, y: 930, scale: 0.84, k: seg(t, T.crowd + 0.3, T.crowd + 0.7), sung: seg(t, T.mouthing - 0.3, T.next - 0.3), time: t }); c.reset();
         } },
     ],
   });
