@@ -426,10 +426,10 @@ def upright_lazy(G, bars, prog, v=1.0):
                    0.22 * v, roll=0.05, release=0.35, pan=-0.1)
 
 
-def upright_steady(G, bars, prog, v=1.0, rh=True):
+def upright_steady(G, bars, prog, v=1.0, rh=True, lh=True):
     """Sincere: a soft pulse of eighths in the right hand, the bass note held in the left."""
     for b in bars:
-        for st in (0, 8):
+        for st in ((0, 8) if lh else ()):
             c = chord_at(prog, b, st)
             s('piano_upright', G.t(b, st), 7.5 * G.st, root(c, 'Eb2', 'D3'), 0.30 * v, release=0.4, pan=-0.08)
         if rh:
@@ -792,9 +792,10 @@ for b in range(S7b.n):
         c = chord_at(P7b, b, st)
         rolled('piano', S7b.t(b, st), S7b.bar / 2 + 0.2, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Bb4')[:3],
                min(0.36, 0.22 + 0.04 * (2 * b + st / 8)), roll=0.04, release=0.5, send=0.28)
-        g('bass', ABASS, S7b.t(b, st), S7b.bar / 2 - 0.05, root(c), 56 + 4 * (2 * b + st / 8))
-    for st in range(0, 16, 4):
-        dr(S7b.t(b, st), SHAKER, 30 + 6 * b)
+    for st in range(0, 16, 2):
+        dr(S7b.t(b, st), SHAKER, (30 if st % 4 else 22) + 5 * b)
+# (no double bass here: earshot heard the build with it as a heavy hip-hop bass; the cello and the piano carry it)
+upright_steady(S7b, range(S7b.n), P7b, 0.7, lh=False)
 for k, n in enumerate(['Ab2', 'Bb2', 'C3', 'D3']):
     s('cello', S7b.t(0) + k * S7b.bar / 2, S7b.bar / 2 - 0.02, n, 0.3 + 0.04 * k, attack=0.2, release=0.4,
       gain_db=-3, pan=-0.2, send=0.25, lp_hz=2600)
@@ -810,7 +811,7 @@ P8 = ['Eb', 'Ab/Eb', 'Eb', 'Ab', 'Cm', 'Bb', ('Ab', 'Bb')]
 # the arrival on "The hero": a warm E-flat, the grand, the cello and the bass (no brass over the words)
 rolled('piano', HERO, S8.bar * 2, ['Eb2', 'Bb2', 'G3', 'Bb3', 'Eb4', 'G4'], 0.36, roll=0.035, release=1.0, send=0.3)
 s('cello', HERO, S8.bar * 2 - 0.1, 'Eb2', 0.42, attack=0.15, release=0.8, gain_db=-2, pan=-0.2, send=0.25, lp_hz=2600)
-g('bass', ABASS, HERO, S8.bar - 0.05, 'Eb2', 74, exact=True)
+g('bass', ABASS, HERO, S8.bar - 0.05, 'Eb2', 64, exact=True)
 g('bass', ABASS, S8.t(1), S8.bar - 0.05, 'Eb2', 76)
 rolled('piano', S8.t(1), S8.bar, ['Ab2', 'C3', 'Eb3', 'Ab3', 'C4'], 0.26, roll=0.04, release=0.8, send=0.3)
 dr(HERO, SPLASH, 40, exact=True)
