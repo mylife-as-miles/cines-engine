@@ -97,7 +97,7 @@ window.addEventListener('load', async () => {
     }],
     // ---- the split (Q07) and the softened room behind cards
     ['weddingHall {podium: true}', 'Q07 · lectern; grey, cold, dim', (g) => podium(g)],
-    ['the split, as staged', "Q07 · 'stories hold a room' leaning in | 'speeches' at the podium", (g) => {
+    ['the split, as staged', 'Q07 · stories lean in | speeches go grey', (g) => {
       g.fillStyle = '#E9CFA5'; g.fillRect(0, 0, 1920, 1080);
       const side = (rect, draw, rot) => { const [px, py, pw, ph] = rect, off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const og = off.getContext('2d'); og.lineCap = 'round'; og.lineJoin = 'round';
         draw(og); g.save(); g.translate(px + pw / 2, py + ph / 2); g.rotate(rot); g.translate(-pw / 2, -ph / 2);
