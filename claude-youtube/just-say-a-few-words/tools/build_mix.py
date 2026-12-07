@@ -2,8 +2,11 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy", "scipy", "soundfile", "pyloudnorm"]
 # ///
-"""Mix POV: Your Entire Life Starts Next Monday's soundtrack: the author's narration, the score composed in code and the
-effects, mastered for YouTube. (Your Mum Discovers WhatsApp's build_mix.py; new here:
+"""Mix POV: Someone Says Just Say a Few Words's soundtrack: the author's narration, the score composed in code and the
+effects, mastered for YouTube. (POV: Your Entire Life Starts Next Monday's build_mix.py; new here: an effect bed's
+xf_s sets its loop crossfade (the clock's tick bed loops a 4.0 s take of eight ticks with 5 ms, so the ticks stay 0.5 s
+apart across the seam; the default is 1 s, for washes like crickets) and right_offset 0.0 plays the same take on both
+sides. Monday's, new there:
 - a music bed with "score" (beds.music: {"score": "out/score.wav", "cover": "whole"}) plays the code score
   (tools/score_build.py) whole, from 0 s to the end, at level_db re the voice; the gaps between the cue sheet's music
   beds are not stop-downs (the score has its own, on the same words) and audio/score_plan.json is not needed;
@@ -547,7 +550,8 @@ def main():
         n = int(round((z - a) * SR))
         if n <= 0: continue
         off = int(len(y) * float(m.get('right_offset', 0.43)))
-        L = loop_window(y[:, None], 0, n, None, int(1.0 * SR))[:, 0]; R = loop_window(y[:, None], off, n, None, int(1.0 * SR))[:, 0]
+        bxf = int(float(m.get('xf_s', 1.0)) * SR)                     # the loop's crossfade (5 ms for the tick bed)
+        L = loop_window(y[:, None], 0, n, None, bxf)[:, 0]; R = L.copy() if off == 0 else loop_window(y[:, None], off, n, None, bxf)[:, 0]
         env = np.ones(n); nfi, nfo = min(n // 2, int(float(m.get('fi', 1.5)) * SR)), min(n // 2, int(float(m.get('fo', 1.0)) * SR))
         if nfi: env[:nfi] *= raised(nfi)
         if nfo: env[-nfo:] *= raised(nfo, False)

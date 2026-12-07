@@ -1,4 +1,4 @@
-"""Check every finished effect in audio/sfx/ (the library and I Told One Person's new ones) with earshot: a forced choice against what it must be and what it could be
+"""Check every finished effect in audio/sfx/ (the library and each episode's new ones) with earshot: a forced choice against what it must be and what it could be
 mistaken for, plus its z against earshot's own 322 descriptions. One earshot process (tools/ears.py), models load once.
 
   python3 tools/sfx_check.py [name ...]     -> audio/sfx/check.json  (names: check only those, merged into the file)
@@ -243,6 +243,22 @@ CHECKS = {
     'juggle': ('a few fast whooshes', ['wind', 'a helicopter', 'a fan', 'a car passing', 'a jet passing']),
     'tiny_hello': ('two soft kalimba notes', ['a doorbell', 'a notification chime', 'a phone ringing', 'a xylophone',
                    'a music box', 'a ukulele']),
+    # POV: Someone Says Just Say a Few Words
+    'clock_card': ('a heavy sign swinging down on a chain and clanking to a stop', ['a door closing', 'a gunshot', 'a car crash',
+                   'a cash register', 'an explosion']),
+    'clock_tick_loop': ('a clock ticking', ['footsteps', 'a woodpecker', 'typing on a keyboard', 'water dripping', 'a heartbeat']),
+    'clock_bell': ('a bell ding', ['a gong', 'glass breaking', 'a phone ringing', 'a car horn', 'a microwave beep']),
+    'mic_feedback': ('microphone feedback squeal', ['a whistle', 'a kettle whistling', 'a smoke alarm', 'a bird chirping', 'a dog whining']),
+    'chair_scrape': ('a chair scraping on a wooden floor', ['a door creaking', 'a fart', 'a cow mooing', 'footsteps', 'a car engine']),
+    'clap_crowd': ('a crowd applauding', ['rain', 'frying bacon', 'a crackling fire', 'a crowd cheering', 'static noise']),
+    'clap_loud': ('a crowd applauding', ['rain', 'frying bacon', 'a crackling fire', 'a crowd cheering', 'static noise']),
+    'crowd_laugh': ('a group of people laughing', ['a crowd cheering', 'people talking', 'a baby crying', 'people chanting', 'a dog barking']),
+    'cheer': ('a crowd cheering and whooping', ['applause', 'people laughing', 'people chanting', 'a crowd booing', 'wind']),
+    'door_shut': ('a door swinging shut with a latch click', ['a door slamming', 'a gunshot', 'a drum hit', 'a knock on a door', 'footsteps']),
+    'splash': ('a phone dropped into a sink of water, a splash', ['a toilet flushing', 'rain', 'a stone thrown into a pond',
+               'glass breaking', 'a gunshot']),
+    'photocopier': ('a photocopier making copies', ['a printer printing', 'a sewing machine', 'a train passing', 'a typewriter', 'a fax machine']),
+    'heart_pound': ('a heart pounding', ['footsteps', 'a drum', 'a knock on a door', 'a bass guitar', 'a heavy thud']),
 }
 
 

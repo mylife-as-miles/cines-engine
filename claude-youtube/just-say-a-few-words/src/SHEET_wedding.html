@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><title>Casting · Just Say a Few Words</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* POV: SOMEONE SAYS JUST SAY A FEW WORDS · CASTING SHEET (reference, labels allowed). 1920 x 1640.
+   Row 1: you (the series hero, unchanged), the MC, the bride, the groom, Uncle, the waiter, the teacher, at one scale (0.6).
+   Row 2: the four earlier speakers in their smart clothes, the child (staring; waving), the brain holding up his card.
+   Each wedding look is asked for by role id (POV.ROLES: 'mc', 'bride', ...) or as outfit 'wedding' on the face ('boss.wedding').
+   Rendered with: node tools/shoot.js src/SHEET_wedding.html <out.png> 1920 1640 900, then converted to frames/chars_wedding_sheet.jpg */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 1640;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const SH = '#E6E1D8', INK = '#1c1c1c', TEAL = '#3A8594', RED = '#C0504D', FONT = '"Nunito", "Inter", Arial, sans-serif';
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const tag = (s, x, y) => {   // a red tag (NEW: a new face; LOOK: a new look on a series face)
+    g.font = `900 20px ${FONT}`; const w = g.measureText(s).width + 20;
+    g.fillStyle = RED; g.beginPath(); g.roundRect(x - w / 2, y - 22, w, 30, 15); g.fill(); txt(s, x, y, 20, '#FFFFFF', 900);
+  };
+  const box = (x0, y0, w, h, fill) => { g.fillStyle = fill; g.fillRect(x0, y0, w, h); g.strokeStyle = '#E3DCCF'; g.lineWidth = 2; g.strokeRect(x0, y0, w, h); };
+  const fig = (who, o) => POV.figure(g, who, Object.assign({ scale: 0.6, shadow: SH, t: 1.3 }, o));
+
+  // ---- header
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 110);
+  txt('JUST SAY A FEW WORDS  ·  CASTING', 40, 70, 46, INK, 900, 'left');
+  txt('one scale (0.6) · NEW = new face · LOOK = wedding clothes on a series face', W - 40, 68, 24, '#6B6B6B', 700, 'right');
+
+  // ---- row 1: you and the wedding party
+  const r1 = 110, rh = 760, cw = W / 7, fy1 = r1 + rh - 120;
+  const row1 = [
+    ['YOU', 'hero · hoodie, unchanged', 'hero', { expr: 'neutral' }, ''],
+    ['THE MC', "mc = boss.wedding · tux", 'mc', { expr: 'neutral' }, 'LOOK'],
+    ['THE BRIDE', 'bride = sis.wedding · veil', 'bride', { expr: 'happy' }, 'LOOK'],
+    ['THE GROOM', 'groom = coworker.wedding', 'groom', { expr: 'happy' }, 'LOOK'],
+    ['UNCLE', 'uncle = dad.wedding · suit', 'uncle', { expr: 'neutral' }, 'LOOK'],
+    ['THE WAITER', 'waiter = stranger.wedding', 'waiter', { expr: 'neutral' }, 'LOOK'],
+    ['THE TEACHER', 'teacher · 2009 flashback', 'teacher', { expr: 'neutral' }, 'NEW'],
+  ];
+  row1.forEach(([role, note, who, o, t], i) => {
+    const x0 = i * cw, cx = x0 + cw / 2;
+    box(x0, r1, cw, rh, i % 2 ? '#FBF4E8' : '#FFFFFF');
+    fig(who, Object.assign({ x: cx, y: fy1 }, o));
+    txt(role, cx, r1 + 56, role.length > 10 ? 32 : 36, INK, 900);
+    if (t) tag(t, cx, r1 + 96);
+    txt(note, cx, r1 + rh - 50, 19, TEAL, 800);
+  });
+
+  // ---- row 2: the four earlier speakers, the child, the brain
+  const r2 = r1 + rh, rh2 = H - r2, fy2 = r2 + rh2 - 120, cw2 = W / 7;
+  const row2 = [
+    ['SPEAKER 1', 'speaker1 = friend.wedding', 'speaker1', { expr: 'neutral' }, 'LOOK'],
+    ['SPEAKER 2', 'speaker2 = aunt.wedding', 'speaker2', { expr: 'neutral' }, 'LOOK'],
+    ['SPEAKER 3', 'speaker3 = cousin.wedding', 'speaker3', { expr: 'neutral' }, 'LOOK'],
+    ['SPEAKER 4', 'speaker4 = mum.wedding', 'speaker4', { expr: 'neutral' }, 'LOOK'],
+    ['THE CHILD', "child · expr 'stare'", 'child', { expr: 'stare' }, 'NEW'],
+    ['THE CHILD', "child · pose 'wave'", 'child', { expr: 'happy', pose: 'wave', phase: 0.2 }, 'NEW'],
+    ['THE BRAIN', "brain · pose 'hold_card'", 'brain', { pose: 'hold_card' }, ''],
+  ];
+  row2.forEach(([role, note, who, o, t], i) => {
+    const x0 = i * cw2, cx = x0 + cw2 / 2 - (who === 'brain' ? 62 : 0);
+    box(x0, r2, cw2, rh2, i % 2 ? '#FFFFFF' : '#FBF4E8');
+    fig(who, Object.assign({ x: cx, y: fy2 }, o));
+    txt(role, x0 + cw2 / 2, r2 + 56, 36, INK, 900);
+    if (t) tag(t, x0 + cw2 / 2, r2 + 96);
+    txt(note, x0 + cw2 / 2, r2 + rh2 - 50, 19, TEAL, 800);
+  });
+  window.FRAME_READY = true;
+});
+</script>

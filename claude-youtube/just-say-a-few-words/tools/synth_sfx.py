@@ -166,6 +166,23 @@ zip_lock        the vault locking: its dial spun, two heavy bolts, a thump
 stare_sting, choir_ahh         General MIDI through fluidsynth (FluidR3_GM): a pizzicato "dum" and xylophone "tink"; choir aahs
 tiny_hello      three shy harp notes: Fear's wave
 
+New for POV: Someone Says Just Say a Few Words (`--fewwords` renders only these and merges them into plan.json; the
+score is in E-flat major, so the tonal ones are too):
+clock_card      THE CLOCK swinging in on its cable: a low whoosh, a chain rattle, a clunk with a bell ting (E-flat7, B-flat6),
+                a creak as it settles and two tuned wooden ticks (B-flat6, E-flat6)
+clock_tick_loop the clock's tick bed: One Too Many's tick and tock (CC0), 0.5 s apart, a seamless 4 s loop
+clock_bell      the soft bell at 0:00: one small bell on E-flat6
+mic_feedback    a microphone howl rising on E-flat7 after a mic bump
+chair_scrape    you standing up: One Too Many's chair2 (CC0), lowered 2 semitones
+clap_crowd      a wedding crowd applauding: ~90 single claps (earshot clap/hands) over earshot applause/audience
+clap_loud       "why is clapping so loud?": the same crowd with six close, hard claps in a big hall
+crowd_laugh     the room laughs: One Too Many's laugh_room2 (CC0)
+cheer           someone cheers: earshot crowd/cheer, 2.4 s
+door_shut       the brain's EXIT door swinging shut: earshot door/shut
+splash          the phone into the sink: earshot splash/plunge and two small bubbles
+photocopier     the photocopier spitting out speeches: earshot shredder/paper, its middle 2.4 s (heard as a photocopier)
+heart_pound     the walk back, heart pounding: One Too Many's beat (CC0) five times, 0.58 s apart
+
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
 raw as FLAC in audio/gen/ (fresh .wav takes are gitignored); TAKES says which take and window each finished sound is. Without the raw take, the
@@ -294,11 +311,12 @@ def main():
         sf.write(os.path.join(OUT, name + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
         plan[name] = {'source': src, 'licence': lic, 'how': how, 'dur_s': round(len(x) / SR, 3)}
 
-    if '--new' in sys.argv or '--told' in sys.argv or '--mum' in sys.argv or '--monday' in sys.argv:   # only one video's new effects, merged into the existing plan
+    if '--new' in sys.argv or '--told' in sys.argv or '--mum' in sys.argv or '--monday' in sys.argv or '--fewwords' in sys.argv:   # only one video's new effects, merged into the existing plan
         pj = os.path.join(OUT, 'plan.json'); plan.update(json.load(open(pj)) if os.path.exists(pj) else {})
         only = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
         pick = W if not only else (lambda name, *a, **k: W(name, *a, **k) if name in only else None)
-        if '--monday' in sys.argv: monday(pick)
+        if '--fewwords' in sys.argv: fewwords(pick)
+        elif '--monday' in sys.argv: monday(pick)
         elif '--mum' in sys.argv: mum(pick)
         else: (told if '--told' in sys.argv else youve_changed)(W)
         json.dump(plan, open(pj, 'w'), indent=1)
@@ -1328,6 +1346,131 @@ def monday(W):
     W('juggle', fade(y, 0.01, 0.1), 'four quick swishes 0.47 s apart (the library\'s whoosh_2 at +4, +1, +5 and +2 '
       'semitones), each caught by a soft clap (the library\'s clap, low-passed at 3 kHz, -9 dB) 0.22 s later, 2 s: you '
       'juggling a ring light, shoes, a notebook and a laptop')
+
+
+def fewwords(W):
+    """POV: Someone Says Just Say a Few Words's new effects (`--fewwords` renders only these and merges them into
+    plan.json; `--only a,b` renders only the named ones). The score is in E-flat major, so the tonal ones are too. Each
+    was ranked with earshot against its description and what it could be mistaken for (tools/sfx_check.py); the
+    variants that lost are in audio/README.md."""
+    from scipy.signal import fftconvolve
+    rng = np.random.default_rng
+    lib = lambda n: sf.read(os.path.join(OUT, n + '.flac'), dtype='float64')[0]
+    EB6, BB6, EB7 = 1244.51, 1864.66, 2489.02
+    OTM_TICK = 'otm/tick1, tock1: "Clock_Tick_Tock_Loop.wav" by michael_grinnell, https://freesound.org/people/michael_grinnell/sounds/464402/'
+    MIX_SRC = 'synth (tools/synth_sfx.py) with ' + ES_SRC
+
+    def room(y, rt=0.25, wet=0.18, seed=3, lo=300, hi=6000):
+        rr = rng(seed); n = int(rt * 1.2 * SR); tt = np.arange(n) / SR
+        ir = lp(hp(rr.standard_normal(n) * np.exp(-6.91 * tt / rt), lo), hi); ir[: int(0.004 * SR)] = 0
+        tail = fftconvolve(y, ir)[: len(y) + n]; z = np.zeros(len(y) + n); z[: len(y)] += y
+        z[: len(tail)] += wet * tail / (np.max(np.abs(tail)) + 1e-12) * np.max(np.abs(y)); return z
+
+    def onset(x, keep=None):
+        a = np.abs(x); i = int(np.argmax(a > a.max() * 0.15)); s0 = max(0, i - int(0.002 * SR))
+        y = x[s0:] if keep is None else x[s0:s0 + int(keep * SR)]
+        return fade(y, 0.0005, min(0.05, len(y) / SR * 0.3))
+
+    def tail_trim(y, floor=1e-3, pad=0.03):
+        a = np.abs(y); last = len(y) - int(np.argmax(a[::-1] > a.max() * floor)); return y[: last + int(pad * SR)]
+
+    def wood(f, seed, dur=0.12, bright=1.0):
+        """a small hollow wooden knock tuned to f: a damped mode pair, a 1 ms click, a tiny body"""
+        r = rng(seed); t = T(dur)
+        x = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.018) + 0.35 * np.sin(2 * np.pi * f * 2.71 * t) * np.exp(-t / 0.006)
+        x += 0.25 * np.sin(2 * np.pi * f * 0.5 * t) * np.exp(-t / 0.012)
+        return fade(x + bp(r.standard_normal(len(t)), 2500, 9000) * np.exp(-t / 0.0009) * 0.9 * bright, 0.0002, 0.02)
+
+    # ---- THE CLOCK swinging in on its cable (the running gag's entrance, the same every time): the library whoosh
+    # 3 semitones down, earshot's chain rattle, a clunk (the library thud) with a small bell ting in key, a creak as it
+    # settles, and the first two tuned ticks. Heard 79 % "a heavy sign swinging down on a chain" against a cash register.
+    y = np.zeros(int(1.6 * SR))
+    place(y, fade(varispeed(lib('whoosh'), -3), 0.005, 0.05) * 0.9, 0.0)
+    place(y, fade(lp(hp(es('chain/rattle', 1, 2)[int(0.1 * SR):int(0.55 * SR)], 900), 7000), 0.03, 0.1) * 0.35, 0.05)
+    place(y, onset(lib('thud'), 0.3) * 0.8, 0.40)
+    place(y, bell(EB7, 0.9, 7.0) * 0.32 + bell(BB6, 0.9, 6.0) * 0.18, 0.405)
+    place(y, fade(lp(es('swing/creak', 1, 2)[int(0.6 * SR):int(1.3 * SR)], 5000), 0.05, 0.25) * 0.4, 0.55)
+    place(y, wood(BB6, 10) * 0.55, 0.95); place(y, wood(EB6, 11) * 0.5, 1.2)
+    W('clock_card', fade(tail_trim(room(y, 0.3, 0.15)), 0.001, 0.15),
+      'the library whoosh -3 semitones; earshot chain/rattle (take 1 of 2, 0.1-0.55 s, 0.9-7 kHz); the library thud at '
+      '0.40 s with bell tings on E-flat7 and B-flat6; earshot swing/creak (take 1 of 2, 0.6-1.3 s) at 0.55 s; tuned wooden '
+      'ticks on B-flat6 and E-flat6 at 0.95 and 1.2 s; a 0.3 s room', MIX_SRC, ES_LIC)
+
+    # ---- the tick bed: eight of One Too Many's tick / tock, 0.5 s apart, exactly 4.0 s, so it loops with no seam
+    # (build_mix loops it with a 20 ms crossfade and no left/right offset). Heard 86 % "a clock ticking" against
+    # footsteps, a woodpecker, typing and dripping; CLAP files every steady tick under "a metronome" too.
+    t1, k1 = otm('tick1'), otm('tock1'); y = np.zeros(int(4.0 * SR))
+    for k in range(8): place(y, onset(t1 if k % 2 == 0 else k1, 0.3), k * 0.5 + 0.005)
+    W('clock_tick_loop', y, "One Too Many's tick1 and tock1 alternating, eight, 0.5 s apart: a 4.0 s loop", OTM_TICK, 'CC0')
+
+    # ---- the soft bell at 0:00: one small bell on E-flat6 with a little room
+    y = np.zeros(int(2.2 * SR))
+    place(y, bell(EB6, 1.8, 2.2, ((1, 1, 1), (2.76, 0.32, 2.2), (5.40, 0.12, 3.5), (8.93, 0.05, 5.0), (0.5, 0.15, 0.8))), 0.0)
+    place(y, bp(rng(3).standard_normal(int(0.004 * SR)), 2000, 8000) * 0.3, 0.0)
+    W('clock_bell', fade(tail_trim(room(y, 0.6, 0.2)), 0.0005, 0.3),
+      'a small bell on E-flat6 (partials 1, 2.76, 5.40, 8.93 and 0.5), a 4 ms strike, a 0.6 s room')
+
+    # ---- microphone feedback: a mic bump, then a howl on E-flat7 swelling in 0.55 s (5.5 Hz wobble, soft-clipped),
+    # cut off as if the MC pulled the mic away
+    dur = 1.1; t = T(dur); r = rng(4)
+    fr = EB7 * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t) + 0.002 * r.standard_normal(len(t)).cumsum() / np.sqrt(len(t)))
+    ph = 2 * np.pi * np.cumsum(fr) / SR
+    x = (np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)) * np.clip(t / 0.4, 0, 1) ** 2
+    x = np.tanh(1.6 * x * np.clip(t / 0.55, 0, 1) ** 2.2) * np.clip((dur - 0.12 - t) / 0.06, 0, 1)
+    y = np.zeros(int((dur + 0.4) * SR)); place(y, lp(lib('mic_bump'), 3000)[: int(0.25 * SR)] * 0.5, 0.0); place(y, x * 0.8, 0.05)
+    W('mic_feedback', fade(tail_trim(room(y, 0.5, 0.25, lo=600, hi=8000)), 0.001, 0.08),
+      'the library mic_bump, then a feedback howl on E-flat7 (harmonics 2 and 3, 5.5 Hz wobble, a slow drift, tanh) '
+      'swelling over 0.55 s and cut at 0.98 s, in a 0.5 s hall')
+
+    # ---- the chair scraping back as you stand
+    W('chair_scrape', fade(varispeed(onset(otm('chair2'), 1.0), -2), 0.002, 0.2), "One Too Many's chair2, its first 1.0 s, lowered 2 semitones",
+      'otm/chair2: "Chair Scrape mp3" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/', 'CC0')
+
+    # ---- crowds. earshot's applause alone reads as cheering (its crowd has voices in it), so the applause is built
+    # from single claps (earshot clap/hands, three takes, each ±3 semitones and dulled at random), about 28 a second for
+    # 3 s, over earshot's applause at -6 dB: heard 95 % "a crowd applauding" (top label "applause").
+    hands = [onset(es('clap/hands', k, 3), 0.18) for k in (1, 2, 3)]
+    r = rng(3); y = np.zeros(int(3.4 * SR)); t0 = 0.0; dur = 3.0
+    while t0 < dur:
+        env = min(1.0, t0 / 0.25) * min(1.0, (dur - t0) / 0.9) ** 1.5
+        c = varispeed(hands[r.integers(3)], r.uniform(-3, 3)) * r.uniform(0.25, 1.0) * env
+        place(y, lp(c, r.uniform(3500, 9000)), t0); t0 += r.exponential(1 / 28)
+    y = fade(tail_trim(room(y, 0.7, 0.3, lo=200, hi=7000)), 0.005, 0.4)
+    place(y, fade(es('applause/audience', 3, 3), 0.01, 0.4)[: len(y)] * 0.5, 0.0)
+    crowd = norm(y)
+    W('clap_crowd', crowd, 'single claps (earshot clap/hands takes 1-3, +/-3 semitones, low-passed 3.5-9 kHz at random), '
+      'about 28 a second for 3 s in a 0.7 s hall, over earshot applause/audience (take 3 of 3) at -6 dB', ES_SRC, ES_LIC)
+    # too loud: the same crowd brighter (its 2.5 kHz-up added at -6 dB) with four close claps on top. A big hall or
+    # louder close claps turn it into a snare roll or frying bacon; this one reads 89 % applause, 96 % "loud applause in
+    # a big hall" (the mix plays it hotter than clap_crowd)
+    cl = onset(lib('clap'), 0.25); y = np.zeros(len(crowd) + int(0.5 * SR)); place(y, crowd + 0.5 * hp(crowd, 2500), 0.0)
+    for t0 in (0.02, 0.31, 0.57, 0.86): place(y, cl * 0.5, t0)
+    W('clap_loud', fade(tail_trim(y), 0.002, 0.4),
+      'clap_crowd brightened (+ its 2.5 kHz high-pass at -6 dB) with four close claps (the library clap) 0.26-0.29 s apart', ES_SRC, ES_LIC)
+    W('crowd_laugh', fade(otm('laugh_room2'), 0.01, 0.3), "One Too Many's laugh_room2",
+      'otm/laugh_room2: "crowd_laughing.wav" by isohoo, https://freesound.org/people/isohoo/sounds/503620/', 'CC0')
+    W('cheer', fade(es('crowd/cheer', 1, 3)[: int(2.4 * SR)], 0.01, 0.4), 'earshot crowd/cheer (take 1 of 3), the first 2.4 s', ES_SRC, ES_LIC)
+
+    # ---- the brain's EXIT door swinging shut (a latch, not a slam)
+    W('door_shut', fade(es('door/shut', 1, 2), 0.001, 0.2), 'earshot door/shut (take 1 of 2)', ES_SRC, ES_LIC)
+
+    # ---- the phone into the sink: a plunge, then two small bubbles as it sinks
+    y = np.zeros(int(1.3 * SR)); place(y, es('splash/plunge', 2, 3), 0.0)
+    for f0, t0 in [(520, 0.55), (700, 0.78)]:
+        b_, _ = glide(f0, f0 * 1.8, 0.09, 0.05, 40); place(y, fade(b_, 0.001, 0.02) * 0.12, t0)
+    W('splash', fade(y, 0.001, 0.2), 'earshot splash/plunge (take 2 of 3), then two bubbles (sine glides 520 and 700 Hz '
+      'up 1.8x in 50 ms) at 0.55 and 0.78 s', ES_SRC, ES_LIC)
+
+    # ---- the photocopier: CLAP hears earshot's paper shredder as a photocopier (62 % against a printer, a fax and a
+    # typewriter); two made copiers (motor, scan sweeps, ka-chunk feeds) read as a typewriter and a fax
+    W('photocopier', fade(es('shredder/paper', 1, 2)[int(0.5 * SR):int(2.9 * SR)], 0.05, 0.3),
+      'earshot shredder/paper (take 1 of 2), 0.5-2.9 s', ES_SRC, ES_LIC)
+
+    # ---- the walk back, heart pounding: five beats 0.58 s apart (103 a minute), low-passed at 1.8 kHz
+    b1 = onset(otm('beat'), 0.45); y = np.zeros(int(3.0 * SR))
+    for k in range(5): place(y, lp(b1, 1800) * (1.0 if k % 2 == 0 else 0.92), k * 0.58)
+    W('heart_pound', fade(y, 0.002, 0.2), "One Too Many's beat five times, 0.58 s apart, low-passed at 1.8 kHz",
+      'otm/beat: "heartbeat-80bpm.wav" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/', 'CC0')
 
 
 if __name__ == '__main__':

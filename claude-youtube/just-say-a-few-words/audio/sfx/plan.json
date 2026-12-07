@@ -1372,5 +1372,83 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot drink/pour (seed 11, take 1 of 2), its first 0.9 s: water poured into a tall glass",
   "dur_s": 0.9
+ },
+ "clock_card": {
+  "source": "synth (tools/synth_sfx.py) with earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "the library whoosh -3 semitones; earshot chain/rattle (take 1 of 2, 0.1-0.55 s, 0.9-7 kHz); the library thud at 0.40 s with bell tings on E-flat7 and B-flat6; earshot swing/creak (take 1 of 2, 0.6-1.3 s) at 0.55 s; tuned wooden ticks on B-flat6 and E-flat6 at 0.95 and 1.2 s; a 0.3 s room",
+  "dur_s": 1.428
+ },
+ "clock_tick_loop": {
+  "source": "otm/tick1, tock1: \"Clock_Tick_Tock_Loop.wav\" by michael_grinnell, https://freesound.org/people/michael_grinnell/sounds/464402/",
+  "licence": "CC0",
+  "how": "One Too Many's tick1 and tock1 alternating, eight, 0.5 s apart: a 4.0 s loop",
+  "dur_s": 4.0
+ },
+ "clock_bell": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a small bell on E-flat6 (partials 1, 2.76, 5.40, 8.93 and 0.5), a 4 ms strike, a 0.6 s room",
+  "dur_s": 1.943
+ },
+ "mic_feedback": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "the library mic_bump, then a feedback howl on E-flat7 (harmonics 2 and 3, 5.5 Hz wobble, a slow drift, tanh) swelling over 0.55 s and cut at 0.98 s, in a 0.5 s hall",
+  "dur_s": 1.329
+ },
+ "chair_scrape": {
+  "source": "otm/chair2: \"Chair Scrape mp3\" by ME_Studios_Official, https://freesound.org/people/ME_Studios_Official/sounds/656682/",
+  "licence": "CC0",
+  "how": "One Too Many's chair2, its first 1.0 s, lowered 2 semitones",
+  "dur_s": 1.122
+ },
+ "clap_crowd": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "single claps (earshot clap/hands takes 1-3, +/-3 semitones, low-passed 3.5-9 kHz at random), about 28 a second for 3 s in a 0.7 s hall, over earshot applause/audience (take 3 of 3) at -6 dB",
+  "dur_s": 3.251
+ },
+ "clap_loud": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "clap_crowd brightened (+ its 2.5 kHz high-pass at -6 dB) with four close claps (the library clap) 0.26-0.29 s apart",
+  "dur_s": 3.125
+ },
+ "crowd_laugh": {
+  "source": "otm/laugh_room2: \"crowd_laughing.wav\" by isohoo, https://freesound.org/people/isohoo/sounds/503620/",
+  "licence": "CC0",
+  "how": "One Too Many's laugh_room2",
+  "dur_s": 3.0
+ },
+ "cheer": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot crowd/cheer (take 1 of 3), the first 2.4 s",
+  "dur_s": 2.4
+ },
+ "door_shut": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot door/shut (take 1 of 2)",
+  "dur_s": 1.808
+ },
+ "splash": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot splash/plunge (take 2 of 3), then two bubbles (sine glides 520 and 700 Hz up 1.8x in 50 ms) at 0.55 and 0.78 s",
+  "dur_s": 1.3
+ },
+ "photocopier": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot shredder/paper (take 1 of 2), 0.5-2.9 s",
+  "dur_s": 2.4
+ },
+ "heart_pound": {
+  "source": "otm/beat: \"heartbeat-80bpm.wav\" by loudernoises, https://freesound.org/people/loudernoises/sounds/332820/",
+  "licence": "CC0",
+  "how": "One Too Many's beat five times, 0.58 s apart, low-passed at 1.8 kHz",
+  "dur_s": 3.0
  }
 }

@@ -1,0 +1,2400 @@
+{
+ "note": "Maps every bed and cue name in the cue sheet (out/cuesheet.json from tools/cuesheet.js, or audio/cues_draft.json until it exists) to sound. Cues: rel_db is the sound's loudest 100 ms (K-weighted) relative to the narration's integrated loudness; class says whether it is an impact or gag hit (heard about 9 dB under the voice), a story effect (12-15 dB under, so it carries on a phone speaker) or a pop (pops, whooshes, card lands and UI ticks: 20 dB or more under); build_mix.py reports each one as heard (its loudest 400 ms against the voice's 3 s loudness around it). align peak puts the sound's loudest point on the cue time, start its onset; pan from the cue's x (pixels of a 1920 frame, or 0..1), at most +-0.3, else centre; after_speech S (in the map, or a cue's own p.after_speech): start where the narration's current word ends, if that is within S s; cycle rotates files by occurrence; steps lays a cue's p.n steps (else n) at its p.gap (else gap); per_n_s makes a cue p.n x per_n_s long; variants switch the file (or mute) by the cue's nearest word (if_word, a regex) or p.kind (if_kind); a cue's p.gain_db or p.level adds to rel_db. Beds: the music follows beds.music.timeline (phrases on the narration clock: which variation of audio/score_plan.json plays from where to where, null for a stop-down, gain_db for a softer passage), wherever the cue sheet has a music bed; a bed with a file is an effect bed; null is silent on purpose. aliases and bed_aliases map other names. Same-name cues closer than 120 ms play once. beds.music.cover 'timeline': the music plays wherever the timeline says, whatever spans of the cue sheet carry a music bed; a stepped cue's p.spread sets the gap between its p.n steps. New for POV: Someone Says Just Say a Few Words: the music is the score composed in code (beds.music.score: out/score.wav, played whole; every music_* bed maps to it); the clock's tick is an effect bed (beds.clock_tick: a 4 s loop, xf_s its 5 ms crossfade, right_offset 0 the same take on both sides); this episode's names come first, then the series' entries (Monday's word-anchored variants removed) so a new Engine name still finds a sound. silent_on_purpose says why each null cue is silent. Levels are set from the mix's report of each effect as heard (out/mix_report.json).",
+ "mix": {
+  "target_lufs": -14.0,
+  "true_peak_ceiling_dbtp": -2.0,
+  "music_under_voice_db": 15.0,
+  "speech_gap_merge_s": 1.2,
+  "duck_attack_s": 0.35,
+  "duck_release_s": 0.9,
+  "presence_dip_db": 3.0,
+  "presence_hz": 2500,
+  "crossfade_s": 1.0,
+  "resume_gap_s": 0.5,
+  "same_cue_min_gap_s": 0.09,
+  "voice": {
+   "hp_hz": 70,
+   "comp_threshold_dbfs": -15.0,
+   "comp_ratio": 2.0,
+   "comp_attack_s": 0.005,
+   "comp_release_s": 0.12,
+   "offset_s": 0.0,
+   "source_lp_hz": 11800
+  },
+  "air_floor_lufs": -62,
+  "pan_max": 0.3,
+  "screen_width_px": 1920,
+  "music_side_db": 3.0,
+  "impact_nudge_s": [
+   -0.125,
+   0.167
+  ],
+  "bloom_db": 3.0,
+  "bloom_min_gap_s": 0.6,
+  "bloom_rise_s": 0.22,
+  "bloom_fall_s": 0.2,
+  "silence_snap_s": 0.25,
+  "sheet_ducks_skip": []
+ },
+ "beds": {
+  "music": {
+   "score": "out/score.wav",
+   "cover": "whole",
+   "level_db": -8.5,
+   "under_voice_db": 15.0,
+   "gain_db": [
+    {
+     "at": {
+      "at": "See you in the next one",
+      "near": 205.84,
+      "off": 1.5
+     },
+     "db": 3.5,
+     "why": "the end screen: no voice, so the closing groove comes up (its final E-flat chord rings out on its own)"
+    }
+   ],
+   "why": "The score composed in code (tools/score_compose.py, audio/score/SCORE.md) plays whole, 0 s to the end screen's last frame, with its own stop-downs on \"Silence.\", \"Quick pause.\", \"Nobody asked.\", \"pause the clock.\" and \"The rice is cold.\" (the cue sheet's silences snap onto them)."
+  },
+  "clock_tick": {
+   "file": "clock_tick_loop",
+   "rel_db": -24.0,
+   "fi": 0.0,
+   "fo": 0.12,
+   "right_offset": 0.0,
+   "xf_s": 0.005,
+   "why": "THE CLOCK running: One Too Many's tick and tock (CC0) 0.5 s apart, looped seamlessly (a 4.0 s take, 5 ms crossfade) from the bed's first frame, the same on both sides, centred"
+  },
+  "footsteps": {
+   "file": "footsteps",
+   "rel_db": -20.0,
+   "fi": 0.05,
+   "fo": 0.3,
+   "right_offset": 0.0,
+   "why": "footsteps in trainers (One Too Many's wood steps, CC0), centred: the same step on both sides"
+  },
+  "rooms": null
+ },
+ "bed_aliases": {
+  "music_comedy_a": "music",
+  "music_comedy_b": "music",
+  "music_calm_brain": "music",
+  "music_museum": "music",
+  "music_bodyguard": "music",
+  "music_sincere": "music",
+  "music_close": "music",
+  "music_turn": "music",
+  "music_tender": "music",
+  "music_main": "music",
+  "music_comedy": "music",
+  "music_soft": "music",
+  "music_steady": "music",
+  "music_end": "music",
+  "music_suspense": "music",
+  "music_hold": "music",
+  "score": "music",
+  "room_evening": "rooms",
+  "room_night": "rooms",
+  "room_gallery": "rooms",
+  "tick_bed": "clock_tick",
+  "clock_ticking": "clock_tick",
+  "clock_tick_loop": "clock_tick"
+ },
+ "cues": {
+  "clock_card": {
+   "file": "clock_card",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "why": "THE CLOCK swings in on its cable, the same entrance every time: whoosh, chain, clunk with a ting in key, a creak, two ticks"
+  },
+  "bell": {
+   "file": "shop_bell",
+   "rel_db": -14.9,
+   "align": "start",
+   "class": "story",
+   "variants": [
+    {
+     "if_word": "^(zero|seconds)$",
+     "file": "clock_bell",
+     "rel_db": -12.0
+    }
+   ],
+   "why": "the subscribe bell card jingles (the series' shop bell); on \"zero seconds\" the clock's soft bell on E-flat6"
+  },
+  "clock_bell": {
+   "file": "clock_bell",
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "why": "the clock at 0:00: one small bell on E-flat6"
+  },
+  "clock_tick": {
+   "file": "clock_tick",
+   "rel_db": -16.0,
+   "align": "start",
+   "class": "story",
+   "why": "one tick-tock-tick-tock as a one-shot (Uncle's watch, the 0:10 and 0:20 timers); the running clock is the clock_tick bed"
+  },
+  "mic_feedback": {
+   "file": "mic_feedback",
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.3,
+   "why": "you grab the mic and it howls (E-flat7, in key), in the breath after \"holding the microphone.\""
+  },
+  "chair_scrape": {
+   "file": "chair_scrape",
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "why": "\"You stand up.\": the chair scrapes back"
+  },
+  "clap_crowd": {
+   "file": "clap_crowd",
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "variants": [
+    {
+     "if_kind": "loud",
+     "file": "clap_loud",
+     "rel_db": -7.5,
+     "class": "impact"
+    },
+    {
+     "if_word": "^(loud|clapping)$",
+     "file": "clap_loud",
+     "rel_db": -7.5,
+     "class": "impact"
+    }
+   ],
+   "why": "the wedding crowd applauding (single claps over a small audience); \"why is clapping so loud?\" is clap_loud, an impact in the breath after it"
+  },
+  "clap_loud": {
+   "file": "clap_loud",
+   "rel_db": -7.5,
+   "align": "start",
+   "class": "impact",
+   "after_speech": 0.3,
+   "why": "\"why is clapping so loud?\": giant hands, the hall rings"
+  },
+  "applause": {
+   "file": "clap_crowd",
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story"
+  },
+  "crowd_laugh": {
+   "file": "crowd_laugh",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.3,
+   "why": "the guests laugh, in the breath after the line"
+  },
+  "laugh": {
+   "file": "crowd_laugh",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.3
+  },
+  "cheer": {
+   "file": "cheer",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.3,
+   "why": "\"Someone cheers.\": a small crowd cheer, in the breath after it"
+  },
+  "tumbleweed": {
+   "file": "tumbleweed",
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.8,
+   "why": "\"Silence.\": a lonely wind and a tumbleweed, in the score's stop-down"
+  },
+  "cricket": {
+   "file": "crickets",
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "why": "\"Silence.\": crickets, in the score's stop-down: the silence is the joke"
+  },
+  "door_shut": {
+   "file": "door_shut",
+   "rel_db": -10.0,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.4,
+   "why": "the brain leaves through the EXIT door and it swings shut with a latch, in the stop-down"
+  },
+  "splash": {
+   "file": "splash",
+   "rel_db": -10.0,
+   "align": "start",
+   "class": "story",
+   "why": "the phone falls into the sink, on \"water\""
+  },
+  "photocopier": {
+   "file": "photocopier",
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story",
+   "why": "a photocopier spitting out identical speeches, under \"Copying the person before you.\""
+  },
+  "heartbeat": {
+   "file": "heart_pound",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "why": "\"heart pounding\": five fast beats as you walk back"
+  },
+  "heart_pound": {
+   "file": "heart_pound",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story"
+  },
+  "stamp": {
+   "file": "stamp",
+   "rel_db": -8.3,
+   "align": "peak",
+   "class": "impact",
+   "why": "the MISTAKE cards, the PANIC label, the PAUSE badge, the EARLY badge"
+  },
+  "pop": {
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ],
+   "rel_db": -23.8,
+   "align": "start",
+   "class": "pop"
+  },
+  "whoosh": {
+   "file": "whoosh",
+   "rel_db": -22.0,
+   "align": "peak",
+   "class": "pop"
+  },
+  "wipe": {
+   "file": "whoosh",
+   "rel_db": -24.0,
+   "align": "peak",
+   "class": "pop",
+   "why": "the orange wipe: the series' soft whoosh, 24 dB under"
+  },
+  "ding": {
+   "file": "ding",
+   "rel_db": -13.9,
+   "align": "start",
+   "class": "story",
+   "variants": [
+    {
+     "if_word": "^subscribe",
+     "mute": true
+    }
+   ],
+   "why": "a small glockenspiel E-flat7 for a label or a card landing; silent on \"subscribe.\" (the button press has its own)"
+  },
+  "spotlight": {
+   "file": "spotlight",
+   "rel_db": -10.8,
+   "align": "start",
+   "class": "story",
+   "why": "a big light switch thrown: the spotlight finds you"
+  },
+  "alarm": {
+   "rel_db": -15.5,
+   "align": "start",
+   "class": "story",
+   "file": "siren"
+  },
+  "alarm_ring": {
+   "file": "alarm_ring",
+   "rel_db": -11.1,
+   "align": "start",
+   "class": "story"
+  },
+  "alarm_short": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "lab_beep"
+  },
+  "alarm_soft": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "lab_beep"
+  },
+  "amen_murmur": {
+   "rel_db": -16.5,
+   "align": "start",
+   "class": "story",
+   "file": "organ_chord"
+  },
+  "angelic": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "angelic"
+  },
+  "angelic_chord": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "angelic"
+  },
+  "app_welcome": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "update_chime"
+  },
+  "atm_offline": {
+   "file": "power_down",
+   "rel_db": -12,
+   "align": "start",
+   "class": "impact"
+  },
+  "badge_pin": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "lock"
+  },
+  "beam": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "mirror_shimmer"
+  },
+  "bird": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "bird_tweet",
+   "after_speech": 0.8
+  },
+  "bird_flutter": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "bird_flutter",
+   "after_speech": 0.8
+  },
+  "birdsong": {
+   "file": "dawn_birds",
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story"
+  },
+  "blink": {
+   "file": "pop_3",
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop"
+  },
+  "blink_beat": {
+   "rel_db": -28.0,
+   "align": "start",
+   "class": "pop",
+   "file": "pop_3"
+  },
+  "board_flap": {
+   "file": "board_flap",
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story"
+  },
+  "boing": {
+   "file": "boing",
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story"
+  },
+  "boss_hit": {
+   "rel_db": -10,
+   "align": "start",
+   "class": "impact",
+   "file": "boss_hit"
+  },
+  "boss_slam": {
+   "rel_db": -7.5,
+   "align": "start",
+   "class": "impact",
+   "file": "boss_sting"
+  },
+  "box_lid": {
+   "file": "thud",
+   "rel_db": -11.3,
+   "align": "start",
+   "class": "story"
+  },
+  "box_open": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "tiny_cannon"
+  },
+  "bubble_pop": {
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ],
+   "rel_db": -23,
+   "align": "start",
+   "class": "pop"
+  },
+  "bulb": {
+   "file": "bulb",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "button_jab": {
+   "file": "click",
+   "rel_db": -19.5,
+   "align": "start",
+   "class": "story"
+  },
+  "button_press": {
+   "file": "subscribe_press",
+   "rel_db": -13.3,
+   "align": "start",
+   "class": "story"
+  },
+  "buzz": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "buzz_table"
+  },
+  "buzzer_wrong": {
+   "file": "wrong",
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story"
+  },
+  "bye_pop": {
+   "rel_db": -20.5,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "camera_shutter": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "camera_shutter"
+  },
+  "car_pass": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "toy_horn"
+  },
+  "card_drop": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "jar_drop"
+  },
+  "card_drop_glass": {
+   "file": "jar_drop",
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story"
+  },
+  "card_flick": {
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "rel_db": -17.0,
+   "align": "peak",
+   "class": "pop"
+  },
+  "card_flip": {
+   "file": "flip",
+   "rel_db": -13.8,
+   "align": "start",
+   "class": "story"
+  },
+  "card_land": {
+   "rel_db": -17.5,
+   "align": "peak",
+   "class": "pop",
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ]
+  },
+  "card_slide": {
+   "file": "whoosh_2",
+   "rel_db": -22.5,
+   "align": "peak",
+   "class": "pop"
+  },
+  "card_whoosh": {
+   "rel_db": -20.0,
+   "align": "peak",
+   "class": "pop",
+   "cycle": [
+    "whoosh",
+    "whoosh_2"
+   ]
+  },
+  "carpet_unroll": {
+   "file": "whoosh",
+   "rel_db": -10.2,
+   "align": "start",
+   "class": "story"
+  },
+  "cart_rattle": {
+   "file": "whoosh_2",
+   "rel_db": -21.0,
+   "align": "peak",
+   "class": "pop"
+  },
+  "cash": {
+   "file": "cash",
+   "rel_db": -12.1,
+   "align": "start",
+   "class": "story"
+  },
+  "cat_hiss": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "cat_hiss"
+  },
+  "catch": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "file": "thud"
+  },
+  "chairs": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "chairs"
+  },
+  "chalk": {
+   "file": "chalk",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "chalk_line": {
+   "file": "chalk_stroke",
+   "rel_db": -11,
+   "align": "start",
+   "class": "story"
+  },
+  "chalk_x": {
+   "file": "chalk_x",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.6
+  },
+  "chat_flurry": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "chat_flurry"
+  },
+  "chatter": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "chatter"
+  },
+  "choir_ahh": {
+   "file": "choir_ahh",
+   "rel_db": -11.6,
+   "align": "start",
+   "class": "story"
+  },
+  "click": {
+   "file": "click",
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop"
+  },
+  "clink": {
+   "file": "clink",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "clock_flip": {
+   "file": "board_tick",
+   "rel_db": -8.7,
+   "align": "start",
+   "class": "story"
+  },
+  "clock_spin": {
+   "rel_db": -11,
+   "align": "start",
+   "class": "story",
+   "file": "clock_spin"
+  },
+  "cloud": {
+   "file": "cloud",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "coin_drop": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "coin_drop"
+  },
+  "coins": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "coins"
+  },
+  "creak": {
+   "file": "lid_creak",
+   "rel_db": -15.5,
+   "align": "start",
+   "class": "story"
+  },
+  "crickets": {
+   "file": "crickets",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "crowd_cheer": {
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "story",
+   "file": "crowd_cheer",
+   "after_speech": 0.4
+  },
+  "crumple": {
+   "file": "crumple",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "crunch": {
+   "file": "crunch",
+   "rel_db": -10.0,
+   "align": "start",
+   "class": "story"
+  },
+  "curtain": {
+   "file": "curtains",
+   "rel_db": -9.8,
+   "align": "start",
+   "class": "story"
+  },
+  "curtains": {
+   "file": "curtains",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "cushion": {
+   "file": "sofa_sit",
+   "rel_db": -11.8,
+   "align": "start",
+   "class": "story"
+  },
+  "cushion_creak": {
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story",
+   "file": "sofa_sit"
+  },
+  "deflate": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "stomach_drop"
+  },
+  "delete_run": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "delete_run"
+  },
+  "dial": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "dial"
+  },
+  "dim": {
+   "file": "dim",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "door": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "door_pop"
+  },
+  "door_creak": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "lid_creak"
+  },
+  "door_latch": {
+   "file": "door_pop",
+   "rel_db": -13.7,
+   "align": "start",
+   "class": "story"
+  },
+  "door_slam": {
+   "rel_db": -9.0,
+   "align": "start",
+   "class": "story",
+   "file": "door_slam",
+   "after_speech": 0.5
+  },
+  "doors_slide": {
+   "file": "whoosh",
+   "rel_db": -9.0,
+   "align": "start",
+   "class": "story"
+  },
+  "download_blips": {
+   "file": "loading",
+   "rel_db": -21.0,
+   "align": "start",
+   "class": "pop"
+  },
+  "drawer_close": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "drawer_close"
+  },
+  "drawer_lock": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "drawer_lock"
+  },
+  "drawer_open": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "drawer_open"
+  },
+  "drawer_set": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "thud"
+  },
+  "dream_in": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "dream_in"
+  },
+  "dream_pop": {
+   "file": "dream_pop",
+   "rel_db": -3.0,
+   "align": "start",
+   "class": "impact"
+  },
+  "dream_waves": {
+   "file": "dream_waves",
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop"
+  },
+  "drum_roll": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "drum_roll",
+   "loop_from_s": 0.3,
+   "cut_s": 0.02
+  },
+  "duvet": {
+   "file": "hug_rustle",
+   "rel_db": -14.2,
+   "align": "start",
+   "class": "story"
+  },
+  "earpiece_click": {
+   "file": "toggle_on",
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story"
+  },
+  "engine_idle": {
+   "rel_db": -18,
+   "align": "start",
+   "class": "story",
+   "file": "engine_idle"
+  },
+  "fade_shimmer": {
+   "file": "fade_shimmer",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "family_aww": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "chat_flurry"
+  },
+  "fast_forward": {
+   "rel_db": -9.5,
+   "align": "start",
+   "class": "story",
+   "file": "clock_spin"
+  },
+  "feature_chime": {
+   "file": "feature_chime",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "flip": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "flip"
+  },
+  "flutter": {
+   "rel_db": -17,
+   "align": "start",
+   "class": "story",
+   "file": "wing_flutter"
+  },
+  "footstep_echo": {
+   "file": "footstep_echo",
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story"
+  },
+  "forward_whoosh": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "forward_whoosh"
+  },
+  "found": {
+   "file": "found",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "freeze": {
+   "file": "click",
+   "rel_db": -16,
+   "align": "start",
+   "class": "pop"
+  },
+  "freeze_frame": {
+   "file": "camera_shutter",
+   "rel_db": -11.9,
+   "align": "start",
+   "class": "story"
+  },
+  "frost": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "frost"
+  },
+  "gasp": {
+   "file": "gasp",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.5
+  },
+  "gate_tap": {
+   "file": "gate_tap",
+   "rel_db": -13.2,
+   "align": "start",
+   "class": "story"
+  },
+  "gather_whoosh": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "swell"
+  },
+  "gavel": {
+   "file": "gavel_bang",
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "impact"
+  },
+  "glitch": {
+   "file": "glitch",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "glitter": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "glitter"
+  },
+  "glitter_fall": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "glitter"
+  },
+  "groan": {
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story",
+   "file": "huff"
+  },
+  "group_ping": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "notify"
+  },
+  "grow": {
+   "file": "grow",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop"
+  },
+  "gulp": null,
+  "halo_ting": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ding"
+   ]
+  },
+  "hand_up": {
+   "rel_db": -26,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "hands_raise": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "organ_chord"
+  },
+  "head_scratch": {
+   "file": "pop_3",
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop"
+  },
+  "heart_glow": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "warm_chord"
+  },
+  "heart_monitor": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "heart_monitor"
+  },
+  "heart_pop": {
+   "rel_db": -9.0,
+   "align": "start",
+   "class": "story",
+   "file": "heart_pop"
+  },
+  "heartbeat_soft": {
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story",
+   "file": "heartbeat_1"
+  },
+  "hop": {
+   "rel_db": -24,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop_2",
+    "pop",
+    "pop_3"
+   ]
+  },
+  "huff": {
+   "file": "huff",
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story"
+  },
+  "hug_rustle": {
+   "rel_db": -16.5,
+   "align": "start",
+   "class": "story",
+   "file": "hug_rustle"
+  },
+  "ice_crack": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "ice_crack"
+  },
+  "ka_ching": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "ka_ching",
+   "after_speech": 0.6
+  },
+  "kettle": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "kettle"
+  },
+  "kettle_swell": {
+   "file": "kettle_swell",
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "story"
+  },
+  "kettle_whistle": {
+   "file": "kettle_swell",
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "story"
+  },
+  "key_tap": {
+   "file": "screen_tap",
+   "rel_db": -18.0,
+   "align": "start",
+   "class": "pop"
+  },
+  "key_turn": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "key_turn"
+  },
+  "keyboard_delete": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "delete_run",
+   "loop_from_s": 1.0,
+   "cut_s": 0.03
+  },
+  "lab_beep": {
+   "file": "lab_beep",
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story"
+  },
+  "laptop_open": {
+   "file": "laptop_open",
+   "rel_db": -10.8,
+   "align": "start",
+   "class": "story"
+  },
+  "loading": {
+   "file": "loading",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "lock": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "lock"
+  },
+  "marker_squeak": {
+   "file": "chalk",
+   "rel_db": -12.3,
+   "align": "start",
+   "class": "story"
+  },
+  "meow": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "meow",
+   "after_speech": 0.6
+  },
+  "meter_hold": {
+   "rel_db": -19.5,
+   "align": "start",
+   "class": "pop",
+   "file": "swell"
+  },
+  "mic_bump": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "mic_bump"
+  },
+  "mirror_shimmer": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "mirror_shimmer"
+  },
+  "mobile_ring": {
+   "rel_db": -17.5,
+   "align": "start",
+   "class": "story",
+   "file": "mobile_ring"
+  },
+  "monitor_beeps": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "heart_monitor"
+  },
+  "msg_card": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "msg_card"
+  },
+  "msg_in": {
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story",
+   "file": "receive"
+  },
+  "nod": {
+   "rel_db": -25.0,
+   "align": "start",
+   "class": "pop",
+   "file": "pop_3"
+  },
+  "nod_hmm": {
+   "file": "pop_3",
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop"
+  },
+  "notebook_set": {
+   "file": "thud",
+   "rel_db": -8.9,
+   "align": "start",
+   "class": "story"
+  },
+  "notif_flood": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "notif_flood"
+  },
+  "notify": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "notify"
+  },
+  "ominous": {
+   "rel_db": -9,
+   "align": "start",
+   "class": "impact",
+   "file": "ominous"
+  },
+  "ominous_sting": {
+   "rel_db": -7.5,
+   "align": "start",
+   "class": "impact",
+   "file": "ominous"
+  },
+  "ooh_crowd_small": {
+   "file": "gasp",
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.5
+  },
+  "organ_chord": {
+   "rel_db": -17,
+   "align": "start",
+   "class": "story",
+   "file": "organ_chord"
+  },
+  "page_flip": {
+   "file": "page_flip",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "page_turn": {
+   "file": "flip",
+   "rel_db": -11.3,
+   "align": "start",
+   "class": "story"
+  },
+  "paper": {
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "file": "page_flip"
+  },
+  "paper_tear": {
+   "file": "paper_tear",
+   "rel_db": -8,
+   "align": "start",
+   "class": "impact"
+  },
+  "papers": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "paper_flurry"
+  },
+  "pause_click": {
+   "file": "play_click",
+   "rel_db": -13.6,
+   "align": "start",
+   "class": "story"
+  },
+  "peek": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "mirror_shimmer"
+  },
+  "pen_cross": {
+   "file": "chalk",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "per_n_s": 0.1
+  },
+  "pen_route": {
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "file": "chalk"
+  },
+  "pen_scratch": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "chalk"
+  },
+  "phone_buzz": {
+   "file": "phone_buzz",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "phone_hop": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "phone_hop"
+  },
+  "phone_ring": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "phone_ring"
+  },
+  "pickup": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "pickup"
+  },
+  "pile_topple": {
+   "file": "pile_topple",
+   "rel_db": -9,
+   "align": "start",
+   "class": "impact"
+  },
+  "plate_slide": {
+   "file": "plate_slide",
+   "rel_db": -18,
+   "align": "start",
+   "class": "pop"
+  },
+  "play_click": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "play_click"
+  },
+  "poof": {
+   "file": "cloud",
+   "rel_db": -19.0,
+   "align": "start",
+   "class": "pop"
+  },
+  "power_down": {
+   "file": "power_down",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "progress_tick": {
+   "rel_db": -24.0,
+   "align": "start",
+   "class": "pop",
+   "file": "click"
+  },
+  "question": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "send"
+  },
+  "receive": {
+   "file": "receive",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "record_scratch": {
+   "file": "record_scratch",
+   "rel_db": -12.1,
+   "align": "start",
+   "class": "impact"
+  },
+  "record_start": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "rec_start"
+  },
+  "record_stop": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "rec_stop"
+  },
+  "referee_whistle": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "referee_whistle"
+  },
+  "rewind": {
+   "file": "rewind",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "rice_bubble": {
+   "rel_db": -19.5,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "ring_once": {
+   "file": "mobile_ring",
+   "rel_db": -16.5,
+   "align": "start",
+   "class": "story"
+  },
+  "ring_pickup": {
+   "file": "mobile_ring_pickup",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "ring_sparkle": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "bulb"
+  },
+  "ringback": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "ringback"
+  },
+  "rustle_bags": {
+   "file": "crumple",
+   "rel_db": -15.4,
+   "align": "start",
+   "class": "story"
+  },
+  "sad_note": {
+   "file": "sad_note",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "sad_trombone": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "sad_trombone",
+   "after_speech": 0.6
+  },
+  "scale_clunk": {
+   "file": "drawer_close",
+   "rel_db": -7.0,
+   "align": "start",
+   "class": "impact"
+  },
+  "scales_creak": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "wobble"
+  },
+  "scooter": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "scooter"
+  },
+  "scooter_pass": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "toy_horn"
+  },
+  "scroll": {
+   "rel_db": -22.0,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "send": {
+   "file": "send",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "send_whoosh": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "file": "send"
+  },
+  "shh": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "whisper"
+  },
+  "shimmer": {
+   "file": "fade_shimmer",
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story"
+  },
+  "shop_bell": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "shop_bell"
+  },
+  "shrink": {
+   "rel_db": -23.5,
+   "align": "start",
+   "class": "pop",
+   "file": "stomach_drop"
+  },
+  "shrink_zip": {
+   "file": "shrink_zip",
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story"
+  },
+  "shrug": {
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop",
+   "file": "pop_3"
+  },
+  "sigh": {
+   "file": "sigh",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "after_speech": 1.0
+  },
+  "sign_drop": {
+   "rel_db": -19,
+   "align": "peak",
+   "class": "pop",
+   "file": "card_land_2"
+  },
+  "sign_pop": {
+   "rel_db": -20.5,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "sign_swing": {
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story",
+   "file": "wobble"
+  },
+  "silent_click": {
+   "file": "silent_click",
+   "rel_db": -6,
+   "align": "start",
+   "class": "story"
+  },
+  "sip": {
+   "file": "clink",
+   "rel_db": -20.0,
+   "align": "start",
+   "class": "pop"
+  },
+  "slump": {
+   "file": "slump",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "snore": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "cycle": [
+    "snore",
+    "snore_2"
+   ]
+  },
+  "sofa_flop": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "sofa_sit"
+  },
+  "sofa_scrape": {
+   "file": "sofa_scrape",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "sofa_sit": {
+   "file": "sofa_sit",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "soft_chimes": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "soft_chimes"
+  },
+  "soft_ding": {
+   "file": "ding",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop"
+  },
+  "soft_gasp": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "gasp",
+   "after_speech": 0.5
+  },
+  "soft_glow": {
+   "rel_db": -22.5,
+   "align": "start",
+   "class": "pop",
+   "file": "glow"
+  },
+  "soft_pop": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "sparkle": {
+   "file": "bulb",
+   "rel_db": -11.9,
+   "align": "start",
+   "class": "story"
+  },
+  "squint_groan": {
+   "file": "huff",
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story"
+  },
+  "stage": {
+   "cycle": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "stage_4"
+   ],
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage_1": {
+   "file": "stage_1",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage_2": {
+   "file": "stage_2",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage_3": {
+   "file": "stage_3",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage_4": {
+   "file": "stage_4",
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story"
+  },
+  "stamp_hover": {
+   "file": "wobble",
+   "rel_db": -13.8,
+   "align": "start",
+   "class": "story"
+  },
+  "stamp_yes": {
+   "file": "stamp_yes",
+   "rel_db": -5,
+   "align": "peak",
+   "class": "impact"
+  },
+  "star_ting": {
+   "file": "keep_note",
+   "rel_db": -17.0,
+   "align": "start",
+   "class": "story"
+  },
+  "stare_sting": {
+   "file": "stare_sting",
+   "rel_db": -11.9,
+   "align": "start",
+   "class": "story"
+  },
+  "step_tap": {
+   "file": "step_1",
+   "rel_db": -12.1,
+   "align": "start",
+   "class": "story"
+  },
+  "sticker_pop": {
+   "file": "pop_2",
+   "rel_db": -19.0,
+   "align": "start",
+   "class": "pop"
+  },
+  "sting_1": {
+   "rel_db": -8,
+   "align": "start",
+   "class": "impact",
+   "file": "sting_1"
+  },
+  "sting_2": {
+   "file": "sting_2",
+   "rel_db": -11,
+   "align": "start",
+   "class": "impact"
+  },
+  "stomach_drop": {
+   "file": "stomach_drop",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop"
+  },
+  "stomp": {
+   "file": "stomp",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "strain": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "strain"
+  },
+  "strike": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "chalk_stroke"
+  },
+  "strings": {
+   "file": "meter_2",
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story"
+  },
+  "subscribe_press": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "subscribe_press"
+  },
+  "swell": {
+   "file": "swell",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "swoon": {
+   "file": "swoon",
+   "rel_db": -10,
+   "align": "start",
+   "class": "impact"
+  },
+  "tap": {
+   "rel_db": -20.0,
+   "align": "start",
+   "class": "pop",
+   "file": "screen_tap"
+  },
+  "tea_sip": {
+   "file": "clink",
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop"
+  },
+  "thinking_whirr": {
+   "rel_db": -18.5,
+   "align": "start",
+   "class": "pop",
+   "file": "loading"
+  },
+  "thought_pop": {
+   "rel_db": -19.0,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "throat_clear": {
+   "file": "throat_clear",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "thud": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "thud"
+  },
+  "thud_soft": {
+   "file": "thud",
+   "rel_db": -10.6,
+   "align": "start",
+   "class": "story"
+  },
+  "thumbs_up": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "file": "grow"
+  },
+  "thump": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "thud"
+  },
+  "thunder_small": {
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story",
+   "file": "thunder_small"
+  },
+  "tick": {
+   "file": "click",
+   "rel_db": -23.0,
+   "align": "start",
+   "class": "pop"
+  },
+  "tile": {
+   "rel_db": -19,
+   "align": "peak",
+   "class": "pop",
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ]
+  },
+  "timer_ding": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "file": "ding"
+  },
+  "tiny_cannon": {
+   "file": "tiny_cannon",
+   "rel_db": -11,
+   "align": "start",
+   "class": "story"
+  },
+  "tiny_hello": {
+   "file": "tiny_hello",
+   "rel_db": -14.1,
+   "align": "start",
+   "class": "story"
+  },
+  "tiptoe": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "tiptoe"
+  },
+  "toggle_on": {
+   "file": "toggle_on",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "toy_horn": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "toy_horn"
+  },
+  "track_ding": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "track_ding"
+  },
+  "track_slide": {
+   "rel_db": -22.5,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "trap_creak": {
+   "file": "lid_creak",
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story"
+  },
+  "type_keys": {
+   "file": "typing_taps",
+   "rel_db": -19.0,
+   "align": "start",
+   "class": "pop"
+  },
+  "typing": {
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop",
+   "file": "typing",
+   "per_n_s": 0.115,
+   "n": 8
+  },
+  "typing_blip": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "typing_dots"
+  },
+  "typing_dots": {
+   "rel_db": -17,
+   "align": "start",
+   "class": "story",
+   "file": "typing_dots"
+  },
+  "typing_taps": {
+   "rel_db": -18,
+   "align": "start",
+   "class": "story",
+   "file": "typing_taps"
+  },
+  "unroll": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "unroll"
+  },
+  "unzip": {
+   "file": "unzip",
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story"
+  },
+  "update_chime": {
+   "file": "update_chime",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "van_door_slam": {
+   "rel_db": -10,
+   "align": "start",
+   "class": "story",
+   "file": "van_door_slam"
+  },
+  "van_doors": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "door_slam_2"
+  },
+  "van_zoom": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "van_zoom",
+   "after_speech": 0.7
+  },
+  "vault_close": {
+   "file": "vault_slam",
+   "rel_db": -7.3,
+   "align": "start",
+   "class": "impact"
+  },
+  "vault_clunk": {
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "impact",
+   "file": "vault_clunk"
+  },
+  "vault_open": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "lid_creak"
+  },
+  "vault_shut": {
+   "rel_db": -9.5,
+   "align": "start",
+   "class": "impact",
+   "file": "vault_slam"
+  },
+  "vault_spin": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "vault_spin"
+  },
+  "vault_swing": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "vault_swing"
+  },
+  "warm_chord": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "warm_chord"
+  },
+  "wave": {
+   "rel_db": -26,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "whisper": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "whisper"
+  },
+  "whoosh_2": {
+   "file": "whoosh_2",
+   "rel_db": -22.5,
+   "align": "peak",
+   "class": "pop"
+  },
+  "whoosh_soft": {
+   "rel_db": -23.5,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "wink_ting": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "file": "ding"
+  },
+  "wobble": {
+   "file": "wobble",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "wordart_pop": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "file": "retro_pop"
+  },
+  "wrong": {
+   "file": "wrong",
+   "rel_db": -20.5,
+   "align": "start",
+   "class": "pop"
+  },
+  "yawn": {
+   "file": "yawn",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "zip": {
+   "file": "zip",
+   "rel_db": -9,
+   "align": "start",
+   "class": "impact"
+  },
+  "zip_lock": {
+   "file": "zip_lock",
+   "rel_db": -6.4,
+   "align": "start",
+   "class": "impact"
+  },
+  "zone_ding": {
+   "cycle": [
+    "meter_1",
+    "meter_2",
+    "meter_3"
+   ],
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story"
+  },
+  "trap": null,
+  "trap_snap": null,
+  "karaoke": null,
+  "waiter": null,
+  "one": null,
+  "nobody": null
+ },
+ "aliases": {
+  "answer": "pickup",
+  "atm_beep": "lab_beep",
+  "atm_power_down": "atm_offline",
+  "backspace": "keyboard_delete",
+  "bad_luck": "ominous_sting",
+  "badge": "badge_pin",
+  "balance": "scales_creak",
+  "beep": "lab_beep",
+  "bird_chirp": "bird",
+  "black_cat": "cat_hiss",
+  "boss": "boss_slam",
+  "boss_bar": "boss_slam",
+  "box_pop": "box_open",
+  "bubble": "pop",
+  "bubble_flip": "flip",
+  "bus_stop": "sign_pop",
+  "buzzer": "wrong",
+  "call_connect": "notify",
+  "call_out": "dial",
+  "card_in": "track_slide",
+  "card_ping": "msg_card",
+  "cash_hand": "coins",
+  "cat": "meow",
+  "chair_creak": "creak",
+  "chair_drag": "chairs",
+  "chalk_cross": "chalk_x",
+  "chalk_strike": "chalk_line",
+  "chalk_write": "chalk",
+  "chat_whoosh": "chat_flurry",
+  "chime": "soft_ding",
+  "chirp": "bird",
+  "church_bell": "organ_chord",
+  "clipboard": "card_land",
+  "clock_hands": "clock_spin",
+  "clock_spin_flip": "clock_flip",
+  "cold_shoulder": "frost",
+  "comment": "notify",
+  "comment_pop": "notify",
+  "content_sigh": "sigh",
+  "contented_sigh": "sigh",
+  "contract_tear": "paper_tear",
+  "counter_ding": "ding",
+  "counter_land": "ding",
+  "counter_tick": "click",
+  "creak_door": "door_creak",
+  "cross": "chalk_x",
+  "crowd_gasp": "gasp",
+  "crowd_groan": "slump",
+  "crumple_paper": "crumple",
+  "curtain_call": "curtains",
+  "curtain_open": "curtains",
+  "deadpan_blink": "blink",
+  "delete": "keyboard_delete",
+  "delivery_scooter": "scooter",
+  "disappear": "fade_shimmer",
+  "door_bang": "door_slam",
+  "door_open": "door",
+  "dots": "typing_blip",
+  "dotted_route": "pen_route",
+  "dramatic_sting": "sting_1",
+  "drawer": "drawer_close",
+  "drawer_click": "drawer_lock",
+  "dream": "dream_in",
+  "dream_bubble": "dream_in",
+  "dream_burst": "dream_pop",
+  "dream_grow": "dream_waves",
+  "dream_harp": "dream_in",
+  "empty_clunk": "thud",
+  "envelope_wobble": "wobble",
+  "express": "van_zoom",
+  "eyes_sparkle": "sparkle",
+  "fade_out": "fade_shimmer",
+  "feature_popup": "feature_chime",
+  "first_customer": "shop_bell",
+  "first_ring": "ring_pickup",
+  "flash": "camera_shutter",
+  "flood": "notif_flood",
+  "forward_arrow": "forward_whoosh",
+  "forward_send": "forward_whoosh",
+  "found_chime": "found",
+  "freeze_whoosh": "whoosh",
+  "frost_crackle": "frost",
+  "gasp_crowd": "gasp",
+  "gavel_bang": "gavel",
+  "glasses": "click",
+  "glasses_on": "click",
+  "glitter_rain": "glitter_fall",
+  "glow": "beam",
+  "gossip_sparkle": "sparkle",
+  "group_chat": "chat_flurry",
+  "hack": "glitch",
+  "hacker": "glitch",
+  "halo": "angelic_chord",
+  "harrumph": "huff",
+  "heart": "heart_pop",
+  "heart_pat": "heartbeat",
+  "heart_rate": "monitor_beeps",
+  "heart_react": "heart_pop",
+  "heavy": "thud",
+  "honk": "toy_horn",
+  "horn": "toy_horn",
+  "icon": "pop",
+  "install_chime": "update_chime",
+  "jar": "card_drop",
+  "jar_clink": "clink",
+  "jolt": "whoosh_2",
+  "judge_gavel": "gavel",
+  "kettle_boil": "kettle_whistle",
+  "last_seen": "dim",
+  "last_stop": "sign_pop",
+  "lean_creak": "creak",
+  "line_draw": "chalk_line",
+  "lineup": "camera_shutter",
+  "loading_loop": "loading",
+  "lock_rattle": "lock",
+  "map_unroll": "unroll",
+  "memo": "card_land",
+  "message": "receive",
+  "message_card": "msg_card",
+  "message_in": "receive",
+  "meter_ding": "stage",
+  "meter_lamp": "stage",
+  "meter_rise": "swell",
+  "meter_up": "grow",
+  "mirror": "mirror_shimmer",
+  "monitor": "monitor_beeps",
+  "mouse_click": "click",
+  "mouth_zip": "zip",
+  "msg_card_pop": "msg_card",
+  "mum_ring": "mobile_ring",
+  "neighbours": "chatter",
+  "newspaper": "page_flip",
+  "notification": "notify",
+  "notification_flood": "notif_flood",
+  "notifications": "notif_flood",
+  "organ": "organ_chord",
+  "out_of_service": "atm_offline",
+  "over_easy": "vault_spin",
+  "paper_crumple": "crumple",
+  "paper_flurry": "papers",
+  "paper_stack": "card_land",
+  "papers_fly": "papers",
+  "parcel_land": "thud",
+  "parcel_tiptoe": "tiptoe",
+  "permission": "stamp_yes",
+  "phone_buzz_table": "buzz",
+  "phone_call": "phone_ring",
+  "phone_grab": "pickup",
+  "phone_pickup": "pickup",
+  "phone_silent": "silent_click",
+  "phone_tap": "click",
+  "pile_crash": "pile_topple",
+  "pin": "pop",
+  "pin_drop": "pop",
+  "ping": "notify",
+  "plan_ride": "scooter_pass",
+  "play": "play_click",
+  "polite_no": "pop",
+  "prayer": "organ_chord",
+  "prayer_beam": "beam",
+  "promoted": "badge_pin",
+  "psst": "whisper",
+  "record": "record_start",
+  "reflection": "mirror_shimmer",
+  "register": "ka_ching",
+  "relief_sigh": "sigh",
+  "result_ding": "found",
+  "ring": "ring_sparkle",
+  "ring_back": "ringback",
+  "rise_chime": "grow",
+  "rose_sparkle": "sparkle",
+  "route": "pen_route",
+  "scales": "scales_creak",
+  "scooter_putt": "scooter",
+  "screen_tap": "tap",
+  "scroll_unroll": "unroll",
+  "shop_door_bell": "shop_bell",
+  "shop_pop": "box_open",
+  "shush": "shh",
+  "sign": "sign_pop",
+  "silent_mode": "silent_click",
+  "skull_glitch": "glitch",
+  "sneak": "tiptoe",
+  "snore_soft": "snore",
+  "sofa": "sofa_scrape",
+  "sofa_drag": "sofa_scrape",
+  "sofa_settle": "sofa_sit",
+  "soft_no": "pop",
+  "spin": "clock_spin",
+  "spinner": "loading",
+  "spotlight_on": "spotlight",
+  "spring": "boing",
+  "stadium": "crowd_cheer",
+  "stage_ding": "stage",
+  "stamp_granted": "stamp_yes",
+  "stand_tall": "grow",
+  "stand_up": "whoosh_2",
+  "status_post": "notify",
+  "strain_creak": "strain",
+  "strain_hum": "wobble",
+  "street_chatter": "chatter",
+  "string_twang": "strings",
+  "subscribe": "button_press",
+  "subscription": "stamp",
+  "supplier": "boing",
+  "swish": "whoosh",
+  "switch_off": "click",
+  "switch_silent": "silent_click",
+  "swoon_wobble": "swoon",
+  "tag_pop": "pop",
+  "tear": "paper_tear",
+  "till": "ka_ching",
+  "till_beep": "lab_beep",
+  "timer": "clock_tick",
+  "timer_tick": "clock_tick",
+  "track_card": "track_slide",
+  "track_update": "track_ding",
+  "tracking_ding": "track_ding",
+  "tracking_update": "track_ding",
+  "translate_beep": "lab_beep",
+  "tray": "plate_slide",
+  "trombone": "sad_trombone",
+  "tumbleweed_whoosh": "tumbleweed",
+  "typing_dot": "typing_blip",
+  "unpack": "thud",
+  "unroll_scroll": "unroll",
+  "update": "update_chime",
+  "van": "van_zoom",
+  "van_door": "van_doors",
+  "vault": "vault_shut",
+  "vault_door": "vault_shut",
+  "vibes": "wobble",
+  "vibrate": "phone_buzz",
+  "vibrate_table": "buzz",
+  "vn_play": "play_click",
+  "voice_note_play": "play_click",
+  "volume_drop": "dim",
+  "volume_rise": "swell",
+  "warning": "sign_swing",
+  "warning_sign": "sign_swing",
+  "wave_whoosh": "whoosh_2",
+  "wedding_ring": "ring_sparkle",
+  "whisper_chain": "whisper",
+  "whisper_swish": "whisper",
+  "whistle": "referee_whistle",
+  "wings": "flutter",
+  "yes_dark": "power_down",
+  "zipper": "zip",
+  "zone_reveal": "sting_2",
+  "cheer_small": "cheer",
+  "claps": "clap_crowd",
+  "clapping": "clap_crowd",
+  "laughs": "crowd_laugh",
+  "room_laugh": "crowd_laugh",
+  "chair": "chair_scrape",
+  "feedback": "mic_feedback",
+  "copier": "photocopier",
+  "door_close": "door_shut",
+  "crickets": "cricket",
+  "clock_in": "clock_card",
+  "clock_bell_soft": "clock_bell"
+ },
+ "silent_on_purpose": {
+  "trap": "the score plays it: the trap's brass hit (C, E-flat, G-flat) after \"a trap with a microphone.\"",
+  "trap_snap": "the score plays it (see trap)",
+  "karaoke": "the score plays it: the karaoke organ under \"mouthing it with you\"",
+  "waiter": "the score plays it: the waiter's tiptoe walks past in the flashback waltz",
+  "one": "\"One.\": the score plays it, one vibraphone B-flat5 in the breath",
+  "gulp": "\"Stay with me.\": a swallow would talk over the line; the picture carries it",
+  "nobody": "\"Why? Nobody asked.\": the score's stop-down is the joke; the crickets are kept for \"Silence.\"",
+  "rooms": "room tone stays silent, as in the series: under the narration and the score it only adds mud; the mix's faint air floor keeps the stop-downs alive"
+ }
+}

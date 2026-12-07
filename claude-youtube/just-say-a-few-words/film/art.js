@@ -1,7 +1,9 @@
-/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY — the art adapter (global ART), as in every episode since Firstborn.
-   This episode's roles: you (ART.YOU = 'hero', Tuesday you), monday_you (the idealised hero), brain, fear; the cameos stranger, friend,
-   coworker, mum. Until kit/pov.js draws monday_you he is the hero recoloured (ART.VARIANTS.monday_you); variants may carry `extra`
-   character keys (a hat, glasses), which film/monday.js uses for the outfits the kit is still drawing.
+/* POV: SOMEONE SAYS JUST SAY A FEW WORDS — the art adapter (global ART), as in every episode since Firstborn.
+   This episode's roles: you (ART.YOU = 'hero', in his hoodie as always), the brain, the child, and the wedding cast in wedding clothes:
+   mc (boss), bride (sis), groom (coworker), uncle (dad), waiter (stranger), teacher (mum's look, the 2009 flashback), the four earlier
+   speakers friend, aunt, cousin, mum, and the background guests g_a..g_e (other faces in smart clothes). ART.WED_BASE maps a wedding role
+   to its face; film/fewwords.js (FW.dressed) asks the kit for that role's own id, then outfit 'wedding', else draws the recoloured
+   stand-ins below (ART.VARIANTS fw_wed_*); variants may carry `extra` character keys (a top's kind, a tie, a pocket square).
    (Originally:) the art adapter (global ART). Sequences never call the kits directly: they call c.set /
    c.setFront / c.fig / c.prop, which use the real art when it is loaded (SETS from kit/sets.js, POV.figure from kit/pov.js) and
    draw clean, labelled stand-ins when it is not, so the timeline always scrubs and the real art drops in without edits.
@@ -165,7 +167,10 @@
     // I Told One Person: "you" blinks as the hero does, whoever plays the role
     you: 1, heroine: 1,
     // POV: Your Entire Life Starts Next Monday: Monday you, the brain and Fear blink on their own schedules
-    monday_you: 19, brain: 20, fear: 21 };
+    monday_you: 19, brain: 20, fear: 21,
+    // POV: Someone Says Just Say a Few Words: the wedding roles blink as their faces do; the child and the guests on their own schedules
+    child: 22, _fw_child: 22, mc: 2, bride: 8, groom: 5, waiter: 6, teacher: 4, fw_wed_boss: 2, fw_wed_sis: 8, fw_wed_coworker: 5, fw_wed_dad: 7, fw_wed_friend: 3,
+    fw_wed_aunt: 11, fw_wed_cousin: 16, fw_wed_mum: 4, fw_wed_stranger: 6, g_a: 23, g_b: 24, g_c: 25, g_d: 26, g_e: 27 };
   // a seed for any other id (dot-suffixed ids share their base's)
   const seedOf = who => SEED[who] || SEED[String(who).split('.')[0]] || (/^(you|hero)_/.test(String(who)) ? 1 : 0) || (9 + (FILM.hashStr(String(who)) % 40));
   const EXPR_ALIAS = { beaming: 'happy', calm: 'neutral', honest: 'happy' };
@@ -184,6 +189,9 @@
     mum: ['mum'], dad: ['dad'], sis: ['sis'], aunt: ['aunt'], stranger: ['stranger'],
     // POV: Your Entire Life Starts Next Monday (DECISIONS): Monday you (option A until the author picks), the brain, Fear
     monday_you: ['monday_you'], brain: ['brain'], fear: ['fear'],
+    // POV: Someone Says Just Say a Few Words: the child (film/fewwords.js registers a stand-in id while the kit lacks 'child') and the
+    // wedding roles' own ids when the Characters kit adds them (FW.dressed tries these before outfit 'wedding' and the recolours)
+    child: ['child', '_fw_child'], mc: ['mc'], bride: ['bride'], groom: ['groom'], waiter: ['waiter'], teacher: ['teacher'],
     sister: ['fb_sister', 'sister'], brother: ['fb_brother', 'brother'],
     auntie: ['fb_auntie', 'auntie'], auntie2: ['fb_auntie2', 'auntie2'], auntie3: ['fb_auntie3', 'auntie3'],
     uncle: ['fb_uncle1', 'uncle'], uncle2: ['fb_uncle2', 'uncle2'],
@@ -197,6 +205,9 @@
   // roles the kit has no figure for yet, drawn as a recoloured variant of one it has (a second and third auntie for the wedding)
   // e.g. { auntie2: { base: 'fb_auntie', top: [c, sh], bottom: [c, sh], hair: [c, sh, hi], skin: 'fbSkinMum' } }
   // Your Mum Discovers WhatsApp: the new family's stand-ins until kit/pov.js has dad, sis, aunt, cousin (each steps aside then)
+  function suit(c, sh, tie, tieSh, square) { return { k: 'suit', c, sh, shirt: '#FFFFFF', tie, tieSh, square, cuffC: '#FFFFFF' }; }
+  function trou(c, sh) { return { k: 'trousers', c, sh, crease: 1, w: 52 }; }
+  const DRESS = { k: 'dress', c: '#393939', sole: '#262626' };
   ART.VARIANTS = {
     dad: { base: 'boss', top: ['#6F9CC0', '#5B87AA'], bottom: ['#5A5550', '#48443F'] },
     sis: { base: 'heroine', top: ['#E37F78', '#C9675F'], skin: 'skin' },
@@ -205,7 +216,25 @@
     // POV: Your Entire Life Starts Next Monday: Monday you until kit/pov.js draws 'monday_you' (option A: a gold-and-cream tracksuit; the
     // headband, glint and rim light are film/monday.js's stand-ins). A warm deep gold, never a highlighter yellow.
     monday_you: { base: 'hero', top: ['#DDA23A', '#BF862A'], bottom: ['#FFF1D6', '#EAD8B6'], shoes: '#FFF1D6' },
+    // POV: Someone Says Just Say a Few Words: the wedding clothes until the Characters kit draws them (each steps aside then)
+    fw_wed_boss: { base: 'boss', extra: { top: suit('#2B2D36', '#1E2027', '#1c1c1c', '#000000', '#FFFFFF'), bottom: trou('#2B2D36', '#1E2027') } },   // the MC's tux
+    fw_wed_sis: { base: 'sis', extra: { top: { k: 'gown', c: '#FFFFFF', sh: '#EDE6DA', stole: '#F4E3C3' }, bottom: { k: 'skirt', c: '#FFFFFF', sh: '#EDE6DA' }, shoes: { k: 'flat', c: '#F4E3C3' } } },
+    fw_wed_coworker: { base: 'coworker', extra: { top: suit('#3F5E8C', '#334E76', '#E37F78', '#C9665F', '#FFFFFF'), bottom: trou('#3F5E8C', '#334E76') } },
+    fw_wed_dad: { base: 'dad', extra: { top: suit('#4A4F57', '#3B3F46', '#3A8594', '#2F7280', '#F4BF54'), bottom: trou('#4A4F57', '#3B3F46') } },
+    fw_wed_friend: { base: 'friend', extra: { top: suit('#C9573F', '#AD4733', '#2F4F5E', '#243E4A', '#FFFFFF'), bottom: trou('#2F3A4A', '#252E3B'), shoes: DRESS } },
+    fw_wed_aunt: { base: 'aunt', extra: { bottom: { k: 'skirt', c: '#2F4F5E', sh: '#243E4A' } } },
+    fw_wed_cousin: { base: 'cousin', extra: { top: suit('#7C8653', '#6A7346', '#C4573C', '#A84830', '#FFFFFF'), bottom: trou('#7C8653', '#6A7346'), shoes: DRESS } },
+    fw_wed_mum: { base: 'mum', extra: { top: { k: 'cardigan', c: '#B04F8C', sh: '#963F76', under: '#FFF4E3' }, bottom: { k: 'skirt', c: '#2F4F5E', sh: '#243E4A' } } },
+    fw_wed_stranger: { base: 'stranger', extra: { top: suit('#FFFFFF', '#E6E6E6', '#1c1c1c', '#000000', '#FFFFFF'), bottom: trou('#26292F', '#1B1D22'), shoes: DRESS } },   // the waiter's white jacket
+    // the background guests: other faces of the series in smart clothes (never region-specific dress)
+    g_a: { base: 'heroine', extra: { top: { k: 'blouse', c: '#5FAF6E', sh: '#4C955A', scarf: '#FFF4E3', scarfSh: '#EBDCC6', scarfDot: '#F4BF54' }, bottom: { k: 'skirt', c: '#2F4F5E', sh: '#243E4A' }, shoes: { k: 'flat', c: '#2F4F5E' } } },
+    g_b: { base: 'fb_dad', extra: { top: suit('#2F6E8E', '#255A75', '#F4BF54', '#DCA640', '#FFFFFF'), bottom: trou('#2F6E8E', '#255A75'), shoes: DRESS } },
+    g_c: { base: 'fb_uncle2', extra: { top: suit('#8E3B5B', '#76304B', '#F4BF54', '#DCA640', '#FFFFFF'), bottom: trou('#3F3A40', '#322E33'), shoes: DRESS } },
+    g_d: { base: 'fb_mum', extra: { hair: 'puffs', top: { k: 'blouse', c: '#F4BF54', sh: '#DCA640', scarf: '#3A8594', scarfSh: '#2F7280', scarfDot: '#FFFFFF' }, bottom: { k: 'skirt', c: '#3A8594', sh: '#2F7280' }, shoes: { k: 'flat', c: '#3A8594' } } },
+    g_e: { base: 'fb_okafor_son', extra: { top: suit('#7B848C', '#69717A', '#E37F78', '#C9665F', '#FFFFFF'), bottom: trou('#7B848C', '#69717A'), shoes: DRESS } },
   };
+  // the face each wedding role wears (FW.dressed)
+  ART.WED_BASE = { mc: 'boss', bride: 'sis', groom: 'coworker', uncle: 'dad', waiter: 'stranger', teacher: 'mum' };
 
   const castHas = id => { const P = pov(); return !!(P && P.CAST && P.CAST[String(id).split('.')[0]]); };
   ART.resolve = function (role) {
@@ -228,7 +257,7 @@
     if (v.top) o.top = Object.assign({}, b.top, { c: v.top[0], sh: v.top[1] }); if (v.bottom) o.bottom = Object.assign({}, b.bottom, { c: v.bottom[0], sh: v.bottom[1] });
     if (v.hair && b.hair) o.hair = Object.assign({}, b.hair, { c: v.hair[0], sh: v.hair[1], hi: v.hair[2] }); if (v.skin && P.C[v.skin]) o.skin = P.C[v.skin];
     if (v.shoes && b.shoes) o.shoes = Object.assign({}, b.shoes, { c: v.shoes });
-    if (v.extra) Object.assign(o, v.extra);   // other character keys (hat, glasses, a top's kind): film/monday.js's outfit stand-ins
+    if (v.extra) Object.assign(o, v.extra);   // other character keys (hat, glasses, a top's kind): film/fewwords.js's wedding clothes
     return (variantCache[role] = o);
   }
   // ages: the kit draws them when it has POV.buildWho (it maps baby/newborn/toddler/kid/teen/adult/grown itself) or says so per entry

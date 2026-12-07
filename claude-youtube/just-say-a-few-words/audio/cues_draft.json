@@ -1,0 +1,1048 @@
+{
+ "about": "audio/cues_draft.json, written by tools/cues_draft.py from design/SEQUENCES.md under the fixed cue names, used when out/cuesheet.json is missing",
+ "total": 214.98,
+ "narration_end": 206.96,
+ "seqs": [
+  {
+   "id": "Q01",
+   "title": "The MC says your name",
+   "start": 0.0,
+   "end": 23.7
+  },
+  {
+   "id": "Q02",
+   "title": "The walk to the mic",
+   "start": 23.7,
+   "end": 54.22
+  },
+  {
+   "id": "Q03",
+   "title": "Mistake one: copying",
+   "start": 54.22,
+   "end": 69.54
+  },
+  {
+   "id": "Q04",
+   "title": "Mistake two: a few words",
+   "start": 69.54,
+   "end": 78.32
+  },
+  {
+   "id": "Q05",
+   "title": "A quick pause",
+   "start": 78.32,
+   "end": 88.24
+  },
+  {
+   "id": "Q06",
+   "title": "Mistake three: the life story",
+   "start": 88.24,
+   "end": 117.74
+  },
+  {
+   "id": "Q07",
+   "title": "The rescue plan",
+   "start": 117.74,
+   "end": 150.5
+  },
+  {
+   "id": "Q08",
+   "title": "How it sounds",
+   "start": 150.5,
+   "end": 179.02
+  },
+  {
+   "id": "Q09",
+   "title": "Back to the wedding",
+   "start": 179.02,
+   "end": 197.26
+  },
+  {
+   "id": "Q10",
+   "title": "Tell me",
+   "start": 197.26,
+   "end": 206.98
+  },
+  {
+   "id": "End",
+   "title": "End screen",
+   "start": 206.98,
+   "end": 214.98
+  }
+ ],
+ "beds": [
+  {
+   "seq": "Q01",
+   "name": "music",
+   "t0": 0.0,
+   "t1": 214.98,
+   "p": {
+    "mood": "the score composed in code (audio/score/SCORE.md), played whole"
+   }
+  },
+  {
+   "seq": "Q01",
+   "name": "clock_tick",
+   "t0": 13.56,
+   "t1": 15.6,
+   "p": {
+    "what": "the clock ticking while it runs"
+   }
+  },
+  {
+   "seq": "Q02",
+   "name": "clock_tick",
+   "t0": 24.02,
+   "t1": 24.78,
+   "p": {
+    "what": "the clock ticking while it runs"
+   }
+  },
+  {
+   "seq": "Q02",
+   "name": "clock_tick",
+   "t0": 40.82,
+   "t1": 41.68,
+   "p": {
+    "what": "the clock ticking while it runs"
+   }
+  },
+  {
+   "seq": "Q05",
+   "name": "clock_tick",
+   "t0": 87.28,
+   "t1": 89.7,
+   "p": {
+    "what": "the clock ticking while it runs"
+   }
+  },
+  {
+   "seq": "Q09",
+   "name": "clock_tick",
+   "t0": 179.46,
+   "t1": 180.68,
+   "p": {
+    "what": "the clock ticking while it runs"
+   }
+  }
+ ],
+ "cues": [
+  {
+   "t": 7.46,
+   "name": "spotlight",
+   "seq": "Q01",
+   "x": 0.62,
+   "word": "name.",
+   "word_t": 7.46,
+   "p": {
+    "what": "a spotlight swings onto you mid-chew"
+   }
+  },
+  {
+   "t": 9.34,
+   "name": "whoosh",
+   "seq": "Q01",
+   "x": 0.5,
+   "word": "say",
+   "word_t": 9.34,
+   "p": {
+    "what": "every head at your table turns"
+   }
+  },
+  {
+   "t": 11.28,
+   "name": "clock_card",
+   "seq": "Q01",
+   "x": 0.5,
+   "word": "You",
+   "word_t": 11.28,
+   "p": {
+    "what": "THE CLOCK swings in on its cable"
+   }
+  },
+  {
+   "t": 16.2,
+   "name": "stamp",
+   "seq": "Q01",
+   "x": 0.5,
+   "word": "panic,",
+   "word_t": 16.2,
+   "p": {
+    "what": "the PANIC label on your face"
+   }
+  },
+  {
+   "t": 17.16,
+   "name": "pop",
+   "seq": "Q01",
+   "x": 0.35,
+   "word": "mistakes",
+   "word_t": 17.16,
+   "p": {
+    "what": "three red MISTAKE cards fan out"
+   }
+  },
+  {
+   "t": 17.3,
+   "name": "pop",
+   "seq": "Q01",
+   "x": 0.5,
+   "word": "mistakes",
+   "word_t": 17.16,
+   "p": {
+    "what": "three red MISTAKE cards fan out"
+   }
+  },
+  {
+   "t": 17.44,
+   "name": "pop",
+   "seq": "Q01",
+   "x": 0.6499999999999999,
+   "word": "everyone",
+   "word_t": 17.58,
+   "p": {
+    "what": "three red MISTAKE cards fan out"
+   }
+  },
+  {
+   "t": 19.4,
+   "name": "ding",
+   "seq": "Q01",
+   "x": 0.6,
+   "word": "rescue",
+   "word_t": 19.4,
+   "p": {
+    "what": "a life ring labelled RESCUE PLAN"
+   }
+  },
+  {
+   "t": 23.7,
+   "name": "clock_card",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "Three",
+   "word_t": 23.7,
+   "p": {
+    "what": "THE CLOCK swings in on its cable"
+   }
+  },
+  {
+   "t": 24.88,
+   "name": "chair_scrape",
+   "seq": "Q02",
+   "x": 0.45,
+   "word": "stand",
+   "word_t": 24.88,
+   "p": {
+    "what": "you rise; the chair scrapes"
+   }
+  },
+  {
+   "t": 26.02,
+   "name": "wobble",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "legs",
+   "word_t": 25.92,
+   "p": {
+    "what": "your legs wobble like jelly"
+   }
+  },
+  {
+   "t": 28.58,
+   "name": "clap_crowd",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "claps,",
+   "word_t": 28.72,
+   "p": {
+    "what": "everyone claps"
+   }
+  },
+  {
+   "t": 31.7,
+   "name": "clap_crowd",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "Why",
+   "word_t": 31.7,
+   "p": {
+    "kind": "loud",
+    "after_speech": 0.3,
+    "what": "giant clapping hands, sound rings, you flinch"
+   }
+  },
+  {
+   "t": 33.88,
+   "name": "stare_sting",
+   "seq": "Q02",
+   "x": 0.7,
+   "word": "Why",
+   "word_t": 33.88,
+   "p": {
+    "after_speech": 0.3,
+    "what": "the child at the front table, unblinking"
+   }
+  },
+  {
+   "t": 34.92,
+   "name": "swell",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "so",
+   "word_t": 34.92,
+   "p": {
+    "what": "the aisle stretches, the mic stand shrinks into the distance"
+   }
+  },
+  {
+   "t": 38.4,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.7,
+   "word": "40",
+   "word_t": 38.4,
+   "p": {
+    "what": "the sign: MIC 40 KM"
+   }
+  },
+  {
+   "t": 40.42,
+   "name": "clock_card",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "Two",
+   "word_t": 40.42,
+   "p": {
+    "what": "THE CLOCK swings in on its cable"
+   }
+  },
+  {
+   "t": 43.42,
+   "name": "mic_feedback",
+   "seq": "Q02",
+   "x": 0.5,
+   "word": "Your",
+   "word_t": 43.42,
+   "p": {
+    "after_speech": 0.3,
+    "what": "you grab the mic: it howls"
+   }
+  },
+  {
+   "t": 44.02,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.6,
+   "word": "don't",
+   "word_t": 44.02,
+   "p": {
+    "what": "the brain holds up a card"
+   }
+  },
+  {
+   "t": 49.26,
+   "name": "pop",
+   "seq": "Q02",
+   "x": 0.6,
+   "word": "then",
+   "word_t": 49.26,
+   "p": {
+    "what": "the brain's card is blank"
+   }
+  },
+  {
+   "t": 51.46,
+   "name": "tumbleweed",
+   "seq": "Q02",
+   "x": 0.7,
+   "word": "The",
+   "word_t": 51.46,
+   "p": {
+    "after_speech": 0.4,
+    "what": "Silence.: a tumbleweed rolls through"
+   }
+  },
+  {
+   "t": 51.56,
+   "name": "cricket",
+   "seq": "Q02",
+   "x": 0.3,
+   "word": "brain",
+   "word_t": 51.62,
+   "p": {
+    "what": "Silence.: a cricket"
+   }
+  },
+  {
+   "t": 54.16,
+   "name": "door_shut",
+   "seq": "Q02",
+   "x": 0.75,
+   "word": "Mistake",
+   "word_t": 54.22,
+   "p": {
+    "after_speech": 0.4,
+    "what": "the brain walks out through an EXIT door; it swings shut"
+   }
+  },
+  {
+   "t": 54.38,
+   "name": "stamp",
+   "seq": "Q03",
+   "x": 0.5,
+   "word": "1.",
+   "word_t": 54.38,
+   "p": {
+    "what": "the MISTAKE 1 card"
+   }
+  },
+  {
+   "t": 55.28,
+   "name": "photocopier",
+   "seq": "Q03",
+   "x": 0.6,
+   "word": "Copying",
+   "word_t": 55.28,
+   "p": {
+    "what": "a photocopier spitting out identical speeches"
+   }
+  },
+  {
+   "t": 61.5,
+   "name": "pop",
+   "seq": "Q03",
+   "x": 0.2,
+   "word": "four",
+   "word_t": 61.5,
+   "p": {
+    "what": "an earlier speaker ticked (1 of 4)"
+   }
+  },
+  {
+   "t": 61.8,
+   "name": "pop",
+   "seq": "Q03",
+   "x": 0.4,
+   "word": "speakers",
+   "word_t": 61.8,
+   "p": {
+    "what": "an earlier speaker ticked (2 of 4)"
+   }
+  },
+  {
+   "t": 62.48,
+   "name": "pop",
+   "seq": "Q03",
+   "x": 0.6000000000000001,
+   "word": "already",
+   "word_t": 62.48,
+   "p": {
+    "what": "an earlier speaker ticked (3 of 4)"
+   }
+  },
+  {
+   "t": 62.84,
+   "name": "pop",
+   "seq": "Q03",
+   "x": 0.8,
+   "word": "said",
+   "word_t": 62.84,
+   "p": {
+    "what": "an earlier speaker ticked (4 of 4)"
+   }
+  },
+  {
+   "t": 64.54,
+   "name": "pop",
+   "seq": "Q03",
+   "x": 0.55,
+   "word": "fifth.",
+   "word_t": 64.54,
+   "p": {
+    "what": "a #5 tag on you"
+   }
+  },
+  {
+   "t": 69.86,
+   "name": "stamp",
+   "seq": "Q04",
+   "x": 0.5,
+   "word": "2.",
+   "word_t": 69.86,
+   "p": {
+    "what": "the MISTAKE 2 card"
+   }
+  },
+  {
+   "t": 71.08,
+   "name": "pop",
+   "seq": "Q04",
+   "x": 0.5,
+   "word": "a",
+   "word_t": 71.08,
+   "p": {
+    "what": "the card: A FEW WORDS = 3"
+   }
+  },
+  {
+   "t": 74.38,
+   "name": "whoosh",
+   "seq": "Q04",
+   "x": 0.5,
+   "word": "not.",
+   "word_t": 74.36,
+   "p": {
+    "what": "the 3 crossed out; an endless scroll unrolls"
+   }
+  },
+  {
+   "t": 78.32,
+   "name": "clock_card",
+   "seq": "Q05",
+   "x": 0.5,
+   "word": "Quick",
+   "word_t": 78.32,
+   "p": {
+    "what": "THE CLOCK swings in on its cable"
+   }
+  },
+  {
+   "t": 78.5,
+   "name": "stamp",
+   "seq": "Q05",
+   "x": 0.58,
+   "word": "pause.",
+   "word_t": 78.5,
+   "p": {
+    "what": "the PAUSE badge slams on, the clock freezes"
+   }
+  },
+  {
+   "t": 82.58,
+   "name": "subscribe_press",
+   "seq": "Q05",
+   "x": 0.6,
+   "word": "subscribe.",
+   "word_t": 82.38,
+   "p": {
+    "what": "the subscribe button pressed"
+   }
+  },
+  {
+   "t": 83.84,
+   "name": "bell",
+   "seq": "Q05",
+   "x": 0.65,
+   "word": "know",
+   "word_t": 83.84,
+   "p": {
+    "what": "a bell card with the life ring"
+   }
+  },
+  {
+   "t": 86.44,
+   "name": "clock_card",
+   "seq": "Q05",
+   "x": 0.5,
+   "word": "back",
+   "word_t": 86.44,
+   "p": {
+    "what": "THE CLOCK swings in on its cable"
+   }
+  },
+  {
+   "t": 89.96,
+   "name": "stamp",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "3.",
+   "word_t": 89.96,
+   "p": {
+    "what": "the MISTAKE 3 card"
+   }
+  },
+  {
+   "t": 93.24,
+   "name": "whoosh",
+   "seq": "Q06",
+   "x": 0.5,
+   "word": "the",
+   "word_t": 93.24,
+   "p": {
+    "what": "a sepia flashback frame, 2009"
+   }
+  },
+  {
+   "t": 104.92,
+   "name": "clock_tick",
+   "seq": "Q06",
+   "x": 0.3,
+   "word": "his",
+   "word_t": 104.92,
+   "p": {
+    "what": "Uncle taps his watch"
+   }
+  },
+  {
+   "t": 106.56,
+   "name": "phone_buzz",
+   "seq": "Q06",
+   "x": 0.7,
+   "word": "lights",
+   "word_t": 106.56,
+   "p": {
+    "what": "someone's phone glows under a table"
+   }
+  },
+  {
+   "t": 117.74,
+   "name": "clock_card",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "Okay,",
+   "word_t": 117.74,
+   "p": {
+    "what": "THE CLOCK swings in on its cable"
+   }
+  },
+  {
+   "t": 119.74,
+   "name": "stamp",
+   "seq": "Q07",
+   "x": 0.58,
+   "word": "Here",
+   "word_t": 119.64,
+   "p": {
+    "what": "the PAUSE badge slams on, the clock freezes"
+   }
+  },
+  {
+   "t": 120.44,
+   "name": "ding",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "plan.",
+   "word_t": 120.44,
+   "p": {
+    "what": "the life ring"
+   }
+  },
+  {
+   "t": 121.3,
+   "name": "pop",
+   "seq": "Q07",
+   "x": 0.3,
+   "word": "Three",
+   "word_t": 121.3,
+   "p": {
+    "what": "three step cards"
+   }
+  },
+  {
+   "t": 121.5,
+   "name": "pop",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "steps",
+   "word_t": 121.52,
+   "p": {
+    "what": "three step cards"
+   }
+  },
+  {
+   "t": 121.7,
+   "name": "pop",
+   "seq": "Q07",
+   "x": 0.7,
+   "word": "under",
+   "word_t": 121.82,
+   "p": {
+    "what": "three step cards"
+   }
+  },
+  {
+   "t": 124.2,
+   "name": "pop",
+   "seq": "Q07",
+   "x": 0.3,
+   "word": "Step",
+   "word_t": 124.2,
+   "p": {
+    "what": "step card 1"
+   }
+  },
+  {
+   "t": 126.28,
+   "name": "clock_tick",
+   "seq": "Q07",
+   "x": 0.7,
+   "word": "10",
+   "word_t": 126.28,
+   "p": {
+    "what": "a 0:10 timer"
+   }
+  },
+  {
+   "t": 128.56,
+   "name": "marker_squeak",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "this",
+   "word_t": 128.56,
+   "p": {
+    "what": "a calendar with this week ringed"
+   }
+  },
+  {
+   "t": 132.54,
+   "name": "pop",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "Step",
+   "word_t": 132.54,
+   "p": {
+    "what": "step card 2"
+   }
+  },
+  {
+   "t": 135.36,
+   "name": "bulb",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "teach",
+   "word_t": 135.36,
+   "p": {
+    "what": "a lightbulb"
+   }
+  },
+  {
+   "t": 138.42,
+   "name": "whoosh",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "points.",
+   "word_t": 138.52,
+   "p": {
+    "what": "ten bullet points collapse into one"
+   }
+  },
+  {
+   "t": 140.96,
+   "name": "pop",
+   "seq": "Q07",
+   "x": 0.7,
+   "word": "Step",
+   "word_t": 140.96,
+   "p": {
+    "what": "step card 3"
+   }
+  },
+  {
+   "t": 142.62,
+   "name": "pop",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "by",
+   "word_t": 142.62,
+   "p": {
+    "what": "name tags"
+   }
+  },
+  {
+   "t": 146.08,
+   "name": "clap_crowd",
+   "seq": "Q07",
+   "x": 0.5,
+   "word": "the",
+   "word_t": 146.08,
+   "p": {
+    "gain_db": -4,
+    "what": "an applause meter at its peak"
+   }
+  },
+  {
+   "t": 150.5,
+   "name": "ding",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "Let",
+   "word_t": 150.5,
+   "p": {
+    "after_speech": 0.3,
+    "what": "a small key"
+   }
+  },
+  {
+   "t": 150.5,
+   "name": "spotlight",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "Let",
+   "word_t": 150.5,
+   "p": {
+    "what": "back at the mic, calm, the spotlight"
+   }
+  },
+  {
+   "t": 155.98,
+   "name": "splash",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "water",
+   "word_t": 155.98,
+   "p": {
+    "what": "the phone drops into a sink"
+   }
+  },
+  {
+   "t": 162.48,
+   "name": "pop",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "one",
+   "word_t": 162.48,
+   "p": {
+    "what": "a phone holding all the icons"
+   }
+  },
+  {
+   "t": 168.46,
+   "name": "crowd_laugh",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "Congratulations,",
+   "word_t": 168.46,
+   "p": {
+    "after_speech": 0.3,
+    "gain_db": -5,
+    "what": "the bride and groom laugh and lean together"
+   }
+  },
+  {
+   "t": 168.76,
+   "name": "clink",
+   "seq": "Q08",
+   "x": 0.55,
+   "word": "and",
+   "word_t": 169.04,
+   "p": {
+    "what": "you raise a glass"
+   }
+  },
+  {
+   "t": 172.04,
+   "name": "crowd_laugh",
+   "seq": "Q08",
+   "x": 0.5,
+   "word": "That",
+   "word_t": 172.04,
+   "p": {
+    "after_speech": 0.3,
+    "what": "the guests laugh; the rice steams"
+   }
+  },
+  {
+   "t": 172.92,
+   "name": "pop",
+   "seq": "Q08",
+   "x": 0.4,
+   "word": "50",
+   "word_t": 172.92,
+   "p": {
+    "what": "a word counter: 48 WORDS"
+   }
+  },
+  {
+   "t": 174.52,
+   "name": "clock_tick",
+   "seq": "Q08",
+   "x": 0.6,
+   "word": "20",
+   "word_t": 174.52,
+   "p": {
+    "what": "a stopwatch at 0:20"
+   }
+  },
+  {
+   "t": 177.34,
+   "name": "stamp",
+   "seq": "Q08",
+   "x": 0.6,
+   "word": "early.",
+   "word_t": 177.34,
+   "p": {
+    "what": "the EARLY badge"
+   }
+  },
+  {
+   "t": 179.02,
+   "name": "clock_card",
+   "seq": "Q09",
+   "x": 0.5,
+   "word": "Back",
+   "word_t": 179.02,
+   "p": {
+    "what": "THE CLOCK swings in on its cable"
+   }
+  },
+  {
+   "t": 179.02,
+   "name": "clap_crowd",
+   "seq": "Q09",
+   "x": 0.5,
+   "word": "Back",
+   "word_t": 179.02,
+   "p": {
+    "after_speech": 0.3,
+    "what": "applause"
+   }
+  },
+  {
+   "t": 181.81,
+   "name": "bell",
+   "seq": "Q09",
+   "x": 0.5,
+   "word": "You",
+   "word_t": 181.76,
+   "p": {
+    "what": "0:00, a soft bell"
+   }
+  },
+  {
+   "t": 184.88,
+   "name": "crowd_laugh",
+   "seq": "Q09",
+   "x": 0.5,
+   "word": "Someone",
+   "word_t": 184.88,
+   "p": {
+    "after_speech": 0.3,
+    "what": "the room laughs"
+   }
+  },
+  {
+   "t": 185.88,
+   "name": "cheer",
+   "seq": "Q09",
+   "x": 0.35,
+   "word": "A",
+   "word_t": 185.88,
+   "p": {
+    "after_speech": 0.3,
+    "what": "Uncle cheers"
+   }
+  },
+  {
+   "t": 186.52,
+   "name": "tiny_hello",
+   "seq": "Q09",
+   "x": 0.3,
+   "word": "waves",
+   "word_t": 186.52,
+   "p": {
+    "what": "the child, now waving"
+   }
+  },
+  {
+   "t": 189.12,
+   "name": "heartbeat",
+   "seq": "Q09",
+   "x": 0.5,
+   "word": "heart",
+   "word_t": 189.12,
+   "p": {
+    "what": "you walk back, a heart thumping in your chest"
+   }
+  },
+  {
+   "t": 190.18,
+   "name": "chairs",
+   "seq": "Q09",
+   "x": 0.45,
+   "word": "sit.",
+   "word_t": 190.18,
+   "p": {
+    "gain_db": -3,
+    "what": "you sit"
+   }
+  },
+  {
+   "t": 193.4,
+   "name": "sparkle",
+   "seq": "Q09",
+   "x": 0.5,
+   "word": "cold.",
+   "word_t": 193.2,
+   "p": {
+    "what": "no steam: a frost sparkle on the rice"
+   }
+  },
+  {
+   "t": 195.34,
+   "name": "ding",
+   "seq": "Q09",
+   "x": 0.7,
+   "word": "great.",
+   "word_t": 195.34,
+   "p": {
+    "what": "the bride gives you a thumbs-up across the hall"
+   }
+  },
+  {
+   "t": 203.3,
+   "name": "pop",
+   "seq": "Q10",
+   "x": 0.5,
+   "word": "Drop",
+   "word_t": 203.3,
+   "p": {
+    "what": "a comment card drops in"
+   }
+  },
+  {
+   "t": 205.84,
+   "name": "whoosh",
+   "seq": "Q10",
+   "x": 0.4,
+   "word": "See",
+   "word_t": 205.84,
+   "p": {
+    "what": "into the end screen"
+   }
+  }
+ ],
+ "silences": [
+  {
+   "seq": "Q02",
+   "t0": 50.18,
+   "t1": 54.06,
+   "line": "Silence."
+  },
+  {
+   "seq": "Q04",
+   "t0": 78.26,
+   "t1": 79.29,
+   "line": "Quick pause."
+  },
+  {
+   "seq": "Q06",
+   "t0": 95.5,
+   "t1": 97.66,
+   "line": "Nobody asked."
+  },
+  {
+   "seq": "Q07",
+   "t0": 117.85,
+   "t1": 119.66,
+   "line": "pause the clock."
+  },
+  {
+   "seq": "Q09",
+   "t0": 192.63,
+   "t1": 194.42,
+   "line": "The rice is cold."
+  }
+ ],
+ "ducks": []
+}

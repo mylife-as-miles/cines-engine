@@ -4487,6 +4487,193 @@
     };
   }
 
+  // ================================================================ Just Say a Few Words: the wedding
+  // The wedding looks on the series' faces: outfit 'wedding' on a face ('boss.wedding', or opts.outfit 'wedding'), or a role id in CAST
+  // (POV.ROLES: mc, bride, groom, uncle, waiter, speaker1..4). New tops: tux, blazer (open over a tee), waistcoat (over a shirt), bodice;
+  // the bride's veil (ch.cape.veil) and pearl comb (ch.tiara); a boutonniere (ch.bout); pearls (ch.necklace). New faces: child, teacher.
+  Object.assign(C, {
+    fwTux: '#30323A', fwTuxSh: '#24262C', fwSatin: '#474B56', fwSatinHi: '#5A5F6C', fwBow: '#1E1F24',
+    fwIvory: '#FFFDF6', fwIvorySh: '#EDE6D8', fwLace: '#E2D8C6', fwPeach: '#F2A07B', fwPeachSh: '#DE8763', fwShoeIvory: '#F3ECE2',
+    fwNavy: '#2F4A66', fwNavySh: '#253C54', fwGrey: '#6E7480', fwGreySh: '#5C616C', fwMaroon: '#9C3B3B', fwMaroonSh: '#83302F', fwCream: '#FFF2D6',
+    fwVest: '#2F3138', fwVestSh: '#23252B', fwBlack: '#33353C', fwBlackSh: '#282A30',
+    fwBlazer: '#34496A', fwBlazerSh: '#2A3C58', fwCharcoal: '#464A54', fwCharcoalSh: '#393C45', fwOlive: '#6D7A4F', fwOliveSh: '#5B6741',
+    fwDress: '#2F6670', fwDressSh: '#26545C', fwPearl: '#FFF8EC', fwPearlSh: '#E8DCC6',
+    fwMustard: '#E0A93B', fwMustardSh: '#C48E27', fwRed: '#D2544A', fwRedSh: '#B44239', fwShorts: '#34496A', fwShortsSh: '#2A3C58',
+    fwSage: '#8FAE8B', fwSageSh: '#7A9876', fwRust: '#9A5A3F', fwRustSh: '#834C35', fwSilver: '#CFCBC6', fwSilverHi: '#EEECE9',
+    fwFlower: '#F6C6B4', fwFlowerSh: '#E9A68F', fwLeaf: '#7FA36B',
+    fwChildSkin: '#D6A07A', fwTeacherSkin: '#C08A62', fwKidHair: '#2B211B', fwKidHairHi: '#45362C', fwWaiterHair: '#2E2520', fwWaiterHairHi: '#4A3C33',
+  });
+  Object.assign(TOPS, {
+    tux: { sw: 82, hw: 80, hem: 22, arm: 46, cuff: 10, sleeve: 'long' },          // a dinner jacket: satin shawl lapels, a bow tie
+    blazer: { sw: 80, hw: 82, hem: 18, arm: 46, cuff: 12, sleeve: 'long' },       // a soft blazer worn open over a tee
+    waistcoat: { sw: 75, hw: 76, hem: 6, arm: 42, cuff: 14, sleeve: 'long' },     // shirt sleeves (the top's colour) and a waistcoat over them
+    bodice: { sw: 68, hw: 60, hem: -16, arm: 26, sleeveW: 44, sleeve: 'short' },  // the bride's fitted bodice, cap sleeves (the skirt is the gown)
+  });
+  function bowTie(F, x, y, col, k) {   // torso detail space: a bow tie centred at (x, y)
+    const g = F.g, s = k || 1, cc = F.c(col), hi = F.c(mix(col, '#FFFFFF', 0.22));
+    [-1, 1].forEach(d => { const p = new Path2D(); p.moveTo(x + d * 5 * s, y - 4 * s); p.quadraticCurveTo(x + d * 14 * s, y - 14 * s, x + d * 25 * s, y - 12 * s);
+      p.quadraticCurveTo(x + d * 29 * s, y, x + d * 25 * s, y + 12 * s); p.quadraticCurveTo(x + d * 14 * s, y + 14 * s, x + d * 5 * s, y + 4 * s); p.closePath();
+      fs(g, p, cc, F.lw * 0.75); polyline(g, [[x + d * 11 * s, y - 3 * s], [x + d * 20 * s, y - 6 * s]], F.ld * 0.6, hi); });
+    fs(g, rrect(x - 6 * s, y - 7 * s, 12 * s, 14 * s, 3 * s), cc, F.lw * 0.7);
+  }
+  const cubPt = (a, b, c2, d, u) => { const v = 1 - u; return [v * v * v * a[0] + 3 * v * v * u * b[0] + 3 * v * u * u * c2[0] + u * u * u * d[0], v * v * v * a[1] + 3 * v * v * u * b[1] + 3 * v * u * u * c2[1] + u * u * u * d[1]]; };
+  Object.assign(TOP_DETAIL, {
+    tux: (F, t) => {   // a white shirt in the V with studs, wing collar points, a bow tie, satin shawl lapels, one button, a white pocket square
+      const g = F.g, c = F.c, lw = F.lw, ld = F.ld, shirt = c(t.shirt || '#FFFFFF');
+      neck(F, 18, -246);
+      const v = new Path2D(); v.moveTo(-34, -262); v.quadraticCurveTo(0, -252, 34, -262); v.lineTo(0, -116); v.closePath(); g.fillStyle = shirt; g.fill(v);
+      polyline(g, [[0, -228], [0, -124]], ld * 0.55, c(C.whiteSh)); [-210, -184, -158].forEach(y => fs(g, circ(0, y, 3.8), c(t.bow || C.fwBow), 0));
+      [-1, 1].forEach(s => fs(g, P([[s * 4, -250], [s * 22, -263], [s * 25, -241], [s * 12, -236]]), shirt, lw * 0.7));
+      [-1, 1].forEach(s => {
+        const p = new Path2D(); p.moveTo(s * 36, -266); p.bezierCurveTo(s * 64, -250, s * 62, -192, s * 34, -150); p.quadraticCurveTo(s * 18, -128, s * 2, -116); p.lineTo(s * 31, -248); p.closePath();
+        fs(g, p, c(t.lapel || t.sh), lw * 0.85);
+        g.save(); g.clip(p); tubeFill(g, quadPts([s * 47, -250], [s * 55, -204], [s * 30, -150], 8), 6, c(t.lapelHi || t.lapel || t.sh)); g.restore();
+      });
+      polyline(g, [[0, -116], [0, t.hem]], lw * 0.8); fs(g, circ(-8, -98, 5), c(t.lapel || t.sh), ld * 0.8);
+      fs(g, P([[34, -176], [64, -176], [64, -168], [34, -168]]), c(t.sh), ld * 0.8); fs(g, P([[40, -176], [46, -190], [52, -180], [58, -192], [60, -176]]), c(t.square || '#FFFFFF'), ld * 0.8);
+      [-1, 1].forEach(s => polyline(g, [[s * 44, -64], [s * 70, -64]], ld));
+      bowTie(F, 0, -246, t.bow || C.fwBow, 1.05);
+    },
+    blazer: (F, t) => {   // worn open over a tee (t.under) or a shirt (t.collar): notched lapels, the fronts parted, two buttons, a pocket square (t.square)
+      const g = F.g, c = F.c, lw = F.lw, ld = F.ld, un = c(t.under || '#FFFFFF');
+      const st = new Path2D(); st.moveTo(-36, -262); st.quadraticCurveTo(0, -250, 36, -262); st.lineTo(30, t.hem + 4); st.lineTo(-30, t.hem + 4); st.closePath();
+      g.save(); g.clip(F.torsoP); g.fillStyle = un; g.fill(st); g.restore();
+      if (t.collar) { neck(F, 18, -246); [-1, 1].forEach(s => fs(g, P([[s * 3, -248], [s * 28, -266], [s * 30, -240], [s * 14, -230]]), un, lw * 0.7)); }
+      else {
+        const u = new Path2D(); u.moveTo(-24, -300); u.lineTo(-24, -254); u.quadraticCurveTo(0, -232, 24, -254); u.lineTo(24, -300); u.closePath(); g.fillStyle = F.skinC; g.fill(u);
+        polyline(g, [[-21, -282], [-21, -254]], lw * 0.8); polyline(g, [[21, -282], [21, -254]], lw * 0.8); polyline(g, quadPts([-27, -255], [0, -230], [27, -255], 8), lw * 0.8);
+      }
+      [-1, 1].forEach(s => { polyline(g, [[s * 30, -146], [s * 30, t.hem]], lw * 0.85);
+        fs(g, P([[s * 36, -266], [s * 58, -250], [s * 47, -216], [s * 57, -204], [s * 31, -142], [s * 30, -250]]), c(t.c), lw * 0.85); });
+      [-112, -76].forEach(y => fs(g, circ(-40, y, 4.8), c(t.sh), ld * 0.8));
+      if (t.square) { fs(g, P([[38, -176], [66, -176], [66, -168], [38, -168]]), c(t.sh), ld * 0.8); fs(g, P([[44, -176], [49, -189], [55, -180], [61, -190], [62, -176]]), c(t.square), ld * 0.8); }
+      [-1, 1].forEach(s => polyline(g, [[s * 44, -62], [s * 70, -62]], ld));
+    },
+    waistcoat: (F, t) => {   // a shirt (the top's colour, so the sleeves are shirt sleeves) under a waistcoat (t.vest): a deep V, buttons, welt pockets, a bow tie (t.bow)
+      const g = F.g, c = F.c, lw = F.lw, ld = F.ld;
+      neck(F, 18, -246);
+      [-1, 1].forEach(s => fs(g, P([[s * 4, -250], [s * 24, -264], [s * 27, -238], [s * 12, -234]]), c(t.c), lw * 0.7));
+      const vs = P([[-28, -254], [0, -148], [28, -254], [50, -240], [58, -206], [70, -160], [140, -160], [140, 80], [-140, 80], [-140, -160], [-70, -160], [-58, -206], [-50, -240]]);
+      g.save(); g.clip(F.torsoP); g.fillStyle = c(t.vest); g.fill(vs); g.clip(vs); g.fillStyle = c(t.vestSh || t.vest); g.fill(P([[-140, -170], [-54, -170], [-48, 80], [-140, 80]])); g.restore();
+      g.save(); g.clip(F.torsoP); strokeP(g, vs, lw * 0.85); g.restore();
+      polyline(g, [[0, -148], [0, t.hem]], lw * 0.8); [-126, -96, -66, -36].forEach(y => fs(g, circ(-7, y, 4.2), c(t.button || t.vestSh || t.sh), ld * 0.7));
+      [-1, 1].forEach(s => polyline(g, [[s * 24, -86], [s * 52, -90]], ld));
+      if (t.bow) bowTie(F, 0, -244, t.bow, 1);
+    },
+    bodice: (F, t) => {   // a scoop neckline edged with lace, two soft darts, a sash (t.sash) with a bow at the waist
+      const g = F.g, c = F.c, lw = F.lw, ld = F.ld, A = [-48, -262], B1 = [-42, -228], B2 = [-20, -214], M = [0, -214], D1 = [20, -214], D2 = [42, -228], Z = [48, -262];
+      g.fillStyle = F.skinC; g.fill(P([[-24, -300], [24, -300], [24, -250], [-24, -250]]));
+      const sc = new Path2D(); sc.moveTo(A[0], A[1]); sc.bezierCurveTo(B1[0], B1[1], B2[0], B2[1], M[0], M[1]); sc.bezierCurveTo(D1[0], D1[1], D2[0], D2[1], Z[0], Z[1]); sc.lineTo(48, -330); sc.lineTo(-48, -330); sc.closePath();
+      g.save(); g.clip(F.torsoP); g.fillStyle = F.skinC; g.fill(sc); g.restore();
+      polyline(g, [[-21, -282], [-21, -256]], lw * 0.8); polyline(g, [[21, -282], [21, -256]], lw * 0.8);
+      const lace = []; for (let i = 0; i <= 12; i++) { const u = i / 12; lace.push(u <= 0.5 ? cubPt(A, B1, B2, M, u * 2) : cubPt(M, D1, D2, Z, u * 2 - 1)); }
+      g.save(); g.clip(F.torsoP);
+      lace.forEach((q, i) => { if (i % 1 === 0) fs(g, circ(q[0], q[1] + 7, 6.5), c(t.lace || t.sh), ld * 0.55); });
+      const ed = new Path2D(); ed.moveTo(A[0], A[1]); ed.bezierCurveTo(B1[0], B1[1], B2[0], B2[1], M[0], M[1]); ed.bezierCurveTo(D1[0], D1[1], D2[0], D2[1], Z[0], Z[1]); strokeP(g, ed, lw * 0.85);
+      [-1, 1].forEach(s => polyline(g, quadPts([s * 30, -190], [s * 26, -130], [s * 22, -70], 6), ld * 0.6, c(t.sh)));
+      if (t.sash) { g.fillStyle = c(t.sash); g.fillRect(-140, -56, 280, 28); polyline(g, [[-140, -56], [140, -56]], ld); polyline(g, [[-140, -28], [140, -28]], ld); }
+      g.restore();
+      if (t.sash) {   // the bow, off to one side, its two tails over the skirt
+        const bx = -30, by = -42, sc2 = c(t.sash);
+        [[-1, 0.5], [1, 0.2]].forEach(([d, r]) => fs(g, P([[bx + d * 4, by - 4], [bx + d * 14, by + 30 + 8 * r], [bx + d * 4 + d * 10, by + 34], [bx + d * 1, by + 4]]), sc2, ld * 0.8));
+        [-1, 1].forEach(d => fs(g, ell(bx + d * 15, by - 2, 14, 9, d * 0.3), sc2, ld * 0.85));
+        fs(g, circ(bx, by, 6.5), c(t.sashSh || t.sash), ld * 0.8);
+      }
+    },
+  });
+  // ---- the veil (a cape with .veil: from a comb at the crown, sheer, down behind the shoulders to the hips) and the pearl comb (ch.tiara)
+  function veilDraw(F, cp, pose, lean) {
+    const g = F.g, a = F.headPt([-64, -70]), b = F.headPt([64, -70]), sd = pose.stance === 'side' ? -56 : 0, L = cp.len != null ? cp.len : -30, hw = cp.w || 138;
+    const p = new Path2D(); p.moveTo(a[0], a[1]);
+    p.bezierCurveTo(a[0] - 64, a[1] + 70, -hw - 12 + sd, -190, -hw + sd, L);
+    p.quadraticCurveTo(-hw * 0.5 + sd, L + 20, sd, L + 8); p.quadraticCurveTo(hw * 0.5 + sd, L + 20, hw + sd, L);
+    p.bezierCurveTo(hw + 12 + sd, -190, b[0] + 64, b[1] + 70, b[0], b[1]);
+    p.quadraticCurveTo((a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 34, a[0], a[1]); p.closePath();
+    g.save(); g.globalAlpha *= cp.alpha || 0.72; g.fillStyle = F.c(cp.c || '#FFFFFF'); g.fill(p); g.restore();
+    g.save(); g.clip(p); g.globalAlpha *= 0.5; [-0.62, -0.3, 0.3, 0.62].forEach(k => polyline(g, quadPts([k * 90, -330], [k * 120 + sd, -180], [k * hw * 0.96 + sd, L + 6], 8), F.ld * 0.8, F.c(cp.sh || '#D9D4CC'))); g.restore();
+    strokeP(g, p, F.lw * 0.8);
+  }
+  const capeDraw1 = capeDraw;
+  capeDraw = function (F, cp, pose, lean, T, back) { if (cp && cp.veil) return veilDraw(F, cp, pose, lean, T, back); return capeDraw1(F, cp, pose, lean, T, back); };   // eslint-disable-line no-func-assign
+  function pearlComb(g, F, col) {   // head space: a band of pearls across the crown
+    const pts = quadPts([-70, -72], [0, -112], [70, -72], 9), pc = F.c(col || C.fwPearl);
+    polyline(g, pts, F.ld * 1.6, F.c(C.fwSilver));
+    pts.forEach((q, i) => fs(g, circ(q[0], q[1], i === 4 ? 9 : 6.5), pc, F.ld * 0.75));
+  }
+  const drawHead1 = drawHead;
+  drawHead = function (g, ch, F, o) {   // eslint-disable-line no-func-assign
+    drawHead1(g, ch, F, o);
+    if (ch.tiara) pearlComb(g, F, ch.tiara);
+  };
+  // ---- a boutonniere on the lapel (ch.bout: the flower's colour) and a string of pearls (ch.necklace), drawn over any top
+  function boutonniere(F, x, y, col) {
+    const g = F.g, fc = F.c(col), sh = F.c(C.fwFlowerSh);
+    fs(g, P([[x + 2, y + 4], [x + 14, y + 26], [x + 6, y + 24]]), F.c(C.fwLeaf), F.ld * 0.7); fs(g, P([[x - 2, y + 4], [x - 16, y + 20], [x - 6, y + 22]]), F.c(C.fwLeaf), F.ld * 0.7);
+    for (let i = 0; i < 5; i++) { const a = TAU * i / 5 - PI / 2; fs(g, circ(x + Math.cos(a) * 8, y + Math.sin(a) * 8, 7.5), fc, F.ld * 0.7); }
+    fs(g, circ(x, y, 5), sh, F.ld * 0.6);
+  }
+  const torsoDetails1 = torsoDetails;
+  torsoDetails = function (F, t) {   // eslint-disable-line no-func-assign
+    torsoDetails1(F, t);
+    const ch = F.ch;
+    if (ch.necklace) { const pts = quadPts([-30, -258], [0, -222], [30, -258], 9); pts.forEach(q => fs(F.g, circ(q[0], q[1], 4.6), F.c(ch.necklace), F.ld * 0.6)); }
+    if (ch.bout) boutonniere(F, -44, -224, ch.bout);
+  };
+  // ---- the stare: wide, unblinking, the pupils small and dead centre (the child)
+  Object.assign(EXPR, {
+    stare: { brows: { lift: 0.1, tilt: 0, arch: 0.2 }, eyes: { r: 1.26, pupil: 0.56 }, mouth: { k: 'flat', w: 0.07 }, look: [0, 0] },
+  });
+  // ---- the looks, per face (each keeps the face, the skin and the hair; only the clothes change)
+  const FW_LOOK = {
+    boss: ch => Object.assign({}, ch, { top: { k: 'tux', c: C.fwTux, sh: C.fwTuxSh, lapel: C.fwSatin, lapelHi: C.fwSatinHi, shirt: '#FFFFFF', bow: C.fwBow, square: '#FFFFFF', cuffC: '#FFFFFF' },
+      tie: null, belt: null, bottom: { k: 'trousers', c: C.fwTux, sh: C.fwTuxSh, crease: 1, w: 52 }, shoes: { k: 'dress', c: C.fwBow, sole: '#141518' } }),
+    sis: ch => Object.assign({}, ch, { top: { k: 'bodice', c: C.fwIvory, sh: C.fwIvorySh, lace: C.fwLace, sash: C.fwPeach, sashSh: C.fwPeachSh },
+      bottom: { k: 'skirt', c: C.fwIvory, sh: C.fwIvorySh, len: 300, flare: 150 }, shoes: { k: 'flat', c: C.fwShoeIvory }, cape: { veil: 1, c: '#FFFFFF', sh: '#D9D4CC' }, tiara: C.fwPearl, studs: C.fwPearl }),
+    coworker: ch => Object.assign({}, ch, { top: { k: 'suit', c: C.fwNavy, sh: C.fwNavySh, shirt: '#FFFFFF', tie: C.fwPeach, tieSh: C.fwPeachSh, square: C.fwCream, cuffC: '#FFFFFF' },
+      lanyard: null, bottom: { k: 'trousers', c: C.fwNavy, sh: C.fwNavySh, crease: 1, w: 50 }, bout: C.fwFlower }),
+    dad: ch => Object.assign({}, ch, { top: { k: 'suit', c: C.fwGrey, sh: C.fwGreySh, shirt: '#FFFFFF', tie: C.fwMaroon, tieSh: C.fwMaroonSh, square: C.fwCream, cuffC: '#FFFFFF' },
+      bottom: { k: 'trousers', c: C.fwGrey, sh: C.fwGreySh, crease: 1, w: 52 } }),
+    stranger: ch => Object.assign({}, ch, { top: { k: 'waistcoat', c: '#FFFFFF', sh: C.whiteSh, vest: C.fwVest, vestSh: C.fwVestSh, bow: C.fwBow, cuffC: '#FFFFFF' },
+      bottom: { k: 'trousers', c: C.fwBlack, sh: C.fwBlackSh, crease: 1, w: 50 }, shoes: { k: 'dress', c: C.fwBow, sole: '#141518' },
+      hair: { k: 'short', c: C.fwWaiterHair, hi: C.fwWaiterHairHi } }),   // the waiter: the bucket hat off, neat short hair
+    friend: ch => Object.assign({}, ch, { top: { k: 'blazer', c: C.fwBlazer, sh: C.fwBlazerSh, under: ch.top.c, square: C.fwCream, cuffC: C.fwBlazer },
+      bottom: { k: 'trousers', c: C.fwCharcoal, sh: C.fwCharcoalSh, crease: 1, w: 50 } }),
+    cousin: ch => Object.assign({}, ch, { top: { k: 'blazer', c: C.fwOlive, sh: C.fwOliveSh, under: '#FFFFFF', cuffC: C.fwOlive }, headphones: null,
+      bottom: { k: 'trousers', c: C.fwCharcoal, sh: C.fwCharcoalSh, crease: 1, w: 50 } }),
+    aunt: ch => Object.assign({}, ch, { bottom: { k: 'skirt', c: ch.top.c, sh: ch.top.sh, len: 284, flare: 98 } }),   // her blouse and a long skirt to match: a dress
+    mum: ch => Object.assign({}, ch, { top: Object.assign({}, ch.top, { under: C.fwDress }), bottom: { k: 'skirt', c: C.fwDress, sh: C.fwDressSh, len: 270, flare: 90 }, necklace: C.fwPearl }),
+  };
+  Object.keys(FW_LOOK).forEach(id => { if (CAST[id]) CAST[id].wedding = id; });   // the marker OUTFITS.wedding reads (ignored by drawing)
+  OUTFITS.wedding = ch => (ch.wedding && FW_LOOK[ch.wedding] ? FW_LOOK[ch.wedding](ch) : ch);
+  // ---- new faces: the child (about five, at the front table; 'child.dress' for a party dress) and the primary school teacher (2009)
+  Object.assign(CAST, {
+    child: { skin: C.fwChildSkin, age: 'kid', top: { k: 'waistcoat', c: '#FFFFFF', sh: C.whiteSh, vest: C.fwMustard, vestSh: C.fwMustardSh, button: C.fwMustardSh, bow: C.fwRed, cuffC: '#FFFFFF' },
+      bottom: { k: 'shorts', c: C.fwShorts, sh: C.fwShortsSh, len: 0.72, socks: '#FFFFFF' }, shoes: { k: 'dress', c: '#3A2A20', sole: '#241A14' },
+      hair: { k: 'short', c: C.fwKidHair, hi: C.fwKidHairHi }, brow: C.fwKidHair, h: 1 },
+    teacher: { skin: C.fwTeacherSkin, top: { k: 'cardigan', c: C.fwSage, sh: C.fwSageSh, under: '#FFFFFF' }, bottom: { k: 'skirt', c: C.fwRust, sh: C.fwRustSh, len: 250, flare: 90 },
+      shoes: { k: 'flat', c: '#6B4A35' }, hair: { k: 'curly', c: C.fwSilver, hi: C.fwSilverHi }, glasses: 'cat', glassesC: '#4A3426', lashes: 1, studs: C.fwPearl, brow: '#8A817A', h: 0.97 },
+  });
+  // the roles, by id (each is a CAST entry too, so POV.figure(g, 'mc', o) works)
+  const FW_ROLES = { mc: 'boss', bride: 'sis', groom: 'coworker', uncle: 'dad', waiter: 'stranger', speaker1: 'friend', speaker2: 'aunt', speaker3: 'cousin', speaker4: 'mum' };
+  Object.keys(FW_ROLES).forEach(r => { CAST[r] = OUTFITS.wedding(CAST[FW_ROLES[r]]); });
+  // ---- the brain holds up a cue card: 'OPENING' (opts.card: its text; '' or false: blank)
+  BRAIN_POSES.hold_card = o => ({ armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [178, -244], bend: 1, hand: 'fist', flip: 1, hrot: 0 },
+    prop: { k: 'cueCard', hand: 'R', off: [10, -2], s: 1, text: o.card == null ? 'OPENING' : (o.card || ''), thumb: C.brain }, expr: 'calm' });
+  // a cue card: (x, y) = the grip at the middle of its bottom edge; s = 1: 220 x 140. o.text (fitted, never mirrored), o.thumb (a thumb over the edge)
+  PROPS.cueCard = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, c = h => tc(o, h), W2 = o.w || 220, H2 = o.h || 140;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const card = rrect(-W2 / 2, -H2 + 18, W2, H2, 10); fs(g, card, c(o.c || '#FFF8EA'), 0);
+    g.save(); g.clip(card); g.fillStyle = c(o.sh || '#EFE4CF'); g.fillRect(W2 / 2 - 18, -H2, 30, H2 + 40); g.restore(); strokeP(g, card, lw);
+    if (o.text) {
+      const m = g.getTransform(), flip = m.a * m.d - m.b * m.c < 0; g.save(); g.translate(0, -H2 / 2 + 18); if (flip) g.scale(-1, 1);
+      let fsz = 58; g.font = `900 ${fsz}px "Nunito", "Inter", Arial, sans-serif`; const tw = g.measureText(o.text).width; if (tw > W2 - 32) { fsz *= (W2 - 32) / tw; g.font = `900 ${fsz}px "Nunito", "Inter", Arial, sans-serif`; }
+      g.fillStyle = c(o.ink || '#1c1c1c'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.text, 0, 2); g.restore();
+    }
+    if (o.thumb) fs(g, ell(-4, 4, 12, 17, 0.15), c(o.thumb), lw * 0.85);
+    g.restore();
+  };
+
   // ================================================================ export
   const POV = global.POV || {};
   Object.assign(POV, { W, H, C, LW, INK, rng, hashStr, lerp, clamp, mix, mul, rgba, P, spl, ell, circ, rrect, fs, polyline, tube, stage,
@@ -4528,6 +4715,12 @@
     tallGlassOpts: ['level', 's', 'a', 'tint', 'lw'], gymClothesOpts: ['tee', 'shorts', 's', 'a', 'tint', 'lw'],
   });
   Object.assign(POV, { fearDraw, HATS });
+  // Just Say a Few Words: the wedding roles (role -> who id; each is also a CAST id), the wedding looks, the new faces
+  POV.ROLES = Object.assign({}, ...Object.keys(FW_ROLES).map(r => ({ [r]: r })), { teacher: 'teacher', child: 'child', hero: 'hero', brain: 'brain' });
+  Object.assign(POV.FEATURES, {
+    roles: Object.assign({}, POV.ROLES), wedding: Object.assign({}, ...Object.keys(FW_ROLES).map(r => ({ [FW_ROLES[r]]: r }))),
+    weddingHow: "role id (POV.CAST.mc, bride, groom, uncle, waiter, speaker1..4) = outfit 'wedding' on the face ('boss.wedding' or opts.outfit 'wedding')",
+  });
   const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };
   POV.supports = (kind, name) => { const l = POV.FEATURES[FEAT_KEY[kind] || kind]; return !!(l && l.includes(name)); };
   global.POV = POV;

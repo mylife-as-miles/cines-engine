@@ -1,11 +1,11 @@
-/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY — film engine (as Your Mum Discovers WhatsApp's, I Told One Person's and You've Changed's) (the "Seven Days of No" and "Firstborn" engine, ported from Long Distance's, itself from Autopilot's and One Too Many's).
+/* POV: SOMEONE SAYS JUST SAY A FEW WORDS — film engine (as Starts Next Monday's, Your Mum Discovers WhatsApp's, I Told One Person's and You've Changed's) (the "Seven Days of No" and "Firstborn" engine, ported from Long Distance's, itself from Autopilot's and One Too Many's).
    A deterministic, time-driven video: FILM.renderAt(t) draws any instant on the narration clock, so the player can scrub and
    the exporter can step frames at 24 fps. The narration is the clock: every shot and sound cue is anchored to a spoken word
    (FILM.W / FILM.Wend over audio/vo/words.json, served to the page as film/words.js). Flat cartoon: no paper finish, no grain.
    Sequences register with FILM.seq({...}); see film/FILM.md for the contract. Never use Math.random or Date in a sequence. */
 (function (global) {
   'use strict';
-  const W = 1920, H = 1080, FPS = 24, TOTAL = 216.84;   // the 208.84 s narration and the 8 s end screen
+  const W = 1920, H = 1080, FPS = 24, TOTAL = 214.98;   // the 206.98 s narration and the 8 s end screen
   const FILM = global.FILM = { WIDTH: W, HEIGHT: H, FPS, TOTAL, total: TOTAL, seqs: [], lib: {}, shots: [], _cache: new Map(), _warned: {}, warnings: [] };
 
   // ---------------------------------------------------------------- maths
