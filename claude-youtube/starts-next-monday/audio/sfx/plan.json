@@ -1336,5 +1336,41 @@
   "licence": "MIT (FluidR3_GM soundfont)",
   "how": "a shy kalimba \"hel-lo\": B-flat5 then G5 0.16 s later (General MIDI kalimba, FluidR3_GM via fluidsynth): Fear's small nervous wave",
   "dur_s": 0.9
+ },
+ "footstep_echo": {
+  "source": "One Too Many: monte32 (freesound 405115)",
+  "licence": "CC0",
+  "how": "three footsteps (the library's step_1, step_3, step_2: One Too Many's CC0 wood steps) 0.5 s apart, high-passed at 250 Hz, in a 1.6 s hall: the empty gallery",
+  "dur_s": 3.78
+ },
+ "shrink_zip": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a slide whistle falling 1.8 kHz -> 450 Hz in 0.45 s (a sine and its octave, a 7 Hz wobble): the huge block shrinks",
+  "dur_s": 0.55
+ },
+ "gate_tap": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot gate/metal (seed 11, take 2 of 2), its first 0.8 s: a hand on the front gate",
+  "dur_s": 0.8
+ },
+ "laptop_open": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot book/open (seed 11, take 2 of 2), its first 0.7 s: the laptop lid lifting (a hinge and a soft clap)",
+  "dur_s": 0.7
+ },
+ "juggle": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "four quick swishes 0.47 s apart (the library's whoosh_2 at +4, +1, +5 and +2 semitones), each caught by a soft clap (the library's clap, low-passed at 3 kHz, -9 dB) 0.22 s later, 2 s: you juggling a ring light, shoes, a notebook and a laptop",
+  "dur_s": 2.0
+ },
+ "water_pour": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot drink/pour (seed 11, take 1 of 2), its first 0.9 s: water poured into a tall glass",
+  "dur_s": 0.9
  }
 }

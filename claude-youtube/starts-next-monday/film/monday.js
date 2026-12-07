@@ -505,15 +505,34 @@
     o = Object.assign({ tod: 'evening' }, o || {}); const mess = clamp(o.mess || 0, 0, 1);
     const kitMess = mess > 0 && MON.setOptHas('living', 'mess', 1, { tod: o.tod });
     const so = Object.assign({}, o); delete so.cal; if (!kitMess) delete so.mess;
+    // the week calendar on the wall: the kit's (o.calendar: TUE ringed, MON circled, rays, glow), else the stand-in drawn in its slot
+    const kitCal = MON.setOptHas('living', 'calendar', true, { tod: o.tod });
+    if (kitCal && o.cal !== false) so.calendar = MON.kitCal(o.cal || {});
     const r = c.set('living', so) || {};
     const an = (r.anchorsSet || r.anchors || {});
     if (mess > 0 && !kitMess) { stoodSet('living mess (stand-in)'); messBack(c.g, mess, c.t); }
+    if (kitCal && an.calendar) { MON._cal = { x: an.calendar.x, y: an.calendar.y, w: an.calendar.w || MON.KCAL.w, h: an.calendar.h || MON.KCAL.h, kit: true, mon: an.calendarMON }; return r; }
     const slot = an.calendar ? { x: an.calendar.x, y: an.calendar.y, w: an.calendar.w || MON.CAL.w, h: an.calendar.h || MON.CAL.h, kit: true } : MON.CAL;
     if (!an.calendar) stoodSet('living calendar slot (stand-in)');
     MON._cal = slot;
     if (o.cal !== false) MON.weekCal(c.g, slot.x, slot.y, slot.w / 340, Object.assign({ t: c.t, frame: !slot.kit }, o.cal || {}));
     return r;
   };
+  // the kit's calendar slot (its centre and size), for framing before the set has drawn
+  MON.KCAL = { x: 1094, y: 349, w: 276, h: 330 };
+  MON.calCentre = () => (MON.setOptHas('living', 'calendar', true, { tod: 'evening' }) ? MON.KCAL : MON.CAL);
+  // this video's calendar options (ring, circle, rays, glow: each 0..1) as the kit's
+  MON.kitCal = cal => ({ ring: cal.ring > 0 ? 'TUE' : null, ringK: clamp(cal.ring || 0, 0, 1), circle: clamp(cal.circle || 0, 0, 1), rays: clamp(cal.rays || 0, 0, 1), glow: clamp(cal.glow || 0, 0, 1) });
+  // a world point on the red loop round MON at progress k (the marker's tip), for the calendar drawn last
+  MON.calLoop = function (k) {
+    const C = MON._cal || MON.CAL;
+    if (C.kit && C.mon) { const pad = C.w * 0.05, head = C.h * 0.16, cw = (C.w - pad * 3) / 2, ch = (C.h - head - pad * 5) / 4, a = -2.6 + k * Math.PI * 2 * 1.08;
+      return { x: C.mon.x + Math.cos(a) * cw * 0.58, y: C.mon.y + Math.sin(a) * ch * 0.66 }; }
+    const sl = C.w / 340, M = MON.CALMON, a = -2.2 + k * Math.PI * 2 * 1.12;
+    return { x: C.x + (M.x + Math.cos(a) * M.rx) * sl, y: C.y + (M.y + Math.sin(a) * M.ry) * sl };
+  };
+  // a set's anchor as the kit reported it (with its clip rect and anything else), in world px; null when it has none
+  MON.anchorRaw = (c, set, name) => { const r = c.sets && c.sets[set]; return (r && r.anchorsSet && r.anchorsSet[name]) || null; };
   MON.livingFront = function (c, o) {
     o = Object.assign({ tod: 'evening' }, o || {}); const r = c.setFront('living', o);
     const mess = clamp(o.mess || 0, 0, 1);

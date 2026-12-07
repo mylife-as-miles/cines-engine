@@ -69,12 +69,14 @@
         draw(c) {
           const t = c.t, g = c.g; c.camera({ x: 520, y: 520, zoom: 2.0 });
           room(c, LAMP, { expr: 'tired', look: [-1, -0.1] }, { clock: { look: [0.6, 0.1] }, brain: { hold: 'mug', talk: TALK, expr: 'calm', look: [0.8, 0.1] } });
-          c.reset(); const k = ease.outBack(seg(t, T.today + 0.2, T.today + 0.55), 1.6);
-          if (k > 0) { g.save(); g.translate(1430, 470); g.rotate(0.06); g.scale(k, k);
-            GFX.rr(g, -190, -220, 380, 420, 22); GFX.inked(g, '#FFFFFF', 6); GFX.rr(g, -190, -220, 380, 96, 22); GFX.inked(g, '#E5534B', 6);
-            GFX.text(g, 'MON', 0, -170, { size: 64, weight: 900, color: '#FFFFFF', letter: 4 }); GFX.text(g, '13', 0, 10, { size: 170, weight: 900 });
-            g.restore(); }
-          MON.tag(c, 1450, 760, '(not real)', T.real, { size: 52, from: 140 });
+          c.reset();
+          if (MON.has('dayPage')) MON.card(c, 'dayPage', { x: 1440, y: 520, scale: 0.85, rot: 0.05, k: seg(t, T.today + 0.2, T.today + 0.55), day: 'MON', tag: t > T.real ? '(not real)' : false, time: t });
+          else { const k = ease.outBack(seg(t, T.today + 0.2, T.today + 0.55), 1.6);
+            if (k > 0) { g.save(); g.translate(1430, 470); g.rotate(0.06); g.scale(k, k);
+              GFX.rr(g, -190, -220, 380, 420, 22); GFX.inked(g, '#FFFFFF', 6); GFX.rr(g, -190, -220, 380, 96, 22); GFX.inked(g, '#E5534B', 6);
+              GFX.text(g, 'MON', 0, -170, { size: 64, weight: 900, color: '#FFFFFF', letter: 4 }); GFX.text(g, '13', 0, 10, { size: 170, weight: 900 });
+              g.restore(); }
+            MON.tag(c, 1450, 760, '(not real)', T.real, { size: 52, from: 140 }); }
         } },
       { at: T.week, name: '"The week has already started badly": the clock flips to 5:01; the brain shrugs kindly', in: 'cut', push: { from: 1.0, to: 1.05, x: 420, y: 520 },
         draw(c) {

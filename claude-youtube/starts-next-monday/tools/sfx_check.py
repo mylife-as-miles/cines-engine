@@ -234,6 +234,13 @@ CHECKS = {
                  'a cash register', 'a door knock', 'a drum fill']),
     'stare_sting': ('a short comic musical sting', ['a doorbell', 'a gunshot', 'a door knock', 'a notification chime']),
     'choir_ahh': ('a choir singing a heavenly ahh', ['a synthesizer pad', 'a siren', 'an organ', 'wind blowing']),
+    'footstep_echo': ('footsteps echoing in an empty hall', ['a door knock', 'a clock ticking', 'a heartbeat', 'a drum',
+                      'a basketball bouncing']),
+    'shrink_zip': ('a slide whistle going down', ['a bird chirping', 'a siren', 'a falling bomb whistle', 'a kazoo', 'a violin']),
+    'water_pour': ('water poured into a glass', ['rain', 'a toilet flushing', 'a stream', 'frying', 'applause']),
+    'gate_tap': ('a hand tapping a metal gate', ['a bell', 'a gunshot', 'a door knock', 'a glass clink', 'a cymbal']),
+    'laptop_open': ('a laptop lid opening', ['a book closing', 'a door knock', 'a drawer closing', 'a camera shutter', 'a gunshot']),
+    'juggle': ('a few fast whooshes', ['wind', 'a helicopter', 'a fan', 'a car passing', 'a jet passing']),
     'tiny_hello': ('two soft kalimba notes', ['a doorbell', 'a notification chime', 'a phone ringing', 'a xylophone',
                    'a music box', 'a ukulele']),
 }

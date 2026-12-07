@@ -87,7 +87,7 @@
           });
           panel(c, 1, T.drinks, { x: 960, y: 520, zoom: 2.0 }, () => {
             YC.ground(c, 'sky');
-            MON.monday(c, { x: 960, y: 1060, s: 1, face: 1, pose: 'drink', sip: t > T.drinks + 0.2 ? 1 : 0, expr: t > T.drinks + 0.2 ? 'calm_closed' : 'heroic', glow: 0.6 });
+            MON.monday(c, { x: 960, y: 1060, s: 1, face: 1, pose: 'drink', sip: ease.inOutSine(seg(t, T.drinks + 0.1, T.drinks + 0.6)) * (1 - ease.inOutSine(seg(t, T.reads - 0.6, T.reads - 0.2))), expr: t > T.drinks + 0.2 && t < T.reads - 0.4 ? 'calm_closed' : 'heroic', glow: 0.6 });
           });
           panel(c, 2, T.reads, { x: 960, y: 560, zoom: 1.2 }, () => {
             YC.ground(c, 'sand'); flipBook(c.g, 1180, 470, 1.15, t, T.reads + 0.15);
@@ -114,9 +114,11 @@
         draw(c) {
           const t = c.t; YC.ground(c, 'sand'); const g = c.g;
           g.save(); g.globalAlpha = 0.25; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + t * 0.08; g.beginPath(); g.moveTo(960, 420); g.arc(960, 420, 1500, a, a + 0.12); g.closePath(); g.fillStyle = '#FFFFFF'; g.fill(); } g.restore();
-          plinth(g, 960, 700, 1);
-          MON.monday(c, { x: 960, y: 700, s: 0.72, face: 1, pose: 'strike', expr: 'heroic', glow: 1, shadow: false });
-          MON.card(c, 'legend', { x: 960, y: 880, scale: 0.9, k: seg(t, T.legend - 0.2, T.legend + 0.2) });
+          // the kit's plinth stands from the start, its brass plate blank until "legend"; Monday you on its top anchor
+          const lg = MON.has('legend') ? MON.card(c, 'legend', { x: 960, y: 790, scale: 0.8, k: 1, text: t < T.legend - 0.05 ? ' ' : 'LEGEND', time: t }) : null;
+          if (lg && lg.top) MON.monday(c, { x: lg.top.x, y: lg.top.y, s: lg.top.s, face: 1, pose: 'strike', expr: 'heroic', glow: 1, shadow: false });
+          else { plinth(g, 960, 700, 1); MON.monday(c, { x: 960, y: 700, s: 0.72, face: 1, pose: 'strike', expr: 'heroic', glow: 1, shadow: false });
+            MON.card(c, 'legend', { x: 960, y: 880, scale: 0.9, k: seg(t, T.legend - 0.2, T.legend + 0.2) }); }
           GFX.sparkles(g, 960, 300, 260, t, 6, '#FFFFFF');
         } },
       { at: T.problem, name: '"There is only one problem": a record-scratch stop, the legend frozen and drained', in: 'cut',

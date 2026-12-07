@@ -19,8 +19,10 @@
   // the museum with Monday you in the case (o.glow), the front glass after him
   function gallery(c, o) {
     o = o || {}; const t = c.t; MON.museum(c, { glow: o.glow || 0.25 });
-    const a = MON.anchor(c, 'museum', 'case');
-    if (o.him !== false) MON.monday(c, { x: a.x, y: a.y, s: a.s, face: 1, pose: 'strike', expr: 'heroic', glow: o.glow == null ? 0.6 : o.glow, shadow: false });
+    const a = MON.anchor(c, 'museum', 'case'), cl = (MON.anchorRaw(c, 'museum', 'case') || {}).clip, g = c.g;
+    if (o.him !== false) {   // kept inside the glass (the kit's case clip)
+      g.save(); if (cl) { g.beginPath(); g.rect(cl.x, cl.y, cl.w, cl.h); g.clip(); }
+      MON.monday(c, { x: a.x, y: a.y, s: a.s, face: 1, pose: 'strike', expr: 'heroic', glow: o.glow == null ? 0.6 : o.glow, shadow: false }); g.restore(); }
     if (o.mid) o.mid();
     MON.museumFront(c, {});
   }

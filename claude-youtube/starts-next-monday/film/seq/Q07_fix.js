@@ -84,7 +84,7 @@
           });
         } },
       { at: T.uglyStarted, name: '"Ugly and started beats perfect and imaginary.": the scales: STARTED outweighs IMAGINARY', in: MON.WIPE,
-        draw(c) { const t = c.t; YC.ground(c, 'cream'); MON.card(c, 'scales', { x: 960, y: 560, scale: 1, k: 1, tilt: -0.85 * ease.outBack(seg(t, T.beats - 0.1, T.beats + 0.5), 1.6), left: 'STARTED', right: 'IMAGINARY', time: t }); } },
+        draw(c) { const t = c.t; YC.ground(c, 'cream'); MON.card(c, 'scales', { x: 960, y: 560, scale: 1, k: 1, tilt: -0.85 * ease.outBack(seg(t, T.beats - 0.1, T.beats + 0.5), 1.6), left: 'STARTED', right: 'IMAGINARY', leftItem: 'scruffy', rightItem: 'imaginary', time: t }); } },
       { at: T.threeStep, name: '"Three, make tomorrow start itself.": step 3', in: MON.WIPE,
         draw(c) { const t = c.t; YC.ground(c, 'mint'); MON.card(c, 'stepCard', Object.assign({ x: 960, y: 540, scale: 0.8, k: seg(t, T.threeStep, T.threeStep + 0.3), lit: 1, time: t }, STEPS[2])); } },
       { at: T.leave, name: '"Leave the notebook open on the desk, put the shoes by the door.": the notebook laid open; the camera pans; the shoes set by the door', in: MON.WIPE,

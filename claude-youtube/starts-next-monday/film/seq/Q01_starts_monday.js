@@ -39,11 +39,10 @@
         } },
       { at: T.changes - 0.3, name: '"your life changes on Monday": your hand circles MON in red marker; little rays burst round it', in: 'cut', push: { from: 1.0, to: 1.04, x: 1000, y: 380 },
         draw(c) {
-          const t = c.t, g = c.g, cal = MON.CAL; c.camera({ x: cal.x + 20, y: cal.y + 60, zoom: 2.3 });
+          const t = c.t, g = c.g, cal = MON.calCentre(); c.camera({ x: cal.x, y: cal.y + 30, zoom: 2.4 });
           MON.living(c, Object.assign({ cal: calOpts(t) }, EVE));
           // the hand with the marker follows the loop's end, then lifts away
-          const ck = seg(t, T.monday - 0.45, T.monday + 0.55), sl = (MON._cal && MON._cal.w ? MON._cal.w / 340 : 1);
-          const M = MON.CALMON, a = -2.2 + ck * Math.PI * 2 * 1.12, mx = cal.x + (M.x + Math.cos(a) * M.rx) * sl, my = cal.y + (M.y + Math.sin(a) * M.ry) * sl;
+          const ck = seg(t, T.monday - 0.45, T.monday + 0.55), p = MON.calLoop(ck), mx = p.x, my = p.y;
           const inK = ease.outCubic(seg(t, T.changes - 0.2, T.monday - 0.45)), outK = ease.inCubic(seg(t, T.monday + 0.7, T.monday + 1.1));
           if (inK > 0 && outK < 1) MON.hand(g, mx + 40 * (1 - inK), my + 420 * (1 - inK) + 420 * outK, 0.6, { a: -0.35 });
         } },

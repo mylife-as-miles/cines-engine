@@ -1296,6 +1296,39 @@ def monday(W):
       'kalimba, FluidR3_GM via fluidsynth): Fear\'s small nervous wave', 'fluidsynth 2.3 with FluidR3_GM.sf2 (Frank Wen)',
       'MIT (FluidR3_GM soundfont)')
 
+    # ---- the rest of the Engine's names that the library had no sound for (the losers in audio/README.md)
+    def hall(y, rt=1.8, wet=0.6, seed=9):
+        rr = rng(seed); n = int(rt * 1.3 * SR); tt = np.arange(n) / SR
+        ir = lp(hp(rr.standard_normal(n) * np.exp(-6.91 * tt / rt), 200), 5000); ir[: int(0.02 * SR)] = 0
+        tail = fftconvolve(y, ir)[: len(y) + n]; z = np.zeros(len(y) + n); z[: len(y)] += y
+        z[: len(tail)] += wet * tail / (np.max(np.abs(tail)) + 1e-12) * np.max(np.abs(y)); return z
+    # three steps, high-passed so they do not read as a drum (two unfiltered steps did)
+    y = np.zeros(int(1.7 * SR)); place(y, lib('step_1'), 0.0); place(y, lib('step_3') * 0.8, 0.5); place(y, lib('step_2') * 0.9, 1.0)
+    W('footstep_echo', fade(hall(hp(y, 250, 2), 1.6, 0.5), 0.001, 0.4), 'three footsteps (the library\'s step_1, step_3, '
+      'step_2: One Too Many\'s CC0 wood steps) 0.5 s apart, high-passed at 250 Hz, in a 1.6 s hall: the empty gallery',
+      'One Too Many: monte32 (freesound 405115)', 'CC0')
+    # the huge block shrinking to a cube: a slide whistle falling 1.8 kHz -> 450 Hz in 0.45 s
+    r = rng(8); n = int(0.55 * SR); t = np.arange(n) / SR
+    f = 1800 * (450 / 1800) ** np.clip(t / 0.45, 0, 1) * (1 + 0.01 * np.sin(2 * np.pi * 7 * t))
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.15 * np.sin(4 * np.pi * np.cumsum(f) / SR) + 0.05 * r.standard_normal(n)
+    W('shrink_zip', fade(lp(w, 6000) * np.clip(t / 0.02, 0, 1) * np.clip((0.55 - t) / 0.12, 0, 1), 0.002, 0.03),
+      'a slide whistle falling 1.8 kHz -> 450 Hz in 0.45 s (a sine and its octave, a 7 Hz wobble): the huge block shrinks')
+    # "drinks water": water poured into the tall glass (no gulp CLAP could hear as one: the library's gulp, a made glug
+    # and earshot water/plop all read as a bubble or a drop)
+    W('water_pour', fade(es('drink/pour', 1, 2)[: int(0.9 * SR)], 0.01, 0.2), 'earshot drink/pour (seed 11, take 1 of 2), '
+      'its first 0.9 s: water poured into a tall glass', ES_SRC, ES_LIC)
+    W('gate_tap', fade(es('gate/metal', 2, 2)[: int(0.8 * SR)], 0.001, 0.3), 'earshot gate/metal (seed 11, take 2 of 2), '
+      'its first 0.8 s: a hand on the front gate', ES_SRC, ES_LIC)
+    W('laptop_open', fade(es('book/open', 2, 2)[: int(0.7 * SR)], 0.002, 0.15), 'earshot book/open (seed 11, take 2 of 2), '
+      'its first 0.7 s: the laptop lid lifting (a hinge and a soft clap)', ES_SRC, ES_LIC)
+    # juggling: four swishes, each caught (a soft low-passed clap 0.22 s later); swishes alone read half as wind
+    w2 = lib('whoosh_2'); cl = lp(onset(lib('clap'), 0.08), 3000); y = np.zeros(int(2.0 * SR))
+    for j in range(4):
+        place(y, varispeed(w2, (4, 1, 5, 2)[j]) * (0.9 if j % 2 else 1.0), 0.05 + j * 0.47); place(y, cl * 0.35, 0.27 + j * 0.47)
+    W('juggle', fade(y, 0.01, 0.1), 'four quick swishes 0.47 s apart (the library\'s whoosh_2 at +4, +1, +5 and +2 '
+      'semitones), each caught by a soft clap (the library\'s clap, low-passed at 3 kHz, -9 dB) 0.22 s later, 2 s: you '
+      'juggling a ring light, shoes, a notebook and a laptop')
+
 
 if __name__ == '__main__':
     main()

@@ -49,8 +49,9 @@
         draw(c) {
           const t = c.t, g = c.g; YC.ground(c, 'cream');
           MON.you(c, { x: 640, y: 990, s: 1, face: 1, pose: t > T.lazy + 0.3 ? 'akimbo' : 'stand', expr: t > T.lazy + 0.3 ? 'proud' : 'neutral', look: [0.6, -0.2], turn: 0.25 });
-          const k = ease.outCubic(seg(t, T.lazyAt, T.lazyAt + 0.35)); g.save(); g.globalAlpha = k; GFX.pill(g, 1300 + 120 * (1 - k), 460, 'LAZY', { size: 110 }); g.restore();
-          MON.strike(g, 1100, 1500, 470, seg(t, T.lazy + 0.1, T.lazy + 0.45), 22);
+          if (MON.has('labelTag')) MON.card(c, 'labelTag', { x: 1300, y: 460, scale: 0.9, rot: -0.06, k: seg(t, T.lazyAt, T.lazyAt + 0.35), text: 'LAZY', cross: seg(t, T.lazy + 0.1, T.lazy + 0.45), time: t });
+          else { const k = ease.outCubic(seg(t, T.lazyAt, T.lazyAt + 0.35)); g.save(); g.globalAlpha = k; GFX.pill(g, 1300 + 120 * (1 - k), 460, 'LAZY', { size: 110 }); g.restore();
+            MON.strike(g, 1100, 1500, 470, seg(t, T.lazy + 0.1, T.lazy + 0.45), 22); }
         } },
       { at: T.busy, name: '"You are very busy getting ready": you juggle a ring light, trainers, a notebook and a laptop', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 480 },
         draw(c) {
