@@ -41,7 +41,7 @@ const WALL = { x: 430, y: 990, k: 0.72 };         // Sam's wall calendar: 518 x 
 const PILE_S = 0.40;                              // the pile's items (the props sheet's play size)
 const BOOK_S = 0.38;                              // Sam's one book (fits a wall-calendar cell)
 const CARD_S = 0.85;                              // the note card: 221 x 153 (reads at 45 px in the C close-up)
-const PHONE_S = 1.2;
+const PHONE_S = 0.4;                              // hand-size: 38 px long, a third of the gym bag (the props' 96 at s 1)
 const END = Math.max(54, Math.ceil((say('S2_8').t1 + 1.0) * 12) / 12);   // the hard cut: ~1 s after the last word (the reading held), on a drawing; never under the PDF's 54 s
 const W0 = (id, p, k) => say(id, p, k).t0, W1 = (id, p, k) => say(id, p, k).t1;
 
@@ -479,6 +479,13 @@ function label(g, t) {   // RESOURCE SLACK: caps label (sheet 07: Lato Black 44)
   if (t < B.slack || t >= B.cardOut) return;
   BDR.label(g, 'RESOURCE SLACK', 505, 330, { role: 'label', align: 'center', colour: PAPER });
 }
+// the abandoned pile teeters on 2s (a 6-drawing rock about its base), from when he steps off the cloud, wider and wider
+// until the first item drops (the drop itself stays word-locked: the last item lands on "you")
+const pileSway = t => {
+  const t0 = M.slide, t1 = M.leaveT(0); if (t < t0 || t >= t1) return 0;
+  const d = dr(t, t0), A = lerp(0.012, 0.05, clamp((fl12(t) - t0) / (t1 - t0), 0, 1));
+  return A * Math.sin(TAU * (d % 6) / 6 + 0.5);
+};
 const sinkAt = t => { const d = dr(t, M.sink); return d < 0 ? 0 : [0.33, 0.33, 0.67, 0.67, 1, 1][Math.min(d, 5)]; };
 // the kit's sink drops the cloud 200 px (at s .8): held 130 of it back, so the thinning puffs stay above Sam's head and
 // his calendar (it still goes down 70 as it breaks up)
@@ -510,12 +517,21 @@ function shotMerge(t, g) {   // M: sheet 03's merge, re-staged vertically (the s
       const f = Math.round((t - M.sink) * 24), d = f < 4 ? 0 : f < 8 ? 1 : 2;   // he rises as the cloud sinks
       POPP.figure(g, 'futuresam', { seat: C.seat, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: d, expr: 'serene', follow: false });
     } else if (od < 0) {
-      const n = Math.max(4, Math.round((M.overlap - M.slide) * 12)), u = easeIn(clamp((sd + 1) / n, 0, 1));
-      POPP.figure(g, 'futuresam', { x: lerp(C.seat.x, SAMX, u), y: lerp(C.seat.y, FLOOR, u), scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', follow: false });
+      // down first, beside him (x stays at the seat, a body-width in front of Sam: his feet never pass over Sam's head or
+      // shoulder), on the floor by 80 %; then a sidestep into Sam over the last 30 %
+      const n = Math.max(4, Math.round((M.overlap - M.slide) * 12)), v = clamp((sd + 1) / n, 0, 1);
+      const uy = easeIn(clamp(v / 0.8, 0, 1)), ux = smooth(clamp((v - 0.7) / 0.3, 0, 1));
+      POPP.figure(g, 'futuresam', { x: lerp(C.seat.x, SAMX, ux), y: lerp(C.seat.y, FLOOR, uy), scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', follow: false });
     } else POPP.figure(g, 'futuresam', { x: SAMX, y: FLOOR, scale: S, facing: 1, pose: 'cloud_stand_v2', drawing: 2, expr: 'serene', absent: true, absentColor: BT.lavenderDeep, follow: false });
   }
   const draw = it => itemDraw(g, it.id, it.x, it.y, PILE_S, { rot: it.rot });
-  if (C && left.length) pileLayout(pileBase(C), left, PILE_S).items.forEach(draw);   // on the cloud, where he sat
+  if (C && left.length) {   // on the cloud, where he sat; once it breaks up, on its own last little cloud, teetering
+    const base = pileBase(C), sw = pileSway(t);
+    if (sink > 0) { g.save(); g.globalAlpha = puffAlpha(t); POPW.cloud(g, base.x, base.y + Math.abs(sw) * 40, 0.16, { t: fl12(t), stand: false, saucer: false }); g.restore(); }
+    g.save(); g.translate(base.x, base.y); g.rotate(sw); g.translate(-base.x, -base.y);
+    pileLayout(base, left, PILE_S).items.forEach(draw);
+    g.restore();
+  }
   const arms = armsBase(sinfo), landed = REST.filter((id, i) => t >= M.landT(i) - 1e-6);
   if (landed.length) pileLayout(arms, landed, PILE_S).items.forEach(draw);
   REST.forEach((id, i) => {   // in the air
@@ -536,7 +552,10 @@ function shotP(t, g) {   // P: the floor pile, the phone on top: rings; face dow
     const pr = K.phoneFlat(PROBE(), ph.x, ph.y, PHONE_S, {});
     const pf = K.phoneFlat(g, ph.x, ph.y, PHONE_S, { face: 'up', turn: h.flip, notif: ring ? { u: clamp((dr(t, B.ring) + 1) / 6, 0, 1) } : null, t: fl12(t) - B.ring });
     void pf;
-    const fo = { x: SAMX + 40, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'battered', pose: 'phone_down_read', drawing: d, aimF: pt(pr.centre) || ph };
+    // aimF (the phone) only on 2-5, the drawings that handle it: every at-aim hand follows aimF, so passed on 7-10 it
+    // would carry the book out to the phone at arm's length; without it the book comes up to his chest in both hands
+    const fo = { x: SAMX + 40, y: FLOOR, scale: S, facing: 1, follow: false, shoes: 'battered', pose: 'phone_down_read', drawing: d };
+    if (d >= 2 && d <= 5) fo.aimF = pt(pr.centre) || ph;
     fo.holdF = (gg, arg) => { const c = arg && pt(arg.pair); if (!c) return; bookAt(gg, c, BOOK_S, { rot: h.rot || 0, open: h.open, view: h.open > 0 ? 'threeQuarter' : 'side' }); return [c.x, c.y]; };
     POPP.figure(g, 'sam', fo);
   });

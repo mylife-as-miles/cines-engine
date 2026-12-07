@@ -1,7 +1,9 @@
 # Brain Dose Shorts 01-03: sound
 
-Three vertical Shorts cut from Ep01's world. Each has its own narration, effects and mix, and is delivered as
-`shortNN/out/shortNN.mp4`: the director's picture with its video stream copied unchanged, plus this mix as AAC. All
+Three vertical Shorts cut from Ep01's world. Each has its own narration, effects and mix. The mix's home is
+`shortNN/out/shortNN_clean.mp4`, the uncaptioned delivery: the director's picture with its video stream copied
+unchanged, plus this mix as AAC. `shortNN/out/shortNN.mp4` belongs to Captions: the captions burned in over the lossless
+`shortNN_part.mkv`, with the AAC stream-copied from `_clean`, so the numbers below hold for both. All
 three are mixed to -14 LUFS integrated, with a true peak at or under -2.0 dBTP measured on the AAC itself.
 
 | Short | Picture | Narration | Music | Beds | Loudness and peak (AAC) |
@@ -32,7 +34,8 @@ paid `speak`/`retake` steps, which ran with `python3`. The tools import Ep01's (
 | Narration (paid; refuses without `--go` and past the budget of 102) | `tools/vo_shorts.py speak --go`, `check`, `retake --go` (flagged lines only, at most 8), `check <ids>`, `assemble` | `audio/vo/takes/` and the ledger `requests.jsonl`, `audio/vo/check.json`, `shortNN/audio/vo/vo.wav`, `words.json`, `lines.json` |
 | Effects | `tools/foley_shorts.py cand`, `rank`, `final` | `audio/gen/` (gitignored), `audio/sfx/*.flac`, `audio/sfx/plan.json` |
 | Short 03 score | `tools/score_short03.py cand`, `rank`, `final kalimba_xtilt` (re-run `final` whenever `short03/design/cues.json` changes) | `audio/gen/score_s03/` (gitignored), `short03/audio/score/short03_score.flac`, `score_events.json` |
-| Mix | `tools/mix_shorts.py shortNN --mux --listen` (`--plan short03/audio/mix_plan_r2.json` for the comparison) | `shortNN/audio/shortNN_mix.flac`, `stems/`, `mix_report.json`, `listen_report.json`; `out/shortNN.mp4` |
+| Mix | `tools/mix_shorts.py shortNN --mux --listen` (`--plan short03/audio/mix_plan_r2.json` for the comparison) | `shortNN/audio/shortNN_mix.flac`, `stems/`, `mix_report.json`, `listen_report.json`; `out/shortNN_clean.mp4` (the comparison keeps `out/short03_r2.mp4`) |
+| Picture fixed, no cue moved | `tools/mix_shorts.py shortNN --remux`: the AAC stream-copied from `_clean` onto the new picture (refuses if the length changed) | `out/shortNN_clean.mp4`, `mix_report.json` (`mp4`) |
 
 The mix plans (`shortNN/audio/mix_plan.json`) place every sound by a cue id from the director's
 `shortNN/design/cues.json`, so a re-timed sheet re-times the mix. Each cue and music piece carries its reason in `why`.
