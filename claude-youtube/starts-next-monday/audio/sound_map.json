@@ -262,8 +262,8 @@
    "rel_db": -10.5,
    "align": "start",
    "class": "story",
-   "why": "the ARRIVALS board: the same clatter every time it drops in or flips a row (the running gag)",
-   "heard_db": -8.5
+   "why": "the ARRIVALS board: the same clatter every time it drops in or flips a row (the running gag); held at 9.5 dB under the voice as heard every time (the stop-downs leave it nothing to hide behind); in its own band (2-7 kHz) it sits level with the voice and 25-46 dB over the score",
+   "heard_db": -9.5
   },
   "board_zones": {
    "rel_db": -21,
