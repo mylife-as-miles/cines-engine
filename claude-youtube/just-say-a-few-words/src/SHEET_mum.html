@@ -1,0 +1,176 @@
+<!doctype html><meta charset="utf-8"><title>Mum and family · test sheet</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* YOUR MUM DISCOVERS WHATSAPP · TEST SHEET (reference, labels allowed). 1920 x 12640.
+   Every addition to kit/pov.js for this video: Mum's new holdings and pose, the seated lean-in and the chair slump, review 1's fixes (the call notification, the sip, reading the phone), review 2's (brows under the brim, voice-note variants), close-ups of everything near her face (the phone at the ear
+   and the call pose clear of her eye and glasses), the new expressions, Mum in every pose and expression the kit has, the new family
+   (dad, sis, aunt, cousin) front, back, walking, seated and as chat avatars, Dad's 'lean_in' round a door frame, and the props.
+   Red dots: anchors.phone; red lines: anchors.frameEdge.
+   Rendered with: node tools/shoot.js src/SHEET_mum.html frames/SHEET_mum.png 1920 12640 900 */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 12640;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* fallback fonts */ }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const SH = '#E6E1D8', INK = '#1c1c1c', TEAL = '#3A8594', FONT = '"Nunito", "Inter", Arial, sans-serif';
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const dot = p => { if (!p) return; g.strokeStyle = '#E5534B'; g.lineWidth = 3; g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.stroke(); };   // a ring, so the screen shows
+  const band = (y, h, title, fill, note) => { g.fillStyle = fill; g.fillRect(0, y, W, h); txt(title, 36, y + 50, 34, INK, 900, 'left'); if (note) txt(note, W - 36, y + 48, 21, '#7A7A7A', 700, 'right'); };
+  const clipCell = (x0, y0, w, h, fn) => { g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); fn(); g.restore(); };
+  const bust = (who, o, x, y0, w, h, k) => clipCell(x - w / 2, y0, w, h, () => POV.figure(g, who, Object.assign({ x, y: y0 + 40 + 800 * k * ((POV.CAST[who] && POV.CAST[who].h) || 1), scale: k }, o)));
+  const welcome = (sg, w, h) => { sg.fillStyle = '#FFFFFF'; sg.fillRect(-w / 2, -h / 2, w, h); sg.fillStyle = '#3A8594'; sg.fillRect(-w / 2, -h / 2, w, 14); sg.fillStyle = INK; sg.font = `900 7px ${FONT}`; sg.textAlign = 'center'; sg.fillText('Welcome!', 0, 4); sg.fillStyle = '#F2B93F'; sg.beginPath(); sg.arc(0, 16, 5, 0, 7); sg.fill(); };
+  let y = 0;
+
+  // ---- header
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 90);
+  txt('YOUR MUM DISCOVERS WHATSAPP  ·  TEST SHEET: MUM, THE FAMILY, THE PROPS', 36, 60, 38, INK, 900, 'left');
+  y = 90;
+
+  // ---- 1. Mum's new holdings and pose, full figure
+  band(y, 660, "1  MUM'S NEW ACTING", '#FFFFFF', 'red dots: anchors.phone');
+  { const items = [['phone_far', { holding: 'phone_far' }], ['+ delighted, phoneScreen', { holding: 'phone_far', expr: 'delighted', phoneScreen: welcome }], ['phone_sandwich', { holding: 'phone_sandwich', expr: 'surprised', mouth: 0.8 }],
+      ['one_finger_type (pose)', { pose: 'one_finger_type', phase: 0.5 }], ['phone_heart', { holding: 'phone_heart' }], ['lemon_water', { holding: 'lemon_water', expr: 'neutral' }],
+      ['lemon_water · sip: 1', { holding: 'lemon_water', sip: 1, expr: 'serene' }], ['notebook', { holding: 'notebook', expr: 'concentrate' }]];
+    items.forEach(([name, o], i) => { const x = 120 + i * 240 - (o.holding === 'phone_far' ? 40 : 0); const a = POV.figure(g, 'mum', Object.assign({ x, y: y + 590, scale: 0.56, shadow: SH }, o)); dot(a.phone); txt(name, 120 + i * 240, y + 640, 19, TEAL, 900); }); }
+  y += 660;
+
+  // ---- 2. close-ups near the face
+  band(y, 1000, '2  CLOSE-UPS: THE PHONE AT THE EAR, GLASSES DOWN, TYPING, THE VOICE NOTE', '#FBF4E8', 'nothing covers her eye or the lenses');
+  { const cw = 320, k = 1.05, row = (r, list) => list.forEach(([name, o], i) => { const x = cw * i + cw / 2, y0 = y + 70 + r * 460; bust('mum', o, x, y0, cw - 8, 400, k); txt(name, x, y0 + 432, 19, TEAL, 900); });
+    row(0, [["phone_ear", { holding: 'phone_ear', mouth: 0.4 }], ["phone_ear · turn 0.5", { holding: 'phone_ear', turn: 0.5, expr: 'delighted', mouth: 0.3 }], ["phone_ear · turn -0.4", { holding: 'phone_ear', turn: -0.4, expr: 'worried' }],
+      ["pose:'hold_phone' · facing -1", { pose: 'hold_phone', facing: -1, expr: 'happy' }], ["phone_ear · sit_sofa", { pose: 'sit_sofa', holding: 'phone_ear', expr: 'sweet', mouth: 0.3 }], ["phone_ear · nod 0.4", { holding: 'phone_ear', nod: 0.4, expr: 'proud_mum' }]]);
+    row(1, [["glassesDown: 0.5", { glassesDown: 0.5, expr: 'squint' }], ["glassesDown: 1 (phone_far)", { holding: 'phone_far', prop: false }], ["glassesDown: 1.6", { glassesDown: 1.6, expr: 'squint', look: [0.4, -0.3] }],
+      ["one_finger_type · phase 0", { pose: 'one_finger_type', phase: 0 }], ["phone_sandwich · mouth 0", { holding: 'phone_sandwich', expr: 'neutral' }], ["phone_sandwich · mouth 1", { holding: 'phone_sandwich', expr: 'neutral', mouth: 1 }]]); }
+  y += 1000;
+
+  // ---- 3. the new expressions, on Mum and the others
+  band(y, 1060, '3  NEW EXPRESSIONS', '#FFFFFF', "'serene' was already in the kit");
+  { const ex = ['delighted', 'proud_mum', 'serene', 'cheeky', 'concentrate', 'squint'];
+    ex.forEach((e, i) => { const x = 160 + i * 320; bust('mum', { expr: e }, x, y + 70, 312, 380, 1.05); txt(e, x, y + 474, 24, TEAL, 900); });
+    const who = ['hero', 'dad', 'sis', 'aunt', 'cousin'];   // the same six on the others: two per line, six heads each
+    who.forEach((w, j) => { const lx = (j % 2) * 960, ly = y + 500 + Math.floor(j / 2) * 186; txt(w, lx + 70, ly + 100, 24, INK, 900);
+      ex.forEach((e, i) => bust(w, { expr: e }, lx + 200 + i * 128, ly, 124, 150, 0.5)); });
+    ex.forEach((e, i) => txt(e, 1160 + i * 128, y + 500 + 2 * 186 + 150, 17, TEAL, 800)); }
+  y += 1060;
+
+  // ---- 4. Mum in every pose the kit has
+  const wide = ['lie', 'lie_side', 'sit_up_bed'], poses = POV.FEATURES.poses.filter(p => !wide.includes(p)).concat(wide), pc = 17, pw = W / pc, prow = 300, prows = Math.ceil((poses.length + wide.length) / pc);
+  band(y, 70 + prows * prow, "4  MUM IN EVERY POSE (POV.FEATURES.poses)", '#FBF4E8');
+  let slot = 0;
+  poses.forEach(p => { const n = wide.includes(p) ? 2 : 1; if ((slot % pc) + n > pc) slot += pc - (slot % pc); const i = slot; slot += n;
+    const x = (i % pc) * pw + pw * n / 2, y0 = y + 70 + Math.floor(i / pc) * prow, fy = y0 + prow - 44;
+    clipCell(x - pw * n / 2, y0, pw * n, prow, () => { const o = { x, y: fy, scale: 0.29, pose: p };
+      if (p === 'sit' || p === 'sit_sofa') o.seatAt = [x - 10, fy - 66]; if (/^lie/.test(p)) { o.y = fy - 20; o.x = x - 20; } if (p === 'sit_up_bed') { o.y = fy - 20; o.x = x - 70; }
+      if (p === 'lean_in') o.x = x - 20; POV.figure(g, 'mum', o); });
+    txt(p, x, y0 + prow - 16, 13, TEAL, 800); });
+  y += 70 + prows * prow;
+
+  // ---- 5. Mum in every expression the kit has
+  const exprs = POV.FEATURES.expressions.filter(e => POV.EXPR[e]), ec = 13, ew = W / ec, erow = 220, erows = Math.ceil(exprs.length / ec);
+  band(y, 70 + erows * erow, '5  MUM IN EVERY EXPRESSION (POV.FEATURES.expressions)', '#FFFFFF');
+  exprs.forEach((e, i) => { const x = (i % ec) * ew + ew / 2, y0 = y + 66 + Math.floor(i / ec) * erow; bust('mum', { expr: e }, x, y0, ew - 6, 180, 0.52); txt(e, x, y0 + 202, 15, TEAL, 800); });
+  y += 70 + erows * erow;
+
+  // ---- 6. the family
+  const fam = [['dad', "Mum's husband"], ['sis', 'your sister'], ['aunt', 'your aunt'], ['cousin', 'your cousin']];
+  band(y, 70 + fam.length * 520, '6  THE FAMILY (NEW): FRONT, BACK, WALKING, SEATED, ON THE PHONE, TALKING', '#FBF4E8', 'scale 0.5');
+  fam.forEach(([w, note], r) => { const y0 = y + 70 + r * 520, fy = y0 + 470;
+    txt(w, 110, y0 + 60, 34, INK, 900); txt(note, 110, y0 + 92, 19, '#7A7A7A', 700);
+    const set = [{ expr: 'neutral' }, { view: 'back' }, { pose: 'walk', phase: 0.25, expr: 'happy' }, { pose: 'sit_sofa', holding: 'phone_front', expr: 'surprised', seatAt: [0, 0] }, { holding: 'phone_ear', expr: 'gossip', mouth: 0.5 },
+      { pose: 'shrug', expr: 'confused', marks: true }, { arms: 'folded', expr: 'deadpan' }, { pose: 'wave', expr: 'delighted' }];
+    set.forEach((o, i) => { const x = 330 + i * 205, oo = Object.assign({ x, y: fy, scale: 0.5, shadow: SH }, o); if (o.seatAt) oo.seatAt = [x - 20, fy - 112]; POV.figure(g, w, oo); }); });
+  { const names = ['front', 'view back', 'walk', 'sit_sofa · phone', 'phone_ear', 'shrug', 'arms folded', 'wave']; names.forEach((n, i) => txt(n, 330 + i * 205, y + 70 + fam.length * 520 - 16, 17, TEAL, 800)); }
+  y += 70 + fam.length * 520;
+
+  // ---- 7. Dad leans in round a door frame
+  band(y, 640, "7  pose:'lean_in' (any cast id) · opts.frameX", '#FFFFFF', 'red line: anchors.frameEdge');
+  { const fy = y + 600, a = POV.figure(g, 'dad', { x: 220, y: fy, scale: 0.58, pose: 'lean_in', mouth: 0.5, shadow: SH });
+    g.strokeStyle = '#E5534B'; g.lineWidth = 2; g.beginPath(); g.moveTo(a.frameEdge[0], y + 70); g.lineTo(a.frameEdge[0], fy + 20); g.stroke();
+    const door = (x0, x1, fx, f, who, o) => {   // the wall on the far side of the frame, the doorway lit on the near side
+      clipCell(x0, y + 80, x1 - x0, 520, () => {
+        g.fillStyle = '#F7E3C4'; g.fillRect(x0, y + 80, x1 - x0, 520);
+        const m = POV.figure(g, who, Object.assign({ x: 0, y: 0, scale: 0.58, pose: 'lean_in', facing: f, alpha: 0 }, o));
+        POV.figure(g, who, Object.assign({ x: fx - m.frameEdge[0], y: fy + 40, scale: 0.58, pose: 'lean_in', facing: f, frameX: fx }, o));
+        g.fillStyle = '#C19280'; if (f > 0) g.fillRect(x0, y + 80, fx - x0, 520); else g.fillRect(fx, y + 80, x1 - fx, 520);
+        g.fillStyle = '#AE7156'; const px = f > 0 ? fx - 24 : fx; g.fillRect(px, y + 80, 24, 520); g.strokeStyle = INK; g.lineWidth = 3.4; g.strokeRect(px, y + 76, 24, 530); });
+      g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(x0, y + 80, x1 - x0, 520); };
+    door(460, 820, 520, 1, 'dad', { mouth: 0.5 }); door(860, 1220, 1160, -1, 'dad', { expr: 'neutral', mouth: 0.3 });
+    door(1260, 1580, 1310, 1, 'sis', { expr: 'cheeky' }); door(1600, 1900, 1650, 1, 'mum', { expr: 'delighted', mouth: 0.4 }); }
+  y += 640;
+
+  // ---- 8. chat avatars
+  band(y, 320, '8  CHAT AVATARS', '#FBF4E8');
+  { const avs = [['mum', '#F6D7B0'], ['hero', '#CFE7EA'], ['dad', '#D6E0EE'], ['sis', '#FBE7B2'], ['aunt', '#F6D2E0'], ['cousin', '#DDE3C8'], ['stranger', '#E4DDEE']];
+    avs.forEach(([w, bg], i) => [84, 44].forEach((R, j) => { const cx = 120 + i * 262 + (j ? 134 : 0), cy = y + 170 + (j ? 40 : 0), k = 0.62 * R / 98, hk = (POV.CAST[w] && POV.CAST[w].h) || 1;
+      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = bg; g.fill(); g.clip(); POV.figure(g, w, { x: cx, y: cy - 30 * R / 98 + 696 * k * hk, scale: k }); g.restore();
+      g.strokeStyle = INK; g.lineWidth = 3.5; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke(); if (!j) txt(w, cx, y + 300, 22, INK, 900); })); }
+  y += 320;
+
+  // ---- 9. props
+  band(y, 1200, '9  PROPS', '#FFFFFF', 't in seconds; the waving paw cycles every 0.9 s');
+  { const y0 = y + 70, lab = (s, x, yy) => txt(s, x, yy, 18, TEAL, 900);
+    POV.rose(g, 180, y0 + 170, 0.9, { t: 0, glitter: true }); lab('rose · glitter · t 0', 180, y0 + 470);
+    POV.rose(g, 470, y0 + 170, 0.9, { t: 1.3, glitter: true }); lab('t 1.3', 470, y0 + 470);
+    POV.rose(g, 720, y0 + 170, 0.9, { t: 0.5 }); lab('no glitter', 720, y0 + 470);
+    POV.rose(g, 930, y0 + 200, 0.9, { t: 0.5, stem: false, sparkle: false }); lab('stem:false, sparkle:false', 930, y0 + 470);
+    [0, 0.225, 0.45, 0.675].forEach((t, i) => { POV.wavingCat(g, 1130 + i * 205, y0 + 410, 0.85, { t, shadow: true }); lab('wavingCat · t ' + t, 1130 + i * 205, y0 + 470); });
+    const y1 = y0 + 520;
+    POV.lemon(g, 150, y1 + 160, 0.9, {}); lab('lemon', 150, y1 + 300);
+    POV.lemon(g, 390, y1 + 170, 0.9, { halo: true, t: 0.3 }); lab('lemon · halo', 390, y1 + 300);
+    POV.tomato(g, 620, y1 + 170, 0.9, {}); lab('tomato', 620, y1 + 300);
+    POV.tomato(g, 840, y1 + 170, 0.9, { sparkle: true, t: 0.6 }); lab('tomato · sparkle', 840, y1 + 300);
+    POV.kettle(g, 1060, y1 + 250, 0.7, {}); lab('kettle', 1080, y1 + 300);
+    POV.kettle(g, 1300, y1 + 250, 0.7, { steam: 1, t: 0.4 }); lab('kettle · steam', 1320, y1 + 300);
+    POV.kettle(g, 1560, y1 + 250, 0.7, { steam: 1, whistle: 1, t: 0.9 }); const kt = POV.kettle(g, 1780, y1 + 250, 0.7, { whistle: 1, t: 0.2 }); dot(kt.spout); lab('steam + whistle', 1580, y1 + 300); lab('whistle · {spout}', 1800, y1 + 300);
+    const y2 = y1 + 340;
+    POV.notebook(g, 160, y2 + 110, { s: 1.4 }); lab('notebook', 160, y2 + 220);
+    POV.notebook(g, 460, y2 + 110, { s: 1.4, steps: ['green = call', 'red = stop', 'hold = talk', 'type, send', 'heart = love', 'ask the kids'] }); lab('notebook · steps', 460, y2 + 220);
+    POV.notebook(g, 700, y2 + 110, { s: 1.4, closed: true }); lab('closed', 700, y2 + 220);
+    POV.lemonWater(g, 860, y2 + 110, { s: 1.8 }); lab('lemonWater', 860, y2 + 220);
+    POV.phoneFlatHeld(g, 1060, y2 + 110, { s: 1.4 }); lab('phoneFlatHeld', 1060, y2 + 220);
+    g.save(); g.beginPath(); g.rect(1230, y2 - 20, 300, 230); g.clip(); g.fillStyle = '#F6E0C0'; g.fillRect(1230, y2 - 20, 300, 230); POV.glitter(g, 1380, y2 - 20, { w: 300, h: 230, t: 0.8, n: 40, size: 1.4 }); g.restore(); lab('glitter (falls with t)', 1380, y2 + 230);
+    POV.phone(g, 1700, y2 + 100, { s: 2.2, screenDraw: welcome }); lab('phone · screenDraw', 1700, y2 + 230); }
+  y += 1200;
+
+  // ---- 10. seated: leaning in on the sofa, slumped in an office chair (Engine requests)
+  band(y, 1060, "10  SEATED: sit_sofa + opts.lean 0..1 · pose:'slump_chair'", '#FBF4E8', 'red dots: anchors.seat (seatAt)');
+  { const fy = y + 500, sofa = x => { g.fillStyle = '#B57456'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.roundRect(x - 60, fy - 112, 170, 82, 8); g.fill(); g.stroke(); g.beginPath(); g.roundRect(x - 74, fy - 214, 26, 110, 10); g.fill(); g.stroke(); };
+    [[0, 'hero'], [0.25, 'hero'], [0.5, 'hero'], [0.75, 'hero'], [1, 'hero'], [1, 'mum'], [1, 'sis'], [1, 'dad']].forEach(([l, w], i) => { const x = 140 + i * 228; sofa(x);
+      const a = POV.figure(g, w, { pose: 'sit_sofa', seatAt: [x, fy - 112], y: fy, scale: 0.5, lean: l, expr: l > 0.5 ? 'surprised' : 'deadpan', shadow: SH }); dot(a.seat); dot(a.phone);
+      txt(w + ' · lean ' + l, x + 10, fy + 40, 19, TEAL, 900); });
+    const fy2 = y + 1000, chair = x => { g.fillStyle = '#DE875B'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.roundRect(x - 96, fy2 - 112, 120, 16, 5); g.fill(); g.stroke();
+      g.beginPath(); g.roundRect(x - 112, fy2 - 250, 22, 140, 8); g.fill(); g.stroke(); g.fillStyle = '#9AA0A6'; g.fillRect(x - 40, fy2 - 96, 8, 70); g.strokeRect(x - 40, fy2 - 96, 8, 70); g.beginPath(); g.roundRect(x - 90, fy2 - 30, 108, 10, 5); g.fill(); g.stroke(); };
+    ['hero', 'mum', 'dad', 'sis', 'aunt', 'cousin', 'stranger'].forEach((w, i) => { const x = 196 + i * 260; chair(x);
+      const a = POV.figure(g, w, { pose: 'slump_chair', seatAt: [x - 20, fy2 - 112], y: fy2, scale: 0.5, shadow: SH }); dot(a.seat); txt(w, x + 30, fy2 + 40, 19, TEAL, 900); }); }
+  y += 1060;
+
+  // ---- 11. review 1: the call notification, the sip, reading the phone
+  band(y, 1300, '11  REVIEW 1: CALL NOTIFICATION · lemon_water SIP · holding:\'phone_read\'', '#FFFFFF', 'nothing over her eyes or glasses at any sip');
+  { const y0 = y + 70;
+    [['call'], ['missed'], ['call', '#77CC81'], ['mail'], ['chat'], ['bell']].forEach(([k, bg], i) => { const x = 110 + i * 170; POV.notif(g, x, y0 + 60, { s: 1.5, kind: k, bg, badge: true }); txt(k + (bg ? ' · bg green (ignored)' : ''), x, y0 + 140, 16, TEAL, 800); });
+    txt("call · missed: a handset in a round warm badge, never green", 1080, y0 + 70, 22, '#7A7A7A', 700, 'left');
+    const y1 = y0 + 170, sips = [[0, {}], [0.25, {}], [0.5, {}], [0.75, {}], [1, {}], [1, { facing: -1 }], [1, { turn: 0.5 }], [1, { turn: -0.5 }]];
+    sips.forEach(([sp, o], i) => { const x = 120 + i * 240; bust('mum', Object.assign({ holding: 'lemon_water', sip: sp, expr: sp ? 'serene' : 'neutral' }, o), x, y1, 236, 380, 0.9);
+      txt('sip ' + sp + (o.facing ? ' · facing -1' : '') + (o.turn ? ' · turn ' + o.turn : ''), x, y1 + 410, 17, TEAL, 800); });
+    const fy = y1 + 990, rd = [['standing · amused', { holding: 'phone_read', expr: 'amused' }], ['standing · puzzled', { holding: 'phone_read', expr: 'puzzled' }], ['standing · touched', { holding: 'phone_read', expr: 'touched' }],
+      ['walk', { pose: 'walk', phase: 0.3, holding: 'phone_read', expr: 'amused' }], ['sit_sofa', { pose: 'sit_sofa', holding: 'phone_read', expr: 'amused' }], ['sit_sofa · lean 0.5', { pose: 'sit_sofa', lean: 0.5, holding: 'phone_read', expr: 'puzzled' }],
+      ['sit_sofa · lean 1', { pose: 'sit_sofa', lean: 1, holding: 'phone_read', expr: 'touched' }], ['mum · standing', { who: 'mum', holding: 'phone_read', expr: 'touched' }]];
+    rd.forEach(([name, o], i) => { const x = 125 + i * 238, oo = Object.assign({ x, y: fy, scale: 0.56, shadow: SH }, o); delete oo.who;
+      if (o.pose === 'sit_sofa') { g.fillStyle = '#B57456'; g.strokeStyle = INK; g.lineWidth = 3.4; g.beginPath(); g.roundRect(x - 66, fy - 126, 176, 92, 8); g.fill(); g.stroke(); oo.seatAt = [x - 10, fy - 126]; }
+      POV.figure(g, o.who || 'hero', oo); txt(name, x + 10, fy + 40, 17, TEAL, 800); }); }
+  y += 1300;
+
+  // ---- 12. review 2: the stranger's brows under his brim; the voice-note variants (opts.vn)
+  band(y, 1240, "12  REVIEW 2: BROWS UNDER THE BRIM · phone_sandwich + opts.vn", '#FBF4E8', 'the phone stays flat at mouth height');
+  { const y0 = y + 70, ex = [['happy', 1], ['delighted', 1], ['surprised', 1], ['angry', 1], ['happy', -1], ['delighted', -1], ['surprised', -1], ['scared', -1]];
+    ex.forEach(([e, f], i) => { const x = 120 + i * 240; bust('stranger', { expr: e, facing: f }, x, y0, 236, 300, 0.85); txt('stranger · ' + e + (f < 0 ? ' · facing -1' : ''), x, y0 + 330, 16, TEAL, 800); });
+    const vns = [['phone_sandwich', {}], ["vn:'shout'", { vn: 'shout' }], ["vn:'wave' · phase .25", { vn: 'wave', phase: 0.25 }], ["vn:'wave' · phase .75", { vn: 'wave', phase: 0.75 }],
+      ["vn:'turn'", { vn: 'turn' }], ["vn:'lean'", { vn: 'lean' }], ["vn:'bye' · phase 0", { vn: 'bye', phase: 0 }], ["vn:'bye' · phase .5", { vn: 'bye', phase: 0.5 }]];
+    vns.forEach(([name, o], i) => { const x = 120 + i * 240; bust('mum', Object.assign({ holding: 'phone_sandwich', mouth: 0.6 }, o), x, y0 + 360, 236, 740, 0.78); txt(name, x, y0 + 1140, 17, TEAL, 800); }); }
+  y += 1240;
+
+  if (y > H) console.error('sheet overflow', y); window.SHEET_Y = y;
+  window.FRAME_READY = true;
+});
+</script>

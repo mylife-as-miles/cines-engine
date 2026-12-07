@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><title>Casting · Starts Next Monday</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY · CASTING SHEET (reference, labels allowed). 1920 x 1560.
+   Row 1: the whole cast at one scale (0.6): you (the series hero), Monday you (option A), the brain, Fear (NEW, drawn for this video),
+   and the cameos the plan names: the stranger (smiled at), the friend, the coworker and mum (the onlookers in Q06).
+   Row 2: each in their beat. (Your Mum Discovers WhatsApp's casting sheet is in that video's own folder.)
+   The options for Monday you are on src/SHEET_monday.html.
+   Rendered with: node tools/shoot.js src/SHEET_cameos.html <out.png> 1920 1560 900, then converted to frames/chars_cameos.jpg */
+window.addEventListener('load', async () => {
+  const W = 1920, H = 1560;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const SH = '#E6E1D8', INK = '#1c1c1c', TEAL = '#3A8594', RED = '#C0504D', FONT = '"Nunito", "Inter", Arial, sans-serif';
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const tag = (s, x, y) => {   // a red NEW tag
+    g.font = `900 20px ${FONT}`; const w = g.measureText(s).width + 20;
+    g.fillStyle = RED; g.beginPath(); g.roundRect(x - w / 2, y - 22, w, 30, 15); g.fill(); txt(s, x, y, 20, '#FFFFFF', 900);
+  };
+  const box = (x0, y0, w, h, fill) => { g.fillStyle = fill; g.fillRect(x0, y0, w, h); g.strokeStyle = '#E3DCCF'; g.lineWidth = 2; g.strokeRect(x0, y0, w, h); };
+  const fig = (who, o) => POV.figure(g, who, Object.assign({ scale: 0.6, shadow: SH, t: 1.3 }, o));
+
+  // ---- header
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 110);
+  txt('STARTS NEXT MONDAY  ·  CASTING', 40, 70, 46, INK, 900, 'left');
+  txt('one scale (0.6) · NEW = drawn for this video', W - 40, 68, 26, '#6B6B6B', 700, 'right');
+
+  // ---- row 1: the lineup
+  const r1 = 110, rh = 780, cw = W / 8, fy1 = r1 + rh - 130;
+  const cast = [
+    ['YOU', 'hero · Tuesday you', 'hero', { expr: 'neutral' }, false],
+    ['MONDAY YOU', "monday_you · option A", 'monday_you', { expr: 'heroic' }, true],
+    ['THE BRAIN', 'brain · cardigan, tea', 'brain', { holding: 'mug', t: 0.4 }, true],
+    ['FEAR', 'fear · small, shy', 'fear', {}, true],
+    ['STRANGER', 'stranger · smiled at', 'stranger', { expr: 'neutral' }, false],
+    ['FRIEND', 'friend · onlooker', 'friend', { expr: 'neutral' }, false],
+    ['COWORKER', 'coworker · onlooker', 'coworker', { expr: 'neutral' }, false],
+    ['MUM', 'mum · onlooker', 'mum', { expr: 'neutral' }, false],
+  ];
+  cast.forEach(([role, note, who, o, isNew], i) => {
+    const x0 = i * cw, cx = x0 + cw / 2;
+    box(x0, r1, cw, rh, i % 2 ? '#FBF4E8' : '#FFFFFF');
+    fig(who, Object.assign({ x: cx, y: fy1 }, o));
+    txt(role, cx, r1 + 56, role.length > 9 ? 30 : 36, INK, 900);
+    if (isNew) tag('NEW', cx, r1 + 96);
+    txt(note, cx, r1 + rh - 50, 19, TEAL, 800);
+  });
+
+  // ---- row 2: each in their beat
+  const r2 = r1 + rh, rh2 = H - r2, fy2 = r2 + rh2 - 110;
+  box(0, r2, W, rh2, '#F4EFE6');
+  txt('IN THEIR BEATS', 40, r2 + 50, 30, INK, 900, 'left');
+  const beat = (x, name, note) => { txt(name, x, r2 + rh2 - 52, 23, TEAL, 900); txt(note, x, r2 + rh2 - 24, 18, '#8A8A8A', 700); };
+  // Q02: Monday you smiles at a stranger, who is startled into delight
+  fig('monday_you', { x: 130, y: fy2, scale: 0.5, expr: 'heroic', pose: 'wave', phase: 0.2 });
+  fig('stranger', { x: 330, y: fy2, scale: 0.5, expr: 'delighted', facing: -1, mouth: 0.4 });
+  beat(230, 'SMILED AT', 'Q02 · the stranger, delighted');
+  // Q03: the brain sipping, and the brain in reading glasses, nodding
+  fig('brain', { x: 560, y: fy2, holding: 'sip' });
+  fig('brain', { x: 770, y: fy2, pose: 'nod', phase: 0.5, glasses: 'reading', holding: 'mug' });
+  beat(665, 'VERY CALM', "Q03 · 'sip' · nod, reading glasses");
+  // Q06: the onlookers peek in
+  { const x0 = 900, x1 = 1380; g.save(); g.beginPath(); g.rect(x0, r2 + 70, x1 - x0, fy2 - r2 - 60); g.clip();
+    fig('friend', { x: 1000, y: fy2 + 40, scale: 0.5, expr: 'surprised', lookAt: [1500, fy2 - 200], turn: 0.3, shadow: null });
+    fig('coworker', { x: 1140, y: fy2 + 60, scale: 0.5, expr: 'amused', lookAt: [1500, fy2 - 200], turn: 0.3, shadow: null });
+    fig('mum', { x: 1280, y: fy2 + 40, scale: 0.5, expr: 'puzzled', lookAt: [1500, fy2 - 200], turn: 0.3, shadow: null }); g.restore(); }
+  beat(1140, 'THAT ONE CAN BE SEEN', 'Q06 · friend, coworker, mum peek in');
+  // Q06: the brain as bodyguard; Fear inside Monday you's tracksuit
+  fig('brain', { x: 1500, y: fy2, outfit: 'bodyguard', pose: 'arms_wide', scale: 0.5 });
+  fig('monday_you', { x: 1760, y: fy2, scale: 0.5, unzip: 1, expr: 'heroic', phase: 0.25 });
+  beat(1630, 'FEAR IN A NICER OUTFIT', "Q06 · bodyguard · unzip: 1");
+  window.FRAME_READY = true;
+});
+</script>

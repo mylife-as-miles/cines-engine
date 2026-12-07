@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><title>Cards · Starts Next Monday</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY · CARDS SHEET (reference, labels allowed). 1920 x 4172.
+   Each panel is a full 1920 x 1080 frame (SETS.plain behind the card, at the card's default place and size), shown here at a third.
+   ?only=N draws panel N alone at full size, for full-size checks; panels are numbered in reading order from 1.
+   Rows 1-6: the contract's eighteen cards. Rows 7-10: their other states, and the extra cards the beats need (dayPage, labelTag, scales
+   with items). Each note gives the beat and the call's options. Every card takes o.x, o.y, o.scale, o.k (pop: 0..1 in, 1..2 out), o.rot,
+   o.time; the action of a card (a download, a shrink, typing, unrolling) is o.t, as SETS.drawer.
+   Rendered with: node tools/shoot.js src/SHEET_cards.html <out.png> 1920 4172 900 90000, then converted to frames/sets_cards.jpg */
+window.addEventListener('load', async () => {
+  const Q = new URLSearchParams(location.search), ONLY = +(Q.get('only') || 0);
+  try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
+  const FONT = '"Nunito", "Inter", Arial, sans-serif', INK = '#1c1c1c';
+  const card = (name, o, after) => (g) => { SETS.plain(g, {}); const r = SETS[name](g, Object.assign({ time: 0.6 }, o || {})); if (after) after(g, r); };
+  const BOARD = { rows: [{ who: 'MONDAY YOU', time: 'MON 05:00', status: 'POSTPONED' }, { who: 'NEW YEAR YOU', time: 'JAN 01', status: 'CANCELLED' }, { who: 'SUMMER BODY', time: 'JUN 01', status: 'DELAYED' }], reason: 'DUE TO MONDAY', time: 0.6 };
+
+  const P = [
+    // ---- the contract's cards
+    ['timer', 'Q01, Q07 · {secs: 600}: the ring runs down, the hand sweeps', card('timer', { secs: 600 })],
+    ['inbox', 'Q02 · {n: 248}: a fraction rolls to the next number', card('inbox', { n: 248 })],
+    ['legend', 'Q02 · returns top {x, y, s}: Monday you stands on it', card('legend', { y: 820, scale: 0.8 }, (g, r) => POV.figure(g, 'monday_you', { x: r.top.x, y: r.top.y, scale: r.top.s, pose: 'strike', glow: 1, t: 1.3 }))],
+    ['checklist', 'Q02 · {ticked: 2.6}: ticks draw in, in order', card('checklist', { ticked: 2.6 })],
+    ['videoGrid', 'Q05 · {n: 40, query}: no logo, no play buttons', card('videoGrid', { n: 40 })],
+    ['domainCard', "{domain: 'mondayme.io'}; SETS.DOMAINS has 14 invented", card('domainCard', {})],
+    ['cart', 'Q05 · {domain, cross}', card('cart', {})],
+    ['appDownload', "Q05 · {t: 0.62}: the invented app 'OMMM'", card('appDownload', { t: 0.62 })],
+    ['receiptLong', 'Q05 · {t 0..1, len: 2400}: unrolls off the frame', card('receiptLong', { t: 1 })],
+    ['progressBags', "Q05 · {t: 0.85, label: 'STARTED 0%'}", card('progressBags', { t: 0.85 })],
+    ['reminder', "Q04 · {when: 'MON', strike: 1}", card('reminder', { when: 'MON', strike: 1 })],
+    ['pauseIcon', 'Q04 · over the frozen board (board dimmed by the caller)', (g) => { SETS.plain(g, {}); SETS.arrivals(g, BOARD); g.fillStyle = 'rgba(20,28,34,0.35)'; g.fillRect(0, 0, 1920, 1080); SETS.pauseIcon(g, {}); }],
+    ['scoreCards', 'Q06 · {turned: 0}: three 10s', card('scoreCards', { turned: 0 })],
+    ['bigBlock', 'Q07 · {t: 0}: WRITE THE BOOK, huge', card('bigBlock', { t: 0 })],
+    ['typedLine', "Q07 · {text: 'It was a Tuesday.', t: 0.7}", card('typedLine', { t: 0.7, time: 0.1 })],
+    ['heroBadge', "Q08 · {text: 'HERO'}", card('heroBadge', {})],
+    ['stepStone', 'Q07 · a low step; {label} optional', card('stepStone', {})],
+    ['trap', "Q05 · {shut: 0, bait: 'shiny'}", card('trap', { shut: 0 })],
+    // ---- states and extras
+    ['timer', 'Q07 · {secs: 347}: counting down', card('timer', { secs: 347 })],
+    ['timer', 'Q08 · {secs: 0, done: 1}: the ten minutes done', card('timer', { secs: 0, done: 1 })],
+    ['inbox', 'Q02 · {n: 0}: green, a tick', card('inbox', { n: 0 })],
+    ['appDownload', 'Q05 · {t: 1}: OPEN, never pressed', card('appDownload', { t: 1 })],
+    ['cart', 'Q05 · {cross: 1}: not starting the business', card('cart', { cross: 1 })],
+    ['reminder', "Q04 · {strike: 1, toNow: 0.7}: MON drops, NOW pops", card('reminder', { when: 'MON', strike: 1, toNow: 0.7 })],
+    ['bigBlock', "Q07 · {t: 1}: a small cube, '10 MIN'", card('bigBlock', { t: 1 })],
+    ['scoreCards', 'Q06 · {turned: 1}: they face the wall', card('scoreCards', { turned: 1 })],
+    ['trap', 'Q05 · {shut: 1}: the door drops (bounces on the way)', card('trap', { shut: 1 })],
+    ['dayPage (new)', "Q03 · {day: 'MON', tag: '(not real)'}", card('dayPage', {})],
+    ['labelTag (new)', "Q05 · {text: 'LAZY', cross: 1}", card('labelTag', { cross: 1 })],
+    ['scales + items', "Q07 · leftItem 'scruffy', rightItem 'imaginary', tilt -1", card('scales', { left: 'STARTED', right: 'IMAGINARY', leftItem: 'scruffy', rightItem: 'imaginary', tilt: -1 })],
+  ];
+
+  if (ONLY) {
+    const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; document.body.style.margin = '0'; document.body.appendChild(cv);
+    const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round'; const p = P[ONLY - 1]; if (p && p[2]) p[2](g); window.FRAME_READY = true; return;
+  }
+  const W = 1920, TW = 608, TH = 342, GAP = 24, ROWH = TH + 52, HEAD = 100, SEC = 56;
+  const sections = [["THE CONTRACT'S CARDS · each at its default place and size", 18], ['OTHER STATES, AND THE EXTRA CARDS THE BEATS NEED', 12]];
+  const H = HEAD + sections.reduce((a, s) => a + SEC + Math.ceil(s[1] / 3) * ROWH, 0) + 20;
+  document.documentElement.style.cssText = 'margin:0;background:#222;overflow:hidden'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block'; document.body.appendChild(cv);
+  const g = cv.getContext('2d');
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, H);
+  txt('STARTS NEXT MONDAY  ·  CARDS', 40, 68, 46, INK, 900);
+  txt('kit/sets.js · SETS.<card>(g, o) · each panel a full 1080p frame at a third · ?only=N for full size', W - 40, 66, 24, '#6B6B6B', 700, 'right');
+  const off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const og = off.getContext('2d');
+  let y = HEAD, n = 0;
+  for (const [title, count] of sections) {
+    g.fillStyle = '#2F4F5E'; g.fillRect(0, y, W, SEC); txt(title, 40, y + 38, 26, '#FFFFFF', 900); y += SEC;
+    for (let i = 0; i < count; i++, n++) {
+      const [name, note, draw] = P[n], x = GAP + (i % 3) * (TW + GAP), ty = y + Math.floor(i / 3) * ROWH + 10;
+      og.setTransform(1, 0, 0, 1, 0, 0); og.globalAlpha = 1; og.globalCompositeOperation = 'source-over'; og.clearRect(0, 0, 1920, 1080); og.lineCap = 'round'; og.lineJoin = 'round';
+      try { draw(og); } catch (e) { console.error(name, e.stack); og.fillStyle = '#FDE3E1'; og.fillRect(0, 0, 1920, 1080); }
+      g.imageSmoothingQuality = 'high'; g.drawImage(off, x, ty, TW, TH);
+      g.strokeStyle = '#CFC6B8'; g.lineWidth = 2; g.strokeRect(x, ty, TW, TH);
+      txt((n + 1) + '  ' + name, x + 2, ty + TH + 30, 24, INK, 900);
+      g.font = `900 24px ${FONT}`; const nw = g.measureText((n + 1) + '  ' + name).width;
+      let fs = 19, nt = note; g.font = `700 ${fs}px ${FONT}`; while (fs > 14 && g.measureText(nt).width > TW - nw - 16) { fs--; g.font = `700 ${fs}px ${FONT}`; }
+      while (nt.length > 4 && g.measureText(nt).width > TW - nw - 16) { nt = nt.slice(0, -2); g.font = `700 ${fs}px ${FONT}`; if (g.measureText(nt + '…').width <= TW - nw - 16) { nt += '…'; break; } }
+      txt(nt, x + nw + 12, ty + TH + 30, fs, '#6B6B6B', 700);
+    }
+    y += Math.ceil(count / 3) * ROWH;
+  }
+  window.FRAME_READY = true;
+});
+</script>
