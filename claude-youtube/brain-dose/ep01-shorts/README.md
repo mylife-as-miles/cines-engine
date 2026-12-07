@@ -49,6 +49,19 @@ Short 03 is standalone: the Ep01 colour roles below bind Shorts 01 and 02. Short
 - **Timing:** the PDF's timecodes are provisional. Cues are data, re-timed to the recorded narration once it exists.
 - **Delivery:** H.264 yuv420p bt709 with AAC 48 kHz; −14 LUFS integrated, ≤ −2.0 dBTP on the AAC.
 
+## Delivered (2026-12-07)
+
+Timed to the recorded narration (Quiet Essayist US, 96 of 102 approved requests). Each Short hard-cuts about 1.1–1.2 s after its last word, so it loops tight.
+The renders stay local in `shortNN/out/` (gitignored); the mixes and stems are committed as FLAC in `shortNN/audio/`. `audio/README.md` has the rebuild steps.
+
+| Short | File | Length | Loudness | True peak (AAC) | Music |
+|---|---|---|---|---|---|
+| 01 | `short01/out/short01.mp4` | 46.250 s, 1110 frames | −14.0 LUFS | −2.23 dBTP | Ep01 E2, then E1's downbeat as the button |
+| 02 | `short02/out/short02.mp4` | 55.000 s, 1320 frames | −14.0 LUFS | −2.25 dBTP | Ep01 R4 cloud A and C, then birdsong |
+| 03 | `short03/out/short03.mp4` | 46.833 s, 1124 frames | −14.0 LUFS | −2.18 dBTP | its own score, made in code (`tools/score_short03.py`); `short03_r2.mp4` has Ep01's R2 for comparison |
+
+For each Short, the video stream is byte-identical to its checked silent picture, and Whisper hears the narration word for word with 0-frame sync.
+
 ## Release (proposed in the PDF, not promised)
 
 1. Episode 01 first.
