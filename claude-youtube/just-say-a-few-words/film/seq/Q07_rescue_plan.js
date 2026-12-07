@@ -36,8 +36,8 @@
       S.cue('whoosh', T.not, { x: 960, what: 'ten bullet points collapse into one' });
       S.cue('stamp', T.one, { x: 1380, what: 'a big 1' });
       S.cue('pop', T.step3, { x: 480, what: 'step card 3' });
-      S.cue('pop', T.thank, { x: 1300, what: 'two name tags' });
-      S.cue('chair_scrape', T.sit + 0.1, { x: 1300, what: 'you sit down on a gold chair' });
+      S.cue('pop', T.thank, { x: 960, what: 'two name tags' });
+      S.cue('chair_scrape', T.sit + 0.1, { x: 960, what: 'you sit down on a gold chair' });
       S.cue('clap_crowd', T.end + 0.3, { x: 960, what: 'the applause meter climbs over the clapping room' });
       S.cue('ding', T.crowd, { x: 1450, what: 'the meter hits MAX' });
       S.cue('chair_scrape', T.endW, { x: 960, what: 'you sit down at your table' });
@@ -61,8 +61,8 @@
         draw(c) {
           const t = c.t;
           YC.ground(c, 'cream');
-          for (let n = 1; n <= 3; n++) step(c, n, { x: 300 + (n - 1) * 470, y: 470 + 6 * Math.sin(t * 1.6 + n), scale: 0.6, rot: (n - 2) * 0.03, k: seg(t, T.steps - 0.1 + (n - 1) * 0.12, T.steps + 0.25 + (n - 1) * 0.12) });
-          FW.card(c, 'timer', { x: 1650, y: 500, scale: 0.42, secs: 90, total: 90, k: seg(t, T.ninety - 0.1, T.ninety + 0.25), time: t });
+          for (let n = 1; n <= 3; n++) step(c, n, { x: 300 + (n - 1) * 450, y: 535 + 6 * Math.sin(t * 1.6 + n), scale: 0.55, rot: (n - 2) * 0.03, k: seg(t, T.steps - 0.1 + (n - 1) * 0.12, T.steps + 0.25 + (n - 1) * 0.12) });
+          FW.card(c, 'timer', { x: 1650, y: 545, scale: 0.42, secs: 90, total: 90, k: seg(t, T.ninety - 0.1, T.ninety + 0.25), time: t });
         } },
       { at: T.step1, name: '"Step one, a tiny story. 10 seconds.": step card 1; a tiny book; a timer at 0:10', in: FW.WIPE,
         draw(c) {
@@ -84,9 +84,9 @@
           const t = c.t, cam = { x: 960, y: 560, zoom: 1.15 };
           YC.ground(c, 'sand');
           FW.panel(c, [70, 110, 870, 640], cam, seg(t, T.stories, T.stories + 0.35), () => {
-            FW.guests(c, { you: false, all: { pose: 'lean_in', expr: 'delighted', look: [0, 0.2] }, who: { child: { pose: 'lean_in', expr: 'delighted' } }, speaker: { pose: 'explain', phase: t } }); }, { rot: -0.015 });
+            FW.guests(c, { you: false, all: { pose: 'lean_forward', expr: 'rapt', look: [0, 0.2] }, who: { child: { pose: 'lean_forward', expr: 'rapt' } }, speaker: { pose: 'explain', phase: t } }); }, { rot: -0.015 });
           FW.panel(c, [980, 110, 870, 640], cam, seg(t, T.better, T.better + 0.35), () => {
-            FW.guests(c, { you: false, all: (role, a, i) => ({ pose: i % 3 === 0 ? 'check_watch' : 'yawn', expr: 'tired', look: [0, 0.1] }), who: { child: { expr: 'asleep' } }, speaker: { pose: 'hold_mic' } }); }, { rot: 0.015 });
+            FW.guests(c, { you: false, all: (role, a, i) => (i % 3 === 0 ? { pose: 'check_watch', expr: 'tired', override: { armR: { hand: 'open' } } } : { pose: 'yawn', expr: 'tired', look: [0, 0.1] }), who: { child: { expr: 'asleep' } }, speaker: { pose: 'hold_mic' } }); }, { rot: 0.015 });
           c.screen();
           if (t > T.stories + 0.4) { const p = FILM.pop(t, T.stories + 0.4); FW.prop(c.g, 'book', 505, 900, 1.8 * p.s, { t, time: t }); }
           if (t > T.speeches) { const p = FILM.pop(t, T.speeches); FW.prop(c.g, 'scribbles', 1415, 900, 1.6 * p.s, { t, time: t }); }
@@ -113,9 +113,10 @@
         draw(c) {
           const t = c.t, sit = seg(t, T.sit, T.sit + 0.45, 'inOutSine');
           YC.ground(c, 'sky');
-          step(c, 3, { x: 470, y: 520 + 6 * Math.sin(t * 1.4), scale: 0.9, k: seg(t, T.step3, T.step3 + 0.35) });
-          FW.card(c, 'nameTags', { x: 1310, y: 300, scale: 0.66, names: ['MAYA', 'LEO'], k: seg(t, T.thank, T.thank + 0.35), time: t });
-          const x = 1310, y = 1010, s = 0.62;
+          // the step card lifts away as the name tags arrive: the tags are the subject, drawn big (THANK YOU 44 px tall), you under them
+          step(c, 3, { x: 470, y: 520 + 6 * Math.sin(t * 1.4), scale: 0.9, k: seg(t, T.step3, T.step3 + 0.35) + seg(t, T.thank - 0.1, T.thank + 0.3) });
+          FW.card(c, 'nameTags', { x: 960, y: 330 + 5 * Math.sin(t * 1.5), scale: 1.12, names: ['MAYA', 'LEO'], k: seg(t, T.thank, T.thank + 0.35), time: t });
+          const x = 960, y = 1010, s = 0.64;
           FW.chair(c.g, x, y, s);
           if (sit < 0.5) FW.you(c, { x, y: y - 6, s, face: 1, pose: 'stand', expr: 'happy', look: [0, 0], phase: t });
           else FW.you(c, { x, y, s, face: 1, seated: 'front', seatAt: { x, y: y - 224 * s }, expr: 'happy', phase: t });
@@ -124,8 +125,8 @@
         draw(c) {
           const t = c.t, lvl = seg(t, T.end, T.crowd + 0.2, 'outBack') * (1 - 0.06 * Math.abs(Math.sin(t * 9)));
           c.camera({ x: 760, y: 540, zoom: 1.25 });
-          FW.guests(c, { you: false, all: { pose: 'clap', expr: 'delighted' }, speaker: { pose: 'hold_mic', expr: 'happy' } });
-          c.screen(); FW.card(c, 'applauseMeter', { x: 1450, y: 430, scale: 0.72, level: lvl, lvl, k: seg(t, T.end, T.end + 0.35), time: t }); c.reset();
+          FW.guests(c, { you: false, all: { pose: 'clap', expr: 'delighted' }, speaker: null });   // no speaker: the meter would cut them at the frame's edge
+          c.screen(); FW.card(c, 'applauseMeter', { x: 1300, y: 480, scale: 1.14, level: lvl, lvl, k: seg(t, T.end, T.end + 0.35), time: t }); c.reset();
         } },
       { at: T.endW, name: '"...to end.": you sit down at your table, the room still clapping', in: 'cut',
         draw(c) {

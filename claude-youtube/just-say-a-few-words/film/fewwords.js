@@ -1,33 +1,29 @@
-/* POV: SOMEONE SAYS JUST SAY A FEW WORDS — this video's staging (global FW) and the stand-ins for the kit pieces the Characters and Sets
-   agents are drawing now (design/TEAM.md, the contract). Every stand-in is guarded: when kit/pov.js has the id, pose, outfit or
-   POV.PROPS.<prop>, or kit/sets.js has SETS.<name>, the kit's piece draws and the stand-in steps aside, so each lands without a sequence
-   edit. strip.js lists the stand-ins still drawing (their labels say "stand-in").
+/* POV: SOMEONE SAYS JUST SAY A FEW WORDS — this video's staging (global FW) and the stand-ins for the contract's kit pieces
+   (design/TEAM.md). Every stand-in is guarded: when kit/pov.js has the id, pose, outfit or POV.PROPS.<prop>, or kit/sets.js has
+   SETS.<name>, the kit's piece draws and the stand-in steps aside. The kits now draw every piece; the only stand-ins left are the
+   background guests g_a..g_e (recoloured variants). strip.js lists any stand-in still drawing.
 
-   Figures: FW.fig(c, role, o) draws anyone. Roles: you (ART.YOU, the hero in his hoodie), brain, child, and the wedding cast in their
-     wedding clothes: mc (boss), bride (sis), groom (coworker), uncle (dad), waiter (stranger), teacher (the 2009 flashback), friend, aunt,
-     cousin, mum, and the background guests g_a..g_e (recoloured faces, for the back of a crowd). FW.dressed(role) says how: the kit's
-     per-role id, else outfit 'wedding', else a recoloured stand-in (ART.VARIANTS fw_wed_*). Poses the kit is adding get stand-ins built
-     from its own (stand_up {rise}, jelly {wob}, hold_mic, mic_talk, trudge, sit_eat {bite}, raise_glass, three_steps {n}, heart_pound,
-     laugh, mouth_along, turn_head, check_watch, yawn), and the held props they need are drawn at the hand until the kit's pose draws them.
-     FW.seated(c, role, table, o): a guest behind a round table, clipped at its top (the table is the set's). FW.brain(c, o): the nude
-     brain (poses hold_card {card: {label, blank}}, walk_out with his mug). FW.child(c, o): the small guest (expr 'stare', pose 'wave').
-   Props: FW.prop(g, name, x, y, s, o): POV.PROPS.<name> or the stand-in: mic, micStand, plateRice {steam 0..1, cold, frost}, fork, tray,
-     glassRaise, waterBottle, phoneSplash {k, splash}. FW.riceAt(t): the plate's steam over the video (the rice gag).
-   Sets: FW.hall(c, o) = SETS.weddingHall (stand-in ART.PH_SETS.weddingHall: the arch, the head table and the couple's places, the
-     three-tier cake {cakeFace, cakeLook}, round tables, the dance floor, the mic stand {mic: false hides it}, the doors; o.aisle 0..1
-     stretches the aisle). FW.an(c, name) reads its anchors (FW.HALL the stand-in's). FW.hallScene(c, o) stages the whole room with its
-     guests; FW.atTable(c, o) is you at your table; FW.atMic(c, o) you at the mic with the head table behind you. FW.aisleShot(c, k) the
-     dolly zoom; FW.desert(c, o) the desert road (SETS.desertRoad); FW.head(c, o) the inside of your head (the brain's room, the eye
-     windows on the hall, the EXIT door); FW.crowd(c, o) rows of guests whose heads turn (o.lookAt, o.pose, o.expr, o.mouth);
-     FW.school(c, o) the 2009 classroom in sepia; FW.kitchen(c, o) the kitchen with its sink; FW.softHall(c) the hall blurred behind cards.
+   Figures: FW.fig(c, role, o) draws anyone (FW.dressed(role) says how: the kit's per-role id, else outfit 'wedding', else a recolour).
+     Roles: you, brain, child, mc, bride, groom, uncle, waiter, teacher, friend, aunt, cousin, mum, g_a..g_e. FW.you(c, o) is you
+     (age 'kid' for 2009, seated/seatAt); FW.brain(c, o) the nude brain (hold_card, walk_out with his mug); FW.child(c, o) the small
+     guest with his teaspoon. Every option FW.fig does not use goes to POV.figure: micStand, heart/bpm, override (per limb), rise, talk.
+   The hall: FW.hall(c, o) = SETS.weddingHall (view 'front' | 'guests', aisle 0..1, mic: false hides the stand, cakeFace). FW.an(c, name,
+     view) reads its anchors. FW.front(c, o) is the head-table view: youAt 'seat' | 'mic' | 'aisle' (o.u) | false, who {role: opts},
+     all, mc, set. FW.guests(c, o) is the guests' view: you (false: your seat empty), plate, waiter {u}, speaker (you at the mic from
+     behind), lookAt, who, all. FW.atMic(c, o) and FW.atTable(c, o) add their cameras (o.cam). FW.sitAt(c, role, anchor, o) seats one
+     figure; FW.SEATS says who sits where; FW.FACE holds the faces (table, mic) and your plate, for lookAt. FW.aisleAt(c, u) and
+     FW.aisleShot(c, k) are the walk to the mic and its dolly zoom. FW.softFront / FW.softHall / FW.soften blur the room behind cards.
+   Other places: FW.headRoom(c, o) the inside of your head (FW.HEAD anchors: door, brain, eyes; o.door 0..1 opens the EXIT door, o.slam;
+     returns the doorway rect), FW.desert(c, o) and FW.roadAt (the long road), FW.school(c, o) + FW.sepia (2009), FW.kitchen(c, o).
    The running gag: FW.clock(c, o) is THE CLOCK (SETS.speechClock) in screen space at FW.CLOCK, the same entrance every time (it swings in
-     from the top on its cable at o.t0; o.out lifts it away), o.secs, o.paused, o.red, o.done. FW.clockSecs(t, prog) runs the readout.
+     on its cable at o.t0; o.out lifts it away), o.secs, o.paused, o.red, o.done. FW.clockSecs(t, prog) runs the readout;
      FW.clockCues(S, o) places clock_card on the entrance and the clock_tick bed while it runs.
-   Cards: FW.card(c, name, o): SETS[name] or the stand-in FW.F[name] (speechClock, mistakeCard, panicLabel, lifeRing, photocopier,
-     speechBubbleRow, numberTag, lyricBar, fewWords, endlessScroll, flashbackFrame, exitDoor, tumbleweed, applauseMeter, wordCounter,
-     stopwatch, earlyBadge, bulletCollapse, nameTags, bellRing, basketPhone, heartThump); the kit's own stepCard, subscribeButton,
-     commentJar, trap, timer, pauseIcon as they are. o.x, o.y, o.scale, o.k (0..1 in, 1..2 out), o.time.
-   Staging: FW.spot (a spotlight), FW.freeze, FW.soften, FW.panel (a framed inset), FW.sepia, FW.comment, FW.endScreen.
+   Cards: FW.card(c, name, o) = SETS[name] (or the stand-in FW.F[name]): o.x, o.y, o.scale, o.k (0..1 in, 1..2 out), o.time. The kit
+     grows a card until its text meets its minimum; where a card is the subject, ask for about 1.12 or more so its smallest text is
+     44 px tall (nameTags, applauseMeter, endlessScroll; commentJar 1.4).
+   Props and staging: FW.prop(g, name, x, y, s, o), FW.plate, FW.riceAt(t) (the rice's steam over the video), FW.chair, FW.key,
+     FW.heldCard, FW.spot, FW.freeze, FW.panel (a framed inset), FW.comment (the @viewer comment: always the orange V avatar),
+     FW.rings (shake or sound lines; o.spread), FW.bigHand, FW.tag, FW.endScreen. FW.WIPE / FW.WIPE_L are the orange wipes.
    Flat fills, thick even ink, the series palette; deterministic (no Math.random, no clock). Text at least 44 px tall (64 px for titles). */
 (function (global) {
   'use strict';
@@ -193,7 +189,7 @@
   FW.child = function (c, o) {
     o = Object.assign({}, o || {}); const kit = castHas('child');
     // o.spoon: a spoon held upright in a fist at the chest (the staring child)
-    if (o.spoon && holdHas('spoon') && o.pose !== 'wave') { o.hold = 'spoon'; o.override = Object.assign({ armR: { ik: [70, -150], bend: 1, ul: 0.92, fl: 0.9, hand: 'fist', flip: 1, hrot: 0 } }, o.override || {}); }
+    if (o.spoon && holdHas('spoon') && o.pose !== 'wave') { o.hold = 'spoon'; o.override = Object.assign({ armR: { ik: [62, -235], bend: 1, ul: 0.92, fl: 0.9, hand: 'fist', flip: 1, hrot: 0 } }, o.override || {}); }
     delete o.spoon;
     if (!kit) { stood('child (stand-in: a small sis in a party dress)'); o.age = 'kid'; }
     if (o.expr === 'stare') { o.noBlink = true; if (!exprHas('stare')) o.expr = 'surprised'; }
@@ -437,7 +433,9 @@
   // ================================================================ inside your head: the brain's little room
   // the cutaway: your skull's wall round the frame, a cosy room, two round eye windows on the right looking out at the hall, the EXIT door at
   // the back (left). o.door 0..1 (the door's swing: the kit's exitDoor card when it has it), o.blink (the windows' lids). Returns the anchors.
-  FW.HEAD = { floor: A(960, 930, 1), door: A(330, 900, 1), eye1: A(1540, 330), eye2: A(1560, 640), brain: A(900, 930, 1.1) };
+  // door: the foot of the doorway on the room's floor line (the kit's exitDoor is placed by its centre, its floor 410 below it; at 0.8
+  // its EXIT text is at the kit's minimum size, so the kit does not grow the card)
+  FW.HEAD = { floor: A(960, 930, 1), door: A(360, 930, 0.8), eye1: A(1540, 330), eye2: A(1560, 640), brain: A(900, 930, 1.1) };
   FW.headRoom = function (c, o) {
     o = o || {}; const g = c.g, t = c.t;
     g.drawImage(FILM.cache('fw|head|room', q => {
@@ -448,15 +446,16 @@
       q.fillStyle = '#C99A7A'; q.fillRect(0, 930, W, 160); line(q, 0, 930, W, 930, 5); q.strokeStyle = '#B5856A'; q.lineWidth = 3; for (let x = -40; x < W; x += 120) { q.beginPath(); q.moveTo(x, 930); q.lineTo(x - 60, H); q.stroke(); }
       ell(q, 900, 985, 330, 40); inked(q, '#E37F78', 5); ell(q, 900, 985, 250, 28); q.lineWidth = 4; q.strokeStyle = '#F4BF54'; q.stroke();
       line(q, 1220, 930, 1220, 640, 8); q.beginPath(); q.moveTo(1160, 640); q.lineTo(1280, 640); q.lineTo(1250, 560); q.lineTo(1190, 560); q.closePath(); inked(q, '#F4BF54', 5);
-      rr(q, 610, 300, 170, 200, 10); inked(q, '#C98A55', 5); rr(q, 628, 318, 134, 164, 6); inked(q, '#BFDCE6', 3); ell(q, 695, 380, 30, 30); inked(q, '#FCEBCB', 3); rr(q, 665, 410, 60, 60, 20); inked(q, '#3A8594', 3);
+      rr(q, 700, 300, 170, 200, 10); inked(q, '#C98A55', 5); rr(q, 718, 318, 134, 164, 6); inked(q, '#BFDCE6', 3); ell(q, 785, 380, 30, 30); inked(q, '#FCEBCB', 3); rr(q, 755, 410, 60, 60, 20); inked(q, '#3A8594', 3);
     }), 0, 0);
     const bl = o.blink != null ? o.blink : FILM.blink(t, 1);
     for (const k of ['eye1', 'eye2']) { const E = FW.HEAD[k], r = 118;
       g.save(); ell(g, E.x, E.y, r, r); g.clip(); g.drawImage(FILM.cache('fw|head|view', q => { const fc = FW.fakeC(q, 0); FW.front(fc, { youAt: false, mc: false }); }), E.x - r * 1.9, E.y - r * 1.07, r * 3.8, r * 2.14);
       if (bl > 0.5) { g.fillStyle = '#F2CDB0'; g.fillRect(E.x - r, E.y - r, 2 * r, 2 * r); line(g, E.x - r, E.y + 10, E.x + r, E.y + 10, 5); } g.restore();
       ell(g, E.x, E.y, r, r); g.lineWidth = 26; g.strokeStyle = INK; g.stroke(); g.lineWidth = 16; g.strokeStyle = '#FFFFFF'; g.stroke(); }
-    const D = FW.HEAD.door; FW.card(c, 'exitDoor', { x: D.x, y: D.y, scale: 0.95, k: 1, open: o.door || 0, slam: o.slam || 0, time: t });
-    return FW.HEAD;
+    const D = FW.HEAD.door, r = FW.card(c, 'exitDoor', { x: D.x, y: D.y - 410 * D.s, scale: D.s, k: 1, open: o.door || 0, slam: o.slam || 0, time: t });
+    // doorway {x, y, w, h}: where a figure walking out is clipped (a stand-in rect when the kit's card is missing)
+    return Object.assign({}, FW.HEAD, { doorway: (r && r.doorway) || { x: D.x - 215 * D.s, y: D.y - 700 * D.s, w: 430 * D.s, h: 700 * D.s } });
   };
   // the hall softened behind cards: the room from the dance floor with its guests, blurred and veiled (cached)
   FW.softHall = function (c, veil, blur) { veil = veil == null ? 0.35 : veil; blur = blur == null ? 12 : blur; FW.soften(c, 'hall|' + veil + '|' + blur, q => { const fc = FW.fakeC(q, 0); FW.guests(fc, { plate: false }); }, blur, veil); };
@@ -717,8 +716,9 @@
     const w = 900, h = 330; rr(g, -w / 2 + 12, -h / 2 + 16, w, h, 40); g.fillStyle = 'rgba(70,32,16,0.22)'; g.fill();
     g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 40); g.moveTo(-w / 2 + 90, h / 2 - 4); g.lineTo(-w / 2 + 40, h / 2 + 80); g.lineTo(-w / 2 + 180, h / 2 - 4); inked(g, '#FFFFFF', LW() + 1);
     g.beginPath(); g.moveTo(-w / 2 + 96, h / 2 - 3); g.lineTo(-w / 2 + 174, h / 2 - 3); g.lineWidth = 9; g.strokeStyle = '#FFFFFF'; g.stroke();
-    ell(g, -w / 2 + 90, -h / 2 + 90, 46, 46); inked(g, '#E5933B', 4); text(g, 'A', -w / 2 + 90, -h / 2 + 94, { size: 50, weight: 900, color: '#FFFFFF' });
-    text(g, '@viewer', -w / 2 + 160, -h / 2 + 76, { size: 44, weight: 900, align: 'left', color: C.grey });
+    // the commenter: always the orange V of @viewer (the same avatar wherever a comment appears)
+    ell(g, -w / 2 + 90, -h / 2 + 90, 46, 46); inked(g, '#E5933B', 4); text(g, 'V', -w / 2 + 90, -h / 2 + 94, { size: 56, weight: 900, color: '#FFFFFF' });
+    text(g, '@viewer', -w / 2 + 160, -h / 2 + 90, { size: 56, weight: 900, align: 'left', color: C.grey });
     const lines = o.lines || [String(o.text || '')], total = lines.join('').length, shown = Math.round(total * clamp(o.type == null ? 1 : o.type, 0, 1)); let used = 0;
     lines.forEach((ln, i) => { const part = ln.slice(0, Math.max(0, shown - used)); used += ln.length; text(g, part, -w / 2 + 60, 10 + i * 82, { size: 64, weight: 900, align: 'left' }); });
     g.restore();
@@ -726,8 +726,9 @@
   // a pill label in world space, sliding in (no squash pop)
   FW.tag = (c, x, y, label, t0, o) => STAGE.tag(c, x, y, label, Object.assign({ t0, anim: 'slide', from: 160 }, o || {}));
   // motion lines around a loud thing (sound rings): concentric arcs pulsing out from (x, y)
-  FW.rings = function (g, x, y, r, t, k) { if (k <= 0) return; g.save(); g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const u = (t * 2.4 + i / 3) % 1; g.globalAlpha = k * (1 - u); g.lineWidth = 10 * (1 - u) + 3; g.strokeStyle = INK;
-    for (const sd of [-1, 1]) { g.beginPath(); g.arc(x, y, r + u * r * 1.2, sd > 0 ? -0.6 : Math.PI - 0.6, sd > 0 ? 0.6 : Math.PI + 0.6); g.stroke(); } } g.restore(); };
+  // (o.spread: how far they travel out, in radii, default 1.2; keep it small where faces are near)
+  FW.rings = function (g, x, y, r, t, k, o) { if (k <= 0) return; const sp = o && o.spread != null ? o.spread : 1.2; g.save(); g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const u = (t * 2.4 + i / 3) % 1; g.globalAlpha = k * (1 - u); g.lineWidth = 10 * (1 - u) + 3; g.strokeStyle = INK;
+    for (const sd of [-1, 1]) { g.beginPath(); g.arc(x, y, r + u * r * sp, sd > 0 ? -0.6 : Math.PI - 0.6, sd > 0 ? 0.6 : Math.PI + 0.6); g.stroke(); } } g.restore(); };
   // a giant cartoon hand clapping (screen space, the near pair): (x, y) where the palms meet, k 0..1 apart..together
   FW.bigHand = function (g, x, y, s, side, k) {
     g.save(); g.translate(x + side * (40 + 220 * (1 - k)), y); g.scale(side * s, s); g.rotate(-0.25 + 0.2 * k);

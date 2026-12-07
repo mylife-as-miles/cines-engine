@@ -52,7 +52,7 @@
       { at: T.legs, name: '"Your legs forget how to be legs.": you beside your table, your legs wobbling like jelly',
         draw(c) {
           const t = c.t, wob = seg(t, T.legs, T.forget + 0.2);
-          c.camera({ x: 640, y: 640, zoom: lerp(1.5, 1.6, seg(t, T.legs, T.claps)) });
+          c.camera({ x: 640, y: 595, zoom: lerp(1.36, 1.42, seg(t, T.legs, T.claps)) });
           FW.front(c, { youAt: false, all: { expr: 'surprised' }, lookAt: [424, 500] });
           const S = FW.an(c, 'start', 'front');
           FW.you(c, { x: S.x, y: S.y, s: S.s, face: 1, pose: 'jelly', wob, t, expr: 'scared', sweat: 0.8, look: [0.2, 0.35] });
@@ -69,7 +69,7 @@
         draw(c) {
           const t = c.t, z = lerp(2.5, 2.85, seg(t, T.child, T.mic, 'inOutSine'));
           c.camera({ x: 560, y: 470, zoom: z });
-          FW.guests(c, { all: { pose: 'clap', expr: 'happy', t }, who: { child: { expr: 'stare', spoon: true, look: [0.35, -0.05], nod: 0.08 * seg(t, T.staring, T.staring + 0.4) } }, you: { rise: 1, expr: 'worried' } });
+          FW.guests(c, { all: { pose: 'clap', expr: 'happy', t }, who: { child: { pose: 'sit', expr: 'stare', spoon: true, look: [0.35, -0.05], nod: 0.08 * seg(t, T.staring, T.staring + 0.4) } }, you: { rise: 1, expr: 'worried' } });
         } },
       { at: T.mic, name: '"Why is the microphone so far away?": the aisle stretches; the mic stand shrinks into the distance', in: 'cut',
         draw(c) {
@@ -87,8 +87,9 @@
       { at: T.two, name: '"Two minutes 30, you are holding the microphone.": THE CLOCK, 2:30; you at the mic, both hands on it', in: FW.WIPE,
         draw(c) {
           const t = c.t, grab = t > T.holding;
-          FW.atMic(c, { cam: { x: 1220, y: 460, zoom: 2.0 }, you: { pose: grab ? 'hold_mic' : 'stand', expr: 'scared', sweat: 1, tremble: grab ? 2 : 1, look: [0.2, 0] } });
-          if (grab) FW.rings(c.g, 960, 300, 70, t, 1 - seg(t, T.micW + 0.6, T.micW + 1.1));
+          FW.atMic(c, { cam: { x: 1220, y: 460, zoom: 2.0 }, you: { pose: 'hold_mic', micStand: true, expr: 'scared', sweat: 1, tremble: grab ? 2 : 1, look: [0.2, 0] } });
+          // shake lines round your grip on the mic (screen px, under the couple's faces, travelling only a little way out)
+          if (grab) { c.screen(); FW.rings(c.g, 462, 425, 105, t, 1 - seg(t, T.micW + 0.6, T.micW + 1.1), { spread: 0.3 }); c.reset(); }
           FW.clock(c, { t0: T.two, out: T.brain - 0.85, secs: FW.clockSecs(t, [[0, 150, 'stop'], [T.thirty, 150, 'run']]) });
         } },
       { at: T.brain, name: '"Your brain says, don\'t worry, I have an opening.": inside your head, the brain, calm, holds up his card', in: FW.WIPE,
@@ -125,8 +126,11 @@
           const t = c.t, B = FW.HEAD.brain, w = seg(t, T.left, T.building + 0.1, 'inOutSine'), gone = seg(t, T.building + 0.05, T.building + 0.35);
           const open = seg(t, T.building - 0.45, T.building - 0.1) * (1 - seg(t, T.building + 0.35, T.building + 0.55, 'inCubic'));
           c.camera({ x: 900, y: 560, zoom: 1.0 });
-          FW.headRoom(c, { door: open, slam: seg(t, T.building + 0.5, T.building + 1.2) });
-          if (gone < 1) { c.g.save(); c.g.globalAlpha *= 1 - gone; FW.brain(c, { x: lerp(B.x, DOOR.x + 20, w), y: B.y - 10 * gone, s: B.s * (1 - 0.12 * gone), face: -1, pose: 'walk_out', hold: 'mug', walk: t * 2.2, expr: 'calm' }); c.g.restore(); }
+          const H = FW.headRoom(c, { door: open, slam: seg(t, T.building + 0.5, T.building + 1.2) }), dw = H.doorway;
+          // he walks back to the door (smaller as he goes), then through it: past the left jamb he is clipped to the doorway's light
+          if (gone < 1) { const g = c.g; g.save(); g.globalAlpha *= 1 - gone;
+            if (w > 0.55) { g.beginPath(); g.rect(dw.x, 0, 1920, dw.y + dw.h); g.clip(); }
+            FW.brain(c, { x: lerp(B.x, DOOR.x, w), y: lerp(B.y, DOOR.y, w), s: B.s * lerp(1, 0.78, w) * (1 - 0.1 * gone), face: -1, pose: 'walk_out', hold: 'mug', walk: t * 2.2, expr: 'calm' }); g.restore(); }
           c.impact(T.building + 0.5, 0.3, 8);
         } },
     ],

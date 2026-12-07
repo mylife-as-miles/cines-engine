@@ -18,6 +18,7 @@
   const YOU_LINE = FILM.span('let me take', '2009', T.letMe);
   const OKAY = FILM.W('okay back');   // Q05's clock entrance: this shot carries on from it, so the clock does not swing in again
   const PLATE = FW.FACE.plate;
+  const WATCH_TAP = { armR: { hand: 'open' } };   // the tapping hand flat, so a raised forefinger can never read as a rude gesture
 
   FILM.seq({
     id: 'Q06', title: 'Mistake three: the life story', chapter: 'Mistake three: the life story', from: T.one,
@@ -69,9 +70,9 @@
           const t = c.t;
           c.camera({ x: 960, y: 560, zoom: lerp(1.0, 1.08, seg(t, T.talking, T.uncle)) });
           const r = FW.school(c, {}); const A = (r && r.anchorsSet) || {};
-          const Tc = A.teacher || { x: 700, y: 975, s: 1 }, D = A.desk2 || A.desk1;
+          const Tc = A.teacher || { x: 700, y: 975, s: 1 }, D = A.desk1 || A.desk2, ks = D ? D.s * 0.88 : 1;   // the back desk: small you sits clear of the frame's edge, legs behind the near desk
           FW.fig(c, 'teacher', { x: Tc.x, y: Tc.y, s: Tc.s, face: 1, pose: 'whiteboard', expr: 'happy', phase: t });
-          if (D) FW.you(c, { x: D.x, y: D.y + 224 * D.s, s: D.s, face: -1, age: 'kid', seated: 'side', seatAt: { x: D.x, y: D.y }, expr: 'happy', look: [-0.4, -0.2], nod: 0.15 * Math.sin(t * 2.2) });
+          if (D) FW.you(c, { x: D.x, y: D.y + 224 * ks, s: ks, face: -1, age: 'kid', seated: 'side', seatAt: { x: D.x, y: D.y }, expr: 'happy', look: [-0.4, -0.2], nod: 0.15 * Math.sin(t * 2.2) });
           c.setFront('school', { view: 'class', sepia: true });
           FW.sepia(c, 1);
         } },
@@ -79,7 +80,7 @@
         draw(c) {
           const t = c.t, glow = seg(t, T.lights - 0.1, T.lights + 0.2), p = seg(t, T.phone - 0.2, T.phone + 0.5, 'inOutCubic');
           c.camera({ x: lerp(1380, 1560, p), y: lerp(500, 470, p), zoom: lerp(2.0, 2.3, p) });
-          FW.guests(c, { you: false, all: { expr: 'tired', look: [0, 0.08] }, who: { uncle: { pose: 'check_watch', expr: 'flat' }, cousin: { pose: 'hold_phone', expr: glow > 0 ? 'happy' : 'flat', look: [0, 0.4], phoneGlow: glow } } });
+          FW.guests(c, { you: false, all: { expr: 'tired', look: [0, 0.08] }, who: { uncle: { pose: 'check_watch', expr: 'flat', look: [-0.15, 0.9], override: WATCH_TAP }, cousin: { pose: 'hold_phone', expr: glow > 0 ? 'happy' : 'flat', look: [0, 0.4], phoneGlow: glow } } });
           if (glow > 0) { const M = FW.an(c, 'midRB', 'guests'); const g = c.g; g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(M.x, M.y - 300 * M.s, 10, M.x, M.y - 300 * M.s, 170 * M.s * 2);
             gr.addColorStop(0, `rgba(150,210,255,${0.55 * glow})`); gr.addColorStop(1, 'rgba(150,210,255,0)'); g.fillStyle = gr; g.fillRect(M.x - 400, M.y - 700, 800, 800); g.restore(); }
         } },

@@ -32,7 +32,7 @@
         draw(c) {
           const t = c.t, cross = seg(t, T.not, T.not + 0.35), roll = seg(t, T.not + 0.25, T.trapAt - 0.1, 'inOutSine'), dn = t > T.not;
           YC.ground(c, 'sand');
-          if (roll > 0) FW.card(c, 'endlessScroll', { x: 1180, y: 560, scale: 0.8, k: 1, unroll: roll, len: roll, time: t });
+          if (roll > 0) FW.card(c, 'endlessScroll', { x: 1180, y: 665, scale: 1.12, k: 1, unroll: roll, len: roll, time: t });   // PART n 44 px tall
           FW.card(c, 'fewWords', { x: 1180, y: 330 + 6 * Math.sin(t * 1.7), scale: 0.86, k: seg(t, T.few, T.few + 0.35), cross });
           FW.you(c, { x: 330, y: 1010, s: 0.9, face: 1, pose: dn ? 'shrug' : t > T.few ? 'point' : 'stand', expr: dn ? 'confused' : 'smug', look: [0.6, -0.3], turn: 0.2, phase: t });
         } },

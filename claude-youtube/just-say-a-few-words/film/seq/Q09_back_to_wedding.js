@@ -34,14 +34,16 @@
       { at: T.back, name: '"Back to the wedding, zero seconds.": you at the mic, steady; THE CLOCK un-pauses, whirrs down to 0:00 and its bell rings', in: FW.WIPE,
         draw(c) {
           const t = c.t;
-          FW.atMic(c, { cam: { x: 1240, y: 450, zoom: 2.0 }, you: { pose: 'hold_mic', expr: 'calm', look: [0.4, -0.2], phase: t } });
+          FW.atMic(c, { cam: { x: 1240, y: 450, zoom: 2.0 }, you: { pose: 'hold_mic', micStand: true, expr: 'calm', look: [0.4, -0.2], phase: t } });
           FW.clock(c, { t0: T.back, out: T.youSay - 0.5, secs: FW.clockSecs(t, [[0, 60, 'stop'], [T.back + 0.6, 60, 'fast'], [T.seconds + 0.25, 0, 'stop']]), red: 1,
             paused: 1 - seg(t, T.back + 0.6, T.back + 0.9), done: seg(t, T.seconds + 0.25, T.seconds + 0.45), ring: 1 });
         } },
       { at: T.youSay, name: '"You say your three steps.": you at the mic, steady: one, two, three on your fingers', in: 'cut',
         draw(c) {
           const t = c.t, n = GEST.reduce((a, g) => a + (t >= g ? 1 : 0), 0);
-          FW.atMic(c, { cam: { x: 960, y: 430, zoom: 2.3 }, you: n ? { pose: 'three_steps', n, expr: 'warm', look: [0, 0.05], nod: FILM.nod(t, GEST) * 0.3 } : { pose: 'hold_mic', expr: 'calm' } });
+          // the mic stays in the far hand (mic_talk, its stand under it) while the near hand counts: one, two, three
+          const COUNT = { armR: { ik: null, bend: null, a: 2.05, e: 0.85, hand: ['one', 'peace', 'three'][Math.max(1, n) - 1], flip: 1, hrot: -0.1, hs: 1.08 } };
+          FW.atMic(c, { cam: { x: 960, y: 433, zoom: 2.1 }, you: n ? { pose: 'mic_talk', override: COUNT, micStand: true, expr: 'warm', look: [0, 0.05], nod: FILM.nod(t, GEST) * 0.3, phase: t } : { pose: 'hold_mic', micStand: true, expr: 'calm' } });
         } },
       { at: T.room, name: '"The room laughs.": the whole room laughs; you at the mic from behind', in: 'cut',
         draw(c) {
@@ -63,10 +65,8 @@
         draw(c) {
           const t = c.t, u = 1 - seg(t, T.walk, T.sit + 0.2, 'inOutSine');
           c.camera({ x: 700, y: 560, zoom: 1.4 });
-          const r = FW.front(c, { youAt: 'aisle', u, you: { face: -1, expr: 'relieved', walk: t * 1.6 }, all: { pose: 'clap', expr: 'delighted' } });
-          const f = r.figs.you;
-          if (f && f.A && t > T.heart - 0.1) { const chest = [lerp(f.A.head[0], f.A.pelvis[0], 0.6) - 8 * (r.aisle ? r.aisle.s : 1), lerp(f.A.head[1], f.A.pelvis[1], 0.6)], b = FW.beat(t, 150), s = r.aisle ? r.aisle.s : 0.8;
-            GFX.heart(c.g, chest[0], chest[1], 1.1 * s * (1 + 0.3 * b) * seg(t, T.heart - 0.1, T.heart + 0.15), FW.C.red); }
+          // the kit's heart (any pose takes heart 0..1 and bpm): it thumps in your chest as you walk
+          FW.front(c, { youAt: 'aisle', u, you: { face: -1, expr: 'relieved', walk: t * 1.6, heart: seg(t, T.heart - 0.1, T.heart + 0.15), bpm: 150 }, all: { pose: 'clap', expr: 'delighted' } });
         } },
       { at: T.sit, name: '"and sit. You take one bite. The rice is cold.": you sit at your table; one bite; no steam, a frost sparkle; you chew', in: 'cut',
         draw(c) {

@@ -54,8 +54,8 @@
       { at: T.fifthAt, name: '"You are the fifth.": a #5 tag swings onto you at the mic', in: 'cut',
         draw(c) {
           const t = c.t;
-          FW.atMic(c, { cam: { x: 1100, y: 440, zoom: 2.2 }, you: { pose: 'hold_mic', expr: 'sheepish', sweat: 0.6, look: [0.3, 0] } });
-          if (t > T.fifth) { c.screen(); FW.card(c, 'numberTag', { n: 5, x: 1300, y: 640 + FILM.slide(t, T.fifth, -500, 0.45), scale: 0.9, k: 1, time: t }); c.reset(); }
+          FW.atMic(c, { cam: { x: 1100, y: 462, zoom: 2.2 }, you: { pose: 'hold_mic', expr: 'sheepish', sweat: 0.6, look: [0.3, 0] } });
+          if (t > T.fifth) { c.screen(); FW.card(c, 'numberTag', { n: 5, x: 1300, y: 590 + FILM.slide(t, T.fifth, -500, 0.45), scale: 0.9, k: 1, time: t }); c.reset(); }
         } },
       { at: T.crowd, name: '"The crowd has heard it so many times, they are mouthing it with you.": the guests mouth along in unison under a karaoke bar; you at the mic from behind', in: 'cut',
         draw(c) {

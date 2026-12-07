@@ -37,7 +37,7 @@
       { at: T.letMe, name: '"Let me show you how it sounds.": back at the mic, calm, and a spotlight comes on', in: FW.WIPE,
         draw(c) {
           const t = c.t, sp = seg(t, T.show, T.show + 0.4);
-          FW.atMic(c, { cam: { x: 960, y: 470, zoom: lerp(1.6, 1.8, seg(t, T.letMe, T.good)) }, you: { pose: 'stand', expr: 'calm', phase: t, look: [0, 0.05] } });
+          FW.atMic(c, { cam: { x: 960, y: 470, zoom: lerp(1.6, 1.8, seg(t, T.letMe, T.good)) }, you: { pose: 'hold_mic', micStand: true, expr: 'calm', phase: t, look: [0, 0.05] } });
           FW.spot(c, 960, 690, sp, { dark: 0.35, w0: 60, w1: 190, top: 60 });
         } },
       { at: T.good, name: '"Good evening.": you speak, steady, into the mic', in: 'cut',
@@ -71,7 +71,7 @@
       { at: T.congrats, name: '"Congratulations, and please, enjoy the rice.": you raise a glass at the mic', in: 'cut',
         draw(c) {
           const t = c.t;
-          FW.atMic(c, { cam: { x: 960, y: 420, zoom: 2.3 }, you: Object.assign({ pose: 'raise_glass', expr: 'proud', phase: t, look: [0.1, -0.1] }, talking(t)) });
+          FW.atMic(c, { cam: { x: 960, y: 433, zoom: 2.1 }, you: Object.assign({ pose: 'raise_glass', expr: 'proud', phase: t, look: [0.1, -0.1] }, talking(t)) });
           FW.spot(c, 960, 690, 1, { dark: 0.2, w0: 60, w1: 190, top: 60 });
         } },
       { at: T.rice, name: '"rice.": the guests laugh, glasses up; your rice steams at your empty seat', in: 'cut',
