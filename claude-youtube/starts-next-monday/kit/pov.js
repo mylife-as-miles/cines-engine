@@ -4498,7 +4498,7 @@
   // New poses (any rig figure: hero, heroine, monday_you, the cast), all in opts, nothing else changes; old figures draw pixel-identically.
   // World points (keysAt, screenAt, target, at) are in the caller's space, like x and y; an array [x, y] or a set anchor {x, y}.
   //   type        seated at a desk, typing: both hands on the keys, the fingers striking. opts.k 0..1 = one loop of 8 keystrokes, the hands
-  //               taking turns (drive it as (t * 0.8) % 1 for steady typing); keysAt (where the keys are: the keyboard's top, e.g. the desk
+  //               taking turns, each lifting about 15 px * s and striking (drive it as (t * 0.5) % 1: 4 keys a second; it loops clean); keysAt (where the keys are: the keyboard's top, e.g. the desk
   //               set's keyboard anchor; default 176 px * s in front of the hips, at the height of the desk set's top), screenAt (the head
   //               and eyes turn to it; default: ahead and a little down). keysL / keysR (one point per hand, the desk set's anchors of
   //               those names) win over keysAt. Seated like 'sit' (seatAt / seat, facing toward the desk). With the desk set: seatAt
@@ -4510,7 +4510,9 @@
   //               opts.item: what is held: a function (g, x, y, s, info) drawing it in the caller's space with its bottom centre at (x, y)
   //               and the figure's scale s (called in the hand layer: the fingers go over it), or a kit prop: 'notebook', 'notebook_open',
   //               'trainers', 'shoebox'; opts.itemS (its scale against the figure, default 1); opts.grip [dx, dy] (the object's base from
-  //               the wrist, in figure px toward the facing side and down; default [24, 30]). Stand him about 200 px * s short of the target.
+  //               the wrist, in figure px toward the facing side and down; default [24, 30]). Stand him about 250 px * s short of a desk-high
+  //               target (the desk set's standDesk is 240 from its notebook) and 180 px * s from one on the floor (standDoor to shoes):
+  //               closer, he stands taller and the elbow folds back.
   //   carry       an object held in front in both hands (also holding 'carry', over walk, stand...). opts.item, itemS as for place;
   //               opts.carryW (half the gap between the hands, default 52). anchors.placeAt = the object's bottom centre.
   //   react_beside standing beside a prop, turned a little toward it, looking at it: opts.at (the prop: the head and eyes follow it),
@@ -4518,8 +4520,9 @@
   //               back, hands up open) | 'nod' (a slow approving nod; phase 0..1 = down and up).
   //   present     an open palm toward a prop on the facing side (opts.at; default out to the side at waist height), the other hand relaxed;
   //               phase lifts the palm a little. The hero's other gesture besides 'point'.
-  // opts.rosette: a HERO rosette pinned on the chest (a gold rosette, two ribbon tails, the word at 46 px * s * scale): true | a word |
-  //   a number 0..1 (pops in) | {text, k (0..1 pop), s (size, default 1)}. It sits on the torso, under the front arms and held things,
+  // opts.rosette: a HERO rosette pinned on the chest (a gold rosette, two ribbon tails, the word at 44 px * s * scale): true | a word |
+  //   a number 0..1 (pops in) | {text, k (0..1 pop), s (size, default 1; below 1 all of it shrinks; above 1, up to 1.25, only the word
+  //   grows, the cream centre widening into the ring, because a bigger rosette would go under the arms at his sides)}. It sits on the torso, under the front arms and held things,
   //   turns and leans with the torso, never on a back view. anchors.chest (every pose but the lying ones, which keep their own): the pin
   //   point on the chest, for anything else pinned there.
   // opts.look given as a point (a value beyond ±2) is read as lookAt. Expressions added: focus, ponder, approving.
@@ -4548,7 +4551,7 @@
     const curl = fr < 0.35 ? lerp(0.55, 0.1, fr / 0.35) : fr < 0.6 ? lerp(0.1, 1.05, (fr - 0.35) / 0.25) : lerp(1.05, 0.55, (fr - 0.6) / 0.4);
     let lv = 0, best = 9; TYP_LV.forEach((v, j) => { if (Math.abs(v - curl) < best) { best = Math.abs(v - curl); lv = j; } });
     const press = fr >= 0.35 && fr < 0.85 ? Math.sin(PI * (fr - 0.35) / 0.5) : 0, lift = fr < 0.35 ? Math.sin(PI * fr / 0.35) : 0;
-    return { hand, hname: 'typ' + fing + lv, dy: 6 * press - 10 * lift };
+    return { hand, hname: 'typ' + fing + lv, dy: 6 * press - 15 * lift };
   }
   // seated at a desk (the 'sit' side view), the torso three-quarter toward the desk, leaning in
   function deskSeat(o) {
@@ -4563,7 +4566,7 @@
     type: o => {
       const kk = o.k != null ? +o.k : (o.phase || 0), p = deskSeat(o), KN = p.KN, KF = p.KF, st = typeStroke(kk), lean = p.lean;
       // the striking hand lifts and presses; the other hovers; both drift along the keys over the loop (all periodic in k: it loops clean)
-      const hov = (h) => 2 * Math.sin(TAU * kk * 8 + h * 1.9), dxR = 6 * Math.sin(TAU * kk), dxL = 6 * Math.sin(TAU * kk + 2.1);
+      const hov = (h) => 3 * Math.sin(TAU * kk * 8 + h * 1.9), dxR = 8 * Math.sin(TAU * kk), dxL = 8 * Math.sin(TAU * kk + 2.1);
       const dyR = st.hand === 1 ? st.dy : hov(1), dyL = st.hand === 0 ? st.dy : hov(0);
       return Object.assign(p, { expr: 'focus', head: { turn: 0.6, nod: 0.1, tilt: -0.03 }, look: [0.95, 0.22],
         armR: { ik: [KN[0] - 14 + dxR, KN[1] - 22 + dyR], bend: 1, ul: 0.92, fl: 0.92, hand: st.hand === 1 ? st.hname : 'typ', flip: -1, hang: 1.05 + lean, hs: 1.05 },
@@ -4590,6 +4593,8 @@
       let L1 = clamp(0.14 + 0.62 * (440 - hh) / 420, 0.1, 0.78), D1 = Math.max(0, 250 - hh) * 0.62;
       const shoulder = ln => rot([RIG.sh[0] * (1 - 0.12 * 0.55) + 0.55 * 6, RIG.sh[1]], ln), goal = (dr) => [T0[0] - grip[0], T0[1] - grip[1] - (RIG.pelvisY + dr)];
       for (let i = 0; i < 24 && dist(shoulder(L1), goal(D1)) > RIG.upper + RIG.fore - 10; i++) { if (D1 < 150 && hh < 300) D1 += 10; else if (L1 < 0.86) L1 += 0.04; else break; }
+      // a target close in front: stand taller (less sink, then less lean) so the arm stays long instead of folding the elbow back
+      for (let i = 0; i < 30 && dist(shoulder(L1), goal(D1)) < 0.86 * (RIG.upper + RIG.fore); i++) { if (D1 > 0) D1 = Math.max(0, D1 - 10); else if (L1 > 0.02) L1 = Math.max(0.02, L1 - 0.03); else break; }
       const lean = e * L1, drop = e * D1;
       // the pelvis sinks by drop (ground: true puts the feet on the floor for any shoe: o._flat = the flat shoe's longer shin)
       const fl = o._flat || 0, py = RIG.pelvisY + drop, ankY = RIG.hipY + RIG.thigh + RIG.shin + fl - drop;
@@ -4661,26 +4666,32 @@
   // ---- the chest pin (torso detail space, called by figure()): anchors.chest, and the HERO rosette when asked
   const ROS = { tailL: '#3A8594', tailR: '#F08A3E', points: '#E9B949', band: '#F4BF54', centre: '#FFF6DF', text: '#2F4F5E' };
   function chestPin(F, TX, DX, q3, back) {
-    const g = F.g, pin = [6, -122], m = g.getTransform().transformPoint(new DOMPoint(pin[0], pin[1]));
+    // turned three-quarter, the near sleeve covers the facing side of the chest: the pin moves toward the far side
+    const g = F.g, pin = [2 - 24 * q3, -122], m = g.getTransform().transformPoint(new DOMPoint(pin[0], pin[1]));
     F.anch = F.anch || {}; F.anch.chest = [m.x, m.y];
     const ro = F.opts && F.opts.rosette; if (!ro || back) return;
     const R = typeof ro === 'object' ? ro : typeof ro === 'number' ? { k: ro } : typeof ro === 'string' ? { text: ro } : {};
     const k = R.k == null ? 1 : clamp(+R.k || 0, 0, 1.2); if (k <= 0) return;
     const pop = k >= 1 ? 1 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2);   // ease out back
-    const s = (R.s || 1) * pop, f = F.opts.facing === -1 ? -1 : 1, lw = F.lw * 0.85, ld = F.ld, c = F.c, text = R.text == null ? 'HERO' : String(R.text);
+    // the rosette never grows past s 1 (wider, the arms at the sides would cover it); s above 1 grows the word instead (up to 1.25):
+    // the cream centre widens into the ring
+    const sz = +R.s || 1, big = clamp((sz - 1) / 0.25, 0, 1), s = Math.min(sz, 1) * pop, rc = 56 + 6 * big, rb = 63 + 4 * big;
+    const f = F.opts.facing === -1 ? -1 : 1, lw = F.lw * 0.85, ld = F.ld, c = F.c, text = R.text == null ? 'HERO' : String(R.text);
     g.save(); g.translate(pin[0], pin[1]); g.scale(f * lerp(1, 0.86, q3) / (TX.k * DX.k), 1); g.rotate((R.rot == null ? -0.06 : R.rot)); g.scale(s, s);
     // two ribbon tails, notched
-    [[-1, ROS.tailL], [1, ROS.tailR]].forEach(([sd, col]) => { g.save(); g.translate(sd * 24, 40); g.rotate(sd * 0.2);
+    [[-1, ROS.tailL], [1, ROS.tailR]].forEach(([sd, col]) => { g.save(); g.translate(sd * 22, 36); g.rotate(sd * 0.2);
       const tp = P([[-18, 0], [18, 0], [18, 88], [0, 74], [-18, 88]]); fs(g, tp, c(col), 0); g.save(); g.clip(tp); g.fillStyle = c(mix(col, '#000000', 0.14)); g.fillRect(6, 0, 14, 100); g.restore(); strokeP(g, tp, lw); g.restore(); });
     // the pleated points, the gold band, the cream centre, the word
-    const pts = []; for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r = i % 2 ? 70 : 80; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    const pts = []; for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r = i % 2 ? 65 + 4 * big : 74 + 2 * big; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
     fs(g, P(pts), c(ROS.points), lw);
-    fs(g, circ(0, 0, 68), c(ROS.band), ld); fs(g, circ(0, 0, 60), c(ROS.centre), ld);
-    // the word: 44 px, squeezed (down to 0.76 wide) to sit inside the cream disc, then smaller only if it must
-    const FF = "'Nunito', 'Inter', 'DejaVu Sans', sans-serif"; let px = 44; g.save(); g.fillStyle = c(ROS.text); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${px}px ${FF}`;
-    const tw = g.measureText(text).width, fit = 2 * Math.sqrt(60 * 60 - 20 * 20) - 10; if (tw > fit) { const kx = Math.max(0.76, fit / tw); g.scale(kx, 1); if (tw * kx > fit) { px = Math.floor(px * fit / (tw * kx)); g.font = `900 ${px}px ${FF}`; } }
+    fs(g, circ(0, 0, rb), c(ROS.band), ld); fs(g, circ(0, 0, rc), c(ROS.centre), ld);
+    // the word: 44 px * s, squeezed (down to 0.74 wide) to sit inside the cream disc, then smaller only if it must
+    const FF = "'Nunito', 'Inter', 'DejaVu Sans', sans-serif"; let px = Math.round(44 * Math.max(1, sz)); g.save(); g.fillStyle = c(ROS.text); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `900 ${px}px ${FF}`;
+    // (never wider than 100: the ring may go under the sleeves, the word not)
+    const tw = g.measureText(text).width, hh = px * 0.45, fit = Math.min(100, 2 * Math.sqrt(Math.max(0, rc * rc - hh * hh)) - 6);
+    if (tw > fit) { const kx = Math.max(0.74, fit / tw); g.scale(kx, 1); if (tw * kx > fit) { px = Math.floor(px * fit / (tw * kx)); g.font = `900 ${px}px ${FF}`; } }
     g.fillText(text, 0, 3); g.restore();
-    const tk = 0.75 + 0.25 * Math.sin((F.opts.t || 0) * 4); sparkle4(g, 56, -56, 16 * tk, '#FFFFFF', ld);
+    const tk = 0.75 + 0.25 * Math.sin((F.opts.t || 0) * 4); sparkle4(g, rc - 4, -(rc - 4), 16 * tk, '#FFFFFF', ld);
     g.restore();
   }
   { // opts.look as a point; the new poses' world points (body scale, look targets) and the held object

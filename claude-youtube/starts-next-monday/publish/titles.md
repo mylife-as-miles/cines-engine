@@ -12,7 +12,7 @@ with the series kits, from the video's own cast:
   the real one;
 - **Monday you** (`monday_you`, option A until the author picks: the gold-and-cream tracksuit, the headband,
   the glint on his head, the gold rim light), the legend who never arrives;
-- **the brain** (`brain`: small, pink, in a cardigan with a mug of tea, half-lidded and very calm);
+- **the brain** (`brain`: small, nude (#DDAE8F), in a cardigan with a mug of tea, half-lidded and very calm);
 - **the ARRIVALS board** (`SETS.arrivals`), the running gag, whose status flips to POSTPONED.
 
 Every poster has a sunburst background, one big figure with a bold expression, 2 to 4 heavy outlined words at the

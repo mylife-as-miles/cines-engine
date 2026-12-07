@@ -11,7 +11,11 @@ effects, mastered for YouTube. (Your Mum Discovers WhatsApp's build_mix.py; new 
   (audio/score/score_gm.json) moves onto it, so the music comes back where the score was written to (the voice's onset,
   not the word's transcript time); a cue-sheet duck listed in mix.sheet_ducks_skip (with why) is not applied;
 - a cue (or variant) with "until_at": {"at": phrase, "near": s} lasts until that spoken phrase, like p.until;
-- --no-music builds the effects-only mix (out/mix_nomusic.wav), the music bus left empty.
+- --no-music builds the effects-only mix (out/mix_nomusic.wav), the music bus left empty;
+- preview 3: M.sync places a cue on the frame where its action first shows on the current picture (measured), instead of
+  its time plus offset_s; M.extra_cues adds on-screen actions the cue sheet has no cue for yet, anchored to a spoken word
+  (dropped once the sheet has a cue of that name within 0.3 s); a stepped cue with an until (until_at or p.until) and no
+  p.n runs one step per gap until then (the timer's tick, tock, one a second until the cut).
 Before that, I Told One Person's: a cue's p.until (the drum roll until "Okay.") loops the sound from its loop_from_s and
 cuts it there with a cut_s fade; You've Changed's, Firstborn's and Seven Days of No's: the music follows a timeline of
 spoken words in the sound map, effect beds are placed from the cue sheet's beds, every effect's level as heard is
@@ -561,6 +565,19 @@ def main():
     v20 = 10 * np.log10(uniform_filter1d((voice[: nv * hv] ** 2).reshape(nv, hv).mean(axis=1), 2) + 1e-12)
     vpk = maximum_filter1d(np.abs(voice[: nv * hv]).reshape(nv, hv).max(axis=1), 300)          # the voice's peak within +-1.5 s
     nudges = []
+    # the map's own cues (M.extra_cues): an on-screen action the cue sheet has no cue for yet (asked of the Engine), anchored
+    # to its spoken word ({at, near, off}) or a time; skipped once the sheet has a cue of that name within 0.3 s
+    extra_log = []; n_sheet = len(cs['cues'])
+    for x in M.get('extra_cues', []):
+        t_x = anchor_t(x['at'], T) if 'at' in x else float(x['t'])
+        if any(c['name'] == x['name'] and abs(c['t'] - t_x) < 0.3 for c in cs['cues']):
+            extra_log.append({'cue': x['name'], 't': round(t_x, 3), 'skipped': 'the cue sheet has it'}); continue
+        cs['cues'].append({'name': x['name'], 'seq': x.get('seq', ''), 't': t_x, 'p': dict(x.get('p') or {}), 'word': x.get('word', ''), 'x': x.get('x')})
+        extra_log.append({'cue': x['name'], 't': round(t_x, 3)})
+    # picture sync (M.sync): a cue placed on the frame where its action first shows on the current picture (measured frame
+    # by frame), instead of the cue's time plus its sound's offset_s
+    sync = [(s_['cue'], float(s_['t']), float(s_['at'])) for s_ in M.get('sync', [])]
+    synced = []
 
     for c in sorted(cs['cues'], key=lambda c: c['t']):
         name = M['aliases'].get(c['name'], c['name']); e = M['cues'].get(name, 'missing')
@@ -575,8 +592,13 @@ def main():
         if e.get('mute'): dropped.append([c['name'], c['t'], 'muted by a variant']); continue
         until_t = float(p['until']) if p.get('until') is not None else None   # the cue's own end, or a spoken phrase's
         if e.get('until_at'): until_t = word_near(e['until_at']['at'], e['until_at']['near'])
+        sync_t = next((at for nm_, t_, at in sync if nm_ == c['name'] and abs(t_ - c['t']) < 0.02), None)
+        t_start = sync_t if sync_t is not None else c['t']                     # where the sound will start (for its length)
         if 'steps' in e:                                                        # n steps at the cue's own gap (or spread over p.spread s)
-            nst = int(p.get('n', e['n'])); gap = float(p.get('gap', e['gap']))
+            gap = float(p.get('gap', e['gap']))
+            if until_t is not None and until_t > t_start and 'n' not in p:      # steps until a moment (the timer ticks to the cut)
+                nst = int(np.floor((until_t - t_start) / gap + 1e-6)) + 1
+            else: nst = int(p.get('n', e['n']))
             if p.get('spread') and nst > 1 and 'gap' not in p: gap = float(p['spread']) / (nst - 1)
             parts = []
             for j in range(nst):
@@ -595,8 +617,8 @@ def main():
                 want = int(int(p.get('n') or e['n']) * e['per_n_s'] * SR); xf = int(0.08 * SR)
                 if want > len(y): y = loop_window(y[:, None], 0, want, (int(0.15 * SR), len(y)), xf)[:, 0]
                 y = y[:want].copy(); f = min(len(y) // 3, int(0.08 * SR)); y[-f:] *= raised(f, False)
-            elif until_t is not None and until_t > c['t']:                     # a cue that lasts until a moment (the drum roll
-                want = int((until_t - c['t']) * SR)                               # until "Okay.", the delete key until "delete?"):
+            elif until_t is not None and until_t > t_start:                    # a cue that lasts until a moment (the drum roll
+                want = int((until_t - t_start) * SR)                              # until "Okay.", the delete key until "delete?"):
                 if want > len(y):                                                 # looped from its sustained part, cut dead there
                     lp0 = int(float(e.get('loop_from_s', 0.25)) * SR); y = loop_window(y[:, None], 0, want, (lp0, len(y)), int(0.08 * SR))[:, 0]
                 y = y[:want].copy(); f = min(len(y) // 3, int(float(e.get('cut_s', 0.03)) * SR)); y[-f:] *= raised(f, False)
@@ -609,7 +631,9 @@ def main():
             while i < len(talking) - 8 and (i - i0) < float(asp) * 100 and talking[i:i + 8].any(): i += 1
             if i < len(talking) - 8 and not talking[i:i + 8].any(): t_at = max(t_at, i / 100)
         t_at += float(e.get('offset_s', 0.0))
-        if e.get('lead_speech') is not None:                                   # clear of the next spoken word: start lead_speech
+        if sync_t is not None:                                                  # the measured frame wins
+            t_at = sync_t; synced.append([c['name'], round(c['t'], 3), round(sync_t, 3)])
+        elif e.get('lead_speech') is not None:                                 # clear of the next spoken word: start lead_speech
             i = int(t_at * 100)                                                 # s before its onset, but never more than max_lead
             while i < len(talking) - 3 and not talking[i:i + 3].all() and i - int(t_at * 100) < 60: i += 1   # s ahead of the cue
             onset = i / 100
@@ -647,7 +671,8 @@ def main():
     pk_by = {}
     for f_ in fxlog: pk_by.setdefault(f_['class'], []).append(f_['peak_re_voice_peak_db'])
     peak_sum = {k: {'median': round(float(np.median(v)), 1), 'min': round(float(np.min(v)), 1), 'max': round(float(np.max(v)), 1)} for k, v in pk_by.items()}
-    report['effects'] = {'placed': len(fxlog), 'cues_in_sheet': len(cs['cues']), 'silent_on_purpose': silent, 'beds': fxbeds,
+    report['effects'] = {'placed': len(fxlog), 'cues_in_sheet': n_sheet, 'extra_cues': extra_log, 'synced_to_picture': synced,
+                         'silent_on_purpose': silent, 'beds': fxbeds,
                          'peak_re_voice_peak_db_by_class': peak_sum, 'impacts_nudged_off_a_syllable': nudges,
                          'heard_re_voice_db_by_class': heard_sum, 'dropped': dropped, 'cues': fxlog}
 

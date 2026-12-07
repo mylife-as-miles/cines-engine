@@ -50,7 +50,13 @@ KEY_FX = [(('board_flap',), 'small plastic flaps clattering', 0.05, 0.9), (('ala
           (('unzip',), 'a zipper', 0.05, 1.0), (('cash',), 'a cash register', 0.05, 1.2), (('zip_lock',), 'a heavy vault door locking', 0.05, 1.2),
           (('cricket',), 'crickets chirping', 0.05, 1.5), (('spotlight',), 'a big light switch thrown', 0.05, 0.5),
           (('stare_sting',), 'a short comic musical sting', 0.05, 1.0), (('choir_ahh',), 'a choir singing ahh', 0.05, 1.8),
-          (('tiny_hello',), 'two soft kalimba notes', 0.05, 0.7), (('card_drop_glass',), 'a card dropped into a glass jar', 0.05, 0.5)]
+          (('tiny_hello',), 'two soft kalimba notes', 0.05, 0.7), (('card_drop_glass',), 'a card dropped into a glass jar', 0.05, 0.5),
+          # preview 3's restaged chapter 7 and the fix round's other new actions (a fifth element: only these files)
+          (('tick',), 'a clock ticking', 0.05, 2.2, ('timer_tick+timer_tock',)), (('type_keys',), 'typing on a keyboard', 0.05, 1.6, ('typing_taps',)),
+          (('search_typed',), 'typing on a keyboard', 0.05, 0.6), (('notebook_set',), 'a book put down on a table', 0.05, 0.4),
+          (('shoes_set',), 'shoes set down on the floor', 0.05, 0.5), (('pop',), 'a small click', 0.05, 0.4, ('rec_start',)),
+          (('tracker_title',), 'a card slapped down on a table', 0.15, 0.3), (('page_turn',), 'a pencil writing on paper', 0.05, 1.2, ('chalk',)),
+          (('doors_slide',), 'a whoosh', 0.05, 0.6)]
 
 
 def summary_pct(s):
@@ -83,9 +89,17 @@ def main():
                      'query': VOICE_Q, 'alts': VOICE_ALTS})
     for name, a, b in STORY:
         jobs.append({'key': f'{name} {a:.1f}-{b:.1f}', 'op': 'match', 'path': mix, 'start': a, 'end': b, 'query': VOICE_Q, 'alts': VOICE_ALTS})
-    for names, q, pre, post in KEY_FX:
+    # each chapter (the cue sheet's sequences) as a whole, on the mix
+    cs = json.load(open(os.path.join(ROOT, rep.get('cuesheet', 'out/cuesheet.json'))))
+    for sq in cs['seqs']:
+        a, b = float(sq['start']), min(float(sq['end']), float(cs.get('narration_end') or T))
+        if b - a >= 4:
+            jobs.append({'key': f"chapter {sq['id']} {sq['title']} {a:.1f}-{b:.1f}", 'op': 'match', 'path': mix, 'start': a, 'end': b,
+                         'query': VOICE_Q, 'alts': VOICE_ALTS})
+    for fxe in KEY_FX:
+        names, q, pre, post = fxe[:4]; files = fxe[4] if len(fxe) > 4 else None
         for c in rep['effects']['cues']:
-            if c['cue'] in names:
+            if c['cue'] in names and (files is None or c['file'] in files):
                 a0, b0 = c['placed_t'] - pre, c['placed_t'] + post
                 # a fair forced choice names everything in the window: under the score, 'talking over music, with X' against
                 # 'talking over music' (and a bell chime, the board's own sting); in a stop-down, talking with X or alone

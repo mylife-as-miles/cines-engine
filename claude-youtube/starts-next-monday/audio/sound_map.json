@@ -773,7 +773,7 @@
    "rel_db": -9.0,
    "align": "start",
    "class": "story",
-   "why": "the arrivals hall's doors part: a soft whoosh (earshot door/slide read as a vacuum cleaner, a made pneumatic door as a whoosh)"
+   "why": "the arrivals hall's doors part: a soft whoosh (earshot door/slide read as a vacuum cleaner, a made pneumatic door as a whoosh); placed on the frame the ARRIVED TUE board starts to rise and shows the open doors (185.38, M.sync), not under the held board"
   },
   "download_blips": {
    "file": "loading",
@@ -1360,8 +1360,21 @@
     {
      "if_word": "^one",
      "rel_db": -17.0
+    },
+    {
+     "if_word": "^pajamas",
+     "file": "chalk",
+     "until_at": {
+      "at": "Ugly and started",
+      "near": 159.94
+     },
+     "loop_from_s": 0.2,
+     "cut_s": 0.08,
+     "class": "story",
+     "heard_db": -15.0
     }
-   ]
+   ],
+   "why": "a page turned (a card flicked); on \"pajamas.\" (Q07) you scribble in the scruffy notebook at the desk: a pencil writing (earshot pencil/write) from the frame its lines start (158.70, M.sync) to the cut"
   },
   "paper": {
    "rel_db": -21,
@@ -1478,7 +1491,16 @@
    ],
    "rel_db": -23.8,
    "align": "start",
-   "class": "pop"
+   "class": "pop",
+   "variants": [
+    {
+     "if_word": "^(one|two|three)$",
+     "file": "play_click",
+     "class": "story",
+     "heard_db": -14.0
+    }
+   ],
+   "why": "a small cartoon pop (a sine glide), 20+ dB under the voice; the step tracker's number lighting on \"One.\", \"Two,\" and \"Three,\" (and the tick on the step before) is a crisp click (earshot click/mouse, the library's play_click: 94 % 'a box ticked on a checklist' against a camera shutter, a pop, a knock, a gunshot; rec_start read as a camera shutter) at story level"
   },
   "power_down": {
    "file": "power_down",
@@ -1648,15 +1670,16 @@
   },
   "shoes_set": {
    "steps": [
-    "step_1",
-    "step_3"
+    "step_2",
+    "step_4"
    ],
    "n": 2,
-   "gap": 0.18,
+   "gap": 0.12,
    "rel_db": -11.1,
    "align": "start",
    "class": "story",
-   "why": "the shoes set down by the door"
+   "why": "you set your trainers down on the mat: two soft steps, 0.12 s apart (One Too Many's step2 and step4, CC0): 98 % 'shoes set down on the floor' against a door knock, a book, a clap, a kick drum (step1 + step3 0.18 s apart read as a door knock, 62 %)",
+   "heard_db": -13.5
   },
   "shop_bell": {
    "rel_db": -13,
@@ -2035,26 +2058,34 @@
    "class": "pop",
    "variants": [
     {
-     "if_word": "^starts$",
-     "file": "clock_tick",
+     "if_word": "^(starts|trick)$",
+     "steps": [
+      "timer_tick",
+      "timer_tock"
+     ],
+     "gap": 1.0,
+     "n": 1,
      "until_at": {
       "at": "Let me introduce",
       "near": 21.9
      },
-     "loop_from_s": 0.0,
-     "cut_s": 0.05,
-     "rel_db": -19.8
+     "class": "story",
+     "heard_db": -14.5
     },
     {
      "if_word": "^10$",
-     "file": "clock_tick",
+     "steps": [
+      "timer_tick",
+      "timer_tock"
+     ],
+     "gap": 1.0,
+     "n": 1,
      "until_at": {
       "at": "Write one terrible",
       "near": 145.9
      },
-     "loop_from_s": 0.0,
-     "cut_s": 0.05,
-     "rel_db": -19.8
+     "class": "story",
+     "heard_db": -14.5
     },
     {
      "if_word": "^(everything|is|ready)$",
@@ -2062,7 +2093,7 @@
      "rel_db": -23.5
     }
    ],
-   "why": "a UI tick; the 10:00 timer ticks (clock_tick) until the cut and under the next beats; the checklist is ticked with a pen"
+   "why": "a UI tick; each second of the 10:00 timer: One Too Many's tick and tock (CC0, the library's timer_tick and timer_tock), one a second so each lands on the frame its digits change (10:00 to 9:59 at 18.83 and 143.04), from the moment it lands until the cut (Q01) and under the shrink beat until \"Write one terrible\" (Q07; the timer is on the desk to 144.0); story level, 14.5 dB under the voice as heard; the checklist is ticked with a pen"
   },
   "tick_count": {
    "rel_db": -22,
@@ -2151,7 +2182,22 @@
    "file": "typing_taps",
    "rel_db": -19.0,
    "align": "start",
-   "class": "pop"
+   "class": "pop",
+   "variants": [
+    {
+     "if_word": "^terrible$",
+     "file": "typing_taps",
+     "until_at": {
+      "at": "Not get fit",
+      "near": 148.04
+     },
+     "loop_from_s": 0.1,
+     "cut_s": 0.06,
+     "class": "story",
+     "heard_db": -14.0
+    }
+   ],
+   "why": "light key taps; Q07: you type \"It was a Tuesday.\" at the desk: from the frame your hands reach the keys (146.08, M.sync) to the cut on \"Not get fit\", looped, at story level (14 dB under the voice as heard); Q09's comment keeps the quiet taps"
   },
   "typing": {
    "rel_db": -20,
@@ -2361,6 +2407,28 @@
    "rel_db": -14.5,
    "align": "start",
    "class": "story"
+  },
+  "tracker_title": {
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "align": "peak",
+   "rel_db": -17.5,
+   "class": "story",
+   "heard_db": -15.0,
+   "why": "a step's title (SHRINK IT, START UGLY, SET UP TOMORROW) slides into its pill under the corner tracker on its spoken word: a light card slap as it lands (One Too Many's card slaps, CC0); the cue sheet has no cue for it, so it is one of the map's extra_cues"
+  },
+  "search_typed": {
+   "file": "typing_taps",
+   "loop_from_s": 0.1,
+   "cut_s": 0.04,
+   "align": "start",
+   "rel_db": -19.0,
+   "class": "story",
+   "heard_db": -16.5,
+   "why": "Q05: \"WAKE UP AT 5\" types itself into the video site's search bar as it is spoken (94.84-95.49): light key taps; an extra_cue"
   }
  },
  "aliases": {
@@ -2637,5 +2705,134 @@
   "tension_riser": "the score plays it: a snare and timpani roll from \"See,\" cut dead before \"nothing exploded.\" (see mix.sheet_ducks_skip)"
  },
  "rooms_why": "Silent on purpose, as in the series: under the narration and the score a room tone only adds mud; the mix's faint air floor keeps the stop-downs from going digitally dead.",
- "suitcase_wheels_why": "Silent on purpose: 0.44 s under \"he arrives at last\"; small wheels read as a skateboard; the doors and the board carry the arrival."
+ "suitcase_wheels_why": "Silent on purpose: 0.44 s under \"he arrives at last\"; small wheels read as a skateboard; the doors and the board carry the arrival.",
+ "extra_cues": [
+  {
+   "name": "tracker_title",
+   "at": {
+    "at": "Shrink it",
+    "near": 142.5,
+    "off": 0.1
+   },
+   "x": 250,
+   "word": "Shrink",
+   "seq": "Q07",
+   "why": "SHRINK IT shows in its pill at 142.58 (frame 3422)"
+  },
+  {
+   "name": "tracker_title",
+   "at": {
+    "at": "start ugly",
+    "near": 155.54,
+    "off": 0.1
+   },
+   "x": 250,
+   "word": "start",
+   "seq": "Q07",
+   "why": "START UGLY shows at 155.58 (frame 3734)"
+  },
+  {
+   "name": "tracker_title",
+   "at": {
+    "at": "make tomorrow",
+    "near": 165.56,
+    "off": 0.1
+   },
+   "x": 300,
+   "word": "make",
+   "seq": "Q07",
+   "why": "SET UP TOMORROW shows on \"make\" (165.56)"
+  },
+  {
+   "name": "search_typed",
+   "at": {
+    "at": "wake up at 5",
+    "near": 94.94,
+    "off": -0.1
+   },
+   "x": 700,
+   "word": "wake",
+   "seq": "Q05",
+   "p": {
+    "until": 95.49
+   },
+   "why": "the query types from T.wake5 - 0.1 to T.wake5 + 0.55 (Q05's typed(); WAK at 95.00, WAKE UP AT 5 at 95.50)"
+  }
+ ],
+ "extra_cues_why": "On-screen actions of the preview 3 picture that the cue sheet has no cue for (asked of the Engine in design/REQUESTS.md); tools/build_mix.py adds each at its spoken word and skips it once the sheet has a cue of the same name within 0.3 s.",
+ "sync": [
+  {
+   "cue": "board_flap",
+   "t": 13.19,
+   "at": 13.333,
+   "why": "the board's own shot: cut at frame 317, the board's edge first shows at frame 320"
+  },
+  {
+   "cue": "board_flap",
+   "t": 39.58,
+   "at": 39.75,
+   "why": "the wall board is revealed by the hall's wipe at frame 954 (its tiles boot from 39.58 behind the wipe)"
+  },
+  {
+   "cue": "board_flap",
+   "t": 54.18,
+   "at": 54.375,
+   "why": "the wipe to the hall; the board first shows at frame 1305"
+  },
+  {
+   "cue": "board_flap",
+   "t": 73.28,
+   "at": 73.458,
+   "why": "the short board drops into the bedroom: first shows at frame 1763"
+  },
+  {
+   "cue": "board_flap",
+   "t": 74.54,
+   "at": 74.667,
+   "why": "NOW ARRIVING starts to turn at frame 1792"
+  },
+  {
+   "cue": "board_flap",
+   "t": 96.86,
+   "at": 97.042,
+   "why": "the short board over the bed: first shows at frame 2329"
+  },
+  {
+   "cue": "board_flap",
+   "t": 119.56,
+   "at": 119.708,
+   "why": "the board's own shot over the gallery: cut at frame 2870, the board first shows at frame 2873"
+  },
+  {
+   "cue": "board_flap",
+   "t": 181.26,
+   "at": 181.458,
+   "why": "the wipe to the hall; the board first shows at frame 4355"
+  },
+  {
+   "cue": "tick",
+   "t": 142.96,
+   "at": 143.042,
+   "why": "the timer lands at frame 3430 and shows 9:59 at frame 3433; one tick a second from there"
+  },
+  {
+   "cue": "type_keys",
+   "t": 146.31,
+   "at": 146.083,
+   "why": "your hands go to the keys at frame 3506; the line types 146.31-147.5 and you type on to the cut"
+  },
+  {
+   "cue": "page_turn",
+   "t": 158.88,
+   "at": 158.7,
+   "why": "the notebook's lines start to fill on \"pajamas\" (158.68)"
+  },
+  {
+   "cue": "doors_slide",
+   "t": 184.98,
+   "at": 185.38,
+   "why": "the doors open behind the held board; it starts to rise at frame 4450 and the open doors show from there"
+  }
+ ],
+ "sync_why": "Cues placed on the frame where their action first shows on preview 3's picture (out/preview3_picture.mp4, checked frame by frame), instead of the cue's time plus the sound's offset_s. The board's drop-ins now show 3-4.5 frames after their cues, so the fixed 2-frame offset would let the clatter lead the picture by up to 3 frames. Re-measure when the Engine re-times a shot."
 }

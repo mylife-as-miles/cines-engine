@@ -1372,5 +1372,17 @@
   "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
   "how": "earshot drink/pour (seed 11, take 1 of 2), its first 0.9 s: water poured into a tall glass",
   "dur_s": 0.9
+ },
+ "timer_tick": {
+  "source": "otm/tick1: \"Clock_Tick_Tock_Loop.wav\" by michael_grinnell, https://freesound.org/people/michael_grinnell/sounds/464402/",
+  "licence": "CC0",
+  "how": "One Too Many's tick1, unchanged (claude-film/one-too-many/audio/sfx/tick1.flac): the 10:00 timer's tick, one a second with timer_tock",
+  "dur_s": 0.15
+ },
+ "timer_tock": {
+  "source": "otm/tock1: \"Clock_Tick_Tock_Loop.wav\" by michael_grinnell, https://freesound.org/people/michael_grinnell/sounds/464402/",
+  "licence": "CC0",
+  "how": "One Too Many's tock1, unchanged (claude-film/one-too-many/audio/sfx/tock1.flac): the timer's tock, alternating with timer_tick",
+  "dur_s": 0.15
  }
 }
