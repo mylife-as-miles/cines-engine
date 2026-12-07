@@ -263,7 +263,7 @@
    "align": "start",
    "class": "story",
    "why": "the ARRIVALS board: the same clatter every time it drops in or flips a row (the running gag)",
-   "heard_db": -10.0
+   "heard_db": -8.5
   },
   "board_zones": {
    "rel_db": -21,
@@ -541,7 +541,7 @@
   },
   "choir_ahh": {
    "file": "choir_ahh",
-   "rel_db": -14.1,
+   "rel_db": -11.6,
    "align": "start",
    "class": "story",
    "why": "a little heavenly ahh: the plinth, the glass case"

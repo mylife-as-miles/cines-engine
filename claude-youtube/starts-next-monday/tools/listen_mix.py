@@ -25,7 +25,7 @@ SECTION_WANT = {'1': LIGHT, '2': LIGHT, '4': LIGHT,
                 '3': 'a soft, calm, gentle lullaby with clarinet and piano',
                 '5': 'playful, sneaky comedy music with pizzicato strings',
                 '6': 'warm, sincere, steady music with piano and a gentle pulse',
-                '7': 'a warm, hopeful build with horns',
+                '7': 'warm, hopeful piano music', '7 the build': 'a warm emotional build with piano and cello',
                 '8': 'warm, triumphant, happy music that ends on a final chord',
                 '5 tender': 'tender, gentle music with a celesta and soft piano'}
 SECTION_NOT = ['a pop song with vocals', 'a person singing', 'people chanting', 'a heavy drum beat', 'a horror movie score',
