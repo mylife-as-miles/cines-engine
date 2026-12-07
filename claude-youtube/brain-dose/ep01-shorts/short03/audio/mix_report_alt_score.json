@@ -862,8 +862,9 @@
    "lra_lu": 2.8,
    "true_peak_dbtp": -2.2
   },
-  "remuxed_from": "short03/out/short03_alt_score_clean.mp4",
-  "video_md5": "MD5=efb9ac3fed20622ec88a79fcaec8cc13"
+  "video_md5": "MD5=efb9ac3fed20622ec88a79fcaec8cc13",
+  "audio_md5": "MD5=82c1af300e8e6ee837e00042d1d55411",
+  "note": "the code-score alternate, unchanged, on the final picture (not delivered)"
  },
  "renamed": "2026-12-07: the author chose R2 for Short 03; outputs renamed with no re-mix: this was the main mix, now the kept alternate (suffix _alt_score)"
 }
