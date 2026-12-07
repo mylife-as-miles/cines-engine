@@ -309,10 +309,11 @@
    "align": "start",
    "until": "s02.phone.ringOff",
    "repeat": {
-    "n": 2,
-    "every": 1.6
+    "n": 3,
+    "every": 1.0
    },
-   "why": "the phone rings, face up on the pile (a plain ring, no brand tone)"
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff)",
+   "dur": 0.46
   },
   {
    "at": "s02.phone.down",

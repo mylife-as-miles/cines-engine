@@ -7,43 +7,48 @@
  "frames": 1320,
  "integrated_lufs": -14.02,
  "true_peak_dbtp": -2.3,
- "master_gain_db": 12.24,
- "limiter_max_db": 0.76,
+ "master_gain_db": 12.25,
+ "limiter_max_db": 0.77,
  "limiter_over_1db_ms": 0,
  "limiter_deepest": [
   {
-   "t": 24.244,
-   "db": 0.76,
+   "t": 24.245,
+   "db": 0.77,
+   "what": "vo"
+  },
+  {
+   "t": 51.986,
+   "db": 0.62,
    "what": "vo"
   },
   {
    "t": 38.586,
-   "db": 0.6,
-   "what": "vo"
-  },
-  {
-   "t": 52.388,
-   "db": 0.53,
+   "db": 0.61,
    "what": "vo"
   },
   {
    "t": 31.795,
-   "db": 0.51,
+   "db": 0.52,
+   "what": "vo"
+  },
+  {
+   "t": 24.651,
+   "db": 0.5,
    "what": "vo"
   }
  ],
  "stems_lufs": {
-  "vo": -14.1,
-  "music": -29.18,
-  "fx": -31.78,
-  "bed": -48.58
+  "vo": -14.09,
+  "music": -29.17,
+  "fx": -31.01,
+  "bed": -48.57
  },
  "voice_over_music_lu_while_speaking": {
   "median": 14.6,
   "p10": 10.9,
   "p90": 19.0
  },
- "mono_lufs": -14.02,
+ "mono_lufs": -14.03,
  "lr_correlation": 0.996,
  "voice": {
   "deess_max_db": 10.0,
@@ -1665,30 +1670,58 @@
    "class": "story",
    "rel_db": -12.0,
    "on_word": true,
-   "gain_db": -29.5,
+   "gain_db": -29.4,
    "peak_capped": false,
    "pan": 0.0,
    "verb": null,
    "governor_db": 0.0,
-   "why": "the phone rings, face up on the pile (a plain ring, no brand tone) (1 of 2)",
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff) (1 of 3)",
    "fx_loud_db": -23.1,
-   "over_voice_or_music_db": -10.7,
+   "over_voice_or_music_db": -11.8,
    "attack_s": 50.6767,
    "attack_frame": 1216,
-   "main_s": 51.3643,
-   "main_frame": 1232,
-   "unmasked_db": 20.9,
-   "unmasked_band_hz": 1600
+   "main_s": 50.7362,
+   "main_frame": 1217,
+   "unmasked_db": 20.1,
+   "unmasked_band_hz": 2016
   },
   {
    "sound": "phone_ring",
    "at": [
     "s02.phone.ring",
-    1.6
+    1.0
    ],
-   "t": 52.2667,
-   "frame": 1254,
-   "start": 52.2667,
+   "t": 51.6667,
+   "frame": 1240,
+   "start": 51.6667,
+   "align": "start",
+   "class": "story",
+   "rel_db": -7.0,
+   "on_word": false,
+   "gain_db": -24.4,
+   "peak_capped": false,
+   "pan": 0.0,
+   "verb": null,
+   "governor_db": 0.0,
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff) (2 of 3)",
+   "fx_loud_db": -18.1,
+   "over_voice_or_music_db": -5.4,
+   "attack_s": 51.6767,
+   "attack_frame": 1240,
+   "main_s": 51.7362,
+   "main_frame": 1241,
+   "unmasked_db": 31.9,
+   "unmasked_band_hz": 2540
+  },
+  {
+   "sound": "phone_ring",
+   "at": [
+    "s02.phone.ring",
+    2.0
+   ],
+   "t": 52.6667,
+   "frame": 1264,
+   "start": 52.6667,
    "align": "start",
    "class": "story",
    "rel_db": -12.0,
@@ -1698,14 +1731,14 @@
    "pan": 0.0,
    "verb": null,
    "governor_db": 0.0,
-   "why": "the phone rings, face up on the pile (a plain ring, no brand tone) (2 of 2)",
+   "why": "the phone rings, face up on the pile (a plain ring, no brand tone): one pulse of the ring (its first 0.46 s) on each of the picture's buzz bursts (6 drawings every 1.0 s from s02.phone.ring: 50.67, 51.67, 52.67), the third cut where he turns it over (s02.phone.ringOff) (3 of 3)",
    "fx_loud_db": -23.1,
-   "over_voice_or_music_db": -12.2,
-   "attack_s": 52.2767,
-   "attack_frame": 1254,
-   "main_s": 52.3362,
-   "main_frame": 1256,
-   "unmasked_db": 27.7,
+   "over_voice_or_music_db": -10.5,
+   "attack_s": 52.6767,
+   "attack_frame": 1264,
+   "main_s": 52.7362,
+   "main_frame": 1265,
+   "unmasked_db": 10.2,
    "unmasked_band_hz": 2016
   },
   {
@@ -1765,8 +1798,8 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.25,
-    "aac_ffmpeg_peak_dbtp": -2.3
+    "aac_true_peak_dbtp": -2.22,
+    "aac_ffmpeg_peak_dbtp": -2.2
    }
   ]
  },
@@ -1781,9 +1814,7 @@
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
    "lra_lu": 3.3,
-   "true_peak_dbtp": -2.3
-  },
-  "remuxed_from": "short02/out/short02_clean.mp4",
-  "video_md5": "MD5=6811a3faea97c1f532721ebcb0759b52"
+   "true_peak_dbtp": -2.2
+  }
  }
 }

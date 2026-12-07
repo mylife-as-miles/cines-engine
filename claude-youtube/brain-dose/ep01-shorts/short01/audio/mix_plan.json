@@ -103,6 +103,20 @@
  ],
  "cues": [
   {
+   "at": "s01.guard.click1",
+   "sound": "heel_1",
+   "class": "small",
+   "align": "onset",
+   "why": "the guard clicks his heels on the first frames, on duty (Ep01's small hard heel click): a sharp tick before the first word"
+  },
+  {
+   "at": "s01.guard.click2",
+   "sound": "heel_2",
+   "class": "small",
+   "align": "onset",
+   "why": "his second heel click, under the start of 'Imagine' (the other take, so the pair is not a copy)"
+  },
+  {
    "at": "s01.form.slam",
    "sound": "slap_2",
    "class": "story",
