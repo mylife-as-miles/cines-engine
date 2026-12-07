@@ -494,6 +494,11 @@ function shotEXAM(t, g) {
 // ---- the gaze screen compare, then the push into Sam's head
 const CMP_SAM = { x: 170, y: 2120, scale: 3.1 };
 const SCREEN = { x: 600, y: 930, s: .78 };
+// Sam at the screen: his listen loop (the slow breath, a drawing change every 12 frames) under the head-up tilt, so the
+// shot is never still for 18 frames; held on drawing 0 from the push (the loop is on drawing 0 there anyway), so the push
+// lands on the probed head (marks().cmpHead) and the iris match into the office holds
+const samCMP = track([{ t0: T.cmp, pose: 's03_sam_listen', play: true }, { t0: T.push, pose: 's03_sam_listen', d: 0 }]);
+const CMP_BLINKS = [19, 33];   // drawings after the cut (on 2s): f562, mid-read, and f590 (the original), one shut drawing each
 function shotCMP(t, g) {
   const M = marks();
   const cam = S03.camAt(t, [{ t: T.push, k: 1, px: 540, py: 960 }, { t: T.office, k: 2.6, px: M.cmpHead[0], py: M.cmpHead[1], ease: 'in' }]);
@@ -502,10 +507,10 @@ function shotCMP(t, g) {
   field(g, C.slate);
   const sel = { averted: on(t, T.selA) ? prog(t, T.selA, 3) : 0, direct: on(t, T.selD) ? prog(t, T.selD, 3) : 0 };
   KW.gazeScreen(g, SCREEN.x, SCREEN.y, SCREEN.s, { t, select: sel, lw });
-  // Sam in the foreground, lower left, head up toward the screen (eyes on it; a blink every few seconds)
-  const bl = ((dr(t, T.cmp) + 7) % 40) < 1;
-  fig(g, 'sam', sleeveFix({ anchor: 'waist', x: CMP_SAM.x, y: CMP_SAM.y, scale: CMP_SAM.scale, facing: 1, pose: 's03_sam_listen', drawing: 0, lw,
-    mod: { head: { tilt: -14 } }, expr: bl ? 'sleepy' : 'neutral', gaze: bl ? null : [.75, -.75] }));
+  // Sam in the foreground, lower left, head up toward the screen (eyes on it; breathing; two blinks)
+  const bl = CMP_BLINKS.includes(dr(t, T.cmp));
+  fig(g, 'sam', sleeveFix(Object.assign({ anchor: 'waist', x: CMP_SAM.x, y: CMP_SAM.y, scale: CMP_SAM.scale, facing: 1, lw }, samCMP(t),
+    { mod: { head: { tilt: -14 } }, expr: bl ? 'sleepy' : 'neutral', gaze: bl ? null : [.75, -.75] })));
   g.restore();
   // the tag wipes off before the push so the growing monitor never sits behind text mid-read; the card stays on top
   research(g, t, { src: 2, srcT: T.src2, tag: 'reconstruction', tagT: -1, tagOff: T.tagOff });
