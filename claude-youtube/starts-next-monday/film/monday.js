@@ -708,7 +708,7 @@
     for (let i = 1; i < 5; i++) line(g, -230 + i * 100, -170, -200 + i * 90, 80, 4, '#9AA3AA'); for (let i = 1; i < 3; i++) line(g, -230 + i * 8, -170 + i * 83, 290 - i * 16, -170 + i * 83, 4, '#9AA3AA');
     line(g, -200, 120, 250, 120, 10); for (const x of [-170, 220]) { ell(g, x, 160, 34, 34); inked(g, '#3D3F48', 5); }
     g.restore();
-    g.save(); g.translate(30, -150); g.rotate(-0.06); F.domainCard(g, { k: 1, scale: 0.62, name: o.name }); g.restore();
+    g.save(); g.translate(30, -150); g.rotate(-0.06); F.domainCard(g, { k: 1, x: 0, y: 0, scale: 0.62, name: o.name }); g.restore();
   };
   // ---- the app downloading on a phone: a calm generic app icon (a moon over a wave), the bar (o.k 0..1) and the per cent
   F.appDownload = function (g, o) {
@@ -800,7 +800,7 @@
     if (!enter(g, o)) return; const t = o.time || 0, sn = ease.inQuad(clamp(o.snap || 0, 0, 1)), lift = (1 - sn) * 0.32;
     ell(g, 0, 250, 460, 40); g.fillStyle = 'rgba(70,40,20,0.2)'; g.fill();
     // the bait: a shiny notebook with sparkles
-    g.save(); g.translate(0, 180); rr(g, -110, -70, 220, 140, 10); inked(g, '#E5933B', LW()); rr(g, -86, -40, 172, 36, 6); inked(g, '#FFFFFF', 3); text(g, 'NEW ME', 0, -22, { size: 26, weight: 900 }); g.restore();
+    g.save(); g.translate(0, 180); rr(g, -110, -70, 220, 140, 10); inked(g, '#E5933B', LW()); rr(g, -86, -40, 172, 36, 6); inked(g, '#FFFFFF', 3); g.restore();
     GFX.sparkles(g, 0, 160, 170, t, 6, '#FFFFFF');
     // the cage: a dome of wire, tipped up on its stick
     g.save(); g.translate(-360, 250); g.rotate(-lift); g.translate(360, 0);
@@ -846,7 +846,7 @@
   // ---- the running gag: the board drops in from the top on its cables at o.t0 (a bounce, a swing, every flap clattering in from blank:
   // the same entrance every time; cue board_flap), then its status flips at o.tFlip from o.prev to o.state; o.tReason flips the remark row
   // (DUE TO MONDAY); o.tStrike draws the red line through MON; o.out rises it away. Screen space, one place and size (MON.BOARD).
-  MON.BOARD = { x: 960, y: 392, scale: 1 };
+  MON.BOARD = { x: 960, y: 412, scale: 1 };
   MON.board = function (c, o) {
     o = o || {}; const t = c.t, t0 = o.t0 == null ? c.shot.at : o.t0; if (t < t0) return null;
     c.screen(); const g = c.g;
@@ -915,6 +915,8 @@
   // a soft veil and blur of any room (the sincere beats, the end screen), cached
   MON.soften = function (c, key, draw, blur, veil) { const cv = FILM.cache('mon|soft|' + key, q => { q.filter = `blur(${blur == null ? 10 : blur}px)`; draw(q); q.filter = 'none'; q.fillStyle = `rgba(255,246,230,${veil == null ? 0.35 : veil})`; q.fillRect(0, 0, W, H); }); c.g.drawImage(cv, 0, 0); };
   MON.softLiving = function (c, tod, veil, blur) { MON.soften(c, 'living|' + tod + '|' + veil + '|' + blur, q => { const S = SK('living'); if (S) { S(q, { tod }); const F2 = SK('livingFront'); if (F2) F2(q, { tod }); } else { q.fillStyle = '#C19280'; q.fillRect(0, 0, W, H); } }, blur, veil); };
+  // the museum softened (blurred, veiled) behind a card
+  MON.softMuseum = function (c) { MON.soften(c, 'museum', q => { const S = SK('museum'); if (S) { S(q, {}); const F2 = SK('museumFront'); if (F2) F2(q, {}); } else { const fc = { g: q, t: 0, sets: {} }; ART.PH_SETS.museum(fc, {}); ART.PH_FRONTS.museum(fc, {}); } }, 12, 0.4); };
   // freeze the frame the timeline showed at t (drained grey), for "Quick pause" and the record scratch
   MON.freeze = function (c, key, at, k) { const cv = FILM.cache('mon|freeze|' + key, q => { FILM.drawShotTime(q, at); }); const g = c.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(cv, 0, 0); g.restore(); if (k > 0) YC.drain(c, k); };
   // a little label pill in world space (names on screen), sliding in (no squash pop)

@@ -3959,10 +3959,10 @@
     [[-100, -334], [-84, -346], [-66, -340]], [[98, -336], [82, -348], [66, -342]], [[-146, -206], [-128, -214], [-122, -196]], [[146, -206], [128, -214], [122, -196]],
   ];
   const BRAIN_POSES = {
-    stand: o => ({ armL: { ik: [-150, -72], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [150, -72], bend: 1, hand: 'relax', hrot: -0.1 } }),
-    wave: o => { const w = Math.sin(TAU * (o.phase || 0)); return { armL: { ik: [-150, -72], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [206 + 8 * w, -296], bend: 1, hand: 'open', flip: 1, hrot: 0.35 + 0.22 * w }, bodyRot: -0.03 }; },
+    stand: o => ({ armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [156, -90], bend: 1, hand: 'relax', hrot: -0.1 } }),
+    wave: o => { const w = Math.sin(TAU * (o.phase || 0)); return { armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [206 + 8 * w, -296], bend: 1, hand: 'open', flip: 1, hrot: 0.35 + 0.22 * w }, bodyRot: -0.03 }; },
     nod: o => { const k = o.phase != null ? 0.5 - 0.5 * Math.cos(TAU * o.phase) : 1; return Object.assign(BRAIN_POSES.stand(o), { bodyRot: 0.1 * k, nodK: k, expr: 'calm_closed' }); },
-    tuck: o => ({ q: 0.65, bodyRot: 0.3, armR: { ik: [222, -110], bend: -1, hand: 'flat', flip: -1, hrot: -1.25 }, armL: { ik: [168, -96], bend: -1, hand: 'flat', flip: -1, hrot: -1.2, z: 'back' }, expr: 'calm' }),
+    tuck: o => ({ q: 0.65, bodyRot: 0.3, shL: [112, -192], armR: { ik: [226, -92], bend: -1, hand: 'flat', flip: -1, hrot: -1.1 }, armL: { ik: [196, -112], bend: -1, hand: 'flat', flip: -1, hrot: -1.1, z: 'back' }, expr: 'calm' }),   // both hands on the duvet, the far arm behind
     arms_wide: o => ({ armL: { ik: [-262, -238], bend: -1, hand: 'open', flip: -1, hrot: 0.3 }, armR: { ik: [262, -238], bend: 1, hand: 'open', flip: 1, hrot: -0.3 }, expr: 'firm' }),
   };
   BRAIN_POSES.hold_phone = BRAIN_POSES.stand;
@@ -4002,7 +4002,7 @@
     // the body: rotate about the hips (a nod, the tuck)
     g.save(); g.translate(0, BRN.hipY); g.rotate(rotB); g.translate(0, -BRN.hipY);
     const sh = s2 => [s2 * BRN.sh * (s2 > 0 ? 1 - 0.1 * q : 1 - 0.55 * q) + q * 30, BRN.shY], ARM = {};
-    ['L', 'R'].forEach((side, i) => { const sg = i ? 1 : -1, sp = pose['arm' + side] || BRAIN_POSES.stand(opts)['arm' + side], S = sh(sg);
+    ['L', 'R'].forEach((side, i) => { const sg = i ? 1 : -1, sp = pose['arm' + side] || BRAIN_POSES.stand(opts)['arm' + side], S = side === 'L' && pose.shL ? pose.shL : sh(sg);
       const [E, Wr] = ik2(S, sp.ik, BRN.up, BRN.fo, sp.bend || 1, false); ARM[side] = { S, E, Wr, sp, sg, ha: angOf(E, Wr) + (sp.hrot || 0) }; });
     const drawArm = A => { const sp = A.sp, end = along(A.Wr, angOf(A.E, A.Wr) + PI, 10); tube(g, [A.S, A.E, end], BRN.arm, card, lw);
       fs(g, P(bandPts(A.E, A.Wr, 16, 1, BRN.arm / 2 + 1)), guard ? c(C.guardShirt) : c(C.brainRib), lw * 0.8);
@@ -4266,8 +4266,7 @@
   PROPS.suitcase = function (g, x, y, o) {
     o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), ext = o.handle == null ? 1 : clamp(+o.handle, 0, 1);
     const top = -250, gy = top - 18 - 170 * ext, col = c(o.c || C.snmCase), sh = c(o.sh || mix(o.c || C.snmCase, '#000000', 0.14));
-    g.save(); g.translate(x, y); if (o.anchor === 'handle') { g.rotate(o.a || 0); g.translate(0, -gy); } else g.rotate(o.a || 0); g.scale(s, s);
-    if (o.anchor === 'handle') { /* scaled about the grip */ }
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s); if (o.anchor === 'handle') g.translate(0, -gy);
     [-1, 1].forEach(sd => { tube(g, [[sd * 30, top + 6], [sd * 30, gy + 6]], 9, c(C.snmSpoon), lw * 0.75); });
     fs(g, rrect(-40, gy - 10, 80, 22, 10), c(C.snmHandle), lw * 0.85);
     [-1, 1].forEach(sd => { fs(g, rrect(sd * 50 - 12, -30, 24, 22, 4), c(C.snmHandle), ld); fs(g, circ(sd * 50, -12, 12), c('#2E3036'), lw * 0.8); fs(g, circ(sd * 50, -12, 4), c('#9AA0A8'), 0); });
@@ -4297,6 +4296,15 @@
     fs(g, b, bc, 0); g.save(); g.clip(b); g.fillStyle = bs; g.fill(ell(40, 50, 50, 40)); g.restore(); strokeP(g, b, lw);
     fs(g, P([[-26, 58], [26, 58], [22, 68], [-22, 68]]), bs, lw * 0.8);
     polyline(g, quadPts([-56, 26], [0, 44], [56, 26], 10), ld * 0.9, c(C.snmMilk));
+    g.restore();
+  };
+  // a teaspoon, its bowl toward -y with a little cereal in it (o.empty: none): x, y = the grip; s = 1: 110 px
+  PROPS.teaspoon = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.8) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    tube(g, [[0, 40], [0, -36]], 9, c(C.snmSpoon), lw * 0.8);
+    const b = ell(0, -52, 15, 21); fs(g, b, c(C.snmSpoon), lw * 0.85); g.save(); g.clip(b); g.fillStyle = c(C.snmSpoonSh); g.fillRect(4, -76, 14, 50); g.restore(); strokeP(g, b, lw * 0.85);
+    if (!o.empty) { g.fillStyle = c(C.snmMilk); g.fill(ell(0, -54, 11, 14)); [[-4, -60, 1], [5, -52, 2], [-3, -46, 2]].forEach(([fx, fy, k]) => fs(g, k === 1 ? circ(fx, fy, 5) : P([[fx - 6, fy - 1], [fx, fy - 5], [fx + 6, fy - 2], [fx + 2, fy + 4], [fx - 4, fy + 3]]), c(k === 1 ? C.snmFlake1 : C.snmFlake2), ld * 0.7)); }
     g.restore();
   };
   // an autumn leaf, drifting: x, y = its centre; o.t (seconds) flutters it (a turn and a flip), o.a its angle; s = 1: 80 px long. o.c its colour.
@@ -4355,14 +4363,14 @@
   // ---- Starts Next Monday holdings and poses (hero and every rig figure)
   Object.assign(HOLD, {
     // pulling a rolling case behind (the back hand; it trails behind the facing side)
-    suitcase: p => ({ armL: { ik: [-118, 4], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: 0.1 }, prop: { k: 'suitcase', hand: 'L', along: 6, anchor: 'handle', a: 0.5, s: 0.95, handle: 1 } }),
+    suitcase: p => ({ armL: { ik: [-118, 4], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: 0.1 }, suitcaseHeld: true }),   // drawn by figure(): tilted so its wheels touch the floor
     // a bowl of cereal on the flat of the back hand, the spoon in the other
-    cereal: p => ({ armL: { ik: [-30, -104], bend: 1, fl: 0.6, hand: 'flat', flip: 1, hrot: -1.45 }, armR: { ik: [48, -186], bend: -1, fl: 0.66, hand: 'fist', flip: -1, hrot: 0.5 },
-      prop: { k: 'cereal', at: [-14, -122], s: 0.9, under: 'L' } }),
+    cereal: p => ({ armL: { ik: [-30, -104], bend: 1, fl: 0.6, hand: 'flat', flip: 1, hrot: -1.45 }, armR: { ik: [58, -256], bend: 1, ul: 0.3, fl: 0.85, hand: 'fist', flip: 1, hrot: 0.15 },
+      prop: { k: 'cereal', at: [-14, -122], s: 0.9, under: 'L', spoon: false }, prop2: { k: 'teaspoon', hand: 'R', along: 22, align: true, a: 0, s: 0.85 } }),
     // a tall glass held at the chest (pose 'drink' raises it)
     tall_glass: p => ({ armR: { ik: [46, -138], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'tallGlass', hand: 'R', along: 28, off: [2, -14], s: 0.8 } }),
     // a whiteboard marker held up (pose 'whiteboard' writes with it)
-    marker: p => ({ armR: { ik: [62, -170], bend: -1, fl: 0.7, hand: 'fist', flip: -1, hrot: 0.3 }, prop: { k: 'marker', hand: 'R', along: 6, align: true, s: 0.85, tipLen: 66 } }),
+    marker: p => ({ armR: { ik: [62, -170], bend: -1, fl: 0.7, hand: 'fist', flip: -1, hrot: 0.3 }, prop: { k: 'marker', hand: 'R', along: 30, align: true, s: 0.85, tipLen: 66 } }),
     // a new pair of trainers carried by the heels, hanging from the hand
     trainers: p => ({ armR: { ik: [96, -46], bend: -1, fl: 0.95, hand: 'fist', flip: -1, hrot: 0.1 }, prop: { k: 'trainers', hand: 'R', along: 4, off: [6, 44], a: 1.35, s: 0.62, over: true } }),
   });
@@ -4374,14 +4382,14 @@
     const items = o.items || ['ringLight', 'trainers', 'notebook', 'laptop'], n = items.length, ph = o.phase || 0;
     items.forEach((k, i) => {
       const fn = PROPS[k]; if (!fn) return;
-      const u = ((ph + i / n) % 1 + 1) % 1, x = 176 * Math.cos(PI * u), yy = -150 - 500 * Math.sin(PI * u), it = JUGGLE_ITEMS[k] || { s: 0.6 }, sc = it.s;
+      const u = ((ph + i / n) % 1 + 1) % 1, x = 168 * Math.cos(PI * u), yy = -262 - 420 * Math.sin(PI * u), it = JUGGLE_ITEMS[k] || { s: 0.6 }, sc = it.s;
       fn(g, x, yy, Object.assign({}, it, { s: sc, a: (u * 1.6 + i * 0.7) * PI * (i % 2 ? -1 : 1), lw: F.lw * 0.9 * sc, tint: F.tint }));
     });
   }
   Object.assign(POSES, {
     // busy getting ready: juggling (opts.items: prop names, default ring light, trainers, notebook, laptop; phase moves them round)
     juggle: o => { const b = 18 * Math.sin(TAU * (o.phase || 0) * 2); return Object.assign({ stance: 'front', expr: 'juggling', sweat: 0.4,
-      armL: { ik: [-172, -110 + b], bend: -1, ul: 1, fl: 0.92, hand: 'open', flip: 1, hrot: -0.5 }, armR: { ik: [172, -110 - b], bend: 1, ul: 1, fl: 0.92, hand: 'open', flip: -1, hrot: 0.5 } },
+      armL: { ik: [-158, -196 + b], bend: -1, ul: 1, fl: 0.92, hand: 'open', flip: 1, hrot: -0.35 }, armR: { ik: [158, -196 - b], bend: 1, ul: 1, fl: 0.92, hand: 'open', flip: -1, hrot: 0.35 } },
       { legL: { a: -0.07, k: 0 }, legR: { a: 0.07, k: 0 } }); },
     // bracing for a blast: knees in, shoulders up, fists at the chin, eyes squeezed (phase trembles)
     brace: o => { const tr = o.phase == null ? 0 : 0.012 * Math.sin(TAU * o.phase * 5); return { stance: 'front', ground: true, expr: 'squeeze', shoulders: 16, lean: tr, head: { sink: 20, nod: 0.25, tilt: 0.04 },
@@ -4397,10 +4405,10 @@
       legL: { a: -0.3 - 0.4 * k, k: -0.25 - 0.95 * k, foot: 0.2 }, legR: { a: 0.3 + 0.4 * k, k: 0.25 + 0.95 * k, foot: 0.2 } }; },
     // one gulp from a tall glass, head back (phase 0..1 empties it)
     drink: o => { const k = o.phase == null ? 0.4 : clamp(o.phase, 0, 1); return Object.assign({ stance: 'front', expr: 'calm_closed', head: { tilt: -0.14, nod: -0.2 }, armL: STAND_ARML,
-      armR: { hik: [58, 112], bend: 1, ul: 0.95, fl: 0.9, hand: 'hold', flip: -1, hrot: -0.5 }, prop: { k: 'tallGlass', headAt: [36, 92], a: -0.72, s: 0.78, level: 0.92 - 0.8 * k } }, STAND_LEGS); },
+      armR: { hik: [58, 112], bend: 1, ul: 0.95, fl: 0.9, hand: 'hold', flip: -1, hrot: -0.5 }, prop: { k: 'tallGlass', headAt: [40, 96], a: -0.72, s: 0.9, level: 0.92 - 0.8 * k } }, STAND_LEGS); },
     // writing high on a whiteboard on the facing side, marker in hand (phase circles the hand); anchors.tool = the marker's tip
     whiteboard: o => { const ph = o.phase || 0, j = [9 * Math.cos(TAU * ph), 7 * Math.sin(TAU * ph * 2)]; return Object.assign({ stance: 'front', torso3q: 0.55, expr: 'concentrate', head: { turn: 0.55, tilt: -0.05, nod: -0.15 },
-      armL: STAND_ARML, armR: { ik: [176 + j[0], -300 + j[1]], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: -1, hrot: 0.2 }, prop: { k: 'marker', hand: 'R', along: 4, align: true, s: 0.85, tipLen: 66 } }, STAND_LEGS); },
+      armL: STAND_ARML, armR: { ik: [206 + j[0], -268 + j[1]], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: -1, hrot: 0.1 }, prop: { k: 'marker', hand: 'R', along: 30, align: true, s: 0.85, tipLen: 66 } }, STAND_LEGS); },
     // mid-step, a hand reaching out flat to touch the top of a front gate (about hip high) on the facing side; anchors.handR = the touch
     touch_gate: o => Object.assign(POSES.walk({ phase: 0.1, stride: 0.26 }), { expr: 'happy', head: { turn: 0.3, nod: 0.2 },
       armR: { ik: [214, -104], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -1.35 }, armL: { a: -0.18, e: 0.1, hand: 'relax', hs: 1.1 } }),
@@ -4414,10 +4422,18 @@
     arms_wide: o => ({ stance: 'front', ground: true, expr: 'firm', armL: { a: -1.68, e: -0.14, hand: 'open', flip: -1 }, armR: { a: 1.68, e: 0.14, hand: 'open', flip: 1 },
       legL: { a: -0.12, k: 0 }, legR: { a: 0.12, k: 0 } }),
   });
-  { // the juggled things are drawn with the figure (in its hand layer)
+  function heldSuitcase(g, J, F, o, who) {   // pelvis space: the case from the back hand's grip, tilted back until its wheels touch the floor
+    const A = J.armL, d = dir(A.ha), grip = [A.Wr[0] + d[0] * 8, A.Wr[1] + d[1] * 8], gy = Math.max(J.legL.A[1], J.legR.A[1]) + 54, s = 0.95, L = 438 * s;
+    const a = Math.acos(clamp((gy - grip[1]) / L, 0.3, 1)), mon = typeof who === 'string' && /^monday/.test(who), sc = o.suitcase || {};
+    PROPS.suitcase(g, grip[0], grip[1], { anchor: 'handle', a, s, lw: F.lw * 0.9 * s, tint: F.tint, c: sc.c || (mon ? '#F3DDB0' : null), band: sc.band || (mon ? C.mGold : null), buckle: sc.buckle || (mon ? C.mCream : null), tag: sc.tag });
+  }
+  { // drawn with the figure, in its hand layer: the juggled things; the case pulled along
     const figure1 = figure;
     figure = function (g, who, opts) {   // eslint-disable-line no-func-assign
-      if (opts && opts.pose === 'juggle' && !opts._juggle) { const user = opts.drawProp, o0 = opts; opts = Object.assign({}, opts, { _juggle: true, drawProp: (g2, J, F) => { juggleItems(g2, J, F, o0); if (user) user(g2, J, F); } }); }
+      if (opts && !opts._snmHand && (opts.pose === 'juggle' || opts.holding === 'suitcase')) {
+        const user = opts.drawProp, o0 = opts;
+        opts = Object.assign({}, opts, { _snmHand: true, drawProp: (g2, J, F) => { if (o0.pose === 'juggle') juggleItems(g2, J, F, o0); if (o0.holding === 'suitcase') heldSuitcase(g2, J, F, o0, who); if (user) user(g2, J, F); } });
+      }
       return figure1(g, who, opts);
     };
   }
@@ -4449,6 +4465,20 @@
     tomatoOpts: ['sparkle', 't', 'tint', 'lw'], kettleOpts: ['steam', 'whistle', 't', 'tint', 'lw'], glitterOpts: ['w', 'h', 't', 'n', 'seed', 'size', 'speed'], notebookOpts: ['s', 'a', 'steps', 'closed', 'tint', 'lw'],
     hair: ['bun', 'boss', 'cap', 'curly', 'bucket'].concat(Object.keys(HAIR2)), tops: Object.keys(TOPS),
   };
+  // Starts Next Monday: the new figure options, Monday you's options, the brain's and Fear's own lists, the new props' options
+  POV.FEATURES.opts.push('glow', 'rim', 'dotted', 'dotColor', 'unzip', 'fearPose', 'fearExpr', 'fearBlink', 'hat', 'glasses', 'socks', 'capeWind', 'items', 'suitcase', 'hold', 'tremble');
+  Object.assign(POV.FEATURES, {
+    variants: Object.assign(POV.FEATURES.variants, { monday_you: Object.keys(CAST.monday_you.variants) }),
+    hats: Object.keys(HATS), glasses: ['reading'], socks: ['one', 'none', 'both'],
+    brainPoses: Object.keys(BRAIN_POSES), brainHoldings: Object.keys(BRAIN_HOLD), brainOutfits: ['cardigan', 'bodyguard'],
+    fearPoses: ['stand', 'wave'], fearExpr: Object.keys(FEAR_EXPR),
+    alarmClockOpts: ['time', 'h', 'm', 'ring', 't', 'face', 'look', 'blink', 'expr', 's', 'a', 'tint', 'lw'], ringLightOpts: ['stand', 'on', 's', 'a', 'tint', 'lw'],
+    shoeboxOpts: ['open', 'c', 'lid', 'shoes', 's', 'a', 'tint', 'lw'], trainersOpts: ['c', 'sh', 'single', 'flip', 's', 'a', 'tint', 'lw'],
+    suitcaseOpts: ['anchor', 'handle', 'c', 'sh', 'band', 'buckle', 'tag', 's', 'a', 'tint', 'lw'], cerealOpts: ['spoon', 'c', 'sh', 's', 'a', 'tint', 'lw'],
+    leafOpts: ['t', 'a', 'c', 'sh', 's', 'tint', 'lw'], cricketOpts: ['chirp', 't', 'facing', 'blink', 'look', 's', 'a', 'tint', 'lw'], markerOpts: ['c', 'cap', 's', 'a', 'tint', 'lw'],
+    tallGlassOpts: ['level', 's', 'a', 'tint', 'lw'], gymClothesOpts: ['tee', 'shorts', 's', 'a', 'tint', 'lw'],
+  });
+  Object.assign(POV, { fearDraw, HATS });
   const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };
   POV.supports = (kind, name) => { const l = POV.FEATURES[FEAT_KEY[kind] || kind]; return !!(l && l.includes(name)); };
   global.POV = POV;

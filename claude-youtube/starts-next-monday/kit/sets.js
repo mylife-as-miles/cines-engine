@@ -7901,7 +7901,7 @@
       g.beginPath(); g.moveTo(-178, 6); g.lineTo(178, 6); g.lineTo(172, -14); g.lineTo(-172, -14); g.closePath(); paint(g, o.color || (kind === 'scruffy' ? '#C9B79A' : X.teal), LW.small);
       for (const sd of [-1, 1]) { pg(sd); paint(g, kind === 'scruffy' ? '#F6EEDC' : '#FFFDF5', LW.small); }
       g.save(); g.strokeStyle = '#BFD8EE'; g.lineWidth = 2; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(sd * 22, -12 + i * 5 - 6); g.quadraticCurveTo(sd * 80, -24 + i * 6 - 4, sd * 146, -18 + i * 6); g.stroke(); } g.restore();
-      if (o.text) { g.save(); g.translate(-150, -22); g.rotate(-0.05); g.font = font('italic 800', 15); g.fillStyle = '#2D4E9A'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(String(o.text), 0, 0); g.restore(); }
+      if (o.text) { g.save(); g.translate(-146, -22); g.rotate(-0.05); g.font = font('italic 800', 18); g.fillStyle = '#2D4E9A'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(String(o.text), 0, 0); g.restore(); }
       if (o.lines > 0) { g.save(); g.strokeStyle = '#2D4E9A'; g.lineWidth = 2.5; for (let i = 0; i < 3; i++) { const u = clamp(o.lines * 3 - i); if (u <= 0) break; g.beginPath(); for (let j = 0; j <= 10 * u; j++) g.lineTo(30 + j * 11, -20 + i * 6 + Math.sin(j * 1.7) * 2); g.stroke(); } g.restore(); }
       line(g, 0, -8, 0, 8, LW.small);
       g.restore(); return;
@@ -8317,8 +8317,8 @@
     // a pen pot and a mug
     shape(g, () => rrP(g, 640, ty - 74, 44, 66, [4, 4, 8, 8]), X.teal, LW.small, '#2F7280', () => rectP(g, 670, ty - 74, 14, 66));
     for (const [dx, h2, c] of [[-10, 40, NM.orange], [4, 56, '#F4BF54'], [14, 34, '#E5534B']]) { line(g, 662 + dx, ty - 74, 662 + dx * 1.6, ty - 74 - h2, 8 + 2 * LW.detail, INK); line(g, 662 + dx, ty - 74, 662 + dx * 1.6, ty - 74 - h2, 8, c); }
-    shape(g, () => rrP(g, 940, ty - 62, 52, 56, [4, 4, 12, 12]), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, 976, ty - 62, 16, 56));
-    g.beginPath(); g.arc(994, ty - 36, 15, -1.3, 1.3); g.lineWidth = 7 + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7; g.strokeStyle = '#FFF8EC'; g.stroke();
+    shape(g, () => rrP(g, 690, ty - 56, 46, 50, [4, 4, 12, 12]), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, 722, ty - 56, 14, 50));
+    g.beginPath(); g.arc(738, ty - 32, 13, -1.3, 1.3); g.lineWidth = 7 + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7; g.strokeStyle = '#FFF8EC'; g.stroke();
     // the anglepoise lamp: base, two arms, a cone head tipped at the desk
     const lit = tod !== 'evening', bx = 566, by = ty - 6, ex = 548, ey = 448, hx = 650, hy = 404;
     shape(g, () => ellP(g, bx, by - 4, 42, 11), X.teal, LW.small, '#2F7280', () => rectP(g, bx - 44, by - 2, 88, 12));
@@ -8374,8 +8374,8 @@
   }
   function dkNotebook(g, o) {
     if (!o.notebook) return;
-    if (o.notebook === 'shut') notebookProp(g, 840, DK.ty - 2, 0.5, { kind: 'new', stand: false });
-    else notebookProp(g, 840, DK.ty - 4, 0.62, { open: true, text: o.sentence, lines: o.lines, kind: o.notebookKind });
+    if (o.notebook === 'shut') notebookProp(g, 850, DK.ty - 2, 0.5, { kind: 'new', stand: false });
+    else notebookProp(g, 850, DK.ty - 4, 0.58, { open: true, text: o.sentence, lines: o.lines, kind: o.notebookKind });
   }
   function dkShoes(g, k) {
     if (!(k > 0)) return; const e = easeOutBack(clamp(k)), y = DK.FY + 40, s = dkS(y) * 0.8;
@@ -8440,7 +8440,7 @@
       if (!d) return;
       const px = Math.min(ch * 0.52, cw * 0.25), td = o.today === d;
       if (td) { rrP(g, cx0 + 4 * u, cy0 + 4 * u, cw - 8 * u, ch - 8 * u, 6 * u); paint(g, null, 4 * u, NM.red); }
-      ycText(g, td ? 'TODAY' : d, cx0 + cw / 2, cy0 + ch * 0.53, px, 1000, td ? NM.red : d === 'SAT' || d === 'SUN' ? '#C9433C' : '#2F4F5E');
+      ycText(g, td ? 'TODAY' : d, cx0 + cw / 2, cy0 + ch * 0.53, td ? fitFont(g, 'TODAY', 1000, px, cw - 30 * u, 10) : px, 1000, td ? NM.red : d === 'SAT' || d === 'SUN' ? '#C9433C' : '#2F4F5E');
       if (o.strike === d) markerStroke(g, [cx0 + cw * 0.1, cy0 + ch * 0.62, cx0 + cw * 0.9, cy0 + ch * 0.4], 1, '#E5392E', 7 * u);
     });
     if (o.ring && cells[o.ring]) { const C0 = cells[o.ring]; markerStroke(g, ellPts(C0.x, C0.y, C0.w * 0.56, C0.h * 0.62, -2.2, 1.05, 0.06, 9), o.ringK == null ? 1 : o.ringK, '#2F4F5E', 6 * u); }
@@ -8530,8 +8530,8 @@
       g.restore();
     }
     if (o.sparkle > 0) {
-      const sk = clamp(o.sparkle), spots = [[470, 230, 26], [610, 380, 18], [1300, 846, 22], [880, 850, 16], [1500, 1030, 20], [1110, 300, 16], [330, 960, 18], [1700, 760, 22]];
-      spots.forEach(([sx, sy, r], i) => { const e = clamp(sk * 1.6 - i * 0.08), tw = 0.6 + 0.4 * Math.sin(time * 5 + i * 1.9); if (e > 0) sparkle(g, sx, sy, r * e * tw, '#FFF6D2', time + i); });
+      const sk = clamp(o.sparkle), spots = [[470, 230, 40], [610, 380, 28], [1300, 846, 34], [880, 850, 26], [1500, 1030, 34], [1110, 560, 26], [330, 960, 30], [1700, 760, 36], [180, 330, 26]];
+      spots.forEach(([sx, sy, r], i) => { const e = clamp(sk * 1.6 - i * 0.08), tw = 0.65 + 0.35 * Math.sin(time * 5 + i * 1.9); if (e > 0) { softEll(g, sx, sy, r * 1.6 * e, r * 1.6 * e, 'rgba(255,250,225,' + (0.55 * e).toFixed(3) + ')'); sparkle(g, sx, sy, r * e * tw * 1.22, '#F4BF54', time + i); sparkle(g, sx, sy, r * e * tw, '#FFFBEA', time + i); } });
     }
     livTable(g, o, P);
   }

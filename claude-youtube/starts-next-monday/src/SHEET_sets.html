@@ -1,0 +1,89 @@
+<!doctype html><meta charset="utf-8"><title>Sets · Starts Next Monday</title>
+<script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
+<script>
+/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY · SETS SHEET (reference, labels allowed). 1920 x 3046.
+   Each panel is a full 1920 x 1080 frame drawn by the kit, shown here at a third. ?only=N draws panel N alone at full size (1920 x 1080),
+   for full-size checks; panels are numbered in reading order from 1.
+   Row 1-2: the ARRIVALS board (SETS.arrivals) in its six statuses. Rows 3-6: the new sets (arrivalsHall, museum, desk, the living room's
+   mess and calendar, the front gate), with the cast standing at their anchors for scale. Row 7: props and the week calendar.
+   Rendered with: node tools/shoot.js src/SHEET_sets.html <out.png> 1920 3046 900 90000, then converted to frames/sets_sheet.jpg */
+window.addEventListener('load', async () => {
+  const Q = new URLSearchParams(location.search), ONLY = +(Q.get('only') || 0);
+  try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
+  const FONT = '"Nunito", "Inter", Arial, sans-serif', INK = '#1c1c1c', RED = '#C0504D';
+  const fig = (g, who, a, o) => { if (a) POV.figure(g, who, Object.assign({ x: a.x, y: a.y, scale: a.s, t: 1.3 }, o || {})); };
+  const FILL = [{ who: 'NEW YEAR YOU', time: 'JAN 01', status: 'CANCELLED' }, { who: 'SUMMER BODY', time: 'JUN 01', status: 'DELAYED' }, { who: 'TIDY YOU', time: 'SAT 10:00', status: 'ON HOLD' }];
+  const MY = (o) => [Object.assign({ who: 'MONDAY YOU', time: 'MON 05:00' }, o)].concat(FILL);
+  const board = (o) => (g) => { SETS.plain(g, {}); SETS.arrivals(g, Object.assign({ time: 0.6 }, o)); };
+
+  const P = [
+    // ---- the board
+    ['EXPECTED · MON 05:00', 'Q01, Q02 · the default rows', board({})],
+    ['NOW ARRIVING', 'Q03 · blinks', board({ rows: MY({ status: 'NOW ARRIVING', from: 'EXPECTED' }), flip: 1 })],
+    ['POSTPONED · DUE TO MONDAY', 'Q03 · o.reason: the second line', board({ rows: MY({ status: 'POSTPONED', from: 'NOW ARRIVING' }), flip: 1, reason: 'DUE TO MONDAY', reasonFlip: 1 })],
+    ['POSTPONED ×40', 'Q05 · row.count rolls the number', board({ rows: MY({ status: 'POSTPONED', count: 40 }), reason: 'DUE TO MONDAY' })],
+    ['NEVER ARRIVES', 'Q06 · row.spin: the time flaps keep spinning', board({ rows: MY({ status: 'NEVER ARRIVES', spin: true }), time: 1.37 })],
+    ['ARRIVED · TUE', 'Q08 · row.strike: MON struck through', board({ rows: MY({ status: 'ARRIVED · TUE', strike: 1 }) })],
+    // ---- the sets
+    ['arrivalsHall', 'Q02 · carpet 1, items 5, the board on the wall', (g) => { const r = SETS.arrivalsHall(g, { carpet: 1, items: 5, time: 0.6, board: { rows: MY({ status: 'EXPECTED' }) } }); fig(g, 'hero', r.anchors.left, { expr: 'neutral' }); SETS.arrivalsHallFront(g, {}); }],
+    ['arrivalsHall', 'Q02 · carpet 0.55 unrolling, items dropping in', (g) => { SETS.arrivalsHall(g, { carpet: 0.55, items: [1, 1, 0.7, 0.25, 0], time: 0.6 }); SETS.arrivalsHallFront(g, {}); }],
+    ['arrivalsHall', 'Q08 · doors open, dim 0.6, spot on you', (g) => { const r = SETS.arrivalsHall(g, { carpet: 1, doors: 1, items: 5, dim: 0.6, spot: { x: 600, y: 1000, k: 1 }, time: 0.6, board: { rows: MY({ status: 'ARRIVED · TUE', strike: 1 }) } }); fig(g, 'monday_you', r.anchors.carpet, { glow: 0.4 }); fig(g, 'hero', { x: 600, y: 1000, s: 1 }); SETS.arrivalsHallFront(g, {}); }],
+    ['museum', 'Q06 · glow 1, a figure in the case (anchor case)', (g) => { const r = SETS.museum(g, { glow: 1, time: 0.6 }); fig(g, 'monday_you', r.anchors.case, { glow: 1 }); SETS.museumFront(g, { glow: 1, time: 0.6 }); fig(g, 'hero', r.anchors.right, { expr: 'neutral' }); }],
+    ['museum', 'Q06 · the empty bench; dim, spot, peekers in the doorway (door.clip)', (g) => { const r = SETS.museum(g, { dim: 0.6, spot: { x: 1420, y: 1000, k: 1 }, time: 0.6 }); fig(g, 'monday_you', r.anchors.case); SETS.museumFront(g, {}); const c = r.anchors.door.clip; g.save(); g.beginPath(); g.rect(c.x, c.y, c.w, c.h); g.clip(); fig(g, 'mum', r.anchors.peek1); fig(g, 'coworker', r.anchors.peek3); fig(g, 'friend', r.anchors.peek2); g.restore(); fig(g, 'hero', { x: 1420, y: 1000, s: 1 }); }],
+    ['desk', "Q07 · night, notebook 'open' + sentence, shoes 1, seated (deskFront parts ['desk'])", (g) => { const o = { tod: 'night', notebook: 'open', sentence: 'It was a Tuesday.', shoes: 1 }; const r = SETS.desk(g, o); fig(g, 'hero', r.anchors.seat, { pose: 'sit', seatAt: r.anchors.seat, facing: -1, outfit: 'pajamas' }); SETS.deskFront(g, Object.assign({ parts: ['desk'] }, o)); }],
+    ['desk', "Q07 · evening, notebook 'shut', standing (anchor stand)", (g) => { const r = SETS.desk(g, { tod: 'evening', notebook: 'shut' }); fig(g, 'hero', r.anchors.stand, { expr: 'neutral' }); }],
+    ['living + mess + calendar', 'Q01 · evening, mess 1, calendar ring TUE, MON circled, rays', (g) => { const o = { tod: 'evening', mess: 1, calendar: { ring: 'TUE', circle: 1, rays: 0.4 }, time: 0.6 }; const r = SETS.living(g, o); fig(g, 'hero', r.anchors.sofa_seat_r, { pose: 'sit', seatAt: r.anchors.sofa_seat_r }); SETS.livingFront(g, o); }],
+    ['living · the calendar', 'Q01 · cam zoom 2.4 on anchor calendar: MON glows', (g) => { const o = { tod: 'evening', mess: 1, calendar: { ring: 'TUE', circle: 1, glow: 1 }, time: 0.6, cam: { zoom: 2.4, x: 1094, y: 349 } }; SETS.living(g, o); }],
+    ['living · the dream flat', 'Q01 bubble, end screen · morning, sparkle 1, notebook open', (g) => { const o = { tod: 'morning', sparkle: 1, notebook: 'open', calendar: { circle: 1, glow: 1 }, time: 0.6 }; SETS.living(g, o); SETS.livingFront(g, o); }],
+    ['gate (street {gate: true})', 'Q07 · day; walking pathAt(0.4); touching at anchor gate', (g) => { const r = SETS.street(g, { gate: true }); fig(g, 'hero', r.pathAt(0.4), { facing: 1 }); fig(g, 'hero', r.anchors.gate, { pose: 'touch_gate', facing: 1 }); SETS.streetFront(g, { gate: true }); }],
+    ['gate', 'evening, gateOpen 0.7, at the door (anchor door)', (g) => { const r = SETS.gate(g, { tod: 'evening', gateOpen: 0.7 }); fig(g, 'hero', r.anchors.door); SETS.gateFront(g, {}); }],
+    // ---- props and the calendar card
+    ['weekCalendar (card)', "Q07 · today 'TUE', strike 'MON'", (g) => { SETS.plain(g, {}); SETS.weekCalendar(g, { today: 'TUE', strike: 'MON' }); }],
+    ['notebookProp · tableItem', 'new · shiny · scruffy · imaginary · open; the five table items', (g) => {
+      SETS.plain(g, {}); ['new', 'shiny', 'scruffy', 'imaginary'].forEach((k, i) => SETS.notebookProp(g, 260 + i * 330, 470, 1.5, { kind: k, time: 0.7 }));
+      SETS.notebookProp(g, 1640, 430, 1.4, { open: true, text: 'It was a Tuesday.', lines: 0.6 });
+      ['notebook', 'gymClothes', 'domains', 'ringLight', 'calendar'].forEach((k, i) => SETS.tableItem(g, k, 260 + i * 350, 980, 1.25, { time: 0.6 }));
+    }],
+    ['CARDS', 'in progress', null],
+  ];
+
+  if (ONLY) {
+    const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; document.body.style.margin = '0'; document.body.appendChild(cv);
+    const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round'; const p = P[ONLY - 1]; if (p && p[2]) p[2](g); window.FRAME_READY = true; return;
+  }
+  const W = 1920, TW = 608, TH = 342, GAP = 24, ROWH = TH + 52, HEAD = 100, SEC = 56;
+  const sections = [['THE ARRIVALS BOARD · SETS.arrivals · the running gag, its six statuses', 6], ['THE SETS · with the cast at their anchors for scale', 12], ['PROPS AND CARDS', 3]];
+  const H = HEAD + sections.reduce((a, s) => a + SEC + Math.ceil(s[1] / 3) * ROWH, 0) + 20;
+  document.documentElement.style.cssText = 'margin:0;background:#222;overflow:hidden'; document.body.style.cssText = 'margin:0;background:#222';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block'; document.body.appendChild(cv);
+  const g = cv.getContext('2d');
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, H);
+  txt('STARTS NEXT MONDAY  ·  SETS', 40, 68, 46, INK, 900);
+  txt('kit/sets.js · each panel a full 1080p frame at a third · ?only=N for full size', W - 40, 66, 24, '#6B6B6B', 700, 'right');
+  const off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const og = off.getContext('2d');
+  let y = HEAD, n = 0;
+  for (const [title, count] of sections) {
+    g.fillStyle = '#2F4F5E'; g.fillRect(0, y, W, SEC); txt(title, 40, y + 38, 26, '#FFFFFF', 900); y += SEC;
+    for (let i = 0; i < count; i++, n++) {
+      const [name, note, draw] = P[n], x = GAP + (i % 3) * (TW + GAP), ty = y + Math.floor(i / 3) * ROWH + 10;
+      og.setTransform(1, 0, 0, 1, 0, 0); og.globalAlpha = 1; og.globalCompositeOperation = 'source-over'; og.clearRect(0, 0, 1920, 1080); og.lineCap = 'round'; og.lineJoin = 'round';
+      if (draw) { try { draw(og); } catch (e) { console.error(name, e.stack); og.fillStyle = '#FDE3E1'; og.fillRect(0, 0, 1920, 1080); } g.imageSmoothingQuality = 'high'; g.drawImage(off, x, ty, TW, TH); }
+      else {
+        g.fillStyle = '#FFFDF6'; g.fillRect(x, ty, TW, TH);
+        const list = ['timer', 'inbox', 'legend', 'checklist', 'videoGrid', 'domainCard', 'cart', 'appDownload', 'receiptLong', 'progressBags', 'reminder', 'pauseIcon', 'scoreCards', 'bigBlock', 'typedLine', 'heroBadge', 'stepStone', 'trap'];
+        txt('CARDS: IN PROGRESS', x + 24, ty + 48, 30, RED, 900);
+        list.forEach((c, j) => txt(c, x + 24 + (j % 3) * 192, ty + 96 + Math.floor(j / 3) * 40, 24, '#6B6B6B', 800));
+      }
+      g.strokeStyle = '#CFC6B8'; g.lineWidth = 2; g.strokeRect(x, ty, TW, TH);
+      txt((n + 1) + '  ' + name, x + 2, ty + TH + 30, 24, INK, 900);
+      g.font = `900 24px ${FONT}`; const nw = g.measureText((n + 1) + '  ' + name).width;
+      let fs = 19, nt = note; g.font = `700 ${fs}px ${FONT}`; while (fs > 14 && g.measureText(nt).width > TW - nw - 16) { fs--; g.font = `700 ${fs}px ${FONT}`; }
+      while (nt.length > 4 && g.measureText(nt).width > TW - nw - 16) { nt = nt.slice(0, -2); g.font = `700 ${fs}px ${FONT}`; if (g.measureText(nt + '…').width <= TW - nw - 16) { nt += '…'; break; } }
+      txt(nt, x + nw + 12, ty + TH + 30, fs, '#6B6B6B', 700);
+    }
+    y += Math.ceil(count / 3) * ROWH;
+  }
+  window.FRAME_READY = true;
+});
+</script>

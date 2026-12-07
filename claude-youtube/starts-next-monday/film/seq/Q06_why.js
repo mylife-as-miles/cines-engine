@@ -104,7 +104,7 @@
           const shut = seg(t, T.start - 0.3, T.start + 0.25), u = ease.inOutSine(seg(t, T.keeps + 0.2, T.neverLet));
           MON.card(c, 'vault', { x: 1220, y: 520, scale: 1.0, k: 1, t: shut, time: t });
           if (shut < 0.6) { const x = lerp(560, 1220, u), y = lerp(330, 520, u) - Math.sin(u * Math.PI) * 120, r = lerp(170, 90, u);
-            MON.dream(c, x, y, r, 1, (q, R) => { YC.ground({ g: q }, 'cream'); q.save(); q.translate(x, y + R * 0.75); q.scale(R / 420, R / 420); q.translate(-x, -(y + R * 0.75)); MON.monday(c, { x, y: y + R * 0.75, s: 1, face: 1, pose: 'strike', expr: 'heroic', glow: 0.8, shadow: false }); q.restore(); }); }
+            MON.dream(c, x, y, r, 1, (q, R) => { YC.ground({ g: q }, 'cream'); q.save(); q.translate(x, y + R * 0.62); q.scale(R / 700, R / 700); q.translate(-x, -(y + R * 0.62)); MON.monday(c, { x, y: y + R * 0.62, s: 1, face: 1, pose: 'strike', expr: 'heroic', glow: 0.8, shadow: false }); q.restore(); }); }
           MON.brain(c, { x: 560, y: 1000, s: 0.95, face: 1, outfit: 'bodyguard', pose: shut > 0.9 ? 'nod' : 'stand', arms: shut > 0.9 ? 'folded' : null, hold: null, expr: 'firm', phase: t * 0.6 });
         } },
       { at: T.fearAt, name: '"Perfect Monday is just fear in a nicer outfit": the tracksuit unzips; inside is Fear, small and nervous, who waves', in: MON.WIPE, push: { from: 1.0, to: 1.06, x: 960, y: 520 },

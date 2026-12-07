@@ -574,7 +574,7 @@ timp_roll(cal_a + 0.2, ready_a - 0.02, 'Bb1', 40, 82)
 g('bass', ABASS, cal_a, ready_a - cal_a - 0.05, 'Bb1', 74)
 brass_hit(ready_a + 0.02, ['Eb4', 'G4', 'Bb4', 'Eb5', 'G5'], EXCEPT - ready_a - 0.06, 1.1)
 g('bass', ABASS, ready_a + 0.02, EXCEPT - ready_a - 0.06, 'Eb2', 96, exact=True)
-rolled('piano_upright', ready_a + 0.02, EXCEPT - ready_a - 0.06, ['Eb2', 'Bb2', 'Eb3', 'G4', 'Bb4', 'Eb5'], 0.5,
+rolled('piano_upright', ready_a + 0.02, EXCEPT - ready_a - 0.06, ['Eb2', 'Bb2', 'Eb3', 'G4', 'Bb4', 'Eb5'], 0.4,
        roll=0.02, release=0.06)
 # "Except you.": everything stops; the hard cut to the sofa, the pajamas, the cereal, in silence
 MON_ARR = on('Monday arrives')
@@ -711,11 +711,11 @@ for b in S5.bars(GUARD - 0.5):
 # "Perfect Monday is just fear in a nicer outfit.": tender. The grand, rolled, with a cello under it
 FIX = on('So here is the fix')
 tl = FIX - FEAR
-for k, (c, n) in enumerate([('Abmaj7', 'Ab2'), ('Gm7', 'G2'), ('Fm7', 'F2'), ('Bbsus', 'Bb2')]):
+for k, (c, n) in enumerate([('Abadd9', 'Ab2'), ('Eb/G', 'G2'), ('Fm7', 'F2'), ('Bbsus', 'Bb2')]):
     t = FEAR + k * tl / 4
-    rolled('piano', t, tl / 4 + 0.3, [root(c, 'Ab1', 'G2')] + tones(c, 'Bb3', 'C5')[:4], 0.22, roll=0.05,
+    rolled('piano', t, tl / 4 + 0.3, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Eb5')[:4], 0.22, roll=0.06,
            release=0.8, pan=0.05, send=0.3)
-    s('cello', t, tl / 4 - 0.05, n, 0.34, attack=0.35, release=0.7, gain_db=-3, pan=-0.2, send=0.3, lp_hz=2400)
+    s('cello', t, tl / 4 - 0.02, n, 0.46, attack=0.25, release=0.7, gain_db=-1, pan=-0.2, send=0.3, lp_hz=2600)
 s('piano', FEAR + 3 * tl / 4 + tl / 8, tl / 8, 'Ab4', 0.2, release=0.6, send=0.3, exact=True)   # sus4 -> 3: Bb7
 
 # ======================================================================================================================
@@ -764,7 +764,12 @@ P7 = ['Ab', 'Bb', ('Gm', 'Cm')]
 upright_steady(S7, range(S7.n), P7, 1.0)
 bass_afro(S7, range(S7.n), P7, 0.75)
 shaker(S7, range(S7.n), 0.55)
-kalimba(S7, range(S7.n), P7, 0.6)
+congas(S7, range(S7.n), 0.45)
+for b in range(S7.n):
+    for st in (0, 8):
+        c = chord_at(P7, b, st)
+        s('cello', S7.t(b, st), S7.bar / 2 - 0.08, root(c, 'Eb2', 'D3'), 0.34, attack=0.2, release=0.5, gain_db=-3,
+          pan=-0.2, send=0.25, lp_hz=2600)
 # the board flips ARRIVED: the chime goes all the way home
 a, b = pause_after('he arrives at last')
 chime(a + 0.02, ['Eb5', 'G5', 'Bb5', 'Eb6'], step=0.07, until=b)
@@ -777,15 +782,15 @@ P7b = [('Ab', 'Bb'), ('Cm', 'Bb/D')]
 for b in range(S7b.n):
     for st in (0, 8):
         c = chord_at(P7b, b, st)
-        rolled('piano', S7b.t(b, st), S7b.bar / 2 + 0.2, [root(c, 'Ab1', 'G2')] + tones(c, 'Eb3', 'Eb4')[:3],
-               min(0.38, 0.24 + 0.05 * (2 * b + st / 8)), roll=0.04, release=0.5, send=0.28)
-        g('bass', ABASS, S7b.t(b, st), S7b.bar / 2 - 0.05, root(c), 70 + 6 * (2 * b + st / 8))
+        rolled('piano', S7b.t(b, st), S7b.bar / 2 + 0.2, [root(c, 'Ab2', 'G3')] + tones(c, 'Bb3', 'Bb4')[:3],
+               min(0.36, 0.22 + 0.04 * (2 * b + st / 8)), roll=0.04, release=0.5, send=0.28)
+        g('bass', ABASS, S7b.t(b, st), S7b.bar / 2 - 0.05, root(c), 56 + 4 * (2 * b + st / 8))
     for st in range(0, 16, 4):
         dr(S7b.t(b, st), SHAKER, 30 + 6 * b)
 for k, n in enumerate(['Ab2', 'Bb2', 'C3', 'D3']):
     s('cello', S7b.t(0) + k * S7b.bar / 2, S7b.bar / 2 - 0.02, n, 0.3 + 0.04 * k, attack=0.2, release=0.4,
       gain_db=-3, pan=-0.2, send=0.25, lp_hz=2600)
-sw_a, sw_b = pause_before('The hero was whoever')
+lick('brass', HORN, FIN_A + 0.06, [(0.0, min(1.0, FIN_B - FIN_A - 0.15), n, 60) for n in ['Ab3', 'C4', 'Eb4']])
 cym_swell(S7b.t(S7b.n - 1, 4), HERO - 0.03, 10, 70)
 
 # ======================================================================================================================
@@ -824,23 +829,23 @@ for st, c, top in [(0, 'Ab', ['Ab4', 'C5', 'Eb5']), (8, 'Bb', ['Bb4', 'D5', 'F5'
            roll=0.04, release=0.4, send=0.28)
     g('bass', ABASS, S8.t(lastb, st), 7.4 * S8.st, root(c), 84)
 marimba(S8, [lastb], [('Ab', 'Bb')], 0.7)
-snare_roll(S8.t(lastb, 12), FINAL - 0.02, 16, 56)
+for k, n in enumerate([CONGA_MUTE, CONGA_OPEN, CONGA_MUTE, CONGA_OPEN]):     # a light conga pickup into the chord
+    dr(S8.t(lastb, 12 + k), n, 44 + 5 * k, exact=True)
 # the last chord: E-flat, everyone, ringing out over the end screen
 RING = TOTAL - FINAL - 0.9
 rolled('piano', FINAL, RING, ['Eb1', 'Eb2', 'Bb2', 'Eb3', 'G3', 'Bb3', 'Eb4', 'G4', 'Bb4', 'Eb5'], 0.4, roll=0.03,
        release=0.4, send=0.32)
 s('cello', FINAL, RING - 0.6, 'Eb2', 0.4, attack=0.1, release=0.8, gain_db=-3, pan=-0.2, send=0.3, lp_hz=2600)
 for n in ['Eb4', 'G4', 'Bb4']:
-    g('brass', HORN, FINAL, 2.2, n, 76, exact=True)
+    g('brass', HORN, FINAL, 2.2, n, 60, exact=True)
 g('bass', ABASS, FINAL, 2.5, 'Eb1', 92, exact=True)
 for n in ['Eb5', 'G5', 'Bb5', 'Eb6']:
     g('chimes', VIBES, FINAL + 0.05, 3.0, n, 58, exact=True)
 g('marimba', MARIMBA, FINAL, 0.6, 'Eb4', 74, exact=True)
 g('marimba', MARIMBA, FINAL, 0.6, 'Bb4', 70, exact=True)
 g('kalimba', KALIMBA, FINAL, 1.2, 'Eb5', 70, exact=True)
-dr(FINAL, CRASH, 70, exact=True)
-dr(FINAL, KICK, 72, exact=True)
-g('timp', TIMP, FINAL, 1.2, 'Eb2', 86, exact=True)
+dr(FINAL, SPLASH, 44, exact=True)
+lick('kalimba', KALIMBA, FINAL + 0.12, [(k * 0.09, 0.8, n, 66) for k, n in enumerate(['Eb5', 'G5', 'Bb5', 'Eb6'])])
 
 # ======================================================================================================================
 # the master lane: stop-downs, the cricket's room, the ending
@@ -860,6 +865,10 @@ for st in STOPS:
         if e['t'] < st['cut'] and e['t'] + e['dur'] > st['cut'] - 0.02:
             e['dur'] = round(max(0.03, st['cut'] - e['t'] - 0.02), 4)
 
+# the sampler's instruments against each other (the GM band is balanced in tools/score_build.py)
+INST_DB = {'piano': -4.0, 'piano_upright': 0.0, 'cello': 0.0}
+for e in SAMP:
+    e['gain_db'] = round(e['gain_db'] + INST_DB[e['inst']], 2)
 GM.sort(key=lambda e: (e['t'], e['stem'], e['midi']))
 SAMP.sort(key=lambda e: (e['t'], e['midi']))
 samp = {"sr": 48000, "length_s": TOTAL, "seed": 7, "events": [{k: v for k, v in e.items() if k not in ('tag', 'chrom')}

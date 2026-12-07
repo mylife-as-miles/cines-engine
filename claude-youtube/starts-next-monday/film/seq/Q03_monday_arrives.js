@@ -108,7 +108,7 @@
           c.screen(); c.g.fillStyle = `rgba(30,24,44,${0.3 * seg(t, T.thatIs, T.thatIs + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
           const r = MON.board(c, { t0: T.thatIs, state: 'postponed', prev: 'arriving', tFlip: T.postponed, reason: 'DUE TO MONDAY', tReason: T.due });
           c.screen(); const st = r && r.rows && r.rows[0] ? r.rows[0].status : { x: 1180, y: 160, w: 560, h: 74 };
-          STAGE.stamp(c, st.x + st.w * 0.55, st.y + 150, T.due + 0.75, 'AGAIN', { size: 110, rot: -0.12 }); c.reset();
+          STAGE.stamp(c, st.x + st.w * 0.5, st.y + 330, T.due + 0.75, 'AGAIN', { size: 110, rot: -0.12 }); c.reset();
         } },
     ],
   });
