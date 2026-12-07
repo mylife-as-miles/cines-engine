@@ -103,8 +103,28 @@
     touch_gate: (P, o) => Object.assign(STAND(P, o), { lean: 0.05, armR: { a: 1.3, e: 0.12, hand: 'open', flip: 1, hrot: -0.3 } }),
     // juggling: both hands up at chest height, palms up, bobbing in turn
     juggle: (P, o) => { const ph = (o.t || 0) * 6; return Object.assign(STAND(P, o), { head: { tilt: -0.08 }, armR: { a: 0.85 + 0.3 * Math.sin(ph), e: 1.5, hand: 'open', flip: 1, hrot: -1.2 }, armL: { a: -0.85 - 0.3 * Math.sin(ph + Math.PI), e: -1.5, hand: 'open', flip: -1, hrot: 1.2 } }); },
+    // fix round (requested from Characters): seated at a desk (view 'side'), leaning in, both hands on the keys at o.reach (body space from
+    // the pelvis; default the desk kit's keyboard from its seat) tapping with o.phase (seconds); a reach at the notebook makes it writing
+    type_desk: (P, o) => { const ph = (o.phase || 0) * 11, r = o.reach || [150, -164], b = k => 7 * Math.max(0, Math.sin(ph + k));
+      return Object.assign(P.POSES.sit(Object.assign({}, o, { view: 'side', turn: 0 })), { lean: 0.1, head: { tilt: 0.1, nod: 0.35 },
+        armL: { ik: [r[0] + 12, r[1] + 4 - b(2.1)], bend: 1, ul: 0.95, hand: 'flat', flip: -1, hrot: 0.25 },
+        armR: { ik: [r[0] - 22, r[1] - b(0)], bend: -1, ul: 0.95, hand: 'flat', flip: -1, hrot: 0.25 } }); },
+    // standing, bent a little at the waist, both hands out at o.reach (body space; default a desk top in front) setting something down;
+    // o.reachK 0..1 brings the hands from the chest to there
+    place_down: (P, o) => { const r = o.reach || [160, -30], k = o.reachK == null ? 1 : clamp(o.reachK, 0, 1);
+      return Object.assign(STAND(P, o), { lean: 0.2 * k, head: { tilt: 0.1 * k, nod: 0.3 * k },
+        armL: { ik: [lerp(40, r[0] - 34, k), lerp(-100, r[1] + 6, k)], bend: 1, hand: 'hold', flip: -1, hrot: 0.5 },
+        armR: { ik: [lerp(64, r[0], k), lerp(-110, r[1], k)], bend: -1, hand: 'hold', flip: -1, hrot: 0.5 },
+        legL: { a: -0.06, k: 0.08 * k }, legR: { a: 0.1, k: 0.1 * k } }); },
+    // crouched low on bent knees, leaning in, both hands down in front at o.reach (body space) setting something on the floor; o.reachK 0..1
+    crouch_set: (P, o) => { const r = o.reach || [170, 70], k = o.reachK == null ? 1 : clamp(o.reachK, 0, 1);
+      return { stance: 'side', ground: true, lean: 0.55 * k, head: { tilt: 0.12 * k, turn: 0.3 },
+        legR: { pts: [[12, -4], [lerp(20, 130, k), lerp(140, 40, k)], [lerp(16, 60, k), lerp(276, 160, k)]], z: 'back', foot: 0 },
+        legL: { pts: [[-10, 4], [lerp(-6, 110, k), lerp(140, 70, k)], [lerp(-8, 20, k), lerp(276, 160, k)]], foot: 0.1 },
+        armL: { ik: [lerp(40, r[0] - 36, k), lerp(-60, r[1] + 4, k)], bend: 1, hand: 'hold', flip: -1, hrot: 0.6 },
+        armR: { ik: [lerp(60, r[0], k), lerp(-70, r[1], k)], bend: -1, hand: 'hold', flip: -1, hrot: 0.6 } }; },
   };
-  const NEW_HERO_POSES = new Set(['juggle', 'brace', 'strike', 'spring', 'drink', 'whiteboard', 'touch_gate']);
+  const NEW_HERO_POSES = new Set(['juggle', 'brace', 'strike', 'spring', 'drink', 'whiteboard', 'touch_gate', 'type_desk', 'place_down', 'crouch_set']);
   const EXPR_SUB = { awkward: 'guilty', frazzled: 'worried', proud_soft: 'proud', determined: 'firm', calm: 'serene', warm: 'sweet' };
   // a holding the kit lacks -> one it has (the prop itself is drawn by MON.fig from the hand)
   const HOLD_SUB = { cereal: { hold: 'spoon', draw: 'cereal' }, marker: { hold: null, draw: 'marker' }, suitcase: { hold: null, draw: 'suitcase' }, notebook_open: { hold: 'book' } };
@@ -150,6 +170,12 @@
     return f;
   };
   MON.head = f => ART.head(null, f);
+  // a point on the chest of a drawn figure (a pin, a badge): a third of the way from the neck to the pelvis, a little toward the facing side
+  MON.chest = function (f, face, s) {
+    if (!f || !f.A || !f.A.head || !f.A.pelvis) return null; const A = f.A, r = A.headR || 100 * (s || 1);
+    const nx = A.head[0], ny = A.head[1] + r * 1.05, px = A.pelvis[0], py = A.pelvis[1];
+    return { x: lerp(nx, px, 0.4) + (face || 1) * 18 * (s || 1), y: lerp(ny, py, 0.36) };
+  };
 
   // ================================================================ Monday you
   // the gold rim light behind him, the glint on his head, the headband: the stand-ins while the kit lacks 'monday_you' (or the option)
@@ -876,9 +902,12 @@
     o = o || {}; const t = c.t, t0 = o.t0 == null ? c.shot.at : o.t0; if (t < t0) return null;
     c.screen(); const g = c.g;
     const k = seg(t, t0, t0 + 0.85) + (o.out != null ? seg(t, o.out, o.out + 0.5) : 0);
-    const rows = MON.boardRows(o.state, { prev: o.tFlip != null ? (o.prev || 'expected') : null, count: o.count, strike: o.tStrike != null ? ease.outCubic(seg(t, o.tStrike, o.tStrike + 0.45)) : o.strike });
-    const ko = Object.assign({ x: MON.BOARD.x, y: MON.BOARD.y + (o.dy || 0), scale: MON.BOARD.scale, rows, flip: [o.tFlip != null ? seg(t, o.tFlip, o.tFlip + 0.8) : 1, 1, 1, 1],
+    let rows = MON.boardRows(o.state, { prev: o.tFlip != null ? (o.prev || 'expected') : null, count: o.count, strike: o.tStrike != null ? ease.outCubic(seg(t, o.tStrike, o.tStrike + 0.45)) : o.strike });
+    // o.rowsN: only the first rows (a short board that hangs high over a scene, clear of the faces below; same width, same entrance)
+    if (o.rowsN) rows = rows.slice(0, o.rowsN);
+    const ko = Object.assign({ x: MON.BOARD.x, y: (o.y == null ? MON.BOARD.y : o.y) + (o.dy || 0), scale: o.scale || MON.BOARD.scale, rows, flip: [o.tFlip != null ? seg(t, o.tFlip, o.tFlip + 0.8) : 1, 1, 1, 1],
       boot: seg(t, t0 + 0.12, t0 + 1.0), k, time: t, minText: 0 }, o.board || {});
+    if (o.rowsN && !o.reason) ko.reasonRow = false;
     if (o.reason) { ko.reason = o.reason; ko.reasonFlip = o.tReason != null ? seg(t, o.tReason, o.tReason + 0.8) : 1; }
     const r = MON.raw(g, 'arrivals', ko, t); MON._boardRect = r; c.reset(); return r;
   };
@@ -952,8 +981,9 @@
     const w = 760, h = 300; rr(g, -w / 2 + 12, -h / 2 + 16, w, h, 40); g.fillStyle = 'rgba(70,32,16,0.22)'; g.fill();
     g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 40); g.moveTo(-w / 2 + 90, h / 2 - 4); g.lineTo(-w / 2 + 40, h / 2 + 80); g.lineTo(-w / 2 + 180, h / 2 - 4); inked(g, '#FFFFFF', LW() + 1);
     g.beginPath(); g.moveTo(-w / 2 + 96, h / 2 - 3); g.lineTo(-w / 2 + 174, h / 2 - 3); g.lineWidth = 9; g.strokeStyle = '#FFFFFF'; g.stroke();
-    ell(g, -w / 2 + 90, -h / 2 + 90, 46, 46); inked(g, '#E5933B', 4); text(g, 'A', -w / 2 + 90, -h / 2 + 94, { size: 50, weight: 900, color: '#FFFFFF' });
-    text(g, '@viewer', -w / 2 + 160, -h / 2 + 76, { size: 44, weight: 900, align: 'left', color: C.grey });
+    // the commenter: the same blue V and 'viewer' as on the comment jar's card (review 1: the avatar changed between the two shots)
+    const nm = o.name || 'viewer'; ell(g, -w / 2 + 90, -h / 2 + 90, 46, 46); inked(g, '#7BAFE1', 4); text(g, nm.charAt(0).toUpperCase(), -w / 2 + 90, -h / 2 + 94, { size: 50, weight: 900, color: '#FFFFFF' });
+    text(g, nm, -w / 2 + 160, -h / 2 + 90, { size: 48, weight: 900, align: 'left', color: '#5A6670' });
     const s0 = String(o.text || 'learning guitar'), shown = s0.slice(0, Math.round(s0.length * clamp(o.type == null ? 1 : o.type, 0, 1)));
     text(g, shown, -w / 2 + 60, 40, { size: 72, weight: 900, align: 'left' });
     g.restore();

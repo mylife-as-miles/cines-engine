@@ -26,6 +26,8 @@
     if (o.mid) o.mid();
     MON.museumFront(c, {});
   }
+  // your flat on a Tuesday evening (the Ugly Tuesday beats; the sofa and the mess behind you, no coffee table in front)
+  const flat = (c, cam) => { c.camera(cam); MON.living(c, { tod: 'evening', mess: 1, cal: { ring: 1, circle: 1 }, table: false }); };
   const page = (g, x, y, s, t) => {   // the wobbly first attempt: a lopsided notebook page, crossed-out lines, a coffee ring
     g.save(); g.translate(x, y); g.rotate(-0.07); g.scale(s, s);
     g.beginPath(); g.moveTo(-180, -230); g.lineTo(170, -244); g.quadraticCurveTo(190, 0, 176, 236); g.lineTo(-170, 250); g.quadraticCurveTo(-196, 0, -180, -230); g.closePath(); GFX.inked(g, '#FFFDF5', 6);
@@ -65,29 +67,32 @@
         } },
       { at: T.judges, name: '"Nobody judges it": three judges\' score cards turned round to face the wall', in: 'cut',
         draw(c) { const t = c.t; MON.softMuseum(c); MON.card(c, 'scoreCards', { x: 960, y: 560, scale: 1, k: 1, turned: seg(t, T.judges + 0.2, T.judges + 1.0) }); } },
-      { at: T.beautiful, name: '"It stays beautiful because it never happens": the case glows; the board drops in: NEVER ARRIVES, the flaps never settling', in: 'cut',
+      { at: T.beautiful, name: '"It stays beautiful": the case glows, Monday you shining inside it', in: 'cut', push: { from: 1.0, to: 1.06, x: 960, y: 420 },
+        draw(c) { const t = c.t; c.camera({ x: 960, y: 520, zoom: 1.25 }); gallery(c, { glow: 0.6 + 0.4 * seg(t, T.beautiful, T.beautiful + 0.8) }); GFX.sparkles(c.g, 960, 360, 220, t, 6, '#FFFFFF'); } },
+      // review 1: the board hid Monday you's face in the case; it drops in as its own shot over the softened gallery
+      { at: T.never - 0.1, name: '"because it never happens": the board drops in over the softened gallery: NEVER ARRIVES, the flaps never settling', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 420 },
         draw(c) {
-          const t = c.t; c.camera({ x: 960, y: 520, zoom: 1.25 }); gallery(c, { glow: 0.6 + 0.4 * seg(t, T.beautiful, T.beautiful + 0.8) });
-          c.screen(); c.g.fillStyle = `rgba(40,30,50,${0.2 * seg(t, T.never - 0.1, T.never + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
-          MON.board(c, { t0: T.never - 0.1, state: 'never', prev: 'expected', tFlip: T.happens });
+          const t = c.t; MON.softMuseum(c);
+          c.screen(); c.g.fillStyle = `rgba(40,30,50,${0.25 * seg(t, T.never - 0.1, T.never + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
+          MON.board(c, { t0: T.never - 0.1, state: 'never', prev: 'expected', tFlip: T.happens, dy: 60 });
         } },
-      { at: T.ugly, name: '"But the Ugly Tuesday version?": you, real and scruffy, holding up a wobbly first page', in: MON.WIPE,
+      { at: T.ugly, name: '"But the Ugly Tuesday version?": your flat on a Tuesday evening; you, real and scruffy, holding up a wobbly first page', in: MON.WIPE, push: { from: 1.0, to: 1.04, x: 900, y: 520 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'sand');
-          MON.you(c, { x: 640, y: 990, s: 1, face: 1, pose: 'explain', expr: 'sheepish', look: [0.6, -0.2], turn: 0.3, tremble: 0.6 });
-          page(c.g, 1250, 520, 1.1 * ease.outBack(seg(t, T.ugly + 0.2, T.ugly + 0.5), 1.6), t);
+          const t = c.t; flat(c, { x: 960, y: 560, zoom: 1.05 });
+          MON.you(c, { x: 560, y: 990, s: 0.98, face: 1, pose: 'explain', expr: 'sheepish', look: [0.6, -0.2], turn: 0.3, tremble: 0.6, tint: ART.tintFor(c, 'living') });
+          page(c.g, 1250, 520, 1.0 * ease.outBack(seg(t, T.ugly + 0.2, T.ugly + 0.5), 1.6), t);
         } },
-      { at: T.fail, name: '"That one can fail": a FAIL stamp hovers over the page', in: 'cut', push: { from: 1.0, to: 1.05, x: 1200, y: 520 },
+      { at: T.fail, name: '"That one can fail": in the flat, a FAIL stamp hovers over the page', in: 'cut', push: { from: 1.0, to: 1.05, x: 1200, y: 520 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'sand');
-          MON.you(c, { x: 640, y: 990, s: 1, face: 1, pose: 'explain', expr: 'worried', look: [0.6, -0.8], turn: 0.3, tremble: 1.2 });
-          page(c.g, 1250, 560, 1.1, t); MON.hoverStamp(c, 1250, 260, 'FAIL', seg(t, T.fail + 0.1, T.failWord + 0.2));
+          const t = c.t; flat(c, { x: 1000, y: 560, zoom: 1.12 });
+          MON.you(c, { x: 640, y: 990, s: 0.98, face: 1, pose: 'explain', expr: 'worried', look: [0.6, -0.8], turn: 0.3, tremble: 1.2, tint: ART.tintFor(c, 'living') });
+          page(c.g, 1270, 590, 0.95, t); MON.hoverStamp(c, 1270, 300, 'FAIL', seg(t, T.fail + 0.1, T.failWord + 0.2));
         } },
-      { at: T.awkward, name: '"That one can be awkward": the cringe beat, a frozen grin, a cricket chirping', in: 'cut', push: { from: 1.0, to: 1.08, x: 760, y: 420 },
+      { at: T.awkward, name: '"That one can be awkward": the cringe beat in the flat, a frozen grin, a cricket chirping on the rug', in: 'cut', push: { from: 1.0, to: 1.08, x: 760, y: 420 },
         draw(c) {
-          const t = c.t; YC.ground(c, 'sand'); c.camera({ x: 900, y: 600, zoom: 1.35 });
-          MON.you(c, { x: 760, y: 990, s: 1, face: 1, pose: 'explain', expr: 'sheepish', look: [0, 0], turn: 0.05, breath: false });
-          page(c.g, 1300, 560, 1.0, t); MON.prop(c.g, 'cricket', 1340, 980, 1.3, { t });
+          const t = c.t; flat(c, { x: 900, y: 600, zoom: 1.35 });
+          MON.you(c, { x: 760, y: 990, s: 0.98, face: 1, pose: 'explain', expr: 'sheepish', look: [0, 0], turn: 0.05, breath: false, tint: ART.tintFor(c, 'living') });
+          page(c.g, 1290, 600, 0.9, t); MON.prop(c.g, 'cricket', 1300, 1000, 1.3, { t });
         } },
       { at: T.seen, name: '"That one can be seen": a spotlight on you; your friend, a coworker and Mum lean in from the dark', in: 'cut',
         draw(c) {

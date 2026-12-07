@@ -7,7 +7,10 @@
    Rows 1-6: the contract's eighteen cards. Rows 7-10: their other states, and the extra cards the beats need (dayPage, labelTag, scales
    with items). Each note gives the beat and the call's options. Every card takes o.x, o.y, o.scale, o.k (pop: 0..1 in, 1..2 out), o.rot,
    o.time; the action of a card (a download, a shrink, typing, unrolling) is o.t, as SETS.drawer.
-   Rendered with: node tools/shoot.js src/SHEET_cards.html <out.png> 1920 4172 900 90000, then converted to frames/sets_cards.jpg */
+   Fix round (review 1): the last row shows the cards the review measured, at the engine's own calls: dayPage (Q03, scale 0.7), the
+   scales with figures at its floor anchors, the three step cards fanned (Q07, scale 0.62), card 3 alone (scale 0.8) and the receipt
+   (Q05, x 1250, y 150, scale 0.6) beside the hero; each grows so its lines are 68 px on screen (capitals 48 px).
+   Rendered with: node tools/shoot.js src/SHEET_cards.html <out.png> 1920 4566 900 120000, then converted to frames/sets_cards.jpg */
 window.addEventListener('load', async () => {
   const Q = new URLSearchParams(location.search), ONLY = +(Q.get('only') || 0);
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
@@ -45,9 +48,13 @@ window.addEventListener('load', async () => {
     ['bigBlock', "Q07 · {t: 1}: a small cube, '10 MIN'", card('bigBlock', { t: 1 })],
     ['scoreCards', 'Q06 · {turned: 1}: they face the wall', card('scoreCards', { turned: 1 })],
     ['trap', 'Q05 · {shut: 1}: the door drops (bounces on the way)', card('trap', { shut: 1 })],
-    ['dayPage (new)', "Q03 · {day: 'MON', tag: '(not real)'}", card('dayPage', {})],
     ['labelTag (new)', "Q05 · {text: 'LAZY', cross: 1}", card('labelTag', { cross: 1 })],
-    ['scales + items', "Q07 · leftItem 'scruffy', rightItem 'imaginary', tilt -1", card('scales', { left: 'STARTED', right: 'IMAGINARY', leftItem: 'scruffy', rightItem: 'imaginary', tilt: -1 })],
+    ['dayPage · Q03 call', "fix: {x 1560, scale 0.7, tag '(not real)'}: the tag 68 px", card('dayPage', { x: 1560, y: 520, scale: 0.7, rot: 0.05, day: 'MON', tag: '(not real)' })],
+    ['scales · floor anchors', "Q07 · fix: figures at r.standL / r.standR (r.floor: the base)", card('scales', { x: 960, y: 560, scale: 1, left: 'STARTED', right: 'IMAGINARY', leftItem: 'scruffy', rightItem: 'imaginary', tilt: -0.85 }, (g, r) => { POV.figure(g, 'hero', { x: r.standL.x, y: r.standL.y, scale: r.standL.s, facing: 1, t: 1.3, expr: 'proud' }); POV.figure(g, 'hero', { x: r.standR.x, y: r.standR.y, scale: r.standR.s, facing: -1, t: 1.3, expr: 'neutral' }); })],
+    ['stepCard ×3 · Q07 call', "fix: scale 0.62 fanned; 'SET UP\\nTOMORROW' on two rows", (g) => { SETS.plain(g, {}); const ST = [{ n: 1, title: 'SHRINK IT', icon: 'typing' }, { n: 2, title: 'START UGLY', icon: 'moon' }, { n: 3, title: 'SET UP\nTOMORROW', icon: 'forward' }];
+      ST.forEach((st, i) => { g.save(); g.translate(960 + (i - 1) * 480, 560 + Math.abs(i - 1) * 40); g.rotate((i - 1) * 0.12); SETS.stepCard(g, Object.assign({ x: 0, y: 0, scale: 0.62, time: 0.6 }, st)); g.restore(); }); }],
+    ['stepCard 3 · Q07 call', "fix: scale 0.8, lit 1; the title 68 px on screen", card('stepCard', { x: 960, y: 540, scale: 0.8, lit: 1, n: 3, title: 'SET UP\nTOMORROW', icon: 'forward' })],
+    ['receiptLong · Q05 call', 'fix: x 1250, y 150, scale 0.6: draws at 1, lines 68 px, none squeezed', (g) => { SETS.plain(g, {}); POV.figure(g, 'hero', { x: 560, y: 990, scale: 0.95, t: 1.3, expr: 'worried' }); SETS.receiptLong(g, { x: 1250, y: 150, scale: 0.6, len: 1, time: 0.6 }); }],
   ];
 
   if (ONLY) {
@@ -55,7 +62,7 @@ window.addEventListener('load', async () => {
     const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round'; const p = P[ONLY - 1]; if (p && p[2]) p[2](g); window.FRAME_READY = true; return;
   }
   const W = 1920, TW = 608, TH = 342, GAP = 24, ROWH = TH + 52, HEAD = 100, SEC = 56;
-  const sections = [["THE CONTRACT'S CARDS · each at its default place and size", 18], ['OTHER STATES, AND THE EXTRA CARDS THE BEATS NEED', 12]];
+  const sections = [["THE CONTRACT'S CARDS · each at its default place and size", 18], ['OTHER STATES, THE EXTRA CARDS THE BEATS NEED, AND THE FIX ROUND AT THE ENGINE\'S CALLS', 15]];
   const H = HEAD + sections.reduce((a, s) => a + SEC + Math.ceil(s[1] / 3) * ROWH, 0) + 20;
   document.documentElement.style.cssText = 'margin:0;background:#222;overflow:hidden'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block'; document.body.appendChild(cv);

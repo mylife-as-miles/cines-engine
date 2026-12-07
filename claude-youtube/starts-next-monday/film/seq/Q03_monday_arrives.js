@@ -105,14 +105,15 @@
         } },
       { at: T.thatIs, name: '"That is how a Monday gets postponed. Due to Monday.": the board drops in: POSTPONED; the remark row DUE TO MONDAY; a stamp: AGAIN', in: 'cut',
         draw(c) {
-          const t = c.t; c.camera({ x: 640, y: 560, zoom: 2.0 });
+          // review 1: the full board hid both faces here. A short board (MONDAY YOU and the remark row, the same width and entrance) hangs
+          // high, the two sleepers framed low under it, so the faces stay on screen into the Quick pause freeze
+          const t = c.t; c.camera({ x: 610, y: 470, zoom: 1.6 });
           room(c, LAMP, { expr: 'asleep', glasses: 'reading' }, { clock: { time: '5:01', look: [0.7, 0.2] }, brain: { hold: 'mug', glasses: 'reading', expr: 'calm_closed' } });
-          c.screen(); c.g.fillStyle = `rgba(30,24,44,${0.3 * seg(t, T.thatIs, T.thatIs + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
-          const r = MON.board(c, { t0: T.thatIs, state: 'postponed', prev: 'arriving', tFlip: T.postponed, reason: 'DUE TO MONDAY', tReason: T.due });
-          // AGAIN lands under the remark row (the kit's reason rect), over the filler rows, so POSTPONED and DUE TO MONDAY stay clear
-          c.screen(); const rs = r && r.reason, st = r && r.rows && r.rows[0] ? r.rows[0].status : { x: 1180, y: 160, w: 560, h: 74 };
-          if (rs) STAGE.stamp(c, 1380, rs.y + rs.h + 140, T.due + 0.75, 'AGAIN', { size: 100, rot: -0.12 });
-          else STAGE.stamp(c, st.x + st.w * 0.5, st.y + 330, T.due + 0.75, 'AGAIN', { size: 110, rot: -0.12 });
+          c.screen(); c.g.fillStyle = `rgba(30,24,44,${0.22 * seg(t, T.thatIs, T.thatIs + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
+          const r = MON.board(c, { t0: T.thatIs, state: 'postponed', prev: 'arriving', tFlip: T.postponed, reason: 'DUE TO MONDAY', tReason: T.due, rowsN: 1, y: 30 + 179 });
+          // AGAIN lands at the board's lower right, under the remark row's end, clear of POSTPONED, DUE TO MONDAY and the faces
+          c.screen(); const rs = r && r.reason;
+          STAGE.stamp(c, rs ? Math.min(1640, rs.x + rs.w - 60) : 1560, rs ? rs.y + rs.h + 64 : 440, T.due + 0.75, 'AGAIN', { size: 92, rot: -0.12 });
           c.reset();
         } },
     ],

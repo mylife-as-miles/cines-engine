@@ -29,7 +29,7 @@
       S.cue('cushion', T.stay, { x: 860, what: 'you sit up on the sofa' });
       MON.boardCues(S, { t0: T.board - 0.15 });
       S.cue('pop', T.brain - 0.1, { x: 1080, what: 'the brain appears on the coffee table' }); S.cue('ding', T.brain + 0.3, { x: 1080, what: 'the tiny innocent wave' });
-      S.cue('whoosh', T.ten, { x: 960 }); S.cue('tick', T.starts, { x: 1180, what: 'the timer starts ticking (ticks on until the cut)' }); S.cue('ding', T.today, { x: 1180, what: 'today' });
+      S.cue('whoosh', T.ten, { x: 960 }); S.cue('tick', T.ten + 0.45, { x: 1180, what: 'the timer starts ticking as it lands (ticks on until the cut)' }); S.cue('ding', T.today, { x: 1180, what: 'today' });
     },
     shots: [
       { at: 0, name: '"It is Tuesday": your flat in the evening, TUE ringed on the calendar; you on the sofa among laundry and takeaway boxes', in: 'cut', push: { from: 1.0, to: 1.05, x: 900, y: 520 },
@@ -64,16 +64,16 @@
           const t = c.t, up = ease.outBack(seg(t, T.stay, T.stay + 0.4), 1.6); c.camera({ x: 860, y: 520, zoom: 1.7 });
           MON.sofa(c, Object.assign({ cal: calOpts(t) }, EVE), { expr: t > T.four ? 'cheeky' : 'firm', look: [0, 0], turn: lerp(0.3, 0, up), dy: -10 * up, nod: FILM.nod(t, [T.four + 0.1]) * 0.4 });
         } },
-      { at: T.board - 0.15, name: '"why Monday never arrives": the ARRIVALS board drops into your flat: EXPECTED · MON 05:00', in: 'cut',
+      // review 1: the board hid your face here; it now drops in as its own shot over the softened flat (2 s, no face hidden)
+      { at: T.board - 0.15, name: '"why Monday never arrives": the ARRIVALS board drops in, its own shot over the softened flat: EXPECTED · MON 05:00', in: 'cut', push: { from: 1.0, to: 1.05, x: 960, y: 420 },
         draw(c) {
-          const t = c.t; c.camera({ x: 900, y: 560, zoom: 1.08 });
-          MON.sofa(c, Object.assign({ cal: calOpts(t) }, EVE), { expr: 'surprised', look: [0.3, -0.9], turn: 0.2 });
-          c.screen(); c.g.fillStyle = `rgba(40,30,50,${0.22 * seg(t, T.board - 0.15, T.board + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
-          MON.board(c, { t0: T.board - 0.15, state: 'expected' });
+          const t = c.t; MON.softLiving(c, 'evening', 0.2, 8);
+          c.screen(); c.g.fillStyle = `rgba(40,30,50,${0.25 * seg(t, T.board - 0.15, T.board + 0.4)})`; c.g.fillRect(0, 0, 1920, 1080); c.reset();
+          MON.board(c, { t0: T.board - 0.15, state: 'expected', dy: 60 });
         } },
       { at: T.lie, name: '"the lie your brain tells you": the brain on the coffee table, mug in hand, gives a tiny innocent wave; you surprised at the edge', in: MON.WIPE,
         draw(c) {
-          const t = c.t; c.camera({ x: 1040, y: 640, zoom: 1.9 });
+          const t = c.t; c.camera({ x: 1000, y: 610, zoom: 1.55 });
           MON.living(c, Object.assign({ cal: calOpts(t) }, EVE));
           const a = c.anchor('living', 'sofa_seat_r');
           MON.you(c, { x: a.x, y: 990, s: a.s, seatAt: { x: a.x, y: a.y }, face: 1, pose: 'sit_sofa', expr: 'surprised', look: [1, 0.3], turn: 0.35, tint: ART.tintFor(c, 'living') });
@@ -84,7 +84,7 @@
       { at: T.ten, name: '"and a ten minute trick that starts the thing, today": the 10:00 timer starts ticking; you point at it', in: MON.WIPE,
         draw(c) {
           const t = c.t; YC.ground(c, 'mint');
-          const secs = 600 - Math.max(0, t - T.starts);
+          const secs = 600 - Math.max(0, t - (T.ten + 0.45));   // it ticks from the moment it lands
           MON.card(c, 'timer', { x: 1180, y: 500, scale: 0.95, k: seg(t, T.ten, T.ten + 0.45), secs, time: t, pulse: seg(t, T.today, T.today + 0.3) });
           MON.you(c, { x: 470, y: 985, s: 0.92, face: 1, pose: t > T.trick ? 'point' : 'explain', expr: t > T.today - 0.1 ? 'proud' : 'happy', look: [0.6, -0.2], turn: 0.25 });
         } },

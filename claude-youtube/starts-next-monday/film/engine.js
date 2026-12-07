@@ -210,8 +210,12 @@
   FILM.cache = cache; FILM.cacheBudgetPx = 48 * W * H;
 
   // the shot's camera push: push: 1.05 (zoom 1 -> 1.05 over the shot, about the centre) or {from, to, x, y, ease, d}
+  // A shot with no push gets a slow default drift (review 1: no frame holds still): 1.0 -> 1 + 1.2% per second (at most 4%) about
+  // shot.driftAt or the frame centre; push: false or drift: false keeps a shot locked off.
   function pushOf(shot, st) {
-    const p = shot.push; if (!p) return { z: 1, fx: W / 2, fy: H / 2 };
+    let p = shot.push;
+    if (p == null && shot.drift !== false) { const d = shot.end - shot.at, a = shot.driftAt || [W / 2, H / 2]; p = { from: 1, to: 1 + Math.min(0.04, 0.012 * d), x: a[0], y: a[1] }; }
+    if (!p) return { z: 1, fx: W / 2, fy: H / 2 };
     const o = typeof p === 'number' ? { to: p } : p; const d = o.d || (shot.end - shot.at);
     const z = lerp(o.from || 1, o.to || 1, seg(st, o.delay || 0, d, o.ease || 'inOutSine'));
     if (z < 1 && !shot._warnedPush) { shot._warnedPush = 1; warn(`${shot.seq.id}/${shot.name}: push below 1 shows the frame edge`); }

@@ -1346,6 +1346,7 @@
     g.save(); g.translate(DX.dx, 0); g.scale(DX.k, 1);
     if (back) torsoBack(F, t); else { torsoDetails(F, t); if (pose.straps) drawStraps(F, t, pose.straps, stance, LK); }
     if (ch.apron) apronDraw(F, t, pose, back);
+    chestPin(F, TX, DX, q3, back);   // Starts Next Monday review 1: anchors.chest, and opts.rosette pinned there
     g.restore();
     g.restore();
     if (pose.back && back) pose.back.forEach(pr => pr.k === 'pile' ? drawPile(F, pr, lean, T) : drawBackProp(F, pr, lean, T));   // seen from behind, what is carried on the back is in front
@@ -1398,6 +1399,7 @@
     if (F.pileTop) out.pileTop = F.pileTop;
     if (F.phoneAt) out.phone = F.phoneAt;   // the held phone's centre
     if (pose.frameEdge) out.frameEdge = wp(pose.frameEdge);   // lean_in: where a door frame's edge shows his head and shoulders
+    if (F.anch) for (const k in F.anch) if (out[k] == null) out[k] = F.anch[k];   // device px gathered while drawing (chest, placeAt)
     g.restore();
     return out;
   }
@@ -4484,6 +4486,200 @@
         opts = Object.assign({}, opts, { _snmHand: true, drawProp: (g2, J, F) => { if (o0.pose === 'juggle') juggleItems(g2, J, F, o0); if (o0.holding === 'suitcase') heldSuitcase(g2, J, F, o0, who); if (user) user(g2, J, F); } });
       }
       return figure1(g, who, opts);
+    };
+  }
+
+  // ================================================================ STARTS NEXT MONDAY, review 1 (2026-12): the hero acts
+  // New poses (any rig figure: hero, heroine, monday_you, the cast), all in opts, nothing else changes; old figures draw pixel-identically.
+  // World points (keysAt, screenAt, target, at) are in the caller's space, like x and y; an array [x, y] or a set anchor {x, y}.
+  //   type        seated at a desk, typing: both hands on the keys, the fingers striking. opts.k 0..1 = one loop of 8 keystrokes, the hands
+  //               taking turns (drive it as (t * 0.8) % 1 for steady typing); keysAt (where the keys are: the keyboard's top, e.g. the desk
+  //               set's keyboard anchor; default 176 px * s in front of the hips, at the height of the desk set's top), screenAt (the head
+  //               and eyes turn to it; default: ahead and a little down). Seated like 'sit' (seatAt / seat, facing toward the desk).
+  //   type_pause  the same seat: the near elbow on the desk, the chin on that hand, looking at the screen (screenAt); the far hand on the keys.
+  //   place       standing, bending to set something down: the near hand carries it to target (reach 0..1, eased: 0 = held at the waist,
+  //               1 = the object's base on the target). The lower the target, the deeper the bend (to the floor: knees bend too). The eyes
+  //               follow the target. anchors.placeAt = the held object's bottom centre (on the target at reach 1, if he can reach it).
+  //               opts.item: what is held: a function (g, x, y, s, info) drawing it in the caller's space with its bottom centre at (x, y)
+  //               and the figure's scale s (called in the hand layer: the fingers go over it), or a kit prop: 'notebook', 'notebook_open',
+  //               'trainers', 'shoebox'; opts.itemS (its scale against the figure, default 1); opts.grip [dx, dy] (the object's base from
+  //               the wrist, in figure px toward the facing side and down; default [24, 30]). Stand him about 200 px * s short of the target.
+  //   carry       an object held in front in both hands (also holding 'carry', over walk, stand...). opts.item, itemS as for place;
+  //               opts.carryW (half the gap between the hands, default 52). anchors.placeAt = the object's bottom centre.
+  //   react_beside standing beside a prop, turned a little toward it, looking at it: opts.at (the prop: the head and eyes follow it),
+  //               opts.mood 'amused' (default: arms folded, a hand at the chin, a chuckle; phase shakes the shoulders) | 'surprised' (leans
+  //               back, hands up open) | 'nod' (a slow approving nod; phase 0..1 = down and up).
+  //   present     an open palm toward a prop on the facing side (opts.at; default out to the side at waist height), the other hand relaxed;
+  //               phase lifts the palm a little. The hero's other gesture besides 'point'.
+  // opts.rosette: a HERO rosette pinned on the chest (a gold rosette, two ribbon tails, the word at 46 px * s * scale): true | a word |
+  //   a number 0..1 (pops in) | {text, k (0..1 pop), s (size, default 1)}. It sits on the torso, under the front arms and held things,
+  //   turns and leans with the torso, never on a back view. anchors.chest (every pose but the lying ones, which keep their own): the pin
+  //   point on the chest, for anything else pinned there.
+  // opts.look given as a point (a value beyond ±2) is read as lookAt. Expressions added: focus, ponder, approving.
+  Object.assign(EXPR, {
+    focus: { brows: { lift: -0.01, tilt: -0.03, arch: 0.14 }, eyes: { r: 1, pupil: 1 }, mouth: { k: 'smile', w: 0.15, c: 0.05 } },   // typing, intent
+    ponder: { browL: { lift: 0.02, tilt: 0.04, arch: 0.16 }, browR: { lift: 0.1, tilt: 0.02, arch: 0.32 }, eyes: { r: 1, pupil: 1 }, mouth: { k: 'flat', w: 0.1 } },   // chin on hand
+    approving: { brows: { lift: 0.06, tilt: 0.02, arch: 0.3 }, eyes: { r: 1, pupil: 1.05, lid: 0.14, lower: 0.12 }, mouth: { k: 'smile', w: 0.26, c: 0.12 }, cheeks: 1 },   // a slow nod
+  });
+  const ptOf = v => v == null ? null : Array.isArray(v) ? [+v[0], +v[1]] : (typeof v === 'object' && v.x != null ? [+v.x, +v.y] : null);
+  // a world point -> pelvis space for a pose whose pelvis sits py px (body units) above the feet (negative), facing included
+  const toPelvis = (o, w, py) => { const bs = o._bs || o.scale || 1, f = o.facing === -1 ? -1 : 1; return [(w[0] - (o.x || 0)) * f / bs, (w[1] - (o.y || 0)) / bs - py]; };
+  const sstep = e => { e = clamp(e, 0, 1); return e * e * (3 - 2 * e); };
+  // ---- typing hands: fingers curled over the keys; 'typ' at rest, 'typ<finger><level>' one finger lifted (level 0) to struck (level 4).
+  // Not enumerable, so POV.FEATURES.hands lists only 'typ'.
+  const TYP_REST = { f: [[10.5, 0.12, 27, 0.5], [3.5, 0.04, 29, 0.55], [-3.6, -0.04, 28, 0.55], [-10.6, -0.12, 24, 0.5]], t: [15, 11, 0.7, 21, 0.3] };
+  const TYP_LV = [0.1, 0.3, 0.55, 0.8, 1.05];
+  HANDS.typ = TYP_REST;
+  for (let i = 0; i < 4; i++) for (let l = 0; l < TYP_LV.length; l++) {
+    const f = TYP_REST.f.map(r => r.slice()); f[i][3] = TYP_LV[l]; if (l === 0) f[i][2] += 2;
+    Object.defineProperty(HANDS, 'typ' + i + l, { value: { f, t: TYP_REST.t }, enumerable: false });
+  }
+  // one loop of k = 8 keystrokes, the hands taking turns: [hand (1 near, 0 far), finger]; a stroke lifts the finger, strikes, settles
+  const TYP_SEQ = [[1, 1], [0, 2], [1, 2], [0, 1], [1, 0], [0, 3], [1, 3], [0, 0]];
+  function typeStroke(k) {
+    const u = (((k || 0) % 1) + 1) % 1 * TYP_SEQ.length, i = Math.floor(u) % TYP_SEQ.length, fr = u - Math.floor(u), [hand, fing] = TYP_SEQ[i];
+    const curl = fr < 0.35 ? lerp(0.55, 0.1, fr / 0.35) : fr < 0.6 ? lerp(0.1, 1.05, (fr - 0.35) / 0.25) : lerp(1.05, 0.55, (fr - 0.6) / 0.4);
+    let lv = 0, best = 9; TYP_LV.forEach((v, j) => { if (Math.abs(v - curl) < best) { best = Math.abs(v - curl); lv = j; } });
+    const press = fr >= 0.35 && fr < 0.85 ? Math.sin(PI * (fr - 0.35) / 0.5) : 0, lift = fr < 0.35 ? Math.sin(PI * fr / 0.35) : 0;
+    return { hand, hname: 'typ' + fing + lv, dy: 4 * press - 3 * lift };
+  }
+  // seated at a desk (the 'sit' side view), the torso three-quarter toward the desk, leaning in
+  function deskSeat(o) {
+    const p = POSES.sit(Object.assign({}, o, { view: 'side' })), py = p.pelvis.y;
+    const kw = ptOf(o.keysAt || o.keys), K = kw ? toPelvis(o, kw, py) : [176, -130];
+    return Object.assign(p, { torso3q: 0.75, lean: 0.11, K });
+  }
+  Object.assign(POSES, {
+    type: o => {
+      const p = deskSeat(o), K = p.K, st = typeStroke(o.k != null ? o.k : o.phase), lean = p.lean;
+      const dyR = st.hand === 1 ? st.dy : 0, dyL = st.hand === 0 ? st.dy : 0;
+      return Object.assign(p, { expr: 'focus', head: { turn: 0.6, nod: 0.1, tilt: -0.03 }, look: [0.95, 0.22],
+        armR: { ik: [K[0] - 12, K[1] - 22 + dyR], bend: 1, ul: 1, fl: 1, hand: st.hand === 1 ? st.hname : 'typ', flip: -1, hang: 1.05 + lean, hs: 1.05 },
+        armL: { ik: [K[0] + 30, K[1] - 30 + dyL], bend: 1, ul: 1, fl: 1, hand: st.hand === 0 ? st.hname : 'typ', flip: -1, hang: 1.05 + lean, hs: 1.05, z: 'back' } });
+    },
+    type_pause: o => {
+      const p = deskSeat(o), K = p.K, lean = p.lean, q3 = p.torso3q, tn = o.turn != null ? o.turn : 0.5, sink = 8;
+      // the elbow on the desk just short of the keys; the hand under the chin (tied to the head): bone lengths set so the elbow lands there
+      const tilt = 0.09, S = rot([RIG.sh[0] * (1 - 0.12 * q3) + q3 * 6, RIG.sh[1]], lean), hq = [8, 116];
+      const hk = rot([hq[0] + 33 * clamp(tn, -1, 1), RIG.headDy - RIG.neckY + sink + hq[1]], tilt), H = rot([q3 * 18 + hk[0], RIG.neckY + hk[1]], lean), E = [Math.max(S[0] + 40, K[0] - 52), K[1] + 4];
+      const cr = (H[0] - S[0]) * (E[1] - S[1]) - (H[1] - S[1]) * (E[0] - S[0]);
+      return Object.assign(p, { expr: 'ponder', head: { turn: tn, nod: 0.06, tilt, sink }, look: [0.95, 0.12],
+        armR: { hik: hq, hface: 1, bend: cr > 0 ? 1 : -1, ul: dist(S, E) / RIG.upper, fl: dist(E, H) / RIG.fore, hand: 'fist', flip: 1, hrot: 0.2, hs: 1.05 },
+        armL: { ik: [K[0] + 34, K[1] - 22], bend: 1, ul: 1, fl: 1, hand: 'typ', flip: -1, hang: 1.05 + lean, hs: 1.05, z: 'back' } });
+    },
+    // standing, setting an object down at a point (the hand carries it there as reach goes 0 -> 1)
+    place: o => {
+      const e = sstep(o.reach == null ? 1 : +o.reach), grip = ptOf(o.grip) || [24, 30];
+      const tw = ptOf(o.target || o.at || o.placeTo), bs = o._bs || o.scale || 1, f = o.facing === -1 ? -1 : 1;
+      // the target in feet space (y up negative): where the object's base goes; the wrist goes grip short of it
+      const T0 = tw ? [(tw[0] - (o.x || 0)) * f / bs, (tw[1] - (o.y || 0)) / bs] : [214, -300];
+      const hh = -(T0[1] - grip[1]);                                                         // the wrist's height above the floor at the end
+      const lean = e * clamp(0.14 + 0.62 * (440 - hh) / 420, 0.1, 0.78), drop = e * Math.max(0, 250 - hh) * 0.62;
+      // the pelvis sinks by drop (ground: true puts the feet on the floor for any shoe: o._flat = the flat shoe's longer shin)
+      const fl = o._flat || 0, py = RIG.pelvisY + drop, ankY = RIG.hipY + RIG.thigh + RIG.shin + fl - drop;
+      const leg = (ax, bend) => { const Hp = [0, RIG.hipY], A = [ax, ankY], [K] = ik2(Hp, A, RIG.thigh, RIG.shin + fl, bend, false); return [Hp, K, A]; };
+      const wrist0 = [62, -96], wrist1 = [T0[0] - grip[0], T0[1] - grip[1] - py];
+      const W = lerp2(wrist0, wrist1, e);
+      return { stance: 'side', ground: true, lean, torso3q: 0.55, expr: 'neutral', head: { turn: 0.35, nod: 0.12 + 0.3 * e, tilt: 0.03 },
+        legL: { pts: leg(46 + 34 * e, -1), foot: 0 }, legR: { pts: leg(-34 - 20 * e, -1), z: 'back', foot: 0 },
+        armR: { ik: W, bend: 1, ul: 1, fl: 1, hand: 'hold', flip: -1, hang: 0.55 + lean, hs: 1.05 },
+        armL: drop > 30 ? { ik: lerp2([10, 70], [70, 110 - drop * 0.4], clamp(drop / 120, 0, 1)), bend: -1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: 0.4, z: 'back' }
+          : { a: -0.08 + 0.3 * lean, e: 0.14, hand: 'relax', hs: 1.1, z: 'back' },
+        placeGrip: grip, placeHand: 'R' };
+    },
+    carry: o => Object.assign({ stance: 'front', head: { nod: 0.12 } }, STAND_LEGS, HOLD.carry({ stance: 'front' }, o)),
+    // standing by a prop, turned a little toward it (the facing side), looking at it (opts.at), in a mood
+    react_beside: o => {
+      const mood = o.mood || 'amused', ph = o.phase || 0;
+      if (mood === 'surprised') return Object.assign({ stance: 'front', ground: true, torso3q: 0.3, lean: -0.06, shoulders: 8, expr: 'surprised', head: { turn: 0.35, tilt: -0.05, sink: -4 }, look: [0.9, 0],
+        armL: { ik: [-128, -232], bend: 1, ul: 1, fl: 0.95, hand: 'open', flip: -1, hrot: -0.15 }, armR: { ik: [150, -246], bend: -1, ul: 1, fl: 0.95, hand: 'open', flip: 1, hrot: 0.15 },
+        legL: { a: -0.05, k: 0 }, legR: { a: 0.09, k: 0.06 } });
+      if (mood === 'nod') { const k = o.phase == null ? 0.6 : 0.5 - 0.5 * Math.cos(TAU * ph);
+        return Object.assign({ stance: 'front', torso3q: 0.3, expr: 'approving', head: { turn: 0.38, nod: 0.1 + 0.5 * k, sink: 9 * k, tilt: 0.03 }, look: [0.9, 0.3],
+          armL: { ik: [-70, -26], bend: 1, ul: 1, fl: 0.84, hand: 'fist', flip: 1, hrot: -0.9 }, armR: STAND_ARMR }, STAND_LEGS); }
+      const sh = 5 * Math.abs(Math.sin(TAU * ph * 2));   // amused: a chuckle in the shoulders
+      return Object.assign({ stance: 'front', torso3q: 0.3, shoulders: sh, expr: 'amused', head: { turn: 0.35, tilt: 0.07, sink: sh * 0.6 }, look: [0.9, 0.15],
+        armL: { ik: [44, -108], bend: 1, ul: 0.96, fl: 0.9, hand: 'flat', flip: 1, hrot: -1.2 }, armR: { hik: [24, 124], hface: 1, bend: 1, ul: 0.74, fl: 0.92, hand: 'chin', flip: -1, hrot: 0.1 },
+      }, STAND_LEGS);
+    },
+    // an open palm toward a prop on the facing side (opts.at), the other hand relaxed; phase lifts the palm a little
+    present: o => {
+      const b = 7 * Math.sin(TAU * (o.phase || 0)), tw = ptOf(o.at || o.target), S = [RIG.sh[0], RIG.sh[1]];
+      let ang = 1.2; if (tw) { const q = toPelvis(o, tw, RIG.pelvisY); ang = clamp(Math.atan2(q[0] - S[0], q[1] - S[1]), 0.55, 1.95); }
+      const W = along(S, ang, 198);
+      return Object.assign({ stance: 'front', torso3q: 0.22, expr: 'neutral', head: { turn: 0.18, tilt: 0.04 }, look: [0.55, 0.12], armL: STAND_ARML,
+        armR: { ik: [W[0], W[1] - b], bend: 1, ul: 0.96, fl: 0.96, hand: 'open', flip: 1, hrot: -1.3 + 0.35 * (ang - 1.2) } }, STAND_LEGS);
+    },
+  });
+  // carrying something in front in both hands (arms only, so it rides on walk, stand, run...): front stance, the hands at its sides;
+  // side stance (walking), both hands forward, the far one behind it
+  HOLD.carry = (p, o) => {
+    const hw = (o && o.carryW) || 52;
+    if (p.stance === 'side') return { armR: { ik: [100, -118], bend: 1, ul: 1, fl: 0.92, hand: 'hold', flip: -1, hang: 0.95 + (p.lean || 0), hs: 1.05 },
+      armL: { ik: [132, -128], bend: 1, ul: 1, fl: 0.98, hand: 'hold', flip: -1, hang: 1.05 + (p.lean || 0), hs: 1.05, z: 'back' }, placeGrip: [0, 22], placeHand: 'both', placeBack: true };
+    return { armL: { ik: [-hw, -112], bend: 1, ul: 1, fl: 0.8, hand: 'hold', flip: 1, hrot: -0.6, hs: 1.05 }, armR: { ik: [hw, -112], bend: -1, ul: 1, fl: 0.8, hand: 'hold', flip: -1, hrot: 0.6, hs: 1.05 },
+      placeGrip: [0, 22], placeHand: 'both' };
+  };
+  // ---- the held object (place, carry): its bottom centre from the hand(s); the caller's function or a kit prop, under the fingers
+  const ITEM = { notebook: (g, x, y, s, F) => PROPS.notebook(g, x, y - 52 * s, { s, closed: true, lw: F.lw * 0.9 * s, tint: F.tint }),
+    notebook_open: (g, x, y, s, F) => PROPS.notebook(g, x, y - 54 * s, { s, lw: F.lw * 0.9 * s, tint: F.tint }),
+    trainers: (g, x, y, s, F) => PROPS.trainers(g, x, y, { s: 0.62 * s, lw: F.lw * 0.9 * s * 0.62, tint: F.tint }),
+    shoebox: (g, x, y, s, F) => PROPS.shoebox(g, x, y, { s: 0.6 * s, lw: F.lw * 0.9 * s * 0.6, tint: F.tint }) };
+  function heldItem(g, J, F, o) {
+    const p = F.pose || {}, grip = p.placeGrip || [0, 0];
+    const base = p.placeHand === 'both' ? (p.placeBack ? [J.armR.Wr[0] + 14, J.armR.Wr[1] + grip[1]] : [(J.armL.Wr[0] + J.armR.Wr[0]) / 2, (J.armL.Wr[1] + J.armR.Wr[1]) / 2 + grip[1]])
+      : [J.armR.Wr[0] + grip[0], J.armR.Wr[1] + grip[1]];
+    const m = g.getTransform().transformPoint(new DOMPoint(base[0], base[1]));
+    F.anch = F.anch || {}; F.anch.placeAt = [m.x, m.y];
+    const it = o.item, s = o.itemS || 1; if (!it) return;
+    if (typeof it === 'function') {
+      const w = F.M0.inverse().transformPoint(m); g.save(); g.setTransform(F.M0);
+      try { it(g, w.x, w.y, (o._bs || o.scale || 1) * s, { facing: o.facing === -1 ? -1 : 1, reach: o.reach == null ? 1 : +o.reach, pose: o.pose }); } finally { g.restore(); }
+    } else if (ITEM[it]) ITEM[it](g, base[0], base[1], s, F);
+  }
+  // ---- the chest pin (torso detail space, called by figure()): anchors.chest, and the HERO rosette when asked
+  const ROS = { tailL: '#3A8594', tailR: '#F08A3E', points: '#E9B949', band: '#F4BF54', centre: '#FFF6DF', text: '#2F4F5E' };
+  function chestPin(F, TX, DX, q3, back) {
+    const g = F.g, pin = [8, -150], m = g.getTransform().transformPoint(new DOMPoint(pin[0], pin[1]));
+    F.anch = F.anch || {}; F.anch.chest = [m.x, m.y];
+    const ro = F.opts && F.opts.rosette; if (!ro || back) return;
+    const R = typeof ro === 'object' ? ro : typeof ro === 'number' ? { k: ro } : typeof ro === 'string' ? { text: ro } : {};
+    const k = R.k == null ? 1 : clamp(+R.k || 0, 0, 1.2); if (k <= 0) return;
+    const pop = k >= 1 ? 1 : 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2);   // ease out back
+    const s = (R.s || 1) * pop, f = F.opts.facing === -1 ? -1 : 1, lw = F.lw * 0.85, ld = F.ld, c = F.c, text = R.text == null ? 'HERO' : String(R.text);
+    g.save(); g.translate(pin[0], pin[1]); g.scale(f * lerp(1, 0.86, q3) / (TX.k * DX.k), 1); g.rotate((R.rot == null ? -0.06 : R.rot)); g.scale(s, s);
+    // two ribbon tails, notched
+    [[-1, ROS.tailL], [1, ROS.tailR]].forEach(([sd, col]) => { g.save(); g.translate(sd * 22, 30); g.rotate(sd * 0.2);
+      const tp = P([[-17, 0], [17, 0], [17, 96], [0, 82], [-17, 96]]); fs(g, tp, c(col), 0); g.save(); g.clip(tp); g.fillStyle = c(mix(col, '#000000', 0.14)); g.fillRect(6, 0, 14, 100); g.restore(); strokeP(g, tp, lw); g.restore(); });
+    // the pleated points, the gold band, the cream centre, the word
+    const pts = []; for (let i = 0; i < 36; i++) { const a = i / 36 * TAU, r = i % 2 ? 66 : 78; pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    fs(g, P(pts), c(ROS.points), lw);
+    fs(g, circ(0, 0, 64), c(ROS.band), ld); fs(g, circ(0, 0, 55), c(ROS.centre), ld);
+    g.save(); g.fillStyle = c(ROS.text); g.textAlign = 'center'; g.textBaseline = 'middle'; let px = 46; g.font = `900 ${px}px 'Nunito', 'Inter', 'DejaVu Sans', sans-serif`;
+    const tw = g.measureText(text).width, fit = 100; if (tw > fit) { const kx = Math.max(0.8, fit / tw); g.scale(kx, 1); if (tw * kx > fit) { px = Math.floor(px * fit / (tw * kx)); g.font = `900 ${px}px 'Nunito', 'Inter', 'DejaVu Sans', sans-serif`; } }
+    g.fillText(text, 0, 3); g.restore();
+    const tk = 0.75 + 0.25 * Math.sin((F.opts.t || 0) * 4); sparkle4(g, 50, -52, 15 * tk, '#FFFFFF', ld);
+    g.restore();
+  }
+  { // opts.look as a point; the new poses' world points (body scale, look targets) and the held object
+    const R1 = new Set(['type', 'type_pause', 'place', 'carry', 'react_beside', 'present']);
+    const isPt = v => { const p = Array.isArray(v) ? v : (v && typeof v === 'object' && v.x != null ? [v.x, v.y] : null); return !!p && (Math.abs(p[0]) > 2 || Math.abs(p[1]) > 2); };
+    const figure2 = figure;
+    figure = function (g, who, opts) {   // eslint-disable-line no-func-assign
+      if (!opts || opts._r1) return figure2(g, who, opts);
+      const pz = typeof opts.pose === 'string' ? opts.pose : null, hz = opts.holding, ptLook = isPt(opts.look), r1 = (pz && R1.has(pz)) || hz === 'carry';
+      if (!ptLook && !r1) return figure2(g, who, opts);
+      const o = Object.assign({}, opts, { _r1: true });
+      if (ptLook) { if (o.lookAt == null) o.lookAt = ptOf(o.look); o.look = null; }
+      if (r1) {
+        const bw = buildWho(who, o), sh = bw.ch && bw.ch.shoes; o._bs = (o.scale || 1) * ((bw.ch && bw.ch.h) || 1) * (bw.AG ? bw.AG.kb : 1); o._flat = sh && (sh.k === 'flat' || sh.low) ? 26 : 0;
+        const free = o.lookAt == null && o.look == null;
+        if (free && (pz === 'type' || pz === 'type_pause') && o.screenAt) o.lookAt = ptOf(o.screenAt);
+        if (free && pz === 'place' && (o.target || o.at || o.placeTo)) o.lookAt = ptOf(o.target || o.at || o.placeTo);
+        if (free && pz === 'react_beside' && o.at) o.lookAt = ptOf(o.at);
+        if (pz === 'place' || pz === 'carry' || hz === 'carry') { const user = o.drawProp; o.drawProp = (g2, J, F) => { heldItem(g2, J, F, o); if (user) user(g2, J, F); }; }
+      }
+      return figure2(g, who, o);
     };
   }
 

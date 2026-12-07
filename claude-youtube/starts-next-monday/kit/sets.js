@@ -175,6 +175,18 @@
      bigBlock {shrink | t, big, small}. typedLine {text, type | t}. heroBadge {text}. stepStone {label}. trap {snap | shut, bait}. dayPage
      {day, tag ('(not real)')}. labelTag {text ('LAZY'), cross}. (a | b: either key; the first is the engine's.)
      scales takes o.leftItem / o.rightItem (a notebook kind or a function (g, x, y)) on its pans.
+   Fix round (review 1; details by each piece):
+     arrivals  o.focusRow i + o.focus 0..1: the other rows sink under a dark veil, the row gets a gold rim. Returns px (the letters' font
+               size on screen) and focus {x, y, w, h, i, px, who, time, status, payoff (the time + status span)}.
+     arrivalsHall anchors boardClose (whole board, px 66), boardRow (row 0 fills the width, px 73), boardPayoff (MON + ARRIVED TUE only,
+               px 92), each with cam {x, y, zoom} in set coordinates: pass it as o.cam to push in on the wall board (o.board.focusRow 0).
+     desk      o.tod 'day' | 'sunset' (= 'evening') | 'night' (a string o.time too), o.todTo + o.todK (cross-fade), o.laptop 'open' | 'shut',
+               o.typeK, o.screen. Anchors keyboard, keysL, keysR, screen {w, h}, laptop, standDesk, standDoor. deskFront redraws the deck.
+     living    anchors clearL, clearR (floor clear at mess 1); o.table false also drops the table's boxes and dishes.
+     scales    returns floor, standL, standR {x, y, s, facing} and panL, panR (a figure stands beside it).
+     receiptLong lines 68 px (48 px capitals) on screen, the paper widens to its longest line; stepCard: a '\n' in the title splits the
+               rows, the title grows to 68 px on screen; dayPage: the tag is 68 px on screen (o.tagK pops it); videoGrid: the last
+               thumbnail is an open teal book (no red block with a white bar).
    Sheets: src/SHEET_sets.html, src/SHEET_cards.html (?only=N: one panel at full size) -> frames/sets_sheet.jpg, frames/sets_cards.jpg. */
 (function (global) {
   'use strict';
@@ -3643,6 +3655,9 @@
   // key labels (titles, amounts) at least MIN_KEY = 64 px (letters ~45 px tall at 1080p). If the caller's scale would make them smaller,
   // the whole card grows; text is never shrunk to fit: cards widen to their longest line instead. o.minText: 0 turns the growth off.
   const MIN_TEXT = 48, MIN_KEY = 64;
+  // (Starts Next Monday, fix round) the on-screen font size whose capitals are 48 px tall (Nunito Black caps ~0.705 em): the floor for
+  // the lines the review measured (the receipt, the step titles, dayPage's tag)
+  const CAP48 = 68;
   function devScale(g) { const m = g.getTransform ? g.getTransform() : null; return m ? Math.hypot(m.a, m.b) : 1; }
   function cardIn(g, o, defX, defY, minFont, keyFont) {
     const k = o.k == null ? 1 : o.k, kin = clamp(k), kout = clamp(k - 1);
@@ -5247,9 +5262,11 @@
   SETS.stepCard = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const n = Math.max(1, Math.min(9, Math.round(o.n || 1))), title = o.title == null ? (STEP_TITLES[n - 1] || '') : String(o.title), TF = 76;
-    const ws = title.split(' '), cut = ws.length >= 3 ? 2 : 1, rows = ws.length > 1 ? [ws.slice(0, cut).join(' '), ws.slice(cut).join(' ')] : [title];
-    const w = Math.max(540, ...rows.map(r => ycMeasure(g, r, TF, 1000) + 90)), h = 800, col = o.color || STEP_COLS[(n - 1) % 3];
-    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, TF, TF); if (!st) return null;
+    // rows: a '\n' in the title splits it there (STARTS NEXT MONDAY: 'SET UP\nTOMORROW'); otherwise two rows at the middle word
+    const ws = title.split(' '), cut = ws.length >= 3 ? 2 : 1, rows = /\n/.test(title) ? title.split('\n').map(r => r.trim()).filter(Boolean) : ws.length > 1 ? [ws.slice(0, cut).join(' '), ws.slice(cut).join(' ')] : [title];
+    const w = Math.max(540, ...rows.map(r => ycMeasure(g, r, TF, 1000) + 110)), h = 800, col = o.color || STEP_COLS[(n - 1) % 3];
+    // the title stays CAP48 (68) px on screen, letters 48 px tall (was 64): the card grows
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, TF, TF * MIN_KEY / CAP48); if (!st) return null;
     const x0 = -w / 2, y0 = -h / 2;
     if (o.lit) softEll(g, 0, 0, w * 0.75, h * 0.62, rgba(col, 0.6 * clamp(o.lit)));
     paperCard(g, x0, y0, w, h, { r: 40 });
@@ -7916,11 +7933,22 @@
         ry += P.ROWH;
       }
     });
+    // the focus (fix round): o.focusRow i, o.focus 0..1: the other rows sink under a dark veil, the row gets a gold rim (with its remark
+    // line when it is row 0 and o.reason is set), so a push-in on it reads as one line
+    const fRow = o.focusRow == null ? -1 : Math.round(o.focusRow), fk = fRow >= 0 && fRow < out.length ? clamp(o.focus == null ? 1 : o.focus) : 0;
+    if (fk > 0) {
+      const fr = out[fRow], fy0 = fr.y, fy1 = fr.y + P.ROWH * (fRow === 0 && reasonRow && o.reason ? 2 : 1), fx0 = x0 + 4, fw = w - 8;
+      clipDo(g, body, () => { g.beginPath(); g.rect(x0, y0 + P.HEAD, w, h - P.HEAD); g.rect(fx0, fy0, fw, fy1 - fy0); g.fillStyle = 'rgba(8,11,14,' + (0.62 * fk).toFixed(3) + ')'; g.fill('evenodd'); });
+      g.save(); g.globalAlpha *= fk; rrP(g, fx0 + 2, fy0 + 1, fw - 4, fy1 - fy0 - 2, 16); g.lineWidth = 16; g.strokeStyle = 'rgba(255,201,77,0.28)'; g.stroke(); g.lineWidth = 6; g.strokeStyle = P.gold; g.stroke(); g.restore();
+    }
     g.restore();
     // caller-space rects (the board was drawn in its own transform)
     const R = (cell) => { g.save(); g.translate(cx, cy); g.scale(sc, sc); g.translate(0, -h / 2 - drop); g.rotate(o.rot == null ? swing : o.rot + swing); g.translate(0, h / 2); const rr = rectToCaller(g, M0, cell[0], cell[1], cell[2], P.TH); g.restore(); return rr; };
     const rowsOut = out.map(r => { const who = R(r.who), tim = R(r.time), sta = R(r.status); return { x: who.x, y: who.y, w: sta.x + sta.w - who.x, h: who.h, who, time: tim, status: sta }; });
-    return { x: cx - w / 2 * sc, y: cy - h / 2 * sc - drop * sc, w: w * sc, h: h * sc, rows: rowsOut, reason: out.reason ? R(out.reason) : null, grow };
+    // the focus row's rect, its letters' size on screen (px: the font size; cap height ~0.7 of it) and the time+status span (the payoff)
+    const px = P.F * sc * devScale(g), fi = o.focusRow == null ? 0 : Math.max(0, Math.min(rowsOut.length - 1, Math.round(o.focusRow))), fo = rowsOut[fi];
+    const focus = fo ? Object.assign({}, fo, { i: fi, px, payoff: { x: fo.time.x, y: fo.time.y, w: fo.status.x + fo.status.w - fo.time.x, h: fo.time.h } }) : null;
+    return { x: cx - w / 2 * sc, y: cy - h / 2 * sc - drop * sc, w: w * sc, h: h * sc, rows: rowsOut, reason: out.reason ? R(out.reason) : null, grow, px, focus };
   };
 
   // ---------------------------------------------------------------- PROPS this video's sets and cards share
@@ -8120,11 +8148,22 @@
       g.beginPath(); for (let i = 0; i < 24; i++) { const a = i * 0.5, rr = r * 0.85 * (1 - i / 26); g.lineTo(960 + hw - r * 0.6 + Math.cos(a) * rr * 0.55, yf - r + Math.sin(a) * rr * 0.95); } g.lineWidth = 2.4; g.strokeStyle = rgba(INK, 0.6); g.stroke();
     }
   }
-  function ahAnchors() {
+  function ahAnchors(o) {
     const A = { door: { x: 960, y: 700, s: ahS(700) }, carpet: { x: 960, y: 860, s: ahS(860) }, near: { x: 960, y: 1000, s: ahS(1000) },
       left: { x: 470, y: 980, s: ahS(980) }, right: { x: 1600, y: 1010, s: ahS(1010) }, center: { x: 960, y: 1000, s: ahS(1000) },
       table: { x: (AH.table.x0 + AH.table.x1) / 2, y: 626, s: 0.8 }, board: { x: AH.board.x, y: AH.board.y, s: AH.board.s } };
     for (let i = 0; i < 5; i++) A['item' + (i + 1)] = { x: ahItemX(i), y: 626, s: 0.8 };
+    // the push-in on the wall board (fix round): anchors.boardClose / boardRow / boardPayoff carry cam {x, y, zoom} (SET coordinates: pass
+    // it as o.cam) and px (the letters' font size on screen there; capitals are 0.7 of it). boardClose: the whole board fills the frame
+    // (px 66); boardRow: row 0 fills the width, MONDAY YOU to the status, the header above (px 73, capitals 51 px); boardPayoff: row 0's
+    // time and status cells only (MON struck, ARRIVED TUE; px 92, capitals 65 px). They follow the board's rows (o.board.rows, reasonRow,
+    // scaleK); pair with o.board.focusRow 0 (the other rows sink).
+    const bo = (o && o.board) || {}, bs = AH.board.s * (bo.scaleK || 1), nR = (bo.rows || ARR_ROWS).length + (bo.reasonRow !== false ? 1 : 0);
+    const bw = 1740, bh = ARR.HEAD + 22 + nR * ARR.ROWH + 16, r0y = AH.board.y + bs * (-bh / 2 + ARR.HEAD + 22 + ARR.ROWH / 2);
+    const cam = (x, y, z) => ({ x, y, s: bs, zoom: z, px: ARR.F * bs * z, cam: { x, y: Math.max(540 / z, y), zoom: z } });
+    A.boardClose = cam(AH.board.x, AH.board.y, 1800 / (bw * bs));
+    A.boardRow = cam(AH.board.x, r0y, 1920 / ((bw - 40) * bs));
+    A.boardPayoff = cam(AH.board.x + bs * (-bw / 2 + 632 + 539), r0y, 92 / (ARR.F * bs));
     return A;
   }
   SETS.arrivalsHall = function (g, o) {
@@ -8153,12 +8192,12 @@
       if (dim > 0) { g2.save(); g2.fillStyle = 'rgba(40,24,40,' + (0.55 * dim).toFixed(3) + ')'; g2.beginPath(); g2.rect(0, 0, W, H); if (sp && sp.k > 0) { const sy = sp.y || 1000; conePath(g2, sp.x == null ? 960 : sp.x, sy, (sp.r || 230) * ahS(sy), true); } g2.fill('evenodd'); g2.restore(); }
       if (sp && sp.k > 0) spotCone(g2, sp.x == null ? 960 : sp.x, sp.y || 1000, (sp.r || 230) * ahS(sp.y || 1000), clamp(sp.k));
     });
-    return result(xf, ahAnchors(), 1000, AH.FY, { tint: o.dim > 0.3 ? mix('#FFFFFF', '#9A8AA8', clamp(o.dim)) : null });
+    return result(xf, ahAnchors(o), 1000, AH.FY, { tint: o.dim > 0.3 ? mix('#FFFFFF', '#9A8AA8', clamp(o.dim)) : null });
   };
   SETS.arrivalsHallFront = function (g, o) {
     o = o || {}; const xf = camXf(o.cam);
     blit(g, xf, layer('arrivalsHallFront', devRes(g, xf), (lg) => ahRopes(lg, true)), null, { x: 380, y: 760, w: 1160, h: 320 });
-    return result(xf, ahAnchors(), 1000, AH.FY);
+    return result(xf, ahAnchors(o), 1000, AH.FY);
   };
   // a spotlight from above onto a floor point (x, y), pool radius r, k 0..1 (screen-lit; draws in the current transform)
   function conePath(g, x, y, r, add) {   // a light cone from the top edge to an elliptical pool at (x, y)
@@ -8337,9 +8376,56 @@
   // left), stand (beside the desk), desk, notebook, lamp, window, door (standing at the door), shoes (on the mat), left, center, right.
   // Figure scale at floor y: s = (y - 400) / 565. SETS.deskFront(g, o): o.parts ['desk'] draws the desk and what is on it again, over a
   // sitter's knees (with the same o.notebook).
-  const DK = { FY: 792, x0: 500, x1: 1010, ty: 610, th: 28, door: { x0: 1440, x1: 1720, top: 196 } };
+  // Fix round: o.tod 'day' | 'sunset' (= 'evening') | 'night' (a string o.time works too: 'day', 'sunset', 'night'); 'day' is the
+  // flat's morning colours, a blue sky, the lamp off. o.todTo + o.todK 0..1 cross-fade to another time (sunset into night over a shot).
+  // o.laptop 'open' | 'shut' | true (= open): a laptop on the desk turned toward the sitter, its lid at the sitter's eye line; o.typeK 0..1
+  // types a line onto its screen (a bar grows, the cursor blinks with o.time; no small text: the words go on SETS.typedLine), o.screen
+  // 'doc' (default) | 'blank'. With the laptop the open notebook moves to its left. Anchors added: keyboard (both hands, an IK target for a
+  // sitter at seat), keysL / keysR (one hand each), screen {x, y, w, h} (the look target), laptop, standDesk (standing in front of the
+  // desk, facing left: putting the notebook down), standDoor (by the mat, facing right: setting the shoes down). deskFront redraws the
+  // laptop's deck (not the lid) so typing hands sit on the keys; o.parts ['desk', 'laptop'] redraws the whole laptop.
+  const DK = { FY: 792, x0: 500, x1: 1010, ty: 610, th: 28, door: { x0: 1440, x1: 1720, top: 196 },
+    lap: { hx0: 826, hx1: 946, by: 598, topL: 458, topR: 432, fx0: 868, fx1: 1004, fy: 606 } };
   const dkS = (y) => (y - 400) / 565;
-  function dkPal(tod) { return LIV_PAL[tod === 'evening' ? 'evening' : 'night']; }
+  function dkTod(o, to) {
+    const v = String((to ? o.todTo : (o.tod || (typeof o.time === 'string' ? o.time : ''))) || '');
+    return v === 'day' || v === 'morning' ? 'day' : v === 'evening' || v === 'sunset' || v === 'dusk' ? 'evening' : 'night';
+  }
+  function dkPal(tod) { return LIV_PAL[tod === 'evening' ? 'evening' : tod === 'day' ? 'morning' : 'night']; }
+  // the laptop: the lid (o.part 'lid'), the deck ('deck') or both, at DK.lap. Its screen faces the sitter at the right, cheated toward us.
+  function dkLaptop(g, o, tod, part) {
+    const L = DK.lap, shut = o.laptop === 'shut', time = typeof o.time === 'number' ? o.time : 0, night = tod === 'night';
+    const tn = night ? '#B2A6C8' : tod === 'evening' ? '#EBDCDF' : null, body = mulCol('#C9CED3', tn), bodySh = mulCol('#AEB5BB', tn), edge = mulCol('#8E969C', tn);
+    if (part !== 'deck' && !shut) {
+      // the lid's back edge (a sliver at the left), then the lid, the screen
+      polyP(g, [L.hx0 - 12, L.topL + 6, L.hx0, L.topL, L.hx0 + 4, L.by, L.hx0 - 8, L.by + 2]); paint(g, bodySh, LW.small);
+      shape(g, () => polyP(g, [L.hx0, L.by, L.hx1, L.by, L.hx1 + 10, L.topR, L.hx0, L.topL]), body, LW.small, bodySh, () => polyP(g, [L.hx0, L.by - 10, L.hx1, L.by - 10, L.hx1, L.by, L.hx0, L.by]));
+      const S = [L.hx0 + 10, L.by - 14, L.hx1 - 8, L.by - 14, L.hx1 + 1, L.topR + 12, L.hx0 + 10, L.topL + 12];
+      const glow = night ? '#DDF1F8' : '#EEF7F6';
+      if (night) softFill(g, 30, 'rgba(190,232,255,0.38)', () => ellP(g, (L.hx0 + L.hx1) / 2 + 40, (L.topR + L.by) / 2, 130, 110), 'screen');
+      clipDo(g, () => polyP(g, S), () => {
+        polyP(g, S); g.fillStyle = glow; g.fill();
+        if (o.screen === 'blank') return;
+        // an affine frame on the screen: origin top-left, u along the bottom edge, v down the left edge
+        g.save(); g.transform((S[4] - S[6]) / 100, (S[5] - S[7]) / 100, (S[0] - S[6]) / 100, (S[1] - S[7]) / 100, S[6], S[7]);
+        rectP(g, 0, 0, 100, 12); g.fillStyle = X.teal; g.fill();
+        for (const [yy, ww] of [[30, 70], [44, 82], [58, 54]]) { rrP(g, 10, yy, ww, 6, 3); g.fillStyle = '#C3CBD0'; g.fill(); }
+        const k = clamp(o.typeK == null ? 0 : o.typeK), tw = 78 * k;
+        if (tw > 0.5) { rrP(g, 10, 74, tw, 9, 4); g.fillStyle = NM.navy; g.fill(); }
+        if (Math.sin(time * TAU * 1.6) > -0.2 || (k > 0 && k < 1)) { rectP(g, 12 + tw, 71, 3, 15); g.fillStyle = NM.navy; g.fill(); }
+        g.restore();
+        polyP(g, [S[0] + 18, S[1], S[0] + 48, S[1], S[6] + 70, S[7], S[6] + 40, S[7]]); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill();
+      });
+      polyP(g, S); paint(g, null, LW.detail);
+    }
+    if (part !== 'lid') {
+      // the deck lying on the desk top, reaching toward the sitter; a hint of keys; shut: the lid lies on it
+      shape(g, () => polyP(g, [L.hx0, L.by, L.hx1, L.by, L.fx1, L.fy, L.fx0, L.fy]), body, LW.small, bodySh, () => polyP(g, [L.hx0 + 30, L.by, L.hx1, L.by, L.fx1, L.fy, L.fx0 + 30, L.fy]));
+      if (!shut) { g.strokeStyle = edge; g.lineWidth = 2.2; g.beginPath(); for (let i = 0; i < 5; i++) { const u = 0.18 + i * 0.15; g.moveTo(lerp(L.hx0, L.fx0, u) + 20, lerp(L.by, L.fy, u)); g.lineTo(lerp(L.hx1, L.fx1, u) - 30, lerp(L.by, L.fy, u)); } g.stroke(); }
+      shape(g, () => polyP(g, [L.fx0, L.fy, L.fx1, L.fy, L.fx1, L.fy + 5, L.fx0, L.fy + 5]), bodySh, LW.detail);
+      if (shut) { shape(g, () => polyP(g, [L.hx0 - 4, L.by - 6, L.hx1 + 2, L.by - 6, L.fx1 + 4, L.fy - 4, L.fx0 - 2, L.fy - 4]), body, LW.small); ellP(g, (L.hx0 + L.fx1) / 2, (L.by + L.fy) / 2 - 5, 8, 2.5); paint(g, '#FFFFFF', 0); }
+    }
+  }
   function dkDesk(g, P, tod, mask) {
     const { x0, x1, ty, th } = DK, wood = P.tableTop, woodSh = P.table, legC = P.tableSh;
     if (!mask) softEll(g, (x0 + x1) / 2, 934, (x1 - x0) * 0.58, 20, rgba(P.floorSh, 0.8));
@@ -8357,7 +8443,7 @@
     shape(g, () => rrP(g, 690, ty - 56, 46, 50, [4, 4, 12, 12]), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, 722, ty - 56, 14, 50));
     g.beginPath(); g.arc(738, ty - 32, 13, -1.3, 1.3); g.lineWidth = 7 + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7; g.strokeStyle = '#FFF8EC'; g.stroke();
     // the anglepoise lamp: base, two arms, a cone head tipped at the desk
-    const lit = tod !== 'evening', bx = 566, by = ty - 6, ex = 548, ey = 448, hx = 650, hy = 404;
+    const lit = tod === 'night', bx = 566, by = ty - 6, ex = 548, ey = 448, hx = 650, hy = 404;
     shape(g, () => ellP(g, bx, by - 4, 42, 11), X.teal, LW.small, '#2F7280', () => rectP(g, bx - 44, by - 2, 88, 12));
     g.beginPath(); g.moveTo(bx, by - 10); g.lineTo(ex, ey); g.lineTo(hx, hy); g.lineWidth = 10 + LW.small * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 10; g.strokeStyle = X.teal; g.stroke();
     ellP(g, ex, ey, 10, 10); paint(g, X.teal, LW.detail);
@@ -8368,12 +8454,12 @@
     g.restore();
     ellP(g, hx, hy - 2, 11, 11); paint(g, X.teal, LW.detail);
   }
-  function dkStatic(g, o) {
-    const tod = o.tod === 'evening' ? 'evening' : 'night', P = dkPal(tod), FY = DK.FY, D = DK.door;
+  function dkStatic(g, o, tod) {
+    tod = tod || dkTod(o); const P = dkPal(tod), FY = DK.FY, D = DK.door;
     rectP(g, 0, 0, W, FY); paint(g, P.wall, 0);
     planks(g, FY, P.floor, P.floorSh);
     // window and curtains
-    windowBox(g, 96, 150, 320, 390, { frame: P.winFrame, sky: tod === 'evening' ? 'evening' : 'night', seed: 9, ink: '#5E3A2A', t: 22, mull: 18 });
+    windowBox(g, 96, 150, 320, 390, { frame: P.winFrame, sky: tod === 'evening' ? 'evening' : tod === 'day' ? 'day' : 'night', seed: 9, ink: '#5E3A2A', t: 22, mull: 18 });
     curtain(g, 0, 112, 104, 470, P, false); curtain(g, 410, 112, 104, 470, P, true);
     shape(g, () => rrP(g, -20, 104, 560, 12, 6), P.rod, LW.detail);
     // the shelf with books and a little plant
@@ -8389,7 +8475,7 @@
     for (const [yy, hh] of [[D.top + 40, 210], [D.top + 290, 250]]) { rrP(g, D.x0 + 40, yy, D.x1 - D.x0 - 90, hh, 8); paint(g, null, LW.detail); }
     shape(g, () => rrP(g, D.x0 + 22, 480, 18, 70, 6), '#C9B07A', LW.detail); shape(g, () => rrP(g, D.x0 + 22, 500, 56, 14, 7), '#D9C38E', LW.detail);
     shape(g, () => rrP(g, 1360, 470, 34, 52, 6), '#FFF8EC', LW.detail); line(g, 1377, 484, 1377, 506, 4);
-    clock(g, 1808, 360, 62, tod === 'evening' ? '6:40' : '10:10', rgba(P.wallSh, 0.9));
+    clock(g, 1808, 360, 62, tod === 'evening' ? '6:40' : tod === 'day' ? '2:50' : '10:10', rgba(P.wallSh, 0.9));
     rectP(g, 0, FY - 18, D.x0 - 30, 18); paint(g, P.base, LW.detail); rectP(g, D.x1 + 30, FY - 18, W, 18); paint(g, P.base, LW.detail);
     wallBand(g, P.wall, P.wallSh, [0, 0, W, FY], [-20, 120, 600, 40, 1300, 40, W + 20, 120]);
     line(g, 0, FY, W, FY, LW.arch);
@@ -8405,12 +8491,17 @@
       overlay(g, 'multiply', () => { const gr = g.createRadialGradient(lx, ly, 60, lx, ly, 1200); gr.addColorStop(0, '#FFF0D8'); gr.addColorStop(0.3, '#C9AEBB'); gr.addColorStop(0.65, '#8E86AC'); gr.addColorStop(1, '#6C6A98'); g.fillStyle = gr; g.fillRect(0, 0, W, H); });
       softFill(g, 40, 'rgba(255,200,120,0.35)', () => ellP(g, 800, 610, 360, 180), 'screen');
       softFill(g, 14, 'rgba(255,226,160,0.4)', () => ellP(g, 820, 600, 200, 26), 'screen');
+    } else if (tod === 'day') {
+      // daylight from the window: a pale shaft across the floor and the wall
+      softFill(g, 30, 'rgba(255,250,228,0.32)', () => polyP(g, [104, 540, 420, 540, 900, FY + 200, 300, FY + 200]), 'screen');
+      softFill(g, 24, 'rgba(255,250,228,0.22)', () => polyP(g, [420, 160, 520, 160, 720, 520, 600, 560]), 'screen');
     }
   }
+  function dkNotebookX(o) { return o.laptop ? (o.notebook === 'shut' ? 770 : 700) : 850; }
   function dkNotebook(g, o) {
-    if (!o.notebook) return;
-    if (o.notebook === 'shut') notebookProp(g, 850, DK.ty - 2, 0.5, { kind: 'new', stand: false });
-    else notebookProp(g, 850, DK.ty - 4, 0.58, { open: true, text: o.sentence, lines: o.lines, kind: o.notebookKind });
+    if (!o.notebook) return; const nx = dkNotebookX(o);
+    if (o.notebook === 'shut') notebookProp(g, nx, DK.ty - 2, 0.5, { kind: 'new', stand: false });
+    else notebookProp(g, nx, DK.ty - 4, 0.58, { open: true, text: o.sentence, lines: o.lines, kind: o.notebookKind });
   }
   function dkShoes(g, k) {
     if (!(k > 0)) return; const e = easeOutBack(clamp(k)), y = DK.FY + 40, s = dkS(y) * 0.8;
@@ -8424,33 +8515,45 @@
     }
     g.restore();
   }
-  function dkAnchors() {
-    const D = DK.door;
-    return {
-      seat: { x: 1100, y: 760, s: 1 }, stand: { x: 1200, y: 980, s: dkS(980) }, desk: { x: 780, y: DK.ty, s: 1 }, notebook: { x: 840, y: DK.ty - 2, s: 1 },
+  function dkAnchors(o) {
+    const D = DK.door, L = DK.lap, lap = !!(o && o.laptop), nx = dkNotebookX(o || {}) - 10;
+    const A = {
+      seat: { x: 1100, y: 760, s: 1 }, stand: { x: 1200, y: 980, s: dkS(980) }, desk: { x: 780, y: DK.ty, s: 1 }, notebook: { x: nx, y: DK.ty - 2, s: 1 },
       lamp: { x: 650, y: 404, s: 1 }, window: { x: 256, y: 345, s: 1 }, door: { x: (D.x0 + D.x1) / 2, y: DK.FY + 10, s: dkS(DK.FY + 10) },
       shoes: { x: 1580, y: DK.FY + 40, s: dkS(DK.FY + 40) }, left: { x: 300, y: 990, s: dkS(990) }, center: { x: 960, y: 990, s: dkS(990) }, right: { x: 1560, y: 1000, s: dkS(1000) },
+      // fix round: the sitter's hands, the look target, standing spots to put things down
+      keyboard: { x: 950, y: 594, s: 1, on: lap }, keysL: { x: 918, y: 596, s: 1 }, keysR: { x: 978, y: 598, s: 1 },
+      screen: { x: (L.hx0 + L.hx1) / 2 + 4, y: (L.topL + L.topR) / 2 + (L.by - (L.topL + L.topR) / 2) / 2, w: L.hx1 - L.hx0, h: L.by - L.topR, s: 1, on: lap },
+      laptop: { x: (L.hx0 + L.fx1) / 2, y: L.fy, s: 1, on: lap },
+      standDesk: { x: 930, y: 985, s: dkS(985), facing: -1 }, standDoor: { x: 1400, y: 900, s: dkS(900), facing: 1 },
     };
+    return A;
   }
+  function dkLayer(g, xf, tod, o) { return layer('desk|' + tod, devRes(g, xf), (lg) => dkStatic(lg, o, tod)); }
   SETS.desk = function (g, o) {
-    o = o || {}; const xf = camXf(o.cam), tod = o.tod === 'evening' ? 'evening' : 'night';
-    blit(g, xf, layer('desk|' + tod, devRes(g, xf), (lg) => dkStatic(lg, o)));
-    if (o.notebook || o.shoes > 0) live(g, xf, (g2) => { dkNotebook(g2, o); dkShoes(g2, o.shoes === true ? 1 : o.shoes); });
-    return result(xf, dkAnchors(), 990, DK.FY, { tint: tod === 'night' ? '#B2A6C8' : dkPal(tod).tint });
+    o = o || {}; const xf = camXf(o.cam), tod = dkTod(o), tod2 = o.todTo ? dkTod(o, true) : null, k2 = tod2 && tod2 !== tod ? clamp(o.todK || 0) : 0;
+    blit(g, xf, dkLayer(g, xf, tod, o));
+    if (k2 > 0) blit(g, xf, dkLayer(g, xf, tod2, o), k2);
+    const now = k2 >= 0.5 ? tod2 : tod;
+    if (o.notebook || o.shoes > 0 || o.laptop) live(g, xf, (g2) => { if (o.laptop) dkLaptop(g2, o, now); dkNotebook(g2, o); dkShoes(g2, o.shoes === true ? 1 : o.shoes); });
+    return result(xf, dkAnchors(o), 990, DK.FY, { tint: now === 'night' ? '#B2A6C8' : dkPal(now).tint, tod: now });
   };
   SETS.deskFront = function (g, o) {
-    o = o || {}; const xf = camXf(o.cam), tod = o.tod === 'evening' ? 'evening' : 'night';
-    if ((o.parts || []).includes('desk')) {
+    o = o || {}; const xf = camXf(o.cam), tod = dkTod(o), tod2 = o.todTo ? dkTod(o, true) : null, k2 = tod2 && tod2 !== tod ? clamp(o.todK || 0) : 0, parts = o.parts || [];
+    if (parts.includes('desk')) {
       // the whole room drawn (so the night grade matches), then kept only where the desk and its things are
-      blit(g, xf, layer('deskFront|' + tod, devRes(g, xf), (lg) => {
-        dkStatic(lg, Object.assign({}, o, { tod }));
+      const front = (td) => layer('deskFront|' + td, devRes(g, xf), (lg) => {
+        dkStatic(lg, o, td);
         const M = lg.getTransform(), mc = mkCanvas(lg.canvas.width, lg.canvas.height), mg = mc.getContext('2d');
-        mg.setTransform(M); mg.lineJoin = 'round'; mg.lineCap = 'round'; dkDesk(mg, dkPal(tod), tod, true);
+        mg.setTransform(M); mg.lineJoin = 'round'; mg.lineCap = 'round'; dkDesk(mg, dkPal(td), td, true);
         lg.save(); lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalCompositeOperation = 'destination-in'; lg.drawImage(mc, 0, 0); lg.restore();
-      }), null, { x: 480, y: 330, w: 560, h: 640 });
-      if (o.notebook) live(g, xf, (g2) => dkNotebook(g2, o));
+      });
+      blit(g, xf, front(tod), null, { x: 480, y: 330, w: 560, h: 640 });
+      if (k2 > 0) blit(g, xf, front(tod2), k2, { x: 480, y: 330, w: 560, h: 640 });
+      const now = k2 >= 0.5 ? tod2 : tod;
+      if (o.notebook || o.laptop) live(g, xf, (g2) => { if (o.laptop) dkLaptop(g2, o, now, parts.includes('laptop') ? null : 'deck'); dkNotebook(g2, o); });
     }
-    return result(xf, dkAnchors(), 990, DK.FY);
+    return result(xf, dkAnchors(o), 990, DK.FY);
   };
 
   // ---------------------------------------------------------------- the week calendar (the living room's wall slot, and SETS.weekCalendar)
@@ -8568,10 +8671,13 @@
       const sk = clamp(o.sparkle), spots = [[470, 230, 40], [610, 380, 28], [1300, 846, 34], [880, 850, 26], [1500, 1030, 34], [1110, 560, 26], [330, 960, 30], [1700, 760, 36], [180, 330, 26]];
       spots.forEach(([sx, sy, r], i) => { const e = clamp(sk * 1.6 - i * 0.08), tw = 0.65 + 0.35 * Math.sin(time * 5 + i * 1.9); if (e > 0) { softEll(g, sx, sy, r * 1.6 * e, r * 1.6 * e, 'rgba(255,250,225,' + (0.55 * e).toFixed(3) + ')'); sparkle(g, sx, sy, r * e * tw * 1.22, '#F4BF54', time + i); sparkle(g, sx, sy, r * e * tw, '#FFFBEA', time + i); } });
     }
-    livTable(g, o, P);
+    if (o.table !== false) livTable(g, o, P);   // (fix round: no coffee table, no boxes floating where it was)
   }
   function livCalAnchors(r) {
     const A = { calendar: { x: LV_CAL.x + LV_CAL.w / 2, y: LV_CAL.y + LV_CAL.h / 2, s: 1, w: LV_CAL.w, h: LV_CAL.h } };
+    // fix round: standing spots whose floor stays clear at mess 1 (left stands on the laundry heap and right on the charger then):
+    // clearL (in front of the floor lamp, facing right), clearR (by the door, facing left); with o.table false, center is clear too
+    A.clearL = { x: 175, y: 1012, s: 1.03, facing: 1 }; A.clearR = { x: 1700, y: 1000, s: 1.02, facing: -1 };
     const head = LV_CAL.h * 0.16, pad = LV_CAL.w * 0.05, cw = (LV_CAL.w - pad * 3) / 2, ch = (LV_CAL.h - head - pad * 5) / 4;
     A.calendarMON = { x: LV_CAL.x + pad + cw / 2, y: LV_CAL.y + head + pad + ch / 2, s: 1 }; A.calendarTUE = { x: LV_CAL.x + pad * 2 + cw * 1.5, y: A.calendarMON.y, s: 1 };
     for (const k in A) { r.anchorsSet[k] = A[k]; const p = r.toScreen(A[k].x, A[k].y); r.anchors[k] = Object.assign({}, A[k], { x: p.x, y: p.y, s: A[k].s * r.zoom }); }
@@ -8836,7 +8942,13 @@
       else if (kind === 'cup') { rrP(g, cx - h * 0.16, cy - h * 0.24, h * 0.32, h * 0.5, 8); paint(g, '#BFE3F0', 4); rectP(g, cx - h * 0.14, cy - h * 0.05, h * 0.28, h * 0.28); paint(g, '#7FC4C9', 0); }
       else if (kind === 'five') { g.save(); g.font = font(1000, h * 0.6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = INK; g.strokeText('5', cx, cy + 6); g.fillStyle = '#F08A3E'; g.fillText('5', cx, cy + 6); g.restore(); }
       else if (kind === 'run') { ellP(g, cx + 10, cy - h * 0.24, h * 0.1, h * 0.1); paint(g, '#E9C29A', 3); line(g, cx + 6, cy - h * 0.12, cx - 6, cy + h * 0.14, 10, '#3A8594'); line(g, cx - 6, cy + h * 0.14, cx - 30, cy + h * 0.36, 8, '#2F4F5E'); line(g, cx - 6, cy + h * 0.14, cx + 24, cy + h * 0.34, 8, '#2F4F5E'); line(g, cx + 4, cy - h * 0.06, cx + 34, cy + h * 0.04, 7, '#3A8594'); line(g, cx + 4, cy - h * 0.06, cx - 26, cy - h * 0.02, 7, '#3A8594'); }
-      else if (kind === 'book') { rrP(g, cx - h * 0.3, cy - h * 0.26, h * 0.6, h * 0.52, 6); paint(g, '#E5534B', 4); rectP(g, cx - h * 0.1, cy - h * 0.12, h * 0.3, h * 0.1); paint(g, '#FFF8EC', 0); }
+      else if (kind === 'book') {   // an open book (fix round: was a red block with a white bar, too close to a famous play button)
+        const bw = h * 0.42, bt = cy - h * 0.22, bb = cy + h * 0.28;
+        g.beginPath(); g.moveTo(cx - bw - 8, bt + 10); g.lineTo(cx + bw + 8, bt + 10); g.lineTo(cx + bw + 8, bb + 8); g.lineTo(cx - bw - 8, bb + 8); g.closePath(); paint(g, X.teal, 4);
+        for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(cx, bt + 8); g.quadraticCurveTo(cx + sd * bw * 0.5, bt - 6, cx + sd * bw, bt); g.lineTo(cx + sd * bw, bb); g.quadraticCurveTo(cx + sd * bw * 0.5, bb - 10, cx, bb + 4); g.closePath(); paint(g, '#FFFDF5', 4);
+          for (let i = 0; i < 3; i++) { const ly = bt + 22 + i * 16; g.beginPath(); g.moveTo(cx + sd * 12, ly + 4); g.quadraticCurveTo(cx + sd * bw * 0.5, ly - 6, cx + sd * (bw - 10), ly); g.lineWidth = 4; g.strokeStyle = '#BFD8EE'; g.stroke(); } }
+        line(g, cx, bt + 8, cx, bb + 4, 4); polyP(g, [cx + bw * 0.55, bt - 2, cx + bw * 0.72, bt, cx + bw * 0.72, bt + 44, cx + bw * 0.635, bt + 34, cx + bw * 0.55, bt + 44]); paint(g, '#F4BF54', 3);
+      }
       else if (kind === 'moon') { ellP(g, cx, cy, h * 0.24, h * 0.24); paint(g, '#FFF3CF', 0); ellP(g, cx + h * 0.1, cy - h * 0.05, h * 0.2, h * 0.2); paint(g, '#B7C3E8', 0); }
       else { for (let i = 0; i < 3; i++) { rrP(g, x + w * 0.22, y + h * (0.22 + i * 0.22), 22, 22, 4); paint(g, '#FFFFFF', 3); rrP(g, x + w * 0.22 + 36, y + h * (0.22 + i * 0.22) + 6, w * 0.4, 10, 5); paint(g, '#7BAFE1', 0); } }
     });
@@ -8948,25 +9060,30 @@
     return cardDone(g, st, w, h);
   };
   // receiptLong {len or t 0..1 (unrolls), length (px, default 2400: off the frame), items, total}: a till printer at the top (x, y = its
-  // slot; default (960, 70)) feeding a long receipt: RECEIPT, a line per thing bought (56 px, ×1), a TOTAL line at the end.
+  // slot; default (960, 70)) feeding a long receipt: RECEIPT, a line per thing bought, a TOTAL line at the end.
+  // Fix round: the lines are 68 px and the card grows so they stay 68 px ON SCREEN (letters 48 px tall; o.minText 0 / o.prop turns it
+  // off); the paper widens to its longest line (nothing is squeezed): at the engine's scale 0.6 it draws at 1, about 1000 px wide.
   const RECEIPT_ITEMS = ['NOTEBOOK', 'GYM CLOTHES', 'RUNNING SHOES', 'RING LIGHT', '14 DOMAINS', 'MEDITATION APP', 'PLANNER', 'WATER BOTTLE', 'YOGA MAT', 'BIG ALARM', 'COURSE: 5 AM', 'BLENDER'];
   SETS.receiptLong = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const items = o.items || RECEIPT_ITEMS, maxL = o.length || (o.len > 1 ? o.len : 2400), t = clamp(o.t != null ? o.t : (o.len != null && o.len <= 1 ? o.len : 1)), len = 150 + (maxL - 150) * easeOutCubic(t), rw = 620, LF = 56;
-    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 120, LF, 72); if (!st) return null;
-    const paper = () => { g.beginPath(); g.moveTo(-rw / 2, 0); g.lineTo(rw / 2, 0); g.lineTo(rw / 2, len); for (let i = 0; i <= 20; i++) g.lineTo(rw / 2 - rw * i / 20, len + (i % 2 ? 14 : 0)); g.closePath(); };
-    shape(g, paper, '#FFFFFF', LW.frame, '#F1EDE6', () => rectP(g, rw / 2 - 50, 0, 50, len + 20));
+    const items = o.items || RECEIPT_ITEMS, LF = CAP48, TF = 92, RH = 112, top = 290, padX = 46, qty = ycMeasure(g, '×1', LF, 1000);
+    const total = o.total == null ? 'TOTAL' : String(o.total), qtyT = ycMeasure(g, '×' + items.length, LF + 8, 1000);
+    const rw = Math.ceil(Math.max(640, ycMeasure(g, 'RECEIPT', TF, 1000) + 2 * padX, ...items.map(it => ycMeasure(g, it, LF, 1000) + qty + 2 * padX + 44), ycMeasure(g, total, LF + 8, 1000) + qtyT + 2 * padX + 44));
+    const maxL = o.length || (o.len > 1 ? o.len : 2400), t = clamp(o.t != null ? o.t : (o.len != null && o.len <= 1 ? o.len : 1)), len = 150 + (maxL - 150) * easeOutCubic(t);
+    const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 120, LF * MIN_TEXT / CAP48, TF); if (!st) return null;
+    const paper = () => { g.beginPath(); g.moveTo(-rw / 2, 0); g.lineTo(rw / 2, 0); g.lineTo(rw / 2, len); for (let i = 0; i <= 24; i++) g.lineTo(rw / 2 - rw * i / 24, len + (i % 2 ? 16 : 0)); g.closePath(); };
+    shape(g, paper, '#FFFFFF', LW.frame, '#F1EDE6', () => rectP(g, rw / 2 - 56, 0, 56, len + 20));
     clipDo(g, paper, () => {
-      ycText(g, 'RECEIPT', 0, 110, 72, 1000, INK); g.save(); g.setLineDash([14, 12]); line(g, -rw / 2 + 40, 170, rw / 2 - 40, 170, 4, '#9AA3AA'); g.restore();
-      items.forEach((it, i) => { const yy = 240 + i * 96; const px = fitFont(g, it, 1000, LF, rw - 190, 48); ycText(g, it, -rw / 2 + 40, yy, px, 1000, '#3D3F48', 'left'); ycText(g, '×1', rw / 2 - 40, yy, LF, 1000, '#3D3F48', 'right'); });
-      const ty = 240 + items.length * 96 + 30; g.save(); g.setLineDash([14, 12]); line(g, -rw / 2 + 40, ty - 50, rw / 2 - 40, ty - 50, 4, '#9AA3AA'); g.restore();
-      ycText(g, o.total == null ? 'TOTAL' : String(o.total), -rw / 2 + 40, ty + 10, 64, 1000, INK, 'left'); ycText(g, '×' + items.length, rw / 2 - 40, ty + 10, 64, 1000, INK, 'right');
-      for (let i = 0; i < 26; i++) { const bx = -rw / 2 + 60 + i * 19; rectP(g, bx, ty + 80, i % 3 ? 6 : 11, 90); g.fillStyle = INK; g.fill(); }
+      ycText(g, 'RECEIPT', 0, 128, TF, 1000, INK); g.save(); g.setLineDash([16, 13]); line(g, -rw / 2 + padX, 204, rw / 2 - padX, 204, 5, '#9AA3AA'); g.restore();
+      items.forEach((it, i) => { const yy = top + i * RH; ycText(g, it, -rw / 2 + padX, yy, LF, 1000, '#3D3F48', 'left'); ycText(g, '×1', rw / 2 - padX, yy, LF, 1000, '#3D3F48', 'right'); });
+      const ty = top + items.length * RH + 34; g.save(); g.setLineDash([16, 13]); line(g, -rw / 2 + padX, ty - 60, rw / 2 - padX, ty - 60, 5, '#9AA3AA'); g.restore();
+      ycText(g, total, -rw / 2 + padX, ty + 12, LF + 8, 1000, INK, 'left'); ycText(g, '×' + items.length, rw / 2 - padX, ty + 12, LF + 8, 1000, INK, 'right');
+      for (let i = 0; i < Math.floor((rw - 120) / 21); i++) { const bx = -rw / 2 + 60 + i * 21; rectP(g, bx, ty + 92, i % 3 ? 7 : 12, 100); g.fillStyle = INK; g.fill(); }
     });
-    shape(g, () => rrP(g, -rw / 2 - 70, -96, rw + 140, 110, 26), '#3D3F48', LW.frame, '#2E3036', () => rectP(g, -rw / 2 - 70, -20, rw + 140, 34));
+    shape(g, () => rrP(g, -rw / 2 - 70, -110, rw + 140, 124, 28), '#3D3F48', LW.frame, '#2E3036', () => rectP(g, -rw / 2 - 70, -24, rw + 140, 38));
     rrP(g, -rw / 2 - 16, -10, rw + 32, 18, 9); paint(g, '#15171B', 0);
-    ellP(g, rw / 2 + 30, -60, 12, 12); paint(g, '#77CC81', LW.detail);
-    const rr = cardDone(g, st, rw + 140, len + 110); return Object.assign(rr, { y: st.y - 96 * st.sc, slot: { x: st.x, y: st.y } });
+    ellP(g, rw / 2 + 30, -66, 13, 13); paint(g, '#77CC81', LW.detail);
+    const rr = cardDone(g, st, rw + 140, len + 124); return Object.assign(rr, { y: st.y - 110 * st.sc, slot: { x: st.x, y: st.y }, px: LF * st.sc * devScale(g) });
   };
   // progressBags {fill or t 0..1 (the bar fills with shopping bags; default 1), label ('STARTED 0%')}: a progress bar stuffed with shopping bags whose label
   // still reads STARTED 0%.
@@ -9140,16 +9257,21 @@
     shape(g, () => rrP(g, (F.x0 + F.x1) / 2 - 40, dyT - 34, 80, 38, 14), NM.orange, LW.small);
     return cardDone(g, st, w, h);
   };
-  // dayPage {day ('MON'), tag ('(not real)'; false: none)}: a tear-off calendar page; the tag in a small grey pill (52 px).
+  // dayPage {day ('MON'), tag ('(not real)'; false: none), tagK 0..1 (the tag pops on)}: a tear-off calendar page; the tag in a grey pill.
+  // Fix round: the tag is CAP48 (68) px and the card grows so it stays 68 px on screen (letters 48 px tall; it was 48 px, read as ~40).
   SETS.dayPage = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const day = o.day == null ? 'MON' : String(o.day), tag = o.tag === false ? null : (o.tag == null ? '(not real)' : String(o.tag)), w = 560, h = 640;
-    const st = cardIn(g, o, 960, 520, 52, 200); if (!st) return null;
+    const day = o.day == null ? 'MON' : String(o.day), tag = o.tag === false ? null : (o.tag == null ? '(not real)' : String(o.tag)), TG = CAP48;
+    const tw = tag ? ycMeasure(g, tag, TG, 900) + 64 : 0, w = Math.max(560, tw + 70), h = 660;
+    const st = cardIn(g, o, 960, 520, TG * MIN_TEXT / CAP48, 200); if (!st) return null;
     for (let i = 3; i >= 1; i--) { rrP(g, -w / 2 + i * 8, -h / 2 + i * 10, w, h, 24); paint(g, '#F1E9DA', LW.small); }
     paperCard(g, -w / 2, -h / 2, w, h, { r: 24, band: NM.red, bandH: 120 });
     for (const sx of [-1, 1]) { rrP(g, sx * 120 - 12, -h / 2 - 34, 24, 70, 12); paint(g, '#C9CED3', LW.small); }
-    ycText(g, day, 0, 40, 200, 1000, NM.navy);
-    if (tag) { const tw = ycMeasure(g, tag, 52, 800) + 50; g.save(); g.translate(60, 210); g.rotate(-0.05); shape(g, () => rrP(g, -tw / 2, -40, tw, 80, 40), '#ECE7DF', LW.small); ycText(g, tag, 0, 2, 52, 800, '#6B6B6B'); g.restore(); }
+    ycText(g, day, 0, 20, 200, 1000, NM.navy);
+    if (tag) {
+      const tk = o.tagK == null ? 1 : clamp(o.tagK), e = easeOutBack(tk);
+      if (tk > 0) { g.save(); g.globalAlpha *= clamp(tk * 4); g.translate(0, 204); g.rotate(-0.04); g.scale(0.6 + 0.4 * e, 0.6 + 0.4 * e); shape(g, () => rrP(g, -tw / 2, -52, tw, 104, 52), '#ECE7DF', LW.small, '#DDD5C9', () => rectP(g, -tw / 2, 30, tw, 22)); ycText(g, tag, 0, 4, TG, 900, '#5E5E5E'); g.restore(); }
+    }
     return cardDone(g, st, w, h);
   };
   // labelTag {text ('LAZY'), cross 0..1 (a red marker line through the word)}: a luggage label on a string, crossed off.
@@ -9167,21 +9289,32 @@
   };
   // scales (additive): o.leftItem / o.rightItem: a notebook kind ('scruffy', 'imaginary', 'shiny', 'new') or a function (g, x, y) sitting
   // on that pan (drawn only when passed; the scales draw as before otherwise).
+  // Fix round: the result also carries floor anchors, so the scales stand on a floor beside a figure: floor {x, y, s} (the base's bottom
+  // centre; s = the figure scale whose height suits the scales: a figure at s is a head taller than the post), standL / standR {x, y, s,
+  // facing} (clear of the pans and plaques, facing the scales), and panL / panR {x, y} (the pans' centres, for a hand). Caller coordinates.
   { const scalesOld = SETS.scales;
-    SETS.scales = function (g, x, y, s, o) {
-      const oo = cardArgs(x, y, s, o); if (!oo.leftItem && !oo.rightItem) return scalesOld(g, x, y, s, o);
-      // draw the scales, then put the items on the pans: the pans' positions follow the same tilt as scalesOld
-      const r = scalesOld(g, x, y, s, o); if (!r) return r;
+    const scalesGeo = (g, oo) => {
       const L = (oo.left == null ? 'NOTHING\nTO GAIN' : String(oo.left)).split('\n'), Rr = (oo.right == null ? 'NOTHING\nTO LOSE' : String(oo.right)).split('\n');
-      const st = cardIn(g, Object.assign({}, oo, { rot: oo.rot == null ? 0 : oo.rot }), 960, 540, 52, 0); if (!st) return r;
       const pw = Math.max(320, ...L.concat(Rr).map(l => ycMeasure(g, l, 52, 1000) + 60)), arm = Math.max(380, pw / 2 + 200), h = 900, py = -h / 2 + 180;
       const tilt = clamp(oo.tilt || 0, -1, 1) * 0.22 + Math.sin((oo.time || 0) * 2.2) * 0.01;
+      return { pw, arm, h, py, tilt };
+    };
+    SETS.scales = function (g, x, y, s, o) {
+      const oo = cardArgs(x, y, s, o), M0 = g.getTransform ? g.getTransform() : null;
+      const r = scalesOld(g, x, y, s, o); if (!r) return r;
+      const st = cardIn(g, Object.assign({}, oo, { rot: oo.rot == null ? 0 : oo.rot }), 960, 540, 52, 0); if (!st) return r;
+      const { pw, arm, h, py, tilt } = scalesGeo(g, oo);
       [-1, 1].forEach((sd, i) => {
         const it = i ? oo.rightItem : oo.leftItem; if (!it) return;
         const ex = Math.cos(tilt) * sd * arm, ey = py + Math.sin(tilt) * sd * arm, panY = ey + 250;
         if (typeof it === 'function') it(g, ex, panY + 2); else notebookProp(g, ex, panY + 4, 1.05, { kind: it, time: oo.time || 0 });
       });
-      g.restore(); return r;
+      const P = (lx, ly) => localToCaller(g, M0, lx, ly), fl = P(0, h / 2 - 20), side = arm + pw / 2 + 150, fs = fl.k * 0.95;
+      const pan = (sd) => P(Math.cos(tilt) * sd * arm, py + Math.sin(tilt) * sd * arm + 250);
+      const sL = P(-side, h / 2 - 20), sR = P(side, h / 2 - 20), pL = pan(-1), pR = pan(1);
+      g.restore();
+      return Object.assign(r, { floor: { x: fl.x, y: fl.y, s: fs }, standL: { x: sL.x, y: sL.y, s: fs, facing: 1 }, standR: { x: sR.x, y: sR.y, s: fs, facing: -1 },
+        panL: { x: pL.x, y: pL.y }, panR: { x: pR.x, y: pR.y } });
     };
   }
   // ================================================================ exports

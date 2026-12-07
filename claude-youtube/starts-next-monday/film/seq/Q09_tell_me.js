@@ -23,12 +23,12 @@
         draw(c) {
           const t = c.t; MON.softLiving(c, 'evening', 0.45, 12);
           MON.you(c, { x: 520, y: 1000, s: 0.95, face: 1, pose: 'explain', expr: t > T.keep ? 'hopeful' : 'happy', look: [0.5, -0.2], turn: 0.25 });
-          MON.comment(c.g, 1220, 440, 1.0, { k: seg(t, T.what + 0.3, T.what + 0.7), text: 'learning guitar', type: seg(t, T.what + 0.6, T.keep + 0.4) });
+          MON.comment(c.g, 1220, 440, 1.0, { k: seg(t, T.what + 0.3, T.what + 0.7), name: 'viewer', text: 'learning guitar', type: seg(t, T.what + 0.6, T.keep + 0.4) });
         } },
       { at: T.drop, name: '"Drop it below, I am collecting them": comment cards drop into the jar labelled NEXT MONDAY', in: MON.WIPE,
         draw(c) {
           const t = c.t; MON.softLiving(c, 'evening', 0.45, 12);
-          MON.card(c, 'commentJar', { x: 1150, y: 560, scale: 0.85, k: seg(t, T.drop, T.drop + 0.3), n: clamp((t - T.drop - 0.3) / 0.6, 0, 4), label: 'NEXT\nMONDAY', comment: 'learning guitar', name: '@viewer', time: t });
+          MON.card(c, 'commentJar', { x: 1150, y: 560, scale: 0.85, k: seg(t, T.drop, T.drop + 0.3), n: clamp((t - T.drop - 0.3) / 0.6, 0, 4), label: 'NEXT\nMONDAY', comment: 'learning guitar', name: 'viewer', time: t });
           MON.you(c, { x: 300, y: 1000, s: 0.92, face: 1, pose: t > T.collecting ? 'thumbs_up' : 'point', expr: 'happy', look: [0.6, -0.1], turn: 0.25 });
         } },
       { at: T.see, name: '"See you in the next one": you wave', in: 'cut',
