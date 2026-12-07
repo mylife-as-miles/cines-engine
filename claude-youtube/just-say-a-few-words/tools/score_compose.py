@@ -651,17 +651,27 @@ g('perc', DRUM, b - 0.16, 0.06, SNARE, 56, exact=True)
 # ======================================================================================================================
 WALK = on('You walk', near=37.0)
 S2 = grid('2 the walk', THREE, WALK, 116)
-P2 = ['Cm', 'Ab', 'Fm', 'G7']
+P2 = ['Cm', 'G7', 'Cm', 'G7', 'Ab', 'G7']
 CLAPS = on('Everyone claps')
+# (earshot heard the first version, Cm Ab Fm G7 with the scurry in eighths, as "cheerful relaxed music" 77 %: now the
+# tonic and its dominant in turn, a timpani from the first bar, and from "Everyone claps" the pizzicato in sixteenths,
+# a repeated C that will not sit still)
 for b in range(S2.n):
     grow = 0.78 + 0.3 * b / max(1, S2.n - 1)
-    nervous(S2, [b], P2, grow)
     bass_stab(S2, [b], P2, grow)
     sticks(S2, [b], 0.8 * grow)
-    if S2.t(b) >= CLAPS - 0.4:
+    g('timp', TIMP, S2.t(b, 0), 0.3, 'C2' if chord_at(P2, b) != 'G7' else 'G1', 62 * grow)
+    if S2.t(b) < CLAPS - 0.4:
+        nervous(S2, [b], P2, grow)
+    else:
+        c = chord_at(P2, b)
+        for st in range(16):
+            n = 'C4' if c != 'G7' else 'B3'
+            g('pizz', PIZZ, S2.t(b, st), 0.6 * S2.st, n, (60 if st % 4 == 0 else 40) * grow, ch=c)
+        for st in (0, 4, 8, 12):
+            g('pizz', PIZZ, S2.t(b, st), 0.8 * S2.st, tones(c, 'G4', 'G5')[st // 4 % 2], 52 * grow, ch=c)
         congas(S2, [b], 0.85 * grow)
         shaker(S2, [b], 0.7 * grow)
-        g('timp', TIMP, S2.t(b, 0), 0.3, 'C2', 70 * grow)
 # "Your legs forget how to be legs.": a wobbling bassoon (a trill that cannot stand up)
 a, b = pause_after('how to be legs')
 breath_lick('reeds', BASSOON, a, b, [(k * 0.07, 0.07, ['G3', 'Ab3'][k % 2], 78) for k in range(9)])
@@ -996,8 +1006,6 @@ P9 = ['Eb', 'Ab/Eb', 'Eb', 'Ab', 'Cm', 'Bb', ('Ab', 'Bb')]
 rolled('piano', GREAT, S9.bar * 2, ['Eb2', 'Bb2', 'G3', 'Bb3', 'Eb4', 'G4'], 0.36, roll=0.035, release=1.0, send=0.3)
 s('cello', GREAT, S9.bar * 2 - 0.1, 'Eb2', 0.42, attack=0.15, release=0.8, gain_db=-2, pan=-0.2, send=0.25, lp_hz=2600)
 g('bass', ABASS, GREAT, S9.bar - 0.05, 'Eb2', 66, exact=True)
-g('bass', ABASS, S9.t(1), S9.bar - 0.05, 'Ab1', 74)
-rolled('piano', S9.t(1), S9.bar, ['Ab2', 'C3', 'Eb3', 'Ab3', 'C4'], 0.26, roll=0.04, release=0.8, send=0.3)
 dr(GREAT, SPLASH, 40, exact=True)
 lick('kalimba', KALIMBA, GREAT + 0.1, [(k * 0.12, 0.9, n, 58) for k, n in enumerate(['Bb5', 'Eb6', 'G6'])])
 # in the breath after "you were great.": the horns sing it home
@@ -1005,14 +1013,17 @@ a, b = pause_after('you were great')
 breath_lick('brass', HORN, a, b, [(0.0, 0.3, 'G4', 78), (0.32, 0.3, 'Ab4', 80), (0.64, 0.5, 'Bb4', 84)])
 breath_lick('brass', HORN, a, b, [(0.0, 0.3, 'Eb4', 66), (0.32, 0.3, 'Eb4', 66), (0.64, 0.5, 'G4', 70)])
 # "Now tell me...": the wedding groove comes home, softly, under the question and the goodbye
-for b in S9.bars(S9.t(2), S9.t(S9.n - 1)):
+# (earshot heard the first version, the groove from the third bar with the guitar from the fourth, as partly "mysterious":
+# now the guitar and hook come in on the second bar, straight after the horns)
+for b in S9.bars(S9.t(1), S9.t(S9.n - 1)):
     hook(S9, [b], P9, 0.7)
+    guitar(S9, [b], P9, 0.75)
     shaker(S9, [b], 0.6)
     bass_afro(S9, [b], P9, 0.75)
     upright_bounce(S9, [b], P9, 0.7)
     if b >= 3:
-        guitar(S9, [b], P9, 0.7)
         congas(S9, [b], 0.6)
+        marimba(S9, [b], P9, 0.5)
 # the closing phrase (the end screen): Ab, Bb, home
 lastb = S9.n - 1
 for st, c, top in [(0, 'Ab', ['Ab4', 'C5', 'Eb5']), (8, 'Bb', ['Bb4', 'D5', 'F5'])]:
