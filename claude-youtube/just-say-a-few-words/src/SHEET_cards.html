@@ -1,53 +1,59 @@
-<!doctype html><meta charset="utf-8"><title>Cards · Starts Next Monday</title>
+<!doctype html><meta charset="utf-8"><title>Cards · Just Say a Few Words</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY · CARDS SHEET (reference, labels allowed). 1920 x 4172.
+/* POV: SOMEONE SAYS JUST SAY A FEW WORDS · CARDS SHEET (reference, labels allowed). 1920 x 5016.
    Each panel is a full 1920 x 1080 frame (SETS.plain behind the card, at the card's default place and size), shown here at a third.
    ?only=N draws panel N alone at full size, for full-size checks; panels are numbered in reading order from 1.
-   Rows 1-6: the contract's eighteen cards. Rows 7-10: their other states, and the extra cards the beats need (dayPage, labelTag, scales
-   with items). Each note gives the beat and the call's options. Every card takes o.x, o.y, o.scale, o.k (pop: 0..1 in, 1..2 out), o.rot,
-   o.time; the action of a card (a download, a shrink, typing, unrolling) is o.t, as SETS.drawer.
-   Rendered with: node tools/shoot.js src/SHEET_cards.html <out.png> 1920 4172 900 90000, then converted to frames/sets_cards.jpg */
+   Rows 1-7: the contract's twenty-one new cards. Rows 8-10: their other states. Rows 11-12: the older cards this video reuses.
+   Each note gives the beat and the call's options. Every card takes o.x, o.y, o.scale, o.k (pop: 0..1 in, 1..2 out), o.rot, o.time;
+   a card's own action has its own name (sung, level, collapse, copies, unroll, open, roll), so o.k stays the entrance everywhere.
+   Rendered with: node tools/shoot.js src/SHEET_cards.html <out.png> 1920 5016 900 90000, then converted to frames/sets_cards.jpg */
 window.addEventListener('load', async () => {
   const Q = new URLSearchParams(location.search), ONLY = +(Q.get('only') || 0);
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
   const FONT = '"Nunito", "Inter", Arial, sans-serif', INK = '#1c1c1c';
   const card = (name, o, after) => (g) => { SETS.plain(g, {}); const r = SETS[name](g, Object.assign({ time: 0.6 }, o || {})); if (after) after(g, r); };
-  const BOARD = { rows: [{ who: 'MONDAY YOU', time: 'MON 05:00', status: 'POSTPONED' }, { who: 'NEW YEAR YOU', time: 'JAN 01', status: 'CANCELLED' }, { who: 'SUMMER BODY', time: 'JUN 01', status: 'DELAYED' }], reason: 'DUE TO MONDAY', time: 0.6 };
 
   const P = [
     // ---- the contract's cards
-    ['timer', 'Q01, Q07 · {secs: 600}: the ring runs down, the hand sweeps', card('timer', { secs: 600 })],
-    ['inbox', 'Q02 · {n: 248}: a fraction rolls to the next number', card('inbox', { n: 248 })],
-    ['legend', 'Q02 · returns top {x, y, s}: Monday you stands on it', card('legend', { y: 820, scale: 0.8 }, (g, r) => POV.figure(g, 'monday_you', { x: r.top.x, y: r.top.y, scale: r.top.s, pose: 'strike', glow: 1, t: 1.3 }))],
-    ['checklist', 'Q02 · {ticked: 2.6}: ticks draw in, in order', card('checklist', { ticked: 2.6 })],
-    ['videoGrid', 'Q05 · {n: 40, query}: no logo, no play buttons', card('videoGrid', { n: 40 })],
-    ['domainCard', "{domain: 'mondayme.io'}; SETS.DOMAINS has 14 invented", card('domainCard', {})],
-    ['cart', 'Q05 · {domain, cross}', card('cart', {})],
-    ['appDownload', "Q05 · {t: 0.62}: the invented app 'OMMM'", card('appDownload', { t: 0.62 })],
-    ['receiptLong', 'Q05 · {t 0..1, len: 2400}: unrolls off the frame', card('receiptLong', { t: 1 })],
-    ['progressBags', "Q05 · {t: 0.85, label: 'STARTED 0%'}", card('progressBags', { t: 0.85 })],
-    ['reminder', "Q04 · {when: 'MON', strike: 1}", card('reminder', { when: 'MON', strike: 1 })],
-    ['pauseIcon', 'Q04 · over the frozen board (board dimmed by the caller)', (g) => { SETS.plain(g, {}); SETS.arrivals(g, BOARD); g.fillStyle = 'rgba(20,28,34,0.35)'; g.fillRect(0, 0, 1920, 1080); SETS.pauseIcon(g, {}); }],
-    ['scoreCards', 'Q06 · {turned: 0}: three 10s', card('scoreCards', { turned: 0 })],
-    ['bigBlock', 'Q07 · {t: 0}: WRITE THE BOOK, huge', card('bigBlock', { t: 0 })],
-    ['typedLine', "Q07 · {text: 'It was a Tuesday.', t: 0.7}", card('typedLine', { t: 0.7, time: 0.1 })],
-    ['heroBadge', "Q08 · {text: 'HERO'}", card('heroBadge', {})],
-    ['stepStone', 'Q07 · a low step; {label} optional', card('stepStone', {})],
-    ['trap', "Q05 · {shut: 0, bait: 'shiny'}", card('trap', { shut: 0 })],
-    // ---- states and extras
-    ['timer', 'Q07 · {secs: 347}: counting down', card('timer', { secs: 347 })],
-    ['timer', 'Q08 · {secs: 0, done: 1}: the ten minutes done', card('timer', { secs: 0, done: 1 })],
-    ['inbox', 'Q02 · {n: 0}: green, a tick', card('inbox', { n: 0 })],
-    ['appDownload', 'Q05 · {t: 1}: OPEN, never pressed', card('appDownload', { t: 1 })],
-    ['cart', 'Q05 · {cross: 1}: not starting the business', card('cart', { cross: 1 })],
-    ['reminder', "Q04 · {strike: 1, toNow: 0.7}: MON drops, NOW pops", card('reminder', { when: 'MON', strike: 1, toNow: 0.7 })],
-    ['bigBlock', "Q07 · {t: 1}: a small cube, '10 MIN'", card('bigBlock', { t: 1 })],
-    ['scoreCards', 'Q06 · {turned: 1}: they face the wall', card('scoreCards', { turned: 1 })],
-    ['trap', 'Q05 · {shut: 1}: the door drops (bounces on the way)', card('trap', { shut: 1 })],
-    ['dayPage (new)', "Q03 · {day: 'MON', tag: '(not real)'}", card('dayPage', {})],
-    ['labelTag (new)', "Q05 · {text: 'LAZY', cross: 1}", card('labelTag', { cross: 1 })],
-    ['scales + items', "Q07 · leftItem 'scruffy', rightItem 'imaginary', tilt -1", card('scales', { left: 'STARTED', right: 'IMAGINARY', leftItem: 'scruffy', rightItem: 'imaginary', tilt: -1 })],
+    ['mistakeCard', 'Q03, Q04, Q06 · {n: 1}: red, MISTAKE and the number', card('mistakeCard', { n: 1 })],
+    ['panicLabel', "Q01 · {text: 'PANIC!'}: a starburst that trembles with time", card('panicLabel', { time: 0.37 })],
+    ['lifeRing', "Q01, Q07 · {text: 'RESCUE PLAN'}: bobs with time; spin", card('lifeRing')],
+    ['photocopier', 'Q03 · {copies: 7.5}: the same speech, page after page', card('photocopier', { copies: 7.5 })],
+    ['speechBubbleRow', "Q03 · {n: 4, ticked: 4, text: 'DITTO!'}: over four speakers", card('speechBubbleRow', { n: 4, ticked: 4 })],
+    ['numberTag', 'Q03 · {n: 5}: a fifth-place rosette, #5', card('numberTag', { n: 5 })],
+    ['lyricBar', 'Q03 · {text, sung: 0.55}: the sung part gold, a ball hops', card('lyricBar', { sung: 0.55 })],
+    ['fewWords', 'Q04 · {n: 3, cross: 0}: A FEW WORDS = 3', card('fewWords', { n: 3 })],
+    ['endlessScroll', 'Q04 · {unroll: 1, time}: PART 1, PART 2 … scrolling on', card('endlessScroll', { unroll: 1, time: 9 })],
+    ['flashbackFrame', "Q06 · {year: 2009}: over the shot, tones it sepia; the date stamp", (g) => { SETS.weddingHall(g, { view: 'guests' }); SETS.flashbackFrame(g, { year: 2009, time: 0.6 }); }],
+    ['exitDoor', 'Q02 · {open: 0.7}: swings away; returns doorway, floor', card('exitDoor', { open: 0.7 })],
+    ['tumbleweed', 'Q02 · {roll: 0.45}: across the frame, bouncing, dust', card('tumbleweed', { roll: 0.45 })],
+    ['applauseMeter', "Q07 · {level: 1}: MAX lights, the needle trembles", card('applauseMeter', { level: 1, time: 0.2 })],
+    ['wordCounter', "Q08 · {n: 48, count: 1}: 48 WORDS", card('wordCounter', { n: 48 })],
+    ['stopwatch', 'Q08 · {secs: 20}: counting up, 0:20', card('stopwatch', { secs: 20 })],
+    ['earlyBadge', "Q08 · {text: 'ENDED\\nEARLY!'}: rays turn with time", card('earlyBadge')],
+    ['bulletCollapse', 'Q07 · {collapse: 0}: ten points', card('bulletCollapse', { collapse: 0 })],
+    ['nameTags', "Q07 · {names: ['NIA', 'LEO'], band: 'THANK YOU'}", card('nameTags')],
+    ['bellRing', 'Q05 · {ring: 1, buoy: true}: the bell rings, a life ring hangs on', card('bellRing', { time: 0.42 })],
+    ['basketPhone', 'Q08 · everything in one place: app eggs in a basket', card('basketPhone')],
+    ['heartThump', 'Q09 · {bpm: 140}: beats twice, motion lines on the thump', card('heartThump', { time: 0.03 })],
+    // ---- other states
+    ['mistakeCard × 3', 'Q01 · three fanned out (x, y, rot each)', (g) => { SETS.plain(g, {}); [1, 2, 3].forEach((n, i) => SETS.mistakeCard(g, 960 + (i - 1) * 560, 540 + Math.abs(i - 1) * 40, 0.62, { n, rot: (i - 1) * 0.12, time: 0.6 })); }],
+    ['fewWords · crossed', 'Q04 · {cross: 1}: "It does not."', card('fewWords', { cross: 1 })],
+    ['endlessScroll · unrolling', 'Q04 · {unroll: 0.35}: the roll on its way down', card('endlessScroll', { unroll: 0.35, time: 0 })],
+    ['speechBubbleRow · counting', 'Q03 · {n: 2.6, ticked: 1.5}: the third pops in', card('speechBubbleRow', { n: 2.6, ticked: 1.5 })],
+    ['lyricBar · near the end', 'Q03 · {sung: 0.92}', card('lyricBar', { sung: 0.92 })],
+    ['exitDoor · shut', 'Q02 · {open: 0, slam: 0.3}: the door slams', card('exitDoor', { open: 0, slam: 0.3 })],
+    ['bulletCollapse · collapsing', 'Q07 · {collapse: 0.55}', card('bulletCollapse', { collapse: 0.55 })],
+    ['bulletCollapse · one', 'Q07 · {collapse: 1}: 1 POINT', card('bulletCollapse', { collapse: 1 })],
+    ['applauseMeter · polite', '{level: 0.35}', card('applauseMeter', { level: 0.35 })],
+    // ---- reused
+    ['trap', "Q04 · {bait: 'mic'}: a trap with a microphone", card('trap', { bait: 'mic' })],
+    ['stepCard', "Q07 · {n: 1, 2, 3, title: 'A TINY STORY' …}", (g) => { SETS.plain(g, {}); [1, 2, 3].forEach((n, i) => SETS.stepCard(g, 960 + (i - 1) * 600, 540, 0.85, { n, title: ['A TINY STORY', 'ONE POINT', 'THANK THEM'][i], time: 0.6 })); }],
+    ['subscribeButton', 'Q05 · {press: 0.6}', card('subscribeButton', { press: 0.6 })],
+    ['commentJar', "Q10 · {n: 3.4, label, comment}", card('commentJar', { n: 3.4, label: 'WORST\nMOMENTS', comment: "I said 'happy birthday' at a wedding", name: 'a viewer' })],
+    ['weekCalendar', "Q07 · this week ringed ({today: 'TUE'})", card('weekCalendar', { today: 'TUE' })],
+    ['timer · pauseIcon', 'Q07 · {secs: 90, total: 90}: the 90 s mini timer; the pause sign', (g) => { SETS.plain(g, {}); SETS.timer(g, 620, 540, 0.9, { secs: 90, total: 90, time: 0.6 }); SETS.pauseIcon(g, 1380, 540, 1, { time: 0.6 }); }],
   ];
 
   if (ONLY) {
@@ -55,15 +61,15 @@ window.addEventListener('load', async () => {
     const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round'; const p = P[ONLY - 1]; if (p && p[2]) p[2](g); window.FRAME_READY = true; return;
   }
   const W = 1920, TW = 608, TH = 342, GAP = 24, ROWH = TH + 52, HEAD = 100, SEC = 56;
-  const sections = [["THE CONTRACT'S CARDS · each at its default place and size", 18], ['OTHER STATES, AND THE EXTRA CARDS THE BEATS NEED', 12]];
+  const sections = [["THE CONTRACT'S CARDS · each at its default place and size", 21], ['OTHER STATES', 9], ['REUSED FROM EARLIER VIDEOS', 6]];
   const H = HEAD + sections.reduce((a, s) => a + SEC + Math.ceil(s[1] / 3) * ROWH, 0) + 20;
   document.documentElement.style.cssText = 'margin:0;background:#222;overflow:hidden'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block'; document.body.appendChild(cv);
   const g = cv.getContext('2d');
   const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
   g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, H);
-  txt('STARTS NEXT MONDAY  ·  CARDS', 40, 68, 46, INK, 900);
-  txt('kit/sets.js · SETS.<card>(g, o) · each panel a full 1080p frame at a third · ?only=N for full size', W - 40, 66, 24, '#6B6B6B', 700, 'right');
+  txt('JUST SAY A FEW WORDS  ·  CARDS', 40, 68, 46, INK, 900);
+  txt('kit/sets.js · each panel a 1080p frame at a third · ?only=N', W - 40, 66, 24, '#6B6B6B', 700, 'right');
   const off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const og = off.getContext('2d');
   let y = HEAD, n = 0;
   for (const [title, count] of sections) {

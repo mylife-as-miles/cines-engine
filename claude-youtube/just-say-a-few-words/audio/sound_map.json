@@ -123,7 +123,8 @@
    "rel_db": -10.5,
    "align": "start",
    "class": "story",
-   "why": "THE CLOCK swings in on its cable, the same entrance every time: whoosh, chain, clunk with a ting in key, a creak, two ticks"
+   "why": "THE CLOCK swings in on its cable, the same entrance every time (whoosh, chain, a clunk with a ting in key, a creak, two ticks), at one fixed level as heard, 11 dB under the voice",
+   "heard_db": -11.0
   },
   "bell": {
    "file": "shop_bell",
@@ -148,7 +149,7 @@
   },
   "clock_tick": {
    "file": "clock_tick",
-   "rel_db": -16.0,
+   "rel_db": -13.0,
    "align": "start",
    "class": "story",
    "why": "one tick-tock-tick-tock as a one-shot (Uncle's watch, the 0:10 and 0:20 timers); the running clock is the clock_tick bed"
@@ -1882,7 +1883,16 @@
    "file": "click",
    "rel_db": -23.0,
    "align": "start",
-   "class": "pop"
+   "class": "pop",
+   "variants": [
+    {
+     "if_word": "^watch",
+     "file": "clock_tick",
+     "rel_db": -13.0,
+     "class": "story"
+    }
+   ],
+   "why": "a UI tick (the four speakers ticked off); Uncle tapping his watch is the clock's tick-tock"
   },
   "tile": {
    "rel_db": -19,

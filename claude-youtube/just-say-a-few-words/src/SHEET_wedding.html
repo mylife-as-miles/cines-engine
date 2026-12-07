@@ -5,8 +5,11 @@
    Row 1: you (the series hero, unchanged), the MC, the bride, the groom, Uncle, the waiter, the teacher, at one scale (0.6).
    Row 2: the four earlier speakers in their smart clothes, the child (staring; waving), the brain holding up his card.
    Each wedding look is asked for by role id (POV.ROLES: 'mc', 'bride', ...) or as outfit 'wedding' on the face ('boss.wedding').
-   Rendered with: node tools/shoot.js src/SHEET_wedding.html <out.png> 1920 1640 900, then converted to frames/chars_wedding_sheet.jpg */
+   Rendered with: node tools/shoot.js src/SHEET_wedding.html <out.png> 1920 1640 900, then converted to frames/chars_wedding_sheet.jpg
+   With ?poses: the poses, holdings and props sheet (1920 x 2800), rendered with
+   node tools/shoot.js 'src/SHEET_wedding.html?poses' <out.png> 1920 2800 900, then converted to frames/chars_poses.jpg */
 window.addEventListener('load', async () => {
+  if (/poses/.test(location.search)) return posesSheet();
   const W = 1920, H = 1640;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
@@ -67,4 +70,84 @@ window.addEventListener('load', async () => {
   });
   window.FRAME_READY = true;
 });
+
+// ---- the poses, holdings and props sheet
+async function posesSheet() {
+  const W = 1920, H = 2800;
+  document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
+  try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  const SH = '#E6E1D8', INK = '#1c1c1c', TEAL = '#3A8594', FONT = '"Nunito", "Inter", Arial, sans-serif';
+  const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'center'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const box = (x0, y0, w, h, fill) => { g.fillStyle = fill; g.fillRect(x0, y0, w, h); g.strokeStyle = '#E3DCCF'; g.lineWidth = 2; g.strokeRect(x0, y0, w, h); };
+  const T = 1.3, S = 0.5;
+  const fig = (who, o) => POV.figure(g, who, Object.assign({ scale: S, shadow: SH, t: T }, o));
+  const table = (x, fy, s) => { g.save(); g.globalAlpha = 0.45; g.fillStyle = '#C98B5B'; g.fillRect(x - 120 * s, fy - 300 * s, 240 * s, 300 * s); g.globalAlpha = 1; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 130 * s, fy - 300 * s); g.lineTo(x + 130 * s, fy - 300 * s); g.stroke(); g.restore(); };
+  g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, 90);
+  txt('JUST SAY A FEW WORDS  ·  POSES, HOLDINGS, PROPS', 40, 62, 40, INK, 900, 'left');
+  txt('scale 0.5 · t = 1.3', W - 40, 60, 24, '#6B6B6B', 700, 'right');
+  const RH = 540, cw = W / 8;
+  const row = (r, cells) => { const y0 = 90 + r * RH, fy = y0 + RH - 80;
+    cells.forEach((cell, i) => { const x0 = i * cw, cx = x0 + cw / 2; box(x0, y0, cw, RH, (i + r) % 2 ? '#FBF4E8' : '#FFFFFF'); cell(cx, fy); });
+    return { y0, fy }; };
+  const lab = (cx, y, a, b) => { txt(a, cx, y - 26, 22, INK, 900); if (b) txt(b, cx, y + 2, 17, TEAL, 800); };
+  // row 0: the hero rises, wobbles, holds the mic, walks
+  row(0, [
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'stand_up', rise: 0, expr: 'worried' }); table(cx, fy, S); lab(cx, fy + 62, 'stand_up', 'rise 0'); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'stand_up', rise: 0.5, expr: 'worried' }); table(cx, fy, S); lab(cx, fy + 62, 'stand_up', 'rise 0.5'); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'stand_up', rise: 1, expr: 'worried' }); table(cx, fy, S); lab(cx, fy + 62, 'stand_up', 'rise 1'); },
+    (cx, fy) => { fig('hero', { x: cx - 70, y: fy, pose: 'stand_up', rise: 0.5, view: 'side', expr: 'worried' }); lab(cx, fy + 62, 'stand_up', "view 'side', 0.5"); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'jelly', wob: 1, expr: 'panic' }); lab(cx, fy + 62, 'jelly', 'wob 1'); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'hold_mic', micStand: true, expr: 'worried' }); lab(cx, fy + 62, 'hold_mic', 'micStand'); },
+    (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'mic_talk', expr: 'happy', mouth: 0.5 }); lab(cx, fy + 62, 'mic_talk', 'mouth 0.5'); },
+    (cx, fy) => { fig('hero', { x: cx - 10, y: fy, pose: 'trudge', phase: 0.3, expr: 'tired' }); lab(cx, fy + 62, 'trudge', 'water bottle'); },
+  ]);
+  // row 1: eating, the toast, the steps, the heart
+  row(1, [
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'sit_eat', bite: 0, plate: true, steam: 1, expr: 'happy' }); table(cx, fy, S); lab(cx, fy + 62, 'sit_eat', 'bite 0, plate'); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'sit_eat', bite: 0.75, plate: true, steam: 0.33, expr: 'happy' }); table(cx, fy, S); lab(cx, fy + 62, 'sit_eat', 'bite 0.75'); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'sit_eat', bite: 1, plate: true, cold: true, expr: 'content' }); table(cx, fy, S); lab(cx, fy + 62, 'sit_eat', 'bite 1, cold'); },
+    (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'raise_glass', expr: 'happy' }); lab(cx, fy + 62, 'raise_glass'); },
+    (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'three_steps', n: 1, expr: 'happy' }); lab(cx, fy + 62, 'three_steps', 'n 1'); },
+    (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'three_steps', n: 2, expr: 'happy' }); lab(cx, fy + 62, 'three_steps', 'n 2'); },
+    (cx, fy) => { fig('hero', { x: cx - 20, y: fy, pose: 'three_steps', n: 3, expr: 'happy' }); lab(cx, fy + 62, 'three_steps', 'n 3'); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'heart_pound', t: 0.02, expr: 'nervous' }); lab(cx, fy + 62, 'heart_pound', 'on the beat'); },
+  ]);
+  // row 2: the crowd
+  row(2, [
+    (cx, fy) => { fig('speaker1', { x: cx, y: fy, pose: 'clap', phase: 0.45 }); lab(cx, fy + 62, 'clap', 'speaker1'); },
+    (cx, fy) => { fig('speaker2', { x: cx, y: fy, pose: 'laugh' }); lab(cx, fy + 62, 'laugh', 'speaker2'); },
+    (cx, fy) => { fig('uncle', { x: cx, y: fy, pose: 'cheer' }); lab(cx, fy + 62, 'cheer', 'uncle'); },
+    (cx, fy) => { fig('speaker3', { x: cx, y: fy, pose: 'mouth_along' }); lab(cx, fy + 62, 'mouth_along', 'speaker3'); },
+    (cx, fy) => { fig('speaker4', { x: cx, y: fy, pose: 'turn_head', look: [0.8, 0] }); lab(cx, fy + 62, 'turn_head', 'look [0.8, 0]'); },
+    (cx, fy) => { fig('uncle', { x: cx, y: fy, pose: 'check_watch', expr: 'impatient' }); lab(cx, fy + 62, 'check_watch', 'uncle'); },
+    (cx, fy) => { fig('groom', { x: cx, y: fy, pose: 'yawn' }); lab(cx, fy + 62, 'yawn', 'groom'); },
+    (cx, fy) => { fig('bride', { x: cx, y: fy, pose: 'lean_forward' }); lab(cx, fy + 62, 'lean_forward', 'bride'); },
+  ]);
+  // row 3: the cast's holdings, the brain
+  row(3, [
+    (cx, fy) => { fig('waiter', { x: cx - 20, y: fy, pose: 'walk', phase: 0.2, holding: 'tray', expr: 'happy' }); lab(cx, fy + 62, "holding 'tray'", 'waiter, walk'); },
+    (cx, fy) => { fig('bride', { x: cx, y: fy, holding: 'bouquet', expr: 'happy' }); lab(cx, fy + 62, "holding 'bouquet'", 'bride'); },
+    (cx, fy) => { fig('teacher', { x: cx - 30, y: fy, pose: 'chalkboard', expr: 'neutral' }); lab(cx, fy + 62, 'chalkboard', 'teacher'); },
+    (cx, fy) => { fig('child', { x: cx, y: fy, expr: 'stare' }); lab(cx, fy + 62, 'child', 'teaspoon (default)'); },
+    (cx, fy) => { fig('child', { x: cx, y: fy, pose: 'wave', phase: 0.2, expr: 'happy' }); lab(cx, fy + 62, 'child wave', 'spoon in the other hand'); },
+    (cx, fy) => { fig('brain', { x: cx - 10, y: fy, pose: 'walk_out', phase: 0.25 }); lab(cx, fy + 62, 'brain walk_out', 'phase 0.25'); },
+    (cx, fy) => { fig('brain', { x: cx - 40, y: fy, pose: 'hold_card', blank: 0.7 }); lab(cx, fy + 62, 'brain hold_card', 'blank 0.7'); },
+    (cx, fy) => { fig('mc', { x: cx - 20, y: fy, pose: 'mic_talk', expr: 'happy', mouth: 0.3 }); lab(cx, fy + 62, 'mc', 'mic_talk'); },
+  ]);
+  // row 4: the props at s = 1 (the mic stand at 0.5)
+  const y4 = 90 + 4 * RH, rh4 = H - y4, cw4 = W / 7;
+  const cellsP = [
+    ['mic', (cx, cy) => { POV.PROPS.mic(g, cx - 50, cy + 40, {}); POV.PROPS.watch(g, cx + 60, cy + 10, { s: 1.4 }); POV.PROPS.chalk(g, cx + 60, cy + 90, { a: 0.5 }); }, 'mic · watch · chalk'],
+    ['micStand', (cx, cy) => POV.PROPS.micStand(g, cx, cy + 190, { s: 0.6 }), 'micStand, s 0.6'],
+    ['plateRice', (cx, cy) => { POV.PROPS.plateRice(g, cx, cy - 20, { steam: 1, t: T, s: 0.9 }); POV.PROPS.plateRice(g, cx, cy + 190, { steam: 0.33, t: T, s: 0.9 }); }, 'steam 1 · 0.33'],
+    ['cold, fork', (cx, cy) => { POV.PROPS.plateRice(g, cx, cy + 20, { cold: true, s: 0.9 }); POV.PROPS.fork(g, cx, cy + 170, { a: 1.4, rice: true }); }, 'cold · fork, rice'],
+    ['tray', (cx, cy) => { POV.PROPS.tray(g, cx, cy + 20, { t: T }); POV.PROPS.tray(g, cx, cy + 170, { items: 'canapes' }); }, "flutes · 'canapes'"],
+    ['glass, bottle', (cx, cy) => { POV.PROPS.glassRaise(g, cx - 55, cy + 80, { t: T }); POV.PROPS.waterBottle(g, cx + 60, cy + 80, {}); }, 'glassRaise · waterBottle'],
+    ['phoneSplash', (cx, cy) => { POV.PROPS.phoneSplash(g, cx, cy - 20, { k: 0.2, s: 0.5 }); POV.PROPS.phoneSplash(g, cx, cy + 110, { k: 0.48, s: 0.5, t: T }); POV.PROPS.phoneSplash(g, cx, cy + 230, { k: 0.85, s: 0.5, t: T }); }, 'k 0.2 · 0.48 · 0.85'],
+  ];
+  cellsP.forEach(([name, draw, note], i) => { const x0 = i * cw4, cx = x0 + cw4 / 2; box(x0, y4, cw4, rh4, i % 2 ? '#FBF4E8' : '#FFFFFF'); draw(cx, y4 + rh4 / 2 - 50); lab(cx, y4 + rh4 - 30, name, note); });
+  window.FRAME_READY = true;
+}
 </script>

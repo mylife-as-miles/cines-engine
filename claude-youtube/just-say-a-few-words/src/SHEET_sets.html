@@ -1,55 +1,85 @@
-<!doctype html><meta charset="utf-8"><title>Sets · Starts Next Monday</title>
+<!doctype html><meta charset="utf-8"><title>Sets · Just Say a Few Words</title>
 <script src="../kit/pov.js"></script><script src="../kit/sets.js"></script>
 <script>
-/* POV: YOUR ENTIRE LIFE STARTS NEXT MONDAY · SETS SHEET (reference, labels allowed). 1920 x 3046.
+/* POV: SOMEONE SAYS JUST SAY A FEW WORDS · SETS SHEET (reference, labels allowed). 1920 x 3496.
    Each panel is a full 1920 x 1080 frame drawn by the kit, shown here at a third. ?only=N draws panel N alone at full size (1920 x 1080),
    for full-size checks; panels are numbered in reading order from 1.
-   Row 1-2: the ARRIVALS board (SETS.arrivals) in its six statuses. Rows 3-6: the new sets (arrivalsHall, museum, desk, the living room's
-   mess and calendar, the front gate), with the cast standing at their anchors for scale. Row 7: props, the week calendar, a few of the cards (all of
-   them on SHEET_cards.html).
-   Rendered with: node tools/shoot.js src/SHEET_sets.html <out.png> 1920 3046 900 90000, then converted to frames/sets_sheet.jpg */
+   Rows 1-2: THE CLOCK (SETS.speechClock) in its states. Rows 3-5: the reception hall (SETS.weddingHall), both views, the aisle stretch,
+   the spot, the cake's face, with the cast at the set's anchors. Rows 6-7: the desert road, the 2009 classroom in sepia, the kitchen sink.
+   Row 8: props (the cake, the mic stand, the trap baited with a mic) and a few cards (all of them on SHEET_cards.html).
+   Rendered with: node tools/shoot.js src/SHEET_sets.html <out.png> 1920 3496 900 90000, then converted to frames/sets_sheet.jpg */
 window.addEventListener('load', async () => {
   const Q = new URLSearchParams(location.search), ONLY = +(Q.get('only') || 0);
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
   const FONT = '"Nunito", "Inter", Arial, sans-serif', INK = '#1c1c1c';
-  const fig = (g, who, a, o) => { if (a) POV.figure(g, who, Object.assign({ x: a.x, y: a.y, scale: a.s, t: 1.3 }, o || {})); };
-  const FILL = [{ who: 'NEW YEAR YOU', time: 'JAN 01', status: 'CANCELLED' }, { who: 'SUMMER BODY', time: 'JUN 01', status: 'DELAYED' }, { who: 'TIDY YOU', time: 'SAT 10:00', status: 'ON HOLD' }];
-  const MY = (o) => [Object.assign({ who: 'MONDAY YOU', time: 'MON 05:00' }, o)].concat(FILL);
-  const board = (o) => (g) => { SETS.plain(g, {}); SETS.arrivals(g, Object.assign({ time: 0.6 }, o)); };
+  const has = (w) => window.POV && POV.FEATURES && (POV.FEATURES.who.includes(w) || (POV.FEATURES.aliases || []).includes(w));
+  const who = (w, alt) => has(w) ? w : alt;
+  const fig = (g, w, a, o) => { if (a) POV.figure(g, w, Object.assign({ x: a.x, y: a.y, scale: a.s, t: 1.3, facing: a.facing || 1 }, o || {})); };
+  // seated at a table: the set's seat anchors are the feet; the seat is seatDY * s above them
+  const sit = (g, w, a, o) => { if (a) fig(g, w, a, Object.assign({ pose: 'sit', view: a.view || 'front', seatAt: { x: a.x, y: a.y - (a.seatDY || 224) * a.s } }, o || {})); };
+  const wed = (o) => Object.assign({ outfit: 'wedding' }, o || {});
+  const plate = (g, a, o) => { if (a && POV.PROPS && POV.PROPS.plateRice) POV.PROPS.plateRice(g, a.x, a.y, Object.assign({ s: a.s * 0.62, steam: 1, t: 0.6 }, o || {})); };
+  const clock = (o) => (g) => { SETS.plain(g, {}); SETS.speechClock(g, Object.assign({ time: 0.3 }, o)); };
+  // the guests view with its tables filled: far row, your table, the near row (the child, Uncle)
+  const guests = (o, extra) => (g) => {
+    o = Object.assign({ view: 'guests', time: 0.6 }, o || {}); const r = SETS.weddingHall(g, o), A = r.anchors;
+    sit(g, 'friend', A.farLB, wed()); sit(g, 'cousin', A.farRB, wed()); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['far'] }));
+    sit(g, 'mum', A.yourSeatL, wed({ view: 'side', facing: 1, expr: 'neutral' })); sit(g, 'aunt', A.yourSeatR, wed({ view: 'side', facing: -1 }));
+    sit(g, 'hero', A.yourSeat, { pose: 'sit_eat', bite: 0.7 }); sit(g, 'stranger', A.midLB, wed()); sit(g, 'boss', A.midRB, wed());
+    SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['mid'] })); plate(g, A.yourPlate, { steam: o.steam == null ? 1 : o.steam });
+    if (extra) extra(g, r);
+    sit(g, who('child', 'fb_okafor_son'), A.childSeat, { expr: 'stare' }); sit(g, who('uncle', 'dad'), A.uncleSeat, wed()); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['near'] }));
+    return r;
+  };
+  const front = (o, cast) => (g) => {
+    o = Object.assign({ time: 0.6 }, o || {}); const r = SETS.weddingHall(g, o), A = r.anchors;
+    sit(g, who('bride', 'sis'), A.bride, wed()); sit(g, who('groom', 'coworker'), A.groom, wed()); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['head'] }));
+    sit(g, who('child', 'fb_okafor_son'), A.childSeat, { expr: 'stare' }); sit(g, 'aunt', A.frontRL, wed({ view: 'side', facing: -1 })); sit(g, 'friend', A.frontRB, wed());
+    SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['mid'] }));
+    if (cast) cast(g, r);
+    sit(g, who('uncle', 'dad'), A.nearRB, wed()); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['near'] }));
+    return r;
+  };
 
   const P = [
-    // ---- the board
-    ['EXPECTED · MON 05:00', 'Q01, Q02 · the default rows', board({})],
-    ['NOW ARRIVING', 'Q03 · blinks', board({ rows: MY({ status: 'NOW ARRIVING', from: 'EXPECTED' }), flip: 1 })],
-    ['POSTPONED · DUE TO MONDAY', 'Q03 · o.reason: the second line', board({ rows: MY({ status: 'POSTPONED', from: 'NOW ARRIVING' }), flip: 1, reason: 'DUE TO MONDAY', reasonFlip: 1 })],
-    ['POSTPONED ×40', 'Q05 · row.count rolls the number', board({ rows: MY({ status: 'POSTPONED', count: 40 }), reason: 'DUE TO MONDAY' })],
-    ['NEVER ARRIVES', 'Q06 · row.spin: the time flaps keep spinning', board({ rows: MY({ status: 'NEVER ARRIVES', spin: true }), time: 1.37 })],
-    ['ARRIVED · TUE', 'Q08 · row.strike: MON struck through', board({ rows: MY({ status: 'ARRIVED · TUE', strike: 1 }) })],
-    // ---- the sets
-    ['arrivalsHall', 'Q02 · carpet 1, items 5, the board on the wall', (g) => { const r = SETS.arrivalsHall(g, { carpet: 1, items: 5, time: 0.6, board: { rows: MY({ status: 'EXPECTED' }) } }); fig(g, 'hero', r.anchors.left, { expr: 'neutral' }); SETS.arrivalsHallFront(g, {}); }],
-    ['arrivalsHall', 'Q02 · carpet 0.55 unrolling, items dropping in', (g) => { SETS.arrivalsHall(g, { carpet: 0.55, items: [1, 1, 0.7, 0.25, 0], time: 0.6 }); SETS.arrivalsHallFront(g, {}); }],
-    ['arrivalsHall', 'Q08 · doors open, dim 0.6, spot on you', (g) => { const r = SETS.arrivalsHall(g, { carpet: 1, doors: 1, items: 5, dim: 0.6, spot: { x: 600, y: 1000, k: 1 }, time: 0.6, board: { rows: MY({ status: 'ARRIVED · TUE', strike: 1 }) } }); fig(g, 'monday_you', r.anchors.carpet, { glow: 0.4 }); fig(g, 'hero', { x: 600, y: 1000, s: 1 }); SETS.arrivalsHallFront(g, {}); }],
-    ['museum', 'Q06 · glow 1, a figure in the case (anchor case)', (g) => { const r = SETS.museum(g, { glow: 1, time: 0.6 }); fig(g, 'monday_you', r.anchors.case, { glow: 1 }); SETS.museumFront(g, { glow: 1, time: 0.6 }); fig(g, 'hero', r.anchors.right, { expr: 'neutral' }); }],
-    ['museum', 'Q06 · the empty bench; dim, spot, peekers in the doorway (door.clip)', (g) => { const r = SETS.museum(g, { dim: 0.6, spot: { x: 1420, y: 1000, k: 1 }, time: 0.6 }); fig(g, 'monday_you', r.anchors.case); SETS.museumFront(g, {}); const c = r.anchors.door.clip; g.save(); g.beginPath(); g.rect(c.x, c.y, c.w, c.h); g.clip(); fig(g, 'mum', r.anchors.peek1); fig(g, 'coworker', r.anchors.peek3); fig(g, 'friend', r.anchors.peek2); g.restore(); fig(g, 'hero', { x: 1420, y: 1000, s: 1 }); }],
-    ['desk', "Q07 · night, notebook open, sentence, shoes 1, seated; deskFront desk", (g) => { const o = { tod: 'night', notebook: 'open', sentence: 'It was a Tuesday.', shoes: 1 }; const r = SETS.desk(g, o); fig(g, 'hero', r.anchors.seat, { pose: 'sit', seatAt: r.anchors.seat, facing: -1, outfit: 'pajamas' }); SETS.deskFront(g, Object.assign({ parts: ['desk'] }, o)); }],
-    ['desk', "Q07 · evening, notebook 'shut', standing (anchor stand)", (g) => { const r = SETS.desk(g, { tod: 'evening', notebook: 'shut' }); fig(g, 'hero', r.anchors.stand, { expr: 'neutral' }); }],
-    ['living + mess + calendar', 'Q01 · evening, mess 1, calendar ring TUE, MON circled, rays', (g) => { const o = { tod: 'evening', mess: 1, calendar: { ring: 'TUE', circle: 1, rays: 0.4 }, time: 0.6 }; const r = SETS.living(g, o); fig(g, 'hero', r.anchors.sofa_seat_r, { pose: 'sit', seatAt: r.anchors.sofa_seat_r }); SETS.livingFront(g, o); }],
-    ['living · the calendar', 'Q01 · cam zoom 2.4 on anchor calendar: MON glows', (g) => { const o = { tod: 'evening', mess: 1, calendar: { ring: 'TUE', circle: 1, glow: 1 }, time: 0.6, cam: { zoom: 2.4, x: 1094, y: 349 } }; SETS.living(g, o); }],
-    ['living · the dream flat', 'Q01 bubble, end screen · morning, sparkle 1, notebook open', (g) => { const o = { tod: 'morning', sparkle: 1, notebook: 'open', calendar: { circle: 1, glow: 1 }, time: 0.6 }; SETS.living(g, o); SETS.livingFront(g, o); }],
-    ['gate (street {gate: true})', 'Q07 · day; walking pathAt(0.4); touching at anchor gate', (g) => { const r = SETS.street(g, { gate: true }); fig(g, 'hero', r.pathAt(0.4), { facing: 1 }); fig(g, 'hero', r.anchors.gate, { pose: 'touch_gate', facing: 1 }); SETS.streetFront(g, { gate: true }); }],
-    ['gate', 'evening, gateOpen 0.7, at the door (anchor door)', (g) => { const r = SETS.gate(g, { tod: 'evening', gateOpen: 0.7 }); fig(g, 'hero', r.anchors.door); SETS.gateFront(g, {}); }],
-    // ---- props and the calendar card
-    ['weekCalendar (card)', "Q07 · today 'TUE', strike 'MON'", (g) => { SETS.plain(g, {}); SETS.weekCalendar(g, { today: 'TUE', strike: 'MON' }); }],
-    ['notebookProp · tableItem', 'new · shiny · scruffy · imaginary · open; the five table items', (g) => {
-      SETS.plain(g, {}); ['new', 'shiny', 'scruffy', 'imaginary'].forEach((k, i) => SETS.notebookProp(g, 260 + i * 330, 470, 1.5, { kind: k, time: 0.7 }));
-      SETS.notebookProp(g, 1640, 430, 1.4, { open: true, text: 'It was a Tuesday.', lines: 0.6 });
-      ['notebook', 'gymClothes', 'domains', 'ringLight', 'calendar'].forEach((k, i) => SETS.tableItem(g, k, 260 + i * 350, 980, 1.25, { time: 0.6 }));
-    }],
+    // ---- THE CLOCK
+    ['3:00 · running', 'Q01, Q02 · {secs: 180}: the hand at 12, the colon pulses', clock({ secs: 180 })],
+    ['2:30', 'Q02 · {secs: 150}: the elapsed sweep in pale red', clock({ secs: 150 })],
+    ['quick pause', 'Q05 · {secs: 140, paused: 1, pausedLabel: false}: a badge, frost', clock({ secs: 140, paused: 1, pausedLabel: false })],
+    ['1:30 · the red zone', 'Q06 · {secs: 90}: rim, sweep and digits go red, it glows', clock({ secs: 90, time: 0.1 })],
+    ['PAUSED, frozen', 'Q07 · {secs: 62, paused: 1}: the PAUSED plate on chains', clock({ secs: 62, paused: 1 })],
+    ['0:00 · the bell', 'Q09 · {secs: 0, done: 1}: gold, rays, a bell rings', clock({ secs: 0, done: 1, time: 0.15 })],
+    // ---- the reception hall
+    ['weddingHall · front', 'Q01 · the couple, the child, the MC; cakeFace off', front({}, (g, r) => { fig(g, who('mc', 'boss'), r.anchors.mc, wed({ pose: 'mic_talk', facing: -1 })); })],
+    ['weddingHall · guests', 'Q01 · your table, the rice (yourPlate), the child, Uncle', guests({})],
+    ['guests · the spot', 'Q01 · cam zoom 2 on yourSeat, spot, dim 0.6', (g) => {
+      const r0 = SETS.weddingHall(g, { view: 'guests' }), ys = r0.anchors.yourSeat; g.clearRect(0, 0, 1920, 1080);
+      const o = { view: 'guests', cam: { x: ys.x, y: ys.y - 200, zoom: 2 }, spot: { x: ys.x, y: ys.y, k: 1 }, dim: 0.6 }, r = SETS.weddingHall(g, o), A = r.anchors, tint = r.tint;
+      sit(g, 'mum', A.yourSeatL, wed({ view: 'side', facing: 1, tint })); sit(g, 'aunt', A.yourSeatR, wed({ view: 'side', facing: -1, tint })); sit(g, 'hero', A.yourSeat, { expr: 'aghast' });
+      SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['mid'] })); plate(g, A.yourPlate); }],
+    ['aisle 0.5', 'Q02 · {aisle: 0.5}: the room stretches; aisleAt(0.15)', (g) => { const o = { aisle: 0.5, time: 0.6 }, r = SETS.weddingHall(g, o); SETS.weddingHallFront(g, Object.assign({ rows: ['head', 'mid', 'near'] }, o)); fig(g, 'hero', r.aisleAt(0.15), { pose: 'jelly', wob: 0.6 }); }],
+    ['aisle 1', 'Q02 · {aisle: 1}: the mic far, far away; you at anchor start', (g) => { const o = { aisle: 1, time: 0.6 }, r = SETS.weddingHall(g, o); SETS.weddingHallFront(g, Object.assign({ rows: ['head', 'mid', 'near'] }, o)); fig(g, 'hero', r.anchors.start, { expr: 'aghast' }); }],
+    ['at the mic', "Q02, Q08 · {mic: false}; you at speaker, the engine's stand", (g) => { const o = { mic: false, time: 0.6, cam: { x: 960, y: 420, zoom: 1.6 } }, r = SETS.weddingHall(g, o), A = r.anchors;
+      sit(g, who('bride', 'sis'), A.bride, wed()); sit(g, who('groom', 'coworker'), A.groom, wed()); SETS.weddingHallFront(g, Object.assign({}, o, { rows: ['head'] }));
+      fig(g, 'hero', A.speaker, { pose: 'hold_mic', micStand: true }); }],
+    ['the cake · unimpressed', "Q06 · {cakeFace: 'unimpressed'}, cam zoom 3 on anchor cake", (g) => { const c = SETS.weddingHall(g, {}).anchors.cake; g.clearRect(0, 0, 1920, 1080); SETS.weddingHall(g, { cakeFace: 'unimpressed', time: 0.5, cam: { x: c.x, y: c.y - 90, zoom: 3 } }); }],
+    ['the child', 'Q02 · guests view, cam zoom 2.4 on anchor childSeat', (g) => { const c = SETS.weddingHall(g, { view: 'guests' }).anchors.childSeat; g.clearRect(0, 0, 1920, 1080); guests({ cam: { x: c.x + 40, y: c.y - 330 * c.s, zoom: 2.4 } })(g); }],
+    ['the waiter', 'Q06 · waiterAt(0.55): every head follows him; the rice one wisp', guests({ steam: 0.33 }, (g, r) => fig(g, who('waiter', 'stranger'), r.waiterAt(0.55), wed({ pose: 'walk', phase: 0.3 })))],
+    // ---- the other sets
+    ['desertRoad', "Q02 · roadAt(0.02): the trudge; the sign MIC 40 KM", (g) => { const r = SETS.desertRoad(g, { time: 0.6 }); fig(g, 'hero', r.roadAt(0.02, 60), { pose: 'trudge', phase: 0.3 }); }],
+    ['desertRoad · the horizon', 'Q02 · cam zoom 2.6 on anchor mic: heat shimmer, a glint', (g) => { const m = SETS.desertRoad(g, {}).anchors.mic; g.clearRect(0, 0, 1920, 1080); SETS.desertRoad(g, { time: 1.2, cam: { x: m.x, y: m.y - 60, zoom: 2.6 } }); }],
+    ['school {sepia: true}', 'Q06 · the 2009 classroom; teacher, small you; sepiaWash after', (g) => { const o = { sepia: true }, r = SETS.school(g, o), A = r.anchors;
+      fig(g, who('teacher', 'mum'), A.teacher, { pose: 'point', facing: -1 }); fig(g, 'hero', A.desk2, { pose: 'sit', age: 'kid', seatAt: { x: A.desk2.x, y: A.desk2.y }, facing: -1 }); SETS.schoolFront(g, o); SETS.sepiaWash(g, 1); }],
+    ['school · flashbackFrame', "Q06 · the frame card over the sepia room, year '2009'", (g) => { SETS.school(g, { sepia: true }); SETS.schoolFront(g, { sepia: true }); SETS.flashbackFrame(g, { year: 2009, time: 0.5 }); }],
+    ['kitchen {sink: true}', 'Q08 · splash 0.2: the phone falls; you behind the island', (g) => { const o = { sink: true, splash: 0.2, time: 0.6 }, r = SETS.kitchen(g, o); fig(g, 'hero', r.anchors.you, { expr: 'aghast', facing: -1 }); SETS.kitchenFront(g, o); }],
+    ['kitchen · the splash', 'Q08 · splash 0.45, cam zoom 1.8 on anchor splash', (g) => { const o = { sink: true, splash: 0.45, time: 0.6, cam: { x: 960, y: 600, zoom: 1.8 } }, r = SETS.kitchen(g, o); fig(g, 'hero', r.anchors.you, { expr: 'aghast', facing: -1 }); SETS.kitchenFront(g, o); }],
+    // ---- props and a few cards
+    ['weddingCake · micStand', "cakeFace 'unimpressed', 'shock', 'smile', 'neutral'; the stand", (g) => { SETS.plain(g, {}); ['unimpressed', 'shock', 'smile', 'neutral'].forEach((f, i) => SETS.weddingCake(g, 300 + i * 380, 860, 1.25, { face: f, time: 0.4 })); SETS.micStand(g, 1760, 980, 0.95); }],
+    ['trap {bait: \'mic\'}', 'Q04 · a trap with a microphone; shut 0', (g) => { SETS.plain(g, {}); SETS.trap(g, { bait: 'mic', time: 0.6 }); }],
     ['the cards', 'all of them: frames/sets_cards.jpg', (g) => {
       SETS.plain(g, {}); const p = { prop: true, time: 0.6 };
-      SETS.timer(g, Object.assign({ x: 330, y: 300, scale: 0.62, secs: 600 }, p)); SETS.heroBadge(g, Object.assign({ x: 960, y: 290, scale: 0.6 }, p));
-      SETS.reminder(g, Object.assign({ x: 1530, y: 300, scale: 0.6, when: 'MON', strike: 1 }, p));
-      SETS.trap(g, Object.assign({ x: 430, y: 790, scale: 0.5 }, p)); SETS.typedLine(g, Object.assign({ x: 1340, y: 800, scale: 0.62, t: 0.7 }, p));
+      SETS.speechClock(g, 960, 600, 0.6, Object.assign({ secs: 90 }, p)); SETS.mistakeCard(g, 420, 300, 0.6, Object.assign({ n: 1, rot: -0.06 }, p));
+      SETS.lifeRing(g, 1500, 330, 0.62, p); SETS.fewWords(g, 1440, 860, 0.55, Object.assign({ cross: 1 }, p)); SETS.panicLabel(g, 430, 840, 0.6, p);
     }],
   ];
 
@@ -58,14 +88,14 @@ window.addEventListener('load', async () => {
     const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round'; const p = P[ONLY - 1]; if (p && p[2]) p[2](g); window.FRAME_READY = true; return;
   }
   const W = 1920, TW = 608, TH = 342, GAP = 24, ROWH = TH + 52, HEAD = 100, SEC = 56;
-  const sections = [['THE ARRIVALS BOARD · SETS.arrivals · the running gag, its six statuses', 6], ['THE SETS · with the cast at their anchors for scale', 12], ['PROPS AND CARDS', 3]];
+  const sections = [['THE CLOCK · SETS.speechClock · the running gag, its states', 6], ['THE RECEPTION HALL · SETS.weddingHall · with the cast at its anchors', 9], ['THE LONG WALK, THE FLASHBACKS · desertRoad, school {sepia}, kitchen {sink}', 6], ['PROPS AND CARDS', 3]];
   const H = HEAD + sections.reduce((a, s) => a + SEC + Math.ceil(s[1] / 3) * ROWH, 0) + 20;
   document.documentElement.style.cssText = 'margin:0;background:#222;overflow:hidden'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block'; document.body.appendChild(cv);
   const g = cv.getContext('2d');
   const txt = (s, x, y, size, col, weight, align) => { g.fillStyle = col || INK; g.font = `${weight || 800} ${size}px ${FONT}`; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
   g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, W, H);
-  txt('STARTS NEXT MONDAY  ·  SETS', 40, 68, 46, INK, 900);
+  txt('JUST SAY A FEW WORDS  ·  SETS', 40, 68, 46, INK, 900);
   txt('kit/sets.js · each panel a full 1080p frame at a third · ?only=N for full size', W - 40, 66, 24, '#6B6B6B', 700, 'right');
   const off = document.createElement('canvas'); off.width = 1920; off.height = 1080; const og = off.getContext('2d');
   let y = HEAD, n = 0;

@@ -132,7 +132,7 @@
     o = Object.assign({}, o || {}); const P = POVk(); const seat = o.seated; delete o.seated; if (!P) return o;
     if (o.expr && EXPR_SUB[o.expr] && !exprHas(o.expr)) { if (o.expr === 'stare') o.noBlink = true; o.expr = EXPR_SUB[o.expr]; }
     if (o.pose === 'walk_back') o.pose = 'walk';
-    const name = typeof o.pose === 'string' ? o.pose : null, extra = { bite: o.bite, wob: o.wob, rise: o.rise, n: o.n };
+    const name = typeof o.pose === 'string' ? o.pose : null, extra = { bite: o.bite, wob: o.wob, rise: o.rise, n: o.n, t: o.t };
     const mark = () => { if (name && !P.POSES[name] && POSE_SI[name]) { if (!QUIET[name]) stood('pose ' + name + ' (stand-in)'); o._prop = PROP_OF[name]; o._heart = name === 'heart_pound'; o._watch = name === 'check_watch'; if (name === 'yawn' && o.mouth == null) o.mouth = 0.85; } };
     if (seat) {
       if (o.view !== 'back') o.view = seat;
@@ -171,7 +171,7 @@
 
   // ================================================================ figures
   FW.fig = function (c, role, o) {
-    o = Object.assign({}, o || {});
+    o = Object.assign({}, o || {}); if (o.t == null) o.t = c.t;
     if (role === 'you') return figDraw(c, 'you', figOpts('you', o));
     if (role === 'brain') return FW.brain(c, o);
     if (role === 'child') return FW.child(c, o);
@@ -387,6 +387,14 @@
     const z0 = 1 / S.s, z1 = 1 / M.s, z = lerp(z0, z1, e), X0 = (S.x - 960) * z0, X1 = (M.x - 960) * z1, X = lerp(X0, X1, e);
     const y = lerp(S.y, M.y, (1 / z - 1 / z0) / (1 / z1 - 1 / z0)); return { x: 960 + X / z, y, s: 1 / z * (S.s * z0) }; };
 
+  // you at the mic in the front view, the camera on you (o.cam {x, y, zoom}; default the mic, zoom 2); the rest as FW.front
+  FW.atMic = function (c, o) { o = Object.assign({}, o || {}); const cam = Object.assign({ x: 960, y: 470, zoom: 2 }, o.cam || {}); delete o.cam; c.camera(cam);
+    return FW.front(c, Object.assign({ youAt: 'mic', mc: false }, o)); };
+  // your table in the guests view, the camera on it (o.cam; default your table, zoom 2.4); the rest as FW.guests
+  FW.atTable = function (c, o) { o = Object.assign({}, o || {}); const cam = Object.assign({ x: 960, y: 470, zoom: 2.4 }, o.cam || {}); delete o.cam; c.camera(cam); return FW.guests(c, o); };
+  // where faces are (world px): yours at your seat (guests view) and at the mic (front view), for lookAt
+  FW.FACE = { table: [955, 341], mic: [960, 300], plate: [947, 470] };
+
   // ================================================================ the long walk: the aisle stretched (the dolly zoom), and the desert road
   // the aisle stretching (k 0..1): you at your table's start mark in the foreground, the far end of the room pulling away
   FW.aisleShot = function (c, k, o) {
@@ -419,7 +427,10 @@
       text(g, 'MIC', 0, -380, { size: 64, weight: 900, color: '#FFFFFF', letter: 4 }); text(g, '40 KM', 0, -300, { size: 76, weight: 900, color: '#FFFFFF', letter: 2 }); g.restore(); }
     return { anchorsSet: FW.DESERT, floorY: 1000 };
   };
-  FW.desert = (c, o) => c.set('desertRoad', o || {});
+  // the kit's road reads o.sign as the board's lines: the stand-in's numeric sign (its rise) and scroll stay with the stand-in
+  FW.desert = function (c, o) { o = Object.assign({}, o || {}); if (SK('desertRoad')) { if (typeof o.sign === 'number') delete o.sign; delete o.scroll; } return c.set('desertRoad', o); };
+  // the kit road's perspective (x = 960 + X / Z, y = 470 + 800 / Z, s = 1 / Z): a point on the road at depth Z, X across
+  FW.roadAt = (X, Z) => ({ x: 960 + X / Z, y: 470 + 800 / Z, s: 1 / Z });
 
   // ================================================================ inside your head: the brain's little room
   // the cutaway: your skull's wall round the frame, a cosy room, two round eye windows on the right looking out at the hall, the EXIT door at
@@ -452,7 +463,7 @@
   // ================================================================ the 2009 flashback and the kitchen
   // the classroom (the kit's school, o.sepia when it draws it); the frame toned sepia after the figures with FW.sepia
   FW.school = (c, o) => c.set('school', Object.assign({ view: 'class', sepia: true }, o || {}));
-  FW.sepia = function (c, k) { if (k <= 0) return; c.after.push(g => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.85 * k; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H);
+  FW.sepia = function (c, k) { if (k <= 0) return; if (SK('sepiaWash')) { c.after.push(g => SK('sepiaWash')(g, k)); return; } c.after.push(g => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.85 * k; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H);
     g.globalCompositeOperation = 'multiply'; g.globalAlpha = 0.55 * k; g.fillStyle = '#E2BC8A'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
     const v = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.0); v.addColorStop(0, 'rgba(90,60,30,0)'); v.addColorStop(1, `rgba(90,60,30,${0.45 * k})`); g.globalAlpha = 1; g.fillStyle = v; g.fillRect(0, 0, W, H); g.restore(); }); };
   FW.kitchen = (c, o) => c.set('kitchen', Object.assign({ sink: true }, o || {}));
@@ -720,6 +731,23 @@
     g.save(); g.translate(x + side * (40 + 220 * (1 - k)), y); g.scale(side * s, s); g.rotate(-0.25 + 0.2 * k);
     rr(g, -10, -120, 150, 240, 60); inked(g, '#FCEBCB', 7); for (let i = 0; i < 4; i++) { rr(g, -10 + i * 34, -230 + Math.abs(i - 1.5) * 18, 36, 140, 18); inked(g, '#FCEBCB', 6); }
     rr(g, 110, -60, 60, 120, 30); inked(g, '#FCEBCB', 6); rr(g, 40, 100, 130, 200, 30); inked(g, C.teal, 7); g.restore();
+  };
+
+  // a small gold key (the whole secret), turning slowly, with a glint: (x, y) its centre (screen or world)
+  FW.key = function (g, x, y, s, t, k) {
+    if (k <= 0) return; const e = ease.outBack(clamp(k, 0, 1), 1.8); g.save(); g.translate(x, y); g.scale(s * (0.35 + 0.65 * e), s * (0.35 + 0.65 * e)); g.rotate(-0.5 + 0.08 * Math.sin(t * 1.6)); g.globalAlpha *= clamp(k * 4, 0, 1); g.lineJoin = 'round';
+    ell(g, 10, 14, 230, 70); g.fillStyle = 'rgba(70,32,16,0.18)'; g.fill();
+    g.beginPath(); g.arc(-130, 0, 90, 0, TAU); g.arc(-130, 0, 42, 0, TAU, true); inked(g, C.gold, 7);
+    rr(g, -50, -22, 270, 44, 14); inked(g, C.gold, 7); rr(g, 150, 18, 30, 54, 6); inked(g, C.gold, 6); rr(g, 196, 18, 26, 40, 6); inked(g, C.gold, 6);
+    ell(g, -150, -40, 16, 10, -0.6); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fill(); g.restore();
+    GFX.sparkles(g, x, y, 230 * s, t, 5, '#FFF3C4');
+  };
+  // a gold banquet chair seen from the front (the hall's), its seat front at (x, y) on the floor: (x, y) the feet line
+  FW.chair = function (g, x, y, s) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'round';
+    for (const sx of [-1, 1]) { rr(g, sx * 96 - 7, -470, 14, 470, 6); inked(g, '#E3B55C', 4.5); }
+    for (const yy of [-452, -400, -348]) { rr(g, -96, yy, 192, 12, 5); inked(g, '#E3B55C', 4); }
+    rr(g, -112, -236, 224, 34, 12); inked(g, '#FFF8EC', 5); g.restore();
   };
 
   // ================================================================ the end screen

@@ -4705,6 +4705,11 @@
     rapt: { brows: { lift: 0.08, tilt: 0.06, arch: 0.3 }, eyes: { r: 1.08, pupil: 1.25, gloss: 1 }, mouth: { k: 'smile', w: 0.16, c: 0.05 } },
   });
   const fwT = o => (o.t != null ? +o.t : (o.phase || 0) * 2), smooth01 = u => u * u * (3 - 2 * u);
+  function fwGrip(side, fist, bend, ul, fl, hrot, shR) {   // the wrist target that puts a fist's centre on `fist` (pelvis space, the torso upright)
+    const sg = side === 'L' ? -1 : 1, S = [sg * RIG.sh[0], RIG.sh[1] - (shR || 0)], L1 = RIG.upper * (ul || 1), L2 = RIG.fore * (fl || 1);
+    let W = fist.slice(); for (let i = 0; i < 5; i++) { const r = ik2(S, W, L1, L2, bend, false), d = dir(angOf(r[0], r[1]) + (hrot || 0)); W = [fist[0] - d[0] * 19, fist[1] - d[1] * 19]; }
+    return W;
+  }
   // ---- the hero's poses (and anyone's): every one takes t (seconds) for its small motion
   Object.assign(POSES, {
     // rising out of the chair, the feet planted: rise 0 (seated, seat as 'sit') .. 1 (standing); (x, y) = the feet on the floor, as 'sit'.
@@ -4731,18 +4736,21 @@
       const leg = (sg, s) => ({ a: sg * 0.03 - sg * 0.13 * w * s, k: -sg * 0.32 * w * s });
       return { stance: 'front', ground: true, lean: 0.04 * sb * w, head: { tilt: -0.06 * sb * w }, sweat: 0.7 * w, fwJelly: w,
         legL: leg(-1, sL), legR: leg(1, sR),
-        armL: { a: -1.2 - 0.18 * sb * w, e: -0.3 + 0.2 * sL * w, hand: 'open' }, armR: { a: 1.2 + 0.18 * Math.sin(t * 6.3 + 1.4) * w, e: 0.3 - 0.2 * sR * w, hand: 'open' } };
+        armL: { a: -0.85 - 0.14 * sb * w, e: -1.3 + 0.18 * sL * w, hand: 'open', flip: 1 }, armR: { a: 0.85 + 0.14 * Math.sin(t * 6.3 + 1.4) * w, e: 1.3 - 0.18 * sR * w, hand: 'open', flip: -1 } };
     },
     // both hands round a hand mic held up under the chin (opts.micStand: its stand under it, the mic in its clip)
-    hold_mic: o => Object.assign({ stance: 'front', head: { nod: 0.06 }, fwMic: 1,
-      armR: { ik: [26, -206], bend: -1, ul: 0.9, fl: 0.9, hand: 'fist', flip: -1, hrot: 0.2 }, armL: { ik: [6, -166], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -0.3 },
-      prop: { k: 'mic', hand: 'R', along: 19, off: [0, 0], a: -0.18, s: 1, tipLen: 66 } }, STAND_LEGS),
+    hold_mic: o => { const a = -0.15, ms = 1.1, G = [22, -182], G2 = [G[0] - Math.sin(a) * 42 * ms, G[1] + Math.cos(a) * 42 * ms];
+      return Object.assign({ stance: 'front', head: { nod: 0.06 },
+        armR: { ik: fwGrip('R', G, -1, 0.9, 0.9, -0.1), bend: -1, ul: 0.9, fl: 0.9, hand: 'fist', flip: -1, hrot: -0.1 },
+        armL: { ik: fwGrip('L', G2, 1, 0.9, 0.9, 0.1), bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: 0.1 },
+        prop: { k: 'mic', at: G, a, s: ms, tipLen: 68 } }, STAND_LEGS); },
     // talking into the mic held in the far hand, the near hand gesturing, palm up (t)
     mic_talk: o => { const t = fwT(o), g1 = Math.sin(t * 2.3), g2 = Math.sin(t * 1.7 + 0.6);
-      return Object.assign({ stance: 'front', head: { tilt: 0.025 * g1 }, fwMic: 1,
-        armL: { ik: [-22, -200], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -0.2 },
+      const G = [-16, -178];
+      return Object.assign({ stance: 'front', head: { tilt: 0.025 * g1 },
+        armL: { ik: fwGrip('L', G, 1, 0.9, 0.9, 0.1), bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: 0.1 },
         armR: { ik: [176 + 12 * g1, -136 + 16 * g2], bend: 1, hand: 'open', flip: 1, hrot: -0.35 + 0.15 * g2 },
-        prop: { k: 'mic', hand: 'L', along: 19, a: 0.3, s: 1, tipLen: 66 } }, STAND_LEGS); },
+        prop: { k: 'mic', at: G, a: 0.22, s: 1.1, tipLen: 68 } }, STAND_LEGS); },
     // the long walk: a short heavy stride, bent forward, head down, sweating, a water bottle in the near hand (phase, stride)
     trudge: o => { const w = POSES.walk(Object.assign({}, o, { stride: o.stride || 0.24 })), s = Math.sin(TAU * (o.phase || 0));
       return Object.assign(w, { lean: 0.17, head: { turn: 0.25, nod: 0.32, sink: 10, tilt: 0.03 }, sweat: o.sweat != null ? o.sweat : 0.8,
@@ -4750,12 +4758,14 @@
         armL: { a: -0.04 - 0.08 * s, e: 0.06, hand: 'hold', flip: 1, hs: 1.05 }, armR: { a: 0.08 + 0.12 * (0.5 - 0.5 * s), e: 0.2, hand: 'relax', hs: 1.05 },
         prop: { k: 'waterBottle', hand: 'L', along: 18, a: 0.06, s: 0.85 } }); },
     // seated at the table, eating: bite 0 (the fork at the plate) .. 1 (at the mouth); seated like 'sit' (seat, seatAt), view 'front' by
-    // default; opts.plate draws the plate (o.steam, o.cold) at o.plateAt (pelvis space, default [20, -10]); the mouth opens for the fork
+    // default; opts.plate draws the plate (o.steam, o.cold) at o.plateAt (pelvis space; default on the table top, o.tableY px above the floor,
+    // default 300); the mouth opens for the fork
     sit_eat: o => {
-      const b = clamp(o.bite == null ? 0 : +o.bite, 0, 1), e = smooth01(b), base = POSES.sit(Object.assign({}, o, { view: o.view || 'front' })), pa = o.plateAt || [20, -10];
+      const b = clamp(o.bite == null ? 0 : +o.bite, 0, 1), e = smooth01(b), base = POSES.sit(Object.assign({}, o, { view: o.view || 'front' })), seat = o.seat == null ? 200 : +o.seat;
+      const pa = o.plateAt || [20, seat + 24 - (o.tableY != null ? +o.tableY : 300) + 16];   // on the table top, just in front
       const wr = [lerp(pa[0] + 24, 36, e), lerp(pa[1] - 12, -238, e)], open = b > 0.55 && b < 0.98;
       return Object.assign(base, { head: { nod: 0.3 * (1 - e) - 0.05 * e, tilt: 0.04 * e }, face: open ? { mouth: { k: 'o', w: 0.075, h: 0.1 } } : undefined,
-        armL: { ik: [-70, -18], bend: 1, ul: 0.9, hand: 'flat', flip: 1, hrot: 0.35 }, armR: { ik: wr, bend: -1, ul: 0.9, fl: 0.92, hand: 'fist', flip: -1, hrot: 0.1 },
+        armL: { ik: [-74, pa[1] - 6], bend: 1, ul: 0.9, hand: 'flat', flip: 1, hrot: 0.35 }, armR: { ik: wr, bend: -1, ul: 0.9, fl: 0.92, hand: 'fist', flip: -1, hrot: 0.1 },
         prop: { k: 'fork', hand: 'R', along: 16, align: true, a: 0, s: 0.95, rice: b > 0.08 && b < 0.97, tipLen: 70 },
         prop2: o.plate ? { k: 'plateRice', at: [pa[0], pa[1] + 8], s: 0.62, steam: o.steam, cold: o.cold, frost: o.frost, t: o.t } : undefined });
     },
@@ -4784,7 +4794,7 @@
       return Object.assign({ stance: 'front', lean: 0.03 * lx, head: { turn: 0.62 * lx, tilt: -0.04 * lx }, look: lk, armL: STAND_ARML, armR: STAND_ARMR }, STAND_LEGS); },
     // Uncle: the wrist up, looking down at the watch, the other forefinger tapping it (t)
     check_watch: o => { const t = fwT(o), tap = Math.max(0, Math.sin(t * 11));
-      return Object.assign({ stance: 'front', head: { nod: 0.5, tilt: 0.06, turn: -0.12 }, face: { brows: { lift: -0.05, tilt: -0.1, arch: 0.05, thick: 1.15 }, look: [-0.1, 0.8] },
+      return Object.assign({ stance: 'front', head: { nod: 0.5, tilt: 0.06, turn: -0.12 }, look: [-0.15, 0.9], face: { brows: { lift: -0.05, tilt: -0.1, arch: 0.05, thick: 1.15 } },
         armL: { ik: [22, -168], bend: 1, ul: 0.9, fl: 0.9, hand: 'fist', flip: 1, hrot: -0.25 },
         armR: { ik: [58 - 4 * tap, -206 + 10 * tap], bend: -1, ul: 0.9, fl: 0.85, hand: 'point', flip: -1, hrot: 0.75 },
         prop: { k: 'watch', hand: 'L', along: -10, align: true, a: 0, s: 1, over: true } }, STAND_LEGS); },
@@ -4868,8 +4878,12 @@
     g.restore(); strokeP(g, mound, lw);
     for (let i = 0; i < 3; i++) {   // the steam: wisps rising and swaying, fading in one by one as o.steam grows
       const a = clamp(st * 3 - i, 0, 1); if (a <= 0) continue;
-      const x0 = [-6, -34, 26][i], pts = []; for (let k = 0; k <= 7; k++) { const yy = -66 - k * 17; pts.push([x0 + 11 * Math.sin(k * 0.85 - t * 3.1 + i * 2.1) * (0.4 + k / 9), yy]); }
-      g.save(); g.globalAlpha *= a; polyline(g, pts, 9 + ld * 1.4, rgba('#1c1c1c', 0.28)); polyline(g, pts, 9, c('#FFFFFF')); g.restore();
+      const x0 = [-4, -34, 28][i], pts = []; for (let k = 0; k <= 7; k++) { const yy = -62 - k * 18; pts.push([x0 + 12 * Math.sin(k * 0.85 - t * 3.1 + i * 2.1) * (0.35 + k / 8), yy]); }
+      const L = [], R = []; pts.forEach((q, k) => { const q0 = pts[Math.max(0, k - 1)], q1 = pts[Math.min(7, k + 1)], d = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]) || 1, nx = -(q1[1] - q0[1]) / d, ny = (q1[0] - q0[0]) / d, hw = 9 - k * 0.95;
+        L.push([q[0] + nx * hw, q[1] + ny * hw]); R.unshift([q[0] - nx * hw, q[1] - ny * hw]); });
+      const wisp = spl(L.concat(R), true, 0.9), gr = g.createLinearGradient(0, -60, 0, -190), gi = g.createLinearGradient(0, -60, 0, -190);   // a soft band, thinning and fading as it rises
+      gr.addColorStop(0, rgba('#FFFFFF', 0.95 * a)); gr.addColorStop(1, rgba('#FFFFFF', 0)); gi.addColorStop(0, rgba('#1c1c1c', 0.3 * a)); gi.addColorStop(1, rgba('#1c1c1c', 0));
+      g.fillStyle = gr; g.fill(wisp); g.strokeStyle = gi; g.lineWidth = ld * 0.9; g.stroke(wisp);
     }
     if (fr > 0) { g.save(); g.globalAlpha *= fr; sparkle4(g, 34, -46, 15, c('#FFFFFF'), ld); sparkle4(g, -32, -30, 9, c('#FFFFFF'), ld * 0.8); sparkle4(g, 6, -70, 7, c(C.fwFrost), ld * 0.7); g.restore(); }
     g.restore();
@@ -4937,9 +4951,9 @@
     if (sp > 0 && sp < 1) {   // the crown: droplets thrown up and out, falling back
       const a = Math.sin(PI * sp); const r = rng('crown');
       for (let i = 0; i < 11; i++) { const ang = -PI / 2 + (i - 5) * 0.27 + (r() - 0.5) * 0.1, dd = (60 + 80 * r()) * sp, hh = (110 + 70 * r()) * a;
-        const px = Math.cos(ang) * dd * 1.6, py = -hh * (0.5 + 0.5 * Math.cos(ang + PI / 2)); fs(g, ell(px, py, 8 * (1 - 0.4 * sp), 11 * (1 - 0.4 * sp), ang), c('#FFFFFF'), ld * 0.8); }
-      const cr = new Path2D(); cr.moveTo(-50, 0); cr.quadraticCurveTo(-40, -60 * a, -24, -46 * a); cr.lineTo(-12, -74 * a); cr.lineTo(0, -50 * a); cr.lineTo(14, -78 * a); cr.lineTo(26, -48 * a); cr.quadraticCurveTo(42, -62 * a, 50, 0); cr.closePath();
-      fs(g, cr, rgba('#FFFFFF', 0.9), ld);
+        const px = Math.cos(ang) * dd * 1.6, py = -hh * (0.5 + 0.5 * Math.cos(ang + PI / 2)), rr = 11 * (1 - 0.35 * sp); fs(g, circ(px, py, rr), c('#E4F5FA'), ld * 0.9); }
+      const cr = new Path2D(); cr.moveTo(-66, 2); cr.quadraticCurveTo(-56, -70 * a, -40, -64 * a); cr.lineTo(-30, -112 * a); cr.lineTo(-14, -70 * a); cr.lineTo(0, -122 * a); cr.lineTo(14, -70 * a); cr.lineTo(30, -110 * a); cr.lineTo(40, -64 * a); cr.quadraticCurveTo(56, -70 * a, 66, 2); cr.closePath();
+      fs(g, cr, c('#E4F5FA'), ld * 1.1); g.save(); g.clip(cr); g.fillStyle = c(C.fwSink); g.fill(ell(0, 6, 60, 30 * a + 8)); g.restore(); strokeP(g, cr, ld * 1.1);
     }
     g.restore();
   };
@@ -5006,8 +5020,8 @@
     }
     const hk = o.heart != null ? (o.heart === true ? 1 : clamp(+o.heart || 0, 0, 1)) : (pose.heart || 0);
     if (hk > 0) {
-      const ph = (t * (o.bpm || 150) / 60) % 1, beat = Math.max(Math.exp(-ph * 14), 0.6 * Math.exp(-Math.abs(ph - 0.22) * 18)), ch = rot(pose.stance === 'side' ? [36, -196] : [26, -192], lean);
-      fwHeart(g, ch[0], ch[1], 24 * (1 + 0.3 * beat * hk), beat * hk, F.lw * 0.85);
+      const ph = (t * (o.bpm || 150) / 60) % 1, beat = Math.max(Math.exp(-ph * 14), 0.6 * Math.exp(-Math.abs(ph - 0.22) * 18)), ch = rot(pose.stance === 'side' ? [38, -186] : [30, -184], lean);
+      fwHeart(g, ch[0], ch[1], 32 * (1 + 0.28 * beat * hk), beat * hk, F.lw * 0.85);
     }
     const jw = pose.fwJelly || 0;
     if (jw > 0.05) { g.save(); g.globalAlpha *= clamp(jw * 1.4, 0, 1);

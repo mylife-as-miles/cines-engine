@@ -9929,12 +9929,12 @@
       if (isMic) micGlyph(g, B.cx + ox - tw / 2 - 52, yy - 4, 2.1, '#F7F1E3');
     });
     // the tiny mic stand where the road meets the sky
-    if (o.mic !== false) whMicStand(g, 960, drY(0, 34), 0.05);
+    if (o.mic !== false) whMicStand(g, 960, drY(0, 34), 0.06);
   }
   function drAnchors() {
     const P = (X, Z, ex) => Object.assign({ x: drX(X, Z), y: drY(0, Z), s: 1 / Z }, ex || {}), B = drSignBoard();
     return { near: P(-160, 1.55, { facing: 1 }), mid: P(-130, 2.6), far: P(-90, 6), left: P(-520, 1.6), center: P(0, 1.6), right: P(520, 1.6),
-      sign: { x: B.cx, y: (B.y0 + B.y1) / 2, s: B.s, w: B.w, h: B.h }, signFoot: P(DR_SIGN.X, DR_SIGN.Z), mic: P(0, 34, { s: 0.05 }) };
+      sign: { x: B.cx, y: (B.y0 + B.y1) / 2, s: B.s, w: B.w, h: B.h }, signFoot: P(DR_SIGN.X, DR_SIGN.Z), mic: P(0, 34, { s: 0.06 }) };
   }
   SETS.desertRoad = function (g, o) {
     o = o || {}; refresh(); const xf = camXf(o.cam), time = o.time != null ? o.time : (o.t || 0);
@@ -9946,15 +9946,15 @@
       for (let y = DR.HY - 40; y < DR.HY + 44; y += 2) {
         const f = clamp(1 - Math.abs(y + 1 - DR.HY) / 42); if (f <= 0) continue;
         const dx = (Math.sin(y * 0.31 + time * 6.1) * 1.6 + Math.sin(y * 0.11 - time * 2.7) * 0.9) * f * f / xf.z;
-        g2.drawImage(c, 0, Math.round(y * res), c.width, Math.round(2 * res), dx, y, W, 2);
+        g2.drawImage(c, Math.round(620 * res), Math.round(y * res), Math.round(680 * res), Math.round(2 * res), 620 + dx, y, 680, 2);
       }
       // the mirage: a silver sheen on the far road
-      const Zn = 9, Zf = 40, pu = 0.55 + 0.45 * Math.sin(time * 1.7);
+      const Zn = 9, Zf = 600, pu = 0.55 + 0.45 * Math.sin(time * 1.7);
       clipDo(g2, () => polyP(g2, [drX(-DR.RW, Zn), drY(0, Zn), drX(DR.RW, Zn), drY(0, Zn), drX(DR.RW, Zf), drY(0, Zf), drX(-DR.RW, Zf), drY(0, Zf)]), () => {
         const gr = g2.createLinearGradient(0, drY(0, Zf), 0, drY(0, Zn)); gr.addColorStop(0, 'rgba(214,236,244,' + (0.75 * pu).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(214,236,244,0)');
         g2.fillStyle = gr; g2.fillRect(0, drY(0, Zf) - 2, W, drY(0, Zn) - drY(0, Zf) + 4);
       });
-      if (o.mic !== false) { const tw = 0.5 + 0.5 * Math.sin(time * 4.1); sparkle(g2, 966, drY(0, 34) - 40, 6 + 7 * tw, '#FFFFFF', time * 0.6); }
+      if (o.mic !== false) { const tw = 0.5 + 0.5 * Math.sin(time * 4.1); sparkle(g2, 966, drY(0, 34) - 48, 6 + 7 * tw, '#FFFFFF', time * 0.6); }
     });
     const A = drAnchors();
     const roadAt = (u, X) => { const Z = lerp(1.5, 12, clamp(u)), XX = X == null ? -150 : X; return { x: drX(XX, Z) * xf.z + xf.ox, y: drY(0, Z) * xf.z + xf.oy, s: xf.z / Z, face: 1 }; };
@@ -10560,22 +10560,22 @@
   SETS.bulletCollapse = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const c = clamp(o.collapse != null ? +o.collapse : 0), from = o.from == null ? '10 POINTS' : String(o.from), to = o.to == null ? '1 POINT' : String(o.to), TF = 80;
-    const w = 820, h = 900, top = -h / 2;
+    const e = easeInOut(clamp(c / 0.85)), w = 820, h = lerp(900, 540, e), top = -h / 2;
     const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
     paperCard(g, -w / 2, -h / 2, w, h, { r: 36, band: FW.navy, bandH: 150 });
-    const hx = clamp((c - 0.45) / 0.2);
-    if (hx < 1) ycText(g, from, 0, top + 78, TF, 1000, rgba('#FFFFFF', 1 - hx));
-    if (hx > 0) ycText(g, to, 0, top + 78, TF, 1000, rgba(FW.ledGold, hx));
-    const e = easeInOut(clamp(c / 0.85)), mid = top + 150 + 340, KEEP = 4;
+    // the title flips over from one label to the other
+    const hx = clamp((c - 0.4) / 0.3), fl = hx < 0.5 ? 1 - 2 * hx : 2 * hx - 1;
+    g.save(); g.translate(0, top + 78); g.scale(1, Math.max(0.02, fl)); ycText(g, hx < 0.5 ? from : to, 0, 0, TF, 1000, hx < 0.5 ? '#FFFFFF' : FW.ledGold); g.restore();
+    const mid = top + 150 + (h - 150) / 2, KEEP = 4;
     for (let i = 0; i < 10; i++) {
       if (i === KEEP) continue;
-      const y0 = top + 200 + i * 64, yy = lerp(y0, mid, e), al = 1 - clamp((e - 0.6) / 0.4); if (al <= 0) continue;
+      const y0 = -250 + i * 64, yy = lerp(y0, mid, e), al = 1 - clamp((e - 0.6) / 0.4); if (al <= 0) continue;
       g.save(); g.globalAlpha *= al;
       ellP(g, -w / 2 + 90, yy, 14, 14); paint(g, FW.teal, LW.detail);
       const ww = [420, 360, 480, 300, 0, 440, 380, 460, 330, 400][i]; g.beginPath(); g.moveTo(-w / 2 + 130, yy); g.lineTo(-w / 2 + 130 + ww, yy); g.lineWidth = 18; g.strokeStyle = '#C9C2B8'; g.lineCap = 'round'; g.stroke();
       g.restore();
     }
-    const y0 = top + 200 + KEEP * 64, yy = lerp(y0, mid, e), pop = 1 + 0.35 * easeOutBack(clamp((c - 0.8) / 0.2));
+    const y0 = -250 + KEEP * 64, yy = lerp(y0, mid, e), pop = 1 + 0.35 * easeOutBack(clamp((c - 0.8) / 0.2));
     const fin = clamp((c - 0.8) / 0.2);
     g.save(); g.translate(-w / 2 + 90, yy); g.scale(pop, pop);
     if (fin > 0) { g.save(); g.globalAlpha *= fin; g.rotate(-0.02); rrP(g, 30, -30, 470 * fin, 60, 14); g.fillStyle = 'rgba(244,191,84,0.6)'; g.fill(); g.restore(); }
