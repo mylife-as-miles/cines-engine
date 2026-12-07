@@ -9319,6 +9319,446 @@
     return { x: c0.x - RO * S, y: c0.y - RO * S, w: 2 * RO * S, h: 2 * RO * S, face: { x: c0.x, y: c0.y, r: R * S }, readout: rd, bell: bellAt, scale: S };
   };
 
+  // ---------------------------------------------------------------- THE WEDDING RECEPTION HALL (Q01, Q02, Q03, Q05, Q06, Q08, Q09, the end screen)
+  // One-point perspective on a shared ground plane: a floor point (X, Z) and a height Y (units = px at Z 1; 457 units = 1 m) map to
+  // x = 960 + X / Z, y = HY + (D - Y) / Z, and a figure standing there has scale 1 / Z. 1 m of depth is 0.286 in Z (ZU per unit).
+  const WH = { HY: 230, D: 770, ZU: 1 / 1600, TR: 366, TH: 343,
+    wall: '#F7E2C6', wallSh: '#EACBA4', dado: '#EECFA6', dadoSh: '#DDB78A', trim: '#FFF7EA', trimSh: '#EFE0C8', side: '#EFD3AF', sideSh: '#E2C094', ceil: '#F3DBBD',
+    floor: '#C68C5C', floorSh: '#B47B4E', floorLine: '#A66F45', parq: '#E6B97F', parqAlt: '#D5A36A', parqLine: '#B9844F',
+    cloth: '#FFFDF7', clothSh: '#EEE4D3', top: '#FFFFFF', chair: '#E3B55C', chairSh: '#C89B44', cushion: '#FFF8EC', cushionSh: '#EFE2CC',
+    drape: '#3A8594', drapeSh: '#2F7280', riser: '#FFF4E3', riserSh: '#EBDCC6', wire: '#5A4632', bulb: '#FFE49A', door: '#B9784A', doorSh: '#9E643C',
+    coral: '#E37F78', coralSh: '#C9665F', blush: '#F6BDB4', leaf: '#87A26A', leafSh: '#6F8C57', napkin: '#3A8594', gold: '#F4BF54', goldSh: '#DCA640' };
+  const WH_FLOWERS = { a: '#F4BF54', b: '#FFF4E3', d: '#E37F78' }, WH_FLOWERS2 = { a: '#F6BDB4', b: '#FFFFFF', d: '#E37F78' };
+  const whX = (X, Z) => 960 + X / Z, whY = (Y, Z) => WH.HY + (WH.D - Y) / Z;
+  // the tables of each view: [name, X, Z, row]
+  const WH_TABLES = {
+    front: [['frontL', -1500, 1.7, 'mid'], ['frontR', 1500, 1.7, 'mid'], ['nearL', -1000, 1.13, 'near'], ['nearR', 1000, 1.13, 'near']],
+    guests: [['farL', -900, 2.45, 'far'], ['farR', 420, 2.45, 'far'], ['midL', -1320, 1.85, 'mid'], ['yours', 0, 1.85, 'mid'], ['midR', 1320, 1.85, 'mid'], ['nearL', -660, 1.3, 'near'], ['nearR', 660, 1.3, 'near']],
+  };
+  const WH_ZA = 1.12;   // the stretch keeps everything nearer than this (your end of the room) and pulls the rest away
+  function whStretch(aisle) { const S = 1 + 4.5 * clamp(aisle || 0); return { S, Z: (Z) => Z <= WH_ZA ? Z : WH_ZA + (Z - WH_ZA) * S, k: (Z) => Z <= WH_ZA ? 1 : Z / (WH_ZA + (Z - WH_ZA) * S) }; }
+  function whScaleXf(xf, k) { return { z: xf.z * k, ox: xf.ox + xf.z * 960 * (1 - k), oy: xf.oy + xf.z * WH.HY * (1 - k) }; }
+  // geometry of a round table at floor point (X, Z)
+  function whTableGeo(X, Z) {
+    const r = WH.TR, Zf = Z - r * WH.ZU, Zb = Z + r * WH.ZU, cx = whX(X, Z), rx = r / Z;
+    const ytf = whY(WH.TH, Zf), ytb = whY(WH.TH, Zb), yff = whY(0, Zf), yfb = whY(0, Zb);
+    return { cx, rx, yc: (ytf + ytb) / 2, ry: (ytf - ytb) / 2, yfc: (yff + yfb) / 2, ryf: (yff - yfb) / 2, s: 1 / Z, X, Z };
+  }
+  // a gold chiavari chair facing us, its seat front at floor point (X, Z) (the sitter covers most of it)
+  function whChairFront(g, X, Z) {
+    const s = 1 / Z, x = whX(X, Z), fy = whY(0, Z), sy = fy - 224 * s, top = fy - 470 * s, hw = 96 * s;
+    for (const sx of [-1, 1]) shape(g, () => rrP(g, x + sx * hw - 6 * s, top, 12 * s, fy - top, 5 * s), WH.chair, LW.detail, WH.chairSh, () => rectP(g, x + sx * hw, top, 6 * s, fy - top));
+    for (const yy of [top + 18 * s, top + 70 * s, top + 122 * s]) shape(g, () => rrP(g, x - hw, yy, 2 * hw, 10 * s, 4 * s), WH.chair, LW.detail);
+    for (const sx of [-0.5, 0.5]) shape(g, () => rectP(g, x + sx * hw - 4 * s, top + 128 * s, 8 * s, sy - top - 128 * s), WH.chair, LW.detail);
+    shape(g, () => rrP(g, x - hw - 8 * s, sy - 18 * s, 2 * hw + 16 * s, 28 * s, 10 * s), WH.cushion, LW.detail, WH.cushionSh, () => rectP(g, x - hw - 8 * s, sy, 2 * hw + 16 * s, 10 * s));
+  }
+  // the same chair in profile (a side seat): facing +1 = the sitter faces right, the back rises on the left
+  function whChairSide(g, X, Z, facing) {
+    const s = 1 / Z, x = whX(X, Z), fy = whY(0, Z), sy = fy - 224 * s, top = fy - 470 * s, f = facing || 1, bx = x - f * 70 * s;
+    for (const lx of [bx, x + f * 90 * s]) shape(g, () => rrP(g, lx - 5 * s, sy, 10 * s, fy - sy, 4 * s), WH.chair, LW.detail);
+    shape(g, () => rrP(g, bx - 7 * s, top, 14 * s, sy - top + 6 * s, 5 * s), WH.chair, LW.detail, WH.chairSh, () => rectP(g, bx, top, 7 * s, sy - top));
+    shape(g, () => rrP(g, Math.min(bx, x + f * 100 * s) - 4 * s, sy - 16 * s, 170 * s + 8 * s, 24 * s, 9 * s), WH.cushion, LW.detail, WH.cushionSh, () => rectP(g, Math.min(bx, x + f * 100 * s) - 4 * s, sy - 2 * s, 178 * s, 10 * s));
+  }
+  // the seats of a round table: B behind it facing us, L and R at its sides facing the middle (floor points)
+  function whSeats(X, Z) { const r = WH.TR; return { B: [X, Z + (r + 70) * WH.ZU], L: [X - r - 130, Z + 40 * WH.ZU], R: [X + r + 130, Z + 40 * WH.ZU] }; }
+  function whCandle(g, x, y, s) {   // a candle in a glass holder on a gold base; (x, y) = its foot
+    shape(g, () => rrP(g, x - 26 * s, y - 10 * s, 52 * s, 12 * s, 5 * s), WH.gold, LW.detail * Math.min(1, s * 1.6));
+    rrP(g, x - 20 * s, y - 72 * s, 40 * s, 64 * s, 8 * s); g.fillStyle = 'rgba(236,246,248,0.7)'; g.fill(); paint(g, null, LW.detail * Math.min(1, s * 1.6));
+    rectP(g, x - 9 * s, y - 52 * s, 18 * s, 42 * s); paint(g, '#FFF8EC', 0);
+    softEll(g, x, y - 66 * s, 26 * s, 26 * s, 'rgba(255,214,120,0.6)');
+    g.beginPath(); g.moveTo(x, y - 82 * s); g.quadraticCurveTo(x + 9 * s, y - 64 * s, x, y - 56 * s); g.quadraticCurveTo(x - 9 * s, y - 64 * s, x, y - 82 * s); g.fillStyle = '#FFB443'; g.fill();
+  }
+  function whPlate(g, x, y, rx, ry, napkin) {
+    g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); paint(g, '#FFFFFF', LW.detail * Math.min(1, rx / 30));
+    g.beginPath(); g.ellipse(x, y, rx * 0.68, ry * 0.68, 0, 0, TAU); g.lineWidth = 1.4; g.strokeStyle = 'rgba(160,140,120,0.6)'; g.stroke();
+    if (napkin) { polyP(g, [x - rx * 0.3, y - ry * 0.2, x + rx * 0.3, y - ry * 0.2, x + rx * 0.18, y + ry * 0.5, x - rx * 0.18, y + ry * 0.5]); paint(g, WH.napkin, Math.max(1, LW.detail * Math.min(1, rx / 30))); }
+  }
+  // a round table: the skirt to the floor, the top, a centrepiece (flowers and candles) and the place settings (o.skip: seat letters
+  // with no plate, e.g. 'B' at your place, where the engine puts the plate of rice)
+  function whTable(g, X, Z, o) {
+    o = o || {}; const T = whTableGeo(X, Z), { cx, rx, yc, ry, yfc, ryf, s } = T, rxf = rx * 1.03;
+    if (!o.noShadow) softEll(g, cx + rx * 0.08, yfc + ryf * 0.15, rxf * 1.14, ryf * 1.3, 'rgba(110,60,30,0.32)');
+    const skirt = () => { g.beginPath(); g.moveTo(cx - rx, yc); g.lineTo(cx - rxf, yfc); g.ellipse(cx, yfc, rxf, ryf, 0, Math.PI, 0, true); g.lineTo(cx + rx, yc); g.ellipse(cx, yc, rx, ry, 0, 0, Math.PI, false); g.closePath(); };
+    shape(g, skirt, WH.cloth, LW.small, WH.clothSh, () => { g.beginPath(); g.moveTo(cx + rx * 0.45, yc); g.lineTo(cx + rx * 1.1, yc); g.lineTo(cx + rxf * 1.1, yfc + ryf * 2); g.lineTo(cx + rxf * 0.5, yfc + ryf * 2); g.closePath(); });
+    g.save(); skirt(); g.clip(); g.strokeStyle = rgba(INK, 0.22); g.lineWidth = Math.max(1.2, 2.6 * s);
+    for (const th of [0.35, 0.7, 1.05, 1.45, 1.85, 2.25, 2.6]) { const c = Math.cos(th), sn = Math.sin(th); g.beginPath(); g.moveTo(cx + rx * c, yc + ry * sn + 6 * s); g.lineTo(cx + rxf * c * 1.02, yfc + ryf * sn - 4 * s); g.stroke(); }
+    g.restore();
+    g.beginPath(); g.ellipse(cx, yc, rx, ry, 0, 0, TAU); paint(g, WH.top, LW.small);
+    g.beginPath(); g.ellipse(cx, yc + ry * 0.05, rx * 0.97, ry * 0.9, 0, 0.1, Math.PI - 0.1); g.lineWidth = Math.max(1, 2 * s); g.strokeStyle = rgba(WH.clothSh, 0.9); g.stroke();
+    // place settings
+    const skip = o.skip || '', prx = 56 * s, pry = prx * ry / rx;
+    const spots = { B: [cx, yc - ry * 0.62], L: [cx - rx * 0.66, yc - ry * 0.05], R: [cx + rx * 0.66, yc - ry * 0.05], F: [cx, yc + ry * 0.6] };
+    for (const k of 'BLRF') if (skip.indexOf(k) < 0) whPlate(g, spots[k][0], spots[k][1], prx, pry, true);
+    // the centrepiece
+    const cs = s * 0.9;
+    softEll(g, cx, yc, 70 * cs, 22 * cs, 'rgba(150,110,60,0.25)');
+    whCandle(g, cx - 46 * cs, yc + 4 * cs, cs * 0.8); whCandle(g, cx + 50 * cs, yc + 2 * cs, cs * 0.65);
+    shape(g, () => { g.beginPath(); g.moveTo(cx - 26 * cs, yc - 40 * cs); g.lineTo(cx + 26 * cs, yc - 40 * cs); g.lineTo(cx + 18 * cs, yc); g.lineTo(cx - 18 * cs, yc); g.closePath(); }, WH.gold, LW.detail * Math.min(1, s * 1.6), WH.goldSh, () => rectP(g, cx + 6 * cs, yc - 44 * cs, 30 * cs, 50 * cs));
+    flowerBall(g, cx, yc - 62 * cs, 34 * cs, (Math.round(X + Z * 100) % 2) ? WH_FLOWERS : WH_FLOWERS2, Math.round(Math.abs(X) + Z * 10));
+    return T;
+  }
+  // the chairs a table's sitters sit on (drawn behind the table); o.seats: the letters to draw ('BLR')
+  function whTableChairs(g, X, Z, seats) {
+    const S = whSeats(X, Z); seats = seats == null ? 'BLR' : seats;
+    if (seats.indexOf('L') >= 0) whChairSide(g, S.L[0], S.L[1], 1);
+    if (seats.indexOf('R') >= 0) whChairSide(g, S.R[0], S.R[1], -1);
+    if (seats.indexOf('B') >= 0) whChairFront(g, S.B[0], S.B[1]);
+  }
+  // fairy lights: a sagging wire from (x0, y0) to (x1, y1) with warm bulbs
+  function whLights(g, x0, y0, x1, y1, sag, n, s) {
+    s = s || 1; const pt = (u) => [lerp(x0, x1, u), lerp(y0, y1, u) + sag * 4 * u * (1 - u)];
+    g.beginPath(); for (let i = 0; i <= 24; i++) { const p = pt(i / 24); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.lineWidth = Math.max(1.2, 2.4 * s); g.strokeStyle = WH.wire; g.stroke();
+    for (let i = 1; i < n; i++) { const p = pt(i / n); softEll(g, p[0], p[1] + 8 * s, 22 * s, 22 * s, 'rgba(255,220,130,0.55)'); g.beginPath(); g.ellipse(p[0], p[1] + 8 * s, 6 * s, 8.5 * s, 0, 0, TAU); g.fillStyle = WH.bulb; g.fill(); g.lineWidth = Math.max(1, 1.6 * s); g.strokeStyle = rgba(WH.wire, 0.8); g.stroke(); }
+  }
+  // a tall arched window with a dusk sky and teal drapes either side; (x, y0) top centre of the arch, w, h
+  function whWindow(g, x, y0, w, h, seed, drapes) {
+    const path = () => { g.beginPath(); g.moveTo(x - w / 2, y0 + h); g.lineTo(x - w / 2, y0 + w / 2); g.arc(x, y0 + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w / 2, y0 + h); g.closePath(); };
+    clipDo(g, path, () => { sky(g, x - w / 2, y0, w, h, 'dusk', seed); softFill(g, 0, 'rgba(255,255,255,0.18)', () => polyP(g, [x - w * 0.3, y0 + h, x - w * 0.1, y0 + h, x + w * 0.35, y0, x + w * 0.15, y0])); });
+    g.lineWidth = Math.max(3, w * 0.05); g.strokeStyle = WH.trim; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y0 + h); g.moveTo(x - w / 2, y0 + h * 0.55); g.lineTo(x + w / 2, y0 + h * 0.55); g.stroke();
+    path(); paint(g, null, Math.max(6, w * 0.08), WH.trim); path(); paint(g, null, LW.small);
+    shape(g, () => rrP(g, x - w / 2 - w * 0.08, y0 + h - 4, w * 1.16, Math.max(10, w * 0.08), 4), WH.trim, LW.detail, WH.trimSh, () => rectP(g, x - w / 2 - w * 0.08, y0 + h + 2, w * 1.16, 6));
+    if (drapes) for (const sd of [-1, 1]) {
+      const dx = x + sd * (w / 2 + w * 0.06), dw = w * 0.34;
+      shape(g, () => { g.beginPath(); g.moveTo(dx - dw / 2, y0 - w * 0.1); g.lineTo(dx + dw / 2, y0 - w * 0.1); g.quadraticCurveTo(dx + dw * 0.2 * -sd + dw / 2, y0 + h * 0.6, dx + dw * 0.4, drapes); g.lineTo(dx - dw * 0.5, drapes); g.quadraticCurveTo(dx - dw * 0.6, y0 + h * 0.5, dx - dw / 2, y0 - w * 0.1); g.closePath(); }, WH.drape, LW.small, WH.drapeSh, () => rectP(g, dx + (sd < 0 ? -dw : dw * 0.1), y0 - w * 0.2, dw * 0.45, drapes - y0 + w * 0.3));
+      g.strokeStyle = rgba(INK, 0.3); g.lineWidth = 2; g.beginPath(); g.moveTo(dx - dw * 0.1, y0); g.lineTo(dx - dw * 0.05, drapes - 4); g.stroke();
+      shape(g, () => rrP(g, dx - dw * 0.55, y0 + h * 0.52, dw * 1.1, Math.max(10, w * 0.07), 6), WH.gold, LW.detail);
+    }
+  }
+  // a pair of panelled doors with round windows and brass handles; (x0, y0) top left, w, h; o.open 0..1 (the right leaf swings away)
+  function whDoors(g, x0, y0, w, h, open) {
+    shape(g, () => rectP(g, x0 - w * 0.06, y0 - w * 0.06, w * 1.12, h + w * 0.06), WH.trim, LW.small, WH.trimSh, () => rectP(g, x0 + w * 1.0, y0 - w * 0.06, w * 0.06, h + w * 0.06));
+    rectP(g, x0, y0, w, h); paint(g, '#5A3A26', LW.small);
+    softFill(g, 10, 'rgba(255,226,170,' + (0.8 * clamp(open || 0)).toFixed(3) + ')', () => rectP(g, x0 + w * 0.2, y0 + h * 0.1, w * 0.6, h * 0.9));
+    const leaf = (lx, lw) => {
+      shape(g, () => rectP(g, lx, y0, lw, h), WH.door, LW.small, WH.doorSh, () => rectP(g, lx + lw * 0.78, y0, lw * 0.22, h));
+      rectP(g, lx + lw * 0.16, y0 + h * 0.5, lw * 0.68, h * 0.38); paint(g, null, LW.detail, rgba(INK, 0.6));
+      ellP(g, lx + lw / 2, y0 + h * 0.26, lw * 0.26, lw * 0.26); paint(g, '#F6D9A4', LW.detail);
+    };
+    leaf(x0, w / 2);
+    const k = clamp(open || 0), rw = w / 2 * (1 - 0.85 * k);
+    if (rw > 2) leaf(x0 + w / 2, rw);
+    for (const hx of [x0 + w / 2 - w * 0.06, x0 + w / 2 + w * 0.06]) if (hx < x0 + w / 2 + rw) { rrP(g, hx - w * 0.015, y0 + h * 0.46, w * 0.03, h * 0.09, 3); paint(g, WH.gold, LW.detail); }
+  }
+  // ---------------------------------------------------------------- the cake: three tiers, piped borders, a cascade of flowers, an optional face
+  // (x, y) = the bottom tier's base centre, s = scale (1: 300 units wide at the base). face: false | true | 'unimpressed' | 'smile' |
+  // 'shock' | 'neutral'; look [x, y] (-1..1); time (blinks).
+  function whCake(g, x, y, s, o) {
+    o = o || {}; g.save(); g.translate(x, y); g.scale(s, s);
+    const tiers = [[300, 150], [224, 128], [152, 112]], col = '#FFFAF0', sh = '#EFE2CC';
+    softEll(g, 8, 4, 190, 22, 'rgba(110,70,30,0.28)');
+    shape(g, () => { g.beginPath(); g.ellipse(0, 0, 186, 26, 0, 0, TAU); }, '#E9EDF0', LW.small, '#CDD3D8', () => rectP(g, -190, 6, 380, 30));
+    let yy = -6; const tops = [];
+    tiers.forEach(([tw, th], i) => {
+      const y0 = yy - th; shape(g, () => { g.beginPath(); g.moveTo(-tw / 2, y0); g.lineTo(-tw / 2, yy); g.ellipse(0, yy, tw / 2, 16, 0, Math.PI, 0, true); g.lineTo(tw / 2, y0); g.closePath(); }, col, LW.frame, sh, () => rectP(g, tw * 0.22, y0, tw * 0.3, th + 20));
+      g.beginPath(); g.ellipse(0, y0, tw / 2, 16, 0, 0, TAU); paint(g, '#FFFFFF', LW.small);
+      // a ribbon band and a piped border of pearls
+      g.save(); g.beginPath(); g.moveTo(-tw / 2, y0); g.lineTo(-tw / 2, yy); g.ellipse(0, yy, tw / 2, 16, 0, Math.PI, 0, true); g.lineTo(tw / 2, y0); g.closePath(); g.clip();
+      g.beginPath(); g.moveTo(-tw / 2 - 2, yy - 22); g.ellipse(0, yy - 22, tw / 2 + 2, 16, 0, Math.PI, 0, true); g.lineTo(tw / 2 + 2, yy - 38); g.ellipse(0, yy - 38, tw / 2 + 2, 16, 0, 0, Math.PI, false); g.closePath(); g.fillStyle = i === 1 ? WH.drape : WH.coral; g.fill(); g.restore();
+      for (let j = 0; j <= 10; j++) { const a = Math.PI - j / 10 * Math.PI, px = Math.cos(a) * tw / 2 * 0.98, py = yy + Math.sin(a) * 15; ellP(g, px, py - 2, 7, 6); paint(g, '#FFFFFF', 1.8); }
+      tops.push([y0, tw]); yy = y0 - 2;
+    });
+    // the topper: two little hearts on a pick, and a cascade of flowers down the left side
+    line(g, 0, yy - 4, 0, yy - 52, 4); heartIcon(g, -14, yy - 66, 0.34, WH.coral); heartIcon(g, 14, yy - 70, 0.3, WH.gold);
+    for (const [fx, fy, fr, sd] of [[-50, tops[2][0] + 4, 24, 3], [-104, tops[1][0] + 8, 22, 5], [-80, tops[1][0] + 70, 18, 7], [-142, tops[0][0] + 10, 26, 9], [-128, tops[0][0] + 78, 20, 11]]) flowerBall(g, fx, fy, fr, sd % 2 ? WH_FLOWERS2 : WH_FLOWERS, sd);
+    // the face, on the bottom tier
+    const fk = o.face === true ? 'neutral' : o.face;
+    if (fk) {
+      const fy = tops[0][0] + 78, fx = 20, lk = o.look || [0, 0], ex = lk[0] * 6, ey = lk[1] * 4, bl = FILM_BLINK(o.time || 0, 37);
+      g.lineCap = 'round'; g.strokeStyle = INK; g.fillStyle = INK;
+      for (const sd of [-1, 1]) {
+        const cx2 = fx + sd * 40;
+        if (fk === 'unimpressed') { g.lineWidth = 6; g.beginPath(); g.moveTo(cx2 - 15, fy - 4); g.lineTo(cx2 + 15, fy - 4); g.stroke(); if (bl < 0.6) { g.save(); g.beginPath(); g.rect(cx2 - 16, fy - 4, 32, 18); g.clip(); ellP(g, cx2 + ex, fy + 2 + ey, 10, 10 * (1 - bl)); g.fill(); g.restore(); } line(g, cx2 - 15, fy - 22 - (sd > 0 ? 8 : 0), cx2 + 14, fy - 24 + (sd > 0 ? -4 : 2), 5); }
+        else if (fk === 'shock') { ellP(g, cx2 + ex, fy + ey, 13, 15 * (1 - bl * 0.9)); g.fill(); line(g, cx2 - 12, fy - 32, cx2 + 12, fy - 36, 5); }
+        else { ellP(g, cx2 + ex, fy + ey, 10, 11 * (1 - bl * 0.9)); g.fill(); line(g, cx2 - 12, fy - 26, cx2 + 12, fy - 26 - (fk === 'smile' ? 4 : 0), 5); }
+      }
+      softEll(g, fx - 62, fy + 26, 18, 10, 'rgba(240,150,140,0.55)'); softEll(g, fx + 62, fy + 26, 18, 10, 'rgba(240,150,140,0.55)');
+      g.lineWidth = 6; g.beginPath();
+      if (fk === 'smile') { g.arc(fx, fy + 18, 22, 0.2 * Math.PI, 0.8 * Math.PI); }
+      else if (fk === 'shock') { g.ellipse(fx, fy + 38, 12, 16, 0, 0, TAU); }
+      else if (fk === 'unimpressed') { g.moveTo(fx - 22, fy + 40); g.quadraticCurveTo(fx, fy + 34, fx + 20, fy + 36); }
+      else { g.moveTo(fx - 16, fy + 36); g.lineTo(fx + 16, fy + 36); }
+      g.stroke();
+    }
+    g.restore();
+    return { top: { x, y: y + (yy - 70) * s } };
+  }
+  // a seeded blink (0 open .. 1 shut) without the engine
+  function FILM_BLINK(t, seed) { const per = 3.1 + (seed % 7) * 0.23, ph = ((t + seed * 0.37) % per) / per; return ph > 0.955 ? Math.sin((ph - 0.955) / 0.045 * Math.PI) : 0; }
+  // the mic stand: a round base, a pole, a clutch, the mic in its clip; (x, y) = the foot, s = scale
+  function whMicStand(g, x, y, s) {
+    g.save(); g.translate(x, y); g.scale(s, s);
+    softEll(g, 6, 2, 120, 22, 'rgba(90,50,20,0.35)');
+    shape(g, () => { g.beginPath(); g.ellipse(0, -8, 96, 22, 0, 0, TAU); }, '#3D3F48', LW.frame, '#2B2C33', () => rectP(g, -100, -4, 200, 30));
+    shape(g, () => rrP(g, -11, -380, 22, 376, 8), '#5E6064', LW.small, '#474950', () => rectP(g, 2, -390, 10, 400));
+    shape(g, () => rrP(g, -9, -640, 18, 266, 8), '#9AA3AA', LW.small, '#7E868D', () => rectP(g, 2, -650, 8, 280));
+    shape(g, () => rrP(g, -20, -392, 40, 30, 10), '#3D3F48', LW.small);
+    g.save(); g.translate(0, -648); g.rotate(-0.38);
+    shape(g, () => rrP(g, -14, -26, 28, 44, 8), '#3D3F48', LW.small);
+    shape(g, () => rrP(g, -15, -116, 30, 96, 13), '#2E3038', LW.small, '#22242A', () => rectP(g, 4, -120, 12, 100));
+    shape(g, () => { g.beginPath(); g.ellipse(0, -128, 30, 34, 0, 0, TAU); }, '#B7BEC5', LW.small, '#9AA2AA', () => rectP(g, 6, -170, 30, 80));
+    g.save(); g.beginPath(); g.ellipse(0, -128, 30, 34, 0, 0, TAU); g.clip(); g.strokeStyle = rgba(INK, 0.35); g.lineWidth = 2; g.beginPath(); for (let i = -3; i <= 3; i++) { g.moveTo(i * 9, -165); g.lineTo(i * 9, -90); g.moveTo(-34, -128 + i * 9); g.lineTo(34, -128 + i * 9); } g.stroke(); g.restore();
+    g.restore();
+    g.restore();
+  }
+  SETS.micStand = (g, x, y, s) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; whMicStand(g, x, y, s || 1); g.restore(); };
+  // ---- view 'front': the floor, the side walls and the ceiling (live: they follow the stretch)
+  function whFrontRoom(g, st) {
+    const Zb = st.Z(2.4), yb = whY(0, Zb), yTop = whY(1645, Zb);
+    // the back wall's plain fill (its pictures are in the cached layer, which only covers the frame)
+    rectP(g, whX(-2100, Zb), yTop, 4200 / Zb, yb - yTop); paint(g, WH.wall, 0);
+    // the ceiling and the side walls, from the frame toward the far wall
+    const Zn = 0.55;
+    polyP(g, [whX(-2100, Zn), whY(1645, Zn), whX(2100, Zn), whY(1645, Zn), whX(2100, Zb), yTop, whX(-2100, Zb), yTop]); paint(g, WH.ceil, 0);
+    for (const sd of [-1, 1]) {
+      const X = sd * 2100;
+      polyP(g, [whX(X, Zn), whY(1645, Zn), whX(X, Zb), yTop, whX(X, Zb), yb, whX(X, Zn), whY(0, Zn)]); paint(g, WH.side, 0);
+      polyP(g, [whX(X, Zn), whY(457, Zn), whX(X, Zb), whY(457, Zb), whX(X, Zb), yb, whX(X, Zn), whY(0, Zn)]); paint(g, WH.dado, 0);
+      line(g, whX(X, Zn), whY(457, Zn), whX(X, Zb), whY(457, Zb), Math.max(2, LW.detail), WH.trimSh);
+      for (const Zi of [1.3, 1.6, 1.9, 2.2]) {   // drapes and sconces along the wall
+        const za = st.Z(Zi), zb = st.Z(Zi + 0.07);
+        if (whX(X, za) * sd < 960 * sd - 2000) continue;
+        polyP(g, [whX(X, za), whY(1500, za), whX(X, zb), whY(1500, zb), whX(X, zb), whY(0, zb), whX(X, za), whY(0, za)]); paint(g, WH.drape, LW.detail);
+        const zc = st.Z(Zi + 0.17); softEll(g, whX(X, zc), whY(1050, zc), 60 / zc, 60 / zc, 'rgba(255,220,150,0.55)'); ellP(g, whX(X, zc), whY(1050, zc), 14 / zc, 18 / zc); paint(g, WH.bulb, LW.detail);
+      }
+      for (const Zi of [1.45, 1.75, 2.05]) { const za = st.Z(Zi); whLights(g, whX(-2100, za), whY(1600, za), whX(2100, za), whY(1600, za), 120 / za, 14, 1 / za); }
+    }
+    line(g, whX(-2100, Zb), yTop, whX(-2100, Zb), yb, LW.detail, rgba(INK, 0.5)); line(g, whX(2100, Zb), yTop, whX(2100, Zb), yb, LW.detail, rgba(INK, 0.5));
+    // the floor: warm boards running toward the far wall
+    polyP(g, [whX(-2100, Zb), yb, whX(2100, Zb), yb, whX(2100, Zn), whY(0, Zn), whX(-2100, Zn), whY(0, Zn)]); paint(g, WH.floor, 0);
+    g.save(); polyP(g, [whX(-2100, Zb), yb, whX(2100, Zb), yb, whX(2100, Zn), whY(0, Zn), whX(-2100, Zn), whY(0, Zn)]); g.clip();
+    g.strokeStyle = WH.floorLine; g.lineWidth = 2.5; g.beginPath();
+    for (let X = -2100; X <= 2100; X += 210) { g.moveTo(whX(X, Zb), yb); g.lineTo(whX(X, Zn), whY(0, Zn)); }
+    for (let i = 0; i < 18; i++) { const Zi = 1.0 + i * 0.09, za = st.Z(Zi), y = whY(0, za); for (let X = -2100 + (i % 3) * 70; X < 2100; X += 630) { g.moveTo(whX(X, za), y); g.lineTo(whX(X + 210, za), y); } }
+    g.stroke();
+    softFill(g, 30, 'rgba(255,230,180,0.25)', () => ellP(g, 960, whY(0, st.Z(1.6)), 700, 120), 'screen');
+    g.restore();
+    line(g, whX(-2100, Zb), yb, whX(2100, Zb), yb, LW.arch);
+    // the dance floor: parquet squares up the middle, from the near tables to the riser
+    const cols = 8, rows = 8, X0 = -760, X1 = 760, Za = 1.2, Zz = 2.02;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const za = st.Z(lerp(Za, Zz, r / rows)), zb = st.Z(lerp(Za, Zz, (r + 1) / rows)), xa = lerp(X0, X1, c / cols), xb = lerp(X0, X1, (c + 1) / cols);
+      polyP(g, [whX(xa, za), whY(0, za), whX(xb, za), whY(0, za), whX(xb, zb), whY(0, zb), whX(xa, zb), whY(0, zb)]); g.fillStyle = (r + c) % 2 ? WH.parq : WH.parqAlt; g.fill();
+    }
+    g.strokeStyle = WH.parqLine; g.lineWidth = 1.6; g.beginPath();
+    for (let r = 0; r <= rows; r++) { const z = st.Z(lerp(Za, Zz, r / rows)); g.moveTo(whX(X0, z), whY(0, z)); g.lineTo(whX(X1, z), whY(0, z)); }
+    for (let c = 0; c <= cols; c++) { const xx = lerp(X0, X1, c / cols); g.moveTo(whX(xx, st.Z(Za)), whY(0, st.Z(Za))); g.lineTo(whX(xx, st.Z(Zz)), whY(0, st.Z(Zz))); }
+    g.stroke();
+    polyP(g, [whX(X0, st.Z(Za)), whY(0, st.Z(Za)), whX(X1, st.Z(Za)), whY(0, st.Z(Za)), whX(X1, st.Z(Zz)), whY(0, st.Z(Zz)), whX(X0, st.Z(Zz)), whY(0, st.Z(Zz))]); paint(g, null, LW.small, WH.parqLine);
+  }
+  // ---- view 'front': the far wall and what stands against it (cached; drawn at aisle 0 positions)
+  function whFrontBack(g) {
+    const Z = 2.4, yb = whY(0, Z), xl = whX(-2100, Z), xr = whX(2100, Z), yTop = whY(1645, Z);
+    rectP(g, xl, yTop, xr - xl, yb - yTop); paint(g, WH.wall, 0);
+    // the dado (wainscot) with raised panels and a rail
+    const yd = whY(457, Z); rectP(g, xl, yd, xr - xl, yb - yd); paint(g, WH.dado, 0);
+    g.strokeStyle = rgba(WH.dadoSh, 1); g.lineWidth = 2.4; for (let px = xl + 30; px < xr - 60; px += 150) { rrP(g, px, yd + 22, 120, yb - yd - 44, 6); g.stroke(); }
+    shape(g, () => rectP(g, xl, yd - 8, xr - xl, 14), WH.trim, LW.detail, WH.trimSh, () => rectP(g, xl, yd + 2, xr - xl, 4));
+    shape(g, () => rectP(g, xl, yb - 16, xr - xl, 16), WH.trim, LW.detail);
+    // windows (two each side) and the doors on the right
+    for (const [wx, sd] of [[215, 11], [500, 13], [1420, 17]]) whWindow(g, wx, 40, 150, 290, sd, 352);
+    whDoors(g, 1586, 160, 196, yb - 176, 0);
+    softFill(g, 40, 'rgba(255,240,210,0.35)', () => ellP(g, 960, 300, 640, 260), 'screen');
+    // the flower arch: two posts and a round top, wrapped in greenery, flowers and a sheer drape
+    const ax = 960, aw = 470, abase = yb - 4, atop = 44, ar = aw / 2;
+    const archPath = (rr) => { g.beginPath(); g.moveTo(ax - rr, abase); g.lineTo(ax - rr, atop + ar); g.arc(ax, atop + ar, rr, Math.PI, 0); g.lineTo(ax + rr, abase); };
+    archPath(ar); g.lineWidth = 34 + 2 * LW.small; g.strokeStyle = INK; g.stroke(); archPath(ar); g.lineWidth = 34; g.strokeStyle = '#FFF4E3'; g.stroke();
+    archPath(ar - 10); g.lineWidth = 8; g.strokeStyle = WH.gold; g.stroke();
+    // the sheer drape hanging from the top and tied back at the sides
+    for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(ax + sd * 20, atop + 30); g.quadraticCurveTo(ax + sd * ar * 0.85, atop + 80, ax + sd * (ar - 6), atop + 250); g.quadraticCurveTo(ax + sd * (ar - 40), atop + 300, ax + sd * (ar - 4), abase); g.lineTo(ax + sd * (ar + 14), abase); g.lineTo(ax + sd * (ar + 14), atop + 120); g.quadraticCurveTo(ax + sd * ar * 0.6, atop + 10, ax + sd * 20, atop + 4); g.closePath(); g.fillStyle = 'rgba(255,255,255,0.6)'; g.fill(); g.lineWidth = 2.4; g.strokeStyle = rgba(INK, 0.5); g.stroke(); }
+    const r0 = rng(77);
+    for (let i = 0; i <= 26; i++) {
+      const u = i / 26, L = 2 * (abase - 120 - atop - ar) + Math.PI * ar, d = u * L, side = d < (abase - 120 - atop - ar) ? -1 : d > L - (abase - 120 - atop - ar) ? 1 : 0;
+      let px, pyy; if (side === -1) { px = ax - ar; pyy = abase - 120 - d; } else if (side === 1) { px = ax + ar; pyy = atop + ar + (d - (L - (abase - 120 - atop - ar))); } else { const a = Math.PI + (d - (abase - 120 - atop - ar)) / ar; px = ax + Math.cos(a) * ar; pyy = atop + ar + Math.sin(a) * ar; }
+      const dense = side === 0 || pyy < atop + ar + 80;
+      if (!dense && i % 2) continue;
+      for (let j = 0; j < 3; j++) leaf(g, px, pyy, r0() * TAU, 34 + r0() * 14, 9, WH.leaf, WH.leafSh, 1.6);
+      flowerBall(g, px + (r0() - 0.5) * 16, pyy + (r0() - 0.5) * 16, dense ? 26 + r0() * 10 : 18, r0() < 0.5 ? WH_FLOWERS : WH_FLOWERS2, 100 + i);
+    }
+    for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) flowerBall(g, ax + sd * ar + sd * (j - 1) * 30, abase - 30 - j * 14, 30, j % 2 ? WH_FLOWERS : WH_FLOWERS2, 200 + j + sd);
+    // the riser: a low platform under the head table, skirted
+    const RZ0 = 2.05, RZ1 = 2.36, RX = 1150, RH = 91;
+    shape(g, () => polyP(g, [whX(-RX, RZ1), whY(RH, RZ1), whX(RX, RZ1), whY(RH, RZ1), whX(RX, RZ0), whY(RH, RZ0), whX(-RX, RZ0), whY(RH, RZ0)]), '#F3E6D2', LW.small);
+    shape(g, () => polyP(g, [whX(-RX, RZ0), whY(RH, RZ0), whX(RX, RZ0), whY(RH, RZ0), whX(RX, RZ0), whY(0, RZ0), whX(-RX, RZ0), whY(0, RZ0)]), WH.riser, LW.small, WH.riserSh, () => rectP(g, 0, whY(30, RZ0), W, 40));
+    g.strokeStyle = rgba(INK, 0.25); g.lineWidth = 2; g.beginPath(); for (let X = -RX + 120; X < RX; X += 140) { g.moveTo(whX(X, RZ0), whY(RH - 6, RZ0)); g.lineTo(whX(X, RZ0), whY(4, RZ0)); } g.stroke();
+    // the couple's chairs behind the head table (tall white backs with a coral bow)
+    for (const X of [-230, 230]) {
+      const Z = 2.31, s = 1 / Z, x = whX(X, Z), fy = whY(RH, Z), top = fy - 560 * s;
+      shape(g, () => { g.beginPath(); g.moveTo(x - 110 * s, fy - 230 * s); g.lineTo(x - 104 * s, top + 60 * s); g.quadraticCurveTo(x, top - 30 * s, x + 104 * s, top + 60 * s); g.lineTo(x + 110 * s, fy - 230 * s); g.closePath(); }, '#FFFFFF', LW.small, '#E9E4DA', () => rectP(g, x + 50 * s, top, 70 * s, 400 * s));
+      shape(g, () => polyP(g, [x - 4 * s, top + 100 * s, x - 50 * s, top + 70 * s, x - 50 * s, top + 130 * s]), WH.coral, LW.detail); shape(g, () => polyP(g, [x + 4 * s, top + 100 * s, x + 50 * s, top + 70 * s, x + 50 * s, top + 130 * s]), WH.coral, LW.detail);
+      ellP(g, x, top + 100 * s, 10 * s, 10 * s); paint(g, WH.coralSh, LW.detail);
+    }
+    whHeadTable(g);
+    // the cake on its round table (the cake itself is drawn live: it can wear a face)
+    const CK = WH_CAKE; whSmallTable(g, CK.X, CK.Z);
+  }
+  const WH_CAKE = { X: -1120, Z: 2.22 };
+  function whCakeAnchor() { const T = whTableGeo(WH_CAKE.X, WH_CAKE.Z); return { x: T.cx, y: whY(WH.TH, WH_CAKE.Z) - 4, s: 0.82 / WH_CAKE.Z }; }
+  function whSmallTable(g, X, Z) {   // the cake table: a narrower round table with a gold-trimmed cloth
+    const s = 1 / Z, cx = whX(X, Z), rx = 190 * s, ry = rx * 0.16, yc = whY(WH.TH, Z), yf = whY(0, Z);
+    softEll(g, cx + 10 * s, yf, rx * 1.3, ry * 2, 'rgba(110,60,30,0.3)');
+    shape(g, () => { g.beginPath(); g.moveTo(cx - rx, yc); g.lineTo(cx - rx * 1.06, yf); g.ellipse(cx, yf, rx * 1.06, ry * 1.2, 0, Math.PI, 0, true); g.lineTo(cx + rx, yc); g.ellipse(cx, yc, rx, ry, 0, 0, Math.PI, false); g.closePath(); }, WH.cloth, LW.small, WH.clothSh, () => rectP(g, cx + rx * 0.4, yc, rx, yf - yc + 20));
+    g.beginPath(); g.ellipse(cx, yc, rx, ry, 0, 0, TAU); paint(g, WH.top, LW.small);
+    g.beginPath(); g.moveTo(cx - rx * 1.06, yf - 20 * s); g.ellipse(cx, yf - 20 * s, rx * 1.06, ry * 1.2, 0, Math.PI, 0, true); g.lineWidth = 8 * s; g.strokeStyle = WH.gold; g.stroke();
+  }
+  // the head table: a long table under a white cloth with a garland along its front, on the riser (the couple sit behind it)
+  function whHeadTable(g) {
+    const RH = 91, Zf = 2.14, Zb = 2.28, X = 820, top = RH + WH.TH;
+    const yF = whY(top, Zf), yB = whY(top, Zb), yR = whY(RH, Zf);
+    softFill(g, 4, 'rgba(110,60,30,0.25)', () => polyP(g, [whX(-X - 20, Zf), yR - 4, whX(X + 20, Zf), yR - 4, whX(X + 40, Zf), yR + 8, whX(-X - 40, Zf), yR + 8]));
+    shape(g, () => polyP(g, [whX(-X, Zb), yB, whX(X, Zb), yB, whX(X, Zf), yF, whX(-X, Zf), yF]), WH.top, LW.small);
+    shape(g, () => rectP(g, whX(-X, Zf), yF, (2 * X) / Zf, yR - yF), WH.cloth, LW.small, WH.clothSh, () => rectP(g, whX(-X, Zf), yR - 18, (2 * X) / Zf, 18));
+    g.strokeStyle = rgba(INK, 0.2); g.lineWidth = 2; g.beginPath(); for (let xx = whX(-X, Zf) + 40; xx < whX(X, Zf); xx += 52) { g.moveTo(xx, yF + 10); g.lineTo(xx + 2, yR - 4); } g.stroke();
+    // the garland: greenery swags with flowers at each lift
+    const n = 7, x0 = whX(-X, Zf), x1 = whX(X, Zf), r0 = rng(31);
+    for (let i = 0; i < n; i++) {
+      const a = lerp(x0, x1, i / n), b = lerp(x0, x1, (i + 1) / n);
+      for (let j = 0; j <= 6; j++) { const u = j / 6, px = lerp(a, b, u), pyy = yF + 8 + Math.sin(u * Math.PI) * 30; leaf(g, px, pyy, r0() * TAU, 20, 6, WH.leaf, WH.leafSh, 1.3); }
+      flowerBall(g, a, yF + 6, 16, i % 2 ? WH_FLOWERS : WH_FLOWERS2, 300 + i);
+    }
+    flowerBall(g, x1, yF + 6, 16, WH_FLOWERS, 309);
+    // glasses and a low flower run on the top
+    for (const gx of [-560, -300, 300, 560]) { const xx = whX(gx, Zb - 0.04), yy = whY(top, Zb - 0.04); shape(g, () => { g.beginPath(); g.moveTo(xx - 7, yy - 30); g.lineTo(xx + 7, yy - 30); g.quadraticCurveTo(xx + 7, yy - 14, xx, yy - 12); g.quadraticCurveTo(xx - 7, yy - 14, xx - 7, yy - 30); g.closePath(); }, 'rgba(236,246,248,0.95)', 1.8); line(g, xx, yy - 12, xx, yy - 2, 1.8); }
+    flowerBall(g, whX(0, Zb), yB - 10, 26, WH_FLOWERS, 333);
+  }
+  // ---- view 'front': the middle and near groups
+  function whFrontMid(g, o) {
+    for (const [nm, X, Z, row] of WH_TABLES.front) if (row === 'mid') { whTableChairs(g, X, Z, X < 0 ? 'BR' : 'BL'); whTable(g, X, Z); }
+    if (o.mic !== false && o.mic !== 'front') whMicStand(g, whX(0, WH_MIC.Z), whY(0, WH_MIC.Z), 0.86 / WH_MIC.Z);
+  }
+  const WH_MIC = { Z: 1.8, speakerZ: 1.9 };
+  function whFrontNear(g) { for (const [nm, X, Z, row] of WH_TABLES.front) if (row === 'near') { whTableChairs(g, X, Z, X < 0 ? 'BR' : 'BL'); whTable(g, X, Z); } }
+  // ---- view 'guests': the whole room from the dance floor (cached)
+  function whGuests(g) {
+    const Z = 2.9, yb = whY(0, Z), xl = whX(-2400, Z), xr = whX(2400, Z), Zn = 0.55;
+    rectP(g, 0, 0, W, H); paint(g, WH.side, 0);
+    rectP(g, xl, 0, xr - xl, yb); paint(g, WH.wall, 0);
+    const yd = whY(457, Z); rectP(g, xl, yd, xr - xl, yb - yd); paint(g, WH.dado, 0);
+    g.strokeStyle = WH.dadoSh; g.lineWidth = 2.2; for (let px = xl + 24; px < xr - 50; px += 128) { rrP(g, px, yd + 18, 100, yb - yd - 36, 5); g.stroke(); }
+    shape(g, () => rectP(g, xl, yd - 7, xr - xl, 12), WH.trim, LW.detail, WH.trimSh, () => rectP(g, xl, yd + 1, xr - xl, 4));
+    shape(g, () => rectP(g, xl, yb - 14, xr - xl, 14), WH.trim, LW.detail);
+    for (const [wx, sd] of [[250, 21], [520, 23], [1690, 27]]) whWindow(g, wx, 30, 130, 250, sd, yd - 6);
+    whDoors(g, 1080, 96, 250, yb - 110, 0);
+    shape(g, () => polyP(g, [1066, 96, 1344, 96, 1344, 60, 1066, 60]), WH.trim, LW.small);
+    for (let i = 0; i < 5; i++) flowerBall(g, 1080 + i * 62, 62, 20, i % 2 ? WH_FLOWERS : WH_FLOWERS2, 400 + i);
+    // side walls
+    for (const sd of [-1, 1]) {
+      const X = sd * 2400;
+      polyP(g, [whX(X, Zn), whY(1800, Zn), whX(X, Z), whY(1800, Z), whX(X, Z), yb, whX(X, Zn), whY(0, Zn)]); paint(g, WH.side, 0);
+      polyP(g, [whX(X, Zn), whY(457, Zn), whX(X, Z), yd, whX(X, Z), yb, whX(X, Zn), whY(0, Zn)]); paint(g, WH.dado, 0);
+      line(g, whX(X, Zn), whY(457, Zn), whX(X, Z), yd, LW.detail, WH.trimSh);
+      for (const Zi of [1.9, 2.3, 2.7]) { const za = Zi, zb = Zi + 0.08; polyP(g, [whX(X, za), whY(1700, za), whX(X, zb), whY(1700, zb), whX(X, zb), whY(0, zb), whX(X, za), whY(0, za)]); paint(g, WH.drape, LW.detail); }
+      line(g, whX(X, Z), 0, whX(X, Z), yb, LW.detail, rgba(INK, 0.5));
+    }
+    wallBand(g, WH.wall, WH.wallSh, [0, 0, W, yb], [-20, 90, 600, 10, 1300, 10, W + 20, 90]);
+    // the floor and the near edge of the dance floor
+    polyP(g, [whX(-2400, Z), yb, whX(2400, Z), yb, whX(2400, Zn), whY(0, Zn), whX(-2400, Zn), whY(0, Zn)]); paint(g, WH.floor, 0);
+    g.save(); rectP(g, 0, yb, W, H - yb); g.clip(); g.strokeStyle = WH.floorLine; g.lineWidth = 2.5; g.beginPath();
+    for (let X = -2400; X <= 2400; X += 200) { g.moveTo(whX(X, Z), yb); g.lineTo(whX(X, Zn), whY(0, Zn)); }
+    for (let i = 0; i < 22; i++) { const za = 0.95 + i * 0.09, y = whY(0, za); for (let X = -2400 + (i % 3) * 66; X < 2400; X += 600) { g.moveTo(whX(X, za), y); g.lineTo(whX(X + 200, za), y); } }
+    g.stroke(); g.restore();
+    line(g, xl, yb, xr, yb, LW.arch);
+    const Za = 0.8, Zz = 1.08;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) { const za = lerp(Za, Zz, r / 3), zb = lerp(Za, Zz, (r + 1) / 3), xa = -760 + c * 190, xb = xa + 190; polyP(g, [whX(xa, za), whY(0, za), whX(xb, za), whY(0, za), whX(xb, zb), whY(0, zb), whX(xa, zb), whY(0, zb)]); g.fillStyle = (r + c) % 2 ? WH.parq : WH.parqAlt; g.fill(); }
+    polyP(g, [whX(-760, Za), whY(0, Za), whX(-760, Zz), whY(0, Zz), whX(760, Zz), whY(0, Zz), whX(760, Za), whY(0, Za)], true); paint(g, null, LW.small, WH.parqLine);
+    softFill(g, 40, 'rgba(255,230,180,0.25)', () => ellP(g, 960, 760, 760, 160), 'screen');
+    // string lights across the room
+    for (const [Zi, sag] of [[2.6, 60], [2.1, 80], [1.6, 110], [1.15, 150]]) whLights(g, whX(-2400, Zi), whY(1800, Zi), whX(2400, Zi), whY(1800, Zi), sag / Zi * 1.6, 16, 1.4 / Zi);
+    // the tables, far to near, with their chairs
+    for (const [nm, X, Zt, row] of WH_TABLES.guests) { whTableChairs(g, X, Zt, 'BLR'); whTable(g, X, Zt, { skip: nm === 'yours' ? 'B' : '' }); }
+  }
+  function whTablesFront(g, view, o, row) {   // the tables of a row again, over their sitters
+    for (const [nm, X, Z, rw] of WH_TABLES[view]) { if (row && rw !== row) continue; if (o.tables && o.tables.indexOf(nm) < 0) continue; whTable(g, X, Z, { skip: nm === 'yours' ? 'B' : '', noShadow: true }); }
+  }
+  function whAnchors(view, st) {
+    st = st || whStretch(0); const A = {};
+    const fp = (X, Z, extra) => { const z = st.Z(Z); return Object.assign({ x: whX(X, z), y: whY(0, z), s: 1 / z }, extra || {}); };
+    const seat = (X, Z, extra) => { const z = st.Z(Z); return Object.assign({ x: whX(X, z), y: whY(224, z), s: 1 / z }, extra || {}); };
+    for (const [nm, X, Z, row] of WH_TABLES[view]) {
+      const z = st.Z(Z), S = whSeats(X, Z), T = whTableGeo(X, z);
+      A[nm] = { x: T.cx, y: T.yc, s: 1 / z, row, rx: T.rx, ry: T.ry };
+      A[nm + 'B'] = seat(S.B[0], S.B[1], { view: 'front', row }); A[nm + 'L'] = seat(S.L[0], S.L[1], { facing: 1, view: 'side', row }); A[nm + 'R'] = seat(S.R[0], S.R[1], { facing: -1, view: 'side', row });
+      A[nm + 'Plate'] = { x: T.cx, y: T.yc - T.ry * 0.58, s: 1 / z };
+    }
+    if (view === 'front') {
+      Object.assign(A, { headSeat1: seat(-230, 2.31, { view: 'front' }), headSeat2: seat(230, 2.31, { view: 'front' }), head: { x: 960, y: whY(434, st.Z(2.2)), s: 1 / st.Z(2.2) },
+        arch: { x: 960, y: whY(1150, st.Z(2.4)), s: 1 / st.Z(2.4) }, cake: (() => { const k = st.k(WH_CAKE.Z), c = whCakeAnchor(); return { x: 960 + (c.x - 960) * k, y: WH.HY + (c.y - WH.HY) * k, s: c.s * k }; })(),
+        mic: fp(0, WH_MIC.Z), micHead: (() => { const z = st.Z(WH_MIC.Z); return { x: whX(0, z) - 0.86 / z * 50, y: whY(0, z) - 0.86 / z * 770, s: 1 / z }; })(), speaker: fp(0, WH_MIC.speakerZ),
+        mc: fp(560, 2.0, { facing: -1 }), doors: fp(1780, 2.38), start: fp(-560, 1.1, { facing: 1 }), childSeat: A.frontLB,
+        left: fp(-700, 1.15), center: fp(0, 1.15), right: fp(700, 1.15) });
+    } else {
+      Object.assign(A, { yourSeat: A.yoursB, yourSeatL: A.yoursL, yourSeatR: A.yoursR, yourPlate: A.yoursPlate, yourTable: A.yours, childSeat: A.nearLB, uncleSeat: A.nearRB,
+        doors: fp(1300, 2.86), waiterL: fp(-1750, 1.58, { facing: 1 }), waiterR: fp(1750, 1.58, { facing: -1 }), speaker: fp(520, 0.98, { view: 'back' }),
+        left: fp(-760, 1.05), center: fp(0, 1.05), right: fp(760, 1.05) });
+    }
+    return A;
+  }
+  function whKey(o) { return (o.mic === false ? 'n' : o.mic === 'front' ? 'f' : 'm'); }
+  function whLive(g2, o, view, st) {   // the cake (front view), the spot and the dim
+    const time = o.time != null ? o.time : (o.t || 0);
+    if (view === 'front') {
+      const c = whCakeAnchor(), k = st.k(WH_CAKE.Z);
+      g2.save(); g2.translate(960 * (1 - k), WH.HY * (1 - k)); g2.scale(k, k); whCake(g2, c.x, c.y, c.s, { face: o.cakeFace, look: o.cakeLook, time }); g2.restore();
+    }
+  }
+  function whLight(g2, o) {
+    const dim = clamp(o.dim || 0), sp = o.spot;
+    if (dim > 0) { g2.save(); g2.fillStyle = 'rgba(40,24,40,' + (0.55 * dim).toFixed(3) + ')'; g2.beginPath(); g2.rect(-W, -H, 3 * W, 3 * H); if (sp && sp.k > 0) conePath(g2, sp.x == null ? 960 : sp.x, sp.y || 1000, (sp.r || 200) * clamp((sp.y - WH.HY) / WH.D, 0.2, 1.2), true); g2.fill('evenodd'); g2.restore(); }
+    if (sp && sp.k > 0) spotCone(g2, sp.x == null ? 960 : sp.x, sp.y || 1000, (sp.r || 200) * clamp(((sp.y || 1000) - WH.HY) / WH.D, 0.2, 1.2), clamp(sp.k));
+  }
+  SETS.weddingHall = function (g, o) {
+    o = o || {}; refresh(); const xf = camXf(o.cam), view = o.view === 'guests' ? 'guests' : 'front', res = devRes(g, xf), mk = whKey(o);
+    if (view === 'guests') {
+      blit(g, xf, layer('weddingHall|guests', res, (lg) => whGuests(lg)));
+      live(g, xf, (g2) => { whLive(g2, o, view); whLight(g2, o); });
+    } else {
+      const aisle = clamp(o.aisle || 0), st = whStretch(aisle);
+      if (aisle <= 0.0005) blit(g, xf, layer('weddingHall|front|' + mk, res, (lg) => { whFrontRoom(lg, st); whFrontBack(lg); whFrontMid(lg, o); whFrontNear(lg); }));
+      else {
+        live(g, xf, (g2) => whFrontRoom(g2, st));
+        blit(g, whScaleXf(xf, st.k(2.4)), layer('weddingHall|fback', res, (lg) => whFrontBack(lg)), null, { x: 0, y: 0, w: W, h: 700 });
+        blit(g, whScaleXf(xf, st.k(1.7)), layer('weddingHall|fmid|' + mk, res, (lg) => whFrontMid(lg, o)), null, { x: 0, y: 160, w: W, h: 560 });
+        blit(g, whScaleXf(xf, st.k(1.13)), layer('weddingHall|fnear', res, (lg) => whFrontNear(lg)), null, { x: 0, y: 380, w: W, h: 700 });
+      }
+      live(g, xf, (g2) => { whLive(g2, o, view, st); whLight(g2, o); });
+      const A = whAnchors('front', st);
+      const aisleAt = (u) => { const a = [-560, 1.1], b = [0, WH_MIC.speakerZ], e = clamp(u), z = st.Z(lerp(a[1], b[1], e)), X = lerp(a[0], b[0], e), p = xf; return { x: (whX(X, z)) * p.z + p.ox, y: whY(0, z) * p.z + p.oy, s: p.z / z, face: 1 }; };
+      return result(xf, A, whY(0, 1.1), whY(0, st.Z(2.4)), { tint: o.dim > 0.3 ? mix('#FFFFFF', '#9A8AA8', clamp(o.dim)) : null, aisleAt, view });
+    }
+    const A = whAnchors('guests');
+    const waiterAt = (u) => { const a = A.waiterL, b = A.waiterR, e = clamp(u), p = xf; return { x: lerp(a.x, b.x, e) * p.z + p.ox, y: a.y * p.z + p.oy, s: a.s * p.z, face: 1 }; };
+    return result(xf, A, whY(0, 1.05), whY(0, 2.9), { tint: o.dim > 0.3 ? mix('#FFFFFF', '#9A8AA8', clamp(o.dim)) : null, waiterAt, view });
+  };
+  SETS.weddingHallFront = function (g, o) {
+    o = o || {}; refresh(); const xf = camXf(o.cam), view = o.view === 'guests' ? 'guests' : 'front', res = devRes(g, xf);
+    const rows = o.rows || (view === 'guests' ? ['far', 'mid', 'near'] : ['head', 'mid', 'near']);
+    if (view === 'guests') {
+      const st = whStretch(0);
+      for (const row of rows) {
+        if (o.tables) { live(g, xf, (g2) => whTablesFront(g2, 'guests', o, row)); continue; }
+        const bb = row === 'far' ? { x: 0, y: 300, w: W, h: 320 } : row === 'mid' ? { x: 0, y: 330, w: W, h: 420 } : { x: 0, y: 380, w: W, h: 560 };
+        blit(g, xf, layer('weddingHallFront|guests|' + row, res, (lg) => whTablesFront(lg, 'guests', o, row)), null, bb);
+      }
+      return result(xf, whAnchors('guests', st), whY(0, 1.05), whY(0, 2.9));
+    }
+    const st = whStretch(o.aisle || 0);
+    for (const row of rows) {
+      if (row === 'head') { live(g, whScaleXf(xf, st.k(2.4)), (g2) => whHeadTable(g2)); continue; }
+      const Zg = row === 'mid' ? 1.7 : 1.13;
+      if (o.tables) { live(g, whScaleXf(xf, st.k(Zg)), (g2) => whTablesFront(g2, 'front', o, row)); continue; }
+      blit(g, whScaleXf(xf, st.k(Zg)), layer('weddingHallFront|front|' + row, res, (lg) => whTablesFront(lg, 'front', o, row)), null, row === 'mid' ? { x: 0, y: 300, w: W, h: 420 } : { x: 0, y: 420, w: W, h: 660 });
+      if (row === 'mid' && o.mic === 'front') live(g, whScaleXf(xf, st.k(WH_MIC.Z)), (g2) => whMicStand(g2, whX(0, WH_MIC.Z), whY(0, WH_MIC.Z), 0.86 / WH_MIC.Z));
+    }
+    return result(xf, whAnchors('front', st), whY(0, 1.1), whY(0, st.Z(2.4)));
+  };
+  // SETS.partyHall / SETS.party with {wedding: true} draw the reception hall (the older themes are untouched)
+  { const ph = SETS.partyHall, phF = SETS.partyHallFront;
+    SETS.partyHall = function (g, o) { return o && o.wedding ? SETS.weddingHall(g, o) : ph(g, o); };
+    SETS.partyHallFront = function (g, o) { return o && o.wedding ? SETS.weddingHallFront(g, o) : phF(g, o); }; }
+  { const pa = SETS.party, paF = SETS.partyFront;
+    SETS.party = function (g, o) { return o && o.wedding ? SETS.weddingHall(g, o) : pa(g, o); };
+    SETS.partyFront = function (g, o) { return o && o.wedding ? SETS.weddingHallFront(g, o) : paF(g, o); }; }
+  SETS.weddingCake = (g, x, y, s, o) => { refresh(); g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; const r = whCake(g, x, y, s || 1, o || {}); g.restore(); return r; };
+
   // ================================================================ exports
   SETS.W = W; SETS.H = H;
   SETS.ready = ready;
