@@ -23,7 +23,8 @@
    Test & Compare runs all three under title 1, "POV: Your Entire Life Starts Next Monday"; no poster shows a word of it (POSTPONED, AGAIN /
    TODAY, DOESN'T, COUNT / 100%, IMAGINARY; the only other marks are the clock's 5:00 and unreadable tab scribbles). Everything is invented.
    Render: node tools/shoot.js "src/THUMB_youtube.html?v=board" <png> 1280 720 1500, then JPG (quality 92) and delete the PNG; files
-   thumbs/thumb_1_board.jpg, thumb_2_brain.jpg, thumb_3_imaginary.jpg, and the sheet thumbs/thumbs_sheet.jpg (each at full size and 320 px).
+   thumbs/thumb_1_board.jpg, thumb_2_brain.jpg, thumb_3_imaginary.jpg. ?sheet=1 draws the sheet, thumbs/thumbs_sheet.jpg (shoot it at 2120x2796):
+   each poster at full size and at 320x180 beside its title, as Test & Compare runs it (title 1) and with its own pairing (titles 2, 3).
    ?guide=1 marks the timestamp corner; ?grid=1 draws a 100 px grid; ?full=1 renders at 1920x1080. The other query numbers are the layout
    knobs used while composing; their defaults are the delivered posters. Drawn here, not in the kits: the sunbursts, the hook type, the poster's
    split-flap row (the board's own colours; SETS.arrivals has no single-row form), the carpet strip, the welcome table, the tab stack, the
@@ -37,7 +38,7 @@ window.addEventListener('load', async () => {
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
   const C = POV.C, INK = POV.C.ink;
   const mkCanvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.lineCap = 'round'; x.lineJoin = 'round'; return [c, x]; };
-  const [work, g] = mkCanvas();
+  let [work, g] = mkCanvas();                              // the poster being drawn (the sheet draws all three in turn)
   const [, dry] = mkCanvas();                              // a scratch canvas: draw a figure once to read its anchors
   const FLW = 7.6;                                         // figure outline at 1920 (the posters' heavier line)
   const P = k => Q.get(k) != null ? +Q.get(k) : null;
@@ -143,7 +144,6 @@ window.addEventListener('load', async () => {
     fs(ellp(cx, bot + 10, (x1 - x0) * 0.6, 26), 'rgba(120,50,20,0.28)');
     const fr = new Path2D(); fr.moveTo(x0, front); fr.lineTo(x1, front); fr.lineTo(x1 + 10, bot); for (let i = 0; i <= 12; i++) { const xx = x1 + 10 - (x1 - x0 + 20) * i / 12; fr.quadraticCurveTo(xx + (x1 - x0) / 24, bot + 16, xx, bot); } fr.closePath();
     shade(fr, cloth, clothSh, rr(x0 - 10, bot - 56, x1 - x0 + 30, 80, 0), FLW * 0.9);
-    g.save(); g.clip(fr); line([[cx - 90, front], [cx - 90, bot + 20]], 1, 'rgba(0,0,0,0)'); g.restore();
     g.strokeStyle = rgba(INK, 0.16); g.lineWidth = 3; g.beginPath(); for (let i = 1; i < 12; i++) { const xx = x0 + (x1 - x0) * i / 12; g.moveTo(xx, front + 34); g.lineTo(xx + (i - 6) * 1.4, bot - 8); } g.stroke();
     shade(rr(cx - 92, front, 184, bot - front, 0), red, redSh, rr(cx + 46, front, 46, bot - front, 0), FLW * 0.6);
     line([[cx - 80, bot - 20], [cx + 80, bot - 20]], 7, '#F4BF54');
@@ -274,7 +274,7 @@ window.addEventListener('load', async () => {
     g.save(); g.clip(dv); shade(band, BED.sheet, BED.sheetSh, poly(top.map(([x, y]) => [x, y + 36]).concat(top.slice().reverse().map(([x, y]) => [x, y + 56]))), L * 0.75); g.restore();
     fs(dv, null, L);
     // folds running from the pulled corner
-    g.save(); g.clip(dv); [[0.2, 300, 70], [0.5, 250, 40]].forEach(([a, len, bend]) => { const p = new Path2D(), x0 = HX + 30, y0 = yTop(HX + 30) + 64; p.moveTo(x0, y0); p.quadraticCurveTo(x0 + len * 0.55, y0 + bend, x0 + len * Math.cos(a), y0 + len * Math.sin(a) + bend);
+    g.save(); g.clip(dv); [[0.3, 170, 18], [0.75, 135, 14], [1.15, 100, 10]].forEach(([a, len, bend]) => { const p = new Path2D(), x0 = HX + 26, y0 = yTop(HX + 26) + 66; p.moveTo(x0, y0); p.quadraticCurveTo(x0 + len * 0.5 * Math.cos(a) - bend, y0 + len * 0.5 * Math.sin(a) + bend, x0 + len * Math.cos(a), y0 + len * Math.sin(a));
       g.lineWidth = 16; g.strokeStyle = BED.duvetSh; g.stroke(p); g.lineWidth = L * 0.55; g.strokeStyle = rgba(INK, 0.55); g.stroke(p); }); g.restore();
 
     // the brain, big at left: half-lidded, a small serene smile, the mug in one hand and the duvet in the other
@@ -286,7 +286,7 @@ window.addEventListener('load', async () => {
   // ================================================================== 3 · 100% IMAGINARY  ("Monday you")
   // the outline of a figure's layer, traced (as the kit's dotted gag) and drawn as chunky dots that survive 320 px; keep(x, y) -> 0..1 alpha
   function traceLayer(cv, step) {
-    const w = Math.ceil(W / step) + 4, h = Math.ceil(H / step) + 4, [mc, mg] = [document.createElement('canvas'), null];
+    const w = Math.ceil(W / step) + 4, h = Math.ceil(H / step) + 4, mc = document.createElement('canvas');
     mc.width = w; mc.height = h; const x2 = mc.getContext('2d', { willReadFrequently: true }); x2.drawImage(cv, 0, 0, W, H, 2, 2, W / step, H / step);
     const d = x2.getImageData(0, 0, w, h).data, A0 = new Uint8Array(w * h), A1 = new Uint8Array(w * h);
     for (let i = 0; i < w * h; i++) A0[i] = d[i * 4 + 3] > 70 ? 1 : 0;
@@ -342,7 +342,6 @@ window.addEventListener('load', async () => {
     POV.figure(Bg, 'monday_you', Object.assign({}, mo, { glow: 0 }));
     const WY = M.pelvis[1] + D('wy', 40) * MS, WF = D('wf', 40);       // the waist line and the width of its fade
     const fadeTop = y => clamp((WY + WF - y) / (2 * WF), 0, 1);           // 1 above the waist, 0 below
-    const LY0 = D('ly0', 0.4), fadeLegs = y => clamp(1 - (y - WY) / ((H - WY) * (1 - LY0) + 1) + LY0 * 0, 0, 1);
     // the dotted half: a faint ghost of the legs, then the dots
     g.save(); g.globalAlpha = D('ghost', 0.18);
     { const [Gc, Gg] = mkCanvas(); Gg.drawImage(Bc, 0, 0); Gg.globalCompositeOperation = 'destination-in'; const gr = Gg.createLinearGradient(0, WY - WF, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(WF * 2 / (H - WY + WF), 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0.25)'); Gg.fillStyle = gr; Gg.fillRect(0, 0, W, H); g.drawImage(Gc, 0, 0); }
@@ -356,22 +355,72 @@ window.addEventListener('load', async () => {
     sparkle(M.headTop[0] + M.headR * D('gx', 0.62), M.headTop[1] + M.headR * D('gy', 0.22), D('gr', 30), '#FFFFFF', 3);
 
     // "you", small at the left: the marker still in your hand, gazing up at him, starstruck
-    const YX = D('yx', 340), YS = D('ys', 0.74), YY = D('yy', FY + 150);
+    const YX = D('yx', 390), YS = D('ys', 0.8), YY = D('yy', FY + 156);
     const Y = POV.figure(g, 'hero', { x: YX, y: YY, scale: YS, facing: 1, holding: 'marker', lw: FLW * 0.85, expr: Q.get('yex') || 'delighted', lookAt: [M.head[0], M.head[1]], turn: D('ytu', 0.18),
-      override: { head: { tilt: D('yti', -0.12) } } });
+      override: { head: { tilt: D('yti', -0.12) },
+        armR: { ik: [D('mkx', 112), D('mky', -28)], bend: -1, fl: 0.8, hand: 'fist', flip: -1, hrot: D('mkr', 0.2) },   // the marker still in the lowered hand: you drew him
+        prop: { s: D('mks', 1.5), c: '#E5534B' } } });
     [[1.3, -1.05, 26], [-1.25, -0.8, 20], [1.6, -0.2, 16]].forEach(([dx, dy, r], i) => sparkle(Y.head[0] + Y.headR * dx, Y.head[1] + Y.headR * dy, r, i % 2 ? '#FFF3B0' : '#FFFFFF'));
 
     // the label: cream, on a gold outline darker than his gold, inside the ink
     hookLine([['100% IMAGINARY', CREAM]], D('tx', 960), D('ty', 200), D('ts', 172), { key: D('tk', 0.1), keyCol: '#9A6410', drop: 'rgba(90,40,10,0.5)' });
   }
 
-  ({ board: drawBoard, brain: drawBrain, imaginary: drawImaginary }[v] || drawBoard)();
-
-  if (Q.get('grid')) { g.save(); g.lineWidth = 1; g.font = '18px sans-serif'; g.textBaseline = 'top'; for (let x = 0; x <= W; x += 100) { g.strokeStyle = x % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.fillStyle = '#000'; g.fillText(x, x + 3, 3); } for (let y = 0; y <= H; y += 100) { g.strokeStyle = y % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = '#000'; g.fillText(y, 3, y + 3); } g.restore(); }
-  if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }
-  const full = Q.get('full'), ow = full ? W : (P('w') || 1280), oh = full ? H : Math.round(ow * 9 / 16);
-  const out = document.createElement('canvas'); out.width = ow; out.height = oh; document.body.appendChild(out);
-  const o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high'; o.drawImage(work, 0, 0, out.width, out.height);
+  const DRAW = { board: drawBoard, brain: drawBrain, imaginary: drawImaginary };
+  function poster(name) {
+    [work, g] = mkCanvas();
+    (DRAW[name] || drawBoard)();
+    if (Q.get('grid')) { g.save(); g.lineWidth = 1; g.font = '18px sans-serif'; g.textBaseline = 'top'; for (let x = 0; x <= W; x += 100) { g.strokeStyle = x % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.fillStyle = '#000'; g.fillText(x, x + 3, 3); } for (let y = 0; y <= H; y += 100) { g.strokeStyle = y % 500 ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.8)'; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = '#000'; g.fillText(y, 3, y + 3); } g.restore(); }
+    if (Q.get('guide')) { g.save(); g.strokeStyle = '#FF00FF'; g.lineWidth = 4; g.setLineDash([16, 10]); g.strokeRect(W - 300, H - 110, 290, 100); g.restore(); }
+    return work;
+  }
+  // a downscale in halving steps (as a 1280 upload is shrunk for a phone's search list), then once to the size
+  function shrink(src, w, h) {
+    let c = src, cw = src.width, ch = src.height;
+    while (cw / 2 >= w * 1.0 && ch / 2 >= h) { const n = document.createElement('canvas'); n.width = Math.round(cw / 2); n.height = Math.round(ch / 2); const x = n.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, n.width, n.height); c = n; cw = n.width; ch = n.height; }
+    const out = document.createElement('canvas'); out.width = w; out.height = h; const x = out.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, w, h); return out;
+  }
+  if (Q.get('sheet')) {
+    // THE SHEET (thumbs/thumbs_sheet.jpg): each poster at full size (1280x720) and, beside it, at 320x180 (a phone's search list) next to its
+    // title with the timestamp over the corner: first as Test & Compare runs it (title 1), then with its own pairing from publish/titles.md
+    const T1 = 'POV: Your Entire Life Starts Next Monday';
+    const ROWS = [
+      { k: 'board', n: 1, name: 'THE BOARD', words: 'POSTPONED. AGAIN.', own: null },
+      { k: 'brain', n: 2, name: 'THE CALM BRAIN', words: 'TODAY DOESN’T COUNT', own: [2, 'Why Monday Never Arrives'] },
+      { k: 'imaginary', n: 3, name: 'MONDAY YOU', words: '100% IMAGINARY', own: [3, 'You’re Not Lazy. You’re Waiting for Monday.'] } ];
+    const M = 56, PW = 1280, PH = 720, CX = M + PW + 56, SW = 2120, HEAD = 190, ROWH = 72 + PH + 70;
+    const sh = document.createElement('canvas'); sh.width = SW; sh.height = HEAD + ROWS.length * ROWH + 20; const s = sh.getContext('2d');
+    s.fillStyle = '#F3EEE6'; s.fillRect(0, 0, sh.width, sh.height);
+    const UI = "'Inter', 'DejaVu Sans', sans-serif";
+    const say = (t, x, y, px, wt, col, al) => { s.font = wt + ' ' + px + 'px ' + UI; s.fillStyle = col; s.textAlign = al || 'left'; s.textBaseline = 'alphabetic'; s.fillText(t, x, y); };
+    const wrap = (t, x, y, maxW, px, wt, col, lh, maxL) => { s.font = wt + ' ' + px + 'px ' + UI; const ws = t.split(' '), ls = []; let cur = '';
+      ws.forEach(w => { const tr = cur ? cur + ' ' + w : w; if (s.measureText(tr).width > maxW && cur) { ls.push(cur); cur = w; } else cur = tr; }); if (cur) ls.push(cur);
+      ls.slice(0, maxL || 9).forEach((l, i) => say(l, x, y + i * lh, px, wt, col)); return ls.length; };
+    say('POV: Your Entire Life Starts Next Monday · YouTube thumbnails (Test & Compare)', M, 78, 46, 800, '#1c1c1c');
+    say('Run all three under title 1; no poster shows a word of it. Left: 1280 × 720 as uploaded. Right: 320 × 180, the size of a phone’s search list,', M, 126, 25, 500, '#5a5450');
+    say('beside its title, with the timestamp over the bottom-right corner (kept clear on every poster).', M, 158, 25, 500, '#5a5450');
+    const result = (th, x, y, title) => {   // a search-list result: the 320 thumbnail, the timestamp, the title, the channel
+      s.save(); s.beginPath(); s.roundRect(x, y, 320, 180, 10); s.clip(); s.drawImage(th, x, y); s.restore();
+      s.fillStyle = 'rgba(0,0,0,0.8)'; s.beginPath(); s.roundRect(x + 320 - 50, y + 180 - 28, 44, 22, 4); s.fill(); say('3:37', x + 320 - 28, y + 180 - 11.5, 14, 700, '#FFFFFF', 'center');
+      const n = wrap(title, x + 336, y + 22, 290, 20, 600, '#1c1c1c', 26, 3);
+      say('Beyond the Ordinary', x + 336, y + 22 + n * 26 + 6, 16, 500, '#6b6560');
+    };
+    ROWS.forEach((r, i) => {
+      const y0 = HEAD + i * ROWH, full = shrink(poster(r.k), PW, PH), small = shrink(full, 320, 180);
+      say(r.n + ' · ' + r.name + ' · ' + r.words, M, y0 + 46, 32, 800, '#1c1c1c');
+      say('thumbs/thumb_' + r.n + '_' + r.k + '.jpg', M + PW, y0 + 46, 22, 500, '#6b6560', 'right');
+      s.drawImage(full, M, y0 + 66);
+      say('Test & Compare, under title 1', CX, y0 + 100, 22, 700, '#3A8594');
+      result(small, CX, y0 + 116, T1);
+      if (r.own) { say('Its own pairing, title ' + r.own[0], CX, y0 + 376, 22, 700, '#3A8594'); result(small, CX, y0 + 392, r.own[1]); }
+      else say('(title 1 is also its own pairing)', CX, y0 + 340, 20, 500, '#6b6560');
+    });
+    document.body.appendChild(sh);
+  } else {
+    poster(v);
+    const full = Q.get('full'), ow = full ? W : (P('w') || 1280), oh = full ? H : Math.round(ow * 9 / 16);
+    document.body.appendChild(shrink(work, ow, oh));
+  }
   window.FRAME_READY = true;
 });
 </script>
