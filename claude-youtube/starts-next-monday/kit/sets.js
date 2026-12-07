@@ -144,7 +144,38 @@
      breathMeter {label ('BREATH'), level (1: it never dips), sub, time}. subscribeButton {press 0..1, done, label, time}: no logo.
      topicCard {icon, label, color, time}. notebook {title ('PHONE STEPS'), steps, t 0..1 (written in, with a pencil), time}.
      stepCard (reused) takes o.icon 'phone' | 'mic' | 'rose' | 'typing' | 'forward' as well; calendar, commentJar, translateCard reused.
-   Test pages: src/SETS_mum_<group>.html (kitchen?v=1..5, bedroom, living?tod=, phones?set=1..5, cards?p=1..15) -> frames/SET_mum_*.png. */
+   Test pages: src/SETS_mum_<group>.html (kitchen?v=1..5, bedroom, living?tod=, phones?set=1..5, cards?p=1..15) -> frames/SET_mum_*.png.
+
+   STARTS NEXT MONDAY additions (all backward compatible: every older set and card draws pixel-identically, checked against the previous
+   kit; the wrapped living, street and scales only change when a new option is passed). Details sit by each piece, in the last section
+   before the exports.
+   The running gag: SETS.arrivals(g, x, y, s, o) or (g, o): the split-flap ARRIVALS board, 64 px letters, one width everywhere. o.rows [{who,
+     time, status, from, strike, count, spin, spinList, blink}], o.flip (a number or one per row), o.boot, o.reason, o.reasonFlip, o.k
+     (drops in on its cables), o.time -> rows, reason (rects for a stamp).
+   Sets ({floorY, anchors, tint, ...}, o.cam as above; <name>Front where something stands in front of figures):
+     arrivalsHall  o.carpet 0..1 (unrolls), o.doors 0..1, o.items (0..5, or [k1..k5] dropping in), o.itemKinds, o.board (arrivals options;
+               false: none), o.banner, o.dim, o.spot {x, y, k}, o.time. Anchors door, carpet, near, left, right, center, table, board,
+               item1..item5. arrivalsHallFront: the near rope posts.
+     museum    o.glow 0..1, o.plaque ('PERFECT'), o.dim, o.spot. Anchors case {clip} (a figure in the glass case: draw it, then museumFront),
+               plinth, plaque, bench (seat), benchFront, door {clip}, peek1..peek3, left, center, right, front, frameL, frameR, wall.
+     desk      o.tod 'night' | 'evening', o.notebook 'open' | 'shut', o.sentence, o.lines, o.shoes 0..1. Anchors seat (sitter faces left),
+               stand, desk, notebook, lamp, window, door, shoes, left, center, right. deskFront {parts: ['desk']}: the desk over a sitter.
+     living    (wrapped) o.calendar {ring, circle, glow, rays, today, strike} (a week calendar on the wall), o.mess 0..1 (laundry, takeaway
+               boxes, dishes, cables), o.sparkle 0..1 (the dream flat), o.notebook. Anchors add calendar, calendarMON, calendarTUE.
+               livingFront takes o.mess and o.notebook.
+     gate      (also SETS.street(g, {gate: true})) your front garden: o.tod, o.gateOpen 0..1. Anchors door, path, gate, gateTouch, left,
+               center, right; S.pathAt(u) walks the path from the door (0) to the gate (1). gateFront: a shrub at the front.
+   Props: SETS.notebookProp(g, x, y, s, {kind 'new' | 'shiny' | 'scruffy' | 'imaginary', open, text, lines, time}), SETS.tableItem(g, kind,
+     x, y, s, {k, time}) (notebook, gymClothes, domains, ringLight, calendar), SETS.spotCone(g, x, y, r, k), SETS.DOMAINS (14 invented).
+   Cards (SETS.<card>(g, x, y, scale, o); o.k pops, o.t is the card's action 0..1; titles >= 64 px, lines >= 48 px on screen):
+     weekCalendar {ring, circle, glow, rays, today, strike}. timer {secs, total, done}. inbox {n}. legend {text} -> top {x, y, s} (a figure
+     on the plinth). checklist {items, ticked, title}. videoGrid {n, query, watched} (no logo, no play buttons). domainCard {domain,
+     sticker}. cart {domain | name, cross}. appDownload {dl | t, name ('OMMM')}. receiptLong {len | t, length (px), items, total} ((x, y) =
+     the printer's slot). progressBags {fill | t, label}. reminder {when, strike, flip | toNow}. pauseIcon. scoreCards {turned, scores}.
+     bigBlock {shrink | t, big, small}. typedLine {text, type | t}. heroBadge {text}. stepStone {label}. trap {snap | shut, bait}. dayPage
+     {day, tag ('(not real)')}. labelTag {text ('LAZY'), cross}. (a | b: either key; the first is the engine's.)
+     scales takes o.leftItem / o.rightItem (a notebook kind or a function (g, x, y)) on its pans.
+   Sheets: src/SHEET_sets.html, src/SHEET_cards.html (?only=N: one panel at full size) -> frames/sets_sheet.jpg, frames/sets_cards.jpg. */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2;
@@ -8250,7 +8281,7 @@
       g.save(); g.lineCap = 'round';
       for (let i = 0; i < 14; i++) {
         const a = -Math.PI / 2 + (i - 6.5) * 0.24, L = (40 + 26 * Math.sin(time * 3 + i * 1.7)) * glow, cx = 960, cy = 340, rx = w / 2 + 30, ry = h / 2 + 50;
-        const x0 = cx + Math.cos(a) * rx, y0 = cy + Math.sin(a) * ry; if (Math.abs(Math.cos(a)) < 0.2 && y0 > G.top - 40) continue;
+        const x0 = cx + Math.cos(a) * rx, y0 = cy + Math.sin(a) * ry; if (y0 < G.top + 40) continue;
         line(g, x0, y0, x0 + Math.cos(a) * L, y0 + Math.sin(a) * L, 7, 'rgba(255,214,110,' + (0.85 * glow).toFixed(3) + ')');
       }
       for (const sd of [-1, 1]) { line(g, 960 + sd * (w / 2 + 52), 260, 960 + sd * (w / 2 + 52 + 50 * glow), 230, 7, 'rgba(255,214,110,' + (0.85 * glow).toFixed(3) + ')'); line(g, 960 + sd * (w / 2 + 52), 380, 960 + sd * (w / 2 + 52 + 56 * glow), 380, 7, 'rgba(255,214,110,' + (0.85 * glow).toFixed(3) + ')'); }
@@ -8352,15 +8383,13 @@
     g.save(); g.translate(790, 340); g.rotate(-0.32); shape(g, () => rectP(g, 0, -92, 24, 92), '#B7A9C9', LW.detail); g.restore();
     plant(g, 880, 340, 0.9, { kind: 'small', pot: X.terracotta, potSh: X.terracottaSh });
     shape(g, () => rectP(g, 580, 340, 360, 16), P.tableTop, LW.small, P.table, () => rectP(g, 580, 349, 360, 7));
-    // the front door, its frame, a light switch, a coat hook with a scarf, the mat
+    // the front door, its frame, a light switch, a wall clock (10:10 at night, 6:40 in the evening), the mat
     shape(g, () => rectP(g, D.x0 - 30, D.top - 30, D.x1 - D.x0 + 60, FY - D.top + 32), P.frame, LW.small, dark(P.frame, 0.9), () => rectP(g, D.x0 - 30, D.top - 30, D.x1 - D.x0 + 60, 14));
     shape(g, () => rectP(g, D.x0, D.top, D.x1 - D.x0, FY - D.top + 2), P.door, LW.small, P.doorSh, () => rectP(g, D.x1 - 40, D.top, 40, FY - D.top));
     for (const [yy, hh] of [[D.top + 40, 210], [D.top + 290, 250]]) { rrP(g, D.x0 + 40, yy, D.x1 - D.x0 - 90, hh, 8); paint(g, null, LW.detail); }
     shape(g, () => rrP(g, D.x0 + 22, 480, 18, 70, 6), '#C9B07A', LW.detail); shape(g, () => rrP(g, D.x0 + 22, 500, 56, 14, 7), '#D9C38E', LW.detail);
     shape(g, () => rrP(g, 1360, 470, 34, 52, 6), '#FFF8EC', LW.detail); line(g, 1377, 484, 1377, 506, 4);
-    shape(g, () => rrP(g, 1786, 318, 26, 16, 5), '#C9B07A', LW.detail);
-    shape(g, () => { g.beginPath(); g.moveTo(1790, 330); g.quadraticCurveTo(1760, 420, 1772, 560); g.lineTo(1806, 560); g.quadraticCurveTo(1800, 440, 1812, 330); g.closePath(); }, NM.orange, LW.small, NM.orangeSh, () => rectP(g, 1792, 330, 20, 240));
-    for (const yy of [548, 556]) line(g, 1772, yy, 1806, yy, 3, '#FFF8EC');
+    clock(g, 1808, 360, 62, tod === 'evening' ? '6:40' : '10:10', rgba(P.wallSh, 0.9));
     rectP(g, 0, FY - 18, D.x0 - 30, 18); paint(g, P.base, LW.detail); rectP(g, D.x1 + 30, FY - 18, W, 18); paint(g, P.base, LW.detail);
     wallBand(g, P.wall, P.wallSh, [0, 0, W, FY], [-20, 120, 600, 40, 1300, 40, W + 20, 120]);
     line(g, 0, FY, W, FY, LW.arch);
@@ -8869,10 +8898,10 @@
     domainBody(g, w, h, domain, sticker, F);
     return cardDone(g, st, w, h);
   };
-  // cart {domain, cross 0..1 (a red cross drawn over it), time}: a shopping trolley with the domain card in its basket.
+  // cart {domain (or name), cross 0..1 (a red cross drawn over it), time}: a shopping trolley with the domain card in its basket.
   SETS.cart = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const domain = o.domain == null ? DOMAINS[0] : String(o.domain), w = 1000, h = 760;
+    const domain = o.domain != null ? String(o.domain) : (o.name != null ? String(o.name) : DOMAINS[0]), w = 1000, h = 760;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 540, 64, 64); if (!st) return null;
     const bt = -150, bb = 170, bl = -330, br = 360, iron = '#4A4C55';
     softEll(g, 20, 340, 420, 26, 'rgba(70,40,20,0.3)');
@@ -8892,11 +8921,11 @@
     crossMark(g, 0, 40, 300, clamp(o.cross || 0), NM.red);
     return cardDone(g, st, w, h);
   };
-  // appDownload {t 0..1 (the download; o.k stays the pop, as every card), name ('OMMM': an invented meditation app)}: a phone with an
+  // appDownload {dl or t 0..1 (the download; o.k stays the pop, as every card), name ('OMMM': an invented meditation app)}: a phone with an
   // app page: a lotus icon, the name, a progress bar and its percentage (72 px) over LOADING; at t 1 an OPEN button nobody presses.
   SETS.appDownload = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const k = clamp(o.progress != null ? o.progress : (o.t != null ? o.t : 1)), name = o.name == null ? 'OMMM' : String(o.name), w = 540, h = 980;
+    const k = clamp(o.dl != null ? o.dl : (o.progress != null ? o.progress : (o.t != null ? o.t : 1))), name = o.name == null ? 'OMMM' : String(o.name), w = 540, h = 980;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0.03 : o.rot }), 960, 540, 56, 72); if (!st) return null;
     const pct = k;
     cardShadow(g, () => rrP(g, -w / 2, -h / 2, w, h, 70), 14, 20);
@@ -8918,12 +8947,12 @@
     }
     return cardDone(g, st, w, h);
   };
-  // receiptLong {t 0..1 (unrolls to len), len (px, default 2400: off the frame), items, total}: a till printer at the top (x, y = its
+  // receiptLong {len or t 0..1 (unrolls), length (px, default 2400: off the frame), items, total}: a till printer at the top (x, y = its
   // slot; default (960, 70)) feeding a long receipt: RECEIPT, a line per thing bought (56 px, ×1), a TOTAL line at the end.
   const RECEIPT_ITEMS = ['NOTEBOOK', 'GYM CLOTHES', 'RUNNING SHOES', 'RING LIGHT', '14 DOMAINS', 'MEDITATION APP', 'PLANNER', 'WATER BOTTLE', 'YOGA MAT', 'BIG ALARM', 'COURSE: 5 AM', 'BLENDER'];
   SETS.receiptLong = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const items = o.items || RECEIPT_ITEMS, maxL = o.len || 2400, t = o.t == null ? 1 : clamp(o.t), len = 150 + (maxL - 150) * easeOutCubic(t), rw = 620, LF = 56;
+    const items = o.items || RECEIPT_ITEMS, maxL = o.length || (o.len > 1 ? o.len : 2400), t = clamp(o.t != null ? o.t : (o.len != null && o.len <= 1 ? o.len : 1)), len = 150 + (maxL - 150) * easeOutCubic(t), rw = 620, LF = 56;
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 120, LF, 72); if (!st) return null;
     const paper = () => { g.beginPath(); g.moveTo(-rw / 2, 0); g.lineTo(rw / 2, 0); g.lineTo(rw / 2, len); for (let i = 0; i <= 20; i++) g.lineTo(rw / 2 - rw * i / 20, len + (i % 2 ? 14 : 0)); g.closePath(); };
     shape(g, paper, '#FFFFFF', LW.frame, '#F1EDE6', () => rectP(g, rw / 2 - 50, 0, 50, len + 20));
@@ -8939,7 +8968,7 @@
     ellP(g, rw / 2 + 30, -60, 12, 12); paint(g, '#77CC81', LW.detail);
     const rr = cardDone(g, st, rw + 140, len + 110); return Object.assign(rr, { y: st.y - 96 * st.sc, slot: { x: st.x, y: st.y } });
   };
-  // progressBags {t 0..1 (the bar fills with shopping bags; default 1), label ('STARTED 0%')}: a progress bar stuffed with shopping bags whose label
+  // progressBags {fill or t 0..1 (the bar fills with shopping bags; default 1), label ('STARTED 0%')}: a progress bar stuffed with shopping bags whose label
   // still reads STARTED 0%.
   function shopBag(g, x, y, s, col, hcol) {
     g.save(); g.translate(x, y); g.scale(s, s);
@@ -8963,21 +8992,21 @@
     rrP(g, bx, by, bw, bh, 40); paint(g, null, LW.frame);
     return cardDone(g, st, w, h);
   };
-  // reminder {when ('MON' | 'NOW' or any text), strike 0..1 (a red marker line through it), toNow 0..1 (the struck word drops away and
+  // reminder {when ('MON' | 'NOW' or any text), strike 0..1 (a red marker line through it), toNow or flip 0..1 (the struck word drops away and
   // NOW pops in its place, the disc turning green: Q04), time (the bell rings), title ('REMINDER')}
   SETS.reminder = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const when = o.when == null ? 'MON' : String(o.when), title = o.title == null ? 'REMINDER' : String(o.title), WF = 140, TF = 64, time = o.time || 0;
-    const tn = clamp(o.toNow || 0), w = Math.max(900, 360 + Math.max(ycMeasure(g, when, WF, 1000), ycMeasure(g, title, TF, 1000), tn > 0 ? ycMeasure(g, 'NOW', WF, 1000) : 0) + 80), h = 380, now = /NOW/.test(when);
+    const tn = clamp(o.toNow != null ? o.toNow : (o.flip || 0)), w = Math.max(900, 360 + Math.max(ycMeasure(g, when, WF, 1000), ycMeasure(g, title, TF, 1000), tn > 0 ? ycMeasure(g, 'NOW', WF, 1000) : 0) + 80), h = 380, now = /NOW/.test(when);
     const st = cardIn(g, o, 960, 540, TF, TF); if (!st) return null;
     paperCard(g, -w / 2, -h / 2, w, h, { r: 46 });
     if (tn > 0 && !now) {
       const ix = -w / 2 + 170, tx = -w / 2 + 330, u1 = easeInCubic(clamp(tn / 0.5)), u2 = clamp((tn - 0.4) / 0.6);
-      ellP(g, ix, 0, 120, 120); paint(g, mix(NM.orange, '#4FB36A', clamp(tn / 0.7)), LW.frame);
+      ellP(g, ix, 0, 120, 120); paint(g, NM.orange, 0); const gr = 120 * easeOutCubic(clamp(tn / 0.6)); if (gr > 1) { ellP(g, ix, 0, gr, gr); paint(g, '#4FB36A', 0); } ellP(g, ix, 0, 120, 120); paint(g, null, LW.frame);
       g.save(); g.translate(ix, 4); g.rotate(Math.sin(time * TAU * 3) * 0.16); bellIcon(g, 0, 0, 1.35, NM.gold); g.restore();
       ycText(g, title, tx, -86, TF, 1000, '#7A7F86', 'left');
-      clipDo(g, () => rectP(g, tx - 40, -40, w / 2 - tx + 20, h / 2 + 30), () => {
-        if (u1 < 1) { g.save(); g.translate(0, u1 * 200); g.rotate(u1 * 0.2); ycText(g, when, tx, 66, WF, 1000, NM.navy, 'left'); const ww = ycMeasure(g, when, WF, 1000); markerStroke(g, [tx - 20, 90, tx + ww * 0.5, 50, tx + ww + 24, 36], 1, '#E5392E', 18); g.restore(); }
+      clipDo(g, () => rectP(g, tx - 40, -22, w / 2 - tx + 20, 166), () => {
+        if (u1 < 1) { g.save(); g.globalAlpha *= 1 - u1; g.translate(0, u1 * 200); g.rotate(u1 * 0.2); ycText(g, when, tx, 66, WF, 1000, NM.navy, 'left'); const ww = ycMeasure(g, when, WF, 1000); markerStroke(g, [tx - 20, 90, tx + ww * 0.5, 50, tx + ww + 24, 36], 1, '#E5392E', 18); g.restore(); }
       });
       if (u2 > 0) { const e = easeOutBack(u2), pw = ycMeasure(g, 'NOW', WF, 1000); g.save(); g.translate(tx + pw / 2, 66); g.scale(e, e); ycText(g, 'NOW', -pw / 2, 0, WF, 1000, '#2E8A4C', 'left'); g.restore(); }
       return cardDone(g, st, w, h);
@@ -9017,7 +9046,7 @@
     });
     return cardDone(g, st, w, h);
   };
-  // bigBlock {t 0..1 (shrinks; default 0: big), big ('WRITE\nTHE BOOK'), small ('10 MIN')}: a huge grey stone block that shrinks to a
+  // bigBlock {shrink or t 0..1 (shrinks; default 0: big), big ('WRITE\nTHE BOOK'), small ('10 MIN')}: a huge grey stone block that shrinks to a
   // small, friendly teal cube; the words swap half way.
   SETS.bigBlock = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
@@ -9035,12 +9064,12 @@
     if (a2 > 0) { g.save(); g.globalAlpha *= a2; const px = Math.max(64, Math.min(S * 0.24, (S - 40) / Math.max(1, ycMeasure(g, small, 100, 1000)) * 100)); ycText(g, small, x0 + S / 2, y0 + S / 2, px, 1000, '#FFFFFF'); g.restore(); }
     return cardDone(g, st, w, h);
   };
-  // typedLine {text ('It was a Tuesday.'), t 0..1 (typed letter by letter; default 1), time (the cursor blinks)}: a plain writing window, 84 px.
+  // typedLine {text ('It was a Tuesday.'), type or t 0..1 (typed letter by letter; default 1), time (the cursor blinks)}: a plain writing window, 84 px.
   SETS.typedLine = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
     const text = o.text == null ? 'It was a Tuesday.' : String(o.text), w = 1320, h = 480, time = o.time || 0;
     const st = cardIn(g, o, 960, 540, 84, 84); if (!st) return null;
-    const u = o.typed != null ? clamp(o.typed) : (o.t != null ? clamp(o.t) : 1), nC = Math.round(text.length * u), shown = text.slice(0, nC);
+    const u = o.type != null ? clamp(o.type) : (o.typed != null ? clamp(o.typed) : (o.t != null ? clamp(o.t) : 1)), nC = Math.round(text.length * u), shown = text.slice(0, nC);
     cardShadow(g, () => rrP(g, -w / 2, -h / 2, w, h, 30), 14, 20);
     shape(g, () => rrP(g, -w / 2, -h / 2, w, h, 30), '#FFFFFF', LW.frame, '#F4F1EC', () => rectP(g, -w / 2, h / 2 - 60, w, 60));
     clipDo(g, () => rrP(g, -w / 2, -h / 2, w, h, 30), () => { rectP(g, -w / 2, -h / 2, w, 80); paint(g, '#E9E3D6', 0); });
@@ -9080,11 +9109,11 @@
     if (label) ycText(g, label, 0, -130, 64, 1000, NM.navy);
     return cardDone(g, st, w, h);
   };
-  // trap {shut 0..1 (the door drops and bounces), bait ('shiny': the notebook kind), time}: a cartoon wire cage trap, seen three-quarter,
+  // trap {shut or snap 0..1 (the door drops and bounces), bait ('shiny': the notebook kind), time}: a cartoon wire cage trap, seen three-quarter,
   // its door held up in two guides over the open front; the bait (a shiny notebook) sits on the floor plate inside. Default centre (960, 600).
   SETS.trap = function (g, x, y, s, o) {
     o = cardArgs(x, y, s, o); refresh();
-    const w = 1100, h = 900, time = o.time || 0, sh = easeOutBounce(clamp(o.shut || 0));
+    const w = 1100, h = 900, time = o.time || 0, sh = easeOutBounce(clamp(o.shut != null ? o.shut : (o.snap || 0)));
     const st = cardIn(g, Object.assign({}, o, { rot: o.rot == null ? 0 : o.rot }), 960, 600, 0, 0); if (!st) return null;
     const F = { x0: -420, x1: 160, y0: -40, y1: 300 }, dx = 250, dy = -140, FH = F.y1 - F.y0, iron = '#4A4C55', wire = '#AEB5BB';
     const bars = (ax, ay, bx, by, cx, cy, n) => { g.beginPath(); for (let i = 1; i < n; i++) { const u = i / n; g.moveTo(lerp(ax, bx, u), lerp(ay, by, u)); g.lineTo(lerp(ax, bx, u) + cx, lerp(ay, by, u) + cy); } g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4; g.strokeStyle = wire; g.stroke(); };
