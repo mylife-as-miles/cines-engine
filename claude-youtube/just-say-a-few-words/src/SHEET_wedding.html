@@ -58,10 +58,10 @@ window.addEventListener('load', async () => {
     ['SPEAKER 4', 'speaker4 = mum.wedding', 'speaker4', { expr: 'neutral' }, 'LOOK'],
     ['THE CHILD', "child · expr 'stare'", 'child', { expr: 'stare' }, 'NEW'],
     ['THE CHILD', "child · pose 'wave'", 'child', { expr: 'happy', pose: 'wave', phase: 0.2 }, 'NEW'],
-    ['THE BRAIN', "brain · pose 'hold_card'", 'brain', { pose: 'hold_card' }, ''],
+    ['THE BRAIN', "brain · pose 'hold_card'", 'brain', { pose: 'hold_card', scale: 0.42 }, ''],
   ];
   row2.forEach(([role, note, who, o, t], i) => {
-    const x0 = i * cw2, cx = x0 + cw2 / 2 - (who === 'brain' ? 62 : 0);
+    const x0 = i * cw2, cx = x0 + cw2 / 2 - (who === 'brain' ? 70 : 0);
     box(x0, r2, cw2, rh2, i % 2 ? '#FFFFFF' : '#FBF4E8');
     fig(who, Object.assign({ x: cx, y: fy2 }, o));
     txt(role, x0 + cw2 / 2, r2 + 56, 36, INK, 900);
@@ -73,7 +73,7 @@ window.addEventListener('load', async () => {
 
 // ---- the poses, holdings and props sheet
 async function posesSheet() {
-  const W = 1920, H = 2800;
+  const W = 1920, H = 3970;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   try { if (window.SETS && SETS.ready) await SETS.ready(); } catch (e) { /* the fallback fonts will do */ }
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
@@ -137,18 +137,42 @@ async function posesSheet() {
     (cx, fy) => { fig('child', { x: cx, y: fy, expr: 'stare' }); lab(cx, fy + 62, 'child', 'teaspoon (default)'); },
     (cx, fy) => { fig('child', { x: cx, y: fy, pose: 'wave', phase: 0.2, expr: 'happy' }); lab(cx, fy + 62, 'child wave', 'spoon in the other hand'); },
     (cx, fy) => { fig('brain', { x: cx - 10, y: fy, pose: 'walk_out', phase: 0.25 }); lab(cx, fy + 62, 'brain walk_out', 'phase 0.25'); },
-    (cx, fy) => { fig('brain', { x: cx - 40, y: fy, pose: 'hold_card', blank: 0.7 }); lab(cx, fy + 62, 'brain hold_card', 'blank 0.7'); },
+    (cx, fy) => { fig('brain', { x: cx - 62, y: fy, pose: 'hold_card', blank: 0.7, scale: 0.36 }); lab(cx, fy + 62, 'brain hold_card', 'blank 0.7'); },
     (cx, fy) => { fig('mc', { x: cx - 20, y: fy, pose: 'mic_talk', expr: 'happy', mouth: 0.3 }); lab(cx, fy + 62, 'mc', 'mic_talk'); },
   ]);
-  // row 4: the props at s = 1 (the mic stand at 0.5)
-  const y4 = 90 + 4 * RH, rh4 = H - y4, cw4 = W / 7;
+  // row 4: review 1: sitting down on a chair, the shiver on the cold bite, the couple's laugh, the brain's big card (his mug kept)
+  const chairAt = (cx, fy, k, view) => { POV.PROPS.chair(g, cx, fy, { s: S, view }); fig('hero', { x: cx, y: fy, pose: 'sit_down', k, expr: 'happy' }); };
+  row(4, [
+    (cx, fy) => { chairAt(cx - 60, fy, 0); lab(cx, fy + 62, 'sit_down + chair', 'k 0'); },
+    (cx, fy) => { chairAt(cx - 50, fy, 0.5); lab(cx, fy + 62, 'sit_down', 'k 0.5'); },
+    (cx, fy) => { chairAt(cx - 40, fy, 1); lab(cx, fy + 62, 'sit_down', 'k 1'); },
+    (cx, fy) => { atTable(cx, fy, { pose: 'sit_eat', bite: 1, plate: true, cold: true, shiver: 1, t: 1.31, expr: 'brr' }); lab(cx, fy + 62, 'sit_eat, cold', "shiver 1, expr 'brr'"); },
+    (cx, fy) => { fig('bride', { x: cx + 30, y: fy, pose: 'laugh_lean', toward: 1 }); lab(cx, fy + 62, 'laugh_lean', 'bride, toward 1'); },
+    (cx, fy) => { fig('groom', { x: cx - 30, y: fy, pose: 'laugh_lean', toward: -1 }); lab(cx, fy + 62, 'laugh_lean', 'groom, toward -1'); },
+    (cx, fy) => {},
+    (cx, fy) => { fig('brain', { x: cx - 225, y: fy, pose: 'hold_card', scale: 0.62 }); lab(cx - 120, fy + 62, 'brain hold_card (2 cells, s 0.62)', 'card 1.65x, his mug kept in the other hand'); },
+  ]);
+  // row 5: review 1: the reaction faces (the couple through the bad speech, the shocked stare beside PANIC, the yawn), seated as the engine seats guests
+  row(5, [
+    (cx, fy) => { fig('bride', { x: cx, y: fy, expr: 'polite' }); lab(cx, fy + 62, "bride 'polite'", 'existing'); },
+    (cx, fy) => { fig('bride', { x: cx, y: fy, expr: 'tight_smile' }); lab(cx, fy + 62, "bride 'tight_smile'", 'new'); },
+    (cx, fy) => { fig('groom', { x: cx, y: fy, expr: 'tight_smile' }); lab(cx, fy + 62, "groom 'tight_smile'", 'new'); },
+    (cx, fy) => { fig('bride', { x: cx, y: fy, expr: 'blank' }); lab(cx, fy + 62, "bride 'blank'"); },
+    (cx, fy) => { fig('speaker1', { x: cx, y: fy, expr: 'shocked', noBlink: true }); lab(cx, fy + 62, "friend 'shocked'", 'new'); },
+    (cx, fy) => { fig('speaker2', { x: cx, y: fy, expr: 'shocked', noBlink: true }); lab(cx, fy + 62, "aunt 'shocked'", 'new'); },
+    (cx, fy) => { fig('speaker3', { x: cx, y: fy, pose: 'sit', view: 'front', holding: 'yawn' }); lab(cx, fy + 62, "sit + holding 'yawn'", 'cousin'); },
+    (cx, fy) => { fig('hero', { x: cx, y: fy, pose: 'shiver', k: 1, t: 1.31 }); lab(cx, fy + 62, 'shiver', 'k 1'); },
+  ]);
+  // row 6: the props at s = 1 (the mic stand at 0.5)
+  const y4 = 90 + 6 * RH, rh4 = H - y4, cw4 = W / 8;
   const cellsP = [
     ['mic', (cx, cy) => { POV.PROPS.mic(g, cx - 50, cy + 40, {}); POV.PROPS.watch(g, cx + 60, cy + 10, { s: 1.4 }); POV.PROPS.chalk(g, cx + 60, cy + 90, { a: 0.5 }); }, 'mic · watch · chalk'],
     ['micStand', (cx, cy) => POV.PROPS.micStand(g, cx, cy + 190, { s: 0.6 }), 'micStand, s 0.6'],
     ['plateRice', (cx, cy) => { POV.PROPS.plateRice(g, cx, cy - 20, { steam: 1, t: T, s: 0.9 }); POV.PROPS.plateRice(g, cx, cy + 190, { steam: 0.33, t: T, s: 0.9 }); }, 'steam 1 · 0.33'],
-    ['cold, fork', (cx, cy) => { POV.PROPS.plateRice(g, cx, cy + 20, { cold: true, s: 0.9 }); POV.PROPS.fork(g, cx, cy + 170, { a: 1.4, rice: true }); }, 'cold · fork, rice'],
+    ['cold, fork', (cx, cy) => { POV.PROPS.plateRice(g, cx, cy + 40, { cold: true, s: 0.9 }); POV.PROPS.fork(g, cx, cy + 190, { a: 1.4, rice: true }); }, 'cold (burst, rim, icicles) · fork'],
     ['tray', (cx, cy) => { POV.PROPS.tray(g, cx, cy + 20, { t: T }); POV.PROPS.tray(g, cx, cy + 170, { items: 'canapes' }); }, "flutes · 'canapes'"],
     ['glass, bottle', (cx, cy) => { POV.PROPS.glassRaise(g, cx - 55, cy + 80, { t: T }); POV.PROPS.waterBottle(g, cx + 60, cy + 80, {}); }, 'glassRaise · waterBottle'],
+    ['chair', (cx, cy) => { POV.PROPS.chair(g, cx - 40, cy + 30, { s: 0.5 }); POV.PROPS.chair(g, cx + 70, cy + 230, { s: 0.42, view: 'front' }); }, "chair: side · 'front'"],
     ['phoneSplash', (cx, cy) => { POV.PROPS.phoneSplash(g, cx, cy - 20, { k: 0.2, s: 0.5 }); POV.PROPS.phoneSplash(g, cx, cy + 110, { k: 0.48, s: 0.5, t: T }); POV.PROPS.phoneSplash(g, cx, cy + 230, { k: 0.85, s: 0.5, t: T }); }, 'k 0.2 · 0.48 · 0.85'],
   ];
   cellsP.forEach(([name, draw, note], i) => { const x0 = i * cw4, cx = x0 + cw4 / 2; box(x0, y4, cw4, rh4, i % 2 ? '#FBF4E8' : '#FFFFFF'); draw(cx, y4 + rh4 / 2 - 50); lab(cx, y4 + rh4 - 30, name, note); });

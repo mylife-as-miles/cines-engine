@@ -193,7 +193,14 @@
      hands: one, three.  anchors (when drawn): mic, fork, glass, plate, bottle, tray, and tool (the fork's tines, the mic's head).
    Props: mic (the grip; head up), micStand {h, mic, ma} (the foot) returns {clip, mic, base}, plateRice {steam 0..1, cold, frost, t} (the
      plate's centre), fork {rice} (the grip; tines up), tray {items, t} (its underside), glassRaise {level, t} (the stem grip), waterBottle,
-     phoneSplash {k 0..1, water, t}, watch, chalk, bouquet, cueCard {text, blank, thumb}. */
+     phoneSplash {k 0..1, water, t}, watch, chalk, bouquet, cueCard {text, blank, thumb, ox}.
+   After review 1: sit_down {k 0..1, seat} (side view: from standing in front of a chair to seated, thighs level, feet planted; (x, y) =
+     the floor under the seat) with PROPS.chair {seat, view 'side' | 'front', facing} (a gold banquet chair, the same (x, y)); shiver {k, t}
+     (arms hugging, teeth clenched; any pose takes opts.shiver 0..1 for the shake and the marks); laugh_lean {toward ±1, t} (the couple
+     laughing into each other); expr tight_smile (a strained, closed polite smile), shocked (the shocked stare), brr (freezing); holdings
+     laugh_lean, shiver. plateRice cold now shows an icy rim, a frost cap, a burst of ice rays, a snowflake and icicles (o.burst 0..1 grows
+     it). The brain's hold_card card is 1.65x with its word fitted bigger, held out clear of his face, his mug kept in his left hand (hold
+     'mugL' before it keeps the mug in that hand; mug false puts it away). */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
@@ -4052,7 +4059,7 @@
     const lw = opts.lw ? opts.lw / s : LW.figure, ld = lw * LW.detail / LW.figure;
     const TN = brainTone(opts.tone), F = { g, ch: { browLine: 0, skin: TN.c, brow: TN.brow }, c, skinC: c(TN.c), browC: c(TN.brow), lw, ld, hlk: 1, tint, opts };
     const pz = typeof opts.pose === 'string' ? opts.pose : 'stand', P0 = (BRAIN_POSES[pz] || BRAIN_POSES.stand)(opts), hk = opts.holding || opts.hold;
-    const pose = Object.assign({}, P0, hk && BRAIN_HOLD[hk] ? BRAIN_HOLD[hk](opts) : {});
+    const pose = Object.assign({}, P0, hk && BRAIN_HOLD[hk] && !P0.ownHands ? BRAIN_HOLD[hk](opts) : {});   // ownHands: the pose places its own props
     if (hk && BRAIN_HOLD[hk] && pz === 'nod') pose.expr = P0.expr;
     const q = clamp(opts.turn != null ? Math.abs(opts.turn) * 0.8 : (pose.q || 0), 0, 0.9), rotB = pose.bodyRot || 0;
     g.save(); g.translate(opts.x || 0, opts.y || 0); g.scale(s * f, s); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -4119,6 +4126,8 @@
     ['L', 'R'].forEach(sd => { if (ARM[sd].sp.z !== 'back') drawArm(ARM[sd]); });
     if (pose.prop) { const A = ARM[pose.prop.hand || 'R'], d = dir(A.ha), off = pose.prop.off || [0, 0], at = [A.Wr[0] + d[0] * 6 + off[0], A.Wr[1] + d[1] * 6 + off[1]];
       PROPS[pose.prop.k](g, at[0], at[1], Object.assign({ lw: lw * 0.9 * (pose.prop.s || 1), tint }, pose.prop, { steam: opts.t != null ? (opts.t * 0.6) % 1 : pose.prop.steam })); }
+    if (pose.prop2) { const p2 = pose.prop2, A = ARM[p2.hand || 'L'], d = dir(A.ha), off = p2.off || [0, 0], at = [A.Wr[0] + d[0] * 6 + off[0], A.Wr[1] + d[1] * 6 + off[1]];   // a second held prop
+      PROPS[p2.k](g, at[0], at[1], Object.assign({ lw: lw * 0.9 * (p2.s || 1), tint }, p2, { steam: opts.t != null ? (opts.t * 0.6) % 1 : p2.steam })); }
     const M = g.getTransform(), wp = p => { const r = M.transformPoint(new DOMPoint(p[0], p[1])); return [r.x, r.y]; };
     const out = { head: wp([hx, fy]), headTop: wp([0, BRN.cy - BRN.ry]), headR: BRN.R * s, mouth: wp([hx + G.mouthX, fy + G.eyeY + 0.47 * BRN.R]), handL: wp(ARM.L.Wr), handR: wp(ARM.R.Wr),
       elbowL: wp(ARM.L.E), elbowR: wp(ARM.R.E), pelvis: wp([0, BRN.hipY]), feet: null, scale: s, bodyScale: s };
@@ -4680,13 +4689,13 @@
   Object.keys(FW_ROLES).forEach(r => { CAST[r] = OUTFITS.wedding(CAST[FW_ROLES[r]]); });
   // a cue card: (x, y) = the grip at the middle of its bottom edge; s = 1: 220 x 140. o.text (fitted, never mirrored), o.thumb (a thumb over the edge)
   PROPS.cueCard = function (g, x, y, o) {
-    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, c = h => tc(o, h), W2 = o.w || 220, H2 = o.h || 140;
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, c = h => tc(o, h), W2 = o.w || 220, H2 = o.h || 140, ox = o.ox || 0;   // ox: the card's centre beside the grip
     g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
-    const card = rrect(-W2 / 2, -H2 + 18, W2, H2, 10); fs(g, card, c(o.c || '#FFF8EA'), 0);
-    g.save(); g.clip(card); g.fillStyle = c(o.sh || '#EFE4CF'); g.fillRect(W2 / 2 - 18, -H2, 30, H2 + 40); g.restore(); strokeP(g, card, lw);
+    const card = rrect(ox - W2 / 2, -H2 + 18, W2, H2, 10); fs(g, card, c(o.c || '#FFF8EA'), 0);
+    g.save(); g.clip(card); g.fillStyle = c(o.sh || '#EFE4CF'); g.fillRect(ox + W2 / 2 - 18, -H2, 30, H2 + 40); g.restore(); strokeP(g, card, lw);
     if (o.text) {
-      const m = g.getTransform(), flip = m.a * m.d - m.b * m.c < 0; g.save(); g.translate(0, -H2 / 2 + 18); if (flip) g.scale(-1, 1);
-      let fsz = 58; g.font = `900 ${fsz}px "Nunito", "Inter", Arial, sans-serif`; const tw = g.measureText(o.text).width; if (tw > W2 - 32) { fsz *= (W2 - 32) / tw; g.font = `900 ${fsz}px "Nunito", "Inter", Arial, sans-serif`; }
+      const m = g.getTransform(), flip = m.a * m.d - m.b * m.c < 0; g.save(); g.translate(ox, -H2 / 2 + 18); if (flip) g.scale(-1, 1);
+      let fsz = 64; g.font = `900 ${fsz}px "Nunito", "Inter", Arial, sans-serif`; const tw = g.measureText(o.text).width; if (tw > W2 - 22) { fsz *= (W2 - 22) / tw; g.font = `900 ${fsz}px "Nunito", "Inter", Arial, sans-serif`; }
       g.fillStyle = c(o.ink || '#1c1c1c'); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.text, 0, 2); g.restore();
     }
     if (o.thumb) fs(g, ell(-4, 4, 12, 17, 0.15), c(o.thumb), lw * 0.85);
@@ -4700,6 +4709,7 @@
     fwSteel: '#C4CAD0', fwSteelHi: '#E6EAEE', fwTray: '#C9CED4', fwTraySh: '#AAB1B8', fwGlass: '#EAF6F8', fwBubbly: '#F3D27A', fwBubblySh: '#E3BD5C',
     fwBottle: '#E3F2F7', fwWater: '#BFE3EC', fwCap: '#3A8594', fwLabel: '#F2A07B', fwSink: '#9FD3E0', fwSinkSh: '#86C2D2',
     fwStrap: '#5A3E2E', fwWatch: '#FFF8EA', fwHeart: '#E5534B', fwHeartSh: '#C9403A', fwChalk: '#FBFAF5', fwCard: '#FFF8EA', fwCardSh: '#EFE4CF',
+    fwIce: '#BFE6F5', fwIceInk: '#5FA9C9', fwGold: '#E3B55C', fwGoldSh: '#C29440', fwCushion: '#FFF8EC', fwCushionSh: '#EADFC8',
   });
   Object.assign(HANDS, {
     one: HANDS.point,   // three_steps: one finger, two (peace), three
@@ -4850,8 +4860,14 @@
   });
   // ---- the brain: hold_card (opts.card: the text, default 'OPENING'; '' or false: blank; opts.blank 0..1 turns it over to its blank back)
   //      and walk_out (his mug in one hand, the other swinging, the slippers stepping: phase, or t)
-  BRAIN_POSES.hold_card = o => ({ armL: { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [178, -244], bend: 1, hand: 'fist', flip: 1, hrot: 0 },
-    prop: { k: 'cueCard', hand: 'R', off: [10, -2], s: 1, text: o.card == null ? 'OPENING' : (o.card || ''), blank: o.blank, thumb: brainTone(o.tone).c }, expr: 'calm' });
+  //      The card is big (its word about 60 px tall on a brain at scale 1) and held out beside his head, clear of his face; his mug stays in
+  //      his other hand (the left: hold 'mugL' before the card comes up keeps it there; o.mug false or 'down' puts it away)
+  const BRAIN_MUG_L = { armL: { ik: [-100, -112], bend: 1, hand: 'fist', flip: 1, hrot: 0.2 }, mug: { k: 'mug', hand: 'L', off: [6, -26], s: 1.05, steam: 0.15, handle: -1 } };
+  BRAIN_HOLD.mugL = o => ({ armL: BRAIN_MUG_L.armL, prop: BRAIN_MUG_L.mug });
+  BRAIN_POSES.hold_card = o => { const mug = o.mug !== false && o.mug !== 'down' && o.hold !== 'none' && o.holding !== 'none';
+    return { ownHands: true, armL: mug ? BRAIN_MUG_L.armL : { ik: [-156, -90], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [196, -262], bend: 1, hand: 'fist', flip: 1, hrot: 0 },
+      prop: { k: 'cueCard', hand: 'R', off: [8, -2], s: 1.65, ox: 60, text: o.card == null ? 'OPENING' : (o.card || ''), blank: o.blank, thumb: brainTone(o.tone).c },
+      prop2: mug ? BRAIN_MUG_L.mug : undefined, expr: 'calm' }; };
   BRAIN_POSES.walk_out = o => {
     const ph = TAU * (o.phase || (o.t || 0) * 1.1), s = Math.sin(ph), c2 = Math.cos(ph);
     return { q: 0.55, bodyRot: 0.03 * s, legs: [[24 * s, 9 * Math.max(0, c2)], [-24 * s, 9 * Math.max(0, -c2)]],
@@ -4893,11 +4909,16 @@
     g.save(); g.translate(x, y); g.scale(s, s);
     const plate = ell(0, 4, 112, 30); fs(g, plate, c(C.fwPlate), 0); g.save(); g.clip(plate); g.fillStyle = c(C.fwPlateSh); g.fill(ell(0, 22, 116, 22)); g.restore(); strokeP(g, plate, lw);
     strokeP(g, ell(0, 1, 80, 19), ld * 0.8, c(C.fwPlateSh));
+    if (fr > 0) { g.save(); g.globalAlpha *= fr; strokeP(g, ell(0, 4, 104, 25), 10, c(C.fwIce)); strokeP(g, ell(0, 4, 104, 25), ld * 0.6, c(C.fwIceInk));   // an icy blue rim
+      [[-88, 14], [-50, 26], [50, 26], [88, 14], [-104, 2], [104, 2]].forEach(q => sparkle4(g, q[0], q[1], 5.5, c('#FFFFFF'), ld * 0.5)); g.restore(); strokeP(g, plate, lw); }
     const mound = new Path2D(); mound.moveTo(-68, 6); mound.bezierCurveTo(-62, -36, -26, -58, 0, -58); mound.bezierCurveTo(26, -58, 62, -36, 68, 6); mound.quadraticCurveTo(0, 20, -68, 6); mound.closePath();
     fs(g, mound, c(cold ? C.fwRiceCold : C.fwRice), 0);
     g.save(); g.clip(mound); g.fillStyle = c(C.fwRiceSh); g.fill(ell(44, 0, 40, 46)); const r = rng('rice');
     g.fillStyle = c(C.fwGrain); for (let i = 0; i < 30; i++) g.fill(ell(-56 + 112 * r(), -52 + 58 * r(), 6, 2.6, r() * PI));
-    if (fr > 0) { g.fillStyle = rgba(C.fwFrost, 0.5 * fr); g.fillRect(-80, -70, 160, 90); }
+    if (fr > 0) { g.fillStyle = rgba(C.fwFrost, 0.5 * fr); g.fillRect(-80, -70, 160, 90);
+      const cap = new Path2D(), wv = [[-72, -14], [-56, -26], [-40, -12], [-22, -26], [-4, -12], [14, -26], [32, -12], [50, -26], [66, -12], [80, -22]];   // a frost cap with a wavy hem
+      cap.moveTo(-80, -80); cap.lineTo(wv[0][0], wv[0][1]); for (let i = 1; i < wv.length; i++) cap.quadraticCurveTo((wv[i - 1][0] + wv[i][0]) / 2, wv[i][1] + (i % 2 ? -10 : 10), wv[i][0], wv[i][1]); cap.lineTo(80, -80); cap.closePath();
+      g.fillStyle = rgba('#F7FCFF', 0.96 * fr); g.fill(cap); g.globalAlpha *= fr; g.lineWidth = ld * 0.9; g.strokeStyle = c(C.fwIceInk); g.stroke(cap); }
     g.restore(); strokeP(g, mound, lw);
     for (let i = 0; i < 3; i++) {   // the steam: wisps rising and swaying, fading in one by one as o.steam grows
       const a = clamp(st * 3 - i, 0, 1); if (a <= 0) continue;
@@ -4908,9 +4929,24 @@
       gr.addColorStop(0, rgba('#FFFFFF', 0.95 * a)); gr.addColorStop(1, rgba('#FFFFFF', 0)); gi.addColorStop(0, rgba('#1c1c1c', 0.3 * a)); gi.addColorStop(1, rgba('#1c1c1c', 0));
       g.fillStyle = gr; g.fill(wisp); g.strokeStyle = gi; g.lineWidth = ld * 0.9; g.stroke(wisp);
     }
-    if (fr > 0) { g.save(); g.globalAlpha *= fr; sparkle4(g, 34, -46, 15, c('#FFFFFF'), ld); sparkle4(g, -32, -30, 9, c('#FFFFFF'), ld * 0.8); sparkle4(g, 6, -70, 7, c(C.fwFrost), ld * 0.7); g.restore(); }
+    if (fr > 0) { g.save(); g.globalAlpha *= fr; sparkle4(g, 34, -46, 15, c('#FFFFFF'), ld); sparkle4(g, -32, -30, 9, c('#FFFFFF'), ld * 0.8); sparkle4(g, 6, -70, 7, c(C.fwFrost), ld * 0.7); g.restore();
+      // the frost burst (o.burst 0..1 grows it; default 1): ice rays round the dome, a snowflake over it, big sparkles, icicles under the rim
+      const bk = o.burst == null ? 1 : clamp(+o.burst, 0, 1), R0 = 84, R1 = 84 + 50 * bk; g.save(); g.globalAlpha *= clamp(fr * 1.4, 0, 1);
+      for (let i = 1; i < 8; i++) { if (i === 4) continue; const a = -PI + (i + 0.5) * PI / 9, l = i % 2 ? 0.65 : 1, e0 = [Math.cos(a) * R0 * 1.25, -20 + Math.sin(a) * R0 * 0.85], e1 = [Math.cos(a) * (R0 + (R1 - R0) * l) * 1.25, -20 + Math.sin(a) * (R0 + (R1 - R0) * l) * 0.85];
+        polyline(g, [e0, e1], 10 + ld * 1.6, c(C.fwIceInk)); polyline(g, [e0, e1], 10, c(C.fwIce)); polyline(g, [e0, e1], 3.5, c('#FFFFFF')); }
+      if (bk > 0.05) fwSnowflake(g, 0, -150 - 8 * bk, 40 * (0.5 + 0.5 * bk), c(C.fwIce), c(C.fwIceInk), ld);
+      sparkle4(g, 112, -88, 22 * bk, c('#FFFFFF'), ld); sparkle4(g, -118, -60, 15 * bk, c('#FFFFFF'), ld * 0.9);
+      [[-66, 18], [-28, 30], [10, 24], [48, 16], [80, 10]].forEach(q => { const yb = 4 + 30 * Math.sqrt(1 - Math.pow(q[0] / 112, 2)) - 3;
+        fs(g, P([[q[0] - 8, yb], [q[0] + 8, yb], [q[0] + 1, yb + q[1] * (0.4 + 0.6 * fr)]]), c(C.fwIce), ld * 0.9); polyline(g, [[q[0] - 2, yb + 3], [q[0] - 1, yb + q[1] * 0.5]], 2.5, c('#FFFFFF')); });
+      g.restore(); }
     g.restore();
   };
+  function fwSnowflake(g, x, y, r, col, ink, ld) {   // six arms, each with a V of twigs
+    g.save(); g.translate(x, y); g.lineCap = 'round';
+    [[ink, 9 + ld * 1.8], [col, 9], ['#FFFFFF', 3]].forEach(([cl, w]) => { for (let i = 0; i < 6; i++) { const a = i * PI / 3, R = q => rot(q, a);
+      polyline(g, [R([0, 0]), R([0, -r])], w, cl); polyline(g, [R([-r * 0.3, -r * 0.78]), R([0, -r * 0.52]), R([r * 0.3, -r * 0.78])], w, cl); } });
+    g.restore();
+  }
   PROPS.fork = function (g, x, y, o) {   // (x, y) = the grip, the tines toward -y; s = 1: 120 px. o.rice: a bite of rice on the tines
     o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
     g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
@@ -5010,6 +5046,55 @@
       if (o.thumb) { const s = o.s || 1; g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s); fs(g, ell(-4, 4, 12, 17, 0.15), tc(o, o.thumb), ((o.lw || LW.figure * 0.85) / s) * 0.85); g.restore(); }
     };
   }
+  // ---- review 1: sitting down on a chair, the shiver, the couple's reactions, the crowd's shocked stare
+  Object.assign(EXPR, {
+    tight_smile: { brows: { lift: 0.15, tilt: 0.17, arch: 0.12, thick: 1.15 }, eyes: { r: 1.02, pupil: 0.9, lower: 0.22 }, mouth: { k: 'smile', w: 0.36, c: 0.045 }, cheeks: 1 },   // polite and strained: a wide, thin, closed smile, brows up
+    shocked: { brows: { lift: 0.2, tilt: 0.05, arch: 0.38, thick: 1.15 }, eyes: { r: 1.34, pupil: 0.48 }, mouth: { k: 'o', w: 0.1, h: 0.15 }, look: [0, 0] },   // the shocked stare: huge eyes, pin pupils, the jaw dropped
+    brr: { brows: { lift: 0.12, tilt: 0.2, arch: 0.08 }, eyes: { r: 1.1, pupil: 0.7 }, worry: 1, mouth: { k: 'grit', w: 0.22, h: 0.09 } },   // freezing: teeth clenched, brows up
+  });
+  Object.assign(POSES, {
+    // sitting down on a chair, seen from the side, so it reads at once (thighs level, knees bent, feet flat): k 0 (standing in front of the
+    // seat, the hips over the feet) .. 1 (seated, the hands on the thighs); the feet stay planted. (x, y) = the floor under the seat's middle,
+    // where PROPS.chair stands with the same seat height (o.seat, default 200); facing turns it. stand_up's view 'side' run backwards.
+    sit_down: o => { const k = clamp(o.k != null ? +o.k : 1, 0, 1), p = POSES.stand_up(Object.assign({}, o, { rise: 1 - k, view: 'side' })), h = smooth01(clamp((k - 0.72) / 0.28, 0, 1));
+      p.armL = Object.assign({}, p.armL, { ik: lerp2(p.armL.ik, [104, -26], h), hrot: lerp(p.armL.hrot, 0.6, h), hand: h > 0.5 ? 'flat' : p.armL.hand });
+      p.armR = Object.assign({}, p.armR, { ik: lerp2(p.armR.ik, [136, -36], h), hrot: lerp(p.armR.hrot, 0.4, h), hand: h > 0.5 ? 'flat' : p.armR.hand });
+      p.head = { turn: 0.3, nod: p.head.nod }; return p; },
+    // a quick freezing shudder: shoulders up, arms hugging the chest, teeth clenched, the body shaking (k 0..1, t). Any pose takes
+    // opts.shiver 0..1 for the same shake and the shiver marks (e.g. sit_eat on the cold bite, with expr 'brr')
+    shiver: o => { const t = fwT(o), k = clamp(o.k != null ? +o.k : 1, 0, 1), j = Math.sin(t * 53), rub = Math.sin(t * 9);
+      return Object.assign({ stance: 'front', shoulders: 14 * k, lean: 0.02 * k * j, head: { sink: 10 * k, tilt: 0.03 * k * j }, face: EXPR.brr, fwShiver: k,
+        armL: { ik: [62, -178 + 10 * rub * k], bend: 1, fl: 0.85, hand: 'flat', flip: 1, hrot: 0.9 }, armR: { ik: [-62, -166 - 10 * rub * k], bend: -1, fl: 0.85, hand: 'flat', flip: -1, hrot: -0.9 } }, STAND_LEGS); },
+    // the couple's big laugh, leaning into each other: o.toward ±1 (the side the partner is on, in the figure's own x; default 1); t shakes it.
+    // The near hand reaches toward the partner, the far one holds the belly; head back, eyes shut, mouth wide
+    laugh_lean: o => { const t = fwT(o), d = o.toward === -1 ? -1 : 1, sh = Math.sin(t * 15), bo = Math.abs(Math.sin(t * 7.5)), near = d > 0 ? 'armR' : 'armL', far = d > 0 ? 'armL' : 'armR';
+      return Object.assign({ stance: 'front', lean: d * (0.17 + 0.03 * bo), shoulders: 8 * bo, head: { tilt: d * 0.12 + 0.04 * sh, nod: -0.24, turn: d * 0.12 }, face: FW_FACE.laugh,
+        [near]: { a: d * (1.12 + 0.05 * sh), e: d * 0.55, hand: 'open', flip: d, hrot: -d * 0.4 },
+        [far]: { ik: [-d * 22, -96 + 6 * bo], bend: d, ul: 0.9, hand: 'flat', flip: d, hrot: -d * 0.7 } }, STAND_LEGS); },
+  });
+  Object.assign(HOLD, {
+    laugh_lean: (p, o) => fwArms(p, POSES.laugh_lean(o || {})), shiver: (p, o) => fwArms(p, POSES.shiver(o || {})),
+  });
+  // a gold banquet chair to sit_down on: (x, y) = the floor under the seat's middle; o.seat = the seat's height (200, the kit's seated hips);
+  // o.view 'side' (default: its back toward -x; o.facing -1 mirrors it, as the figure's) | 'front'; o.c, o.sh, o.cushion; s = 1 matches a figure at scale 1
+  PROPS.chair = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), sh = o.seat || 200, f = o.facing === -1 ? -1 : 1;
+    const gold = c(o.c || C.fwGold), goldSh = c(o.sh || C.fwGoldSh), cush = c(o.cushion || C.fwCushion), cushSh = c(C.fwCushionSh), top = -sh - 250;
+    g.save(); g.translate(x, y); g.scale(s * f, s);
+    const seat = () => { fs(g, rrect(-92, -sh + 12, 184, 22, 8), gold, lw); fs(g, rrect(-86, -sh - 4, 172, 20, 10), cush, lw); g.save(); g.clip(rrect(-86, -sh - 4, 172, 20, 10)); g.fillStyle = cushSh; g.fillRect(-90, -sh + 8, 180, 14); g.restore(); strokeP(g, rrect(-86, -sh - 4, 172, 20, 10), lw); };
+    if (o.view === 'front') {
+      [-1, 1].forEach(sx => tube(g, [[sx * 84, -12], [sx * 86, top]], 15, goldSh, lw));
+      [top + 24, top + 96].forEach(yy => fs(g, rrect(-86, yy - 8, 172, 16, 6), gold, lw * 0.9));
+      seat(); [-1, 1].forEach(sx => tube(g, [[sx * 96, 0], [sx * 94, -sh + 20]], 16, gold, lw));
+    } else {
+      tube(g, [[-54, -10], [-58, -sh + 16], [-74, top]], 13, goldSh, lw); tube(g, [[70, -10], [68, -sh + 16]], 13, goldSh, lw);   // the far legs
+      seat();
+      tube(g, [[-66, 0], [-70, -sh + 16], [-86, top]], 15, gold, lw); tube(g, [[60, 0], [58, -sh + 16]], 15, gold, lw);   // the near legs, the back post
+      [top + 30, top + 90].forEach(yy => { const xx = -86 + (yy - top) * 16 / 250; fs(g, circ(xx, yy, 7), gold, ld); });
+      polyline(g, [[-66, -64], [58, -64]], 7 + 2 * lw); polyline(g, [[-66, -64], [58, -64]], 7, gold);
+    }
+    g.restore();
+  };
   // ---- drawn with the figure: the heart (pose heart_pound, or opts.heart), the jelly legs' wobble marks, the stand under a held mic
   // (opts.micStand); anchors mic (its head), fork (the tines), glass (the bowl), plate, bottle (device px). The child holds a teaspoon.
   function fwHeart(g, x, y, r, k, lw) {
@@ -5033,7 +5118,7 @@
       return drawProp1(F, pr, J);
     };
   }
-  const FW_HOOK = { heart_pound: 1, jelly: 1, hold_mic: 1, mic_talk: 1, sit_eat: 1, raise_glass: 1, trudge: 1, check_watch: 1 };
+  const FW_HOOK = { heart_pound: 1, jelly: 1, hold_mic: 1, mic_talk: 1, sit_eat: 1, raise_glass: 1, trudge: 1, check_watch: 1, shiver: 1 };
   const FW_HOLDS = { tray: 1, mic: 1, mic_both: 1, glass: 1, water_bottle: 1, teaspoon: 1 };
   function fwDraw(g, J, F, o, cap) {   // pelvis space, after the un-lean (opts.drawProp's moment: over the props, under the front arms)
     const pose = F.pose || {}, lean = pose.lean || 0, t = o.t || 0;
@@ -5046,6 +5131,10 @@
       const ph = (t * (o.bpm || 150) / 60) % 1, beat = Math.max(Math.exp(-ph * 14), 0.6 * Math.exp(-Math.abs(ph - 0.22) * 18)), ch = rot(pose.stance === 'side' ? [38, -186] : [30, -184], lean);
       fwHeart(g, ch[0], ch[1], 32 * (1 + 0.28 * beat * hk), beat * hk, F.lw * 0.85);
     }
+    const sv = o.shiver != null ? clamp(+o.shiver || 0, 0, 1) : (pose.fwShiver || 0);   // shiver marks: zigzags beside the shoulders
+    if (sv > 0.05) { g.save(); g.globalAlpha *= clamp(sv * 1.4, 0, 1); const w = Math.sin(t * 31);
+      [-1, 1].forEach(sd => [0, 1].forEach(i => { const x0 = sd * (128 + i * 22 + 3 * w), pts = []; for (let k = 0; k <= 6; k++) pts.push([x0 + sd * (k % 2 ? 9 : -2), -292 + i * 30 + k * 17]); polyline(g, pts, F.ld * 1.1); }));
+      g.restore(); }
     const jw = pose.fwJelly || 0;
     if (jw > 0.05) { g.save(); g.globalAlpha *= clamp(jw * 1.4, 0, 1);
       [J.legL, J.legR].forEach(L => { const sd = L.sg, w = 0.5 + 0.5 * Math.sin(t * 9 + (sd > 0 ? 2.2 : 0));
@@ -5061,8 +5150,11 @@
         const pz = typeof opts.pose === 'string' ? opts.pose : (opts.pose ? '' : 'stand');
         if (opts.holding === 'spoon' || (opts.holding == null && /^(stand|wave|turn_head|walk|sit)$/.test(pz))) opts = Object.assign({}, opts, { holding: 'teaspoon' });
       }
+      const shv = opts.shiver != null && !opts._shv ? clamp(+opts.shiver || 0, 0, 1) : 0;
+      if (shv > 0) { const dx = shv * 5 * Math.sin((+opts.t || 0) * 57) * (opts.scale || 1); g.save(); g.translate(dx, 0);
+        const r = figure(g, who, Object.assign({}, opts, { _shv: true })); g.restore(); return r; }
       const pz = typeof opts.pose === 'string' ? opts.pose : '';
-      if (!(FW_HOOK[pz] || opts.heart || opts.micStand || (opts.holding && FW_HOLDS[opts.holding]))) return figure2(g, who, opts);
+      if (!(FW_HOOK[pz] || opts.heart || opts.micStand || opts.shiver || (opts.holding && FW_HOLDS[opts.holding]))) return figure2(g, who, opts);
       const cap = {}, user = opts.drawProp, o0 = opts;
       const out = figure2(g, who, Object.assign({}, opts, { _fw: true, _fwCap: cap, drawProp: (g2, J, F) => { fwDraw(g2, J, F, o0, cap); if (user) user(g2, J, F); } }));
       return merge(out, cap);
@@ -5118,11 +5210,14 @@
     micOpts: ['s', 'a', 'tint', 'lw'], micStandOpts: ['h', 'mic', 'ma', 's', 'tint', 'lw'], plateRiceOpts: ['steam', 'cold', 'frost', 't', 's', 'tint', 'lw'],
     forkOpts: ['rice', 's', 'a', 'tint', 'lw'], trayOpts: ['items', 't', 's', 'a', 'tint', 'lw'], glassRaiseOpts: ['anchor', 'level', 't', 's', 'a', 'tint', 'lw'],
     waterBottleOpts: ['level', 's', 'a', 'tint', 'lw'], phoneSplashOpts: ['k', 'water', 't', 's', 'a', 'tint', 'lw'], watchOpts: ['s', 'a', 'tint', 'lw'],
-    cueCardOpts: ['text', 'blank', 'thumb', 'w', 'h', 'c', 's', 'a', 'tint', 'lw'], bouquetOpts: ['s', 'a', 'tint', 'lw'], chalkOpts: ['s', 'a', 'tint', 'lw'],
+    cueCardOpts: ['text', 'blank', 'thumb', 'w', 'h', 'ox', 'c', 's', 'a', 'tint', 'lw'], bouquetOpts: ['s', 'a', 'tint', 'lw'], chalkOpts: ['s', 'a', 'tint', 'lw'],
     brainOpts: ['card', 'blank'], fwPoseOpts: { stand_up: ['rise', 'seat', 'view', 'tableY'], jelly: ['wob', 't'], sit_eat: ['bite', 'seat', 'seatAt', 'plate', 'plateAt', 'steam', 'cold'],
-      three_steps: ['n'], heart_pound: ['bpm'], hold_mic: ['micStand'], turn_head: ['look', 'lookAt'], trudge: ['phase', 'stride', 'sweat'] },
+      three_steps: ['n'], heart_pound: ['bpm'], hold_mic: ['micStand'], turn_head: ['look', 'lookAt'], trudge: ['phase', 'stride', 'sweat'],
+      sit_down: ['k', 'seat'], shiver: ['k', 't'], laugh_lean: ['toward', 't'] },
+    chairOpts: ['seat', 'view', 'facing', 'c', 'sh', 'cushion', 's', 'tint', 'lw'], brainHoldCard: ['card', 'blank', 'mug'],
   });
-  POV.FEATURES.opts.push('rise', 'wob', 'bite', 'n', 'heart', 'bpm', 'micStand', 'plate', 'plateAt', 'steam', 'cold', 'frost', 'tableY', 'card', 'blank', 'spoon');
+  POV.FEATURES.plateRiceOpts.push('burst');
+  POV.FEATURES.opts.push('rise', 'wob', 'bite', 'n', 'heart', 'bpm', 'micStand', 'plate', 'plateAt', 'steam', 'cold', 'frost', 'tableY', 'card', 'blank', 'spoon', 'shiver', 'toward', 'k', 'mug');
   POV.FEATURES.anchors.push('mic', 'fork', 'glass', 'plate', 'bottle', 'tray');
   const FEAT_KEY = { pose: 'poses', holding: 'holdings', hold: 'holdings', arms: 'arms', view: 'views', expr: 'expressions', hand: 'hands', who: 'who', outfit: 'outfits', age: 'ages', prop: 'props', opt: 'opts', anchor: 'anchors' };
   POV.supports = (kind, name) => { const l = POV.FEATURES[FEAT_KEY[kind] || kind]; return !!(l && l.includes(name)); };
