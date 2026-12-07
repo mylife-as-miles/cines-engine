@@ -3134,5 +3134,195 @@
   "best_alt_pct": 0.5,
   "pass": true,
   "summary": "keep_note.flac: 'a single soft piano note' -> strong (unvalidated: music / instrument / voice description) (z +4.5; would rank #1 among 322 vocabulary descriptions; cosine 0.36). Forced choice vs your alternatives: 'a single soft piano note' >99%, 'a doorbell' <1%, 'a success chime' <1%, 'an error sound' <1%, 'a phone ringing' <1%, 'a gong' <1%. It sounds most like: 'a sustained glass harp tone' (z +3.5), 'a celesta note' (z +3.1), 'a wine glass ring' (z +2.9), 'solo piano music' (z +2.9)."
+ },
+ "board_flap": {
+  "query": "a cascade of small plastic flaps clattering, like dominoes falling",
+  "alts": [
+   "a machine gun",
+   "a drum roll",
+   "a ratchet",
+   "rain",
+   "applause",
+   "a typewriter",
+   "a woodpecker",
+   "a helicopter",
+   "a doorbell"
+  ],
+  "verdict": "strong",
+  "z": 5.1,
+  "forced_choice_pct": 91.0,
+  "best_alt_pct": 9.0,
+  "pass": true,
+  "summary": "board_flap.flac: 'a cascade of small plastic flaps clattering, like dominoes falling' -> strong (z +5.1; would rank #1 among 322 vocabulary descriptions; cosine 0.46). Forced choice vs your alternatives: 'a cascade of small plastic flaps clattering, like dominoes falling' 91%, 'a machine gun' <1%, 'a drum roll' <1%, 'a ratchet' 9%, 'rain' <1%, 'applause' <1%, 'a typewriter' <1%, 'a woodpecker' <1%, 'a helicopter' <1%, 'a doorbell' <1%. It sounds most like: 'a ratchet clicking' (z +3.5), 'dominoes falling' (z +3.3), 'a snare roll' (z +3.1), 'coins dropping' (z +2.9). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "board_spin": {
+  "query": "small plastic flaps clattering on and on",
+  "alts": [
+   "a machine gun",
+   "a drum roll",
+   "a ratchet",
+   "rain",
+   "a helicopter",
+   "a typewriter"
+  ],
+  "verdict": "no match",
+  "z": 1.44,
+  "forced_choice_pct": 0.5,
+  "best_alt_pct": 47.0,
+  "pass": false,
+  "summary": "board_spin.flac: 'small plastic flaps clattering on and on' -> no match (z +1.4; would rank #28 among 322 vocabulary descriptions; cosine 0.12). Forced choice vs your alternatives: 'small plastic flaps clattering on and on' <1%, 'a machine gun' 45%, 'a drum roll' 4%, 'a ratchet' 47%, 'rain' <1%, 'a helicopter' <1%, 'a typewriter' 4%. It sounds most like: 'a record scratch' (z +3.5), 'a printer printing' (z +3.0), 'a snare roll' (z +2.9), 'a keyboard typing fast' (z +2.7)."
+ },
+ "board_tick": {
+  "query": "a single small plastic click",
+  "alts": [
+   "a gunshot",
+   "a water drop",
+   "a door knock",
+   "a kiss"
+  ],
+  "verdict": "plausible",
+  "z": 2.84,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "board_tick.flac: 'a single small plastic click' -> plausible (z +2.8; would rank #2 among 322 vocabulary descriptions; cosine 0.23). Forced choice vs your alternatives: 'a single small plastic click' >99%, 'a gunshot' <1%, 'a water drop' <1%, 'a door knock' <1%, 'a kiss' <1%. It sounds most like: 'a wooden block hit' (z +5.2), 'a snare hit' (z +2.7), 'a clock ticking' (z +2.5), 'a hammer hitting a nail' (z +2.2). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "alarm_ring": {
+  "query": "an alarm clock ringing",
+  "alts": [
+   "a fire alarm",
+   "a telephone ringing",
+   "a doorbell",
+   "a school bell",
+   "a smoke detector beeping"
+  ],
+  "verdict": "plausible",
+  "z": 2.91,
+  "forced_choice_pct": 25.0,
+  "best_alt_pct": 38.0,
+  "pass": false,
+  "summary": "alarm_ring.flac: 'an alarm clock ringing' -> plausible (z +2.9; would rank #3 among 322 vocabulary descriptions; cosine 0.26). Forced choice vs your alternatives: 'an alarm clock ringing' 25%, 'a fire alarm' 38%, 'a telephone ringing' 9%, 'a doorbell' 28%, 'a school bell' <1%, 'a smoke detector beeping' <1%. It sounds most like: 'a success chime' (z +3.5), 'a magic sparkle chime' (z +3.1), 'a glissando on bar chimes' (z +2.7), 'a bicycle bell' (z +2.7). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "alarm_ring_short": {
+  "query": "an alarm clock ringing",
+  "alts": [
+   "a fire alarm",
+   "a telephone ringing",
+   "a doorbell",
+   "a school bell",
+   "a smoke detector beeping"
+  ],
+  "verdict": "plausible",
+  "z": 2.92,
+  "forced_choice_pct": 27.0,
+  "best_alt_pct": 49.0,
+  "pass": false,
+  "summary": "alarm_ring_short.flac: 'an alarm clock ringing' -> plausible (z +2.9; would rank #4 among 322 vocabulary descriptions; cosine 0.24). Forced choice vs your alternatives: 'an alarm clock ringing' 27%, 'a fire alarm' 19%, 'a telephone ringing' 5%, 'a doorbell' 49%, 'a school bell' <1%, 'a smoke detector beeping' <1%. It sounds most like: 'a success chime' (z +3.7), 'a magic sparkle chime' (z +3.3), 'a bicycle bell' (z +2.9), 'a notification ding' (z +2.8). Evidence for 'plausible' (held-out library search, ~3% of candidate pairs true): the right kind of sound 41% of the time, the exact variant 22% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "record_scratch": {
+  "query": "a record scratch",
+  "alts": [
+   "a zipper",
+   "a car skidding",
+   "a cat hissing",
+   "a door creaking"
+  ],
+  "verdict": "strong",
+  "z": 4.39,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "record_scratch.flac: 'a record scratch' -> strong (z +4.3; would rank #1 among 322 vocabulary descriptions; cosine 0.41). Forced choice vs your alternatives: 'a record scratch' >99%, 'a zipper' <1%, 'a car skidding' <1%, 'a cat hissing' <1%, 'a door creaking' <1%. It sounds most like: 'a rubber stretch' (z +2.8), 'a balloon squeak' (z +2.7), 'a fast whoosh' (z +2.4). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "unzip": {
+  "query": "a zipper being unzipped",
+  "alts": [
+   "a record scratch",
+   "tearing paper",
+   "a cat hissing",
+   "a ratchet"
+  ],
+  "verdict": "strong",
+  "z": 3.15,
+  "forced_choice_pct": 61.0,
+  "best_alt_pct": 37.0,
+  "pass": true,
+  "summary": "unzip.flac: 'a zipper being unzipped' -> strong (z +3.1; would rank #4 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'a zipper being unzipped' 61%, 'a record scratch' 37%, 'tearing paper' 2%, 'a cat hissing' <1%, 'a ratchet' 0%. It sounds most like: 'a rubber stretch' (z +3.9), 'a zipper' (z +3.6), 'a balloon squeak' (z +3.1), 'a snare roll' (z +2.8). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "cash": {
+  "query": "a cash register opening with a bell",
+  "alts": [
+   "a doorbell",
+   "a typewriter",
+   "a bicycle bell",
+   "coins dropping"
+  ],
+  "verdict": "strong",
+  "z": 3.62,
+  "forced_choice_pct": 85.0,
+  "best_alt_pct": 14.0,
+  "pass": true,
+  "summary": "cash.flac: 'a cash register opening with a bell' -> strong (z +3.6; would rank #1 among 322 vocabulary descriptions; cosine 0.39). Forced choice vs your alternatives: 'a cash register opening with a bell' 85%, 'a doorbell' 1%, 'a typewriter' 14%, 'a bicycle bell' <1%, 'coins dropping' <1%. It sounds most like: 'an old typewriter' (z +3.2), 'a cash register' (z +3.2), 'a spacebar press' (z +2.8), 'a printer printing' (z +2.7). Evidence for 'strong' (held-out library search, ~3% of candidate pairs true): the right kind of sound 98% of the time, the exact variant 61% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "zip_lock": {
+  "query": "a heavy vault door being locked: a dial spins and bolts clunk shut",
+  "alts": [
+   "a gunshot",
+   "a car door closing",
+   "a cash register",
+   "a door knock",
+   "a drum fill"
+  ],
+  "verdict": "weak",
+  "z": 2.05,
+  "forced_choice_pct": 76.0,
+  "best_alt_pct": 23.0,
+  "pass": true,
+  "summary": "zip_lock.flac: 'a heavy vault door being locked: a dial spins and bolts clunk shut' -> weak (z +2.0; would rank #7 among 322 vocabulary descriptions; cosine 0.14). Forced choice vs your alternatives: 'a heavy vault door being locked: a dial spins and bolts clunk shut' 76%, 'a gunshot' <1%, 'a car door closing' <1%, 'a cash register' 1%, 'a door knock' <1%, 'a drum fill' 23%. It sounds most like: 'a spray can hissing' (z +2.5), 'a wooden block hit' (z +2.4), 'a can opening' (z +2.3), 'a knife chopping on a board' (z +2.1). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "stare_sting": {
+  "query": "a short comic musical sting",
+  "alts": [
+   "a doorbell",
+   "a gunshot",
+   "a door knock",
+   "a notification chime"
+  ],
+  "verdict": "weak",
+  "z": 2.39,
+  "forced_choice_pct": 99.0,
+  "best_alt_pct": 1.0,
+  "pass": true,
+  "summary": "stare_sting.flac: 'a short comic musical sting' -> weak (z +2.3; would rank #3 among 322 vocabulary descriptions; cosine 0.27). Forced choice vs your alternatives: 'a short comic musical sting' 99%, 'a doorbell' 1%, 'a gunshot' <1%, 'a door knock' <1%, 'a notification chime' <1%. It sounds most like: 'a kalimba note' (z +2.9), 'a glass ting' (z +2.5), 'a success chime' (z +2.3), 'a cinematic hit with a long tail' (z +2.3). Evidence for 'weak' (held-out library search, ~3% of candidate pairs true): the right kind of sound 28% of the time, the exact variant 17% (a close variant such as an Enter key for a spacebar counts as wrong then)."
+ },
+ "choir_ahh": {
+  "query": "a choir singing a heavenly ahh",
+  "alts": [
+   "a synthesizer pad",
+   "a siren",
+   "an organ",
+   "wind blowing"
+  ],
+  "verdict": "strong",
+  "z": 4.15,
+  "forced_choice_pct": 99.5,
+  "best_alt_pct": 0.5,
+  "pass": true,
+  "summary": "choir_ahh.flac: 'a choir singing a heavenly ahh' -> strong (unvalidated: music / instrument / voice description) (z +4.1; would rank #1 among 322 vocabulary descriptions; cosine 0.32). Forced choice vs your alternatives: 'a choir singing a heavenly ahh' >99%, 'a synthesizer pad' <1%, 'a siren' <1%, 'an organ' <1%, 'wind blowing' <1%. It sounds most like: 'a success chime' (z +2.9), 'a choir' (z +2.7), 'a magic sparkle chime' (z +2.7), 'strings ensemble' (z +2.4)."
+ },
+ "tiny_hello": {
+  "query": "a few soft harp notes",
+  "alts": [
+   "a doorbell",
+   "a notification chime",
+   "a music box",
+   "a phone ringing"
+  ],
+  "verdict": "no match",
+  "z": 1.5,
+  "forced_choice_pct": 1.0,
+  "best_alt_pct": 87.0,
+  "pass": false,
+  "summary": "tiny_hello.flac: 'a few soft harp notes' -> no match (z +1.5; would rank #28 among 322 vocabulary descriptions; cosine 0.11). Forced choice vs your alternatives: 'a few soft harp notes' 1%, 'a doorbell' 8%, 'a notification chime' 4%, 'a music box' 87%, 'a phone ringing' <1%. It sounds most like: 'cheerful ukulele music' (z +3.3), 'a ukulele' (z +3.3), 'pizzicato strings' (z +3.1), 'a kalimba note' (z +2.9)."
  }
 }

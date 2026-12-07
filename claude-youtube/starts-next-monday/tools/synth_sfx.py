@@ -155,6 +155,17 @@ boing, drawer_open, drawer_close, key_turn   for the Engine's names: a jaw-harp 
 vault_swing, vault_slam   vault_clunk in two parts: the whoosh, then the slam, boom and bolt
 ice_crack, engine_idle, van_door_slam, coin_drop   the final cue sheet's: a light ice crackle, the van's engine and its door, a coin off the scales
 
+New for POV: Your Entire Life Starts Next Monday (`--monday` renders only these and merges them into plan.json; the
+score is in E-flat major, so the tonal ones are too):
+board_flap      the ARRIVALS board's split-flap clatter (14 modules of plastic key ticks and made flaps, slowing onto letters)
+board_spin      the same flaps spinning on for 3 s without landing (NEVER ARRIVES, a loop)
+board_tick      one flap (the clock's 5:00 becoming 5:01)
+alarm_ring, alarm_ring_short   a twin-bell alarm clock on G7 and E-flat7 bells, 1.4 s and 0.5 s
+record_scratch, unzip, cash    earshot record/scratch, zipper/jacket, cash_register/open
+zip_lock        the vault locking: its dial spun, two heavy bolts, a thump
+stare_sting, choir_ahh         General MIDI through fluidsynth (FluidR3_GM): a pizzicato "dum" and xylophone "tink"; choir aahs
+tiny_hello      three shy harp notes: Fear's wave
+
 Every pick was ranked with earshot against its description and alternatives (audio/sfx/check.json; the variants that
 lost are listed in audio/README.md). The chosen Stable Audio takes (tools/sfx_gen.py, audio/gen_plan.json) are kept
 raw as FLAC in audio/gen/ (fresh .wav takes are gitignored); TAKES says which take and window each finished sound is. Without the raw take, the
@@ -283,10 +294,12 @@ def main():
         sf.write(os.path.join(OUT, name + '.flac'), x.astype(np.float32), SR, subtype='PCM_24', format='FLAC')
         plan[name] = {'source': src, 'licence': lic, 'how': how, 'dur_s': round(len(x) / SR, 3)}
 
-    if '--new' in sys.argv or '--told' in sys.argv or '--mum' in sys.argv:   # only one video's new effects, merged into the existing plan
+    if '--new' in sys.argv or '--told' in sys.argv or '--mum' in sys.argv or '--monday' in sys.argv:   # only one video's new effects, merged into the existing plan
         pj = os.path.join(OUT, 'plan.json'); plan.update(json.load(open(pj)) if os.path.exists(pj) else {})
         only = set(sys.argv[sys.argv.index('--only') + 1].split(',')) if '--only' in sys.argv else None
-        if '--mum' in sys.argv: mum(W if not only else (lambda name, *a, **k: W(name, *a, **k) if name in only else None))
+        pick = W if not only else (lambda name, *a, **k: W(name, *a, **k) if name in only else None)
+        if '--monday' in sys.argv: monday(pick)
+        elif '--mum' in sys.argv: mum(pick)
         else: (told if '--told' in sys.argv else youve_changed)(W)
         json.dump(plan, open(pj, 'w'), indent=1)
         print('wrote', len(plan), 'entries in plan.json'); return
@@ -1145,6 +1158,135 @@ def mum(W):
     W('jar_drop', fade(x, 0.0005, 0.08), "the library's card_land_2 and clink (One Too Many's card slap and glass clink, CC0), 40 ms apart: "
       'a message card dropped into the jar', 'otm/card_slap2 ("Cards Sounds" by uEffects, freesound 208790), otm/clink3 ("Glass Clink2.m4a" '
       'by RoyalRose, freesound 560297)', 'CC0')
+
+
+def monday(W):
+    """POV: Your Entire Life Starts Next Monday's new effects (`--monday` renders only these and merges them into
+    plan.json; `--only a,b` renders only the named ones). The score is in E-flat major, so the tonal ones are too. Each
+    was checked with earshot against its description and what it could be mistaken for (tools/sfx_check.py); the
+    variants that lost are in audio/README.md. The two little stings are General MIDI through fluidsynth (FluidR3_GM,
+    MIT), written with the score's MIDI writer (tools/score_build.py)."""
+    from scipy.signal import fftconvolve
+    rng = np.random.default_rng
+    lib = lambda n: sf.read(os.path.join(OUT, n + '.flac'), dtype='float64')[0]
+
+    def room(y, rt=0.25, wet=0.18, seed=3):
+        rr = rng(seed); n = int(rt * 1.2 * SR); tt = np.arange(n) / SR
+        ir = lp(hp(rr.standard_normal(n) * np.exp(-6.91 * tt / rt), 300), 6000); ir[: int(0.004 * SR)] = 0
+        tail = fftconvolve(y, ir)[: len(y) + n]; z = np.zeros(len(y) + n); z[: len(y)] += y
+        z[: len(tail)] += wet * tail / (np.max(np.abs(tail)) + 1e-12) * np.max(np.abs(y)); return z
+
+    def onset(x, keep):
+        a = np.abs(x); i = int(np.argmax(a > a.max() * 0.15)); s0 = max(0, i - int(0.001 * SR))
+        return fade(x[s0:s0 + int(keep * SR)], 0.0003, keep * 0.4)
+
+    def tail_trim(y, floor=1e-3, pad=0.03):
+        a = np.abs(y); last = len(y) - int(np.argmax(a[::-1] > a.max() * floor)); return y[: last + int(pad * SR)]
+
+    # ---- the ARRIVALS board: a split-flap clatter. Each module flips at its own rate (12-20 a second), slowing as it
+    # nears its letter, its last flip a little louder; every flap is a plastic key tick (earshot tick/key, its first 25 ms,
+    # pitched -1..+4 semitones per module) under a made flap (a 1 ms tick through a resonance at 2.6-4.2 kHz, a papery
+    # slap, a tiny body). CLAP does not know "split-flap": the check asks for "a cascade of small plastic flaps".
+    tk = [norm(onset(es('tick/key', k), 0.025)) for k in (1, 2, 3)]
+    r0 = rng(5); res = [r0.uniform(2600, 4200) for _ in range(16)]; body = [r0.uniform(700, 1200) for _ in range(16)]
+    r1 = rng(5); semis = [r1.uniform(-1, 4) for _ in range(16)]
+
+    def flap(r, m):
+        n = int(0.03 * SR); t = np.arange(n) / SR
+        b, a = signal.iirpeak(res[m % 16], 7, fs=SR); tick = signal.lfilter(b, a, r.standard_normal(n) * np.exp(-t / 0.0012))
+        y = tick / (np.abs(tick).max() + 1e-9) + bp(r.standard_normal(n), 1500, 6500) * np.exp(-t / 0.004) * 0.35 \
+            + np.sin(2 * np.pi * body[m % 16] * t) * np.exp(-t / 0.006) * 0.25
+        y = fade(y, 0.0002, 0.01); k = varispeed(tk[m % 3], semis[m % 16])
+        z = np.zeros(max(len(k), len(y))); z[:len(k)] += 0.7 * k; z[:len(y)] += 0.5 * y / np.abs(y).max(); return z
+
+    def board(seed, n_mod=14, rate=(12, 20), flips=(3, 10), jit=0.3):
+        r = rng(seed); ev = []
+        for m in range(n_mod):
+            t = r.uniform(0, 0.05); hz = r.uniform(*rate); k = int(r.integers(flips[0], flips[1] + 1))
+            for j in range(k):
+                ev.append((t, m, (1.3 if j == k - 1 else 1.0) * r.uniform(0.4, 1.0)))
+                t += 1.0 / hz * (1 + 0.6 * (j / max(1, k - 1)) ** 2) * r.uniform(1 - jit, 1 + jit)
+        end = max(t for t, _, _ in ev) + 0.1; y = np.zeros(int((end + 0.4) * SR))
+        for t, m, g in sorted(ev): place(y, flap(r, m) * g, t)
+        return fade(tail_trim(room(lp(hp(y, 400), 7000), 0.2, 0.15)), 0.0005, 0.05)
+
+    W('board_flap', board(42), 'the ARRIVALS board: 14 split-flap modules, 3-10 flips each at 12-20 a second, slowing onto their '
+      'letters (seed 42); every flap a plastic key tick (earshot tick/key, seed 11, its first 25 ms, -1..+4 semitones) under a made '
+      'flap (a resonant 1 ms tick, a papery slap, a tiny body), high-passed 400 Hz, low-passed 7 kHz, a 0.2 s room', ES_SRC, ES_LIC)
+    r = rng(51); y = np.zeros(int(3.3 * SR))
+    for m in range(14):
+        t = r.uniform(0, 0.08); hz = r.uniform(12, 20)
+        while t < 3.0: place(y, flap(r, m) * r.uniform(0.4, 1.0), t); t += 1 / hz * r.uniform(0.7, 1.3)
+    W('board_spin', fade(room(lp(hp(y, 400), 7000), 0.2, 0.15)[: int(3.0 * SR)], 0.03, 0.05),
+      'the board\'s flaps spinning on without landing (NEVER ARRIVES): the same flaps, 14 modules flipping on for 3 s (a loop)',
+      ES_SRC, ES_LIC)
+    W('board_tick', fade(lp(hp(room(flap(rng(7), 3), 0.2, 0.15), 400), 7000), 0.0003, 0.02),
+      'one flap of the board falling (the clock\'s 5:00 becoming 5:01)', ES_SRC, ES_LIC)
+
+    # ---- the alarm clock: a twin-bell clock, the hammer striking two small steel bells in turn 16 times a second; each
+    # bell a hemispherical bell's partials (1, 2.32, 3.98, 5.6); G7 and E-flat7, so it rings in the score's key
+    def alarm(dur, rate=16.0, f1=3136.0, f2=2489.0, seed=4):
+        r = rng(seed); y = np.zeros(int((dur + 0.6) * SR))
+        def strike(f, g):
+            t = np.arange(int(0.5 * SR)) / SR; x = np.zeros_like(t)
+            for rt, gg, k in ((1.0, 1.0, 1.0), (2.32, 0.45, 1.6), (3.98, 0.22, 2.4), (5.6, 0.1, 3.2)):
+                x += gg * np.sin(2 * np.pi * f * rt * t + r.uniform(0, 6)) * np.exp(-7 * k * t)
+            return (x + 0.5 * bp(r.standard_normal(len(t)), 2000, 7000) * np.exp(-t / 0.0015)) * g
+        t = 0.0; i = 0
+        while t < dur:
+            place(y, strike(f1 if i % 2 == 0 else f2, r.uniform(0.75, 1.0)), t); i += 1; t += 1 / rate * r.uniform(0.93, 1.07)
+        return fade(tail_trim(lp(y, 9000)), 0.001, 0.12)
+    W('alarm_ring', alarm(1.4), 'a twin-bell alarm clock ringing 1.4 s (the hammer between G7 and E-flat7 bells, 16 strikes a '
+      'second), its last ring damped: 5:00 in the dark until "You look at it"')
+    W('alarm_ring_short', alarm(0.5, seed=5), 'the same alarm clock, half a second (Monday you springs up at five; 9:00)')
+
+    # ---- earshot's recordings (seed 11, takes chosen by earshot; the losers in audio/README.md)
+    W('record_scratch', fade(es('record/scratch', 3, 3), 0.001, 0.05), 'earshot record/scratch (seed 11, take 3 of 3)',
+      ES_SRC, ES_LIC)
+    W('unzip', fade(es('zipper/jacket', 1, 3)[: int(1.0 * SR)], 0.002, 0.12),
+      'earshot zipper/jacket (seed 11, take 1 of 3), its first 1.0 s: the tracksuit unzipping', ES_SRC, ES_LIC)
+    W('cash', fade(es('cash_register/open', 2, 3)[: int(1.4 * SR)], 0.002, 0.3),
+      'earshot cash_register/open (seed 11, take 2 of 3), its first 1.4 s: the till (no real shop\'s sound)', ES_SRC, ES_LIC)
+    # the vault locking: its dial spun (the library's vault_spin, sped up 4 semitones, 0.45 s), then two heavy bolts
+    # (earshot lock/latch lowered 9 semitones) and a low thump under the second
+    spin = varispeed(lib('vault_spin'), 4)[: int(0.45 * SR)]
+    latch = [norm(onset(es('lock/latch', k), 0.35)) for k in (1, 2)]
+    bolt = [lp(varispeed(x, -9), 4000) for x in latch]
+    thump = np.sin(2 * np.pi * 70 * np.arange(int(0.3 * SR)) / SR) * np.exp(-np.arange(int(0.3 * SR)) / SR / 0.07)
+    y = np.zeros(int(1.6 * SR)); place(y, fade(spin, 0.01, 0.12) * 0.55, 0.0)
+    place(y, norm(bolt[0]) * 0.9, 0.47); place(y, norm(bolt[1]), 0.72); place(y, thump * 0.5, 0.72)
+    W('zip_lock', fade(tail_trim(room(y, 0.3, 0.12)), 0.001, 0.08), 'the vault locking: the library\'s vault_spin (earshot '
+      'bicycle/freewheel) sped up 4 semitones for 0.45 s, then two heavy bolts (earshot lock/latch, seed 11, takes 1 and 2, '
+      'lowered 9 semitones) 0.25 s apart, a 70 Hz thump under the second, a 0.3 s room', ES_SRC, ES_LIC)
+
+    # ---- two little stings, General MIDI (FluidR3_GM) through fluidsynth
+    def gm(notes, dur, seed_name):
+        import subprocess, sys, tempfile
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from score_build import write_midi
+        d = tempfile.mkdtemp(); mid = os.path.join(d, seed_name + '.mid'); wav = os.path.join(d, seed_name + '.wav')
+        write_midi(mid, notes, dur, 0.0)
+        subprocess.run(['fluidsynth', '-ni', '-q', '-g', '0.5', '-r', str(SR), '-R', '0', '-C', '0', '-O', 'float', '-T', 'wav',
+                        '-F', wav, '/usr/share/sounds/sf2/FluidR3_GM.sf2', mid], check=True, capture_output=True)
+        x = sf.read(wav, dtype='float64')[0]; os.remove(wav); os.remove(mid); os.rmdir(d)
+        return x.mean(axis=1) if x.ndim > 1 else x
+    N = lambda t, d, prog, k, v, **kw: dict(t=t, dur=d, prog=prog, midi=k, vel=v, **kw)
+    # the clock looks back: a low pizzicato "dum" and a xylophone "tink" an instant later (B-flat2, E-flat6)
+    x = gm([N(0.0, 0.25, 45, 46, 104), N(0.0, 0.25, 32, 34, 96), N(0.16, 0.3, 13, 87, 92)], 1.0, 'stare')
+    W('stare_sting', fade(tail_trim(room(x, 0.25, 0.12)), 0.001, 0.1), 'a tiny comic sting: a pizzicato and plucked bass '
+      'B-flat ("dum"), then a xylophone E-flat6 ("tink") 0.16 s later (General MIDI, FluidR3_GM via fluidsynth)',
+      'fluidsynth 2.3 with FluidR3_GM.sf2 (Frank Wen)', 'MIT (FluidR3_GM soundfont)')
+    # a little heavenly "ahh": choir aahs on E-flat major swelling in, a glockenspiel B-flat6 on top
+    sw = [(0.0 + j * 0.03, 11, int(40 + 87 * (j / 9) ** 0.7)) for j in range(10)]
+    x = gm([N(0.0, 1.2, 52, k, 84, cc=sw) for k in (58, 63, 67, 70)] + [N(0.12, 0.6, 9, 94, 70)], 1.9, 'ahh')
+    W('choir_ahh', fade(tail_trim(room(x, 0.6, 0.25)), 0.02, 0.35), 'a little heavenly "ahh": General MIDI choir aahs on E-flat '
+      'major (B-flat3 E-flat4 G4 B-flat4) swelling in over 0.3 s, a glockenspiel B-flat6 on top (FluidR3_GM via fluidsynth)',
+      'fluidsynth 2.3 with FluidR3_GM.sf2 (Frank Wen)', 'MIT (FluidR3_GM soundfont)')
+    # Fear's tiny nervous hello: three shy harp notes (earshot's real harp)
+    from earshot.synth import phrase
+    h = phrase.play([(0, 'Eb6', 0.55), (0.11, 'F6', 0.5), (0.22, 'Eb6', 0.6)], 'harp', rng(7), vel=0.4).mean(axis=1)
+    W('tiny_hello', fade(h[: int(0.9 * SR)], 0.001, 0.3), 'three shy harp notes, E-flat6 F6 E-flat6, 0.11 s apart (earshot\'s '
+      'real harp, VCSL CC0): Fear\'s small nervous wave', ES_SRC, ES_LIC)
 
 
 if __name__ == '__main__':

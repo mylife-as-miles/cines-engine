@@ -1264,5 +1264,77 @@
   "licence": "made for this video (no licence needed)",
   "how": "one soft felt-piano E-flat5 (earshot's felt piano, made in code), ringing 2.6 s: the voice note starred on \"Keep one.\"",
   "dur_s": 2.6
+ },
+ "board_flap": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "the ARRIVALS board: 14 split-flap modules, 3-10 flips each at 12-20 a second, slowing onto their letters (seed 42); every flap a plastic key tick (earshot tick/key, seed 11, its first 25 ms, -1..+4 semitones) under a made flap (a resonant 1 ms tick, a papery slap, a tiny body), high-passed 400 Hz, low-passed 7 kHz, a 0.2 s room",
+  "dur_s": 0.979
+ },
+ "board_spin": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "the board's flaps spinning on without landing (NEVER ARRIVES): the same flaps, 14 modules flipping on for 3 s (a loop)",
+  "dur_s": 3.0
+ },
+ "board_tick": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "one flap of the board falling (the clock's 5:00 becoming 5:01)",
+  "dur_s": 0.27
+ },
+ "alarm_ring": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "a twin-bell alarm clock ringing 1.4 s (the hammer between G7 and E-flat7 bells, 16 strikes a second), its last ring damped: 5:00 in the dark until \"You look at it\"",
+  "dur_s": 1.916
+ },
+ "alarm_ring_short": {
+  "source": "synth (tools/synth_sfx.py)",
+  "licence": "made for this video (no licence needed)",
+  "how": "the same alarm clock, half a second (Monday you springs up at five; 9:00)",
+  "dur_s": 1.011
+ },
+ "record_scratch": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot record/scratch (seed 11, take 3 of 3)",
+  "dur_s": 0.598
+ },
+ "unzip": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot zipper/jacket (seed 11, take 1 of 3), its first 1.0 s: the tracksuit unzipping",
+  "dur_s": 1.0
+ },
+ "cash": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "earshot cash_register/open (seed 11, take 2 of 3), its first 1.4 s: the till (no real shop's sound)",
+  "dur_s": 1.4
+ },
+ "zip_lock": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "the vault locking: the library's vault_spin (earshot bicycle/freewheel) sped up 4 semitones for 0.45 s, then two heavy bolts (earshot lock/latch, seed 11, takes 1 and 2, lowered 9 semitones) 0.25 s apart, a 70 Hz thump under the second, a 0.3 s room",
+  "dur_s": 1.11
+ },
+ "stare_sting": {
+  "source": "fluidsynth 2.3 with FluidR3_GM.sf2 (Frank Wen)",
+  "licence": "MIT (FluidR3_GM soundfont)",
+  "how": "a tiny comic sting: a pizzicato and plucked bass B-flat (\"dum\"), then a xylophone E-flat6 (\"tink\") 0.16 s later (General MIDI, FluidR3_GM via fluidsynth)",
+  "dur_s": 1.474
+ },
+ "choir_ahh": {
+  "source": "fluidsynth 2.3 with FluidR3_GM.sf2 (Frank Wen)",
+  "licence": "MIT (FluidR3_GM soundfont)",
+  "how": "a little heavenly \"ahh\": General MIDI choir aahs on E-flat major (B-flat3 E-flat4 G4 B-flat4) swelling in over 0.3 s, a glockenspiel B-flat6 on top (FluidR3_GM via fluidsynth)",
+  "dur_s": 2.559
+ },
+ "tiny_hello": {
+  "source": "earshot make (github.com/Leonxlnx/earshot, v1.0.0), learned from public-domain recordings",
+  "licence": "free for any use (earshot renders belong to whoever renders them; sources CC0 / public domain)",
+  "how": "three shy harp notes, E-flat6 F6 E-flat6, 0.11 s apart (earshot's real harp, VCSL CC0): Fear's small nervous wave",
+  "dur_s": 0.9
  }
 }

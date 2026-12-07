@@ -217,6 +217,24 @@ CHECKS = {
     'keep_note': ('a single soft piano note', ['a doorbell', 'a success chime', 'an error sound', 'a phone ringing', 'a gong']),
     'heartbeat_1': ('a heartbeat', ['a kick drum', 'footsteps', 'a door knock', 'a clock ticking']),
     'jar_drop': ('a card dropped into a glass jar', ['a gunshot', 'glass breaking', 'a bell', 'a door knock', 'a hand clap']),
+    # POV: Your Entire Life Starts Next Monday (CLAP does not know "split-flap": the board is asked for as plastic flaps)
+    'board_flap': ('a cascade of small plastic flaps clattering, like dominoes falling', ['a machine gun', 'a drum roll',
+                   'a ratchet', 'rain', 'applause', 'a typewriter', 'a woodpecker', 'a helicopter', 'a doorbell']),
+    'board_spin': ('small plastic flaps clattering on and on', ['a machine gun', 'a drum roll', 'a ratchet', 'rain',
+                   'a helicopter', 'a typewriter']),
+    'board_tick': ('a single small plastic click', ['a gunshot', 'a water drop', 'a door knock', 'a kiss']),
+    'alarm_ring': ('an alarm clock ringing', ['a fire alarm', 'a telephone ringing', 'a doorbell', 'a school bell',
+                   'a smoke detector beeping']),
+    'alarm_ring_short': ('an alarm clock ringing', ['a fire alarm', 'a telephone ringing', 'a doorbell', 'a school bell',
+                         'a smoke detector beeping']),
+    'record_scratch': ('a record scratch', ['a zipper', 'a car skidding', 'a cat hissing', 'a door creaking']),
+    'unzip': ('a zipper being unzipped', ['a record scratch', 'tearing paper', 'a cat hissing', 'a ratchet']),
+    'cash': ('a cash register opening with a bell', ['a doorbell', 'a typewriter', 'a bicycle bell', 'coins dropping']),
+    'zip_lock': ('a heavy vault door being locked: a dial spins and bolts clunk shut', ['a gunshot', 'a car door closing',
+                 'a cash register', 'a door knock', 'a drum fill']),
+    'stare_sting': ('a short comic musical sting', ['a doorbell', 'a gunshot', 'a door knock', 'a notification chime']),
+    'choir_ahh': ('a choir singing a heavenly ahh', ['a synthesizer pad', 'a siren', 'an organ', 'wind blowing']),
+    'tiny_hello': ('a few soft harp notes', ['a doorbell', 'a notification chime', 'a music box', 'a phone ringing']),
 }
 
 

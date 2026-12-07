@@ -4,11 +4,11 @@
 /* STARTS NEXT MONDAY · CASTING: Monday you (three options beside the hero), the brain, Fear, the hero in pajamas and in a grad cap,
    Monday you dotted (IMAGINARY) and unzipping. 1920 x 2460. Band 1 at scale 0.86; bands 2 and 3 all at scale 0.6 so the sizes compare.
    Rendered with: node tools/shoot.js src/SHEET_monday.html <out.png> 1920 2460 900, then converted to frames/chars_monday_sheet.jpg
-   With ?poses: the new poses, holdings and props (1920 x 2560), rendered the same way to frames/chars_poses.jpg
+   With ?poses: the new poses, holdings and props (1920 x 3160), rendered the same way to frames/chars_poses.jpg
    With ?tones: the brain's tones beside the hero and Fear (1920 x 1160), to frames/chars_brain_tones.jpg */
 window.addEventListener('load', () => {
   const POSES_MODE = /poses/.test(location.search), TONES_MODE = /tones/.test(location.search);
-  const W = 1920, H = POSES_MODE ? 2560 : TONES_MODE ? 1160 : 2460;
+  const W = 1920, H = POSES_MODE ? 3160 : TONES_MODE ? 1160 : 2460;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
   const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -79,34 +79,39 @@ function drawPoses(g, W, K) {
   fig('hero', { x: 1500, y: base, pose: 'drink', phase: 0.3 }); label('DRINK', 1500, base + 50, "pose 'drink' (tall glass)");
   fig('hero', { x: 1740, y: base, pose: 'nod', phase: 0.5, glasses: 'reading' }); label('NOD', 1740, base + 50, "pose 'nod', glasses 'reading'");
 
-  // ---- row 2: board, gate, tuck, arms wide, holdings
+  // ---- row 2: board, gate, arms wide, tuck
   y0 = 800; base = y0 + 640;
-  band(y0, 760, '#F4EFE6', "WHITEBOARD (anchors.tool) · TOUCH_GATE · TUCK · ARMS_WIDE · HOLDING suitcase, cereal, trainers, tall_glass, marker");
-  { rect(300, y0 + 90, 170, 420, '#FFFFFF', 4); const A = fig('hero', { x: 160, y: base, pose: 'whiteboard', phase: 0.2 }); if (A && A.tool) { g.fillStyle = '#D33'; g.beginPath(); g.arc(A.tool[0], A.tool[1], 6, 0, 7); g.fill(); } label('WHITEBOARD', 200, base + 50, "pose 'whiteboard'"); }
-  { const A = fig('hero', { x: 540, y: base, pose: 'touch_gate' }); const hx = A ? A.handR[0] : 720, hy = A ? A.handR[1] : base - 200; g.lineWidth = 4; g.strokeStyle = INK; g.fillStyle = '#C98E5A';
-    [hx + 10, hx + 60, hx + 110].forEach(x => { g.fillRect(x - 7, hy + 6, 14, base - hy - 6); g.strokeRect(x - 7, hy + 6, 14, base - hy - 6); }); g.fillRect(hx - 6, hy + 4, 130, 16); g.strokeRect(hx - 6, hy + 4, 130, 16); label('TOUCH_GATE', 600, base + 50, 'anchors.handR on the gate'); }
-  fig('hero', { x: 880, y: base, pose: 'tuck' }); label('TUCK', 910, base + 50, "pose 'tuck'");
-  fig('hero', { x: 1190, y: base, pose: 'arms_wide' }); label('ARMS_WIDE', 1190, base + 50, "pose 'arms_wide'");
-  fig('monday_you', { x: 1490, y: base, pose: 'walk', phase: 0.2, holding: 'suitcase', expr: 'warm' }); label('SUITCASE', 1470, base + 50, "walk, holding 'suitcase'");
-  fig('hero', { x: 1665, y: base, holding: 'cereal', outfit: 'pajamas', socks: 'one', expr: 'tired' }); label('CEREAL', 1665, base + 50, "holding 'cereal'");
-  fig('hero', { x: 1830, y: base, holding: 'trainers', expr: 'happy' }); label('TRAINERS', 1830, base + 50, "holding 'trainers'");
+  band(y0, 760, '#F4EFE6', "WHITEBOARD (anchors.tool) · TOUCH_GATE (anchors.handR) · ARMS_WIDE · TUCK (tucking a duvet in)");
+  { rect(370, y0 + 90, 170, 420, '#FFFFFF', 4); const A = fig('hero', { x: 230, y: base, pose: 'whiteboard', phase: 0.2 }); if (A && A.tool) { g.fillStyle = '#D33'; g.beginPath(); g.arc(A.tool[0], A.tool[1], 6, 0, 7); g.fill(); } label('WHITEBOARD', 270, base + 50, "pose 'whiteboard'"); }
+  { const A = fig('hero', { x: 700, y: base, pose: 'touch_gate' }); const hx = A ? A.handR[0] : 830, hy = A ? A.handR[1] : base - 200; g.lineWidth = 4; g.strokeStyle = INK; g.fillStyle = '#C98E5A';
+    [hx + 10, hx + 60, hx + 110].forEach(x => { g.fillRect(x - 7, hy + 6, 14, base - hy - 6); g.strokeRect(x - 7, hy + 6, 14, base - hy - 6); }); g.fillRect(hx - 6, hy + 4, 130, 16); g.strokeRect(hx - 6, hy + 4, 130, 16); label('TOUCH_GATE', 760, base + 50, 'anchors.handR on the gate'); }
+  fig('hero', { x: 1250, y: base, pose: 'arms_wide' }); label('ARMS_WIDE', 1250, base + 50, "pose 'arms_wide'");
+  { fig('hero', { x: 1620, y: base, pose: 'tuck' }); g.fillStyle = '#FFFFFF'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.roundRect(1700, base - 150, 200, 150, [24, 24, 0, 0]); g.fill(); g.stroke(); label('TUCK', 1650, base + 50, "pose 'tuck' (a bed, for scale)"); }
 
-  // ---- row 3: more holdings, the brain's poses, Fear
-  y0 = 1560; base = y0 + 560;
-  band(y0, 680, '#FFFFFF', "HOLDING tall_glass, marker · THE BRAIN: stand, nod, tuck, arms_wide, talk, reading glasses · FEAR: scared, happy, tremble");
-  fig('hero', { x: 110, y: base, holding: 'tall_glass' }); label('TALL_GLASS', 110, base + 50, "holding 'tall_glass'");
-  fig('hero', { x: 310, y: base, holding: 'marker', hat: 'grad_cap', expr: 'smug' }); label('MARKER', 310, base + 50, "holding 'marker', grad cap");
-  fig('brain', { x: 530, y: base }); label('STAND', 530, base + 50, "'brain'");
-  fig('brain', { x: 750, y: base, pose: 'nod', phase: 0.5, glasses: 'reading' }); label('NOD', 750, base + 50, "pose 'nod', reading");
-  fig('brain', { x: 950, y: base, pose: 'tuck' }); label('TUCK', 990, base + 50, "pose 'tuck'");
-  fig('brain', { x: 1300, y: base, pose: 'arms_wide' }); label('ARMS_WIDE', 1300, base + 50, "pose 'arms_wide'");
-  fig('brain', { x: 1585, y: base, holding: 'sip', mouth: 0.6, expr: 'calm' }); label('TALKS', 1585, base + 50, 'mouth 0.6');
-  fig('fear', { x: 1735, y: base, expr: 'scared', tremble: 1, t: 0.31 }); label('SCARED', 1735, base + 50, 'tremble');
-  fig('fear', { x: 1850, y: base, expr: 'happy', pose: 'wave', phase: 0.6 }); label('HAPPY', 1850, base + 50, "expr 'happy'");
+  // ---- row 3: the holdings
+  y0 = 1560; base = y0 + 640;
+  band(y0, 760, '#FFFFFF', "HOLDING suitcase (Monday you's in gold; anyone else's plain) · cereal · trainers · tall_glass · marker");
+  fig('monday_you', { x: 270, y: base, pose: 'walk', phase: 0.2, holding: 'suitcase', expr: 'warm' }); label('SUITCASE', 250, base + 50, "walk, holding 'suitcase'");
+  fig('hero', { x: 560, y: base, holding: 'suitcase', expr: 'neutral' }); label('SUITCASE', 540, base + 50, 'standing, plain case');
+  fig('hero', { x: 840, y: base, holding: 'cereal', outfit: 'pajamas', socks: 'one', expr: 'tired' }); label('CEREAL', 840, base + 50, "holding 'cereal', pajamas");
+  fig('hero', { x: 1110, y: base, holding: 'trainers', expr: 'happy' }); label('TRAINERS', 1120, base + 50, "holding 'trainers'");
+  fig('hero', { x: 1400, y: base, holding: 'tall_glass' }); label('TALL_GLASS', 1400, base + 50, "holding 'tall_glass'");
+  fig('hero', { x: 1680, y: base, holding: 'marker', hat: 'grad_cap', expr: 'smug' }); label('MARKER', 1680, base + 50, "holding 'marker', grad cap");
 
-  // ---- row 4: props
-  y0 = 2240; base = y0 + 250;
-  band(y0, 320, '#F4EFE6', "PROPS: alarmClock (5:00 · 5:01 stare · ringing · face false) · ringLight · gymClothes · shoebox (open 0, 1) · trainers · suitcase · cereal · leaf · cricket · marker · tallGlass");
+  // ---- row 4: the brain's poses, Fear
+  y0 = 2320; base = y0 + 370;
+  band(y0, 460, '#F4EFE6', "THE BRAIN: stand, nod, tuck, arms_wide, talk, reading glasses · FEAR: scared, happy, tremble");
+  fig('brain', { x: 170, y: base }); label('STAND', 170, base + 50, "'brain'");
+  fig('brain', { x: 430, y: base, pose: 'nod', phase: 0.5, glasses: 'reading' }); label('NOD', 430, base + 50, "pose 'nod', reading");
+  fig('brain', { x: 680, y: base, pose: 'tuck' }); label('TUCK', 720, base + 50, "pose 'tuck'");
+  fig('brain', { x: 1060, y: base, pose: 'arms_wide' }); label('ARMS_WIDE', 1060, base + 50, "pose 'arms_wide'");
+  fig('brain', { x: 1370, y: base, holding: 'mug', mouth: 0.6, expr: 'calm' }); label('TALKS', 1370, base + 50, 'mouth 0.6');
+  fig('fear', { x: 1590, y: base, expr: 'scared', tremble: 1, t: 0.31 }); label('SCARED', 1590, base + 50, 'tremble');
+  fig('fear', { x: 1790, y: base, expr: 'happy', pose: 'wave', phase: 0.6 }); label('HAPPY', 1790, base + 50, "expr 'happy'");
+
+  // ---- row 5: props
+  y0 = 2780; base = y0 + 330;
+  band(y0, 380, '#FFFFFF', "PROPS: alarmClock (5:00 · 5:01 stare · ringing · face false) · ringLight · gymClothes · shoebox (open 0, 1) · trainers · suitcase · cereal · leaf · cricket · marker · tallGlass");
   const S = 0.6;
   POV.alarmClock(g, 80, base, { s: S, time: '5:00' });
   POV.alarmClock(g, 210, base, { s: S, time: '5:01', expr: 'stare', look: [-0.3, 0] });

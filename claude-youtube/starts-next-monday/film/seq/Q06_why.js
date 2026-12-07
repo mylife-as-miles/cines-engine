@@ -92,7 +92,7 @@
           const t = c.t; YC.ground(c, 'sand');
           const who = [['friend', 330, 1, T.seenWord - 0.1], ['coworker', 1520, -1, T.seenWord + 0.1], ['mum', 1700, -1, T.seenWord + 0.3]];
           MON.spot(c, 900, 990, seg(t, T.seen, T.seen + 0.3), { dark: 0.62, w0: 90, w1: 300 });
-          for (const [w, x, f, t0] of who) { const k = ease.outCubic(seg(t, t0, t0 + 0.45)); if (k > 0) c.fig(w, { x: x - f * 220 * (1 - k), y: 1000, s: 0.92, face: f, pose: 'lean_in', expr: 'gossip', look: [f * 0.8, 0], tint: '#B7A9C2' }); }
+          for (const [w, x, f, t0] of who) { const k = ease.outCubic(seg(t, t0, t0 + 0.45)); if (k > 0) c.fig(w, { x: x - f * 220 * (1 - k), y: 1000, s: 0.92, face: f, pose: 'lean_in', expr: 'gossip', look: [f * 0.8, 0], tint: '#BDB2A8' }); }
           MON.you(c, { x: 900, y: 990, s: 1, face: 1, pose: 'hands_clasped', expr: 'scared', look: [-0.6, 0], turn: 0, tremble: 1.4 });
         } },
       { at: T.protects, name: '"So your brain protects you": the brain as a bodyguard, sunglasses, earpiece, arms wide in front of the case', in: MON.WIPE,

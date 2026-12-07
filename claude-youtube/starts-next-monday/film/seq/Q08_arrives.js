@@ -65,7 +65,7 @@
         draw(c) {
           const t = c.t, sw = ease.inOutSine(seg(t, T.heroAt, T.whoever + 0.3));
           MON.hall(c, { carpet: 1, doors: 1, board: { rows: MON.boardRows('arrived') }, dim: 0.75, spot: { x: lerp(420, YX, sw), y: FY, k: 1, r: 260 } });
-          MON.monday(c, { x: 420, y: FY, s: ahS(FY) * 0.95, face: 1, pose: t > T.first ? 'clap' : 'stand', hold: t > T.first ? null : 'suitcase', expr: 'warm', look: [0.8, 0], turn: 0.3, glow: 0, tint: '#B7A9C2' });
+          MON.monday(c, { x: 420, y: FY, s: ahS(FY) * 0.95, face: 1, pose: t > T.first ? 'clap' : 'stand', hold: t > T.first ? null : 'suitcase', expr: 'warm', look: [0.8, 0], turn: 0.3, glow: 0, tint: '#BDB2A8' });
           MON.you(c, { x: YX, y: FY, s: ahS(FY) * 0.95, face: -1, pose: 'stand', expr: t > T.first ? 'touched' : 'surprised', look: [-0.3, -0.2], turn: 0.15 });
           MON.hallFront(c, {});
           MON.card(c, 'heroBadge', { x: YX + 260, y: 420, scale: 0.6, k: seg(t, T.first - 0.1, T.first + 0.3), time: t });

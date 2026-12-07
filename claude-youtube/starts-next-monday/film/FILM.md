@@ -1,27 +1,47 @@
-# Your Mum Discovers WhatsApp: the engine
+# POV: Your Entire Life Starts Next Monday: the engine
 
-The video is code (the "Seven Days of No" engine, copied). `FILM.renderAt(t)` draws any instant of the 251.6 s timeline (the 243.6 s narration and an 8 s end screen) (1920×1080, 24 fps) on the **narration clock**: the player scrubs it with the voice, the exporter steps it frame by frame. It is deterministic: never `Math.random` or `Date` (use `FILM.rng(seed)`, `FILM.wob`, `FILM.noise1`). Ported from *Long Distance*'s engine, without the paper finish (flat cartoon).
+The video is code (the "Seven Days of No" engine, copied). `FILM.renderAt(t)` draws any instant of the 216.84 s timeline (the 208.84 s narration and an 8 s end screen) at 1920×1080 and 24 fps, on the **narration clock**: the player scrubs it with the voice, and the exporter steps it frame by frame. It is deterministic: never use `Math.random` or `Date` (use `FILM.rng(seed)`, `FILM.wob`, `FILM.noise1`). It is a flat cartoon with 5 px ink, warm orange with teal accents, and Nunito.
 
 | File | What |
 | --- | --- |
-| `film/engine.js` | Clock, word anchors, motion helpers, timeline, camera and push, transitions, sound cues, chapters |
-| `film/art.js` | `ART`: the adapter to the art kits. `c.set`, `c.fig`, `c.prop` use `SETS` (`kit/sets.js`) and `POV.figure` (`kit/pov.js`) when loaded, labelled placeholders when not |
-| `film/gfx.js` | `GFX`: the explainer graphics the kits lack (bubbles, cross, cloud, sprout, memory frame, portraits, comment bubble, word cards, the friend's flat, Mum's kitchen, bunting) |
-| `film/stage.js` | `STAGE`: shared staging (day card, stamp, pill/button, phone screen, split-screen call, bulb, thought, notifications, the hero on the sofa, the plain bust). Uses the Sets kit's overlays (`SETS.dayCard`, `SETS.pill`, `SETS.stamp`, `SETS.phoneScreen`, `SETS.call`) when present |
-| `film/fb.js` | This video's graphics (`GFX.bundle` the swaddled baby, badge, star, bills, cards, icons), placeholder rooms (`ART.PH_SETS`) and staging (`STAGE.chapterCard`, `tag`, `lifePath`/`pathAt`, `holdBaby`, `cotBaby`, `jobCard`, `rulesBoard`, `bill`, `invoice`, `bankPhone`, `callPhone`, `doors`, `gradStage`). Each calls the kit's piece when it exists (`SETS.jobCard`, `SETS.lifePath`, `POV.HOLD.baby`, ...) and draws its own stand-in otherwise |
-| `film/yc.js` | This video's staging (`YC.hero` Old You / New You, `YC.sofa`, `YC.bed` with the duvet after him, `YC.say`, `YC.flip`, `YC.dream`, `YC.theatre`, `YC.doorway`, `YC.ground`, `YC.drain`), `YC.card(c, name, o)` / `YC.raw` for the kit's cards (this video's options mapped onto the kit's API in `KIT_ARGS`), `YC.phone(c, mode, o)` for the phone modes, and a stand-in for every kit piece (placeholder rooms, cards, screens) that draws only while the kit lacks it |
-| `film/told.js` | I Told One Person's staging (`TOLD.you` draws the role `you`, resolved in `film/art.js` by `ART.YOU`: swap that one line for the author's choice; `TOLD.fig` with the new poses and holdings, `TOLD.parcel`, `TOLD.bird`, `TOLD.ring`, `TOLD.card` for this video's kit cards, `TOLD.track` the tracking-update gag, `TOLD.map`, `TOLD.street`/`streetFront`, `TOLD.church`/`rows`, `TOLD.mirror`, `TOLD.shop`) and a stand-in for every new kit piece, drawn only while the kit lacks it |
-| `film/mum.js` | This video's staging (`MUM`): `MUM.you` ("you" = `ART.YOU` = `hero`), `MUM.fig` (c.fig with stand-ins for the new holdings, poses and expressions), `MUM.sofa`, `MUM.kitchen`/`kitchenFront` (the kit's door, table, stove, kettle whistle and `tod`, mapped from `night`), `MUM.bedroom` (dawn), `MUM.phone(c, mode, o)` (the kit's "Chat" modes thread, typing, voiceNote, group, welcome, deleting, record, call, lock; this video's message fields mapped onto the kit's; the picture viewer `image` is the engine's), `MUM.card` (the kit's cards with this video's options mapped), `MUM.image` (SETS.mumPic), `MUM.thread(n)` (Mum's thread growing across the video), `MUM.msgShot(c, n, o)` (the running gag: MESSAGE n, the same entrance every time, cue `msg_card`), `MUM.endScreen`. Each stand-in draws only while the kit lacks the piece |
+| `film/engine.js` | Clock, word anchors, motion helpers, timeline, camera and push, transitions, sound cues (every `wipe` transition gets the contract's `wipe` cue automatically), chapters |
+| `film/art.js` | `ART`: the adapter to the art kits. `c.set`, `c.fig` and `c.prop` use `SETS` (`kit/sets.js`) and `POV.figure` (`kit/pov.js`), or labelled placeholders when a piece is missing. The roles are `monday_you`, `brain` and `fear` (`ART.VARIANTS.monday_you` stands in while the kit lacks him) |
+| `film/monday.js` | **This video's staging (`MON`)**, described below. It has a stand-in for every new contract piece, and each stand-in draws only while the kit lacks that piece |
+| `film/gfx.js`, `film/stage.js`, `film/fb.js`, `film/yc.js`, `film/mum.js`, `film/told.js` | Shared graphics and staging from earlier videos, all loaded and reused here: `GFX.*`, `STAGE.stamp`/`tag`, `YC.ground`/`theatre`/`drain`, `MUM.bedroom`/`finger`/`softLiving` |
 | `film/sound.js` | Development stand-ins for the named cues (player only) |
 | `film/words.js`, `film/vo_env.js` | Generated by `tools/film.js` from `audio/vo/words.json` and `out/vo/narration.wav`. Do not edit |
-| `film/seq/QNN_*.js` | Q01 to Q10 and Q11 (end screen), in story order (`film/load.js`), following `design/SEQUENCES.md`. I Told One Person's are in `film/seq_i_told_one_person/` for reference (not loaded) |
+| `film/seq/Q01_starts_monday.js` … `Q10_end.js` | Q01 Your life starts Monday, Q02 Meet Monday you, Q03 Monday arrives, Q04 A quick pause, Q05 The preparation trap, Q06 Why you do it, Q07 The fix: three steps, Q08 Monday you arrives, Q09 Tell me, Q10 End screen, in story order (`film/load.js`) and following `design/SEQUENCES.md`. Earlier videos' sequences are kept in `film/seq_whatsapp/` and `film/seq_i_told_one_person/` for reference; they are not loaded |
 | `film/index.html` | The player (the narration drives the clock; `?audio=../out/mix.wav` plays a mix instead). `film/headless.html` is for the tools |
+
+## This video's staging (`film/monday.js`)
+
+- **People.** `MON.you(c, o)` draws you as `hero`, in the teal hoodie. `MON.monday(c, o)` draws Monday you, with `glow`, `dotted` (the IMAGINARY outline) and `unzip` (Fear inside). `MON.brain(c, o)` and `MON.fear(c, o)` draw the other two. `MON.fig(c, who, o)` draws anyone else.
+  - Stand-ins fill gaps in the kit: the poses `juggle`, `brace`, `strike`, `spring`, `drink`, `whiteboard` and `touch_gate`; the expressions in `EXPR_SUB`; and the holdings `cereal`, `marker` and `suitcase`.
+  - `MON.prop(g, name, x, y, s, o)` takes a `POV.PROPS` name: `alarmClock {time, ring, face, look}`, `ringLight`, `gymClothes`, `shoebox {open}`, `trainers`, `suitcase`, `cereal`, `leaf {a}`, `cricket {t}`, `marker` or `notebook`.
+- **Rooms.**
+  - `MON.living`/`livingFront` (the mess, plus the calendar slot drawn by `MON.weekCal`: TUE ringed, MON circled, rays, glow).
+  - `MON.sofa(c, setOpts, figOpts)`.
+  - `MON.bedroom` and `MON.bed(c, so, {sit, fig, duvet})`, with the alarm clock at the phone spot.
+  - `MON.museum`, `MON.desk` and `MON.hall`, each with its `…Front`. `MON.anchor(c, set, name)` falls back to `MON.MUSEUM`, `MON.DESK` and `MON.HALL`.
+  - `MON.street(c, o)` is the kit's front garden (`SETS.gate` via `street {gate: true}`). Draw `c.setFront('street', {gate: true})` after the figures. `MON.gatePath(c, u)` returns world px on the garden path, from the door step at u = 0 to the gate at u = 1. With `gate: false` you get the houses street; draw its `setFront` before the figures, because those are the houses' window frames.
+  - `MON.softLiving`, `MON.softMuseum` and `MON.soften` give blurred backdrops for cards.
+- **The running gag: the ARRIVALS board.**
+  - `MON.board(c, {t0, state, prev, tFlip, count, strike, tStrike, reason, tReason, out})` draws `SETS.arrivals` (or the stand-in) in screen space at `MON.BOARD`.
+  - The states are `expected`, `arriving`, `postponed`, `x40`, `never` and `arrived`.
+  - `MON.boardCues(S, …)` places the `board_flap` cues on the entrance and every flip.
+  - `MON.boardShot(c, o)` is the board over the dimmed arrivals hall, with `o.below(c)` for figures under it.
+- **Cards.** `MON.card(c, name, o)` calls the kit's `SETS.<name>`, or the stand-in `F.<name>` while the kit lacks it.
+  - The contract names are `timer`, `inbox`, `legend`, `checklist`, `videoGrid`, `cart`, `appDownload`, `receiptLong`, `progressBags`, `reminder`, `pauseIcon`, `scoreCards`, `bigBlock`, `typedLine`, `heroBadge`, `stepStone` and `trap`.
+  - The engine passes `k` as the pop (0..1 in, 1..2 out) and one motion key, 0..1 (see `design/REQUESTS.md`).
+- **Staging helpers.**
+  - `MON.dream`, `MON.spot`, `MON.hoverStamp`, `MON.freeze(c, key, at, k)` (the record-scratch freeze), `MON.tag`, `MON.comment`, `MON.strike` and `MON.endScreen`.
+  - `MON.WIPE` and `MON.WIPE_L` are the orange wipes. Character shots never dissolve: they wipe or cut.
 
 ## A sequence
 
 ```js
 (function () {
-  const { W, Wend } = FILM.from(FILM.W('Monday'));        // anchors counted from this sequence's first word (an example from the last video)
+  const { W, Wend } = FILM.from(FILM.W('Monday'));        // anchors counted from this sequence's first word (an example from an earlier video)
   const T = { card: W('Monday'), boss: W('your boss'), ask: FILM.span('can you stay', 'tonight'), no: FILM.span('no', null, W('today')) };
   FILM.seq({
     id: 'Q02', title: 'Monday: the boss', chapter: 'Monday: the boss', from: T.card,   // lasts until the next sequence's `from`
@@ -66,18 +86,18 @@ The video is code (the "Seven Days of No" engine, copied). `FILM.renderAt(t)` dr
 ## Art (the kits' contract, as the adapter calls them)
 
 **Sets.** `c.set(name, opts)` calls `SETS[name](g, opts)`, and `c.setFront(name, opts)` calls `SETS[name + 'Front']`.
-- The sets are `office` (`view: 'desk'|'door'`, `night`, `clock: '9:20'`), `living` (`tod: 'evening'|'morning'|'dusk'`, `todTo`/`todK`, `bird`, `table`), `street`, `plain`, `mumKitchen`, `friendFlat` and `party`, each with its Front piece. `GFX.kitchen` and `GFX.movingFlat` stand in only when the kit lacks a room.
+- This video's sets: `living` (`tod`, `mess`, the calendar slot), `bedroom` (`tod: 'night'|'dawn'|'day'`, the duvet in `bedroomFront`), `arrivals` (the hall, `carpet`, `doors`, `board`, `dim`, `spot`), `museum`, `desk` (`tod: 'evening'|'night'`), `street` (`gate: true` the front garden; `view: 'houses'`), `theatre`, `plain`, and the cards. `MON.*` wraps each one (see above).
 - `c.anchor(set, name)` returns `{x, y, s}` in world px, from the set's `anchorsSet`.
 - `ART.tintFor(c, 'living')` is the set's figure tint.
 
 **Characters.** `c.fig(role, opts)` calls `POV.figure(g, id, ...)`.
-- Roles: `hero`, `mum`, `dad`, `sister`, `brother`, `auntie`, `auntie2`, `auntie3`, `uncle`, `uncle2`, `cousin`, `cousin2`, `neighbour` (Mrs. Okafor's son). `ART.ROLES` maps them to the kit's ids (`fb_mum`, ...); a role the kit lacks is a recoloured variant of one it has (`ART.VARIANTS`: the second and third aunties) or a tagged stand-in. Any kit id (also dot-suffixed, `hero.kid.bag`) works too.
+- Roles: `hero` (you), `monday_you`, `brain`, `fear`, plus the kit's walk-ons (`stranger`, `friend`, `coworker`, `mum`). `ART.ROLES` maps them to the kit's ids. A role the kit lacks is drawn as a recoloured variant (`ART.VARIANTS`) or a tagged stand-in. Any kit id works too.
 - `age`: `newborn` | `baby` | `toddler` | `kid` | `teen` | `grown` (the kit's `fb_sister` and `fb_brother` default to kid, so an adult sibling needs `age: 'grown'`). A baby: `lie: 1|-1` lies with the head toward that side, (x, y) under the bundle's middle; `upright: true` puts (x, y) at its bottom; `s: 1` is a newborn beside a scale-1 adult.
 - Every option the engine does not use itself is passed through to `POV.figure` (`outfit`, `bag`, `hold`, `baby`, `babyExpr`, `phase`, ...).
 - Its options are `x, y` (the feet), `s` (1 = 800 px tall), `face` (±1), `pose`, `expr`, `walk`/`phase`, `talk`, `blinks`, `mouth`, `nod`, `look`, `turn` (look and turn are relative to `face`; two-shots use `STAGE.EYE` = `{turn: 0.6, look: [1, 0]}`), `hold`, `mode`, `seat`/`view` (for `sit`), `tint`, `faceOver` (POV's face override), `override`, `alpha`, `tremble`, `dx`, `dy`, `tag` (false hides a stand-in's name tag).
 - It returns the options with `A`, the figure's anchors in world px (head, headR, hands); `ART.head` and `ART.hand` read them.
-- Poses: POV's (with this video's `gavel`, `praise`, `pray`, `akimbo`, `wipe_eye`, `sneeze`, `clap`, `swoon`, `catch`, `house`, `house_small`, `cradle`; `POV.swoonPair` for the faint), plus the engine's `run`, `handup`, `stomach`, `peace`, `type`, `no`, `finger_up`, `push_away`, `hold_card`, `arms_up`, `cheer`, `carry`, `load`, `sit_front`, `sit_phone`, `sit_laptop`, `sit_stomach` and `sit_handup`.
-- Every sofa scene goes through `STAGE.heroSofa(c, setOpts, figOpts)`: POV's three-quarter `sit_sofa` with `seatAt` on the `sofa_seat_*` anchor, the feet on the floor, then `livingFront` (the coffee table) in front. Add props with `hold: 'mug'|'sip'|'phone_ear'|'laptop'`, or use the poses `sit_phone`, `sit_laptop`, `sit_stomach` and `sit_handup`.
+- Poses: POV's own poses, the engine's poses (`run`, `handup`, `type`, `cheer`, `carry`, `sit_*` and others), and this video's poses (`juggle`, `brace`, `strike`, `spring`, `drink`, `whiteboard`, `touch_gate`), which `film/monday.js` stands in for while the kit lacks them.
+- Every sofa scene goes through `MON.sofa(c, setOpts, figOpts)`: POV's `sit_sofa` on the `sofa_seat_r` anchor, then `livingFront` (the coffee table) in front.
 - `STAGE.plainHero` gives the plain bust idle life (a weight shift, a head drift, a breath; `still: true` turns it off). Change the framing every 5–8 s: a new shot with its own `push`.
 
 **Props.** `c.prop(name, opts)` uses `POV.PROPS[name]` (for example `phoneFlat`, `buzz`, `flash`, `plateIcon`) or falls back to `GFX`.
@@ -89,6 +109,7 @@ The video is code (the "Seven Days of No" engine, copied). `FILM.renderAt(t)` dr
 ## Sound
 
 - `S.cue(name, t, params)` is a one-shot; `S.bed(name, t0, t1, params)` is continuous. `S.duck(t0, t1, level)` lowers the music; `S.silence(t0, t1)` drops music and effects (the voice stays).
+- The contract's fixed names (`design/TEAM.md`): `board_flap`, `alarm_ring`, `record_scratch`, `stamp`, `pop`, `whoosh`, `wipe` (added by the engine on every wipe transition; a `whoosh` on the same moment becomes it), `tick`, `ding`, `unzip`, `cash`, `cricket`, `zip_lock` (the vault) and `spotlight`. Any other name is free; Sound maps it in `audio/sound_map.json`.
 - Name every sound you mean, anchored to its word. `node tools/cuesheet.js` writes them to `out/cuesheet.json` for the mix, each cue with its nearest spoken word.
 
 ## Tools
@@ -97,8 +118,8 @@ The video is code (the "Seven Days of No" engine, copied). `FILM.renderAt(t)` dr
 node tools/film.js sync [--force]     # rebuild film/words.js and film/vo_env.js (the tools also do it when the sources are newer)
 node tools/strip.js Q02 1 [out.jpg] [--placeholders]   # contact sheet every 1 s (or ALL, or a range "120-140"), ms per frame, warnings
 node tools/frame.js Q02 3.5 out.png   # one frame (sequence-local); ALL 27.8 for global; ALL w:blinks for a word anchor
-node tools/export.js out/firstborn_picture.mp4 --workers 3 --crf 20 --maxrate 6M --no-audio --no-join
+node tools/export.js out/preview1.mp4 --workers 3 --crf 23     # full timeline with the narration
 node tools/cuesheet.js                # out/cuesheet.json
 ```
 
-`export.js` takes `--from`, `--to`, `--only Q03`, `--scale 0.5` and `--audio <wav>` (default `out/vo/narration.wav`, padded to the end screen). `--no-join` keeps `out/export_tmp/seg_*.mp4` and `segs.txt`, a concat list. The full picture renders in about 2.5 min with 3 workers (about 31 MB at CRF 20).
+`export.js` takes `--from`, `--to`, `--only Q03`, `--scale 0.5` and `--audio <wav>` (default `out/vo/narration.wav`, padded to the end screen). `--no-join` keeps `out/export_tmp/seg_*.mp4` and `segs.txt`, a concat list. Run every headless Chromium job through the team lock (`design/TEAM.md`), and long renders in the background; delete `out/export_tmp` after a join.
