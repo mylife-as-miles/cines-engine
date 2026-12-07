@@ -144,7 +144,35 @@
      POV.lemon(g, x, y, s, {halo, sparkle, t, leaf, a}), POV.tomato(g, x, y, s, {sparkle, t}): (x, y) = the middle.
      POV.kettle(g, x, y, s, {steam, whistle, t}): a stovetop kettle; (x, y) = the bottom of its base; returns {spout}.
      POV.glitter(g, x, y, {w, h, t, n, seed, size, speed}): glitter falling in a w x h area whose top centre is (x, y).
-     POV.notebook(g, x, y, {s, a, steps, closed}), POV.lemonWater(g, x, y, {s, a}), POV.phoneFlatHeld(g, x, y, {s, a}). */
+     POV.notebook(g, x, y, {s, a, steps, closed}), POV.lemonWater(g, x, y, {s, a}), POV.phoneFlatHeld(g, x, y, {s, a}).
+
+   STARTS NEXT MONDAY additions (all backward compatible; old sheets render pixel-identically; see src/SHEET_monday.html, its ?poses and
+   ?tones modes, and src/SHEET_cameos.html):
+   who: monday_you (alias monday): the idealised hero, the hero's head and face a little taller and broader, a glint on his head (twinkling
+     with opts.t) and a gold rim light. Option A (the author's pick, the default): a gold-and-cream tracksuit, a gold headband, cream trainers.
+     'monday_you.b' (a caped gym hero, a sunrise emblem) and 'monday_you.c' (a sharp executive, gold tie) are kept for the casting sheet only.
+     opts.glow 0..1 (default 1, only on ids that have it; opts.rim 0..1 gives any figure the same light); opts.dotted true | 0..1 (fades to a
+     dotted outline of the silhouette with a faint ghost inside: the IMAGINARY gag; opts.dotColor); opts.unzip 0..1 (the zip runs down to
+     0.8, then the jacket parts: Fear inside, peeking at 0.5, waving at 1; opts.fearPose, fearExpr; Monday you's face keeps its smile).
+     brain: a small brain with arms and legs (about 0.45 of the hero at the same scale), very calm and half-lidded, in a teal cardigan and
+     slippers; opts.tone 'rose' (default) | 'nude' | 'caramel' | 'raspberry' | 'candy' | {c, sh, hi, fold, brow}; opts.outfit 'cardigan' |
+     'bodyguard' (black suit, sunglasses, earpiece; also 'brain.bodyguard'); holding (or hold) 'mug' | 'sip'; poses stand, wave, nod (phase),
+     tuck (both hands on a duvet), arms_wide; expr (default 'calm'), mouth (talk), blink, look, lookAt, turn, glasses 'reading', alpha, tint.
+     fear: small, shy, nervous, lavender (about 0.3 of the hero); pose 'stand' | 'wave' (phase); expr 'nervous' (default) | 'shy' | 'scared'
+     | 'happy'; look, lookAt, blink, mouth, tremble 0..1 (with t), facing, alpha. POV.fear(g, x, y, {s, ...}) / POV.fearDraw(g, x, y, s, o).
+   Any figure: outfit 'pajamas' (pale teal pinstripes, cream piping, socks), opts.socks 'one' | 'none' | 'both', opts.hat 'grad_cap' |
+     'headband' | 'none', opts.glasses 'reading' (half-moon, low on the nose). Character keys added: cape {c, sh, inner, clasp} (opts.capeWind
+     0..1, or the pose's), wristbands, footShoes [back, front], glint, glow, readingGlasses; tops tracksuit, athletic, suit, pjtop; bottoms
+     stripe (a side stripe) and stripes (pinstripes); shoes 'sock' and 'bare' (low: 1).
+   poses: juggle (phase; opts.items, default ring light, trainers, notebook, laptop), brace (eyes squeezed; phase trembles), strike (fists on
+     hips), spring (the leap out of bed; phase 0..1), drink (a tall glass, head back; phase empties it), whiteboard (marker up on the facing
+     side; anchors.tool), touch_gate (mid-step, a flat hand on a hip-high rail; anchors.handR), nod (phase), tuck, arms_wide.
+   holding: suitcase (a rolling case pulled by the back hand, tilted to touch the floor; cream and gold for Monday you; opts.suitcase {c, band}),
+     cereal (bowl on the palm, a spoonful to the mouth), tall_glass, marker, trainers.   expr: calm, calm_closed, sheepish, heroic, squeeze, warm, juggling.
+   Props: POV.alarmClock(g, x, y, {time '5:00', ring 0..1, t, face (eyes that look: look, blink, expr wide|stare|smug|shut), s}) returns
+     {center, eyes, top}; ringLight {stand desk|tripod|none, on}; gymClothes; shoebox {open 0..1, shoes}; trainers {c, single}; suitcase
+     {anchor 'handle', handle, c, band, tag} returns {grip, wheels}; cereal {spoon}; teaspoon; leaf {t: it flutters}; cricket {chirp, t};
+     marker {c, cap}; tallGlass {level}. (x, y) for each is described where it is defined. */
 (function (global) {
   'use strict';
   const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
@@ -4049,7 +4077,7 @@
     const hx = q * 30, fy = BRN.fy + 4 * (pose.nodK || 0);
     g.save(); g.translate(hx, fy);
     const E = resolveExpr(opts.expr || pose.expr || (guard ? 'firm' : 'calm'), opts.face), turn = opts.turn != null ? opts.turn : q * 0.7, nod = (opts.nod || 0) + (pose.nodK || 0) * 0.3 + (pose.faceNod || 0);
-    let look = normLook(opts.look); if (opts.lookAt) { const M = g.getTransform(), iv = M.inverse(), lp = normLook(opts.lookAt), p0 = g.getTransform().transformPoint(new DOMPoint(0, 0)); void iv; const dx = (lp[0] - p0.x) * f, dy = lp[1] - p0.y, dd = Math.hypot(dx, dy) || 1; look = [dx / dd, dy / dd]; }
+    let look = normLook(opts.look); if (opts.lookAt) { const lp = normLook(opts.lookAt), dx = (lp[0] - ((opts.x || 0) + f * s * hx)) * f, dy = lp[1] - ((opts.y || 0) + s * fy), dd = Math.hypot(dx, dy) || 1; look = [dx / dd, dy / dd]; }   // lookAt in the caller's space
     const G = faceGeo(BRN.R, turn, nod), ho = { expr: E, look, blink: opts.blink, mouth: pose.mouthHide ? 0 : opts.mouth, turn, nod };
     face(g, BRN.R, ho, F, E, G); brows(g, BRN.R, ho, F, E, G);
     if (guard) {   // sunglasses over the eyes, a glint; brows above them

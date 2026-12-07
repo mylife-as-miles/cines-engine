@@ -574,7 +574,7 @@ timp_roll(cal_a + 0.2, ready_a - 0.02, 'Bb1', 40, 82)
 g('bass', ABASS, cal_a, ready_a - cal_a - 0.05, 'Bb1', 74)
 brass_hit(ready_a + 0.02, ['Eb4', 'G4', 'Bb4', 'Eb5', 'G5'], EXCEPT - ready_a - 0.06, 1.1)
 g('bass', ABASS, ready_a + 0.02, EXCEPT - ready_a - 0.06, 'Eb2', 96, exact=True)
-rolled('piano_upright', ready_a + 0.02, EXCEPT - ready_a - 0.06, ['Eb2', 'Bb2', 'Eb3', 'G4', 'Bb4', 'Eb5'], 0.4,
+rolled('piano_upright', ready_a + 0.02, EXCEPT - ready_a - 0.06, ['Eb2', 'Bb2', 'Eb3', 'G4', 'Bb4', 'Eb5'], 0.3,
        roll=0.02, release=0.06)
 # "Except you.": everything stops; the hard cut to the sofa, the pajamas, the cereal, in silence
 MON_ARR = on('Monday arrives')

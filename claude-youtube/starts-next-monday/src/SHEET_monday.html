@@ -4,10 +4,11 @@
 /* STARTS NEXT MONDAY · CASTING: Monday you (three options beside the hero), the brain, Fear, the hero in pajamas and in a grad cap,
    Monday you dotted (IMAGINARY) and unzipping. 1920 x 2460. Band 1 at scale 0.86; bands 2 and 3 all at scale 0.6 so the sizes compare.
    Rendered with: node tools/shoot.js src/SHEET_monday.html <out.png> 1920 2460 900, then converted to frames/chars_monday_sheet.jpg
-   With ?poses: the new poses, holdings and props (1920 x 2560), rendered the same way to frames/chars_poses.jpg */
+   With ?poses: the new poses, holdings and props (1920 x 2560), rendered the same way to frames/chars_poses.jpg
+   With ?tones: the brain's tones beside the hero and Fear (1920 x 900), to frames/chars_brain_tones.jpg */
 window.addEventListener('load', () => {
-  const POSES_MODE = /poses/.test(location.search);
-  const W = 1920, H = POSES_MODE ? 2560 : 2460;
+  const POSES_MODE = /poses/.test(location.search), TONES_MODE = /tones/.test(location.search);
+  const W = 1920, H = POSES_MODE ? 2560 : TONES_MODE ? 900 : 2460;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
   const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -17,6 +18,7 @@ window.addEventListener('load', () => {
   const band = (y0, h, col, title) => { g.fillStyle = col; g.fillRect(0, y0, W, h); if (title) { g.fillStyle = 'rgba(28,28,28,0.6)'; g.font = `800 22px ${F}`; g.textAlign = 'left'; g.fillText(title, 28, y0 + 40); } };
   const fig = (who, o) => { try { return POV.figure(g, who, Object.assign({ scale: 0.6, shadow: SH, t: 1.3 }, o)); } catch (e) { errs.push(who + ': ' + e.message); g.fillStyle = '#D33'; g.font = `800 20px ${F}`; g.textAlign = 'center'; g.fillText('ERROR ' + e.message, o.x, o.y - 200); } };
 
+  if (TONES_MODE) { drawTones(g, W, H, { INK, SH, F, label, band, fig }); if (errs.length) console.error(errs.join('\n')); window.FRAME_READY = true; return; }
   if (POSES_MODE) { drawPoses(g, W, { INK, SH, F, label, band, fig }); if (errs.length) console.error(errs.join('\n')); window.FRAME_READY = true; return; }
   // ---- band 1: the choice
   let y0 = 0, base = 940;
@@ -122,5 +124,23 @@ function drawPoses(g, W, K) {
   POV.cricket(g, 1690, base, { s: S, chirp: 1, t: 0.2 });
   POV.marker(g, 1780, base - 50, { s: S, a: 0.5 }); POV.marker(g, 1820, base - 50, { s: S, cap: true, c: '#C0504D', a: 0.3 });
   POV.tallGlass(g, 1880, base - 60, { s: S, level: 0.7 });
+}
+// ---- ?tones: the brain's tones, cardigan and mug, beside the hero (skin) and Fear (lavender), at the sheet's scale and at phone size
+function drawTones(g, W, H, K) {
+  const { INK, SH, F, label, band, fig } = K;
+  band(0, H, '#F4EFE6', '');
+  g.fillStyle = INK; g.font = `900 36px ${F}`; g.textAlign = 'left'; g.fillText("THE BRAIN'S TONE (opts.tone): two nudes, two deeper pinks · scale 0.6, and at phone size (0.2) below", 40, 56);
+  const base = 600, T = POV.FEATURES && POV.CAST ? null : null; void T;
+  const tones = [['nude', 'NUDE', 'warm beige-tan'], ['caramel', 'CARAMEL', 'deeper caramel-nude'], ['rose', 'ROSE (default)', 'dusty rose'], ['raspberry', 'RASPBERRY', 'muted raspberry-rose']];
+  const HEX = { nude: '#DDAE8F · #C69276 · fold #A46F55', caramel: '#C78D66 · #AC7352 · fold #86523A', rose: '#DC8E9D · #C27483 · fold #9C5265', raspberry: '#C56A80 · #A9546A · fold #82364B' };
+  fig('hero', { x: 140, y: base, expr: 'neutral' }); label('THE HERO', 140, base + 50, 'skin #FCEBCB');
+  tones.forEach(([k, l, sub], i) => { const x = 420 + i * 330; if (k === 'rose') { g.fillStyle = '#FBF3E3'; g.fillRect(x - 160, 90, 320, 610); }
+    fig('brain', { x, y: base, holding: 'mug', tone: k, t: 0.4 }); label(l, x, base + 50, sub + '\n' + HEX[k]); });
+  fig('fear', { x: 1800, y: base }); label('FEAR', 1800, base + 50, 'lavender #BBA6E4');
+  // phone size: the same at a third of the scale
+  const y2 = 860; g.fillStyle = 'rgba(28,28,28,0.6)'; g.font = `800 20px ${F}`; g.textAlign = 'left'; g.fillText('PHONE SIZE', 40, y2 - 80);
+  fig('hero', { x: 200, y: y2, scale: 0.2, shadow: null });
+  tones.forEach(([k], i) => fig('brain', { x: 300 + i * 90, y: y2, scale: 0.2, holding: 'mug', tone: k, shadow: null }));
+  fig('fear', { x: 680, y: y2, scale: 0.2, shadow: null });
 }
 </script>
