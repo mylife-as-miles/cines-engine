@@ -10,8 +10,9 @@ light Afro-pop; the calm brain's soft lullaby; the sincere steady fix; the warm 
 with vocals, someone singing, chanting, a heavy drum beat, dark music, a generic synthesizer pad). Narration: the three
 8 s windows with the most effect cues, plus the windows the story leans on, each matched on the mix against 'a person
 talking over soft background music' with the ways it can fail as alternatives. Key effects: for each, a window around
-where mix_report.json says it was placed, matched against 'a person talking, with <the effect>' and the same talking
-without it. The end screen: does the closing theme end on a final chord. Run it after build_mix.py, and never at the
+where mix_report.json says it was placed, matched against 'a person talking over music, with <the effect>', the same
+without it, and with a bell chime (the score's board sting); in a stop-down, talking with the effect or alone. (Asking
+'talking, with X' against 'talking over music' made the music win wherever all three were there.) The end screen: does the closing theme end on a final chord. Run it after build_mix.py, and never at the
 same time as a render or a mix (15 GB of RAM, no swap).
 """
 import json, os, re, subprocess, sys, tempfile
@@ -86,9 +87,13 @@ def main():
         for c in rep['effects']['cues']:
             if c['cue'] in names:
                 a0, b0 = c['placed_t'] - pre, c['placed_t'] + post
+                # a fair forced choice names everything in the window: under the score, 'talking over music, with X' against
+                # 'talking over music' (and a bell chime, the board's own sting); in a stop-down, talking with X or alone
+                in_stop = sum(max(0.0, min(b0, r) - max(a0, c_)) for c_, r in stops) > 0.5 * (b0 - a0)
+                bed = 'a person talking' if in_stop else 'a person talking over music'
+                alts = [bed + ' with no other sound' if in_stop else bed] + ([] if in_stop else [bed + ', with a bell chime'])
                 jobs.append({'key': f"effect: {c['cue']} ({c['file']}) {a0:.1f}-{b0:.1f}, heard {c['heard_re_voice_db']} dB", 'op': 'match', 'path': mix,
-                             'start': a0, 'end': b0, 'query': 'a person talking, with ' + q,
-                             'alts': ['a person talking over soft background music', 'a person talking with no other sound']})
+                             'start': a0, 'end': b0, 'query': f'{bed}, with {q}', 'alts': alts})
     jobs.append({'key': f'end screen {T - 8:.1f}-{T:.1f}', 'op': 'match', 'path': mix, 'start': T - 8.0, 'end': T,
                  'query': 'warm, gentle music ending on a final chord', 'alts': ['a person talking', 'a pop song with vocals', 'music cut off abruptly', 'silence']})
     jobs.append({'key': 'describe end screen', 'op': 'describe', 'path': mix, 'start': T - 8.0, 'end': T})

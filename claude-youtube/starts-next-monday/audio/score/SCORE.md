@@ -136,7 +136,10 @@ The other sections came out at 76 % to over 99 %, and none was heard as a pad.
 
 **In the mix** (`tools/listen_mix.py`, `out/mix_listen.json`), on the music stem:
 - Sections 1, 3, 4 and 6 read as what they must be at 94–99.5 %.
-- Section 2 at 71 %, section 5 at 89 %, and section 8 at 90 %.
+- Section 2 at 70 %, section 5 at 89 %, section 8 at 90 %, and the end screen's final chord at 92 %.
+- Section 7 ("he arrives") reads as "a pop song with vocals" on the ducked stem only (60 % against 34 %).
+  - The duck under continuous speech prints the voice's rhythm on it.
+  - On `out/score.wav` the same seconds read as warm, hopeful piano at 85 %.
 - The full results are in `audio/README.md`.
 
 ## Credits

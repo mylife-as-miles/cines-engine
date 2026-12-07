@@ -491,12 +491,13 @@ ES_LIC = 'free for any use (earshot renders belong to whoever renders them; sour
 def es(sound, take=1, n=3, seed=11, pitch=None, voice=None):
     """earshot's rendering of a catalogue sound (deterministic by seed): take k of n, mono, 48 kHz"""
     import tempfile
-    d = tempfile.mkdtemp(); out = os.path.join(d, 'x.wav')
-    cmd = [EARSHOT, 'make', '--sound', sound, '--n', str(n), '--seed', str(seed), '-o', out]
-    if pitch: cmd += ['--pitch', pitch]
-    if voice: cmd += ['--voice', voice]
-    import subprocess; subprocess.run(cmd, check=True, capture_output=True)
-    x, sr = sf.read(os.path.join(d, f'x_{take}.wav') if n > 1 else out, dtype='float64')
+    with tempfile.TemporaryDirectory() as d:                                  # the renders are temporary: never left behind
+        out = os.path.join(d, 'x.wav')
+        cmd = [EARSHOT, 'make', '--sound', sound, '--n', str(n), '--seed', str(seed), '-o', out]
+        if pitch: cmd += ['--pitch', pitch]
+        if voice: cmd += ['--voice', voice]
+        import subprocess; subprocess.run(cmd, check=True, capture_output=True)
+        x, sr = sf.read(os.path.join(d, f'x_{take}.wav') if n > 1 else out, dtype='float64')
     x = x.mean(axis=1) if x.ndim > 1 else x
     return x if sr == SR else signal.resample_poly(x, SR, sr)
 

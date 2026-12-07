@@ -615,7 +615,7 @@ def main():
             onset = i / 100
             if onset - t_at < float(e['lead_speech']): t_at = max(t_at - float(e.get('max_lead', 0.2)), onset - float(e['lead_speech']))
         s = int(round(t_at * SR)) - (pk if e.get('align', 'start') == 'peak' else 0)
-        if e.get('class') == 'impact' and MX.get('impact_nudge_s'):             # off a stressed syllable, a few frames
+        if e.get('class') == 'impact' and MX.get('impact_nudge_s') and e.get('nudge', True):   # off a stressed syllable (not a hit the picture shows)
             i_hit = int((s + pk) / SR * 100); lo_, hi_ = MX['impact_nudge_s']
             if 0 <= i_hit < len(v20) and v20[i_hit] > v3[min(nc - 1, i_hit)] - 3:           # a loud syllable under the hit
                 cand = np.arange(max(0, i_hit + int(lo_ * 100)), min(len(v20), i_hit + int(hi_ * 100) + 1))
