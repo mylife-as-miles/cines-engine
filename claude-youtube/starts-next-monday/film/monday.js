@@ -681,7 +681,7 @@
     if (!enter(g, o)) return; const n = Math.round(o.n == null ? 40 : o.n), t = o.time || 0, w = 1060, h = 660;
     rr(g, -w / 2 - 30, -h / 2 - 30, w + 60, h + 60, 30); inked(g, '#3D3F48', LW() + 1); rr(g, -w / 2, -h / 2, w, h, 12); inked(g, '#F7F3EA', 4);
     g.beginPath(); g.moveTo(-w / 2 - 110, h / 2 + 30); g.lineTo(w / 2 + 110, h / 2 + 30); g.lineTo(w / 2 + 60, h / 2 + 80); g.lineTo(-w / 2 - 60, h / 2 + 80); g.closePath(); inked(g, '#C9CED4', 5);
-    rra(g, -w / 2, -h / 2, w, 70, [12, 12, 0, 0]); g.fillStyle = '#E3E8EC'; g.fill(); rr(g, -w / 2 + 160, -h / 2 + 14, w - 320, 42, 21); inked(g, '#FFFFFF', 3); text(g, 'how to wake up at 5', -w / 2 + 190, -h / 2 + 36, { size: 30, weight: 800, align: 'left', color: C.grey });
+    rra(g, -w / 2, -h / 2, w, 70, [12, 12, 0, 0]); g.fillStyle = '#E3E8EC'; g.fill(); rr(g, -w / 2 + 160, -h / 2 + 14, w - 320, 42, 21); inked(g, '#FFFFFF', 3); text(g, 'wake up at 5', -w / 2 + 190, -h / 2 + 36, { size: 44, weight: 800, align: 'left', color: C.grey });
     const cols = ['#F6C79A', '#BFDCE6', '#F4BF54', '#E8B6C8', '#C9E3B8', '#F2B587'];
     for (let i = 0; i < 6; i++) { const cx = -w / 2 + 60 + (i % 3) * 320, cy = -h / 2 + 110 + Math.floor(i / 3) * 260, tw = 300, th = 170;
       const lit = i < Math.min(6, n); rr(g, cx, cy, tw, th, 10); inked(g, cols[i], 3.5);
@@ -715,14 +715,14 @@
     if (!enter(g, o)) return; const k = clamp(o.dl == null ? (o.p == null ? 0.5 : o.p) : o.dl, 0, 1), w = 520, h = 900;
     rr(g, -w / 2 + 12, -h / 2 + 16, w, h, 70); g.fillStyle = 'rgba(70,32,16,0.25)'; g.fill(); rr(g, -w / 2, -h / 2, w, h, 70); inked(g, '#3D3F48', LW() + 1); rr(g, -w / 2 + 22, -h / 2 + 22, w - 44, h - 44, 52); inked(g, '#F3EEF8', 3);
     g.save(); g.translate(0, -140); rr(g, -120, -120, 240, 240, 56); inked(g, '#8E7CC3', 5); ell(g, -20, -30, 50, 50); g.fillStyle = '#FFF4C8'; g.fill(); ell(g, 2, -46, 46, 46); g.fillStyle = '#8E7CC3'; g.fill(); g.beginPath(); g.moveTo(-90, 60); g.quadraticCurveTo(-45, 20, 0, 60); g.quadraticCurveTo(45, 100, 90, 60); g.lineWidth = 9; g.strokeStyle = '#FFFFFF'; g.stroke(); g.restore();
-    text(g, 'CALM', 0, 70, { size: 64, weight: 900 });
+    text(g, 'OMMM', 0, 70, { size: 64, weight: 900 });
     rr(g, -190, 170, 380, 44, 22); inked(g, '#FFFFFF', 4); rr(g, -186, 174, 372 * k, 36, 18); g.fillStyle = C.teal; g.fill();
     text(g, Math.round(k * 100) + '%', 0, 280, { size: 64, weight: 900, color: C.teal });
   };
   // ---- a long receipt unrolling down the frame: o.len 0..1, the items with no currency
   F.receiptLong = function (g, o) {
     if (!enter(g, o)) return; const len = clamp(o.len == null ? 1 : o.len, 0, 1), w = 520, full = 1500, h = 160 + (full - 160) * len;
-    const items = [['NOTEBOOK', '12.00'], ['GYM CLOTHES', '64.00'], ['RING LIGHT', '39.00'], ['14 DOMAINS', '168.00'], ['RUNNING SHOES', '120.00'], ['CALM APP', '59.99'], ['PLANNER', '24.00'], ['WATER BOTTLE', '18.00'], ['ALARM CLOCK', '22.00'], ['HEADBAND', '9.00'], ['BOOK: 5 AM', '17.00']];
+    const items = [['NOTEBOOK', '12.00'], ['GYM CLOTHES', '64.00'], ['RING LIGHT', '39.00'], ['14 DOMAINS', '168.00'], ['RUNNING SHOES', '120.00'], ['MEDITATION APP', '59.99'], ['PLANNER', '24.00'], ['WATER BOTTLE', '18.00'], ['ALARM CLOCK', '22.00'], ['HEADBAND', '9.00'], ['BOOK: 5 AM', '17.00']];
     g.save(); g.beginPath(); g.moveTo(-w / 2, -40); g.lineTo(w / 2, -40); g.lineTo(w / 2, h); for (let i = 0; i <= 13; i++) g.lineTo(w / 2 - i * w / 13, h + (i % 2 ? 18 : 0)); g.closePath(); inked(g, '#FFFFFF', 4.5); g.clip();
     text(g, 'RECEIPT', 0, 30, { size: 64, weight: 900, letter: 6 }); line(g, -w / 2 + 30, 80, w / 2 - 30, 80, 3, '#9AA3AA');
     items.forEach((it, i) => { const y = 140 + i * 116; text(g, it[0], -w / 2 + 34, y, { size: 46, weight: 800, align: 'left', maxW: 300 }); text(g, it[1], w / 2 - 34, y, { size: 46, weight: 800, align: 'right', color: '#5A5550' }); });
@@ -773,7 +773,7 @@
   F.typedLine = function (g, o) {
     if (!enter(g, o)) return; const t = o.time || 0, s = String(o.text || 'It was a Tuesday.'), k = clamp(o.type == null ? 1 : o.type, 0, 1), w = 1200, h = 600;
     rr(g, -w / 2 - 34, -h / 2 - 34, w + 68, h + 68, 32); inked(g, '#3D3F48', LW() + 1); rr(g, -w / 2, -h / 2, w, h, 10); inked(g, '#FFFFFF', 4);
-    rra(g, -w / 2, -h / 2, w, 64, [10, 10, 0, 0]); g.fillStyle = '#E3E8EC'; g.fill(); text(g, 'my_book.doc', 0, -h / 2 + 33, { size: 30, weight: 800, color: C.grey });
+    rra(g, -w / 2, -h / 2, w, 64, [10, 10, 0, 0]); g.fillStyle = '#E3E8EC'; g.fill(); text(g, 'my book', 0, -h / 2 + 33, { size: 44, weight: 800, color: C.grey });
     text(g, 'CHAPTER 1', -w / 2 + 80, -h / 2 + 150, { size: 52, weight: 900, align: 'left', color: '#9AA3AA', letter: 4 });
     const shown = s.slice(0, Math.round(s.length * k)); g.save(); g.font = `800 84px ${FONT}`; const tw = g.measureText(shown).width; g.restore();
     text(g, shown, -w / 2 + 80, 20, { size: 84, weight: 800, align: 'left' });

@@ -4125,6 +4125,303 @@
   }
   PROPS.fear = function (g, x, y, o) { o = o || {}; return fearDraw(g, x, y, o.s || 1, o); };
 
+  // ---- Starts Next Monday props (world space: x, y as each says; s = scale, a = rotation, tint, lw). No brands, no words but the clock's time.
+  Object.assign(C, {
+    snmClock: '#E8743B', snmClockSh: '#CC5F2C', snmBell: '#D3D7DC', snmBellSh: '#B1B7BF', snmDial: '#FFF7E8', snmLcd: '#2F4F57', snmDigit: '#BDF3E6',
+    snmRing: '#FFFDF4', snmRingOff: '#E3E6EA', snmStand: '#4A4D55', snmStandSh: '#393B42', snmRingGlow: '#FFF1C9',
+    snmTee: '#E36E5B', snmTeeSh: '#C95A48', snmShorts: '#3A8594', snmShortsSh: '#2F6F7C', snmTowel: '#FFF4E2', snmTowelSh: '#EADBC0',
+    snmBox: '#D9824A', snmBoxSh: '#BF6D3A', snmBoxLid: '#E89A63', snmBoxIn: '#7A4A2A', snmTissue: '#FFFFFF', snmTrainer: '#E36E5B', snmTrainerSh: '#C95A48', snmSole: '#FFFFFF', snmSoleSh: '#DDE1E5',
+    snmCase: '#C9673F', snmCaseSh: '#AE5532', snmCaseBand: '#FFF2D6', snmHandle: '#4A4D55',
+    snmBowl: '#3A8594', snmBowlSh: '#2F6F7C', snmMilk: '#FFFDF6', snmFlake1: '#E8A04B', snmFlake2: '#D9824A', snmSpoon: '#D3D7DC', snmSpoonSh: '#B1B7BF',
+    snmLeaf: '#E07B39', snmLeafSh: '#C4652A', snmVein: '#A9521F', snmCricket: '#7DB356', snmCricketSh: '#689B45', snmCricketDk: '#557F38',
+    snmMarker: '#F4F5F6', snmMarkerSh: '#D9DDE1', snmMarkerInk: '#2F6FB3',
+  });
+  const SNM_FONT = '"Inter", "Helvetica Neue", Arial, sans-serif';
+  function snmTime(o) {   // '5:00' from o.time ('5:01', '09:00' or a number of hours) or o.h / o.m
+    if (typeof o.time === 'string' && /^\d{1,2}:\d{2}$/.test(o.time)) { const [h, m] = o.time.split(':').map(Number); return { h, m, txt: h + ':' + String(m).padStart(2, '0') }; }
+    const hh = typeof o.time === 'number' ? Math.floor(o.time) : (o.h == null ? 5 : o.h), mm = typeof o.time === 'number' ? Math.round((o.time % 1) * 60) : (o.m || 0);
+    return { h: hh, m: mm, txt: hh + ':' + String(mm).padStart(2, '0') };
+  }
+  // the alarm clock: twin bells, little feet; x, y = the surface between its feet; s = 1: 250 px tall. o.time '5:00' | '5:01' | '9:00' (or h, m);
+  // o.ring 0..1 (it hops and shakes, the hammer hits the bells, ring lines; o.t seconds); o.face (default true): two eyes on the dial that look
+  // (o.look [x, y], o.blink 0..1, o.expr 'wide' | 'stare' (the staring contest) | 'smug' | 'shut' (squeezed, the default while it rings)),
+  // the time on a small display below them; o.face false: a plain dial with hands. Returns {center, eyes, top}.
+  PROPS.alarmClock = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, t = o.t || 0, rg = clamp(+o.ring || 0, 0, 1), c = h => tc(o, h);
+    const shake = rg * 0.07 * Math.sin(t * 58), hop = rg * 5 * Math.abs(Math.sin(t * 29)), cy = -104, R = 74, TM = snmTime(o);
+    g.save(); g.translate(x, y); g.scale(s, s); g.rotate(o.a || 0); g.translate(0, -hop); g.rotate(shake);
+    [-1, 1].forEach(sd => { tube(g, [[sd * 38, cy + 52], [sd * 52, -8]], 12, c(C.snmBell), lw); fs(g, ell(sd * 54, -6, 14, 6), c(C.snmBell), lw * 0.8); });
+    const ham = rg * 0.45 * Math.sin(t * 64);
+    g.save(); g.translate(0, cy - R + 4); g.rotate(ham); tube(g, [[0, 0], [0, -38]], 7, c(C.snmBellSh), lw * 0.7); fs(g, circ(0, -42, 8), c(C.snmBell), lw * 0.8); g.restore();
+    [-1, 1].forEach(sd => { g.save(); g.translate(0, cy); g.rotate(sd * 0.6); const b = new Path2D(); b.moveTo(-36, -R + 2); b.quadraticCurveTo(-36, -R - 44, 0, -R - 44); b.quadraticCurveTo(36, -R - 44, 36, -R + 2); b.closePath();
+      fs(g, b, c(C.snmBell), 0); g.save(); g.clip(b); g.fillStyle = c(C.snmBellSh); g.fillRect(sd > 0 ? 12 : -48, -R - 50, 36, 56); g.restore(); strokeP(g, b, lw); fs(g, circ(0, -R - 47, 6), c(C.snmBell), lw * 0.7); g.restore(); });
+    const body = circ(0, cy, R); fs(g, body, c(C.snmClockSh), 0); g.save(); g.clip(body); g.fillStyle = c(C.snmClock); g.fill(circ(-9, cy - 8, R)); g.restore(); strokeP(g, body, lw);
+    const dial = circ(0, cy, R * 0.79); fs(g, dial, c(C.snmDial), lw * 0.8);
+    const out = {}, M = g.getTransform(), wp = (px, py) => { const q = M.transformPoint(new DOMPoint(px, py)); return [q.x, q.y]; };
+    if (o.face === false) {
+      for (let i = 0; i < 12; i++) { const a = TAU * i / 12; polyline(g, [[Math.sin(a) * R * 0.66, cy - Math.cos(a) * R * 0.66], [Math.sin(a) * R * (i % 3 ? 0.62 : 0.56), cy - Math.cos(a) * R * (i % 3 ? 0.62 : 0.56)]], ld * (i % 3 ? 0.7 : 1.1)); }
+      const ha = TAU * ((TM.h % 12) + TM.m / 60) / 12, ma = TAU * TM.m / 60;
+      polyline(g, [[0, cy], [Math.sin(ha) * R * 0.36, cy - Math.cos(ha) * R * 0.36]], 7); polyline(g, [[0, cy], [Math.sin(ma) * R * 0.54, cy - Math.cos(ma) * R * 0.54]], 4.5); g.fillStyle = INK; g.fill(circ(0, cy, 5));
+    } else {
+      const ex = o.expr || (rg > 0.3 ? 'shut' : 'wide'), lk = normLook(o.look) || [0, 0], bl = clamp(+o.blink || 0, 0, 1), ey = cy - 18, er = 16;
+      [-1, 1].forEach(sd => {
+        const cx = sd * 24;
+        if (ex === 'shut') polyline(g, [[cx + sd * 11, ey - 10], [cx - sd * 9, ey], [cx + sd * 11, ey + 10]], lw * 1.1);
+        else if (bl >= 0.92) polyline(g, quadPts([cx - 12, ey + 1], [cx, ey + 9], [cx + 12, ey + 1], 6), lw);
+        else {
+          const ball = ell(cx, ey, er * 0.82, er); g.fillStyle = '#FFFFFF'; g.fill(ball); g.save(); g.clip(ball);
+          const ll = Math.hypot(lk[0], lk[1]), kk = ll > 1 ? 1 / ll : 1, pr = ex === 'stare' ? 6 : 7.5; g.fillStyle = INK; g.fill(circ(cx + lk[0] * kk * (er * 0.82 - pr), ey + lk[1] * kk * (er - pr - 1), pr));
+          g.fillStyle = '#FFFFFF'; g.fill(circ(cx + lk[0] * kk * (er * 0.82 - pr) - 2.5, ey + lk[1] * kk * (er - pr - 1) - 3, 2.4));
+          const lid = Math.max(bl, ex === 'stare' ? 0.42 : ex === 'smug' ? 0.4 : 0);
+          if (lid > 0.02) { const ly = ey - er + 2 * er * lid; g.fillStyle = c(C.snmDial); g.fillRect(cx - er, ey - er - 2, er * 2, ly - ey + er + 2); polyline(g, [[cx - er, ly + (ex === 'stare' ? -sd * 2 : 0)], [cx + er, ly + (ex === 'stare' ? sd * 2 : 0)]], lw * 0.9); }
+          g.restore(); strokeP(g, ball, lw * 0.85);
+        }
+        const by = ey - er - 9, bt = ex === 'stare' ? 5 : ex === 'smug' ? (sd > 0 ? -5 : 2) : ex === 'shut' ? 4 : -2;   // brows
+        polyline(g, [[cx - sd * 11, by + bt], [cx + sd * 10, by - (ex === 'stare' ? 1 : 3)]], lw * 1.05);
+      });
+      const lcd = rrect(-30, cy + 12, 60, 30, 7); fs(g, lcd, c(C.snmLcd), lw * 0.7);
+      g.fillStyle = c(C.snmDigit); g.font = `800 23px ${SNM_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(TM.txt, 0, cy + 28);
+      out.eyes = wp(0, ey);
+    }
+    if (rg > 0.02) {   // ring lines beside the bells
+      g.globalAlpha *= Math.min(1, rg * 1.6);
+      [-1, 1].forEach(sd => [0, 1, 2].forEach(k => { const a = -PI / 2 + sd * (0.62 + k * 0.32), r0 = R + 54 + 6 * Math.sin(t * 40 + k), r1 = r0 + 22;
+        polyline(g, [[Math.cos(a) * r0, cy + Math.sin(a) * r0], [Math.cos(a) * r1, cy + Math.sin(a) * r1]], ld * 1.2); }));
+    }
+    out.center = wp(0, cy); out.top = wp(0, cy - R - 50);
+    g.restore();
+    return out;
+  };
+  // a ring light: x, y = the foot of its stand; o.stand 'desk' (a short stand, default) | 'tripod' (tall, three legs) | 'none' (x, y = the ring's
+  // centre); o.on 0..1 (its warm glow, default 1). s = 1: the ring is 150 px across.
+  PROPS.ringLight = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, on = o.on == null ? 1 : clamp(+o.on, 0, 1), st = o.stand || 'desk', c = h => tc(o, h), R = 75;
+    const H = st === 'tripod' ? 520 : st === 'none' ? 0 : 160, cy = st === 'none' ? 0 : -H - R;
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    if (st === 'tripod') { [[-82, 0], [82, 0], [-24, -4]].forEach(f => tube(g, [[0, -150], f], 9, c(C.snmStand), lw * 0.8)); tube(g, [[0, -146], [0, cy + R]], 12, c(C.snmStand), lw * 0.85); fs(g, rrect(-12, -168, 24, 30, 4), c(C.snmStandSh), lw * 0.8); }
+    else if (st === 'desk') { fs(g, ell(0, -8, 50, 12), c(C.snmStandSh), lw * 0.85); tube(g, [[0, -14], [0, cy + R]], 12, c(C.snmStand), lw * 0.85); }
+    if (on > 0.01) { const gr = g.createRadialGradient(0, cy, R * 0.5, 0, cy, R * 2.1); gr.addColorStop(0, rgba(C.snmRingGlow, 0.75 * on)); gr.addColorStop(1, rgba(C.snmRingGlow, 0)); g.fillStyle = gr; g.fill(circ(0, cy, R * 2.1)); }
+    const ring = new Path2D(); ring.arc(0, cy, R, 0, TAU); ring.moveTo(R - 22, cy); ring.arc(0, cy, R - 22, 0, TAU, true);
+    g.fillStyle = c(mix(C.snmRingOff, C.snmRing, on)); g.fill(ring); strokeP(g, circ(0, cy, R), lw); strokeP(g, circ(0, cy, R - 22), lw * 0.8);
+    if (on > 0.3) { g.save(); g.strokeStyle = '#FFFFFF'; g.lineWidth = 5; g.lineCap = 'round'; const p = new Path2D(); p.arc(0, cy, R - 11, -2.6, -1.9); g.stroke(p); g.restore(); }
+    tube(g, [[0, cy + R - 22], [0, cy + 22]], 7, c(C.snmStand), ld); fs(g, rrect(-15, cy - 26, 30, 50, 6), c(C.snmStandSh), lw * 0.8); g.fillStyle = c('#5B6E7A'); g.fill(rrect(-10, cy - 20, 20, 38, 3));
+    g.restore();
+  };
+  // gym clothes: a neat folded stack, shorts, a tee, a rolled towel on top; x, y = its bottom centre (s = 1: 180 x 120 px)
+  PROPS.gymClothes = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const sh = rrect(-88, -36, 176, 36, 9); fs(g, sh, c(o.shorts || C.snmShorts), 0); g.save(); g.clip(sh); g.fillStyle = c(C.snmShortsSh); g.fillRect(-90, -10, 180, 12); g.restore(); strokeP(g, sh, lw);
+    polyline(g, [[-88, -26], [88, -26]], ld); polyline(g, quadPts([-6, -26], [-14, -14], [-4, -12], 4), ld * 0.8); polyline(g, quadPts([6, -26], [14, -14], [4, -12], 4), ld * 0.8);
+    const te = rrect(-80, -82, 160, 46, 11); fs(g, te, c(o.tee || C.snmTee), 0); g.save(); g.clip(te); g.fillStyle = c(C.snmTeeSh); g.fillRect(-82, -50, 164, 16); g.restore(); strokeP(g, te, lw);
+    polyline(g, quadPts([-26, -82], [0, -62], [26, -82], 6), ld); polyline(g, [[-52, -66], [-52, -44]], ld * 0.7); polyline(g, [[52, -66], [52, -44]], ld * 0.7);
+    const tw = rrect(-60, -120, 120, 38, 19); fs(g, tw, c(C.snmTowel), 0); g.save(); g.clip(tw); g.fillStyle = c(C.snmTowelSh); g.fillRect(-62, -94, 124, 14); g.restore(); strokeP(g, tw, lw);
+    const sp = new Path2D(); sp.arc(41, -101, 13, 0, TAU * 0.8); strokeP(g, sp, ld * 0.8); polyline(g, [[-30, -118], [-30, -84]], ld * 0.6);
+    g.restore();
+  };
+  // one trainer from the side, toe toward +x; (0, 0) = the middle of the sole's underside; about 160 px long
+  function trainerSide(g, o, lw, ld, c) {
+    const col = c(o.c || C.snmTrainer), sh = c(o.sh || C.snmTrainerSh);
+    const up = new Path2D(); up.moveTo(-74, -18); up.bezierCurveTo(-80, -44, -76, -66, -62, -72); up.quadraticCurveTo(-40, -66, -24, -74); up.lineTo(-4, -90); up.quadraticCurveTo(6, -92, 10, -84);
+    up.quadraticCurveTo(36, -54, 66, -40); up.quadraticCurveTo(86, -32, 84, -18); up.closePath();
+    fs(g, up, col, 0); g.save(); g.clip(up); g.fillStyle = sh; g.fill(P([[-90, -40], [-40, -40], [-30, -10], [-90, -10]])); g.fillStyle = c(C.snmSole); g.fill(spl([[-60, -24], [-30, -52], [10, -44], [30, -24]], false)); g.restore(); strokeP(g, up, lw);
+    polyline(g, quadPts([-60, -24], [-30, -54], [26, -24], 8), ld * 0.8);
+    [[2, -78], [14, -66], [26, -56]].forEach(([lx, ly]) => polyline(g, [[lx - 8, ly + 6], [lx + 8, ly - 6]], ld * 1.1, c('#FFFFFF')) || polyline(g, [[lx - 8, ly + 6], [lx + 8, ly - 6]], ld * 0.5));
+    fs(g, rrect(-72, -76, 14, 18, 5), sh, ld);
+    const so = new Path2D(); so.moveTo(-78, -20); so.lineTo(86, -20); so.quadraticCurveTo(96, -18, 94, -8); so.quadraticCurveTo(92, 0, 80, 0); so.lineTo(-72, 0); so.quadraticCurveTo(-82, 0, -82, -10); so.closePath();
+    fs(g, so, c(C.snmSole), 0); g.save(); g.clip(so); g.fillStyle = c(C.snmSoleSh); g.fillRect(-90, -7, 190, 10); g.restore(); strokeP(g, so, lw);
+  }
+  // trainers: a new pair from the side; x, y = the ground under the pair's middle; o.c their colour (default coral), o.single (one shoe), o.flip
+  PROPS.trainers = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s * (o.flip ? -1 : 1), s);
+    if (o.single) trainerSide(g, o, lw, ld, c);
+    else { g.save(); g.translate(30, -12); trainerSide(g, o, lw, ld, c); g.restore(); g.save(); g.translate(-22, 0); trainerSide(g, o, lw, ld, c); g.restore(); }
+    g.restore();
+  };
+  // a shoebox, seen a little from above: x, y = the bottom centre of its front; s = 1: 230 x 100 px. o.open 0..1: the lid lifts (to 0.5), then
+  // leans against the back; inside, tissue and the new trainers (they stay in the box). o.c (cardboard), o.shoes (their colour).
+  PROPS.shoebox = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), k = clamp(+o.open || 0, 0, 1);
+    const w = 112, h = 72, dx = 30, dy = -24, bc = c(o.c || C.snmBox), bs = c(C.snmBoxSh), lc = c(o.lid || C.snmBoxLid);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const lid = (ox, oy, rot) => { g.save(); g.translate(ox, oy); g.rotate(rot);
+      fs(g, P([[-w - 5, -h - 4], [-w - 5 + dx, -h - 4 + dy], [w + 5 + dx, -h - 4 + dy], [w + 5, -h - 4]]), lc, lw);
+      fs(g, P([[w + 5, -h - 4], [w + 5 + dx, -h - 4 + dy], [w + 5 + dx, -h + 16 + dy], [w + 5, -h + 16]]), bs, lw);
+      fs(g, P([[-w - 5, -h - 4], [w + 5, -h - 4], [w + 5, -h + 16], [-w - 5, -h + 16]]), bc, lw); g.restore(); };
+    if (k >= 0.5) { g.save(); g.translate(dx * 0.5, -h + dy); g.rotate(-0.1); fs(g, P([[-w, -150], [w + 10, -150], [w + 10, 20], [-w, 20]]), lc, lw); fs(g, P([[-w, 2], [w + 10, 2], [w + 10, 20], [-w, 20]]), bc, lw); g.restore(); }
+    const top = P([[-w, -h], [-w + dx, -h + dy], [w + dx, -h + dy], [w, -h]]);
+    fs(g, top, c(C.snmBoxIn), lw);
+    if (k > 0.001) { g.save(); g.clip(top); fs(g, P([[-w - 4, -h + 2], [-w + 30, -h - 18], [-20, -h + dy - 6], [40, -h - 16], [w + dx - 10, -h + dy + 2], [w + 6, -h + 4]]), c(C.snmTissue), ld);
+      g.save(); g.translate(-46, -h + 14); g.scale(0.72, 0.72); trainerSide(g, { c: o.shoes }, lw / 0.72, ld / 0.72, c); g.restore(); g.save(); g.translate(64, -h + 4); g.scale(-0.72, 0.72); trainerSide(g, { c: o.shoes }, lw / 0.72, ld / 0.72, c); g.restore(); g.restore(); }
+    fs(g, P([[w, -h], [w + dx, -h + dy], [w + dx, dy], [w, 0]]), bs, lw);
+    fs(g, P([[-w, -h], [w, -h], [w, 0], [-w, 0]]), bc, lw);
+    fs(g, rrect(-34, -h + 22, 68, 26, 4), c('#FFFFFF'), ld); polyline(g, [[-24, -h + 31], [20, -h + 31]], ld * 0.8, c('#B9BEC4')); polyline(g, [[-24, -h + 39], [8, -h + 39]], ld * 0.8, c('#B9BEC4'));
+    if (k < 0.5) lid(0, -160 * k, -0.12 * k);
+    g.restore();
+  };
+  // a rolling cabin case, upright: x, y = the ground between its wheels (o.anchor 'handle': x, y = the grip, and o.a tilts it about the grip,
+  // as when pulled); o.handle 0..1 (the handle's extension, default 1), o.c (default terracotta), o.band (the strap), o.tag (a luggage tag, default
+  // true). s = 1: the case is 150 x 230 px, 430 px tall with the handle up. Returns {grip, wheels}.
+  PROPS.suitcase = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), ext = o.handle == null ? 1 : clamp(+o.handle, 0, 1);
+    const top = -250, gy = top - 18 - 170 * ext, col = c(o.c || C.snmCase), sh = c(o.sh || mix(o.c || C.snmCase, '#000000', 0.14));
+    g.save(); g.translate(x, y); if (o.anchor === 'handle') { g.rotate(o.a || 0); g.translate(0, -gy); } else g.rotate(o.a || 0); g.scale(s, s);
+    if (o.anchor === 'handle') { /* scaled about the grip */ }
+    [-1, 1].forEach(sd => { tube(g, [[sd * 30, top + 6], [sd * 30, gy + 6]], 9, c(C.snmSpoon), lw * 0.75); });
+    fs(g, rrect(-40, gy - 10, 80, 22, 10), c(C.snmHandle), lw * 0.85);
+    [-1, 1].forEach(sd => { fs(g, rrect(sd * 50 - 12, -30, 24, 22, 4), c(C.snmHandle), ld); fs(g, circ(sd * 50, -12, 12), c('#2E3036'), lw * 0.8); fs(g, circ(sd * 50, -12, 4), c('#9AA0A8'), 0); });
+    const b = rrect(-75, top, 150, 226, 20); fs(g, b, col, 0); g.save(); g.clip(b); g.fillStyle = sh; g.fillRect(44, top - 4, 40, 240);
+    [-30, 30].forEach(gx => { g.fillStyle = sh; g.fillRect(gx - 4, top + 14, 8, 196); }); g.restore(); strokeP(g, b, lw);
+    [-30, 30].forEach(gx => strokeP(g, rrect(gx - 4, top + 14, 8, 196, 4), ld * 0.7));
+    const band = c(o.band || C.snmCaseBand); fs(g, P([[-75, top + 96], [75, top + 96], [75, top + 126], [-75, top + 126]]), band, lw * 0.8); fs(g, rrect(-15, top + 92, 30, 38, 5), c(o.buckle || C.mGold), ld);
+    fs(g, rrect(-26, top - 14, 52, 16, 7), c(C.snmHandle), ld);
+    if (o.tag !== false) { polyline(g, quadPts([-20, top - 6], [-40, top + 4], [-44, top + 26], 5), ld * 0.9, c(C.mGoldSh)); g.save(); g.translate(-46, top + 46); g.rotate(0.12); fs(g, rrect(-15, -22, 30, 44, 6), c(o.band || C.snmCaseBand), lw * 0.75); fs(g, circ(0, -14, 3.5), col, 0); polyline(g, [[-8, 4], [8, 4]], ld * 0.7, c('#B9BEC4')); polyline(g, [[-8, 12], [4, 12]], ld * 0.7, c('#B9BEC4')); g.restore(); }
+    const M = g.getTransform(), wp = (px, py) => { const q = M.transformPoint(new DOMPoint(px, py)); return [q.x, q.y]; };
+    const out = { grip: wp(0, gy), wheels: wp(0, 0) };
+    g.restore();
+    return out;
+  };
+  // a bowl of cereal with milk and a spoon standing in it: x, y = the middle of the bowl's rim; s = 1: 140 px across. o.spoon (default true),
+  // o.c (the bowl, default teal). The spoon's handle end is at (+66, -74) * s from (x, y), for a hand.
+  PROPS.cereal = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.9) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), bc = c(o.c || C.snmBowl), bs = c(o.sh || C.snmBowlSh);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    const rim = ell(0, 0, 68, 17); fs(g, rim, bs, lw);
+    fs(g, ell(0, 1, 60, 13), c(C.snmMilk), 0);
+    if (o.spoon !== false) { tube(g, [[66, -74], [18, -8]], 10, c(C.snmSpoon), lw * 0.8); }
+    [[-38, -2, 1], [-22, -8, 2], [-6, -4, 1], [10, -9, 2], [26, -3, 1], [40, -6, 2], [-30, 5, 2], [-12, 4, 1], [6, 6, 2], [22, 5, 1], [-46, 3, 1], [-2, -13, 1], [18, -14, 2], [34, 2, 2]].forEach(([fx, fy, k]) => {
+      if (k === 1) { const p = new Path2D(); p.arc(fx, fy, 7, 0, TAU); p.moveTo(fx + 2.5, fy); p.arc(fx, fy, 2.5, 0, TAU, true); fs(g, p, c(C.snmFlake1), ld * 0.8); }
+      else fs(g, P([[fx - 8, fy - 2], [fx - 1, fy - 7], [fx + 8, fy - 3], [fx + 4, fy + 5], [fx - 6, fy + 4]]), c(C.snmFlake2), ld * 0.8); });
+    const b = new Path2D(); b.moveTo(-68, 0); b.bezierCurveTo(-66, 46, -34, 62, 0, 62); b.bezierCurveTo(34, 62, 66, 46, 68, 0); b.ellipse(0, 0, 68, 17, 0, 0, PI, false); b.closePath();
+    fs(g, b, bc, 0); g.save(); g.clip(b); g.fillStyle = bs; g.fill(ell(40, 50, 50, 40)); g.restore(); strokeP(g, b, lw);
+    fs(g, P([[-26, 58], [26, 58], [22, 68], [-22, 68]]), bs, lw * 0.8);
+    polyline(g, quadPts([-56, 26], [0, 44], [56, 26], 10), ld * 0.9, c(C.snmMilk));
+    g.restore();
+  };
+  // an autumn leaf, drifting: x, y = its centre; o.t (seconds) flutters it (a turn and a flip), o.a its angle; s = 1: 80 px long. o.c its colour.
+  PROPS.leaf = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.8) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), t = o.t || 0;
+    const flip = o.t == null ? 1 : Math.cos(t * 3.1), sx = (0.3 + 0.7 * Math.abs(flip)) * (flip < 0 ? -1 : 1), a = (o.a || 0) + (o.t == null ? 0 : 0.5 * Math.sin(t * 2.3));
+    g.save(); g.translate(x, y); g.rotate(a); g.scale(s * sx, s);
+    const lf = spl([[0, -44], [12, -30], [22, -28], [20, -14], [32, -8], [24, 4], [30, 16], [14, 18], [4, 30], [0, 34, 1], [-4, 30], [-14, 18], [-30, 16], [-24, 4], [-32, -8], [-20, -14], [-22, -28], [-12, -30]], true, 0.8);
+    fs(g, lf, c(o.c || C.snmLeaf), 0); g.save(); g.clip(lf); g.fillStyle = c(o.sh || C.snmLeafSh); g.fillRect(0, -50, 40, 90); g.restore(); strokeP(g, lf, lw);
+    polyline(g, [[0, -36], [0, 44]], ld, c(C.snmVein)); [[-1, -14, -16, -22], [1, -14, 16, -22], [-1, 2, -20, -4], [1, 2, 20, -4], [-1, 16, -14, 10], [1, 16, 14, 10]].forEach(([, x0, x1, y1], i) => polyline(g, [[0, x0], [x1, y1 + 0]], ld * 0.7, c(C.snmVein)));
+    polyline(g, [[0, 34], [2, 46]], ld * 1.2);
+    g.restore();
+  };
+  // a cricket, small and sweet, side on, facing +x (o.facing -1): x, y = the ground under it; s = 1: 110 px long. o.chirp 0..1 (sound marks and
+  // the wings lift; o.t seconds), o.blink, o.look.
+  PROPS.cricket = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.8) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), t = o.t || 0, ch = clamp(+o.chirp || 0, 0, 1);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s * (o.facing === -1 ? -1 : 1), s);
+    const col = c(C.snmCricket), sh = c(C.snmCricketSh), dk = c(C.snmCricketDk);
+    [[-30, -50], [-10, -44]].forEach(() => {});
+    polyline(g, quadPts([44, -54], [10, -120], [-58, -116], 8), ld * 0.9); polyline(g, quadPts([50, -52], [30, -128], [-30, -134], 8), ld * 0.9);   // antennae
+    [[22, -22, 30, 0], [6, -22, 8, 0], [34, -24, 46, 0]].forEach(([x0, y0, x1, y1]) => polyline(g, [[x0, y0], [x1 - 4, y1 - 10], [x1, y1]], lw * 0.9));
+    tube(g, [[-14, -32], [-40, -64], [-64, -4]], 9, dk, lw * 0.8); polyline(g, [[-64, -4], [-72, 0]], lw * 0.8);   // the big jumping leg
+    const body = ell(-6, -30, 46, 18); fs(g, body, col, 0); g.save(); g.clip(body); g.fillStyle = sh; g.fillRect(-60, -24, 110, 30); g.restore(); strokeP(g, body, lw);
+    g.save(); g.translate(-18, -42); g.rotate(-0.12 - ch * 0.12 * (0.5 + 0.5 * Math.sin(t * 50))); fs(g, ell(0, 0, 34, 9), dk, lw * 0.8); g.restore();
+    fs(g, circ(42, -40, 17), col, lw);
+    const bl = clamp(+o.blink || 0, 0, 1), lk = normLook(o.look) || [0.3, 0];
+    if (bl > 0.9) polyline(g, quadPts([42, -44], [48, -40], [54, -44], 4), lw * 0.8);
+    else { fs(g, circ(48, -45, 8.5), '#FFFFFF', lw * 0.7); g.fillStyle = INK; g.fill(circ(48 + lk[0] * 3, -45 + lk[1] * 3, 4.6)); g.fillStyle = '#FFFFFF'; g.fill(circ(47 + lk[0] * 3, -47 + lk[1] * 3, 1.5)); }
+    polyline(g, quadPts([50, -32], [54, -29], [58, -32], 4), ld * 0.8);
+    if (ch > 0.02) { g.globalAlpha *= Math.min(1, ch * 1.5); [0, 1, 2].forEach(k => { const r = 26 + k * 13 + 3 * Math.sin(t * 30 + k), p = new Path2D(); p.arc(-20, -52, r, -2.4, -1.5); strokeP(g, p, ld * 0.9); }); }
+    g.restore();
+  };
+  // a whiteboard marker, tip toward -y: x, y = the grip; o.c its ink (cap, end and tip; default blue), o.cap (true: capped); s = 1: 120 px.
+  PROPS.marker = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.8) / s, ld = lw * LW.detail / LW.figure, c = h => tc(o, h), ink = c(o.c || C.snmMarkerInk);
+    g.save(); g.translate(x, y); g.rotate(o.a || 0); g.scale(s, s);
+    fs(g, P([[-6, -52], [6, -52], [3, -66], [-3, -66]]), ink, ld);
+    const b = rrect(-11, -54, 22, 100, 8); fs(g, b, c(C.snmMarker), 0); g.save(); g.clip(b); g.fillStyle = c(C.snmMarkerSh); g.fillRect(4, -60, 10, 110); g.fillStyle = ink; g.fillRect(-12, 30, 24, 20); g.restore(); strokeP(g, b, lw);
+    polyline(g, [[-11, 30], [11, 30]], ld);
+    if (o.cap) { const cp = rrect(-12.5, -76, 25, 42, 8); fs(g, cp, ink, lw); polyline(g, [[8, -70], [8, -40]], ld * 1.4, c('#FFFFFF')); }
+    g.restore();
+  };
+  // a tall glass of water: x, y = its centre; o.level 0..1 (how full, default 0.85), the water stays level when the glass tilts (o.a). s = 1: 150 px tall.
+  PROPS.tallGlass = function (g, x, y, o) {
+    o = o || {}; const s = o.s || 1, lw = (o.lw || LW.figure * 0.85) / s, c = h => tc(o, h), lv = o.level == null ? 0.85 : clamp(+o.level, 0, 1), a = o.a || 0;
+    g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s);
+    const b = new Path2D(); b.moveTo(-27, -74); b.lineTo(27, -74); b.lineTo(22, 70); b.quadraticCurveTo(0, 76, -22, 70); b.closePath();
+    fs(g, b, c(C.glass), 0);
+    if (lv > 0.005) { g.save(); g.clip(b); const yl = 72 - 146 * lv; g.translate(0, yl); g.rotate(-a); g.fillStyle = c(C.water); g.fillRect(-300, 0, 600, 600); g.fillStyle = c(C.waterHi); g.fillRect(-300, 0, 600, 6); g.restore(); }
+    g.save(); g.clip(b); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fill(P([[-19, -68], [-11, -68], [-13, 62], [-17, 62]])); g.restore();
+    strokeP(g, b, lw); strokeP(g, ell(0, -74, 27, 5.5), lw * 0.7);
+    g.restore();
+  };
+
+  // ---- Starts Next Monday holdings and poses (hero and every rig figure)
+  Object.assign(HOLD, {
+    // pulling a rolling case behind (the back hand; it trails behind the facing side)
+    suitcase: p => ({ armL: { ik: [-118, 4], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: 1, hrot: 0.1 }, prop: { k: 'suitcase', hand: 'L', along: 6, anchor: 'handle', a: 0.5, s: 0.95, handle: 1 } }),
+    // a bowl of cereal on the flat of the back hand, the spoon in the other
+    cereal: p => ({ armL: { ik: [-30, -104], bend: 1, fl: 0.6, hand: 'flat', flip: 1, hrot: -1.45 }, armR: { ik: [48, -186], bend: -1, fl: 0.66, hand: 'fist', flip: -1, hrot: 0.5 },
+      prop: { k: 'cereal', at: [-14, -122], s: 0.9, under: 'L' } }),
+    // a tall glass held at the chest (pose 'drink' raises it)
+    tall_glass: p => ({ armR: { ik: [46, -138], bend: -1, fl: 0.62, hand: 'hold', flip: -1, hrot: 0.35 }, prop: { k: 'tallGlass', hand: 'R', along: 28, off: [2, -14], s: 0.8 } }),
+    // a whiteboard marker held up (pose 'whiteboard' writes with it)
+    marker: p => ({ armR: { ik: [62, -170], bend: -1, fl: 0.7, hand: 'fist', flip: -1, hrot: 0.3 }, prop: { k: 'marker', hand: 'R', along: 6, align: true, s: 0.85, tipLen: 66 } }),
+    // a new pair of trainers carried by the heels, hanging from the hand
+    trainers: p => ({ armR: { ik: [96, -46], bend: -1, fl: 0.95, hand: 'fist', flip: -1, hrot: 0.1 }, prop: { k: 'trainers', hand: 'R', along: 4, off: [6, 44], a: 1.35, s: 0.62, over: true } }),
+  });
+  Object.assign(EXPR, {
+    juggling: { brows: { lift: 0.1, tilt: 0.12, arch: 0.18 }, eyes: { r: 1.06, pupil: 0.92 }, look: [0, -0.95], mouth: { k: 'wavy', w: 0.15 }, sweat: 0 },   // eyes up on the things in the air
+  });
+  const JUGGLE_ITEMS = { ringLight: { stand: 'none', s: 0.5 }, trainers: { single: true, s: 0.6 }, notebook: { closed: true, s: 0.82 }, laptop: { s: 0.62 }, gymClothes: { s: 0.55 }, phone: { s: 1.1 }, mug: { s: 1 }, book: { s: 0.9 } };
+  function juggleItems(g, J, F, o) {   // pelvis space: the things in the air, on an arc from the near hand over the head to the far hand
+    const items = o.items || ['ringLight', 'trainers', 'notebook', 'laptop'], n = items.length, ph = o.phase || 0;
+    items.forEach((k, i) => {
+      const fn = PROPS[k]; if (!fn) return;
+      const u = ((ph + i / n) % 1 + 1) % 1, x = 176 * Math.cos(PI * u), yy = -150 - 500 * Math.sin(PI * u), it = JUGGLE_ITEMS[k] || { s: 0.6 }, sc = it.s;
+      fn(g, x, yy, Object.assign({}, it, { s: sc, a: (u * 1.6 + i * 0.7) * PI * (i % 2 ? -1 : 1), lw: F.lw * 0.9 * sc, tint: F.tint }));
+    });
+  }
+  Object.assign(POSES, {
+    // busy getting ready: juggling (opts.items: prop names, default ring light, trainers, notebook, laptop; phase moves them round)
+    juggle: o => { const b = 18 * Math.sin(TAU * (o.phase || 0) * 2); return Object.assign({ stance: 'front', expr: 'juggling', sweat: 0.4,
+      armL: { ik: [-172, -110 + b], bend: -1, ul: 1, fl: 0.92, hand: 'open', flip: 1, hrot: -0.5 }, armR: { ik: [172, -110 - b], bend: 1, ul: 1, fl: 0.92, hand: 'open', flip: -1, hrot: 0.5 } },
+      { legL: { a: -0.07, k: 0 }, legR: { a: 0.07, k: 0 } }); },
+    // bracing for a blast: knees in, shoulders up, fists at the chin, eyes squeezed (phase trembles)
+    brace: o => { const tr = o.phase == null ? 0 : 0.012 * Math.sin(TAU * o.phase * 5); return { stance: 'front', ground: true, expr: 'squeeze', shoulders: 16, lean: tr, head: { sink: 20, nod: 0.25, tilt: 0.04 },
+      armL: { ik: [-30, -196], bend: 1, ul: 1, fl: 0.9, hand: 'fist', flip: 1, hrot: 0.3 }, armR: { ik: [30, -192], bend: -1, ul: 1, fl: 0.9, hand: 'fist', flip: -1, hrot: -0.3 },
+      legL: { a: 0.12, k: 0.3, fk: 0.97 }, legR: { a: -0.12, k: -0.3, fk: 0.97 } }; },
+    // the hero pose (Monday you): fists on the hips, feet apart, chest out, chin up; a cape billows
+    strike: o => ({ stance: 'front', ground: true, expr: 'heroic', lean: -0.02, capeWind: 0.75, head: { tilt: -0.04, nod: -0.12 },
+      armL: { ik: [-84, -26], bend: 1, fl: 0.82, hand: 'fist', flip: 1, hrot: -0.9 }, armR: { ik: [84, -26], bend: -1, fl: 0.82, hand: 'fist', flip: -1, hrot: 0.9 },
+      legL: { a: -0.2, k: 0 }, legR: { a: 0.2, k: 0 } }),
+    // springing out of bed: in the air, arms flung up, knees tucked (phase 0..1 = the leap: up, the top at 0.5, down; none = the top)
+    spring: o => { const k = o.phase == null ? 1 : Math.sin(PI * clamp(o.phase, 0, 1)); return { stance: 'front', ground: true, lift: 30 + 120 * k, expr: 'heroic', capeWind: 0.5 + 0.4 * k, head: { tilt: -0.04, nod: -0.2 },
+      armL: { a: -2.55, e: -0.2, hand: 'open', flip: -1, hrot: 0 }, armR: { a: 2.55, e: 0.2, hand: 'open', flip: 1, hrot: 0 },
+      legL: { a: -0.3 - 0.4 * k, k: -0.25 - 0.95 * k, foot: 0.2 }, legR: { a: 0.3 + 0.4 * k, k: 0.25 + 0.95 * k, foot: 0.2 } }; },
+    // one gulp from a tall glass, head back (phase 0..1 empties it)
+    drink: o => { const k = o.phase == null ? 0.4 : clamp(o.phase, 0, 1); return Object.assign({ stance: 'front', expr: 'calm_closed', head: { tilt: -0.14, nod: -0.2 }, armL: STAND_ARML,
+      armR: { hik: [58, 112], bend: 1, ul: 0.95, fl: 0.9, hand: 'hold', flip: -1, hrot: -0.5 }, prop: { k: 'tallGlass', headAt: [36, 92], a: -0.72, s: 0.78, level: 0.92 - 0.8 * k } }, STAND_LEGS); },
+    // writing high on a whiteboard on the facing side, marker in hand (phase circles the hand); anchors.tool = the marker's tip
+    whiteboard: o => { const ph = o.phase || 0, j = [9 * Math.cos(TAU * ph), 7 * Math.sin(TAU * ph * 2)]; return Object.assign({ stance: 'front', torso3q: 0.55, expr: 'concentrate', head: { turn: 0.55, tilt: -0.05, nod: -0.15 },
+      armL: STAND_ARML, armR: { ik: [176 + j[0], -300 + j[1]], bend: 1, ul: 1, fl: 1, hand: 'fist', flip: -1, hrot: 0.2 }, prop: { k: 'marker', hand: 'R', along: 4, align: true, s: 0.85, tipLen: 66 } }, STAND_LEGS); },
+    // mid-step, a hand reaching out flat to touch the top of a front gate (about hip high) on the facing side; anchors.handR = the touch
+    touch_gate: o => Object.assign(POSES.walk({ phase: 0.1, stride: 0.26 }), { expr: 'happy', head: { turn: 0.3, nod: 0.2 },
+      armR: { ik: [214, -104], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -1.35 }, armL: { a: -0.18, e: 0.1, hand: 'relax', hs: 1.1 } }),
+    // a slow, wise nod (phase 0..1 = down and up; none = down)
+    nod: o => { const k = o.phase == null ? 1 : 0.5 - 0.5 * Math.cos(TAU * o.phase); return Object.assign({ stance: 'front', expr: 'calm', head: { nod: 0.55 * k, sink: 10 * k }, armL: STAND_ARML, armR: STAND_ARMR }, STAND_LEGS); },
+    // bending over a bed to tuck a duvet in with both hands, on the facing side
+    tuck: o => ({ stance: 'side', ground: true, lean: 0.42, expr: 'calm', head: { turn: 0.3, nod: 0.45, tilt: 0.1 },
+      armL: { ik: [204, 52], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -0.5 }, armR: { ik: [236, 36], bend: 1, ul: 1, fl: 1, hand: 'flat', flip: -1, hrot: -0.5, z: 'back' },
+      legL: { a: 0.06, k: 0 }, legR: { a: -0.12, k: 0, z: 'back' } }),
+    // arms out wide, open hands: blocking the way (the bodyguard)
+    arms_wide: o => ({ stance: 'front', ground: true, expr: 'firm', armL: { a: -1.68, e: -0.14, hand: 'open', flip: -1 }, armR: { a: 1.68, e: 0.14, hand: 'open', flip: 1 },
+      legL: { a: -0.12, k: 0 }, legR: { a: 0.12, k: 0 } }),
+  });
+  { // the juggled things are drawn with the figure (in its hand layer)
+    const figure1 = figure;
+    figure = function (g, who, opts) {   // eslint-disable-line no-func-assign
+      if (opts && opts.pose === 'juggle' && !opts._juggle) { const user = opts.drawProp, o0 = opts; opts = Object.assign({}, opts, { _juggle: true, drawProp: (g2, J, F) => { juggleItems(g2, J, F, o0); if (user) user(g2, J, F); } }); }
+      return figure1(g, who, opts);
+    };
+  }
+
   // ================================================================ export
   const POV = global.POV || {};
   Object.assign(POV, { W, H, C, LW, INK, rng, hashStr, lerp, clamp, mix, mul, rgba, P, spl, ell, circ, rrect, fs, polyline, tube, stage,

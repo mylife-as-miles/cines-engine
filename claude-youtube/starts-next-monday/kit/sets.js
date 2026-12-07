@@ -8135,6 +8135,564 @@
   }
   SETS.spotCone = (g, x, y, r, k) => { refresh(); spotCone(g, x, y, r, k == null ? 1 : k); };
 
+  // ---------------------------------------------------------------- MUSEUM (Q06 "why you do it")
+  // SETS.museum(g, o): a quiet gallery: warm walls with framed pictures and ceiling track lights, a teal feature wall behind a white plinth
+  // with a tall glass case on it (a figure stands inside: anchor `case`, whose `clip` is the glass rect, for a figure kept inside it), a
+  // brass plaque on the plinth (o.plaque, default 'PERFECT'; false: blank), two velvet rope posts in front, an empty gallery bench at the
+  // front left (anchor bench: the seat), a doorway to the next room at the right (anchors peek1..3 stand in it; door.clip is the opening,
+  // for figures peeking in from the next room). o.glow 0..1 (the case glows gold: a halo behind it here, rays and bright glass edges in
+  // museumFront), o.spot {x, y, k, r} and o.dim 0..1 as in arrivalsHall, o.time. Figure scale at floor y: s = (y - 420) / 580.
+  // SETS.museumFront(g, o): the case's glass (edges, rails, two sheen bands kept clear of a face) and its glow: draw it after the figure
+  // in the case (pass the same o.glow).
+  const MU = { FY: 720, HY: 420, wall: '#F4E5CF', wallSh: '#E6CFB1', feat: '#3F8B98', featLit: '#5AA3AD', floor: '#DDAE7E', floorLine: '#C6966A',
+    glass: { x0: 806, x1: 1114, top: 96, bot: 592 }, plinth: { x0: 776, x1: 1144, top: 606, bot: 772 }, door: { x0: 1612, x1: 1846, top: 288 },
+    bench: { x0: 130, x1: 630, seat: 846, front: 868, bot: 958 } };
+  const muS = (y) => (y - MU.HY) / 580;
+  function muArt(g, kind, x, y, w, h) {
+    clipDo(g, () => rectP(g, x, y, w, h), () => {
+      if (kind === 'hills') {
+        rectP(g, x, y, w, h); paint(g, '#FCD9A6', 0);
+        ellP(g, x + w * 0.68, y + h * 0.36, w * 0.12, w * 0.12); paint(g, '#F08A3E', 0);
+        g.beginPath(); g.moveTo(x, y + h * 0.7); g.quadraticCurveTo(x + w * 0.3, y + h * 0.4, x + w * 0.62, y + h * 0.72); g.quadraticCurveTo(x + w * 0.85, y + h * 0.56, x + w, y + h * 0.64); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fillStyle = '#7FC4C9'; g.fill();
+        g.beginPath(); g.moveTo(x, y + h * 0.86); g.quadraticCurveTo(x + w * 0.5, y + h * 0.66, x + w, y + h * 0.84); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.closePath(); g.fillStyle = '#3A8594'; g.fill();
+      } else if (kind === 'still') {
+        rectP(g, x, y, w, h); paint(g, '#E3F2F1', 0); rectP(g, x, y + h * 0.76, w, h * 0.24); paint(g, '#E9C99D', 0);
+        shape(g, () => { g.beginPath(); g.moveTo(x + w * 0.36, y + h * 0.4); g.lineTo(x + w * 0.64, y + h * 0.4); g.quadraticCurveTo(x + w * 0.84, y + h * 0.62, x + w * 0.62, y + h * 0.82); g.lineTo(x + w * 0.38, y + h * 0.82); g.quadraticCurveTo(x + w * 0.16, y + h * 0.62, x + w * 0.36, y + h * 0.4); g.closePath(); }, '#3A8594', LW.detail);
+        ellP(g, x + w * 0.5, y + h * 0.27, w * 0.15, w * 0.15); paint(g, '#E5534B', LW.detail);
+      } else if (kind === 'blocks') {
+        rectP(g, x, y, w, h); paint(g, '#F6E3C5', 0);
+        for (const [a, c, d, e, col] of [[0.1, 0.08, 0.8, 0.38, '#E37F78'], [0.1, 0.52, 0.8, 0.16, '#F4BF54'], [0.1, 0.74, 0.8, 0.18, '#3A8594']]) { rrP(g, x + w * a, y + h * c, w * d, h * e, 6); g.fillStyle = col; g.fill(); }
+      } else {
+        rectP(g, x, y, w, h); paint(g, '#FFF3DC', 0);
+        g.beginPath(); for (let i = 0; i <= 60; i++) { const a = i * 0.32, r = 4 + i * Math.min(w, h) * 0.0075; g.lineTo(x + w / 2 + Math.cos(a) * r, y + h / 2 + Math.sin(a) * r); } g.lineWidth = 7; g.strokeStyle = '#F08A3E'; g.stroke();
+      }
+    });
+  }
+  function muFrame(g, x, y, w, h, kind, col, label) {
+    softFill(g, 8, 'rgba(90,50,20,0.22)', () => rectP(g, x + 8, y + 12, w, h));
+    const t = 18;
+    shape(g, () => rectP(g, x, y, w, h), col, LW.small, dark(col, 0.82), () => polyP(g, [x + w, y, x + w, y + h, x, y + h, x + t, y + h - t, x + w - t, y + h - t, x + w - t, y + t]));
+    muArt(g, kind, x + t, y + t, w - 2 * t, h - 2 * t);
+    rectP(g, x + t, y + t, w - 2 * t, h - 2 * t); paint(g, null, LW.detail);
+    if (label) { shape(g, () => rectP(g, x + w + 16, y + h - 64, 56, 40), '#FFFDF6', 2.4); for (let i = 0; i < 3; i++) line(g, x + w + 24, y + h - 54 + i * 10, x + w + 24 + (i === 2 ? 22 : 40), y + h - 54 + i * 10, 2.4, 'rgba(60,50,40,0.45)'); }
+  }
+  function muBack(g) {
+    const FY = MU.FY, D = MU.door;
+    rectP(g, 0, 0, W, FY); paint(g, MU.wall, 0);
+    // the teal feature wall behind the case, lit from above
+    rectP(g, 600, 0, 720, FY); paint(g, MU.feat, 0);
+    softFill(g, 40, rgba(MU.featLit, 0.9), () => ellP(g, 960, 300, 300, 330));
+    line(g, 600, 0, 600, FY, LW.small); line(g, 1320, 0, 1320, FY, LW.small);
+    planks(g, FY, MU.floor, MU.floorLine);
+    softFill(g, 24, 'rgba(255,240,214,0.35)', () => polyP(g, [740, FY + 6, 1180, FY + 6, 1300, H, 620, H]));
+    // pictures, track lights and their washes
+    muFrame(g, 70, 180, 300, 230, 'hills', '#D9A441', true);
+    muFrame(g, 456, 216, 120, 166, 'still', '#6B4A3A', false);
+    muFrame(g, 1360, 172, 196, 256, 'blocks', '#FFFDF6', false);
+    for (const [cx, cy, rx, ry] of [[220, 300, 210, 190], [1458, 300, 150, 190]]) softFill(g, 36, 'rgba(255,244,220,0.32)', () => ellP(g, cx, cy, rx, ry), 'screen');
+    // the doorway to the next room
+    clipDo(g, () => rectP(g, D.x0, D.top, D.x1 - D.x0, FY - D.top), () => {
+      rectP(g, D.x0, D.top, D.x1 - D.x0, FY - D.top); paint(g, '#FBF0DE', 0);
+      rectP(g, D.x0, 640, D.x1 - D.x0, FY - 640); paint(g, '#E8C196', 0); line(g, D.x0, 640, D.x1, 640, 3, 'rgba(60,40,20,0.4)');
+      shape(g, () => rectP(g, D.x0 + 120, 388, 160, 124), '#6B4A3A', LW.detail); rectP(g, D.x0 + 134, 402, 132, 96); paint(g, '#9DCFC6', 0);
+      softFill(g, 20, 'rgba(255,255,255,0.55)', () => ellP(g, (D.x0 + D.x1) / 2, D.top + 80, 120, 90));
+      polyP(g, [D.x0, D.top, D.x0 + 20, D.top + 16, D.x0 + 20, 646, D.x0, FY]); paint(g, '#E2C9A6', 0);
+    });
+    g.beginPath(); g.rect(D.x0 - 22, D.top - 22, D.x1 - D.x0 + 44, FY - D.top + 22); g.rect(D.x0, D.top, D.x1 - D.x0, FY - D.top + 2); g.fillStyle = '#FFFDF6'; g.fill('evenodd'); g.lineWidth = LW.small; g.strokeStyle = INK; g.stroke();
+    // skirting, the top shade, the floor line, the track
+    rectP(g, 0, FY - 22, D.x0 - 22, 22); paint(g, '#2F4F5E', LW.detail); rectP(g, D.x1 + 22, FY - 22, W - D.x1, 22); paint(g, '#2F4F5E', LW.detail);
+    wallBand(g, MU.wall, MU.wallSh, [0, 0, W, FY], [-20, 110, 600, 30, 1300, 30, W + 20, 110]);
+    line(g, 0, FY, D.x0 - 22, FY, LW.arch); line(g, D.x1 + 22, FY, W, FY, LW.arch);
+    line(g, 130, 30, 1790, 30, 12, INK); line(g, 130, 30, 1790, 30, 6, '#4A4C55');
+    for (const [x, a] of [[250, 0.35], [860, 0.22], [1060, -0.22], [1480, -0.3]]) {
+      g.save(); g.translate(x, 34); g.rotate(a); shape(g, () => rrP(g, -15, 0, 30, 48, 8), '#4A4C55', LW.detail); ellP(g, 0, 49, 15, 5); paint(g, '#FFF4D2', LW.detail); g.restore();
+    }
+  }
+  function muBench(g) {
+    const B = MU.bench, legC = '#6B4A3A', legSh = '#57392C';
+    softEll(g, (B.x0 + B.x1) / 2, B.bot + 2, (B.x1 - B.x0) * 0.56, 16, 'rgba(90,50,20,0.3)');
+    for (const lx of [B.x0 + 64, B.x1 - 64]) shape(g, () => polyP(g, [lx - 9, B.front + 20, lx + 9, B.front + 20, lx + 7, B.bot - 26, lx - 7, B.bot - 26]), legSh, LW.small);
+    for (const lx of [B.x0 + 30, B.x1 - 30]) shape(g, () => polyP(g, [lx - 12, B.front + 30, lx + 12, B.front + 30, lx + 9, B.bot, lx - 9, B.bot]), legC, LW.small, legSh, () => rectP(g, lx + 2, B.front, 12, 200));
+    shape(g, () => polyP(g, [B.x0 + 18, B.seat, B.x1 - 18, B.seat, B.x1, B.front, B.x0, B.front]), '#5AA3AD', LW.small);
+    shape(g, () => rrP(g, B.x0, B.front, B.x1 - B.x0, 40, [0, 0, 12, 12]), X.teal, LW.small, '#2F7280', () => rectP(g, B.x0, B.front + 26, B.x1 - B.x0, 20));
+    for (let i = 1; i < 6; i++) { ellP(g, B.x0 + (B.x1 - B.x0) * i / 6, B.front + 18, 4, 4); paint(g, '#2F7280', 0); }
+  }
+  function muPlinthCase(g, o) {
+    const P = MU.plinth, G = MU.glass;
+    softEll(g, 960, P.bot + 4, 250, 20, 'rgba(60,40,30,0.32)');
+    shape(g, () => rectP(g, P.x0, P.top, P.x1 - P.x0, P.bot - P.top), '#FFF8EC', LW.big, '#EBDDC6', () => rectP(g, P.x1 - 64, P.top, 64, P.bot - P.top));
+    shape(g, () => rectP(g, P.x0 - 8, P.bot - 22, P.x1 - P.x0 + 16, 22), '#EBDDC6', LW.small);
+    shape(g, () => polyP(g, [P.x0 + 14, P.top - 18, P.x1 - 14, P.top - 18, P.x1, P.top, P.x0, P.top]), '#FFFFFF', LW.small);
+    if (o.plaque !== false) {
+      const text = o.plaque == null ? 'PERFECT' : String(o.plaque), py = P.top + 66;
+      shape(g, () => rrP(g, 960 - 150, py - 40, 300, 80, 8), NM.brass, LW.small, NM.brassSh, () => rectP(g, 960 - 150, py + 20, 300, 24));
+      for (const sx of [-1, 1]) { ellP(g, 960 + sx * 136, py, 4, 4); paint(g, '#8A6420', 0); }
+      const px = fitFont(g, text, 1000, 62, 250, 30); spaced(g, 2); ycText(g, text, 961, py + 2, px, 1000, '#5A3E12'); spaced(g, 0);
+    }
+    // the case behind the figure: the glass's tint and the light from the lid, the deck, the lid, the back edges
+    rectP(g, G.x0, G.top, G.x1 - G.x0, G.bot - G.top); g.fillStyle = 'rgba(225,248,246,0.14)'; g.fill();
+    softFill(g, 16, 'rgba(255,250,230,0.3)', () => polyP(g, [G.x0 + 40, G.top, G.x1 - 40, G.top, G.x1 - 10, G.bot - 60, G.x0 + 10, G.bot - 60]), 'screen');
+    g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(G.x0 + 20, G.bot - 14); g.lineTo(G.x0 + 20, G.top + 14); g.lineTo(G.x1 - 20, G.top + 14); g.lineTo(G.x1 - 20, G.bot - 14); g.stroke();
+    shape(g, () => rectP(g, G.x0 - 6, G.bot - 6, G.x1 - G.x0 + 12, 14), '#EFE6D6', LW.detail);
+    shape(g, () => rectP(g, G.x0 - 18, G.top - 36, G.x1 - G.x0 + 36, 36), NM.navy, LW.small, NM.navySh, () => rectP(g, G.x0 - 18, G.top - 12, G.x1 - G.x0 + 36, 12));
+    // the rope posts in front of the plinth
+    ahRope(g, 704, 880, 1216, 880, muS); ahPost(g, 704, 880, muS(880)); ahPost(g, 1216, 880, muS(880));
+  }
+  function muGlass(g, glow, time) {
+    const G = MU.glass, w = G.x1 - G.x0, h = G.bot - G.top;
+    if (glow > 0) {
+      g.save(); g.lineCap = 'round';
+      for (let i = 0; i < 14; i++) {
+        const a = -Math.PI / 2 + (i - 6.5) * 0.24, L = (40 + 26 * Math.sin(time * 3 + i * 1.7)) * glow, cx = 960, cy = 340, rx = w / 2 + 30, ry = h / 2 + 50;
+        const x0 = cx + Math.cos(a) * rx, y0 = cy + Math.sin(a) * ry; if (Math.abs(Math.cos(a)) < 0.2 && y0 > G.top - 40) continue;
+        line(g, x0, y0, x0 + Math.cos(a) * L, y0 + Math.sin(a) * L, 7, 'rgba(255,214,110,' + (0.85 * glow).toFixed(3) + ')');
+      }
+      for (const sd of [-1, 1]) { line(g, 960 + sd * (w / 2 + 52), 260, 960 + sd * (w / 2 + 52 + 50 * glow), 230, 7, 'rgba(255,214,110,' + (0.85 * glow).toFixed(3) + ')'); line(g, 960 + sd * (w / 2 + 52), 380, 960 + sd * (w / 2 + 52 + 56 * glow), 380, 7, 'rgba(255,214,110,' + (0.85 * glow).toFixed(3) + ')'); }
+      g.restore();
+    }
+    clipDo(g, () => rectP(g, G.x0, G.top, w, h), () => {
+      g.fillStyle = 'rgba(210,240,240,0.08)'; g.fillRect(G.x0, G.top, w, h);
+      const band = (x, y, len, wd) => { polyP(g, [x, y, x + wd, y + wd * 0.2, x + wd + len, y + wd * 0.2 - len, x + len, y - len]); g.fill(); };
+      g.fillStyle = 'rgba(255,255,255,0.36)'; band(G.x0 - 20, G.bot - 30, 200, 44); band(G.x0 + 60, G.bot + 10, 120, 16); band(G.x1 - 100, G.top + 110, 140, 32); band(G.x1 - 46, G.top + 150, 80, 12);
+      if (glow > 0) { g.fillStyle = 'rgba(255,226,150,' + (0.18 * glow).toFixed(3) + ')'; g.fillRect(G.x0, G.top, w, h); }
+    });
+    const edge = glow > 0 ? mix('#DDEFEF', '#FFE08A', glow) : '#DDEFEF';
+    for (const x of [G.x0, G.x1]) { line(g, x, G.top, x, G.bot + 2, 10, INK); line(g, x, G.top, x, G.bot + 2, 5, edge); }
+    shape(g, () => rectP(g, G.x0 - 6, G.bot - 4, w + 12, 16), '#C9D3D6', LW.detail);
+    line(g, G.x0, G.top + 2, G.x1, G.top + 2, LW.detail);
+  }
+  function muAnchors() {
+    const G = MU.glass, D = MU.door, FY = MU.FY, sd = muS(FY);
+    return {
+      case: { x: 960, y: G.bot - 2, s: 0.55, clip: { x: G.x0, y: G.top, w: G.x1 - G.x0, h: G.bot - G.top + 8 } },
+      plinth: { x: 960, y: MU.plinth.top - 9, s: 0.55 }, plaque: { x: 960, y: MU.plinth.top + 66, s: 1 },
+      bench: { x: 380, y: MU.bench.seat + 8, s: muS(MU.bench.bot) }, benchFront: { x: 380, y: 1012, s: muS(1012) },
+      door: { x: (D.x0 + D.x1) / 2, y: FY, s: sd, clip: { x: D.x0, y: D.top, w: D.x1 - D.x0, h: FY - D.top } },
+      peek1: { x: D.x0 + 48, y: FY, s: sd }, peek2: { x: (D.x0 + D.x1) / 2, y: FY - 3, s: sd * 0.99 }, peek3: { x: D.x1 - 48, y: FY - 6, s: sd * 0.98 },
+      left: { x: 330, y: 1000, s: muS(1000) }, center: { x: 960, y: 1000, s: muS(1000) }, right: { x: 1540, y: 1000, s: muS(1000) }, front: { x: 960, y: 920, s: muS(920) },
+      frameL: { x: 220, y: 295, s: 1 }, frameR: { x: 1458, y: 300, s: 1 }, wall: { x: 1460, y: 560, s: 1 },
+    };
+  }
+  SETS.museum = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam), glow = clamp(o.glow || 0), time = o.time || 0;
+    blit(g, xf, layer('museum|back', devRes(g, xf), (lg) => muBack(lg)));
+    if (glow > 0) live(g, xf, (g2) => { softEll(g2, 960, 340, 330 + 30 * glow, 380 + 30 * glow, 'rgba(255,214,120,' + (0.65 * glow).toFixed(3) + ')'); });
+    blit(g, xf, layer('museum|mid|' + (o.plaque === false ? '-' : (o.plaque == null ? '' : String(o.plaque))), devRes(g, xf), (lg) => { muBench(lg); muPlinthCase(lg, o); }));
+    const dim = clamp(o.dim || 0), sp = o.spot;
+    if (dim > 0 || (sp && sp.k > 0)) live(g, xf, (g2) => {
+      if (dim > 0) { g2.save(); g2.fillStyle = 'rgba(40,24,40,' + (0.55 * dim).toFixed(3) + ')'; g2.beginPath(); g2.rect(0, 0, W, H); if (sp && sp.k > 0) { const sy = sp.y || 1000; conePath(g2, sp.x == null ? 960 : sp.x, sy, (sp.r || 230) * muS(sy), true); } g2.fill('evenodd'); g2.restore(); }
+      if (sp && sp.k > 0) spotCone(g2, sp.x == null ? 960 : sp.x, sp.y || 1000, (sp.r || 230) * muS(sp.y || 1000), clamp(sp.k));
+    });
+    return result(xf, muAnchors(), 1000, MU.FY, { tint: dim > 0.3 ? mix('#FFFFFF', '#9A8AA8', dim) : null, glow, time });
+  };
+  SETS.museumFront = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam);
+    live(g, xf, (g2) => muGlass(g2, clamp(o.glow || 0), o.time || 0));
+    return result(xf, muAnchors(), 1000, MU.FY);
+  };
+
+  // ---------------------------------------------------------------- DESK (Q07: the desk corner at home)
+  // SETS.desk(g, o): a desk corner in your flat (the living room's colours): o.tod 'night' (default: the room dark, the desk lamp lit with a
+  // warm pool) | 'evening'. A window with curtains at the left, a shelf with books, the desk (an anglepoise lamp, a pen pot, a mug), a
+  // wooden chair at the desk's right end (the sitter faces left, as in `office`: anchor seat), the front door at the right with a doormat
+  // (anchor shoes). o.notebook 'open' | 'shut' | false (default: none, for the engine's own prop), o.sentence (a line written on its left
+  // page), o.lines 0..1 (scribbles); o.shoes 0..1 (a pair of teal trainers set down on the mat). Anchors: seat (the hips, sitter faces
+  // left), stand (beside the desk), desk, notebook, lamp, window, door (standing at the door), shoes (on the mat), left, center, right.
+  // Figure scale at floor y: s = (y - 400) / 565. SETS.deskFront(g, o): o.parts ['desk'] draws the desk and what is on it again, over a
+  // sitter's knees (with the same o.notebook).
+  const DK = { FY: 792, x0: 500, x1: 1010, ty: 610, th: 28, door: { x0: 1440, x1: 1720, top: 196 } };
+  const dkS = (y) => (y - 400) / 565;
+  function dkPal(tod) { return LIV_PAL[tod === 'evening' ? 'evening' : 'night']; }
+  function dkDesk(g, P, tod, mask) {
+    const { x0, x1, ty, th } = DK, wood = P.tableTop, woodSh = P.table, legC = P.tableSh;
+    if (!mask) softEll(g, (x0 + x1) / 2, 934, (x1 - x0) * 0.58, 20, rgba(P.floorSh, 0.8));
+    // back legs, the drawer unit, the front leg, the top
+    shape(g, () => rectP(g, x1 - 52, ty + th, 16, 830 - ty - th), dark(legC, 0.85), LW.small);
+    shape(g, () => rectP(g, x0 + 18, ty + th, 190, 930 - ty - th), wood, LW.big, woodSh, () => rectP(g, x0 + 160, ty + th, 48, 930 - ty - th));
+    for (const [yy, hh] of [[ty + th + 18, 120], [ty + th + 152, 120]]) { rrP(g, x0 + 34, yy, 140, hh, 6); paint(g, null, LW.detail); shape(g, () => rrP(g, x0 + 80, yy + hh / 2 - 6, 48, 12, 6), legC, LW.detail); }
+    shape(g, () => polyP(g, [x1 - 34, ty + th, x1 - 12, ty + th, x1 - 14, 930, x1 - 36, 930]), legC, LW.small, dark(legC, 0.85), () => rectP(g, x1 - 24, ty + th, 12, 330));
+    shape(g, () => rectP(g, x0 + 208, ty + th, x1 - x0 - 230, 20), woodSh, LW.small);
+    shape(g, () => polyP(g, [x0 + 10, ty - 14, x1 - 10, ty - 14, x1, ty, x0, ty]), mix(wood, '#FFFFFF', 0.12), LW.small);
+    shape(g, () => rrP(g, x0, ty, x1 - x0, th, [0, 0, 6, 6]), wood, LW.big, woodSh, () => rectP(g, x0, ty + th * 0.55, x1 - x0, th));
+    // a pen pot and a mug
+    shape(g, () => rrP(g, 640, ty - 74, 44, 66, [4, 4, 8, 8]), X.teal, LW.small, '#2F7280', () => rectP(g, 670, ty - 74, 14, 66));
+    for (const [dx, h2, c] of [[-10, 40, NM.orange], [4, 56, '#F4BF54'], [14, 34, '#E5534B']]) { line(g, 662 + dx, ty - 74, 662 + dx * 1.6, ty - 74 - h2, 8 + 2 * LW.detail, INK); line(g, 662 + dx, ty - 74, 662 + dx * 1.6, ty - 74 - h2, 8, c); }
+    shape(g, () => rrP(g, 940, ty - 62, 52, 56, [4, 4, 12, 12]), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, 976, ty - 62, 16, 56));
+    g.beginPath(); g.arc(994, ty - 36, 15, -1.3, 1.3); g.lineWidth = 7 + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = 7; g.strokeStyle = '#FFF8EC'; g.stroke();
+    // the anglepoise lamp: base, two arms, a cone head tipped at the desk
+    const lit = tod !== 'evening', bx = 566, by = ty - 6, ex = 548, ey = 448, hx = 650, hy = 404;
+    shape(g, () => ellP(g, bx, by - 4, 42, 11), X.teal, LW.small, '#2F7280', () => rectP(g, bx - 44, by - 2, 88, 12));
+    g.beginPath(); g.moveTo(bx, by - 10); g.lineTo(ex, ey); g.lineTo(hx, hy); g.lineWidth = 10 + LW.small * 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 10; g.strokeStyle = X.teal; g.stroke();
+    ellP(g, ex, ey, 10, 10); paint(g, X.teal, LW.detail);
+    if (lit && !mask) softFill(g, 22, 'rgba(255,214,140,0.55)', () => polyP(g, [hx + 10, hy + 30, hx + 70, hy + 6, 1000, ty - 10, 640, ty - 4]), 'screen');
+    g.save(); g.translate(hx, hy); g.rotate(-0.9);
+    shape(g, () => polyP(g, [-16, -12, 16, -12, 52, 66, -52, 66]), X.teal, LW.small, '#2F7280', () => polyP(g, [4, -12, 16, -12, 52, 66, 20, 66]));
+    ellP(g, 0, 66, 52, 13); paint(g, lit ? '#FFF1C2' : '#D9E6E4', LW.small);
+    g.restore();
+    ellP(g, hx, hy - 2, 11, 11); paint(g, X.teal, LW.detail);
+  }
+  function dkStatic(g, o) {
+    const tod = o.tod === 'evening' ? 'evening' : 'night', P = dkPal(tod), FY = DK.FY, D = DK.door;
+    rectP(g, 0, 0, W, FY); paint(g, P.wall, 0);
+    planks(g, FY, P.floor, P.floorSh);
+    // window and curtains
+    windowBox(g, 96, 150, 320, 390, { frame: P.winFrame, sky: tod === 'evening' ? 'evening' : 'night', seed: 9, ink: '#5E3A2A', t: 22, mull: 18 });
+    curtain(g, 0, 112, 104, 470, P, false); curtain(g, 410, 112, 104, 470, P, true);
+    shape(g, () => rrP(g, -20, 104, 560, 12, 6), P.rod, LW.detail);
+    // the shelf with books and a little plant
+    for (const bx of [600, 920]) shape(g, () => polyP(g, [bx - 8, 352, bx + 8, 352, bx + 8, 392, bx - 8, 372]), P.tableSh, LW.detail);
+    const books = [[628, 26, 110, '#E5534B'], [656, 22, 96, X.teal], [680, 30, 118, '#F4BF54'], [712, 24, 100, '#7FC4C9'], [738, 28, 108, NM.orange]];
+    for (const [x, w, h, c] of books) shape(g, () => rectP(g, x, 340 - h, w, h), c, LW.detail, dark(c, 0.86), () => rectP(g, x + w * 0.6, 340 - h, w * 0.4, h));
+    g.save(); g.translate(790, 340); g.rotate(-0.32); shape(g, () => rectP(g, 0, -92, 24, 92), '#B7A9C9', LW.detail); g.restore();
+    plant(g, 880, 340, 0.9, { kind: 'small', pot: X.terracotta, potSh: X.terracottaSh });
+    shape(g, () => rectP(g, 580, 340, 360, 16), P.tableTop, LW.small, P.table, () => rectP(g, 580, 349, 360, 7));
+    // the front door, its frame, a light switch, a coat hook with a scarf, the mat
+    shape(g, () => rectP(g, D.x0 - 30, D.top - 30, D.x1 - D.x0 + 60, FY - D.top + 32), P.frame, LW.small, dark(P.frame, 0.9), () => rectP(g, D.x0 - 30, D.top - 30, D.x1 - D.x0 + 60, 14));
+    shape(g, () => rectP(g, D.x0, D.top, D.x1 - D.x0, FY - D.top + 2), P.door, LW.small, P.doorSh, () => rectP(g, D.x1 - 40, D.top, 40, FY - D.top));
+    for (const [yy, hh] of [[D.top + 40, 210], [D.top + 290, 250]]) { rrP(g, D.x0 + 40, yy, D.x1 - D.x0 - 90, hh, 8); paint(g, null, LW.detail); }
+    shape(g, () => rrP(g, D.x0 + 22, 480, 18, 70, 6), '#C9B07A', LW.detail); shape(g, () => rrP(g, D.x0 + 22, 500, 56, 14, 7), '#D9C38E', LW.detail);
+    shape(g, () => rrP(g, 1360, 470, 34, 52, 6), '#FFF8EC', LW.detail); line(g, 1377, 484, 1377, 506, 4);
+    shape(g, () => rrP(g, 1786, 318, 26, 16, 5), '#C9B07A', LW.detail);
+    shape(g, () => { g.beginPath(); g.moveTo(1790, 330); g.quadraticCurveTo(1760, 420, 1772, 560); g.lineTo(1806, 560); g.quadraticCurveTo(1800, 440, 1812, 330); g.closePath(); }, NM.orange, LW.small, NM.orangeSh, () => rectP(g, 1792, 330, 20, 240));
+    for (const yy of [548, 556]) line(g, 1772, yy, 1806, yy, 3, '#FFF8EC');
+    rectP(g, 0, FY - 18, D.x0 - 30, 18); paint(g, P.base, LW.detail); rectP(g, D.x1 + 30, FY - 18, W, 18); paint(g, P.base, LW.detail);
+    wallBand(g, P.wall, P.wallSh, [0, 0, W, FY], [-20, 120, 600, 40, 1300, 40, W + 20, 120]);
+    line(g, 0, FY, W, FY, LW.arch);
+    shape(g, () => polyP(g, [D.x0 + 10, FY + 10, D.x1 - 10, FY + 10, D.x1 + 14, FY + 62, D.x0 - 14, FY + 62]), '#B98C64', LW.small, '#A57A54', () => polyP(g, [D.x0 - 14, FY + 50, D.x1 + 14, FY + 50, D.x1 + 14, FY + 62, D.x0 - 14, FY + 62]));
+    polyP(g, [D.x0 + 26, FY + 18, D.x1 - 26, FY + 18, D.x1 - 6, FY + 50, D.x0 + 6, FY + 50]); paint(g, null, 2.4, 'rgba(60,40,20,0.45)');
+    // the chair at the desk's right end (back on the right: the sitter faces left), then the desk
+    floorShadow(g, 1100, 966, 110, 14, P.floorSh, 4);
+    chair(g, 1100, 965, 1, 'side', -1, '#3A8594', '#2F7280', NM.orange);
+    dkDesk(g, P, tod);
+    if (tod === 'night') {
+      // grade the room cool and dark around a warm pool at the lamp, then let the window and the lamp's light through again
+      const lx = 760, ly = 560;
+      overlay(g, 'multiply', () => { const gr = g.createRadialGradient(lx, ly, 60, lx, ly, 1200); gr.addColorStop(0, '#FFF0D8'); gr.addColorStop(0.3, '#C9AEBB'); gr.addColorStop(0.65, '#8E86AC'); gr.addColorStop(1, '#6C6A98'); g.fillStyle = gr; g.fillRect(0, 0, W, H); });
+      softFill(g, 40, 'rgba(255,200,120,0.35)', () => ellP(g, 800, 610, 360, 180), 'screen');
+      softFill(g, 14, 'rgba(255,226,160,0.4)', () => ellP(g, 820, 600, 200, 26), 'screen');
+    }
+  }
+  function dkNotebook(g, o) {
+    if (!o.notebook) return;
+    if (o.notebook === 'shut') notebookProp(g, 840, DK.ty - 2, 0.5, { kind: 'new', stand: false });
+    else notebookProp(g, 840, DK.ty - 4, 0.62, { open: true, text: o.sentence, lines: o.lines, kind: o.notebookKind });
+  }
+  function dkShoes(g, k) {
+    if (!(k > 0)) return; const e = easeOutBack(clamp(k)), y = DK.FY + 40, s = dkS(y) * 0.8;
+    g.save(); g.globalAlpha *= clamp(k * 4); g.translate(1580, y - (1 - e) * 60); g.scale(s, s);
+    for (const sd of [-1, 1]) {
+      g.save(); g.translate(sd * 46, 0); g.scale(sd, 1);
+      shape(g, () => { g.beginPath(); g.moveTo(-34, 0); g.lineTo(-34, -40); g.quadraticCurveTo(-30, -62, -6, -64); g.lineTo(12, -64); g.quadraticCurveTo(22, -40, 46, -30); g.quadraticCurveTo(64, -24, 64, -6); g.lineTo(64, 0); g.closePath(); }, X.teal, LW.small, '#2F7280', () => rectP(g, -34, -20, 100, 12));
+      shape(g, () => rrP(g, -38, -8, 106, 14, 7), '#FFFFFF', LW.small);
+      for (let i = 0; i < 3; i++) line(g, 10 + i * 10, -54 + i * 8, 22 + i * 10, -58 + i * 8, 3, '#FFFFFF');
+      g.restore();
+    }
+    g.restore();
+  }
+  function dkAnchors() {
+    const D = DK.door;
+    return {
+      seat: { x: 1100, y: 760, s: 1 }, stand: { x: 1200, y: 980, s: dkS(980) }, desk: { x: 780, y: DK.ty, s: 1 }, notebook: { x: 840, y: DK.ty - 2, s: 1 },
+      lamp: { x: 650, y: 404, s: 1 }, window: { x: 256, y: 345, s: 1 }, door: { x: (D.x0 + D.x1) / 2, y: DK.FY + 10, s: dkS(DK.FY + 10) },
+      shoes: { x: 1580, y: DK.FY + 40, s: dkS(DK.FY + 40) }, left: { x: 300, y: 990, s: dkS(990) }, center: { x: 960, y: 990, s: dkS(990) }, right: { x: 1560, y: 1000, s: dkS(1000) },
+    };
+  }
+  SETS.desk = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam), tod = o.tod === 'evening' ? 'evening' : 'night';
+    blit(g, xf, layer('desk|' + tod, devRes(g, xf), (lg) => dkStatic(lg, o)));
+    if (o.notebook || o.shoes > 0) live(g, xf, (g2) => { dkNotebook(g2, o); dkShoes(g2, o.shoes === true ? 1 : o.shoes); });
+    return result(xf, dkAnchors(), 990, DK.FY, { tint: tod === 'night' ? '#B2A6C8' : dkPal(tod).tint });
+  };
+  SETS.deskFront = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam), tod = o.tod === 'evening' ? 'evening' : 'night';
+    if ((o.parts || []).includes('desk')) {
+      // the whole room drawn (so the night grade matches), then kept only where the desk and its things are
+      blit(g, xf, layer('deskFront|' + tod, devRes(g, xf), (lg) => {
+        dkStatic(lg, Object.assign({}, o, { tod }));
+        const M = lg.getTransform(), mc = mkCanvas(lg.canvas.width, lg.canvas.height), mg = mc.getContext('2d');
+        mg.setTransform(M); mg.lineJoin = 'round'; mg.lineCap = 'round'; dkDesk(mg, dkPal(tod), tod, true);
+        lg.save(); lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalCompositeOperation = 'destination-in'; lg.drawImage(mc, 0, 0); lg.restore();
+      }), null, { x: 480, y: 330, w: 560, h: 640 });
+      if (o.notebook) live(g, xf, (g2) => dkNotebook(g2, o));
+    }
+    return result(xf, dkAnchors(), 990, DK.FY);
+  };
+
+  // ---------------------------------------------------------------- the week calendar (the living room's wall slot, and SETS.weekCalendar)
+  // weekCal(g, x, y, w, h, o): a spiral-bound week planner, top left at (x, y): a red header, MON..SUN in a 2 x 4 grid. o.ring 'TUE' (a
+  // day ringed in dark marker), o.mark (default 'MON') with o.circle 0..1 (circled in red marker, drawn on), o.glow 0..1 (its square glows
+  // gold), o.rays 0..1 (little rays burst round it), o.today 'TUE' (TODAY under that day's name), o.strike 'MON' (struck through), o.time.
+  // Returns the cells {MON: {x, y, w, h}, ...} (centres).
+  const WEEK = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+  function ellPts(cx, cy, rx, ry, a0, turns, wob, seed) { const r = rng(seed || 3), pts = []; const n = 40; for (let i = 0; i <= n; i++) { const a = a0 + turns * TAU * i / n, k = 1 + (r() - 0.5) * wob + 0.06 * i / n; pts.push(cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k); } return pts; }
+  function weekCal(g, x, y, w, h, o) {
+    o = o || {}; const time = o.time || 0, head = h * 0.16, pad = w * 0.05, cw = (w - pad * 3) / 2, ch = (h - head - pad * 5) / 4, cells = {}, mark = o.mark || 'MON', u = w / 272;
+    softFill(g, 6 * u, 'rgba(70,32,16,0.25)', () => rrP(g, x + 8 * u, y + 12 * u, w, h, 12 * u));
+    shape(g, () => rrP(g, x, y, w, h, 12 * u), '#FFFDF6', LW.small, '#F1E6D2', () => rectP(g, x, y + h * 0.88, w, h * 0.12));
+    clipDo(g, () => rrP(g, x, y, w, h, 12 * u), () => { rectP(g, x, y, w, head); paint(g, NM.red, 0); rectP(g, x, y + head - 8 * u, w, 8 * u); paint(g, NM.redSh, 0); });
+    rrP(g, x, y, w, h, 12 * u); paint(g, null, LW.small); line(g, x, y + head, x + w, y + head, LW.detail);
+    for (let i = 0; i < 6; i++) { const rx = x + w * (0.14 + i * 0.144); g.beginPath(); g.ellipse(rx, y + 4 * u, 6 * u, 13 * u, 0, Math.PI * 0.9, Math.PI * 2.1); g.lineWidth = 4 * u + 2; g.strokeStyle = INK; g.stroke(); g.lineWidth = 4 * u; g.strokeStyle = '#C9CED3'; g.stroke(); }
+    WEEK.concat(['']).forEach((d, i) => {
+      const c = i % 2, r = Math.floor(i / 2), cx0 = x + pad + c * (cw + pad), cy0 = y + head + pad + r * (ch + pad), gl = d === mark ? clamp(o.glow || 0) : 0;
+      cells[d || 'blank'] = { x: cx0 + cw / 2, y: cy0 + ch / 2, w: cw, h: ch };
+      if (gl > 0) softEll(g, cx0 + cw / 2, cy0 + ch / 2, cw * 0.9, ch * 1.1, 'rgba(255,214,110,' + (0.8 * gl).toFixed(3) + ')');
+      rrP(g, cx0, cy0, cw, ch, 8 * u); paint(g, gl > 0 ? mix('#F3ECDD', '#FFE08A', gl) : (d ? '#F3ECDD' : '#ECE3D2'), LW.detail);
+      if (!d) return;
+      const px = Math.min(ch * 0.52, cw * 0.25), td = o.today === d;
+      if (td) { rrP(g, cx0 + 4 * u, cy0 + 4 * u, cw - 8 * u, ch - 8 * u, 6 * u); paint(g, null, 4 * u, NM.red); }
+      ycText(g, td ? 'TODAY' : d, cx0 + cw / 2, cy0 + ch * 0.53, px, 1000, td ? NM.red : d === 'SAT' || d === 'SUN' ? '#C9433C' : '#2F4F5E');
+      if (o.strike === d) markerStroke(g, [cx0 + cw * 0.1, cy0 + ch * 0.62, cx0 + cw * 0.9, cy0 + ch * 0.4], 1, '#E5392E', 7 * u);
+    });
+    if (o.ring && cells[o.ring]) { const C0 = cells[o.ring]; markerStroke(g, ellPts(C0.x, C0.y, C0.w * 0.56, C0.h * 0.62, -2.2, 1.05, 0.06, 9), o.ringK == null ? 1 : o.ringK, '#2F4F5E', 6 * u); }
+    if (cells[mark] && o.circle > 0) { const C0 = cells[mark]; markerStroke(g, ellPts(C0.x, C0.y, C0.w * 0.58, C0.h * 0.66, -2.6, 1.08, 0.08, 4), clamp(o.circle), '#E5392E', 7 * u); }
+    if (cells[mark] && o.rays > 0) {
+      const C0 = cells[mark], k = clamp(o.rays), e = easeOutCubic(k);
+      g.save(); g.globalAlpha *= k < 0.75 ? 1 : clamp((1 - k) * 4);
+      for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + 0.26, ca = Math.cos(a), sa = Math.sin(a), r0 = 0.62 + 0.12 * e, r1 = r0 + 0.3 * e;
+        line(g, C0.x + ca * C0.w * r0, C0.y + sa * C0.h * r0 * 1.1, C0.x + ca * (C0.w * r0 + 30 * u * e), C0.y + sa * (C0.h * r0 * 1.1 + 30 * u * e), 5 * u, '#E5392E'); }
+      g.restore();
+    }
+    return cells;
+  }
+
+  // ---------------------------------------------------------------- LIVING additions (Q01, the dream flat, the end screen): live, only when asked
+  // SETS.living: o.calendar true | {ring, circle, glow, rays, today, strike} (a week calendar on the wall in place of the picture; anchors
+  //   calendar, calendarMON, calendarTUE are always there: the slot and the two day squares' centres), o.mess 0..1 (the flat fills with mess
+  //   in order: laundry on the sofa arm, takeaway boxes, dishes, tangled cables, a heap of laundry, a sock on the lamp), o.sparkle 0..1
+  //   (glints: the clean dream flat), o.notebook 'open' | 'shut' (on the coffee table: the end screen), o.time.
+  // SETS.livingFront draws the coffee table's share (boxes, dishes, the notebook) again over the re-drawn table: pass it the same options.
+  const LV_CAL = { x: 956, y: 184, w: 276, h: 330 };
+  function mulCol(a, b) { if (!b) return a; const A = hex(a), B = hex(b); return toHex(A[0] * B[0] / 255, A[1] * B[1] / 255, A[2] * B[2] / 255); }
+  function livTable(g, o, P) {
+    const T = (c) => mulCol(c, P.tint), mess = clamp(o.mess || 0), mk = (i) => clamp(mess * 6 - i);
+    let k = mk(1);
+    if (k > 0) {   // takeaway boxes: two noodle boxes with chopsticks, a flat box
+      g.save(); g.globalAlpha *= clamp(k * 3);
+      shape(g, () => polyP(g, [770, 846, 1000, 846, 990, 822, 780, 822]), T('#E9D3AE'), LW.small, T('#D5BC92'), () => polyP(g, [960, 822, 990, 822, 1000, 846, 960, 846]));
+      for (const [bx, rot] of [[812, -0.08], [896, 0.06]]) {
+        g.save(); g.translate(bx, 826); g.rotate(rot);
+        line(g, -6, -96, 10, -150, 6, INK); line(g, 8, -96, 26, -146, 6, INK); line(g, -6, -96, 10, -150, 3, T('#E9C27A')); line(g, 8, -96, 26, -146, 3, T('#E9C27A'));
+        shape(g, () => polyP(g, [-36, 0, 36, 0, 48, -86, -48, -86]), T('#FFFDF6'), LW.small, T('#EADFCB'), () => polyP(g, [14, 0, 36, 0, 48, -86, 22, -86]));
+        polyP(g, [-48, -86, -20, -104, 0, -86, 20, -104, 48, -86]); paint(g, T('#FFFDF6'), LW.small);
+        g.beginPath(); g.arc(0, -96, 34, Math.PI * 1.1, Math.PI * 1.9); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+        ellP(g, 0, -44, 14, 10); paint(g, T(NM.red), 0);
+        g.restore();
+      }
+      g.restore();
+    }
+    k = mk(2);
+    if (k > 0) {   // dishes: a stack of plates, a bowl, a fork, a mug with a ring
+      g.save(); g.globalAlpha *= clamp(k * 3);
+      for (let i = 0; i < 4; i++) { ellP(g, 1300, 842 - i * 9, 70 - i * 2, 15); paint(g, T(i % 2 ? '#F3EEE6' : '#FFFFFF'), LW.small); }
+      g.beginPath(); g.moveTo(1252, 810); g.quadraticCurveTo(1300, 860, 1348, 810); g.closePath(); paint(g, T('#7FC4C9'), LW.small);
+      ellP(g, 1300, 810, 48, 9); paint(g, T('#C98A5B'), LW.detail);
+      line(g, 1236, 802, 1270, 774, 5); line(g, 1236, 802, 1270, 774, 2.4, T('#C9CED3'));
+      shape(g, () => rrP(g, 1376, 788, 42, 52, [4, 4, 10, 10]), T('#FFF8EC'), LW.small, T('#EFE2CC'), () => rectP(g, 1404, 788, 14, 52));
+      ellP(g, 1397, 790, 21, 5); paint(g, T('#8B5A3C'), LW.detail);
+      g.restore();
+    }
+    if (o.notebook) {
+      if (o.notebook === 'shut') notebookProp(g, 1110, 850, 0.55, { kind: 'new' });
+      else notebookProp(g, 1110, 846, 0.7, { open: true, text: o.sentence || 'It was a Tuesday.', lines: o.lines == null ? 0.5 : o.lines });
+    }
+  }
+  function livBack(g, o, P) {
+    const T = (c) => mulCol(c, P.tint), mess = clamp(o.mess || 0), mk = (i) => clamp(mess * 6 - i), time = o.time || 0;
+    if (o.calendar) weekCal(g, LV_CAL.x, LV_CAL.y, LV_CAL.w, LV_CAL.h, Object.assign({ time }, o.calendar === true ? { ring: 'TUE' } : o.calendar));
+    let k = mk(0);
+    if (k > 0) {   // laundry draped over the left sofa arm: a tee, a striped sock
+      g.save(); g.globalAlpha *= clamp(k * 3);
+      shape(g, () => { g.beginPath(); g.moveTo(196, 640); g.quadraticCurveTo(250, 614, 330, 628); g.quadraticCurveTo(352, 652, 344, 730); g.lineTo(306, 742); g.lineTo(300, 690); g.quadraticCurveTo(260, 676, 230, 690); g.lineTo(214, 760); g.lineTo(184, 750); g.quadraticCurveTo(180, 680, 196, 640); g.closePath(); }, T(NM.orange), LW.small, T(NM.orangeSh), () => rectP(g, 170, 690, 200, 80));
+      g.save(); g.translate(318, 636); g.rotate(0.3); shape(g, () => rrP(g, -10, 0, 22, 92, 10), T('#FFFFFF'), LW.small); for (let i = 0; i < 3; i++) line(g, -10, 22 + i * 20, 12, 22 + i * 20, 6, T(NM.red)); rrP(g, -10, 0, 22, 92, 10); paint(g, null, LW.small); g.restore();
+      g.restore();
+    }
+    k = mk(3);
+    if (k > 0) {   // tangled cables and a charger on the floor
+      g.save(); g.globalAlpha *= clamp(k * 3);
+      const pts = []; for (let i = 0; i <= 80; i++) { const u = i / 80, a = u * TAU * 3.2; pts.push(1180 + u * 360 + Math.cos(a) * 46 * Math.sin(u * Math.PI), 1040 - u * 30 + Math.sin(a) * 18 * Math.sin(u * Math.PI)); }
+      g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = T('#F6F2EA'); g.stroke();
+      g.beginPath(); g.moveTo(1240, 1060); g.bezierCurveTo(1300, 990, 1400, 1080, 1470, 1010); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = T('#3D3F48'); g.stroke();
+      shape(g, () => rrP(g, 1540, 994, 40, 30, 6), T('#FFFFFF'), LW.small);
+      g.restore();
+    }
+    k = mk(4);
+    if (k > 0) {   // a heap of laundry on the floor
+      g.save(); g.globalAlpha *= clamp(k * 3);
+      const blob = (cx, cy, rx, ry, col, rot) => { g.save(); g.translate(cx, cy); g.rotate(rot); shape(g, () => { g.beginPath(); g.moveTo(-rx, 0); g.quadraticCurveTo(-rx * 0.9, -ry, 0, -ry); g.quadraticCurveTo(rx * 1.1, -ry * 0.9, rx, 0); g.quadraticCurveTo(0, ry * 0.4, -rx, 0); g.closePath(); }, T(col), LW.small, T(dark(col, 0.86)), () => rectP(g, -rx, -ry * 0.3, rx * 2, ry)); g.restore(); };
+      blob(390, 1004, 110, 52, '#3E5C8A', -0.05); blob(470, 994, 80, 46, '#7FC4C9', 0.12); blob(330, 990, 64, 40, '#FFFFFF', -0.2); blob(430, 966, 58, 30, NM.red, 0.1);
+      g.restore();
+    }
+    k = mk(5);
+    if (k > 0) {   // a sock hanging off the lampshade
+      g.save(); g.globalAlpha *= clamp(k * 3); g.translate(196, 398); g.rotate(0.12 + 0.05 * Math.sin(time * 2));
+      shape(g, () => { g.beginPath(); g.moveTo(-12, 0); g.lineTo(12, 0); g.lineTo(12, 70); g.quadraticCurveTo(12, 92, 34, 92); g.lineTo(40, 112); g.quadraticCurveTo(0, 118, -10, 92); g.closePath(); }, T('#FFFFFF'), LW.small);
+      line(g, -12, 20, 12, 20, 6, T(X.teal)); line(g, -12, 36, 12, 36, 6, T(X.teal)); g.beginPath(); g.moveTo(-12, 0); g.lineTo(12, 0); g.lineTo(12, 70); g.quadraticCurveTo(12, 92, 34, 92); g.lineTo(40, 112); g.quadraticCurveTo(0, 118, -10, 92); g.closePath(); paint(g, null, LW.small);
+      g.restore();
+    }
+    if (o.sparkle > 0) {
+      const sk = clamp(o.sparkle), spots = [[470, 230, 26], [610, 380, 18], [1300, 846, 22], [880, 850, 16], [1500, 1030, 20], [1110, 300, 16], [330, 960, 18], [1700, 760, 22]];
+      spots.forEach(([sx, sy, r], i) => { const e = clamp(sk * 1.6 - i * 0.08), tw = 0.6 + 0.4 * Math.sin(time * 5 + i * 1.9); if (e > 0) sparkle(g, sx, sy, r * e * tw, '#FFF6D2', time + i); });
+    }
+    livTable(g, o, P);
+  }
+  function livCalAnchors(r) {
+    const A = { calendar: { x: LV_CAL.x + LV_CAL.w / 2, y: LV_CAL.y + LV_CAL.h / 2, s: 1, w: LV_CAL.w, h: LV_CAL.h } };
+    const head = LV_CAL.h * 0.16, pad = LV_CAL.w * 0.05, cw = (LV_CAL.w - pad * 3) / 2, ch = (LV_CAL.h - head - pad * 5) / 4;
+    A.calendarMON = { x: LV_CAL.x + pad + cw / 2, y: LV_CAL.y + head + pad + ch / 2, s: 1 }; A.calendarTUE = { x: LV_CAL.x + pad * 2 + cw * 1.5, y: A.calendarMON.y, s: 1 };
+    for (const k in A) { r.anchorsSet[k] = A[k]; const p = r.toScreen(A[k].x, A[k].y); r.anchors[k] = Object.assign({}, A[k], { x: p.x, y: p.y, s: A[k].s * r.zoom }); }
+    return r;
+  }
+  { const livingOld = SETS.living, livingFrontOld = SETS.livingFront;
+    const extras = (o) => o && (o.calendar || o.mess > 0 || o.sparkle > 0 || o.notebook);
+    const palOf = (o) => LIV_PAL[o.todTo && o.todK >= 0.5 && LIV_PAL[o.todTo] ? o.todTo : (LIV_PAL[o.tod] ? o.tod : 'evening')];
+    SETS.living = function (g, o) {
+      const r = livingOld(g, o);
+      if (extras(o)) live(g, camXf(o.cam), (g2) => livBack(g2, o, palOf(o)));
+      return livCalAnchors(r);
+    };
+    SETS.livingFront = function (g, o) {
+      const r = livingFrontOld(g, o);
+      if (o && o.table !== false && (o.mess > 1 / 6 || o.notebook)) live(g, camXf(o.cam), (g2) => livTable(g2, o, palOf(o)));
+      return livCalAnchors(r);
+    };
+  }
+  SETS.weekCalendar = function (g, x, y, s, o) {
+    o = cardArgs(x, y, s, o); refresh();
+    const st = cardIn(g, o, 960, 540, 62, 62), w = 600, h = 760; if (!st) return null;
+    const cells = weekCal(g, -w / 2, -h / 2, w, h, o);
+    return cardDone(g, st, w, h, { cells });
+  };
+
+  // ---------------------------------------------------------------- GATE (Q07 "walk to the gate"): SETS.gate, or SETS.street(g, {gate: true})
+  // SETS.gate(g, o): your front garden: the house wall at the left with the front door and a step (anchor door), a paved path curving across
+  // the lawn to a teal garden gate between brick pillars in a white picket fence (anchor gate: where to stand; gateTouch: the top rail, for
+  // the hand), the pavement, the road and the houses across the street beyond. o.tod 'day' (default) | 'evening'; o.gateOpen 0..1 (it swings
+  // open, away from us). The result has pathAt(u): {x, y, s} on the path, u 0 (the step) to 1 (the gate), for a walk. Figure scale at floor
+  // y: s = (y - 430) / 560. SETS.gateFront: a flowering shrub at the front right corner. SETS.street(g, {gate: true}) and
+  // SETS.streetFront(g, {gate: true}) call these.
+  const GT = { HY: 430, fence: 772, ftop: 500, gate: { x0: 1244, x1: 1432 }, door: { x0: 96, x1: 334, top: 128, bot: 904 } };
+  const gtS = (y) => (y - GT.HY) / 560;
+  function gtPath(u) {
+    const P0 = [215, 990], P1 = [560, 990], P2 = [1120, 880], P3 = [1338, 790], v = 1 - u;
+    const x = v * v * v * P0[0] + 3 * v * v * u * P1[0] + 3 * v * u * u * P2[0] + u * u * u * P3[0], y = v * v * v * P0[1] + 3 * v * v * u * P1[1] + 3 * v * u * u * P2[1] + u * u * u * P3[1];
+    return { x, y, s: gtS(y) };
+  }
+  function gtHouses(g, tod) {
+    const sk = g.createLinearGradient(0, 0, 0, 620);
+    if (tod === 'evening') { sk.addColorStop(0, '#F9A07F'); sk.addColorStop(0.6, '#FCC382'); sk.addColorStop(1, '#FDDF86'); } else { sk.addColorStop(0, '#A9DDF1'); sk.addColorStop(1, '#E4F4F2'); }
+    g.fillStyle = sk; g.fillRect(0, 0, W, 620);
+    for (const [cx, cy, sc] of [[300, 120, 1.2], [1500, 90, 1]]) { g.beginPath(); g.moveTo(cx - 70 * sc, cy); g.arc(cx - 40 * sc, cy - 10 * sc, 26 * sc, Math.PI, TAU * 0.87); g.arc(cx + 4 * sc, cy - 24 * sc, 34 * sc, Math.PI * 1.05, TAU * 0.98); g.arc(cx + 46 * sc, cy - 6 * sc, 22 * sc, Math.PI * 1.25, TAU); g.lineTo(cx + 70 * sc, cy); g.closePath(); g.fillStyle = tod === 'evening' ? '#FDC9A2' : '#FFFFFF'; g.fill(); }
+    const base = 600, lw = LW.detail;
+    const houses = [[-20, 400, 330, '#F2C29A', '#9A5B49', '#3A8594', 'gable'], [380, 330, 280, '#F6E3C5', '#7E5A52', '#E5534B', 'flat'], [710, 400, 350, '#BFDCD5', '#6F4A46', '#F4BF54', 'gable'],
+      [1110, 360, 300, '#F3B489', '#8C5A4A', '#3A8594', 'flat'], [1470, 470, 330, '#FBE7CF', '#7A5A50', '#2F4F5E', 'gable']];
+    for (const [x, w, h, wall, roof, door, kind] of houses) {
+      const top = base - h;
+      if (kind === 'gable') shape(g, () => polyP(g, [x - 16, top + 4, x + w / 2, top - 110, x + w + 16, top + 4]), roof, lw, dark(roof, 0.85), () => polyP(g, [x + w / 2, top - 110, x + w + 16, top + 4, x + w / 2, top + 4]));
+      else shape(g, () => rectP(g, x - 8, top - 18, w + 16, 22), roof, lw);
+      shape(g, () => rectP(g, x, top, w, h), wall, lw, dark(wall, 0.9), () => rectP(g, x + w - 30, top, 30, h));
+      const ww = Math.min(70, w * 0.18);
+      for (const wy of [top + 40, top + 40 + h * 0.42]) for (const wx of [x + w * 0.2, x + w * 0.8 - ww]) {
+        if (wy > top + 40 && Math.abs(wx + ww / 2 - (x + w / 2)) < w * 0.25) continue;
+        shape(g, () => rectP(g, wx, wy, ww, ww * 1.2), tod === 'evening' ? '#FFE3A6' : '#CFE8F2', lw, null, null); line(g, wx + ww / 2, wy, wx + ww / 2, wy + ww * 1.2, 3); line(g, wx, wy + ww * 0.6, wx + ww, wy + ww * 0.6, 3);
+      }
+      shape(g, () => rectP(g, x + w / 2 - 34, base - 112, 68, 112), door, lw, dark(door, 0.85), () => rectP(g, x + w / 2 + 14, base - 112, 20, 112));
+    }
+    for (const tx of [372, 1100, 1462]) { shape(g, () => rectP(g, tx - 9, base - 120, 18, 120), '#8C5A4A', lw); shape(g, () => cloudPathT(g, tx, base - 160, 70), '#8DBA7A', lw, '#79A867', () => rectP(g, tx, base - 260, 90, 200)); }
+    rectP(g, 0, base, W, 16); paint(g, '#E2D3BE', 0); line(g, 0, base + 16, W, base + 16, 3);
+    rectP(g, 0, base + 16, W, 74); paint(g, '#9AA3AA', 0);
+    g.save(); g.setLineDash([60, 44]); line(g, 0, base + 53, W, base + 53, 5, '#F6EEDB'); g.restore();
+    rectP(g, 0, base + 90, W, GT.fence - base - 90); paint(g, '#E8DCC8', 0); line(g, 0, base + 90, W, base + 90, LW.small);
+    g.strokeStyle = 'rgba(120,100,80,0.3)'; g.lineWidth = 3; g.beginPath(); for (let x = 60; x < W; x += 180) { g.moveTo(x, base + 92); g.lineTo(x + (x - 960) * 0.12, GT.fence); } g.moveTo(0, base + 128); g.lineTo(W, base + 128); g.stroke();
+  }
+  function cloudPathT(g, x, y, r) { g.beginPath(); g.moveTo(x - r, y + r * 0.5); g.arc(x - r * 0.45, y, r * 0.6, Math.PI * 0.6, Math.PI * 1.5); g.arc(x + r * 0.15, y - r * 0.4, r * 0.65, Math.PI * 1.1, Math.PI * 1.95); g.arc(x + r * 0.62, y + r * 0.1, r * 0.5, Math.PI * 1.5, Math.PI * 0.45); g.closePath(); }
+  function gtFence(g) {
+    const F = GT.fence, T = GT.ftop, G = GT.gate, picket = (x) => shape(g, () => polyP(g, [x, F, x, T + 14, x + 12, T, x + 24, T + 14, x + 24, F]), '#FFFDF6', LW.small, '#E9E1D2', () => rectP(g, x + 16, T, 8, F - T));
+    for (const ry of [T + 58, F - 46]) shape(g, () => rectP(g, 380, ry, W - 380, 20), '#F1EADF', LW.small);
+    for (let x = 392; x < G.x0 - 64; x += 38) picket(x);
+    for (let x = G.x1 + 58; x < W + 10; x += 38) picket(x);
+    // flower clumps along the fence, inside
+    const r = rng(23); for (let x = 400; x < W; x += 70) { if (x > G.x0 - 70 && x < G.x1 + 60) continue; const cx = x + r() * 30; leafClump(g, cx, F + 18, 0.8 + r() * 0.3, ['#E37F78', '#F4BF54', '#FFFFFF', '#F08A3E'][Math.floor(r() * 4)]); }
+  }
+  function leafClump(g, x, y, s, flower) {
+    shape(g, () => { g.beginPath(); g.moveTo(x - 34 * s, y); g.quadraticCurveTo(x - 40 * s, y - 34 * s, x - 10 * s, y - 36 * s); g.quadraticCurveTo(x + 6 * s, y - 56 * s, x + 24 * s, y - 32 * s); g.quadraticCurveTo(x + 44 * s, y - 24 * s, x + 34 * s, y); g.closePath(); }, '#7FB36A', LW.detail, '#6A9C58', () => rectP(g, x, y - 60 * s, 50 * s, 60 * s));
+    for (const [dx, dy] of [[-16, -28], [8, -40], [22, -18]]) { ellP(g, x + dx * s, y + dy * s, 7 * s, 7 * s); paint(g, flower, 2); }
+  }
+  function gtPillar(g, x0, x1) {
+    const F = GT.fence, top = 466;
+    shape(g, () => rectP(g, x0, top, x1 - x0, F + 10 - top), '#C8664A', LW.small, '#AE5540', () => rectP(g, x1 - 14, top, 14, F + 10 - top));
+    g.strokeStyle = 'rgba(255,236,220,0.55)'; g.lineWidth = 2; g.beginPath(); for (let y = top + 22, i = 0; y < F + 6; y += 22, i++) { g.moveTo(x0 + 2, y); g.lineTo(x1 - 2, y); const bx = x0 + (i % 2 ? 14 : 30); g.moveTo(bx, y); g.lineTo(bx, y - 22); } g.stroke();
+    rectP(g, x0, top, x1 - x0, F + 10 - top); paint(g, null, LW.small);
+    shape(g, () => rectP(g, x0 - 8, top - 16, x1 - x0 + 16, 18), '#E6D8C2', LW.small, '#D3C2A8', () => rectP(g, x0 - 8, top - 6, x1 - x0 + 16, 8));
+    shape(g, () => ellP(g, (x0 + x1) / 2, top - 34, 18, 18), '#E6D8C2', LW.small, '#D3C2A8', () => rectP(g, (x0 + x1) / 2 + 4, top - 54, 20, 40));
+  }
+  function gtGate(g, open, tint) {
+    const T = (c) => mulCol(c, tint), teal = T(X.teal), tealSh = T('#2F7280'), iron = T('#3D3F48');
+    const G = GT.gate, gw = G.x1 - G.x0, a = easeInOut(clamp(open || 0)) * 1.2, c = Math.cos(a), lift = Math.sin(a) * 26;
+    g.save(); g.transform(c, -lift / gw, 0, 1, G.x0, 0);
+    const top = (x) => 528 - 26 * Math.sin(Math.PI * x / gw), bot = GT.fence - 26;
+    for (let i = 0; i < 6; i++) { const x = 18 + i * (gw - 54) / 5; shape(g, () => polyP(g, [x, bot, x, top(x + 9) + 10, x + 9, top(x + 9) - 2, x + 18, top(x + 9) + 10, x + 18, bot]), teal, LW.small, tealSh, () => rectP(g, x + 12, top(x) - 10, 6, bot - top(x) + 10)); }
+    g.beginPath(); g.moveTo(0, top(0)); for (let i = 0; i <= 12; i++) g.lineTo(gw * i / 12, top(gw * i / 12)); g.lineTo(gw, top(gw) + 22); for (let i = 12; i >= 0; i--) g.lineTo(gw * i / 12, top(gw * i / 12) + 22); g.closePath(); paint(g, teal, LW.small);
+    shape(g, () => rectP(g, 0, bot - 22, gw, 22), teal, LW.small, tealSh, () => rectP(g, 0, bot - 8, gw, 8));
+    shape(g, () => polyP(g, [6, bot - 22, 24, bot - 22, gw - 6, top(gw) + 22, gw - 24, top(gw) + 22]), teal, LW.small);
+    shape(g, () => rectP(g, 0, top(0) - 4, 14, bot - top(0) + 4), teal, LW.small, tealSh, () => rectP(g, 8, top(0), 6, bot));
+    shape(g, () => rectP(g, gw - 14, top(gw) - 4, 14, bot - top(gw) + 4), teal, LW.small, tealSh, () => rectP(g, gw - 6, top(gw), 6, bot));
+    shape(g, () => rrP(g, gw - 30, 604, 26, 14, 4), iron, LW.detail);
+    g.restore();
+    for (const y of [560, 720]) shape(g, () => rrP(g, G.x0 - 8, y, 22, 14, 3), iron, LW.detail);
+  }
+  function gtStatic(g, o) {
+    const tod = o.tod === 'evening' ? 'evening' : 'day', F = GT.fence, D = GT.door;
+    gtHouses(g, tod);
+    // the lawn with mowing stripes, the path
+    rectP(g, 0, F, W, H - F); paint(g, '#A9CB86', 0);
+    g.fillStyle = '#9DC07B'; for (let i = -4; i < 12; i++) { const x = i * 220; polyP(g, [x, F, x + 110, F, x + 110 + (x - 700) * 0.9, H, x + (x - 700) * 0.9, H]); g.fill(); }
+    line(g, 0, F, W, F, LW.small);
+    gtFence(g);
+    gtPillar(g, GT.gate.x0 - 56, GT.gate.x0); gtPillar(g, GT.gate.x1, GT.gate.x1 + 56);
+    const L = [], R = [];
+    for (let i = 0; i <= 40; i++) { const u = i / 40, p = gtPath(u), q = gtPath(Math.min(1, u + 0.01)), p0 = gtPath(Math.max(0, u - 0.01)), tx = q.x - p0.x, ty = q.y - p0.y, tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl, hw = 150 * p.s;
+      L.push(p.x + nx * hw, p.y + ny * hw * 0.42); R.push(p.x - nx * hw, p.y - ny * hw * 0.42); }
+    const poly = L.concat(R.reduceRight((a, v, i, arr) => (i % 2 === 0 ? a.concat([arr[i], arr[i + 1]]) : a), []));
+    softFill(g, 4, 'rgba(80,110,50,0.35)', () => polyP(g, poly.map((v, i) => i % 2 ? v + 6 : v)));
+    shape(g, () => polyP(g, poly), '#EBD8B8', LW.small, '#DCC39E', () => { g.beginPath(); for (let i = 0; i < R.length; i += 2) g.lineTo(R[i], R[i + 1] - 0); for (let i = R.length - 2; i >= 0; i -= 2) g.lineTo(lerp(L[i], R[i], 0.82), lerp(L[i + 1], R[i + 1], 0.82)); g.closePath(); });
+    g.strokeStyle = 'rgba(140,110,70,0.55)'; g.lineWidth = 3; g.beginPath(); for (let i = 2; i < L.length - 2; i += 4) { g.moveTo(L[i], L[i + 1]); g.lineTo(R[i], R[i + 1]); } g.stroke();
+    // the house wall, the door, the step, the lamp, a pot
+    shape(g, () => rectP(g, -10, -10, 440, 960), '#F2C9A0', LW.small, '#E0B48A', () => rectP(g, 384, -10, 46, 960));
+    shape(g, () => rectP(g, D.x0 - 26, D.top - 26, D.x1 - D.x0 + 52, D.bot - D.top + 26), '#FFF8EC', LW.small, '#EFE2CC', () => rectP(g, D.x0 - 26, D.top - 26, D.x1 - D.x0 + 52, 12));
+    shape(g, () => rectP(g, D.x0, D.top, D.x1 - D.x0, D.bot - D.top), X.teal, LW.small, '#2F7280', () => rectP(g, D.x1 - 34, D.top, 34, D.bot - D.top));
+    for (const [yy, hh] of [[D.top + 44, 250], [D.top + 340, 330]]) { rrP(g, D.x0 + 36, yy, D.x1 - D.x0 - 80, hh, 8); paint(g, null, LW.detail); }
+    shape(g, () => rrP(g, D.x0 + 70, D.top + 312, 90, 16, 5), NM.brass, LW.detail); shape(g, () => ellP(g, D.x1 - 40, 540, 14, 14), NM.brass, LW.detail);
+    shape(g, () => polyP(g, [D.x0 - 40, D.bot, D.x1 + 40, D.bot, D.x1 + 52, D.bot + 26, D.x0 - 52, D.bot + 26]), '#E6D8C2', LW.small);
+    shape(g, () => rectP(g, D.x0 - 52, D.bot + 26, D.x1 - D.x0 + 104, 34), '#D3C2A8', LW.small, '#C0AD90', () => rectP(g, D.x0 - 52, D.bot + 46, D.x1 - D.x0 + 104, 14));
+    shape(g, () => rrP(g, 360, 300, 30, 50, 8), '#3D3F48', LW.detail); ellP(g, 375, 330, 10, 14); paint(g, tod === 'evening' ? '#FFE08A' : '#FFF6D8', LW.detail);
+    plant(g, 396, 1000, 0.8, { pot: X.terracotta, potSh: X.terracottaSh, leaf: '#6F9E5C', leafSh: '#5B8749' });
+    if (tod === 'evening') overlay(g, 'multiply', () => { g.fillStyle = '#F6D9C6'; g.fillRect(0, 0, W, H); });
+  }
+  function gtAnchors() {
+    const p = gtPath(0.5);
+    return { door: { x: 215, y: GT.door.bot + 14, s: gtS(GT.door.bot + 14) }, path: { x: p.x, y: p.y, s: p.s }, gate: { x: 1338, y: 806, s: gtS(806) },
+      gateTouch: { x: 1338, y: 514, s: 1 }, left: { x: 330, y: 1010, s: gtS(1010) }, center: { x: 960, y: 1000, s: gtS(1000) }, right: { x: 1600, y: 1000, s: gtS(1000) } };
+  }
+  function gtPathAt(xf) { return (u) => { const p = gtPath(clamp(u)); return { x: p.x * xf.z + xf.ox, y: p.y * xf.z + xf.oy, s: p.s * xf.z }; }; }
+  SETS.gate = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam), tod = o.tod === 'evening' ? 'evening' : 'day';
+    blit(g, xf, layer('gate|' + tod, devRes(g, xf), (lg) => gtStatic(lg, o)));
+    live(g, xf, (g2) => gtGate(g2, o.gateOpen, tod === 'evening' ? '#F6D9C6' : null));
+    return result(xf, gtAnchors(), 1000, GT.fence, { tint: tod === 'evening' ? '#F2D6C6' : null, pathAt: gtPathAt(xf) });
+  };
+  SETS.gateFront = function (g, o) {
+    o = o || {}; const xf = camXf(o.cam);
+    blit(g, xf, layer('gateFront', devRes(g, xf), (lg) => {
+      shape(lg, () => { lg.beginPath(); lg.moveTo(1690, H + 20); lg.quadraticCurveTo(1660, 960, 1740, 930); lg.quadraticCurveTo(1780, 860, 1860, 890); lg.quadraticCurveTo(1940, 870, 1960, 940); lg.lineTo(1960, H + 20); lg.closePath(); }, '#7FB36A', LW.big, '#6A9C58', () => rectP(lg, 1830, 860, 140, 260));
+      for (const [x, y, c] of [[1730, 990, '#E37F78'], [1790, 930, '#F4BF54'], [1860, 950, '#E37F78'], [1900, 1020, '#FFFFFF'], [1770, 1040, '#F4BF54'], [1840, 1010, '#FFFFFF']]) { ellP(lg, x, y, 13, 13); paint(lg, c, LW.detail); ellP(lg, x, y, 4, 4); paint(lg, '#F08A3E', 0); }
+    }), null, { x: 1640, y: 840, w: 280, h: 240 });
+    return result(xf, gtAnchors(), 1000, GT.fence, { pathAt: gtPathAt(xf) });
+  };
+  { const streetPrev = SETS.street, streetFrontPrev = SETS.streetFront;
+    SETS.street = function (g, o) { return o && o.gate ? SETS.gate(g, o) : streetPrev(g, o); };
+    SETS.streetFront = function (g, o) { return o && o.gate ? SETS.gateFront(g, o) : streetFrontPrev(g, o); };
+  }
+
   // ================================================================ exports
   SETS.W = W; SETS.H = H;
   SETS.ready = ready;
