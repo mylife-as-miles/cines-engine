@@ -155,8 +155,10 @@ function guardA(t) {
     const tl = slipT(STAMP_POSE, B.stamp0, t - B.stamp0), d = POPP.drawingAt(STAMP_POSE, tl).drawing;
     return Object.assign(base, { pose: poseOr(STAMP_POSE, 'guard_stand'), t: tl, holdF: d >= TAKE_OFF ? boardInHand(d, CAM_W.scale) : undefined });
   }
+  if (t < B.slam0 && has(CLICKS)) return Object.assign(base, { pose: CLICKS, t: t + CLICK0 });   // the hook: on duty from frame 0, two heel clicks, then proud
   return Object.assign(base, { pose: 'guard_stand', t, expr: t < B.slam0 ? 'proud' : 'deadpan' });
 }
+const CLICKS = 'heel_clicks_v2', CLICK0 = fod(CLICKS, 1) / 24;   // Ep01's heel_clicks_v2 from its dip (drawing 1) on frame 0; the clicks are drawings 2 and 5
 
 // the form in his hands through the slam (form_slam_v2 0-6): World's board 'held' at info.pairHeld, at the pose's angle and
 // foreshortening (POPP.shorts.held: deg, sy; sy .3 = flat at his chest)
@@ -219,9 +221,10 @@ function drawCase(g, k, base, t, o) {
 }
 function sourceCard(g, t) {
   if (t < B.source || t >= B.sourceOut) return;
-  // at .97 from x 66 so the whole plate (893 px wide at 1) sits inside the text-safe box (x 60-950): 66-932
-  g.save(); g.translate(66, 268); g.scale(0.97, 0.97);
-  BDR.sourceCard(g, 0, 0, { authors: 'Rifkin & Berger', year: 2021, journal: 'Journal of the Association for Consumer Research', t: t - B.source });
+  // two lines (authors and year; the journal), at 1.4 so the words read on a phone (26 px type -> 36 px), from (66, 316):
+  // the plate stays inside the text-safe box (x 60-950) and well below YouTube's top chrome (y >= 240)
+  g.save(); g.translate(66, 316); g.scale(1.4, 1.4);
+  BDR.sourceCard(g, 0, 0, { authors: 'Rifkin & Berger', year: 2021, journal: 'Journal of the Association for Consumer Research', stack: true, t: t - B.source });
   g.restore();
 }
 
@@ -447,14 +450,23 @@ function samD(t) {
   if (t < B.sit) { const p = poseOr(SETD, 'stand_v2'), tl = t - B.carryEnd, d = POPP.drawingAt(p, tl).drawing;
     return Object.assign(base, { x: SET_X, facing: SEAT_FACE, pose: p, t: tl, pair: d <= 3, pairFlip: SEAT_FACE < 0, floorPair: d > 3, standin: p !== SETD ? SETD : null }); }
   if (t < B.stand) {
-    if (t >= B.lace) return Object.assign(base, { seat: SEAT, facing: SEAT_FACE, pose: 'lace_v2', t: fl12(t) - B.lace, shoes: 'yellow', laces: true });
+    if (t >= B.lace) return Object.assign(base, { seat: SEAT, facing: SEAT_FACE, pose: 'lace_v2', t: fl12(t) - B.lace, shoes: 'yellow', laces: true, mod: seatBend('lace_v2', fl12(t) - B.lace) });
     const on = t >= B.shoesOn;
-    return Object.assign(base, { seat: SEAT, facing: SEAT_FACE, pose: 'sit_lace', t: fl12(t) - B.sit, shoes: on ? 'yellow' : 'socks', floorPair: !on, shoeLaces: on ? 'loose' : undefined });
+    return Object.assign(base, { seat: SEAT, facing: SEAT_FACE, pose: 'sit_lace', t: fl12(t) - B.sit, mod: seatBend('sit_lace', fl12(t) - B.sit), shoes: on ? 'yellow' : 'socks', floorPair: !on, shoeLaces: on ? 'loose' : undefined });
   }
+  if (t < B.stand + RISE / 24 && has(SETD)) return Object.assign(base, { x: UP_X, facing: SEAT_FACE, pose: SETD, drawing: 5, shoes: 'yellow', shoeLaces: 'tied', expr: 'calm' });   // up off the bench
   if (t < B.exit) return Object.assign(base, { x: UP_X, facing: SEAT_FACE, pose: 'stand_v2', t: fl12(t) - B.stand, shoes: 'yellow', shoeLaces: 'tied', mod: t >= B.glance ? { head: { tilt: 24 }, expr: 'calm' } : { expr: 'calm' } });
   const d = dr(t, B.exit);
   return Object.assign(base, { x: UP_X + d * STROLL, facing: 1, pose: 'stroll_v2', drawing: d % 12, shoes: 'yellow', shoeLaces: 'tied', expr: 'calm' });
 }
+// seated and bent over his shoes (sit_lace, lace_v2): the pelvis stays on the bench and the spine curves instead of the
+// whole torso tipping about the seat (which lifted the vest's hem and the seat of his trousers off the bench behind him).
+// The chest keeps the pose's angle (lean + bend), so the hands, the head and the laces land where they did.
+function seatBend(pose, tl) {
+  const d = POPP.drawingAt(pose, tl).drawing, k = POPP._POSES[pose].keys[d] || {}, L = (k.lean || 0) + (k.bend || 0), l2 = Math.max(0, L - 32);
+  return { lean: l2, bend: L - l2, arch: 0.05 };
+}
+const RISE = 4;   // frames: set_down_v2 5 ('rising', hands loose) between the bench and stand_v2, so he does not pop up
 function liftDrawing(t) {   // lift_glass_v2: up, the strain loop (3-4) until the pair is clear, then down and back on his heels
   if (t < B.hoodUp) return POPP.drawingAt(LIFTG, t - B.lift0).drawing;
   if (t < B.hoodDown) return STRAIN + (dr(t, B.hoodUp) % 2);
@@ -536,6 +548,7 @@ function shotE(t, g) {
 function cues() {
   const C = S01.cueSheet({ frames: N, timing: { provisional: TM.provisional, source: TM.source, beats: TM.beats } });
   SHOTS.forEach(s => C.cut(s.id, s.t0, s.what));
+  if (has(CLICKS)) [2, 5].forEach((d, i) => C.cue('guard.click' + (i + 1), fod(CLICKS, d) / 24 - CLICK0, 'foley', 'the guard clicks his heels' + (i ? ' again, then holds proud' : ', on duty from the first frame (a small sharp heel click)')));
   C.cue('sam.reach', B.reach, 'sync', 'Sam reaches for the yellow pair; his hand stops short');
   C.cue('form.slam', B.slam, 'foley', 'the guard slams the form down on the dresser: a flat paper slap, hard (the stamp family; no words)');
   C.onesOf(SLAM_POSE, B.slam0, 'form slam'); C.onesOf(STAMP_POSE, B.stamp0, 'stamp'); C.window1s('stamp mark', B.stampHit, B.stampHit + 3 / 24);

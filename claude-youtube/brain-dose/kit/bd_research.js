@@ -21,6 +21,7 @@
  *        over 3 drawings (big, squash, settle); ink wear is seeded
  *   BDR.plaque(g, x, y, {title, line, w, t})                           museum plaque: Marcellus title + Lato italic
  *   BDR.sourceCard(g, x, y, {n, authors, year, journal, detail, t, align})  "[n] Author & Author (Year), Journal"
+ *               stack: true (opt-in) puts the journal on its own second line, without the comma
  *   BDR.calendar(g, x, y, w, h, {title, fill, ink, line, blocks:[{day, colour, h}], first (0 = Monday),
  *        days, today, t, weekdays (false = no letters), numbers (false = no dates), shade [{col, colour, alpha}]})
  *        month grid, single-letter weekdays -> {x, y, w, h, cell(day) -> {cx, cy}, cw, chh, rows, top}
@@ -256,10 +257,11 @@
     o = o || {};
     if (o.t != null && D(o.t) < 0) return null;
     g.save();
-    const nStr = o.n != null ? `[${o.n}]` : '', a = `${o.authors} (${o.year}),`, j = o.journal || '';   // n null: no [n] tag (the Shorts)
+    // o.stack (the Shorts, opt-in): the journal on its own second line, no comma after the year; nothing else changes
+    const stack = !!o.stack, nStr = o.n != null ? `[${o.n}]` : '', a = `${o.authors} (${o.year})` + (stack ? '' : ','), j = o.journal || '';   // n null: no [n] tag (the Shorts)
     font(g, 'source'); const wN = nStr ? tw(g, nStr) : -12, wA = tw(g, a); font(g, 'sourceJ'); const wJ = tw(g, j);
     font(g, 'detail'); const wD = o.detail ? tw(g, o.detail) : 0;
-    const pad = 22, gap = 10, line1 = wN + 12 + wA + gap + wJ, w = Math.max(line1, wD) + pad * 2 + 8, h = o.detail ? 92 : 62;
+    const pad = 22, gap = 10, line1 = wN + 12 + wA + (stack ? 0 : gap + wJ), w = Math.max(line1, stack ? wJ : 0, wD) + pad * 2 + 8, h = (o.detail ? 92 : 62) + (stack ? 34 : 0);
     const x0 = o.align === 'right' ? x - w : x;
     const k = o.t == null ? 1 : prog(o.t, 0, 2);
     const ea = edgeAlpha(g, x0, y, w, h, nStr + ' ' + a); if (ea <= 0) { ls(g, 0); g.restore(); return { x: x0, y, w, h }; }
@@ -280,8 +282,8 @@
     let cx = x0 + 8 + pad; const by = y + 41;
     font(g, 'source'); g.fillStyle = T.plum; if (nStr) put(nStr, cx, by, true); cx += wN + 12;
     g.fillStyle = o.ink || T.ink; put(a, cx, by); cx += wA + gap;
-    font(g, 'sourceJ'); put(j, cx, by);
-    if (o.detail) { font(g, 'detail'); g.fillStyle = T.soft; put(o.detail, x0 + 8 + pad, y + 74); }
+    font(g, 'sourceJ'); if (stack) put(j, x0 + 8 + pad, by + 34); else put(j, cx, by);
+    if (o.detail) { font(g, 'detail'); g.fillStyle = T.soft; put(o.detail, x0 + 8 + pad, y + 74 + (stack ? 34 : 0)); }
     ls(g, 0); g.restore();
     return { x: x0, y, w, h };
   }

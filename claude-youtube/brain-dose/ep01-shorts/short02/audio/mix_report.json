@@ -1783,7 +1783,7 @@
    "lra_lu": 3.3,
    "true_peak_dbtp": -2.3
   },
-  "remuxed_from": "short02/out/short02.mp4",
-  "video_md5": "MD5=1e3781a93974d24ec17a91a1d092b7c1"
+  "remuxed_from": "short02/out/short02_clean.mp4",
+  "video_md5": "MD5=6811a3faea97c1f532721ebcb0759b52"
  }
 }

@@ -542,6 +542,12 @@ function shotMerge(t, g) {   // M: sheet 03's merge, re-staged vertically (the s
     if (p) itemDraw(g, id, p.x, p.y, PILE_S, { rot: p.rot, sx: p.sx, sy: p.sy });
   });
 }
+// a slow push-in on the wide as the pile comes down on him (still no cut): from "just Sam" to the last item, eased, on
+// 2s, about a point by his feet so the floor stays put (feet above the bottom chrome); 1.0 -> 1.15
+function mergeCam(t) {
+  const n = Math.max(1, Math.round((M.landT(REST.length - 1) - M.just) * 12)), u = smooth(clamp(dr(t, M.just) / n, 0, 1)), z = lerp(1, 1.15, u);
+  return camOn(450, 1400, z, 450, 1400);
+}
 function shotP(t, g) {   // P: the floor pile, the phone on top: rings; face down; the book opens. Hard cut.
   withCam(g, cams().P, () => {
     room(g);
@@ -550,7 +556,10 @@ function shotP(t, g) {   // P: the floor pile, the phone on top: rings; face dow
     const d = segDrawing('phone_down_read', [[q12(SH.P.t0), 0, 1], [B.turn, 2, 7], [B.open, 8]], t), h = PS.held('phone_down_read', d, 1) || { open: 0, flip: 0, rot: 0 };
     const ring = t >= B.ring && d < 4, ph = { x: lay.top.x + 4, y: lay.top.y };
     const pr = K.phoneFlat(PROBE(), ph.x, ph.y, PHONE_S, {});
-    const pf = K.phoneFlat(g, ph.x, ph.y, PHONE_S, { face: 'up', turn: h.flip, notif: ring ? { u: clamp((dr(t, B.ring) + 1) / 6, 0, 1) } : null, t: fl12(t) - B.ring });
+    // hand-size now, so it rings visibly: a buzz burst (the props' 6-drawing burst, with the shake) every 12 drawings
+    // (1 s) from the ring, 6 still between, until he turns it
+    const rk = dr(t, B.ring) % 12, buzz = ring && rk < 6 ? (rk + 1) / 6 : false;
+    const pf = K.phoneFlat(g, ph.x, ph.y, PHONE_S, { face: 'up', turn: h.flip, notif: ring ? { u: clamp((dr(t, B.ring) + 1) / 6, 0, 1) } : null, buzz, shake: buzz !== false, t: fl12(t) - B.ring });
     void pf;
     // aimF (the phone) only on 2-5, the drawings that handle it: every at-aim hand follows aimF, so passed on 7-10 it
     // would carry the book out to the phone at arm's length; without it the book comes up to his chest in both hands
@@ -568,7 +577,7 @@ function drawShort(t, g) {
   if (s.id === 'C') { master(g, t, cams().C); return; }
   if (s.id === 'E') { master(g, t, cams().E); return; }
   if (s.id === 'E2') { master(g, t, CAM1); return; }
-  if (s.id === 'M') { shotMerge(t, g); return; }
+  if (s.id === 'M') { withCam(g, mergeCam(t), () => shotMerge(t, g)); return; }
   if (s.id === 'P') { shotP(t, g); return; }
 }
 
