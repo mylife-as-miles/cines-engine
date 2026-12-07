@@ -1,0 +1,2389 @@
+{
+ "note": "Maps every bed and cue name in the cue sheet (out/cuesheet.json from tools/cuesheet.js, or audio/cues_draft.json until it exists) to sound. Cues: rel_db is the sound's loudest 100 ms (K-weighted) relative to the narration's integrated loudness; class says whether it is an impact or gag hit (heard about 9 dB under the voice), a story effect (12-15 dB under, so it carries on a phone speaker) or a pop (pops, whooshes, card lands and UI ticks: 20 dB or more under); build_mix.py (Your Mum Discovers WhatsApp) reports each one as heard (its loudest 400 ms against the voice's 3 s loudness around it). align peak puts the sound's loudest point on the cue time, start its onset; pan from the cue's x (pixels of a 1920 frame, or 0..1), at most +-0.3, else centre; after_speech S (in the map, or a cue's own p.after_speech): start where the narration's current word ends, if that is within S s; cycle rotates files by occurrence; steps lays a cue's p.n steps (else n) at its p.gap (else gap); per_n_s makes a cue p.n x per_n_s long; variants switch the file (or mute) by the cue's nearest word (if_word, a regex) or p.kind (if_kind); a cue's p.gain_db or p.level adds to rel_db. Beds: the music follows beds.music.timeline (phrases on the narration clock: which variation of audio/score_plan.json plays from where to where, null for a stop-down, gain_db for a softer passage), wherever the cue sheet has a music bed; a bed with a file is an effect bed; null is silent on purpose. aliases and bed_aliases map other names. Same-name cues closer than 120 ms play once. beds.music.cover 'timeline': the music plays wherever the timeline says, whatever spans of the cue sheet carry a music bed; a stepped cue's p.spread sets the gap between its p.n steps. New here: a cue's p.until (from the cue sheet) makes a sound last until that moment: looped from the map's loop_from_s and cut with a cut_s fade.",
+ "mix": {
+  "target_lufs": -14.0,
+  "true_peak_ceiling_dbtp": -2.0,
+  "music_under_voice_db": 12.5,
+  "speech_gap_merge_s": 1.2,
+  "duck_attack_s": 0.35,
+  "duck_release_s": 0.9,
+  "presence_dip_db": 3.0,
+  "presence_hz": 2500,
+  "crossfade_s": 1.0,
+  "resume_gap_s": 0.5,
+  "same_cue_min_gap_s": 0.09,
+  "voice": {
+   "hp_hz": 70,
+   "comp_threshold_dbfs": -15.0,
+   "comp_ratio": 2.0,
+   "comp_attack_s": 0.005,
+   "comp_release_s": 0.12,
+   "offset_s": 0.0,
+   "source_lp_hz": 11800
+  },
+  "air_floor_lufs": -62,
+  "pan_max": 0.3,
+  "screen_width_px": 1920,
+  "music_side_db": 3.0,
+  "impact_nudge_s": [
+   -0.125,
+   0.167
+  ],
+  "bloom_db": 4.0,
+  "bloom_min_gap_s": 0.6,
+  "bloom_rise_s": 0.22,
+  "bloom_fall_s": 0.2
+ },
+ "beds": {
+  "music": {
+   "timeline": [
+    {
+     "var": "main_a",
+     "from": null,
+     "until": {
+      "at": "Message two",
+      "near": 45.38
+     },
+     "why": "Q01-Q02: the hook from the take's soft ukulele start, Mum and her new phone, the phone hopping, the five cards; message one, the 6 a.m. rose, the glitter, the blessed stranger, the waving cat"
+    },
+    {
+     "var": "main_b",
+     "from": {
+      "at": "Message two",
+      "near": 45.38
+     },
+     "until": {
+      "at": "Message 3",
+      "near": 72.72
+     },
+     "why": "Q03: message two, the forward, on the second playful bed (a downbeat on \"Message two\")"
+    },
+    {
+     "var": "main_a",
+     "from": {
+      "at": "Message 3",
+      "near": 72.72
+     },
+     "until": {
+      "at": "emergency",
+      "near": 98.62,
+      "off": 0.62
+     },
+     "fo": 0.12,
+     "why": "Q04: message three, call me, the first bed's later section (a downbeat on \"Message 3\"); the Engine's duck lowers it 10 dB under \"have you eaten? That was it,\" and it stops dead after \"That was the emergency.\" (spoken to 99.2 s)"
+    },
+    {
+     "var": null,
+     "from": {
+      "at": "emergency",
+      "near": 98.62,
+      "off": 0.62
+     },
+     "until": {
+      "at": "If your mum",
+      "near": 101.02,
+      "off": -0.03
+     },
+     "why": "the first comic stop-down: the slump onto the desk, then the freeze frame and \"Quick pause.\" in dead air"
+    },
+    {
+     "var": "main_b",
+     "from": {
+      "at": "If your mum",
+      "near": 101.02,
+      "off": -0.03
+     },
+     "until": {
+      "at": "final boss",
+      "near": 112.5
+     },
+     "fi": 0.15,
+     "fo": 0.08,
+     "why": "Q05: the quick pause, back on a downbeat on \"If your mum has ever sent you\" through SUBSCRIBE and the forward; it stops dead on \"the final boss\""
+    },
+    {
+     "var": null,
+     "from": {
+      "at": "final boss",
+      "near": 112.5
+     },
+     "until": {
+      "at": "Message four",
+      "near": 114.56,
+      "off": -0.2
+     },
+     "why": "the second stop-down: the 8-bit boss sting in dead air under \"the final boss is coming.\""
+    },
+    {
+     "var": "main_b",
+     "from": {
+      "at": "Message four",
+      "near": 114.56,
+      "off": -0.2
+     },
+     "until": {
+      "at": "Message five",
+      "near": 152.3,
+      "off": -0.1
+     },
+     "fi": 0.15,
+     "fo": 0.8,
+     "why": "Q06: the voice note, back on a downbeat on \"Message four\"; the Engine's duck lowers it 8 dB for the kettle, the door and the rice; it eases out after \"Anyway, call me.\""
+    },
+    {
+     "var": null,
+     "from": {
+      "at": "Message five",
+      "near": 152.3,
+      "off": -0.1
+     },
+     "until": {
+      "at": "Mum is typing",
+      "near": 153.46,
+      "off": -0.1
+     },
+     "why": "a breath: the MESSAGE 5 card's ping on its own"
+    },
+    {
+     "var": "hold",
+     "from": {
+      "at": "Mum is typing",
+      "near": 153.46,
+      "off": -0.1
+     },
+     "until": {
+      "at": "Okay",
+      "near": 164.64,
+      "off": 0.06
+     },
+     "fi": 0.3,
+     "fo": 0.04,
+     "why": "Q07: the typing hold, a held suspenseful E-flat swelling for four minutes (the Engine's duck hushes it under \"One word.\"); it drops out dead on \"Okay.\""
+    },
+    {
+     "var": null,
+     "from": {
+      "at": "Okay",
+      "near": 164.64,
+      "off": 0.06
+     },
+     "until": {
+      "at": "Mum what did you type",
+      "near": 168.46,
+      "off": -0.05
+     },
+     "why": "the third stop-down: \"Okay. Four minutes. For two letters.\" in dead air, with the deflate and the sad trombone"
+    },
+    {
+     "var": "tender",
+     "from": {
+      "at": "Mum what did you type",
+      "near": 168.46,
+      "off": -0.05
+     },
+     "until": {
+      "at": "Because one day",
+      "near": 224.06
+     },
+     "fi": 1.2,
+     "why": "Q08-Q09: the tender bed comes in softly as Mum's heartfelt paragraph deletes itself, a downbeat on \"But now, let me translate\", through the four translations, Mum practising at night, the heart, and the three small things"
+    },
+    {
+     "var": "tender",
+     "from": {
+      "at": "Because one day",
+      "near": 224.06
+     },
+     "until": {
+      "at": "So your mum discovered",
+      "near": 229.02
+     },
+     "gain_db": -3,
+     "why": "\"Because one day, you might go looking for that 9-minute voice note. Keep one.\": 3 dB softer, eased over 1 s (with the Engine's 4 dB duck under \"Keep one.\"), the one soft piano note on the star"
+    },
+    {
+     "var": "tender",
+     "from": {
+      "at": "So your mum discovered",
+      "near": 229.02
+     },
+     "until": {
+      "at": "Now tell me",
+      "near": 236.92,
+      "off": -0.1
+     },
+     "why": "Q10: the tender bed stays through \"And you would not trade a single one.\" (the review: no brighter swell after \"Keep one\")"
+    },
+    {
+     "var": "end",
+     "from": {
+      "at": "Now tell me",
+      "near": 236.92,
+      "off": -0.1
+     },
+     "until": "END",
+     "fo": 0.6,
+     "why": "\"Now tell me\" and the end screen: the warm close, its final chord landing at 247.7 s and dying away by 251.6 s"
+    }
+   ],
+   "cover": "timeline",
+   "why_cover": "The music follows this timeline over the whole video, whatever spans of the cue sheet carry a music bed (the Engine's sheet has a music bed everywhere; its comedy_a/comedy_b names are mapped here to T1 and T2 per chapter as the sheet asks, its Q07 bed is the typing hold, and its turn and tender beds are one tender take)."
+  },
+  "dawn_birds": {
+   "file": "dawn_birds",
+   "rel_db": -26.0,
+   "fi": 0.6,
+   "fo": 0.8,
+   "why": "the bedroom at dawn (the Engine's bed, level -26): a robin outside, low-passed, 26 dB under the voice's integrated loudness"
+  },
+  "clock_tick_loop": {
+   "file": "clock_tick",
+   "rel_db": -22.0,
+   "fi": 0.1,
+   "fo": 0.3,
+   "why": "\"It says typing for four minutes\": the clock counting (the Engine's bed, level -22), One Too Many's tick and tock looped"
+  },
+  "kitchen_room": null,
+  "rooms_why": "Silent on purpose: under the narration and a music bed a room tone only adds mud; the voice note's kitchen is told by its kettle, its door and its creak (the Engine's duck already makes room for them)."
+ },
+ "bed_aliases": {
+  "music_comedy_a": "music",
+  "music_comedy_b": "music",
+  "music_turn": "music",
+  "music_tender": "music",
+  "music_close": "music",
+  "music_main": "music",
+  "music_comedy": "music",
+  "music_soft": "music",
+  "music_steady": "music",
+  "music_end": "music",
+  "music_suspense": "music",
+  "music_hold": "music",
+  "score": "music",
+  "music_typing": "music",
+  "birds": "dawn_birds",
+  "dawn": "dawn_birds",
+  "clock_loop": "clock_tick_loop",
+  "ticking": "clock_tick_loop"
+ },
+ "cues": {
+  "pop": {
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ],
+   "rel_db": -22.5,
+   "align": "start",
+   "class": "pop"
+  },
+  "blink": {
+   "file": "pop_3",
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop"
+  },
+  "whoosh": {
+   "rel_db": -22,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh",
+   "variants": [
+    {
+     "if_word": "^forward",
+     "file": "forward_whoosh",
+     "rel_db": -10.5,
+     "class": "story",
+     "align": "start"
+    }
+   ]
+  },
+  "whoosh_2": {
+   "file": "whoosh_2",
+   "rel_db": -22.5,
+   "align": "peak",
+   "class": "pop"
+  },
+  "card_land": {
+   "rel_db": -17.5,
+   "align": "peak",
+   "class": "pop",
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ]
+  },
+  "page_flip": {
+   "file": "page_flip",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "click": {
+   "file": "click",
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop"
+  },
+  "freeze": {
+   "file": "click",
+   "rel_db": -16,
+   "align": "start",
+   "class": "pop"
+  },
+  "notify": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "notify"
+  },
+  "receive": {
+   "file": "receive",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "send": {
+   "file": "send",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "typing": {
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop",
+   "file": "typing",
+   "per_n_s": 0.115,
+   "n": 8
+  },
+  "ding": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "ding",
+   "variants": [
+    {
+     "if_word": "^subscribe",
+     "mute": true
+    }
+   ]
+  },
+  "soft_ding": {
+   "file": "ding",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop"
+  },
+  "bulb": {
+   "file": "bulb",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "cloud": {
+   "file": "cloud",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "swell": {
+   "file": "swell",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "grow": {
+   "file": "grow",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop"
+  },
+  "dim": {
+   "file": "dim",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "stomach_drop": {
+   "file": "stomach_drop",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop"
+  },
+  "deflate": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "stomach_drop"
+  },
+  "wobble": {
+   "file": "wobble",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "wrong": {
+   "file": "wrong",
+   "rel_db": -20.5,
+   "align": "start",
+   "class": "pop"
+  },
+  "thud": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "thud"
+  },
+  "clock_tick": {
+   "rel_db": -10.0,
+   "align": "start",
+   "class": "story",
+   "file": "clock_tick"
+  },
+  "phone_buzz": {
+   "file": "phone_buzz",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "phone_ring": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "phone_ring"
+  },
+  "coins": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "coins"
+  },
+  "swoon": {
+   "file": "swoon",
+   "rel_db": -10,
+   "align": "start",
+   "class": "impact"
+  },
+  "sting_1": {
+   "rel_db": -8,
+   "align": "start",
+   "class": "impact",
+   "file": "sting_1"
+  },
+  "sting_2": {
+   "file": "sting_2",
+   "rel_db": -11,
+   "align": "start",
+   "class": "impact"
+  },
+  "zone_ding": {
+   "cycle": [
+    "meter_1",
+    "meter_2",
+    "meter_3"
+   ],
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story"
+  },
+  "strings": {
+   "file": "meter_2",
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story"
+  },
+  "stamp": {
+   "rel_db": -4.5,
+   "align": "peak",
+   "class": "impact",
+   "file": "stamp",
+   "variants": [
+    {
+     "if_word": "^(100|accepted|swears)",
+     "file": "stamp_yes",
+     "rel_db": -5
+    }
+   ]
+  },
+  "stamp_yes": {
+   "file": "stamp_yes",
+   "rel_db": -5,
+   "align": "peak",
+   "class": "impact"
+  },
+  "snore": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "cycle": [
+    "snore",
+    "snore_2"
+   ]
+  },
+  "huff": {
+   "file": "huff",
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story"
+  },
+  "sigh": {
+   "file": "sigh",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "after_speech": 1.0
+  },
+  "strain": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "strain"
+  },
+  "creak": {
+   "file": "lid_creak",
+   "rel_db": -15.5,
+   "align": "start",
+   "class": "story"
+  },
+  "door_creak": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "lid_creak"
+  },
+  "chairs": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "chairs"
+  },
+  "lab_beep": {
+   "file": "lab_beep",
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story"
+  },
+  "pile_topple": {
+   "file": "pile_topple",
+   "rel_db": -9,
+   "align": "start",
+   "class": "impact"
+  },
+  "plate_slide": {
+   "file": "plate_slide",
+   "rel_db": -18,
+   "align": "start",
+   "class": "pop"
+  },
+  "clink": {
+   "file": "clink",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "heartbeat": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "heartbeat_1"
+  },
+  "door": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "door_pop"
+  },
+  "footsteps": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "step_1",
+    "step_2",
+    "step_3",
+    "step_4"
+   ],
+   "n": 4,
+   "gap": 0.42
+  },
+  "ring_pickup": {
+   "file": "mobile_ring_pickup",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "ring_once": {
+   "file": "mobile_ring",
+   "rel_db": -16.5,
+   "align": "start",
+   "class": "story"
+  },
+  "pickup": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "pickup"
+  },
+  "dream_in": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "dream_in"
+  },
+  "dream_waves": {
+   "file": "dream_waves",
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop"
+  },
+  "dream_pop": {
+   "file": "dream_pop",
+   "rel_db": -3.0,
+   "align": "start",
+   "class": "impact"
+  },
+  "crickets": {
+   "file": "crickets",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "curtains": {
+   "file": "curtains",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage": {
+   "cycle": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "stage_4"
+   ],
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "variants": [
+    {
+     "if_word": "^four$",
+     "mute": true
+    }
+   ]
+  },
+  "stage_1": {
+   "file": "stage_1",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage_2": {
+   "file": "stage_2",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage_3": {
+   "file": "stage_3",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "stage_4": {
+   "file": "stage_4",
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story"
+  },
+  "glitch": {
+   "file": "glitch",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "feature_chime": {
+   "file": "feature_chime",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "toggle_on": {
+   "file": "toggle_on",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "spotlight": {
+   "file": "spotlight",
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story"
+  },
+  "found": {
+   "file": "found",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "loading": {
+   "file": "loading",
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop"
+  },
+  "chat_flurry": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "chat_flurry"
+  },
+  "gavel": {
+   "file": "gavel_bang",
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "impact"
+  },
+  "rewind": {
+   "file": "rewind",
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop"
+  },
+  "power_down": {
+   "file": "power_down",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "atm_offline": {
+   "file": "power_down",
+   "rel_db": -12,
+   "align": "start",
+   "class": "impact"
+  },
+  "slump": {
+   "file": "slump",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "flip": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "flip"
+  },
+  "stomp": {
+   "file": "stomp",
+   "rel_db": -15,
+   "align": "start",
+   "class": "story"
+  },
+  "big_footsteps": {
+   "rel_db": -9,
+   "align": "start",
+   "class": "story",
+   "steps": [
+    "stomp_1",
+    "stomp_2",
+    "stomp_3",
+    "stomp_4"
+   ],
+   "n": 4,
+   "gap": 0.4
+  },
+  "frost": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "frost"
+  },
+  "sofa_scrape": {
+   "file": "sofa_scrape",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "fade_shimmer": {
+   "file": "fade_shimmer",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "gasp": {
+   "rel_db": -11,
+   "align": "start",
+   "class": "story",
+   "file": "gasp",
+   "after_speech": 0.5
+  },
+  "paper_tear": {
+   "file": "paper_tear",
+   "rel_db": -8,
+   "align": "start",
+   "class": "impact"
+  },
+  "update_chime": {
+   "file": "update_chime",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "lock": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "lock"
+  },
+  "zip": {
+   "file": "zip",
+   "rel_db": -9,
+   "align": "start",
+   "class": "impact"
+  },
+  "unroll": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "unroll"
+  },
+  "crumple": {
+   "file": "crumple",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "notif_flood": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "notif_flood"
+  },
+  "silent_click": {
+   "file": "silent_click",
+   "rel_db": -6,
+   "align": "start",
+   "class": "story"
+  },
+  "sofa_sit": {
+   "file": "sofa_sit",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "yawn": {
+   "file": "yawn",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story"
+  },
+  "drum_roll": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "drum_roll",
+   "loop_from_s": 0.3,
+   "cut_s": 0.02
+  },
+  "throat_clear": {
+   "file": "throat_clear",
+   "rel_db": -16,
+   "align": "start",
+   "class": "story"
+  },
+  "chalk": {
+   "file": "chalk",
+   "rel_db": -12,
+   "align": "start",
+   "class": "story"
+  },
+  "chalk_line": {
+   "file": "chalk_stroke",
+   "rel_db": -11,
+   "align": "start",
+   "class": "story"
+  },
+  "chalk_x": {
+   "file": "chalk_x",
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "after_speech": 0.6
+  },
+  "pen_cross": {
+   "file": "chalk",
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "per_n_s": 0.1
+  },
+  "sad_note": {
+   "file": "sad_note",
+   "rel_db": -14,
+   "align": "start",
+   "class": "story"
+  },
+  "tiny_cannon": {
+   "file": "tiny_cannon",
+   "rel_db": -11,
+   "align": "start",
+   "class": "story"
+  },
+  "warm_chord": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "warm_chord"
+  },
+  "tick": {
+   "rel_db": -23.0,
+   "align": "start",
+   "class": "pop",
+   "file": "click"
+  },
+  "tick_count": {
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "click"
+   ],
+   "n": 7,
+   "gap": 0.13
+  },
+  "counter_ticks": {
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "click"
+   ],
+   "n": 4,
+   "gap": 0.3
+  },
+  "calendar_flips": {
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "page_flip"
+   ],
+   "n": 3,
+   "gap": 0.3
+  },
+  "board_zones": {
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "n": 4,
+   "gap": 0.18
+  },
+  "button_jab": {
+   "file": "click",
+   "rel_db": -19.5,
+   "align": "start",
+   "class": "story"
+  },
+  "button_mash": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "click"
+   ],
+   "n": 5,
+   "gap": 0.16
+  },
+  "bubble_pop": {
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ],
+   "rel_db": -23,
+   "align": "start",
+   "class": "pop",
+   "variants": [
+    {
+     "if_word": "^no$",
+     "file": "dream_pop",
+     "rel_db": -3.0,
+     "class": "impact"
+    }
+   ]
+  },
+  "hand_up": {
+   "rel_db": -26,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "head_scratch": {
+   "file": "pop_3",
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop"
+  },
+  "nod_hmm": {
+   "file": "pop_3",
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop"
+  },
+  "tea_sip": {
+   "file": "clink",
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop"
+  },
+  "track_ding": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "track_ding"
+  },
+  "track_slide": {
+   "rel_db": -22.5,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "whisper": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "whisper"
+  },
+  "vault_shut": {
+   "rel_db": -9.5,
+   "align": "start",
+   "class": "impact",
+   "file": "vault_slam"
+  },
+  "vault_swing": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "vault_swing"
+  },
+  "vault_clunk": {
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "impact",
+   "file": "vault_clunk"
+  },
+  "vault_spin": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "vault_spin"
+  },
+  "vault_open": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "lid_creak"
+  },
+  "papers": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "paper_flurry"
+  },
+  "tiptoe": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "tiptoe"
+  },
+  "organ_chord": {
+   "rel_db": -17,
+   "align": "start",
+   "class": "story",
+   "file": "organ_chord"
+  },
+  "hands_raise": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "organ_chord",
+   "variants": [
+    {
+     "if_word": "^pray",
+     "file": "whoosh_2",
+     "rel_db": -24,
+     "class": "pop",
+     "align": "peak"
+    }
+   ]
+  },
+  "amen_murmur": {
+   "rel_db": -16.5,
+   "align": "start",
+   "class": "story",
+   "file": "organ_chord"
+  },
+  "bird": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "bird_tweet",
+   "after_speech": 0.8
+  },
+  "bird_flutter": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "bird_flutter",
+   "after_speech": 0.8
+  },
+  "flutter": {
+   "rel_db": -17,
+   "align": "start",
+   "class": "story",
+   "file": "wing_flutter"
+  },
+  "scooter": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "scooter"
+  },
+  "van_zoom": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "van_zoom",
+   "after_speech": 0.7
+  },
+  "van_doors": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "door_slam_2"
+  },
+  "van_door_slam": {
+   "rel_db": -10,
+   "align": "start",
+   "class": "story",
+   "file": "van_door_slam"
+  },
+  "engine_idle": {
+   "rel_db": -18,
+   "align": "start",
+   "class": "story",
+   "file": "engine_idle"
+  },
+  "ice_crack": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "ice_crack"
+  },
+  "coin_drop": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "coin_drop"
+  },
+  "window_open": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "steps": [
+    "window_open",
+    "door_pop"
+   ],
+   "n": 12,
+   "gap": 0.33
+  },
+  "drawer_open": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "drawer_open"
+  },
+  "drawer_close": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "drawer_close"
+  },
+  "drawer_set": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "thud"
+  },
+  "key_turn": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "key_turn"
+  },
+  "drawer_lock": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "drawer_lock"
+  },
+  "shop_bell": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "shop_bell"
+  },
+  "tumbleweed": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "tumbleweed",
+   "after_speech": 0.8
+  },
+  "wind": null,
+  "mirror_shimmer": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "mirror_shimmer"
+  },
+  "peek": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "mirror_shimmer",
+   "variants": [
+    {
+     "if_word": "^travel",
+     "file": "pop_3",
+     "rel_db": -24,
+     "class": "pop"
+    }
+   ]
+  },
+  "beam": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "mirror_shimmer"
+  },
+  "shh": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "whisper"
+  },
+  "clock_spin": {
+   "rel_db": -11,
+   "align": "start",
+   "class": "story",
+   "file": "clock_spin"
+  },
+  "toy_horn": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "toy_horn"
+  },
+  "scooter_pass": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "toy_horn"
+  },
+  "car_pass": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "toy_horn"
+  },
+  "boing": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "boing"
+  },
+  "box_open": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "tiny_cannon"
+  },
+  "ring_sparkle": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "bulb"
+  },
+  "sparkle": {
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story",
+   "file": "bulb"
+  },
+  "thumbs_up": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "file": "grow"
+  },
+  "sign_drop": {
+   "rel_db": -19,
+   "align": "peak",
+   "class": "pop",
+   "file": "card_land_2"
+  },
+  "sign_pop": {
+   "rel_db": -20.5,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "sign_swing": {
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story",
+   "file": "wobble"
+  },
+  "scales_creak": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "wobble"
+  },
+  "alarm_soft": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "lab_beep"
+  },
+  "pen_route": {
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "file": "chalk"
+  },
+  "catch": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "file": "thud"
+  },
+  "badge_pin": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "lock"
+  },
+  "fanfare_small": {
+   "rel_db": -11,
+   "align": "start",
+   "class": "impact",
+   "file": "sting_2"
+  },
+  "mobile_ring": {
+   "rel_db": -17.5,
+   "align": "start",
+   "class": "story",
+   "file": "mobile_ring"
+  },
+  "arrows_scatter": {
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "whoosh_2",
+    "whoosh"
+   ],
+   "n": 4,
+   "gap": 0.13
+  },
+  "paper": {
+   "rel_db": -21,
+   "align": "start",
+   "class": "pop",
+   "file": "page_flip"
+  },
+  "camera_shutter": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "camera_shutter"
+  },
+  "shrug": {
+   "rel_db": -26,
+   "align": "start",
+   "class": "pop",
+   "file": "pop_3"
+  },
+  "hop": {
+   "rel_db": -24,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop_2",
+    "pop",
+    "pop_3"
+   ]
+  },
+  "halo_ting": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "stage_1",
+    "stage_2",
+    "stage_3",
+    "ding"
+   ]
+  },
+  "chatter": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "chatter"
+  },
+  "wave": {
+   "rel_db": -26,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "tile": {
+   "rel_db": -19,
+   "align": "peak",
+   "class": "pop",
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ]
+  },
+  "card_slide": {
+   "rel_db": -22.5,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "lights_on": {
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "click"
+   ],
+   "n": 10,
+   "gap": 0.16
+  },
+  "gulp": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "gulp"
+  },
+  "ka_ching": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "ka_ching",
+   "after_speech": 0.6
+  },
+  "app_welcome": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "update_chime"
+  },
+  "buzz": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "buzz_table"
+  },
+  "phone_hop": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "phone_hop"
+  },
+  "sofa_flop": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "sofa_sit"
+  },
+  "card_fan": {
+   "rel_db": -20,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "n": 5,
+   "gap": 0.09
+  },
+  "soft_glow": {
+   "rel_db": -22.5,
+   "align": "start",
+   "class": "pop",
+   "file": "glow"
+  },
+  "msg_card": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "msg_card",
+   "lead_speech": 0.25,
+   "max_lead": 0.2,
+   "heard_db": -11.0,
+   "why": "the MESSAGE card, five times at one level (11 dB under the voice as heard), clear of the spoken \"Message\": at least 0.25 s before its onset, but never more than 0.2 s ahead of the card"
+  },
+  "msg_in": {
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story",
+   "file": "receive",
+   "variants": [
+    {
+     "if_word": "^one$",
+     "rel_db": -21.0
+    }
+   ]
+  },
+  "groan": {
+   "rel_db": -14.5,
+   "align": "start",
+   "class": "story",
+   "file": "huff"
+  },
+  "glitter_fall": {
+   "rel_db": -14.0,
+   "align": "start",
+   "class": "story",
+   "file": "glitter"
+  },
+  "wordart_pop": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "file": "retro_pop"
+  },
+  "group_ping": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "notify"
+  },
+  "question": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "send"
+  },
+  "angelic_chord": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "angelic"
+  },
+  "meow": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "meow",
+   "after_speech": 0.6,
+   "why": "the waving cat, in the 1.1 s pause after \"cat.\" (44.05 s), raised to about 9.5 dB under the voice as heard"
+  },
+  "card_whoosh": {
+   "rel_db": -20.0,
+   "align": "peak",
+   "class": "pop",
+   "cycle": [
+    "whoosh",
+    "whoosh_2"
+   ]
+  },
+  "hearts_float": {
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "pop_2",
+    "pop",
+    "pop_3"
+   ],
+   "n": 3,
+   "gap": 0.14
+  },
+  "blink_beat": {
+   "rel_db": -28.0,
+   "align": "start",
+   "class": "pop",
+   "file": "pop_3"
+  },
+  "nod": {
+   "rel_db": -25.0,
+   "align": "start",
+   "class": "pop",
+   "file": "pop_3"
+  },
+  "thunder_small": {
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story",
+   "file": "thunder_small"
+  },
+  "strike": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "chalk_stroke"
+  },
+  "sip": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "gulp"
+  },
+  "scroll": {
+   "rel_db": -22.0,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "ominous_sting": {
+   "rel_db": -7.5,
+   "align": "start",
+   "class": "impact",
+   "file": "ominous"
+  },
+  "cat_hiss": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "cat_hiss"
+  },
+  "contacts_pop": {
+   "rel_db": -24.0,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ],
+   "n": 10,
+   "gap": 0.07
+  },
+  "shrink": {
+   "rel_db": -23.5,
+   "align": "start",
+   "class": "pop",
+   "file": "stomach_drop"
+  },
+  "alarm": {
+   "rel_db": -15.5,
+   "align": "start",
+   "class": "story",
+   "file": "siren"
+  },
+  "thump": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "thud"
+  },
+  "thinking_whirr": {
+   "rel_db": -18.5,
+   "align": "start",
+   "class": "pop",
+   "file": "loading"
+  },
+  "thought_pop": {
+   "rel_db": -19.0,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "monitor_beeps": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "heart_monitor"
+  },
+  "referee_whistle": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "referee_whistle"
+  },
+  "crowd_cheer": {
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "story",
+   "file": "crowd_cheer",
+   "after_speech": 0.4,
+   "why": "the scoreboard crowd, in the pause after \"sport.\" (91.85 s; the whistle stays on the word), lifted to about 8 dB under the voice as heard"
+  },
+  "dial": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "dial"
+  },
+  "freeze_frame": {
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story",
+   "file": "camera_shutter"
+  },
+  "pause_click": {
+   "rel_db": -10.5,
+   "align": "start",
+   "class": "story",
+   "file": "play_click"
+  },
+  "sticker_pop": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "file": "pop_2"
+  },
+  "button_press": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "subscribe_press"
+  },
+  "wink_ting": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "file": "ding"
+  },
+  "cushion_creak": {
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story",
+   "file": "sofa_sit"
+  },
+  "boss_slam": {
+   "rel_db": -7.5,
+   "align": "start",
+   "class": "impact",
+   "file": "boss_sting"
+  },
+  "boss_rumble": null,
+  "boss_sting": null,
+  "mic_bump": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "mic_bump"
+  },
+  "progress_tick": {
+   "rel_db": -24.0,
+   "align": "start",
+   "class": "pop",
+   "file": "click"
+  },
+  "kettle_whistle": {
+   "file": "kettle_swell",
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "story",
+   "why": "the kettle swells under \"kettle,\" into the 0.33 s pause before \"a door\" (its peak at 0.52 s lands at about 127.2 s), raised to about 9.5 dB under the voice as heard"
+  },
+  "door_slam": {
+   "rel_db": -9.0,
+   "align": "start",
+   "class": "story",
+   "file": "door_slam",
+   "after_speech": 0.5,
+   "why": "the door bangs in the pause after \"door,\" (127.9 s), not under the word"
+  },
+  "rice_bubble": {
+   "rel_db": -19.5,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "meter_hold": {
+   "rel_db": -19.5,
+   "align": "start",
+   "class": "pop",
+   "file": "swell"
+  },
+  "bye_pop": {
+   "rel_db": -20.5,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "fast_forward": {
+   "rel_db": -9.5,
+   "align": "start",
+   "class": "story",
+   "file": "clock_spin"
+  },
+  "alarm_short": {
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "file": "lab_beep"
+  },
+  "typing_blip": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "typing_dots"
+  },
+  "timer_ding": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "file": "ding"
+  },
+  "suspense_riser": null,
+  "sad_trombone": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "sad_trombone",
+   "after_speech": 0.6
+  },
+  "keyboard_delete": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "delete_run",
+   "loop_from_s": 1.0,
+   "cut_s": 0.03
+  },
+  "send_whoosh": {
+   "rel_db": -19,
+   "align": "start",
+   "class": "pop",
+   "file": "send"
+  },
+  "soft_chimes": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "soft_chimes"
+  },
+  "tap": {
+   "rel_db": -20.0,
+   "align": "start",
+   "class": "pop",
+   "file": "screen_tap"
+  },
+  "pen_scratch": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "chalk"
+  },
+  "gather_whoosh": {
+   "rel_db": -12.0,
+   "align": "start",
+   "class": "story",
+   "file": "swell"
+  },
+  "heart_glow": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "warm_chord"
+  },
+  "heart_pop": {
+   "rel_db": -9.0,
+   "align": "start",
+   "class": "story",
+   "file": "heart_pop"
+  },
+  "family_aww": {
+   "rel_db": -11.5,
+   "align": "start",
+   "class": "story",
+   "file": "chat_flurry"
+  },
+  "ringback": {
+   "rel_db": -13.0,
+   "align": "start",
+   "class": "story",
+   "file": "ringback"
+  },
+  "soft_gasp": {
+   "rel_db": -12.5,
+   "align": "start",
+   "class": "story",
+   "file": "gasp",
+   "after_speech": 0.5
+  },
+  "record_start": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "rec_start"
+  },
+  "record_stop": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "rec_stop"
+  },
+  "heartbeat_soft": {
+   "rel_db": -15.0,
+   "align": "start",
+   "class": "story",
+   "file": "heartbeat_1"
+  },
+  "star_ting": {
+   "file": "keep_note",
+   "rel_db": -17.0,
+   "align": "start",
+   "class": "story",
+   "why": "the voice note starred: one soft felt-piano E-flat5 (the review: no success ting)"
+  },
+  "soft_pop": {
+   "rel_db": -22.0,
+   "align": "start",
+   "class": "pop",
+   "cycle": [
+    "pop",
+    "pop_2",
+    "pop_3"
+   ]
+  },
+  "hug_rustle": {
+   "rel_db": -16.5,
+   "align": "start",
+   "class": "story",
+   "file": "hug_rustle"
+  },
+  "card_drop": {
+   "rel_db": -11.0,
+   "align": "start",
+   "class": "story",
+   "file": "jar_drop"
+  },
+  "whoosh_soft": {
+   "rel_db": -23.5,
+   "align": "peak",
+   "class": "pop",
+   "file": "whoosh_2"
+  },
+  "typing_taps": {
+   "rel_db": -18,
+   "align": "start",
+   "class": "story",
+   "file": "typing_taps"
+  },
+  "typing_dots": {
+   "rel_db": -17,
+   "align": "start",
+   "class": "story",
+   "file": "typing_dots"
+  },
+  "delete_run": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "delete_run"
+  },
+  "forward_whoosh": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "forward_whoosh"
+  },
+  "glitter": {
+   "rel_db": -15,
+   "align": "start",
+   "class": "story",
+   "file": "glitter"
+  },
+  "kettle": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "kettle"
+  },
+  "boss_hit": {
+   "rel_db": -10,
+   "align": "start",
+   "class": "impact",
+   "file": "boss_hit"
+  },
+  "subscribe_press": {
+   "rel_db": -12,
+   "align": "start",
+   "class": "story",
+   "file": "subscribe_press"
+  },
+  "play_click": {
+   "rel_db": -16,
+   "align": "start",
+   "class": "story",
+   "file": "play_click"
+  },
+  "heart_monitor": {
+   "rel_db": -14,
+   "align": "start",
+   "class": "story",
+   "file": "heart_monitor"
+  },
+  "angelic": {
+   "rel_db": -13,
+   "align": "start",
+   "class": "story",
+   "file": "angelic"
+  },
+  "ominous": {
+   "rel_db": -9,
+   "align": "start",
+   "class": "impact",
+   "file": "ominous"
+  },
+  "kettle_swell": {
+   "file": "kettle_swell",
+   "rel_db": -8.5,
+   "align": "start",
+   "class": "story",
+   "why": "the kettle swells under \"kettle,\" into the 0.33 s pause before \"a door\" (its peak at 0.52 s lands at about 127.2 s), raised to about 9.5 dB under the voice as heard"
+  },
+  "squint_groan": {
+   "file": "huff",
+   "rel_db": -13.5,
+   "align": "start",
+   "class": "story",
+   "why": "squinting at the 1998 word art: a small huff, soft (a voice under the voice)"
+  },
+  "key_tap": {
+   "file": "screen_tap",
+   "rel_db": -18.0,
+   "align": "start",
+   "class": "pop",
+   "why": "a tap on the translator card"
+  },
+  "heart_float": {
+   "rel_db": -22,
+   "align": "start",
+   "class": "pop",
+   "steps": [
+    "pop_2",
+    "pop",
+    "pop_3"
+   ],
+   "n": 3,
+   "gap": 0.14,
+   "why": "the heart floating up: three soft rising pops"
+  },
+  "card_flick": {
+   "cycle": [
+    "card_land_1",
+    "card_land_2",
+    "card_land_3"
+   ],
+   "rel_db": -17.0,
+   "align": "peak",
+   "class": "pop",
+   "why": "the comment cards flicked into the jar, six of them"
+  }
+ },
+ "aliases": {
+  "timer": "clock_tick",
+  "yes_dark": "power_down",
+  "counter_tick": "click",
+  "counter_land": "ding",
+  "vibes": "wobble",
+  "tray": "plate_slide",
+  "glasses": "click",
+  "clipboard": "card_land",
+  "atm_beep": "lab_beep",
+  "memo": "card_land",
+  "last_seen": "dim",
+  "message": "receive",
+  "stand_tall": "grow",
+  "cross": "chalk_x",
+  "line_draw": "chalk_line",
+  "jar": "card_drop",
+  "bubble_flip": "flip",
+  "card_flip": "flip",
+  "sofa_settle": "sofa_sit",
+  "timer_tick": "clock_tick",
+  "switch_off": "click",
+  "meter_up": "grow",
+  "meter_lamp": "stage",
+  "tag_pop": "pop",
+  "paper_stack": "card_land",
+  "ring": "ring_sparkle",
+  "phone_grab": "pickup",
+  "dream_harp": "dream_in",
+  "dream_grow": "dream_waves",
+  "jolt": "whoosh_2",
+  "call_connect": "notify",
+  "door_open": "door",
+  "unpack": "thud",
+  "counter_ding": "ding",
+  "stand_up": "whoosh_2",
+  "curtain_open": "curtains",
+  "curtain_call": "curtains",
+  "skull_glitch": "glitch",
+  "phone_tap": "click",
+  "feature_popup": "feature_chime",
+  "spotlight_on": "spotlight",
+  "footsteps_heels": "footsteps",
+  "dramatic_sting": "sting_1",
+  "swoon_wobble": "swoon",
+  "deadpan_blink": "blink",
+  "result_ding": "found",
+  "meter_rise": "swell",
+  "buzzer": "wrong",
+  "empty_clunk": "thud",
+  "message_in": "receive",
+  "chair_creak": "creak",
+  "lean_creak": "creak",
+  "glasses_on": "click",
+  "snore_soft": "snore",
+  "scroll_unroll": "unroll",
+  "freeze_whoosh": "whoosh",
+  "cash_hand": "coins",
+  "till_beep": "lab_beep",
+  "crowd_groan": "slump",
+  "translate_beep": "lab_beep",
+  "chalk_strike": "chalk_line",
+  "chalk_write": "chalk",
+  "envelope_wobble": "wobble",
+  "soft_no": "pop",
+  "harrumph": "huff",
+  "status_post": "notify",
+  "sofa_drag": "sofa_scrape",
+  "string_twang": "strings",
+  "relief_sigh": "sigh",
+  "zone_reveal": "sting_2",
+  "rise_chime": "grow",
+  "strain_creak": "strain",
+  "pile_crash": "pile_topple",
+  "crowd_gasp": "gasp",
+  "install_chime": "update_chime",
+  "mouse_click": "click",
+  "lock_rattle": "lock",
+  "poof": "cloud",
+  "heart_pat": "heartbeat",
+  "strain_hum": "wobble",
+  "paper_crumple": "crumple",
+  "chair_drag": "chairs",
+  "volume_rise": "swell",
+  "volume_drop": "dim",
+  "loading_loop": "loading",
+  "chalk_cross": "chalk_x",
+  "polite_no": "pop",
+  "switch_silent": "silent_click",
+  "content_sigh": "sigh",
+  "jar_clink": "clink",
+  "wave_whoosh": "whoosh_2",
+  "contented_sigh": "sigh",
+  "silent_mode": "silent_click",
+  "phone_silent": "silent_click",
+  "curtain": "curtains",
+  "hack": "glitch",
+  "hacker": "glitch",
+  "found_chime": "found",
+  "chat_whoosh": "chat_flurry",
+  "group_chat": "chat_flurry",
+  "gavel_bang": "gavel",
+  "judge_gavel": "gavel",
+  "atm_power_down": "atm_offline",
+  "out_of_service": "atm_offline",
+  "frost_crackle": "frost",
+  "cold_shoulder": "frost",
+  "sofa": "sofa_scrape",
+  "shimmer": "fade_shimmer",
+  "fade_out": "fade_shimmer",
+  "disappear": "fade_shimmer",
+  "creak_door": "door_creak",
+  "tear": "paper_tear",
+  "contract_tear": "paper_tear",
+  "update": "update_chime",
+  "zipper": "zip",
+  "mouth_zip": "zip",
+  "unroll_scroll": "unroll",
+  "crumple_paper": "crumple",
+  "notifications": "notif_flood",
+  "notification_flood": "notif_flood",
+  "flood": "notif_flood",
+  "spinner": "loading",
+  "dream": "dream_in",
+  "dream_bubble": "dream_in",
+  "dream_burst": "dream_pop",
+  "first_ring": "ring_pickup",
+  "phone_pickup": "pickup",
+  "answer": "pickup",
+  "stage_ding": "stage",
+  "meter_ding": "stage",
+  "gasp_crowd": "gasp",
+  "stamp_granted": "stamp_yes",
+  "permission": "stamp_yes",
+  "subscription": "stamp",
+  "beep": "lab_beep",
+  "vibrate": "phone_buzz",
+  "ping": "notify",
+  "notification": "notify",
+  "steps": "footsteps",
+  "walk": "footsteps",
+  "swish": "whoosh",
+  "wipe": "whoosh",
+  "bubble": "pop",
+  "icon": "pop",
+  "chime": "soft_ding",
+  "whisper_swish": "whisper",
+  "whisper_chain": "whisper",
+  "psst": "whisper",
+  "shush": "shh",
+  "tracking_ding": "track_ding",
+  "track_update": "track_ding",
+  "tracking_update": "track_ding",
+  "track_card": "track_slide",
+  "card_in": "track_slide",
+  "vault": "vault_shut",
+  "vault_door": "vault_shut",
+  "vault_close": "vault_shut",
+  "over_easy": "vault_spin",
+  "papers_fly": "papers",
+  "paper_flurry": "papers",
+  "parcel_tiptoe": "tiptoe",
+  "sneak": "tiptoe",
+  "church_bell": "organ_chord",
+  "organ": "organ_chord",
+  "prayer": "organ_chord",
+  "bird_chirp": "bird",
+  "chirp": "bird",
+  "wings": "flutter",
+  "delivery_scooter": "scooter",
+  "scooter_putt": "scooter",
+  "van": "van_zoom",
+  "express": "van_zoom",
+  "van_door": "van_doors",
+  "windows_open": "window_open",
+  "street_pops": "window_open",
+  "doors_open": "window_open",
+  "drawer_click": "drawer_lock",
+  "drawer": "drawer_close",
+  "shop_door_bell": "shop_bell",
+  "bell": "shop_bell",
+  "tumbleweed_whoosh": "tumbleweed",
+  "mirror": "mirror_shimmer",
+  "reflection": "mirror_shimmer",
+  "clock_hands": "clock_spin",
+  "spin": "clock_spin",
+  "horn": "toy_horn",
+  "honk": "toy_horn",
+  "glow": "beam",
+  "prayer_beam": "beam",
+  "halo": "angelic_chord",
+  "sign": "sign_pop",
+  "last_stop": "sign_pop",
+  "bus_stop": "sign_pop",
+  "pin": "pop",
+  "pin_drop": "pop",
+  "map_unroll": "unroll",
+  "parcel_land": "thud",
+  "heavy": "thud",
+  "box_pop": "box_open",
+  "shop_pop": "box_open",
+  "wedding_ring": "ring_sparkle",
+  "supplier": "boing",
+  "spring": "boing",
+  "promoted": "badge_pin",
+  "badge": "badge_pin",
+  "proud": "fanfare_small",
+  "warning": "sign_swing",
+  "warning_sign": "sign_swing",
+  "lineup": "camera_shutter",
+  "flash": "camera_shutter",
+  "scales": "scales_creak",
+  "balance": "scales_creak",
+  "newspaper": "page_flip",
+  "calendar": "calendar_flips",
+  "first_customer": "shop_bell",
+  "till": "ka_ching",
+  "register": "ka_ching",
+  "comment": "notify",
+  "comment_pop": "notify",
+  "eyes_sparkle": "sparkle",
+  "gossip_sparkle": "sparkle",
+  "street_chatter": "chatter",
+  "neighbours": "chatter",
+  "plan_ride": "scooter_pass",
+  "lights": "lights_on",
+  "window_light": "lights_on",
+  "phone_call": "phone_ring",
+  "mum_ring": "mobile_ring",
+  "arrows": "arrows_scatter",
+  "route": "pen_route",
+  "dotted_route": "pen_route",
+  "msg_card_pop": "msg_card",
+  "message_card": "msg_card",
+  "card_ping": "msg_card",
+  "vibrate_table": "buzz",
+  "phone_buzz_table": "buzz",
+  "glitter_rain": "glitter_fall",
+  "rose_sparkle": "sparkle",
+  "forward_arrow": "forward_whoosh",
+  "forward_send": "forward_whoosh",
+  "monitor": "monitor_beeps",
+  "heart_rate": "monitor_beeps",
+  "kettle_boil": "kettle_whistle",
+  "door_bang": "door_slam",
+  "vn_play": "play_click",
+  "play": "play_click",
+  "voice_note_play": "play_click",
+  "typing_dot": "typing_blip",
+  "dots": "typing_blip",
+  "backspace": "keyboard_delete",
+  "delete": "keyboard_delete",
+  "cheer": "crowd_cheer",
+  "stadium": "crowd_cheer",
+  "whistle": "referee_whistle",
+  "boss": "boss_slam",
+  "boss_bar": "boss_slam",
+  "subscribe": "button_press",
+  "heart": "heart_pop",
+  "heart_react": "heart_pop",
+  "cat": "meow",
+  "black_cat": "cat_hiss",
+  "bad_luck": "ominous_sting",
+  "trombone": "sad_trombone",
+  "record": "record_start",
+  "call_out": "dial",
+  "ring_back": "ringback",
+  "screen_tap": "tap"
+ }
+}

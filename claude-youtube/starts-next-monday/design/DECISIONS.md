@@ -1,0 +1,17 @@
+# POV: Your Entire Life Starts Next Monday: decisions
+
+Settled with the author, or proposed and open to them. Started 2026-12-07.
+
+| Decision | Choice |
+| --- | --- |
+| Channel | Beyond the Ordinary (the author: "This is for beyond the ordinary channel"). |
+| Format | Long-form YouTube, 1920×1080, 24 fps, about 3:37: the 208.84 s narration and an 8 s end screen. |
+| Voice | The author's recording (`pov-your-entire-life-starts-next-monday.wav`, 24 kHz mono), kept losslessly as `audio/vo/voice.flac` and used whole as the narration and the clock. Word times: Whisper small.en via `tools/whisper_words.py`; the doubtful passages re-heard with whisper-large-v3-turbo. `tools/vo_edit.py` writes "Monday you" (heard as "MondayU"), restores "drinks" (water), "Due to Monday" (heard "Do to"), "One." and "color-coded". |
+| Build | In code on the series engine, every shot anchored to a spoken word, by a team of five agents (Characters, Sets, Engine, Sound, Packaging; Thumbnails once the picture exists). The author asked for it: "Have multiple agents to work on this". |
+| "You" | The series hero, unchanged (the narration says "him"). He wears his teal hoodie as **Tuesday you**, the real you, so "the hero was whoever started first" lands on the channel's own hero. Pajamas only on "Tonight, in your pajamas" and the "Except you" beat. |
+| Monday you | New: the idealised hero. The casting sheet draws three options; the build starts on option A, a gleaming hero in a gold-and-cream tracksuit with a headband, a glint on his head and a soft gold rim light. **Open to the author.** |
+| New cast | **The brain**: a small, calm pink brain in a cardigan with a mug of tea (and sunglasses and an earpiece as the bodyguard). **Fear**: a small, nervous lavender creature, revealed inside Monday you's outfit on "fear in a nicer outfit". The `stranger`, `friend`, `coworker` and `mum` react. All international. |
+| Running gag | **The ARRIVALS board**: a split-flap board tracking MONDAY YOU, always with the same entrance and flap sound. EXPECTED MON 05:00 → DELAYED → POSTPONED, DUE TO MONDAY → … → ARRIVED (Tuesday crossed in). The brain's calm "let's do next Monday" is the second gag. |
+| Brands | None on screen: a generic video site (no logo or red play button), a generic shop, domains as invented names, a generic meditation app; the series' own subscribe button. |
+| Music | Lyria 3.5, at most 8 requests (about USD 0.08 each), all in E-flat: warm and playful, with a light Afro-pop touch; steadier and sincere from "So here is the fix"; a closing take that ends on its own chord on the end screen. **Waiting for the author's go before any request.** |
+| Master | 1080p24 H.264 at CRF 18, capped at 12 Mbps; AAC 320 kbps stereo; −14 LUFS, limiter at −2.0 dBTP (≤ −1.5 after AAC); `+faststart`. |
