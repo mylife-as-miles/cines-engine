@@ -64,7 +64,7 @@ The renders stay local in `shortNN/out/` (gitignored); the mixes and stems are c
 |---|---|---|---|---|---|
 | 01 | `short01/out/short01.mp4` | 46.250 s, 1110 frames | −14.0 LUFS | −2.23 dBTP | Ep01 E2, then E1's downbeat as the button |
 | 02 | `short02/out/short02.mp4` | 55.000 s, 1320 frames | −14.0 LUFS | −2.25 dBTP | Ep01 R4 cloud A and C, then birdsong |
-| 03 | `short03/out/short03.mp4` | 46.833 s, 1124 frames | −14.0 LUFS | −2.18 dBTP | its own score, made in code (`tools/score_short03.py`); `short03_r2.mp4` has Ep01's R2 for comparison |
+| 03 | `short03/out/short03.mp4` | 46.833 s, 1124 frames | −14.0 LUFS | −2.22 dBTP | Ep01's R2, the author's pick. The code score (`tools/score_short03.py`) is kept as an alternate, `short03_alt_score.mp4` |
 
 For each Short, the video stream is byte-identical to its checked silent picture, and Whisper hears the narration word for word with 0-frame sync.
 
@@ -93,7 +93,7 @@ For each Short, the video stream is byte-identical to its checked silent picture
 **Files.** `shortNN.mp4` is now the **captioned** delivery, burned from the lossless `shortNN_part.mkv`. Its AAC is stream-copied from `shortNN_clean.mp4`, which is the uncaptioned delivery and Sound's home.
 - Every captioned file's audio is byte-identical to its clean file's: −14.0 LUFS, −2.2 dBTP.
 - The subtitles for upload are `shortNN.srt` and `.vtt`.
-- `short03_r2.mp4` and `short03_r2_clean.mp4` are the captioned and clean comparison with Ep01's R2.
+- **Short 03's music:** the author chose Ep01's R2 over the code score. So `short03.mp4` and `short03_clean.mp4` carry R2 (AAC md5 29a3d784…), and the code-score versions are kept as `short03_alt_score.mp4` and `short03_alt_score_clean.mp4`.
 - The caption tool is `tools/captions.py`, and placement is set in `shortNN/design/captions.json`.
 
 ## Release (proposed in the PDF, not promised)
