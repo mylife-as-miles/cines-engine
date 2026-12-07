@@ -3616,7 +3616,7 @@
     // option C: the sharp executive
     cSuit: '#2E495A', cSuitSh: '#233A48', cShoe: '#4E3222',
     // the brain: pink, in a soft teal cardigan (your colour) and slippers; the bodyguard in a black suit
-    brain: '#F3A9B9', brainSh: '#DE8BA1', brainHi: '#FBD3DC', brainFold: '#C9708A', brainBrow: '#8C4A5E',
+    brain: '#F3A9B9', brainSh: '#DE8BA1', brainHi: '#FBD3DC', brainFold: '#C9708A', brainBrow: '#6E3346',
     brainCard: '#62A6AF', brainCardSh: '#4D9099', brainRib: '#4D9099', brainButton: '#FFF2D6', slipper: '#B4563F', slipperSh: '#97452F', slipperFluff: '#FFF3E4',
     guard: '#2B2D33', guardSh: '#1E2025', guardShirt: '#FFFFFF', shades: '#1A1B20', earWire: '#E9EDF0',
     // Fear: lavender, only on Fear
@@ -3697,10 +3697,11 @@
   }
   // ---- hats and heads: the headband, the glint on a bald head, half-moon reading glasses
   function headband(g, h, F) {   // head space: a terry sweatband round the forehead, a cream stripe along it
-    const p = new Path2D(); p.moveTo(-104, -40); p.quadraticCurveTo(0, -64, 104, -40); p.lineTo(102, -66); p.quadraticCurveTo(0, -92, -102, -66); p.closePath();
-    fs(g, p, F.c(h.c), 0); g.save(); g.clip(p);
-    if (h.stripe) tube(g, quadPts([-110, -54], [0, -78], [110, -54], 12), 6.5, F.c(h.stripe), F.ld * 0.45);
-    g.fillStyle = F.c(h.sh); g.fill(P([[74, -100], [130, -100], [130, -20], [80, -20]])); g.restore(); strokeP(g, p, F.lw);
+    const q = new Path2D(), R = 104, yl = y => -Math.sqrt(Math.max(0, R * R - y * y)), yA = -46, yB = -72;
+    q.moveTo(yl(yA), yA); q.quadraticCurveTo(0, -70, -yl(yA), yA); q.lineTo(-yl(yB), yB); q.quadraticCurveTo(0, -96, yl(yB), yB); q.closePath();
+    fs(g, q, F.c(h.c), 0); g.save(); g.clip(q);
+    if (h.stripe) tube(g, quadPts([-104, -58], [0, -84], [104, -58], 12), 6.5, F.c(h.stripe), F.ld * 0.45);
+    g.fillStyle = F.c(h.sh); g.fill(P([[66, -110], [130, -110], [130, -20], [72, -20]])); g.restore(); strokeP(g, q, F.lw);
   }
   const hat0 = hat;
   hat = function (g, ch, F) { if (ch.hat && ch.hat.k === 'headband') return headband(g, ch.hat, F); return hat0(g, ch, F); };   // eslint-disable-line no-func-assign
@@ -3710,8 +3711,8 @@
       g.fillStyle = 'rgba(255,255,255,0.22)'; g.fill(p); strokeP(g, p, lw); const ox = cx + s * rx(s); if (s * (s * 97 - ox) > 2) polyline(g, [[ox, y], [s * 97, G.eyeY - 4]], lw * 0.8); });
     polyline(g, quadPts([G.ex(-1) + rx(-1), y + 1], [G.fx, y - 7], [G.ex(1) - rx(1), y + 1], 6), lw * 0.8);
   }
-  function headGlint(g, F, t) {   // head space: a white shine on the dome and a four-point glint at the crown's edge, twinkling with t
-    g.save(); g.strokeStyle = F.c('#FFFFFF'); g.lineWidth = 7; g.lineCap = 'round'; const p = new Path2D(); p.arc(0, 0, 89, -2.08, -1.78); g.stroke(p); g.restore();
+  function headGlint(g, F, t, band) {   // head space: a white shine on the dome (not under a headband) and a four-point glint at the crown's edge, twinkling with t
+    if (!band) { g.save(); g.strokeStyle = F.c('#FFFFFF'); g.lineWidth = 7; g.lineCap = 'round'; const p = new Path2D(); p.arc(0, 0, 89, -2.08, -1.78); g.stroke(p); g.restore(); }
     const k = 0.82 + 0.18 * Math.sin((t || 0) * 4.2), k2 = 0.7 + 0.3 * Math.sin((t || 0) * 4.2 + 2);
     sparkle4(g, 62, -86, 27 * k, '#FFFFFF', F.lw * 0.75); sparkle4(g, 92, -56, 11 * k2, '#FFFFFF', F.lw * 0.6);
   }
@@ -3719,7 +3720,7 @@
   drawHead = function (g, ch, F, o) {   // eslint-disable-line no-func-assign
     drawHead0(g, ch, F, o);
     if (ch.readingGlasses) readingGlasses(g, F, faceGeo(100, o.turn, o.nod));
-    if (ch.glint) headGlint(g, F, F.opts && F.opts.t);
+    if (ch.glint) headGlint(g, F, F.opts && F.opts.t, ch.hat && ch.hat.k === 'headband');
   };
   const drawHeadBack0 = drawHeadBack;
   drawHeadBack = function (g, ch, F, o) {   // eslint-disable-line no-func-assign
@@ -3785,7 +3786,6 @@
       const g = F.g, c = F.c, lw = F.lw, ld = F.ld, ch = F.ch, k = clamp(+(F.opts && F.opts.unzip) || 0, 0, 1);
       const u = new Path2D(); u.moveTo(-24, -300); u.lineTo(-24, -255); u.quadraticCurveTo(0, -236, 24, -255); u.lineTo(24, -300); u.closePath(); g.fillStyle = F.skinC; g.fill(u);
       polyline(g, [[-21, -282], [-21, -254]], lw * 0.8); polyline(g, [[21, -282], [21, -254]], lw * 0.8); tube(g, quadPts([-26, -256], [0, -234], [26, -256], 8), 7, c(t.sh), ld * 0.6);
-      [-1, 1].forEach(s => polyline(g, quadPts([s * 30, -150], [s * 12, -120], [s * 30, -96], 6), ld * 0.7));   // the chest's shape under the tee
       if (k > 0.001) unzipReveal(F, t, k, -240, t.sh);
       else { const cx = 0, cy = -176; fs(g, circ(cx, cy, 34), c(t.emblemBg), lw * 0.85); g.save(); g.clip(circ(cx, cy, 34));
         fs(g, circ(cx, cy + 12, 17), c(t.emblem), ld * 0.9); for (let i = 0; i < 7; i++) { const a = PI + PI * (i + 0.5) / 7; polyline(g, [[cx + Math.cos(a) * 22, cy + 12 + Math.sin(a) * 22], [cx + Math.cos(a) * 31, cy + 12 + Math.sin(a) * 31]], 4.5, c(t.emblem)); }
@@ -3939,7 +3939,7 @@
   // = the ground between the feet, y down; s = 1: 360 px tall. The face sits low on the front of the brain, the cardigan round its lower part.
   // POV.figure(g, 'brain', {x, y, scale, facing, outfit: 'cardigan' | 'bodyguard', pose: stand | wave | nod | tuck | arms_wide, holding (or hold):
   //   'mug' | 'sip', expr (default 'calm'), mouth (talk), blink, look, lookAt, turn, nod, phase, glasses: 'reading', tint, shadow, alpha, lw})
-  const BRN = { cy: -232, rx: 150, ry: 128, hipY: -100, sh: 138, shY: -178, up: 70, fo: 64, arm: 30, fy: -246, R: 90 };
+  const BRN = { cy: -232, rx: 150, ry: 128, hipY: -100, sh: 138, shY: -178, up: 60, fo: 54, arm: 30, fy: -246, R: 90 };
   let BRAIN_PATH = null;
   function brainPath() {
     if (BRAIN_PATH) return BRAIN_PATH;
@@ -3959,19 +3959,19 @@
     [[-100, -334], [-84, -346], [-66, -340]], [[98, -336], [82, -348], [66, -342]], [[-146, -206], [-128, -214], [-122, -196]], [[146, -206], [128, -214], [122, -196]],
   ];
   const BRAIN_POSES = {
-    stand: o => ({ armL: { ik: [-156, -96], bend: 1, hand: 'relax', hrot: 0.1 }, armR: { ik: [156, -96], bend: -1, hand: 'relax', hrot: -0.1 } }),
-    wave: o => { const w = Math.sin(TAU * (o.phase || 0)); return { armL: { ik: [-156, -96], bend: 1, hand: 'relax', hrot: 0.1 }, armR: { ik: [206 + 8 * w, -296], bend: 1, hand: 'open', flip: 1, hrot: 0.35 + 0.22 * w }, bodyRot: -0.03 }; },
+    stand: o => ({ armL: { ik: [-150, -72], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [150, -72], bend: 1, hand: 'relax', hrot: -0.1 } }),
+    wave: o => { const w = Math.sin(TAU * (o.phase || 0)); return { armL: { ik: [-150, -72], bend: -1, hand: 'relax', hrot: 0.1 }, armR: { ik: [206 + 8 * w, -296], bend: 1, hand: 'open', flip: 1, hrot: 0.35 + 0.22 * w }, bodyRot: -0.03 }; },
     nod: o => { const k = o.phase != null ? 0.5 - 0.5 * Math.cos(TAU * o.phase) : 1; return Object.assign(BRAIN_POSES.stand(o), { bodyRot: 0.1 * k, nodK: k, expr: 'calm_closed' }); },
     tuck: o => ({ q: 0.65, bodyRot: 0.3, armR: { ik: [222, -110], bend: -1, hand: 'flat', flip: -1, hrot: -1.25 }, armL: { ik: [168, -96], bend: -1, hand: 'flat', flip: -1, hrot: -1.2, z: 'back' }, expr: 'calm' }),
     arms_wide: o => ({ armL: { ik: [-262, -238], bend: -1, hand: 'open', flip: -1, hrot: 0.3 }, armR: { ik: [262, -238], bend: 1, hand: 'open', flip: 1, hrot: -0.3 }, expr: 'firm' }),
   };
   BRAIN_POSES.hold_phone = BRAIN_POSES.stand;
   const BRAIN_HOLD = {
-    mug: o => ({ armR: { ik: [58, -142], bend: -1, hand: 'fist', flip: -1, hrot: -0.2 }, prop: { k: 'mug', hand: 'R', off: [-6, -26], s: 1.05, steam: 0.15, handle: 1 } }),
+    mug: o => ({ armR: { ik: [100, -112], bend: -1, hand: 'fist', flip: -1, hrot: -0.2 }, prop: { k: 'mug', hand: 'R', off: [-6, -26], s: 1.05, steam: 0.15, handle: 1 } }),
     sip: o => ({ armR: { ik: [52, -186], bend: -1, hand: 'fist', flip: -1, hrot: -0.25 }, prop: { k: 'mug', hand: 'R', off: [-22, -18], s: 1.0, a: -0.18, steam: 0.15, handle: 1 }, faceNod: -0.08, expr: 'calm_closed', mouthHide: true }),
   };
   Object.assign(EXPR, {
-    calm: { brows: { lift: -0.02, tilt: 0.02, arch: 0.16 }, eyes: { lid: 0.5, lidTilt: 0.06, pupil: 1.05 }, mouth: { k: 'smile', w: 0.2, c: 0.07 } },   // the brain: very calm, half-lidded
+    calm: { brows: { lift: -0.02, tilt: 0.02, arch: 0.16 }, eyes: { lid: 0.44, lidTilt: 0.06, pupil: 1.05 }, mouth: { k: 'smile', w: 0.2, c: 0.07 } },   // the brain: very calm, half-lidded
     calm_closed: { brows: { lift: 0, tilt: 0.02, arch: 0.18 }, eyes: { k: 'closed' }, mouth: { k: 'smile', w: 0.2, c: 0.09 } },   // eyes shut, content (nod, sip)
     sheepish: { brows: { lift: 0.06, tilt: 0.16, arch: 0.12 }, eyes: { r: 1.02, pupil: 1.05 }, look: [0.5, 0.5], mouth: { k: 'wavy', w: 0.16 }, rosy: 1 },
     heroic: { brows: { lift: 0.06, tilt: -0.04, arch: 0.36 }, eyes: { r: 1, pupil: 1, gloss: 1 }, mouth: { k: 'grin', w: 0.32 } },   // Monday you: a bright, confident grin
@@ -4053,8 +4053,8 @@
       PROPS[pose.prop.k](g, at[0], at[1], Object.assign({ lw: lw * 0.9 * (pose.prop.s || 1), tint }, pose.prop, { steam: opts.t != null ? (opts.t * 0.6) % 1 : pose.prop.steam })); }
     const M = g.getTransform(), wp = p => { const r = M.transformPoint(new DOMPoint(p[0], p[1])); return [r.x, r.y]; };
     const out = { head: wp([hx, fy]), headTop: wp([0, BRN.cy - BRN.ry]), headR: BRN.R * s, mouth: wp([hx + G.mouthX, fy + G.eyeY + 0.47 * BRN.R]), handL: wp(ARM.L.Wr), handR: wp(ARM.R.Wr),
-      elbowL: wp(ARM.L.E), elbowR: wp(ARM.R.E), pelvis: wp([0, BRN.hipY]), feet: (() => { const r = g.getTransform(); void r; return null; })(), scale: s, bodyScale: s };
-    g.restore();
+      elbowL: wp(ARM.L.E), elbowR: wp(ARM.R.E), pelvis: wp([0, BRN.hipY]), feet: null, scale: s, bodyScale: s };
+    g.restore(); g.restore();
     const Mo = g.getTransform(), wo = p => { const r = Mo.transformPoint(new DOMPoint(p[0], p[1])); return [r.x, r.y]; };
     out.feet = wo([opts.x || 0, opts.y || 0]); out.knee = wo([(opts.x || 0), (opts.y || 0) - 60 * s]); out.kneeL = out.knee; out.kneeR = out.knee;
     return out;

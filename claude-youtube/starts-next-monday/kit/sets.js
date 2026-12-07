@@ -8007,15 +8007,15 @@
     g.strokeStyle = AH.frame; g.lineWidth = 12; g.beginPath(); for (let i = 1; i < 3; i++) { g.moveTo(x0 + w * i / 3, y0); g.lineTo(x0 + w * i / 3, y0 + h); } g.moveTo(x0, y0 + h * 0.62); g.lineTo(x0 + w, y0 + h * 0.62); g.stroke();
     rectP(g, x0, y0, w, h); paint(g, null, 14, AH.frame); rectP(g, x0 - 7, y0 - 7, w + 14, h + 14); paint(g, null, LW.small); rectP(g, x0 + 7, y0 + 7, w - 14, h - 14); paint(g, null, 2.4);
   }
-  function ahPost(g, x, y) {   // a brass rope post standing on the floor at (x, y)
-    const s = ahS(y);
+  function ahPost(g, x, y, s0) {   // a brass rope post standing on the floor at (x, y), figure scale s0 there (default: the hall's)
+    const s = s0 || ahS(y);
     softEll(g, x, y + 2 * s, 38 * s, 9 * s, 'rgba(110,70,30,0.3)');
     shape(g, () => { g.beginPath(); g.ellipse(x, y - 6 * s, 30 * s, 9 * s, 0, 0, TAU); }, NM.brass, LW.detail, NM.brassSh, () => rectP(g, x - 40 * s, y - 6 * s, 80 * s, 20 * s));
     shape(g, () => rectP(g, x - 6 * s, y - 190 * s, 12 * s, 184 * s), NM.brass, LW.detail, NM.brassSh, () => rectP(g, x + 1 * s, y - 200 * s, 6 * s, 200 * s));
     ellP(g, x, y - 198 * s, 15 * s, 15 * s); paint(g, NM.brass, LW.detail); ellP(g, x - 4 * s, y - 203 * s, 5 * s, 5 * s); paint(g, '#FFF1B8', 0);
   }
-  function ahRope(g, x0, y0, x1, y1) {
-    const s0 = ahS(y0), s1 = ahS(y1), a = [x0, y0 - 186 * s0], b = [x1, y1 - 186 * s1], sag = 46 * (s0 + s1) / 2, wd = 12 * (s0 + s1) / 2;
+  function ahRope(g, x0, y0, x1, y1, sf) {
+    sf = sf || ahS; const s0 = sf(y0), s1 = sf(y1), a = [x0, y0 - 186 * s0], b = [x1, y1 - 186 * s1], sag = 46 * (s0 + s1) / 2, wd = 12 * (s0 + s1) / 2;
     g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag * 2, b[0], b[1]);
     g.lineWidth = wd + 2 * LW.detail; g.strokeStyle = INK; g.stroke(); g.lineWidth = wd; g.strokeStyle = NM.velvet; g.stroke();
     g.lineWidth = wd * 0.3; g.strokeStyle = 'rgba(255,170,170,0.35)'; g.stroke();

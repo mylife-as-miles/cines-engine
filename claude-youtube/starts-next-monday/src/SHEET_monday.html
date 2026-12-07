@@ -2,10 +2,10 @@
 <script src="../kit/pov.js"></script>
 <script>
 /* STARTS NEXT MONDAY · CASTING: Monday you (three options beside the hero), the brain, Fear, the hero in pajamas and in a grad cap,
-   Monday you dotted (IMAGINARY) and unzipping. 1920 x 2300. Band 1 at scale 0.86; bands 2 and 3 all at scale 0.6 so the sizes compare.
-   Rendered with: node tools/shoot.js src/SHEET_monday.html <out.png> 1920 2300 900, then converted to frames/chars_monday_sheet.jpg */
+   Monday you dotted (IMAGINARY) and unzipping. 1920 x 2460. Band 1 at scale 0.86; bands 2 and 3 all at scale 0.6 so the sizes compare.
+   Rendered with: node tools/shoot.js src/SHEET_monday.html <out.png> 1920 2460 900, then converted to frames/chars_monday_sheet.jpg */
 window.addEventListener('load', () => {
-  const W = 1920, H = 2300;
+  const W = 1920, H = 2460;
   document.documentElement.style.cssText = 'margin:0;background:#222'; document.body.style.cssText = 'margin:0;background:#222';
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.style.cssText = 'display:block;width:100vw'; document.body.appendChild(cv);
   const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -31,8 +31,8 @@ window.addEventListener('load', () => {
   });
 
   // ---- band 2: the brain and Fear, beside the hero (all at scale 0.6)
-  y0 = 1090; base = y0 + 560;
-  band(y0, 650, '#F4EFE6', "THE BRAIN AND FEAR, beside the hero at the same scale (0.6): the brain is about 0.45 of the hero, Fear about 0.3");
+  y0 = 1090; base = y0 + 600;
+  band(y0, 700, '#F4EFE6', "THE BRAIN AND FEAR, beside the hero at the same scale (0.6): the brain is about 0.45 of the hero, Fear about 0.3");
   fig('hero', { x: 150, y: base, expr: 'neutral' }); label('THE HERO', 150, base + 50, 'for scale');
   fig('brain', { x: 400, y: base, holding: 'mug', t: 0.4 }); label('THE BRAIN', 400, base + 50, "'brain', holding 'mug'\n(cardigan, half-lidded)");
   fig('brain', { x: 640, y: base, holding: 'sip' }); label('SIPPING', 640, base + 50, "holding 'sip'");
@@ -43,12 +43,12 @@ window.addEventListener('load', () => {
   fig('fear', { x: 1780, y: base, pose: 'wave', expr: 'shy', phase: 0.25 }); label('FEAR WAVES', 1780, base + 50, "pose 'wave', expr 'shy'");
 
   // ---- band 3: the hero's looks and Monday you's gags (all at scale 0.6)
-  y0 = 1740; base = y0 + 470;
-  band(y0, 560, '#FFFFFF', "THE HERO IN PAJAMAS AND A GRAD CAP · MONDAY YOU DOTTED (IMAGINARY) AND UNZIPPING (Fear inside)");
+  y0 = 1790; base = y0 + 570;
+  band(y0, 670, '#FFFFFF', "THE HERO IN PAJAMAS AND A GRAD CAP · MONDAY YOU DOTTED (IMAGINARY) AND UNZIPPING (Fear inside)");
   fig('hero', { x: 150, y: base, outfit: 'pajamas', expr: 'tired' }); label('PAJAMAS', 150, base + 50, "outfit 'pajamas'");
   fig('hero', { x: 380, y: base, outfit: 'pajamas', socks: 'one', expr: 'neutral' }); label('ONE SOCK', 380, base + 50, "socks 'one'");
   fig('hero', { x: 610, y: base, hat: 'grad_cap', expr: 'smug' }); label('GRAD CAP', 610, base + 50, "hat 'grad_cap'");
-  fig('hero', { x: 840, y: base, glasses: 'reading', expr: 'serene' }); label('READING GLASSES', 840, base + 50, "glasses 'reading'");
+  fig('hero', { x: 840, y: base, glasses: 'reading', expr: 'neutral', look: [0.2, -0.15] }); label('READING GLASSES', 840, base + 50, "glasses 'reading'");
   fig('monday_you', { x: 1090, y: base, dotted: true, expr: 'heroic' }); label('DOTTED', 1090, base + 50, 'dotted: true');
   fig('monday_you', { x: 1350, y: base, glow: 0, expr: 'heroic' }); label('NO GLOW', 1350, base + 50, 'glow: 0');
   fig('monday_you', { x: 1580, y: base, unzip: 0.5, expr: 'heroic' }); label('UNZIP 0.5', 1580, base + 50, 'unzip: 0.5');
