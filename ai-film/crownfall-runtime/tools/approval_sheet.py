@@ -38,19 +38,14 @@ STEPS = [
 ]
 
 # Packages shown but not yet up for approval: rewritten for the new look once the stills are made.
-HOLD = {"R08": "Made after the new R01 is approved, with it attached. Its prompt is the author's character-sheet template.",
-        "R09": "Made after the new R02 is approved, with it attached. Its prompt is the author's character-sheet template.",
+HOLD = {"R08": "Made after the new Cael (R01) is approved, with it attached. Its prompt is the author's character-sheet template.",
         "TX": "Being rewritten for the new look once the stills are approved.",
         "B1": "Being rewritten for the new look once the stills are approved.",
         "B2": "Being rewritten for the new look once the stills are approved."}
 
 # Steps already made and kept: shown, marked made, not counted in what is left to spend.
-DONE = {"R01": "Made 12 December on Nano Banana 3 (job 5e0dfbd2) and kept. The blood is darkened to near-black here, for free.",
-        "R02": "Made 12 December on Nano Banana 3 (job be3fb704) and kept.",
-        "R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept.",
-        "R04": "Made 12 December on Nano Banana 3 (job edd8aa37) and kept. The standard-bearer's face may look like a known actor: yours to call.",
-        "R06": "Made 12 December on Nano Banana 3 (job bfd8b019), on your images only. Holds; small misses: battlements, and the flag hangs loose.",
-        "R07": "Made 12 December on Nano Banana 3 (job 0159c4e6), on your image 8 only. Holds; two envelopes show instead of three. From now on it's the ship."}
+DONE = {"R02": "Made 12 December on Nano Banana 3 (job be3fb704) and kept.",
+        "R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept."}
 
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
@@ -61,7 +56,7 @@ SHOTS = [
     ("B1", 4, "His face", 5, "fire", "Close, in profile: firelight moving on his face. Nothing in it moves but the light.", "“Dans l'ombre du roi nous ne sommes plus”"),
     ("B1", 5, "The fall", 8, "fire", "Held wide: a burning tower falls across the retaining wall; terrace after terrace slides down in fire and dust, its green banners with it.", "The build begins"),
     ("B1", 6, "The arch", 5, "slate", "The dust wall rolls in. Liora pulls the boy under the arch; the lantern smashes; she pulls its mirror free.", "The build"),
-    ("B1", 7, "Sunrise", 6, "sky", "The skyline is gone. The sun comes up low through smoke and dust under a dusty ochre sky; embers fall like snow. The standard-bearer lifts his bound banner. No one answers.", "The build"),
+    ("B1", 7, "Blue hour", 6, "sky", "The skyline is gone. The night thins to the cold blue hour, a pale band at the horizon, smoke over the ruins; embers fall like snow. The standard-bearer lifts his bound banner. No one answers.", "The build"),
     ("B2", 1, "The shadow", 6, "sky", "A vast shadow slides across the army. The captain looks up.", "The peak: “…born in the cinders and rain”"),
     ("B2", 2, "The fleet", 11, "sky", "Out of the smoke and dust, the first ship, a monolithic slab of iron and silver plates, larger than the gate towers. Then two more; then a formation filling the sky: the fleet of Kwind-09 and Korvenia.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
     ("B2", 3, "The ward", 7, "violet", "The arch gives. Liora throws four mirror flashes at the ship's belly; violet light drops from the keel and the falling stones stop above their heads. Her green sash under the violet.", "“Saurez-vous aimer un miroir fidèle”"),
@@ -171,20 +166,21 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
 
-<h2 class="sec">Now: the environments are made; the city once more</h2>
-<p class="lede">You said proceed, and the three environments were made on your images only (2.25 credits). The forecourt and the ship hold up. The city doesn't yet: the staging works, but it came back as a medieval castle. Its prompt is rewritten below under R05. Nothing more is generated until you say go.</p>
+<h2 class="sec">Now: the new look, six stills</h2>
+<p class="lede">You sent the reel and pointed at its first frame: night, a crescent moon, cold blue haze, giant forms in receding planes, dark shapes framing the edges. You said Solforiz is Mad Max and Dune combined, not medieval, that the plain layouts were boring, to look at Dogan Ural's architecture, and that Aethelgard's costume needs work. Your answers: war-plate on greatcoats, night then the blue hour, stone with iron grafted on, faces kept. Six stills are rewritten for it below. Nothing is generated until you say go.</p>
 <div class="decide">
-<div class="q"><h3>R06, the forecourt: holds</h3>
-<p>The breach at left opens onto bare desert, the stair climbs at centre, and the arch at right has its clear-glass lantern and the green flag. Two cannon, a fallen block near the lens, huge smooth blocks, nothing growing. Two small misses: battlements on the gatehouse and the walls above, and the flag hangs loose on its pole instead of furled tight. I'd keep it.</p></div>
-<div class="q"><h3>R07, the ship: holds</h3>
-<p>A riveted black-iron hull in mismatched plates, silver plates along its top, a row of weapon housings, the bow glass, the violet lens under the keel (unlit), chains and four propellers. The gate towers stand small beneath it, the sun is low in the dust, and there's no red sky. Two envelopes show, one behind the other, instead of three side by side. I'd keep it, and from now on it's the ship.</p></div>
-<div class="q"><h3>R05, the city: once more, 0.75 credits</h3>
-<p><b>What worked:</b> the fallen block near the lens, the causeway on a diagonal, the city filling the frame, and the green banners and fires. <b>What didn't:</b> battlements on every wall and tower, and the Crown came back as a stone keep, not an iron machine.</p>
-<p><b>The change:</b> only the words about the walls, the gate towers and the Crown change, and the castle goes into the negative. Every wall top is flat with no battlements or turrets, the gate towers are plain tapering blocks, and the Crown is made of black iron plate, not stone, like a colossal boiler. The references (your images 8 and 14), the staging, the light and the settings stay the same.</p></div>
-<div class="q"><h3>The characters: kept</h3>
-<p>Cael, Liora, the boy, and the captain with the standard-bearer stay as made. Cael's blood is darkened to near-black here, for free. The standard-bearer's face looks to me close to a well-known young actor; tell me if you'd like that one face made again.</p></div>
-<div class="q"><h3>The light: decided, both</h3>
-<p>Beat 1 happens before sunrise, in haze and firelight. Beat 2 happens at sunrise, in a hard low sun through dust under a dusty ochre sky, so the crimson banners at the end are the only red.</p></div>
+<div class="q"><h3>R05, the city at night</h3>
+<p>Seen from very low on the glass plain. The mountain city is a few colossal plain monoliths, slabs and rings carved into the rock, with one long axial stair, after Dogan Ural. Rusted scaffolds, pipes, gantries and cranes are grafted all over the stone. The Crown is a vast plain iron ring on the summit with a refinery rising inside it, flare stacks burning. The crescent moon sits high on the left, fires outline the terraces, and a fallen siege-gun barrel lies close to the lens. References: your reel's first frame, and your images 8 and 14 for the architecture.</p></div>
+<div class="q"><h3>R06, the forecourt, through the breach</h3>
+<p>A frame within a frame from inside the gatehouse breach, which is also Cael's view in Beat 1. The arch is cut from one monolithic mass, with its amber lantern and the furled green flag. The stair is one long cut between sheer slab walls, climbing into smoke and fire. Two cannon stand silhouetted on wet paving. Same references as the city.</p></div>
+<div class="q"><h3>R07, the ship, in the blue hour</h3>
+<p>The same ship as before, in words. It's seen from the ground among wreckage, dark shapes at both edges, the ship coming out of smoke overhead. A pale band lies at the horizon with no sun, and small amber lights run along the hull. Reference: your reel's first frame only.</p></div>
+<div class="q"><h3>R01 and R04, Aethelgard's new costume</h3>
+<p>Long charcoal wool greatcoats with high stiff collars, matte black flat plates riveted on (breastplate, gorget, shoulders), cartridge belts, a respirator at the chest, no helmets and nothing medieval. Cael's right sleeve is cut away to show the bandaged forearm. The captain is the same in better order, and the standard-bearer wears a shorter coat with one breastplate. The current stills are attached for the faces only, and the reel's frame for the light.</p></div>
+<div class="q"><h3>R09, Liora's character sheet</h3>
+<p>Your character-sheet template, with her kept still attached. Cael's sheet (R08) waits for his new costume.</p></div>
+<div class="q"><h3>Kept</h3>
+<p>Liora and the boy stay as made. The fourth city came back better in its terraces, but it was lit like afternoon and still had castle turrets on the Crown. It's replaced by R05 above, and the still stays in your project.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>
@@ -192,8 +188,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li><b>Troy burning:</b> Cael is never triumphant. He stands still while Solforiz burns beyond his shoulder, then we see his face close, with nothing moving in it but the firelight. Reviews of <i>The Odyssey</i> describe Odysseus watching Troy with that horrified complicity.</li>
 <li><b>Your song as the film's voice:</b> it rises under the picture and isn't cut to the beat. It stops on its own drop at 1:16, the moment the captain speaks.</li>
 <li><b>Scale, haze, machinery, a still camera:</b> every wide has layers of haze. The Crown and the fleet are dark, monolithic iron, and people stay small.</li>
-<li><b>Formations and banners:</b> Solforiz's green banners burn on every terrace. Aethelgard's army stands small at sunrise with its banners bound, and the film ends as they open down the line.</li>
-<li><b>Burning land, a lonely king:</b> the whole city burns. After the fall the sun comes up low through smoke and dust under a dusty ochre sky, as you chose, so the crimson banners are the only red.</li>
+<li><b>Formations and banners:</b> Solforiz's green banners burn on every terrace. Aethelgard's army stands small in the blue hour with its banners bound, and the film ends as they open down the line.</li>
+<li><b>Night, then the blue hour, from your reel:</b> Beat 1 burns at night under a crescent moon, cold blue haze against fire. After the fall the night thins to the blue hour before sunrise, with a pale band at the horizon and no sun, so the crimson banners are the only red.</li>
+<li><b>Solforiz is Mad Max and Dune, not medieval:</b> Dogan Ural's few colossal plain monoliths carved from the mountain, wearing rusted salvaged iron. Aethelgard is an industrial army in greatcoats and flat black plate.</li>
 <li><b>The beauty of destruction:</b> fire blooms inside the dust of the fall. Embers rise, then fall like snow on the survivors.</li>
 <li>No prompt names a film. The last wide is taken from a mound of rubble behind the army, not from the air.</li>
 </ul>
@@ -201,7 +198,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <h2 class="sec">Decided</h2>
 <div class="decide">
 <div class="q"><h3>The green: Solforiz</h3>
-<div class="opt"><i style="background:#2A7A50"></i><div><b>Solforiz glass-green:</b> its long banners down the terraces and on the Crown, which burn and fall with the city. Liora wears it as a signal keeper's sash, and a green signal flag hangs furled in her arch. Under the red sky, her sash is the last green standing. The lantern is plain glass with an amber flame.</div>
+<div class="opt"><i style="background:#2A7A50"></i><div><b>Solforiz glass-green:</b> its long banners down the terraces and on the Crown, which burn and fall with the city. Liora wears it as a signal keeper's sash, and a green signal flag hangs furled in her arch. Under the violet ward, her sash is the last green standing. The lantern is plain glass with an amber flame.</div>
 <i style="background:#4F8A78"></i><div><b>If you'd rather have Kwind-09:</b> verdigris on the ships' iron. I'd only change the fleet prompts.</div></div></div>
 <div class="q"><h3>The music: your song, to 1:16</h3>
 <p>The opening verse runs from 0:00 to 0:24. It then cuts straight to the build, on a section boundary and on the beat, and runs through the peak to the song's own drop at 1:16, where it stops. The second verse, the male voice, is left out. I measured the join but couldn't hear it, so please listen to 0:24 in the file I sent.</p></div>
@@ -224,12 +221,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <div class="song" aria-hidden="true"><i style="left:0.78%;width:83.53%"></i><b style="left:27.03%"></b></div>
 <div class="beats" id="beats"></div>
 <div class="ticks"><span style="left:0">0:00</span><span style="left:48.9%">0:44</span><span class="mid" style="left:84.4%">1:16</span><span style="right:0">1:30</span></div>
-<p class="note">The underlined shots are the three hand frames. The thin bar under the strip is your song, from the first salvo to 1:16, with the join marked at 0:24. Each shot is coloured by its key: gun-flash amber, fire, dust slate, Solforiz green, the dusty ochre sunrise, ward violet and the crimson banners.</p>
+<p class="note">The underlined shots are the three hand frames. The thin bar under the strip is your song, from the first salvo to 1:16, with the join marked at 0:24. Each shot is coloured by its key: gun-flash amber, fire, night slate, Solforiz green, the blue hour, ward violet and the crimson banners.</p>
 <div id="shots"></div>
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 592.08, after 14 credits on the first stills, 5.25 on the second and 2.25 on the environments again. Steps already made are marked and left out of the total. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
+<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 591.33, after 14 credits on the first stills, 5.25 on the second, 2.25 on the environments again and 0.75 on the city's fourth pass. Steps already made are marked and left out of the total. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>
@@ -247,7 +244,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <script>
 {
 const {steps: DATA, shots: SHOTS} = JSON.parse(document.getElementById('data').textContent);
-const COL = {slate:'#2B3640', amber:'#9a5a22', fire:'#b4541c', green:'#2A7A50', sky:'#9c7a46', violet:'#7C4DF0', red:'#5e0f14', black:'#000'};
+const COL = {slate:'#2B3640', amber:'#9a5a22', fire:'#b4541c', green:'#2A7A50', sky:'#3b5a78', violet:'#7C4DF0', red:'#5e0f14', black:'#000'};
 const HAND = new Set(['B1-1','B2-5','B2-7']);
 function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
 const deadline = Date.UTC(2026, 11, 13, 12, 0, 0);
