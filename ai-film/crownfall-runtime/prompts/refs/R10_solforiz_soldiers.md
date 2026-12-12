@@ -1,6 +1,6 @@
 # King of Kings · RUN:TIME · R10 · The soldiers of Solforiz
 
-New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with their four answers: Solforiz's sacred green, dawn with a low sun, all costumes redone, the ward a pale shaft of light. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
+New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with Solforiz's sacred green, all costumes redone and the ward a pale shaft of light. The light, as the author set it: Beat 1 (the war and the fall) at night, Beat 2 (the fleet) at dawn. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
 
 Choices of mine, for the author to overrule:
 - **Three men side by side, full length,** as before, so the crowds repeat the costume.
@@ -47,4 +47,4 @@ No faces, no skin, no text, no letters, no watermark, no signature, no logo, no 
 ## Take log
 
 - First pass, 12 December: `nano_banana_3`, job e92bc447 (the author's go). Three men at night, the moon from the left and a fire's warm light from the right; plated iron hoods and respirators with round dark eyepieces, no faces; ash and umber coats with wraps, rusted plate, the green sash on every man; a spear, a green banner, a curved blade and a tall riveted shield. Short of it: the respirators read as old gas masks; the spear blade is steel rather than black glass; the banner is short and hangs from a crossbar; their hands are bare. Kept, and used for R12.
-- New look, first pass:
+- New look, first pass, 12 December, `nano_banana_3` 2k, job c5dc3ba2, from image 8 (the author's go). Pass: pale ceramic masks with a slit, hoods, long green stoles, a streaming green banner, a flame lance with its flame, a cloth-wrapped rifle, curved blades, sandals, a low sun from the left. Short of it: a little costume-like. Used for R12.

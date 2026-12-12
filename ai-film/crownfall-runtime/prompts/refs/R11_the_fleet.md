@@ -1,6 +1,6 @@
 # King of Kings · RUN:TIME · R11 · The fleet of Kwind-09 and Korvenia
 
-New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with their four answers: Solforiz's sacred green, dawn with a low sun, all costumes redone, the ward a pale shaft of light. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
+New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with Solforiz's sacred green, all costumes redone and the ward a pale shaft of light. The light, as the author set it: Beat 1 (the war and the fall) at night, Beat 2 (the fleet) at dawn. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
 
 Made after R07, from its result.
 
@@ -57,4 +57,4 @@ No text, no letters, no markings, no emblems, no flags, no watermark, no signatu
 ## Take log
 
 - First pass, 12 December: `nano_banana_3`, job dcec23b2 (the author's go). The first ship as designed, nearest at the upper left; dozens of ships behind it in layered haze to the horizon, the end of the fleet never seen; the blue hour with a pale band low at the left and no sun; the tiny army on the black glass plain looking up; smoke from the ruins. Not a toy. Short of it: the silver ships came out as classic silver airships with envelopes rather than rounded hulls ringed with hoops, and the violet under their keels is faint; the gate towers at the left look like Gothic church ruins again.
-- New look, first pass:
+- New look, first pass, 12 December, `nano_banana_3` 2k, job 2c7d41e6, from R07 (job 8fbc0fd8) and image 8 (the author's go). The first ship centred and nearest, the fleet mirrored left and right, the two kinds of hull reading apart, the army in ranks below, the broken gate towers small at the centre with smoke, the sun low at the left. Short of it: the ships hang in an even pattern in a clear sky, with no layers of haze, so it reads flat and a little like a render; the silver hulls are ribbed capsules that look modern rather than ancient; the hoops on the first ship bend into heart shapes again; the army is near, not tiny.

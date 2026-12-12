@@ -1,6 +1,6 @@
 # King of Kings · RUN:TIME · R02 · Liora, the identity still
 
-New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with their four answers: Solforiz's sacred green, dawn with a low sun, all costumes redone, the ward a pale shaft of light. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
+New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with Solforiz's sacred green, all costumes redone and the ward a pale shaft of light. The light, as the author set it: Beat 1 (the war and the fall) at night, Beat 2 (the fleet) at dawn. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
 
 Choices of mine, for the author to overrule:
 - **The face from the second pass** (job be3fb704, uploaded as 0b60b27c), attached as Image 1 for her face and build only.
@@ -49,4 +49,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no jeweller
 
 - First pass, 12 December: `gpt_image_2_6`, job 471112ae. Good costume and sash on grey; her skin came out lighter than warm brown.
 - Second pass, 12 December: `nano_banana_3`, job be3fb704, with image 8. A new face, warm brown skin with dust; the sash clearly green and the only green; the hood and respirator at her neck. The scar through her eyebrow barely shows, and the light is soft. The author is happy with the characters.
-- New look, first pass:
+- New look, first pass, 12 December, `nano_banana_3` 2k, job 2985b8cd, from the old face (0b60b27c) and image 8 (the author's go). Face held. A cracked pale ceramic breast-piece over a sandstone robe, a long deep-green stole, the satchel, a warm low sun from the left. Short of it: the mask at her back is not visible. Good enough to use.
