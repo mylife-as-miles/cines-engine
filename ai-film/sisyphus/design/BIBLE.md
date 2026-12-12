@@ -2,6 +2,60 @@
 
 This turns the author's bible (`TREATMENT.md`) into the locks every prompt copies. The author's words come first. Where this file adds something (a number, a side of the body, a light direction for a particular shot), it is my reading for the author to overrule, and it is marked "(added)".
 
+## 0. The author's direction (12 December 2026)
+
+The author sent a cinematic direction for the film the same day and chose the model: "We will use HappyWan and 2 beat if 45s each". It leads this file. Where an older line below disagrees, this section wins.
+
+**The feeling:** "ancient, oppressive, intimate and timeless. Not like a Greek mythology action movie, but like an artistic exploration of human suffering." Live action is the physical reality of suffering; the drawn section is the subjective experience of it; the abstract ink is suffering beyond what anatomy can show.
+
+**References, each for one purpose** (study only, never attached; frames in `REFERENCES_DIRECTION.md`):
+
+| Film | For |
+| --- | --- |
+| *Sisyphus* (Jankovics, 1974) | The primary animation reference: expressive brushstrokes, exaggerated anatomy, white negative space, struggle shown by deformation. Grammar, not shots |
+| *The Northman* (Eggers; Jarin Blaschke) | The primary live look: ancient-world realism, gloomy natural light, monumental land, rugged people, restrained colour |
+| *The Revenant* (Iñárritu; Lubezki) | Physical suffering: intimate faces, real skin, a hostile place, the camera close to the man |
+| *The Turin Horse* (Tarr; Fred Kelemen) | Pacing and repetition: patient camera, environmental sound, exhausting routine, an indifferent universe. Above all the descent |
+| *The Green Knight* (Lowery; Andrew Droz Palermo) | Composition: painterly framing, atmospheric depth, ambiguity |
+| *The Red Turtle* (Dudok de Wit) | Wordless storytelling: gesture, environmental sound, breath |
+
+The author: "make The Northman and Sisyphus (1974) the two dominant visual references, with The Turin Horse governing the film's pacing and philosophical atmosphere."
+
+**Four compositions carry the idea:**
+- **A. The Diagonal (the struggle):** the slope from lower left to upper right; he is in the lower part of the frame and the boulder dominates the upper part, so the frame feels unstable, as if the stone could fall back.
+- **B. Claustrophobic (physical suffering):** in the hardest effort, no horizon and almost no environment: the stone, his face, shoulders and hands fill the frame.
+- **C. Negative space (isolation):** in the descent's widest shot he is under 10% of the frame's height; the mountain stays enormous.
+- **D. Abstract (psychological weight):** in the animation, everything goes but the man, the boulder and the slope; the boulder becomes an enormous white shape surrounded by black ink; the man becomes more and more distorted.
+
+**Camera and lenses** (the look of an ARRI Alexa 35 with spherical cinema primes, simulated; focal lengths describe perspective, not equipment). "The camera should never feel unnecessarily energetic. Every movement must have an emotional justification."
+
+| Shot | Framing | Lens | Movement |
+| --- | --- | --- | --- |
+| 01 the clay | Centred object | 50 mm | Locked: stillness |
+| 02 the reveal | Low-angle medium | 35 mm | Slow dolly backwards: the stone's scale |
+| 03 the ascent | Full-body profile | 35 mm | Slow lateral tracking: progress |
+| 04 the footing | Ground-level close-up | 85 mm | Restrained handheld: instability |
+| 05 the exhaustion | Extreme facial close-up | 100 mm macro | Slow push-in: into subjective reality |
+| 06 the transition | Eye to animated profile | matched perspective | Fixed profile framing |
+| 07 the weight | Distorted animated wide | 2D | Fixed |
+| 08 the breaking point | Abstract composition | 2D | Fixed profile framing |
+| 09 the fall | Impact match cut | 35 mm | Static: helplessness |
+| 10 the aftermath | Static medium | 50 mm | Static |
+| 11 the descent | Extreme wide | 24 mm | Locked: isolation, contemplation |
+| 12 the return | Rear medium-wide | 35 mm | Static |
+| 13 again | The opening composition repeated | 50 mm | Locked: eternal repetition |
+| 14 title | Black screen | | |
+
+**Look:** 16:9, 24 fps, 180° shutter (natural motion blur). Ambiguous overcast daylight; soft directional key from upper left; deep shadows that keep detail; muted earth tones; moderate to high contrast; dust, subtle haze and distant fog; real pores, sweat and imperfections; subtle organic grain; the boulder rust-coloured weathered stone. No golden hour: "Sisyphus exists in an eternal present."
+
+**Palette (live):** Obsidian #111211, Slate #494E4B, Ash #797B76, Rust #9C4C39, Clay #B86A51, Dust #B9AA91. **Animation:** pure black ink and white negative space.
+
+**Sound:** no dialogue or narration; score "preferably none"; breathing, wind, stone, footsteps.
+
+**The transitions:** 0:33 reality breaks (an extreme close-up of the eye; skin texture becomes ink lines, the same gaze and composition); 0:50 anatomy breaks (realistic anatomy becomes expressive brushwork, facial detail goes, the boulder dominates); 0:59 reality returns (match cut from the drawn boulder striking the slope to the real boulder hitting the ground).
+
+**How it is generated:** two HappyWan passes of 45 s each (`SHOTS.md`, "Two beats"). Each beat holds its shots as hard cuts inside one generation, so the man, stone and mountain stay the same across cuts.
+
 ## 1. One sentence per medium
 
 - **Live:** an overcast, timeless day on one barren ash-grey mountain. A lean, bearded man in a charcoal-brown waist wrap pushes a rust-red boulder bigger than himself up a worn track, left to right. The sound is breath and grit.
@@ -97,17 +151,17 @@ From the composition lists (`.claude/skills/cines-engine/references/research.md`
 | Shot | Composition | In picture terms |
 | --- | --- | --- |
 | 01 | Centre (the supplied frame) | The sphere in the middle of the frame, a little below centre, as the clay image places it; no person: the object is the subject and he arrives in 02 |
-| 02 | Insert, then Negative Space | Two hands meet the stone's left flank in the left half of the frame. The cut: from low on the slope, he is a dark shape behind the stone, the stone filling the right two-thirds, pale sky above |
-| 03 | The Diagonal, Negative Space | The ascent's longest shot, held 8 s, a wide profile at about 35–50 mm (the author: "In a wide profile, the enormous stone occupies the upper-right of the frame"; "50 mm for profile action"). The slope crosses the frame from lower left to upper right; he is a whole figure about a third of the frame's height, left of centre; the stone fills the upper-right quarter; pale sky fills the upper left behind him; the ridge just shows at the top right edge |
-| 04 | Ground-level insert, Rule of Thirds | His right foot on the lower third, the groove running away up and to the right, the stone's lower edge just entering upper right |
-| 05 | Close shot off the centre line | His face in profile on the left third, pressed against the rust stone that fills the right of the frame. The push ends with the eye on a power point (left third, upper third) |
+| 02 | Insert, then a low-angle medium (author: 35 mm, slow dolly backwards) | Two hands land flat on the stone's left flank; the camera eases back from a low angle until the stone's size shows and he is a dark shape leaning into it from its left, pale sky above |
+| 03 | The Diagonal (author's composition A) | A full-body profile at 35 mm, the camera tracking slowly alongside: the slope crosses the frame from lower left to upper right; he is in the lower part of the frame, the stone dominates the upper part; pale sky behind |
+| 04 | Ground-level close-up, Rule of Thirds | 85 mm, restrained handheld: his right foot on the lower third, the groove running away up and to the right, the stone's lower edge just entering upper right |
+| 05 | Claustrophobic (author's composition B) | 100 mm macro, a slow push-in, no horizon: his face pressed to the rust stone, which fills the rest of the frame; the push ends on the eye at the left-third power point |
 | 06 | Match on the eye, then the push drawn | Opens with the drawn eye exactly where the live eye was, then draws back to the man and stone as one diagonal mass |
 | 07 | Subjective scale (Negative Space reversed) | The white boulder fills two-thirds of the frame, the man small beneath it at lower left, the slope's single stroke under both |
 | 08 | Radial / the Arc | The white mass and its black arc dominate. The man is a few strokes at the arc's lower left. The rising line runs to the upper right edge |
 | 09 | The Diagonal, reversed | The stone tips back and travels left along the slope. Live: the impact at the same screen place, the stone exiting frame left, dust drifting, his figure above and right |
 | 10 | Negative Space, figure right of centre | Upper slope, the ridge close behind him. He is bent forward with hands in empty air, the space where the stone was on the left of him (downhill) |
 | 11 | The film's other frame with size: Negative Space, a small figure | Static wide; the slope crosses the frame, he walks right to left. He is a tenth of the frame's height, horizon at about two-thirds. He stops in the left third to look at his palm |
-| 12 | Leading lines | The worn track runs from the boulder (left) up toward the distant ridge (upper right); he arrives from the right and sets his feet in the grooves |
+| 12 | Leading lines, from behind him | 35 mm rear medium-wide: his back to us, the stone ahead of him at the foot of the slope, the worn track leading from it up to the distant ridge; he takes his place at its downhill side |
 | 13 | Centre (the opening frame, matched) | The sphere exactly where 01 had it; his hands enter at the same place as in 02 |
 | 14 | Title | Black; `SISYPHUS` centred, off-white |
 

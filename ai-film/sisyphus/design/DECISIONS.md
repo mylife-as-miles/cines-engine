@@ -28,15 +28,25 @@ Settled with the author, or proposed and marked so. Started 12 December 2026. Th
 
 | Decision | Choice |
 | --- | --- |
-| Generation | In Weave, by the author. One node per shot, short takes (4–10 s), with matched endpoints for the three transitions (bible: "Generate compatible endpoints rather than relying on a single uncontrolled style-morph clip"). Node map: `WEAVE_WORKFLOW.md`. |
-| Video model | **Proposed, for the author to overrule:** one model for the whole film, so the takes read as one film. Search results show Weave offering Kling 3, Kling O1, Veo 3.1 and Seedance 1.5 among others; the node picker could not be read from here. First choice Kling 3 (start and end frames, 3–15 s, reference images, sound); Veo 3.1 the alternative. The author confirms what the picker offers and what each node quotes. |
+| Generation | **Two beats on HappyWan, 45 s each** (the author, 12 December: "We will use HappyWan and 2 beat if 45s each"). Beat 1 is shots 01–06 (0:00–0:43), beat 2 is 07–13 (0:43–1:28); each holds its shots as hard cuts in one generation (`SHOTS.md`). Before them, one 12 s test of the two changes of medium (`prompts/TX_media-switch.md`). The per-shot packages V01–V13 stay as the fallback for a shot that fails. (Replaces: one node per shot, short takes, matched endpoint stills.) |
+| Video model | **HappyWan** (Alibaba, 8 December 2026: up to 45 s in one pass, cuts inside one generation, up to 50 reference images, start/end frames, extend; prompts up to 25,000 characters, as fal's API lists them). What Weave's node accepts, and its cost, the author reads in Weave. |
 | Image model | **Proposed:** the picker's strongest editing model (Nano Banana Pro or GPT Image, whichever Weave offers) for the reference stills and the three endpoint frames, because the endpoints are edits of a frame that already exists. |
-| First frames | The handbook keeps first-frame stills for wides and objects (`ai-film.md` §2 rule 9). This film's bible asks for matched endpoints at its transitions, so first frames are used for: the clay image (shot 01), the profile wide (03), the eye drawn in ink from the live take's last frame (06), the live boulder at the moment of impact (09), the walk-back wide (11) and the return to the opening frame (13, from K13: the opening frame as stone with him already set at its left, so 12 joins it). The close shots with his face and hands (02, 04, 05, 10, 12) come from the references. **For the author to confirm.** |
+| First frames | Reference images for both beats, the same four sheets in the same order (R03, R01, R05, R06), so the man is the same man in both. Beat 1 adds the clay image as Image 1 (and as its start frame if the node takes one); beat 2 adds beat 1's last frame as Image 1 and the clay image as Image 6 for 13's composition. R04 and K01–K13 are not needed on HappyWan. |
 | Light | One light plan for every live take, written before any prompt (`BIBLE.md` §2): flat overcast day, the brighter sky upper screen-left, soft shadows falling down and to the right, the same hour in every take. |
 | Screen axis | Ascent left to right, descent right to left, the fall to the left; the foot of the slope at frame left, the ridge at upper right (bible). |
 | The ink | Pure black ink (#111111) on white paper (#FFFFFF), no colour, no grey wash; the boulder white inside a weighted black stroke. Free work after: each ink take forced to black and white in code (no colour drift), and its cadence re-timed to holds under load and bursts on ones (`BIBLE.md` §5). |
 | Grade | Live takes graded to one look in code (TWELVE's free grade, built for this film's palette), grain over the live sections only. Ink takes black and white. |
 | Free fixes before paid ones | As on every film: watermarks, colour, stray marks, timing and joins are fixed here for free; the author re-generates only what must be drawn again. |
+
+## The author's direction (12 December)
+
+| Decision | Choice |
+| --- | --- |
+| Direction | The author's cinematic direction, sent 12 December, leads the bible (`BIBLE.md` §0): ancient, oppressive, intimate, timeless; not a mythology action film. |
+| References | *The Northman* and Jankovics's *Sisyphus* dominant; *The Turin Horse* for pacing and the descent; *The Revenant* for physical suffering; *The Green Knight* for composition; *The Red Turtle* for wordless storytelling. Study only (`REFERENCES_DIRECTION.md`); StillsLab has *The Revenant* among these, FrameThrower has *The Northman*, *The Green Knight* and *The Red Turtle*; *The Turin Horse* is in neither. |
+| Camera | The author's lens and movement table (`BIBLE.md` §0): 50 mm locked, 35 mm dolly back, 35 mm lateral track, 85 mm restrained handheld, 100 mm macro push-in, fixed profile in the drawing, 35 mm static impact, 50 mm static, 24 mm locked extreme wide, 35 mm rear medium-wide, 50 mm locked return. The look of an ARRI Alexa 35 with spherical primes, 180° shutter, subtle organic grain. |
+| Palette | Obsidian #111211, Slate #494E4B, Ash #797B76, Rust #9C4C39, Clay #B86A51, Dust #B9AA91; the animation pure black ink and white. |
+| Changes to the plan | Shot 12 becomes a rear medium-wide (from behind him, the track leading past the stone to the ridge). 05 is a 100 mm macro with no horizon. 03 tracks alongside him. 06 gains a second and 07 loses one, so the beats split at 0:43. |
 
 ## Sound
 

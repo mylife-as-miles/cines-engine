@@ -8,7 +8,32 @@ This is how the author builds the film's graph in Weave, node by node, in the bi
 
 Each node's prompt is in `prompts/`, ready to paste. Settings for every video node: 16:9, the length in `SHOTS.md`, sound on (a guide track; the film's sound is made here), the highest resolution the node offers at 16:9 (1080p if offered), one generation per run.
 
-## The graph
+## On HappyWan: the graph and the order of work (since 12 December)
+
+The author chose HappyWan, two beats of 45 s. This replaces the per-shot graph below, which stays as the fallback for any one shot that must be made again.
+
+```
+SOURCE        LOOK DEV (stills)            TEST                       THE FILM
+clay image ─┬─────────────────────────────────────────────────────► B1 the climb (45 s) ── last frame ──┐
+            │  R02 identity ─► R03 sheet ─┬─► TX media switch (12 s) ─►   ▲ refs: clay, R03, R01, R05, R06 │
+            │  R01 boulder sheet ─────────┤                                                              ▼
+            │  R05 mountain ──────────────┤                          B2 the fall and the return (45 s) ◄─┘
+            │  R06 ink sheet ─────────────┘                              refs: B1 last frame, R03, R01, R05, R06, clay
+            └────────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+1. **Source.** The clay image, untouched (node 0).
+2. **Look dev: five stills, one candidate each** (`prompts/refs/`): R01 the boulder, R02 then R03 the man, R05 the mountain, R06 the ink sheet. R04 and the K stills are not needed on HappyWan: the beats carry their own transitions. Send me the five before any video; I check identity, the knot, the boulder, the slope's angle and the light side.
+3. **The test (12 s, 480p):** `prompts/TX_media-switch.md`. It asks HappyWan for the two things it has not done for us: a hard cut from live action into black brush ink, and back. If the ink comes back grey, soft or still photographic, or the live shot after it does not match, we change the beats' wording before spending on 90 s.
+4. **Beat 1** (`prompts/B1_the-climb.md`), 45 s, 1080p. Then its last frame (a frame-extract node if Weave has one; if not, send me B1 and I send the frame back within minutes).
+5. **Beat 2** (`prompts/B2_the-fall-and-return.md`), 45 s, 1080p, with beat 1's last frame as Image 1. If the HappyWan node can extend a clip instead, extending B1 is the alternative (the package says what changes).
+6. **Finish (here):** intake, free fixes (marks, colour, the ink forced to pure black and white and re-timed to holds and bursts, the grade and grain on the live shots), the cut at 24 fps, the sound made locally, the title, the loudness check.
+
+**What to tell me from Weave before step 3:** what the HappyWan node accepts (reference images, a start frame, both, or a clip to extend), its prompt limit if it has one, and its quoted credits for 12 s at 480p and 45 s at 1080p. Everything else in the packages stays the same whichever way the node works.
+
+**Budget:** 4,000 free credits. The bible's envelope (300 stills, 250 transition test, 2,600 hero shots, 650 retakes, 200 contingency) now reads: five stills, one 12 s test, two 45 s beats, and the retakes as single shots from the V packages.
+
+## The per-shot graph (the fallback)
 
 ```
 SOURCE            LOOK DEV (stills)                     MATCH TEST                          GENERATE
@@ -27,7 +52,7 @@ clay image ─┬──► K01 clay→stone (edit) ─────────�
             └── V02, V04, V10, V12 from R03 + R05 + R01 (no start frame)
 ```
 
-## The order of work
+## The per-shot order of work (the fallback)
 
 1. **Source.** Bring in the clay image untouched. It is node 0 and opens the film.
 2. **Look dev: the six stills from the bible, plus K01.** One candidate each. Prompts are in `prompts/refs/`.

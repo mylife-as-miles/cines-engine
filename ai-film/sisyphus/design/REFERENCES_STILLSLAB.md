@@ -101,7 +101,7 @@ Also seen: position 53, N 79, a figure at a cliff edge over a grey sea in flat o
 Frames are at `https://cdn.stillslab.com/movies/dune-part-two_frames/dune_part_two_frames_frame_N.webp`.
 
 Not taken:
-- the orange desert frames (positions 5–19)
+- the orange desert frames (positions 5–17)
 - the black-and-white infrared Giedi Prime frames (positions 135–139), which are not ink
 - the warm sand
 - the stillsuits and boots

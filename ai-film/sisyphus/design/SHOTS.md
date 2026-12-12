@@ -1,5 +1,43 @@
 # SISYPHUS: the shot and take plan
 
+## Two beats on HappyWan (the plan since 12 December)
+
+The author: "We will use HappyWan and 2 beat if 45s each." HappyWan (Alibaba, released 8 December 2026) makes up to 45 s in one pass and cuts between shots inside it, keeping people, props and place the same across the cuts. So the film is two generations of 45 s, each holding its shots as hard cuts, and the 2 s title made here. The split is at the cut from 06 to 07, inside the drawn section: each beat holds one return of the medium (beat 1: live into ink; beat 2: ink back into live).
+
+The author's times are kept, with one change: 06 runs a second longer and 07 a second shorter, so the beats split at 0:43 and beat 2 fills its 45 s exactly.
+
+| Beat | Film time | Generate | Shots | Package |
+| --- | --- | --- | --- | --- |
+| 1 · The climb | 0:00–0:43 | 45 s (the last 2 s are the drawn push held, a handle) | 01–06 | `prompts/B1_the-climb.md` |
+| 2 · The fall and the return | 0:43–1:28 | 45 s | 07–13 | `prompts/B2_the-fall-and-return.md` |
+| Title | 1:28–1:30 | made here | 14 | `tools/make_title.py` |
+
+| Shot | Film | Beat time | Medium | Framing, lens, movement (the author's table) | The action |
+| --- | --- | --- | --- | --- | --- |
+| 01 | 0:00–0:05 | B1 0–5 | clay → live | Centred object, 50 mm, locked | The clay ball as given; in place it becomes real weathered rust stone |
+| 02 | 0:05–0:12 | B1 5–12 | live | Low-angle medium, 35 mm, slow dolly backwards | Two hands land on the stone; the pull-back shows its size and him leaning into it |
+| 03 | 0:12–0:20 | B1 12–20 | live | Full-body profile, 35 mm, slow lateral tracking | The ascent on the diagonal, left to right; he low in frame, the stone above |
+| 04 | 0:20–0:27 | B1 20–27 | live | Ground-level close-up, 85 mm, restrained handheld | The foot searches, slips, plants in the worn groove, trembles, drives |
+| 05 | 0:27–0:33 | B1 27–33 | live | Extreme facial close-up, 100 mm macro, slow push-in | Face to the stone, sweat, the jaw, the eye fixed uphill; the breath catches |
+| 06 | 0:33–0:43 | B1 33–43 (+2 s held) | ink | Matched perspective, then fixed profile | Hard match cut to the same eye in black brush ink; it opens out to the drawn push |
+| 07 | 0:43–0:50 | B2 0–7 | ink | Distorted animated wide | The white stone swells to two-thirds of the frame; he shrinks beneath it |
+| 08 | 0:50–0:57 | B2 7–14 | ink → abstract | Fixed profile framing | White mass, black arc, diagonal, figure; anatomy breaks; the stone tips back and falls left onto the slope |
+| 09 | 0:57–1:03 | B2 14–20 | live | Impact match cut, 35 mm, static | The real stone hits the slope at the same place, rolls away left; dust |
+| 10 | 1:03–1:09 | B2 20–26 | live | Static medium, 50 mm | Hands held where the stone was; they drop; he looks down the path; the breath settles |
+| 11 | 1:09–1:17 | B2 26–34 | live | Extreme wide, 24 mm, locked | He walks down right to left, under a tenth of the frame's height; stops; his palm; on |
+| 12 | 1:17–1:23 | B2 34–40 | live | Rear medium-wide, 35 mm, static | From behind him: the stone at the foot of the slope, the track up to the ridge; he sets his feet in the grooves |
+| 13 | 1:23–1:28 | B2 40–45 | live | The opening composition, 50 mm, locked | The stone where 01 had it; his hands at 02's placement; a breath; pressure; cut before it moves |
+| 14 | 1:28–1:30 | here | title | Black | `SISYPHUS` |
+
+**Joins.** The cut between the beats (06 → 07) is a straight cut between two drawn shots; beat 2 takes beat 1's last frame as its first reference so the drawing carries on. Both beats are forced to pure black and white in the ink shots by the free ink pass, which also evens their line weight. The opening frame: if HappyWan's first frame is not exactly the clay image, the film opens on the clay image itself and cuts to the take on a matching frame (free).
+
+**What has not been tried** (anything a model has not yet done on a film is tried short first): a change of medium inside one HappyWan generation. `prompts/TX_media-switch.md` is a 12 s test at 480p of both changes (live eye → ink, ink fall → live impact) to run before the two 45 s beats.
+
+## The per-shot plan (the fallback)
+
+If a beat fails in one place, that shot is made again alone from its own package (`prompts/V01`–`V13`), and cut into the beat. The rest of this file is that per-shot plan, as written before the change to HappyWan.
+
+
 Each shot is one Weave video node (`V##`), apart from 14, the title, which is made here. The still nodes (`R##` references, `K##` endpoint frames) are in `WEAVE_WORKFLOW.md`. The film is 16:9, 24 fps, and 90 s: 88 s of picture and a 2 s title.
 
 "Generate" is the length to ask the node for. It is longer than the screen time, because generated clips start and end slow and the cut needs handles. If the model only offers fixed lengths (Veo 3.1: 4, 6 or 8 s), take the nearest length at or above the screen time.
