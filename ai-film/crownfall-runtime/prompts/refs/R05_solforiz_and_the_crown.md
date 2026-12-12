@@ -4,9 +4,12 @@ The city as Beat 1 opens on it (full film 2.1): the causeway over the glass plai
 
 Revised 12 December for the author's direction (`design/DIRECTION.md`): the Crown is monolithic and oppressive, the haze is in layers (atmospheric perspective), and the city is older than the war.
 
+Revised 12 December: Solforiz green (author's choice). The Caliphate's glass-green banners hang down the terraces and from the Crown; the truce lamp is gone (long dark by the hour the musical opens).
+
 Choices of mine, for the author to overrule:
 - **No people in it.** The causeway is empty; the videos add the wounded and the army. A figure in the master can be copied into every take.
-- **Pre-dawn, before the fall,** with the white truce lamp lit over the gatehouse and the city's lamps burning. Beat 2's sunrise ruins are made by the video from this, not from a second still.
+- **Pre-dawn, before the fall,** with the city's lamps burning and no truce lamp (long dark). Beat 1's burning city and Beat 2's sunrise ruins are made by the video from this, not from a second still.
+- **The green is Solforiz's:** long, plain glass-green cloth banners (#2A7A50), no emblem or letters, down the terrace walls and from the Crown's towers. Small at this distance, but clearly green.
 - **The Crown is iron pressureworks,** a ring of towers, pipes and armoured shutters on a retaining wall: my reading of "the pressureworks at its summit". Its shutters are open, dark slots.
 - **21:9 at 24 mm,** horizon on the lower third, two-thirds sky, as the bible asks of 2.1.
 
@@ -21,9 +24,10 @@ None (text to image).
 ## What to look for when it comes back
 
 - The geography reads in one look: causeway, gate, terraces, stair, the Crown on top.
-- The truce lamp is the brightest point. The rest is slate, ash and charcoal.
+- The brightest points are the city's amber lamps and the Crown's furnace glow. The rest is slate, ash and charcoal, with the green banners.
+- The banners read clearly as green, plain cloth, no emblem or letters; no other green anywhere.
 - The Crown is a machine, not a palace: iron, pipes, shutters, no gold dome.
-- No people, no flags, no text.
+- No people, no text, no emblems on the banners.
 
 ## The prompt
 
@@ -122,7 +126,10 @@ TRIM / MOULDING:
 Plain stone courses; no ornament on the walls.
 
 FIXTURES:
-Thousands of small lamps across the terraces. Over the gatehouse, one white truce lamp on an iron mast: a single cold white light, the brightest point in the picture.
+Thousands of small amber lamps across the terraces, with the furnace glow of the Crown the brightest points in the picture. Over the gatehouse no lamp burns.
+
+BANNERS:
+The Caliphate's banners: long, narrow, plain cloth banners of deep glass green (#2A7A50), without emblem, letters or ornament, hanging straight down the faces of the terrace walls at intervals, and longer ones hanging from the Crown's towers. Small at this distance, but clearly green against the stone and iron, the only colour in the city besides its lamps.
 
 THE CROWN:
 At the summit, on the great retaining wall, brutal and monolithic, far larger than any building below it: a ring of tall, sheer pressureworks towers of black iron joined by pipes, gantries and riveted tanks, plumes of thin steam, a faint furnace glow inside. Across its openings hang armoured shutters of overlapping iron plates, all open now, so the openings read as dark slots. The Crown is iron and soot, not gold; a machine, not a palace.
@@ -157,7 +164,7 @@ PRIMARY OBJECTS:
 
 - the causeway, empty
 - the two broken gate towers and the collapsed gateway
-- the white truce lamp on its mast above the gatehouse
+- the glass-green banners down the terraces and from the Crown's towers
 - the great stair climbing into the city
 - the Crown on its retaining wall
 
@@ -188,7 +195,7 @@ Permanent palette:
 - charcoal #141414
 - bone #D9D2C2 in the palest stone
 - furnace amber #E08A3A only in small lamps and the Crown's inner glow
-- truce white #F2F4F1 only in the truce lamp
+- Solforiz glass green #2A7A50 only in the banners
 
 For this environment specifically:
 
@@ -199,7 +206,7 @@ SECONDARY:
 Ash stone and dust.
 
 ACCENT:
-The single white truce lamp; tiny amber points of the city's lamps.
+Tiny amber points of the city's lamps and the Crown's furnace glow; the glass-green banners.
 
 NEUTRALS:
 Charcoal shadows that still hold detail.
@@ -208,7 +215,7 @@ Never neon.
 
 Never generic teal-and-orange cinema grading.
 
-No green anywhere in this picture.
+No green anywhere but the banners.
 
 ---
 
@@ -222,7 +229,7 @@ The pre-dawn sky: soft, cold, even light from the pale horizon behind the camera
 
 Secondary motivated source:
 
-The city's own lamps and the white truce lamp, small and practical.
+The city's own lamps and the Crown's furnace glow, small and practical.
 
 Maintain:
 
@@ -320,7 +327,7 @@ The final environment must establish a stable reference for:
 - the great stair
 - the terraces and the inner wall
 - the Crown, its towers and its shutters
-- the truce lamp
+- the green banners
 - camera geography
 
 Future generations should be able to reproduce this exact location.
@@ -332,7 +339,8 @@ Future generations should be able to reproduce this exact location.
 Avoid:
 
 - people, soldiers, crowds
-- flags and banners
+- emblems, crests or letters on the banners
+- any green other than the banners
 - airships
 - gold domes, palaces, minarets of fantasy cities
 - glowing magic

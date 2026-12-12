@@ -34,31 +34,32 @@ STEPS = [
     ("R09", "prompts/refs/R09_liora_sheet.md", "still", 2),
     ("TX", "prompts/TX_the-hold.md", "test", 8),
     ("B1", "prompts/B1_the-open-hand.md", "beat", 90),
-    ("B2", "prompts/B2_the-fall-and-the-fleet.md", "beat", 90),
+    ("B2", "prompts/B2_the-fleet.md", "beat", 90),
 ]
 
-# The cut as the edit uses it: (beat, number, name, seconds in the film, key colour, what happens)
+# The cut as the edit uses it:
+# (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
 SHOTS = [
-    ("B1", 1, "The city", 6, "slate", "Pre-dawn. The causeway, the fallen gate, the capital climbing through layers of haze to the Crown. Aethelgard's army in ranks, banners bound. The white truce lamp. The city's four-beat pulse."),
-    ("B1", 2, "The stair", 7, "green", "Liora brings civilians down the stair, hand raised in the shelter sign, the boy at her coat. The lantern in the arch burns green. A shell; a block tears loose."),
-    ("B1", 3, "The hold", 7, "slate", "Hand frame 1. Beyond Cael's open right hand, the block stopped in mid-air above her. Dust falls past it. The hum."),
-    ("B1", 4, "The wrist", 8, "slate", "He takes her wrist. “Look at me. Find your feet.” He pulls her clear; his hand closes; the block comes down where she lay. Beyond them the young standard-bearer, leaving the fight, turns back to watch."),
-    ("B1", 5, "The order", 8, "white", "At the breach. A shot bursts the truce lamp; every gun opens, fire blooming in the haze. “Bring it down.” The captain: “Brecath thone corune!” (Break the Crown!)"),
-    ("B1", 6, "The Crown", 4, "amber", "The salvo: fire blooms on the iron, embers rise. Shutters close over the works plate by plate. The last one stops."),
-    ("B1", 7, "The second hold", 4, "amber", "Hand frame 2. His bandaged hand open and shaking against the gun-flash; the stalled shutter beyond."),
-    ("B2", 1, "Her look", 5, "slate", "Liora on the stair looks from the king's hand to the stalled shutter. She knows what that hand does."),
-    ("B2", 2, "The second salvo", 5, "fire", "It goes in. The shutter drops; fire comes through and blooms across the works. The pulse stops."),
-    ("B2", 3, "The fall", 8, "fire", "Held wide: a tower falls across the retaining wall; the upper city comes down, fire burning inside the dust, embers rising. The green light goes out."),
-    ("B2", 4, "The silence", 6, "sky", "Sunrise through smoke: a blood-red sky, embers falling like snow. The skyline is gone. The army in its ranks. “We've won.” Nobody answers."),
-    ("B2", 5, "The ship", 5, "sky", "A shadow over the army. Out of the red smoke, the first ship: a dark slab, black against the sky."),
-    ("B2", 6, "The ward", 6, "violet", "Under the arch, smashed green glass. Four mirror flashes. Violet light from the keel; the falling stones stop above their heads."),
-    ("B2", 7, "The closed hand", 3, "sky", "Hand frame 3. He forces the hand shut. “Raise the banners.”"),
-    ("B2", 8, "The banners", 4, "red", "From a rubble mound behind the army: one banner opens, deep crimson, then the formation. “Vael-bryna!” (Burn the sky!) The army, the ruins, the fleet."),
-    ("T", 0, "Title", 4, "black", "CROWNFALL: KING OF KINGS. A lock closes; one engine stroke."),
+    ("B1", 1, "The last salvo", 8, "amber", "Pre-dawn. Beyond Cael's open right hand, far up, the Crown's last shutter stalled halfway. The second salvo goes in, fire blooming through the opening. His hand comes down; the shutter drops.", "The song comes in: “33 hivers sous un ciel de verre”"),
+    ("B1", 2, "Troy burns", 6, "fire", "Over Cael's still shoulder at the breach: the whole capital burning tier on tier up to the Crown, its long green banners burning. He does not move.", "“Où sont les enfants que la couronne a perdus”"),
+    ("B1", 3, "The last of them", 6, "green", "Liora, her green sash across her coat, drives the last civilians down the stair through falling ash, the boy at her coat, to the arch: an amber lantern, a green flag furled beside it.", "“Ce masque sourit mais la porcelaine pleure”"),
+    ("B1", 4, "His face", 5, "fire", "Close, in profile: firelight moving on his face. Nothing in it moves but the light.", "“Dans l'ombre du roi nous ne sommes plus”"),
+    ("B1", 5, "The fall", 8, "fire", "Held wide: a burning tower falls across the retaining wall; terrace after terrace slides down in fire and dust, its green banners with it.", "The build begins"),
+    ("B1", 6, "The arch", 5, "slate", "The dust wall rolls in. Liora pulls the boy under the arch; the lantern smashes; she pulls its mirror free.", "The build"),
+    ("B1", 7, "The red dawn", 6, "sky", "The skyline is gone. The sun comes up blood red through the smoke; embers fall like snow. The standard-bearer lifts his bound banner. No one answers.", "The build"),
+    ("B2", 1, "The shadow", 6, "sky", "A vast shadow slides across the army. The captain looks up.", "The peak: “…born in the cinders and rain”"),
+    ("B2", 2, "The fleet", 11, "sky", "Out of the red smoke, the first ship, a monolithic slab of iron and silver plates, larger than the gate towers. Then two more; then a formation filling the sky: the fleet of Kwind-09 and Korvenia.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
+    ("B2", 3, "The ward", 7, "violet", "The arch gives. Liora throws four mirror flashes at the ship's belly; violet light drops from the keel and the falling stones stop above their heads. Her green sash under the violet.", "“Saurez-vous aimer un miroir fidèle”"),
+    ("B2", 4, "The boy", 3, "violet", "The boy points at Cael. Liora lowers his hand and covers her own wrist.", "“…when the both of us fade”"),
+    ("B2", 5, "The shaking hand", 5, "sky", "His open hand, half raised, shaking, the bandage soaked near-black. Beyond it, where the Crown stood: the fleet.", "The peak, to the drop"),
+    ("B2", 6, "The captain", 2.5, "sky", "Over Cael's shoulder, the captain: “We started this. Let's end this.”", "The song stops"),
+    ("B2", 7, "The closed hand", 2, "sky", "He forces the hand shut. “Raise the banners.”", "No music"),
+    ("B2", 8, "The banners", 6, "red", "From a rubble mound behind the army: the standard-bearer's banner opens, deep crimson. “Vael-bryna!” (Burn the sky!) The line takes it up; not every man; Cael does not turn. Weapon housings open along the nearest hull.", "No music: the cry, cloth, engines"),
+    ("T", 0, "Title", 3.5, "black", "CROWNFALL: KING OF KINGS. A lock closes; one engine stroke.", ""),
 ]
 
 PAGE = r"""<title>King of Kings approval</title>
-<meta name="claude:search" content="Approval page for a 90-second contest cut of the short film Crownfall: King of Kings, made with HappyWan on Higgsfield for the RUN:TIME hackathon: the contest rules and deadline, the choices left to the author (the green, the resolution, the title credit), the cut as a timeline strip with its shot list, the credit cost, and every image and video prompt with references, settings, checks and a copy button. Like a call sheet or a production prompt book.">
+<meta name="claude:search" content="Approval page for a 90-second contest cut of the short film Crownfall: King of Kings, made with HappyWan on Higgsfield for the RUN:TIME hackathon: the contest rules and deadline, what is decided (the green, the song, the captain's line) and what is left to the author (the song and the contest rule, the resolution, the title credit), the cut as a timeline strip with its shot list, the credit cost, and every image and video prompt with references, settings, checks and a copy button. Like a call sheet or a production prompt book.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -95,6 +96,10 @@ h2.sec{font:600 26px/1.15 "Cormorant Garamond",Georgia,serif;font-variant:small-
 .strip{display:flex;height:56px;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .seg{display:flex;align-items:flex-end;justify-content:center;font-size:12px;padding-bottom:3px;border-right:1px solid var(--bg);color:#fff;font-variant-numeric:tabular-nums}
 .seg.hand{box-shadow:inset 0 -6px 0 #f4f1ea}
+.song{position:relative;height:6px;margin-top:4px}
+.song i{position:absolute;top:0;height:6px;border-radius:3px;background:var(--ochre)}
+.song b{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink)}
+.shot .hd{color:var(--soft);font-size:14px;font-style:italic;margin-top:2px}
 .seg span{display:none}
 .beats{display:flex;margin-top:8px;font-size:14px}
 .beats a{display:block;border-top:2px solid var(--ink);padding-top:6px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -141,42 +146,53 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <div class="band"><div class="wrap">
 <h1>Crownfall: King of Kings</h1>
-<p class="lede">The RUN:TIME cut: 90 seconds, two HappyWan generations of 45 s on Higgsfield and a 4 s title. One motif carries it: Cael's open hand, in the same frame three times. It saves, it destroys, and at the end he forces it shut. Nothing is generated until you say go.</p>
+<p class="lede">The RUN:TIME cut, as a musical: 90 seconds. Your song carries two HappyWan generations of 45 s from the last salvo to the captain's line, and stops dead at its own drop at 1:16. The ending plays in its own sound, then a title. Nothing is generated until you say go.</p>
 <div class="deadline"><b id="left">Deadline</b><span>13 December 2026, 12:00 UTC (1:00 pm in Lagos)</span></div>
 <ul class="rules">
 <li>One video, 45–90 s, horizontal or square. This one is 90.0 s at 21:9.</li>
-<li>Higgsfield models only; music, voices and dialogue AI-generated.</li>
+<li>Higgsfield models only; music, voices and dialogue AI-generated. Your song has to meet this too: see question 1.</li>
 <li>A green colour somewhere in the film.</li>
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
 
 <h2 class="sec">Your direction, in the cut</h2>
 <ul class="rules">
-<li><b>Scale, haze, machinery, a still camera:</b> every wide has layers of haze; the Crown and the first ship are dark, monolithic iron; people stay small.</li>
-<li><b>Formations and banners:</b> the film opens on Aethelgard's army in ranks with its banners bound, and ends on the formation as the banners open down the line.</li>
-<li><b>Burning land, a blood-red sky, a lonely king:</b> after the fall the sunrise comes up red through smoke. Cael is alone in every frame where he commands or holds.</li>
-<li><b>The beauty of destruction:</b> fire blooms inside the dust of the fall, and embers rise, then fall like snow on the survivors.</li>
-<li>No film is named in any prompt. The last wide is taken from a rubble mound behind the army, not from the air, so the formation shows while the camera stays where a person could stand.</li>
+<li><b>Troy burning:</b> Cael is never triumphant. He stands still while Solforiz burns beyond his shoulder, then we see his face close, with nothing moving in it but the firelight. Reviews of <i>The Odyssey</i> describe Odysseus watching Troy with that horrified complicity.</li>
+<li><b>Your song as the film's voice:</b> it rises under the picture and isn't cut to the beat. It stops on its own drop at 1:16, the moment the captain speaks.</li>
+<li><b>Scale, haze, machinery, a still camera:</b> every wide has layers of haze. The Crown and the fleet are dark, monolithic iron, and people stay small.</li>
+<li><b>Formations and banners:</b> Solforiz's green banners burn on every terrace. Aethelgard's army stands small at the red dawn with its banners bound, and the film ends as they open down the line.</li>
+<li><b>Burning land, a blood-red sky, a lonely king:</b> the whole city burns, and after the fall the sun comes up red through the smoke.</li>
+<li><b>The beauty of destruction:</b> fire blooms inside the dust of the fall. Embers rise, then fall like snow on the survivors.</li>
+<li>No prompt names a film. The last wide is taken from a mound of rubble behind the army, not from the air.</li>
 </ul>
+
+<h2 class="sec">Decided</h2>
+<div class="decide">
+<div class="q"><h3>The green: Solforiz</h3>
+<div class="opt"><i style="background:#2A7A50"></i><div><b>Solforiz glass-green:</b> its long banners down the terraces and on the Crown, which burn and fall with the city. Liora wears it as a signal keeper's sash, and a green signal flag hangs furled in her arch. Under the red sky, her sash is the last green standing. The lantern is plain glass with an amber flame.</div>
+<i style="background:#4F8A78"></i><div><b>If you'd rather have Kwind-09:</b> verdigris on the ships' iron. I'd only change the fleet prompts.</div></div></div>
+<div class="q"><h3>The music: your song, to 1:16</h3>
+<p>The opening verse runs from 0:00 to 0:24. It then cuts straight to the build, on a section boundary and on the beat, and runs through the peak to the song's own drop at 1:16, where it stops. The second verse, the male voice, is left out. I measured the join but couldn't hear it, so please listen to 0:24 in the file I sent.</p></div>
+<div class="q"><h3>The captain's line: yours</h3>
+<p>“We started this. Let's end this.” replaces the Fifth Draft's line at this point. Cael answers: “Raise the banners.”</p></div>
+</div>
 
 <h2 class="sec">Three things to decide</h2>
 <div class="decide">
-<div class="q"><h3>1. Where the green lives</h3>
-<p>The bible gives each accent colour to one thing. The cut adds green as a sixth.</p>
-<div class="opt"><i style="background:var(--green)"></i><div><b>A, recommended:</b> the storm lantern in Liora's arch burns green, the shelter light of the people on the stair. The fall puts it out; its broken glass lies under the red sky as the fleet's violet light replaces it. Already written into every prompt.</div>
-<i style="background:#55705c"></i><div><b>B:</b> a faded green signal sash on Liora's coat, in every shot she is in.</div>
-<i style="background:#6f8f4e"></i><div><b>C:</b> a green shoot in the ash under the arch at sunrise. Small; it may not read at 720p.</div></div></div>
+<div class="q"><h3>1. Your song and the contest rule</h3>
+<p>The rules say music must be AI-generated, with Higgsfield models only. Was “L'Échiquier de Sang” made with an AI model, and was it made on Higgsfield? If it was made somewhere else, the safe course is to remake it on Higgsfield before the deadline. Higgsfield has ElevenLabs Music, which takes your own lyrics for up to 120 s. If you have the lyric sheet, send it: I only have a machine transcription.</p></div>
 <div class="q"><h3>2. Resolution of the two beats</h3>
-<p><b>720p, recommended:</b> 90 credits a beat. The judges watch the picture, and it leaves room for three or four retakes. <b>480p:</b> 45 a beat, your standing rule for takes; softer on a big screen. 1080p is left out, as your rule says.</p></div>
+<p><b>720p, recommended:</b> 90 credits a beat. The judges watch the picture, and it leaves room for three or four retakes. <b>480p:</b> 45 a beat, your standing rule for takes, but softer on a big screen. 1080p is left out, as your rule says.</p></div>
 <div class="q"><h3>3. Credit on screen</h3>
-<p>Proposed: "A FILM BY OSITA MILES" under the title, nothing else, because 90 s leaves no room for a crawl.</p></div>
+<p>Proposed: "A FILM BY OSITA MILES" under the title and nothing else, because 90 s leaves no room for a crawl.</p></div>
 </div>
 
 <h2 class="sec" id="cut">The cut</h2>
-<div class="strip" id="strip" role="img" aria-label="The 90-second cut: Beat 1 from 0:00 to 0:44 in seven shots, Beat 2 from 0:44 to 1:26 in eight shots, title to 1:30. The three hand frames are underlined."></div>
+<div class="strip" id="strip" role="img" aria-label="The 90-second cut: Beat 1 from 0:00 to 0:44 in seven shots, Beat 2 from 0:44 to 1:26.5 in eight shots, title to 1:30. The song runs from the start to 1:16. The three hand frames are underlined."></div>
+<div class="song" aria-hidden="true"><i style="left:0.78%;width:83.53%"></i><b style="left:27.03%"></b></div>
 <div class="beats" id="beats"></div>
-<div class="ticks"><span style="left:0">0:00</span><span style="left:48.9%">0:44</span><span class="mid" style="left:84%">1:26</span><span style="right:0">1:30</span></div>
-<p class="note">The underlined shots are the three hand frames. Colours are each shot's key: slate, truce white, gun-flash amber, fire, the green lantern, the blood-red sky, ward violet, crimson banners.</p>
+<div class="ticks"><span style="left:0">0:00</span><span style="left:48.9%">0:44</span><span class="mid" style="left:84.4%">1:16</span><span style="right:0">1:30</span></div>
+<p class="note">The underlined shots are the three hand frames. The thin bar under the strip is your song, from the first salvo to 1:16, with the join marked at 0:24. Each shot is coloured by its key: gun-flash amber, fire, dust slate, Solforiz green, the blood-red sky, ward violet and the crimson banners.</p>
 <div id="shots"></div>
 
 <h2 class="sec">Cost</h2>
@@ -188,7 +204,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">After it is made</h2>
 <div class="after"><ol>
-<li>I send you the finished 90 s file, checked for length, loudness and the green.</li>
+<li>I lay your song under the two beats, with the takes' own effects low beneath it, then the subtitle and the title. I send you the finished 90 s file, checked for length, loudness and the green.</li>
 <li>You post it publicly on X from your account.</li>
 <li>On Higgsfield, you open the RUN:TIME contest, create its project, paste the X link and submit, before 12:00 UTC on 13 December.</li>
 </ol></div>
@@ -199,8 +215,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <script>
 {
 const {steps: DATA, shots: SHOTS} = JSON.parse(document.getElementById('data').textContent);
-const COL = {slate:'#2B3640', white:'#5d6670', amber:'#9a5a22', fire:'#b4541c', green:'#3DAA6B', sky:'#a3301f', violet:'#7C4DF0', red:'#5e0f14', black:'#000'};
-const HAND = new Set(['B1-3','B1-7','B2-7']);
+const COL = {slate:'#2B3640', amber:'#9a5a22', fire:'#b4541c', green:'#2A7A50', sky:'#a3301f', violet:'#7C4DF0', red:'#5e0f14', black:'#000'};
+const HAND = new Set(['B1-1','B2-5','B2-7']);
 function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
 const deadline = Date.UTC(2026, 11, 13, 12, 0, 0);
 function tick(){
@@ -212,8 +228,9 @@ function tick(){
 tick(); setInterval(tick, 30000);
 const strip = document.getElementById('strip'), shots = document.getElementById('shots');
 let t = 0;
-const fmt = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
-SHOTS.forEach(([b, n, name, d, col, what]) => {
+const fmt = s => { const r = Math.round(s * 10) / 10, m = Math.floor(r / 60), x = Math.round((r - m * 60) * 10) / 10;
+  return m + ':' + (x % 1 ? x.toFixed(1).padStart(4, '0') : String(x).padStart(2, '0')); };
+SHOTS.forEach(([b, n, name, d, col, what, heard]) => {
   const s = el('div', 'seg' + (HAND.has(b + '-' + n) ? ' hand' : ''));
   s.style.width = (d / 90 * 100) + '%'; s.style.background = COL[col];
   s.appendChild(el('span', null, b === 'T' ? 'T' : String(n))); strip.appendChild(s);
@@ -222,11 +239,11 @@ SHOTS.forEach(([b, n, name, d, col, what]) => {
   const body = el('div'); const nm = el('div', 'nm');
   const sw = el('span', 'sw'); sw.style.background = COL[col]; nm.appendChild(sw);
   nm.appendChild(document.createTextNode((b === 'T' ? '' : b + '.' + n + '  ') + name + (HAND.has(b + '-' + n) ? ' (hand frame)' : '')));
-  body.appendChild(nm); body.appendChild(el('div', null, what)); row.appendChild(body); shots.appendChild(row);
+  body.appendChild(nm); body.appendChild(el('div', null, what)); if (heard) body.appendChild(el('div', 'hd', heard)); row.appendChild(body); shots.appendChild(row);
   t += d;
 });
 const beats = document.getElementById('beats');
-[['B1','Beat 1 · the open hand',44],['B2','Beat 2 · the fall and the fleet',42],['','Title',4]].forEach(([c,l,d]) => {
+[['B1','Beat 1 · Troy burns',44],['B2','Beat 2 · the fleet',42.5],['','Title',3.5]].forEach(([c,l,d]) => {
   const a = el(c ? 'a' : 'span', null, l); if (c) a.href = '#' + c;
   a.style.width = (d / 90 * 100) + '%'; beats.appendChild(a);
 });

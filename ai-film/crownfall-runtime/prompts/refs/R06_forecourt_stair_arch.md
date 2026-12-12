@@ -2,10 +2,12 @@
 
 The place where the film's first act and its last happen: the foot of the great stair, the signal arch with its storm lantern, the forecourt of broken paving and abandoned cannon, and the gatehouse breach. Used for Beat 1 shots 2–4 and Beat 2 shots 1, 3, 4 and 6. Written on the author's environment-reference template, with its YELLOW locks swapped for this film's bible.
 
-**This is where the green is (option A).** The storm lantern in the arch has bottle-green glass and burns a clear signal green: the shelter light. It is the only green in the film.
+Revised 12 December: Solforiz green (author's choice).
+
+**This is where the green is.** A Solforiz signal flag in glass green (#2A7A50), furled on a short pole in the arch: the only green in this place. The storm lantern is plain clear glass with a pale amber flame, and it keeps its round mirror reflector, which the four flashes need.
 
 Choices of mine, for the author to overrule:
-- **The arch is a freestanding stone signal station** at the stair's foot, frame right, with the lantern hanging from an iron bracket under its crown and a round mirror reflector behind the flame (the screenplay's "mirrored storm lantern"; she pulls the mirror free after the fall).
+- **The arch is a freestanding stone signal station** at the stair's foot, frame right, with the clear-glass lantern hanging from an iron bracket under its crown and a round mirror reflector behind the flame (the screenplay's "mirrored storm lantern"; she pulls the mirror free after the fall).
 - **The gatehouse breach** is at frame left in the middle distance, so the geography of the hand frames (the breach looking out at the stair) is set here.
 - **No people.** The videos bring them.
 
@@ -19,7 +21,7 @@ None (text to image).
 
 ## What to look for when it comes back
 
-- The green lantern is clearly green, small, and the only colour in the picture besides the slate and ash.
+- The furled signal flag in the arch is clearly green, small, plain, with no emblem or letters, and the only green in the picture. The lantern is clear glass with a small pale amber flame.
 - The stair is wide and damaged and climbs out of frame; the arch stands where it meets the forecourt.
 - The gatehouse with its missing wall is readable at frame left.
 - No people, no text.
@@ -31,7 +33,7 @@ None (text to image).
 
 ## THE FORECOURT, THE GREAT STAIR AND THE SIGNAL ARCH, PRE-DAWN
 
-Create a photorealistic cinematic environment reference image for THE FORECOURT at the foot of THE GREAT STAIR of Solforiz, with THE SIGNAL ARCH and its storm lantern.
+Create a photorealistic cinematic environment reference image for THE FORECOURT at the foot of THE GREAT STAIR of Solforiz, with THE SIGNAL ARCH, its storm lantern and its furled green signal flag.
 
 This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
 
@@ -75,7 +77,8 @@ Include:
 - left middle distance: the ruined gatehouse, a stone command post with one whole wall gone, the breach facing the stair
 - centre and right: the foot of THE GREAT STAIR, about twelve metres wide, its steps cracked and broken, climbing steeply up and out of frame toward the upper city
 - frame right, where the stair meets the forecourt: THE SIGNAL ARCH, a freestanding stone arch about five metres high, thick-legged, weathered
-- hanging under the crown of the arch from an iron bracket: THE STORM LANTERN, tall, iron-framed, with bottle-green glass panes and a round polished mirror reflector inside behind the flame, burning a clear signal green
+- hanging under the crown of the arch from an iron bracket: THE STORM LANTERN, tall, iron-framed, with plain clear glass panes and a round polished mirror reflector inside behind the flame, burning a small pale amber flame
+- leaning in the arch beside one leg, on a short wooden pole: THE SIGNAL FLAG, Solforiz glass green #2A7A50, furled tight around the pole and tied, worn and faded, plain, no emblem or letters
 - two abandoned iron cannon on broken carriages in the forecourt, one tipped on its side
 - above, beyond the stair: the first terraces of the city in haze, a damaged terrace wall directly above the stair
 - sightlines: from the gatehouse breach, straight out to the arch and up the stair
@@ -122,7 +125,7 @@ TRIM / MOULDING:
 Plain stone; a simple carved band on the arch, worn smooth, no letters or symbols.
 
 FIXTURES:
-The green storm lantern in the arch. Nothing else lit nearby.
+The storm lantern in the arch, a pale amber flame behind clear glass. Nothing else lit nearby.
 
 Architectural details should feel ordinary and regionally credible.
 
@@ -137,7 +140,8 @@ Examples:
 - sand-coloured limestone and ash-grey stone
 - cracked steps with chipped edges
 - black iron cannon with rust and soot
-- the lantern's black iron frame and thick, slightly uneven bottle-green glass
+- the lantern's black iron frame and thick, slightly uneven clear glass
+- the flag's worn, faded green wool cloth, furled and tied
 - rubble, grit and fine grey dust
 
 Surfaces should contain subtle wear.
@@ -154,7 +158,8 @@ PRIMARY OBJECTS:
 
 - the great stair
 - the signal arch
-- the green storm lantern with its mirror
+- the storm lantern with its mirror
+- the furled green signal flag
 - the gatehouse breach
 
 SECONDARY LIVED-IN DETAILS:
@@ -176,7 +181,7 @@ The environment should remain visually usable for performance.
 
 # COLOR IDENTITY
 
-SLATE, ASH AND CHARCOAL — COLD, DUSTY, DESATURATED. ONE GREEN LIGHT.
+SLATE, ASH AND CHARCOAL — COLD, DUSTY, DESATURATED. ONE GREEN FLAG.
 
 Permanent palette:
 
@@ -184,7 +189,7 @@ Permanent palette:
 - ash #8E887D
 - charcoal #141414
 - bone #D9D2C2 in the palest stone
-- signal green: the lantern only
+- Solforiz glass green #2A7A50: the furled signal flag only
 
 For this environment specifically:
 
@@ -195,7 +200,7 @@ SECONDARY:
 Ash stone and dust.
 
 ACCENT:
-The lantern's clear signal green, and the faint green it throws on the underside of the arch and the first two steps. Nowhere else.
+The furled signal flag's glass green, the only green. The lantern's small pale amber flame and the faint warm light it throws on the underside of the arch and the first two steps. Nowhere else.
 
 NEUTRALS:
 Charcoal shadows that still hold detail.
@@ -218,7 +223,7 @@ The pre-dawn sky: soft, cold, even light from above and behind the camera, no di
 
 Secondary motivated source:
 
-The green storm lantern: a small practical light, lighting only the arch's inner faces and the first steps beneath it.
+The storm lantern's pale amber flame: a small practical light, lighting only the arch's inner faces and the first steps beneath it.
 
 Maintain:
 
@@ -312,7 +317,7 @@ No excessive depth-of-field blur that hides the location.
 The final environment must establish a stable reference for:
 
 - the great stair
-- the signal arch and the green lantern
+- the signal arch, its storm lantern and the furled green flag
 - the gatehouse and its breach
 - the cannon and the rubble
 - the terrace wall above the stair
@@ -327,8 +332,10 @@ Future generations should be able to reproduce this exact location.
 Avoid:
 
 - people, soldiers, crowds
-- flags and banners
-- any green other than the lantern
+- flags and banners other than the furled green signal flag
+- emblems, crests or letters on the flag
+- a green lantern or green light
+- any green other than the flag
 - glowing magic
 - oversaturation
 - neon
