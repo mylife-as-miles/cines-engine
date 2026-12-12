@@ -206,8 +206,9 @@ def ink(pic, night, seed, w, h):
     grain, h1, h2 = _textures(w, h)
     im = pic.resize((w, h), Image.LANCZOS)
     a = np.asarray(im, np.float32) / 255.0
-    gain = 2.3 if night else 1.0                      # lift the night so the drawing reads on paper
-    lum = np.clip((a @ np.array([0.299, 0.587, 0.114], np.float32)) * gain, 0, 1) ** (0.85 if night else 1.0)
+    gain = 2.3 if night else 1.0                      # lift the night so its edges can be found
+    tgain = 1.7 if night else 1.0                     # and less for its tone: the ground stays a mid grey, the sky dark
+    lum = np.clip((a @ np.array([0.299, 0.587, 0.114], np.float32)) * tgain, 0, 1) ** (0.85 if night else 1.0)
     lb = np.asarray(Image.fromarray((lum * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.3)), np.float32) / 255.0
     t1, t2, t3 = 0.14, 0.34, 0.60
     mid, dark = (0.60, 0.34) if night else (0.66, 0.46)          # the night's darkest tone is darker: it should read as night

@@ -2,7 +2,7 @@
 """Crownfall: King of Kings, RUN:TIME cut. The 3D previs: gray-box scenes, one per shot, rendered with
 Blender's Workbench engine from Python (no GPU, no Blender UI).
 
-How to rebuild (about 20 minutes on four cores):
+How to rebuild (about 15 minutes for the 16 shots on four cores, then 3 minutes to assemble):
 
     python3 -m venv /path/venv-bpy && /path/venv-bpy/bin/pip install bpy numpy pillow
     apt-get install -y libegl1 libgl1-mesa-dri libgles2        # software OpenGL for Workbench
@@ -11,7 +11,9 @@ How to rebuild (about 20 minutes on four cores):
     $PY tools/previs/previs.py --shot B1-1 --sheet              # only its first, middle and last frame
     printf '%s\n' B1-1 B1-2 B1-3 B1-4 B1-5 B1-6 B1-7 B1-8 B2-1 B2-2 B2-3 B2-4 B2-5 B2-6 B2-7 B2-8 \
         | xargs -P 3 -I{} $PY tools/previs/previs.py --shot {}  # every shot, three at a time
-    python3 tools/previs/assemble.py                            # previs, storyboard, sheet -> out/previs/
+    python3 tools/previs/check_sheet.py                         # first / middle / last frame of every shot -> out/previs/check_B?.jpg
+    python3 tools/previs/assemble.py                            # previs, storyboard, sheet, final check sheets -> out/previs/
+    rm -r out/previs/frames                                     # the frames are only needed until the films are made
 
 Every shot is a function that builds its own small scene at real scale (metres, Z up, the city to the
 north along +Y) and returns update(t), which places everything for shot time t. Nothing is keyframed
@@ -19,6 +21,8 @@ and nothing is random without a seed, so a frame depends only on (shot, t). Lens
 moves and inner timings follow the shot-by-shot breakdowns in prompts/B1_the-war.md and
 prompts/B2_the-fleet.md; shots.py holds the table. Workbench draws flat object colours with studio
 light; the sky, the moon and horizon haze are painted behind and over each frame here with PIL.
+The armies and the ships' hulls cast no shadows: in software OpenGL their shadow volumes cost five to
+eight seconds a frame. Light (the ward's shaft) is an object colour far above 1, since Workbench has no emission.
 
 The world: the city's centre at (0, 2400), ten terraces of 55 m, the Crown a ring on the summit;
 the great stair on the axis x = 0 down to the arch at y = 1425; the gate towers at y = 1100; the
