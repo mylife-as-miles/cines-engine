@@ -1,49 +1,58 @@
 # King of Kings · RUN:TIME · R12 · The war, from above
 
-The clash that opens the film, so Beat 1 and its test take draw the war one way: Aethelgard's charge and Solforiz's pressure-guard meeting on the glass plain before the fallen gate, under arcs of molten glass and burning bolts. The author's second reel shows two armies colliding seen from high above, an open lane between them; the author chose that camera on 12 December ("From above"), the weapons ("Fire arcs, iron bolts") and Solforiz's look ("Desert pressure-guard").
+New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with their four answers: Solforiz's sacred green, dawn with a low sun, all costumes redone, the ward a pale shaft of light. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
+
+Made after R10 and R04, from their results.
 
 Choices of mine, for the author to overrule:
-- **High and steep, not straight down:** about sixty degrees down from high over the plain, so the two armies are dense blocks with an open diagonal lane of wet black glass between them, as in the reel, and the fallen gate and the foot of the city still show at the top edge, so the place is known.
-- **Aethelgard lower left, Solforiz upper right:** Aethelgard's dark ranks in greatcoats behind tall riveted shields and long spears, its iron siege engines behind them; Solforiz's men pouring out of the gate in ash and umber under long green banners. At the centre the front ranks meet.
-- **The weapons, the author's choice:** long, slow, glowing arcs of molten glass thrown from the city's terraces, bursting into rains of sparks over Aethelgard's lines; heavy bolts trailing fire from Aethelgard's engines, streaking the other way. No guns, no bullets, no tracers.
-- **Night, as Beat 1:** moonlight on the wet glass, cold blue haze in layers, the arcs and the fires the only warm light, embers drifting.
-- **Made after R10,** with R10 and R04 attached for the two armies' costumes. Faces are too small to matter.
+- **God's-eye:** straight down from very high. At dawn every man throws a shadow many times his length, so from above the armies become geometry: Aethelgard in perfect black rectangles, rank on rank; Solforiz a sand-and-earth flood with green stoles and long green banners; a diagonal lane between them, and the fronts meeting at the centre.
+- **The weapons from above:** a line of white smoke puffs along Aethelgard's front rank (the rifle volley); heavy guns at the lower left, each with a long smoke plume; glowing lines of molten glass arcing down from the top edge and bursting into sparks over Aethelgard's blocks; short flames of the flame lances where the fronts meet.
+- **The ground:** a dark plain of fused glass under earth-brown dust, so both armies read against it.
+- **References:** R10 and R04 (new look) for the uniforms; your image 7 (the crowd from above, cropped) for the god's-eye geometry and finish only; your image 8 for light and colour.
 
 ## References, in this order
 
-1. R10, the soldiers of Solforiz, first pass (Higgsfield job e92bc447): Solforiz's uniform, sashes, banners and weapons only
-2. R04, the captain and the standard-bearer, third pass (Higgsfield job 733c0b1d): Aethelgard's uniform only
-3. The first frame of the reel the author sent on 12 December (Higgsfield upload 5d7c4565-84fa-488d-ac45-4d61bda4d191): light, colour, haze and photographic finish only
+1. R10, the soldiers of Solforiz, new look (its Higgsfield job, once made): the uniform of the army at the upper right only
+2. R04, the captain, the standard-bearer and a soldier of the line, new look (its Higgsfield job, once made): the uniform of the army at the lower left only
+3. The author's image 7, the crowd from above (watermark cropped, `nb3/S2_crowd.jpg` in the scratchpad, uploaded when the author says go): the overhead geometry of ranks and lane and the photographic finish only
+4. The author's image 8, the canyon (watermark cropped, Higgsfield upload 252b0d35-54cd-404c-98fe-77e0e4d9d85c): light, colour and finish only
 
 ## Settings
 
-- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image, the three pictures above as image references. Quoted at 0.75 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image, the four pictures above as image references. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
-- Seen from high above: two dense armies on a dark glass plain, an open diagonal lane between them, the front ranks meeting at the centre.
-- Aethelgard dark in greatcoats and shields at the lower left; Solforiz in ash and umber with green banners at the upper right, coming out of the broken gate.
-- Long glowing arcs of molten glass and bolts trailing fire, sparks bursting; no guns, bullets, tracers or beams.
-- Night: moonlight on wet glass, blue haze, embers. Not a game screenshot, not a map. No text, no watermark.
+- Straight down, from very high: thousands of men as geometry, not toy figures; long shadows all falling the same way.
+- Aethelgard in strict black rectangles with spear-like rifles; Solforiz a looser pale flood with green; a lane between, the fronts meeting at the centre.
+- Smoke puffs along the front, plumes from the heavy guns, glowing arcs with sparks, small flames at the meeting; no beams, no tracer lines.
+- No red train or red figure taken from image 7; no crimson anywhere; film grain.
 
 ## The prompt
 
 ```text
-Image 1 shows the soldiers of Solforiz and Image 2 the soldiers of Aethelgard: dress the two armies exactly in these uniforms, take nothing else from them. Image 3 is a guide to light, colour, haze and photographic finish only: take nothing else from it.
+Image 1 shows the soldiers of Solforiz and Image 2 the soldiers of Aethelgard: dress the two armies exactly in these uniforms, and take nothing else from them. Image 3 is a guide to the god's-eye geometry of ranks and a lane seen from directly above, and to photographic finish only: take not its robes, its people or its red train, and put no figure in red anywhere. Image 4 is a guide to light and colour only.
 
-A photorealistic extreme wide still from a large-format epic war film, 21:9, seen from high above a battlefield at night, looking steeply down at about sixty degrees. Two vast armies collide on a plain of cracked black glass, wet and gleaming, in front of the fallen gate of a mountain city.
+A photorealistic still from a monumental epic war film, 21:9, seen from directly above, very high, looking straight down at a battlefield at dawn. Two vast armies meet on a flat plain of dark fused glass under a thin skin of earth-brown dust. From this height every man is small, and the armies read as geometry.
 
-The armies: across the lower left of the frame, the army of Image 2, thousands of men in long charcoal greatcoats and black plate, packed in dense blocks behind tall riveted iron shields, a forest of long spears above them, charging toward the upper right; behind them, at the lower left corner, a row of huge iron siege engines on wheeled iron carriages, great bolt-throwers. Across the upper right of the frame, the army of Image 1, thousands of men in ash-grey and umber coats with plated hoods and green sashes, pouring out of the broken gate in a flood, long narrow glass-green banners on tall poles above their ranks, spears with black glass blades. Between the two armies, an open diagonal lane of wet black glass running from the lower right to the upper left, narrowing; at the centre of the frame the front ranks meet and break into each other. At the top edge of the frame, the two broken gate towers and the foot of the city's first sheer stone terrace, fires burning in it.
+The lower left half of the frame: the army of Image 2, thousands of men in seamless black sculpted armour and closed black helmets, in perfect rectangular blocks of ranks and files, the blocks separated by straight narrow lanes, every man in his place; the long spear-like rifles held upright make a fine, even texture over each block. Along the front rank of the foremost blocks, a long straight line of small puffs of white smoke from a rifle volley. Behind them, at the lower left corner, a row of heavy guns, long black barrels on low carriages, each trailing a long plume of white smoke.
 
-The weapons: from the city's terraces beyond the top of the frame, long, slow, glowing arcs of molten glass, bright orange-white at their heads, trailing threads of fire, curve down across the whole frame and burst into rains of sparks over the army at the lower left. From the siege engines at the lower left, heavy iron bolts trailing fire streak the other way toward the gate. Small fires burn where they have landed; smoke drifts across the armies.
+The upper right half of the frame: the army of Image 1, thousands of men in sandstone and earth-brown robes and hoods with long green stoles, pouring from the upper right corner in a dense, looser flood, long narrow green banners streaming over them on tall poles.
 
-Light: night. Cold blue-white moonlight from the upper left lies on the wet glass of the lane in a long silver sheen and catches the edges of shields, plates and spear blades. The arcs of molten glass, the burning bolts and the fires are the only warm light, throwing moving orange light over the nearest ranks. Cold blue haze and smoke in distinct layers over the armies, thicker toward the gate. Embers drift everywhere.
+Between the two armies, an open lane of dark plain running diagonally from the lower right to the upper left, narrowing toward the centre of the frame, where the two fronts meet and break into each other: there, small bright tongues of flame from flame lances and a haze of dust.
 
-Finish: large-format digital cinema, deep focus, fine natural grain, high micro-contrast, soft halation around the arcs and fires. A deep, desaturated palette of night blue, charcoal, black glass, ash and umber, with orange fire and the glass-green banners the only colour. Real, heavy and vast; men, not toy figures, not a game screenshot, not a map.
+From the upper edge of the frame, three long glowing lines of molten glass, bright orange-white at their heads, curve down across the frame and burst into rains of sparks over the black blocks; small fires burn where earlier ones have landed. Smoke drifts across both armies in thin layers.
 
-No text, no letters, no watermark, no signature, no logo, no border, no guns, rifles or cannons firing bullets, no tracer fire, no lasers or beams, no airships or aircraft, no dragons, no red or crimson cloth, no green except the Solforiz sashes and banners, no daylight, no snow.
+Light: dawn. A low sun from the left side of the frame, warm, rakes across the battlefield: every man, every banner and every gun throws a long, sharp shadow to the right, many times its own length, so the blocks of men are striped with shadow and the flood of men is laced with it. The light catches the tops of the black helmets in small warm points. The shadows are cool and blue-grey and hold detail.
+
+Palette: five colours, strictly: obsidian black #171713 in Aethelgard's army and the shadows, sandstone #B6A58A and earth brown #68513D in Solforiz's army and the plain, a muted blue-grey #829498 in the shadows, smoke and haze, with Solforiz's deep, muted sacred green #2A7A50 only in their stoles and banners. The glowing arcs, the sparks and the flames are the only warm light. Desaturated and disciplined. No red.
+
+Finish: shot on 65 mm colour negative film with a 50 mm lens, deep focus, fine organic grain, soft highlight roll-off, restrained exposure, deep rich blacks that still hold detail. Desaturated environment colours, warm highlights and cool shadows. Painterly in composition and physically real in every surface: weight, dust, wear. Not digital sharpness, no HDR, no glossy rendering, no fantasy sheen, no game look. Thousands of real men, not toy figures, not a model, not a map, not a game screenshot.
+
+No text, no letters, no watermark, no signature, no logo, no border, no red or crimson anything, no figure in red, no violet, no lasers or beams, no tracer lines, no airships or aircraft, no dragons, no buildings, no snow, no night.
 ```
 
 ## Take log
 
 - First pass, 12 December: `nano_banana_3`, job f72ae007, with R10 (job e92bc447), R04 and the reel's first frame (the author's go). From high above at night: Aethelgard's dense blocks of shields and spears at the lower left and along the bottom, the bolt-throwers at the lower-left corner firing burning bolts, Solforiz pouring from the broken gate under green banners at the right, the fronts meeting at the centre on cracked, wet black glass, glowing arcs falling from the terraces and bursting into sparks, fires and smoke. Thousands of men, not toy figures. Short of it: the camera looks down nearer forty degrees than sixty; the open lane between the armies is not a clear narrowing diagonal; the gate and its walls are coursed blocks, castle-like; the bolt-throwers stand on wooden spoked wheels.
+- New look, first pass:

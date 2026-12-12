@@ -1,376 +1,143 @@
 # King of Kings · RUN:TIME · R06 · The forecourt, the great stair and the arch · environment master
 
-The place where the film's first act and its last happen: the foot of the great stair, the signal arch with its storm lantern, the forecourt of broken paving and abandoned cannon, and the gatehouse breach. Used for Beat 1 shots 2–4 and Beat 2 shots 1, 3, 4 and 6. Written on the author's environment-reference template, with its YELLOW locks swapped for this film's bible.
-
-Third pass, 12 December. The author removed every environment still from their project, the first pass and the Nano Banana 3 second pass alike, and asked for them again with only their own images as references. The second pass (job 1329fcee) had the first still attached for its layout and copied its rough rubble walls, a castle look; dry scrub showed through the breach. This pass attaches no earlier still: the layout is in the words, and the stone, light and finish come from the author's Dogan Ural images (monumental sand-coloured stone, a pale dusty sky, film grain).
-
-Fourth pass, 12 December, on the author's new direction (see R05): night for Beat 1, the reel's first frame as the key for light, sky, colour and finish, Solforiz as "Mad Max and Dune combined... not medieval", built as monumental stone with rusted salvaged iron grafted on. The light, the materials and the negative change. And when the author saw the plan ("You don't need the same layout... It looks boring"), the layout went too: the flat breach-stair-arch diagram is replaced by a frame within a frame from inside the gatehouse breach.
-
-Fifth pass, 12 December. The fourth pass got the night, the moon and the frame within the frame, but read as a medieval castle courtyard: coursed block walls, an arch with moulded imposts, eighteenth-century field guns on wooden spoked wheels, little iron, and the flag hanging loose for the second time. This pass changes only those things in the words: the walls become sheer smooth slabs with almost no joints and more riveted iron bolted over them; the arch is one block with an opening cut through it; the guns are heavy riveted-iron siege guns on low steel carriages; the flag is rolled into a bound bundle, in the words that kept R04's banner bound. The references, the layout, the light and the settings stay as they were.
-
-**This is where the green is.** A Solforiz signal flag in glass green (#2A7A50), furled on a short pole in the arch: the only green in this place. The storm lantern is plain clear glass with a pale amber flame, and it keeps its round mirror reflector, which the four flashes need.
+New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with their four answers: Solforiz's sacred green, dawn with a low sun, all costumes redone, the ward a pale shaft of light. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
 
 Choices of mine, for the author to overrule:
-- **A frame within a frame, from inside the gatehouse breach:** the jagged dark edges of the broken wall frame the picture on three sides, near-black; through it, the forecourt's wet paving reflecting the lantern and the moon, two siege guns in silhouette, the signal arch on the right third with its amber lantern the brightest warm point and the green flag furled in it, and the great stair rising steeply from the middle of the forecourt up into smoke toward the burning terraces. This is also where Cael stands in Beat 1 shot 2, so the frame is his view.
-- **The stone** is the monumental, plain, sand-coloured stone of R05, in huge smooth blocks, not rough rubble; nothing grows anywhere.
-- **Dogan Ural's architecture, as the author asked ("watch Dogan Ural images for how his architecture"):** few, colossal, pure forms carved out of the landscape rather than built on it: sheer, slightly tilted slab walls like cut cliffs, great rings and concentric tiers, one long straight axial stair, raw stone with no ornament and almost no openings, scale read from something tiny. The forecourt is that: the stair a long straight cut between sheer slab walls, the arch one plain monolithic mass, the gatehouse a raw block, with the rusted iron grafted on. The round hall (image 14) is attached again for this, since its light is dark and will not pull daylight.
-- **Night, as R05,** so the two masters match: the crescent moon high behind the camera's left, cold blue moonlight on the stone and silvering the edges, the lantern's pale amber flame the only warm light near, the glow of the burning upper terraces far above the stair. Beat 2 relights it to the blue hour in its own prompt.
-- **Stone with iron grafted on:** a rusted iron scaffold and a pipe run on the terrace wall above the stair, iron straps and a welded plate patch on the gatehouse, a rusted gantry stub over the breach.
-- **No people.** The videos bring them.
+- **Monumental symmetry through the arch:** the camera stands in the forecourt on the stair's axis. The freestanding arch is centred, and through its round opening the great stair climbs straight to the burning terraces. The lantern hangs at the crown of the opening, and the bound green flag leans against the left leg.
+- **Minimal:** a few broken blocks and ash on the paving, and nothing else. The heavy guns are gone, so the old cannon problem goes with them.
+- **The lantern** is an old temple lamp of dark bronze and thick clear glass, with a round polished mirror inside: the mirror Liora flashes at the ship.
+- **Dawn:** a low sun from frame left throws the arch's long shadow across the paving to the right, with dust in the light.
+- **References:** your image 8 for light and finish, and image 14 for the plain round opening and the shaft of light.
 
 ## References, in this order
 
-Only the author's own images. No still made earlier is attached.
-
-1. The first frame of the reel the author sent on 12 December (`ref_video/REEL_key_moon.png`, as R05): light, night sky, colour, haze, depth and photographic finish
-2. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`, Higgsfield upload 252b0d35-54cd-404c-98fe-77e0e4d9d85c): the architecture (monolithic slab walls carved from the landscape, the long axial stair), its scale and its stone; not its daylight
-3. The author's image 14 by Dogan Ural, the round hall with the oculus, watermark cropped off (`nb3/S4_hall.jpg`, Higgsfield upload 2083d490-01ef-4a6a-a13b-d12221c36f81): the architecture (colossal plain raw stone, no ornament) and its single shaft of light
+1. The author's image 8, the canyon (watermark cropped, Higgsfield upload 252b0d35-54cd-404c-98fe-77e0e4d9d85c): light, sky, colour, haze, finish and the monumental axial stair
+2. The author's image 14, the round hall (watermark cropped, Higgsfield upload 2083d490-01ef-4a6a-a13b-d12221c36f81): the plain round opening, the raw stone and the shaft of light only
 
 ## Settings
 
-- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image. Quoted at 0.75 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image, the two pictures above as image references. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
-- Night: moonlight from high left, deep blue shadows that still hold detail, the lantern's amber flame the only warm light near; no daylight.
-- A frame within a frame: the breach's dark jagged edges around the picture; through it the arch with its lantern on the right third, the stair climbing into smoke and fire, the two siege guns in silhouette on wet paving.
-- Walls of sheer, smooth slab with almost no joints, riveted iron bolted over them; no coursed blocks; the arch one block with no mouldings, imposts or keystone; the guns on low riveted steel carriages with no wooden or spoked wheels.
-- Rusted iron grafted on the stone (scaffold, pipes, straps, patch); no battlements anywhere.
-- Monumental, plain, sand-coloured stone in huge smooth blocks; no rough rubble walls, no grass, no bushes, nothing growing through the breach, no medieval-castle look.
-- The signal flag in the arch rolled into a tight bundle bound with cord, no cloth hanging free, clearly green, small, plain, with no emblem or letters, and the only green in the picture. The lantern is clear glass with a small pale amber flame.
-- No people, no text, no watermark.
+- Centred: the arch on axis, the stair seen climbing through its round opening.
+- The arch one plain block, no mouldings or keystone; sheer smooth walls either side of the stair.
+- The bronze lantern with its round mirror under the arch's crown; the green flag bound tight against the left leg, the only colour.
+- No guns, no rivets, no people. The arch's long shadow to the right; dust in the low sun.
 
 ## The prompt
 
 ```text
 # CROWNFALL: KING OF KINGS — ENVIRONMENT REFERENCE PROMPT
 
-## THE FORECOURT, THE GREAT STAIR AND THE SIGNAL ARCH, AT NIGHT
+## THE FORECOURT, THE SIGNAL ARCH AND THE GREAT STAIR, AT THE FIRST LIGHT OF DAWN
 
-REFERENCE IMAGES: Image 1 guides the light, the night sky, the colour, the haze, the depth and the photographic finish only. Image 2 and Image 3 guide the architecture: colossal, plain, monolithic forms carved out of the landscape, sheer slab walls, a long straight stair, raw stone without ornament; take not their daylight. Take no towers, no hanging cables, no planets, no vehicles, no people, no hair, no red cloth or carpet from any of them. The layout is as written below.
+REFERENCE IMAGES: Image 1 guides the light, the sky, the colour, the haze, the photographic finish and the monumental scale of one long axial stair; take no people, no red carpet and no figure from it. Image 2 guides only the plain round opening cut through raw stone and the way light falls through it; take not its darkness, its interior or its red cloth.
 
-Create a photorealistic cinematic environment reference image for THE FORECOURT at the foot of THE GREAT STAIR of Solforiz, with THE SIGNAL ARCH, its storm lantern and its furled green signal flag, at night under a crescent moon.
+Create a photorealistic cinematic environment reference image for THE FORECOURT of Solforiz at the foot of THE GREAT STAIR, with THE SIGNAL ARCH, its lantern and its bound green signal flag, at the first light of dawn during the siege.
 
 This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
-
-The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
 
 ---
 
 # LOCATION IDENTITY
 
-LOCATION:
-The gate forecourt of a besieged mountain capital, at the foot of the great stair that climbs into the city.
+LOCATION: The forecourt inside the gate of an ancient desert capital, at the foot of the great stair that climbs into the city.
 
-COUNTRY / REGION:
-No real place. An invented desert empire in a world of rust, steam and ash.
+COUNTRY / REGION: No real place. An invented desert empire, ancient and futuristic at once.
 
-SETTING:
-An open forecourt inside a fallen gate, between the ruined gatehouse and the foot of a monumental stair.
+TIME PERIOD: Timeless: ancient forms made with impossible precision, then worn by centuries. Not medieval, not modern.
 
-TIME PERIOD:
-An invented industrial age of heavy iron guns, steam pressureworks and salvage. Ancient stone, newer rusted iron. Not medieval.
-
-SOCIAL / ECONOMIC CHARACTER:
-A public place of an old city, now a no man's land between two armies in a pause of fighting.
-
-OVERALL FEEL:
-Monumental, wrecked, quiet, waiting. Night, smoke and dust in the moonlight.
-
-The location should feel like a place that existed before the camera arrived.
-
-It must not feel production-designed for symbolism.
+OVERALL FEEL: Monumental, sacred, emptied, waiting. A temple threshold in the smoke of a war.
 
 ---
 
 # SPATIAL GEOGRAPHY
 
-Establish clear, believable geography.
+- foreground: the forecourt's paving of huge, smooth, fitted sandstone slabs, cracked, dusted with ash; two or three broken blocks lying on it, nothing else
+- the centre of the frame: THE SIGNAL ARCH, freestanding, about six metres high: one single, thick block of plain sandstone, its faces flat and smooth from the ground to the top, with one round opening cut straight through it; no mouldings, no ledges, no keystone, no joints
+- hanging at the crown of the round opening from a short dark bronze rod: THE STORM LANTERN, an old temple lamp of dark bronze with thick, slightly uneven clear glass, a round polished mirror inside behind a small pale flame
+- leaning against the arch's left leg: THE SIGNAL FLAG on a short dark pole, deep sacred green, rolled tight around the upper half of the pole and bound along its whole length with many turns of dark cord, no cloth hanging free, the green clearly showing between the turns
+- seen through the round opening and rising above the arch: THE GREAT STAIR, about twelve metres wide, one long straight flight climbing steeply on the same axis between two sheer, smooth slab walls of sandstone like cut cliffs, to the terraces of the city high above, where fires burn in the smoke
+- either side of the arch, the forecourt runs to the foot of the sheer walls; the walls rise out of the top of the frame
+- sightlines: from the camera, through the round opening, up the stair into the burning city: one axis
+- camera positions that exist: in the forecourt (this view), under the arch, on the stair looking down
 
-Include:
-
-- the frame within the frame: the camera stands inside the ruined gatehouse, looking out through the breach where one whole wall has fallen; the breach's jagged stone edges, huge broken blocks and a twisted rusted iron beam frame the picture at the left, the right and the top, near-black, cut by the frame's edges; rubble at the lower edge
-- through the breach, the forecourt: broken stone paving of large fitted slabs, wet, reflecting the lantern's amber and the moon's blue in long streaks; rubble and dust
-- two abandoned heavy siege guns in the forecourt: long riveted iron barrels on low, squat carriages of riveted steel plate with solid iron wheels, one tipped on its side; dark silhouettes against the wet paving
-- the right third, in the middle distance: THE SIGNAL ARCH, a freestanding arch about five metres high: one single thick block of plain stone with a round-headed opening cut straight through it, its faces flat and smooth from the ground to the top, with no mouldings, no ledges, no bands, no keystone and no joints, standing where the stair meets the forecourt
-- hanging under the crown of the arch from an iron bracket: THE STORM LANTERN, tall, iron-framed, with plain clear glass panes and a round polished mirror reflector inside behind the flame, burning a small pale amber flame: the brightest warm point in the frame
-- leaning in the arch beside one leg, on a short wooden pole: THE SIGNAL FLAG, Solforiz glass green #2A7A50, rolled tight around the upper half of the pole into a narrow bundle and bound with many turns of dark cord along its whole length, no cloth hanging free, the green showing clearly between the turns, worn and faded, plain, no emblem or letters, lit by the lantern
-- the centre: THE GREAT STAIR, about twelve metres wide, one long straight cut rising steeply between sheer, slightly tilted slab walls of plain stone like cut cliffs, its steps cracked and broken and edged with moonlight, climbing up and away into smoke
-- above, at the top of the stair: the terrace wall with a rusted iron scaffold and a heavy pipe run bolted to it, and beyond, the fires of the upper terraces glowing amber through the smoke
-- sightlines: from the breach, out across the forecourt to the arch and up the stair into the burning city
-- where people would stand: at the breach (where the camera is), under the arch, on the stair
-- where camera positions can realistically exist: inside the gatehouse at the breach (this view), in the forecourt, under the arch, on the lower flight looking down
-
-The geography must be easy to understand and remain reproducible from different camera angles.
-
-Do not create impossible architecture.
-
-Do not create rubble that blocks the stair completely.
-
-Do not create a stair that changes width or angle from one side to another.
+Do not create impossible architecture. Do not create rubble that blocks the stair. Do not create a stair that changes width or angle.
 
 ---
 
 # ARCHITECTURE
 
-Preserve believable architecture appropriate to:
+WALLS: Sheer, smooth, slightly tilted slab walls of plain sandstone, as if cut from the living rock, many storeys high, scorched, with no ornament, no openings near the ground and no visible joints. Every top edge flat. No battlements, no turrets, no coursed small blocks.
 
-- a desert city built over centuries, then armoured with iron
-- a monumental public stair
-- a long siege
-- a dry, dusty climate
+THE ARCH: one monolithic block, plain and precise, ancient and futuristic at once, chipped at its edges, dusted.
 
-Specify:
+FLOOR: Smooth fitted sandstone slabs, cracked, ash and dust in the cracks.
 
-WALLS:
-Monumental, plain, sand-coloured stone in sheer, smooth slabs with almost no visible joints, as if cut from the living rock, never coursed blocks, rough rubble or small stones: the gatehouse's massive flat walls, shot-scarred, one wall fallen into great blocks; the sheer terrace walls rising above the stair, many storeys high, with deep square shadowed openings. Every wall top is flat and plain: no battlements, no crenellations, no turrets. Bolted over the stone: rusted riveted iron plates cladding the lower walls beside the stair, iron straps, a welded plate patch on the gatehouse, a scaffold and pipes on the terrace wall.
-
-CEILING:
-The night sky above the stair: deep blue, layered smoke and cloud lit from behind by the moon and from below by the distant fires.
-
-FLOOR:
-Broken stone paving, rubble, dust, scattered shot.
-
-WINDOWS:
-Deep, square, dark openings in the terrace walls above.
-
-DOORS:
-The gatehouse doorway, its door gone.
-
-TRIM / MOULDING:
-Plain stone; no carving, no ornament, no mouldings, imposts, cornices or bands, no letters or symbols.
-
-FIXTURES:
-The storm lantern in the arch, a pale amber flame behind clear glass: the only warm light near. Far above, the fires of the upper terraces glow in the smoke.
-
-Architectural details should feel ordinary and regionally credible.
+FIXTURES: The lantern's small pale flame; far above, the fires of the terraces in the smoke.
 
 ---
 
 # MATERIALS + TEXTURE
 
-Use tactile, photorealistic materials.
+- sandstone in vast, smooth, fine-grained faces, weathered and scorched
+- the lantern's dark bronze, worn smooth, and its thick clear glass and polished mirror
+- the flag's heavy, faded green wool, bound tight with dark cord
+- ash, grit and fine dust
 
-Examples:
-
-- sand-coloured sandstone and travertine, fine-grained, weathered smooth, in huge blocks
-- cracked steps with chipped edges
-- the siege guns' rusted riveted iron and steel plate, with soot
-- rusted riveted iron plate, weld seams, salvaged pipe
-- the lantern's black iron frame and thick, slightly uneven clear glass
-- the flag's worn, faded green wool cloth, rolled tight and bound with cord
-- rubble, grit and fine grey dust
-
-Surfaces should contain subtle wear.
-
-Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
-
----
-
-# PRODUCTION DESIGN
-
-Include only story-relevant objects.
-
-PRIMARY OBJECTS:
-
-- the great stair
-- the signal arch
-- the storm lantern with its mirror
-- the furled green signal flag
-- the gatehouse breach
-
-SECONDARY LIVED-IN DETAILS:
-
-- the two abandoned siege guns
-- scattered rubble and spent shot
-- a dropped bundle of cloth on the lower steps
-- grit falling from the damaged terrace wall above the stair
-
-Objects should feel casually accumulated over time.
-
-Avoid excessive dressing.
-
-Avoid obvious symbolic props unless specifically requested.
-
-The environment should remain visually usable for performance.
+Nothing freshly generated, pristine or glossy.
 
 ---
 
 # COLOR IDENTITY
 
-MOONLIT BLUE AND BLACK — DEEP, DESATURATED. ONE GREEN FLAG, ONE AMBER FLAME.
-
-Permanent palette:
-
-- night blue and slate #2B3640 in the sky, the haze and the shadows
-- sand stone #B59A6A and bone #D9D2C2, cooled to blue-grey by the moonlight
-- rust and black iron
-- ash #8E887D
-- charcoal #141414
-- Solforiz glass green #2A7A50: the furled signal flag only
-
-For this environment specifically:
-
-DOMINANT:
-Deep moonlit blue: the sky, the haze and the stone in shadow.
-
-SECONDARY:
-Black iron and rust; silver moonlight on edges.
-
-ACCENT:
-The furled signal flag's glass green, the only green, lit by the lantern. The lantern's small pale amber flame and the warm light it throws on the underside of the arch and the first two steps. The far glow of the burning terraces above.
-
-NEUTRALS:
-Blue-black shadows that still hold detail.
-
-Never neon.
-
-Never radioactive.
+Five colours, strictly: sandstone #B6A58A in the stone, earth brown #68513D in the shadowed stone and the lantern's bronze, obsidian black #171713 in the deepest shadows, a muted blue-grey sky #829498 in the sky and the haze, with Solforiz's deep, muted sacred green #2A7A50 only in the bound flag, the one saturated colour. The lantern's small flame and the far fires are the only other warm colour. Desaturated, disciplined. No red. No violet.
 
 ---
 
 # LIGHTING DESIGN
 
-NIGHT. COLD MOONLIGHT, ONE AMBER FLAME.
-
-Primary motivated source:
-
-The crescent moon, high behind the camera's left, through thin cloud: cold blue-white light silvering the edges of the steps, the arch, the guns and the breach, and making soft shafts in the haze over the stair.
-
-Secondary motivated source:
-
-The storm lantern's pale amber flame: a small practical light, lighting only the arch's inner faces, the green flag and the first steps beneath it. Far above, the fires of the upper terraces light the smoke amber.
-
-Maintain:
-
-- low-key night exposure: most of the frame in deep blue shadow
-- strong separation of planes by haze
-- retained shadow information
-- natural falloff
-- realistic practical-light behavior
-- believable exposure
-
-No beauty lighting.
-
-No daylight, no sun, no afternoon.
-
-No glossy commercial lighting.
+The first light of dawn. A low sun just above the horizon at frame left, warm, softened by smoke, rakes across the forecourt from the left: it lights the left face of the arch and the left wall of the stair in warm sandstone, and throws the arch's long shadow across the paving to the right. The right faces fall into cool blue-grey shadow that holds detail. Dust and fine ash hang in the low light in soft shafts. The sky above the stair is a muted blue-grey, smoke across it. Restrained exposure. No midday, no night.
 
 ---
 
 # CAMERA / OPTICAL LANGUAGE
 
-CAMERA:
-large-format digital cinema, night photography
-
-ASPECT RATIO:
-2.39:1
-
-LENS CHARACTER:
-35 mm anamorphic prime, deep focus, fine natural grain
-
-Maintain:
-
-- deep focus
-- moderate microcontrast
-- dimensional space through haze
-- soft halation around the lantern flame
-- natural textures
-- fine natural grain
-
-The environment should look like a frame from CROWNFALL: KING OF KINGS, not a location catalogue.
+65 mm colour negative film, aspect 2.39:1, a 35 mm lens, deep focus from the paving to the fires above the stair, fine organic grain, soft highlight roll-off, natural textures. Not digital sharpness, no HDR.
 
 ---
 
 # COMPOSITION
 
-Create a useful master environment reference.
-
-Prefer:
-
-- a frame within a frame: the dark, jagged edges of the breach around the picture, near-black, the world beyond it lit by the moon, the lantern and the fires
-- the camera at standing eye level inside the gatehouse, a little off the breach's centre
-- the arch and its lantern on the right third, the stair rising from the centre to the top of frame, the siege guns silhouetted on the wet paving between
-- deep focus from the breach's edges to the fires above the stair
-- depth before symmetry: not square on, not centred, not a flat map-like layout
-
-Do not use an extreme cinematic angle that hides geography. No aerial view.
+- monumental symmetry: the camera at standing eye level in the forecourt, exactly on the stair's axis, level, looking straight at the arch
+- the arch centred; the stair seen through its round opening and rising above it to the top of the frame; the two sheer walls mirrored left and right
+- the lantern on the centre line at the crown of the opening; the bound flag the one thing off-centre, at the left leg
+- immense scale: the arch large to a person, small to the stair; the stair small to the walls
 
 ---
 
 # ATMOSPHERE
 
-Atmosphere:
-
-Cold night air; smoke and fine dust hanging in the moonlight, grit drifting down from the terrace wall above the stair; a blue haze thicker toward the top of the stair, lit amber from above by the distant fires; a few embers drifting down.
-
-Atmosphere must emerge from physical conditions, not digital effects.
+Smoke drifting across the top of the stair, lit warm by the fires above and the low sun; dust and ash hanging in the light of the forecourt; a few flakes of ash falling. Atmosphere from physical conditions, not digital effects.
 
 ---
 
 # REALISM LOCK
 
-Photorealistic.
-
-Physically believable.
-
-Architecturally coherent.
-
-Lived-in.
-
-Understated.
-
-No fantasy glow.
-
-No floating objects.
-
-No excessive depth-of-field blur that hides the location.
+Photorealistic. Physically believable. Architecturally coherent. Understated. No fantasy glow. No floating objects.
 
 ---
 
 # CONTINUITY LOCK
 
-The final environment must establish a stable reference for:
-
-- the great stair
-- the signal arch, its storm lantern and the furled green flag
-- the gatehouse breach and the view through it
-- the siege guns and the rubble
-- the terrace wall above the stair
-- camera geography
-
-Future generations should be able to reproduce this exact location.
+A stable reference for: the forecourt, the signal arch, the lantern and its mirror, the bound green flag, the great stair and its walls, and the camera geography.
 
 ---
 
 # NEGATIVE LOCK
 
-Avoid:
-
-- people, soldiers, crowds
-- text, letters, watermark, signature, logo, border
-- red or crimson cloth, carpets
-- grass, bushes, trees, any vegetation
-- daylight, sunlight, afternoon, a bright blue day sky
-- a flat, map-like layout seen square on
-- a medieval European castle look, battlements, crenellations, turrets, rough rubble masonry, small stones
-- clean science-fiction metal, chrome
-- mushroom-shaped towers, hanging tendrils, planets
-- flags and banners other than the bound green signal flag
-- a flag hanging loose, unfurled or waving
-- wooden wheels, spoked wheels, antique field cannon
-- coursed block masonry, arch mouldings, imposts, keystones
-- emblems, crests or letters on the flag
-- a green lantern or green light
-- any green other than the flag
-- glowing magic
-- oversaturation
-- neon
-- extreme HDR
-- random signage, letters or symbols
-- distorted architecture
-- fisheye
-- dramatic concept-art composition
+Avoid: people, soldiers, crowds; text, letters, watermark, signature, logo, border; red or crimson anything; violet; a green lantern or green light; any green but the flag; a flag hanging loose or waving; emblems on the flag; guns, cannon, carriages, wheels; rivets, rusted iron, scaffolds, pipes; mouldings, keystones, imposts, coursed small blocks; battlements, turrets, castles; vegetation; night, a moon, midday light; neon, glowing magic, oversaturation, extreme HDR; a game render; fisheye; distorted architecture.
 ```
 
 ## Take log
@@ -380,4 +147,4 @@ Avoid:
 - Third pass, 12 December: `nano_banana_3`, job bfd8b019, with images 8 and 14. The layout holds: the breach at left onto bare desert, the stair, the arch at right with its lantern (clear glass, amber flame) and the green flag, two cannon, the fallen block near the lens, a cloth bundle on the steps; huge smooth blocks, nothing growing. Battlements on the gatehouse and on the walls above, though the prompt asked for none; the flag hangs loose on its pole rather than furled tight.
 - Fourth pass, 12 December: `nano_banana_3`, job 9817326c, with the reel's first frame and images 8 and 14 (the author's go). Night, from inside the gatehouse breach: the broken edges frame the picture, the crescent moon over the stair, the wet paving, the stair rising between sheer walls to a scaffold and fires, the lantern burning amber under the arch. It reads as a medieval castle courtyard, which the author said Solforiz is not: walls of regular coursed blocks, the arch built with moulded imposts rather than cut from one mass, two eighteenth-century field guns on wooden spoked wheels, and almost no iron. The green flag hangs loose on its pole again instead of furled and tied.
 - Fifth pass, 12 December: `nano_banana_3`, job b288e51c, with the reel's first frame and images 8 and 14 (the author's go). Night, from inside the breach: the broken edges and a twisted iron beam frame the picture, the wet paving, the stair rising between sheer slab walls to the scaffold and the fires, the lantern burning amber under the arch. The arch is now right: one plain block with a round opening, no mouldings, no keystone. The green flag stands furled on its pole against the arch, beside the lantern. Short of it: the two guns are again antique cannon on wooden spoked wheels, which the prompt named among the things to avoid (and the film now has no guns at all); the moon is in the frame rather than behind the camera; the breach's edges are coursed blocks and there is little iron on the walls; the finish leans toward a rendered game frame.
-- Sixth pass:
+- New look, first pass:

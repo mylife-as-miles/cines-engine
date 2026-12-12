@@ -1,48 +1,52 @@
 # King of Kings · RUN:TIME · R02 · Liora, the identity still
 
-The single source of truth for Liora's face, build and costume, and for the green: her Solforiz sash. It feeds R09, the author's three-panel character sheet, and is not attached to a video by itself.
-
-Second pass, 12 December: Nano Banana 3 and the look of the author's Dogan Ural images (real skin, hard raking light, a pale dusty sky, film grain). The author chose new faces from the words alone (12 December), so the first still is not attached; one of the author's images is attached for light and finish only.
+New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with their four answers: Solforiz's sacred green, dawn with a low sun, all costumes redone, the ward a pale shaft of light. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
 
 Choices of mine, for the author to overrule:
-- **A new face, from the words alone,** as the author chose on 12 December: the first still is not attached. Her skin is warm brown, as the bible says.
-- **Her coat moves toward sand,** to sit in the images' palette: sand and ash, faded to umber at the hem.
-- **The green sash (#2A7A50) is the only colour on her.** The images' crimson stays out of her costume; in this film crimson is Aethelgard's banners.
+- **The face from the second pass** (job be3fb704, uploaded as 0b60b27c), attached as Image 1 for her face and build only.
+- **The robe:** sandstone raw linen to the ground with a high wrapped collar, and a close sculpted breast-piece of dull pale ceramic, seamless. Her Solforiz mask (smooth pale ceramic with a slit of dark glass) hangs at her back, so hers is the one face of Solforiz.
+- **The stole:** an enormous stole of Solforiz's sacred green, wrapped once at her neck, its ends streaming behind her in the wind, many times her height. It is her one impossible thing, and the only colour on her.
+- **Her hair** is black, pulled back hard into a low knot, as before. Your direction mentions impossibly long hair; I kept one impossible thing per figure, so she has the stole and not the hair. Say if you want both.
+- **Light:** dawn, a low sun from frame left. Your image 8 is attached for light, colour and finish only.
 
 ## References, in this order
 
-1. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): light, sky, colour and finish only
+1. Liora, the second pass (Higgsfield upload 0b60b27c-81d3-4edb-8404-7a24f4491e48, from job be3fb704): her face, skin, eyes, brows, age and build only
+2. The author's image 8, the canyon (watermark cropped, Higgsfield upload 252b0d35-54cd-404c-98fe-77e0e4d9d85c): light, sky, colour and photographic finish only
 
 ## Settings
 
-- Higgsfield `nano_banana_3`, resolution 2k, aspect 2:3, thinking level high, png, one image. Quoted at 0.75 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 2:3, thinking level high, png, one image, the two pictures above as image references. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
-- A new face of her own, not like any actress: about twenty, tired but alert; warm brown skin with dust, real texture, no make-up.
-- The sash reads clearly as green, plain, no emblem; no other green anywhere.
-- The hood with its plates and round filter hangs behind her neck.
-- Hard light from frame left, pale dusty sky, nothing else behind her; no text or watermark.
+- The same face as Image 1, the scar through the left eyebrow.
+- The sandstone robe to the ground, the pale ceramic breast-piece, the mask hanging at her back.
+- The green stole streaming far behind her: deep and muted, the only colour, no red anywhere.
+- A low sun from the left, a blue-grey sky; film grain.
 
 ## The prompt
 
 ```text
-Image 1 is a guide to light, colour, sky and photographic finish only: take nothing else from it, no people, no red cloth, no stone, no architecture.
+Image 1 is this young woman: keep her face, skin, eyes, brows, age and build exactly; change everything she wears. Image 2 is a guide to light, sky, colour and photographic finish only: take nothing else from it, no people, no red cloth, no architecture.
 
-A full-length portrait of one young woman, as a still from a large-format historical epic film. She stands upright on pale, wind-scoured sandstone, facing the camera, head turned a few degrees to her right so her eyes look just past the lens, arms relaxed at her sides, the whole figure from the top of the hair to the soles of the boots in frame, with a little space above and below. Behind her there is only open sky: a pale, dusty blue-grey, softly graded, warmer and hazier toward the bottom, with no clouds, no landscape and nothing on the horizon.
+A full-length editorial portrait of one young woman, as a still from a monumental epic film. She stands upright and still on a flat floor of pale, weathered sandstone, facing the camera, her head turned a few degrees to her right so her eyes look just past the lens, arms relaxed at her sides, the whole figure from the top of the head to the hem of the robe in frame. Behind her there is only open sandstone ground and a muted blue-grey dawn sky, paler and warmer toward a low, flat horizon, with nothing on it.
 
-She is a signal keeper of a besieged desert city, about twenty, slight and wiry, tired but alert. Warm brown skin with real texture: pores, a sheen of sweat, fine grey dust on her cheeks and forehead, chapped lips. Dark brown eyes, straight dark brows, black hair pulled back hard into a low knot, a few strands loose at the temples. No make-up. Her face is her own, narrow with high cheekbones and a small scar through the left eyebrow: not like any known actress or public figure.
+She is the signal keeper of a besieged desert city, about twenty, slight and wiry, tired but alert, with the face of Image 1: warm brown skin with pores, a sheen of sweat, fine dust on her cheeks and forehead, chapped lips; dark brown eyes, straight dark brows, a small scar through the left eyebrow; black hair pulled back hard into a low knot. No make-up. Her face is her own, not like any known actress or public figure.
 
-She wears a long, heavy coat of worn cotton canvas to her shins, sand and ash in colour, faded to umber at the hem and cuffs, belted at the waist with a plain leather belt. Pushed back off her head and hanging behind her neck like a lowered cowl is a plated respirator hood: soft dark cloth with small overlapping grey metal plates over the crown and a round filter at the throat. Across her body, from her left shoulder to her right hip over the coat, a broad sash of worn, faded glass-green wool (#2A7A50), a hand's width wide, plain, with no emblem, letters or ornament: the only colour on her. A worn brown leather satchel on a strap from the other shoulder. Dark wrapped trousers tucked into scuffed brown boots. Fingerless wool gloves.
+She wears a long robe of heavy raw linen the colour of sandstone, falling to the ground, with long sleeves and a high collar wrapped close to her chin. Over her chest and shoulders, a close, sculpted breast-piece of dull pale ceramic, seamless, shaped to her body like the armour of an ancient priestess made with impossible precision, chipped and dusted. Hanging at her back from a hood on her shoulders, her mask: a smooth, sculpted face-mask of the same dull pale ceramic, like an ancient funerary mask, featureless but for one narrow slit of dark glass at the eyes, pushed back off her face. Around her shoulders, an enormous stole of heavy, deep, muted sacred green (#2A7A50), wrapped once around her neck; its two long ends stream far behind her to the left in the dawn wind, many times her height, rippling low over the sandstone and out of the frame. A satchel of earth-brown leather on a strap across her body. Her hands wrapped in strips of linen.
 
-Light: a hard, low sun from frame left, just after sunrise, raking across her. It catches the left side of her face, the weave of the canvas and the edges of the hood's plates. Deep, clean shadows fall to frame right, dark but still holding detail. Her long shadow falls across the sandstone toward frame right.
+Light: dawn. A low sun just above the horizon at frame left, warm, through thin haze, rakes across her: it models the left side of her face, catches the edge of the ceramic and lies along the folds of the green. The shadows fall long to frame right, cool blue-grey, and still hold detail. Her long shadow crosses the sandstone to the right.
 
-Finish: shot on 65 mm film with an 85 mm lens, deep focus across the whole figure, fine natural film grain, high micro-contrast, true skin tones. A muted, warm, desaturated palette of sand, ochre, bone, umber and charcoal, with the green sash the only colour. Real, worn materials. Nothing glossy, nothing glowing, no fantasy sheen, no beauty retouching, no painterly look.
+Palette: five colours, strictly: obsidian black #171713, sandstone #B6A58A, earth brown #68513D and a muted blue-grey sky #829498, with Solforiz's deep, muted sacred green #2A7A50, which appears only in the stole and is the one saturated colour.
 
-No text, no letters, no watermark, no signature, no logo, no border, no jewellery, no weapons, no lantern, no red or crimson cloth, no green but the sash, no other people.
+Finish: shot on 65 mm colour negative film with a 85 mm lens, deep focus, fine organic grain, soft highlight roll-off, restrained exposure, deep rich blacks that still hold detail. Desaturated environment colours, warm highlights and cool shadows; natural, slightly bronze skin with pores, sweat and imperfections. Painterly in composition and physically real in every surface: weight, dust, wear. Not digital sharpness, no HDR, no glossy rendering, no fantasy sheen, no game look, no beauty retouching.
+
+No text, no letters, no watermark, no signature, no logo, no border, no jewellery, no weapons, no lantern, no red or crimson anything, no green but the stole, no violet, no glowing light, no other people.
 ```
 
 ## Take log
 
 - First pass, 12 December: `gpt_image_2_6`, job 471112ae. Good costume and sash on grey; her skin came out lighter than warm brown.
 - Second pass, 12 December: `nano_banana_3`, job be3fb704, with image 8. A new face, warm brown skin with dust; the sash clearly green and the only green; the hood and respirator at her neck. The scar through her eyebrow barely shows, and the light is soft. The author is happy with the characters.
+- New look, first pass:

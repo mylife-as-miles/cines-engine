@@ -1,52 +1,53 @@
-# King of Kings · RUN:TIME · R04 · The captain and the standard-bearer
+# King of Kings · RUN:TIME · R04 · The captain, the standard-bearer and a soldier of the line
 
-The two soldiers of Aethelgard with lines and actions: the captain, who says "We started this. Let's end this.", and the standard-bearer, whose bound banner opens crimson at the end.
-
-Second pass, 12 December: Nano Banana 3 and the look of the author's Dogan Ural images. The author chose new faces from the words alone (12 December), so the first still is not attached; one of the author's images is attached for light and finish only.
-
-Third pass, 12 December, on the author's new direction, as R01: Aethelgard in war-plate on greatcoats, nothing medieval, the faces kept. The second-pass still is attached for the two faces and builds only.
+New look, 12 December: the author's direction, Monumental Mythological Realism (`design/VISUAL_BIBLE.md`), with their four answers: Solforiz's sacred green, dawn with a low sun, all costumes redone, the ward a pale shaft of light. Everything is futuristic and ancient at once: ancient forms made with impossible precision, then worn by time.
 
 Choices of mine, for the author to overrule:
-- **The faces and builds from the second pass** (job edd8aa37), attached as Image 1 for nothing else. (On 12 December I raised that the standard-bearer's face reads close to a known young actor; the author kept the characters.)
-- **The captain in Cael's costume, in better order:** the same charcoal greatcoat and matte black plates, cleaner, fewer dents, the collar closed.
-- **The standard-bearer lighter:** a shorter greatcoat to the knee, one plain breastplate strapped over it, no shoulder plates.
-- **The banner stays bound in black cord,** near-black between the turns. Its crimson is kept for the last shot.
-- **The film's new light:** the blue hour before sunrise, soft cold light from the pale sky at frame left and warm firelight raking from frame right, a deep blue sky over a dark plain behind, so the costume reads in the light the beats will use. The reel's first frame is attached for this light and finish only.
+- **Both faces from the third pass** (job 733c0b1d), attached as Image 1 for faces and builds only.
+- **A third man, a soldier of the line,** so Aethelgard's army has a uniform the charge and the formations can repeat: a closed, sculpted obsidian helmet with one narrow slit of dark glass, so no face is seen; the full armour; a long rifle held upright like a spear, with a leaf-shaped bayonet like an ancient spearhead; a tall obsidian shield.
+- **The captain:** the obsidian armour, plainer than Cael's, over an earth-brown robe; a curved blade at his hip; bare-headed; no crimson.
+- **The standard-bearer:** a breastplate and collar over a shorter robe; the tall black pole with the banner bound in black cloth and cord, so none of the crimson shows until it opens in Beat 2.
+- **Light:** dawn, a low sun from frame left. Your image 8 is attached for light, colour and finish only.
 
 ## References, in this order
 
-1. The captain and the standard-bearer, the second-pass still (job edd8aa37, uploaded when the author says go): their faces, hair, ages and builds only
-2. The first frame of the reel the author sent on 12 December (`ref_video/REEL_key_moon.png`): light, colour and photographic finish only
+1. The captain and the standard-bearer, the third pass (Higgsfield job 733c0b1d-c37d-41b2-a2c8-c03fc446b1d9): their faces, hair, ages and builds only
+2. The author's image 8, the canyon (watermark cropped, Higgsfield upload 252b0d35-54cd-404c-98fe-77e0e4d9d85c): light, sky, colour and photographic finish only
 
 ## Settings
 
-- Higgsfield `nano_banana_3`, resolution 2k, aspect 4:3, thinking level high, png, one image, the two pictures above as image references. Quoted at 0.75 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 3:2, thinking level high, png, one image, the two pictures above as image references. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
-- The same two faces and builds as Image 1.
-- The captain in the charcoal greatcoat and matte black plates, in good order; the standard-bearer in a shorter greatcoat with one breastplate. Nothing medieval: no mail, no knight's armour, no helmets.
-- The banner bound tight, nothing of its colour showing.
-- Blue-hour light from the left, firelight from the right; no emblems, no text, no watermark.
+- The captain's and the standard-bearer's faces as in Image 1.
+- Seamless sculpted black plate on all three, no rivets, no greatcoats.
+- The soldier's helmet closed with a slit of dark glass; the rifle long and spear-like, with a leaf-shaped bayonet; it reads as ancient and future at once, not as a modern rifle.
+- The banner bound in black, no crimson showing; no crimson anywhere.
+- A low sun from the left, long shadows to the right, a blue-grey sky.
 
 ## The prompt
 
 ```text
-Image 1 is these two men: keep their faces, hair, ages and builds exactly; change everything they wear. Image 2 is a guide to light, colour and photographic finish only: take nothing else from it.
+Image 1 is the two men on the left and in the middle: keep their faces, hair, ages and builds exactly; change everything they wear. Image 2 is a guide to light, sky, colour and photographic finish only: take nothing else from it, no people, no architecture, no carpet.
 
-A full-length portrait of two soldiers, as a still from a large-format epic film. They stand side by side on dark, flat, wind-scoured ground, both facing the camera, a little space between them, both complete from head to boots, with space above the top of the pole. Behind them there is only a deep blue sky before dawn, paler toward a low, dark horizon, with nothing on it.
+A full-length editorial portrait of three soldiers of the same army, as a still from a monumental epic film. They stand upright and still, like statues, side by side on a flat floor of pale, weathered sandstone, a little space between them, all three complete from head to boots, with space above the top of the pole. Behind them there is only open sandstone ground and a muted blue-grey dawn sky, paler and warmer toward a low, flat horizon, with nothing on it.
 
-On the left, the captain of Image 1: about fifty, square-built and upright, clean-shaven, grey hair cropped short, a hard straight mouth, weathered pale skin with real texture. He wears a long, heavy greatcoat of charcoal wool, double-breasted, to mid-calf, with a high, stiff, standing collar closed at the throat, and over it plain plates of matte blackened steel riveted to the coat and strapped on with dark leather: a flat breastplate, a high plated gorget, flat plates over the shoulders and down the upper arms; kept in good order, clean-edged, few dents, no ornament. A broad leather belt with square cartridge pouches; a plain respirator of dull steel and black rubber hanging at his chest on its strap. Dark gloves, black buckled boots, no helmet. He stands at attention.
+All three wear armour of seamless, matte obsidian-black plates, sculpted like the ceremonial armour of an ancient empire but machined with impossible precision: a breastplate shaped to the body in one piece, layered curved lames over the shoulders like a closed fan, a high sculpted collar rising to the jaw. Every edge is dead straight or perfectly curved; no rivets, no bolts, no visible fixings, no ornament, no emblem; the plates are scratched, chipped at the edges and dusted. Under the armour, long robes of heavy earth-brown cloth.
 
-On the right, the standard-bearer of Image 1: about eighteen, thin and narrow-shouldered, pale, dark hair, anxious eyes, sweat and dust on his face. He wears a shorter greatcoat of charcoal wool to the knee with a high collar, one plain breastplate of matte blackened steel strapped over it, no shoulder plates, a leather cartridge belt, a plain respirator hanging at his chest, dark gloves, black boots, no helmet. In his right hand he holds upright a long wooden pole, half again as tall as he is, with a banner bound tightly around its upper half in many turns of black cord; the furled cloth between the turns is near-black, and nothing of its colour or design shows.
+On the left, the captain of Image 1, facing the camera: about fifty, square-built and upright, clean-shaven, grey hair cropped short, a hard straight mouth, weathered skin bronzed by the sun. His robe falls to the ankle; his armour is complete and kept in good order. At his left hip, a long curved blade in a plain black scabbard. Bare-headed. He stands at attention.
 
-Both men are soldiers of an industrial army, not knights: straight cuts, flat plate, no mail, no medieval armour.
+In the middle, the standard-bearer of Image 1, facing the camera: about eighteen, thin and narrow-shouldered, dark hair, anxious eyes, sweat and dust on his face. His robe falls to the knee over dark wrapped trousers; he wears only the breastplate and the collar. Bare-headed. In his right hand he holds upright a tall pole of black wood, twice his height, with a banner bound tight around its upper half in a sleeve of black cloth and many turns of black cord, so nothing of the banner's colour shows.
 
-Light: the blue hour before sunrise. A soft, cold blue light from the pale sky at frame left; from frame right, low, the warm orange light of a fire out of frame, raking the plate edges, the wool and the right side of both faces. Deep blue-black shadows that still hold detail.
+On the right, a soldier of the line, turned a quarter toward the other two: his face hidden by a closed helmet of smooth, sculpted obsidian-black, fitted to the skull, with an ancient silhouette, cheek-guards closing to the chin and one narrow horizontal slit of dark glass across the eyes. He wears the full armour over a robe to the ankle. In his right hand he holds upright at his side, like a spear, a long rifle taller than he is: a slender barrel of blackened steel, a dark wooden stock worn smooth, and fixed at the muzzle a long, leaf-shaped bayonet blade like an ancient spearhead. In his left hand, resting on the ground, a tall rectangular shield of the same obsidian plate, plain.
 
-Finish: large-format digital cinema with a 50 mm lens, deep focus across both figures, fine natural grain, high micro-contrast, true skin tones. A deep, desaturated palette of night blue, charcoal, black steel and warm firelight. Real, worn steel, wool, leather and wood. Nothing glossy, no fantasy sheen, no retouching, no painterly look.
+Light: dawn. A low sun just above the horizon at frame left, warm, through thin haze, rakes across them: it models the left side of each face and draws thin warm lines along the edges of the black plates, the blade and the bayonet. The shadows fall long to frame right, cool blue-grey, and still hold detail. Their long shadows cross the sandstone to the right.
 
-No text, no letters, no watermark, no signature, no logo, no border, no emblems, no crest, no red or crimson cloth visible, no crown, no gold or brass, no mail, no knight's armour, no helmets, no cloaks, no weapons drawn, no props other than the pole, no other people.
+Palette: five colours, strictly: obsidian black #171713, sandstone #B6A58A, earth brown #68513D and a muted blue-grey sky #829498. No red or crimson is visible.
+
+Finish: shot on 65 mm colour negative film with a 50 mm lens, deep focus, fine organic grain, soft highlight roll-off, restrained exposure, deep rich blacks that still hold detail. Desaturated environment colours, warm highlights and cool shadows; natural, slightly bronze skin with pores, sweat and imperfections. Painterly in composition and physically real in every surface: weight, dust, wear. Not digital sharpness, no HDR, no glossy rendering, no fantasy sheen, no game look, no beauty retouching.
+
+No text, no letters, no watermark, no signature, no logo, no border, no emblems, no crest, no red or crimson cloth visible, no crown, no gold or brass, no mail, no knight's armour, no rivets, no greatcoats, no cartridge belts, no respirators, no modern military rifle, no scope, no glowing lights, no violet, no other people.
 ```
 
 ## Take log
@@ -54,4 +55,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no emblems,
 - First pass, 12 December: `gpt_image_2_6`, job 826d716c. Both men good on grey.
 - Second pass, 12 December: `nano_banana_3`, job edd8aa37, with image 8. The captain upright and grey-haired, the banner bound tight in black cord, two long shadows. The standard-bearer's face (thin, pale, dark tousled hair) reads close to a well-known young actor; raised with the author. The author is happy with the characters.
 - Third pass, 12 December: `nano_banana_3`, job 733c0b1d, with the second-pass still (faces only) and the reel's first frame (the author's go). Both faces held. The captain in the long greatcoat and plates in good order, collar closed; the standard-bearer in the knee-length coat, one breastplate, the pole half again his height with the banner bound in black cord, near-black. The respirators came out as full face masks with round eyepieces hanging at the chest. Blue-hour sky; a little firelight on the ground at right.
-- Fourth pass:
+- New look, first pass:
