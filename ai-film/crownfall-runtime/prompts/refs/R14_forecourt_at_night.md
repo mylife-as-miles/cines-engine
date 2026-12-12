@@ -51,3 +51,5 @@ No people, no text, no letters, no watermark, no signature, no logo, no border, 
 ```
 
 ## Take log
+
+- First pass, 12 December, `nano_banana_3` 2k, job be6bafcb, from R06 (job 79f43fbe) as the only reference (the author's go). Partly: the lamp in the round opening is lit and the top of the stair burns, but the walls are still lit like late day with a hard diagonal shadow, and the battlements at the top stayed. Free fix: `tools/night_grade.py` at dark 0.68 gives `out/refs/pass8/R14_graded.png`, which reads as night, the diagonal now reading as moonlight; the rim of the round opening keeps an odd warm glow from the original. Uploaded as 96a6b8f9-5dbd-40b6-80b5-7f195270516a.

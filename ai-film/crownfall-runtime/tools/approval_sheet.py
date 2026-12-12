@@ -44,7 +44,6 @@ STEPS = [
 # Packages shown but not yet up for approval.
 HOLD = {"R08": "Left out under the deadline unless you want it: the beats can take Cael's face from R01 itself.",
         "R09": "Left out under the deadline unless you want it: the beats can take Liora's face from R02 itself.",
-        "TX": "Being rewritten for night and the new look: the war from above, 8 s at 480p.",
         "B1": "Being rewritten for night and the new look: Cael alone before his army, the charge, the war from above, the last salvo, the fall.",
         "B2": "Being rewritten for dawn and the new look: the night thinning, the fleet out of the morning haze, the pale shaft of light, the hand, the captain, the banners."}
 
@@ -54,7 +53,12 @@ DONE = {"R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept for hi
         "R06": "Made 12 December, new look (job 79f43fbe), and kept for the ward in Beat 2, at dawn: the block arch with its round opening, the stair, the lamp, the bound flag.",
         "R07": "Made 12 December, new look (job 8fbc0fd8), and kept: the upside-down stepped temple with silver hoops and a lens in its keel.",
         "R10": "Made 12 December, new look (job c5dc3ba2), and kept: pale ceramic masks, hoods, green stoles, flame lance, curved blades.",
-        "R11": "Made 12 December, new look (job 2c7d41e6), and kept for now: the fleet at dawn, mirrored about the first ship. A little flat and rendered; the beats can fix the haze.",}
+        "R11": "Made 12 December, new look (job 2c7d41e6), and kept for now: the fleet at dawn, mirrored about the first ship. A little flat and rendered; the beats can fix the haze.",
+        "R01": "Made 12 December, second pass of the new look (job a0c3dca4), and kept: his face held; one sculpted black shell, a high collar, the crimson train across the stone, a low sun from the left.",
+        "R04": "Made 12 December, second pass of the new look (job 9f3be15c), and kept for the faces and robes. Still short: the soldier wears a knight's great helm and carries a bolt-action rifle; the video prompts will write them right.",
+        "R05": "Made 12 December, relit for night (job c8e1e94b), and kept: the same city under a crescent moon, the terraces burning, the Crown black against the cloud.",
+        "R12": "Made 12 December, relit for night (job b44d1a79). It came back looking like dusk, so I graded it to night for free (tools/night_grade.py); the graded still is TX's reference.",
+        "R14": "Made 12 December, relit for night (job be6bafcb). The lamp is lit and the stair top burns, but it came back looking like dusk; graded to night for free. R06 stays for the ward at dawn.",}
 
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
@@ -177,7 +181,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 </ul>
 
 <h2 class="sec">Now: Monumental Mythological Realism</h2>
-<p class="lede">You're right: the film is night, then dawn. Beat 1, the war and the fall, is at night; Beat 2, the fleet, is at dawn. That was your first answer. When a later question of mine offered "dawn with a low sun" for both beats, I read its answer as replacing the night, and lit the stills that way. The nine stills are made (6.75 credits) and all the faces held. Your style block now goes into every prompt word for word. Up for your go: five stills for 3.75 credits. Three Beat 1 places are relit for night from their dawn stills: the city (R05), the war from above (R12) and the forecourt (R14). Cael (R01) and the captain's still (R04) get a second pass, because their armour came out as knight's plate.</p>
+<p class="lede">The five stills are made (3.75 credits). The city at night (R05) and Cael's second pass (R01) work. The captain's still (R04) is better, but the soldier still wears a knight's helm and carries a bolt rifle. The war from above (R12) and the forecourt (R14) came back looking like dusk, so I graded them to night for free. Up for your go: the 8-second night test of the war from above (TX), 8 credits at 480p.</p>
 <div class="decide">
 <div class="q"><h3>The look, in one line</h3>
 <p>Scale for power, composition for order, colour for meaning. Five colours, and the environment desaturated. Crimson is Aethelgard's and green is Solforiz's, and they are the only saturated colours. Skin is slightly bronze, and highlights are warm against cool shadows. It is shot as if on 65 mm film, with grain and soft highlights, not digital sharpness.</p>
@@ -193,12 +197,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <p><b>Beat 1 at night:</b> a thin crescent moon behind smoke gives a cold blue-grey key, and the fire of the war is the warm light: burning terraces, molten-glass arcs, flame lances, muzzle flashes, embers. It is chiaroscuro, with the architecture and the formations drawn in firelight. <b>Beat 2 at dawn:</b> the night thins, and a low sun clears the horizon behind the smoke as the fleet comes out of the morning haze. The night stills take no daylight reference, because a daylight picture pulls them toward day. Each is relit from its own dawn still, so the places stay the same.</p></div>
 <div class="q"><h3>Your style block, in every prompt</h3>
 <p>It replaces my finish paragraph, word for word, with your avoid line after it. <b>Two changes of mine, yours to overrule:</b> at night, "natural directional sunlight" becomes "natural directional moonlight and firelight"; and in stills where no red may show (the captain's still with the bound banner, the city, the war, the forecourt), "selective blood-red accents" is left out.</p></div>
-<div class="q"><h3>Up for your go: five stills, 3.75 credits</h3>
-<p><b>R05 the city, at night:</b> the same city and camera, with the terraces burning, their ports glowing, smoke lit from below and the Crown black against moonlit cloud. <b>R12 the war from above, at night:</b> the same battle, lit by the arcs, the flames and the muzzle flashes, with moonlight on the helmets. The wheeled field cannon become plain black barrels on disc wheels. <b>R14 the forecourt, at night:</b> the same arch and stair, the lamp lit in the round opening, the top of the stair burning, and flat tops where the dawn still drew battlements. R06 at dawn stays for the ward. <b>R01 Cael and R04 the captain, the standard-bearer and a soldier, second pass, at dawn:</b> they keep dawn because they hold faces and costume, and Cael's face, his hand and the captain's line are in Beat 2. Their faces come from tight head crops of today's stills, so the old night costume can't leak through. The armour is written as one shell carved from black stone, with no plates in it. The soldier's helmet is like a statue's head, and his rifle is "like no rifle of our world".</p></div>
+<div class="q"><h3>This round</h3>
+<p><b>R05 the city at night:</b> the relight worked: the same city under a crescent moon, the terraces burning with glowing ports, the green banners, the Crown black against the cloud. <b>R01 Cael:</b> his face held, in one sculpted black shell with a high collar, the crimson train across the stone and a low sun from the left. <b>R04 the captain's still:</b> the faces held, with sculpted cuirasses over straight robes. But the soldier still wears a knight's great helm and carries a wooden bolt-action rifle; I'd write them right in the video prompts rather than pay for a third pass. <b>R12 and R14:</b> both came back as their dawn stills darkened, looking like dusk. A free grade (fire and green kept, the rest darker, cooler and less saturated) makes them read as night. R12 still has spoked cannons, and R14 keeps its battlements and a warm rim on the round opening.</p></div>
+<div class="q"><h3>Up for your go: the night test, 8 credits</h3>
+<p><b>TX, the war from above at night:</b> 8 s on HappyWan at 480p and 21:9, with audio, one take. It tests whether thousands of men move as men, whether the fronts close, and whether the gunfire reads as flash and smoke and the arcs as molten glass, not beams. <b>One reference only, the graded R12:</b> the soldiers' stills are at dawn and would pull the shot toward day, and from this height the uniforms are only black blocks and a pale flood. <b>The fronts already touch at the centre,</b> as in the still, and the line closes outward between 2.5 and 5 s. The camera looks straight down and sinks slowly. The prompt asks for black barrels on disc wheels instead of the still's spoked cannons. If the test passes, it can stand in the cut as Beat 1's third shot.</p></div>
 <div class="q"><h3>Kept</h3>
-<p>Liora (R02), the forecourt at dawn for the ward (R06), the first ship (R07), Solforiz's soldiers (R10) and the fleet (R11). The boy (R03) is kept from before.</p></div>
+<p>Cael (R01), Liora (R02), the captain's still (R04, for the faces), the city at night (R05), the forecourt at dawn for the ward (R06), the first ship (R07), Solforiz's soldiers (R10), the fleet (R11), and the war from above and the forecourt at night, graded (R12, R14). The boy (R03) is kept from before.</p></div>
 <div class="q"><h3>Next, after these</h3>
-<p>Under the deadline I'd leave out Cael's and Liora's sheets (R08 and R09); the beats can take the faces from R01 and R02 themselves. Say if you want the sheets. Next come the 8-second test of the war from above at night (TX, 8 credits at 480p) and the two beats, Beat 1 at night and Beat 2 at dawn. They are built around your images: Cael alone before thousands, the banners across ancient stone, the fleet out of the haze, and his trembling hand cut against the destruction.</p></div>
+<p>Under the deadline I'd leave out Cael's and Liora's sheets (R08 and R09); the beats can take the faces from R01 and R02 themselves. Say if you want the sheets. After the test come the two beats, Beat 1 at night and Beat 2 at dawn. They are built around your images: Cael alone before thousands, the banners across ancient stone, the fleet out of the haze, and his trembling hand cut against the destruction.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>
@@ -243,7 +249,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 576.33 on 12 December, after 6.75 on the nine stills of the new look.</p>
+<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 572.58 on 12 December, after 3.75 on the five stills of this round.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>
