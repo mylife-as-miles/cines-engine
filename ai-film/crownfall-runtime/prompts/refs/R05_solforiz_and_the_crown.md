@@ -1,0 +1,350 @@
+# King of Kings · RUN:TIME · R05 · Solforiz and the Crown · environment master
+
+The city as Beat 1 opens on it (full film 2.1): the causeway over the glass plain, the fallen gate, the capital climbing terrace on terrace to the Crown. Used in both beats for every shot of the city and the Crown, and for the fall. Written on the author's environment-reference template, with its YELLOW locks swapped for this film's bible (colour p.4, light p.11, lenses p.12, finish p.18).
+
+Revised 12 December for the author's direction (`design/DIRECTION.md`): the Crown is monolithic and oppressive, the haze is in layers (atmospheric perspective), and the city is older than the war.
+
+Choices of mine, for the author to overrule:
+- **No people in it.** The causeway is empty; the videos add the wounded and the army. A figure in the master can be copied into every take.
+- **Pre-dawn, before the fall,** with the white truce lamp lit over the gatehouse and the city's lamps burning. Beat 2's sunrise ruins are made by the video from this, not from a second still.
+- **The Crown is iron pressureworks,** a ring of towers, pipes and armoured shutters on a retaining wall: my reading of "the pressureworks at its summit". Its shutters are open, dark slots.
+- **21:9 at 24 mm,** horizon on the lower third, two-thirds sky, as the bible asks of 2.1.
+
+## References, in this order
+
+None (text to image).
+
+## Settings
+
+- Higgsfield `cinematic_studio_2_5`, 2k, aspect 21:9, one image. Quoted at 2 credits.
+
+## What to look for when it comes back
+
+- The geography reads in one look: causeway, gate, terraces, stair, the Crown on top.
+- The truce lamp is the brightest point. The rest is slate, ash and charcoal.
+- The Crown is a machine, not a palace: iron, pipes, shutters, no gold dome.
+- No people, no flags, no text.
+
+## The prompt
+
+```text
+# CROWNFALL: KING OF KINGS — ENVIRONMENT REFERENCE PROMPT
+
+## SOLFORIZ AND THE CROWN — THE CAUSEWAY, THE FALLEN GATE AND THE TERRACED CAPITAL, PRE-DAWN
+
+Create a photorealistic cinematic environment reference image for SOLFORIZ AND THE CROWN: the causeway across the glass plain, the fallen gate, and the besieged capital climbing to the pressureworks at its summit.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+Solforiz, a besieged mountain capital, seen from the causeway that leads to its fallen gate.
+
+COUNTRY / REGION:
+No real place. An invented desert empire in a world of iron, steam and ash.
+
+SETTING:
+A fortified city built up the face of a mountain, above a plain of fused black glass.
+
+TIME PERIOD:
+An invented age of plate armour, heavy iron guns, steam pressureworks and airships. Pre-industrial stone city, industrial iron summit.
+
+SOCIAL / ECONOMIC CHARACTER:
+An old, crowded, proud city at the end of a long war: houses packed on terraces, arcades of guns, every surface worn by siege.
+
+OVERALL FEEL:
+Vast, cold, dusty, patient. A city holding its breath before dawn.
+
+The location should feel like a place that existed before the camera arrived.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+Include:
+
+- foreground: a straight causeway of dark fitted stone, wide enough for twenty men abreast, running from the lower edge of frame toward the gate, empty
+- on both sides of the causeway, flat to the horizon: a plain of fused black glass, cracked into broad plates, dull with dust
+- middle distance: the fallen gate, two broken gate towers with the gateway between them collapsed, the gatehouse beside them with one wall gone
+- behind the gate: a forecourt (hidden by the gate) and the foot of a great stone stair climbing straight up into the city
+- the city climbing the mountain behind: terrace on terrace of flat-roofed stone houses, arcades and inner walls, an inner wall with its own shut gate halfway up
+- the summit: a great retaining wall of dark stone, and on it THE CROWN
+- sightlines: the causeway leads the eye to the gate, the stair leads it up to the Crown
+- where people would stand: on the causeway, at the gate, on the stair, on the terraces
+- where camera positions can realistically exist: on the causeway at eye level (this view), in the forecourt looking up the stair, at the gatehouse breach looking up
+
+The geography must be easy to understand and remain reproducible from different camera angles.
+
+Do not create impossible architecture.
+
+Do not create walls that block the stair.
+
+Do not create a city that changes scale from one side to another.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- a desert city built over centuries
+- a mountain site
+- a long siege
+- a dry, dusty climate
+
+Specify:
+
+WALLS:
+Thick walls of sand-coloured and ash-grey stone, centuries old, weathered smooth, battered at the base, scarred by shot; arcades of tall pointed arches on the upper terraces where heavy guns stand.
+
+CEILING:
+The sky: pre-dawn, clear and cold, slate blue-grey, paler at the horizon, no stars left.
+
+FLOOR:
+The causeway's dark fitted stone, worn into ruts; the black glass plain around it.
+
+WINDOWS:
+Small deep windows in the houses, many lit by small amber lamps.
+
+DOORS:
+The gateway between the broken towers, collapsed into rubble; the shut gate in the inner wall.
+
+TRIM / MOULDING:
+Plain stone courses; no ornament on the walls.
+
+FIXTURES:
+Thousands of small lamps across the terraces. Over the gatehouse, one white truce lamp on an iron mast: a single cold white light, the brightest point in the picture.
+
+THE CROWN:
+At the summit, on the great retaining wall, brutal and monolithic, far larger than any building below it: a ring of tall, sheer pressureworks towers of black iron joined by pipes, gantries and riveted tanks, plumes of thin steam, a faint furnace glow inside. Across its openings hang armoured shutters of overlapping iron plates, all open now, so the openings read as dark slots. The Crown is iron and soot, not gold; a machine, not a palace.
+
+Architectural details should feel ordinary and regionally credible.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, photorealistic materials.
+
+Examples:
+
+- sand-coloured limestone and ash-grey stone
+- fused black glass, cracked and dusty
+- riveted black iron, soot and rust
+- weathered timber shutters on house windows
+- rubble and dust at the gate
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- the causeway, empty
+- the two broken gate towers and the collapsed gateway
+- the white truce lamp on its mast above the gatehouse
+- the great stair climbing into the city
+- the Crown on its retaining wall
+
+SECONDARY LIVED-IN DETAILS:
+
+- two abandoned iron cannon on their sides by the causeway
+- scorch marks and shot holes on the gate towers
+- the gun arcades on the high terraces
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props unless specifically requested.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+SLATE, ASH AND CHARCOAL — COLD, DUSTY, DESATURATED.
+
+Permanent palette:
+
+- slate #2B3640
+- ash #8E887D
+- charcoal #141414
+- bone #D9D2C2 in the palest stone
+- furnace amber #E08A3A only in small lamps and the Crown's inner glow
+- truce white #F2F4F1 only in the truce lamp
+
+For this environment specifically:
+
+DOMINANT:
+Slate sky and shadowed stone.
+
+SECONDARY:
+Ash stone and dust.
+
+ACCENT:
+The single white truce lamp; tiny amber points of the city's lamps.
+
+NEUTRALS:
+Charcoal shadows that still hold detail.
+
+Never neon.
+
+Never generic teal-and-orange cinema grading.
+
+No green anywhere in this picture.
+
+---
+
+# LIGHTING DESIGN
+
+PRE-DAWN. LOW CONTRAST, COLD.
+
+Primary motivated source:
+
+The pre-dawn sky: soft, cold, even light from the pale horizon behind the camera's left, no direct sun.
+
+Secondary motivated source:
+
+The city's own lamps and the white truce lamp, small and practical.
+
+Maintain:
+
+- broad soft illumination
+- gentle highlight roll-off
+- retained shadow information
+- natural falloff
+- realistic practical-light behavior
+- believable exposure
+
+No beauty lighting.
+
+No exaggerated rim light.
+
+No glossy commercial lighting.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+ARRI Alexa look
+
+ASPECT RATIO:
+2.39:1
+
+LENS CHARACTER:
+24 mm spherical prime, deep focus, clean modern rendering
+
+Maintain:
+
+- deep focus from the causeway to the Crown
+- moderate microcontrast
+- dimensional space through haze
+- smooth highlight roll-off
+- natural textures
+- fine even grain
+- no flare, no bloom
+
+The environment should look like a frame from CROWNFALL: KING OF KINGS, not a location catalogue.
+
+---
+
+# COMPOSITION
+
+Create a useful master environment reference.
+
+Prefer:
+
+- a wide view at standing eye level from the causeway
+- horizon on the lower third, two-thirds sky
+- the gate small in the middle distance, the city rising behind it to the Crown near the top of frame
+- symmetry along the causeway
+
+Do not use an extreme cinematic angle that hides geography. No aerial view.
+
+---
+
+# ATMOSPHERE
+
+Atmosphere:
+
+Cold dry air before dawn; fine dust and haze the colour of the sky in distinct layers between the plain, the gate, the terraces and the Crown, each layer paler and closer to the sky's colour, so the Crown is the faintest and largest thing in the picture; thin steam from the Crown.
+
+Atmosphere must emerge from physical conditions, not digital effects.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Lived-in.
+
+Understated.
+
+No fantasy glow.
+
+No floating objects.
+
+No excessive depth-of-field blur that hides the location.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- the causeway and the glass plain
+- the gate towers and the gatehouse
+- the great stair
+- the terraces and the inner wall
+- the Crown, its towers and its shutters
+- the truce lamp
+- camera geography
+
+Future generations should be able to reproduce this exact location.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- people, soldiers, crowds
+- flags and banners
+- airships
+- gold domes, palaces, minarets of fantasy cities
+- glowing magic
+- oversaturation
+- neon
+- extreme HDR
+- random signage, letters or symbols
+- distorted architecture
+- fisheye
+- dramatic concept-art composition
+```
+
+## Take log
+
+- t1:
