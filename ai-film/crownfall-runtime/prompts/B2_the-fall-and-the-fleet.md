@@ -49,7 +49,7 @@ Choices of mine, for the author to overrule:
   - eight `image_references` in the order above;
   - one `audio_references`.
 - **Format:**
-  - 45 s, 21:9, 720p (quoted at 90 credits on 12 December 2026). The author may choose 1080p (180 credits).
+  - 45 s, 21:9, 720p (quoted at 90 credits on 12 December 2026). Or 480p (45 credits) if the author keeps their standing rule.
   - `generate_audio` on.
   - One candidate.
 - **Prompt length:** 14,988 characters (limit set for this cut: 15,000).

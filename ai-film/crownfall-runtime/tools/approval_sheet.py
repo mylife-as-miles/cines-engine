@@ -167,7 +167,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <i style="background:#55705c"></i><div><b>B:</b> a faded green signal sash on Liora's coat, in every shot she is in.</div>
 <i style="background:#6f8f4e"></i><div><b>C:</b> a green shoot in the ash under the arch at sunrise. Small; it may not read at 720p.</div></div></div>
 <div class="q"><h3>2. Resolution of the two beats</h3>
-<p><b>720p, recommended:</b> 90 credits a beat, leaving room for three or four retakes. <b>1080p:</b> 180 a beat, room for about one retake.</p></div>
+<p><b>720p, recommended:</b> 90 credits a beat. The judges watch the picture, and it leaves room for three or four retakes. <b>480p:</b> 45 a beat, your standing rule for takes; softer on a big screen. 1080p is left out, as your rule says.</p></div>
 <div class="q"><h3>3. Credit on screen</h3>
 <p>Proposed: "A FILM BY OSITA MILES" under the title, nothing else, because 90 s leaves no room for a crawl.</p></div>
 </div>
@@ -181,7 +181,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">Quoted by Higgsfield on 12 December at 720p. At 1080p the two beats cost 360, so the first pass is 386. Balance: 613.58.</p>
+<p class="note">Quoted by Higgsfield on 12 December at 720p. At 480p the two beats cost 90, so the first pass is 116. Balance: 613.58. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>

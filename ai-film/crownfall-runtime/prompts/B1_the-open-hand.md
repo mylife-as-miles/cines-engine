@@ -24,8 +24,8 @@ Choices of mine, for the author to overrule (CUT.md leaves these open):
 ## Settings
 
 - **Model:** Higgsfield `happy_wan` (Happy Wan), mode `generate`, with the six pictures above as `image_references` in this order.
-- **Format:** 45 s, 21:9, 720p. The author may choose 1080p.
-- **Cost (quoted 12 December 2026):** 90 credits at 720p; 180 credits at 1080p.
+- **Format:** 45 s, 21:9, 720p, or 480p if the author keeps their standing rule.
+- **Cost (quoted 12 December 2026):** 90 credits at 720p; 45 credits at 480p.
 - **Sound:** `generate_audio` on. This gives the voices, the guns, the hum and the pulse.
 - **Candidates:** one.
 - **Prompt length:** 14,996 characters, measured with a script. HappyWan takes up to 25,000.
