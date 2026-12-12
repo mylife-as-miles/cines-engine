@@ -2,7 +2,7 @@
 
 This is the clay image made real: the same frame and the same sphere, with the clay turned to weathered rust stone and the pale ground turned to dusty rock. It does two jobs:
 - It is the **end frame of V01** (the clay hardens into it in 5 s).
-- It is the **start frame of V13**, the return to the opening frame.
+- It is the base of **K13**, the start frame of V13: the same frame with him set at the stone's left.
 
 It is an image edit of the challenge's clay image. The edit must not move the sphere by a pixel: "The shape and centre of the sphere do not shift."
 
@@ -10,7 +10,7 @@ Choices of mine, for the author to overrule:
 - **The pale backdrop stays pale.** It becomes a soft, out-of-focus overcast haze above the ground line, so the frame still reads as the challenge's image, and our mountain arrives in 02.
 - **The ground becomes pale dusty rock,** a fine ash-grey grit with a few small pebbles. The clay's soft shadow stays where it is, down and to the right, which is already the film's light.
 - **The stone's surface** keeps the clay's thumb-pressed facets as weathered planes, pits and hairline cracks. It must read as stone at full size and as the same ball at a glance.
-- **Shot 13 from this frame** (`prompts/V13_*.md`): at this framing a 2 m stone takes about a third of the frame's height, so he will be seen walking in from the left and setting his hands, not only his hands entering. That is my reading of "His hands enter in the same placement as before", for the author to overrule.
+- **Shot 13 from this frame** (`prompts/refs/K13_set_at_the_stone.md`): at this framing a 2 m stone takes about a third of the frame's height, so in 13 he is seen whole, standing at its left; his hands rise into the same placement as in 02. That is my reading of "His hands enter in the same placement as before", for the author to overrule.
 
 ## References, in this order (1)
 

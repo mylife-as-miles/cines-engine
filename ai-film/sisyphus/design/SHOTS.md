@@ -18,7 +18,7 @@ Each shot is one Weave video node (`V##`), apart from 14, the title, which is ma
 | 10 | 1:03–1:09 | 6 s | 8 s | live | V10 | (references) | R03, R05 | Negative Space, figure right of centre | Still bent forward, hands held where the stone was; slowly they drop; he looks down the worn path; his chest rises, falls and settles | the last distant echo fades; wind; a small breath; quiet | cut |
 | 11 | 1:09–1:17 | 8 s | 10 s | live | V11 | K11 (start frame: the walk-back wide) | K11, R03, R05 | Negative Space, small figure; horizon at two-thirds | Static wide: he walks down right to left, small against the mountain; stops; looks at his worn palm; closes his fingers, opens them; walks on | unhurried footsteps; one long exhale; room for silence | cut |
 | 12 | 1:17–1:23 | 6 s | 8 s | live | V12 | (references) | R03, R05, R01 | Leading lines | The stone rests where the ascent began; he arrives from the right without hurry and plants his feet in the familiar grooves behind it | the last two footsteps; fabric; wind holds | cut |
-| 13 | 1:23–1:28 | 5 s | 6 s | live | V13 | K01 (start frame: the opening frame as stone) | K01, R03 | Centre, matched to 01 | His hands enter where they did in 02 and settle; he breathes in; pressure builds; we cut before the stone moves | the opening breath motif repeated; cut on the pressure | cut to black |
+| 13 | 1:23–1:28 | 5 s | 6 s | live | V13 | K13 (start frame: the opening frame as stone, he set at its left) | K13 (R03, R01 if the node takes both) | Centre, matched to 01 | From his still stance his hands rise and settle where they did in 02; he breathes in; pressure builds; we cut before the stone moves | the opening breath motif repeated; cut on the pressure | cut to black |
 | 14 | 1:28–1:30 | 2 s | — | title | made here | — | — | Title | `SISYPHUS`, centred, off-white on black | a short tail of wind, then silence | end |
 
 **Continuity line, every live take.**
@@ -36,4 +36,4 @@ Each shot is one Weave video node (`V##`), apart from 14, the title, which is ma
 - Brow, nose, beard and hip knot are kept while detail remains.
 - The palms stay on the stone; the force runs up and to the right.
 
-**Total to generate:** 13 video nodes, 106 s at the lengths above, plus 6 reference stills and 4 endpoint stills. Re-rolls are the author's call per node, within the bible's credit envelope (`WEAVE_WORKFLOW.md`).
+**Total to generate:** 13 video nodes, 106 s at the lengths above, plus 6 reference stills and 5 endpoint stills. Re-rolls are the author's call per node, within the bible's credit envelope (`WEAVE_WORKFLOW.md`).

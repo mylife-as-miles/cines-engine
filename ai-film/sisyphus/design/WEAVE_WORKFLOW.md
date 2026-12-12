@@ -13,7 +13,7 @@ Each node's prompt is in `prompts/`, ready to paste. Settings for every video no
 ```
 SOURCE            LOOK DEV (stills)                     MATCH TEST                          GENERATE
 clay image ─┬──► K01 clay→stone (edit) ─────────────► V01 (start clay, end K01)
-            │                                          V13 (start K01)
+            │      └──► K13 he is set at the stone (edit) ─► V13 (start K13)
             │    R02 identity still ──► R03 character sheet
             │    R01 boulder sheet
             │    R05 slope master ──► K11 walk-back wide (edit) ─────────────────────────► V11
@@ -56,7 +56,7 @@ clay image ─┬──► K01 clay→stone (edit) ─────────�
    - **V09** starting on K09.
    
    I cut both pairs and send them back before the rest is made.
-4. **Generate the rest:** V01, V02, V03, V04, V07 (then V08 again from V07's last frame if the test V08 does not join), V10, K11 → V11, V12, V13.
+4. **Generate the rest:** V01, V02, V03, V04, V07 (then V08 again from V07's last frame if the test V08 does not join), V10, K11 → V11, V12, K13 → V13.
 5. **Finish (here):** intake of every take (contact sheet, a look at full size, the endpoints measured), free fixes (marks, colour, the ink forced to black and white and re-timed, a grade for the live takes), the edit at 24 fps, the sound, the title, the loudness check. Then the film comes back to the author for the submission.
 
 ## Credits
