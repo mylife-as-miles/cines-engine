@@ -48,7 +48,9 @@ HOLD = {"R08": "Made after the new R01 is approved, with it attached. Its prompt
 DONE = {"R01": "Made 12 December on Nano Banana 3 (job 5e0dfbd2) and kept. The blood is darkened to near-black here, for free.",
         "R02": "Made 12 December on Nano Banana 3 (job be3fb704) and kept.",
         "R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept.",
-        "R04": "Made 12 December on Nano Banana 3 (job edd8aa37) and kept. The standard-bearer's face may look like a known actor: yours to call."}
+        "R04": "Made 12 December on Nano Banana 3 (job edd8aa37) and kept. The standard-bearer's face may look like a known actor: yours to call.",
+        "R06": "Made 12 December on Nano Banana 3 (job bfd8b019), on your images only. Holds; small misses: battlements, and the flag hangs loose.",
+        "R07": "Made 12 December on Nano Banana 3 (job 0159c4e6), on your image 8 only. Holds; two envelopes show instead of three. From now on it's the ship."}
 
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
@@ -169,25 +171,20 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
 
-<h2 class="sec">Now: the three environments again, on your images only</h2>
-<p class="lede">You're happy with the characters. You asked me to stop using the old references, take the first stills and the new environments out of your project, and make the environments again with only your images as references. Your project Runtime Hackathon now holds the four characters only. The city, the forecourt and the ship are rewritten below, under “The prompts” (R05, R06, R07). Nothing is generated until you say go.</p>
+<h2 class="sec">Now: the environments are made; the city once more</h2>
+<p class="lede">You said proceed, and the three environments were made on your images only (2.25 credits). The forecourt and the ship hold up. The city doesn't yet: the staging works, but it came back as a medieval castle. Its prompt is rewritten below under R05. Nothing more is generated until you say go.</p>
 <div class="decide">
-<div class="q"><h3>Taken out of your project</h3>
-<p>The seven first-pass stills (GPT Image 2.6 and Cinematic Studio), and the second-pass city, forecourt and ship. Ten in all. Higgsfield only takes them out of the project; they stay in your account's generation history, which I can't clear from here. None of them is attached to anything again.</p></div>
-<div class="q"><h3>What changed in the three prompts</h3>
-<p><b>No earlier still is attached.</b> The forecourt's layout (breach left, stair centre, arch right) and the ship's design (three grey envelopes, riveted black iron, silver plates, the violet lens) are now in the words alone.</p>
-<p><b>The city:</b> the last one came back as a crowd of small houses with a cluster of chimneys on top, seen square on and centred from far back, like a model on a table. Now a few vast stone terraces and one heavy iron Crown, from low on the causeway with a fallen block close to the lens, the causeway on a diagonal and the city towering to the top of the frame.</p>
-<p><b>The forecourt:</b> huge smooth blocks like the canyon's, not rough rubble walls, and nothing growing through the breach. <b>The ship:</b> the same sunrise in dust, with a broken plate of black glass close to the lens.</p></div>
-<div class="q"><h3>What I attach, and what I leave out</h3>
-<p><b>Attached, watermark cropped off:</b> your image 8 (the canyon amphitheatre) to all three, for light, sky, colour, stone and finish. Your image 14 (the round hall) to the city and the forecourt, for monumental architecture. Each prompt tells the model to take only the look from them.</p>
-<p><b>Left out:</b> the face images (1, 2, 4, 5, 6) and image 10, the figure in the dust storm, because those faces look like real actors and the model could copy them. Image 10 has the closest light to the ship's, so its dust and backlight are written into the ship's prompt instead. The pictures with the great worm (9, 12, 15), because that creature belongs to another film. Your two videos, for their watermark and grey 3D passes. Image 7, the crowd, is kept for the army in Beat 2.</p></div>
-<div class="q"><h3>The settings and the cost</h3>
-<p>Nano Banana 3, 2k, 21:9, thinking level high, one image each: 0.75 credits a still, 2.25 for the three. Your balance is 594.33.</p></div>
+<div class="q"><h3>R06, the forecourt: holds</h3>
+<p>The breach at left opens onto bare desert, the stair climbs at centre, and the arch at right has its clear-glass lantern and the green flag. Two cannon, a fallen block near the lens, huge smooth blocks, nothing growing. Two small misses: battlements on the gatehouse and the walls above, and the flag hangs loose on its pole instead of furled tight. I'd keep it.</p></div>
+<div class="q"><h3>R07, the ship: holds</h3>
+<p>A riveted black-iron hull in mismatched plates, silver plates along its top, a row of weapon housings, the bow glass, the violet lens under the keel (unlit), chains and four propellers. The gate towers stand small beneath it, the sun is low in the dust, and there's no red sky. Two envelopes show, one behind the other, instead of three side by side. I'd keep it, and from now on it's the ship.</p></div>
+<div class="q"><h3>R05, the city: once more, 0.75 credits</h3>
+<p><b>What worked:</b> the fallen block near the lens, the causeway on a diagonal, the city filling the frame, and the green banners and fires. <b>What didn't:</b> battlements on every wall and tower, and the Crown came back as a stone keep, not an iron machine.</p>
+<p><b>The change:</b> only the words about the walls, the gate towers and the Crown change, and the castle goes into the negative. Every wall top is flat with no battlements or turrets, the gate towers are plain tapering blocks, and the Crown is made of black iron plate, not stone, like a colossal boiler. The references (your images 8 and 14), the staging, the light and the settings stay the same.</p></div>
 <div class="q"><h3>The characters: kept</h3>
-<p>Cael, Liora, the boy, and the captain with the standard-bearer stay as made. Cael's blood came back red-brown; I darkened it to near-black on the bandage alone, for free, and that copy goes forward. The standard-bearer's face looks to me close to a well-known young actor. Tell me if you'd like that one face made again.</p></div>
+<p>Cael, Liora, the boy, and the captain with the standard-bearer stay as made. Cael's blood is darkened to near-black here, for free. The standard-bearer's face looks to me close to a well-known young actor; tell me if you'd like that one face made again.</p></div>
 <div class="q"><h3>The light: decided, both</h3>
-<p>You chose both: stone, cloth, faces and finish come from your images. Beat 1 happens before sunrise, in haze and firelight, like your videos. Beat 2 happens at sunrise, in a hard low sun through dust, under a dusty ochre sky, so the crimson banners at the end are the only red. The city and the forecourt are at first light, with the city's fires burning.</p>
-</div>
+<p>Beat 1 happens before sunrise, in haze and firelight. Beat 2 happens at sunrise, in a hard low sun through dust under a dusty ochre sky, so the crimson banners at the end are the only red.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>
@@ -232,7 +229,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 594.33, after 14 credits on the first stills and 5.25 on the second. Steps already made are marked and left out of the total. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
+<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 592.08, after 14 credits on the first stills, 5.25 on the second and 2.25 on the environments again. Steps already made are marked and left out of the total. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>

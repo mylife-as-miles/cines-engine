@@ -4,6 +4,8 @@ The city as Beat 1 opens on it (full film 2.1): the causeway over the glass plai
 
 Third pass, 12 December. The author removed every environment still from their project, the first pass and the Nano Banana 3 second pass alike, and asked for all three again with only their own images as references. The second-pass city (job 70e68fef) came back as a crowded fantasy citadel of small houses, seen square on and centred from far back, which is the toy-like wide the author has rejected before. This pass keeps the look of their Dogan Ural images (monumental plain stone, sand and black, a pale dusty sky, film grain) and their war videos (haze in layers, fire inside grey smoke), and changes the staging and the city's masses.
 
+Fourth pass, 12 December, after the third came back: the staging worked, but the model drew a medieval castle, with battlements on every wall and tower and the Crown as a stone keep. Only the words about the walls, the gate towers and the Crown change, and the negative gains the castle: no battlements or turrets anywhere, flat-topped walls, plain tapering gate towers, and a Crown made of black iron, not stone. The references, the staging, the light and the settings are the same.
+
 Choices of mine, for the author to overrule:
 - **The city is monumental, plain sand-coloured stone, cut into the mountain,** a few vast, simple masses with massive flat walls and deep shadowed openings, after the canyon and the round hall in the author's images; no crowd of small houses. Those two images, and nothing else, are attached, for scale, material, light and finish only.
 - **First light, before the sun is up,** as Beat 1 begins: a pale dusty blue-grey sky like the images', the city in cool shadow, fires already burning in the lower terraces with smoke leaning across the city, as in the author's war video. The fall and the sunrise are made by the video.
@@ -59,7 +61,7 @@ COUNTRY / REGION:
 No real place. An invented desert empire in a world of iron, steam and ash.
 
 SETTING:
-A fortified city built up the face of a mountain, above a plain of fused black glass.
+A city built up the face of a mountain, above a plain of fused black glass.
 
 TIME PERIOD:
 An invented age of plate armour, heavy iron guns, steam pressureworks and airships. Pre-industrial stone city, industrial iron summit.
@@ -85,7 +87,7 @@ Include:
 - near foreground at frame left, close to the lens and cut by the frame's edge: a huge fallen block of the gate's sand-coloured stone, scorched, in cool shadow
 - foreground: a straight causeway of dark fitted stone, wide enough for twenty men abreast, running in from the lower right corner on a diagonal toward the gate, empty
 - on both sides of the causeway, flat to the horizon: a plain of fused black glass, cracked into broad plates, dull with dust
-- middle distance: the fallen gate, two broken gate towers with the gateway between them collapsed, the gatehouse beside them with one wall gone
+- middle distance: the fallen gate, two broken gate towers, each a massive, plain, tapering block of stone with a flat top, the gateway between them collapsed, the gatehouse beside them with one wall gone
 - behind the gate: a forecourt (hidden by the gate) and the foot of a great stone stair climbing straight up into the city
 - the city climbing the mountain behind: a few vast terraces of plain stone, one above another, their faces sheer walls many storeys high with arcades cut into them, and an inner wall with its own shut gate halfway up
 - the summit: a great retaining wall of dark stone, and on it THE CROWN
@@ -115,7 +117,7 @@ Preserve believable architecture appropriate to:
 Specify:
 
 WALLS:
-Monumental, plain, sand-coloured stone, as if cut from the mountain rather than built on it: massive flat-faced terrace walls many storeys high, battered at the base, weathered smooth, scarred by shot; deep, square, shadowed openings and arcades cut into them where heavy guns stand; long straight stairs cut into the rock. Few small houses; the city reads as a few vast, simple masses stepping up the mountain.
+Monumental, plain, sand-coloured stone, as if cut from the mountain rather than built on it: massive flat-faced terrace walls many storeys high, battered at the base, weathered smooth, scarred by shot; deep, square, shadowed openings and arcades cut into them where heavy guns stand; long straight stairs cut into the rock. Few small houses; the city reads as a few vast, simple masses stepping up the mountain. Every wall top is flat and plain: no battlements, no crenellations, no turrets, no round or square castle towers.
 
 CEILING:
 The sky: first light, the sun not yet up, a pale, dusty blue-grey, warmer and hazier at the horizon, no clouds, no stars.
@@ -139,7 +141,7 @@ BANNERS:
 The Caliphate's banners: long, narrow, plain cloth banners of deep glass green (#2A7A50), without emblem, letters or ornament, hanging straight down the faces of the terrace walls at intervals, and longer ones hanging from the Crown's towers. Small at this distance, but clearly green against the stone and iron, the only colour in the city besides its fires.
 
 THE CROWN:
-At the summit, on the great retaining wall, brutal and monolithic, far larger than any building below it: one sheer ring wall of riveted black iron, plain and massive, with a few broad, squat pressureworks towers rising from it, joined by heavy pipes; thin steam, a faint furnace glow inside. Across its openings hang armoured shutters of overlapping iron plates, all open now, so the openings read as dark slots. The Crown is iron and soot, not gold; one machine, not a palace and not a cluster of chimneys.
+At the summit, on the great retaining wall, brutal and monolithic, far larger than any building below it, made of black iron plate, not stone: one sheer, round ring wall of riveted black iron like a colossal boiler, plain and massive, with a few broad, squat pressureworks towers rising from it, joined by heavy pipes; thin steam, a faint furnace glow inside. Across its openings hang armoured shutters of overlapping iron plates, all open now, so the openings read as dark slots. The Crown is iron and soot, not gold; one machine, not a palace and not a cluster of chimneys.
 
 Architectural details should feel ordinary and regionally credible.
 
@@ -356,6 +358,8 @@ Avoid:
 - gold domes, palaces, minarets of fantasy cities
 - a crowd of small houses, a fairy-tale citadel, a city seen square on and centred from far away like a model
 - a cluster of chimneys or a refinery on the summit
+- battlements, crenellations, turrets, round or square castle towers
+- a medieval European castle, keep or citadel; a summit built of stone
 - glowing magic
 - oversaturation
 - neon
@@ -370,4 +374,5 @@ Avoid:
 
 - First pass, 12 December: `cinematic_studio_2_5`, job da97cd56. Ignored the prompt. Removed from the author's project at their request.
 - Second pass, 12 December: `nano_banana_3`, job 70e68fef, with images 8 and 14. A crowded citadel of small houses, seen square on and centred from far back. Removed from the author's project at their request.
-- Third pass:
+- Third pass, 12 December: `nano_banana_3`, job 284669a7, with images 8 and 14. The staging holds: the fallen block near the lens, the causeway on a diagonal, the city filling the frame, green banners down the walls, fires. But it drew a medieval castle: crenellated walls and towers everywhere, and the Crown as a stone keep with towers, not an iron machine.
+- Fourth pass:

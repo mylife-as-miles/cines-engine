@@ -361,4 +361,4 @@ Avoid:
 
 - First pass, 12 December: `cinematic_studio_2_5`, job 23ac4f25. The layout became the plan; its stray greens were removed by hand (`R06_fixed.png`). Removed from the author's project at their request; no longer used.
 - Second pass, 12 December: `nano_banana_3`, job 1329fcee, with the first still and image 8. Kept the layout but copied the first still's rough rubble walls; dry scrub through the breach. Removed from the author's project at their request.
-- Third pass:
+- Third pass, 12 December: `nano_banana_3`, job bfd8b019, with images 8 and 14. The layout holds: the breach at left onto bare desert, the stair, the arch at right with its lantern (clear glass, amber flame) and the green flag, two cannon, the fallen block near the lens, a cloth bundle on the steps; huge smooth blocks, nothing growing. Battlements on the gatehouse and on the walls above, though the prompt asked for none; the flag hangs loose on its pole rather than furled tight.

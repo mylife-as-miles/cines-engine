@@ -50,4 +50,4 @@ No people, no figures, no birds, no flags, no figurehead, no markings, no emblem
 
 - First pass, 12 December: `gpt_image_2_6`, job d10f09d4, the four-view design sheet on grey (prop-reference template). Removed from the author's project at their request; no longer attached.
 - Second pass, 12 December: `nano_banana_3`, job 64b5ad77, with the sheet and image 8. Kept the sheet's ship well. Removed from the author's project at their request.
-- Third pass:
+- Third pass, 12 December: `nano_banana_3`, job 0159c4e6, with image 8. The ship as written in most things: the riveted black-iron hull in mismatched plates, silver plates along its top, a row of weapon housings, the round bow glass, the violet lens under the keel, unlit, chains hanging, four propellers at the stern; the gate towers small beneath it, the tilted glass plate near the lens, the low sun at left in dust. Two envelopes show, one behind the other, not three side by side. If the author keeps it, this is the ship.
