@@ -2,16 +2,15 @@
 
 The boy who holds Liora's coat and points at Cael. Attached to the beats where he appears.
 
-Second pass, 12 December: Nano Banana 3 and the look of the author's Dogan Ural images. The first still (job 3707b61c) is attached so his face, mask and clothes carry over; one of the author's images is attached for light and finish only.
+Second pass, 12 December: Nano Banana 3 and the look of the author's Dogan Ural images. The author chose new faces from the words alone (12 December), so the first still is not attached; one of the author's images is attached for light and finish only.
 
 Choices of mine, for the author to overrule:
-- **The same boy as the first still,** re-photographed in the new look, with warm brown skin as the bible says (the first still came out lighter).
+- **A new face, from the words alone,** as the author chose on 12 December: the first still is not attached. His skin is warm brown, as the bible says.
 - **The mask stays a size too big,** the one detail that tells his story in a wide.
 
 ## References, in this order
 
-1. The first R03 still (Higgsfield job 3707b61c-5cac-4167-bfff-c03e2b1c2dc2): his face, mask, scarf, tunic and boots
-2. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): light, sky, colour and finish only
+1. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): light, sky, colour and finish only
 
 ## Settings
 
@@ -19,19 +18,19 @@ Choices of mine, for the author to overrule:
 
 ## What to look for when it comes back
 
-- The same child, about six, the mask too big for him; warm brown skin, dust.
+- A new child, about six, the mask too big for him; warm brown skin, dust.
 - Hard light from frame left, pale dusty sky; no toys, no text, no watermark.
 
 ## The prompt
 
 ```text
-Image 1 shows a small boy in a respirator mask. Keep him exactly: the same face, eyes, hair, mask, scarf, tunic, trousers and boots. Image 2 is a guide to light, colour, sky and photographic finish only: take nothing else from it, no people, no red cloth, no stone, no architecture.
+Image 1 is a guide to light, colour, sky and photographic finish only: take nothing else from it, no people, no red cloth, no stone, no architecture.
 
-Re-photograph the boy from Image 1 as a full-length still from a large-format historical epic film. He stands on pale, wind-scoured sandstone, facing the camera, his eyes looking up and just past the lens, the whole figure from the top of the hair to the soles of the boots in frame, with space above and below. Behind him there is only open sky: a pale, dusty blue-grey, softly graded, warmer and hazier toward the bottom, with no clouds, no landscape and nothing on the horizon.
+A full-length portrait of one small boy, as a still from a large-format historical epic film. He stands on pale, wind-scoured sandstone, facing the camera, his eyes looking up and just past the lens, the whole figure from the top of the hair to the soles of the boots in frame, with space above and below. Behind him there is only open sky: a pale, dusty blue-grey, softly graded, warmer and hazier toward the bottom, with no clouds, no landscape and nothing on the horizon.
 
-He is a child of a besieged desert city, about six: warm brown skin with dust in its creases, short black hair thick with dust, large dark eyes. Over his nose and mouth he wears a round-filter respirator mask a size too big for him, grey rubber and dull metal covering half his small face, its strap slipping down the back of his head. A dusty umber tunic over loose dark trousers, a too-large grey wool scarf, small scuffed brown boots. Both small hands are held a little forward and closed, as if holding the edge of someone's coat.
+He is a child of a besieged desert city, about six: warm brown skin with dust in its creases, short black hair thick with dust, large dark eyes. His face is his own, an ordinary child's face. Over his nose and mouth he wears a round-filter respirator mask a size too big for him, grey rubber and dull metal covering half his small face, its strap slipping down the back of his head. A dusty umber tunic over loose dark trousers, a too-large grey wool scarf, small scuffed brown boots. Both small hands are held a little forward and closed, as if holding the edge of someone's coat.
 
-Light: a hard, low sun from frame left, late in the day, raking across him; deep, clean shadows to frame right that still hold detail; his short shadow across the sandstone.
+Light: a hard, low sun from frame left, just after sunrise, raking across him; deep, clean shadows to frame right that still hold detail; his short shadow across the sandstone.
 
 Finish: shot on 65 mm film with an 85 mm lens, deep focus across the whole figure, fine natural film grain, high micro-contrast, true skin tones. A muted, warm, desaturated palette of sand, ochre, umber, grey and charcoal. Real, worn cloth and rubber. Nothing glossy, no fantasy sheen, no retouching, no painterly look.
 

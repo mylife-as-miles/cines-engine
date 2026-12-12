@@ -1,19 +1,18 @@
 # King of Kings · RUN:TIME · R01 · Cael, the identity still
 
-The single source of truth for Cael's face, build and armour. There is no actor: the face comes from the first still (12 December, job 004f0876), which was made from the screenplay's and the bible's words (`design/CUT.md`, "The people"). It feeds R08, the author's three-panel character sheet, and is not attached to a video by itself.
+The single source of truth for Cael's face, build and armour. There is no actor: the face is made from the screenplay's and the bible's words (`design/CUT.md`, "The people"). It feeds R08, the author's three-panel character sheet, and is not attached to a video by itself.
 
-Second pass, 12 December: the author asked for Nano Banana 3 for every reference and the look of the Dogan Ural images they sent: real skin, hard raking light, a pale dusty sky, sand, black and crimson, film grain. The first still is attached so his face and armour carry over; one of the author's images is attached for light and finish only.
+Second pass, 12 December: the author asked for Nano Banana 3 for every reference and the look of the Dogan Ural images they sent: real skin, hard raking light, a pale dusty sky, sand, black and crimson, film grain. The author chose new faces from the words alone (12 December), so the first still is not attached; one of the author's images is attached for light and finish only.
 
 Choices of mine, for the author to overrule:
-- **The same man as the first still,** re-photographed in the new look, not a new face.
-- **The images' light:** a hard low sun from frame left and a plain pale dusty sky behind him, on pale sandstone. Full figure, so the sheet template can make the rear view and the face from it.
+- **A new face, from the words alone,** as the author chose on 12 December: the first still is not attached.
+- **The light of Beat 2's sunrise, as the author chose:** a hard low sun from frame left and a plain pale dusty sky behind him, on pale sandstone. Full figure, so the sheet template can make the rear view and the face from it.
 - **The blood in the bandage is near-black,** as the bible says; the first still came out red-brown.
 - **No crown, no emblem, no colour** on him, as the bible says.
 
 ## References, in this order
 
-1. The first R01 still (Higgsfield job 004f0876-8f10-405c-b6d5-dd972c83568c): his face, age, build, armour, cloak and bandage
-2. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): light, sky, colour and finish only
+1. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): light, sky, colour and finish only
 
 ## Settings
 
@@ -21,7 +20,7 @@ Choices of mine, for the author to overrule:
 
 ## What to look for when it comes back
 
-- The same face as the first still: about forty-five, weathered, exhausted, not a model or a young hero.
+- A new face of his own, not like any actor: about forty-five, weathered, exhausted, not a model or a young hero.
 - The light rakes from frame left; the shadow side is dark but holds detail; skin has pores, sweat and grit.
 - The plate is dented, scratched and blackened, plain, with no gold, crest or decoration.
 - The right forearm is bandaged wrist to elbow; the stain is near-black, not red.
@@ -30,15 +29,15 @@ Choices of mine, for the author to overrule:
 ## The prompt
 
 ```text
-Image 1 shows a man in battered blackened plate armour. Keep him exactly: the same face, age, hair, beard, build, armour, cloak and the bandage on his right forearm. Image 2 is a guide to light, colour, sky and photographic finish only: take nothing else from it, no people, no cloth, no stone, no architecture.
+Image 1 is a guide to light, colour, sky and photographic finish only: take nothing else from it, no people, no cloth, no stone, no architecture.
 
-Re-photograph the man from Image 1 as a full-length still from a large-format historical epic film. He stands upright on pale, wind-scoured sandstone, facing the camera, head turned a few degrees to his right so his eyes look just past the lens, arms at his sides, the whole figure from the top of the hair to the soles of the boots in frame, with a little space above and below. Behind him there is only open sky: a pale, dusty blue-grey, softly graded, warmer and hazier toward the bottom, with no clouds, no landscape and nothing on the horizon.
+A full-length portrait of one man, as a still from a large-format historical epic film. He stands upright on pale, wind-scoured sandstone, facing the camera, head turned a few degrees to his right so his eyes look just past the lens, arms at his sides, the whole figure from the top of the hair to the soles of the boots in frame, with a little space above and below. Behind him there is only open sky: a pale, dusty blue-grey, softly graded, warmer and hazier toward the bottom, with no clouds, no landscape and nothing on the horizon.
 
-He is a king at the end of a war, about forty-five, tall, broad and heavy, exhausted but upright. Weathered pale olive skin with real texture: pores, sweat, sunburn across the nose and cheekbones, small old scars, grit and soot in every line. Short dark hair greying at the temples, matted with dust; a short dark beard; deep-set grey eyes under a heavy brow; the mouth closed, the jaw set.
+He is a king at the end of a war, about forty-five, tall, broad and heavy, exhausted but upright. Weathered pale olive skin with real texture: pores, sweat, sunburn across the nose and cheekbones, small old scars, grit and soot in every line. Short dark hair greying at the temples, matted with dust; a short dark beard; deep-set grey eyes under a heavy brow; the mouth closed, the jaw set. His face is his own, long and lined, a nose once broken and set slightly crooked: not like any known actor or public figure.
 
 His armour is plain blackened steel plate over dark mail and dark padded cloth, dented, scratched and dulled, dust in every seam, with no gold, no crest, no emblem and no decoration. A heavy charcoal wool cloak hangs from his left shoulder only, frayed at the hem and stiff with dust. His right forearm has no vambrace: it is bound from wrist to elbow in grey linen bandage, soaked through with old blood that has dried near-black, not red. Dark leather gloves, the right one cut away at the fingers. Scuffed black boots.
 
-Light: a hard, low sun from frame left, late in the day, raking across him. It catches the left side of his face, the edges of every plate and the weave of the cloak. Deep, clean shadows fall to frame right and down his right side, dark but still holding detail. His long shadow falls across the sandstone toward frame right.
+Light: a hard, low sun from frame left, just after sunrise, raking across him. It catches the left side of his face, the edges of every plate and the weave of the cloak. Deep, clean shadows fall to frame right and down his right side, dark but still holding detail. His long shadow falls across the sandstone toward frame right.
 
 Finish: shot on 65 mm film with an 85 mm lens, deep focus across the whole figure, fine natural film grain, high micro-contrast, true skin tones. A muted, warm, desaturated palette of sand, ochre, bone, charcoal and black. Real, heavy, worn materials. Nothing glossy, nothing glowing, no fantasy sheen, no beauty retouching, no painterly look.
 

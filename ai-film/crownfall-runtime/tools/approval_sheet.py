@@ -170,15 +170,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <p><b>The videos:</b> haze in layers on the war plain, huge slab-like ships hanging in the fog, and orange fire inside grey smoke. From the battlefield video, the armies seen from above as blocks.</p></div>
 <div class="q"><h3>What I attach, and what I leave out</h3>
 <p><b>Attached, watermark cropped off:</b> your image 8 (the canyon amphitheatre) to every still, for light, sky, colour and finish. Your image 14 (the round hall) goes with the city, for its monumental architecture. Each prompt tells the model to take only the look from them.</p>
-<p><b>Also attached:</b> the first stills (Cael, Liora, the boy, the captain and the standard-bearer, the ship), so the faces and designs carry over, and the first forecourt still for its layout. The city's first still was wrong, so it isn't used.</p>
+<p><b>Also attached:</b> the first ship sheet, so the ship's design carries over, and the first forecourt still for its layout. The people's first stills are not attached: you chose new faces from the words alone. The city's first still was wrong, so it isn't used.</p>
 <p><b>Left out:</b> the face images (1, 2, 4, 5, 6), because those faces look like real actors and the model could copy them. The pictures with the great worm (9, 12, 15), because that creature belongs to another film. Your two videos, because the war video has the @RJT_VFX watermark on every frame and both show grey 3D layout passes, which the model could copy. What they show is written into the prompts instead. Image 7, the crowd split by a red train, is kept for the army in Beat 2.</p></div>
 <div class="q"><h3>The settings and the cost</h3>
 <p>Nano Banana 3, 2k, thinking level high, one image each: 0.75 credits a still, 5.25 for the seven. Your balance is 599.58. The two character sheets (R08, R09) follow once the new Cael and Liora are approved, at 0.75 each.</p></div>
-<div class="q"><h3>1. The light: my reading, for you to decide</h3>
-<p><b>Recommended, both:</b> stone, cloth, faces and finish come from your images. Beat 1 happens before sunrise, in haze and firelight, like your videos. Beat 2 happens at sunrise, in a hard low sun through dust, under a dusty ochre sky, so the crimson banners at the end are the only red. The people are photographed in that sunrise light. The city and the forecourt are at first light, with the city's fires burning.</p>
-<p><b>Or:</b> everything in the hard desert sun of your images, both beats. <b>Or:</b> keep the planned blood-red sky in Beat 2. The seven prompts are written for the recommended choice. Only the ship (R07) changes with the other two.</p></div>
-<div class="q"><h3>2. The faces: my reading, for you to decide</h3>
-<p><b>Recommended:</b> keep the faces and costumes from the first stills and photograph them again in the new look. Liora's and the boy's skin goes warm brown, as the bible says. Cael's blood dries near-black. <b>Or:</b> new faces, from the words alone.</p></div>
+<div class="q"><h3>The light: decided, both</h3>
+<p>You chose both: stone, cloth, faces and finish come from your images. Beat 1 happens before sunrise, in haze and firelight, like your videos. Beat 2 happens at sunrise, in a hard low sun through dust, under a dusty ochre sky, so the crimson banners at the end are the only red. The people are photographed in that sunrise light. The city and the forecourt are at first light, with the city's fires burning.</p>
+</div>
+<div class="q"><h3>The faces: decided, new from the words</h3>
+<p>You chose new faces, so R01–R04 attach only your canyon image, for light and finish. Each face is described as the person's own and not like any actor. Liora's and the boy's skin is warm brown, as the bible says, and Cael's blood dries near-black. Costumes and armour are as before.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>
