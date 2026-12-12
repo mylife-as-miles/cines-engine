@@ -3,7 +3,7 @@
 The author's character-sheet template (`.claude/skills/cines-engine/assets/ai-film/character-sheet.md`), used verbatim as the template asks, with R01 attached as the uploaded reference. It gives the front body with the head omitted, the rear body scale-locked to it, and a three-quarter face. It is Cael's continuity reference: @Image 1 in Beat 1 and @Image 2 in Beat 2.
 
 Choices of mine, for the author to overrule:
-- **Made after R01 is approved,** with that picture attached.
+- **Made after the second-pass R01 is approved,** with that picture attached.
 - **The rear view matters:** shot 4 of each beat and the three hand frames see him from behind the right shoulder, cloak on the left.
 
 ## References, in this order (1)
@@ -12,7 +12,7 @@ Choices of mine, for the author to overrule:
 
 ## Settings
 
-- Higgsfield `gpt_image_2_6`, quality high, 2k, aspect 16:9, one image, with R01 as the image reference. Quoted at 2 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 16:9, thinking level high, png, one image, with the second-pass R01 as the image reference. Quoted at 0.75 credits (12 December). Changed from `gpt_image_2_6` on the author's word: Nano Banana 3 for every reference.
 
 ## What to look for when it comes back
 

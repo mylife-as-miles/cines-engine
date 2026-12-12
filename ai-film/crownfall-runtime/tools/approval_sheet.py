@@ -23,19 +23,26 @@ _spec.loader.exec_module(sheet)
 sheet.ROOT = ROOT
 
 STEPS = [
-    ("R01", "prompts/refs/R01_cael_identity.md", "still", 2),
-    ("R02", "prompts/refs/R02_liora_identity.md", "still", 2),
-    ("R03", "prompts/refs/R03_boy_identity.md", "still", 2),
-    ("R04", "prompts/refs/R04_captain_and_standard_bearer.md", "still", 2),
-    ("R05", "prompts/refs/R05_solforiz_and_the_crown.md", "still", 2),
-    ("R06", "prompts/refs/R06_forecourt_stair_arch.md", "still", 2),
-    ("R07", "prompts/refs/R07_the_first_ship.md", "still", 2),
-    ("R08", "prompts/refs/R08_cael_sheet.md", "still", 2),
-    ("R09", "prompts/refs/R09_liora_sheet.md", "still", 2),
-    ("TX", "prompts/TX_the-hold.md", "test", 8),
-    ("B1", "prompts/B1_the-open-hand.md", "beat", 90),
+    ("R01", "prompts/refs/R01_cael_identity.md", "still", 0.75),
+    ("R02", "prompts/refs/R02_liora_identity.md", "still", 0.75),
+    ("R03", "prompts/refs/R03_boy_identity.md", "still", 0.75),
+    ("R04", "prompts/refs/R04_captain_and_standard_bearer.md", "still", 0.75),
+    ("R05", "prompts/refs/R05_solforiz_and_the_crown.md", "still", 0.75),
+    ("R06", "prompts/refs/R06_forecourt_stair_arch.md", "still", 0.75),
+    ("R07", "prompts/refs/R07_the_first_ship.md", "still", 0.75),
+    ("R08", "prompts/refs/R08_cael_sheet.md", "still", 0.75),
+    ("R09", "prompts/refs/R09_liora_sheet.md", "still", 0.75),
+    ("TX", "prompts/TX_the-last-salvo.md", "test", 8),
+    ("B1", "prompts/B1_troy-burns.md", "beat", 90),
     ("B2", "prompts/B2_the-fleet.md", "beat", 90),
 ]
+
+# Packages shown but not yet up for approval: rewritten for the new look once the stills are made.
+HOLD = {"R08": "Made after the new R01 is approved, with it attached. Its prompt is the author's character-sheet template.",
+        "R09": "Made after the new R02 is approved, with it attached. Its prompt is the author's character-sheet template.",
+        "TX": "Being rewritten for the new look once the stills are approved.",
+        "B1": "Being rewritten for the new look once the stills are approved.",
+        "B2": "Being rewritten for the new look once the stills are approved."}
 
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
@@ -150,10 +157,29 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <div class="deadline"><b id="left">Deadline</b><span>13 December 2026, 12:00 UTC (1:00 pm in Lagos)</span></div>
 <ul class="rules">
 <li>One video, 45–90 s, horizontal or square. This one is 90.0 s at 21:9.</li>
-<li>Higgsfield models only; music, voices and dialogue AI-generated. Your song has to meet this too: see question 1.</li>
+<li>Higgsfield models only; music, voices and dialogue AI-generated. You have said your song stays.</li>
 <li>A green colour somewhere in the film.</li>
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
+
+<h2 class="sec">Now: the reference stills, on Nano Banana 3</h2>
+<p class="lede">Your new direction: Nano Banana 3 for every reference, and the look of your Dogan Ural images and your two videos. I rewrote the seven stills for it. They are on this page, in order, under “The prompts”. Nothing is generated until you say go.</p>
+<div class="decide">
+<div class="q"><h3>What I took from your images and videos</h3>
+<p><b>The images:</b> real skin with pores, sweat and grit. A hard, low sun raking across people and stone, with deep shadows that keep their detail. A pale, dusty blue-grey sky. Monumental, plain stone the colour of sand, with tiny figures in vast spaces. Cloth in sand, black and deep crimson, and fine film grain.</p>
+<p><b>The videos:</b> haze in layers on the war plain, huge slab-like ships hanging in the fog, and orange fire inside grey smoke. From the battlefield video, the armies seen from above as blocks.</p></div>
+<div class="q"><h3>What I attach, and what I leave out</h3>
+<p><b>Attached, watermark cropped off:</b> your image 8 (the canyon amphitheatre) to every still, for light, sky, colour and finish. Your image 14 (the round hall) goes with the city, for its monumental architecture. Each prompt tells the model to take only the look from them.</p>
+<p><b>Also attached:</b> the first stills (Cael, Liora, the boy, the captain and the standard-bearer, the ship), so the faces and designs carry over, and the first forecourt still for its layout. The city's first still was wrong, so it isn't used.</p>
+<p><b>Left out:</b> the face images (1, 2, 4, 5, 6), because those faces look like real actors and the model could copy them. The pictures with the great worm (9, 12, 15), because that creature belongs to another film. Your two videos, because the war video has the @RJT_VFX watermark on every frame and both show grey 3D layout passes, which the model could copy. What they show is written into the prompts instead. Image 7, the crowd split by a red train, is kept for the army in Beat 2.</p></div>
+<div class="q"><h3>The settings and the cost</h3>
+<p>Nano Banana 3, 2k, thinking level high, one image each: 0.75 credits a still, 5.25 for the seven. Your balance is 599.58. The two character sheets (R08, R09) follow once the new Cael and Liora are approved, at 0.75 each.</p></div>
+<div class="q"><h3>1. The light: my reading, for you to decide</h3>
+<p><b>Recommended, both:</b> stone, cloth, faces and finish come from your images. Beat 1 happens before sunrise, in haze and firelight, like your videos. Beat 2 happens at sunrise, in a hard low sun through dust, under a dusty ochre sky, so the crimson banners at the end are the only red. The people are photographed in that sunrise light. The city and the forecourt are at first light, with the city's fires burning.</p>
+<p><b>Or:</b> everything in the hard desert sun of your images, both beats. <b>Or:</b> keep the planned blood-red sky in Beat 2. The seven prompts are written for the recommended choice. Only the ship (R07) changes with the other two.</p></div>
+<div class="q"><h3>2. The faces: my reading, for you to decide</h3>
+<p><b>Recommended:</b> keep the faces and costumes from the first stills and photograph them again in the new look. Liora's and the boy's skin goes warm brown, as the bible says. Cael's blood dries near-black. <b>Or:</b> new faces, from the words alone.</p></div>
+</div>
 
 <h2 class="sec">Your direction, in the cut</h2>
 <ul class="rules">
@@ -173,17 +199,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <i style="background:#4F8A78"></i><div><b>If you'd rather have Kwind-09:</b> verdigris on the ships' iron. I'd only change the fleet prompts.</div></div></div>
 <div class="q"><h3>The music: your song, to 1:16</h3>
 <p>The opening verse runs from 0:00 to 0:24. It then cuts straight to the build, on a section boundary and on the beat, and runs through the peak to the song's own drop at 1:16, where it stops. The second verse, the male voice, is left out. I measured the join but couldn't hear it, so please listen to 0:24 in the file I sent.</p></div>
+<div class="q"><h3>The song: yours, as it is</h3>
+<p>You've said you're good with “L'Échiquier de Sang”, so it isn't remade.</p></div>
 <div class="q"><h3>The captain's line: yours</h3>
 <p>“We started this. Let's end this.” replaces the Fifth Draft's line at this point. Cael answers: “Raise the banners.”</p></div>
 </div>
 
-<h2 class="sec">Three things to decide</h2>
+<h2 class="sec">Still to decide, after the stills</h2>
 <div class="decide">
-<div class="q"><h3>1. Your song and the contest rule</h3>
-<p>The rules say music must be AI-generated, with Higgsfield models only. Was “L'Échiquier de Sang” made with an AI model, and was it made on Higgsfield? If it was made somewhere else, the safe course is to remake it on Higgsfield before the deadline. Higgsfield has ElevenLabs Music, which takes your own lyrics for up to 120 s. If you have the lyric sheet, send it: I only have a machine transcription.</p></div>
-<div class="q"><h3>2. Resolution of the two beats</h3>
+<div class="q"><h3>Resolution of the two beats</h3>
 <p><b>720p, recommended:</b> 90 credits a beat. The judges watch the picture, and it leaves room for three or four retakes. <b>480p:</b> 45 a beat, your standing rule for takes, but softer on a big screen. 1080p is left out, as your rule says.</p></div>
-<div class="q"><h3>3. Credit on screen</h3>
+<div class="q"><h3>Credit on screen</h3>
 <p>Proposed: "A FILM BY OSITA MILES" under the title and nothing else, because 90 s leaves no room for a crawl.</p></div>
 </div>
 
@@ -197,7 +223,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">Quoted by Higgsfield on 12 December at 720p. At 480p the two beats cost 90, so the first pass is 116. Balance: 613.58. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
+<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 599.58, after 14 credits on the first stills. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>
@@ -250,7 +276,7 @@ const beats = document.getElementById('beats');
 const cost = document.querySelector('#cost tbody'); let total = 0;
 DATA.forEach(p => { const r = el('tr'); r.appendChild(el('td', null, p.code)); r.appendChild(el('td', null, p.title));
   r.appendChild(el('td', 'n', String(p.credits))); cost.appendChild(r); total += p.credits; });
-const tr = el('tr'); tr.appendChild(el('td')); tr.appendChild(el('td', null, 'First pass, one take each')); const tt = el('td', 'n'); tt.appendChild(el('b', null, String(total))); tr.appendChild(tt); cost.appendChild(tr);
+const tr = el('tr'); tr.appendChild(el('td')); tr.appendChild(el('td', null, 'One take each')); const tt = el('td', 'n'); tt.appendChild(el('b', null, String(Math.round(total * 100) / 100))); tr.appendChild(tt); cost.appendChild(tr);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const KIND = {still:'Reference still', test:'Video test', beat:'Video beat'};
 function list(title, arr, ordered){
@@ -283,7 +309,7 @@ DATA.forEach((p, i) => {
   cb.checked = store.get('kok-done-' + p.code) === '1'; cb.addEventListener('change', () => store.set('kok-done-' + p.code, cb.checked ? '1' : '0'));
   lab.appendChild(cb); lab.appendChild(document.createTextNode('made')); h.appendChild(lab);
   c.appendChild(h);
-  if (!p.prompt) { c.appendChild(el('p', 'missing', 'This package is still being written.')); steps.appendChild(c); return; }
+  if (!p.prompt) { c.appendChild(el('p', 'missing', p.hold || 'This package is still being written.')); steps.appendChild(c); return; }
   if (p.why) c.appendChild(el('p', 'meta', p.why));
   const cols = el('div', 'cols');
   cols.appendChild(list('References, in this order', p.refs, true));
@@ -315,13 +341,15 @@ def main():
         doc = (ROOT / rel).read_text() if (ROOT / rel).exists() else ""
         para = [b for b in doc.split("\n\n")[1:3] if b.strip() and not b.startswith(("#", "-", "Choices"))]
         pkg["why"] = sheet.clean(" ".join(para[0].split())) if para else ""
+        if code in HOLD:
+            pkg["prompt"], pkg["hold"] = "", HOLD[code]
         data.append(pkg)
     blob = json.dumps({"steps": data, "shots": SHOTS}, ensure_ascii=False).replace("</", "<\\/")
     assert sum(s[3] for s in SHOTS) == 90, sum(s[3] for s in SHOTS)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(PAGE.replace("__DATA__", blob))
     for p in data:
-        print(f"{p['code']:4} {p['chars']:6} chars  refs {len(p['refs'])}  {p['credits']:3} cr  {p['title'][:60]}")
+        print(f"{p['code']:4} {p['chars']:6} chars  refs {len(p['refs'])}  {p['credits']:5} cr  {p['title'][:60]}")
     print(out, out.stat().st_size, "bytes")
 
 

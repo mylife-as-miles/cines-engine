@@ -1,42 +1,49 @@
 # King of Kings · RUN:TIME · R02 · Liora, the identity still
 
-The single source of truth for Liora. Made from the screenplay's and the bible's words (`design/CUT.md`; bible p.15: "Slight, in a long coat the boy can hold. Ash and umber", and the respirator hood, qazrin, worn pushed back). It feeds R09, her three-panel sheet.
+The single source of truth for Liora's face, build and costume, and for the green: her Solforiz sash. It feeds R09, the author's three-panel character sheet, and is not attached to a video by itself.
 
-Revised 12 December: Solforiz green (author's choice).
+Second pass, 12 December: Nano Banana 3 and the look of the author's Dogan Ural images (real skin, hard raking light, a pale dusty sky, film grain). The first still (job 471112ae) is attached so her face and costume carry over; one of the author's images is attached for light and finish only.
 
 Choices of mine, for the author to overrule:
-- **Solforiz is the film's desert city** (its tongue, Kharzani, is built on Arabic roots), so Liora has warm brown skin and black hair. This is my reading.
-- **The green is on her.** The author chose Solforiz green, its banners and its uniform, for the contest's green. As a signal keeper of Solforiz she wears a broad sash of glass-green cloth (#2A7A50) across her body over the coat: her uniform, plain and worn, no emblem or letters. It is the only colour on her and must read clearly as green.
+- **The same young woman as the first still,** re-photographed in the new look, with her skin a warm brown as the bible says (the first still came out lighter).
+- **Her coat moves toward sand,** to sit in the images' palette: sand and ash, faded to umber at the hem.
+- **The green sash (#2A7A50) is the only colour on her.** The images' crimson stays out of her costume; in this film crimson is Aethelgard's banners.
 
 ## References, in this order
 
-None (text to image).
+1. The first R02 still (Higgsfield job 471112ae-99b4-4530-88ee-6f2faa06e60a): her face, build, coat, hood, sash and satchel
+2. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): light, sky, colour and finish only
 
 ## Settings
 
-- Higgsfield `gpt_image_2_6`, quality high, 2k, aspect 2:3, one image. Quoted at 2 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 2:3, thinking level high, png, one image. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
-- About twenty, slight, a worker, not a fashion model. Dust on her face and coat.
-- The hood is **down**, resting on her shoulders, its plates visible; her face is clear.
-- The coat reaches her shins and is long enough to be held by a small child.
-- Ash grey and umber, and the one broad glass-green sash across her body, clearly green, plain, no emblem or letters. No other colour on her.
+- The same face as the first still, about twenty, tired but alert; warm brown skin with dust, real texture, no make-up.
+- The sash reads clearly as green, plain, no emblem; no other green anywhere.
+- The hood with its plates and round filter hangs behind her neck.
+- Hard light from frame left, pale dusty sky, nothing else behind her; no text or watermark.
 
 ## The prompt
 
 ```text
-Photorealistic full-length portrait of a single young woman standing straight on a seamless neutral mid-grey (#808080) studio background, facing the camera, head turned a few degrees to her right so her eyes look just past the camera, arms relaxed at her sides, the whole figure from the top of the hair to the soles of the boots in frame with a little space above and below.
+Image 1 shows a young woman in a long coat with a green sash. Keep her exactly: the same face, features, age, build, hair, coat, hood, sash, satchel and boots. Image 2 is a guide to light, colour, sky and photographic finish only: take nothing else from it, no people, no red cloth, no stone, no architecture.
 
-She is a signal keeper of a besieged desert city, about twenty years old, slight and wiry, tired but alert. Warm brown skin with fine grey dust on her cheeks and forehead, dark brown eyes, straight dark brows, black hair pulled back hard into a low knot, a few strands loose at the temples. No make-up.
+Re-photograph the woman from Image 1 as a full-length still from a large-format historical epic film. She stands upright on pale, wind-scoured sandstone, facing the camera, head turned a few degrees to her right so her eyes look just past the lens, arms relaxed at her sides, the whole figure from the top of the hair to the soles of the boots in frame, with a little space above and below. Behind her there is only open sky: a pale, dusty blue-grey, softly graded, warmer and hazier toward the bottom, with no clouds, no landscape and nothing on the horizon.
 
-She wears a long, heavy coat of worn cotton canvas that reaches her shins, ash grey faded to umber at the hem and cuffs, belted at the waist with a plain leather belt, its skirts loose enough for a small child to hold. Over her shoulders, pushed back off her head, rests a plated respirator hood: a soft dark hood with small overlapping grey metal plates over the crown and a round filter at the throat, hanging behind her neck like a lowered cowl. Across her body from her left shoulder to her right hip, over the coat, a broad sash of worn, faded glass-green wool cloth (#2A7A50), a hand's width wide, plain, without emblem, letters or ornament, a signal keeper's uniform; it is the only colour on her. A worn brown leather satchel on a strap across her body from the other shoulder. Dark wrapped trousers tucked into scuffed brown boots. Fingerless wool gloves.
+She is a signal keeper of a besieged desert city, about twenty, slight and wiry, tired but alert. Warm brown skin with real texture: pores, a sheen of sweat, fine grey dust on her cheeks and forehead, chapped lips. Dark brown eyes, straight dark brows, black hair pulled back hard into a low knot, a few strands loose at the temples. No make-up.
 
-Soft, even, diffused studio light, a little brighter from frame left, gentle shadows to frame right, true skin tones, neutral white balance, every part of the figure in sharp focus, 85 mm full-frame look, high detail in skin, canvas, leather and metal.
+She wears a long, heavy coat of worn cotton canvas to her shins, sand and ash in colour, faded to umber at the hem and cuffs, belted at the waist with a plain leather belt. Pushed back off her head and hanging behind her neck like a lowered cowl is a plated respirator hood: soft dark cloth with small overlapping grey metal plates over the crown and a round filter at the throat. Across her body, from her left shoulder to her right hip over the coat, a broad sash of worn, faded glass-green wool (#2A7A50), a hand's width wide, plain, with no emblem, letters or ornament: the only colour on her. A worn brown leather satchel on a strap from the other shoulder. Dark wrapped trousers tucked into scuffed brown boots. Fingerless wool gloves.
 
-No text, no labels, no logos, no emblems, no jewellery, no weapons, no lantern, no colour but the green sash, no other green, no props, no furniture, no landscape.
+Light: a hard, low sun from frame left, late in the day, raking across her. It catches the left side of her face, the weave of the canvas and the edges of the hood's plates. Deep, clean shadows fall to frame right, dark but still holding detail. Her long shadow falls across the sandstone toward frame right.
+
+Finish: shot on 65 mm film with an 85 mm lens, deep focus across the whole figure, fine natural film grain, high micro-contrast, true skin tones. A muted, warm, desaturated palette of sand, ochre, bone, umber and charcoal, with the green sash the only colour. Real, worn materials. Nothing glossy, nothing glowing, no fantasy sheen, no beauty retouching, no painterly look.
+
+No text, no letters, no watermark, no signature, no logo, no border, no jewellery, no weapons, no lantern, no red or crimson cloth, no green but the sash, no other people.
 ```
 
 ## Take log
 
-- t1:
+- First pass, 12 December: `gpt_image_2_6`, job 471112ae. Good costume and sash on grey; her skin came out lighter than warm brown.
+- Second pass:

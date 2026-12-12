@@ -1,229 +1,46 @@
-# King of Kings · RUN:TIME · R07 · The first ship · prop reference sheet
+# King of Kings · RUN:TIME · R07 · The first ship, in the world
 
-The fleet's ship, so Beat 2 draws the same vessel in shots 5, 6 and 8. Written on the author's prop-reference template (four views on mid-grey), with YELLOW's palette swapped for this film's bible (silver p.4; the fleet p.17). The screen-and-display section is left out, as the template allows for an object without one.
+The fleet's ship, so Beat 2 draws the same vessel in shots 2, 5 and 8, and draws it in the film's look. The first pass (12 December, job d10f09d4) is a four-view design sheet on grey on the author's prop-reference template; it came out well and stays the ship's design. This second pass puts that same ship into the world.
 
-Revised 12 December for the author's direction (`design/DIRECTION.md`): oppressive machinery, a dark slab that reads as one block from below.
+Second pass, 12 December: Nano Banana 3 and the look the author asked for: their Dogan Ural images (a pale dusty sky, hard low sun, monumental scale, film grain) and their war video (huge slab-like ships hanging in haze over a plain, fire inside grey smoke).
 
 Choices of mine, for the author to overrule:
-- **Kwind-09 iron with Korvenian silver:** a long, armoured, riveted black-iron hull, re-plated in mismatched sections, with silver plates hung along it; three lifting envelopes above it in a rigging of cables; engines in pods at the stern; a row of shut weapon housings along each flank; a violet ward lens under the keel, unlit.
-- **No figurehead, no flags, no markings, no letters,** so nothing on it can be read as a real nation or brand.
-- **The sheet does not show it lit violet or with its housings open;** the video does those.
+- **A plate of the ship, not a second sheet:** the same vessel seen from the ground, three-quarter from ahead and below, coming out of smoke over the glass plain, with the broken gate towers small at the bottom of frame for scale.
+- **Sunrise in dust, not a blood-red sky:** the low sun behind smoke and dust, the sky dusty ochre and pale blue-grey as in the author's images, so the crimson banners at the end are the only red. This changes the plan's "red dawn"; it is the first question on the page.
+- **Its underside reads as one dark slab;** the silver plates catch the low sun; the violet lens under the keel is unlit.
+- **No people,** so no figure is copied into the takes.
 
 ## References, in this order
 
-None (text to image).
+1. The first R07 sheet (Higgsfield job d10f09d4-84f6-4c58-8a13-da3bfcea65e1): the ship's design, to be kept exactly
+2. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): light, sky, colour and finish only
 
 ## Settings
 
-- Higgsfield `gpt_image_2_6`, quality high, 2k, aspect 16:9, one image. Quoted at 2 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
-- One vessel, the same in all four views.
-- Heavy, old, patched, built onto year after year: not sleek, not a spaceship.
-- Silver only in the hung plates; the rest iron and soot.
-- No text, flags or emblems.
+- The same ship as the sheet: three grey envelopes, the riveted black-iron hull with rows of silver plates, engine pods at the stern, the round violet lens under the keel, unlit.
+- Vast: the gate towers small beneath it; haze between the ship and the camera.
+- Dusty ochre and pale blue-grey sky with the sun low behind smoke; no red sky, no red cloth.
+- No people, no flags, no markings, no text, no watermark.
 
 ## The prompt
 
 ```text
-# CROWNFALL: KING OF KINGS — PROP REFERENCE PROMPT
+Image 1 is a design sheet of one vast armoured airship seen from four sides. Keep that ship exactly: the three long grey canvas lifting envelopes in a web of cables and iron spars, the long, deep, keeled hull of riveted black iron in mismatched re-plated sections, the rows of dull hung silver plates along the upper hull, the closed weapon housings along each flank, the four engine pods at the stern, the round observation glass on the bow, and the round dark violet lens set in the keel amidships, unlit. Image 2 is a guide to light, sky, colour and photographic finish only: take nothing else from it, no people, no cloth, no red, no stone, no architecture.
 
-## THE FIRST SHIP
+A photorealistic extreme wide still from a large-format historical epic film, 21:9, 24 mm, from the ground at eye level, horizon low in frame. The ship from Image 1 hangs in the sky over a flat plain of cracked black glass dulled with sand, seen three-quarter from ahead and below, coming toward the camera out of a bank of smoke and dust. It fills the upper half of the frame. From below, its hull reads as one dark, monolithic slab, its underside nearly black against the sky. At the bottom of the frame, far off, the two broken gate towers of a ruined stone city stand small beneath it: the ship is many times larger than they are.
 
-Create a photorealistic film-production prop reference image for:
+It is sunrise. The sun is low behind the smoke at frame left, a pale disc. The sky is dusty ochre near the horizon, turning to pale, dusty blue-grey above, with no clouds but smoke. The low sun rakes along the ship's flank, catching the edges of the silver plates, the rivet rows and the taut canvas of the envelopes; the rest of the hull falls into deep shadow that still holds detail. Haze and drifting smoke lie in layers between the camera, the gate towers and the ship, so the far end of the ship is paler and softer than its bow. A few embers drift in the air.
 
-THE FIRST SHIP, the lead airship of a coalition fleet
+Finish: shot on 65 mm film, deep focus, fine natural film grain, high micro-contrast. A muted, desaturated palette of black iron, tarnished silver, grey canvas, dusty ochre and pale blue-grey; the violet lens dark and unlit. Heavy, old, patched, real: not sleek, not a spaceship, not a toy, no fantasy glow.
 
-This is an EXACT CONTINUITY REFERENCE for the feature film CROWNFALL: KING OF KINGS.
-
-This is not advertising photography.
-This is not a product commercial.
-This is not stylized concept art.
-
-The primary goal is to establish one specific physical object that can remain visually identical across multiple scenes, camera angles, lighting conditions, and generated video clips.
-
----
-
-# PROP IDENTITY
-
-PROP:
-A vast armoured airship, several hundred metres long.
-
-OWNER / USER:
-The coalition fleet: built in an iron foundry state, refitted and plated by a northern kingdom.
-
-STORY PERIOD:
-An invented age of plate armour, iron guns, steam engines and airships.
-
-COUNTRY / REGION:
-No real place.
-
-FUNCTION:
-A warship that carries its own protective ward: a lens of violet light under its keel.
-
-STORY FUNCTION:
-It arrives at sunrise over the ruins and shelters the survivors from the king who destroyed their city.
-
-The object should feel like a real physical machine that existed before the camera arrived.
-
-It must not look artificially designed to communicate symbolism.
-
----
-
-# CORE DESIGN
-
-OBJECT TYPE:
-Rigid armoured airship.
-
-OVERALL SHAPE:
-Massive and slab-like: from below and from ahead it reads as one dark monolithic block. A long, deep, keeled hull like an iron ship's, blunt at the bow, tapering at the stern, hanging beneath three long grey lifting envelopes held in a web of cables and iron spars.
-
-PRIMARY STRUCTURE:
-The hull: riveted black iron plate in many mismatched sections, re-plated and patched over decades, with added decks and bulkheads built onto the original body.
-
-SECONDARY FEATURES:
-- large dull silver plates hung in rows along the upper hull, each slightly different, fixed with heavy bolts
-- a row of closed rectangular weapon housings along each flank
-- four engine pods at the stern on iron struts, their propellers stilled
-- a round observation glass low on the bow
-- a large round lens under the keel amidships, dark violet glass, unlit
-- dangling cables, chains and rigging
-
----
-
-# MATERIAL LOCK
-
-- riveted black iron with soot, rust bleeding from the rivets and pale salt staining
-- dull hand-beaten silver plates, tarnished, not mirror-bright
-- weathered grey canvas envelopes, patched, stained, taut
-- thick steel cables and iron spars
-
----
-
-# COLOR LOCK
-
-Charcoal #141414 and soot black iron; tarnished silver #B9BEC3 on the hung plates; weathered grey canvas; rust in small streaks. The keel lens dark violet glass, unlit. No other colour. No green. No red.
-
----
-
-# AGE + CONDITION
-
-Decades old. Re-plated and rebuilt many times. Dented, patched, scorched in places, but sound and heavy and working.
-
----
-
-# UNIQUE IDENTITY MARKERS
-
-- the rows of hung silver plates on the dark hull
-- the three envelopes, the middle one the largest
-- the round keel lens amidships
-- the mismatched re-plated sections, lighter and darker iron side by side
-
----
-
-# COMPONENT GEOMETRY
-
-## COMPONENT 1 — THE HULL
-Long and deep, keeled, blunt bow, about a fifth of its length in depth.
-
-## COMPONENT 2 — THE ENVELOPES
-Three long cigar-shaped grey canvas envelopes side by side above the hull, joined to it by a web of cables and spars.
-
-## COMPONENT 3 — THE WARD LENS
-A round lens of dark violet glass, about a tenth of the hull's length across, set flush in the keel amidships.
-
----
-
-# SCALE REFERENCE
-
-Vast: several hundred metres long; a man would be a speck beside a rivet row. Show the scale through the density of rivets, plates and portholes, not through people.
-
----
-
-# FUNCTIONAL STATE
-
-Flying, engines stilled for the sheet, weapon housings shut, ward lens unlit.
-
----
-
-# MOVING / FUNCTIONAL PARTS
-
-Weapon housings (shut), engine propellers (still), ward lens (unlit).
-
----
-
-# REFERENCE-SHEET COMPOSITION
-
-Create a clean multi-view production reference showing the SAME EXACT SHIP.
-
-## VIEW 1 — HERO 3/4
-From slightly below and ahead, three-quarter bow view: the whole ship, silhouette, proportions, the envelopes, the silver plates, the keel lens.
-
-## VIEW 2 — FRONT
-Straight at the bow: the blunt iron bow, the observation glass, the three envelopes above.
-
-## VIEW 3 — SIDE
-Full profile: the length, the depth of the hull, the rows of silver plates, the weapon housings, the engine pods.
-
-## VIEW 4 — BACK
-From the stern: the four engine pods on their struts, the tapering hull.
-
----
-
-# OPTIONAL DETAIL VIEW
-
-A close detail of the hull where three hung silver plates meet the riveted black iron beside a shut weapon housing.
-
----
-
-# BACKGROUND LOCK
-
-Plain neutral mid-grey seamless background, approximately #808080. No sky, no clouds, no ground, no other ships, no people.
-
----
-
-# LIGHTING LOCK
-
-Neutral soft studio reference lighting, low contrast: broad diffused source, gentle fill, realistic material response on iron, silver and canvas.
-
----
-
-# CAMERA / OPTICAL REFERENCE
-
-Clean, sharp, deep focus across every view, minimal perspective distortion in the front, side and back views.
-
----
-
-# PHOTOREALISM LOCK
-
-Photorealistic. A real riveted iron machine with real wear. Not a toy, not a model kit, not a game asset, not a spaceship.
-
----
-
-# IDENTITY CONSISTENCY — ABSOLUTE LOCK
-
-Every view shows the identical ship: the same number of envelopes, plates, housings and engine pods, the same patched sections in the same places.
-
----
-
-# PHYSICS LOCK
-
-The envelopes plausibly carry the hull; cables taut; the hull hangs level beneath them.
-
----
-
-# CONTINUITY LOCK
-
-This sheet fixes the ship's design for every shot of the fleet.
-
----
-
-# NEGATIVE LOCK
-
-No text, letters, numbers, flags, emblems, crests, figureheads or markings. No glowing lights. No sleek science-fiction design. No sails. No colour other than iron, silver, grey canvas and the dark violet lens.
+No people, no figures, no birds, no flags, no figurehead, no markings, no emblems, no text, no letters, no watermark, no signature, no logo, no border, no red sky, no red or crimson cloth, no green, no trees, no clouds of a fair-weather sky.
 ```
 
 ## Take log
 
-- t1:
+- First pass, 12 December: `gpt_image_2_6`, job d10f09d4, the four-view sheet on grey (prop-reference template). Excellent; it stays the design reference.
+- Second pass:

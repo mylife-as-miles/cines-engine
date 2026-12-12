@@ -2,39 +2,42 @@
 
 The city as Beat 1 opens on it (full film 2.1): the causeway over the glass plain, the fallen gate, the capital climbing terrace on terrace to the Crown. Used in both beats for every shot of the city and the Crown, and for the fall. Written on the author's environment-reference template, with its YELLOW locks swapped for this film's bible (colour p.4, light p.11, lenses p.12, finish p.18).
 
-Revised 12 December for the author's direction (`design/DIRECTION.md`): the Crown is monolithic and oppressive, the haze is in layers (atmospheric perspective), and the city is older than the war.
-
-Revised 12 December: Solforiz green (author's choice). The Caliphate's glass-green banners hang down the terraces and from the Crown; the truce lamp is gone (long dark by the hour the musical opens).
+Second pass, 12 December: Nano Banana 3 and the look the author asked for, from their Dogan Ural images (monumental stone, sand and black, a pale dusty sky, film grain) and their two war videos (haze in layers, fire inside grey smoke). The first pass on `cinematic_studio_2_5` (job da97cd56) ignored the prompt and is not used.
 
 Choices of mine, for the author to overrule:
+- **The city is monumental, plain sand-coloured stone, cut into the mountain,** with massive flat walls and deep shadowed openings, after the canyon and the round hall in the author's images. Two of those images are attached for scale, material, light and finish only.
+- **First light, before the sun is up,** as Beat 1 begins: a pale dusty blue-grey sky like the images', the city in cool shadow, fires already burning in the lower terraces with smoke leaning across the city, as in the author's war video. The fall and the sunrise are made by the video.
 - **No people in it.** The causeway is empty; the videos add the wounded and the army. A figure in the master can be copied into every take.
-- **Pre-dawn, before the fall,** with the city's lamps burning and no truce lamp (long dark). Beat 1's burning city and Beat 2's sunrise ruins are made by the video from this, not from a second still.
-- **The green is Solforiz's:** long, plain glass-green cloth banners (#2A7A50), no emblem or letters, down the terrace walls and from the Crown's towers. Small at this distance, but clearly green.
-- **The Crown is iron pressureworks,** a ring of towers, pipes and armoured shutters on a retaining wall: my reading of "the pressureworks at its summit". Its shutters are open, dark slots.
+- **The green is Solforiz's:** long, plain glass-green cloth banners (#2A7A50), no emblem or letters, down the terrace walls and from the Crown's towers.
+- **The Crown is a monolithic iron machine,** a ring of towers, pipes and armoured shutters on a retaining wall: my reading of "the pressureworks at its summit". Its shutters are open, dark slots.
 - **21:9 at 24 mm,** horizon on the lower third, two-thirds sky, as the bible asks of 2.1.
 
 ## References, in this order
 
-None (text to image).
+1. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): the scale of the stone, its colour, the light, the sky and the finish
+2. The author's image 14 by Dogan Ural, the round hall with the oculus, watermark cropped off (`nb3/S4_hall.jpg`): monumental, plain, brutal architecture and finish only
 
 ## Settings
 
-- Higgsfield `cinematic_studio_2_5`, 2k, aspect 21:9, one image. Quoted at 2 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
 - The geography reads in one look: causeway, gate, terraces, stair, the Crown on top.
-- The brightest points are the city's amber lamps and the Crown's furnace glow. The rest is slate, ash and charcoal, with the green banners.
-- The banners read clearly as green, plain cloth, no emblem or letters; no other green anywhere.
+- Stone the colour of sand in cool shadow; the brightest points are the fires and the Crown's furnace glow.
+- Haze in layers: each plane of the city paler than the one in front; the Crown huge and dark through it.
+- The banners read clearly as green, plain cloth; no other green, no trees, no red cloth.
 - The Crown is a machine, not a palace: iron, pipes, shutters, no gold dome.
-- No people, no text, no emblems on the banners.
+- No people, no text, no watermark, nothing copied from the attached pictures but their look.
 
 ## The prompt
 
 ```text
 # CROWNFALL: KING OF KINGS — ENVIRONMENT REFERENCE PROMPT
 
-## SOLFORIZ AND THE CROWN — THE CAUSEWAY, THE FALLEN GATE AND THE TERRACED CAPITAL, PRE-DAWN
+## SOLFORIZ AND THE CROWN — THE CAUSEWAY, THE FALLEN GATE AND THE TERRACED CAPITAL, FIRST LIGHT
+
+REFERENCE IMAGES: Image 1 and Image 2 guide the scale and material of the stone, the light, the sky, the colour and the photographic finish only. Take no people, no cloth, no red, no carpet, no rings of figures and no specific building from them.
 
 Create a photorealistic cinematic environment reference image for SOLFORIZ AND THE CROWN: the causeway across the glass plain, the fallen gate, and the besieged capital climbing to the pressureworks at its summit.
 
@@ -62,7 +65,7 @@ SOCIAL / ECONOMIC CHARACTER:
 An old, crowded, proud city at the end of a long war: houses packed on terraces, arcades of guns, every surface worn by siege.
 
 OVERALL FEEL:
-Vast, cold, dusty, patient. A city holding its breath before dawn.
+Vast, cold, dusty, monumental. A city burning at first light, older than the war.
 
 The location should feel like a place that existed before the camera arrived.
 
@@ -108,16 +111,16 @@ Preserve believable architecture appropriate to:
 Specify:
 
 WALLS:
-Thick walls of sand-coloured and ash-grey stone, centuries old, weathered smooth, battered at the base, scarred by shot; arcades of tall pointed arches on the upper terraces where heavy guns stand.
+Monumental, plain, sand-coloured stone, as if cut from the mountain rather than built on it: massive flat-faced terrace walls many storeys high, battered at the base, weathered smooth, scarred by shot; deep, square, shadowed openings and arcades cut into them where heavy guns stand; long straight stairs cut into the rock. Few small houses; the city reads as a few vast, simple masses stepping up the mountain.
 
 CEILING:
-The sky: pre-dawn, clear and cold, slate blue-grey, paler at the horizon, no stars left.
+The sky: first light, the sun not yet up, a pale, dusty blue-grey, warmer and hazier at the horizon, no clouds, no stars.
 
 FLOOR:
 The causeway's dark fitted stone, worn into ruts; the black glass plain around it.
 
 WINDOWS:
-Small deep windows in the houses, many lit by small amber lamps.
+Deep, square openings in the terrace walls, most dark, some lit from within by fire.
 
 DOORS:
 The gateway between the broken towers, collapsed into rubble; the shut gate in the inner wall.
@@ -126,10 +129,10 @@ TRIM / MOULDING:
 Plain stone courses; no ornament on the walls.
 
 FIXTURES:
-Thousands of small amber lamps across the terraces, with the furnace glow of the Crown the brightest points in the picture. Over the gatehouse no lamp burns.
+Fires burning in several of the lower terraces and in openings of the walls, orange and deep amber inside the smoke, with the furnace glow of the Crown: the brightest points in the picture. Over the gatehouse no lamp burns.
 
 BANNERS:
-The Caliphate's banners: long, narrow, plain cloth banners of deep glass green (#2A7A50), without emblem, letters or ornament, hanging straight down the faces of the terrace walls at intervals, and longer ones hanging from the Crown's towers. Small at this distance, but clearly green against the stone and iron, the only colour in the city besides its lamps.
+The Caliphate's banners: long, narrow, plain cloth banners of deep glass green (#2A7A50), without emblem, letters or ornament, hanging straight down the faces of the terrace walls at intervals, and longer ones hanging from the Crown's towers. Small at this distance, but clearly green against the stone and iron, the only colour in the city besides its fires.
 
 THE CROWN:
 At the summit, on the great retaining wall, brutal and monolithic, far larger than any building below it: a ring of tall, sheer pressureworks towers of black iron joined by pipes, gantries and riveted tanks, plumes of thin steam, a faint furnace glow inside. Across its openings hang armoured shutters of overlapping iron plates, all open now, so the openings read as dark slots. The Crown is iron and soot, not gold; a machine, not a palace.
@@ -144,7 +147,7 @@ Use tactile, photorealistic materials.
 
 Examples:
 
-- sand-coloured limestone and ash-grey stone
+- sand-coloured sandstone and travertine, fine-grained, weathered smooth, in huge blocks
 - fused black glass, cracked and dusty
 - riveted black iron, soot and rust
 - weathered timber shutters on house windows
@@ -186,27 +189,27 @@ The environment should remain visually usable for performance.
 
 # COLOR IDENTITY
 
-SLATE, ASH AND CHARCOAL — COLD, DUSTY, DESATURATED.
+SAND, ASH AND BLACK IN COOL SHADOW — DUSTY, DESATURATED, MONUMENTAL.
 
 Permanent palette:
 
-- slate #2B3640
+- sand stone #B59A6A and bone #D9D2C2, in cool shadow
+- slate #2B3640 in the deepest shadow and the far haze
 - ash #8E887D
 - charcoal #141414
-- bone #D9D2C2 in the palest stone
-- furnace amber #E08A3A only in small lamps and the Crown's inner glow
+- furnace amber #E08A3A only in the fires and the Crown's inner glow
 - Solforiz glass green #2A7A50 only in the banners
 
 For this environment specifically:
 
 DOMINANT:
-Slate sky and shadowed stone.
+Pale dusty blue-grey sky and sand-coloured stone in shadow.
 
 SECONDARY:
 Ash stone and dust.
 
 ACCENT:
-Tiny amber points of the city's lamps and the Crown's furnace glow; the glass-green banners.
+The fires inside the smoke and the Crown's furnace glow; the glass-green banners.
 
 NEUTRALS:
 Charcoal shadows that still hold detail.
@@ -221,15 +224,15 @@ No green anywhere but the banners.
 
 # LIGHTING DESIGN
 
-PRE-DAWN. LOW CONTRAST, COLD.
+FIRST LIGHT. COOL AMBIENT, WARM FIRE.
 
 Primary motivated source:
 
-The pre-dawn sky: soft, cold, even light from the pale horizon behind the camera's left, no direct sun.
+The sky before sunrise: soft, cool light from the pale horizon behind the camera's left, no direct sun; the top edge of the Crown just catching the first light.
 
 Secondary motivated source:
 
-The city's own lamps and the Crown's furnace glow, small and practical.
+The fires in the lower terraces and the Crown's furnace glow, lighting the smoke above them from inside.
 
 Maintain:
 
@@ -251,13 +254,13 @@ No glossy commercial lighting.
 # CAMERA / OPTICAL LANGUAGE
 
 CAMERA:
-ARRI Alexa look
+large-format 65 mm film look
 
 ASPECT RATIO:
 2.39:1
 
 LENS CHARACTER:
-24 mm spherical prime, deep focus, clean modern rendering
+24 mm spherical prime, deep focus, fine natural film grain
 
 Maintain:
 
@@ -266,7 +269,7 @@ Maintain:
 - dimensional space through haze
 - smooth highlight roll-off
 - natural textures
-- fine even grain
+- fine natural film grain
 - no flare, no bloom
 
 The environment should look like a frame from CROWNFALL: KING OF KINGS, not a location catalogue.
@@ -292,7 +295,7 @@ Do not use an extreme cinematic angle that hides geography. No aerial view.
 
 Atmosphere:
 
-Cold dry air before dawn; fine dust and haze the colour of the sky in distinct layers between the plain, the gate, the terraces and the Crown, each layer paler and closer to the sky's colour, so the Crown is the faintest and largest thing in the picture; thin steam from the Crown.
+Cold dry air at first light; smoke from the fires rising and leaning across the face of the city; fine dust and haze the colour of the sky in distinct layers between the plain, the gate, the terraces and the Crown, each layer paler and closer to the sky's colour, so the Crown is the largest and darkest form, seen through haze; thin steam from the Crown.
 
 Atmosphere must emerge from physical conditions, not digital effects.
 
@@ -339,6 +342,10 @@ Future generations should be able to reproduce this exact location.
 Avoid:
 
 - people, soldiers, crowds
+- text, letters, watermark, signature, logo, border
+- red or crimson cloth, carpets
+- trees, grass, any vegetation
+- modern buildings, roads, vehicles
 - emblems, crests or letters on the banners
 - any green other than the banners
 - airships

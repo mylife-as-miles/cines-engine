@@ -2,36 +2,39 @@
 
 The place where the film's first act and its last happen: the foot of the great stair, the signal arch with its storm lantern, the forecourt of broken paving and abandoned cannon, and the gatehouse breach. Used for Beat 1 shots 2–4 and Beat 2 shots 1, 3, 4 and 6. Written on the author's environment-reference template, with its YELLOW locks swapped for this film's bible.
 
-Revised 12 December: Solforiz green (author's choice).
+Second pass, 12 December: Nano Banana 3 and the look the author asked for, from their Dogan Ural images (monumental sand-coloured stone, hard low light, a pale dusty sky, film grain). The first still (job 23ac4f25, with its stray greens removed) is attached for its layout only.
 
 **This is where the green is.** A Solforiz signal flag in glass green (#2A7A50), furled on a short pole in the arch: the only green in this place. The storm lantern is plain clear glass with a pale amber flame, and it keeps its round mirror reflector, which the four flashes need.
 
 Choices of mine, for the author to overrule:
-- **The arch is a freestanding stone signal station** at the stair's foot, frame right, with the clear-glass lantern hanging from an iron bracket under its crown and a round mirror reflector behind the flame (the screenplay's "mirrored storm lantern"; she pulls the mirror free after the fall).
-- **The gatehouse breach** is at frame left in the middle distance, so the geography of the hand frames (the breach looking out at the stair) is set here.
+- **The first still's layout, rebuilt in the new look:** the breach at frame left, the wide stair in the centre, the arch at frame right with its lantern and flag, two cannon in the forecourt. The stone becomes the monumental, plain, sand-coloured stone of R05; the grass and bushes go.
+- **First light, as R05,** so the two masters match: the sun not yet up, a pale dusty blue-grey sky, the forecourt in cool shadow, only the top of the terrace wall above the stair catching the first low sun.
 - **No people.** The videos bring them.
 
 ## References, in this order
 
-None (text to image).
+1. The first R06 still, stray greens removed (`out/refs/R06_fixed.png`, from Higgsfield job 23ac4f25-4bed-4fff-a3bc-a1287456aafa): the layout only
+2. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): the stone, the light, the sky, the colour and the finish
 
 ## Settings
 
-- Higgsfield `cinematic_studio_2_5`, 2k, aspect 21:9, one image. Quoted at 2 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image. Quoted at 0.75 credits.
 
 ## What to look for when it comes back
 
+- The layout of the first still: breach left, stair centre, arch right, cannon in the forecourt.
+- Monumental, plain, sand-coloured stone; no grass, no bushes, no medieval-castle look.
 - The furled signal flag in the arch is clearly green, small, plain, with no emblem or letters, and the only green in the picture. The lantern is clear glass with a small pale amber flame.
-- The stair is wide and damaged and climbs out of frame; the arch stands where it meets the forecourt.
-- The gatehouse with its missing wall is readable at frame left.
-- No people, no text.
+- No people, no text, no watermark.
 
 ## The prompt
 
 ```text
 # CROWNFALL: KING OF KINGS — ENVIRONMENT REFERENCE PROMPT
 
-## THE FORECOURT, THE GREAT STAIR AND THE SIGNAL ARCH, PRE-DAWN
+## THE FORECOURT, THE GREAT STAIR AND THE SIGNAL ARCH, FIRST LIGHT
+
+REFERENCE IMAGES: Image 1 is the layout to keep: the gatehouse breach at frame left, the wide stair in the centre, the signal arch at frame right with its lantern and furled flag, the cannon in the forecourt. Rebuild it in the stone, light and finish described here. Image 2 guides the stone, the light, the sky, the colour and the photographic finish only: take no people, no cloth, no red, no carpet and no rings of figures from it.
 
 Create a photorealistic cinematic environment reference image for THE FORECOURT at the foot of THE GREAT STAIR of Solforiz, with THE SIGNAL ARCH, its storm lantern and its furled green signal flag.
 
@@ -59,7 +62,7 @@ SOCIAL / ECONOMIC CHARACTER:
 A public place of an old city, now a no man's land between two armies in a pause of fighting.
 
 OVERALL FEEL:
-Wrecked, cold, quiet, waiting. Dust in the air.
+Monumental, wrecked, quiet, waiting. Dust in the air.
 
 The location should feel like a place that existed before the camera arrived.
 
@@ -107,16 +110,16 @@ Preserve believable architecture appropriate to:
 Specify:
 
 WALLS:
-The gatehouse's thick sand-coloured and ash-grey stone, shot-scarred, one wall fallen into rubble; the terrace walls above the stair.
+Monumental, plain, sand-coloured stone in huge blocks, as if cut from the mountain: the gatehouse's massive flat walls, shot-scarred, one wall fallen into rubble; the sheer terrace walls rising above the stair, many storeys high, with deep square shadowed openings.
 
 CEILING:
-The pre-dawn sky, slate blue-grey, seen above the stair.
+The sky at first light, the sun not yet up: a pale, dusty blue-grey, seen above the stair, no clouds.
 
 FLOOR:
 Broken stone paving, rubble, dust, scattered shot.
 
 WINDOWS:
-Small dark windows in the terrace houses above.
+Deep, square, dark openings in the terrace walls above.
 
 DOORS:
 The gatehouse doorway, its door gone.
@@ -137,7 +140,7 @@ Use tactile, photorealistic materials.
 
 Examples:
 
-- sand-coloured limestone and ash-grey stone
+- sand-coloured sandstone and travertine, fine-grained, weathered smooth, in huge blocks
 - cracked steps with chipped edges
 - black iron cannon with rust and soot
 - the lantern's black iron frame and thick, slightly uneven clear glass
@@ -181,20 +184,20 @@ The environment should remain visually usable for performance.
 
 # COLOR IDENTITY
 
-SLATE, ASH AND CHARCOAL — COLD, DUSTY, DESATURATED. ONE GREEN FLAG.
+SAND, ASH AND BLACK IN COOL SHADOW — DUSTY, DESATURATED. ONE GREEN FLAG.
 
 Permanent palette:
 
-- slate #2B3640
+- sand stone #B59A6A and bone #D9D2C2, in cool shadow
+- slate #2B3640 in the deepest shadow
 - ash #8E887D
 - charcoal #141414
-- bone #D9D2C2 in the palest stone
 - Solforiz glass green #2A7A50: the furled signal flag only
 
 For this environment specifically:
 
 DOMINANT:
-Slate sky and shadowed stone.
+Pale dusty blue-grey sky and sand-coloured stone in shadow.
 
 SECONDARY:
 Ash stone and dust.
@@ -215,11 +218,11 @@ Never generic teal-and-orange cinema grading.
 
 # LIGHTING DESIGN
 
-PRE-DAWN. LOW CONTRAST, COLD.
+FIRST LIGHT. COOL AMBIENT, ONE STRIPE OF LOW SUN.
 
 Primary motivated source:
 
-The pre-dawn sky: soft, cold, even light from above and behind the camera, no direct sun.
+The sky before sunrise: soft, cool, even light from above and behind the camera; only the top edge of the terrace wall above the stair catches the first hard, low, warm sun.
 
 Secondary motivated source:
 
@@ -245,13 +248,13 @@ No glossy commercial lighting.
 # CAMERA / OPTICAL LANGUAGE
 
 CAMERA:
-ARRI Alexa look
+large-format 65 mm film look
 
 ASPECT RATIO:
 2.39:1
 
 LENS CHARACTER:
-35 mm spherical prime, deep focus, clean modern rendering
+35 mm spherical prime, deep focus, fine natural film grain
 
 Maintain:
 
@@ -260,7 +263,7 @@ Maintain:
 - dimensional space through haze
 - smooth highlight roll-off
 - natural textures
-- fine even grain
+- fine natural film grain
 - no flare, no bloom
 
 The environment should look like a frame from CROWNFALL: KING OF KINGS, not a location catalogue.
@@ -286,7 +289,7 @@ Do not use an extreme cinematic angle that hides geography. No aerial view.
 
 Atmosphere:
 
-Cold dry air before dawn; fine dust hanging, grit drifting down from the terrace wall above the stair; a thin haze the colour of the sky.
+Cold dry air at first light; fine dust hanging, grit drifting down from the terrace wall above the stair; a thin haze the colour of the sky, thicker toward the top of the stair.
 
 Atmosphere must emerge from physical conditions, not digital effects.
 
@@ -332,6 +335,10 @@ Future generations should be able to reproduce this exact location.
 Avoid:
 
 - people, soldiers, crowds
+- text, letters, watermark, signature, logo, border
+- red or crimson cloth, carpets
+- grass, bushes, trees, any vegetation
+- a medieval European castle look
 - flags and banners other than the furled green signal flag
 - emblems, crests or letters on the flag
 - a green lantern or green light

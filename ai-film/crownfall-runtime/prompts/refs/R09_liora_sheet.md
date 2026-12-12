@@ -3,7 +3,7 @@
 The author's character-sheet template (`.claude/skills/cines-engine/assets/ai-film/character-sheet.md`), used verbatim as the template asks, with R02 attached as the uploaded reference. It gives the front body with the head omitted, the rear body scale-locked to it, and a three-quarter face. It is Liora's continuity reference: @Image 2 in Beat 1 and @Image 3 in Beat 2.
 
 Choices of mine, for the author to overrule:
-- **Made after R02 is approved,** with that picture attached.
+- **Made after the second-pass R02 is approved,** with that picture attached.
 - **The rear view matters:** Beat 2 shots 1 and 3 see her from behind, the hood down on her shoulders.
 
 ## References, in this order (1)
@@ -12,7 +12,7 @@ Choices of mine, for the author to overrule:
 
 ## Settings
 
-- Higgsfield `gpt_image_2_6`, quality high, 2k, aspect 16:9, one image, with R02 as the image reference. Quoted at 2 credits.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 16:9, thinking level high, png, one image, with the second-pass R02 as the image reference. Quoted at 0.75 credits (12 December). Changed from `gpt_image_2_6` on the author's word: Nano Banana 3 for every reference.
 
 ## What to look for when it comes back
 
