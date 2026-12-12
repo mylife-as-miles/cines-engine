@@ -83,7 +83,7 @@ Choices of mine, for the author to overrule:
   - On fal's API the extend mode takes only videos as references. If Weave's does the same, Images 2–6 are dropped, and the man's identity then comes from beat 1 itself.
   - The original 45 s is billed as well as the new 45 s (that is fal's rule; check Weave's quote).
   - Tell me, and I rewrite the prompt for it.
-- **Prompt length:** 14,766 characters. HappyWan takes up to 25,000. If Weave's node refuses it or cuts it short, tell me its limit.
+- **Prompt length:** 14,995 characters. HappyWan takes up to 25,000. If Weave's node refuses it or cuts it short, tell me its limit.
 - **Afterwards, here, at no cost:**
   - intake: a contact sheet and the seven cut points;
   - the ink pass on 0–14 s: pure black and white, holds and bursts;
@@ -141,7 +141,7 @@ Northman and Green Knight frames: `design/REFERENCES_DIRECTION.md`.
 
 ## SISYPHUS — BEAT 2 · THE FALL AND THE RETURN · SHOTS 07–13
 
-References: @Image 1 — opening drawing: THE DRAWN PUSH (the last frame of beat 1) · @Image 2 — character sheet: SISYPHUS · @Image 3 — prop: THE BOULDER · @Image 4 — environment: THE MOUNTAIN · @Image 5 — model sheet: SISYPHUS, THE STONE AND THE SLOPE IN BRUSH INK · @Image 6 — the film's first frame: THE CLAY BALL (composition only)
+References: @Image 1 — opening drawing: THE DRAWN PUSH · @Image 2 — character: SISYPHUS · @Image 3 — prop: THE BOULDER · @Image 4 — environment: THE MOUNTAIN · @Image 5 — ink model sheet · @Image 6 — the film's first frame: THE CLAY BALL (composition only)
 
 Reference-to-video · 45 s · 7 shots (2 drawn in black brush ink, then 5 live action) · 16:9
 
@@ -149,30 +149,30 @@ Reference-to-video · 45 s · 7 shots (2 drawn in black brush ink, then 5 live a
 
 ## SCENE INTENT
 
-A 45-second sequence from a silent art film: a man pushing a huge stone up a barren mountain, already drawn in black brush ink, is crushed by its weight until the drawing breaks down to a few strokes; the stone falls back, and on its impact the film cuts to real live action. The stone rolls away, the man stands with empty hands, walks back down, and sets himself against the stone again where it all began. By the last frame the audience knows he will push again, and that he knows it too.
+A 45-second sequence from a silent art film: a man pushing a huge stone up a mountain, drawn in black brush ink, is crushed until the drawing breaks into a few strokes; the stone falls back, and on its impact the film cuts to live action. The stone rolls away; he stands with empty hands, walks back down, and sets himself against the stone again where it began. By the last frame the audience knows he will push again, and that he knows it.
 
 ---
 
 ## GLOBAL LOCKS
 
-**Character identity** — SISYPHUS exactly as @Image 2: a weathered man of about forty, short tight dark curls damp at the temples, a short dense dark beard with a few grey hairs, deep-set dark brown eyes under a heavy brow with a deep vertical crease, a straight strong nose, sun-darkened olive skin with dust in its creases, a lean ropy labourer's build, calloused palms grey with stone dust, bare feet. In the drawn shots he is the drawn man of @Image 5: the brow one heavy black stroke, the nose one line, the beard a solid black shape, the knot a small black loop at the hip.
-**Wardrobe override** — none: only the knee-length rough-woven charcoal-brown wool waist wrap, frayed at the hem, knotted once at his left hip; nothing else on him. Facing right we see his right side and the knot is on the far side; walking left we see his left side and the knot faces the camera; from behind, the knot is at the left of his waist.
+**Character identity** — SISYPHUS exactly as @Image 2: a weathered man of about forty, short dark curls, a short dense beard, deep-set eyes under a heavy creased brow, sun-darkened olive skin, a lean ropy labourer's build, calloused palms grey with dust, bare feet. Drawn, he is the man of @Image 5: the brow one heavy stroke, the beard a solid black shape, the knot a small black loop.
+**Wardrobe override** — none: only the knee-length charcoal-brown wool waist wrap, knotted at his left hip. Facing right we see his right side, the knot on the far side; walking left we see his left side, the knot toward the camera; from behind, the knot is at the left of his waist.
 
-**Location / environment continuity** — THE MOUNTAIN exactly as @Image 4: one barren ash-grey mountain of broken scree, bedrock slabs and compacted pale dust; one worn track from the foot of the slope up to a narrow ridge; in side views the slope rises at about 25 degrees from lower left to upper right, so uphill is always right and the valley and the way down always left; a faint flat grey range far below in the haze in the widest shot. No plants, ruins, roads, animals or other people. The foot of the slope, where the climb began, is near-level pale dust under pale haze, as empty and pale as @Image 6.
+**Location / environment continuity** — THE MOUNTAIN exactly as @Image 4: barren ash-grey scree, bedrock and compacted pale dust; one worn track up to a narrow ridge; in side views the slope rises about 25 degrees from lower left to upper right, so uphill is always right and the way down always left. No plants, ruins, animals or other people. The foot of the slope, where the climb began, is near-level pale dust under pale haze, as empty as @Image 6.
 
-**Props and temporal state** — THE BOULDER exactly as @Image 3: about two metres across, its top a head above him, slightly wider than tall, a soft flat at its base, a shallow dent on its upper right; weathered fine-grained rust-red sandstone, clay red where lit and rust in shade, small pits, hairline cracks, pale dust in its hollows. It is the clay ball of @Image 6 become real stone: never clay, never smooth, never another colour. Drawn, it is the same silhouette as pure white paper held by one closed, heavy black ring. It falls in shots 2–3 and rests again at the foot of the slope in shots 6–7.
+**Props and temporal state** — THE BOULDER exactly as @Image 3: about two metres across, a head taller than him, a soft flat at its base, a shallow dent on its upper right; weathered rust-red sandstone, clay red where lit, rust in shade, pale dust in its pits. It is the clay ball of @Image 6 become real stone, never clay. Drawn, it is the same silhouette as white paper held by one heavy black ring.
 
-**Drawn style (shots 1–2 only)** — black brush ink on pure white paper, as @Image 5 and @Image 1: single confident strokes, heavy where weight concentrates, thin and trembling where the body gives, dry-brush breaks at the end of fast strokes; held drawings under load, then short bursts on ones. No grey, wash, hatching, tone, colour or paper texture; flat 2D drawing, not 3D, not CG, not photoreal.
+**Drawn style (shots 1–2 only)** — black brush ink on pure white paper, as @Image 5: single strokes, heavy where weight concentrates, thin and trembling where the body gives, dry-brush breaks; held drawings, then bursts on ones. No grey, wash, tone, colour or paper texture; flat 2D, not 3D, not photoreal.
 
 ---
 
 ## MOVIE COLOR
 
-Live action: Obsidian (#111211), Slate (#494E4B), Ash (#797B76) and Dust (#B9AA91) for the mountain; the stone's Clay (#B86A51) and Rust (#9C4C39) are the only warm colour. Muted earth tones, moderate-to-high contrast, deep shadows that keep their detail, warm-neutral blacks, a pale grey-white sky. Never golden hour, never teal-and-orange. Drawn shots: black ink and white paper only.
+Live: Obsidian (#111211), Slate (#494E4B), Ash (#797B76) and Dust (#B9AA91); the stone's Clay (#B86A51) and Rust (#9C4C39) the only warm colour. Muted earth tones, moderate-to-high contrast, deep shadows that keep detail, a pale grey sky. Never golden, never teal-and-orange. Drawn: black and white only.
 
-**Influences, each with its purpose** — the ancient-world realism, gloomy natural light, rugged faces and restrained colour of a modern Norse epic; physical suffering felt close, in skin and breath, from a frontier survival film; the patient, repetitive pacing and indifferent world of a slow black-and-white film about daily routine; painterly mythic framing; and, for the drawing, the brush-ink grammar of a hand-drawn animated short about this myth: weighted contours, a drawing that breathes under load, the stone growing as the man shrinks. Influence is grammar, never imitation of shots, characters or frames.
+**Influences, each with its purpose** — the gloomy ancient-world realism of a modern Norse epic; suffering felt close in skin and breath; the patient pacing of a slow film about routine; for the drawing, brush-ink animation where the stone grows as the man shrinks. Grammar, never imitation.
 
-**Camera package** — the look of an ARRI Alexa 35 with spherical cinema primes · 16:9 · 180-degree shutter, natural motion blur · subtle organic grain · every live shot static or locked off: no handheld, no drone, no orbit, no chase. Soft, motivated light: one even overcast sky, brightest at upper left; soft shadows falling down and to the right; dust, a subtle haze and distant fog; real pores, sweat and dust on skin. No sun.
+**Camera package** — the look of an ARRI Alexa 35 with spherical primes · 180-degree shutter · subtle organic grain · every live shot static: no handheld, drone or chase. One even overcast sky, brightest at upper left; soft shadows down and to the right; dust, subtle haze, distant fog; real pores and sweat. No sun.
 
 ---
 
@@ -184,13 +184,13 @@ SISYPHUS (breath only, no words, ever): a man of about forty breathing through t
 
 ## AUDIO DESIGN
 
-Breath, stone, grit and wind; no music, no speech. Shot 1: faster, irregular breathing, and the stone's low rumble pressing close. Shot 2: stark, close breath and friction with real silence between exertions; a sharp intake as the stone tips; its grinding roll. One heavy stone-on-rock impact carries the cut into live action at 14.0 s; the rumble recedes into the valley and his breathing stops for a beat. Then the last echo fading into wind and one small breath; unhurried bare footsteps and one long exhale; the last two footsteps, the wrap shifting; the long inhale, held. The mountain wind runs continuous under every shot, with no seam at any cut. No whoosh, no transformation sound.
+Breath, stone, grit and wind only. Close, irregular breath and the stone's rumble in the drawing, with silences between exertions; one heavy impact carries the cut into live action at 14.0 s, the rumble receding into the valley; then wind, footsteps and breath. The wind runs continuous under every cut. No music, no speech, no whoosh.
 
 ---
 
 ## FIRST-FRAME ANCHOR
 
-Exactly @Image 1: the drawn push in black brush ink on white paper. The man in side view facing right at the lower left, leaning into the stone, palms flat on its black ring, head low between straight arms, rear leg straight; the stone's white mass up the slope to his right; the slope one rising stroke from lower left to upper right; the ridge a small break in the line at upper right. The beat carries on from this drawing without a jump.
+Exactly @Image 1: the drawn push in black ink on white. The man in side view facing right at the lower left, palms on the stone's black ring, head low, rear leg straight; the stone's white mass up the slope to his right; the slope one rising stroke; the ridge a small break at upper right. The beat carries on from it without a jump.
 
 ---
 
@@ -198,118 +198,118 @@ Exactly @Image 1: the drawn push in black brush ink on white paper. The man in s
 
 ### SHOT 1 — SUBJECTIVE SCALE (drawn)
 **[TIME]** 0.0–7.0 s
-**[LAYOUT]** Held layout on white paper; the slope one rising stroke from the lower left corner to the upper right edge, the ridge a small break in it at the upper right, still beyond reach; the layout never moves.
-**[STAGING]** The man in side view facing right, small at the lower left; the stone up the line to his right, swelling until its white fills about two-thirds of the page while he stays small beneath it; nothing else on the page.
-**[ACTING]** Continuing @Image 1: under the growing stone his torso contracts, stretches and bends; heavy black strokes alternate with thin, trembling contours. Held drawings of 8 to 16 frames under load, then short bursts on ones: a push (0.0–1.5 s); a hold (1.5–2.5 s); his front foot slips back down the line in a burst of short strokes, the knee buckling (2.5–3.5 s); a hold (3.5–4.3 s); he digs in and pushes again, the stone swelling further (4.3–6.0 s); a hold, the ridge still beyond the stone (6.0–7.0 s).
+**[LAYOUT]** Held layout on white paper; the slope one rising stroke from the lower left corner to the upper right edge, the ridge a small break in it, beyond reach; the layout never moves.
+**[STAGING]** The man in side view facing right, small at the lower left; the stone up the line to his right, swelling until its white fills two-thirds of the page; nothing else.
+**[ACTING]** Continuing @Image 1: under the growing stone his torso contracts, stretches and bends; heavy strokes alternate with thin, trembling contours. Holds of 8 to 16 frames, then bursts on ones: a push (0.0–1.5 s); a hold (1.5–2.5 s); his front foot slips back in a burst of short strokes, the knee buckling (2.5–3.5 s); a hold (3.5–4.3 s); he digs in and pushes again, the stone swelling (4.3–6.0 s); a hold (6.0–7.0 s).
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Faster, irregular breathing, a closed-mouth grunt on each push; the stone's low rumble close; the scrape of the slip.
-**[STATE OUT]** The white stone filling two-thirds of the page in its black ring; the man small and bent at its lower left, palms on the ring; the one rising line beneath both.
+**[SFX]** Faster, irregular breathing, a grunt on each push; the stone's low rumble close; the scrape of the slip.
+**[STATE OUT]** The white stone filling two-thirds of the page; the man small and bent at its lower left, palms on its ring; the line beneath both.
 
 ### SHOT 2 — REDUCTION, AND THE FALL (drawn)
 **[TIME]** 7.0–14.0 s
-**[LAYOUT]** Hard cut to a held side-view layout: the man in profile at the lower left, the stone above him up the line, the line rising to the upper right edge. The layout never moves; only the strokes do.
-**[STAGING]** Detail goes in order: his face by 8.5 s, the lines inside his body and the wrap by 9.5 s, every mark of landscape but the one rising line by 10.0 s. What remains: the stone as an enormous white shape held by a heavy black arc; the one rising line; the man as three or four distorted strokes at the arc's lower left (the back, the arms, the straight rear leg, the dug-in foot), his contact point on the arc and his push up and to the right always kept.
-**[ACTING]** With each effort his silhouette collapses into scattered strokes, then reforms, fewer each time (7.0–10.0 s). His arm-stroke stretches up the arc toward the lip of the climb (10.0–11.0 s). The stone hesitates: one held drawing (11.0–11.6 s). It tips back toward him; his stroke-hands open and fall from the arc (11.6–12.0 s). The arc rolls left, down the line, on ones, accelerating, at the same size; his strokes stay above and to the right, arms still raised (12.0–13.9 s). On the last drawing the arc's lowest point strikes the line, low and to the left (14.0 s).
+**[LAYOUT]** Hard cut to a held side-view layout: the man in profile at the lower left, the stone above him up the line. Only the strokes move.
+**[STAGING]** Detail goes in order: his face by 8.5 s, the lines inside his body by 9.5 s, all landscape but the rising line by 10.0 s. What remains: the stone as an enormous white shape held by a heavy black arc; the one line; the man as three or four distorted strokes at the arc's lower left, his contact point on the arc and his push up and right always kept.
+**[ACTING]** With each effort his silhouette collapses into scattered strokes, then reforms, fewer each time (7.0–10.0 s). His arm-stroke stretches up the arc toward the lip (10.0–11.0 s). The stone hesitates: one held drawing (11.0–11.6 s). It tips back; his stroke-hands open and fall away (11.6–12.0 s). The arc rolls left down the line on ones, accelerating, the same size; his strokes stay above and right, arms raised (12.0–13.9 s). On the last drawing it strikes the line, low on the left (14.0 s).
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Close breath and friction with true silence between exertions; silence in the hesitation; a sharp intake as it tips; the grinding roll; the impact begins on the last drawing.
-**[STATE OUT]** The white mass in its black arc striking the line low on the left, rolling left; his few strokes above and to the right, arms open, empty.
+**[SFX]** Close breath and friction, true silence between exertions and in the hesitation; a sharp intake as it tips; the grinding roll; the impact on the last drawing.
+**[STATE OUT]** The white mass striking the line low on the left, rolling left; his strokes above and right, arms open, empty.
 
 ### SHOT 3 — THE FALL, REAL
 **[TIME]** 14.0–20.0 s
-**[CAM]** Hard cut on the impact, from drawing to live action. Wide, 35 mm, low on the slope, static; the camera never follows the stone.
-**[BLOCK]** The real boulder at exactly the place and size in the frame where the drawn stone struck the line, moving the same way, left and down; the slope rising to the upper right; the man far up the slope above and to the right, small, bent forward, facing right.
-**[ACT]** The stone strikes the slope moving left and down at the drawing's speed, bounces once, short and low, rolls on, and leaves the frame at the left edge by 16.5 s. Dust lifts at each contact, drifts down and to the right, and settles. The man does not move: bent forward, hands open in the air.
+**[CAM]** Hard cut on the impact, drawing to live action. Wide, 35 mm, low on the slope, static; no following the stone.
+**[BLOCK]** The real boulder at exactly the drawn stone's place and size in the frame, moving left and down; the slope rising to the upper right; the man far up it above and right, small, bent forward, facing right.
+**[ACT]** The stone strikes the slope moving left and down at the drawing's speed, bounces once, short and low, and rolls out of frame left by 16.5 s. Dust lifts at each contact, drifts down and right, and settles. The man does not move: bent forward, hands open in the air.
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** One heavy stone-on-rock impact at 14.0 s; a smaller thud at the bounce; the roll grinding away left and receding into the valley; small stones skittering; his breath stopped; the wind.
-**[STATE OUT]** The slope empty of the stone, dust settling on the track; the man far above and to the right, bent, hands open.
+**[SFX]** One heavy impact at 14.0 s; a smaller thud at the bounce; the roll receding into the valley; small stones skittering; his breath stopped; the wind.
+**[STATE OUT]** The slope empty, dust settling; the man far above and right, bent, hands open.
 
 ### SHOT 4 — STILLNESS
 **[TIME]** 20.0–26.0 s
 **[CAM]** Medium, 50 mm, at waist height from the downhill side, static.
-**[BLOCK]** The upper slope: he stands right of centre on the worn track, facing right, seen from his right side, the ridge close behind him at upper right; the empty slope and the track run down to the left across the left half of the frame.
-**[ACT]** Still bent forward, hands suspended in the air where the stone had been (20.0–21.5 s). Slowly his hands drop to his sides and his back straightens a little (21.5–23.5 s). He turns his head and shoulders away from the camera, over his left shoulder, and looks back down the worn path to the left (23.5–25.0 s). His chest rises, falls, and settles (25.0–26.0 s). He does not shout, kneel or strike the ground.
+**[BLOCK]** The upper slope: he stands right of centre on the track, facing right, seen from his right side, the ridge close behind him; the empty slope runs down to the left across the left half.
+**[ACT]** Still bent forward, hands suspended where the stone had been (20.0–21.5 s). Slowly they drop to his sides; his back straightens a little (21.5–23.5 s). He turns his head away from the camera, over his left shoulder, and looks down the worn path to the left (23.5–25.0 s). His chest rises, falls, settles (25.0–26.0 s). He does not shout, kneel or strike the ground.
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** The last distant echo fading; the wind; one small breath out; quiet.
-**[STATE OUT]** He stands right of centre, arms at his sides, head turned to look down the path to the left; breathing quiet.
+**[SFX]** The last echo fading; the wind; one small breath out; quiet.
+**[STATE OUT]** He stands right of centre, arms down, looking down the path to the left.
 
 ### SHOT 5 — THE WALK BACK
 **[TIME]** 26.0–34.0 s
 **[CAM]** Extreme wide, 24 mm, at eye level from across the slope, locked off; no move.
-**[BLOCK]** The whole mountain: the slope crossing the frame, the horizon at about two-thirds of its height, a faint grey range far below in the haze. He is less than a tenth of the frame's height, walking down the track from right to left. Nothing else moves.
-**[ACT]** He walks down, unhurried, weight back on his heels, seen from his left side with the knot toward the camera (26.0–29.5 s). In the left third he stops (29.5 s), raises his left hand palm up and looks at it (30.0–31.5 s), closes his fingers, opens them (31.5–32.5 s), lowers the hand and walks on to the left without leaving the frame (32.5–34.0 s). No smile, no look at the sky or the camera.
+**[BLOCK]** The whole mountain, the horizon at about two-thirds height, a faint grey range far below in the haze. He is less than a tenth of the frame's height, walking down the track right to left. Nothing else moves.
+**[ACT]** He walks down, unhurried, weight on his heels, seen from his left side, the knot toward the camera (26.0–29.5 s). In the left third he stops (29.5 s), raises his left hand palm up and looks at it (30.0–31.5 s), closes his fingers, opens them (31.5–32.5 s), and walks on to the left, still in frame (32.5–34.0 s). No smile, no look at the sky or camera.
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Distant, unhurried bare footsteps on dust and small stones; the steps stop; one long exhale; the steps resume; long silence in the wind.
-**[STATE OUT]** He walks on down the track in the left third, small, seen from his left side; the slope behind him empty.
+**[SFX]** Distant, unhurried bare footsteps on dust; they stop; one long exhale; they resume; the wind.
+**[STATE OUT]** He walks on down the track in the left third, small; the slope behind him empty.
 
 ### SHOT 6 — THE RETURN
 **[TIME]** 34.0–40.0 s
-**[CAM]** Rear medium-wide, 35 mm, at waist height below the boulder, looking uphill; static.
-**[BLOCK]** The boulder rests at the foot of the slope in the centre of the frame; the worn track runs from it up the mountain to the distant ridge at upper right. He comes in from the right edge, between the camera and the stone, and stops at its downhill face.
-**[ACT]** He walks in from the right without hurry, seen from his left side, the knot toward the camera (34.0–36.5 s). At the stone he turns his back to the camera to face it and the slope, the knot now at the left of his waist (36.5–37.5 s). He sets his right foot, then his left, into two shallow worn hollows in the dust at the stone's base, settling his weight, arms at his sides (37.5–40.0 s).
+**[CAM]** Rear medium-wide, 35 mm, waist height below the boulder, looking uphill; static.
+**[BLOCK]** The boulder rests at the foot of the slope, centre frame; the worn track runs from it up to the distant ridge at upper right. He comes in from the right edge, between camera and stone, and stops at its downhill face.
+**[ACT]** He walks in from the right without hurry, seen from his left side, the knot toward the camera (34.0–36.5 s). At the stone he turns his back to us to face it and the slope, the knot now at the left of his waist (36.5–37.5 s). He sets his right foot, then his left, into two shallow worn hollows at the stone's base, arms at his sides (37.5–40.0 s).
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** His last two bare footsteps, close and distinct as each foot settles; the wrap shifting once; quiet breathing; the wind holding.
+**[SFX]** The last two footsteps, close and distinct; the wrap shifting once; quiet breathing; the wind.
 **[STATE OUT]** His back to us at the stone's downhill face, feet in the hollows, arms down; the track rising beyond the stone to the ridge.
 
 ### SHOT 7 — AGAIN
 **[TIME]** 40.0–45.0 s
-**[CAM]** Hard cut to the composition of @Image 6: about 50 mm, eye level, locked off; the stone exactly where @Image 6 places the clay ball and at its size, a little below centre, on pale dust under pale haze, the background empty. No move.
-**[BLOCK]** The real boulder in the clay ball's place; he stands at its left side as the last shot left him, in full view, facing right, seen from his right side, feet in the hollows, a hand's gap from its flank. Nothing else.
-**[ACT]** His hands come in from the left and settle flat on the stone's left flank at chest height, fingers spread (40.0–41.5 s). He leans in, head lowering between his arms, rear leg straightening (41.5–42.5 s). He breathes in through his nose, long, and holds it (42.5–43.8 s). The pressure builds: back, arms and calves tighten, toes digging into the dust (43.8–45.0 s). The stone does not move.
+**[CAM]** Hard cut to the composition of @Image 6: about 50 mm, eye level, locked off; the stone exactly where and as large as @Image 6's clay ball, a little below centre, on pale dust under pale haze, the background empty.
+**[BLOCK]** The real boulder in the clay ball's place; he stands at its left as the last shot left him, in full view, facing right, seen from his right side, feet in the hollows. Nothing else.
+**[ACT]** His hands come in from the left and settle flat on the stone's left flank at chest height (40.0–41.5 s). He leans in, head low, rear leg straightening (41.5–42.5 s). He breathes in through his nose, long, and holds it (42.5–43.8 s). Back, arms and calves tighten, toes digging in (43.8–45.0 s). The stone does not move.
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Palms settling on stone; the long inhale, held; skin straining on stone; grit under his toes; the thin wind.
-**[STATE OUT]** He leans into the stone, palms flat on its flank, breath held, every muscle tight; the stone unmoved in @Image 6's place.
+**[SFX]** Palms on stone; the long inhale, held; grit under his toes; wind.
+**[STATE OUT]** He leans into the stone, palms flat, breath held, every muscle tight; the stone unmoved.
 
 ---
 
 ## PERFORMANCE ARC
 
-SISYPHUS: crushed to a few strokes but still pushing → the grip opening as the stone goes → stillness, no outcry → one look down the path → the walk down, one look at his palm → setting his feet at the stone without hurry → the breath drawn in again. No smile, no revelation, no despair played.
+SISYPHUS: crushed to a few strokes, still pushing → the grip opening → stillness, no outcry → the walk down, one look at his palm → setting his feet at the stone without hurry → the breath drawn in again. No smile, no despair played.
 
 ---
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
 
-The drawing breaks before he does; on the fall the film snaps back to the real world, and the real world is unchanged. The walk back answers the climb: the same mountain, the opposite direction, the man far smaller, the stone gone. The last shot is the first frame again, the clay now real stone and the man at it: the end is the beginning.
+The drawing breaks before he does; on the fall the film snaps back to a real world that is unchanged. The walk back answers the climb. The last shot is the first frame again, the clay now real stone: the end is the beginning.
 
 ---
 
 ## PHYSICS LOCKS
 
-A two-metre sandstone boulder is enormously heavy: one short, low bounce, no flying, spinning or breaking; it rolls only left and down, gaining speed; its size never changes. Dust rises at each contact and falls, drifting right with the wind. Bare feet press into dust with weight and grit shifts under them; the wrap swings with each step and hangs still when he stands; contact shadows under the stone and his feet. In the drawn shots the stone keeps its size and silhouette through the fall.
+The two-metre boulder is enormously heavy: one short, low bounce, no flying or breaking; it rolls only left and down; its size never changes, drawn or real. Dust rises at contact and settles, drifting right. Bare feet press into dust with weight; the wrap swings with each step and hangs still when he stands; contact shadows under stone and feet.
 
 ---
 
 ## AUDIO LOCKS
 
-No words, no music, no whoosh or transformation sound; breath only from him; silence where written; one impact carries the cut to live action; the wind continuous across every cut.
+Breath only from him; no words, music or transformation sound; silence where written; one impact across the cut to live action; the wind continuous.
 
 ---
 
 ## CONTINUITY LOCKS
 
 **[POSITIVE]**
-- Opens exactly on @Image 1; shots 1–2 in black ink on white only, as @Image 5; the medium changes once, on the impact at 14.0 s; the same man as @Image 2, the same boulder as @Image 3, the same mountain as @Image 4 in every live shot; uphill always right, the fall and the walk back going left; the knot at his left hip; overcast light brightest at upper left, soft shadows down and to the right; the last shot in @Image 6's composition, in real stone.
+- Opens exactly on @Image 1; shots 1–2 black ink on white, as @Image 5; the medium changes once, on the impact at 14.0 s; in every live shot the man of @Image 2, the boulder of @Image 3, the mountain of @Image 4; uphill right, the fall and the walk back left; the knot at his left hip; light brightest at upper left; the last shot in @Image 6's composition, in real stone.
 
 **[NEGATIVE]**
-- No morphing, dissolves, flashes, glows or portals; no ink lines over live action and no photographic texture in the drawing; no grey wash or colour in the drawn shots; no sun, golden light, lens flare, slow motion or speed lines; no camera chase, handheld, drone or orbit; no second stone, no other people, plants, ruins or animals; he never speaks, shouts, kneels or looks at the camera; no clay look in the last shot; no subtitles, captions, on-screen text, readable words, logos or watermarks; no music.
+- No flashes, glows or portals; no ink lines over live action, no photographic texture in the drawing; no grey or colour in the drawn shots; no sun, lens flare, slow motion or speed lines; no camera chase; no second stone, no other people, plants or animals; he never speaks, shouts, kneels or looks at the camera; no clay look in the last shot.
 
 ---
 
 ## GENERATION PRIORITY ORDER
 
-1. Seven shots joined by hard cuts; drawing turns to live action only on the impact at 14.0 s
-2. The same man, stone and mountain in every live shot; the knot at his left hip; uphill right, the fall and the walk back left
-3. The drawn shots in black ink on white only, carrying on from @Image 1, in holds and bursts
-4. The fall: the stone tipping back and rolling left at the same size, matched across the cut
-5. The last shot in @Image 6's composition, the stone real and unmoved
-6. The overcast light and the colour
-7. Audio: breath, the impact, wind, footsteps; no music, no speech
+1. Seven shots, hard cuts; drawing turns to live action only on the impact at 14.0 s
+2. The same man, stone and mountain in every live shot; the knot; uphill right, falls and walk left
+3. The drawn shots in black ink on white, carrying on from @Image 1, in holds and bursts
+4. The fall matched across the cut: place, size, direction
+5. The last shot in @Image 6's composition, the stone unmoved
+6. Light and colour
+7. Audio: breath, impact, wind, footsteps
 
 ---
 
 ## FINAL STATE
 
-The whole climb undone, he goes back to the stone without hurry and sets himself against it again: the audience feels the weight of the repetition and the quiet of a man who has taken it on.
+The climb undone, he goes back to the stone without hurry and sets himself against it again: the audience feels the weight of repetition and the quiet of a man who has taken it on.
 
 Use hard cuts only between shots, no morphing or dissolves. Keep the man, the stone and the mountain identical in every live shot. No subtitles, no captions, no on-screen text, no readable words, no logos, no watermarks. No music, no speech.
 ```
