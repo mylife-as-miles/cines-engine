@@ -37,6 +37,7 @@ STEPS = [
     ("R12", "prompts/refs/R12_the_war_from_above.md", "still", 0.75),
     ("R14", "prompts/refs/R14_forecourt_at_night.md", "still", 0.75),
     ("TX", "prompts/TX_the-clash.md", "test", 8),
+    ("TX2", "prompts/TX2_witness-experience-understand.md", "test", 21),
     ("B1", "prompts/B1_the-war.md", "beat", 90),
     ("B2", "prompts/B2_the-fleet.md", "beat", 90),
 ]
@@ -180,7 +181,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 </ul>
 
 <h2 class="sec">Now: Monumental Mythological Realism</h2>
-<p class="lede">Both beats are written and waiting for your go: Beat 1, the war at night, and Beat 2, the fleet at dawn. Each is one 45 s HappyWan generation with eight stills as guides, quoted at 90 credits at 720p or 45 at 480p. Your notes on the night test are in both: the war is seen from above, then from among the soldiers, then in held wides, and it ends on his hand. Nothing is generated until you say go.</p>
+<p class="lede"><b>A second test is up for your go first,</b> as you asked: the five-shot progression from your notes, 21 seconds at night on HappyWan at 480p, quoted at 21 credits. It goes from the war seen from above, down an angled aerial, to ground level among the soldiers, to a held wide of what the battle left, and ends on Cael's trembling hand. It also shows whether HappyWan keeps several shots with hard cuts in one take, and several stills as guides, which both beats depend on. After it come the two beats: Beat 1, the war at night, and Beat 2, the fleet at dawn, each one 45 s generation with eight stills as guides, quoted at 90 credits at 720p or 45 at 480p. A 3D previs and an animated storyboard of the whole cut are being built for you to judge before the beats; they are free. Nothing is generated until you say go.</p>
 <div class="decide">
 <div class="q"><h3>The look, in one line</h3>
 <p>Scale for power, composition for order, colour for meaning. Five colours, and the environment desaturated. Crimson is Aethelgard's and green is Solforiz's, and they are the only saturated colours. Skin is slightly bronze, and highlights are warm against cool shadows. It is shot as if on 65 mm film, with grain and soft highlights, not digital sharpness.</p>
@@ -363,7 +364,7 @@ def main():
         if pkg is None:
             pkg = {"code": code, "kind": kind, "title": rel.split("/")[-1], "refs": [], "settings": [],
                    "look": [], "prompt": "", "chars": 0}
-        pkg["title"] = re.sub(r"^.*?·\s*(?:R\d\d|TX|B\d)\s*·\s*", "", pkg["title"])
+        pkg["title"] = re.sub(r"^.*?·\s*(?:R\d\d|TX\d?|B\d)\s*·\s*", "", pkg["title"])
         pkg["title"] = re.split(r"\s*·\s*beat\b", pkg["title"], flags=re.I)[0]
         pkg["credits"] = credits
         doc = (ROOT / rel).read_text() if (ROOT / rel).exists() else ""
