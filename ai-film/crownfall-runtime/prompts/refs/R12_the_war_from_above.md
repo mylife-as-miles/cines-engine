@@ -11,7 +11,7 @@ Choices of mine, for the author to overrule:
 
 ## References, in this order
 
-1. R10, the soldiers of Solforiz (made first, when the author says go): Solforiz's uniform, sashes, banners and weapons only
+1. R10, the soldiers of Solforiz, first pass (Higgsfield job e92bc447): Solforiz's uniform, sashes, banners and weapons only
 2. R04, the captain and the standard-bearer, third pass (Higgsfield job 733c0b1d): Aethelgard's uniform only
 3. The first frame of the reel the author sent on 12 December (Higgsfield upload 5d7c4565-84fa-488d-ac45-4d61bda4d191): light, colour, haze and photographic finish only
 
@@ -46,4 +46,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no guns, ri
 
 ## Take log
 
-- First pass:
+- First pass, 12 December: `nano_banana_3`, job f72ae007, with R10 (job e92bc447), R04 and the reel's first frame (the author's go). From high above at night: Aethelgard's dense blocks of shields and spears at the lower left and along the bottom, the bolt-throwers at the lower-left corner firing burning bolts, Solforiz pouring from the broken gate under green banners at the right, the fronts meeting at the centre on cracked, wet black glass, glowing arcs falling from the terraces and bursting into sparks, fires and smoke. Thousands of men, not toy figures. Short of it: the camera looks down nearer forty degrees than sixty; the open lane between the armies is not a clear narrowing diagonal; the gate and its walls are coursed blocks, castle-like; the bolt-throwers stand on wooden spoked wheels.

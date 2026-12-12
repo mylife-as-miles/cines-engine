@@ -51,4 +51,4 @@ No text, no letters, no markings, no emblems, no flags, no watermark, no signatu
 
 ## Take log
 
-- First pass:
+- First pass, 12 December: `nano_banana_3`, job dcec23b2 (the author's go). The first ship as designed, nearest at the upper left; dozens of ships behind it in layered haze to the horizon, the end of the fleet never seen; the blue hour with a pale band low at the left and no sun; the tiny army on the black glass plain looking up; smoke from the ruins. Not a toy. Short of it: the silver ships came out as classic silver airships with envelopes rather than rounded hulls ringed with hoops, and the violet under their keels is faint; the gate towers at the left look like Gothic church ruins again.

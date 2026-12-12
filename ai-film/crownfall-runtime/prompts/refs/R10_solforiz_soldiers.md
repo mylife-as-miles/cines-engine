@@ -43,4 +43,4 @@ No faces, no skin, no text, no letters, no watermark, no signature, no logo, no 
 
 ## Take log
 
-- First pass:
+- First pass, 12 December: `nano_banana_3`, job e92bc447 (the author's go). Three men at night, the moon from the left and a fire's warm light from the right; plated iron hoods and respirators with round dark eyepieces, no faces; ash and umber coats with wraps, rusted plate, the green sash on every man; a spear, a green banner, a curved blade and a tall riveted shield. Short of it: the respirators read as old gas masks; the spear blade is steel rather than black glass; the banner is short and hangs from a crossbar; their hands are bare. Kept, and used for R12.

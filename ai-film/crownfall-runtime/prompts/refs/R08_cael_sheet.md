@@ -54,4 +54,4 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 ## Take log
 
-- t1:
+- t1, 12 December: `nano_banana_3`, job 8410cb84, from the third-pass R01 (the author's go). The same man as R01, compared side by side: the hair, the beard, the cut on the nose, the eyes. Greatcoat, black plates, the respirator hung on the chest, the bandaged right forearm, the same on both full views; panel 1 without the head as asked, panel 2 the back, panel 3 the face. A faint background step at the line between panels 2 and 3 (7.2 at x=1812), as on R09. Kept.

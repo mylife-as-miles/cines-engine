@@ -52,7 +52,12 @@ DONE = {"R01": "Made 12 December on Nano Banana 3 (job aaadeaa3), the new costum
         "R04": "Made 12 December on Nano Banana 3 (job 733c0b1d), the new costumes: both faces held, the banner bound near-black.",
         "R05": "Made 12 December on Nano Banana 3 (job 208efd5b): night, the moon, the iron ring Crown with its refinery, green banners. Short of it: the city is one tiered mound on the plain rather than cut into a mountain.",
         "R07": "Made 12 December on Nano Banana 3 (job bccd400a): the ship as designed, in the blue hour. Short of it: seen almost broadside rather than from below.",
-        "R09": "Made 12 December on Nano Banana 3 (job 889ece51): Liora's sheet, the same woman and costume as R02."}
+        "R06": "Made 12 December on Nano Banana 3 (job b288e51c): the plain arch, the lantern and the bound green flag are right now. Short of it: the two guns are again antique cannon on wooden wheels, and the film now has no guns.",
+        "R08": "Made 12 December on Nano Banana 3 (job 8410cb84): Cael's sheet, the same man and costume as R01.",
+        "R09": "Made 12 December on Nano Banana 3 (job 889ece51): Liora's sheet, the same woman and costume as R02.",
+        "R10": "Made 12 December on Nano Banana 3 (job e92bc447): the pressure-guard, hooded and masked, green sashes, spear, banner, blade and shield. Short of it: the masks read as old gas masks.",
+        "R11": "Made 12 December on Nano Banana 3 (job dcec23b2): the first ship and dozens behind it in the blue hour, the army tiny below. Short of it: the silver ships came out as classic airships, not rounded hulls ringed with hoops.",
+        "R12": "Made 12 December on Nano Banana 3 (job f72ae007): the two armies meeting from above at night, fire arcs and burning bolts, green banners. Short of it: the camera is less steep than asked and the gate is castle-like."}
 
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
@@ -174,7 +179,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 </ul>
 
 <h2 class="sec">Now: the war, the armies and the fleets</h2>
-<p class="lede">You asked where the war is: both armies, the Kwind-09 and Korvenian fleets, how many ships are in the air, and the opening from your two reels, soldiers running under ships blasting, then two armies colliding, then the destruction. Your answers on 12 December: the weapons should be beautiful medieval sci-fi, fire arcs and iron bolts, with no guns; Solforiz's soldiers are a desert pressure-guard; the clash is seen from above; the fleet is two kinds of ship in one; Liora is cut to two shots. Five stills are up for your go, 3.75 credits. The two beats and the test are being rewritten while they are made.</p>
+<p class="lede">You asked where the war is: both armies, the Kwind-09 and Korvenian fleets, how many ships are in the air, and the opening from your two reels, soldiers running under ships blasting, then two armies colliding, then the destruction. Your answers on 12 December: the weapons should be beautiful medieval sci-fi, fire arcs and iron bolts, with no guns; Solforiz's soldiers are a desert pressure-guard; the clash is seen from above; the fleet is two kinds of ship in one; Liora is cut to two shots. The five stills were made on your go (3.75 credits); what each got right, and what it fell short of, is written on it below. The two beats and the test are being rewritten next.</p>
 <div class="decide">
 <div class="q"><h3>The new shape, 90 seconds</h3>
 <p><b>0:00 The war, at night.</b> Aethelgard's infantry in greatcoats charge across the glass plain through haze. Molten glass arcs down from the terraces, and burning bolts streak back from Aethelgard's engines. Solforiz's pressure-guard pours out of the gate under green banners, and the armies collide, seen from above. <b>0:22 Troy burns.</b> The last salvo goes through Cael's open hand. He watches the city burn with its banners, Liora brings the last civilians to the arch, and the upper city falls. <b>0:44 The fleet, in the blue hour.</b> A shadow crosses both armies and the fighting stops. The first ship comes out of the smoke, then the fleets of Kwind-09 and Korvenia, dozens of ships. Liora's mirror brings the violet ward, and Cael's hand shakes. <b>1:16</b> The captain's line, where the music stops, then the banners and the title.</p></div>
