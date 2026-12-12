@@ -43,4 +43,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no emblems,
 ## Take log
 
 - First pass, 12 December: `gpt_image_2_6`, job 826d716c. Both men good on grey.
-- Second pass:
+- Second pass, 12 December: `nano_banana_3`, job edd8aa37, with image 8. The captain upright and grey-haired, the banner bound tight in black cord, two long shadows. The standard-bearer's face (thin, pale, dark tousled hair) reads close to a well-known young actor; raised with the author. The author is happy with the characters.

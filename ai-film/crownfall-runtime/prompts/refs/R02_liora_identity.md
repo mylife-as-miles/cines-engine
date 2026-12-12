@@ -45,4 +45,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no jeweller
 ## Take log
 
 - First pass, 12 December: `gpt_image_2_6`, job 471112ae. Good costume and sash on grey; her skin came out lighter than warm brown.
-- Second pass:
+- Second pass, 12 December: `nano_banana_3`, job be3fb704, with image 8. A new face, warm brown skin with dust; the sash clearly green and the only green; the hood and respirator at her neck. The scar through her eyebrow barely shows, and the light is soft. The author is happy with the characters.

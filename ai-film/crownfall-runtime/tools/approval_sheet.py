@@ -44,6 +44,12 @@ HOLD = {"R08": "Made after the new R01 is approved, with it attached. Its prompt
         "B1": "Being rewritten for the new look once the stills are approved.",
         "B2": "Being rewritten for the new look once the stills are approved."}
 
+# Steps already made and kept: shown, marked made, not counted in what is left to spend.
+DONE = {"R01": "Made 12 December on Nano Banana 3 (job 5e0dfbd2) and kept. The blood is darkened to near-black here, for free.",
+        "R02": "Made 12 December on Nano Banana 3 (job be3fb704) and kept.",
+        "R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept.",
+        "R04": "Made 12 December on Nano Banana 3 (job edd8aa37) and kept. The standard-bearer's face may look like a known actor: yours to call."}
+
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
 SHOTS = [
@@ -53,9 +59,9 @@ SHOTS = [
     ("B1", 4, "His face", 5, "fire", "Close, in profile: firelight moving on his face. Nothing in it moves but the light.", "“Dans l'ombre du roi nous ne sommes plus”"),
     ("B1", 5, "The fall", 8, "fire", "Held wide: a burning tower falls across the retaining wall; terrace after terrace slides down in fire and dust, its green banners with it.", "The build begins"),
     ("B1", 6, "The arch", 5, "slate", "The dust wall rolls in. Liora pulls the boy under the arch; the lantern smashes; she pulls its mirror free.", "The build"),
-    ("B1", 7, "The red dawn", 6, "sky", "The skyline is gone. The sun comes up blood red through the smoke; embers fall like snow. The standard-bearer lifts his bound banner. No one answers.", "The build"),
+    ("B1", 7, "Sunrise", 6, "sky", "The skyline is gone. The sun comes up low through smoke and dust under a dusty ochre sky; embers fall like snow. The standard-bearer lifts his bound banner. No one answers.", "The build"),
     ("B2", 1, "The shadow", 6, "sky", "A vast shadow slides across the army. The captain looks up.", "The peak: “…born in the cinders and rain”"),
-    ("B2", 2, "The fleet", 11, "sky", "Out of the red smoke, the first ship, a monolithic slab of iron and silver plates, larger than the gate towers. Then two more; then a formation filling the sky: the fleet of Kwind-09 and Korvenia.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
+    ("B2", 2, "The fleet", 11, "sky", "Out of the smoke and dust, the first ship, a monolithic slab of iron and silver plates, larger than the gate towers. Then two more; then a formation filling the sky: the fleet of Kwind-09 and Korvenia.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
     ("B2", 3, "The ward", 7, "violet", "The arch gives. Liora throws four mirror flashes at the ship's belly; violet light drops from the keel and the falling stones stop above their heads. Her green sash under the violet.", "“Saurez-vous aimer un miroir fidèle”"),
     ("B2", 4, "The boy", 3, "violet", "The boy points at Cael. Liora lowers his hand and covers her own wrist.", "“…when the both of us fade”"),
     ("B2", 5, "The shaking hand", 5, "sky", "His open hand, half raised, shaking, the bandage soaked near-black. Beyond it, where the Crown stood: the fleet.", "The peak, to the drop"),
@@ -144,6 +150,7 @@ details{margin-top:4px}
 summary{cursor:pointer;font-size:14px;font-weight:500;padding:6px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:12px;margin:6px 0 0;max-height:70vh;overflow:auto}
 .missing{color:var(--soft);font-size:14px;margin-top:8px}
+.made{font-size:14px;margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--green);background:var(--bg)}
 .after ol{padding-left:20px}
 .after li{margin:4px 0}
 .foot{color:var(--soft);font-size:13px}
@@ -162,23 +169,25 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
 
-<h2 class="sec">Now: the reference stills, on Nano Banana 3</h2>
-<p class="lede">Your new direction: Nano Banana 3 for every reference, and the look of your Dogan Ural images and your two videos. I rewrote the seven stills for it. They are on this page, in order, under “The prompts”. Nothing is generated until you say go.</p>
+<h2 class="sec">Now: the three environments again, on your images only</h2>
+<p class="lede">You're happy with the characters. You asked me to stop using the old references, take the first stills and the new environments out of your project, and make the environments again with only your images as references. Your project Runtime Hackathon now holds the four characters only. The city, the forecourt and the ship are rewritten below, under “The prompts” (R05, R06, R07). Nothing is generated until you say go.</p>
 <div class="decide">
-<div class="q"><h3>What I took from your images and videos</h3>
-<p><b>The images:</b> real skin with pores, sweat and grit. A hard, low sun raking across people and stone, with deep shadows that keep their detail. A pale, dusty blue-grey sky. Monumental, plain stone the colour of sand, with tiny figures in vast spaces. Cloth in sand, black and deep crimson, and fine film grain.</p>
-<p><b>The videos:</b> haze in layers on the war plain, huge slab-like ships hanging in the fog, and orange fire inside grey smoke. From the battlefield video, the armies seen from above as blocks.</p></div>
+<div class="q"><h3>Taken out of your project</h3>
+<p>The seven first-pass stills (GPT Image 2.6 and Cinematic Studio), and the second-pass city, forecourt and ship. Ten in all. Higgsfield only takes them out of the project; they stay in your account's generation history, which I can't clear from here. None of them is attached to anything again.</p></div>
+<div class="q"><h3>What changed in the three prompts</h3>
+<p><b>No earlier still is attached.</b> The forecourt's layout (breach left, stair centre, arch right) and the ship's design (three grey envelopes, riveted black iron, silver plates, the violet lens) are now in the words alone.</p>
+<p><b>The city:</b> the last one came back as a crowd of small houses with a cluster of chimneys on top, seen square on and centred from far back, like a model on a table. Now a few vast stone terraces and one heavy iron Crown, from low on the causeway with a fallen block close to the lens, the causeway on a diagonal and the city towering to the top of the frame.</p>
+<p><b>The forecourt:</b> huge smooth blocks like the canyon's, not rough rubble walls, and nothing growing through the breach. <b>The ship:</b> the same sunrise in dust, with a broken plate of black glass close to the lens.</p></div>
 <div class="q"><h3>What I attach, and what I leave out</h3>
-<p><b>Attached, watermark cropped off:</b> your image 8 (the canyon amphitheatre) to every still, for light, sky, colour and finish. Your image 14 (the round hall) goes with the city, for its monumental architecture. Each prompt tells the model to take only the look from them.</p>
-<p><b>Also attached:</b> the first ship sheet, so the ship's design carries over, and the first forecourt still for its layout. The people's first stills are not attached: you chose new faces from the words alone. The city's first still was wrong, so it isn't used.</p>
-<p><b>Left out:</b> the face images (1, 2, 4, 5, 6), because those faces look like real actors and the model could copy them. The pictures with the great worm (9, 12, 15), because that creature belongs to another film. Your two videos, because the war video has the @RJT_VFX watermark on every frame and both show grey 3D layout passes, which the model could copy. What they show is written into the prompts instead. Image 7, the crowd split by a red train, is kept for the army in Beat 2.</p></div>
+<p><b>Attached, watermark cropped off:</b> your image 8 (the canyon amphitheatre) to all three, for light, sky, colour, stone and finish. Your image 14 (the round hall) to the city and the forecourt, for monumental architecture. Each prompt tells the model to take only the look from them.</p>
+<p><b>Left out:</b> the face images (1, 2, 4, 5, 6) and image 10, the figure in the dust storm, because those faces look like real actors and the model could copy them. Image 10 has the closest light to the ship's, so its dust and backlight are written into the ship's prompt instead. The pictures with the great worm (9, 12, 15), because that creature belongs to another film. Your two videos, for their watermark and grey 3D passes. Image 7, the crowd, is kept for the army in Beat 2.</p></div>
 <div class="q"><h3>The settings and the cost</h3>
-<p>Nano Banana 3, 2k, thinking level high, one image each: 0.75 credits a still, 5.25 for the seven. Your balance is 599.58. The two character sheets (R08, R09) follow once the new Cael and Liora are approved, at 0.75 each.</p></div>
+<p>Nano Banana 3, 2k, 21:9, thinking level high, one image each: 0.75 credits a still, 2.25 for the three. Your balance is 594.33.</p></div>
+<div class="q"><h3>The characters: kept</h3>
+<p>Cael, Liora, the boy, and the captain with the standard-bearer stay as made. Cael's blood came back red-brown; I darkened it to near-black on the bandage alone, for free, and that copy goes forward. The standard-bearer's face looks to me close to a well-known young actor. Tell me if you'd like that one face made again.</p></div>
 <div class="q"><h3>The light: decided, both</h3>
-<p>You chose both: stone, cloth, faces and finish come from your images. Beat 1 happens before sunrise, in haze and firelight, like your videos. Beat 2 happens at sunrise, in a hard low sun through dust, under a dusty ochre sky, so the crimson banners at the end are the only red. The people are photographed in that sunrise light. The city and the forecourt are at first light, with the city's fires burning.</p>
+<p>You chose both: stone, cloth, faces and finish come from your images. Beat 1 happens before sunrise, in haze and firelight, like your videos. Beat 2 happens at sunrise, in a hard low sun through dust, under a dusty ochre sky, so the crimson banners at the end are the only red. The city and the forecourt are at first light, with the city's fires burning.</p>
 </div>
-<div class="q"><h3>The faces: decided, new from the words</h3>
-<p>You chose new faces, so R01–R04 attach only your canyon image, for light and finish. Each face is described as the person's own and not like any actor. Liora's and the boy's skin is warm brown, as the bible says, and Cael's blood dries near-black. Costumes and armour are as before.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>
@@ -186,8 +195,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li><b>Troy burning:</b> Cael is never triumphant. He stands still while Solforiz burns beyond his shoulder, then we see his face close, with nothing moving in it but the firelight. Reviews of <i>The Odyssey</i> describe Odysseus watching Troy with that horrified complicity.</li>
 <li><b>Your song as the film's voice:</b> it rises under the picture and isn't cut to the beat. It stops on its own drop at 1:16, the moment the captain speaks.</li>
 <li><b>Scale, haze, machinery, a still camera:</b> every wide has layers of haze. The Crown and the fleet are dark, monolithic iron, and people stay small.</li>
-<li><b>Formations and banners:</b> Solforiz's green banners burn on every terrace. Aethelgard's army stands small at the red dawn with its banners bound, and the film ends as they open down the line.</li>
-<li><b>Burning land, a blood-red sky, a lonely king:</b> the whole city burns, and after the fall the sun comes up red through the smoke.</li>
+<li><b>Formations and banners:</b> Solforiz's green banners burn on every terrace. Aethelgard's army stands small at sunrise with its banners bound, and the film ends as they open down the line.</li>
+<li><b>Burning land, a lonely king:</b> the whole city burns. After the fall the sun comes up low through smoke and dust under a dusty ochre sky, as you chose, so the crimson banners are the only red.</li>
 <li><b>The beauty of destruction:</b> fire blooms inside the dust of the fall. Embers rise, then fall like snow on the survivors.</li>
 <li>No prompt names a film. The last wide is taken from a mound of rubble behind the army, not from the air.</li>
 </ul>
@@ -218,12 +227,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <div class="song" aria-hidden="true"><i style="left:0.78%;width:83.53%"></i><b style="left:27.03%"></b></div>
 <div class="beats" id="beats"></div>
 <div class="ticks"><span style="left:0">0:00</span><span style="left:48.9%">0:44</span><span class="mid" style="left:84.4%">1:16</span><span style="right:0">1:30</span></div>
-<p class="note">The underlined shots are the three hand frames. The thin bar under the strip is your song, from the first salvo to 1:16, with the join marked at 0:24. Each shot is coloured by its key: gun-flash amber, fire, dust slate, Solforiz green, the blood-red sky, ward violet and the crimson banners.</p>
+<p class="note">The underlined shots are the three hand frames. The thin bar under the strip is your song, from the first salvo to 1:16, with the join marked at 0:24. Each shot is coloured by its key: gun-flash amber, fire, dust slate, Solforiz green, the dusty ochre sunrise, ward violet and the crimson banners.</p>
 <div id="shots"></div>
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 599.58, after 14 credits on the first stills. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
+<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 594.33, after 14 credits on the first stills and 5.25 on the second. Steps already made are marked and left out of the total. Everything is filed in your Higgsfield project Runtime Hackathon.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>
@@ -241,7 +250,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <script>
 {
 const {steps: DATA, shots: SHOTS} = JSON.parse(document.getElementById('data').textContent);
-const COL = {slate:'#2B3640', amber:'#9a5a22', fire:'#b4541c', green:'#2A7A50', sky:'#a3301f', violet:'#7C4DF0', red:'#5e0f14', black:'#000'};
+const COL = {slate:'#2B3640', amber:'#9a5a22', fire:'#b4541c', green:'#2A7A50', sky:'#9c7a46', violet:'#7C4DF0', red:'#5e0f14', black:'#000'};
 const HAND = new Set(['B1-1','B2-5','B2-7']);
 function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
 const deadline = Date.UTC(2026, 11, 13, 12, 0, 0);
@@ -275,8 +284,8 @@ const beats = document.getElementById('beats');
 });
 const cost = document.querySelector('#cost tbody'); let total = 0;
 DATA.forEach(p => { const r = el('tr'); r.appendChild(el('td', null, p.code)); r.appendChild(el('td', null, p.title));
-  r.appendChild(el('td', 'n', String(p.credits))); cost.appendChild(r); total += p.credits; });
-const tr = el('tr'); tr.appendChild(el('td')); tr.appendChild(el('td', null, 'One take each')); const tt = el('td', 'n'); tt.appendChild(el('b', null, String(Math.round(total * 100) / 100))); tr.appendChild(tt); cost.appendChild(tr);
+  r.appendChild(el('td', 'n', p.made ? 'made' : String(p.credits))); cost.appendChild(r); if (!p.made) total += p.credits; });
+const tr = el('tr'); tr.appendChild(el('td')); tr.appendChild(el('td', null, 'Still to spend, one take each')); const tt = el('td', 'n'); tt.appendChild(el('b', null, String(Math.round(total * 100) / 100))); tr.appendChild(tt); cost.appendChild(tr);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const KIND = {still:'Reference still', test:'Video test', beat:'Video beat'};
 function list(title, arr, ordered){
@@ -306,10 +315,11 @@ DATA.forEach((p, i) => {
   const tt = el('div'); tt.appendChild(el('h2', null, p.title));
   tt.appendChild(el('div', 'meta', KIND[p.kind] + ' · ' + p.credits + ' credits')); h.appendChild(tt);
   const lab = el('label', 'done'); const cb = document.createElement('input'); cb.type = 'checkbox';
-  cb.checked = store.get('kok-done-' + p.code) === '1'; cb.addEventListener('change', () => store.set('kok-done-' + p.code, cb.checked ? '1' : '0'));
+  cb.checked = p.made ? store.get('kok-done-' + p.code) !== '0' : store.get('kok-done-' + p.code) === '1'; cb.addEventListener('change', () => store.set('kok-done-' + p.code, cb.checked ? '1' : '0'));
   lab.appendChild(cb); lab.appendChild(document.createTextNode('made')); h.appendChild(lab);
   c.appendChild(h);
   if (!p.prompt) { c.appendChild(el('p', 'missing', p.hold || 'This package is still being written.')); steps.appendChild(c); return; }
+  if (p.made) c.appendChild(el('p', 'made', p.made));
   if (p.why) c.appendChild(el('p', 'meta', p.why));
   const cols = el('div', 'cols');
   cols.appendChild(list('References, in this order', p.refs, true));
@@ -343,6 +353,8 @@ def main():
         pkg["why"] = sheet.clean(" ".join(para[0].split())) if para else ""
         if code in HOLD:
             pkg["prompt"], pkg["hold"] = "", HOLD[code]
+        if code in DONE:
+            pkg["made"] = DONE[code]
         data.append(pkg)
     blob = json.dumps({"steps": data, "shots": SHOTS}, ensure_ascii=False).replace("</", "<\\/")
     assert sum(s[3] for s in SHOTS) == 90, sum(s[3] for s in SHOTS)

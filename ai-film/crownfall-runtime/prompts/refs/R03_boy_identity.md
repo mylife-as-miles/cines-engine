@@ -40,4 +40,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no toys, no
 ## Take log
 
 - First pass, 12 December: `gpt_image_2_6`, job 3707b61c. Good mask and clothes on grey; his skin came out lighter than warm brown.
-- Second pass:
+- Second pass, 12 December: `nano_banana_3`, job 0bec4227, with image 8. A new child, the mask large on him, a grey scarf, an umber tunic, the flat desert behind. The author is happy with the characters.

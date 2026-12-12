@@ -2,19 +2,22 @@
 
 The place where the film's first act and its last happen: the foot of the great stair, the signal arch with its storm lantern, the forecourt of broken paving and abandoned cannon, and the gatehouse breach. Used for Beat 1 shots 2–4 and Beat 2 shots 1, 3, 4 and 6. Written on the author's environment-reference template, with its YELLOW locks swapped for this film's bible.
 
-Second pass, 12 December: Nano Banana 3 and the look the author asked for, from their Dogan Ural images (monumental sand-coloured stone, hard low light, a pale dusty sky, film grain). The first still (job 23ac4f25, with its stray greens removed) is attached for its layout only.
+Third pass, 12 December. The author removed every environment still from their project, the first pass and the Nano Banana 3 second pass alike, and asked for them again with only their own images as references. The second pass (job 1329fcee) had the first still attached for its layout and copied its rough rubble walls, a castle look; dry scrub showed through the breach. This pass attaches no earlier still: the layout is in the words, and the stone, light and finish come from the author's Dogan Ural images (monumental sand-coloured stone, a pale dusty sky, film grain).
 
 **This is where the green is.** A Solforiz signal flag in glass green (#2A7A50), furled on a short pole in the arch: the only green in this place. The storm lantern is plain clear glass with a pale amber flame, and it keeps its round mirror reflector, which the four flashes need.
 
 Choices of mine, for the author to overrule:
-- **The first still's layout, rebuilt in the new look:** the breach at frame left, the wide stair in the centre, the arch at frame right with its lantern and flag, two cannon in the forecourt. The stone becomes the monumental, plain, sand-coloured stone of R05; the grass and bushes go.
+- **The same layout, now in words only:** the breach at frame left, the wide stair in the centre, the arch at frame right with its lantern and flag, two cannon in the forecourt. With no earlier still attached, the stone can be the monumental, plain, sand-coloured stone of R05 and of the author's canyon, in huge smooth blocks, not rough rubble; nothing grows through the breach.
+- **A fallen block close to the lens at the lower left,** so the master has something in front of everything, as R05 does.
 - **First light, as R05,** so the two masters match: the sun not yet up, a pale dusty blue-grey sky, the forecourt in cool shadow, only the top of the terrace wall above the stair catching the first low sun.
 - **No people.** The videos bring them.
 
 ## References, in this order
 
-1. The first R06 still, stray greens removed (`out/refs/R06_fixed.png`, from Higgsfield job 23ac4f25-4bed-4fff-a3bc-a1287456aafa): the layout only
-2. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): the stone, the light, the sky, the colour and the finish
+Only the author's own images. No still made earlier is attached.
+
+1. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`, Higgsfield upload 252b0d35-54cd-404c-98fe-77e0e4d9d85c): the stone, the stair cut in the rock, the light, the sky, the colour and the finish
+2. The author's image 14 by Dogan Ural, the round hall with the oculus, watermark cropped off (`nb3/S4_hall.jpg`, Higgsfield upload 2083d490-01ef-4a6a-a13b-d12221c36f81): monumental, plain, brutal architecture and finish only
 
 ## Settings
 
@@ -22,8 +25,8 @@ Choices of mine, for the author to overrule:
 
 ## What to look for when it comes back
 
-- The layout of the first still: breach left, stair centre, arch right, cannon in the forecourt.
-- Monumental, plain, sand-coloured stone; no grass, no bushes, no medieval-castle look.
+- The layout as written: breach left, stair centre, arch right, cannon in the forecourt, a fallen block near the lens at the lower left.
+- Monumental, plain, sand-coloured stone in huge smooth blocks; no rough rubble walls, no grass, no bushes, nothing growing through the breach, no medieval-castle look.
 - The furled signal flag in the arch is clearly green, small, plain, with no emblem or letters, and the only green in the picture. The lantern is clear glass with a small pale amber flame.
 - No people, no text, no watermark.
 
@@ -34,7 +37,7 @@ Choices of mine, for the author to overrule:
 
 ## THE FORECOURT, THE GREAT STAIR AND THE SIGNAL ARCH, FIRST LIGHT
 
-REFERENCE IMAGES: Image 1 is the layout to keep: the gatehouse breach at frame left, the wide stair in the centre, the signal arch at frame right with its lantern and furled flag, the cannon in the forecourt. Rebuild it in the stone, light and finish described here. Image 2 guides the stone, the light, the sky, the colour and the photographic finish only: take no people, no cloth, no red, no carpet and no rings of figures from it.
+REFERENCE IMAGES: Image 1 and Image 2 guide the scale and material of the stone, the light, the sky, the colour and the photographic finish only. Take no people, no cloth, no red, no carpet, no rings of figures and no specific building from them. The layout is as written below.
 
 Create a photorealistic cinematic environment reference image for THE FORECOURT at the foot of THE GREAT STAIR of Solforiz, with THE SIGNAL ARCH, its storm lantern and its furled green signal flag.
 
@@ -76,8 +79,9 @@ Establish clear, believable geography.
 
 Include:
 
-- foreground: the forecourt's broken stone paving, cracked, scattered with rubble and dust
-- left middle distance: the ruined gatehouse, a stone command post with one whole wall gone, the breach facing the stair
+- near foreground at the lower left, close to the lens and cut by the frame's edge: a huge fallen block of sand-coloured stone, in cool shadow
+- foreground: the forecourt's broken stone paving of large fitted slabs, cracked, scattered with rubble and dust
+- left middle distance: the ruined gatehouse, a stone command post with one whole wall gone, the breach facing the stair; through it, far off, only bare sand and black glass under the sky, nothing growing
 - centre and right: the foot of THE GREAT STAIR, about twelve metres wide, its steps cracked and broken, climbing steeply up and out of frame toward the upper city
 - frame right, where the stair meets the forecourt: THE SIGNAL ARCH, a freestanding stone arch about five metres high, thick-legged, weathered
 - hanging under the crown of the arch from an iron bracket: THE STORM LANTERN, tall, iron-framed, with plain clear glass panes and a round polished mirror reflector inside behind the flame, burning a small pale amber flame
@@ -110,7 +114,7 @@ Preserve believable architecture appropriate to:
 Specify:
 
 WALLS:
-Monumental, plain, sand-coloured stone in huge blocks, as if cut from the mountain: the gatehouse's massive flat walls, shot-scarred, one wall fallen into rubble; the sheer terrace walls rising above the stair, many storeys high, with deep square shadowed openings.
+Monumental, plain, sand-coloured stone in huge, smooth, close-fitted blocks, each the size of a cart, as if cut from the mountain, never rough rubble or small stones: the gatehouse's massive flat walls, shot-scarred, one wall fallen into great blocks; the sheer terrace walls rising above the stair, many storeys high, with deep square shadowed openings.
 
 CEILING:
 The sky at first light, the sun not yet up: a pale, dusty blue-grey, seen above the stair, no clouds.
@@ -276,7 +280,7 @@ Create a useful master environment reference.
 
 Prefer:
 
-- a wide view at standing eye level from the middle of the forecourt
+- a wide view at standing eye level from the middle of the forecourt, the fallen block close to the lens at the lower left
 - the stair rising from centre to upper right
 - the arch at frame right, the gatehouse breach at frame left
 - enough open paving in the foreground to understand movement
@@ -338,7 +342,7 @@ Avoid:
 - text, letters, watermark, signature, logo, border
 - red or crimson cloth, carpets
 - grass, bushes, trees, any vegetation
-- a medieval European castle look
+- a medieval European castle look, rough rubble masonry, small stones, crenellations
 - flags and banners other than the furled green signal flag
 - emblems, crests or letters on the flag
 - a green lantern or green light
@@ -355,4 +359,6 @@ Avoid:
 
 ## Take log
 
-- t1:
+- First pass, 12 December: `cinematic_studio_2_5`, job 23ac4f25. The layout became the plan; its stray greens were removed by hand (`R06_fixed.png`). Removed from the author's project at their request; no longer used.
+- Second pass, 12 December: `nano_banana_3`, job 1329fcee, with the first still and image 8. Kept the layout but copied the first still's rough rubble walls; dry scrub through the breach. Removed from the author's project at their request.
+- Third pass:

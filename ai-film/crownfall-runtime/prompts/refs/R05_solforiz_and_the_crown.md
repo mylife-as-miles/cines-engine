@@ -2,20 +2,22 @@
 
 The city as Beat 1 opens on it (full film 2.1): the causeway over the glass plain, the fallen gate, the capital climbing terrace on terrace to the Crown. Used in both beats for every shot of the city and the Crown, and for the fall. Written on the author's environment-reference template, with its YELLOW locks swapped for this film's bible (colour p.4, light p.11, lenses p.12, finish p.18).
 
-Second pass, 12 December: Nano Banana 3 and the look the author asked for, from their Dogan Ural images (monumental stone, sand and black, a pale dusty sky, film grain) and their two war videos (haze in layers, fire inside grey smoke). The first pass on `cinematic_studio_2_5` (job da97cd56) ignored the prompt and is not used.
+Third pass, 12 December. The author removed every environment still from their project, the first pass and the Nano Banana 3 second pass alike, and asked for all three again with only their own images as references. The second-pass city (job 70e68fef) came back as a crowded fantasy citadel of small houses, seen square on and centred from far back, which is the toy-like wide the author has rejected before. This pass keeps the look of their Dogan Ural images (monumental plain stone, sand and black, a pale dusty sky, film grain) and their war videos (haze in layers, fire inside grey smoke), and changes the staging and the city's masses.
 
 Choices of mine, for the author to overrule:
-- **The city is monumental, plain sand-coloured stone, cut into the mountain,** with massive flat walls and deep shadowed openings, after the canyon and the round hall in the author's images. Two of those images are attached for scale, material, light and finish only.
+- **The city is monumental, plain sand-coloured stone, cut into the mountain,** a few vast, simple masses with massive flat walls and deep shadowed openings, after the canyon and the round hall in the author's images; no crowd of small houses. Those two images, and nothing else, are attached, for scale, material, light and finish only.
 - **First light, before the sun is up,** as Beat 1 begins: a pale dusty blue-grey sky like the images', the city in cool shadow, fires already burning in the lower terraces with smoke leaning across the city, as in the author's war video. The fall and the sunrise are made by the video.
 - **No people in it.** The causeway is empty; the videos add the wounded and the army. A figure in the master can be copied into every take.
 - **The green is Solforiz's:** long, plain glass-green cloth banners (#2A7A50), no emblem or letters, down the terrace walls and from the Crown's towers.
-- **The Crown is a monolithic iron machine,** a ring of towers, pipes and armoured shutters on a retaining wall: my reading of "the pressureworks at its summit". Its shutters are open, dark slots.
-- **21:9 at 24 mm,** horizon on the lower third, two-thirds sky, as the bible asks of 2.1.
+- **The Crown is one monolithic iron machine,** a sheer ring wall of riveted black iron with a few broad, squat towers rising from it, pipes and armoured shutters: my reading of "the pressureworks at its summit". Simpler and heavier than the second pass's crowd of chimneys. Its shutters are open, dark slots.
+- **21:9 at 24 mm, from low on the causeway and off its centre line,** with a fallen block of the gate close to the lens at frame left, the causeway as a diagonal, and the city filling the frame's height, so the wide has something in front of everything and reads as vast, not as a model seen from far back.
 
 ## References, in this order
 
-1. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`): the scale of the stone, its colour, the light, the sky and the finish
-2. The author's image 14 by Dogan Ural, the round hall with the oculus, watermark cropped off (`nb3/S4_hall.jpg`): monumental, plain, brutal architecture and finish only
+Only the author's own images. No still made earlier is attached.
+
+1. The author's image 8 by Dogan Ural, the canyon amphitheatre, watermark cropped off (`nb3/S3_canyon.jpg`, Higgsfield upload 252b0d35-54cd-404c-98fe-77e0e4d9d85c): the scale of the stone, its colour, the light, the sky and the finish
+2. The author's image 14 by Dogan Ural, the round hall with the oculus, watermark cropped off (`nb3/S4_hall.jpg`, Higgsfield upload 2083d490-01ef-4a6a-a13b-d12221c36f81): monumental, plain, brutal architecture and finish only
 
 ## Settings
 
@@ -24,6 +26,7 @@ Choices of mine, for the author to overrule:
 ## What to look for when it comes back
 
 - The geography reads in one look: causeway, gate, terraces, stair, the Crown on top.
+- Not a model on a table: the fallen block near the lens, the causeway on a diagonal, the city towering to the top of frame; a few vast stone masses, not a crowd of small houses.
 - Stone the colour of sand in cool shadow; the brightest points are the fires and the Crown's furnace glow.
 - Haze in layers: each plane of the city paler than the one in front; the Crown huge and dark through it.
 - The banners read clearly as green, plain cloth; no other green, no trees, no red cloth.
@@ -62,7 +65,7 @@ TIME PERIOD:
 An invented age of plate armour, heavy iron guns, steam pressureworks and airships. Pre-industrial stone city, industrial iron summit.
 
 SOCIAL / ECONOMIC CHARACTER:
-An old, crowded, proud city at the end of a long war: houses packed on terraces, arcades of guns, every surface worn by siege.
+An old, proud city at the end of a long war: vast terraces of stone, arcades of guns, every surface worn by siege.
 
 OVERALL FEEL:
 Vast, cold, dusty, monumental. A city burning at first light, older than the war.
@@ -79,11 +82,12 @@ Establish clear, believable geography.
 
 Include:
 
-- foreground: a straight causeway of dark fitted stone, wide enough for twenty men abreast, running from the lower edge of frame toward the gate, empty
+- near foreground at frame left, close to the lens and cut by the frame's edge: a huge fallen block of the gate's sand-coloured stone, scorched, in cool shadow
+- foreground: a straight causeway of dark fitted stone, wide enough for twenty men abreast, running in from the lower right corner on a diagonal toward the gate, empty
 - on both sides of the causeway, flat to the horizon: a plain of fused black glass, cracked into broad plates, dull with dust
 - middle distance: the fallen gate, two broken gate towers with the gateway between them collapsed, the gatehouse beside them with one wall gone
 - behind the gate: a forecourt (hidden by the gate) and the foot of a great stone stair climbing straight up into the city
-- the city climbing the mountain behind: terrace on terrace of flat-roofed stone houses, arcades and inner walls, an inner wall with its own shut gate halfway up
+- the city climbing the mountain behind: a few vast terraces of plain stone, one above another, their faces sheer walls many storeys high with arcades cut into them, and an inner wall with its own shut gate halfway up
 - the summit: a great retaining wall of dark stone, and on it THE CROWN
 - sightlines: the causeway leads the eye to the gate, the stair leads it up to the Crown
 - where people would stand: on the causeway, at the gate, on the stair, on the terraces
@@ -135,7 +139,7 @@ BANNERS:
 The Caliphate's banners: long, narrow, plain cloth banners of deep glass green (#2A7A50), without emblem, letters or ornament, hanging straight down the faces of the terrace walls at intervals, and longer ones hanging from the Crown's towers. Small at this distance, but clearly green against the stone and iron, the only colour in the city besides its fires.
 
 THE CROWN:
-At the summit, on the great retaining wall, brutal and monolithic, far larger than any building below it: a ring of tall, sheer pressureworks towers of black iron joined by pipes, gantries and riveted tanks, plumes of thin steam, a faint furnace glow inside. Across its openings hang armoured shutters of overlapping iron plates, all open now, so the openings read as dark slots. The Crown is iron and soot, not gold; a machine, not a palace.
+At the summit, on the great retaining wall, brutal and monolithic, far larger than any building below it: one sheer ring wall of riveted black iron, plain and massive, with a few broad, squat pressureworks towers rising from it, joined by heavy pipes; thin steam, a faint furnace glow inside. Across its openings hang armoured shutters of overlapping iron plates, all open now, so the openings read as dark slots. The Crown is iron and soot, not gold; one machine, not a palace and not a cluster of chimneys.
 
 Architectural details should feel ordinary and regionally credible.
 
@@ -150,7 +154,6 @@ Examples:
 - sand-coloured sandstone and travertine, fine-grained, weathered smooth, in huge blocks
 - fused black glass, cracked and dusty
 - riveted black iron, soot and rust
-- weathered timber shutters on house windows
 - rubble and dust at the gate
 
 Surfaces should contain subtle wear.
@@ -282,10 +285,11 @@ Create a useful master environment reference.
 
 Prefer:
 
-- a wide view at standing eye level from the causeway
-- horizon on the lower third, two-thirds sky
-- the gate small in the middle distance, the city rising behind it to the Crown near the top of frame
-- symmetry along the causeway
+- a wide view from low on the causeway, the camera a little left of its centre line, so the causeway runs in from the lower right corner as a diagonal toward the gate
+- the fallen block close to the lens at frame left, dark and huge, so there is something in front of everything
+- the gate in the middle distance on the left third, the city rising behind and above it, the Crown on the right third near the top of frame
+- horizon on the lower third; the city fills most of the frame's height and towers over the camera
+- depth before symmetry: not square on, not centred, not seen from far back like a model
 
 Do not use an extreme cinematic angle that hides geography. No aerial view.
 
@@ -350,6 +354,8 @@ Avoid:
 - any green other than the banners
 - airships
 - gold domes, palaces, minarets of fantasy cities
+- a crowd of small houses, a fairy-tale citadel, a city seen square on and centred from far away like a model
+- a cluster of chimneys or a refinery on the summit
 - glowing magic
 - oversaturation
 - neon
@@ -362,4 +368,6 @@ Avoid:
 
 ## Take log
 
-- t1:
+- First pass, 12 December: `cinematic_studio_2_5`, job da97cd56. Ignored the prompt. Removed from the author's project at their request.
+- Second pass, 12 December: `nano_banana_3`, job 70e68fef, with images 8 and 14. A crowded citadel of small houses, seen square on and centred from far back. Removed from the author's project at their request.
+- Third pass:

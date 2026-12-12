@@ -47,4 +47,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no crown, n
 ## Take log
 
 - First pass, 12 December: `gpt_image_2_6`, job 004f0876. Good face and armour on grey; the blood came out red-brown.
-- Second pass:
+- Second pass, 12 December: `nano_banana_3`, job 5e0dfbd2, with image 8. A new, weathered face; plain dented plate; the bandage on the right forearm and the cloak on the left shoulder, as written. The blood came back red-brown, not near-black: darkened here for free with a colour mask on the bandage alone (`out/refs/nb3/R01_blood_fixed.png`). The light is softer and more frontal than the hard raking sun asked for. The author is happy with the characters.
