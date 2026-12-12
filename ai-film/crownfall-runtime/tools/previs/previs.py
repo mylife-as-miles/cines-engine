@@ -553,12 +553,19 @@ def place_ship(P, sh, pos, vis=1.0):
     sh["root"].scale = (1, 1, 1) if vis > 0.01 else (0.0001,) * 3
 
 
-def pillar(P, a=0.42):
+def light_col(P, a):
+    """Pale light for Workbench, which has no emission: an object colour far above 1 renders near white whatever the shading."""
+    c = hx(P["light"])
+    return (c[0] * 3.0, c[1] * 3.0, c[2] * 3.0, a)
+
+
+def pillar(P, a=0.22):
     """The ward: a shaft of pale light from the first ship's lens down to the arch."""
     top, bot = FIRST + Vector((0, 0, -4)), Vector((0, ARCH_Y, 0))
     d = top - bot
-    ob = cyl("pillar", 13, d.length, (top + bot) / 2, hx(P["light"], a))
+    ob = cyl("pillar", 13, d.length, (top + bot) / 2, light_col(P, a))
     ob.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    halo = cyl("pillar_halo", 2.6, 1.0, (0, 0, 0), light_col(P, a * 0.32), parent=ob)      # a wider, fainter shaft about the core
     return ob
 
 
@@ -919,10 +926,9 @@ def b1_6(cam, P):
     cty = city(P, burning=True, pale=0.3)
     rng = np.random.default_rng(6)
     fl = flames(P, rng, 110, pale=0.12)
-    cy = -880.0
+    cy = 250.0                                 # far nearer the city than the city still: the Crown stands 18 degrees up
     guns(P, cy + 62, (-34, -26, -18, 18, 26, 34), raise_deg=14)
     cael(P, (0, cy, 0))
-    bt = battle_static(P, seed=3, n=2600, u_half=420, pale=0.2, fires=22)
     sphere("bloom", (128, 12, 128), (0, CY - 6, LV * LH + 150), hx(P["fire2"]))
     sphere("bloom2", (175, 26, 175), (0, CY - 30, LV * LH + 150), hx(P["fire"], 0.8))
     emb = Boxes("embers", np.zeros((22, 3)), (0.016, 0.016, 0.016), hx(P["fire"]))
@@ -930,7 +936,7 @@ def b1_6(cam, P):
     sun(0, -50, 30)
 
     def update(t):
-        aim(cam, (0, cy - 4.6, 1.93), 0, 6.6, 40)
+        aim(cam, (0, cy - 2.6, 1.55), 0, 12.0, 40)          # shoulder height, close behind him, looking up
         cam.data.clip_start = 0.2
         flick(cty, P, t)
         flames_update(fl, t)
@@ -1020,7 +1026,7 @@ def b1_8(cam, P):
     sun(0, -50, 30)
 
     def update(t):
-        aim(cam, (0, -3000, 4.0), 0, 5.2, 40)
+        aim(cam, (0, -5600, 4.0), 0, 6.5, 40)
         k1 = float(smooth(0.0, 2.5, t))            # the Crown tilts, breaks from the summit and slides
         k2 = float(smooth(2.3, 5.0, t))            # the upper terraces go with it
         crown.rotation_euler = (math.pi / 2 - R(78) * k1, R(9) * k1, 0)
@@ -1132,9 +1138,9 @@ def b2_2(cam, P):
 
 
 def b2_3(cam, P):
-    """Low in the forecourt, 28 mm, looking up: the arch below, the keel and its lens above.
-    From the foot of a 35-degree stair the sky starts about 30 degrees up, so a 28 mm frame that holds the keel
-    cannot hold the ground: Liora stands close to the lens (waist up, her back to us), the crouched civilians fall below frame."""
+    """Low in the forecourt, 28 mm, locked off. From the foot of a 35-degree stair the sky starts about 30 degrees up,
+    so a 28 mm frame cannot hold the people at the arch's foot and the keel together. This frame keeps the arch whole,
+    Liora small at its foot, the stones and the shaft of light; the keel is above the top of the frame."""
     cty, fl, pl = dawn_world(P, pale=0.0)
     blk = arch(P)
     rng = np.random.default_rng(23)
@@ -1147,17 +1153,17 @@ def b2_3(cam, P):
         z0 = rng.uniform(10.5, 14.2)
         t0 = 1.2 + 2.3 * j / 7.0 + rng.uniform(-0.15, 0.15)
         ob = box("blk", (s, s * 0.9, s * 0.8), (x, ARCH_Y - 3.6, z0), hx(P["stone2"]), rot=(0, 0, 0))
-        blocks.append((ob, x, z0, t0, rng.uniform(6.6, 9.6), rng.uniform(1.3, 2.3), rng.uniform(-1, 1), rng.uniform(2.0, 7.5)))
-    cpos = (1.5, ARCH_Y - 24.0, 1.35)
-    lp = (cpos[0] + 0.95, cpos[1] + 2.7, 1.0)
+        blocks.append((ob, x, z0, t0, rng.uniform(4.4, 7.2), rng.uniform(1.3, 2.3), rng.uniform(-1, 1), rng.uniform(1.5, 5.5)))
+    cpos = (1.5, ARCH_Y - 38.0, 1.35)
+    lp = (4.2, ARCH_Y - 6.5, 1.0)
     lio = figure("liora", lp, 1.72, hx(P["robe"]), head=hx(P["skin"]))
     stole = box("stole", (0.34, 0.06, 1.7), (0.0, 0.22, 0.95), hx(P["green"]), parent=lio[0], shadow=False)
     stole2 = box("stole2", (0.3, 0.05, 1.25), (0.02, -0.2, 1.02), hx(P["green"]), parent=lio[0], shadow=False)
     arm = box("arm", (0.09, 0.09, 0.75), (-0.2, 0.0, 1.75), hx(P["robe"]), parent=lio[0])
     mirror = cyl("mirror", 0.17, 0.02, (-0.2, 0.02, 2.2), hx(P["silver"]), rot=(R(62), 0, 0), parent=lio[0])
     figure("boy", (lp[0] - 0.5, lp[1] + 0.15, 1.0), 1.2, mix(hx(P["robe"]), hx("#5b4634"), 0.8), head=hx(P["skin"]))
-    for j in range(6):                                        # crouched by the arch (below this frame)
-        cx, cyy = rng.uniform(-6, 6), ARCH_Y - 6 - rng.uniform(0, 4)
+    for j in range(6):                                        # crouched at the arch's foot
+        cx, cyy = (-6.5, -4.6, -2.4, -0.3, 1.9, 6.4)[j] + rng.uniform(-0.4, 0.4), ARCH_Y - 5 - rng.uniform(0, 4)
         box("civ", (0.6, 0.6, 0.95), (cx, cyy, 1.47), mix(hx(P["robe"]), hx("#5b4634"), 0.3 * (j % 3)))
         sphere("civh", 0.13, (cx, cyy - 0.1, 2.05), hx(P["skin"]))
     lens = fl[0]["lens"]
@@ -1167,7 +1173,7 @@ def b2_3(cam, P):
     glints = (0.55, 0.95, 1.35, 1.75)
 
     def update(t):
-        aim(cam, cpos, 0.0, 31.0, 28)
+        aim(cam, cpos, 0.0, 12.0, 28)
         cam.data.clip_start = 0.2
         kc = float(smooth(0.1, 0.9, t))
         crack.scale = (0.3, 0.3, max(0.01, 7.2 * kc))
@@ -1175,8 +1181,10 @@ def b2_3(cam, P):
         crack2.scale = (0.25, 0.3, max(0.01, 4.0 * float(smooth(0.6, 1.3, t))))
         kl = float(smooth(3.5, 4.2, t))                        # the lens brightens, the pillar falls
         lens.color = mix(hx(P["silver"]), hx("#ffffff"), kl)
-        pl.color = hx(P["light"], 0.5 * kl)
-        pl.scale = (13, 13, pl.scale.z) if kl > 0.01 else (0.001, 0.001, pl.scale.z)
+        pl.color = light_col(P, 0.24 * kl)
+        for ch in pl.children:
+            ch.color = light_col(P, 0.08 * kl)
+        pl.scale = (7, 7, pl.scale.z) if kl > 0.01 else (0.001, 0.001, pl.scale.z)
         for ob, x, z0, t0, zs, D, sp, out in blocks:          # they break loose, fall, then slow and stop in the light
             tau = 4.5 - t0
             acc = (z0 - zs) / (0.5 * tau * tau + tau * D / 2)
@@ -1286,8 +1294,8 @@ def b2_7(cam, P):
 def b2_6(cam, P):
     ground(P)
     Boxes("army", army_blocks(), SOLDIER, hx(P["black"]), shadow=False)
-    root, pup = head(P, Vector((0.57, CAEL_Y + 0.25, 1.87)), 0)
-    cp = Vector((-0.2, CAEL_Y - 0.85, 0))
+    root, pup = head(P, Vector((0.5, CAEL_Y + 0.15, 1.87)), 0)
+    cp = Vector((-0.16, CAEL_Y - 0.45, 0))
     blk, skin = hx(P["black"]), hx(P["skin"])
     cr = empty("capt", cp)
     box("k_body", (0.56, 0.34, 1.5), (0, 0, 0.75), blk, parent=cr)
@@ -1306,10 +1314,10 @@ def b2_6(cam, P):
     sun(180, -62, 24)
 
     def update(t):
-        aim(cam, (0.25, CAEL_Y + 1.75, 1.72), 180, -0.3, 50)
+        aim(cam, (0.0, CAEL_Y + 1.75, 1.61), 180, 0.0, 50)
         cam.data.clip_start = 0.2
-        k = float(smooth(0.9, 1.5, t))            # he looks along the ranks, then at his king
-        hdr.rotation_euler = (0, 0, R(-38 * (1 - k) + 16 * k))
+        k = float(smooth(0.9, 1.5, t))            # he looks along the ranks (frame right), then at his king (frame left)
+        hdr.rotation_euler = (0, 0, R(40 * (1 - k) - 46 * k))
     return dict(update=update)
 
 
