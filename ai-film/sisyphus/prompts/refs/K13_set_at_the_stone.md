@@ -28,7 +28,7 @@ Choices of mine, for the author to overrule:
 ## What to look for when it comes back
 
 - **The stone:** its outline, centre and shadow are exactly K01's; I difference them.
-- **His stance:** left of the stone, a small gap between his shoulder and its flank. He faces right, with his right side to camera, his feet set, his hands not touching the stone.
+- **His stance:** left of the stone, a small gap between his shoulder and its flank, his feet in two shallow worn hollows (shot 12's "familiar grooves"). He faces right, with his right side to camera, his feet set, his hands not touching the stone.
 - **Scale:** he is about the stone's height minus a head, so neither of them reads as a toy or a giant.
 - **The ground:** his contact shadow falls down and to the right, like the stone's.
 - **Nothing else** is added to the pale field.
@@ -38,7 +38,7 @@ Choices of mine, for the author to overrule:
 ```text
 Edit this image. Keep the boulder, its exact size, outline, position and shadow, the pale dusty ground and the pale overcast haze exactly as they are; do not move, resize, recrop or re-light anything.
 
-Add one man, exactly as @Image 2, standing on the pale dusty ground immediately to the left of the boulder, close enough that his outstretched hands could touch it, seen exactly side-on and facing right toward the boulder, so we see his right side: a weathered labourer of about forty, short dark curls, short dark beard, deep-set eyes under a heavy brow, sun-darkened olive skin, lean ropy muscle, bare feet set apart on the ground with the rear left leg back and the front right knee slightly bent as in the stance of @Image 3, his arms hanging at his sides, his weight already leaning forward, his eyes on the stone. He wears only the knee-length charcoal-brown wool waist wrap, knotted at his left hip on the far side of his body. His height is the boulder's height minus about a head. A soft contact shadow under his feet falls down and to the right, exactly like the boulder's.
+Add one man, exactly as @Image 2, standing on the pale dusty ground immediately to the left of the boulder, close enough that his outstretched hands could touch it, seen exactly side-on and facing right toward the boulder, so we see his right side: a weathered labourer of about forty, short dark curls, short dark beard, deep-set eyes under a heavy brow, sun-darkened olive skin, lean ropy muscle, bare feet set apart in two shallow foot-shaped hollows worn into the dust, the rear left leg back and the front right knee slightly bent as in the stance of @Image 3, his arms hanging at his sides, his weight already leaning forward, his eyes on the stone. He wears only the knee-length charcoal-brown wool waist wrap, knotted at his left hip on the far side of his body. His height is the boulder's height minus about a head. A soft contact shadow under his feet falls down and to the right, exactly like the boulder's.
 
 Photorealistic, the same soft overcast light from the upper left as the rest of the image. No text, no logos, no other people, no other objects, no plants, no mountain added to the background, no change to the boulder.
 ```

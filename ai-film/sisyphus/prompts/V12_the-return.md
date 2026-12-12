@@ -14,7 +14,7 @@ Choices of mine, for the author to overrule:
 - **His way round the stone:**
   - He comes down the track from the right, a few steps above the stone, walking left, seen from his left side with the knot toward us.
   - He passes **behind** the stone (on its far side), hidden for a moment by its 2 m bulk, and comes out on its left (downhill) side.
-  - There he turns to face right, now showing his right side, and plants his feet in two worn hollows behind it.
+  - There he turns to face right, now showing his right side, and plants his feet in two worn hollows at its left (downhill) side, in full view.
 
   Passing behind keeps his face off the lens and lets the stone hide the turn.
 - **His hands stay at his sides.** They meet the stone only in 13. The last pose is him standing set, feet planted, looking at the stone.
@@ -39,7 +39,7 @@ Choices of mine, for the author to overrule:
 - **Him and the knot:** he matches R03. The knot is at his left hip in both directions: toward us while he walks left, on the far side once he faces right.
 - **The track** leads from the stone up to the ridge, a clear line.
 - **Unhurried:** no run, no stumble, no look into the lens.
-- **His feet:** they settle into the worn hollows behind the stone. His hands are not yet on it.
+- **His feet:** they settle into the worn hollows at the stone's left side, in full view. His hands are not yet on it.
 
 ## Inspiration for this shot (study only, never attached)
 
@@ -60,7 +60,7 @@ Reference-to-video · 8 s · 1 shot · 16:9
 
 ## SCENE INTENT
 
-Sisyphus comes back down to the boulder, which rests at the very place the climb began. Without hurry he walks round it and sets his feet in the two hollows his feet have worn behind it, ready. By the last frame the audience knows exactly what will happen next, and that he knows it too.
+Sisyphus comes back down to the boulder, which rests at the very place the climb began. Without hurry he walks round it and sets his feet in the two hollows his feet have worn at its downhill side, ready. By the last frame the audience knows exactly what will happen next, and that he knows it too.
 
 ---
 
@@ -108,11 +108,11 @@ The boulder at rest on the left third on its level shelf at the foot of the trac
 ### SHOT 1
 **[TIME]** 0.0–8.0 s
 **[CAM]** Medium-wide, 35 mm, low at hip height across the foot of the slope, locked off; no move.
-**[BLOCK]** The boulder motionless on the left third; the track from it to the ridge at the upper right; he comes down the track from the right, passes behind the boulder on its far side, and comes out on its left (downhill) side, where he turns to face right and stands behind it; nobody and nothing else.
-**[ACT]** He walks down the last stretch of the track toward the stone, unhurried, weight on his heels (0.0–2.5 s). He passes behind the boulder, hidden by it for a moment (2.5–3.5 s), and comes out on its left side (3.5–4.5 s). He turns to face the stone and the slope, to the right, and looks at it (4.5–5.5 s). He sets his right foot, then his left, into the two worn hollows behind the stone, shifting his weight into them, knees soft, his hands still at his sides (5.5–8.0 s).
+**[BLOCK]** The boulder motionless on the left third; the track from it to the ridge at the upper right; he comes down the track from the right, passes behind the boulder on its far side, and comes out on its left (downhill) side, where he turns to face right and stands at its left side in full view, a small gap between his shoulder and the stone; nobody and nothing else.
+**[ACT]** He walks down the last stretch of the track toward the stone, unhurried, weight on his heels (0.0–2.5 s). He passes behind the boulder, hidden by it for a moment (2.5–3.5 s), and comes out on its left side (3.5–4.5 s). He turns to face the stone and the slope, to the right, and looks at it (4.5–5.5 s). He sets his right foot, then his left, into the two worn hollows at the stone's left side, shifting his weight into them, knees soft, his hands still at his sides (5.5–8.0 s).
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Bare footsteps on dust and small stones; a pause behind the stone; the last two footsteps close and distinct as each foot settles into its hollow; the wool wrap rustling once; quiet breathing; the wind.
-**[STATE OUT]** He stands behind the stone on its left side, facing right, seen from his right side, feet planted in the hollows, hands at his sides, looking at the stone; the track leading up behind it to the ridge; the stone unmoved.
+**[SFX]** Bare footsteps on dust and small stones; a pause while he passes behind the stone; the last two footsteps close and distinct as each foot settles into its hollow; the wool wrap rustling once; quiet breathing; the wind.
+**[STATE OUT]** He stands at the stone's left (downhill) side in full view, a small gap between his shoulder and its flank, facing right, seen from his right side, feet planted in the hollows, hands at his sides, looking at the stone; the track leading up behind it to the ridge; the stone unmoved.
 
 ---
 
@@ -143,7 +143,7 @@ No words, no music, no added effects without a visible source; footsteps only wh
 ## CONTINUITY LOCKS
 
 **[POSITIVE]**
-- His face, build, wrap and knot exactly as @Image 1; the mountain exactly as @Image 2; the boulder exactly as @Image 3, motionless on the left third; he arrives from the right walking left and ends facing right behind the stone; the knot at his left hip throughout; overcast light brighter at upper left, soft shadows down and to the right.
+- His face, build, wrap and knot exactly as @Image 1; the mountain exactly as @Image 2; the boulder exactly as @Image 3, motionless on the left third; he arrives from the right walking left and ends facing right at the stone's left side, in full view; the knot at his left hip throughout; overcast light brighter at upper left, soft shadows down and to the right.
 
 **[NEGATIVE]**
 - The boulder never moves, rolls, shrinks or changes colour; no hands on the stone yet; no look into the lens; no run or stumble; no second person or second stone; no camera move; no text, captions, logos or watermarks; no sunlight, sunset or lens flare; the knot never at his right hip.
