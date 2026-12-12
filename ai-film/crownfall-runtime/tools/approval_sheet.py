@@ -42,7 +42,7 @@ SHOTS = [
     ("B1", 1, "The city", 6, "slate", "Pre-dawn. The causeway, the fallen gate, the capital climbing through layers of haze to the Crown. Aethelgard's army in ranks, banners bound. The white truce lamp. The city's four-beat pulse."),
     ("B1", 2, "The stair", 7, "green", "Liora brings civilians down the stair, hand raised in the shelter sign, the boy at her coat. The lantern in the arch burns green. A shell; a block tears loose."),
     ("B1", 3, "The hold", 7, "slate", "Hand frame 1. Beyond Cael's open right hand, the block stopped in mid-air above her. Dust falls past it. The hum."),
-    ("B1", 4, "The wrist", 8, "slate", "He takes her wrist. “Look at me. Find your feet.” He pulls her clear; his hand closes; the block comes down where she lay."),
+    ("B1", 4, "The wrist", 8, "slate", "He takes her wrist. “Look at me. Find your feet.” He pulls her clear; his hand closes; the block comes down where she lay. Beyond them the young standard-bearer, leaving the fight, turns back to watch."),
     ("B1", 5, "The order", 8, "white", "At the breach. A shot bursts the truce lamp; every gun opens, fire blooming in the haze. “Bring it down.” The captain: “Brecath thone corune!” (Break the Crown!)"),
     ("B1", 6, "The Crown", 4, "amber", "The salvo: fire blooms on the iron, embers rise. Shutters close over the works plate by plate. The last one stops."),
     ("B1", 7, "The second hold", 4, "amber", "Hand frame 2. His bandaged hand open and shaking against the gun-flash; the stalled shutter beyond."),

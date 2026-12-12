@@ -4,6 +4,8 @@ This is the first of the RUN:TIME cut's two HappyWan generations, built from `de
 
 **Revised 12 December for the author's direction** (monumental scale and haze, formations and banners, an isolated king, the beauty of destruction), with no film named in the prompt: Aethelgard's army drawn up in ranks before the gate in shot 1, bound banners near-black, the wounded walking back between the ranks; haze in layers between the causeway, the gate, the terraces and the Crown; the Crown brutal, monolithic black iron, the city older than anyone alive; fire blooming through haze with drifting embers in shots 5 and 6 (no fireball fills the frame); Cael left alone in frame at the breach when the captain turns away; the influences line rewritten for these principles. Beat 1 keeps no red and no sun: red skies belong to Beat 2. Wording elsewhere was trimmed to stay under 15,000 characters.
 
+**Revised again 12 December, from the review of the screenplay the author sent:** the one beat of the standard-bearer's arc the cut lacked is added. In shot 4 he is seen beyond Cael and Liora, walking away toward the wall; he stops and turns back to watch the rescue. Beat 2 already carries the rest ("We've won.", then the banner). Repeated wording was trimmed to make room.
+
 Choices of mine, for the author to overrule (CUT.md leaves these open):
 - **Where the boy goes, shot 2.** As the block drops, Liora pushes the boy down the last steps toward the arch, then stumbles herself. This keeps him clear of the block and puts him under the arch, where the full film sets him.
 - **Where the truce lamp hangs, shot 5.** It hangs high on the broken gate tower, seen through the breach in the upper right, and its white light falls on the two men's faces. When it bursts, their faces drop into shadow. CUT.md says "far beyond"; the screenplay hangs the lamp "over the gatehouse", so I put it close.
@@ -28,7 +30,7 @@ Choices of mine, for the author to overrule (CUT.md leaves these open):
 - **Cost (quoted 12 December 2026):** 90 credits at 720p; 45 credits at 480p.
 - **Sound:** `generate_audio` on. This gives the voices, the guns, the hum and the pulse.
 - **Candidates:** one.
-- **Prompt length:** 14,996 characters, measured with a script. HappyWan takes up to 25,000.
+- **Prompt length:** 14,976 characters, measured with a script. HappyWan takes up to 25,000.
 - **After the take, free fixes in the edit:**
   - trim to 0–44 s;
   - the subtitle *Break the Crown!* under the captain's line;
@@ -49,28 +51,28 @@ Reference-to-video · 45 s · 7 shots, hard cuts · 21:9 · live action, photogr
 
 ## SCENE INTENT
 
-A 45-second sequence from a war epic. Before dawn, below a besieged capital, a king stops a falling block of stone with an open hand to save a young signal keeper; when the truce lamp is shot out, he orders the city's works destroyed and holds their armour open for his guns with the same hand. By the last frame the audience has seen the hand save and watched it begin to destroy, and fears what it will cost.
+Before dawn, below a besieged capital, a king stops a falling block of stone with an open hand to save a young signal keeper; when the truce lamp is shot out, he orders the city's works destroyed and holds their armour open for his guns with the same hand. By the last frame the audience has seen the hand save and watched it begin to destroy, and fears what it will cost.
 
 ---
 
 ## GLOBAL LOCKS
 
-**Character identity** — CAEL exactly as @Image 1: about forty-five, broad, heavy-shouldered and tall, weathered pale olive skin, short dark hair greying at the temples, a short dark beard, deep-set grey eyes under a heavy brow. LIORA exactly as @Image 2: about twenty, slight, warm brown skin, dark brown eyes, black hair pulled back hard, dust on her face. THE BOY exactly as @Image 3: about six, a respirator a size too big over his nose and mouth, its strap slipping. THE CAPTAIN exactly as @Image 4: about fifty, square and upright, clean-shaven, grey hair cropped short, a hard mouth.
+**Character identity** — CAEL exactly as @Image 1: about forty-five, broad, heavy-shouldered and tall, weathered pale olive skin, short dark hair greying at the temples, a short dark beard, deep-set grey eyes under a heavy brow. LIORA exactly as @Image 2: about twenty, slight, warm brown skin, dark brown eyes, black hair pulled back hard, dust on her face. THE BOY exactly as @Image 3: about six, a respirator a size too big over his nose and mouth, its strap slipping. THE CAPTAIN exactly as @Image 4: about fifty, square and upright, clean-shaven, grey hair cropped short, a hard mouth. THE STANDARD-BEARER exactly as @Image 4: about eighteen, thin, his banner bound in black cord.
 **Wardrobe override** — none: exactly as the pictures. Cael: dented black plate, no colour, crown or emblem; a heavy charcoal wool cloak; his RIGHT forearm bound in grey linen from wrist to elbow, the blood soaked through it near-black, never red. Liora: a plated respirator hood pushed back, a long ash-grey and umber coat to her shins, a satchel across her body. The boy: a dusty umber tunic. The captain: the same black plate kept in better order, no cloak.
 
 **Location / environment continuity** — SOLFORIZ exactly as @Image 5: a dark stone causeway across a plain of fused black glass to a fallen gate between two broken gate towers; beyond it the capital climbs a mountain terrace on terrace in weathered sand-coloured and ash-grey stone, older than anyone alive, thousands of small lamps, up to THE CROWN at the summit: a brutal, monolithic ring of black iron pressureworks towers, pipes and armoured shutters over dark openings, on a great retaining wall. THE FORECOURT exactly as @Image 6: broken paving, abandoned cannon and dust at the foot of the wide, cracked great stair; where stair meets forecourt, a stone signal arch. THE GATEHOUSE: a ruined command post, one wall gone; through the breach, the forecourt and, far above, the Crown.
 
-**Props and temporal state** — THE TRUCE LAMP: one white lamp on an iron arm high on the broken gate tower, lit, the brightest point in the picture until 30 s, then burst and dark. THE LANTERN: a mirrored storm lantern hanging in the arch, its bottle-green glass burning a clear signal green, lit throughout. THE BLOCK: squared sand-coloured stone the size of a cart, from the terrace edge above the stair.
+**Props and temporal state** — THE TRUCE LAMP: one white lamp high on the broken gate tower, the brightest point in the picture until it bursts at 30 s. THE LANTERN: a mirrored storm lantern hanging in the arch, its bottle-green glass burning a clear signal green, lit throughout. THE BLOCK: squared sand-coloured stone the size of a cart, from the terrace edge above the stair.
 
 ---
 
 ## MOVIE COLOR
 
-Pre-dawn slate #2B3640 sky and shadowed stone; ash #8E887D stone, dust and cloth; charcoal #141414 shadows that hold detail. Four accents only, each belonging to one thing: the truce lamp in truce white #F2F4F1; the lantern in signal green, the only green in the picture; gun-flash and fire blooming through haze in furnace amber #E08A3A, with drifting embers; the city's small lamps a dim amber. Cool and desaturated, skin natural. No ochre, no gold, no sunlight, no red anywhere, no teal-and-orange.
+Pre-dawn slate #2B3640 sky and shadowed stone; ash #8E887D stone, dust and cloth; charcoal #141414 shadows that hold detail. Four accents only, each belonging to one thing: the truce lamp in truce white #F2F4F1; the lantern in signal green, the only green in the picture; gun-flash and fire blooming through haze in furnace amber #E08A3A, with drifting embers; the city's small lamps a dim amber. Cool and desaturated, skin natural. No ochre, gold, sun, red or teal-and-orange.
 
-**Influences, each with its purpose** — monumental scale and atmospheric perspective: layered haze, distant forms fading into the sky, oppressive iron machinery, a restrained camera, people dwarfed by what they built; formations and bound banners in a world older than its people; a king isolated by what he does, alone in frame when he commands and holds; the disturbing beauty of destruction: fire blooming through haze, embers drifting, the hit small and far; held, silent frames for dread. Grammar, never imitation.
+**Influences, each with its purpose** — monumental scale and atmospheric perspective: layered haze, distant forms fading into the sky, oppressive iron machinery, a restrained camera, people dwarfed by what they built; formations and bound banners in a world older than its people; a king alone in frame when he commands and holds; the disturbing beauty of destruction: held, silent frames for dread. Grammar, never imitation.
 
-**Camera package** — the look of a large-format digital cinema camera with spherical primes · 21:9 · 24 fps · 180-degree shutter · fine, even grain · deep focus throughout · at the eye level of whoever the shot belongs to; locked off; no zooms. Light only from things we can see: sky, lamps, lantern, gun-flash, fire. No flare, no bloom; highlights clip cleanly.
+**Camera package** — large-format digital cinema, spherical primes · 21:9 · 24 fps · 180-degree shutter · fine, even grain · deep focus throughout · at the eye level of whoever the shot belongs to; locked off; no zooms. Light only from things we can see: sky, lamps, lantern, gun-flash, fire. No flare, no bloom; highlights clip cleanly.
 
 ---
 
@@ -89,7 +91,7 @@ Under everything the city's pulse: a deep mechanical stroke, four even beats, a 
 
 ## FIRST-FRAME ANCHOR
 
-The wide of @Image 5 from the causeway at standing eye level: horizon on the lower third, the capital and the Crown against two-thirds pale slate sky, the truce lamp the brightest point.
+Shot 1's wide, as @Image 5: horizon low, the Crown against pale slate sky, the truce lamp the brightest point.
 
 ---
 
@@ -99,7 +101,7 @@ The wide of @Image 5 from the causeway at standing eye level: horizon on the low
 **[TIME]** 0.0–6.0 s
 **[CAM]** Extreme wide, 24 mm, standing eye height on the causeway, level, locked off; horizon on the lower third.
 **[BLOCK]** The causeway runs from bottom centre to the fallen gate; before the gate, Aethelgard's army in dark ranks either side of it, tiny, bound banners near-black above them; behind, the capital climbs to the Crown at top centre. Haze in layers between causeway, gate, terraces and Crown, each paler, the Crown fading into the sky's colour.
-**[ACT]** The city's thousands of small lamps dim and brighten together in four slow beats. Wounded soldiers walk back toward camera along the causeway between the ranks, tiny, 1 to 3 percent of frame height, one leaning on another. Only haze moves.
+**[ACT]** The city's thousands of small lamps dim and brighten together in four slow beats. Wounded soldiers, tiny, walk back toward camera between the ranks, one leaning on another. Only haze moves.
 **[DIALOGUE] / V.O.** (no dialogue)
 **[SFX]** The four-beat stroke; the mourning horn; wind.
 **[STATE OUT]** The city breathing; the truce lamp steady.
@@ -125,11 +127,11 @@ The wide of @Image 5 from the causeway at standing eye level: horizon on the low
 ### SHOT 4 — THE WRIST
 **[TIME]** 20.0–28.0 s
 **[CAM]** Hard cut. Medium, 50 mm, at Liora's eye level as she lies on the steps, so Cael is seen slightly from below only through her eyes; locked.
-**[BLOCK]** Liora on the lower steps at frame right, the empty step beside her in the block's shadow; Cael comes in from frame left.
-**[ACT]** 20.0–22.0 s: Cael drops to one knee beside her, his right hand still raised and open above them, and takes her wrist with his left hand. 22.0–25.0 s: he looks at her and speaks; her eyes come to his. 25.0–26.5 s: she finds her feet; he pulls her up and clear to the left. 26.5–28.0 s: as they leave frame his raised right hand closes, and the block slams down onto the empty step where she lay, a burst of dust.
+**[BLOCK]** Liora on the lower steps at frame right, the empty step beside her in the block's shadow; Cael comes in from frame left. Beyond them, small and sharp in the forecourt: the young standard-bearer, bound banner on his shoulder, walking toward the wall.
+**[ACT]** 20.0–22.0 s: Cael drops to one knee beside her, his right hand still raised and open above them, and takes her wrist with his left hand. 22.0–25.0 s: he looks at her and speaks; her eyes come to his. Beyond, the standard-bearer stops and turns back to watch. 25.0–26.5 s: she finds her feet; he pulls her up and clear to the left. 26.5–28.0 s: as they leave frame his raised right hand closes, and the block slams down onto the empty step where she lay, a burst of dust.
 **[DIALOGUE] / V.O.** CAEL: "Look at me. Find your feet." — low and quiet, under the hum.
 **[SFX]** The hum; his breath; the hum cuts as the hand closes; the block's impact.
-**[STATE OUT]** Dust settling; the block resting where she lay.
+**[STATE OUT]** Dust settling; the block resting where she lay; the standard-bearer turned back.
 
 ### SHOT 5 — THE ORDER
 **[TIME]** 28.0–36.0 s
@@ -165,6 +167,7 @@ The wide of @Image 5 from the causeway at standing eye level: horizon on the low
 CAEL: spent but steady → saves without thinking, gently → the lamp goes out and the gentleness with it; the order given quietly → he holds the shutter, shaking, bleeding, not stopping.
 LIORA: leading others → frozen under the block → finds her feet at his word, and sees the hand.
 THE CAPTAIN: loyal and appalled in the same breath; he obeys one beat too late.
+THE STANDARD-BEARER: leaving the fight → sees the rescue → turns back, believing.
 
 ---
 
@@ -192,7 +195,7 @@ Lip-sync only to the exact words of the three lines; no other speech or crowd vo
 - Faces, armour, coats and the RIGHT-forearm bandage as the pictures in every shot. Shots 3 and 7 the identical hand frame. Pre-dawn slate light throughout.
 
 **[NEGATIVE]**
-- No aerial or high-angle view; no low heroic angle on Cael; no crown; no red anywhere, the blood near-black; no green but the lantern; no sun or gold; no glowing hand or magic effects; no extra fingers; no shake, zoom or whip pan.
+- No aerial or high-angle view; no low heroic angle on Cael; no crown; no red anywhere, the blood near-black; no green but the lantern; no sun or gold; no glowing hand or magic effects; no extra fingers.
 
 ---
 
@@ -212,7 +215,7 @@ Lip-sync only to the exact words of the three lines; no other speech or crowd vo
 
 Relief turns to dread: the hand that gently gave a girl her life is now holding a city's armour open for the guns, and the audience cannot stop watching it shake.
 
-Use hard cuts only between shots, no morphing or dissolves. Keep every character identical in every shot. No subtitles, no captions, no on-screen text, no readable words, no letters or symbols on props or banners, no logos, no watermarks.
+Use hard cuts only between shots, no morphing or dissolves. Keep every character identical in every shot. No subtitles, on-screen text, letters, symbols, logos or watermarks anywhere.
 ```
 
 ## What to look for when it comes back
@@ -243,6 +246,7 @@ Use hard cuts only between shots, no morphing or dissolves. Keep every character
   - Shot 1: Aethelgard's army in ranks before the gate, tiny, banners bound and near-black; haze in layers, the Crown fading into the sky.
   - Shots 5 and 6: fire blooms through haze with drifting embers, small and far; no fireball fills the frame.
   - Shot 5 ends with Cael alone in frame at the breach.
+- **The standard-bearer (shot 4):** small and sharp beyond Cael and Liora, his banner bound; he stops and turns back to watch. If he is missing, the cut still plays; Beat 2 introduces him.
 - **Throughout:**
   - Pre-dawn slate light, with no sun, gold or teal.
   - No aerials.
