@@ -29,7 +29,7 @@ Why two generations of 45 s: HappyWan cuts between shots inside one generation a
 - **LIORA, a signal keeper of Solforiz.** About twenty. Slight. Warm brown skin, dark brown eyes, black hair pulled back hard, dust on her face. A plated respirator hood (qazrin) worn **pushed back** off her head onto her shoulders. A long coat to her shins in ash grey and umber, long enough for the boy to hold. A worn leather satchel across her body.
 - **THE BOY.** About six. Solforiz. A round-filter respirator a size too big for him, over his nose and mouth, its strap slipping. A dusty umber tunic. He holds Liora's coat.
 - **THE CAPTAIN.** About fifty. Square and upright. The same black plate as Cael, kept in better order; no cloak. Clean-shaven, grey hair cropped short, a hard mouth. Always half a step behind Cael's shoulder.
-- **THE STANDARD-BEARER.** About eighteen, young and thin, lighter black armour. He carries a pole half again his own height, with a banner **bound tight** around it in black cord; the cloth shows **near-black** until he tears the cord, then it opens **blood red**.
+- **THE STANDARD-BEARER.** About eighteen, young and thin, lighter black armour. He carries a pole half again his own height, with a banner **bound tight** around it in black cord; the cloth shows **near-black** until he tears the cord, then it opens **deep crimson** (#8E1B1B), darker than the red sky.
 
 ## The places
 

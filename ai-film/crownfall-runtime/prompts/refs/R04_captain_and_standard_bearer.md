@@ -4,7 +4,7 @@ Two of Aethelgard's men in one still, side by side, so each video can tell them 
 
 Choices of mine, for the author to overrule:
 - **The captain wears Cael's plate kept in better order,** with no cloak, so he never reads as the king.
-- **The banner is bound tight** in black cord, the cloth showing near-black between the turns: it opens blood red only in the last shot. The reference shows it bound.
+- **The banner is bound tight** in black cord, the cloth showing near-black between the turns: it opens deep crimson only in the last shot. The reference shows it bound.
 
 ## References, in this order
 
