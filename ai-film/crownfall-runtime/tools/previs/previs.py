@@ -41,14 +41,14 @@ from shots import FPS, H, SHOTS, W  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 R = math.radians
 
-NIGHT = dict(ground="#34434b", stone="#52646c", stone2="#42535b", black="#0a0c0e", robe="#8b8e84",
-             green="#2f6e58", red="#9a2319", fire="#F4B477", fire2="#ffe1b0", smoke="#526B7D",
+NIGHT = dict(ground="#2a373e", stone="#52646c", stone2="#42535b", black="#07090a", robe="#a6a99e",
+             green="#2f7a60", red="#a3251a", fire="#ff8a22", fire2="#ffc45a", smoke="#526B7D",
              wsmoke="#c4ccd0", ship="#3a4044", silver="#aeb6ba", skin="#6f5e50", dark="#14181b",
-             bandage="#201c1b", glove="#101214", sky_top="#04070a", sky_hor="#1b2932", pave="#3f4f57")
+             bandage="#2a2523", glove="#2c3136", sky_top="#04070a", sky_hor="#1b2932", pave="#3f4f57")
 DAWN = dict(ground="#b7a991", stone="#B6A58A", stone2="#9d8e76", black="#1c1c18", robe="#cdbd9f",
-            green="#2A7A50", red="#9a2319", fire="#F4B477", fire2="#ffe1b0", smoke="#8c9291",
+            green="#2A7A50", red="#a3251a", fire="#ff8a22", fire2="#ffc45a", smoke="#8c9291",
             wsmoke="#e8e8e2", ship="#565b5e", silver="#d6dadc", skin="#a07f60", dark="#2a2824",
-            bandage="#221b18", glove="#161614", sky_top="#75888e", sky_hor="#d5cdba", pave="#c4b79f",
+            bandage="#221b18", glove="#2b2a27", sky_top="#75888e", sky_hor="#d5cdba", pave="#c4b79f",
             light="#f1f4f2")
 
 
@@ -72,7 +72,7 @@ SC = None
 _M = {}
 
 
-def new_scene():
+def new_scene(night=True):
     global SC
     bpy.ops.wm.read_factory_settings(use_empty=True)
     SC = bpy.context.scene
@@ -89,7 +89,8 @@ def new_scene():
     sh.light = "STUDIO"
     sh.color_type = "OBJECT"
     sh.show_specular_highlight = False
-    sh.studiolight_intensity = 1.45
+    sh.studiolight_intensity = 1.45 if night else 1.8
+    sh.use_world_space_lighting = True
     sh.show_shadows = True
     sh.shadow_intensity = 0.55
     sh.show_cavity = True
@@ -226,7 +227,9 @@ def aim(cam, pos, heading, pitch, lens=None, roll=0.0):
 def sun(heading, az_rel, elev):
     """Shadow light, az_rel degrees from the camera's heading (negative is frame left)."""
     a, e = R(heading + az_rel), R(elev)
-    SC.display.light_direction = (math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e))
+    L = Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)))
+    SC.display.light_direction = (L.x, L.z, -L.y)     # Workbench's own axes: (x, z, -y) of the world vector (measured)
+    return L
 
 
 def project(cam, p):
@@ -313,7 +316,7 @@ def city(P, ruin=False, burning=False, pale=0.0, banners=True):
     stair = box("stair", (60, ln, 7), (0, 1450 + math.cos(ang) * ln / 2, math.sin(ang) * ln / 2), mix(hx(P["pave"]), sky, pale),
                 rot=(ang, 0, 0))
     out["stair"] = stair
-    box("causeway", (60, 350, 4), (0, 1275, 2), mix(hx(P["pave"]), sky, pale))
+    box("causeway", (60, 228, 4), (0, 1214, 2), mix(hx(P["pave"]), sky, pale))
     for sx in (-1, 1):
         box("gate", (70, 70, 220), (sx * 110, 1100, 110), mix(hx(P["stone2"]), sky, pale))
     box("forecourt", (170, 100, 1.0), (0, ARCH_Y - 45, 0.5), mix(hx(P["pave"]), sky, pale), shadow=False)
@@ -352,8 +355,8 @@ def city(P, ruin=False, burning=False, pale=0.0, banners=True):
 
 def arch(P, pale=0.0):
     col = mix(hx(P["stone"]), hx(P["sky_hor"]), pale)
-    blk = box("arch", (30, 10, 26), (0, ARCH_Y, 13), col)
-    cut = cyl("archcut", 7.5, 14, (0, ARCH_Y, 6.5), col, rot=(math.pi / 2, 0, 0))
+    blk = box("arch", (18, 6, 15), (0, ARCH_Y, 7.5), col)
+    cut = cyl("archcut", 4.5, 9, (0, ARCH_Y, 3.6), col, rot=(math.pi / 2, 0, 0))
     m = blk.modifiers.new("hole", "BOOLEAN")
     m.object, m.operation = cut, "DIFFERENCE"
     cut.hide_render = True
@@ -409,8 +412,8 @@ def hand(P, wrist, parent=None):
         e = empty("h_fe", (x, 0, 0.10), root)
         box("h_f", (0.0205, 0.021, L), (0, 0, L / 2), skin, parent=e)
         fingers.append(e)
-    te = empty("h_te", (-0.05, 0, 0.022), root)
-    box("h_t", (0.025, 0.024, 0.066), (0, 0, 0.033), skin, parent=te)
+    te = empty("h_te", (-0.043, 0, 0.03), root)
+    box("h_t", (0.026, 0.024, 0.072), (0, 0, 0.036), skin, parent=te)
     return dict(root=root, fingers=fingers, thumb=te, wrist=Vector(wrist))
 
 
@@ -418,7 +421,7 @@ def hand_pose(hd, spread=0.0, curl=0.0, jit=(0, 0, 0), dz=0.0, tilt=0.0):
     hd["root"].location = hd["wrist"] + Vector((jit[0], jit[1], jit[2] + dz))
     hd["root"].rotation_euler = (R(tilt), 0, 0)
     for i, e in enumerate(hd["fingers"]):
-        e.rotation_euler = (R(-112 * curl), R((-15, -5, 4, 14)[i] * spread * (1 - curl)), 0)
+        e.rotation_euler = (R(-87 * curl), R((-15, -5, 4, 14)[i] * spread * (1 - curl)), 0)
     hd["thumb"].rotation_euler = (R(-70 * curl), R(-38 + 50 * curl), 0)
 
 
@@ -428,25 +431,26 @@ class Burst:
     def __init__(self, P, pos, rad, t0, smoke=True, life=1.0):
         self.P, self.pos, self.rad, self.t0, self.life = P, Vector(pos), rad, t0, life
         self.f = sphere("fire", 0.001, pos, hx(P["fire2"]))
-        self.s = sphere("smk", 0.001, pos, hx(P["smoke"], 0.0)) if smoke else None
+        self.s = [sphere("smk", 0.001, pos, hx(P["smoke"], 0.0)) for _ in range(3)] if smoke else None
 
     def update(self, t):
         dt = t - self.t0
         if dt < 0:
             self.f.scale = (0.001,) * 3
-            if self.s:
-                self.s.scale = (0.001,) * 3
+            for o in self.s or []:
+                o.scale = (0.001,) * 3
             return
         r = self.rad * (0.25 + 0.75 * float(smooth(0, 0.22, dt)))
         a = 1.0 - float(smooth(0.35 * self.life, 0.95 * self.life, dt))
         self.f.scale = (r, r, r * 0.9) if a > 0.02 else (0.001,) * 3
         self.f.location = self.pos + Vector((0, 0, r * 0.5))
         self.f.color = mix(hx(self.P["fire2"]), hx(self.P["fire"]), float(smooth(0, 0.5, dt)), a)
-        if self.s:
-            rs = self.rad * (0.7 + 0.55 * dt)
-            self.s.scale = (rs, rs, rs * 1.2)
-            self.s.location = self.pos + Vector((0.8 * dt, 0.5 * dt, rs * 0.8 + 2.5 * dt))
-            self.s.color = hx(self.P["smoke"], 0.5 * float(smooth(0.1, 0.6, dt)) * (1 - 0.5 * float(smooth(2.5, 6, dt))))
+        for j, o in enumerate(self.s or []):
+            rs = self.rad * (0.45 + 0.12 * j + (0.32 + 0.1 * j) * dt)
+            o.scale = (rs * (1.2 - 0.15 * j), rs, rs * (0.9 + 0.2 * j))
+            o.location = self.pos + Vector(((0.9 + j) * dt + (j - 1) * self.rad * 0.5, 0.5 * dt + (1 - j) * self.rad * 0.3,
+                                            rs * 0.7 + (1.5 + 1.6 * j) * dt))
+            o.color = hx(self.P["smoke"], 0.34 * float(smooth(0.1, 0.6, dt)) * (1 - 0.5 * float(smooth(2.5, 6, dt))))
 
 
 def melee(rng, n, u_half, depth, side):
@@ -524,7 +528,7 @@ def ship_b(P, s=1.0):
     return dict(root=root, parts=parts)
 
 
-FIRST = Vector((0.0, CY, 450.0))
+FIRST = Vector((0.0, 1900.0, 450.0))      # the first ship's keel: over the lower terraces and the arch
 
 
 def fleet(P):
@@ -535,7 +539,7 @@ def fleet(P):
         for j, x in enumerate(lst):
             for sx in (-1, 1):
                 sh = ship_b(P, 0.9) if (k % 2 == 0 and j % 2 == 1) else ship_a(P, 0.7)
-                sh.update(rank=k, pos=Vector((sx * x, CY + 1500.0 * k, 450.0 + 800.0 * k)))
+                sh.update(rank=k, pos=Vector((sx * x, FIRST.y + 1500.0 * k, 450.0 + 800.0 * k)))
                 ships.append(sh)
     return ships
 
@@ -553,7 +557,7 @@ def pillar(P, a=0.42):
     """The ward: a shaft of pale light from the first ship's lens down to the arch."""
     top, bot = FIRST + Vector((0, 0, -4)), Vector((0, ARCH_Y, 0))
     d = top - bot
-    ob = cyl("pillar", 24, d.length, (top + bot) / 2, hx(P["light"], a))
+    ob = cyl("pillar", 13, d.length, (top + bot) / 2, hx(P["light"], a))
     ob.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
     return ob
 
@@ -598,9 +602,9 @@ def b1_2(cam, P):
     su = rng.uniform(-250, 250, ns)
     sv = 22.0 + rng.uniform(0, 1, ns) ** 1.25 * 125.0
     spd = rng.uniform(0.75, 1.25, ns)
-    A = Boxes("aeth", uv_world(au, av), SOLDIER, hx(P["black"]))
-    S = Boxes("solf", uv_world(su, sv), SOLDIER, hx(P["robe"]))
-    St = Boxes("stole", uv_world(su, sv), (0.34, 0.5, 1.95), hx(P["green"]))
+    A = Boxes("aeth", uv_world(au, av), (0.8, 0.6, 1.8), hx(P["black"]))
+    S = Boxes("solf", uv_world(su, sv), (0.8, 0.6, 1.8), hx(P["robe"]))
+    St = Boxes("stole", uv_world(su, sv), (0.45, 0.6, 1.95), hx(P["green"]))
     nb = 70
     bi = rng.choice(ns, nb, replace=False)
     B = Boxes("banner", uv_world(su[bi], sv[bi], 4.5), (1.3, 8.0, 0.3), hx(P["green"]))
@@ -610,8 +614,9 @@ def b1_2(cam, P):
     ja, js = rng.normal(0, 1, (len(au), 2)), rng.normal(0, 1, (ns, 2))
     fu = np.arange(-240, 241, 4.0)
     Fl = Boxes("flash", uv_world(fu, np.full(len(fu), -22.0), 1.2), (0.9, 0.9, 0.9), hx(P["fire2"]))
-    puffs = [sphere("puff", 0.001, (0, 0, 0), hx(P["wsmoke"], 0.4)) for _ in range(26)]
-    pu = np.linspace(-235, 235, 26) + rng.uniform(-6, 6, 26)
+    puffs = [sphere("puff", 0.001, (0, 0, 0), hx(P["wsmoke"], 0.3)) for _ in range(40)]
+    pu = np.linspace(-240, 240, 40) + rng.uniform(-7, 7, 40)
+    pr = rng.uniform(0.5, 1.5, 40)
     bursts_def = [(-150, -38, 9, 4.05), (60, -70, 6, 4.35), (-20, -45, 24, 4.75), (170, -30, 8, 5.05),
                   (-95, -95, 11, 5.3), (110, -60, 7, 5.55), (10, -110, 14, 5.75)]
     bursts = [Burst(P, uv_world(np.array([u]), np.array([v]))[0], r, t0, life=1.6) for u, v, r, t0 in bursts_def]
@@ -660,11 +665,11 @@ def b1_2(cam, P):
         for i, p in enumerate(puffs):
             t0 = 0.6 + (pu[i] + 240) / 480.0 * 1.25
             dt = t - t0
-            r = 0.001 if dt < 0 else 2.0 + 2.6 * dt
-            p.scale = (r, r, r * 0.7)
+            r = 0.001 if dt < 0 else (1.2 + 1.3 * min(dt, 3.0)) * pr[i]
+            p.scale = (r * 1.7, r, r * 0.5)
             w = uv_world(np.array([pu[i] + 1.5 * max(dt, 0)]), np.array([-20.0 + 20.0 * a - 1.0 * max(dt, 0)]))[0]
             p.location = (w[0], w[1], 2.5 + 0.8 * max(dt, 0))
-            p.color = hx(P["wsmoke"], 0.42 * (1 - float(smooth(2.0, 5.0, dt))))
+            p.color = hx(P["wsmoke"], 0.3 * (1 - 0.8 * float(smooth(1.5, 4.0, dt))))
         for b in bursts + gfire:
             b.update(t)
         for i, (bu, bv, br, bt0) in enumerate(bursts_def):       # the arcs: slow glowing curves in from the north-east
@@ -704,11 +709,10 @@ def b1_3(cam, P):
         box("flag", (0.2, 6.5, 2.6), (0, 3.4, 7.6), hx(P["green"]), parent=e, shadow=False)
         ban.append((e, 0.4 + 3.6 * i / nb if i % 2 == 0 else 99.0, rng.uniform(0, 6.28)))
     cols = []
-    for (u, v, base_r, rise) in [(-120, -25, 9, 4.0), (40, 18, 12, 3.0), (-260, 5, 14, 3.0), (-30, -70, 7, 5.0), (150, 30, 10, 3.5),
-                                 (-420, -10, 22, 2.0), (-560, 30, 26, 2.0)]:
+    for (u, v, base_r, rise) in [(-95, -30, 5, 4.0), (60, 22, 6, 3.0), (-270, 5, 8, 3.0), (-440, -10, 12, 2.0), (-640, 30, 15, 2.0)]:
         p = uv_world(np.array([u]), np.array([v]))[0]
         for k in range(7):
-            cols.append((sphere("col", 1, (0, 0, 0), hx(P["smoke"], 0.42)), p, base_r, k, rise))
+            cols.append((sphere("col", 1, (0, 0, 0), hx(P["smoke"], 0.24)), p, base_r, k, rise))
     fb = Burst(P, uv_world(np.array([-70.0]), np.array([-8.0]))[0], 15, 1.9, life=1.3)
     fb2 = Burst(P, uv_world(np.array([-210.0]), np.array([20.0]))[0], 9, 0.6, life=1.0)
     c0 = np.array([125.0, 60.0, 95.0])
@@ -716,7 +720,7 @@ def b1_3(cam, P):
 
     def update(t):
         k = float(smooth(0, 4.0, t)) * 0.5 + t / 8.0
-        aim(cam, (c0[0] - 14 * k, c0[1] + 38 * k, c0[2] - 40 * k), -20, -9.5 + 2.0 * k, 28)
+        aim(cam, (c0[0] - 14 * k, c0[1] + 38 * k, c0[2] - 40 * k), -20, -6.5 + 2.5 * k, 28)
         za = np.where((fallA > 0) & (t > fallA * 0.5), 0.45, 1.8)
         pa = uv_world(bt["ua"] + 0.5 * np.sin(t * 2.4 + ja), bt["va"] + 0.5 * np.cos(t * 2.0 + ja))
         bt["A"].set(pa, np.stack([np.full(len(za), 0.55), np.where(za < 1, 1.7, 0.38), za], 1))
@@ -727,9 +731,9 @@ def b1_3(cam, P):
             e.rotation_euler = (R(8 * math.sin(t * 2 + ph)), R(84 * float(smooth(tf, tf + 0.9, t))), ph)
         for ob, p, br, kk, rise in cols:
             z = (kk * br * 1.25 + rise * t * (1 + kk * 0.3))
-            r = br * (0.75 + 0.22 * kk)
-            ob.location = (p[0] + kk * 3.0 + 1.5 * t, p[1] + kk * 1.5, z + br * 0.5)
-            ob.scale = (r, r, r * 1.15)
+            r = br * (0.7 + 0.16 * kk)
+            ob.location = (p[0] + kk * kk * 0.9 + 1.5 * t, p[1] + kk * 1.5, z + br * 0.5)
+            ob.scale = (r, r, r * 1.3)
         fb.update(t)
         fb2.update(t)
     return dict(update=update, veil=0.5)
@@ -834,7 +838,7 @@ def b1_4(cam, P):
         r = 0.001 + 9 * kc
         close_smoke.location = (cs[0], cs[1], 2.0)
         close_smoke.scale = (r * 1.6, r, r)
-        close_smoke.color = hx(P["smoke"], 0.75 * kc)
+        close_smoke.color = hx("#6f8796", 0.62 * kc)
         flick(cty, P, t)
     return dict(update=update)
 
@@ -897,10 +901,10 @@ def b1_5(cam, P):
             if dt < 0:
                 s.scale = (0.001,) * 3
             else:
-                r = 1.8 + (3.4 + 1.3 * (j % 2)) * dt
-                s.scale = (r * 1.3, r, r * 0.8)
-                s.location = (tips[i].x + (j % 2) * 2 + 1.6 * dt, tips[i].y + 3.0 * dt + (j % 2) * 3, tips[i].z - 1.2 + 0.5 * dt)
-                s.color = hx(P["wsmoke"], 0.5 * (1 - 0.6 * float(smooth(2.5, 4.5, dt))))
+                r = 1.6 + (2.6 + 0.9 * (j % 2)) * min(dt, 1.6) + 0.25 * dt
+                s.scale = (r * 1.5, r, r * 0.62)
+                s.location = (tips[i].x + (j % 2) * 2 + 2.6 * dt, tips[i].y + 3.0 * dt + (j % 2) * 3, tips[i].z - 1.6 - 0.25 * dt)
+                s.color = hx(P["wsmoke"], 0.46 * (1 - 0.8 * float(smooth(0.8, 2.6, dt))))
         kb = float(smooth(4.0, 5.2, t))
         bloom.scale = (max(0.001, 128 * kb), 12, max(0.001, 128 * kb))
         k2 = float(smooth(4.5, 6.5, t))
@@ -921,12 +925,12 @@ def b1_6(cam, P):
     bt = battle_static(P, seed=3, n=2600, u_half=420, pale=0.2, fires=22)
     sphere("bloom", (128, 12, 128), (0, CY - 6, LV * LH + 150), hx(P["fire2"]))
     sphere("bloom2", (175, 26, 175), (0, CY - 30, LV * LH + 150), hx(P["fire"], 0.8))
-    emb = Boxes("embers", np.zeros((40, 3)), (0.012, 0.012, 0.012), hx(P["fire2"]))
-    ex, ez, ey, es = rng.uniform(-1.6, 1.6, 40), rng.uniform(1.2, 2.9, 40), rng.uniform(0.3, 4.0, 40), rng.uniform(0.2, 0.6, 40)
+    emb = Boxes("embers", np.zeros((22, 3)), (0.016, 0.016, 0.016), hx(P["fire"]))
+    ex, ez, ey, es = rng.uniform(-1.6, 1.6, 22), rng.uniform(1.4, 2.6, 22), rng.uniform(-2.5, 2.0, 22), rng.uniform(0.2, 0.6, 22)
     sun(0, -50, 30)
 
     def update(t):
-        aim(cam, (0, cy - 1.85, 1.98), 0, 7.5, 40)
+        aim(cam, (0, cy - 4.6, 1.93), 0, 6.6, 40)
         cam.data.clip_start = 0.2
         flick(cty, P, t)
         flames_update(fl, t)
@@ -948,16 +952,16 @@ def b1_7(cam, P):
     ground(P)
     cty = city(P, burning=True, pale=0.0, banners=False)
     arch(P)
-    sphere("lamp", 0.55, (0, ARCH_Y - 1.0, 9.5), hx(P["fire2"]))
-    box("lampchain", (0.08, 0.08, 4.2), (0, ARCH_Y - 1.0, 12.1), hx(P["dark"]), shadow=False)
-    box("flagpole", (0.25, 0.25, 12), (19.5, ARCH_Y - 4, 6), hx(P["dark"]))
-    box("boundflag", (0.7, 0.7, 5.5), (19.5, ARCH_Y - 4, 9.0), hx(P["green"]))
+    sphere("lamp", 0.4, (0, ARCH_Y - 1.0, 6.3), hx(P["fire2"]))
+    box("lampchain", (0.06, 0.06, 1.6), (0, ARCH_Y - 1.0, 7.3), hx(P["dark"]), shadow=False)
+    box("flagpole", (0.2, 0.2, 9), (11.5, ARCH_Y - 4, 5.5), hx(P["dark"]))
+    box("boundflag", (0.55, 0.55, 4.2), (11.5, ARCH_Y - 4, 7.6), hx(P["green"]))
     sphere("topfire", (40, 20, 60), (0, CY - 180, LV * LH + 20), hx(P["fire"], 0.9))
     rng = np.random.default_rng(7)
     fl = flames(P, rng, 40)
     ang = math.atan2(LV * LH, (CY - (HW0 - STEP * (LV - 1))) - 1450.0)
     nciv = 20
-    lag = np.sort(rng.uniform(0.0, 26.0, nciv))                 # metres behind the leader along the path
+    lag = np.sort(rng.uniform(0.0, 8.0, nciv))                  # metres behind the leader along the path
     side = rng.uniform(-3.4, 3.4, nciv)
     hcol = [hx(P["robe"]) if i % 3 else mix(hx(P["robe"]), hx("#5b4634"), 0.7) for i in range(nciv)]
     civ = [figure(f"civ{i}", (0, 0, 0), rng.uniform(1.55, 1.8), hcol[i]) for i in range(nciv)]
@@ -965,31 +969,32 @@ def b1_7(cam, P):
     stole = box("stole", (0.34, 2.3, 0.05), (0, 1.35, 1.25), hx(P["green"]), parent=lio[0], shadow=False)
     boy = figure("boy", (0, 0, 0), 1.08, mix(hx(P["robe"]), hx("#5b4634"), 0.8), head=hx(P["skin"]))
     ash = Boxes("ash", np.zeros((90, 3)), (0.05, 0.05, 0.05), hx(P["wsmoke"]))
-    ax, ay, az = rng.uniform(-14, 14, 90), rng.uniform(ARCH_Y - 30, ARCH_Y + 6, 90), rng.uniform(0, 24, 90)
+    ax, ay, az = rng.uniform(-12, 12, 90), rng.uniform(ARCH_Y - 30, ARCH_Y - 4, 90), rng.uniform(0, 24, 90)
     sun(0, -55, 34)
 
     def path(s):
         """s metres along the way down: the stair (s<0 is higher), under the arch, out to the forecourt."""
         y = 1450.0 - s
-        z = max(0.0, (y - 1450.0) * math.tan(ang)) + (3.5 if y > 1450 else 0.0)
+        z = (y - 1450.0) * math.tan(ang) + 4.5 if y > 1450 else 1.0
         return y, z
 
     def update(t):
-        aim(cam, (0, ARCH_Y - 78, 1.7), 0, 9.0, 35)
-        lead = -14.0 + 7.4 * t                                   # the leader's place along the way
+        aim(cam, (0, ARCH_Y - 40, 2.7), 0, 8.6, 35)
+        lead = -16.0 + 8.6 * t                                   # the leader's place along the way
         for i, (root, body, head) in enumerate(civ):
             s = min(lead - lag[i], 24.0 - (i % 5) * 1.3 - (i // 5) * 0.2)
             y, z = path(s)
-            spreadx = side[i] * (1.0 if y > ARCH_Y + 6 else 0.75)
+            spreadx = side[i] * (0.75 + 2.45 * float(smooth(ARCH_Y + 6, ARCH_Y + 21, y)))
             root.location = (spreadx, y, z + 0.05 * abs(math.sin(t * 9 + i)))
             crouch = float(smooth(20, 24, s))
             root.scale = (1, 1, 1 - 0.3 * crouch)
-        sl = min(lead - 29.0, 21.0)                              # Liora last, looking back, the boy at her robe
+        sl = min(lead - 9.0, 21.0)                               # Liora last, looking back, the boy at her robe
         y, z = path(sl)
-        lio[0].location = (4.6, y, z)
+        lx = 2.4 + 5.0 * float(smooth(ARCH_Y + 6, ARCH_Y + 21, y))
+        lio[0].location = (lx, y, z)
         stole.rotation_euler = (R(8 * math.sin(t * 7)), 0, R(10 * math.sin(t * 5)))
         st = max(0.0, 1 - abs(t - 2.6) / 0.35)                    # he stumbles; she lifts him
-        boy[0].location = (5.4, y - 0.25, z - 0.0)
+        boy[0].location = (lx + 0.7, y - 0.25, z - 0.0)
         boy[0].rotation_euler = (R(-55 * st), 0, 0)
         p = np.stack([ax + 0.4 * np.sin(t + az), ay, (az - 1.3 * t) % 24.0], 1)
         ash.set(p)
@@ -1004,7 +1009,8 @@ def b1_8(cam, P):
     rng = np.random.default_rng(8)
     fl = flames(P, rng, 110, pale=0.2)
     Boxes("army", army_blocks(), SOLDIER, hx(P["black"]))
-    battle_static(P, seed=3, n=3200, u_half=520, pale=0.25, fires=30)
+    bt = battle_static(P, seed=3, n=3200, u_half=520, pale=0.25, fires=30)
+    bt["F"].set(uv_world(bt["fu"], bt["fv"]), (11, 11, 13))
     bloom = sphere("bloom", (128, 12, 128), (0, CY - 6, LV * LH + 150), hx(P["fire2"]))
     dust = [(sphere("dust", 0.001, (0, 0, 0), hx("#7d8a90", 0.5)), rng.uniform(-420, 420), rng.uniform(0, 1), rng.uniform(70, 190),
              rng.uniform(0, 0.8)) for _ in range(34)]
@@ -1032,10 +1038,10 @@ def b1_8(cam, P):
             kd = float(smooth(1.6 + ph, 5.6 + ph, t))
             y = CY - 250 - (760 + 520 * u) * kd
             z = max(40.0, (CY - 250 - y) * -0.55 + 520.0) * (1 - 0.55 * kd) + r * 0.3
-            rr = max(0.001, r * (0.3 + 1.5 * kd) * (1 if kd > 0 else 0))
-            ob.location = (x * (0.5 + 0.9 * kd), y, z)
-            ob.scale = (rr * 1.5, rr, rr * 0.85)
-            ob.color = hx("#7d8a90", 0.55 * float(smooth(0, 0.3, kd)))
+            rr = max(0.001, r * (0.25 + 0.75 * kd) * (1 if kd > 0 else 0))
+            ob.location = (x * (0.5 + 0.9 * kd), y, z * 0.8)
+            ob.scale = (rr * 1.5, rr, rr * 0.6)
+            ob.color = hx("#7d8a90", 0.3 * float(smooth(0, 0.3, kd)))
     return dict(update=update, veil=0.35, lift=lambda t: float(smooth(4.6, 6.0, t)) * 0.8)
 
 
@@ -1043,9 +1049,9 @@ def b1_8(cam, P):
 def dawn_world(P, pale=0.25, with_pillar=True, ships=True):
     ground(P)
     cty = city(P, ruin=True, pale=pale)
-    for j in range(5):            # smoke and dust where the Crown stood
-        r = 110 + 40 * j
-        sphere("ruinsmoke", (r, r, r * 1.3), (-60 + 50 * j, CY + 40 * j, 6 * LH + 120 + 130 * j), hx(P["smoke"], 0.3))
+    for j in range(4):            # smoke and dust where the Crown stood
+        r = 60 + 14 * j
+        sphere("ruinsmoke", (r * 1.6, r, r * 0.8), (-150 + 95 * j, CY - 60 + 30 * j, 6 * LH + 30 + 14 * j), hx(P["smoke"], 0.22))
     fl = fleet(P) if ships else []
     for sh in fl:
         place_ship(P, sh, sh["pos"], 1.0)
@@ -1079,19 +1085,18 @@ def b2_1(cam, P):
     for j in range(8):
         box("rubble", (rng.uniform(1, 4), rng.uniform(1, 3), rng.uniform(0.5, 2)), (rng.uniform(-40, 60), rng.uniform(132, 230), 0.4),
             hx(P["stone2"]), rot=(rng.uniform(-.3, .3), rng.uniform(-.3, .3), rng.uniform(0, 3)))
-    fires = [Burst(P, (rng.uniform(-150, 200), rng.uniform(200, 480), 0), rng.uniform(2, 5), -3.0, life=99) for _ in range(6)]
-    cap = figure("captain", (33.6, 129.5, 0), 1.84, hx(P["black"]), head=hx(P["skin"]))
+    fires = [Burst(P, (rng.uniform(-150, 200), rng.uniform(200, 480), 0), rng.uniform(1.0, 2.4), -3.0, smoke=False, life=99) for _ in range(6)]
+    cap = figure("captain", (32.7, 129.5, 0), 1.84, hx(P["black"]), head=hx(P["skin"]))
     sphere("cap_hair", (0.125, 0.135, 0.1), (0, -0.02, 1.84 * 0.88 + 0.055), hx("#8a8a86"), parent=cap[0])
     blade = box("blade", (0.05, 0.06, 1.05), (0.36, 0.2, 1.25), hx(P["wsmoke"]), rot=(R(-35), 0, 0), parent=cap[0])
-    slab = box("slab", (60000, 16000, 200), (0, 0, 2600), hx(P["ship"]), shadow=True)
     sun(0, -72, 30)
-    ld = Vector(SC.display.light_direction)
+
+    def edge_at(t):
+        return 3000.0 - 3150.0 * float(smooth(2.0, 4.5, t))     # the shadow's leading edge (world y), far to near
 
     def update(t):
         aim(cam, (c0[0], c0[1], 1.7), 0, 4.0, 40)
-        edge = 2600.0 - 2750.0 * float(smooth(2.0, 4.5, t)) if t >= 2.0 else 9000.0     # the shadow's leading edge (world y)
-        off = -ld * (2600.0 / ld.z)                          # where the slab's shadow falls relative to the slab
-        slab.location = (-off.x, edge + 8000.0 - off.y, 2600.0)
+        edge = edge_at(t) if t >= 2.0 else 9000.0
         still = smooth(edge + 60, edge - 40, fy)            # men stop as the shadow reaches them
         amp = 1.1 * (1 - 0.9 * still) * (1 - 0.3 * float(smooth(0, 2, t)))
         xy = np.stack([fx + amp * np.sin(t * 1.5 + ph), fy + amp * np.cos(t * 1.3 + ph), np.zeros(n)], 1)
@@ -1105,7 +1110,7 @@ def b2_1(cam, P):
         cap[1].rotation_euler = (R(-7 * kc), 0, 0)
         for f in fires:
             f.update(0.3 + 0.1 * math.sin(t * 5))
-    return dict(update=update, veil=0.4)
+    return dict(update=update, veil=0.4, shade=lambda t: (edge_at(t), float(smooth(1.9, 2.5, t))))
 
 
 def b2_2(cam, P):
@@ -1130,40 +1135,39 @@ def b2_3(cam, P):
     cty, fl, pl = dawn_world(P, pale=0.0)
     blk = arch(P)
     rng = np.random.default_rng(23)
-    crack = box("crack", (0.5, 0.4, 15), (4.5, ARCH_Y - 5.1, 18.0), hx(P["dark"]), rot=(0, R(13), 0), shadow=False)
-    crack2 = box("crack2", (0.4, 0.4, 7), (2.0, ARCH_Y - 5.1, 22.0), hx(P["dark"]), rot=(0, R(-38), 0), shadow=False)
+    crack = box("crack", (0.3, 0.3, 9), (5.5, ARCH_Y - 3.1, 10.5), hx(P["dark"]), rot=(0, R(13), 0), shadow=False)
+    crack2 = box("crack2", (0.25, 0.3, 4.5), (4.2, ARCH_Y - 3.1, 12.5), hx(P["dark"]), rot=(0, R(-38), 0), shadow=False)
     blocks = []
     for j in range(7):
-        s = rng.uniform(2.4, 4.2)
-        x = rng.uniform(-11, 12)
-        blocks.append((box("blk", (s, s * 0.9, s * 0.8), (x, ARCH_Y - 6.5, 27), hx(P["stone2"]), rot=(rng.uniform(-.4, .4), rng.uniform(-.4, .4), 0)),
-                       x, 26.5 + rng.uniform(0, 3), rng.uniform(0.5, 1.6), rng.uniform(8.0, 15.5), rng.uniform(-1, 1)))
-    lio = figure("liora", (17.5, ARCH_Y - 8, 0), 1.72, hx(P["robe"]), head=hx(P["skin"]))
+        s = rng.uniform(1.2, 2.2)
+        x = rng.uniform(8.0, 14.5)
+        blocks.append((box("blk", (s, s * 0.9, s * 0.8), (x, ARCH_Y - 4.5, 16), hx(P["stone2"]), rot=(rng.uniform(-.4, .4), rng.uniform(-.4, .4), 0)),
+                       x, 15.5 + rng.uniform(0, 2.5), rng.uniform(0.5, 1.6), rng.uniform(4.6, 7.4), rng.uniform(-1, 1)))
+    lio = figure("liora", (12.3, ARCH_Y - 8.5, 1.0), 1.72, hx(P["robe"]), head=hx(P["skin"]))
     stole = box("stole", (0.34, 0.06, 1.7), (0.0, 0.22, 0.95), hx(P["green"]), parent=lio[0], shadow=False)
     arm = box("arm", (0.09, 0.09, 0.75), (-0.2, -0.1, 1.75), hx(P["robe"]), parent=lio[0])
     mirror = cyl("mirror", 0.17, 0.02, (-0.2, -0.16, 2.2), hx(P["silver"]), rot=(R(75), 0, 0), parent=lio[0])
-    figure("boy", (18.2, ARCH_Y - 8.3, 0), 1.08, mix(hx(P["robe"]), hx("#5b4634"), 0.8), head=hx(P["skin"]))
+    figure("boy", (12.95, ARCH_Y - 8.7, 1.0), 1.08, mix(hx(P["robe"]), hx("#5b4634"), 0.8), head=hx(P["skin"]))
     for j in range(6):
-        cx, cyy = 11.5 + rng.uniform(-9, 14), ARCH_Y - 7 - rng.uniform(0, 4)
-        box("civ", (0.6, 0.6, 0.95), (cx, cyy, 0.47), mix(hx(P["robe"]), hx("#5b4634"), 0.3 * (j % 3)))
-        sphere("civh", 0.13, (cx, cyy - 0.1, 1.05), hx(P["skin"]))
-    box("flagpole", (0.25, 0.25, 12), (-19.5, ARCH_Y - 4, 6), hx(P["dark"]))
-    box("boundflag", (0.7, 0.7, 5.5), (-19.5, ARCH_Y - 4, 9.0), hx(P["green"]))
+        cx, cyy = 10.5 + rng.uniform(-1.5, 5), ARCH_Y - 5 - rng.uniform(0, 3)
+        box("civ", (0.6, 0.6, 0.95), (cx, cyy, 1.47), mix(hx(P["robe"]), hx("#5b4634"), 0.3 * (j % 3)))
+        sphere("civh", 0.13, (cx, cyy - 0.1, 2.05), hx(P["skin"]))
     lens = fl[0]["lens"]
     sun(0, -70, 30)
     glints = (0.55, 0.95, 1.35, 1.75)
-    cpos = (5.0, ARCH_Y - 78, 0.75)
+    cpos = (11.0, ARCH_Y - 12.0, 1.6)
 
     def update(t):
-        aim(cam, cpos, -3.0, 14.0, 28)
+        aim(cam, cpos, 0.0, 30.0, 28)
+        cam.data.clip_start = 0.2
         kc = float(smooth(0.1, 0.9, t))
-        crack.scale = (0.5, 0.4, max(0.01, 15 * kc))
-        crack.location = (4.5 - 1.7 * (1 - kc), ARCH_Y - 5.1, 25.5 - 7.5 * kc)
-        crack2.scale = (0.4, 0.4, max(0.01, 7 * float(smooth(0.6, 1.3, t))))
+        crack.scale = (0.3, 0.3, max(0.01, 9 * kc))
+        crack.location = (5.5 - 1.0 * (1 - kc), ARCH_Y - 3.1, 15.0 - 4.5 * kc)
+        crack2.scale = (0.25, 0.3, max(0.01, 4.5 * float(smooth(0.6, 1.3, t))))
         kl = float(smooth(3.5, 4.2, t))                        # the lens brightens, the pillar falls
         lens.color = mix(hx(P["silver"]), hx("#ffffff"), kl)
         pl.color = hx(P["light"], 0.5 * kl)
-        pl.scale = (24, 24, pl.scale.z) if kl > 0.01 else (0.001, 0.001, pl.scale.z)
+        pl.scale = (13, 13, pl.scale.z) if kl > 0.01 else (0.001, 0.001, pl.scale.z)
         for ob, x, z0, t0, zstop, sp in blocks:               # blocks fall, slow and stop in the light
             dt = max(0.0, t - t0)
             fall = 0.5 * 9.0 * dt * dt
@@ -1174,7 +1178,7 @@ def b2_3(cam, P):
                 z45 = z0 - 0.5 * 9.0 * (4.5 - t0) ** 2
                 z = z45 + (zstop - z45) * float(smooth(4.5, 6.6, t)) if z45 > zstop else z45
             z = max(z, zstop if t > 4.5 else 1.0)
-            ob.location = (x + sp * dt * 0.6, ARCH_Y - 6.5 - 0.6 * dt, z)
+            ob.location = (x + sp * dt * 0.3, ARCH_Y - 4.5 - 0.4 * min(dt, 3.0), z)
             ob.rotation_euler = (0.5 * sp * min(dt, 4.5 - t0 + 0.4), 0.3 * dt * (t < 5), 0)
         stole.rotation_euler = (R(-12 * math.sin(t * 2.2) * kl - 4), 0, R(10 * math.sin(t * 1.7) * kl))
         arm.rotation_euler = (R(-12), R(-6), 0)
@@ -1207,15 +1211,15 @@ def head(P, pos, yaw):
     box("mouth", (0.052, 0.012, 0.007), (0, 0.1, -0.062), drk, parent=root, shadow=False)
     pup = []
     for sx in (-1, 1):
-        sphere("eye", 0.0165, (sx * 0.037, 0.087, 0.012), hx("#d8d2c8"), parent=root)
-        pup.append(sphere("pupil", 0.0085, (sx * 0.037, 0.1, 0.012), hx("#1a1c1e"), parent=root))
+        sphere("eye", (0.0165, 0.012, 0.0085), (sx * 0.037, 0.09, 0.012), hx("#cfc8bc"), parent=root)
+        pup.append(sphere("pupil", (0.0066, 0.004, 0.0066), (sx * 0.037, 0.1, 0.012), hx("#1a1c1e"), parent=root))
         sphere("ear", (0.012, 0.022, 0.032), (sx * 0.094, 0.0, -0.005), skin, parent=root)
     cyl("neck", 0.058, 0.14, (0, -0.005, -0.17), mix(skin, drk, 0.3), parent=root, shadow=True)
     box("collar", (0.21, 0.2, 0.11), (0, -0.01, -0.235), blk, parent=root)
-    box("chest", (0.66, 0.36, 0.5), (0, -0.01, -0.54), blk, parent=root)
+    box("chest", (0.58, 0.34, 0.5), (0, -0.01, -0.56), blk, parent=root)
     for sx in (-1, 1):
-        sphere("shell", (0.2, 0.2, 0.15), (sx * 0.33, -0.01, -0.3), blk, parent=root, shadow=True)
-    box("mantle", (0.86, 0.3, 0.07), (0, -0.14, -0.285), hx(P["red"]), parent=root)
+        sphere("shell", (0.15, 0.16, 0.12), (sx * 0.27, -0.01, -0.3), blk, parent=root, shadow=True)
+    box("mantle", (0.8, 0.26, 0.06), (0, -0.16, -0.3), hx(P["red"]), parent=root)
     return root, pup
 
 
@@ -1233,7 +1237,7 @@ def b2_4(cam, P):
         along = -1 + 2 * float(smooth(0.9, 2.5, t)) - float(smooth(2.6, 3.3, t))
         for i, p in enumerate(pup):
             sx = (-1, 1)[i]
-            p.location = (sx * 0.037 + 0.0052 * along, 0.1, 0.012 + 0.0055 * up)
+            p.location = (sx * 0.037 + 0.0072 * along, 0.1005, 0.012 + 0.0032 * up)
         root.location = hp + Vector((0, 0, 0.004 * math.sin(t * 1.5)))
     return dict(update=update)
 
@@ -1271,13 +1275,13 @@ def b2_7(cam, P):
 def b2_6(cam, P):
     ground(P)
     Boxes("army", army_blocks(), SOLDIER, hx(P["black"]), shadow=True)
-    root, pup = head(P, Vector((-0.42, CAEL_Y, 1.86)), 0)
-    cp = Vector((0.36, CAEL_Y - 0.85, 0))
+    root, pup = head(P, Vector((0.57, CAEL_Y + 0.25, 1.87)), 0)
+    cp = Vector((-0.2, CAEL_Y - 0.85, 0))
     blk, skin = hx(P["black"]), hx(P["skin"])
     cr = empty("capt", cp)
     box("k_body", (0.56, 0.34, 1.5), (0, 0, 0.75), blk, parent=cr)
     for sx in (-1, 1):
-        sphere("k_sh", (0.17, 0.17, 0.13), (sx * 0.3, 0, 1.47), blk, parent=cr, shadow=True)
+        sphere("k_sh", (0.12, 0.14, 0.09), (sx * 0.25, 0, 1.47), blk, parent=cr, shadow=True)
     cyl("k_neck", 0.055, 0.12, (0, 0, 1.56), mix(skin, hx(P["dark"]), 0.3), parent=cr)
     hdr = empty("k_headroot", (0, 0, 1.72), cr)
     sphere("k_skull", (0.09, 0.103, 0.118), (0, 0, 0), skin, parent=hdr, shadow=True)
@@ -1316,7 +1320,7 @@ def b2_8(cam, P):
     t_open = np.where(order == 0, 1.0, 2.1 + (order - 1) * (2.9 / (len(ys) - 1)))
     t_open[len(ys)] = 2.1                                  # the left row's nearest opens as the wave starts
     seg = 14
-    Lb, Db = 17.0, 7.5
+    Lb, Db = 17.0, 6.2
     # banner mesh: nb strips of seg quads
     me = bpy.data.meshes.new("banners")
     nv = nb * (seg + 1) * 2
@@ -1349,8 +1353,8 @@ def b2_8(cam, P):
         for b in range(nb):
             L = Lb * k[b]
             w = 0.9 * np.sin(s01 * 5.0 - t * 4.2 + ph[b]) * s01
-            x = bx[b] + out[b] * (0.45 + s01 * L * 0.92)
-            y = by[b] + s01 * L * 0.38 + w * 0.8
+            x = bx[b] + out[b] * (0.45 + s01 * L * 0.62)
+            y = by[b] + s01 * L * 0.78 + w * 0.8
             ztop = 11.4 - s01 * 1.2 * k[b] + 0.5 * w
             co[b, :, 0] = np.stack([x, y, ztop], 1)
             co[b, :, 1] = np.stack([x, y + 0.3 * w, ztop - Db * (0.25 + 0.75 * k[b]) * (0.35 + 0.65 * np.minimum(1, s01 * 6 + 0.2))], 1)
@@ -1379,7 +1383,7 @@ def main():
     s = next(x for x in SHOTS if x["code"] == a.shot)
     night = a.shot.startswith("B1")
     P = NIGHT if night else DAWN
-    cam = new_scene()
+    cam = new_scene(night)
     ctx = BUILD[a.shot](cam, P)
     n = int(round(s["dur"] * FPS))
     frames = [0, n // 2, n - 1] if a.sheet else list(range(0, n, a.step))
@@ -1395,6 +1399,16 @@ def main():
         img = Image.open(tmp).convert("RGBA")
         lift = ctx["lift"](t) if "lift" in ctx else 0.0
         fr = Image.alpha_composite(make_sky(cam, P, night, lift), img)
+        if ctx.get("shade"):                 # a shadow over everything beyond its leading edge (not the sky)
+            edge, k = ctx["shade"](t)
+            if k > 0:
+                _, row, _ = project(cam, (cam.location.x, max(edge, cam.location.y + 2.0), 0.0))
+                rows = np.arange(H, dtype=np.float32)[:, None]
+                m = (1 - np.clip((rows - (row - 9)) / 18.0, 0, 1)) * (np.asarray(img)[:, :, 3] > 0) * k
+                arr = np.asarray(fr.convert("RGB"), dtype=np.float32)
+                dark = arr * np.array([0.5, 0.54, 0.6], np.float32)
+                arr = arr + (dark - arr) * m[:, :, None]
+                fr = Image.fromarray(arr.astype(np.uint8), "RGB").convert("RGBA")
         if ctx.get("veil"):
             fr = veil(fr, cam, P, ctx["veil"])
         if ctx.get("post"):

@@ -58,6 +58,7 @@ DONE = {"R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept for hi
         "R05": "Made 12 December, relit for night (job c8e1e94b), and kept: the same city under a crescent moon, the terraces burning, the Crown black against the cloud.",
         "R12": "Made 12 December, relit for night (job b44d1a79). It came back looking like dusk, so I graded it to night for free (tools/night_grade.py); the graded still is TX's reference.",
         "TX": "Made 12 December on HappyWan, 8 s at 480p (job a155ebd3), 8 credits. It passes: separate men, the lane closing, flash and smoke, arcs bursting, a cold blue night. It can stand in the cut as Beat 1's third shot.",
+        "TX2": "Made 12 December on HappyWan, 21 s at 480p (job 985a81a6), 21 credits. It passes on what it was for: five separate shots cut exactly at 4, 7, 12 and 17 s, night in all of them, depth at ground level, a five-fingered hand. Four things to carry into the beats: Aethelgard's soldiers follow their still (crested helmets, wooden rifles), not the words; the held wide is the city still copied; the hand shot is over his shoulder and drifts instead of trembling; the arcs still carry smoke trails.",
         "R14": "Made 12 December, relit for night (job be6bafcb). The lamp is lit and the stair top burns, but it came back looking like dusk; graded to night for free. R06 stays for the ward at dawn.",}
 
 # The cut as the edit uses it:
