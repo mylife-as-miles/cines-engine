@@ -35,14 +35,14 @@ STEPS = [
     ("R10", "prompts/refs/R10_solforiz_soldiers.md", "still", 0.75),
     ("R11", "prompts/refs/R11_the_fleet.md", "still", 0.75),
     ("R12", "prompts/refs/R12_the_war_from_above.md", "still", 0.75),
-    ("TX", "prompts/TX_the-last-salvo.md", "test", 8),
+    ("R13", "prompts/refs/R13_forecourt_without_guns.md", "still", 0.75),
+    ("TX", "prompts/TX_the-clash.md", "test", 8),
     ("B1", "prompts/B1_troy-burns.md", "beat", 90),
     ("B2", "prompts/B2_the-fleet.md", "beat", 90),
 ]
 
 # Packages shown but not yet up for approval: rewritten for the new look once the stills are made.
-HOLD = {"TX": "Being rewritten as a short test of the clash from above, the one thing the model has not done.",
-        "B1": "Being rewritten for the new shape: the war, Troy burns, the fall.",
+HOLD = {"B1": "Being rewritten for the new shape: the war, Troy burns, the fall.",
         "B2": "Being rewritten for the new shape: the fleets of Kwind-09 and Korvenia, the hand, the captain, the banners."}
 
 # Steps already made and kept: shown, marked made, not counted in what is left to spend.
@@ -179,7 +179,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 </ul>
 
 <h2 class="sec">Now: the war, the armies and the fleets</h2>
-<p class="lede">You asked where the war is: both armies, the Kwind-09 and Korvenian fleets, how many ships are in the air, and the opening from your two reels, soldiers running under ships blasting, then two armies colliding, then the destruction. Your answers on 12 December: the weapons should be beautiful medieval sci-fi, fire arcs and iron bolts, with no guns; Solforiz's soldiers are a desert pressure-guard; the clash is seen from above; the fleet is two kinds of ship in one; Liora is cut to two shots. The five stills were made on your go (3.75 credits); what each got right, and what it fell short of, is written on it below. The two beats and the test are being rewritten next.</p>
+<p class="lede">You asked where the war is: both armies, the Kwind-09 and Korvenian fleets, how many ships are in the air, and the opening from your two reels, soldiers running under ships blasting, then two armies colliding, then the destruction. Your answers on 12 December: the weapons should be beautiful medieval sci-fi, fire arcs and iron bolts, with no guns; Solforiz's soldiers are a desert pressure-guard; the clash is seen from above; the fleet is two kinds of ship in one; Liora is cut to two shots. The five stills were made on your go (3.75 credits); what each got right, and what it fell short of, is written on it below. Up for your go now: the forecourt without its cannon (R13, 0.75) and the 8-second test of the clash from above (TX, 8 credits at 480p). The two beats are being rewritten while those are made.</p>
 <div class="decide">
 <div class="q"><h3>The new shape, 90 seconds</h3>
 <p><b>0:00 The war, at night.</b> Aethelgard's infantry in greatcoats charge across the glass plain through haze. Molten glass arcs down from the terraces, and burning bolts streak back from Aethelgard's engines. Solforiz's pressure-guard pours out of the gate under green banners, and the armies collide, seen from above. <b>0:22 Troy burns.</b> The last salvo goes through Cael's open hand. He watches the city burn with its banners, Liora brings the last civilians to the arch, and the upper city falls. <b>0:44 The fleet, in the blue hour.</b> A shadow crosses both armies and the fighting stops. The first ship comes out of the smoke, then the fleets of Kwind-09 and Korvenia, dozens of ships. Liora's mirror brings the violet ward, and Cael's hand shakes. <b>1:16</b> The captain's line, where the music stops, then the banners and the title.</p></div>
@@ -191,6 +191,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <p>From high and steep over the glass plain, about sixty degrees down. Aethelgard's dark blocks charge behind shields and spears from the lower left, with siege engines behind them. Solforiz pours out of the gate at the upper right under green banners. An open lane of wet glass narrows between them, and the fronts meet at the centre. Arcs of molten glass and burning bolts cross the frame, under moonlight, blue haze and embers. References: R10, R04 and your reel's frame.</p></div>
 <div class="q"><h3>R06, the forecourt again (0.75), and R08, Cael's sheet (0.75)</h3>
 <p>As before. The forecourt's walls become sheer slabs with riveted iron bolted over them, and the arch becomes one block. The siege guns sit on steel carriages, and the flag is bound into a bundle. Cael's sheet is your template with the new Cael. The city (R05) and the ship (R07) are kept unless you say otherwise.</p></div>
+<div class="q"><h3>Now up for your go: R13, the forecourt without cannon (0.75)</h3>
+<p>The forecourt came back right this time: the plain arch, the lantern and the bound green flag. But its two guns are again old cannon on wooden wheels, and the film no longer has guns. This is one edit of that picture, with everything else kept: the cannon are taken out and replaced with rubble, broken blocks and a twisted iron beam. Both beats use the forecourt.</p></div>
+<div class="q"><h3>Now up for your go: TX, the clash from above (8 s, 480p, 8 credits)</h3>
+<p>The model has never made two armies of thousands meeting, seen from above, so it gets 8 seconds before 180 credits go on the beats. The camera drifts down over the war still as the fronts run at each other and meet at about 4 seconds, with fire arcs falling and bolts flying. It shows whether the crowds move as men or melt, whether they really collide, and whether the fire reads as glass and iron rather than beams. If it fails, the clash is cut down or seen lower and nearer.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>
