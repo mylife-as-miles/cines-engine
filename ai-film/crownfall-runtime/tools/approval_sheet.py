@@ -32,15 +32,18 @@ STEPS = [
     ("R07", "prompts/refs/R07_the_first_ship.md", "still", 0.75),
     ("R08", "prompts/refs/R08_cael_sheet.md", "still", 0.75),
     ("R09", "prompts/refs/R09_liora_sheet.md", "still", 0.75),
+    ("R10", "prompts/refs/R10_solforiz_soldiers.md", "still", 0.75),
+    ("R11", "prompts/refs/R11_the_fleet.md", "still", 0.75),
+    ("R12", "prompts/refs/R12_the_war_from_above.md", "still", 0.75),
     ("TX", "prompts/TX_the-last-salvo.md", "test", 8),
     ("B1", "prompts/B1_troy-burns.md", "beat", 90),
     ("B2", "prompts/B2_the-fleet.md", "beat", 90),
 ]
 
 # Packages shown but not yet up for approval: rewritten for the new look once the stills are made.
-HOLD = {"TX": "Being rewritten for the new look now that the stills are made.",
-        "B1": "Being rewritten for the new look now that the stills are made.",
-        "B2": "Being rewritten for the new look now that the stills are made."}
+HOLD = {"TX": "Being rewritten as a short test of the clash from above, the one thing the model has not done.",
+        "B1": "Being rewritten for the new shape: the war, Troy burns, the fall.",
+        "B2": "Being rewritten for the new shape: the fleets of Kwind-09 and Korvenia, the hand, the captain, the banners."}
 
 # Steps already made and kept: shown, marked made, not counted in what is left to spend.
 DONE = {"R01": "Made 12 December on Nano Banana 3 (job aaadeaa3), the new costume: face held, greatcoat and plates as written.",
@@ -170,17 +173,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
 
-<h2 class="sec">Now: six stills made, two more for your go</h2>
-<p class="lede">The six stills you approved came back on 12 December for 4.5 credits (balance 586.83). Four are right, and two fall short in places. Up for your go: the forecourt again, and Cael's character sheet. Nothing is generated until you say go.</p>
+<h2 class="sec">Now: the war, the armies and the fleets</h2>
+<p class="lede">You asked where the war is: both armies, the Kwind-09 and Korvenian fleets, how many ships are in the air, and the opening from your two reels, soldiers running under ships blasting, then two armies colliding, then the destruction. Your answers on 12 December: the weapons should be beautiful medieval sci-fi, fire arcs and iron bolts, with no guns; Solforiz's soldiers are a desert pressure-guard; the clash is seen from above; the fleet is two kinds of ship in one; Liora is cut to two shots. Five stills are up for your go, 3.75 credits. The two beats and the test are being rewritten while they are made.</p>
 <div class="decide">
-<div class="q"><h3>Right: Cael, the captain and the standard-bearer, Liora's sheet</h3>
-<p>All three faces held. Cael and the captain wear the greatcoat and flat black plate, Cael with the bandaged forearm. The standard-bearer's banner is bound near-black, and the respirators came out as full face masks with round eyepieces. Liora's sheet matches her still.</p></div>
-<div class="q"><h3>Close: the city (R05) and the ship (R07)</h3>
-<p>The city is at night: a crescent moon high on the left, blue haze, the gun barrel near the lens and the moonlight on wet glass. The Crown is a plain iron ring with the refinery and flare stacks inside, and no turrets. But the city is one tiered mound standing on the plain, not a city cut into a mountain, and it reads a little like a rendered game frame. The ship is as designed, in the blue hour with a pale band and no sun, but it's seen almost broadside rather than from below, and the far gate towers look like a ruined church. I would keep both and spend on the videos; say if you want either again.</p></div>
-<div class="q"><h3>R06, the forecourt again (fifth pass, 0.75)</h3>
-<p>The fourth pass has the night, the moon and the frame within the frame, but it reads as a medieval castle courtyard, which you said Solforiz is not. The walls are coursed blocks, and the arch has moulded imposts. The two guns are eighteenth-century field cannon on wooden spoked wheels, there is little iron, and the green flag hangs loose for the second time. Only those words change. The walls become sheer smooth slabs with riveted iron bolted over them, and the arch becomes one block with an opening cut through it. The guns become riveted-iron siege guns on low steel carriages. The flag is rolled into a bundle bound with cord, the words that kept the captain's banner bound. References, layout, light and settings are unchanged.</p></div>
-<div class="q"><h3>R08, Cael's character sheet (0.75)</h3>
-<p>Your character-sheet template, word for word as for Liora, with the new Cael (R01, third pass) attached. It gives the front without a head, the back scale-locked to it, and a three-quarter face. The back matters: shot 4 of each beat and the hand frames see him from behind the right shoulder.</p></div>
+<div class="q"><h3>The new shape, 90 seconds</h3>
+<p><b>0:00 The war, at night.</b> Aethelgard's infantry in greatcoats charge across the glass plain through haze. Molten glass arcs down from the terraces, and burning bolts streak back from Aethelgard's engines. Solforiz's pressure-guard pours out of the gate under green banners, and the armies collide, seen from above. <b>0:22 Troy burns.</b> The last salvo goes through Cael's open hand. He watches the city burn with its banners, Liora brings the last civilians to the arch, and the upper city falls. <b>0:44 The fleet, in the blue hour.</b> A shadow crosses both armies and the fighting stops. The first ship comes out of the smoke, then the fleets of Kwind-09 and Korvenia, dozens of ships. Liora's mirror brings the violet ward, and Cael's hand shakes. <b>1:16</b> The captain's line, where the music stops, then the banners and the title.</p></div>
+<div class="q"><h3>R10, Solforiz's soldiers (0.75)</h3>
+<p>Three men side by side, full length. Plated respirator hoods with dark glass eyes hide every face. They wear long ash-and-umber coats and wraps, rusted plate, and a glass-green sash on every chest. They carry spears with black glass blades and curved blades, and one holds a green banner. The light is Beat 1's night. Reference: your reel's first frame.</p></div>
+<div class="q"><h3>R11, the fleet of Kwind-09 and Korvenia (0.75)</h3>
+<p>The first ship leads, as designed. Behind it, dozens of ships of two kinds fill the sky in layers of haze to the horizon. Kwind-09's are black riveted iron and copper, square and gridded, under canvas envelopes. Korvenia's are fewer: polished silver, rounded, ringed with hoops, with violet light under each keel. Tiny army ranks and the broken gate towers below give the size. It is the blue hour. References: the ship (R07) and your reel's frame.</p></div>
+<div class="q"><h3>R12, the war from above (0.75, made after R10)</h3>
+<p>From high and steep over the glass plain, about sixty degrees down. Aethelgard's dark blocks charge behind shields and spears from the lower left, with siege engines behind them. Solforiz pours out of the gate at the upper right under green banners. An open lane of wet glass narrows between them, and the fronts meet at the centre. Arcs of molten glass and burning bolts cross the frame, under moonlight, blue haze and embers. References: R10, R04 and your reel's frame.</p></div>
+<div class="q"><h3>R06, the forecourt again (0.75), and R08, Cael's sheet (0.75)</h3>
+<p>As before. The forecourt's walls become sheer slabs with riveted iron bolted over them, and the arch becomes one block. The siege guns sit on steel carriages, and the flag is bound into a bundle. Cael's sheet is your template with the new Cael. The city (R05) and the ship (R07) are kept unless you say otherwise.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>
