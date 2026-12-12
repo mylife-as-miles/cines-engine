@@ -52,6 +52,23 @@ The author's light, from their answer on 12 December: **Beat 1 at night, Beat 2 
 
 The author's fifteen Dogan Ural images already carry much of this look: raking dawn light, a muted sky, sandstone, black and crimson cloth, figures tiny in geometry, a lone figure in a crimson train walking a lane between hooded ranks. Three watermark-free crops are attached to the dawn prompts for light, colour and composition only: the canyon (image 8), the round hall with its shaft of light (image 14), and the crowd from above (image 7). They are never committed and never shown in a published page. The images of faces are left out because they resemble real actors, and the great-worm images because they belong to another film.
 
+## The author's notes on the night test (12 December, 19:35)
+
+After the 8-second night test the author pasted a reading of it against their reference videos. It is direction for both beats.
+
+- **The camera's order: witness, experience, understand.** Top view first, then ground level, then an extreme wide. "Top view communicates the power of an emperor. Ground view communicates the suffering of his people. The close-up communicates the burden of being that emperor. You need all three."
+- **The progression it recommends:** a god's-eye view (awe and power); a descending oblique aerial (growing tension); a ground-level tracking shot among the soldiers (fear and immersion); a static wide of the aftermath (grief); an extreme close-up of Cael's trembling hand (psychological weight).
+- **Lenses and moves:** god's-eye 35–50 mm with a slow aerial drift; oblique aerial 24–35 mm in a controlled descent; ground level 24–28 mm, restrained hand-held; devastation wide 35–50 mm, static or a slow push; the fleet 50–85 mm on a slow upward tilt; the hand 85–100 mm, almost static. 24 fps, 180-degree shutter, about 2.39:1.
+- **What the test did well:** imperial order: the formations, the diagonal, the bombardment spreading; order descending into chaos, told by the environment alone.
+- **What the references do better:** depth. Soldiers pass through foreground, middle ground and background; explosions light the smoke around them; something enormous shows through the smoke. The test read "slightly more like a high-end strategy game cinematic"; the difference is camera placement, atmospheric perspective and the way the environment reacts.
+- **To improve:** more irregular explosion sizes and smoke; more depth in the haze across the field; less uniformity in the soldiers once the bombardment begins; photochemical grain and a soft highlight roll-off; keep the camera restrained.
+- **The war's night palette:** charcoal `#101A20`, steel grey `#35464D`, smoke blue `#526B7D`, muted green `#29483F`, ember orange `#F4B477`. A cold field with warm explosions, which lead the frame without being saturated. In Beat 1 these are the night's rendering of the five colours; Cael's blood-red mantle stays the one red, and the green stays Solforiz's.
+- **The tone:** "Don't make the entire sequence an exhibition of explosions ... treat the destruction almost like a tragic visual opera. Let the camera remain composed while the world descends into chaos." From spectacle to silence, destruction to grief, victory to uncertainty.
+- **The signature cut:** from the enormous bombardment to his trembling hand. "The battlefield establishes the magnitude of his power. His trembling hand reveals the psychological cost of exercising it."
+- **Films the notes name, as principles only** (never named in a prompt): *Dune: Part Two* (formations, imperial warfare), *The Return of the King* (battlefield scale), *Kingdom of Heaven* (siege), *All Quiet on the Western Front* (a cold, oppressive field), *The Creator* (grounded science-fiction warfare).
+
+How the beats use it: `prompts/B1_the-war.md` and `prompts/B2_the-fleet.md`, each under "What the notes on the test changed".
+
 ## In the prompts
 
 - **The author's style block, every prompt, word for word** (12 December, 18:40):

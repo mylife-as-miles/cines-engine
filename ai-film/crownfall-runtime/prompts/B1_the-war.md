@@ -1,270 +1,260 @@
-# CROWNFALL: KING OF KINGS · B1 · The war · beat 1 of 2 · shots 1–8 · film 0:00–0:44 (44 s on screen, generate 45 s)
+# Crownfall: King of Kings · RUN:TIME · B1 · The war, at night · beat 1 of 2 · film 0:00–0:44 (generate 45 s)
 
-The first of the RUN:TIME cut's two HappyWan generations. **Rewritten 12 December for the new shape** after the author asked where the war was ("What about the army from both sides? ... start from... those 2 videos I sent... they're running... Then... 2 army of people colliding. That is exactly what then it's given on to the bit of it being destroyed"). It opens like their two reels and ends on the fall:
-- Aethelgard's charge across the glass plain under fire, seen from among the runners;
-- Solforiz's pressure-guard pouring out of the gate under green banners;
-- the two armies colliding, seen from above;
-- Aethelgard's heavy guns turning from the gate to the Crown;
-- the last salvo through Cael's open hand;
-- the city burning while he watches;
-- Liora bringing the last civilians to the arch;
-- the fall.
+The first of the cut's two HappyWan generations: the war at night, from Cael alone before his army to the fall of the Crown. Eight shots joined by hard cuts, effects only; your song is laid over it in the edit from 0:00.7.
 
-What the author settled on 12 December, written in:
-- **Weapons:** guns, blades and fire arcs, a mix of advanced and medieval "like Dune or Mad Max". Rifles and heavy guns fire with flash and smoke, Solforiz's terraces hurl glowing arcs of molten glass, and the two sides meet with spears, curved blades and shields.
-- **The clash** is seen from above, as in their reel.
-- **Solforiz's soldiers** are a desert pressure-guard.
-- **Night:** a crescent moon, cold blue haze, fire the only warm light.
-- **The film can lean sci-fi.**
-- **Sound:** no one speaks and nothing is sung in the take. It carries effects only, and the song is laid over it in the edit from 0:00.7.
-- **Green:** Solforiz glass green #2A7A50 appears only on Solforiz's sashes, its banners and the bound flag.
-- **No names:** no film or director is named in the prompt.
+**Rewritten 12 December, about 20:00 UTC,** for night, the new look, the author's rule on references ("use it for spatial understanding ... It should not just bake the position on everything from it"), and the notes on the night test the author pasted at 19:35.
 
-The earlier beat ("Troy burns", red dawn, cloak) is in git history as `B1_troy-burns.md`.
+What the notes on the test changed:
+- **The order is now witness, then experience, then understand.** The war is first seen from above (an emperor's power), then from among the soldiers (what it costs his people), then in held wides of what is destroyed. Before, the charge at ground level came before the war from above.
+- **A new shot, the descent,** joins the two: a lower, angled aerial that sinks toward the fighting, so single soldiers and the height of the smoke are seen.
+- **The ground-level shot is built like the author's reference:** soldiers crossing close to the lens, men in drifting smoke in the middle distance, explosions lighting the smoke from inside, and something monumental seen through it. In the reference that is great ships. Here it is the burning city and the Crown, because the fleet belongs to the dawn.
+- **From the list of improvements:** explosions of uneven size and timing, smoke that spreads unevenly, haze that thickens with distance, ranks that lose their uniformity once the bombardment begins, and a composed camera that never shakes.
+- **The war's night palette from the notes is in the colour:** charcoal #101A20, steel grey #35464D, smoke blue #526B7D, muted green #29483F, ember orange #F4B477. Cael's blood-red mantle stays as the one red.
+- **"A tragic visual opera", not an exhibition of explosions:** after the ground-level shot each shot is quieter than the last: the hand, the still shoulder, the civilians, the held wide.
+- **The films the notes name are not in the prompt.** No prompt names a film; they are listed in `design/VISUAL_BIBLE.md`.
 
 Choices of mine, for the author to overrule:
-- **Shot 1 moves with the runners and shot 3 drifts down,** as in the author's reels. Every other shot is locked off at eye height.
-- **Cael stands on a broken outwork at the edge of the plain,** not at the gatehouse breach, because in this beat Solforiz still holds the gate. The hand frame and the over-the-shoulder shot are both there.
-- **Shot 4, the guns turning to the Crown,** is the bridge from the war to the salvo. The last salvo is Aethelgard's heavy guns', as in the screenplay.
-- **The fighting goes on, small, while the city falls.** It stops only for the fleet, at the start of Beat 2.
-- **Cael's face is not in this beat.** It is in Beat 2, as he watches the ward.
-- **The lantern is not smashed.** In Beat 2, in the blue hour with no sun, Liora flashes its own flame up at the ship with its mirror.
-- **The forecourt picture is R13,** the forecourt with heavy guns, once made. If the author does not want it made, R06 is used instead, with its old cannon.
+- **"The guns turn" is no longer a shot of its own.** The descent took its four seconds. The heavy guns now stand low in the salvo shot, barrels raised at the Crown, and fire there. If you want the shot back, the descent or the civilians shorten.
+- **Every still is a guide, never a frame.** The three environment stills are spatial guides only, as you said. My reading of the rule for the five character stills: they give face, build and costume only, never their pose, framing, background or light.
+- **The character stills are night-graded copies** (free, `tools/night_grade.py` at 0.68 with `keepred`), so no daylight picture pulls the night toward day.
+- **The soldiers' helmet and rifle are written in words** (a helmet like the head of an ancient statue; a long seamless rifle with a blade beneath the muzzle), replacing what R04 shows.
+- **Shot 5 keeps the page's order:** the open hand held up, the salvo, fire blooming inside the ring, the hand coming down.
+- **Cael's face is not in this beat.** It is in Beat 2.
+- **The style block is word for word,** as in the night test, which stayed night and showed no stray red.
+- **The night test (TX, take 1) stays as an alternative for shot 2** in the edit.
+- **From the night test:** the fronts are asked to meet along the whole lane at once with the front ranks buckling; the arcs carry no smoke trail; smoke lies in columns and low banks, never round puffs.
 
 ## References, in this order (8)
 
-1. CAEL (character sheet, three panels; R08, Higgsfield job 8410cb84-41a5-4a79-9191-b54ab95439ca)
-2. LIORA, with her green sash (character sheet, three panels; R09, job 889ece51-ff8f-4406-a6f6-870b744f8ff6)
-3. THE BOY (identity still, full figure; R03, job 0bec4227)
-4. THE CAPTAIN AND THE STANDARD-BEARER: Aethelgard's uniform (identity still; R04, job 733c0b1d-c37d-41b2-a2c8-c03fc446b1d9)
-5. THE SOLDIERS OF SOLFORIZ (R10, job e92bc447-ad8a-4669-89fd-08774dcf6554)
-6. THE WAR FROM ABOVE (R12, job f72ae007-367c-49da-a4d8-e0a0b52bc659)
-7. SOLFORIZ AND THE CROWN (environment; R05, job 208efd5b-1781-42cd-8dd0-db8f16c25f56)
-8. THE FORECOURT, THE GREAT STAIR AND THE ARCH, with heavy guns (environment; R13 once made, else R06 fifth pass, job b288e51c-6caa-4acc-89e7-e7d7606504f4)
+1. CAEL, the night grade of R01 (`out/refs/night/R01_night.jpg`, Higgsfield upload 48403d21-1af9-433d-8678-ddd029c3b114): face, build and costume only
+2. LIORA, the night grade of R02 (upload ad6b8e2d-822f-4f16-9dba-2df0e4a2633e): face, build and costume only
+3. THE BOY, the night grade of R03 (upload 179dd956-9914-423f-ae5e-86709372d59a): face and clothes only
+4. THE MEN OF AETHELGARD, the night grade of R04 (upload 99e9f7ea-7b51-4d0c-aeda-793392845c0d): armour and robes only; the helmet and rifle are overridden in words
+5. THE SOLDIERS OF SOLFORIZ, the night grade of R10 (upload fafdca85-7805-4ce7-bc04-9cf9f293b830): costume and weapons only
+6. THE WAR FROM ABOVE, R12 at night, graded (upload c4b3b5d0-bc34-4cad-b6a8-e84d73cd093f): spatial guide only
+7. THE CITY AND THE CROWN at night, R05 (job c8e1e94b-1c22-46f7-97f9-f49e97bf3332): spatial guide only
+8. THE ARCH AND THE GREAT STAIR at night, R14 graded (upload 96a6b8f9-5dbd-40b6-80b5-7f195270516a): spatial guide only
 
 ## Settings
 
 - **Model:** Higgsfield `happy_wan` (Happy Wan), mode `generate`, with the eight pictures above as `image_references` in this order.
-- **Format:** 45 s, 21:9, 720p or 480p: the author's choice.
-- **Cost (quoted 12 December 2026):** 90 credits at 720p; 45 credits at 480p.
+- **Format:** 45 s, 21:9, 720p (recommended) or 480p: the author's choice. Never 1080p.
+- **Cost:** quoted by Higgsfield on 12 December 2026 with these eight references: 90 credits at 720p, 45 credits at 480p. Balance 564.58.
 - **Sound:** `generate_audio` on, for effects only. No voices and no music; the song is laid in the edit.
 - **Candidates:** one.
-- **Prompt length:** measured with the sheet's parser on the approval page; the limit set for this cut is 15,000 characters (HappyWan takes up to 25,000).
-- **After the take, free fixes in the edit:**
-  - trim to 0–44 s;
-  - lay the song over the take from film 0:00.7 (`tools/make_music.py`), with the effects under it;
-  - the grade and fine grain.
+- **Prompt length:** 14,979 characters (the limit set for this cut is 15,000).
+- **After the take, free fixes in the edit:** trim to 0–44 s; lay the song from film 0:00.7 with the effects under it; the grade and fine grain.
 
 ## The prompt
 
 ```text
 # AUTEUR VIDEO PROMPT
 
-## CROWNFALL: KING OF KINGS — BEAT 1 · THE WAR
+## CROWNFALL: KING OF KINGS — BEAT 1 · THE WAR, AT NIGHT
 
-References: @Image 1 — character sheet: CAEL · @Image 2 — character sheet: LIORA · @Image 3 — identity still: THE BOY · @Image 4 — identity still: THE CAPTAIN AND THE STANDARD-BEARER, the uniform of AETHELGARD · @Image 5 — THE SOLDIERS OF SOLFORIZ · @Image 6 — THE WAR FROM ABOVE · @Image 7 — environment: SOLFORIZ AND THE CROWN · @Image 8 — environment: THE FORECOURT, THE GREAT STAIR AND THE ARCH
+References: faces, builds and costumes only: @Image 1 — CAEL · @Image 2 — LIORA · @Image 3 — THE BOY · @Image 4 — THE MEN OF AETHELGARD · @Image 5 — THE SOLDIERS OF SOLFORIZ · spatial guides only: @Image 6 — THE WAR FROM ABOVE · @Image 7 — THE CITY AND THE CROWN · @Image 8 — THE ARCH AND THE GREAT STAIR
 
-Reference-to-video · 45 s · 8 shots, hard cuts · 21:9 · live action, photographed realism
+Reference-to-video · 45 s · 8 shots, hard cuts · 2.35:1
 
 ---
 
 ## SCENE INTENT
 
-The last night of a war in a world of rust, steam and glass. An invading army charges across a plain of black glass under fire; a desert city's guard pours out of its gate to meet it; the two collide. Then the invaders' king, at the edge of the plain, holds the city's last armoured shutter open with his raised hand for one more salvo, lets it go, and watches the city he ordered destroyed burn and fall, while a young signal keeper brings its last people to shelter. Spectacle first, then its cost: he is never triumphant.
+The last night of a long war, as a tragic visual opera: we witness the war from above, then we are inside it, then we understand what it destroyed. King Cael of Aethelgard walks alone through his army; two armies of thousands meet under bombardment and their order breaks; the camera sinks into the smoke among running soldiers; at Cael's raised hand the last salvo strikes the Crown, the great ring on the summit of Solforiz; the city burns; Liora shelters the last civilians; the Crown falls. He has won, and it is terrible.
 
 ---
 
 ## GLOBAL LOCKS
 
-**Character identity** — CAEL exactly as @Image 1: about forty-five, broad, tall, weathered, short dark hair greying, a short dark beard, a cut across the nose, deep-set eyes. LIORA exactly as @Image 2: about twenty, slight, warm brown skin, black hair pulled back hard, dust on her face. THE BOY exactly as @Image 3: about six, a respirator a size too big. THE ARMY OF AETHELGARD in the uniform of @Image 4: long charcoal wool greatcoats with high collars, matte black riveted plate, respirators at the chest. THE ARMY OF SOLFORIZ in the uniform of @Image 5: plated iron hoods with respirators and dark glass eyes, so no faces; ash-grey and umber coats and wraps; rusted plate; a glass-green sash on every man.
-**Wardrobe override** — none: exactly as the pictures. Cael: the greatcoat and black plates of @Image 1, no cloak, no crown, no emblem; his RIGHT forearm bound in grey linen from wrist to elbow, the blood soaked through near-black, never red. Liora: her hood pushed back onto her shoulders, the long ash-and-umber coat, the broad glass-green sash from left shoulder to right hip. The boy holds her coat.
-**Weapons** — advanced and old together. Aethelgard: tall riveted iron shields and long spears in the front ranks; long rifles with bayonets behind; heavy guns with long barrels of riveted iron plate on low steel carriages with iron wheels. Solforiz: spears with black glass blades, curved blades, long salvaged rifles, flame lances that spurt short jets of fire; from the city's terraces, pressure engines hurl glowing arcs of molten glass.
+**Character identity** — CAEL exactly as @Image 1 in face, build and costume: a king of about forty-five, tall and heavy, short greying hair and beard; a long black robe under one seamless shell like carved black basalt, sculpted like the torso of an ancient statue; a blood-red mantle whose train lies many metres behind him; his right forearm bound in a stained linen bandage; bare-headed, no crown. LIORA exactly as @Image 2: about twenty, slight; sandstone robe, pale ceramic breast-piece, a long deep-green stole. THE BOY exactly as @Image 3: about five, a small respirator mask, grey scarf, umber tunic. THE ARMY OF AETHELGARD: the seamless black stone-like shell over a straight earth-brown robe, as @Image 4. THE ARMY OF SOLFORIZ exactly as @Image 5: hoods, pale ceramic masks with one slit, sandstone robes, a long deep-green stole on every man; spears, curved blades, cloth-wrapped rifles, flame lances; long narrow deep-green banners on tall poles.
+**Wardrobe override** — For this sequence every soldier of Aethelgard wears a smooth black helmet shaped like the head of an ancient statue and carries a long, dark, seamless rifle with a blade beneath the muzzle, replacing the helmet and rifle in @Image 4. Nothing else changes.
 
-**Location / environment continuity** — THE GLASS PLAIN as @Image 6: a vast plain of cracked, wet black glass before the fallen gate of a mountain city. SOLFORIZ exactly as @Image 7: a capital climbing a mountain in sheer, plain stone terraces with rusted iron scaffolds, gantries, pipes and plate shutters bolted on; long plain glass-green banners down the terrace walls; at the summit, on a great retaining wall, THE CROWN: one vast round ring wall of rusted riveted iron with a refinery inside it, columns, flare stacks and steam, armoured plate shutters in the ring. THE FORECOURT exactly as @Image 8: inside the fallen gate, wet broken paving, two wrecked heavy guns, the great stair rising between sheer walls, the plain stone signal arch where the stair meets the forecourt. THE OUTWORK: a broken stone bastion at the edge of the plain where Cael stands, looking across the plain to the city.
+**Location / environment continuity** — The pictures are guides, never frames. @Images 1–5 give faces, builds and costumes only: never their poses, framing, backgrounds or light. @Images 6–8 are spatial guides only: take from each where things stand, the geometry and the camera's side; do not reproduce their exact positions, textures, light, colours or finish. No shot begins on a picture or copies one. THE PLAIN: a vast flat of pale dust; from above it is laid out as @Image 6: Aethelgard's black square blocks lower left, Solforiz's looser tide upper right, one diagonal between them, the heavy guns at the lower-left corner. THE CITY (geometry as @Image 7): a mountain carved into stepped sandstone terraces with rows of square ports, one great stair on its axis, a causeway and two gate towers at its foot, long deep-green banners in pairs, and on its summit THE CROWN, a vast dark seamless ring. THE ARCH (geometry as @Image 8): at the foot of the great stair, one monolithic sandstone block with a round opening, a lit temple lamp hanging in it.
 
-**Props and temporal state** — THE CROWN'S SHUTTERS: all shut but the last, stalled halfway at the start of shot 5. THE STORM LANTERN under the arch: clear glass, a small pale amber flame, a round mirror behind it. THE SIGNAL FLAG: glass green, bound tight on its pole against the arch. THE STANDARD-BEARER'S BANNER: bound in black cord, never opened here.
+**Props and temporal state** — Night in every shot. The lower terraces burn from the first frame. The Crown is whole until shot 5, burns from shot 5, falls in shot 8. Aethelgard's banners stay bound in black: the only red is Cael's mantle. THE HEAVY GUNS: a row of long, plain, seamless black barrels on low carriages with solid disc wheels.
 
 ---
 
 ## MOVIE COLOR
 
-Night. Deep moonlit blue #2B3640 in the sky, the haze and the shadows; charcoal #141414 that still holds detail; black glass with a silver sheen of moonlight; sand stone #B59A6A cooled to blue-grey; rust and black iron. Warm only in fire: furnace amber #E08A3A in the fires and flare stacks, the molten arcs' orange-white heads, the muzzle flashes, the lantern; smoke white-grey in the moonlight. Solforiz glass green #2A7A50 only on its sashes, its banners and the bound flag: the only green. No red cloth, no gold, no green light.
+A cold, desaturated, low-key night with warm fire: charcoal #101A20 in armour and deepest shadows; steel grey #35464D on moonlit stone and dust; smoke blue #526B7D in sky, haze and smoke; Solforiz's muted sacred green, #29483F in the dark and #2A7A50 in firelight, only on their stoles and banners; blood red #791E17 only in Cael's mantle; ember orange #F4B477 in fire alone: torches, burning ports, the arcs, muzzle flashes in white smoke, embers. Fire is the brightest thing in frame, never saturated; it lights the smoke and men near it.
 
-**Influences, each with its purpose** — monumental scale and atmospheric perspective: haze in receding layers, people dwarfed by what they built · formations and banners in a world older than its people · the disturbing beauty of destruction, held against the men under it · a commander watching the city his orders burn, with horrified complicity: over his shoulder against the burning city. Grammar, never imitation.
+Style: Monumental mythological realism, surrealist arthouse cinematography, large-format 65mm film aesthetic, Kodak Vision3-inspired color reproduction, painterly composition, sculptural human silhouettes, ancient brutalist architecture, monumental environmental scale, extreme human-to-environment scale contrast, carefully choreographed flowing fabrics, ritualistic visual staging, natural directional sunlight, dramatic chiaroscuro lighting, deep organic shadows, soft highlight roll-off, desaturated earthy tones, selective blood-red accents, muted blue-grey skies, authentic skin pores and imperfections, subtle photochemical film grain, physically grounded materials, architectural symmetry, intentional negative space, restrained cinematic color grading, timeless atmosphere, sophisticated high-fashion editorial direction.
 
-**Camera package** — large-format digital cinema, anamorphic lenses · 21:9 · 24 fps · 180-degree shutter · fine grain · deep focus · soft halation round fire and a faint horizontal lens streak on the brightest points · dark shapes near the lens framing the far light · light only from what we see: the crescent moon, fire, muzzle flash, the arcs, the lantern. Shots 1 and 3 move as written; every other shot is locked off at a person's eye height.
+Avoid oversaturated colors, artificial HDR, plastic skin, excessive digital sharpness, generic fantasy aesthetics, artificial glow and conventional vintage overlays.
+
+**Influences, each with its purpose** — military formations as mathematical patterns, then order destroyed by bombardment; a lone figure in a red train walking a lane between ranks: power as ritual; ground-level war with depth: foreground silhouettes, smoke lit from inside, something monumental seen through it. Grammar, never imitation.
+
+**Camera package** — large-format 65 mm film look · 2.35:1 · 24 fps, 180-degree shutter · the camera stays composed while the world breaks: slow aerial drifts, one controlled descent, one restrained hand-held track, then locked-off frames. Cold moonlight from a thin crescent moon at the upper left, half veiled by smoke; haze thickens with distance. Hard cuts at the stated times, no dissolves.
 
 ---
 
 ## VOICE DNA (immutable)
 
-No one speaks: no words, no singing. The armies: the roar of thousands, without words.
-CAEL, breath only: a big man of about forty-five breathing too hard for a man standing still, slow and heavy through the nose, held down; heard close in shot 5.
+No one speaks in this sequence. CAEL, breath only: a big man of about forty-five breathing too hard for a man standing still, slow and heavy through the nose, held down.
 
 ---
 
 ## AUDIO DESIGN
 
-Effects only, no music; spare enough that a song can be laid over it. Boots on glass, breath and gear; the hiss of the molten arcs and their bursts; rifle volleys; the thunder of the heavy guns; the crash of the meeting and the roar of the melee. Then far: a low hum while he holds, cut dead as his hand falls; the slam; fire roaring far off and wind; feet on stone and falling ash; a long, deep collapse. Loud, then vast, then far.
+Effects only. From the silence of thousands (shot 1) to the full roar of the war (shots 2–4), then quieter with each shot: one man's breath and a salvo, a city burning far off, hurrying feet, a long collapse arriving late across the plain.
 
 ---
 
 ## FIRST-FRAME ANCHOR
 
-Low among Aethelgard's running soldiers on the black glass plain at night: backs of greatcoats and black plate dark near the lens on both sides; far ahead, the city's terraces burning up the mountain to the Crown under a crescent moon; a glowing arc already high in the sky.
+From directly above, at night: a straight lane of pale dust runs up the centre of the frame between two black blocks of soldiers in perfect ranks, small torches along its edges. One small figure in black walks up it, a long blood-red train straight behind him. No picture is copied.
 
 ---
 
 ## SHOT-BY-SHOT BREAKDOWN
 
-### SHOT 1 — THE CHARGE
-**[TIME]** 0.0–6.0 s
-**[CAM]** 24 mm, low at a running man's hip among the soldiers, moving forward with them at running pace, steady.
-**[BLOCK]** Aethelgard's soldiers run past and ahead of the lens across the wet black glass, shields, spears and rifles; men dark at the frame edges, cut by them. Far ahead, the city climbs the mountain in fire to the Crown, the broken gate towers at its foot.
-**[ACT]** 0.0–2.0 s: the charge, hundreds running, the moon's sheen streaking on the glass under them. 2.0–4.0 s: a glowing arc of molten glass curves down out of the dark ahead and bursts on the plain to the left in a fountain of sparks; men duck and run on, shields up. 4.0–6.0 s: a volley flashes along the ranks behind, smoke rolling forward past the lens; another arc lands closer; a man falls and the line runs past him.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Boots on glass, breath, gear; the arcs' hiss and burst; the volley.
-**[STATE OUT]** The charge running on toward the gate.
+### SHOT 1 — CAEL ALONE
+**[TIME]** 0.0–5.0 s
+**[CAM]** God's-eye view, straight down from very high, 50 mm; a very slow drift up the lane at his pace. Symmetric.
+**[BLOCK]** The lane vertical through the centre; a black block of ranks on each side, the helmets a fine woven texture; Cael small at the centre, his train a straight red line several times his length.
+**[ACT]** He walks slowly up the frame, alone, upright. No soldier moves. Torch flames lean in the wind; moonlight glints on helmets.
+**[DIALOGUE] / V.O.** none
+**[SFX]** Wind; slow steps on dust; cloth dragging.
+**[STATE OUT]** Cael near the head of the lane, still walking.
 
-### SHOT 2 — THE GATE
-**[TIME]** 6.0–10.0 s
-**[CAM]** Hard cut. 35 mm, eye height on the plain before the fallen gate, horizon low, locked.
-**[BLOCK]** The two broken gate towers left and right of centre, black against the burning terraces above; out of the breach between them, toward camera, the army of Solforiz.
-**[ACT]** The pressure-guard pours out of the gate in a flood: plated hoods and dark glass eyes, green sashes, long narrow green banners streaming on tall poles above them, black-glass spears lowered. Flame lances spurt short jets of fire in the front rank; rifles flash among them. They run straight at the lens.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** The roar of thousands; flame lances; rifles.
-**[STATE OUT]** Solforiz's front rank filling the frame.
+### SHOT 2 — THE WAR FROM ABOVE
+**[TIME]** 5.0–11.0 s
+**[CAM]** God's-eye view, straight down from very high, 40 mm; a very slow drift along the diagonal.
+**[BLOCK]** As @Image 6 lays it out, with a pale lane of open ground on the diagonal between the black blocks and the tide under green banners.
+**[ACT]** 5.0–7.5 s: both armies pour into the lane; a volley ripples along the black front in flash and white smoke; the heavy guns fire. 7.5–9.0 s: the fronts meet along the whole lane at once; the front ranks buckle, a wave running down the line. 9.0–11.0 s: arcs of molten glass fall and burst, some small, one very large, at uneven moments; the blocks break into irregular knots of men; smoke spreads unevenly.
+**[DIALOGUE] / V.O.** none
+**[SFX]** The roar; volleys; the guns; the arcs' hiss and burst; the crash.
+**[STATE OUT]** One broken line; the order gone.
 
-### SHOT 3 — THE CLASH
-**[TIME]** 10.0–17.0 s
-**[CAM]** Hard cut. High above the plain, looking steeply down as @Image 6, 35 mm, drifting slowly forward and down toward the point where the fronts meet.
-**[BLOCK]** As @Image 6: Aethelgard's dense blocks at the lower left and along the bottom, its heavy guns at the lower-left corner; Solforiz pouring from the gate at the upper right under green banners; the lane of wet black glass between them, narrowing; the gate and the first terrace burning at the top.
-**[ACT]** 10.0–12.5 s: both armies run at each other; volleys ripple along Aethelgard's rear ranks in flashes and smoke; the heavy guns fire; molten arcs fall over Aethelgard's blocks and burst into rains of sparks. 12.5–14.0 s: the fronts meet along the whole lane, shields crashing; the front ranks buckle and break into each other in a wave down the line; flame lances spurt at the meeting. 14.0–17.0 s: the melee spreads back through the ranks; fires catch on the glass; smoke drifts across.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** The crash of the meeting; the roar of the melee.
-**[STATE OUT]** Two armies locked along one broken front.
+### SHOT 3 — THE DESCENT
+**[TIME]** 11.0–15.0 s
+**[CAM]** Oblique aerial, 28 mm, about forty-five degrees down, from the height of a tower; a slow controlled descent toward the fighting.
+**[BLOCK]** The line of fighting runs away into the haze; single soldiers now readable; tall columns of smoke rise past the lens; on the horizon, pale in the haze, the burning city and the Crown.
+**[ACT]** Men fight in knots and fall; green banners go down; a fireball lifts a column of smoke past us as the camera sinks.
+**[DIALOGUE] / V.O.** none
+**[SFX]** The battle rising; a fireball.
+**[STATE OUT]** The camera entering the smoke.
 
-### SHOT 4 — THE GUNS TURN
-**[TIME]** 17.0–21.0 s
-**[CAM]** Hard cut. 35 mm, eye height beside Aethelgard's gun line at the edge of the plain, locked; one gun's riveted carriage dark and close at the left edge of frame.
-**[BLOCK]** A line of heavy guns receding to the right, their crews in greatcoats small beside them; beyond, across the plain, the city climbing the mountain to the Crown, high under the moon.
-**[ACT]** The crews heave on the trails; the long barrels turn away from the gate and lift toward the Crown on the summit. The nearest gun fires: a great flash and a bank of smoke rolling across the frame.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Iron grinding; the guns' thunder.
-**[STATE OUT]** The guns laid on the Crown, smoke drifting.
+### SHOT 4 — AMONG THEM
+**[TIME]** 15.0–21.0 s
+**[CAM]** Ground level, shoulder height, 24 mm, a restrained hand-held track forward with Aethelgard's running soldiers; steady.
+**[BLOCK]** Three layers of depth: dark silhouettes of soldiers crossing close to the lens; men running and fighting in drifting smoke; beyond, through the smoke, enormous and pale, the burning terraces with the Crown above them.
+**[ACT]** Soldiers run past and with us, rifles levelled like spears. An explosion at left lights the smoke from inside and throws men down; a smaller one far right, a moment later. A masked soldier of Solforiz comes out of the smoke with a curved blade and is met.
+**[DIALOGUE] / V.O.** none
+**[SFX]** Boots; breath; two explosions of different size; blades.
+**[STATE OUT]** Smoke closing over the runners.
 
-### SHOT 5 — THE LAST SALVO (HAND FRAME)
+### SHOT 5 — THE LAST SALVO
 **[TIME]** 21.0–28.0 s
-**[CAM]** Hard cut. 40 mm, the lens 1.0 m behind the back of Cael's raised right hand, at the hand's height, level and square to it; deep focus; locked. Only his hand and bandaged forearm, entering from the bottom of frame.
-**[BLOCK]** He stands on the outwork. His open right hand centred, fingers up, thumb to frame LEFT, 65 percent of frame height. Beyond, sharp, across the plain: the city climbing in fire and haze to the Crown at the top of frame, above and between his fingertips. Every shutter in the ring is shut but the last, stalled halfway across its opening.
-**[ACT]** 21.0–23.5 s: the shutter hangs dead still; the air at its edge warps like heat; nothing glows. His fingers shake; the linen darkens. Gun flashes light the plain below. 23.5 s: the salvo goes in through the opening: fire blooms inside the Crown and out through the gap, embers rising. 25.5 s: his hand comes down and drops out of the bottom of frame; at once the shutter drops shut with its full weight; fire pushes out round its edges. 25.5–28.0 s: the Crown burning, far up.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** His breath, close; a low hum while he holds, cut dead as the hand falls; the slam and the hit, far.
-**[STATE OUT]** The shutter shut, fire round it; the hand gone.
+**[CAM]** Behind Cael's raised right hand, 85 mm, locked off; the hand sharp at the right of centre, the Crown sharp far beyond.
+**[BLOCK]** Only his right hand and bandaged forearm, from behind: the back of the hand to us, open, fingers up and together, thumb toward frame left. Low in the frame, soft, the heavy guns, barrels raised. Far and high, the Crown above the burning terraces.
+**[ACT]** 21.0–23.5 s: the hand is held up, dead still. 23.5 s: the guns fire as one: flash along the bottom of the frame, white smoke rolling through. 25.0 s: far up, fire blooms inside the ring of the Crown and breaks out through it. 26.0–28.0 s: the hand comes slowly down out of frame.
+**[DIALOGUE] / V.O.** none
+**[SFX]** His breath; the salvo, close; a second later the distant detonation.
+**[STATE OUT]** The Crown burning from inside.
 
-### SHOT 6 — THE BURNING CITY
+### SHOT 6 — THE CITY BURNS
 **[TIME]** 28.0–33.0 s
-**[CAM]** Hard cut. 35 mm, standing eye height, over Cael's right shoulder on the outwork, locked. His dark shoulder, high collar and the back of his head fill the left third, soft; the city sharp beyond.
-**[BLOCK]** Across the plain the whole capital climbs tier on tier to the Crown at the top of frame, haze in layers, each paler; the long green banners down the terrace walls; on the plain below, the fighting small and far.
-**[ACT]** Fire burns on every terrace; the flare stacks inside the Crown burst; the green banners burn from the bottom up, burning pieces falling. Cael does not move. Only smoke, fire and embers move.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Fire roaring far off; wind.
-**[STATE OUT]** The city burning to its summit; Cael still.
+**[CAM]** Behind Cael at shoulder height, 40 mm, locked off, exactly on the city's axis. Symmetric.
+**[BLOCK]** His head and shoulders from behind, dark, at the bottom centre, the red mantle on his shoulders. Beyond him the whole city as @Image 7 lays it out, rising tier on tier to the burning Crown.
+**[ACT]** He does not move. Every tier burns: ports glowing, flames climbing the walls, the long green banners burning from the bottom and falling. Embers pass him.
+**[DIALOGUE] / V.O.** none
+**[SFX]** The far roar of a burning city; wind.
+**[STATE OUT]** The city alight; Cael unmoved.
 
 ### SHOT 7 — THE LAST OF THEM
 **[TIME]** 33.0–38.0 s
-**[CAM]** Hard cut. Wide, 35 mm, eye level in the forecourt toward the foot of the great stair, locked.
-**[BLOCK]** As @Image 8: the stair climbs from lower centre into the burning city; the arch at frame right, its lantern's pale amber flame, the green flag bound beside it; the wrecked heavy guns dark on the wet paving. Liora on the lower flight behind the last civilians, the boy holding her coat.
-**[ACT]** Ash falls. Liora drives the last civilians down the stair, one arm sweeping them on, her green sash across her coat. 35.5 s: they reach the arch and pass under it. 36.5–38.0 s: she stops at the arch and looks back up at the burning terraces, the boy against her.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Feet on stone; falling ash; fire far off.
-**[STATE OUT]** Liora at the arch, looking up.
+**[CAM]** In the forecourt, eye height, 35 mm, locked off, facing the arch with the great stair rising behind it.
+**[BLOCK]** The arch at the centre, its lamp lit; the stair climbing behind it to fire at its top. Liora leads about twenty civilians in sandstone and brown wraps down the last steps toward the arch; the boy beside her, his fist in her robe.
+**[ACT]** She comes down fast, looking back up the stair, sweeping the others past her and under the arch; her green stole streams behind her. The boy stumbles; she lifts him by the arm without stopping. Ash falls through the lamp light.
+**[DIALOGUE] / V.O.** none
+**[SFX]** Hurrying feet; a child's breath in a mask.
+**[STATE OUT]** The civilians under the arch; Liora last.
 
 ### SHOT 8 — THE FALL
 **[TIME]** 38.0–45.0 s
-**[CAM]** Hard cut. Extreme wide, 24 mm, standing eye height on the plain, horizon low, locked.
-**[BLOCK]** In the foreground, small, the two armies still fighting on the black glass; beyond, the gate and the city climbing to the Crown on its great retaining wall, haze in layers, the moon above.
-**[ACT]** 38.0–40.0 s: the burning ring of the Crown leans outward off the summit. 40.0–42.0 s: it falls across the great retaining wall; the wall cracks and gives where it strikes. 42.0–45.0 s: terrace after terrace below settles and slides in fire and dust, the green banners going down with it; fire blooms inside the dust; embers rise in sheets; a wall of dust starts rolling down the mountain toward the plain. The fighting goes on, small, at its foot.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** A long, deep collapse: stone and iron grinding and breaking.
-**[STATE OUT]** The upper city gone into fire and dust; the armies still fighting below.
+**[CAM]** Extreme wide from far out on the plain, 40 mm, locked off, on the city's axis, held.
+**[BLOCK]** The whole burning city under a great empty night sky; on the plain below, the armies still fighting, tiny.
+**[ACT]** 38.0–40.5 s: the burning Crown tilts, breaks from the summit and slides down the upper terraces. 40.5–43.0 s: the upper terraces go with it in a slow avalanche of stone, fire and dust, the green banners with them; a wall of dust rolls down toward the gate. 43.0–45.0 s: only the dust moves; low on the horizon the black sky thins to a first deep blue-grey.
+**[DIALOGUE] / V.O.** none
+**[SFX]** A long, deep collapse arriving late; then wind.
+**[STATE OUT]** Dust where the Crown stood; the night thinning.
 
 ---
 
 ## PERFORMANCE ARC
 
-THE ARMIES: running → meeting → locked in the melee, fighting on while the city falls.
-CAEL: holding the shutter, shaking → lets it go → stands still and watches what he ordered, and does not look away. Never triumphant: the horror held under a body that does not move.
-LIORA: driving the last of them, fast and hard → looks back at the burning city. THE BOY: holds her coat.
+CAEL: a slow walk alone → one raised hand, held, then let fall → dead still before what he ordered. LIORA: fast and afraid, the others before herself.
 
 ---
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
 
-Fire is beautiful in the dark and falls on men. The hand that held the shutter open lets go, and the city dies. The city's green burns and goes down with it; one green sash is left standing at the arch. Each spectacle is followed by a small human frame.
+The top view is an emperor's power; the ground is his people's suffering; the hand is his burden. The red line is him; the green that burns is what he destroys.
 
 ---
 
 ## PHYSICS LOCKS
 
-The armies are crowds of separate men with real weight, never a liquid or a texture; no men merging or appearing. The molten arcs are heavy glass on slow curves, bursting into falling sparks where they land, never beams. Gunfire is flash and smoke at the gun; nothing glows in flight but the molten arcs. The held shutter stops dead halfway: no wobble, drift or rise; nothing glows; only the air at its edge warps. When the hand comes down, the shutter drops at once with its full weight. Fire blooms inside dust and smoke as many flames, never one round fireball. The fall has a visible cause: the ring strikes the retaining wall and the wall gives there; the terraces settle and slide in sequence, heavy and slow at that scale. Banners burn upward and fall in burning pieces.
+Crowds are separate men with real weight, never a liquid or a texture; no men merging or appearing. The arcs are heavy molten glass on slow ballistic curves, with no smoke trail, bursting into falling sparks: never beams or rockets. Gunfire is muzzle flash and white smoke at the gun; nothing glows in flight. Explosions differ in size and timing; smoke rises in columns and low uneven banks, never round puffs. Stone falls as heavy blocks. Cloth is heavy. Hands have five fingers.
 
 ---
 
 ## AUDIO LOCKS
 
-No speech, no lip movement, no music, no singing, no choir. Effects with a visible source only; no whoosh or magic sound for the hold, only the hum.
+No speech, no words, no music, no choir. Distant sound arrives late.
 
 ---
 
 ## CONTINUITY LOCKS
 
 **[POSITIVE]**
-- Faces, coats, plates and Cael's RIGHT-forearm bandage as the pictures in every shot; Solforiz's hoods and green sashes; Liora's green sash; the lantern amber; night, the moon and fire in every shot.
+- Night in all eight shots; fire the only warm light.
+- Cael, Liora and the boy as their pictures in face and costume; red only in Cael's mantle; green only on Solforiz.
+- Hard cuts at 5, 11, 15, 21, 28, 33 and 38 s.
 
 **[NEGATIVE]**
-- No airships or aircraft; no lasers, beams or glowing streaks of gunfire; no modern firearms or machine guns; no crown on Cael; no triumph, raised fist or smile; no looks into the lens; no green but Solforiz's sashes, banners and flag: no green light, glass, fire or sky; no glowing hand or magic effects; no single round fireball; no red cloth; no daylight, no sun; no extra fingers.
+- No copy of any picture's pose, framing, background or light.
+- No daylight, no ships, no red banners flying, no violet, no glowing armour, no lasers, no tracer streaks.
+- No knight's helm, no wooden bolt-action rifle, no rivets, no steampunk.
+- No camera shake, no slow motion, no text or logos, no speech, no music.
+- No morphing, no extra fingers, no second Cael.
 
 ---
 
 ## GENERATION PRIORITY ORDER
 
-1. Eight shots, hard cuts, at these times
-2. The armies as separate men with weight, meeting in shot 3
-3. The hold in shot 5: the shutter dead still, nothing glowing; it drops when the hand comes down
-4. The hand frame: right hand, back to camera, fingers up, thumb to frame left, 65 percent of frame height, deep focus
-5. Identity: Cael's face and bandage, Liora's green sash, Solforiz's hoods
-6. Green only on Solforiz; the lantern amber; fire the only warm light
-7. The fall's cause: the ring across the retaining wall
-8. Effects only: no voices, no music
+1. Eight separate shots at the stated times, night throughout.
+2. Scale and composition: god's-eye order, the descent, depth at ground level, symmetry.
+3. Crowds as separate men; fronts that truly meet; uneven fire and smoke.
+4. Cael's costume and hand; Liora and the boy.
+5. Colour: cold night, ember fire; red only on Cael; green only on Solforiz.
+6. Sound: effects only.
 
 ---
 
 ## FINAL STATE
 
-Awe turning to shame: the war was beautiful in the dark, and the man who ordered its last salvo could not look away as the city fell.
-
-Use hard cuts only between shots, no morphing or dissolves. Keep every character identical in every shot. No subtitles, on-screen text, letters, symbols, logos or watermarks anywhere.
+Awe turning into grief: the most beautiful thing in this world is burning down, and the man who ordered it has not moved.
 ```
 
 ## What to look for when it comes back
 
-- **The war (shots 1–3):**
-  - Men running and fighting with weight, never melting.
-  - The fronts meet in shot 3.
-  - The arcs read as molten glass and the gunfire as flash and smoke, never beams.
-- **The gate (shot 2):** Solforiz's hoods, green sashes and banners; flame lances.
-- **The guns (shot 4):** they turn and lift toward the Crown.
-- **The hold (shot 5):**
-  - The shutter is dead still, and nothing glows.
-  - It drops when the hand comes down.
-  - His right hand, back to camera, fingers up, thumb to frame left, five fingers.
-  - The Crown is sharp beyond.
-- **Cael (shot 6):** still, over his shoulder, the greatcoat and plates, no cloak, no crown.
-- **Liora (shot 7):** her green sash, the boy, the arch with its amber lantern and bound flag.
-- **The fall (shot 8):** the ring strikes the retaining wall before the terraces go; the fighting goes on small below.
-- **Sound:** effects only, with no voices and no music.
-- **Throughout:** no text, no ships, no daylight; green only on Solforiz.
+- **Eight shots, hard cuts** at about 5, 11, 15, 21, 28, 33 and 38 s. Night in every one: no daylight, no sun.
+- **Cael alone (shot 1):** straight down, the lane, the black blocks, one red line. No soldier moves.
+- **The war from above (shot 2):** separate men; the fronts meet along the whole lane; the blocks lose their order; arcs burst into sparks; gunfire is flash and white smoke.
+- **The descent (shot 3):** the camera sinks; single soldiers readable; smoke columns; the city on the horizon.
+- **Among them (shot 4):** depth in three layers; explosions light the smoke; the city and the Crown through it; the camera steady.
+- **The last salvo (shot 5):** his right hand from behind, five fingers, thumb to frame left, the bandage; the Crown sharp beyond; the guns fire; fire blooms inside the ring; the hand comes down.
+- **The city burns (shot 6):** symmetric, over his still shoulder; the green banners burning; the red mantle.
+- **The last of them (shot 7):** Liora's face and green stole; the boy and his mask; the arch and its lamp.
+- **The fall (shot 8):** held wide; the Crown and the upper terraces slide down with weight; the fighting small below; the sky beginning to thin.
+- **Soldiers of Aethelgard:** statue helmets and long seamless rifles, never a knight's helm or a bolt-action rifle.
+- **Colour:** red only on Cael; green only on Solforiz; no violet, no lasers, no tracer streaks.
+- **No copy of a still:** no shot opens on a reference picture or repeats its framing.
+- **Sound:** effects only, no voices, no music.
+- **No text anywhere.**
 
 ## Take log
 

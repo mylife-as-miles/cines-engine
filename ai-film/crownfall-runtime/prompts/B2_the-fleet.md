@@ -1,103 +1,90 @@
-# Crownfall: King of Kings · RUN:TIME · B2 · The fleet · beat 2 · 0:44–1:26 (generate 45 s)
+# Crownfall: King of Kings · RUN:TIME · B2 · The fleet, at dawn · beat 2 of 2 · film 0:44–1:26.5 (generate 45 s)
 
-The second of the cut's two HappyWan generations (`design/CUT.md`, Beat 2, "The fleet", shots 1–8). It picks up on a hard cut from Beat 1's last frame, the red dawn, and runs from a shadow over the army to the banners opening under the fleet. In the edit the song carries shots 1–5 and stops at its drop, 32.0 s into this beat (film 1:16.0), on the captain's first word. From there the take's own sound plays alone. The green is Liora's sash, the last green standing.
+The second of the cut's two HappyWan generations: dawn after the fall, from the shadow over the stilled field to the banners opening under the fleet. Eight shots joined by hard cuts. Your song carries the first five and stops dead at 32.0 s into this beat (film 1:16.0), on the captain's first word; from there the take's own sound plays alone.
 
-**Rewritten 12 December as a musical, on the author's brief** ("in the middle part Solforiz is destroyed and we see the massive fleet of Kwind-09 and Korvenia... and we see Cael's hand shaking, with his man saying 'We started this, let's end this': that's when the musical will end"):
-- the fall has moved to Beat 1; this beat is the fleet, the ward, the boy, the shaking hand, the captain's line, the closed hand and the banners;
-- the captain's line is the author's own words;
-- there is no music in the take: the song is laid in the edit;
-- there is no audio reference. Beat 1 now has no dialogue, so there is no line of Cael's to pass. His voice rests on the Voice DNA, kept word for word from the earlier Beat 2 (Beat 1 now gives him breath only).
+**Rewritten 12 December, about 20:00 UTC,** for dawn, the new look, the author's rule on references, and the notes on the night test the author pasted at 19:35.
+
+What the notes on the test changed:
+- **Shot 1 is the still wide after the battle:** the devastated field at dawn, almost no movement, the last tired fighting. The shadow then crosses it. The notes ask for grief here, not spectacle.
+- **The fleet is revealed on a slow upward tilt,** at 50 mm, from the gate towers into the haze.
+- **The trembling hand is an extreme close-up, almost static,** at 100 mm: one small human gesture cut against the ruin and the fleet. The notes call this cut the film's signature: the scale of his power, then its cost.
+- **The camera stays composed:** locked-off frames and that one tilt.
+- **The films the notes name are not in the prompt.**
 
 Choices of mine, for the author to overrule:
-- **Frame 0 is a hard cut in from @Image 1:** the same red dawn and the same direction (facing the ruins), now at 35 mm among the ranks behind the captain.
-- **Geography:**
-  - The sun is low behind the fallen gate, in the smoke.
-  - The fleet comes out of that smoke over the gate towers (shot 2, looking back from the forecourt). It passes over the army and hangs over the ruins where the Crown stood (shots 5, 7 and 8, looking toward the ruins).
-  - In shot 1 its shadow slides from behind the army toward the ruins.
-- **The arch:** the lantern smashed in Beat 1, and the furled green flag is lost in the dust. The prompt says so, because @Image 7 shows both. Liora holds only the lantern's round mirror.
-- **Liora's sash is also written as a wardrobe override,** in case her sheet (R09) was drawn before the sash was added to R02.
-- **Shot 4:** the boy points past the lens; Cael is not in that frame. "Where Cael once held it" belongs to the screenplay. The take can only show her hand settling over her wrist.
-- **Shot 6:** the camera stands in front of the pair. Cael's shoulder is soft in the left third, facing past the lens, and the captain stands half a step behind him, facing us.
-  - "We started this." is said with the captain's eyes on the ranks.
-  - "Let's end this." is said with his eyes on the king.
-- **Shot 7:** we see only the back of his hand, so "Raise the banners." is spoken from just in front of the lens. There are no lips to sync.
-- **Shot 8, timed for the edit's cut at about 42.5 s:**
-  - the cord torn by 37.3 s;
-  - the first banner open at 37.5 s;
-  - the cry at 37.8 s, taken up from 38.6 s;
-  - the housings open by 41.5 s;
-  - then the wide held still to 45 s as a handle.
-- **The ward stays on in shot 8:** a thin violet column from the first ship's keel onto the far arch. It is light only, kept because the stones are still held.
-- **Furnace amber comes back once,** as small points inside the opened weapon housings (bible 10.14).
-- **The sky's hex** is the old B2's orange-red #A8432A low by the sun, deepening to rust above, so the banners' #8E1B1B reads darker.
-- **The lyric** "Saurez-vous aimer un miroir fidèle" lands at film 1:03, which is 19 s into this beat, as Liora raises the mirror.
+- **Every still is a guide, never a frame.** The arch and the fleet are spatial guides only. The first ship's still gives its design only. My reading of the rule for the five character stills: face, build and costume only, never their pose, framing, background or light.
+- **Where things are:** the army stands on the plain facing the ruined city, with the low sun at frame left. The fleet comes out of the haze beyond the ruin, toward the army, and hangs above the ruin, so it is "where the Crown stood" behind the shaking hand and behind the banners.
+- **The mirror:** Liora flashes the temple lamp's round mirror in the low sun, four hard glints at the keel. At dawn the sun can do it; no flame is needed.
+- **The ward** is a pillar of pale, colourless light from the lens in the first ship's keel. No violet. It stays on to the end.
+- **Shot 6:** the camera stands in front of the two men. Cael's shoulder is soft in the left third; the captain is half a step behind him, facing us, and looks along the ranks, then at his king.
+- **Shot 7:** only the back of Cael's hand is in frame, so "Raise the banners." has no lips to sync.
+- **Shot 8's timing for the edit's cut at 42.5 s:** the cord torn by 37.3 s, the first banner open at 37.5 s, the cry at 37.8 s, taken up from 38.6 s by some of the men, then the wide held to 45 s as a handle.
+- **Voice DNA is copied unchanged** from the earlier Beat 2 for Cael, the captain and the standard-bearer.
+- **The soldiers' helmet and rifle are written in words,** replacing what R04's third figure shows.
+- **The style block is word for word.**
 
-## References, in this order (8 images)
+## References, in this order (8)
 
-1. Beat 1's last frame: the red dawn. The army of Aethelgard small in its ranks among abandoned cannon under a blood-red sky, the standard-bearer at the right with his bound banner lowered. Exported from B1 at full size.
-2. CAEL (character sheet, three panels, R08)
-3. LIORA (character sheet, three panels, R09)
-4. THE BOY (identity still, full figure, R03)
-5. THE CAPTAIN AND THE STANDARD-BEARER (identity still: two full figures side by side, R04)
-6. SOLFORIZ AND THE CROWN (environment, R05)
-7. THE FORECOURT, THE GREAT STAIR AND THE ARCH (environment, R06)
-8. THE FIRST SHIP (prop sheet, four views, R07)
+1. CAEL, R01 second pass (Higgsfield job a0c3dca4-4c34-4c52-a364-d67c6a07fb47): face, build and costume only
+2. THE CAPTAIN (left) AND THE STANDARD-BEARER (middle), R04 second pass (job 9f3be15c-eb6d-4109-9453-31c25b7eb2a1): faces and costume only; the third figure's helmet and rifle are overridden in words
+3. LIORA, R02 (job 2985b8cd-170d-4a5f-87cf-42a64f1841aa): face, build and costume only
+4. THE BOY, R03 (job 0bec4227-2d7f-40d8-91c6-f61f60fb0d7a): face and clothes only
+5. THE SOLDIERS OF SOLFORIZ, R10 (job c5dc3ba2-17b6-4447-be7a-c58c79c2d7b2): costume only
+6. THE ARCH AND THE GREAT STAIR at dawn, R06 (job 79f43fbe-3d01-4083-bd7b-7fc1783b63c8): spatial guide only
+7. THE FIRST SHIP, R07 (job 8fbc0fd8-5a28-4bd1-b46b-13702405e23b): the ship's design only
+8. THE FLEET, R11 (job 2c7d41e6-bb48-4936-acc8-13ce6907ac72): spatial guide only
 
 ## Settings
 
-- **Model:** Higgsfield `happy_wan` (Happy Wan), mode `generate`.
-- **Media:**
-  - eight `image_references` in the order above;
-  - no audio reference.
-- **Format:**
-  - 45 s, 21:9, 720p (quoted at 90 credits on 12 December 2026), or 480p (quoted at 45 credits). The resolution is the author's choice.
-  - `generate_audio` on.
-  - One candidate.
-- **Prompt length:** 14,980 characters (limit set for this cut: 15,000).
-- **Afterwards, here, at no cost:**
-  - intake: a contact sheet and the cut points;
-  - the edit to CUT.md's length, cutting at about 42.5 s (film 1:26.5);
-  - the song laid under shots 1–5, stopping dead at its drop at 32.0 s (film 1:16.0);
-  - the subtitle *Burn the sky!* under "Vael-bryna!";
-  - the grade, grain and mix.
+- **Model:** Higgsfield `happy_wan` (Happy Wan), mode `generate`, with the eight pictures above as `image_references` in this order. No audio reference.
+- **Format:** 45 s, 21:9, 720p (recommended) or 480p: the author's choice. Never 1080p.
+- **Cost:** quoted by Higgsfield on 12 December 2026 with these eight references: 90 credits at 720p, 45 credits at 480p. Balance 564.58.
+- **Sound:** `generate_audio` on: three spoken lines and effects. No music.
+- **Candidates:** one.
+- **Prompt length:** 14,993 characters (the limit set for this cut is 15,000).
+- **After the take, free fixes in the edit:** cut at about 42.5 s (film 1:26.5); the song under shots 1–5, stopping dead at 32.0 s; the subtitle *Burn the sky!* under "Vael-bryna!"; the grade, grain and mix.
 
 ## The prompt
 
 ```text
 # AUTEUR VIDEO PROMPT
 
-## CROWNFALL: KING OF KINGS — BEAT 2 · THE FLEET
+## CROWNFALL: KING OF KINGS — BEAT 2 · THE FLEET, AT DAWN
 
-References: @Image 1 — previous sequence's last frame: THE RED DAWN · @Image 2 — character: CAEL · @Image 3 — character: LIORA · @Image 4 — character: THE BOY · @Image 5 — characters: THE CAPTAIN AND THE STANDARD-BEARER · @Image 6 — environment: SOLFORIZ AND THE CROWN · @Image 7 — environment: THE FORECOURT, THE GREAT STAIR AND THE ARCH · @Image 8 — THE FIRST SHIP
+References: faces, builds and costumes only: @Image 1 — CAEL · @Image 2 — THE CAPTAIN (left) AND THE STANDARD-BEARER (middle) · @Image 3 — LIORA · @Image 4 — THE BOY · @Image 5 — THE SOLDIERS OF SOLFORIZ · spatial guide only: @Image 6 — THE ARCH AND THE GREAT STAIR · design only: @Image 7 — THE FIRST SHIP · spatial guide only: @Image 8 — THE FLEET
 
-Reference-to-video · 45 s · 8 shots, hard cuts · 21:9
+Reference-to-video · 45 s · 8 shots, hard cuts · 2.35:1
 
 ---
 
 ## SCENE INTENT
 
-A 45-second sequence from a war epic, at a blood-red dawn after a city has burned. A foreign fleet fills the sky over the ruins and shelters the city's last survivors with violet light. A child points out the king who did this; his captain gives him no pardon; he forces his shaking hand shut and orders the banners raised. We must feel he has chosen to go on, against the sky itself, and that not all his men go with him.
+Dawn after the fall of the Crown. A vast shadow crosses both armies and the last fighting stops: a fleet comes out of the morning haze above the ruined city. Its first ship holds up a collapsing arch over the last civilians with a pillar of pale light. King Cael, who has just won, watches, and his hand shakes. His captain says what must be said; Cael forces the hand shut and orders the banners raised. A victory becomes the start of a greater war.
 
 ---
 
 ## GLOBAL LOCKS
 
-**Character identity** — CAEL exactly as @Image 2: about forty-five, broad, greying dark hair, a short dark beard. LIORA exactly as @Image 3: about twenty, slight, warm brown skin, black hair pulled back. THE BOY exactly as @Image 4: about six, a respirator a size too big. THE CAPTAIN exactly as @Image 5, left: about fifty, square, clean-shaven, grey hair cropped. THE STANDARD-BEARER exactly as @Image 5, right: about eighteen, young and thin.
-**Wardrobe override** — Cael exactly as @Image 2: dented blackened plate, a charcoal wool cloak, no crown or emblem; his RIGHT forearm bandaged in grey linen, the blood soaked through near-black, never red. Liora exactly as @Image 3, plus for this sequence a broad sash of plain Solforiz glass-green cloth (#2A7A50) across her body over the ash-and-umber coat, no emblem: her signal keeper's uniform, in every shot she is in. The boy holds her coat.
+**Character identity** — CAEL exactly as @Image 1 in face, build and costume: a king of about forty-five, tall and heavy; weathered bronze skin, short greying hair and beard, deep-set grey eyes; a long black robe under one seamless shell like carved black basalt; a blood-red mantle with a train many metres long; bare-headed, no crown. THE CAPTAIN exactly as the left figure of @Image 2: about fifty, clean-shaven, cropped grey hair, a curved blade at his hip. THE STANDARD-BEARER exactly as the middle figure of @Image 2: about eighteen, thin, holding a tall black pole with a banner bound in black. LIORA exactly as @Image 3: about twenty; sandstone robe, pale ceramic breast-piece, a long deep-green stole. THE BOY exactly as @Image 4: about five, a small respirator mask, grey scarf. THE ARMY OF AETHELGARD: the seamless black stone-like shell over an earth-brown robe. THE SOLDIERS OF SOLFORIZ exactly as @Image 5: hoods, pale ceramic masks, deep-green stoles.
+**Wardrobe override** — For this sequence every soldier of the line of Aethelgard wears a smooth black helmet shaped like the head of an ancient statue and carries a long, dark, seamless rifle with a blade beneath the muzzle, replacing those of the right figure in @Image 2. The bandage on Cael's right forearm is soaked near-black. Nothing else changes.
 
-**Location / environment continuity** — SOLFORIZ as @Image 6, now ruined: where the upper city and THE CROWN stood, only red sky and smoke over smouldering stumps of terraces. THE FORECOURT exactly as @Image 7: broken paving, abandoned cannon, the foot of the great stair, the stone ARCH, now cracked; its lantern and furled flag gone in the dust. The two broken gate towers behind the army, toward the low sun. The army faces the ruins.
+**Location / environment continuity** — The pictures are guides, never frames. @Images 1–5 give faces, builds and costumes only: never their poses, framing, backgrounds or light. @Images 6 and 8 are spatial guides only: take from each where things stand, the geometry and the camera's side; do not reproduce their exact positions, textures, light, colours or finish. @Image 7 gives the first ship's design only. No shot begins on a picture or copies one. THE FIELD: a vast plain of pale dust before the ruined city, strewn with the wreck of the night: broken stone, fallen green banners, the dead, small dying fires. THE RUIN: a mountain of stepped sandstone terraces whose summit is gone, smoke and dust where the Crown stood; two square gate towers still standing at its foot. THE ARCH (geometry as @Image 6): at the foot of the great stair, one monolithic sandstone block with a round opening. THE FIRST SHIP (design as @Image 7): a colossal hull like a stepped temple turned upside down, dark weathered stone, ringed by three hoops of polished silver, a round clear lens in its keel. THE FLEET (formation as @Image 8): dozens of ships in ranks mirrored about the first ship, stepped stone hulls and, fewer, long silver hulls ringed with hoops. It comes from beyond the ruin toward the army and hangs above the ruin.
 
-**Props and temporal state** — THE MIRROR: the lantern's round mirror, in Liora's hand. THE BANNERS: bound tight in black cord round their poles, near-black, until shot 8. THE FIRST SHIP exactly as @Image 8: an armoured hull of riveted dark iron hung with rows of dull silver plates, grey lifting envelopes above in cables, shut weapon housings along each flank, a round lens under the keel; every ship of the fleet is of its make. Since @Image 1 the dust has thinned; embers fall like snow.
+**Props and temporal state** — Dawn in every shot. Aethelgard's banners stay bound in black until shot 8. The pillar of pale light stands from shot 3 to the end. Liora holds a round polished mirror.
 
 ---
 
 ## MOVIE COLOR
 
-The blood-red dawn through smoke in every shot: orange-red #A8432A low by the sun, deepening to dark rust above, over ochre dust #B59A6A; far forms fade into it; skin natural. Each accent belongs to one thing: Solforiz glass-green #2A7A50, only Liora's sash, the last green standing; ward violet #7C4DF0, only as light from the keel; silver #B9BEC3, only the ships' plates on dark iron; deep crimson #8E1B1B cloth, only the opened banners in shot 8, darker and more saturated than the sky, the only red cloth; furnace amber #E08A3A once, as points inside the opened weapon housings. All else desaturated.
+Dawn after fire: a muted blue-grey sky #829498, paler and warmer toward the low sun; sandstone #B6A58A in stone and dust, warm where the sun rakes it; obsidian black #171713 in armour and the ships' undersides; earth brown #68513D in robes; Solforiz's muted sacred green #2A7A50 only on their stoles and fallen banners; blood red #791E17 in Cael's mantle and, in shot 8, the opened banners: the strongest colour in the frame. The pillar of light is pale and colourless, like sun through an opening in a temple roof, full of dust.
 
-**Influences, each with its purpose** — monumental scale and atmospheric perspective: oppressive machinery, a restrained camera, people dwarfed, far forms fading into haze. Military formations and banners in a world older than its people. Burning land under a blood-red sky; a king isolated by his ambition. The disturbing beauty of destruction, held against human suffering. Grammar, never imitation.
+Style: Monumental mythological realism, surrealist arthouse cinematography, large-format 65mm film aesthetic, Kodak Vision3-inspired color reproduction, painterly composition, sculptural human silhouettes, ancient brutalist architecture, monumental environmental scale, extreme human-to-environment scale contrast, carefully choreographed flowing fabrics, ritualistic visual staging, natural directional sunlight, dramatic chiaroscuro lighting, deep organic shadows, soft highlight roll-off, desaturated earthy tones, selective blood-red accents, muted blue-grey skies, authentic skin pores and imperfections, subtle photochemical film grain, physically grounded materials, architectural symmetry, intentional negative space, restrained cinematic color grading, timeless atmosphere, sophisticated high-fashion editorial direction.
 
-**Camera package** — large-format digital cinema look, spherical primes · 21:9 · 24 fps · fine grain · deep focus · no flare or bloom · a person's eye height in every shot, never in the air (shot 8 from a rubble mound a man could stand on) · locked off throughout. Light only from things we can see: the low sun through smoke, fire on the ruins, the ward. Layered haze in every exterior. Shadows charcoal, never black; hands never go dark.
+Avoid oversaturated colors, artificial HDR, plastic skin, excessive digital sharpness, generic fantasy aesthetics, artificial glow and conventional vintage overlays.
+
+**Influences, each with its purpose** — the still wide after a battle: grief, not spectacle; a fleet as architecture in the sky, mirrored, receding into haze; one small trembling hand cut against monumental destruction; enormous red cloth opening across ancient stone as ritual. Grammar, never imitation.
+
+**Camera package** — large-format 65 mm film look · 2.35:1 · 24 fps, 180-degree shutter · a composed camera: locked-off frames and one slow upward tilt. A low sun just above the horizon at frame left, raking faces, stone and cloth, long shadows; Shallow focus only in shots 4–7. Hard cuts at the stated times, no dissolves.
 
 ---
 
@@ -111,13 +98,13 @@ THE STANDARD-BEARER: about eighteen; a thin, hoarse young tenor; "Vael-bryna!" t
 
 ## AUDIO DESIGN
 
-No music: a song is laid in later. Under everything: wind, far fire, hissing pipes. Shot 1: a slow, heavy pulse felt in the chest. Shot 2: engines rising until they bury all else. Shots 3–4: engines farther off; four bright glass ticks, one bell note, the low hum of the ward. Shot 5: his breath; engines. Shots 6–7: engines low, each line close and clear. Shot 8: the cry, ragged, then many voices; cloth snapping; housings unlocking; engines.
+No music. Battle dies under the shadow; then wind and a vast low hum as the fleet comes: no engines. Stone cracking; a deep soft tone as the light arrives; silence. Wind and one man's breath. Two lines, close and dry. Then cords torn, heavy silk cracking open, and the cry, ragged.
 
 ---
 
 ## FIRST-FRAME ANCHOR
 
-Frame 0 is a hard cut in from @Image 1: the same blood-red dawn and direction (facing the ruins), now among the ranks behind the captain's right shoulder.
+Dawn on the devastated field, wide and still: a low sun through smoke at frame left, long shadows; a few knots of exhausted men still fighting; the captain at the right; the ruin beyond. No picture is copied.
 
 ---
 
@@ -125,164 +112,149 @@ Frame 0 is a hard cut in from @Image 1: the same blood-red dawn and direction (f
 
 ### SHOT 1 — THE SHADOW
 **[TIME]** 0.0–6.0 s
-**[CAM]** Medium-wide, 35 mm, eye level among the ranks, just behind the captain's right shoulder, locked.
-**[BLOCK]** The captain's shoulder and grey head soft at frame left; black-armoured ranks beyond, small against the smouldering ruins under the red sky; embers falling.
-**[ACT]** Stillness (0.0–1.5 s). A vast shadow slides across the army from behind the camera toward the ruins, rank after rank going dark (1.5–4.0 s). The captain turns from the ruins and looks up at the sky behind us (4.0–6.0 s). Heads lift along the ranks.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** A slow, heavy pulse.
-**[STATE OUT]** The army in shadow; the captain's face turned up.
+**[CAM]** Static wide, 40 mm, eye height, locked off, facing the ruin across the field.
+**[BLOCK]** The field in depth: fallen men and green banners near us; knots of soldiers of both armies still fighting, slowly, in the middle distance; the captain at the right, blade in hand; the ruin beyond.
+**[ACT]** 0.0–2.0 s: the fighting, tired and heavy. 2.0–4.5 s: the edge of a vast shadow slides across the plain and over the men, taking the sunlight off them; blades stop; helmets and masked heads turn upward. 4.5–6.0 s: the captain lowers his blade and looks up, the sun leaving his face.
+**[DIALOGUE] / V.O.** none
+**[SFX]** Battle dying to silence; wind; a low hum beginning.
+**[STATE OUT]** Both armies still, looking up, in shadow.
 
 ### SHOT 2 — THE FLEET
-**[TIME]** 6.0–17.0 s
-**[CAM]** Extreme wide, 24 mm, eye level from the forecourt looking back to the fallen gate, horizon low, two-thirds sky, locked.
-**[BLOCK]** Abandoned cannon and a few soldiers small in the foreground for scale; the two broken gate towers against red smoke and the low sun.
-**[ACT]** In the red smoke above the towers: lights (6.0–8.0 s), then a dark mass (8.0–10.0 s). The first ship comes out of the smoke, haze before it: a dark monolithic slab of iron hung with silver plates, underside black, keel lens unlit, larger than the gate towers, its envelopes out of the top of frame (10.0–13.0 s). It keeps coming, slowly. Behind it, two more (13.0–14.5 s); then a formation (14.5–16.0 s); then more, filling the sky, out of frame on every side (16.0–17.0 s).
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Engines, burying every other sound.
-**[STATE OUT]** The sky full of iron.
+**[TIME]** 6.0–16.0 s
+**[CAM]** Low on the plain behind the army, 50 mm, on the city's axis; a slow upward tilt from the gate towers into the sky. Symmetric.
+**[BLOCK]** At the bottom the backs of the army, tiny; beyond them the gate towers and the broken summit; above, a bank of morning haze filling the sky.
+**[ACT]** 6.0–10.0 s: out of the haze, bow-on at the centre, the first ship comes slowly forward, many hundreds of times the size of the gate towers beneath it, the low sun running along its silver hoops. 10.0–16.0 s: behind it and to both sides, rank on rank in mirrored order, dozens more come out of the haze, each rank paler and bluer, until the sky is full and their end is not seen.
+**[DIALOGUE] / V.O.** none
+**[SFX]** The low hum deepening; wind.
+**[STATE OUT]** The fleet hanging over the ruin.
 
 ### SHOT 3 — THE WARD
-**[TIME]** 17.0–24.0 s
-**[CAM]** Medium, 35 mm, Liora's standing eye level under the arch, locked.
-**[BLOCK]** Under the cracked arch: Liora left of centre, her green sash across her coat, the boy at her coat, a dozen dust-grey survivors behind. Above, the dark belly of the first ship; bars of sun move through its rigging.
-**[ACT]** The arch gives: cracks run, stones break loose and drop (17.0–18.5 s). A moving bar of sun crosses Liora (18.5–19.5 s). She raises the mirror and throws four even flashes up at the ship's belly (19.5–21.5 s). A bell note: violet light drops straight down from the keel through the arch (21.5 s). The falling stones stop above their heads, held dead still, dust drifting past them (22.0–24.0 s). The survivors look up; her green sash under the violet light.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Four bright ticks; one bell note; the hum of the ward.
-**[STATE OUT]** Stones held above them; everyone lit violet; the sash still reads green.
+**[TIME]** 16.0–23.0 s
+**[CAM]** In the forecourt, low, 28 mm, locked off, looking up past the arch at the dark keel filling the sky.
+**[BLOCK]** The arch at the centre, as @Image 6 lays it out; beside it Liora, the boy against her, a few civilians crouched; high above, the keel with its round lens.
+**[ACT]** 16.0–18.0 s: the arch cracks through; blocks break from the wall above and begin to fall. Liora lifts the mirror into the low sun and flashes it at the keel four times: four hard glints. 19.5 s: the lens brightens and a pillar of pale, colourless light falls onto the arch. 20.5–23.0 s: the falling blocks slow and stop inside the light, above their heads. Her green stole moves in the light.
+**[DIALOGUE] / V.O.** none
+**[SFX]** Stone cracking; a deep soft tone as the light arrives.
+**[STATE OUT]** The stones held in the light; the civilians alive.
 
-### SHOT 4 — THE BOY
-**[TIME]** 24.0–27.0 s
-**[CAM]** Medium close, 50 mm, eye level, under the violet light, locked.
-**[BLOCK]** Liora and the boy under the arch, the held stones soft above them.
-**[ACT]** The boy finds Cael across the forecourt and points at him, past the lens (24.0–25.0 s). Liora lowers the boy's hand (25.0–25.8 s). Her own hand settles over her wrist (25.8–26.5 s). She looks at Cael: no plea, no forgiveness (26.5–27.0 s).
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** The ward's hum.
-**[STATE OUT]** Her eyes on him.
+### SHOT 4 — HIS FACE
+**[TIME]** 23.0–27.0 s
+**[CAM]** Close-up, 85 mm, eye height, locked off.
+**[BLOCK]** Cael's face fills the frame, turned a little to frame left, the low sun raking it from the left: pores, dust, soot in every line.
+**[ACT]** Nothing moves but his eyes: up, along the fleet, then down to the pillar of light. The jaw is set. One slow breath.
+**[DIALOGUE] / V.O.** none
+**[SFX]** Wind; his breath.
+**[STATE OUT]** His eyes fixed ahead.
 
 ### SHOT 5 — THE SHAKING HAND
 **[TIME]** 27.0–32.0 s
-**[CAM]** The hand frame: 40 mm, 1.0 m behind the back of his RIGHT hand, square to it, at its height, level; deep focus; locked.
-**[BLOCK]** The back of Cael's open RIGHT hand centred, half raised, fingers to frame top, thumb to frame left, 65% of frame height; the bandaged wrist below, soaked near-black. Beyond the fingers, sharp, where the Crown stood: red sky, smoke, and the fleet hanging over the ruins.
-**[ACT]** The open hand shakes, a tremor he cannot stop. Nothing else moves but smoke and embers.
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** His breath, close; engines.
-**[STATE OUT]** The open hand shaking against the fleet.
+**[CAM]** Extreme close-up, 100 mm, almost static; the hand sharp, the distance soft but readable.
+**[BLOCK]** Only his right hand and bandaged forearm at the right of centre, half raised at chest height, seen from behind: the back of the hand to us, open, fingers apart, thumb toward frame left; the bandage soaked near-black. Beyond it, where the Crown stood: the ruin, the pillar of light, the fleet filling the sky.
+**[ACT]** The hand trembles, small and fast, and he cannot stop it. He holds it there.
+**[DIALOGUE] / V.O.** none
+**[SFX]** Wind; his breath, held down.
+**[STATE OUT]** The hand open, still shaking.
 
 ### SHOT 6 — THE CAPTAIN
 **[TIME]** 32.0–34.5 s
-**[CAM]** Medium close, 50 mm, eye level, in front of the pair, locked: Cael's shoulder and the side of his head soft in the left third, facing past the lens; the captain's face sharp beyond, half a step behind him, facing us.
-**[BLOCK]** The ranks soft behind him; hulls across the red sky.
-**[ACT]** The captain, no pardon in his face, looks past the king along the ranks (32.0–32.8 s), then at him (33.0 s).
-**[DIALOGUE] / V.O.** CAPTAIN: "We started this. Let's end this." (32.0–34.2 s) — low and hard, to the king's back.
-**[SFX]** Engines low and steady.
-**[STATE OUT]** The captain's eyes on the king.
+**[CAM]** Medium close, 50 mm, eye height, locked off, from in front of the two men.
+**[BLOCK]** Cael's shoulder and the line of his jaw, soft, in the left third of the foreground; half a step behind him, sharp, at the right of centre, the captain facing us; the black ranks soft behind.
+**[ACT]** The captain looks along the ranks, then at his king.
+**[DIALOGUE] / V.O.** THE CAPTAIN, from 32.0 s, low and hard: "We started this. Let's end this."
+**[SFX]** Wind only.
+**[STATE OUT]** The captain's eyes on Cael.
 
 ### SHOT 7 — THE CLOSED HAND
 **[TIME]** 34.5–36.5 s
-**[CAM]** Hard cut to exactly shot 5's hand frame.
-**[BLOCK]** As shot 5: the back of his open RIGHT hand, fingers up, thumb left, 65% of frame height; beyond, the fleet.
-**[ACT]** He forces the hand shut, the fingers folding against the shaking into a fist (34.5–35.3 s). The fist holds, still shaking.
-**[DIALOGUE] / V.O.** CAEL (unseen, just in front of the lens): "Raise the banners." (35.3–36.4 s) — quiet.
-**[SFX]** Engines; his breath.
-**[STATE OUT]** The fist against the fleet.
+**[CAM]** As shot 5, 100 mm, locked off.
+**[BLOCK]** The back of his open, shaking hand; the fleet beyond.
+**[ACT]** He forces the fingers shut into a fist; the shaking stops; the fist holds steady.
+**[DIALOGUE] / V.O.** CAEL, off-screen, at 35.0 s, quiet: "Raise the banners."
+**[SFX]** Wind.
+**[STATE OUT]** A closed, steady fist against the fleet.
 
 ### SHOT 8 — THE BANNERS
 **[TIME]** 36.5–45.0 s
-**[CAM]** Wide, 24 mm, from standing height on a rubble mound behind the army, slightly above the ranks, horizon low, locked.
-**[BLOCK]** The army in formation across the lower third, backs to us, ranks receding toward the ruins; Cael small at the centre of the front rank, the captain half a step behind; the standard-bearer near us, right. Beyond, the ruined capital burning; above it the fleet in the red sky, the first ship whole for the first time, the formation filling the sky behind. A thin violet column still falls from its keel onto the far arch.
-**[ACT]** The standard-bearer tears the black cord off (36.5–37.3 s); his banner opens alone, deep crimson (37.5 s). Banner after banner opens down the ragged line (38.6–41.0 s); not every man; not the captain; Cael does not turn. Weapon housings open along the nearest hull, amber points inside (40.5–41.5 s). The wide holds still from 41.5 s to the end: the army, the burning ruins, the fleet.
-**[DIALOGUE] / V.O.** STANDARD-BEARER (High Drakonic): "Vael-bryna!" (37.8–38.6 s) — full voice, cracking; say vael BRY-na: vael one syllable, the y a central vowel, never "ee". The men nearest take it up, ragged (38.6–40.5 s).
-**[SFX]** The cry, then many voices; cloth; housings; engines.
-**[STATE OUT]** The army under crimson banners, the burning ruins, the fleet in the red sky.
+**[CAM]** Wide, 35 mm, a little above head height, locked off, on the axis of a lane between the ranks. Symmetric.
+**[BLOCK]** Cael small at the centre, his back to us, his red train toward us on the pale stone; on each side of the lane a row of standard-bearers receding, each with a bound banner on a tall pole; the young standard-bearer nearest, at the right; beyond, the ruin and the fleet.
+**[ACT]** 36.5–37.3 s: the standard-bearer tears the black cord from his pole. 37.5 s: his banner falls open: an enormous sheet of blood-red silk, many times his height, flowing out over the ranks and the old stone. 38.6–41.5 s: down both rows banner after banner opens in a wave away from us, red pouring across the black ranks; voices take up the cry, but some men stand silent. Cael does not turn. 41.5–45.0 s: held: the red field moving in the wind under the fleet.
+**[DIALOGUE] / V.O.** THE STANDARD-BEARER, at 37.8 s, full voice, cracking: "Vael-bryna!" Then SOLDIERS, from 38.6 s, ragged, not in unison: "Vael-bryna!"
+**[SFX]** Cords torn; heavy silk cracking open; wind.
+**[STATE OUT]** A field of red banners under the fleet; Cael still.
 
 ---
 
 ## PERFORMANCE ARC
 
-THE CAPTAIN: looking up → no pardon; he says it and does not raise his arm. LIORA: the mirror raised, steady → her hand over her wrist, asking nothing. CAEL: the hand shaking → forced shut → the order quiet; he never turns. THE STANDARD-BEARER: alone → crying out → answered, not by all. THE BOY: finds the king and points.
+CAEL: stillness with fear inside it → a hand he cannot stop → the hand closed by will → three quiet words; he never turns.
 
 ---
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
 
-Three hand frames, one composition: in the previous sequence the open hand held the city's last shutter for the guns; here it shakes before the fleet, then is forced shut. Solforiz's last green is one sash under a red sky and strangers' violet.
+The hand that ordered the last salvo now shakes: the emperor's burden. The mirrored fleet is answered by the mirrored banners; red opens for the first time.
 
 ---
 
 ## PHYSICS LOCKS
 
-The ships are vast and slow, no bob or sway. The ward is light, not a wall: a column of violet light falling straight down from the lens under the keel; no dome, bubble, shield or edged beam. Held stones stop dead still in mid-fall and stay: no glow on them, dust falling past. Cael's hand never glows: the shaking is an exhausted man's tremor, the fist closed with effort. Smoke drifts one way; embers fall like snow. Banner cloth is heavy and opens in the wind.
+The ships are as heavy as mountains and move slowly; nothing on them glows but the lens. The pillar is light only: soft-edged, dusty, colourless; stones in it slow and hang, they do not rise. The hand trembles from the wrist; five fingers. Silk is heavy: it falls, fills and flows in the wind. Crowds are separate men.
 
 ---
 
 ## AUDIO LOCKS
 
-Speech only in the exact words: "We started this. Let's end this.", "Raise the banners.", "Vael-bryna!" and its ragged repeat. Voices per Voice DNA. No music, choir, drums or whoosh.
+Only the three lines as written, each by its speaker, at its time; lips in sync for the captain and the standard-bearer; Cael's line from off-screen. No other words, no narration, no music, no choir.
 
 ---
 
 ## CONTINUITY LOCKS
 
 **[POSITIVE]**
-- People as @Image 2–@Image 5; Cael's RIGHT forearm bandaged, blood near-black; places as @Image 6–@Image 7, the ships as @Image 8; the blood-red dawn through smoke in every shot; Liora's green sash in shots 3–4; shots 5 and 7 in one composition; frame 0 in @Image 1's light.
+- Dawn in all eight shots; the low sun at frame left.
+- Every face and costume as its picture; red only on Aethelgard; green only on Solforiz.
+- Hard cuts at 6, 16, 23, 27, 32, 34.5 and 36.5 s.
 
 **[NEGATIVE]**
-- No green but Liora's sash: no green banners, flag, lantern, glass or light; no red cloth before shot 8, none but the banners; no violet but the ward's light; no crown on Cael; no glow on his hand or anyone; no aerial, high or low angle; no camera move or handheld shake; no music.
+- No copy of any picture's pose, framing, background or light.
+- No night, no violet, no coloured beam, no lasers, no engines or lights on the ships.
+- No knight's helm, no wooden bolt-action rifle, no rivets, no steampunk.
+- No camera shake, no slow motion, no text or logos, no music, no added words.
+- No morphing, no extra fingers, no second Cael.
 
 ---
 
 ## GENERATION PRIORITY ORDER
 
-1. Eight shots, hard cuts, at these times; frame 0 in @Image 1's light
-2. The same five people; the bandage on Cael's right forearm; Liora's green sash
-3. The fleet's scale: the first ship larger than the gate towers, then the sky filling
-4. The ward as light; the stones held still
-5. Shots 5 and 7 in the hand frame; the hand forced shut
-6. The three lines, exact; nothing else spoken; no music
-7. Colour only where written: one green sash, violet light, crimson cloth only in shot 8
-8. Eye height everywhere; every shot locked
+1. Eight separate shots at the stated times, dawn throughout.
+2. The three lines, exact, from the right speakers at the right times.
+3. Scale: the fleet against the towers, the banners against the men.
+4. Cael's face, costume and hand.
+5. The pillar of pale light and the stones held in it.
+6. Colour and light.
 
 ---
 
 ## FINAL STATE
 
-The city is ash and strangers shelter its children, yet he closes his hand and raises the banners: the dread of a king who cannot stop, and of the men who follow him without believing.
-
-Use hard cuts only between shots, no morphing or dissolves. Keep every character identical in every shot. No subtitles, no captions, no on-screen text, no readable words, no letters or symbols on props, banners or hulls, no logos.
+Dread answered by will: a tired man has closed his hand, and a field of red stands up under a sky full of ships.
 ```
 
 ## What to look for when it comes back
 
-- **Frame 0 is among the ranks behind the captain,** in @Image 1's red-dawn light. There is no dissolve from Beat 1.
-- **Eight shots on hard cuts,** near the written times. There are no dissolves and no morphs.
-- **The fleet:**
-  - the first ship comes out of the smoke, a dark slab with silver plates, larger than the gate towers, its keel lens unlit;
-  - then two more, then a formation, then the sky full;
-  - no ship is whole in frame until shot 8.
-- **The green:**
-  - Liora's sash is there in shots 3 and 4 and still reads green under the violet;
-  - there is no other green anywhere: no banners, flag or lantern glass.
-- **The ward is light:**
-  - violet from the keel;
-  - the stones stop dead and stay, with no dome, shield or glow;
-  - Cael's hand never glows.
-- **Shot 4:** the boy points; Liora lowers his hand, her own hand settles over her wrist, and she looks toward the king.
-- **Shots 5 and 7 match Beat 1's hand frame:**
-  - the back of the right hand, fingers up, thumb left, about 65 % of frame height;
-  - the bandage near-black;
-  - the fleet beyond;
-  - the hand shakes in shot 5 and closes into a fist in shot 7.
-- **The captain** is sharp over Cael's soft shoulder. "We started this. Let's end this." starts at 32.0 s, low and hard, not shouted. The song's stop in the edit lands on his first word.
-- **"Raise the banners."** is quiet, in the voice the Voice DNA describes.
-- **"Vael-bryna!"** is said vael BRY-na, not "vail-bree-na".
-  - The men nearest take it up, ragged.
-  - Not every man joins, the captain doesn't, and Cael doesn't turn.
-- **The banners are deep crimson,** darker than the sky:
-  - the first opens by about 37.5 s;
-  - the housings open with amber points inside;
-  - the wide is held still from about 41.5 s, so the cut at 42.5 s lands on it.
-- **Eye height and a locked camera in every shot.** Shot 8 is from the rubble mound, not the air.
-- **No music in the take.** No text, symbols or emblems on banners, hulls or armour.
+- **Eight shots, hard cuts** at about 6, 16, 23, 27, 32, 34.5 and 36.5 s. Dawn in every one, the low sun at frame left.
+- **The shadow (shot 1):** a still wide of the wrecked field; the shadow slides over; the fighting stops; the captain looks up.
+- **The fleet (shot 2):** the slow tilt; the first ship as its still, vast against the gate towers; then ranks of both kinds, mirrored, paler with distance. No engines, no lights.
+- **The ward (shot 3):** the arch cracks; four glints of the mirror; a pale, colourless pillar of light; the stones stop above their heads; Liora's green stole; the boy.
+- **His face (shot 4):** Cael's own face; pores and dust; only the eyes move.
+- **The shaking hand (shot 5):** five fingers, the back of the hand to us, the bandage near-black; the trembling small and real; the fleet beyond.
+- **The captain (shot 6):** his face as R04; the line exact, "We started this. Let's end this.", in sync, starting at about 32.0 s.
+- **The closed hand (shot 7):** the fingers close; the shaking stops; "Raise the banners." heard, quiet.
+- **The banners (shot 8):** symmetric; the cord torn; enormous blood-red silk opening down both rows; "Vael-bryna!" from the standard-bearer, then from some of the men; Cael does not turn.
+- **Colour:** red only on Aethelgard; green only on Solforiz; no violet.
+- **No copy of a still:** no shot opens on a reference picture or repeats its framing.
+- **Sound:** only the three lines; no music; no other words.
+- **No text anywhere.**
 
 ## Take log
 
