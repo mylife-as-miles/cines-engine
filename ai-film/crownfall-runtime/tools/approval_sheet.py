@@ -38,8 +38,12 @@ STEPS = [
     ("R14", "prompts/refs/R14_forecourt_at_night.md", "still", 0.75),
     ("TX", "prompts/TX_the-clash.md", "test", 8),
     ("TX2", "prompts/TX2_witness-experience-understand.md", "test", 21),
-    ("B1", "prompts/B1_the-war.md", "beat", 90),
-    ("B2", "prompts/B2_the-fleet.md", "beat", 90),
+    ("G1", "prompts/G1_B1-1_cael-alone.md", "shot", 10),
+    ("G2", "prompts/G2_B1-2_the-war-from-above.md", "shot", 12),
+    ("G3", "prompts/G3_B1-3_into-the-war.md", "shot", 10),
+    ("G4", "prompts/G4_B1-4-8_the-war-from-the-ground.md", "beat", 60),
+    ("G5", "prompts/G5_B2-2_the-ruin-then-the-world.md", "shot", 20),
+    ("G6", "prompts/G6_B2_the-fleet.md", "beat", 70),
 ]
 
 # Packages shown but not yet up for approval.
@@ -52,7 +56,7 @@ DONE = {"R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept for hi
         "R06": "Made 12 December, new look (job 79f43fbe), and kept for the ward in Beat 2, at dawn: the block arch with its round opening, the stair, the lamp, the bound flag.",
         "R07": "Made 12 December, new look (job 8fbc0fd8), and kept: the upside-down stepped temple with silver hoops and a lens in its keel.",
         "R10": "Made 12 December, new look (job c5dc3ba2), and kept: pale ceramic masks, hoods, green stoles, flame lance, curved blades.",
-        "R11": "Made 12 December, new look (job 2c7d41e6), and kept for now: the fleet at dawn, mirrored about the first ship. A little flat and rendered; the beats can fix the haze.",
+        "R11": "Made 12 December, new look (job 2c7d41e6), but no longer a reference: it shows the fleet over the ruin, which your notes on the previs ruled out. The fleet is now seen from orbit (G5) and far off along the horizon (G6).",
         "R01": "Made 12 December, second pass of the new look (job a0c3dca4), and kept: his face held; one sculpted black shell, a high collar, the crimson train across the stone, a low sun from the left.",
         "R04": "Made 12 December, second pass of the new look (job 9f3be15c), and kept for the faces and robes. Still short: the soldier wears a knight's great helm and carries a bolt-action rifle; the video prompts will write them right.",
         "R05": "Made 12 December, relit for night (job c8e1e94b), and kept: the same city under a crescent moon, the terraces burning, the Crown black against the cloud.",
@@ -64,22 +68,22 @@ DONE = {"R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept for hi
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
 SHOTS = [
-    ("B1", 1, "Cael alone", 5, "red", "God's-eye view, at night: Cael walks alone up the lane between his army's black blocks, rank on rank, his crimson mantle a long red line behind him. Torches along the lane; moonlight on the helmets. An emperor's power.", "The song comes in: “33 hivers sous un ciel de verre”"),
-    ("B1", 2, "The war from above", 6, "green", "God's-eye view: the black blocks and Solforiz's pale tide under green banners pour into the lane and meet along its whole length. The bombardment falls, uneven, and the mathematical blocks break into knots of men.", "“33 hivers…”, then “Où sont les enfants…”"),
-    ("B1", 3, "The descent", 4, "earth", "A lower, angled aerial that sinks toward the fighting: single soldiers now, green banners going down, columns of smoke climbing past the lens, the burning city pale on the horizon.", "“Où sont les enfants que la couronne a perdus”"),
+    ("B1", 1, "Cael alone", 5, "red", "Made on its own (G1). God's-eye view, at night: Cael walks alone up the lane between his army's black blocks, rank on rank, his crimson mantle a long red line behind him. Torches along the lane; moonlight on the helmets. An emperor's power.", "The song comes in: “33 hivers sous un ciel de verre”"),
+    ("B1", 2, "The war from above", 6, "green", "Made on its own (G2), with the camera and the surge of your video of two armies closing. A high, steep view drifting forward along the lane: the black blocks and Solforiz's tide under green banners run at each other, meet along its whole length, and break under the arcs and the heavy guns' shells.", "“33 hivers…”, then “Où sont les enfants…”"),
+    ("B1", 3, "Into the war", 4, "earth", "Made on its own (G3), with the camera and cuts of your effects reel. Ground level: close behind three running soldiers, a swing up to arcs of fire crossing the smoke, then a low wide where a heavy gun is struck and bursts and men run on in silhouette against the fire.", "“Où sont les enfants que la couronne a perdus”"),
     ("B1", 4, "Among them", 6, "earth", "Ground level, moving with Aethelgard's runners, steady: silhouettes crossing close to the lens, men in drifting smoke, explosions lighting the smoke from inside, and through it, enormous, the burning terraces and the Crown.", "“Ce masque sourit mais la porcelaine pleure”"),
-    ("B1", 5, "The last salvo", 7, "fire", "Beyond Cael's open right hand, far up, the Crown; low in the frame, the heavy guns, barrels raised. The salvo goes in; fire blooms inside the ring. His hand comes down.", "“Dans l'ombre du roi…”, then the build at 0:24"),
+    ("B1", 5, "The last salvo", 7, "fire", "Beyond Cael's open right hand, far up, the Crown; low in the frame, the heavy guns, barrels raised. The hand is the order: held for two seconds, it drops, and the guns fire. Fire blooms inside the ring.", "“Dans l'ombre du roi…”, then the build at 0:24"),
     ("B1", 6, "The city burns", 5, "fire", "Over Cael's still shoulder, symmetric, at night: the whole capital burning tier on tier up to the Crown, its long green banners burning and falling.", "The build"),
     ("B1", 7, "The last of them", 5, "green", "Liora, her green stole streaming, brings the last civilians down the great stair to the arch, the boy at her robe, through falling ash.", "The build"),
     ("B1", 8, "The fall", 6, "sand", "Held extreme wide: the Crown and the upper terraces slide down in fire and dust, the green banners with them. Below, the fighting goes on, small. The night begins to thin.", "The build"),
-    ("B2", 1, "The shadow", 6, "sky", "Dawn, a still wide of the wrecked field: a low sun through the smoke, the last tired fighting. A vast shadow slides across both armies and the fighting stops. The captain looks up.", "The peak: “…born in the cinders and rain”"),
-    ("B2", 2, "The fleet", 10, "sky", "A slow upward tilt from the gate towers: out of the morning haze, the first ship, a stepped dark hull ringed in silver, larger than the gate towers; then dozens more of both kinds, in perfect order.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
+    ("B2", 1, "They turn", 6, "sky", "Dawn, a still wide of the wrecked field facing the ruin: a low sun through the smoke, the last tired fighting. A low hum rolls over the plain; blades stop; one by one both armies turn away from the ruin and look up, far past us. The captain turns last.", "The peak: “…born in the cinders and rain”"),
+    ("B2", 2, "The ruined kingdom, then the world", 10, "sky", "Made on its own (G5), with the two camera moves of your third video. Four seconds: a slow push past a torn green banner and soldiers' helmets toward the ruin, its summit gone. Hard cut. Six seconds: the world from orbit at dawn, one vast ship in the foreground and hundreds beyond; the leading ships sink toward the surface, one far ahead of the rest.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
     ("B2", 3, "The ward", 7, "white", "The arch gives. Liora flashes the lantern's mirror four times at the keel; a pillar of pale light falls from the ship's lens and the falling stones stop above their heads. Her green stole in the pale light.", "“Saurez-vous aimer un miroir fidèle”"),
     ("B2", 4, "His face", 4, "earth", "Close, in the low sun: pores, dust, the set jaw. Nothing moves but his eyes.", "“…when the both of us fade”"),
-    ("B2", 5, "The shaking hand", 5, "sky", "Extreme close-up, almost still: his open hand, half raised, trembling, the bandage soaked near-black. Beyond it, where the Crown stood: the fleet.", "The peak, to the drop"),
+    ("B2", 5, "The shaking hand", 5, "sky", "Extreme close-up, almost still: his open hand hanging at his side, trembling, the bandage soaked near-black. Beyond it, far across the plain: the fleet along the whole horizon.", "The peak, to the drop"),
     ("B2", 6, "The captain", 2.5, "sky", "Over Cael's shoulder, the captain: “We started this. Let's end this.”", "The song stops"),
     ("B2", 7, "The closed hand", 2, "sky", "He forces the hand shut. “Raise the banners.”", "No music"),
-    ("B2", 8, "The banners", 6, "red", "Symmetric, down the line: the bound banners open, enormous blood-red silk flowing across the ancient stone. “Vael-bryna!” (Burn the sky!) Not every man takes it up; Cael does not turn.", "No music: the cry, cloth, wind"),
+    ("B2", 8, "The banners", 6, "red", "Symmetric, down the line, looking away from the ruin toward the fleet: Aethelgard's own bound banners open, enormous blood-red silk, a field of red facing a horizon full of ships. “Vael-bryna!” (Burn the sky!) Not every man takes it up; Cael does not turn.", "No music: the cry, cloth, wind"),
     ("T", 0, "Title", 3.5, "black", "CROWNFALL: KING OF KINGS.", ""),
 ]
 
@@ -172,7 +176,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <div class="band"><div class="wrap">
 <h1>Crownfall: King of Kings</h1>
-<p class="lede">The RUN:TIME cut, as a musical: 90 seconds. Your song carries two HappyWan generations of 45 s from the last salvo to the captain's line, and stops dead at its own drop at 1:16. The ending plays in its own sound, then a title. Nothing is generated until you say go.</p>
+<p class="lede">The RUN:TIME cut, as a musical: 90 seconds. Your song carries six HappyWan generations from the first shot to the captain's line, and stops dead at its own drop at 1:16. The ending plays in its own sound, then a title. Nothing is generated until you say go.</p>
 <div class="deadline"><b id="left">Deadline</b><span>13 December 2026, 12:00 UTC (1:00 pm in Lagos)</span></div>
 <ul class="rules">
 <li>One video, 45–90 s, horizontal or square. This one is 90.0 s at 21:9.</li>
@@ -182,7 +186,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 </ul>
 
 <h2 class="sec">Now: Monumental Mythological Realism</h2>
-<p class="lede"><b>The two beats are ready to run.</b> The second test (21 s, 21 credits) cut its five shots exactly where they were written, stayed night, had depth at ground level and gave the hand five fingers. Its four shortfalls are written into both beats: the soldiers' helmet and rifle are now in words alone, with their still cropped to the two officers; no shot stands where a still stands; the hand is alone in the frame, with a quick fine tremor in Beat 2; the arcs' wording is unchanged, and both tests ignored it. Both beats were quoted again with their exact new prompts: 90 credits each at 720p, or 45 each at 480p. The 3D previs, the animated storyboard and the storyboard sheet of the whole 90 s are made and were sent to you in the conversation; they are blockouts for camera, order and timing, not for the look. Nothing more is generated until you say go.</p>
+<p class="lede"><b>Six generations are ready to run, and none has run.</b> On 12 December you asked for Cael alone, the war from above, the third shot and the fleet shot to be made on their own, three of them with a video of yours as the reference for camera and motion, and for the fleet shot to show the ruined kingdom and then the world with the ships arriving. So the film is now four single shots (G1, G2, G3, G5) and two longer takes for the rest (G4 for Beat 1, G6 for Beat 2). Higgsfield priced all six with their exact prompts at 720p: 182 credits in all, from a balance of 543.58. Video references and takes of 30 and 35 s are untried; the three short video-reference shots are the first test of them. Each card below lists my readings of your words, for you to overrule.</p>
+<div class="decide">
+<div class="q"><h3>Your notes on the previs, answered</h3>
+<p><b>The fleet came from the burning city.</b> It should not: it now comes down out of the dawn sky and stands far off along the open horizon, opposite the ruin, and both armies turn from the ruin to look at it. <b>Why was his hand raised all through the shot?</b> It had no reason to be. In Beat 1 the hand is now the order: held for two seconds, it drops, and the guns fire. In Beat 2 it hangs at his side and shakes, then closes into a fist. <b>Whose banners?</b> Aethelgard's own, bound in black until the end, then opened in red to face the fleet. The previs itself was not redone.</p></div>
+<div class="q"><h3>The three videos, as references</h3>
+<p>Each is cut to the seconds you named and given to the model for camera and motion only; the prompts forbid its figures, machines, light and colour. The third lies on its side in your upload, so I turned it upright (my reading of "inverted") and left out its first second, which is a title card. Two carry their makers' handles, which I blurred out of the model's copies. They are other artists' work, so they stay out of the repository and off this page.</p></div>
+</div>
 <div class="decide">
 <div class="q"><h3>The look, in one line</h3>
 <p>Scale for power, composition for order, colour for meaning. Five colours, and the environment desaturated. Crimson is Aethelgard's and green is Solforiz's, and they are the only saturated colours. Skin is slightly bronze, and highlights are warm against cool shadows. It is shot as if on 65 mm film, with grain and soft highlights, not digital sharpness.</p>
@@ -197,7 +207,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <div class="q"><h3>Night, then dawn</h3>
 <p><b>Beat 1 at night:</b> a thin crescent moon behind smoke gives a cold blue-grey key, and the fire of the war is the warm light: burning terraces, molten-glass arcs, flame lances, muzzle flashes, embers. It is chiaroscuro, with the architecture and the formations drawn in firelight. <b>Beat 2 at dawn:</b> the night thins, and a low sun clears the horizon behind the smoke as the fleet comes out of the morning haze. The night stills take no daylight reference, because a daylight picture pulls them toward day. Each is relit from its own dawn still, so the places stay the same.</p></div>
 <div class="q"><h3>Your style block, in every prompt</h3>
-<p>It is in both beats word for word, with your avoid line after it. The night test ran with it exactly as you wrote it and stayed night, with no stray red, so the two changes I had offered are dropped.</p></div>
+<p>It is in all six prompts word for word, with your avoid line after it. The night test ran with it exactly as you wrote it and stayed night, with no stray red, so the two changes I had offered are dropped.</p></div>
 <div class="q"><h3>Your notes on the test, in the beats</h3>
 <p><b>Witness, experience, understand.</b> Beat 1 now goes from the god's-eye view (Cael alone, then the war from above) down a new angled aerial into the smoke, to ground level among the running soldiers, and then to quieter and quieter frames: the hand, his still shoulder, the civilians, the held wide of the fall. <b>The ground-level shot</b> has depth in three layers, with explosions lighting the smoke from inside and the burning city seen through it, as the great ships are in your reference. <b>From your list:</b> uneven explosions and smoke, haze that thickens with distance, ranks that lose their order once the bombardment begins, and a composed camera that never shakes. <b>The war's night colours</b> are yours: charcoal, steel grey, smoke blue, muted green and ember orange, with Cael's mantle the one red. <b>Beat 2</b> opens on a still wide of the wrecked field, reveals the fleet on a slow upward tilt, and holds his trembling hand in an extreme close-up against the ruin and the fleet.</p></div>
 <div class="q"><h3>What I changed to fit them</h3>
@@ -236,8 +246,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Still to decide</h2>
 <div class="decide">
-<div class="q"><h3>Resolution of the two beats</h3>
-<p><b>720p, recommended:</b> 90 credits a beat. The judges watch the picture, and it leaves room for three or four retakes. <b>480p:</b> 45 a beat, your standing rule for takes, but softer on a big screen. 1080p is left out, as your rule says.</p></div>
+<div class="q"><h3>Resolution</h3>
+<p><b>720p, recommended:</b> 182 credits for the six, which leaves 361.58 for retakes. The judges watch the picture. <b>480p:</b> about half (not quoted for this plan), your standing rule for takes, but softer on a big screen. 1080p is left out, as your rule says.</p></div>
 <div class="q"><h3>Credit on screen</h3>
 <p>Proposed: "A FILM BY OSITA MILES" under the title and nothing else, because 90 s leaves no room for a crawl.</p></div>
 </div>
@@ -252,14 +262,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">Quoted by Higgsfield on 12 December: the stills on Nano Banana 3 at 2k, the beats at 720p. At 480p the two beats cost 90 in all. Balance: 543.58 on 12 December at 20:40 UTC, after 8 on the night test and 21 on the second. Both beats were quoted again then with their revised prompts: 90 each at 720p, 45 each at 480p. Both at 720p would leave 363.58.</p>
+<p class="note">The six generations were quoted by Higgsfield on 12 December at 22:20 UTC with their exact prompts and references, at 720p, 21:9, sound on, one take each: 10, 12, 10, 60, 20 and 70 credits, 182 in all. A video reference added nothing to the price. Balance: 543.58, after 8 on the night test and 21 on the second; the six would leave 361.58. 480p was not quoted for this plan; it has been half. A quote is not always what the balance falls by, so the balance is read before and after each run.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>
 
 <h2 class="sec">After it is made</h2>
 <div class="after"><ol>
-<li>I lay your song under the two beats, with the takes' own effects low beneath it, then the subtitle and the title. I send you the finished 90 s file, checked for length, loudness and the green.</li>
+<li>I cut the six takes to the clock above and lay your song under them, with the takes' own effects low beneath it, then the subtitle and the title. I send you the finished 90 s file, checked for length, loudness and the green.</li>
 <li>You post it publicly on X from your account.</li>
 <li>On Higgsfield, you open the RUN:TIME contest, create its project, paste the X link and submit, before 12:00 UTC on 13 December.</li>
 </ol></div>
@@ -298,7 +308,7 @@ SHOTS.forEach(([b, n, name, d, col, what, heard]) => {
   t += d;
 });
 const beats = document.getElementById('beats');
-[['B1','Beat 1 · the war, at night',44],['B2','Beat 2 · the fleet, at dawn',42.5],['','Title',3.5]].forEach(([c,l,d]) => {
+[['G1','Beat 1 · the war, at night',44],['G5','Beat 2 · the fleet, at dawn',42.5],['','Title',3.5]].forEach(([c,l,d]) => {
   const a = el(c ? 'a' : 'span', null, l); if (c) a.href = '#' + c;
   a.style.width = (d / 90 * 100) + '%'; beats.appendChild(a);
 });
@@ -307,7 +317,7 @@ DATA.forEach(p => { const r = el('tr'); r.appendChild(el('td', null, p.code)); r
   r.appendChild(el('td', 'n', p.made ? 'made' : String(p.credits))); cost.appendChild(r); if (!p.made) total += p.credits; });
 const tr = el('tr'); tr.appendChild(el('td')); tr.appendChild(el('td', null, 'Still to spend, one take each')); const tt = el('td', 'n'); tt.appendChild(el('b', null, String(Math.round(total * 100) / 100))); tr.appendChild(tt); cost.appendChild(tr);
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const KIND = {still:'Reference still', test:'Video test', beat:'Video beat'};
+const KIND = {still:'Reference still', test:'Video test', shot:'One shot, on its own', beat:'One take of several shots'};
 function list(title, arr, ordered){
   const box = el('div'); if (title) box.appendChild(el('h3', null, title));
   const l = el(ordered ? 'ol' : 'ul');
@@ -365,7 +375,7 @@ def main():
         if pkg is None:
             pkg = {"code": code, "kind": kind, "title": rel.split("/")[-1], "refs": [], "settings": [],
                    "look": [], "prompt": "", "chars": 0}
-        pkg["title"] = re.sub(r"^.*?·\s*(?:R\d\d|TX\d?|B\d)\s*·\s*", "", pkg["title"])
+        pkg["title"] = re.sub(r"^.*?·\s*(?:R\d\d|TX\d?|G\d)\s*·\s*", "", pkg["title"])
         pkg["title"] = re.split(r"\s*·\s*beat\b", pkg["title"], flags=re.I)[0]
         pkg["credits"] = credits
         doc = (ROOT / rel).read_text() if (ROOT / rel).exists() else ""

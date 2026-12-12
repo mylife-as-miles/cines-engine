@@ -67,7 +67,7 @@ After the 8-second night test the author pasted a reading of it against their re
 - **The signature cut:** from the enormous bombardment to his trembling hand. "The battlefield establishes the magnitude of his power. His trembling hand reveals the psychological cost of exercising it."
 - **Films the notes name, as principles only** (never named in a prompt): *Dune: Part Two* (formations, imperial warfare), *The Return of the King* (battlefield scale), *Kingdom of Heaven* (siege), *All Quiet on the Western Front* (a cold, oppressive field), *The Creator* (grounded science-fiction warfare).
 
-How the beats use it: `prompts/B1_the-war.md` and `prompts/B2_the-fleet.md`, each under "What the notes on the test changed".
+How the beats use it: `prompts/archive/B1_the-war.md` and `prompts/archive/B2_the-fleet.md` (the source of the six generation prompts, `prompts/G1…G6`), each under "What the notes on the test changed".
 
 ## In the prompts
 
