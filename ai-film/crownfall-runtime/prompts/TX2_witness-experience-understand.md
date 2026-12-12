@@ -2,7 +2,7 @@
 
 A 21-second test at 480p, run before the two beats, built on the author's notes on the first test. It is the notes' own five-shot progression, at night: the war from straight above, an angled aerial sinking toward it, ground level among the running soldiers, a held wide of what the battle left, and an extreme close-up of Cael's trembling hand.
 
-**Written 12 December, about 20:50 UTC,** on the author's word: "Let's run another test with the new instructions". The new instructions are the notes pasted at 19:35 ("Witness the war → Experience the war → Understand the devastation"; "Top view communicates the power of an emperor. Ground view communicates the suffering of his people. The close-up communicates the burden of being that emperor. You need all three.").
+**Written 12 December, about 20:05 UTC,** on the author's word: "Let's run another test with the new instructions". The new instructions are the notes pasted at 19:35 ("Witness the war → Experience the war → Understand the devastation"; "Top view communicates the power of an emperor. Ground view communicates the suffering of his people. The close-up communicates the burden of being that emperor. You need all three.").
 
 What this test shows that the first could not:
 - **Several shots in one take.** Five shots with hard cuts at 4, 7, 12 and 17 s. The beats ask for eight each; HappyWan has never been asked for more than one by us.
