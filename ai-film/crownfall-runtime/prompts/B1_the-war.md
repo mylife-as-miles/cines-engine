@@ -46,7 +46,7 @@ Choices of mine, for the author to overrule:
 
 - **Model:** Higgsfield `happy_wan` (Happy Wan), mode `generate`, with the eight pictures above as `image_references` in this order.
 - **Format:** 45 s, 21:9, 720p (recommended) or 480p: the author's choice. Never 1080p.
-- **Cost:** quoted by Higgsfield on 12 December 2026 with these eight references: 90 credits at 720p, 45 credits at 480p. Balance 564.58.
+- **Cost:** quoted by Higgsfield on 12 December 2026 at 20:40 UTC with this exact prompt and these eight references: 90 credits at 720p, 45 credits at 480p. Balance 543.58.
 - **Sound:** `generate_audio` on, for effects only. No voices and no music; the song is laid in the edit.
 - **Candidates:** one.
 - **Prompt length:** 14,990 characters (the limit set for this cut is 15,000).
