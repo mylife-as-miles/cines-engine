@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""King of Kings, RUN:TIME cut: assemble the 90 s film from the two beats.
+"""King of Kings, RUN:TIME cut: assemble the 90 s film from the six generations.
 
-    python3 tools/make_cut.py --b1 out/takes/B1/B1_t1.mp4 --b2 out/takes/B2/B2_t1.mp4 \
-        [--music out/music/music_edit.wav] [--out out/cut/crownfall_runtime.mp4]
+    python3 tools/make_cut.py --g1 G1.mp4 --g2 G2.mp4 --g3 G3.mp4 --g4 G4.mp4 --g5 G5.mp4 --g6 G6.mp4 \
+        [--start g6b=6.04] [--music out/music/music_edit.wav] [--out out/cut/crownfall_runtime.mp4]
 
-The clock (design/CUT.md and tools/approval_sheet.py SHOTS):
+The clock (design/CUT.md and tools/approval_sheet.py SHOTS), as seven pieces and the title:
 
-    0:00.0 - 0:44.0   Beat 1, the war at night      take 0 - 44.0 s
-    0:44.0 - 1:26.5   Beat 2, the fleet at dawn     take 0 - 42.5 s
-    1:26.5 - 1:30.0   the title                     0.75 s of black, then the card
+    piece  film               from                         take seconds
+    g1     0:00.0 - 0:05.0    G1, Cael alone               0 - 5
+    g2     0:05.0 - 0:11.0    G2, the war from above       0 - 6
+    g3     0:11.0 - 0:15.0    G3, into the war             0 - 4 (of 5)
+    g4     0:15.0 - 0:44.0    G4, the rest of Beat 1       0 - 29 (of 30)
+    g6a    0:44.0 - 0:50.0    G6, they turn                0 - 6
+    g5     0:50.0 - 1:00.0    G5, the ruin, then the world 0 - 10
+    g6b    1:00.0 - 1:26.5    G6, the ward to the banners  6 - 32.5 (of 35)
+           1:26.5 - 1:30.0    the title                    0.75 s of black, then the card
 
-Hard cuts. Everything here is a free, local edit: nothing is generated.
+Hard cuts. Everything here is a free, local edit: nothing is generated. A model's own cut can
+land a frame or two off the written time; --start piece=seconds moves where a piece begins
+in its take (look at the frames either side of the G6 splice before sending anything).
 
 Picture: each take is scaled with Lanczos to the delivery width and centre-cropped to 2.35:1
 (1920x816 by default), then a fine, even grain is laid over the whole film. The subtitle
@@ -28,8 +36,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FPS = 24
-B1_S, B2_S, TITLE_S = 44.0, 42.5, 3.5          # seconds on screen; they sum to 90
-SONG_STOP_B2 = 32.0                            # the song stops here on Beat 2's clock (film 1:16.0)
+TITLE_S = 3.5
+# (piece, which take, seconds into the take, seconds on screen); with the title they sum to 90
+PIECES = [("g1", "g1", 0.0, 5.0), ("g2", "g2", 0.0, 6.0), ("g3", "g3", 0.0, 4.0), ("g4", "g4", 0.0, 29.0),
+          ("g6a", "g6", 0.0, 6.0), ("g5", "g5", 0.0, 10.0), ("g6b", "g6", 6.0, 26.5)]
+FILM_S = sum(p[3] for p in PIECES)             # 86.5: where the title begins
+SONG_STOP = 76.0                               # the song stops dead here (film 1:16.0; G6 at 22.0 s)
 SUB_TEXT, SUB_IN, SUB_OUT = "Burn the sky!", 81.8, 83.9
 BONE = (217, 210, 194)
 FONT = os.path.join(ROOT, "out", "fonts", "CormorantGaramond-wght.ttf")
@@ -83,22 +95,28 @@ def loudness(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--b1", required=True)
-    ap.add_argument("--b2", required=True)
+    for g in ("g1", "g2", "g3", "g4", "g5", "g6"):
+        ap.add_argument(f"--{g}", required=True, help=f"the take of {g.upper()}")
+    ap.add_argument("--start", action="append", default=[], metavar="PIECE=SECONDS",
+                    help="where a piece begins in its take, e.g. g6b=6.04 (pieces: " +
+                         ", ".join(p[0] for p in PIECES) + ")")
     ap.add_argument("--music", default=os.path.join(ROOT, "out", "music", "music_edit.wav"))
     ap.add_argument("--out", default=os.path.join(ROOT, "out", "cut", "crownfall_runtime.mp4"))
     ap.add_argument("--size", default="1920x816")
     ap.add_argument("--grain", type=int, default=5, help="0 turns the grain off")
     ap.add_argument("--fx-under", type=float, default=-9.0, help="dB, the takes' sound while the song plays")
-    ap.add_argument("--fx-full", type=float, default=0.0, help="dB, Beat 2's sound after the song stops")
+    ap.add_argument("--fx-full", type=float, default=0.0, help="dB, the takes' sound after the song stops")
     ap.add_argument("--music-gain", type=float, default=0.0, help="dB")
     ap.add_argument("--lufs", type=float, default=-14.0)
-    ap.add_argument("--b1-start", type=float, default=0.0, help="seconds into the Beat 1 take")
-    ap.add_argument("--b2-start", type=float, default=0.0, help="seconds into the Beat 2 take")
     ap.add_argument("--no-subtitle", action="store_true")
     ap.add_argument("--crf", type=int, default=17)
     a = ap.parse_args()
 
+    starts = {p[0]: p[2] for p in PIECES}
+    for item in a.start:
+        k, v = item.split("=")
+        assert k in starts, f"no piece called {k}"
+        starts[k] = float(v)
     W, H = (int(v) for v in a.size.split("x"))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="cut_")
@@ -108,42 +126,48 @@ def main():
     sub = os.path.join(tmp, "sub.png")
     subtitle_png(sub, W, H)
 
-    n1, n2 = round(B1_S * FPS), round(B2_S * FPS)
+    # One input per piece (G6 is read twice), then the title, the song and the subtitle.
+    inputs, fc, vlabels, alabels = [], [], [], []
     fit = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1"
-    fc = [
-        f"[0:v]trim=start={a.b1_start},setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={n1},setpts=PTS-STARTPTS,{fit}[v1]",
-        f"[1:v]trim=start={a.b2_start},setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={n2},setpts=PTS-STARTPTS,{fit}[v2]",
-        f"[2:v]fps={FPS},setsar=1[v3]",
-        "[v1][v2][v3]concat=n=3:v=1:a=0[vc]",
-    ]
+    for i, (name, take, _, secs) in enumerate(PIECES):
+        path, st, n = getattr(a, take), starts[name], round(secs * FPS)
+        dur = float(probe(path)["format"]["duration"])
+        assert dur + 0.05 >= st + secs, f"{name}: {path} is {dur:.2f} s; the piece needs {st} to {st + secs} s"
+        inputs += ["-i", path]
+        fc.append(f"[{i}:v]trim=start={st},setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={n},"
+                  f"setpts=PTS-STARTPTS,{fit}[v{i}]")
+        vlabels.append(f"[v{i}]")
+        # Sound: a 30 ms fade at each edge so a hard picture cut never clicks; silence if the take has none.
+        if has_audio(path):
+            fc.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start={st},asetpts=PTS-STARTPTS,"
+                      f"atrim=0:{secs},afade=t=in:d=0.03,afade=t=out:st={secs - 0.03}:d=0.03,"
+                      f"apad=whole_dur={secs},atrim=0:{secs}[a{i}]")
+        else:
+            fc.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{secs}[a{i}]")
+        alabels.append(f"[a{i}]")
+    n = len(PIECES)
+    ti, mi, si = n, n + 1, n + 2
+    fc.append(f"[{ti}:v]fps={FPS},setsar=1[vt]")
+    fc.append(f"{''.join(vlabels)}[vt]concat=n={n + 1}:v=1:a=0[vc]")
     last = "vc"
     if a.grain > 0:
         fc.append(f"[{last}]noise=alls={a.grain}:allf=t+u[vg]"); last = "vg"
     if not a.no_subtitle:
-        fc.append(f"[{last}][4:v]overlay=0:0:enable='between(t,{SUB_IN},{SUB_OUT})'[vs]"); last = "vs"
+        fc.append(f"[{last}][{si}:v]overlay=0:0:enable='between(t,{SUB_IN},{SUB_OUT})'[vs]"); last = "vs"
     fc.append(f"[{last}]format=yuv420p[vout]")
 
-    # Sound. Short fades at every edge so a hard picture cut never clicks.
+    # The takes' sound on the film's clock: under the song, rising into the silence it leaves at 1:16.
     under, full = 10 ** (a.fx_under / 20), 10 ** (a.fx_full / 20)
-    up0, up1 = SONG_STOP_B2 - 0.35, SONG_STOP_B2      # Beat 2's sound rises into the silence the song leaves
-    mixes = []
-    if has_audio(a.b1):
-        fc.append(f"[0:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start={a.b1_start},asetpts=PTS-STARTPTS,"
-                  f"atrim=0:{B1_S},volume={under:.4f},afade=t=in:d=0.25,afade=t=out:st={B1_S - 0.04}:d=0.04[a1]")
-        mixes.append("[a1]")
-    if has_audio(a.b2):
-        vol = (f"if(lt(t,{up0}),{under:.4f},if(lt(t,{up1}),{under:.4f}+({full:.4f}-{under:.4f})*(t-{up0})/{up1 - up0},{full:.4f}))")
-        fc.append(f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start={a.b2_start},asetpts=PTS-STARTPTS,"
-                  f"atrim=0:{B2_S},volume='{vol}':eval=frame,afade=t=in:d=0.04,afade=t=out:st={B2_S - 0.25}:d=0.25,"
-                  f"adelay={int(B1_S * 1000)}:all=1[a2]")
-        mixes.append("[a2]")
-    fc.append(f"[3:a]aresample=48000,aformat=channel_layouts=stereo,volume={10 ** (a.music_gain / 20):.4f}[m]")
-    mixes.append("[m]")
-    fc.append(f"{''.join(mixes)}amix=inputs={len(mixes)}:normalize=0:duration=longest,apad=whole_dur=90,atrim=0:90[amix]")
+    up0, up1 = SONG_STOP - 0.35, SONG_STOP
+    vol = (f"if(lt(t,{up0}),{under:.4f},if(lt(t,{up1}),{under:.4f}+({full:.4f}-{under:.4f})*(t-{up0})/{up1 - up0},{full:.4f}))")
+    fc.append(f"{''.join(alabels)}concat=n={n}:v=0:a=1,volume='{vol}':eval=frame,"
+              f"afade=t=in:d=0.25,afade=t=out:st={FILM_S - 0.25}:d=0.25[fx]")
+    fc.append(f"[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,volume={10 ** (a.music_gain / 20):.4f}[m]")
+    fc.append("[fx][m]amix=inputs=2:normalize=0:duration=longest,apad=whole_dur=90,atrim=0:90[amix]")
 
     mix = os.path.join(tmp, "mix.wav")
     silent = os.path.join(tmp, "picture.mp4")
-    cmd = ["ffmpeg", "-y", "-v", "error", "-i", a.b1, "-i", a.b2, "-i", title, "-i", a.music, "-loop", "1", "-i", sub,
+    cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-i", title, "-i", a.music, "-loop", "1", "-i", sub,
            "-filter_complex", ";".join(fc),
            "-map", "[vout]", "-t", "90", "-r", str(FPS), "-c:v", "libx264", "-crf", str(a.crf), "-preset", "slow",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-an", silent,

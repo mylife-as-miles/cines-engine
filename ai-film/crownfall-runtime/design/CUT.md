@@ -73,7 +73,7 @@ Cut to black on the wide; 0.75 s of black, then **CROWNFALL: KING OF KINGS** in 
 
 ## The edit (free, `tools/make_cut.py`)
 
-Beat 1's take 0 to 44.0 s, Beat 2's take 0 to 42.5 s, the title for 3.5 s: 2,160 frames at 24 fps. Hard cuts. Each take is scaled with Lanczos and centre-cropped to 1920×816, with a fine grain over the whole film. The song lies over the takes' own effects (9 dB under it); when the song stops at 1:16 the take rises to full for the three lines and the banners. The mix is brought to −14 LUFS with the true peak under −1 dBTP. The tool was tried on stand-in footage on 12 December (cuts on frames 1056 and 2076, 90.000 s); the levels are a starting point and the join at 1:16 and the lines must be heard before anything is sent.
+Seven pieces from the six takes, then the title for 3.5 s: 2,160 frames at 24 fps. G1 0–5 s (film 0:00), G2 0–6 s (0:05), G3 0–4 s (0:11), G4 0–29 s (0:15), G6 0–6 s (0:44), G5 0–10 s (0:50), G6 6–32.5 s (1:00). Hard cuts. `--start piece=seconds` moves where a piece begins in its take, for a model's cut that lands a frame or two off. Each take is scaled with Lanczos and centre-cropped to 1920×816, with a fine grain over the whole film. The song lies over the takes' own effects (9 dB under it); when the song stops at 1:16 the take rises to full for the three lines and the banners. The mix is brought to −14 LUFS with the true peak under −1 dBTP. The six-take tool was tried on stand-in footage on 12 December (cuts on frames 120, 264, 360, 1056, 1200, 1440 and 2076; 90.000 s); the levels are a starting point and the join at 1:16 and the lines must be heard before anything is sent.
 
 ## Colour and light
 
