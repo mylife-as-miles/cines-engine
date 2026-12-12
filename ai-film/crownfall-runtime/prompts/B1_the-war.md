@@ -67,14 +67,14 @@ Reference-to-video · 45 s · 8 shots, hard cuts · 2.35:1
 
 ## SCENE INTENT
 
-The last night of a long war, as a tragic visual opera: we witness the war from above, then we are inside it, then we understand what it destroyed. King Cael of Aethelgard walks alone through his army; two armies of thousands meet under bombardment and their order breaks; at Cael's raised hand the last salvo strikes the Crown, the great ring on the summit of Solforiz; the city burns; Liora shelters the last civilians; the Crown falls.
+The last night of a long war, as a tragic visual opera: we witness the war from above, then we are inside it, then we understand what it destroyed. King Cael of Aethelgard walks alone through his army; two armies of thousands meet under bombardment and their order breaks; when Cael's raised hand falls the last salvo strikes the Crown, the great ring on the summit of Solforiz; the city burns; Liora shelters the last civilians; the Crown falls.
 
 ---
 
 ## GLOBAL LOCKS
 
-**Character identity** — CAEL exactly as @Image 1 in face, build and costume: a king of about forty-five, tall and heavy, short greying hair and beard; a long black robe under one seamless shell like carved black basalt, sculpted like the torso of an ancient statue; a blood-red mantle whose train lies many metres behind him; his right forearm bound in a stained linen bandage; bare-headed, no crown. LIORA exactly as @Image 2: about twenty, slight; sandstone robe, pale ceramic breast-piece, a long deep-green stole. THE BOY exactly as @Image 3: about five, a small respirator mask, grey scarf, umber tunic. THE ARMY OF AETHELGARD: the seamless black stone-like shell over a straight earth-brown robe, as @Image 4. THE ARMY OF SOLFORIZ exactly as @Image 5: hoods, pale ceramic masks with one slit, sandstone robes, a long deep-green stole on every man; spears, curved blades, cloth-wrapped rifles, flame lances; long narrow deep-green banners on tall poles.
-**Wardrobe override** — @Image 4 shows two bare-headed officers. Every soldier of the line wears their armour and robe with a smooth, faceless black helmet shaped like the head of an ancient statue, with no crest, brim or visor, and carries a long, seamless rifle of black metal with a blade beneath the muzzle; no wood.
+**Character identity** — CAEL exactly as @Image 1 in face, build and costume: a king of about forty-five, tall and heavy, short greying hair and beard; a long black robe under one seamless shell like carved black basalt, sculpted like the torso of an ancient statue; a blood-red mantle whose train lies many metres behind him; his right forearm bound in a stained linen bandage; bare-headed, no crown. LIORA exactly as @Image 2: about twenty, slight; sandstone robe, a long deep-green stole. THE BOY exactly as @Image 3: about five, a small respirator mask, grey scarf. THE ARMY OF AETHELGARD: the seamless black stone-like shell over a straight earth-brown robe, as @Image 4. THE ARMY OF SOLFORIZ exactly as @Image 5: hoods, pale ceramic masks with one slit, sandstone robes, a long deep-green stole on every man; spears, curved blades, cloth-wrapped rifles, flame lances; long narrow deep-green banners on tall poles.
+**Wardrobe override** — @Image 4 shows two bare-headed officers. Every soldier of the line wears their armour and robe with a smooth, faceless black helmet shaped like the head of an ancient statue, with no crest, brim or visor, and carries a long, seamless rifle of black metal with a blade beneath the muzzle.
 
 **Location / environment continuity** — The pictures are guides, never frames. @Images 1–5 give faces, builds and costumes only: never their poses, framing, backgrounds or light. @Images 6–8 are spatial guides only: take from each where things stand, the geometry and the camera's side; do not reproduce their exact positions, textures, light, colours or finish. No shot begins on a picture or copies one. No shot stands where @Image 7 stands: every view of the city is from another distance and height. THE PLAIN: a vast flat of pale dust; from above it is laid out as @Image 6: Aethelgard's black square blocks lower left, Solforiz's looser tide upper right, one diagonal between them, the heavy guns at the lower-left corner. THE CITY (geometry as @Image 7): a mountain carved into stepped sandstone terraces with rows of square ports, one great stair on its axis, a causeway and two gate towers at its foot, long deep-green banners in pairs, and on its summit THE CROWN, a vast dark seamless ring. THE ARCH (geometry as @Image 8): at the foot of the great stair, one monolithic sandstone block with a round opening, a lit temple lamp hanging in it.
 
@@ -110,7 +110,7 @@ Effects only. From the silence of thousands (shot 1) to the full roar of the war
 
 ## FIRST-FRAME ANCHOR
 
-From directly above, at night: a straight lane of pale dust runs up the centre of the frame between two black blocks of soldiers in perfect ranks, small torches along its edges. One small figure in black walks up it, a long blood-red train straight behind him. No picture is copied.
+From directly above, at night: a straight lane of pale dust runs up the centre of the frame between two black blocks of soldiers in perfect ranks, small torches along its edges. One small figure in black walks up it, a long blood-red train straight behind him.
 
 ---
 
@@ -156,7 +156,7 @@ From directly above, at night: a straight lane of pale dust runs up the centre o
 **[TIME]** 21.0–28.0 s
 **[CAM]** Behind Cael's raised right hand, 85 mm, locked off; the hand sharp at the right of centre, the Crown sharp far beyond.
 **[BLOCK]** Only his right hand and bandaged forearm, rising from the bottom edge, seen from behind; no head, shoulder or collar in frame: the back of the hand to us, open, fingers up and together, thumb toward frame left. Low in the frame, soft, the heavy guns, barrels raised. Far and high, the Crown above the burning terraces.
-**[ACT]** 21.0–23.5 s: the hand is held up, dead still. 23.5 s: the guns fire as one: flash along the bottom of the frame, white smoke rolling through. 25.0 s: far up, fire blooms inside the ring of the Crown and breaks out through it. 26.0–28.0 s: the hand comes slowly down out of frame.
+**[ACT]** 21.0–23.0 s: the hand is held up, dead still; the gunners wait on it. 23.0–23.4 s: the hand drops out of frame: the order. 23.5 s: the guns fire as one: flash along the bottom of the frame, white smoke rolling through. 25.0 s: far up, fire blooms inside the ring of the Crown and breaks out through it. 26.0–28.0 s: held; no hand in frame.
 **[DIALOGUE] / V.O.** none
 **[SFX]** His breath; the salvo, close; a second later the distant detonation.
 **[STATE OUT]** The Crown burning from inside.

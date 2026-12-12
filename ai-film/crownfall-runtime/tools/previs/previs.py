@@ -421,9 +421,10 @@ def hand(P, wrist, parent=None):
     return dict(root=root, fingers=fingers, thumb=te, wrist=Vector(wrist))
 
 
-def hand_pose(hd, spread=0.0, curl=0.0, jit=(0, 0, 0), dz=0.0, tilt=0.0):
+def hand_pose(hd, spread=0.0, curl=0.0, jit=(0, 0, 0), dz=0.0, tilt=0.0, hang=False):
+    """hang: the hand hangs at his side, fingers down, its back toward +Y (a camera behind him looking south)."""
     hd["root"].location = hd["wrist"] + Vector((jit[0], jit[1], jit[2] + dz))
-    hd["root"].rotation_euler = (R(tilt), 0, 0)
+    hd["root"].rotation_euler = (R(tilt + (180 if hang else 0)), 0, 0)
     for i, e in enumerate(hd["fingers"]):
         e.rotation_euler = (R(-87 * curl), R((-15, -5, 4, 14)[i] * spread * (1 - curl)), 0)
     hd["thumb"].rotation_euler = (R(-70 * curl), R(-38 + 50 * curl), 0)
@@ -571,6 +572,49 @@ def pillar(P, a=0.22):
     ob.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
     halo = cyl("pillar_halo", 2.6, 1.0, (0, 0, 0), light_col(P, a * 0.32), parent=ob)      # a wider, fainter shaft about the core
     return ob
+
+
+def far_fleet(P, y_cam, d0, w=380.0, half_deg=14.0, rise=1.0, gap=2.3, seed=7):
+    """The fleet far off across the open plain, south of y_cam (the side away from the city): six ranks of small
+    stepped hulls along the whole horizon, each rank farther, higher and paler. Returns advance(f): all ranks f nearer."""
+    rng = np.random.default_rng(seed)
+    sky = mix(hx(P["sky_hor"]), hx(P["sky_top"]), 0.3)
+    ranks = []
+    for k, el in enumerate((0.7, 1.9, 3.0, 3.95, 4.75, 5.45)):
+        D = d0 * (1 + 0.18 * k)
+        n = int(2 * D * math.tan(R(half_deg)) / (gap * w)) + 1
+        x = (np.arange(n) - (n - 1) / 2 + (0.5 if k % 2 else 0.0)) * gap * w + rng.normal(0, 0.12 * w, n)
+        d = D + rng.normal(0, 0.03 * D, n)
+        z = d * math.tan(R(el * rise)) + rng.normal(0, 0.1 * w, n)
+        s = w * rng.uniform(0.85, 1.15, n)
+        B = Boxes(f"far{k}", np.zeros((n * 3, 3)), (1, 1, 1), mix(hx(P["ship"]), sky, min(0.82, 0.28 + 0.105 * k)))
+        ranks.append((B, x, d, z, s))
+
+    def advance(f=0.0):
+        for B, x, d, z, s in ranks:
+            n = len(x)
+            cen, siz = np.zeros((n, 3, 3), np.float32), np.zeros((n, 3, 3), np.float32)
+            for j in range(3):                       # three steps, the narrowest at the keel
+                cen[:, j] = np.stack([x, y_cam - d * (1 - f), z + j * 0.15 * s], 1)
+                siz[:, j] = np.stack([s * (0.4 + 0.3 * j), s * (0.4 + 0.3 * j), 0.15 * s], 1)
+            B.set(cen.reshape(-1, 3), siz.reshape(-1, 3))
+    advance(0.0)
+    return advance
+
+
+def ward_shade(img, t):
+    """The first ship's shadow, a 2D pass: it climbs the frame from the forecourt up the arch (0 to 1.5 s), stays
+    while the ship hangs overhead, and lifts as the pale light falls (3.5 to 4.2 s). Near-white pixels keep their light."""
+    k = 1 - float(smooth(3.5, 4.2, t))
+    if k <= 0:
+        return img
+    front = H + 60 - (H + 140) * float(smooth(0.0, 1.5, t))
+    rows = np.arange(H, dtype=np.float32)[:, None]
+    cols = np.arange(W, dtype=np.float32)[None, :]
+    arr = np.asarray(img.convert("RGB"), dtype=np.float32)
+    m = np.clip((rows - front - 0.06 * (cols - W / 2)) / 46.0, 0, 1) * k * (1 - smooth(215.0, 245.0, arr.mean(2)))
+    arr = arr + (arr * np.array([0.60, 0.64, 0.70], np.float32) - arr) * m[:, :, None]
+    return Image.fromarray(arr.astype(np.uint8), "RGB").convert("RGBA")
 
 
 # ---------------------------------------------------------------- BEAT 1, at night
@@ -901,8 +945,8 @@ def b1_5(cam, P):
     def update(t):
         aim(cam, cpos, 0, 9.5, 85)
         cam.data.clip_start = 0.3
-        dz = -0.36 * float(smooth(5.0, 7.0, t))
-        hand_pose(hd, spread=0.0, curl=0.0, dz=dz, tilt=-10 * float(smooth(5.0, 7.0, t)))
+        kd = float(smooth(2.0, 2.4, t))              # the raised hand is the order: it drops, then the guns fire
+        hand_pose(hd, spread=0.0, curl=0.0, dz=-0.55 * kd, tilt=-25 * kd)
         dt = t - 2.5
         for i, f in enumerate(flashes):
             on = 0 <= dt < 0.16
@@ -916,9 +960,9 @@ def b1_5(cam, P):
                 s.scale = (r * 1.5, r, r * 0.62)
                 s.location = (tips[i].x + (j % 2) * 2 + 2.6 * dt, tips[i].y + 3.0 * dt + (j % 2) * 3, tips[i].z - 1.6 - 0.25 * dt)
                 s.color = hx(P["wsmoke"], 0.46 * (1 - 0.8 * float(smooth(0.8, 2.6, dt))))
-        kb = float(smooth(4.0, 5.2, t))
+        kb = float(smooth(4.0, 5.5, t))
         bloom.scale = (max(0.001, 128 * kb), 12, max(0.001, 128 * kb))
-        k2 = float(smooth(4.5, 6.5, t))
+        k2 = float(smooth(4.4, 6.0, t))
         bloom2.scale = (max(0.001, 190 * k2), 26, max(0.001, 190 * k2))
         flick(cty, P, t)
         flames_update(fl, t)
@@ -1100,45 +1144,52 @@ def b2_1(cam, P):
     sphere("cap_hair", (0.125, 0.135, 0.1), (0, -0.02, 1.84 * 0.88 + 0.055), hx("#8a8a86"), parent=cap[0])
     blade = box("blade", (0.05, 0.06, 1.05), (0.36, 0.2, 1.25), hx(P["wsmoke"]), rot=(R(-35), 0, 0), parent=cap[0])
     sun(0, -72, 30)
-
-    def edge_at(t):
-        return 3000.0 - 3150.0 * float(smooth(2.0, 4.5, t))     # the shadow's leading edge (world y), far to near
+    # they turn: each man stops and turns from the ruin toward us (2 to 4.5 s); a pale face shows on the side he faces
+    t_turn = 2.0 + 1.8 * rng.uniform(0, 1, n)
+    a0 = rng.uniform(-1.0, 1.0, n)                        # facing before the turn, radians from "toward the ruin"
+    F = Boxes("faces", np.zeros((n, 3)), (0.2, 0.06, 0.22), hx(P["skin"]))
 
     def update(t):
         aim(cam, (c0[0], c0[1], 1.7), 0, 4.0, 40)
-        edge = edge_at(t) if t >= 2.0 else 9000.0
-        still = smooth(edge + 60, edge - 40, fy)            # men stop as the shadow reaches them
-        amp = 1.1 * (1 - 0.9 * still) * (1 - 0.3 * float(smooth(0, 2, t)))
+        kt = smooth(t_turn, t_turn + 0.7, t)
+        ang = a0 * (1 - 0.85 * kt) + math.pi * kt
+        still = smooth(t_turn - 0.5, t_turn, t)             # the fighting stops man by man
+        amp = 1.1 * (1 - 0.93 * still) * (1 - 0.3 * float(smooth(0, 2, t)))
         xy = np.stack([fx + amp * np.sin(t * 1.5 + ph), fy + amp * np.cos(t * 1.3 + ph), np.zeros(n)], 1)
-        A.set(xy[side])
-        S.set(xy[~side])
+        ca, sa = np.abs(np.cos(ang)), np.abs(np.sin(ang))
+        body = np.stack([0.55 * ca + 0.38 * sa, 0.38 * ca + 0.55 * sa, np.full(n, 1.8)], 1)
+        A.set(xy[side], body[side])
+        S.set(xy[~side], body[~side])
         G.set(xy[~side])
-        kc = float(smooth(4.5, 5.6, t))
+        F.set(xy + np.stack([0.28 * np.sin(ang), 0.28 * np.cos(ang), np.full(n, 1.5)], 1),
+              np.stack([0.2 * ca + 0.06 * sa, 0.06 * ca + 0.2 * sa, np.full(n, 0.22)], 1))
+        kc = float(smooth(4.5, 5.3, t))                     # the captain lowers his blade, and turns last
         blade.rotation_euler = (R(-35 + 125 * kc), 0, 0)
         blade.location = (0.36, 0.2 + 0.1 * kc, 1.25 - 0.45 * kc)
         cap[2].location = (0, -0.05 * kc, 1.84 * 0.88 + 0.02 * kc)
         cap[1].rotation_euler = (R(-7 * kc), 0, 0)
+        cap[0].rotation_euler = (0, 0, math.pi * float(smooth(5.0, 5.85, t)))
         for f in fires:
             f.update(0.3 + 0.1 * math.sin(t * 5))
-    return dict(update=update, veil=0.4, shade=lambda t: (edge_at(t), float(smooth(1.9, 2.5, t))))
+    return dict(update=update, veil=0.4)
 
 
 def b2_2(cam, P):
-    cty, fl, _ = dawn_world(P, pale=0.38, with_pillar=False)
+    """The reverse angle: behind the army's ranks, looking away from the city across the open plain. No city in frame.
+    The fleet is a line along the whole far horizon, rank above rank; one ship far ahead of the rest, coming on."""
+    ground(P)
     Boxes("army", army_blocks(), SOLDIER, hx(P["black"]), shadow=False)      # 21,600 men: no shadows here, for speed
-    sun(0, -72, 28)
+    cy = CAEL_Y + 330.0
+    adv = far_fleet(P, cy, 22000.0)
+    lead = dict(ship_a(P, 0.35), rank=1)
+    sun(180, -62, 24)
 
     def update(t):
         k = float(smooth(0.0, 10.0, t))
-        aim(cam, (0, -1700, 1.6), 0, 4.2 + 14.5 * (0.35 * (t / 10.0) + 0.65 * k), 50)
-        # the first ship comes forward out of the haze; then rank on rank
-        k0 = float(smooth(0.0, 4.2, t))
-        place_ship(P, fl[0], FIRST + Vector((0, 3400 * (1 - k0), 260 * (1 - k0))), float(smooth(0.2, 2.6, t)))
-        for sh in fl[1:]:
-            t0 = 3.6 + 1.05 * (sh["rank"] - 1)
-            kk = float(smooth(t0, t0 + 3.2, t))
-            place_ship(P, sh, sh["pos"] + Vector((0, 2600 * (1 - kk), 200 * (1 - kk))), float(smooth(t0, t0 + 1.8, t)))
-    return dict(update=update, veil=0.45)
+        aim(cam, (0, cy, 5.0), 180, -0.4 + 3.0 * (0.35 * (t / 10.0) + 0.65 * k), 85)
+        adv(0.10 * t / 10.0)                               # the whole line a little nearer by the end
+        place_ship(P, lead, Vector((0, cy - 12500.0 + 3000.0 * t / 10.0, 340.0)), 1.0)
+    return dict(update=update, veil=0.3)
 
 
 def b2_3(cam, P):
@@ -1266,13 +1317,18 @@ def b2_4(cam, P):
 
 
 def hand_shot(cam, P, closing):
-    cty, fl, pl = dawn_world(P, pale=0.3)
-    Boxes("army", army_blocks(rows=range(1, 5)), SOLDIER, hx(P["black"]))
-    hd = hand(P, (0.105, CAEL_Y + 2.0, 1.555))
-    sun(0, -70, 26)
+    """Hip height behind him, looking away from the city: his right hand hangs at his side, the arm entering from the
+    top edge; beyond it the open plain and the far fleet. Seen from behind, his right hand is to the right of his body,
+    so the strip of robe and red mantle is on the hand's left, at the frame's left edge. No city, no ship overhead."""
+    ground(P)
+    c = cael(P, (0, CAEL_Y, 0))
+    c.rotation_euler = (0, 0, math.pi)                     # he faces the fleet
+    far_fleet(P, CAEL_Y, 19000.0, half_deg=13.0)
+    hd = hand(P, (-0.52, CAEL_Y - 0.02, 0.955))
+    sun(180, -62, 24)
 
     def update(t):
-        aim(cam, (0, CAEL_Y, 1.45), 0, 6.0, 100)
+        aim(cam, (-0.74, CAEL_Y + 2.3, 0.905), 180, 0.0, 100)
         cam.data.clip_start = 0.3
         if closing:
             c = float(smooth(0.1, 1.15, t))
