@@ -38,14 +38,18 @@ STEPS = [
 ]
 
 # Packages shown but not yet up for approval: rewritten for the new look once the stills are made.
-HOLD = {"R08": "Made after the new Cael (R01) is approved, with it attached. Its prompt is the author's character-sheet template.",
-        "TX": "Being rewritten for the new look once the stills are approved.",
-        "B1": "Being rewritten for the new look once the stills are approved.",
-        "B2": "Being rewritten for the new look once the stills are approved."}
+HOLD = {"TX": "Being rewritten for the new look now that the stills are made.",
+        "B1": "Being rewritten for the new look now that the stills are made.",
+        "B2": "Being rewritten for the new look now that the stills are made."}
 
 # Steps already made and kept: shown, marked made, not counted in what is left to spend.
-DONE = {"R02": "Made 12 December on Nano Banana 3 (job be3fb704) and kept.",
-        "R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept."}
+DONE = {"R01": "Made 12 December on Nano Banana 3 (job aaadeaa3), the new costume: face held, greatcoat and plates as written.",
+        "R02": "Made 12 December on Nano Banana 3 (job be3fb704) and kept.",
+        "R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept.",
+        "R04": "Made 12 December on Nano Banana 3 (job 733c0b1d), the new costumes: both faces held, the banner bound near-black.",
+        "R05": "Made 12 December on Nano Banana 3 (job 208efd5b): night, the moon, the iron ring Crown with its refinery, green banners. Short of it: the city is one tiered mound on the plain rather than cut into a mountain.",
+        "R07": "Made 12 December on Nano Banana 3 (job bccd400a): the ship as designed, in the blue hour. Short of it: seen almost broadside rather than from below.",
+        "R09": "Made 12 December on Nano Banana 3 (job 889ece51): Liora's sheet, the same woman and costume as R02."}
 
 # The cut as the edit uses it:
 # (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
@@ -166,21 +170,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
 
-<h2 class="sec">Now: the new look, six stills</h2>
-<p class="lede">You sent the reel and pointed at its first frame: night, a crescent moon, cold blue haze, giant forms in receding planes, dark shapes framing the edges. You said Solforiz is Mad Max and Dune combined, not medieval, that the plain layouts were boring, to look at Dogan Ural's architecture, and that Aethelgard's costume needs work. Your answers: war-plate on greatcoats, night then the blue hour, stone with iron grafted on, faces kept. Six stills are rewritten for it below. Nothing is generated until you say go.</p>
+<h2 class="sec">Now: six stills made, two more for your go</h2>
+<p class="lede">The six stills you approved came back on 12 December for 4.5 credits (balance 586.83). Four are right, and two fall short in places. Up for your go: the forecourt again, and Cael's character sheet. Nothing is generated until you say go.</p>
 <div class="decide">
-<div class="q"><h3>R05, the city at night</h3>
-<p>Seen from very low on the glass plain. The mountain city is a few colossal plain monoliths, slabs and rings carved into the rock, with one long axial stair, after Dogan Ural. Rusted scaffolds, pipes, gantries and cranes are grafted all over the stone. The Crown is a vast plain iron ring on the summit with a refinery rising inside it, flare stacks burning. The crescent moon sits high on the left, fires outline the terraces, and a fallen siege-gun barrel lies close to the lens. References: your reel's first frame, and your images 8 and 14 for the architecture.</p></div>
-<div class="q"><h3>R06, the forecourt, through the breach</h3>
-<p>A frame within a frame from inside the gatehouse breach, which is also Cael's view in Beat 1. The arch is cut from one monolithic mass, with its amber lantern and the furled green flag. The stair is one long cut between sheer slab walls, climbing into smoke and fire. Two cannon stand silhouetted on wet paving. Same references as the city.</p></div>
-<div class="q"><h3>R07, the ship, in the blue hour</h3>
-<p>The same ship as before, in words. It's seen from the ground among wreckage, dark shapes at both edges, the ship coming out of smoke overhead. A pale band lies at the horizon with no sun, and small amber lights run along the hull. Reference: your reel's first frame only.</p></div>
-<div class="q"><h3>R01 and R04, Aethelgard's new costume</h3>
-<p>Long charcoal wool greatcoats with high stiff collars, matte black flat plates riveted on (breastplate, gorget, shoulders), cartridge belts, a respirator at the chest, no helmets and nothing medieval. Cael's right sleeve is cut away to show the bandaged forearm. The captain is the same in better order, and the standard-bearer wears a shorter coat with one breastplate. The current stills are attached for the faces only, and the reel's frame for the light.</p></div>
-<div class="q"><h3>R09, Liora's character sheet</h3>
-<p>Your character-sheet template, with her kept still attached. Cael's sheet (R08) waits for his new costume.</p></div>
-<div class="q"><h3>Kept</h3>
-<p>Liora and the boy stay as made. The fourth city came back better in its terraces, but it was lit like afternoon and still had castle turrets on the Crown. It's replaced by R05 above, and the still stays in your project.</p></div>
+<div class="q"><h3>Right: Cael, the captain and the standard-bearer, Liora's sheet</h3>
+<p>All three faces held. Cael and the captain wear the greatcoat and flat black plate, Cael with the bandaged forearm. The standard-bearer's banner is bound near-black, and the respirators came out as full face masks with round eyepieces. Liora's sheet matches her still.</p></div>
+<div class="q"><h3>Close: the city (R05) and the ship (R07)</h3>
+<p>The city is at night: a crescent moon high on the left, blue haze, the gun barrel near the lens and the moonlight on wet glass. The Crown is a plain iron ring with the refinery and flare stacks inside, and no turrets. But the city is one tiered mound standing on the plain, not a city cut into a mountain, and it reads a little like a rendered game frame. The ship is as designed, in the blue hour with a pale band and no sun, but it's seen almost broadside rather than from below, and the far gate towers look like a ruined church. I would keep both and spend on the videos; say if you want either again.</p></div>
+<div class="q"><h3>R06, the forecourt again (fifth pass, 0.75)</h3>
+<p>The fourth pass has the night, the moon and the frame within the frame, but it reads as a medieval castle courtyard, which you said Solforiz is not. The walls are coursed blocks, and the arch has moulded imposts. The two guns are eighteenth-century field cannon on wooden spoked wheels, there is little iron, and the green flag hangs loose for the second time. Only those words change. The walls become sheer smooth slabs with riveted iron bolted over them, and the arch becomes one block with an opening cut through it. The guns become riveted-iron siege guns on low steel carriages. The flag is rolled into a bundle bound with cord, the words that kept the captain's banner bound. References, layout, light and settings are unchanged.</p></div>
+<div class="q"><h3>R08, Cael's character sheet (0.75)</h3>
+<p>Your character-sheet template, word for word as for Liora, with the new Cael (R01, third pass) attached. It gives the front without a head, the back scale-locked to it, and a three-quarter face. The back matters: shot 4 of each beat and the hand frames see him from behind the right shoulder.</p></div>
 </div>
 
 <h2 class="sec">Your direction, in the cut</h2>

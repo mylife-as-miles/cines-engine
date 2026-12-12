@@ -54,4 +54,4 @@ No text, labels, typography, logos, measurements, props, furniture, environmenta
 
 ## Take log
 
-- t1:
+- First pass, 12 December: `nano_banana_3`, job 889ece51, with the second-pass R02 (the author's go). The same woman and the same costume as R02 (the long sand coat, the green sash, the hood and respirator, the satchel, brown boots); front without a head and no wound, back scale-locked, three-quarter face. The background shifts very slightly at the line between the second and third panels.

@@ -53,4 +53,5 @@ No text, no letters, no watermark, no signature, no logo, no border, no emblems,
 
 - First pass, 12 December: `gpt_image_2_6`, job 826d716c. Both men good on grey.
 - Second pass, 12 December: `nano_banana_3`, job edd8aa37, with image 8. The captain upright and grey-haired, the banner bound tight in black cord, two long shadows. The standard-bearer's face (thin, pale, dark tousled hair) reads close to a well-known young actor; raised with the author. The author is happy with the characters.
-- Third pass:
+- Third pass, 12 December: `nano_banana_3`, job 733c0b1d, with the second-pass still (faces only) and the reel's first frame (the author's go). Both faces held. The captain in the long greatcoat and plates in good order, collar closed; the standard-bearer in the knee-length coat, one breastplate, the pole half again his height with the banner bound in black cord, near-black. The respirators came out as full face masks with round eyepieces hanging at the chest. Blue-hour sky; a little firelight on the ground at right.
+- Fourth pass:

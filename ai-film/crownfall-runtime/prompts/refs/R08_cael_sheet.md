@@ -3,16 +3,16 @@
 The author's character-sheet template (`.claude/skills/cines-engine/assets/ai-film/character-sheet.md`), used verbatim as the template asks, with R01 attached as the uploaded reference. It gives the front body with the head omitted, the rear body scale-locked to it, and a three-quarter face. It is Cael's continuity reference: @Image 1 in Beat 1 and @Image 2 in Beat 2.
 
 Choices of mine, for the author to overrule:
-- **Made after the second-pass R01 is approved,** with that picture attached.
-- **The rear view matters:** shot 4 of each beat and the three hand frames see him from behind the right shoulder, cloak on the left.
+- **Made from the third-pass R01** (job aaadeaa3, 12 December: the greatcoat and plates), with that picture attached. The second-pass R01 wore the old knight's plate and cloak.
+- **The rear view matters:** shot 4 of each beat and the three hand frames see him from behind the right shoulder: the greatcoat's back, the plates on the shoulders, the bandaged right forearm.
 
 ## References, in this order (1)
 
-1. R01, the identity still: CAEL
+1. R01, the identity still, third pass (`out/refs/pass5/R01.png`, Higgsfield job aaadeaa3): CAEL
 
 ## Settings
 
-- Higgsfield `nano_banana_3`, resolution 2k, aspect 16:9, thinking level high, png, one image, with the second-pass R01 as the image reference. Quoted at 0.75 credits (12 December). Changed from `gpt_image_2_6` on the author's word: Nano Banana 3 for every reference.
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 16:9, thinking level high, png, one image, with the third-pass R01 as the image reference. Quoted at 0.75 credits (12 December). Changed from `gpt_image_2_6` on the author's word: Nano Banana 3 for every reference.
 
 ## What to look for when it comes back
 
