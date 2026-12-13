@@ -1,8 +1,14 @@
 {
- "C01_gingerbread_sheet": {"job_id": "9e1d5cbd-0245-4055-a891-99e7c0c37a13", "wave": 1, "credits": 2},
- "E01_village-side-street": {"job_id": "83943848-0041-427d-a730-053d5da17d21", "wave": 1, "credits": 2},
- "C02_reindeer-officers_sheet": {"job_id": "6fe84109-133f-44cc-9b7d-83a9bf2dcdb4", "wave": 2, "credits": 2},
- "P04_cookies-and-bite": {"job_id": "f1fba7c4-72a1-4b70-a1e1-1e24487c9ac6", "wave": 2, "credits": 2},
- "C03_reindeer-child_sheet": {"job_id": "223d14dd-ebc0-4db5-b00b-e765ba3b94d4", "wave": 3, "credits": 2},
- "C00_lineup": {"job_id": "a69fccae-e1ed-4adb-9516-be280ef0af38", "wave": 4, "credits": 2}
+ "C01_gingerbread_sheet": {"job_id": "9e1d5cbd-0245-4055-a891-99e7c0c37a13", "wave": 1, "credits": 2, "account": "ultra"},
+ "E01_village-side-street": {"job_id": "83943848-0041-427d-a730-053d5da17d21", "wave": 1, "credits": 2, "account": "ultra"},
+ "C02_reindeer-officers_sheet": {"job_id": "6fe84109-133f-44cc-9b7d-83a9bf2dcdb4", "wave": 2, "credits": 2, "account": "ultra"},
+ "P04_cookies-and-bite": {"job_id": "f1fba7c4-72a1-4b70-a1e1-1e24487c9ac6", "wave": 2, "credits": 2, "account": "ultra"},
+ "C03_reindeer-child_sheet": {"job_id": "223d14dd-ebc0-4db5-b00b-e765ba3b94d4", "wave": 3, "credits": 2, "account": "ultra"},
+ "C00_lineup": {"job_id": "a69fccae-e1ed-4adb-9516-be280ef0af38", "wave": 4, "credits": 2, "account": "ultra"},
+ "P01_platter-and-picture-card": {"job_id": "2cadf889-5979-449c-84e7-dc47897d752f", "wave": 5, "credits": 2, "account": "plus"},
+ "P02_red-gift": {"job_id": "fac245c8-a617-48ac-a001-71c369d05a88", "wave": 5, "credits": 2, "account": "plus"},
+ "P03_chair": {"job_id": "b8f3ecbc-6fd1-4b6e-b595-042764d50c5f", "wave": 5, "credits": 2, "account": "plus"},
+ "E03_gate-and-hall-exterior": {"job_id": "abcc0370-c926-40c0-b70f-12ad514c2b1d", "wave": 5, "credits": 2, "account": "plus"},
+ "E02_bakery-window": {"job_id": "dd6afb51-fcda-43da-b3b0-08c058b353dc", "wave": 6, "credits": 2, "account": "plus"},
+ "E04_banquet-hall-interior": {"job_id": "80043704-aee3-461f-92f3-c1a9d8cef82d", "wave": 6, "credits": 2, "account": "plus"}
 }

@@ -35,7 +35,7 @@ They are cut from `source/trailer.mp4` by frame number (time × 24, the last fra
 
 ## What came back
 
-The author said "Yes" to the whole chain at 05:35 UTC on 13 December 2026. Every prompt was checked after sending against its file in `sent/`: all went out character for character. The sheets are in `refs/`, the job IDs in `refs/jobs.json`, and a board of them in `design/boards/refs_waves1-4.jpg`.
+The author said "Yes" to the whole chain at 05:35 UTC on 13 December 2026. Every prompt was checked after sending against its file in `sent/`: all went out character for character. The sheets are in `refs/`, the job IDs in `refs/jobs.json`, and a board of them in `design/boards/refs_waves1-4.jpg`. All twelve, cleaned, are on `design/boards/refs_all12.jpg`.
 
 | Wave | Sheet | Job | Credits | Check | Drift worth knowing |
 | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,13 @@ The author said "Yes" to the whole chain at 05:35 UTC on 13 December 2026. Every
 | 2 | C02 reindeer officers | 6fe84109 | 2 | pass | They scowl in every drawing, including the close-up that asks for a neutral face. |
 | 2 | P04 cookies and the bite | f1fba7c4 | 2 | pass | — |
 | 3 | C03 reindeer child | 223d14dd | 2 | pass | The mother has small eyelashes (the prompt forbids them). |
-| 4 | C00 line-up | a69fccae | 2 | **held** | The sizes are larger than the prompt's: the officer's cap reaches 0.87 of Gingerbread's height (asked 0.75), the child 0.55 (asked a little under 0.5), the father 0.91 (asked 0.8). Measured from the guide lines it drew. Waves 5 and 6 size their props and places from this sheet, so they wait for the author. |
+| 4 | C00 line-up | a69fccae | 2 | **held** | The sizes are larger than the prompt's: the officer's cap reaches 0.87 of Gingerbread's height (asked 0.75), the child 0.55 (asked a little under 0.5), the father 0.91 (asked 0.8). Measured from the guide lines it drew. Waves 5 and 6 size their props and places from this sheet, so they wait for the author. Fixed by pasting the figures to size (below). |
+| 5 | P01 platter and picture card | 2cadf889 | 2 | pass | The card stands on the platter's rim at the far end, partly behind the dome. The card's buttons are drawn pink, not white with a pink rim. |
+| 5 | P02 red gift | fac245c8 | 2 | pass | The bow is wider than asked (about 0.8 of the box, asked about half). The side view draws the bow face-on. |
+| 5 | P03 chair | b8f3ecbc | 2 | pass | The wood is a warmer red-brown than walnut (median 116, 63, 42 against 94, 59, 46), still well darker than his cookie brown. The back posts rise above the top rail as finials. |
+| 5 | E03 gate and hall outside | abcc0370 | 2 | pass | Four steps, not five. The hall's interior shows through the doors, with long tables and candles. |
+| 6 | E02 bakery window | dd6afb51 | 2 | pass | The card stands beside the platter, not in front of it. One basket, not a stack. |
+| 6 | E04 banquet hall inside | 80043704 | 2 | pass | — |
 
 Balance: 360.83 before wave 1; 330.83 before wave 4. That includes 20 credits for a Happy Wan Video job at 05:40 UTC that did not come from this session.
 
@@ -53,3 +59,22 @@ Balance: 360.83 before wave 1; 330.83 before wave 4. That includes 20 credits fo
 - **C00 pasted together, free.** C00's own four figures (on model, one baseline) are cut out, the guide lines painted out, and each is rescaled to the scale table by its body, not its antlers. The result measures: officer cap 0.75 H (antler tips 0.86 H, inside the trailer's 0.85–0.9), child crown 0.45 H (buds 0.49 H), father crown 0.80 H (antler tips 0.98 H), Gingerbread 1.00 H, all on one baseline, with no guide lines. The table's antler column (1.00 H and 1.10 H) can't hold together with the drawn antlers, so the crowns decide. It is now `refs/C00_lineup.png`. The model's version is kept as `refs/C00_lineup_drawn.png`, and the tool is `tools/paste_c00.py`. Uploaded as media `10586c26-c794-407f-8e19-23b40ac5003e`.
 - **Cleaned copies for video models** are in `refs/clean/`. C01's scale bar is painted out (`tools/clean_scale_bar.py`; the arm is untouched). C02, C03, C00, E01 and P04 carry no marks and are copied as they are. The six sheets of waves 5–6 get the same check when they come back.
 - **The Higgsfield account changed under this session.** At 06:16 the connector showed a different account: plan "plus", 216.75 credits, one private workspace, and none of waves 1–4 in its history. The account used for waves 1–4 was plan "ultra" with 328.83 credits. Its history shows Nano Banana 3 images made at 06:04–06:08, which did not come from this session. Waves 5–6 are held until the author says which account pays. Their references are job IDs on the first account, so on this account the sheets would be uploaded again from `refs/` (free).
+
+## 13 December, 06:22–06:27 UTC: waves 5–6 made on the second account
+
+- **The author said whose account it is.** "yes it's mine, make waves 5-6 on this account." The plus account pays for waves 5 and 6.
+- **References uploaded again (free).** The finished sheets C01 (cleaned), C00 (pasted), E01 and P04, and the trailer frames 12.50 s (poster portrait), 22.50, 16.50, 28.25 and 8.50 s, were uploaded to this account on 13 December 2026. All nine PUTs returned 200. Wave 6 used wave 5's job IDs directly, since they are on the same account.
+- **Price.** It was quoted again on this plan at 2 credits a sheet.
+- **Prompts.** Both waves were checked after sending against `sent/`, and all six went out character for character, with the references in file order.
+- **Balance.**
+  - 212.5 before wave 5, 187.75 after wave 6.
+  - The six sheets cost 12 credits (six GPT Image 2.6 charges of 2).
+  - The other 12.75 were Nano Banana 3 images at 06:24 and 06:27 UTC, not made from this session. A further 4.25 of Nano Banana 3 at 06:18–06:19 came off before wave 5 (216.75 to 212.5).
+- **Checks.** All six pass. The drift is in the table above. The checks were:
+  - the three buttons, zigzags and holly on every picture card (P01, E02, E04);
+  - plain biscuits with no faces or icing (E02);
+  - three slats on the chair (P03, E04);
+  - one red gift (E04);
+  - no lettering on any sheet.
+- **E03 has four steps.** H01 and K04 said "five broad steps", so they now say "broad stone steps" and give no count. The words no longer contradict the picture. H01's prompt is 20,508 characters.
+- **Cleaned.** None of the six carries labels, guide lines or a scale bar. They are copied into `refs/clean/` as they are, so all twelve are now there.
