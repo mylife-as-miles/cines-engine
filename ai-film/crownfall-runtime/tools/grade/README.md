@@ -17,3 +17,13 @@ The steps, in order (the parameters are in `P` at the top of the script):
 KEEP, DAWN, SUB and SUB_BOX are frame numbers and pixel positions in the 1,998-frame cut (v7 and v8). Change them if the cut changes.
 
 Measured (luma percentiles 0.5/5/50/95/99.5, saturation): G3 at 12.5 s is 28/35/65/105/149, 0.34. The graded night shots land inside G3's ranges (29-35/33-48/46-76/86-120/102-163, 0.17-0.36). Dawn stays bright and warm on purpose, with lifted blacks and less contrast and colour. The graded shots are grainier than G3 itself, which reads as grainy mostly from its haze and mottling; the grain was kept visible because the author asked for grain.
+
+## grade2.py: fog only in the fight, lighter grain, one film (v9)
+
+The author, on v8: "It is too foggy and I want to change it. So I want it to only be during the fight, during that first scene when they collide, and the other part when they are running out ... So to be the fogginess and reduce the grain ... I want the whole videos to seem similar ... The other part, then you should just improve and work on the color grading and everything." `grade.py` stays as v8 was made; `grade2.py` is the new grade, with the same command line, pipes, encode, KEEP and subtitle restore.
+
+- **FOG** lists the whole shots that keep the fog (a touch lighter than v8: softening 1.0, mist 0.14, diffusion 0.16, veil black (20, 26, 34), white 0.90, glow 0.66/0.30). It starts as `[(120, 263), (359, 501)]`, the armies colliding (0:05 to 0:11) and the soldiers running at the camera (0:15 to 0:21), either side of G3; add `(788, 907)` for the people running out through the arch (0:33 to 0:38).
+- **Every other graded shot** gets a clean film grade with no fog. At start the script measures each shot in SHOTS on three frames of the input and pulls its black, mid, white, grey balance and saturation toward its section's target: night (black (5, 8, 11), mid 40, white 180, a cool grey) and dawn (black (6, 7, 9), mid 86, white 216, a warm low sun). Then a gentle logistic S-curve with a soft roll-off above each shot's white, and saturation by hue from the Visual Bible: blood red and Solforiz's green keep theirs, fire and skin 0.92, everything else 0.80.
+- **Grain** is the same on every graded frame and about 0.4 of v8's (fine 1 px and 2 px luminance grain, a little colour grain, no slow mottle).
+
+SHOTS, FOG, DAWN, SUB and SUB_BOX are frame numbers in the 1,998-frame cut.

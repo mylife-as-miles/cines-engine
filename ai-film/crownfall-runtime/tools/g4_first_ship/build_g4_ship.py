@@ -5,7 +5,8 @@ take frames 144-309 of out/takes/G/G4_t1.mp4 (cut 0:20.9-0:27.8). Free local edi
   build_g4_ship.py mock 170,205,280           stills of single take frames -> mock_<f>.png
   build_g4_ship.py render                     whole take -> out/takes/G/G4_t1_ship.mp4 (G4 audio copied)
 
-One ship, mirrored so the bow points toward the city, ~296 px wide (20% of frame) in the open sky upper-left,
+A fleet of seven R07 ships (FLEET): the lead ~296 px wide (20% of frame) in the open sky upper-left, bow toward
+the city, and six smaller, farther ones behind it (more haze, softness, fainter hatches, less drift). All are
 locked to the moon (the camera only drifts in 144-192, shakes with the guns in 193-220, holds in 221-309),
 plus a slow 0.02 px/frame drift. Ship = sheet greyscale graded to dark iron, cold moon rim from the upper
 right, warm firelight on the underside from the city (flickers with the city's fire), lit hatches, hazed to
@@ -23,6 +24,7 @@ SRC = f'{R}/out/takes/G/G4_t1.mp4'
 DST = f'{R}/out/takes/G/G4_t1_ship.mp4'
 SHEET = f'{R}/out/refs/R07.png'
 SPRITE = f'{R}/out/refs/crop/ship_r07_hero.png'   # derived from R07; out/ is not committed
+SPRITE_SIDE = f'{R}/out/refs/crop/ship_r07_side.png'
 W, H = 1470, 630
 F0, F1 = 144, 309                       # frames that get the ship
 SHOTS = [(144, 192, 'A'), (193, 220, 'B'), (221, 309, 'C')]
@@ -31,9 +33,25 @@ P0 = np.array([262.0, 92.0])            # ship centre (in shot-C coordinates)
 SHIP_W = 296.0                          # px, incl. propellers
 DRIFT = np.array([0.02, 0.004])         # px per frame (slow drift toward the city)
 HAZE = 0.33
+PLATE_H = 300                           # rows of the clean-sky ceiling (ships live above this)
+PLATE = None
+CEIL_MARGIN = 14.0
 BLUR = {'A': 0.75, 'B': 0.85, 'C': 0.8}
 # lit hatches/ports on the UNMIRRORED full-res crop (x, y)
 PORTS = [(820, 582), (1062, 626), (1262, 662), (1432, 698), (1570, 726), (560, 520), (1180, 470)]
+PORTS_SIDE = [(410, 348), (595, 348), (770, 348), (950, 348), (1130, 348)]   # on the side-view crop
+# The fleet ("Can you make it multiple"): the lead (unchanged) and six farther R07 ships behind it.
+# x, y = centre in shot-C coordinates; w = width px; bow 'R' = pointing right (like the lead), 'L' = mirrored
+# the other way; rot = degrees, counter-clockwise on screen. Kept out of x 900-1350 (the hand), 30+ px off the moon.
+FLEET = [
+    dict(name='lead', x=262, y=92, w=296, view='hero', bow='R', rot=0),
+    dict(name='M1', x=700, y=53, w=176, view='hero', bow='R', rot=3),
+    dict(name='M2', x=292, y=214, w=172, view='side', bow='L', rot=-2),
+    dict(name='S1', x=505, y=40, w=112, view='hero', bow='R', rot=-4),
+    dict(name='S2', x=1420, y=44, w=112, view='hero', bow='L', rot=-3),
+    dict(name='T1', x=450, y=206, w=70, view='hero', bow='R', rot=5),
+    dict(name='T2', x=852, y=26, w=76, view='side', bow='R', rot=-1),
+]
 
 
 def shot_of(f):
@@ -46,7 +64,11 @@ def shot_of(f):
 # ------------------------------------------------------------------ sprite
 def make_sprite():
     im = np.array(Image.open(SHEET).convert('RGB')).astype(np.float32)
-    C = im[0:885, 0:1948]                       # hero 3/4 view only (front view starts at x~1955)
+    key_view(im[0:885, 0:1948], SPRITE)          # hero 3/4 view only (front view starts at x~1955)
+    key_view(im[935:1465, 0:1640], SPRITE_SIDE, gap=(200, 240))  # side view (rear view starts at x~1660)
+
+
+def key_view(C, path, gap=None):
     h, w = C.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
     band = np.zeros((h, w), bool); band[:8] = 1; band[-8:] = 1; band[:, :8] = 1; band[:, -8:] = 1
@@ -62,7 +84,16 @@ def make_sprite():
     # colour difference catches hull, chains, cables; variance only where it survives a 2px erosion
     # (so thin cables do not drag a grey band of background with them)
     m = (d > 9) | ndi.binary_erosion(var > 30, np.ones((5, 5)))
+    if gap is not None:
+        # rigging gap between bags and hull: the sheet's soft shadow there is grey ground, not ship.
+        # keep only what is clearly darker than the ground (cables, rails) or strongly textured
+        bl = bg.mean(2); y0, y1 = gap
+        grey = Lc > bl - 25                    # only dark cables/rails survive here
+        rows = np.zeros_like(m); rows[y0:y1] = True
+        m &= ~(grey & rows)
     m = ndi.binary_closing(m, np.ones((3, 3)))
+    if gap is not None:
+        m &= ~(grey & rows)
     holes = ndi.binary_fill_holes(m) & ~m
     hl, _ = ndi.label(holes); hs = np.bincount(hl.ravel())
     m |= np.isin(hl, np.nonzero(hs < 60)[0]) & (hl > 0)      # only pinholes; chain loops stay open
@@ -78,8 +109,8 @@ def make_sprite():
     un = np.clip((C - (1 - a3) * bg) / np.maximum(a3, 0.05), 0, 255)
     fg = np.where(inner[..., None], C, np.where(den > 0.05, ext, un))
     out = np.dstack([fg, alpha * 255]).clip(0, 255).astype(np.uint8)
-    Image.fromarray(out, 'RGBA').save(SPRITE)
-    print('sprite', out.shape, 'coverage', round(float(alpha.mean()), 3))
+    Image.fromarray(out, 'RGBA').save(path)
+    print('sprite', path, out.shape, 'coverage', round(float(alpha.mean()), 3))
 
 
 # ------------------------------------------------------------------ ship look (once, at target size)
@@ -87,14 +118,36 @@ def resize_f(a, w, h):
     return np.array(Image.fromarray(a.astype(np.float32), 'F').resize((w, h), Image.LANCZOS))
 
 
-def build_ship(width):
-    S = np.array(Image.open(SPRITE)).astype(np.float32) / 255
-    S = S[:, ::-1]                                           # mirror: bow toward the city
+_SPR = {}
+
+
+def build_ship(sp):
+    """Graded layers for one fleet ship, at its size. The lead (w 296, hero, bow R, rot 0) is built exactly
+    as the single ship was."""
+    path = SPRITE if sp['view'] == 'hero' else SPRITE_SIDE
+    if path not in _SPR:
+        _SPR[path] = np.array(Image.open(path)).astype(np.float32) / 255
+    S = _SPR[path]
+    mirror = sp['bow'] == 'R'                                # sheet views have the bow on the left
+    if mirror:
+        S = S[:, ::-1]
     sh, sw = S.shape[:2]
-    w = int(round(width)); h = int(round(sh * w / sw))
+    w = int(round(sp['w'])); h = int(round(sh * w / sw))
+    kf = sp['w'] / SHIP_W                                    # 1 for the lead, smaller = farther
     a = np.clip(resize_f(S[..., 3], w, h), 0, 1)
-    rgb = np.stack([resize_f(S[..., c] * S[..., 3], w, h) for c in range(3)], -1)
-    rgb = np.clip(rgb / np.maximum(a[..., None], 1e-3), 0, 1) * (a[..., None] > 1e-3)
+    prem = np.stack([resize_f(S[..., c] * S[..., 3], w, h) for c in range(3)], -1)
+    # lit hatches (before rotation, so they turn with the ship)
+    ports = np.zeros((h, w), np.float32)
+    k = w / sw
+    ps = 1.0 if kf >= 1 else max(0.55, kf ** 0.5)
+    for (px, py) in (PORTS if sp['view'] == 'hero' else PORTS_SIDE):
+        cx = ((sw - 1 - px) if mirror else px) * k; cy = py * k
+        ports += np.exp(-(((np.arange(w)[None] - cx) / (1.1 * ps)) ** 2 + ((np.arange(h)[:, None] - cy) / (0.8 * ps)) ** 2))
+    if sp['rot']:
+        rot = lambda arr: ndi.rotate(arr, sp['rot'], reshape=True, order=1)
+        a = np.clip(rot(a), 0, 1); prem = rot(prem); ports = rot(ports)
+        h, w = a.shape
+    rgb = np.clip(prem / np.maximum(a[..., None], 1e-3), 0, 1) * (a[..., None] > 1e-3)
     lum = rgb @ np.array([0.30, 0.59, 0.11])                 # greyscale: the violet disc goes neutral
     yy, xx = np.mgrid[0:h, 0:w] / np.array([h, w])[:, None, None]
     base = (lum ** 1.3)[..., None] * 0.70 * 255 * np.array([0.80, 0.90, 1.0])
@@ -107,14 +160,11 @@ def build_ship(width):
     lowg = np.clip((yy - 0.50) / 0.50, 0, 1) * (0.45 + 0.55 * xx)
     moon = rim_moon[..., None] * np.array([115, 135, 165]) * 1.0
     fire = (lowg * (0.25 + 0.75 * lum) * 0.50 + ndi.gaussian_filter(rim_fire, 0.8) * 0.18)[..., None] * np.array([95, 48, 16])
-    # lit hatches
-    ports = np.zeros((h, w), np.float32)
-    k = w / sw
-    for (px, py) in PORTS:
-        cx = (sw - 1 - px) * k; cy = py * k
-        ports += np.exp(-(((np.arange(w)[None] - cx) / 1.1) ** 2 + ((np.arange(h)[:, None] - cy) / 0.8) ** 2))
     ports = np.clip(ports, 0, 1) * a
-    return dict(a=a, base=base, moon=moon, fire=fire, ports=ports, w=w, h=h)
+    far = 1 - min(kf, 1.0)
+    return dict(a=a, base=base, moon=moon, fire=fire * (0.6 + 0.4 * min(kf, 1.0)), ports=ports, w=w, h=h,
+                haze=HAZE + 0.36 * far, blur_add=0.55 * far, port_gain=0.85 * (0.35 + 0.65 * min(kf, 1.0)),
+                kf=min(kf, 1.0), name=sp['name'], c0=np.array([sp['x'], sp['y']], float))
 
 
 # ------------------------------------------------------------------ per-frame pieces
@@ -164,8 +214,9 @@ def sky_model(Fr):
     return S
 
 
-def composite(F, f, P, ship, fire):
-    """F float32 HxWx3. Returns new F and the ship coverage A' (full frame)."""
+def composite(F, cur, f, P, ship, fire, mc):
+    """F: the original frame (sky model + occluders come from it). cur: the frame being built (ships already
+    drawn). Returns the new frame, this ship's coverage A' (full frame) and its box."""
     n = shot_of(f)
     w, h = ship['w'], ship['h']
     x0 = P[0] - w / 2; y0 = P[1] - h / 2
@@ -173,52 +224,56 @@ def composite(F, f, P, ship, fire):
     fx, fy = x0 - (ix + 6), y0 - (iy + 6)
     bw, bh = w + 12, h + 12
     xa, ya, xb, yb = max(0, ix), max(0, iy), min(W, ix + bw), min(H, iy + bh)
-    # layers in box coordinates, sub-pixel placed, softened to the shot
     def place(arr):
         pad = np.zeros((bh, bw) + arr.shape[2:], np.float32)
         pad[6:6 + h, 6:6 + w] = arr
         sh = (fy, fx) + (0,) * (arr.ndim - 2)
         return ndi.shift(pad, sh, order=1)
     a = place(ship['a'])
-    # sky model on a larger ROI so the normalised blur has room
     rx0, ry0, rx1, ry1 = max(0, ix - 80), max(0, iy - 80), min(W, ix + bw + 80), min(H, iy + bh + 80)
     Sroi = sky_model(F[ry0:ry1, rx0:rx1])
     S = Sroi[ya - ry0:yb - ry0, xa - rx0:xb - rx0]
-    Fb = F[ya:yb, xa:xb]
+    if PLATE is not None and yb <= PLATE_H:
+        S = np.minimum(S, PLATE[ya:yb, xa:xb] + CEIL_MARGIN)
+    Fo = F[ya:yb, xa:xb]
+    Fb = cur[ya:yb, xa:xb]
     sl = (slice(ya - iy, yb - iy), slice(xa - ix, xb - ix))
     a = a[sl]
     col = (place(ship['base'])[sl] + place(ship['moon'])[sl] + place(ship['fire'])[sl] * fire)
     pt = place(ship['ports'])[sl]
-    # haze toward the local sky, then lights (lights haze less)
-    col = col * (1 - HAZE) + S * HAZE
-    col = col + pt[..., None] * np.array([255, 165, 80]) * 0.85
-    # black level: nothing darker than the sky's own darkest pixels here
-    Lsky = Fb.mean(2)
-    floor = np.percentile(Fb.reshape(-1, 3)[(Lsky < np.percentile(Lsky, 40)).ravel()], 1, axis=0)
+    col = col * (1 - ship['haze']) + S * ship['haze']
+    col = col + pt[..., None] * np.array([255, 165, 80]) * ship['port_gain']
+    Lsky = Fo.mean(2)
+    floor = np.percentile(Fo.reshape(-1, 3)[(Lsky < np.percentile(Lsky, 40)).ravel()], 1, axis=0)
     col = np.maximum(col, floor)
-    b = BLUR[n]
+    b = BLUR[n] + ship['blur_add']
     pa = ndi.gaussian_filter(a, b)
     pc = ndi.gaussian_filter(col * a[..., None], (b, b, 0))
     col = pc / np.maximum(pa[..., None], 1e-4); a = pa
-    # occluders: anything brighter than the sky model (smoke, trails, arcs, sparks, burst, city lights)
-    # or much darker (silhouettes). Thin smoke -> partial.
-    L = Fb.mean(2); Ls = S.mean(2)
+    L = Fo.mean(2); Ls = S.mean(2)
     occ_b = np.clip((L - Ls - 5) / 26, 0, 1)
     occ_d = np.clip((Ls - L - 18) / 12, 0, 1)
     occ = ndi.gaussian_filter(np.maximum(occ_b, occ_d), 0.8)
     A = a * (1 - occ)
-    # moon guard (never touch it)
-    mc = MOON_REF + (P - (P0 + DRIFT * (f - F0)) - 0)  # moon position follows the same track
     yy, xx = np.mgrid[ya:yb, xa:xb]
-    A *= np.clip((np.hypot(xx - mc[0], yy - mc[1]) - 30) / 6, 0, 1)
-    # backplate behind the ship: where sky is clean, the blurred plate (so plate grain passes through);
-    # where smoke lies over it, the sky model (so the smoke stays, the sky behind it is swapped)
+    A *= np.clip((np.hypot(xx - mc[0], yy - mc[1]) - 30) / 6, 0, 1)      # moon guard
     m = np.clip(2 * occ, 0, 1)[..., None]
     Bk = ndi.gaussian_filter(Fb, (1.0, 1.0, 0)) * (1 - m) + S * m
-    out = F.copy()
+    out = cur.copy()
     out[ya:yb, xa:xb] = Fb + A[..., None] * (col - Bk)
     Afull = np.zeros((H, W), np.float32); Afull[ya:yb, xa:xb] = A
     return out, Afull, (xa, ya, xb, yb)
+
+
+def draw_fleet(F, f, fleet, pos, fire):
+    """Far ships first, the lead last."""
+    cur = F
+    A = np.zeros((H, W), np.float32); info = {}
+    for sh in sorted(fleet, key=lambda s: s['kf']):
+        P = sh['c0'] + (pos[f] - MOON_REF) + DRIFT * sh['kf'] * (f - F0)
+        cur, a, box = composite(F, cur, f, P, sh, fire[f], pos[f])
+        A = np.maximum(A, a); info[sh['name']] = (P, box)
+    return cur, A, info
 
 
 # ------------------------------------------------------------------ drivers
@@ -235,14 +290,21 @@ def read_frames(sel=None):
 
 def prepass():
     moon, fire = {}, {}
+    stackA = []
     for i, F in enumerate(read_frames((F0, F1))):
         f = F0 + i
+        if f <= 192:
+            stackA.append(F[:PLATE_H].copy())
         Ff = F.astype(np.float32)
         c = moon_centroid(Ff)
         moon[f] = c if c is not None else moon.get(f - 1, MOON_REF)
         fire[f] = fire_level(Ff)
     pos = track(moon)
-    P = {f: P0 + (pos[f] - MOON_REF) + DRIFT * (f - F0) for f in pos}
+    # clean-sky ceiling: the darkest-quarter sky of shot A (no artillery smoke yet), smoothed. Where smoke fills
+    # a ship's whole neighbourhood the local sky model would mistake the smoke for sky; it may never exceed this.
+    global PLATE
+    PLATE = ndi.gaussian_filter(np.percentile(np.stack(stackA), 25, axis=0).astype(np.float32), (12, 12, 0))
+    del stackA
     # firelight: each shot relative to its own median, smoothed, clipped
     fl = {}
     for a, b, n in SHOTS:
@@ -250,7 +312,7 @@ def prepass():
         v = ndi.gaussian_filter1d(v / np.median(v), 1.5, mode='nearest')
         for f, x in zip(fs, np.clip(v, 0.8, 2.2)):
             fl[f] = float(x)
-    return P, fl, moon
+    return pos, fl, moon
 
 
 def main():
@@ -259,16 +321,16 @@ def main():
         make_sprite(); return
     if not os.path.exists(SPRITE):
         make_sprite()
-    ship = build_ship(SHIP_W)
-    P, fl, moon = prepass()
+    fleet = [build_ship(sp) for sp in FLEET]
+    pos, fl, moon = prepass()
     if mode == 'mock':
         want = [int(x) for x in sys.argv[2].split(',')]
         for i, F in enumerate(read_frames((min(want), max(want)))):
             f = min(want) + i
             if f in want:
-                O, A, box = composite(F.astype(np.float32), f, P[f], ship, fl[f])
+                O, A, info = draw_fleet(F.astype(np.float32), f, fleet, pos, fl)
                 Image.fromarray(np.clip(O + 0.5, 0, 255).astype(np.uint8)).save(f'{HERE}/mock_{f}.png')
-                print(f, 'pos', P[f].round(1), 'fire', round(fl[f], 2), 'box', box, 'mean A in box', round(float(A[box[1]:box[3], box[0]:box[2]].mean()), 3))
+                print(f, 'fire', round(fl[f], 2), {k: (v[0].round(1).tolist(), v[1]) for k, v in info.items()})
         return
     tmpv = f'{HERE}/_g4_video.mp4'
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', '24', '-i', '-',
@@ -276,8 +338,8 @@ def main():
     n = 0; boxes = {}
     for f, F in enumerate(read_frames()):
         if F0 <= f <= F1:
-            O, A, box = composite(F.astype(np.float32), f, P[f], ship, fl[f])
-            boxes[f] = box
+            O, A, info = draw_fleet(F.astype(np.float32), f, fleet, pos, fl)
+            boxes[f] = info
             F = np.clip(O + 0.5, 0, 255).astype(np.uint8)
         wr.stdin.write(F.tobytes()); n += 1
     wr.stdin.close(); wr.wait()
@@ -285,7 +347,7 @@ def main():
     os.remove(tmpv)
     print('frames written', n, '->', DST)
     for f in (F0, 192, 193, 220, 221, F1):
-        print(f, 'ship centre', P[f].round(1), 'box', boxes[f])
+        print(f, {k: (v[0].round(1).tolist(), v[1]) for k, v in boxes[f].items()})
 
 
 if __name__ == '__main__':
