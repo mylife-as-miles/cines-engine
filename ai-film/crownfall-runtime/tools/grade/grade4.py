@@ -49,13 +49,15 @@ from PIL import Image
 
 W, H, FPS = 1920, 816, 24
 KEEP = [(264, 358), (2088, 10 ** 6)]
-DAWN = 1063
+DAWN = 1056
 # v10: the city with green banners (1063-1158) now opens the dawn, before they turn (1159-1302);
 # v9 had (1063, 1206), (1207, 1302).
-# v12: the fleet coming down (1447-1602, 156 frames) after the space shot; everything after moves 156 on.
-SHOTS = [(0, 119), (120, 263), (264, 358), (359, 501), (502, 550), (551, 578), (579, 667), (668, 787),
-         (788, 907), (908, 1062), (1063, 1158), (1159, 1302), (1303, 1446), (1447, 1602), (1603, 1698),
-         (1699, 1817), (1818, 1875), (1876, 1916), (1917, 2087)]
+# v12: the wyvern edit (502-662, 161 frames for G4's 168, cut at its own shot changes) moves everything
+# after it 7 frames earlier; the fleet coming down (1440-1602, 163 frames) follows the space shot
+# (1296-1439), so from the face (1603) on the frames are v11's plus 156.
+SHOTS = [(0, 119), (120, 263), (264, 358), (359, 501), (502, 559), (560, 602), (603, 618), (619, 662),
+         (663, 780), (781, 900), (901, 1055), (1056, 1151), (1152, 1295), (1296, 1439), (1440, 1602),
+         (1603, 1698), (1699, 1817), (1818, 1875), (1876, 1916), (1917, 2087)]
 FOG = [(120, 263), (359, 501)]          # add (788, 907) for the arch shot
 SUB = (2022, 2071)
 SUB_BOX = (660, 790, 700, 1220)
@@ -71,7 +73,7 @@ T = dict(night_black=(5, 8, 11), night_mid=40, night_white=180, night_grey=(0.95
          dawn_black=(6, 7, 9), dawn_mid=86, dawn_white=216, dawn_grey=(1.06, 1.0, 0.92), dawn_chroma=34)
 K = dict(balance=0.6, gain_max=0.12, black=0.85, mid=0.5, white=0.5, sat=0.6, sat_range=(0.82, 1.05))
 # per-shot overrides of K (keyed by the shot's first frame): the space shot keeps most of its own darkness
-SHOT_K = {1303: dict(mid=0.25, white=0.6)}
+SHOT_K = {1296: dict(mid=0.25, white=0.6)}
 C = dict(slope=5.0, pivot_night=0.42, pivot_dawn=0.46, mix=0.45, peak=246, dawn_warm=(0.020, 0.006, -0.018))
 S = dict(keep=1.0, warm=0.92, rest=0.80, red_hue=4.0, green_hue=148.0, warm_hue=26.0,
          red_w=20.0, green_w=24.0, warm_w=14.0)

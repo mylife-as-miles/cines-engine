@@ -18,3 +18,17 @@ The scripts are written for this one take. Every coordinate in them was measured
 Then mux: `ffmpeg -i out.mp4 -i layered.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k out/takes/G/G5R_t1_edit.mp4`.
 
 `common.py` holds the helpers: the ffmpeg frame reader, a smoothing filter and the matte. The scripts need numpy, scipy, Pillow and ffmpeg.
+
+## edit3: one ship again (v12)
+
+On the author's note on v11, "make it only back to the original amount of, don't duplicate it anymore", the three copies are gone and the one ship stays, with the station still painted out. `out/takes/G/G5R_t1_edit3.mp4` (241 frames, 1470×630) is built as above with these changes:
+
+| Step | Script | Change |
+| --- | --- | --- |
+| 2 | `stage1j.py D src 97` | `C0` moved from 153 to 161: frames 153 to 160 hold the ship's tail left of x 869, which stage1i cut off. |
+| 4 | `stage2c.py D src out.mp4 '[]'` | An empty copies list: no copies are drawn. |
+| 4b | `paint_lines.py` | Frames 116 to 145: the station's thin vertical beam lines over and above the ship are modelled as added light (a cross-section times a strength down the frame) and subtracted, which leaves the hull's texture and grain under them. Checked at frame 132: the lines are gone. |
+| 5 | (none) | The take's own sound, not the layered one. |
+| 6, 7 | `assemble4.py` | The streak fix on shot 1 and the 2% crop, as before. Frames 0 to 96 match edit2 (mean absolute difference 1.17). |
+
+Known leftovers, small: a brownish haze patch and a dark piece of the station's wheel near the exhaust in frames 142 to 160, and a tiny spike in frames 157 to 160.
