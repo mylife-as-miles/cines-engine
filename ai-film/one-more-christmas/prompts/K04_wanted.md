@@ -1,6 +1,6 @@
-# One More Christmas · Take 4 · Beat 1 "Wanted" · 26 s · CapCut
+# One More Christmas · Take 4 · Beat 1 "Wanted" · 45 s · CapCut
 
-Film time 00:30–00:56: screenplay scenes 01–04, edit-map shots 01–09, told in 26 s. This is beat 1 of the author's two-beat version (`prompts/H01_wanted-and-welcomed.md`, the 45 s HappyWan take). The author moved it to CapCut on 13 December 2026, about 06:10 UTC. Seedance 2.5 can't make 45 s in one take, so the two beats are two takes: this one, then `K05_a-place-at-the-table.md` (19 s). Together they are 45 s of new footage. They replace `K01`–`K03`. No dialogue.
+Film time 00:30–00:56: screenplay scenes 01–04, edit-map shots 01–09, told in 45 s. The author set each beat to 45 s on 13 December, about 06:48 UTC (the 26 s version is at commit caf02ebe). This is beat 1 of the author's two-beat version (`prompts/H01_wanted-and-welcomed.md`, the 45 s HappyWan take). The author moved it to CapCut on 13 December 2026, about 06:10 UTC. Seedance 2.5 can't make 45 s in one take, so the two beats are two takes: this one, then `K05_a-place-at-the-table.md` (19 s). Together they are 45 s of new footage. They replace `K01`–`K03`. No dialogue.
 
 ## Attach in CapCut Video Studio, in this order
 
@@ -18,9 +18,9 @@ The author confirmed at about 06:40 UTC that CapCut takes more than three images
 
 The sheets were made on Higgsfield, not in CapCut. The contest rules say the entry is made in CapCut Video Studio. They say nothing about where references come from. The author decides. The three-image version that kept everything in CapCut is in git history, at commit 7337a100.
 
-**Settings:** Seedance 2.5 · Video mode · 16:9 · **26 s** (or the nearest length offered) · sound on. Make a 480p draft first, then "Generate 1080p/4K final".
+**Settings:** Seedance 2.5 · Video mode · 16:9 · **45 s** · sound on. Make a 480p draft first, then "Generate 1080p/4K final".
 
-**If CapCut caps a take at 15 s:** run cuts 1–2 as one take (0–11.5 s), then cuts 3–6 as a second take (11.5–26 s, 14.5 s). Start the second take from the first take's last frame.
+**If CapCut caps a take at 15 s:** run cuts 1–3 (0–13 s), cuts 4–6 (13–28 s) and cuts 7–9 (28–45 s) as three takes. Start the second take from the first take's last frame.
 
 ## The prompt (paste everything inside the block)
 
@@ -28,7 +28,7 @@ The sheets were made on Higgsfield, not in CapCut. The contest rules say the ent
 # AUTEUR VIDEO PROMPT
 ## ONE MORE CHRISTMAS — BEAT 1 · WANTED · THE VILLAGE STREET, THE BAKERY WINDOW, THE GATE AND THE BANQUET HALL · CHRISTMAS EVE, NIGHT
 References: @Image 1 — GINGERBREAD, the character to keep · @Image 2 — the reindeer police officers · @Image 3 — the reindeer child and the parents · @Image 4 — everyone's sizes side by side · @Image 5 — the village side street · @Image 6 — the bakery window · @Image 7 — the gate and the banquet hall · @Image 8 — the plain biscuits and the bitten one · @Image 9 — the red gift
-Reference mode · 26 s · 6 cuts · 16:9 · 2D cel animation · no dialogue · no music
+Reference mode · 45 s · 9 cuts · 16:9 · 2D cel animation · no dialogue · no music
 
 ## SCENE INTENT
 A small living gingerbread man, chased through a snowy Christmas village on Christmas Eve, sees through a bakery window what the village wants him for: an empty feast platter, and a picture card drawn exactly like him. He runs and reaches an open gate to the forest and freedom. But a reindeer child drops a gift, so he turns back, returns it, and chooses not to run when the police find him. Without one word, the audience must feel that he chose kindness over escape.
@@ -61,44 +61,62 @@ The whole frame is filled with big, soft painted brushstrokes of snow cloud in w
 
 ## CUT-BY-CUT BREAKDOWN
 ### CUT 1 — out of the snow cloud
-[TIME] 0.0–7.0 s
+[TIME] 0.0–5.0 s
 [LAYOUT] the side street as @Image 5, at a small character's eye level; background held.
-[ACTING] The snow-cloud strokes sweep aside from left to right and reveal the street (by about 1.5 s). GINGERBREAD bursts out of the last of the snow, running up the street away from us in stretched chase poses, and dives behind the snowy cart, pressing flat against it (about 3.0 s). The four OFFICERS thunder up the middle of the street past the far side of the cart; the red glow of their noses sweeps the snow and fades (about 5.0 s). He peeks out, eyes sliding sideways, and catches his breath in drawn puffs. The bakery window's warm light falls across his face, and he turns toward it.
-[SFX] wind; his footsteps; the officers' hoof-steps thundering past and fading; his panting.
-[STATE OUT] him peeking round the cart, warm light on his face.
-### CUT 2 — the window
-[TIME] 7.0–11.5 s
+[ACTING] The snow-cloud strokes sweep aside from left to right and reveal the street (by about 1.5 s). GINGERBREAD bursts out of the last of the snow and runs up the street away from us in big, stretched chase poses, arms pumping, foot puffs flying. Far behind him, the red glow of the officers' noses comes round the corner and sweeps the snow.
+[SFX] wind; his small fast footsteps; the officers' hoof-steps coming closer.
+[STATE OUT] him running toward the snowy cart, the red glow behind him.
+### CUT 2 — behind the cart
+[TIME] 5.0–10.0 s
+[LAYOUT] the same street as @Image 5, the snowy cart in the middle distance; background held.
+[ACTING] He dives behind the snowy cart and presses flat against it (about 5.5 s). The four OFFICERS thunder up the middle of the street past the far side of the cart; the red glow of their noses sweeps the snow and fades (about 8.0 s). He stays pressed flat, eyes squeezed shut, then lets out one drawn breath puff.
+[SFX] the officers' hoof-steps thundering past and fading; his panting.
+[STATE OUT] him behind the cart, the street empty again.
+### CUT 3 — the warm light
+[TIME] 10.0–13.0 s
+[LAYOUT] Gingerbread from the waist up at the left, peeking round the end of the cart, the bakery's warm window at the right; background held.
+[ACTING] He peeks out, eyes sliding sideways, and catches his breath in drawn puffs. The bakery window's warm light falls across his face. He turns toward it and tiptoes along the snowbank to the window.
+[SFX] wind; the muffled bakery hum growing.
+[STATE OUT] him at the bakery window, warm light on him.
+### CUT 4 — the window
+[TIME] 13.0–19.0 s
 [LAYOUT] the bakery through its window as @Image 6, square-on, the timber frame bordering the layout; his small silhouette from behind at the lower left, in front of the snowy sill; background held.
-[ACTING] Inside, the BAKER sets plain biscuits on a tray. The CUSTOMER lifts one and bites it: SNAP, with one drawn impact frame and a burst of falling crumbs (about 9.0 s). Beyond, through the right pane, the empty white platter waits under its glass dome with the picture card beside it: held still and readable.
+[ACTING] Inside, the BAKER sets plain biscuits on a tray. The CUSTOMER lifts one, looks at it, and bites it: SNAP, with one drawn impact frame and a burst of falling crumbs (about 16.0 s). The customer chews happily. Beyond, through the right pane, the empty white platter waits under its glass dome with the picture card beside it: held still and readable.
 [SFX] the muffled bakery hum; the dry SNAP; crumbs; then silence.
 [STATE OUT] the bitten biscuit; the platter and the card beyond.
-### CUT 3 — the truth
-[TIME] 11.5–15.5 s
+### CUT 5 — the truth
+[TIME] 19.0–24.0 s
 [LAYOUT] Gingerbread from the waist up fills the centre, outside the glass, square-on, warm window light on his face; background held.
-[ACTING] His eyes go from the card down to his own three buttons, then up to the bitten biscuit. His brows lift, his pupils shrink, his small smile collapses. Held. A red glow crosses the glass. He bolts out of the layout to the left in one stretched smear (about 14.8 s).
+[ACTING] His eyes go from the card down to his own three buttons, then up to the bitten biscuit. His brows lift, his pupils shrink, his small smile collapses. Held. A red glow crosses the glass. He bolts out of the layout to the left in one stretched smear (about 23.5 s).
 [SFX] silence; one far hoof-step; his feet scrambling.
 [STATE OUT] warm window light on empty snow, the red glow fading.
-### CUT 4 — the gate and the gift
-[TIME] 15.5–20.0 s
+### CUT 6 — the flight
+[TIME] 24.0–28.0 s
+[LAYOUT] the side street as @Image 5, wide, under the string lights; background held.
+[ACTING] He races across the street from right to left, small, in long stretched strides, past the snowy cart. The red glow of the officers' noses sweeps the snow behind him as the officers turn to follow. He runs out of the left of the layout (about 27.0 s).
+[SFX] his racing footsteps; hoof-steps turning; wind.
+[STATE OUT] the empty street, the red glow sweeping after him.
+### CUT 7 — the gate and the gift
+[TIME] 28.0–34.0 s
 [LAYOUT] the gate and the hall as @Image 7, wide, at his eye level: the open gate and forest path on the left, the hall's lit doors and steps on the right; background held.
-[ACTING] He runs in from the lower left and skids to a stop in the open snow between them. The CHILD and both PARENTS are climbing toward the hall's steps. The red gift slips from the child's arms and slides across the snow (about 17.0 s), stopping between him and the steps; the child turns and reaches for it. He looks to the gate, then to the gift. He takes one step toward the gate. Stops.
+[ACTING] He runs in from the right and skids to a stop in the open snow between them, the open gate ahead of him. Behind him, the CHILD and both PARENTS are climbing toward the hall's steps. The red gift slips from the child's arms and slides across the snow (about 30.0 s), stopping behind him; the child turns and reaches for it. He looks to the gate, then back to the gift. He takes one step toward the gate. Stops. Held.
 [SFX] wind; the gift's soft slide; the ribbon's rustle.
 [STATE OUT] him stopped, one foot toward the gate, looking back at the gift.
-### CUT 5 — he gives it back
-[TIME] 20.0–23.0 s
+### CUT 8 — he gives it back
+[TIME] 34.0–39.0 s
 [LAYOUT] the foot of the hall's steps from @Image 7: him and the child from head to toe, facing each other in profile, the warm doorway behind; background held.
-[ACTING] He turns back, scoops up the gift in both arms, carries it to the child and holds it up. The child hugs it and gives him a small, grateful smile.
+[ACTING] He turns back, scoops up the gift in both arms, carries it to the child and holds it up. The child hugs it and gives him a small, grateful smile. Held.
 [SFX] his steps in the snow; the gift's paper; the hall's warm murmur with no clear words.
 [STATE OUT] the child hugging the gift, smiling at him.
-### CUT 6 — he does not run
-[TIME] 23.0–26.0 s
+### CUT 9 — he does not run
+[TIME] 39.0–45.0 s
 [LAYOUT] him from head to toe in the snow at the left, the open gate and dark forest path of @Image 7 far behind him; background held.
-[ACTING] A long shadow falls over him from the right; he turns: the LEAD OFFICER stands behind him. He looks once more at the open gate and the forest. Then he lowers his arms and does not run. The officer gestures toward the hall's open doors.
+[ACTING] A long shadow falls over him from the right; he turns: the LEAD OFFICER stands behind him. He looks once more at the open gate and the forest. Then he lowers his arms and does not run. The officer gestures toward the hall's open doors, and he turns toward the warm light. Held to the end.
 [SFX] wind; one heavy hoof-step; then quiet.
 [STATE OUT] him standing still, turned toward the hall.
 
 ## PERFORMANCE ARC
-Breathless flight → relief behind the cart → the snap → he sees the card and the platter and understands → panic, and he runs → the open gate → the gift; he stops → he gives it back → he chooses not to run. Big, elastic poses in cuts 1–4; small, held changes in cuts 5 and 6.
+Breathless flight → relief behind the cart → the snap → he sees the card and the platter and understands → panic, and he runs → the open gate → the gift; he stops → he gives it back → he chooses not to run. Big, elastic poses in cuts 1, 2, 6 and 7; small, held changes in cuts 5, 8 and 9.
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
 One turn: he turns away from the open gate. He is not hated, only expected, and he chooses kindness anyway.
