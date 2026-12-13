@@ -26,7 +26,7 @@ Readings of mine, for the author to overrule:
 
 - **Model:** Higgsfield `happy_wan` (Happy Wan), mode `generate`, with the video as `video_references` and the 2 pictures as `image_references`, in this order.
 - **Format:** 10 s, 21:9, 720p (recommended) or 480p: the author's choice. Never 1080p.
-- **Cost:** quoted by Higgsfield on 13 December 2026 at 05:47 UTC with this exact prompt and these references: 20 credits at 720p (`quote:GyQc9VAQTWqSLRrdwdnb3w`). 480p was not quoted; it has been half.
+- **Cost:** quoted by Higgsfield on 13 December 2026 at 05:37 UTC with this exact prompt and these references: 20 credits at 720p (`quote:GyQc9VAQTWqSLRrdwdnb3w`). 480p was not quoted; it has been half.
 - **Sound:** `generate_audio` on, for effects only. No voices and no music; the song is laid in the edit.
 - **Candidates:** one.
 - **Prompt length:** 10,120 characters (the limit set for this cut is 15,000).
@@ -186,4 +186,4 @@ Grief, then dread: the kingdom is a thread of smoke, and something is already co
 ## Take log
 
 - First package (04:23 UTC, R07 crop as the ship): shown, not run.
-- Revised package (05:47 UTC, the sheet R15 as the ship): not run. It waits for the author's go.
+- Revised package (05:37 UTC, the sheet R15 as the ship): not run. It waits for the author's go.

@@ -966,7 +966,7 @@ TAKES = {
         "retake that follows the reference shot for shot is package G5R."],
     "G5R_B2-2_the-ruin-then-the-world_retake": [
         "First package (04:23 UTC, R07 crop as the ship): shown, not run.",
-        "Revised package (05:47 UTC, the sheet R15 as the ship): not run. It waits for the author's go."],
+        "Revised package (05:37 UTC, the sheet R15 as the ship): not run. It waits for the author's go."],
     "G6_B2_the-fleet": [
         "t1 (job d8b94627, 35.04 s, 70 credits): **passes.** Seven shots, cuts at 6.04, 13.04, 17.04, 22.00, "
         "24.54 and 26.54 s. They turn: the fighting stops and both armies face the camera. The ward: the first "
@@ -985,7 +985,7 @@ TAKES = {
 
 # When a package was quoted, if not with the first six.
 # G5R was first quoted at 04:23 UTC (quote:5ngbm6FPxgEI77TTDxzGLg, R07 as the ship), never run.
-QUOTED = {"G5R_B2-2_the-ruin-then-the-world_retake": "13 December 2026 at 05:47 UTC"}
+QUOTED = {"G5R_B2-2_the-ruin-then-the-world_retake": "13 December 2026 at 05:37 UTC"}
 
 
 def package_md(name, text):
