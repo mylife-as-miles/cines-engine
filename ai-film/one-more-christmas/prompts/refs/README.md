@@ -56,11 +56,15 @@ Characters first, and each approved before anything that uses it; then the props
 4. **P01** and **P03** (the platter and chair geometry, priority 2), then **P02** and **P04**. Each attaches C00 or C01 for size and style.
 5. **E01**, the place closest to the trailer, sets the painted look. Then **E03**, which matches E01's paint. Then **E04**, which needs E03's window and the platter, chair and gift. **E02** comes last, because it shows E01's shop, the platter and the biscuits.
 
+`RUN.md` sends the sheets in six waves, by what each one waits for. That is the run order, and it starts E01 alongside C01. The order above is my suggestion, which puts the characters before any place.
+
 One candidate per sheet. A sheet that misses is refused at approval and mended for free first (cropping, flipping, painting out a stray mark), before any second paid try.
 
 ## Models and cost
 
-Prices quoted with `estimate_image_cost` on 13 December 2026, for one 16:9 image **without references attached** (attaching them may change the price). Read the balance before and after C01 to see the real price with seven references attached.
+**The author has decided (13 December 2026, `RUN.md`) that all twelve sheets run on GPT Image 2.6** at high, 2k. That overrides the Nano Banana Pro line in E01–E04 and in the table below, which is kept as my original suggestion. The price is the same: 2 credits a sheet, and attaching references does not change it (re-quoted at 05:33 UTC with 7, 5 and 2 references).
+
+My suggestion, quoted with `estimate_image_cost` on 13 December 2026 for one 16:9 image:
 
 | Sheets | Model | Settings | Quote | Why |
 |---|---|---|---|---|
@@ -71,37 +75,9 @@ Prices quoted with `estimate_image_cost` on 13 December 2026, for one 16:9 image
 
 Since both models cost the same, the author can use one model throughout. Other prices quoted the same day: GPT Image 2.6 at medium 2k 1.75, at xhigh 2k 3.5, at high 4k 3.25; Nano Banana Pro at 4k 4; Seedream 5.5 at 2k 1.5 (the platform suggests it for "character sheet"); Nano Banana 2.1 at 2k 2 (suggested for "new cartoon or illustrated character"); **Nano Banana 3 at 2k 0.75**, the cheapest. The studio has not tried any of these for sheets, and with one candidate per sheet the first try should go to a model we know. If the author wants to save money, Nano Banana 3 is worth one test on a place plate (E01): all four places on it would cost 3 credits instead of 8.
 
-## Preparing the trailer frames
+## The trailer frames
 
-The references cite trailer frames by time. Run these from `ai-film/one-more-christmas/` once the author approves (they are free, and nothing here has been run into the production folder yet). Each line takes one frame and crops it as its sheet says (`crop=width:height:x:y`, on the 1920×1080 frame):
-
-```bash
-mkdir -p refs/src
-f() { ffmpeg -loglevel error -y -ss "$1" -i source/trailer.mp4 -frames:v 1 ${3:+-vf crop=$3} "refs/src/trailer_$1_$2.png"; }
-# C01 Gingerbread
-f 3.00 C01 1100:1080:400:0      # front, fear, three buttons, wrist zigzags
-f 4.50 C01 1040:1020:440:60     # smile, brows, crown dusting
-f 8.50 C01 1000:1080:300:0      # eye construction at 3/4
-f 16.50 C01 600:860:660:95      # full body, front, proportions
-f 19.00 C01 620:810:700:90      # full body, the bible's identity frame
-f 28.25 C01 460:490:280:300     # 3/4 running, thickness
-f 14.50 C01 800:820:560:180     # eyes squeezed shut (pink-lit: shape only)
-# C02 officers, C03 child (species), C00 scale
-f 22.50 C02 850:450:870:350     # the four, cropped to the group (also C03 @Image 4)
-f 25.50 C02                     # the four, second angle (full frame)
-f 27.50 C02                     # two faces close (full frame)
-f 27.50 C03 820:600:980:200     # the nearer officer's face only
-f 29.25 C02                     # from behind (full frame; also C00 @Image 5)
-f 28.50 C00                     # Gingerbread beside the lamp post (full frame)
-# Props: the WANTED poster at 12.50 s, with its words cut away
-f 12.50 P01 340:395:1195:365    # the portrait inside its box
-f 12.50 P04 155:130:1175:795    # the bitten-cookie icon
-# Places (full frames)
-for t in 29.50 30.00 28.25 20.00 22.50; do f $t E01; done
-f 8.50 E02; f 16.50 E03
-```
-
-Frames go up with Higgsfield's `media_upload` (free) only after the author approves the sheet that uses them, and the `@Image` numbers follow each file's order.
+The references cite trailer frames by time. They have already been cut from `source/trailer.mp4` by frame number (time × 24) into `source/sheet_refs/` (git-ignored, never committed) and uploaded to Higgsfield (free). Their crop boxes are recorded in `source/sheet_refs/up/manifest.json` and their media IDs in `source/sheet_refs/up/media_ids.json` (see `RUN.md`). The crops the sheet files describe in words ("cropped to him", "the portrait inside its box", "the bitten-cookie icon") are what those boxes do; the manifest is the record. The `@Image` numbers follow each file's order.
 
 ## After a sheet is approved
 

@@ -18,7 +18,7 @@ The film's hero, redrawn in 2D cel from the supplied 3D trailer. Everything the 
 
 ## References, in this order
 
-Trailer frames (full 1920×1080 frames, cropped to him; extraction commands in `README.md`):
+Trailer frames (full 1920×1080 frames, cropped to him; how they were cut and uploaded: `README.md` and `RUN.md`):
 
 1. @Image 1 — trailer 3.00 s: front of torso and face, fear; the three buttons and both wrist zigzags, clearest.
 2. @Image 2 — trailer 4.50 s: face and chest, the big smile, brows, crown dusting.
