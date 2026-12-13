@@ -1,0 +1,20 @@
+# One More Christmas: decisions
+
+Settled with the author. Started 2026-12-13. Sources: the author's *One More Christmas: Screenplay + Visual Bible* (production development draft, 13 December 2026; `design/One_More_Christmas_Screenplay_and_Visual_Bible.pdf`), the supplied 30 s trailer (`source/trailer.mp4`, not committed), and the author's notes of 13 December.
+
+| Decision | Choice |
+| --- | --- |
+| What | *One More Christmas*, "a Christmas fairy tale": the supplied 30 s 3D trailer is the first act; 65 s of new 2D cel footage continue it. 95 s in all. "He was wanted as a cookie. He wanted to belong." |
+| For | The CapCut × Machine Cinema competition "Wanted: Gingerbread" (the author's link: hub.machinecinema.ai/competitions/capcut-seedance). Rules, deadline and delivery to be read from the page before anything is sent (`design/COMPETITION.md`). |
+| Made like | *The D-Word* (`ai-film.md` and its case file `ai-film-d-word.md`): bible, line-free take plan, one package per take, each take "straight on from" the last take's last frame, free fixes first, the cel pass. |
+| Format | 16:9, 24 fps delivery. |
+| Dialogue | None. No narration, no explanatory flashbacks, no villain speeches, no moral at the end. |
+| Medium | 3D trailer → 2D cel animation at about 00:30, through the trailer's snow cloud (29.50 s), as a visual wipe, not a change of universe; no return to 3D. |
+| Animation | On twos: about 12 unique drawings a second (ones only for quick impacts and camera moves). |
+| Acting | Exaggerated in the chase; restrained in the emotional scenes: subtle eye movements, held poses and silence. |
+| Composition | Deliberate framing and strong silhouettes. |
+| Effects | Hand-drawn snow, smoke and impact frames; no volumetric particle look after the transition. |
+| Visual influences (the author, 13 December) | *Klaus*: painted environments and Christmas atmosphere. *Ernest & Celestine*: character vulnerability and illustrated environments. *The Snowman*: childhood wonder and bittersweet storytelling. *Wolfwalkers*: expressive movement, shape language and composition. The PDF's creative DNA adds *The D-Word* (cel acting, held poses), *Paperman* (economical visual storytelling) and *Flow* (environmental emotion). Principles, never copied designs or shots. |
+| StillsLab | Look at *Paperman* and *Flow* there (the author, 13 December). |
+| Palettes | The PDF's colour script. Exterior, isolation and pursuit: Night #16283F, Blue #435A76, Snow shade #8BA1B9, Snow #E1E7EC, Police red #C64B58. Interior, danger and belonging: Wood #472A26, Shadow #875039, Cookie #B77745, Amber #F2CB8A, Ribbon #A72E3E. |
+| Story | The PDF's seven scenes and fifteen-shot edit map (00:30–01:35), held as written. |
