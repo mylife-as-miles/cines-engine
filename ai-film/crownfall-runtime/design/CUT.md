@@ -73,14 +73,14 @@ Cut to black on the wide; 0.75 s of black, then **CROWNFALL: KING OF KINGS** in 
 
 ## The edit (free, `tools/make_cut.py`)
 
-**As cut on 13 December** (`out/cut/crownfall_runtime_v3.mp4`, sent to the author at 04:06 UTC; v2 is the same cut with a smaller subtitle): ten pieces and the title, 2,160 frames at 24 fps. Every piece begins on its take's second frame, because the first frame of a take can differ from the rest (G5's and G6's did).
+**As cut on 13 December** (`out/cut/crownfall_runtime_v4.mp4`, sent to the author at 04:19 UTC; v3, sent at 04:06, had the stand-in at 0:11): ten pieces and the title, 2,160 frames at 24 fps. Every piece begins on its take's second frame, because the first frame of a take can differ from the rest (G5's and G6's did).
 
 | Piece | Film | From | Take |
 | --- | --- | --- | --- |
 | g1 | 0:00.00–0:05.00 | G1, Cael alone | frames 1–120 |
 | g2 | 0:05.00–0:11.00 | G2, the war from above | frames 1–144 |
-| g3 | 0:11.00–0:15.00 | **a stand-in**: the second test's descent (TX2, 4.04–7.04 s), slowed to 4 s | all of it |
-| g4 | 0:15.00–0:44.04 | G4, five shots | frames 1–697 |
+| g3 | 0:11.00–0:14.96 | G3, into the war: its first shot | frames 1–95 |
+| g4 | 0:14.96–0:44.04 | G4, five shots | frames 1–698 |
 | g6a | 0:44.04–0:50.04 | G6, they turn | frames 1–144 |
 | g5 | 0:50.04–1:00.04 | G5, the ruin, then the world | frames 1–240 |
 | g6b | 1:00.04–1:16.00 | G6: the ward, his face, the shaking hand | frames 145–527 |
@@ -89,7 +89,7 @@ Cut to black on the wide; 0.75 s of black, then **CROWNFALL: KING OF KINGS** in 
 | ban | 1:20.13–1:27.25 | G6: the banners | frames 648–818 |
 | title | 1:27.25–1:30.00 | 0.25 s of black, then the card | |
 
-**G3 is not in the film.** It came back as a near copy of the reference reel (see its take log); the stand-in is our own picture, from the second test.
+**G3 is in the film at the author's instruction.** It came back as a near copy of the reference reel (see its take log), so the first cut sent (v3) had a stand-in there, the second test's descent. Shown the take beside the reel, the author wrote "Replace 11s to 15s with it". The take cuts to a second shot at its frame 96, so the piece is its frames 1 to 95 and G4 begins one frame earlier (its cuts fall one frame, 0.04 s, earlier against the song).
 
 **The ending is re-timed, not as written above.** In the take the standard-bearer's cry came at 31.7 s, four seconds later than written, and the army's roar with raised fists at 33.3 s. With the song's stop fixed at 1:16.0 and the film at 90 s, the roar would have fallen after the picture. So three shot boundaries are trimmed by a few frames each (the captain's tail 3, the closed hand's head 3 and tail 4, the banners' head 11, all in pauses, no word touched), the black before the title is 0.25 s and the title 2.75 s. The captain's shot begins on the frame the song stops. Film times: "We started this." 1:16.2, "Let's end this." 1:17.6, "Raise the banners." 1:19.25, "Vael-bryna!" 1:24.8 (subtitle 1:24.8–1:26.3), the roar from 1:26.4; the picture cuts to black at 1:27.25 and the roar's tail rings under the black and into the card.
 

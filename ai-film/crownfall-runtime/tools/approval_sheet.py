@@ -44,6 +44,7 @@ STEPS = [
     ("G4", "prompts/G4_B1-4-8_the-war-from-the-ground.md", "beat", 60),
     ("G5", "prompts/G5_B2-2_the-ruin-then-the-world.md", "shot", 20),
     ("G6", "prompts/G6_B2_the-fleet.md", "beat", 70),
+    ("G5R", "prompts/G5R_B2-2_the-ruin-then-the-world_retake.md", "shot", 20),
 ]
 
 # Packages shown but not yet up for approval.
@@ -63,6 +64,12 @@ DONE = {"R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept for hi
         "R12": "Made 12 December, relit for night (job b44d1a79). It came back looking like dusk, so I graded it to night for free (tools/night_grade.py); the graded still is TX's reference.",
         "TX": "Made 12 December on HappyWan, 8 s at 480p (job a155ebd3), 8 credits. It passes: separate men, the lane closing, flash and smoke, arcs bursting, a cold blue night. It can stand in the cut as Beat 1's third shot.",
         "TX2": "Made 12 December on HappyWan, 21 s at 480p (job 985a81a6), 21 credits. It passes on what it was for: five separate shots cut exactly at 4, 7, 12 and 17 s, night in all of them, depth at ground level, a five-fingered hand. Four things to carry into the beats: Aethelgard's soldiers follow their still (crested helmets, wooden rifles), not the words; the held wide is the city still copied; the hand shot is over his shoulder and drifts instead of trembling; the arcs still carry smoke trails.",
+        "G1": "Made 13 December (job 1fa81510), 10 credits. Passes; in the film, 0:00 to 0:05.",
+        "G2": "Made 13 December (job 6c4ad5d9), 12 credits. Passes; in the film, 0:05 to 0:11.",
+        "G3": "Made 13 December (job e41aacee), 10 credits. It came back as a near copy of the effects reel, so I left it out of the first cut. You asked for it at 0:11 to 0:15 and it is there now.",
+        "G4": "Made 13 December (job 5e7258de), 60 credits. Passes, strong; in the film, 0:15 to 0:44.",
+        "G5": "Made 13 December (job 870de082), 20 credits. In the film, 0:50 to 1:00. You said it is nothing like your reference; the retake is the last card, G5R.",
+        "G6": "Made 13 December (job d8b94627), 70 credits. Passes, all three lines word for word; in the film, 0:44 to 0:50 and 1:00 to 1:27.",
         "R14": "Made 12 December, relit for night (job be6bafcb). The lamp is lit and the stair top burns, but it came back looking like dusk; graded to night for free. R06 stays for the ward at dawn.",}
 
 # The cut as the edit uses it:
@@ -186,7 +193,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 </ul>
 
 <h2 class="sec">Now: Monumental Mythological Realism</h2>
-<p class="lede"><b>All six generations have run, and the film is cut.</b> You said "Yh" on 13 December and Higgsfield charged the quoted 182 credits (balance 361.58). Five takes pass and are in the film: Cael alone (G1), the war from above (G2), the rest of Beat 1 (G4), the ruined kingdom and the world (G5) and Beat 2 with its three lines (G6). <b>G3 failed:</b> it came back as a near copy of the effects reel, with its soldiers, tracer streaks and craft, so it is not in the film; the second test's descent stands in for it, free. The cry came four seconds late in G6, so the ending is trimmed by a few frames at three cuts and the title is 2.75 s, to keep the army's roar in the picture. The finished 90 s file went to you at 04:06 UTC. The cards below are the packages as they were run; what came back is in each package's take log in the repository.</p>
+<p class="lede"><b>The film is cut and with you; one retake waits for your go.</b> All six generations ran on 13 December for the quoted 182 credits (balance 361.58). <b>0:11 to 0:15 is now your G3 take,</b> as you asked ("Replace 11s to 15s with it"). I had left it out because it is a near copy of the effects reel, with its soldiers, tracer streaks and craft; that is the risk you are taking with it. <b>0:50 to 1:00:</b> you said it is nothing like the reference you gave. The retake, G5R, follows your video's framing, camera and action shot for shot, with this film's ruin and ships in place of the video's building, station and craft: 20 credits at 720p, quoted on 13 December at 04:19 UTC. It is the last card below and has not been run. The cry came four seconds late in G6, so the ending is trimmed by a few frames at three cuts and the title is 2.75 s, to keep the army's roar in the picture.</p>
 <div class="decide">
 <div class="q"><h3>Your notes on the previs, answered</h3>
 <p><b>The fleet came from the burning city.</b> It should not: it now comes down out of the dawn sky and stands far off along the open horizon, opposite the ruin, and both armies turn from the ruin to look at it. <b>Why was his hand raised all through the shot?</b> It had no reason to be. In Beat 1 the hand is now the order: held for two seconds, it drops, and the guns fire. In Beat 2 it hangs at his side and shakes, then closes into a fist. <b>Whose banners?</b> Aethelgard's own, bound in black until the end, then opened in red to face the fleet. The previs itself was not redone.</p></div>
@@ -247,7 +254,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <h2 class="sec">Still to decide</h2>
 <div class="decide">
 <div class="q"><h3>Resolution</h3>
-<p><b>720p, recommended:</b> 182 credits for the six, which leaves 361.58 for retakes. The judges watch the picture. <b>480p:</b> about half (not quoted for this plan), your standing rule for takes, but softer on a big screen. 1080p is left out, as your rule says.</p></div>
+<p><b>720p, as run:</b> 182 credits for the six, which left 361.58. The retake G5R is quoted at 720p too. The judges watch the picture. <b>480p:</b> about half (not quoted for this plan), your standing rule for takes, but softer on a big screen. 1080p is left out, as your rule says.</p></div>
 <div class="q"><h3>Credit on screen</h3>
 <p>Proposed: "A FILM BY OSITA MILES" under the title and nothing else, because 90 s leaves no room for a crawl.</p></div>
 </div>
@@ -262,7 +269,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">The six generations were quoted by Higgsfield on 12 December at 22:20 UTC with their exact prompts and references, at 720p, 21:9, sound on, one take each: 10, 12, 10, 60, 20 and 70 credits, 182 in all. A video reference added nothing to the price. Balance before: 543.58, after 8 on the night test and 21 on the second. On 13 December the quotes were renewed at the same prices and all six were run: 182 charged, balance 361.58. 480p was not quoted for this plan; it has been half. A quote is not always what the balance falls by, so the balance is read before and after each run.</p>
+<p class="note">The six generations were quoted by Higgsfield on 12 December at 22:20 UTC with their exact prompts and references, at 720p, 21:9, sound on, one take each: 10, 12, 10, 60, 20 and 70 credits, 182 in all. A video reference added nothing to the price. Balance before: 543.58, after 8 on the night test and 21 on the second. On 13 December the quotes were renewed at the same prices and all six were run: 182 charged, balance 361.58. The retake G5R was quoted on 13 December at 04:19 UTC: 20 credits, which would leave 341.58. 480p was not quoted for this plan; it has been half. A quote is not always what the balance falls by, so the balance is read before and after each run.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>
@@ -375,7 +382,7 @@ def main():
         if pkg is None:
             pkg = {"code": code, "kind": kind, "title": rel.split("/")[-1], "refs": [], "settings": [],
                    "look": [], "prompt": "", "chars": 0}
-        pkg["title"] = re.sub(r"^.*?·\s*(?:R\d\d|TX\d?|G\d)\s*·\s*", "", pkg["title"])
+        pkg["title"] = re.sub(r"^.*?·\s*(?:R\d\d|TX\d?|G\dR?)\s*·\s*", "", pkg["title"])
         pkg["title"] = re.split(r"\s*·\s*beat\b", pkg["title"], flags=re.I)[0]
         pkg["credits"] = credits
         doc = (ROOT / rel).read_text() if (ROOT / rel).exists() else ""

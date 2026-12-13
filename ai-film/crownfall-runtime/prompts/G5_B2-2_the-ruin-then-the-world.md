@@ -179,3 +179,4 @@ Grief, then vertigo: the kingdom is a thread of smoke, and the sky above the wor
 ## Take log
 
 - t1 (job 870de082, 10.04 s, 20 credits): **passes.** Two shots, cut at 4.04 s. The ruin at dawn past the helmets of Aethelgard's men, who clear the frame as the camera pushes in: the summit broken, rubble on the great stair, green banners, smoke. Then the world from orbit: the first ship close, hundreds more going down toward the surface, engines burning, a column of smoke rising from the world below. Both are its own pictures; from the reference it took the push past a foreground and the curve of the world with the sun at the right. In the cut as it is.
+- The author's verdict (13 December): "50s to 1:00 is nothing like the reference I gave you". A retake that follows the reference shot for shot is package G5R.
