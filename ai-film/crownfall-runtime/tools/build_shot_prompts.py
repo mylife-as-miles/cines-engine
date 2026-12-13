@@ -460,16 +460,19 @@ G5 = prompt(
 G5R = prompt(
     title="B2-2 · THE RUINED KINGDOM, THEN THE WORLD",
     refs=("framing, camera and action: @Video 1 — A VAST SHAPE SEEN FROM LOW THROUGH DARK FOREGROUND, THEN A "
-          "WORLD FROM ORBIT · geometry only: @Image 1 — THE CITY BEFORE IT FELL · design only: @Image 2 — A "
-          "SHIP OF THE FLEET"),
+          "WORLD FROM ORBIT · geometry only: @Image 1 — THE CITY BEFORE IT FELL · the ships' shape from every "
+          "side, for spatial understanding only: @Image 2 — THE FIRST SHIP, SEEN FROM FOUR SIDES"),
     mode="Reference-to-video · 10 s · the 2 shots of @Video 1, one hard cut at 4.0 s · 2.35:1",
     intent=("Dawn after the fall of the Crown. First, what the war has left: the ruined kingdom, towering "
             "and still smoking, seen from low among the wreck of its banners. Then the world seen from "
             "orbit, and what is arriving: a ship of the fleet already hanging over it, and THE FIRST SHIP "
             "sweeping in past us, engines burning, and away down toward the surface where the kingdom was."),
-    ident=("No person is seen. THE FIRST SHIP and every ship of the fleet as @Image 2 in design: a colossal "
-           "hull like a stepped temple turned upside down, dark weathered stone, ringed by three hoops of "
-           "polished silver, a round clear lens in its keel."),
+    ident=("No person is seen. THE FIRST SHIP and every ship of the fleet are the one ship @Image 2 shows from "
+           "four sides: a colossal hull like a stepped temple turned upside down, square and flat on top, of "
+           "weathered mid-grey stone blocks, a thick upper course over shallow steps down to a flat keel; "
+           "narrow doubled silver bands, two on each face, each arching free above the top edge and running "
+           "down the face to meet beneath the keel; one round clear lens on its front corner, just above the "
+           "keel. The lens corner is its bow; the corner opposite is its stern."),
     wardrobe="None: no person is in either shot.",
     location=("@Video 1 gives the framing, the camera and the action of both shots; follow them closely, at "
               "its pace slowed to fill the times stated (@Video 1 runs 3 s; this sequence runs 10 s). Put "
@@ -481,14 +484,18 @@ G5R = prompt(
               "exactly that. Take none of @Video 1's designs: not its trees, snow, mountain or building, its "
               "wheel-shaped station or its craft, and no text or mark in it. @Image 1 gives the city's "
               "geometry only, as it stood before it fell: never its framing, its light or its whole summit. "
-              "@Image 2 gives a ship's design only, never its place. THE RUIN: the mountain of stepped "
+              "@Image 2 is a sheet of one ship seen from four sides on grey: use it only to understand the "
+              "ship's shape in space, so that it holds true from whatever angle this shot sees it; never copy "
+              "its views, its layout, its grey ground, its studio light or the angles it is seen from. THE "
+              "RUIN: the mountain of stepped "
               "sandstone terraces of @Image 1, broken: the summit gone, the great dark ring fallen, the "
               "upper terraces slid away into rubble, smoke rising where the Crown stood. THE WORLD, from "
               "orbit: a pale, dust-coloured world of plains and bare mountains under thin cloud, with one "
               "thread of smoke where the kingdom was."),
-    props=("Dawn: the first sun at the world's edge. THE FIRST SHIP's engines burn orange at its stern as it "
-           "arrives; nothing else on any ship glows."),
-    colour=DAWN,
+    props=("Dawn: the first sun at the world's edge. THE FIRST SHIP's engines burn orange at its stern, the "
+           "corner opposite its lens, as it arrives: @Image 2 shows the ship unlit and without engines, and "
+           "the fire comes only from that back corner. Nothing else on any ship glows."),
+    colour=DAWN.replace("in the ships' undersides", "in the shadows under the ships"),
     influences=("a ruin seen from low, through the wreck in front of it: grief, not spectacle; then a cut to "
                 "the scale of a world, and one small fire falling toward it."),
     camera=("the two shots of @Video 1, framed and moved as it frames and moves them; no shake. A low sun "
@@ -521,8 +528,8 @@ G5R = prompt(
                "arrives.",
                "The arrival of @Video 1's craft, at this pace. 4.0–4.8 s: stillness. 4.8–5.6 s: THE FIRST "
                "SHIP sweeps in from the left edge of the frame, close to us and enormous, blurred with "
-               "speed, its engines blazing orange. 5.6–6.6 s: it passes beyond the hanging ship and turns "
-               "down toward the world. 6.6–10.0 s: it flies away from us toward the world's bright edge, "
+               "speed, its lens corner leading, its engines blazing orange at its stern. 5.6–6.6 s: it "
+               "passes beyond the hanging ship and turns down toward the world. 6.6–10.0 s: it flies away from us toward the world's bright edge, "
                "shrinking fast to a small orange spark above the thread of smoke; the hanging ship does not "
                "move.",
                "Near silence; the engines' roar sweeping past and falling away; a low hum.",
@@ -542,11 +549,13 @@ G5R = prompt(
          "or mark from it.",
          "No copy of @Image 1's framing or light; no ship over the ruin in shot 1; no person in either shot.",
          "No swarm of ships: two ships only, the one that hangs still and the one that arrives.",
+         "No copy of @Image 2's views or layout: no grey ground, no studio light, no ship shown twice.",
          "No violet, no coloured beam, no lasers, no city lights on the world.",
          "No camera shake, no slow motion, no text or logos, no music, no words.",
          "No morphing."],
     priority=["The framing, camera and action of @Video 1's two shots, with one hard cut at 4.0 s.",
-              "This film's ruin and ships in place of the video's building, station and craft.",
+              "This film's ruin and ships in place of the video's building, station and craft; the ships' "
+              "shape true to @Image 2 from every angle.",
               "Scale: the ruin towering over the lens; the world vast; the ship colossal.",
               "The arrival: the ship sweeping in from the left, engines blazing, and away down to the surface.",
               "Colour and light: dawn.",
@@ -714,6 +723,9 @@ IMG = {
     "arch_dawn": "THE ARCH AND THE GREAT STAIR at dawn, R06 (job 79f43fbe-3d01-4083-bd7b-7fc1783b63c8)",
     "ship": ("THE FIRST SHIP, R07 cropped to the ship alone (`out/refs/crop/R07_ship_only.jpg`, "
              "upload 17d5e7c0-b2ff-4da1-ba32-86b3d0820487)"),
+    "ship_sheet": ("THE FIRST SHIP, SEEN FROM FOUR SIDES: the sheet R15 (job 9bf323b3), with its straight-up "
+                   "view painted out with the grey ground (`out/refs/R15/R15_t1_no_view4.png`, upload "
+                   "f88fbd17-1361-4aed-bdcc-e65136980501)"),
 }
 VID = {
     "clash": ("VIDEO: the first 3.0 s of the author's upload of two armies closing (upload "
@@ -865,14 +877,16 @@ PACKAGES = {
         "Film 0:44–0:50: the take's first 6 s. Film 1:00–1:26.5: the take from 6 s to 32.5 s. The song stops "
         "dead at take 22.0 s (film 1:16); the subtitle *Burn the sky!* goes under \"Vael-bryna!\"."),
     "G5R_B2-2_the-ruin-then-the-world_retake": (
-        "G5R · B2-2 · The ruined kingdom, then the world (retake)", "0:50–1:00", 10, 20, "quote:5ngbm6FPxgEI77TTDxzGLg",
+        "G5R · B2-2 · The ruined kingdom, then the world (retake)", "0:50–1:00", 10, 20, "quote:GyQc9VAQTWqSLRrdwdnb3w",
         "A retake of G5, because the author said of the first take: \"50s to 1:00 is nothing like the reference "
         "I gave you\". The first prompt took the video's camera and motion and nothing else. This one follows "
         "the video's framing, camera and action shot for shot, with this film's ruin and ships in place of the "
-        "video's building, station and craft. Same three references as G5.",
+        "video's building, station and craft. Revised on 13 December after the author asked that the ships "
+        "\"use the ship sheets for spatial understanding\" and chose to have a sheet made first: the ship "
+        "reference is now the sheet R15 in place of the R07 crop.",
         [VID["planet"] + ": framing, camera and action",
          IMG["city_dawn"] + ": geometry only, to show what stood where the ruin is",
-         IMG["ship"] + ": the ships' design only"],
+         IMG["ship_sheet"] + ": the ships' shape from every side, for spatial understanding only"],
         ["**\"Like the reference\" is read as its framing, camera and action, not its designs.** The ruin is seen "
          "from low, looking up through dark foreground, towering into cloud, as the video's building is. In orbit, "
          "a ship of the fleet hangs still where the video has its station.",
@@ -884,7 +898,12 @@ PACKAGES = {
          "they are another artist's work. If the take copies them anyway, as G3 copied its reel, I will say so.",
          "**No swarm.** The first take showed hundreds of ships. This one shows two, the one that hangs and the one "
          "that arrives, because the video shows one station and one craft.",
-         "**Engines burn orange** on the arriving ship, as in the video. The first prompt forbade engines.",
+         "**Engines burn orange** on the arriving ship, as in the video. The first prompt forbade engines. The "
+         "sheet shows none: the author chose \"fire in the video only\", from the back corner, opposite the lens.",
+         "**The sheet's straight-up view is painted out** (free): it put the bands' meeting point at the keel's "
+         "centre on a riveted plate and lost the lens, against the other views and R07. The level side view, "
+         "whose middle bands run straight down, is kept for the profile.",
+         "**The ship's bow is its lens corner,** so the stern is where the fire is: the prompt says so.",
          "**No soldiers' helmets in the first shot.** The foreground is torn banners and broken columns.",
          "**\"Inverted\" is still read as turned upright,** not played backwards; 3.05–6.0 s of the upload.",
          OTHERS],
@@ -946,7 +965,8 @@ TAKES = {
         "The author's verdict (13 December): \"50s to 1:00 is nothing like the reference I gave you\". A "
         "retake that follows the reference shot for shot is package G5R."],
     "G5R_B2-2_the-ruin-then-the-world_retake": [
-        "Not run. It waits for the author's go."],
+        "First package (04:23 UTC, R07 crop as the ship): shown, not run.",
+        "Revised package (05:47 UTC, the sheet R15 as the ship): not run. It waits for the author's go."],
     "G6_B2_the-fleet": [
         "t1 (job d8b94627, 35.04 s, 70 credits): **passes.** Seven shots, cuts at 6.04, 13.04, 17.04, 22.00, "
         "24.54 and 26.54 s. They turn: the fighting stops and both armies face the camera. The ward: the first "
@@ -964,7 +984,8 @@ TAKES = {
 
 
 # When a package was quoted, if not with the first six.
-QUOTED = {"G5R_B2-2_the-ruin-then-the-world_retake": "13 December 2026 at 04:23 UTC"}
+# G5R was first quoted at 04:23 UTC (quote:5ngbm6FPxgEI77TTDxzGLg, R07 as the ship), never run.
+QUOTED = {"G5R_B2-2_the-ruin-then-the-world_retake": "13 December 2026 at 05:47 UTC"}
 
 
 def package_md(name, text):
