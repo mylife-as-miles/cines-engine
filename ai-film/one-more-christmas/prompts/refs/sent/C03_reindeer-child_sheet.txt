@@ -1,0 +1,41 @@
+Create a 2D hand-drawn cel-animation character reference sheet (a model sheet) of the REINDEER CHILD and the child's two parents, based on the attached reference images: the first is the film's approved 2D model sheet of the reindeer police officers and is the source of truth for the species (head shape, ears, muzzle patch, eyes, hooves, fur, line and colour), but NOT for the uniform, cap, badges, stern expression or big glossy red nose; the second is the film's approved 2D model sheet of another character and gives only the line, colour and shading style; the last two are frames of the 3D trailer showing the species' face and proportions. These are new characters of the same species and world. Keep the species exact; design only what is described here.
+
+WHO THEY ARE:
+The CHILD: a small young reindeer, gentle and open-hearted. Smaller and rounder than an adult: the head is about 55 percent of the height, the limbs very short. Two small rounded antler buds on top of the head, soft velvety nubs with no branches. Soft tan fur (#C9A276), a little warmer and lighter than the officers', with the same cream-white patch (#EFE3CF) on the bridge of the muzzle. The same round-tipped ears, a little larger for the head, tan outside and pale cream inside. Large round eyes with warm brown irises (#7A4A2C), dark pupils and a small highlight; soft brown brows. A small round matte nose in a soft rosy red (#B65B62), much smaller than an officer's. Dark-brown round hooves (#3A2520). One muted green knitted scarf (#6F7F5E) wrapped once round the neck, two short tails hanging in front, a few knitted rib lines. No other clothes: no uniform, no cap, no badge, no hat, no mittens.
+The FATHER: an adult of the same species, the officers' build but a little taller and less round; full dark-brown antlers (#472A26) with four tines each; the same rosy nose; an oatmeal-cream knitted scarf (#E6D9BF) and a brown knitted waistcoat (#875039). Warm, steady.
+The MOTHER: an adult of the same species, a little shorter than the father; smaller antlers with three short tines; the same rosy nose; a muted amber knitted shawl (#C99A52) fastened at the chest with a small wooden toggle. Warm, attentive.
+
+LAYOUT — Horizontal 16:9 landscape sheet, read left to right. The left three-fifths hold the child in four full-body drawings on one shared baseline: Panel 1 front, Panel 2 three-quarter, Panel 3 reaching, Panel 4 seated. The right two-fifths hold, above, Panel 5, a larger head-and-shoulders close-up of the child's grateful smile; below, Panel 6, the family group: father, child and mother standing together in front view, drawn at a smaller scale so that all three fit, with the child at exactly the same proportion to the parents everywhere. One continuous composition on the same plain paper: no divider lines, boxes, borders or gaps.
+
+PANEL 1 — CHILD, FULL-BODY FRONT VIEW
+Standing, facing the viewer, arms at the sides, hooves slightly apart, a calm open face. The scarf, both antler buds and the muzzle patch clearly visible.
+
+PANEL 2 — CHILD, FULL-BODY THREE-QUARTER VIEW
+The same stance, turned to face screen left at three-quarters; one scarf tail swings a little.
+
+PANEL 3 — CHILD, REACHING
+Three-quarter view facing screen left: leaning forward, one arm stretched straight out at shoulder height with the hoof open and turned up, the other arm back for balance, the weight on the front hoof, the scarf tails swinging forward. The face earnest: brows lifted, eyes wide and soft, mouth small and closed.
+
+PANEL 4 — CHILD, SEATED
+Side three-quarter view facing screen left, sitting upright on a plain low block drawn as one flat pale-grey shape with no detail, legs dangling over the front edge, hooves together, both hooves resting in the lap. A quiet, content face.
+
+PANEL 5 — CHILD, FACE / UPPER-BODY CLOSE-UP (GRATEFUL SMILE)
+Head and shoulders with the scarf, turned slightly toward screen left, looking up toward screen left as if at someone much taller. A small closed-mouth smile, the lower lids lifted so the eyes crinkle softly, the head tilted a little. Grateful and shy, not a grin. The antler buds and ears fully inside the space with a little room above.
+
+PANEL 6 — THE FAMILY, FULL-BODY FRONT VIEW
+Father at the left, the child in the middle, mother at the right, standing close together on one baseline, facing the viewer; the mother's hoof resting on the child's shoulder. The top of the child's head (not counting the buds) reaches the parents' chins. Relaxed, warm, ordinary.
+
+PANELS 1–4 — SCALE-LOCKED
+The four drawings of the child are the same size: identical head size, bud height, body width and limb length, on one level baseline (the seated child's block on the same baseline). Flat, near-orthographic model-sheet presentation.
+
+CONSISTENCY
+Identical species features, fur tones, scarf colour and knit, buds, nose and line across every drawing of the child, and across both parents. This is a 2D animation model sheet, a technical reference for animators, not a creative reinterpretation.
+
+BACKGROUND
+Plain flat warm paper (#DCD4C6) across the entire sheet, one even tone, no texture, no vignette, no ground plane, no scenery. Only a small flat contact shadow under each hoof and under the block.
+
+LIGHTING & RENDER
+2D cel animation in the same hand as the attached 2D model sheets: clean dark-brown contour lines (#2B1B17) with controlled weight, the outer silhouette slightly thicker; flat local colour; exactly one cel-shadow shape on each form, a single flat darker tone with a crisp edge, away from a soft warm light from the upper left; small warm highlights only in the eyes and on the nose. Fur drawn as flat colour with only a few small notched tufts on the silhouette at the cheeks and crown; the knitwear as flat colour with a few rib lines. Soft, vulnerable, rounded shapes with clear silhouettes. No gradients, no airbrush, no gloss.
+
+NEGATIVE
+No text, letters, numbers, labels, captions, names, titles, arrows, colour swatches, signatures, logos or watermarks anywhere. No divider lines, borders, boxes, frames or panel gaps. No navy, no uniform, no police cap, no badge, no big glossy red nose on any of them. No bright Christmas green, red or plaid scarf; no hat, mittens or jumper on the child. No branching antlers on the child. No human hands or fingers. No eyelashes, blush marks, bows or sparkling anime eyes. No gift, box, chair, props or scenery. No sibling, no fourth figure. No 3D render, CG, plush, felt, realistic fur or photorealism.

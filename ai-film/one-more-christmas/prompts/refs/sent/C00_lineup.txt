@@ -1,0 +1,30 @@
+Create a 2D hand-drawn cel-animation character lineup sheet of four characters standing side by side TO SCALE, based strictly on the attached reference images: the first three are the film's approved 2D model sheets (Gingerbread; the reindeer police officers; the reindeer child and family) and are the single source of truth for every design, colour and proportion; the last two are frames of the 3D trailer that show their relative size. Copy each character exactly from its sheet. Do not redesign or reinterpret anyone.
+
+LAYOUT — Horizontal 16:9 landscape sheet. Four full-body figures standing on one shared level baseline across the middle of the sheet, evenly spaced with generous room between them, read left to right: Panel 1 the lead reindeer police officer; Panel 2 Gingerbread; Panel 3 the reindeer child; Panel 4 the child's father. Three thin plain level guide lines run across the whole sheet behind the figures: one at the top of Gingerbread's head, one at the crown of the officer's cap, one at the crown of the child's head. No numbers on them. One continuous composition on the same plain paper: no divider lines between figures, no boxes, borders or gaps.
+
+PANEL 1 — THE LEAD OFFICER
+Exactly as on his model sheet: standing at ease, three-quarter toward screen right (toward the others), arms at his sides, a calm firm face. The crown of his cap at three-quarters of Gingerbread's height; the tips of his antlers level with the top of Gingerbread's head.
+
+PANEL 2 — GINGERBREAD
+Exactly as on his model sheet, three buttons, wrist and ankle icing, no fingers or toes: standing, almost frontal, turned a little toward screen right, arms out and slightly down, a quiet neutral face, looking toward the child. He is the tallest figure at the crown: the reference height.
+
+PANEL 3 — THE CHILD
+Exactly as on the child's model sheet, the muted green scarf and the antler buds: standing, three-quarter toward screen left, looking up at Gingerbread with a small shy smile. The crown of the child's head (not counting the buds) at a little under half of Gingerbread's height, level with the space between his second and third buttons.
+
+PANEL 4 — THE FATHER
+Exactly as on the family's model sheet, the oatmeal scarf, brown knitted waistcoat and four-tined antlers: standing, three-quarter toward screen left, one hoof slightly raised toward the child. The crown of his head at four-fifths of Gingerbread's height, his chin level with the crown of the child's head, his antler tips a little above Gingerbread's crown.
+
+PANELS 1–4 — SCALE-LOCKED
+All four drawn at one single scale, as if standing in a row on one floor, seen from one fixed point straight ahead, with no perspective distortion: the sizes above are exact. The baseline is one level line; the contact shadows sit on it.
+
+CONSISTENCY
+Every character identical to their approved model sheet in design, colour, line and shading. This is a 2D animation scale reference, a technical sheet for animators, not an illustration or a group portrait.
+
+BACKGROUND
+Plain flat warm paper (#DCD4C6) across the entire sheet, one even tone, no texture, no vignette, no ground, no scenery. Only a small flat contact shadow under each figure.
+
+LIGHTING & RENDER
+2D cel animation, the same hand as the model sheets: clean dark-brown contour lines (#2B1B17), flat local colour, exactly one cel-shadow shape on each form away from a soft warm light from the upper left, small warm highlights only where motivated. No gradients, no airbrush, no gloss.
+
+NEGATIVE
+No text, names, letters, numbers, labels, captions, titles, arrows, rulers with numbers, colour swatches, signatures, logos or watermarks anywhere. No divider lines, borders, boxes or panel gaps. No other characters, no duplicates, no props, no gift, no scenery, no snow. Nobody looking out at the viewer. No redesign: no fourth button, no fingers, no officer without his cap, no child in navy or with branching antlers. No 3D render, CG, plush or photorealism.

@@ -1,0 +1,8 @@
+{
+ "C01_gingerbread_sheet": {"job_id": "9e1d5cbd-0245-4055-a891-99e7c0c37a13", "wave": 1, "credits": 2},
+ "E01_village-side-street": {"job_id": "83943848-0041-427d-a730-053d5da17d21", "wave": 1, "credits": 2},
+ "C02_reindeer-officers_sheet": {"job_id": "6fe84109-133f-44cc-9b7d-83a9bf2dcdb4", "wave": 2, "credits": 2},
+ "P04_cookies-and-bite": {"job_id": "f1fba7c4-72a1-4b70-a1e1-1e24487c9ac6", "wave": 2, "credits": 2},
+ "C03_reindeer-child_sheet": {"job_id": "223d14dd-ebc0-4db5-b00b-e765ba3b94d4", "wave": 3, "credits": 2},
+ "C00_lineup": {"job_id": "a69fccae-e1ed-4adb-9516-be280ef0af38", "wave": 4, "credits": 2}
+}

@@ -1,0 +1,43 @@
+Create a 2D hand-drawn cel-animation character reference sheet (a model sheet) of GINGERBREAD, based strictly on the attached reference images, which are frames of a 3D animated trailer. The reference images are the single source of truth for identity, body shape, proportions, colours and every icing marking. Translate the 3D render into clean 2D cel drawing. Do not redesign or reinterpret.
+
+WHO HE IS: a living gingerbread cookie, a small brave stranger in a snowy Christmas village. Round head, short rounded limbs, a thick soft-baked cookie body. Baked orange-brown (#B77745). Two short thick white icing brows. Two large round eyes made of thick white icing discs, each with a big round dark-chocolate pupil (#3B2320) and one small white highlight. One white icing mouth line. An uneven dusting of white snow-sugar on the crown of his head, with a broken lower edge. Exactly THREE buttons in one vertical line down the middle of his torso, evenly spaced, the top one just under the neck: each a small domed white candy with a red-pink rim (#A72E3E) showing as a ring round its lower edge. One white zigzag of icing across each wrist, like a cuff, a short way in from the round end of the arm (four to five points). One white zigzag of icing across each ankle, just above the round end of the leg (five to six points). No other icing anywhere. No fingers, no thumbs, no toes: the arms and legs end in plain round mitten shapes. No nose, no ears, no teeth, no clothes.
+
+PROPORTIONS: about two and two-thirds heads tall. The head is a circle as wide as it is tall; the body from the neck to the crotch is about one head tall; the legs are about two-thirds of a head. A soft neck pinch about two-thirds of the head's width. The arms stand out and slightly down; arm span about one and three-quarter head widths; each arm about a third of a head wide, each leg about half a head wide. A slight A-stance. The cookie is thick: about a fifth of his head's width, every edge softly rounded like a soft-baked biscuit.
+
+LAYOUT — Horizontal 16:9 landscape sheet, read left to right. The left three-fifths hold four full-body views standing side by side on one shared baseline: Panel 1 front, Panel 2 three-quarter, Panel 3 profile, Panel 4 back. The right two-fifths hold six head-and-shoulders expression drawings in a grid of three across and two down, all the same size. At the far left edge, beside the front view, a thin plain vertical scale bar exactly as tall as the figure, divided by small tick marks into his head-heights (two full heads and two-thirds), with no numbers. The whole sheet is one continuous composition on the same plain paper: no divider lines, boxes, borders or gaps drawn between the drawings.
+
+PANEL 1 — FULL-BODY FRONT VIEW
+Standing straight, facing the viewer, arms out and slightly down, feet slightly apart, a calm neutral face (brows level, eyes round with the pupils centred, mouth a short soft closed line). All three buttons, both wrist zigzags and both ankle zigzags clearly visible.
+
+PANEL 2 — FULL-BODY THREE-QUARTER VIEW
+The same pose turned to face screen left at three-quarters. The face icing follows the turn: the far eye a little narrower, the mouth line foreshortened. The cookie's thickness shows as a narrow band of the darker shadow tone down the screen-right edge of the head, body, arm and leg.
+
+PANEL 3 — FULL-BODY PROFILE VIEW
+The same figure turned fully sideways, facing screen left: a soft, rounded plank about a fifth of his head's width, the near arm and leg seen edge-on as rounded bars, the icing showing only as small raised white ridges along the front edge (brows, eyes, mouth, buttons, cuffs). Not paper-thin, no belly, no nose.
+
+PANEL 4 — FULL-BODY BACK VIEW
+The same figure from directly behind, same pose: plain baked cookie back, one flat tone with a few sparse darker speckles, the snow-sugar dusting on the top of the head seen from behind. No icing, no buttons, no face on the back.
+
+PANELS 1–4 — SCALE-LOCKED
+Drawn as if traced over one another: identical size, head size, arm span, leg length, thickness and baseline in all four. The tops of the four heads sit on one level line; the feet stand on one level baseline. Flat, near-orthographic model-sheet presentation with no perspective distortion.
+
+PANELS 5–10 — FACE / UPPER-BODY CLOSE-UPS (EXPRESSIONS)
+Head and shoulders, the top button visible at the bottom of each drawing, the face turned slightly toward screen left, each head fully inside its space with a little room above the crown. Only the icing features change, and only by shape and position: the brows tilt and move, the white eye discs squash or round, the pupils move and change size, the mouth line bends. The icing never changes colour or thickness, and no new feature appears.
+Panel 5 — NEUTRAL: brows level and relaxed, eyes round, pupils centred, mouth a short soft closed line.
+Panel 6 — FEAR: brows tilted up toward the middle, eyes wide, pupils small, mouth a wobbly flat line with turned-down ends. No tears.
+Panel 7 — REALISATION: brows lifted high and apart, eyes very round, pupils shrunk to small dots and fixed straight ahead, mouth a small slack line dropping open into a narrow oval. Still, not screaming.
+Panel 8 — RESOLVE: brows lowered slightly and level, the tops of the white eye discs flattened a little under them, pupils steady and centred, mouth a short firm straight line. Calm, not angry.
+Panel 9 — EYES CLOSED: each white eye disc becomes a gentle downward-curving arc of white icing, brows relaxed, mouth a small neutral line. Peaceful, not asleep, not dead.
+Panel 10 — RESTRAINED SMILE: a small, short upturned mouth line, much smaller than a grin; the white eye discs slightly lifted from below as if by a smile; brows soft. A small smile is enough.
+
+CONSISTENCY
+Identical identity, proportions, icing placement, button count (three), colours, line and shading across all ten drawings. This is a 2D animation model sheet, a technical reference for animators, not a creative reinterpretation and not an illustration.
+
+BACKGROUND
+Plain flat warm paper (#DCD4C6) across the entire sheet, one even tone, no texture, no vignette, no ground plane, no scenery. Only a small flat contact shadow under each foot.
+
+LIGHTING & RENDER
+2D cel animation: clean dark-brown contour lines (#2B1B17) with controlled weight, the outer silhouette line slightly thicker; flat local colour; exactly one cel-shadow shape on each form, a single flat darker tone (#875039) with a crisp edge, on the side away from a soft warm light from the upper left; small warm highlights only where the light would catch the icing. Sparse texture accents only: a few tiny darker speckles on the baked surface. Simple, warm, vulnerable shapes, readable in silhouette, drawn with the restraint of a hand-drawn picture book. No gradients, no airbrush, no gloss.
+
+NEGATIVE
+No text, letters, numbers, labels, captions, titles, arrows, colour swatches, signatures, logos or watermarks anywhere on the sheet (the scale bar has ticks only). No divider lines, borders, boxes, frames or panel gaps. No props, scenery, snowflakes, other characters or duplicate figures. No 3D render, CG, clay, plush, plastic gloss, photorealism, realistic pores or sugar crystals. No fourth button, no extra icing dots, no fingers, thumbs or toes, no nose, ears, teeth, tongue, eyelashes, blush or tears. No clothes, bow tie or hat.

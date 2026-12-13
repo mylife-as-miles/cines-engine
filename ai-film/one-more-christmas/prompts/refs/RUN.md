@@ -35,5 +35,15 @@ They are cut from `source/trailer.mp4` by frame number (time × 24, the last fra
 
 ## What came back
 
-| Sheet | Job | Credits | Checked | Approved |
-| --- | --- | --- | --- | --- |
+The author said "Yes" to the whole chain at 05:35 UTC on 13 December 2026. Every prompt was checked after sending against its file in `sent/`: all went out character for character. The sheets are in `refs/`, the job IDs in `refs/jobs.json`, and a board of them in `design/boards/refs_waves1-4.jpg`.
+
+| Wave | Sheet | Job | Credits | Check | Drift worth knowing |
+| --- | --- | --- | --- | --- | --- |
+| 1 | C01 Gingerbread | 9e1d5cbd | 2 | pass | The back view has the wrist and ankle zigzags (the prompt forbids icing on the back). The six close-ups show the zigzags at the shoulders. The scale bar's ticks are not head-heights. |
+| 1 | E01 village side street | 83943848 | 2 | pass | Eye level, not the trailer's high last frame (the prompt asks for both). The cart carries snow, no gifts; K01 has gifts. |
+| 2 | C02 reindeer officers | 6fe84109 | 2 | pass | They scowl in every drawing, including the close-up that asks for a neutral face. |
+| 2 | P04 cookies and the bite | f1fba7c4 | 2 | pass | — |
+| 3 | C03 reindeer child | 223d14dd | 2 | pass | The mother has small eyelashes (the prompt forbids them). |
+| 4 | C00 line-up | a69fccae | 2 | **held** | The sizes are larger than the prompt's: the officer's cap reaches 0.87 of Gingerbread's height (asked 0.75), the child 0.55 (asked a little under 0.5), the father 0.91 (asked 0.8). Measured from the guide lines it drew. Waves 5 and 6 size their props and places from this sheet, so they wait for the author. |
+
+Balance: 360.83 before wave 1; 330.83 before wave 4. That includes 20 credits for a Happy Wan Video job at 05:40 UTC that did not come from this session.

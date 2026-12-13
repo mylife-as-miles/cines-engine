@@ -1,0 +1,333 @@
+# ONE MORE CHRISTMAS — ENVIRONMENT REFERENCE PROMPT
+
+## THE VILLAGE SIDE STREET, NIGHT
+
+Create a 2D painted environment reference image for THE VILLAGE SIDE STREET, NIGHT.
+
+This is a FILM PRODUCTION LOCATION REFERENCE for a 2D cel-animated film: a painted background plate, not concept art, not an architectural visualization, not advertising illustration.
+
+The attached images are frames from the film's 3D trailer, which ends in this street; the first two are the exact view to continue. Keep their street, angle, lamp post, shop, window and decorations, and repaint them as a hand-painted 2D background.
+
+The environment must feel inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated animation shots.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+a narrow cobbled side street in the Christmas village, with the bakery's corner at its right-hand side
+
+COUNTRY / REGION:
+an invented snowy northern village of timber houses; no real place
+
+SETTING:
+a residential and shop street at the edge of the village centre
+
+TIME PERIOD:
+a timeless fairy tale, Christmas Eve, night
+
+SOCIAL / ECONOMIC CHARACTER:
+modest craftspeople and shopkeepers; old timber houses, worn and cared for
+
+OVERALL FEEL:
+quiet, snowed-in, blue night with warm windows; a gentle place, even while a chase passes through it
+
+The location should feel like a place that existed before the first drawing was made.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+Include:
+
+- the street: snow-covered cobbles running from the bottom of the frame straight away from the viewer and slightly to the left, two sledge tracks in the snow, the far end softened by falling snow
+- the right-hand kerb: a mound of snow along it; the slim black iron lamp post standing on its stepped plinth in that snow, about four-fifths of the way across the frame
+- the bakery: the corner of a timber-framed shop filling the right edge, its tall warm window of small panes facing the street behind a low snow-capped wall dressed with fir branches and small lights, a big striped candy cane hooked on the wall beside the window, a garland with red baubles under the snowy eave
+- the left-hand kerb: a long low snowbank, and behind it the fronts of timber houses receding along the street, their windows small and warm
+- the snow cart: a wooden hand cart with two spoked wheels and two shafts resting on the ground, parked against the left snowbank in the middle distance, its load a heap of snow over a grey canvas tarp; big enough for a small figure to crouch behind
+- overhead: a swag of string lights crossing the street in a soft arc; a lantern hanging from an iron bracket on a house at the upper left
+- the far end: gables and roofs fading into the snowfall, one small lit window high in the middle
+- where characters will be: a small figure crouching behind the cart; a group running up the middle of the street from the foreground into the distance; a figure standing at the bakery window
+- the viewpoint is low, a small character's eye level
+
+The geography must be easy to understand and remain reproducible from different viewpoints.
+
+Do not create impossible architecture.
+
+Do not create objects that block the street.
+
+Do not create a street that changes scale from one side to the other.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- an old northern village
+- timber building
+- modest means
+- shops and homes
+- deep snow
+
+Specify:
+
+WALLS:
+dark-stained timber frames with cream-ochre plaster panels between the beams
+
+CEILING:
+none: an open night sky between the roofs
+
+FLOOR:
+rounded cobbles, mostly under trodden snow, a few showing dark through the tracks
+
+WINDOWS:
+small-paned wooden windows, warm-lit; the bakery's tall and wide
+
+DOORS:
+plain plank doors with iron hinges, wreaths on a few
+
+TRIM / MOULDING:
+simple carved bargeboards; deep snow along every eave and sill
+
+FIXTURES:
+the iron lamp post with its crossbar and scroll hooks; the bracket lantern; string lights; garlands; one big striped candy cane on the bakery wall
+
+Architectural details should feel ordinary and regionally credible.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, painted materials.
+
+Examples:
+
+- dark timber beams painted with a dry brush
+- plaster as soft flat colour with a faint gouache grain
+- snow as soft white and blue-grey shapes with painted edges
+- cobbles as dark rounded dabs showing through the snow
+- glass as warm flat colour with dark pane bars
+- iron as a flat near-black line with one cool highlight
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy or showroom-perfect.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- the snow cart (left, middle distance)
+- the lamp post (right kerb)
+- the bakery window (right edge)
+
+SECONDARY LIVED-IN DETAILS:
+
+- a snow shovel leaning by a door
+- a bench buried in snow on the left
+- a wreath or two on doors; one garland
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+EXTERIOR — ISOLATION AND PURSUIT: the film's colour script.
+
+Permanent exterior palette:
+
+- Night #16283F
+- Blue #435A76
+- Snow shade #8BA1B9
+- Snow #E1E7EC
+- Police red #C64B58
+
+For this environment specifically:
+
+DOMINANT:
+Night #16283F in the sky; Blue #435A76 on the shadowed house fronts and the far street
+
+SECONDARY:
+Snow #E1E7EC on lit snow; Snow shade #8BA1B9 on snow in shadow
+
+ACCENT:
+warm Amber #F2CB8A in the windows, the string lights and the lantern; Police red #C64B58 only in the candy cane's stripes and the garland's baubles, small
+
+NEUTRALS:
+Wood #472A26 in the timber beams and the cart; near-black iron
+
+The cold identity should be FELT rather than loudly displayed.
+
+Never neon.
+
+Never the pink-magenta of the trailer's police light.
+
+Never generic teal-and-orange grading.
+
+---
+
+# LIGHTING DESIGN
+
+PAINTED LIGHT.
+LOW CONTRAST.
+
+Primary motivated source:
+
+the blue night itself: an even, cool, moonless light painted as flat blue and blue-grey shapes over everything
+
+Secondary motivated source:
+
+the bakery window: its amber light spills onto the snow in front of the low wall as one soft-edged warm pool; the string lights and the bracket lantern as small warm dots and one small warm halo; other windows warm but small
+
+Maintain:
+
+- light painted as shapes of colour with soft edges, never photographic
+- shadow areas that keep their colour and detail
+- warm against cool, gently
+- every light with a source that can be seen
+
+No spotlight.
+
+No rim light on the buildings.
+
+No glow effects, bloom or lens flare.
+
+The lamp post is unlit.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+LAYOUT (a 2D film: no camera, lens or film terms apply):
+
+ASPECT RATIO:
+16:9
+
+HORIZON:
+the street's vanishing point a little left of centre, about 44 percent down from the top of the frame
+
+FRAMING:
+the bakery's corner fills the right edge; the lamp post stands at about four-fifths across; the street opens to the left and away; the cobbles fill the bottom third
+
+LAYERS:
+painted in separable planes for gentle parallax: the near cobbles and right-hand snow mound; the cart, lamp and bakery; the receding houses; the far gables and sky
+
+The environment should look like a frame from One More Christmas, not a location catalogue.
+
+---
+
+# COMPOSITION
+
+Create a useful master environment reference.
+
+Prefer:
+
+- a wide view
+- clear street geography
+- a small character's eye level
+- enough open snow to understand where figures can run and hide
+- the cart, the lamp and the bakery window visible at once
+
+Do not use an extreme angle that hides geography.
+
+The image must be useful later for generating:
+
+- wides
+- mediums
+- close-ups
+- reverse angles
+- entrances
+- exits
+
+---
+
+# ATMOSPHERE
+
+Atmosphere:
+
+snow falling softly, painted as hand-drawn flakes: small white dots and short strokes, a few larger soft flakes near the front; still air; the quiet just after something has rushed through
+
+Atmosphere must come from painted snow and light, not digital effects: no fog, no haze, no particle glow.
+
+---
+
+# REALISM LOCK
+
+Painted, not photorealistic: a hand-painted 2D animation background in gouache-like textures, with softly simplified timber, snow and window light, and the clean dark-brown line of the film's characters used sparingly on near edges.
+
+Believable within its painting.
+
+Architecturally coherent.
+
+Regionally credible.
+
+Lived-in.
+
+Understated.
+
+No fantasy architecture.
+
+No impossible reflections.
+
+No floating props.
+
+No warped buildings.
+
+No blur that hides the location.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- the street's angle and vanishing point
+- the lamp post's place and silhouette
+- the bakery's corner, window and low wall
+- the cart's place
+- the string lights and the bracket lantern
+- the house fronts on the left
+- the material palette
+- the snow's depth
+
+Future generations should be able to reproduce this exact location.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- generic AI streets
+- a different angle or a symmetrical street
+- a lantern on the lamp post, a lit lamp post, a modern lamp
+- characters, people, reindeer, gingerbread figures, animals
+- gifts or boxes on the cart, a sledge instead of a cart
+- shop signs, letters, words, numbers, posters, the WANTED poster
+- excessive decorations, candy canes everywhere, every surface lit
+- 3D render, CG, photorealism
+- volumetric fog, haze, particle glow, bloom, lens flare, bokeh
+- pink or magenta light, neon
+- oversaturation
+- extreme contrast
+- impossible proportions
+- duplicated houses
+- floating objects
+- fisheye
+- dramatic concept-art composition
