@@ -765,6 +765,59 @@ PACKAGES = {
         "dead at take 22.0 s (film 1:16); the subtitle *Burn the sky!* goes under \"Vael-bryna!\"."),
 }
 
+# What came back (13 December 2026). All six were run on the author's go ("Yh") at 720p, one take each,
+# from quotes renewed that morning (the first had lapsed after two hours): 10 + 12 + 10 + 60 + 20 + 70 = 182
+# credits quoted and 182 charged (balance 543.58 to 361.58). Takes are 1470x630, 24 fps, with sound.
+TAKES = {
+    "G1_B1-1_cael-alone": [
+        "t1 (job 1fa81510, 5.04 s, 10 credits): **passes.** One shot, straight down, night: the lane, the black "
+        "blocks, torches, one red train. Its sound is very quiet (-29 LUFS). In the cut as it is."],
+    "G2_B1-2_the-war-from-above": [
+        "t1 (job 6c4ad5d9, 6.04 s, 12 credits): **passes.** One continuous shot. For about 2.5 s it follows the "
+        "clash video's high oblique view of a lane between two masses, as its own picture; the lane closes at "
+        "about 2.2 to 2.8 s with a volley of flash and white smoke; the camera sinks; green banners; a crescent "
+        "moon. Short of the prompt: the arcs have smoke trails and the bursts are round fireballs. The video "
+        "reference gave camera and motion and nothing of its picture. In the cut as it is."],
+    "G3_B1-3_into-the-war": [
+        "t1 (job e41aacee, 5.04 s, 10 credits): **fails; not in the cut.** A near frame-for-frame copy of the "
+        "effects reel, graded darker: the same soldiers in packs and modern helmets, the same red tracer streaks, "
+        "the same craft exploding and craft in the air, a cut at 4.0 s. It breaks the look's rules and it is "
+        "another artist's shot. The same kind of reference that gave G2 camera and motion alone gave this its "
+        "whole picture.",
+        "Stand-in (free): the second test's descent (TX2 take 1, 4.04 to 7.04 s, our own references, 480p), "
+        "an angled aerial sinking into the fighting with the burning city beyond, ending in smoke over the lens; "
+        "slowed from 3 s to 4 s with motion interpolation (`out/takes/G/G3_standin.mp4`)."],
+    "G4_B1-4-8_the-war-from-the-ground": [
+        "t1 (job 5e7258de, 30.04 s, 60 credits): **passes, strong.** Five shots, cuts at 6.00, 12.92, 17.92 and "
+        "22.92 s. Among them: runners close to the lens, two explosions, the burning city. The last salvo: the "
+        "bandaged right hand raised at the right, five fingers, held, gone by 8.3 s; the guns fire at about "
+        "8.3 s; fire in the Crown at about 11.5 s. The city burns over his shoulder. The last of them: civilians "
+        "through the round arch, a woman in white with a long green stole, a child. The fall: the Crown and upper "
+        "terraces come down in dust and the sky lightens. Short of the prompt: rockets with smoke trails, spoked "
+        "wheels on the guns, brimmed helmets in places, a sliver of Cael's head at the left edge of the salvo. "
+        "In the cut, 0 to 29 s."],
+    "G5_B2-2_the-ruin-then-the-world": [
+        "t1 (job 870de082, 10.04 s, 20 credits): **passes.** Two shots, cut at 4.04 s. The ruin at dawn past "
+        "the helmets of Aethelgard's men, who clear the frame as the camera pushes in: the summit broken, rubble "
+        "on the great stair, green banners, smoke. Then the world from orbit: the first ship close, hundreds "
+        "more going down toward the surface, engines burning, a column of smoke rising from the world below. "
+        "Both are its own pictures; from the reference it took the push past a foreground and the curve of the "
+        "world with the sun at the right. In the cut as it is."],
+    "G6_B2_the-fleet": [
+        "t1 (job d8b94627, 35.04 s, 70 credits): **passes.** Seven shots, cuts at 6.04, 13.04, 17.04, 22.00, "
+        "24.54 and 26.54 s. They turn: the fighting stops and both armies face the camera. The ward: the first "
+        "ship's keel over the arch, the mirror flashed, the pillar of pale light, the stones held in the air. "
+        "His face. The hand at his side, bandaged, shaking, the fleet far off; then closed. The captain speaks "
+        "in sync. The banners: bound in black, opened red down both rows; Cael does not turn. **The three lines "
+        "are word for word** (two local speech models agree): \"We started this.\" 22.2 to 22.95 s, \"Let's "
+        "end this.\" 23.6 to 24.15 s; \"Raise the banners.\" 25.5 to 26.15 s; the standard-bearer's "
+        "\"Vael-bryna!\" 31.7 to 32.65 s, about four seconds later than written; the army's roar 33.3 to "
+        "34.8 s, fists raised from 33.5 s. No music in the take. Short of the prompt: the fleet on the horizon "
+        "is a row of small dark shapes that can read as a tree line; the pale soldiers wear face masks. "
+        "Because the cry came late, the ending is trimmed at shot boundaries to hold the roar in picture "
+        "(see the edit note in `design/CUT.md`)."],
+}
+
 
 def package_md(name, text):
     title, slot, secs, credits, quote, intro, refs, readings, look, edit = PACKAGES[name]
@@ -791,7 +844,7 @@ def package_md(name, text):
         f"- **In the edit:** {edit}", "",
         "## The prompt", "", "```text", text, "```", "",
         "## What to look for when it comes back", "", *[f"- {x}" for x in look], "",
-        "## Take log", "", "- t1: ", ""]
+        "## Take log", "", *[f"- {t}" for t in TAKES[name]], ""]
     return "\n".join(lines)
 
 

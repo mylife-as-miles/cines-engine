@@ -176,7 +176,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <div class="band"><div class="wrap">
 <h1>Crownfall: King of Kings</h1>
-<p class="lede">The RUN:TIME cut, as a musical: 90 seconds. Your song carries six HappyWan generations from the first shot to the captain's line, and stops dead at its own drop at 1:16. The ending plays in its own sound, then a title. Nothing is generated until you say go.</p>
+<p class="lede">The RUN:TIME cut, as a musical: 90 seconds. Your song carries six HappyWan generations from the first shot to the captain's line, and stops dead at its own drop at 1:16. The ending plays in its own sound, then a title. All six have run; anything further waits for your go.</p>
 <div class="deadline"><b id="left">Deadline</b><span>13 December 2026, 12:00 UTC (1:00 pm in Lagos)</span></div>
 <ul class="rules">
 <li>One video, 45–90 s, horizontal or square. This one is 90.0 s at 21:9.</li>
@@ -186,7 +186,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 </ul>
 
 <h2 class="sec">Now: Monumental Mythological Realism</h2>
-<p class="lede"><b>Six generations are ready to run, and none has run.</b> On 12 December you asked for Cael alone, the war from above, the third shot and the fleet shot to be made on their own, three of them with a video of yours as the reference for camera and motion, and for the fleet shot to show the ruined kingdom and then the world with the ships arriving. So the film is now four single shots (G1, G2, G3, G5) and two longer takes for the rest (G4 for Beat 1, G6 for Beat 2). Higgsfield priced all six with their exact prompts at 720p: 182 credits in all, from a balance of 543.58. Video references and takes of 30 and 35 s are untried; the three short video-reference shots are the first test of them. Each card below lists my readings of your words, for you to overrule.</p>
+<p class="lede"><b>All six generations have run, and the film is cut.</b> You said "Yh" on 13 December and Higgsfield charged the quoted 182 credits (balance 361.58). Five takes pass and are in the film: Cael alone (G1), the war from above (G2), the rest of Beat 1 (G4), the ruined kingdom and the world (G5) and Beat 2 with its three lines (G6). <b>G3 failed:</b> it came back as a near copy of the effects reel, with its soldiers, tracer streaks and craft, so it is not in the film; the second test's descent stands in for it, free. The cry came four seconds late in G6, so the ending is trimmed by a few frames at three cuts and the title is 2.75 s, to keep the army's roar in the picture. The cards below are the packages as they were run; what came back is in each package's take log in the repository.</p>
 <div class="decide">
 <div class="q"><h3>Your notes on the previs, answered</h3>
 <p><b>The fleet came from the burning city.</b> It should not: it now comes down out of the dawn sky and stands far off along the open horizon, opposite the ruin, and both armies turn from the ruin to look at it. <b>Why was his hand raised all through the shot?</b> It had no reason to be. In Beat 1 the hand is now the order: held for two seconds, it drops, and the guns fire. In Beat 2 it hangs at his side and shakes, then closes into a fist. <b>Whose banners?</b> Aethelgard's own, bound in black until the end, then opened in red to face the fleet. The previs itself was not redone.</p></div>
@@ -262,7 +262,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">Cost</h2>
 <table id="cost"><thead><tr><th>Step</th><th>What</th><th class="n">Credits</th></tr></thead><tbody></tbody></table>
-<p class="note">The six generations were quoted by Higgsfield on 12 December at 22:20 UTC with their exact prompts and references, at 720p, 21:9, sound on, one take each: 10, 12, 10, 60, 20 and 70 credits, 182 in all. A video reference added nothing to the price. Balance: 543.58, after 8 on the night test and 21 on the second; the six would leave 361.58. 480p was not quoted for this plan; it has been half. A quote is not always what the balance falls by, so the balance is read before and after each run.</p>
+<p class="note">The six generations were quoted by Higgsfield on 12 December at 22:20 UTC with their exact prompts and references, at 720p, 21:9, sound on, one take each: 10, 12, 10, 60, 20 and 70 credits, 182 in all. A video reference added nothing to the price. Balance before: 543.58, after 8 on the night test and 21 on the second. On 13 December the quotes were renewed at the same prices and all six were run: 182 charged, balance 361.58. 480p was not quoted for this plan; it has been half. A quote is not always what the balance falls by, so the balance is read before and after each run.</p>
 
 <h2 class="sec">The prompts, in order</h2>
 <div class="steps" id="steps"></div>

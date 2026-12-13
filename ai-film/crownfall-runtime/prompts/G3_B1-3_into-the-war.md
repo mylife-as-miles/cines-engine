@@ -168,4 +168,5 @@ Fear in the body: breath, boots and fire, and nobody stopping.
 
 ## Take log
 
-- t1: 
+- t1 (job e41aacee, 5.04 s, 10 credits): **fails; not in the cut.** A near frame-for-frame copy of the effects reel, graded darker: the same soldiers in packs and modern helmets, the same red tracer streaks, the same craft exploding and craft in the air, a cut at 4.0 s. It breaks the look's rules and it is another artist's shot. The same kind of reference that gave G2 camera and motion alone gave this its whole picture.
+- Stand-in (free): the second test's descent (TX2 take 1, 4.04 to 7.04 s, our own references, 480p), an angled aerial sinking into the fighting with the burning city beyond, ending in smoke over the lens; slowed from 3 s to 4 s with motion interpolation (`out/takes/G/G3_standin.mp4`).

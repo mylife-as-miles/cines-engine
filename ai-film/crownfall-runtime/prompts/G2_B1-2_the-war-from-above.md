@@ -168,4 +168,4 @@ Awe and horror at once: from this height the dying looks like a pattern coming a
 
 ## Take log
 
-- t1: 
+- t1 (job 6c4ad5d9, 6.04 s, 12 credits): **passes.** One continuous shot. For about 2.5 s it follows the clash video's high oblique view of a lane between two masses, as its own picture; the lane closes at about 2.2 to 2.8 s with a volley of flash and white smoke; the camera sinks; green banners; a crescent moon. Short of the prompt: the arcs have smoke trails and the bursts are round fireballs. The video reference gave camera and motion and nothing of its picture. In the cut as it is.

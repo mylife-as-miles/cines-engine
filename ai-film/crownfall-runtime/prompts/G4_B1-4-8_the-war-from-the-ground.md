@@ -210,4 +210,4 @@ Awe turning into grief: the most beautiful thing in this world is burning down, 
 
 ## Take log
 
-- t1: 
+- t1 (job 5e7258de, 30.04 s, 60 credits): **passes, strong.** Five shots, cuts at 6.00, 12.92, 17.92 and 22.92 s. Among them: runners close to the lens, two explosions, the burning city. The last salvo: the bandaged right hand raised at the right, five fingers, held, gone by 8.3 s; the guns fire at about 8.3 s; fire in the Crown at about 11.5 s. The city burns over his shoulder. The last of them: civilians through the round arch, a woman in white with a long green stole, a child. The fall: the Crown and upper terraces come down in dust and the sky lightens. Short of the prompt: rockets with smoke trails, spoked wheels on the guns, brimmed helmets in places, a sliver of Cael's head at the left edge of the salvo. In the cut, 0 to 29 s.

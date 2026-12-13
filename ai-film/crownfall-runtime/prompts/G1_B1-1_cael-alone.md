@@ -162,4 +162,4 @@ Dread held perfectly still: an army of thousands silent around one man walking.
 
 ## Take log
 
-- t1: 
+- t1 (job 1fa81510, 5.04 s, 10 credits): **passes.** One shot, straight down, night: the lane, the black blocks, torches, one red train. Its sound is very quiet (-29 LUFS). In the cut as it is.

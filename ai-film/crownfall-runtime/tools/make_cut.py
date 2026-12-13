@@ -100,6 +100,14 @@ def main():
     ap.add_argument("--start", action="append", default=[], metavar="PIECE=SECONDS",
                     help="where a piece begins in its take, e.g. g6b=6.04 (pieces: " +
                          ", ".join(p[0] for p in PIECES) + ")")
+    ap.add_argument("--pieces", metavar="NAME=TAKE:START:SECONDS,...",
+                    help="replace the whole piece list, e.g. to split a take at its own cuts; with the title "
+                         "the seconds must still sum to 90")
+    ap.add_argument("--title-seconds", type=float, default=TITLE_S, help="the title, black included")
+    ap.add_argument("--title-black", type=float, default=0.75, help="black before the title card")
+    ap.add_argument("--tail", type=float, default=0.0,
+                    help="seconds of the last take's own sound to let run on under the black and the title")
+    ap.add_argument("--sub", metavar="IN:OUT", help=f"film seconds of the subtitle (default {SUB_IN}:{SUB_OUT})")
     ap.add_argument("--music", default=os.path.join(ROOT, "out", "music", "music_edit.wav"))
     ap.add_argument("--out", default=os.path.join(ROOT, "out", "cut", "crownfall_runtime.mp4"))
     ap.add_argument("--size", default="1920x816")
@@ -112,7 +120,23 @@ def main():
     ap.add_argument("--crf", type=int, default=17)
     a = ap.parse_args()
 
-    starts = {p[0]: p[2] for p in PIECES}
+    pieces = PIECES
+    if a.pieces:
+        pieces = []
+        def val(v):                                    # "145f" is frames; anything else is seconds
+            return int(v[:-1]) / FPS if v.endswith("f") else float(v)
+        for item in a.pieces.split(","):
+            name, rest = item.split("=")
+            take, st, secs = rest.split(":")
+            assert take in ("g1", "g2", "g3", "g4", "g5", "g6"), f"no take called {take}"
+            pieces.append((name, take, val(st), val(secs)))
+    film_s = sum(p[3] for p in pieces)
+    assert abs(film_s + a.title_seconds - 90) < 1e-6, \
+        f"the pieces run {film_s:.4f} s; with the {a.title_seconds} s title they must make 90"
+    for p in pieces:                                   # every piece a whole number of frames
+        assert abs(p[3] * FPS - round(p[3] * FPS)) < 1e-6, f"{p[0]}: {p[3]} s is not a whole number of frames"
+    sub_in, sub_out = (float(v) for v in a.sub.split(":")) if a.sub else (SUB_IN, SUB_OUT)
+    starts = {p[0]: p[2] for p in pieces}
     for item in a.start:
         k, v = item.split("=")
         assert k in starts, f"no piece called {k}"
@@ -122,20 +146,26 @@ def main():
     tmp = tempfile.mkdtemp(prefix="cut_")
     title = os.path.join(tmp, "title.mp4")
     run([sys.executable, os.path.join(HERE, "make_title.py"), title, "--size", a.size,
-         "--seconds", str(TITLE_S), "--black", "0.75"])
+         "--seconds", str(a.title_seconds), "--black", str(a.title_black)])
     sub = os.path.join(tmp, "sub.png")
     subtitle_png(sub, W, H)
 
     # One input per piece (G6 is read twice), then the title, the song and the subtitle.
     inputs, fc, vlabels, alabels = [], [], [], []
+    tail = 0.0
     fit = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1"
-    for i, (name, take, _, secs) in enumerate(PIECES):
-        path, st, n = getattr(a, take), starts[name], round(secs * FPS)
+    for i, (name, take, _, secs) in enumerate(pieces):
+        path, n = getattr(a, take), round(secs * FPS)
+        f0 = round(starts[name] * FPS)                 # the take's frame the piece begins on
+        st, vst = f0 / FPS, max(0.0, (f0 - 0.5) / FPS)
         dur = float(probe(path)["format"]["duration"])
         assert dur + 0.05 >= st + secs, f"{name}: {path} is {dur:.2f} s; the piece needs {st} to {st + secs} s"
         inputs += ["-i", path]
-        fc.append(f"[{i}:v]trim=start={st},setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={n},"
+        fc.append(f"[{i}:v]trim=start={vst:.5f},setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={n},"
                   f"setpts=PTS-STARTPTS,{fit}[v{i}]")
+        if i == len(pieces) - 1 and a.tail > 0:        # the last take's sound runs on under the title
+            secs = secs + min(a.tail, max(0.0, dur - st - secs))
+            tail = secs - pieces[i][3]
         vlabels.append(f"[v{i}]")
         # Sound: a 30 ms fade at each edge so a hard picture cut never clicks; silence if the take has none.
         if has_audio(path):
@@ -145,7 +175,7 @@ def main():
         else:
             fc.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{secs}[a{i}]")
         alabels.append(f"[a{i}]")
-    n = len(PIECES)
+    n = len(pieces)
     ti, mi, si = n, n + 1, n + 2
     fc.append(f"[{ti}:v]fps={FPS},setsar=1[vt]")
     fc.append(f"{''.join(vlabels)}[vt]concat=n={n + 1}:v=1:a=0[vc]")
@@ -153,7 +183,7 @@ def main():
     if a.grain > 0:
         fc.append(f"[{last}]noise=alls={a.grain}:allf=t+u[vg]"); last = "vg"
     if not a.no_subtitle:
-        fc.append(f"[{last}][{si}:v]overlay=0:0:enable='between(t,{SUB_IN},{SUB_OUT})'[vs]"); last = "vs"
+        fc.append(f"[{last}][{si}:v]overlay=0:0:enable='between(t,{sub_in},{sub_out})'[vs]"); last = "vs"
     fc.append(f"[{last}]format=yuv420p[vout]")
 
     # The takes' sound on the film's clock: under the song, rising into the silence it leaves at 1:16.
@@ -161,7 +191,7 @@ def main():
     up0, up1 = SONG_STOP - 0.35, SONG_STOP
     vol = (f"if(lt(t,{up0}),{under:.4f},if(lt(t,{up1}),{under:.4f}+({full:.4f}-{under:.4f})*(t-{up0})/{up1 - up0},{full:.4f}))")
     fc.append(f"{''.join(alabels)}concat=n={n}:v=0:a=1,volume='{vol}':eval=frame,"
-              f"afade=t=in:d=0.25,afade=t=out:st={FILM_S - 0.25}:d=0.25[fx]")
+              f"afade=t=in:d=0.25,afade=t=out:st={film_s + tail - 0.3:.4f}:d=0.3[fx]")
     fc.append(f"[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,volume={10 ** (a.music_gain / 20):.4f}[m]")
     fc.append("[fx][m]amix=inputs=2:normalize=0:duration=longest,apad=whole_dur=90,atrim=0:90[amix]")
 
