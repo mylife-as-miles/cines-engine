@@ -36,6 +36,7 @@ STEPS = [
     ("R11", "prompts/refs/R11_the_fleet.md", "still", 0.75),
     ("R12", "prompts/refs/R12_the_war_from_above.md", "still", 0.75),
     ("R14", "prompts/refs/R14_forecourt_at_night.md", "still", 0.75),
+    ("R15", "prompts/refs/R15_the_first_ship_sheet.md", "still", 0.75),
     ("TX", "prompts/TX_the-clash.md", "test", 8),
     ("TX2", "prompts/TX2_witness-experience-understand.md", "test", 21),
     ("G1", "prompts/G1_B1-1_cael-alone.md", "shot", 10),
@@ -70,6 +71,7 @@ DONE = {"R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept for hi
         "G4": "Made 13 December (job 5e7258de), 60 credits. Passes, strong; in the film, 0:15 to 0:44.",
         "G5": "Made 13 December (job 870de082), 20 credits. In the film, 0:50 to 1:00. You said it is nothing like your reference; the retake is the last card, G5R.",
         "G6": "Made 13 December (job d8b94627), 70 credits. Passes, all three lines word for word; in the film, 0:44 to 0:50 and 1:00 to 1:27.",
+        "R15": "Made 13 December on your \"Sure\" (job 9bf323b3), 0.75 credits: the first ship from five sides, from R07, with mirrored bands on the faces R07 does not show and no engines, as you chose. Four views agree with R07; the straight-up view put the bands' meeting in the keel's centre and lost the lens, so I painted it out for free. That edit is G5R's ship reference, for shape only.",
         "R14": "Made 12 December, relit for night (job be6bafcb). The lamp is lit and the stair top burns, but it came back looking like dusk; graded to night for free. R06 stays for the ward at dawn.",}
 
 # The cut as the edit uses it:
