@@ -66,14 +66,14 @@ def has_audio(path):
 def subtitle_png(path, W, H):
     """The one subtitle, bone italics with a soft dark edge, on a transparent frame."""
     f_path = FONT_ITALIC if os.path.exists(FONT_ITALIC) else FONT
-    f = ImageFont.truetype(f_path, round(H * 0.052))
+    f = ImageFont.truetype(f_path, round(H * 0.064))
     try:
         f.set_variation_by_axes([500])
     except Exception:
         pass
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     w = ImageDraw.Draw(img).textlength(SUB_TEXT, font=f)
-    x, y = (W - w) / 2, H * 0.855
+    x, y = (W - w) / 2, H * 0.845
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).text((x, y), SUB_TEXT, font=f, fill=(0, 0, 0, 230))
     shadow = shadow.filter(ImageFilter.GaussianBlur(max(2, H * 0.006)))

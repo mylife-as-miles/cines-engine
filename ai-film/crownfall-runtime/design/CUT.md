@@ -61,7 +61,7 @@ Cut to black on the wide; 0.75 s of black, then **CROWNFALL: KING OF KINGS** in 
 
 ## Subtitles (added in the edit)
 
-- "Vael-bryna!" subtitled *Burn the sky!*, in bone italics low in the picture, film 1:21.8 to 1:23.9.
+- "Vael-bryna!" subtitled *Burn the sky!*, in bone italics low in the picture (letters 52 px high in the 816 px frame, enlarged once so it reads on a phone). As written, film 1:21.8 to 1:23.9; as cut, 1:24.8 to 1:26.3, because the cry came later in the take.
 - The captain's and Cael's lines are in Common (English), not subtitled.
 - The song is not subtitled.
 
@@ -73,7 +73,7 @@ Cut to black on the wide; 0.75 s of black, then **CROWNFALL: KING OF KINGS** in 
 
 ## The edit (free, `tools/make_cut.py`)
 
-**As cut on 13 December** (`out/cut/crownfall_runtime_v2.mp4`): ten pieces and the title, 2,160 frames at 24 fps. Every piece begins on its take's second frame, because the first frame of a take can differ from the rest (G5's and G6's did).
+**As cut on 13 December** (`out/cut/crownfall_runtime_v3.mp4`, sent to the author at 04:06 UTC; v2 is the same cut with a smaller subtitle): ten pieces and the title, 2,160 frames at 24 fps. Every piece begins on its take's second frame, because the first frame of a take can differ from the rest (G5's and G6's did).
 
 | Piece | Film | From | Take |
 | --- | --- | --- | --- |
