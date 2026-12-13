@@ -186,4 +186,5 @@ Grief, then dread: the kingdom is a thread of smoke, and something is already co
 ## Take log
 
 - First package (04:23 UTC, R07 crop as the ship): shown, not run.
-- Revised package (05:37 UTC, the sheet R15 as the ship): not run. It waits for the author's go.
+- Revised package (05:37 UTC, the sheet R15 as the ship): run on the author's "Yes, make G5R".
+- t1 (job f5895d68, 10.04 s, quoted at 20 credits): two shots, cut at 4.04 s. Shot 1 is the city at dawn, with green banners and the summit whole with chimneys. Shot 2 follows the reference's action: the ship sweeps in huge from the left and falls toward the world. It kept the reference's wheel-shaped station and a second craft of the reference's own design. The author: "Remove that giant rim and make that ship multiple..." ("Several ships arriving"). Free edit in tools/g5r_free_edit/: the station and the second craft are out, and three copies of the ship follow it in. That is out/takes/G/G5R_t1_edit.mp4, in cut v6 at 0:50 to 1:00. The charge was not checked: the connector now opens a different account.

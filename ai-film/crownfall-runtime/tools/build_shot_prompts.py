@@ -966,7 +966,14 @@ TAKES = {
         "retake that follows the reference shot for shot is package G5R."],
     "G5R_B2-2_the-ruin-then-the-world_retake": [
         "First package (04:23 UTC, R07 crop as the ship): shown, not run.",
-        "Revised package (05:37 UTC, the sheet R15 as the ship): not run. It waits for the author's go."],
+        "Revised package (05:37 UTC, the sheet R15 as the ship): run on the author's \"Yes, make G5R\".",
+        "t1 (job f5895d68, 10.04 s, quoted at 20 credits): two shots, cut at 4.04 s. Shot 1 is the city at dawn, "
+        "with green banners and the summit whole with chimneys. Shot 2 follows the reference's action: the ship sweeps "
+        "in huge from the left and falls toward the world. It kept the reference's wheel-shaped station and a "
+        "second craft of the reference's own design. The author: \"Remove that giant rim and make that ship "
+        "multiple...\" (\"Several ships arriving\"). Free edit in tools/g5r_free_edit/: the station and the "
+        "second craft are out, and three copies of the ship follow it in. That is out/takes/G/G5R_t1_edit.mp4, "
+        "in cut v6 at 0:50 to 1:00. The charge was not checked: the connector now opens a different account."],
     "G6_B2_the-fleet": [
         "t1 (job d8b94627, 35.04 s, 70 credits): **passes.** Seven shots, cuts at 6.04, 13.04, 17.04, 22.00, "
         "24.54 and 26.54 s. They turn: the fighting stops and both armies face the camera. The ward: the first "

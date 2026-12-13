@@ -538,4 +538,5 @@ Avoid:
 
 ## Take log
 
-- Not made yet. Waits for the author's go on this exact package.
+- Sheet: job 9bf323b3, 0.75 credits, made on "Sure". Its straight-up view lost the lens, so that view was painted out for free (upload f88fbd17).
+- G5R on this sheet: job f5895d68, made on "Yes, make G5R". The ship in it follows the sheet: a dark keel with banded hoops arching above it. Its shot 2 kept the reference video's station, which was removed for free, and three copies of the ship were added at the author's word (see `tools/g5r_free_edit/`).
