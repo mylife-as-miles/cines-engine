@@ -10,7 +10,7 @@ Film time 00:30–00:47: the author's screenplay, page 3, scenes 01–02, edit-m
 4. `source/capcut_refs/trailer_18.0s_cart.jpg`: the snowy cart with gifts he hides behind.
 
 **Settings:** Seedance 2.5 · Video mode · 16:9 · 17 s (or the nearest length CapCut offers) · sound on. Draft at 480p first; then "Generate 1080p/4K final".
-**If CapCut caps a take at 15 s:** run cuts 1–3 as one take (0–9.5 s), then cuts 4–6 as a second, using the first's last frame as its first image.
+**If CapCut caps a take at 15 s:** run cuts 1–3 as one take (0–8.5 s), then cuts 4–6 as a second, using the first's last frame as its first image.
 
 ## The prompt (paste from the next line)
 
@@ -29,14 +29,14 @@ A small gingerbread man on the run hides from the police, then sees through a ba
 ## GLOBAL LOCKS
 
 **Style** — 2D hand-drawn cel animation, like a hand-painted animated feature: clean dark-brown contour lines with controlled weight and thicker silhouette edges; flat local colour with one cel-shadow shape and small warm highlights; backgrounds painted like gouache, softly simplified timber, snow and window light, in flat layered planes. Animated on twos (12 drawings a second), with held poses. Snow, foot puffs, light sweeps and speed lines are drawn by hand. 2D cel animation only: not 3D, not CG, not a render, no volumetric fog, no plastic gloss, no realistic fur or pores. The references are 3D: redraw them as 2D cel drawings, keeping their designs.
-**Character model** — GINGERBREAD as @Image 2, redrawn in 2D: a small cookie-shaped man, baked orange-brown with a darker shadow side; round head, short rounded arms and legs, no fingers, no toes; big white icing rings round his eyes with dark chocolate pupils, white icing brows, a white icing mouth; exactly three round red candy buttons in a vertical line down his chest; white zigzag icing at both wrists and both ankles. Three buttons, never four. Emotion comes from his brows, eye shapes and small mouth changes.
-**The officers** — as @Image 3, redrawn in 2D: four round, tan reindeer with dark antlers, round red noses, navy police caps with a silver badge, navy uniforms. Firm and duty-bound, never cruel.
+**Character model** — GINGERBREAD as @Image 2, redrawn in 2D: a small cookie-shaped man, baked orange-brown with a darker shadow side; round head, short rounded arms and legs, no fingers, no toes; big solid white icing eyes with round brown pupils, white icing brows, a white icing mouth; exactly three round white candy buttons with red rims in a vertical line down his chest; white zigzag icing at both wrists and both ankles. Three buttons, never four. Emotion comes from his brows, eye shapes and small mouth changes.
+**The officers** — as @Image 3, redrawn in 2D: four round, tan reindeer on foot, with dark antlers, round red noses, navy police caps with a silver badge, navy uniforms. Firm and duty-bound, never cruel. No vehicles.
 **Background continuity** — the Christmas village as @Image 1: snowbanks, timber houses with snow on the roofs, string lights, cobbles, candy canes, lamp posts and warm shop windows.
-**Props and their state** — the cart as @Image 4. In the bakery: ordinary gingerbread cookies on trays; one large empty white porcelain platter with a thin gold rim under a glass cover; a picture card propped against it showing a gingerbread figure with three red buttons.
+**Props and their state** — the cart as @Image 4. In the bakery: ordinary gingerbread cookies on trays; one large empty white porcelain platter with a thin gold rim under a glass cover; a picture card propped against it showing a gingerbread figure with three red-rimmed white buttons.
 
 ## COLOUR KEY
 
-Outside: night navy, cold blues, blue-white snow, and a red police light. The bakery window: warm amber and cookie brown. Cold outside, warm inside.
+Outside: night navy, cold blues, blue-white snow, and the red glow of the officers' noses. The bakery window: warm amber and cookie brown. Cold outside, warm inside.
 
 **Influences, each with its purpose** — Klaus: painted winter light and Christmas atmosphere. Ernest & Celestine: a small, vulnerable hero in an illustrated world. Wolfwalkers: expressive chase movement, shape language and bold composition. The Snowman: childhood wonder. Influence is grammar, never imitation of drawings, characters or frames.
 
@@ -44,7 +44,7 @@ Outside: night navy, cold blues, blue-white snow, and a red police light. The ba
 
 ## AUDIO DESIGN
 
-No voices, no words, no singing. Soft running footsteps on snow and cobbles; heavy hoof-steps of four officers thundering past and fading; his small panting; a warm muffled bakery hum through the glass; one dry, clear SNAP of a cookie, then crumbs; a low pulse of tension under the last cut. Light music only in the first cuts; it drops out at the SNAP.
+No voices, no words, no singing. Soft running footsteps on snow and cobbles; heavy hoof-steps of four officers thundering past and fading; his small panting; a warm muffled bakery hum through the glass; one dry, clear snap of a cookie, then crumbs; a low pulse of tension under the last cut. Light music only in the first cuts; it drops out at the snap.
 
 ## OPENING LAYOUT
 
@@ -61,29 +61,29 @@ The frame of @Image 1, now drawn in 2D: the snow cloud fills the screen; the lam
 ### CUT 2
 **[TIME]** 2.0–7.0 s
 **[LAYOUT]** low, at his eye level, a sideways tracking view along the street.
-**[ACTING]** GINGERBREAD bursts out of the last of the snow, still running, arms pumping in stretched chase poses. He dives behind the snowy cart of @Image 4 and presses flat against it. Four OFFICERS thunder past in a row in front of the cart; a red light sweeps across the snow with them and fades as they go.
+**[ACTING]** GINGERBREAD bursts out of the last of the snow, still running, arms pumping in stretched chase poses. He dives behind the snowy cart of @Image 4 and presses flat against it, on our side. Four OFFICERS thunder past along the far side of the cart, seen over its top; he stays hidden on our side. The red glow of their noses sweeps across the snow and fades as they go.
 **[STATE OUT]** he peeks round the cart, alone in the street.
 
 ### CUT 3
-**[TIME]** 7.0–9.5 s
+**[TIME]** 7.0–8.5 s
 **[LAYOUT]** medium close-up of him beside the cart.
-**[ACTING]** He catches his breath, shoulders rising and falling. Warm amber light from a bakery window spills across his face, and he turns toward it.
+**[ACTING]** He catches his breath, shoulders rising and falling. Warm amber light from a bakery window spills across his face, and he turns toward it with a small hopeful smile.
 
 ### CUT 4
-**[TIME]** 9.5–12.5 s
+**[TIME]** 8.5–11.5 s
 **[LAYOUT]** through the bakery window glass, his small reflection faint in it.
-**[ACTING]** Inside, a reindeer baker in an apron arranges ordinary, motionless gingerbread cookies on a tray. A reindeer customer bites one: SNAP. Crumbs fall.
+**[ACTING]** Inside, a reindeer baker in an apron arranges ordinary, motionless gingerbread cookies on a tray. A reindeer customer bites one with a crisp snap, heard only; crumbs fall.
 
 ### CUT 5
-**[TIME]** 12.5–14.5 s
+**[TIME]** 11.5–13.5 s
 **[LAYOUT]** insert, further into the bakery.
-**[ACTING]** A large, empty white platter with a thin gold rim waits under a glass cover. Propped against it, a picture card shows a gingerbread figure with three red buttons, exactly like him. Held still.
+**[ACTING]** A large, empty white platter with a thin gold rim waits under a glass cover. Propped against it, a picture card shows a gingerbread figure with three red-rimmed white buttons, exactly like him. Held still.
 
 ### CUT 6
-**[TIME]** 14.5–17.0 s
+**[TIME]** 13.5–17.0 s
 **[LAYOUT]** eye-level close-up of him outside the glass.
-**[ACTING]** He looks down at his own three buttons, then up at the bitten cookie. His smile collapses. A red police light crosses the glass. He bolts out of frame.
-**[STATE OUT]** the empty street outside the window, the red light fading.
+**[ACTING]** He looks down at his own three buttons, then up at the bitten cookie. His smile collapses. The red glow of a passing officer's nose crosses the glass. He bolts out of frame.
+**[STATE OUT]** the empty street outside the window, the red glow fading.
 
 ## PERFORMANCE ARC
 
@@ -99,7 +99,7 @@ Every drawing on model: three buttons, the icing rings, the zigzags. Elastic, ex
 
 ## AUDIO LOCKS
 
-No speech of any kind. The only sharp sound is the SNAP.
+No speech of any kind. The only sharp sound is the snap.
 
 ## CONTINUITY LOCKS
 
@@ -113,7 +113,7 @@ No speech of any kind. The only sharp sound is the SNAP.
 2. Gingerbread on model
 3. The reveal: the bitten cookie, the empty platter and the picture card read clearly
 4. The chase and the hiding
-5. Sound: no words; the SNAP
+5. Sound: no words; the snap
 
 ## FINAL STATE
 

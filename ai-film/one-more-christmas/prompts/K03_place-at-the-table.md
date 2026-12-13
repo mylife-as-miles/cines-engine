@@ -28,11 +28,11 @@ He is laid on the feast's platter and accepts it quietly. Then the reindeer chil
 ## GLOBAL LOCKS
 
 **Style** — 2D hand-drawn cel animation, like a hand-painted animated feature: clean dark-brown contour lines with controlled weight; flat local colour with one cel-shadow shape and small warm highlights; backgrounds painted like gouache, warm wood, candlelight and window light, in flat layered planes. Animated on twos (12 drawings a second), with long held poses. Falling snow drawn by hand. 2D cel animation only: not 3D, not CG, not a render, no plastic gloss, no realistic fur. The references are 3D: redraw them as 2D cel drawings, keeping their designs.
-**Character model** — GINGERBREAD as @Image 1, redrawn in 2D: a small cookie-shaped man, baked orange-brown with a darker shadow side; round head, short rounded arms and legs, no fingers, no toes; big white icing rings round his eyes with dark chocolate pupils, white icing brows, a white icing mouth; exactly three round red candy buttons in a vertical line; white zigzag icing at wrists and ankles.
+**Character model** — GINGERBREAD as @Image 1, redrawn in 2D: a small cookie-shaped man, baked orange-brown with a darker shadow side; round head, short rounded arms and legs, no fingers, no toes; big solid white icing eyes with round brown pupils, white icing brows, a white icing mouth; exactly three round white candy buttons with red rims in a vertical line; white zigzag icing at wrists and ankles.
 **The lead officer** — one officer from @Image 2, redrawn in 2D: a round tan reindeer, dark antlers, round red nose, navy police cap with a silver badge, navy uniform. Calm, not cruel.
 **The reindeer child** — smaller than the adults, soft tan fur, tiny antler buds, a muted green scarf, no uniform. **The families** — reindeer of all ages in warm winter clothes, gathered round a long table.
-**Background continuity** — a banquet hall of warm wood with candles and garlands; a long dinner table laid with plates and cutlery; at its near end a low serving table holding a large white porcelain platter with a thin gold rim; a plain wooden chair sized for Gingerbread; a tall window behind, with snow drifting past a golden street lamp outside.
-**Props and their state** — the platter: empty and waiting, then holding him, then empty again. The red gift with its single gold ribbon beside the child's place setting. A small plate of fruit.
+**Background continuity** — a banquet hall of warm wood with candles and garlands; a long dinner table laid with plates and cutlery; at its near end a low serving table holding a large white porcelain platter with a thin gold rim; a tall window behind, with snow drifting past a golden street lamp outside.
+**Props and their state** — the platter: empty and waiting, then holding him, then empty again. A small wooden chair sized for Gingerbread, set back until the child pulls it out in cut 4. The red gift with its single gold ribbon beside the child's place setting. A small plate of fruit.
 
 ## COLOUR KEY
 
@@ -65,7 +65,8 @@ Inside the hall at serving-table height: the empty white platter in the foregrou
 ### CUT 3
 **[TIME]** 9.0–13.0 s
 **[LAYOUT]** the same, held.
-**[ACTING]** He closes his eyes. Held. Cutlery touches porcelain. The music falls away to silence.
+**[ACTING]** He closes his eyes. Held. The music falls away to silence.
+**[SFX]** off-screen cutlery on plates at the far end of the table.
 
 ### CUT 4
 **[TIME]** 13.0–16.0 s
@@ -103,7 +104,7 @@ No speech of any kind. Silence when his eyes close; the chair scrape is the loud
 
 **[POSITIVE]** Gingerbread as @Image 1 · the officer as @Image 2 · the same white platter with a thin gold rim · the red gift beside the child · the window with snow and a golden lamp.
 
-**[NEGATIVE]** 3D rendering · photoreal fur · fingers or toes on Gingerbread · a fourth button · anyone eating him or biting anything near him · a knife near him · tears or sobbing · anyone speaking · lettering on screen.
+**[NEGATIVE]** 3D rendering · photoreal fur · fingers or toes on Gingerbread · a fourth button · tears or sobbing · anyone speaking · lettering on screen. He stays untouched on the platter.
 
 ## GENERATION PRIORITY ORDER
 

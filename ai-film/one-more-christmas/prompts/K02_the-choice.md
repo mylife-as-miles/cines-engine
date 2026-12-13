@@ -29,7 +29,7 @@ He reaches freedom: an open gate to the forest, no police. But a reindeer child 
 ## GLOBAL LOCKS
 
 **Style** — 2D hand-drawn cel animation, like a hand-painted animated feature: clean dark-brown contour lines with controlled weight and thicker silhouette edges; flat local colour with one cel-shadow shape and small warm highlights; backgrounds painted like gouache, softly simplified timber, pines, snow and window light, in flat layered planes. Animated on twos (12 drawings a second), with held poses. Snow and foot puffs drawn by hand. 2D cel animation only: not 3D, not CG, not a render, no volumetric fog, no plastic gloss, no realistic fur. The references are 3D: redraw them as 2D cel drawings, keeping their designs.
-**Character model** — GINGERBREAD as @Image 1, redrawn in 2D: a small cookie-shaped man, baked orange-brown with a darker shadow side; round head, short rounded arms and legs, no fingers, no toes; big white icing rings round his eyes with dark chocolate pupils, white icing brows, a white icing mouth; exactly three round red candy buttons in a vertical line; white zigzag icing at wrists and ankles.
+**Character model** — GINGERBREAD as @Image 1, redrawn in 2D: a small cookie-shaped man, baked orange-brown with a darker shadow side; round head, short rounded arms and legs, no fingers, no toes; big solid white icing eyes with round brown pupils, white icing brows, a white icing mouth; exactly three round white candy buttons with red rims in a vertical line; white zigzag icing at wrists and ankles.
 **The lead officer** — one officer from @Image 2, redrawn in 2D: a round, tan reindeer with dark antlers, a round red nose, a navy police cap with a silver badge, a navy uniform. Firm and duty-bound, never cruel.
 **The reindeer child** — new: smaller than the officers, soft tan fur, tiny antler buds, a muted green scarf, no uniform; clearly the same species and world as the officers. **The family** — two reindeer parents in warm winter coats.
 **Background continuity** — the village of @Image 3. At the end of a street: on the left, an open wooden gate in a snowy fence, and beyond it a quiet path into a dark pine forest; on the right, beside the gate, a banquet hall with tall glowing windows and a few stone steps up to a lit doorway, warm light pouring out across the snow. The gate and the hall share one readable layout: freedom on the left, the hall on the right.
@@ -71,8 +71,8 @@ A wide, flat layout: Gingerbread small in the foreground street; the open gate a
 ### CUT 4
 **[TIME]** 15.0–20.0 s
 **[LAYOUT]** a wide with the open gate still visible behind him.
-**[ACTING]** A long shadow falls across the snow over him. The LEAD OFFICER stands behind him. The gate is still open. Gingerbread looks at the forest one last time, lowers his hands, and does not run. The officer gestures toward the hall's door. The child watches as Gingerbread is led up the steps and inside.
-**[STATE OUT]** the hall door closing on warm light; the child on the steps; the gate still open on the left.
+**[ACTING]** A long shadow falls across the snow over him. The LEAD OFFICER stands behind him. The gate is still open. Gingerbread looks at the forest one last time, lowers his hands, and does not run. The officer gestures toward the hall's door. The child watches as he walks with the officer toward the lit doorway.
+**[STATE OUT]** he and the officer at the top of the steps against the warm doorway; the child below; the gate still open on the left.
 
 ## PERFORMANCE ARC
 

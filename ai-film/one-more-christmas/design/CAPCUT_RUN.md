@@ -23,9 +23,9 @@ Everything here is free to read; every generation is yours, in your CapCut.
 
 Attach `source/capcut_refs/trailer_04.0s_gingerbread.jpg`, then:
 
-> Redraw @Image 1 as a 2D hand-drawn cel animation character model, standing, front view, full body, on a plain warm off-white background. Keep his design exactly: a small cookie-shaped gingerbread man, baked orange-brown with one darker cel-shadow side; round head, short rounded arms and legs, no fingers, no toes; big white icing rings round his eyes with dark chocolate pupils, white icing brows, a white icing smile; exactly three round red candy buttons in a vertical line down his chest; white zigzag icing at both wrists and both ankles. Clean dark-brown contour lines with thicker silhouette edges, flat colour with one shadow tone and a small warm highlight, like a hand-painted animated Christmas feature. Not 3D, not a render, no gloss, no texture noise, no text, no labels, no background scenery.
+> Redraw @Image 1 as a 2D hand-drawn cel animation character model, standing, front view, full body, on a plain warm off-white background. Keep his design exactly: a small cookie-shaped gingerbread man, baked orange-brown with one darker cel-shadow side; round head, short rounded arms and legs, no fingers, no toes; big solid white icing eyes with round brown pupils, white icing brows, a white icing smile; exactly three round white candy buttons with red rims in a vertical line down his chest; white zigzag icing at both wrists and both ankles. Clean dark-brown contour lines with thicker silhouette edges, flat colour with one shadow tone and a small warm highlight, like a hand-painted animated Christmas feature. Not 3D, not a render, no gloss, no texture noise, no text, no labels, no background scenery.
 
-Check: three buttons, no fingers, the zigzags at wrists and ankles, a clean flat look. If a second still helps, ask for the same in a three-quarter view.
+Check: three white buttons with red rims, no fingers, the zigzags at wrists and ankles, a clean flat look. If a second still helps, ask for the same in a three-quarter view.
 
 ## What the rules do not say (decided here, for you to overrule)
 
