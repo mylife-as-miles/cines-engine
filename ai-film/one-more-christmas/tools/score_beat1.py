@@ -52,11 +52,11 @@ add(0.0,pad(['D3','A3'],9.6,att=1.5,rel=1.5),0.35)
 # B 9.7–17.8 the warm light and the bakery: the gingerbread theme on celesta, F major
 th=['F5','A5','C6','Bb5','A5','G5','A5','F5']; q=0.74
 for k,n in enumerate(th): add(9.95+k*q,celesta(n,1.8),0.42,0.25)
-add(9.7,pad(['F3','A3','C4'],3.4),0.5); add(13.0,pad(['Bb2','F3','D4'],3.0),0.5); add(15.9,pad(['C3','G3','E4'],2.2,rel=1.6),0.42)
+add(9.7,pad(['F3','A3','C4'],3.4),0.5); add(13.0,pad(['Bb2','F3','D4'],3.0),0.5); add(15.9,pad(['C3','G3','E4'],1.0,att=0.3,rel=0.5),0.42)  # recut: the platter insert now starts at 16.83
 add(9.7,bass('F2',3.4),0.25); add(13.0,bass('Bb1',3.0),0.25)
-# C 17.8–24.06 the truth: the platter, then his face. Thin, cold, a low pulse that quickens into the bolt
-add(17.8,pad(['D3','F3','A3','E4'],6.0,att=1.2,rel=0.6),0.42)
-add(18.2,celesta('E6',2.4),0.22,0.3); add(20.0,celesta('F6',2.4),0.16,0.3)
+# C 16.83–24.06 the truth (recut: the platter insert 16.83–19.33, held 1 s): the platter, then his face. Thin, cold, a low pulse that quickens into the bolt
+add(16.85,pad(['D3','F3','A3','E4'],7.15,att=1.0,rel=0.6),0.42)
+add(17.2,celesta('E6',2.4),0.22,0.3); add(20.0,celesta('F6',2.4),0.16,0.3)
 for k,tt in enumerate([21.2,21.9,22.5,23.0,23.4,23.7,23.95]):
     add(tt,pizz('D2',0.45),0.55,0); add(tt,bass('D2',0.3),0.3)
 # D 24.06–30.0 the flight: ostinato back, faster, stops dead when the gift falls
