@@ -4,8 +4,9 @@ change the times in T to the real ones and run again. Numpy only, seeded, determ
 Usage: python3 score_beat2.py out.wav"""
 import sys, wave, numpy as np
 # event times (s), from prompts/K05 (45 s, 7 cuts) - edit to the real picture
-T=dict(door=4.5, platter=5.0, last_look=11.5, eyes_close=13.0, silence=14.8, scrape=16.0, child=17.0,
-       hoof=22.0, step=28.0, sits=29.0, smile=31.0, smile_hit=34.0, window=37.0, snow=43.0, end=45.0)
+T=dict(door=3.5, platter=4.708, last_look=10.6, eyes_close=12.5, silence=15.0, scrape=17.083, child=17.083,
+       hoof=22.08, step=27.0, sits=30.0, smile=31.08, smile_hit=34.1, window=36.955, snow=43.1, end=45.152)
+# ^ moved to the author's CapCut clips (Beat 2 | Clip 1, 22.08 s; Clip 2, 23.07 s, starting at 22.08), 13 Dec about 07:45 UTC
 SR=48000; DUR=T['end']; N=int(SR*DUR)+1
 rng=np.random.default_rng(11)
 L=np.zeros(N); R=np.zeros(N)
