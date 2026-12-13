@@ -63,8 +63,8 @@ def has_audio(path):
     return any(s["codec_type"] == "audio" for s in probe(path)["streams"])
 
 
-def subtitle_png(path, W, H):
-    """The one subtitle, bone italics with a soft dark edge, on a transparent frame."""
+def subtitle_png(path, W, H, rgb=None):
+    """The one subtitle, italics with a soft dark edge (bone, or rgb), on a transparent frame."""
     f_path = FONT_ITALIC if os.path.exists(FONT_ITALIC) else FONT
     f = ImageFont.truetype(f_path, round(H * 0.064))
     try:
@@ -79,7 +79,7 @@ def subtitle_png(path, W, H):
     shadow = shadow.filter(ImageFilter.GaussianBlur(max(2, H * 0.006)))
     img = Image.alpha_composite(img, shadow)
     img = Image.alpha_composite(img, shadow)
-    ImageDraw.Draw(img).text((x, y), SUB_TEXT, font=f, fill=BONE + (255,))
+    ImageDraw.Draw(img).text((x, y), SUB_TEXT, font=f, fill=tuple(rgb or BONE) + (255,))
     img.save(path)
 
 
@@ -120,6 +120,7 @@ def main():
     ap.add_argument("--music-gain", type=float, default=0.0, help="dB")
     ap.add_argument("--lufs", type=float, default=-14.0)
     ap.add_argument("--no-subtitle", action="store_true")
+    ap.add_argument("--sub-rgb", help="subtitle colour as R,G,B (default bone); v11: 245,205,66, yellow")
     ap.add_argument("--crf", type=int, default=17)
     a = ap.parse_args()
 
@@ -151,7 +152,7 @@ def main():
     run([sys.executable, os.path.join(HERE, "make_title.py"), title, "--size", a.size,
          "--seconds", str(a.title_seconds), "--black", str(a.title_black)])
     sub = os.path.join(tmp, "sub.png")
-    subtitle_png(sub, W, H)
+    subtitle_png(sub, W, H, [int(v) for v in a.sub_rgb.split(",")] if a.sub_rgb else None)
 
     # One input per piece (G6 is read twice), then the title, the song and the subtitle.
     inputs, fc, vlabels, alabels = [], [], [], []

@@ -1,4 +1,6 @@
-# The first ship over the city, 0:20.9 to 0:27.8 (free edit)
+# The first ships over the city, 0:20.9 to 0:27.8 (free edit)
+
+**Now a fleet of seven (cut v9 on).** On "Can you make it multiple", `FLEET` in `build_g4_ship.py` adds six smaller R07 ships behind the lead: M1 (696,46) 176 px, M2 (288,207) 172 px side view, S1 (501,33) and S2 (1416,37) 112 px, T1 (446,199) 70 px and T2 (848,19) 76 px side view (centres in take pixels). All are locked to the moon's track, drawn far-first, hazed from 0.33 (the lead) to about 0.61 (the farthest), and kept behind the smoke by capping the sky estimate at clean sky + 14. The side view is `out/refs/crop/ship_r07_side.png`. The single-ship description below still holds for the lead.
 
 The author, on v7: "In 00:21 to 00:26 can you add that our first ship ... on the sky around there". Shown the old ship references, they chose the iron airship of R07 ("Yes that"), not the stepped ship of R15 ("No not this ship").
 

@@ -27,3 +27,7 @@ The author, on v8: "It is too foggy and I want to change it. So I want it to onl
 - **Grain** is the same on every graded frame and about 0.4 of v8's (fine 1 px and 2 px luminance grain, a little colour grain, no slow mottle).
 
 SHOTS, FOG, DAWN, SUB and SUB_BOX are frame numbers in the 1,998-frame cut.
+
+## grade3.py: lighter fog, the yellow subtitle (v11)
+
+The author, on v10: "Make it lighter..." (the fog) and "change the burn the sky to yellow subtitle". `grade3.py` is grade2 with the fog at about half (softening 0.6, mist 0.07, diffusion 0.08, veil black (12, 16, 22), white 0.94, glow 0.20) and the subtitle laid on after the grade: the cut is made with `make_cut.py --no-subtitle`, and `SUB_PNG=<png> grade3.py IN OUT` composites the PNG on the frames where make_cut's overlay would sit (78.05 to 79.55 s), so the letters keep their colour and take no grain. The PNG is make_cut's `subtitle_png(path, 1920, 816, (245, 205, 66))`, a warm yellow; `make_cut.py --sub-rgb 245,205,66` burns the same subtitle directly.
