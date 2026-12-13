@@ -1,0 +1,39 @@
+# Reference sheets: the run on Higgsfield
+
+The author asked on 13 December 2026 for every reference sheet to be made on GPT Image 2.6. That overrides the Nano Banana Pro line in the four place files (E01–E04): every sheet here runs on GPT Image 2.6.
+
+**Settings for all twelve:** `gpt_image_2_6`, 16:9, quality `high`, resolution `2k`, one candidate. The prompt is the ```text block of each sheet's file, sent unchanged. The references go in as `image_references`, in the order the file lists them (@Image 1 first).
+
+**Price:** 2 credits a sheet, flat. Quoted on 13 December 2026 at 05:33 UTC with 7, 5 and 2 references attached: the number of references does not change it. Twelve sheets come to **24 credits**. The balance at 05:28 UTC was 360.83.
+
+## Order
+
+A sheet that uses another sheet waits for it, so the run goes in six waves. Within a wave the sheets are sent together.
+
+| Wave | Sheet | References, in order | Waits for |
+| --- | --- | --- | --- |
+| 1 | C01 Gingerbread | trailer 3.00, 4.50, 8.50, 16.50, 19.00, 28.25, 14.50 s, cropped to him | — |
+| 1 | E01 village side street | trailer 29.50, 30.00, 28.25, 20.00, 22.50 s, full frames | — |
+| 2 | C02 reindeer officers | trailer 22.50 (group), 25.50 (group), 27.50 (full), 29.25 s (backs); C01 | C01 |
+| 2 | P04 cookies and the bite | C01; poster's bitten-cookie icon (12.50 s, x 1175–1330, y 795–925) | C01 |
+| 3 | C03 reindeer child | C02; C01; trailer 27.50 s (nearer officer's face); trailer 22.50 s (group) | C02 |
+| 4 | C00 line-up | C01; C02; C03; trailer 28.50 s; trailer 29.25 s (full frames) | C03 |
+| 5 | P01 platter and picture card | C01; poster portrait (12.50 s, x 1195–1535, y 365–760); C00 | C00 |
+| 5 | P02 red gift | C00; C01 | C00 |
+| 5 | P03 chair | C00; C01 | C00 |
+| 5 | E03 gate and hall outside | E01; trailer 22.50 s; trailer 16.50 s; C00 | E01, C00 |
+| 6 | E02 bakery window | E01; trailer 28.25 s; trailer 8.50 s; P01; P04 | P01, P04 |
+| 6 | E04 banquet hall inside | E03; P01; P03; P02; C00 | E03, P01–P03 |
+
+## The check between waves
+
+Before a sheet feeds the next wave it is looked at against the traps in its own file. These are the counts and placements that drift: three buttons, white eyes with brown pupils, the wrist and ankle zigzags, no lettering anywhere, the four views at one scale, no props or scenery on a character sheet. A sheet that fails is not used, and the sheets that wait for it are not sent. It comes back to the author with what is wrong. A retake is a new package with its own Go.
+
+## The trailer frames
+
+They are cut from `source/trailer.mp4` by frame number (time × 24, the last frame is 720) and kept in `source/sheet_refs/` (git-ignored, never committed). The crop boxes are in `source/sheet_refs/up/manifest.json`. They were uploaded to Higgsfield on 13 December 2026 (free); the media IDs are in `source/sheet_refs/up/media_ids.json`.
+
+## What came back
+
+| Sheet | Job | Credits | Checked | Approved |
+| --- | --- | --- | --- | --- |
