@@ -1,6 +1,6 @@
 # One More Christmas · Take 5 · Beat 2 "A place at the table" · 45 s · CapCut
 
-Film time 00:56–01:15: screenplay scenes 05–07, edit-map shots 10–15, told in 45 s. The author set each beat to 45 s on 13 December, about 06:48 UTC (the 19 s version is at commit caf02ebe). This is beat 2 of the author's two-beat version (`prompts/H01_wanted-and-welcomed.md`). It follows `K04_wanted.md` (26 s). Together they are 45 s of new footage. The climax is the step from the platter to the chair. No dialogue.
+Film time 00:56–01:15: screenplay scenes 05–07, edit-map shots 10–15, told in 45 s. The author set each beat to 45 s on 13 December, about 06:48 UTC (the 19 s version is at commit caf02ebe). This is beat 2 of the author's two-beat version (`prompts/H01_wanted-and-welcomed.md`). It follows `K04_wanted.md` (45 s). Together they are 90 s of new footage. The climax is the step from the platter to the chair. No dialogue.
 
 ## Attach in CapCut Video Studio, in this order
 
@@ -20,7 +20,7 @@ The three-image version is in git history, at commit 5bb82198.
 
 **Settings:** Seedance 2.5 · Video mode · 16:9 · **45 s** · sound on. Make a 480p draft first, then "Generate 1080p/4K final". It can run at the same time as take 4.
 
-**If CapCut caps a take at 15 s:** run cuts 1–3 (0–17 s), cuts 4–5 (17–31 s) and cuts 6–7 (31–45 s) as three takes. Start the second take from the first take's last frame.
+**If CapCut caps a take at 15 s:** run cuts 1–3 (0–17 s), cuts 4–5 (17–31 s) and cuts 6–7 (31–45 s) as three takes. Start each take from the last frame of the one before.
 
 ## The prompt (paste everything inside the block)
 

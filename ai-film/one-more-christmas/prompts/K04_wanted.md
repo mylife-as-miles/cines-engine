@@ -1,6 +1,6 @@
 # One More Christmas · Take 4 · Beat 1 "Wanted" · 45 s · CapCut
 
-Film time 00:30–00:56: screenplay scenes 01–04, edit-map shots 01–09, told in 45 s. The author set each beat to 45 s on 13 December, about 06:48 UTC (the 26 s version is at commit caf02ebe). This is beat 1 of the author's two-beat version (`prompts/H01_wanted-and-welcomed.md`, the 45 s HappyWan take). The author moved it to CapCut on 13 December 2026, about 06:10 UTC. Seedance 2.5 can't make 45 s in one take, so the two beats are two takes: this one, then `K05_a-place-at-the-table.md` (19 s). Together they are 45 s of new footage. They replace `K01`–`K03`. No dialogue.
+Film time 00:30–00:56: screenplay scenes 01–04, edit-map shots 01–09, told in 45 s. The author set each beat to 45 s on 13 December, about 06:48 UTC (the 26 s version is at commit caf02ebe). This is beat 1 of the author's two-beat version (`prompts/H01_wanted-and-welcomed.md`, the 45 s HappyWan take). The author moved it to CapCut on 13 December 2026, about 06:10 UTC. The two beats are two takes: this one, then `K05_a-place-at-the-table.md` (45 s). Together they are 90 s of new footage. They replace `K01`–`K03`. No dialogue.
 
 ## Attach in CapCut Video Studio, in this order
 
@@ -20,7 +20,7 @@ The sheets were made on Higgsfield, not in CapCut. The contest rules say the ent
 
 **Settings:** Seedance 2.5 · Video mode · 16:9 · **45 s** · sound on. Make a 480p draft first, then "Generate 1080p/4K final".
 
-**If CapCut caps a take at 15 s:** run cuts 1–3 (0–13 s), cuts 4–6 (13–28 s) and cuts 7–9 (28–45 s) as three takes. Start the second take from the first take's last frame.
+**If CapCut caps a take at 15 s:** run cuts 1–3 (0–13 s), cuts 4–6 (13–28 s) and cuts 7–9 (28–45 s) as three takes. Start each take from the last frame of the one before.
 
 ## The prompt (paste everything inside the block)
 
