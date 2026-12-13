@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""King of Kings, RUN:TIME cut: assemble the 90 s film from the six generations.
+"""King of Kings, RUN:TIME cut: assemble the film from the six generations (90 s as planned; 83.25 s as cut in v5).
 
     python3 tools/make_cut.py --g1 G1.mp4 --g2 G2.mp4 --g3 G3.mp4 --g4 G4.mp4 --g5 G5.mp4 --g6 G6.mp4 \
         [--start g6b=6.04] [--music out/music/music_edit.wav] [--out out/cut/crownfall_runtime.mp4]
@@ -30,7 +30,7 @@ spoken lines and the banners. The mix is brought to -14 LUFS with the true peak 
 -1 dBTP. The numbers are a starting point: listen to the join at 1:16 and the lines before
 sending anything.
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse, json, os, re, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -102,13 +102,16 @@ def main():
                          ", ".join(p[0] for p in PIECES) + ")")
     ap.add_argument("--pieces", metavar="NAME=TAKE:START:SECONDS,...",
                     help="replace the whole piece list, e.g. to split a take at its own cuts; with the title "
-                         "the seconds must still sum to 90")
+                         "the seconds must sum to --total")
     ap.add_argument("--title-seconds", type=float, default=TITLE_S, help="the title, black included")
     ap.add_argument("--title-black", type=float, default=0.75, help="black before the title card")
     ap.add_argument("--tail", type=float, default=0.0,
                     help="seconds of the last take's own sound to let run on under the black and the title")
     ap.add_argument("--sub", metavar="IN:OUT", help=f"film seconds of the subtitle (default {SUB_IN}:{SUB_OUT})")
     ap.add_argument("--music", default=os.path.join(ROOT, "out", "music", "music_edit.wav"))
+    ap.add_argument("--total", type=float, default=90.0, help="the film's length in seconds, title included")
+    ap.add_argument("--song-stop", type=float, default=SONG_STOP,
+                    help=f"film seconds at which the song stops and the takes come up (default {SONG_STOP})")
     ap.add_argument("--out", default=os.path.join(ROOT, "out", "cut", "crownfall_runtime.mp4"))
     ap.add_argument("--size", default="1920x816")
     ap.add_argument("--grain", type=int, default=5, help="0 turns the grain off")
@@ -131,8 +134,8 @@ def main():
             assert take in ("g1", "g2", "g3", "g4", "g5", "g6"), f"no take called {take}"
             pieces.append((name, take, val(st), val(secs)))
     film_s = sum(p[3] for p in pieces)
-    assert abs(film_s + a.title_seconds - 90) < 1e-6, \
-        f"the pieces run {film_s:.4f} s; with the {a.title_seconds} s title they must make 90"
+    assert abs(film_s + a.title_seconds - a.total) < 1e-6, \
+        f"the pieces run {film_s:.4f} s; with the {a.title_seconds} s title they must make {a.total}"
     for p in pieces:                                   # every piece a whole number of frames
         assert abs(p[3] * FPS - round(p[3] * FPS)) < 1e-6, f"{p[0]}: {p[3]} s is not a whole number of frames"
     sub_in, sub_out = (float(v) for v in a.sub.split(":")) if a.sub else (SUB_IN, SUB_OUT)
@@ -188,20 +191,20 @@ def main():
 
     # The takes' sound on the film's clock: under the song, rising into the silence it leaves at 1:16.
     under, full = 10 ** (a.fx_under / 20), 10 ** (a.fx_full / 20)
-    up0, up1 = SONG_STOP - 0.35, SONG_STOP
+    up0, up1 = a.song_stop - 0.35, a.song_stop
     vol = (f"if(lt(t,{up0}),{under:.4f},if(lt(t,{up1}),{under:.4f}+({full:.4f}-{under:.4f})*(t-{up0})/{up1 - up0},{full:.4f}))")
     fc.append(f"{''.join(alabels)}concat=n={n}:v=0:a=1,volume='{vol}':eval=frame,"
               f"afade=t=in:d=0.25,afade=t=out:st={film_s + tail - 0.3:.4f}:d=0.3[fx]")
     fc.append(f"[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,volume={10 ** (a.music_gain / 20):.4f}[m]")
-    fc.append("[fx][m]amix=inputs=2:normalize=0:duration=longest,apad=whole_dur=90,atrim=0:90[amix]")
+    fc.append(f"[fx][m]amix=inputs=2:normalize=0:duration=longest,apad=whole_dur={a.total},atrim=0:{a.total}[amix]")
 
     mix = os.path.join(tmp, "mix.wav")
     silent = os.path.join(tmp, "picture.mp4")
     cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-i", title, "-i", a.music, "-loop", "1", "-i", sub,
            "-filter_complex", ";".join(fc),
-           "-map", "[vout]", "-t", "90", "-r", str(FPS), "-c:v", "libx264", "-crf", str(a.crf), "-preset", "slow",
+           "-map", "[vout]", "-t", str(a.total), "-r", str(FPS), "-c:v", "libx264", "-crf", str(a.crf), "-preset", "slow",
            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-an", silent,
-           "-map", "[amix]", "-t", "90", "-c:a", "pcm_s24le", mix]
+           "-map", "[amix]", "-t", str(a.total), "-c:a", "pcm_s24le", mix]
     run(cmd)
 
     i, tp = loudness(mix)
@@ -214,6 +217,7 @@ def main():
     i2, tp2 = loudness(final)
     run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", final, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
          "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", a.out])
+    shutil.rmtree(tmp, ignore_errors=True)               # about 150 MB of intermediates per render
     p = probe(a.out)
     v = next(s for s in p["streams"] if s["codec_type"] == "video")
     print(f"{a.out}: {v['width']}x{v['height']}, {v['nb_frames']} frames, {float(p['format']['duration']):.3f} s")

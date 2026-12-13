@@ -61,7 +61,7 @@ Cut to black on the wide; 0.75 s of black, then **CROWNFALL: KING OF KINGS** in 
 
 ## Subtitles (added in the edit)
 
-- "Vael-bryna!" subtitled *Burn the sky!*, in bone italics low in the picture (letters 52 px high in the 816 px frame, enlarged once so it reads on a phone). As written, film 1:21.8 to 1:23.9; as cut, 1:24.8 to 1:26.3, because the cry came later in the take.
+- "Vael-bryna!" subtitled *Burn the sky!*, in bone italics low in the picture (letters 52 px high in the 816 px frame, enlarged once so it reads on a phone). As written, film 1:21.8 to 1:23.9; as cut in v4, 1:24.8 to 1:26.3, because the cry came later in the take; in v5, with the ward shot out, 1:18.05 to 1:19.55.
 - The captain's and Cael's lines are in Common (English), not subtitled.
 - The song is not subtitled.
 
@@ -73,29 +73,33 @@ Cut to black on the wide; 0.75 s of black, then **CROWNFALL: KING OF KINGS** in 
 
 ## The edit (free, `tools/make_cut.py`)
 
-**As cut on 13 December** (`out/cut/crownfall_runtime_v4.mp4`, sent to the author at 04:19 UTC; v3, sent at 04:06, had the stand-in at 0:11): ten pieces and the title, 2,160 frames at 24 fps. Every piece begins on its take's second frame, because the first frame of a take can differ from the rest (G5's and G6's did).
+**As cut on 13 December, v5** (`out/cut/crownfall_runtime_v5.mp4`, 83.25 s): the author asked at about 04:27 UTC to "remove 1:00 to 1:06", the ward shot (Liora's mirror, the pillar of light, the stones held in the air). The shot ran 1:00.04 to 1:07.04 in v4, so the whole of it is gone; cutting exactly six seconds would have left one stray second of it. Ten pieces and the title, 1,998 frames at 24 fps. Every piece begins on its take's second frame, because the first frame of a take can differ from the rest (G5's and G6's did).
 
 | Piece | Film | From | Take |
 | --- | --- | --- | --- |
 | g1 | 0:00.00–0:05.00 | G1, Cael alone | frames 1–120 |
 | g2 | 0:05.00–0:11.00 | G2, the war from above | frames 1–144 |
 | g3 | 0:11.00–0:14.96 | G3, into the war: its first shot | frames 1–95 |
-| g4 | 0:14.96–0:44.04 | G4, five shots | frames 1–698 |
-| g6a | 0:44.04–0:50.04 | G6, they turn | frames 1–144 |
-| g5 | 0:50.04–1:00.04 | G5, the ruin, then the world | frames 1–240 |
-| g6b | 1:00.04–1:16.00 | G6: the ward, his face, the shaking hand | frames 145–527 |
-| cap | 1:16.00–1:18.42 | G6: the captain | frames 528–585 |
-| hand | 1:18.42–1:20.13 | G6: the closed hand | frames 592–632 |
-| ban | 1:20.13–1:27.25 | G6: the banners | frames 648–818 |
-| title | 1:27.25–1:30.00 | 0.25 s of black, then the card | |
+| g4 | 0:14.96–0:44.29 | G4, five shots | frames 1–704 |
+| g6a | 0:44.29–0:50.29 | G6, they turn | frames 1–144 |
+| g5 | 0:50.29–1:00.29 | G5, the ruin, then the world | frames 1–240 |
+| g6b | 1:00.29–1:09.25 | G6: his face, the shaking hand | frames 313–527 |
+| cap | 1:09.25–1:11.67 | G6: the captain | frames 528–585 |
+| hand | 1:11.67–1:13.38 | G6: the closed hand | frames 592–632 |
+| ban | 1:13.38–1:20.50 | G6: the banners | frames 648–818 |
+| title | 1:20.50–1:23.25 | 0.25 s of black, then the card | |
+
+**The song is shorter by the same stretch** (`tools/make_music.py --cut 89.74:96.49 --film 83.25`, written to `out/music/music_edit_v5.wav`). It must still stop on the captain's cut, so it loses four bars at the place the picture lost its shot: the French line "Saurez-vous aimer un miroir friné", from the tail of "pain" (song 1:29.74) to the breath before "We'd" (1:36.49), joined with the same 80 ms crossfade as the first join; in the film the join is at 1:02.07, inside his face. The measured bass notes across the join are B, then D sharp into C, where the song had B, D sharp, A. Four bars there measure 6.73 to 6.75 s by the drums (three measurements), 6.81 s by the onsets and 6.88 s by the tracked beats; the drums' 6.75 s was taken. The picture lost 7.00 s, so G4 runs six frames (0.25 s) longer to make up the difference, which moves the dawn cut and G5 0.25 s later against the song. The song now stops at 1:09.13 and the captain's shot begins at 1:09.25, the same 0.12 s gap as in v4. The music tool with no `--cut` rebuilds v4's music sample for sample. **The join was measured, not heard.**
+
+v4 (`out/cut/crownfall_runtime_v4.mp4`, 90 s, sent at 04:19 UTC) had the ward shot as g6b's first 168 frames (take frames 145–312) and G4 as frames 1–698; v3, sent at 04:06, had the stand-in at 0:11.
 
 **G3 is in the film at the author's instruction.** It came back as a near copy of the reference reel (see its take log), so the first cut sent (v3) had a stand-in there, the second test's descent. Shown the take beside the reel, the author wrote "Replace 11s to 15s with it". The take cuts to a second shot at its frame 96, so the piece is its frames 1 to 95 and G4 begins one frame earlier (its cuts fall one frame, 0.04 s, earlier against the song).
 
-**The ending is re-timed, not as written above.** In the take the standard-bearer's cry came at 31.7 s, four seconds later than written, and the army's roar with raised fists at 33.3 s. With the song's stop fixed at 1:16.0 and the film at 90 s, the roar would have fallen after the picture. So three shot boundaries are trimmed by a few frames each (the captain's tail 3, the closed hand's head 3 and tail 4, the banners' head 11, all in pauses, no word touched), the black before the title is 0.25 s and the title 2.75 s. The captain's shot begins on the frame the song stops. Film times: "We started this." 1:16.2, "Let's end this." 1:17.6, "Raise the banners." 1:19.25, "Vael-bryna!" 1:24.8 (subtitle 1:24.8–1:26.3), the roar from 1:26.4; the picture cuts to black at 1:27.25 and the roar's tail rings under the black and into the card.
+**The ending is re-timed, not as written above.** In the take the standard-bearer's cry came at 31.7 s, four seconds later than written, and the army's roar with raised fists at 33.3 s. With the song's stop fixed at 1:16.0 and the film at 90 s, the roar would have fallen after the picture. So three shot boundaries are trimmed by a few frames each (the captain's tail 3, the closed hand's head 3 and tail 4, the banners' head 11, all in pauses, no word touched), the black before the title is 0.25 s and the title 2.75 s. The captain's shot begins on the frame the song stops. Film times in v4: "We started this." 1:16.2, "Let's end this." 1:17.6, "Raise the banners." 1:19.25, "Vael-bryna!" 1:24.8 (subtitle 1:24.8–1:26.3), the roar from 1:26.4; the picture cut to black at 1:27.25 and the roar's tail rang under the black and into the card. In v5 all of these come 6.75 s earlier: the lines at 1:09.45, 1:10.85 and 1:12.5, the cry and its subtitle at 1:18.05–1:19.55, the black at 1:20.5.
 
-Hard cuts. Each take is scaled with Lanczos and centre-cropped to 1920×816, with a fine grain over the whole film. The song lies over the takes' own effects (9 dB under it); when the song stops at 1:16 the take rises to 4 dB over its own level for the three lines and the banners. The mix is brought to −14 LUFS with the true peak under −1 dBTP. **All effects and voices in this cut are the video model's own;** nothing was added from another sound model, and the lock and engine stroke under the title are not made.
+Hard cuts. Each take is scaled with Lanczos and centre-cropped to 1920×816, with a fine grain over the whole film. The song lies over the takes' own effects (9 dB under it); when the song stops (1:16 in v4, 1:09.25 in v5) the take rises to 4 dB over its own level for the three lines and the banners. The mix is brought to −14 LUFS with the true peak under −1 dBTP. **All effects and voices in this cut are the video model's own;** nothing was added from another sound model, and the lock and engine stroke under the title are not made.
 
-`--pieces name=take:start:length,...` replaces the piece list (a value ending in `f` is in frames); `--title-seconds`, `--title-black`, `--tail` (the last take's sound running on under the title) and `--sub in:out` set the rest. The default piece list is still the plan as written before the takes came back.
+`--pieces name=take:start:length,...` replaces the piece list (a value ending in `f` is in frames); `--title-seconds`, `--title-black`, `--tail` (the last take's sound running on under the title) and `--sub in:out` set the rest; `--total` is the film's length with the title and `--song-stop` the film time at which the takes come up. The default piece list is still the plan as written before the takes came back.
 
 ## Colour and light
 

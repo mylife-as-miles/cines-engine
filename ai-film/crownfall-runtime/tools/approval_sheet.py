@@ -73,36 +73,37 @@ DONE = {"R03": "Made 12 December on Nano Banana 3 (job 0bec4227) and kept for hi
         "R14": "Made 12 December, relit for night (job be6bafcb). The lamp is lit and the stair top burns, but it came back looking like dusk; graded to night for free. R06 stays for the ward at dawn.",}
 
 # The cut as the edit uses it:
-# (beat, number, name, seconds in the film, key colour, what happens, what is heard of the song)
+# (beat, number, name, seconds in the film as cut in v5, key colour, what happens, what is heard of the song);
+# B2.3, the ward, was removed at the author's request on 13 December
+FILM = 1998 / 24                # cut v5: 83.25 s
 SHOTS = [
-    ("B1", 1, "Cael alone", 5, "red", "Made on its own (G1). God's-eye view, at night: Cael walks alone up the lane between his army's black blocks, rank on rank, his crimson mantle a long red line behind him. Torches along the lane; moonlight on the helmets. An emperor's power.", "The song comes in: “33 hivers sous un ciel de verre”"),
-    ("B1", 2, "The war from above", 6, "green", "Made on its own (G2), with the camera and the surge of your video of two armies closing. A high, steep view drifting forward along the lane: the black blocks and Solforiz's tide under green banners run at each other, meet along its whole length, and break under the arcs and the heavy guns' shells.", "“33 hivers…”, then “Où sont les enfants…”"),
-    ("B1", 3, "Into the war", 4, "earth", "Made on its own (G3), with the camera and cuts of your effects reel. Ground level: close behind three running soldiers, a swing up to arcs of fire crossing the smoke, then a low wide where a heavy gun is struck and bursts and men run on in silhouette against the fire.", "“Où sont les enfants que la couronne a perdus”"),
-    ("B1", 4, "Among them", 6, "earth", "Ground level, moving with Aethelgard's runners, steady: silhouettes crossing close to the lens, men in drifting smoke, explosions lighting the smoke from inside, and through it, enormous, the burning terraces and the Crown.", "“Ce masque sourit mais la porcelaine pleure”"),
-    ("B1", 5, "The last salvo", 7, "fire", "Beyond Cael's open right hand, far up, the Crown; low in the frame, the heavy guns, barrels raised. The hand is the order: held for two seconds, it drops, and the guns fire. Fire blooms inside the ring.", "“Dans l'ombre du roi…”, then the build at 0:24"),
-    ("B1", 6, "The city burns", 5, "fire", "Over Cael's still shoulder, symmetric, at night: the whole capital burning tier on tier up to the Crown, its long green banners burning and falling.", "The build"),
-    ("B1", 7, "The last of them", 5, "green", "Liora, her green stole streaming, brings the last civilians down the great stair to the arch, the boy at her robe, through falling ash.", "The build"),
-    ("B1", 8, "The fall", 6, "sand", "Held extreme wide: the Crown and the upper terraces slide down in fire and dust, the green banners with them. Below, the fighting goes on, small. The night begins to thin.", "The build"),
-    ("B2", 1, "They turn", 6, "sky", "Dawn, a still wide of the wrecked field facing the ruin: a low sun through the smoke, the last tired fighting. A low hum rolls over the plain; blades stop; one by one both armies turn away from the ruin and look up, far past us. The captain turns last.", "The peak: “…born in the cinders and rain”"),
-    ("B2", 2, "The ruined kingdom, then the world", 10, "sky", "Made on its own (G5), with the two camera moves of your third video. Four seconds: a slow push past a torn green banner and soldiers' helmets toward the ruin, its summit gone. Hard cut. Six seconds: the world from orbit at dawn, one vast ship in the foreground and hundreds beyond; the leading ships sink toward the surface, one far ahead of the rest.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
-    ("B2", 3, "The ward", 7, "white", "The arch gives. Liora flashes the lantern's mirror four times at the keel; a pillar of pale light falls from the ship's lens and the falling stones stop above their heads. Her green stole in the pale light.", "“Saurez-vous aimer un miroir fidèle”"),
-    ("B2", 4, "His face", 4, "earth", "Close, in the low sun: pores, dust, the set jaw. Nothing moves but his eyes.", "“…when the both of us fade”"),
-    ("B2", 5, "The shaking hand", 5, "sky", "Extreme close-up, almost still: his open hand hanging at his side, trembling, the bandage soaked near-black. Beyond it, far across the plain: the fleet along the whole horizon.", "The peak, to the drop"),
-    ("B2", 6, "The captain", 2.5, "sky", "Over Cael's shoulder, the captain: “We started this. Let's end this.”", "The song stops"),
-    ("B2", 7, "The closed hand", 2, "sky", "He forces the hand shut. “Raise the banners.”", "No music"),
-    ("B2", 8, "The banners", 6, "red", "Symmetric, down the line, looking away from the ruin toward the fleet: Aethelgard's own bound banners open, enormous blood-red silk, a field of red facing a horizon full of ships. “Vael-bryna!” (Burn the sky!) Not every man takes it up; Cael does not turn.", "No music: the cry, cloth, wind"),
-    ("T", 0, "Title", 3.5, "black", "CROWNFALL: KING OF KINGS.", ""),
+    ("B1", 1, "Cael alone", 120/24, "red", "Made on its own (G1). God's-eye view, at night: Cael walks alone up the lane between his army's black blocks, rank on rank, his crimson mantle a long red line behind him. Torches along the lane; moonlight on the helmets. An emperor's power.", "The song comes in: “33 hivers sous un ciel de verre”"),
+    ("B1", 2, "The war from above", 144/24, "green", "Made on its own (G2), with the camera and the surge of your video of two armies closing. A high, steep view drifting forward along the lane: the black blocks and Solforiz's tide under green banners run at each other, meet along its whole length, and break under the arcs and the heavy guns' shells.", "“33 hivers…”, then “Où sont les enfants…”"),
+    ("B1", 3, "Into the war", 95/24, "earth", "Made on its own (G3), with the camera and cuts of your effects reel. Ground level: close behind three running soldiers, a swing up to arcs of fire crossing the smoke, then a low wide where a heavy gun is struck and bursts and men run on in silhouette against the fire.", "“Où sont les enfants que la couronne a perdus”"),
+    ("B1", 4, "Among them", 143/24, "earth", "Ground level, moving with Aethelgard's runners, steady: silhouettes crossing close to the lens, men in drifting smoke, explosions lighting the smoke from inside, and through it, enormous, the burning terraces and the Crown.", "“Ce masque sourit mais la porcelaine pleure”"),
+    ("B1", 5, "The last salvo", 166/24, "fire", "Beyond Cael's open right hand, far up, the Crown; low in the frame, the heavy guns, barrels raised. The hand is the order: held for two seconds, it drops, and the guns fire. Fire blooms inside the ring.", "“Dans l'ombre du roi…”, then the build at 0:24"),
+    ("B1", 6, "The city burns", 120/24, "fire", "Over Cael's still shoulder, symmetric, at night: the whole capital burning tier on tier up to the Crown, its long green banners burning and falling.", "The build"),
+    ("B1", 7, "The last of them", 120/24, "green", "Liora, her green stole streaming, brings the last civilians down the great stair to the arch, the boy at her robe, through falling ash.", "The build"),
+    ("B1", 8, "The fall", 155/24, "sand", "Held extreme wide: the Crown and the upper terraces slide down in fire and dust, the green banners with them. Below, the fighting goes on, small. The night begins to thin.", "The build"),
+    ("B2", 1, "They turn", 144/24, "sky", "Dawn, a still wide of the wrecked field facing the ruin: a low sun through the smoke, the last tired fighting. A low hum rolls over the plain; blades stop; one by one both armies turn away from the ruin and look up, far past us. The captain turns last.", "The peak: “…born in the cinders and rain”"),
+    ("B2", 2, "The ruined kingdom, then the world", 240/24, "sky", "Made on its own (G5), with the two camera moves of your third video. Four seconds: a slow push past a torn green banner and soldiers' helmets toward the ruin, its summit gone. Hard cut. Six seconds: the world from orbit at dawn, one vast ship in the foreground and hundreds beyond; the leading ships sink toward the surface, one far ahead of the rest.", "“We gave you our marrow…” · “Just to buy one more dawn…”"),
+    ("B2", 4, "His face", 96/24, "earth", "Close, in the low sun: pores, dust, the set jaw. Nothing moves but his eyes.", "“…when the both of us fade”"),
+    ("B2", 5, "The shaking hand", 119/24, "sky", "Extreme close-up, almost still: his open hand hanging at his side, trembling, the bandage soaked near-black. Beyond it, far across the plain: the fleet along the whole horizon.", "The peak, to the drop"),
+    ("B2", 6, "The captain", 58/24, "sky", "Over Cael's shoulder, the captain: “We started this. Let's end this.”", "The song stops"),
+    ("B2", 7, "The closed hand", 41/24, "sky", "He forces the hand shut. “Raise the banners.”", "No music"),
+    ("B2", 8, "The banners", 171/24, "red", "Symmetric, down the line, looking away from the ruin toward the fleet: Aethelgard's own bound banners open, enormous blood-red silk, a field of red facing a horizon full of ships. “Vael-bryna!” (Burn the sky!) Not every man takes it up; Cael does not turn.", "No music: the cry, cloth, wind"),
+    ("T", 0, "Title", 66/24, "black", "CROWNFALL: KING OF KINGS.", ""),
 ]
 
 PAGE = r"""<title>King of Kings approval</title>
-<meta name="claude:search" content="Approval page for a 90-second contest cut of the short film Crownfall: King of Kings, made with HappyWan on Higgsfield for the RUN:TIME hackathon: the contest rules and deadline, what is decided (the green, the song, the captain's line) and what is left to the author (the song and the contest rule, the resolution, the title credit), the cut as a timeline strip with its shot list, the credit cost, and every image and video prompt with references, settings, checks and a copy button. Like a call sheet or a production prompt book.">
+<meta name="claude:search" content="Approval page for an 83-second contest cut of the short film Crownfall: King of Kings, made with HappyWan on Higgsfield for the RUN:TIME hackathon: the contest rules and deadline, what is decided (the green, the song, the captain's line) and what is left to the author (the song and the contest rule, the resolution, the title credit), the cut as a timeline strip with its shot list, the credit cost, and every image and video prompt with references, settings, checks and a copy button. Like a call sheet or a production prompt book.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE an approval package the author reads on a phone under a 22-hour deadline: decide, then go
    IDEA the film's own call sheet: bone on charcoal like its title cards, colour only where the film puts it
-   PICTURE the 90 s cut as a strip at true time scale, each shot in its rationed colour, the three hand frames marked
+   PICTURE the cut as a strip at true time scale, each shot in its rationed colour, the three hand frames marked
    COLOUR bone paper / charcoal ink; the film's slate, amber, ochre, gold, violet, red and the one green in the strip only
    TYPE Cormorant Garamond small capitals, widely spaced (the bible's titles) + Inter for text
    LAYOUT one column: deadline, decisions, strip and shots, cost, then the prompts in order; phone: same order */
@@ -183,17 +184,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <div class="band"><div class="wrap">
 <h1>Crownfall: King of Kings</h1>
-<p class="lede">The RUN:TIME cut, as a musical: 90 seconds. Your song carries six HappyWan generations from the first shot to the captain's line, and stops dead at its own drop at 1:16. The ending plays in its own sound, then a title. All six have run; anything further waits for your go.</p>
+<p class="lede">The RUN:TIME cut, as a musical: 83 seconds. Your song carries six HappyWan generations from the first shot to the captain's line, and stops dead at its own drop at 1:09. The ending plays in its own sound, then a title. All six have run; anything further waits for your go.</p>
 <div class="deadline"><b id="left">Deadline</b><span>13 December 2026, 12:00 UTC (1:00 pm in Lagos)</span></div>
 <ul class="rules">
-<li>One video, 45–90 s, horizontal or square. This one is 90.0 s at 21:9.</li>
+<li>One video, 45–90 s, horizontal or square. This one is 83.25 s at 21:9.</li>
 <li>Higgsfield models only; music, voices and dialogue AI-generated. You have said your song stays.</li>
 <li>A green colour somewhere in the film.</li>
 <li>Posted publicly on X by you, kept public until results; the X link submitted in a Higgsfield contest project.</li>
 </ul>
 
 <h2 class="sec">Now: Monumental Mythological Realism</h2>
-<p class="lede"><b>The film is cut and with you; one retake waits for your go.</b> All six generations ran on 13 December for the quoted 182 credits (balance 361.58). <b>0:11 to 0:15 is now your G3 take,</b> as you asked ("Replace 11s to 15s with it"). I had left it out because it is a near copy of the effects reel, with its soldiers, tracer streaks and craft; that is the risk you are taking with it. <b>0:50 to 1:00:</b> you said it is nothing like the reference you gave, and of the video: "You can see how the ship arrived here... That's how I want it". The retake, G5R, follows your video shot for shot, with this film's ruin and ships in place of the video's building, station and craft; the first ship sweeps in from the left, engines blazing, and away down to the surface, as the video's craft does: 20 credits at 720p, quoted on 13 December at 04:23 UTC. It is the last card below and has not been run. The cry came four seconds late in G6, so the ending is trimmed by a few frames at three cuts and the title is 2.75 s, to keep the army's roar in the picture.</p>
+<p class="lede"><b>The film is cut and with you, now 83 seconds; one retake waits for your go.</b> All six generations ran on 13 December for the quoted 182 credits (balance 361.58). <b>The ward shot is out,</b> as you asked ("Pls remove 1:00 to 1:06"): it ran 1:00 to 1:07, so all of it went. Your song loses its French line there ("Saurez-vous aimer un miroir friné") so it still stops dead on the captain, now at 1:09; that join, at 1:02, is measured, not heard, so please listen to it. <b>0:11 to 0:15 is your G3 take,</b> as you asked ("Replace 11s to 15s with it"). I had left it out because it is a near copy of the effects reel, with its soldiers, tracer streaks and craft; that is the risk you are taking with it. <b>0:50 to 1:00:</b> you said it is nothing like the reference you gave, and of the video: "You can see how the ship arrived here... That's how I want it". The retake, G5R, follows your video shot for shot, with this film's ruin and ships in place of the video's building, station and craft; the first ship sweeps in from the left, engines blazing, and away down to the surface, as the video's craft does: 20 credits at 720p, quoted on 13 December at 04:23 UTC. It is the last card below and has not been run. The cry came four seconds late in G6, so the ending is trimmed by a few frames at three cuts and the title is 2.75 s, to keep the army's roar in the picture.</p>
 <div class="decide">
 <div class="q"><h3>Your notes on the previs, answered</h3>
 <p><b>The fleet came from the burning city.</b> It should not: it now comes down out of the dawn sky and stands far off along the open horizon, opposite the ruin, and both armies turn from the ruin to look at it. <b>Why was his hand raised all through the shot?</b> It had no reason to be. In Beat 1 the hand is now the order: held for two seconds, it drops, and the guns fire. In Beat 2 it hangs at his side and shakes, then closes into a fist. <b>Whose banners?</b> Aethelgard's own, bound in black until the end, then opened in red to face the fleet. The previs itself was not redone.</p></div>
@@ -235,7 +236,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <li><b>Colour means sides:</b> crimson is Aethelgard's and green Solforiz's. Everything else is sandstone, obsidian, earth and a muted sky.</li>
 <li><b>Night, then dawn:</b> the war and the fall at night, lit by moon and fire. The fleet comes at dawn, out of the morning haze, and the ward is a pillar of pale light from the keel, like light into a temple.</li>
 <li><b>Troy burning:</b> Cael is never triumphant. He stands still while Solforiz burns beyond his shoulder.</li>
-<li><b>Your song as the film's voice:</b> it rises under the picture and stops on its own drop at 1:16, the moment the captain speaks.</li>
+<li><b>Your song as the film's voice:</b> it rises under the picture and stops on its own drop at 1:09, the moment the captain speaks.</li>
 <li>No prompt names a film, a director or an artist. The film list stays in the bible.</li>
 </ul>
 
@@ -243,8 +244,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <div class="decide">
 <div class="q"><h3>The green: Solforiz's sacred green</h3>
 <div class="opt"><i style="background:#2A7A50"></i><div><b>Deep and muted, Solforiz only:</b> the long banners down the terraces, which burn and fall with the city. It is also Liora's stole, a stole on every soldier, and the signal flag bound in her arch. Under the pale ward, her stole is the last green standing.</div></div></div>
-<div class="q"><h3>The music: your song, to 1:16</h3>
-<p>The opening verse runs from 0:00 to 0:24. It then cuts straight to the build, on a section boundary and on the beat, and runs through the peak to the song's own drop at 1:16, where it stops. The second verse, the male voice, is left out. I measured the join but couldn't hear it, so please listen to 0:24 in the file I sent.</p></div>
+<div class="q"><h3>The music: your song, to 1:09</h3>
+<p>The opening verse runs from 0:00 to 0:24. It then cuts straight to the build, on a section boundary and on the beat, and runs through the peak to the song's own drop at 1:09, where it stops. The second verse, the male voice, is left out, and so, since the ward shot went, is the French line "Saurez-vous aimer un miroir friné" (a second join at 1:02, from the end of "pain" to the breath before "We'd"). I measured both joins but couldn't hear them, so please listen to 0:24 and 1:02.</p></div>
 <div class="q"><h3>The song: yours, as it is</h3>
 <p>You've said you're good with “L'Échiquier de Sang”, so it isn't remade.</p></div>
 <div class="q"><h3>The captain's line: yours</h3>
@@ -256,15 +257,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <div class="q"><h3>Resolution</h3>
 <p><b>720p, as run:</b> 182 credits for the six, which left 361.58. The retake G5R is quoted at 720p too. The judges watch the picture. <b>480p:</b> about half (not quoted for this plan), your standing rule for takes, but softer on a big screen. 1080p is left out, as your rule says.</p></div>
 <div class="q"><h3>Credit on screen</h3>
-<p>Proposed: "A FILM BY OSITA MILES" under the title and nothing else, because 90 s leaves no room for a crawl.</p></div>
+<p>Proposed: "A FILM BY OSITA MILES" under the title and nothing else, because the film has no room for a crawl.</p></div>
 </div>
 
 <h2 class="sec" id="cut">The cut</h2>
-<div class="strip" id="strip" role="img" aria-label="The 90-second cut: Beat 1 from 0:00 to 0:44 in eight shots, Beat 2 from 0:44 to 1:26.5 in eight shots, title to 1:30. The song runs from the start to 1:16. The three hand frames are underlined."></div>
-<div class="song" aria-hidden="true"><i style="left:0.78%;width:83.53%"></i><b style="left:27.03%"></b></div>
+<div class="strip" id="strip" role="img" aria-label="The 83-second cut: Beat 1 from 0:00 to 0:44 in eight shots, Beat 2 from 0:44 to 1:20.5 in seven shots, title to 1:23. The song runs from the start to 1:09. The three hand frames are underlined."></div>
+<div class="song" aria-hidden="true"><i style="left:0.84%;width:82.20%"></i><b style="left:29.23%"></b><b style="left:74.56%"></b></div>
 <div class="beats" id="beats"></div>
-<div class="ticks"><span style="left:0">0:00</span><span style="left:48.9%">0:44</span><span class="mid" style="left:84.4%">1:16</span><span style="right:0">1:30</span></div>
-<p class="note">The underlined shots are the three hand frames. The thin bar under the strip is your song, from the first salvo to 1:16, with the join marked at 0:24. Each shot is coloured by its key: crimson, earth, Solforiz green, fire, sandstone dust, the muted sky and the pale ward.</p>
+<div class="ticks"><span style="left:0">0:00</span><span style="left:53.2%">0:44</span><span class="mid" style="left:83.2%">1:09</span><span style="right:0">1:23</span></div>
+<p class="note">The underlined shots are the three hand frames. The thin bar under the strip is your song, from the start to 1:09, with its two joins marked at 0:24 and 1:02. B2.3, the ward, is cut, as you asked. Each shot is coloured by its key: crimson, earth, Solforiz green, fire, sandstone dust and the muted sky.</p>
 <div id="shots"></div>
 
 <h2 class="sec">Cost</h2>
@@ -276,7 +277,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 
 <h2 class="sec">After it is made</h2>
 <div class="after"><ol>
-<li>I cut the six takes to the clock above and lay your song under them, with the takes' own effects low beneath it, then the subtitle and the title. I send you the finished 90 s file, checked for length, loudness and the green.</li>
+<li>I cut the six takes to the clock above and lay your song under them, with the takes' own effects low beneath it, then the subtitle and the title. I send you the finished file, checked for length, loudness and the green.</li>
 <li>You post it publicly on X from your account.</li>
 <li>On Higgsfield, you open the RUN:TIME contest, create its project, paste the X link and submit, before 12:00 UTC on 13 December.</li>
 </ol></div>
@@ -286,7 +287,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <script id="data" type="application/json">__DATA__</script>
 <script>
 {
-const {steps: DATA, shots: SHOTS} = JSON.parse(document.getElementById('data').textContent);
+const {steps: DATA, shots: SHOTS, film: FILM} = JSON.parse(document.getElementById('data').textContent);
 const COL = {red:'#791E17', earth:'#68513D', sand:'#8a7b62', fire:'#b4541c', green:'#2A7A50', sky:'#5d6f73', white:'#9aa3a0', black:'#171713'};
 const HAND = new Set(['B1-5','B2-5','B2-7']);
 function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
@@ -304,7 +305,7 @@ const fmt = s => { const r = Math.round(s * 10) / 10, m = Math.floor(r / 60), x 
   return m + ':' + (x % 1 ? x.toFixed(1).padStart(4, '0') : String(x).padStart(2, '0')); };
 SHOTS.forEach(([b, n, name, d, col, what, heard]) => {
   const s = el('div', 'seg' + (HAND.has(b + '-' + n) ? ' hand' : ''));
-  s.style.width = (d / 90 * 100) + '%'; s.style.background = COL[col];
+  s.style.width = (d / FILM * 100) + '%'; s.style.background = COL[col];
   s.appendChild(el('span', null, b === 'T' ? 'T' : String(n))); strip.appendChild(s);
   const row = el('div', 'shot');
   row.appendChild(el('div', 'tc', fmt(t)));
@@ -315,9 +316,10 @@ SHOTS.forEach(([b, n, name, d, col, what, heard]) => {
   t += d;
 });
 const beats = document.getElementById('beats');
-[['G1','Beat 1 · the war, at night',44],['G5','Beat 2 · the fleet, at dawn',42.5],['','Title',3.5]].forEach(([c,l,d]) => {
+const SUM = {}; SHOTS.forEach(([b, , , d]) => { SUM[b] = (SUM[b] || 0) + d; });
+[['G1','Beat 1 · the war, at night',SUM.B1],['G5','Beat 2 · the fleet, at dawn',SUM.B2],['','Title',SUM.T]].forEach(([c,l,d]) => {
   const a = el(c ? 'a' : 'span', null, l); if (c) a.href = '#' + c;
-  a.style.width = (d / 90 * 100) + '%'; beats.appendChild(a);
+  a.style.width = (d / FILM * 100) + '%'; beats.appendChild(a);
 });
 const cost = document.querySelector('#cost tbody'); let total = 0;
 DATA.forEach(p => { const r = el('tr'); r.appendChild(el('td', null, p.code)); r.appendChild(el('td', null, p.title));
@@ -393,8 +395,8 @@ def main():
         if code in DONE:
             pkg["made"] = DONE[code]
         data.append(pkg)
-    blob = json.dumps({"steps": data, "shots": SHOTS}, ensure_ascii=False).replace("</", "<\\/")
-    assert sum(s[3] for s in SHOTS) == 90, sum(s[3] for s in SHOTS)
+    blob = json.dumps({"steps": data, "shots": SHOTS, "film": FILM}, ensure_ascii=False).replace("</", "<\\/")
+    assert abs(sum(s[3] for s in SHOTS) - FILM) < 1e-6, sum(s[3] for s in SHOTS)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(PAGE.replace("__DATA__", blob))
     for p in data:
