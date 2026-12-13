@@ -18,3 +18,5 @@ Settled with the author. Started 2026-12-13. Sources: the author's *One More Chr
 | StillsLab | Look at *Paperman* and *Flow* there (the author, 13 December). |
 | Palettes | The PDF's colour script. Exterior, isolation and pursuit: Night #16283F, Blue #435A76, Snow shade #8BA1B9, Snow #E1E7EC, Police red #C64B58. Interior, danger and belonging: Wood #472A26, Shadow #875039, Cookie #B77745, Amber #F2CB8A, Ribbon #A72E3E. |
 | Story | The PDF's seven scenes and fifteen-shot edit map (00:30–01:35), held as written. |
+| Reference sheets (the author, 13 December) | All twelve on GPT Image 2.6 at high, 2k, 16:9, one candidate, 2 credits each (`prompts/refs/RUN.md`). |
+| Model for the new footage (the author, 13 December, about 05:47 UTC) | HappyWan (`happy_wan`) on Higgsfield, one 45 s take holding two beats: WANTED (scenes 01–04) and A PLACE AT THE TABLE (scenes 05–07). The 65 s of screenplay are told in 45 s. Package: `prompts/H01_wanted-and-welcomed.md`; it replaces the CapCut takes `K01`–`K03`. Footage made this way does not meet the competition's "Made in CapCut Video Studio" / "Seedance 2.5 4K" rule. |
