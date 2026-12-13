@@ -986,7 +986,8 @@ TAKES = {
         "34.8 s, fists raised from 33.5 s. No music in the take. Short of the prompt: the fleet on the horizon "
         "is a row of small dark shapes that can read as a tree line; the pale soldiers wear face masks. "
         "Because the cry came late, the ending is trimmed at shot boundaries to hold the roar in picture "
-        "(see the edit note in `design/CUT.md`)."],
+        "(see the edit note in `design/CUT.md`).",
+        "Free edit (13 December): from film 1:04 a light, far-off fleet in the sky of the shaking hand, the captain, the closed hand and the banners, on the author's \"the sky supposed to be filled with the ships\" and \"go lighter and farther off\". tools/g6_sky_fleet/, out/takes/G/G6_t1_ships.mp4, in cut v7."],
 }
 
 
