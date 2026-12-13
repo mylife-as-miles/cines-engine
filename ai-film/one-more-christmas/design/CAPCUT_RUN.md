@@ -4,6 +4,9 @@
 
 Everything here is free to read; every generation is yours, in your CapCut.
 
+
+**Update, 13 December about 06:10 UTC:** the author chose a two-beat version, 45 s in all: `prompts/K04_wanted.md` (26 s) and `prompts/K05_a-place-at-the-table.md` (19 s). It replaces takes `K01`–`K03` below. Step 0, the drafts-then-finals order and the edit (trailer → take 4 → take 5 → black) are unchanged.
+
 ## The timetable (about 2 h 50 min from 05:05 UTC)
 
 | By (UTC) | Step |
