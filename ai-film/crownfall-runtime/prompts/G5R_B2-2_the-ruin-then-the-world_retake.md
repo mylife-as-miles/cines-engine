@@ -5,10 +5,11 @@ A retake of G5, because the author said of the first take: "50s to 1:00 is nothi
 Built by `tools/build_shot_prompts.py`; edit the script, not this file.
 
 Readings of mine, for the author to overrule:
-- **"Like the reference" is read as its framing, camera and action, not its designs.** The ruin is seen from low, looking up through dark foreground, towering into cloud, as the video's building is. In orbit, one colossal ship hangs where the video has its station; a burst of fire, and a ship drops away and falls to the surface, engine burning, as the video's craft does.
+- **"Like the reference" is read as its framing, camera and action, not its designs.** The ruin is seen from low, looking up through dark foreground, towering into cloud, as the video's building is. In orbit, a ship of the fleet hangs still where the video has its station.
+- **The ship arrives as the video's craft does** (the author, of the video: "You can see how the ship arrived here... That's how I want it"): the first ship sweeps in from the left edge of the frame, close and enormous, engines blazing, passes the hanging ship and flies away down to the surface, shrinking to a spark.
 - **The video's own designs are still forbidden** (its trees, building, wheel-shaped station and craft): they are another artist's work. If the take copies them anyway, as G3 copied its reel, I will say so.
-- **No swarm.** The first take showed hundreds of ships. This one shows six great ships and the one that falls, because the video shows one station and one craft.
-- **One engine burns orange** on the falling ship, as in the video. The first prompt forbade engines.
+- **No swarm.** The first take showed hundreds of ships. This one shows two, the one that hangs and the one that arrives, because the video shows one station and one craft.
+- **Engines burn orange** on the arriving ship, as in the video. The first prompt forbade engines.
 - **No soldiers' helmets in the first shot.** The foreground is torn banners and broken columns.
 - **"Inverted" is still read as turned upright,** not played backwards; 3.05–6.0 s of the upload.
 - The video is another artist's work. The prompt takes its camera and motion only; the copy given to the model stays out of the repository and off the page.
@@ -23,10 +24,10 @@ Readings of mine, for the author to overrule:
 
 - **Model:** Higgsfield `happy_wan` (Happy Wan), mode `generate`, with the video as `video_references` and the 2 pictures as `image_references`, in this order.
 - **Format:** 10 s, 21:9, 720p (recommended) or 480p: the author's choice. Never 1080p.
-- **Cost:** quoted by Higgsfield on 13 December 2026 at 04:19 UTC with this exact prompt and these references: 20 credits at 720p (`quote:WucQVUHQjqfnPuxPuXQWMA`). 480p was not quoted; it has been half.
+- **Cost:** quoted by Higgsfield on 13 December 2026 at 04:23 UTC with this exact prompt and these references: 20 credits at 720p (`quote:5ngbm6FPxgEI77TTDxzGLg`). 480p was not quoted; it has been half.
 - **Sound:** `generate_audio` on, for effects only. No voices and no music; the song is laid in the edit.
 - **Candidates:** one.
-- **Prompt length:** 8,821 characters (the limit set for this cut is 15,000).
+- **Prompt length:** 9,197 characters (the limit set for this cut is 15,000).
 - **In the edit:** Film 0:50–1:00, whole, in place of G5's first take.
 
 ## The prompt
@@ -44,7 +45,7 @@ Reference-to-video · 10 s · the 2 shots of @Video 1, one hard cut at 4.0 s · 
 
 ## SCENE INTENT
 
-Dawn after the fall of the Crown. First, what the war has left: the ruined kingdom, towering and still smoking, seen from low among the wreck of its banners. Then the world seen from orbit, and what is arriving: one colossal ship hanging over it, and a ship dropping away from it, engine burning, down toward the surface where the kingdom was.
+Dawn after the fall of the Crown. First, what the war has left: the ruined kingdom, towering and still smoking, seen from low among the wreck of its banners. Then the world seen from orbit, and what is arriving: a ship of the fleet already hanging over it, and THE FIRST SHIP sweeping in past us, engines burning, and away down toward the surface where the kingdom was.
 
 ---
 
@@ -53,9 +54,9 @@ Dawn after the fall of the Crown. First, what the war has left: the ruined kingd
 **Character identity** — No person is seen. THE FIRST SHIP and every ship of the fleet as @Image 2 in design: a colossal hull like a stepped temple turned upside down, dark weathered stone, ringed by three hoops of polished silver, a round clear lens in its keel.
 **Wardrobe override** — None: no person is in either shot.
 
-**Location / environment continuity** — @Video 1 gives the framing, the camera and the action of both shots; follow them closely, at its pace slowed to fill the times stated (@Video 1 runs 3 s; this sequence runs 10 s). Put this film's world where @Video 1 has its own: where it has dark trees close to the lens, here are torn green banners on leaning poles and broken columns; where it has a vast building high in cloud, here is THE RUIN; where it has a station in orbit, here is THE FIRST SHIP; where a small craft leaves the station and falls toward the planet, here a ship of the fleet does. Take none of @Video 1's designs: not its trees, snow, mountain or building, its wheel-shaped station or its craft, and no text or mark in it. @Image 1 gives the city's geometry only, as it stood before it fell: never its framing, its light or its whole summit. @Image 2 gives a ship's design only, never its place. THE RUIN: the mountain of stepped sandstone terraces of @Image 1, broken: the summit gone, the great dark ring fallen, the upper terraces slid away into rubble, smoke rising where the Crown stood. THE WORLD, from orbit: a pale, dust-coloured world of plains and bare mountains under thin cloud, with one thread of smoke where the kingdom was.
+**Location / environment continuity** — @Video 1 gives the framing, the camera and the action of both shots; follow them closely, at its pace slowed to fill the times stated (@Video 1 runs 3 s; this sequence runs 10 s). Put this film's world where @Video 1 has its own: where it has dark trees close to the lens, here are torn green banners on leaning poles and broken columns; where it has a vast building high in cloud, here is THE RUIN; where it has a station in orbit, here a ship of the fleet hangs still; where its craft sweeps in from the left edge of the frame, engines blazing, passes the station and flies away down toward the planet, here THE FIRST SHIP does exactly that. Take none of @Video 1's designs: not its trees, snow, mountain or building, its wheel-shaped station or its craft, and no text or mark in it. @Image 1 gives the city's geometry only, as it stood before it fell: never its framing, its light or its whole summit. @Image 2 gives a ship's design only, never its place. THE RUIN: the mountain of stepped sandstone terraces of @Image 1, broken: the summit gone, the great dark ring fallen, the upper terraces slid away into rubble, smoke rising where the Crown stood. THE WORLD, from orbit: a pale, dust-coloured world of plains and bare mountains under thin cloud, with one thread of smoke where the kingdom was.
 
-**Props and temporal state** — Dawn: the first sun at the world's edge. The ship that drops away burns one engine, orange; nothing else on any ship glows.
+**Props and temporal state** — Dawn: the first sun at the world's edge. THE FIRST SHIP's engines burn orange at its stern as it arrives; nothing else on any ship glows.
 
 ---
 
@@ -81,7 +82,7 @@ No one speaks.
 
 ## AUDIO DESIGN
 
-No music. Wind in torn cloth and stone settling far off; then, at the cut, near silence, one deep engine burst as the ship drops away, and a low hum.
+No music. Wind in torn cloth and stone settling far off; then, at the cut, near silence; the roar of engines sweeping past from left to right and falling away; a low hum.
 
 ---
 
@@ -105,10 +106,10 @@ Dawn, from low to the ground, looking up: dark torn banners and broken columns c
 ### SHOT 2 — THE WORLD, AND WHAT COMES
 **[TIME]** 4.0–10.0 s
 **[CAM]** The second shot of @Video 1: from orbit, 50 mm, almost still; the world's lit edge a bright arc from the lower left up to the right, the small white sun at the right.
-**[BLOCK]** As @Video 1 frames it: the world fills the lower frame, night still on most of its face, a thin bright line of air along its edge, one thread of smoke at the dawn line where the kingdom was. THE FIRST SHIP hangs large at the centre left, where @Video 1 has its station, seen from the side and a little above. Far beyond it, small and pale, five more ships of the same design hang still.
-**[ACT]** 4.0–5.0 s: stillness. 5.0–5.5 s: a burst of orange fire at the first ship's flank, as in @Video 1: a ship of the fleet drops away from it. 5.5–10.0 s: that ship falls toward the world along a long curve, its one engine burning orange, shrinking to a spark above the thread of smoke; the first ship does not move.
+**[BLOCK]** As @Video 1 frames it: the world fills the lower frame, night still on most of its face, a thin bright line of air along its edge, one thread of smoke at the dawn line where the kingdom was. A ship of the fleet hangs still, large, at the centre left, where @Video 1 has its station, seen from the side and a little above. No other ship until THE FIRST SHIP arrives.
+**[ACT]** The arrival of @Video 1's craft, at this pace. 4.0–4.8 s: stillness. 4.8–5.6 s: THE FIRST SHIP sweeps in from the left edge of the frame, close to us and enormous, blurred with speed, its engines blazing orange. 5.6–6.6 s: it passes beyond the hanging ship and turns down toward the world. 6.6–10.0 s: it flies away from us toward the world's bright edge, shrinking fast to a small orange spark above the thread of smoke; the hanging ship does not move.
 **[DIALOGUE] / V.O.** none
-**[SFX]** Near silence; the engine burst, deep and far; a low hum.
+**[SFX]** Near silence; the engines' roar sweeping past and falling away; a low hum.
 **[STATE OUT]** A spark falling on the world.
 
 ---
@@ -127,7 +128,7 @@ What one king destroyed in a night is a thread of smoke on a world; what answers
 
 ## PHYSICS LOCKS
 
-The ships are as heavy as mountains; the first ship hangs still. The falling ship keeps its size against the world as it shrinks with distance; its engine is one steady orange flame, never a beam. The world is a real sphere seen from orbit: a thin band of air at its edge, cloud and land below; no borders, no city lights. Smoke rises slowly.
+The ships are as heavy as mountains; the hanging ship does not move. THE FIRST SHIP crosses the frame fast because it passes close to us, then shrinks steadily with distance; its engines are steady orange flame, never a beam. The world is a real sphere seen from orbit: a thin band of air at its edge, cloud and land below; no borders, no city lights. Smoke rises slowly.
 
 ---
 
@@ -147,7 +148,7 @@ No speech, no words, no music.
 **[NEGATIVE]**
 - None of @Video 1's designs: no trees, no snow, no wheel-shaped station, none of its craft; no text or mark from it.
 - No copy of @Image 1's framing or light; no ship over the ruin in shot 1; no person in either shot.
-- No swarm of ships: six great ships in all, and the one that falls.
+- No swarm of ships: two ships only, the one that hangs still and the one that arrives.
 - No violet, no coloured beam, no lasers, no city lights on the world.
 - No camera shake, no slow motion, no text or logos, no music, no words.
 - No morphing.
@@ -159,7 +160,7 @@ No speech, no words, no music.
 1. The framing, camera and action of @Video 1's two shots, with one hard cut at 4.0 s.
 2. This film's ruin and ships in place of the video's building, station and craft.
 3. Scale: the ruin towering over the lens; the world vast; the ship colossal.
-4. The burst of fire and the ship falling to the surface.
+4. The arrival: the ship sweeping in from the left, engines blazing, and away down to the surface.
 5. Colour and light: dawn.
 6. Sound.
 
@@ -174,9 +175,9 @@ Grief, then dread: the kingdom is a thread of smoke, and something is already co
 
 - **Shot 1 (0–4 s), the ruined kingdom:** from low, looking up; dark torn banners and broken columns close to the lens, sliding past; the ruin towering beyond, its broken summit in bright smoke and cloud.
 - **Hard cut at 4.0 s.**
-- **Shot 2 (4–10 s), the world:** the bright arc of the world's edge, the small sun at the right; the first ship large at centre left; a burst of fire at about 5 s; one ship falls to the surface, its engine burning, shrinking to a spark.
+- **Shot 2 (4–10 s), the world:** the bright arc of the world's edge, the small sun at the right; a ship hanging still at centre left; at about 5 s the first ship sweeps in from the left, engines blazing, passes it and flies away down to the surface, shrinking to a spark.
 - **This film's designs,** not the video's: no trees, no wheel-shaped station; no handle, mark or text.
-- **No swarm of ships.** No person in either shot.
+- **Two ships only.** No person in either shot.
 - **Sound:** effects only; no voices, no music.
 
 ## Take log
