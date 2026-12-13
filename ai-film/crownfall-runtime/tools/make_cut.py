@@ -97,6 +97,7 @@ def main():
     ap = argparse.ArgumentParser()
     for g in ("g1", "g2", "g3", "g4", "g5", "g6"):
         ap.add_argument(f"--{g}", required=True, help=f"the take of {g.upper()}")
+    ap.add_argument("--tx", help="an added take (v12: the fleet coming down), used as take 'tx' in --pieces")
     ap.add_argument("--start", action="append", default=[], metavar="PIECE=SECONDS",
                     help="where a piece begins in its take, e.g. g6b=6.04 (pieces: " +
                          ", ".join(p[0] for p in PIECES) + ")")
@@ -132,7 +133,8 @@ def main():
         for item in a.pieces.split(","):
             name, rest = item.split("=")
             take, st, secs = rest.split(":")
-            assert take in ("g1", "g2", "g3", "g4", "g5", "g6"), f"no take called {take}"
+            assert take in ("g1", "g2", "g3", "g4", "g5", "g6", "tx"), f"no take called {take}"
+            assert take != "tx" or a.tx, "piece uses take tx but --tx was not given"
             pieces.append((name, take, val(st), val(secs)))
     film_s = sum(p[3] for p in pieces)
     assert abs(film_s + a.title_seconds - a.total) < 1e-6, \
