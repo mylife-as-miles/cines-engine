@@ -135,4 +135,10 @@ The world breaks into a drawing and the drawing breaks back into the world, and 
 
 ## Take log
 
-- t1:
+- t1 (14 Dec, made by the author in Weave; received 04:40 UTC): 854×480, 24 fps, 289 frames, 12.04 s, sound on. Hard cuts at 2.83, 5.92 and 8.71 s (asked 3, 6, 9), no dissolve or morph at any of them; one hold-and-burst jump inside cut 3 at 7.62 s.
+  - Cut 1, live eye: right eye in close-up, rust stone at frame right, eye up and to the right. As asked.
+  - Cut 2, ink: opens on the same eye drawn in ink, at almost the same place and size (centre about 0.46, 0.46 of the frame against 0.48, 0.50 live), then opens out to the drawn push, man at lower left, stone upper right, slope one stroke. The eye is fine pen hatching rather than a few brush strokes; the paper is off-white (mean 232) with a little grey. Not photographic. The ink pass forces black and white.
+  - Cut 3, ink: the white stone in a black ring tips back over him and falls away left, dry-brush splatter on the slope stroke. As asked.
+  - Cut 4, live: rust boulder on the ash slope under an overcast sky, rolling left out of frame, dust trailing up the slope. It enters already rolling at frame centre rather than striking where the drawn stone left (the drawn stone leaves at frame left). The boulder reads smooth at 480p; to be judged against R01 at 1080p.
+  - Sound: a quiet guide track, loudest at the fall and roll (−15 to −23 dB RMS against −34 to −39 on the eye); replaced here as planned.
+  - Verdict: both changes of medium work as written; the beats go ahead unchanged.
