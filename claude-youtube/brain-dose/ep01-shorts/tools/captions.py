@@ -63,8 +63,17 @@ SHORTS = {
     'short02': {'clean': ['short02_clean.mp4'], 'out': ['short02.mp4']},
     'short03': {'clean': ['short03_clean.mp4', 'short03_alt_score_clean.mp4'], 'out': ['short03.mp4', 'short03_alt_score.mp4']},
     # short04 opts in to clear_at_cuts: a chunk whose words have all been spoken by a picture cut (design/cues.json "cuts")
-    # clears on that cut instead of holding into the next shot, whose placement the director planned without it
-    'short04': {'clean': ['short04_clean.mp4'], 'out': ['short04.mp4'], 'clear_at_cuts': True},
+    # clears on that cut instead of holding into the next shot, whose placement the director planned without it.
+    # extra_segments: Captions' placement fixes, in captions.json's own shape (word anchors 'from'/'to', resolved here as
+    # tools/retime.js does). One applies only while captions.json has no segment overlapping it, so it steps aside as soon
+    # as the director's plan covers that span (requested in short04/design/REQUESTS.md).
+    'short04': {'clean': ['short04_clean.mp4'], 'out': ['short04.mp4'], 'clear_at_cuts': True,
+                'extra_segments': [
+                    {'from': 'S4_8.conducted-0.05', 'to': 'S4_8.studies-0.02', 'band': 'lower', 'x': 630,
+                     'why': "shot SETUP, the pan down (f880-f895): the participant rises through the band and her face "
+                            "passes y 1260-1350 at x 230-305 on f892-f893, under 'conducted' at the default x 505; centred "
+                            "on x 630 the chunk's ink spans x 316-942 (solid letters x 332-926), right of her face and "
+                            "inside x 950; 'studies' returns to x 505 when the pan has landed"}]},
 }
 DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart']
@@ -95,6 +104,10 @@ def load(short):
     cfg = json.load(open(P(short, 'design', 'captions.json')))
     cues = json.load(open(P(short, 'design', 'cues.json')))
     frames = int(cues['frames'])
+    for s in SHORTS.get(short, {}).get('extra_segments', []):              # opt-in placement fixes (short04)
+        s = dict(s, t0=anchor(words, s['from']), t1=anchor(words, s['to']))
+        if not any(o['t0'] < s['t1'] and s['t0'] < o['t1'] for o in cfg.get('segments', [])):
+            cfg['segments'] = sorted(cfg.get('segments', []) + [s], key=lambda o: o['t0'])
     keys = {key(w): i for i, w in enumerate(words)}
     for k in list(cfg.get('display', {})) + cfg.get('break_after', []) + cfg.get('join_after', []):
         if k not in keys: sys.exit(f'{short}/design/captions.json names {k!r}, which is not a word in words.json')
@@ -105,6 +118,17 @@ def load(short):
         seg = segment(cfg, w['t0'])
         w['band'] = seg.get('band', cfg.get('default', 'lower')); w['seg'] = seg
     return words, cfg, frames
+
+
+def anchor(words, spec):
+    """A word anchor LINE.word[#nth][.end][+/-s] -> seconds, exactly as short04/tools/retime.js resolves captions.json's."""
+    m = re.match(r'^([A-Za-z0-9_]+)\.([^.#+\s]+?)(?:#(\d+))?(\.end)?([+-]\d*\.?\d+)?$', spec)
+    if not m: sys.exit(f'bad word anchor {spec!r}')
+    norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    hits = [w for w in words if w['line'] == m[1] and norm(w['w']) == norm(m[2])]
+    if len(hits) < int(m[3] or 1): sys.exit(f'word anchor {spec!r}: no such word')
+    w = hits[int(m[3] or 1) - 1]
+    return round((w['t1'] if m[4] else w['t0']) + float(m[5] or 0), 3)
 
 
 NOSEG = {}
