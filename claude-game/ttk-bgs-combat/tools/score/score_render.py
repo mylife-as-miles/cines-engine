@@ -32,7 +32,7 @@ import soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import score_dsp as D                                                    # noqa: E402
 
-SCRATCH = '/tmp/claude-0/-home-user/95fff3c4-43c8-5b0b-9d7b-75c96eb3ae8e/scratchpad/score'
+SCRATCH = os.environ.get('SCORE_SCRATCH', '/tmp/claude-0/-home-user/95fff3c4-43c8-5b0b-9d7b-75c96eb3ae8e/scratchpad/score')
 DEFAULT_BANK = os.path.join(os.environ.get('SCORE_BANK', os.path.join(SCRATCH, 'bank')), 'bank.json')
 SR = D.SR
 

@@ -47,8 +47,8 @@ Eb grinds against his D.
 
 | Cue | Key | Why |
 | --- | --- | --- |
-| Intro: BGS cards | D Dorian (B natural) | bright, clever, a little cheeky |
-| Intro: rival cards | D Phrygian (Eb over a D pedal) | the challenger's semitone |
+| Intro: the player's entrance | D Dorian (B natural), D major on the card | bright; the same music for every pairing, so no fighter's own motif |
+| Intro: the opponent's entrance | D Phrygian (Eb over a D pedal), D minor on the card | the answer: the challenger's semitone |
 | Intro: VERSUS / ROUND / FIGHT | Bb (VI) - A (V) - **D** | the epic VI-V-i cadence, FIGHT lands on the home note |
 | Stage theme (loop) | D minor (Dorian in the lecture bars) | home; the cadences stay inside it so it loops |
 | Tome of Oblivion | D minor, heavy | a gavel of a book: the home key at its darkest |
@@ -62,10 +62,14 @@ Everything shares D so that any cue can hand back to the stage theme without a c
 
 ## The arc
 
-1. **Intro (8.17 s + a tail)**: the lecture under BGS's gold card (light, so his spoken line sits on top), a page-turn
-   flourish under REQUIRED READING, the rival's motif under his cards, both motifs against each other at the
-   face-off, a lift (timpani roll, cymbal swell, string tremolo, a riser) into VERSUS, a hit on VERSUS and its pulse,
-   a hit on ROUND with a dominant held under a snare roll, the big button on FIGHT. A hit on every cut.
+1. **Intro (20.77 s + a tail; re-scored 14 Dec for the two entrances)**: twelve beats for the player and twelve for
+   the opponent, each an arrival (a hit, then tension: a pulse and a low line that climbs to the insert), an insert on
+   the dominant with an accent on the detail, a hero shot (the big hit and a three-note call that lands on the
+   gesture) and a card (the boom, the name's hit a beat later, a tail that hands over); the opponent's is the same
+   idea answered in D Phrygian, lower and darker. Then the two leading notes against each other at the face-off, the
+   exchange (a question, a reply, the climb for the demonstration, one dry hit on the drop and silence for the
+   punchline), a one-beat lift into VERSUS, a hit on VERSUS and its pulse, a hit on ROUND with a dominant held under
+   a snare roll, the big button on FIGHT. A hit on every cut.
 2. **The round**: the stage theme, 32 bars (59.73 s) at the same tempo in D minor, energetic but kept out of the
    voice's band: drums and a low string ostinato carry it; melody comes in short phrases with gaps.
 3. **Ultimates**: each replaces the stage theme for its length, rises into its impact frame and releases with it.
@@ -77,7 +81,7 @@ Everything shares D so that any cue can hand back to the stage theme without a c
 
 | Cue | Length | Starts | Shape |
 | --- | --- | --- | --- |
-| `intro` | about 10.5 s | the intro's first frame (or `play(frame)`, e.g. the versus card on a rematch) | above |
+| `intro` | 24.2 s | the intro's first frame (or `play(frame)`, e.g. the versus card on a rematch) | above |
 | `fight` | about 3 s | a skipped intro (or no intro): the round-start button | one tutti hit on D and its ring |
 | `loop` | 59.733 s, 2,867,200 samples | 1.5 beats after the FIGHT hit, from 0.5 beat before its end (its own pickup) | groove and lecture / heroic / rival / tutti, 8 bars each |
 | `tome-of-oblivion` | to frame 222 + a tail | the cinema's frame 0 | low summons, the orbit in horns over Bb, the fall (rolls and swell), D minor tutti on 173, ring |

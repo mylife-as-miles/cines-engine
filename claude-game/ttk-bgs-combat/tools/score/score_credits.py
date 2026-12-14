@@ -8,7 +8,7 @@ import argparse, glob, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SCRATCH = '/tmp/claude-0/-home-user/95fff3c4-43c8-5b0b-9d7b-75c96eb3ae8e/scratchpad/score'
+SCRATCH = os.environ.get('SCORE_SCRATCH', '/tmp/claude-0/-home-user/95fff3c4-43c8-5b0b-9d7b-75c96eb3ae8e/scratchpad/score')
 RIG = os.environ.get('TTK_RIG', '/home/user/project-TTK/abuja-blockout/character-lab/arsenal-rig')
 
 PACKAGES = [

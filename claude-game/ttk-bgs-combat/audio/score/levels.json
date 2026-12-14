@@ -1,256 +1,448 @@
 {
  "intro": {
-  "tuning_first_cents": -1.0,
-  "tune_correction_cents": 0.0,
-  "tuning_raw_cents": -1.0,
-  "seconds": 11.5667,
-  "samples": 555202,
-  "lufs": -16.03,
+  "tuning_first_cents": -3.0,
+  "tune_correction_cents": 1.5,
+  "tuning_raw_cents": 2.0,
+  "seconds": 24.1667,
+  "samples": 1160002,
+  "lufs": -16.08,
   "true_peak_db": -1.54,
-  "tuning_cents": -1.0,
-  "render_s": 22.2,
+  "tuning_cents": 2.0,
+  "render_s": 25.0,
   "beats": [
    [
     0.0,
-    -15.5
-   ],
-   [
-    0.233,
-    -15.9
-   ],
-   [
-    0.467,
-    -20.7
-   ],
-   [
-    0.7,
-    -21.9
-   ],
-   [
-    0.933,
-    -17.3
-   ],
-   [
-    1.167,
     -18.1
    ],
    [
+    0.233,
+    -18.8
+   ],
+   [
+    0.467,
+    -25.1
+   ],
+   [
+    0.7,
+    -25.5
+   ],
+   [
+    0.933,
+    -22.7
+   ],
+   [
+    1.167,
+    -24.1
+   ],
+   [
     1.4,
-    -22.2
+    -22.8
    ],
    [
     1.633,
-    -23.9
+    -23.3
    ],
    [
     1.867,
-    -17.1
+    -18.3
    ],
    [
     2.1,
-    -17.3
+    -19.8
    ],
    [
     2.333,
-    -15.2
-   ],
-   [
-    2.567,
-    -15.6
-   ],
-   [
-    2.8,
-    -15.2
-   ],
-   [
-    3.033,
-    -15.1
-   ],
-   [
-    3.267,
-    -18.4
-   ],
-   [
-    3.5,
-    -19.0
-   ],
-   [
-    3.733,
-    -15.0
-   ],
-   [
-    3.967,
-    -14.7
-   ],
-   [
-    4.2,
-    -16.1
-   ],
-   [
-    4.433,
-    -16.9
-   ],
-   [
-    4.667,
-    -15.1
-   ],
-   [
-    4.9,
-    -16.0
-   ],
-   [
-    5.133,
-    -15.5
-   ],
-   [
-    5.367,
-    -16.8
-   ],
-   [
-    5.6,
-    -13.2
-   ],
-   [
-    5.833,
-    -12.3
-   ],
-   [
-    6.067,
-    -14.4
-   ],
-   [
-    6.3,
-    -16.1
-   ],
-   [
-    6.533,
-    -13.3
-   ],
-   [
-    6.767,
-    -12.8
-   ],
-   [
-    7.0,
-    -17.0
-   ],
-   [
-    7.233,
-    -20.4
-   ],
-   [
-    7.467,
-    -12.4
-   ],
-   [
-    7.7,
-    -11.3
-   ],
-   [
-    7.933,
-    -14.9
-   ],
-   [
-    8.167,
-    -17.8
-   ],
-   [
-    8.4,
     -21.2
    ],
    [
+    2.567,
+    -21.7
+   ],
+   [
+    2.8,
+    -13.6
+   ],
+   [
+    3.033,
+    -12.6
+   ],
+   [
+    3.267,
+    -13.2
+   ],
+   [
+    3.5,
+    -13.3
+   ],
+   [
+    3.733,
+    -17.2
+   ],
+   [
+    3.967,
+    -20.4
+   ],
+   [
+    4.2,
+    -12.9
+   ],
+   [
+    4.433,
+    -11.8
+   ],
+   [
+    4.667,
+    -14.4
+   ],
+   [
+    4.9,
+    -16.4
+   ],
+   [
+    5.133,
+    -22.6
+   ],
+   [
+    5.367,
+    -28.0
+   ],
+   [
+    5.6,
+    -17.3
+   ],
+   [
+    5.833,
+    -17.7
+   ],
+   [
+    6.067,
+    -22.1
+   ],
+   [
+    6.3,
+    -24.3
+   ],
+   [
+    6.533,
+    -16.8
+   ],
+   [
+    6.767,
+    -17.0
+   ],
+   [
+    7.0,
+    -20.4
+   ],
+   [
+    7.233,
+    -21.1
+   ],
+   [
+    7.467,
+    -15.8
+   ],
+   [
+    7.7,
+    -16.2
+   ],
+   [
+    7.933,
+    -19.9
+   ],
+   [
+    8.167,
+    -21.0
+   ],
+   [
+    8.4,
+    -13.8
+   ],
+   [
     8.633,
-    -23.5
+    -12.7
    ],
    [
     8.867,
-    -24.8
+    -13.3
    ],
    [
     9.1,
-    -26.0
+    -13.1
    ],
    [
     9.333,
-    -27.4
+    -16.8
    ],
    [
     9.567,
-    -28.9
+    -21.5
    ],
    [
     9.8,
-    -30.2
+    -13.3
    ],
    [
     10.033,
-    -31.3
+    -12.4
    ],
    [
     10.267,
-    -35.4
+    -15.6
    ],
    [
     10.5,
-    -42.6
+    -18.0
    ],
    [
     10.733,
-    -49.5
+    -23.0
    ],
    [
     10.967,
-    -56.4
+    -26.7
    ],
    [
     11.2,
-    -62.9
+    -15.0
+   ],
+   [
+    11.433,
+    -14.8
+   ],
+   [
+    11.667,
+    -13.8
+   ],
+   [
+    11.9,
+    -15.4
+   ],
+   [
+    12.133,
+    -15.8
+   ],
+   [
+    12.367,
+    -16.4
+   ],
+   [
+    12.6,
+    -21.6
+   ],
+   [
+    12.833,
+    -23.3
+   ],
+   [
+    13.067,
+    -25.1
+   ],
+   [
+    13.3,
+    -26.3
+   ],
+   [
+    13.533,
+    -27.8
+   ],
+   [
+    13.767,
+    -16.9
+   ],
+   [
+    14.0,
+    -17.0
+   ],
+   [
+    14.233,
+    -21.2
+   ],
+   [
+    14.467,
+    -23.1
+   ],
+   [
+    14.7,
+    -23.4
+   ],
+   [
+    14.933,
+    -23.9
+   ],
+   [
+    15.167,
+    -26.5
+   ],
+   [
+    15.4,
+    -14.2
+   ],
+   [
+    15.633,
+    -13.4
+   ],
+   [
+    15.867,
+    -12.1
+   ],
+   [
+    16.1,
+    -13.0
+   ],
+   [
+    16.333,
+    -14.1
+   ],
+   [
+    16.567,
+    -15.6
+   ],
+   [
+    16.8,
+    -33.0
+   ],
+   [
+    17.033,
+    -41.2
+   ],
+   [
+    17.267,
+    -58.4
+   ],
+   [
+    17.5,
+    -66.0
+   ],
+   [
+    17.733,
+    -29.9
+   ],
+   [
+    17.967,
+    -22.0
+   ],
+   [
+    18.2,
+    -12.3
+   ],
+   [
+    18.433,
+    -11.2
+   ],
+   [
+    18.667,
+    -12.9
+   ],
+   [
+    18.9,
+    -14.9
+   ],
+   [
+    19.133,
+    -12.2
+   ],
+   [
+    19.367,
+    -11.9
+   ],
+   [
+    19.6,
+    -16.3
+   ],
+   [
+    19.833,
+    -18.5
+   ],
+   [
+    20.067,
+    -12.0
+   ],
+   [
+    20.3,
+    -10.6
+   ],
+   [
+    20.533,
+    -13.8
+   ],
+   [
+    20.767,
+    -16.9
+   ],
+   [
+    21.0,
+    -19.6
+   ],
+   [
+    21.233,
+    -22.0
+   ],
+   [
+    21.467,
+    -23.8
+   ],
+   [
+    21.7,
+    -25.0
+   ],
+   [
+    21.933,
+    -26.6
+   ],
+   [
+    22.167,
+    -28.7
+   ],
+   [
+    22.4,
+    -30.9
+   ],
+   [
+    22.633,
+    -32.0
+   ],
+   [
+    22.867,
+    -36.0
+   ],
+   [
+    23.1,
+    -43.0
+   ],
+   [
+    23.333,
+    -50.2
+   ],
+   [
+    23.567,
+    -56.5
+   ],
+   [
+    23.8,
+    -62.8
    ]
   ],
   "marks": [
    [
     0.0,
-    "drum: BGS hero"
-   ],
-   [
-    0.4667,
-    "snap: the book snaps up to the lens"
-   ],
-   [
-    0.7,
-    "rush: into BGS close-up"
-   ],
-   [
-    0.7,
-    "snap: held"
-   ],
-   [
-    0.9333,
-    "drum: BGS close-up"
-   ],
-   [
-    1.4,
-    "snap: the glasses settle"
+    "drum: the player arrives"
    ],
    [
     1.6333,
-    "rush: into book insert"
-   ],
-   [
-    1.6333,
-    "snap: held"
+    "rush: into the player's insert"
    ],
    [
     1.8667,
-    "drum: book insert"
+    "drum: the player's insert"
    ],
    [
     2.3333,
-    "snap: the book is thrown into guard"
+    "snap: the player's detail"
    ],
    [
     2.5667,
-    "rush: into rival hero"
+    "rush: into the player's hero shot"
    ],
    [
     2.5667,
@@ -258,86 +450,210 @@
    ],
    [
     2.8,
-    "drum: rival hero"
+    "drum: the player's hero shot"
    ],
    [
     3.2667,
-    "snap: the rival points into the lens"
+    "snap: the player's gesture"
    ],
    [
     3.5,
-    "rush: into rival close-up"
+    "snap: the haze is gone"
    ],
    [
-    3.5,
-    "snap: he beckons"
-   ],
-   [
-    3.7333,
-    "drum: rival close-up"
+    3.9667,
+    "rush: into the player's card"
    ],
    [
     4.2,
-    "snap: he lifts his chin"
-   ],
-   [
-    4.4333,
-    "rush: into faceoff: the standoff"
-   ],
-   [
-    4.4333,
-    "snap: he snaps his head to BGS"
+    "boom: the player's card"
    ],
    [
     4.6667,
-    "drum: faceoff: the standoff"
+    "snap: the player's name lands"
    ],
    [
     4.9,
-    "rush: into faceoff: the glasses"
-   ],
-   [
-    5.1333,
-    "drum: faceoff: the glasses"
-   ],
-   [
-    5.3667,
-    "rush: into VERSUS lands"
-   ],
-   [
-    5.3667,
-    "snap: the glint on the glasses"
-   ],
-   [
-    5.6,
-    "boom: VERSUS lands"
-   ],
-   [
-    6.0667,
-    "snap: the names land"
-   ],
-   [
-    6.3,
-    "rush: into ROUND 1 lands"
-   ],
-   [
-    6.3,
     "snap: held"
    ],
    [
+    5.3667,
+    "rush: into the opponent arrives, over the shoulder"
+   ],
+   [
+    5.6,
+    "drum: the opponent arrives, over the shoulder"
+   ],
+   [
+    6.3,
+    "rush: into the opponent, down the lane"
+   ],
+   [
     6.5333,
-    "boom: ROUND 1 lands"
+    "drum: the opponent, down the lane"
    ],
    [
     7.2333,
+    "rush: into the opponent's insert"
+   ],
+   [
+    7.4667,
+    "drum: the opponent's insert"
+   ],
+   [
+    7.9333,
+    "snap: the opponent's detail"
+   ],
+   [
+    8.1667,
+    "rush: into the opponent's hero shot"
+   ],
+   [
+    8.1667,
+    "snap: held"
+   ],
+   [
+    8.4,
+    "drum: the opponent's hero shot"
+   ],
+   [
+    8.8667,
+    "snap: the opponent's gesture"
+   ],
+   [
+    9.1,
+    "snap: the haze is gone"
+   ],
+   [
+    9.5667,
+    "rush: into the opponent's card"
+   ],
+   [
+    9.8,
+    "boom: the opponent's card"
+   ],
+   [
+    10.2667,
+    "snap: the opponent's name lands"
+   ],
+   [
+    10.5,
+    "snap: held"
+   ],
+   [
+    10.9667,
+    "rush: into faceoff: the standoff"
+   ],
+   [
+    11.2,
+    "drum: faceoff: the standoff"
+   ],
+   [
+    11.4333,
+    "rush: into faceoff: the eyes"
+   ],
+   [
+    11.6667,
+    "drum: faceoff: the eyes"
+   ],
+   [
+    11.9,
+    "rush: into banter: the opener speaks"
+   ],
+   [
+    11.9,
+    "snap: the glint on the glasses"
+   ],
+   [
+    12.1333,
+    "drum: banter: the opener speaks"
+   ],
+   [
+    12.6,
+    "snap: the opener leans in"
+   ],
+   [
+    13.5333,
+    "rush: into banter: the answer"
+   ],
+   [
+    13.7667,
+    "drum: banter: the answer"
+   ],
+   [
+    14.2333,
+    "snap: the answer lands"
+   ],
+   [
+    15.1667,
+    "rush: into banter: the demonstration"
+   ],
+   [
+    15.4,
+    "drum: banter: the demonstration"
+   ],
+   [
+    15.8667,
+    "snap: the demonstration peaks"
+   ],
+   [
+    16.1,
+    "rush: into banter: the drop"
+   ],
+   [
+    16.3333,
+    "drum: banter: the drop"
+   ],
+   [
+    16.3333,
+    "halt: the drop: everything falls flat, the music stops dead for one beat"
+   ],
+   [
+    16.5633,
+    "the halt: silence from here"
+   ],
+   [
+    16.8,
+    "snap: the punchline"
+   ],
+   [
+    17.7333,
+    "the music comes back"
+   ],
+   [
+    17.9667,
+    "rush: into VERSUS lands"
+   ],
+   [
+    18.2,
+    "boom: VERSUS lands"
+   ],
+   [
+    18.6667,
+    "snap: the names land"
+   ],
+   [
+    18.9,
+    "rush: into ROUND 1 lands"
+   ],
+   [
+    18.9,
+    "snap: held"
+   ],
+   [
+    19.1333,
+    "boom: ROUND 1 lands"
+   ],
+   [
+    19.8333,
     "rush: into FIGHT! lands"
    ],
    [
-    7.4667,
+    20.0667,
     "FIGHT hit"
    ],
    [
-    7.4667,
+    20.0667,
     "boom: FIGHT! lands"
    ]
   ]
