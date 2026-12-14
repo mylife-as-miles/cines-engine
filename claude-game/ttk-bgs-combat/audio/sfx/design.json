@@ -1,0 +1,1957 @@
+{
+ "about": "The BGS fight's shipped sounds, layered from the picked Stable Audio takes (plan.json + retakes.json, verdicts in check.json) and CC0 recordings ('recordings') by tools/sfx/design_sfx.py. Layers align on their onsets (every take, recording and earshot catalogue take is trimmed to its first audible energy); 'on_peak' starts a take 2 ms before its loudest millisecond instead (the cracks, snaps and slams of the heavy hits, the Tome and the book, so their hit lands on the sound's first frame and not 15-45 ms after it); 'from' skips into a layer, 'to' cuts it, 'pitch' is semitones by resampling, 'tune' marks a layer that can carry a pitch (rings, shimmers, surges, the ultimates' tonal beds, booms and heavy bodies, swells, whistles, the knock and the creak): when its strongest partial stands at least 9 dB over the spectrum around it, that partial is put on the nearest of the listed notes to where 'pitch' would put it, and otherwise the layer keeps 'pitch' unless it is marked 'pitched' (the booms, whose long low tone is the loudest partial of the knockout and the ultimates); build.json records which, 'decay' is an extra exponential decay (s), 'hall' a large room (RT60 s, wet dB). 'level' is the target in dB against the voice as heard (tools/sfx/install_sfx.py). Key: the score's home is D minor (audio/score/SCORE_PLAN.md), so every layer with a heard pitch has its main partial on D, F or A (The Final Examination's on G, Bb or D, its key being G minor, with the exam bell on D; The Theory of Everything's on D, F# or A, its key being D Lydian/major, with the shimmer on D; the gold shimmer elsewhere on A) and every sub settles on D2 (73.4 Hz; the arcane hit's on A1); the impacts' low bodies are tuned in 40-160 Hz ('tune_band') onto D or A. Every sound is placed in the one shared courtyard ('room'). Families: hits share the knuckle transient (tr_punch_snap) and the punch body (bd_punch, on A1); paper hits add the paper snap and page flutter, ruler hits the wooden crack, arcane hits the gold shimmer (on A7), heavy hits a boom body and a sub drop.",
+ "room": {
+  "rt60": 0.7,
+  "hp": 250,
+  "lp": 3000,
+  "predelay": 0.025,
+  "rise": 0.03,
+  "wet_db": -20,
+  "seed": 1707,
+  "about": "One shared space for every effect (design_sfx.py room()): a synthetic stone courtyard, a seeded noise impulse response with RT60 0.7 s, band-passed 250 Hz-3 kHz (low-passed: the stone and the distance take the top off), starting 25 ms after the dry sound and swelling in over 30 ms so every transient stays dry, its energy 20 dB under the dry sound's. The same response and level for every sound, so the hits, whooshes and the score sit in one place. Wetter settings were tried and rejected by ear-model: at -14 dB with a 4 ms swell the room turned page flutters into 'fireworks exploding' (earshot) and smeared the flaps."
+ },
+ "sounds": {
+  "hit-light": {
+   "level": -12,
+   "spread": 0.025,
+   "role": "light hit, paper and orbit shapes",
+   "length": 0.42,
+   "fade": 0.14,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/104",
+      "pitch": 2,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/207",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.3,
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_paper_snap/114",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -26,
+      "from": 0.68,
+      "to": 1.05,
+      "hp": 1500,
+      "fade": 0.2,
+      "at": 0.015
+     },
+     {
+      "noise": [
+       0.012,
+       3000,
+       14000
+      ],
+      "gain": -18
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/103",
+      "pitch": 2,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.3,
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_paper_snap/112",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/311",
+      "gain": -26,
+      "from": 0.7,
+      "to": 1.05,
+      "hp": 1500,
+      "fade": 0.2,
+      "at": 0.015
+     },
+     {
+      "noise": [
+       0.012,
+       3000,
+       14000
+      ],
+      "gain": -18
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/102",
+      "pitch": 2,
+      "to": 0.25,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/208",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.3,
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_paper_snap/113",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/312",
+      "gain": -26,
+      "from": 0.72,
+      "to": 1.05,
+      "hp": 1500,
+      "fade": 0.2,
+      "at": 0.015
+     },
+     {
+      "noise": [
+       0.012,
+       3000,
+       14000
+      ],
+      "gain": -18
+     }
+    ]
+   ],
+   "check": "a punch impact",
+   "not": [
+    "a whoosh",
+    "footsteps",
+    "rustling leaves",
+    "a hi-hat"
+   ]
+  },
+  "hit-cut": {
+   "level": -11,
+   "spread": 0.025,
+   "role": "ruler, blade and spear hits",
+   "length": 0.42,
+   "fade": 0.14,
+   "variants": [
+    [
+     {
+      "take": "tr_ruler_crack/122",
+      "pitch": 0,
+      "to": 0.2,
+      "fade": 0.06
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -4,
+      "pitch": 1,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_punch/207",
+      "gain": -6,
+      "lp": 3000,
+      "to": 0.25,
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "noise": [
+       0.01,
+       3000,
+       10000
+      ],
+      "gain": -20
+     }
+    ],
+    [
+     {
+      "take": "tr_ruler_crack/122",
+      "pitch": 1,
+      "to": 0.2,
+      "fade": 0.06
+     },
+     {
+      "take": "tr_punch_snap/103",
+      "gain": -4,
+      "pitch": 1,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_punch/206",
+      "gain": -6,
+      "lp": 3000,
+      "to": 0.25,
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "noise": [
+       0.01,
+       3000,
+       10000
+      ],
+      "gain": -20
+     }
+    ],
+    [
+     {
+      "take": "tr_ruler_crack/122",
+      "pitch": -1,
+      "to": 0.2,
+      "fade": 0.06
+     },
+     {
+      "take": "tr_punch_snap/101",
+      "gain": -4,
+      "pitch": 1,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": -6,
+      "lp": 3000,
+      "to": 0.25,
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "noise": [
+       0.01,
+       3000,
+       10000
+      ],
+      "gain": -20
+     }
+    ]
+   ],
+   "check": "a sharp smack impact",
+   "not": [
+    "a whoosh",
+    "footsteps",
+    "a hi-hat"
+   ]
+  },
+  "hit-medium": {
+   "level": -9,
+   "spread": 0.025,
+   "role": "medium hit, rival jab",
+   "length": 0.55,
+   "fade": 0.2,
+   "clip_db": 10,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/104",
+      "pitch": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "cr_crack/951",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.05
+     },
+     {
+      "take": "bd_punch/207",
+      "gain": 0,
+      "lp": 4500,
+      "to": 0.4,
+      "fade": 0.15,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_paper_snap/114",
+      "gain": -7,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -21,
+      "from": 0.68,
+      "to": 1.15,
+      "hp": 1200,
+      "fade": 0.25,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.014,
+       2500,
+       12000
+      ],
+      "gain": -16
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/103",
+      "pitch": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "cr_crack/951",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.05
+     },
+     {
+      "take": "bd_punch/208",
+      "gain": 0,
+      "lp": 4500,
+      "to": 0.4,
+      "fade": 0.15,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_paper_snap/112",
+      "gain": -7,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/311",
+      "gain": -21,
+      "from": 0.7,
+      "to": 1.15,
+      "hp": 1200,
+      "fade": 0.25,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.014,
+       2500,
+       12000
+      ],
+      "gain": -16
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/101",
+      "pitch": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "cr_crack/951",
+      "gain": -8,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.05
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": 0,
+      "lp": 4500,
+      "to": 0.4,
+      "fade": 0.15,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_paper_snap/113",
+      "gain": -7,
+      "hp": 1500,
+      "to": 0.15,
+      "fade": 0.06
+     },
+     {
+      "take": "tl_paper_scatter/312",
+      "gain": -21,
+      "from": 0.72,
+      "to": 1.15,
+      "hp": 1200,
+      "fade": 0.25,
+      "at": 0.02
+     },
+     {
+      "noise": [
+       0.014,
+       2500,
+       12000
+      ],
+      "gain": -16
+     }
+    ]
+   ],
+   "check": "a punch impact",
+   "not": [
+    "a whoosh",
+    "footsteps",
+    "rustling leaves",
+    "a hi-hat"
+   ]
+  },
+  "hit-heavy": {
+   "level": -6,
+   "spread": 0.02,
+   "role": "heavy, launcher and knockdown hits; finishers +2 dB",
+   "length": 0.9,
+   "fade": 0.4,
+   "clip_db": 8,
+   "variants": [
+    [
+     {
+      "take": "bk_slam/923",
+      "hp": 600,
+      "to": 0.3,
+      "fade": 0.1,
+      "gain": -4
+     },
+     {
+      "take": "cr_crack/951",
+      "gain": -3,
+      "hp": 1500,
+      "to": 0.2,
+      "fade": 0.08,
+      "on_peak": 0.15
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -4,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1,
+      "on_peak": 0.15
+     },
+     {
+      "take": "bd_heavy/216",
+      "gain": -6,
+      "to": 1.0,
+      "decay": 0.3,
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "sub": [
+       110,
+       73.42,
+       0.3
+      ],
+      "gain": -16
+     },
+     {
+      "noise": [
+       0.03,
+       1200,
+       5000
+      ],
+      "gain": -6
+     },
+     {
+      "take": "tl_gold_shine/303",
+      "gain": -20,
+      "from": 0.42,
+      "to": 1.2,
+      "hp": 3000,
+      "fade": 0.4
+     }
+    ],
+    [
+     {
+      "take": "bk_slam/921",
+      "hp": 600,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "cr_crack/953",
+      "gain": -3,
+      "hp": 1500,
+      "to": 0.2,
+      "fade": 0.08,
+      "on_peak": 0.15
+     },
+     {
+      "take": "tr_punch_snap/103",
+      "gain": -4,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1,
+      "on_peak": 0.15
+     },
+     {
+      "take": "bd_heavy/214",
+      "gain": -8,
+      "to": 1.0,
+      "decay": 0.3,
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "sub": [
+       110,
+       73.42,
+       0.3
+      ],
+      "gain": -16
+     },
+     {
+      "noise": [
+       0.03,
+       1200,
+       5000
+      ],
+      "gain": -6
+     },
+     {
+      "take": "tl_gold_shine/302",
+      "gain": -20,
+      "from": 0.42,
+      "to": 1.2,
+      "hp": 3000,
+      "fade": 0.4
+     }
+    ]
+   ],
+   "check": "a heavy powerful punch impact with a loud crack and boom",
+   "not": [
+    "a dull muffled thud",
+    "a kick drum",
+    "a distant explosion"
+   ]
+  },
+  "hit-arcane": {
+   "level": -9,
+   "spread": 0.02,
+   "role": "the formula orb (equation shape) lands",
+   "length": 0.8,
+   "fade": 0.35,
+   "variants": [
+    [
+     {
+      "take": "tr_punch_snap/102",
+      "gain": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/206",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.35,
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "wh_orb/434",
+      "gain": -6,
+      "from": 0.07,
+      "to": 0.7,
+      "fade": 0.25,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     },
+     {
+      "take": "mg_surge/514",
+      "gain": -9,
+      "from": 0.55,
+      "to": 1.2,
+      "hp": 300,
+      "fade": 0.35,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "lp": 6000
+     },
+     {
+      "take": "tl_gold_shine/302",
+      "gain": -15,
+      "from": 0.42,
+      "to": 1.1,
+      "pitch": -3,
+      "lp": 9000,
+      "fade": 0.4,
+      "tune": [
+       "A"
+      ]
+     },
+     {
+      "sub": [
+       110.0,
+       55.0,
+       0.2
+      ],
+      "gain": -12
+     }
+    ],
+    [
+     {
+      "take": "tr_punch_snap/101",
+      "gain": -1,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_punch/205",
+      "gain": -4,
+      "lp": 4000,
+      "to": 0.35,
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "wh_orb/434",
+      "gain": -6,
+      "from": 0.07,
+      "to": 0.7,
+      "fade": 0.25,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     },
+     {
+      "take": "mg_surge/514",
+      "gain": -9,
+      "from": 0.55,
+      "to": 1.2,
+      "hp": 300,
+      "fade": 0.35,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "lp": 6000
+     },
+     {
+      "take": "tl_gold_shine/301",
+      "gain": -15,
+      "from": 0.42,
+      "to": 1.1,
+      "pitch": -3,
+      "lp": 9000,
+      "fade": 0.4,
+      "tune": [
+       "A"
+      ]
+     },
+     {
+      "sub": [
+       110.0,
+       55.0,
+       0.2
+      ],
+      "gain": -12
+     }
+    ]
+   ],
+   "check": "a magical impact with a sparkle",
+   "not": [
+    "a whoosh",
+    "a hi-hat",
+    "a bell ringing"
+   ]
+  },
+  "ko": {
+   "level": -4,
+   "spread": 0,
+   "role": "the defeating hit (not an ultimate)",
+   "length": 2.4,
+   "fade": 1.1,
+   "variants": [
+    [
+     {
+      "take": "cr_crack/953",
+      "hp": 1000,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "gb_shatter/981",
+      "gain": -8,
+      "to": 0.6,
+      "fade": 0.2
+     },
+     {
+      "take": "bk_slam/923",
+      "gain": -5,
+      "hp": 300,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "ko_boom/711",
+      "gain": -2,
+      "to": 2.4,
+      "fade": 1.0,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "bd_heavy/215",
+      "gain": -6,
+      "to": 1.4,
+      "decay": 0.5,
+      "fade": 0.4,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "sub": [
+       110,
+       73.42,
+       0.5
+      ],
+      "gain": -14
+     },
+     {
+      "noise": [
+       0.03,
+       1500,
+       7000
+      ],
+      "gain": -8
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -14,
+      "from": 0.66,
+      "to": 1.4,
+      "hp": 1000,
+      "fade": 0.4,
+      "at": 0.05
+     },
+     {
+      "take": "tl_gold_shine/303",
+      "gain": -15,
+      "from": 0.42,
+      "to": 1.2,
+      "hp": 3000,
+      "fade": 0.4
+     }
+    ]
+   ],
+   "check": "a huge final knockout impact boom with a long tail",
+   "not": [
+    "a distant explosion",
+    "thunder",
+    "a kick drum"
+   ]
+  },
+  "guard": {
+   "level": -10,
+   "spread": 0.025,
+   "role": "a blocked hit: a hard, short block (a fist on the guard, the padded cover, the sleeve)",
+   "length": 0.4,
+   "fade": 0.15,
+   "variants": [
+    [
+     {
+      "earshot": "punch/body#1",
+      "to": 0.4,
+      "fade": 0.1
+     },
+     {
+      "earshot": "shield/block#1",
+      "gain": -3,
+      "hp": 300,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "earshot": "cloth/flag#2",
+      "gain": -8,
+      "at": 0.01,
+      "to": 0.3,
+      "fade": 0.1
+     }
+    ],
+    [
+     {
+      "earshot": "punch/body#1",
+      "to": 0.4,
+      "fade": 0.1
+     },
+     {
+      "earshot": "shield/block#2",
+      "gain": -3,
+      "hp": 300,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "earshot": "cloth/flag#2",
+      "gain": -8,
+      "at": 0.01,
+      "to": 0.3,
+      "fade": 0.1
+     }
+    ]
+   ],
+   "check": "a hard block in a fight",
+   "not": [
+    "a punch on a body",
+    "a wooden knock",
+    "a kick drum"
+   ]
+  },
+  "guard-perfect": {
+   "level": -8,
+   "spread": 0.015,
+   "role": "perfect guard and timed defences: the block rings",
+   "length": 1.0,
+   "fade": 0.5,
+   "variants": [
+    [
+     {
+      "take": "gd_block/603",
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "bd_book_slam/225",
+      "gain": -4,
+      "lp": 6000,
+      "to": 0.18,
+      "fade": 0.06,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "rec": "otm/crash2",
+      "gain": -2,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ],
+      "fade": 0.3
+     },
+     {
+      "take": "tr_ruler_crack/122",
+      "gain": -8,
+      "to": 0.15,
+      "fade": 0.05
+     }
+    ]
+   ],
+   "check": "a parry clang with a ring",
+   "not": [
+    "a bell ringing",
+    "a phone ringing",
+    "a hi-hat"
+   ]
+  },
+  "guard-break": {
+   "level": -6,
+   "spread": 0,
+   "role": "the rival breaks the guard",
+   "length": 1.0,
+   "fade": 0.45,
+   "variants": [
+    [
+     {
+      "take": "cr_crack/951",
+      "hp": 800,
+      "to": 0.25,
+      "fade": 0.08
+     },
+     {
+      "take": "gb_shatter/981",
+      "gain": -4,
+      "at": 0.004,
+      "to": 1.0,
+      "fade": 0.3
+     },
+     {
+      "take": "bd_heavy/215",
+      "gain": -9,
+      "to": 0.8,
+      "decay": 0.3,
+      "fade": 0.2,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     }
+    ]
+   ],
+   "check": "a guard shattering with a breaking crack",
+   "not": [
+    "a dull thud",
+    "glass breaking",
+    "a punch"
+   ]
+  },
+  "cyclone-slice": {
+   "level": -10,
+   "spread": 0.015,
+   "role": "Loose-Leaf Cyclone beat 1",
+   "length": 0.45,
+   "fade": 0.18,
+   "variants": [
+    [
+     {
+      "earshot": "paper/page#3",
+      "to": 0.5,
+      "fade": 0.15
+     },
+     {
+      "earshot": "flick/paper#1",
+      "gain": -4,
+      "to": 0.6,
+      "fade": 0.15
+     }
+    ]
+   ],
+   "check": "a fast paper slicing swish",
+   "not": [
+    "a wind gust",
+    "a sword slash",
+    "a whoosh"
+   ]
+  },
+  "cyclone-turn": {
+   "level": -9,
+   "spread": 0.015,
+   "role": "Loose-Leaf Cyclone beat 2: a cloth-and-paper flutter with a page swish cresting on its first frame (heard over the slice's tail)",
+   "length": 0.9,
+   "fade": 0.3,
+   "variants": [
+    [
+     {
+      "earshot": "cloth/flag#1",
+      "to": 1.0,
+      "fade": 0.2
+     },
+     {
+      "take": "pp_riffle/904",
+      "gain": -6,
+      "at": 0.08,
+      "to": 0.8,
+      "fade": 0.2
+     },
+     {
+      "earshot": "paper/page#5",
+      "gain": -4,
+      "to": 0.5,
+      "fade": 0.15,
+      "on_peak": 0.3
+     }
+    ]
+   ],
+   "check": "a whirling paper tornado",
+   "not": [
+    "wind",
+    "a whoosh",
+    "a hi-hat"
+   ]
+  },
+  "cyclone-slam": {
+   "level": -6,
+   "spread": 0,
+   "role": "Loose-Leaf Cyclone beat 3",
+   "length": 1.0,
+   "fade": 0.45,
+   "variants": [
+    [
+     {
+      "take": "bd_book_slam/224",
+      "to": 0.9,
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -3,
+      "pitch": -2,
+      "to": 0.3,
+      "fade": 0.1
+     },
+     {
+      "take": "mg_paper_slash/533",
+      "gain": -6,
+      "to": 0.4,
+      "fade": 0.12
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -8,
+      "from": 0.66,
+      "to": 1.4,
+      "hp": 1000,
+      "fade": 0.4,
+      "at": 0.03
+     },
+     {
+      "sub": [
+       110.0,
+       73.42,
+       0.3
+      ],
+      "gain": -8
+     }
+    ]
+   ],
+   "check": "a heavy slam impact",
+   "not": [
+    "footsteps",
+    "a whoosh",
+    "a hi-hat"
+   ]
+  },
+  "ult-oblivion": {
+   "level": -3,
+   "spread": 0,
+   "role": "Tome of Oblivion, the cover on the impact tick (frame 173): a complete impact of its own, an on-frame crack (a book slap and a plank crack), the tome's slam, a boom and a sub on D2, a bright short tail",
+   "length": 1.6,
+   "fade": 0.7,
+   "variants": [
+    [
+     {
+      "take": "bk_slam/923",
+      "hp": 400,
+      "to": 0.3,
+      "fade": 0.1,
+      "gain": -4
+     },
+     {
+      "take": "cr_crack/951",
+      "gain": -2,
+      "hp": 1000,
+      "to": 0.25,
+      "fade": 0.08,
+      "on_peak": 0.15
+     },
+     {
+      "take": "tm_cover/972",
+      "gain": -3,
+      "to": 0.9,
+      "fade": 0.3,
+      "on_peak": 0.15
+     },
+     {
+      "take": "ko_boom/711",
+      "gain": -4,
+      "to": 1.6,
+      "fade": 0.7,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "ul_oblivion/802",
+      "gain": -7,
+      "from": 0.055,
+      "to": 1.6,
+      "fade": 0.6,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "sub": [
+       110,
+       73.42,
+       0.6
+      ],
+      "gain": -10
+     },
+     {
+      "noise": [
+       0.25,
+       2500,
+       10000
+      ],
+      "gain": -12
+     },
+     {
+      "take": "tl_gold_shine/303",
+      "gain": -16,
+      "from": 0.42,
+      "to": 1.2,
+      "hp": 3000,
+      "fade": 0.4
+     }
+    ]
+   ],
+   "check": "a massive impact",
+   "not": [
+    "an explosion",
+    "thunder",
+    "a gong"
+   ]
+  },
+  "ult-oblivion-floor": {
+   "level": -5,
+   "spread": 0,
+   "role": "Tome of Oblivion, the tome's weight on the court on frame 181 (its own cue, after the hit stop), under 'Moving on.'; a plank crack on its first frame so the weight lands with the line's first syllable, not 40 ms behind it",
+   "length": 2.6,
+   "fade": 1.0,
+   "check": "a massive impact",
+   "not": [
+    "an explosion",
+    "thunder",
+    "a gong"
+   ],
+   "variants": [
+    [
+     {
+      "take": "tm_cover/971",
+      "gain": -2,
+      "to": 0.9,
+      "fade": 0.3,
+      "on_peak": 0.15
+     },
+     {
+      "take": "ul_oblivion/802",
+      "from": 0.055,
+      "to": 2.6,
+      "fade": 0.8,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ],
+      "gain": -8
+     },
+     {
+      "take": "ko_boom/711",
+      "gain": -6,
+      "to": 2.4,
+      "fade": 1.0,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ],
+      "on_peak": 0.15
+     },
+     {
+      "sub": [
+       110,
+       73.42,
+       0.8
+      ],
+      "gain": -10
+     },
+     {
+      "take": "tl_paper_scatter/313",
+      "gain": -12,
+      "from": 0.66,
+      "to": 1.4,
+      "hp": 1000,
+      "fade": 0.4,
+      "at": 0.06
+     },
+     {
+      "take": "cr_crack/951",
+      "gain": -2,
+      "hp": 1000,
+      "to": 0.25,
+      "fade": 0.08,
+      "on_peak": 0.15
+     }
+    ]
+   ]
+  },
+  "ult-exam": {
+   "level": -3,
+   "spread": 0,
+   "role": "The Final Examination impact: the exam is graded",
+   "length": 2.8,
+   "fade": 1.1,
+   "variants": [
+    [
+     {
+      "rec": "otm/knock1",
+      "hall": [
+       2.4,
+       -8
+      ],
+      "tune": [
+       "G",
+       "Bb",
+       "D"
+      ]
+     },
+     {
+      "take": "bd_book_slam/224",
+      "gain": -4,
+      "to": 0.6,
+      "fade": 0.2,
+      "hall": [
+       2.4,
+       -10
+      ],
+      "tune": [
+       "D"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "ul_exam/816",
+      "gain": -6,
+      "tune": [
+       "D"
+      ],
+      "to": 2.8,
+      "decay": 0.9,
+      "fade": 0.8
+     },
+     {
+      "take": "ko_boom/712",
+      "gain": -10,
+      "tune": [
+       "D"
+      ],
+      "to": 2.4,
+      "fade": 1.0,
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tl_paper_scatter/311",
+      "gain": -16,
+      "from": 0.7,
+      "to": 1.6,
+      "hp": 1000,
+      "fade": 0.5,
+      "at": 0.03
+     }
+    ]
+   ],
+   "check": "a gavel bang in a large hall",
+   "not": [
+    "a gunshot",
+    "a door slam",
+    "thunder"
+   ]
+  },
+  "ult-theory": {
+   "level": -3,
+   "spread": 0,
+   "role": "The Theory of Everything impact",
+   "length": 2.9,
+   "fade": 1.1,
+   "variants": [
+    [
+     {
+      "take": "ul_theory/821",
+      "to": 2.9,
+      "fade": 0.8,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "bd_heavy/216",
+      "gain": -6,
+      "to": 1.2,
+      "decay": 0.5,
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tl_gold_shine/303",
+      "gain": -6,
+      "from": 0.4,
+      "to": 1.6,
+      "hp": 3000,
+      "fade": 0.6,
+      "tune": [
+       "D"
+      ]
+     },
+     {
+      "take": "ko_boom/713",
+      "gain": -8,
+      "to": 2.6,
+      "fade": 1.0,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "tr_punch_snap/104",
+      "gain": -6,
+      "to": 0.3,
+      "fade": 0.1
+     }
+    ]
+   ],
+   "check": "a powerful magical explosion",
+   "not": [
+    "thunder",
+    "a gunshot",
+    "a door slam"
+   ]
+  },
+  "swing-light": {
+   "level": -16,
+   "spread": 0.03,
+   "role": "light swing, rival jab; loudest on the contact tick",
+   "length": 0.14,
+   "fade": 0.06,
+   "peak_at": 0.06,
+   "variants": [
+    [
+     {
+      "take": "wh_ruler/403",
+      "to": 0.3,
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     }
+    ],
+    [
+     {
+      "take": "wh_ruler/402",
+      "to": 0.3,
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     }
+    ],
+    [
+     {
+      "take": "wh_ruler/401",
+      "pitch": 1,
+      "to": 0.3,
+      "fade": 0.1,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     }
+    ]
+   ],
+   "contact": 0.09,
+   "check": "a fast whoosh of a stick swung through the air",
+   "not": [
+    "a punch impact",
+    "a hi-hat",
+    "footsteps"
+   ]
+  },
+  "swing-heavy": {
+   "level": -13,
+   "spread": 0.025,
+   "role": "heavy swing, aimed beats, rival heavy jab; loudest on the contact tick",
+   "length": 0.18,
+   "fade": 0.07,
+   "peak_at": 0.1,
+   "variants": [
+    [
+     {
+      "take": "wh_heavy/415",
+      "pitch": -1,
+      "to": 0.4,
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     },
+     {
+      "take": "tl_air_burst/326",
+      "gain": -9,
+      "to": 0.35,
+      "fade": 0.12
+     }
+    ],
+    [
+     {
+      "take": "wh_heavy/414",
+      "pitch": -1,
+      "to": 0.4,
+      "fade": 0.12,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     },
+     {
+      "take": "tl_air_burst/324",
+      "gain": -9,
+      "from": 0.05,
+      "to": 0.35,
+      "fade": 0.12
+     }
+    ]
+   ],
+   "contact": 0.135,
+   "check": "a heavy swoosh through the air",
+   "not": [
+    "a punch impact",
+    "wind",
+    "footsteps"
+   ]
+  },
+  "page-flurry": {
+   "level": -12,
+   "spread": 0.03,
+   "role": "pages thrown or swept; also the substitution decoy",
+   "length": 1.0,
+   "fade": 0.3,
+   "peak_at": 0.36,
+   "variants": [
+    [
+     {
+      "earshot": "cloth/flag#6"
+     },
+     {
+      "take": "pp_riffle/902",
+      "gain": -6,
+      "at": 0.2,
+      "to": 0.9,
+      "fade": 0.2
+     }
+    ],
+    [
+     {
+      "earshot": "cloth/flag#9"
+     },
+     {
+      "take": "pp_riffle/902",
+      "gain": -4,
+      "at": 0.15,
+      "to": 0.9,
+      "fade": 0.2
+     }
+    ]
+   ],
+   "contact": 0.38,
+   "check": "pages fluttering",
+   "not": [
+    "wind",
+    "rain",
+    "a whoosh"
+   ]
+  },
+  "orb-cast": {
+   "level": -12,
+   "spread": 0.02,
+   "role": "the formula orb forms and flies (onset four frames before contact)",
+   "length": 0.7,
+   "fade": 0.3,
+   "variants": [
+    [
+     {
+      "take": "wh_orb/434",
+      "to": 0.75,
+      "fade": 0.25,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     },
+     {
+      "take": "mg_surge/516",
+      "gain": -5,
+      "from": 0.2,
+      "to": 0.9,
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     }
+    ]
+   ],
+   "check": "a magic spell being cast",
+   "not": [
+    "a punch impact",
+    "a hi-hat",
+    "an engine"
+   ]
+  },
+  "ult-swell": {
+   "level": -10,
+   "spread": 0,
+   "role": "The Final Examination and Theory of Everything: the swell cut off on the impact frame",
+   "length": 0.92,
+   "fade": 0.03,
+   "peak_at": 0.88,
+   "variants": [
+    [
+     {
+      "take": "wh_swell/444",
+      "to": 0.95,
+      "fade": 0.04,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     }
+    ]
+   ],
+   "contact": 0.9,
+   "check": "a rising whoosh building up",
+   "not": [
+    "a car passing",
+    "wind",
+    "an engine"
+   ]
+  },
+  "tome-fall": {
+   "level": -10,
+   "spread": 0,
+   "role": "the giant tome falls, crests on its impact frame, and its rumble carries the cover through the 16-tick hit stop until the floor lands",
+   "length": 1.0,
+   "fade": 0.25,
+   "peak_at": 0.5,
+   "variants": [
+    [
+     {
+      "take": "wh_fall/452",
+      "to": 0.75,
+      "fade": 0.2,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     },
+     {
+      "take": "ko_boom/713",
+      "gain": -7,
+      "at": 0.53,
+      "to": 0.9,
+      "fade": 0.35,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     },
+     {
+      "take": "ul_oblivion/801",
+      "gain": -16,
+      "at": 0.53,
+      "from": 0.3,
+      "to": 1.0,
+      "lp": 2500,
+      "fade": 0.3,
+      "tune": [
+       "D",
+       "A"
+      ],
+      "pitched": true,
+      "tune_band": [
+       40,
+       160
+      ]
+     }
+    ]
+   ],
+   "contact": 0.53,
+   "check": "a huge object falling fast through the air",
+   "not": [
+    "wind",
+    "a car passing",
+    "an airplane flying over"
+   ]
+  },
+  "book-open": {
+   "level": -5,
+   "spread": 0,
+   "role": "an ultimate's capture lands: the hovering book opens",
+   "length": 1.0,
+   "fade": 0.4,
+   "variants": [
+    [
+     {
+      "take": "bk_open/931",
+      "to": 1.0,
+      "fade": 0.3
+     },
+     {
+      "take": "bk_slam/922",
+      "gain": -3,
+      "to": 0.3,
+      "fade": 0.1,
+      "on_peak": 0.15
+     },
+     {
+      "take": "pp_riffle/902",
+      "gain": -10,
+      "at": 0.12,
+      "to": 0.5,
+      "fade": 0.15
+     }
+    ]
+   ],
+   "check": "heavy book opening",
+   "not": [
+    "a door creaking",
+    "a whoosh",
+    "paper crumpling"
+   ]
+  },
+  "arcane-surge": {
+   "level": -10,
+   "spread": 0,
+   "role": "activations and the rival's awakening, loudest on the release",
+   "length": 1.2,
+   "fade": 0.6,
+   "peak_at": 0.45,
+   "variants": [
+    [
+     {
+      "take": "mg_surge/516",
+      "to": 1.8,
+      "fade": 0.6,
+      "tune": [
+       "D",
+       "F",
+       "A"
+      ]
+     }
+    ]
+   ],
+   "contact": 0.45,
+   "check": "a magical power-up sound",
+   "not": [
+    "an engine",
+    "a car passing",
+    "a siren"
+   ]
+  },
+  "cyclone-rise": {
+   "level": -14,
+   "spread": 0,
+   "role": "the paper whirlwind builds into the cyclone's first slice",
+   "length": 0.8,
+   "fade": 0.4,
+   "peak_at": 0.33,
+   "variants": [
+    [
+     {
+      "take": "mg_cyclone/526",
+      "from": 0.25,
+      "to": 1.3,
+      "fade": 0.4
+     }
+    ]
+   ],
+   "contact": 0.36,
+   "check": "a whirlwind of fluttering paper",
+   "not": [
+    "a helicopter",
+    "rain",
+    "applause"
+   ]
+  },
+  "body-fall": {
+   "level": -8,
+   "spread": 0.025,
+   "role": "knockdown: the body reaches the mat",
+   "length": 0.6,
+   "fade": 0.25,
+   "variants": [
+    [
+     {
+      "earshot": "person/fall#3",
+      "to": 0.8,
+      "fade": 0.2
+     }
+    ],
+    [
+     {
+      "earshot": "person/fall#1",
+      "to": 0.8,
+      "fade": 0.2
+     }
+    ]
+   ],
+   "check": "a body falling to the floor",
+   "not": [
+    "footsteps",
+    "a box dropped",
+    "a door knock"
+   ]
+  }
+ },
+ "recordings": {
+  "_about": "CC0 recordings from Freesound, as trimmed and credited by cines-engine claude-film/one-too-many (audio/sfx/, audio/CREDITS.md); reusable by any production. The opus-sound-layer library the brief named could not be cloned from this machine (no access), so these are the CC0 recordings used.",
+  "otm/crash2": {
+   "path": "claude-film/one-too-many/audio/sfx/crash2.flac",
+   "title": "Metal Bowl - Misc 4.wav",
+   "author": "SpaceJoe",
+   "freesound": 488614,
+   "url": "https://freesound.org/people/SpaceJoe/sounds/488614/",
+   "licence": "CC0 1.0"
+  },
+  "otm/cloth1": {
+   "path": "claude-film/one-too-many/audio/sfx/cloth1.flac",
+   "title": "foley cloth rustle.wav",
+   "author": "martian",
+   "freesound": 19291,
+   "url": "https://freesound.org/people/martian/sounds/19291/",
+   "licence": "CC0 1.0"
+  },
+  "otm/cloth2": {
+   "path": "claude-film/one-too-many/audio/sfx/cloth2.flac",
+   "title": "Person Rolling on Floor Clothing Rustle",
+   "author": "KoimeMatsuchiya",
+   "freesound": 872226,
+   "url": "https://freesound.org/people/KoimeMatsuchiya/sounds/872226/",
+   "licence": "CC0 1.0"
+  },
+  "otm/creak": {
+   "path": "claude-film/one-too-many/audio/sfx/creak.flac",
+   "title": "House_Creak_2.wav",
+   "author": "SholeColtis",
+   "freesound": 683416,
+   "url": "https://freesound.org/people/SholeColtis/sounds/683416/",
+   "licence": "CC0 1.0"
+  },
+  "otm/knock1": {
+   "path": "claude-film/one-too-many/audio/sfx/knock1.flac",
+   "title": "Knocking on Wood Door (1)",
+   "author": "Flem0527",
+   "freesound": 629987,
+   "url": "https://freesound.org/people/Flem0527/sounds/629987/",
+   "licence": "CC0 1.0"
+  },
+  "otm/bodyfall": {
+   "path": "claude-film/one-too-many/audio/sfx/bodyfall.flac",
+   "title": "BODY FALL - V HVY - DIRT",
+   "author": "leonelmail",
+   "freesound": 504626,
+   "url": "https://freesound.org/people/leonelmail/sounds/504626/",
+   "licence": "CC0 1.0"
+  }
+ }
+}
