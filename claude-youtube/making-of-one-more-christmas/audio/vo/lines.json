@@ -1,0 +1,154 @@
+{
+ "voice": "Leda",
+ "engine": "gemini gemini-3.8-flash-tts",
+ "script": "audio/vo/script.json",
+ "lines": [
+  {
+   "id": "C01",
+   "start": 10.0,
+   "end": 39.158,
+   "text": "Ninety seconds of new, hand-drawn-style animation, made in one early morning, against a deadline. Twelve reference sheets. Two prompts. Two takes of forty-five seconds, made with Seedance 2.5 4K in CapCut. And a score written in code. The first finished cut ended the wrong way. A reviewer caught it, with about twenty minutes to go. Here's how it was made, step by step, so you can make your own.",
+   "lines": [
+    "C01_01",
+    "C01_02",
+    "C01_04",
+    "C01_05"
+   ],
+   "air": []
+  },
+  {
+   "id": "C02",
+   "start": 39.758,
+   "end": 67.178,
+   "text": "The contest gave everyone the same thirty-second 3D trailer, and one job: show what happens next. Osita answered with a screenplay and a visual bible: a gingerbread man who finds out he's the centrepiece of a Christmas feast. Is he dessert, or a guest? The rules: made in CapCut Video Studio, at least thirty seconds of new footage, and in by one minute to midnight, Pacific time.",
+   "lines": [
+    "C02_01",
+    "C02_02",
+    "C02_03",
+    "C02_04"
+   ],
+   "air": []
+  },
+  {
+   "id": "C03",
+   "start": 67.478,
+   "end": 100.478,
+   "text": "The bible's biggest choice: when the trailer's snow cloud fills the screen, the film becomes 2D cel animation. It's made the way The D-Word was made: described in 2D words, never camera words. A clean brown line. Flat colour with one shadow tone. Painted backgrounds. Drawn on twos. Cold outside, warm inside. And one rule in every prompt: never pink. Klaus, The Snowman and Wolfwalkers lend their grammar, never their look.",
+   "lines": [
+    "C03_01",
+    "C03_03",
+    "C03_04",
+    "C03_05",
+    "C03_06"
+   ],
+   "air": []
+  },
+  {
+   "id": "C04",
+   "start": 101.078,
+   "end": 139.728,
+   "text": "Before any footage: twelve reference sheets. Four characters, four places, four props. Each one made on GPT Image 2.6, at two credits a sheet. Twenty-four credits for all twelve. The line-up came back with everyone too big: the officer's cap at nought point eight seven of his height, not three quarters. So instead of paying for a retake, the figures were cut out and pasted back to size. Free. The hall came back with four steps, not five. So the prompts stopped counting steps. Then Osita called it: no more image generations. Every fix after that was by hand.",
+   "lines": [
+    "C04_01",
+    "C04_02",
+    "C04_04",
+    "C04_05",
+    "C04_06",
+    "C04_07"
+   ],
+   "air": []
+  },
+  {
+   "id": "C05",
+   "start": 140.328,
+   "end": 175.458,
+   "text": "Each beat gets one prompt, written like a director's shot sheet. Fifteen sections, always in the same order, ending with every cut and its time. The locks are blunt. Exactly three buttons. No fingers. No toes. Mouths stay closed. Nine sheets go in as numbered images, and one line says how to use them: take the designs and the places, never the layout. The cut times have to add up to the exact length of the take. And every fault already seen goes into the negatives, by name: the scowl, the pink wash, a fourth button.",
+   "lines": [
+    "C05_01",
+    "C05_02",
+    "C05_03",
+    "C05_04",
+    "C05_05",
+    "C05_06"
+   ],
+   "air": []
+  },
+  {
+   "id": "C06",
+   "start": 176.058,
+   "end": 213.158,
+   "text": "Who pressed the button? Osita did, in CapCut Video Studio, with Seedance 2.5 4K. The plan changed three times in an hour, and came back to CapCut, because the rules say made in CapCut. Then Claude made a mistake. Osita wanted forty-five seconds a beat. Claude split it into twenty-six and nineteen. Osita's answer: follow my forty-five second line. So each beat became forty-five seconds. The author's numbers are law. Each beat came back as two clips, joining almost exactly where the prompt planned a cut.",
+   "lines": [
+    "C06_01",
+    "C06_02",
+    "C06_03",
+    "C06_04",
+    "C06_06"
+   ],
+   "air": []
+  },
+  {
+   "id": "C07",
+   "start": 213.758,
+   "end": 253.258,
+   "text": "Join the clips. Pull the police glow back from pink to red. Then three agents at once: one for the picture, one for the sound, one for the entry text. The picture reviewer judged it on the picture alone, and failed it. In the last second, he turns his back and walks toward the gate. That reads as escape: the opposite of the story. So the cut holds on the frame where he faces us, and the officer points to the hall. Push in on the bakery and the gate. Give the platter one more second. Bring the sound up to target. From the clips arriving to the fixed cut: eight and a half minutes.",
+   "lines": [
+    "C07_02",
+    "C07_03",
+    "C07_04",
+    "C07_05",
+    "C07_06",
+    "C07_07",
+    "C07_08"
+   ],
+   "air": []
+  },
+  {
+   "id": "C08",
+   "start": 253.858,
+   "end": 284.118,
+   "text": "The music is written in Python, every note. A celesta theme for him, in F major. Plucked strings for the chase, in D minor. A soft bed of strings underneath. Every cue is pinned to the picture. The chase stops dead when the gift falls. Later, the music goes silent, so the chair's scrape lands alone. The theme comes back when he gives the gift away, and swells when he takes his seat.",
+   "lines": [
+    "C08_01",
+    "C08_02",
+    "C08_03",
+    "C08_04",
+    "C08_05"
+   ],
+   "air": [
+    [
+     18.6,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "C09",
+   "start": 284.418,
+   "end": 314.838,
+   "text": "What we'd keep: references before footage. Locks in plain words. Fresh eyes on the picture. Music on the picture's clock. What fell short: the 4K is an upscale of 1080p clips, and one officer still runs past too tall. The last commit landed twelve minutes before the deadline. He was wanted as a cookie. He was welcomed as a guest.",
+   "lines": [
+    "C09_01",
+    "C09_02",
+    "C09_03",
+    "C09_04"
+   ],
+   "air": [
+    [
+     26.42,
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "start": 315.838,
+   "end": 319.408,
+   "text": "One More Christmas. A film by Osita Miles.",
+   "lines": [
+    "C10_01"
+   ],
+   "air": []
+  }
+ ]
+}

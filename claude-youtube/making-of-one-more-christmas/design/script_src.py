@@ -139,6 +139,10 @@ for n, title, L in CH:
 md.insert(4, f'Spoken words: {words}, about {words/2.45/60:.1f} minutes at Leda\'s measured pace in the earlier explainer (about 2.45 words a second), plus a 10 s cold open and an 8 s end card.'); md.insert(5, '')
 open(os.path.join(ROOT, 'design/SCRIPT.md'), 'w').write('\n'.join(md) + '\n')
 os.makedirs(os.path.join(ROOT, 'audio/vo'), exist_ok=True)
-json.dump({'voice': 'Leda', 'lead_s': 10.0, 'style': 'warm, clear, friendly explainer narration; unhurried; a smile in the voice on the lighter lines',
+json.dump({'voice': 'Leda', 'lead_s': 10.0,
+           # air: silence put into a chapter at its own time (seconds from its first sound) so the film's score is heard alone:
+           # 2 s after 'when the gift falls' (C08), 4 s on the film's last image after 'welcomed as a guest' (C09)
+           'air': {'C08': [[18.6, 2.0]], 'C09': [[26.42, 4.0]]},
+           'style': 'warm, clear, friendly explainer narration; unhurried; a smile in the voice on the lighter lines',
            'lines': lines}, open(os.path.join(ROOT, 'audio/vo/script.json'), 'w'), indent=1, ensure_ascii=False)
 print(words, 'words', len(lines), 'lines', round(words/2.45/60 + 18/60, 2), 'min est')

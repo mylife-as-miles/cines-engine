@@ -3,7 +3,7 @@
    graphics and staging (film/fb.js: GFX.flipBubble, STAGE.kitDraw, ...), this video's staging and the stand-ins for the kit pieces
    still being drawn (film/yc.js), I Told One Person's staging and its stand-ins for the kit pieces being drawn now (film/told.js), the development sound, then every sequence, then builds the timeline.
    Usage: FILM_LOAD(base).then(FILM => ...). */
-window.FILM_SEQUENCES = window.FILM_SEQUENCES || ['C00_cold', 'C01_hook', 'C04_sheets', 'C07_review'];
+window.FILM_SEQUENCES = window.FILM_SEQUENCES || ['C00_cold', 'C01_hook', 'C02_brief', 'C03_2d', 'C04_sheets', 'C05_prompt', 'C06_takes', 'C07_review', 'C08_score', 'C09_keep', 'C10_end'];
 window.FILM_LOAD = async function (base, opts) {
   base = base || ''; opts = opts || {};
   const add = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
