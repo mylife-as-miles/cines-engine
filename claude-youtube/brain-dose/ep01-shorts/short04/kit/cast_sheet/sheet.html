@@ -111,15 +111,30 @@ function city(g) {
 }
 
 // ---------------------------------------------------------------- the tea table, layered for two people and one sphere
-// For each figure: 'back', 'body'; then the table and the cup; then 'farArm', 'sphere', 'nearArm'.
-function teaPair(g, so, vo) {
+// For each figure: 'back', 'body'; then the table and the cup (Sets' teaRoom front: the table, the cup, its steam);
+// then 'farArm', 'sphere', 'nearArm'. Sets' room when kit/world.js is loaded (it is: loadWorld below), else the stand-ins.
+function room(g, o) {
+  const K = window.POPW && POPW.short04;
+  if (K && K.teaRoom) return K.teaRoom(g, Object.assign({ t: 0, door: 0, steam: true, lw: LW }, o || {}));
+  teaRoom(g); return { front: gg => { table(gg); if (!o || o.cup !== 'saucer') tableCup(gg); } };
+}
+// the keep-outs the v2 arcs stay above: the cup (its rim less 72 px, over the cup's span) and the steam's top
+function guides(g) {
+  g.save(); g.strokeStyle = C.ochre; g.lineWidth = 3; g.setLineDash([10, 7]);
+  for (const [x0, x1, y] of [[T1.cupSpan[0], T1.cupSpan[1], T1.rim - T1.lift], [T1.steam.x0, T1.steam.x1, T1.steam.top]]) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); }
+  g.restore();
+}
+function teaPair(g, so, vo, ro) {
+  const R = room(g, Object.assign({ cup: S.cupHeld(so.pose, so.drawing) ? 'saucer' : true }, ro || {}));
   for (const l of ['back', 'body']) { if (vo) S.visitorTea(g, Object.assign({ sphere: true }, vo, { layer: l })); S.samTea(g, Object.assign({ sphere: true, cup: SETS_CUP() ? undefined : pageCup }, so, { layer: l })); }
-  table(g); if (!S.cupHeld(so.pose, so.drawing)) tableCup(g);
+  R.front(g);
   let si;
   for (const l of ['farArm', 'sphere', 'nearArm']) { if (vo) S.visitorTea(g, Object.assign({ sphere: true }, vo, { layer: l })); const i = S.samTea(g, Object.assign({ sphere: true, cup: SETS_CUP() ? undefined : pageCup }, so, { layer: l })); if (l === 'nearArm') si = i; }
   return si;
 }
-const tea2 = (pose, d, x, vo) => g => { teaRoom(g); return teaPair(g, Object.assign({ pose, drawing: d }, x || {}), vo); };
+// the director's marks (short04.html): SAM_AIMS in the cold open and ALONE; the payoff's END_AIMS for its radius r
+const SAM_AIMS = { lap: [385, 1182], rest: [822, 1050] }, END = r => ({ lap: [400, 1318 - r], rest: [812, 1190 - r] });
+const tea2 = (pose, d, x, vo, gd) => g => { const i = teaPair(g, Object.assign({ pose, drawing: d, aims: SAM_AIMS }, x || {}), vo); if (gd) guides(g); return i; };
 const V = (pose, d, x) => Object.assign({ pose, drawing: d }, x || {});
 
 // ============================================================================ 1. the cast
@@ -184,36 +199,42 @@ function cast() {
 
 // ============================================================================ 2. the tea room
 function tea() {
-  sheet(2160, 3050);
-  head(2, 'Sam at the tea table, the visitor, the hand-over, the payoff', 'Sam seated: seat top (250, 1345), floor 1560, scale 1.5, table top 1190 · the visitor: feet (860, 1560), facing -1, scale 1.5 · the sphere: theirs r 160, in his lap (405, 1182) r 136, set down (790, 1050) r 140');
-  txt('Dots: the hands on the sphere (orange), its centre (white), the near forearm under it and the chest (ochre).', 60, 240, 21, { w: 400, c: C.grey });
+  sheet(2160, 3600);
+  head(2, 'Sam at the tea table, the visitor, the hand-over, the payoff', 'Sets\' tea room · Sam seated: seat top (250, 1345), floor 1560, scale 1.5, table top 1190 · the visitor: feet (860, 1560), facing -1, scale 1.5 · their sphere r 160, handed over at (610, 864), above the cup · his lap (385, 1182) r 136 · set down on the top at aims.rest');
+  txt('Dots: the hands on the sphere (orange), its centre (white), the near forearm under it and the chest (ochre). Ochre dashes: the cup\'s keep-out (its rim 1098 less 72 px, x 522-678) and the steam\'s top (971).', 60, 240, 21, { w: 400, c: C.grey });
   const R = { h: 400, w: 276, win: [570, 1130, 760], marks: MK };
   let y = 300;
   sec('Tea: s04_sam_tea (both hands round the cup), the sip: s04_sam_sip (8 drawings; info.cupHeld on 2-5, the cup in his hand, drawn by opts.cup)', y);
   y = row(y + 30, [['tea 0', 'hands round the cup', tea2('s04_sam_tea', 0)], ['sip 1', 'takes the handle', tea2('s04_sam_sip', 1)], ['sip 2', 'lifts it (cupHeld)', tea2('s04_sam_sip', 2)],
     ['sip 3', 'at the lips', tea2('s04_sam_sip', 3)], ['sip 4', 'the sip (held)', tea2('s04_sam_sip', 4)], ['sip 5', 'down', tea2('s04_sam_sip', 5)], ['sip 6', 'back on the saucer', tea2('s04_sam_sip', 6)]], R);
-  sec('The jostle (s04_sam_jostle: the sphere bumps the table; 1 and 2 on 1s), the receive (s04_sam_receive_seat with s04_vis_give)', y);
-  y = row(y + 30, [['jostle 1', 'the flinch (1s)', tea2('s04_sam_jostle', 1, null, V('s04_vis_walk_in', 3, { x: 1010 }))], ['jostle 2', 'back (1s)', tea2('s04_sam_jostle', 2)],
-    ['jostle 4 / vis_hold', 'looks up at them (held)', tea2('s04_sam_jostle', 4, null, V('s04_vis_hold', 0))],
-    ['receive 0 / give 0', 'the hands off the cup', tea2('s04_sam_receive_seat', 0, null, V('s04_vis_give', 0))],
-    ['receive 1 / give 1', 'hands up; held out', tea2('s04_sam_receive_seat', 1, null, V('s04_vis_give', 1))],
-    ['receive 2 / give 2', 'CONTACT at (610, 1010)', tea2('s04_sam_receive_seat', 2, null, V('s04_vis_give', 2))],
-    ['receive 3 / give 3', 'THE WEIGHT (1s); RELEASE', tea2('s04_sam_receive_seat', 3, null, V('s04_vis_give', 3))]], R);
-  sec('Holding it: the rebound, the posture change (s04_sam_anger_seat 0-4, quiet), ALONE (s04_sam_hold_seat), with the director\'s flush', y);
+  sec('The hand-over (v2): the sphere rides up and out over the table, its lower edge on or above the dashes; s04_sam_receive_seat with s04_vis_give', y);
+  y = row(y + 30, [['jostle 1 / walk_in', 'the flinch (1s); x 1010', tea2('s04_sam_jostle', 1, null, V('s04_vis_walk_in', 3, { x: 1010 }), 1)],
+    ['jostle 4 / walk_in', 'at x 900: lifted over the cup', tea2('s04_sam_jostle', 4, null, V('s04_vis_walk_in', 6, { x: 900 }), 1)],
+    ['jostle 4 / vis_hold', 'looks up at them (held)', tea2('s04_sam_jostle', 4, null, V('s04_vis_hold', 0), 1)],
+    ['receive 0 / give 0', 'the hands off the cup', tea2('s04_sam_receive_seat', 0, null, V('s04_vis_give', 0), 1)],
+    ['receive 1 / give 1', 'hands up to it; held out', tea2('s04_sam_receive_seat', 1, null, V('s04_vis_give', 1), 1)],
+    ['receive 2 / give 2', 'CONTACT at (610, 864)', tea2('s04_sam_receive_seat', 2, null, V('s04_vis_give', 2), 1)],
+    ['receive 3 / give 3', 'THE WEIGHT (1s); RELEASE', tea2('s04_sam_receive_seat', 3, null, V('s04_vis_give', 3), 1)]], R);
+  sec('Holding it: the rebound, the posture change (s04_sam_anger_seat 0-4, quiet), ALONE (s04_sam_hold_seat), the director\'s flush; one radius (opts.sphereR)', y);
   y = row(y + 30, [['receive 4 / give 5', 'rebound (1s); their look', tea2('s04_sam_receive_seat', 4, null, V('s04_vis_give', 5))],
     ['anger_seat 0', 'anger 0', tea2('s04_sam_anger_seat', 0)], ['anger_seat 1', '.25', tea2('s04_sam_anger_seat', 1, { flush: .15 })],
     ['anger_seat 2', '.55', tea2('s04_sam_anger_seat', 2, { flush: .3 })], ['anger_seat 3', '.85', tea2('s04_sam_anger_seat', 3, { flush: .45 })],
     ['anger_seat 4', '1: shoulders up, jaw set', tea2('s04_sam_anger_seat', 4, { flush: .5 })], ['hold_seat 1', 'ALONE (loop), flush .5', tea2('s04_sam_hold_seat', 1, { flush: .5 })]], R);
-  sec('The payoff: s04_sam_set_down (over the cup to aims.rest; DOWN on 3 = the clink; RELEASE on 4; both hands back round the cup). Calm, no smile', y);
-  y = row(y + 30, [0, 1, 2, 3, 4, 5, 6].map(d => ['set_down ' + d, ['holding it (anger .4)', 'lifts it over the cup', 'over the spot', 'DOWN (the clink)', 'RELEASE', 'back to the cup', 'held: his own mind'][d],
-    tea2('s04_sam_set_down', d, { flush: d === 0 ? .2 : 0 })]), R);
-  sec('The visitor walks in, and out through the door (s04_vis_turn, s04_vis_walk_away: back view, s04_vis_exit: aims.handle (870, 1040))', y);
-  const VW = { h: 400, w: 276, win: [800, 1110, 760], marks: MK };
-  const vis = (pose, d, x) => g => { teaRoom(g); table(g); tableCup(g); return S.visitorTea(g, Object.assign({ pose, drawing: d }, x || {})); };
-  y = row(y + 30, [['vis_walk_in 0', 'carried low (8 drawings)', vis('s04_vis_walk_in', 0, { sphere: true, x: 1010 })], ['vis_walk 1', 'fists (8)', vis('s04_vis_walk', 1, { facing: 1, x: 760 })],
-    ['vis_turn 0', 'a look back', vis('s04_vis_turn', 0, { x: 900 })], ['vis_walk_away 0', 'back view (4)', vis('s04_vis_walk_away', 0, { x: 930, scale: 1.42 })],
-    ['vis_exit 1', 'grips the handle', vis('s04_vis_exit', 1, { x: 950, scale: 1.4 })], ['vis_exit 2', 'pulls it open', vis('s04_vis_exit', 2, { x: 950, scale: 1.4 })],
-    ['vis_exit 3', 'steps through', vis('s04_vis_exit', 3, { x: 960, scale: 1.4 })]], VW);
+  const SUB = ['holding it (anger .4)', 'rises; lifts it over', 'over the spot', 'DOWN on the top (clink)', 'RELEASE', 'back to the cup', 'held: his own mind'];
+  sec('The payoff, r 136: s04_sam_set_down up over the cup and its steam to aims.rest (822); DOWN on 3, sitting on the top; RELEASE on 4; it stays on the table', y);
+  y = row(y + 30, [0, 1, 2, 3, 4, 5, 6].map(d => ['set_down ' + d, SUB[d], tea2('s04_sam_set_down', d, { flush: d === 0 ? .2 : 0 }, null, 1)]), R);
+  sec('The payoff, r 100 (the page\'s r 96 the same way): one radius on every drawing; lap (400, 1218), rest x 812: it sits at (812, 1090)', y);
+  y = row(y + 30, [0, 1, 2, 3, 4, 5, 6].map(d => ['set_down ' + d + ' r 100', SUB[d], tea2('s04_sam_set_down', d, { flush: d === 0 ? .2 : 0, sphereR: 100, aims: END(100) }, null, 1)]), R);
+  sec('The visitor walks in, and out through the door (s04_vis_turn, s04_vis_walk_away and s04_vis_exit: back view, arms at the sides or behind the coat)', y);
+  const VW = { h: 400, win: [860, 1110, 760], marks: MK };
+  const vis = (pose, d, x, door) => g => { const Rm = room(g, { door: door || 0 }), o = Object.assign({ pose, drawing: d, aims: { handle: [870, 1040] } }, x || {});
+    for (const l of ['back', 'body']) S.visitorTea(g, Object.assign({}, o, { layer: l })); Rm.front(g);
+    let i; for (const l of ['farArm', 'sphere', 'nearArm']) i = S.visitorTea(g, Object.assign({}, o, { layer: l })); return i; };
+  y = row(y + 30, [['vis_walk_in 0', 'carried (8 drawings)', vis('s04_vis_walk_in', 0, { sphere: true, x: 1010 })], ['vis_walk 1', 'fists (8)', vis('s04_vis_walk', 1, { facing: 1, x: 760 })],
+    ['vis_turn 0', 'a look back', vis('s04_vis_turn', 0)], ['vis_turn 1', 'back view: arms at the sides', vis('s04_vis_turn', 1)],
+    ['vis_walk_away 1', 'back view (4)', vis('s04_vis_walk_away', 1, { x: 872, scale: 1.49 })],
+    ['vis_exit 0', 'reaches: the arm behind the coat', vis('s04_vis_exit', 0, { x: 896, scale: 1.48 })], ['vis_exit 2', 'pulls it open', vis('s04_vis_exit', 2, { x: 896, scale: 1.48 }, .36)],
+    ['vis_exit 3', 'steps through', vis('s04_vis_exit', 3, { x: 906, scale: 1.47 }, .62)]], VW);
   txt('Layering for two people and one sphere: for each figure, layer \'back\' then \'body\' (the face rides with it); then the table and the cup; then \'farArm\', \'sphere\', \'nearArm\'. One call with no layer draws them all in that order.', 60, y - 10, 20, { w: 400, c: C.ink });
   txt('Every holding drawing returns info.sphere {x, y, r, squash, held} and info.anchors {handF, handB, armF, chest}; a release drawing still returns info.sphere where it was let go. The hooks return them in the call\'s coordinates.', 60, y + 20, 20, { w: 400, c: C.ink });
 }
