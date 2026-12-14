@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Captions: the burned-in, word-by-word caption layer for the Brain Dose Shorts 01-03.
+"""Captions: the burned-in, word-by-word caption layer for the Brain Dose Shorts 01-04.
 
 Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
 
@@ -14,7 +14,9 @@ Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
 What it reads, per Short:
   shortNN/audio/vo/words.json    the per-word timing (t0, t1, line): the only clock the captions follow
   shortNN/design/captions.json   bands, per-segment placement (a band, a y, an x centre and max_w of its own, or hidden),
-                                 display swaps, break overrides, subtitle break overrides
+                                 display swaps, break overrides, subtitle break overrides (short04's segments also carry
+                                 'from'/'to' word anchors; the tool reads only their resolved t0/t1)
+  shortNN/design/cues.json       the frame count; for a Short with 'clear_at_cuts' (short04) also the cuts
   shortNN/out/shortNN_part.mkv   the director's lossless picture: the only video source, so H.264 is encoded once
   shortNN/out/shortNN_clean.mp4  the uncaptioned delivery: its AAC is stream-copied (never re-encoded); never written here
                                  (short03: short03_clean.mp4 carries Episode 01's music, the author's choice;
@@ -60,6 +62,9 @@ SHORTS = {
     'short01': {'clean': ['short01_clean.mp4'], 'out': ['short01.mp4']},
     'short02': {'clean': ['short02_clean.mp4'], 'out': ['short02.mp4']},
     'short03': {'clean': ['short03_clean.mp4', 'short03_alt_score_clean.mp4'], 'out': ['short03.mp4', 'short03_alt_score.mp4']},
+    # short04 opts in to clear_at_cuts: a chunk whose words have all been spoken by a picture cut (design/cues.json "cuts")
+    # clears on that cut instead of holding into the next shot, whose placement the director planned without it
+    'short04': {'clean': ['short04_clean.mp4'], 'out': ['short04.mp4'], 'clear_at_cuts': True},
 }
 DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart']
@@ -165,6 +170,8 @@ def plan(short):
                            'why': sg.get('why', '')})
     # timing: on at the frame holding the first word's t0; off at the next chunk, or hold after the last word on a long gap
     for ch in chunks: ch['f0'] = ch['words'][0]['f0']
+    cuts = sorted(c['frame'] for c in json.load(open(P(short, 'design', 'cues.json'))).get('cuts', [])) \
+        if SHORTS.get(short, {}).get('clear_at_cuts') else []
     for k, ch in enumerate(chunks):
         ws = ch['words']
         nxt = chunks[k + 1]['f0'] if k + 1 < len(chunks) else frames
@@ -172,6 +179,8 @@ def plan(short):
             ch['f1'] = min(nxt, fr(ws[-1]['t1'] + STYLE['hold']) + 1)
         else:
             ch['f1'] = nxt
+        for cf in cuts:                                                     # opt-in (SHORTS[...]['clear_at_cuts'])
+            if ch['f0'] < cf < ch['f1'] and ws[-1]['t1'] <= cf / FPS: ch['f1'] = cf
         ch['text'] = ' '.join(w['text'] for w in ws)
         ch['lines'] = lines_for([w['text'] for w in ws], ch['max_w'])
         ch['key'] = (short, ch['f0'], ch['text'], ch['band'], ch['y'], ch['x'], tuple(map(tuple, ch['lines'])))   # tiles are cached by content
