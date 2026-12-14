@@ -11,7 +11,8 @@ on screens inside the drawing.
 ## Watch
 
 **The video:** `out/omc_1080p.mp4` (1920×1080, 24 fps, 5:24; −14.0 LUFS, true peak −2.2 dBTP). It opens with a 10 s cold
-open of the film, then the narration, then an 8 s end screen. Renders are not in git.
+open of the film, then the narration, then an 8 s end screen. `out/omc_1080p_subtitled.mp4` is the same video with the
+captions burned in (the same words and times as the .srt; the sound copied untouched). Renders are not in git.
 
 **To rebuild it** (from this folder):
 1. `bash tools/media/omc.sh`, then `for x in c01_03 c04_05 c06_07 c08_10; do bash tools/media/$x.sh; done`. These cut the
@@ -35,6 +36,9 @@ open of the film, then the narration, then an 8 s end screen. Renders are not in
 7. Mux: `ffmpeg -i out/omc_picture_inserts.mp4 -i out/mix/omc_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k
    -ar 48000 -shortest -movflags +faststart out/omc_1080p.mp4`.
 8. `python3 -I tools/make_captions.py` writes the captions and chapters (`publish/`).
+9. `uv run --no-project --with pillow python tools/burn_captions.py` burns them in (`out/omc_1080p_subtitled.mp4`); add
+   `--preview --sheets` for a fast burn and check sheets of every caption (`out/subs/check_*.jpg`). Where each caption sits
+   is a table in the tool, set by looking at every caption on the picture.
 
 **For upload** (`publish/`):
 - `description.txt` (with the chapters) and `upload.md` (titles, pinned comment, settings).
