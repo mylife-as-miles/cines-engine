@@ -19,9 +19,10 @@ STEPS = [
     ("R03", "prompts/refs/R03_sisyphus_sheet.md", "still"),
     ("R05", "prompts/refs/R05_slope_master.md", "still"),
     ("R06", "prompts/refs/R06_ink_sheet.md", "still"),
-    ("TX", "prompts/TX_media-switch.md", "test"),
-    ("B1", "prompts/B1_the-climb.md", "beat"),
-    ("B2", "prompts/B2_the-fall-and-return.md", "beat"),
+    ("R07", "prompts/refs/R07_cel_sheet.md", "still"),
+    ("L1", "prompts/L1_the-climb-live.md", "beat"),
+    ("C1", "prompts/C1_the-drawn-struggle.md", "beat"),
+    ("L2", "prompts/L2_the-fall-and-return-live.md", "beat"),
 ]
 
 
@@ -73,7 +74,7 @@ def package(code, rel, kind):
 
 
 PAGE = r"""<title>Sisyphus prompt sheet</title>
-<meta name="claude:search" content="A phone-friendly prompt sheet for the short film SISYPHUS: every Figma Weave prompt in the order it is made, each with its references, settings, what to check, and a copy button. A strip at the top shows the 90-second film as two HappyWan beats, coloured by medium. Like a call sheet or a production prompt book.">
+<meta name="claude:search" content="A phone-friendly prompt sheet for the short film SISYPHUS: every Figma Weave prompt in the order it is made, each with its references, settings, what to check, and a copy button. A strip at the top shows the 90-second film as three HappyWan generations, coloured by medium. Like a call sheet or a production prompt book.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -99,6 +100,7 @@ h1{font-variant-numeric:lining-nums;font:600 clamp(34px,6vw,52px)/1.05 "Cormoran
 .seg.ink{background:#fff;color:#111211;box-shadow:inset 0 0 0 2px #111211}
 .seg.abs{background:#111211;color:#fff}
 .seg.title{background:#000;color:#f2efe9}
+.seg.cel{background:#c9a27a;color:#111211}
 .seg span{display:none}
 .beats{display:flex;margin-top:8px;font-size:14px}
 .beats a{display:block;border-top:2px solid var(--ink);padding-top:6px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -136,10 +138,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <div class="band"><div class="wrap">
 <h1>SISYPHUS: the Weave prompts</h1>
 <p class="lede">In the order they are made. Each card has its references in @Image order, the node settings, what to check, and the prompt with a copy button. Entries close 13 December, 11:59 pm PT.</p>
-<div class="strip" id="strip" role="img" aria-label="The 90-second film: live 0:00 to 0:33, ink 0:33 to 0:57, live 0:57 to 1:28, title to 1:30; beat 1 to 0:43, beat 2 to 1:28"></div>
+<div class="strip" id="strip" role="img" aria-label="The 90-second film: live 0:00 to 0:33 (L1), colour cel 0:33 to 0:42, ink 0:42 to 0:50, abstract ink 0:50 to 0:59 (C1), live 0:59 to 1:28 (L2), title to 1:30"></div>
 <div class="beats" id="beats"></div>
-<div class="ticks"><span style="left:0">0:00</span><span style="left:36.7%">0:33</span><span style="left:47.8%">0:43</span><span style="left:63.3%">0:57</span><span style="right:0">1:30</span></div>
-<div class="legend"><span><i style="background:var(--clay)"></i>live</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #111211"></i>brush ink</span><span><i style="background:#111211"></i>abstract ink</span><span><i style="background:#000"></i>title (made here)</span></div>
+<div class="ticks"><span style="left:0">0:00</span><span style="left:36.7%">0:33</span><span style="left:46.7%">0:42</span><span style="left:65.6%">0:59</span><span style="right:0">1:30</span></div>
+<div class="legend"><span><i style="background:var(--clay)"></i>live</span><span><i style="background:#c9a27a"></i>colour cel</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #111211"></i>brush ink</span><span><i style="background:#111211"></i>abstract ink</span><span><i style="background:#000"></i>title (made here)</span></div>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap">
@@ -151,7 +153,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,SFMon
 <script>
 {
 const DATA = JSON.parse(document.getElementById('data').textContent);
-const SHOTS = [[1,5,'live'],[2,7,'live'],[3,8,'live'],[4,7,'live'],[5,6,'live'],[6,10,'ink'],[7,7,'ink'],[8,7,'abs'],[9,6,'live'],[10,6,'live'],[11,8,'live'],[12,6,'live'],[13,5,'live'],[14,2,'title']];
+const SHOTS = [[1,5,'live'],[2,7,'live'],[3,8,'live'],[4,7,'live'],[5,6,'live'],[6,9,'cel'],[7,8,'ink'],[8,9,'abs'],[9,5,'live'],[10,6,'live'],[11,8,'live'],[12,5,'live'],[13,5,'live'],[14,2,'title']];
 const strip = document.getElementById('strip');
 SHOTS.forEach(([n,d,k]) => {
   const s = document.createElement('div');
@@ -160,7 +162,7 @@ SHOTS.forEach(([n,d,k]) => {
   s.appendChild(t); strip.appendChild(s);
 });
 const beats = document.getElementById('beats');
-[['B1','Beat 1 · the climb',43],['B2','Beat 2 · the fall and the return',45],['','',2]].forEach(([c,l,d]) => {
+[['L1','L1 · the climb, live',33],['C1','C1 · cel, ink, abstract',26],['L2','L2 · the fall and return, live',29],['','',2]].forEach(([c,l,d]) => {
   const a = document.createElement(c ? 'a' : 'span');
   if (c) { a.href = '#' + c; a.textContent = l; }
   a.style.width = (d / 90 * 100) + '%'; beats.appendChild(a);
