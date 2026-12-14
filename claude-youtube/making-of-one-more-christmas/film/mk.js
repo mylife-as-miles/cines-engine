@@ -54,15 +54,9 @@
   // ------------------------------------------------------------ media
   // Paths relative to the production folder. Stills from the films live in out/media (made by tools/media.py, not in git);
   // reference sheets are read where they are committed.
-  MK.MEDIA = {
-    woh_cathedral: 'out/media/woh_5.jpg', woh_girl: 'out/media/woh_50.jpg', woh_council: 'out/media/woh_120.jpg',
-    woh_door: 'out/media/woh_170.jpg', woh_fleet: 'out/media/woh_290.jpg', woh_chalk: 'out/media/woh_305.jpg',
-    dw_finger: 'out/media/dw_83.jpg', dw_depressing: 'out/media/dw_264.jpg', dw_dontknow: 'out/media/dw_440.5.jpg',
-    dw_chazron: 'out/media/dw_120.jpg', dw_stan: 'out/media/dw_200.jpg',
-    ref_stan: '../../ai-film/d-word/refs/C01_stan_sheet.png', ref_karen: '../../ai-film/d-word/refs/C05_karen_sheet.png',
-    ref_office: '../../ai-film/d-word/refs/E01_open-office.png', ref_terminal: '../../ai-film/d-word/refs/P06_soul-intake-terminal.png',
-    ref_serath: '../../ai-film/the-weight-of-heaven/refs/CHAR_C01_serath.jpg', ref_cathedral: '../../ai-film/the-weight-of-heaven/refs/ENV_E01_cathedral.jpg',
-    ref_bell: '../../ai-film/the-weight-of-heaven/refs/PROP_P01_marriage-bell.jpg', ref_flagship: '../../ai-film/the-weight-of-heaven/refs/SHIP_V01_flagship.jpg',
+  MK.MEDIA = {   // One More Christmas: the stills tools/media/omc.sh makes in out/media/omc (the sheets and frames of the film)
+    omc_face: 'out/media/omc/f_face_glass.jpg', omc_bakery: 'out/media/omc/f_bakery.jpg', omc_gate: 'out/media/omc/f_gate_facing.jpg',
+    omc_window: 'out/media/omc/f_window.jpg', omc_old_end: 'out/media/omc/f_old_ending.jpg',
   };
   MK.img = {};
   MK.add = function (map) { Object.assign(MK.MEDIA, map); };   // a sequence registers its own media at load time
@@ -494,15 +488,16 @@
   // ------------------------------------------------------------ the title lock-up (A's opening title)
   // capitals on two lines, WITH CLAUDE in yellow, the cines-engine chip under them; (x, y) the lock-up's centre (the middle of the
   // first line's baseline-to-second-line gap); s its scale (1 = the opening's 132 px). o.chip false leaves the chip out.
+  MK.TITLE = { l1: 'HOW I MADE', l2: 'ONE MORE CHRISTMAS', chip: 'with Claude' };
   MK.titleLockup = function (g, x, y, s, o) {
     o = o || {}; g.save(); g.translate(x, y); if (s !== 1) g.scale(s, s);
-    MK.bigText(g, 'HOW WE MAKE FILMS', 0, -40, { px: 132, color: '#FFFFFF' });
-    MK.bigText(g, 'WITH CLAUDE', 0, 116, { px: 132, color: '#FFE08A' });
-    if (o.chip !== false) MK.chip(g, 'cines-engine', 0, 236, { px: 56, color: TEAL });
+    MK.bigText(g, MK.TITLE.l1, 0, -40, { px: 132, color: '#FFFFFF' });
+    MK.bigText(g, MK.TITLE.l2, 0, 116, { px: 132, color: '#FFE08A' });
+    if (o.chip !== false) MK.chip(g, MK.TITLE.chip, 0, 236, { px: 56, color: TEAL });
     g.restore();
   };
   // the lock-up's half-width at s 1 (its widest line with the ink outline), to place it: its right edge is x + halfW * s
-  MK.titleLockup.halfW = function (g) { g.save(); g.font = '900 132px ' + FONT; const w = g.measureText('HOW WE MAKE FILMS').width; g.restore(); return w / 2 + 132 * 0.08; };
+  MK.titleLockup.halfW = function (g) { g.save(); g.font = '900 132px ' + FONT; const w = Math.max(g.measureText(MK.TITLE.l1).width, g.measureText(MK.TITLE.l2).width); g.restore(); return w / 2 + 132 * 0.08; };
 
   // ------------------------------------------------------------ the agents and reviewers (each a small Claude Code window)
   // the six agents of Seven Days of No (its README), each a small Claude Code window with its job on a teal chip; who only keys the
@@ -553,11 +548,8 @@
   MK.STUDIO = {
     desk: { x: 80, y: 770, w: 1060, floor: 975 }, laptop: { cx: 560, sw: 600, sh: 375 }, phones: { x: 1010, y: 658, s: 0.44 },
     chair: { x: 1330, y: 1012, s: 1 }, hero: { x: 1730, y: 1012, s: 0.66 },
-    shelf: { x: 100, y: 232, w: 450, tw: 136, th: 80 }, thumbs: ['a_th_ld', 'a_th_7d'], can: { s: 0.2 }, book: { s: 0.4, pages: 9 },
+    shelf: { x: 100, y: 232, w: 450, tw: 136, th: 80 }, thumbs: ['omc_window'], can: { s: 0.2 }, book: { s: 0.4, pages: 9 },
   };
-  // the merged films' thumbnails (A's stills; also registered by C03/C04)
-  MK.add({ a_th_ld: 'out/media/a/c03_thumb_long-distance.jpg', a_th_7d: 'out/media/a/c03_thumb_seven-days-of-no.jpg', a_th_fb: 'out/media/a/c03_thumb_firstborn.jpg',
-    a_th_yc: 'out/media/a/c03_thumb_youve-changed.jpg', a_th_tp: 'out/media/a/c03_thumb_i-told-one-person.jpg' });
   // o: wall, floor, floorY (the room); shelf (o.shelf.thumbs, tw, th; a function draws more on it: fn(g, shelf)), shelfCan (the film
   // can on the shelf, chapters 10 on; o.canLabel), book (the handbook on the shelf: true or {pages, s}); desk; laptop ({sw, sh, screen
   // (g, r), bg}); phones ({x, y, s, label, cable, rot}); chair (MK.chair's options: name, tick, note, stamp, dim; and x, y, s);

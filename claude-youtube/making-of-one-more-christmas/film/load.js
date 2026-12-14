@@ -3,13 +3,7 @@
    graphics and staging (film/fb.js: GFX.flipBubble, STAGE.kitDraw, ...), this video's staging and the stand-ins for the kit pieces
    still being drawn (film/yc.js), I Told One Person's staging and its stand-ins for the kit pieces being drawn now (film/told.js), the development sound, then every sequence, then builds the timeline.
    Usage: FILM_LOAD(base).then(FILM => ...). */
-window.FILM_SEQUENCES = window.FILM_SEQUENCES || [
-  'C00_cold', 'C01_hook', 'C02_overview', 'C03_engine', 'C04_recipe',
-  'C05_woh_story', 'C06_look', 'C07_refs', 'C08_prompt', 'C09_takes', 'C10_edit',
-  'C11_dw_story', 'C12_dw_look', 'C13_capcut', 'C14_cleanup', 'C15_dw_sound', 'C16_voices',
-  'B01_blender', 'G01_game', 'F01_film', 'Y01_series', 'M01_motion', 'V01_style',
-  'C17_listen', 'C18_agents', 'C19_short', 'C20_cost', 'C21_end',
-];
+window.FILM_SEQUENCES = window.FILM_SEQUENCES || ['C00_cold', 'C01_hook', 'C04_sheets', 'C07_review'];
 window.FILM_LOAD = async function (base, opts) {
   base = base || ''; opts = opts || {};
   const add = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
