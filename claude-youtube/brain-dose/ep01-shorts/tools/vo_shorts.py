@@ -49,7 +49,8 @@ check.json. Name it (or one of its S4_ ids) and every command works on it alone;
 - the budget is the batch's own (its lines x 3 + its retake cap x 3), counted against the ledger's entries for its own
   ids, so Shorts 01-03's 102 is untouched;
 - its requests are sent once each: a cap, quota or rate-limit answer stops the run, and nothing is retried, by this
-  tool or by the HTTP helper (call_once, in place of vo.call's back-off);
+  tool or by the HTTP helper (call_once, in place of vo.call's back-off); a request that went out and failed is written
+  to the ledger too ('failed'), so it counts against the budget and a re-run can never pass the cap;
 - two new kinds, held to the voice (pitch, timbre) but not to the pace band, as the questions are: 'hook' (the cold
   open's two short statements) and 'term' (a three-word line that names the term: a voiced rate over three long words
   reads slow whatever the read);
@@ -137,7 +138,14 @@ HOLD = {             # after this line: (gap, why); the directors' holds go here
                     "side, the belt winds down"),
 }
 MAX_HOLD = {'S3_2': 2.0}   # the script's ceilings on a hold
-PICKS, PICK_WHY = {}, {}   # overrides of the scored pick, with the reasons
+PICKS = {'S4_7': 2}        # overrides of the scored pick, with the reasons
+PICK_WHY = {
+    'S4_7': ("all three takes drift low and slow with 'low and even' (t1 83.4 Hz 2.37 w/s, t2 83.9 Hz 2.28, t3 77.4 Hz "
+             "2.59; scores -4.87/-4.94/-4.86, a tie) and the retake round was refused (HTTP 402, prepayment credits "
+             "depleted; nothing resent). t2 is the one without vocal fry, the nearest to Ep01's voice: pyin frames under "
+             "75 Hz by sentence 0/0/10 % (t3 0/63/24 %, t1 7/33/33 %), and earshot hears its last sentence as a smooth "
+             "narrator (gravelly 0.11 of the forced choice; t3 0.88). Still slow and low: a drift kept on purpose"),
+}
 assert all(HOLD[k][0] <= v for k, v in MAX_HOLD.items() if k in HOLD), 'a hold is longer than the script allows'
 
 
@@ -242,6 +250,7 @@ def run_jobs(jobs):
     print(len(jobs), 'requests;', spent, 'in the ledger before', flush=True)
     import threading
     stop = threading.Event()                  # a cap or quota answer stops the run: nothing queued after it is sent, nothing retried
+    lock = threading.Lock()
 
     def one(l, n):
         if stop.is_set():
@@ -249,11 +258,19 @@ def run_jobs(jobs):
         try:
             return vo.speak_one(l, n)
         except Exception as e:
-            if re.search(r'429|quota|rate.?limit|resource.?exhausted|\bcap\b', str(e), re.I):
+            if re.search(r'HTTP 40[23]\b|429|quota|rate.?limit|resource.?exhausted|\bcap\b|credits?\b.*deplet|payment.?required|billing',
+                         str(e), re.I):            # 402: "Your prepayment credits are depleted" (2026-12-14, S4_7's retakes)
                 stop.set()
+            if BATCH != SHORTS:               # Short 04: a request that went out and failed still counts against the
+                with lock, open(os.path.join(vo.TAKES, 'requests.jsonl'), 'a') as f:     # budget, so a re-run can never
+                    f.write(json.dumps({'id': l['id'], 'take': n, 'model': vo.MODEL, 'voice': vo.VOICE,  # pass the cap
+                                        'text': l['text'], 'style': l['style'], 'failed': str(e)[:300],
+                                        'at': __import__('time').strftime('%Y-%m-%dT%H:%M:%S')}) + '\n')
             raise
 
-    with ThreadPoolExecutor(3) as ex:
+    # Short 04: one request at a time, so a cap answer stops the very next one (three at once sent S4_7's three retakes
+    # together into a 402, 2026-12-14); Shorts 01-03 as they were
+    with ThreadPoolExecutor(3 if BATCH == SHORTS else 1) as ex:
         futs = {ex.submit(one, l, n): (l['id'], n) for l, n in jobs}
         for f, (lid, n) in futs.items():
             try:
@@ -276,12 +293,17 @@ def cmd_speak():
 
 def retake_style(line, flags):
     """the style for the retake round, from the pick's flags: fast -> Ep01's measured cue (-10 % in its takes); high ->
-    'low and even' (Ep01's naming lines came down to 87-98 Hz with it); a misread or a slow read -> the same style"""
+    'low and even' (Ep01's naming lines came down to 87-98 Hz with it); low (Short 04) -> without 'low and even'; a
+    misread or a slow read -> the same style"""
     s = line['style']
     if any(f.startswith('pace') and 'fast' in f for f in flags) and RELAXED not in s:
         s += ', ' + RELAXED
     if any(f.startswith('pitch') and 'high' in f for f in flags) and LOW not in s:
         s += ', ' + LOW
+    if BATCH != SHORTS and any(f.startswith('pitch') and 'low' in f for f in flags) and LOW in s:
+        # Short 04: the mirror of the high rule. 'low and even' took S4_7's three takes to 77-84 Hz (Ep01's picks: 95),
+        # so a low read loses it (Shorts 01-03 had no low flag; their rules are as they were)
+        s = ', '.join(p for p in s.split(', ') if p != LOW)
     return s
 
 

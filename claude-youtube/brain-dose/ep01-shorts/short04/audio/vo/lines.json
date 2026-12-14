@@ -1,0 +1,532 @@
+{
+ "file": "short04/audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 74.69,
+ "target_s": 83,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's)",
+ "head_s": 0.3,
+ "tail_s": 1.4,
+ "gap_s": 0.4,
+ "row_gap_s": 0.55,
+ "sentence_gap_range_s": [
+  0.3,
+  0.45
+ ],
+ "beat_s": {},
+ "holds": {
+  "S4_3": {
+   "gap_s": 0.6,
+   "why": "Sam's posture change lands before the match cut to the faces",
+   "max_s": null
+  },
+  "S4_6": {
+   "gap_s": 0.5,
+   "why": "the door click on \"gone\", then the cut to the machine",
+   "max_s": null
+  },
+  "S4_12": {
+   "gap_s": 1.2,
+   "why": "the PDF's brief active hold (01:08-01:16) after the observer question: Sam watches the incident from the side, the belt winds down",
+   "max_s": null
+  }
+ },
+ "level": {
+  "how": "each line 70 % of the way to the median loud level of short04's own picks (its own batch, so Shorts 01-03 never change); one peak gain, the peak at -3 dBFS; the mix sets the level",
+  "peak_dbfs": -3.0
+ },
+ "pace": {
+  "words": 171,
+  "speech_s": 72.99,
+  "wpm_first_to_last_word": 140.6,
+  "wpm_explanatory_rows_median": 155.3,
+  "target_wpm": [
+   150,
+   155
+  ],
+  "how": "words / (first word start to last word end), per script row and over the Short"
+ },
+ "rows": [
+  {
+   "row": "00:00-00:07",
+   "pdf": "00:00-00:07",
+   "speech_t0": 0.3,
+   "speech_t1": 5.95,
+   "words": 15,
+   "wpm": 159.3,
+   "explanatory": false,
+   "lines": [
+    "S4_1",
+    "S4_2",
+    "S4_3"
+   ]
+  },
+  {
+   "row": "00:07-00:18",
+   "pdf": "00:07-00:18",
+   "speech_t0": 6.55,
+   "speech_t1": 15.51,
+   "words": 23,
+   "wpm": 154.0,
+   "explanatory": true,
+   "lines": [
+    "S4_4"
+   ]
+  },
+  {
+   "row": "00:18-00:25",
+   "pdf": "00:18-00:25",
+   "speech_t0": 16.06,
+   "speech_t1": 22.33,
+   "words": 14,
+   "wpm": 134.0,
+   "explanatory": false,
+   "lines": [
+    "S4_5",
+    "S4_6"
+   ]
+  },
+  {
+   "row": "00:25-00:33",
+   "pdf": "00:25-00:33",
+   "speech_t0": 22.83,
+   "speech_t1": 31.29,
+   "words": 18,
+   "wpm": 127.7,
+   "explanatory": true,
+   "lines": [
+    "S4_7"
+   ]
+  },
+  {
+   "row": "00:33-00:45",
+   "pdf": "00:33-00:45",
+   "speech_t0": 31.84,
+   "speech_t1": 41.47,
+   "words": 25,
+   "wpm": 155.8,
+   "explanatory": true,
+   "lines": [
+    "S4_8"
+   ]
+  },
+  {
+   "row": "00:45-00:54",
+   "pdf": "00:45-00:54",
+   "speech_t0": 42.02,
+   "speech_t1": 48.56,
+   "words": 19,
+   "wpm": 174.3,
+   "explanatory": true,
+   "lines": [
+    "S4_9"
+   ]
+  },
+  {
+   "row": "00:54-01:08",
+   "pdf": "00:54-01:08",
+   "speech_t0": 49.11,
+   "speech_t1": 60.7,
+   "words": 30,
+   "wpm": 155.3,
+   "explanatory": true,
+   "lines": [
+    "S4_10"
+   ]
+  },
+  {
+   "row": "01:08-01:16",
+   "pdf": "01:08-01:16",
+   "speech_t0": 61.25,
+   "speech_t1": 68.05,
+   "words": 15,
+   "wpm": 132.4,
+   "explanatory": false,
+   "lines": [
+    "S4_11",
+    "S4_12"
+   ]
+  },
+  {
+   "row": "01:16-01:23",
+   "pdf": "01:16-01:23",
+   "speech_t0": 69.25,
+   "speech_t1": 73.29,
+   "words": 12,
+   "wpm": 178.2,
+   "explanatory": false,
+   "lines": [
+    "S4_13",
+    "S4_14"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "S4_1",
+   "row": "00:00-00:07",
+   "kind": "hook",
+   "text": "Someone walks in angry.",
+   "style": "calm, observational, plain",
+   "t0": 0.25,
+   "t1": 1.9,
+   "speech_t0": 0.3,
+   "speech_t1": 1.86,
+   "gap_before_s": 0.3,
+   "take": "audio/vo/takes/S4_1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S4_1_t1.wav",
+    "audio/vo/takes/S4_1_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.72
+  },
+  {
+   "id": "S4_2",
+   "row": "00:00-00:07",
+   "kind": "hook",
+   "text": "They don't say a word.",
+   "style": "calm, observational, plain, no lift at the end",
+   "t0": 2.22,
+   "t1": 3.49,
+   "speech_t0": 2.26,
+   "speech_t1": 3.36,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S4_2_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S4_2_t1.wav",
+    "audio/vo/takes/S4_2_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.0
+  },
+  {
+   "id": "S4_3",
+   "row": "00:00-00:07",
+   "kind": "question",
+   "text": "So why are you angry too?",
+   "style": "gentle, a quiet question to the listener, low and even",
+   "t0": 3.72,
+   "t1": 5.978,
+   "speech_t0": 3.76,
+   "speech_t1": 5.95,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S4_3_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S4_3_t2.wav",
+    "audio/vo/takes/S4_3_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.55,
+   "tightened": [
+    {
+     "at": 0.42,
+     "was_s": 0.56,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S4_4",
+   "row": "00:07-00:18",
+   "kind": "explain",
+   "text": "In one experiment, people watched faces turn angry or happy. Those who saw angry faces felt angrier, even during a demanding memory task.",
+   "style": "clear, matter-of-fact",
+   "t0": 6.55,
+   "t1": 15.591,
+   "speech_t0": 6.55,
+   "speech_t1": 15.51,
+   "gap_before_s": 0.6,
+   "take": "audio/vo/takes/S4_4_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S4_4_t1.wav",
+    "audio/vo/takes/S4_4_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.57,
+   "gap_why": "Sam's posture change lands before the match cut to the faces",
+   "tightened": [
+    {
+     "at": 3.84,
+     "was_s": 0.7,
+     "now_s": 0.251
+    },
+    {
+     "at": 7.2,
+     "was_s": 0.41,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Those",
+     "read_s": 0.8,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S4_5",
+   "row": "00:18-00:25",
+   "kind": "term",
+   "text": "That's emotional contagion.",
+   "style": "clear, matter-of-fact, naming it, low and even",
+   "t0": 16.0,
+   "t1": 17.68,
+   "speech_t0": 16.06,
+   "speech_t1": 17.55,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S4_5_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S4_5_t1.wav",
+    "audio/vo/takes/S4_5_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.92,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S4_6",
+   "row": "00:18-00:25",
+   "kind": "question",
+   "text": "But why can the anger stay long after the person's gone?",
+   "style": "gentle, a quiet question to the listener, low and even",
+   "t0": 17.95,
+   "t1": 22.359,
+   "speech_t0": 17.95,
+   "speech_t1": 22.33,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S4_6_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S4_6_t1.wav",
+    "audio/vo/takes/S4_6_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.26,
+   "tightened": [
+    {
+     "at": 0.16,
+     "was_s": 0.31,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S4_7",
+   "row": "00:25-00:33",
+   "kind": "explain",
+   "text": "Sometimes, you keep replaying what happened. That's anger rumination. Each replay can give the feeling a second life.",
+   "style": "calm, plain, matter-of-fact, naming it, low and even",
+   "t0": 22.82,
+   "t1": 31.458,
+   "speech_t0": 22.83,
+   "speech_t1": 31.29,
+   "gap_before_s": 0.5,
+   "take": "audio/vo/takes/S4_7_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S4_7_t1.wav",
+    "audio/vo/takes/S4_7_t3.wav"
+   ],
+   "why": "all three takes drift low and slow with 'low and even' (t1 83.4 Hz 2.37 w/s, t2 83.9 Hz 2.28, t3 77.4 Hz 2.59; scores -4.87/-4.94/-4.86, a tie) and the retake round was refused (HTTP 402, prepayment credits depleted; nothing resent). t2 is the one without vocal fry, the nearest to Ep01's voice: pyin frames under 75 Hz by sentence 0/0/10 % (t3 0/63/24 %, t1 7/33/33 %), and earshot hears its last sentence as a smooth narrator (gravelly 0.11 of the forced choice; t3 0.88). Still slow and low: a drift kept on purpose",
+   "gain_db": -1.71,
+   "gap_why": "the door click on \"gone\", then the cut to the machine",
+   "tightened": [
+    {
+     "at": 3.4,
+     "was_s": 0.47,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.7,
+     "was_s": 0.65,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "That's",
+     "read_s": 0.97,
+     "now_s": 0.45,
+     "beat": false
+    },
+    {
+     "before": "Each",
+     "read_s": 0.99,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S4_8",
+   "row": "00:33-00:45",
+   "kind": "explain",
+   "text": "In 2008, researchers Rebecca Ray, Frank Wilhelm and James Gross conducted two studies in which participants recalled an experience that had recently made them angry.",
+   "style": "clear, matter-of-fact",
+   "t0": 31.83,
+   "t1": 41.499,
+   "speech_t0": 31.84,
+   "speech_t1": 41.47,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S4_8_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S4_8_t2.wav",
+    "audio/vo/takes/S4_8_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.52,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S4_9",
+   "row": "00:45-00:54",
+   "kind": "explain",
+   "text": "Some were instructed to dwell on the experience, while others were asked to reinterpret it from a different perspective.",
+   "style": "clear, matter-of-fact",
+   "t0": 42.02,
+   "t1": 48.609,
+   "speech_t0": 42.02,
+   "speech_t1": 48.56,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S4_9_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S4_9_t1.wav",
+    "audio/vo/takes/S4_9_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.95,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S4_10",
+   "row": "00:54-01:08",
+   "kind": "explain",
+   "text": "The researchers found that those who dwelled on the experience felt angrier, continued thinking about it more persistently, and showed greater physiological signs of stress than those who reinterpreted it.",
+   "style": "clear, matter-of-fact, listing them evenly",
+   "t0": 49.11,
+   "t1": 61.039,
+   "speech_t0": 49.11,
+   "speech_t1": 60.7,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S4_10_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S4_10_t1.wav",
+    "audio/vo/takes/S4_10_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.3,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 4.36,
+     "was_s": 0.57,
+     "now_s": 0.25
+    },
+    {
+     "at": 7.41,
+     "was_s": 0.41,
+     "now_s": 0.249
+    },
+    {
+     "at": 10.36,
+     "was_s": 0.35,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S4_11",
+   "row": "01:08-01:16",
+   "kind": "term",
+   "text": "That's cognitive reappraisal.",
+   "style": "clear, matter-of-fact, naming it, low and even",
+   "t0": 61.25,
+   "t1": 63.14,
+   "speech_t0": 61.25,
+   "speech_t1": 63.07,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S4_11_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S4_11_t1.wav",
+    "audio/vo/takes/S4_11_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.62,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S4_12",
+   "row": "01:08-01:16",
+   "kind": "question",
+   "text": "Try asking: what would this look like to someone outside the argument?",
+   "style": "gentle, a quiet question to the listener, low and even",
+   "t0": 63.47,
+   "t1": 68.148,
+   "speech_t0": 63.47,
+   "speech_t1": 68.05,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S4_12_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S4_12_t1.wav",
+    "audio/vo/takes/S4_12_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.9,
+   "tightened": [
+    {
+     "at": 0.87,
+     "was_s": 0.41,
+     "now_s": 0.248
+    }
+   ]
+  },
+  {
+   "id": "S4_13",
+   "row": "01:16-01:23",
+   "kind": "closer",
+   "text": "You can still disagree.",
+   "style": "calm, plain, matter-of-fact",
+   "t0": 69.16,
+   "t1": 70.45,
+   "speech_t0": 69.25,
+   "speech_t1": 70.4,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S4_13_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S4_13_t2.wav",
+    "audio/vo/takes/S4_13_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.55,
+   "gap_why": "the PDF's brief active hold (01:08-01:16) after the observer question: Sam watches the incident from the side, the belt winds down"
+  },
+  {
+   "id": "S4_14",
+   "row": "01:16-01:23",
+   "kind": "closer",
+   "text": "You just don't have to inherit their mood.",
+   "style": "calm, plain, quiet, no lift at the end",
+   "t0": 70.77,
+   "t1": 73.469,
+   "speech_t0": 70.8,
+   "speech_t1": 73.29,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S4_14_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S4_14_t1.wav",
+    "audio/vo/takes/S4_14_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.02
+  }
+ ],
+ "md5_f32": "20836d7e62c675f5a931e4c452cc7a74",
+ "whisper": {
+  "word_errors": 0,
+  "words": 173,
+  "ops": [],
+  "text": "Someone walks in angry. They don't say a word. So why are you angry too? In one experiment, people watched faces turn angry or happy. Those who saw angry faces felt angrier, even during a demanding memory task. That's emotional contagion. But why can the anger stay long after the person's gone? Sometimes you keep replaying what happened. That's anger rumination. Each replay can give the feeling a second life. In 2008, researchers Rebecca Ray, Frank Wilhelm, and James Gross conducted two studies in which participants recalled an experience that had recently made them angry. Some were instructed to dwell on the experience, while others were asked to reinterpret it from a different perspective. The researchers found that those who dwelled on the experience felt angrier, continued thinking about it more persistently, and showed greater physiological signs of stress than those who reinterpreted it. That's cognitive reappraisal. Try asking, what would this look like to someone outside the argument? You can still disagree. You just don't have to inherit their mood."
+ }
+}
