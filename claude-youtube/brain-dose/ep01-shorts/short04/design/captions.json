@@ -14,24 +14,24 @@
       "to": "S4_5.contagion.end+0.3",
       "band": "hidden",
       "why": "shot CITY: the label EMOTIONAL CONTAGION (x 540, y 310-450) drops in on 'emotional' and shows the words; 'That's' alone would only flash before it",
-      "t0": 18.25,
-      "t1": 20.149
+      "t0": 16.01,
+      "t1": 17.85
     },
     {
       "from": "S4_7.That's-0.05",
       "to": "S4_7.rumination.end+0.3",
       "band": "hidden",
       "why": "shot REPLAY: the label ANGER RUMINATION drops in on 'anger' (y 310-450) and shows the words",
-      "t0": 28,
-      "t1": 29.787
+      "t0": 26.15,
+      "t1": 28.04
     },
     {
       "from": "S4_8.In-0.05",
       "to": "S4_8.Gross.end+0.2",
       "band": "hidden",
       "why": "shot SETUP: 2008 and the three names come in one by one on their words (y 670-1110) and show them; the caption returns with 'conducted', as the pan down starts",
-      "t0": 33.25,
-      "t1": 37.919
+      "t0": 31.79,
+      "t1": 36.45
     },
     {
       "from": "S4_10.The-0.05",
@@ -40,16 +40,16 @@
       "y": 1430,
       "max_w": 860,
       "why": "shot SPLIT, the results: the three findings fill the left column down to y 1310 (sizes 42 px, blocks centred on 1000/1118/1258), so the whole sentence sits a little lower, under them, from its first word (no jump mid-sentence); max_w 860 keeps every chunk on one line (a second line would climb into the third finding)",
-      "t0": 54.25,
-      "t1": 67.268
+      "t0": 49.06,
+      "t1": 61
     },
     {
       "from": "S4_11.That's-0.05",
       "to": "S4_11.reappraisal.end+0.3",
       "band": "hidden",
       "why": "shot REFRAME: the label COGNITIVE REAPPRAISAL drops in on 'cognitive' and shows the words",
-      "t0": 68.25,
-      "t1": 70.245
+      "t0": 61.2,
+      "t1": 63.37
     }
   ],
   "placement_by_shot": {

@@ -9,12 +9,15 @@
   short04 vo.wav); window.CUES (design/cues.json); window.READY. 24 fps, drawings on 2s (floor(t*12)), 1s only inside
   the declared windows. Deterministic: no Math.random, no clock.
   Timing: every beat hangs on a word of Sound's line ids (S4_1 .. S4_14) through S04.W; src/s04_timing.js is the word
-  table (tools/retime.js: the provisional PDF grid now, Sound's words.json later). Nothing narrated is hard-coded in seconds.
-  Kits (read-only): POPW / POPP / BDR. Short 04's own kits (kit/world.js: POPW.short04, Sets; kit/people.js: POPP.short04,
-  Cast) are not wired yet: src/s04_standins.js draws labelled stand-ins in their place (S04.standin records each one;
-  the renderer lists them and every frame prints its own in the bottom chrome). The page only stages: marks, cameras,
-  timing. Render: tools/render_s04.js (see its header). Modes: 'short04' (the film), 'alt1' (the optional [1] graphic,
-  a board alternative); window.BOARD = the key drawings.
+  table (tools/retime.js). Nothing narrated is hard-coded in seconds.
+  Kits (read-only): POPW / POPP / BDR, and Short 04's own: kit/world.js (POPW.short04, Sets: every set, prop and piece
+  of type) and kit/people.js (POPP.short04, Cast: every figure, through its hooks). The page only stages: marks,
+  cameras, acting, timing. Render: tools/render_s04.js. Modes: 'short04' (the film), 'alt1' (the optional [1] graphic,
+  a board alternative, not in the cut); window.BOARD = the key drawings.
+  Marks this page picks (REQUESTS.md): the lap sphere at (385, 1182), 20 px left of Sets' (405, 1182), so it clears the
+  cup's handle; the set-down at Sets' rest (822, 1050) r 140 (clear of the saucer); the step-off to (-20, 1580), the
+  scale growing 1.15 -> 1.3 as he lands; FACES bubble B moved right of participant A's legs; the findings in the PDF's
+  page-1 wording (Sets' 'precise'), 44 px.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -23,550 +26,613 @@
 <script src="../../../../pop-test/kit/pop_world.js"></script>
 <script src="../../../../pop-test/kit/pop_people.js"></script>
 <script src="../../../kit/bd_research.js"></script>
+<script src="../kit/people.js"></script>
+<script src="../kit/world.js"></script>
 <script src="s04_timing.js"></script>
 <script src="s04_common.js"></script>
-<script src="s04_standins.js"></script>
 <script>
 'use strict';
 const { q12, clamp, lerp, smooth, easeOut, easeIn, D12, W } = S04;
 POPW.setPalette('editorial');
-const C = ST.C, LW = ST.LW;
+const K = POPW.short04, P = POPP.short04, TOK = K.TOK, LW = 2.75;
 
 // ===================================================================================== the timeline (every beat on a word)
 const Wd = (l, w, n) => W(l, w, n).t0, We = (l, w, n) => W(l, w, n).t1;
 const T = {};
 function buildT() {
-  // ---- TEA: the cold open. Frame 0 already moves: the sphere pushes in from the right and bumps the table (1s rattle)
+  // ---- TEA: the cold open. Frame 0 already moves: the visitor's sphere comes in from the right and bumps the table (1s)
   T.bump = 0;
-  T.look = q12(Math.max(4 / 12, Wd('S4_1', 'Someone') - 0.05));        // Sam looks up from his tea
-  T.pull = q12(Wd('S4_1', 'walks'));                                    // pull back: the visitor, the door open behind
-  T.stop = q12(Math.max(T.pull + 8 / 12, Wd('S4_1', 'angry')));        // the visitor stops at the table: the hard stare
+  T.pull = q12(Wd('S4_1', 'walks'));                                    // the camera pulls back: the visitor, walking in
+  T.stop = q12(Math.max(T.pull + 6 / 12, Wd('S4_1', 'angry')));        // the visitor stops at the table: the hard stare
   T.offer = q12(Math.max(T.stop + 4 / 12, Wd('S4_2', 'They')));        // holds it out over the table (mouth shut: silent)
-  T.give = q12(Math.max(T.offer + 6 / 12, Wd('S4_2', 'word')));        // deposits it in his arms: the dry THUD (1s)
-  T.leave = q12(Math.max(T.give + 6 / 12, Wd('S4_3', 'So')));          // the visitor turns and walks out by the door
-  T.posture = q12(Wd('S4_3', 'angry'));                                 // Sam's posture changes: shoulders up, brows down, flush
-  T.push = q12(Math.max(T.posture + 6 / 12, We('S4_3', 'too') + 0.1)); // push in on the sphere (4 drawings) for the match
+  T.give = q12(Math.max(T.offer + 8 / 12, Wd('S4_2', 'word')));        // the weight lands in his arms: the dry THUD (1s)
+  T.leave = q12(Math.max(T.give + 8 / 12, Wd('S4_3', 'So')));          // the visitor turns, goes to the door, out
+  T.posture = q12(Math.max(T.give + 6 / 12, Wd('S4_3', 'angry')));     // Sam's posture changes: shoulders up, brows down, flush
+  T.push = q12(Math.max(T.posture + 8 / 12, We('S4_3', 'too') + 0.1)); // push in on the sphere (4 drawings) for the match
   // ---- FACES: evidence [1]
   T.faces = q12(Math.max(T.push + 5 / 12, Wd('S4_4', 'In') - 0.35));  // match cut: the sphere -> an angry face on screen A
   T.pullF = T.faces + 3 / 12;                                           // pull back over 6 drawings: two rows, two screens
-  T.src1 = T.pullF + 7 / 12;                                            // source card [1] wipes on
   T.pw = T.pullF + 2 / 12;                                              // the password dots fill, one a drawing
-  T.turn1 = q12(Wd('S4_4', 'faces', 1));                                // neutral faces turn: A angry, B happy
+  T.src1 = T.pullF + 7 / 12;                                            // source card [1] wipes on
+  T.turn1 = q12(Math.max(T.src1 + 2 / 12, Wd('S4_4', 'turn')));        // neutral faces turn: A angry, B happy
   T.turn2 = q12(Wd('S4_4', 'Those'));                                   // the next pair of faces turns
-  T.angrier = q12(Wd('S4_4', 'angrier'));                               // participant A tightens; a small sphere in front of A
+  T.angrier = q12(Wd('S4_4', 'angrier'));                               // participant A tightens; a small sphere on A's desk
   T.memory = q12(Wd('S4_4', 'memory'));                                 // the password bubbles pulse: the task goes on
   // ---- CITY: emotional contagion
   T.city = q12(Math.max(T.memory + 10 / 12, Wd('S4_5', "That's") - 0.25));
-  T.pass1 = q12(Math.max(T.city + 2 / 12, Wd('S4_5', "That's")));
+  T.pass1 = q12(Math.max(T.city + 4 / 12, Wd('S4_5', "That's")));
   T.label1 = q12(Wd('S4_5', 'emotional'));                              // EMOTIONAL CONTAGION drops in
-  T.pass2 = q12(Math.max(T.pass1 + 5 / 12, Wd('S4_5', 'emotional') + 0.2));
-  T.pass3 = q12(Math.max(T.pass2 + 5 / 12, Wd('S4_5', 'contagion')));
+  T.pass2 = q12(Math.max(T.pass1 + 6 / 12, Wd('S4_5', 'emotional') + 0.25));
+  T.pass3 = q12(Math.max(T.pass2 + 6 / 12, Wd('S4_5', 'contagion')));
   // ---- ALONE: back to Sam, still holding it; the door clicks shut
   T.alone = q12(Math.max(T.pass3 + 6 / 12, Wd('S4_6', 'But') - 0.2));
   T.down = q12(Wd('S4_6', 'stay'));                                     // his eyes go down to the sphere
   T.doorGo = q12(Wd('S4_6', 'gone') - 3 / 12);                          // the door swings shut over 3 drawings ...
   T.click = T.doorGo + 3 / 12;                                          // ... and clicks on "gone"
-  // ---- REPLAY: the replay machine
+  // ---- REPLAY: the replay machine; each pass hangs on a word, so the passes come faster as the line goes on
   T.replay = q12(Math.max(T.click + 6 / 12, Wd('S4_7', 'Sometimes') - 0.3));
-  // each pass hangs on a word, so the passes come faster as the line goes on (the accelerating clicks)
   T.passes = [['S4_7', 'replaying'], ['S4_7', 'rumination'], ['S4_7', 'replay'], ['S4_7', 'feeling'], ['S4_7', 'second'], ['S4_7', 'life']]
     .map(([l, w]) => q12(Wd(l, w)));
+  T.passes[0] = Math.max(T.passes[0], T.replay + 14 / 12);
   for (let i = 1; i < T.passes.length; i++) T.passes[i] = Math.max(T.passes[i], T.passes[i - 1] + 4 / 12);
   T.label2 = q12(Wd('S4_7', 'anger'));                                  // ANGER RUMINATION
   // ---- SETUP: evidence [2]
   T.setup = q12(Math.max(T.passes[5] + 6 / 12, Wd('S4_8', 'In') - 0.3));
   T.src2 = T.setup + 3 / 12;
-  T.y2008 = q12(Wd('S4_8', '2008'));
+  T.y2008 = q12(Math.max(T.src2 + 2 / 12, Wd('S4_8', '2008')));
   T.nRay = q12(Wd('S4_8', 'Rebecca')); T.nWil = q12(Wd('S4_8', 'Frank')); T.nGro = q12(Wd('S4_8', 'James'));
   T.pan = q12(Math.max(T.nGro + 10 / 12, Wd('S4_8', 'conducted')));    // pan down the canvas to the participant (8 drawings)
-  T.recall = q12(Math.max(T.pan + 8 / 12, Wd('S4_8', 'recalled')));    // the memory frame opens above-right of their head
-  T.angry2 = q12(Wd('S4_8', 'angry'));                                  // the sphere lands in the remembered scene; frame flushes
+  T.recall = q12(Math.max(T.pan + 8 / 12, Wd('S4_8', 'recalled')));    // the eyes go up; the memory frame grows out of the head
+  T.angry2 = q12(Wd('S4_8', 'angry'));                                  // the remembered sphere lands; the frame's edge turns hot
   T.open = q12(Math.max(T.angry2 + 4 / 12, We('S4_8', 'angry') + 0.1)); // the frame opens down its middle into two paths
   // ---- SPLIT + RESULTS: evidence [2]
-  T.split = q12(Math.max(T.open + 5 / 12, Wd('S4_9', 'Some') - 0.25));
+  T.split = q12(Math.max(T.open + 6 / 12, Wd('S4_9', 'Some') - 0.25));
   T.rum = q12(Wd('S4_9', 'dwell'));                                     // RUMINATION; the left frame starts repeating
   T.reap = q12(Wd('S4_9', 'reinterpret'));                              // REAPPRAISAL; the right frame pulls back
   T.persp = q12(Wd('S4_9', 'perspective'));                             // the observer at the side of the right picture
-  T.results = q12(Wd('S4_10', 'found'));                                // the participants step out; the findings' column opens
+  T.results = q12(Wd('S4_10', 'found'));                                // the dwelling participant slides out; the column opens
   T.f1 = q12(Wd('S4_10', 'angrier'));
   T.f2 = q12(Wd('S4_10', 'continued'));
   T.f3 = q12(Wd('S4_10', 'physiological'));
   // ---- REFRAME: Sam steps off the conveyor
   T.reframe = q12(Math.max(T.f3 + 1.5, Wd('S4_11', "That's") - 0.45));
-  T.step = q12(Wd('S4_11', "That's"));                                  // he steps off, down and left (4 drawings)
+  T.step = q12(Math.max(T.reframe + 4 / 12, Wd('S4_11', "That's")));  // he steps off, down and left (the foot lands 2 drawings on)
   T.label3 = q12(Wd('S4_11', 'cognitive'));                             // COGNITIVE REAPPRAISAL
-  T.watch = q12(Wd('S4_12', 'Try'));                                    // he watches the replay from the side
-  T.halt0 = q12(Wd('S4_12', 'outside'));                                // the spheres stop multiplying; the belt winds down
+  T.watch = q12(Math.max(T.step + 10 / 12, Wd('S4_12', 'Try')));       // calm: he watches the replay from the side
+  T.halt0 = q12(Wd('S4_12', 'outside'));                                // the belt winds down
   T.halt = q12(Math.max(T.halt0 + 8 / 12, We('S4_12', 'argument')));   // the belt stops: one last click
-  T.blinkR = T.halt + 6 / 12;                                           // the active hold: a blink, a breath
+  T.blinkR = T.halt + 5 / 12;                                           // the active hold: a blink, a breath
   T.push2 = T.halt + 2 / 12;                                            // a slow push onto his sphere, for the match cut
   // ---- PAYOFF: the match cut back to the tea; the sphere set down; the clink; the hard cut that loops to frame 0
-  T.payoff = q12(Math.max(T.blinkR + 6 / 12, Wd('S4_13', 'You') - 0.3));
+  T.payoff = q12(Math.max(T.halt + 14 / 12, Wd('S4_13', 'You') - 0.3));
   T.firm = q12(Wd('S4_13', 'disagree'));                                // firm, at the sphere: still disagrees (no smile)
-  T.set = q12(Wd('S4_14', 'have'));                                     // sets it down on the table, right of the cup (5 drawings)
-  T.clink = T.set + 5 / 12;                                             // it touches the table: the quiet cup clink (1s)
-  T.settle = T.clink + 4 / 12;                                          // his hands back round the cup; the shoulders drop
-  T.end = q12(Math.max(T.clink + 1.25, We('S4_14', 'mood') + 1.0));    // hard cut: the last frame loops to frame 0
+  T.set = q12(Math.max(T.firm + 8 / 12, Wd('S4_14', 'have')));         // lifts it over the cup ...
+  T.clink = T.set + 4 / 12;                                             // ... DOWN on the table: the quiet cup clink (1s)
+  T.release = T.clink + 4 / 12;                                         // lets go; the hands go back round the cup
+  T.settle = T.release + 6 / 12;
+  const V = S04.VO();
+  T.end = (!V.provisional && V.duration) ? Math.round(V.duration * 24) / 24 : q12(Math.max(T.clink + 1.25, We('S4_14', 'mood') + 1.0));
+  T.end = Math.max(T.end, q12(T.settle + 6 / 12));
   T.frames = Math.round(T.end * 24);
 }
 buildT();
 
 // shots in order (a cut is a new shot)
 const SHOTS = [
-  { id: 'TEA', t0: 0, what: 'cold open: the tea table; the sphere pushes in and jostles the cup; pull back; the visitor deposits it in Sam\'s arms without a word; his posture changes' },
+  { id: 'TEA', t0: 0, what: 'cold open: the tea table; the visitor\'s sphere comes in and jostles the cup; pull back; the visitor hands it over without a word; his posture changes; the visitor goes out by the door' },
   { id: 'FACES', t0: T.faces, what: 'evidence [1]: match cut, the sphere -> an angry face on a screen; pull back to two seated participants, angry faces above, happy below; password dots; source [1]' },
-  { id: 'CITY', t0: T.city, what: 'emotional contagion: passers-by hand spheres along a city street; EMOTIONAL CONTAGION' },
+  { id: 'CITY', t0: T.city, what: 'emotional contagion: passers-by hand spheres along a city street (each handoff copies it); EMOTIONAL CONTAGION' },
   { id: 'ALONE', t0: T.alone, what: 'the tea room, wide: Sam alone, still holding the sphere; the tea has gone cold; the door clicks shut' },
-  { id: 'REPLAY', t0: T.replay, what: 'the replay machine: outline replays of the visitor ride a conveyor to Sam, each pass another sphere; ANGER RUMINATION' },
+  { id: 'REPLAY', t0: T.replay, what: 'the replay machine: outline replays of the visitor ride the belt in and hand Sam another sphere, each goes onto the heap; ANGER RUMINATION' },
   { id: 'SETUP', t0: T.setup, what: 'evidence [2], setup: source [2], 2008 and the three names; pan down to a participant recalling; the memory frame opens into two paths' },
   { id: 'SPLIT', t0: T.split, what: 'evidence [2], the split: RUMINATION repeats the same recalled event, REAPPRAISAL reframes it; then the three findings for rumination, source held' },
-  { id: 'REFRAME', t0: T.reframe, what: 'the machine: Sam steps off and watches the same incident from the side; COGNITIVE REAPPRAISAL; the spheres stop; the belt winds down' },
+  { id: 'REFRAME', t0: T.reframe, what: 'the machine: Sam steps off and watches the same incident from the side; COGNITIVE REAPPRAISAL; the spheres stop; the belt winds down and stops' },
   { id: 'PAYOFF', t0: T.payoff, what: 'match cut to the opening tea shot: Sam sets the sphere on the table; the quiet cup clink; hard cut (loops to frame 0)' },
 ];
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
-
-// 1s windows (everything else steps on 2s)
-const ONES = [
-  { label: 'the bump: cup rattle', t0: 0, t1: 6 / 24 },
-  { label: 'the deposit: thud', t0: T.give, t1: T.give + 4 / 24 },
-  { label: 'the last passes', t0: T.passes[4] - 3 / 12, t1: T.setup },
-  { label: 'the set-down: clink', t0: T.clink, t1: T.clink + 4 / 24 },
-].map(w => Object.assign(w, { f0: Math.round(w.t0 * 24), f1: Math.round(w.t1 * 24) }));
-const clk = S04.onesClock(ONES);
 
 // ===================================================================================== helpers
 const dr = (t, c) => D12(t) - D12(c);                              // drawings since cue c
 const f24 = (t, c) => Math.floor((t - c) * 24 + 1e-6);             // frames since cue c (inside a 1s window)
 const prog = (t, c, n) => { const k = dr(t, c); if (k < 0) return 0; if (k >= n) return 1; return (k + 1) / (n + 1); };
 const eprog = (t, c, n, ease) => (ease || smooth)(prog(t, c, n));
-const on = (t, c) => D12(t) >= D12(c);
+const on = (t, c) => t >= c - 1e-6;
+const pick = (t, list) => { let v = list[0][1]; for (const [a, x] of list) if (t >= a - 1e-6) v = x; return v; };
 const field = (g, col) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, 1080, 1920); g.restore(); };
+const blinkAt = (t, cues) => { for (const c of cues) { const k = dr(t, c); if (k === 0 || k === 2) return 1; if (k === 1) return 2; } return 0; };
 const L2 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
-const blink3 = (t, c) => [1, 2, 1][dr(t, c)] || 0;
+// probe a hook's info without drawing on the film (a 4 x 4 scratch canvas, identity transform = page px)
+const PROBE = (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(4, 4) : Object.assign(document.createElement('canvas'), { width: 4, height: 4 })).getContext('2d');
+const probe = (hook, o) => { PROBE.setTransform(1, 0, 0, 1, 0, 0); return P[hook](PROBE, o); };
+const heapNext = n => { PROBE.setTransform(1, 0, 0, 1, 0, 0); return K.heap(PROBE, HEAP.x, HEAP.y, n, { r: HEAP.r }).next; };
 
 // ===================================================================================== the tea room (TEA, ALONE, PAYOFF)
-const TEA = ST.TEA;
-const SAM_TEA = { x: TEA.seat.x, y: TEA.seat.y + 215, seat: TEA.seat, scale: 1.5, facing: 1 };   // feet / seat; table top 1190
-// the sphere in his arms, seated: in his lap, in front of the table's near end, his arms round it and his face clear
-// above it (the posture change has to read); Cast: info.sphere
-const HOLD_SEAT = { x: 405, y: 1182, r: 136 };
-const REST = { x: 790, y: TEA.tableTop - 140, r: 140 };   // the sphere set down on the table, right of the cup
-const VIS = { x: 860, y: TEA.floor, scale: 1.5 };     // the visitor's mark at the table
-const VIS_R = 160;                                    // the sphere as the visitor carries it ("a large terracotta sphere")
-const OFFER = { x: 520, y: 1010 };                    // held out over the table's near end
-// cameras: CLOSE = the opening tea shot (frame 0, the payoff, the last frame); WIDE = the room
-const CLOSE = { k: 1.25, px: 590, py: 1040, fx: 540, fy: 1000 };
-const WIDE = { k: 1, px: 540, py: 1000, fx: 540, fy: 1000 };
-const samTeaO = (t, o) => Object.assign({ x: SAM_TEA.x, y: SAM_TEA.y, scale: SAM_TEA.scale, facing: 1, seat: SAM_TEA.seat, table: { top: TEA.tableTop } }, o);
-const HANDLE = [TEA.cupX - 66, TEA.tableTop - 62];
-function samAtTea(g, t, o, lw) {
-  // hands round the cup (the near hand on the handle), or the sphere in his arms (o.hold)
-  const base = samTeaO(t, Object.assign({ pose: 'sit_table', drawing: 0, lw, expr: 'neutral', reachF: HANDLE, reachB: [TEA.cupX - 30, TEA.tableTop - 18] }, o));
-  if (base.hold) { delete base.reachF; delete base.reachB; }
-  return ST.sam(g, base);
-}
-
-function shotTEA(t, g, payoff) {
-  let cam;
-  if (!payoff) {
-    // frame 0 is CLOSE; on "walks" the camera pulls back to WIDE (6 drawings); after the posture change, a push in on the
-    // sphere (4 drawings, eased in) puts it where the FACES shot's first face is
-    const keys = [{ t: 0, ...CLOSE }, { t: T.pull, ...CLOSE }, { t: T.pull + 6 / 12, ...WIDE, ease: 'out' }, { t: T.push, ...WIDE },
-      { t: T.push + 4 / 12, k: MATCH.k, px: HOLD_SEAT.x, py: HOLD_SEAT.y, fx: MATCH.fx, fy: MATCH.fy, ease: 'in' }];
-    cam = S04.camAt(t, keys);
-  } else cam = S04.camAt(t, [{ t: T.payoff, ...CLOSE }]);
-  const lw = LW / cam.k;
-  g.save(); S04.applyCam(g, cam);
-  // the door: open while the visitor is in (from the start: they came in through it), shut in the payoff
-  const room = ST.teaRoom(g, { lw, door: payoff ? 0 : 1, t,
-    cupJostle: payoff ? (on(t, T.clink) && t < T.clink + 4 / 24 ? [1, 3, 2, 4][f24(t, T.clink)] + 1 : 0) : (t < 6 / 24 ? f24(t, 0) + 1 : 0),
-    steam: !payoff });
-  // the sphere, the visitor, Sam
-  const bump = !payoff && t < 6 / 24 ? [-14, 6, -4, 2, -1, 0][f24(t, 0)] : 0;
-  if (!payoff) {
-    // the visitor: walks in from the right carrying it low (the bump), stops, offers, gives, turns and leaves
-    // frame 0: only the sphere and the carrying arms are in (the face comes with the pull back on "walks")
-    let vx, vf = -1, vhold = null, vpose = 'stand', vd = 0, vexpr = 'disgust';
-    const X0 = 1170, VH = { dx: -150, y: 1010 };
-    if (t < T.pull) { vx = X0; vhold = { x: 985 + bump, y: 1112, r: VIS_R }; vpose = 'walk'; vd = 3; }
-    else if (t < T.stop) { const u = eprog(t, T.pull, Math.max(1, D12(T.stop) - D12(T.pull) - 1), easeOut); vx = lerp(X0, VIS.x, u); vhold = { x: lerp(985, VIS.x + VH.dx, u), y: lerp(1112, VH.y, u), r: VIS_R }; vpose = 'walk'; vd = dr(t, T.pull) % 8; }
-    else if (t < T.offer) { vx = VIS.x; vhold = { x: VIS.x + VH.dx, y: VH.y, r: VIS_R }; }
-    else if (t < T.give) { const u = eprog(t, T.offer, 4); vx = VIS.x; vhold = { x: lerp(VIS.x + VH.dx, OFFER.x + 90, u), y: lerp(VH.y, OFFER.y, u), r: VIS_R }; }
-    else if (t < T.leave) { vx = VIS.x; vhold = null; }
-    else { const k = dr(t, T.leave); vx = VIS.x + k * 46; vf = 1; vpose = 'walk'; vd = k % 8; }
-    const inArms = on(t, T.give);
-    // Sam: tea; looks up at the bump; the sphere drops into his lap on "word" (1s: over the table edge, the THUD, a
-    // squash drawing, settle); posture on "angry"
-    const fg = inArms && t < T.give + 4 / 24 ? f24(t, T.give) : 9;
-    const sq = fg < 4 ? [[.92, 1.1], [1.14, .86], [.97, 1.04], [1, 1]][fg] : [1, 1];
-    const drop = fg === 0 ? { x: lerp(OFFER.x, HOLD_SEAT.x, .55), y: lerp(OFFER.y, HOLD_SEAT.y, .55), r: lerp(VIS_R, HOLD_SEAT.r, .5) } : null;
-    const post = on(t, T.posture) ? eprog(t, T.posture, 3) : 0;
-    const so = inArms
-      ? { pose: 'sit', drawing: 0, hold: Object.assign({}, drop || HOLD_SEAT, { squash: sq }), expr: post > .3 ? 'strain' : 'o',
-          mod: { tst: lerp(1, .93, post), bend: lerp(0, 10, post), head: { tilt: lerp(-4, 10, post) } } }
-      : { expr: on(t, T.look) ? 'o' : 'neutral', mod: { head: { tilt: on(t, T.look) ? -10 : 4 } } };
-    if (vx < 1300) ST.visitor(g, { x: vx, y: TEA.floor, scale: VIS.scale, facing: vf, pose: vpose, drawing: vd, hold: vhold, expr: vexpr, lw });
-    room.front(g);
-    samAtTea(g, t, so, lw);
-  } else {
-    // the payoff: holding it (the match); firm on "disagree"; sets it on the table right of the cup; hands back to the cup
-    const u = on(t, T.set) ? eprog(t, T.set, 4) : 0, landed = on(t, T.clink);
-    const relax = on(t, T.settle) ? eprog(t, T.settle, 4) : 0;
-    room.front(g);
-    if (!landed) {
-      const p = { x: lerp(HOLD_SEAT.x, REST.x, u), y: lerp(HOLD_SEAT.y, REST.y, u) - 170 * Math.sin(u * Math.PI), r: lerp(HOLD_SEAT.r, REST.r, u) };   // lifted over the cup
-      samAtTea(g, t, { pose: 'sit', drawing: 0, hold: p, expr: on(t, T.firm) ? 'deadpan' : 'strain', mod: { tst: .95, bend: lerp(8, 18, u), head: { tilt: 6 } } }, lw);
-    } else {
-      ST.sphere(g, REST.x, REST.y, REST.r, { lw, squash: t < T.clink + 4 / 24 ? [[1.06, .94], [.98, 1.02], [1, 1], [1, 1]][f24(t, T.clink)] : null });
-      samAtTea(g, t, { expr: relax > .5 ? 'calm' : 'deadpan', mod: { head: { tilt: lerp(6, 2, relax) } } }, lw);
-    }
+const TEA = K.TEA;
+const LAP = [385, 1182];            // the sphere in his lap: 20 px left of Sets' (405, 1182), clear of the cup's handle
+const REST = [822, 1050];           // set down on the table: Sets' rest (r 140), clear of the saucer
+const SAM_AIMS = { lap: LAP, rest: REST };
+const CLOSE = Object.assign({}, TEA.cams.close), WIDE = Object.assign({}, TEA.cams.wide);
+const VIS = { x: 860, y: TEA.floor, x0: 1250 };   // the visitor's mark at the table; frame 0 they are still coming in
+const DOOR_H = [870, 1040];
+const samT = (g, o, lw) => P.samTea(g, Object.assign({ sphere: true, lw, aims: SAM_AIMS }, o));
+const visT = (g, o, lw) => P.visitorTea(g, Object.assign({ sphere: true, lw, aims: { handle: DOOR_H } }, o));
+// the visitor's walk in: frame 0 at x0, at the table on T.stop; the walk's drawing (contacts on 0 and 4)
+const walkIn = t => ({ x: lerp(VIS.x0, VIS.x, smooth(clamp((S04.fl12(t)) / Math.max(1e-6, T.stop - 1 / 12), 0, 1)) * .35 + clamp(S04.fl12(t) / Math.max(1e-6, T.stop - 1 / 12), 0, 1) * .65), d: (D12(t) + 2) % 8 });
+// the visitor in the cold open: {o (hook opts), door (0..1), clip (rect)}
+function visitorAt(t) {
+  const L = T.leave;
+  if (t < T.stop) {
+    const w = walkIn(t), f = Math.floor(t * 24 + 1e-6);
+    // frame 0: the bump (1s): the sphere jolts against the table end, then the walk carries it on
+    const bump = f < 6 ? [[-16, [.9, 1.1]], [7, [1.08, .93]], [-4, [.97, 1.03]], [2, [1.02, .98]], [-1, [1, 1]], [0, [1, 1]]][f] : [0, [1, 1]];
+    return { o: { pose: 's04_vis_walk_in', drawing: w.d, x: w.x, sphere: (g, b) => K.sphere(g, b.x + bump[0], b.y, b.r, { squash: bump[1], lw: b.lw }) }, door: 0 };
   }
+  if (t < T.offer) return { o: { pose: 's04_vis_hold', drawing: dr(t, T.stop) >= 6 ? 1 : 0 }, door: 0 };
+  if (t < L) return { o: { pose: 's04_vis_give', drawing: pick(t, [[T.offer, 1], [T.give - 2 / 12, 2], [T.give, 3], [T.give + 2 / 12, 4], [T.give + 4 / 12, 5]]) }, door: 0 };
+  // out: a look back, the back view, two steps to the door, the hand on the handle, pull it open, step through, gone
+  const xs = [[L, 860], [L + 4 / 12, 872], [L + 6 / 12, 884], [L + 8 / 12, 896]];
+  if (t < L + 4 / 12) return { o: { pose: 's04_vis_turn', drawing: t < L + 2 / 12 ? 0 : 1 }, door: 0 };
+  if (t < L + 8 / 12) return { o: { pose: 's04_vis_walk_away', drawing: dr(t, L + 4 / 12) % 4, x: pick(t, xs), scale: 1.49 }, door: 0 };
+  const E = L + 8 / 12, d = pick(t, [[E, 0], [E + 2 / 12, 1], [E + 4 / 12, 2], [E + 10 / 12, 3], [E + 14 / 12, 4]]);
+  const door = pick(t, [[E, 0], [E + 4 / 12, .18], [E + 6 / 12, .36], [E + 8 / 12, .5], [E + 10 / 12, .62]]);
+  if (t >= E + 20 / 12) return { o: null, door };
+  const o = { pose: 's04_vis_exit', drawing: d, x: d >= 3 ? 906 : 896, scale: d >= 4 ? 1.44 : d >= 3 ? 1.47 : 1.48, y: d >= 4 ? TEA.floor - 10 : TEA.floor };
+  return { o, door, clip: d >= 3 ? [850, 0, 170, TEA.floor - 4] : null };
+}
+// Sam in the cold open
+function samTeaAt(t) {
+  const G = T.give;
+  const fl = on(t, T.posture) ? .5 * eprog(t, T.posture, 4) : 0;
+  if (t < T.offer + 2 / 12) {
+    const f = Math.floor(t * 24 + 1e-6), d = f < 2 ? 1 : f < 4 ? 2 : f < 8 ? 3 : 4;
+    const o = { pose: 's04_sam_jostle', drawing: d };
+    const b = blinkAt(t, [T.stop + 4 / 12]); if (b) o.blink = b;
+    return o;
+  }
+  if (t < G + 4 / 24) {
+    const f = f24(t, G);
+    const d = t < G ? pick(t, [[T.offer + 2 / 12, 0], [T.offer + 6 / 12, 1], [G - 2 / 12, 2]]) : f < 2 ? 3 : 4;
+    return { pose: 's04_sam_receive_seat', drawing: d };
+  }
+  if (t < T.posture) return { pose: 's04_sam_receive_seat', drawing: 5, blink: blinkAt(t, [G + 10 / 12]) || undefined };
+  const k = dr(t, T.posture);
+  if (k < 8) return { pose: 's04_sam_anger_seat', drawing: Math.min(4, Math.floor(k / 2) + 1), flush: fl };
+  return { pose: 's04_sam_hold_seat', drawing: Math.floor((k - 8) / 8) % 2, flush: fl };
+}
+// the room with Sam and (maybe) the visitor, layered: each figure's back and body; the table and cup; each figure's far
+// arm, sphere, near arm
+function teaScene(g, lw, room, so, V) {
+  const vis = (l) => { if (!V || !V.o) return; g.save(); if (V.clip) { g.beginPath(); g.rect(...V.clip); g.clip(); } visT(g, Object.assign({}, V.o, { layer: l }), lw); g.restore(); };
+  for (const l of ['back', 'body']) { vis(l); samT(g, Object.assign({}, so, { layer: l }), lw); }
+  room.front(g);
+  let info = null;
+  for (const l of ['farArm', 'sphere', 'nearArm']) { vis(l); const i = samT(g, Object.assign({}, so, { layer: l }), lw); if (l === 'nearArm') info = i; }
+  return info;
+}
+// the cameras. MATCH = where the lap sphere sits on screen at the end of TEA's push (= face A at the start of FACES)
+const MATCH = { fx: 540, fy: 880, k: 1.6 };
+let LAPS = null, SET0 = null, FLOORS = null;     // probed at init: the lap sphere (anger_seat 4 / hold_seat) and Sam's sphere on the floor
+function teaKeys() {
+  const near = { k: 1.07, px: 520, py: 1040, fx: 540, fy: 1000 };
+  return [{ t: 0, ...CLOSE }, { t: T.pull, ...CLOSE }, { t: T.pull + 6 / 12, ...WIDE, ease: 'out' }, { t: T.give, ...WIDE },
+    { t: T.push, ...near, ease: 'smooth' },
+    { t: T.push + 4 / 12, k: MATCH.k, px: LAPS.x, py: LAPS.y, fx: MATCH.fx, fy: MATCH.fy, ease: 'in' }];
+}
+function shotTEA(t, g) {
+  const cam = S04.camAt(t, teaKeys()), lw = LW / cam.k;
+  g.save(); S04.applyCam(g, cam);
+  const V = visitorAt(t), f = Math.floor(t * 24 + 1e-6);
+  const room = K.teaRoom(g, { lw, t, door: V.door, steam: true, bleed: 120,
+    cupJostle: f < 6 ? [1, 2, 3, 4, 5, 0][f] : 0, slosh: f < 6 ? [.9, .7, .5, .3, .15, 0][f] : 0 });
+  teaScene(g, lw, room, samTeaAt(t), V);
   g.restore();
 }
 
 // ===================================================================================== FACES: evidence [1]
-// two rows, each a seated participant (scale 1, side-on, facing their screen) and a password bubble over the head;
-// row A (angry faces) under source card [1], row B (happy faces) under it; the caption band stays under row B's desk
-const ROW = [{ seat: { x: 190, y: 950 }, desk: 832, mon: { x: 770, y: 640 }, bub: [300, 540] },
-             { seat: { x: 190, y: 1400 }, desk: 1282, mon: { x: 770, y: 1090 }, bub: [300, 990] }];
-const FACE_R = 96, MON = { w: 330, h: 250 }, P_SCALE = 1.0;
-// the match: the sphere's screen point and size at the end of TEA's push = face A's at the start of FACES
-const MATCH = { fx: 540, fy: 860, k: 1.55 };
-const faceCam0 = () => ({ k: HOLD_SEAT.r * MATCH.k / FACE_R, px: ROW[0].mon.x, py: ROW[0].mon.y, fx: MATCH.fx, fy: MATCH.fy });
+// two rows (Sets' researchCanvas 'faces'), each a seated participant (Cast's participant) facing a screen with Cast's
+// face; a password bubble over each head (bubble B moved right, clear of participant A's legs); source card [1]
+const FACE_R = 96, FROW = K.RES.faces.rows;
+const BUB = [{ x: 300, y: 552, s: 1.1, to: [282, 682] }, { x: 468, y: 1214, s: .9, to: [296, 1150] }];
+const faceCam0 = () => ({ k: LAPS.r * MATCH.k / FACE_R, px: FROW[0].screen.x, py: FROW[0].screen.y, fx: MATCH.fx, fy: MATCH.fy });
 const CANVAS0 = { k: 1, px: 540, py: 960 };
 function faceMood(t, row) {
-  // before the first turn: A shows the angry face (the match), B neutral; each turn: neutral for a drawing, then 3 steps
+  // before the first turn: A shows the angry face (the match), B neutral; each turn: neutral for two drawings, then 3 steps
   const target = row === 0 ? -1 : 1;
   if (!on(t, T.turn1)) return row === 0 ? -1 : 0;
-  const c = on(t, T.turn2) ? T.turn2 : T.turn1;
-  const k = dr(t, c);
+  const c = on(t, T.turn2) ? T.turn2 : T.turn1, k = dr(t, c);
   return k < 2 ? 0 : target * Math.min(1, (k - 1) / 3);
 }
 function shotFACES(t, g) {
-  const cam = S04.camAt(t, [{ t: T.faces, ...faceCam0() }, { t: T.pullF, ...faceCam0() }, { t: T.pullF + 6 / 12, ...CANVAS0, ease: 'out' }]);
+  const cam = S04.camAt(t, [{ t: T.faces, ...faceCam0() }, { t: T.pullF, ...faceCam0() }, { t: T.pullF + 6 / 12, ...CANVAS0, ease: 'out' },
+    { t: T.angrier, ...CANVAS0 }, { t: T.angrier + 2.5, k: 1.035, px: 520, py: 930, ease: 'smooth' }]);
   const lw = LW / cam.k;
-  field(g, C.cream);
+  field(g, TOK.cream);
   g.save(); S04.applyCam(g, cam);
-  ST.canvasField(g);
-  ROW.forEach((R, i) => {
-    ST.desk(g, 90, 640, R.desk, { lw });
-    ST.monitor(g, R.mon.x, R.mon.y, MON.w, MON.h, { lw });
-    ST.face(g, R.mon.x, R.mon.y, FACE_R, faceMood(t, i), { lw });
-    const tense = i === 0 && on(t, T.angrier) ? eprog(t, T.angrier, 3) : 0;
-    const blink = (i === 0 ? blink3(t, T.turn2 + 7 / 12) : blink3(t, T.angrier + 9 / 12)) ? 'sleepy' : null;
-    ST.person(g, i === 0 ? 'pA' : 'pB', { x: R.seat.x, y: R.seat.y + 200, seat: R.seat, table: { top: R.desk }, scale: P_SCALE, facing: 1, pose: 'sit_table', drawing: 0, lw,
-      expr: blink || (tense > .3 ? 'strain' : 'neutral'), mod: { tst: lerp(1, .95, tense), head: { tilt: lerp(-6, 4, tense) } } });
-    // the small sphere: participant A's anger, in front of A on the desk, from "angrier"
-    if (i === 0 && on(t, T.angrier)) { const k = dr(t, T.angrier), r = [14, 30, 26, 27][Math.min(3, k)]; ST.sphere(g, 470, R.desk - r, r, { lw }); }
-    // the password: masked dots fill one a drawing (the memory task); they pulse on "memory"
+  const who = on(t, T.turn2 + 2 / 12) ? [2, 1] : [0, 3];
+  const res = K.researchCanvas(g, { layout: 'faces', lw, t, mood: [faceMood(t, 0), faceMood(t, 1)], who, pw: [-1, -1], bleed: 200 });
+  const tense = on(t, T.angrier) ? eprog(t, T.angrier, 3) : 0;
+  [0, 1].forEach(n => {
+    const rem = on(t, T.pw);
+    const o = { n, lw, pose: rem ? 's04_p1_remember' : 's04_p1_watch', drawing: rem ? (dr(t, T.pw) + n * 2) % 4 : D12(t) % 2 };
+    if (n === 0 && tense) Object.assign(o, { anger: .6 * tense, flush: .35 * tense });
+    const b = blinkAt(t, n ? [T.src1 + 6 / 12, T.memory + 4 / 12] : [T.turn1 + 8 / 12]); if (b) o.blink = b;
+    P.participant(g, o);
+  });
+  // participant A's anger: a small sphere on A's desk, from "angrier"
+  if (on(t, T.angrier)) { const k = dr(t, T.angrier), r = [12, 30, 25, 27][Math.min(3, k)], a = res.anchors.rows[0].sphere; K.sphere(g, a.x, a.y - 27, r, { lw }); }
+  // the password: masked dots fill one a drawing (the memory task); both bubbles pulse on "memory"
+  BUB.forEach((B, i) => {
     const n = on(t, T.pw) ? Math.min(6, dr(t, T.pw) + 1) : 0;
-    const pulse = on(t, T.memory) && dr(t, T.memory) < 2 ? 1.08 : 1;
-    g.save(); g.translate(R.bub[0], R.bub[1]); g.scale(pulse, pulse); g.translate(-R.bub[0], -R.bub[1]);
-    ST.pwBubble(g, R.bub[0], R.bub[1], 1.1, { n, lw, to: [R.seat.x + 80, R.seat.y - 300] });
+    const pulse = on(t, T.memory) && dr(t, T.memory) < 2 ? [1.1, 1.04][dr(t, T.memory)] : 1;
+    const R = FROW[i];
+    g.save(); g.translate(B.x, B.y); g.scale(pulse, pulse); g.translate(-B.x, -B.y);
+    K.pwBubble(g, B.x, B.y, B.s, { n, lw, to: B.to });
     g.restore();
   });
   g.restore();
-  if (on(t, T.src1)) ST.sourceCard(g, 1, 60, 292, { t: t - T.src1 });
+  if (on(t, T.src1)) K.sourceCard(g, 1, 60, 292, { t: t - T.src1 });
 }
-// the optional [1] graphic (a board alternative, mode 'alt1'): group means on the full 1-7 scale
+// the optional [1] graphic (a board alternative, mode 'alt1'; not in the cut): Sets' group means on the full 1-7 scale
 function altScale(t, g) {
-  shotFACES(T.angrier + 1, g);
-  g.save(); g.fillStyle = C.cream; g.fillRect(40, 500, 1000, 1150); g.strokeStyle = C.ink; g.lineWidth = LW; g.strokeRect(40, 500, 1000, 1150);
-  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.font = '900 30px Lato, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '.12em'; g.fillStyle = C.plum; g.fillText('GROUP MEANS', 540, 600);
-  g.font = '700 36px Lato, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '0em'; g.fillStyle = C.ink; g.fillText('anger/irritation, 1–7 scale', 540, 652);
-  const x0 = 140, x1 = 940, X = v => x0 + (x1 - x0) * (v - 1) / 6, Y = [920, 1240];
-  [['after angry faces', 2.53, C.terra], ['after happy faces', 2.05, C.ochre]].forEach(([lab, v, col], i) => {
-    const y = Y[i];
-    g.font = '900 42px Lato, sans-serif'; g.fillStyle = C.ink; g.textAlign = 'left'; g.fillText(lab, x0, y - 120);
-    g.strokeStyle = C.forest; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
-    g.textAlign = 'center';
-    for (let k = 1; k <= 7; k++) { g.beginPath(); g.moveTo(X(k), y - 14); g.lineTo(X(k), y + 14); g.stroke(); g.font = '700 30px Lato, sans-serif'; g.fillStyle = C.soft; g.fillText(String(k), X(k), y + 58); }
-    g.fillStyle = col; g.strokeStyle = C.ink; g.lineWidth = LW; g.beginPath(); g.arc(X(v), y, 26, 0, 7); g.fill(); g.stroke();
-    g.font = '900 46px Lato, sans-serif'; g.fillStyle = C.ink; g.fillText(v.toFixed(2), X(v), y - 46);
-  });
-  g.restore();
-  ST.footer(g);
+  field(g, TOK.cream);
+  K.researchCanvas(g, { layout: 'means', t: 1 });
+  K.sourceCard(g, 1, 60, 292, {});
 }
 
 // ===================================================================================== CITY: emotional contagion
-// three near passers-by on the pavement and two far ones on the far side; each handoff COPIES the sphere (the giver
-// keeps theirs, the receiver gets one): near 1 -> 2 on "That's", 2 -> 3 on "emotional"; far 1 -> 2 on "contagion"
-const NEAR = [{ x: 175, who: 'passer1' }, { x: 520, who: 'passer2' }, { x: 860, who: 'passer3' }];
-const FAR = [{ x: 330, who: 'passer4' }, { x: 640, who: 'passer5' }];
-const CITY_G = 1420, CITY_FAR = 1120, NEAR_S = .84, FAR_S = .5, NEAR_R = 48, FAR_R = 30;
-function passer(g, t, p, i, chain, s, ground, r) {
-  // chain: [{give, to}] the times this one gives (to the right) / receives (from the left)
-  const recv = chain.recv, give = chain.give;
-  const got = recv == null || on(t, recv);
-  const giving = give != null && on(t, give - 3 / 12) && !on(t, give + 2 / 12);     // arm out to the next person
-  const turned = recv != null && !on(t, recv + 3 / 12);                              // still facing the giver
-  const facing = turned ? -1 : 1;
-  const reach = giving ? 1.75 : 1;
-  const hold = got ? { x: p.x + facing * 64 * s / .84 * reach, y: ground - 400 * s / .84 + (giving ? -10 : 0), r } : null;
-  ST.person(g, p.who, { x: p.x, y: ground, scale: s, facing, pose: 'stand', drawing: (D12(t) + i) % 2, hold, expr: got ? 'strain' : 'neutral' });
+// three near passers-by and two far ones (Cast's passerBy); each handoff COPIES the sphere (the giver keeps theirs):
+// near 0 -> 1 on "That's", 1 -> 2 after "emotional", far 3 -> 4 on "contagion"
+function passer(g, t, n, give, recv) {
+  // give / recv: the CONTACT times of the handoff this one gives / takes (null if none)
+  const o = { n, sphere: true, t };
+  if (recv != null && t < recv + 6 / 12) {
+    if (t < recv - 4 / 12) Object.assign(o, { pose: 'stand_v2', drawing: 0, facing: 1 });
+    else Object.assign(o, { pose: 's04_city_take', facing: -1, drawing: pick(t, [[recv - 4 / 12, 0], [recv, 1], [recv + 2 / 12, 2], [recv + 3 / 12, 3], [recv + 4 / 12, 4]]) });
+  } else if (give != null && on(t, give - 4 / 12) && t < give + 8 / 12) {
+    Object.assign(o, { pose: 's04_city_give', facing: 1, drawing: pick(t, [[give - 4 / 12, 0], [give - 2 / 12, 1], [give, 2], [give + 2 / 12, 3], [give + 4 / 12, 4]]) });
+  } else {
+    const turned = recv != null && t < recv + 8 / 12;
+    Object.assign(o, { pose: 's04_city_hold', facing: turned ? -1 : 1, drawing: (D12(t) >> 3) % 2 });
+  }
+  delete o.t;
+  return P.passerBy(g, o);
 }
 function shotCITY(t, g) {
-  ST.city(g, { ground: CITY_G });
-  passer(g, t, FAR[0], 3, { give: T.pass3 }, FAR_S, CITY_FAR, FAR_R);
-  passer(g, t, FAR[1], 4, { recv: T.pass3 }, FAR_S, CITY_FAR, FAR_R);
-  passer(g, t, NEAR[0], 0, { give: T.pass1 }, NEAR_S, CITY_G, NEAR_R);
-  passer(g, t, NEAR[1], 1, { recv: T.pass1, give: T.pass2 }, NEAR_S, CITY_G, NEAR_R);
-  passer(g, t, NEAR[2], 2, { recv: T.pass2 }, NEAR_S, CITY_G, NEAR_R);
-  if (on(t, T.label1)) ST.label(g, ['EMOTIONAL', 'CONTAGION'], 540, 380, { t: t - T.label1 });
+  const cam = S04.camAt(t, [{ t: T.city, k: 1, px: 540, py: 960 }, { t: T.city + 2.6, k: 1.03, px: 540, py: 990, ease: 'linear' }]);
+  g.save(); S04.applyCam(g, cam);
+  K.city(g, { t, bleed: 80, lw: LW / cam.k });
+  passer(g, t, 3, T.pass3, null);
+  passer(g, t, 4, null, T.pass3);
+  passer(g, t, 0, T.pass1, null);
+  passer(g, t, 1, T.pass2, T.pass1);
+  passer(g, t, 2, null, T.pass2);
+  g.restore();
+  if (on(t, T.label1)) K.label(g, 'contagion', 540, 380, { t: t - T.label1 });
 }
 
 // ===================================================================================== ALONE
 function shotALONE(t, g) {
-  const cam = S04.camAt(t, [{ t: T.alone, ...WIDE }]);
+  const cam = S04.camAt(t, [{ t: T.alone, ...WIDE }, { t: T.doorGo, k: 1.05, px: 560, py: 1010, ease: 'smooth' }]);
   const lw = LW / cam.k;
   g.save(); S04.applyCam(g, cam);
   const door = on(t, T.doorGo) ? [.62, .3, .08, 0][Math.min(3, dr(t, T.doorGo))] : .62;
-  const room = ST.teaRoom(g, { lw, door, t, steam: false });
-  room.front(g);
+  const room = K.teaRoom(g, { lw, door, t, steam: false, bleed: 120, click: on(t, T.click) ? t - T.click : undefined });
   const look = on(t, T.doorGo) ? 'door' : on(t, T.down) ? 'down' : 'ahead';
-  samAtTea(g, t, { pose: 'sit', drawing: 0, hold: HOLD_SEAT, expr: blink3(t, T.down + 8 / 12) ? 'sleepy' : 'strain',
-    mod: { tst: .93, bend: 10, head: { tilt: look === 'down' ? 16 : look === 'door' ? -6 : 8 } } }, lw);
+  const so = { pose: 's04_sam_hold_seat', drawing: (D12(t) >> 3) % 2, flush: .5,
+    gaze: look === 'down' ? [.5, .9] : look === 'door' ? [1, -.2] : undefined,
+    mod: look === 'down' ? { head: { tilt: 14 } } : look === 'door' ? { head: { tilt: 2 } } : undefined };
+  const b = blinkAt(t, [T.alone + 8 / 12, T.down + 10 / 12]); if (b) so.blink = b;
+  teaScene(g, lw, room, so, null);
   g.restore();
 }
 
 // ===================================================================================== the machine (REPLAY, REFRAME)
-const BELT = ST.BELT;
-// Sam stands on the belt facing the incoming replays (from the right, the side the visitor came in by); the replays stop
-// at STATION and hand over; every pass's sphere goes over onto the heap behind the belt (it grows: "a second life").
-// He steps off DOWN and LEFT to the floor in front (SAM_OFF) and watches the station from the side, still facing right,
-// so the match cut to the seated payoff keeps him on the left and the sphere on his right.
-const SAM_BELT = { x: 360, y: BELT.y, scale: 1.15 };
-const SAM_OFF = { x: -20, y: 1580, scale: 1.3 };   // on the floor in front, left of the machine (REFRAME's camera pulls back to show it)
-const STATION = 700;                      // where a replay stops to hand over (its feet)
-const HEAP = { x: 860, y: BELT.y + 30, r: 44 };   // behind the belt: its base hidden by the belt's top run
-const HS = { dx: 112, dy: -462, r: 108 };  // the held sphere, from his feet, at SAM_BELT's scale
-const holdAt = (x, y, sc) => ({ x: x + HS.dx * sc / SAM_BELT.scale, y: y + HS.dy * sc / SAM_BELT.scale, r: HS.r * sc / SAM_BELT.scale });
+const MACH = K.MACH;
+const BELT_Y = MACH.belt, STATION = 700, ENTER = 980, RIDE_CLICKS = 14, CLICK_PX = MACH.click;
+const HEAP = { x: MACH.heap.x, y: MACH.heap.y, r: MACH.heap.r };
+const FIELD_M = TOK.forestDeep;     // the machine's field: outline figures are filled with it, so overlaps stay clean
+const SAM_BELT = { x: 360, y: BELT_Y, scale: 1.15 };
+const SAM_OFF = { x: -20, y: 1580, scale: 1.3 };
 const MACH_CAM = { k: 1, px: 540, py: 960 };
-// REFRAME: as he steps off, the camera pulls back and left so he stands clear of the machine, watching it
 const SIDE_CAM = { k: .84, px: 450, py: 1060, fx: 540, fy: 1000 };
-const FIELD = ST.C.slate;                  // outline figures are filled with the field colour, so overlaps stay clean
-const RIDE = [8, 6, 5, 4, 3, 3];          // drawings each replay rides in (shorter as they come faster)
-// the belt's phase in clicks: faster as the passes come closer together
-function beltPhase(t) {
-  const P = T.passes, seg = [[T.replay, 3]];
-  for (let i = 1; i < P.length; i++) seg.push([P[i - 1], 8 / Math.max(.25, P[i] - P[i - 1])]);
-  seg.push([P[P.length - 1], 20]);
-  let ph = 0;
-  const tq = S04.fl12(t);
-  for (let i = 0; i < seg.length; i++) {
-    const a = seg[i][0], b = i + 1 < seg.length ? seg[i + 1][0] : 1e9, v = seg[i][1];
-    if (tq <= a) break;
-    ph += (Math.min(tq, b) - a) * v;
-  }
-  return ph;
+let SPH2 = null;                    // probed: where the replay's sphere meets Sam's arms (stack drawing 0)
+// ---- REPLAY: the passes. A replay rides the belt in (the belt indexes: it moves only while a replay rides, in ratchet
+// steps), stops at the station, hands its sphere on (Sam: receive_stack, the new sphere goes over onto the heap), fades.
+// The steps come faster pass by pass (the accelerating clicks): every 2 drawings, then every drawing, then every frame.
+function passPlan() {
+  const out = [];
+  const P_ = T.passes, ride = [10, 8, 6, 4, 3, 3], every = [4, 4, 2, 2, 1, 1];   // ride (drawings), a step every n frames
+  P_.forEach((c, i) => {
+    const gap = i + 1 < P_.length ? Math.round((P_[i + 1] - c) * 12) : 8;
+    const arrive = c - 2 / 12;
+    const R = Math.min(ride[i], i ? Math.round((arrive - P_[i - 1]) * 12) - 1 : ride[i]);
+    const f1 = Math.round(arrive * 24), f0 = f1 - R * 2, ev = every[i];
+    const steps = []; const ns = Math.max(1, Math.floor((f1 - f0) / ev));
+    for (let k = 1; k <= ns; k++) steps.push([f0 + k * ev, Math.round(RIDE_CLICKS * k / ns)]);
+    out.push({ i, c, arrive, f0, f1, steps, n: clamp(gap, 4, 8), base: RIDE_CLICKS * i });
+  });
+  return out;
 }
-// REFRAME: steady until "outside", then it winds down to a stop on T.halt
-function reframePhase(t) {
-  const v0 = 9, a = T.halt0, b = T.halt, tq = S04.fl12(t);
-  if (tq <= a) return (tq - T.reframe) * v0;
-  const u = Math.min(1, (tq - a) / (b - a));
-  return (a - T.reframe) * v0 + v0 * (b - a) * (u - u * u / 2);
+let PASSES = null, PASSES2 = null, WIND = null;
+// the belt's clicks at frame f (REPLAY), as the sum of every pass's steps so far
+function clicksReplay(t) {
+  const f = Math.floor(t * 24 + 1e-6); let c = 0;
+  for (const p of PASSES) { let k = 0; for (const [ff, n] of p.steps) if (f >= ff) k = n; c += k; }
+  return c;
 }
-// the replays in REFRAME: one at a time, a little slower, until the belt stops
-const REPS2 = () => { const R = []; for (let c = T.reframe + 8 / 12; c < T.halt - 4 / 12; c += 22 / 12) R.push(q12(c)); return R; };
-// a replay: the visitor as an OUTLINE (the memory), riding in to the station and handing the sphere over
-function drawReplay(g, t, c, n, lw, o) {
+// a replay's x at time t (riding with the belt; stopped at the station from its arrival)
+function rideX(p, t) {
+  const f = Math.floor(t * 24 + 1e-6); let k = 0;
+  for (const [ff, n] of p.steps) if (f >= ff) k = n;
+  return STATION + (RIDE_CLICKS - k) * CLICK_PX;
+}
+// a replay: the visitor as an outline (the memory). Before the station: carried (s04_vis_hold); then gives; then fades
+function drawReplay(g, t, p, lw, o) {
   o = o || {};
-  const k = dr(t, c);
-  if (k < -n || k > 3) return;
-  const x = k < 0 ? lerp(1220, STATION, (n + k) / n) : STATION;
-  const held = k < 0 ? { x: x - 150, y: BELT.y - 440, r: 100 } : k === 0 ? { x: x - 205, y: BELT.y - 430, r: 100 } : null;
-  if (held && o.ghost) held.outline = true;
-  ST.visitor(g, { x, y: BELT.y, scale: SAM_BELT.scale, facing: -1, pose: k < 0 ? 'walk' : 'stand', drawing: (k + 16) % 8, outline: true, fill: FIELD, lw,
-    alpha: k >= 2 ? .45 : 1, hold: held });
+  const tq = t, appear = p.f0 / 24 - 2 / 12, k = dr(tq, p.c);
+  if (tq < appear || k > 4) return;
+  const x = rideX(p, tq);
+  const d = tq < p.arrive ? null : pick(tq, [[p.arrive, 1], [p.c, 2], [p.c + 2 / 12, 3]]);
+  const alpha = tq < appear + 1 / 12 ? .5 : k >= 3 ? [.55, .25][k - 3] : 1;
+  g.save(); g.globalAlpha *= alpha;
+  P.replay(g, Object.assign({ x, y: BELT_Y, lw, outlineFill: FIELD_M, sphere: true, sphereOutline: !!o.ghost, aims: { give: [SPH2.x, SPH2.y] } },
+    d == null ? { pose: 's04_vis_hold', drawing: D12(tq) % 2 } : { pose: 's04_vis_give', drawing: d }));
+  g.restore();
 }
-// the sphere a pass hands over, going up and over onto the heap (drawings 1-2 after the hand-over; lands on 3)
-function flyer(g, t, c, n, lw) {
-  const k = dr(t, c); if (k < 1 || k > 2) return;
-  const top = heapTop(n), a = [STATION - 205, BELT.y - 430], u = k / 3;
-  ST.sphere(g, lerp(a[0], top[0], u), lerp(a[1], top[1], u) - 160 * Math.sin(u * Math.PI), lerp(100, HEAP.r, u), { lw });
+// Sam on the belt at time t (REPLAY): judders between passes; receive_stack through each pass (its new sphere to the heap)
+function samBeltAt(t, heapN) {
+  for (const p of PASSES) {
+    const k = dr(t, p.c);
+    if (k >= 0 && k < p.n) {
+      const ds = P.passDrawings(p.n);
+      return { pose: 's04_sam_receive_stack', drawing: ds[k], aims: { heap: heapNext(p.i) } };
+    }
+  }
+  return { pose: 's04_sam_conveyor', drawing: D12(t) % 2 };
 }
-const HEAP_N = [0, 1, 3, 5, 8, 11, 14];   // the heap after each pass (more than one a pass once they come fast)
-function heapTop(n) { return [HEAP.x + (n % 3 - 1) * 40, HEAP.y - HEAP.r - Math.min(5, Math.floor(n / 4)) * HEAP.r * 1.6]; }
-function shotMACHINE(t, g, reframe) {
-  const cam = reframe
-    ? S04.camAt(t, [{ t: T.reframe, ...MACH_CAM }, { t: T.step, ...MACH_CAM }, { t: T.step + 6 / 12, ...SIDE_CAM, ease: 'smooth' },
-        { t: T.push2, ...SIDE_CAM }, { t: T.payoff - 2 / 12, ...matchCam2(), ease: 'smooth' }])
-    : S04.camAt(t, [{ t: T.replay, ...MACH_CAM }]);
+const heapAt = t => PASSES ? PASSES.filter(p => dr(t, p.c) >= p.n).length : 0;
+// ---- REFRAME: outline replays at an even pace; from "outside" the last ride winds down and stops on "argument"
+function reframePlan() {
+  const out = [], base = RIDE_CLICKS * T.passes.length;
+  let c = q12(T.step + 14 / 12), i = 0;
+  while (c + 6 / 12 < T.halt0) {
+    const arrive = c - 2 / 12, f1 = Math.round(arrive * 24), f0 = f1 - 16, steps = [];
+    for (let k = 1; k <= 4; k++) steps.push([f0 + k * 4, Math.round(RIDE_CLICKS * k / 4)]);
+    out.push({ i, c, arrive, f0, f1, steps, n: 6, base: base + RIDE_CLICKS * i, ghost: true });
+    c = q12(c + 22 / 12); i++;
+  }
+  // the last ride: it starts as "outside" begins and winds down, the steps spreading out, the last one on T.halt
+  const fA = Math.round(T.halt0 * 24), fB = Math.round(T.halt * 24), N = 6, steps = [];
+  let lastF = fA;
+  for (let k = 1; k <= N; k++) {
+    const u = 1 - (1 - k / N) * (1 - k / N) * 0 - 0, v = Math.sqrt(k / N);   // the steps spread out (sqrt spacing)
+    let ff = fA + Math.round((fB - fA) * v / 2) * 2; if (ff <= lastF) ff = lastF + 2; if (k === N) ff = fB;
+    steps.push([ff, Math.round(RIDE_CLICKS * (1 - (1 - k / N) * (1 - k / N)))]); lastF = ff;
+  }
+  WIND = { i, c: null, arrive: T.halt, f0: fA, f1: fB, steps, n: 0, base: base + RIDE_CLICKS * i, ghost: true, last: true };
+  out.push(WIND);
+  return out;
+}
+function clicksReframe(t) {
+  const f = Math.floor(t * 24 + 1e-6); let c = RIDE_CLICKS * T.passes.length;
+  for (const p of PASSES2) { let k = 0; for (const [ff, n] of p.steps) if (f >= ff) k = n; c += k; }
+  return c;
+}
+function drawReplay2(g, t, p, lw) {
+  // REFRAME's replays: outline, carrying an outline sphere; the last one stops with the belt and stays (no hand-over)
+  const appear = p.f0 / 24 - 2 / 12;
+  if (t < appear) return;
+  if (!p.last && dr(t, p.c) > 4) return;
+  const x = rideX(p, t);
+  const d = p.last || t < p.arrive ? null : pick(t, [[p.arrive, 1], [p.c, 2], [p.c + 2 / 12, 3]]);
+  const k = p.last ? 0 : dr(t, p.c);
+  const alpha = t < appear + 1 / 12 ? .5 : k >= 3 ? [.55, .25][k - 3] : 1;
+  g.save(); g.globalAlpha *= alpha;
+  P.replay(g, Object.assign({ x, y: BELT_Y, lw, outlineFill: FIELD_M, sphere: true, sphereOutline: true, aims: { give: [SPH2.x, SPH2.y] } },
+    d == null ? { pose: 's04_vis_hold', drawing: p.last && on(t, T.halt) ? 0 : D12(t) % 2 } : { pose: 's04_vis_give', drawing: d }));
+  g.restore();
+}
+function shotREPLAY(t, g) {
+  const cam = S04.camAt(t, [{ t: T.replay, ...MACH_CAM }, { t: T.passes[5] + 6 / 12, k: 1.06, px: 520, py: 960, ease: 'in' }], { ones: true });
   const lw = LW / cam.k;
   g.save(); S04.applyCam(g, cam);
-  const ph = reframe ? beltPhase(T.setup) + reframePhase(t) : beltPhase(t);
-  const done = T.passes.filter(c => on(t, c + 3 / 12)).length;
-  ST.conveyor(g, { lw, phase: Math.floor(ph), behind: gg => ST.heap(gg, HEAP.x, HEAP.y, reframe ? HEAP_N[6] : HEAP_N[done], { lw, r: HEAP.r }) });
-  if (!reframe) {
-    // Sam on the belt, holding his sphere, weighed down a little more each pass
-    const w = Math.min(1, done / 6);
-    const sq = T.passes.some(c => dr(t, c) === 0) ? [1.07, .94] : [1, 1];
-    ST.sam(g, { x: SAM_BELT.x, y: SAM_BELT.y, scale: SAM_BELT.scale, facing: 1, pose: 'stand_v2', drawing: 0, lw,
-      hold: Object.assign(holdAt(SAM_BELT.x, SAM_BELT.y, SAM_BELT.scale), { squash: sq }), expr: done >= 2 ? 'strain' : 'deadpan',
-      mod: { tst: lerp(1, .93, w), bend: lerp(4, 14, w), head: { tilt: lerp(4, 14, w) } } });
-    T.passes.forEach((c, i) => { drawReplay(g, t, c, RIDE[i], lw); flyer(g, t, c, HEAP_N[i + 1], lw); });
+  const clicks = clicksReplay(t), prev = clicksReplay(t - 1 / 24);
+  const res = K.conveyor(g, { lw, t, phase: clicks, tick: clicks !== prev, bleed: 120 });
+  const hn = heapAt(t);
+  K.heap(g, HEAP.x, HEAP.y, hn, { r: HEAP.r, lw });
+  res.front(g);
+  // Sam, weighed down a little more each pass; then the replays (in front of him at the hand-over)
+  const so = samBeltAt(t, hn);
+  P.samBelt(g, Object.assign({ sphere: true, lw, flush: .5 }, so, { mod: Object.assign({ head: {} }, so.mod || {}) }));
+  PASSES.forEach(p => drawReplay(g, t, p, lw));
+  g.restore();
+  if (on(t, T.label2)) K.label(g, 'rumination', 540, 380, { t: t - T.label2 });
+}
+// REFRAME's last camera puts his sphere where PAYOFF's first frame has it (CLOSE camera, the lap hold): the match cut
+function matchCam2() {
+  const fx = CLOSE.fx + (SET0.x - CLOSE.px) * CLOSE.k, fy = CLOSE.fy + (SET0.y - CLOSE.py) * CLOSE.k;
+  return { k: SET0.r * CLOSE.k / FLOORS.r, px: FLOORS.x, py: FLOORS.y, fx, fy };
+}
+function shotREFRAME(t, g) {
+  const cam = S04.camAt(t, [{ t: T.reframe, ...MACH_CAM }, { t: T.step, ...MACH_CAM }, { t: T.step + 6 / 12, ...SIDE_CAM, ease: 'smooth' },
+    { t: T.push2, ...SIDE_CAM }, { t: T.payoff - 2 / 12, ...matchCam2(), ease: 'smooth' }]);
+  const lw = LW / cam.k;
+  g.save(); S04.applyCam(g, cam);
+  const clicks = clicksReframe(t), prev = clicksReframe(t - 1 / 24), stopped = on(t, T.halt);
+  const res = K.conveyor(g, { lw, t, phase: clicks, tick: clicks !== prev, stop: stopped ? t - T.halt : undefined, bleed: 420 });
+  K.heap(g, HEAP.x, HEAP.y, T.passes.length, { r: HEAP.r, lw });
+  res.front(g);
+  // he steps off (drawings 1-5, the scale growing as he comes forward); an outline Sam stays at his mark and takes the
+  // replays' outline spheres (they roll off behind him and are gone: the spheres stop multiplying)
+  const S = T.step, sd = t < S ? 0 : pick(t, [[S, 1], [S + 1 / 12, 2], [S + 2 / 12, 3], [S + 4 / 12, 4], [S + 6 / 12, 5]]);
+  if (on(t, S + 2 / 12)) {
+    let oo = { pose: 's04_sam_hold_stand', drawing: (D12(t) >> 3) % 2 };
+    for (const p of PASSES2) if (!p.last) { const k = dr(t, p.c); if (k >= 0 && k < 6) oo = { pose: 's04_sam_receive_stack', drawing: P.passDrawings(6)[k] }; }
+    g.save(); g.globalAlpha *= on(t, S + 4 / 12) ? 1 : .5;
+    P.samBelt(g, Object.assign({ sphere: true, lw, outline: TOK.line, outlineFill: FIELD_M }, oo));
+    g.restore();
+  }
+  PASSES2.forEach(p => drawReplay2(g, t, p, lw));
+  if (t < S + 8 / 12) {
+    const u = [0, .1, .3, .75, .95, 1][sd], sc = lerp(SAM_BELT.scale, SAM_OFF.scale, u);
+    const so = sd === 0 ? { pose: 's04_sam_conveyor', drawing: D12(t) % 2 } : { pose: 's04_sam_step_off', drawing: sd };
+    P.samBelt(g, Object.assign({ sphere: true, lw, flush: lerp(.5, .3, u), to: [SAM_OFF.x, SAM_OFF.y], scale: sc, sphereR: 108 * sc / SAM_BELT.scale }, so));
   } else {
-    // he steps off: lift, over, down, settle (4 drawings), then watches from the side, still holding his one sphere
-    const s = on(t, T.step) ? Math.min(4, dr(t, T.step) + 1) : 0;
-    const u = [0, .2, .62, 1, 1][s], lift = [0, 70, 46, 0, 0][s];
-    const x = lerp(SAM_BELT.x, SAM_OFF.x, u), y = lerp(SAM_BELT.y, SAM_OFF.y, u) - lift, sc = lerp(SAM_BELT.scale, SAM_OFF.scale, u);
-    // the same incident replays at the station without him: an outline Sam receives it, and the replays hand over only an
-    // outline (the spheres stop multiplying). From "outside" the belt winds down; it stops as the line ends
-    if (on(t, T.step + 2 / 12)) ST.sam(g, { x: SAM_BELT.x, y: SAM_BELT.y, scale: SAM_BELT.scale, facing: 1, pose: 'stand_v2', drawing: 0, lw, outline: true, fill: FIELD,
-      hold: Object.assign(holdAt(SAM_BELT.x, SAM_BELT.y, SAM_BELT.scale), { outline: true }) });
-    REPS2().forEach(c => drawReplay(g, t, c, 5, lw, { ghost: true }));   // seen from outside: no new spheres
-    const watching = on(t, T.watch);
-    ST.sam(g, { x, y, scale: sc, facing: 1, pose: s && s < 3 ? 'walk' : 'stand_v2', drawing: s ? s + 1 : 0, lw,
-      hold: holdAt(x, y, sc), expr: blink3(t, T.blinkR) ? 'sleepy' : watching ? 'deadpan' : 'strain', mod: { head: { tilt: watching ? -2 : 8 } } });
+    // he watches: coming to it (observe), then the calm hold (watch_belt: a breath, a blink)
+    const W0 = T.watch, so = t < W0 ? { pose: 's04_sam_observe', drawing: pick(t, [[S + 8 / 12, 0], [S + 12 / 12, 1], [S + 16 / 12, 2]]) }
+      : { pose: 's04_sam_watch_belt', drawing: watchDrawing(t) };
+    P.samFloor(g, Object.assign({ sphere: true, lw, flush: .3 }, so));
   }
   g.restore();
-  const lab = reframe ? (on(t, T.label3) ? ['COGNITIVE', 'REAPPRAISAL'] : null) : (on(t, T.label2) ? ['ANGER', 'RUMINATION'] : null);
-  if (lab) ST.label(g, lab, 540, 380, { t: t - (reframe ? T.label3 : T.label2) });
+  if (on(t, T.label3)) K.label(g, 'reappraisal', 540, 380, { t: t - T.label3 });
 }
-// REFRAME's last camera puts his sphere where PAYOFF's first frame has it (CLOSE camera, seated hold): the match cut
-function matchCam2() {
-  const h = holdAt(SAM_OFF.x, SAM_OFF.y, SAM_OFF.scale);
-  const fx = CLOSE.fx + (HOLD_SEAT.x - CLOSE.px) * CLOSE.k, fy = CLOSE.fy + (HOLD_SEAT.y - CLOSE.py) * CLOSE.k;
-  return { k: HOLD_SEAT.r * CLOSE.k / h.r, px: h.x, py: h.y, fx, fy };
+// watch_belt's 7 drawings: calm (0), the breath in (1-2), the blink (3-5) on T.blinkR, back (6); a second breath before it
+function watchDrawing(t) {
+  const B = T.blinkR;
+  if (on(t, B) && t < B + 3 / 12) return 3 + dr(t, B);
+  if (on(t, B - 6 / 12) && t < B) return [1, 2, 2, 2, 2, 2][dr(t, B - 6 / 12)];
+  if (on(t, B + 3 / 12) && t < B + 5 / 12) return 6;
+  const k = dr(t, T.watch) % 24;   // a slow breath before the hold
+  return k >= 10 && k < 12 ? 1 : k >= 12 && k < 16 ? 2 : k >= 16 && k < 18 ? 1 : 0;
 }
 
 // ===================================================================================== SETUP: evidence [2]
-const PAN = 840;                                         // the canvas pans down this far from the names to the participant
-const SEAT2 = { x: 250, y: 1380 + PAN }, DESK2 = 1262 + PAN;
-const MFRAME = { x: 600, y: 760 + PAN, w: 460, h: 320 };
+const PAN = 1240;                      // the canvas pans down this far from the names to the participant
 function shotSETUP(t, g) {
-  const cam = S04.camAt(t, [{ t: T.setup, k: 1, px: 540, py: 960 }, { t: T.pan, k: 1, px: 540, py: 960 }, { t: T.pan + 8 / 12, k: 1, px: 540, py: 960 + PAN, ease: 'smooth' }]);
-  const lw = LW;
-  field(g, C.cream);
+  const cam = S04.camAt(t, [{ t: T.setup, k: 1, px: 540, py: 960 }, { t: T.pan, k: 1, px: 540, py: 960 },
+    { t: T.pan + 8 / 12, k: 1, px: 540, py: 960 + PAN, ease: 'smooth' }, { t: T.recall, k: 1, px: 540, py: 960 + PAN },
+    { t: T.open + 4 / 12, k: 1.04, px: 560, py: 940 + PAN, ease: 'smooth' }]);
+  const lw = LW / cam.k;
+  field(g, TOK.cream);
   g.save(); S04.applyCam(g, cam);
-  ST.canvasField(g);
-  // the year and the three names, on their words
-  // (they step off as the pan starts: 3 drawings, so nothing is left peeking over the card)
-  const gone = on(t, T.pan) ? prog(t, T.pan, 3) : 0;
-  if (gone < 1) {
-    g.save(); g.globalAlpha = 1 - gone;
-    ST.year(g, '2008', 540, 740, { t: t - T.y2008 });
-    ST.name(g, 'Rebecca Ray', 540, 880, { t: t - T.nRay });
-    ST.name(g, 'Frank Wilhelm', 540, 980, { t: t - T.nWil });
-    ST.name(g, 'James Gross', 540, 1080, { t: t - T.nGro });
+  // the year and the three names on their card, each on its word
+  K.namesCard(g, { lw, t: { card: t - (T.src2 + 1 / 12), year: t - T.y2008, names: [t - T.nRay, t - T.nWil, t - T.nGro] } });
+  // the participant (after the pan): recalls on "recalled" (eyes up, a fist to the chin); the memory frame grows out of the head
+  if (on(t, T.pan)) {
+    const recall = on(t, T.recall), hot = on(t, T.angry2);
+    const grow = recall ? [.3, .62, .9, 1][Math.min(3, dr(t, T.recall + 2 / 12))] * (on(t, T.recall + 2 / 12) ? 1 : 0) : 0;
+    const set = K.researchCanvas(g, { layout: 'recall', y: PAN, fill: false, lw, t, grow, hot, u: hot ? 1 : prog(t, T.recall + 6 / 12, 8),
+      open: on(t, T.open) ? [.3, .7, 1][Math.min(2, dr(t, T.open))] : 0, paths: on(t, T.open + 2 / 12) ? prog(t, T.open + 2 / 12, 4) : 0 });
+    g.save(); g.translate(0, PAN);
+    const d = recall ? pick(t, [[T.recall, 1], [T.recall + 2 / 12, 2]]) : 0;
+    const o = { pose: 's04_p2_recall', drawing: d, lw };
+    if (hot) Object.assign(o, { anger: .45 * eprog(t, T.angry2, 3), flush: .3 * eprog(t, T.angry2, 3) });
+    const b = blinkAt(t, [T.pan + 12 / 12]); if (b) o.blink = b;
+    P.recall(g, o);
     g.restore();
-  }
-  // the participant at a desk, recalling: the memory frame grows out of their head (3 drawings), shows the incident
-  // (only once the pan starts: before it, the top of their head would sit in the bottom chrome)
-  const recall = on(t, T.recall), hot = on(t, T.angry2);
-  if (on(t, T.pan)) ST.desk(g, 120, 620, DESK2, { lw });
-  if (on(t, T.pan)) ST.person(g, 'pC', { x: SEAT2.x, y: SEAT2.y + 200, seat: SEAT2, table: { top: DESK2 }, scale: 1.0, facing: 1, pose: recall ? 'sit_chin' : 'sit_table', drawing: 0, lw,
-    expr: hot ? 'strain' : recall ? 'neutral' : 'neutral', mod: { head: { tilt: recall ? -12 : 0 } } });
-  if (recall) {
-    const k = dr(t, T.recall), gs = [.3, .7, 1.05, 1][Math.min(3, k)];
-    const open = on(t, T.open) ? [.25, .6, 1][Math.min(2, dr(t, T.open))] : 0;
-    const head = [SEAT2.x + 80, SEAT2.y - 360];
-    // the thought trail from the head to the frame
-    g.save(); g.fillStyle = C.paper; g.strokeStyle = C.ink; g.lineWidth = lw;
-    for (let i = 1; i <= 3; i++) { const u = i / 4, p = L2(head, [MFRAME.x - MFRAME.w * .3, MFRAME.y + MFRAME.h / 2], u); g.beginPath(); g.arc(p[0], p[1], 6 + i * 4, 0, 7); g.fill(); g.stroke(); }
-    g.restore();
-    const fx = lerp(head[0], MFRAME.x, Math.min(1, gs)), fy = lerp(head[1], MFRAME.y, Math.min(1, gs));
-    const u = prog(t, T.recall + 3 / 12, 6);
-    ST.memoryFrame(g, fx, fy, MFRAME.w * gs, MFRAME.h * gs, { lw, open, edge: hot ? C.terra : C.ochre,
-      content: (gg, x, y, w, h) => ST.handoffMini(gg, x - 10 * gs, y + 18 * gs, .95 * gs, { lw, u: hot ? 1 : u }) });
-    // the two paths out of the opened frame, down toward the split
-    if (open > .5) {
-      g.save(); g.strokeStyle = C.ink; g.lineWidth = lw * 1.4; g.setLineDash([16, 12]);
-      for (const s of [-1, 1]) { g.beginPath(); g.moveTo(MFRAME.x + s * MFRAME.w * .55, MFRAME.y + MFRAME.h / 2 + 10); g.quadraticCurveTo(MFRAME.x + s * MFRAME.w * .6, MFRAME.y + 360, MFRAME.x + s * 300, MFRAME.y + 520); g.stroke(); }
-      g.restore();
-    }
+    set.front(g);
   }
   g.restore();
-  if (on(t, T.src2)) ST.sourceCard(g, 2, 60, 292, { t: t - T.src2 });
+  if (on(t, T.src2)) K.sourceCard(g, 2, 60, 292, { t: t - T.src2 });
 }
 
 // ===================================================================================== SPLIT + RESULTS: evidence [2]
-const COL = [{ x: 295 }, { x: 755 }];
-const FR = { y: 800, w: 380, h: 270 };
-const SDESK = 1340 - 83;   // the split's desks (scale .7)
+const RES_Y = 978, RES_W = 468, RES_X = 62;   // the findings' column (PDF page-1 wording, 44 px); ends clear of the captions
 function shotSPLIT(t, g) {
   const lw = LW;
-  field(g, C.cream);
+  field(g, TOK.cream);
   const res = on(t, T.results) ? eprog(t, T.results, 4) : 0;
-  const fy = lerp(FR.y, 760, res);
-  // the divider
-  g.save(); g.strokeStyle = C.forest; g.lineWidth = 4; g.beginPath(); g.moveTo(540, 500); g.lineTo(540, 1400); g.stroke(); g.restore();
-  ST.splitLabel(g, 'RUMINATION', COL[0].x, 572, { t: t - T.rum });
-  ST.splitLabel(g, 'REAPPRAISAL', COL[1].x, 572, { t: t - T.reap });
-  // left: the same recalled event, repeating (copies stack behind it, one more every 5 drawings; a replay arrow)
-  const reps = on(t, T.rum) ? Math.min(4, Math.floor(dr(t, T.rum) / 5) + 1) : 0;
-  for (let i = reps; i >= 1; i--) ST.memoryFrame(g, COL[0].x + i * 12, fy + i * 12, FR.w - 10, FR.h - 10, { lw, edge: C.terra });
-  const loopU = on(t, T.rum) ? (dr(t, T.rum) % 5) / 5 : 0;
-  ST.memoryFrame(g, COL[0].x, fy, FR.w, FR.h, { lw, edge: on(t, T.rum) ? C.terra : C.ochre,
-    content: (gg, x, y) => ST.handoffMini(gg, x - 8, y + 16, .92, { lw, u: on(t, T.rum) ? loopU : 1 }) });
-  if (on(t, T.rum)) {   // a loop arrow on the left frame's corner
-    g.save(); g.strokeStyle = C.terra; g.lineWidth = 8; g.lineCap = 'round'; const cx = COL[0].x - FR.w / 2 + 6, cy = fy - FR.h / 2 + 6;
-    g.fillStyle = C.paper; g.beginPath(); g.arc(cx, cy, 40, 0, 7); g.fill();
-    const a0 = (dr(t, T.rum) % 6) * 1.05; g.beginPath(); g.arc(cx, cy, 24, a0, a0 + 4.6); g.stroke();
-    const ax = cx + Math.cos(a0 + 4.6) * 24, ay = cy + Math.sin(a0 + 4.6) * 24; g.fillStyle = C.terra; g.beginPath(); g.arc(ax, ay, 9, 0, 7); g.fill();
-    g.restore();
-  }
-  // right: the same event, reframed: the picture pulls back to a wider view and an observer stands at its side
-  const pull = on(t, T.reap) ? eprog(t, T.reap, 6) : 0;
-  ST.memoryFrame(g, COL[1].x, fy, FR.w, FR.h, { lw, edge: C.ochre,
-    content: (gg, x, y) => {
-      ST.handoffMini(gg, x + lerp(-8, 40, pull), y + lerp(16, 30, pull), lerp(.92, .5, pull), { lw, u: 1 });
-      if (on(t, T.persp)) {   // the observer: a small figure at the left, watching the scene
-        const ox = x - 120, oy = y + 70, k = Math.min(1, (dr(t, T.persp) + 1) / 3);
-        gg.save(); gg.globalAlpha = k; gg.strokeStyle = C.forest; gg.lineWidth = lw * 1.2; gg.lineCap = 'round';
-        gg.beginPath(); gg.arc(ox, oy - 62, 12, 0, 7); gg.stroke(); gg.beginPath(); gg.moveTo(ox, oy - 50); gg.lineTo(ox, oy); gg.lineTo(ox - 8, oy + 40); gg.moveTo(ox, oy); gg.lineTo(ox + 8, oy + 40); gg.moveTo(ox, oy - 38); gg.lineTo(ox + 18, oy - 18); gg.stroke();
-        gg.restore();
-      }
-    } });
-  // the participants: dwelling (left; steps out left for the findings), reframing (right; stays, calm, a blink now and then)
+  const slide = res * 620;
+  const sp = K.split(g, { lw, t, rum: t - T.rum, reap: t - T.reap, observer: t - T.persp, frameY: lerp(800, 760, res), slide });
+  // the participants on chairs (scale .7): left recalls then dwells (rumination) and slides out for the results; right
+  // recalls then reframes (reappraisal) and stays
+  const chair = (x, y) => { g.save(); g.translate(x, y); g.scale(.7, .7); K.chair(g, 0, 0, { lw: lw / .7, floor: (1490 - y) / .7 }); g.restore(); };
   if (res < 1) {
-    g.save(); g.globalAlpha = 1 - res;
-    const slide = res * 260;
-    ST.desk(g, 300 - slide, 500 - slide, SDESK, { lw });
-    ST.person(g, 'pC', { x: 200 - slide, y: 1340 + 150, seat: { x: 200 - slide, y: 1340 }, table: { top: SDESK }, scale: .7, facing: 1, pose: on(t, T.rum) ? 'sit_chin' : 'sit_table', drawing: 0, lw,
-      expr: on(t, T.rum) ? 'strain' : 'neutral', mod: { tst: on(t, T.rum) ? .92 : 1, head: { tilt: on(t, T.rum) ? 16 : 0 } } });
+    g.save(); g.translate(-slide, 0);
+    chair(200, 1340);
+    const o = on(t, T.rum) ? { pose: 's04_p2_dwell', t: t - T.rum } : { pose: 's04_p2_recall', drawing: 2 };
+    if (o.t != null) { o.drawing = P.drawingAt('s04_p2_dwell', o.t).drawing; delete o.t; }
+    if (on(t, T.rum)) Object.assign(o, { flush: .35 * eprog(t, T.rum, 4) });
+    P.recall(g, Object.assign({ side: 'left', lw }, o));
     g.restore();
   }
-  const bl = on(t, T.results) && (dr(t, T.results) % 40 === 20);
-  ST.desk(g, 740, 960, SDESK, { lw });
-  ST.person(g, 'pD', { x: 650, y: 1340 + 150, seat: { x: 650, y: 1340 }, table: { top: SDESK }, scale: .7, facing: 1, pose: 'sit_table', drawing: 0, lw,
-    expr: bl ? 'sleepy' : on(t, T.reap) ? 'calm' : 'neutral', mod: { head: { tilt: on(t, T.reap) ? -8 : 0 } } });
-  // the results: three findings for the rumination condition, one on each of their words
-  if (on(t, T.results)) {
-    const F = [['more anger', T.f1], ['more persistent thinking', T.f2], ['greater sympathetic nervous system activation', T.f3]];
-    const Y = [1000, 1118, 1258];   // (the last block ends by y 1310: the caption band sits under it at 1430)
-    F.forEach(([txt, c], i) => ST.finding(g, 'up', txt, 62, Y[i], 468, { t: t - c, size: 42 }));
+  chair(650, 1340);
+  const oR = on(t, T.reap) ? { pose: 's04_p2_reframe', drawing: P.drawingAt('s04_p2_reframe', t - T.reap).drawing } : { pose: 's04_p2_recall', drawing: 2 };
+  P.recall(g, Object.assign({ side: 'right', lw }, oR));
+  // the results: three findings for the rumination condition, one on each of their words (no numbers)
+  if (on(t, T.results)) K.results(g, { t: [t - T.f1, t - T.f2, t - T.f3], x: RES_X, y: RES_Y, w: RES_W, size: 44, wording: 'precise', lw });
+  K.sourceCard(g, 2, 60, 292, {});
+}
+
+// ===================================================================================== PAYOFF
+function shotPAYOFF(t, g) {
+  const cam = S04.camAt(t, [{ t: T.payoff, ...CLOSE }]), lw = LW / cam.k;
+  g.save(); S04.applyCam(g, cam);
+  const C0 = T.clink, d = t < T.set ? 0 : pick(t, [[T.set, 1], [T.set + 2 / 12, 2], [C0, 3], [T.release, 4], [T.release + 3 / 12, 5], [T.settle, 6]]);
+  const fl = on(t, T.release) ? .5 * (1 - eprog(t, T.release, 6)) : .5;
+  const room = K.teaRoom(g, { lw, t, door: 0, steam: true, bleed: 120, clink: on(t, C0) ? t - C0 : undefined });
+  const so = { pose: 's04_sam_set_down', drawing: d, flush: fl };
+  if (d === 0) {
+    so.gaze = on(t, T.firm) ? [.6, .8] : [.4, .5];
+    if (on(t, T.firm)) so.mod = { head: { tilt: 10 } };
+    const b = blinkAt(t, [T.payoff + 6 / 12]); if (b) so.blink = b;
   }
-  ST.sourceCard(g, 2, 60, 292, {});
+  if (d === 6) { const b = blinkAt(t, [T.settle + 8 / 12]); if (b) so.blink = b; }
+  // the sphere lands (DOWN on 3): a settle squash, then it rests on the table (Cast leaves it at aims.rest)
+  so.sphere = (gg, b) => K.sphere(gg, b.x, b.y, b.r, { lw: b.lw, squash: b.squash, state: on(t, C0) ? 'settle' : 'rest', t: on(t, C0) ? t - C0 : undefined, fx: false });
+  teaScene(g, lw, room, so, null);
+  g.restore();
 }
 
 // ===================================================================================== the film
+// 1s windows (everything else steps on 2s)
+let ONES = [], clk = t => S04.fl12(t);
 function film(t, g) {
   const tt = clk(t);   // on 2s, on 1s inside a declared window
   if (tt >= T.end) { field(g, '#000'); return; }
   const s = shotAt(tt).id;
-  if (s === 'TEA') shotTEA(tt, g, false);
+  if (s === 'TEA') shotTEA(tt, g);
   else if (s === 'FACES') shotFACES(tt, g);
   else if (s === 'CITY') shotCITY(tt, g);
   else if (s === 'ALONE') shotALONE(tt, g);
-  else if (s === 'REPLAY') shotMACHINE(tt, g, false);
+  else if (s === 'REPLAY') shotREPLAY(tt, g);
   else if (s === 'SETUP') shotSETUP(tt, g);
   else if (s === 'SPLIT') shotSPLIT(tt, g);
-  else if (s === 'REFRAME') shotMACHINE(tt, g, true);
-  else if (s === 'PAYOFF') shotTEA(tt, g, true);
-  ST.footer(g);
+  else if (s === 'REFRAME') shotREFRAME(tt, g);
+  else if (s === 'PAYOFF') shotPAYOFF(tt, g);
+}
+function init() {
+  LAPS = probe('samTea', { pose: 's04_sam_hold_seat', drawing: 0, aims: SAM_AIMS }).sphere;
+  SET0 = probe('samTea', { pose: 's04_sam_set_down', drawing: 0, aims: SAM_AIMS }).sphere;
+  FLOORS = probe('samFloor', { pose: 's04_sam_watch_belt', drawing: 0 }).sphere;
+  SPH2 = probe('samBelt', { pose: 's04_sam_receive_stack', drawing: 0 }).sphere2;
+  PASSES = passPlan();
+  PASSES2 = reframePlan();
+  ONES = [
+    { label: 'the bump: the sphere jolts the table, the cup rattles', t0: 0, t1: 8 / 24 },
+    { label: 'the hand-over: the weight lands (thud), the rebound', t0: T.give, t1: T.give + 4 / 24 },
+    { label: 'the last passes: the ratchet steps every frame', t0: PASSES[4].f0 / 24 - 2 / 24, t1: T.setup },
+    { label: 'the set-down: the sphere settles, the clink', t0: T.clink, t1: T.clink + 4 / 24 },
+  ].map(w => Object.assign(w, { f0: Math.round(w.t0 * 24), f1: Math.round(w.t1 * 24) }));
+  clk = S04.onesClock(ONES);
 }
 
 // ===================================================================================== cues for Sound (design/cues.json)
-// the visitor's footfalls (the walk's contact drawings 0 and 4): in from the right to the table, then out by the door
+// the visitor's footfalls: the walk in (contact drawings 0 and 4), the stop, then out: the turn, the two steps to the
+// door, the step through
 function STEPS() {
   const S = [];
-  for (let c = T.pull; c < T.stop - 1e-6; c += 4 / 12) S.push({ t: c, x: Math.min(1080, Math.round(lerp(1170, VIS.x, (c - T.pull) / (T.stop - T.pull)))), what: 'a footfall in (stiff, heels)' });
-  S.push({ t: T.stop, x: VIS.x, what: 'the last footfall: the visitor stops at the table' });
-  for (let k = 0; VIS.x + k * 46 < 1300; k += 4) S.push({ t: T.leave + k / 12, x: Math.min(1080, VIS.x + k * 46), what: 'a footfall out, toward the open door' });
+  let last = -1;
+  for (let f = 0; f < Math.round(T.stop * 24); f++) {
+    const t = f / 24, w = walkIn(t), d = w.d;
+    if ((d === 0 || d === 4) && D12(t) !== last && f % 2 === 0) { S.push({ t, x: Math.min(1080, Math.round(w.x)), what: 'a footfall in (stiff, heels): the walk\'s contact drawing' }); last = D12(t); }
+  }
+  S.push({ t: T.stop, x: VIS.x, what: 'the last footfall: the visitor stops at the table, planted' });
+  const L = T.leave;
+  S.push({ t: L + 2 / 12, x: 862, what: 'the visitor turns their back (a foot turns)' });
+  S.push({ t: L + 5 / 12, x: 878, what: 'a footfall out, toward the door' });
+  S.push({ t: L + 7 / 12, x: 894, what: 'a footfall out, at the door' });
+  S.push({ t: L + 8 / 12 + 10 / 12, x: 930, what: 'the step through the door (the last footfall)' });
   return S;
+}
+function clickCues(shot, fn, f0, f1) {
+  const out = []; let last = null;
+  for (let f = f0; f < f1; f++) {
+    const t = clk(f / 24), c = fn(t);
+    if (last != null && c !== last) out.push([f, c - last, shot]);
+    last = c;
+  }
+  return out;
 }
 function buildCues() {
   const C_ = S04.cueSheet({ frames: T.frames });
@@ -574,120 +640,115 @@ function buildCues() {
   for (const w of ONES) C_.window1s(w.label, w.t0, w.t1);
   const cue = (id, t, kind, what, x, anchor) => C_.cue(id, t, kind, what, Object.assign({ x }, anchor ? { anchor } : {}));
   // TEA
-  cue('tea.bump', T.bump, 'foley', 'frame 0: the sphere pushes in from the right and bumps the table; CUP RATTLE on the saucer (1s, 6 frames); the cup is at x 550, the sphere at x 1000', 800);
-  cue('tea.look', T.look, 'sync', 'Sam looks up from his tea', 330, 'S4_1 Someone');
-  cue('tea.pull', T.pull, 'sync', 'the camera pulls back (6 drawings): the visitor, carrying the sphere, the door open behind', 760, 'S4_1 walks');
-  // the visitor's footfalls: the walk's contact drawings (0 and 4 of 8), in to the table and out through the door
+  cue('tea.bump', T.bump, 'foley', 'frame 0: the visitor\'s sphere comes in from the right and bumps the table end; CUP RATTLE on the saucer (1s, 6 frames); the cup is at x 600, the sphere at x 1000', 800);
+  cue('tea.look', 8 / 24, 'sync', 'Sam flinches (1s) and looks up at the sphere', 330, 'S4_1 Someone');
+  cue('tea.pull', T.pull, 'sync', 'the camera pulls back (6 drawings): the visitor, carrying the sphere, walks in', 760, 'S4_1 walks');
   STEPS().forEach((s, i) => cue('tea.step.' + String(i + 1).padStart(2, '0'), s.t, 'foley', s.what, s.x, i === 0 ? 'S4_1 walks' : null));
   cue('tea.stop', T.stop, 'sync', 'the visitor stops at the table: a hard stare, mouth shut (silent)', 820, 'S4_1 angry');
-  cue('tea.offer', T.offer, 'sync', 'the visitor holds the sphere out over the table', 640, 'S4_2 They');
-  cue('tea.give', T.give, 'foley', 'DRY THUD: the sphere lands in Sam\'s arms (a squash drawing, 1s)', 405, 'S4_2 word');
-  cue('tea.leave', T.leave, 'foley', 'the visitor turns and walks out by the open door (footsteps out)', 900, 'S4_3 So');
-  cue('tea.posture', T.posture, 'sync', 'Sam\'s posture changes: shoulders up, brows down, the flush (3 drawings)', 400, 'S4_3 angry');
+  cue('tea.offer', T.offer, 'sync', 'the visitor holds the sphere out over the table; Sam\'s hands come off the cup', 640, 'S4_2 They');
+  cue('tea.give', T.give, 'foley', 'DRY THUD: the weight lands in Sam\'s arms (receive drawing 3, 1s; contact 2 drawings before)', 400, 'S4_2 word');
+  cue('tea.leave', T.leave, 'foley', 'the visitor turns their back and goes to the door (footsteps out)', 880, 'S4_3 So');
+  cue('tea.door', T.leave + 8 / 12 + 4 / 12, 'foley', 'the visitor pulls the door open (latch, a soft swing over 3 drawings)', 900);
+  cue('tea.posture', T.posture, 'sync', 'Sam\'s posture changes: shoulders up, brows down, the jaw set, the flush (4 drawings)', 400, 'S4_3 angry');
   cue('tea.push', T.push, 'sync', 'push in on the sphere (4 drawings, eased in) for the match cut', 455, 'S4_3 too (end)');
   // FACES
   cue('faces.match', T.faces, 'sync', 'match cut: the sphere becomes an angry face on screen A (same place, same size)', 540, 'S4_4 In');
   cue('faces.pull', T.pullF, 'sync', 'pull back (6 drawings): two participants at two screens', 540);
-  cue('faces.pw', T.pw, 'foley', 'the password: six masked dots fill, one a drawing (soft key ticks)', 262);
+  cue('faces.pw', T.pw, 'foley', 'the password: six masked dots fill, one a drawing (soft key ticks)', 300);
   cue('faces.src1', T.src1, 'text', 'source card [1] wipes on, top left (the full reference)', 300);
-  cue('faces.turn1', T.turn1, 'sync', 'neutral faces turn: angry on screen A, happy on screen B (3 drawings)', 735, 'S4_4 faces');
-  cue('faces.turn2', T.turn2, 'sync', 'the next pair of faces turns', 735, 'S4_4 Those');
-  cue('faces.angrier', T.angrier, 'foley', 'participant A tightens; a small sphere appears on A\'s desk (a soft pop)', 470, 'S4_4 angrier');
-  cue('faces.memory', T.memory, 'sync', 'both password bubbles pulse: the memory task goes on', 262, 'S4_4 memory');
+  cue('faces.turn1', T.turn1, 'sync', 'neutral faces turn: angry on screen A, happy on screen B (3 drawings)', 770, 'S4_4 turn');
+  cue('faces.turn2', T.turn2, 'sync', 'the next pair of faces: neutral, then turning', 770, 'S4_4 Those');
+  cue('faces.angrier', T.angrier, 'foley', 'participant A tightens (anger, the flush); a small sphere pops up on A\'s desk (a soft pop)', 470, 'S4_4 angrier');
+  cue('faces.memory', T.memory, 'sync', 'both password bubbles pulse: the memory task goes on', 380, 'S4_4 memory');
   // CITY
-  cue('city.pass1', T.pass1, 'foley', 'a passer-by hands a sphere on (the giver keeps one): a soft handoff', 250, "S4_5 That's");
+  cue('city.pass1', T.pass1, 'foley', 'a passer-by hands a sphere on (the giver keeps one): a soft handoff', 350, "S4_5 That's");
   cue('city.label', T.label1, 'text', 'EMOTIONAL CONTAGION drops in (3 drawings)', 540, 'S4_5 emotional');
-  cue('city.pass2', T.pass2, 'foley', 'the next handoff', 490);
-  cue('city.pass3', T.pass3, 'foley', 'the next handoff: everyone on the street holds one', 730, 'S4_5 contagion');
+  cue('city.pass2', T.pass2, 'foley', 'the next handoff', 690);
+  cue('city.pass3', T.pass3, 'foley', 'the far pair: the next handoff (everyone on the street holds one)', 485, 'S4_5 contagion');
   // ALONE
-  cue('alone.down', T.down, 'sync', 'Sam\'s eyes go down to the sphere; the tea has gone cold (no steam)', 455, 'S4_6 stay');
-  cue('alone.door', T.click, 'foley', 'DOOR CLICK: the door swings shut (3 drawings) and clicks', 950, 'S4_6 gone');
+  cue('alone.down', T.down, 'sync', 'Sam\'s eyes go down to the sphere; the tea has gone cold (no steam)', 400, 'S4_6 stay');
+  cue('alone.door', T.click, 'foley', 'DOOR CLICK: the door swings shut (3 drawings) and clicks', 860, 'S4_6 gone');
   // REPLAY
-  cue('replay.start', T.replay, 'foley', 'the machine starts: the belt runs (mechanical clicks, one per slat; see clicks)', 540);
-  T.passes.forEach((c, i) => cue('replay.pass' + (i + 1), c, 'foley', `replay ${i + 1}: an outline of the visitor hands Sam another sphere; it goes over onto the heap behind the belt (a smaller thud 3 drawings later, x 860)`, 495,
+  cue('replay.start', T.replay, 'foley', 'the machine: the belt indexes in ratchet steps while each replay rides in (see belt.click.*); the portal lamp is lit', 540);
+  PASSES.forEach((p, i) => cue('replay.pass' + (i + 1), p.c, 'foley', `replay ${i + 1}: an outline of the visitor, carried in on the belt, hands Sam another sphere (contact); it goes up on top, over his shoulder and onto the heap behind the belt (lands ${p.n} drawings later, x 780)`, 560,
     ['S4_7 replaying', 'S4_7 rumination', 'S4_7 replay', 'S4_7 feeling', 'S4_7 second', 'S4_7 life'][i]));
+  PASSES.forEach((p, i) => cue('replay.heap' + (i + 1), p.c + p.n / 12, 'foley', `sphere ${i + 1} lands on the heap behind the belt`, 780));
   cue('replay.label', T.label2, 'text', 'ANGER RUMINATION drops in', 540, 'S4_7 anger');
   // SETUP
   cue('setup.src2', T.src2, 'text', 'source card [2] wipes on (the full reference); it stays through the results', 300);
-  cue('setup.2008', T.y2008, 'text', '2008', 540, 'S4_8 2008');
+  cue('setup.2008', T.y2008, 'text', '2008 (on the names card)', 540, 'S4_8 2008');
   cue('setup.ray', T.nRay, 'text', 'Rebecca Ray', 540, 'S4_8 Rebecca');
   cue('setup.wilhelm', T.nWil, 'text', 'Frank Wilhelm', 540, 'S4_8 Frank');
   cue('setup.gross', T.nGro, 'text', 'James Gross', 540, 'S4_8 James');
   cue('setup.pan', T.pan, 'sync', 'the canvas pans down to a participant at a desk (8 drawings)', 540, 'S4_8 conducted');
-  cue('setup.recall', T.recall, 'foley', 'the memory frame grows out of the participant\'s head (3 drawings) and plays the incident', 600, 'S4_8 recalled');
-  cue('setup.angry', T.angry2, 'sync', 'the remembered sphere lands; the frame\'s edge turns terracotta', 600, 'S4_8 angry');
-  cue('setup.open', T.open, 'foley', 'the frame opens down its middle into two paths (3 drawings)', 600, 'S4_8 angry (end)');
+  cue('setup.recall', T.recall, 'foley', 'the participant\'s eyes go up; the memory frame grows out of their head (4 drawings) and plays the incident', 600, 'S4_8 recalled');
+  cue('setup.angry', T.angry2, 'sync', 'the remembered sphere lands; the frame\'s edge turns terracotta; the participant tightens', 600, 'S4_8 angry');
+  cue('setup.open', T.open, 'foley', 'the frame opens down its middle (3 drawings) and two paths draw out of it', 600, 'S4_8 angry (end)');
   // SPLIT
-  cue('split.rum', T.rum, 'text', 'RUMINATION; the left frame repeats (a copy every 5 drawings, a replay arrow)', 295, 'S4_9 dwell');
-  cue('split.reap', T.reap, 'text', 'REAPPRAISAL; the right frame pulls back to a wider view', 755, 'S4_9 reinterpret');
+  cue('split.rum', T.rum, 'text', 'RUMINATION; the left frame repeats (a copy every 5 drawings, a loop arrow); the left participant dwells', 295, 'S4_9 dwell');
+  cue('split.reap', T.reap, 'text', 'REAPPRAISAL; the right frame pulls back to a wider view; the right participant leans back', 755, 'S4_9 reinterpret');
   cue('split.observer', T.persp, 'sync', 'a small observer appears at the side of the right picture', 680, 'S4_9 perspective');
-  cue('results.in', T.results, 'sync', 'the dwelling participant steps out left; the findings column opens (source [2] held; the reframing participant stays)', 295, 'S4_10 found');
+  cue('results.in', T.results, 'sync', 'the dwelling participant slides out left with the desk; the findings column opens (source [2] held; the reframing participant stays)', 295, 'S4_10 found');
   cue('results.f1', T.f1, 'text', 'finding 1: more anger', 260, 'S4_10 angrier');
   cue('results.f2', T.f2, 'text', 'finding 2: more persistent thinking', 260, 'S4_10 continued');
   cue('results.f3', T.f3, 'text', 'finding 3: greater sympathetic nervous system activation', 260, 'S4_10 physiological');
   // REFRAME
-  cue('reframe.step', T.step, 'foley', 'Sam steps off the conveyor, down and left (4 drawings: a step and a landing on the floor, the camera pulls back with him); from here the replays carry only an outline: the spheres stop multiplying', 150, "S4_11 That's");
+  cue('reframe.step', T.step, 'foley', 'Sam steps off the conveyor, down and left (the foot lands 2 drawings later, +0.167 s; the camera pulls back with him); an outline Sam takes his place, and from here the replays carry only an outline: the spheres stop multiplying', 150, "S4_11 That's");
   cue('reframe.label', T.label3, 'text', 'COGNITIVE REAPPRAISAL drops in', 540, 'S4_11 cognitive');
-  cue('reframe.watch', T.watch, 'sync', 'he watches the same incident from the side (an outline Sam on the belt receives it)', 450, 'S4_12 Try');
-  cue('belt.slow', T.halt0, 'sync', 'the belt winds down (the clicks spread out)', 999, 'S4_12 outside');
-  cue('belt.stop', T.halt, 'foley', 'the belt stops: one last click (the hold after S4_12 starts here: no rhythm, a blink, a breath, the push)', 999, 'S4_12 argument (end)');
-  cue('reframe.blink', T.blinkR, 'sync', 'the active hold: a blink, a breath; a slow push onto his sphere', 145);
+  cue('reframe.watch', T.watch, 'sync', 'he watches the same incident from the side, calm (an outline Sam on the belt receives it)', 260, 'S4_12 Try');
+  cue('belt.slow', T.halt0, 'sync', 'the belt winds down (the ratchet steps spread out)', 999, 'S4_12 outside');
+  cue('belt.stop', T.halt, 'foley', 'the belt stops: the last ratchet step; the portal lamp goes dark (the hold after S4_12 starts here: no rhythm, a breath, a blink, the push)', 999, 'S4_12 argument (end)');
+  cue('reframe.blink', T.blinkR, 'sync', 'the active hold: a breath and a blink; a slow push onto his sphere', 145);
   // PAYOFF
-  cue('payoff.firm', T.firm, 'sync', 'firm, at the sphere: he still disagrees (no smile)', 455, 'S4_13 disagree');
-  cue('payoff.set', T.set, 'sync', 'he lifts the sphere over the cup and sets it on the table, right of the cup (5 drawings)', 790, 'S4_14 have');
-  cue('payoff.clink', T.clink, 'foley', 'QUIET CUP CLINK: the sphere touches the table; the cup jiggles once on its saucer (1s)', 560);
-  cue('payoff.settle', T.settle, 'sync', 'his hands back round the cup; the shoulders drop', 520);
+  cue('payoff.firm', T.firm, 'sync', 'firm, eyes on the sphere: he still disagrees (no smile)', 455, 'S4_13 disagree');
+  cue('payoff.set', T.set, 'sync', 'he lifts the sphere over the cup (2 drawings) and sets it on the table, right of the cup', 760, 'S4_14 have');
+  cue('payoff.clink', T.clink, 'foley', 'QUIET CUP CLINK: the sphere touches the table (a settle squash); the cup jumps once on its saucer (1s)', 600);
+  cue('payoff.settle', T.release, 'sync', 'he lets go; his hands go back round the cup; the flush fades', 520);
   cue('end.cut', T.end, 'cut', 'hard cut: end of the Short; the last frame loops to frame 0 (the same tea shot)', 540);
-  // music hit points (Sound's call how to use them)
-  cue('music.open', 0, 'music', 'in on frame 0 with the bump (no intro)', 540);
-  cue('music.replay', T.replay, 'music', 'the machine: the conveyor rhythm starts, accelerating with the passes', 540);
-  cue('music.evidence2', T.setup, 'music', 'evidence [2] begins: a lighter bed', 540);
+  // music hit points (Sound's note in REQUESTS: a dry cold open, music from the match cut to the faces, a dry payoff)
+  cue('music.open', 0, 'music', 'frame 0: the cup rattle, not the score (the cold open is dry)', 540);
+  cue('music.replay', T.replay, 'music', 'the machine: its belt and ratchet are the rhythm (no score)', 540);
+  cue('music.evidence2', T.setup, 'music', 'evidence [2] begins', 540);
   cue('music.step', T.step, 'music', 'Sam steps off: the rhythm thins', 150);
   cue('music.halt', T.halt, 'music', 'the belt stops: the rhythm stops with it', 540);
-  cue('music.payoff', T.payoff, 'music', 'the match cut back to the tea: quiet; out by the clink', 540);
-  // the ratchet clicks: one per slat the belt moves (REPLAY, then REFRAME winding down)
-  const clicks = [];
-  let last = null;
-  for (let f = Math.round(T.replay * 24); f < Math.round(T.payoff * 24); f++) {
-    const t = f / 24, s = shotAt(t).id;
-    if (s !== 'REPLAY' && s !== 'REFRAME') { last = null; continue; }
-    const ph = Math.floor(s === 'REPLAY' ? beltPhase(clk(t)) : beltPhase(T.setup) + reframePhase(clk(t)));
-    if (last != null && ph !== last) clicks.push([f, ph - last]);
-    last = ph;
-  }
-  // one cue per ratchet step Sound can hit (teeth > 1 = the belt moved more than one slat-third in that drawing)
-  clicks.forEach(([f, n], i) => cue('belt.click.' + String(i + 1).padStart(3, '0'), f / 24, 'foley', n > 1 ? `ratchet click (${n} teeth)` : 'ratchet click', 999));
+  cue('music.payoff', T.payoff, 'music', 'the match cut back to the tea: dry; the room only, the clink', 540);
+  // the ratchet: one cue per visible ratchet step (REPLAY, then REFRAME winding down to T.halt)
+  const clicks = clickCues('REPLAY', clicksReplay, Math.round(T.replay * 24), Math.round(T.setup * 24))
+    .concat(clickCues('REFRAME', clicksReframe, Math.round(T.reframe * 24), Math.round(T.payoff * 24)));
+  clicks.forEach(([f, n, shot], i) => cue('belt.click.' + String(i + 1).padStart(3, '0'), f / 24, 'foley', (n > 1 ? `ratchet step (${n} teeth)` : 'ratchet step (1 tooth)') + (shot === 'REFRAME' ? ', seen from the side' : ''), 990));
   return C_.export({ T: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, Array.isArray(v) ? v.map(S04.r3) : S04.r3(v)])),
-    clicks: { what: 'the ratchet steps (frames), also cues s04.belt.click.NNN: faster with the passes, then winding down to T.halt', frames: clicks.map(c => c[0]) },
-    standins: 'see the render log: every piece drawn by src/s04_standins.js is a stand-in until Cast and Sets land theirs' });
+    clicks: { what: 'the visible ratchet steps (frames), also cues s04.belt.click.NNN: the belt indexes while each replay rides in, faster pass by pass, then in REFRAME at an even pace, winding down to T.halt', frames: clicks.map(c => c[0]), teeth: clicks.map(c => c[1]) },
+    marks: { lap: LAP, rest: REST, stepOff: [SAM_OFF.x, SAM_OFF.y, SAM_OFF.scale], bubbleB: [BUB[1].x, BUB[1].y], findings: 'precise (PDF page 1), 44 px, column x 62-530 from y ' + RES_Y } });
 }
 
 // ===================================================================================== the board (one key drawing per beat)
 const BOARD = [
-  ['1a', () => 2 / 24, 'frame 0: the sphere pushes in and jostles the tea (cup rattle, no intro)'],
-  ['1b', () => T.give + 3 / 24, '"say a word": the visitor deposits it in his arms, silent (thud)'],
-  ['1c', () => T.posture + 5 / 12, '"angry too": Sam\'s posture changes; the visitor leaves by the door'],
+  ['1a', () => 2 / 24, 'frame 0: the visitor\'s sphere comes in and jostles the tea (cup rattle, no intro)'],
+  ['1b', () => T.give + 1 / 24, '"say a word": the hand-over, silent; the weight lands (thud)'],
+  ['1c', () => T.posture + 8 / 12, '"angry too": Sam\'s posture changes; the visitor goes out by the door'],
   ['2a', () => T.faces, 'match cut: the sphere becomes an angry face on screen A'],
   ['2b', () => T.angrier + 5 / 12, 'evidence [1]: angry faces above, happy below; password dots; source [1]'],
-  ['2x', () => T.angrier + 1, 'ALTERNATIVE (not in the cut): the optional [1] graphic, group means on the full 1-7 scale', 'alt1'],
+  ['2x', () => 1, 'ALTERNATIVE (not in the cut): the optional [1] graphic, group means on the full 1-7 scale', 'alt1'],
   ['3', () => T.pass3 + 4 / 12, '"emotional contagion": spheres passed along a street (each handoff copies it)'],
-  ['4', () => T.click + 3 / 12, '"the person\'s gone": alone, still holding it; cold tea; the door clicks shut'],
-  ['5a', () => T.passes[0] - 3 / 12, 'the replay machine: an outline replay of the visitor rides in'],
-  ['5b', () => T.passes[4] + 1 / 24, 'ANGER RUMINATION: faster passes, every pass another sphere'],
+  ['4', () => T.click + 2 / 12, '"the person\'s gone": alone, still holding it; cold tea; the door clicks shut'],
+  ['5a', () => T.passes[0] + 1 / 12, 'the replay machine: an outline replay rides in and hands over another sphere'],
+  ['5b', () => T.passes[5] + 2 / 12, 'ANGER RUMINATION: faster passes, every pass another sphere on the heap'],
   ['6a', () => T.nGro + 8 / 12, 'evidence [2]: 2008, the three names, source [2]'],
   ['6b', () => T.angry2 + 3 / 12, 'pan down: a participant recalls; the memory frame plays the incident'],
   ['6c', () => T.open + 4 / 12, 'the memory frame opens into two paths'],
   ['7a', () => T.persp + 6 / 12, 'the split: RUMINATION repeats it, REAPPRAISAL pulls back to an observer\'s view'],
   ['7b', () => T.f3 + 10 / 12, 'the results for rumination, one by one; source [2] held'],
-  ['8a', () => T.step + 7 / 12, '"cognitive reappraisal": Sam has stepped off; an outline Sam takes his place'],
-  ['8b', () => T.halt0 + 8 / 12, 'he watches the same incident from the side; the spheres stop'],
-  ['9a', () => T.payoff, 'match cut back to the opening tea shot, the sphere in his arms'],
+  ['8a', () => T.label3 + 4 / 12, '"cognitive reappraisal": Sam has stepped off; an outline Sam takes his place'],
+  ['8b', () => T.halt + 4 / 12, 'the belt stops; he watches the same incident from the side; the spheres stopped'],
+  ['9a', () => T.payoff, 'match cut back to the opening tea shot, the sphere in his lap'],
   ['9b', () => T.clink + 1 / 24, '"inherit their mood": set on the table; the quiet cup clink'],
   ['9c', () => T.end - 1 / 24, 'the last frame (hard cut; loops to frame 0)'],
 ];
 window.T = T; window.SHOTS = SHOTS;
-window.BOARD = BOARD.map(([id, f, label, mode]) => Object.assign({ id, t: Math.round(f() * 24) / 24, label }, mode ? { mode } : {}));
-S04.boot({ modes: { short04: film, alt1: (t, g) => altScale(t, g) }, cues: buildCues });
+S04.boot({ modes: { short04: film, alt1: (t, g) => altScale(t, g) }, init: () => {
+  init();
+  window.BOARD = BOARD.map(([id, f, label, mode]) => Object.assign({ id, t: Math.round(f() * 24) / 24, label }, mode ? { mode } : {}));
+}, cues: buildCues });
 </script>
 </body>
 </html>
