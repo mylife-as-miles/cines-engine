@@ -2478,6 +2478,8 @@
    "integrated_lufs": -14.0,
    "lra_lu": 2.6,
    "true_peak_dbtp": -2.2
-  }
+  },
+  "remuxed_from": "short04/out/short04_clean.mp4",
+  "video_md5": "MD5=174694dcb6eca7d8c88820bf6e48fbde"
  }
 }
