@@ -172,3 +172,12 @@ The weight has become too much even for a drawing: the audience feels the line i
   - 8–10.4 s the colour drains inside the drawing (paper 163 → 250, colour gone by frame 250); from 10.4 s black brush ink on white only (paper 250, saturation 0.2, almost no grey), so the ink pass is not needed.
   - 17–23 s the reduction: the stone swells to dominate and the man shrinks to a small figure, more drawn than the "three or four strokes" asked, still reading.
   - 23.4–26 s the fall: the stone rolls back down to the left through his figure (the white stone drawn over him, his lines faint inside it), and he is left above and to the right, arms raised, as asked; the last drawing has the stone on the line at the lower left.
+
+### Codex pass · v5
+
+Run `python3 tools/c1_v5.py` from `ai-film/sisyphus/` with NumPy, OpenCV, ffmpeg and ffprobe. The renderer takes `media/cel/C1_2d.mp4` and `media/cut/SISYPHUS_v2.mp4` and writes both movies to `out/v5/`.
+
+- The first 20 frames trace the iris and lids onto the registered live eye. Cel paint spreads out from the pupil on each exposure. The remaining drawings run on twos with short holds under load.
+- The climb keeps the take's scale. Flat clay and ochre fills give way to ink. The heavier strokes fall at the contact with the slope. Curved hatching holds steady from frames 406 to 510 and lifts before the roll.
+- Two poses lead into the stone crossing in front of the figure. The change of overlap is quick. The underlying hand drawings and anatomy remain largely as delivered.
+- The camera follows the rollback. On the last drawing the stone is centred near (939, 436). The first live frame continues left at about (925, 437). The live shots, title and mix use the approved v2 packets.
