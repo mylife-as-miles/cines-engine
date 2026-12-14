@@ -1,7 +1,7 @@
 """Captions and chapters for upload, from the script and the timed words.
 
   python3 tools/make_captions.py
-      -> publish/how_we_make_films.en.srt and .vtt (one caption per spoken line, split in two where a line is long),
+      -> publish/how_i_made_one_more_christmas.en.srt and .vtt (one caption per spoken line, split in two where a line is long),
          publish/chapters.txt (YouTube chapters: the cold open at 0:00, then each chapter at its first word).
       The films' own lines that play with their sound in the clips are captioned too, the speaker named first (CLIP_LINES,
       by source film and source seconds, placed from out/inserts.json).
@@ -39,19 +39,11 @@ def split(text):
 # subtitles do: (clip name, the line's start and end in the clip's source, the caption). A caption is shown only where its line
 # falls inside a sounding insert of that clip, so the same line played twice is captioned twice.
 # the films' own lines and sounds, by source film and source seconds: any clip that plays that span with its sound gets the caption
-FINAL, VOICES = 'D-WORD_final_v4_old-voices.mp4', 'D-WORD_voices_before_after.mp4'
+# One More Christmas has no spoken lines: where the film plays with its own sound (the cold open, the air in chapters 8 and 9),
+# its music is captioned
+OMC = 'OMC_full_90s.mp4'
 CLIP_LINES = [
-    (FINAL, 20.85, 21.75, '♪ The D-Word! ♪'),
-    (FINAL, 116.44, 119.99, 'Announcer: We sincerely apologize for the continued survival of humanity.'),
-    (FINAL, 175.58, 176.43, 'Stan: Fuck you both.'),
-    (FINAL, 176.75, 178.30, '[laughter]'),
-    (FINAL, 178.36, 181.17, '[muted trumpet sting]'),
-    (FINAL, 263.60, 264.55, 'Karen: Jesus Christ.'),
-    (FINAL, 265.20, 266.15, "Karen: That's depressing."),
-    (FINAL, 274.38, 278.59, '♪ solo piano ♪'),
-    (FINAL, 440.50, 441.00, "Stan: I don't know."),
-    (VOICES, 12.65, 13.78, 'Stan (new voice): Anything that needs doing?'),
-    (VOICES, 10.58, 11.53, 'Stan (old voice): Anything that needs doing?'),
+    (OMC, 0.0, 90.4, "♪ One More Christmas: the film's own score ♪"),
 ]
 
 
@@ -76,7 +68,7 @@ def main():
     S = json.load(open(os.path.join(ROOT, 'audio/vo/script.json')))
     W = json.load(open(os.path.join(ROOT, 'audio/vo/words.json')))['words']
     L = json.load(open(os.path.join(ROOT, 'audio/vo/lines.json')))['lines']
-    caps, chapters = [], [(0.0, 'Two films')]
+    caps, chapters = [], [(0.0, 'One More Christmas')]
     for ch in L:
         heard = [w for w in W if w['chapter'] == ch['id']]
         lines = [l for l in S['lines'] if 'C%02d' % l['chapter'] == ch['id']]
@@ -122,10 +114,10 @@ def main():
         c = min(sp, key=lambda i: abs(i - mid))
         return text[:c] + '\n' + text[c + 1:]
     os.makedirs(os.path.join(ROOT, 'publish'), exist_ok=True)
-    with open(os.path.join(ROOT, 'publish/how_we_make_films.en.srt'), 'w') as f:
+    with open(os.path.join(ROOT, 'publish/how_i_made_one_more_christmas.en.srt'), 'w') as f:
         for i, (a, b, t) in enumerate(caps, 1):
             f.write(f'{i}\n{ts(a)} --> {ts(b)}\n{rows(t)}\n\n')
-    with open(os.path.join(ROOT, 'publish/how_we_make_films.en.vtt'), 'w') as f:
+    with open(os.path.join(ROOT, 'publish/how_i_made_one_more_christmas.en.vtt'), 'w') as f:
         f.write('WEBVTT\n\n')
         for a, b, t in caps:
             f.write(f'{ts(a, ".")} --> {ts(b, ".")}\n{rows(t)}\n\n')

@@ -134,6 +134,7 @@ for n, title, L in CH:
         md.append(f'- **{lid}** {text}  \n  SCREEN: {screen}')
         d = {'id': lid, 'chapter': n, 'text': text, 'pause_after': pause}
         if say: d['say'] = say
+        if lid == L[0][0]: d['chapter_title'] = title           # the chapter's first line: YouTube chapters (tools/make_captions.py)
         lines.append(d)
     md.append('')
 md.insert(4, f'Spoken words: {words}, about {words/2.45/60:.1f} minutes at Leda\'s measured pace in the earlier explainer (about 2.45 words a second), plus a 10 s cold open and an 8 s end card.'); md.insert(5, '')

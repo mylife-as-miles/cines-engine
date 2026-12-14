@@ -365,12 +365,13 @@ def normalise(cs):
 
 def main():
     A = sys.argv[1:]
-    name = A[A.index('--name') + 1] if '--name' in A else 'making_mix'
+    name = A[A.index('--name') + 1] if '--name' in A else 'omc_mix'
     cs_path = os.path.abspath(A[A.index('--sheet') + 1]) if '--sheet' in A else os.path.join(ROOT, 'out', 'cuesheet.json')
     nofx = '--no-fx' in A or not os.path.exists(cs_path)
     M = json.load(open(os.path.join(ROOT, 'audio', 'sound_map.json'))); MX = M['mix']
     plan = json.load(open(os.path.join(ROOT, 'audio', 'score_plan.json')))
-    bars = json.load(open(os.path.join(ROOT, 'audio', 'score', 'bars.json')))['beds']
+    bp = os.path.join(ROOT, 'audio', 'score', 'bars.json')                     # takes' bar lines (none for a bed on the video clock)
+    bars = json.load(open(bp))['beds'] if os.path.exists(bp) else {}
     lines = json.load(open(os.path.join(ROOT, 'audio', 'vo', 'lines.json')))['lines']
     vpath = os.path.join(ROOT, 'out', 'vo', 'narration.wav')
     vdur = sf.info(vpath).frames / sf.info(vpath).samplerate
@@ -418,6 +419,28 @@ def main():
         bed = sp.get('bed')
         if not bed: continue
         e = plan['beds'][bed]
+        if e.get('clock') == 'video':                                # a bed written on the video's own clock (tools/score_bed.py):
+            if bed not in paths:                                     # each segment plays the bed's own seconds a..b, so it never drifts
+                fp = os.path.join(ROOT, e['file'])
+                if not os.path.exists(fp): raise SystemExit(f'{fp} missing: run {e.get("made_by", "its score script")}')
+                x = sf.read(fp, dtype='float32')[0]
+                if x.ndim == 1: x = np.repeat(x[:, None], 2, axis=1)
+                x *= np.float32(undb(Lv + e['level_db'] - lufs(x)))
+                paths[bed] = x
+            x = paths[bed]; a, b = sp['a'], sp['b']; n = int(round((b - a) * SR)); i0 = int(round(a * SR))
+            if n <= 0: continue
+            seg = np.zeros((n, 2), np.float32); src_ = x[i0:i0 + n]; seg[:len(src_)] = src_
+            env = np.ones(n, np.float32); nfi = min(n // 2, int(sp['fi'] * SR)); nfo = min(n // 2, int(sp['fo'] * SR))
+            if nfi: env[:nfi] *= raised(nfi).astype(np.float32)
+            if nfo: env[-nfo:] *= raised(nfo, False).astype(np.float32)
+            seg *= (env * np.float32(undb(sp.get('gain_db', 0))))[:, None]
+            i1 = min(N, i0 + n); music[i0:i1] += seg[: i1 - i0]
+            u = float(sp.get('under_db', e.get('under_voice_db', MX['music_under_voice_db'])))
+            under[int(a * RATE):int(b * RATE) + 1] = u
+            placed.append({'bed': bed, 'clock': 'video', 'seg': sp['idx'], 't0': round(sp['t0'], 2), 't1': round(sp['t1'], 2), 'a': round(a, 2), 'b': round(b, 2),
+                           'fi': sp['fi'], 'fo': sp['fo'], 'under_db': u,
+                           'stop': ('until ' + sp['until_clip']) if sp.get('until_clip') else (('after ' + sp['after_clip']) if sp.get('after_clip') else None)})
+            continue
         if bed not in paths:
             fp = os.path.join(ROOT, bars[bed]['file'])
             if not os.path.exists(fp): raise SystemExit(f'{fp} missing: run tools/score_prep.py')

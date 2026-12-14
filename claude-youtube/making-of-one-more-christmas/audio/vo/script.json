@@ -21,7 +21,8 @@
    "id": "C01_01",
    "chapter": 1,
    "text": "Ninety seconds of new, hand-drawn-style animation, made in one early morning, against a deadline.",
-   "pause_after": 0.4
+   "pause_after": 0.4,
+   "chapter_title": "The hook"
   },
   {
    "id": "C01_02",
@@ -45,7 +46,8 @@
    "id": "C02_01",
    "chapter": 2,
    "text": "The contest gave everyone the same thirty-second 3D trailer, and one job: show what happens next.",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "chapter_title": "The brief"
   },
   {
    "id": "C02_02",
@@ -70,7 +72,8 @@
    "id": "C03_01",
    "chapter": 3,
    "text": "The bible's biggest choice: when the trailer's snow cloud fills the screen, the film becomes 2D cel animation.",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "chapter_title": "From 3D to 2D"
   },
   {
    "id": "C03_03",
@@ -100,7 +103,8 @@
    "id": "C04_01",
    "chapter": 4,
    "text": "Before any footage: twelve reference sheets. Four characters, four places, four props.",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "chapter_title": "Twelve reference sheets"
   },
   {
    "id": "C04_02",
@@ -137,7 +141,8 @@
    "id": "C05_01",
    "chapter": 5,
    "text": "Each beat gets one prompt, written like a director's shot sheet.",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "chapter_title": "The prompt"
   },
   {
    "id": "C05_02",
@@ -174,7 +179,8 @@
    "chapter": 6,
    "text": "Who pressed the button? Osita did, in CapCut Video Studio, with Seedance 2.5 4K.",
    "pause_after": 0.3,
-   "say": "Who pressed the button? Oh-SEE-tah did, in CapCut Video Studio, with Seedance 2.5 4K."
+   "say": "Who pressed the button? Oh-SEE-tah did, in CapCut Video Studio, with Seedance 2.5 4K.",
+   "chapter_title": "Takes in CapCut"
   },
   {
    "id": "C06_02",
@@ -206,7 +212,8 @@
    "id": "C07_02",
    "chapter": 7,
    "text": "Join the clips. Pull the police glow back from pink to red.",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "chapter_title": "The edit, and the review"
   },
   {
    "id": "C07_03",
@@ -248,7 +255,8 @@
    "id": "C08_01",
    "chapter": 8,
    "text": "The music is written in Python, every note.",
-   "pause_after": 0.3
+   "pause_after": 0.3,
+   "chapter_title": "A score written in code"
   },
   {
    "id": "C08_02",
@@ -278,7 +286,8 @@
    "id": "C09_01",
    "chapter": 9,
    "text": "What we'd keep: references before footage. Locks in plain words. Fresh eyes on the picture. Music on the picture's clock.",
-   "pause_after": 0.4
+   "pause_after": 0.4,
+   "chapter_title": "What we'd keep"
   },
   {
    "id": "C09_02",
@@ -303,7 +312,8 @@
    "chapter": 10,
    "text": "One More Christmas. A film by Osita Miles.",
    "pause_after": 0.0,
-   "say": "One More Christmas. A film by Oh-SEE-tah Miles."
+   "say": "One More Christmas. A film by Oh-SEE-tah Miles.",
+   "chapter_title": "End card"
   }
  ]
 }

@@ -1,0 +1,14 @@
+{
+ "note": "How I Made One More Christmas: the music. One bed, written in code on the video's own clock by tools/score_bed.py from the film's own score (ai-film/one-more-christmas/tools/score_beat1.py: the celesta gingerbread theme in F major, the D minor pizzicato chase, the string pad and bass), its turns pinned to the narration's words. No generated music. tools/build_mix.py plays a bed with clock 'video' at its own seconds (no take, no bar-line splices), stops it under the film's own sound and holds it under the voice.",
+ "beds": {
+  "omc": {
+   "take": "out/score/omc_bed.wav (code)",
+   "clock": "video",
+   "file": "out/score/omc_bed.wav",
+   "made_by": "python3 tools/score_bed.py",
+   "level_db": -11.0,
+   "under_voice_db": 12.5,
+   "why": "level_db: the bed's integrated loudness 11 dB under the narration's where nobody speaks (the earlier explainer's beds sat at -11 and -12); under the voice the ducker holds it 12.5 dB under, as there"
+  }
+ }
+}

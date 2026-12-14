@@ -84,7 +84,7 @@ def jump_scan(path, chunk_s=30):
 
 
 def main():
-    A = sys.argv[1:]; name = A[A.index('--name') + 1] if '--name' in A else 'making_mix'
+    A = sys.argv[1:]; name = A[A.index('--name') + 1] if '--name' in A else 'omc_mix'
     wav = os.path.join(MIX, name + '.wav'); R = json.load(open(os.path.join(MIX, 'report.json')))
     st = {k: os.path.join(MIX, 'stems', k + '.flac') for k in ('voice', 'music', 'fx', 'clips')}
     out = {'mix': name}
