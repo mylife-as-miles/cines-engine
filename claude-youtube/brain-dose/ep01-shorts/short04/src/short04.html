@@ -151,7 +151,16 @@ const TEA = K.TEA;
 const LAP = [385, 1182];            // the sphere in his lap: 20 px left of Sets' (405, 1182), clear of the cup's handle
 const REST = [822, 1050];           // set down on the table: Sets' rest (r 140), clear of the saucer
 const SAM_AIMS = { lap: LAP, rest: REST };
+// From the REFRAME cut to the last frame his sphere keeps ONE on-screen radius, R_END px: sphereR = R_END / camera k
+// (REFRAME k 1 -> .84, PAYOFF k 1.25). In the payoff (r 96 page px) it sits on his lap and on the table at these marks.
+const R_END = 120;
+const LAP_END = [400, 1318 - R_END / TEA.cams.close.k], REST_END = [812, 1190 - R_END / TEA.cams.close.k];   // on his thighs (y 1318) / the table top (1190)
+const END_AIMS = { lap: LAP_END, rest: REST_END };
+// the tea-room cameras (TEA, ALONE, PAYOFF) sit TEA_DX px left of Sets' (Sam TEA_DX px right on screen), so his chair
+// back and left shoulder stay in frame; the door still reads on the right
+const TEA_DX = 40;
 const CLOSE = Object.assign({}, TEA.cams.close), WIDE = Object.assign({}, TEA.cams.wide);
+CLOSE.fx = (CLOSE.fx == null ? 540 : CLOSE.fx) + TEA_DX; WIDE.fx = (WIDE.fx == null ? 540 : WIDE.fx) + TEA_DX;
 const VIS = { x: 860, y: TEA.floor, x0: 1250 };   // the visitor's mark at the table; frame 0 they are still coming in
 const DOOR_H = [870, 1040];
 const samT = (g, o, lw) => P.samTea(g, Object.assign({ sphere: true, lw, aims: SAM_AIMS }, o));
@@ -213,6 +222,7 @@ function teaScene(g, lw, room, so, V) {
 const MATCH = { fx: 540, fy: 880, k: 1.6 };
 let LAPS = null, SET0 = null, FLOORS = null;     // probed at init: the lap sphere (anger_seat 4 / hold_seat) and Sam's sphere on the floor
 function teaKeys() {
+  // the push-in to Sam (over the visitor's exit) keeps Sets' framing: Sam is well inside it, and the opened door stays whole
   const near = { k: 1.07, px: 520, py: 1040, fx: 540, fy: 1000 };
   return [{ t: 0, ...CLOSE }, { t: T.pull, ...CLOSE }, { t: T.pull + 6 / 12, ...WIDE, ease: 'out' }, { t: T.give, ...WIDE },
     { t: T.push, ...near, ease: 'smooth' },
@@ -315,7 +325,7 @@ function shotCITY(t, g) {
 
 // ===================================================================================== ALONE
 function shotALONE(t, g) {
-  const cam = S04.camAt(t, [{ t: T.alone, ...WIDE }, { t: T.doorGo, k: 1.05, px: 560, py: 1010, ease: 'smooth' }]);
+  const cam = S04.camAt(t, [{ t: T.alone, ...WIDE }, { t: T.doorGo, k: 1.05, px: 560, py: 1010, fx: 540 + TEA_DX, ease: 'smooth' }]);
   const lw = LW / cam.k;
   g.save(); S04.applyCam(g, cam);
   const door = on(t, T.doorGo) ? [.62, .3, .08, 0][Math.min(3, dr(t, T.doorGo))] : .62;
@@ -451,9 +461,10 @@ function shotREPLAY(t, g) {
   if (on(t, T.label2)) K.label(g, 'rumination', 540, 380, { t: t - T.label2 });
 }
 // REFRAME's last camera puts his sphere where PAYOFF's first frame has it (CLOSE camera, the lap hold): the match cut
+// The sphere is R_END on screen on both sides of the cut, so the hold pans (k stays SIDE's) instead of pushing in.
 function matchCam2() {
   const fx = CLOSE.fx + (SET0.x - CLOSE.px) * CLOSE.k, fy = CLOSE.fy + (SET0.y - CLOSE.py) * CLOSE.k;
-  return { k: SET0.r * CLOSE.k / FLOORS.r, px: FLOORS.x, py: FLOORS.y, fx, fy };
+  return { k: SIDE_CAM.k, px: FLOORS.x, py: FLOORS.y, fx, fy };
 }
 function shotREFRAME(t, g) {
   const cam = S04.camAt(t, [{ t: T.reframe, ...MACH_CAM }, { t: T.step, ...MACH_CAM }, { t: T.step + 6 / 12, ...SIDE_CAM, ease: 'smooth' },
@@ -478,12 +489,12 @@ function shotREFRAME(t, g) {
   if (t < S + 8 / 12) {
     const u = [0, .1, .3, .75, .95, 1][sd], sc = lerp(SAM_BELT.scale, SAM_OFF.scale, u);
     const so = sd === 0 ? { pose: 's04_sam_conveyor', drawing: D12(t) % 2 } : { pose: 's04_sam_step_off', drawing: sd };
-    P.samBelt(g, Object.assign({ sphere: true, lw, flush: lerp(.5, .3, u), to: [SAM_OFF.x, SAM_OFF.y], scale: sc, sphereR: 108 * sc / SAM_BELT.scale }, so));
+    P.samBelt(g, Object.assign({ sphere: true, lw, flush: lerp(.5, .3, u), to: [SAM_OFF.x, SAM_OFF.y], scale: sc, sphereR: R_END / cam.k }, so));
   } else {
     // he watches: coming to it (observe), then the calm hold (watch_belt: a breath, a blink)
     const W0 = T.watch, so = t < W0 ? { pose: 's04_sam_observe', drawing: pick(t, [[S + 8 / 12, 0], [S + 12 / 12, 1], [S + 16 / 12, 2]]) }
       : { pose: 's04_sam_watch_belt', drawing: watchDrawing(t) };
-    P.samFloor(g, Object.assign({ sphere: true, lw, flush: .3 }, so));
+    P.samFloor(g, Object.assign({ sphere: true, lw, flush: .3, sphereR: R_END / cam.k }, so));
   }
   g.restore();
   if (on(t, T.label3)) K.label(g, 'reappraisal', 540, 380, { t: t - T.label3 });
@@ -529,7 +540,10 @@ function shotSETUP(t, g) {
 }
 
 // ===================================================================================== SPLIT + RESULTS: evidence [2]
-const RES_Y = 978, RES_W = 468, RES_X = 62;   // the findings' column (PDF page-1 wording, 44 px); ends clear of the captions
+// the findings' column (PDF page-1 wording, 44 px): tucked under the stacked frames (their bottom is y 939; the icon
+// column x 62-122 is clear below 912), 16 px between findings (the first two icons stay apart); the last line ends about
+// y 1310, 60 px above the results caption (captions.json y 1416, outline top about 1370 on its pop frame)
+const RES_Y = 940, RES_W = 468, RES_X = 62, RES_GAP = 16;
 function shotSPLIT(t, g) {
   // the split opens close on the two frames (carrying SETUP's push on) and settles back to the page by "dwell"
   const cam = S04.camAt(t, [{ t: T.split, k: 1.06, px: 540, py: 880 }, { t: T.rum, k: 1, px: 540, py: 960, ease: 'out' }]), lw = LW / cam.k;
@@ -556,7 +570,7 @@ function shotSPLIT(t, g) {
   const bR = blinkAt(t, [T.split + 10 / 12, T.reap - 12 / 12]); if (bR) oR.blink = bR;
   P.recall(g, Object.assign({ side: 'right', lw }, oR));
   // the results: three findings for the rumination condition, one on each of their words (no numbers)
-  if (on(t, T.results)) K.results(g, { t: [t - T.f1, t - T.f2, t - T.f3], x: RES_X, y: RES_Y, w: RES_W, size: 44, wording: 'precise', lw });
+  if (on(t, T.results)) K.results(g, { t: [t - T.f1, t - T.f2, t - T.f3], x: RES_X, y: RES_Y, w: RES_W, gap: RES_GAP, size: 44, wording: 'precise', lw });
   g.restore();
   K.sourceCard(g, 2, 60, 292, {});
 }
@@ -568,7 +582,7 @@ function shotPAYOFF(t, g) {
   const C0 = T.clink, d = t < T.set ? 0 : pick(t, [[T.set, 1], [T.set + 2 / 12, 2], [C0, 3], [T.release, 4], [T.release + 3 / 12, 5], [T.settle, 6]]);
   const fl = on(t, T.release) ? .5 * (1 - eprog(t, T.release, 6)) : .5;
   const room = K.teaRoom(g, { lw, t, door: 0, steam: true, bleed: 120, clink: on(t, C0) ? t - C0 : undefined });
-  const so = { pose: 's04_sam_set_down', drawing: d, flush: fl };
+  const so = { pose: 's04_sam_set_down', drawing: d, flush: fl, aims: END_AIMS, sphereR: R_END / cam.k };
   if (d === 0) {
     so.gaze = on(t, T.firm) ? [.6, .8] : [.4, .5];
     if (on(t, T.firm)) so.mod = { head: { tilt: 10 } };
@@ -600,8 +614,8 @@ function film(t, g) {
 }
 function init() {
   LAPS = probe('samTea', { pose: 's04_sam_hold_seat', drawing: 0, aims: SAM_AIMS }).sphere;
-  SET0 = probe('samTea', { pose: 's04_sam_set_down', drawing: 0, aims: SAM_AIMS }).sphere;
-  FLOORS = probe('samFloor', { pose: 's04_sam_watch_belt', drawing: 0 }).sphere;
+  SET0 = probe('samTea', { pose: 's04_sam_set_down', drawing: 0, aims: END_AIMS, sphereR: R_END / CLOSE.k }).sphere;
+  FLOORS = probe('samFloor', { pose: 's04_sam_watch_belt', drawing: 0, sphereR: R_END / SIDE_CAM.k }).sphere;
   SPH2 = probe('samBelt', { pose: 's04_sam_receive_stack', drawing: 0 }).sphere2;
   PASSES = passPlan();
   PASSES2 = reframePlan();
@@ -725,7 +739,7 @@ function buildCues() {
   clicks.forEach(([f, n, shot], i) => cue('belt.click.' + String(i + 1).padStart(3, '0'), f / 24, 'foley', (n > 1 ? `ratchet step (${n} teeth)` : 'ratchet step (1 tooth)') + (shot === 'REFRAME' ? ', seen from the side' : ''), 990));
   return C_.export({ T: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, Array.isArray(v) ? v.map(S04.r3) : S04.r3(v)])),
     clicks: { what: 'the visible ratchet steps (frames), also cues s04.belt.click.NNN: the belt indexes while each replay rides in, faster pass by pass, then in REFRAME at an even pace, winding down to T.halt', frames: clicks.map(c => c[0]), teeth: clicks.map(c => c[1]) },
-    marks: { lap: LAP, rest: REST, stepOff: [SAM_OFF.x, SAM_OFF.y, SAM_OFF.scale], bubbleB: [BUB[1].x, BUB[1].y], findings: 'precise (PDF page 1), 44 px, column x 62-530 from y ' + RES_Y } });
+    marks: { lap: LAP, rest: REST, lapEnd: LAP_END, restEnd: REST_END, sphereOnScreenFromReframe: R_END, teaCameraShift: TEA_DX, stepOff: [SAM_OFF.x, SAM_OFF.y, SAM_OFF.scale], bubbleB: [BUB[1].x, BUB[1].y], findings: 'precise (PDF page 1), 44 px, column x 62-530 from y ' + RES_Y } });
 }
 
 // ===================================================================================== the board (one key drawing per beat)

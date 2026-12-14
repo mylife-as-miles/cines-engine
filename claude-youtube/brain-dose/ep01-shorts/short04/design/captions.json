@@ -34,12 +34,21 @@
       "t1": 36.45
     },
     {
+      "from": "S4_8.conducted-0.05",
+      "to": "S4_8.studies-0.02",
+      "band": "lower",
+      "x": 630,
+      "why": "shot SETUP, the pan down (f880-f895): the participant rises through the band and her face (x 230-305) passes y 1260-1350 on f892-f893; the chunk 'conducted two' centred on x 630 (ink x 316-942) stays right of her face, inside x 950; 'studies' is back at x 505 once the pan has landed (Captions' request)",
+      "t0": 36.59,
+      "t1": 37.33
+    },
+    {
       "from": "S4_10.The-0.05",
       "to": "S4_10.it#2.end+0.1",
       "band": "lower",
-      "y": 1430,
+      "y": 1416,
       "max_w": 860,
-      "why": "shot SPLIT, the results: the three findings (44 px, the PDF's page-1 wording) fill the left column x 62-530 down to y 1358, so the whole sentence sits a little lower, under them, from its first word (no jump mid-sentence); max_w 860 keeps every chunk on one line (a second line would climb into the third finding); it ends on the cut to REFRAME",
+      "why": "shot SPLIT, the results: the three findings (44 px, the PDF's page-1 wording) fill the left column x 62-530 from y 942 down to about y 1298, so the whole sentence sits a little lower, under them, from its first word (no jump mid-sentence): at y 1416 its outline (top about 1370) is 70 px under the last finding and its descenders and shadow stay above the safe edge (1500); max_w 860 keeps every chunk on one line; it ends on the cut to REFRAME",
       "t0": 49.06,
       "t1": 60.8
     },

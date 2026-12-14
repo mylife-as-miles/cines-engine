@@ -146,6 +146,9 @@
     cloth: { hem: 1, tails: 1.2, sleeve: .6, flap: .8 },
     acc: {}, over: {}, lw: LW
   };
+  // v2: seen from behind (view 'back') the visitor's coat is drawn as a plain back (POPP's blazer back: a centre seam, the
+  // collar), not the cardigan's front (its V, buttons and pocket would read as the coat's front under a back-view head)
+  const BACK_TOP = { s04_visitor: { type: 'blazer', color: '#4a5059', armShade: '#40454d', sleeve: 1, ease: 12, sleeveEase: 14, hem: -.30 } };
   // Research [1], participant A: a young man, round glasses, a slate jumper over a cream collar, a short crop.
   CAST.p1 = {
     id: 's04_p1', name: 'Participant A (desk)', role: 'Brain Dose Short 04', ep: 1, seed: 223, expr: 'neutral',
@@ -264,8 +267,11 @@
     // TEA / ALONE / PAYOFF: Sam seated (seat top (250, 1345), floor 1560, scale 1.5); the sphere in his lap (405, 1182) r 136;
     // the visitor's (r 160) offered at (610, 1010); set down at (790, 1050) r 140; the cup's saucer on the top at x 600
     tea: { sam: { seat: { x: 250, y: 1345, floor: 1560 }, scale: 1.5, facing: 1 }, table: { top: 1190, x0: 360, x1: 960, ped: 715 },
-      cup: [600, 1190], handle: [534, 1132], lap: [405, 1182], give: [610, 1010], rest: [790, 1050],
-      visitor: { x: 860, y: 1560, scale: 1.5, facing: -1, enter: 1170 }, sphereVis: 160, sphereSam: 136, sphereRest: 140 },
+      cup: [600, 1190], handle: [534, 1132], lap: [405, 1182], give: [610, 872], rest: [790, 1050],
+      visitor: { x: 860, y: 1560, scale: 1.5, facing: -1, enter: 1170 }, sphereVis: 160, sphereSam: 136, sphereRest: 140,
+      // Sets' cup (s 1.15 at x 600): its x-span (saucer 524-676, handle 530) and rim y 1098; its steam x 566-634, up to
+      // y 971. clear = the keep-out every sphere over the table stays above: the rim less 60 px (the author's note, v2)
+      cupSpan: [522, 678], rim: 1098, steam: { x0: 566, x1: 634, top: 971 }, lift: 60 },
     // the machine: belt top 1300; Sam on it (360, 1300) scale 1.15, his sphere (472, 838) r 108; the replays (r 100) stop at
     // x 700 (from 1220) and hand over at (495, 870); he steps down and left to (-20, 1580), scale 1.3; the heap behind the belt
     belt: { top: 1300, sam: { x: 360, y: 1300, scale: 1.15, facing: 1 }, held: [472, 838], sphere: 108,
@@ -287,6 +293,16 @@
   const apOf = (mark, scale, facing, p) => [(p[0] - mark[0]) / (scale * facing), (p[1] - mark[1]) / scale];
   const SAM_TEA = seatMark(POPP.cast.sam, STG.tea.sam.seat, 1.5, 1);
   const VIS_TEA = [STG.tea.visitor.x, STG.tea.visitor.y];
+  // the tea hooks' default keep-out (aims.clear): {x0, x1, y} page px; a sphere on a key marked clr keeps its lower
+  // edge at or above y wherever its disc overlaps x0..x1 (its centre only moves up; the hands follow it)
+  const CLEAR_TEA = { x0: STG.tea.cupSpan[0], x1: STG.tea.cupSpan[1], y: STG.tea.rim - STG.tea.lift };
+  const STEAM_TEA = { x0: STG.tea.steam.x0, x1: STG.tea.steam.x1, y: STG.tea.steam.top - 12 };   // the steam, 12 px of air over it
+  const clearOf = v => !v ? null : Array.isArray(v) ? { x0: v[0], x1: v[1], y: v[2] } : v;
+  // the highest centre y a disc of radius r at x may have and stay above the keep-out box b
+  function keepOutY(x, r, b) {
+    const dx = x < b.x0 ? b.x0 - x : x > b.x1 ? x - b.x1 : 0;
+    return dx >= r ? Infinity : b.y - Math.sqrt(r * r - dx * dx);
+  }
 
   // ================================================================== the sphere hold
   // A key's sph = {s, d, push, lap, at, ap, apd, mix, sq, F: hand, B: hand}: the sphere's centre sits on the body: the
@@ -305,6 +321,15 @@
     const chest = p.bend ? add(add(root, mul(up, T * .5)), mul(upT, T * .5)) : add(root, mul(up, T));
     return { root, chest, fw, spine: s => lerp2(root, chest, s), lapY: p.seat && env.seatH != null ? -env.seatH - ch.legW.thigh * 1.05 : null };
   }
+  // a shoulder joint as POPP's skeleton places it (no arch; px at scale 1 from the mark), for elbow targets (hand.el)
+  function shoulderOf(ch, p, env, sd) {
+    const bf = bodyFrame(ch, p, env), T = ch.torso * (p.tst || 1), lt = ((p.lean || 0) + (p.bend || 0)) * D2R, tk = p.tuck || 0, turn = p.turn == null ? .2 : p.turn;
+    const upT = [Math.sin(lt), -Math.cos(lt)], tl = (p.tilt || 0) * D2R, fw = [Math.cos(lt), Math.sin(lt)];
+    const sa = [fw[0] * Math.cos(tl) - fw[1] * Math.sin(tl), fw[0] * Math.sin(tl) + fw[1] * Math.cos(tl)];
+    const sA = p.shrug || 0, shr = (sA > .4 ? .4 + (sA - .4) * .12 : sA) * .17 * T, sk = ch.shW * (1 - .78 * turn) * (1 - .24 * tk);
+    const shC = add(bf.spine(.92), mul(upT, shr - tk * .035 * T));
+    return sd === 'F' ? add(shC, mul(sa, sk * .92)) : sub(shC, mul(sa, sk));
+  }
   // the drawn frame of a key: what POPP does to the skeleton (skew, then sq, then air)
   function drawT(ch, p, env) {
     const py = p.seat && env.seatH != null ? -env.seatH : 0, tk = p.skew ? Math.tan(p.skew * D2R) : 0, sq = p.sq || [1, 1], air = (p.air || 0) * ch.leg;
@@ -322,27 +347,97 @@
     return { env, ox, oy };
   }
   const tagPt = (o, tag) => tag ? P2((o.aims || {})[tag]) : null;
-  // the radius (px at scale 1): a key may name one (R: 'give' | 'rest' | 'stack' -> opts.radii[R], page px), else
-  // opts.sphereR (page px), else SR
+  // the radius (px at scale 1): a key may name one (R: 'give' | 'stack' -> opts.radii[R], page px), else opts.sphereR
+  // (page px), else SR. (v2: the set-down no longer names one: it draws opts.sphereR on every drawing.)
   const radiusOf = (o, R, scale) => R && o.radii && o.radii[R] != null ? o.radii[R] / scale : o.sphereR ? o.sphereR / scale : SR;
+  // the keep-outs a key marked clr stays above: 1 = aims.clear (the cup less 60 px), 2 = also aims.steam (the steam)
+  function keepOuts(o, lv) {
+    const a = o.aims || {}, out = [], cb = clearOf(a.clear), sb = lv > 1 ? clearOf(a.steam) : null;
+    if (cb) out.push(cb); if (sb) out.push(sb);
+    return out;
+  }
+  // a key's page target for the sphere's centre (page px), for the drawn radius rp:
+  //   'rest'  sits it ON opts.table.top at aims.rest's x (any radius lands on the top; with no table, aims.rest as given);
+  //           sph.up (page px) holds it that far above
+  //   'over'  the top of the set-down's arc: aims.over if given, else at u (default .35) of the way from aims.lap to
+  //           aims.rest, as low as the keep-outs (cup and steam) allow, less sph.up
+  //   others  opts.aims[tag]
+  function sphereTarget(o, sph, rp) {
+    const tag = sph.at, p = tagPt(o, tag), up = sph.up || 0;
+    if (tag === 'rest' && p) {
+      const top = isObj(o.table) && o.table.top != null ? o.table.top : null;
+      return [p[0], (top != null ? top - rp : p[1]) - up];
+    }
+    if (tag === 'over' && !p) {
+      const rest = tagPt(o, 'rest'), lap = tagPt(o, 'lap'), bx = keepOuts(o, 2);
+      if (!rest || !lap || !bx.length) return null;
+      const x = lerp(lap[0], rest[0], sph.u == null ? .35 : sph.u);
+      return [x, Math.min(...bx.map(b => keepOutY(x, rp, b))) - up];
+    }
+    return p;
+  }
   // -> {c (ground frame, px at scale 1 from the mark), r, sq, F, B, pF, pB}; the hands as POPP arm keys (at 'aim')
   function sphereHold(ch, p, env, sph, o, mark, scale, facing) {
     const r = radiusOf(o, sph.R, scale);
     const bf = bodyFrame(ch, p, env), dT = drawT(ch, p, env);
     const s = sph.s == null ? .45 : sph.s, d = sph.d || [0, 0];
-    let c = add(bf.spine(s), mul(bf.fw, (FRONT[ch.id] || 30) + r + (sph.push || 0)));
-    if (sph.lap && bf.lapY != null) c[1] = Math.min(c[1], bf.lapY - r);
-    c = dT(c);
+    const body = rr => {
+      const q = add(bf.spine(s), mul(bf.fw, (FRONT[ch.id] || 30) + rr + (sph.push || 0)));
+      if (sph.lap && bf.lapY != null) q[1] = Math.min(q[1], bf.lapY - rr);
+      return dT(q);
+    };
+    let c = body(r);
     if (sph.at || sph.ap) {
-      const pg = tagPt(o, sph.at);
-      const tl = pg ? apOf(mark, scale, facing, pg) : sph.ap;
+      const pg = sphereTarget(o, sph, r * scale);
+      let tl = pg ? apOf(mark, scale, facing, pg) : sph.ap;
+      // the lap: aims.lap is the centre for a sphere of o.lapR (page px); another radius sits where the body hold puts
+      // it (on the thighs, against the belly): the target moves with the body hold's change
+      if (tl && sph.at === 'lap' && o.lapR) tl = add(tl, sub(body(r), body(o.lapR / scale)));
       if (tl) c = lerp2(c, add(tl, sph.apd || [0, 0]), sph.mix == null ? 1 : sph.mix);
-      // never out of reach: the centre is kept within an arm (and half the sphere) of the shoulders
+      // never out of reach: the centre is kept within an arm (and half the sphere) of the shoulders; not on the
+      // table's rest spot (DOWN lands exactly there, at any radius: the pose leans and rises to it)
       const sh = dT(bf.chest), v = sub(c, sh), dv = Math.hypot(v[0], v[1]), mx = ch.arm * .9 + r * .55;
-      if (dv > mx) c = add(sh, mul(v, mx / dv));
+      if (dv > mx && sph.at !== 'rest') c = add(sh, mul(v, mx / dv));
     }
     c = add(c, d);
-    return Object.assign({ c, r, sq: sph.sq || null }, handsOn(c, r, sph));
+    // the keep-outs (the tea table's cup and steam): the centre only moves up, so the lower edge clears them
+    if (sph.clr) {
+      const bx = keepOuts(o, sph.clr);
+      if (bx.length) {
+        const x = mark[0] + c[0] * scale * facing, y0 = mark[1] + c[1] * scale;
+        const y = Math.min(y0, ...bx.map(b => keepOutY(x, r * scale, b)));
+        if (y < y0) c = [c[0], (y - mark[1]) / scale];
+      }
+    }
+    // the hands too: a palm inside a keep-out (less a third of a hand) slides round the sphere toward its top
+    let sp = sph;
+    const bxH = sph.clr ? keepOuts(o, sph.clr) : [];
+    if (bxH.length) {
+      const m = ch.hand * scale * .35;
+      const inside = (a, q) => {
+        const n = [Math.cos(a * D2R), Math.sin(a * D2R)], P = add(c, mul(n, r + (q.inset != null ? q.inset : (q.ins || 0) * r)));
+        const x = mark[0] + P[0] * scale * facing, y = mark[1] + P[1] * scale;
+        return bxH.some(b => x > b.x0 - m && x < b.x1 + m && y > b.y - m);
+      };
+      for (const sd of ['F', 'B']) {
+        const q = sph[sd]; if (!q) continue;
+        let a = ((q.a + 180) % 360 + 360) % 360 - 180, i = 0; const dir = a > -90 && a <= 90 ? -1 : 1;
+        while (i < 40 && inside(a, q)) { a += dir * 3; i++; }
+        if (i) sp = Object.assign({}, sp, { [sd]: Object.assign({}, q, { a }) });
+      }
+    }
+    return Object.assign({ c, r, sq: sph.sq || null }, elbows(handsOn(c, r, sp), sp, ch, p, env, o, mark, scale, facing));
+  }
+  // hand.el [dx, dy]: the elbow placed at aims.steam's top-left corner + [dx, dy] (page px), so the arm reaches OVER
+  // the cup's steam (POPP's elbow override k, from the shoulder); no aims.steam = POPP's own elbow
+  function elbows(hs, spec, ch, p, env, o, mark, scale, facing) {
+    const sb = clearOf((o.aims || {}).steam);
+    for (const sd of ['F', 'B']) {
+      const q = spec[sd]; if (!q || !q.el || !hs[sd] || !sb) continue;
+      const e = apOf(mark, scale, facing, [sb.x0 + q.el[0], sb.y + q.el[1]]), sh = shoulderOf(ch, p, env, sd);
+      hs[sd].k = [(e[0] - sh[0]) / ch.arm, (e[1] - sh[1]) / ch.arm];
+    }
+    return hs;
   }
   function handsOn(c, r, sph) {
     const out = {};
@@ -350,9 +445,9 @@
       const q = sph[sd]; if (!q) continue;
       const a = q.a * D2R, n = [Math.cos(a), Math.sin(a)], fd = q.fd != null ? q.fd : (q.a > 0 ? -1 : 1);
       const ra = q.a + fd * 90 + (q.rr || 0), u = [Math.cos(ra * D2R), Math.sin(ra * D2R)];
-      const P = add(c, mul(n, r + (q.inset || 0)));
+      const P = add(c, mul(n, r + (q.inset != null ? q.inset : (q.ins || 0) * r)));   // ins: the inset as a share of r
       const ao = sub(mul(n, .10), mul(u, .30));   // the palm's centre (.3 hand along it) just outside the surface
-      out[sd] = Object.assign({ at: 'aim', ap: P, ao, ra, hi: 'aim', s: q.s || 'relax', b: q.b == null ? -1 : q.b, r: 0, z: 'front' },
+      out[sd] = Object.assign({ at: 'aim', ap: P, ao, ra, hi: 'aim', s: q.s || 'relax', b: q.b == null ? -1 : q.b, r: 0, z: q.z || 'front' },
         q.splay ? { splay: q.splay } : {}, q.k ? { k: q.k } : {}, q.st ? { st: q.st } : {});
       out['p' + sd] = P;
     }
@@ -471,8 +566,8 @@
   const GIVE_SAM = apOf(SAM_TEA, 1.5, 1, STG.tea.give);
   NEW.s04_sam_receive_seat = { loop: false, follow: true, hero: 3, keys: [
     X(ST0, { lean: 2, head: { tilt: -16, dx: .02 }, expr: 'notice', mouth: null, gaze: [.7, -.7], aF: ON(.24, -.03, 'relax', -6), aB: TBLB, fr: 2 }),          // 0 the hands off the cup, looking up
-    X(SB0, { lean: 4, tilt: 0, head: { tilt: -14 }, expr: 'notice', gaze: [.6, -.5], aF: am(.50, -.12, 'open', -1, -50, 'front', { splay: 1.2 }), aB: am(.42, -.04, 'open', -1, -60, 'front', { splay: 1.2 }), fr: 2 }),   // 1 the hands come up
-    SHS({ lean: 12, head: { tilt: -10 }, expr: 'notice', gaze: [.5, -.3] }, { R: 'give', at: 'give', ap: GIVE_SAM, mix: 1, F: { a: 150, inset: -48, s: 'open', splay: 1.1 }, B: { a: -170, inset: -40, s: 'open', splay: 1.1 } }),   // 2 CONTACT (their sphere, r 160)
+    X(SB0, { lean: 4, tilt: 0, head: { tilt: -14 }, expr: 'notice', gaze: [.6, -.5], aF: am(.36, -.36, 'open', -1, -60, 'front', { splay: 1.2 }), aB: am(.30, -.30, 'open', -1, -70, 'front', { splay: 1.2 }), fr: 2 }),   // 1 the hands come up (above the cup's steam: v2)
+    SHS({ lean: 10, head: { tilt: -14 }, expr: 'notice', gaze: [.5, -.5] }, { R: 'give', at: 'give', ap: GIVE_SAM, mix: 1, clr: 1, F: { a: 150, inset: -48, s: 'open', splay: 1.1 }, B: { a: -170, inset: -40, s: 'open', splay: 1.1 } }),   // 2 CONTACT (their sphere, r 160; over the cup, clear of it)
     SHS({ lean: 12, sq: [1.03, .96], shrug: -.1, tst: .96, head: { tilt: 18, dx: .04 }, expr: 'o', mouth: null, ones: 2 }, { d: [4, 14], sq: [1.04, .96], F: { a: 70 }, B: { a: -30 } }),   // 3 THE WEIGHT LANDS (1s)
     SHS({ lean: 8, sq: [1.01, .99], head: { tilt: 10 }, expr: 'notice', mouth: null, ones: 2 }, { d: [0, 4] }),                                                                                       // 4 rebound (1s)
     SHS({ fr: 6, settle: 1 })] };                                                                                                                                                                       // 5 holding it
@@ -486,19 +581,29 @@
   NEW.s04_sam_hold_seat = { loop: true, follow: true, keys: [
     SHS(X(ANGS(1), { lean: 7, fr: 8 }), { d: [-4, -4] }),
     SHS(X(ANGS(1), { lean: 7, tst: 1.012, shrug: .45, head: { tilt: 7 }, fr: 8 }), { d: [-4, -6] })] };
-  // the payoff: he lifts it over the cup and sets it on the table (aims.rest = its centre resting on the top, page px;
-  // default STG (790, 1050), r 140 (radii.rest) on the top y 1190), then both hands go back round the cup. Calm, firm, no
-  // smile. Drawing 3 = DOWN (the cup's clink). Release on 4.
-  const REST_SAM = apOf(SAM_TEA, 1.5, 1, STG.tea.rest);
-  const SD = (mix, apd) => ({ R: 'rest', at: 'rest', ap: REST_SAM, mix, apd: apd || [0, 0], lap: false, F: { a: 160, inset: -40 }, B: { a: -150, inset: -36 } });
-  const LEFT = { at: 'rest', ap: REST_SAM, R: 'rest' };
-  const LETGO = (sd, td) => ({ at: 'aim', ap: add(REST_SAM, mul(td, 1 / 1.5)), tag: 'rest', td, ao: [0, 0], ra: -25, hi: 'aim', s: 'open', splay: .7, b: -1, r: 0, z: sd === 'F' ? 'front' : 'back' });
+  // the payoff: he lifts it up and over the cup and sets it on the table, then both hands go back round the cup. Calm,
+  // firm, no smile. Drawing 3 = DOWN (the cup's clink); release on 4. v2 (the author's note): one radius on every drawing
+  // (opts.sphereR: no lap-to-rest change inside the pose); the arc goes ABOVE the cup and its steam: on 1 it is lifted
+  // over the cup (aims.over, or the lowest place clear of aims.clear and aims.steam), on 2 it is over the spot, and from
+  // 2 to 4 his hands are on its upper side, so his arms reach over the steam; aims.rest's x is where it lands, sitting
+  // on opts.table.top whatever its radius (its centre at top - r).
+  const REST_SAM = apOf(SAM_TEA, 1.5, 1, STG.tea.rest), OVER_SAM = apOf(SAM_TEA, 1.5, 1, [625, 813]);
+  const SDH = (h2) => Object.assign({ lap: false, mix: 1, clr: 2 }, h2);
+  const LEFT = { at: 'rest', ap: REST_SAM };
+  const RISE = [.05, -.10];   // 1-4: he rises a little off the chair to reach over the cup
+  // over the steam: each elbow at the steam's top-left corner + el (page px), so the arm arches over it to the sphere
+  const ELF = [-14, -86], ELB = [-2, -104];
+  // letting go: each hand just off the sphere where it was left (a: the angle on it; inset: px at scale 1 off it)
+  const LETGO = { F: { a: -150, inset: 22, s: 'open', splay: .7, b: 1, el: ELF }, B: { a: -116, inset: 26, s: 'open', splay: .7, b: 1, z: 'back', el: ELB } };
   NEW.s04_sam_set_down = { loop: false, follow: true, hero: 6, keys: [
     SHS({ anger: .4, lean: 6, fr: 3 }),                                                                                                     // 0 holding it (the anger mostly gone)
-    SHS({ anger: .15, calm: 1, lean: 12, tst: 1.03, head: { tilt: 2 } }, SD(.5, [0, -220])),                                               // 1 lifts it, over the cup
-    SHS({ anger: 0, calm: 1, lean: 16, tst: 1.03, root: [.02, 0], head: { tilt: 2 } }, SD(1, [0, -24])),                                   // 2 over the spot
-    SHS({ anger: 0, calm: 1, lean: 16, tst: 1.03, root: [.02, 0], head: { tilt: 4 }, fr: 3 }, SD(1)),                                      // 3 DOWN: on the top (clink)
-    X(SB0, { calm: 1, lean: 13, tilt: 2, tst: 1.02, head: { tilt: 4 }, expr: 'neutral', sphLeft: LEFT, aF: LETGO('F', [-190, 56]), aB: LETGO('B', [-176, -16]), fr: 2 }),   // 4 lets go: the hands just off it
+    SHS({ anger: .15, calm: 1, lean: 6, tst: 1.03, root: RISE, shrug: .1, head: { tilt: -4 }, gaze: [.5, -.6] },
+      SDH({ at: 'over', ap: OVER_SAM, u: .55, up: 10, F: { a: 132, ins: -.10, b: -1 }, B: { a: 172, ins: -.26, b: -1 } })),               // 1 lifts it up over the cup (clear of the cup and its steam)
+    SHS({ anger: 0, calm: 1, lean: 10, tst: 1.03, root: RISE, shrug: .08, head: { tilt: 2 } },
+      SDH({ at: 'rest', ap: REST_SAM, up: 64, F: { a: -150, ins: -.06, b: 1, el: ELF }, B: { a: -118, ins: -.14, b: 1, el: ELB } })),      // 2 over the spot
+    SHS({ anger: 0, calm: 1, lean: 13, tst: 1.03, root: RISE, head: { tilt: 4 }, fr: 3 },
+      SDH({ at: 'rest', ap: REST_SAM, F: { a: -142, ins: -.04, b: 1, el: ELF }, B: { a: -110, ins: -.12, b: 1, el: ELB } })),              // 3 DOWN: sitting on the top (clink)
+    X(SB0, { calm: 1, lean: 10, tilt: 2, tst: 1.02, root: RISE, head: { tilt: 4 }, expr: 'neutral', sphLeft: LEFT, letgo: LETGO, fr: 2 }),   // 4 lets go: the hands just off it
     X(ST0, { calm: 1, mouth: null, lean: 8, head: { tilt: 4 }, sphLeft: LEFT, aF: BYCUP({ td: [-24, -10], s: 'open' }), aB: CUPB({ td: [-40, -30] }), fr: 3 }),   // 5 the hands come back to the cup
     X(ST0, { calm: 1, mouth: null, lean: 6, head: { tilt: 3 }, sphLeft: LEFT, fr: 8, settle: 1 })] };                                     // 6 round the cup: his own mind
   REL.s04_sam_set_down = 4;
@@ -506,14 +611,15 @@
   // ---- the visitor (standing; facing -1 toward Sam at the tea table). Angry throughout; the mouth never moves.
   const VIS = { turn: .32, root: [0, -.975], lean: 4, ptilt: 2, tilt: -1, tuck: .4, shrug: .3, head: { tilt: 10, dx: .04 }, expr: 'neutral', anger: 1,
     lB: lg(-.14, 0, -2), lF: lg(.12, 0, 3), aF: am(.02, .90, 'fist', -1, 4, 'front'), aB: am(-.04, .90, 'fist', -1, 4, 'back') };
-  const VH = (x2, h2) => X(VIS, X({ sph: X({ s: .30, push: -14, F: { a: 62 }, B: { a: -40 } }, h2 || {}) }, x2));   // carried low
+  // carried low; clr: over the tea table it rides up clear of the cup (opts.aims.clear: the rim less 60 px; v2)
+  const VH = (x2, h2) => X(VIS, X({ sph: X({ s: .30, push: -14, clr: 1, F: { a: 62 }, B: { a: -40 } }, h2 || {}) }, x2));
   NEW.s04_vis_stand = { loop: true, follow: true, keys: [X(VIS, { fr: 8 }), X(VIS, { tst: 1.015, shrug: .34, fr: 8 })] };
   NEW.s04_vis_hold = { loop: true, follow: true, keys: [VH({ fr: 8 }), VH({ tst: 1.012, shrug: .34, fr: 8 }, { d: [0, -2] })] };
   // the walks (on 2s, POPP's walk legs): brisk, angry; carrying the sphere, or fists
   const WALK = POSES.walk.keys.map(k => { const q = copy(k); delete q.smear; return q; });
   NEW.s04_vis_walk_in = { loop: true, hold: 1, follow: true, keys: WALK.map((k, i) => X(k, {
     lean: 6, turn: .5, expr: 'neutral', anger: 1, shrug: .3, head: { tilt: 10 },
-    sph: { s: .30, push: -14, d: [0, (i % 4 === 1 ? 4 : i % 4 === 3 ? -3 : 0)], F: { a: 62 }, B: { a: -40 } } })) };
+    sph: { s: .30, push: -14, clr: 1, d: [0, (i % 4 === 1 ? 4 : i % 4 === 3 ? -3 : 0)], F: { a: 62 }, B: { a: -40 } } })) };
   NEW.s04_vis_walk = { loop: true, hold: 1, follow: true, keys: WALK.map(k => X(k, {
     lean: 7, expr: 'neutral', anger: 1, shrug: .3, head: { tilt: 10 }, aB: { s: 'fist' }, aF: { s: 'fist' } })) };
   // the hand-over: aims.give = the sphere's centre at the hand-over (page px; default STG: over the tea table, which is
@@ -522,16 +628,17 @@
   const GIVE_VIS = apOf(VIS_TEA, 1.5, -1, STG.tea.give);
   NEW.s04_vis_give = { loop: false, follow: true, hero: 2, keys: [
     VH({ fr: 2 }),                                                                                                                 // 0 holding it
-    VH({ lean: 12, root: [.03, -.965], lF: lg(.22, 0, 2), head: { tilt: 14 } }, { at: 'give', ap: GIVE_VIS, mix: .5, F: { a: 90, inset: -20 }, B: { a: -90, inset: -30 } }),   // 1 pushes it out
-    VH({ lean: 18, root: [.06, -.955], lF: lg(.28, 0, 0), head: { tilt: 16 } }, { at: 'give', ap: GIVE_VIS, mix: 1, F: { a: 120, inset: -30 }, B: { a: -150, inset: -40 } }),    // 2 CONTACT (Sam's hands on it)
-    X(VIS, { lean: 14, root: [.05, -.96], lF: lg(.28, 0, 0), head: { tilt: 14 }, sphLeft: { at: 'give', ap: GIVE_VIS, hide: true },
-      aF: am(.34, .62, 'open', -1, -10, 'front', { splay: 1.2 }), aB: am(.28, .58, 'open', -1, -20, 'back', { splay: 1.2 }), fr: 2 }),                 // 3 RELEASE: the hands come off
+    VH({ lean: 6, root: [.03, -.965], lF: lg(.22, 0, 2), head: { tilt: 16 } }, { at: 'give', ap: GIVE_VIS, mix: .5, F: { a: 90, inset: -20 }, B: { a: -90, inset: -30 } }),   // 1 pushes it out (over the cup, clear of it)
+    VH({ lean: 8, root: [.06, -.955], lF: lg(.28, 0, 0), head: { tilt: 18 } }, { at: 'give', ap: GIVE_VIS, mix: 1, F: { a: 120, inset: -30 }, B: { a: -150, inset: -40 } }),     // 2 CONTACT (Sam's hands on it)
+    X(VIS, { lean: 10, root: [.05, -.96], lF: lg(.28, 0, 0), head: { tilt: 14 }, sphLeft: { at: 'give', ap: GIVE_VIS, hide: true },
+      aF: am(.32, .34, 'open', -1, -10, 'front', { splay: 1.2 }), aB: am(.26, .30, 'open', -1, -20, 'back', { splay: 1.2 }), fr: 2 }),                 // 3 RELEASE: the hands come off (up by the cup's steam, not in it: v2)
     X(VIS, { lean: 6, root: [.02, -.97], lF: lg(.20, 0, 0), head: { tilt: 10 }, fr: 2 }),                                                           // 4 straightens, fists
     X(VIS, { lean: 4, head: { tilt: 10 }, fr: 6, settle: 1 })] };                                                                                    // 5 held: a hard look
   REL.s04_vis_give = 3;
   // turning away (2 drawings: a look back over the shoulder, then the back view) and the walk away (view 'back', into the
   // door in the back wall; the page shrinks the scale a little as they go)
-  const BKW = { view: 'back', turn: 0, lean: 2, shrug: .28, tuck: .5, head: { tilt: 6 }, expr: 'neutral', anger: 1, aF: am(.05, .92, 'fist', -1, 0, 'front'), aB: am(-.05, .92, 'fist', -1, 0, 'back'),
+  // v2 (the author's note): seen from behind, both arms hang at the sides, outside the coat; nothing crosses its back
+  const BKW = { view: 'back', turn: 0, lean: 2, shrug: .28, tuck: .5, head: { tilt: 6 }, expr: 'neutral', anger: 1, aF: am(.08, .93, 'fist', -1, 4, 'front'), aB: am(-.08, .93, 'fist', 1, -4, 'front'),
     lB: lg(-.09, 0, 0), lF: lg(.09, 0, 0), root: [0, -.975] };
   NEW.s04_vis_turn = { loop: false, follow: true, hero: 1, keys: [
     X(VIS, { lean: 2, head: { tilt: 6, flip: 1 }, lB: lg(-.10, 0, -2), lF: lg(.06, -.04, 10), fr: 2 }),
@@ -543,7 +650,9 @@
     X(BKW, { root: [0, -.975], lB: lg(-.08, -.02, -10), lF: lg(.09, 0, 0), fr: 1 })] };
   // out through the door (back view, at the door): the near hand to its handle (aims.handle, page px; default STG
   // (872, 1040)), pulls it open toward them, steps through. The door and its front edge are Sets'.
-  const HDL = (s, x2) => Object.assign({ at: 'aim', ap: [80, -330], tag: 'handle', ao: [-.30, 0], ra: 0, s, b: -1, r: 0, z: 'front', hi: 'aim' }, x2);
+  // v2: the reaching arm goes in FRONT of the body, so from behind it is tucked behind the coat (z 'back'), the elbow out
+  // to the side: only the hand shows past the coat's edge as it pulls the door open
+  const HDL = (s, x2) => Object.assign({ at: 'aim', ap: [80, -330], tag: 'handle', ao: [-.30, 0], ra: 0, s, b: 1, r: 0, z: 'back', hi: 'aim' }, x2);
   NEW.s04_vis_exit = { loop: false, follow: true, hero: 1, keys: [
     X(BKW, { aF: HDL('open', { ao: [-.45, .05] }), fr: 2 }),                                                                             // 0 reaches
     X(BKW, { aF: HDL('grip'), fr: 2 }),                                                                                                  // 1 grips the handle
@@ -633,7 +742,7 @@
   }
 
   // ---- register (never replacing an existing pose)
-  guard({ CAST, C, NEW }, 'short04');
+  guard({ CAST, C, NEW, BACK_TOP }, 'short04');
   const names = [];
   for (const n of Object.keys(NEW)) {
     if (Object.prototype.hasOwnProperty.call(POSES, n)) { if (W.console) W.console.warn('short04 people.js: ' + n + ' exists; not replaced'); continue; }
@@ -827,10 +936,11 @@
   // or POPP's 'front' / 'table'. Default: all of them in that order (o.under is drawn after 'body').
   function figure(g, who, o) {
     o = Object.assign({}, o || {});
-    const ch = castOf(who); if (!ch) throw new Error('short04: unknown character ' + who);
+    let ch = castOf(who); if (!ch) throw new Error('short04: unknown character ' + who);
     const pose = o.pose || 'stand';
     const K = keyOf(pose, o);
     const k = o.mod ? merge(K.key || {}, o.mod) : (K.key || {});
+    if ((o.view || k.view) === 'back' && BACK_TOP[ch.id]) ch = Object.assign({}, ch, { top: BACK_TOP[ch.id] });
     const scale = o.scale == null ? 1 : o.scale;
     const facing = o.facing != null ? (o.facing < 0 ? -1 : 1) : isObj(o.seat) && o.seat.facing ? (o.seat.facing < 0 ? -1 : 1) : 1;
     o.facing = facing;
@@ -883,8 +993,10 @@
     }
     let left = null;
     if (kk.sphLeft) {
-      const q = kk.sphLeft, pg = tagPt(o, q.at), r = radiusOf(o, q.R, scale);
+      const q = kk.sphLeft, r = radiusOf(o, q.R, scale), pg = sphereTarget(o, q, r * scale);
       const c = pg ? apOf(mark, scale, facing, pg) : q.ap; if (c) left = { c, r, sq: null, hide: !!q.hide };
+      // letting go: the hands just off it, placed on the sphere where it was left (so they fit any radius)
+      if (c && kk.letgo) { const h = elbows(handsOn(c, r, kk.letgo), kk.letgo, ch, kk, env, o, mark, scale, facing); for (const sd of ['F', 'B']) if (h[sd] && !o['aim' + sd]) setArm(sd, h[sd]); }
     }
     // tagged aims -> POPP's aimF / aimB (page px); a key's td offsets it (page px)
     for (const sd of ['F', 'B']) {
@@ -921,7 +1033,7 @@
     // a page holdF function draws only on the near-arm pass
     for (const sd of ['F', 'B']) { const h = held[sd]; if (typeof h === 'function') held[sd] = (gg, a) => { if (nearPass()) return h(gg, a); gg.save(); gg.globalAlpha = 0; const r = h(gg, a); gg.restore(); return r; }; }
     const base = Object.assign({}, o, { mod: merge(o.mod || {}, mod), holdF: held.F, holdB: held.B });
-    for (const f of ['sphere', 'under', 'cup', 'aims', 'anger', 'calm', 'flush', 'gaze', 'belt', 'to', 'sphereR', 'radii', 'mouth', 'blink', 'anchor', 'outline', 'outlineFill', 'sphereOutline', 'layer', 'n', 'side', 'far', 'who']) delete base[f];
+    for (const f of ['sphere', 'under', 'cup', 'aims', 'anger', 'calm', 'flush', 'gaze', 'belt', 'to', 'sphereR', 'lapR', 'radii', 'mouth', 'blink', 'anchor', 'outline', 'outlineFill', 'sphereOutline', 'layer', 'n', 'side', 'far', 'who']) delete base[f];
     if (o.outline) Object.assign(base, { absent: true, absentColor: typeof o.outline === 'string' ? o.outline : C.line }, o.outlineFill ? { absentFill: o.outlineFill } : {});
     const hideMouth = ownMouth && !o.outline;
     const callP = (layer, absent) => {
@@ -988,12 +1100,15 @@
   const hooks = {
     // Sam at the tea table: seat top (250, 1345), floor 1560, scale 1.5, table top 1190; the sphere r 136 in his lap at
     // (405, 1182); radii give 160 (the visitor's, at the hand-over (610, 1010)) and rest 140 (set down at (790, 1050))
+    // v2: lapR 136 = the radius aims.lap is the centre for (another sphereR sits on his thighs, against his belly); the
+    // set-down draws opts.sphereR throughout (no radii.rest); aims.clear / aims.steam = the cup's keep-outs
     samTea: (g, o) => figure(g, 'sam', Object.assign({ pose: 's04_sam_tea', seat: T1.sam.seat, scale: 1.5, facing: 1, table: { top: T1.table.top },
-      sphereR: T1.sphereSam, radii: { give: T1.sphereVis, rest: T1.sphereRest } },
-      withAims(o, { give: T1.give, rest: T1.rest, lap: T1.lap, handle: T1.handle, cup: T1.cup }))),
-    // the visitor in the tea room: feet (860, 1560), scale 1.5, facing -1, the sphere r 160; the door handle (870, 1040)
+      sphereR: T1.sphereSam, lapR: T1.sphereSam, radii: { give: T1.sphereVis } },
+      withAims(o, { give: T1.give, rest: T1.rest, lap: T1.lap, handle: T1.handle, cup: T1.cup, clear: CLEAR_TEA, steam: STEAM_TEA }))),
+    // the visitor in the tea room: feet (860, 1560), scale 1.5, facing -1, the sphere r 160; the door handle (870, 1040);
+    // over the table the sphere stays clear of the cup (aims.clear)
     visitorTea: (g, o) => figure(g, 'visitor', Object.assign({ pose: 's04_vis_hold', x: VIS_TEA[0], y: VIS_TEA[1], scale: 1.5, facing: -1, sphereR: T1.sphereVis },
-      withAims(o, { give: T1.give, handle: STG.door.handle }))),
+      withAims(o, { give: T1.give, handle: STG.door.handle, clear: CLEAR_TEA, steam: STEAM_TEA }))),
     // Sam on the belt: feet (360, 1300), scale 1.15, his sphere r 108; the replays' r 100 (radii.stack); step_off lands at
     // (-20, 1580) (opts.to); the page grows the scale to 1.3 as he lands
     samBelt: (g, o) => figure(g, 'sam', Object.assign({ pose: 's04_sam_conveyor', x: B1.sam.x, y: B1.sam.y, scale: B1.sam.scale, facing: 1,
