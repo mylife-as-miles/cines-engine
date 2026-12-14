@@ -25,7 +25,7 @@ F.GEN = os.path.join(SH, 'audio', 'gen'); F.SFX = os.path.join(SH, 'audio', 'sfx
 def L(*layers):
     """a candidate built in code from layers: each an earshot make (sound= or want=, seed, size, dur) or one of Ep01's
     finished sounds (ep01='<name>'), cut at `b` seconds (40 ms fade), placed at `at` seconds, `db` relative to its own peak,
-    `rev`ersed if asked"""
+    `rev`ersed if asked; `a` (Short 04): start that many seconds in (10 ms fade in), as `b` ends it"""
     return dict(layers=[dict(x) for x in layers])
 
 
@@ -34,12 +34,13 @@ def make_layers(p, layers):
     from earshot import api
     parts = []
     for i, l in enumerate(layers):
-        l = dict(l); at = l.pop('at', 0.0); db = l.pop('db', 0.0); rev = l.pop('rev', False); b = l.pop('b', None)
+        l = dict(l); at = l.pop('at', 0.0); db = l.pop('db', 0.0); rev = l.pop('rev', False); b = l.pop('b', None); a = l.pop('a', None)
         if 'ep01' in l:
             x = F.mono(os.path.join(EP01, 'audio', 'sfx', l['ep01'] + '.flac'))
         else:
             tmp = p[:-4] + f'.layer{i}.wav'; api.make(out=tmp, mono=True, **l); x = F.mono(tmp); os.remove(tmp)
         if b: x = F.fade(x[:int(b * F.SR)], 0.0, 0.04)
+        if a: x = F.fade(x[int(a * F.SR):], 0.01, 0.0)
         if rev: x = x[::-1]
         parts.append((int(at * F.SR), x * F.undb(db) / (np.abs(x).max() + 1e-12)))
     y = np.zeros(max(a + len(x) for a, x in parts))
@@ -197,7 +198,85 @@ LIB = {
                     ['a gunshot', 'a cork popping', 'a finger snap', 'a balloon bursting'],
                     [('soft1', S('pop/soft', 1)), ('soft2', S('pop/soft', 2)), ('boop1', S('ui_pop/boop', 1)), ('bubble1', S('pop/bubble', 1)),
                      ('pluck1', S('pop/pluck', 1)), ('words1', W('a speech bubble snapping into place, a crisp light cartoon pop'))], False),
+    # ---- Short 04 (2026-12-14): the PDF's cup rattle, dry thud, door click, conveyor rhythm and clicks; the visitor's
+    # steps, the city murmur and the belt's stop. The final cup clink, the room tone and the canvas ticks are Ep01's
+    # (REUSE_S04). Ep01's own takes of the nearest sounds are ranked beside the new designs (ep01=), on the same query
+    'cup_rattle': ("a teacup rattling on its saucer as the table is bumped, a quick porcelain chatter",
+                   ['a glass breaking', 'a bell ringing', 'coins jingling', 'a phone vibrating on a table'],
+                   [('words1', W('a teacup rattling on its saucer as the table is bumped, a quick porcelain chatter')),
+                    ('words2', W('a teacup rattling on its saucer as the table is bumped, a quick porcelain chatter', 2)),
+                    ('words3', W('a china cup jostled on its saucer, clattering briefly and settling', 3)),
+                    ('set1', S('cup/set', 1)), ('plate1', S('plate/ceramic', 1, size=-0.5)), ('spoon1', S('spoon/stir', 1, dur=1.0)),
+                    ('dice1', S('dice/roll', 1, size=-0.5)),
+                    # the cup chatters: four quick clinks of the same cup, each smaller
+                    ('chatter', L(dict(sound='cup/set', seed=1), dict(sound='cup/set', seed=2, at=0.065, db=-4),
+                                  dict(sound='cup/set', seed=3, at=0.125, db=-8), dict(sound='cup/set', seed=1, at=0.205, db=-13))),
+                    ('ep_chatter', L(dict(ep01='teacup'), dict(ep01='teacup', at=0.06, db=-4), dict(ep01='teacup', at=0.115, db=-8),
+                                     dict(ep01='teacup', at=0.19, db=-13)))], False),
+    'sphere_thud': ("a heavy soft clay ball landing in someone's arms, a dry muffled thud",
+                    ['a punch', 'a drum hit', 'a door closing', 'a body falling'],
+                    [('words1', W("a heavy clay ball caught against a person's chest, a dry muffled thud")),
+                     ('words2', W("a heavy clay ball caught against a person's chest, a dry muffled thud", 2)),
+                     ('words3', W('a heavy sandbag caught in both arms, a dull dry thump', 3)),
+                     ('thud1', S('hurt/thud', 1)), ('thud2', S('hurt/thud', 2)), ('sack1', S('drop/sack', 1, size=-0.4)),
+                     ('bag1', S('bag/drop', 1)), ('soft1', S('thump/soft', 1)), ('land1', S('land/soft', 1)),
+                     ('catch', L(dict(sound='leather/grab', seed=1, db=-8), dict(sound='hurt/thud', seed=1, at=0.02))),
+                     ('ep_slap3', L(dict(ep01='slap_3'))), ('ep_pat', L(dict(ep01='pat'))), ('ep_thunk', L(dict(ep01='thunk')))], False),
+    'door_click': ("a door closing quietly in another room, a soft latch click",
+                   ['a gunshot', 'a light switch', 'a knock on a door', 'a camera shutter'],
+                   [('words1', W('a door closing quietly in another room, a soft latch click')),
+                    ('words2', W('a door closing quietly in another room, a soft latch click', 2)),
+                    ('close1', S('close/door', 1)), ('close2', S('close/door', 2)), ('close3', S('door/close', 1, size=-0.4)),
+                    ('latch1', S('lock/latch', 1)), ('latch2', S('lock/latch', 2)), ('thump1', S('thump/door', 1)),
+                    ('cupboard1', S('cupboard/shut', 1)), ('ep_hook', L(dict(ep01='hook')))], False),
+    'conveyor': ("a small conveyor belt running steadily, a soft mechanical rumble and a regular clack of rollers",
+                 ['a train passing', 'a washing machine', 'rain on a roof', 'a car engine idling'],
+                 [('words1', W('a small conveyor belt running steadily, a soft mechanical rumble and a regular clack of rollers (loop)', dur=12)),
+                  ('words2', W('a small conveyor belt running steadily, a soft mechanical rumble and a regular clack of rollers (loop)', 2, dur=12)),
+                  ('words3', W('a small machine running, a steady rhythmic mechanical clatter (loop)', 3, dur=12)),
+                  ('factory1', S('factory/workshop', 1, dur=12)), ('skate1', S('skateboard/roll', 1, size=-0.4)),
+                  ('washer1', S('washing_machine/spin', 1, dur=12)), ('ep_trolley', L(dict(ep01='trolley'))),
+                  # built belts, 4.0 s, so the mixer's loop (1 s crossfade, the right channel half a length on) keeps the
+                  # rollers on one 0.25 s grid: a low hum under small dry roller clacks, every other one softer
+                  ('belt_wood', L(dict(sound='fridge/hum', seed=1, dur=4.0, db=-12),
+                                  *[dict(sound='tick/wood', seed=1 + i % 3, size=-0.5, at=0.25 * i, db=-6 - (i % 2) * 5) for i in range(16)])),
+                  ('belt_dial', L(dict(sound='fridge/hum', seed=1, dur=4.0, db=-12),
+                                  *[dict(sound='dial/click', seed=1 + i % 2, size=-0.4, at=0.25 * i, db=-8 - (i % 2) * 5) for i in range(16)])),
+                  ('skate_mid', L(dict(sound='skateboard/roll', seed=1, size=-0.4, a=1.0, b=5.0)))], True),
+    'conv_click': ("a single mechanical click of a machine's ratchet, a small dry metal clack",
+                   ['a clock ticking', 'a camera shutter', 'a gunshot', 'a keyboard key'],
+                   [('words1', W("a single mechanical click of a machine's ratchet, a small dry metal clack")),
+                    ('words2', W("a single mechanical click of a machine's ratchet, a small dry metal clack", 2)),
+                    ('dial1', S('dial/click', 1)), ('dial2', S('dial/click', 2)), ('key1', S('toggle/key_down', 1)),
+                    ('tick1', S('tick/metal', 1, size=-0.4)), ('ratchet1', L(dict(sound='ratchet/wrench', seed=1, b=0.11))),
+                    ('ep_hook', L(dict(ep01='hook')))], False),
+    'conv_stop': ("a small machine winding down and stopping, a slowing mechanical whir ending in a soft clunk",
+                  ['a car braking', 'a door closing', 'an engine starting', 'a gunshot'],
+                  [('words1', W('a small machine winding down and stopping, a slowing mechanical whir ending in a soft clunk')),
+                   ('words2', W('a small machine winding down and stopping, a slowing mechanical whir ending in a soft clunk', 2)),
+                   ('words3', W('a conveyor belt slowing to a stop, the rollers clacking slower and slower, then a soft clunk', 3)),
+                   ('switch1', S('switch/industrial', 1, size=-0.6)), ('shred1', S('shredder/paper', 1)),
+                   # the shredder's own stop: its last 2.3 s (the run is level to 4.3 s, then it winds down)
+                   ('shred_tail', L(dict(sound='shredder/paper', seed=1, a=4.25))),
+                   ('shred_tail2', L(dict(sound='shredder/paper', seed=2, a=4.25))),
+                   ('rocker', L(dict(sound='toggle/rocker_off', seed=1)))], False),
+    'visitor_step': ("a firm footstep in hard shoes on a wooden floor",
+                     ['a door knock', 'a drum hit', 'a clock ticking', 'high heels'],
+                     [('words1', W('a firm footstep in hard leather shoes on a wooden floor')),
+                      ('words2', W('a firm footstep in hard leather shoes on a wooden floor', 2)),
+                      ('wood1', S('step/wood', 1)), ('wood2', S('step/wood', 2)), ('wood3', S('step/wood', 3)),
+                      ('board1', S('step/floorboard', 1)), ('board2', S('step/floorboard', 2)), ('tile1', S('step/tile', 1)),
+                      ('ep_step', L(dict(ep01='step_shoe')))], False),
+    'city': ("a distant city murmur: many people talking softly far away and faint traffic, no clear words",
+             ['rain falling', 'a crowd cheering', 'a busy motorway', 'a restaurant with clinking dishes'],
+             [('words1', W('a distant city murmur: many people talking softly far away and faint traffic, no clear words (loop)', dur=20)),
+              ('words2', W('a distant city murmur: many people talking softly far away and faint traffic, no clear words (loop)', 2, dur=20)),
+              ('street1', S('city/street', 1, dur=20)), ('street2', S('city/street', 2, dur=20)), ('distant1', S('city/distant', 1, dur=20)),
+              ('cafe1', S('cafe/busy', 1, dur=20)), ('ep_street', L(dict(ep01='street'))), ('ep_cafe', L(dict(ep01='cafe'))),
+              ('words3', W('a quiet city square, a soft murmur of passers-by and distant traffic (loop)', 3, dur=20)),
+              ('words4', W('a quiet city square, a soft murmur of passers-by and distant traffic (loop)', 4, dur=20))], True),
 }
+S04_NAMES = ['cup_rattle', 'sphere_thud', 'door_click', 'conveyor', 'conv_click', 'conv_stop', 'visitor_step', 'city']
 
 # the chosen take of each name, with the reason (name: (lib, variant, why)). Scores are earshot's forced choice alone,
 # against the alternatives in LIB; four kinds stay low however they are made (a glass tink reads as glass breaking, a
@@ -234,6 +313,24 @@ FINAL = {
     'office': ('office', 'quiet1', 'the filing room\'s tone inside Sam\'s head (96 %, z +4.2)'),
     'bubble_snap': ('bubble_snap', 'boop1', 'the speech bubble snaps into place: 323 (98 %, z +3.5)'),
 }
+# Short 04 (2026-12-14). The dry thud is Ep01's thunk, reused (REUSE_S04): it beat every new design (96 %, z +3.2; the
+# worded thuds read as a door closing, the thumps as a punch, a drum hit or a body falling, as Ep01's soft thuds did)
+FINAL_S04 = {
+    'cup_rattle': ('cup_rattle', 'plate1', 'the sphere jostles the tea: four quick light china knocks in 0.5 s, then the ring (100 %, z +5.5)'),
+    'sphere_set': ('sphere_thud', 'soft1', 'the payoff: the sphere set on the table, a soft low thump under the clink (73 %, z +3.2; 27 % a drum hit): small'),
+    'door_click': ('door_click', 'words2', 'the visitor has gone: a door closing quietly off, its latch the peak at 1.0 s (99 %, z +4.4)'),
+    'visitor_step': ('visitor_step', 'board2', 'the visitor walks in: a firm step on a wooden floor, heel and toe (100 %, z +3.8)'),
+    'visitor_step_2': ('visitor_step', 'board1', 'the other foot, another take, so the steps alternate (100 %, z +3.5)'),
+    'conveyor': ('conveyor', 'skate_mid', "the replay machine's belt: the steady middle of a roll, wheels ticking over joints, 4.0 s, so it "
+                                          "loops (94 %, z +1.8; Ep01's trolley ties at 94 % but bumps at 2.75 s, which a loop would repeat)"),
+    'conv_click': ('conv_click', 'ratchet1', 'the ratchet steps one tooth a pass: the first click of a socket wrench, 0.11 s, so the '
+                                             'fastest passes stay apart (99 %, z +3.7)'),
+    'conv_stop': ('conv_stop', 'shred_tail', "the belt winds down and stops on 'reappraisal': a shredder's own run-down, its last 2.3 s "
+                                             "(99 %, z +3.3; the whole shredder 100 % but it starts and runs first)"),
+    'city': ('city', 'words3', 'the contagion beat: a quiet city square, a murmur of passers-by and far traffic (62 %, z +2.9; 22 % a crowd '
+                               'cheering, as every murmur read): a bed under the voice and R2'),
+}
+FINAL.update(FINAL_S04)
 
 # Ep01's library, reused as it is (the mixer reads ep01/audio/sfx/<name>.flac): name -> what it is for here
 REUSE = {
@@ -259,6 +356,22 @@ REUSE = {
 }
 
 
+# Short 04's reuses of Ep01's library. Every one is already in REUSE (for 01-03), so its entry is left as it was and
+# gains a 'why_short04'; a name new to the Shorts would get its own entry
+REUSE_S04 = {
+    'thunk': "short04: the dry thud as the sphere lands in Sam's arms (it beat every new design in the ranking, rank.json "
+             "'sphere_thud', 96 %, z +3.2)",
+    'teacup': 'short04: the final quiet cup clink (the PDF), as the sphere is set on the table',
+    'room': "short04: the tea room's soft tone, the cold open, Sam alone and the payoff",
+    'tick_1': 'short04: the research canvas ticks (the password dots, source card [2], the three findings)',
+    'tick_2': 'short04: the other canvas tick, so runs alternate',
+    'step_shoe': 'short04: Sam steps off the belt',
+    'pluck_C4': "short04: the music's button, R2's tonic as the belt halts (in R2's C minor)",
+    'whoosh_soft': "short04: the memory frame grows out of the participant's head, and opens into two paths",
+    'bubble': "short04: a small sphere pops up on participant A's desk as he gets angrier",
+}
+
+
 def reuse_plan():
     """the reused Ep01 sounds, recorded in this plan by reference, with Ep01's own record of each"""
     ep = json.load(open(os.path.join(EP01, 'audio', 'sfx', 'plan.json')))
@@ -266,12 +379,20 @@ def reuse_plan():
     for k, why in REUSE.items():
         e = dict(ep[k]); e['file'] = os.path.relpath(os.path.join(EP01, e['file']), SH); e['reused_from'] = 'ep01/audio/sfx'
         e['why_here'] = why; out[k] = e
+    for k, why in REUSE_S04.items():
+        if k in out:
+            out[k]['why_short04'] = why
+        else:
+            e = dict(ep[k]); e['file'] = os.path.relpath(os.path.join(EP01, e['file']), SH); e['reused_from'] = 'ep01/audio/sfx'
+            e['why_here'] = why; out[k] = e
     return out
 
 
 if __name__ == '__main__':
     F.LIB = LIB; F.FINAL = FINAL
     cmd = sys.argv[1]; names = sys.argv[2:] or (list(FINAL) if cmd == 'final' else list(LIB))
+    if names == ['short04']:                  # Short 04's names only (its finals: FINAL_S04's)
+        names = list(FINAL_S04) if cmd == 'final' else S04_NAMES
     {'cand': cand, 'rank': F.rank, 'final': F.final}[cmd](names)
     if cmd == 'final':
         pp = os.path.join(F.SFX, 'plan.json'); plan = json.load(open(pp))

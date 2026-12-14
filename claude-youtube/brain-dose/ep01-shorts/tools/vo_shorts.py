@@ -34,6 +34,30 @@ through the voiced sound), the same cuts (zero crossings, 5 ms fades, silence on
   and share one peak gain, so the voices match;
 - Short 03's editorial hold after "What is seventeen times nineteen?" is set here and never longer than 2.0 s (MAX_HOLD);
   its "2016" is aligned as "twenty sixteen", as Ep01's 2010 was.
+
+Short 04 (Why Anger Is Contagious, 2026-12-14) is a second batch with its own budget, on the same voice, model, ledger and
+check.json. Name it (or one of its S4_ ids) and every command works on it alone; name nothing and they work on Shorts
+01-03 exactly as before:
+
+    python3 tools/vo_shorts.py plan short04            # no request
+    python3 tools/vo_shorts.py speak short04 --dry     # no request: what `speak --go short04` would send, against the budget
+    python3 tools/vo_shorts.py speak --go short04      # 3 takes a line: 42 requests
+    $EP tools/vo_shorts.py check short04
+    python3 tools/vo_shorts.py retake --go short04     # at most RETAKE_CAP lines (5 of 14): 15 requests; budget 57
+    $EP tools/vo_shorts.py assemble short04            # -> short04/audio/vo/vo.wav, words.json, lines.json
+
+- the budget is the batch's own (its lines x 3 + its retake cap x 3), counted against the ledger's entries for its own
+  ids, so Shorts 01-03's 102 is untouched;
+- its requests are sent once each: a cap, quota or rate-limit answer stops the run, and nothing is retried, by this
+  tool or by the HTTP helper (call_once, in place of vo.call's back-off);
+- two new kinds, held to the voice (pitch, timbre) but not to the pace band, as the questions are: 'hook' (the cold
+  open's two short statements) and 'term' (a three-word line that names the term: a voiced rate over three long words
+  reads slow whatever the read);
+- "2008" is aligned as "two thousand eight", and the check hears how each take reads it (wav2vec2's own spelling of
+  the take, which writes numbers as words): a take that says it another way is flagged;
+- the researchers' names: Whisper's spellings of the same sounds (Rae for Ray, and the like) are not misreads;
+- assemble levels Short 04's lines among themselves, as 01-03 were levelled together, so 01-03 never change;
+- `assemble ... --out DIR` and `speak/retake ... --dry` are dry runs: nothing is sent, nothing in the Shorts is written.
 """
 import json, os, re, sys
 import numpy as np
@@ -56,18 +80,34 @@ SR = vo.SR
 norm_words = E.norm_words                     # Ep01's: plain letters, numbers said, em dash and hyphen split
 E.YEARS['2016'] = 'twenty sixteen'            # the word check: "2016" and "twenty sixteen" compare equal
 E.SPOKEN['2016'] = 'twenty sixteen'           # the alignment: aligned as the words it is said as, folded back into one
+E.YEARS['2008'] = 'two thousand eight'        # Short 04, the same two ways
+E.SPOKEN['2008'] = 'two thousand eight'
+YEAR_READ = {'2008': r'THOUSAN'}   # Short 04: the check wants the year heard as "two thousand (and) eight", not "twenty
+                                   # oh eight" (year_reading; lenient to wav2vec2's spelling, which may drop a letter)
+vo.SOUNDALIKE.update({         # Short 04's researchers: Whisper's spellings of the same sounds, not misreads
+    'rebecca': {'rebekah'}, 'ray': {'rae', 'wray', 'rey'},
+    'wilhelm': {'willhelm', 'wilhem', 'vilhelm'}, 'gross': {'gros', 'grosse', 'groce', 'grose'}})
 SHORTS = ('short01', 'short02', 'short03')
+S04 = ('short04',)
+BATCH = SHORTS                 # the batch a command works on: Shorts 01-03 unless short04 or an S4_ id is named (__main__)
+OUT_DIR = None                 # assemble --out DIR: a dry run, written to DIR/shortNN/ instead of shortNN/audio/vo/
 
 # ---------------------------------------------------------------- requests
 N_TAKES = 3                    # takes 1-3 of every line
 RETAKES = (4, 5, 6)            # the retake round
 RETAKE_LINES = 8               # at most this many lines (of 26) get a retake round: 24 requests
+RETAKE_CAP = {SHORTS: RETAKE_LINES,
+              S04: 5}          # Short 04: at most 5 of its 14 lines (about the same share as 8 of 26): 15 requests
 RELAXED, LOW = 'at a relaxed, measured pace', 'low and even'
+
+
+def retake_lines():
+    return RETAKE_CAP[BATCH]
 
 
 def budget():
     """every request the plan allows, counted against the ledger: 3 takes a line, plus the capped retake round"""
-    return len(lines()) * N_TAKES + RETAKE_LINES * len(RETAKES)
+    return len(lines()) * N_TAKES + retake_lines() * len(RETAKES)
 
 
 # ---------------------------------------------------------------- pace and voice
@@ -80,7 +120,9 @@ REF_RATE = 2.78                   # Ep01's picks, the median voiced rate: the cl
 HEAD = 0.30          # before the first word: a Short starts on the voice
 TAIL = {'short01': 1.50,   # after "jewels.": Sam walks out, the hard cut to the guard by the crown jewels
         'short02': 1.50,   # after "problems.": the phone face-down, the book opening, the hard cut
-        'short03': 1.20}   # after "thinking.": the bubble snaps into place (323), a tiny beat, the hard cut
+        'short03': 1.20,   # after "thinking.": the bubble snaps into place (323), a tiny beat, the hard cut
+        'short04': 1.40}   # after "mood.": the sphere set down, the quiet cup clink, a beat, the hard cut that loops to
+                           # frame 0 (the Short 04 director's)
 GAP = 0.40           # between two lines in one script row (Ep01: 0.60)
 ROW_GAP = 0.55       # between two script rows (Ep01: 1.10 between sections)
 SENT = (0.30, 0.45)  # a sentence break inside a take keeps the read's own pause, held inside this range (Ep01: 0.50-0.75)
@@ -88,6 +130,11 @@ CAP = (0.30, 0.25)   # a silence inside a sentence longer than 0.30 s is cut to 
 BEAT = {'S1_9': 0.60, 'S2_1': 0.55, 'S2_8': 0.55}   # the pairs: the beat between the two sentences, set in the edit
 HOLD = {             # after this line: (gap, why); the directors' holds go here once their picture asks for room
     'S3_2': (1.80, 'the editorial hold after the arithmetic question (the PDF: 2.0 s at most): the tiny blink and the tick'),
+    # Short 04: the director's holds (short04/design/REQUESTS.md, 2026-12-14)
+    'S4_3': (0.60, "Sam's posture change lands before the match cut to the faces"),
+    'S4_6': (0.50, 'the door click on "gone", then the cut to the machine'),
+    'S4_12': (1.20, "the PDF's brief active hold (01:08-01:16) after the observer question: Sam watches the incident from the "
+                    "side, the belt winds down"),
 }
 MAX_HOLD = {'S3_2': 2.0}   # the script's ceilings on a hold
 PICKS, PICK_WHY = {}, {}   # overrides of the scored pick, with the reasons
@@ -95,16 +142,37 @@ assert all(HOLD[k][0] <= v for k, v in MAX_HOLD.items() if k in HOLD), 'a hold i
 
 
 def lines(short=None):
-    return [l for l in vo.load_script()['lines'] if short in (None, l['short'])]
+    """one Short's lines, or (no Short named) the lines of the batch the command works on"""
+    return [l for l in vo.load_script()['lines'] if (l['short'] == short if short else l['short'] in BATCH)]
 
 
 def take_path(lid, n):
     return os.path.join(vo.TAKES, f'{lid}_t{n}.wav')
 
 
-def ledger():
+def ledger(batch_only=False):
+    """the shared ledger of every request sent; batch_only: the entries for this batch's own lines (its budget's count)"""
     p = os.path.join(vo.TAKES, 'requests.jsonl')
-    return [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+    L = [json.loads(x) for x in open(p)] if os.path.exists(p) else []
+    if batch_only:
+        mine = {l['id'] for l in lines()}; L = [r for r in L if r['id'] in mine]
+    return L
+
+
+def call_once(body):
+    """Short 04's HTTP call: vo.call's request, sent once. vo.call backs off and resends on 429 and 5xx; here any error is
+    raised at once (run_jobs stops the run on a cap, quota or rate-limit answer), so nothing is ever resent"""
+    import urllib.request, urllib.error
+    h = {'Content-Type': 'application/json'}
+    key = os.environ.get('GEMINI_API_KEY') or os.environ.get('GOOGLE_API_KEY')
+    if key:
+        h['x-goog-api-key'] = key
+    req = urllib.request.Request(vo.BASE + '/interactions', data=json.dumps(body).encode(), method='POST', headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=240) as r:
+            return json.loads(r.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f'HTTP {e.code}: {e.read().decode(errors="replace")[:600]}')
 
 
 def body(line):
@@ -116,22 +184,61 @@ def body(line):
 
 
 def cmd_plan():
-    L = lines(); words = {s: sum(len(norm_words(l['text'])) for l in L if l['short'] == s) for s in SHORTS}
+    L = lines(); words = {s: sum(len(norm_words(l['text'])) for l in L if l['short'] == s) for s in BATCH}
     for l in L:
         print(f"{l['id']:5} {l['row']:12} {l['kind']:8} {len(norm_words(l['text'])):3}w  [{l['style']}]  {l['text']}")
     print('words:', words, '| lines:', len(L), '| first round:', len(L) * N_TAKES, 'requests; retake round at most',
-          RETAKE_LINES * len(RETAKES), '; budget', budget(), '; in the ledger now', len(ledger()))
-    print('request body (S1_1):', json.dumps(body(L[0]), ensure_ascii=False))
+          retake_lines() * len(RETAKES), '; budget', budget(), '; in the ledger now', len(ledger(True)))
+    print(f"request body ({L[0]['id']}):", json.dumps(body(L[0]), ensure_ascii=False))
+    if BATCH != SHORTS:
+        print('the shared ledger:', len(ledger()), 'requests in all;', len(ledger(True)), 'of them for this batch, which is',
+              'refused past its own budget; the words count "2008" as the three it is said as')
+        word_check_selftest()
+
+
+# what Whisper may write for Short 04's names and year: each must read as no error (the word check's own rules)
+HEARD_AS = {'S4_8': ['In 2008, researchers Rebecca Ray, Frank Wilhelm and James Gross conducted two studies in which '
+                     'participants recalled an experience that had recently made them angry.',
+                     'In two thousand eight, researchers Rebecca Rae, Frank Willhelm, and James Gross conducted two studies '
+                     'in which participants recalled an experience that had recently made them angry.',
+                     'In 2008 researchers Rebekah Wray, Frank Wilhelm and James Gros conducted two studies in which '
+                     'participants recalled an experience that had recently made them angry']}
+MISHEARD_AS = {'S4_8': ['In 2008, researchers Rebecca Ray, Frank William and James Gross conducted two studies in which '
+                        'participants recalled an experience that had recently made them angry.',
+                        'In twenty oh eight, researchers Rebecca Ray, Frank Wilhelm and James Gross conducted two studies '
+                        'in which participants recalled an experience that had recently made them angry.']}
+
+
+def word_check_selftest():
+    """the word check against spellings Whisper may give the names and the year (no audio, no request): the right
+    reads score 0 errors, the misreads do not"""
+    by_id = {l['id']: l for l in lines()}; ok = True
+    for good, heard in ((True, HEARD_AS), (False, MISHEARD_AS)):
+        for lid, alts in heard.items():
+            if lid not in by_id: continue
+            ref = norm_words(by_id[lid]['text'])
+            for h in alts:
+                e, ops = vo.word_errors(ref, norm_words(h)); ok &= (e == 0) == good
+                print(f"  word check {lid}: {'right read' if good else 'misread  '} -> {e} error(s) {ops}  | {h[:70]}...")
+    print('word check self-test:', 'passes' if ok else 'FAILS')
 
 
 def run_jobs(jobs):
     from concurrent.futures import ThreadPoolExecutor
+    if '--dry' in sys.argv:                   # a dry run: what --go would send, against the budget; nothing is sent
+        todo = [(l, n) for l, n in jobs if not os.path.exists(take_path(l['id'], n))]; spent = len(ledger(True))
+        print(f"dry run, nothing sent: {len(todo)} requests would be sent ({', '.join(sorted({l['id'] for l, _ in todo}, key=lambda s: (len(s), s))) or 'none'}); "
+              f"{spent} in this batch's ledger; budget {budget()}; "
+              f"{'within' if spent + len(todo) <= budget() else 'REFUSED: past'} the budget", flush=True)
+        return
     if '--go' not in sys.argv:
         raise SystemExit('paid TTS: run with --go, and only once the author\'s go has been relayed')
     jobs = [(l, n) for l, n in jobs if not os.path.exists(take_path(l['id'], n))]
-    spent = len(ledger())
+    spent = len(ledger(True))
     if spent + len(jobs) > budget():
         raise SystemExit(f'{spent} requests in the ledger + {len(jobs)} would pass the budget of {budget()}')
+    if BATCH != SHORTS:
+        vo.call = call_once                   # Short 04: each request sent once, never resent (vo.call backs off and resends)
     print(len(jobs), 'requests;', spent, 'in the ledger before', flush=True)
     import threading
     stop = threading.Event()                  # a cap or quota answer stops the run: nothing queued after it is sent, nothing retried
@@ -158,7 +265,8 @@ def run_jobs(jobs):
 
 
 def ids():
-    return {a for a in sys.argv[2:] if not a.startswith('--')}
+    a = sys.argv[2:]; skip = {a[a.index('--out') + 1]} if '--out' in a else set()
+    return {x for x in a if not x.startswith('--') and not x.startswith('short') and x not in skip}
 
 
 def cmd_speak():
@@ -179,13 +287,13 @@ def retake_style(line, flags):
 
 def cmd_retake():
     rep = json.load(open(os.path.join(VO, 'check.json')))
-    only = ids()
-    want = [(lid, L) for lid, L in rep['lines'].items() if (lid in only if only else L.get('retake'))]
+    only = ids(); by_id = {l['id']: l for l in lines()}
+    want = [(lid, L) for lid, L in rep['lines'].items() if lid in by_id and (lid in only if only else L.get('retake'))]
     want.sort(key=lambda x: x[1]['takes'][x[1]['pick'] - 1].get('pick_score', 0))       # the worst picks first
-    if len(want) > RETAKE_LINES:
-        print('capped at', RETAKE_LINES, 'lines; not retaken:', [lid for lid, _ in want[RETAKE_LINES:]])
-        want = want[:RETAKE_LINES]
-    by_id = {l['id']: l for l in lines()}
+    cap = retake_lines()
+    if len(want) > cap:
+        print('capped at', cap, 'lines; not retaken:', [lid for lid, _ in want[cap:]])
+        want = want[:cap]
     jobs = []
     for lid, L in want:
         pk = L['takes'][L['pick'] - 1]
@@ -245,8 +353,29 @@ def measure(t, line, R):
         if t['rate_wps'] < want * (1 - tol): flags.append(f"pace slow {t['rate_wps']} w/s")
     if t['timbre_dist'] > R['timbre_dist_p90'] + 1.0: flags.append(f"timbre {t['timbre_dist']} dB off")
     if t['peak'] >= 0.999: flags.append('clipped')
+    for y, want in YEAR_READ.items():         # Short 04's year: heard as the words it must be said as
+        if re.search(rf'\b{y}\b', line['text']):
+            if 'year_read' not in t: t['year_read'] = year_reading(p, line['text'], y)
+            if not re.search(want, t['year_read']): flags.append(f"{y} read as '{t['year_read'].lower()}'")
     t['flags'] = flags
     return t
+
+
+def year_reading(p, text, year):
+    """how a take says a year: wav2vec2-base-960h's own spelling of the take (greedy CTC; it was trained on LibriSpeech,
+    which writes numbers as words), between the script's words before and after the year. Returns e.g. 'TWO THOUSAND
+    EIGHT', or the whole spelling if its neighbours are not found"""
+    import torch
+    proc, model = vo.ctc_model()
+    with torch.no_grad():
+        ids_ = torch.argmax(model(proc(vo.load(p, 16000), sampling_rate=16000, return_tensors='pt').input_values).logits[0], -1)
+    s = proc.decode(ids_).upper()
+    w = text.replace(',', ' ').split(); k = next(i for i, x in enumerate(w) if x.strip('.,?!:;') == year)
+    a = w[k - 1].upper().strip('.,?!:;') if k else ''; b = w[k + 1].upper().strip('.,?!:;') if k + 1 < len(w) else ''
+    pat = (rf"\b{re.escape(a)}\s+(.*?)\s+{re.escape(b[:5])}" if a and b else rf"\b{re.escape(a)}\s+(.*)$" if a
+           else rf"^(.*?)\s+{re.escape(b[:5])}" if b else r'(.*)')
+    m = re.search(pat, s)
+    return (m.group(1) if m else s).strip()
 
 
 def pre_score(t, line, R):
@@ -330,8 +459,9 @@ def cmd_check():
         pick(rep, {lid})
         json.dump(rep, open(cp, 'w'), indent=1, ensure_ascii=False)
     vo._ASR.clear()
-    bad = [lid for lid, L in rep['lines'].items() if L.get('retake')]
-    print('lines whose pick still drifts or misreads:', bad or 'none', '| retake round would take', min(len(bad), RETAKE_LINES) * len(RETAKES), 'requests')
+    mine = {l['id'] for l in lines()}
+    bad = [lid for lid, L in rep['lines'].items() if lid in mine and L.get('retake')]
+    print('lines whose pick still drifts or misreads:', bad or 'none', '| retake round would take', min(len(bad), retake_lines()) * len(RETAKES), 'requests')
 
 
 # ---------------------------------------------------------------- assemble
@@ -357,7 +487,7 @@ def wpm(ws):
 
 def cmd_assemble():
     import hashlib, soundfile as sf
-    want = [s for s in ([a for a in sys.argv[2:] if a in SHORTS] or SHORTS) if lines(s)]
+    want = [s for s in ([a for a in sys.argv[2:] if a in BATCH] or BATCH) if lines(s)]
     chk = json.load(open(os.path.join(VO, 'check.json')))
     picked = {}
     for line in lines():                                      # every Short, so the levelling is shared
@@ -403,7 +533,8 @@ def cmd_assemble():
         y = np.zeros(N, np.float64)
         for s0, seg in pieces:
             y[s0:s0 + len(seg)] = seg
-        out = os.path.join(SH, short, 'audio', 'vo'); os.makedirs(out, exist_ok=True)
+        out = os.path.join(OUT_DIR, short) if OUT_DIR else os.path.join(SH, short, 'audio', 'vo')   # --out: a dry run
+        os.makedirs(out, exist_ok=True)
         sf.write(os.path.join(out, 'vo.wav'), y.astype(np.float32), SR, subtype='PCM_24')
         json.dump(words, open(os.path.join(out, 'words.json'), 'w'), indent=0, ensure_ascii=False)
         rows = []
@@ -415,13 +546,15 @@ def cmd_assemble():
         pace = {'words': len(words), 'speech_s': round(words[-1]['t1'] - words[0]['t0'], 3), 'wpm_first_to_last_word': wpm(words),
                 'wpm_explanatory_rows_median': float(np.median([r['wpm'] for r in ex])) if ex else None,
                 'target_wpm': [150, 155], 'how': 'words / (first word start to last word end), per script row and over the Short'}
-        rec = {'file': os.path.relpath(os.path.join(out, 'vo.wav'), SH), 'sr': SR, 'duration': round(N / SR, 3),
+        rec = {'file': os.path.relpath(os.path.join(SH, short, 'audio', 'vo', 'vo.wav'), SH), 'sr': SR, 'duration': round(N / SR, 3),
                'target_s': vo.load_script()['shorts'][short]['target_s'], 'voice': vo.VOICE, 'model': vo.MODEL,
                'word_timing': f'CTC forced alignment ({vo.CTC_MODEL}) + energy refine (Ep01\'s)',
                'head_s': HEAD, 'tail_s': TAIL[short], 'gap_s': GAP, 'row_gap_s': ROW_GAP, 'sentence_gap_range_s': list(SENT),
                'beat_s': {k: v for k, v in BEAT.items() if k in {l['id'] for l in L}}, 'holds': {k: {'gap_s': v[0], 'why': v[1], 'max_s': MAX_HOLD.get(k)} for k, v in HOLD.items() if k in {l['id'] for l in L}},
-               'level': {'how': "each line 70 % of the way to the median loud level of all the Shorts' picks; one peak gain for all "
-                                 "(the loudest Short peaks at -3 dBFS); the mix sets the level",
+               'level': {'how': ("each line 70 % of the way to the median loud level of all the Shorts' picks; one peak gain for all "
+                                 "(the loudest Short peaks at -3 dBFS); the mix sets the level") if BATCH == SHORTS else
+                                (f"each line 70 % of the way to the median loud level of {short}'s own picks (its own batch, so "
+                                 "Shorts 01-03 never change); one peak gain, the peak at -3 dBFS; the mix sets the level"),
                          'peak_dbfs': round(float(20 * np.log10(np.abs(y).max() + 1e-12)), 2)},
                'pace': pace, 'rows': rows, 'lines': L,
                'md5_f32': hashlib.md5(y.astype(np.float32).tobytes()).hexdigest()}
@@ -434,7 +567,18 @@ def cmd_assemble():
         for rw in rows: print('  ', rw['row'], rw['speech_t0'], '-', rw['speech_t1'], rw['wpm'], 'wpm', '(explanatory)' if rw['explanatory'] else '')
 
 
+def batch_of(args):
+    """Shorts 01-03 (the default, as before), or Short 04 when 'short04' or one of its S4_ ids is named; never both"""
+    s04 = any(a in S04 or a.startswith('S4_') for a in args)
+    if s04 and any(a in SHORTS or re.match(r'S[123]_', a) for a in args):
+        raise SystemExit('one batch at a time: Shorts 01-03, or short04')
+    return S04 if s04 else SHORTS
+
+
 if __name__ == '__main__':
     os.makedirs(vo.TAKES, exist_ok=True)
     vo.pick = pick
+    BATCH = batch_of(sys.argv[2:])
+    if '--out' in sys.argv:
+        OUT_DIR = os.path.abspath(sys.argv[sys.argv.index('--out') + 1])
     {'plan': cmd_plan, 'speak': cmd_speak, 'retake': cmd_retake, 'check': cmd_check, 'assemble': cmd_assemble}[sys.argv[1]]()

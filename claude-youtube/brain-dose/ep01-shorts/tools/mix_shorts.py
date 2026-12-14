@@ -8,13 +8,16 @@
                 AAC 256k; the plan's "picture" / "mp4" name other files)
          --listen: short01/audio/listen_report.json (below); on the mp4 when it exists (--only-listen: no new mix)
          --fast: one governor pass and no AAC loop (a quick listen while the plan is written; never a delivery)
+         --out DIR: a dry run: the mix, stems, reports, the AAC and any mp4 go to DIR, and nothing in shortNN/ is written
 
 $EP is the earshot venv python. Run from claude-youtube/brain-dose/ep01-shorts.
 
 The clock is the director's sheet, shortNN/design/cues.json: {"fps": 24, "frames": N, "cues": [{"id", "frame" (or "t")}],
 "cuts": [{"frame", "shot"}]}, as Ep01's act sheets. An event in the plan is a cue id, [id, offset s], seconds, or a word
 of the recorded narration: "w:S1_3:berger" is the start of the first word of line S1_3 that begins "berger" (":end" for
-its end), from shortNN/audio/vo/words.json (tools/vo_shorts.py assemble).
+its end), from shortNN/audio/vo/words.json (tools/vo_shorts.py assemble). Short 04: a cue whose "at" ends in "*" is one
+cue for every sheet cue id that begins with the rest, in time order, and "within": [from, to] keeps those in that span
+("s04.belt.click.*": every ratchet click the director's sheet has, however many and however fast).
 
 The plan is shortNN/audio/mix_plan.json, in Ep01's format (audio/mix_plan_ep01.json): voice chain, effect classes against
 the voice (hero -4, story -7, small -12, texture -19; -5 more over words), cues (align peak / onset / start / end /
@@ -42,7 +45,7 @@ import mix_ep01_full as mf                    # noqa: E402  (also sets build_mix
 from mix_ep01 import bx, SR, lufs, loud_curve, load, ebur128, ramp, pan, peak_time, end_time, undb, db, attack, loop, reverb_ir, unmasked  # noqa: E402
 
 FPS = 24
-SHORTS = ('short01', 'short02', 'short03')
+SHORTS = ('short01', 'short02', 'short03', 'short04')
 WHAT = {   # for the forced choice: what each story or hero sound should be heard as
     'unroll': 'a long strip of paper unrolling across a floor', 'key': 'a key turned in a stiff lock',
     'glass_lift': 'a glass case lifted off its base', 'case_down': 'a glass case set down with a small clink',
@@ -59,7 +62,12 @@ WHAT = {   # for the forced choice: what each story or hero sound should be hear
     'tissue': 'shoes lifted out of tissue paper', 'creak': 'a wooden bench creaking', 'step_shoe': 'a footstep in leather shoes',
     'scurry': 'tiny feet scurrying', 'zip_in': 'a quick comic zip with a ping', 'drawer': 'a drawer pulled open',
     'whoosh_soft': 'a soft short whoosh', 'cork_squeak': 'a small rubbery squeak', 'pen': 'a pen scribbling',
-    'card_1': 'a paper card flicked', 'pat': 'a paper card landing softly', 'sip': 'a sip of tea', 'birds': 'birdsong'}
+    'card_1': 'a paper card flicked', 'pat': 'a paper card landing softly', 'sip': 'a sip of tea', 'birds': 'birdsong',
+    # Short 04
+    'cup_rattle': 'a teacup rattling on its saucer', 'door_click': 'a door closing with a latch click',
+    'visitor_step': 'a footstep on a wooden floor', 'visitor_step_2': 'a footstep on a wooden floor',
+    'conv_click': 'a mechanical ratchet click', 'conv_stop': 'a machine winding down and stopping',
+    'sphere_set': 'a soft thump on a table', 'pluck_C4': 'a plucked string note'}
 
 
 def plan_path(short):
@@ -79,7 +87,28 @@ def paths(short, C=None):
     # belongs to Captions (burned in over shortNN_part.mkv, with the AAC stream-copied from _clean), so nothing here writes it
     for k in ('picture', 'mp4'):
         if C and C.get(k): P[k] = B(C[k])
+    if '--out' in sys.argv:                   # a dry run: every output in DIR; the inputs (plan, sheet, narration, picture) as they are
+        d = os.path.abspath(sys.argv[sys.argv.index('--out') + 1]); os.makedirs(d, exist_ok=True)
+        for k in ('wav', 'flac', 'stems', 'report', 'listen', 'm4a', 'mp4'): P[k] = os.path.join(d, os.path.basename(P[k]))
     return P
+
+
+def each(cues, E):
+    """a cue at "<prefix>*" becomes one cue per sheet cue id that starts with <prefix>, in time order (Short 04's belt
+    clicks); "within": [from, to] keeps only those in that span (the replay run, the reframe run). Every other cue is
+    passed on as it is"""
+    out = []
+    for c in cues:
+        at = c.get('at')
+        if not (isinstance(at, str) and at.endswith('*')): out.append(c); continue
+        ids = sorted((k for k in E if isinstance(k, str) and k.startswith(at[:-1])), key=lambda k: E[k])
+        if c.get('within'):
+            a, b = (mf.ev(v, E) for v in c['within']); ids = [k for k in ids if a <= E[k] < b]
+        assert ids, f'no cue in the sheet begins {at[:-1]}'
+        for n, k in enumerate(ids):
+            d = {kk: v for kk, v in c.items() if kk != 'within'}; d['at'] = k
+            d['why'] = (c.get('why', '') + f' ({n + 1} of {len(ids)})').strip(); out.append(d)
+    return out
 
 
 def sfx_path(name):
@@ -141,7 +170,7 @@ def mix(short):
         return sfx[name]
     irs = {k: reverb_ir(r, i + 3) for i, (k, r) in enumerate(C.get('reverb', {}).items())}
     W = lambda c: max(0, int(np.floor(mf.ev(c['at'], E) * FPS + 1e-6)))
-    cues = sorted(mf.expand(C['cues']), key=lambda c: mf.ev(c['at'], E))
+    cues = sorted(mf.expand(each(C['cues'], E)), key=lambda c: mf.ev(c['at'], E))
     classes = C['classes']; gov = {}
     for _pass in range(1 if fast else 4):
         fx = np.zeros((N, 2)); rows = []; placed = []

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Short 04 sets: 0 px proof</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script>
+'use strict';
+// The 0 px proof. ?with=0: POPW + BDR only. ?with=1: the same, plus short04/kit/world.js loaded after them, and every
+// POPW.short04 call exercised on a scratch canvas BEFORE the tests run. Each test draws existing POPW / BDR calls; the
+// driver compares the RGBA of every test between the two pages. with=1 also renders every set twice (repeatable).
+const WITH = new URLSearchParams(location.search).get('with') === '1';
+function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+const TESTS = [
+  ['museum_portrait_editorial', 1080, 1920, g => { POPW.setPalette('editorial'); const P = POPW.museum(g, { portrait: true, t: 0.5 }); P.front(); }],
+  ['dining_bright_props', 1920, 1080, g => {
+    POPW.setPalette('bright'); const P = POPW.dining(g, { cloth: true, t: 0.75 }); P.front(); const A = P.anchors;
+    POPW.plate(g, A.plates[0].x, A.plates[0].y, 1, { food: ['potato', 'potato', 'greens'] });
+    POPW.bubble(g, 960, 200, 380, 130, { text: 'and you, Dex?' }); POPW.label(g, 'label', 60, 1040, 32);
+  }],
+  ['office_kitchen_editorial', 1920, 1080, g => { POPW.setPalette('editorial'); const P = POPW.office(g, { t: 3 }); P.front(); const K = POPW.kitchen(g, { x: 960, scale: 0.5 }); K.front(); }],
+  ['bdr_type_and_builders', 1920, 1080, g => {
+    POPW.setPalette('editorial'); POPW.bg(g, '#F3E6C8');
+    BDR.sourceCard(g, 60, 60, { n: 3, authors: 'Shu & Gneezy', year: 2010, journal: 'Journal of Marketing Research', detail: 'Experiment 4' });
+    BDR.tag(g, 'IMAGINED SCENARIO', 60, 220, { kind: 'outline' }); BDR.stamp(g, 'NOT TODAY', 600, 220, { t: 1 }); BDR.label(g, 'open tonight', 60, 320, {});
+    BDR.bars(g, { x: 960, y: 0, w: 960, h: 540 }, { title: 'T', bars: [{ label: 'A', k: 10, n: 32 }, { label: 'B', k: 2, n: 32 }], t: 9 });
+  }],
+];
+function everything(g, t) {   // every POPW.short04 call, at time t
+  const S = POPW.short04;
+  let r = S.teaRoom(g, { t, door: 0.6, click: t - 0.1, cupJostle: 2, slosh: 0.5, clink: t - 0.05, bleed: 40 }); r.front();
+  r = S.researchCanvas(g, { t, layout: 'faces', mood: [-1, 0.5], pw: [3, 6], hot: [true, false] }); r.front();
+  r = S.researchCanvas(g, { t, layout: 'recall', grow: 0.7, open: 0.6, paths: 0.5, u: 0.4 }); r.front();
+  r = S.researchCanvas(g, { t, layout: 'means' }); r.front();
+  r = S.city(g, { t }); r.front();
+  r = S.conveyor(g, { t, speed: 7, heap: 9 }); r.front();
+  r = S.conveyor(g, { t, clicks: 5, stop: true }); r.front();
+  r = S.split(g, { rum: t, reap: t - 0.3, observer: t - 0.5, results: [t, t - 0.2, t - 0.4] }); r.front();
+  for (const st of ['rest', 'spin', 'bounce', 'settle', 'thud', 'wobble']) S.sphere(g, 300, 300, 80, { state: st, t, spin: 0.7, squash: 0.9 });
+  S.sphere(g, 300, 600, 40, { outline: true, alpha: 0.5 }); S.heap(g, 600, 1400, 12, {}); S.toss({ x: 0, y: 0 }, { x: 100, y: 0 }, 0.4);
+  S.teaCup(g, 500, 900, 1.2, { steam: 0.6, t, tilt: 0.1, rattle: 0.5 }); S.cupInHand(g, { x: 600, y: 600, tilt: -0.2, s: 1, handle: [560, 610], slosh: 0.4, facing: 1 });
+  S.door(g, { x0: 100, x1: 300, y0: 100, y1: 900 }, 0.4, { click: t });
+  S.monitor(g, 540, 600, 330, 250, { mood: -0.6 }); S.faceGrid(g, 60, 300, { moods: [-1, 0, 1] }); S.desk(g, 100, 500, 900, {}); S.chair(g, 200, 1000, {});
+  S.pwBubble(g, 300, 400, 1, { n: 4, to: [350, 700] }); S.passwordCard(g, 540, 900, 1, { show: 'text', n: 5 }); S.meansGraphic(g, 60, 500, 890, { t });
+  S.memoryFrame(g, 540, 800, 400, 300, { open: 0.5, paths: 1, content: (gg, x, y) => S.handoffMini(gg, x, y, 1, { u: 0.5 }) });
+  S.machineClock(t, { speed: 5, stopAt: 3 }); S.machineCues(0, 2, { speed: 5 });
+  S.label(g, 'contagion', 540, 380, { t }); S.label(g, 'a free string', 540, 380, {}); S.year(g, '2008', 540, 740, { t }); S.name(g, 'Rebecca Ray', 540, 880, { t });
+  S.namesCard(g, { t: { names: [t, t, t] } }); S.splitLabel(g, 'RUMINATION', 295, 572, { t }); S.finding(g, 'up', 'more anger', 70, 1000, 440, { t });
+  S.results(g, { t: [t, t, t], wording: 'precise' }); S.sourceCard(g, 1, 60, 292, { t }); S.sourceCard(g, 2, 60, 292, { scale: 1, pulse: 1.04 }); S.sourceText(1); S.guides(g);
+}
+async function main() {
+  if (WITH) await load('../world.js');
+  await Promise.all([POPW.ready, POPW.loadEp01Fonts(), BDR.fonts()]);
+  const keys = Object.keys(POPW).filter(k => k !== 'short04').sort();
+  const before = JSON.stringify({ C: POPW.C, palette: POPW.palette, keys, bdr: Object.keys(BDR).sort() });
+  let repeatable = null, banned = null;
+  if (WITH) {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
+    for (const t of [0, 0.25, 1.5]) everything(g, t);
+    // repeatable: the same call twice gives the same pixels
+    const snap = t => { const k = document.createElement('canvas'); k.width = 540; k.height = 960; const q = k.getContext('2d'); q.scale(0.5, 0.5); everything(q, t); return k.toDataURL(); };
+    repeatable = snap(0.75) === snap(0.75);
+    // banned colours throw
+    banned = ['#F8CC00', '#B7A6E3', '#86CFEA', '#E1B305'].map(h => { try { POPW.short04.sphere(g, 10, 10, 5, { colour: h }); return 'drew'; } catch (e) { return 'threw'; } });
+  }
+  const after = JSON.stringify({ C: POPW.C, palette: POPW.palette, keys: Object.keys(POPW).filter(k => k !== 'short04').sort(), bdr: Object.keys(BDR).sort() });
+  window.STATE = { same: before === after, hasShort04: !!POPW.short04, keys: keys.length, repeatable, banned };
+  window.TESTS = TESTS.map(t => t[0]);
+  window.READY = true;
+}
+window.run = function (i) {
+  const [name, w, h, fn] = TESTS[i], c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  fn(g);
+  const d = g.getImageData(0, 0, w, h).data; let s = ''; const CH = 0x8000;
+  for (let k = 0; k < d.length; k += CH) s += String.fromCharCode.apply(null, d.subarray(k, k + CH));
+  return { name, w, h, rgba: btoa(s) };
+};
+main().catch(e => { console.error(e && e.stack || e); window.READY = true; });
+</script></body></html>

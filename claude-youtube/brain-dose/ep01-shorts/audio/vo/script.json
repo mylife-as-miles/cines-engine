@@ -19,6 +19,14 @@
    "words": 103,
    "standalone": true,
    "hold": "the editorial hold after the arithmetic question is 2.0 s at most"
+  },
+  "short04": {
+   "title": "Why Anger Is Contagious",
+   "target_s": 83,
+   "words": 171,
+   "standalone": true,
+   "source": "script/Brain_Dose_Short_04_Expanded_Research_Voiceover.txt (the clean narration, 171 words, verbatim; the PDF Brain_Dose_Short_04_Why_Anger_Is_Contagious_Expanded_Research.pdf, page 2, CLEAN VOICEOVER / RECORD IN ORDER). Cut at sentences as Short 03 was: one line per paragraph of the clean narration (the author already sets each question and each naming line apart). The three questions to the listener use Ep01's settled question style; the lines that name a term use 'low and even'. 2008 is aligned as 'two thousand eight'. Requested on its own budget (tools/vo_shorts.py short04), counted in the same ledger.",
+   "brief_active_hold": "the PDF's brief active hold (01:08-01:16) sits after the observer question, S4_12"
   }
  },
  "pauses": [],
@@ -230,6 +238,118 @@
    "kind": "closer",
    "text": "Sometimes, they're just thinking.",
    "style": "dry, plain, quiet, no lift at the end"
+  },
+  {
+   "id": "S4_1",
+   "short": "short04",
+   "row": "00:00-00:07",
+   "kind": "hook",
+   "text": "Someone walks in angry.",
+   "style": "calm, observational, plain"
+  },
+  {
+   "id": "S4_2",
+   "short": "short04",
+   "row": "00:00-00:07",
+   "kind": "hook",
+   "text": "They don't say a word.",
+   "style": "calm, observational, plain, no lift at the end"
+  },
+  {
+   "id": "S4_3",
+   "short": "short04",
+   "row": "00:00-00:07",
+   "kind": "question",
+   "text": "So why are you angry too?",
+   "style": "gentle, a quiet question to the listener, low and even"
+  },
+  {
+   "id": "S4_4",
+   "short": "short04",
+   "row": "00:07-00:18",
+   "kind": "explain",
+   "text": "In one experiment, people watched faces turn angry or happy. Those who saw angry faces felt angrier, even during a demanding memory task.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S4_5",
+   "short": "short04",
+   "row": "00:18-00:25",
+   "kind": "term",
+   "text": "That's emotional contagion.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "S4_6",
+   "short": "short04",
+   "row": "00:18-00:25",
+   "kind": "question",
+   "text": "But why can the anger stay long after the person's gone?",
+   "style": "gentle, a quiet question to the listener, low and even"
+  },
+  {
+   "id": "S4_7",
+   "short": "short04",
+   "row": "00:25-00:33",
+   "kind": "explain",
+   "text": "Sometimes, you keep replaying what happened. That's anger rumination. Each replay can give the feeling a second life.",
+   "style": "calm, plain, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "S4_8",
+   "short": "short04",
+   "row": "00:33-00:45",
+   "kind": "explain",
+   "text": "In 2008, researchers Rebecca Ray, Frank Wilhelm and James Gross conducted two studies in which participants recalled an experience that had recently made them angry.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S4_9",
+   "short": "short04",
+   "row": "00:45-00:54",
+   "kind": "explain",
+   "text": "Some were instructed to dwell on the experience, while others were asked to reinterpret it from a different perspective.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S4_10",
+   "short": "short04",
+   "row": "00:54-01:08",
+   "kind": "explain",
+   "text": "The researchers found that those who dwelled on the experience felt angrier, continued thinking about it more persistently, and showed greater physiological signs of stress than those who reinterpreted it.",
+   "style": "clear, matter-of-fact, listing them evenly"
+  },
+  {
+   "id": "S4_11",
+   "short": "short04",
+   "row": "01:08-01:16",
+   "kind": "term",
+   "text": "That's cognitive reappraisal.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "S4_12",
+   "short": "short04",
+   "row": "01:08-01:16",
+   "kind": "question",
+   "text": "Try asking: what would this look like to someone outside the argument?",
+   "style": "gentle, a quiet question to the listener, low and even"
+  },
+  {
+   "id": "S4_13",
+   "short": "short04",
+   "row": "01:16-01:23",
+   "kind": "closer",
+   "text": "You can still disagree.",
+   "style": "calm, plain, matter-of-fact"
+  },
+  {
+   "id": "S4_14",
+   "short": "short04",
+   "row": "01:16-01:23",
+   "kind": "closer",
+   "text": "You just don't have to inherit their mood.",
+   "style": "calm, plain, quiet, no lift at the end"
   }
  ]
 }

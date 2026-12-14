@@ -1,0 +1,35 @@
+{
+ "note": "banned colours on the cast sheets: #F8CC00 exact and within 40 per channel, the lavenders (#B7A6E3, #E4DCF6, #8F7CC2) within 28 and purple (bluer than green, no less red), #86CFEA within 28 (all must be 0)",
+ "verdict": "PASS: none",
+ "sheets": {
+  "short04_cast_1_cast.png": {
+   "pixels": 7020000,
+   "exactF8CC00": 0,
+   "within40F8CC00": 0,
+   "lavender28": 0,
+   "glow86CFEA28": 0
+  },
+  "short04_cast_2_tea.png": {
+   "pixels": 6588000,
+   "exactF8CC00": 0,
+   "within40F8CC00": 0,
+   "lavender28": 0,
+   "glow86CFEA28": 0
+  },
+  "short04_cast_3_machine.png": {
+   "pixels": 4384800,
+   "exactF8CC00": 0,
+   "within40F8CC00": 0,
+   "lavender28": 0,
+   "glow86CFEA28": 0
+  },
+  "short04_cast_4_research.png": {
+   "pixels": 6769440,
+   "exactF8CC00": 0,
+   "within40F8CC00": 0,
+   "lavender28": 0,
+   "glow86CFEA28": 0
+  }
+ },
+ "errors": []
+}

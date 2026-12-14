@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Short 04 sets</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2840" height="2100"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script>
+// ?cast=1 also loads Cast's kit, so the screens show Cast's faces (POPP.short04.face) instead of the stand-in
+if (new URLSearchParams(location.search).get('cast') === '1') {
+  document.write('<script src="../../../../../pop-test/kit/pop_people.js"><\/script><script src="../people.js"><\/script>');
+}
+</script>
+<script src="../world.js"></script>
+<script>
+'use strict';
+// Short 04 set sheet. part=sets (default): the twelve setups at 9:16 (shown at 0.4; cast = dashed stand-ins);
+// part=props: the props, the type and the machine clock at full size or close to it.
+// ?guides=1 overlays the safe areas (text box x 60-950 / y 240-1500, the label band y 280-470, the button rail).
+// ?frame=0..11 draws one setup alone at 1:1 (1080 x 1920).
+const Q = new URLSearchParams(location.search), GUIDES = Q.get('guides') === '1', PART = Q.get('part') || 'sets';
+const S4 = POPW.short04, T = S4.TOK, FW = 1080, FH = 1920, LW = 2.75;
+const cv = document.getElementById('c'), G = cv.getContext('2d');
+function frame(fn) { const c = document.createElement('canvas'); c.width = FW; c.height = FH; const g = c.getContext('2d'); fn(g); if (GUIDES) S4.guides(g, { alpha: 0.9 }); return c; }
+function txt(g, s, x, y, size, o) { o = o || {}; g.save(); g.font = `${o.w || 700} ${size}px Lato, sans-serif`; g.fillStyle = o.c || T.forest; g.textAlign = o.a || 'left'; if ('letterSpacing' in g) g.letterSpacing = (o.sp || 0) + 'px'; g.fillText(s, x, y); g.restore(); }
+// stand-ins for the cast (Cast draws the real figures): dashed, faint
+function ghostStand(g, x, y, h, f, label, c) { POPW.standIn(g, x, y, h, { kind: 'sam', facing: f, colour: c || T.line, alpha: 0.1, lw: 3 }); if (label) txt(g, label, x, y - h - 18, 30, { a: 'center', c: c || T.line }); }
+function ghostSit(g, seat, s, f, label, c) {
+  c = c || T.line; const x = seat.x, y = seat.y;
+  g.save(); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = 3; g.setLineDash([12, 9]); g.lineJoin = 'round';
+  const fill = () => { g.globalAlpha = 0.1; g.fill(); g.globalAlpha = 1; g.stroke(); };
+  g.beginPath(); g.arc(x + f * 18 * s, y - 300 * s, 44 * s, 0, 7); fill();
+  g.beginPath(); g.roundRect(x - 44 * s, y - 248 * s, 88 * s, 240 * s, 22 * s); fill();
+  g.beginPath(); g.roundRect(f > 0 ? x - 30 * s : x - 170 * s, y - 34 * s, 200 * s, 40 * s, 14 * s); fill();
+  g.beginPath(); g.roundRect(x + f * 150 * s - 17 * s, y - 10 * s, 34 * s, 210 * s, 12 * s); fill();
+  g.restore();
+  if (label) txt(g, label, x, y - 370 * s, 30, { a: 'center', c });
+}
+function note(g, s, x, y, c, size) { txt(g, s, x, y, size || 26, { c: c || T.line }); }
+function dot(g, p, c, r) { g.save(); g.fillStyle = c || T.terracotta; g.strokeStyle = T.ink; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, r || 9, 0, 7); g.fill(); g.stroke(); g.restore(); }
+function cam(g, c) { g.translate(c.fx, c.fy); g.scale(c.k, c.k); g.translate(-c.px, -c.py); }
+
+// ------------------------------------------------------------------ the setups
+function setups() {
+  const P = [];
+  // 0. TEA, wide: the visitor in through the open door, the sphere offered; the cup rattles, steam
+  P.push(['TEA · WIDE', 'door 1 · rattle · steam · visitor 860 · offer r 160', frame(g => {
+    const r = S4.teaRoom(g, { door: 1, t: 0, cupJostle: 2 }), A = r.anchors;
+    ghostStand(g, A.visitor.x, A.visitor.y, 922, -1, 'VISITOR');
+    S4.sphere(g, 710, 1010, 160, {});
+    r.front();
+    ghostSit(g, A.seat, 1.5, 1, 'SAM');
+    dot(g, A.cup.handle, T.ochre, 7); dot(g, A.door.handle, T.ochre, 7);
+  })]);
+  // 1. TEA close (the payoff): door shut, the sphere set down right of the cup, the clink, no steam
+  P.push(['TEA · CLOSE (PAYOFF)', 'k 1.25 · door 0 · sphere at rest · clink', frame(g => {
+    const C = S4.TEA.cams.close; g.save(); cam(g, C);
+    const r = S4.teaRoom(g, { door: 0, steam: 0, clink: 0, t: 0, lw: LW / C.k, bleed: 80 }), A = r.anchors;
+    r.front();
+    S4.sphere(g, A.rest.x, A.rest.y, A.rest.r, { lw: LW / C.k, state: 'settle', t: 3 / 12 });
+    ghostSit(g, A.seat, 1.5, 1, 'SAM');
+    g.restore();
+  })]);
+  // 2. ALONE: the door swinging shut (.62), the sphere in his lap, the tea gone cold
+  P.push(['ALONE', 'door .62 → 0 + click · steam off', frame(g => {
+    const r = S4.teaRoom(g, { door: 0.62, steam: 0 }), A = r.anchors;
+    r.front();
+    ghostSit(g, A.seat, 1.5, 1, 'SAM');
+    S4.sphere(g, A.lap.x, A.lap.y, A.lap.r, {});
+  })]);
+  // 3. FACES (evidence [1])
+  P.push(['FACES · [1]', 'two rows · moods -1 / +1 · dots · card [1] 1.15', frame(g => {
+    const r = S4.researchCanvas(g, { layout: 'faces', mood: [-1, 1], pw: [6, 4] }), A = r.anchors;
+    A.rows.forEach((R, i) => ghostSit(g, R.seat, 1, 1, i ? 'B' : 'A', T.soft));
+    S4.sphere(g, A.rows[0].sphere.x, A.rows[0].sphere.y - 27, 27, {});
+    r.front();
+    S4.sourceCard(g, 1, A.source.x, A.source.y);
+  })]);
+  // 4. the optional [1] graphic
+  P.push(['MEANS · [1] (OPTIONAL)', 'group means on the full 1–7 scale', frame(g => {
+    S4.researchCanvas(g, { layout: 'means' });
+    S4.sourceCard(g, 1, 60, 292);
+  })]);
+  // 5. CITY
+  P.push(['CITY', 'paper · ground 1420 / far 1120 · label', frame(g => {
+    const r = S4.city(g, {}), A = r.anchors;
+    A.farMarks.forEach((m, i) => { ghostStand(g, m.x, m.y, 308, i ? -1 : 1, null, T.forest); S4.sphere(g, m.x + 34, A.holdFar, 30, {}); });
+    A.near.forEach((m, i) => { ghostStand(g, m.x, m.y, 517, 1, null, T.forest); if (i < 2) S4.sphere(g, m.x + 64, A.holdNear, 48, {}); });
+    const p = S4.toss({ x: 584, y: 1020 }, { x: 800, y: 1020 }, 0.5, { lift: 90 }); S4.sphere(g, p.x, p.y, 48, { state: 'spin', spin: 0.5, t: 0.25 });
+    S4.label(g, 'contagion', A.label.x, A.label.y);
+  })]);
+  // 6. MACHINE running
+  P.push(['MACHINE · RUMINATION', 'clicks · heap 8 · portal · lamp lit', frame(g => {
+    const r = S4.conveyor(g, { clicks: 7, tick: true, heap: 8 }), A = r.anchors;
+    r.front();
+    ghostStand(g, A.sam.x, A.sam.y, 707, 1, 'SAM');
+    S4.sphere(g, A.sam.x + 112, A.sam.y - 462, 108, {});
+    ghostStand(g, A.station.x, A.station.y, 707, -1, 'REPLAY', T.line);
+    S4.sphere(g, A.station.x - 150, A.sam.y - 440, 100, { outline: true });
+    S4.label(g, 'rumination', A.label.x, A.label.y);
+  })]);
+  // 7. MACHINE stopped
+  P.push(['MACHINE · REAPPRAISAL', 'stopped · lamp off · Sam stepped off', frame(g => {
+    const r = S4.conveyor(g, { clicks: 40, stop: true, heap: 14 }), A = r.anchors;
+    r.front();
+    ghostStand(g, A.off.x, A.off.y, 763, 1, 'SAM');
+    S4.sphere(g, A.off.x + 121, A.off.y - 497, 116, {});
+    S4.label(g, 'reappraisal', A.label.x, A.label.y);
+  })]);
+  // 8. NAMES (evidence [2])
+  P.push(['NAMES · [2]', '2008 and the three names on their words', frame(g => {
+    S4.researchCanvas(g, { layout: 'blank' });
+    S4.namesCard(g, { t: { names: [99, 99, 2 / 12] } });
+    S4.sourceCard(g, 2, 60, 292);
+  })]);
+  // 9. RECALL
+  P.push(['RECALL · [2]', 'memory frame opens · two paths', frame(g => {
+    const r = S4.researchCanvas(g, { layout: 'recall', grow: 1, open: 1, paths: 1, hot: true }), A = r.anchors;
+    ghostSit(g, A.seat, 1, 1, null, T.soft);
+    r.front();
+    S4.sourceCard(g, 2, 60, 292);
+  })]);
+  // 10. SPLIT
+  P.push(['SPLIT', 'left repeats · right pulls back + observer · desks 1257', frame(g => {
+    const r = S4.split(g, { rum: 1.6, reap: 1, observer: 0.5 }), A = r.anchors;
+    ghostSit(g, A.seats[0], 0.7, 1, null, T.soft); ghostSit(g, A.seats[1], 0.7, 1, null, T.soft);
+    r.front();
+    S4.sourceCard(g, 2, 60, 292);
+  })]);
+  // 11. RESULTS
+  P.push(['RESULTS', 'three findings, script wording · no numbers · slide 700', frame(g => {
+    const r = S4.split(g, { rum: 3.3, reap: 3, observer: 2, frameY: 760, results: [2, 2, 2], slide: 700 }), A = r.anchors;
+    ghostSit(g, A.seats[1], 0.7, 1, null, T.soft);
+    r.front();
+    S4.sourceCard(g, 2, 60, 292);
+  })]);
+  return P;
+}
+
+// ------------------------------------------------------------------ the props sheet
+function propsSheet() {
+  cv.width = 2840; cv.height = 5040;
+  G.fillStyle = T.paper; G.fillRect(0, 0, cv.width, cv.height);
+  BDR.wordmark(G, 60, 92, 52);
+  txt(G, 'SHORT 04 / SETS · PROPS', cv.width - 60, 92, 30, { w: 900, a: 'right', sp: 3 });
+  txt(G, 'Why Anger Is Contagious · props, type and the machine clock', 60, 168, 56, { w: 900 });
+  txt(G, 'POPW.short04 (short04/kit/world.js) · full size unless marked · forest / ochre / paper, terracotta for anger only', 60, 214, 26, { w: 400, c: T.soft });
+  const box = (x, y, w, h, c) => { G.fillStyle = c; G.beginPath(); G.roundRect(x, y, w, h, 12); G.fill(); };
+  const cap = (s, x, y, c, a) => txt(G, s, x, y, 22, { w: 700, a: a || 'left', c: c || T.line });
+  const head = (s, y) => txt(G, s, 60, y, 30, { w: 900, c: T.plum, sp: 2 });
+  const ground = (x0, x1, y) => { G.save(); G.strokeStyle = T.line; G.lineWidth = 2; G.beginPath(); G.moveTo(x0, y); G.lineTo(x1, y); G.stroke(); G.restore(); };
+
+  // 1. the sphere
+  let y = 280; head('THE SPHERE · sphere(g, x, y, r, {state, t, spin, squash, outline, alpha}) · heap · states on 2s', y);
+  box(60, y + 20, 2720, 640, T.forest);
+  let gy = y + 300; ground(80, 2760, gy);
+  const a = S4.sphere(G, 200, gy - 110, 110, {});
+  for (const p of [a.cradle.L, a.cradle.R, a.hug.L, a.hug.R, a.top, a.contact]) dot(G, p, T.ochre, 6);
+  cap('rest r 110 · dots: cradle L/R, hug L/R, top, contact', 90, gy + 40);
+  [0, 3, 6].forEach((d, i) => S4.sphere(G, 640 + i * 130, gy - 55, 55, { state: 'spin', spin: 0.5, t: d / 12 }));
+  cap('spin .5 turns/s · d 0 / 3 / 6', 585, gy + 40);
+  for (let d = 0; d < 6; d++) S4.sphere(G, 1020 + d * 110, gy - 40, 40, { state: 'bounce', t: d / 12, height: 1.4 });
+  cap('bounce · 6-drawing cycle (height 1.4)', 980, gy + 40);
+  for (let d = 0; d < 5; d++) S4.sphere(G, 1760 + d * 125, gy - 50, 50, { state: 'settle', t: d / 12 });
+  cap('settle · 5 drawings', 1710, gy + 40);
+  for (let d = 0; d < 3; d++) S4.sphere(G, 2380 + d * 160, gy - 60, 60, { state: 'thud', t: d / 12 });
+  cap('thud · impact lines on 2', 2320, gy + 40);
+  gy = y + 590; ground(80, 2760, gy);
+  for (let d = 0; d < 3; d++) S4.sphere(G, 160 + d * 140, gy - 60, 60, { state: 'wobble', t: (d + 1) / 12 });
+  cap('wobble d 1 / 2 / 3', 100, gy + 40);
+  S4.sphere(G, 620, gy - 60, 60, { outline: true }); S4.sphere(G, 760, gy - 60, 60, { alpha: 0.45 });
+  cap('outline (memory) · alpha', 560, gy + 40);
+  S4.sphere(G, 960, gy - 70, 70, { squash: 0.8 }); S4.sphere(G, 1150, gy - 70, 70, { squash: [0.92, 1.1] });
+  cap('squash .8 · [.92, 1.1] (pivot: contact)', 880, gy + 40);
+  [12, 22, 30, 48].forEach((r, i) => S4.sphere(G, 1320 + i * 95, gy - r, r, {}));
+  cap('r 12 / 22 / 30 / 48', 1300, gy + 40);
+  const hp = S4.heap(G, 1900, gy, 14, { r: 30 }); dot(G, hp.next, T.ochre, 6);
+  cap('heap n 14 · dot = next landing', 1760, gy + 40);
+  const hp2 = S4.heap(G, 2420, gy, 6, { r: 44 }); dot(G, hp2.next, T.ochre, 6);
+  cap('heap n 6, r 44 (the machine)', 2300, gy + 40);
+
+  // 2. the cup
+  y += 720; head('THE TEA · teaCup(g, x, y, s, {part, tilt, slosh, rattle, jostle, clink, steam, handle}) · cupInHand(g, castArg)', y);
+  box(60, y + 20, 2720, 340, T.forest);
+  const cy = y + 300, cupStates = [
+    ['steam', { steam: 1, t: 0 }], ['steam d 3', { steam: 1, t: 3 / 12 }], ['steam .4 (cooling)', { steam: 0.4, t: 0 }], ['jostle 1', { jostle: 1 }], ['jostle 3', { jostle: 3 }],
+    ['rattle .6 d 2', { rattle: 0.6, t: 2 / 12 }], ['slosh .8 + tilt', { slosh: 0.8, tilt: 0.12, t: 1 / 12 }], ['clink d 0', { clink: 0 }], ['saucer only', { part: 'saucer' }], ['handle +1', { handle: 1 }],
+  ];
+  cupStates.forEach(([lab, o], i) => {
+    const x = 180 + i * 230; ground(x - 100, x + 100, cy);
+    const an = S4.teaCup(G, x, cy, 1.15, Object.assign({ fxColour: 'line' }, o));
+    if (i === 0) { dot(G, an.handle, T.terracotta, 6); dot(G, an.rim, T.terracotta, 6); }
+    cap(lab, x, cy + 40, null, 'center');
+  });
+  S4.cupInHand(G, { x: 2560, y: y + 180, tilt: -0.3, s: 1.3, handle: [2490, y + 190], slosh: 0.6, facing: 1 }, {});
+  dot(G, { x: 2490, y: y + 190 }, T.ochre, 8);
+  cap('cupInHand (dot = Cast fist)', 2560, cy + 40, null, 'center');
+  cap('dots on the first: handle (Cast reach), rim', 90, y + 60);
+
+  // 3. the door
+  y += 400; head('THE DOOR · teaRoom {door 0-1, click} · door(g, rect, u, {click}) · shown at 0.42x', y);
+  box(60, y + 20, 2720, 600, T.forest);
+  [[0, null, 'shut'], [0.3, null, '.3'], [0.62, null, '.62'], [1, null, 'open'], [0, 0, 'click d 0'], [0, 1 / 12, 'click d 1']].forEach(([u, c, lab], i) => {
+    const x0 = 160 + i * 440, D = { x0, x1: x0 + 200 * 0.42, y0: y + 70, y1: y + 70 + 1040 * 0.42, handleY: y + 70 + 520 * 0.42 };
+    ground(x0 - 100, x0 + 200, D.y1);
+    const an = S4.door(G, D, u, { click: c, lw: 2.2 });
+    dot(G, an.handle, T.terracotta, 6);
+    cap(lab, x0 + 42, D.y1 + 60, null, 'center');
+  });
+  cap('hinge right · swings into the room (its free edge comes toward camera) · red dot = the handle anchor for Cast\'s s04_vis_exit · the click: ticks off the latch for 3 drawings', 90, y + 600);
+
+  // 4. research props
+  y += 660; head('RESEARCH · monitor (mood edge), face (stand-in; Cast\'s with people.js), faceGrid, pwBubble, passwordCard, desk, chair', y);
+  box(60, y + 20, 2720, 700, T.cream);
+  [-1, 0, 1].forEach((m, i) => { S4.monitor(G, 260 + i * 400, y + 200, 330, 250, { mood: m, faceR: 96 }); cap('mood ' + m, 260 + i * 400, y + 460, T.ink, 'center'); });
+  S4.faceGrid(G, 1300, y + 60, { cols: 3, rows: 2, w: 200, h: 160, gap: 20, moods: [-1, -0.5, 0, 0, 0.5, 1] });
+  cap('faceGrid 3 x 2 (the grid option)', 1610, y + 440, T.ink, 'center');
+  S4.pwBubble(G, 2120, y + 110, 1.1, { n: 3 }); S4.pwBubble(G, 2120, y + 240, 1.1, { n: 6, hot: true });
+  cap('pwBubble n 3 · n 6 hot', 2120, y + 330, T.ink, 'center');
+  S4.passwordCard(G, 2540, y + 110, 0.8, { show: 'dots', n: 5 }); S4.passwordCard(G, 2540, y + 260, 0.8, { show: 'text' });
+  cap('passwordCard (invented: no service)', 2540, y + 360, T.ink, 'center');
+  S4.desk(G, 1460, 1900, y + 590, { floor: y + 650, legs: [1490, 1870] }); S4.chair(G, 2260, y + 590, { floor: y + 650 });
+  cap('desk (ochre top) · chair (seat top = the mark)', 1460, y + 690, T.ink);
+
+  // 5. labels and type
+  y += 760; head('TYPE · label, splitLabel, year / name / namesCard, finding / results · full size', y);
+  box(60, y + 20, 2720, 900, T.cream);
+  const l1 = S4.label(G, 'contagion', 360, y + 170), l2 = S4.label(G, 'rumination', 900, y + 170), l3 = S4.label(G, 'reappraisal', 1480, y + 170);
+  [l1, l2, l3].forEach((b, i) => cap(`${Math.round(b.w)} x ${Math.round(b.h)} · ${b.px} px`, [360, 900, 1480][i], y + 300, T.ink, 'center'));
+  [0, 1 / 12, 2 / 12].forEach((t, i) => { G.save(); G.translate(1950 + i * 290, y + 170); G.scale(0.45, 0.45); S4.label(G, 'contagion', 0, 0, { t, lw: 2.75 / 0.45 }); G.restore(); cap('drop-in d ' + i + ' (0.45x)', 1950 + i * 290, y + 300, T.ink, 'center'); });
+  S4.splitLabel(G, 'RUMINATION', 330, y + 400); S4.splitLabel(G, 'REAPPRAISAL', 790, y + 400);
+  cap('splitLabel · Lato Black 44', 560, y + 460, T.ink, 'center');
+  G.save(); G.translate(1060, y + 330); G.scale(0.6, 0.6); G.translate(-200, -560); S4.namesCard(G, { lw: 2.75 / 0.6 }); G.restore();
+  cap('namesCard (0.6x)', 1264, y + 720, T.ink, 'center');
+  S4.results(G, { x: 1720, y: y + 360, w: 440 });
+  cap('results · script wording (default)', 1940, y + 860, T.ink, 'center');
+  S4.results(G, { x: 2260, y: y + 360, w: 440, wording: 'precise' });
+  cap('wording: precise (PDF RESULTS)', 2480, y + 860, T.ink, 'center');
+  [0, 1 / 12].forEach((t, i) => S4.finding(G, 'up', 'more anger', 110 + i * 440, y + 600, 440, { t }));
+  cap('finding d 0 / d 1 (then at rest)', 110, y + 680, T.ink);
+
+  // 6. source cards
+  y += 960; head('SOURCE CARDS · sourceCard(g, n, 60, 292, {t, scale}) · page 2 exactly · full size', y);
+  box(60, y + 20, 2720, 600, T.cream);
+  const c1 = S4.sourceCard(G, 1, 100, y + 50), c2 = S4.sourceCard(G, 2, 1440, y + 50);
+  cap(`[1] scale 1.15 (30 px): ${Math.round(c1.w)} x ${Math.round(c1.h)}, ${c1.lines} lines`, 100, y + 50 + c1.h + 34, T.ink);
+  cap(`[2] scale 1.15 (30 px): ${Math.round(c2.w)} x ${Math.round(c2.h)}, ${c2.lines} lines`, 1440, y + 50 + c2.h + 34, T.ink);
+  const d1 = S4.sourceCard(G, 1, 100, y + 340, { scale: 1 }), d2 = S4.sourceCard(G, 2, 1440, y + 340, { scale: 1 });
+  cap(`[1] scale 1.0 (26 px): ${Math.round(d1.w)} x ${Math.round(d1.h)}, ${d1.lines} lines`, 100, y + 340 + d1.h + 34, T.ink);
+  cap(`[2] scale 1.0 (26 px): ${Math.round(d2.w)} x ${Math.round(d2.h)}, ${d2.lines} lines`, 1440, y + 340 + d2.h + 34, T.ink);
+  [0, 1 / 12].forEach((t, i) => { G.save(); G.translate(100 + i * 700, y + 530); G.scale(0.5, 0.5); S4.sourceCard(G, 2, 0, 0, { t }); G.restore(); });
+  cap('wipe-in d 0 / d 1 (0.5x): whole words only', 1520, y + 560, T.ink);
+  window.CARDS = { s115: [c1, c2], s100: [d1, d2] };
+
+  // 7. the machine clock
+  y += 660; head('THE MACHINE CLOCK · machineClock(t, {speed, stopAt, wind, fn}) · conveyor({clicks, tick, stop})', y);
+  box(60, y + 20, 2720, 520, T.forestDeep);
+  const gx = 120, gy2 = y + 470, gw = 1300, gh = 400, tmax = 6;
+  G.save(); G.strokeStyle = T.line; G.lineWidth = 2; G.beginPath(); G.moveTo(gx, gy2 - gh); G.lineTo(gx, gy2); G.lineTo(gx + gw, gy2); G.stroke(); G.restore();
+  [[{ speed: 6 }, T.line, 'speed 6'], [{ speed: 6, stopAt: 4, wind: 1.5 }, T.ochre, 'speed 6, stopAt 4, wind 1.5'], [{ fn: t => 1.5 * t * t }, T.sage, 'fn: accelerating']].forEach(([o, c, lab], i) => {
+    G.save(); G.strokeStyle = c; G.lineWidth = 3; G.beginPath();
+    for (let d = 0; d <= tmax * 12; d++) { const k = S4.machineClock(d / 12, o), X = gx + d / (tmax * 12) * gw, Y = gy2 - Math.min(gh, k.clicks / 54 * gh); if (!d) G.moveTo(X, Y); else G.lineTo(X, Y); }
+    G.stroke(); G.restore(); txt(G, lab, gx + 30, y + 80 + i * 34, 22, { c });
+  });
+  txt(G, 'clicks (on 2s) over 6 s', gx + gw - 280, gy2 - 14, 20, { c: T.line });
+  const cues = S4.machineCues(0, 1, { speed: 6 });
+  txt(G, `machineCues(0, 1, speed 6): ${cues.length} clicks, first at ${cues.length ? cues[0].t.toFixed(3) : '-'} s`, gx + 30, y + 190, 22, { c: T.line });
+  [0, 1, 2].forEach(i => {
+    G.save(); G.beginPath(); G.rect(1500 + i * 420, y + 40, 400, 440); G.clip();
+    G.translate(1500 + i * 420 - 760 * 0.5, y + 40 - 1150 * 0.5); G.scale(0.5, 0.5);
+    S4.conveyor(G, { clicks: i, tick: i === 1, lw: 2.75 / 0.5, clip: false, stop: i === 2 }).front();
+    G.restore(); cap(i === 2 ? 'stopped: pawl down, lamp off' : 'click ' + i + (i === 1 ? ' (tick: pawl up)' : ''), 1700 + i * 420, y + 510, null, 'center');
+  });
+  window.FRAME_READY = true;
+}
+
+async function main() {
+  await Promise.all([POPW.ready, BDR.fonts()]);
+  POPW.setPalette('editorial');
+  if (PART === 'props') { propsSheet(); return; }
+  const panels = setups();
+  if (Q.has('frame')) {
+    const c = panels[Math.max(0, Math.min(panels.length - 1, +Q.get('frame') || 0))][2];
+    cv.width = FW; cv.height = FH; G.drawImage(c, 0, 0);
+    window.FRAME_READY = true; return;
+  }
+  G.fillStyle = T.paper; G.fillRect(0, 0, cv.width, cv.height);
+  BDR.wordmark(G, 60, 92, 52);
+  txt(G, 'SHORT 04 / SETS', cv.width - 60, 92, 30, { w: 900, a: 'right', sp: 3 });
+  txt(G, 'Why Anger Is Contagious', 60, 168, 56, { w: 900 });
+  txt(G, 'twelve setups at 9:16 (1080 x 1920, shown at 0.4) · cream / ink line art 2.75 px on flat fields · cast = dashed stand-ins (Cast draws them) · POPW.short04, short04/kit/world.js' + (GUIDES ? ' · safe areas' : ''), 60, 214, 26, { w: 400, c: T.soft });
+  const k = 0.4, pw = FW * k, ph = FH * k, gap = 20, x0 = 60, y0 = 300;
+  panels.forEach(([t1, t2, c], i) => {
+    const x = x0 + (i % 6) * (pw + gap), y = y0 + Math.floor(i / 6) * (ph + 120);
+    txt(G, t1, x, y - 22, 22, { w: 900, c: T.plum, sp: 1.2 });
+    G.drawImage(c, x, y, pw, ph);
+    txt(G, t2, x, y + ph + 30, 18, { w: 400, c: T.soft });
+  });
+  window.FRAME_READY = true;
+}
+main().catch(e => { console.error(e && e.stack || e); window.FRAME_READY = true; });
+</script></body></html>

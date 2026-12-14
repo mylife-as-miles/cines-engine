@@ -1,0 +1,57 @@
+{
+ "page": "proof.html",
+ "note": "with=1 loads short04/kit/world.js after pop_world.js + bd_research.js and exercises every POPW.short04 call before the tests",
+ "tests": [
+  {
+   "name": "museum_portrait_editorial",
+   "size": "1080x1920",
+   "differing": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "dining_bright_props",
+   "size": "1920x1080",
+   "differing": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "office_kitchen_editorial",
+   "size": "1920x1080",
+   "differing": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "bdr_type_and_builders",
+   "size": "1920x1080",
+   "differing": 0,
+   "bytesEqual": true
+  }
+ ],
+ "state": {
+  "without": {
+   "same": true,
+   "hasShort04": false,
+   "keys": 141,
+   "repeatable": null,
+   "banned": null
+  },
+  "with": {
+   "same": true,
+   "hasShort04": true,
+   "keys": 141,
+   "repeatable": true,
+   "banned": [
+    "threw",
+    "threw",
+    "threw",
+    "threw"
+   ]
+  }
+ },
+ "errors": {
+  "without": [],
+  "with": []
+ },
+ "totalDiffering": 0,
+ "verdict": "PASS: 0 px"
+}

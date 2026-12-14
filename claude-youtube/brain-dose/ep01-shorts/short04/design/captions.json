@@ -1,0 +1,66 @@
+{
+  "short": "short04",
+  "note": "Burned-in captions plan, in the shape of Short 03's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. Short 04 adds 'from'/'to': each segment hangs on words (LINE.word[#nth][.end][+/-s]); tools/retime.js resolves them into t0/t1 every time it runs, so the plan follows the narration when Sound's words.json lands. Times below are provisional (the PDF grid) until then.",
+  "bands": {
+    "lower": 1395
+  },
+  "default": "lower",
+  "display": {},
+  "break_after": [],
+  "join_after": [],
+  "segments": [
+    {
+      "from": "S4_5.That's-0.05",
+      "to": "S4_5.contagion.end+0.3",
+      "band": "hidden",
+      "why": "shot CITY: the label EMOTIONAL CONTAGION (x 540, y 310-450) drops in on 'emotional' and shows the words; 'That's' alone would only flash before it",
+      "t0": 18.25,
+      "t1": 20.149
+    },
+    {
+      "from": "S4_7.That's-0.05",
+      "to": "S4_7.rumination.end+0.3",
+      "band": "hidden",
+      "why": "shot REPLAY: the label ANGER RUMINATION drops in on 'anger' (y 310-450) and shows the words",
+      "t0": 28,
+      "t1": 29.787
+    },
+    {
+      "from": "S4_8.In-0.05",
+      "to": "S4_8.Gross.end+0.2",
+      "band": "hidden",
+      "why": "shot SETUP: 2008 and the three names come in one by one on their words (y 670-1110) and show them; the caption returns with 'conducted', as the pan down starts",
+      "t0": 33.25,
+      "t1": 37.919
+    },
+    {
+      "from": "S4_10.The-0.05",
+      "to": "S4_10.it#2.end+0.3",
+      "band": "lower",
+      "y": 1430,
+      "max_w": 860,
+      "why": "shot SPLIT, the results: the three findings fill the left column down to y 1310 (sizes 42 px, blocks centred on 1000/1118/1258), so the whole sentence sits a little lower, under them, from its first word (no jump mid-sentence); max_w 860 keeps every chunk on one line (a second line would climb into the third finding)",
+      "t0": 54.25,
+      "t1": 67.268
+    },
+    {
+      "from": "S4_11.That's-0.05",
+      "to": "S4_11.reappraisal.end+0.3",
+      "band": "hidden",
+      "why": "shot REFRAME: the label COGNITIVE REAPPRAISAL drops in on 'cognitive' and shows the words",
+      "t0": 68.25,
+      "t1": 70.245
+    }
+  ],
+  "placement_by_shot": {
+    "TEA": "lower 1395: over Sam's knees, the table pedestal and the visitor's legs; faces (y 620-960) and the sphere in his lap (to 1318, 1347 in the close shot) stay clear",
+    "FACES": "lower 1395: under row B's desk (top 1282) across the participant's lap; both screens (515-1215) and the bubbles stay clear; source card [1] at the top (292-410)",
+    "CITY": "hidden for its one line",
+    "ALONE": "lower 1395: over his knees and the table pedestal; his face and the door stay clear",
+    "REPLAY": "lower 1395: over the belt's flat body (1322-1448); the slats, the figures and the ratchet stay clear",
+    "SETUP": "hidden for the names; then lower 1395 over the participant's lap after the pan (the memory frame is 600-920)",
+    "SPLIT": "lower 1395 under the frames (to 940) across the seated participants' laps; the results sentence at 1430",
+    "REFRAME": "hidden for the label line; then lower 1395 over the floor below the belt (1361) and Sam's shins",
+    "PAYOFF": "lower 1395: over Sam's knees and the pedestal; the sphere on the table ends by y 1190"
+  }
+}

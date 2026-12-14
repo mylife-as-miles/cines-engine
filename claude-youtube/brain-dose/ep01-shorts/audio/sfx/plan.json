@@ -723,7 +723,8 @@
   "peak_s": 0.103,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01: Sam walks out"
+  "why_here": "short01: Sam walks out",
+  "why_short04": "short04: Sam steps off the belt"
  },
  "heel_1": {
   "file": "../ep01/audio/sfx/heel_1.flac",
@@ -829,7 +830,8 @@
   "peak_s": 4.699,
   "bed": true,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01 and short03: the room tone"
+  "why_here": "short01 and short03: the room tone",
+  "why_short04": "short04: the tea room's soft tone, the cold open, Sam alone and the payoff"
  },
  "hush": {
   "file": "../ep01/audio/sfx/hush.flac",
@@ -864,7 +866,8 @@
   "peak_s": 0.007,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short02: the one teacup clink"
+  "why_here": "short02: the one teacup clink",
+  "why_short04": "short04: the final quiet cup clink (the PDF), as the sphere is set on the table"
  },
  "sip": {
   "file": "../ep01/audio/sfx/sip.flac",
@@ -898,7 +901,8 @@
   "peak_s": 0.029,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short02: a prop lands"
+  "why_here": "short02: a prop lands",
+  "why_short04": "short04: the dry thud as the sphere lands in Sam's arms (it beat every new design in the ranking, rank.json 'sphere_thud', 96 %, z +3.2)"
  },
  "bounce": {
   "file": "../ep01/audio/sfx/bounce.flac",
@@ -1036,7 +1040,8 @@
   "peak_s": 0.231,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short03: the eyes rush away; the pupils duck; the giant eyes withdraw"
+  "why_here": "short03: the eyes rush away; the pupils duck; the giant eyes withdraw",
+  "why_short04": "short04: the memory frame grows out of the participant's head, and opens into two paths"
  },
  "tick_1": {
   "file": "../ep01/audio/sfx/tick_1.flac",
@@ -1053,7 +1058,8 @@
   "peak_s": 0.007,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short03: a tiny tick"
+  "why_here": "short03: a tiny tick",
+  "why_short04": "short04: the research canvas ticks (the password dots, source card [2], the three findings)"
  },
  "tick_2": {
   "file": "../ep01/audio/sfx/tick_2.flac",
@@ -1071,7 +1077,8 @@
   "peak_s": 0.006,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short03: another tick"
+  "why_here": "short03: another tick",
+  "why_short04": "short04: the other canvas tick, so runs alternate"
  },
  "flip": {
   "file": "../ep01/audio/sfx/flip.flac",
@@ -1175,5 +1182,193 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short03: the cabinets rattle as the eyes loom closer"
+ },
+ "cup_rattle": {
+  "file": "audio/sfx/cup_rattle.flac",
+  "variant": "cup_rattle/plate1",
+  "made_by": {
+   "sound": "plate/ceramic",
+   "seed": 1,
+   "size": -0.5
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a teacup rattling on its saucer as the table is bumped, a quick porcelain chatter",
+  "earshot": "100 %, z +5.5 against a glass breaking, a bell ringing, coins jingling, a phone vibrating on a table",
+  "why": "the sphere jostles the tea: four quick light china knocks in 0.5 s, then the ring (100 %, z +5.5)",
+  "dur_s": 1.182,
+  "peak_s": 0.255,
+  "bed": false
+ },
+ "sphere_set": {
+  "file": "audio/sfx/sphere_set.flac",
+  "variant": "sphere_thud/soft1",
+  "made_by": {
+   "sound": "thump/soft",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a heavy soft clay ball landing in someone's arms, a dry muffled thud",
+  "earshot": "73 %, z +3.2 against a punch, a drum hit, a door closing, a body falling",
+  "why": "the payoff: the sphere set on the table, a soft low thump under the clink (73 %, z +3.2; 27 % a drum hit): small",
+  "dur_s": 0.086,
+  "peak_s": 0.019,
+  "bed": false
+ },
+ "door_click": {
+  "file": "audio/sfx/door_click.flac",
+  "variant": "door_click/words2",
+  "made_by": {
+   "want": "a door closing quietly in another room, a soft latch click",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a door closing quietly in another room, a soft latch click",
+  "earshot": "99 %, z +4.4 against a gunshot, a light switch, a knock on a door, a camera shutter",
+  "why": "the visitor has gone: a door closing quietly off, its latch the peak at 1.0 s (99 %, z +4.4)",
+  "dur_s": 2.152,
+  "peak_s": 1.004,
+  "bed": false
+ },
+ "visitor_step": {
+  "file": "audio/sfx/visitor_step.flac",
+  "variant": "visitor_step/board2",
+  "made_by": {
+   "sound": "step/floorboard",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a firm footstep in hard shoes on a wooden floor",
+  "earshot": "100 %, z +3.8 against a door knock, a drum hit, a clock ticking, high heels",
+  "why": "the visitor walks in: a firm step on a wooden floor, heel and toe (100 %, z +3.8)",
+  "dur_s": 0.541,
+  "peak_s": 0.019,
+  "bed": false
+ },
+ "visitor_step_2": {
+  "file": "audio/sfx/visitor_step_2.flac",
+  "variant": "visitor_step/board1",
+  "made_by": {
+   "sound": "step/floorboard",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a firm footstep in hard shoes on a wooden floor",
+  "earshot": "100 %, z +3.5 against a door knock, a drum hit, a clock ticking, high heels",
+  "why": "the other foot, another take, so the steps alternate (100 %, z +3.5)",
+  "dur_s": 0.551,
+  "peak_s": 0.098,
+  "bed": false
+ },
+ "conveyor": {
+  "file": "audio/sfx/conveyor.flac",
+  "variant": "conveyor/skate_mid",
+  "made_by": {
+   "layers": [
+    {
+     "sound": "skateboard/roll",
+     "seed": 1,
+     "size": -0.4,
+     "a": 1.0,
+     "b": 5.0
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small conveyor belt running steadily, a soft mechanical rumble and a regular clack of rollers",
+  "earshot": "94 %, z +1.8 against a train passing, a washing machine, rain on a roof, a car engine idling",
+  "why": "the replay machine's belt: the steady middle of a roll, wheels ticking over joints, 4.0 s, so it loops (94 %, z +1.8; Ep01's trolley ties at 94 % but bumps at 2.75 s, which a loop would repeat)",
+  "dur_s": 4.0,
+  "peak_s": 2.427,
+  "bed": true
+ },
+ "conv_click": {
+  "file": "audio/sfx/conv_click.flac",
+  "variant": "conv_click/ratchet1",
+  "made_by": {
+   "layers": [
+    {
+     "sound": "ratchet/wrench",
+     "seed": 1,
+     "b": 0.11
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a single mechanical click of a machine's ratchet, a small dry metal clack",
+  "earshot": "99 %, z +3.7 against a clock ticking, a camera shutter, a gunshot, a keyboard key",
+  "why": "the ratchet steps one tooth a pass: the first click of a socket wrench, 0.11 s, so the fastest passes stay apart (99 %, z +3.7)",
+  "dur_s": 0.097,
+  "peak_s": 0.026,
+  "bed": false
+ },
+ "conv_stop": {
+  "file": "audio/sfx/conv_stop.flac",
+  "variant": "conv_stop/shred_tail",
+  "made_by": {
+   "layers": [
+    {
+     "sound": "shredder/paper",
+     "seed": 1,
+     "a": 4.25
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small machine winding down and stopping, a slowing mechanical whir ending in a soft clunk",
+  "earshot": "99 %, z +3.3 against a car braking, a door closing, an engine starting, a gunshot",
+  "why": "the belt winds down and stops on 'reappraisal': a shredder's own run-down, its last 2.3 s (99 %, z +3.3; the whole shredder 100 % but it starts and runs first)",
+  "dur_s": 2.334,
+  "peak_s": 0.03,
+  "bed": false
+ },
+ "city": {
+  "file": "audio/sfx/city.flac",
+  "variant": "city/words3",
+  "made_by": {
+   "want": "a quiet city square, a soft murmur of passers-by and distant traffic (loop)",
+   "seed": 3,
+   "dur": 20
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a distant city murmur: many people talking softly far away and faint traffic, no clear words",
+  "earshot": "62 %, z +2.9 against rain falling, a crowd cheering, a busy motorway, a restaurant with clinking dishes",
+  "why": "the contagion beat: a quiet city square, a murmur of passers-by and far traffic (62 %, z +2.9; 22 % a crowd cheering, as every murmur read): a bed under the voice and R2",
+  "dur_s": 20.0,
+  "peak_s": 3.892,
+  "bed": true
+ },
+ "pluck_C4": {
+  "file": "../ep01/audio/sfx/pluck_C4.flac",
+  "variant": "note/pizzicato C4",
+  "made_by": {
+   "sound": "note/pizzicato",
+   "pitch": "C4",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a plucked string note",
+  "why": "the spiral's landings and climb (section 6), in R2's C minor",
+  "dur_s": 1.845,
+  "peak_s": 0.109,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short04: the music's button, R2's tonic as the belt halts (in R2's C minor)"
+ },
+ "bubble": {
+  "file": "../ep01/audio/sfx/bubble.flac",
+  "variant": "bubble/bubble2",
+  "made_by": {
+   "sound": "pop/bubble",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a thought bubble popping into view, a soft round pop",
+  "earshot": "37 %, z +3.3 against a gunshot, a balloon bursting, a drum hit, a cork popping",
+  "why": "the thought bubble pops up (z +3.3; reads as a cork as much as a bubble)",
+  "dur_s": 0.318,
+  "peak_s": 0.009,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short04: a small sphere pops up on participant A's desk as he gets angrier"
  }
 }

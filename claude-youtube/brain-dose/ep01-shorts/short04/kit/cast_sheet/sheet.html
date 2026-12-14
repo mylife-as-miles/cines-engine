@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Short 04 cast</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2160" height="1200"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../people.js"></script>
+<script>
+'use strict';
+// Short 04 cast sheet (POPP.short04, short04/kit/people.js). Four sheets: render('cast' | 'tea' | 'machine' | 'research').
+// Every panel is drawn in page px (1080 x 1920 at rest, the director's marks from REQUESTS.md) and shown through a window.
+// The sets are plain stand-ins on the director's field colours (Sets owns the real ones; its sphere is used when
+// short04/kit/world.js exports POPW.short04.sphere). The people are the kit's, through its hooks.
+const S = POPP.short04, STG = S.staging;
+const CV = document.getElementById('c');
+let G = CV.getContext('2d', { willReadFrequently: true });
+const C = { forest: '#23432F', forestDeep: '#1C3626', forestLine: '#2E5640', ochre: '#D8A84E', ochreDeep: '#B98C3A', paper: '#FAF6EC', cream: '#F3E6C8',
+  line: '#F6EEDC', ink: '#16121a', slate: '#5F7FA0', slateDeep: '#4D6A88', field: '#21362B', fieldDeep: '#18291F', beltTop: '#2C4636', teal: '#3E6B6A', umber: '#7A5A44', terra: '#C4553D', grey: '#6B6470', rule: '#D9D1BF', wood: '#7a5a3c' };
+const LW = 2.75;
+function sheet(w, h) { CV.width = w; CV.height = h; G = CV.getContext('2d'); G.fillStyle = C.paper; G.fillRect(0, 0, w, h); }
+function txt(s, x, y, size, o) { o = o || {}; G.save(); G.font = `${o.w || 700} ${size}px Lato, sans-serif`; G.fillStyle = o.c || C.forest; G.textAlign = o.a || 'left'; G.fillText(s, x, y); G.restore(); }
+function head(n, title, sub) {
+  BDR.wordmark(G, 60, 92, 52);
+  txt('SHORT 04 / CAST ' + n + ' OF 4', CV.width - 60, 92, 30, { w: 900, a: 'right' });
+  txt(title, 60, 168, 54, { w: 900 });
+  txt(sub, 60, 210, 21, { w: 400, c: C.grey });
+}
+function sec(s, y, sub) { txt(s, 60, y, 29, { w: 900 }); if (sub) txt(sub, CV.width - 60, y, 19, { w: 400, c: C.grey, a: 'right' }); G.save(); G.fillStyle = C.forest; G.fillRect(60, y + 12, CV.width - 120, 3); G.restore(); }
+function dot(p, c, r) { if (!p) return; const x = p.x != null ? p.x : p[0], y = p.y != null ? p.y : p[1]; G.save(); G.fillStyle = c; G.strokeStyle = C.ink; G.lineWidth = 1.5; G.beginPath(); G.arc(x, y, r || 5, 0, 7); G.fill(); G.stroke(); G.restore(); }
+// a panel: page window win = [cx, cy, width] shown in the cell (x, y, w, h); fn(g) draws in page px and may return a
+// figure's info (the hooks give device px under .device); marks(info) -> [[point, colour]]
+function cell(x, y, w, h, o, fn) {
+  G.save(); G.beginPath(); G.rect(x, y, w, h); G.clip();
+  G.fillStyle = o.bg || C.forest; G.fillRect(x, y, w, h);
+  const k = w / o.win[2]; G.translate(x + w / 2 - o.win[0] * k, y + h / 2 - o.win[1] * k); G.scale(k, k);
+  let r; try { r = fn(G, k); } catch (e) { G.setTransform(1, 0, 0, 1, 0, 0); G.fillStyle = '#f00'; G.font = '20px sans-serif'; G.fillText(String(e.message).slice(0, 60), x + 8, y + 30); console.error(e.stack); }
+  G.setTransform(1, 0, 0, 1, 0, 0);
+  if (o.marks && r) { const d = r.device || r; for (const [p, c] of o.marks(d)) dot(p, c); }
+  G.restore();
+  G.save(); G.strokeStyle = C.ink; G.lineWidth = 1.5; G.strokeRect(x, y, w, h); G.restore();
+  if (o.label) txt(o.label, x + 2, y + h + 26, 21, { w: 800 });
+  if (o.sub) txt(o.sub, x + 2, y + h + 49, 17, { w: 400, c: C.grey });
+  return r;
+}
+function row(y, items, o) {
+  const n = items.length, gap = o.gap || 18, w = o.w || Math.floor((CV.width - 120 - gap * (n - 1)) / n), h = o.h;
+  items.forEach((it, i) => cell(60 + i * (w + gap), y, w, h, { bg: o.bg, win: typeof o.win === 'function' ? o.win(i, it) : o.win, label: it[0], sub: it[1], marks: o.marks }, it[2]));
+  return y + h + 104;
+}
+// the marks: the hands on the sphere (orange), its centre (white), the near forearm under it and the chest (ochre)
+const MK = i => {
+  const m = [];
+  if (i.sphere) m.push([i.sphere, '#ffffff']);
+  if (i.anchors) m.push([i.anchors.handF, '#ff7a59'], [i.anchors.handB, '#ff7a59'], [i.anchors.armF, C.ochre], [i.anchors.chest, C.ochre]);
+  return m;
+};
+
+// ---------------------------------------------------------------- stand-in sets (plain; Sets owns the real ones)
+const T1 = STG.tea, B1 = STG.belt, D1 = STG.door, R1 = STG.research1, R2 = STG.research2;
+function teaRoom(g) {
+  g.fillStyle = C.forest; g.fillRect(-600, 0, 2280, 1920); g.fillStyle = C.forestDeep; g.fillRect(-600, 1560, 2280, 360);
+  g.fillStyle = C.forestLine; g.strokeStyle = C.line; g.lineWidth = LW; g.beginPath(); g.rect(D1.x0, D1.y0, D1.x1 - D1.x0, D1.y1 - D1.y0); g.fill(); g.globalAlpha = .5; g.stroke(); g.globalAlpha = 1;
+  g.fillStyle = C.ochre; g.beginPath(); g.arc(D1.handle[0], D1.handle[1], 9, 0, 7); g.fill();
+  const s = T1.sam.seat;   // the chair
+  g.fillStyle = C.forestDeep; g.strokeStyle = C.line; g.lineWidth = LW;
+  g.beginPath(); g.rect(s.x - 70, s.y, 150, 16); g.rect(s.x - 84, s.y - 190, 14, 206); g.rect(s.x - 66, s.y + 16, 12, s.floor - s.y - 16); g.rect(s.x + 58, s.y + 16, 12, s.floor - s.y - 16); g.fill(); g.stroke();
+}
+function table(g) {
+  const t = T1.table; g.fillStyle = C.wood; g.strokeStyle = C.ink; g.lineWidth = LW;
+  g.beginPath(); g.rect(t.x0, t.top, t.x1 - t.x0, 18); g.rect(t.ped - 9, t.top + 18, 18, 352); g.rect(t.ped - 70, 1546, 140, 14); g.fill(); g.stroke();
+}
+// a stand-in cup (Sets' teaCup replaces it): on its saucer, the handle toward Sam near the handle mark (534, 1132)
+function cupShape(g, s) {
+  g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = LW / s;
+  g.beginPath(); g.moveTo(-42, -62); g.lineTo(42, -62); g.quadraticCurveTo(40, -8, 26, -4); g.lineTo(-26, -4); g.quadraticCurveTo(-40, -8, -42, -62); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(-50, -40, 15, 19, 0, 0, 7); g.stroke();
+  g.fillStyle = '#6b4226'; g.beginPath(); g.ellipse(0, -60, 38, 5, 0, 0, 7); g.fill();
+}
+function tableCup(g) {
+  g.save(); g.translate(T1.cup[0], T1.cup[1]);
+  g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = LW; g.beginPath(); g.ellipse(0, -4, 60, 7, 0, 0, 7); g.fill(); g.stroke();
+  cupShape(g, 1); g.restore();
+}
+// the cup in his hand (opts.cup): a = {x, y, tilt, s, ...} from the kit; Sets' cupInHand (the kit's default) when world.js loaded
+const SETS_CUP = () => !!(window.POPW && POPW.short04 && POPW.short04.cupInHand);
+const pageCup = (g, a) => { g.save(); g.translate(a.x, a.y); g.rotate(a.tilt || 0); const s = a.s * .62; g.scale(s, s); g.translate(0, 34); cupShape(g, s); g.restore(); };
+function machine(g, o) {
+  o = o || {};
+  g.fillStyle = C.field; g.fillRect(-600, 0, 2280, 1920); g.fillStyle = C.fieldDeep; g.fillRect(-600, 1580, 2280, 340);
+  if (o.heap) { const h = B1.heap; g.fillStyle = C.terra; g.strokeStyle = C.ink; g.lineWidth = LW; for (const [dx, dy] of [[-44, 0], [44, 0], [0, -66]]) { g.beginPath(); g.arc(h[0] + dx, h[1] + dy, 42, 0, 7); g.fill(); g.stroke(); } }
+  g.strokeStyle = C.line; g.lineWidth = LW; g.fillStyle = C.beltTop;
+  g.beginPath(); g.rect(90, B1.top, 900, 44); g.fill(); g.stroke();
+  g.beginPath(); g.rect(110, B1.top + 44, 860, 236); g.fillStyle = C.fieldDeep; g.fill(); g.stroke();
+  for (const x of [90, 990]) { g.beginPath(); g.arc(x, B1.top + 22, 32, 0, 7); g.fillStyle = C.ochreDeep; g.fill(); g.stroke(); }
+  g.globalAlpha = .5; for (let x = 130; x < 990; x += 60) { g.beginPath(); g.moveTo(x, B1.top); g.lineTo(x, B1.top + 44); g.stroke(); } g.globalAlpha = 1;
+}
+function canvasField(g) { g.fillStyle = C.cream; g.fillRect(-600, 0, 2280, 3000); }
+function desk(g, x0, x1, y) { g.fillStyle = C.ochre; g.strokeStyle = C.ink; g.lineWidth = LW; g.beginPath(); g.rect(x0, y, x1 - x0, 18); g.fill(); g.stroke(); g.fillStyle = C.ochreDeep; g.beginPath(); g.rect(x1 - 40, y + 18, 16, 260); g.fill(); g.stroke(); }
+function chairR(g, seat, s) { g.fillStyle = C.rule; g.strokeStyle = C.ink; g.lineWidth = LW; g.beginPath(); g.rect(seat.x - 64 * s, seat.y, 128 * s, 13 * s); g.rect(seat.x - 76 * s, seat.y - 176 * s, 13 * s, 189 * s); g.rect(seat.x - 56 * s, seat.y + 13 * s, 10 * s, 186 * s); g.fill(); g.stroke(); }
+function screen(g, x, y, mood, who) {
+  g.fillStyle = C.forestDeep; g.strokeStyle = C.ink; g.lineWidth = LW; g.beginPath(); g.rect(x - 165, y - 125, 330, 250); g.fill(); g.stroke();
+  g.fillStyle = C.paper; g.fillRect(x - 149, y - 109, 298, 218); S.face(g, x, y, 96, mood, { who });
+}
+function memFrame(g) { const [x, y] = R2.frame, w = 460, h = 320; g.fillStyle = C.paper; g.strokeStyle = C.ink; g.lineWidth = LW; g.beginPath(); g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.stroke(); g.globalAlpha = .35; g.fillStyle = C.terra; g.beginPath(); g.arc(x, y, h * .22, 0, 7); g.fill(); g.globalAlpha = 1; }
+function city(g) {
+  g.fillStyle = C.paper; g.fillRect(-600, 0, 2280, 1920); g.strokeStyle = C.forest; g.lineWidth = LW;
+  for (const [x, w, h] of [[10, 230, 640], [270, 190, 460], [490, 270, 720], [790, 270, 560]]) { g.beginPath(); g.rect(x, 1120 - h, w, h); g.stroke(); }
+  g.fillStyle = C.forest; g.fillRect(-600, 1120, 2280, 5); g.fillRect(-600, 1420, 2280, 9);
+}
+
+// ---------------------------------------------------------------- the tea table, layered for two people and one sphere
+// For each figure: 'back', 'body'; then the table and the cup; then 'farArm', 'sphere', 'nearArm'.
+function teaPair(g, so, vo) {
+  for (const l of ['back', 'body']) { if (vo) S.visitorTea(g, Object.assign({ sphere: true }, vo, { layer: l })); S.samTea(g, Object.assign({ sphere: true, cup: SETS_CUP() ? undefined : pageCup }, so, { layer: l })); }
+  table(g); if (!S.cupHeld(so.pose, so.drawing)) tableCup(g);
+  let si;
+  for (const l of ['farArm', 'sphere', 'nearArm']) { if (vo) S.visitorTea(g, Object.assign({ sphere: true }, vo, { layer: l })); const i = S.samTea(g, Object.assign({ sphere: true, cup: SETS_CUP() ? undefined : pageCup }, so, { layer: l })); if (l === 'nearArm') si = i; }
+  return si;
+}
+const tea2 = (pose, d, x, vo) => g => { teaRoom(g); return teaPair(g, Object.assign({ pose, drawing: d }, x || {}), vo); };
+const V = (pose, d, x) => Object.assign({ pose, drawing: d }, x || {});
+
+// ============================================================================ 1. the cast
+function cast() {
+  sheet(2160, 3250);
+  head(1, 'The cast: Sam, the visitor, the participants, the street', 'POPP.short04 · Ep01 proportions, 2.75 px line (the street 2.2) · anger is muted terracotta #C4553D · no #F8CC00, no lavender, no #86CFEA');
+  sec('The lineup (scale .8, one ground line)', 290, 'Sam and the visitor hold the sphere (the cast\'s stand-in disc); the others stand (stand_v2 0)');
+  cell(60, 320, 2040, 700, { bg: C.paper, win: [1180, 700, 2440] }, g => {
+    g.strokeStyle = C.rule; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 1000); g.lineTo(2620, 1000); g.stroke();
+    S.figure(g, 'sam', { pose: 's04_sam_hold_stand', drawing: 0, x: 140, y: 1000, scale: .8, sphere: true, anger: 0 });
+    S.figure(g, 'visitor', { pose: 's04_vis_hold', drawing: 0, x: 560, y: 1000, scale: .8, facing: -1, sphere: true });
+    const rest = [['p1', 790], ['p1b', 960], ['p2', 1130], ['p3', 1300], ['city_a', 1500], ['city_b', 1680], ['city_c', 1860], ['city_d', 2030], ['city_e', 2200]];
+    rest.forEach(([w, x], i) => S.figure(g, w, { pose: 'stand_v2', drawing: 0, x, y: 1000, scale: .8, facing: i % 2 ? -1 : 1 }));
+    g.font = '700 30px Lato, sans-serif'; g.fillStyle = C.forest; g.textAlign = 'center';
+    for (const [n, x] of [['Sam', 140], ['the visitor', 520], ['A', 790], ['B', 960], ['recall', 1130], ['reframe', 1300], ['a', 1500], ['b', 1680], ['c', 1860], ['d', 2030], ['e', 2200]]) g.fillText(n, x, 1060);
+    g.font = '400 24px Lato, sans-serif'; g.fillStyle = C.grey;
+    for (const [n, x] of [['p1', 790], ['p1b', 960], ['p2', 1130], ['p3', 1300]]) g.fillText(n, x, 1098);
+    g.fillText('passers-by city_a .. city_e (2.2 px line)', 1850, 1098);
+  });
+  txt('The visitor: plain, international; a long slate knit coat over a muted terracotta top (the one accent), dark trousers, a short black bob. Silent: the mouth never moves; angry throughout (anger 1, flush .35 by default).', 60, 1062, 19, { w: 400, c: C.grey });
+  txt('Participants: A (p1) glasses, slate jumper · B (p1b) two puffs, moss shirt · recall (p2) a bun, teal cardigan · reframe (p3) grey hair, ochre jumper. Passers-by: a brown cardigan, b slate coat, c mint, d cream, e forest hoodie.', 60, 1090, 19, { w: 400, c: C.grey });
+
+  sec('Anger: opts.anger 0 .. 1 (quiet: brows down and in, a glare, the jaw set; no shout)', 1170, 'flush 0-1: the optional terracotta wash (the director: the visitor .35, Sam .5 from S4_3)');
+  const HW = [548, 432, 150];
+  const heads = [['sam', 0, 0, 'Sam, anger 0'], ['sam', .3, 0, '.3: brows in'], ['sam', .6, 0, '.6: the glare'], ['sam', 1, 0, '1: the jaw set'], ['sam', 1, .5, '1, flush .5'],
+    ['visitor', 0, 0, 'the visitor, 0'], ['visitor', 1, .35, '1, flush .35'], ['p1', 1, 0, 'A, anger 1'], ['p1b', 1, 0, 'B, anger 1'], ['p2', 1, .3, 'recall, 1']];
+  heads.forEach(([w, a, f, l], i) => cell(60 + i * 206, 1200, 194, 200, { bg: C.cream, win: HW, label: l, sub: w }, g =>
+    S.figure(g, w, { pose: 's04_vis_stand', drawing: 0, x: 540, y: 1000, scale: 1, anger: a, flush: f })));
+  sec('Calm, the eye, the mouth (the keys carry them; opts win)', 1500);
+  const ex = [['calm 1', 'level brows, a flat mouth', { anger: 0, calm: 1 }], ['gaze [.7, -.6]', 'the eye up (the belt)', { anger: 0, gaze: [.7, -.6] }],
+    ['gaze [.8, 0]', 'ahead (the screen)', { anger: 0, gaze: [.8, 0] }], ['blink 1', 'half', { anger: 0, calm: 1, blink: 1 }], ['blink 2', 'shut', { anger: 0, calm: 1, blink: 2 }],
+    ['mouth soft', 'the tea', { anger: 0, mouth: 'soft', expr: 'calm' }], ['notice', 'the jostle: looks up', { anger: 0, expr: 'notice', gaze: [.7, -.7] }],
+    ['mouth press', 'A: the effort', { anger: 0, mouth: 'press', gaze: [.8, 0], who: 'p1' }], ['outline', 'the memory (cream line)', { anger: 1, outline: true, outlineFill: C.field, who: 'visitor', bg: C.field }]];
+  ex.forEach(([l, sub, o], i) => cell(60 + i * 228, 1530, 214, 200, { bg: o.bg || C.cream, win: HW, label: l, sub }, g =>
+    S.figure(g, o.who || 'sam', Object.assign({ pose: 's04_vis_stand', drawing: 0, x: 540, y: 1000, scale: 1 }, o, { who: undefined, bg: undefined }))));
+
+  sec('Stimulus faces: POPP.short04.face(g, x, y, r, mood, {who})', 1830, 'mood -1 angry .. 0 neutral .. +1 happy · who 0-5 · r = half the height (under 5 reads as a scale) · anger takes the sphere\'s colour');
+  cell(60, 1860, 1300, 800, { bg: C.cream, win: [650, 400, 1300] }, g => {
+    const M = [-1, -.5, 0, .5, 1];
+    M.forEach((m, i) => { S.face(g, 150 + i * 250, 160, 96, m, { who: i }); g.font = '700 26px Lato, sans-serif'; g.fillStyle = C.forest; g.textAlign = 'center'; g.fillText('mood ' + m, 150 + i * 250, 334); });
+    for (let w = 0; w < 6; w++) M.forEach((m, i) => S.face(g, 60 + (w * 5 + i) * 41.5, 420, 18, m, { who: w }));
+    g.font = '400 22px Lato, sans-serif'; g.fillStyle = C.grey; g.textAlign = 'left'; g.fillText('the six people x five moods at r 18 (36 px tall)', 30, 474);
+    for (let w = 0; w < 6; w++) [-1, 0, 1].forEach((m, i) => S.face(g, 60 + (w * 3 + i) * 70, 590, 30, m, { who: w }));
+    g.fillText('angry, neutral, happy at r 30 (60 px tall)', 30, 660);
+    g.fillText('r 96 = the director\'s screen face', 30, 720);
+  });
+  cell(1380, 1860, 720, 800, { bg: C.cream, win: [520, 870, 1000] }, g => {
+    canvasField(g);
+    [0, 1].forEach(n => { desk(g, 90, 640, R1.desks[n]); screen(g, R1.screens[n][0], R1.screens[n][1], n ? 1 : -1, n); chairR(g, R1.seats[n], 1);
+      S.participant(g, { n, pose: n ? 's04_p1_watch' : 's04_p1_remember', drawing: 1, anger: n ? 0 : .6 }); });
+  });
+  txt('the faces in their screens (r 96), research [1] staged', 1382, 2686, 21, { w: 800 }); txt('participants at the director\'s marks, scale 1, at desks', 1382, 2709, 17, { w: 400, c: C.grey });
+
+  sec('Colours', 2780);
+  const pal = [['ink', C.ink], ['forest', C.forest], ['ochre', C.ochre], ['paper', C.paper], ['cream', C.cream], ['anger', C.terra], ['slate', C.slate],
+    ['teal', C.teal], ['umber', C.umber], ['moss', '#8A8A45'], ['mint', '#A9C9B5'], ['visitor coat', '#4a5059'], ['visitor top', '#b0644f'], ['Sam vest (Ep01)', '#2f4160'], ['Sam skin (Ep01)', '#c98b62']];
+  pal.forEach(([n, c], i) => { const x = 60 + (i % 8) * 255, y = 2820 + Math.floor(i / 8) * 120; G.fillStyle = c; G.fillRect(x, y, 84, 84); G.strokeStyle = C.ink; G.lineWidth = 1.5; G.strokeRect(x, y, 84, 84); txt(n, x + 98, y + 38, 21, { w: 800 }); txt(c.toUpperCase(), x + 98, y + 64, 18, { w: 400, c: C.grey }); });
+  txt('Refused at load: a cast colour within 40 of #F8CC00, within 28 of the lavenders (and bluer than green), or within 28 of #86CFEA. Each sheet is audited too (sheet_audit.json).', 60, 3100, 20, { w: 400, c: C.grey });
+  txt('Sam is POPP\'s Ep01 Sam (bible 01, colour 07, movement 09) on the 2.75 px line. He never looks to camera: every Sam drawing is side-on or three-quarter, his eye on the action.', 60, 3130, 20, { w: 400, c: C.grey });
+  txt('The sphere here is the cast\'s stand-in disc; Sets\' POPW.short04.sphere replaces it, drawn through the same call between the far arm and the near arm.', 60, 3160, 20, { w: 400, c: C.grey });
+}
+
+// ============================================================================ 2. the tea room
+function tea() {
+  sheet(2160, 3050);
+  head(2, 'Sam at the tea table, the visitor, the hand-over, the payoff', 'Sam seated: seat top (250, 1345), floor 1560, scale 1.5, table top 1190 · the visitor: feet (860, 1560), facing -1, scale 1.5 · the sphere: theirs r 160, in his lap (405, 1182) r 136, set down (790, 1050) r 140');
+  txt('Dots: the hands on the sphere (orange), its centre (white), the near forearm under it and the chest (ochre).', 60, 240, 21, { w: 400, c: C.grey });
+  const R = { h: 400, w: 276, win: [570, 1130, 760], marks: MK };
+  let y = 300;
+  sec('Tea: s04_sam_tea (both hands round the cup), the sip: s04_sam_sip (8 drawings; info.cupHeld on 2-5, the cup in his hand, drawn by opts.cup)', y);
+  y = row(y + 30, [['tea 0', 'hands round the cup', tea2('s04_sam_tea', 0)], ['sip 1', 'takes the handle', tea2('s04_sam_sip', 1)], ['sip 2', 'lifts it (cupHeld)', tea2('s04_sam_sip', 2)],
+    ['sip 3', 'at the lips', tea2('s04_sam_sip', 3)], ['sip 4', 'the sip (held)', tea2('s04_sam_sip', 4)], ['sip 5', 'down', tea2('s04_sam_sip', 5)], ['sip 6', 'back on the saucer', tea2('s04_sam_sip', 6)]], R);
+  sec('The jostle (s04_sam_jostle: the sphere bumps the table; 1 and 2 on 1s), the receive (s04_sam_receive_seat with s04_vis_give)', y);
+  y = row(y + 30, [['jostle 1', 'the flinch (1s)', tea2('s04_sam_jostle', 1, null, V('s04_vis_walk_in', 3, { x: 1010 }))], ['jostle 2', 'back (1s)', tea2('s04_sam_jostle', 2)],
+    ['jostle 4 / vis_hold', 'looks up at them (held)', tea2('s04_sam_jostle', 4, null, V('s04_vis_hold', 0))],
+    ['receive 0 / give 0', 'the hands off the cup', tea2('s04_sam_receive_seat', 0, null, V('s04_vis_give', 0))],
+    ['receive 1 / give 1', 'hands up; held out', tea2('s04_sam_receive_seat', 1, null, V('s04_vis_give', 1))],
+    ['receive 2 / give 2', 'CONTACT at (610, 1010)', tea2('s04_sam_receive_seat', 2, null, V('s04_vis_give', 2))],
+    ['receive 3 / give 3', 'THE WEIGHT (1s); RELEASE', tea2('s04_sam_receive_seat', 3, null, V('s04_vis_give', 3))]], R);
+  sec('Holding it: the rebound, the posture change (s04_sam_anger_seat 0-4, quiet), ALONE (s04_sam_hold_seat), with the director\'s flush', y);
+  y = row(y + 30, [['receive 4 / give 5', 'rebound (1s); their look', tea2('s04_sam_receive_seat', 4, null, V('s04_vis_give', 5))],
+    ['anger_seat 0', 'anger 0', tea2('s04_sam_anger_seat', 0)], ['anger_seat 1', '.25', tea2('s04_sam_anger_seat', 1, { flush: .15 })],
+    ['anger_seat 2', '.55', tea2('s04_sam_anger_seat', 2, { flush: .3 })], ['anger_seat 3', '.85', tea2('s04_sam_anger_seat', 3, { flush: .45 })],
+    ['anger_seat 4', '1: shoulders up, jaw set', tea2('s04_sam_anger_seat', 4, { flush: .5 })], ['hold_seat 1', 'ALONE (loop), flush .5', tea2('s04_sam_hold_seat', 1, { flush: .5 })]], R);
+  sec('The payoff: s04_sam_set_down (over the cup to aims.rest; DOWN on 3 = the clink; RELEASE on 4; both hands back round the cup). Calm, no smile', y);
+  y = row(y + 30, [0, 1, 2, 3, 4, 5, 6].map(d => ['set_down ' + d, ['holding it (anger .4)', 'lifts it over the cup', 'over the spot', 'DOWN (the clink)', 'RELEASE', 'back to the cup', 'held: his own mind'][d],
+    tea2('s04_sam_set_down', d, { flush: d === 0 ? .2 : 0 })]), R);
+  sec('The visitor walks in, and out through the door (s04_vis_turn, s04_vis_walk_away: back view, s04_vis_exit: aims.handle (870, 1040))', y);
+  const VW = { h: 400, w: 276, win: [800, 1110, 760], marks: MK };
+  const vis = (pose, d, x) => g => { teaRoom(g); table(g); tableCup(g); return S.visitorTea(g, Object.assign({ pose, drawing: d }, x || {})); };
+  y = row(y + 30, [['vis_walk_in 0', 'carried low (8 drawings)', vis('s04_vis_walk_in', 0, { sphere: true, x: 1010 })], ['vis_walk 1', 'fists (8)', vis('s04_vis_walk', 1, { facing: 1, x: 760 })],
+    ['vis_turn 0', 'a look back', vis('s04_vis_turn', 0, { x: 900 })], ['vis_walk_away 0', 'back view (4)', vis('s04_vis_walk_away', 0, { x: 930, scale: 1.42 })],
+    ['vis_exit 1', 'grips the handle', vis('s04_vis_exit', 1, { x: 950, scale: 1.4 })], ['vis_exit 2', 'pulls it open', vis('s04_vis_exit', 2, { x: 950, scale: 1.4 })],
+    ['vis_exit 3', 'steps through', vis('s04_vis_exit', 3, { x: 960, scale: 1.4 })]], VW);
+  txt('Layering for two people and one sphere: for each figure, layer \'back\' then \'body\' (the face rides with it); then the table and the cup; then \'farArm\', \'sphere\', \'nearArm\'. One call with no layer draws them all in that order.', 60, y - 10, 20, { w: 400, c: C.ink });
+  txt('Every holding drawing returns info.sphere {x, y, r, squash, held} and info.anchors {handF, handB, armF, chest}; a release drawing still returns info.sphere where it was let go. The hooks return them in the call\'s coordinates.', 60, y + 20, 20, { w: 400, c: C.ink });
+}
+
+// ============================================================================ 3. the machine
+function machine_() {
+  sheet(2160, 2030);
+  head(3, 'The machine: the belt, the stack, stepping off, watching', 'belt top 1300 · Sam (360, 1300), scale 1.15, his sphere r 108 · the replays: the visitor as an outline, feet (700, 1300), facing -1, r 100, giving at (495, 870) · he steps off to (-20, 1580), scale 1.3');
+  const R = { h: 420, w: 276, bg: C.field, win: [480, 960, 800], marks: MK };
+  const belt = (o, extra) => g => { machine(g, { heap: true }); if (extra) extra(g); return S.samBelt(g, Object.assign({ sphere: true }, o)); };
+  let y = 290;
+  sec('On the belt: s04_sam_conveyor (2 drawings, on 1s: the judder), and the stack: s04_sam_receive_stack (6 drawings a pass)', y);
+  const stack = (d, o) => g => {
+    machine(g, { heap: true });
+    const i = S.samBelt(g, Object.assign({ pose: 's04_sam_receive_stack', drawing: d, sphere: true }, o));
+    if (d === 0) S.replay(g, { pose: 's04_vis_give', drawing: 2, outlineFill: C.field, aims: { give: [i.sphere2.x, i.sphere2.y] } });
+    if (d === 1) S.replay(g, { pose: 's04_vis_give', drawing: 3, outlineFill: C.field });
+    return i;
+  };
+  y = row(y + 30, [['conveyor 0', 'angry, holding it', belt({ pose: 's04_sam_conveyor', drawing: 0 })], ['stack 0', 'a replay pushes one at him', stack(0)], ['stack 1', 'ON TOP: the weight', stack(1)],
+    ['stack 2', 'it teeters back: he ducks', stack(2)], ['stack 3', 'over his shoulder (z back)', stack(3)], ['stack 4', 'down behind his back', stack(4)],
+    ['stack 4 + aims.heap', 'or: off to the heap', stack(4, { aims: { heap: B1.heap } })]], R);
+  txt('A faster pass: POPP.short04.passDrawings(n) gives the drawings for a 4..12-drawing pass (4: 0, 1, 3, 5). info.sphere2 = the second sphere {x, y, r, z}; z \'back\' = drawn behind him. The replay takes aims.give = info.sphere2 at stack 0.', 60, y - 14, 19, { w: 400, c: C.grey });
+  y += 40;
+  sec('Stepping off: s04_sam_step_off (6 drawings; opts.to = the landing mark, default (-20, 1580); the page grows the scale 1.15 -> 1.3 as he lands)', y);
+  const SW = { h: 420, w: 324, bg: C.field, win: [300, 1180, 980], marks: MK };
+  y = row(y + 30, [0, 1, 2, 3, 4, 5].map(d => ['step_off ' + d, ['on the belt', 'looks down; the foot lifts', 'reaching down', 'lands (a squash)', 'the far foot follows', 'off, standing'][d],
+    belt({ pose: 's04_sam_step_off', drawing: d, scale: 1.15 + .15 * [0, 0, .3, .85, 1, 1][d] })]), SW);
+  sec('Watching from the side: s04_sam_observe, then s04_sam_watch_belt (the brief active hold: a blink and a breath); the outline Sam he watches', y);
+  const floor = (o, extra) => g => { machine(g, { heap: true }); if (extra) extra(g); return S.samFloor(g, Object.assign({ sphere: true }, o)); };
+  const ghost = g => { S.samBelt(g, { pose: 's04_sam_receive_stack', drawing: 1, outline: true, outlineFill: C.field, sphere: true });
+    S.replay(g, { pose: 's04_vis_give', drawing: 3, outlineFill: C.field }); };
+  const FW = { h: 420, w: 276, bg: C.field, win: [300, 1130, 900], marks: MK };
+  y = row(y + 30, [['observe 0', 'off the belt, still angry', floor({ pose: 's04_sam_observe', drawing: 0 })], ['observe 1', 'the head comes up', floor({ pose: 's04_sam_observe', drawing: 1 })],
+    ['watch_belt 0', 'calm, observant: the replay', floor({ pose: 's04_sam_watch_belt', drawing: 0 }, ghost)], ['watch_belt 2', 'the breath in', floor({ pose: 's04_sam_watch_belt', drawing: 2 }, ghost)],
+    ['watch_belt 4', 'the blink (shut)', floor({ pose: 's04_sam_watch_belt', drawing: 4 }, ghost)],
+    ['outline Sam', 'opts.outline (+ outlineFill)', g => { machine(g); g.translate(-160, 0); return S.samBelt(g, { pose: 's04_sam_hold_stand', drawing: 0, outline: true, outlineFill: C.field, sphere: true }); }],
+    ['replay 2', 'sphereOutline false: a real one', g => { machine(g); g.translate(-300, 0); return S.replay(g, { drawing: 2, outlineFill: C.field, sphere: true, sphereOutline: false }); }]], FW);
+  txt('Sam stays angry on the belt (anger 1); off it the anger drains (step_off 1 -> .2) and he watches calm (calm 1: level brows, a flat mouth; not a smile). His sphere stays in his arms: it is set down only in the payoff.', 60, y - 10, 20, { w: 400, c: C.ink });
+}
+
+// ============================================================================ 4. research and the street
+function research_() {
+  sheet(2160, 3134);
+  head(4, 'The participants and the street', 'research [1]: seats (190, 950) / (190, 1400), desks 832 / 1282, scale 1 · research [2]: seat (250, 1380), desk 1262; the split (200 / 650, 1340), desks 1257, scale .7 · the street: see below');
+  let y = 290;
+  sec('Research [1]: participants A and B watch the faces (s04_p1_watch) and hold a password in mind (s04_p1_remember: lips pressed, fingers tapping on 2s)', y);
+  const P1 = (n, o, extra) => g => { canvasField(g); desk(g, 90, 640, R1.desks[n]); chairR(g, R1.seats[n], 1); if (extra) extra(g); return S.participant(g, Object.assign({ n }, o)); };
+  y = row(y + 30, [['A watch 0', 'eyes on the screen', P1(0, { pose: 's04_p1_watch', drawing: 0 }, g => screen(g, 770, 640, -1, 0))], ['A remember 0', 'tap', P1(0, { pose: 's04_p1_remember', drawing: 0 })],
+    ['A remember 1', 'pressed lips', P1(0, { pose: 's04_p1_remember', drawing: 1 })], ['A, anger .6', 'after the angry faces', P1(0, { pose: 's04_p1_remember', drawing: 3, anger: .6, flush: .3 }, g => screen(g, 770, 640, -1, 0))],
+    ['B watch 0', 'eyes on the screen', P1(1, { pose: 's04_p1_watch', drawing: 0 }, g => screen(g, 770, 1090, 1, 1))], ['B remember 2', 'tap', P1(1, { pose: 's04_p1_remember', drawing: 2 })],
+    ['B, no desk', 'hands in the lap', g => { canvasField(g); chairR(g, R1.seats[1], 1); return S.participant(g, { n: 1, pose: 's04_p1_watch', drawing: 0, table: null }); }]],
+    { h: 330, w: 276, bg: C.cream, win: (i, it) => [430, R1.seats[it[0][0] === 'B' ? 1 : 0].y - 130, 820], marks: MK });
+  sec('Research [2]: recalling (s04_p2_recall), then dwelling (s04_p2_dwell: rumination, loops from 3) or reframing (s04_p2_reframe: reappraisal, a blink, loops from 3)', y);
+  const P2 = (o, extra) => g => { canvasField(g); const sd = o.side, sp = R2.split, seat = sd === 'left' ? sp.left : sd === 'right' ? sp.right : R2.seat, sc = sd ? sp.scale : R2.scale;
+    if (extra) extra(g); desk(g, sd === 'right' ? 520 : sd === 'left' ? 90 : 120, sd === 'right' ? 960 : sd === 'left' ? 470 : 620, sd ? sp.desk : R2.desk); chairR(g, seat, sc); return S.recall(g, o); };
+  [['recall 0', 'ahead', P2({ drawing: 0 }, memFrame)], ['recall 1', 'the eyes go up', P2({ drawing: 1 }, memFrame)], ['recall 2', 'a fist to the chin (held)', P2({ drawing: 2 }, memFrame)]]
+    .forEach((it, i) => cell(60 + i * 294, y + 30, 276, 420, { bg: C.cream, win: [470, 1080, 900], label: it[0], sub: it[1], marks: MK }, it[2]));
+  const sm = [[1, 'dwell 1', 'chin on the hand'], [2, 'dwell 2', 'head down'], [3, 'dwell 3', 'the loop: a rock'], [4, 'dwell 4', 'loops 3-4']]
+    .map(([d, l, s]) => [l, s, P2({ side: 'left', drawing: d, flush: d > 2 ? .3 : 0 })])
+    .concat([[1, 'reframe 1', 'the hand comes down'], [2, 'reframe 2', 'leans back'], [3, 'reframe 3', 'an even look'], [5, 'reframe 5', 'the blink']]
+      .map(([d, l, s]) => [l, s, P2({ side: 'right', drawing: d })]));
+  sm.forEach((it, i) => { const x = 60 + (3 + (i % 4)) * 294, yy = y + 30 + (i >= 4 ? 218 : 0);
+    cell(x, yy, 276, 164, { bg: C.cream, win: i < 4 ? [262, 1170, 560] : [712, 1170, 560] }, it[2]); txt(it[0] + ': ' + it[1], x + 2, yy + 164 + 22, 17, { w: 700 }); });
+  y += 30 + 420 + 98;
+  sec('The split, staged (scale .7): dwell (p2, left) and reframe (p3, right); either participant can do either (opts.who); recall, staged', y);
+  cell(60, y + 30, 1000, 520, { bg: C.cream, win: [520, 1160, 1000] }, g => { canvasField(g);
+    const sp = R2.split; desk(g, 90, 470, sp.desk); desk(g, 520, 960, sp.desk); chairR(g, sp.left, .7); chairR(g, sp.right, .7);
+    g.strokeStyle = C.ink; g.lineWidth = LW; g.beginPath(); g.moveTo(495, 880); g.lineTo(495, 1560); g.stroke();
+    S.recall(g, { side: 'left', drawing: 4, flush: .3 }); S.recall(g, { side: 'right', drawing: 3 }); });
+  cell(1100, y + 30, 1000, 520, { bg: C.cream, win: [520, 1090, 1900] }, g => { canvasField(g); memFrame(g); desk(g, 120, 620, R2.desk); chairR(g, R2.seat, 1);
+    return S.recall(g, { drawing: 2 }); });
+  txt('the split at the director\'s marks', 62, y + 30 + 520 + 26, 21, { w: 800 }); txt('recall, the memory frame above right (600, 760)', 1102, y + 30 + 520 + 26, 21, { w: 800 });
+  y += 30 + 520 + 74;
+  sec('The street: the sphere goes left to right; each hand-over COPIES it (s04_city_give 2 = CONTACT = s04_city_take 1; from give 3 each has their own)', y);
+  cell(60, y + 30, 1300, 640, { bg: C.paper, win: [540, 1130, 1300] }, g => {
+    city(g);
+    S.passerBy(g, { n: 3, pose: 's04_city_give', drawing: 2, sphere: true }); S.passerBy(g, { n: 4, pose: 's04_city_take', drawing: 1, facing: -1 });
+    S.passerBy(g, { n: 0, pose: 's04_city_give', drawing: 2, sphere: true }); S.passerBy(g, { n: 1, pose: 's04_city_take', drawing: 1, facing: -1 });
+    S.passerBy(g, { n: 2, pose: 's04_city_walk', drawing: 3, facing: -1 });
+  });
+  [['The near three (scale .84, ground 1420, r 48):', 'x 175 / 520 / 860; passerBy({n: 0 | 1 | 2})'], ['The far two (scale .5, ground 1120, r 30):', 'x 330 / 640; passerBy({n: 3 | 4})'],
+   ['The hand-over point (aims.give):', 'half a gap ahead, chest high (a taker facing -1 looks for it on its left)'], ['Out of reach (the far pair, 310 px apart):', 'the sphere stops at arm\'s length; the copy still lands'],
+   ['Here:', 'a gives to b (CONTACT); d gives to e; c walks on'], ['While they hold it:', 'anger .7 (it fades in the take, from .2)']]
+    .forEach(([a, b], i) => { txt(a, 1400, y + 70 + i * 96, 21, { w: 800 }); txt(b, 1400, y + 98 + i * 96, 19, { w: 400, c: C.grey }); });
+  y += 30 + 640 + 40;
+  const cityC = (n, o) => g => { city(g); return S.passerBy(g, Object.assign({ n, sphere: true }, o)); };
+  sec('Passers-by one at a time (2.2 px line; they take the anger while they hold it)', y + 20);
+  y = row(y + 50, [['a walk 0', 's04_city_walk (8)', cityC(0, { pose: 's04_city_walk', drawing: 0 }), 175], ['b carry 1', 's04_city_carry (8)', cityC(1, { pose: 's04_city_carry', drawing: 1 }), 520],
+    ['a give 1', 'held out', cityC(0, { pose: 's04_city_give', drawing: 1 }), 230], ['a give 3', 'COPY: theirs now', cityC(0, { pose: 's04_city_give', drawing: 3 }), 230],
+    ['b take 0', 'hands ready (facing -1)', cityC(1, { pose: 's04_city_take', drawing: 0, facing: -1 }), 470], ['b take 2', 'the weight (1s)', cityC(1, { pose: 's04_city_take', drawing: 2, facing: -1 }), 470],
+    ['c hold 0', 'angry while holding', cityC(2, { pose: 's04_city_hold', drawing: 0 }), 860]], { h: 330, w: 276, bg: C.paper, win: (i, it) => [it[3], 1220, 470], marks: MK });
+}
+
+window.render = function (n) { ({ cast, tea, machine: machine_, research: research_ })[n](); };
+// the banned-colour audit of the sheet just rendered: #F8CC00 (exact, and within 40), the lavenders (within 28 and purple:
+// bluer than green, no less red) and #86CFEA (within 28)
+window.audit = function () {
+  const d = G.getImageData(0, 0, CV.width, CV.height).data; let exact = 0, near = 0, lav = 0, glow = 0;
+  const L = [[0xB7, 0xA6, 0xE3], [0xE4, 0xDC, 0xF6], [0x8F, 0x7C, 0xC2]];
+  for (let k = 0; k < d.length; k += 4) {
+    const r = d[k], g = d[k + 1], b = d[k + 2];
+    const m = Math.max(Math.abs(r - 0xF8), Math.abs(g - 0xCC), b); if (!m) exact++; if (m <= 40) near++;
+    for (const q of L) if (Math.max(Math.abs(r - q[0]), Math.abs(g - q[1]), Math.abs(b - q[2])) <= 28 && b - g >= 10 && r >= g) { lav++; break; }
+    if (Math.max(Math.abs(r - 0x86), Math.abs(g - 0xCF), Math.abs(b - 0xEA)) <= 28) glow++;
+  }
+  return { pixels: d.length / 4, exactF8CC00: exact, within40F8CC00: near, lavender28: lav, glow86CFEA28: glow };
+};
+function loadWorld() { return new Promise(res => { const s = document.createElement('script'); s.src = '../world.js'; s.onload = res; s.onerror = res; document.head.appendChild(s); }); }
+Promise.all([POPW.ready, BDR.fonts(), loadWorld()]).then(() => { POPW.setPalette('editorial'); window.READY = true; });
+</script>
+</body></html>
