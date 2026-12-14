@@ -14,9 +14,9 @@ Everything here is 1920×1080 at 24 fps.
 | `takes/L2_t1.mp4` | L2, live action, film time 0:59–1:28. The impact, the aftermath, the walk back, the return, again. 697 frames; cuts at frames 120, 265, 456 and 576. | The author's take in Weave (HappyWan), ungraded. `tools/assemble.py` grades it toward L1: gamma 1.25 on each channel, colour 0.88. Prompt: `prompts/L2_the-fall-and-return-live.md`. |
 | `takes/TX_t1.mp4` | An early 12 s media-switch test (live → ink → live). Not in the film. | The author's take in Weave. Prompt: `prompts/TX_media-switch.md`. |
 | `cel/C1_2d.mp4` | C1 made to read as hand-drawn 2D: strict twos, flat fills, and pure ink from frame 250. Same length and sound as the take. | `tools/c1_2d.py`. |
-| `cel/C1_2d_hatch.mp4` | `C1_2d` plus pencil hatching on the stone's shadow crescent, found and tracked per drawing so the strokes travel with the stone. Being made; it may not be here yet. | `tools/c1_hatch.py`. |
+| `cel/C1_2d_hatch.mp4` | `C1_2d` plus pencil hatching on the stone's shadow crescent, found and tracked per drawing so the strokes travel with the stone. Lit from the upper left, so the crescent never falls on the man. | `tools/c1_hatch.py`. |
 | `cut/SISYPHUS_v2.mp4` | **The approved cut.** Picture: L1 fixed, the eye match cut, C1 as delivered, the impact cut, L2 graded, the title. Sound: the takes' own Weave sound. | `tools/assemble.py`, then the mux with `out/cut/mix_takes.wav` (`tools/mix_takes.py`). Re-encoded here at about 7.5 Mb/s to fit under 100 MB. |
-| `cut/SISYPHUS_v3.mp4` (or a later `v4`) | The newest cut: v2 with C1 replaced by the 2D pass (`v3`: `C1_2d`; `v4`: `C1_2d_hatch`). Same sound as v2. | As v2, with `--c1` pointing at the new C1. Re-encoded in the same way. |
+| `cut/SISYPHUS_v3.mp4`, `cut/SISYPHUS_v4.mp4` | v2 with C1 replaced by the 2D pass (`v3`: `C1_2d`; `v4`, the newest: `C1_2d_hatch`). Same sound as v2. | As v2, with `--c1` pointing at the new C1. Re-encoded in the same way. |
 | `refs/R06_t1.webp` | The ink model sheet: Sisyphus, the stone and the slope in black brush ink. | Generated from `prompts/refs/`. |
 | `refs/R07_t1.webp` | The colour cel model sheet: an edit of R06. | Generated from `prompts/refs/R07_cel_sheet.md`. |
 
