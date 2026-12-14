@@ -592,17 +592,17 @@
   const LEFT = { at: 'rest', ap: REST_SAM };
   const RISE = [.05, -.10];   // 1-4: he rises a little off the chair to reach over the cup
   // over the steam: each elbow at the steam's top-left corner + el (page px), so the arm arches over it to the sphere
-  const ELF = [-14, -86], ELB = [-2, -104];
+  const ELF = [48, -112], ELB = [62, -122];
   // letting go: each hand just off the sphere where it was left (a: the angle on it; inset: px at scale 1 off it)
-  const LETGO = { F: { a: -150, inset: 22, s: 'open', splay: .7, b: 1, el: ELF }, B: { a: -116, inset: 26, s: 'open', splay: .7, b: 1, z: 'back', el: ELB } };
+  const LETGO = { F: { a: -134, inset: 22, s: 'open', splay: .7, b: 1, el: ELF }, B: { a: -104, inset: 26, s: 'open', splay: .7, b: 1, z: 'back', el: ELB } };
   NEW.s04_sam_set_down = { loop: false, follow: true, hero: 6, keys: [
     SHS({ anger: .4, lean: 6, fr: 3 }),                                                                                                     // 0 holding it (the anger mostly gone)
     SHS({ anger: .15, calm: 1, lean: 6, tst: 1.03, root: RISE, shrug: .1, head: { tilt: -4 }, gaze: [.5, -.6] },
-      SDH({ at: 'over', ap: OVER_SAM, u: .55, up: 10, F: { a: 132, ins: -.10, b: -1 }, B: { a: 172, ins: -.26, b: -1 } })),               // 1 lifts it up over the cup (clear of the cup and its steam)
+      SDH({ at: 'over', ap: OVER_SAM, u: .55, up: 40, F: { a: 132, ins: -.10, b: -1, el: [-30, 0] }, B: { a: 172, ins: -.26, b: -1 } })),               // 1 lifts it up over the cup (clear of the cup and its steam)
     SHS({ anger: 0, calm: 1, lean: 10, tst: 1.03, root: RISE, shrug: .08, head: { tilt: 2 } },
-      SDH({ at: 'rest', ap: REST_SAM, up: 64, F: { a: -150, ins: -.06, b: 1, el: ELF }, B: { a: -118, ins: -.14, b: 1, el: ELB } })),      // 2 over the spot
+      SDH({ at: 'rest', ap: REST_SAM, up: 64, F: { a: -138, ins: -.06, b: 1, el: ELF }, B: { a: -106, ins: -.14, b: 1, el: ELB } })),      // 2 over the spot
     SHS({ anger: 0, calm: 1, lean: 13, tst: 1.03, root: RISE, head: { tilt: 4 }, fr: 3 },
-      SDH({ at: 'rest', ap: REST_SAM, F: { a: -142, ins: -.04, b: 1, el: ELF }, B: { a: -110, ins: -.12, b: 1, el: ELB } })),              // 3 DOWN: sitting on the top (clink)
+      SDH({ at: 'rest', ap: REST_SAM, F: { a: -128, ins: -.04, b: 1, el: ELF }, B: { a: -98, ins: -.12, b: 1, el: ELB } })),               // 3 DOWN: sitting on the top (clink)
     X(SB0, { calm: 1, lean: 10, tilt: 2, tst: 1.02, root: RISE, head: { tilt: 4 }, expr: 'neutral', sphLeft: LEFT, letgo: LETGO, fr: 2 }),   // 4 lets go: the hands just off it
     X(ST0, { calm: 1, mouth: null, lean: 8, head: { tilt: 4 }, sphLeft: LEFT, aF: BYCUP({ td: [-24, -10], s: 'open' }), aB: CUPB({ td: [-40, -30] }), fr: 3 }),   // 5 the hands come back to the cup
     X(ST0, { calm: 1, mouth: null, lean: 6, head: { tilt: 3 }, sphLeft: LEFT, fr: 8, settle: 1 })] };                                     // 6 round the cup: his own mind
@@ -1100,10 +1100,11 @@
   const hooks = {
     // Sam at the tea table: seat top (250, 1345), floor 1560, scale 1.5, table top 1190; the sphere r 136 in his lap at
     // (405, 1182); radii give 160 (the visitor's, at the hand-over (610, 1010)) and rest 140 (set down at (790, 1050))
-    // v2: lapR 136 = the radius aims.lap is the centre for (another sphereR sits on his thighs, against his belly); the
-    // set-down draws opts.sphereR throughout (no radii.rest); aims.clear / aims.steam = the cup's keep-outs
+    // v2: the set-down draws opts.sphereR throughout (no radii.rest) and lands it on the table top; aims.lap is the
+    // centre as given (opts.lapR: the radius it was marked for, so another sphereR moves with the hold); aims.clear /
+    // aims.steam = the cup's keep-outs
     samTea: (g, o) => figure(g, 'sam', Object.assign({ pose: 's04_sam_tea', seat: T1.sam.seat, scale: 1.5, facing: 1, table: { top: T1.table.top },
-      sphereR: T1.sphereSam, lapR: T1.sphereSam, radii: { give: T1.sphereVis } },
+      sphereR: T1.sphereSam, radii: { give: T1.sphereVis } },
       withAims(o, { give: T1.give, rest: T1.rest, lap: T1.lap, handle: T1.handle, cup: T1.cup, clear: CLEAR_TEA, steam: STEAM_TEA }))),
     // the visitor in the tea room: feet (860, 1560), scale 1.5, facing -1, the sphere r 160; the door handle (870, 1040);
     // over the table the sphere stays clear of the cup (aims.clear)
