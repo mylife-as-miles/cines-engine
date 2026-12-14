@@ -209,7 +209,22 @@ def plan(short):
         ch['lines'] = lines_for([w['text'] for w in ws], ch['max_w'])
         ch['key'] = (short, ch['f0'], ch['text'], ch['band'], ch['y'], ch['x'], tuple(map(tuple, ch['lines'])))   # tiles are cached by content
     vis = [c for c in chunks if c['band'] != 'hidden']
-    return {'short': short, 'frames': frames, 'chunks': chunks, 'visible': vis, 'words': words, 'cfg': cfg}
+    p = {'short': short, 'frames': frames, 'chunks': chunks, 'visible': vis, 'words': words, 'cfg': cfg}
+    # a segment whose states would draw past the safe box's top or bottom (descenders and their soft shadow under a low y;
+    # the overlay canvas would clip them flat) moves as a whole by the least amount that keeps every state inside, pop
+    # frames included: one shift per segment, so its line never jitters. (No state of Shorts 01-03 reaches the edge.)
+    shift = {}
+    for n in range(frames):
+        st = state(p, n)
+        if st is None: continue
+        bx = ink_box(*place(p, st)); sg = id(st[0]['words'][0]['seg']); lo, hi = shift.get(sg, (0, 0))
+        shift[sg] = (max(lo, bx[3] - SAFE['y1']), max(hi, SAFE['y0'] - bx[1]))
+    for ch in vis:
+        lo, hi = shift.get(id(ch['words'][0]['seg']), (0, 0))
+        if lo > 0 or hi > 0:
+            ch['y'] = band_y(p, ch) - lo + hi; ch['y_shift'] = hi - lo
+            ch['key'] = ch['key'][:4] + (ch['y'],) + ch['key'][5:]
+    return p
 
 
 def lines_for(texts, max_w=STYLE['max_w']):
