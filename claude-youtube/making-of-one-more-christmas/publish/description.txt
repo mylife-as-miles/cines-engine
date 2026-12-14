@@ -1,0 +1,30 @@
+Ninety seconds of new, hand-drawn-style animation, made in one early morning against a contest deadline: One More Christmas, a gingerbread man who finds out he's the centrepiece of a Christmas feast.
+Here is how it was made with Claude, step by step: the brief, the switch from 3D to 2D, twelve reference sheets, the prompts, the takes made with Seedance 2.5 4K in CapCut, the edit and the review that caught the wrong ending, and a score written in code.
+
+Osita Miles wrote the story and made every call. Claude wrote the prompts, built the tools, and did the edit, the score, the mix and the checking.
+
+0:00 One More Christmas
+0:09 The hook
+0:39 The brief
+1:07 From 3D to 2D
+1:41 Twelve reference sheets
+2:20 The prompt
+2:56 Takes in CapCut
+3:33 The edit, and the review
+4:13 A score written in code
+4:44 What we'd keep
+5:15 End card
+
+What you can copy:
+• References before footage: draw every character, place and prop first.
+• Write the locks in plain words: exactly three buttons, no fingers, mouths closed.
+• The cut times in a prompt add up to the exact length of the take.
+• Every fault you have already seen goes into the negatives, by name.
+• Fresh eyes on the picture: a reviewer who judges it without the words.
+• Music on the picture's clock: every cue pinned to a frame.
+
+What fell short: the 4K is an upscale of 1080p clips, and one officer still runs past too tall.
+
+How this video was made: animated in code (the engine, the cartoon kits and every sequence are scripts), with the film's real sheets, prompts and clips shown on screens inside it. The narration is Google Gemini text-to-speech (voice Leda). The music under the narration is written in code, in the same way as the film's score. The effects are made in code, rendered with earshot or Stable Audio, or CC0 recordings from Freesound (list in the production folder). The film's clips play with their own sound and score.
+
+One More Christmas: written and directed by Osita Miles. The picture was made with Seedance 2.5 4K in CapCut Video Studio, for the CapCut Seedance 2.5 4K "Wanted: Gingerbread" challenge.
