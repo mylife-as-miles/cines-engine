@@ -24,7 +24,8 @@ What it reads, per Short:
 
 The layer is drawn in Python and piped as raw RGBA into ffmpeg's overlay (no PNG dumps). The overlay is an 890 x 1260
 canvas placed at (60, 240), so nothing the tool draws can land outside the text-safe box x 60-950, y 240-1500, or in
-the button rail (x > 950). `check` still measures every rendered caption state against those limits.
+the button rail (x > 950). `check` still measures every rendered caption state against those limits, and `plan` moves a
+segment as a whole by the least amount that keeps all its states inside them (so the canvas never clips a drawing).
 """
 import json, math, os, re, subprocess, sys, hashlib, shutil, tempfile
 import numpy as np
