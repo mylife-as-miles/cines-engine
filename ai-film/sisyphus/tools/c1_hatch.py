@@ -106,9 +106,13 @@ def hatch_mask(cx, cy, r, d_idx, x0, y0, w, h, fixed, gray):
     def layer(angle, sp, wob, brk):
         a = np.deg2rad(angle)
         u = (xx - cx) * np.cos(a) + (yy - cy) * np.sin(a) + wob + boil
-        d = np.abs(u - sp * np.round(u / sp))
+        v = -(xx - cx) * np.sin(a) + (yy - cy) * np.cos(a)      # along the stroke
+        k = np.round(u / sp)                                    # which stroke
+        d = np.abs(u - sp * k)
         line = np.clip(0.55 + 0.5 - d, 0, 1)          # ~1.1 px stroke, 1 px anti-aliased edge
-        return line * np.clip(brk + 0.9, 0, 1)
+        # pencil breaks: dashes along each stroke, each stroke its own phase (anchored to the stone)
+        dash = np.sin(v / 23.0 + 7.31 * k) + 0.5 * np.sin(v / 9.1 + 3.17 * k) + 0.25 * brk
+        return line * np.clip((dash + 0.95) * 2.5, 0, 1)
 
     fa = np.clip((shade - 0.45) / 0.15, 0, 1)
     fb = np.clip((shade - 0.72) / 0.13, 0, 1)
@@ -116,8 +120,13 @@ def hatch_mask(cx, cy, r, d_idx, x0, y0, w, h, fixed, gray):
     inside = np.clip((r - 3) - np.sqrt(rr) * r, 0, 1.5) / 1.5
     # keep clear of the man (and the stone's own drawn marks): ink inside the circle, grown and closed
     ink = (gray < 140).astype(np.uint8)
-    inner = ink * (np.sqrt(rr) * r < r - 22)
-    man = cv2.dilate(inner, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (29, 29)))
+    inner = (ink * (np.sqrt(rr) * r < r - 22)).astype(np.uint8)
+    # only large ink shapes are the man; the stone's own small rim dashes and crater marks are hatched over
+    nlab, lab, stats, _ = cv2.connectedComponentsWithStats(inner, connectivity=8)
+    big = np.zeros(nlab, np.uint8)
+    big[1:] = (stats[1:, cv2.CC_STAT_AREA] >= 600)
+    man = big[lab]
+    man = cv2.dilate(man, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25)))
     man = cv2.morphologyEx(man, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
     clear = 1 - cv2.GaussianBlur(man.astype(np.float32), (0, 0), 4)
     return pencil * inside * np.clip(clear, 0, 1)
