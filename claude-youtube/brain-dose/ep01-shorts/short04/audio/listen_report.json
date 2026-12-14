@@ -1,0 +1,1154 @@
+{
+ "about": "tools/mix_shorts.py short04 --listen on short04/audio/short04_mix.wav",
+ "whisper": {
+  "word_errors": 0,
+  "words": 173,
+  "ops": [],
+  "heard": "Someone walks in angry. They don't say a word. So why are you angry too? In one experiment, people watched faces turn angry or happy. Those who saw angry faces felt angrier, even during a demanding memory task. That's emotional contagion. But why can the anger stay long after the person's gone? Sometimes you keep replaying what happened. That's anger rumination. Each replay can give the feeling a second life. In 2008, researchers Rebecca Ray, Frank Wilhelm, and James Gross conducted two studies in which participants recalled an experience that had recently made them angry. Some were instructed to dwell on the experience, while others were asked to reinterpret it from a different perspective. The researchers found that those who dwelled on the experience felt angrier, continued thinking about it more persistently and showed greater physiological signs of stress than those who reinterpreted it. That's cognitive reappraisal. Try asking what would this look like to someone outside the argument. You can still disagree. You just don't have to inherit their mood."
+ },
+ "effects": [
+  {
+   "sound": "cup_rattle",
+   "at": "s04.tea.bump",
+   "t": 0.0,
+   "frame": 0,
+   "attack_frame": 0,
+   "context": "a man talking calmly",
+   "unmasked_db": 15.0,
+   "p": 0.772,
+   "z": 1.09,
+   "alts": {
+    "a man talking calmly alone": 0.005,
+    "a man talking calmly and a drum hit": 0.223
+   }
+  },
+  {
+   "sound": "thunk",
+   "at": "s04.tea.give",
+   "t": 3.0833,
+   "frame": 74,
+   "attack_frame": 73,
+   "context": "a man talking calmly",
+   "unmasked_db": 15.3,
+   "p": 0.919,
+   "z": 2.84,
+   "alts": {
+    "a man talking calmly alone": 0.056,
+    "a man talking calmly and a drum hit": 0.025
+   }
+  },
+  {
+   "sound": "door_click",
+   "at": "s04.alone.door",
+   "t": 22.0,
+   "frame": 528,
+   "attack_frame": 520,
+   "context": "a man talking calmly",
+   "unmasked_db": 18.7,
+   "p": 0.311,
+   "z": 2.27,
+   "alts": {
+    "a man talking calmly alone": 0.013,
+    "a man talking calmly and a drum hit": 0.676
+   }
+  },
+  {
+   "sound": "conv_click",
+   "at": "s04.belt.stop",
+   "t": 68.0833,
+   "frame": 1634,
+   "attack_frame": 1634,
+   "context": "a man talking calmly",
+   "unmasked_db": 30.5,
+   "p": 0.863,
+   "z": 0.41,
+   "alts": {
+    "a man talking calmly alone": 0.008,
+    "a man talking calmly and a drum hit": 0.129
+   }
+  },
+  {
+   "sound": "teacup",
+   "at": "s04.payoff.clink",
+   "t": 72.25,
+   "frame": 1734,
+   "attack_frame": 1734,
+   "context": "a man talking calmly",
+   "unmasked_db": 23.6,
+   "p": 0.351,
+   "z": 2.2,
+   "alts": {
+    "a man talking calmly alone": 0.238,
+    "a man talking calmly and a drum hit": 0.41
+   }
+  }
+ ],
+ "mp4": {
+  "file": "short04/out/short04_clean.mp4",
+  "video_frames": 1793,
+  "video_s": 74.708333,
+  "audio": "aac 48000 Hz 2 ch 269 kb/s",
+  "audio_s": 74.708,
+  "picture_frames": 1793,
+  "video_md5": "MD5=3b02edbb774959f1c19cb6b56750504b",
+  "picture_md5": "MD5=3b02edbb774959f1c19cb6b56750504b",
+  "video_identical": true,
+  "integrated_lufs": -14.04,
+  "true_peak_dbtp": -2.2,
+  "ffmpeg_ebur128": {
+   "integrated_lufs": -14.0,
+   "lra_lu": 2.6,
+   "true_peak_dbtp": -2.2
+  },
+  "aac_lag_samples": {
+   "events": 4,
+   "max_abs": 0,
+   "nonzero": []
+  }
+ },
+ "timeline": "short04_clean.mp4: 0:00.00-1:14.71 (74.7 s). Loudness -14.0 LUFS integrated, true peak -2.2 dBTP, LRA 2.6 LU; loudest 1:03.50-1:06.50 (-13.0 LUFS short-term). 9 stop-down(s)/gap(s): 0:01.85 0.4 s drop, 0:03.45 0.3 s drop, 0:05.95 0.6 s drop, 0:22.35 0.5 s drop, 0:25.70 0.5 s drop. Quiet tail 1.3 s (drop). No steady beat grid (pulse clarity 0.04 < 0.15). 6 section(s): 0:00.00-0:06.56 funk music?, vocal chop | voice: voice-over narration; 0:06.56-0:20.72 inspirational corporate background music?, vocal chop, confident and cool | also: speech synthesizer, harp, pizzicato (AST) | voice: voice-over narration; 0:20.72-0:31.86 also: single-lens reflex camera, camera (AST) | voice: voice-over narration; 0:31.86-1:01.34 inspirational corporate background music, vocal chop, confident and cool | also: cello, bowed string instrument, double bass (AST) | voice: voice-over narration; 1:01.34-1:08.18 inspirational corporate background music, vocal chop, confident and cool | voice: voice-over narration; 1:08.18-1:14.71 funk music?, vocal chop | voice: voice-over narration. 514 events (6.9/s); 20 tagged (9 voice, 7 ui, 2 note, 1 foley, 1 whoosh; tags are hints). Strongest accents over a running bed: 0:06.55 +50 dB (speech (AST 0.59)), 1:10.23 +44 dB, 0:04.72 +44 dB. Sync to 45 cuts: 62% have an onset within 1 frame (chance 53%), 82% within 100 ms, median |offset| 20 ms; 20% land on a strong accent (>= 18 dB over the bed) within 1 frame (chance 11%); 2 only by a level peak (soft whoosh / swell?); 6 without a hit: 0:15.83, 0:22.50, 0:41.67, 1:08.67, 1:08.83, 1:09.00. Sync to 58 cues: 88% have an onset within 1 frame (chance 53%), 98% within 100 ms, median |offset| 15 ms; 14% land on a strong accent (>= 18 dB over the bed) within 1 frame (chance 10%); 1 met by a whoosh / riser peak.",
+ "sync": {
+  "cuts": {
+   "items": [
+    {
+     "t": 1.0,
+     "offset_ms": 4.0,
+     "status": "OK",
+     "event_t": 1.004,
+     "event_prominence_db": 3.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 1.167,
+     "offset_ms": 2.0,
+     "status": "OK",
+     "event_t": 1.169,
+     "event_prominence_db": 11.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 1.333,
+     "offset_ms": -58.0,
+     "status": "near",
+     "event_t": 1.275,
+     "event_prominence_db": 8.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 2.917,
+     "offset_ms": 33.0,
+     "status": "OK",
+     "event_t": 2.95,
+     "event_prominence_db": 43.3,
+     "event": "paper rustling",
+     "accent_offset_ms": 33.0
+    },
+    {
+     "t": 3.083,
+     "offset_ms": -5.0,
+     "status": "OK",
+     "event_t": 3.078,
+     "event_prominence_db": 4.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 6.5,
+     "offset_ms": 0.0,
+     "status": "OK",
+     "event_t": 6.5,
+     "event_prominence_db": 48.6,
+     "event": "chat message pop",
+     "accent_offset_ms": 0.0
+    },
+    {
+     "t": 6.833,
+     "offset_ms": 10.0,
+     "status": "OK",
+     "event_t": 6.843,
+     "event_prominence_db": 2.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 7.0,
+     "offset_ms": 10.0,
+     "status": "OK",
+     "event_t": 7.01,
+     "event_prominence_db": 1.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 7.167,
+     "offset_ms": 15.0,
+     "status": "OK",
+     "event_t": 7.182,
+     "event_prominence_db": 2.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 15.833,
+     "offset_ms": -102.0,
+     "status": "off",
+     "event_t": 15.731,
+     "event_prominence_db": 12.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 16.417,
+     "offset_ms": 23.0,
+     "status": "OK",
+     "event_t": 16.44,
+     "event_prominence_db": 13.9,
+     "event": "spoken word",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 16.667,
+     "offset_ms": 26.0,
+     "status": "OK",
+     "event_t": 16.693,
+     "event_prominence_db": 2.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 17.417,
+     "offset_ms": 19.0,
+     "status": "OK",
+     "event_t": 17.436,
+     "event_prominence_db": 5.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 17.75,
+     "offset_ms": 0.0,
+     "status": "OK",
+     "event_t": 17.75,
+     "event_prominence_db": 10.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 22.5,
+     "offset_ms": null,
+     "status": "no sound",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 26.417,
+     "offset_ms": -10.0,
+     "status": "OK",
+     "event_t": 26.407,
+     "event_prominence_db": 14.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 26.75,
+     "offset_ms": -11.0,
+     "status": "OK",
+     "event_t": 26.739,
+     "event_prominence_db": 19.9,
+     "accent_offset_ms": -11.0
+    },
+    {
+     "t": 26.917,
+     "offset_ms": 15.0,
+     "status": "OK",
+     "event_t": 26.932,
+     "event_prominence_db": 3.1,
+     "accent_offset_ms": -87.0
+    },
+    {
+     "t": 27.583,
+     "offset_ms": -83.0,
+     "status": "peak",
+     "event_t": 27.5,
+     "event_prominence_db": 40.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 29.333,
+     "offset_ms": 16.0,
+     "status": "OK",
+     "event_t": 29.349,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 29.5,
+     "offset_ms": -1.0,
+     "status": "OK",
+     "event_t": 29.499,
+     "event_prominence_db": 18.3,
+     "accent_offset_ms": -1.0
+    },
+    {
+     "t": 31.5,
+     "offset_ms": -17.0,
+     "status": "OK",
+     "event_t": 31.483,
+     "event_prominence_db": 5.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 36.833,
+     "offset_ms": -41.0,
+     "status": "OK",
+     "event_t": 36.792,
+     "event_prominence_db": 19.3,
+     "accent_offset_ms": -41.0
+    },
+    {
+     "t": 37.167,
+     "offset_ms": 44.0,
+     "status": "near",
+     "event_t": 37.211,
+     "event_prominence_db": 14.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 37.333,
+     "offset_ms": -3.0,
+     "status": "OK",
+     "event_t": 37.33,
+     "event_prominence_db": 43.2,
+     "event": "chat message pop",
+     "accent_offset_ms": -3.0
+    },
+    {
+     "t": 39.25,
+     "offset_ms": -31.0,
+     "status": "OK",
+     "event_t": 39.219,
+     "event_prominence_db": 4.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 41.667,
+     "offset_ms": null,
+     "status": "no sound",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 42.083,
+     "offset_ms": -58.0,
+     "status": "near",
+     "event_t": 42.025,
+     "event_prominence_db": 26.4,
+     "event": "chat message pop",
+     "accent_offset_ms": -58.0
+    },
+    {
+     "t": 42.333,
+     "offset_ms": 20.0,
+     "status": "OK",
+     "event_t": 42.353,
+     "event_prominence_db": 2.8,
+     "accent_offset_ms": -23.0
+    },
+    {
+     "t": 42.5,
+     "offset_ms": 40.0,
+     "status": "OK",
+     "event_t": 42.54,
+     "event_prominence_db": 26.3,
+     "accent_offset_ms": 40.0
+    },
+    {
+     "t": 49.833,
+     "offset_ms": -59.0,
+     "status": "near",
+     "event_t": 49.774,
+     "event_prominence_db": 8.0,
+     "event": "short vocal sound",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 60.833,
+     "offset_ms": -11.0,
+     "status": "OK",
+     "event_t": 60.822,
+     "event_prominence_db": 0.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 61.417,
+     "offset_ms": -88.0,
+     "status": "near",
+     "event_t": 61.329,
+     "event_prominence_db": 14.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 61.583,
+     "offset_ms": -87.0,
+     "status": "near",
+     "event_t": 61.496,
+     "event_prominence_db": 1.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 61.75,
+     "offset_ms": -14.0,
+     "status": "OK",
+     "event_t": 61.736,
+     "event_prominence_db": 10.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 61.917,
+     "offset_ms": 38.0,
+     "status": "OK",
+     "event_t": 61.955,
+     "event_prominence_db": 9.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 68.667,
+     "offset_ms": null,
+     "status": "no sound",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 68.833,
+     "offset_ms": null,
+     "status": "no sound",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 69.0,
+     "offset_ms": 204.0,
+     "status": "off",
+     "event_t": 69.204,
+     "event_prominence_db": 38.3,
+     "event": "breath",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 69.25,
+     "offset_ms": 9.0,
+     "status": "OK",
+     "event_t": 69.259,
+     "event_prominence_db": 32.8,
+     "accent_offset_ms": 9.0
+    },
+    {
+     "t": 71.917,
+     "offset_ms": -73.0,
+     "status": "near",
+     "event_t": 71.844,
+     "event_prominence_db": 7.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 72.083,
+     "offset_ms": 44.0,
+     "status": "near",
+     "event_t": 72.127,
+     "event_prominence_db": 9.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 72.25,
+     "offset_ms": -2.0,
+     "status": "OK",
+     "event_t": 72.248,
+     "event_prominence_db": 12.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 72.583,
+     "offset_ms": -23.0,
+     "status": "peak",
+     "event_t": 72.56,
+     "event_prominence_db": 28.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 72.833,
+     "offset_ms": -58.0,
+     "status": "near",
+     "event_t": 72.775,
+     "event_prominence_db": 2.4,
+     "accent_offset_ms": null
+    }
+   ],
+   "stats": {
+    "n": 45,
+    "hit_within_1_frame": 0.622,
+    "hit_within_100ms": 0.822,
+    "median_abs_offset_ms": 20.0,
+    "answered_by_swell": 0,
+    "answered_by_level_peak": 2,
+    "no_sound": [
+     15.833,
+     22.5,
+     41.667,
+     68.667,
+     68.833,
+     69.0
+    ],
+    "frame_ms": 41.7,
+    "chance_within_1_frame": 0.531,
+    "chance_within_100ms": 0.853,
+    "accent_min_db": 17.8,
+    "accent_within_1_frame": 0.2,
+    "accent_chance_within_1_frame": 0.112,
+    "accent_within_100ms": 0.244,
+    "accent_chance_within_100ms": 0.229
+   }
+  },
+  "cues": {
+   "items": [
+    {
+     "t": 6.917,
+     "kind": "foley",
+     "id": "s04.faces.pw:tick_1",
+     "offset_ms": 0.3,
+     "status": "OK",
+     "event_t": 6.917,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 7.0,
+     "kind": "foley",
+     "id": "s04.faces.pw:tick_2",
+     "offset_ms": 10.0,
+     "status": "OK",
+     "event_t": 7.01,
+     "event_prominence_db": 1.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 7.083,
+     "kind": "foley",
+     "id": "s04.faces.pw:tick_1",
+     "offset_ms": 8.7,
+     "status": "OK",
+     "event_t": 7.092,
+     "event_prominence_db": 7.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 7.167,
+     "kind": "foley",
+     "id": "s04.faces.pw:tick_2",
+     "offset_ms": 15.3,
+     "status": "OK",
+     "event_t": 7.182,
+     "event_prominence_db": 2.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 7.25,
+     "kind": "foley",
+     "id": "s04.faces.pw:tick_1",
+     "offset_ms": 0.0,
+     "status": "OK",
+     "event_t": 7.25,
+     "event_prominence_db": 1.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 7.333,
+     "kind": "foley",
+     "id": "s04.faces.pw:tick_2",
+     "offset_ms": -4.3,
+     "status": "OK",
+     "event_t": 7.329,
+     "event_prominence_db": 1.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 12.917,
+     "kind": "foley",
+     "id": "s04.faces.angrier:bubble",
+     "offset_ms": -11.7,
+     "status": "OK",
+     "event_t": 12.905,
+     "event_prominence_db": 14.6,
+     "accent_offset_ms": 93.3
+    },
+    {
+     "t": 23.583,
+     "kind": "foley",
+     "id": "s04.belt.click.001:conv_click",
+     "offset_ms": -253.3,
+     "status": "swell",
+     "event_t": 23.33,
+     "event_prominence_db": 42.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 23.75,
+     "kind": "foley",
+     "id": "s04.belt.click.002:conv_click",
+     "offset_ms": 15.0,
+     "status": "OK",
+     "event_t": 23.765,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 23.917,
+     "kind": "foley",
+     "id": "s04.belt.click.003:conv_click",
+     "offset_ms": 10.3,
+     "status": "OK",
+     "event_t": 23.927,
+     "event_prominence_db": 30.0,
+     "event": "fast air whoosh",
+     "accent_offset_ms": 10.3
+    },
+    {
+     "t": 24.083,
+     "kind": "foley",
+     "id": "s04.belt.click.004:conv_click",
+     "offset_ms": 10.7,
+     "status": "OK",
+     "event_t": 24.094,
+     "event_prominence_db": 21.4,
+     "event": "breath",
+     "accent_offset_ms": 10.7
+    },
+    {
+     "t": 24.25,
+     "kind": "foley",
+     "id": "s04.belt.click.005:conv_click",
+     "offset_ms": -7.0,
+     "status": "OK",
+     "event_t": 24.243,
+     "event_prominence_db": 10.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 26.417,
+     "kind": "foley",
+     "id": "s04.belt.click.006:conv_click",
+     "offset_ms": -9.7,
+     "status": "OK",
+     "event_t": 26.407,
+     "event_prominence_db": 14.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 26.583,
+     "kind": "foley",
+     "id": "s04.belt.click.007:conv_click",
+     "offset_ms": 38.7,
+     "status": "OK",
+     "event_t": 26.622,
+     "event_prominence_db": 4.5,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 26.75,
+     "kind": "foley",
+     "id": "s04.belt.click.008:conv_click",
+     "offset_ms": -11.0,
+     "status": "OK",
+     "event_t": 26.739,
+     "event_prominence_db": 19.9,
+     "accent_offset_ms": -11.0
+    },
+    {
+     "t": 26.917,
+     "kind": "foley",
+     "id": "s04.belt.click.009:conv_click",
+     "offset_ms": 15.3,
+     "status": "OK",
+     "event_t": 26.932,
+     "event_prominence_db": 3.1,
+     "accent_offset_ms": -86.7
+    },
+    {
+     "t": 27.833,
+     "kind": "foley",
+     "id": "s04.belt.click.010:conv_click",
+     "offset_ms": 15.7,
+     "status": "OK",
+     "event_t": 27.849,
+     "event_prominence_db": 2.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 27.917,
+     "kind": "foley",
+     "id": "s04.belt.click.011:conv_click",
+     "offset_ms": 0.3,
+     "status": "OK",
+     "event_t": 27.917,
+     "event_prominence_db": 8.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 28.0,
+     "kind": "foley",
+     "id": "s04.belt.click.012:conv_click",
+     "offset_ms": 15.0,
+     "status": "OK",
+     "event_t": 28.015,
+     "event_prominence_db": 8.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 28.083,
+     "kind": "foley",
+     "id": "s04.belt.click.013:conv_click",
+     "offset_ms": 15.7,
+     "status": "OK",
+     "event_t": 28.099,
+     "event_prominence_db": 10.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 28.167,
+     "kind": "foley",
+     "id": "s04.belt.click.014:conv_click",
+     "offset_ms": 21.3,
+     "status": "OK",
+     "event_t": 28.188,
+     "event_prominence_db": 20.9,
+     "event": "mouse click",
+     "accent_offset_ms": 21.3
+    },
+    {
+     "t": 28.25,
+     "kind": "foley",
+     "id": "s04.belt.click.015:conv_click",
+     "offset_ms": -62.0,
+     "status": "near",
+     "event_t": 28.188,
+     "event_prominence_db": 20.9,
+     "event": "mouse click",
+     "accent_offset_ms": -62.0
+    },
+    {
+     "t": 29.333,
+     "kind": "foley",
+     "id": "s04.belt.click.016:conv_click",
+     "offset_ms": 15.7,
+     "status": "OK",
+     "event_t": 29.349,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 29.417,
+     "kind": "foley",
+     "id": "s04.belt.click.017:conv_click",
+     "offset_ms": -32.7,
+     "status": "OK",
+     "event_t": 29.384,
+     "event_prominence_db": 10.4,
+     "accent_offset_ms": 82.3
+    },
+    {
+     "t": 29.5,
+     "kind": "foley",
+     "id": "s04.belt.click.018:conv_click",
+     "offset_ms": -1.0,
+     "status": "OK",
+     "event_t": 29.499,
+     "event_prominence_db": 18.3,
+     "accent_offset_ms": -1.0
+    },
+    {
+     "t": 29.583,
+     "kind": "foley",
+     "id": "s04.belt.click.019:conv_click",
+     "offset_ms": 72.7,
+     "status": "near",
+     "event_t": 29.656,
+     "event_prominence_db": 12.0,
+     "accent_offset_ms": -84.3
+    },
+    {
+     "t": 30.292,
+     "kind": "foley",
+     "id": "s04.belt.click.020:conv_click",
+     "offset_ms": 13.3,
+     "status": "OK",
+     "event_t": 30.305,
+     "event_prominence_db": 3.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 30.333,
+     "kind": "foley",
+     "id": "s04.belt.click.021:conv_click",
+     "offset_ms": -28.3,
+     "status": "OK",
+     "event_t": 30.305,
+     "event_prominence_db": 3.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 30.375,
+     "kind": "foley",
+     "id": "s04.belt.click.022:conv_click",
+     "offset_ms": 57.0,
+     "status": "near",
+     "event_t": 30.432,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 30.417,
+     "kind": "foley",
+     "id": "s04.belt.click.023:conv_click",
+     "offset_ms": 15.3,
+     "status": "OK",
+     "event_t": 30.432,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 30.458,
+     "kind": "foley",
+     "id": "s04.belt.click.024:conv_click",
+     "offset_ms": -26.3,
+     "status": "OK",
+     "event_t": 30.432,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 30.5,
+     "kind": "foley",
+     "id": "s04.belt.click.025:conv_click",
+     "offset_ms": 15.0,
+     "status": "OK",
+     "event_t": 30.515,
+     "event_prominence_db": 0.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 30.792,
+     "kind": "foley",
+     "id": "s04.belt.click.026:conv_click",
+     "offset_ms": -15.7,
+     "status": "OK",
+     "event_t": 30.776,
+     "event_prominence_db": 12.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 30.833,
+     "kind": "foley",
+     "id": "s04.belt.click.027:conv_click",
+     "offset_ms": 10.7,
+     "status": "OK",
+     "event_t": 30.844,
+     "event_prominence_db": 14.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 31.583,
+     "kind": "foley",
+     "id": "s04.setup.src2:tick_2",
+     "offset_ms": 0.7,
+     "status": "OK",
+     "event_t": 31.584,
+     "event_prominence_db": 17.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 52.833,
+     "kind": "foley",
+     "id": "s04.results.f1:tick_1",
+     "offset_ms": 26.7,
+     "status": "OK",
+     "event_t": 52.86,
+     "event_prominence_db": 20.6,
+     "event": "spoken word",
+     "accent_offset_ms": 26.7
+    },
+    {
+     "t": 53.75,
+     "kind": "foley",
+     "id": "s04.results.f2:tick_1",
+     "offset_ms": -18.0,
+     "status": "OK",
+     "event_t": 53.732,
+     "event_prominence_db": 19.4,
+     "accent_offset_ms": -18.0
+    },
+    {
+     "t": 57.25,
+     "kind": "foley",
+     "id": "s04.results.f3:tick_1",
+     "offset_ms": 23.0,
+     "status": "OK",
+     "event_t": 57.273,
+     "event_prominence_db": 5.5,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 61.75,
+     "kind": "foley",
+     "id": "s04.belt.click.028:conv_click",
+     "offset_ms": -14.0,
+     "status": "OK",
+     "event_t": 61.736,
+     "event_prominence_db": 10.9,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 61.917,
+     "kind": "foley",
+     "id": "s04.belt.click.029:conv_click",
+     "offset_ms": 38.3,
+     "status": "OK",
+     "event_t": 61.955,
+     "event_prominence_db": 9.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 62.083,
+     "kind": "foley",
+     "id": "s04.belt.click.030:conv_click",
+     "offset_ms": -21.3,
+     "status": "OK",
+     "event_t": 62.062,
+     "event_prominence_db": 6.3,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 62.25,
+     "kind": "foley",
+     "id": "s04.belt.click.031:conv_click",
+     "offset_ms": 15.0,
+     "status": "OK",
+     "event_t": 62.265,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 63.583,
+     "kind": "foley",
+     "id": "s04.belt.click.032:conv_click",
+     "offset_ms": 9.7,
+     "status": "OK",
+     "event_t": 63.593,
+     "event_prominence_db": 20.8,
+     "event": "spoken word",
+     "accent_offset_ms": 9.7
+    },
+    {
+     "t": 63.75,
+     "kind": "foley",
+     "id": "s04.belt.click.033:conv_click",
+     "offset_ms": 16.0,
+     "status": "OK",
+     "event_t": 63.766,
+     "event_prominence_db": 1.2,
+     "accent_offset_ms": -50.0
+    },
+    {
+     "t": 63.917,
+     "kind": "foley",
+     "id": "s04.belt.click.034:conv_click",
+     "offset_ms": -4.7,
+     "status": "OK",
+     "event_t": 63.912,
+     "event_prominence_db": 0.1,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 64.083,
+     "kind": "foley",
+     "id": "s04.belt.click.035:conv_click",
+     "offset_ms": 36.7,
+     "status": "OK",
+     "event_t": 64.12,
+     "event_prominence_db": 6.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 65.417,
+     "kind": "foley",
+     "id": "s04.belt.click.036:conv_click",
+     "offset_ms": 0.3,
+     "status": "OK",
+     "event_t": 65.417,
+     "event_prominence_db": 5.4,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 65.583,
+     "kind": "foley",
+     "id": "s04.belt.click.037:conv_click",
+     "offset_ms": -43.3,
+     "status": "near",
+     "event_t": 65.54,
+     "event_prominence_db": 26.3,
+     "event": "spoken word",
+     "accent_offset_ms": -43.3
+    },
+    {
+     "t": 65.75,
+     "kind": "foley",
+     "id": "s04.belt.click.038:conv_click",
+     "offset_ms": 15.0,
+     "status": "OK",
+     "event_t": 65.765,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 65.917,
+     "kind": "foley",
+     "id": "s04.belt.click.039:conv_click",
+     "offset_ms": 9.3,
+     "status": "OK",
+     "event_t": 65.926,
+     "event_prominence_db": 16.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 66.917,
+     "kind": "foley",
+     "id": "s04.belt.click.040:conv_click",
+     "offset_ms": -61.7,
+     "status": "near",
+     "event_t": 66.855,
+     "event_prominence_db": 18.9,
+     "accent_offset_ms": -61.7
+    },
+    {
+     "t": 67.083,
+     "kind": "foley",
+     "id": "s04.belt.click.041:conv_click",
+     "offset_ms": 21.7,
+     "status": "OK",
+     "event_t": 67.105,
+     "event_prominence_db": 7.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 67.25,
+     "kind": "foley",
+     "id": "s04.belt.click.042:conv_click",
+     "offset_ms": 26.0,
+     "status": "OK",
+     "event_t": 67.276,
+     "event_prominence_db": 2.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 67.5,
+     "kind": "foley",
+     "id": "s04.belt.click.043:conv_click",
+     "offset_ms": 51.0,
+     "status": "near",
+     "event_t": 67.551,
+     "event_prominence_db": 3.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 67.75,
+     "kind": "foley",
+     "id": "s04.belt.click.044:conv_click",
+     "offset_ms": 16.0,
+     "status": "OK",
+     "event_t": 67.766,
+     "event_prominence_db": 5.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 68.083,
+     "kind": "foley",
+     "id": "s04.belt.stop:conv_click",
+     "offset_ms": 28.7,
+     "status": "OK",
+     "event_t": 68.112,
+     "event_prominence_db": 5.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 68.083,
+     "kind": "foley",
+     "id": "s04.belt.stop:pluck_C4",
+     "offset_ms": 28.7,
+     "status": "OK",
+     "event_t": 68.112,
+     "event_prominence_db": 5.6,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 72.25,
+     "kind": "foley",
+     "id": "s04.payoff.clink:teacup",
+     "offset_ms": -2.0,
+     "status": "OK",
+     "event_t": 72.248,
+     "event_prominence_db": 12.9,
+     "accent_offset_ms": null
+    }
+   ],
+   "stats": {
+    "n": 58,
+    "hit_within_1_frame": 0.879,
+    "hit_within_100ms": 0.983,
+    "median_abs_offset_ms": 15.3,
+    "answered_by_swell": 1,
+    "answered_by_level_peak": 0,
+    "no_sound": [],
+    "frame_ms": 41.7,
+    "chance_within_1_frame": 0.532,
+    "chance_within_100ms": 0.859,
+    "accent_min_db": 17.8,
+    "accent_within_1_frame": 0.138,
+    "accent_chance_within_1_frame": 0.105,
+    "accent_within_100ms": 0.276,
+    "accent_chance_within_100ms": 0.222
+   }
+  }
+ },
+ "cuts": [
+  1.0,
+  1.167,
+  1.333,
+  2.917,
+  3.083,
+  6.5,
+  6.833,
+  7.0,
+  7.167,
+  15.833,
+  16.417,
+  16.667,
+  17.417,
+  17.75,
+  22.5,
+  26.417,
+  26.75,
+  26.917,
+  27.583,
+  29.333,
+  29.5,
+  31.5,
+  36.833,
+  37.167,
+  37.333,
+  39.25,
+  41.667,
+  42.083,
+  42.333,
+  42.5,
+  49.833,
+  60.833,
+  61.417,
+  61.583,
+  61.75,
+  61.917,
+  68.667,
+  68.833,
+  69.0,
+  69.25,
+  71.917,
+  72.083,
+  72.25,
+  72.583,
+  72.833
+ ]
+}
