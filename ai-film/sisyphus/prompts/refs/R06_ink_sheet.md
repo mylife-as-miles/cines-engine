@@ -51,4 +51,4 @@ No text, letters, numbers, signatures, seals, stamps, frames, borders, panel lin
 
 ## Take log
 
-- t1:
+- t1 (made by the author in Weave; received 14 Dec, 04:55 UTC; kept at `out/refs/R06_t1.webp`, 2000×1125): six drawings, pure black on white, the stone a flat white shape in one outline with its dent, the slope one stroke, the last drawing reduced to an arc, a line and a few strokes. Flat, not shaded: the 3D look in the media-switch test came from the video model, not from this sheet. A few light muscle and fold lines inside the man in drawings 1–3. Kept.

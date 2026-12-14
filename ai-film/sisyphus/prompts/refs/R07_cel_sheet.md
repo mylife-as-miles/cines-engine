@@ -29,4 +29,4 @@ No text, letters, numbers, signatures, frames, borders, panel lines, speech bubb
 
 ## Take log
 
-- t1:
+- t1 (made by the author in Weave; received 14 Dec, 04:55 UTC; kept at `out/refs/R07_t1.webp`, 1024×1024, square rather than 16:9): three poses in clean black line and flat colour, one hard-edged shadow tone, the stone flat clay red with its dent as one line, a flat grey ground. The stone is about his height rather than a head taller, and the slope is drawn as three stepped pieces. Fine as a model sheet. Kept.
