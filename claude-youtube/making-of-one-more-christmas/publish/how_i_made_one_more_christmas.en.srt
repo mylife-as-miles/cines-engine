@@ -1,342 +1,371 @@
 1
+00:00:00,000 --> 00:00:02,110
+♪ One More Christmas:
+the film's own score ♪
+
+2
+00:00:02,150 --> 00:00:04,510
+♪ One More Christmas:
+the film's own score ♪
+
+3
+00:00:04,550 --> 00:00:06,310
+♪ One More Christmas:
+the film's own score ♪
+
+4
+00:00:06,350 --> 00:00:08,100
+♪ One More Christmas:
+the film's own score ♪
+
+5
 00:00:09,950 --> 00:00:14,170
 Ninety seconds of new,
 hand-drawn-style animation,
 
-2
+6
 00:00:14,210 --> 00:00:17,710
 made in one early morning,
 against a deadline.
 
-3
+7
 00:00:17,750 --> 00:00:22,570
 Twelve reference sheets. Two prompts.
 Two takes of forty-five seconds,
 
-4
+8
 00:00:22,610 --> 00:00:29,250
 made with Seedance 2.5 4K in CapCut.
 And a score written in code.
 
-5
+9
 00:00:29,290 --> 00:00:31,715
 The first finished cut
 ended the wrong way.
 
-6
+10
 00:00:31,755 --> 00:00:35,555
 A reviewer caught it, with
 about twenty minutes to go.
 
-7
+11
 00:00:35,595 --> 00:00:39,345
 Here's how it was made, step by
 step, so you can make your own.
 
-8
+12
 00:00:39,708 --> 00:00:44,508
 The contest gave everyone the
 same thirty-second 3D trailer,
 
-9
+13
 00:00:44,548 --> 00:00:47,848
 and one job: show what happens next.
 
-10
+14
 00:00:47,888 --> 00:00:51,548
 Osita answered with a
 screenplay and a visual bible:
 
-11
+15
 00:00:51,588 --> 00:00:56,008
 a gingerbread man who finds out he's
 the centrepiece of a Christmas feast.
 
-12
+16
 00:00:56,048 --> 00:00:58,648
 Is he dessert, or a guest?
 
-13
+17
 00:00:58,688 --> 00:01:03,903
 The rules: made in CapCut Video Studio,
 at least thirty seconds of new footage,
 
-14
+18
 00:01:03,943 --> 00:01:07,353
 and in by one minute to
 midnight, Pacific time.
 
-15
+19
 00:01:07,428 --> 00:01:12,208
 The bible's biggest choice: when the
 trailer's snow cloud fills the screen,
 
-16
+20
 00:01:12,248 --> 00:01:15,408
 the film becomes 2D cel animation.
 
-17
+21
 00:01:15,448 --> 00:01:21,068
 It's made the way The D-Word was made:
 described in 2D words, never camera words.
 
-18
+22
 00:01:21,108 --> 00:01:25,688
 A clean brown line. Flat
 colour with one shadow tone.
 
-19
+23
 00:01:25,728 --> 00:01:28,868
 Painted backgrounds. Drawn on twos.
 
-20
+24
 00:01:28,908 --> 00:01:36,033
 Cold outside, warm inside. And one
 rule in every prompt: never pink.
 
-21
+25
 00:01:36,073 --> 00:01:40,663
 Klaus, The Snowman and Wolfwalkers
 lend their grammar, never their look.
 
-22
+26
 00:01:41,028 --> 00:01:44,368
 Before any footage:
 twelve reference sheets.
 
-23
+27
 00:01:44,408 --> 00:01:48,088
 Four characters, four places, four props.
 
-24
+28
 00:01:48,128 --> 00:01:52,768
 Each one made on GPT Image
 2.6, at two credits a sheet.
 
-25
+29
 00:01:52,808 --> 00:01:55,268
 Twenty-four credits for all twelve.
 
-26
+30
 00:01:55,308 --> 00:01:57,928
 The line-up came back
 with everyone too big:
 
-27
+31
 00:01:57,968 --> 00:02:02,608
 the officer's cap at nought point eight
 seven of his height, not three quarters.
 
-28
+32
 00:02:02,648 --> 00:02:04,788
 So instead of paying for a retake,
 
-29
+33
 00:02:04,828 --> 00:02:08,768
 the figures were cut out and
 pasted back to size. Free.
 
-30
+34
 00:02:08,808 --> 00:02:14,428
 The hall came back with four steps, not
 five. So the prompts stopped counting steps.
 
-31
+35
 00:02:14,468 --> 00:02:19,898
 Then Osita called it: no more image
 generations. Every fix after that was by hand.
 
-32
+36
 00:02:20,278 --> 00:02:24,538
 Each beat gets one prompt, written
 like a director's shot sheet.
 
-33
-00:02:24,578 --> 00:02:30,138
-Fifteen sections, always in the same
-order, ending with every cut and its time.
+37
+00:02:24,578 --> 00:02:28,038
+Fifteen sections, always
+in the same order.
 
-34
-00:02:30,178 --> 00:02:36,818
+38
+00:02:28,078 --> 00:02:34,658
 The locks are blunt. Exactly three buttons.
 No fingers. No toes. Mouths stay closed.
 
-35
-00:02:36,858 --> 00:02:41,358
+39
+00:02:34,698 --> 00:02:39,258
 Nine sheets go in as numbered images,
 and one line says how to use them:
 
-36
-00:02:41,398 --> 00:02:44,903
+40
+00:02:39,298 --> 00:02:42,543
 take the designs and the
 places, never the layout.
 
-37
-00:02:44,943 --> 00:02:48,583
+41
+00:02:42,583 --> 00:02:46,463
 The cut times have to add up to
 the exact length of the take.
 
-38
-00:02:48,623 --> 00:02:51,403
+42
+00:02:46,503 --> 00:02:49,283
 And every fault already seen
 goes into the negatives,
 
-39
-00:02:51,443 --> 00:02:55,633
-by name: the scowl, the
-pink wash, a fourth button.
+43
+00:02:49,323 --> 00:02:52,533
+by name: the scowl, the pink wash.
 
-40
-00:02:56,008 --> 00:03:03,628
+44
+00:02:52,910 --> 00:03:00,530
 Who pressed the button? Osita did, in
 CapCut Video Studio, with Seedance 2.5 4K.
 
-41
-00:03:03,668 --> 00:03:05,968
+45
+00:03:00,570 --> 00:03:02,870
 The plan changed three times in an hour,
 
-42
-00:03:06,008 --> 00:03:11,068
+46
+00:03:02,910 --> 00:03:07,970
 and came back to CapCut, because
 the rules say made in CapCut.
 
-43
-00:03:11,108 --> 00:03:15,968
+47
+00:03:08,010 --> 00:03:12,870
 Then Claude made a mistake. Osita
 wanted forty-five seconds a beat.
 
-44
-00:03:16,008 --> 00:03:18,968
+48
+00:03:12,910 --> 00:03:15,870
 Claude split it into
 twenty-six and nineteen.
 
-45
-00:03:19,008 --> 00:03:22,888
+49
+00:03:15,910 --> 00:03:19,790
 Osita's answer: follow my
 forty-five second line.
 
-46
-00:03:22,928 --> 00:03:27,788
+50
+00:03:19,830 --> 00:03:24,690
 So each beat became forty-five
 seconds. The author's numbers are law.
 
-47
-00:03:27,828 --> 00:03:30,168
+51
+00:03:24,730 --> 00:03:27,070
 Each beat came back as two clips,
 
-48
-00:03:30,208 --> 00:03:33,338
+52
+00:03:27,110 --> 00:03:30,240
 joining almost exactly where
 the prompt planned a cut.
 
-49
-00:03:33,708 --> 00:03:38,168
+53
+00:03:30,610 --> 00:03:35,070
 Join the clips. Pull the police
 glow back from pink to red.
 
-50
-00:03:38,208 --> 00:03:41,608
+54
+00:03:35,110 --> 00:03:38,510
 Then three agents at once:
 one for the picture,
 
-51
-00:03:41,648 --> 00:03:45,268
+55
+00:03:38,550 --> 00:03:42,170
 one for the sound, one for the entry text.
 
-52
-00:03:45,308 --> 00:03:49,108
+56
+00:03:42,210 --> 00:03:46,010
 The picture reviewer judged it on
 the picture alone, and failed it.
 
-53
-00:03:49,148 --> 00:03:53,168
+57
+00:03:46,050 --> 00:03:50,070
 In the last second, he turns his
 back and walks toward the gate.
 
-54
-00:03:53,208 --> 00:03:56,723
+58
+00:03:50,110 --> 00:03:53,625
 That reads as escape: the
 opposite of the story.
 
-55
-00:03:56,763 --> 00:04:02,723
+59
+00:03:53,665 --> 00:03:59,625
 So the cut holds on the frame where he faces
 us, and the officer points to the hall.
 
-56
-00:04:02,763 --> 00:04:05,023
+60
+00:03:59,665 --> 00:04:01,925
 Push in on the bakery and the gate.
 
-57
-00:04:05,063 --> 00:04:09,523
+61
+00:04:01,965 --> 00:04:06,425
 Give the platter one more second.
 Bring the sound up to target.
 
-58
-00:04:09,563 --> 00:04:13,433
+62
+00:04:06,465 --> 00:04:10,335
 From the clips arriving to the fixed
 cut: eight and a half minutes.
 
-59
-00:04:13,808 --> 00:04:17,508
+63
+00:04:10,710 --> 00:04:14,450
 The music is written
 in Python, every note.
 
-60
-00:04:17,548 --> 00:04:21,888
+64
+00:04:14,490 --> 00:04:18,810
 A celesta theme for him, in F major.
 Plucked strings for the chase,
 
-61
-00:04:21,928 --> 00:04:26,748
+65
+00:04:18,850 --> 00:04:23,630
 in D minor. A soft bed
 of strings underneath.
 
-62
-00:04:26,788 --> 00:04:32,438
+66
+00:04:23,670 --> 00:04:28,960
 Every cue is pinned to the picture. The
 chase stops dead when the gift falls.
 
-63
-00:04:34,458 --> 00:04:38,988
+67
+00:04:29,190 --> 00:04:30,790
+♪ One More Christmas:
+the film's own score ♪
+
+68
+00:04:30,890 --> 00:04:36,170
 Later, the music goes silent, so
 the chair's scrape lands alone.
 
-64
-00:04:39,028 --> 00:04:44,298
+69
+00:04:36,210 --> 00:04:41,200
 The theme comes back when he gives the gift
 away, and swells when he takes his seat.
 
-65
-00:04:44,368 --> 00:04:49,668
+70
+00:04:41,270 --> 00:04:46,570
 What we'd keep: references before
 footage. Locks in plain words.
 
-66
-00:04:49,708 --> 00:04:53,988
+71
+00:04:46,610 --> 00:04:50,890
 Fresh eyes on the picture.
 Music on the picture's clock.
 
-67
-00:04:54,028 --> 00:04:58,908
+72
+00:04:50,930 --> 00:04:55,810
 What fell short: the 4K is
 an upscale of 1080p clips,
 
-68
-00:04:58,948 --> 00:05:02,188
+73
+00:04:55,850 --> 00:04:59,090
 and one officer still runs past too tall.
 
-69
-00:05:02,228 --> 00:05:06,138
+74
+00:04:59,130 --> 00:05:03,040
 The last commit landed twelve
 minutes before the deadline.
 
-70
-00:05:06,178 --> 00:05:10,988
+75
+00:05:03,080 --> 00:05:07,621
 He was wanted as a cookie.
 He was welcomed as a guest.
 
-71
-00:05:15,788 --> 00:05:19,538
+76
+00:05:07,661 --> 00:05:12,590
+♪ One More Christmas:
+the film's own score ♪
+
+77
+00:05:12,690 --> 00:05:16,440
 One More Christmas. A film by Osita Miles.
 
