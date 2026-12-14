@@ -1,0 +1,100 @@
+BRAIN DOSE                                                                                                                                                                    STANDALONE / SHORT 04
+
+
+
+SHORT 04 / EMOTIONAL CONTAGION
+
+
+Why Anger Is Contagious
+83 s target • 171 spoken words • 9:16 vertical • Sam + visitor + research participants
+
+ TIMECODE            VOICEOVER NARRATION                                                            ANIMATION / VISUAL DIRECTION
+
+ 00:00–00:07         Someone walks in angry. They don't say a word. So why are you                  COLD OPEN / LOOP 1. A large terracotta sphere enters frame one, jostling Sam’s tea. The
+                     angry too?                                                                     visitor deposits it in his arms without speaking. Sam’s posture changes. Cup rattle, dry
+                                                                                                    thud; no intro.
+
+ 00:07–00:18         In one experiment, people watched faces turn angry or happy.                   EVIDENCE [1]. Match the sphere to a face on a cream research canvas. Show neutral
+                     Those who saw angry faces felt angrier, even during a demanding                faces changing to angry or happy while a participant remembers a password. Display
+                     memory task.                                                                   source [1].
+
+ 00:18–00:25         That's emotional contagion. But why can the anger stay long after              REVEAL / LOOP 2. People pass spheres through a city. Label EMOTIONAL CONTAGION.
+                     the person's gone?                                                             Return to Sam alone, still holding the sphere. Door click.
+
+ 00:25–00:33         Sometimes, you keep replaying what happened. That's anger                      REPLAY MACHINE. The original handoff repeats on a conveyor; every pass produces
+                     rumination. Each replay can give the feeling a second life.                    another sphere. Label ANGER RUMINATION. Accelerating mechanical clicks.
+
+ 00:33–00:45         In 2008, researchers Rebecca Ray, Frank Wilhelm and James                      EVIDENCE [2] / SETUP. Show three researcher names, 2008 and the source card. On a
+                     Gross conducted two studies in which participants recalled an                  cream canvas, a participant recalls an anger-provoking incident. A memory frame opens
+                     experience that had recently made them angry.                                  into two paths.
+
+ 00:45–00:54         Some were instructed to dwell on the experience, while others                  EVIDENCE [2] / CONDITIONS. Split vertically: RUMINATION and REAPPRAISAL. Both
+                     were asked to reinterpret it from a different perspective.                     show the same recalled event; one repeats it, the other reframes it. No fabricated sample
+                                                                                                    sizes.
+
+ 00:54–01:08         The researchers found that those who dwelled on the experience                 EVIDENCE [2] / RESULTS. Reveal three qualitative findings: more anger, more persistent
+                     felt angrier, continued thinking about it more persistently, and               thinking, greater sympathetic nervous system activation in the rumination condition. No
+                     showed greater physiological signs of stress than those who                    invented numbers. Keep source card visible.
+                     reinterpreted it.
+
+ 01:08–01:16         That's cognitive reappraisal. Try asking: what would this look like            REFRAME / LOOP 3. Sam steps off the conveyor and observes the same incident from
+                     to someone outside the argument?                                               the side. Label COGNITIVE REAPPRAISAL. Spheres stop multiplying. Brief active hold.
+
+ 01:16–01:23         You can still disagree. You just don't have to inherit their mood.             PAYOFF. Match cut to the opening tea shot. Sam sets the sphere on the table. Quiet cup
+                                                                                                    clink. Hard cut; no celebration or spoken CTA.
+
+DIRECTION / SOUND
+Calm, conversational baritone; 150–155 WPM on explanatory beats, with brief active pauses. Use a dry thud, conveyor rhythm and final cup clink. Timecodes are provisional until the voice track is
+recorded.
+
+SHORT 04 / EXPANDED RESEARCH REVISION / PRODUCTION SCRIPT                                                                                                                                            01 / 02
+BRAIN DOSE                                                                                                                                                  STANDALONE / SHORT 04
+
+
+
+RECORDING / EVIDENCE
+
+
+Narration and production handoff
+Approved narration preserved verbatim • Research names spoken in the second study
+
+                                                                                    CURIOSITY LOOPS
+  CLEAN VOICEOVER / RECORD IN ORDER
+                                                                                    00:00–00:25 Why did I catch anger without a word?
+  Someone walks in angry.                                                           00:25–01:08 Why does it persist? Rumination and the 2008 studies.
+  They don't say a word.                                                            01:08–01:23 How can I respond? Reappraisal and the opening-shot callback.
+  So why are you angry too?                                                         VISUAL CONTINUITY
+  In one experiment, people watched faces turn angry or happy. Those                Flat editorial Pop: forest #23432F, ochre #D8A84E, paper #FAF6EC; muted terracotta
+  who saw angry faces felt angrier, even during a demanding memory                  #C4553D for anger. Preserve Sam’s proportions, 2.75 px ink lines at 1080p, on-twos
+  task.                                                                             character timing and selective holds. Re-stage for 1080 × 1920.
+
+  That's emotional contagion.                                                       RESEARCH NOTES / OPTIONAL GRAPHIC
+
+  But why can the anger stay long after the person's gone?                          [1] The published study reports mean anger/irritation scores of 2.53 vs 2.05 after angry vs
+                                                                                    happy faces (1–7 scale). Show full scale and label as group means; no invented changes over
+  Sometimes, you keep replaying what happened. That's anger                         time.
+  rumination. Each replay can give the feeling a second life.                       [2] The precise physiological finding was greater sympathetic nervous system activation with
+  In 2008, researchers Rebecca Ray, Frank Wilhelm and James Gross                   rumination; “signs of stress” is the script’s accessible wording. “That’s cognitive reappraisal”
+  conducted two studies in which participants recalled an experience                refers to reinterpretation.
+  that had recently made them angry.                                                PRIMARY REFERENCES / ON-SCREEN SOURCE CARDS
+  Some were instructed to dwell on the experience, while others were                [1] Kelly, J. R., Iannone, N. E., & McCarty, M. K. (2016). Emotional contagion of anger is
+  asked to reinterpret it from a different perspective.                             automatic: An evolutionary explanation. British Journal of Social Psychology, 55(1), 182–191.
+  The researchers found that those who dwelled on the experience                    doi:10.1111/bjso.12134
+  felt angrier, continued thinking about it more persistently, and
+                                                                                    [2] Ray, R. D., Wilhelm, F. H., & Gross, J. J. (2008). All in the mind’s eye? Anger rumination
+  showed greater physiological signs of stress than those who
+                                                                                    and reappraisal. Journal of Personality and Social Psychology, 94(1), 133–145.
+  reinterpreted it.
+                                                                                    doi:10.1037/0022-3514.94.1.133
+  That's cognitive reappraisal.
+                                                                                    EVIDENCE GUARDRAILS
+  Try asking: what would this look like to someone outside the
+                                                                                    The sphere and conveyor are fictional metaphors. The observer-perspective question is a
+  argument?                                                                         research-inspired suggestion, not a guaranteed intervention. Reappraisal does not require
+  You can still disagree.                                                           excusing mistreatment. Both published abstracts and the first study’s results were checked.
+  You just don't have to inherit their mood.
+
+
+
+SHORT 04 / CLEAN NARRATION & RESEARCH / EXPANDED RESEARCH REVISION                                                                                                             02 / 02
+
