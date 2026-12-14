@@ -13,6 +13,11 @@ colour, no grey wash), so the ink pass is not applied.
 
 The 0:59 join, ink to live, stays a hard cut on the impact, as the bible has it.
 
+L2 came back about a stop brighter than L1 (median grey 70-84 against 35-55)
+with a lighter, pinker stone, so it is graded toward L1's low-key look: a
+gamma of 1.25 on each channel (midtones down, highlights kept) and colour at
+0.88 around the grey. Nothing else is graded.
+
   python3 tools/assemble.py --l1 out/fix/L1_t1_fix.mp4 --c1 out/intake/take_0543.mp4 \
       [--l2 L2.mp4] --title out/title/S14_title.mp4 --out out/cut/picture.mp4
 
@@ -70,6 +75,17 @@ def push(frame, k):
     return np.asarray(im)
 
 
+L2_GAMMA, L2_SAT = 1.25, 0.88
+_LUT = (255.0 * (np.arange(256) / 255.0) ** L2_GAMMA).astype(np.float32)
+
+
+def grade_l2(frame):
+    x = _LUT[frame]
+    g = x.mean(2, keepdims=True)
+    y = g + (x - g) * L2_SAT
+    return np.clip(y + 0.5, 0, 255).astype(np.uint8)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--l1', required=True)
@@ -92,6 +108,8 @@ def main():
             if name == 'L1' and i >= n_l1 - PUSH_FRAMES:
                 u = (i - (n_l1 - PUSH_FRAMES)) / (PUSH_FRAMES - 1)
                 fr = push(fr, smootherstep(u))
+            if name == 'L2':
+                fr = grade_l2(fr)
             enc.stdin.write(np.ascontiguousarray(fr).tobytes())
             t += 1
     enc.stdin.close()

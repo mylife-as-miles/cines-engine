@@ -215,12 +215,12 @@ def build(c1, l2, title, end):
     cue(fx, 'dust_settle_s81', l2 + 1.5, -40, fo=0.8)
     cue(fx, 'dust_settle_s82', l2 + 3.2, -42, fo=0.8)
     cue(br, 'breath_exhale_s131', l2 + 7.0, -34, fo=0.6)                            # one small breath out
-    cue(fx, 'footsteps_bare_s92', l2 + 11.0, -40, sync=0.34, b=3.9, fo=0.4, lp=4000)    # distant, unhurried
+    cue(fx, 'footsteps_bare_s92', l2 + 11.0, -47, sync=0.34, b=3.9, fo=0.4, lp=2500)    # distant, unhurried
     cue(br, 'breath_exhale_s132', l2 + 15.3, -32, fo=0.8)                           # the long exhale at his palm
-    cue(fx, 'footsteps_bare_s91', l2 + 17.0, -40, sync=2.6, a=2.2, b=5.2, fo=0.5, lp=4000)
-    cue(fx, 'footsteps_bare_s92', l2 + 19.2, -38, sync=0.34, b=2.6, fo=0.3)
-    cue(fx, 'grit_foot_s31', l2 + 21.6, -34)                                        # the last two steps, close
-    cue(fx, 'grit_foot_s32', l2 + 22.2, -34)
+    cue(fx, 'footsteps_bare_s91', l2 + 17.0, -47, sync=2.6, a=2.2, b=5.2, fo=0.5, lp=2500)
+    cue(fx, 'footsteps_bare_s92', l2 + 19.2, -43, sync=0.34, b=2.6, fo=0.3, lp=5000)
+    cue(fx, 'grit_foot_s31', l2 + 21.6, -38)                                        # the last two steps, close
+    cue(fx, 'grit_foot_s32', l2 + 22.2, -44)
     cue(fx, 'wool_rustle_s102', l2 + 22.5, -36)
     cue(fx, 'palm_on_stone_s22', l2 + 24.3, -33)
     cue(fx, 'grit_foot_s32', l2 + 25.8, -38)

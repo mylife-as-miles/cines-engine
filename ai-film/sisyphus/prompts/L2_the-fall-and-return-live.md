@@ -184,3 +184,9 @@ Use hard cuts only between shots, no morphing or dissolves. Keep the man, the st
 ## Take log
 
 - t1:
+
+## Take log
+
+- t1 (made by the author in Weave, HappyWan reference-to-video; received 14 Dec, 06:14 UTC; `out/intake/L2_t1.mp4`): 1920×1080, 24 fps, 697 frames, 29.04 s, sound on (guide only). Cuts at 5.0, 11.0, 19.0 and 24.0 s, as asked. **Kept.**
+  - 09: the stone already rolling down to the left in dust from the first frame (no visible strike), the man small at the top of the slope; 10 the stillness and the turn of the head; 11 the extreme wide, the walk down, the pause at his palm; 12 the stone at the foot, he comes to it and turns his back; 13 hands flat on the stone (both hands checked at full size), the lean.
+  - Graded in the assembly: it came back about a stop brighter than L1 with a lighter, pinker stone; gamma 1.25 and colour 0.88 bring it to L1's low-key look.
