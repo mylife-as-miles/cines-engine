@@ -47,6 +47,9 @@
     const k = seg(t, t0, t0 + (o.rise ? 0.4 : 0.32)); if (k <= 0) return null; const s = o.rise ? 1 : MKC.pop(k);
     g.save(); g.globalAlpha *= clamp(k * (o.rise ? 2 : 3), 0, 1); g.translate(x, y + (o.rise ? (1 - FILM.ease.outCubic(k)) * (y > 700 ? -26 : 26) : 0)); g.scale(s, s); const r = MK.chip(g, text, 0, 0, o); g.restore(); return r;
   }
+  // the header over both shortfall shots: "What fell short" (t0 < 0: already there, no pop)
+  const AMBER = '#C9761F';
+  function shortHead(g, t, t0) { if (t0 < 0) MK.chip(g, 'WHAT FELL SHORT', 410, 118, { px: 56, color: AMBER }); else popChip(g, t, t0, 'WHAT FELL SHORT', 410, 118, { px: 56, color: AMBER }); }
   function popText(g, t, t0, text, x, y, o) {
     const k = seg(t, t0, t0 + 0.3); if (k <= 0) return; g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); g.translate(0, (1 - FILM.ease.outCubic(k)) * 24);
     MKC.text(g, text, x, y, o); g.restore();
@@ -85,7 +88,8 @@
           MKC.bg(c, COOL); const g = c.g, t = c.t;
           // the same picture, only bigger: a lanczos upscale adds no detail (and the frame is drawn without blur, so it is not shown worse than it is)
           MKC.still(g, 'omc_bakery', 850, 170, 960, 540, { frame: 'photo' });
-          popChip(g, t, T.k4, '4K', 1330, 778, { px: 60, color: TEAL });
+          shortHead(g, t, T.short);
+          popChip(g, t, T.k4, '4K', 1330, 778, { px: 60, color: AMBER });   // amber: a shortfall, not a win
           popText(g, t, T.k4 + 0.15, '3840 × 2160', 1330, 868, { px: 48, weight: 800, color: GREY, align: 'center' });
           const sk = seg(t, T.upscale - 0.1, T.upscale + 0.25);
           if (sk > 0) MKC.still(g, 'omc_bakery', 110, 328, 400, 225, { frame: 'photo', k: sk });
@@ -109,6 +113,7 @@
           MKC.ring(g, sx, sy, 52, 88, seg(t, T.still, T.still + 0.4), { color: '#5BAE6A', lw: 8 });
           popChip(g, t, T.still, 'THE SHEET', SH[0] + SH[2] / 2, SH[1] + SH[3] + 60, { px: 52, color: DARK, rise: true });
           popChip(g, t, T.tall, 'TOO TALL', 1560, 890, { px: 64, color: RED });
+          shortHead(g, t, -1);
           MKC.hero(c, { x: 640, y: 1012, s: 0.42, face: 1, mood: t > T.tall ? 'oops' : 'keen', look: [1, -0.4], turn: 0.3 });
         } },
       { at: T.commit, name: 'the clock: the last commit at 07:46:43, twelve minutes swept red to the 07:59 deadline', in: { type: 'cut' },

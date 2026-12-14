@@ -15,13 +15,15 @@
   const { W } = FILM.from(FILM.W('Join the clips'));
   const { seg, lerp } = FILM;
   const T = { open: W('Join the clips'), clips: W('clips'), pull: W('Pull the police'), police: W('police'), glow: W('glow'), pink: W('pink'), red: W('red'),
-    three: W('Then three agents'), picture: W('one for the picture'), sound: W('one for the sound'),
-    entry: W('one for the entry text'), judged: W('The picture reviewer'), failed: W('failed it'),
+    three: W('Then three agents'), judged: W('The picture reviewer'), failed: W('failed it'),
     last: W('In the last second'), turns: W('turns'), walks: W('walks'), escape: W('escape'), opposite: W('opposite'),
     so: W('So the cut holds'), holds: W('holds'), frame: W('the frame'), faces: W('faces us'), points: W('points'), hall: W('hall'),
     push: W('Push in'), bakery: W('bakery'), give: W('Give the platter'), onemore: W('one more second'), bring: W('Bring the sound'), target: W('target'),
     from: W('From the clips'), arriving: W('arriving'), fixed: W('fixed cut'), eight: W('eight and a half') };
   T.gate1 = W('gate', { after: T.last }); T.gate2 = W('the gate', { after: T.push });
+  // the three cards land on their nouns ("one for the picture, one for the sound, one for the entry text"), not on "one for"
+  T.picture = W('picture', { after: T.three }); T.sound = W('sound', { after: T.picture }); T.entry = W('entry', { after: T.sound });
+  T.judgedW = W('judged', { after: T.judged }); T.alone = W('alone', { after: T.judged });
   const INK = '#1c1c1c', TEAL = '#3A8594', ORANGE = '#EC9547', RED = '#D9443B', DARK = '#2B2F36', YEL = '#FFD04A', BG = '#D3E5E2';
   const fade = (g, a, fn) => { if (a <= 0) return; g.save(); g.globalAlpha *= Math.min(1, a); fn(); g.restore(); };
   const MON = [110, 250, 1040, 585];
@@ -115,12 +117,21 @@
           const t = c.t, g = c.g;
           MKB.bg(c, BG);
           MKC.clip(c, { bezel: 'monitor', stand: true, label: 'THE FIRST CUT' });
+          // "The picture reviewer judged the picture alone": Picture steps forward, the other two dim, a scan line reads the cut
+          const fk = seg(t, T.judged, T.judged + 0.4, 'outCubic');
           REV.forEach(([role, at], i) => {
             const k = seg(t, at, at + 0.4); if (k <= 0) return; const e = 1 - Math.pow(1 - k, 3);
-            g.save(); g.globalAlpha *= Math.min(1, k * 2.5); g.translate((1 - e) * 420, 0);
+            g.save(); g.globalAlpha *= Math.min(1, k * 2.5) * (i ? 1 - 0.6 * fk : 1); g.translate((1 - e) * 420, 0);
+            if (!i && fk > 0) { const sc = 1 + 0.12 * fk; g.translate(RX, RY[0]); g.scale(sc, sc); g.translate(-RX, -RY[0]); }
             MK.reviewer(g, 'r' + i, RX, RY[i], 0.82, { role, px: 48 });
             g.restore();
           });
+          const sk = seg(t, T.judgedW, T.failed), sx = MON[0] + MON[2] * FILM.ease.inOutCubic(sk);
+          if (sk > 0 && sk < 1) fade(g, Math.min(1, sk * 8, (1 - sk) * 8), () => {
+            g.fillStyle = 'rgba(255,208,74,0.18)'; g.fillRect(MON[0], MON[1], sx - MON[0], MON[3]);
+            MK.line(g, sx, MON[1], sx, MON[1] + MON[3], 14, INK); MK.line(g, sx, MON[1], sx, MON[1] + MON[3], 7, YEL);
+          });
+          chipIn(g, 'PICTURE ALONE · NO SOUND', MON[0] + MON[2] / 2 + 60, 150, t, T.alone, { color: DARK, px: 52 });
           stamp(g, 'FAIL', RX, RY[0] - 6, seg(t, T.failed, T.failed + 0.22), RED);
         } },
       { at: T.last, name: 'the old ending plays (the first cut, 42.4–45.1 s): he turns his back and walks to the gate; then the held last frame, the way he goes, ESCAPE',
@@ -200,7 +211,7 @@
             g.save(); MK.rr(g, mx, my, mw, mh, 12); g.clip(); g.fillStyle = '#6CC08B'; g.fillRect(mx, my, lu(v) - mx, mh); g.restore();
             [-20, -18, -16, -14].forEach(s => { const sx = lu(s); MK.line(g, sx, my + mh, sx, my + mh + 18, 4, '#C9CED6'); MKC.text(g, String(s).replace('-', '−'), sx, my + mh + 60, { px: 48, weight: 800, color: '#C9CED6', align: 'center' }); });
             g.save(); g.setLineDash([14, 10]); MK.line(g, lu(-16), my - 40, lu(-16), my + mh + 8, 7, YEL); g.restore();
-            if (t >= T.target) fade(g, seg(t, T.target, T.target + 0.3), () => MKC.text(g, 'target', lu(-16), my - 70, { px: 48, weight: 900, color: YEL, align: 'center' }));
+            if (t >= T.target) fade(g, seg(t, T.target, T.target + 0.3), () => MKC.text(g, 'TARGET', lu(-16), my - 74, { px: 56, weight: 900, color: YEL, align: 'center', outline: true }));
             MKC.text(g, v.toFixed(1).replace('-', '−') + ' LUFS', x + w / 2, y + h - 70, { px: 72, mono: true, weight: 800, color: '#FFC861', align: 'center' });
             g.restore();
           });

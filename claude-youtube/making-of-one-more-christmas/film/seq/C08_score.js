@@ -153,6 +153,9 @@
           if (d > 0) { dashed(g, X(30), 230, 230 + 560 * d, RED, 1); popChip(g, t, T.stops + 0.1, '30 s', X(30), 840, { px: 52, color: RED }); }
           const gk = seg(t, T.gift, T.gift + 0.4);
           if (gk > 0) { MKC.ring(g, X(29.33), 158, 92, 62, gk, { color: RED, lw: 8 }); popChip(g, t, T.gift, 'THE GIFT', X(30), 945, { px: 52, color: DARK }); }
+          // you, under the lanes: keen through the chase, a start when it stops dead, then still for the gift
+          MKC.hero(c, { x: 1690, y: 1064, s: 0.38, face: -1, mood: t < T.stops ? 'keen' : t < T.stops + 0.9 ? 'oops' : 'sober', look: [-1, -0.45], turn: 0.3,
+            nod: FILM.nod(t, [T.gift + 0.2]) * 0.4 });
         } },
       { at: T.p4, name: 'SILENCE 1: the film on the monitor, its own sound: the chase stops dead and the gift falls; the lanes\' playhead in step', in: { type: 'cut' },
         clips: [{ name: 'omc_full', rect: MON, srcIn: P0 - (T.q0 - T.p4), to: T.q0 - T.p4, audio: false, poster: 'd_gift_a' },
@@ -192,6 +195,9 @@
           const k = seg(t, T.scrape, T.scrape + 0.35, 'outCubic');
           if (k > 0) { dashed(g, X(17.083), 470, 470 + 510 * k, RED, 1, 5); MKC.ring(g, X(17.2), 895, 62, 84, seg(t, T.scrape + 0.15, T.scrape + 0.6), { color: RED, lw: 8 }); }
           popChip(g, t, T.scrape, 'SCRAPE', X(17.083), 430, { px: 52, color: RED });
+          // you, on the music lane: a finger up for the silence, a smile when the scrape lands alone
+          const hush = t >= T.silent && t < T.scrape + 0.3;
+          MKC.hero(c, { x: 1660, y: 598, s: 0.42, face: -1, pose: hush ? 'finger_up' : 'stand', mood: hush ? 'sober' : t < T.silent ? 'keen' : 'smile', look: [-1, 0.25], turn: 0.3 });
         } },
       { at: T.back, name: 'the theme across the whole film: back when he gives the gift away, the swell when he takes his seat', in: { type: 'cut' },
         push: { from: 1.0, to: 1.015, x: 960, y: 540 },
@@ -213,6 +219,9 @@
           const gk = seg(t, T.gives, T.gives + 0.35), sk = seg(t, T.seat, T.seat + 0.35);
           if (gk > 0) { dashed(g, X(35.5), 520, 520 + (LY - 530) * gk, DARK, 0.6, 4); MKC.still(g, 'd_giveback', X(35.5) - 300, 150, 600, 338, { frame: 'photo', k: gk }); }
           if (sk > 0) { dashed(g, X(SWELL), 520, 520 + (LY - 530) * sk, DARK, 0.6, 4); MKC.still(g, 'd_seated', 1210, 150, 600, 338, { frame: 'photo', k: sk }); }
+          // you, on the theme's label: pleased when it comes back, a hand to the chest on the swell
+          const sw2 = t >= T.swells;
+          MKC.hero(c, { x: 250, y: 706, s: 0.42, face: 1, pose: sw2 ? 'hand_chest' : 'stand', mood: t < T.comes ? 'keen' : 'smile', look: [1, -0.2], turn: 0.3 });
         } },
     ],
   });

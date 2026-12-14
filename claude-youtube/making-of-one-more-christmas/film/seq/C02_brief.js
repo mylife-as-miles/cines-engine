@@ -81,22 +81,33 @@
     g.beginPath(); g.arc(0, -h / 2 - 2, 14, 0, 7); MK.fs(g, o.pin || '#D14A44', 3.4);
     g.restore();
   }
-  // the logline (the bible, p. 2): the heading and its first sentence, uncovered word by word with the voice
-  const LL = { sx: 100, sy: 388, sw: 1175, sh: 100, x: 200, y: 476, w: 1520 };
-  LL.s = LL.w / LL.sw; LL.h = LL.sh * LL.s;
-  const REVEAL = [[T.a, 221], [T.ginger, 380], [T.man, 446], [T.who, 580], [T.hes, 649], [T.the, 809], [T.centre, 974], [T.of, 1010], [T.a2, 1032], [T.christmas, 1174], [T.feast, 1262]];
-  const revealX = t => { let x = LL.sx; for (const [at, to] of REVEAL) { if (t < at) break; const prev = x; x = lerp(prev, to, FILM.ease.outCubic(seg(t, at, at + 0.16))); } return x; };
+  // the logline (the bible, p. 2), set as live text at 58 px (the page's own type came out at 41 px), uncovered word by word with
+  // the voice; the voice paraphrases it, so each spoken word uncovers the words of the line it stands for
+  const LL = { x: 150, y: 448, w: 1620, h: 250, tx: 205, px: 58, lines: [578, 656] };
+  const LLFONT = "700 58px 'Nunito', 'Inter', 'DejaVu Sans', sans-serif";
+  const LLW = [[['A', 'living'], T.a], [['gingerbread'], T.ginger], [['man'], T.man], [['discovers'], T.who], [['he', 'is'], T.hes],
+    [['the', 'missing'], T.the], [['centerpiece'], T.centre, 1], [['of'], T.of, 1], [['a'], T.a2, 1], [['Christmas'], T.christmas, 1], [['feast.'], T.feast, 1]];
+  let LLPOS = null;   // each word's x, line and width, measured once
+  function llLayout(g) {
+    if (LLPOS) return LLPOS; g.save(); g.font = LLFONT; const sp = g.measureText(' ').width, xs = [LL.tx, LL.tx]; LLPOS = [];
+    for (const [ws, at, line] of LLW) for (const w of ws) { const L = line || 0, wd = g.measureText(w).width; LLPOS.push({ w, at, L, x: xs[L], wd }); xs[L] += wd + sp + (w === 'centerpiece' ? 40 : 0); }   // room for its ring
+    const shift = xs.map(e => LL.x + LL.w / 2 - (e - sp - LL.tx) / 2 - LL.tx);   // the two lines centred on the card
+    LLPOS.forEach(p => { p.x += shift[p.L]; }); g.restore(); return LLPOS;
+  }
   function logline(g, t, k) {
-    if (k <= 0) return; const im = MK.img.a_bible_p02_top, { x, y, w, h, s } = LL;
+    if (k <= 0) return; const { x, y, w, h } = LL;
     g.save(); fadeIn(g, k);
-    g.fillStyle = 'rgba(28,28,28,0.22)'; g.fillRect(x - 4, y + 2, w + 28, h + 30);
-    MK.rr(g, x - 18, y - 18, w + 36, h + 36, 6); MK.fs(g, '#F8F4EB', 3.4);
-    const rx = revealX(t);
-    if (im && rx > LL.sx + 1) g.drawImage(im, LL.sx, LL.sy, rx - LL.sx, LL.sh, x, y, (rx - LL.sx) * s, h);
-    g.beginPath(); g.arc(x + w / 2, y - 20, 14, 0, 7); MK.fs(g, TEAL, 3.4);
+    g.fillStyle = 'rgba(28,28,28,0.22)'; g.fillRect(x + 14, y + 16, w, h);
+    MK.rr(g, x, y, w, h, 6); MK.fs(g, '#F8F4EB', 3.4);
+    MKC.text(g, 'LOGLINE', LL.tx, y + 52, { px: 48, weight: 900, color: COOKIE });
+    for (const p of llLayout(g)) {
+      const e = seg(t, p.at, p.at + 0.16); if (e <= 0) continue;
+      g.save(); g.globalAlpha *= e; MKC.text(g, p.w, p.x, LL.lines[p.L] + (1 - FILM.ease.outCubic(e)) * 14, { px: LL.px, weight: 700, color: INK }); g.restore();
+    }
+    g.beginPath(); g.arc(x + w / 2 + 160, y - 2, 14, 0, 7); MK.fs(g, TEAL, 3.4);   // the pin, clear of the chips above
     g.restore();
   }
-  const llAt = (u, v) => [LL.x + (u - LL.sx) * LL.s, LL.y + (v - LL.sy) * LL.s];   // a point of the source page, on screen
+  const llWord = word => (LLPOS || []).find(p => p.w === word);   // a word of the logline, on screen (after the first draw)
   // the question card on the author's chair (drops onto the seat at k; its two words at their own words)
   function questionCard(g, x, y, k, kd, kg) {
     if (k <= 0) return; const e = FILM.ease.outCubic(clamp(k, 0, 1)), w = 600, h = 300;
@@ -174,11 +185,11 @@
           BIBLE_PAGES.forEach((p, i) => { const at = T.bible + 0.12 * i; pinned(g, 'a_bible_' + p, 1110 + i * 165, 120, 150, 212, [1.2, -0.8, 0.6, -1.1][i], seg(t, at, at + 0.3), { pin: '#3A8594' }); });
           dropChip(g, 'VISUAL BIBLE', 1432, 398, seg(t, T.bibleW, T.bibleW + 0.3), TEAL);
           logline(g, t, seg(t, T.a, T.a + 0.25));
-          const [r0x, r0y] = llAt(820, 447), [r1x, r1y] = llAt(974, 473);
-          MKC.ring(g, (r0x + r1x) / 2, (r0y + r1y) / 2, (r1x - r0x) / 2 + 12, (r1y - r0y) / 2 + 20, seg(t, T.centre, T.centre + 0.45), { color: ORANGE, lw: 8 });
+          const cw = llWord('centerpiece');   // the ring holds "centerpiece" alone
+          if (cw) MKC.ring(g, cw.x + cw.wd / 2, LL.lines[1] - 2, cw.wd / 2 + 32, 40, seg(t, T.centre, T.centre + 0.45), { color: ORANGE, lw: 8 });
           // the missing centrepiece: the empty platter with its picture card (P01's first drawing), then the feast's hall (E04)
-          pinned(g, 'a_sh_P01', 430, 690, 448, 252, -1.2, seg(t, T.centre + 0.3, T.centre + 0.6), { crop: [0.03, 0.03, 0.5, 0.5], pin: '#EC9547' });
-          pinned(g, 'a_sh_E04', 1040, 690, 448, 252, 1.0, seg(t, T.feast, T.feast + 0.3), { pin: '#D14A44' });
+          pinned(g, 'a_sh_P01', 430, 728, 448, 252, -1.2, seg(t, T.centre + 0.3, T.centre + 0.6), { crop: [0.03, 0.03, 0.5, 0.5], pin: '#EC9547' });
+          pinned(g, 'a_sh_E04', 1040, 728, 448, 252, 1.0, seg(t, T.feast, T.feast + 0.3), { pin: '#D14A44' });
         } },
       { at: T.isHe, name: 'the author\'s chair: the dramatic question lands on it as a card, DESSERT? and GUEST? at their words; you, in doubt', in: { type: 'cut' }, push: { from: 1.0, to: 1.03, x: 1000, y: 560 },
         draw(c) {
