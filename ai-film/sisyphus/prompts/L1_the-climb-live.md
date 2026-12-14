@@ -191,4 +191,7 @@ Use hard cuts only between shots, no morphing or dissolves; the only change insi
 
 ## Take log
 
-- t1:
+- t1 (made by the author in Weave; received 14 Dec, 05:23 UTC; `out/intake/L1_t1.mp4`): 1920×1080, 24 fps, 793 frames, 33.04 s, sound on. Cuts at 5.0, 11.9, 20.2 and 26.8 s (asked 5, 12, 20, 27). The new light took: low heavy cloud with shape, low-key and muted, haze and layered ridges, the stone rough and pitted, the eye pressed against the stone with the face in shadow.
+  - 01: the clay ball holds, then becomes the stone through a ghosted double exposure (about 1.7–2.6 s) and the stone is larger than the ball. To fix here, for free: a cut on the object or a scaled dissolve.
+  - 02: hands arrive from the left, low angle under cloud; 03: the frame with size, he and the stone low on the diagonal, ridges in haze; 04: the foot; 05: the push to the eye, ending with the eye at about 0.39, 0.50 of the frame, face in shadow.
+  - The last frame is TB1's start frame.
