@@ -4,10 +4,10 @@
  "fps": 24,
  "width": 1080,
  "height": 1920,
- "frames": 1966,
- "duration": 81.917,
- "vo": "provisional: the PDF timecodes (expanded research revision, 14 Dec 2026), words spread inside each row; re-time with --words",
- "provisional": true,
+ "frames": 1793,
+ "duration": 74.708,
+ "vo": "audio/vo/words.json",
+ "provisional": false,
  "clock": "Short clock: t = 0 is the first frame = 0.000 s of short04 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
  "note": "frame = round(t*24). kind: cut = picture edit; foley = a sound to sync; sync = an action on a word; text = on-screen text in; music = a hit point. x = screen x of the source (0-1080) for panning. anchor = the word it hangs on.",
  "cuts": [
@@ -15,85 +15,85 @@
    "shot": "TEA",
    "t": 0,
    "frame": 0,
-   "what": "cold open: the tea table; the sphere pushes in and jostles the cup; pull back; the visitor deposits it in Sam's arms without a word; his posture changes"
+   "what": "cold open: the tea table; the visitor's sphere comes in and jostles the cup; pull back; the visitor hands it over without a word; his posture changes; the visitor goes out by the door"
   },
   {
    "shot": "FACES",
-   "t": 6.917,
-   "frame": 166,
+   "t": 6.5,
+   "frame": 156,
    "what": "evidence [1]: match cut, the sphere -> an angry face on a screen; pull back to two seated participants, angry faces above, happy below; password dots; source [1]"
   },
   {
    "shot": "CITY",
-   "t": 18.083,
-   "frame": 434,
-   "what": "emotional contagion: passers-by hand spheres along a city street; EMOTIONAL CONTAGION"
+   "t": 15.833,
+   "frame": 380,
+   "what": "emotional contagion: passers-by hand spheres along a city street (each handoff copies it); EMOTIONAL CONTAGION"
   },
   {
    "shot": "ALONE",
-   "t": 20.333,
-   "frame": 488,
+   "t": 17.75,
+   "frame": 426,
    "what": "the tea room, wide: Sam alone, still holding the sphere; the tea has gone cold; the door clicks shut"
   },
   {
    "shot": "REPLAY",
-   "t": 25,
-   "frame": 600,
-   "what": "the replay machine: outline replays of the visitor ride a conveyor to Sam, each pass another sphere; ANGER RUMINATION"
+   "t": 22.5,
+   "frame": 540,
+   "what": "the replay machine: outline replays of the visitor ride the belt in and hand Sam another sphere, each goes onto the heap; ANGER RUMINATION"
   },
   {
    "shot": "SETUP",
-   "t": 33,
-   "frame": 792,
+   "t": 31.5,
+   "frame": 756,
    "what": "evidence [2], setup: source [2], 2008 and the three names; pan down to a participant recalling; the memory frame opens into two paths"
   },
   {
    "shot": "SPLIT",
-   "t": 45.083,
-   "frame": 1082,
+   "t": 42.083,
+   "frame": 1010,
    "what": "evidence [2], the split: RUMINATION repeats the same recalled event, REAPPRAISAL reframes it; then the three findings for rumination, source held"
   },
   {
    "shot": "REFRAME",
-   "t": 67.833,
-   "frame": 1628,
-   "what": "the machine: Sam steps off and watches the same incident from the side; COGNITIVE REAPPRAISAL; the spheres stop; the belt winds down"
+   "t": 60.833,
+   "frame": 1460,
+   "what": "the machine: Sam steps off and watches the same incident from the side; COGNITIVE REAPPRAISAL; the spheres stop; the belt winds down and stops"
   },
   {
    "shot": "PAYOFF",
-   "t": 76,
-   "frame": 1824,
+   "t": 69.25,
+   "frame": 1662,
    "what": "match cut to the opening tea shot: Sam sets the sphere on the table; the quiet cup clink; hard cut (loops to frame 0)"
   }
  ],
  "ones": [
   {
-   "label": "the bump: cup rattle",
+   "label": "the bump: the sphere jolts the table, the cup rattles",
    "t0": 0,
-   "t1": 0.25,
+   "t1": 0.333,
    "f0": 0,
-   "f1": 6
+   "f1": 8
   },
   {
-   "label": "the deposit: thud",
-   "t0": 3.417,
-   "t1": 3.583,
-   "f0": 82,
-   "f1": 86
+   "label": "the hand-over: the weight lands (thud), the rebound",
+   "t0": 3.083,
+   "t1": 3.25,
+   "f0": 74,
+   "f1": 78
   },
   {
-   "label": "the last passes",
-   "t0": 31.75,
-   "t1": 33,
-   "f0": 762,
-   "f1": 792
+   "label": "the last passes: the ratchet steps every frame",
+   "t0": 30.167,
+   "t1": 31.5,
+   "f0": 724,
+   "f1": 756
   },
   {
-   "label": "the set-down: clink",
-   "t0": 79.5,
-   "t1": 79.667,
-   "f0": 1908,
-   "f1": 1912
+   "label": "the set-down: the sphere settles, the clink",
+   "t0": 72.25,
+   "t1": 72.417,
+   "f0": 1734,
+   "f1": 1738
   }
  ],
  "cues": [
@@ -102,14 +102,14 @@
    "t": 0,
    "frame": 0,
    "kind": "cut",
-   "what": "cold open: the tea table; the sphere pushes in and jostles the cup; pull back; the visitor deposits it in Sam's arms without a word; his posture changes"
+   "what": "cold open: the tea table; the visitor's sphere comes in and jostles the cup; pull back; the visitor hands it over without a word; his posture changes; the visitor goes out by the door"
   },
   {
    "id": "s04.music.open",
    "t": 0,
    "frame": 0,
    "kind": "music",
-   "what": "in on frame 0 with the bump (no intro)",
+   "what": "frame 0: the cup rattle, not the score (the cold open is dry)",
    "x": 540
   },
   {
@@ -117,56 +117,80 @@
    "t": 0,
    "frame": 0,
    "kind": "foley",
-   "what": "frame 0: the sphere pushes in from the right and bumps the table; CUP RATTLE on the saucer (1s, 6 frames); the cup is at x 550, the sphere at x 1000",
+   "what": "frame 0: the visitor's sphere comes in from the right and bumps the table end; CUP RATTLE on the saucer (1s, 6 frames); the cup is at x 600, the sphere at x 1000",
    "x": 800
+  },
+  {
+   "id": "s04.tea.step.01",
+   "t": 0.167,
+   "frame": 4,
+   "kind": "foley",
+   "what": "a footfall in (stiff, heels): the walk's contact drawing",
+   "x": 1080,
+   "anchor": "S4_1 walks"
   },
   {
    "id": "s04.tea.look",
    "t": 0.333,
    "frame": 8,
    "kind": "sync",
-   "what": "Sam looks up from his tea",
+   "what": "Sam flinches (1s) and looks up at the sphere",
    "x": 330,
    "anchor": "S4_1 Someone"
   },
   {
-   "id": "s04.tea.pull",
+   "id": "s04.tea.step.02",
+   "t": 0.5,
+   "frame": 12,
+   "kind": "foley",
+   "what": "a footfall in (stiff, heels): the walk's contact drawing",
+   "x": 1080
+  },
+  {
+   "id": "s04.tea.step.03",
    "t": 0.833,
    "frame": 20,
+   "kind": "foley",
+   "what": "a footfall in (stiff, heels): the walk's contact drawing",
+   "x": 1030
+  },
+  {
+   "id": "s04.tea.pull",
+   "t": 0.917,
+   "frame": 22,
    "kind": "sync",
-   "what": "the camera pulls back (6 drawings): the visitor, carrying the sphere, the door open behind",
+   "what": "the camera pulls back (6 drawings): the visitor, carrying the sphere, walks in",
    "x": 760,
    "anchor": "S4_1 walks"
   },
   {
-   "id": "s04.tea.step.01",
-   "t": 0.833,
-   "frame": 20,
-   "kind": "foley",
-   "what": "a footfall in (stiff, heels)",
-   "x": 1080,
-   "anchor": "S4_1 walks"
-  },
-  {
-   "id": "s04.tea.step.02",
+   "id": "s04.tea.step.04",
    "t": 1.167,
    "frame": 28,
    "kind": "foley",
-   "what": "a footfall in (stiff, heels)",
-   "x": 1015
+   "what": "a footfall in (stiff, heels): the walk's contact drawing",
+   "x": 934
   },
   {
-   "id": "s04.tea.step.03",
+   "id": "s04.tea.step.05",
    "t": 1.5,
    "frame": 36,
    "kind": "foley",
-   "what": "the last footfall: the visitor stops at the table",
+   "what": "a footfall in (stiff, heels): the walk's contact drawing",
+   "x": 860
+  },
+  {
+   "id": "s04.tea.step.06",
+   "t": 1.583,
+   "frame": 38,
+   "kind": "foley",
+   "what": "the last footfall: the visitor stops at the table, planted",
    "x": 860
   },
   {
    "id": "s04.tea.stop",
-   "t": 1.5,
-   "frame": 36,
+   "t": 1.583,
+   "frame": 38,
    "kind": "sync",
    "what": "the visitor stops at the table: a hard stare, mouth shut (silent)",
    "x": 820,
@@ -174,68 +198,84 @@
   },
   {
    "id": "s04.tea.offer",
-   "t": 2.333,
-   "frame": 56,
+   "t": 2.25,
+   "frame": 54,
    "kind": "sync",
-   "what": "the visitor holds the sphere out over the table",
+   "what": "the visitor holds the sphere out over the table; Sam's hands come off the cup",
    "x": 640,
    "anchor": "S4_2 They"
   },
   {
    "id": "s04.tea.give",
-   "t": 3.417,
-   "frame": 82,
+   "t": 3.083,
+   "frame": 74,
    "kind": "foley",
-   "what": "DRY THUD: the sphere lands in Sam's arms (a squash drawing, 1s)",
-   "x": 405,
+   "what": "DRY THUD: the weight lands in Sam's arms (receive drawing 3, 1s; contact 2 drawings before)",
+   "x": 400,
    "anchor": "S4_2 word"
   },
   {
    "id": "s04.tea.leave",
-   "t": 4.417,
-   "frame": 106,
+   "t": 3.75,
+   "frame": 90,
    "kind": "foley",
-   "what": "the visitor turns and walks out by the open door (footsteps out)",
-   "x": 900,
+   "what": "the visitor turns their back and goes to the door (footsteps out)",
+   "x": 880,
    "anchor": "S4_3 So"
   },
   {
-   "id": "s04.tea.step.04",
-   "t": 4.417,
-   "frame": 106,
+   "id": "s04.tea.step.07",
+   "t": 3.917,
+   "frame": 94,
    "kind": "foley",
-   "what": "a footfall out, toward the open door",
-   "x": 860
+   "what": "the visitor turns their back (a foot turns)",
+   "x": 862
   },
   {
-   "id": "s04.tea.step.05",
+   "id": "s04.tea.step.08",
+   "t": 4.167,
+   "frame": 100,
+   "kind": "foley",
+   "what": "a footfall out, toward the door",
+   "x": 878
+  },
+  {
+   "id": "s04.tea.step.09",
+   "t": 4.333,
+   "frame": 104,
+   "kind": "foley",
+   "what": "a footfall out, at the door",
+   "x": 894
+  },
+  {
+   "id": "s04.tea.door",
    "t": 4.75,
    "frame": 114,
    "kind": "foley",
-   "what": "a footfall out, toward the open door",
-   "x": 1044
+   "what": "the visitor pulls the door open (latch, a soft swing over 3 drawings)",
+   "x": 900
   },
   {
-   "id": "s04.tea.step.06",
-   "t": 5.083,
-   "frame": 122,
+   "id": "s04.tea.step.10",
+   "t": 5.25,
+   "frame": 126,
    "kind": "foley",
-   "what": "a footfall out, toward the open door",
-   "x": 1080
+   "what": "the step through the door (the last footfall)",
+   "x": 930
   },
   {
    "id": "s04.tea.posture",
-   "t": 5.5,
-   "frame": 132,
+   "t": 5.333,
+   "frame": 128,
    "kind": "sync",
-   "what": "Sam's posture changes: shoulders up, brows down, the flush (3 drawings)",
+   "what": "Sam's posture changes: shoulders up, brows down, the jaw set, the flush (4 drawings)",
    "x": 400,
    "anchor": "S4_3 angry"
   },
   {
    "id": "s04.tea.push",
-   "t": 6.25,
-   "frame": 150,
+   "t": 6.083,
+   "frame": 146,
    "kind": "sync",
    "what": "push in on the sphere (4 drawings, eased in) for the match cut",
    "x": 455,
@@ -243,15 +283,15 @@
   },
   {
    "id": "s04.cut.FACES",
-   "t": 6.917,
-   "frame": 166,
+   "t": 6.5,
+   "frame": 156,
    "kind": "cut",
    "what": "evidence [1]: match cut, the sphere -> an angry face on a screen; pull back to two seated participants, angry faces above, happy below; password dots; source [1]"
   },
   {
    "id": "s04.faces.match",
-   "t": 6.917,
-   "frame": 166,
+   "t": 6.5,
+   "frame": 156,
    "kind": "sync",
    "what": "match cut: the sphere becomes an angry face on screen A (same place, same size)",
    "x": 540,
@@ -259,84 +299,84 @@
   },
   {
    "id": "s04.faces.pull",
-   "t": 7.167,
-   "frame": 172,
+   "t": 6.75,
+   "frame": 162,
    "kind": "sync",
    "what": "pull back (6 drawings): two participants at two screens",
    "x": 540
   },
   {
    "id": "s04.faces.pw",
-   "t": 7.333,
-   "frame": 176,
+   "t": 6.917,
+   "frame": 166,
    "kind": "foley",
    "what": "the password: six masked dots fill, one a drawing (soft key ticks)",
-   "x": 262
+   "x": 300
   },
   {
    "id": "s04.faces.src1",
-   "t": 7.75,
-   "frame": 186,
+   "t": 7.333,
+   "frame": 176,
    "kind": "text",
    "what": "source card [1] wipes on, top left (the full reference)",
    "x": 300
   },
   {
    "id": "s04.faces.turn1",
-   "t": 9.333,
-   "frame": 224,
+   "t": 9,
+   "frame": 216,
    "kind": "sync",
    "what": "neutral faces turn: angry on screen A, happy on screen B (3 drawings)",
-   "x": 735,
-   "anchor": "S4_4 faces"
+   "x": 770,
+   "anchor": "S4_4 turn"
   },
   {
    "id": "s04.faces.turn2",
-   "t": 11.583,
-   "frame": 278,
+   "t": 10.75,
+   "frame": 258,
    "kind": "sync",
-   "what": "the next pair of faces turns",
-   "x": 735,
+   "what": "the next pair of faces: neutral, then turning",
+   "x": 770,
    "anchor": "S4_4 Those"
   },
   {
    "id": "s04.faces.angrier",
-   "t": 13.583,
-   "frame": 326,
+   "t": 12.917,
+   "frame": 310,
    "kind": "foley",
-   "what": "participant A tightens; a small sphere appears on A's desk (a soft pop)",
+   "what": "participant A tightens (anger, the flush); a small sphere pops up on A's desk (a soft pop)",
    "x": 470,
    "anchor": "S4_4 angrier"
   },
   {
    "id": "s04.faces.memory",
-   "t": 15.667,
-   "frame": 376,
+   "t": 14.917,
+   "frame": 358,
    "kind": "sync",
    "what": "both password bubbles pulse: the memory task goes on",
-   "x": 262,
+   "x": 380,
    "anchor": "S4_4 memory"
   },
   {
    "id": "s04.cut.CITY",
-   "t": 18.083,
-   "frame": 434,
+   "t": 15.833,
+   "frame": 380,
    "kind": "cut",
-   "what": "emotional contagion: passers-by hand spheres along a city street; EMOTIONAL CONTAGION"
+   "what": "emotional contagion: passers-by hand spheres along a city street (each handoff copies it); EMOTIONAL CONTAGION"
   },
   {
    "id": "s04.city.pass1",
-   "t": 18.333,
-   "frame": 440,
+   "t": 16.167,
+   "frame": 388,
    "kind": "foley",
    "what": "a passer-by hands a sphere on (the giver keeps one): a soft handoff",
-   "x": 250,
+   "x": 350,
    "anchor": "S4_5 That's"
   },
   {
    "id": "s04.city.label",
-   "t": 18.583,
-   "frame": 446,
+   "t": 16.417,
+   "frame": 394,
    "kind": "text",
    "what": "EMOTIONAL CONTAGION drops in (3 drawings)",
    "x": 540,
@@ -344,536 +384,432 @@
   },
   {
    "id": "s04.city.pass2",
-   "t": 18.75,
-   "frame": 450,
+   "t": 16.667,
+   "frame": 400,
    "kind": "foley",
    "what": "the next handoff",
-   "x": 490
+   "x": 690
   },
   {
    "id": "s04.city.pass3",
-   "t": 19.25,
-   "frame": 462,
+   "t": 17.167,
+   "frame": 412,
    "kind": "foley",
-   "what": "the next handoff: everyone on the street holds one",
-   "x": 730,
+   "what": "the far pair: the next handoff (everyone on the street holds one)",
+   "x": 485,
    "anchor": "S4_5 contagion"
   },
   {
    "id": "s04.cut.ALONE",
-   "t": 20.333,
-   "frame": 488,
+   "t": 17.75,
+   "frame": 426,
    "kind": "cut",
    "what": "the tea room, wide: Sam alone, still holding the sphere; the tea has gone cold; the door clicks shut"
   },
   {
    "id": "s04.alone.down",
-   "t": 22.083,
-   "frame": 530,
+   "t": 19.75,
+   "frame": 474,
    "kind": "sync",
    "what": "Sam's eyes go down to the sphere; the tea has gone cold (no steam)",
-   "x": 455,
+   "x": 400,
    "anchor": "S4_6 stay"
   },
   {
    "id": "s04.alone.door",
-   "t": 23.75,
-   "frame": 570,
+   "t": 22,
+   "frame": 528,
    "kind": "foley",
    "what": "DOOR CLICK: the door swings shut (3 drawings) and clicks",
-   "x": 950,
+   "x": 860,
    "anchor": "S4_6 gone"
   },
   {
    "id": "s04.cut.REPLAY",
-   "t": 25,
-   "frame": 600,
+   "t": 22.5,
+   "frame": 540,
    "kind": "cut",
-   "what": "the replay machine: outline replays of the visitor ride a conveyor to Sam, each pass another sphere; ANGER RUMINATION"
+   "what": "the replay machine: outline replays of the visitor ride the belt in and hand Sam another sphere, each goes onto the heap; ANGER RUMINATION"
   },
   {
    "id": "s04.music.replay",
-   "t": 25,
-   "frame": 600,
+   "t": 22.5,
+   "frame": 540,
    "kind": "music",
-   "what": "the machine: the conveyor rhythm starts, accelerating with the passes",
+   "what": "the machine: its belt and ratchet are the rhythm (no score)",
    "x": 540
   },
   {
    "id": "s04.replay.start",
-   "t": 25,
-   "frame": 600,
+   "t": 22.5,
+   "frame": 540,
    "kind": "foley",
-   "what": "the machine starts: the belt runs (mechanical clicks, one per slat; see clicks)",
+   "what": "the machine: the belt indexes in ratchet steps while each replay rides in (see belt.click.*); the portal lamp is lit",
    "x": 540
   },
   {
    "id": "s04.belt.click.001",
-   "t": 25.417,
-   "frame": 610,
+   "t": 23.583,
+   "frame": 566,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.002",
-   "t": 25.667,
-   "frame": 616,
+   "t": 23.75,
+   "frame": 570,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.003",
-   "t": 26,
-   "frame": 624,
+   "t": 23.917,
+   "frame": 574,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.004",
-   "t": 26.417,
-   "frame": 634,
+   "t": 24.083,
+   "frame": 578,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.replay.pass1",
-   "t": 26.417,
-   "frame": 634,
-   "kind": "foley",
-   "what": "replay 1: an outline of the visitor hands Sam another sphere; it goes over onto the heap behind the belt (a smaller thud 3 drawings later, x 860)",
-   "x": 495,
-   "anchor": "S4_7 replaying"
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.005",
-   "t": 26.667,
-   "frame": 640,
+   "t": 24.25,
+   "frame": 582,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
+  },
+  {
+   "id": "s04.replay.pass1",
+   "t": 24.417,
+   "frame": 586,
+   "kind": "foley",
+   "what": "replay 1: an outline of the visitor, carried in on the belt, hands Sam another sphere (contact); it goes up on top, over his shoulder and onto the heap behind the belt (lands 8 drawings later, x 780)",
+   "x": 560,
+   "anchor": "S4_7 replaying"
+  },
+  {
+   "id": "s04.replay.heap1",
+   "t": 25.083,
+   "frame": 602,
+   "kind": "foley",
+   "what": "sphere 1 lands on the heap behind the belt",
+   "x": 780
   },
   {
    "id": "s04.belt.click.006",
-   "t": 27,
-   "frame": 648,
+   "t": 26.417,
+   "frame": 634,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.007",
-   "t": 27.25,
-   "frame": 654,
+   "t": 26.583,
+   "frame": 638,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.008",
-   "t": 27.583,
-   "frame": 662,
+   "t": 26.75,
+   "frame": 642,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.009",
-   "t": 27.833,
-   "frame": 668,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.010",
-   "t": 28.167,
-   "frame": 676,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth)",
+   "x": 990
   },
   {
    "id": "s04.replay.label",
-   "t": 28.333,
-   "frame": 680,
+   "t": 26.75,
+   "frame": 642,
    "kind": "text",
    "what": "ANGER RUMINATION drops in",
    "x": 540,
    "anchor": "S4_7 anger"
   },
   {
-   "id": "s04.belt.click.011",
-   "t": 28.417,
-   "frame": 682,
+   "id": "s04.belt.click.009",
+   "t": 26.917,
+   "frame": 646,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.012",
-   "t": 28.75,
-   "frame": 690,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
    "id": "s04.replay.pass2",
-   "t": 28.75,
-   "frame": 690,
+   "t": 27.083,
+   "frame": 650,
    "kind": "foley",
-   "what": "replay 2: an outline of the visitor hands Sam another sphere; it goes over onto the heap behind the belt (a smaller thud 3 drawings later, x 860)",
-   "x": 495,
+   "what": "replay 2: an outline of the visitor, carried in on the belt, hands Sam another sphere (contact); it goes up on top, over his shoulder and onto the heap behind the belt (lands 8 drawings later, x 780)",
+   "x": 560,
    "anchor": "S4_7 rumination"
   },
   {
-   "id": "s04.belt.click.013",
-   "t": 28.917,
-   "frame": 694,
+   "id": "s04.replay.heap2",
+   "t": 27.75,
+   "frame": 666,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "sphere 2 lands on the heap behind the belt",
+   "x": 780
+  },
+  {
+   "id": "s04.belt.click.010",
+   "t": 27.833,
+   "frame": 668,
+   "kind": "foley",
+   "what": "ratchet step (2 teeth)",
+   "x": 990
+  },
+  {
+   "id": "s04.belt.click.011",
+   "t": 27.917,
+   "frame": 670,
+   "kind": "foley",
+   "what": "ratchet step (3 teeth)",
+   "x": 990
+  },
+  {
+   "id": "s04.belt.click.012",
+   "t": 28,
+   "frame": 672,
+   "kind": "foley",
+   "what": "ratchet step (2 teeth)",
+   "x": 990
+  },
+  {
+   "id": "s04.belt.click.013",
+   "t": 28.083,
+   "frame": 674,
+   "kind": "foley",
+   "what": "ratchet step (2 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.014",
-   "t": 29.083,
-   "frame": 698,
+   "t": 28.167,
+   "frame": 676,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
    "id": "s04.belt.click.015",
-   "t": 29.333,
-   "frame": 704,
+   "t": 28.25,
+   "frame": 678,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.016",
-   "t": 29.5,
-   "frame": 708,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.017",
-   "t": 29.667,
-   "frame": 712,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.018",
-   "t": 29.833,
-   "frame": 716,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.019",
-   "t": 30.083,
-   "frame": 722,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.020",
-   "t": 30.25,
-   "frame": 726,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth)",
+   "x": 990
   },
   {
    "id": "s04.replay.pass3",
-   "t": 30.25,
-   "frame": 726,
+   "t": 28.417,
+   "frame": 682,
    "kind": "foley",
-   "what": "replay 3: an outline of the visitor hands Sam another sphere; it goes over onto the heap behind the belt (a smaller thud 3 drawings later, x 860)",
-   "x": 495,
+   "what": "replay 3: an outline of the visitor, carried in on the belt, hands Sam another sphere (contact); it goes up on top, over his shoulder and onto the heap behind the belt (lands 8 drawings later, x 780)",
+   "x": 560,
    "anchor": "S4_7 replay"
   },
   {
-   "id": "s04.belt.click.021",
-   "t": 30.417,
-   "frame": 730,
+   "id": "s04.replay.heap3",
+   "t": 29.083,
+   "frame": 698,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "sphere 3 lands on the heap behind the belt",
+   "x": 780
   },
   {
-   "id": "s04.belt.click.022",
-   "t": 30.583,
-   "frame": 734,
+   "id": "s04.belt.click.016",
+   "t": 29.333,
+   "frame": 704,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.023",
-   "t": 30.667,
-   "frame": 736,
+   "id": "s04.belt.click.017",
+   "t": 29.417,
+   "frame": 706,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.024",
-   "t": 30.833,
-   "frame": 740,
+   "id": "s04.belt.click.018",
+   "t": 29.5,
+   "frame": 708,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.025",
-   "t": 31,
-   "frame": 744,
+   "id": "s04.belt.click.019",
+   "t": 29.583,
+   "frame": 710,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.026",
-   "t": 31.167,
-   "frame": 748,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.027",
-   "t": 31.25,
-   "frame": 750,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.028",
-   "t": 31.417,
-   "frame": 754,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
    "id": "s04.replay.pass4",
-   "t": 31.417,
-   "frame": 754,
+   "t": 29.75,
+   "frame": 714,
    "kind": "foley",
-   "what": "replay 4: an outline of the visitor hands Sam another sphere; it goes over onto the heap behind the belt (a smaller thud 3 drawings later, x 860)",
-   "x": 495,
+   "what": "replay 4: an outline of the visitor, carried in on the belt, hands Sam another sphere (contact); it goes up on top, over his shoulder and onto the heap behind the belt (lands 8 drawings later, x 780)",
+   "x": 560,
    "anchor": "S4_7 feeling"
   },
   {
-   "id": "s04.belt.click.029",
-   "t": 31.5,
-   "frame": 756,
+   "id": "s04.belt.click.020",
+   "t": 30.292,
+   "frame": 727,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.030",
-   "t": 31.583,
-   "frame": 758,
+   "id": "s04.belt.click.021",
+   "t": 30.333,
+   "frame": 728,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.031",
-   "t": 31.667,
-   "frame": 760,
+   "id": "s04.belt.click.022",
+   "t": 30.375,
+   "frame": 729,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.032",
-   "t": 31.75,
-   "frame": 762,
+   "id": "s04.belt.click.023",
+   "t": 30.417,
+   "frame": 730,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.033",
-   "t": 31.833,
-   "frame": 764,
+   "id": "s04.replay.heap4",
+   "t": 30.417,
+   "frame": 730,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "sphere 4 lands on the heap behind the belt",
+   "x": 780
   },
   {
-   "id": "s04.belt.click.034",
-   "t": 31.917,
-   "frame": 766,
+   "id": "s04.belt.click.024",
+   "t": 30.458,
+   "frame": 731,
    "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
+   "what": "ratchet step (3 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.035",
-   "t": 32,
-   "frame": 768,
+   "id": "s04.belt.click.025",
+   "t": 30.5,
+   "frame": 732,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth)",
+   "x": 990
   },
   {
    "id": "s04.replay.pass5",
-   "t": 32,
-   "frame": 768,
+   "t": 30.667,
+   "frame": 736,
    "kind": "foley",
-   "what": "replay 5: an outline of the visitor hands Sam another sphere; it goes over onto the heap behind the belt (a smaller thud 3 drawings later, x 860)",
-   "x": 495,
+   "what": "replay 5: an outline of the visitor, carried in on the belt, hands Sam another sphere (contact); it goes up on top, over his shoulder and onto the heap behind the belt (lands 4 drawings later, x 780)",
+   "x": 560,
    "anchor": "S4_7 second"
   },
   {
-   "id": "s04.belt.click.036",
-   "t": 32.083,
-   "frame": 770,
+   "id": "s04.belt.click.026",
+   "t": 30.792,
+   "frame": 739,
    "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
+   "what": "ratchet step (7 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.037",
-   "t": 32.167,
-   "frame": 772,
+   "id": "s04.belt.click.027",
+   "t": 30.833,
+   "frame": 740,
    "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
+   "what": "ratchet step (7 teeth)",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.038",
-   "t": 32.25,
-   "frame": 774,
+   "id": "s04.replay.heap5",
+   "t": 31,
+   "frame": 744,
    "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.039",
-   "t": 32.333,
-   "frame": 776,
-   "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
+   "what": "sphere 5 lands on the heap behind the belt",
+   "x": 780
   },
   {
    "id": "s04.replay.pass6",
-   "t": 32.333,
-   "frame": 776,
+   "t": 31,
+   "frame": 744,
    "kind": "foley",
-   "what": "replay 6: an outline of the visitor hands Sam another sphere; it goes over onto the heap behind the belt (a smaller thud 3 drawings later, x 860)",
-   "x": 495,
+   "what": "replay 6: an outline of the visitor, carried in on the belt, hands Sam another sphere (contact); it goes up on top, over his shoulder and onto the heap behind the belt (lands 5 drawings later, x 780)",
+   "x": 560,
    "anchor": "S4_7 life"
   },
   {
-   "id": "s04.belt.click.040",
-   "t": 32.417,
-   "frame": 778,
+   "id": "s04.replay.heap6",
+   "t": 31.417,
+   "frame": 754,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.041",
-   "t": 32.5,
-   "frame": 780,
-   "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.042",
-   "t": 32.583,
-   "frame": 782,
-   "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.043",
-   "t": 32.667,
-   "frame": 784,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.044",
-   "t": 32.75,
-   "frame": 786,
-   "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.045",
-   "t": 32.833,
-   "frame": 788,
-   "kind": "foley",
-   "what": "ratchet click (2 teeth)",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.046",
-   "t": 32.917,
-   "frame": 790,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "sphere 6 lands on the heap behind the belt",
+   "x": 780
   },
   {
    "id": "s04.cut.SETUP",
-   "t": 33,
-   "frame": 792,
+   "t": 31.5,
+   "frame": 756,
    "kind": "cut",
    "what": "evidence [2], setup: source [2], 2008 and the three names; pan down to a participant recalling; the memory frame opens into two paths"
   },
   {
    "id": "s04.music.evidence2",
-   "t": 33,
-   "frame": 792,
+   "t": 31.5,
+   "frame": 756,
    "kind": "music",
-   "what": "evidence [2] begins: a lighter bed",
+   "what": "evidence [2] begins",
    "x": 540
   },
   {
    "id": "s04.setup.src2",
-   "t": 33.25,
-   "frame": 798,
+   "t": 31.583,
+   "frame": 758,
    "kind": "text",
    "what": "source card [2] wipes on (the full reference); it stays through the results",
    "x": 300
   },
   {
    "id": "s04.setup.2008",
-   "t": 33.583,
-   "frame": 806,
+   "t": 32,
+   "frame": 768,
    "kind": "text",
-   "what": "2008",
+   "what": "2008 (on the names card)",
    "x": 540,
    "anchor": "S4_8 2008"
   },
   {
    "id": "s04.setup.ray",
-   "t": 35,
-   "frame": 840,
+   "t": 33.583,
+   "frame": 806,
    "kind": "text",
    "what": "Rebecca Ray",
    "x": 540,
@@ -881,8 +817,8 @@
   },
   {
    "id": "s04.setup.wilhelm",
-   "t": 36,
-   "frame": 864,
+   "t": 34.5,
+   "frame": 828,
    "kind": "text",
    "what": "Frank Wilhelm",
    "x": 540,
@@ -890,8 +826,8 @@
   },
   {
    "id": "s04.setup.gross",
-   "t": 37,
-   "frame": 888,
+   "t": 35.583,
+   "frame": 854,
    "kind": "text",
    "what": "James Gross",
    "x": 540,
@@ -899,8 +835,8 @@
   },
   {
    "id": "s04.setup.pan",
-   "t": 37.833,
-   "frame": 908,
+   "t": 36.667,
+   "frame": 880,
    "kind": "sync",
    "what": "the canvas pans down to a participant at a desk (8 drawings)",
    "x": 540,
@@ -908,60 +844,60 @@
   },
   {
    "id": "s04.setup.recall",
-   "t": 40.333,
-   "frame": 968,
+   "t": 38.833,
+   "frame": 932,
    "kind": "foley",
-   "what": "the memory frame grows out of the participant's head (3 drawings) and plays the incident",
+   "what": "the participant's eyes go up; the memory frame grows out of their head (4 drawings) and plays the incident",
    "x": 600,
    "anchor": "S4_8 recalled"
   },
   {
    "id": "s04.setup.angry",
-   "t": 43.833,
-   "frame": 1052,
+   "t": 41.167,
+   "frame": 988,
    "kind": "sync",
-   "what": "the remembered sphere lands; the frame's edge turns terracotta",
+   "what": "the remembered sphere lands; the frame's edge turns terracotta; the participant tightens",
    "x": 600,
    "anchor": "S4_8 angry"
   },
   {
    "id": "s04.setup.open",
-   "t": 44.417,
-   "frame": 1066,
+   "t": 41.583,
+   "frame": 998,
    "kind": "foley",
-   "what": "the frame opens down its middle into two paths (3 drawings)",
+   "what": "the frame opens down its middle (3 drawings) and two paths draw out of it",
    "x": 600,
    "anchor": "S4_8 angry (end)"
   },
   {
    "id": "s04.cut.SPLIT",
-   "t": 45.083,
-   "frame": 1082,
+   "t": 42.083,
+   "frame": 1010,
    "kind": "cut",
    "what": "evidence [2], the split: RUMINATION repeats the same recalled event, REAPPRAISAL reframes it; then the three findings for rumination, source held"
   },
   {
    "id": "s04.split.rum",
-   "t": 46.917,
-   "frame": 1126,
+   "t": 43.333,
+   "frame": 1040,
    "kind": "text",
-   "what": "RUMINATION; the left frame repeats (a copy every 5 drawings, a replay arrow)",
+   "what": "RUMINATION; the left frame repeats (a copy every 5 drawings, a loop arrow); the left participant dwells",
    "x": 295,
    "anchor": "S4_9 dwell"
   },
   {
    "id": "s04.split.reap",
-   "t": 50.5,
-   "frame": 1212,
+   "t": 46.333,
+   "frame": 1112,
    "kind": "text",
-   "what": "REAPPRAISAL; the right frame pulls back to a wider view",
+   "what": "REAPPRAISAL; the right frame pulls back to a wider view; the right participant leans back",
    "x": 755,
    "anchor": "S4_9 reinterpret"
   },
   {
    "id": "s04.split.observer",
-   "t": 52.417,
-   "frame": 1258,
+   "t": 48.083,
+   "frame": 1154,
    "kind": "sync",
    "what": "a small observer appears at the side of the right picture",
    "x": 680,
@@ -969,17 +905,17 @@
   },
   {
    "id": "s04.results.in",
-   "t": 55.167,
-   "frame": 1324,
+   "t": 49.75,
+   "frame": 1194,
    "kind": "sync",
-   "what": "the dwelling participant steps out left; the findings column opens (source [2] held; the reframing participant stays)",
+   "what": "the dwelling participant slides out left with the desk; the findings column opens (source [2] held; the reframing participant stays)",
    "x": 295,
    "anchor": "S4_10 found"
   },
   {
    "id": "s04.results.f1",
-   "t": 58.5,
-   "frame": 1404,
+   "t": 52.833,
+   "frame": 1268,
    "kind": "text",
    "what": "finding 1: more anger",
    "x": 260,
@@ -987,8 +923,8 @@
   },
   {
    "id": "s04.results.f2",
-   "t": 59,
-   "frame": 1416,
+   "t": 53.75,
+   "frame": 1290,
    "kind": "text",
    "what": "finding 2: more persistent thinking",
    "x": 260,
@@ -996,8 +932,8 @@
   },
   {
    "id": "s04.results.f3",
-   "t": 63.167,
-   "frame": 1516,
+   "t": 57.25,
+   "frame": 1374,
    "kind": "text",
    "what": "finding 3: greater sympathetic nervous system activation",
    "x": 260,
@@ -1005,589 +941,277 @@
   },
   {
    "id": "s04.cut.REFRAME",
-   "t": 67.833,
-   "frame": 1628,
+   "t": 60.833,
+   "frame": 1460,
    "kind": "cut",
-   "what": "the machine: Sam steps off and watches the same incident from the side; COGNITIVE REAPPRAISAL; the spheres stop; the belt winds down"
-  },
-  {
-   "id": "s04.belt.click.047",
-   "t": 67.917,
-   "frame": 1630,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.048",
-   "t": 68,
-   "frame": 1632,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.049",
-   "t": 68.167,
-   "frame": 1636,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.050",
-   "t": 68.25,
-   "frame": 1638,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.051",
-   "t": 68.333,
-   "frame": 1640,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "the machine: Sam steps off and watches the same incident from the side; COGNITIVE REAPPRAISAL; the spheres stop; the belt winds down and stops"
   },
   {
    "id": "s04.music.step",
-   "t": 68.333,
-   "frame": 1640,
+   "t": 61.25,
+   "frame": 1470,
    "kind": "music",
    "what": "Sam steps off: the rhythm thins",
    "x": 150
   },
   {
    "id": "s04.reframe.step",
-   "t": 68.333,
-   "frame": 1640,
+   "t": 61.25,
+   "frame": 1470,
    "kind": "foley",
-   "what": "Sam steps off the conveyor, down and left (4 drawings: a step and a landing on the floor, the camera pulls back with him); from here the replays carry only an outline: the spheres stop multiplying",
+   "what": "Sam steps off the conveyor, down and left (the foot lands 2 drawings later, +0.167 s; the camera pulls back with him); an outline Sam takes his place, and from here the replays carry only an outline: the spheres stop multiplying",
    "x": 150,
    "anchor": "S4_11 That's"
   },
   {
-   "id": "s04.belt.click.052",
-   "t": 68.5,
-   "frame": 1644,
+   "id": "s04.belt.click.028",
+   "t": 61.75,
+   "frame": 1482,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.053",
-   "t": 68.583,
-   "frame": 1646,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth), seen from the side",
+   "x": 990
   },
   {
    "id": "s04.reframe.label",
-   "t": 68.583,
-   "frame": 1646,
+   "t": 61.75,
+   "frame": 1482,
    "kind": "text",
    "what": "COGNITIVE REAPPRAISAL drops in",
    "x": 540,
    "anchor": "S4_11 cognitive"
   },
   {
-   "id": "s04.belt.click.054",
-   "t": 68.667,
-   "frame": 1648,
+   "id": "s04.belt.click.029",
+   "t": 61.917,
+   "frame": 1486,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.055",
-   "t": 68.833,
-   "frame": 1652,
+   "id": "s04.belt.click.030",
+   "t": 62.083,
+   "frame": 1490,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.056",
-   "t": 68.917,
-   "frame": 1654,
+   "id": "s04.belt.click.031",
+   "t": 62.25,
+   "frame": 1494,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.057",
-   "t": 69,
-   "frame": 1656,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.058",
-   "t": 69.167,
-   "frame": 1660,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.059",
-   "t": 69.25,
-   "frame": 1662,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.060",
-   "t": 69.333,
-   "frame": 1664,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.061",
-   "t": 69.5,
-   "frame": 1668,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.062",
-   "t": 69.583,
-   "frame": 1670,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.063",
-   "t": 69.667,
-   "frame": 1672,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.064",
-   "t": 69.833,
-   "frame": 1676,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.065",
-   "t": 69.917,
-   "frame": 1678,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.066",
-   "t": 70,
-   "frame": 1680,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.067",
-   "t": 70.167,
-   "frame": 1684,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.068",
-   "t": 70.25,
-   "frame": 1686,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.069",
-   "t": 70.333,
-   "frame": 1688,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.070",
-   "t": 70.5,
-   "frame": 1692,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.071",
-   "t": 70.583,
-   "frame": 1694,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth), seen from the side",
+   "x": 990
   },
   {
    "id": "s04.reframe.watch",
-   "t": 70.583,
-   "frame": 1694,
+   "t": 63.5,
+   "frame": 1524,
    "kind": "sync",
-   "what": "he watches the same incident from the side (an outline Sam on the belt receives it)",
-   "x": 450,
+   "what": "he watches the same incident from the side, calm (an outline Sam on the belt receives it)",
+   "x": 260,
    "anchor": "S4_12 Try"
   },
   {
-   "id": "s04.belt.click.072",
-   "t": 70.667,
-   "frame": 1696,
+   "id": "s04.belt.click.032",
+   "t": 63.583,
+   "frame": 1526,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.073",
-   "t": 70.833,
-   "frame": 1700,
+   "id": "s04.belt.click.033",
+   "t": 63.75,
+   "frame": 1530,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.074",
-   "t": 70.917,
-   "frame": 1702,
+   "id": "s04.belt.click.034",
+   "t": 63.917,
+   "frame": 1534,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.075",
-   "t": 71,
-   "frame": 1704,
+   "id": "s04.belt.click.035",
+   "t": 64.083,
+   "frame": 1538,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.076",
-   "t": 71.167,
-   "frame": 1708,
+   "id": "s04.belt.click.036",
+   "t": 65.417,
+   "frame": 1570,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.077",
-   "t": 71.25,
-   "frame": 1710,
+   "id": "s04.belt.click.037",
+   "t": 65.583,
+   "frame": 1574,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.078",
-   "t": 71.333,
-   "frame": 1712,
+   "id": "s04.belt.click.038",
+   "t": 65.75,
+   "frame": 1578,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (4 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.079",
-   "t": 71.5,
-   "frame": 1716,
+   "id": "s04.belt.click.039",
+   "t": 65.917,
+   "frame": 1582,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.080",
-   "t": 71.583,
-   "frame": 1718,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.081",
-   "t": 71.667,
-   "frame": 1720,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.082",
-   "t": 71.833,
-   "frame": 1724,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.083",
-   "t": 71.917,
-   "frame": 1726,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.084",
-   "t": 72,
-   "frame": 1728,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.085",
-   "t": 72.167,
-   "frame": 1732,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.086",
-   "t": 72.25,
-   "frame": 1734,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.087",
-   "t": 72.333,
-   "frame": 1736,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.088",
-   "t": 72.5,
-   "frame": 1740,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.089",
-   "t": 72.583,
-   "frame": 1742,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.090",
-   "t": 72.667,
-   "frame": 1744,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.091",
-   "t": 72.833,
-   "frame": 1748,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.092",
-   "t": 72.917,
-   "frame": 1750,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.093",
-   "t": 73,
-   "frame": 1752,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.094",
-   "t": 73.167,
-   "frame": 1756,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.095",
-   "t": 73.25,
-   "frame": 1758,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.096",
-   "t": 73.333,
-   "frame": 1760,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
-  },
-  {
-   "id": "s04.belt.click.097",
-   "t": 73.5,
-   "frame": 1764,
-   "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (3 teeth), seen from the side",
+   "x": 990
   },
   {
    "id": "s04.belt.slow",
-   "t": 73.5,
-   "frame": 1764,
+   "t": 66.833,
+   "frame": 1604,
    "kind": "sync",
-   "what": "the belt winds down (the clicks spread out)",
+   "what": "the belt winds down (the ratchet steps spread out)",
    "x": 999,
    "anchor": "S4_12 outside"
   },
   {
-   "id": "s04.belt.click.098",
-   "t": 73.583,
-   "frame": 1766,
+   "id": "s04.belt.click.040",
+   "t": 66.917,
+   "frame": 1606,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.099",
-   "t": 73.75,
-   "frame": 1770,
+   "id": "s04.belt.click.041",
+   "t": 67.083,
+   "frame": 1610,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (2 teeth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.100",
-   "t": 73.833,
-   "frame": 1772,
+   "id": "s04.belt.click.042",
+   "t": 67.25,
+   "frame": 1614,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (1 tooth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.101",
-   "t": 74,
-   "frame": 1776,
+   "id": "s04.belt.click.043",
+   "t": 67.5,
+   "frame": 1620,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (1 tooth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.102",
-   "t": 74.167,
-   "frame": 1780,
+   "id": "s04.belt.click.044",
+   "t": 67.75,
+   "frame": 1626,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (1 tooth), seen from the side",
+   "x": 990
   },
   {
-   "id": "s04.belt.click.103",
-   "t": 74.5,
-   "frame": 1788,
+   "id": "s04.belt.click.045",
+   "t": 68.083,
+   "frame": 1634,
    "kind": "foley",
-   "what": "ratchet click",
-   "x": 999
+   "what": "ratchet step (1 tooth), seen from the side",
+   "x": 990
   },
   {
    "id": "s04.belt.stop",
-   "t": 74.833,
-   "frame": 1796,
+   "t": 68.083,
+   "frame": 1634,
    "kind": "foley",
-   "what": "the belt stops: one last click (the hold after S4_12 starts here: no rhythm, a blink, a breath, the push)",
+   "what": "the belt stops: the last ratchet step; the portal lamp goes dark (the hold after S4_12 starts here: no rhythm, a breath, a blink, the push)",
    "x": 999,
    "anchor": "S4_12 argument (end)"
   },
   {
    "id": "s04.music.halt",
-   "t": 74.833,
-   "frame": 1796,
+   "t": 68.083,
+   "frame": 1634,
    "kind": "music",
    "what": "the belt stops: the rhythm stops with it",
    "x": 540
   },
   {
    "id": "s04.reframe.blink",
-   "t": 75.333,
-   "frame": 1808,
+   "t": 68.5,
+   "frame": 1644,
    "kind": "sync",
-   "what": "the active hold: a blink, a breath; a slow push onto his sphere",
+   "what": "the active hold: a breath and a blink; a slow push onto his sphere",
    "x": 145
   },
   {
    "id": "s04.cut.PAYOFF",
-   "t": 76,
-   "frame": 1824,
+   "t": 69.25,
+   "frame": 1662,
    "kind": "cut",
    "what": "match cut to the opening tea shot: Sam sets the sphere on the table; the quiet cup clink; hard cut (loops to frame 0)"
   },
   {
    "id": "s04.music.payoff",
-   "t": 76,
-   "frame": 1824,
+   "t": 69.25,
+   "frame": 1662,
    "kind": "music",
-   "what": "the match cut back to the tea: quiet; out by the clink",
+   "what": "the match cut back to the tea: dry; the room only, the clink",
    "x": 540
   },
   {
    "id": "s04.payoff.firm",
-   "t": 77.083,
-   "frame": 1850,
+   "t": 69.833,
+   "frame": 1676,
    "kind": "sync",
-   "what": "firm, at the sphere: he still disagrees (no smile)",
+   "what": "firm, eyes on the sphere: he still disagrees (no smile)",
    "x": 455,
    "anchor": "S4_13 disagree"
   },
   {
    "id": "s04.payoff.set",
-   "t": 79.083,
-   "frame": 1898,
+   "t": 71.917,
+   "frame": 1726,
    "kind": "sync",
-   "what": "he lifts the sphere over the cup and sets it on the table, right of the cup (5 drawings)",
-   "x": 790,
+   "what": "he lifts the sphere over the cup (2 drawings) and sets it on the table, right of the cup",
+   "x": 760,
    "anchor": "S4_14 have"
   },
   {
    "id": "s04.payoff.clink",
-   "t": 79.5,
-   "frame": 1908,
+   "t": 72.25,
+   "frame": 1734,
    "kind": "foley",
-   "what": "QUIET CUP CLINK: the sphere touches the table; the cup jiggles once on its saucer (1s)",
-   "x": 560
+   "what": "QUIET CUP CLINK: the sphere touches the table (a settle squash); the cup jumps once on its saucer (1s)",
+   "x": 600
   },
   {
    "id": "s04.payoff.settle",
-   "t": 79.833,
-   "frame": 1916,
+   "t": 72.583,
+   "frame": 1742,
    "kind": "sync",
-   "what": "his hands back round the cup; the shoulders drop",
+   "what": "he lets go; his hands go back round the cup; the flush fades",
    "x": 520
   },
   {
    "id": "s04.end.cut",
-   "t": 81.917,
-   "frame": 1966,
+   "t": 74.708,
+   "frame": 1793,
    "kind": "cut",
    "what": "hard cut: end of the Short; the last frame loops to frame 0 (the same tea shot)",
    "x": 540
@@ -1595,182 +1219,190 @@
  ],
  "T": {
   "bump": 0,
-  "look": 0.333,
-  "pull": 0.833,
-  "stop": 1.5,
-  "offer": 2.333,
-  "give": 3.417,
-  "leave": 4.417,
-  "posture": 5.5,
-  "push": 6.25,
-  "faces": 6.917,
-  "pullF": 7.167,
-  "src1": 7.75,
-  "pw": 7.333,
-  "turn1": 9.333,
-  "turn2": 11.583,
-  "angrier": 13.583,
-  "memory": 15.667,
-  "city": 18.083,
-  "pass1": 18.333,
-  "label1": 18.583,
-  "pass2": 18.75,
-  "pass3": 19.25,
-  "alone": 20.333,
-  "down": 22.083,
-  "doorGo": 23.5,
-  "click": 23.75,
-  "replay": 25,
+  "pull": 0.917,
+  "stop": 1.583,
+  "offer": 2.25,
+  "give": 3.083,
+  "leave": 3.75,
+  "posture": 5.333,
+  "push": 6.083,
+  "faces": 6.5,
+  "pullF": 6.75,
+  "pw": 6.917,
+  "src1": 7.333,
+  "turn1": 9,
+  "turn2": 10.75,
+  "angrier": 12.917,
+  "memory": 14.917,
+  "city": 15.833,
+  "pass1": 16.167,
+  "label1": 16.417,
+  "pass2": 16.667,
+  "pass3": 17.167,
+  "alone": 17.75,
+  "down": 19.75,
+  "doorGo": 21.75,
+  "click": 22,
+  "replay": 22.5,
   "passes": [
-   26.417,
-   28.75,
-   30.25,
-   31.417,
-   32,
-   32.333
+   24.417,
+   27.083,
+   28.417,
+   29.75,
+   30.667,
+   31
   ],
-  "label2": 28.333,
-  "setup": 33,
-  "src2": 33.25,
-  "y2008": 33.583,
-  "nRay": 35,
-  "nWil": 36,
-  "nGro": 37,
-  "pan": 37.833,
-  "recall": 40.333,
-  "angry2": 43.833,
-  "open": 44.417,
-  "split": 45.083,
-  "rum": 46.917,
-  "reap": 50.5,
-  "persp": 52.417,
-  "results": 55.167,
-  "f1": 58.5,
-  "f2": 59,
-  "f3": 63.167,
-  "reframe": 67.833,
-  "step": 68.333,
-  "label3": 68.583,
-  "watch": 70.583,
-  "halt0": 73.5,
-  "halt": 74.833,
-  "blinkR": 75.333,
-  "push2": 75,
-  "payoff": 76,
-  "firm": 77.083,
-  "set": 79.083,
-  "clink": 79.5,
-  "settle": 79.833,
-  "end": 81.917,
-  "frames": 1966
+  "label2": 26.75,
+  "setup": 31.5,
+  "src2": 31.583,
+  "y2008": 32,
+  "nRay": 33.583,
+  "nWil": 34.5,
+  "nGro": 35.583,
+  "pan": 36.667,
+  "recall": 38.833,
+  "angry2": 41.167,
+  "open": 41.583,
+  "split": 42.083,
+  "rum": 43.333,
+  "reap": 46.333,
+  "persp": 48.083,
+  "results": 49.75,
+  "f1": 52.833,
+  "f2": 53.75,
+  "f3": 57.25,
+  "reframe": 60.833,
+  "step": 61.25,
+  "label3": 61.75,
+  "watch": 63.5,
+  "halt0": 66.833,
+  "halt": 68.083,
+  "blinkR": 68.5,
+  "push2": 68.25,
+  "payoff": 69.25,
+  "firm": 69.833,
+  "set": 71.917,
+  "clink": 72.25,
+  "release": 72.583,
+  "settle": 73.083,
+  "end": 74.708,
+  "frames": 1793
  },
  "clicks": {
-  "what": "the ratchet steps (frames), also cues s04.belt.click.NNN: faster with the passes, then winding down to T.halt",
+  "what": "the visible ratchet steps (frames), also cues s04.belt.click.NNN: the belt indexes while each replay rides in, faster pass by pass, then in REFRAME at an even pace, winding down to T.halt",
   "frames": [
-   610,
-   616,
-   624,
+   566,
+   570,
+   574,
+   578,
+   582,
    634,
-   640,
-   648,
-   654,
-   662,
+   638,
+   642,
+   646,
    668,
+   670,
+   672,
+   674,
    676,
-   682,
-   690,
-   694,
-   698,
+   678,
    704,
+   706,
    708,
-   712,
-   716,
-   722,
-   726,
+   710,
+   727,
+   728,
+   729,
    730,
-   734,
-   736,
+   731,
+   732,
+   739,
    740,
-   744,
-   748,
-   750,
-   754,
-   756,
-   758,
-   760,
-   762,
-   764,
-   766,
-   768,
-   770,
-   772,
-   774,
-   776,
-   778,
-   780,
-   782,
-   784,
-   786,
-   788,
-   790,
-   1630,
-   1632,
-   1636,
-   1638,
-   1640,
-   1644,
-   1646,
-   1648,
-   1652,
-   1654,
-   1656,
-   1660,
-   1662,
-   1664,
-   1668,
-   1670,
-   1672,
-   1676,
-   1678,
-   1680,
-   1684,
-   1686,
-   1688,
-   1692,
-   1694,
-   1696,
-   1700,
-   1702,
-   1704,
-   1708,
-   1710,
-   1712,
-   1716,
-   1718,
-   1720,
-   1724,
-   1726,
-   1728,
-   1732,
-   1734,
-   1736,
-   1740,
-   1742,
-   1744,
-   1748,
-   1750,
-   1752,
-   1756,
-   1758,
-   1760,
-   1764,
-   1766,
-   1770,
-   1772,
-   1776,
-   1780,
-   1788
+   1482,
+   1486,
+   1490,
+   1494,
+   1526,
+   1530,
+   1534,
+   1538,
+   1570,
+   1574,
+   1578,
+   1582,
+   1606,
+   1610,
+   1614,
+   1620,
+   1626,
+   1634
+  ],
+  "teeth": [
+   3,
+   3,
+   2,
+   3,
+   3,
+   4,
+   3,
+   4,
+   3,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   4,
+   3,
+   4,
+   3,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   7,
+   7,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   4,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
   ]
  },
- "standins": "see the render log: every piece drawn by src/s04_standins.js is a stand-in until Cast and Sets land theirs"
+ "marks": {
+  "lap": [
+   385,
+   1182
+  ],
+  "rest": [
+   822,
+   1050
+  ],
+  "stepOff": [
+   -20,
+   1580,
+   1.3
+  ],
+  "bubbleB": [
+   468,
+   1220
+  ],
+  "findings": "precise (PDF page 1), 44 px, column x 62-530 from y 978"
+ }
 }

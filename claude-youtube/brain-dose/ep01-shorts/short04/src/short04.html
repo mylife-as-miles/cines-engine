@@ -78,7 +78,7 @@ function buildT() {
   T.label2 = q12(Wd('S4_7', 'anger'));                                  // ANGER RUMINATION
   // ---- SETUP: evidence [2]
   T.setup = q12(Math.max(T.passes[5] + 6 / 12, Wd('S4_8', 'In') - 0.3));
-  T.src2 = T.setup + 3 / 12;
+  T.src2 = T.setup + 1 / 12;
   T.y2008 = q12(Math.max(T.src2 + 2 / 12, Wd('S4_8', '2008')));
   T.nRay = q12(Wd('S4_8', 'Rebecca')); T.nWil = q12(Wd('S4_8', 'Frank')); T.nGro = q12(Wd('S4_8', 'James'));
   T.pan = q12(Math.max(T.nGro + 10 / 12, Wd('S4_8', 'conducted')));    // pan down the canvas to the participant (8 drawings)
@@ -175,7 +175,7 @@ function visitorAt(t) {
   if (t < L + 8 / 12) return { o: { pose: 's04_vis_walk_away', drawing: dr(t, L + 4 / 12) % 4, x: pick(t, xs), scale: 1.49 }, door: 0 };
   const E = L + 8 / 12, d = pick(t, [[E, 0], [E + 2 / 12, 1], [E + 4 / 12, 2], [E + 10 / 12, 3], [E + 14 / 12, 4]]);
   const door = pick(t, [[E, 0], [E + 4 / 12, .18], [E + 6 / 12, .36], [E + 8 / 12, .5], [E + 10 / 12, .62]]);
-  if (t >= E + 20 / 12) return { o: null, door };
+  if (on(t, E + 20 / 12)) return { o: null, door };
   const o = { pose: 's04_vis_exit', drawing: d, x: d >= 3 ? 906 : 896, scale: d >= 4 ? 1.44 : d >= 3 ? 1.47 : 1.48, y: d >= 4 ? TEA.floor - 10 : TEA.floor };
   return { o, door, clip: d >= 3 ? [850, 0, 170, TEA.floor - 4] : null };
 }
@@ -232,7 +232,7 @@ function shotTEA(t, g) {
 // two rows (Sets' researchCanvas 'faces'), each a seated participant (Cast's participant) facing a screen with Cast's
 // face; a password bubble over each head (bubble B moved right, clear of participant A's legs); source card [1]
 const FACE_R = 96, FROW = K.RES.faces.rows;
-const BUB = [{ x: 300, y: 552, s: 1.1, to: [282, 682] }, { x: 468, y: 1214, s: .9, to: [296, 1150] }];
+const BUB = [{ x: 300, y: 552, s: 1.1, to: [282, 682] }, { x: 468, y: 1220, s: .9, to: [296, 1156] }];
 const faceCam0 = () => ({ k: LAPS.r * MATCH.k / FACE_R, px: FROW[0].screen.x, py: FROW[0].screen.y, fx: MATCH.fx, fy: MATCH.fy });
 const CANVAS0 = { k: 1, px: 540, py: 960 };
 function faceMood(t, row) {
@@ -250,10 +250,13 @@ function shotFACES(t, g) {
   g.save(); S04.applyCam(g, cam);
   const who = on(t, T.turn2 + 2 / 12) ? [2, 1] : [0, 3];
   const res = K.researchCanvas(g, { layout: 'faces', lw, t, mood: [faceMood(t, 0), faceMood(t, 1)], who, pw: [-1, -1], bleed: 200 });
+  // screen B is idle (blank) through the pull-back and comes on as it lands, so no face crosses the caption band
+  if (t < T.pullF + 6 / 12) { const R = FROW[1].screen; g.fillStyle = TOK.paper; g.fillRect(R.x - R.w / 2, R.y - R.h / 2, R.w, R.h); }
   const tense = on(t, T.angrier) ? eprog(t, T.angrier, 3) : 0;
   [0, 1].forEach(n => {
     const rem = on(t, T.pw);
-    const o = { n, lw, pose: rem ? 's04_p1_remember' : 's04_p1_watch', drawing: rem ? (dr(t, T.pw) + n * 2) % 4 : D12(t) % 2 };
+    const pose = rem ? 's04_p1_remember' : 's04_p1_watch';   // Cast's loops on their own exposure (B half a loop behind A)
+    const o = { n, lw, pose, drawing: P.drawingAt(pose, Math.max(0, t - (rem ? T.pw : T.faces)) + n * (rem ? 12 : 20) / 24).drawing };
     if (n === 0 && tense) Object.assign(o, { anger: .6 * tense, flush: .35 * tense });
     const b = blinkAt(t, n ? [T.src1 + 6 / 12, T.memory + 4 / 12] : [T.turn1 + 8 / 12]); if (b) o.blink = b;
     P.participant(g, o);
@@ -343,7 +346,7 @@ function passPlan() {
   const out = [];
   const P_ = T.passes, ride = [10, 8, 6, 4, 3, 3], every = [4, 4, 2, 2, 1, 1];   // ride (drawings), a step every n frames
   P_.forEach((c, i) => {
-    const gap = i + 1 < P_.length ? Math.round((P_[i + 1] - c) * 12) : 8;
+    const gap = i + 1 < P_.length ? Math.round((P_[i + 1] - c) * 12) : Math.round((T.setup - c) * 12) - 1;   // the last lands before the cut
     const arrive = c - 2 / 12;
     const R = Math.min(ride[i], i ? Math.round((arrive - P_[i - 1]) * 12) - 1 : ride[i]);
     const f1 = Math.round(arrive * 24), f0 = f1 - R * 2, ev = every[i];
@@ -376,7 +379,7 @@ function drawReplay(g, t, p, lw, o) {
   const alpha = tq < appear + 1 / 12 ? .5 : k >= 3 ? [.55, .25][k - 3] : 1;
   g.save(); g.globalAlpha *= alpha;
   P.replay(g, Object.assign({ x, y: BELT_Y, lw, outlineFill: FIELD_M, sphere: true, sphereOutline: !!o.ghost, aims: { give: [SPH2.x, SPH2.y] } },
-    d == null ? { pose: 's04_vis_hold', drawing: D12(tq) % 2 } : { pose: 's04_vis_give', drawing: d }));
+    d == null ? { pose: 's04_vis_hold', drawing: P.drawingAt('s04_vis_hold', tq - appear).drawing } : { pose: 's04_vis_give', drawing: d }));
   g.restore();
 }
 // Sam on the belt at time t (REPLAY): judders between passes; receive_stack through each pass (its new sphere to the heap)
@@ -385,7 +388,9 @@ function samBeltAt(t, heapN) {
     const k = dr(t, p.c);
     if (k >= 0 && k < p.n) {
       const ds = P.passDrawings(p.n);
-      return { pose: 's04_sam_receive_stack', drawing: ds[k], aims: { heap: heapNext(p.i) } };
+      const d = ds[k], hp = { 2: .3, 3: .55, 4: .8, 5: 1 }[d];
+      return { pose: 's04_sam_receive_stack', drawing: d, aims: { heap: heapNext(p.i) },
+        sphere: (g, b) => K.sphere(g, b.x, b.y, b.which === 2 && hp != null ? lerp(b.r, HEAP.r, hp) : b.r, { squash: b.squash, lw: b.lw }) };
     }
   }
   return { pose: 's04_sam_conveyor', drawing: D12(t) % 2 };
@@ -401,14 +406,11 @@ function reframePlan() {
     out.push({ i, c, arrive, f0, f1, steps, n: 6, base: base + RIDE_CLICKS * i, ghost: true });
     c = q12(c + 22 / 12); i++;
   }
-  // the last ride: it starts as "outside" begins and winds down, the steps spreading out, the last one on T.halt
-  const fA = Math.round(T.halt0 * 24), fB = Math.round(T.halt * 24), N = 6, steps = [];
-  let lastF = fA;
-  for (let k = 1; k <= N; k++) {
-    const u = 1 - (1 - k / N) * (1 - k / N) * 0 - 0, v = Math.sqrt(k / N);   // the steps spread out (sqrt spacing)
-    let ff = fA + Math.round((fB - fA) * v / 2) * 2; if (ff <= lastF) ff = lastF + 2; if (k === N) ff = fB;
-    steps.push([ff, Math.round(RIDE_CLICKS * (1 - (1 - k / N) * (1 - k / N)))]); lastF = ff;
-  }
+  // the last ride: it rides in from "outside" and winds down, the steps getting smaller and further apart, the last one
+  // on T.halt; it stops 6 clicks short of the station (x 820), so it never reaches him
+  const fA = Math.round(T.halt0 * 24), fB = Math.round(T.halt * 24), TEETH = [2, 2, 1, 1, 1, 1], WT = [1, 2, 2, 3, 3, 4];
+  const steps = []; let ff = fA, n = 0;
+  WT.forEach((w, k) => { ff = k === WT.length - 1 ? fB : Math.max(ff + 2, fA + 2 * Math.round((fB - fA) * WT.slice(0, k + 1).reduce((a, b) => a + b) / 15 / 2)); n += TEETH[k]; steps.push([ff, n]); });
   WIND = { i, c: null, arrive: T.halt, f0: fA, f1: fB, steps, n: 0, base: base + RIDE_CLICKS * i, ghost: true, last: true };
   out.push(WIND);
   return out;
@@ -429,7 +431,7 @@ function drawReplay2(g, t, p, lw) {
   const alpha = t < appear + 1 / 12 ? .5 : k >= 3 ? [.55, .25][k - 3] : 1;
   g.save(); g.globalAlpha *= alpha;
   P.replay(g, Object.assign({ x, y: BELT_Y, lw, outlineFill: FIELD_M, sphere: true, sphereOutline: true, aims: { give: [SPH2.x, SPH2.y] } },
-    d == null ? { pose: 's04_vis_hold', drawing: p.last && on(t, T.halt) ? 0 : D12(t) % 2 } : { pose: 's04_vis_give', drawing: d }));
+    d == null ? { pose: 's04_vis_hold', drawing: P.drawingAt('s04_vis_hold', t - appear).drawing } : { pose: 's04_vis_give', drawing: d }));
   g.restore();
 }
 function shotREPLAY(t, g) {
@@ -499,14 +501,14 @@ function watchDrawing(t) {
 // ===================================================================================== SETUP: evidence [2]
 const PAN = 1240;                      // the canvas pans down this far from the names to the participant
 function shotSETUP(t, g) {
-  const cam = S04.camAt(t, [{ t: T.setup, k: 1, px: 540, py: 960 }, { t: T.pan, k: 1, px: 540, py: 960 },
-    { t: T.pan + 8 / 12, k: 1, px: 540, py: 960 + PAN, ease: 'smooth' }, { t: T.recall, k: 1, px: 540, py: 960 + PAN },
+  const cam = S04.camAt(t, [{ t: T.setup, k: 1, px: 540, py: 960 }, { t: T.pan, k: 1.04, px: 540, py: 900, ease: 'linear' },
+    { t: T.pan + 8 / 12, k: 1, px: 540, py: 960 + PAN, ease: 'smooth' }, { t: T.recall, k: 1.025, px: 545, py: 955 + PAN, ease: 'linear' },
     { t: T.open + 4 / 12, k: 1.04, px: 560, py: 940 + PAN, ease: 'smooth' }]);
   const lw = LW / cam.k;
   field(g, TOK.cream);
   g.save(); S04.applyCam(g, cam);
   // the year and the three names on their card, each on its word
-  K.namesCard(g, { lw, t: { card: t - (T.src2 + 1 / 12), year: t - T.y2008, names: [t - T.nRay, t - T.nWil, t - T.nGro] } });
+  K.namesCard(g, { lw, t: { card: t - T.setup, year: t - T.y2008, names: [t - T.nRay, t - T.nWil, t - T.nGro] } });
   // the participant (after the pan): recalls on "recalled" (eyes up, a fist to the chin); the memory frame grows out of the head
   if (on(t, T.pan)) {
     const recall = on(t, T.recall), hot = on(t, T.angry2);
@@ -517,7 +519,7 @@ function shotSETUP(t, g) {
     const d = recall ? pick(t, [[T.recall, 1], [T.recall + 2 / 12, 2]]) : 0;
     const o = { pose: 's04_p2_recall', drawing: d, lw };
     if (hot) Object.assign(o, { anger: .45 * eprog(t, T.angry2, 3), flush: .3 * eprog(t, T.angry2, 3) });
-    const b = blinkAt(t, [T.pan + 12 / 12]); if (b) o.blink = b;
+    const b = blinkAt(t, [T.pan + 10 / 12, T.recall - 6 / 12]); if (b) o.blink = b;
     P.recall(g, o);
     g.restore();
     set.front(g);
@@ -529,8 +531,10 @@ function shotSETUP(t, g) {
 // ===================================================================================== SPLIT + RESULTS: evidence [2]
 const RES_Y = 978, RES_W = 468, RES_X = 62;   // the findings' column (PDF page-1 wording, 44 px); ends clear of the captions
 function shotSPLIT(t, g) {
-  const lw = LW;
+  // the split opens close on the two frames (carrying SETUP's push on) and settles back to the page by "dwell"
+  const cam = S04.camAt(t, [{ t: T.split, k: 1.06, px: 540, py: 880 }, { t: T.rum, k: 1, px: 540, py: 960, ease: 'out' }]), lw = LW / cam.k;
   field(g, TOK.cream);
+  g.save(); S04.applyCam(g, cam);
   const res = on(t, T.results) ? eprog(t, T.results, 4) : 0;
   const slide = res * 620;
   const sp = K.split(g, { lw, t, rum: t - T.rum, reap: t - T.reap, observer: t - T.persp, frameY: lerp(800, 760, res), slide });
@@ -543,14 +547,17 @@ function shotSPLIT(t, g) {
     const o = on(t, T.rum) ? { pose: 's04_p2_dwell', t: t - T.rum } : { pose: 's04_p2_recall', drawing: 2 };
     if (o.t != null) { o.drawing = P.drawingAt('s04_p2_dwell', o.t).drawing; delete o.t; }
     if (on(t, T.rum)) Object.assign(o, { flush: .35 * eprog(t, T.rum, 4) });
+    const bl = blinkAt(t, [T.split + 5 / 12]); if (bl) o.blink = bl;
     P.recall(g, Object.assign({ side: 'left', lw }, o));
     g.restore();
   }
   chair(650, 1340);
   const oR = on(t, T.reap) ? { pose: 's04_p2_reframe', drawing: P.drawingAt('s04_p2_reframe', t - T.reap).drawing } : { pose: 's04_p2_recall', drawing: 2 };
+  const bR = blinkAt(t, [T.split + 10 / 12, T.reap - 12 / 12]); if (bR) oR.blink = bR;
   P.recall(g, Object.assign({ side: 'right', lw }, oR));
   // the results: three findings for the rumination condition, one on each of their words (no numbers)
   if (on(t, T.results)) K.results(g, { t: [t - T.f1, t - T.f2, t - T.f3], x: RES_X, y: RES_Y, w: RES_W, size: 44, wording: 'precise', lw });
+  g.restore();
   K.sourceCard(g, 2, 60, 292, {});
 }
 
