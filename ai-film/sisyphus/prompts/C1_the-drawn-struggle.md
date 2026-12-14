@@ -164,3 +164,11 @@ The weight has become too much even for a drawing: the audience feels the line i
 ## Take log
 
 - t1:
+
+## Take log
+
+- t1 (made by the author in Weave, HappyWan reference-to-video; received 14 Dec, 05:58 UTC; `out/intake/take_0543.mp4`): 1920×1080, 24 fps, 625 frames, 26.04 s, sound on (guide only), no cuts. **Kept.**
+  - 0–8 s flat colour cel on model: the eye close-up (the iris opens at 958, 552, 2.8 times the size of L1's last live iris), pulling back to the push up the slope; one flat shadow tone, no hatching. The hand on the stone at 2.4 s is correct.
+  - 8–10.4 s the colour drains inside the drawing (paper 163 → 250, colour gone by frame 250); from 10.4 s black brush ink on white only (paper 250, saturation 0.2, almost no grey), so the ink pass is not needed.
+  - 17–23 s the reduction: the stone swells to dominate and the man shrinks to a small figure, more drawn than the "three or four strokes" asked, still reading.
+  - 23.4–26 s the fall: the stone rolls back down to the left through his figure (the white stone drawn over him, his lines faint inside it), and he is left above and to the right, arms raised, as asked; the last drawing has the stone on the line at the lower left.
