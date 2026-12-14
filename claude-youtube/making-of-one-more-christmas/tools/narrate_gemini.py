@@ -11,7 +11,10 @@
          (audio/vo/lines_prev.json, written by the join, holds the clock the old words were on); --only - keeps them all.
 
 script.json "air": {"C13": [[37.708, 0.15]]} puts that much silence into a chapter at that point of its own reading (the
-seconds from its first sound, before any air), where a film clip needs a longer pause to play in.
+seconds from its first sound, before any air), where a film clip needs a longer pause to play in. script.json "cut":
+{"C05": [[7.072, 9.192]]} takes that span out of a chapter's reading (its own time, before air; cut in pauses), so a
+wrong clause can be dropped without a new paid take; air times are then on the cut chapter's clock. A chapter with a
+new cut is re-timed with --words --only <it>.
 
 script.json: {"voice": "Leda", "style": "...", "lines": [{"id", "chapter", "text", "say"?, "pause_after"}]}. A line's "say"
 is what is sent when it must be spelled for the ear ("Sin-eez engine"); its "text" stays the script's. The direction
@@ -96,11 +99,20 @@ def speak():
         i0, i1 = np.flatnonzero(env)[[0, -1]]
         a = a[max(0, i0 - int(0.04 * sr)):min(len(a), i1 + int(0.06 * sr))]
         a = librosa.resample(a.astype(np.float64), orig_sr=sr, target_sr=SR_OUT)
+        cut = sorted(S.get('cut', {}).get(cid, []))           # [t0, t1]: a span taken out of the reading (the chapter's
+        for c0, c1 in reversed(cut):                           # own time), to correct a line without a new paid take;
+            x = int(0.008 * SR_OUT); r = np.linspace(1.0, 0.0, x)   # cut in pauses, joined with an 8 ms crossfade
+            k0, k1 = int(c0 * SR_OUT), min(len(a), int(c1 * SR_OUT))
+            if k1 >= len(a):
+                a = a[:k0].copy(); a[-x:] *= r
+            else:
+                a = np.concatenate([a[:k0 - x], a[k0 - x:k0] * r + a[k1 - x:k1] * r[::-1], a[k1:]])
         air = sorted(S.get('air', {}).get(cid, []))           # [t, s]: s seconds of silence put in at t (the chapter's
-        for at, s in reversed(air):                            # own time, before any air) to give a clip its pause
+        for at, s in reversed(air):                            # own time after any cut, before any air) for a clip's pause
             k = int(at * SR_OUT); a = np.concatenate([a[:k], np.zeros(int(s * SR_OUT)), a[k:]])
         rows.append({'id': cid, 'start': round(t, 3), 'end': round(t + len(a) / SR_OUT, 3),
-                     'text': ' '.join(l['text'] for l in lines), 'lines': [l['id'] for l in lines], 'air': air})
+                     'text': ' '.join(l['text'] for l in lines), 'lines': [l['id'] for l in lines], 'air': air,
+                     **({'cut': cut} if cut else {})})
         parts.append(a); t += len(a) / SR_OUT
         gap = np.zeros(int(lines[-1].get('pause_after', 1.0) * SR_OUT)); parts.append(gap); t += len(gap) / SR_OUT
     y = np.concatenate(parts)

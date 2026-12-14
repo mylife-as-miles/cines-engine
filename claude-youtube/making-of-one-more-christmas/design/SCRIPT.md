@@ -2,7 +2,7 @@
 
 About 5 minutes. Narrated by Gemini TTS, voice Leda. Every fact is from `research/01_one_more_christmas.md` and `ai-film/one-more-christmas/design/REVIEWS.md`. SCREEN says what the picture shows; real material plays on the dark monitor (moving) or on cream prints (stills). "Osita" is sent as "Oh-SEE-tah".
 
-Spoken words: 744, about 5.1 minutes at Leda's measured pace in the earlier explainer (about 2.45 words a second), plus a 10 s cold open and an 8 s end card.
+Spoken words: 734, about 5.0 minutes at Leda's measured pace in the earlier explainer (about 2.45 words a second), plus a 10 s cold open and an 8 s end card.
 
 ## 0. Cold open
 
@@ -68,20 +68,20 @@ Spoken words: 744, about 5.1 minutes at Leda's measured pace in the earlier expl
 
 ## 5. The prompt
 
-*96 words, about 39 s*
+*86 words, about 35 s*
 
 - **C05_01** Each beat gets one prompt, written like a director's shot sheet.  
   SCREEN: The prompt document (prompts/K04_wanted.md, the text block) slides onto the desk.
-- **C05_02** Fifteen sections, always in the same order, ending with every cut and its time.  
-  SCREEN: Section names light down the page: SCENE INTENT, GLOBAL LOCKS, COLOUR KEY ... CUT-BY-CUT BREAKDOWN ... FINAL STATE.
+- **C05_02** Fifteen sections, always in the same order.  
+  SCREEN: Section names light down the page: SCENE INTENT, GLOBAL LOCKS, COLOUR KEY ... CUT-BY-CUT BREAKDOWN ... FINAL STATE. (Voiced as '..., ending with every cut and its time.' That clause was cut from the reading: the cut-by-cut breakdown is section 8 of 15, not the last.)
 - **C05_03** The locks are blunt. Exactly three buttons. No fingers. No toes. Mouths stay closed.  
   SCREEN: The ANIMATION LOCKS line, word by word.
 - **C05_04** Nine sheets go in as numbered images, and one line says how to use them: take the designs and the places, never the layout.  
   SCREEN: @Image 1 to 9: the nine sheets of K04 in order (C01, C02, C03, C00, E01, E02, E03, P04, P02) in a strip; the 'Reference use' line lit.
 - **C05_05** The cut times have to add up to the exact length of the take.  
   SCREEN: A 45 s bar divides into K04's nine cuts: 5, 5, 3, 6, 5, 4, 6, 5, 6.
-- **C05_06** And every fault already seen goes into the negatives, by name: the scowl, the pink wash, a fourth button.  
-  SCREEN: The NEGATIVE list scrolls; three items light.
+- **C05_06** And every fault already seen goes into the negatives, by name: the scowl, the pink wash.  
+  SCREEN: The NEGATIVE list scrolls; two items light. (Voiced with ', a fourth button' at the end, cut from the reading: a fourth button is in the negatives as a guard, but no record shows one was ever seen.)
 
 ## 6. Takes in CapCut
 

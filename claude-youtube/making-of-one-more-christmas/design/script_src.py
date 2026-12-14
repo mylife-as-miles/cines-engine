@@ -52,16 +52,16 @@ CH = [
  (5, 'The prompt', [
   ('C05_01', "Each beat gets one prompt, written like a director's shot sheet.", None, 0.3,
    "The prompt document (prompts/K04_wanted.md, the text block) slides onto the desk."),
-  ('C05_02', "Fifteen sections, always in the same order, ending with every cut and its time.", None, 0.3,
-   "Section names light down the page: SCENE INTENT, GLOBAL LOCKS, COLOUR KEY ... CUT-BY-CUT BREAKDOWN ... FINAL STATE."),
+  ('C05_02', "Fifteen sections, always in the same order.", None, 0.3,
+   "Section names light down the page: SCENE INTENT, GLOBAL LOCKS, COLOUR KEY ... CUT-BY-CUT BREAKDOWN ... FINAL STATE. (Voiced as '..., ending with every cut and its time.' That clause was cut from the reading: the cut-by-cut breakdown is section 8 of 15, not the last.)"),
   ('C05_03', "The locks are blunt. Exactly three buttons. No fingers. No toes. Mouths stay closed.", None, 0.3,
    "The ANIMATION LOCKS line, word by word."),
   ('C05_04', "Nine sheets go in as numbered images, and one line says how to use them: take the designs and the places, never the layout.", None, 0.3,
    "@Image 1 to 9: the nine sheets of K04 in order (C01, C02, C03, C00, E01, E02, E03, P04, P02) in a strip; the 'Reference use' line lit."),
   ('C05_05', "The cut times have to add up to the exact length of the take.", None, 0.3,
    "A 45 s bar divides into K04's nine cuts: 5, 5, 3, 6, 5, 4, 6, 5, 6."),
-  ('C05_06', "And every fault already seen goes into the negatives, by name: the scowl, the pink wash, a fourth button.", None, 0.6,
-   "The NEGATIVE list scrolls; three items light."),
+  ('C05_06', "And every fault already seen goes into the negatives, by name: the scowl, the pink wash.", None, 0.6,
+   "The NEGATIVE list scrolls; two items light. (Voiced with ', a fourth button' at the end, cut from the reading: a fourth button is in the negatives as a guard, but no record shows one was ever seen.)"),
  ]),
  (6, 'Takes in CapCut', [
   ('C06_01', "Who pressed the button? Osita did, in CapCut Video Studio, with Seedance 2.5 4K.", "Who pressed the button? Oh-SEE-tah did, in CapCut Video Studio, with Seedance 2.5 4K.", 0.3,
@@ -142,8 +142,11 @@ open(os.path.join(ROOT, 'design/SCRIPT.md'), 'w').write('\n'.join(md) + '\n')
 os.makedirs(os.path.join(ROOT, 'audio/vo'), exist_ok=True)
 json.dump({'voice': 'Leda', 'lead_s': 10.0,
            # air: silence put into a chapter at its own time (seconds from its first sound) so the film's score is heard alone:
-           # 2 s after 'when the gift falls' (C08), 4 s on the film's last image after 'welcomed as a guest' (C09)
-           'air': {'C08': [[18.6, 2.0]], 'C09': [[26.42, 4.0]]},
+           # 2 s after 'when the gift falls' (C08: in the pause before 'Later'), 4 s on the film's last image after
+           # 'welcomed as a guest' (C09)
+           'air': {'C08': [[18.05, 2.0]], 'C09': [[26.42, 4.0]]},
+           # cut: spans taken out of a chapter's reading (its own time), two clauses that were not true (see C05_02, C05_06)
+           'cut': {'C05': [[7.072, 9.192], [34.152, 99.0]]},
            'style': 'warm, clear, friendly explainer narration; unhurried; a smile in the voice on the lighter lines',
            'lines': lines}, open(os.path.join(ROOT, 'audio/vo/script.json'), 'w'), indent=1, ensure_ascii=False)
 print(words, 'words', len(lines), 'lines', round(words/2.45/60 + 18/60, 2), 'min est')

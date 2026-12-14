@@ -61,8 +61,8 @@
   {
    "id": "C05",
    "start": 140.328,
-   "end": 175.458,
-   "text": "Each beat gets one prompt, written like a director's shot sheet. Fifteen sections, always in the same order, ending with every cut and its time. The locks are blunt. Exactly three buttons. No fingers. No toes. Mouths stay closed. Nine sheets go in as numbered images, and one line says how to use them: take the designs and the places, never the layout. The cut times have to add up to the exact length of the take. And every fault already seen goes into the negatives, by name: the scowl, the pink wash, a fourth button.",
+   "end": 172.36,
+   "text": "Each beat gets one prompt, written like a director's shot sheet. Fifteen sections, always in the same order. The locks are blunt. Exactly three buttons. No fingers. No toes. Mouths stay closed. Nine sheets go in as numbered images, and one line says how to use them: take the designs and the places, never the layout. The cut times have to add up to the exact length of the take. And every fault already seen goes into the negatives, by name: the scowl, the pink wash.",
    "lines": [
     "C05_01",
     "C05_02",
@@ -71,12 +71,22 @@
     "C05_05",
     "C05_06"
    ],
-   "air": []
+   "air": [],
+   "cut": [
+    [
+     7.072,
+     9.192
+    ],
+    [
+     34.152,
+     99.0
+    ]
+   ]
   },
   {
    "id": "C06",
-   "start": 176.058,
-   "end": 213.158,
+   "start": 172.96,
+   "end": 210.06,
    "text": "Who pressed the button? Osita did, in CapCut Video Studio, with Seedance 2.5 4K. The plan changed three times in an hour, and came back to CapCut, because the rules say made in CapCut. Then Claude made a mistake. Osita wanted forty-five seconds a beat. Claude split it into twenty-six and nineteen. Osita's answer: follow my forty-five second line. So each beat became forty-five seconds. The author's numbers are law. Each beat came back as two clips, joining almost exactly where the prompt planned a cut.",
    "lines": [
     "C06_01",
@@ -89,8 +99,8 @@
   },
   {
    "id": "C07",
-   "start": 213.758,
-   "end": 253.258,
+   "start": 210.66,
+   "end": 250.16,
    "text": "Join the clips. Pull the police glow back from pink to red. Then three agents at once: one for the picture, one for the sound, one for the entry text. The picture reviewer judged it on the picture alone, and failed it. In the last second, he turns his back and walks toward the gate. That reads as escape: the opposite of the story. So the cut holds on the frame where he faces us, and the officer points to the hall. Push in on the bakery and the gate. Give the platter one more second. Bring the sound up to target. From the clips arriving to the fixed cut: eight and a half minutes.",
    "lines": [
     "C07_02",
@@ -105,8 +115,8 @@
   },
   {
    "id": "C08",
-   "start": 253.858,
-   "end": 284.118,
+   "start": 250.76,
+   "end": 281.02,
    "text": "The music is written in Python, every note. A celesta theme for him, in F major. Plucked strings for the chase, in D minor. A soft bed of strings underneath. Every cue is pinned to the picture. The chase stops dead when the gift falls. Later, the music goes silent, so the chair's scrape lands alone. The theme comes back when he gives the gift away, and swells when he takes his seat.",
    "lines": [
     "C08_01",
@@ -117,15 +127,15 @@
    ],
    "air": [
     [
-     18.6,
+     18.05,
      2.0
     ]
    ]
   },
   {
    "id": "C09",
-   "start": 284.418,
-   "end": 314.838,
+   "start": 281.32,
+   "end": 311.74,
    "text": "What we'd keep: references before footage. Locks in plain words. Fresh eyes on the picture. Music on the picture's clock. What fell short: the 4K is an upscale of 1080p clips, and one officer still runs past too tall. The last commit landed twelve minutes before the deadline. He was wanted as a cookie. He was welcomed as a guest.",
    "lines": [
     "C09_01",
@@ -142,8 +152,8 @@
   },
   {
    "id": "C10",
-   "start": 315.838,
-   "end": 319.408,
+   "start": 312.74,
+   "end": 316.31,
    "text": "One More Christmas. A film by Osita Miles.",
    "lines": [
     "C10_01"

@@ -4,7 +4,7 @@
  "air": {
   "C08": [
    [
-    18.6,
+    18.05,
     2.0
    ]
   ],
@@ -12,6 +12,18 @@
    [
     26.42,
     4.0
+   ]
+  ]
+ },
+ "cut": {
+  "C05": [
+   [
+    7.072,
+    9.192
+   ],
+   [
+    34.152,
+    99.0
    ]
   ]
  },
@@ -147,7 +159,7 @@
   {
    "id": "C05_02",
    "chapter": 5,
-   "text": "Fifteen sections, always in the same order, ending with every cut and its time.",
+   "text": "Fifteen sections, always in the same order.",
    "pause_after": 0.3
   },
   {
@@ -171,7 +183,7 @@
   {
    "id": "C05_06",
    "chapter": 5,
-   "text": "And every fault already seen goes into the negatives, by name: the scowl, the pink wash, a fourth button.",
+   "text": "And every fault already seen goes into the negatives, by name: the scowl, the pink wash.",
    "pause_after": 0.6
   },
   {
