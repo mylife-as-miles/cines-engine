@@ -1387,13 +1387,23 @@
  },
  "marks": {
   "lap": [
-   385,
+   340,
    1182
   ],
   "rest": [
    822,
    1050
   ],
+  "lapEnd": [
+   385,
+   1222
+  ],
+  "restEnd": [
+   812,
+   1094
+  ],
+  "sphereOnScreenFromReframe": 120,
+  "teaCameraShift": 40,
   "stepOff": [
    -20,
    1580,
@@ -1403,6 +1413,6 @@
    468,
    1220
   ],
-  "findings": "precise (PDF page 1), 44 px, column x 62-530 from y 978"
+  "findings": "precise (PDF page 1), 44 px, column x 62-530 from y 940"
  }
 }

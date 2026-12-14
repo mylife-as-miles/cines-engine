@@ -148,13 +148,13 @@ const heapNext = n => { PROBE.setTransform(1, 0, 0, 1, 0, 0); return K.heap(PROB
 
 // ===================================================================================== the tea room (TEA, ALONE, PAYOFF)
 const TEA = K.TEA;
-const LAP = [385, 1182];            // the sphere in his lap: 20 px left of Sets' (405, 1182), clear of the cup's handle
+const LAP = [340, 1182];            // the sphere in his lap: 65 px left of Sets' (405, 1182), so his near hand on it clears the cup's handle
 const REST = [822, 1050];           // set down on the table: Sets' rest (r 140), clear of the saucer
 const SAM_AIMS = { lap: LAP, rest: REST };
 // From the REFRAME cut to the last frame his sphere keeps ONE on-screen radius, R_END px: sphereR = R_END / camera k
 // (REFRAME k 1 -> .84, PAYOFF k 1.25). In the payoff (r 96 page px) it sits on his lap and on the table at these marks.
 const R_END = 120;
-const LAP_END = [400, 1318 - R_END / TEA.cams.close.k], REST_END = [812, 1190 - R_END / TEA.cams.close.k];   // on his thighs (y 1318) / the table top (1190)
+const LAP_END = [385, 1318 - R_END / TEA.cams.close.k], REST_END = [812, 1190 - R_END / TEA.cams.close.k];   // on his thighs (y 1318) / the table top (1190)
 const END_AIMS = { lap: LAP_END, rest: REST_END };
 // the tea-room cameras (TEA, ALONE, PAYOFF) sit TEA_DX px left of Sets' (Sam TEA_DX px right on screen), so his chair
 // back and left shoulder stay in frame; the door still reads on the right
