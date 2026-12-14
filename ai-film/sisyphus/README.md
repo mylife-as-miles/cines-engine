@@ -4,7 +4,7 @@
 
 ## Watch
 
-Nothing is rendered yet. The takes are made by the author in Figma Weave; the edit, sound, grade and title are made here (see `STATUS.md`).
+The final cut is `media/cut/SISYPHUS_v5.mp4` (90.125 s, 1920×1080, 24 fps; the takes' own Weave sound, −19.9 LUFS, true peak −1.8 dBTP). Earlier cuts v2–v4 sit beside it; `media/README.md` says what each file is and how to rebuild the cut. The takes were made by the author in Figma Weave (HappyWan reference-to-video); the edit, the 2D pass, the grade, the mix and the title were made in code here and, for v5's C1, by Codex (see `STATUS.md`).
 
 ## How it is built
 
