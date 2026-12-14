@@ -3,8 +3,9 @@
 The author, 14 December: "where is the cel animation before the hand drawn ink...!?" and, offered the choice, "Colour cel, then ink": live action → 2D colour cel animation → black brush ink → abstract ink → live. Written in the author's 2D AUTEUR template (`.claude/skills/cines-engine/assets/ai-film/auteur-video-prompt-2d.md`): 2D words only, no lens or camera terms.
 
 Choices of mine, for the author to overrule:
-- **Three cuts in one generation:** colour cel (9 s), black brush ink (8 s), the abstract and the fall (9 s). The test showed HappyWan cuts cleanly between media inside one generation.
-- **The colour drains here, for free:** cut 1 stays in colour to its end; over its last half second I lift the fills to white so only the line is left, then the ink cut follows. A drain asked of the model is untried; done in code it is exact.
+- **One continuous drawing, no cuts** (revised after the author: "the transition of live action to ink was bad... It wasn't fluid... the ink was made like live action looking 3D instead of being drawn"). The colour drains out and the line turns to brush ink inside the drawing; the stone swells; detail falls away; it falls. HappyWan is built for one continuous take. If the drain comes back wrong, the free drain in code is the fallback.
+- **Flat, drawn, never rendered:** the test's ink had volume shading on the stone and engraving hatching on the eye, which read as 3D. The style lock now forbids shading, hatching, rendered volume and light on forms, and asks for a hand-drawn line that boils slightly from drawing to drawing.
+- **The live-to-drawn change is its own short bridge** (`TB1_the-eye-becomes-a-drawing.md`), made after L1 and C1 from their meeting frames.
 - **A colour cel model sheet first (R07):** there is no colour cel reference yet, and a cel look without a model sheet drifts. R07 is an edit of R06 (`prompts/refs/R07_cel_sheet.md`): one still, before C1.
 - **The eye's place** is matched to L1's last frame in the edit (scale and position, free), since they are now separate generations.
 
@@ -22,9 +23,9 @@ Choices of mine, for the author to overrule:
 
 ## What to look for
 
-- Cut 1: clean black line and flat colour, one shadow tone, painted background held; the man on model; he pushes left to right.
-- Cut 2: black ink on white only; the stone swelling.
-- Cut 3: the man reduced to a few strokes; the stone tips back and falls left; the last drawing is its strike on the line.
+- One drawing from start to end, no cuts.
+- Flat: no shading, hatching or volume anywhere; the stone a flat shape in one outline.
+- 0–8 s colour cel; 8–10 s the colour drains and the line turns to brush; then black ink on white only; the man reduced to a few strokes; the stone tips back and falls left; the last drawing is its strike on the line.
 - Nothing photographic, 3D or CG anywhere; no text.
 
 ## The prompt
@@ -32,39 +33,39 @@ Choices of mine, for the author to overrule:
 ```text
 # AUTEUR VIDEO PROMPT
 
-## SISYPHUS — C1 · THE DRAWN STRUGGLE: COLOUR CEL, INK, ABSTRACTION
+## SISYPHUS — C1 · THE DRAWN STRUGGLE: COLOUR CEL BECOMES INK, INK BECOMES ALMOST NOTHING
 
 References: @Image 1 — colour cel model sheet: SISYPHUS, THE STONE AND THE SLOPE · @Image 2 — ink model sheet: SISYPHUS, THE STONE AND THE SLOPE IN BLACK BRUSH INK · @Image 3 — character sheet: SISYPHUS · @Image 4 — prop sheet: THE BOULDER
 
-Reference-to-video · 26 s · 3 cuts · 16:9 · 2D cel animation
+Reference-to-video · 26 s · 1 cut (one continuous drawing, no cuts within it) · 16:9 · 2D cel animation
 
 ---
 
 ## SCENE INTENT
 
-The middle of a silent art film about Sisyphus, where his effort becomes too great for a real image and the world turns to drawing. First the struggle in clean colour cel animation, then in black brush ink on white paper as the stone swells, then reduced to a white mass, a black arc and a few strokes of a man, until the stone tips back and falls. By the last drawing the audience has felt the weight in the line itself, and the stone is falling.
+The middle of a silent art film about Sisyphus, where his effort becomes too great for a real image and the world becomes a drawing. One continuous hand-drawn shot: the struggle in flat colour cel animation; the colour drains away and the clean line turns into rough black brush ink as the stone swells over him; the drawing loses everything but a white mass, a black arc and a few strokes of a man; the stone tips back and falls. By the last drawing the audience has felt the weight in the line itself, and the stone is falling.
 
 ---
 
 ## GLOBAL LOCKS
 
-**Style** — Cut 1: 2D colour cel animation as @Image 1: a clean black outline of even weight, flat colour fills, one cel-shade tone on the side away from the light, a held painted background; limited animation on twos with holds under load and short bursts of movement. Cuts 2 and 3: black brush ink on plain white paper as @Image 2: single strokes, heavy and wide where weight concentrates, thin and trembling where the body gives, dry-brush breaks at the end of fast strokes; no grey, no wash, no fill, no colour, no paper texture; held drawings, then bursts on ones. 2D cel animation only: not 3D, not CG, not photoreal, not live action.
-**Character model** — SISYPHUS on model as @Image 1 in colour and @Image 2 in ink, his design from @Image 3: a lean, strong labourer of about forty, short tight dark curls, a short dense dark beard, a heavy brow with a crease, deep-set dark eyes, a straight nose, lean ropy limbs, bare feet; in ink the brow one heavy stroke, the nose one line, the beard a solid black shape.
+**Style** — Hand-drawn 2D animation, flat, every frame a drawing on paper. 0–8 s: flat colour cel as @Image 1: a clean black outline, flat colour fills, one hard-edged shadow tone, a flat painted background. From 10 s: black brush ink on plain white paper as @Image 2: single brush strokes, heavy where weight concentrates, thin and trembling where the body gives, dry-brush breaks. Always flat: outlines and flat shapes only; no shading, no hatching, no cross-hatching, no stippling, no rendered volume, no light and shadow modelled on any form, no texture inside shapes, no gradients. The line boils slightly from drawing to drawing, as if each drawing were traced again by hand; animated on twos, with holds under the load and bursts on ones. 2D cel animation only: not 3D, not CG, not photoreal, not live action, not a filter over footage, not a sketch traced over a photograph, not an engraving.
+**Character model** — SISYPHUS on model as @Image 1 in colour and @Image 2 in ink, his design from @Image 3: a lean, strong labourer of about forty, short tight dark curls drawn as a solid dark shape, a short dense beard as a solid dark shape, a heavy brow as one thick stroke, a straight nose as one line, lean limbs in simple contour, bare feet; no muscle lines, no anatomy drawn inside the body.
 **Costume override** — none: a knee-length charcoal-brown waist wrap knotted at his LEFT hip, as @Image 3; he always faces right, so the knot stays on his far side; in ink the wrap in outline with a small black loop for the knot.
 
-**Background continuity** — the mountain: one slope rising from lower left to upper right at about 25 degrees, a narrow ridge at upper right. Cut 1: a held painted background of flat ash-grey rock under a flat low grey sky, the horizon line low on the left and climbing with the slope. Cuts 2 and 3: no background at all; the slope one rising black stroke on white paper.
+**Background continuity** — the mountain: one slope rising from lower left to upper right at about 25 degrees, a narrow ridge at upper right. 0–8 s: a held flat painted background, flat ash-grey rock under a flat pale grey sky, the horizon line low on the left and climbing with the slope. From 10 s: no background; the slope one rising black brushstroke on white paper.
 
-**Props and their state** — THE BOULDER as @Image 4, about two metres across, a head taller than him, a soft flat at its base and a shallow dent on its upper right; in colour cel a flat clay-red fill with a rust shadow tone and a few drawn pits; in ink a white shape held by one closed, weighted black ring. It moves only uphill to the right until it falls in cut 3; then only left and down.
+**Props and their state** — THE BOULDER as @Image 4, a head taller than him, a soft flat at its base and a shallow dent on its upper right: in colour a flat clay-red shape with one flat rust shadow tone on its lower right; in ink a flat white shape held by one closed, weighted black outline, the dent one short stroke, nothing else drawn inside it. It moves only uphill to the right until it falls; then only left and down.
 
 ---
 
 ## COLOUR KEY
 
-Cut 1: line black #111111, even weight; fills flat and muted: his skin a dusty olive-tan with one darker shadow tone, the wrap charcoal-brown, the stone Clay #B86A51 with a Rust #9C4C39 shadow tone, the slope Ash #797B76 with a Slate #494E4B shadow tone, the sky a flat pale Dust #B9AA91 grey; the light from the upper left, so every shadow tone sits on the lower right side of a form; no gradients, no glow, no highlights beyond one small tone on the stone's upper left. Cuts 2 and 3: two values only, black ink #111111 and white paper #FFFFFF; weight shown by line thickness, never by tone.
+0–8 s: line black #111111; flat fills, muted: his skin dusty olive-tan with one flat darker tone, the wrap charcoal-brown, the stone Clay #B86A51 with a flat Rust #9C4C39 tone, the slope Ash #797B76 with a flat Slate #494E4B tone, the sky flat pale grey; every shadow tone on the lower right side of a form, hard-edged. 8–10 s: the fills drain to white paper. From 10 s: two values only, black ink #111111 and white paper #FFFFFF; weight shown by line thickness, never by tone.
 
-**Influences, each with its purpose** — Marcell Jankovics, *Sisyphus* (1974): the ink cuts, the line that thickens under the load, the body deformed by effort, white negative space; grammar only, never his drawings · Michaël Dudok de Wit, *The Red Turtle*: the colour cel cut, wordless gesture, a clean line and flat, muted colour in a bare place. Influence is grammar, never imitation of drawings, characters or frames.
+**Influences, each with its purpose** — Marcell Jankovics, *Sisyphus* (1974): the ink, a single line that thickens under the load and deforms with effort, white negative space; grammar only, never his drawings · Michaël Dudok de Wit, *The Red Turtle*: the colour cel, wordless gesture, a clean line and flat muted colour in a bare place. Influence is grammar, never imitation of drawings, characters or frames.
 
-**Layout and timing** — flat 2D layouts, side view throughout; cut 1's painted background held still; cuts 2 and 3 on bare white paper; animation on twos with holds of 8 to 16 frames under the load and bursts on ones; the layout widens only once, in cut 1, from the eye to the whole figure. No camera moves, no depth of field, no lens effects.
+**Layout and timing** — flat 2D layout in side view; the layout widens once at the start, from his eye to his whole figure, then holds; nothing turns in depth; animation on twos with holds of 8 to 16 frames under the load and bursts on ones. No camera moves, no depth of field, no lens effects.
 
 ---
 
@@ -76,43 +77,35 @@ SISYPHUS (breath only, no words, ever): a man of about forty breathing through t
 
 ## AUDIO DESIGN
 
-The caught breath released as a long exhale at the first drawing, then working breath, grunts on the pushes, the stone's dry scrape and low rumble; in the ink, closer and more irregular breath with silences between exertions; a sharp intake as the stone tips; the grinding roll; the strike on the last drawing. Wind under everything. No music, no whoosh, no speech.
+The caught breath released as a long exhale on the first drawing, then working breath, grunts on the pushes, the stone's dry scrape and low rumble; as the colour drains, the breath closer and more irregular with silences between exertions; a sharp intake as the stone tips; the grinding roll; the strike on the last drawing. Wind under everything. No music, no whoosh, no speech.
 
 ---
 
 ## OPENING LAYOUT
 
-His right eye in colour cel, large on the left third and upper third of the frame, looking up and to the right: the upper lid one black line, the brow a heavy dark shape with its crease, the iris dark brown with a solid black pupil and one small white highlight, his skin a flat dusty olive with a shadow tone below the brow; the stone's flat clay-red edge filling the right side of the frame. No horizon.
+His right eye in flat colour cel, large on the left third and upper third of the frame, looking up and to the right: the upper lid one black line, the brow one thick dark shape, the iris a flat dark brown disc with a solid black pupil and one small white highlight, the skin around it one flat dusty olive with one flat darker tone under the brow; the stone's flat clay-red edge filling the right side of the frame. No horizon, no hatching, no shading.
 
 ---
 
 ## CUT-BY-CUT BREAKDOWN
 
-### CUT 1 — THE PUSH (colour cel)
-**[TIME]** 0.0–9.0 s
-**[LAYOUT]** Opens on the eye as the opening layout, held 0.5 s; then the layout widens steadily (0.5–4.0 s) from the eye to his whole figure in side view; from 4.0 s held: the man on the left half, the stone on the right half, the slope rising across the bottom from lower left to upper right, the low grey sky above, the horizon line low on the left.
-**[STAGING]** He leans into the stone at about 45 degrees on the left, facing right, palms flat on its left flank, head low between straight arms, rear left leg straight, front right knee bent; the stone up the slope to his right; nothing else.
-**[ACTING]** 0.5–4.0 s: the long exhale; his back loosens, then gathers. 4.0–5.0 s: hold under the load. 5.0–5.5 s: a burst: his broad back compresses, his elbows lock, his shoulders drive in. Hold. 6.5–7.0 s: his front foot digs in again, higher. Hold. 7.0–8.5 s: the stone turns slowly uphill, its dent rolling forward. 8.5–9.0 s: held under the load.
+### CUT 1 — ONE CONTINUOUS DRAWING
+**[TIME]** 0.0–26.0 s
+**[LAYOUT]** 0.0–0.5 s: the eye held as the opening layout. 0.5–4.0 s: the layout widens steadily from the eye to his whole figure in side view, then holds for the rest of the shot: the man at the left, the stone at the right, the slope rising across the bottom from lower left to upper right. Nothing in the layout moves after 4.0 s; only the drawing changes.
+**[STAGING]** He leans into the stone at about 45 degrees, facing right, palms flat on its left flank, head low between straight arms, rear left leg straight, front right knee bent; the stone up the slope to his right; nothing else.
+**[ACTING]**
+- 0.5–4.0 s, colour cel: the long exhale; his back loosens, then gathers.
+- 4.0–8.0 s, colour cel: hold under the load; a burst as his back compresses and his elbows lock; hold; his front foot digs in again, higher; the stone turns a little uphill.
+- 8.0–10.0 s, the colour drains: every flat fill fades away to white paper, the painted background with it, and the clean even outline breaks and thickens into rough black brushstrokes; the drawing stays exactly in place; he keeps pushing.
+- 10.0–17.0 s, black ink: the stone swells until its white fills two-thirds of the page and the man shrinks small and bent at its lower left; his torso contracts, stretches and bends; heavy strokes alternate with thin, trembling contours; his front foot slips back in a burst of short strokes, the knee buckling; a hold; he digs in and pushes again.
+- 17.0–21.0 s, the drawing reduces: his face goes, then the lines of his body, then everything but the rising line; what remains is the stone as an enormous white shape held by a heavy black arc and the man as three or four distorted strokes at its lower left, his contact point on the arc and his push up and to the right always kept; with each effort his strokes collapse and reform, fewer each time.
+- 21.0–22.0 s: his arm-stroke stretches up the arc toward the lip.
+- 22.0–22.8 s: the stone hesitates: one held drawing.
+- 22.8–23.4 s: it tips back; his stroke-hands open and fall away.
+- 23.4–25.9 s: the arc rolls left down the line on ones, accelerating, the same size, its outline smearing into dry-brush streaks; his strokes stay above and right, arms raised.
+- 26.0 s: on the last drawing it strikes the line left of centre.
 **[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** The long exhale (0.0–2.5 s); working breath; a closed-mouth grunt as the elbows lock; grit; the dry scrape of the stone turning.
-**[STATE OUT]** The man pressed into the stone, back compressed, front foot newly dug in, the stone turned a little uphill; held.
-
-### CUT 2 — SUBJECTIVE SCALE (black brush ink)
-**[TIME]** 9.0–17.0 s
-**[LAYOUT]** Hard cut to black brush ink on white paper. A held layout: the slope one rising stroke from the lower left corner to the upper right edge, the ridge a small break in it, beyond reach; nothing else on the page.
-**[STAGING]** The man in side view facing right, small at the lower left; the stone up the line to his right, a white shape in a heavy black ring, swelling until its white fills two-thirds of the page.
-**[ACTING]** Under the growing stone his torso contracts, stretches and bends; heavy strokes alternate with thin, trembling contours. A push (9.0–10.5 s); a hold (10.5–11.5 s); his front foot slips back in a burst of short strokes, the knee buckling (11.5–12.5 s); a hold (12.5–13.3 s); he digs in and pushes again, the stone swelling (13.3–15.5 s); a hold (15.5–17.0 s).
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Faster, irregular breathing, a grunt on each push; the stone's low rumble close; the scrape of the slip.
-**[STATE OUT]** The white stone filling two-thirds of the page; the man small and bent at its lower left, palms on its ring; the line beneath both.
-
-### CUT 3 — REDUCTION, AND THE FALL (abstract ink)
-**[TIME]** 17.0–26.0 s
-**[LAYOUT]** Hard cut to a held side-view layout on white paper: the man at the lower left, the stone above him up the line. Only the strokes move.
-**[STAGING]** Detail goes in order: his face by 18.5 s, the lines inside his body by 19.5 s, everything but the rising line by 20.0 s. What remains: the stone as an enormous white shape held by a heavy black arc; the one line; the man as three or four distorted strokes at the arc's lower left, his contact point on the arc and his push up and to the right always kept.
-**[ACTING]** With each effort his silhouette collapses into scattered strokes, then reforms, fewer each time (17.0–21.0 s). His arm-stroke stretches up the arc toward the lip (21.0–22.0 s). The stone hesitates: one held drawing (22.0–22.8 s). It tips back; his stroke-hands open and fall away (22.8–23.4 s). The arc rolls left down the line on ones, accelerating, the same size, its ring smearing into dry-brush streaks; his strokes stay above and right, arms raised (23.4–25.9 s). On the last drawing it strikes the line low on the left of centre (26.0 s).
-**[DIALOGUE] / V.O.** (no dialogue)
-**[SFX]** Close breath and friction, true silence between exertions and in the hesitation; a sharp intake as it tips; the grinding roll; the strike on the last drawing.
+**[SFX]** The long exhale (0.0–2.5 s); working breath; a grunt as the elbows lock; the dry scrape of the stone; faster, irregular breath as the colour drains; a grunt on each push; the scrape of the slip; silence in the hesitation; a sharp intake as it tips; the grinding roll; the strike.
 **[STATE OUT]** The white mass striking the line left of centre, rolling left; his strokes above and right, arms open, empty.
 
 ---
@@ -125,13 +118,13 @@ SISYPHUS: the breath released into the drawing → gathered and pushing harder �
 
 ## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
 
-The medium breaks before he does: colour, then line, then almost nothing. What is kept to the end is the contact point between his hands and the stone and the direction of his push.
+The medium breaks before he does: colour, then line, then almost nothing, all in one drawing that never stops. What is kept to the end is the contact point between his hands and the stone and the direction of his push.
 
 ---
 
 ## ANIMATION LOCKS
 
-On model in every drawing, as @Image 1 in colour and @Image 2 in ink; colour line weight even, ink line weight heavy under load and thin where the body gives; timing on twos with the holds and bursts written; squash and stretch only under the load, as the style allows; the stone keeps its silhouette and dent until it falls; flat drawings never turn like 3D models; no morphing between drawings; no motion blur, lens flare or depth of field.
+One continuous drawing, no cuts; flat 2D in every frame, outlines and flat shapes only; on model as @Image 1 in colour and @Image 2 in ink; the colour line even, the ink line heavy under load and thin where the body gives; the line boils slightly between drawings; timing on twos with the holds and bursts written; squash and stretch only under the load; the stone keeps its silhouette and dent until it falls; flat drawings never turn like 3D models; no motion blur, lens flare or depth of field.
 
 ---
 
@@ -144,27 +137,28 @@ Breath only from him, no words; no music, no whoosh, no transformation sound; si
 ## CONTINUITY LOCKS
 
 **[POSITIVE]**
-- He pushes left to right, uphill, from the stone's left side, seen from his right side, the knot on his far hip; the stone's silhouette and dent the same in colour and in ink; cut 1 in flat colour cel as @Image 1, cuts 2 and 3 black ink on white as @Image 2; the stone falls only to the left.
+- One continuous drawing; he pushes left to right, uphill, from the stone's left side, seen from his right side, the knot on his far hip; the stone's silhouette and dent the same in colour and in ink; 0–8 s flat colour cel as @Image 1, from 10 s black ink on white as @Image 2; the stone falls only to the left.
 
 **[NEGATIVE]**
-- No photographic, live-action, 3D or CG rendering; no gradients, airbrush or painted shading in cut 1; no grey, wash, tone, fill or colour in cuts 2 and 3; no paper texture; no camera moves; no other people; no text, captions, letters, signatures, logos or watermark; no look out at the viewer.
+- No shading, hatching, cross-hatching, stippling, rendered volume or modelled light on any form; no gradients or airbrush; no photographic, live-action, 3D or CG look; no filter over footage, no traced photograph, no engraving; no grey wash or tone in the ink; no paper texture; no cut; no camera moves; no other people; no text, captions, letters, signatures, logos or watermark; no look out at the viewer.
 
 ---
 
 ## GENERATION PRIORITY ORDER
 
-1. The 2D style: flat colour cel in cut 1, black ink on white in cuts 2 and 3, nothing photographic
-2. The man and the stone on model in every drawing
-3. Acting and timing: holds under the load, bursts, the slip, the hesitation, the fall
-4. Layout and staging: side view, the push up and to the right, the fall to the left
-5. Colour key
-6. Audio: breath, scrape, the strike
+1. Flat hand-drawn 2D in every frame: outlines and flat shapes, no shading or volume, nothing photographic or 3D
+2. One continuous drawing: colour cel, the colour draining, black ink, reduction, the fall
+3. The man and the stone on model in every drawing
+4. Acting and timing: holds under the load, bursts, the slip, the hesitation, the fall
+5. Layout and staging: side view, the push up and to the right, the fall to the left
+6. Colour key
+7. Audio: breath, scrape, the strike
 
 ---
 
 ## FINAL STATE
 
-The weight has become too much even for a drawing: the audience feels the line give way, and the stone is already falling.
+The weight has become too much even for a drawing: the audience feels the line itself give way, and the stone is already falling.
 ```
 
 ## Take log

@@ -23,6 +23,7 @@ STEPS = [
     ("L1", "prompts/L1_the-climb-live.md", "beat"),
     ("C1", "prompts/C1_the-drawn-struggle.md", "beat"),
     ("L2", "prompts/L2_the-fall-and-return-live.md", "beat"),
+    ("TB1", "prompts/TB1_the-eye-becomes-a-drawing.md", "test"),
 ]
 
 
