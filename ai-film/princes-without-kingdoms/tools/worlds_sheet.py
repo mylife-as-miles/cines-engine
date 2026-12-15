@@ -20,7 +20,7 @@ _spec = importlib.util.spec_from_file_location("cast", ROOT / "tools/casting_she
 cs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cs)
 
-CREDITS_EACH, BALANCE = 0.75, 182.83
+CREDITS_EACH, BALANCE = 0.75, 379.83
 MADE = ROOT / "out/refs/env"
 
 SK = '<svg class="sketch" viewBox="0 0 210 90" role="img" aria-label="{label}">{body}</svg>'
@@ -152,17 +152,14 @@ def card(code, rel, name, room, pal, sketch, label, form, what):
 
 
 ASK = """<section class="ask">
-<h2>What your go would cover</h2>
-<p>Exactly these four stills, as written below, one candidate each, 3 credits. You can also say go to some and change others.</p>
+<h2>How they came back</h2>
+<p>Four stills, one take each, 3 credits. The prompts went exactly as you saw them. Nothing more is spent without your word.</p>
 <ul>
-<li><strong>The cameras have moved since you last saw this page.</strong> You sent me to the StillsLab frames in your bible; I opened 374 of them. Three of my four views were square-on, centred and far back, which is the staging you once rejected in a wide as a toy. Each camera now stands inside the room beside the empty seat, at a seated eye height, with something dark and near at one edge and the great form too large for the frame.</li>
-<li><strong>KWIND-15 stays square-on,</strong> because your bible says "Keep that axis", but from four metres, not twenty.</li>
-<li><strong>Three small things are new,</strong> each from a frame your bible points to: in Solforiz a ladder of small brass lamps beside the footlights; in Aethelgard one sheet of smoked glass beside Cael's chair, for his reflection, and a bare wall behind it; in KWIND-15 a dark floor panel under the desk.</li>
-<li><strong>They are places, not shots.</strong> No people. One empty seat in each gives the scale. Every shot set in a room then takes its background, materials and light from that room's still.</li>
-<li><strong>Each world's form is my invention,</strong> from one line of your lore and the bible's shot notes: a circle, a curtain, a blade of light, a grid. Tell me what you see instead and I rewrite it before anything is made.</li>
-<li><strong>No picture is attached to any of them.</strong> No image from your PDFs, and none of your three pictures: I studied those for scale, darkness and one hard light, and copied nothing.</li>
-<li><strong>Each prompt states its one light first</strong> and says what the light is not, because the casting stills came back with the model's own light.</li>
-<li><strong>The prompts are your environment template,</strong> filled in, about 11,000 characters each. That is longer than anything tried on this model so far.</li>
+<li><strong>Korvenia passes.</strong> The chair near and dark, the lamp, the great window, the black sun. Almost the whole circle is in frame, where I had asked for its lower curve only. It reads as ancient more than as futuristic.</li>
+<li><strong>Solforiz passes.</strong> The table and stool near at the right, the empty boards, the red curtain, six flame lamps on the post. The rock wall at the right is lit more than the flames explain.</li>
+<li><strong>Aethelgard passes,</strong> and is the strongest for "futuristic and ancient". The slot of light is wider than a blade and shows a mountain. The near glass carries no reflection.</li>
+<li><strong>KWIND-15 does not pass the test I set.</strong> The room is right, but the desk came back small and far, square-on, like a stage seen from the stalls, and the stool is a chair with a back. A free crop brings the desk to the size I asked for.</li>
+<li><strong>You said: "Bro this are fire".</strong> I read that as keeping all four. Say so if KWIND-15 should be made again nearer.</li>
 </ul>
 </section>
 <section class="ask">
@@ -203,10 +200,10 @@ def main():
                   'with a copy button. A production design package for an AI film.">', page, count=1)
     page = re.sub(r'<section class="next">.*?</section>', lambda m: NEXT, page, count=1, flags=re.S)
     page = page.replace("</style>", CSS, 1)
-    for k, v in {"__H1__": "The four worlds, moved after your frames",
+    for k, v in {"__H1__": "The four worlds, first takes",
                  "__LEDE__": "Futuristic and ancient: one environment master for each room of the film, each built on "
-                             "one pure form at colossal scale and lit by one light. Re-staged after the StillsLab study. Nothing has been generated.",
-                 "__COST__": f"{total:g} of {BALANCE:g} credits", "__ASK__": ASK,
+                             "one pure form at colossal scale and lit by one light. Made on your go, one take each. Each card shows the still, then how it came back.",
+                 "__COST__": f"{total:g} credits spent, {BALANCE:g} left", "__ASK__": ASK,
                  "__CARDS__": "\n".join(card(*w) for w in WORLDS)}.items():
         page = page.replace(k, v)
     out.write_text(page)

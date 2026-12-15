@@ -6,7 +6,7 @@ The author again, 15 December, after "Yeah proceed" and before anything was made
 
 One master still of the Lover's room in Korvenia, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
 
-Not made. The go of 15 December was interrupted before any still was sent, and the view has changed since, so it waits for a new go.
+Made 15 December on the author's go ("Yeah generate the environment", then "Pls generate the environments... We don't have time..."): one take, job `38373a05-1980-4c9e-85a7-5fd0b8118706`, 0.75 credits, 3061×1312. The prompt went exactly as written below; the service reported the same character count and fingerprint as this file's. How it came back is in the take log. The author, on seeing the four: "Bro this are fire". I read that as keeping it.
 
 Choices of mine, for the author to overrule:
 - **The form is a circle, and it is my invention.** Your files give Korvenia one line, "beneath a violet eclipse", and the bible gives the room an oil lamp and a violet edge on her braids. I made the room tall and bare with one round window nine metres across, the eclipse hanging inside it over the city's terraces. Tell me what you see instead and I rewrite it.
@@ -403,4 +403,9 @@ Avoid:
 
 ## Take log
 
-None yet.
+- **Take 1, 15 December.** Job `38373a05-1980-4c9e-85a7-5fd0b8118706`, Nano Banana 3, 2k, 21:9, thinking high, no references, 0.75 credits. File `out/refs/env/ENV_korvenia.png` (not committed).
+- **In front of what:** it passes. The chair is near and dark at the left edge and cut by the frame, then the lamp and the horn, then the floor, then the window, all seen at an angle. It does not look like a stage.
+- **The light:** two sources as written, lamp gold at the table and the eclipse outside, with a few pinpoint lamps on the terraces.
+- **Where it differs from the prompt:** almost the whole circle is in frame, cut only by the top edge, where the prompt asked for its lower curve running out of the top and the right. The eclipse's ring reads white with a faint violet glow, and the violet on the floor is faint. A plain door has appeared in the back wall.
+- **How it looks:** beautiful, and real in scale. It reads as ancient more than as futuristic.
+- **My verdict:** usable as the room's master. The author decides.

@@ -6,7 +6,7 @@ The author again, 15 December, after "Yeah proceed" and before anything was made
 
 One master still of the relay room at KWIND-15, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
 
-Not made. The go of 15 December was interrupted before any still was sent, and the view has changed since, so it waits for a new go.
+Made 15 December on the author's go ("Yeah generate the environment", then "Pls generate the environments... We don't have time..."): one take, job `19b7f76c-dc24-4dd2-ab6e-0297af068b70`, 0.75 credits, 3061×1312. The prompt went exactly as written below; the service reported the same character count and fingerprint as this file's. How it came back is in the take log. The author, on seeing the four: "Bro this are fire". I read that as keeping it.
 
 Choices of mine, for the author to overrule:
 - **The form is a grid, and it is my invention.** Your files give Kwind "towers in steam and rain", and the bible puts a copper grid with rivets behind him. I made that grid the wall of the tower's hollow core: a drum of copper lattice fifty metres across that rises out of sight, with his desk alone at the centre of the floor. Tell me what you see instead and I rewrite it.
@@ -406,4 +406,10 @@ Avoid:
 
 ## Take log
 
-None yet.
+- **Take 1, 15 December.** Job `19b7f76c-dc24-4dd2-ab6e-0297af068b70`, Nano Banana 3, 2k, 21:9, thinking high, no references, 0.75 credits. File `out/refs/env/ENV_kwind15.png` (not committed).
+- **In front of what:** it fails the test set above. The desk came back about a fifth of the frame's width, not a third, seen from further back and from above a seated eye, square-on and centred: a stage seen from the stalls.
+- **The room itself is right:** the dark panel under the desk, the wet riveted floor, steam at two drains, the copper lattice filling the frame, the cot, the coat by the hatch, the mug, the key, the microphone and the unlit amber lamp.
+- **The light:** the green glass is the only thing lit, but a dim grey light with no source lies on the lattice and the floor.
+- **Where it differs from the prompt:** the stool came back as a swivel chair with a small backrest.
+- **Free fix, made:** a centre crop, 2040×874, `out/refs/env/ENV_kwind15_crop.png`, puts the desk at a third of the frame's width as the prompt asked. The camera's height stays as it came.
+- **My verdict:** keep it as a map of the room and use the crop where a nearer view is wanted. A paid retake only if the author asks for one.

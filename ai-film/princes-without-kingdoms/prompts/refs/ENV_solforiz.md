@@ -6,7 +6,7 @@ The author again, 15 December, after "Yeah proceed" and before anything was made
 
 One master still of the theatre wing in Solforiz, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
 
-Not made. The go of 15 December was interrupted before any still was sent, and the view has changed since, so it waits for a new go.
+Made 15 December on the author's go ("Yeah generate the environment", then "Pls generate the environments... We don't have time..."): one take, job `a9a796c1-66b6-4935-8b32-b86fbc4cdbdb`, 0.75 credits, 3061×1312. The prompt went exactly as written below; the service reported the same character count and fingerprint as this file's. How it came back is in the take log. The author, on seeing the four: "Bro this are fire". I read that as keeping it.
 
 Choices of mine, for the author to overrule:
 - **The form is a curtain, and it is my invention.** Your files give Solforiz one line, "smoking mineral deserts", and the bible gives the wing brass footlights from below and a strip of red velvet. I cut the theatre into a cliff of banded mineral rock and hung one curtain in the wing so tall that its top is never seen. Tell me what you see instead and I rewrite it.
@@ -405,4 +405,9 @@ Avoid:
 
 ## Take log
 
-None yet.
+- **Take 1, 15 December.** Job `a9a796c1-66b6-4935-8b32-b86fbc4cdbdb`, Nano Banana 3, 2k, 21:9, thinking high, no references, 0.75 credits. File `out/refs/env/ENV_solforiz.png` (not committed).
+- **In front of what:** it passes. The table and the stool are near at the extreme right and cut by the frame, then the empty boards, then the curtain at an angle, then the gap in the left third.
+- **The light:** six flame lamps one above another on the post, and footlights along the stage edge. No electric bulbs.
+- **Where it differs from the prompt:** the rock wall and the table at the right are lit more than those flames explain, by a soft light with no source the audience could name. There is little smoke haze. A door at the far end and ropes on a rail are the model's additions.
+- **How it looks:** a real backstage, with depth. The red is rich and the floor reads as worn boards.
+- **My verdict:** usable as the room's master. In the first frames the right side must be written darker.
