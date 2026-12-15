@@ -1,0 +1,395 @@
+# Princes Without Kingdoms · E04 · KWIND-15, the relay room, the environment master
+
+The author, 15 December, with three pictures of the scale they want: "This is the kind of architecture I'm. Looking in this 2mins movie... I want it to be so damn beautiful... Like futuristic and ancient... And pls dint use any of the image in the pdf for reference to generate any scene or stills".
+
+One master still of the relay room at KWIND-15, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
+
+Not made. Waits for the author's go.
+
+Choices of mine, for the author to overrule:
+- **The form is a grid, and it is my invention.** Your files give Kwind "towers in steam and rain", and the bible puts a copper grid with rivets behind him. I made that grid the wall of the tower's hollow core: a drum of copper lattice fifty metres across that rises out of sight, with his desk alone at the centre of the floor. Tell me what you see instead and I rewrite it.
+- **The rain stays on the lattice,** running down the bars and beading on the rivets; steam drifts in. None falls on the desk.
+- **One light:** the green of the receiver glass. His casting still came back in neutral light under a green grade; this prompt says nothing glows except that one pane.
+- **The amber lamp is on the desk, unlit.** Amber comes only on a signal, so it is not in this still.
+- **The glass is blank.** "NO EXTERNAL RESPONSE" is set in the edit.
+- **A cot and a tin mug** are my additions: he has been alone here for years. Say the word and they go.
+- **"KWIND-15" is kept out of the picture:** no sign carries it.
+- **No picture is attached.** No plate from the PDFs, and none of the three pictures the author sent: two of those are frames from someone else's film, so they were studied for scale, darkness and one hard light, and nothing in them is copied.
+- **No people.** One empty stool gives the scale. A small figure in a wide would be a different still, and would break the bible's "waist-up or tighter".
+- **It states the light before anything else,** because Nano Banana 3 set its own soft light on three of the four casting stills.
+- **The author's environment template is kept section for section.** Changed for this film: the palette, the light and the camera, as the template's header asks; "COUNTRY / REGION" reads "WORLD / REGION"; the lines that asked for "ordinary and regionally credible" architecture and "No fantasy architecture unless explicitly required" now ask for monumental architecture, because the author asked for it; "Understated" reads "Monumental in scale, understated in detail"; "dramatic concept-art composition" reads "concept-art or matte-painting look". Added: the light stated first, no people, and a line that the scale must read as real.
+- **The prompt is long** (10,043 characters; the longest casting prompt was 4,181). Untried at this length on this model.
+
+## References (0)
+
+None. Text only.
+
+## Settings
+
+- Higgsfield `nano_banana_3`, resolution 2k, aspect 21:9, thinking level high, png, one image, no image references, into the project "WCC#8 · Osita Miles" (folder 28fc854f-07cf-44e1-bcda-3f6df00f73d9). Quoted at 0.75 credits (15 December).
+
+## What to look for when it comes back
+
+- Is it beautiful: one small green-lit desk at the bottom of a copper drum that rises out of sight.
+- One light: steady green from the glass. No amber, no white, no blue, no red points.
+- The scale reads as real: the stool small, hundreds of lattice squares, the rivets shrinking to points. Not a model.
+- The stool is empty. No people, no text, nothing written on the glass.
+- Round rivets at every crossing of the lattice, in a regular pattern, wet.
+- The desk dead centre, square to the camera, as his portraits are.
+
+## The prompt
+
+```text
+# CROWNFALL: PRINCES WITHOUT KINGDOMS — ENVIRONMENT REFERENCE PROMPT
+
+## KWIND-15 — THE RELAY ROOM
+
+Create a photorealistic cinematic environment reference image for KWIND-15 — THE RELAY ROOM.
+
+This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectural visualization, not advertising photography.
+
+The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
+
+THE LIGHT COMES FIRST. One source. A single pane of receiver glass set in the top of the desk glows a soft, steady green. It lights the desk, the empty stool and a few steps of wet floor around them, and reaches the copper lattice behind only as a field of dim green points on its rivets, fading upward into black. Nothing else glows. There is no amber, no white, no blue and no red light, and no lamp is lit.
+
+There are no people anywhere in this image. The one stool is empty.
+
+---
+
+# LOCATION IDENTITY
+
+LOCATION:
+KWIND-15. The relay room: the floor of the hollow core of a relay tower, where one operator listens.
+
+WORLD / REGION:
+Kwind, in the far future: towers standing in steam and rain.
+
+SETTING:
+a working relay station staffed by one person, at night
+
+TIME PERIOD:
+the far future, long after the towers were built; the machinery is old and is still kept running by hand
+
+SOCIAL / ECONOMIC CHARACTER:
+a forgotten posting; one operator, alone for years; everything mended and nothing replaced
+
+OVERALL FEEL:
+vast, dark, wet, patient; one small lit place at the bottom of something enormous
+
+The location should feel like a place that existed before the camera arrived.
+
+It must not feel production-designed for symbolism.
+
+---
+
+# SPATIAL GEOGRAPHY
+
+Establish clear, believable geography.
+
+Include:
+
+- the room is the bottom of an upright cylinder about fifty metres across: the hollow core of the tower
+- its wall, all the way round, is a lattice of copper bars with a round rivet at every crossing; it rises straight up out of sight
+- the lattice is open to the weather: beyond it there is only night, rain and drifting steam
+- the floor is a disc of dark iron plates, wet, with round drain gratings
+- at the exact centre of the floor stands one desk, facing the camera, with one stool behind it, empty
+- set in the desk's top: one pane of receiver glass, blank and glowing; beside it four faders, three small needle meters, a brass key, a small amber lamp that is not lit, and a microphone on a short stalk with a round grille
+- a narrow cot with a folded grey blanket stands at the foot of the lattice, far to the left
+- a walkway of iron plates leads from the desk to a low hatch in the lattice at the right
+
+The geography must be easy to understand and remain reproducible from different camera angles.
+
+Do not create impossible architecture.
+
+Do not create furniture that blocks basic movement.
+
+Do not create a room that changes scale from one side to another.
+
+---
+
+# ARCHITECTURE
+
+Preserve believable architecture appropriate to:
+
+- the world it stands in
+- the age of the building
+- who built it and who uses it
+- function
+- climate
+
+Specify:
+
+WALLS:
+copper lattice: bars a hand thick crossing at right angles in squares an arm's length wide, a domed rivet at each crossing; the copper is brown-black with green patina in its joints, and bright only near the floor where hands and shoulders have rubbed it
+
+CEILING:
+none seen; the cylinder rises into darkness
+
+FLOOR:
+riveted iron plates, dark and wet, dished a little toward round drain gratings from which steam rises
+
+WINDOWS:
+none; the lattice itself is open
+
+DOORS:
+one low hatch of the same lattice, in the wall at the right, closed
+
+TRIM / MOULDING:
+none, except one heavy copper ring-beam that runs round the wall about four metres above the floor
+
+FIXTURES:
+the desk, bolted to the floor; a few thick cables in a floor channel from the desk to the wall
+
+The architecture is monumental and plain: ancient and futuristic at once, cut and joined with machine precision and then worn by centuries of use. One pure form at colossal scale. No ornament.
+
+---
+
+# MATERIALS + TEXTURE
+
+Use tactile, photorealistic materials.
+
+- oxidised copper, wet, rain beading on the rivets
+- wet iron, rusted along the edges of the plates
+- the desk's graphite-grey paint worn to bare metal at its edges and corners
+- a brass key worn smooth and pale
+- scratched glass
+- a canvas-topped stool, a grey wool blanket
+
+Surfaces should contain subtle wear.
+
+Nothing should look freshly generated, pristine, glossy, or showroom-perfect unless story requires it.
+
+---
+
+# PRODUCTION DESIGN
+
+Include only story-relevant objects.
+
+PRIMARY OBJECTS:
+
+- the desk with its one pane of green glass, the four faders, the three needle meters, the brass key, the unlit amber lamp and the microphone
+- the stool, empty
+
+SECONDARY LIVED-IN DETAILS:
+
+- a tin mug on the desk
+- the cot and its folded blanket
+- a work coat hung on the lattice beside the hatch
+
+Objects should feel casually accumulated over time.
+
+Avoid excessive dressing.
+
+Avoid obvious symbolic props unless specifically requested.
+
+The environment should remain visually usable for performance.
+
+---
+
+# COLOR IDENTITY
+
+GREEN-BLACK, WITH ONE GREEN.
+
+Permanent palette of this world:
+
+- green-black #0D181A
+- deep green #203531
+- grey-green #516960
+- pale green #9BAF9D
+- signal amber #C48142, which is not lit in this image
+
+For this environment specifically:
+
+DOMINANT:
+green-black darkness
+
+SECONDARY:
+deep green on the wet floor and the lowest rows of the lattice
+
+ACCENT:
+the pale green of the glass itself
+
+NEUTRALS:
+dark copper, wet iron
+
+The palette should be FELT rather than loudly displayed.
+
+Never neon.
+
+Never radioactive.
+
+Never generic teal-and-orange cinema grading.
+
+---
+
+# LIGHTING DESIGN
+
+ONE LIGHT PLAN.
+DEEP SHADOW THAT STILL HOLDS DETAIL.
+
+Primary motivated source:
+
+the pane of receiver glass in the desk: soft, steady green, low
+
+Secondary motivated source:
+
+none
+
+Maintain:
+
+- light that belongs to the place and comes from where its source stands
+- natural falloff into darkness
+- most of the frame in shadow, with detail still readable in it
+- gentle highlight roll-off
+- realistic practical-light behavior
+- believable exposure
+
+No amber or orange light. No white light. No blue light. No red indicator lights. No light strips, no screens with pictures or writing, no holograms. No light from above. No lightning. No lights beyond the lattice.
+
+No beauty lighting.
+
+No hard artificial key unless story requires it.
+
+No exaggerated rim light.
+
+No glossy commercial lighting.
+
+---
+
+# CAMERA / OPTICAL LANGUAGE
+
+CAMERA:
+large-format digital cinema camera, printed to film
+
+ASPECT RATIO:
+21:9
+
+LENS CHARACTER:
+spherical prime, a moderate wide angle of about 28 mm, deep focus, verticals upright
+
+Maintain:
+
+- dimensional space
+- moderate microcontrast
+- smooth highlight roll-off
+- deep shadows that still hold detail
+- fine photochemical grain
+- restrained, natural colour
+- natural textures
+
+The environment should look like a frame from the film, not a location catalogue.
+
+---
+
+# COMPOSITION
+
+Create a useful master environment reference.
+
+The camera stands on the floor about twenty metres from the desk and faces it squarely, the desk on the centre line. The desk and the empty stool are small, in the lower centre of the frame. The copper lattice fills the whole frame behind them, curving gently toward the camera at both sides, its rivets a regular field of points, and runs out of the top of the frame.
+
+Prefer:
+
+- wide view
+- clear geography
+- human eye-level perspective: the camera stands on the floor at the eye height of a standing person, level
+- enough negative space to understand circulation
+- major architectural anchors visible simultaneously
+
+Do not use an extreme cinematic angle that hides geography.
+
+The image must be useful later for generating:
+
+- wides
+- mediums
+- close-ups
+- reverse angles
+- entrances
+- exits
+
+---
+
+# ATMOSPHERE
+
+Atmosphere:
+
+Night. Steady rain outside. Rain runs down the copper bars and beads on the rivets; steam drifts in low through the lattice and rises from the floor gratings, catching green near the desk. No rain falls on the desk. The air is cold and wet.
+
+Atmosphere must emerge from physical conditions, not digital effects.
+
+---
+
+# REALISM LOCK
+
+Photorealistic.
+
+Physically believable.
+
+Architecturally coherent.
+
+Credible for its world.
+
+Lived-in.
+
+Monumental in scale, understated in detail.
+
+The scale must read as real: the desk and the stool are small at the centre; each square of the lattice is an arm's length wide and there are hundreds of them; the rivets shrink to points with height; steam softens the far wall. It must not look like a miniature, a scale model or a render.
+
+Monumental architecture is required here. It is the work of engineers, not of magic: no fantasy spires, no ornament, no floating structures.
+
+No impossible reflections.
+
+No floating props.
+
+No warped furniture.
+
+No excessive depth-of-field blur that hides the location.
+
+---
+
+# CONTINUITY LOCK
+
+The final environment must establish a stable reference for:
+
+- architecture
+- room dimensions
+- major furniture
+- doors
+- windows
+- practical lights
+- material palette
+- object positions
+- camera geography
+
+Future generations should be able to reproduce this exact location.
+
+---
+
+# NEGATIVE LOCK
+
+Avoid:
+
+- people, figures, silhouettes, faces, statues
+- text, letters, numbers, signage, watermark, logo, border
+- amber or orange light, white light, blue light, red points of light, light strips
+- several screens, monitors with writing, holograms, keyboards, city lights, windows, glass walls, clean spaceship interiors, glossy panels, robots
+- generic AI interiors
+- luxury redesign
+- excessive décor
+- glossy architectural visualization
+- showroom cleanliness
+- extreme HDR
+- oversaturation
+- neon
+- cyberpunk lighting
+- random signage
+- impossible room proportions
+- duplicated furniture
+- floating objects
+- distorted architecture
+- fisheye
+- concept-art or matte-painting look
+```
+
+## Take log
+
+None yet.

@@ -199,9 +199,10 @@ __CARDS__
 <h2>What follows the cast</h2>
 <p>Kling 4.5 on Higgsfield takes a first frame and a last frame and nothing else, so a clip takes its whole look from its first frame. Each step below is asked for by itself.</p>
 <ol>
-<li>The playbook photograph: the Actor at twenty and the woman whispering in his ear, made from the approved Actor.</li>
+<li>The four worlds: one environment master for each room, with no people.</li>
+<li>The playbook photograph: the Actor at twenty and the woman whispering in his ear, made from the kept Actor.</li>
 <li>Hands and props: the ring and the brass horn; the crown on blue wool with Cael's wrapped hand; the key, the faders, the lamp, the mic grille.</li>
-<li>A first-frame still for each of the 25 shots.</li>
+<li>First frames, from the kept cast and the four rooms.</li>
 <li>One short Kling 4.5 test, then the takes.</li>
 </ol>
 </section>
@@ -228,13 +229,13 @@ ASK_BEFORE = """<section class="ask">
 </section>"""
 
 ASK_AFTER = """<section class="ask">
-<h2>What I need from you</h2>
-<p>Keep or recast each face. A face you keep becomes that person's reference for every first frame. No retake is made without your word.</p>
+<h2>Kept</h2>
+<p>You kept all four faces on 15 December. Each still is now that person's reference for every first frame.</p>
 <ul>
 <li><strong>The faces came out.</strong> Four people you can believe, with real skin, and none looks into the lens.</li>
-<li><strong>The rooms' light did not, in three of four.</strong> Sisyphus is not lit green from below, the Actor is not lit by footlights from below, and the Lover has daylight from a window and no violet edge. For casting that costs nothing: each room's light is set again in every shot's first frame.</li>
-<li><strong>Cael is the same man.</strong> His shoulders read as separate plates, as in his King of Kings still, and the mantle is a clear red on both shoulders.</li>
-<li><strong>Two heads touch the top of the frame:</strong> the Lover's and the Actor's hair.</li>
+<li><strong>The rooms' light did not, in three of four.</strong> Sisyphus is not lit green from below, the Actor is not lit by footlights from below, and the Lover has daylight from a window and no violet edge. Each room's light is set again in its environment master and in every first frame.</li>
+<li><strong>Still open on Cael:</strong> his shoulders read as separate plates, as in his King of Kings still, and the mantle is a clear red on both shoulders.</li>
+<li><strong>No image from your PDFs was attached to any of them.</strong> When I wrote the three new people I took each one's broad type from the bible's face plate, as each card says. That was before your rule; say the word and any of them is rewritten from words alone.</li>
 </ul>
 </section>"""
 
@@ -244,10 +245,10 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     total = CREDITS_EACH * len(CAST)
     done = all((MADE / (Path(c[1]).stem + "_view.jpg")).exists() for c in CAST)
-    words = ({"__H1__": "The cast, first takes",
+    words = ({"__H1__": "The cast, kept",
               "__LEDE__": "Four casting stills, made on 15 December on your go, one candidate each, in the WCC #8 project. "
                           "Cael is the King of Kings Cael, made new. The Lover, the Actor and Sisyphus are new faces. "
-                          "They wait for your verdict.",
+                          "You kept all four.",
               "__COST__": f"{total:g} credits charged · {BALANCE_AFTER:g} left", "__ASK__": ASK_AFTER} if done else
              {"__H1__": "The cast, waiting for your go",
               "__LEDE__": "Four casting stills. Cael is the King of Kings Cael, made new inside the challenge project. "

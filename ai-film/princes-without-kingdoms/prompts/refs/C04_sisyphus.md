@@ -2,7 +2,7 @@
 
 The author, 15 December: "we will recast all of them". A new face for the man at the KWIND-15 relay, in his room's green. "Sisyphus" is a production name; nobody says it aloud. It is a casting still: a face and wardrobe to approve and then to use as his reference. It is not a first frame of any shot, though it is framed as shots 01 and 25 are.
 
-Made on 15 December on the author's go, one candidate (take log below). Waits for the author's verdict.
+Made on 15 December on the author's go, one candidate (take log below). **Kept by the author that day: "Keep all four faces".** It is this person's reference for every first frame.
 
 Choices of mine, for the author to overrule:
 - **The role's type is kept from the bible:** a close crop, a worn graphite collar, a copper grid behind, and from its plate an East Asian man in his fifties. **The face is new and is my invention:** long and lean with hollow cheeks, a lined high forehead, sparse grey stubble, a short scar through the eyebrow at screen right. Tell me who you see instead and I rewrite it.
@@ -54,4 +54,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no other pe
 
 ## Take log
 
-- t1, 15 December: `nano_banana_3` 2k 21:9, job 68b8b572-d37a-4086-b8fb-92149fc1565f, text only, on the author's go ("Yes, generate the four casting stills"). 3061×1312, in the WCC #8 project. Quoted 0.75, charged 0.75. **A man of about fifty-five you believe:** lean, hollow cheeks, a lined forehead, sparse stubble, the scar through the eyebrow at screen right, a close grey crop; real skin. Dead centre and square; eyes just below the lens; the graphite collar worn at its edges. **Short of it:** the light is a neutral soft key from the front and above under a grey-green grade, not a green glow from below (a little green sits in the lower shadows and as a small glint in each eye); the copper grid is in focus and is plain wire mesh without rivets. `out/refs/cast/C04_sisyphus.png`. Waits for the author's verdict.
+- t1, 15 December: `nano_banana_3` 2k 21:9, job 68b8b572-d37a-4086-b8fb-92149fc1565f, text only, on the author's go ("Yes, generate the four casting stills"). 3061×1312, in the WCC #8 project. Quoted 0.75, charged 0.75. **A man of about fifty-five you believe:** lean, hollow cheeks, a lined forehead, sparse stubble, the scar through the eyebrow at screen right, a close grey crop; real skin. Dead centre and square; eyes just below the lens; the graphite collar worn at its edges. **Short of it:** the light is a neutral soft key from the front and above under a grey-green grade, not a green glow from below (a little green sits in the lower shadows and as a small glint in each eye); the copper grid is in focus and is plain wire mesh without rivets. `out/refs/cast/C04_sisyphus.png`. **Kept by the author, 15 December: "Keep all four faces".**

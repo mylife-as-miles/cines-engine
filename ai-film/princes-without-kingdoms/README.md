@@ -11,8 +11,8 @@ A two-minute live-action AI short by Osita Miles, for Higgsfield's weekly challe
 
 ## Status
 
-Draft 02 taken in. The author's decisions of 15 December: Cael is the *King of Kings* Cael, everyone else is recast, stills on Nano Banana 3 and video on Kling 4.5, and nothing is done without their word. The four casting stills (`prompts/refs/C01` to `C04`) were made on 15 December on their go, one candidate each, 3 credits, in the WCC #8 project; they wait for the author's verdict on each face. Nothing else has been generated. Still open: the round's own brief and rules, the credit budget, who voices the lines, and the size of Kling 4.5's finals (`design/DECISIONS.md`).
+Draft 02 taken in. The author's decisions of 15 December: Cael is the *King of Kings* Cael, everyone else is recast, stills on Nano Banana 3 and video on Kling 4.5, and nothing is done without their word. The four casting stills (`prompts/refs/C01` to `C04`) were made that day on their go, 3 credits, in the WCC #8 project, and the author kept all four faces. The author then asked for monumental architecture, "futuristic and ancient", and ruled that no image in the PDFs is used as a reference for any generation. Four environment masters are written (`prompts/refs/ENV_*.md`) and wait for the author's go; nothing else has been generated. The video prompt template for Kling 4.5, in the manner of three samples the author sent, is drafted in `prompts/AUTEUR_KLING_4_5.md`. Still open: how the architecture reaches a film of close-ups, the round's own brief and rules, the credit budget, who voices the lines, and the size of Kling 4.5's finals (`design/DECISIONS.md`).
 
 ## Not in the repo
 
-The author's PDFs and their concept plates (kept locally in `out/plates/`), and every render and generated sound (`out/`, `audio/gen/`).
+The author's PDFs and their concept plates (kept locally in `out/plates/`, and not used as references for any generation), the author's three architecture pictures, the three Kling 4.5 samples, and every render and generated sound (`out/`, `audio/gen/`).
