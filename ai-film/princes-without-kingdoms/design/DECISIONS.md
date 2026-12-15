@@ -1,45 +1,86 @@
 # Crownfall: Princes Without Kingdoms: decisions
 
-Settled with the author, or proposed and marked so. Started 15 December 2026. The author's screenplay and visual bible is `SCREENPLAY.md`; where this file and the bible disagree, the bible wins until the author says otherwise.
+Settled with the author, or proposed and marked so. Started 15 December 2026. The author's screenplay and visual bible is `SCREENPLAY.md` (shooting draft 02); where this file and the bible disagree, the bible wins, except where the author has decided otherwise below.
+
+## The author's decisions, in their words
+
+| When | What they said | What it settles |
+| --- | --- | --- |
+| 15 December | "Use the King of Kings Cael and we will recast all of them... And don't do anything without my permission" | Cael is the man from the RUN:TIME cut of *King of Kings*, not the face on the bible's plate. The Lover, the Actor and Sisyphus get new faces. Nothing is done without the author's word: no generation, no upload, no post. Reading the files they send and free price quotes have been treated as allowed. |
+| 15 December | "With nano banana 3 and we will use Kling 4.5 for it... But we will get to that later" | Every still on Nano Banana 3. The video on Kling 4.5. The video work waits until the author returns to it. |
+| 15 December | (sent draft 02 and its critics' sheet, no words) | Draft 02 replaces draft 01. |
+| 15 December | "Yeah.....anf recast everyone and use King of King's Cael" | Yes to bringing the three design files up to draft 02, recording the decisions here and pushing. The recast is to be prepared: written as a casting package and shown. It is not a go to generate. |
 
 ## The brief
 
 | Decision | Choice |
 | --- | --- |
-| What | *Crownfall: Princes Without Kingdoms*, a two-minute live-action AI short by Osita Miles. Four rooms in four periods of the Crownfall world (Korvenia, Solforiz, Aethelgard, KWIND-15) intercut on one held breath and a four-note phrase whose fourth beat is left for a living voice. The author's screenplay and visual bible, shooting draft 01, sent 15 December 2026 with "New film we will be working on...". |
-| For | Higgsfield's weekly challenge, round WCC #8. The author's link: `higgsfield.ai/generate/@screaming_pen_lol/wcc-8-osita-miles`. Their Higgsfield workspace (private, ultra plan) holds a project named "WCC#8 · Osita Miles" (`28fc854f-07cf-44e1-bcda-3f6df00f73d9`), empty on 15 December; the connector lists it but cannot open its details ("Project not found"), which suggests a contest project. |
-| Rules, as found | **WCC #8's own brief was not found.** Higgsfield's contests page lists "Weekly challenges: One theme, one week. Credits for the winners." with no round shown; the help centre (updated 18 November 2026) says each round is "a new brief with a new technical focus every week, judged by the Higgsfield team", and for all contests: entries are made inside a contest project in Cinema Studio, within the contest window; generations from before the contest opened don't count; "AI images or video from other platforms can't appear in your entry as they are"; traditional tools (Blender, After Effects, DaVinci Resolve, Premiere, Photoshop) are allowed unless used to generate new AI imagery; third-party IP without authorisation is prohibited; the Weekly Challenge lets the one film be replaced until the deadline; entrants are 18 or over. The guidelines page on `higgsfield-ai.notion.site` is blocked by this environment's network. **Open: the round's brief, length limit, required model, audio rules and deadline.** |
-| Length, frame, rate | 2:00 exactly, 2,880 frames; 21:9 at 2520×1080; 24 fps (bible). Titles and credits stay outside this cut (bible, page 13). |
+| What | *Crownfall: Princes Without Kingdoms*, a two-minute live-action AI short by Osita Miles. Four rooms in four periods of the Crownfall world (Korvenia, Solforiz, Aethelgard, KWIND-15) intercut on one held breath and a four-note phrase whose fourth beat is left for a living voice. The author's screenplay and visual bible, shooting draft 02 (18 pages), with a one-page critics' sheet; both sent 15 December 2026. |
+| For | Higgsfield's weekly challenge, round WCC #8. The author's link: `higgsfield.ai/generate/@screaming_pen_lol/wcc-8-osita-miles`. Their Higgsfield workspace (private, ultra plan) holds a project named "WCC#8 · Osita Miles" (`28fc854f-07cf-44e1-bcda-3f6df00f73d9`), empty on 15 December. The connector lists it and its assets but cannot open its details ("Project not found"), which suggests a contest project. Generating into it is untried: if a call into it fails, report it and do not switch to another destination. |
+| Rules, as found | **WCC #8's own brief was not found.** Higgsfield's contests page lists "Weekly challenges: One theme, one week. Credits for the winners." with no round shown; the help centre (updated 18 November 2026) says each round is "a new brief with a new technical focus every week, judged by the Higgsfield team", and for all contests: entries are made inside a contest project in Cinema Studio, within the contest window; generations from before the contest opened don't count; "AI images or video from other platforms can't appear in your entry as they are"; traditional tools (Blender, After Effects, DaVinci Resolve, Premiere, Photoshop) are allowed unless used to generate new AI imagery; third-party IP without authorisation is prohibited; the Weekly Challenge lets the one film be replaced until the deadline; entrants are 18 or over. The guidelines page on `higgsfield-ai.notion.site` is blocked by this environment's network. **Open: the round's brief, length limit, required model, audio rules and deadline, and whether Kling 4.5 is allowed in it.** |
+| Length, frame, rate | 2:00 exactly, 2,880 frames; 21:9 at 2520×1080; 24 fps (bible). The last visible frame is 01:59:23. Titles and credits stay outside this cut (bible, page 13). |
 | Look | One photoreal live-action look across all four periods, natural skin, fine grain. Every person, including people in photographs and reflections, waist-up or tighter (bible, page 15). |
-| Process | Every shot generated in the challenge project (bible). Each paid call waits for the author's go on its full package (references, the exact prompt in the author's AUTEUR template, model, settings, cost), one candidate. Edit, lettering, grade, score and mix are made here. |
+| Process | Every shot generated in the challenge project (bible). Each paid call waits for the author's go on its full package (references, the exact prompt, model, settings, cost), one candidate. Edit, lettering, grade, score and mix are made here. |
 | Branch | `ccr-0244e8fe-7z8rbw`, not a production branch: this cloud environment allows pushes to that branch only, as for SISYPHUS and the RUN:TIME cut of *King of Kings*. |
+
+## What draft 02 changed
+
+| Where | Change |
+| --- | --- |
+| KWIND-15 | Steady green in both eyes; amber only on a signal. At 00:40 three needles jump in turn (her ring, the piano, the bronze) and he opens the fourth fader, which is his microphone. At 01:30 the smile hangs a moment after his eyes go still, then goes. At 01:35 a white light wakes on the mic grille. At 01:40 the glass shows one line, "NO EXTERNAL RESPONSE"; his thumb settles on the fourth fader, he takes his hand away and the mic stays open. From 01:45 he starts the nasal exhale of shot 01, stops, and breathes in; at 01:55 the key clicks, amber returns and he hums her low A; his closed lips still tremble when the pulse dies. |
+| Korvenia | The band never spins: the nick stays at twelve o'clock from shot 02 to 17. At 01:10 she stops the ring a hair short of the brass and hums a low A. |
+| Solforiz | The piano plays all three notes at 00:10. The photograph: the Actor at twenty with his head tipped, a woman whispering into his right ear from screen left. At 01:25 he offers the same ear to the empty wing, waits one full second, says "You're late.", and keeps the tilt after the house laughs. |
+| Aethelgard | At 01:00 only his eyes move left. At 01:20, after "Let them in", a mother's voice off screen: "His name was Eren." His palm stays open; 18 frames hold on him. |
+| New pages | Performance timings for shots 21 and 22 (page 17) and the sound assembly (page 18): the "reply" at 01:30 is his own five seconds from 00:45, returned at +6.02 dB. |
+| Two slips in the draft | The mother's line starts at 01:23 on page 9 and at 01:22:18 on page 14; `SHOTS.md` uses 01:22:18, which gives her the "full 1.5 seconds" the critics ask for. The scrape at 96.5625 s falls between two frames (2317.5). Both reported to the author. |
+| Not sent | The companion timing WAV the draft mentions. |
+
+## The cast
+
+| Decision | Choice |
+| --- | --- |
+| Cael | The *King of Kings* Cael (the author, 15 December): about forty-five, tall and heavy, short dark hair greying at the temples, a short beard, deep-set grey eyes, weathered skin, a scar on the bridge of the nose. His kept stills are `ai-film/crownfall-runtime/out/refs/pass8/R01.png` (Higgsfield job a0c3dca4-4c34-4c52-a364-d67c6a07fb47) and the head crop `out/refs/pass7/heads/R01_head.jpg` (Higgsfield upload 3b793800-a482-4470-9df9-062bc1a97162). They were made on 12 December in another project, so here they can only be references: the Cael of this film is generated new, in the WCC #8 project. |
+| Cael's costume | **Proposed, not decided:** the *King of Kings* costume carries over whole: the long black robe, the one seamless shell like carved black basalt with its high collar and rounded shoulder shells, and the blood-red raw-silk mantle (#791E17). The bible's "cinder cloak" and "dent in his shoulder plate" are overridden with the face; the dent becomes a chip in the stone shoulder shell. Two things the author should know: the mantle would be the only red in Aethelgard, whose palette in the bible is slate, steel and bronze, and red is otherwise Solforiz's colour in this film; and the bible's right hand (used linen at the wrist and the heel of the palm, all fingers free) differs from *King of Kings* (gloves, the right cut away at the fingers, the forearm bandaged to the elbow). The hand is settled when its own reference is made; the casting still shows no hands. |
+| The Lover, the Actor, Sisyphus | Recast (the author, 15 December). **Proposed, not decided:** each keeps the role's type from the bible and gets a new face, written in `prompts/refs/C02` to `C04`. |
+| The concept plates | The two composite images in the PDFs (four faces; four inserts) are kept locally in `out/plates/` and not committed. With the cast remade, they are not attached to any generation: planning only, as the bible says. |
+| Names | "Sisyphus" is a production name; nobody says it aloud (bible). No "Eren" was found in the Crownfall text files in this repo. |
+
+## Models
+
+| Decision | Choice |
+| --- | --- |
+| Stills | Nano Banana 3 on Higgsfield (`nano_banana_3`), the author's choice: 1k to 8k, 21:9 offered, thinking level minimal, medium or high, up to 14 image references. |
+| Video | Kling 4.5 on Higgsfield (`kling_4_5_preview`), the author's choice; "we will get to that later". |
+| What Kling 4.5 takes | Checked 15 December: **only a first frame and a last frame** (`start_image`, `end_image`). No image references and no elements. So a clip takes its whole look, cast included, from its first frame, and each shot needs its own first-frame still made on Nano Banana 3 from the approved cast. Each of those stills is asked for by itself, as a first frame. |
+| Kling 4.5's sizes | 3 to 45 seconds; 21:9 offered; 480p drafts and 1080p finals made from a draft; prompt mode director or precision. **Open:** the author's rule is "never 1080p" for video takes (lifted once, for MAGI-2). Kling 4.5 offers no 720p, so the finals need the author's word. |
+| Shot 25 | 15 seconds in one portrait: 25A (01:45 to 01:55), then 25B continued from that moving clip (bible). Kling 4.5 takes no video input here; how 25B is continued is settled with the video work (its last frame as the next first frame, or one 15-second take). |
 
 ## Sources and rights
 
 | Decision | Choice |
 | --- | --- |
-| The author's PDF | Not committed. Its text is `SCREENPLAY.md`. |
-| The concept plates | The PDF holds two composite images: the four faces (1774×887) and the four inserts (ring and horn, the playbook photograph, the crown on wool, the key and amber lamp; 1915×821). Extracted locally to `out/plates/`, not committed. The bible calls them "planning references". **Open:** where they were made, and whether they may be attached to generations under the round's rules (other platforms' AI images may not appear "as they are"). |
-| StillsLab galleries | Study only, as on every film: grammar, geometry and light. No film is named in a prompt and no frame is copied. |
-| *King of Kings* | The bible: this audience "is a separate incident in Cael's reign. It leaves the ending of *King of Kings* intact." The RUN:TIME cut's Cael (`ai-film/crownfall-runtime/prompts/refs/R01_cael_identity.md`): about 45, short dark hair greying at the temples, short beard, grey eyes, a carved black stone shell, a blood-red mantle, the right forearm bandaged. This bible's plate: longer damp dark hair, a beard, a cinder cloak, a dented steel shoulder plate, linen at the right wrist and heel of the hand. **Open: which Cael.** |
+| The author's PDFs | Not committed: both drafts and the critics' sheet. Their text is `SCREENPLAY.md`. |
+| StillsLab galleries and scene studies | Study only, as on every film: grammar, geometry and light. No film is named in a prompt and no frame is copied. |
+| *King of Kings* | The bible: this audience "is a separate incident in Cael's reign. It leaves the ending of *King of Kings* intact." |
+| Likeness | Every face is invented. No real person's likeness or voice. |
 
-## Picture (from the bible)
-
-| Decision | Choice |
-| --- | --- |
-| Korvenia, the Lover | 85 mm, her in the left third; the brass horn enters from the right just below her lips; a low oil lamp warms her cheek; the eclipse puts a fine violet edge on the braids. Silver-threaded braids, pleated ivory neck, one plain gold band with the nick at the top. |
-| Solforiz, the Actor | 100 mm, cutting into the forehead, the left half of the frame an empty wing; brass footlights from below; red velvet takes the spill. One broken stroke of ivory greasepaint under the right eye, never repaired; ash linen high on the throat; the playbook aged at the fold. |
-| Aethelgard, Cael | A level 65 mm portrait; a vertical edge of smoked glass near the lens at frame right steals one reflected eye; cold dusk on the dent in the shoulder plate. Bare head, cinder cloak, damp hair; linen at the right wrist and heel of the hand, fingers free; the crown on folded wool within reach, never worn. |
-| KWIND-15, Sisyphus | A locked 75 mm square to the face, both eyes in focus, eyeline just below the lens; one soft green source under the glass, an amber pinprick in each pupil. Worn graphite collar, close crop, copper grid behind; three faders and a fourth for the microphone; a brass key worn smooth. Shots 01 and 25 share one master framing. |
-| Lettering | "Breathe. Begin." (shot 06) and the receiver's two lines, LOOPBACK / NO EXTERNAL RESPONSE (shot 24), are set here as precise lettering in the finish (bible, page 15), not drawn by the model. |
-| Shot 25 | Generate 01:45–01:55, then continue that clip to 02:00 by video-to-video (bible). Cinema Studio 4.0 offers a `video_extension` mode for this. |
-
-## Sound (from the bible)
+## Picture (from the bible, draft 02)
 
 | Decision | Choice |
 | --- | --- |
-| The score | 96 BPM, 4/4, 48 bars (exactly 120 s); the phrase D4, A4, E4, with beat four left for a live A3; one beat is 15 frames. The Lover's live low A at 01:11:21, Sisyphus's at 01:56:21. Each room's part as the bible gives it (`SCREENPLAY.md`, page 14). **Proposed:** build it in code to the frame, as TWELVE's score was, unless the round's rules require Higgsfield audio. |
-| Voices | Recorded separately (bible): the man on the records at three ages (one performer), the Lover's held note, the Prompter, the Attendant, Cael, the Actor, the house laugh, Sisyphus's hum and last breath. **Open: who voices them.** |
+| Korvenia, the Lover | 85 mm, her in the left third; the brass horn enters from the right just below her lips; a low oil lamp warms her cheek; the eclipse puts a fine violet edge on the braids. Silver-threaded braids, a pleated ivory neck, one plain gold band with the nick at twelve o'clock. |
+| Solforiz, the Actor | 100 mm, cutting into the forehead, the left half of the frame an empty wing; brass footlights graze his face from below; a strip of red velvet takes the spill. A broken stroke of ivory paint under his right eye; ivory paint on the aged olive thumb; young and old matched by the high cheekbones, narrow bridge and loose wave of hair. |
+| Aethelgard, Cael | A level 65 mm portrait; a vertical edge of smoked glass close to the lens at frame right steals one reflected eye, a little higher than its twin; cold dusk. Bare head, damp hair. The door is at screen left. The crown on blue wool, never worn. |
+| KWIND-15, Sisyphus | A locked 75 mm square to the face, both eyes in focus, eyeline just below the lens; steady green from below; a pinprick of amber in each eye only on a signal. A worn graphite collar, a close crop, a copper grid behind; three faders and a fourth for the microphone; a brass key worn smooth. Shots 01 and 25 share one camera position. |
+| Lettering | "Breathe. Begin." (shot 06) and the single receiver line "NO EXTERNAL RESPONSE" (shot 24) are set here in the finish, not drawn by the model (bible, page 15). |
+
+## Sound (from the bible, draft 02)
+
+| Decision | Choice |
+| --- | --- |
+| The score | 96 BPM, 4/4, 48 bars (exactly 120 s); the phrase D4, A4, E4, with beat four left for a live A3; one beat is 15 frames. The Lover's live low A at 01:11:21, Sisyphus's at 01:56:21. **Proposed:** build it in code to the frame, as TWELVE's score was, unless the round's rules require Higgsfield audio. |
+| The send and the return | The five seconds from 00:45 (voice, piano and brass with the open mic; two clicks 160 ms apart, 7,680 samples at 48 kHz; the fourth beat left to room air) are saved as one clip and replayed at 01:30 at twice the amplitude (+6.02 dB). The gap runs 01:31:21 to 01:32:12. From 01:35 the monitor returns live sound three beats later: the tap at 95.625 s comes back at 97.500 s, the scrape at 96.5625 s at 98.4375 s. |
+| Voices | Recorded separately (bible): the man on the records at three ages (one performer), the Lover's held note, the Prompter, the Attendant, Cael, the mother, the Actor, the house laugh, Sisyphus's hum and last breath. **Open: who voices them.** |
 | The model's sound | A guide track only; effects and room tone are rebuilt here (the author's standing taste). |
 
 ## Budget
@@ -47,5 +88,18 @@ Settled with the author, or proposed and marked so. Started 15 December 2026. Th
 | Decision | Choice |
 | --- | --- |
 | Balance | 185.83 credits on 15 December 2026 (private workspace, ultra plan). |
-| Quotes, 15 December | Nothing sent; `estimate_video_cost` only. Cinema Studio 4.0, `omni_reference`, 21:9, 10 s: 30 credits at 480p, 70 at 720p. Seedance 2.5 at 480p, 10 s: 30. So about 3 credits a second at 480p and 7 at 720p (HappyWan Prime 720p was 3 a second on 13 December). |
-| What the film needs | 120 s of picture at 3 credits a second is 360 credits before any handle, test or retake, and every insert under 4 s still costs a 4 s minimum. The balance covers about 60 s. **Open: the author's call** (more credits, a shorter cut, or fewer generated seconds). |
+| Quotes, 15 December | Nothing sent; free estimates only. Nano Banana 3, one 2k 21:9 still: 0.75 credits. Kling 4.5, 21:9, 5 s: 5 credits as a 480p draft (1 a second), 12.5 at 1080p (2.5 a second). For comparison: Cinema Studio 4.0 `omni_reference`, 21:9, 10 s: 30 at 480p, 70 at 720p; Seedance 2.5, 480p, 10 s: 30. |
+| What the film needs | On Kling 4.5, 120 s of picture is about 120 credits in drafts and about 300 at 1080p, before any handle, test or retake. Stills: four cast faces (3 credits), then the photograph, hands and props, and a first frame for each of the 25 shots, at 0.75 each: about 25 to 30 credits if each lands first time. **Open: the author's call** on the budget. |
+
+## Suggestions made to the author (proposed, not decided)
+
+| Suggestion | Why |
+| --- | --- |
+| Lay "Let them in" over Cael's turn at the end of shot 19 | Shot 20 then has room for the mother's name and its 18-frame hold, and one on-camera lip-sync disappears. |
+| Animate shot 09's three needles in the edit | That insert carries the premise (three recordings, one live microphone); it needs exact sync. |
+| Build Cael's reflected eye in the edit | The offset "a little higher than its twin" is a precise geometry a model rarely holds. |
+| Put the three knocks on beats one to three; leave the bad click dry and alone at 00:45 | So the audience can know the key by ear at 01:30 without the display. |
+| Plan longer takes and find the frame timings in the edit | Models do not hit frame-exact performance beats. |
+| Consider another name than "Eren" | Many viewers will hear *Attack on Titan* in it, unless the name is established in Crownfall. |
+| Leave the origin of the three recordings open | The critics flag it; the film is stronger without an explanation. |
+| A free timing animatic with a guide track | It is the critics' "first audience test" (00:45 to 01:40) before any credit is spent on video. |
