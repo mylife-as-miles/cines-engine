@@ -2,14 +2,18 @@
 
 The author, 15 December, with three pictures of the scale they want: "This is the kind of architecture I'm. Looking in this 2mins movie... I want it to be so damn beautiful... Like futuristic and ancient... And pls dint use any of the image in the pdf for reference to generate any scene or stills".
 
+The author again, 15 December, after "Yeah proceed" and before anything was made: "And check the stilllabs for references... Frames to study". The view was moved after that study; what was looked at, and what it changed, is in `design/REFERENCES_STILLSLAB.md`.
+
 One master still of Cael's audience chamber in Aethelgard, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
 
-Not made. Waits for the author's go.
+Not made. The go of 15 December was interrupted before any still was sent, and the view has changed since, so it waits for a new go.
 
 Choices of mine, for the author to overrule:
 - **The form is a blade of light, and it is my invention.** Your files give Aethelgard its mountains, and the bible gives the chamber cold dusk, smoked glass and a door at screen left. I cut the hall straight into the mountain and gave it one opening: a slot forty metres tall with the door at its foot, so the dusk and the crowd come from the same place. Tell me what you see instead and I rewrite it.
-- **The smoked glass becomes two rows of tall fins** that petitioners walk between. One of them, close to the lens, is the edge that steals Cael's reflected eye.
-- **The master looks straight at the door,** because that is the hall at its strongest. Cael's portraits are taken from the side, with the door at screen left as the bible has it; each first frame says so.
+- **The smoked glass becomes two rows of tall fins** that petitioners walk between, and one more that stands alone within arm's reach of his chair. That one carries his reflection: your bible asks for it offset by a fraction, as in the double portrait it points to.
+- **The camera has moved, after the frames you sent me to study.** It stood on the centre line and looked straight at the door: square-on, centred and far, which is how a wide comes out looking like a toy. Now it stands beside his chair and looks down the hall at an angle: the sheet of smoked glass near at the right edge, then the table and the crown, then the long pale path, with the blade of light and the door far away in the left third, where the bible puts the door.
+- **The camera is at a seated eye height,** not a standing one, because every shot in this room is of someone seated or close. The template's line on eye level now says so.
+- **A bare wall stands behind his chair,** plain stone of one tone, as in the box test your bible points to: nothing behind his face.
 - **No fire of any kind.** A torch or brazier would be a second light and would put warmth into a room the bible keeps cold.
 - **The crown is drawn small, as a plain dark band.** Its own close reference, with his wrapped hand, comes with the hands and props. Say if it should match a crown from *King of Kings*.
 - **A plain chair, not a throne.** The bible calls this a private audience.
@@ -17,7 +21,7 @@ Choices of mine, for the author to overrule:
 - **No people.** One empty chair gives the scale. A small figure in a wide would be a different still, and would break the bible's "waist-up or tighter".
 - **It states the light before anything else,** because Nano Banana 3 set its own soft light on three of the four casting stills.
 - **The author's environment template is kept section for section.** Changed for this film: the palette, the light and the camera, as the template's header asks; "COUNTRY / REGION" reads "WORLD / REGION"; the lines that asked for "ordinary and regionally credible" architecture and "No fantasy architecture unless explicitly required" now ask for monumental architecture, because the author asked for it; "Understated" reads "Monumental in scale, understated in detail"; "dramatic concept-art composition" reads "concept-art or matte-painting look". Added: the light stated first, no people, and a line that the scale must read as real.
-- **The prompt is long** (10,310 characters; the longest casting prompt was 4,181). Untried at this length on this model.
+- **The prompt is long** (11,440 characters; the longest casting prompt was 4,181). Untried at this length on this model.
 
 ## References (0)
 
@@ -29,12 +33,12 @@ None. Text only.
 
 ## What to look for when it comes back
 
-- Is it beautiful: a black hall and one thin blade of cold light from floor to roof, with the door at its foot.
+- Is it beautiful: a black hall, and far off at the left one thin blade of cold light from floor to roof with the door at its foot; its light running the length of the floor to a crown on blue wool.
+- What is in front of what: the smoked glass near at the right edge, then the table, the crown and the chair, then the path and the fins, then the blade of light. If it comes back with the door dead centre, like a stage seen from the stalls, it has failed and I will say so.
 - One light: cold blue-grey dusk through the slot. No fire, no warmth, nothing from above.
-- The scale reads as real: the door as tall as four men and still small, the chair smaller. Not a model.
+- The scale reads as real: the door as tall as four men and still small, the glass beside the chair five metres tall, the chair the size of a real chair. Not a model.
 - The chair is empty. No people, no text.
-- The glass fins in two rows, smoked, upright, catching the light on their edges.
-- The worn path from the door; the table, the crown on blue wool and the chair at the near right.
+- The reflection in the near glass: dim, and a little displaced.
 
 ## The prompt
 
@@ -49,7 +53,7 @@ This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectu
 
 The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
 
-THE LIGHT COMES FIRST. One source. Cold blue-grey dusk enters through a single tall open slot in the far wall, above the door. It falls as one narrow blade of light down the length of the floor toward the camera and catches the edges of the things it passes. Everything outside the blade is deep slate shadow. The sun has set. There is no fire, no torch, no lamp, no candle and no warm light anywhere.
+THE LIGHT COMES FIRST. One source. Cold blue-grey dusk enters through a single tall open slot in the far end wall, above the door. It falls as one narrow blade of light down the length of the floor, along the worn path, and catches the edge of each glass fin, the rim of the crown and one arm of the chair. Everything outside the blade is deep slate shadow. The sun has set. There is no fire, no torch, no lamp, no candle and no warm light anywhere.
 
 There are no people anywhere in this image. The one chair is empty.
 
@@ -91,10 +95,11 @@ Include:
 - in the far end wall, on the centre line, a slot runs the full height of the hall, three metres wide
 - the lowest sixth of the slot is closed by a door: one slab of dark bronze, shut
 - above the door the slot is open to the sky: cold cloud and the far line of a snow ridge can just be seen through it
-- a path worn pale in the floor runs from the door down the centre of the hall toward the camera
-- on each side of the path, in the middle distance, a row of five tall fins of smoked glass stands upright from the floor, edge-on to the path; each fin is five metres tall, one metre wide and a hand thick
-- nearer the camera, to the right of the path, stands one block table of grey stone; on it a folded square of blue wool with a plain crown resting on it
-- a heavy plain chair stands behind the table, pushed back, empty
+- a path worn pale in the floor runs from the door down the centre of the hall
+- on each side of the path a row of five tall fins of smoked glass stands upright from the floor, edge-on to the path; each fin is five metres tall, one metre wide and a hand thick
+- at the inner end of the hall, to one side of the path, stands one block table of grey stone; on it a folded square of blue wool with a plain crown resting on it
+- a heavy plain chair stands behind the table, pushed back, empty, its back to a bare wall of plain stone
+- one more fin of smoked glass stands alone beside the chair, within arm's reach of it; it holds a dim reflection of the blade of light and of the chair
 - the floor is otherwise bare: a person walks the path from the door between the glass fins to the table, and a camera can stand anywhere beside it
 
 The geography must be easy to understand and remain reproducible from different camera angles.
@@ -138,7 +143,7 @@ TRIM / MOULDING:
 none
 
 FIXTURES:
-the two rows of smoked-glass fins, each set into a bronze shoe in the floor; no lamps, no brackets, no braziers
+the two rows of smoked-glass fins and the one beside the chair, each set into a bronze shoe in the floor; no lamps, no brackets, no braziers
 
 The architecture is monumental and plain: ancient and futuristic at once, cut and joined with machine precision and then worn by centuries of use. One pure form at colossal scale. No ornament.
 
@@ -236,7 +241,7 @@ the dusk through the open slot above the door: cold blue-grey, one narrow blade
 
 Secondary motivated source:
 
-none; only the bounce of the blade off the pale path
+none; only the bounce of the blade off the pale path, and its dim reflection in the glass
 
 Maintain:
 
@@ -288,13 +293,21 @@ The environment should look like a frame from the film, not a location catalogue
 
 Create a useful master environment reference.
 
-The camera stands on the centre line of the path near the near end of the hall and looks straight down the hall at the door. The slot is a thin vertical blade of pale light on the centre line, rising from the door to the top of the frame. The two rows of glass fins stand left and right of the path in the middle distance. The table, the crown and the empty chair are nearer, to the right of the path, in the lower right of the frame.
+The camera stands at the inner end of the hall, beside the table and a few metres off the path, and looks down the hall toward the door at an angle, so that nothing is centred.
+
+One fin of smoked glass is the nearest thing in the frame. It stands at the right edge, very close, dark, running out of the top and the bottom of the frame, and carries a dim, slightly displaced reflection of the blade of light. Just beyond it, in the right third, are the stone table with the crown on blue wool and the empty chair; the cold light catches the rim of the crown and one arm of the chair.
+
+The slot and the door are far away, in the left third of the frame: a thin vertical blade of pale light rising from the small dark door and out of the top of the frame. From it the worn path and the light of the blade run across the floor toward the table as one long pale diagonal. The two rows of glass fins stand along the path in the distance, each a dark upright with one bright edge.
+
+More than half of the frame is deep slate shadow: the side wall of the hall, plain and dark, fills the centre and the upper right.
+
+This is not a square-on, centred view down the middle of the hall.
 
 Prefer:
 
 - wide view
 - clear geography
-- human eye-level perspective: the camera stands on the floor at the eye height of a standing person, level
+- human eye-level perspective: the camera is level, at the eye height of a person seated in this room, about 1.2 metres from the floor
 - enough negative space to understand circulation
 - major architectural anchors visible simultaneously
 
@@ -335,7 +348,7 @@ Lived-in.
 
 Monumental in scale, understated in detail.
 
-The scale must read as real: the door is as tall as four men and is only a sixth of the height of the slot; the chair is small; the wall joints and the glass fins shrink with distance; cold haze softens the far end of the hall. It must not look like a miniature, a scale model or a render.
+The scale must read as real: the door is as tall as four men and is only a sixth of the height of the slot; the chair, close to the camera, is the size of a real chair, and the glass beside it is five metres tall; the wall joints and the far glass fins shrink with distance; cold haze softens the far end of the hall. It must not look like a miniature, a scale model or a render.
 
 Monumental architecture is required here. It is the work of engineers, not of magic: no fantasy spires, no ornament, no floating structures.
 

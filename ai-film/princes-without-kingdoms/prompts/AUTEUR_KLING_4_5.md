@@ -45,6 +45,7 @@ What their prompts have in common, and this template keeps:
 - No film, director or actor is named. What is borrowed is written as grammar.
 - Lettering is set in the edit. The prompt asks for no text, captions or subtitles.
 - The model's sound stays on and is treated as a guide track.
+- **No music from the model.** The author's tip, 15 December 2026: "If you want your videos to feature immersive sound effects without background music, add the following section to your prompts: AUDIO / No background music. / Immersive environmental sound design only." So `audio_design` opens with those two sentences, word for word, and `audio_locks` repeats the first. The score is made for the film and laid in the edit. Untried by us: the first short draft will show whether Kling keeps to it.
 - Save one file per generation as `prompts/<SEQ>.md`, with the choices that are mine, the First Frame and Last Frame, the settings, the exact JSON, and every take with its job id, cost and verdict.
 - Before sending: the JSON must parse, the windows must tile the duration with no gap or overlap, and every `dialogue` time must sit inside its window.
 
@@ -84,7 +85,7 @@ Fill every `[...]`. Delete a key only where its note says it may be left out. Th
     "[KEY]": "[Accent and region, the age in the voice, pitch, pace, breath, texture, how feeling leaks. Copied unchanged from the bible. Leave this section out only if nobody makes a vocal sound.]"
   },
 
-  "audio_design": "[The sound of the room: tone, what is heard from outside and from which side, each source that makes sound, how close the voices are, what the room gives back, what is silent on purpose, the shape across the sequence. No score unless stated.]",
+  "audio_design": "No background music. Immersive environmental sound design only. [Then the sound of the room: tone, what is heard from outside and from which side, each source that makes sound, how close the voices are, what the room gives back, what is silent on purpose, the shape across the sequence.]",
 
   "first_frame": "[The First Frame in words: framing, where the subject sits, pose, eyeline, hands, light. The clip continues from it without a jump.]",
 
@@ -119,7 +120,8 @@ Fill every `[...]`. Delete a key only where its note says it may be left out. Th
   "audio_locks": [
     "Lip-sync to the exact words only. Each line is spoken once.",
     "Only the named speaker articulates. Breaths, sniffs and laughs are sounds, not syllables.",
-    "No added lines, no narrator, no music unless stated, no sound without a source.",
+    "No background music.",
+    "No added lines, no narrator, no sound without a source.",
     "[Room acoustics as in audio_design. Voices as in voice_dna.]"
   ],
 

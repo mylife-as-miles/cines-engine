@@ -27,89 +27,103 @@ SK = '<svg class="sketch" viewBox="0 0 210 90" role="img" aria-label="{label}">{
 SEAT = '<path d="M{x} {y}v-7h1.6v4h3.4v3z" fill="{c}"/>'
 
 KORVENIA = (
-    '<defs><clipPath id="kw"><circle cx="124" cy="42" r="35"/></clipPath>'
-    '<radialGradient id="kl"><stop offset="0" stop-color="#D79F58" stop-opacity=".75"/>'
+    '<defs><clipPath id="kw"><ellipse cx="168" cy="6" rx="76" ry="74"/></clipPath>'
+    '<radialGradient id="kl"><stop offset="0" stop-color="#D79F58" stop-opacity=".8"/>'
     '<stop offset="1" stop-color="#D79F58" stop-opacity="0"/></radialGradient></defs>'
-    '<rect width="210" height="90" fill="#1A0F0D"/>'
-    '<circle cx="124" cy="42" r="38" fill="#38211D"/><circle cx="124" cy="42" r="35" fill="#1F1728"/>'
-    '<g clip-path="url(#kw)"><path d="M84 80v-14h10v-5h12v-6h9v5h13v-9h8v9h12v6h10v14z" fill="#0C080A"/></g>'
-    '<circle cx="124" cy="29" r="8.5" fill="#08060A" stroke="#B9A9D8" stroke-width="1.1"/>'
-    '<path d="M0 80h210v10H0z" fill="#140B0A"/><ellipse cx="110" cy="85" rx="34" ry="3" fill="#625078" opacity=".35"/>'
-    '<circle cx="52" cy="72" r="15" fill="url(#kl)"/>'
-    '<path d="M44 76h14v1.4H44zM50 77.4h2V82h-2z" fill="#98583D"/><circle cx="54" cy="74.4" r="1.3" fill="#F3D08A"/>'
-    + SEAT.format(x=36, y=82, c="#98583D"))
+    '<rect width="210" height="90" fill="#160D0B"/>'
+    '<ellipse cx="168" cy="6" rx="86" ry="82" fill="#38211D"/><ellipse cx="168" cy="6" rx="76" ry="74" fill="#1F1728"/>'
+    '<g clip-path="url(#kw)"><path d="M92 90V70h12v-5h13v-6h10v5h14v-8h9v8h13v-5h12v6h14v-4h21v29z" fill="#0B070A"/></g>'
+    '<circle cx="158" cy="38" r="8" fill="#08060A" stroke="#B9A9D8" stroke-width="1.1"/>'
+    '<path d="M0 80h210v10H0z" fill="#120A09"/>'
+    '<path d="M70 90l52-10h46l-24 10z" fill="#625078" opacity=".38"/>'
+    '<circle cx="66" cy="62" r="20" fill="url(#kl)"/>'
+    '<path d="M52 68h24v1.6H52zM62.5 69.600h3V84h-3z" fill="#98583D"/><circle cx="68" cy="65.600" r="1.600" fill="#F3D08A"/>'
+    '<path d="M57 68l3-4h3l-1.500 4z" fill="#AF844D"/>'
+    '<path d="M0 22h20q8 0 8 8v60H0z" fill="#070404"/><path d="M28 31v59" stroke="#D79F58" stroke-width="1" opacity=".7"/>'
+    '<path d="M28 60h12v4H28z" fill="#070404"/><path d="M28 60h12" stroke="#E8D8BB" stroke-width="1.2" opacity=".8"/>')
 
 SOLFORIZ = (
     '<defs><linearGradient id="sc" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#913A3D"/>'
-    '<stop offset=".34" stop-color="#3A161B"/><stop offset="1" stop-color="#170D10"/></linearGradient>'
+    '<stop offset=".36" stop-color="#3A161B"/><stop offset="1" stop-color="#170D10"/></linearGradient>'
     '<linearGradient id="sr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#633138"/>'
     '<stop offset=".3" stop-color="#2A161A"/><stop offset="1" stop-color="#170D10"/></linearGradient>'
-    '<radialGradient id="sg"><stop offset="0" stop-color="#E9B869" stop-opacity=".9"/>'
-    '<stop offset="1" stop-color="#AF844D" stop-opacity="0"/></radialGradient></defs>'
-    '<rect width="210" height="90" fill="#150D10"/><rect x="146" width="64" height="80" fill="url(#sr)"/>'
-    '<path d="M146 62h64M146 70h64M146 51h64" stroke="#E7DACA" stroke-width=".4" opacity=".35"/>'
-    '<rect width="84" height="80" fill="url(#sc)"/>'
-    '<path d="M12 0v80M26 0v80M41 0v80M55 0v80M70 0v80" stroke="#170D10" stroke-width="1.2" opacity=".55"/>'
-    '<path d="M0 80h210v10H0z" fill="#2A1A15"/><ellipse cx="92" cy="80" rx="46" ry="12" fill="url(#sg)"/>'
-    '<path d="M86 79.2h1.6M89.6 79.2h1.6M93.2 79.2h1.6M96.8 79.2h1.6" stroke="#F6D592" stroke-width="1.4"/>'
-    '<path d="M168 73h13v1.3h-13zM173.5 74.3h2V80h-2z" fill="#AF844D"/>' + SEAT.format(x=160, y=80, c="#AF844D"))
+    '<linearGradient id="sf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9B869" stop-opacity=".75"/>'
+    '<stop offset="1" stop-color="#AF844D" stop-opacity="0"/></linearGradient></defs>'
+    '<rect width="210" height="90" fill="#150D10"/><rect x="150" width="60" height="90" fill="url(#sr)"/>'
+    '<path d="M150 40h60M150 52h60M150 27h60" stroke="#E7DACA" stroke-width=".4" opacity=".3"/>'
+    '<path d="M0 0h74v56L0 74z" fill="url(#sc)"/>'
+    '<path d="M12 0v71M26 0v68M39 0v64.500M51 0v61.500M63 0v58.500" stroke="#170D10" stroke-width="1.100" opacity=".55"/>'
+    '<path d="M0 74l74-18h76l60 34H0z" fill="#241713"/><path d="M0 74l74-18h14l62 34H0z" fill="url(#sf)"/>'
+    '<rect x="74" y="20" width="12" height="36" fill="#0C0709"/>'
+    '<path d="M75.500 26v28" stroke="#F6D592" stroke-width="1.600" stroke-dasharray="1.600 3.800"/>'
+    '<path d="M78.500 55h7" stroke="#F6D592" stroke-width="1.200" stroke-dasharray="1.200 1.400"/>'
+    '<path d="M176 58h34v2.400h-34zM184 60.400h3V90h-3z" fill="#AF844D"/><path d="M190 55.500h6V58h-6z" fill="#E7DACA"/>'
+    '<path d="M154 68h17v2.400h-17zM156 70.400h2.400V90H156zM166.600 70.400H169V90h-2.400z" fill="#8A6A40"/>')
 
 AETHELGARD = (
-    '<defs><linearGradient id="ab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9C2AD" stop-opacity=".75"/>'
-    '<stop offset="1" stop-color="#707D80" stop-opacity=".15"/></linearGradient></defs>'
-    '<rect width="210" height="90" fill="#0F1113"/><path d="M0 0l60 10v52L0 90zM210 0l-60 10v52l60 28z" fill="#171A1C"/>'
-    '<path d="M60 62h90l60 28H0z" fill="#14181A"/><path d="M103.6 62h2.8L122 90H88z" fill="url(#ab)"/>'
-    '<rect x="103.6" y="0" width="2.8" height="54" fill="#DCD6C4"/><rect x="102.4" y="54" width="5.2" height="8" fill="#91734F"/>'
-    '<path d="M92 50v15M84 46v22M74 41v30M118 50v15M126 46v22M136 41v30" stroke="#37464F" stroke-width="1.5"/>'
-    '<path d="M92 50v15M84 46v22M74 41v30M118 50v15M126 46v22M136 41v30" stroke="#9AA6A8" stroke-width=".4" '
-    'transform="translate(.9)"/>'
-    '<path d="M160 78h18v5h-18z" fill="#707D80"/><path d="M166 76.6h6V78h-6z" fill="#37464F"/>'
-    '<path d="M167.4 75.4h3.2v1.2h-3.2z" fill="#91734F"/>' + SEAT.format(x=182, y=86, c="#707D80"))
+    '<defs><linearGradient id="ab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C2AD" stop-opacity=".8"/>'
+    '<stop offset="1" stop-color="#707D80" stop-opacity=".1"/></linearGradient></defs>'
+    '<rect width="210" height="90" fill="#0E1012"/><path d="M0 0h70v56H0z" fill="#13171A"/>'
+    '<path d="M70 0h140v62H70z" fill="#101315"/><path d="M0 56h70l140 6v28H0z" fill="#14181A"/>'
+    '<path d="M51 56h3.400L160 90H96z" fill="url(#ab)"/>'
+    '<rect x="51.200" y="0" width="3" height="50" fill="#DCD6C4"/><rect x="50.400" y="50" width="4.600" height="6" fill="#91734F"/>'
+    '<path d="M62 46v13M70 43v19M80 39v27M44 46v12M37 43v17M28 39v24" stroke="#37464F" stroke-width="1.500"/>'
+    '<path d="M62 46v13M70 43v19M80 39v27M44 46v12M37 43v17M28 39v24" stroke="#9AA6A8" stroke-width=".4" transform="translate(-.9)"/>'
+    '<path d="M126 70h30v8h-30z" fill="#707D80"/><path d="M135 67.800h11V70h-11z" fill="#37464F"/>'
+    '<path d="M137.500 65.800h6v2h-6z" fill="#91734F"/>'
+    '<path d="M160 58h3v20h10v3h-13z" fill="#4E5A5E"/>'
+    '<rect x="182" y="0" width="22" height="90" fill="#1B2226"/><path d="M182 0v90" stroke="#9AA6A8" stroke-width=".8"/>'
+    '<path d="M191 0v52" stroke="#C9C2AD" stroke-width="1.400" opacity=".4"/>')
 
 KWIND = (
-    '<defs><pattern id="kg" width="8" height="8" patternUnits="userSpaceOnUse">'
-    '<path d="M0 0h8M0 0v8" stroke="#2C4741" stroke-width=".9" fill="none"/><circle r="1" fill="#516960"/>'
-    '<circle cx="8" r="1" fill="#516960"/><circle cy="8" r="1" fill="#516960"/><circle cx="8" cy="8" r="1" fill="#516960"/></pattern>'
-    '<linearGradient id="kf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0D181A" stop-opacity="0"/>'
-    '<stop offset=".5" stop-color="#0D181A" stop-opacity=".72"/><stop offset="1" stop-color="#070D0E"/></linearGradient>'
-    '<radialGradient id="kh"><stop offset="0" stop-color="#9BAF9D" stop-opacity=".6"/>'
+    '<defs><pattern id="kg" width="5" height="5" patternUnits="userSpaceOnUse">'
+    '<path d="M0 0h5M0 0v5" stroke="#2C4741" stroke-width=".6" fill="none"/><circle r=".7" fill="#516960"/>'
+    '<circle cx="5" r=".7" fill="#516960"/><circle cy="5" r=".7" fill="#516960"/><circle cx="5" cy="5" r=".7" fill="#516960"/></pattern>'
+    '<linearGradient id="kf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0D181A" stop-opacity=".1"/>'
+    '<stop offset=".55" stop-color="#0D181A" stop-opacity=".75"/><stop offset="1" stop-color="#070D0E"/></linearGradient>'
+    '<radialGradient id="kh"><stop offset="0" stop-color="#9BAF9D" stop-opacity=".65"/>'
     '<stop offset="1" stop-color="#9BAF9D" stop-opacity="0"/></radialGradient></defs>'
-    '<rect width="210" height="90" fill="#0D181A"/><rect width="210" height="76" fill="url(#kg)"/>'
-    '<rect width="210" height="76" fill="url(#kf)"/><path d="M0 58h210" stroke="#3A5A52" stroke-width="1.6"/>'
-    '<path d="M0 76h210v14H0z" fill="#091112"/><ellipse cx="105" cy="74" rx="34" ry="13" fill="url(#kh)"/>'
-    '<path d="M98 72h14v4.6H98z" fill="#203531"/><path d="M100 71.2h10V72h-10z" fill="#CFE0CC"/>'
-    + SEAT.format(x=103.4, y=71, c="#516960"))
+    '<rect width="210" height="90" fill="#0D181A"/><rect width="210" height="60" fill="url(#kg)"/>'
+    '<rect width="210" height="60" fill="url(#kf)"/>'
+    '<path d="M0 60h210v30H0z" fill="#0A1415"/><path d="M0 60h210" stroke="#3A5A52" stroke-width="1"/>'
+    '<path d="M70 66h70l30 24H40z" fill="#050A0B"/>'
+    '<path d="M8 74h26M14 82h20M176 74h26M178 82h18" stroke="#9BAF9D" stroke-width="1.200" opacity=".3"/>'
+    '<ellipse cx="105" cy="58" rx="46" ry="20" fill="url(#kh)"/>'
+    '<path d="M99 44h12v2.400H99zM100.500 46.400h2V58h-2zM107.500 46.400h2V58h-2z" fill="#6F8A7E"/>'
+    '<path d="M68 58h74v16H68z" fill="#1A2B28"/><path d="M68 58h74" stroke="#516960" stroke-width="1"/>'
+    '<path d="M92 56.400h26V58H92z" fill="#CFE0CC"/>'
+    '<path d="M128 58v-9" stroke="#516960" stroke-width="1"/><circle cx="128" cy="48" r="2" fill="#516960"/>')
 
 # code, file, name, room, palette, sketch, sketch label, the form in one line, what is in it
 WORLDS = [
     ("E01", "prompts/refs/ENV_korvenia.md", "Korvenia", "The Lover's listening room · eclipse",
      ["#38211D", "#98583D", "#D79F58", "#E8D8BB", "#625078"], KORVENIA,
-     "A dark room with one great round window holding the eclipse; a lamp, a table and an empty chair small at the left",
+     "A dark chair near at the left edge, a lamp on a table beyond it, and the lower curve of a round window too large for the frame, with the eclipse low inside it",
      "A circle",
      "A tall bare room of red-brown stone with one round window nine metres across, cut through a wall two metres "
-     "thick. The eclipse hangs inside it over the city's terraces. One oil lamp, the little brass horn, one empty "
-     "chair. In her close-ups the eclipse is the violet ring behind her head."),
+     "thick. Seen from beside her chair, at an angle: the chair near and dark, then the lamp, then the violet light "
+     "on the floor, then the window, too large for the frame, with the eclipse low inside it."),
     ("E02", "prompts/refs/ENV_solforiz.md", "Solforiz", "The theatre wing · evening",
      ["#201519", "#633138", "#913A3D", "#AF844D", "#E7DACA"], SOLFORIZ,
-     "A red curtain rising out of the frame at the left, lit only at its foot by footlights; a table and an empty stool small at the right",
+     "A red curtain rising out of the frame at the left, a gap with a ladder of small lamps and footlights, empty lit boards, and a table and an empty stool near at the right edge",
      "A curtain",
      "A theatre cut into a cliff of banded mineral rock. In the wing, one fall of red velvet so tall its top is "
-     "never seen, lit only at its foot by the footlights; desert smoke hangs above head height. A small table "
-     "with the paint pot and the playbook, one empty stool."),
+     "never seen. Seen from beside his table: table and stool near at the extreme right, the left two thirds empty "
+     "boards, lit from the stage side by the footlights and a ladder of small brass lamps."),
     ("E03", "prompts/refs/ENV_aethelgard.md", "Aethelgard", "Cael's audience chamber · dusk",
      ["#171A1C", "#37464F", "#707D80", "#91734F", "#C9C2AD"], AETHELGARD,
-     "A black hall with one thin blade of pale light from floor to roof, a bronze door at its foot, rows of glass fins, a table and an empty chair at the near right",
+     "A black hall seen at an angle: a sheet of smoked glass near at the right edge, a table with a crown and an empty chair, and far off at the left a thin blade of pale light with a bronze door at its foot",
      "A blade of light",
      "A hall cut straight into the mountain, forty metres high, with one opening: a slot the full height of the "
-     "far wall, the bronze door at its foot, so the dusk and the crowd come from the same place. Two rows of "
-     "smoked-glass fins. The crown on blue wool on a stone table, one empty chair. No fire."),
+     "far wall, the bronze door at its foot. Seen from beside his chair: smoked glass near at the right, the crown "
+     "on blue wool, and the blade of light far away in the left third. No fire."),
     ("E04", "prompts/refs/ENV_kwind15.md", "KWIND-15", "The relay room · night",
      ["#0D181A", "#203531", "#516960", "#9BAF9D", "#C48142"], KWIND,
-     "A wall of copper lattice with rivets filling the frame and rising out of it; one small green-lit desk and an empty stool at the centre",
+     "A wide green-lit desk near the camera with an empty stool centred behind it on a dark floor panel, and far behind them a wall of copper lattice filling the frame",
      "A grid",
      "The hollow core of a relay tower: a drum of copper lattice fifty metres across, a rivet at every crossing, "
-     "rising out of sight, open to the rain and steam. His desk alone at the centre of the floor, lit only by "
-     "its one pane of green glass. One empty stool."),
+     "rising out of sight. Seen square-on from four metres, as your bible asks: his desk near, the stool centred "
+     "on a dark floor panel, lit only by one pane of green glass."),
 ]
 
 
@@ -141,11 +155,14 @@ ASK = """<section class="ask">
 <h2>What your go would cover</h2>
 <p>Exactly these four stills, as written below, one candidate each, 3 credits. You can also say go to some and change others.</p>
 <ul>
+<li><strong>The cameras have moved since you last saw this page.</strong> You sent me to the StillsLab frames in your bible; I opened 374 of them. Three of my four views were square-on, centred and far back, which is the staging you once rejected in a wide as a toy. Each camera now stands inside the room beside the empty seat, at a seated eye height, with something dark and near at one edge and the great form too large for the frame.</li>
+<li><strong>KWIND-15 stays square-on,</strong> because your bible says "Keep that axis", but from four metres, not twenty.</li>
+<li><strong>Three small things are new,</strong> each from a frame your bible points to: in Solforiz a ladder of small brass lamps beside the footlights; in Aethelgard one sheet of smoked glass beside Cael's chair, for his reflection, and a bare wall behind it; in KWIND-15 a dark floor panel under the desk.</li>
 <li><strong>They are places, not shots.</strong> No people. One empty seat in each gives the scale. Every shot set in a room then takes its background, materials and light from that room's still.</li>
 <li><strong>Each world's form is my invention,</strong> from one line of your lore and the bible's shot notes: a circle, a curtain, a blade of light, a grid. Tell me what you see instead and I rewrite it before anything is made.</li>
 <li><strong>No picture is attached to any of them.</strong> No image from your PDFs, and none of your three pictures: I studied those for scale, darkness and one hard light, and copied nothing.</li>
 <li><strong>Each prompt states its one light first</strong> and says what the light is not, because the casting stills came back with the model's own light.</li>
-<li><strong>The prompts are your environment template,</strong> filled in, about 10,000 characters each. That is longer than anything tried on this model so far.</li>
+<li><strong>The prompts are your environment template,</strong> filled in, about 11,000 characters each. That is longer than anything tried on this model so far.</li>
 </ul>
 </section>
 <section class="ask">
@@ -186,9 +203,9 @@ def main():
                   'with a copy button. A production design package for an AI film.">', page, count=1)
     page = re.sub(r'<section class="next">.*?</section>', lambda m: NEXT, page, count=1, flags=re.S)
     page = page.replace("</style>", CSS, 1)
-    for k, v in {"__H1__": "The four worlds, waiting for your go",
+    for k, v in {"__H1__": "The four worlds, moved after your frames",
                  "__LEDE__": "Futuristic and ancient: one environment master for each room of the film, each built on "
-                             "one pure form at colossal scale and lit by one light. Nothing has been generated.",
+                             "one pure form at colossal scale and lit by one light. Re-staged after the StillsLab study. Nothing has been generated.",
                  "__COST__": f"{total:g} of {BALANCE:g} credits", "__ASK__": ASK,
                  "__CARDS__": "\n".join(card(*w) for w in WORLDS)}.items():
         page = page.replace(k, v)

@@ -2,21 +2,25 @@
 
 The author, 15 December, with three pictures of the scale they want: "This is the kind of architecture I'm. Looking in this 2mins movie... I want it to be so damn beautiful... Like futuristic and ancient... And pls dint use any of the image in the pdf for reference to generate any scene or stills".
 
+The author again, 15 December, after "Yeah proceed" and before anything was made: "And check the stilllabs for references... Frames to study". The view was moved after that study; what was looked at, and what it changed, is in `design/REFERENCES_STILLSLAB.md`.
+
 One master still of the theatre wing in Solforiz, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
 
-Not made. Waits for the author's go.
+Not made. The go of 15 December was interrupted before any still was sent, and the view has changed since, so it waits for a new go.
 
 Choices of mine, for the author to overrule:
 - **The form is a curtain, and it is my invention.** Your files give Solforiz one line, "smoking mineral deserts", and the bible gives the wing brass footlights from below and a strip of red velvet. I cut the theatre into a cliff of banded mineral rock and hung one curtain in the wing so tall that its top is never seen. Tell me what you see instead and I rewrite it.
 - **The desert comes in as rock and smoke,** not as a view: banded mineral walls, pale dust in the boards, a haze of mineral smoke above head height. A window to the desert would be a second light.
-- **One light:** the footlights, low, from the left. His casting still came back lit from the front; this prompt says the light dies a third of the way up and nothing comes from above.
-- **The left of the frame is the empty wing,** as in his shots, where the bible keeps half the frame for the partner who is not there.
+- **The camera has moved, after the frames you sent me to study.** It looked along the wing with his table and stool small in the distance. Now it stands beside his table and looks across the wing at an angle: table and stool near at the right edge, then the empty lit boards, then the curtain, then the gap with its lamps.
+- **The camera is at a seated eye height,** not a standing one, because every shot in this room is of someone seated or close. The template's line on eye level now says so.
+- **One light plan, all from the stage side:** the footlights, low, and a ladder of six small brass lamps up the post beside the gap, which is new. Your bible asks for the theatre lighting of its second gallery in the dressing area. In those frames a string of small lights runs down the curtain's edge; here it lifts the light from the floor to the height of a seated face. Both are flame, both on the left, the side his eyes go to. His casting still came back lit from the front; this prompt says the light dies a third of the way up and nothing comes from above.
+- **His place is at the extreme right and the left two thirds are empty boards,** as in the frame your bible points to, where it keeps that space for the partner who is not there.
 - **The playbook is closed and small.** The photograph inside it is its own still.
 - **No picture is attached.** No plate from the PDFs, and none of the three pictures the author sent: two of those are frames from someone else's film, so they were studied for scale, darkness and one hard light, and nothing in them is copied.
 - **No people.** One empty stool gives the scale. A small figure in a wide would be a different still, and would break the bible's "waist-up or tighter".
 - **It states the light before anything else,** because Nano Banana 3 set its own soft light on three of the four casting stills.
 - **The author's environment template is kept section for section.** Changed for this film: the palette, the light and the camera, as the template's header asks; "COUNTRY / REGION" reads "WORLD / REGION"; the lines that asked for "ordinary and regionally credible" architecture and "No fantasy architecture unless explicitly required" now ask for monumental architecture, because the author asked for it; "Understated" reads "Monumental in scale, understated in detail"; "dramatic concept-art composition" reads "concept-art or matte-painting look". Added: the light stated first, no people, and a line that the scale must read as real.
-- **The prompt is long** (10,156 characters; the longest casting prompt was 4,181). Untried at this length on this model.
+- **The prompt is long** (11,565 characters; the longest casting prompt was 4,181). Untried at this length on this model.
 
 ## References (0)
 
@@ -28,12 +32,12 @@ None. Text only.
 
 ## What to look for when it comes back
 
-- Is it beautiful: one fall of red velvet as tall as a cliff, lit only at its foot, and darkness above.
-- One light: warm brass-gold, low, from the left. Nothing from above, nothing cold.
-- The scale reads as real: the stool small at the foot of the rock, each fold of the curtain wider than a person. Not a model.
+- Is it beautiful: one fall of red velvet as tall as a cliff, lit only at its foot; a ladder of small flames and a row of footlights in the dark; an empty shining floor.
+- What is in front of what: the table and the stool near at the extreme right, then the empty boards, then the curtain, then the gap. If the stool comes back small and far, or the view square-on like a stage seen from the stalls, it has failed and I will say so.
+- One light plan: warm brass-gold flame from the left, low and at head height. Nothing from above, nothing cold, no electric bulbs.
+- The scale reads as real: each fold of the curtain wider than a person, the stool the size of a real stool. Not a model.
 - The stool is empty. No people, no text.
 - The rock in bands with pale mineral seams; the haze of smoke catching the light and fading upward.
-- The table and stool at the right, the gap onto the stage beside the curtain, clear boards between.
 
 ## The prompt
 
@@ -48,7 +52,7 @@ This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectu
 
 The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
 
-THE LIGHT COMES FIRST. One source. The footlights of the stage: a row of small brass lamps at floor level, seen through the gap beside the curtain. Their warm brass-gold light comes in low from the left, runs along the boards, climbs the foot of the great curtain and of the rock wall from below, and dies before it is a third of the way up. Everything above is darkness. There is no light from above, no spotlight, no beam, no daylight and no cold or blue light.
+THE LIGHT COMES FIRST. One light plan, all of it flame and all of it from the stage side, on the left. The footlights of the stage: a row of small brass lamps at floor level, seen through the gap beside the curtain. And a ladder of six small brass lamps fixed one above another up the post at the edge of that gap, the lowest at knee height and the highest just above head height, each a small steady flame. Their warm brass-gold light comes in from the left, runs along the boards, reaches the table at the height of a seated face, climbs the foot of the great curtain and of the rock wall, and dies before it is a third of the way up. Everything above is darkness. There is no light from above, no spotlight, no beam, no daylight, no electric bulb and no cold or blue light.
 
 There are no people anywhere in this image. The one stool is empty.
 
@@ -89,10 +93,12 @@ Include:
 - the wing is a long, narrow, very tall space like a canyon, about eight metres wide; its top is never seen
 - its right side is the cut rock wall of the cliff
 - its left side is the great curtain: one single fall of red velvet that hangs from the darkness to the boards
-- just to the right of the curtain's edge, a gap about two metres wide opens onto the stage; through it, low down, a strip of bare stage boards and the row of footlights seen from the side, with the black of the house beyond
-- against the rock wall on the right, in the middle distance, a small plain table and one stool, empty: the actor's place
+- just beyond the curtain's edge, a gap about two metres wide opens onto the stage; through it, low down, a strip of bare stage boards and the row of footlights seen from the side, with the black of the house beyond
+- on the post at the edge of the gap, the ladder of six small brass lamps, lit
+- against the rock wall on the right stand a small plain table and one stool, empty: the actor's place
+- between the table and the curtain there are about six metres of bare boards with nothing on them
 - beyond the table the wing runs on into darkness to a small stage door
-- the boards between the camera and the table are clear: an actor stands between the table and the curtain, and a camera can stand anywhere along the wing
+- a camera can stand anywhere along the wing
 
 The geography must be easy to understand and remain reproducible from different camera angles.
 
@@ -135,7 +141,7 @@ TRIM / MOULDING:
 none, except one iron rail along the rock wall with coils of hemp rope tied off on it
 
 FIXTURES:
-the footlights: small brass shells, each with a low flame, in a row along the edge of the stage; no electric fittings
+the footlights: small brass shells, each with a low flame, in a row along the edge of the stage; the ladder of six small brass lamps on brackets up the post at the gap, each with a low flame; no electric fittings
 
 The architecture is monumental and plain: ancient and futuristic at once, cut and joined with machine precision and then worn by centuries of use. One pure form at colossal scale. No ornament.
 
@@ -165,6 +171,7 @@ PRIMARY OBJECTS:
 
 - the great curtain
 - the row of brass footlights, seen through the gap
+- the ladder of six small brass lamps on the post at the gap
 - the small table: on it a little pot of ivory face paint with a fine brush across its rim, a folded cloth, and a worn cloth-bound playbook, closed
 - the wooden stool, empty
 
@@ -231,7 +238,7 @@ the footlights, through the gap beside the curtain: low, warm brass-gold, from t
 
 Secondary motivated source:
 
-none; only the bounce of that light off the pale boards
+the ladder of six small brass lamps on the post at the gap: the same flame, on the same side, from knee height to just above head height; and the bounce of both off the pale boards
 
 Maintain:
 
@@ -283,13 +290,21 @@ The environment should look like a frame from the film, not a location catalogue
 
 Create a useful master environment reference.
 
-The camera stands in the wing and looks along it. The great curtain fills the left two fifths of the frame, hanging straight down from above the top of the frame to the boards. Beside its edge is the gap onto the stage, glowing low. The rock wall takes the right third, with the table and the empty stool small at its foot. The middle of the frame is clear boards running away into the dark.
+The camera stands in the wing beside the actor's table, about two metres from it, and looks across the wing toward the curtain and the gap at an angle. It does not look along the wing's centre line and it is not square to anything.
+
+The table and the empty stool are the nearest things in the frame. They stand at the extreme right edge, large, cut off by the right and bottom edges of the frame; the paint pot and the closed playbook on the table catch the light from the left. The rock wall rises behind them and out of the top of the frame.
+
+The left two thirds of the frame are empty: bare boards, shining where the low light runs along them toward the camera, and beyond them the great curtain, seen at an angle, hanging from above the top of the frame to the boards. Nothing stands on that floor.
+
+The gap onto the stage sits in the left third of the frame: the ladder of small lamps on its post, and through the gap the footlights seen from the side as a short row of small warm points, with the black of the house beyond. The far end of the wing is darkness.
+
+This is not a square-on, centred view from far back.
 
 Prefer:
 
 - wide view
 - clear geography
-- human eye-level perspective: the camera stands on the floor at the eye height of a standing person, level
+- human eye-level perspective: the camera is level, at the eye height of a person seated in this room, about 1.2 metres from the floor
 - enough negative space to understand circulation
 - major architectural anchors visible simultaneously
 
@@ -330,7 +345,7 @@ Lived-in.
 
 Monumental in scale, understated in detail.
 
-The scale must read as real: the stool and the table are small at the foot of the rock; each fold of the curtain is wider than a person; the bands of the rock and the folds of the curtain grow finer as they rise and fade into the dark. It must not look like a miniature, a scale model or a render.
+The scale must read as real: the stool and the table, close to the camera, are the size of real furniture; each fold of the curtain is wider than a person; the bands of the rock and the folds of the curtain grow finer as they rise and fade into the dark. It must not look like a miniature, a scale model or a render.
 
 Monumental architecture is required here. It is the work of engineers, not of magic: no fantasy spires, no ornament, no floating structures.
 

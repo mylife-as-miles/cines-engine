@@ -2,12 +2,17 @@
 
 The author, 15 December, with three pictures of the scale they want: "This is the kind of architecture I'm. Looking in this 2mins movie... I want it to be so damn beautiful... Like futuristic and ancient... And pls dint use any of the image in the pdf for reference to generate any scene or stills".
 
+The author again, 15 December, after "Yeah proceed" and before anything was made: "And check the stilllabs for references... Frames to study". The view was moved after that study; what was looked at, and what it changed, is in `design/REFERENCES_STILLSLAB.md`.
+
 One master still of the relay room at KWIND-15, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
 
-Not made. Waits for the author's go.
+Not made. The go of 15 December was interrupted before any still was sent, and the view has changed since, so it waits for a new go.
 
 Choices of mine, for the author to overrule:
 - **The form is a grid, and it is my invention.** Your files give Kwind "towers in steam and rain", and the bible puts a copper grid with rivets behind him. I made that grid the wall of the tower's hollow core: a drum of copper lattice fifty metres across that rises out of sight, with his desk alone at the centre of the floor. Tell me what you see instead and I rewrite it.
+- **The view stays square and centred, because your bible asks for it** ("Keep that axis"), **but the camera comes in.** It stood twenty metres off with the desk small: square-on, centred and far, which is how a wide comes out looking like a toy. In the frame your bible points to, the camera is close. Now it stands four metres from the desk: the desk wide and near, the stool behind it, then nothing for twenty-five metres, then the lattice running out of the frame.
+- **A dark floor panel lies under the desk and the stool,** from that same frame: dry, matt iron on a wet floor.
+- **The camera is at a seated eye height,** not a standing one, because every shot in this room is of someone seated or close. The template's line on eye level now says so.
 - **The rain stays on the lattice,** running down the bars and beading on the rivets; steam drifts in. None falls on the desk.
 - **One light:** the green of the receiver glass. His casting still came back in neutral light under a green grade; this prompt says nothing glows except that one pane.
 - **The amber lamp is on the desk, unlit.** Amber comes only on a signal, so it is not in this still.
@@ -18,7 +23,7 @@ Choices of mine, for the author to overrule:
 - **No people.** One empty stool gives the scale. A small figure in a wide would be a different still, and would break the bible's "waist-up or tighter".
 - **It states the light before anything else,** because Nano Banana 3 set its own soft light on three of the four casting stills.
 - **The author's environment template is kept section for section.** Changed for this film: the palette, the light and the camera, as the template's header asks; "COUNTRY / REGION" reads "WORLD / REGION"; the lines that asked for "ordinary and regionally credible" architecture and "No fantasy architecture unless explicitly required" now ask for monumental architecture, because the author asked for it; "Understated" reads "Monumental in scale, understated in detail"; "dramatic concept-art composition" reads "concept-art or matte-painting look". Added: the light stated first, no people, and a line that the scale must read as real.
-- **The prompt is long** (10,043 characters; the longest casting prompt was 4,181). Untried at this length on this model.
+- **The prompt is long** (10,973 characters; the longest casting prompt was 4,181). Untried at this length on this model.
 
 ## References (0)
 
@@ -30,12 +35,12 @@ None. Text only.
 
 ## What to look for when it comes back
 
-- Is it beautiful: one small green-lit desk at the bottom of a copper drum that rises out of sight.
+- Is it beautiful: one green-lit desk and an empty stool, near, and far behind them a copper lattice that fills the frame and rises out of sight.
+- What is in front of what: the wet floor and its green reflection, the dark panel, the desk, the stool, steam, the lattice. If the desk comes back small and far, like a stage seen from the stalls, it has failed and I will say so.
 - One light: steady green from the glass. No amber, no white, no blue, no red points.
-- The scale reads as real: the stool small, hundreds of lattice squares, the rivets shrinking to points. Not a model.
+- The scale reads as real: the stool the size of a real stool, hundreds of lattice squares behind it, the rivets shrinking to points. Not a model.
 - The stool is empty. No people, no text, nothing written on the glass.
-- Round rivets at every crossing of the lattice, in a regular pattern, wet.
-- The desk dead centre, square to the camera, as his portraits are.
+- The stool dead centre on the dark floor panel, square to the camera, as his portraits are.
 
 ## The prompt
 
@@ -92,7 +97,8 @@ Include:
 - its wall, all the way round, is a lattice of copper bars with a round rivet at every crossing; it rises straight up out of sight
 - the lattice is open to the weather: beyond it there is only night, rain and drifting steam
 - the floor is a disc of dark iron plates, wet, with round drain gratings
-- at the exact centre of the floor stands one desk, facing the camera, with one stool behind it, empty
+- at the exact centre of the floor lies one rectangular panel of darker iron, matt and dry, about three metres by four
+- on the panel stands one desk with one stool behind it, empty; both face the camera squarely
 - set in the desk's top: one pane of receiver glass, blank and glowing; beside it four faders, three small needle meters, a brass key, a small amber lamp that is not lit, and a microphone on a short stalk with a round grille
 - a narrow cot with a folded grey blanket stands at the foot of the lattice, far to the left
 - a walkway of iron plates leads from the desk to a low hatch in the lattice at the right
@@ -285,13 +291,21 @@ The environment should look like a frame from the film, not a location catalogue
 
 Create a useful master environment reference.
 
-The camera stands on the floor about twenty metres from the desk and faces it squarely, the desk on the centre line. The desk and the empty stool are small, in the lower centre of the frame. The copper lattice fills the whole frame behind them, curving gently toward the camera at both sides, its rivets a regular field of points, and runs out of the top of the frame.
+The camera stands on the floor about four metres in front of the desk, on its centre line, and faces the desk and the stool squarely. The axis is kept: the stool is exactly centred in the frame.
+
+The camera is close. The desk is wide in the lower middle of the frame, about a third of the frame's width, its top seen at a low angle: the pane of glass is a thin, bright green shape, the microphone stands up on its stalk at one side, the faders and the meters are dark. The empty stool stands behind the desk, centred, lit green from in front and below. The dark floor panel under them runs out of the bottom of the frame. On either side of it the wet floor carries a broken green reflection toward the camera.
+
+Behind the stool there is nothing for twenty-five metres. Then the copper lattice fills the whole frame from edge to edge as a regular field of small squares and rivet points, dim green near the floor, and rises out of the top of the frame into black. Low steam drifts between the desk and the lattice.
+
+The cot is only a dim shape at the far left.
+
+This is not a view from far back: the desk is near and the wall is far.
 
 Prefer:
 
 - wide view
 - clear geography
-- human eye-level perspective: the camera stands on the floor at the eye height of a standing person, level
+- human eye-level perspective: the camera is level, at the eye height of a person seated in this room, about 1.2 metres from the floor
 - enough negative space to understand circulation
 - major architectural anchors visible simultaneously
 
@@ -332,7 +346,7 @@ Lived-in.
 
 Monumental in scale, understated in detail.
 
-The scale must read as real: the desk and the stool are small at the centre; each square of the lattice is an arm's length wide and there are hundreds of them; the rivets shrink to points with height; steam softens the far wall. It must not look like a miniature, a scale model or a render.
+The scale must read as real: the desk and the stool, close to the camera, are the size of real furniture; each square of the lattice is an arm's length wide and there are hundreds of them; the rivets shrink to points with height; steam softens the far wall. It must not look like a miniature, a scale model or a render.
 
 Monumental architecture is required here. It is the work of engineers, not of magic: no fantasy spires, no ornament, no floating structures.
 

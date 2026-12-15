@@ -2,12 +2,17 @@
 
 The author, 15 December, with three pictures of the scale they want: "This is the kind of architecture I'm. Looking in this 2mins movie... I want it to be so damn beautiful... Like futuristic and ancient... And pls dint use any of the image in the pdf for reference to generate any scene or stills".
 
+The author again, 15 December, after "Yeah proceed" and before anything was made: "And check the stilllabs for references... Frames to study". The view was moved after that study; what was looked at, and what it changed, is in `design/REFERENCES_STILLSLAB.md`.
+
 One master still of the Lover's room in Korvenia, with no people in it, made before any first frame so that every shot set there takes its background, its materials and its light from one place. It is not a shot of the film.
 
-Not made. Waits for the author's go.
+Not made. The go of 15 December was interrupted before any still was sent, and the view has changed since, so it waits for a new go.
 
 Choices of mine, for the author to overrule:
 - **The form is a circle, and it is my invention.** Your files give Korvenia one line, "beneath a violet eclipse", and the bible gives the room an oil lamp and a violet edge on her braids. I made the room tall and bare with one round window nine metres across, the eclipse hanging inside it over the city's terraces. Tell me what you see instead and I rewrite it.
+- **The camera has moved, after the frames you sent me to study.** It stood nine metres back and faced the window squarely, with the whole circle in view and the chair small: square-on, centred and far, which is how a wide comes out looking like a toy. Now it stands two metres from the chair and looks across the table at an angle: the chair near and dark at the left edge, then the lamp, then the violet light on the floor, then the window, too large for the frame. The whole circle is no longer seen. Say if you want it whole and I will find another way to keep it from looking small.
+- **The eclipse hangs low in the window,** so that it stays inside the frame from a seated eye height.
+- **The camera is at a seated eye height,** not a standing one, because every shot in this room is of someone seated or close. The template's line on eye level now says so.
 - **The window is behind her chair,** so that in her close-ups the eclipse is the soft violet ring behind her head and the reason for the violet edge.
 - **Two lights, as the bible has them:** the lamp and the eclipse. Her casting still came back lit by daylight from a window; this prompt says three times that the sky is dark.
 - **The horn is drawn small,** as part of the room. Its own close reference comes with the hands and props.
@@ -15,7 +20,7 @@ Choices of mine, for the author to overrule:
 - **No people.** One empty chair gives the scale. A small figure in a wide would be a different still, and would break the bible's "waist-up or tighter".
 - **It states the light before anything else,** because Nano Banana 3 set its own soft light on three of the four casting stills.
 - **The author's environment template is kept section for section.** Changed for this film: the palette, the light and the camera, as the template's header asks; "COUNTRY / REGION" reads "WORLD / REGION"; the lines that asked for "ordinary and regionally credible" architecture and "No fantasy architecture unless explicitly required" now ask for monumental architecture, because the author asked for it; "Understated" reads "Monumental in scale, understated in detail"; "dramatic concept-art composition" reads "concept-art or matte-painting look". Added: the light stated first, no people, and a line that the scale must read as real.
-- **The prompt is long** (10,466 characters; the longest casting prompt was 4,181). Untried at this length on this model.
+- **The prompt is long** (11,358 characters; the longest casting prompt was 4,181). Untried at this length on this model.
 
 ## References (0)
 
@@ -27,12 +32,12 @@ None. Text only.
 
 ## What to look for when it comes back
 
-- Is it beautiful: one dark room, one perfect stone circle, the black sun and its thin violet ring inside it, one warm point of lamp light.
+- Is it beautiful: a dark room, the lower curve of one colossal stone circle sweeping out of the frame, the black sun and its thin violet ring inside it, one warm point of lamp light.
+- What is in front of what: the chair near and dark at the left edge, then the lamp, then the violet light on the floor, then the window. If it comes back square-on, centred and far, like a stage seen from the stalls, it has failed and I will say so.
 - Only two lights: lamp gold near the table, dim violet from behind. No daylight, no blue, no white.
-- The scale reads as real: the chair small under the window, the wall two metres thick. Not a model.
+- The scale reads as real: the window too large for the frame, its wall two metres thick, the chair the size of a real chair. Not a model.
 - The chair is empty. No people, no text.
 - The terraces below in silhouette; at most a few pinpoint lamps.
-- The table in the left third, the door in the right wall, clear floor to walk.
 
 ## The prompt
 
@@ -47,7 +52,7 @@ This is a FILM PRODUCTION LOCATION REFERENCE, not concept art, not an architectu
 
 The environment must feel physically real, inhabited, spatially coherent, and suitable for repeated use as a continuity reference across multiple generated film shots.
 
-THE LIGHT COMES FIRST. Two sources and nothing else. One small oil lamp on the table: a low, warm gold flame that lights only the table, the chair and a few steps of floor around them. And the eclipse outside the round window: a dim violet light from behind, no brighter than a full moon, that lays a faint violet shape on the floor and a thin violet edge on the back of the chair and the rim of the brass horn. The sky is dark. There is no daylight, no white or blue light from the window, no light from above and no other lamp. Most of the room is in warm darkness.
+THE LIGHT COMES FIRST. Two sources and nothing else. One small oil lamp on the table: a low, warm gold flame that lights only the table, the chair and a few steps of floor around them. And the eclipse outside the round window: a dim violet light from behind, no brighter than a full moon, that lays a long, faint violet shape on the floor toward the camera and a thin violet edge on the back of the chair and the rim of the brass horn. The sky is dark. There is no daylight, no white or blue light from the window, no light from above and no other lamp. Most of the room is in warm darkness.
 
 There are no people anywhere in this image. The one chair is empty.
 
@@ -86,14 +91,14 @@ Establish clear, believable geography.
 Include:
 
 - the room is a tall plain box of stone, about twelve metres wide, twelve deep and twelve high
-- the far wall, facing the camera, holds one enormous round window about nine metres across, its lowest point one step above the floor; it is the only opening in that wall
-- through the round window: the eclipse, a black disc ringed by a thin violet-white corona, hanging inside the circle above its centre, in a dark violet-black sky
+- one wall holds one enormous round window about nine metres across, its lowest point one step above the floor; it is the only opening in that wall
+- through the round window: the eclipse, a black disc ringed by a thin violet-white corona, hanging low inside the opening, just above the terraces, in a dark violet-black sky
 - below the eclipse, the stepped terraces of the city fall away in black silhouette, with at most a few pinpoint lamps far below
-- a low round table stands in the left third of the frame, three metres in front of the window
-- on the table: a small brass horn player, and an oil lamp on the table's right side
-- one high-backed chair stands at the table's left, turned three-quarters toward the camera, empty
-- the room's only door is in the right wall, closed, in shadow
-- the floor between the camera and the table is bare: room to walk, and to stand a camera anywhere around the chair
+- a low round table stands about five metres in front of the window
+- on the table: a small brass horn player, and an oil lamp
+- one high-backed chair stands at the table with its back toward the window, empty
+- the room's only door is in a side wall, closed, in shadow
+- the floor is otherwise bare: room to walk, and to stand a camera anywhere around the chair
 
 The geography must be easy to understand and remain reproducible from different camera angles.
 
@@ -130,7 +135,7 @@ WINDOWS:
 the one round window: a perfect circle cut through a wall two metres thick, so that its inner face is a deep smooth ring of stone; no glass, no frame, no bars, open to the still air
 
 DOORS:
-one narrow door of dark wood bound with brass, in the right wall, closed
+one narrow door of dark wood bound with brass, in a side wall, closed
 
 TRIM / MOULDING:
 none, except one shallow incised line that runs round the room at shoulder height
@@ -283,13 +288,21 @@ The environment should look like a frame from the film, not a location catalogue
 
 Create a useful master environment reference.
 
-The camera stands inside the room, about nine metres back from the round window, facing it squarely. The round window fills most of the height of the frame, a little right of centre. The table, the lamp and the empty chair sit small in the lower left third, the lamp a single warm point. The side walls fall into darkness at the edges of the frame.
+The camera stands inside the room close to the chair, about two metres from it, and looks across the table toward the window wall at an angle of about forty-five degrees, not square to it.
+
+The empty chair is the nearest thing in the frame. It stands at the left edge, large and dark against the lamp, its high back and one arm cut off by the left and bottom edges of the frame; its edge and the ivory shawl on its arm catch the gold. The table stands just beyond it, in the left third, with the lamp, the brightest point in the picture, and the little brass horn.
+
+The round window is far too large for the frame to hold. Seen at an angle, it fills the right two thirds of the frame as one great curve of stone that rises from the floor and runs out of the top and the right edge of the frame; only its lower part is seen. The inner ring of the opening shows how thick the wall is. The eclipse hangs low inside the opening, in the right third of the frame, above the black terraces.
+
+A long, dim violet shape of light lies on the floor from the window toward the camera and ends where the lamp's gold begins. The wall behind the chair and the upper left of the frame are in darkness.
+
+This is not a square-on, centred view from far back.
 
 Prefer:
 
 - wide view
 - clear geography
-- human eye-level perspective: the camera stands on the floor at the eye height of a standing person, level
+- human eye-level perspective: the camera is level, at the eye height of a person seated in this room, about 1.2 metres from the floor
 - enough negative space to understand circulation
 - major architectural anchors visible simultaneously
 
@@ -330,7 +343,7 @@ Lived-in.
 
 Monumental in scale, understated in detail.
 
-The scale must read as real: the chair and the table are small beneath the window; the stone joints, the tooling lines and the far terraces grow finer with distance; a thin haze softens the far terraces. It must not look like a miniature, a scale model or a render.
+The scale must read as real: the round window is too large for the frame to hold; the chair, close to the camera, is the size of a real chair; the stone joints, the tooling lines and the far terraces grow finer with distance; a thin haze softens the far terraces. It must not look like a miniature, a scale model or a render.
 
 Monumental architecture is required here. It is the work of engineers, not of magic: no fantasy spires, no ornament, no floating structures.
 
