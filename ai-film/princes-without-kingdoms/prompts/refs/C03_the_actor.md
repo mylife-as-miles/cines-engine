@@ -2,7 +2,7 @@
 
 The author, 15 December: "we will recast all of them". A new face for the Actor, in Solforiz's light. It is a casting still: a face and wardrobe to approve and then to use as his reference, and the face the young man in the playbook photograph is made from. It is not a first frame of any shot.
 
-Not yet made. Waits for the author's go.
+Made on 15 December on the author's go, one candidate (take log below). Waits for the author's verdict.
 
 Choices of mine, for the author to overrule:
 - **The role's type is kept from the bible:** an old man with aged olive skin, and the three things that match him to the photograph at twenty: high cheekbones, a narrow bridge, a loose wave of hair. **The face is new and is my invention:** long and lean, heavy-lidded dark eyes, a wide thin-lipped mouth, clean-shaven. Tell me who you see instead and I rewrite it.
@@ -55,4 +55,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no other pe
 
 ## Take log
 
-- None yet.
+- t1, 15 December: `nano_banana_3` 2k 21:9, job b8004385-91f3-4816-b539-10522f21eebd, text only, on the author's go ("Yes, generate the four casting stills"). 3061×1312, in the WCC #8 project. Quoted 0.75, charged 0.75. **A man of about seventy-five you believe:** aged olive skin, a long lean face, high cheekbones, a narrow bridge, a grey wave swept back to the collar. The stroke of ivory paint under his right eye, broken once. On the right half; the left half dark, with red velvet at the far edge. Mouth closed. **Short of it:** the light is a soft key from the front left at eye height, not footlights from below; the top of his hair is cut by the frame; his eyes are only a little left of the lens; the shirt is open at the throat, not closed high. `out/refs/cast/C03_the_actor.png`. Waits for the author's verdict.

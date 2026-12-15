@@ -26,7 +26,8 @@ _spec.loader.exec_module(sheet)
 sheet.ROOT = ROOT
 
 KOK = ROOT.parent / "crownfall-runtime/out/refs"
-CREDITS_EACH, BALANCE = 0.75, 185.83
+CREDITS_EACH, BALANCE, BALANCE_AFTER = 0.75, 185.83, 182.83
+MADE = ROOT / "out/refs/cast"
 
 # code, file, name, room, palette, head x (0-210), light origin (x, y), framing, who, pictures
 CAST = [
@@ -71,12 +72,12 @@ def choices(doc):
     return [rich(x.group(1)) for x in re.finditer(r"^- (.*)$", m.group(1), re.M)] if m else []
 
 
-def thumb(path):
+def thumb(path, size=360):
     if not path.exists():
         return None
     from PIL import Image
     im = Image.open(path).convert("RGB")
-    im.thumbnail((360, 480))
+    im.thumbnail((size, size * 4 // 3))
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=78)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
@@ -106,9 +107,14 @@ def card(code, rel, name, room, pal, cx, light, framing, who, pics):
     figs = "".join(f'<figure><img src="{src}" alt="{html.escape(cap)}"><figcaption>{html.escape(cap)}</figcaption></figure>'
                    for src, cap in shown if src)
     refs = (f'<div class="pics">{figs}</div>' if figs else "") + lis([rich(r) for r in p["refs"]])
+    take = thumb(MADE / (Path(rel).stem + "_view.jpg"), 1200)
+    log = [rich(x.group(1)) for x in re.finditer(r"^- (.*)$", sheet.section(doc, "Take log"), re.M)]
+    made = (f'<figure class="take"><img src="{take}" alt="{html.escape(name)}, the casting still as made"></figure>'
+            f"<h3>Take log</h3>{lis(log)}" if take else "")
     return f"""<article class="card" id="{code.lower()}">
 <header><span class="code">{code}</span><div><h2>{html.escape(name)}</h2><p class="room">{html.escape(room)}</p></div>
 <span class="price">{CREDITS_EACH:.2f} cr</span></header>
+{made}
 <div class="look"><div>{frame(cx, light)}<p class="cap">{html.escape(framing)}</p><div class="sw">{sw}</div></div>
 <p class="who">{html.escape(who)}</p></div>
 <h3>My readings, for you to overrule</h3>{lis(choices(doc), "mine")}
@@ -166,6 +172,7 @@ li{overflow-wrap:anywhere}
 .pics{display:flex;gap:12px;flex-wrap:wrap}
 figure{margin:0;width:150px}figure img{display:block;width:100%;border-radius:4px;border:1px solid var(--rule)}
 figcaption{font-size:12px;color:var(--soft);margin-top:4px}
+figure.take{width:100%}
 details{border-top:1px solid var(--rule);padding-top:12px}
 summary{cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 summary span{font:400 12px var(--mono);color:var(--soft)}
@@ -177,25 +184,16 @@ pre{margin:0;background:var(--well);border:1px solid var(--rule);border-radius:6
 <main>
 <header>
 <p class="eyebrow">Crownfall: Princes Without Kingdoms · WCC #8</p>
-<h1>The cast, waiting for your go</h1>
-<p class="lede">Four casting stills. Cael is the King of Kings Cael, made new inside the challenge project. The Lover, the Actor and Sisyphus are new faces. Nothing has been generated.</p>
+<h1>__H1__</h1>
+<p class="lede">__LEDE__</p>
 </header>
 <dl class="facts">
 <div><dt>Model</dt><dd>Nano Banana 3</dd></div>
 <div><dt>Size</dt><dd>2k · 21:9 · one each</dd></div>
-<div><dt>Cost</dt><dd>__TOTAL__ of __BALANCE__ credits</dd></div>
+<div><dt>Cost</dt><dd>__COST__</dd></div>
 <div><dt>Goes into</dt><dd>WCC#8 · Osita Miles</dd></div>
 </dl>
-<section class="ask">
-<h2>What your go would cover</h2>
-<p>Exactly these four stills, as written below, one candidate each. You can also say go to some and change others.</p>
-<ul>
-<li><strong>These are casting stills,</strong> not first frames. Each is a face and wardrobe to approve, in its room's light, and then that person's reference.</li>
-<li><strong>The three new faces are my invention.</strong> Each keeps the role's type from your bible. Tell me who you see instead and I rewrite it before anything is made.</li>
-<li><strong>Cael keeps his whole King of Kings costume, the red mantle included.</strong> It would be the only red in Aethelgard. Say the word and he wears the black shell without it.</li>
-<li><strong>Cael's two pictures are from 12 December,</strong> made in another project. They are attached as references only; I could not find WCC #8's own rules to check that against.</li>
-</ul>
-</section>
+__ASK__
 __CARDS__
 <section class="next">
 <h2>What follows the cast</h2>
@@ -218,11 +216,46 @@ document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click
 """
 
 
+ASK_BEFORE = """<section class="ask">
+<h2>What your go would cover</h2>
+<p>Exactly these four stills, as written below, one candidate each. You can also say go to some and change others.</p>
+<ul>
+<li><strong>These are casting stills,</strong> not first frames. Each is a face and wardrobe to approve, in its room's light, and then that person's reference.</li>
+<li><strong>The three new faces are my invention.</strong> Each keeps the role's type from your bible. Tell me who you see instead and I rewrite it before anything is made.</li>
+<li><strong>Cael keeps his whole King of Kings costume, the red mantle included.</strong> It would be the only red in Aethelgard. Say the word and he wears the black shell without it.</li>
+<li><strong>Cael's two pictures are from 12 December,</strong> made in another project. They are attached as references only; I could not find WCC #8's own rules to check that against.</li>
+</ul>
+</section>"""
+
+ASK_AFTER = """<section class="ask">
+<h2>What I need from you</h2>
+<p>Keep or recast each face. A face you keep becomes that person's reference for every first frame. No retake is made without your word.</p>
+<ul>
+<li><strong>The faces came out.</strong> Four people you can believe, with real skin, and none looks into the lens.</li>
+<li><strong>The rooms' light did not, in three of four.</strong> Sisyphus is not lit green from below, the Actor is not lit by footlights from below, and the Lover has daylight from a window and no violet edge. For casting that costs nothing: each room's light is set again in every shot's first frame.</li>
+<li><strong>Cael is the same man.</strong> His shoulders read as separate plates, as in his King of Kings still, and the mantle is a clear red on both shoulders.</li>
+<li><strong>Two heads touch the top of the frame:</strong> the Lover's and the Actor's hair.</li>
+</ul>
+</section>"""
+
+
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out/sheet/index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    page = (PAGE.replace("__CARDS__", "\n".join(card(*c) for c in CAST))
-            .replace("__TOTAL__", f"{CREDITS_EACH * len(CAST):g}").replace("__BALANCE__", f"{BALANCE:g}"))
+    total = CREDITS_EACH * len(CAST)
+    done = all((MADE / (Path(c[1]).stem + "_view.jpg")).exists() for c in CAST)
+    words = ({"__H1__": "The cast, first takes",
+              "__LEDE__": "Four casting stills, made on 15 December on your go, one candidate each, in the WCC #8 project. "
+                          "Cael is the King of Kings Cael, made new. The Lover, the Actor and Sisyphus are new faces. "
+                          "They wait for your verdict.",
+              "__COST__": f"{total:g} credits charged · {BALANCE_AFTER:g} left", "__ASK__": ASK_AFTER} if done else
+             {"__H1__": "The cast, waiting for your go",
+              "__LEDE__": "Four casting stills. Cael is the King of Kings Cael, made new inside the challenge project. "
+                          "The Lover, the Actor and Sisyphus are new faces. Nothing has been generated.",
+              "__COST__": f"{total:g} of {BALANCE:g} credits", "__ASK__": ASK_BEFORE})
+    page = PAGE.replace("__CARDS__", "\n".join(card(*c) for c in CAST))
+    for k, v in words.items():
+        page = page.replace(k, v)
     out.write_text(page)
     print(out, f"{len(page) / 1024:.0f} KB")
 

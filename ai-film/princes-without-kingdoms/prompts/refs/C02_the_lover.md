@@ -2,7 +2,7 @@
 
 The author, 15 December: "we will recast all of them". A new face for the Lover, in Korvenia's light. It is a casting still: a face and wardrobe to approve and then to use as her reference. It is not a first frame of any shot.
 
-Not yet made. Waits for the author's go.
+Made on 15 December on the author's go, one candidate (take log below). Waits for the author's verdict.
 
 Choices of mine, for the author to overrule:
 - **The role's type is kept from the bible:** a woman in her sixties, silver-threaded braids, a pleated ivory neck. **The face is new and is my invention:** a long oval face, strong high cheekbones, hooded eyes, a small mole on the cheekbone at screen right. Tell me who you see instead and I rewrite it.
@@ -54,4 +54,4 @@ No text, no letters, no watermark, no signature, no logo, no border, no other pe
 
 ## Take log
 
-- None yet.
+- t1, 15 December: `nano_banana_3` 2k 21:9, job ee92029f-b368-4137-8d70-1739b52cf31a, text only, on the author's go ("Yes, generate the four casting stills"). 3061×1312, in the WCC #8 project. Quoted 0.75, charged 0.75. **A woman of about sixty-five you believe:** real skin, small moles on the cheekbone at screen right, braids threaded with silver coiled at the back, one loose braid by the ear at screen left, the soft pleated ivory collar over umber wool, no jewellery. Eyes lowered to the right; the smile held back, no teeth. **Short of it:** a window is in frame at the far left and lights her with daylight, so the lamp is not the key; there is no violet edge on the braids (a faint violet sits in the shadow of her neck); a small lamp is in frame at the far right; the top of her hair touches the top of the frame; she sits left of centre, not in the left third. `out/refs/cast/C02_the_lover.png`. Waits for the author's verdict.

@@ -12,7 +12,7 @@ Kling 4.5 on Higgsfield takes a first frame and a last frame and nothing else: n
 
 | Step | What | Files | Status |
 | --- | --- | --- | --- |
-| 1 | **The cast:** four casting stills on Nano Banana 3, 2k, 21:9. Cael from his two *King of Kings* pictures; the Lover, the Actor and Sisyphus new, from text. 0.75 credits each, 3 in all. | `refs/C01_cael.md`, `refs/C02_the_lover.md`, `refs/C03_the_actor.md`, `refs/C04_sisyphus.md` | Written; waits for the author's go |
+| 1 | **The cast:** four casting stills on Nano Banana 3, 2k, 21:9. Cael from his two *King of Kings* pictures; the Lover, the Actor and Sisyphus new, from text. 0.75 credits each, 3 in all. | `refs/C01_cael.md`, `refs/C02_the_lover.md`, `refs/C03_the_actor.md`, `refs/C04_sisyphus.md` | Made 15 December on the author's go (3 credits charged); each waits for the author's verdict. The faces came out; the rooms' light did not in three of four (take logs) |
 | 2 | **The playbook photograph:** the Actor at twenty, head tipped, a woman whispering into his right ear from screen left, both waist-up or tighter. Made from the approved Actor. | not written | After step 1 |
 | 3 | **Hands and props:** the gold band with its nick at twelve o'clock and the little brass horn; the unworn crown on blue wool with Cael's linen-wrapped right hand; the brass key, the four faders, the amber lamp, the mic grille and the receiver glass. | not written | After step 1 |
 | 4 | **A first frame for each shot,** 25 in all, each asked for by itself and in plain words as a first frame. | not written | After steps 1 to 3 |
