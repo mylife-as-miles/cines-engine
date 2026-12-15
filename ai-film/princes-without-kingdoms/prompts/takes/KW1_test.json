@@ -1,0 +1,146 @@
+{
+  "title": "CROWNFALL: PRINCES WITHOUT KINGDOMS · KWIND-15 · TAKE W1 · THE CALL AND THE APPARENT REPLY (shots 01, 09, 10, 22, 23, 24)",
+
+  "format": "6 shots with cuts. 33 seconds, 21:9, 24 fps. Photoreal live action, no dialogue. Begins on the First Frame. Opens mid-action. No title card.",
+
+  "scene_intent": "Sisyphus, the last operator of a relay station, sends the same three notes into the dark and listens for a fourth that never comes. In the middle he believes for a moment that someone has answered; then he understands it is his own call coming back. By the last frame the audience must have seen hope arrive in his face and leave it, and must be left with only the sound of the room.",
+
+  "global_locks": {
+    "identities": {
+      "SISYPHUS": {
+        "name": "SISYPHUS, about sixty, alone, seated at the receiver desk. In the close-ups he faces the camera with his head tipped slightly down; his eyes stay lowered to the receiver, just below the lens.",
+        "face": "Exactly as in the First Frame. An East Asian man with a lean face, deep lines across the forehead and from nose to mouth, heavy-lidded tired eyes, a small old scar at the outer end of the eyebrow at screen right, a broad nose, thin lips, thin grey stubble on the upper lip and chin, weathered unretouched skin with pores and age marks.",
+        "hair_and_dress": "Exactly as in the First Frame. Cropped black hair going grey at the temples. A worn grey-green cotton work jacket with a frayed, turned-up collar over a dark grey undershirt. No jewellery, no watch. Bare hands with short plain nails.",
+        "wardrobe_override": "none"
+      }
+    },
+    "location": "KWIND-15, the relay room, exactly as in the First Frame: a huge dark round steel chamber at night. Behind him, far off and out of focus, the wall is a square lattice of thin copper bars. He sits at a steel receiver desk whose top is below the frame in the close-ups. The camera stays in front of the desk on the room's axis and never goes behind him. The one steady light is a pane of pale sea-green glass set in the top of the desk, below his face: soft, dim, from below and in front.",
+    "props_and_state": "On the worn, scratched steel desk top: a pane of softly glowing pale green glass with nothing written on it; a row of three small round needle gauges; below them a row of four black slide faders in steel slots, all four down at the start; to the right of the glass a small brass telegraph key on a dark base, and beside it one small round signal lamp with an amber lens, unlit at the start; a gooseneck microphone with a round steel mesh head, bent toward his mouth. Nothing on the desk carries letters or numbers."
+  },
+
+  "movie_color": {
+    "palette": "Black, wet steel grey, dull copper, one pale sea-green, and for a few seconds at a time one warm amber from the signal lamp. Felt, never neon, never teal-and-orange.",
+    "light": "One light plan for the whole take. The green glass in the desk is the only steady source: soft and dim, from below and in front of his face, reaching his chin, lips, the underside of his nose and brow, and falling off into darkness at his hair and shoulders. The amber signal lamp, when it is lit, adds a small warm glow from the same low side onto his chin and into his eyes, and onto the brass key. No light from above, from behind or from the camera. No daylight. The lattice behind him stays dark.",
+    "camera_package": "Large-format digital cinema camera printed to film, restrained anamorphic, primes of vintage character: 75 mm for the close-ups at his seated eye height, 100 mm for the inserts. Shallow focus, gentle softness, moderate microcontrast, smooth highlight roll-off, fine grain, unretouched skin. Every shot is locked on a tripod.",
+    "grammar": "The listener is photographed head-on, close and still, like the thing he listens to. Hands and instruments are shown in tight inserts that begin just before the action and end just after it. The place is felt as darkness behind him and is never toured."
+  },
+
+  "audio_design": "No background music. Immersive environmental sound design only. The room tone of a very large steel chamber at night: a low steady air, a faint electrical hum from the receiver, one slow drip of water far off to the left. Everything he does is close and dry: breath through his nose, the cloth of his jacket, a fader sliding in its slot, the brass key going down with a firm click and springing back with a thinner one, a fingernail on the steel mesh of the microphone. The chamber gives each small sound a long, dark, quiet tail. The receiver itself makes no tones, no beeps and no notes in this take. No voice is heard. From 9.60 the room air is slightly louder and stays there.",
+
+  "first_frame": "A locked close-up, square to him, his face in the centre of the 21:9 frame. The top of his cropped hair is near the top edge; the frayed collar of the grey-green jacket and both shoulders run out of the bottom. He faces the camera with his head tipped slightly down and his eyes lowered to a point just below the lens. His lips are closed. Behind him, out of focus, the square lattice of thin copper bars, dark, falling to black at the edges of the frame. The light is soft and dim, from in front and slightly below, with a trace of sea-green under his chin and on the jacket. No amber anywhere. The clip continues from this frame without a jump.",
+
+  "timeline": [
+    {
+      "seconds": [0.0, 5.5],
+      "shot": "01",
+      "cam": "Locked close-up, 75 mm, square to him at his seated eye height: exactly the First Frame. The camera does not move.",
+      "block": "He sits centred behind the desk, facing the camera, head tipped slightly down, eyes lowered to the signal lamp just below the lens. The desk, his hands and the lamp are below the frame.",
+      "act": "0.00: he is still, listening, with a small green point of light in each eye. 0.10: the signal lamp below the frame pulses once; a soft amber glow rises on his chin and in both eyes, is fullest at 0.40 and has faded back to green by 1.30. He does not react to it: he has seen it ten thousand times. 1.30 to 1.90: he draws a breath in through his nose for something he expects next; his chest and shoulders rise a little and his lips part a few millimetres. 1.90 to 2.90: nothing comes; he holds the breath, perfectly still. 2.90 to 4.20: he closes his lips and lets the breath out slowly through his nose; his shoulders settle. His eyes never lift.",
+      "dialogue": [],
+      "sfx": "Room tone throughout. 1.30 a quiet intake of breath through the nose, close. 2.90 a long quiet exhale through the nose, close. The cloth of his jacket moves at 1.30 and at 2.90.",
+      "state_out": "As the First Frame: centred, eyes lowered, lips closed, green light only, no amber."
+    },
+    {
+      "seconds": [5.5, 11.0],
+      "shot": "09",
+      "cam": "Cut to an insert. Locked, 100 mm, looking down at about forty degrees from his side of the desk at the row of four black slide faders and the three small needle gauges above them. The faders run across the centre of the frame. The green glass glows softly at the left edge, out of focus.",
+      "block": "All four faders are down at the bottom of their slots. His right hand rests at the right edge of the frame in soft focus, fingers curled, touching nothing.",
+      "act": "5.90, 6.50 and 7.10: the three needles jump in turn, left, middle, right, each one a quick kick and a slower fall back. 7.60: his right index finger comes in from the right and sets its pad on the cap of the fourth fader, the one at the far right. 7.90 to 9.60: he pushes it slowly and evenly all the way up to the top of its slot. 9.60: the finger lifts off and the hand goes back to the right edge. The other three faders do not move.",
+      "dialogue": [],
+      "sfx": "5.90, 6.50 and 7.10: three tiny dry ticks as the needles kick. 7.90 to 9.60: the soft gritty slide of the fader in its slot, close. From 9.60 the room air is slightly louder: the microphone is open to the room.",
+      "state_out": "Three faders down, the fourth fully up. The needles at rest. The hand at the right edge, still."
+    },
+    {
+      "seconds": [11.0, 16.5],
+      "shot": "10",
+      "cam": "Cut to an insert. Locked, 100 mm, level with the desk top, close on the small brass telegraph key seen from the side, its black knob at the right; behind it and a little to the left, the small round signal lamp.",
+      "block": "The signal lamp is lit: a steady warm amber, the only warm thing in the frame, glowing on the brass. His right hand enters from the right.",
+      "act": "11.50: his right index and middle fingers settle on the black knob of the key. 12.00: one firm press, all the way down until the brass arm meets its stop. 12.35: he lets it go and the arm springs back up, a little late. The two fingers stay resting lightly on the knob and do not press again. 14.00 to 15.20: the amber lamp dims slowly and goes out; the brass falls back to dull green-grey. He does not move.",
+      "dialogue": [],
+      "sfx": "12.00: one firm metallic click as the key bottoms out. 12.35: a second click, thinner and later than expected, as it springs back. Then only the room air. No tone follows.",
+      "state_out": "The key at rest with two fingers lying on its knob. The signal lamp dark. Green light only."
+    },
+    {
+      "seconds": [16.5, 22.0],
+      "shot": "22",
+      "cam": "Cut to the close-up of the First Frame: locked, 75 mm, square to him at his seated eye height, his face in the centre.",
+      "block": "As the First Frame, but the signal lamp below the frame is lit: a soft amber glow on his chin and a small amber point of light in each eye, over the green.",
+      "act": "16.60 and 16.95: two clicks from the key below the frame; his right shoulder dips a centimetre with the press. 16.50 to 18.50: he leans in toward the receiver, his face coming a few centimetres nearer the lens and a little lower, and the corner of his mouth at screen left lifts: the beginning of a smile, not yet a smile. 18.50 to 20.00: the answer he expects does not come; his eyes go completely still, fixed on the lamp, while the half smile stays where it was. 20.00 to 21.50: the corner of the mouth lets go and his face is as it was before; the amber fades and the light is green again. He does not lean back. His eyes never lift to the camera.",
+      "dialogue": [],
+      "sfx": "16.60: a firm metallic click below the frame. 16.95: a thinner one. 16.80: the cloth of his jacket as he leans. His breath stops at 18.50. 20.60: a short quiet breath out through the nose. Room air throughout. No tones.",
+      "state_out": "Leaning slightly forward, eyes lowered and still, mouth closed and neutral, green light only, no amber."
+    },
+    {
+      "seconds": [22.0, 27.5],
+      "shot": "23",
+      "cam": "Cut to an insert. Locked, 100 mm, level, very close on the round steel mesh head of the gooseneck microphone, which fills the left half of the frame; darkness and a soft trace of the copper lattice behind it.",
+      "block": "The microphone alone, dimly lit green from below. His right hand will enter from the right at the height of the mesh.",
+      "act": "22.10: a tiny white pilot light comes on at the rim of the microphone head: it is live. 22.63: the nail of his right index finger taps the steel mesh once, lightly. 23.56 to 24.30: the same nail drags slowly down across the mesh, one longer scrape. 24.40: the hand comes away and leaves the frame to the right. 24.40 to 27.50: nothing moves. The white pilot light stays on.",
+      "dialogue": [],
+      "sfx": "22.63: one small bright tap of a fingernail on steel mesh, very close. 23.56 to 24.30: one longer dry scrape of the nail across the mesh. After 24.40 only the room air. Nothing answers in this take.",
+      "state_out": "The microphone alone, its white pilot light on, no hand in the frame."
+    },
+    {
+      "seconds": [27.5, 33.0],
+      "shot": "24",
+      "cam": "Cut to the insert of shot 09: locked, 100 mm, looking down at about forty degrees at the four black slide faders and the three needle gauges.",
+      "block": "The fourth fader, at the far right, is still fully up; the other three are down. Across the top of the frame a strip of the green glass glows evenly: plain, with nothing written on it. No hand in the frame.",
+      "act": "Nothing is touched. The needles lie at rest and do not move. The glass glows steadily. Held to the end.",
+      "dialogue": [],
+      "sfx": "Room air alone, slightly louder than at the start of the take, with the far drip once at about 30.00. No tones, no clicks.",
+      "state_out": "Unchanged: the fourth fader up, everything still, the glass plain."
+    }
+  ],
+
+  "performance_arc": {
+    "SISYPHUS": "He starts patient and worn, doing a thing he has done ten thousand times: the breath drawn for a fourth note and let go unused. In shot 22 hope arrives without his permission, as a lean and one corner of the mouth. He understands before the smile has left him. He ends out of frame, with the microphone open and nothing in it but the room."
+  },
+
+  "structural_logic": "A call of three with the fourth missing. In shot 01 he draws the breath for the fourth and lets it go. In shot 22 the same call comes back and the same gap undoes his smile. Played small; nothing is underlined.",
+
+  "physics_locks": [
+    "A real seated body: breathing moves the chest, shoulders and collar a little, never the whole frame.",
+    "Fingers have weight and grip: the fader moves only while the finger pushes it and stays where it is left; the key goes down only under the press and springs back by itself.",
+    "The needles kick and fall back like sprung needles; they do not drift.",
+    "Light obeys its sources: amber only while the signal lamp is lit, green from the glass at all times, no light from above.",
+    "No morphing. Nothing passes through anything. Five fingers on each hand."
+  ],
+
+  "audio_locks": [
+    "No dialogue. Nobody speaks, hums, sings or whispers. Breaths are sounds, not syllables.",
+    "No background music.",
+    "No added lines, no narrator, no sound without a source. No tones, beeps or notes from the receiver.",
+    "Room acoustics as in audio_design: a huge steel chamber, close dry sounds with long quiet tails."
+  ],
+
+  "continuity_locks": {
+    "positive": [
+      "His face, hair, stubble, scar and jacket exactly as in the First Frame in every shot where he is seen.",
+      "The same right hand in every insert: bare, short plain nails, no ring, the grey-green jacket cuff.",
+      "The desk and its instruments are the same in every shot: three needle gauges, four black faders, one brass key, one amber signal lamp, one gooseneck microphone, one pane of green glass.",
+      "Once the fourth fader is up it stays up to the end of the take.",
+      "The green light keeps its side, height and colour throughout. The lattice behind him stays dark and out of focus.",
+      "His eyes stay lowered to the receiver in both close-ups."
+    ],
+    "negative": [
+      "No look into the lens.",
+      "No text, captions, subtitles, letters, numbers, logos or watermarks, on the glass or anywhere else.",
+      "No cuts except those in the timeline. No fades or dissolves. No camera movement.",
+      "No identity drift, wardrobe change or extra people.",
+      "No extra hands or fingers, no duplicated instruments.",
+      "No jump in the light. No glossy commercial look. No skin smoothing.",
+      "No screens with pictures, no holograms, no blinking rows of lights. No tears. No full smile and no laugh."
+    ]
+  },
+
+  "generation_priority_order": [
+    "1. His identity and wardrobe exactly as in the First Frame",
+    "2. The chamber and its one green light, with amber only where the timeline lights it",
+    "3. The performance in shots 01 and 22 and its timing",
+    "4. Hands and instruments in the inserts",
+    "5. Locked camera and cuts at the stated seconds",
+    "6. Sound: the room and the small close sounds, with no music and no tones"
+  ],
+
+  "final_state": "A fader left up and a microphone left open on an empty room. The audience carries the silence after his smile into the next cut."
+}

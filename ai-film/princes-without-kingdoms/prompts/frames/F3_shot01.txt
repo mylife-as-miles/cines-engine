@@ -1,0 +1,29 @@
+AUTEUR FRAME · CROWNFALL: PRINCES WITHOUT KINGDOMS · SHOT 01 · THE FIRST FRAME OF THE FILM
+
+References: @Image 1 — environment: KWIND-15, THE RELAY ROOM, for spatial understanding only · @Image 2 — character: SISYPHUS, identity only
+
+One still frame from a live-action feature film · 21:9, composed to be safe for 2.35:1 · the shot opens mid-action
+
+SCENE INTENT
+The last man at the last receiver. He has sent the same three notes into the dark for longer than he can remember, and he is listening for a fourth that never comes. The audience must feel, in the first second, a man alone in something enormous, who still hopes.
+
+GLOBAL LOCKS
+Character identity — SISYPHUS exactly as @Image 2: an East Asian man of about sixty, lean lined face, cropped black hair going grey, heavy-lidded tired eyes, a small old scar at the outer end of one eyebrow, thin grey stubble on lip and chin, real unretouched skin. Take his identity only. Do not take the light, the sharpness, the pose, the framing or the background of @Image 2.
+Wardrobe — exactly as @Image 2: a worn grey-green work jacket with a frayed collar over a dark undershirt.
+Location — KWIND-15 as @Image 1 lays it out, and nothing more. @Image 1 is a SPATIAL GUIDE ONLY. Take from it what the place is and where things are: a huge dark round chamber; its curved wall, far away, is a lattice of copper bars; in the middle one steel receiver desk with a wide pane of pale green glass set in its top, a gooseneck microphone and a small brass key at the right of the glass; a wet steel floor. Do NOT reproduce @Image 1: not its camera position, not its distance, not its framing, not its symmetry, not its sharpness, not its finish. This frame has its own camera, described below, and shows almost none of the room.
+Props and temporal state — the green glass of the receiver is lit and is the only light in the chamber. The small round signal lamp on the desk is dark: no answer has come. The microphone is open.
+
+MOVIE COLOR
+Black, wet steel grey, dull copper, and one pale sea-green. Felt, never neon. No amber, no orange, no blue, no white light anywhere in this frame.
+Grammar borrowed, never a copy of any film: the listener is photographed like the thing he listens to, very close and very still; the place is felt as darkness and a few soft shapes behind him, not shown; the light comes from the object he is tending and from nowhere else.
+Camera package — large-format digital cinema camera, restrained 1.5x anamorphic, a 75 mm lens of vintage character: gentle softness, moderate microcontrast, organic falloff, restrained oval bokeh, smooth highlight roll-off, a little veiling in the blacks. Soft, low-contrast, motivated light. Fine film grain over everything. It should look like a frame grabbed from a cinema print: slightly soft and dim, never crisp, never glossy.
+
+THE FRAME
+A locked close-up on the axis of the room. The camera sits just across the receiver from him, at his seated eye height, square to him, about a metre from his face. His face is in the centre and is large: the top of the frame cuts through his hairline, his chin sits a little above the bottom of the frame, his shoulders run out of the frame at both sides and are almost lost in the dark.
+Foreground — at the lower right edge, very near the lens and completely out of focus, the head of the gooseneck microphone leans into the frame toward his mouth: a dark soft shape with one faint green edge. Along the very bottom, a soft blurred band of pale green: the glow of the glass, out of focus.
+Background — far behind him and far out of focus, the copper lattice: only a soft dark grid, a few of its bars catching a dull green, dissolving into black toward the edges of the frame. No detail in it. The size of the chamber is felt in how far away and how dark it is.
+Light — one source only: the pane of green glass in the desk, below the frame and in front of him. It is wide, so its light is soft and wraps upward with no hard shadows: it finds the underside of his jaw, his lips, the wings of his nose, the lower planes of his cheekbones, and it puts one small soft green reflection low in each eye. It dies quickly: his forehead, temples, hair and ears fall away into darkness. Nothing lights him from above, from behind or from the camera. His face is dim, two stops under, and it is the brightest thing in the frame.
+Performance, mid-action — he has just sent the three notes and is listening. His eyes are lowered to the dark signal lamp, just below the lens; he does not look at the camera. His lips are closed. He is holding a breath he has not decided to let go.
+
+NEGATIVE LOCKS
+No look into the lens. No portrait-studio light, no beauty light, no rim light, no glow on skin, no skin smoothing, no HDR, no sharpening, no glossy commercial look. Not a render, not an illustration, not concept art, not a video game. One man only. No text, letters, numbers, screens with pictures, logos, watermark or border. No lens flare.
