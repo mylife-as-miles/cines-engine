@@ -119,6 +119,20 @@ Settled with the author, or proposed and marked so. Started 15 December 2026. Th
 | Voices | Recorded separately (bible): the man on the records at three ages (one performer), the Lover's held note, the Prompter, the Attendant, Cael, the mother, the Actor, the house laugh, Sisyphus's hum and last breath. **Open: who voices them.** |
 | The model's sound | A guide track only; effects and room tone are rebuilt here (the author's standing taste). |
 
+## Cut v2: the error search, the sound and the new score (15 December, after the takes)
+
+| Decision | Choice |
+| --- | --- |
+| Period cards | The author asked for each era's period. KWIND-15 "The far future", Korvenia "The Crown Years", Solforiz "The Unsealed Ages", Aethelgard "Year 12 of the Interregnum", from the Crownfall repo's *Reckoning the Years*; which world gets which period is our reading, told to the author. Cards: `tools/period_cards.py`, laid over by `tools/overlay_cards.sh`. |
+| The wrong voice (the author's note) | Korvenia only: the gramophone's man spoke while the old woman's lips moved. His lines are moved, on the Demucs voice stem, into frames where her mouth is closed ("Still got that ring?" to take 6.1-7.2 s, "Give us the beat, love" to 11.0-12.7 s), and the gramophone's hiss fills the gaps. Checked on enlarged frames of the finished file. Every other voice was pitch-checked: the mother is a woman's voice (192-225 Hz), Cael and the Actor are men's. |
+| The recordings' ages | Young, middle and old: band-limited 180-5,000, 250-4,000 and 300-3,200 Hz. |
+| The answer note is G | Her live hum is G3 (nudged +0.36 semitone to 196 Hz), Sisyphus's last hum G2 (nudged to 98 Hz), the recorded old man's hum A2. The bible's "live A3" is replaced by G, which both live answers in the takes already sing. |
+| Re-timing | Shot 17 from KO1 18.0 s, so her hum completes; shot 18 is 37 frames of SO1 from 23.042 s, leaving out the blur and whip; shot 19 is 63 frames from AE1 18.875 s; shot 20 is 140 frames from AE1 21.583 s, so "Eren" is not clipped. The film stays 2,880 frames. |
+| The "weird, dry, AI" sound (the author's note) | The voiceless tower take had been levelled +10 dB, which lifted its drone; it now gets a fixed +6 dB. Steady whines are notched (KW1 393/221/194 Hz, KW2 444 Hz, AE1 7,666 Hz), the room stems get stationary noise reduction, the voices a lighter one, and each place gets a little room from a synthetic impulse response (0.5 to 2.2 s). Measured on the finished file against v1: noise floor -28.5 to -35.5 dBFS, sub band -7 to -16 dB. `tools/separate_takes.sh`, `tools/clean_takes.py`. |
+| The score (the author's note: "compose a new music yourself", after a code-played orchestral reference) | Written note by note in `tools/compose_score.py` on the film's call D4 A4 E4 with G as the answer: piano and celesta, harp arpeggios, English horn theme, inner strings, French horns, brass and tuba, choir, timpani, a little organ, played by FluidSynth (FluidR3 GM) in one synthetic hall. Four movements; the first peak on the bulb (48.75-50), the full call at 90 with beat four empty, a held chord cut dead at 95.0, silence to 105, the soft call at the end with beat four on his hum. Levelled toward a steady body as the reference is, 2:1 above -30 dB; lowered under each voice by its loudness (to -9 dB under dialogue, -3 dB under the court's chant). Lyria and Eleven Music were not available (no balance). The General MIDI instruments are the limit of this score's realism. |
+| Mix and master | Score at +3.6 dB into `tools/finish_film.sh` (target -12.6 in, -14.3 LUFS out after the limiter), true peak -1.6 dBTP after AAC; the limiter works over 3 dB on 0.16% of samples (key clicks, the nail). The dialogue track is padded to 120 s so no frame is lost. |
+| Not fixable without generation | Shot 25's face has drifted from the opening portrait (option: rebuild shot 25 from KW1 portrait footage); the photograph in shot 06 ghosts for about 1.5 s; the screenplay's "NO EXTERNAL RESPONSE" is not on screen (it could be added free as text in the set). Offered to the author, not done. |
+
 ## Budget
 
 | Decision | Choice |

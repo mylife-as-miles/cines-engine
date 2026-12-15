@@ -2,7 +2,7 @@
 # Lay the score under the cut's own sound, master, mux. Usage: finish_film.sh cut.mov score.wav out.mp4 [music_gain_db] [target_lufs]
 set -e
 CUT="$1"; MUSIC="$2"; OUT="$3"; MG="${4:--16}"; TARGET="${5:--14}"; W=$(mktemp -d)
-ffmpeg -v error -y -i "$CUT" -vn -ar 48000 -ac 2 -af "highpass=f=40" "$W/dx.wav"
+ffmpeg -v error -y -i "$CUT" -vn -ar 48000 -ac 2 -af "highpass=f=40,apad=whole_dur=120" -t 120 "$W/dx.wav"
 ffmpeg -v error -y -i "$MUSIC" -t 120 -ar 48000 -ac 2 -af "volume=${MG}dB" "$W/mu.wav"
 ffmpeg -v error -y -i "$W/dx.wav" -i "$W/mu.wav" -filter_complex "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[m]" -map "[m]" "$W/pre.wav"
 L=$(ffmpeg -hide_banner -nostats -i "$W/pre.wav" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')

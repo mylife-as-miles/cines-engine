@@ -2,7 +2,9 @@
 """Cut the five takes into the 25 shots in film order: 2:00, 2,880 frames, 2520x1080, 24 fps.
 Each shot is taken from the start of its window in its take (plus a few frames where the window has room,
 so no frame of the shot before leaks across Kling's cut), scaled to 2520 wide and centre-cropped to 1080.
-Each take's own sound is levelled to -24 LUFS first, then cut with its picture. Missing takes become black and silent.
+Each take's sound comes from out/takes_audio/<TAKE>.wav (tools/clean_takes.py: whines notched, hiss reduced, Korvenia's
+recordings moved off her lips, hums in tune, a little room); the takes with voices are levelled to -24 LUFS, the voiceless
+KWIND-15 tower take gets a fixed +6 dB (levelling it lifted its drone by 10 dB). Missing takes become black and silent.
     python3 tools/assemble.py out/edit"""
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -14,7 +16,7 @@ SHOTS=[('01',0,120,'KW1',0.0,5.5),('02',120,120,'KO1',0.0,5.5),('03',240,90,'SO1
 ('05',480,90,'KO1',5.5,9.75),('06',570,150,'SO1',4.25,11.0),('07',720,120,'SO1',11.0,16.25),('08',840,120,'AE1',6.75,12.0),
 ('09',960,120,'KW1',5.5,11.0),('10',1080,120,'KW1',11.0,16.5),('11',1200,120,'KO1',9.75,15.0),('12',1320,120,'SO1',16.25,21.5),
 ('13',1440,120,'AE1',12.0,17.25),('14',1560,60,'KO1',15.0,17.75),('15',1620,30,'SO1',21.5,23.0),('16',1650,30,'AE1',17.25,18.75),
-('17',1680,120,'KO1',17.75,23.0),('18',1800,60,'SO1',23.0,26.0),('19',1860,60,'AE1',18.75,21.5),('20',1920,120,'AE1',21.5,28.0),
+('17',1680,120,'KO1',18.0,23.0),('18',1800,37,'SO1',23.042,24.584),('19',1837,63,'AE1',18.875,21.5),('20',1900,140,'AE1',21.583,27.417),
 ('21',2040,120,'SO1',26.0,33.0),('22',2160,120,'KW1',16.5,22.0),('23',2280,120,'KW1',22.0,27.5),('24',2400,120,'KW1',27.5,33.0),('25',2520,360,'KW2',1.5,17.0)]
 assert SHOTS[-1][1]+SHOTS[-1][2]==2880 and all(SHOTS[i][1]+SHOTS[i][2]==SHOTS[i+1][1] for i in range(24))
 def run(c): return subprocess.run(c,capture_output=True,text=True)
@@ -22,12 +24,12 @@ def lufs(f):
     r=run(['ffmpeg','-hide_banner','-nostats','-i',f,'-af','ebur128','-f','null','-'])
     for l in r.stderr.splitlines()[::-1]:
         if l.strip().startswith('I:'): return float(l.split()[1])
-# level each take's sound
-lev={}
-for k,f in TAKES.items():
-    f=P(f)
-    if os.path.exists(f):
-        L=lufs(f); g=-24.0-L if L and L>-70 else 0.0; lev[k]=round(g,2)
+# shots 17-20 re-timed: her hum completes (17), the Actor's blur and whip are left out (18), "Eren" is not clipped (20)
+AUD=lambda k: P('out/takes_audio',k+'.wav')
+lev={'KW1':6.0}
+for k in TAKES:
+    if k not in lev and os.path.exists(AUD(k)):
+        L=lufs(AUD(k)); lev[k]=round(-24.0-L,2) if L and L>-70 else 0.0
 print('take gains (dB):',lev)
 def cut(s):
     n,st,fr,tk,a,b=s; o=os.path.join(OUT,f's{n}.mp4'); L=fr/24.0
@@ -37,7 +39,7 @@ def cut(s):
         c=['ffmpeg','-v','error','-y','-f','lavfi','-i','color=c=black:s=2520x1080:r=24','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-frames:v',str(fr),'-t',f'{L:.4f}']
     else:
         slack=(b-a)-L; off=min(3/24.0,max(0.0,slack)) if a>0 else 0.0
-        c=['ffmpeg','-v','error','-y','-ss',f'{a+off:.4f}','-i',src,'-frames:v',str(fr),'-vf',VF,'-af',f'volume={lev.get(tk,0)}dB,aresample=48000,apad','-t',f'{L:.4f}','-ar','48000','-ac','2']
+        c=['ffmpeg','-v','error','-y','-ss',f'{a+off:.4f}','-i',src,'-ss',f'{a+off:.4f}','-i',AUD(tk),'-map','0:v','-map','1:a','-frames:v',str(fr),'-vf',VF,'-af',f'volume={lev.get(tk,0)}dB,aresample=48000,apad','-t',f'{L:.4f}','-ar','48000','-ac','2']
     c+=['-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','pcm_s16le',o.replace('.mp4','.mov')]
     r=run(c); return n,r.returncode,r.stderr[-300:]
 with ThreadPoolExecutor(6) as ex:
