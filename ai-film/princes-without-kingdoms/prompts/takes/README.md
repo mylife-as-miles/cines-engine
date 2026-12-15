@@ -19,3 +19,13 @@ One file per generation: the exact JSON that was sent, written from `prompts/AUT
 - **The 1080p finish, sent 16:20 UTC** on the author's word ("In the meantime, also now have it also running that you use that 480p draft to move it to the 1080"): job `8f689c3e-dcb9-4494-931d-7fe403eb9294`, `draft_job_id` the test take, quoted 82.5 and charged 82.5 (balance 256.83 after it and the Aethelgard frame). Whether the finish keeps the draft's picture frame for frame is untried.
 - **Its last frame is the start of the continuation.** The author: "Then the end frame of this is what we'll use for the continuation of the next one, but which we'll be using in 1080." The draft ends on the faders with the fourth one up; the 1080p finish gives that frame at full size, so no separate still is generated for it.
 - **Verdict:** mine: the method works (long document accepted, cuts on time, face held, instruments built). The author's: pending.
+
+## Take W2: the return (shot 25), sent 16:31 UTC
+
+The author: "Then the end frame of this is what we'll use for the continuation of the next one, but which we'll be using in 1080." and then "Pls there is no time... Start the next".
+
+- **Prompt:** `KW2_from_end_frame.json` (12,426 bytes, sha256 `c784dc9a6da2df6a34bafe634c2359017f4979932cd60ccec70b7541f08b00e7`; the service read the same hash). Same template, every key in order. 17 s: 0.00–1.50 the tail of shot 24 (the faders, the fourth up, as the start frame shows), a cut, then 1.50–17.00 shot 25 as the screenplay writes it at 01:45 and 01:55: five seconds on the unlit lamp, the nasal exhale started and stopped, a slow breath in through parted lips, two key clicks at 11.50 and 11.85 with amber in his eyes, the low hum on the fourth beat at 13.38, the pulse dying, his closed lips still trembling. No music.
+- **Start frame:** the last frame of the 1080p finish (`out/takes/KW1_1080_end.png`, 2176×928), uploaded as media `73857e35-a7d5-4718-a092-4a595e04bdcd`, role `start_image`. The service's echo lists it under `reference_images`; whether it was used as the first frame shows when the take lands.
+- **Settings:** Kling 4.5 Preview, 1080p, 21:9, 17 s, not a draft. Quoted 42.5, job `5f24e126-9b04-4680-864c-bf0a27ed2dac`.
+- `KW2_from_portrait.json` is the same take written to start on the portrait instead (16 s, no cut). Not sent.
+- **Choices that are mine:** the 1.5 s of faders before the cut, so the take can start on the author's end frame and still follow the script; the hum's pitch named as "near the A below middle C" (the screenplay's A3).

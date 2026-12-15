@@ -1,0 +1,81 @@
+{
+ "title": "CROWNFALL: PRINCES WITHOUT KINGDOMS · KWIND-15 · TAKE W2 · THE RETURN (shot 25, the last scene of the film)",
+ "format": "One continuous locked shot, no cuts. 16 seconds, 21:9, 24 fps. Photoreal live action, no dialogue. Begins on the First Frame. Opens mid-action. No title card.",
+ "scene_intent": "The last scene of the film. Sisyphus has understood that the reply he smiled at was his own call coming back. He watches the unlit lamp, starts the same tired breath out as at the start of the film, stops it, and breathes in instead. When the lamp pulses again he does one new thing: on the beat where the fourth note has always been missing, he hums a single low note into the open microphone. By the last frame the audience must feel that he has put his own voice on the line, and what it costs him.",
+ "global_locks": {
+  "identities": {
+   "SISYPHUS": {
+    "name": "SISYPHUS, about sixty, alone, seated at the receiver desk. In the close-ups he faces the camera with his head tipped slightly down; his eyes stay lowered to the receiver, just below the lens.",
+    "face": "Exactly as in the First Frame. An East Asian man with a lean face, deep lines across the forehead and from nose to mouth, heavy-lidded tired eyes, a small old scar at the outer end of the eyebrow at screen right, a broad nose, thin lips, thin grey stubble on the upper lip and chin, weathered unretouched skin with pores and age marks.",
+    "hair_and_dress": "Exactly as in the First Frame. Cropped black hair going grey at the temples. A worn grey-green cotton work jacket with a frayed, turned-up collar over a dark grey undershirt. No jewellery, no watch. Bare hands with short plain nails.",
+    "wardrobe_override": "none"
+   }
+  },
+  "location": "KWIND-15, the relay room, exactly as in the First Frame: a huge dark round steel chamber at night. Behind him, far off and out of focus, the wall is a square lattice of thin copper bars. He sits at a steel receiver desk whose top is below the frame in the close-ups. The camera stays in front of the desk on the room's axis and never goes behind him. The one steady light is a pane of pale sea-green glass set in the top of the desk, below his face: soft, dim, from below and in front.",
+  "props_and_state": "On the worn, scratched steel desk top: a pane of softly glowing pale green glass with nothing written on it; a row of three small round needle gauges; below them a row of four black slide faders in steel slots, the three at the left down and the fourth, at the right, up, where it stays for the whole take; to the right of the glass a small brass telegraph key on a dark base with one small amber signal lamp, unlit at the start; a gooseneck microphone with a round steel mesh head, bent toward his mouth, open. In the close-up all of these are below the frame. Nothing on the desk carries letters or numbers."
+ },
+ "movie_color": {
+  "palette": "Black, wet steel grey, dull copper, one pale sea-green, and for a few seconds at a time one warm amber from the signal lamp. Felt, never neon, never teal-and-orange.",
+  "light": "One light plan for the whole take. The green glass in the desk is the only steady source: soft and dim, from below and in front of his face, reaching his chin, lips, the underside of his nose and brow, and falling off into darkness at his hair and shoulders. The amber signal lamp, when it is lit, adds a small warm glow from the same low side onto his chin and into his eyes, and onto the brass key. No light from above, from behind or from the camera. No daylight. The lattice behind him stays dark.",
+  "camera_package": "Large-format digital cinema camera printed to film, restrained anamorphic, primes of vintage character: 75 mm for the close-ups at his seated eye height, 100 mm for the inserts. Shallow focus, gentle softness, moderate microcontrast, smooth highlight roll-off, fine grain, unretouched skin. Every shot is locked on a tripod.",
+  "grammar": "The listener is photographed head-on, close and still, like the thing he listens to. Hands and instruments are shown in tight inserts that begin just before the action and end just after it. The place is felt as darkness behind him and is never toured."
+ },
+ "audio_design": "No background music. Immersive environmental sound design only. The room tone of a very large steel chamber at night: a low steady air, a faint electrical hum from the receiver, one slow drip of water far off to the left. Everything he does is close and dry: breath through his nose and then through parted lips, the cloth of his jacket, the brass key below the frame going down with a firm click and springing back with a thinner one. At 11.88 he hums one low, steady note with his lips closed, close to the microphone, about a second and a half long: a man's low hum near the A below middle C, plain and unsteady at the end, not sung and not a melody. The chamber gives each small sound a long, dark, quiet tail. The receiver itself makes no tones, no beeps and no notes. No words are spoken.",
+ "first_frame": "A locked close-up, square to him, his face in the centre of the 21:9 frame. The top of his cropped hair is near the top edge; the frayed collar of the grey-green jacket and both shoulders run out of the bottom. He faces the camera with his head tipped slightly down and his eyes lowered to a point just below the lens. His lips are closed. Behind him, out of focus, the square lattice of thin copper bars, dark, falling to black at the edges of the frame. The light is soft and dim, from in front and slightly below, with a trace of sea-green under his chin and on the jacket. No amber anywhere. The clip continues from this frame without a jump.",
+ "timeline": [
+  {
+   "seconds": [
+    0.0,
+    16.0
+   ],
+   "shot": "25",
+   "cam": "Locked close-up, 75 mm, square to him at his seated eye height: exactly the First Frame. The camera does not move for the whole take.",
+   "block": "He sits centred behind the desk, facing the camera, head tipped slightly down, eyes lowered to the signal lamp just below the lens. The desk, his hands, the key, the lamp and the microphone are below the frame.",
+   "act": "0.00 to 5.00: he is still, watching the unlit signal lamp just below the lens, with a small green point of light in each eye. He blinks once, slowly, at 2.60. Only his breathing moves him. 5.00 to 5.90: he begins the same slow breath out through his nose as at the start of the film; his shoulders begin to settle. 5.90: he stops it short. 5.90 to 6.60: his lips part a few millimetres. 6.60 to 9.40: a slow, full breath in through the parted lips; his chest and shoulders rise, and he holds it. 10.00 and 10.35: two clicks from the key below the frame; the shoulder at screen left dips a centimetre with each press. At 10.00 the signal lamp below the frame lights: a soft amber glow rises on his chin and an amber point appears in each eye, over the green. 10.35 to 11.88: he waits, his lips closing, his eyes on the lamp, counting three beats he knows by heart. 11.88 to 13.50: he leans a few centimetres toward the microphone below the frame and hums one low steady note with his lips closed; his throat moves and his nostrils widen a little; his eyes stay lowered. 13.50 to 14.60: the amber fades back to green: the last pulse dies. The note has stopped, but from 13.50 to the end his closed lips still tremble with it, very slightly, and his chin tightens. He does not lean back, does not look up and does not smile.",
+   "dialogue": [],
+   "sfx": "Room air throughout. 5.00: the start of a quiet breath out through the nose, cut short at 5.90. 6.60: a slow breath in through parted lips, close. 10.00: a firm metallic click below the frame. 10.35: a thinner one. 11.88 to 13.50: one low hummed note, lips closed, close and dry. 13.50 to the end: a faint unsteady breath through the nose. No tones, no music.",
+   "state_out": "The opening portrait again: centred, leaning very slightly forward, eyes lowered, lips closed and trembling a little, green light only, no amber."
+  }
+ ],
+ "performance_arc": {
+  "SISYPHUS": "He starts emptied out, watching a lamp that will not light. The tired breath out that began the film starts again by habit, and he refuses it: he breathes in. When the call comes round he answers it himself, with the smallest sound a man can make, and it nearly undoes him. He ends holding still around a note that has already stopped."
+ },
+ "structural_logic": "A call of three with the fourth missing. At the start of the film he drew the breath for the fourth and let it go unused. Here he keeps the breath and spends it on the fourth beat himself. One shot, played small; nothing is underlined.",
+ "physics_locks": [
+  "A real seated body: breathing moves the chest, shoulders and collar a little, never the whole frame.",
+  "The hum is made in his throat with closed lips: the lips do not open, the throat and nostrils move.",
+  "Light obeys its sources: amber only while the signal lamp is lit, green from the glass at all times, no light from above.",
+  "No morphing. Nothing passes through anything."
+ ],
+ "audio_locks": [
+  "No dialogue. Nobody speaks, sings or whispers. The only voiced sound in the take is the one low hummed note with closed lips at 11.88. Breaths are sounds, not syllables.",
+  "No background music.",
+  "No added lines, no narrator, no sound without a source. No tones, beeps or notes from the receiver.",
+  "Room acoustics as in audio_design: a huge steel chamber, close dry sounds with long quiet tails."
+ ],
+ "continuity_locks": {
+  "positive": [
+   "His face, hair, stubble, scar and jacket exactly as in the First Frame for the whole shot.",
+   "The green light keeps its side, height and colour throughout. The lattice behind him stays dark and out of focus.",
+   "His eyes stay lowered to the lamp below the lens for the whole shot.",
+   "His lips are closed except between 5.90 and 10.35."
+  ],
+  "negative": [
+   "No look into the lens.",
+   "No text, captions, subtitles, letters, numbers, logos or watermarks, on the glass or anywhere else.",
+   "No cuts. No fades or dissolves, and no fade to black at the end. No camera movement.",
+   "No identity drift, wardrobe change or extra people.",
+   "No hands in the close-up.",
+   "No jump in the light. No glossy commercial look. No skin smoothing.",
+   "No screens with pictures, no holograms, no blinking rows of lights. No tears. No smile and no laugh. No open-mouthed singing."
+  ]
+ },
+ "generation_priority_order": [
+  "1. His identity and wardrobe exactly as in the First Frame",
+  "2. The chamber and its one green light, with amber only from 10.00 to 14.60",
+  "3. The performance and its timing: the refused breath out, the breath in, the hum on the fourth beat, the trembling lips",
+  "4. Locked camera, no cuts",
+  "5. Sound: the room, the breaths, two clicks and one hummed note, with no music and no tones"
+ ],
+ "final_state": "A man holding still around a note that has already stopped, in green light, with his lips closed. The film cuts to black from here in the edit."
+}
