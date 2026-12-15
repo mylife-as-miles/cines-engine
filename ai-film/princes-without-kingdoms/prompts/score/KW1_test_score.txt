@@ -1,0 +1,11 @@
+Instrumental film score cue, about 35 seconds long. No vocals, no lyrics, no spoken words, no drums, no percussion, no beat, no choir, no sound effects, no radio noises.
+
+96 BPM, 4/4, in D: an open sound built only on D, A and E (no third until the very end).
+
+The scene: a lone radio operator in a dim signal room at night, sending a call and waiting for an answer that does not come. Intimate, restrained, melancholic but warm. Cinematic, close-miked, a natural room.
+
+Shape:
+- 0 to 5 seconds: begins from near silence. One soft low D held on a warm analog synth pad and a bowed double bass, very quiet, slowly fading in.
+- 5 to 16 seconds: a felt piano enters with slow, widely spaced single notes, D then A then E, one note every two beats, long reverb tails, a lot of air between them.
+- 16 to 22 seconds: a small string group (violas and cellos, bowed softly) swells in under the piano; the harmony brightens for a moment, as if hope arrives.
+- 22 to 33 seconds: the strings thin out again, the piano repeats D, A, E once more, slower, and the cue ends on a sustained D and A that fade to silence.
