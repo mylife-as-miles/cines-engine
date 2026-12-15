@@ -1,0 +1,171 @@
+{
+ "title": "CROWNFALL: PRINCES WITHOUT KINGDOMS · SOLFORIZ · TAKE · LEAVE ROOM FOR A SECOND LAUGH (shots 03, 06, 07, 12, 15, 18, 21)",
+ "format": "7 shots with cuts. 33 seconds, 21:9, 24 fps. Photoreal live action. Begins on the First Frame. Opens mid-action. No title card.",
+ "scene_intent": "An old actor in the wings before his entrance. His partner, who always whispered his cue into his ear, is gone; a photograph of the two of them at twenty is in his playbook. He paints his face, loses his breath, is called, and goes on, and plays the moment with his head tilted to the empty place where she used to stand. The audience must feel him leave room for her.",
+ "global_locks": {
+  "identities": {
+   "THE ACTOR": {
+    "name": "THE ACTOR, alone in the wing, seated at the table against the rock wall until the last shot.",
+    "face": "THE ACTOR, about seventy-five, a few minutes before going on. Aged olive skin, thin over the bones, deep folds from the nose to the corners of the mouth, a lined forehead, loose skin at the throat. A long lean face with high cheekbones, a narrow straight nose bridge, large dark heavy-lidded eyes with pouches beneath, thick grey eyebrows, a wide mouth with thin lips, clean-shaven with white stubble along the jaw.",
+    "hair_and_dress": "Grey-white hair in a loose soft wave swept back from a high forehead to the collar, a little untidy. A collarless shirt of rough ash-grey linen closed high at the throat, the neck band worn and frayed. Ivory stage paint on his aged olive thumb. Under his right eye, a broken white line of stage paint once he has drawn it.",
+    "wardrobe_override": "none"
+   }
+  },
+  "location": "SOLFORIZ: the wing of an old theatre cut into a cliff of banded mineral rock at the edge of a smoking desert. A long, narrow, very tall space like a canyon, its top never seen. Its right side is the cut rock wall of the cliff, banded in rust, ochre and dark red. Its left side is the great curtain: one single fall of red velvet from darkness to the boards. Beside the curtain's edge a gap opens onto the stage: low down, a strip of bare boards and a row of small brass footlights seen from the side, the black of the full house beyond. On the post at the edge of the gap, a ladder of six small brass oil lamps one above another. Against the rock wall on the right, a small plain table and a stool: he sits there. Six metres of bare boards between him and the curtain. A working theatre once grand, now patched and loved; hushed, warm, dusty, very tall.",
+  "props_and_state": "A thin paintbrush and a small pot of white stage paint. A worn playbook, open, with an old photograph laid in it: two young actors, the young man grinning with his head tipped to his left, a young woman at screen left whispering into his right ear; the margin of the photograph is plain, with nothing written. Nothing anywhere carries readable letters or numbers."
+ },
+ "movie_color": {
+  "palette": "Near-black #201519, deep wine #633138, theatre red #913A3D, brass gold #AF844D, warm ivory #E7DACA.",
+  "light": "One light plan, all of it flame and all of it from the stage side at screen left and low: the footlights and the ladder of brass lamps. Warm brass-gold light grazes his face from below left; the red velvet drinks the spill; everything above head height is darkness. No light from above, no spotlight, no electric light, no cold or blue light.",
+  "camera_package": "Large-format digital cinema camera printed to film, restrained anamorphic, primes of vintage character. Shallow focus, gentle softness, moderate microcontrast, smooth highlight roll-off, fine grain, unretouched skin. Every shot is locked on a tripod. Soft, dim, low in contrast: a frame from a cinema print, never crisp, never glossy. 100 mm throughout.",
+  "grammar": "Very close: the frame cuts into his forehead. The left half of the frame is given to the empty dark of the wing, toward the stage. Inserts on hands, paint and photograph begin just before the action and end just after it."
+ },
+ "audio_design": "No background music. Immersive environmental sound design only. A tall dusty theatre wing during a full house: a soft distant murmur of the audience beyond the curtain, the creak of old boards, the faint hiss of the oil lamps, the dry drag of a brush on skin, the rub of a thumb on old paper, a book shut. His breath is close and dry. The prompter's voice comes from off screen left, low and close. Laughter from the full house comes from beyond the curtain at screen left: warm, large, real.",
+ "first_frame": "An extreme close-up of THE ACTOR's face, the frame cutting into his forehead, his face in the right half of the 21:9 frame, three-quarter toward screen left. His right hand holds a thin brush at the skin under his right eye. Warm brass-gold light grazes his face from below left; the left half of the frame is the dark of the wing with a dim red edge of velvet. The clip continues from this frame without a jump.",
+ "timeline": [
+  {
+   "seconds": [
+    0.0,
+    4.25
+   ],
+   "shot": "03",
+   "cam": "Locked extreme close-up, 100 mm, the First Frame.",
+   "block": "His face in the right half, the brush under his right eye.",
+   "act": "0.00 to 2.40: he draws a line of white paint beneath his right eye, slowly. 2.40: a bristle catches; the line breaks. 2.40 to 4.25: he stops and looks at nothing, the brush still raised.",
+   "dialogue": [],
+   "sfx": "0.00 the soft drag of the brush on skin; 2.40 the catch. Distant murmur of the house.",
+   "state_out": "A broken white stroke under his right eye."
+  },
+  {
+   "seconds": [
+    4.25,
+    11.0
+   ],
+   "shot": "06",
+   "cam": "Cut to an insert, 100 mm, looking down on the open playbook.",
+   "block": "The old photograph in the book: the young actor grinning, head tipped to his left; his aged olive thumb with ivory paint on it at the bottom of the photograph.",
+   "act": "4.25 to 8.00: his thumb slides slowly up the photograph and reveals, at screen left, the young woman whispering into the young man's right ear; he is grinning. 8.00 to 11.00: his thumb settles just above her hair and stays there. The margin stays plain.",
+   "dialogue": [],
+   "sfx": "The soft rub of a thumb on old paper. The house murmur.",
+   "state_out": "Thumb resting above her hair."
+  },
+  {
+   "seconds": [
+    11.0,
+    16.25
+   ],
+   "shot": "07",
+   "cam": "Cut to an extreme close-up, 100 mm: his throat and jaw.",
+   "block": "Throat, jaw, the frayed neck band.",
+   "act": "11.30 to 12.60: he begins a breath; it catches halfway, his throat jumps and holds. 13.20: somebody beyond the curtain coughs. 13.20 to 16.25: the breath stays caught.",
+   "dialogue": [],
+   "sfx": "His caught breath, close. 13.20 a single cough from the house beyond the curtain.",
+   "state_out": "Breath held."
+  },
+  {
+   "seconds": [
+    16.25,
+    21.5
+   ],
+   "shot": "12",
+   "cam": "Cut to an extreme close-up, 100 mm: his lips.",
+   "block": "His mouth and chin, warm light from below left.",
+   "act": "16.60: the prompter's voice from off screen left says the line. 17.40 to 21.50: his lips try to part and do not open fully; his tongue clicks once against his teeth at 19.20.",
+   "dialogue": [
+    {
+     "speaker": "PROMPTER (O.S., from screen left)",
+     "line": "Places.",
+     "at": 16.6
+    }
+   ],
+   "sfx": "16.60 the prompter, low and close. 19.20 a small dry click of the tongue.",
+   "state_out": "Lips just apart."
+  },
+  {
+   "seconds": [
+    21.5,
+    23.0
+   ],
+   "shot": "15",
+   "cam": "Cut to an insert, 100 mm, on the open playbook.",
+   "block": "His forefinger on the page.",
+   "act": "21.50 to 23.00: his forefinger taps the page in a slow steady beat, four taps.",
+   "dialogue": [],
+   "sfx": "Four soft taps of a finger on paper.",
+   "state_out": "Finger on the page."
+  },
+  {
+   "seconds": [
+    23.0,
+    26.0
+   ],
+   "shot": "18",
+   "cam": "Cut to a tight close-up, 100 mm: his face and chin above the book.",
+   "block": "He holds the playbook just under his chin.",
+   "act": "23.20: he shuts the book under his chin. 23.40 to 24.60: he draws the breath he could not take before: a small, full intake of air. 24.60 to 26.00: he rises out of frame toward screen left.",
+   "dialogue": [],
+   "sfx": "23.20 the soft clap of the book shutting. 23.40 a small intake of air.",
+   "state_out": "Leaving frame left."
+  },
+  {
+   "seconds": [
+    26.0,
+    33.0
+   ],
+   "shot": "21",
+   "cam": "Cut to a close-up, 100 mm, from the stage side: he is on stage, the footlights below him.",
+   "block": "His face in the right half of the frame, already turning; the left half is empty dark stage, where his partner would stand.",
+   "act": "26.00 to 26.50: he finishes a turn and offers his right ear to the empty left half of the frame, head tilted exactly as in the photograph. 26.50 to 27.50: he waits, listening to no one. 27.50 to 28.50: he says the line straight, to the empty space. 28.50 to 31.40: the full house laughs, warm and large; he does not move. 31.40 to 33.00: he holds the listening tilt, his face still.",
+   "dialogue": [
+    {
+     "speaker": "THE ACTOR",
+     "line": "You're late.",
+     "at": 27.5
+    }
+   ],
+   "sfx": "27.50 his line, close and plain. 28.50 to 31.40 a big warm laugh from the full house. Then the house settles.",
+   "state_out": "Head tilted, right ear to the empty half of the frame."
+  }
+ ],
+ "performance_arc": {
+  "THE ACTOR": "Careful, then shaken by a broken line of paint; tender over the photograph; unable to breathe; called; he finds the breath and goes on, and plays the moment to the space she left, straight-faced, while the house laughs."
+ },
+ "structural_logic": "The photograph and the final moment leave exactly the same space for her: the left half of the frame, his right ear offered to it.",
+ "physics_locks": [
+  "A real body: breathing moves the chest, shoulders and collar a little, never the whole frame.",
+  "Fingers have weight and grip; objects move only when a hand moves them.",
+  "Light obeys its sources and nothing else.",
+  "No morphing. Nothing passes through anything. Five fingers on each hand.",
+  "Paint stays where the brush puts it; the broken line stays broken."
+ ],
+ "audio_locks": [
+  "No background music.",
+  "Only the lines in the timeline are spoken, word for word, by the named voices; nothing else is said, sung or whispered except where the timeline says.",
+  "No added lines, no narrator, no sound without a source.",
+  "The laughter is the audience beyond the curtain, not him."
+ ],
+ "continuity_locks": {
+  "positive": [
+   "His face, hair, shirt and the ivory paint on his thumb identical in every shot.",
+   "The broken white stroke under his right eye after shot 03.",
+   "Warm flame light from screen left and below in every shot."
+  ],
+  "negative": [
+   "No look into the lens.",
+   "No text, captions, subtitles, letters, numbers, logos or watermarks anywhere.",
+   "No cuts except those in the timeline. No fades or dissolves. No camera movement.",
+   "No identity drift, wardrobe change or extra people beyond those named.",
+   "No extra hands or fingers.",
+   "No jump in the light. No glossy commercial look. No skin smoothing. No HDR.",
+   "No second actor on stage. Nobody in the empty left half of the last shot."
+  ]
+ },
+ "generation_priority_order": [
+  "1. His identity and wardrobe",
+  "2. The flame light from the stage side",
+  "3. The prompter's line and his line, word for word, and the laughter",
+  "4. The photograph reveal and the empty half of the last frame",
+  "5. Cuts at the stated seconds"
+ ],
+ "final_state": "An old actor on stage with his head tilted to an empty space, the house laughing."
+}

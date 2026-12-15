@@ -29,3 +29,19 @@ The author: "Then the end frame of this is what we'll use for the continuation o
 - **Settings:** Kling 4.5 Preview, 1080p, 21:9, 17 s, not a draft. Quoted 42.5, job `5f24e126-9b04-4680-864c-bf0a27ed2dac`.
 - `KW2_from_portrait.json` is the same take written to start on the portrait instead (16 s, no cut). Not sent.
 - **Choices that are mine:** the 1.5 s of faders before the cut, so the take can start on the author's end frame and still follow the script; the hum's pitch named as "near the A below middle C" (the screenplay's A3).
+
+## The three room takes, sent together 16:34 UTC
+
+The author: "Can you generate all of them simultaneously... I don't care anymore.....only cael is what we will use his face... Describe the architecture you made in prompt... So. We can. Finish this all in 10mins... Then you'll stitch everything together... Deadline is in 20mins for this project", then "Follow the screenplay".
+
+| Take | Prompt (sha256) | Start | Length | Quote | Job |
+| --- | --- | --- | --- | --- | --- |
+| Korvenia, shots 02 05 11 14 17 | `KO1_korvenia.json` (`8a03065e…`) | none: the Lover in words | 23 s | 57.5 | `c0ff4855-b7c6-49d9-865c-8dd62535810b` |
+| Solforiz, shots 03 06 07 12 15 18 21 | `SO1_solforiz.json` (`b65c5bf8…`) | none: the Actor in words | 33 s | 82.5 | `4faf9e9e-8d46-4c63-bad4-23decfb799bb` |
+| Aethelgard, shots 04 08 13 16 19 20 | `AE1_aethelgard.json` (`46ecd18c…`) | Cael's frame, job `4406e475` | 28 s | 70 | `11084041-9dd6-416a-abf7-2031772ddd79` |
+
+All Kling 4.5 Preview, 1080p, 21:9. 210 credits; the balance after them is about 4. Each prompt carries its room's architecture from the environment prompt the author approved ("Bro this are fire") and the screenplay's beats and lines word for word. To fit the balance at 1080p the windows were shortened: Korvenia 24 to 23 s, Solforiz 35 to 33 s (no anchor), Aethelgard 29 to 28 s; every film shot still fits inside its window.
+
+Take W2 came back at 16:35: 2176×928, 17.04 s, one cut at exactly 1.50; the faders, then his face; −21.9 LUFS.
+
+The cut is made by `tools/assemble.py` (each shot from its window, film order, 2,880 frames at 2520×1080) and finished by `tools/finish_film.sh` with the stand-in score from `tools/score_film.py` (no music service could be paid).

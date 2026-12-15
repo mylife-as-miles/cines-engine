@@ -1,0 +1,151 @@
+{
+ "title": "CROWNFALL: PRINCES WITHOUT KINGDOMS · KORVENIA · TAKE · THREE AGES OF ONE LAUGH (shots 02, 05, 11, 14, 17)",
+ "format": "5 shots with cuts. 23 seconds, 21:9, 24 fps. Photoreal live action. Begins on the First Frame. Opens mid-action. No title card.",
+ "scene_intent": "An old woman alone in her listening room plays a wax recording of her husband, three cylinders made across their life: young, middle-aged, old. Each time he teases her about her ring and laughs; each time she taps the ring on the brass horn to give him the beat. On the last cylinder, she stops the tap a hair short of the brass and hums the low note herself. The audience must feel a whole marriage in four taps of a ring.",
+ "global_locks": {
+  "identities": {
+   "THE LOVER": {
+    "name": "THE LOVER, alone, seated at the table, the brass horn in front of her at screen right.",
+    "face": "THE LOVER, about sixty-five. Deep brown skin, soft with age, fine lines across the forehead, deep laugh lines from the nose to the corners of the mouth, crow's feet. A long oval face with strong high cheekbones, a broad nose, full lips with fine vertical lines, dark brown eyes under heavy hooded lids, thin arched grey eyebrows, a small dark mole on the cheekbone at screen right.",
+    "hair_and_dress": "Many fine braids, black threaded all through with silver, swept up and coiled at the back of the head, one thin braid loose in front of the ear at screen left. A soft standing collar of finely pleated ivory linen over a dress of dark umber wool. One plain gold wedding band on her right ring finger with a small nick at the top of the band. No other jewellery.",
+    "wardrobe_override": "none"
+   }
+  },
+  "location": "KORVENIA: a private listening room high in a terraced city of ancient, machine-cut stone, during a total eclipse. A tall plain box of stone about twelve metres each way. One wall holds one enormous round window about nine metres across; through it the eclipse, a black disc ringed by a thin violet-white corona, hangs low in a dark violet-black sky above the stepped terraces of the city falling away in black silhouette, with a few pinpoint lamps far below. A low round table stands five metres in front of the window; on it a small brass horn phonograph with a wax cylinder, and a small oil lamp. One high-backed chair at the table with its back to the window: she sits in it. An old house of rank where nothing new has come in for forty years: warm, still, kept, a little worn. In the close shots the room is only warm darkness and a violet glow far behind her.",
+  "props_and_state": "A small brass horn phonograph: a little flared brass horn whose lip comes in from screen right just below her lips in the close-ups; a wax cylinder turning. A small oil lamp. The gold band on her right hand with its nick at twelve o'clock: the band never spins. Nothing carries letters or numbers."
+ },
+ "movie_color": {
+  "palette": "Warm darkness, deep brown #38211D, burnt copper #98583D, lamp gold #D79F58, ivory #E8D8BB, and one dim eclipse violet #625078 at the edges.",
+  "light": "Two sources and nothing else, the same in every shot. The small oil lamp on the table: a low warm gold flame from screen right and below, on her cheek, lips, hands and the brass. The eclipse behind her through the round window: a dim violet edge on her braids and shoulder, no brighter than moonlight. No daylight, no light from above, no other lamp. Most of every frame is warm darkness.",
+  "camera_package": "Large-format digital cinema camera printed to film, restrained anamorphic, primes of vintage character. Shallow focus, gentle softness, moderate microcontrast, smooth highlight roll-off, fine grain, unretouched skin. Every shot is locked on a tripod. Soft, dim, low in contrast: a frame from a cinema print, never crisp, never glossy. 85 mm for the close-ups, 100 mm for the inserts.",
+  "grammar": "She is kept in the left third of the 21:9 frame, the horn enters from the right. Close, still, private. Inserts on the ring and the brass begin just before the touch and end just after it."
+ },
+ "audio_design": "No background music. Immersive environmental sound design only. A still stone room at night: a very low air, the soft hiss of the oil flame, the needle on the wax cylinder: crackle and surface noise from the horn, which changes with each new cylinder (lighter on the young one, heavier and warmer on the old one). The man's voice comes only out of the brass horn: small, boxy, old-recording sound, never in the room. The gold ring tapping the brass lip: a tiny, bright, dry tick. Her breath and her hum are close and dry.",
+ "first_frame": "A close-up of THE LOVER in the left third of the 21:9 frame, three-quarter view toward screen right, looking down at the brass horn. The lip of the little brass horn comes in from screen right just below her lips; her right hand holds the gold band against the brass lip. Warm gold oil-lamp light on her cheek, lips and hand from below right; a thin violet edge on her braids from the eclipse behind. The rest of the frame is warm darkness with a faint violet glow far behind. The clip continues from this frame without a jump.",
+ "timeline": [
+  {
+   "seconds": [
+    0.0,
+    5.5
+   ],
+   "shot": "02",
+   "cam": "Locked close-up, 85 mm, the First Frame.",
+   "block": "Her face in the left third, the horn lip from screen right below her lips, her hand at the lip.",
+   "act": "0.00: she taps the gold band once against the brass lip: tick. 0.40 to 2.60: the young man's voice from the horn says the line. 2.70: he laughs, a young bright laugh. 2.70 to 4.50: she bites her own laugh back: her lips press together, the corners fight upward, her eyes shine and stay down on the horn. 4.50 to 5.50: still.",
+   "dialogue": [
+    {
+     "speaker": "YOUNG MAN (RECORDING, from the horn)",
+     "line": "That ring's louder than you are.",
+     "at": 0.4
+    }
+   ],
+   "sfx": "0.00 a bright tick of gold on brass. Needle crackle from the horn throughout, light and young. 2.70 his laugh from the horn.",
+   "state_out": "Lips pressed, eyes down on the horn."
+  },
+  {
+   "seconds": [
+    5.5,
+    9.75
+   ],
+   "shot": "05",
+   "cam": "Cut to a close-up, 85 mm, a little tighter on her face and the hand.",
+   "block": "As before; her thumb is on the band.",
+   "act": "5.50: the needle skips a seam: a small jump in the crackle, now heavier. 5.60: the same laugh from the horn, years deeper, a grown man's. 6.40 to 7.90: the man's voice says his line. 7.90 to 9.75: her thumb finds the nick at the top of the band and rests on it; her eyes close for a moment and open.",
+   "dialogue": [
+    {
+     "speaker": "MAN (RECORDING, from the horn)",
+     "line": "Still got that ring?",
+     "at": 6.4
+    }
+   ],
+   "sfx": "5.50 a skip in the needle. Heavier crackle. 5.60 a deeper laugh from the horn.",
+   "state_out": "Thumb on the nick, eyes open, down."
+  },
+  {
+   "seconds": [
+    9.75,
+    15.0
+   ],
+   "shot": "11",
+   "cam": "Cut to a close-up, 85 mm: her face, and the band poised on the brass lip.",
+   "block": "She holds the ring a finger's width above the lip, waiting.",
+   "act": "9.75: the final cylinder: the crackle is heavy and warm. 10.10: an old man's voice from the horn begins the line, falters after two words, breathes, and says it again whole by 13.20. 13.30 to 15.00: she lifts the ring, ready, her lips parting a little.",
+   "dialogue": [
+    {
+     "speaker": "OLD MAN (RECORDING, from the horn)",
+     "line": "Give us the... Give us the beat, love.",
+     "at": 10.1
+    }
+   ],
+   "sfx": "Heavy warm crackle. His old short breath between the two tries.",
+   "state_out": "Ring lifted above the lip, lips parted."
+  },
+  {
+   "seconds": [
+    15.0,
+    17.75
+   ],
+   "shot": "14",
+   "cam": "Cut to an insert, 100 mm: the brass lip and her hand with the gold band, the nick at the top.",
+   "block": "Hand and brass only.",
+   "act": "15.20 and 15.60: she taps the band twice on the brass lip: tick, tick. The band does not spin.",
+   "dialogue": [],
+   "sfx": "15.20 and 15.60 two bright dry ticks of gold on brass.",
+   "state_out": "Ring resting just above the lip."
+  },
+  {
+   "seconds": [
+    17.75,
+    23.0
+   ],
+   "shot": "17",
+   "cam": "Cut back to the close-up, 85 mm.",
+   "block": "Her face, the horn lip, her hand with the ring above it.",
+   "act": "17.75 to 20.00: from the horn the old voice hums three notes, and she mouths them with him, silently. 20.00: the needle runs off into hiss. 20.10: she brings the ring down for the fourth beat and stops it a hair short of the brass: no tick. 20.40 to 22.60: with closed lips she hums one low steady note herself, the A below middle C, into the silence; her eyes stay on the horn. 22.60 to 23.00: still.",
+   "dialogue": [],
+   "sfx": "17.75 three hummed notes from the horn, old and small. 20.00 the needle runs off: soft hiss. 20.40 her own low hum, close, live and warm, not from the horn.",
+   "state_out": "Ring held a hair above the brass, lips closed, humming."
+  }
+ ],
+ "performance_arc": {
+  "THE LOVER": "Fond and private at first, biting back a laugh she has bitten back for fifty years; then the thumb on the nick, remembering; then readiness; and at the end she gives the beat with her own voice instead of the ring."
+ },
+ "structural_logic": "Three recordings, three ages of one laugh, one ring. The fourth beat she has always tapped, she finally sings.",
+ "physics_locks": [
+  "A real body: breathing moves the chest, shoulders and collar a little, never the whole frame.",
+  "Fingers have weight and grip; objects move only when a hand moves them.",
+  "Light obeys its sources and nothing else.",
+  "No morphing. Nothing passes through anything. Five fingers on each hand.",
+  "The band never spins on her finger; the nick stays at the top."
+ ],
+ "audio_locks": [
+  "No background music.",
+  "Only the lines in the timeline are spoken, word for word, by the named voices; nothing else is said, sung or whispered except where the timeline says.",
+  "No added lines, no narrator, no sound without a source.",
+  "The man is heard only through the brass horn, as an old recording; she never speaks a word."
+ ],
+ "continuity_locks": {
+  "positive": [
+   "Her face, braids, collar and the gold band with its nick identical in every shot.",
+   "Oil-lamp gold from screen right and below, violet eclipse edge from behind, in every shot.",
+   "The horn lip always enters from screen right."
+  ],
+  "negative": [
+   "No look into the lens.",
+   "No text, captions, subtitles, letters, numbers, logos or watermarks anywhere.",
+   "No cuts except those in the timeline. No fades or dissolves. No camera movement.",
+   "No identity drift, wardrobe change or extra people beyond those named.",
+   "No extra hands or fingers.",
+   "No jump in the light. No glossy commercial look. No skin smoothing. No HDR.",
+   "No tears running. No open-mouthed singing."
+  ]
+ },
+ "generation_priority_order": [
+  "1. Her identity and wardrobe",
+  "2. The lamp and eclipse light",
+  "3. The lines from the horn, word for word, and the ticks of the ring",
+  "4. Her performance: the bitten laugh, the thumb on the nick, the hum",
+  "5. Cuts at the stated seconds"
+ ],
+ "final_state": "An old woman humming the beat into a silent brass horn, the ring held a hair above it."
+}

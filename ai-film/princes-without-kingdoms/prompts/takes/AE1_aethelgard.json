@@ -1,0 +1,170 @@
+{
+ "title": "CROWNFALL: PRINCES WITHOUT KINGDOMS · AETHELGARD · TAKE · HE OPENS THE HAND THAT SHAKES (shots 04, 08, 13, 16, 19, 20)",
+ "format": "6 shots with cuts. 28 seconds, 21:9, 24 fps. Photoreal live action. Begins on the First Frame. Opens mid-action. No title card.",
+ "scene_intent": "A conqueror alone in his hall at dusk while a thousand voices outside chant his name. His bandaged hand shakes against a crown he will not wear. The families of the men who died for him are at the door. He turns from his own reflection, opens his shaking hand and lets them in, and the first voice he hears is a mother saying her son's name. The audience must feel a king choose to face what his victories cost.",
+ "global_locks": {
+  "identities": {
+   "CAEL": {
+    "name": "CAEL, alone, seated in the stone chair; the door is at screen left.",
+    "face": "CAEL, a king of about forty-five, exactly as in the First Frame: broad and heavy, weathered sun-bronzed skin, a small old scar across the bridge of the nose, short dark hair greying at the temples and damp, a short dark beard with grey in it, deep-set grey eyes under a heavy brow, real unretouched skin. Bare head.",
+    "hair_and_dress": "Exactly as in the First Frame: a shell of matte black stone with a high collar and smooth rounded shoulder shells, and a dark red mantle at the shoulders. Used linen wraps his right wrist and the heel of his right palm; all fingers are free.",
+    "wardrobe_override": "none"
+   }
+  },
+  "location": "AETHELGARD: the audience chamber, a vast hall cut straight into black mountain rock, futuristic and ancient. At the far end one tall narrow slot forty metres high is open to the cold dusk sky, with a tall bronze door at its foot, at screen left. Down the hall stand rows of tall smoked-glass fins. Near the camera: a rough stone table with the crown on a fold of blue wool, a plain stone chair where he sits, and one tall sheet of smoked glass within arm's reach of the chair, at screen right, which carries his reflection. Beyond the door, outside, a crowd of a thousand chants his name. In the close shots the hall is felt as cold depth and darkness, never toured.",
+  "props_and_state": "The crown: a plain dark band, unworn, on a fold of blue wool on the stone table. The tall smoked glass beside him at screen right with his reflection a little higher than his real eye. The bronze door shut until shot 20. Nothing carries letters or numbers."
+ },
+ "movie_color": {
+  "palette": "Near-black slate #171A1C, cold steel blue-grey #37464F, stone grey #707D80, dull bronze in his skin #91734F, bone #C9C2AD in the highlights. The red of the mantle is almost black.",
+  "light": "One source only: the cold blue-grey dusk from the far slot at screen left, weak and soft after the length of the hall, skimming the side of his face, the stone shell, the crown and the linen. Everything else is deep slate shadow. No fire, no torch, no warm light, no light from above or from the camera.",
+  "camera_package": "Large-format digital cinema camera printed to film, restrained anamorphic, primes of vintage character. Shallow focus, gentle softness, moderate microcontrast, smooth highlight roll-off, fine grain, unretouched skin. Every shot is locked on a tripod. Soft, dim, low in contrast: a frame from a cinema print, never crisp, never glossy. 65 mm for the close-ups, 100 mm for the inserts. Underexposed by about one stop.",
+  "grammar": "A face divided by a pane of glass; a powerful man seen close and small in a dark place. Inserts on the wrapped hand and the crown begin just before the action and end just after it."
+ },
+ "audio_design": "No background music. Immersive environmental sound design only. A vast cold stone hall: deep low air, a long dark echo. Beyond the shut door, far and muffled, a crowd of a thousand chanting his name, CAEL, CAEL, in a slow steady rhythm. Close and dry: his breath, the creak of the stone shell, the metal rim of the crown chattering against the stone under his shaking nails. Three heavy knocks on the bronze door, near and loud enough to cut through the chant. The attendant's voice from off screen left, by the door. A great hinge. A woman's level voice from the doorway.",
+ "first_frame": "A close-up of CAEL, three-quarter view toward screen left, his face large and left of centre, the top of the frame cutting his hair; the bottom cutting across the black stone collar and the dark red mantle at the shoulder. At screen right, very near the lens, the upright edge of a sheet of smoked glass holding a dim reflection of his face. At the far left edge, a small soft streak of cold dusk light; behind him dark rock out of focus. Cold soft light skims the side of his face toward screen left; the rest falls into shadow. His eyes are lowered toward screen left; lips closed. The clip continues from this frame without a jump.",
+ "timeline": [
+  {
+   "seconds": [
+    0.0,
+    6.75
+   ],
+   "shot": "04",
+   "cam": "Locked close-up, 65 mm, the First Frame.",
+   "block": "His face left of centre, the smoked glass and his reflection at screen right.",
+   "act": "0.00 to 2.50: the crowd beyond the door takes up his name; he is still; the reflected eye in the glass sits a little higher than his real eye. 2.50 to 4.50: his gaze drops toward the floor at screen left. 4.50 to 6.75: he draws a slow breath and holds it.",
+   "dialogue": [
+    {
+     "speaker": "THE CROWD (O.S., far beyond the door)",
+     "line": "Cael... Cael... Cael...",
+     "at": 0.0
+    }
+   ],
+   "sfx": "The far muffled chant throughout. 4.50 a slow intake of breath.",
+   "state_out": "Gaze down, breath held."
+  },
+  {
+   "seconds": [
+    6.75,
+    12.0
+   ],
+   "shot": "08",
+   "cam": "Cut to a tight insert, 100 mm: his right hand with the linen-wrapped wrist on the rim of the dark crown, on blue wool, on the stone table.",
+   "block": "Hand and crown only; the edge of the linen in frame.",
+   "act": "6.75 to 9.00: the fingers of his bandaged right hand shake against the rim of the unworn crown. 9.00: he presses harder; the rim chatters against the stone under his nails. 10.20 to 12.00: he lets out the held breath, heard, not seen.",
+   "dialogue": [],
+   "sfx": "The crown's rim chattering on stone, close. 10.20 a long breath out. The chant far behind.",
+   "state_out": "Hand pressing the shaking rim."
+  },
+  {
+   "seconds": [
+    12.0,
+    17.25
+   ],
+   "shot": "13",
+   "cam": "Cut to a close-up, 65 mm, as shot 04.",
+   "block": "His face, the glass at screen right.",
+   "act": "12.20, 12.70 and 13.20: three heavy knocks on the bronze door, near enough to cut through the chant. 13.60: the attendant's voice from off screen left says the line. 14.00 to 17.25: only his eyes move, to screen left, toward the door; his head does not move. The rattle of the crown goes on below frame.",
+   "dialogue": [
+    {
+     "speaker": "ATTENDANT (O.S., from screen left, at the door)",
+     "line": "The families of the fallen, sire.",
+     "at": 13.6
+    }
+   ],
+   "sfx": "Three heavy knocks. The attendant's level voice. The crown still rattling below frame.",
+   "state_out": "Eyes to screen left, head still."
+  },
+  {
+   "seconds": [
+    17.25,
+    18.75
+   ],
+   "shot": "16",
+   "cam": "Cut to the insert, 100 mm: hand and crown.",
+   "block": "As shot 08.",
+   "act": "17.40: he lifts his hand off the crown; the rattle cuts dead. The crown is still.",
+   "dialogue": [],
+   "sfx": "17.40 silence where the rattle was; only the far chant.",
+   "state_out": "The crown alone on the blue wool."
+  },
+  {
+   "seconds": [
+    18.75,
+    21.5
+   ],
+   "shot": "19",
+   "cam": "Cut to the close-up, 65 mm.",
+   "block": "His face and the glass at screen right.",
+   "act": "18.75 to 21.50: his head follows his eyes and turns to screen left, toward the door; as it turns, his reflection in the glass slips out of the frame. The chant recedes.",
+   "dialogue": [],
+   "sfx": "The chant fading. The creak of the stone shell as he turns.",
+   "state_out": "Facing screen left, no reflection in frame."
+  },
+  {
+   "seconds": [
+    21.5,
+    28.0
+   ],
+   "shot": "20",
+   "cam": "Cut to a chest-up shot, 65 mm, from his right: his face toward screen left and his right hand held out in front of his chest.",
+   "block": "His bandaged right hand lifts, palm up, still trembling in the two smallest fingers.",
+   "act": "21.50 to 22.80: his shaking hand opens, palm up. 23.00: he says his line softly, so the attendant must listen. 24.00 to 25.20: a great hinge turns: the door opens off screen left; cold light grows a little on his face. 25.40: the chant has given way to one woman's level voice from the doorway, who says her line. 26.80 to 28.00: he holds still and takes it, the palm still open and trembling.",
+   "dialogue": [
+    {
+     "speaker": "CAEL",
+     "line": "Let them in.",
+     "at": 23.0
+    },
+    {
+     "speaker": "MOTHER (O.S., from the doorway at screen left)",
+     "line": "His name was Eren.",
+     "at": 25.4
+    }
+   ],
+   "sfx": "23.00 his voice, low and close. 24.00 a long deep hinge. 25.40 the mother's level voice, some distance off, in the echo of the hall.",
+   "state_out": "Palm open and trembling, facing the door."
+  }
+ ],
+ "performance_arc": {
+  "CAEL": "He tries to stop the noise before anyone hears it; he hears who is waiting; he lifts his hand and the crown falls quiet though the hand still shakes; he turns from his own reflection, opens the hand and lets them in, and takes the first name full in the face."
+ },
+ "structural_logic": "The reflected eye that sits higher than his own is the king the crowd chants for; he turns away from it to face the families. The hand that shook on the crown opens to them.",
+ "physics_locks": [
+  "A real body: breathing moves the chest, shoulders and collar a little, never the whole frame.",
+  "Fingers have weight and grip; objects move only when a hand moves them.",
+  "Light obeys its sources and nothing else.",
+  "No morphing. Nothing passes through anything. Five fingers on each hand.",
+  "The crown rattles only while his hand presses it, and stops dead when he lifts the hand.",
+  "The reflection obeys the glass: it moves when he moves and leaves the frame when he turns away."
+ ],
+ "audio_locks": [
+  "No background music.",
+  "Only the lines in the timeline are spoken, word for word, by the named voices; nothing else is said, sung or whispered except where the timeline says.",
+  "No added lines, no narrator, no sound without a source.",
+  "The chant is far and muffled behind a shut door until the door opens."
+ ],
+ "continuity_locks": {
+  "positive": [
+   "His face, damp hair, beard, the stone shell and the dark red mantle exactly as in the First Frame in every shot.",
+   "The linen-wrapped right wrist in every insert, all fingers free.",
+   "Cold dusk from screen left in every shot. The door is at screen left."
+  ],
+  "negative": [
+   "No look into the lens.",
+   "No text, captions, subtitles, letters, numbers, logos or watermarks anywhere.",
+   "No cuts except those in the timeline. No fades or dissolves. No camera movement.",
+   "No identity drift, wardrobe change or extra people beyond those named.",
+   "No extra hands or fingers.",
+   "No jump in the light. No glossy commercial look. No skin smoothing. No HDR.",
+   "He never puts the crown on. No weapons. No crowd in frame."
+  ]
+ },
+ "generation_priority_order": [
+  "1. His identity and wardrobe exactly as in the First Frame",
+  "2. The one cold light from screen left",
+  "3. The lines, word for word, the knocks and the chant",
+  "4. The shaking hand and the crown, the turn from the reflection",
+  "5. Cuts at the stated seconds"
+ ],
+ "final_state": "A king facing the door with his shaking hand open, hearing a dead son's name."
+}
