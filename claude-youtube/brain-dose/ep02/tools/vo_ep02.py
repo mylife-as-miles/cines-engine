@@ -1057,6 +1057,10 @@ AUD_LOW = 1000.0                  # ... against the band under 1 kHz (voicing), 
 AUD_SOUND_DB = 45.0               # a frame is sound if broadband or the high band is above (its line's loud level, the 95th
 #                                   percentile of its frames) - 45 dB: the line's own threshold, as the cuts' (BREAK_SOUND_DB)
 AUD_BRIDGE_ON, AUD_BRIDGE_OFF = 0.015, 0.030   # quiet shorter than this does not end an onset / a decay
+AUD_MEDIAN = 0.025                # the envelopes the walks follow are median-filtered over this (a click is not a word)
+AUD_WEAK_DB = 25.0                # a frame this far under the word's own peak nearby (the first or last 50 ms of the
+AUD_WEAK_ON, AUD_WEAK_OFF = 0.030, 0.060   # word as aligned) is weak: at most this much of it, running, before an
+#                                   onset (unless it is frication) or after an end (a decay's last, not a breath)
 AUD_REACH = 0.30                  # an onset is looked for at most this far before t0, an end this far after t1
 AUD_CLOSURE, AUD_RELEASE = 0.20, 0.15   # after a stop-final word: a release is sound starting within 0.20 s of the decay's
 #                                         end (the closure) and lasting at most 0.15 s, with quiet after it
@@ -1077,32 +1081,37 @@ def _aud_frames(x):
 
 
 def audible(y, words, recs):
-    """'on' and 'off' for every word (seconds, 5 ms resolution), measured on the track. Per line: its loud level is the
-    95th percentile of its frames that are not digital silence, broadband and high band each; a frame is sound if
-    either is within AUD_SOUND_DB of it. 'on': from t0 back over sound (quiet shorter than AUD_BRIDGE_ON bridged), no
-    further than the previous word's t1 and AUD_REACH; if t0 is itself in quiet, forward to the first sound. Inside a
-    phrase (the previous word runs into t0), back over frication (AUD_FRIC_DB) instead, no further than AUD_REACH or
-    the middle of the previous word: the previous word's own sound ends there. 'off': from t1 on over sound (quiet
-    shorter than AUD_BRIDGE_OFF bridged); after a word that ends in a stop (STOP_END) also over the closure to its
-    release (AUD_CLOSURE, AUD_RELEASE); back to the last sound if t1 is in quiet; never past the next word's 'on' nor
-    AUD_REACH. Returns the words with 'on' and 'off' added (t0, t1 untouched)."""
-    hop = AUD_HOP; by = {}
+    """'on' and 'off' for every word (seconds, 5 ms resolution), measured on the track; t0 and t1 are not touched.
+    Per line: its loud level is the 95th percentile of its frames that are not digital silence, broadband and high band
+    each; a frame is sound if either is within AUD_SOUND_DB of it, on envelopes median-filtered over AUD_MEDIAN (so a
+    click cannot carry a walk; the release search alone uses the unfiltered ones). A frame more than AUD_WEAK_DB under
+    the word's own nearby peak is weak: a breath, room noise, the last of a decay.
+    'on' after a pause: from t0 back over sound (quiet under AUD_BRIDGE_ON bridged), at most AUD_WEAK_ON of weak frames
+    running that are not frication, no earlier than the previous word's t1 nor AUD_REACH before t0; if t0 is in quiet,
+    forward to the first sound. 'on' inside a phrase (the previous word runs into t0): back over frication
+    (AUD_FRIC_DB), no further than AUD_REACH or the middle of the previous word.
+    'off': from t1 on over sound (quiet under AUD_BRIDGE_OFF bridged), at most AUD_WEAK_OFF of weak frames running;
+    after a word spelt with a final stop (STOP_END), over the closure (up to AUD_CLOSURE) to a release of at most
+    AUD_RELEASE; back to the last sound if t1 is in quiet; never past the next word's 'on' nor AUD_REACH after t1."""
+    from scipy.signal import medfilt
+    hop = AUD_HOP; by = {}; md = int(round(AUD_MEDIAN / hop)) | 1
     for w in words: by.setdefault(w['line'], []).append(w)
     out = []
     for rec in recs:
         ws = by[rec['id']]; r0 = max(0.0, rec['file_t0'] - AUD_REACH - 0.05); r1 = min(len(y) / SR, rec['file_t1'] + AUD_REACH + 0.05)
         B, H, Lo = _aud_frames(y[int(r0 * SR):int(r1 * SR)])
+        Bm, Hm = medfilt(B, md), medfilt(H, md)
         live = B > -150
         thrB = np.percentile(B[live], 95) - AUD_SOUND_DB; loudH = np.percentile(H[live], 95); thrH = loudH - AUD_SOUND_DB
-        snd = (B > thrB) | (H > thrH); fric = (H > loudH - AUD_FRIC_DB) & (H >= Lo)
+        snd = (Bm > thrB) | (Hm > thrH); raw = (B > thrB) | (H > thrH)
+        fric = (Hm > loudH - AUD_FRIC_DB) & (H >= Lo)
         fr = lambda t: int(round((t - r0) / hop))             # noqa: E731
         tm = lambda k: round(r0 + k * hop, 3)                 # noqa: E731
         n = len(snd); ons = []
         for j, w in enumerate(ws):                            # onsets first: an end never runs past the next onset
-            k0 = fr(w['t0']); prev_t1 = ws[j - 1]['t1'] if j else w['t0'] - AUD_REACH
+            k0 = min(fr(w['t0']), n - 1); prev_t1 = ws[j - 1]['t1'] if j else w['t0'] - AUD_REACH
             if w.get('spoken') is False:                      # a word in the script the take does not say: no sound of its own
                 ons.append(k0); continue
-            lo = max(fr(prev_t1), fr(w['t0'] - AUD_REACH), 0)
             joined = j and w['t0'] - prev_t1 < 0.0125 and snd[max(0, k0 - 2):k0].all()
             if joined:                                        # inside a phrase: frication running into t0
                 lo = max(fr(w['t0'] - AUD_REACH), fr((ws[j - 1]['t0'] + prev_t1) / 2))
@@ -1116,40 +1125,51 @@ def audible(y, words, recs):
                     k = min(k, k0)
                 ons.append(k)
                 continue
-            if snd[min(k0, n - 1)]:
-                k = k0; q = 0
-                while k - 1 >= lo and (snd[k - 1] or (q + 1) * hop < AUD_BRIDGE_ON):
-                    k -= 1; q = 0 if snd[k] else q + 1
-                while not snd[k]: k += 1
+            lo = max(fr(prev_t1), fr(w['t0'] - AUD_REACH), 0)
+            if snd[k0] or fric[k0]:
+                pk = float(np.max(Bm[k0:k0 + 10])); k = k0; q = weak = 0
+                while k - 1 >= lo:
+                    f = k - 1
+                    q = 0 if (snd[f] or fric[f]) else q + 1
+                    if q * hop >= AUD_BRIDGE_ON: break
+                    weak = 0 if (Bm[f] > pk - AUD_WEAK_DB or fric[f]) else weak + 1
+                    if weak * hop > AUD_WEAK_ON: break
+                    k = f
+                while k < k0 and not (snd[k] or fric[k]): k += 1
             else:
                 k = k0
-                while k < min(fr(w['t1']), n - 1) and not snd[k]: k += 1
+                while k < min(fr(w['t1']), n - 1) and not (snd[k] or fric[k]): k += 1
             ons.append(k)
         for j, w in enumerate(ws):
             if w.get('spoken') is False:
                 out.append(dict(w, on=w['t0'], off=w['t0'])); continue
             k1 = min(fr(w['t1']), n - 1); hi = min(fr(w['t1'] + AUD_REACH), n - 1)
-            if j + 1 < len(ws): hi = min(hi, ons[j + 1])
+            if j + 1 < len(ws): hi = min(hi, ons[j + 1] - 1)
             else:
                 nxt = next((x for x in words if x['t0'] > w['t1']), None)
                 if nxt is not None: hi = min(hi, fr(nxt['t0']) - 1)
             if snd[k1] or (k1 > 0 and snd[k1 - 1]):
-                k = k1; q = 0
-                while k + 1 <= hi and (snd[k + 1] or (q + 1) * hop < AUD_BRIDGE_OFF):
-                    k += 1; q = 0 if snd[k] else q + 1
-                while k > 0 and not snd[k]: k -= 1
+                pe = float(np.max(Bm[max(ons[j], k1 - 10):k1 + 1])); k = k1; q = weak = 0
+                while k + 1 <= hi:
+                    f = k + 1
+                    q = 0 if snd[f] else q + 1
+                    if q * hop >= AUD_BRIDGE_OFF: break
+                    weak = 0 if Bm[f] > pe - AUD_WEAK_DB else weak + 1
+                    if weak * hop > AUD_WEAK_OFF: break
+                    k = f
+                while k > ons[j] and not snd[k]: k -= 1
             else:
                 k = k1
                 while k > ons[j] and not snd[k]: k -= 1
             end = k
             if STOP_END.search(re.sub(r"[^a-z]", '', w['w'].lower())):   # the closure, then the release
                 g = end + 1
-                while g <= hi and not snd[g] and (g - end) * hop <= AUD_CLOSURE: g += 1
-                if g <= hi and snd[g] and (g - end) * hop <= AUD_CLOSURE:
+                while g <= hi and not raw[g] and (g - end) * hop <= AUD_CLOSURE: g += 1
+                if g <= hi and raw[g] and (g - end) * hop <= AUD_CLOSURE and g - end >= 2:
                     e2 = g; q = 0
-                    while e2 + 1 <= hi and (snd[e2 + 1] or (q + 1) * hop < AUD_BRIDGE_OFF) and (e2 - g) * hop < AUD_RELEASE + 0.05:
-                        e2 += 1; q = 0 if snd[e2] else q + 1
-                    while not snd[e2]: e2 -= 1
+                    while e2 + 1 <= hi and q * hop < AUD_BRIDGE_OFF and (e2 - g) * hop <= AUD_RELEASE:
+                        e2 += 1; q = 0 if raw[e2] else q + 1
+                    while not raw[e2]: e2 -= 1
                     if (e2 - g + 1) * hop <= AUD_RELEASE:
                         end = e2
             on_t, off_t = tm(ons[j]) - hop / 2, tm(max(end, ons[j])) + hop / 2
