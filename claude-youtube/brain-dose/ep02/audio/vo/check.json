@@ -572,6 +572,1040 @@
      "name_notes": []
     }
    ]
+  },
+  "N12a": {
+   "row": 12,
+   "kind": "explain",
+   "text": "Alfred Adler was interested in the goals our behaviour serves. That way of thinking is called teleology.",
+   "style": "clear, matter-of-fact, naming it, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N12a_t1.wav",
+     "style": "clear, matter-of-fact, naming it, low and even",
+     "ends": ".",
+     "seconds": 6.33,
+     "speech_s": 6.33,
+     "wpm_read": 161.1,
+     "f0_median": 84.9,
+     "f0_p90_p10": 1.29,
+     "f0_sentences": [
+      86.1,
+      80.1
+     ],
+     "end_st": -0.2,
+     "peak": 0.877,
+     "rate_wps": 3.09,
+     "timbre_dist": 3.05,
+     "wpm": 167.2,
+     "edit_s": 6.1,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N12a_t2.wav",
+     "style": "clear, matter-of-fact, naming it, low and even",
+     "ends": ".",
+     "seconds": 6.78,
+     "speech_s": 6.78,
+     "wpm_read": 150.4,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.46,
+     "f0_sentences": [
+      90.4,
+      83.9
+     ],
+     "end_st": null,
+     "peak": 0.876,
+     "rate_wps": 2.83,
+     "timbre_dist": 2.29,
+     "wpm": 159.1,
+     "edit_s": 6.41,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N12a_t3.wav",
+     "style": "clear, matter-of-fact, naming it, low and even",
+     "ends": ".",
+     "seconds": 6.47,
+     "speech_s": 6.47,
+     "wpm_read": 157.7,
+     "f0_median": 84.9,
+     "f0_p90_p10": 1.2,
+     "f0_sentences": [
+      84.4,
+      85.3
+     ],
+     "end_st": -0.2,
+     "peak": 0.85,
+     "rate_wps": 3.04,
+     "timbre_dist": 2.85,
+     "wpm": 160.4,
+     "edit_s": 6.36,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N13": {
+   "row": 13,
+   "kind": "story",
+   "text": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note. Out loud. Wherever you are.",
+   "style": "calm, warm, perfectly sincere, inviting, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N13_t1.wav",
+     "style": "calm, warm, perfectly sincere, inviting, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 9.68,
+     "speech_s": 9.45,
+     "wpm_read": 184.1,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.86,
+     "f0_sentences": [
+      97.5,
+      108.2,
+      null,
+      111.3
+     ],
+     "end_st": -2.5,
+     "peak": 0.835,
+     "rate_wps": 4.03,
+     "timbre_dist": 2.27,
+     "wpm": 197.7,
+     "edit_s": 8.8,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch high 104.5 Hz",
+      "pace fast 197.7 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N13_t2.wav",
+     "style": "calm, warm, perfectly sincere, inviting, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 8.96,
+     "speech_s": 8.95,
+     "wpm_read": 194.4,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.88,
+     "f0_sentences": [
+      99.7,
+      104.8,
+      null,
+      110.7
+     ],
+     "end_st": -1.0,
+     "peak": 0.827,
+     "rate_wps": 4.15,
+     "timbre_dist": 2.09,
+     "wpm": 196.8,
+     "edit_s": 8.84,
+     "breaks_moved_s": 0.05,
+     "flags": [
+      "pitch high 104.5 Hz",
+      "pace fast 196.8 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N13_t3.wav",
+     "style": "calm, warm, perfectly sincere, inviting, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 9.95,
+     "speech_s": 9.95,
+     "wpm_read": 174.9,
+     "f0_median": 105.1,
+     "f0_p90_p10": 1.89,
+     "f0_sentences": [
+      93.1,
+      111.6,
+      null,
+      100.9
+     ],
+     "end_st": -2.7,
+     "peak": 0.833,
+     "rate_wps": 4.14,
+     "timbre_dist": 1.88,
+     "wpm": 190.6,
+     "edit_s": 9.13,
+     "breaks_moved_s": 0.16,
+     "flags": [
+      "pitch high 105.1 Hz",
+      "pace fast 190.6 wpm"
+     ],
+     "name_notes": []
+    }
+   ]
+  },
+  "N18": {
+   "row": 18,
+   "kind": "story",
+   "text": "You do. No shock. Did the button save you? Or was the shock never coming?",
+   "style": "calm, dry: two flat statements, then two quiet questions, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N18_t1.wav",
+     "style": "calm, dry: two flat statements, then two quiet questions, low and even",
+     "ends": "?",
+     "seconds": 6.46,
+     "speech_s": 6.45,
+     "wpm_read": 139.5,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.82,
+     "f0_sentences": [
+      100.0,
+      92.0,
+      85.8,
+      82.4
+     ],
+     "end_st": null,
+     "peak": 0.861,
+     "rate_wps": 3.83,
+     "timbre_dist": 3.45,
+     "wpm": 161.6,
+     "edit_s": 5.57,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N18_t2.wav",
+     "style": "calm, dry: two flat statements, then two quiet questions, low and even",
+     "ends": "?",
+     "seconds": 7.28,
+     "speech_s": 7.25,
+     "wpm_read": 124.1,
+     "f0_median": 86.1,
+     "f0_p90_p10": 1.82,
+     "f0_sentences": [
+      89.9,
+      86.3,
+      90.9,
+      80.6
+     ],
+     "end_st": -0.3,
+     "peak": 0.841,
+     "rate_wps": 3.14,
+     "timbre_dist": 2.79,
+     "wpm": 151.3,
+     "edit_s": 5.95,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N18_t3.wav",
+     "style": "calm, dry: two flat statements, then two quiet questions, low and even",
+     "ends": "?",
+     "seconds": 6.47,
+     "speech_s": 6.47,
+     "wpm_read": 139.1,
+     "f0_median": 115.6,
+     "f0_p90_p10": 1.8,
+     "f0_sentences": [
+      105.1,
+      null,
+      151.2,
+      94.2
+     ],
+     "end_st": null,
+     "peak": 0.849,
+     "rate_wps": 3.83,
+     "timbre_dist": 2.12,
+     "wpm": 159.9,
+     "edit_s": 5.63,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch high 115.6 Hz"
+     ],
+     "name_notes": []
+    }
+   ]
+  },
+  "N19": {
+   "row": 19,
+   "kind": "explain",
+   "text": "Peter Lovibond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in two thousand and nine. First, people learned which coloured squares predicted a shock.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N19_t1.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez",
+     "ends": ".",
+     "seconds": 14.31,
+     "speech_s": 14.3,
+     "wpm_read": 117.5,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.65,
+     "f0_sentences": [
+      100.6,
+      102.1
+     ],
+     "end_st": -3.6,
+     "peak": 0.869,
+     "rate_wps": 2.37,
+     "timbre_dist": 2.42,
+     "wpm": 127.2,
+     "edit_s": 13.21,
+     "breaks_moved_s": 0.0,
+     "spelled": "PETER LOVE BOND CHRISTOPHER MITCHELL AARON MANARD ALICEAN BRADY AND ROSS MENZI'S TESTED THAT QUESTION IN TWO THOUSAND A NINE FIRST PEOPLE LEARNED WHICH COLOURED SQUARES PREDICTED A SHOCK",
+     "flags": [
+      "'two thousand and nine' not heard in the take's own spelling"
+     ],
+     "name_notes": [],
+     "names": {
+      "Lovibond": "l ʌ v b ɑː n d",
+      "Minard": "m ə n ɑːɹ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ʌ v b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl ɛ ɹ ə n m ə n ɑːɹ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ ʃ tʃ ə n ɪ n t uː θ aʊ z ə n d æ n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w eɪ z p ɹ ᵻ d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 5.5,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 0.157,
+     "heard": "Peter Lovebond, Christopher Mitchell, Aaron Menard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 1,
+     "ops": [
+      "minard->menard"
+     ],
+     "pick_score": -9.843
+    },
+    {
+     "file": "audio/vo/takes/N19_t2.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez",
+     "ends": ".",
+     "seconds": 13.12,
+     "speech_s": 13.12,
+     "wpm_read": 128.0,
+     "f0_median": 95.8,
+     "f0_p90_p10": 1.65,
+     "f0_sentences": [
+      91.5,
+      103.9
+     ],
+     "end_st": 0.0,
+     "peak": 0.938,
+     "rate_wps": 2.61,
+     "timbre_dist": 1.94,
+     "wpm": 136.4,
+     "edit_s": 12.32,
+     "breaks_moved_s": 0.0,
+     "spelled": "PETER LOVABONDE CHRISTOPHER MITCHELL ARON MINNARD ALICE AN BRADY AND ROSS MENZIE'S TESTED THAT QUESTION IN TWO THOUSAND NINE FIRST PEOPLE LEARNED WHICH COLOURED SQUARES PREDICTED A SHOCK",
+     "flags": [
+      "'two thousand and nine' not heard in the take's own spelling"
+     ],
+     "name_notes": [],
+     "names": {
+      "Lovibond": "l ʌ v ə b ɑː n d",
+      "Minard": "m ɪ n ɚ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ʌ v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl ɛ ɹ ə n m ɪ n ɚ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ s tʃ ə n ɪ n t uː θ aʊ z ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w ɛ z p ɹ ᵻ d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 5.69,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": 1.267,
+     "heard": "Peter Lovabond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.267
+    },
+    {
+     "file": "audio/vo/takes/N19_t3.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 13.55,
+     "speech_s": 13.53,
+     "wpm_read": 124.2,
+     "f0_median": 110.0,
+     "f0_p90_p10": 1.54,
+     "f0_sentences": [
+      107.5,
+      123.5
+     ],
+     "end_st": -0.2,
+     "peak": 0.872,
+     "rate_wps": 2.44,
+     "timbre_dist": 2.55,
+     "wpm": 130.3,
+     "edit_s": 12.89,
+     "breaks_moved_s": 0.0,
+     "spelled": "PETER LEVEBOND CHRISTOPHER MITCHELL ARON MAYNARD ALICE AN BRADY AND ROSS MENZIE'S TESTED THAT QUESTION IN TWO THOUSAND NINE FIRST PEOPLE LEARNED WHICH COLOURED SQUARES PREDICTED A SHOCK",
+     "flags": [
+      "pitch high 110.0 Hz",
+      "'two thousand and nine' not heard in the take's own spelling"
+     ],
+     "name_notes": [],
+     "names": {
+      "Lovibond": "l ʌ v ə b ɑː n d",
+      "Minard": "m eɪ n ɑːɹ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ʌ v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl ɛ ɹ ə n m eɪ n ɑːɹ d æ l ɪ s ə n b ɹ eɪ d i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ ʃ tʃ ə n ɪ n t uː θ aʊ z ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w eɪ z p ɹ ᵻ d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 5.58,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.9)",
+     "pre_score": -4.272,
+     "heard": "Peter Loveband, Christopher Mitchell, Aaron Maynard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 2,
+     "ops": [
+      "lovibond->loveband",
+      "minard->maynard"
+     ],
+     "pick_score": -24.272
+    }
+   ],
+   "pick": 2,
+   "scored_pick": 2,
+   "retake": true,
+   "why": "'two thousand and nine' not heard in the take's own spelling"
+  },
+  "N20": {
+   "row": 20,
+   "kind": "explain",
+   "text": "Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N20_t1.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 10.15,
+     "speech_s": 10.15,
+     "wpm_read": 124.1,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.52,
+     "f0_sentences": [
+      93.3,
+      87.3,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.837,
+     "rate_wps": 2.41,
+     "timbre_dist": 2.08,
+     "wpm": 131.7,
+     "edit_s": 9.57,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N20_t2.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 8.94,
+     "speech_s": 8.93,
+     "wpm_read": 141.1,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.32,
+     "f0_sentences": [
+      94.7,
+      90.9,
+      92.0
+     ],
+     "end_st": null,
+     "peak": 0.893,
+     "rate_wps": 2.7,
+     "timbre_dist": 2.12,
+     "wpm": 148.1,
+     "edit_s": 8.51,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N20_t3.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 9.88,
+     "speech_s": 9.87,
+     "wpm_read": 127.7,
+     "f0_median": 100.9,
+     "f0_p90_p10": 1.41,
+     "f0_sentences": [
+      100.9,
+      null,
+      101.5
+     ],
+     "end_st": null,
+     "peak": 0.855,
+     "rate_wps": 2.71,
+     "timbre_dist": 2.53,
+     "wpm": 137.1,
+     "edit_s": 9.19,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N10a": {
+   "row": 10,
+   "kind": "story",
+   "text": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
+   "style": "calm, dry, plain, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N10a_t1.wav",
+     "style": "calm, dry, plain, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 7.2,
+     "speech_s": 7.19,
+     "wpm_read": 183.6,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.38,
+     "f0_sentences": [
+      null,
+      92.0
+     ],
+     "end_st": -1.9,
+     "peak": 0.877,
+     "rate_wps": 3.55,
+     "timbre_dist": 3.96,
+     "wpm": 191.3,
+     "edit_s": 6.9,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace fast 191.3 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N10a_t2.wav",
+     "style": "calm, dry, plain, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 7.18,
+     "speech_s": 7.17,
+     "wpm_read": 184.1,
+     "f0_median": 88.1,
+     "f0_p90_p10": 1.51,
+     "f0_sentences": [
+      null,
+      88.1
+     ],
+     "end_st": -2.6,
+     "peak": 0.873,
+     "rate_wps": 4.13,
+     "timbre_dist": 5.66,
+     "wpm": 208.9,
+     "edit_s": 6.32,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace fast 208.9 wpm",
+      "timbre 5.66 dB off"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N10a_t3.wav",
+     "style": "calm, dry, plain, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 7.15,
+     "speech_s": 7.15,
+     "wpm_read": 184.6,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.46,
+     "f0_sentences": [
+      146.0,
+      90.7
+     ],
+     "end_st": -0.6,
+     "peak": 0.94,
+     "rate_wps": 3.92,
+     "timbre_dist": 4.32,
+     "wpm": 208.9,
+     "edit_s": 6.32,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace fast 208.9 wpm"
+     ],
+     "name_notes": []
+    }
+   ]
+  },
+  "N15b": {
+   "row": 15,
+   "kind": "explain",
+   "text": "When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement.",
+   "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N15b_t1.wav",
+     "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 7.73,
+     "speech_s": 7.72,
+     "wpm_read": 132.1,
+     "f0_median": 87.8,
+     "f0_p90_p10": 1.41,
+     "f0_sentences": [
+      87.8
+     ],
+     "end_st": -2.7,
+     "peak": 0.876,
+     "rate_wps": 2.64,
+     "timbre_dist": 1.91,
+     "wpm": 136.4,
+     "edit_s": 7.48,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N15b_t2.wav",
+     "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 8.34,
+     "speech_s": 8.3,
+     "wpm_read": 122.9,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.39,
+     "f0_sentences": [
+      94.2
+     ],
+     "end_st": -2.3,
+     "peak": 0.835,
+     "rate_wps": 2.44,
+     "timbre_dist": 2.04,
+     "wpm": 129.8,
+     "edit_s": 7.86,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N15b_t3.wav",
+     "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 8.01,
+     "speech_s": 8.01,
+     "wpm_read": 127.3,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.34,
+     "f0_sentences": [
+      96.9
+     ],
+     "end_st": -2.9,
+     "peak": 0.832,
+     "rate_wps": 2.42,
+     "timbre_dist": 2.17,
+     "wpm": 137.5,
+     "edit_s": 7.42,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N23a": {
+   "row": 23,
+   "kind": "explain",
+   "text": "Her prediction can survive for years without ever having to be right.",
+   "style": "calm, dry, no lift at the end, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N23a_t1.wav",
+     "style": "calm, dry, no lift at the end, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 5.44,
+     "speech_s": 5.44,
+     "wpm_read": 132.4,
+     "f0_median": 89.1,
+     "f0_p90_p10": 1.48,
+     "f0_sentences": [
+      89.1
+     ],
+     "end_st": -1.4,
+     "peak": 0.821,
+     "rate_wps": 2.5,
+     "timbre_dist": 2.23,
+     "wpm": 137.4,
+     "edit_s": 5.24,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N23a_t2.wav",
+     "style": "calm, dry, no lift at the end, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 5.39,
+     "speech_s": 5.39,
+     "wpm_read": 133.6,
+     "f0_median": 84.9,
+     "f0_p90_p10": 1.7,
+     "f0_sentences": [
+      84.9
+     ],
+     "end_st": -0.5,
+     "peak": 0.868,
+     "rate_wps": 2.45,
+     "timbre_dist": 2.97,
+     "wpm": 143.4,
+     "edit_s": 5.02,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N23a_t3.wav",
+     "style": "calm, dry, no lift at the end, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 5.12,
+     "speech_s": 5.12,
+     "wpm_read": 140.6,
+     "f0_median": 85.8,
+     "f0_p90_p10": 1.37,
+     "f0_sentences": [
+      85.8
+     ],
+     "end_st": 0.0,
+     "peak": 0.852,
+     "rate_wps": 2.48,
+     "timbre_dist": 3.26,
+     "wpm": 146.9,
+     "edit_s": 4.9,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N26": {
+   "row": 26,
+   "kind": "explain",
+   "text": "As Stefan Hofmann and Aleena Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
+   "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N26_t1.wav",
+     "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 11.5,
+     "speech_s": 11.49,
+     "wpm_read": 125.3,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.67,
+     "f0_sentences": [
+      106.3,
+      90.7,
+      87.3
+     ],
+     "end_st": null,
+     "peak": 0.843,
+     "rate_wps": 2.43,
+     "timbre_dist": 2.0,
+     "wpm": 131.9,
+     "edit_s": 10.92,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N26_t2.wav",
+     "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 11.75,
+     "speech_s": 11.74,
+     "wpm_read": 122.7,
+     "f0_median": 100.9,
+     "f0_p90_p10": 1.72,
+     "f0_sentences": [
+      95.2,
+      118.7,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.864,
+     "rate_wps": 2.6,
+     "timbre_dist": 1.62,
+     "wpm": 130.8,
+     "edit_s": 11.01,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N26_t3.wav",
+     "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace; Aleena is pronounced uh-LEE-nuh",
+     "ends": ".",
+     "seconds": 10.56,
+     "speech_s": 10.16,
+     "wpm_read": 141.7,
+     "f0_median": 106.3,
+     "f0_p90_p10": 1.83,
+     "f0_sentences": [
+      112.3,
+      110.4,
+      98.6
+     ],
+     "end_st": -1.3,
+     "peak": 0.868,
+     "rate_wps": 2.83,
+     "timbre_dist": 1.85,
+     "wpm": 148.3,
+     "edit_s": 9.71,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch high 106.3 Hz"
+     ],
+     "name_notes": []
+    }
+   ]
+  },
+  "N12b": {
+   "row": 12,
+   "kind": "story",
+   "text": "What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take.",
+   "style": "dry: a plain question, a beat, then a flat answer, low and even, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N12b_t1.wav",
+     "style": "dry: a plain question, a beat, then a flat answer, low and even, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 8.78,
+     "speech_s": 8.78,
+     "wpm_read": 150.3,
+     "f0_median": 80.1,
+     "f0_p90_p10": 1.92,
+     "f0_sentences": [
+      81.7,
+      75.2
+     ],
+     "end_st": null,
+     "peak": 0.838,
+     "rate_wps": 3.39,
+     "timbre_dist": 3.16,
+     "wpm": 174.1,
+     "edit_s": 7.58,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch low 80.1 Hz",
+      "pace fast 174.1 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N12b_t2.wav",
+     "style": "dry: a plain question, a beat, then a flat answer, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 11.29,
+     "speech_s": 11.16,
+     "wpm_read": 118.3,
+     "f0_median": 95.8,
+     "f0_p90_p10": 2.11,
+     "f0_sentences": [
+      100.0,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.885,
+     "rate_wps": 2.75,
+     "timbre_dist": 2.86,
+     "wpm": 139.2,
+     "edit_s": 9.48,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N12b_t3.wav",
+     "style": "dry: a plain question, a beat, then a flat answer, low and even, unhurried",
+     "ends": ".",
+     "seconds": 9.06,
+     "speech_s": 9.06,
+     "wpm_read": 145.7,
+     "f0_median": 86.3,
+     "f0_p90_p10": 1.69,
+     "f0_sentences": [
+      100.9,
+      84.4
+     ],
+     "end_st": -0.7,
+     "peak": 0.882,
+     "rate_wps": 3.1,
+     "timbre_dist": 2.87,
+     "wpm": 172.1,
+     "edit_s": 7.67,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace fast 172.1 wpm"
+     ],
+     "name_notes": []
+    }
+   ]
+  },
+  "N16": {
+   "row": 16,
+   "kind": "story",
+   "text": "Welcome to the Relief Machine. It works in seconds. There's no coin slot. So what, exactly, is she paying with?",
+   "style": "calm, dry, a small smile: three plain statements, then a quiet question, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N16_t1.wav",
+     "style": "calm, dry, a small smile: three plain statements, then a quiet question, at a relaxed, measured pace",
+     "ends": "?",
+     "seconds": 10.24,
+     "speech_s": 10.24,
+     "wpm_read": 117.2,
+     "f0_median": 112.0,
+     "f0_p90_p10": 1.22,
+     "f0_sentences": [
+      112.0,
+      null,
+      null,
+      112.9
+     ],
+     "end_st": -0.5,
+     "peak": 0.893,
+     "rate_wps": 3.03,
+     "timbre_dist": 2.21,
+     "wpm": 136.7,
+     "edit_s": 8.78,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch high 112.0 Hz"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N16_t2.wav",
+     "style": "calm, dry, a small smile: three plain statements, then a quiet question, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 10.5,
+     "speech_s": 10.5,
+     "wpm_read": 114.3,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.34,
+     "f0_sentences": [
+      96.9,
+      null,
+      96.9,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.833,
+     "rate_wps": 2.79,
+     "timbre_dist": 1.66,
+     "wpm": 128.6,
+     "edit_s": 9.33,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N16_t3.wav",
+     "style": "calm, dry, a small smile: three plain statements, then a quiet question, unhurried",
+     "ends": "?",
+     "seconds": 11.49,
+     "speech_s": 11.47,
+     "wpm_read": 104.6,
+     "f0_median": 111.3,
+     "f0_p90_p10": 1.62,
+     "f0_sentences": [
+      105.1,
+      null,
+      145.6,
+      111.3
+     ],
+     "end_st": -0.2,
+     "peak": 0.833,
+     "rate_wps": 2.83,
+     "timbre_dist": 1.9,
+     "wpm": 127.5,
+     "edit_s": 9.41,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch high 111.3 Hz"
+     ],
+     "name_notes": []
+    }
+   ]
+  },
+  "N27": {
+   "row": 27,
+   "kind": "story",
+   "text": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
+   "style": "dry, a small smile: a plain question, then a flat answer, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N27_t1.wav",
+     "style": "dry, a small smile: a plain question, then a flat answer, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 6.23,
+     "speech_s": 6.2,
+     "wpm_read": 125.8,
+     "f0_median": 100.9,
+     "f0_p90_p10": 1.4,
+     "f0_sentences": [
+      100.9,
+      106.3
+     ],
+     "end_st": null,
+     "peak": 0.839,
+     "rate_wps": 2.68,
+     "timbre_dist": 2.66,
+     "wpm": 148.9,
+     "edit_s": 5.24,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N27_t2.wav",
+     "style": "dry, a small smile: a plain question, then a flat answer, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 6.9,
+     "speech_s": 6.9,
+     "wpm_read": 113.0,
+     "f0_median": 115.9,
+     "f0_p90_p10": 1.73,
+     "f0_sentences": [
+      115.9,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.823,
+     "rate_wps": 2.57,
+     "timbre_dist": 3.0,
+     "wpm": 139.0,
+     "edit_s": 5.61,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch high 115.9 Hz"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N27_t3.wav",
+     "style": "dry, a small smile: a plain question, then a flat answer, unhurried",
+     "ends": ".",
+     "seconds": 6.15,
+     "speech_s": 6.14,
+     "wpm_read": 127.0,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.44,
+     "f0_sentences": [
+      85.8,
+      108.2
+     ],
+     "end_st": null,
+     "peak": 0.837,
+     "rate_wps": 2.95,
+     "timbre_dist": 2.51,
+     "wpm": 149.4,
+     "edit_s": 5.22,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
   }
  },
  "ep01_voice": {

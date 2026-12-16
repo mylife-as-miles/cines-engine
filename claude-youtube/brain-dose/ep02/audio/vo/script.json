@@ -1,7 +1,7 @@
 {
  "source": "script/Brain_Dose_Ep02_Draft_02.txt (draft 02), pages 10-11, the recording copy: 973 words, verbatim (`plan` compares this file with those pages word for word). One line per script row (pages 1-7 give each row's window), N01-N36, with a letter where a row is split: at a hold of design/NARRATION.md's table that falls inside the row (N01, N02, N23, N28, N32), or at a sentence break where the row is longer than about 32 words (N07, N09, N10, N12, N15, N24, N28). A question and its answer in the same row stay in one line. Curly apostrophes and quotation marks are written straight (as in Ep01's script.json, so the word check reads them); numbers are spelled out in the copy.",
  "voice": "Quiet Essayist (US), voice_6hu17124neiz, gemini-3.8-flash-tts; the direction goes in a speech_metadata style annotation, as on Ep01 and the Shorts, so it is never spoken",
- "pace": "page 8: 'a calm, dry baritone at about 150 words per minute between pauses'; Ep01's picks measure 146 wpm in-line (2.75 words a second of voiced time). Ep01's episode pace cue ('at a relaxed, measured pace') is on the styles that ran fast without it there (calm/clear/gentle: 3.0-3.5 w/s voiced without, 2.6-2.8 with); the dry, deadpan, quiet and 'low and even' styles read 2.3-2.7 without it and are left without.",
+ "pace": "page 8: 'a calm, dry baritone at about 150 words per minute between pauses'; Ep01's picks measure 146 wpm in-line (2.75 words a second of voiced time). The first 12 lines (36 takes, sent first and measured before the rest) showed this session reading the dry styles fast without a pace cue ('calm, dry' 216-240 wpm in-line, 'dry, a small smile' 179-192) and Ep01's episode cue ('at a relaxed, measured pace') bringing 'clear, matter-of-fact' and 'calm, observational' to 122-165. So the cue is on every line still to be sent except the hooks, the five-word question, and the term line of three sentences (N22, as N12a read 159-167 without it); the lines already sent keep the style they were sent with (the ledger has it), and the retake round restyles the ones that missed.",
  "words": 973,
  "head_s": 1.0,
  "tail_s": 1.5,
@@ -378,7 +378,7 @@
    "row": 10,
    "kind": "story",
    "text": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
-   "style": "calm, dry"
+   "style": "calm, dry, plain, at a relaxed, measured pace"
   },
   {
    "id": "N10b",
@@ -406,7 +406,12 @@
    "row": 12,
    "kind": "story",
    "text": "What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take.",
-   "style": "dry: a plain question, a beat, then a flat answer, low and even"
+   "style": "dry: a plain question, a beat, then a flat answer, low and even, at a relaxed, measured pace",
+   "styles": {
+    "2": "dry: a plain question, a beat, then a flat answer, low and even, at a slow, deliberate pace",
+    "3": "dry: a plain question, a beat, then a flat answer, low and even, unhurried"
+   },
+   "styles_why": "the conversational lines read fast today even with the measured cue (N10a 191-209 wpm, N13 191-198), so these three lines try one pace cue a take: Ep01's measured cue, Ep01's slow cue, and 'unhurried' (the word that slowed Ep01's M2), to learn which holds such a line near 146 wpm"
   },
   {
    "id": "N13",
@@ -420,35 +425,40 @@
    "row": 14,
    "kind": "hook",
    "text": "Actually, you're off the hook.",
-   "style": "calm, warm, perfectly sincere, plain, no lift at the end"
+   "style": "calm, plain, sincere, low and even, no lift at the end"
   },
   {
    "id": "N15a",
    "row": 15,
    "kind": "story",
    "text": "If a little part of you went, \"Oh, thank God,\" that's the feeling Nora gets when she deletes a take.",
-   "style": "calm, dry, the quoted words said plainly"
+   "style": "calm, dry, the quoted words said plainly, at a relaxed, measured pace"
   },
   {
    "id": "N15b",
    "row": 15,
    "kind": "explain",
    "text": "When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement.",
-   "style": "clear, matter-of-fact, naming it, low and even"
+   "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace"
   },
   {
    "id": "N16",
    "row": 16,
    "kind": "story",
    "text": "Welcome to the Relief Machine. It works in seconds. There's no coin slot. So what, exactly, is she paying with?",
-   "style": "calm, dry, a small smile: three plain statements, then a quiet question"
+   "style": "calm, dry, a small smile: three plain statements, then a quiet question, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, dry, a small smile: three plain statements, then a quiet question, at a slow, deliberate pace",
+    "3": "calm, dry, a small smile: three plain statements, then a quiet question, unhurried"
+   },
+   "styles_why": "the conversational lines read fast today even with the measured cue (N10a 191-209 wpm, N13 191-198), so these three lines try one pace cue a take: Ep01's measured cue, Ep01's slow cue, and 'unhurried' (the word that slowed Ep01's M2), to learn which holds such a line near 146 wpm"
   },
   {
    "id": "N17",
    "row": 17,
    "kind": "story",
    "text": "You've learned that this square means an electric shock. A button can stop it. Do you press it?",
-   "style": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even"
+   "style": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even, at a relaxed, measured pace"
   },
   {
    "id": "N18",
@@ -495,14 +505,14 @@
    "row": 23,
    "kind": "explain",
    "text": "Her prediction can survive for years without ever having to be right.",
-   "style": "calm, dry, no lift at the end"
+   "style": "calm, dry, no lift at the end, at a relaxed, measured pace"
   },
   {
    "id": "N23b",
    "row": 23,
    "kind": "story",
    "text": "You've been here for five minutes. Have you heard the next note?",
-   "style": "calm, dry: a plain statement, then a quiet question to the listener, low and even"
+   "style": "calm, dry: a plain statement, then a quiet question to the listener, low and even, at a relaxed, measured pace"
   },
   {
    "id": "N24a",
@@ -530,14 +540,23 @@
    "row": 26,
    "kind": "explain",
    "text": "As Stefan Hofmann and Aleena Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
-   "style": "clear, matter-of-fact, then dry"
+   "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
+   "styles": {
+    "3": "clear, matter-of-fact, then dry, at a relaxed, measured pace; Aleena is pronounced uh-LEE-nuh"
+   },
+   "styles_why": "take 3 carries the director's guide for Aleena (direction, in the style annotation, never in the text); takes 1-2 are the plain style. N19's three takes said Lovibond and Menzies the same way with and without a guide"
   },
   {
    "id": "N27",
    "row": 27,
    "kind": "story",
    "text": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
-   "style": "dry, a small smile: a plain question, then a flat answer"
+   "style": "dry, a small smile: a plain question, then a flat answer, at a relaxed, measured pace",
+   "styles": {
+    "2": "dry, a small smile: a plain question, then a flat answer, at a slow, deliberate pace",
+    "3": "dry, a small smile: a plain question, then a flat answer, unhurried"
+   },
+   "styles_why": "the conversational lines read fast today even with the measured cue (N10a 191-209 wpm, N13 191-198), so these three lines try one pace cue a take: Ep01's measured cue, Ep01's slow cue, and 'unhurried' (the word that slowed Ep01's M2), to learn which holds such a line near 146 wpm"
   },
   {
    "id": "N28a",
@@ -565,7 +584,7 @@
    "row": 29,
    "kind": "explain",
    "text": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine selling relief.",
-   "style": "clear, matter-of-fact, then dry"
+   "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace"
   },
   {
    "id": "N30",
