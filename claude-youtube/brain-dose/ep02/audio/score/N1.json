@@ -1,0 +1,8 @@
+{
+ "id": "N1",
+ "role": "night",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. Quiet, warm night-time chamber music for a gentle, deadpan animated essay: a young woman alone in her bedroom at two in the morning. A soft felt piano playing slow, spacious broken chords in the low-middle register, a solo cello holding long, low notes underneath, and muted strings breathing very softly. 72 BPM in 4/4, in D major. Intimate, tender and a little lonely, but kind; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one calm feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]"
+}

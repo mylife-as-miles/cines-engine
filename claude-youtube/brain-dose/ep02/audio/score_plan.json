@@ -1,0 +1,52 @@
+{
+ "about": "Brain Dose Ep02, the score: Lyria 3.5 (as Ep01) via tools/lyria_ep02.py, which imports pop-test/tools/lyria.py with this folder's paths and stops at once on any refusal. The author allows at most 10 requests for the episode, retakes included; audio/score/requests.json counts every request sent, kept or not. N1-N7 are the first pass (6 requests); X1-X4 are held back for retakes of a take that fails its check (vocals, an intro, a swell, wrong key or feel), no prompt until then. Prompt rules as Ep01's E1/E2/R1-R5: instrumental only, no vocals or humming; no artist, composer, song, film or brand names; quiet and even under a calm spoken narration, no lead line in the voice's register, no build, no drop. The series sound is Ep01's: a small, dry, close acoustic chamber ensemble (felt piano, pizzicato strings, cello, harp, celesta, a stately 3/4 for the machine as the museum minuet was); Ep02's feeling is warm, intimate and night-time. Home key D major at 72 BPM, Nora's lullaby's own ('Little boat, carry me home', audio/sung/README.md), so the act-5 cues and the closing phrase sit with her line. The score drops out under every sung pick and the plain six-note tones; Nora sings alone.",
+ "budget_requests": 10,
+ "takes": [
+  {
+   "id": "N1",
+   "role": "night",
+   "model": "lyria-3.5",
+   "use": "act 1: under the opening line on the record light, gone before Nora at twelve sings (12.3 s); back on the school desk (34.25) to the end of the act, dropping out under the playback's 'carry me' (71.1-72.9)",
+   "prompt": "Instrumental. Quiet, warm night-time chamber music for a gentle, deadpan animated essay: a young woman alone in her bedroom at two in the morning. A soft felt piano playing slow, spacious broken chords in the low-middle register, a solo cello holding long, low notes underneath, and muted strings breathing very softly. 72 BPM in 4/4, in D major. Intimate, tender and a little lonely, but kind; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one calm feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "N2",
+   "role": "study",
+   "model": "lyria-3.5",
+   "use": "act 2 (the interview study, the 22 outlines, delete and the first relief); reused in act 4 under the karaoke study (N27-N29)",
+   "prompt": "Instrumental. A restrained, curious plucked rhythm for the explanation scenes of a gentle, deadpan animated essay about a psychology study, late at night: pizzicato strings, a harp and a soft felt piano playing a quiet, patient circling figure, with a pizzicato cello and a light upright bass underneath. 92 BPM in 4/4, in G major. Warm, attentive and a touch playful, never busy; even, low dynamics and plenty of space so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close, clean small-room recording. It starts at once on the downbeat with no intro, keeps one steady feel for about ninety seconds, and ends cleanly on a single plucked note. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "N3",
+   "role": "machine",
+   "model": "lyria-3.5",
+   "use": "act 3: the Relief Machine, a small, courteous brass ticket printer; out under the six notes and the second of nothing (196.4-201.1), back on the relief after 'off the hook'",
+   "prompt": "Instrumental. A small, polite, clockwork chamber minuet for a gently comic animated essay about a courteous little brass ticket-printing machine: a celesta and a music box playing neat, tidy figures over pizzicato strings and a soft harpsichord, with a pizzicato cello on the bass line, like a well-mannered mechanism ticking over. 76 BPM in 3/4, in G major. Precise, quaint and a little self-satisfied, but quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close chamber recording in a small room. It starts at once on the downbeat with no intro, keeps the same tidy feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "N4",
+   "role": "cost",
+   "model": "lyria-3.5",
+   "use": "act 4: what the relief costs (the seal, the choir photograph, the tickets between her and the room, the bars); out under the six notes stamped off on 'me' (303.3-306.5); back for the unsent message (N30-N31) into act 5",
+   "prompt": "Instrumental. Tender, wistful chamber music for a reflective, quietly sad moment in a gentle animated essay: a woman realising what years of avoiding things have cost her. A soft felt piano with slow, sparse chords, a solo cello in its low register playing long, sighing notes, a low clarinet holding soft tones, and very soft sustained strings. 66 BPM in 4/4, in B minor. Warm, intimate and night-time, reflective but never dramatic; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no swelling strings, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one quiet feel for about ninety seconds, and ends on a soft, open chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "N6",
+   "role": "lullaby",
+   "model": "lyria-3.5",
+   "use": "act 5: the bunk beds, the two sisters, Ellie and the baby; thins away under the last line, gone before the count-in taps (485.83)",
+   "prompt": "Instrumental. A warm, gentle lullaby-like chamber piece for an intimate night-time scene in an animated essay: two little sisters in bunk beds, one tapping her foot on the slats to ask for a song. A soft felt piano rocking gently between two chords, a harp, a quiet celesta adding a few small, high twinkles, and a solo cello on a soft, low bass line. 72 BPM in 4/4, in D major. Tender, cosy and kind, like a room at night with a small lamp on; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one gentle feel for about ninety seconds, and ends on a soft final chord that rings out. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {
+   "id": "N7",
+   "role": "home",
+   "model": "lyria-3.5",
+   "use": "after SEND (493.0): one soft closing phrase under the ticket hold and the BRAIN DOSE card, its last chord rung out and faded by 503.0",
+   "prompt": "Instrumental. A short, warm closing phrase for the very end of a gentle animated essay, after a quiet, brave moment at night: a soft felt piano and a solo cello playing a simple, unhurried cadence, with a harp and a few soft celesta notes, settling home. 72 BPM in 4/4, in D major. Calm, kind and quietly hopeful, low and even in level: no build, no crescendo, no drop, no percussion, no big ending. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, plays short gentle phrases that each come to rest on a soft D major chord, and ends on a long, soft D major chord that rings out into silence. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+  },
+  {"id": "X1", "role": "reserve", "use": "held back: a retake of one of N1-N7 that fails its check; no prompt until then"},
+  {"id": "X2", "role": "reserve", "use": "held back, as X1"},
+  {"id": "X3", "role": "reserve", "use": "held back, as X1"},
+  {"id": "X4", "role": "reserve", "use": "held back, as X1"}
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "N3",
+ "role": "machine",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A small, polite, clockwork chamber minuet for a gently comic animated essay about a courteous little brass ticket-printing machine: a celesta and a music box playing neat, tidy figures over pizzicato strings and a soft harpsichord, with a pizzicato cello on the bass line, like a well-mannered mechanism ticking over. 76 BPM in 3/4, in G major. Precise, quaint and a little self-satisfied, but quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close chamber recording in a small room. It starts at once on the downbeat with no intro, keeps the same tidy feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]\n[[C4]]\n[[E5]]"
+}

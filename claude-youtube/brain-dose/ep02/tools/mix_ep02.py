@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mix the whole of Brain Dose Ep02, "Is Your Past Really Controlling You?", from the cue sheets: one pass, scoreless.
+"""Mix the whole of Brain Dose Ep02, "Is Your Past Really Controlling You?", from the cue sheets and the score plan: one pass.
 
   /home/user/leonxlnx/earshot/.venv/bin/python tools/mix_ep02.py [--make] [--fast]
       -> audio/ep02_mix.wav (48 kHz stereo 24-bit, the picture's length: design/acts.json, 503.000 s),
@@ -19,7 +19,12 @@ looped beds with crossfades, the limiter governor, the true-peak master (-14 LUF
   here, once, into Ep02's audio/sfx (earshot designs, no network, no paid generation; or numpy): see MADE;
 - room tone (Ep01's bedroom room.flac) under the whole episode; the fan, the machine's motor and the lab tone are beds
   drawn from the cues, ducked while words are spoken.
-Scoreless: the only music is Nora's singing.
+- the score (Composer): audio/score_plan.json `placement`, the Lyria takes in audio/score/ placed piece by piece; a piece
+  longer than its take loops back by a whole number of bars (the jump whose chroma matches best, onset-aligned, 1.5 s
+  equal-power crossfade; never stretched); pieces crossfade at act and section boundaries. The music bus is Ep01's
+  (mix_ep01_full.py): bus compression, `under_voice_lu` under the voice while it speaks, `gap_swell_db` in the pauses,
+  the 3 s ride, holds; then `outs` take it to silence under Nora's singing (she sings alone).
+      --ceil X  the wav's true-peak ceiling in dBTP (default CEIL), to bring the AAC under -2.0 dBTP
 """
 import glob, json, os, re, sys, tempfile, time
 import numpy as np
@@ -30,7 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); EP02 = os.path.dirname(HERE)
 EP01 = os.path.join(os.path.dirname(EP02), 'ep01')
 sys.path.insert(0, os.path.join(EP01, 'tools'))
 import mix_ep01_full as mf                              # noqa: E402  (patches build_mix.true_peaks to 20 s blocks)
-from mix_ep01 import bx, SR, lufs, loud_curve, ebur128, pan, peak_time, undb, db, attack, loop, reverb_ir  # noqa: E402
+from mix_ep01 import bx, SR, lufs, loud_curve, ebur128, pan, peak_time, undb, db, attack, loop, reverb_ir, load  # noqa: E402
 import foley_ep01 as fe                                 # noqa: E402  (finish, mono: Ep01's way of finishing a sound)
 
 A = lambda *p: os.path.join(EP02, *p)
@@ -387,12 +392,112 @@ def syl_onsets(y, notes):
     return on
 
 
+# ------------------------------------------------------------------ the score
+SCORE_XF = 1.5         # a loop join's equal-power crossfade, s
+
+
+def _feats(m):
+    """per 20 ms: unit chroma (CQT) and the onset envelope of a take (mono, SR)"""
+    import librosa
+    y = signal.resample_poly(m, 1, 2).astype(np.float32); sr = SR // 2; hop = 480
+    C = librosa.feature.chroma_cqt(y=y, sr=sr, hop_length=hop); C /= np.linalg.norm(C, axis=0, keepdims=True) + 1e-9
+    O = librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop)
+    tempo = float(np.atleast_1d(librosa.beat.beat_track(onset_envelope=O, sr=sr, hop_length=hop)[0])[0])
+    return C, O, tempo
+
+
+def loop_jump(m, s0, s1, beats_per_bar, bpm, min_loop=16.0):
+    """(sim, a, e): play the take to e (within 8 s before s1), then go on from a = e - whole bars (bar from the prompt's
+    tempo, +-0.2 s for drift), the pair whose 2 s of chroma on both sides of the join match best; a then moves to the
+    onset envelope's best match (+-60 ms) so the pulse carries through the join"""
+    C, O, _ = _feats(m); hop = 0.02; W = int(2.0 / hop); bar = beats_per_bar * 60.0 / bpm
+    def ctx(t):
+        k = int(round(t / hop)); v = np.concatenate([C[:, max(0, k - W):k].mean(axis=1), C[:, k:k + W].mean(axis=1)]); return v / (np.linalg.norm(v) + 1e-9)
+    best = (-9.0, None, None)
+    for e in np.arange(max(s0 + min_loop, s1 - 8.0), s1, 0.1):
+        ce = ctx(e)
+        for k in range(int(np.ceil(min_loop / bar)), int((e - s0) / bar) + 1):
+            for d in np.arange(-0.2, 0.201, 0.05):
+                a = e - k * bar + d
+                if a < s0 + 1.0: continue
+                sim = float(ctx(a) @ ce)
+                if sim > best[0]: best = (sim, float(a), float(e))
+    sim, a, e = best
+    if a is None: return best
+    ke, w = int(round(e / hop)), int(1.5 / hop); oe = O[ke - w:ke + w]
+    sc = [(float(np.dot(O[int(round(a / hop)) + j - w:int(round(a / hop)) + j + w], oe)), j) for j in range(-3, 4)]
+    a += max(sc)[1] * hop
+    return round(sim, 3), round(a, 3), round(e, 3)
+
+
+def piece_audio(tk, p, n):
+    """n samples of a take for one piece: from src on; past jump[1] it goes back to jump[0] (again and again)"""
+    s0 = int(round(p['src'] * SR)); xf = int(SCORE_XF * SR); h = xf // 2
+    if 'jump' not in p or s0 + n <= int(p['jump'][1] * SR) + h:
+        y = tk[s0:s0 + n].copy()
+        return np.vstack([y, np.zeros((n - len(y), 2))]) if len(y) < n else y
+    a, e = (int(round(v * SR)) for v in p['jump'])
+    up = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]; dn = np.cos(np.linspace(0, np.pi / 2, xf))[:, None]
+    y = np.zeros((n + xf, 2)); seg = tk[s0:e + h].copy(); seg[-xf:] *= dn; y[:len(seg)] += seg[:len(y)]
+    pos = e - s0
+    while pos < n:
+        seg = tk[a - h:e + h].copy(); seg[:xf] *= up; seg[-xf:] *= dn
+        st = pos - h; L = min(len(seg), len(y) - st); y[st:st + L] += seg[:L]; pos += e - a
+    return y[:n]
+
+
+def score_layer(N, Lv, spans, acts):
+    """the music bus from audio/score_plan.json `placement` -> (music (N, 2), report)"""
+    plan = json.load(open(A('audio', 'score_plan.json'))); P = plan.get('placement')
+    if not P: return np.zeros((N, 2)), None
+    takes, music, log = {}, np.zeros((N, 2)), []
+    for p in P['pieces']:
+        if p['take'] not in takes: takes[p['take']] = load(A('audio', 'score', p['take'] + '.mp3'))
+        tk = takes[p['take']]; i0, i1 = int(round(p['at'] * SR)), min(N, int(round(p['to'] * SR))); n = i1 - i0
+        if p.get('src_end') is not None: p = {**p, 'src': p['src_end'] - n / SR}         # end on the take's own ending
+        if p.get('jump') == 'auto':
+            sim, a, e = loop_jump(tk.mean(axis=1), p['src'], p.get('body_end', len(tk) / SR - 4.0), p.get('beats_per_bar', 4), p['bpm'])
+            p = {**p, 'jump': [a, e], 'jump_sim': sim}
+        y = piece_audio(tk, p, n)
+        body = y[int(min(n, 2 * SR)):]
+        y *= undb(-23.0 - lufs(body if len(body) > 4 * SR else y) + p.get('gain_db', 0.0))   # every piece at one loudness, then its trim
+        fi, fo = int(p.get('fade_in_s', 0.05) * SR), int(p.get('fade_out_s', 0.05) * SR)
+        if fi: y[:fi] *= (np.sin(np.linspace(0, np.pi / 2, fi)) ** 2)[:, None]
+        if fo: y[-fo:] *= (np.cos(np.linspace(0, np.pi / 2, fo)) ** 2)[:, None]
+        music[i0:i1] += y
+        rows = {'id': p['id'], 'take': p['take'], 'timeline': [p['at'], round(i1 / SR, 3)], 'take_from': round(p['src'], 3),
+                'jump': p.get('jump'), 'jump_sim': p.get('jump_sim'), 'loops': (int(np.ceil((n / SR - (p['jump'][1] - p['src'])) / (p['jump'][1] - p['jump'][0])))
+                                                                                  if p.get('jump') and n / SR > p['jump'][1] - p['src'] else 0),
+                'fade_in_s': p.get('fade_in_s'), 'fade_out_s': p.get('fade_out_s'), 'gain_db': p.get('gain_db', 0.0), 'what': p.get('what', '')}
+        log.append(rows)
+        print(f"  score {p['at']:7.2f}-{i1 / SR:7.2f}  {p['id']:10s} {p['take']} from {p['src']:.2f}" +
+              (f", loops {p['jump'][1]:.2f} -> {p['jump'][0]:.2f} (sim {p.get('jump_sim')}) x{rows['loops']}" if rows['loops'] else ''), flush=True)
+    del takes
+    L = P['level']
+    music, m_dyn = bx.bus_comp(music, **L['dyn'])
+    Lm = lufs(music); stc = loud_curve(music, 3.0); live = stc > -60
+    ride = np.where(live, np.clip(L['ride'] * (Lm - stc), -4, 4), 0.0)
+    act = bx.activity(spans, N)
+    target = np.full(N, Lv - L['under_voice_lu'] + L['gap_swell_db']); target[act] = Lv - L['under_voice_lu']
+    for h0, h1, d, _why in P.get('hold', []):
+        target[int(h0 * SR):int(h1 * SR)] = Lv - L['under_voice_lu'] + d
+    gdb = bx.smooth_db(target) - Lm + ride; del target, ride, stc, live
+    env = np.ones(N)
+    for o in P.get('outs', []):                       # Nora sings alone: the music goes to silence, and comes back
+        a0, a1, b0, b1 = (int(round(v * SR)) for v in (o['fade_from'], o['silent_from'], o['silent_to'], o['back_by']))
+        if a1 > a0: env[a0:a1] = np.minimum(env[a0:a1], np.cos(np.linspace(0, np.pi / 2, a1 - a0)) ** 2)
+        env[a1:b0] = 0.0
+        if b1 > b0: env[b0:b1] = np.minimum(env[b0:b1], np.sin(np.linspace(0, np.pi / 2, b1 - b0)) ** 2)
+    music *= (undb(gdb) * env)[:, None]; del gdb, env
+    return music, {'pieces': log, 'outs': P.get('outs', []), 'hold': P.get('hold', []), 'level': L, 'bus_dyn': m_dyn}
+
+
 # ------------------------------------------------------------------ the mix
 def main():
     a = sys.argv[1:]; fast = '--fast' in a; T0 = time.time()
     global PLAN
     PLAN = {**json.load(open(S1('plan.json'))), **make_sounds('--make' in a)}
-    bx.CEIL = CEIL
+    bx.CEIL = float(a[a.index('--ceil') + 1]) if '--ceil' in a else CEIL
     acts = json.load(open(A('design', 'acts.json')))
     N = int(round(acts['acts'][-1]['f1'] / FPS * SR))
     sheets, cues, cuts, take = [], [], [], None
@@ -483,6 +588,8 @@ def main():
     duck = bx.smooth_db(np.where(bx.activity(spans, N, pre=0.15, post=0.3), -BED_DUCK_DB, 0.0))
     bed += bed_d * undb(duck)[:, None]; del bed_d, duck
     print(f'  {len(bedlog)} bed spans ({time.time() - T0:.0f} s)', flush=True)
+    music, scorelog = score_layer(N, Lv, spans, acts)
+    print(f'  score: {len(scorelog["pieces"]) if scorelog else 0} pieces ({time.time() - T0:.0f} s)', flush=True)
     # ---- Nora: the picks, fitted to their syllables, and the plain tones
     irs = {k: reverb_ir(r, i + 3) for i, (k, r) in enumerate(REVERB.items())}
 
@@ -557,7 +664,7 @@ def main():
                          'peak_capped': bool(capped), 'pan': pp if isinstance(pp, list) else round(pp, 3), 'governor_db': round(gov.get(hi, 0.0), 2),
                          **{k: h[k] for k in ('dur', 'until', 'lp', 'skip_s', 'phone', 'verb') if h.get(k)}}
         if fast: break
-        out, gain_db, g = bx.master(np.stack([voice, voice], 1) + sing + fx + bed); del out
+        out, gain_db, g = bx.master(np.stack([voice, voice], 1) + sing + fx + bed + music); del out
         gr = -20 * np.log10(g); worst = 0.0
         for hi, i0, y in placed:
             k = i0 + int(np.argmax(np.abs(y).max(axis=1))); d = float(gr[max(0, k - 480):k + 480].max())
@@ -569,18 +676,27 @@ def main():
         if '_row' in h:
             r = byid[h['cue']]; r.setdefault('sounds', []).append(h['_row'])
     # ---- the master
-    out, gain_db, g = bx.master(np.stack([voice, voice], 1) + sing + fx + bed)
+    out, gain_db, g = bx.master(np.stack([voice, voice], 1) + sing + fx + bed + music)
     assert len(out) == N
     p = A('audio', 'ep02_mix.wav'); sf.write(p, out, SR, subtype='PCM_24')
     gr = -20 * np.log10(g)
-    S = {k: v * undb(gain_db) * g[:, None] for k, v in (('vo', np.stack([voice, voice], 1)), ('sung', sing), ('fx', fx), ('beds', bed))}
-    del fx, bed, sing
+    S = {k: v * undb(gain_db) * g[:, None] for k, v in (('vo', np.stack([voice, voice], 1)), ('sung', sing), ('fx', fx), ('beds', bed), ('score', music))}
+    del fx, bed, sing, music
+    if scorelog:
+        vc, mc = loud_curve(S['vo'], 0.4), loud_curve(S['score'], 0.4); sp = bx.activity(spans, N, pre=0.0, post=0.0) & (mc > -70)
+        under = (vc - mc)[sp]
+        scorelog['voice_over_score_lu_while_speaking'] = {'median': round(float(np.median(under)), 1), 'p10': round(float(np.percentile(under, 10)), 1)}
+        scorelog['score_lufs_by_act'] = {a_['act']: round(lufs(S['score'][int(a_['t0'] * SR):int(a_['t1'] * SR)]), 2) for a_ in acts['acts']}
+        sl = loud_curve(S['score'], 0.4)
+        scorelog['silent_under_song_check'] = {f"{o['silent_from']}-{o['silent_to']}": round(float(sl[int(o['silent_from'] * SR):int(o['silent_to'] * SR)].max()), 1)
+                                               for o in scorelog['outs']}
+        del vc, mc, sp, under, sl
     by_act = {a_['act']: round(lufs(out[int(a_['t0'] * SR):int(a_['t1'] * SR)]), 2) for a_ in acts['acts']}
     gaps = ~bx.activity(spans, N, pre=0.05, post=0.05); gap_level = loud_curve(out, 0.4)[gaps]
     placed_rows = [r for r in rows if r.get('sounds') or r.get('placed')]
-    rep = {'about': 'tools/mix_ep02.py: the whole soundtrack from design/cues_act*.json; vo, words and picks read at mix time; scoreless',
+    rep = {'about': 'tools/mix_ep02.py: the whole soundtrack from design/cues_act*.json; vo, words and picks read at mix time; the score from audio/score_plan.json placement (audio/score/*.mp3)',
            'fast_preview': fast, 'file': os.path.relpath(p, EP02), 'sample_rate': SR, 'channels': 2, 'samples': N, 'duration_s': N / SR,
-           'integrated_lufs': round(lufs(out), 2), 'true_peak_dbtp': round(db(mf.true_peaks(out).max()), 2), 'ceiling_dbtp': CEIL,
+           'integrated_lufs': round(lufs(out), 2), 'true_peak_dbtp': round(db(mf.true_peaks(out).max()), 2), 'ceiling_dbtp': bx.CEIL,
            'master_gain_db': round(float(gain_db), 2), 'limiter_max_db': round(float(gr.max()), 2), 'limiter_over_1db_ms': int((gr > 1.0).sum() / SR * 1000),
            'ffmpeg_ebur128': ebur128(p), 'stems_lufs': {k: round(lufs(v), 2) for k, v in S.items()}, 'by_act_lufs': by_act,
            'quietest_gap_400ms_lufs': round(float(np.percentile(gap_level, 1)), 1),
@@ -588,7 +704,7 @@ def main():
            'sheets': sheets, 'stale_clock': stale,
            'counts': {'cues': len(cues), 'foley_and_song': len(rows) + len(skipped), 'placed': len(placed_rows), 'skipped': len(skipped),
                       'hits': sum(len(r.get('sounds', [])) for r in rows), 'ignored_by_brief': {k: len(v) for k, v in ignored.items()}},
-           'songs': songlog, 'beds': bedlog, 'cues': rows, 'skipped': skipped, 'ignored_by_brief': ignored,
+           'score': scorelog, 'songs': songlog, 'beds': bedlog, 'cues': rows, 'skipped': skipped, 'ignored_by_brief': ignored,
            'made_sounds': {k: v for k, v in PLAN.items() if k in MADE}}
     json.dump(rep, open(A('audio', 'mix_report.json'), 'w'), indent=1, default=float)
     print(f"== {rep['integrated_lufs']} LUFS, {rep['true_peak_dbtp']} dBTP, {N / SR:.3f} s; limiter {rep['limiter_max_db']} dB "

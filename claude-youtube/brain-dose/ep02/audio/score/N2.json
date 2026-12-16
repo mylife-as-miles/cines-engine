@@ -1,0 +1,8 @@
+{
+ "id": "N2",
+ "role": "study",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A restrained, curious plucked rhythm for the explanation scenes of a gentle, deadpan animated essay about a psychology study, late at night: pizzicato strings, a harp and a soft felt piano playing a quiet, patient circling figure, with a pizzicato cello and a light upright bass underneath. 92 BPM in 4/4, in G major. Warm, attentive and a touch playful, never busy; even, low dynamics and plenty of space so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close, clean small-room recording. It starts at once on the downbeat with no intro, keeps one steady feel for about ninety seconds, and ends cleanly on a single plucked note. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[A2]]\n[[C3]]"
+}

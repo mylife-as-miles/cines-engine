@@ -1,0 +1,8 @@
+{
+ "id": "N4",
+ "role": "cost",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. Tender, wistful chamber music for a reflective, quietly sad moment in a gentle animated essay: a woman realising what years of avoiding things have cost her. A soft felt piano with slow, sparse chords, a solo cello in its low register playing long, sighing notes, a low clarinet holding soft tones, and very soft sustained strings. 66 BPM in 4/4, in B minor. Warm, intimate and night-time, reflective but never dramatic; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no swelling strings, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one quiet feel for about ninety seconds, and ends on a soft, open chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[B2]]\n[[C3]]"
+}
