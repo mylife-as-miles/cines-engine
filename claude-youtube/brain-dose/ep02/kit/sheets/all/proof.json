@@ -104,7 +104,7 @@
    "files": [
     {
      "file": "kit/ep02_kit.js",
-     "added": 21,
+     "added": 23,
      "changed": [],
      "removed": [],
      "newGlobals": []
@@ -163,7 +163,7 @@
      ]
     }
    ],
-   "names": 147,
+   "names": 149,
    "sharedPoseNamesHeld": 105,
    "owners": {
     "pop-test/kit/pop_people.js (shared, read-only)": [
@@ -283,6 +283,8 @@
      "world:graphics",
      "world:add",
      "world:has",
+     "world:col",
+     "world:tone",
      "people:cast",
      "people:poses",
      "people:hooks",
@@ -504,105 +506,14 @@
    },
    "exportedNames": 73,
    "notCalled": [],
-   "threw": [
-    "nora.noraBunk t 0: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 0.9: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 1.1: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 1.3: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 2.5: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 4: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)"
-   ],
-   "threwByFn": {
-    "nora.noraBunk": 6
-   },
+   "threw": [],
+   "threwByFn": {},
    "crossThrew": [],
-   "badCoordinates": [
-    {
-     "what": "research.studyD: bars[1]",
-     "value": "undefined",
-     "calls": 7,
-     "first": "research.studyD t 8.5"
-    },
-    {
-     "what": "research.studyD: scale",
-     "value": "undefined",
-     "calls": 1,
-     "first": "research.studyD t 22.5"
-    },
-    {
-     "what": "research.anxietyCard: scale",
-     "value": "undefined",
-     "calls": 3,
-     "first": "research.anxietyCard t 0"
-    },
-    {
-     "what": "family.classKid: lap[0], lap[1]",
-     "value": "NaN",
-     "calls": 83,
-     "first": "family.classKid 1 with a desk (look 1)"
-    }
-   ],
-   "crossBadCoordinates": [
-    {
-     "what": "family.figure:boy: lap[0], lap[1]",
-     "value": "NaN",
-     "calls": 130,
-     "first": "family.boy e2_n28_chair #0 facing 1"
-    },
-    {
-     "what": "family.classKid: lap[0], lap[1]",
-     "value": "NaN",
-     "calls": 14,
-     "first": "family.classKid 9 e2_boy_laugh #0 facing 1"
-    }
-   ],
+   "badCoordinates": [],
+   "crossBadCoordinates": [],
    "missingAnchors": [],
    "checks": [],
-   "leaks": [
-    {
-     "fn": "nora.figure:nora28",
-     "left": "lineWidth, lineCap, lineJoin, fillStyle, strokeStyle",
-     "calls": 18,
-     "documentedCalls": 18,
-     "example": "nora.nora28 e2_n28_chair_ticket as its header stages it, t 0.8 (lineWidth: 1 -> 4.978437900543213; lineCap: butt -> round; lineJoin: miter -> round; fillStyle: #26334a -> #c98b62; strokeStyle: #000000 -> #16121a)",
-     "all": [
-      "nora28 e2_n28_chair_ticket as its header stages it, t 0.8",
-      "nora28 e2_n28_chair_ticket as its header stages it, t 2",
-      "nora28 e2_n28_chair_pocket as its header stages it, t 0",
-      "nora28 e2_n28_chair_ticket holds the ticket: the owner's piece",
-      "nora28 e2_n28_chair_ticket ticket: a callback",
-      "nora28 e2_n28_chair_ticket ticket: false",
-      "nora28 e2_n28_chair_ticket ticketScale 1.3",
-      "nora28 e2_n28_chair_pocket holds the ticket: the owner's piece",
-      "nora28 e2_n28_chair_pocket ticket: a callback",
-      "nora28 e2_n28_chair_pocket ticket: false",
-      "nora28 e2_n28_chair_pocket ticketScale 1.3",
-      "nora28 e2_n28_chair_ticket ticketOpts {seal: 1} ticketRot .3",
-      "nora28 e2_n28_chair_ticket #2 facing 1",
-      "nora28 e2_n28_chair_ticket #2 facing -1",
-      "nora28 e2_n28_chair_ticket #3 facing 1",
-      "nora28 e2_n28_chair_ticket #3 facing -1",
-      "nora28 e2_n28_chair_pocket #0 facing 1",
-      "nora28 e2_n28_chair_pocket #0 facing -1"
-     ]
-    },
-    {
-     "fn": "nora.figure:nora12",
-     "left": "lineWidth, lineCap, lineJoin, fillStyle, strokeStyle",
-     "calls": 6,
-     "documentedCalls": 0,
-     "example": "nora.nora12 e2_n28_chair_ticket #2 facing 1 (lineWidth: 1 -> 4.978437900543213; lineCap: butt -> round; lineJoin: miter -> round; fillStyle: #8a8a45 -> #c98b62; strokeStyle: #000000 -> #16121a)",
-     "all": []
-    },
-    {
-     "fn": "nora.figure:nora10",
-     "left": "lineWidth, lineCap, lineJoin, fillStyle, strokeStyle",
-     "calls": 6,
-     "documentedCalls": 0,
-     "example": "nora.nora10 e2_n28_chair_ticket #2 facing 1 (lineWidth: 1 -> 4.978437900543213; lineCap: butt -> round; lineJoin: miter -> round; fillStyle: #7b5e8c -> #c98b62; strokeStyle: #000000 -> #16121a)",
-     "all": []
-    }
-   ],
+   "leaks": [],
    "leaksAfterAThrow": 0,
    "drewNothing": [],
    "usesSetTransform": [
@@ -612,14 +523,14 @@
     "nora.figure:nora12 x363",
     "nora.figure:nora10 x357",
     "nora.noraFace x147",
-    "nora.noraBunk x9",
+    "nora.noraBunk x15",
     "family.figure:ellie x341",
     "family.figure:ellie6 x302",
-    "family.classKid x67",
+    "family.classKid x73",
     "family.classSitter x6",
     "family.ellieBunk x92",
     "family.familyLook x1",
-    "family.figure:boy x14"
+    "family.figure:boy x16"
    ],
    "sharedRigBaseline": {
     "calls": 105,
@@ -657,13 +568,7 @@
     {
      "api": "machine  K.ticket {mask}",
      "called": 1,
-     "left": [
-      "globalAlpha",
-      "lineWidth",
-      "fillStyle",
-      "strokeStyle",
-      "transform"
-     ],
+     "left": [],
      "leftWithACleanCallback": [],
      "err": null
     },
@@ -685,13 +590,7 @@
      "api": "nora  C.figure nora28 e2_n28_chair_ticket #3 {ticket}",
      "called": 1,
      "left": [],
-     "leftWithACleanCallback": [
-      "lineWidth",
-      "lineCap",
-      "lineJoin",
-      "fillStyle",
-      "strokeStyle"
-     ],
+     "leftWithACleanCallback": [],
      "err": null
     },
     {
@@ -704,39 +603,21 @@
     {
      "api": "family  C.classKid {desk}",
      "called": 1,
-     "left": [
-      "globalAlpha",
-      "lineWidth",
-      "fillStyle",
-      "strokeStyle",
-      "transform"
-     ],
+     "left": [],
      "leftWithACleanCallback": [],
      "err": null
     },
     {
      "api": "family  C.babyHand {finger}",
      "called": 1,
-     "left": [
-      "globalAlpha",
-      "lineWidth",
-      "fillStyle",
-      "strokeStyle",
-      "transform"
-     ],
+     "left": [],
      "leftWithACleanCallback": [],
      "err": null
     },
     {
      "api": "family  C.slatHand {slat}",
      "called": 1,
-     "left": [
-      "globalAlpha",
-      "lineWidth",
-      "fillStyle",
-      "strokeStyle",
-      "transform"
-     ],
+     "left": [],
      "leftWithACleanCallback": [],
      "err": null
     },
@@ -840,224 +721,224 @@
      "kit": "sets",
      "api": "K.setGuides",
      "option": "colour",
-     "name": "60 px of #DDA0DD",
-     "hex": "60 px of #123456",
-     "reserved": "60 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.sourceCard",
      "option": "bar",
-     "name": "496 px of #DDA0DD",
-     "hex": "496 px of #123456",
-     "reserved": "496 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.sourceCard",
      "option": "fill",
-     "name": "46846 px of #DDA0DD",
-     "hex": "46846 px of #123456",
-     "reserved": "46846 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.studyD",
      "option": "barColour",
-     "name": "206505 px of #DDA0DD",
-     "hex": "206505 px of #123456",
-     "reserved": "206505 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.studyD",
      "option": "bg",
-     "name": "1885764 px of #DDA0DD",
-     "hex": "1885764 px of #123456",
-     "reserved": "1885764 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.studyB",
      "option": "ink",
-     "name": "32910 px of #DDA0DD",
-     "hex": "32860 px of #123456",
-     "reserved": "32815 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.labSquare",
      "option": "colour",
      "name": "token",
-     "hex": "87312 px of #123456",
-     "reserved": "87312 px of #F8CC00"
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.labButton",
      "option": "colour",
-     "name": "27528 px of #DDA0DD",
-     "hex": "27528 px of #123456",
-     "reserved": "27528 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.labFinger",
      "option": "colour",
-     "name": "30292 px of #DDA0DD",
-     "hex": "30296 px of #123456",
-     "reserved": "30290 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.thoughtBubble",
      "option": "fill",
-     "name": "212901 px of #DDA0DD",
-     "hex": "212159 px of #123456",
-     "reserved": "213092 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.foldSquare",
      "option": "back",
-     "name": "39044 px of #DDA0DD",
-     "hex": "39044 px of #123456",
-     "reserved": "39044 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.outline",
      "option": "fill",
-     "name": "208152 px of #DDA0DD",
-     "hex": "208152 px of #123456",
-     "reserved": "208152 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.selfPortrait",
      "option": "paper",
-     "name": "608836 px of #DDA0DD",
-     "hex": "608836 px of #123456",
-     "reserved": "608836 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.latchBox",
      "option": "colour",
-     "name": "412739 px of #DDA0DD",
-     "hex": "412739 px of #123456",
-     "reserved": "412737 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.camera",
      "option": "colour",
-     "name": "132538 px of #DDA0DD",
-     "hex": "132538 px of #123456",
-     "reserved": "132538 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.invitation",
      "option": "paper",
-     "name": "420243 px of #DDA0DD",
-     "hex": "420243 px of #123456",
-     "reserved": "420244 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.choirPoster",
      "option": "paper",
-     "name": "518125 px of #DDA0DD",
-     "hex": "518170 px of #123456",
-     "reserved": "518128 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.noteMark",
      "option": "ink",
-     "name": "47930 px of #DDA0DD",
-     "hex": "47867 px of #123456",
-     "reserved": "47921 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "research",
      "api": "K.photoFrame",
      "option": "wall",
-     "name": "261817 px of #DDA0DD",
-     "hex": "261870 px of #123456",
-     "reserved": "261811 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "nora",
      "api": "C.noraBunk",
      "option": "blanket",
-     "name": "77665 px of #DDA0DD",
-     "hex": "77665 px of #123456",
-     "reserved": "77665 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "nora",
      "api": "C.noraBunk",
      "option": "pillow",
-     "name": "12448 px of #DDA0DD",
-     "hex": "12450 px of #123456",
-     "reserved": "12448 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "family",
      "api": "C.babyHand",
      "option": "sleeve",
-     "name": "46698 px of #DDA0DD",
-     "hex": "46698 px of #123456",
-     "reserved": "46698 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "family",
      "api": "C.slatHand",
      "option": "sleeve",
-     "name": "12631 px of #DDA0DD",
-     "hex": "12631 px of #123456",
-     "reserved": "12631 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "family",
      "api": "C.headHand",
      "option": "babySkin",
-     "name": "86780 px of #DDA0DD",
-     "hex": "86638 px of #123456",
-     "reserved": "86778 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "family",
      "api": "C.cameraHand",
      "option": "sleeve",
-     "name": "147240 px of #DDA0DD",
-     "hex": "147240 px of #123456",
-     "reserved": "147240 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "family",
      "api": "C.gapSmile",
      "option": "skin (face: true)",
-     "name": "1662452 px of #DDA0DD",
-     "hex": "1662452 px of #123456",
-     "reserved": "1662452 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "family",
      "api": "C.figure baby",
      "option": "mark",
-     "name": "443 px of #DDA0DD",
-     "hex": "442 px of #123456",
-     "reserved": "438 px of #F8CC00"
+     "name": "token",
+     "hex": "refused",
+     "reserved": "refused"
     },
     {
      "kit": "family",
      "api": "C.familyLook",
      "option": "hair (then Ellie is drawn)",
-     "name": "3193 px of #DDA0DD",
-     "hex": "3173 px of #123456",
+     "name": "token",
+     "hex": "refused",
      "reserved": "refused"
     }
    ],
@@ -1084,7 +965,7 @@
      "err": null,
      "sameWhenEveryStepIsFenced": true,
      "sameTwice": true,
-     "hash": "5af9094c6b3aece6"
+     "hash": "6a08ef11b959f03b"
     },
     {
      "name": "rows 4, 32: Ellie's kitchen, cams.ellie, the baby on her shoulder, two taps",
@@ -1108,7 +989,7 @@
      "err": null,
      "sameWhenEveryStepIsFenced": true,
      "sameTwice": true,
-     "hash": "5a473ca3aaa8440d"
+     "hash": "e73078332f9fc579"
     },
     {
      "name": "rows 27-29: the machine's space, the machine tucks its ticket under the counter, the karaoke console beside it",
@@ -1140,7 +1021,7 @@
      "err": null,
      "sameWhenEveryStepIsFenced": true,
      "sameTwice": true,
-     "hash": "9087f547d401f845"
+     "hash": "2264d1ccf1f9cf24"
     },
     {
      "name": "row 23: the ticket flips to the choir photograph (Machine's ticket, Research's frame, Family's choir)",
@@ -1164,7 +1045,7 @@
      "err": null,
      "sameWhenEveryStepIsFenced": true,
      "sameTwice": true,
-     "hash": "feb773b24af00ec2"
+     "hash": "7b18106f1891660b"
     },
     {
      "name": "row 26: the ticket bars on the classroom floor at cams.row26",
@@ -1172,7 +1053,7 @@
      "err": null,
      "sameWhenEveryStepIsFenced": true,
      "sameTwice": true,
-     "hash": "8dc6622d36ec36b5"
+     "hash": "bee2f70cfb10845c"
     },
     {
      "name": "row 21: study B, the square folds into the phone's delete button (the phone's rect is by its centre)",
@@ -1188,7 +1069,7 @@
      "err": null,
      "sameWhenEveryStepIsFenced": true,
      "sameTwice": true,
-     "hash": "b9a4f9fd3fc56f4d"
+     "hash": "cf20ba223e3f66e0"
     }
    ],
    "meetings": [
@@ -1254,14 +1135,14 @@
     },
     {
      "what": "the family's cake point and table line are the kitchen's (crowd family in anchors.group)",
-     "a": "family cakeAt 800.5, 716.4 floor 917",
+     "a": "family cakeAt 800.5, 716 floor 917",
      "b": "sets cake 800, 716 tableTop y 716",
      "ok": true
     },
     {
      "what": "Research's cake stands where Family's crowd asks for it (cake: K.cake)",
-     "a": "family asks {\"x\":800.5,\"y\":716.4,\"w\":156.6,\"candles\":3}",
-     "b": "research cake rect {\"x\":722.2,\"y\":652.7,\"w\":156.6,\"h\":63.7}",
+     "a": "family asks {\"x\":800.5,\"y\":716,\"w\":156.6,\"candles\":3}",
+     "b": "research cake rect {\"x\":722.2,\"y\":652.3,\"w\":156.6,\"h\":63.7}",
      "ok": true
     },
     {
@@ -1285,8 +1166,8 @@
     {
      "what": "the phone's delete button as study B's fold target: Machine gives a rect by its CENTRE, Research takes one by its top-left corner",
      "a": "phone del centre 1495.2, 782.4 117.6 x 136.8",
-     "b": "studyB given it as it is lands its top-left at 1495.2, 782.4 (off by 58.8, 68.4 px); converted it lands at 1436.4, 714",
-     "ok": false,
+     "b": "studyB given it as it is lands its top-left at 1436.4, 714 (off by 0, 0 px); converted it lands at 1436.4, 714",
+     "ok": true,
      "note": "the act page must pass {x: del.x - del.w / 2, y: del.y - del.h / 2, w: del.w, h: del.h}"
     },
     {
@@ -1321,10 +1202,10 @@
     },
     {
      "what": "the words on Machine's phone under the fingertips of Nora's hand (noraHand front layer over phone {screen: message, transcript: 1}; the thumb kept on the bottom bezel)",
-     "a": "nora: the fingertips reach 134 px in from the phone's left edge (30% of its 450 px width, phone s 9)",
-     "b": "machine: 8 strings on the screen; covered by the front layer: \"song?\" 36%, \"How does it end again?\" 18%",
-     "ok": false,
-     "note": "the message's third line and the transcript line begin under her fingers: the words lose their first letters. Either the phone keeps its words out of the left 30% between the fingers' rows when it is held, or the fingertips stop at the bezel"
+     "a": "nora: the fingertips reach 21 px in from the phone's left edge (5% of its 450 px width, phone s 9)",
+     "b": "machine: 8 strings on the screen; covered by the front layer: none",
+     "ok": true,
+     "note": "the message's third line and the transcript line begin under her fingers: the words lose their first letters. Either the phone keeps its words out of the left 5% between the fingers' rows when it is held, or the fingertips stop at the bezel"
     }
    ],
    "paletteOfTheSharedRig": [
@@ -1377,7 +1258,7 @@
      "same": true
     }
    ],
-   "ok": false
+   "ok": true
   },
   "D": {
    "calledTwice": 1214,
@@ -1433,51 +1314,51 @@
    "pixels": 4920652800,
    "tokens": {
     "night": {
-     "px": 1484094897,
+     "px": 1484507623,
      "pictures": 814
     },
     "line": {
-     "px": 29128670,
-     "pictures": 957
+     "px": 29139468,
+     "pictures": 932
     },
     "nightDeep": {
-     "px": 14965754,
+     "px": 15017029,
      "pictures": 428
     },
     "ink": {
-     "px": 29058880,
+     "px": 29018676,
      "pictures": 1830
     },
     "paper": {
-     "px": 71464724,
-     "pictures": 639
+     "px": 72406411,
+     "pictures": 673
     },
     "rec": {
-     "px": 1234870,
-     "pictures": 314
+     "px": 1213121,
+     "pictures": 300
     },
     "cream": {
-     "px": 1047759389,
-     "pictures": 1821
+     "px": 1047786136,
+     "pictures": 1827
     },
     "rule": {
-     "px": 5694326,
+     "px": 5735185,
      "pictures": 388
     },
     "slatePale": {
-     "px": 4290917,
+     "px": 4594716,
      "pictures": 420
     },
     "slate": {
-     "px": 45433331,
-     "pictures": 925
+     "px": 44555183,
+     "pictures": 920
     },
     "nightLit": {
-     "px": 17537360,
+     "px": 17537355,
      "pictures": 92
     },
     "moss": {
-     "px": 791286852,
+     "px": 791286772,
      "pictures": 497
     },
     "mossDeep": {
@@ -1489,15 +1370,15 @@
      "pictures": 237
     },
     "soft": {
-     "px": 8245267,
-     "pictures": 614
+     "px": 7966449,
+     "pictures": 603
     },
     "burnt": {
-     "px": 15744150,
+     "px": 15744173,
      "pictures": 386
     },
     "plum": {
-     "px": 672466618,
+     "px": 671679506,
      "pictures": 419
     },
     "plumDeep": {
@@ -1505,15 +1386,15 @@
      "pictures": 175
     },
     "plumPale": {
-     "px": 15327063,
-     "pictures": 186
+     "px": 15718656,
+     "pictures": 192
     },
     "forest": {
-     "px": 435779118,
+     "px": 435780464,
      "pictures": 627
     },
     "forestDeep": {
-     "px": 20617546,
+     "px": 20615556,
      "pictures": 205
     },
     "ochre": {
@@ -1540,8 +1421,8 @@
    "tokensNeverDrawn": [],
    "sharedRigTones": {
     "#4A3328": {
-     "px": 508430,
-     "pictures": 364,
+     "px": 508436,
+     "pictures": 367,
      "by": [
       "sets.classroom",
       "research.photoFrame",
@@ -1584,7 +1465,7 @@
      ]
     },
     "#F1C7A3": {
-     "px": 3446117,
+     "px": 3443896,
      "pictures": 128,
      "by": [
       "sets.classroom",
@@ -1685,8 +1566,8 @@
      ]
     },
     "#C98B62": {
-     "px": 45429175,
-     "pictures": 994,
+     "px": 45122393,
+     "pictures": 1000,
      "by": [
       "sets.classroom",
       "research.photoFrame",
@@ -1718,8 +1599,8 @@
      ]
     },
     "#3B2A22": {
-     "px": 44861983,
-     "pictures": 873,
+     "px": 44963935,
+     "pictures": 879,
      "by": [
       "research.photoFrame",
       "nora.figure:nora28",
@@ -1754,8 +1635,8 @@
    },
    "sharedRigDrawingColours": {
     "#16121A": {
-     "px": 5011317,
-     "pictures": 986,
+     "px": 5014747,
+     "pictures": 992,
      "by": [
       "sets.classroom",
       "nora.figure:nora28",
@@ -1773,15 +1654,6 @@
       "family.familyLook"
      ]
     },
-    "#5B1020": {
-     "px": 338,
-     "pictures": 8,
-     "by": [
-      "sets.classroom",
-      "family.classSitter",
-      "family.classKid"
-     ]
-    },
     "#FFFFFF": {
      "px": 33938,
      "pictures": 131,
@@ -1791,10 +1663,10 @@
      ]
     }
    },
-   "antialiasedBlendPx": 34753405,
-   "edgeRowPx": 58667,
-   "edgeRowColours": 252,
-   "unexplainedFringePx": 147422,
+   "antialiasedBlendPx": 34784834,
+   "edgeRowPx": 58817,
+   "edgeRowColours": 253,
+   "unexplainedFringePx": 147166,
    "worstFringe": [
     {
      "call": "sets.setGuides size 22",
@@ -1906,7 +1778,7 @@
     }
    ],
    "ghosted": {
-    "px": 2113451,
+    "px": 2113334,
     "colours": 30,
     "calls": [
      "research.studyB fold 1 clear 0.5",
@@ -1962,20 +1834,20 @@
      "largestPx": 281518
     },
     "machine.sixNotes": {
-     "px": 30584,
-     "pictures": 21,
-     "clusters": 21,
+     "px": 1420,
+     "pictures": 1,
+     "clusters": 1,
      "notDots": 0,
      "inTheUniformButton": 0,
-     "largestPx": 3272
+     "largestPx": 1420
     },
     "nora.figure:nora12": {
-     "px": 1790,
-     "pictures": 70,
-     "clusters": 70,
-     "notDots": 59,
-     "inTheUniformButton": 70,
-     "largestPx": 65
+     "px": 8765,
+     "pictures": 76,
+     "clusters": 76,
+     "notDots": 0,
+     "inTheUniformButton": 76,
+     "largestPx": 131
     },
     "nora.figure:nora28": {
      "px": 5794,
@@ -1986,7 +1858,7 @@
      "largestPx": 151
     },
     "nora.noraFace": {
-     "px": 293783,
+     "px": 294223,
      "pictures": 49,
      "clusters": 49,
      "notDots": 0,
@@ -2080,7 +1952,7 @@
     "exactPx": 0,
     "exact": {},
     "flatInsideTheGuardsTolerance": [],
-    "fringePxInsideTheGuardsTolerance": 110236
+    "fringePxInsideTheGuardsTolerance": 111260
    },
    "hexesInKitFiles": {
     "kit/ep02_kit.js": {
@@ -2088,14 +1960,14 @@
      "rigTones": [],
      "rigDraw": [],
      "other": {
-      "#F8CC00": "line 55",
-      "#E0B000": "line 55",
-      "#B7A6E3": "line 55",
-      "#E4DCF6": "line 55",
-      "#8F7CC2": "line 56",
-      "#86CFEA": "line 56",
-      "#CDEFFA": "line 56",
-      "#FF2BD6": "line 56"
+      "#F8CC00": "line 64",
+      "#E0B000": "line 64",
+      "#B7A6E3": "line 64",
+      "#E4DCF6": "line 64",
+      "#8F7CC2": "line 65",
+      "#86CFEA": "line 65",
+      "#CDEFFA": "line 65",
+      "#FF2BD6": "line 65"
      },
      "inComments": 1
     },
@@ -2156,7 +2028,7 @@
      "inComments": 0
     }
    },
-   "ok": false
+   "ok": true
   },
   "F": {
    "tests": 210,
@@ -2164,13 +2036,13 @@
    "nothingAdded": true,
    "left": [],
    "before": {
-    "world": 60,
+    "world": 62,
     "people": 27,
     "cast": 7,
     "poses": 151
    },
    "after": {
-    "world": 60,
+    "world": 62,
     "people": 27,
     "cast": 7,
     "poses": 151
@@ -2225,13 +2097,12 @@
      "s": "DELETE",
      "cls": "exact",
      "of": "DELETE",
-     "drawn": 43,
-     "minPx": 11.61,
+     "drawn": 33,
+     "minPx": 25.8,
      "maxPx": 43,
      "by": [
-      "sets.bedroom (from 11.61 px)",
-      "machine.phone (from 12.47 px)",
-      "machine.phoneStand (from 12.9 px)",
+      "sets.bedroom (from 38.7 px)",
+      "machine.phone (from 25.8 px)",
       "nora.noraHand (from 34.4 px)"
      ]
     },
@@ -2239,13 +2110,12 @@
      "s": "SEND",
      "cls": "exact",
      "of": "SEND",
-     "drawn": 92,
-     "minPx": 11.61,
+     "drawn": 74,
+     "minPx": 25.2,
      "maxPx": 43,
      "by": [
-      "sets.bedroom (from 11.61 px)",
-      "machine.phone (from 12.18 px)",
-      "machine.phoneStand (from 12.9 px)",
+      "sets.bedroom (from 38.7 px)",
+      "machine.phone (from 25.2 px)",
       "nora.noraHand (from 34.4 px)"
      ]
     },
@@ -2335,66 +2205,66 @@
      "s": "ELLIE",
      "cls": "part",
      "of": "ELLIE • little sister",
-     "drawn": 27,
-     "minPx": 11.7,
+     "drawn": 24,
+     "minPx": 23.4,
      "maxPx": 39,
      "by": [
-      "machine.phone (from 11.7 px)"
+      "machine.phone (from 23.4 px)"
      ]
     },
     {
      "s": " • ",
      "cls": "part",
      "of": "ELLIE • little sister",
-     "drawn": 27,
-     "minPx": 11.7,
+     "drawn": 24,
+     "minPx": 23.4,
      "maxPx": 39,
      "by": [
-      "machine.phone (from 11.7 px)"
+      "machine.phone (from 23.4 px)"
      ]
     },
     {
      "s": "little sister",
      "cls": "part",
      "of": "ELLIE • little sister",
-     "drawn": 27,
-     "minPx": 11.7,
+     "drawn": 24,
+     "minPx": 23.4,
      "maxPx": 39,
      "by": [
-      "machine.phone (from 11.7 px)"
+      "machine.phone (from 23.4 px)"
      ]
     },
     {
      "s": "Still awake? Can",
      "cls": "part",
      "of": "Still awake? Can you send the boat song?",
-     "drawn": 27,
-     "minPx": 12.18,
+     "drawn": 23,
+     "minPx": 25.2,
      "maxPx": 42,
      "by": [
-      "machine.phone (from 12.18 px)"
+      "machine.phone (from 25.2 px)"
      ]
     },
     {
      "s": "you send the boat",
      "cls": "part",
      "of": "Still awake? Can you send the boat song?",
-     "drawn": 27,
-     "minPx": 12.18,
+     "drawn": 23,
+     "minPx": 25.2,
      "maxPx": 42,
      "by": [
-      "machine.phone (from 12.18 px)"
+      "machine.phone (from 25.2 px)"
      ]
     },
     {
      "s": "song?",
      "cls": "part",
      "of": "Still awake? Can you send the boat song?",
-     "drawn": 27,
-     "minPx": 12.18,
+     "drawn": 23,
+     "minPx": 25.2,
      "maxPx": 42,
      "by": [
-      "machine.phone (from 12.18 px)"
+      "machine.phone (from 25.2 px)"
      ]
     },
     {
@@ -2423,11 +2293,11 @@
      "s": "How does it end again?",
      "cls": "exact",
      "of": "How does it end again?",
-     "drawn": 7,
-     "minPx": 11.6,
+     "drawn": 3,
+     "minPx": 24,
      "maxPx": 40,
      "by": [
-      "machine.phone (from 11.6 px)"
+      "machine.phone (from 24 px)"
      ]
     },
     {
@@ -2823,10 +2693,10 @@
      ]
     },
     {
-     "s": "TAKE 1",
-     "cls": "exact",
+     "s": "TAKE ",
+     "cls": "part",
      "of": "TAKE 1",
-     "drawn": 20,
+     "drawn": 22,
      "minPx": 22,
      "maxPx": 132,
      "by": [
@@ -2835,27 +2705,15 @@
      ]
     },
     {
-     "s": "TAKE ",
-     "cls": "part",
-     "of": "TAKE 1",
-     "drawn": 2,
-     "minPx": 54.91,
-     "maxPx": 132,
-     "by": [
-      "research.envelope (from 132 px)",
-      "research.takeDrop (from 54.91 px)"
-     ]
-    },
-    {
      "s": "1",
      "cls": "number",
      "of": null,
-     "drawn": 2,
-     "minPx": 58.66,
+     "drawn": 22,
+     "minPx": 23.5,
      "maxPx": 141,
      "by": [
-      "research.envelope (from 141 px)",
-      "research.takeDrop (from 58.66 px)"
+      "research.envelope (from 23.5 px)",
+      "research.takeDrop (from 37.6 px)"
      ]
     }
    ],
@@ -2890,7 +2748,7 @@
     "px": 26,
     "s": "Hackmann,"
    },
-   "under22": 44,
+   "under22": 31,
    "inCaptionBand": [],
    "outsideTitleSafe": [],
    "offCanvasTexts": 0,
@@ -2910,24 +2768,6 @@
      "strings": 4,
      "smallestPx": 11,
      "at": "machine.ticket s 0.5"
-    },
-    {
-     "fn": "machine.phone",
-     "strings": 9,
-     "smallestPx": 11.6,
-     "at": "machine.phone message s 2.9"
-    },
-    {
-     "fn": "sets.bedroom",
-     "strings": 2,
-     "smallestPx": 11.61,
-     "at": "sets.bedroom cams.close"
-    },
-    {
-     "fn": "machine.phoneStand",
-     "strings": 2,
-     "smallestPx": 12.9,
-     "at": "machine.phoneStand back, the phone, front (the header's order)"
     },
     {
      "fn": "research.studyA",
@@ -3299,192 +3139,6 @@
      "kind": "draws",
      "where": "sheet code",
      "text": "POPP.figure(g, 'sam', { x: 110 + k * 150, y: 600, scale: .55, pose, drawing: d, facing: k === 1 ? -1 : 1, seat: seated ? 90 : undefined });"
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "line": 5,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "const onChair = (g, r) => sam(r.anchors.chair, { pose: 'sit_phone', label: 'stand-in' });"
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "line": 9,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "panel(1680, 96, 480, { set: 'bedroom', cam: 'wide', title: 'the same at 480 px wide', cast: (g, r) => sam(r.anchors.chair, { pose: 'sit_phone', label: false }), note: false });"
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "line": 10,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "panel(2200, 96, 320, { set: 'bedroom', cam: 'wide', title: 'at 320', cast: (g, r) => sam(r.anchors.chair, { pose: 'sit_phone', label: false }), note: false });"
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "line": 16,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "sam(r.anchors.chair, { pose: 'sit_phone', label: false });"
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "line": 19,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "panel(cx[1], cy[0], cw, { set: 'bedroom', cam: 'close', title: 'close', cast: (g, r) => sam(r.anchors.chair, { pose: 'sit_phone', label: false }), size: 17 });"
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "line": 24,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "const kid = (g, d) => { sam(d.seat, { who: 'boy', pose: 'sit_table', label: false, extra: { scale: d.fs * S.SC.boy } }); };"
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "line": 29,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "panel(xs[4], y, w, { set: 'bedroom', cam: 'bed', opts: { phone: 'pillow' }, title: 'phone: \\'pillow\\', marks.bed (final take)', cast: (g, r) => sam(r.anchors.bedSeat, { pose: 'sit', label: 'stand-in' "
-    },
-    {
-     "file": "kit/sheets/sets/rooms_a.js",
-     "line": 5,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "const kid = (g, d) => { sam(d.seat, { pose: 'sit_table', label: d.boy ? 'the boy' : false, extra: { scale: d.fs * SC.boy, table: { top: d.top.y } } }); };"
-    },
-    {
-     "file": "kit/sheets/sets/rooms_a.js",
-     "line": 6,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "const n12 = (g, r) => sam(r.anchors.front, { who: 'nora12', label: 'stand-in, nora12 height' });"
-    },
-    {
-     "file": "kit/sheets/sets/rooms_a.js",
-     "line": 18,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "const el = (g, r) => sam(r.anchors.ellie, { label: 'stand-in' });"
-    },
-    {
-     "file": "kit/sheets/sets/rooms_a.js",
-     "line": 19,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "const elq = (g, r) => sam(r.anchors.ellie, { label: false });"
-    },
-    {
-     "file": "kit/sheets/sets/rooms_a.js",
-     "line": 25,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "panel(1820, y2, 480, { set: 'classroom', cam: 'wide', opts: { sitter: (g, d) => { sam(d.seat, { pose: 'sit_table', label: false, extra: { scale: d.fs * SC.boy, table: { top: d.top.y } } }); } }, cast:"
-    },
-    {
-     "file": "kit/sheets/sets/rooms_b.js",
-     "line": 17,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "sam(r.anchors.nora, { label: 'stand-in' });"
-    },
-    {
-     "file": "kit/sheets/sets/rooms_b.js",
-     "line": 19,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "const famq = (g, r) => { sam(r.anchors.nora, { label: false }); };"
-    },
-    {
-     "file": "kit/sheets/sets/rooms_b.js",
-     "line": 26,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "panel(sx(1, 5), sy(5), w, { set: 'familyKitchen', cam: 'aside', cast: (g, r) => sam(r.anchors.steps[3], { label: false }), title: 'aside (steps[3])', size: 17 });"
-    },
-    {
-     "file": "kit/sheets/sets/row26.js",
-     "line": 14,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32",
-     "where": "sheet code",
-     "text": "sam(m, { label: false });"
-    },
-    {
-     "file": "kit/sheets/sets/sheet_common.js",
-     "line": 37,
-     "ids": [
-      "sam"
-     ],
-     "kind": "draws",
-     "where": "sheet code",
-     "text": "const info = POPP.figure(g, 'sam', opts);"
     }
    ],
    "inComments": 4,
@@ -3577,192 +3231,10 @@
      "ids": [
       "sam"
      ]
-    },
-    {
-     "file": "kit/sheets/sets/bedroom.js",
-     "where": "sheet code",
-     "lines": [
-      5,
-      9,
-      10,
-      16,
-      19,
-      24,
-      29
-     ],
-     "ids": [
-      "sam"
-     ]
-    },
-    {
-     "file": "kit/sheets/sets/rooms_a.js",
-     "where": "sheet code",
-     "lines": [
-      5,
-      6,
-      18,
-      19,
-      25
-     ],
-     "ids": [
-      "sam"
-     ]
-    },
-    {
-     "file": "kit/sheets/sets/rooms_b.js",
-     "where": "sheet code",
-     "lines": [
-      17,
-      19,
-      26
-     ],
-     "ids": [
-      "sam"
-     ]
-    },
-    {
-     "file": "kit/sheets/sets/row26.js",
-     "where": "sheet code",
-     "lines": [
-      14
-     ],
-     "ids": [
-      "sam"
-     ]
-    },
-    {
-     "file": "kit/sheets/sets/sheet_common.js",
-     "where": "sheet code",
-     "lines": [
-      37
-     ],
-     "ids": [
-      "sam"
-     ]
     }
    ],
    "inKitCode": [],
-   "inSheetPages": [
-    {
-     "at": "kit/sheets/sets/bedroom.js:5",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/bedroom.js:9",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/bedroom.js:10",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/bedroom.js:16",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/bedroom.js:19",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/bedroom.js:24",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/bedroom.js:29",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_a.js:5",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_a.js:6",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_a.js:18",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_a.js:19",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_a.js:25",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_b.js:17",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_b.js:19",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/rooms_b.js:26",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/row26.js:14",
-     "ids": [
-      "sam"
-     ],
-     "via": "sam() of kit/sheets/sets/sheet_common.js:32"
-    },
-    {
-     "at": "kit/sheets/sets/sheet_common.js:37",
-     "ids": [
-      "sam"
-     ],
-     "via": null
-    }
-   ],
+   "inSheetPages": [],
    "inAKitsOwnAdditiveProof": [
     {
      "at": "kit/sheets/family/proof.html:46",
@@ -3856,101 +3328,10 @@
      "kind": "draws"
     }
    ],
-   "ok": false
+   "ok": true
   }
  },
  "problems": [
-  {
-   "section": "C",
-   "severity": "blocker",
-   "what": "nora.noraBunk threw on 6 documented calls",
-   "detail": [
-    "nora.noraBunk t 0: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 0.9: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 1.1: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 1.3: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 2.5: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)",
-    "nora.noraBunk t 4: Cannot read properties of null (reading 'drawing') @ Object.noraBunk (kit/nora.js:950:106) < A.bg [as run] (kit/sheets/all/proof_calls.js:292:89)"
-   ]
-  },
-  {
-   "section": "C",
-   "severity": "should_fix",
-   "what": "a returned anchor has a coordinate that is undefined: research.studyD: bars[1] (7 calls)",
-   "detail": "research.studyD t 8.5"
-  },
-  {
-   "section": "C",
-   "severity": "should_fix",
-   "what": "a returned anchor has a coordinate that is undefined: research.studyD: scale (1 calls)",
-   "detail": "research.studyD t 22.5"
-  },
-  {
-   "section": "C",
-   "severity": "should_fix",
-   "what": "a returned anchor has a coordinate that is undefined: research.anxietyCard: scale (3 calls)",
-   "detail": "research.anxietyCard t 0"
-  },
-  {
-   "section": "C",
-   "severity": "should_fix",
-   "what": "a returned anchor has a coordinate that is NaN: family.classKid: lap[0], lap[1] (83 calls)",
-   "detail": "family.classKid 1 with a desk (look 1)"
-  },
-  {
-   "section": "C",
-   "severity": "should_fix",
-   "what": "nora.figure:nora28 leaves the context changed: lineWidth, lineCap, lineJoin, fillStyle, strokeStyle (18 documented calls)",
-   "detail": "nora.nora28 e2_n28_chair_ticket as its header stages it, t 0.8 (lineWidth: 1 -> 4.978437900543213; lineCap: butt -> round; lineJoin: miter -> round; fillStyle: #26334a -> #c98b62; strokeStyle: #000000 -> #16121a)"
-  },
-  {
-   "section": "C",
-   "severity": "should_fix",
-   "what": "where two kits meet: the phone's delete button as study B's fold target: Machine gives a rect by its CENTRE, Research takes one by its top-left corner",
-   "detail": {
-    "what": "the phone's delete button as study B's fold target: Machine gives a rect by its CENTRE, Research takes one by its top-left corner",
-    "a": "phone del centre 1495.2, 782.4 117.6 x 136.8",
-    "b": "studyB given it as it is lands its top-left at 1495.2, 782.4 (off by 58.8, 68.4 px); converted it lands at 1436.4, 714",
-    "ok": false,
-    "note": "the act page must pass {x: del.x - del.w / 2, y: del.y - del.h / 2, w: del.w, h: del.h}"
-   }
-  },
-  {
-   "section": "C",
-   "severity": "should_fix",
-   "what": "where two kits meet: the words on Machine's phone under the fingertips of Nora's hand (noraHand front layer over phone {screen: message, transcript: 1}; the thumb kept on the bottom bezel)",
-   "detail": {
-    "what": "the words on Machine's phone under the fingertips of Nora's hand (noraHand front layer over phone {screen: message, transcript: 1}; the thumb kept on the bottom bezel)",
-    "a": "nora: the fingertips reach 134 px in from the phone's left edge (30% of its 450 px width, phone s 9)",
-    "b": "machine: 8 strings on the screen; covered by the front layer: \"song?\" 36%, \"How does it end again?\" 18%",
-    "ok": false,
-    "note": "the message's third line and the transcript line begin under her fingers: the words lose their first letters. Either the phone keeps its words out of the left 30% between the fingers' rows when it is held, or the fingertips stop at the bezel"
-   }
-  },
-  {
-   "section": "C",
-   "severity": "minor",
-   "what": "a page's callback is not fenced: machine K.ticket {mask}",
-   "detail": "globalAlpha, lineWidth, fillStyle, strokeStyle, transform"
-  },
-  {
-   "section": "C",
-   "severity": "minor",
-   "what": "a page's callback is not fenced: family C.classKid {desk}",
-   "detail": "globalAlpha, lineWidth, fillStyle, strokeStyle, transform"
-  },
-  {
-   "section": "C",
-   "severity": "minor",
-   "what": "a page's callback is not fenced: family C.babyHand {finger}",
-   "detail": "globalAlpha, lineWidth, fillStyle, strokeStyle, transform"
-  },
-  {
-   "section": "C",
-   "severity": "minor",
-   "what": "a page's callback is not fenced: family C.slatHand {slat}",
-   "detail": "globalAlpha, lineWidth, fillStyle, strokeStyle, transform"
-  },
   {
    "section": "E",
    "severity": "minor",
@@ -3984,50 +3365,15 @@
   {
    "section": "E",
    "severity": "minor",
-   "what": "machine.sixNotes draws rec (30584 px in 21 pictures) and design/LOOK.md's list of what rec may be does not name it",
+   "what": "machine.sixNotes draws rec (1420 px in 1 pictures) and design/LOOK.md's list of what rec may be does not name it",
    "detail": {
-    "px": 30584,
-    "pictures": 21,
-    "clusters": 21,
+    "px": 1420,
+    "pictures": 1,
+    "clusters": 1,
     "notDots": 0,
     "inTheUniformButton": 0,
-    "largestPx": 3272
+    "largestPx": 1420
    }
-  },
-  {
-   "section": "E",
-   "severity": "should_fix",
-   "what": "28 colour options draw whatever they are given (a token name read as a CSS colour, a hex that is no token, a reserved colour)",
-   "detail": [
-    "sets K.setGuides {colour}",
-    "research K.sourceCard {bar}",
-    "research K.sourceCard {fill}",
-    "research K.studyD {barColour}",
-    "research K.studyD {bg}",
-    "research K.studyB {ink}",
-    "research K.labSquare {colour}",
-    "research K.labButton {colour}",
-    "research K.labFinger {colour}",
-    "research K.thoughtBubble {fill}",
-    "research K.foldSquare {back}",
-    "research K.outline {fill}",
-    "research K.selfPortrait {paper}",
-    "research K.latchBox {colour}",
-    "research K.camera {colour}",
-    "research K.invitation {paper}",
-    "research K.choirPoster {paper}",
-    "research K.noteMark {ink}",
-    "research K.photoFrame {wall}",
-    "nora C.noraBunk {blanket}",
-    "nora C.noraBunk {pillow}",
-    "family C.babyHand {sleeve}",
-    "family C.slatHand {sleeve}",
-    "family C.headHand {babySkin}",
-    "family C.cameraHand {sleeve}",
-    "family C.gapSmile {skin (face: true)}",
-    "family C.figure baby {mark}",
-    "family C.familyLook {hair (then Ellie is drawn)}"
-   ]
   },
   {
    "section": "G",
@@ -4052,24 +3398,6 @@
   {
    "section": "G",
    "severity": "minor",
-   "what": "machine.phone draws 9 strings under 22 px at some documented size (smallest 11.6 px)",
-   "detail": "machine.phone message s 2.9"
-  },
-  {
-   "section": "G",
-   "severity": "minor",
-   "what": "sets.bedroom draws 2 strings under 22 px at some documented size (smallest 11.61 px)",
-   "detail": "sets.bedroom cams.close"
-  },
-  {
-   "section": "G",
-   "severity": "minor",
-   "what": "machine.phoneStand draws 2 strings under 22 px at some documented size (smallest 12.9 px)",
-   "detail": "machine.phoneStand back, the phone, front (the header's order)"
-  },
-  {
-   "section": "G",
-   "severity": "minor",
    "what": "research.studyA draws 5 strings under 22 px at some documented size (smallest 13 px)",
    "detail": "research.studyA in a box 960 x 540 (the card is under 22 px there: the header says so)"
   },
@@ -4090,30 +3418,6 @@
    "severity": "minor",
    "what": "research.books draws 2 strings under 22 px at some documented size (smallest 15 px)",
    "detail": "research.books s 0.5"
-  },
-  {
-   "section": "H",
-   "severity": "blocker",
-   "what": "sheet pages draw a shared cast id as a stand-in: 17 places in kit/sheets/sets/bedroom.js, kit/sheets/sets/rooms_a.js, kit/sheets/sets/rooms_b.js, kit/sheets/sets/row26.js, kit/sheets/sets/sheet_common.js",
-   "detail": [
-    "kit/sheets/sets/bedroom.js:5 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/bedroom.js:9 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/bedroom.js:10 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/bedroom.js:16 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/bedroom.js:19 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/bedroom.js:24 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/bedroom.js:29 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_a.js:5 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_a.js:6 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_a.js:18 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_a.js:19 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_a.js:25 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_b.js:17 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_b.js:19 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/rooms_b.js:26 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/row26.js:14 (through sam() of kit/sheets/sets/sheet_common.js:32)",
-    "kit/sheets/sets/sheet_common.js:37"
-   ]
   }
  ],
  "fonts": [
@@ -4152,9 +3456,9 @@
  },
  "framesSheet": {
   "file": "kit/sheets/all/proof_frames.png",
-  "bytes": 604222,
+  "bytes": 602496,
   "under1200000": true
  },
- "callsDigest": "34129795:4309",
+ "callsDigest": "d989567e:4309",
  "ok": false
 }

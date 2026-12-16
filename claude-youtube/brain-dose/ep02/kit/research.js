@@ -24,6 +24,8 @@
  *   Numbers   on screen: 22; 80.52% 69.27% 52.98%; the ticks 0% 25% 50% 75% 100%; 113; the cards' years. No others.
  *   Colours   POPW.ep02.TOK only; no rec, no ochre. The source card's bar is forest (BDR.sourceCard is not used: it
  *             writes "[n] Authors (Year), Journal" with an ochre bar; this file's card has BDR's measures).
+ *             Every colour option (ink, bg, fill, bar, colour, paper, wall ...) takes a token's NAME ('plum') or its
+ *             value (TOK.plum) and throws on anything else (POPW.ep02.col).
  *   Caption   nothing that must be read sits in x 480-1440, y 960-1026 on any full-frame board.
  *
  * SOURCE CARDS (the boards draw their own; call this only for a card on its own)
@@ -38,7 +40,8 @@
  *       microphone hangs on a hook at its right (to x +224). 'idle' ticks step with t; 'score' = the three bars, small.
  *   K.studyD(g, box, {t, cues, from, open, title, note, marks, beats, barColour, edge})   the score display, then the question
  *       cues  open 0, source 0.5, axis 1.0, title 1.5, excited 6.0, anxious 8.25, none 10.5, note 12.0, highest 15.0,
- *             close 22.0, question 22.5, scale 23.0, finding 25.5 (and labels: one time for all three bar labels)
+ *             close 22.0, question 22.5, scale 23.0, finding 25.5 (and labels: one time for all three bar labels, or
+ *             {excited, anxious, none: seconds}: each bar's label at its own time, before its bar rises (row 28b))
  *       from  = the console's screen rect: the display opens out of it over 4 drawings from cue open (open 0-1 drives
  *             that by hand; while it opens the result is {open, panel}). title: false = no MEAN ACCURACY tag.
  *             note: false = no small line. beats {excited | none | anxious: [seconds]} = a pop on that value.
@@ -75,7 +78,8 @@
  *       and a hand, the lower row a dashed place; each trial the square comes and goes in both rows and only the
  *       top row presses; the button is removed; the square is held; the top group's thought (square, then a shock),
  *       the lower group's (square, then nothing); the top square folds into `target`.
- *       target = the phone's delete button rect in page px (the fold runs 10 drawings from cue fold, or drive
+ *       target = the phone's delete button rect in page px: phone(...).del as Machine returns it (a CENTRE rect: it
+ *       carries rot) or a top-left {x, y, w, h} (the fold runs 10 drawings from cue fold, or drive
  *       fold 0-1 yourself); targetR = its corner radius; clear 0-1 fades the rest of the board.
  *       -> {rows [2: {screen, square, slot, button {top, base}, finger, person, head, bubble}], learn [4 rects],
  *           fold (0-1), foldRect, source, square (the top row's square)}
@@ -85,7 +89,8 @@
  *   K.labButton(g, x, y, s, {press 0-1, ghost, alpha, colour, shade}) -> {top, cap, base, rest, w, h}   origin = middle of its base; 160 x 126
  *   K.labFinger(g, x, y, s, {rot, halo, alpha, colour}) -> {tip, wrist}   a pictogram hand, the fingertip at (x, y); 124 x 292, rot leans the cuff
  *   K.labScreen(g, x, y, w, h, {turn 0-1, cable 'in' | 'loose', wob, square, squareSize, lit, k, rays, standTo, bezel})
- *       -> {rect, centre, square, foot, back, plug, socket}   centre (x, y); turn 0.5 = edge-on, 1 = its back
+ *       -> {rect, centre, square, foot, back, plug, socket}   centre (x, y); turn 0.5 = edge-on, 1 = its back;
+ *       bezel = the frame's colour, a token name (default ink; it is not a width)
  *   K.thoughtBubble(g, x, y, w, h, {to {x, y}, k, puffs 0-3, fill}) -> the room inside it (rect)
  *   K.foldSquare(g, from (rect), to (rect), u 0-1, {colour, back, r}) -> the rect now (u 1 = exactly `to`)
  *
@@ -112,20 +117,26 @@
  *       keeps 22 px). A spine is 92 thick and as long as its words. n: 1 = the first alone. u 0-1 = the second
  *       sliding in from the right (0 = not there, 1 = home). lay 'stand' = upright, the words reading down.
  *       -> {first, second (its home), secondNow, top, right}
- *   K.envelope(g, x, y, s, {rot, seal: false, figure 'lato', alpha}) -> {rect, centre, top, bottom, words}
+ *   K.envelope(g, x, y, s, {rot, seal: false, figure 'lato' (default) | 'marcellus', alpha}) -> {rect, centre, top, bottom, words}
  *       sealed, marked TAKE 1 at 44 px; origin its centre; 320 x 200 at s 1. Marcellus draws the figure 1 like a
- *       capital I: figure: 'lato' sets that one figure in Lato.
+ *       capital I, so by default that one figure is set in Lato; figure: 'marcellus' gives the earlier all-Marcellus
+ *       TAKE I. Keep it at s .55 or more in the frame (24 px type).
  *   K.latchBox(g, x, y, s, {open 0-1, latch 0-1, layer 'all' | 'back' | 'front', colour, inside, lid, metal})
  *       -> {rect, mouth, inside, latch, top, base}   origin = the middle of its base; 420 x 230 shut; night colours,
  *       a cream line. Draw 'back', then what falls in, then 'front'.
- *   K.takeDrop(g, x, y, s, {t, cues {drop 0, lid 0.9, latch 1.4}, from {x, y}, envScale 0.78, figure, envelope: false})
+ *   K.takeDrop(g, x, y, s, {t, cues {drop 0, lid 0.9, latch 1.4}, from {x, y}, envScale 0.78, figure (as the envelope: Lato 1 by default), envelope: false})
  *       (x, y, s) = the box. The envelope waits at `from` (page px), falls (6 drawings) and goes down inside; the
  *       lid comes down (3 drawings); the latch swings shut (2 drawings, two ticks). -> {box, mouth, latch, envelope, shut, latched, landed}
  *
  * SMALL PROPS (rows 23-25)
- *   K.camera(g, x, y, s, {dir 1 | -1, colour, top}) -> {rect, lens, button, grip, centre}   a compact camera, front on;
- *       240 x 152, origin its centre; the grip and the shutter are on the side away from dir. Also K.camera(g, {x, y,
- *       w, h, dir}): Family's cameraHand takes it as is (camera: K.camera).
+ *   K.camera(g, x, y, s, {dir 1 | -1, look, colour, top, shutter, grip, rim, barrel, glass, rot, lw}) -> {rect, lens, button, grip, centre}
+ *       a compact camera, front on; 240 x 152, origin its centre; the grip and the shutter are on the side away from
+ *       dir. Colours (D1): a paper body, a slatePale top band, shutter and grip, a nightDeep lens barrel with ink
+ *       glass in a rule rim, so it reads against Nora's slate cardigan, the plum kitchen and cameraHand's nightDeep
+ *       sleeve. look: 'slate' = the earlier slate body; colour (the body), top, shutter, grip, rim, barrel, glass
+ *       override one part each. Also K.camera(g, {x, y, w, h, dir}, opts): the object form (a rect and its dir; s =
+ *       w / 240) takes the options as its second argument; Family's cameraHand takes it as is (camera: K.camera)
+ *       and Nora's figure calls it with {lw, rot}.
  *   K.invitation(g, x, y, s, {rot, paper, trim}) -> {rect, centre, note}   the solo invitation: one note mark; 280 x 190
  *   K.choirPoster(g, x, y, s, {rot, paper}) -> {rect, centre, top}   ornament, note marks, ruled bars; no words; 320 x 440
  *   K.noteMark(g, x, y, h, {flag: false, ink})   one note; (x, y) = its head
@@ -143,6 +154,8 @@
   if (!POPW || !POPW.ep02) throw new Error('research.js: load kit/ep02_kit.js first');
   if (!BDR || !BDR.sourceCard) throw new Error('research.js: load brain-dose/kit/bd_research.js first');
   const K = POPW.ep02, TOK = K.TOK, LW = K.LW, TAU = Math.PI * 2, DEG = Math.PI / 180, W = 1920, H = 1080;
+  // every colour option: a token's name or value (POPW.ep02.col), else the default; anything else throws
+  const C_ = (v, d) => K.col(v, d, 'research.js colour option');
   const FRAME = Object.freeze({ x: 0, y: 0, w: W, h: H });
 
   // ------------------------------------------------------------------ every string this file can write (STORY.md, exactly)
@@ -186,7 +199,7 @@
     o = o || {}; g.save(); const px = BDR.font(g, o.role || 'value', o.size); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
     const w = g.measureText(s).width, x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
     const ea = BDR.edgeAlpha(g, x0, y - px * 0.75, w, px, s);
-    if (ea > 0) { g.globalAlpha *= ea; g.fillStyle = o.colour || TOK.ink; g.fillText(s, x0, y); }
+    if (ea > 0) { g.globalAlpha *= ea; g.fillStyle = C_(o.colour, 'ink'); g.fillText(s, x0, y); }
     ls0(g); g.restore();
     return { x: x0, y: y - px * 0.75, w, h: px };
   }
@@ -227,7 +240,7 @@
     o = o || {}; s = s || 1;
     g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.scale(s, s);
     g.lineCap = 'round'; g.lineJoin = 'round';
-    const lw = (o.lw != null ? o.lw : LW) / s, ink = o.ink || TOK.ink; g.lineWidth = lw; g.strokeStyle = ink;
+    const lw = (o.lw != null ? o.lw : LW) / s, ink = C_(o.ink, 'ink'); g.lineWidth = lw; g.strokeStyle = ink;
     let a; try { a = fn(lw, ink) || {}; } finally { g.restore(); }
     const cs = Math.cos(o.rot || 0), sn = Math.sin(o.rot || 0);
     return mapA(a, p => ({ x: x + (p.x * cs - p.y * sn) * s, y: y + (p.x * sn + p.y * cs) * s }), s);
@@ -242,10 +255,10 @@
     g.save(); g.lineJoin = 'round';
     const body = () => { g.beginPath(); g.moveTo(x - bw / 2, y); g.lineTo(x - bw / 2, y - bh + bw * 0.42); g.arc(x, y - bh + bw * 0.5, bw / 2, Math.PI, 0); g.lineTo(x + bw / 2, y); g.closePath(); };
     const head = () => { g.beginPath(); g.arc(x, y - bh - hr * 1.25, hr, 0, TAU); };
-    if (o.outline) { g.strokeStyle = o.line || TOK.forest; g.lineWidth = o.lw || Math.max(1.5, h * 0.06); if (o.fill) { g.fillStyle = o.fill; body(); g.fill(); head(); g.fill(); } body(); g.stroke(); head(); g.stroke(); }
+    if (o.outline) { g.strokeStyle = C_(o.line, 'forest'); g.lineWidth = o.lw || Math.max(1.5, h * 0.06); if (o.fill) { g.fillStyle = C_(o.fill); body(); g.fill(); head(); g.fill(); } body(); g.stroke(); head(); g.stroke(); }
     else {
-      if (o.halo) { g.strokeStyle = o.halo; g.lineWidth = o.haloW || Math.max(3, h * 0.05); body(); g.stroke(); head(); g.stroke(); }
-      g.fillStyle = o.fill || TOK.forest; body(); g.fill(); head(); g.fill();
+      if (o.halo) { g.strokeStyle = C_(o.halo); g.lineWidth = o.haloW || Math.max(3, h * 0.05); body(); g.stroke(); head(); g.stroke(); }
+      g.fillStyle = C_(o.fill, 'forest'); body(); g.fill(); head(); g.fill();
     }
     g.restore();
     return { head: { x, y: y - bh - hr * 1.25, r: hr }, top: y - bh - hr * 2.25, w: bw };
@@ -279,18 +292,18 @@
     if (o.pulse && o.pulse !== 1) scaleAbout(g, 0, h / 2, o.pulse);
     const k = t == null ? 1 : prog(t, 0, 2);
     g.beginPath(); g.rect(-2, -2, (w + 4) * k, h + 4); g.clip();
-    g.fillStyle = o.fill || TOK.line; rr(g, 0, 0, w, h, 6); g.fill();
-    g.fillStyle = o.bar || TOK.forest; g.fillRect(0, 0, bar, h);
+    g.fillStyle = C_(o.fill, 'line'); rr(g, 0, 0, w, h, 6); g.fill();
+    g.fillStyle = C_(o.bar, 'forest'); g.fillRect(0, 0, bar, h);
     const edge = -2 + (w + 4) * k - 2, rev = o.reveal || [];
     let shown = 0, newest = null;
     for (const u of U) {
       if (k < 1 && u.x + u.w > edge) continue;                            // never a partial word while it wipes on
       if (rev[u.i] != null && t != null && D(t) < D(rev[u.i])) continue;  // a unit held back for its word
-      BDR.font(g, u.bold ? 'source' : 'sourceJ'); g.fillStyle = o.ink || TOK.ink; g.fillText(u.str, u.x, 41); shown++;
+      BDR.font(g, u.bold ? 'source' : 'sourceJ'); g.fillStyle = C_(o.ink, 'ink'); g.fillText(u.str, u.x, 41); shown++;
       if (rev[u.i] != null && t != null && (!newest || D(rev[u.i]) >= D(rev[newest.i]))) newest = u;
     }
     // a reading mark under the unit that has just arrived (it stays until the next arrives, 14 drawings at most)
-    if (o.mark !== false && newest && D(t) - D(rev[newest.i]) < 14) { g.fillStyle = o.bar || TOK.forest; g.fillRect(newest.x, 49, newest.w * prog(t, rev[newest.i], 2), 4); }
+    if (o.mark !== false && newest && D(t) - D(rev[newest.i]) < 14) { g.fillStyle = C_(o.bar, 'forest'); g.fillRect(newest.x, 49, newest.w * prog(t, rev[newest.i], 2), 4); }
     ls0(g); g.restore();
     return Object.assign(box, { shown, text: S.text });
   }
@@ -325,17 +338,17 @@
     const A = { panel: { x: bx.x, y: bx.y, w: bx.w, h: bx.h }, bars: [], open: 1 };
     // opening out of the console's screen: the cream panel grows from o.from to the box (nothing is written until it is open)
     const kOpen = o.open != null ? clamp(o.open, 0, 1) : o.from ? prog(t, c.open, 4) : 1;
-    const ink = o.ink || TOK.ink;
+    const ink = C_(o.ink, 'ink');
     if (kOpen < 1) {
       if (kOpen <= 0 && o.open == null && !at(t, c.open)) return Object.assign(A, { open: 0, panel: o.from });
       const r = lerpRect(o.from || bx, bx, kOpen);
-      g.save(); g.fillStyle = o.bg || TOK.cream; g.strokeStyle = ink; g.lineWidth = o.lw || LW; g.lineJoin = 'round';
+      g.save(); g.fillStyle = C_(o.bg, 'cream'); g.strokeStyle = ink; g.lineWidth = o.lw || LW; g.lineJoin = 'round';
       rr(g, r.x, r.y, r.w, r.h, 8 * (1 - kOpen)); g.fill(); g.stroke(); g.restore();
       return Object.assign(A, { open: kOpen, panel: r });
     }
     const closing = since(t, c.close), kc = closing < 0 ? 0 : prog(t, c.close, 4), shut = closing >= 4;
     BDR.within(g, bx, () => {
-      if (o.bg !== false) { g.fillStyle = o.bg || TOK.cream; g.fillRect(0, 0, W, H); }
+      if (o.bg !== false) { g.fillStyle = C_(o.bg, 'cream'); g.fillRect(0, 0, W, H); }
       g.save(); scaleAbout(g, piv.x, piv.y, z);
       if (!shut) {
         // hairline grid and ticks, 0 to 100%
@@ -346,11 +359,11 @@
         });
         if (o.title !== false && at(t, c.title) && closing < 0) BDR.tag(g, TEXT.title, 1100, 205, { kind: 'solid', colour: TOK.forest, align: 'center', size: 32, t: t == null ? null : t - c.title });
         TEXT.bars.forEach((b, i) => {
-          const cue = c[b.key], cx = dX(i), v = parseFloat(b.value), lab = c.labels != null ? Math.min(c.labels, cue == null ? 1e9 : cue) : cue;
+          const cue = c[b.key], cx = dX(i), v = parseFloat(b.value), lt = c.labels != null && typeof c.labels === 'object' ? c.labels[b.key] : c.labels, lab = lt != null ? Math.min(lt, cue == null ? 1e9 : cue) : cue;
           if (at(t, cue)) {
             const k = prog(t, cue, 4), top = dY(v * k * (1 - kc)), r = Math.min(8, (DAX.y0 - top) / 2);
             if (DAX.y0 - top > 0.5) {
-              g.fillStyle = o.barColour || TOK.forest; g.beginPath(); g.moveTo(cx - DAX.bw / 2, DAX.y0); g.lineTo(cx - DAX.bw / 2, top + r); g.quadraticCurveTo(cx - DAX.bw / 2, top, cx - DAX.bw / 2 + r, top);
+              g.fillStyle = C_(o.barColour, 'forest'); g.beginPath(); g.moveTo(cx - DAX.bw / 2, DAX.y0); g.lineTo(cx - DAX.bw / 2, top + r); g.quadraticCurveTo(cx - DAX.bw / 2, top, cx - DAX.bw / 2 + r, top);
               g.lineTo(cx + DAX.bw / 2 - r, top); g.quadraticCurveTo(cx + DAX.bw / 2, top, cx + DAX.bw / 2, top + r); g.lineTo(cx + DAX.bw / 2, DAX.y0); g.closePath(); g.fill();
             }
             A.bars[i] = { key: b.key, value: v, rect: { x: cx - DAX.bw / 2, y: top, w: DAX.bw, h: DAX.y0 - top }, top: { x: cx, y: top } };
@@ -369,14 +382,14 @@
     if (o.edge) { g.save(); g.strokeStyle = ink; g.lineWidth = o.lw || LW; g.lineJoin = 'round'; g.strokeRect(bx.x, bx.y, bx.w, bx.h); g.restore(); }
     // anchors in output px
     const out = { open: 1, shut, panel: A.panel, axis: M.rect({ x: DAX.x0, y: DAX.y1, w: DAX.x1 - DAX.x0, h: DAX.y0 - DAX.y1 }), zero: M.pt({ x: DAX.x0, y: DAX.y0 }).y,
-      bars: A.bars.map(b => b && { key: b.key, value: b.value, rect: M.rect(b.rect), top: M.pt(b.top), valueBox: M.rect(b.valueBox) }),
+      bars: Array.from(A.bars, b => b ? { key: b.key, value: b.value, rect: M.rect(b.rect), top: M.pt(b.top), valueBox: M.rect(b.valueBox) } : null),
       note: M.rect(A.note), source: A.source ? M.fixed.rect(A.source) : null };
     if (A.anxiety) for (const kk of ['question', 'scale', 'finding']) out[kk] = M.rect(A.anxiety[kk]);
     return out;
   }
   // the question, the seven-point scale and the finding, centred on (cx, cy); s scales it (1: the question is 84 px)
   function anxietyDraw(g, cx, cy, s, o) {
-    const t = o.t, c = o.cues, ink = o.ink || TOK.ink, A = {};
+    const t = o.t, c = o.cues, ink = C_(o.ink, 'ink'), A = {};
     g.save(); g.translate(cx, cy); g.scale(s, s); g.lineJoin = 'round'; g.lineCap = 'round';
     if (at(t, c.question)) { const k = pop(t, c.question, [1.06, 0.985]); g.save(); scaleAbout(g, 0, -90, k); A.question = type(g, TEXT.question, 0, -60, { role: 'value', size: 84, align: 'center', colour: ink }); g.restore(); }
     const sx = i => (i - 3) * 116, sy = 70;
@@ -398,7 +411,7 @@
       g.restore(); A.finding = { x: -bw / 2, y: fy - bh / 2, w: bw, h: bh };
     }
     g.restore();
-    const R = r => r && ({ x: cx + r.x * s, y: cy + r.y * s, w: r.w * s, h: r.h * s });
+    const R = r => r ? ({ x: cx + r.x * s, y: cy + r.y * s, w: r.w * s, h: r.h * s }) : null;
     return { question: A.question ? { x: cx + (A.question.x) * s, y: cy + A.question.y * s, w: A.question.w * s, h: A.question.h * s } : null, scale: R(A.scale), finding: R(A.finding) };
   }
   // the same question and finding on their own (a card to stand beside the console): centre (x, y), scale s
@@ -406,7 +419,7 @@
     o = o || {}; s = s || 1; const c = Object.assign({ card: 0, question: 0.25, scale: 0.75, finding: 3.0 }, o.cues || {}), t = o.t;
     if (!at(t, c.card)) return null;
     const w = 1380 * s, h = (o.marks ? 560 : 500) * s, r = { x: x - w / 2, y: y - h / 2, w, h };
-    if (o.card !== false) { g.save(); g.fillStyle = o.bg || TOK.cream; g.strokeStyle = o.ink || TOK.ink; g.lineWidth = o.lw || LW; g.lineJoin = 'round'; rr(g, r.x, r.y, r.w, r.h, 14 * s); g.fill(); g.stroke(); g.restore(); }
+    if (o.card !== false) { g.save(); g.fillStyle = C_(o.bg, 'cream'); g.strokeStyle = C_(o.ink, 'ink'); g.lineWidth = o.lw || LW; g.lineJoin = 'round'; rr(g, r.x, r.y, r.w, r.h, 14 * s); g.fill(); g.stroke(); g.restore(); }
     return Object.assign(anxietyDraw(g, x, y - 20 * s, s, { t, cues: c, marks: o.marks, ink: o.ink, scale: o.scale }), { card: r });
   }
 
@@ -453,14 +466,14 @@
   // ================================================================== STUDY B: the lab pieces (Lovibond et al. 2009)
   const SQC = { slate: TOK.slate, moss: TOK.moss, plum: TOK.plum, burnt: TOK.burnt };
   const SQ_ORDER = ['slate', 'moss', 'plum', 'burnt'];
-  const sqCol = c => SQC[c] || c || TOK.burnt;
+  const sqCol = c => SQC[c] || C_(c, 'burnt');
   // one coloured square, centre (x, y). lit 0 = a dashed place; k = a pop; rays 1 | 2 = it has just lit (flat ticks, no glow)
   function labSquare(g, x, y, size, o) {
-    o = o || {}; const col = sqCol(o.colour), ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, k = o.k || 1, r = size * 0.07, lit = o.lit == null ? 1 : o.lit;
+    o = o || {}; const col = sqCol(o.colour), ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW, k = o.k || 1, r = size * 0.07, lit = o.lit == null ? 1 : o.lit;
     g.save(); g.translate(x, y); g.scale(k, k); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = lw / k;
     if (o.alpha != null) g.globalAlpha *= o.alpha;
     if (lit) { rr(g, -size / 2, -size / 2, size, size, r); g.fillStyle = col; g.fill(); g.strokeStyle = ink; g.stroke(); }
-    else { g.setLineDash([size * 0.1, size * 0.075]); rr(g, -size / 2, -size / 2, size, size, r); g.strokeStyle = o.ghost || TOK.soft; g.stroke(); g.setLineDash([]); }
+    else { g.setLineDash([size * 0.1, size * 0.075]); rr(g, -size / 2, -size / 2, size, size, r); g.strokeStyle = C_(o.ghost, 'soft'); g.stroke(); g.setLineDash([]); }
     if (lit && o.rays) {
       g.strokeStyle = ink; g.lineWidth = lw * 1.25 / k;
       for (let i = 0; i < 8; i++) { const a = i * TAU / 8, cs = Math.cos(a), sn = Math.sin(a), e = size / 2 / Math.max(Math.abs(cs), Math.abs(sn)), r0 = e + size * (0.08 + 0.05 * o.rays), r1 = r0 + size * 0.12; seg(g, cs * r0, sn * r0, cs * r1, sn * r1); }
@@ -473,7 +486,7 @@
     o = o || {}; s = s || 1; const k = o.k || 1;
     g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.scale(s * k, s * k); g.lineCap = 'round'; g.lineJoin = 'miter'; g.miterLimit = 6;
     if (o.alpha != null) g.globalAlpha *= o.alpha;
-    g.strokeStyle = o.ghost ? (o.ghostInk || TOK.soft) : (o.ink || TOK.ink); g.lineWidth = (o.lw != null ? o.lw : LW) * (o.weight || 2.1) / (s * k);
+    g.strokeStyle = o.ghost ? (C_(o.ghostInk, 'soft')) : (C_(o.ink, 'ink')); g.lineWidth = (o.lw != null ? o.lw : LW) * (o.weight || 2.1) / (s * k);
     if (o.ghost) g.setLineDash([9, 7]);
     g.beginPath(); g.moveTo(13, -38); g.lineTo(-15, -3); g.lineTo(13, -9); g.lineTo(-13, 38); g.stroke();
     g.restore();
@@ -483,7 +496,7 @@
   function outcomeSlot(g, x, y, size, o) {
     o = o || {}; const k = o.k || 1;
     g.save(); g.translate(x, y); g.scale(k, k); g.lineJoin = 'round'; g.lineCap = 'round';
-    g.setLineDash([size * 0.1, size * 0.085]); g.strokeStyle = o.ghostInk || TOK.soft; g.lineWidth = (o.lw != null ? o.lw : LW) / k; rr(g, -size / 2, -size / 2, size, size, size * 0.16); g.stroke(); g.setLineDash([]);
+    g.setLineDash([size * 0.1, size * 0.085]); g.strokeStyle = C_(o.ghostInk, 'soft'); g.lineWidth = (o.lw != null ? o.lw : LW) / k; rr(g, -size / 2, -size / 2, size, size, size * 0.16); g.stroke(); g.setLineDash([]);
     g.restore();
     if (o.mark) shockMark(g, x, y, size / 112 * k, { ghost: o.mark === 'ghost', ink: o.ink, lw: o.lw, alpha: o.markAlpha, k: o.markK, ghostInk: o.ghostInk });
     return { x: x - size / 2, y: y - size / 2, w: size, h: size };
@@ -492,7 +505,7 @@
   function thenMark(g, x0, x1, y, o) {
     o = o || {}; const k = o.k == null ? 1 : o.k; if (k <= 0) return;
     const xe = lerp(x0, x1, k), a = Math.min(13, Math.abs(x1 - x0) * 0.3) * (o.size || 1);
-    g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = o.ink || TOK.ink; g.lineWidth = (o.lw != null ? o.lw : LW) * 1.15;
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = C_(o.ink, 'ink'); g.lineWidth = (o.lw != null ? o.lw : LW) * 1.15;
     g.beginPath(); g.moveTo(x0, y); g.lineTo(xe, y); if (k >= 1) { g.moveTo(x1 - a, y - a); g.lineTo(x1, y); g.lineTo(x1 - a, y + a); } g.stroke(); g.restore();
   }
   // the square lab button: origin = the middle of its base on the desk. press 0-1; ghost = a dashed place (no button)
@@ -503,13 +516,13 @@
       const A = { top: { x: 0, y: capTop - 16 }, cap: { x: -48, y: capTop - 32, w: 96, h: 32 + capH }, base: { x: -80, y: -62, w: 160, h: 62 }, rest: { x: 0, y: -52 - 42 - 16 }, w: 160, h: 126 };
       if (o.alpha != null) g.globalAlpha *= o.alpha;
       if (o.ghost) {
-        g.save(); g.setLineDash([11, 9]); g.strokeStyle = o.ghostInk || TOK.soft; rr(g, -80, -62, 160, 62, 6); g.stroke(); rr(g, -48, -126, 96, 64, 6); g.stroke(); g.restore();
+        g.save(); g.setLineDash([11, 9]); g.strokeStyle = C_(o.ghostInk, 'soft'); rr(g, -80, -62, 160, 62, 6); g.stroke(); rr(g, -48, -126, 96, 64, 6); g.stroke(); g.restore();
         return A;
       }
       rr(g, -80, -34, 160, 34, 5); paint(g, TOK.soft);                         // the base: its front
       rr(g, -80, -62, 160, 30, 6); paint(g, TOK.rule);                         // and its top
-      rr(g, -48, capTop, 96, capH + 8, 5); paint(g, o.shade || TOK.forestDeep);   // the cap: its front
-      rr(g, -48, capTop - 32, 96, 34, 7); paint(g, o.colour || TOK.forest);    // and its square top
+      rr(g, -48, capTop, 96, capH + 8, 5); paint(g, C_(o.shade, 'forestDeep'));   // the cap: its front
+      rr(g, -48, capTop - 32, 96, 34, 7); paint(g, C_(o.colour, 'forest'));    // and its square top
       return A;
     });
   }
@@ -526,8 +539,8 @@
         g.roundRect(2, -236, 62, 40, 6); g.roundRect(-8, -292, 82, 50, 8);                     // the wrist, and a cuff
       };
       if (o.alpha != null) g.globalAlpha *= o.alpha;
-      if (o.halo) { path(); g.strokeStyle = o.halo; g.lineWidth = 7; g.lineJoin = 'round'; g.stroke(); }
-      path(); g.fillStyle = o.colour || TOK.forest; g.fill();
+      if (o.halo) { path(); g.strokeStyle = C_(o.halo); g.lineWidth = 7; g.lineJoin = 'round'; g.stroke(); }
+      path(); g.fillStyle = C_(o.colour, 'forest'); g.fill();
       return { tip: { x: 0, y: 0 }, wrist: { x: 33, y: -292 } };
     });
   }
@@ -535,11 +548,11 @@
   // on the back: a socket under a small shock plate and a cable, 'in' or 'loose' (wob rocks the loose plug);
   // square = a colour name to show on the face, standTo = the y its foot rests on
   function labScreen(g, x, y, w, h, o) {
-    o = o || {}; const ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, turn = clamp(o.turn || 0, 0, 1);
+    o = o || {}; const ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW, turn = clamp(o.turn || 0, 0, 1);
     const sx = Math.max(0.05, Math.abs(Math.cos(turn * Math.PI))), back = turn > 0.5, foot = o.standTo != null ? o.standTo - y : h / 2 + h * 0.2 + 10;
     const loose = o.cable === 'loose', gx = w * 0.13, sy0 = h * 0.2;
     g.save(); g.translate(x, y); g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = ink; g.lineWidth = lw;
-    g.fillStyle = o.bezel || ink; g.fillRect(-w * 0.05, h / 2 - 2, w * 0.1, foot - 8 - h / 2); rr(g, -w * 0.2, foot - 10, w * 0.4, 10, 4); g.fill();
+    g.fillStyle = C_(o.bezel, ink); g.fillRect(-w * 0.05, h / 2 - 2, w * 0.1, foot - 8 - h / 2); rr(g, -w * 0.2, foot - 10, w * 0.4, 10, 4); g.fill();
     const cable = () => {   // the cable comes up through the desk behind the stand
       g.save(); g.scale(sx, 1); g.lineWidth = lw * 1.7;
       g.beginPath(); g.ellipse(gx, foot, 15, 5, 0, 0, TAU); g.fillStyle = ink; g.fill();
@@ -551,11 +564,11 @@
       }
       g.restore();
     };
-    if (sx < 0.95) { g.fillStyle = o.bezel || ink; const dw = 18 * (1 - sx); g.fillRect(sx * w / 2 - 1, -h / 2 + 8, dw, h - 16); }   // its side, while it turns
+    if (sx < 0.95) { g.fillStyle = C_(o.bezel, ink); const dw = 18 * (1 - sx); g.fillRect(sx * w / 2 - 1, -h / 2 + 8, dw, h - 16); }   // its side, while it turns
     g.save(); g.scale(sx, 1); g.lineWidth = lw;
     if (!back) {
-      rr(g, -w / 2, -h / 2, w, h, 12); g.fillStyle = o.bezel || ink; g.fill();
-      const b = Math.max(9, w * 0.04); rr(g, -w / 2 + b, -h / 2 + b, w - 2 * b, h - 2 * b, 5); g.fillStyle = o.screen || TOK.paper; g.fill();
+      rr(g, -w / 2, -h / 2, w, h, 12); g.fillStyle = C_(o.bezel, ink); g.fill();
+      const b = Math.max(9, w * 0.04); rr(g, -w / 2 + b, -h / 2 + b, w - 2 * b, h - 2 * b, 5); g.fillStyle = C_(o.screen, 'paper'); g.fill();
     } else {
       rr(g, -w / 2, -h / 2, w, h, 12); paint(g, TOK.soft);
       rr(g, -w * 0.34, -h * 0.36, w * 0.68, h * 0.4, 8); g.stroke();
@@ -574,9 +587,9 @@
   }
   // a thought bubble, centre (x, y); to = the head it rises from (three puffs). k = a pop. -> the room inside it
   function thoughtBubble(g, x, y, w, h, o) {
-    o = o || {}; const ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, k = o.k == null ? 1 : o.k, n = o.lobes || 10;
+    o = o || {}; const ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW, k = o.k == null ? 1 : o.k, n = o.lobes || 10;
     const lobe = Math.min(w, h) * 0.21, rx = w / 2 - lobe, ry = h / 2 - lobe;
-    g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.fillStyle = o.fill || TOK.paper; g.strokeStyle = ink;
+    g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.fillStyle = C_(o.fill, 'paper'); g.strokeStyle = ink;
     if (o.to) {
       const dx = x - o.to.x, dy = y - o.to.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, edge = L - 1 / Math.hypot(ux / (w / 2), uy / (h / 2));
       [[0.14, 6], [0.42, 10], [0.74, 15]].forEach(([u, r], i) => { if (o.puffs != null && i >= o.puffs) return; g.lineWidth = lw; g.beginPath(); g.arc(o.to.x + ux * edge * u, o.to.y + uy * edge * u, r, 0, TAU); g.fill(); g.stroke(); });
@@ -592,7 +605,7 @@
   // The square folding into a target rect (the phone's delete button): the right half folds over the left, the lower
   // half folds up, the quarter settles into the target's shape. u 0 = the square `from`, u 1 = exactly `to`.
   function foldSquare(g, from, to, u, o) {
-    o = o || {}; u = clamp(u, 0, 1); const col = sqCol(o.colour), back = o.back || TOK.burntDeep, ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW;
+    o = o || {}; u = clamp(u, 0, 1); const col = sqCol(o.colour), back = C_(o.back, 'burntDeep'), ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW;
     g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = ink; g.lineWidth = lw;
     const R = (x, y, w, h, fill, r) => { if (Math.abs(w) < 0.75 || Math.abs(h) < 0.75) return; rr(g, Math.min(x, x + w), Math.min(y, y + h), Math.abs(w), Math.abs(h), r || 0); g.fillStyle = fill; g.fill(); g.stroke(); };
     let Q;
@@ -615,13 +628,13 @@
     'button: the square lab button pops in on its base. ask: a plain finger comes in over it and hovers, undecided (a bob every 3 drawings): HOLD here for the script\'s second on the button.',
     'press: the finger goes down, the cap sinks (held 6 drawings, then it lifts). noShock: the shock mark goes dashed and the slot pulses: no shock.'];
   function studyBSquare(g, box, o) {
-    o = o || {}; const c = cuesOf('studyBSquare', o), t = o.t, bx = box || FRAME, dark = !!o.dark, ink = o.ink || (dark ? TOK.line : TOK.ink), lw = o.lw != null ? o.lw : LW;
+    o = o || {}; const c = cuesOf('studyBSquare', o), t = o.t, bx = box || FRAME, dark = !!o.dark, ink = C_(o.ink, dark ? 'line' : 'ink'), lw = o.lw != null ? o.lw : LW;
     const z = driftZ(o, t, c.light, (c.noShock == null ? 10 : c.noShock) + 3), piv = { x: 960, y: 540 }, M = mapper(bx, z, piv);
     const SQ = { x: 520, y: 400, size: 330 }, SL = { x: 1010, y: 400, size: 220 }, BTN = { x: 1400, y: 890, s: 1.45 };
     const ghostInk = dark ? TOK.mossPale : TOK.soft, noBg = o.bg === false || (dark && !o.bg);
     const A = {};
     BDR.within(g, bx, () => {
-      if (!noBg) { g.fillStyle = o.bg || TOK.cream; g.fillRect(0, 0, W, H); }
+      if (!noBg) { g.fillStyle = C_(o.bg, 'cream'); g.fillRect(0, 0, W, H); }
       g.save(); scaleAbout(g, piv.x, piv.y, z);
       const lit = at(t, c.light), dl = since(t, c.light);
       A.square = labSquare(g, SQ.x, SQ.y, SQ.size, { colour: o.colour || 'burnt', lit, k: lit ? pop(t, c.light) : 1, rays: lit && dl < 2 ? dl + 1 : 0, ink, lw, ghost: ghostInk });
@@ -635,7 +648,7 @@
       }
       if (at(t, c.button)) {
         const dp = since(t, c.press), down = dp >= 1 && dp < 7 ? 1 : dp === 0 ? 0.5 : 0;
-        const b = labButton(g, BTN.x, BTN.y, BTN.s * pop(t, c.button), { press: down, ink, lw, colour: o.buttonColour || (dark ? TOK.cream : null), shade: o.buttonShade || (dark ? TOK.grid : null) });
+        const b = labButton(g, BTN.x, BTN.y, BTN.s * pop(t, c.button), { press: down, ink, lw, colour: o.buttonColour ? C_(o.buttonColour) : dark ? TOK.cream : null, shade: o.buttonShade ? C_(o.buttonShade) : dark ? TOK.grid : null });
         A.button = b;
         if (at(t, c.ask)) {
           const da = since(t, c.ask), hover = { x: b.rest.x, y: b.rest.y - 74 };
@@ -643,7 +656,7 @@
           if (dp >= 0 && dp < 7) tip = dp === 0 ? { x: b.rest.x, y: lerp(hover.y, b.top.y, 0.6) } : b.top;
           else if (da < 3) { const u = easeOut((da + 1) / 4); tip = { x: lerp(hover.x + 110, hover.x, u), y: lerp(hover.y - 150, hover.y, u) }; }
           else tip = { x: hover.x, y: hover.y - (dp >= 7 ? 0 : (Math.floor(da / 3) % 2) * 10) };
-          labFinger(g, tip.x, tip.y, 1.3, { rot: 0.3, colour: o.fingerColour || (dark ? TOK.line : null), halo: noBg ? null : (o.bg || TOK.cream) }); A.finger = tip;
+          labFinger(g, tip.x, tip.y, 1.3, { rot: 0.3, colour: o.fingerColour ? C_(o.fingerColour) : dark ? TOK.line : null, halo: noBg ? null : C_(o.bg, 'cream') }); A.finger = tip;
         }
       }
       g.restore();
@@ -658,12 +671,12 @@
     'cable: the loose plug rocks (4 drawings, two ticks). HOLD.', 'back: both turn back (6 drawings). same: both squares pop once: from the seat they look exactly the same.'];
   const TURN = [0.15, 0.33, 0.47, 0.67, 0.85, 1];
   function studyBScreens(g, box, o) {
-    o = o || {}; const c = cuesOf('studyBScreens', o), t = o.t, bx = box || FRAME, ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW;
+    o = o || {}; const c = cuesOf('studyBScreens', o), t = o.t, bx = box || FRAME, ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW;
     const z = driftZ(o, t, c.turn == null ? 0 : c.turn, (c.same == null ? 6.5 : c.same) + 2), piv = { x: 960, y: 540 }, M = mapper(bx, z, piv);
     const deskY = 800, XS = [500, 1290], loose = o.loose == null ? 1 : o.loose, A = { screens: [], buttons: [] };
     if (!at(t, c.in)) return A;
     BDR.within(g, bx, () => {
-      if (o.bg !== false) { g.fillStyle = o.bg || TOK.cream; g.fillRect(0, 0, W, H); }
+      if (o.bg !== false) { g.fillStyle = C_(o.bg, 'cream'); g.fillRect(0, 0, W, H); }
       g.save(); scaleAbout(g, piv.x, piv.y, z); g.lineCap = 'round'; g.lineJoin = 'round';
       g.strokeStyle = ink; g.lineWidth = lw; seg(g, 150, deskY, 1770, deskY);
       XS.forEach((x, i) => {
@@ -698,12 +711,13 @@
   const BL = { rows: [400, 740], floor: 100, mon: { x: 290, dy: -30, w: 270, h: 170 }, sq: 100, slot: { x: 588, dy: -30, size: 108 }, btn: { x: 830, s: 0.85 },
     ppl: { x: 1085, h: 196 }, bub: { x: 1500, dy: -48, w: 460, h: 230 }, learn: { xs: [600, 840, 1080, 1320], y: 400, size: 170, slotY: 590, slot: 104 } };
   function studyB(g, box, o) {
-    o = o || {}; const c = cuesOf('studyB', o), t = o.t, bx = box || FRAME, ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW;
+    o = o || {}; const c = cuesOf('studyB', o), t = o.t, bx = box || FRAME, ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW;
     const z = driftZ(o, t, c.squares == null ? 9 : c.squares, c.fold == null ? 38 : c.fold), piv = { x: 960, y: 570 }, M = mapper(bx, z, piv);
     const follow = o.follow || 'burnt', shocks = o.shocks || ['plum', 'burnt'], fi = SQ_ORDER.indexOf(follow), trials = (c.trials || []).filter(v => v != null);
-    const tgt = o.target ? M.inv(o.target) : null;
+    const tg = o.target && o.target.rot != null ? { x: o.target.x - o.target.w / 2, y: o.target.y - o.target.h / 2, w: o.target.w, h: o.target.h } : o.target;   // Machine's rects (they carry rot) are by their centre
+    const tgt = tg ? M.inv(tg) : null;
     const foldU = o.fold != null ? clamp(o.fold, 0, 1) : (tgt && at(t, c.fold) ? Math.min(1, (since(t, c.fold) + 1) / 10) : 0);
-    const clear = clamp(o.clear || 0, 0, 1), bg = o.bg || TOK.cream;
+    const clear = clamp(o.clear || 0, 0, 1), bg = C_(o.bg, 'cream');
     const A = { rows: [{}, {}], learn: [] };
     const sqAt = r => ({ x: BL.mon.x, y: BL.rows[r] + BL.mon.dy }), slAt = r => ({ x: BL.slot.x, y: BL.rows[r] + BL.slot.dy });
     // is the square on its screen now?
@@ -829,7 +843,7 @@
   }
   // one of the 22: an individual outline (feet at x, y; h = the tallest of them). i 0-21 picks who; k = a pop
   function outline(g, x, y, h, i, o) {
-    o = o || {}; const who = whoOf((((i | 0) % 22) + 22) % 22), ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, k = o.k || 1, fill = o.fill || TOK.paper;
+    o = o || {}; const who = whoOf((((i | 0) % 22) + 22) % 22), ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW, k = o.k || 1, fill = C_(o.fill, 'paper');
     const hh = h * who.tall, hr = hh * 0.15 * who.head, bw = hh * who.build, top = -(hh - hr * 2 - hh * 0.03), cr = bw / 2 * who.round, hy = -hh + hr, hx = hr * who.wide;
     const tone = who.tone ? TOK.soft : ink, hair = who.hair;
     g.save(); g.translate(x, y); g.scale(k, k); g.rotate(who.lean); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = lw / k; g.strokeStyle = ink;
@@ -887,9 +901,9 @@
       if (o.alpha != null) g.globalAlpha *= o.alpha;
       const deck = o.deck || 0;
       for (let d = deck; d >= 1; d--) { rr(g, -150 + d * 7, -190 + d * 6, 300, 380, 10); paint(g, d % 2 ? TOK.line : TOK.paper); }
-      rr(g, -150, -190, 300, 380, 10); paint(g, o.paper || TOK.paper);
+      rr(g, -150, -190, 300, 380, 10); paint(g, C_(o.paper, 'paper'));
       g.save(); rr(g, -148, -188, 296, 376, 9); g.clip();
-      g.strokeStyle = o.pencil || TOK.soft; g.lineWidth = 2.6; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.strokeStyle = C_(o.pencil, 'soft'); g.lineWidth = 2.6; g.lineCap = 'round'; g.lineJoin = 'round';
       const cx = 4, cy = -50, rx = 60, ry = 74, oval = []; for (let a = -100; a <= 290; a += 30) oval.push([cx + rx * Math.cos(a * DEG), cy + ry * Math.sin(a * DEG)]);
       pencil(g, oval, 1, 2.2);
       const hairPts = []; for (let i = 0; i <= 13; i++) { const hx = -52 + i * 8.6, u = clamp((hx - cx) / (rx + 2), -1, 1), yt = cy - (ry + 7) * Math.sqrt(1 - u * u); hairPts.push([hx, i % 2 ? yt + 15 + (i % 3) * 5 : yt]); }
@@ -913,7 +927,7 @@
     o = o || {}; const h = w * 1.27, k = o.k || 1;
     g.save(); g.translate(x, y); g.scale(k, k); g.rotate((hash(i, 91) - 0.5) * 0.16); g.lineJoin = 'round'; g.lineCap = 'round';
     if (o.alpha != null) g.globalAlpha *= o.alpha;
-    g.lineWidth = (o.lw != null ? o.lw : LW) * 0.85 / k; g.strokeStyle = o.ink || TOK.ink; rr(g, -w / 2, -h / 2, w, h, w * 0.08); g.fillStyle = TOK.paper; g.fill(); g.stroke();
+    g.lineWidth = (o.lw != null ? o.lw : LW) * 0.85 / k; g.strokeStyle = C_(o.ink, 'ink'); rr(g, -w / 2, -h / 2, w, h, w * 0.08); g.fillStyle = TOK.paper; g.fill(); g.stroke();
     if (w >= 22) {
       g.strokeStyle = TOK.soft; g.lineWidth = Math.max(1.4, w * 0.045); const u = w / 44, v = i % 4;
       g.beginPath(); g.ellipse(0, -h * 0.12, (7 + (i % 3)) * u, (9 + (i % 2) * 2) * u, 0, 0.3, TAU); g.stroke();
@@ -947,20 +961,20 @@
       g.fillStyle = fam[2]; g.fillRect(X(0.72), Y(0.12), R.w * 0.2, R.h * 0.34); g.fillStyle = fam[0]; g.fillRect(X(0.82) - 4, Y(0.12), 8, R.h * 0.34); g.fillRect(X(0.72), Y(0.29) - 4, R.w * 0.2, 8);
       const rowOf = []; for (let j = 0; j < 10; j++) rowOf.push([0.07 + j * 0.096, 1.1, 0.86 + 0.1 * hash(j, 3)]); folk(rowOf);
     }
-    g.restore(); rr(g, R.x, R.y, R.w, R.h, 16); g.strokeStyle = o.ink || TOK.ink; g.lineWidth = o.lw != null ? o.lw : LW; g.stroke(); g.restore();
+    g.restore(); rr(g, R.x, R.y, R.w, R.h, 16); g.strokeStyle = C_(o.ink, 'ink'); g.lineWidth = o.lw != null ? o.lw : LW; g.stroke(); g.restore();
     return R;
   }
   // a tie between two things: a plain line with a small round end at each side. It has no head: a link, not a cause.
   function tie(g, a, b, k, o) {
     o = o || {}; k = k == null ? 1 : k; if (k <= 0) return;
     const e = { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) };
-    g.save(); g.lineCap = 'round'; g.strokeStyle = o.ink || TOK.ink; g.fillStyle = o.ink || TOK.ink; g.lineWidth = (o.lw != null ? o.lw : LW) * 1.3;
+    g.save(); g.lineCap = 'round'; g.strokeStyle = C_(o.ink, 'ink'); g.fillStyle = C_(o.ink, 'ink'); g.lineWidth = (o.lw != null ? o.lw : LW) * 1.3;
     seg(g, a.x, a.y, e.x, e.y); g.beginPath(); g.arc(a.x, a.y, 8, 0, TAU); g.fill(); if (k >= 1) { g.beginPath(); g.arc(b.x, b.y, 8, 0, TAU); g.fill(); }
     g.restore();
   }
   // a memory: an older, dashed frame with a plain encounter in it (one small outline, others standing over it)
   function memoryFrame(g, R, o) {
-    o = o || {}; const k = o.k || 1, cx = R.x + R.w / 2, cy = R.y + R.h / 2, soft = o.soft || TOK.soft;
+    o = o || {}; const k = o.k || 1, cx = R.x + R.w / 2, cy = R.y + R.h / 2, soft = C_(o.soft, 'soft');
     g.save(); scaleAbout(g, cx, cy, k); g.lineJoin = 'round'; g.lineCap = 'round';
     rr(g, R.x, R.y, R.w, R.h, 14); g.fillStyle = TOK.line; g.fill(); g.setLineDash([16, 11]); g.strokeStyle = soft; g.lineWidth = (o.lw != null ? o.lw : LW) / k; g.stroke(); g.setLineDash([]);
     const fy = R.y + R.h * 0.86, ph = R.h * 0.62;
@@ -982,12 +996,12 @@
   const AL = { cols: 11, x0: 196, dx: 132, rows: [520, 852], h: 232, num: { x: 1714, y: 842, size: 136 }, strip: { x0: 500, dx: 40, y: 932, h: 78, num: { x: 1408, y: 930, size: 56 } },
     room: { x: 330, y: 170, w: 1260, h: 650 }, card: { x: 960, y: 496 }, cardMost: { x: 790, y: 496 }, cardS: 1.2, most: { x: 330, y: 545, size: 132 }, mem: { x: 1290, y: 320, w: 400, h: 352 }, small: 48 };
   function studyA(g, box, o) {
-    o = o || {}; const c = cuesOf('studyA', o), t = o.t, bx = box || FRAME, ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, every = Math.max(1, o.every || 2), pick = o.pick == null ? 5 : o.pick;
+    o = o || {}; const c = cuesOf('studyA', o), t = o.t, bx = box || FRAME, ink = C_(o.ink, 'ink'), lw = o.lw != null ? o.lw : LW, every = Math.max(1, o.every || 2), pick = o.pick == null ? 5 : o.pick;
     if (o.cues && o.cues.people != null && !('count' in o.cues)) c.count = c.people + 22 * every / 12;
     const z = driftZ(o, t, c.people == null ? 5 : c.people, (c.memory == null ? 17 : c.memory) + 3), piv = { x: 960, y: 540 }, M = mapper(bx, z, piv);
     const rooms = (c.rooms || []).filter(v => v != null), A = { people: [] };
     BDR.within(g, bx, () => {
-      if (o.bg !== false) { g.fillStyle = o.bg || TOK.cream; g.fillRect(0, 0, W, H); }
+      if (o.bg !== false) { g.fillStyle = C_(o.bg, 'cream'); g.fillRect(0, 0, W, H); }
       g.save(); scaleAbout(g, piv.x, piv.y, z); g.lineCap = 'round'; g.lineJoin = 'round';
       const dP = since(t, c.portrait), toStrip = dP < 0 ? 0 : ease(Math.min(1, (dP + 1) / 5)), dM = since(t, c.most), dA = since(t, c.all);
       // ---- a room behind the card (from the first rooms cue until `most`)
@@ -1068,12 +1082,13 @@
     o = o || {};
     return prop(g, x, y, s, o, (lw, ink) => {
       if (o.alpha != null) g.globalAlpha *= o.alpha;
-      rr(g, -160, -100, 320, 200, 8); paint(g, o.paper || TOK.paper);
+      rr(g, -160, -100, 320, 200, 8); paint(g, C_(o.paper, 'paper'));
       g.save(); g.lineWidth = lw * 0.85; g.beginPath(); g.moveTo(-158, -96); g.lineTo(0, -6); g.lineTo(158, -96); g.stroke(); g.restore();
       if (o.seal !== false) { g.beginPath(); g.arc(0, -8, 15, 0, TAU); paint(g, TOK.plum); g.save(); g.lineWidth = lw * 0.7; g.beginPath(); g.arc(0, -8, 8, 0, TAU); g.stroke(); g.restore(); }
-      // the words: Marcellus, as the look asks. Its figure 1 is drawn like a capital I; figure: 'lato' sets that one figure in Lato
+      // the words: Marcellus, as the look asks. Its figure 1 is drawn like a capital I, so that one figure is set in Lato
+      // unless figure: 'marcellus'
       let tb;
-      if (o.figure === 'lato') {
+      if (o.figure !== 'marcellus') {   // the figure 1 in Lato (D4): Marcellus draws it like a capital I
         const a = TEXT.take.slice(0, -1), b = TEXT.take.slice(-1), wa = measure(g, a, 'plaque', 44), wb = measure(g, b, 'sourceJ', 47), x0 = -(wa + wb) / 2;
         const ra = type(g, a, x0, 66, { role: 'plaque', size: 44, colour: TOK.ink }), rb = type(g, b, x0 + wa, 66, { role: 'sourceJ', size: 47, colour: TOK.ink });
         tb = { x: ra.x, y: ra.y, w: wa + wb, h: ra.h };
@@ -1087,8 +1102,8 @@
   // draw back, then what falls in, then front. Night colours and a cream line by default (it belongs to tonight's room).
   function latchBox(g, x, y, s, o) {
     o = o || {}; const open = clamp(o.open == null ? 0 : o.open, 0, 1), latch = clamp(o.latch == null ? (open > 0 ? 0 : 1) : o.latch, 0, 1), layer = o.layer || 'all';
-    return prop(g, x, y, s, Object.assign({}, o, { ink: o.ink || TOK.line }), (lw, ink) => {
-      const col = o.colour || TOK.nightLit, inside = o.inside || TOK.nightDeep, lidCol = o.lid || TOK.slate, metal = o.metal || TOK.slatePale;
+    return prop(g, x, y, s, Object.assign({}, o, { ink: C_(o.ink, 'line') }), (lw, ink) => {
+      const col = C_(o.colour, 'nightLit'), inside = C_(o.inside, 'nightDeep'), lidCol = C_(o.lid, 'slate'), metal = C_(o.metal, 'slatePale');
       const ey = lerp(-230, -430, open), ew = lerp(210, 186, open), up = open >= 0.5;
       const lid = () => {
         g.beginPath(); g.moveTo(-180, -290); g.lineTo(180, -290); g.lineTo(ew, ey); g.lineTo(-ew, ey); g.closePath(); paint(g, up ? inside : lidCol);
@@ -1129,7 +1144,7 @@
       g.restore();
     }
     latchBox(g, x, y, s, Object.assign({ layer: 'front' }, bo));
-    if (dK >= 1 && dK < 3) { g.save(); g.strokeStyle = o.ink || TOK.line; g.lineWidth = lw; g.lineCap = 'round'; const ly = y - 214 * s, r0 = (34 + 8 * (dK - 1)) * s; for (const sx of [-1, 1]) { seg(g, x + sx * r0, ly - 16 * s, x + sx * (r0 + 22 * s), ly - 30 * s); seg(g, x + sx * (r0 + 4 * s), ly + 8 * s, x + sx * (r0 + 28 * s), ly + 8 * s); } g.restore(); }
+    if (dK >= 1 && dK < 3) { g.save(); g.strokeStyle = C_(o.ink, 'line'); g.lineWidth = lw; g.lineCap = 'round'; const ly = y - 214 * s, r0 = (34 + 8 * (dK - 1)) * s; for (const sx of [-1, 1]) { seg(g, x + sx * r0, ly - 16 * s, x + sx * (r0 + 22 * s), ly - 30 * s); seg(g, x + sx * (r0 + 4 * s), ly + 8 * s, x + sx * (r0 + 28 * s), ly + 8 * s); } g.restore(); }
     return { box: A.rect, mouth: A.mouth, latch: A.latch, envelope: env ? env.rect : null, shut: dL >= 3, latched: dK >= 2, landed: dD >= 5 };
   }
 
@@ -1137,28 +1152,35 @@
   // A compact camera, front on (no brand, no words): origin its centre, 240 x 152 at s = 1. dir 1 | -1 = the side its
   // lens sits toward; the grip and the shutter button are on the other side (the hand's). Also takes Family's
   // cameraHand rect: camera(g, {x, y, w, h, dir}) (pass `camera: POPW.ep02.camera`).
+  // its colours: 'paper' (the default, D1: it reads against Nora's slate cardigan, the plum kitchen and cameraHand's
+  // nightDeep sleeve) and 'slate' (the earlier default)
+  const CAM_LOOK = {
+    paper: { body: TOK.paper, top: TOK.slatePale, shutter: TOK.slatePale, grip: TOK.slatePale, flash: TOK.rule, rim: TOK.rule, barrel: TOK.nightDeep, glass: TOK.ink },
+    slate: { body: TOK.slate, top: TOK.slatePale, shutter: TOK.rule, grip: TOK.soft, flash: TOK.line, rim: TOK.rule, barrel: TOK.ink, glass: TOK.nightDeep },
+  };
   function camera(g, x, y, s, o) {
     if (x && typeof x === 'object') { o = Object.assign({ dir: x.dir }, y && typeof y === 'object' ? y : null); s = (x.w || 240) / 240; y = x.y; x = x.x; }
     o = o || {}; const d = o.dir === -1 ? -1 : 1;
     return prop(g, x, y, s, o, (lw, ink) => {
       g.scale(d, 1);
-      rr(g, -72 - 15, -76 - 13, 30, 16, 5); paint(g, TOK.rule);                              // the shutter button (hand side)
+      const L = CAM_LOOK[o.look] || CAM_LOOK.paper, cc = (k, opt) => C_(o[opt || k], L[k]);
+      rr(g, -72 - 15, -76 - 13, 30, 16, 5); paint(g, cc('shutter'));                          // the shutter button (hand side)
       rr(g, 40, -76 - 9, 46, 12, 4); paint(g, TOK.soft);                                       // a dial
-      rr(g, -120, -76, 240, 152, 16); paint(g, o.colour || TOK.slate);                         // the body
-      g.save(); rr(g, -120, -76, 240, 152, 16); g.clip(); g.fillStyle = o.top || TOK.slatePale; g.fillRect(-120, -76, 240, 34); g.restore();
+      rr(g, -120, -76, 240, 152, 16); paint(g, cc('body', 'colour'));                          // the body
+      g.save(); rr(g, -120, -76, 240, 152, 16); g.clip(); g.fillStyle = cc('top'); g.fillRect(-120, -76, 240, 34); g.restore();
       g.save(); g.lineWidth = lw * 0.8; seg(g, -120, -42, 120, -42); g.restore(); rr(g, -120, -76, 240, 152, 16); g.stroke();
-      rr(g, -112, -30, 44, 98, 10); paint(g, TOK.soft);                                        // the grip
-      rr(g, 58, -68, 44, 20, 4); paint(g, TOK.line); rr(g, -8, -68, 26, 20, 4); paint(g, TOK.nightDeep);   // a flash window, the viewfinder
+      rr(g, -112, -30, 44, 98, 10); paint(g, cc('grip'));                                      // the grip
+      rr(g, 58, -68, 44, 20, 4); paint(g, L.flash); rr(g, -8, -68, 26, 20, 4); paint(g, TOK.nightDeep);   // a flash window, the viewfinder
       const lx = 30, ly = 18;
-      g.beginPath(); g.arc(lx, ly, 52, 0, TAU); paint(g, TOK.rule); g.beginPath(); g.arc(lx, ly, 40, 0, TAU); paint(g, TOK.ink);
-      g.beginPath(); g.arc(lx, ly, 26, 0, TAU); paint(g, TOK.nightDeep, false); g.save(); g.strokeStyle = TOK.slatePale; g.lineWidth = 4; g.beginPath(); g.arc(lx, ly, 17, Math.PI * 1.08, Math.PI * 1.5); g.stroke(); g.restore();
+      g.beginPath(); g.arc(lx, ly, 52, 0, TAU); paint(g, cc('rim')); g.beginPath(); g.arc(lx, ly, 40, 0, TAU); paint(g, cc('barrel'));   // the lens: its rim, the barrel
+      g.beginPath(); g.arc(lx, ly, 26, 0, TAU); paint(g, cc('glass'), false); g.save(); g.strokeStyle = TOK.slatePale; g.lineWidth = 4; g.beginPath(); g.arc(lx, ly, 17, Math.PI * 1.08, Math.PI * 1.5); g.stroke(); g.restore();
       return { rect: { x: -120, y: -76, w: 240, h: 152 }, lens: { x: d * lx, y: ly }, button: { x: d * -72, y: -89 }, grip: { x: d * -90, y: 19 }, centre: { x: 0, y: 0 } };
     });
   }
   // one note mark: a tilted head, a stem, a flag. (x, y) = the head's centre; h = the note's height
   function noteMark(g, x, y, h, o) {
     o = o || {}; const hw = h * 0.22;
-    g.save(); g.translate(x, y); g.fillStyle = g.strokeStyle = o.ink || TOK.ink; g.lineCap = 'round'; g.lineWidth = Math.max(2, h * 0.055);
+    g.save(); g.translate(x, y); g.fillStyle = g.strokeStyle = C_(o.ink, 'ink'); g.lineCap = 'round'; g.lineWidth = Math.max(2, h * 0.055);
     g.beginPath(); g.ellipse(0, 0, hw, hw * 0.72, -0.4, 0, TAU); g.fill(); seg(g, hw * 0.9, -hw * 0.2, hw * 0.9, -h * 0.86);
     if (o.flag !== false) { g.beginPath(); g.moveTo(hw * 0.9, -h * 0.86); g.quadraticCurveTo(hw * 2.5, -h * 0.66, hw * 1.9, -h * 0.34); g.quadraticCurveTo(hw * 2.0, -h * 0.58, hw * 0.9, -h * 0.66); g.closePath(); g.fill(); }
     g.restore();
@@ -1167,8 +1189,8 @@
   function invitation(g, x, y, s, o) {
     o = o || {};
     return prop(g, x, y, s, o, (lw, ink) => {
-      rr(g, -140, -95, 280, 190, 8); paint(g, o.paper || TOK.paper);
-      g.save(); g.strokeStyle = o.trim || TOK.moss; g.lineWidth = 3; rr(g, -126, -81, 252, 162, 4); g.stroke(); g.restore();
+      rr(g, -140, -95, 280, 190, 8); paint(g, C_(o.paper, 'paper'));
+      g.save(); g.strokeStyle = C_(o.trim, 'moss'); g.lineWidth = 3; rr(g, -126, -81, 252, 162, 4); g.stroke(); g.restore();
       noteMark(g, -8, 22, 84, { ink: TOK.ink });
       g.fillStyle = TOK.rule; rr(g, -70, 54, 140, 8, 4); g.fill(); rr(g, -46, 68, 92, 6, 3); g.fill();
       return { rect: { x: -140, y: -95, w: 280, h: 190 }, centre: { x: 0, y: 0 }, note: { x: -8, y: -10 } };
@@ -1179,7 +1201,7 @@
   function choirPoster(g, x, y, s, o) {
     o = o || {};
     return prop(g, x, y, s, o, (lw, ink) => {
-      rr(g, -160, -220, 320, 440, 6); paint(g, o.paper || TOK.paper);
+      rr(g, -160, -220, 320, 440, 6); paint(g, C_(o.paper, 'paper'));
       g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
       g.strokeStyle = TOK.moss; g.lineWidth = 6; g.strokeRect(-142, -202, 284, 404); g.strokeStyle = TOK.mossDeep; g.lineWidth = 1.6; g.strokeRect(-132, -192, 264, 384);
       for (const sx of [-1, 1]) for (const sy of [-1, 1]) { g.fillStyle = TOK.plum; g.beginPath(); g.arc(sx * 142, sy * 202, 9, 0, TAU); g.fill(); }
@@ -1231,9 +1253,9 @@
     o = o || {}; const m = Math.max(3, Math.min(r.w, r.h) * (o.edge == null ? 0.05 : o.edge)), inner = { x: r.x + m, y: r.y + m, w: r.w - 2 * m, h: r.h - 2 * m };
     let out = null;
     g.save(); g.lineJoin = 'round';
-    g.fillStyle = o.paper || TOK.paper; g.fillRect(r.x, r.y, r.w, r.h);
+    g.fillStyle = C_(o.paper, 'paper'); g.fillRect(r.x, r.y, r.w, r.h);
     g.save(); g.beginPath(); g.rect(inner.x, inner.y, inner.w, inner.h); g.clip();
-    g.fillStyle = o.wall || TOK.mossPale; g.fillRect(inner.x, inner.y, inner.w, inner.h); g.fillStyle = o.floor || TOK.mossDeep; g.fillRect(inner.x, inner.y + inner.h * 0.84, inner.w, inner.h * 0.16 + 1);
+    g.fillStyle = C_(o.wall, 'mossPale'); g.fillRect(inner.x, inner.y, inner.w, inner.h); g.fillStyle = C_(o.floor, 'mossDeep'); g.fillRect(inner.x, inner.y + inner.h * 0.84, inner.w, inner.h * 0.16 + 1);
     if (typeof o.photo === 'function') out = o.photo(g, { x: inner.x + inner.w * 0.04, y: inner.y + inner.h * 0.1, w: inner.w * 0.92, h: inner.h * 0.86 });
     else {
       const rows = [6, 7, 6], hd = inner.h * 0.075, sp = inner.w / 8.2;
@@ -1246,7 +1268,7 @@
       }
     }
     g.restore();
-    g.strokeStyle = o.ink || TOK.ink; g.lineWidth = o.lw != null ? o.lw : Math.max(1.2, LW * 0.7); g.strokeRect(inner.x, inner.y, inner.w, inner.h);
+    g.strokeStyle = C_(o.ink, 'ink'); g.lineWidth = o.lw != null ? o.lw : Math.max(1.2, LW * 0.7); g.strokeRect(inner.x, inner.y, inner.w, inner.h);
     g.restore();
     return { rect: r, inner, photo: out, gap: out && out.gap ? out.gap : null };
   }

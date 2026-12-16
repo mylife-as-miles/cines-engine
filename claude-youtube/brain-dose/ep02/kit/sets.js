@@ -13,13 +13,16 @@
  *   ... draw the cast on R.anchors (page px) ...
  *   R.front();                                    // whatever stands in front of the cast (see each room)
  * Every set is drawn for a 1920 x 1080 frame at scale 1 and to its edges (pans and pushes stay inside it).
- *   opts   x, y, scale (the camera), lw (default max(1.15, 2.75 * scale)), t (seconds), seed, wobble (0 = ruled lines),
+ *   opts   x, y, scale (the camera), lw (default max(1.15, 2.75 * scale); at a push pass lw: K.LW * Math.pow(scale, .6)
+ *          so the set's lines stay near the figures' 3-4 px: K.LW x scale makes them 22 px at z 8), t (seconds), seed, wobble (0 = ruled lines),
  *          fill: false (no field), clip: false, draw: false (anchors only), plus the room's states below.
- *   ->     {name, bg, ink, floorY (page px), scale, anchors (page px), cams (set px), state, front(g?)}
+ *   ->     {name, bg, ink, floorY (page px), scale, anchors (page px), cams (set px), state, hasFront (the room has a
+ *          front()), front(g?)}
  *   static K.<set>.cams (frozen, set px: {px, py, z} for EP.camAt / EP.frameIn), K.<set>.floorY (set px),
  *          K.<set>.field, K.<set>.ink, K.<set>.at(opts) -> the same result with nothing drawn (anchors before drawing).
  * Anchors are in PAGE px (x + X * scale): points {x, y}, rects {x, y, w, h}, lines {x0, x1, y}. All numbers below are
  * SET px (scale 1).
+ *   Each room's marks below are read at R.anchors.marks (e.g. R.anchors.marks.up).
  *   A mark  {x, y (feet), s, facing, h}: s = the figure scale to draw a person at there (POPP.ep02.SCALE.adult x the
  *           set's scale = .93 at scale 1; children's specs are smaller at the same scale); h = the standing height the
  *           room was sized for (568 adult, 454 nora12, 409 nora10, 341 ellie6: SCALE x 568).
@@ -47,6 +50,9 @@
  *          phone   'stand' (default) | 'pillow' | false. Drawn by Machine's K.phone(g, x, y, .9, {rot, t, ...phoneOpts})
  *                  (phoneOpts: its screen and states) with K.phoneStand as the stand's head; plain ones if those are
  *                  not loaded. phoneFn(g, {x, y, s, rot, on, bottom}) draws it yourself (page px; x, y = its centre).
+ *                  When the set draws K.phone itself, that phone's own anchors (send, del, recDot, dot, trace, bin,
+ *                  screen, corners ...: whatever its screen returns, page px) are added to anchors.phone and to
+ *                  anchors.standPhone / pillowPhone (the one drawn): aim bed_tap at R.anchors.phone.send.
  *          rug     false = no rug.
  *   front() redraws the desks' front halves (only when no sitter callback was given and nothing retracts).
  *   anchors chair {860, 770, floor 930, facing 1} (seat top 160 above the floor); chairBack {774, 592};
@@ -67,7 +73,8 @@
  *           back, under}. Slots: rows x 306 (second row; slot 0, the boy's: seat {306, 820}, top {411, 744, w 128}),
  *           556 (nearest her), 56; lanes A y 930 s 1, B y 890 s .93 (x - 78), C y 852 s .86 (x - 156).
  *           A sitter's figure scale is desk.fs (= .93 x desk.s x the set's scale).
- *   marks   nora = chair; bed = bedSeat; up {980, 930} (standing by the chair); byBed {1580, 880, facing -1};
+ *   marks   nora = chair; bed = bedSeat; up {988, 930} (standing by the chair: where e2_n28_rise ends, its info.next);
+ *           byBed {1580, 880, facing -1};
  *           room {520, 930} (the empty floor); row26 {1380, 930, facing -1}.
  *   cams    wide {960, 540, 1}; behind {700, 640, 1.5} (her and the floor behind her: row 3); nora {1010, 640, 1.7}
  *           (medium: chair, stand, bedside table, pillow); close {1010, 570, 3}; class {520, 640, 1.45};
@@ -117,10 +124,12 @@
  *   opts   variant 0 | 1 | 2 (or year): three birthdays: the bunting, the balloons and the cloth change.
  *   front() draws the TABLE (its cloth, plates, cups, a jug at the far end): the family stand behind it.
  *   anchors table rect {440, 716, 720 x 22}; tableTop line y 716 (x 440-1160; 234 above the floor); cake {800, 716}
- *           (kept clear); group rect {409, 327, 783 x 590}: Family's crowd rect: C.crowd(g, {kind: 'family', ...group,
- *           variant}) stands the family on y 917, its table line (y + .66 h) on this table top and its cake point on
- *           `cake`; nora = steps[0] {1340, 950, facing -1} (at the edge of the group); steps[0..3] (each 92 px further
- *           right: she steps aside); tickets[0..3] {1262 + 92 i, 950} (where a ticket slips in beside her);
+ *           (kept clear); group {409, 350, 783 x 567, tableY 716}: Family's crowd rect and table line: C.crowd(g,
+ *           {kind: 'family', ...group, variant}) stands the family on y 917 with its adults 550 px tall (the rig
+ *           figures' height at .93), its table line on this table top (tableY) and its cake point on `cake`;
+ *           nora = steps[0] {1340, 950, facing -1} (at the edge of the group); steps[0..3] (each 58 px further right:
+ *           one play of Nora's e2_n28_aside; she steps aside); tickets[0..3] {1262 + 58 i, 950} (where a ticket slips
+ *           in beside her, 78 px left of its step);
  *           handIn {984, 610, to {1270, 620}} (a hand enters at the left edge of cam `nora`, over the low end of the
  *           table); door rect {1650, 196, 200 x 624}; window rect {250, 168, 310 x 290}.
  *   marks   nora, aside (= steps[3]), door {1750, 900}, row26 {1380, 950, facing -1}.
@@ -132,16 +141,18 @@
  *   opts   niche: false = no niche (a bare wall).
  *   anchors counter line y 770; machine {960, 770} (its base, in the niche; the niche holds the prop up to about s 4.8:
  *           Machine's prop is 465 px tall at s 5, 565 with its arm at rest, about 640 at `rise`);
- *           aside {470, 770} (where it steps to); console {960, 770} (the karaoke console takes the niche) and
+ *           aside {470, 770} (where it steps to); console {960, 770, s 1.25} (the karaoke console takes the niche at
+ *           K.karaoke scale s x the set's scale: 1.5 sticks out of the arch) and
  *           beside {1480, 770} (or stands beside it); lip line y 806 (the lip is y 770-806); slot rect
  *           {810, 806, 300 x 16} (the dark under the lip in front of the machine) and slotAside {320, 806, 300 x 16};
- *           niche rect {640, 150, 640 x 620}; us {960, 1010} (where a ticket slid towards us ends);
+ *           niche rect {640, 150, 640 x 620}; us {960, 1010} (where a ticket slid towards us ends: the CENTRE of a
+ *           K.ticket; a ticket larger than s .6 there runs off the frame, so centre a larger one at y 1080 - 100 s or above);
  *           underCounter {1040, 802} and underCounterAside {550, 802}: the point just below the counter's edge for
  *           Machine's `arm: 'tuck', to` (base x + 80, counter + 32: its own default at s 3.6, in reach from s 3 up;
  *           for facing -1 use base x - 80).
  *   front() redraws the COUNTER (lip, slot and front: everything below y 770) over what was drawn: call it after the
  *           machine in row 29 and the hand and the ticket go down behind the counter. It also cuts the near feet of
- *           the machine's plinth (they dip about 3 x s px below its base) and leaves the counter's top line a hair
+ *           the machine's plinth (they dip about 12 x s px below its base: 59 px at s 5) and leaves the counter's top line a hair
  *           bolder, so call it on every frame of that shot or on none. Do not call it when something lies on the
  *           counter's front or comes towards us (the tucked ticket in `slot`, the ticket at `us`).
  *   cams    wide; machine {960, 560, 1.5}; brass {960, 600, 2.4}; slot {960, 800, 3}; aside {720, 560, 1.35}.
@@ -223,7 +234,7 @@
   const flat = (g, c, fn) => { g.beginPath(); fn(); g.fillStyle = c; g.fill(); };
 
   // anchors: set px -> page px. x-like keys move with x, y-like with y, sizes scale; everything else passes through.
-  const XK = { x: 1, x0: 1, x1: 1, cx: 1 }, YK = { y: 1, y0: 1, y1: 1, cy: 1, floor: 1 }, SK = { w: 1, h: 1, r: 1, s: 1, fs: 1, rx: 1, ry: 1 };
+  const XK = { x: 1, x0: 1, x1: 1, cx: 1 }, YK = { y: 1, y0: 1, y1: 1, cy: 1, floor: 1, tableY: 1 }, SK = { w: 1, h: 1, r: 1, s: 1, fs: 1, rx: 1, ry: 1 };
   function mapA(a, x, y, k) {
     if (a == null || typeof a !== 'object') return a;
     if (Array.isArray(a)) return a.map(v => mapA(v, x, y, k));
@@ -393,7 +404,10 @@
     const d = D2(t), run = on !== false && on !== 0;
     return { d, a: run ? (d % 9) * 40 * DEG : 20 * DEG, tick: run && ((d % 9) + 9) % 9 === 0, period: 9 / 12 };
   }
-  function bedroomLayout(o) {
+  // a 1 x 1 scratch canvas: the bedroom asks Machine's phone for its anchors here, so .at() and a drawn set agree
+  let DRY = null;
+  const dryG = () => { if (!DRY && typeof document !== 'undefined') DRY = document.createElement('canvas').getContext('2d'); return DRY; };
+  function bedroomLayout(o, F) {
     const W = BR.win, slats = brSlats(), bus = o.bus == null ? null : +o.bus;
     const busOn = bus != null && bus > 0 && bus < 1, busX = busOn ? lerp(W.ix0 - 70, W.ix1 + 70, bus) : null;
     for (const s of slats) s.lit = busOn && Math.abs(s.x + s.w / 2 - busX) < 64;
@@ -405,6 +419,11 @@
     const place = (b, rot, on) => ({ x: b.x + Math.sin(rot) * PHONE_S * 50, y: b.y - Math.cos(rot) * PHONE_S * 50, s: PHONE_S, rot, on, bottom: { x: b.x, y: b.y } });
     const standPhone = place(BR.stand, 0, 'stand'), pillowPhone = place(BR.pillowPhone, BR.pillowPhone.rot, 'pillow');
     const phoneAt = o.phone === 'pillow' ? pillowPhone : o.phone === false ? null : standPhone;
+    // the phone's own anchors (send, del, recDot ...) join its place when the set draws it: worked out here, with the same
+    // options the drawing uses, so that .at() gives them too (the drawing then only adds what is missing)
+    if (phoneAt && typeof o.phoneFn !== 'function' && K.has('phone') && dryG()) {
+      try { const pa = K.phone(dryG(), phoneAt.x, phoneAt.y, phoneAt.s, Object.assign({ rot: phoneAt.rot, t: o.t, lw: F && F.lw }, o.phoneOpts || {})); if (pa && typeof pa === 'object') for (const key in pa) if (!(key in phoneAt)) phoneAt[key] = pa[key]; } catch (e) { /* the drawing reports it: state.phoneError */ }
+    }
     const chair = { x: BR.chair.x, y: BR.chair.y, floor: BR.floorY, facing: 1, s: ADULT, h: ADULT_H };
     const bedSeat = { x: BR.bedSeat.x, y: BR.bedSeat.y, floor: BR.bedSeat.floor, facing: -1, s: ADULT, h: ADULT_H };
     return {
@@ -422,7 +441,7 @@
         deskSlots: BR_SLOTS.map((S, i) => deskAnchor({ i, row: S.row, lane: S.lane, u: 1, x: S.x, y: S.y, s: S.s, vis: 1 }, i === 0)),
         desks: desks.map(d => deskA[d.i]),
         marks: {
-          nora: chair, bed: bedSeat, up: mark(BR.chair.x + 120, BR.floorY, 1), byBed: mark(1580, 880, -1), room: mark(520, BR.floorY, 1), row26: mark(ROW26.x, BR.floorY, -1),
+          nora: chair, bed: bedSeat, up: mark(BR.chair.x + 128, BR.floorY, 1), byBed: mark(1580, 880, -1), room: mark(520, BR.floorY, 1), row26: mark(ROW26.x, BR.floorY, -1),
         },
       },
     };
@@ -536,7 +555,11 @@
     const drawPhone = p => {
       if (typeof o.phoneFn === 'function') { C.cast(o.phoneFn, p); return; }
       if (K.has('phone')) {
-        try { K.phone(g, p.x, p.y, p.s, Object.assign({ rot: p.rot, t: o.t, lw }, o.phoneOpts || {})); return; } catch (e) { L.state.phoneError = String(e && e.message || e); }
+        try {   // the phone's own anchors (send, del, recDot ...) join the anchor of its place (set px here, page px in the result)
+          const pa = K.phone(g, p.x, p.y, p.s, Object.assign({ rot: p.rot, t: o.t, lw }, o.phoneOpts || {}));
+          if (pa && typeof pa === 'object') for (const key in pa) if (!(key in p)) p[key] = pa[key];
+          return;
+        } catch (e) { L.state.phoneError = String(e && e.message || e); }
       }
       g.save(); g.translate(p.x, p.y); g.rotate(p.rot); phoneFallback(g, lw, p.s); g.restore();
     };
@@ -797,14 +820,14 @@
   // ================================================================== 5. THE FAMILY KITCHEN AT BIRTHDAYS (plum, cream line)
   const FK = deepFreeze({
     floorY: 950, yB: 860, skirt: [800, 820], table: { x0: 440, x1: 1160, y: 716 }, cake: { x: 800, y: 716 },
-    nora: { x: 1340, y: 950 }, step: 92,
+    nora: { x: 1340, y: 950 }, step: 58,   // one play of Nora's e2_n28_aside moves her 58 px at s .93
     cams: { wide: { px: 960, py: 540, z: 1 }, table: { px: 800, py: 560, z: 1.7 }, nora: { px: 1420, py: 590, z: 2.2 }, cake: { px: 800, py: 640, z: 3 }, aside: { px: 1420, py: 590, z: 1.6 }, row26: ROW26.cam },
   });
   function familyKitchenLayout(o) {
     const T = FK.table, cn = FK.cams.nora, steps = [0, 1, 2, 3].map(i => mark(FK.nora.x + i * FK.step, FK.floorY, -1));
     return { variant: ((+o.variant || +o.year || 0) % 3 + 3) % 3, anchors: {
       table: { x: T.x0, y: T.y, w: T.x1 - T.x0, h: 22 }, tableTop: { x0: T.x0, x1: T.x1, y: T.y }, cake: copy(FK.cake),
-      group: { x: 409, y: 327, w: 783, h: 590 }, nora: steps[0], steps,
+      group: { x: 409, y: 350, w: 783, h: 567, tableY: FK.table.y }, nora: steps[0], steps,
       tickets: [0, 1, 2, 3].map(i => ({ x: FK.nora.x - 78 + i * FK.step, y: FK.floorY })),
       handIn: { x: 960 - 960 / cn.z + (cn.px - 960), y: 610, to: { x: FK.nora.x - 70, y: 620 } },
       door: { x: 1650, y: 196, w: 200, h: 624 }, window: { x: 250, y: 168, w: 310, h: 290 },
@@ -890,7 +913,7 @@
   function machineSpaceLayout() {
     const y = MS.counterY;
     return { anchors: {
-      counter: { x0: 0, x1: FW, y }, machine: copy(MS.machine), aside: copy(MS.aside), console: copy(MS.console), beside: copy(MS.beside),
+      counter: { x0: 0, x1: FW, y }, machine: copy(MS.machine), aside: copy(MS.aside), console: Object.assign(copy(MS.console), { s: 1.25 }), beside: copy(MS.beside),
       slot: { x: MS.machine.x - 150, y: y + MS.lip, w: 300, h: 16 }, slotAside: { x: MS.aside.x - 150, y: y + MS.lip, w: 300, h: 16 }, lip: { x0: 0, x1: FW, y: y + MS.lip },
       niche: { x: MS.niche.x0, y: MS.niche.top, w: MS.niche.x1 - MS.niche.x0, h: y - MS.niche.top }, us: { x: 960, y: 1010 },
       underCounter: { x: MS.machine.x + MS.tuck.dx, y: y + MS.tuck.dy }, underCounterAside: { x: MS.aside.x + MS.tuck.dx, y: y + MS.tuck.dy },
@@ -925,7 +948,7 @@
   // title-safe area in page px, over whatever is on the canvas.
   function setGuides(g, res, o) {
     o = o || {};
-    const k = res.scale || 1, col = o.colour || TOK.paper, hot = TOK.burnt, sz = o.size || 15;
+    const k = res.scale || 1, col = K.col(o.colour, 'paper', 'setGuides colour'), hot = TOK.burnt, sz = o.size || 15;
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.font = `700 ${sz}px Lato, Arial, sans-serif`; g.textBaseline = 'middle';
     const placed = [];
     const tag = (s, x, y, c) => {

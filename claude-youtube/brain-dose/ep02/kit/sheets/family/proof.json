@@ -282,8 +282,8 @@
    "size": "1920x1080",
    "pixels": 2073600,
    "drawnPixels": 251855,
-   "hashWithout": "a6e0ee8b",
-   "hashWith": "a6e0ee8b",
+   "hashWithout": "84809279",
+   "hashWith": "84809279",
    "differing": 0,
    "maxChannelDelta": 0,
    "bytesEqual": true
@@ -300,11 +300,11 @@
    "poppPal": "ee6a6441:331",
    "poppLists": "c00f1a80:1444",
    "popw": "338d5ff4:1498",
-   "popwEp02": "43de658e:67",
+   "popwEp02": "31afadfe:80",
    "tok": "5e74f84e:497",
    "scale": "b67e7871:64",
    "castBeforeFamily": "93fffb4d:2232",
-   "hooksBeforeFamily": "9fc54fa9:265",
+   "hooksBeforeFamily": "8b548785:266",
    "bdr": "0686e498:290"
   },
   "with": {
@@ -315,11 +315,11 @@
    "poppPal": "ee6a6441:331",
    "poppLists": "c00f1a80:1444",
    "popw": "338d5ff4:1498",
-   "popwEp02": "43de658e:67",
+   "popwEp02": "31afadfe:80",
    "tok": "5e74f84e:497",
    "scale": "b67e7871:64",
    "castBeforeFamily": "93fffb4d:2232",
-   "hooksBeforeFamily": "9fc54fa9:265",
+   "hooksBeforeFamily": "8b548785:266",
    "bdr": "0686e498:290"
   },
   "sharedPoses": 105,

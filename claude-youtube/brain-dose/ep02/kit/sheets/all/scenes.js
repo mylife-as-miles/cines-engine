@@ -132,17 +132,27 @@
     const r = bedroomShot(g, M, { cam: 'wide', pose: 'e2_n28_chair_phone', d: 0, nora: { phoneOpts: { screen: 'recorder', state: 'stopped' } }, set: { phone: false, desks: true, sitter: C.classSitter({ look: 1, t: .2 }) }, machine: false });
     M.desks = r.a.desks.length; M.deskScales = r.a.desks.map(d => r1(d.fs));
   });
+  S('03e', 'playback_bus_blind', 'ROW 5 cams.behind: bedroom {phone: false, bus: .5}; e2_n28_chair_phone 0, phoneOpts {recorder, state playing, head .45}: the play mark and the playhead are the recorder\'s own (S9)', (g, M) => {
+    const po = { screen: 'recorder', state: 'playing', head: .45 };
+    const r = bedroomShot(g, M, { cam: 'behind', pose: 'e2_n28_chair_phone', d: 0, nora: { phoneOpts: po }, set: { phone: false, bus: .5 }, machine: false });
+    const ph = r.n.phone, an = ph ? K.phone(dry, ph.x, ph.y, ph.s, Object.assign({ rot: ph.rot }, po)) : null;
+    if (an && an.trace) { M.trace = rc(an.trace); M.trace_w_over_phone_s = r1(an.trace.w / ph.s); M.head = pt(an.head); M.play = an.play ? Object.assign(pt(an.play), { r: r1(an.play.r) }) : null; }
+    M.phoneInHand = ph ? { x: r1(ph.x), y: r1(ph.y), s: r1(ph.s), rot: r1(ph.rot * 57.3) + ' deg' } : null; M.thumb = pt(r.n.thumb);
+    M.window = rc(r.a.window); M.state = r.R.state; M.phoneAnchors = an ? Object.keys(an).filter(k => typeof an[k] === 'object').join(' ') : null;
+  });
 
-  // the hand-over (D6): the machine's arm aimed at about {1205, 500} in the master, above the phone
+  // the hand-over (D6): the machine's arm aimed at {1216, 500} in the master (R20: D6's "about {1205, 500}", moved 11 px
+  // right so the ticket clears the phone's top corner), above the phone
   function handover(g, M, camName, d, to) {
-    to = to || { x: 1205, y: 500 };
+    to = to || { x: 1216, y: 500 };
     const r = bedroomShot(g, M, {
       cam: camName, pose: 'e2_n28_chair_ticket', d,
       set: { phoneOpts: { screen: 'recorder', state: 'deleted' } },
       machine: d >= 3 ? { arm: 'rest' } : Object.assign({ arm: 'offer', to: at(camOf('bedroom', camName), to.x, to.y) }, d >= 2 ? { hold: false, grip: 1 } : null),
       nora: (R, m, cam) => {
-        // WORKAROUND: with hold: false the machine returns no ticket / ticketFree, so the page asks a dry machine that still holds it
-        const m0 = K.machine(dry, R.anchors.bedside.x, R.anchors.bedside.y, 1.15 * cam.scale, { facing: -1, arm: 'offer', to: at(cam, to.x, to.y), t: .5 });
+        // S11: with hold: false the machine still returns ticket and ticketFree (held: false), so one call does; only the
+        // rest pose (drawing 3) has no offer, and its numbers are measured against a dry offer
+        const m0 = m && m.ticketFree ? m : K.machine(dry, R.anchors.bedside.x, R.anchors.bedside.y, 1.15 * cam.scale, { facing: -1, arm: 'offer', to: at(cam, to.x, to.y), t: .5 });
         M.m0 = m0; return { aimF: m0.ticketFree, ticketRot: m0.ticket.rot };
       } });
     const m0 = M.m0; delete M.m0;
@@ -161,7 +171,7 @@
     mark(m0.ticketFree, TOK.burnt); mark(r.n.handF, TOK.line); mark(r.n.handB, TOK.slatePale);
     return r;
   }
-  S('04a', 'handover_wide_reach', 'ROW 11 master, wide: machine {facing -1, arm offer, to {1205, 500}}; e2_n28_chair_ticket 1 (her hand goes out), aimF = machine().ticketFree', (g, M) => { handover(g, M, 'wide', 1); });
+  S('04a', 'handover_wide_reach', 'ROW 11 master, wide: machine {facing -1, arm offer, to {1216, 500}}; e2_n28_chair_ticket 1 (her hand goes out), aimF = machine().ticketFree', (g, M) => { handover(g, M, 'wide', 1); });
   S('04b', 'handover_nora_reach', 'ROW 11 cams.nora (z 1.7): the same, drawing 1', (g, M) => { handover(g, M, 'nora', 1); });
   S('04c', 'handover_nora_has_it', 'ROW 11 cams.nora: e2_n28_chair_ticket 2 (she has it by its free end; machine hold: false, grip 1; ticketRot = machine().ticket.rot)', (g, M) => { handover(g, M, 'nora', 2); });
   S('04d', 'handover_close_has_it', 'ROW 11 a closer framing {px 1130, py 560, z 3}: drawing 2', (g, M) => { handover(g, M, { px: 1130, py: 560, z: 3 }, 2); });
@@ -184,7 +194,7 @@
     const ph = K.phone(g, b.phone.x, b.phone.y, b.phone.s, Object.assign({ rot: b.phone.rot }, po, pressName ? { press: pressName } : null));
     const mid = ph.del && ph.send ? { x: (ph.del.x + ph.send.x) / 2, y: (ph.del.y + ph.send.y) / 2 - 2 * s } : null;
     const target = { hover: ph.del, del: ph.del, cross: mid, send: ph.send, bin: ph.bin, play: ph.play }[mode];
-    const f = C.noraHand(g, Object.assign({ layer: 'front', thumb: P(target), press: mode === 'del' || mode === 'send' ? 1 : 0 }, o));
+    const f = C.noraHand(g, Object.assign({ layer: 'front', thumb: target, press: mode === 'del' || mode === 'send' ? 1 : 0 }, o));
     M.phone = { x, y, s, body: rc(ph.body && ph.body.w ? tl(ph.body) : null) }; M.target = mode; M.targetPoint = pt(target); M.thumbTip = pt(f.thumb); M.thumb_to_target = d2(f.thumb, target);
     for (const k of ['del', 'send', 'bin', 'play', 'dot']) if (ph[k]) M[k] = Object.assign(pt(ph[k]), ph[k].w ? { w: r1(ph[k].w), h: r1(ph[k].h) } : ph[k].r ? { r: r1(ph[k].r) } : null);
     mark(f.thumb, TOK.burnt); mark(target, TOK.slatePale);
@@ -197,16 +207,16 @@
   S('05e', 'hand_phone_s6_over_bin', 'ROW 3 close at phone scale 6: thumb = phone().bin ("Hold her thumb over the bin icon"), press 0', (g, M) => { handPhone(g, M, 6, 'bin'); });
   S('05f', 'hand_phone_s6_on_send', 'phone scale 6: thumb on send, press 1', (g, M) => { handPhone(g, M, 6, 'send'); });
   S('05g', 'hand_phone_message_play', 'ROW 4 close, phone s 10, screen message: thumb = phone().play ("her thumb comes to the play mark"), press 0', (g, M) => { handPhone(g, M, 10, 'play', { screen: 'message', voice: true, playing: false, u: 0 }); });
-  S('05h', 'studyB_fold_half', 'ROW 21-22: K.studyB(g, null, {target: the del rect of the phone at s 10, fold .5}): the top square on its way to DELETE', (g, M) => {
+  S('05h', 'studyB_fold_half', 'ROW 21-22: K.studyB(g, null, {target: phone().del as it is (a centre rect), fold .5}): the top square on its way to DELETE', (g, M) => {
     const ph = K.phone(dry, 960, 545, 10, { screen: 'recorder', state: 'stopped' });
-    const target = tl(ph.del);   // WORKAROUND: Machine's del is a CENTRE rect {x, y, w, h, rot}; Research's target is a top-left rect
-    const B = K.studyB(g, null, { target, fold: .5 });
+    const target = tl(ph.del);   // for the numbers only: studyB takes Machine's centre rect {x, y, w, h, rot} as it is (R17)
+    const B = K.studyB(g, null, { target: ph.del, fold: .5 });
     M.target = rc(target); M.foldRect = rc(B.foldRect); M.fold = B.fold; M.square = rc(B.square);
   });
   S('05i', 'studyB_fold_done_over_phone', 'ROW 22 the cut: studyB {target, fold 1, clear 1} and, over it at 45%, the phone s 10 of the next shot: does the folded square sit on DELETE?', (g, M) => {
     const ph0 = K.phone(dry, 960, 545, 10, { screen: 'recorder', state: 'stopped' });
     const target = tl(ph0.del);
-    const B = K.studyB(g, null, { target, fold: 1, clear: 1 });
+    const B = K.studyB(g, null, { target: ph0.del, fold: 1, clear: 1 });
     g.save(); g.globalAlpha = .45; const ph = K.phone(g, 960, 545, 10, { screen: 'recorder', state: 'stopped' }); g.restore();
     M.target = rc(target); M.foldRect = rc(B.foldRect); M.fold = B.fold;
     M.foldRect_minus_target = B.foldRect ? { dx: r1(B.foldRect.x - target.x), dy: r1(B.foldRect.y - target.y), dw: r1(B.foldRect.w - target.w), dh: r1(B.foldRect.h - target.h) } : null;
@@ -334,9 +344,9 @@
   });
   S('09j', 'match_reclight_button', 'ROW 1: K.recLight {x 960, y 540, r 130} at 55% over C.noraFace 12 scaled and placed so its red button has the same centre and radius', (g, M) => {
     field(g, TOK.moss);
-    // WORKAROUND: noraFace is placed by the MOUTH; to put the BUTTON on a point the page needs a dry call and two lines of arithmetic
+    // S20: noraFace placed by its button: at 'button', buttonR (the dry call is for the numbers only)
     const f0 = C.noraFace(dry, { age: 12, x: 0, y: 0, scale: 1 }), r0 = f0.button.r, k = 130 / r0;
-    const f = C.noraFace(g, { age: 12, x: 960 - f0.button.x * k, y: 540 - f0.button.y * k, scale: k });
+    const f = C.noraFace(g, { age: 12, at: 'button', x: 960, y: 540, buttonR: 130 });
     g.save(); g.globalAlpha = .55; const L = K.recLight(g, 960, 540, 130, { on: true }); g.restore();
     M.button = Object.assign(pt(f.button), { r: r1(f.button.r) }); M.recLight = { x: L.x, y: L.y, r: L.r }; M.faceScale = r1(k); M.button_minus_light = d2(f.button, L);
     M.button_r_at_scale1 = r1(r0); M.button_minus_mouth_at_scale1 = { dx: r1(f0.button.x), dy: r1(f0.button.y) };
@@ -345,6 +355,17 @@
     const r = classShot(g, M, { cam: 'front', nora: { pose: 'e2_n12_stand', drawing: 0 } });
     M.button = M.nora12.button; if (r.n.button) mark(r.n.button, TOK.line);
   });
+  // ROW 1 the pull back, its first drawings: the classroom camera centred on nora12's button at the z that makes the
+  // button the record light's size (r 130 at 09j), and a step on the way out. Set lines as the act template passes them.
+  function buttonCam(g, M, z) {
+    const mk = K.classroom.at({ x: 0, y: 0, scale: 1 }).anchors.front;
+    const b = C.figure(dry, 'nora12', { x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing, pose: 'e2_n12_stand', drawing: 0 }).button;
+    const r = classShot(g, M, { cam: { px: b.x, py: b.y, z }, nora: { pose: 'e2_n12_stand', drawing: 0 } });
+    M.button_master = Object.assign(pt(b), { r: r1(b.r) }); M.button = M.nora12.button; M.button_minus_frameCentre = r.n.button ? d2(r.n.button, { x: 960, y: 540 }) : null;
+    M.setLine_px = r1(lwOf(r.cam)); M.z = z;
+  }
+  S('09t', 'pullback_button_z26', 'ROW 1 the pull back, drawing 1: classroom at {px, py = nora12\'s button, z 26}: the button at r 130, the size of the record light it cuts from', (g, M) => { buttonCam(g, M, 26); });
+  S('09u', 'pullback_button_z8', 'ROW 1 the pull back on the way out: the same centre at z 8 (button r 40): the uniform, the collar, the set behind', (g, M) => { buttonCam(g, M, 8); });
   S('09l', 'match_gap_smile', 'ROW 7a: C.gapSmile {x 960, y 500, w 900, open 1, face: true} alone on moss; the gap rect is returned', (g, M) => {
     field(g, TOK.moss); const s = C.gapSmile(g, { x: 960, y: 500, w: 900, open: 1, face: true }); M.gap = rc(s.gap); M.mouth = rc(s.mouth); M.teeth = r1(s.teeth); M.gap_over_w = r1(s.gap.w / 900 * 1000) / 1000;
   });
@@ -447,7 +468,7 @@
   S('11j', 'solo_invitation_ticket', 'ROW 24a (no set is named: a plum field): nora28 day e2_n28_aside 1; C.cameraHand holding K.invitation in place of the camera; K.ticket slipping in between', (g, M) => {
     field(g, TOK.plum); g.save(); g.strokeStyle = TOK.line; g.lineWidth = K.LW; g.beginPath(); g.moveTo(0, 950); g.lineTo(W, 950); g.stroke(); g.restore();   // a floor line: the page's own
     const A = C.SCALE.adult, n = C.figure(g, 'nora28', { x: 1180, y: 950, scale: A, facing: -1, wear: 'day', pose: 'e2_n28_aside', drawing: 1 });
-    // WORKAROUND: nothing holds the invitation out; Family's cameraHand takes any callback, so it carries Research's card
+    // Family's cameraHand holds any prop out (its header: camera = ANY held prop), so it carries Research's card
     const h = C.cameraHand(g, { x: 700, y: 560, s: 110, from: 'left', camera: (gg, c) => K.invitation(gg, c.x, c.y, c.w / 280) });
     const t = K.ticket(g, 930, 640, .55, { rot: Math.PI / 2 - .06 });
     M.nora = fig(n, { floor: 950 }); M.invitation = rc(h.camera); M.ticket = { w: r1(400 * .55), h: r1(200 * .55) };
@@ -459,16 +480,17 @@
     M.poster = rc(p.rect); M.nora = fig(n, { floor: 950 });
   });
 
-  // D1: the camera's body. Three thirds of one frame (cams.nora, the strip x 330-970): the default, a paper body, a nightDeep body
+  // D1: the camera's body. Three thirds of one frame (cams.nora, the strip x 330-970): the default (paper, since D1), the
+  // earlier slate body (look: 'slate'), a nightDeep body
   function tri(g, M, shot) {
-    const ROI = 330, names = ['default', 'paper', 'nightDeep'], cols = [null, { colour: TOK.paper, top: TOK.slatePale }, { colour: TOK.nightDeep, top: TOK.soft }];
+    const ROI = 330, names = ['default (paper)', "look: 'slate' (the earlier default)", 'nightDeep'], cols = [null, { look: 'slate' }, { colour: 'nightDeep', top: 'soft' }];
     for (let i = 0; i < 3; i++) {
       g.save(); g.beginPath(); g.rect(i * 640, 0, 640, H); g.clip(); g.translate(i * 640 - ROI, 0);
       const cam = cols[i] ? (gg, c) => K.camera(gg, c, cols[i]) : K.camera;
       shot(g, cam, {}); g.restore();
       g.save(); g.fillStyle = TOK.ink; g.fillRect(i * 640, 0, 2, H); g.restore();
     }
-    M.thirds = names; M.note = 'left: K.camera as the kit draws it now; middle: {colour: paper, top: slatePale}; right: {colour: nightDeep, top: soft}. The lens and details are the kit\'s in all three.';
+    M.thirds = names; M.note = 'left: K.camera as the kit draws it now (D1: paper body, slatePale top, shutter and grip, rule rim, nightDeep barrel, ink glass); middle: {look: slate}, the body before D1; right: {colour: nightDeep, top: soft} with the default lens.';
     const px = (x, y) => { const d = g.getImageData(Math.round(x), Math.round(y), 1, 1).data; return '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase(); };
     return px;
   }
@@ -480,14 +502,14 @@
     const n = C.figure(g, 'nora28', Object.assign({ x: st.x, y: st.y, scale: st.s, facing: st.facing, wear: 'day', camera: (gg, A) => camFn(gg, A) }, o.nora, o.hand ? { aimF: { x: hx, y: hy } } : null));
     return { n, h };
   }
-  S('11l', 'D1_camera_in_hand_three_bodies', 'D1 cams.nora, three thirds: Family\'s cameraHand (sleeve nightDeep) holding K.camera: default | paper body | nightDeep body; nora e2_n28_camera_take 1', (g, M) => {
+  S('11l', 'D1_camera_in_hand_three_bodies', 'D1 cams.nora, three thirds: Family\'s cameraHand (sleeve nightDeep) holding K.camera: default (paper) | look slate | nightDeep body; nora e2_n28_camera_take 1', (g, M) => {
     let last = null; const px = tri(g, M, (gg, cam) => { last = familyCam(gg, cam, { hand: true, nora: { pose: 'e2_n28_camera_take', drawing: 1 } }); });
     M.camera_default_body_pixel = last && last.h ? px(last.h.camera.x + last.h.camera.w * .12 - 330, last.h.camera.y + last.h.camera.h * .75) : null; M.slate = TOK.slate;
   });
-  S('11m', 'D1_camera_at_chest_three_bodies', 'D1 cams.nora, three thirds: nora28 day e2_n28_camera_take 2 (the camera at her slate cardigan): default | paper | nightDeep', (g, M) => {
+  S('11m', 'D1_camera_at_chest_three_bodies', 'D1 cams.nora, three thirds: nora28 day e2_n28_camera_take 2 (the camera at her slate cardigan): default (paper) | look slate | nightDeep', (g, M) => {
     tri(g, M, (gg, cam) => { familyCam(gg, cam, { nora: { pose: 'e2_n28_camera_take', drawing: 2 } }); });
   });
-  S('11n', 'D1_camera_up_three_bodies', 'D1 cams.nora, three thirds: e2_n28_camera_up 1 (up at her chin): default | paper | nightDeep', (g, M) => {
+  S('11n', 'D1_camera_up_three_bodies', 'D1 cams.nora, three thirds: e2_n28_camera_up 1 (up at her chin): default (paper) | look slate | nightDeep', (g, M) => {
     tri(g, M, (gg, cam) => { familyCam(gg, cam, { nora: { pose: 'e2_n28_camera_up', drawing: 1 } }); });
   });
 
@@ -496,6 +518,45 @@
     M.D2 = { passed: { x: 409, y: 350, w: 783, h: 567, tableY: 716 }, before_adult_set_px: 572.3, after_adult_set_px: M.crowd.adult_set_px, nora_rig_height: M.nora.heightAboveFloor, nora_pixel_height: M.nora.height_set_px };
     const pb = box(gg => C.crowd(gg, Object.assign({ kind: 'family', variant: 0, t: .25 }, r.a.group, { y: 350, h: 567, tableY: 716 }, { cake: false, table: false }))); M.D2.crowd_pixel_box = rc(pb); M.D2.crowd_pixel_height_above_its_floor = pb ? r1(917 - pb.y) : null;
     const pb0 = box(gg => C.crowd(gg, Object.assign({ kind: 'family', variant: 0, t: .25 }, r.a.group, { cake: false, table: false }))); M.D2.before_crowd_pixel_box = rc(pb0); M.D2.before_crowd_pixel_height = pb0 ? r1(917 - pb0.y) : null;
+  });
+  // D2, the plain call exactly as the brief writes it: crowd(g, {kind: 'family', ...anchors.group}) and nothing added, then front()
+  function plainFamily(g, M, group, extra) {
+    const cam = camOf('familyKitchen', 'wide'), R = room(g, 'familyKitchen', cam, { variant: 0 }), a = R.anchors;
+    const opts = Object.assign({ kind: 'family' }, a.group, group, extra);
+    const plain = box(gg => C.crowd(gg, Object.assign({}, opts))), bare = box(gg => C.crowd(gg, Object.assign({}, opts, { table: false, cake: false })));
+    const F = C.crowd(g, opts); R.front();
+    const st = a.steps[0], n = C.figure(g, 'nora28', { x: st.x, y: st.y, scale: st.s, facing: st.facing, wear: 'day', pose: 'e2_n28_day', drawing: 0 });
+    const nb = box(gg => C.figure(gg, 'nora28', { x: st.x, y: st.y, scale: st.s, facing: st.facing, wear: 'day', pose: 'e2_n28_day', drawing: 0 }));
+    const tall = F.people.reduce((m, p) => Math.max(m, p.h || 0), 0);
+    M.group_passed = rc(Object.assign({}, a.group, group)); M.tableY_passed = (group && group.tableY) || null;
+    M.crowd = { adult_px: r1(F.adult), tallest_px: r1(tall), floor: r1(F.floor), tableLine: r1(F.table.y), cakeAt: pt(F.cakeAt), cakeW: r1(F.cakeW) };
+    M.set = { floor: r1(R.floorY), tableTop: r1(a.tableTop.y), cake: pt(a.cake) };
+    M.tableLine_minus_tableTop = r1(F.table.y - a.tableTop.y); M.cakeAt_minus_cake = d2(F.cakeAt, a.cake);
+    M.nora_pixel_height = nb ? r1(st.y - nb.y) : null; M.nora_rig_height = r1(st.y - (n.top != null ? n.top : P(n.head).y));
+    M.crowd_box_plain = rc(plain); M.crowd_box_no_table_no_cake = rc(bare); M.plain_draws_extra = !!(plain && bare && (plain.w !== bare.w || plain.h !== bare.h || plain.y !== bare.y));
+    return { R, a, F, n, cam };
+  }
+  S('11p', 'D2_plain_crowd_call_now', 'D2: familyKitchen wide v0, C.crowd(g, {kind: family, ...anchors.group}) with NOTHING else passed, then front(); nora28 day at steps[0]: what the plain call gives today', (g, M) => {
+    plainFamily(g, M, null, null);
+  });
+  S('11q', 'D2_plain_call_fixed_group_cake', 'D2 proposed: anchors.group as Sets would return it {x 409, y 350, w 783, h 567, tableY 716}, the plain call plus cake: K.cake (Research\'s documented form), then front()', (g, M) => {
+    const r = plainFamily(g, M, { y: 350, h: 567, tableY: 716 }, { cake: K.cake });
+    // the cake Family hands K.cake: {x, y, w} = cakeAt, tableY, cakeW; where its base lands against the set's table top
+    const ck = K.cake(dry, { x: r.F.cakeAt[0], y: r.F.table.y, w: r.F.cakeW, candles: 3 });
+    M.cake = { rect: rc(ck.rect), base_minus_tableTop: r1(ck.rect.y + ck.rect.h - r.a.tableTop.y), plate: ck.plate ? rc(ck.plate) : null };
+  });
+  // D1 as decided: K.camera's own default (paper body, slatePale top, shutter and grip, rule rim, nightDeep barrel, ink glass)
+  const d1Camera = (gg, c) => K.camera(gg, c);
+  S('11r', 'D1_proposed_camera_three_poses', 'D1 the default camera in the three moments, cams.nora thirds: cameraHand holding it (take 1) | at her chest (take 2) | up at her chin (camera_up 1): K.camera with no colour options', (g, M) => {
+    const ROI = 330, shots = [{ hand: true, nora: { pose: 'e2_n28_camera_take', drawing: 1 } }, { nora: { pose: 'e2_n28_camera_take', drawing: 2 } }, { nora: { pose: 'e2_n28_camera_up', drawing: 1 } }];
+    const got = [];
+    for (let i = 0; i < 3; i++) {
+      g.save(); g.beginPath(); g.rect(i * 640, 0, 640, H); g.clip(); g.translate(i * 640 - ROI, 0);
+      const r = familyCam(g, d1Camera, shots[i]); got.push(r); g.restore();
+      g.save(); g.fillStyle = TOK.ink; g.fillRect(i * 640, 0, 2, H); g.restore();
+    }
+    M.thirds = ['cameraHand (sleeve nightDeep), take 1', 'take 2, at the slate cardigan', 'camera_up 1'];
+    M.camera_in_hand = got[0].h ? rc(got[0].h.camera) : null; M.camera_at_chest = got[1].n.camera ? rc(got[1].n.camera) : null; M.camera_up = got[2].n.camera ? rc(got[2].n.camera) : null;
   });
   // ================================================================== 12-13, 16: the machine's own space
   function mspace(g, M, o) {
@@ -736,8 +797,8 @@
   });
   S('16f', 'wave_paper_into_machine', 'ROW 11 machineSpace wide: machine s 4.2 {feed .3, gear, print .6}; K.wavePaper hung above it (rot 90), its lower end brought to machine().feedTop', (g, M) => {
     const r = mspace(g, M, { s: 4.2, machine: { turn: 0, arm: 'rest', feed: .3, gear: 4, print: .6 } }), m = r.m;
-    // the strip above the machine's own paper. WORKAROUND: the header does not give the width of the paper the machine draws
-    // (23 units x s: read in kit/machine.js); the strip's 150-unit height is scaled to it
+    // the strip above the machine's own paper: the paper the machine draws is 23 x s wide (kit/machine.js header, S32);
+    // the strip's 150-unit height is scaled to it
     M.feed = pt(m.feed); M.feedTop = pt(m.feedTop);
     const ws = 23 * r.s / 150, len = m.feedTop.y + 40;
     const wp = K.wavePaper(g, m.feedTop.x, m.feedTop.y - len, ws, { rot: Math.PI / 2, w: len / ws, scroll: 1250 - len / ws, drawn: 1 });
@@ -746,11 +807,11 @@
 
   // ================================================================== 17: the final take
   function takeShot(g, M, o) {
-    let PH = null;
-    const set = Object.assign({ phone: 'pillow', phoneFn: (gg, p) => { PH = K.phone(gg, p.x, p.y, p.s, Object.assign({ rot: p.rot, screen: 'message', dot: 1, compose: 'recording', t: .5 }, o.phoneOpts)); } }, o.set);
-    // WORKAROUND: the set returns where the phone is but not the phone's own anchors (send, del); phoneFn lets the page keep them
+    const set = Object.assign({ phone: 'pillow', phoneOpts: Object.assign({ screen: 'message', dot: 1, compose: 'recording', t: .5 }, o.phoneOpts) }, o.set);
+    // S34: the set draws the phone and returns its own anchors (send, recDot, ...) at anchors.phone (and anchors.pillowPhone)
     const r = bedroomShot(g, M, { cam: o.cam || 'bed', pose: o.pose, d: o.d, seat: 'bed', set, machine: o.machine,
-      nora: (R) => Object.assign({}, o.nora, o.aim && PH && PH[o.aim] ? { aimF: P(PH[o.aim]) } : null) });
+      nora: (R) => { const Q = R.anchors.phone; return Object.assign({}, o.nora, o.aim && Q && Q[o.aim] ? { aimF: P(Q[o.aim]) } : null); } });
+    const PH = r.a.phone;
     M.pillowPhone = { centre: pt(r.a.pillowPhone), s: r1(r.a.pillowPhone.s), rot_deg: r1(r.a.pillowPhone.rot * 57.3) };
     if (PH) { M.phoneAnchors = Object.keys(PH).filter(k => PH[k] && typeof PH[k] === 'object' && PH[k].x != null).join(' '); if (o.aim) { M.aim = o.aim; M.aimPoint = pt(PH[o.aim]); const hf = d2(r.n.handF, PH[o.aim]), hb = d2(r.n.handB, PH[o.aim]); M.nearHand_to_aim = hf && hb ? (hf.d < hb.d ? Object.assign({ hand: 'F' }, hf) : Object.assign({ hand: 'B' }, hb)) : null; mark(PH[o.aim], TOK.line); mark(r.n.handF, TOK.burnt); mark(r.n.handB, TOK.slatePale); } }
     M.bedSeat = pt(r.a.bedSeat);
@@ -763,7 +824,7 @@
     const r = takeShot(g, M, { pose: 'e2_n28_bed_flinch', d: 0, nora: { sing: 5 }, machine: OFFER(camOf('bedroom', 'bed')) }); M.ticketFree = pt(r.m.ticketFree); M.ticket = r.m.ticket ? { w: r1(r.m.ticket.w), h: r1(r.m.ticket.h) } : null;
     M.ticketFree_to_pillowPhone = d2(r.m.ticketFree, r.a.pillowPhone);
   });
-  S('17d', 'take_bed_tap_send', 'TAKE send: e2_n28_bed_tap 1 (pressed), aimF = the send of the phone on the pillow (kept through phoneFn); machine arm wait', (g, M) => { takeShot(g, M, { pose: 'e2_n28_bed_tap', d: 1, aim: 'send', phoneOpts: { compose: 'stopped', press: 'send' }, machine: OFFER(camOf('bedroom', 'bed')) }); });
+  S('17d', 'take_bed_tap_send', 'TAKE send: e2_n28_bed_tap 1 (pressed), aimF = anchors.phone.send of the phone on the pillow; machine arm wait', (g, M) => { takeShot(g, M, { pose: 'e2_n28_bed_tap', d: 1, aim: 'send', phoneOpts: { compose: 'stopped', press: 'send' }, machine: OFFER(camOf('bedroom', 'bed')) }); });
   S('17e', 'take_bed_stay_ticket', 'TAKE ticket: e2_n28_bed_stay 2 (she stays); the arm waits with its ticket; phone reply sent', (g, M) => { takeShot(g, M, { pose: 'e2_n28_bed_stay', d: 2, phoneOpts: { compose: 'idle', reply: 'sent', dot: 0 }, machine: OFFER(camOf('bedroom', 'bed')) }); });
   S('17f', 'take_master_ticket_hold', 'TAKE ticket, the master wide: the same hold: is the offered ticket seen at all in the wide?', (g, M) => { takeShot(g, M, { cam: 'wide', pose: 'e2_n28_bed_stay', d: 2, phoneOpts: { compose: 'idle', reply: 'sent', dot: 0 }, machine: OFFER(camOf('bedroom', 'wide')) }); });
   S('17g', 'take_fetch_phone', 'ROW 35 wide: e2_n28_fetch 0 at marks.up, aimF = anchors.standPhone; bedroom {phone: false}', (g, M) => {

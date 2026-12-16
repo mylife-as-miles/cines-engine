@@ -10,8 +10,8 @@
  *   {x, y, w, h, rot}. Rects of ticketBars are plain {x, y, w, h} (top left).
  *   Motion comes only from opts.t (seconds, stepped on floor(t * 12)) and from state options (u 0-1 and the like).
  *   Colours are tokens of POPW.ep02.TOK (pass a token NAME to any colour option). Ochre = the machine, its gear, its
- *   tickets, its seal. rec = record lights and dots only (sixNotes' travelling dot uses it by default: dotColour).
- *   Words are drawn only where they can be read: below about 9-12 px they become ruled bars, by themselves.
+ *   tickets, its seal. rec = record lights and dots only.
+ *   Words are drawn only where they can be read: under 22 px on the page they become ruled bars, by themselves.
  *
  * machine(g, x, y, s, opts) -> anchors                              origin = the centre of its base, on a surface
  *   Size: 1 unit = s px. The body is 93 units tall, 78 wide at the plinth; about 113 tall with the arm at rest.
@@ -42,10 +42,13 @@
  *             machine.walk(u, n, stride) -> {dx, shuffle}: add dx to x and pass shuffle on.
  *   squeak    0-1: three short ticks off a joint. squeakAt 'elbow' | 'shoulder' | 'wrist' | 'hatch' | 'feet' (default: elbow; feet while it shuffles)
  *   also      lean (shear), squash, lw, ink, line (the cream edge colour), enamel, enamelShade, dark
- *   -> { base, slot, tray, feed (the crown slot), feedTop (the paper's upper end), top,
- *        tip (the grip), wrist, elbow, shoulder, reach, holding,
+ *   -> { base, slot, tray, feed (the crown slot), feedTop {x, y} (the paper's upper end, while feed < 1: the feed paper
+ *        is 23 x s px wide, centred on feed; bring wavePaper's end there), top,
+ *        tip (the grip), wrist, elbow, shoulder, reach, holding, held (= holding),
  *        ticket {x, y, w, h, rot} (the held one; or the printed one on the tray, with flat: true), ticketPrint (the word on the held
- *        ticket: for a thumb), ticketFree (its free end: where a hand would take it),
+ *        ticket: for a thumb), ticketFree (its free end: where a hand would take it). With hold: false on an arm that
+ *        holds by default (offer, wait, offerUs, tuck, rise) the ticket is not drawn but ticket, ticketPrint and
+ *        ticketFree still say where it would be (held: false): one call per frame is enough for the hand-over.
  *        hatch {x, y, w, h}, button {x, y, w, h} (while the hatch is open and seen), die, gearWindow {x, y, r, rx} (null when unseen),
  *        yaw, facing, box }
  *
@@ -69,14 +72,19 @@
  *
  * phone(g, x, y, s, opts) -> anchors                                origin = its centre · 50 x 100 px at s 1 · rot
  *   An invented handset: ink body, paper screen. Close-up s 10 (words read with the frame at 480 px wide); words are
- *   22 px or more from about s 6; below s 2.9 they are ruled bars; below s 1.6 only the dot, the trace and blocks remain.
+ *   22 px or more from about s 6; a word that would be under 22 px is a ruled bar (DELETE / SEND from about s 5.1
+ *   down); below s 1.6 only the dot, the trace and blocks remain.
  *   screen 'recorder' (default) | 'message' | 'draft' | 'off'
  *   recorder  state 'recording' (the dot is lit; with t it blinks and the trace runs) | 'stopped' | 'deleted' (the trace gone)
+ *             | 'playing' (row 5: an ink play mark in the dot's place, head 0-1 = the playhead, a slate line across the
+ *             trace; the bars before it ink, after it soft) · play true (with 'stopped': the play mark instead of the ring)
  *             u 0-1 (how much of the take is on the trace) · trace(q, i) -> 0-1 (your own levels) · pulse 0-1 (row 27: her pulse)
  *             press 'del' | 'send' · dot true|false (force the light)        -> dot, trace, bin, del, send
+ *                                                                               (+ play when stopped or playing, head when playing)
  *   message   header `ELLIE • little sister` with dot 0-1 (the red dot beside her name; dotBlink with t)
  *             text (the bubble `Still awake? Can you send the boat song?`; false hides it)
- *             voice (the voice message: false hides it) with playing true|false and u 0-1 (progress)
+ *             voice (the voice message: false hides it) with playing true|false and u 0-1 (progress);
+ *             voiceTrace(q, i) -> 0-1: the bubble's 16 bars from your own levels (row 31: the two taps), as the recorder's trace
  *             transcript 0-1 (`How does it end again?`, a word at a time) · reply 'none' | 'empty' (a dashed place) | 'sent'
  *             compose 'idle' | 'recording' | 'stopped' · press 'send'        -> dot, text, bubble, play, transcript, reply, recDot, send
  *   draft     ruled lines, no words: lines 4, typed 0-1, cursor true|false (default: it blinks with t), close 0-1 (the lines
@@ -110,7 +118,8 @@
  *   u: the travelling dot; 0 = on "Lit", 5 = on "me", 6 = in the empty place (-1 or no u: no dot). Marks fill as it passes.
  *      sixNotes.uAt(sec) gives u for a time in seconds after "Lit".
  *   stamp 0-1 (the machine's seal die comes down on "me") · seal 0-1 (the seal it leaves) · cut 0-1 (the line that ends the figure; default = seal)
- *   show 0-1 (the marks arrive one by one) · ink 'line', hollow 'forest' (the ground's colour), dotColour 'rec', sealColour 'ochre', lw
+ *   show 0-1 (the marks arrive one by one) · ink 'line', hollow 'forest' (the ground's colour), dotColour 'line' ('rec' only when the caller names
+ *      it), sealColour 'ochre', lw
  *   -> { marks[6], slot {x, y, w, h}, me, dot, die, line {a, b}, top, w, h }
  */
 (function (root) {
@@ -331,7 +340,7 @@
       price: R(TKC, h + TK.tail / 2, TKX + w - 20, TK.tail), bottom: P(TKC, h + TK.tail * cl01(o.price)), top: P(0, -h),
       back, photo: photo ? R(photo.x + photo.w / 2, photo.y + photo.h / 2, photo.w, photo.h) : null, s, rot,
     };
-    if (typeof o.mask === 'function') o.mask(g, a);   // e.g. Nora's thumb over the print (Cast's), in page px
+    if (typeof o.mask === 'function') { g.save(); o.mask(g, a); g.restore(); }   // e.g. Nora's thumb over the print (Cast's), in page px
     return a;
   }
   // tall vertical tickets standing as bars across a room
@@ -778,10 +787,10 @@
         g.restore();
       };
       draw('back');
-      if (holding) heldTicket();
+      if (holding) heldTicket(true); else if (holdDefault) heldTicket(false);   // hold: false still gives where the ticket was
       draw('front');
     }
-    function heldTicket() {
+    function heldTicket(drawIt) {
       // billboard: its face to us; held by one end ('end') or, for offerUs, by its lower edge
       const sc = tkU * persp;
       const up = [-hv[1], hv[0]];
@@ -795,7 +804,7 @@
         const k = 1 - smooth(u * 2), T = flatFrame(Math.max(print, 0.5));
         if (k > 0) F = { o: [lerp(F.o[0], T.o[0], k), lerp(F.o[1], T.o[1], k)], u: [lerp(F.u[0], T.u[0], k), lerp(F.u[1], T.u[1], k)], v: [lerp(F.v[0], T.v[0], k), lerp(F.v[1], T.v[1], k)], flip: 1 };
       }
-      drawTicketIn(F, null);
+      if (drawIt) drawTicketIn(F, null);
       const W2 = TK.w / 2, at = (lx, ly) => ({ x: F.o[0] + F.u[0] * lx + F.v[0] * ly, y: F.o[1] + F.u[1] * lx + F.v[1] * ly });
       A.ticket = Object.assign(at(0, 0), { w: TK.w * sc, h: TK.h * sc, rot: Math.atan2(F.u[1], F.u[0]) });
       A.ticketPrint = Object.assign(at(TCX, 2), { w: 250 * sc, h: 64 * sc });
@@ -824,7 +833,7 @@
       ticketPrint: mapR(A.ticketPrint), ticketFree: mapR(A.ticketFree),
       hatch: mapR(A.hatch), button: mapR(A.button), die: mapR(A.die),
       gearWindow: capLvis ? Object.assign(P2(winP[0], winP[1]), { r: M.win.r * s, rx: M.win.r * s * Math.abs(cam.D(0, 0, 1)[0]) }) : null,
-      top: P2(topP[0], topP[1]), yaw: yawDeg, facing: f, holding, reach: (M.L1 + M.L2 + M.LH) * s,
+      top: P2(topP[0], topP[1]), yaw: yawDeg, facing: f, holding, held: holding, reach: (M.L1 + M.L2 + M.LH) * s,
       box: { x: x - 52 * s, y: y - 104 * s, w: 104 * s, h: 104 * s },
     };
     return out;
@@ -840,6 +849,7 @@
   const PH = { w: 500, h: 1000, r: 60, bz: 22 };
   const SX = -PH.w / 2 + PH.bz, SY = -PH.h / 2 + PH.bz, SW = PH.w - 2 * PH.bz, SH2 = PH.h - 2 * PH.bz;
   const fontOf = (size, wt, it) => `${it ? 'italic ' : ''}${wt || 700} ${size}px ${SANS}`;
+  const READ_PX = 21.95;   // LOOK: nothing on screen under 22 px (less a hair for rounding: the ticket's words are 22 px at s 1)
   // a word, or a ruled bar when it would be too small to read (px = device px per design unit)
   function word(g, px, str, x, y, size, o) {
     o = o || {}; g.font = fontOf(size, o.w, o.i); ls(g, o.sp || 0);
@@ -847,7 +857,7 @@
     if (o.max && wd > o.max) { size *= o.max / wd; g.font = fontOf(size, o.w, o.i); wd = o.max; }
     const x0 = o.a === 'center' ? x - wd / 2 : o.a === 'right' ? x - wd : x;
     g.fillStyle = o.c || TOK.ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    if (size * px < 11.5) g.fillRect(x0, y - size * 0.5, wd, size * 0.34); else g.fillText(str, x0, y);
+    if (size * px < READ_PX) g.fillRect(x0, y - size * 0.5, wd, size * 0.34); else g.fillText(str, x0, y);
     ls(g, 0);
     return { w: wd, x0, size };
   }
@@ -874,12 +884,18 @@
   }
   const R4 = (x, y, w, h) => ({ x: x + w / 2, y: y + h / 2, w, h });   // a rect anchor, by its centre
   function scrRecorder(g, o, px, lw, d12, A) {
-    const st = o.state || 'recording', tiny = px < 0.16, pulse = cl01(o.pulse);
+    const st = o.state || 'recording', tiny = px < 0.16, pulse = cl01(o.pulse), playing = st === 'playing';
     const dotOn = o.dot != null ? !!o.dot : (st === 'recording' ? (o.t == null ? true : d12 % 12 < 8) : false);
     const dc = tiny ? [0, -300, 64] : [0, -384, 34];
-    g.beginPath(); g.arc(dc[0], dc[1], dc[2] * (1 + 0.24 * pulse), 0, TAU);
-    if (dotOn || pulse > 0) { g.fillStyle = TOK.rec; g.fill(); } else { g.strokeStyle = st === 'recording' ? TOK.rec : TOK.soft; g.lineWidth = Math.max(lw, dc[2] * 0.17); g.stroke(); }
+    if (playing || (st === 'stopped' && o.play)) {   // the play mark in the dot's place (ink: red is for recording only)
+      const r = dc[2] * 1.05; g.beginPath(); g.moveTo(dc[0] - r * 0.55, dc[1] - r * 0.85); g.lineTo(dc[0] + r * 0.9, dc[1]); g.lineTo(dc[0] - r * 0.55, dc[1] + r * 0.85); g.closePath();
+      g.fillStyle = TOK.ink; g.fill();
+    } else {
+      g.beginPath(); g.arc(dc[0], dc[1], dc[2] * (1 + 0.24 * pulse), 0, TAU);
+      if (dotOn || pulse > 0) { g.fillStyle = TOK.rec; g.fill(); } else { g.strokeStyle = st === 'recording' ? TOK.rec : TOK.soft; g.lineWidth = Math.max(lw, dc[2] * 0.17); g.stroke(); }
+    }
     A.dot = { x: dc[0], y: dc[1], r: dc[2] };
+    if (playing || st === 'stopped') A.play = { x: dc[0], y: dc[1], r: dc[2] };
     if (!tiny) { g.fillStyle = TOK.rule; rr(g, -58, -326, 116, 14, 7); g.fill(); }   // the timer: unreadable, a ruled bar
     const c = tiny ? { x: -206, y: -190, w: 412, h: 400 } : { x: -206, y: -276, w: 412, h: 384 };
     rr(g, c.x, c.y, c.w, c.h, 28); g.fillStyle = TOK.cream; g.fill(); if (!tiny) { g.strokeStyle = TOK.rule; g.lineWidth = lw; g.stroke(); }
@@ -892,7 +908,12 @@
       g.lineTo(x1, cy); g.stroke(); g.restore();
     } else {
       const sc = st === 'recording' && o.t != null ? Math.floor(d12 / 2) : 0, f = typeof o.trace === 'function' ? o.trace : null;
-      bars(g, x0, x1, cy, amp, n, i => ((i + 0.5) / n <= got ? (f ? cl01(f((i + 0.5) / n, i)) : lvl(i + sc, 3)) : 0.012), { c1: TOK.ink, c0: TOK.soft, u: got, fat: tiny ? 0.56 : 0.46 });
+      const head = playing ? cl01(o.head) : null;   // playing: the bars before the playhead in ink, after it soft
+      bars(g, x0, x1, cy, amp, n, i => ((i + 0.5) / n <= got ? (f ? cl01(f((i + 0.5) / n, i)) : lvl(i + sc, 3)) : 0.012), { c1: TOK.ink, c0: TOK.soft, u: playing ? head : got, fat: tiny ? 0.56 : 0.46 });
+      if (playing) {   // the playhead: a slate line across the trace
+        const hx = x0 + (x1 - x0) * head; g.save(); g.strokeStyle = TOK.slate; g.lineCap = 'round'; g.lineWidth = Math.max(lw * 1.6, tiny ? 16 : 8);
+        seg(g, hx, c.y + 14, hx, c.y + c.h - 14); g.restore(); A.head = { x: hx, y: cy };
+      }
     }
     const by = 190, bh = 228, pd = o.press === 'del' || o.press === 'delete', ps = o.press === 'send';
     const btn = (bx, fill, name) => { rr(g, bx, by, 196, bh, 30); g.fillStyle = fill; g.fill(); if (!tiny) { g.strokeStyle = TOK.ink; g.lineWidth = lw; g.stroke(); } A[name] = R4(bx, by, 196, bh); };
@@ -914,7 +935,7 @@
       const meas = sz => parts.reduce((a, q) => { g.font = fontOf(sz, q[1]); return a + g.measureText(q[0]).width; }, 0);
       let size = 39, tot = meas(size); if (tot > 366) { size *= 366 / tot; tot = 366; }
       g.fillStyle = TOK.ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-      if (size * px < 11.5) g.fillRect(hx, hy - size * 0.5, tot, size * 0.34);
+      if (size * px < READ_PX) g.fillRect(hx, hy - size * 0.5, tot, size * 0.34);
       else for (const q of parts) { g.font = fontOf(size, q[1]); g.fillText(q[0], hx, hy); hx += g.measureText(q[0]).width; }
       hx = -200 + tot;
     } else { g.fillStyle = TOK.ink; g.fillRect(-200, hy - 30, 230, 26); hx = 40; }
@@ -931,14 +952,14 @@
       A.text = R4(-206, yy, bw, bh); yy += bh + 20;
     }
     if (o.voice !== false) {
-      const bw = 392, bh = 124, bx = -206, cyb = yy + bh / 2;
+      const bw = 392, bh = 124, bx = -206, cyb = yy + bh / 2, vt = typeof o.voiceTrace === 'function' ? o.voiceTrace : null;
       g.beginPath(); g.roundRect(bx, yy, bw, bh, [30, 30, 30, 8]); g.fillStyle = TOK.rule; g.fill();
       if (!tiny) {
         g.beginPath(); g.arc(bx + 62, cyb, 36, 0, TAU); g.fillStyle = TOK.ink; g.fill(); g.fillStyle = TOK.paper;
         if (o.playing) { g.fillRect(bx + 48, cyb - 15, 10, 30); g.fillRect(bx + 66, cyb - 15, 10, 30); }
         else { g.beginPath(); g.moveTo(bx + 52, cyb - 17); g.lineTo(bx + 80, cyb); g.lineTo(bx + 52, cyb + 17); g.closePath(); g.fill(); }
-        bars(g, bx + 116, bx + bw - 26, cyb, 34, 16, i => lvl(i, 11), { u: cl01(o.u), c1: TOK.ink, c0: TOK.soft, fat: 0.42 });
-      } else bars(g, bx + 30, bx + bw - 30, cyb, 40, 6, i => lvl(i, 11), { c1: TOK.ink, fat: 0.5 });
+        bars(g, bx + 116, bx + bw - 26, cyb, 34, 16, i => vt ? cl01(vt((i + 0.5) / 16, i)) : lvl(i, 11), { u: cl01(o.u), c1: TOK.ink, c0: TOK.soft, fat: 0.42 });
+      } else bars(g, bx + 30, bx + bw - 30, cyb, 40, 6, i => vt ? cl01(vt((i + 0.5) / 6, i)) : lvl(i, 11), { c1: TOK.ink, fat: 0.5 });
       A.bubble = R4(bx, yy, bw, bh); A.play = { x: bx + 62, y: cyb, r: 36 }; yy += bh + 14;
       const tr = o.transcript === true ? 1 : cl01(o.transcript);
       if (tr > 0 && !tiny) {   // the line under the voice message, a word at a time
@@ -1130,7 +1151,7 @@
     const SG = (root.EP && root.EP.SONG) || {}, step = SG.step || [0, 1, 3, 4, 3, 1, 0], beat = SG.beat || 60 / 72;
     const on = (SG.at || [0, 0.5, 1, 2, 2.5, 3, 4].map(b => b * beat)).map(v => v / beat), dur = (SG.len || [0.5, 0.5, 1, 0.5, 0.5, 1, 3].map(b => b * beat)).map(v => v / beat);
     const W = o.w || 560, bw = W / 4, sh = o.stepH || 30, pad = o.pad == null ? 40 : o.pad, ph = o.markH || 20, u = o.u == null ? -1 : +o.u;
-    const ink = col(o.ink, 'line'), dotC = col(o.dotColour, 'rec'), stamp = cl01(o.stamp), seal = cl01(o.seal), cut = o.cut == null ? seal : cl01(o.cut);
+    const ink = col(o.ink, 'line'), dotC = col(o.dotColour, 'line'), stamp = cl01(o.stamp), seal = cl01(o.seal), cut = o.cut == null ? seal : cl01(o.cut);
     const mk = i => { const len = Math.max(ph, Math.min(dur[i], 1) * bw * 0.8); return { x0: on[i] * bw, len, cx: on[i] * bw + len / 2, y: -pad - step[i] * sh }; };
     const Mk = step.map((_, i) => mk(i));
     const m = new DOMMatrix().translate(x, y).scale(s, s), P = (lx, ly) => { const q = m.transformPoint(new DOMPoint(lx, ly)); return { x: q.x, y: q.y }; };

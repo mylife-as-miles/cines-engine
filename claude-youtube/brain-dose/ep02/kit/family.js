@@ -7,7 +7,7 @@
  *   C = POPP.ep02. Figures: C.figure(g, id, opts). Hooks: C.<name>(g, opts).
  *   scale     every figure here takes the SAME scale as Nora: the mark's `s` (SCALE.adult .93 x the set's scale). The
  *             children are built small: do NOT multiply by SCALE.ellie6 / SCALE.boy. Heights at scale .93: Ellie 544 px
- *             (Nora at 28: 550), Ellie at six 330, the boy 440, the class 434 to 464.
+ *             (Nora at 28: 550), Ellie at six 330, the boy 440, the class 413 to 464.
  *   time      opts.t (seconds) or opts.drawing (an index). Drawings are on 2s (12 a second); "x 5" below = each
  *             drawing held 5 of those (10 frames). One-shots hold their last drawing. No t and no drawing = drawing 0.
  *   points    every point or rect RETURNED here is in the coordinates of the call (page px when you draw on the page):
@@ -16,7 +16,9 @@
  *             two arms and legs: Ellie's B hand holds the baby, her F hand the phone; in the bunk, B is the leg and the
  *             arm that go up.
  *   facing    1 = looks right (default), -1 = mirrored. Nobody here speaks: there are no talking mouths.
- *   colours   TOK only, plus the shared rig's own skin and hair tones. No `rec`, no ochre.
+ *   colours   TOK only, plus the shared rig's own skin and hair tones. No `rec`, no ochre. A colour option takes a
+ *             token's name or value (POPW.ep02.col); skin, babySkin, fingerSkin and hair take a token or a shared skin /
+ *             hair tone (POPW.ep02.tone); anything else throws.
  *
  * CAST (C.figure(g, id, {x, y, scale, facing, pose, t | drawing, offset, expr, mod, lw}); (x, y) = between the feet, on the floor)
  *   'ellie'   Ellie, grown (rows 4, 32-34): burnt cardigan over a cream nightdress, slippers, hair in a loose knot; the
@@ -97,6 +99,8 @@
  *   C.gapSmile(g, {x, y, w, open, gap, face, skin, lw})   the boy's smile, close (rows 1, 7). The mouth is w wide,
  *       centred on x, its corners at y - .08 w. open 0 (shut) .. 1 (a laugh); gap = the space between his two front
  *       teeth, in tooth widths (default .24); face: true = the lower face around it (default: the mouth alone).
+ *       gapTo {x, y, w, h} (page px, e.g. the bedroom's slat gap at cams.gap): sizes and places the smile so the
+ *       returned gap rect IS that rect (w, gap, x and y are then worked out; open as given).
  *       -> {gap {x, y, w, h} (the dark space between the front teeth), mouth {x, y, w, h}, teeth (their height)}.
  *   C.crowd(g, {kind, x, y, w, h, ...})   flat, small people drawn into the rect you give (no kind = the choir).
  *       kind 'choir' (row 23: the photograph): rows [6, 7, 6] (front row first), gap [1, 3] (row, place: the empty
@@ -113,24 +117,29 @@
  *            adult's height, px), spot {x, y, h} (a free place behind the table, by or behind the cake)}.
  *         K.familyKitchen: C.crowd(g, Object.assign({kind: 'family', variant}, anchors.group)).
  *   Hands, large (from the back, fingers up; s = the hand's width across the knuckles, px; skin defaults to the sisters'):
- *   C.babyHand(g, {x, y, s, curl | drawing, finger, sleeve, rot, flip, arm, skin, lw})   the baby's fingers curling
+ *   C.babyHand(g, {x, y, s, curl | drawing, finger, sleeve, rot (degrees), flip, arm, skin, lw})   the baby's fingers curling
  *       over a grown finger (row 33). (x, y) = where its middle finger goes over the upper edge of the finger it
  *       holds. curl 0 (open) .. 1 (closed); drawing 0-4. finger: true = a stand-in finger | function(g, rect).
  *       -> {curl, edge, knuckles [x, y]}.
- *   C.slatHand(g, {x, y, s, slip | drawing, slat, age, sleeve, rot, flip, arm, skin, lw})   Ellie's hand at six on a
+ *   C.slatHand(g, {x, y, s, slip | drawing, slat, age 'six' | 'baby' | 'grown', sleeve, rot (degrees), flip, arm, skin, lw})   Ellie's hand at six on a
  *       slat (rows 33-34). (x, y) = where her middle finger goes over the slat's upper edge. slip 0 (hooked over it) ..
  *       .6 (the fingers have come back over the edge) .. 1 (gone, falling); drawing 0-7. slat: true = a stand-in |
  *       function(g, rect). THE MATCH CUT: babyHand and slatHand given the same x, y, s put the knuckles in the same
- *       place at the same width (babyHand curl 1 = slatHand slip 0). -> {slip, edge, knuckles, off, gone}.
- *   C.headHand(g, {x, y, s, p | drawing, head, sleeve, rot, flip, arm, skin, babySkin, lw})   the same hand, grown, on
+ *       place at the same width (babyHand curl 1 = slatHand slip 0). arm = the forearm's length in hand widths: in a
+ *       set at cams.hand give it enough to reach the frame's bottom, and slat: false to let the set's own slat show.
+ *       -> {slip, edge, knuckles, off, gone}.
+ *   C.headHand(g, {x, y, s, p | drawing, head, sleeve, rot (degrees), flip, arm, skin, babySkin, lw})   the same hand, grown, on
  *       the baby's head (row 34). (x, y) = the centre of the baby's head seen from behind (its radius .82 s). p 0
  *       (arriving) .. 1 (resting); drawing 0-3. head: false = the hand alone. -> {p, head, r, knuckles}.
  *   C.cameraHand(g, {x, y, s, from, camera, sleeve, arm, skin, lw})   a hand reaching in with a camera (row 25).
  *       (x, y) = the camera's centre; from 'right' (default) | 'left' = the side the arm comes in from (the lens looks
- *       the other way); camera: function(g, {x, y (centre), w, h, dir}) = kit/research.js's K.camera (a plain one
- *       without it); sleeve = a colour (default nightDeep: nobody in the family wears it on top, so the arm is
- *       nobody's in the group) | null; arm = its length past the camera, in hand widths (default 3).
- *       -> {camera {x, y, w, h}, lens [x, y], dir, button [x, y]}.
+ *       the other way); camera: ANY held prop, function(g, {x, y (centre), w, h, dir}, {lw}) drawn between the palm
+ *       and the fingers: kit/research.js's K.camera, or e.g. the invitation held out (row 24a):
+ *       camera: (g, r) => K.invitation(g, r.x, r.y, r.w / 280); a plain camera without it. sleeve = a token name
+ *       (default nightDeep: nobody in the family wears it on top, so the arm is nobody's in the group) | null;
+ *       arm = its length past the camera, in hand widths (default 3).
+ *       -> {camera {x, y, w, h}, lens [x, y], dir, button [x, y]}: lens and button are the callback's own when it
+ *       returns them (K.camera does), else the plain camera's.
  *   C.twoTaps(t, gap)   the timing the thumb and the heel share: t = seconds since the pattern began. 24 fps: at rest
  *       4 frames, lift 2, CONTACT on t = .25 s, lift 2, CONTACT on t = .25 + gap (default .25 s), then at rest.
  *       -> {drawing 0-5, contact, hit (the first frame of a contact), done}.
@@ -152,6 +161,10 @@
   const POPW = root.POPW, POPP = root.POPP;
   if (!POPW || !POPP || !POPW.ep02 || !POPP.ep02) throw new Error('family.js: load ep02_kit.js first');
   const K = POPW.ep02, C = POPP.ep02, TOK = K.TOK, LW = K.LW;
+  // colour options: given -> a token (K.col) or, for skin and hair, a token or a shared rig tone (K.tone); not given -> the default.
+  // null / false where the header allows it (a sleeve) means none.
+  const optCol = (v, dflt, where) => v === undefined ? dflt : (v === null || v === false) ? v : K.col(v, null, 'family.js ' + where);
+  const optTone = (v, dflt, where) => v ? K.tone(v, null, 'family.js ' + where) : dflt;
   const TAU = Math.PI * 2, D2R = Math.PI / 180;
 
   // ================================================================== THE LOOK, in one place
@@ -246,8 +259,8 @@
   }
   function toCall(g, info) {
     const P = callSpace(g), out = {};
-    for (const k in info) { const v = info[k]; out[k] = Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' ? P(v) : v; }
-    return out;
+    for (const k in info) { const v = info[k]; out[k] = Array.isArray(v) && v.length === 2 && typeof v[0] === 'number' ? (isFinite(v[0]) && isFinite(v[1]) ? P(v) : null) : v; }
+    return out;   // a point the rig cannot give (a seated child in shorts has no lap) comes back null, never NaN
   }
 
   // ================================================================== the cast's specs (the shared rig's fields)
@@ -280,8 +293,9 @@
   ];
   function familyLook() {
     const n = LOOKS.followNora && C.cast ? C.cast.nora28 : null, hex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
-    const hair = n && n.hair && hex(n.hair.color) && n.hair.color.toLowerCase() !== TOK.ink.toLowerCase() ? n.hair.color : LOOKS.hair;
-    return { skin: n && hex(n.skin) ? n.skin : LOOKS.skin, hair, nose: n && n.face && n.face.nose ? n.face.nose : LOOKS.nose };
+    const ok = v => { try { return hex(v) && !!K.tone(v, null, 'family.js familyLook'); } catch (e) { return false; } };   // only a token or a shared rig tone is followed
+    const hair = n && n.hair && ok(n.hair.color) && n.hair.color.toLowerCase() !== TOK.ink.toLowerCase() ? n.hair.color : LOOKS.hair;
+    return { skin: n && ok(n.skin) ? n.skin : LOOKS.skin, hair, nose: n && n.face && n.face.nose ? n.face.nose : LOOKS.nose };
   }
   function scrubRec(v) {   // a copy with every `rec` turned cream
     if (typeof v === 'string') return v.toLowerCase() === TOK.rec.toLowerCase() ? TOK.cream : v;
@@ -429,7 +443,7 @@
   }
   function drawBaby(g, w, look, state, d, o) {
     o = o || {};
-    const R = BABY.R, skin = look.skin, ink = TOK.ink, mark = o.mark || TOK.line;
+    const R = BABY.R, skin = look.skin, ink = TOK.ink, mark = optCol(o.mark || undefined, TOK.line, 'baby mark');
     const cry = state === 'cry', asleep = state === 'asleep' || (state === 'settle' && d >= 3);
     const wob = cry ? [0, -2.5, 1.5][d] : 0;                       // the head throws back as it cries
     // the bundle: shoulders under the chin, a rounded foot, one fold across
@@ -540,7 +554,7 @@
       X(KL, { lean: 6, shrug: .1, head: { tilt: 3 }, laugh: 1 })] },
     e2_boy_laugh: { loop: false, hold: 2, keys: [
       X(KD, { head: { tilt: 0 }, fr: 3 }),                                                               // 0 looking at the front
-      X(KD, { lean: 1, shrug: .3, head: { tilt: -6 }, expr: 'notice', fr: 2 }),                          // 1 it catches him
+      X(KD, { lean: 1, shrug: .3, head: { tilt: -6 }, expr: 'notice', laugh: 1, fr: 2 }),                // 1 it catches him (this file's open mouth: the rig's is red)
       X(KL, { lean: -4, shrug: .6, head: { tilt: -16 }, laugh: 2, fr: 2 }),                              // 2 ha
       X(KL, { lean: 3, shrug: .2, head: { tilt: -4 }, laugh: 1, fr: 2 }),                                // 3
       X(KL, { lean: -2, shrug: .5, head: { tilt: -12 }, laugh: 2, fr: 2 }),                              // 4 ha
@@ -707,7 +721,7 @@
     if (desk && !o.layer) {
       const fx = o.x || 0, fy = o.y || 0, fn = typeof desk === 'function' ? desk : null;
       if (!fn) deskFallback(g, fx, fy, scale, facing, 'chair');
-      o.between = gg => fn ? fn(gg, { x: fx, y: fy, scale, facing, seat: SEAT.h * scale, top: SEAT.desk * scale, dx: SEAT.dx * scale }) : deskFallback(gg, fx, fy, scale, facing, 'desk');
+      o.between = gg => { if (!fn) return deskFallback(gg, fx, fy, scale, facing, 'desk'); gg.save(); try { return fn(gg, { x: fx, y: fy, scale, facing, seat: SEAT.h * scale, top: SEAT.desk * scale, dx: SEAT.dx * scale }); } finally { gg.restore(); } };
     }
     if (part === 'arms') return person(g, ch, Object.assign(o, { layer: 'arms' }));
     if (part === 'body') { person(g, ch, Object.assign({}, o, { layer: 'back' })); return person(g, ch, Object.assign(o, { layer: 'body' })); }
@@ -786,8 +800,12 @@
   // ================================================================== the boy's smile, close: gapSmile(g, {x, y, w, open, gap})
   function gapSmile(g, o) {
     o = o || {};
+    if (o.gapTo) {   // size and place the smile so its gap rect is this rect (bottom of the teeth at gapTo.y + h)
+      const R = o.gapTo, op = clamp(o.open == null ? 1 : o.open, 0, 1), th0 = Math.min(.17, .46 * .44 * op), ww = R.h / (th0 * .97);
+      o = Object.assign({}, o, { w: ww, gap: R.w / (ww * .15), x: R.x + R.w / 2, y: R.y - .025 * ww }); delete o.gapTo;
+    }
     const x = o.x || 0, y = o.y || 0, w = o.w || 400, open = clamp(o.open == null ? 1 : o.open, 0, 1), lw = (o.lw || LW) / w;
-    const skin = o.skin || LOOKS.boySkin, tw = .15, gp = clamp(o.gap == null ? .24 : o.gap, 0, .8) * tw;
+    const skin = optTone(o.skin, LOOKS.boySkin, 'gapSmile skin'), tw = .15, gp = clamp(o.gap == null ? .24 : o.gap, 0, .8) * tw;
     const topM = .03, botM = topM + .44 * open, cyT = 2 * (topM + .04), cyB = 2 * (botM + .04), th = Math.min(.17, .46 * (botM - topM));
     g.save(); g.translate(x, y); g.scale(w, w); g.lineCap = 'round'; g.lineJoin = 'round';
     if (o.face) {   // the lower face around it: cheeks, chin, the tip of the nose
@@ -991,19 +1009,19 @@
   // the little hand on a slat, and slipping off it. (x, y) = where the middle finger meets the slat's lower-front edge...
   function slatHand(g, o) {
     o = o || {};
-    const A = HAND[o.age || 'six'], s = o.s || 300, look = familyLook();
+    const age = HAND[o.age] ? o.age : 'six', A = HAND[age], s = o.s || 300, look = familyLook();
     const slip = o.drawing != null ? SLIP[clamp(o.drawing | 0, 0, SLIP.length - 1)] : clamp(o.slip || 0, 0, 1);
     const a = clamp(slip / .6, 0, 1), b = clamp((slip - .6) / .4, 0, 1), eb = b * b;
     const D = lerp(HOOK * A.fl[1], A.fl[1] + .02, a) - .05 + .03, x = o.x || 0, y = o.y || 0;
     if (o.slat) {
       const r = { x: x - s * 1.7, y: y, w: s * 3.4, h: s * .46 };
-      if (typeof o.slat === 'function') o.slat(g, r);
+      if (typeof o.slat === 'function') { g.save(); o.slat(g, r); g.restore(); }
       else { g.save(); union(g, [pRR(r.x, r.y, r.w, r.h, s * .03)], TOK.plumPale, o.lw || LW, TOK.line); g.restore(); }
     }
     const len = foldLens(A, D + (b > 0 ? .5 : 0)).map((l, i) => b > 0 ? A.fl[i] * (1 - .1 * b) : l);
     const ky = y + D * s + eb * 1.7 * s, kx = x + .12 * s * (o.flip ? -1 : 1) * 0 + eb * .18 * s * (o.flip ? -1 : 1);
-    backHand(g, { x: kx, y: ky, s, age: o.age || 'six', len, splay: lerp(1.5, 4, a) + b * 3, rot: (o.rot || 0) + eb * 9 * (o.flip ? -1 : 1), flip: o.flip, thumbA: lerp(-96, -112, a) - b * 14,
-      arm: o.arm, sleeve: o.sleeve === undefined ? TOK.burnt : o.sleeve, skin: o.skin || look.skin, lw: o.lw });
+    backHand(g, { x: kx, y: ky, s, age, len, splay: lerp(1.5, 4, a) + b * 3, rot: (o.rot || 0) + eb * 9 * (o.flip ? -1 : 1), flip: o.flip, thumbA: lerp(-96, -112, a) - b * 14,
+      arm: o.arm, sleeve: optCol(o.sleeve, TOK.burnt, 'slatHand sleeve'), skin: optTone(o.skin, look.skin, 'slatHand skin'), lw: o.lw });
     return { slip, edge: y, knuckles: [kx, ky], off: slip >= .6, gone: slip >= 1 };
   }
   // the baby's fingers curling over a finger: the SAME place and width as slatHand at slip 0 when curl = 1
@@ -1014,13 +1032,13 @@
     const D = HOOK * HAND.six.fl[1] - .02;   // the knuckles sit where the six-year-old's do
     if (o.finger) {   // the grown finger it holds (a stand-in for Ellie's: the page may draw its own)
       const r = { x: x - s * 1.5, y: y, w: s * 3.6, h: s * .40 };
-      if (typeof o.finger === 'function') o.finger(g, r);
-      else { g.save(); union(g, [pCaps([r.x + r.h / 2, r.y + r.h / 2], [r.x + r.w + s, r.y + r.h / 2], r.h / 2, r.h / 2)], o.fingerSkin || look.skin, o.lw || LW, TOK.ink);
+      if (typeof o.finger === 'function') { g.save(); o.finger(g, r); g.restore(); }
+      else { g.save(); union(g, [pCaps([r.x + r.h / 2, r.y + r.h / 2], [r.x + r.w + s, r.y + r.h / 2], r.h / 2, r.h / 2)], optTone(o.fingerSkin, look.skin, 'babyHand fingerSkin'), o.lw || LW, TOK.ink);
         line(g, pCurve([[r.x + r.h * .16, r.y + r.h * .2], [r.x + r.h * .62, r.y + r.h * .12], [r.x + r.h * .66, r.y + r.h * .5]]), (o.lw || LW) * .6, TOK.ink); g.restore(); }
     }
     const fold = foldLens(A, D), len = A.fl.map((l, i) => lerp(l, Math.min(l, fold[i]), curl));
     backHand(g, { x, y: y + D * s, s, age: 'baby', len, splay: lerp(9, 1.5, curl), rot: o.rot || 0, flip: o.flip, thumbA: lerp(-150, -100, curl), arm: o.arm == null ? 1.6 : o.arm,
-      sleeve: o.sleeve === undefined ? TOK.cream : o.sleeve, cuff: .16, skin: o.skin || look.skin, lw: o.lw });
+      sleeve: optCol(o.sleeve, TOK.cream, 'babyHand sleeve'), cuff: .16, skin: optTone(o.skin, look.skin, 'babyHand skin'), lw: o.lw });
     return { curl, edge: y, knuckles: [x, y + D * s] };
   }
   // the same hand, grown, on the baby's head. (x, y) = the centre of the baby's head (seen from behind), s = the hand's width;
@@ -1033,14 +1051,14 @@
       g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
       union(g, [pBlob([[x - R * 1.5, y + R * 2.4, 1], [x - R * 1.32, y + R * 1.2], [x - R * .6, y + R * .74], [x + R * .6, y + R * .74], [x + R * 1.32, y + R * 1.2], [x + R * 1.5, y + R * 2.4, 1]])], TOK.cream, lw, TOK.ink);
       line(g, pCurve([[x - R * .5, y + R * .8], [x + R * .1, y + R * 1.2], [x + R * .9, y + R * 1.0]]), lw * .8, TOK.ink);
-      union(g, [pEll(x - R * .98, y + R * .12, R * .13, R * .2, 0), pEll(x + R * .98, y + R * .12, R * .13, R * .2, 0), pEll(x, y, R, R * .97, 0)], o.babySkin || look.skin, lw, TOK.ink);
+      union(g, [pEll(x - R * .98, y + R * .12, R * .13, R * .2, 0), pEll(x + R * .98, y + R * .12, R * .13, R * .2, 0), pEll(x, y, R, R * .97, 0)], optTone(o.babySkin, look.skin, 'headHand babySkin'), lw, TOK.ink);
       line(g, pCurve([[x - R * .1, y - R * .96], [x + R * .08, y - R * 1.2], [x + R * .3, y - R * 1.27], [x + R * .38, y - R * 1.1], [x + R * .22, y - R * 1.04]]), lw * 1.5, look.hair);
       for (const dx of [-.3, .0, .26]) line(g, pCurve([[x + R * dx, y - R * .62], [x + R * (dx + .05), y - R * .42], [x + R * (dx - .02), y - R * .24]]), lw * .6, look.hair);
       g.restore();
     }
     const kx = x + (.10 + q * .34) * s, ky = y + (.34 + q * .5) * s, bend = lerp(1, .86, p);
     backHand(g, { x: kx, y: ky, s, age: 'grown', len: A.fl.map(l => l * bend), splay: lerp(8, 4.5, p), rot: (o.rot == null ? 7 : o.rot) + q * 10, flip: o.flip, thumbA: lerp(-150, -128, p),
-      arm: o.arm, sleeve: o.sleeve === undefined ? TOK.burnt : o.sleeve, rib: 1, skin: o.skin || look.skin, lw });
+      arm: o.arm, sleeve: optCol(o.sleeve, TOK.burnt, 'headHand sleeve'), rib: 1, skin: optTone(o.skin, look.skin, 'headHand skin'), lw });
     return { p, head: [x, y], r: R, knuckles: [kx, ky] };
   }
   // a hand reaching in with a camera (the birthday). (x, y) = the camera's centre, s = the hand's width; from 'right' | 'left'
@@ -1055,7 +1073,7 @@
   }
   function cameraHand(g, o) {
     o = o || {};
-    const s = o.s || 220, x = o.x || 0, y = o.y || 0, lw = o.lw || LW, from = o.from === 'left' ? -1 : 1, skin = o.skin || familyLook().skin, sleeve = o.sleeve === undefined ? TOK.nightDeep : o.sleeve;
+    const s = o.s || 220, x = o.x || 0, y = o.y || 0, lw = o.lw || LW, from = o.from === 'left' ? -1 : 1, skin = optTone(o.skin, familyLook().skin, 'cameraHand skin'), sleeve = optCol(o.sleeve, TOK.nightDeep, 'cameraHand sleeve');
     const cw = s * 1.5, chh = s * .95, gx = x + from * cw * .34, w = lw;   // the grip: the camera's near end
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
     // the arm and the palm, behind the camera
@@ -1066,14 +1084,17 @@
       line(g, pCurve([[sx + from * s * .1, ay - s * .44], [sx + from * s * .1, ay + s * .44]]), w * .8, TOK.ink); }
     // the camera
     const r = { x, y, w: cw, h: chh, dir: -from };
-    if (typeof o.camera === 'function') o.camera(g, r); else cameraFallback(g, r, lw);
+    let cr = null;   // any held prop: the callback gets the line weight too, and its own lens / button come back when it gives them
+    if (typeof o.camera === 'function') { g.save(); cr = o.camera(g, r, { lw }); g.restore(); } else cameraFallback(g, r, lw);
+    const pnt = q => q && (Array.isArray(q) ? [q[0], q[1]] : q.x != null ? [q.x, q.y] : null);
     // the fingers over its near end, the first finger up on the button
     const fr = s * .105, parts = [];
     for (let i = 0; i < 3; i++) { const fy = y - s * .08 + i * s * .215; parts.push(pCaps([gx + from * s * .34, fy + s * .02], [gx - from * s * (.30 - i * .03), fy], fr, fr * .92)); }
     union(g, parts, skin, w, TOK.ink);
     union(g, [pCaps([gx + from * s * .36, y - s * .36], [gx + from * s * .02, y - chh * .5 - fr * .5], fr, fr * .9), pCaps([gx + from * s * .02, y - chh * .5 - fr * .5], [gx - from * s * .2, y - chh * .5 - fr * .2], fr * .9, fr * .86)], skin, w, TOK.ink);
     g.restore();
-    return { camera: { x: x - cw / 2, y: y - chh / 2, w: cw, h: chh }, lens: [x - from * cw * .78, y + chh * .03], dir: -from, button: [gx - from * s * .2, y - chh * .5] };
+    return { camera: { x: x - cw / 2, y: y - chh / 2, w: cw, h: chh }, lens: (cr && pnt(cr.lens)) || [x - from * cw * .78, y + chh * .03], dir: -from,
+      button: (cr && pnt(cr.button)) || [gx - from * s * .2, y - chh * .5] };
   }
 
   // ================================================================== register
@@ -1096,7 +1117,12 @@
   C.add('twoTaps', twoTaps);
   // the look and the numbers the sets need: familyLook() reads them; familyLook({hair: '#...'}) changes the look for the page
   C.add('familyLook', function (set) {
-    if (set) { Object.assign(LOOKS, set); for (const k in specCache) delete specCache[k]; }
+    if (set) {   // colours: skin and hair take a token or a shared rig tone, the clothes a token; anything else throws
+      const v = Object.assign({}, set);
+      for (const k of ['skin', 'hair', 'boySkin', 'boyHair']) if (v[k] != null) v[k] = K.tone(v[k], null, 'familyLook ' + k);
+      for (const k of ['uniformDark', 'socks', 'shoes', 'slippers']) if (v[k] != null) v[k] = K.col(v[k], null, 'familyLook ' + k);
+      Object.assign(LOOKS, v); for (const k in specCache) delete specCache[k];
+    }
     return Object.assign({ adultHeight: ADULT_H, seat: Object.assign({}, SEAT), bunk: Object.assign({}, BUNK), kids: KIDS.length, slip: SLIP.slice() }, LOOKS, familyLook());
   });
 })(typeof window !== 'undefined' ? window : globalThis);

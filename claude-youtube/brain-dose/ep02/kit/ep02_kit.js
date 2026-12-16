@@ -16,6 +16,15 @@
  *   POPW.ep02.sets / props / graphics the names added, in order
  *   POPW.ep02.banned(hex) -> name | null, POPW.ep02.guard(value, where)   throws on a banned colour anywhere in value
  *   POPW.ep02.has(name)               is a piece loaded (use it for fallbacks)
+ *   POPW.ep02.col(c, dflt, where)     every colour OPTION a kit takes goes through this: a token's name ('plum') gives its
+ *                                     hex, a token's own hex passes, nothing given (or true) gives dflt (a name or a hex);
+ *                                     anything else (a CSS name, another hex, Episode 01's colours) throws
+ *   POPW.ep02.tone(c, dflt, where)    the same for a skin or hair option: also passes the shared rig's own skin and hair
+ *                                     tones (read from POPP.cast and POPP.ep02.cast at call time)
+ *
+ * PALETTES: act pages call POPW.setPalette('editorial') and must NOT call POPP.setPalette: the people stay on the shared
+ * rig's 'bright' palette, which is what every Episode 02 figure (nora28, nora12, nora10, boy, the class) was coloured
+ * and proofed on; switching it repaints their clothes.
  *
  *   POPP.ep02.cast                    the episode's people: id -> spec (not in POPP.cast)
  *   POPP.ep02.addCast(id, spec, draw) registers a person; draw(g, spec, opts) -> info is optional (a custom figure
@@ -83,6 +92,25 @@
     W[name] = fn; list.push(name); return fn;
   };
   W.has = name => typeof W[name] === 'function';
+  // colour options: a token's name or value only (and, for skin and hair, the shared rig's own tones)
+  const TOKV = new Map(Object.keys(TOK).map(k => [TOK[k].toUpperCase(), TOK[k]]));
+  function rigTones() {
+    const out = new Set(), walk = (v, key, inHair, seen) => {
+      if (typeof v === 'string') { if (/^#[0-9a-f]{6}$/i.test(v) && (key === 'skin' || inHair || key === 'beard' || key === 'brow')) out.add(v.toUpperCase()); }
+      else if (v && typeof v === 'object' && !seen.has(v)) { seen.add(v); for (const k in v) walk(v[k], k, inHair || k === 'hair', seen); }
+    };
+    walk(POPP.cast || {}, '', false, new Set()); if (POPP.ep02) walk(POPP.ep02.cast, '', false, new Set());
+    return out;
+  }
+  function resolve(c, dflt, where, tones) {
+    if (!c || c === true) c = dflt;
+    let v = typeof c === 'string' ? (typeof TOK[c] === 'string' ? TOK[c] : TOKV.get(c.toUpperCase()) || null) : null;
+    if (!v && tones && typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) && rigTones().has(c.toUpperCase())) v = c;
+    if (!v) throw new Error('ep02 ' + (where || 'kit') + ': colour "' + c + '" is not a token of POPW.ep02.TOK' + (tones ? ' or a shared skin / hair tone' : ''));
+    guard(v, where || 'colour'); return v;
+  }
+  W.col = (c, dflt, where) => resolve(c, dflt, where, false);
+  W.tone = (c, dflt, where) => resolve(c, dflt, where, true);
   POPW.ep02 = W;
 
   const P = { cast: {}, poses: [], hooks: [], banned, guard, _draw: {}, SCALE: Object.freeze({ adult: 0.93, nora12: 0.80, nora10: 0.72, ellie6: 0.60, boy: 0.80 }) };

@@ -37,7 +37,11 @@
  *                            holds it at machine s 1.15), rot, w, h}  -> POPW.ep02.ticket(g, A.x, A.y, A.s, {rot: A.rot})
  *                            Her thumb is drawn over it afterwards; if the callback returns the ticket's anchors the
  *                            thumb's tip goes to their `print`.
- *                    camera {x, y (its centre), w, h (98 x 62 px in the master), dir, rot, s}  -> POPW.ep02.camera(g, A)
+ *                    camera {x, y (its centre), w, h (98 x 62 px in the master), dir, rot, s}  -> POPW.ep02.camera(g, A,
+ *                            {lw (her line), rot, ...opts.cameraOpts})
+ *                  thumbTo: what her thumb presses on the phone in her hand: a name of the phone's anchors ('del',
+ *                  'send', 'bin', 'recDot', ...) or a page point; default: the name in phoneOpts.press. At thumb 1
+ *                  (e2_n28_chair_tap drawing 1) the tip is exactly on it.
  *                  phoneScale, ticketScale, cameraScale multiply those sizes. ticketRot (rad): the ticket's angle in
  *                  the drawing where she takes it (pass machine(...).ticket.rot so nothing turns at the hand-over).
  *   info (page px; every point is an [x, y] array that also has .x and .y):
@@ -67,13 +71,15 @@
  *                          hands home (from drawing 2 the set draws the phone again).
  *     e2_n28_chair_phone   2 (24, 24)  ROWS 5, 10: holding the phone, her thumb hovering, shoulders up by her jaw.
  *                          info.phone, info.thumb. The set is drawn with phone: false while she holds it.
- *     e2_n28_chair_tap     3 (2, 6, 8) holds  ROW 10: the tap. 0 the thumb comes down, 1 pressed, 2 off again.
+ *     e2_n28_chair_tap     3 (2, 6, 8) holds  ROW 10: the tap. 0 the thumb comes down, 1 pressed, 2 off again. Pass
+ *                          phoneOpts {press: 'del'} (or thumbTo: 'del') and the pressed thumb lands on DELETE.
  *     e2_n28_chair_drop    4 (4, 4, 6, 24) holds  ROW 10: her shoulders drop a good two inches. 0 before (= _phone),
  *                          1 going, eyes shut, a breath out, 2 past it, 3 settled: 36 px in the master (info.shoulderB),
  *                          9 px with the frame at 480 wide; the phone sinks to her lap with them.
  *     e2_n28_chair_low     2 (24, 24)  after: the loop that follows _drop.
  *     e2_n28_chair_ticket  4 (8, 6, 8, 24) holds  ROW 11: the offered ticket. opts.aimF = machine(...).ticketFree
- *                          (the machine on the bedside table, facing -1, arm 'offer', to about {1205, 500}: she sits
+ *                          (the machine on the bedside table, facing -1, arm 'offer', to {1216, 500}: the ticket then
+ *                          clears the phone's top corner and ticketFree is about {1175, 499}, still in her reach; she sits
  *                          forward and leans to it, at the end of her reach). 0 she looks up, 1 her hand goes out,
  *                          2 she has it by its free end (she draws the ticket from here on: give the machine
  *                          hold: false; pass ticketRot), 3 held in front of her, her thumb over the print.
@@ -99,8 +105,9 @@
  *     e2_n28_bed_sing    2 (12, 12)  sings the whole line to the phone: pass sing every frame.
  *     e2_n28_bed_flinch  3 (6, 4, 12) holds  on "me" the laugh comes back: 0 her eyes flick to the room, shoulders up,
  *                        1 they come back, 2 singing still. Keep passing sing: the mouth never stops.
- *     e2_n28_bed_tap     3 (6, 6, 12) holds  one finger to the phone: opts.aimF = the point on its screen
- *                        (phone(...).del to stop, .send to send). 0 over it, 1 pressed, 2 away.
+ *     e2_n28_bed_tap     3 (6, 6, 12) holds  one finger to the phone: opts.aimF = the point on its screen (on the
+ *                        message screen: phone(...).recDot to stop, .send to send; .del exists only on the recorder;
+ *                        an aim left undefined sends the hand to a default point off the phone). 0 over it, 1 pressed, 2 away.
  *     e2_n28_bed_shake   2 (2, 2)  her hand half-way to the phone, shaking (aimF as for _bed_tap).
  *     e2_n28_bed_stay    3 (8, 24, 24) holds  sent: 0 her hand comes home, 1-2 she stays, looking at it.
  *   Daytime, standing (wear: 'day'; rows 24-25)
@@ -115,26 +122,35 @@
  *     e2_n28_camera_up     2 (6, 16) holds  she holds it up: 0 lifting, 1 up at her chin, the relieved smile.
  *     e2_n28_camera_smile  3 (16, 24, 24) holds  the smile held a beat too long: 0 the smile, 1 the eyes have stopped
  *                          smiling, 2 they drop; the mouth still smiles.
+ *   Close-up
+ *     e2_n_bust            2 (24, 24)  head and shoulders breathing: noraFace's pose (any age).
  *
  * HOOKS
- *   POPP.ep02.noraFace(g, {age: 12 | 28 | 10, x, y, scale, sing, expr, look, eyes, blink, t | drawing, facing, lw}) -> info
+ *   POPP.ep02.noraFace(g, {age: 12 | 28 | 10, x, y, scale, sing, expr, look, eyes, blink, t | drawing, facing, lw, at, buttonR}) -> info
  *     Head and shoulders for the close-up, placed by the MOUTH: (x, y) = the centre of her mouth; scale 1 = a head
  *     540 px tall. At the same x, y, scale the mouth is the same place and size at 12 and at 28 (row 1 to row 2's
  *     match cut), and sing draws the same shape. look: a number is the rig's (above .5 = front on); a name or [dx, dy]
  *     is where her eyes go (= eyes). info as for the figure: mouth (= x, y), eye, head, shoulderB, shoulderF and, at
- *     12, button {x, y, r} (the red button; r is about .07 x the head's height: 37 px at scale 1).
+ *     12, button {x, y, r} (the red button; r is about .07 x the head's height: 37.4 px at scale 1, 150 px left of and
+ *     249 px below the mouth). At 12, at: 'button' places her by the button ((x, y) = its centre) and buttonR (px)
+ *     scales her so its radius is that: noraFace(g, {age: 12, at: 'button', x: light.x, y: light.y, buttonR: light.r}).
  *   POPP.ep02.noraHand(g, {x, y, scale, rot, layer: 'back' | 'front', thumb: {x, y}, press 0-1, shake, t | drawing, hold, hand, lw})
  *     Her hand round the phone, in two layers so the page draws the phone between them:
  *       const h = noraHand(g, {layer: 'back', x, y, scale, ...}); phone(g, x, y, scale, {...}); noraHand(g, {layer: 'front', ...same});
  *     (x, y), scale, rot = the phone's, as POPW.ep02.phone takes them (its centre; 50 x 100 px at scale 1; or give w, h).
  *     back: the forearm, the palm and the finger backs. front: four fingertips over the phone's left edge and the
- *     thumb, in from the lower right. thumb = where its tip goes, page px (phone(...).del, .send, .bin; default: low on
- *     the screen). press 0 = hovering just off the glass, 1 = on it. shake (px): the hand and the phone it holds
+ *     thumb, in from the lower right. tips 'edge' (default: the fingertips stop on the phone's rim and bezel, so no word
+ *     on the screen is covered) | 'over' (the earlier drawing: they reach about 30% onto the screen). thumb = where its tip
+ *     goes, page px (phone(...).del, .send, .bin; default: low on the screen; a rect with h or a circle with r also sets the hover).
+ *     press 0 = hovering straight above it (towards the screen's top, by hover px: default half the target's height,
+ *     or its r, plus the thumb's pad, so the pad stops at its top edge and its icon and word stay in view; for a bare
+ *     point a quarter of a phone button's height plus the pad), 1 = on it. shake (px): the hand and the phone it holds
  *     shift by that much, two drawings alternating (t or drawing): draw the phone at the returned phone {x, y, rot}.
  *     hold: false = the phone is not in her hand (it lies on the pillow, rot = its lean): the back layer draws
  *     nothing; the front layer is her closed hand beside its right edge and the thumb over the screen.
  *     hand: 'left' mirrors it. -> { phone {x, y, s, rot, w, h}, thumb [x, y], press, shake {x, y} }
- *   POPP.ep02.noraBunk(g, {x, y, scale, facing, drawing | t, blanket, pillow, lw}) -> { drawing, drawings: 4, head, eye, mouth, hand, feet }
+ *   POPP.ep02.noraBunk(g, {x, y, scale, facing, drawing | t (+ offset), blanket, pillow, lw}) -> { drawing, drawings: 4, head, eye, mouth, hand, feet }
+ *     blanket, pillow: token names (default 'plumPale', 'line').
  *     ROW 32: Nora at ten in the top bunk. (x, y) = the mattress line under the middle of her pillow (bunkRoom
  *     anchors.top.head); scale as for any figure; she lies with her feet towards facing (default 1 = right), 364 px
  *     long and 65 px high at scale .93. The set draws the mattress and the pillow first; she, her blanket (plumPale)
@@ -511,7 +527,7 @@
     if (f === false) return null;
     g.save();
     if (typeof f === 'function') r = f(g, A);
-    else if (typeof K[name] === 'function') r = name === 'camera' ? K.camera(g, { x: A.x, y: A.y, w: A.w, h: A.h, dir: A.dir }) : K[name](g, A.x, A.y, A.s, Object.assign({ rot: A.rot }, o[name + 'Opts']));
+    else if (typeof K[name] === 'function') r = name === 'camera' ? K.camera(g, { x: A.x, y: A.y, w: A.w, h: A.h, dir: A.dir }, Object.assign({ lw, rot: A.rot }, o.cameraOpts)) : K[name](g, A.x, A.y, A.s, Object.assign({ rot: A.rot }, o[name + 'Opts']));
     else plain(g, A, lw);
     g.restore(); return r || null;
   }
@@ -523,8 +539,10 @@
     g.beginPath(); g.arc(a.w * .06, 0, a.h * .15, 0, TAU); g.fillStyle = TOK.ink; g.fill();
     g.restore();
   }
-  // fingertips over one long edge of the phone and the thumb from the other (ws = +1: the fingers wrap its right edge)
-  function gripFront(g, lw, skin, a, c, ws, press, H) {
+  // fingertips over one long edge of the phone and the thumb from the other (ws = +1: the fingers wrap its right edge).
+  // aim (page px [x, y], optional): the point the thumb presses (a phone anchor): at press 1 the tip is exactly on it,
+  // on the way down it comes from its hover place towards it.
+  function gripFront(g, lw, skin, a, c, ws, press, H, aim) {
     g.save(); g.translate(c[0], c[1]); g.rotate(a.rot);
     const w = a.w, h = a.h, r = H * .078, caps = [];
     for (let i = 0; i < 3; i++) { const y = h * (-.02 + i * .125); caps.push(capsule([ws * (w * .5 + r * .5), y], [ws * (w * .5 - r * 1.6), y - r * .2], r, r * .92)); }
@@ -533,6 +551,11 @@
     if (press != null) {
       const b = [-ws * (w * .5 + r * .7), h * .25];
       tip = [-ws * w * (.16 - .22 * press), h * (.07 - .03 * press)];
+      if (aim) {
+        // the aim is in the caller's px; this frame is the caller's, translated to c and turned by rot
+        const dx = aim[0] - c[0], dy = aim[1] - c[1], cr = Math.cos(a.rot), sr = Math.sin(a.rot), tl = [dx * cr + dy * sr, -dx * sr + dy * cr];
+        const u = clamp(press, 0, 1); tip = [tip[0] + (tl[0] - tip[0]) * u, tip[1] + (tl[1] - tip[1]) * u];
+      }
       skinCaps(g, lw, skin, [capsule(b, tip, r * 1.2, r * 1.02)]);
     }
     const M = g.getTransform(); g.restore();
@@ -583,9 +606,13 @@
         if (ap) { const q = Array.isArray(ap) ? { x: ap[0], y: ap[1] } : ap; c = [q.x, q.y]; if (q.rot != null) rr = q.rot; else if (o.phoneRot != null) rr = o.phoneRot; if (q.s) sp = q.s; }
         const w = 50 * sp, h = 100 * sp;
         const A = { x: c[0], y: c[1], s: sp, rot: rr, w, h, on: 'hand', bottom: { x: c[0] - Math.sin(rr) * h / 2, y: c[1] + Math.cos(rr) * h / 2 } };
-        drawProp(g, o, 'phone', A, lw, phoneFallback);
+        const pa = drawProp(g, o, 'phone', A, lw, phoneFallback);
         const ws = (d[0] * Math.cos(rr) + d[1] * Math.sin(rr)) >= 0 ? 1 : -1;
-        const tip = hd.grip === 0 ? null : gripFront(g, lw, ch.skin, A, c, ws, hd.thumb == null ? null : hd.thumb, H);
+        // what her thumb presses: opts.thumbTo (a name of the phone's anchors, or a page point), else phoneOpts.press
+        const tt = o.thumbTo != null ? o.thumbTo : o.phoneOpts && typeof o.phoneOpts.press === 'string' ? o.phoneOpts.press : null;
+        const tq = typeof tt === 'string' ? (pa ? pa[tt === 'delete' ? 'del' : tt] : null) : tt;
+        const aim = tq && (Array.isArray(tq) ? [tq[0], tq[1]] : tq.x != null ? [tq.x, tq.y] : null);
+        const tip = hd.grip === 0 ? null : gripFront(g, lw, ch.skin, A, c, ws, hd.thumb == null ? null : hd.thumb, H, aim);
         got.phone = Object.assign([A.x, A.y], A); if (tip) got.thumb = tip;
       } else if (hd.item === 'ticket') {
         if (hd.take && o.ticketRot != null) rr = o.ticketRot;   // as the machine holds it out
@@ -596,7 +623,7 @@
         if (hd.thumb !== 0) {   // her thumb over the print (the ticket's own `print` anchor when its drawing returns one)
           const pr = ret && ret.print && ret.print.x != null ? [ret.print.x, ret.print.y] : c;
           const r = H * .085, b = [a.fist[0] + nn[0] * H * .16, a.fist[1] + nn[1] * H * .16], tp = [pr[0] + (a.fist[0] - pr[0]) * .2, pr[1] + (a.fist[1] - pr[1]) * .2 - h * .03];
-          skinCaps(g, lw, ch.skin, [capsule(b, tp, r * 1.15, r)]); got.thumb = tp;
+          g.save(); skinCaps(g, lw, ch.skin, [capsule(b, tp, r * 1.15, r)]); g.restore(); got.thumb = tp;
         }
         got.ticket = Object.assign([A.x, A.y], A);
       } else if (hd.item === 'camera') {
@@ -625,14 +652,16 @@
     // 2: the body (the rig is given a head of no size: hers is drawn here), then what is hers on it
     pass = 'body';
     const info = POPP.figure(g, Object.assign({}, ch, { head: .02 }), Object.assign({}, base, { layer: 'body' }));
-    let button = null;
+    let button = null, bt = null;
     if (ch.barefoot && !view) bareFeet(g, Mt, lwPx, ch, p, info);
-    if (ch.uniform && view !== 'back') { const bt = inFrame(g, Mt, lwPx, pen => uniform(pen, ch, p)); button = { c: mpt(Mt, bt.c), r: bt.r * Math.hypot(Mt.a, Mt.b) }; }
+    if (ch.uniform && view !== 'back') { bt = inFrame(g, Mt, lwPx, pen => uniform(pen, ch, p)); button = { c: mpt(Mt, bt.c), r: bt.r * Math.hypot(Mt.a, Mt.b) }; }
     if (ch.stripes && view !== 'back') inFrame(g, Mt, lwPx, pen => stripes(pen, ch, p));
     inFrame(g, Mh, lwPx, pen => hv === 'front' ? headFront(pen, ch, st, o.eyePair) : hv === 'back' ? headBack(pen) : headProfile(pen, ch, st));
     // 3: the arms in front, then what they hold
     pass = 'arms';
     POPP.figure(g, ch, Object.assign({}, base, { layer: 'arms' }));
+    // the red button again, over the sleeves: at twelve it is always a whole disc (row 1 cuts from the record light to it)
+    if (bt) inFrame(g, Mt, lwPx, pen => pen.shape([circ(bt.c[0], bt.c[1], bt.r)], TOK.rec, .45));
     for (const hd of holds) if (!backHold(hd)) drawHold(hd);
     // info: the rig's (page px, each point an [x, y] array that also has .x and .y), plus hers
     const inv = M0.inverse(), out = {};
@@ -868,28 +897,34 @@
   });
 
   // ------------------------------------------------------------------ close-up: her face (row 1 to row 2's match cut)
-  // noraFace(g, {age, x, y, scale, sing, expr, look, eyes, blink, lw}): head and shoulders, placed by the MOUTH: (x, y)
-  // is the centre of her mouth and scale 1 makes the head 540 px tall, at 12 and at 28 alike.
+  // noraFace(g, {age, x, y, scale, sing, expr, look, eyes, blink, lw, at, buttonR}): head and shoulders, placed by the
+  // MOUTH: (x, y) is the centre of her mouth and scale 1 makes the head 540 px tall, at 12 and at 28 alike. At 12,
+  // at: 'button' places her by the red button instead ((x, y) = its centre) and buttonR (px) sets the scale so the
+  // button has that radius (row 1: the record light's centre and r).
   function noraFace(g, o) {
     o = o || {};
     const id = o.age === 12 ? 'nora12' : o.age === 10 ? 'nora10' : 'nora28', ch = E.cast[id];
-    const k = o.scale == null ? 1 : o.scale, sc = k * 540 / ch.head, x = o.x || 0, y = o.y || 0;
-    const opts = Object.assign({}, o, { pose: o.pose || 'e2_n_bust', scale: sc, facing: o.facing || 1, lw: o.lw || K.LW * 1.8 * k });
-    if (typeof o.look === 'string' || Array.isArray(o.look)) { opts.eyes = o.look; delete opts.look; }   // look: where her eyes go
-    if (o.t == null && o.drawing == null) opts.drawing = 0;
-    // where the mouth falls for this drawing (a dry pass: nothing is painted), then the figure with the mouth on (x, y)
-    g.save(); g.beginPath(); g.rect(0, 0, 0, 0); g.clip();
-    const dry = figureNora(g, ch, Object.assign({}, opts, { x: 0, y: 0 })); g.restore();
-    return figureNora(g, ch, Object.assign({}, opts, { x: x - dry.mouth[0], y: y - dry.mouth[1] }));
+    let k = o.scale == null ? 1 : o.scale;
+    const x = o.x || 0, y = o.y || 0, byButton = o.at === 'button' && ch.uniform;
+    const optsAt = kk => { const op = Object.assign({}, o, { pose: o.pose || 'e2_n_bust', scale: kk * 540 / ch.head, facing: o.facing || 1, lw: o.lw || K.LW * 1.8 * kk });
+      if (typeof o.look === 'string' || Array.isArray(o.look)) { op.eyes = o.look; delete op.look; }   // look: where her eyes go
+      if (o.t == null && o.drawing == null) op.drawing = 0; delete op.at; delete op.buttonR; return op; };
+    // where the mouth (or the button) falls for this drawing (a dry pass: nothing is painted), then the figure with it on (x, y)
+    const dryAt = kk => { g.save(); g.beginPath(); g.rect(0, 0, 0, 0); g.clip(); const r = figureNora(g, ch, Object.assign(optsAt(kk), { x: 0, y: 0 })); g.restore(); return r; };
+    let dry = dryAt(k);
+    if (o.buttonR > 0 && dry.button && dry.button.r > 0) { k *= o.buttonR / dry.button.r; dry = dryAt(k); }
+    const p = byButton && dry.button ? dry.button : dry.mouth;
+    return figureNora(g, ch, Object.assign(optsAt(k), { x: x - p[0], y: y - p[1] }));
   }
   E.add('noraFace', noraFace);
 
   // ------------------------------------------------------------------ close-up: her hand round the phone (rows 3, 31, 36
   // and the final take). Two layers, so the page draws the phone between them:
   //   const h = noraHand(g, {layer: 'back', x, y, scale, ...}); phone(g, h.phone ...); noraHand(g, {layer: 'front', ...same})
-  // (x, y) = the bottom centre of the phone's body, scale = the phone's (44 x 90 at scale 1, as on the set's stand; or
-  // give w and h in page px). Her right hand: the palm behind the phone, four fingertips over its left edge, the thumb
-  // in from the right to thumb {x, y} (page px, the tip). press 0 = hovering just off it, 1 = on it. shake = px.
+  // (x, y) = the CENTRE of the phone's body, scale = the phone's (50 x 100 px at scale 1, as POPW.ep02.phone takes it;
+  // or give w and h in page px). Her right hand: the palm behind the phone, four fingertips over its left edge (on its
+  // rim and bezel with tips 'edge', the default; onto the screen with tips 'over'), the thumb in from the right to thumb {x, y}
+  // (page px, the tip). press 0 = hovering just above it (towards the screen's top), 1 = on it. shake = px.
   function noraHand(g, o) {
     o = o || {};
     const k = o.scale == null ? 1 : o.scale, w = o.w || 50 * k, h = o.h || 100 * k, hs = o.hand === 'left' ? -1 : 1, press = clamp(o.press || 0, 0, 1);
@@ -902,7 +937,13 @@
     // the thumb: from its root on the ball of the hand to the tip; two bones, the knuckle bowed up and out
     const B = W(.70, -.50), l1 = .56 * w, l2 = .50 * w;
     let T = o.thumb ? loc(o.thumb) : W(.05, -.62);
-    if (press < 1) { const v = norm(sub(B, T)); T = add(T, [v[0] * .11 * w * (1 - press) + 0, v[1] * .11 * w * (1 - press) - .05 * w * (1 - press)]); }
+    // hovering: the tip waits straight above its target (towards the screen's top), so what it will press stays in view
+    // below it; hover (px) sets the height. Default: half the target's height (a rect's h, a circle's r) plus the pad, so
+    // the pad stops at the target's top edge; for a bare point a quarter of a phone button's height (.456 w) plus the pad
+    if (press < 1) {
+      const tg = o.thumb || {}, half = tg.h > 0 ? tg.h / 2 : tg.r > 0 ? tg.r : .25 * .456 * w, hv = o.hover != null ? o.hover : half + .14 * w;
+      T = add(T, [0, -hv * (1 - press)]);
+    }
     { const v = sub(T, B), dl = Math.hypot(v[0], v[1]), mx = (l1 + l2) * .985; if (dl > mx) T = add(B, mul(v, mx / dl)); }
     const Kn = ik(B, T, l1, l2, T[0] <= B[0] ? -1 : 1);
     const fy = [-.50, -.76, -1.02, -1.27];   // the four fingers, index highest
@@ -917,9 +958,10 @@
       pen.line(curve([W(.62, .16), W(.80, -.02), W(.86, -.24)]), .8);   // the crease at the wrist
     }
     if (layer !== 'back') {
-      if (held) {
-        pen.shape(fy.map((v, i) => capsule(W(-.60, v + .01), W(-.33 + (i === 3 ? -.03 : 0), v - .015), .12 * w, .108 * w)), skin, 1);
-        for (const v of fy) pen.line(curve([W(-.40, v - .085), W(-.345, v - .02), W(-.40, v + .06)]), .7);   // the nails
+      if (held) {   // the fingertips: on the phone's rim and bezel ('edge': nothing on the screen is covered) or onto the screen ('over')
+        const tx = o.tips === 'over' ? -.33 : -.58, tp = tx + .33;
+        pen.shape(fy.map((v, i) => capsule(W(-.62 + (o.tips === 'over' ? .02 : 0), v + .01), W(tx + (i === 3 ? -.03 : 0), v - .015), .12 * w, .108 * w)), skin, 1);
+        for (const v of fy) pen.line(curve([W(-.40 + tp, v - .085), W(-.345 + tp, v - .02), W(-.40 + tp, v + .06)]), .7);   // the nails
       } else {   // the phone lies where it was put: her forearm and her closed hand come in beside it, the thumb over it
         pen.shape([capsule(W(1.12, -.2), W(2.0, 2.1), .40 * w, .44 * w)], skin, 1);
         pen.shape([blob([W(.60, -.08), W(.92, .16), W(1.36, .02), W(1.52, -.5), W(1.3, -.98), W(.86, -1.04), W(.6, -.66)])], skin, 1);
@@ -944,11 +986,13 @@
   // the mattress and the pillow; she, her blanket and the dent she makes in the pillow are drawn here, over them.
   // drawings: 0 asleep on her side, 1 rolling over, 2 smiling into her pillow, 3 one eye open.
   const BUNK = { loop: false, keys: [{ fr: 12 }, { fr: 2 }, { fr: 12 }, { fr: 12 }] };
+  // which drawing at t (s): on 2s, frames = fr x 2 each (24, 4, 24, 24), holds on the last; offset in drawings
+  const bunkAt = (t, off) => { let f = clamp(Math.floor(t * 24 + 1e-6) + (off || 0) * 2, 0, 75), i = 0; while (i < 3 && f >= BUNK.keys[i].fr * 2) { f -= BUNK.keys[i].fr * 2; i++; } return i; };
   function noraBunk(g, o) {
     o = o || {};
     const ch = E.cast.nora10, sc = o.scale == null ? E.SCALE.adult : o.scale, f = o.facing < 0 ? -1 : 1, hh = ch.head;
-    const d = clamp(o.drawing != null ? o.drawing | 0 : o.t != null ? POPP.drawingAt(BUNK, o.t, o.offset).drawing : 0, 0, 3);
-    const lw = o.lw || 2.6 * Math.pow(sc, .6), blanket = o.blanket || TOK.plumPale, pillow = o.pillow || TOK.line;
+    const d = clamp(o.drawing != null ? o.drawing | 0 : o.t != null ? bunkAt(o.t, o.offset) : 0, 0, 3);
+    const lw = o.lw || 2.6 * Math.pow(sc, .6), blanket = K.col(o.blanket, 'plumPale', 'noraBunk blanket'), pillow = K.col(o.pillow, 'line', 'noraBunk pillow');
     const M0 = g.getTransform(), k0 = Math.sqrt(Math.abs(M0.a * M0.d - M0.b * M0.c)) || 1, lwPx = lw * k0;
     const M = M0.translate(o.x || 0, o.y || 0).scale(sc * f, sc);   // rig units; x to her feet, the mattress at y = 0
     const prone = d >= 2, st = { eye: d === 3 ? 'dot' : 'closed', brow: d === 3 ? [-.01, -.03, -.03] : [.01, .012, .01], mouth: d === 0 ? 'rest' : d === 1 ? 'soft' : 'smile', gaze: d === 3 ? [.0, .034] : null, jaw: 0, mk: 1 };

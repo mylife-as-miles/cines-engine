@@ -1,7 +1,7 @@
 'use strict';
 window.SHEET = function (S) {
-  const { panel, sam, page, text, g, K, TOK } = S;
-  page('EP02 SETS 5/5: ROW 26, THREE ROOMS AT ONE CAMERA, floorY ACROSS THE FRAME', 'stand-in on marks.row26 (x 1380 in each room); the bars are plain stand-ins for Machine\'s ticketBars');
+  const { panel, person, page, text, g, K, TOK } = S;
+  page('EP02 SETS 5/5: ROW 26, THREE ROOMS AT ONE CAMERA, floorY ACROSS THE FRAME', 'Nora by day (kit/nora.js) on marks.row26 (x 1380 in each room); the bars are plain stand-ins for Machine\'s ticketBars');
   const X = [40, 870, 1700], W = 820, rooms = ['classroom', 'familyKitchen', 'bedroom'];
   const row = (Y, cam, label) => rooms.forEach((name, i) => {
     panel(X[i], Y, W, { set: name, cam, opts: name === 'bedroom' ? { phone: 'stand' } : {}, title: name + label,
@@ -11,7 +11,7 @@ window.SHEET = function (S) {
         gg.save(); gg.fillStyle = TOK.paper; gg.strokeStyle = TOK.ink; gg.lineWidth = 2 * k;
         for (const bx of [1040, 1200, 1560, 1720]) { const px = c.x + bx * k, top = c.y + 300 * k; gg.fillRect(px - 22 * k, top, 44 * k, r.floorY - top); gg.strokeRect(px - 22 * k, top, 44 * k, r.floorY - top); }
         gg.restore();
-        sam(m, { label: false });
+        person(m, { extra: { wear: 'day' } });
       },
       over: (gg, r) => {
         gg.save(); gg.strokeStyle = TOK.burnt; gg.lineWidth = 4; gg.setLineDash([18, 10]); gg.beginPath(); gg.moveTo(0, r.floorY); gg.lineTo(1920, r.floorY); gg.stroke(); gg.setLineDash([]);

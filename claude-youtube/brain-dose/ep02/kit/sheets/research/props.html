@@ -25,7 +25,7 @@ const cells = [
   { label: 'books  u 1, s 1', note: 'both home; words 30 px', bg: T.mossPale, draw: g => { base(g, 640); K.books(g, 230, 640, 1, {}); } },
   { label: 'books  place on, u 0.5 and u 1', note: 'stacked', bg: T.mossPale, draw: g => { base(g, 460); K.books(g, 420, 460, 1.3, { place: 'on', u: 0.5 }); base(g, 900); K.books(g, 420, 900, 1.3, { place: 'on' }); } },
   { label: 'books  lay stand, s 1 and s 0.74', note: '0.74 = the words at 22 px', bg: T.mossPale, draw: g => { base(g, 900); K.books(g, 520, 900, 1, { lay: 'stand' }); K.books(g, 1100, 900, 0.74, { lay: 'stand' }); K.books(g, 1500, 900, 1, { lay: 'stand', n: 1 }); } },
-  { label: 'envelope  s 2.2 / figure: lato', note: 'TAKE 1, sealed. Marcellus 1 looks like I', bg: T.cream, draw: g => { K.envelope(g, 500, 520, 2.2, { rot: -0.04 }); K.envelope(g, 1420, 520, 2.2, { rot: 0.03, figure: 'lato' }); } },
+  { label: 'envelope  s 2.2: default (figure lato) / figure: marcellus', note: 'TAKE 1, sealed. Lato is the default (D4); the Marcellus 1 looks like I', bg: T.cream, draw: g => { K.envelope(g, 500, 520, 2.2, { rot: -0.04 }); K.envelope(g, 1420, 520, 2.2, { rot: 0.03, figure: 'marcellus' }); } },
   Object.assign({ label: 'latchBox  open 1 / 0.5 / shut, latch 0 / 1', note: 'night colours, cream line', draw: g => { K.latchBox(g, 330, 760, 0.95, { open: 1 }); K.latchBox(g, 800, 760, 0.95, { open: 0.3, latch: 0 }); K.latchBox(g, 1270, 760, 0.95, { open: 0, latch: 0 }); K.latchBox(g, 1680, 760, 0.8, { open: 0, latch: 1 }); } }, night),
   drop('takeDrop  t -0.1  before', -0.1, 'from: the page\'s point'),
   drop('takeDrop  t 0.25', 0.25, 'falling (6 drawings)'),

@@ -1,5 +1,6 @@
 /* Sets sheets: shared helpers. A sheet page sets window.SHEET = (S) => {...} and loads this file last.
- * Every person on these sheets is a STAND-IN: the shared rig's sam, scaled to the height the furniture was sized for. */
+ * Every person on these sheets is Episode 02's own cast (kit/nora.js, kit/family.js), drawn on the set's own marks,
+ * seats and desks at the scale the set gives: the shared rig's default figure is never drawn here. */
 (function () {
   'use strict';
   const K = POPW.ep02, TOK = K.TOK, FW = 1920, FH = 1080, SC = POPP.ep02.SCALE;
@@ -28,16 +29,18 @@
     if (o.note !== false) text((o.note ? o.note + '   ' : '') + camTxt, X + W, Y + H + 18, 14, TOK.soft, 400, 'right');
     return res;
   }
-  // the stand-in: sam on a mark or a seat anchor (page px, as the set returned it). who: a POPP.ep02.SCALE key for a child.
-  function sam(a, o) {
-    o = o || {}; const kid = o.who && SC[o.who] && o.who !== 'adult' ? SC[o.who] : 1, scale = (a.s != null && a.floor == null ? a.s : (a.s || a.fs || SC.adult)) * kid;
-    const seated = a.floor != null;
-    const opts = Object.assign({ scale, facing: o.facing || a.facing || 1, pose: o.pose || (seated ? 'sit' : 'stand'), drawing: o.drawing == null ? 0 : o.drawing }, o.extra || {});
-    if (seated) opts.seat = { x: a.x, y: a.y, floor: a.floor, facing: opts.facing }; else { opts.x = a.x; opts.y = a.y; }
-    const info = POPP.figure(g, 'sam', opts);
-    if (o.label !== false) {
-      const k = scale / SC.adult, s = o.label || 'stand-in';
-      const tx = a.x + (seated ? 70 * k * opts.facing : 0), ty = (seated ? a.y - 300 * k : a.y - 590 * k) - 14 * k;
+  // a person of Episode 02's own cast on a mark or a seat anchor (page px, as the set returned it): POPP.ep02.figure(who)
+  // at the mark's own s (the children are built small: no extra factor). who 'nora28' (default) | 'nora12' | 'nora10' |
+  // 'ellie' | 'ellie6' | 'boy'; a seat (a.floor given) needs a seated pose (e.g. 'e2_n28_chair', 'e2_n28_bed').
+  function person(a, o) {
+    o = o || {}; const who = o.who || 'nora28', seated = a.floor != null, facing = o.facing || a.facing || 1;
+    const scale = a.s || a.fs || SC.adult;
+    const opts = Object.assign({ scale, facing, drawing: o.drawing == null ? 0 : o.drawing }, o.pose ? { pose: o.pose } : null, o.extra || {});
+    if (seated) opts.seat = { x: a.x, y: a.y, floor: a.floor, facing }; else { opts.x = a.x; opts.y = a.y; }
+    const info = POPP.ep02.figure(g, who, opts);
+    if (o.label) {
+      const k = scale / SC.adult, s = o.label === true ? who : o.label;
+      const tx = a.x + (seated ? 70 * k * facing : 0), ty = (info && info.top != null ? info.top : (seated ? a.y - 300 * k : a.y - 590 * k)) - 22 * k;
       g.save(); g.font = `700 ${Math.max(11, 17 * k)}px ${FONT}`; g.textAlign = 'center'; const w = g.measureText(s).width + 12 * k;
       g.fillStyle = TOK.paper; g.fillRect(tx - w / 2, ty - 15 * k, w, 21 * k); g.fillStyle = TOK.ink; g.fillText(s, tx, ty + 1 * k); g.restore();
     }
@@ -57,7 +60,7 @@
     text(title, 40, 50, 30, TOK.ink, 900);
     if (sub) text(sub, cv.width - 40, 50, 16, TOK.soft, 400, 'right');
   }
-  const API = { g, K, TOK, SC, FW, FH, camOf, panel, sam, lying, text, page };
+  const API = { g, K, TOK, SC, FW, FH, camOf, panel, person, lying, text, page };
   window.SETSHEET = API;
   (async function () {
     try {
