@@ -1063,6 +1063,8 @@ AUD_WEAK_ON, AUD_WEAK_OFF = 0.030, 0.060   # word as aligned) is weak: at most t
 #                                   onset (unless it is frication) or after an end (a decay's last, not a breath)
 AUD_REACH = 0.30                  # an onset is looked for at most this far before t0, an end this far after t1
 STOP_START = re.compile(r"^(?:[ptkbdg]|c[^h]|qu)")
+FRIC_START = re.compile(r"^(?:s|z|f|ph|th|sh|ch|c[eiy]|v|x|j|g[eiy])")     # spellings that start with frication
+FRIC_END = re.compile(r"(?:s|z|x|ce|se|ze|sh|ch|f|ph|th|ve|ge)$")          # ... and that end with it
 AUD_BURST_BEFORE = 0.060   # a word that starts with a stop: 'on' goes back to its burst, up to 60 ms before t0
 AUD_BURST_DB, AUD_BURST_RISE = 10.0, 0.015   # a release: 15 dB over the closure, rising its last 10 dB within 15 ms
 AUD_RISE_DB, AUD_RISE_FOR = 6.0, 0.015   # a walk stops at a dip once the level rises 6 dB over it for 15 ms (a breath, a click)
@@ -1094,8 +1096,10 @@ def audible(y, words, recs):
     the word's own nearby peak is weak: a breath, room noise, the last of a decay.
     'on' after a pause: from t0 back over sound (quiet under AUD_BRIDGE_ON bridged), at most AUD_WEAK_ON of weak frames
     running that are not frication, no earlier than the previous word's t1 nor AUD_REACH before t0; if t0 is in quiet,
-    forward to the first sound. 'on' inside a phrase (the previous word runs into t0): back over frication
-    (AUD_FRIC_DB), no further than AUD_REACH or the middle of the previous word.
+    forward to the first sound; a word spelt with a first stop (STOP_START) then reaches back to its own burst (unfiltered,
+    gaps under AUD_BRIDGE_OFF bridged, up to AUD_BURST_BEFORE before t0). 'on' inside a phrase (the previous word runs into t0): back over frication
+    (AUD_FRIC_DB), for a word spelt with a first fricative, no further than AUD_REACH or the middle of the previous word,
+    split at its middle when the previous word ends in one (FRIC_END); a word's off is never after the next word's on.
     'off': from t1 on over sound (quiet under AUD_BRIDGE_OFF bridged), at most AUD_WEAK_OFF of weak frames running;
     after a word spelt with a final stop (STOP_END), over the closure (up to AUD_CLOSURE) to a release (the loudest frame
     within AUD_CLOSURE + 40 ms, AUD_BURST_DB + 5 over the closure, its last AUD_BURST_DB of rise within AUD_BURST_RISE),
@@ -1124,14 +1128,16 @@ def audible(y, words, recs):
             joined = j and w['t0'] - prev_t1 < 0.0125 and snd[max(0, k0 - 2):k0].all()
             if joined:                                        # inside a phrase: frication running into t0
                 lo = max(fr(w['t0'] - AUD_REACH), fr((ws[j - 1]['t0'] + prev_t1) / 2))
-                k = k0
-                if fric[k0:k0 + 3].any():
+                k = k0; wn = re.sub(r"[^a-z]", '', w['w'].lower())
+                if FRIC_START.match(wn) and fric[k0:k0 + 3].any():
                     g = k0 + int(np.argmax(fric[k0:k0 + 3])); k = g; q = 0
                     while k - 1 >= lo and q * hop < AUD_BRIDGE_ON:
                         k -= 1; q = 0 if fric[k] else q + 1
                     k = k + q
                     while k < g and not fric[k]: k += 1
                     k = min(k, k0)
+                    if FRIC_END.search(re.sub(r"[^a-z]", '', ws[j - 1]['w'].lower())):
+                        k = (k + k0) // 2                     # "Let's see": one frication for two words, split at its middle
                 ons.append(k)
                 continue
             lo = max(fr(prev_t1), fr(w['t0'] - AUD_REACH), 0)
@@ -1165,7 +1171,8 @@ def audible(y, words, recs):
             if w.get('spoken') is False:
                 out.append(dict(w, on=w['t0'], off=w['t0'])); continue
             k1 = min(fr(w['t1']), n - 1); hi = min(fr(w['t1'] + AUD_REACH), n - 1)
-            if j + 1 < len(ws): hi = min(hi, ons[j + 1] - 1)
+            nx = next((i for i in range(j + 1, len(ws)) if ws[i].get('spoken') is not False), None)
+            if nx is not None: hi = min(hi, ons[nx] - 1)
             else:
                 nxt = next((x for x in words if x['t0'] > w['t1']), None)
                 if nxt is not None: hi = min(hi, fr(nxt['t0']) - 1)
@@ -1201,6 +1208,8 @@ def audible(y, words, recs):
                         if e2 < top:                          # it fell away: a release (a breath does not)
                             end = e2
             on_t, off_t = tm(ons[j]) - hop / 2, tm(max(end, ons[j])) + hop / 2
+            if nx is not None:
+                off_t = min(off_t, tm(ons[nx]) - hop / 2)     # inside a phrase a word's sound ends where the next one's begins
             out.append(dict(w, on=round(on_t, 3), off=round(max(off_t, on_t + hop), 3)))
         rec['audible_end'] = out[-1]['off']; rec['audible_start'] = out[-len(ws)]['on']
     return out
@@ -1219,15 +1228,16 @@ AUDIBLE_HOW = {
                         f"frames running unless they are frication; stopping at a dip with sound before it), no earlier than the previous word's t1 nor {AUD_REACH:.2f} s before t0; "
                         f"if t0 is in quiet, forward to the first sound; a word spelt with a first stop then goes back to its burst (unfiltered "
                         f"sound, gaps under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged, up to {AUD_BURST_BEFORE * 1000:.0f} ms before t0)",
-    'on_inside_a_phrase': f"where the previous word runs into t0 (no gap, sound across it): back over frication, a frame whose level above "
+    'on_inside_a_phrase': f"where the previous word runs into t0 (no gap, sound across it) and the word is spelt with a first fricative: back over frication, a frame whose level above "
                           f"{AUD_HIGH / 1000:.1f} kHz is within {AUD_FRIC_DB:.0f} dB of the line's loud level there and not under its level below "
-                          f"{AUD_LOW / 1000:.0f} kHz, no further than {AUD_REACH:.2f} s nor the middle of the previous word (whose own sound ends where the frication begins)",
+                          f"{AUD_LOW / 1000:.0f} kHz, no further than {AUD_REACH:.2f} s nor the middle of the previous word; when the previous word is spelt with a last fricative "
+                          f"(\"Let's see\") the frication is shared and split at its middle; otherwise on is t0",
     'off_rule': f"from t1 on over sound (quiet under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged; at most {AUD_WEAK_OFF * 1000:.0f} ms of weak frames "
                 f"running; stopping at a dip once the level rises {AUD_RISE_DB:.0f} dB over it for {AUD_RISE_FOR * 1000:.0f} ms); after a word spelt with a final stop, over the closure (up to {AUD_CLOSURE:.2f} s) to a release (the loudest frame "
                 f"within {AUD_CLOSURE + 0.04:.2f} s, {AUD_BURST_DB + 5:.0f} dB over the closure, rising its last {AUD_BURST_DB:.0f} dB within "
                 f"{AUD_BURST_RISE * 1000:.0f} ms), to where it falls "
                 f"{AUD_RELEASE_DB:.0f} dB under its peak within {AUD_RELEASE:.2f} s (sound that does not fall so is a breath, not a release); back to the last sound if t1 is in quiet; never past "
-                f"the next word's on, nor {AUD_REACH:.2f} s after t1",
+                f"the next word's on (inside a phrase a word's off is the next word's on), nor {AUD_REACH:.2f} s after t1",
     'unspoken': "a word marked spoken: false has on = off = t0",
     'line_audible_end': "the off of the line's last word; holds' audible_quiet_s is the next line's first on minus it",
     'checked': 'see audio/README.md (v3): 40 words by eye on spectrogram crops, and against Whisper word starts in a row pass',
@@ -1246,26 +1256,28 @@ WORD_FIX = {
     # length, at that boundary, and is marked spoken: false. Times are from the line's first word ("Peter" t0) so a
     # re-assembly keeps them; 'check' is the aligner's own t0 of "thousand" and t1 of "nine." (from the line's first
     # word) for this take as edited: if either differs, the line has changed and the fix is refused, to be measured again.
-    'N19': {'take': 'audio/vo/takes/N19_t2.wav', 'check': {'thousand': 7.520, 'nine.': 8.140},
-            'words': {'thousand': (7.520, 7.838), 'and': (7.838, 7.838, False), 'nine.': (7.838, 8.136)},
+    # Words are keyed by their place in the line, from 0: the line says "and" twice ("Brady and Ross" is spoken).
+    'N19': {'take': 'audio/vo/takes/N19_t2.wav', 'check': {16: ('thousand', 't0', 7.520), 18: ('nine.', 't1', 8.140)},
+            'words': {16: ('thousand', 7.520, 7.838), 17: ('and', 7.838, 7.838, False), 18: ('nine.', 7.838, 8.136)},
             'measured': {'nasal_s': [7.776, 7.901], 'vowel_nine_s': 7.901, 'voicing_ends_s': 8.136}},
 }
 
 
 def fix_words(words, recs):
-    """WORD_FIX into words (in place): each listed word's t0, t1 (and spoken: false) from its line's first word"""
+    """WORD_FIX into words (in place): each listed word's t0, t1 (and spoken: false), by its place in the line, from the
+    line's first word t0; refused unless the take and the aligner's own times at the 'check' words are as measured"""
     for lid, fx in WORD_FIX.items():
         rec = next(r for r in recs if r['id'] == lid); ws = [w for w in words if w['line'] == lid]; base = ws[0]['t0']
-        got = {w['w']: (round(w['t0'] - base, 3), round(w['t1'] - base, 3)) for w in ws}
-        ok = rec['take'] == fx['take'] and abs(got['thousand'][0] - fx['check']['thousand']) < 1e-6 and abs(got['nine.'][1] - fx['check']['nine.']) < 1e-6
-        if not ok:
-            raise SystemExit(f"WORD_FIX {lid}: the line is not the one measured ({rec['take']}, thousand {got.get('thousand')}, nine. {got.get('nine.')}): measure again")
-        for w in ws:
-            if w['w'] in fx['words']:
-                v = fx['words'][w['w']]; w['t0'], w['t1'] = round(base + v[0], 3), round(base + v[1], 3)
-                if len(v) > 2 and v[2] is False: w['spoken'] = False
-        rec['word_fix'] = {w: [round(base + v[0], 3), round(base + v[1], 3)] + (['not spoken'] if len(v) > 2 and v[2] is False else [])
-                           for w, v in fx['words'].items()}
+        bad = [f"{i} {ws[i]['w'] if i < len(ws) else None} {k} {round(ws[i][k] - base, 3) if i < len(ws) else None} (measured {word} {v})"
+               for i, (word, k, v) in fx['check'].items() if i >= len(ws) or ws[i]['w'] != word or abs(ws[i][k] - base - v) > 1e-6]
+        bad += [f"{i} is {ws[i]['w'] if i < len(ws) else None}, not {v[0]}" for i, v in fx['words'].items() if i >= len(ws) or ws[i]['w'] != v[0]]
+        if rec['take'] != fx['take'] or bad:
+            raise SystemExit(f"WORD_FIX {lid}: the line is not the one measured ({rec['take']}; {'; '.join(bad)}): measure again")
+        rec['word_fix'] = {}
+        for i, v in sorted(fx['words'].items()):
+            w = ws[i]; w['t0'], w['t1'] = round(base + v[1], 3), round(base + v[2], 3)
+            if len(v) > 3 and v[3] is False: w['spoken'] = False
+            rec['word_fix'][f"{i} {v[0]}"] = [w['t0'], w['t1']] + (['not spoken'] if len(v) > 3 and v[3] is False else [])
 
 
 CLICKS = {}
