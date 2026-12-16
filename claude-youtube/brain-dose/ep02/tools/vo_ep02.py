@@ -1062,8 +1062,12 @@ AUD_WEAK_DB = 25.0                # a frame this far under the word's own peak n
 AUD_WEAK_ON, AUD_WEAK_OFF = 0.030, 0.060   # word as aligned) is weak: at most this much of it, running, before an
 #                                   onset (unless it is frication) or after an end (a decay's last, not a breath)
 AUD_REACH = 0.30                  # an onset is looked for at most this far before t0, an end this far after t1
+AUD_BURST_DB, AUD_BURST_RISE = 10.0, 0.015   # a release: 15 dB over the closure, rising its last 10 dB within 15 ms
+AUD_RISE_DB, AUD_RISE_FOR = 6.0, 0.015   # a walk stops at a dip once the level rises 6 dB over it for 15 ms (a breath, a click)
+AUD_FLOOR_DB = 12.0               # ... and at least 12 dB over the band's own floor (its 5th percentile): the high band's
+#                                   loud level is low, and 45 dB under it is the band's noise
 AUD_CLOSURE, AUD_RELEASE = 0.20, 0.15   # after a stop-final word: a release is sound starting within 0.20 s of the decay's
-#                                         end (the closure) and lasting at most 0.15 s, with quiet after it
+AUD_RELEASE_DB = 20.0             # end (the closure), lasting at most 0.15 s, and ending where it falls 20 dB under its peak
 AUD_FRIC_DB = 35.0                # inside a phrase: frication is a frame whose high band is above loud_high - 35 dB and
 #                                   not under the band below 1 kHz; the run of it that reaches t0 starts the word
 STOP_END = re.compile(r"(?:[ptkbdgc]|ck|[ptkbdg]e|que)$")   # spellings that end in a stop (make, note, side: the e is silent)
@@ -1091,8 +1095,10 @@ def audible(y, words, recs):
     forward to the first sound. 'on' inside a phrase (the previous word runs into t0): back over frication
     (AUD_FRIC_DB), no further than AUD_REACH or the middle of the previous word.
     'off': from t1 on over sound (quiet under AUD_BRIDGE_OFF bridged), at most AUD_WEAK_OFF of weak frames running;
-    after a word spelt with a final stop (STOP_END), over the closure (up to AUD_CLOSURE) to a release of at most
-    AUD_RELEASE; back to the last sound if t1 is in quiet; never past the next word's 'on' nor AUD_REACH after t1."""
+    after a word spelt with a final stop (STOP_END), over the closure (up to AUD_CLOSURE) to a release (the loudest frame
+    within AUD_CLOSURE + 40 ms, AUD_BURST_DB + 5 over the closure, its last AUD_BURST_DB of rise within AUD_BURST_RISE),
+    to where it falls AUD_RELEASE_DB under its peak (AUD_RELEASE at most); back to the last sound if t1 is in quiet; never past the next
+    word's 'on' nor AUD_REACH after t1. A band's threshold is never less than AUD_FLOOR_DB over its own floor."""
     from scipy.signal import medfilt
     hop = AUD_HOP; by = {}; md = int(round(AUD_MEDIAN / hop)) | 1
     for w in words: by.setdefault(w['line'], []).append(w)
@@ -1102,9 +1108,10 @@ def audible(y, words, recs):
         B, H, Lo = _aud_frames(y[int(r0 * SR):int(r1 * SR)])
         Bm, Hm = medfilt(B, md), medfilt(H, md)
         live = B > -150
-        thrB = np.percentile(B[live], 95) - AUD_SOUND_DB; loudH = np.percentile(H[live], 95); thrH = loudH - AUD_SOUND_DB
+        thrB = max(np.percentile(B[live], 95) - AUD_SOUND_DB, np.percentile(B[live], 5) + AUD_FLOOR_DB)
+        loudH = np.percentile(H[live], 95); thrH = max(loudH - AUD_SOUND_DB, np.percentile(H[live], 5) + AUD_FLOOR_DB)
         snd = (Bm > thrB) | (Hm > thrH); raw = (B > thrB) | (H > thrH)
-        fric = (Hm > loudH - AUD_FRIC_DB) & (H >= Lo)
+        fric = (Hm > max(loudH - AUD_FRIC_DB, thrH)) & (H >= Lo)
         fr = lambda t: int(round((t - r0) / hop))             # noqa: E731
         tm = lambda k: round(r0 + k * hop, 3)                 # noqa: E731
         n = len(snd); ons = []
@@ -1127,13 +1134,17 @@ def audible(y, words, recs):
                 continue
             lo = max(fr(prev_t1), fr(w['t0'] - AUD_REACH), 0)
             if snd[k0] or fric[k0]:
-                pk = float(np.max(Bm[k0:k0 + 10])); k = k0; q = weak = 0
+                pk = float(np.max(Bm[k0:k0 + 10])); k = k0; q = weak = up = 0; km = k0
                 while k - 1 >= lo:
                     f = k - 1
                     q = 0 if (snd[f] or fric[f]) else q + 1
                     if q * hop >= AUD_BRIDGE_ON: break
                     weak = 0 if (Bm[f] > pk - AUD_WEAK_DB or fric[f]) else weak + 1
                     if weak * hop > AUD_WEAK_ON: break
+                    if Bm[f] < Bm[km]: km = f
+                    up = up + 1 if Bm[f] > Bm[km] + AUD_RISE_DB else 0
+                    if up * hop >= AUD_RISE_FOR and Bm[km] < pk - AUD_RISE_DB:    # back down, then up again: a sound before it
+                        k = km; break
                     k = f
                 while k < k0 and not (snd[k] or fric[k]): k += 1
             else:
@@ -1149,13 +1160,17 @@ def audible(y, words, recs):
                 nxt = next((x for x in words if x['t0'] > w['t1']), None)
                 if nxt is not None: hi = min(hi, fr(nxt['t0']) - 1)
             if snd[k1] or (k1 > 0 and snd[k1 - 1]):
-                pe = float(np.max(Bm[max(ons[j], k1 - 10):k1 + 1])); k = k1; q = weak = 0
+                pe = float(np.max(Bm[max(ons[j], k1 - 10):k1 + 1])); k = k1; q = weak = up = 0; km = k1
                 while k + 1 <= hi:
                     f = k + 1
                     q = 0 if snd[f] else q + 1
                     if q * hop >= AUD_BRIDGE_OFF: break
                     weak = 0 if Bm[f] > pe - AUD_WEAK_DB else weak + 1
                     if weak * hop > AUD_WEAK_OFF: break
+                    if Bm[f] < Bm[km]: km = f
+                    up = up + 1 if Bm[f] > Bm[km] + AUD_RISE_DB else 0
+                    if up * hop >= AUD_RISE_FOR and Bm[km] < pe - AUD_RISE_DB:   # fallen, then up again: a new sound
+                        k = km; break
                     k = f
                 while k > ons[j] and not snd[k]: k -= 1
             else:
@@ -1163,15 +1178,18 @@ def audible(y, words, recs):
                 while k > ons[j] and not snd[k]: k -= 1
             end = k
             if STOP_END.search(re.sub(r"[^a-z]", '', w['w'].lower())):   # the closure, then the release
-                g = end + 1
-                while g <= hi and not raw[g] and (g - end) * hop <= AUD_CLOSURE: g += 1
-                if g <= hi and raw[g] and (g - end) * hop <= AUD_CLOSURE and g - end >= 2:
-                    e2 = g; q = 0
-                    while e2 + 1 <= hi and q * hop < AUD_BRIDGE_OFF and (e2 - g) * hop <= AUD_RELEASE:
-                        e2 += 1; q = 0 if raw[e2] else q + 1
-                    while not raw[e2]: e2 -= 1
-                    if (e2 - g + 1) * hop <= AUD_RELEASE:
-                        end = e2
+                a, b = end + 2, min(hi, end + int(round((AUD_CLOSURE + 0.04) / hop)))
+                if b > a:
+                    pk_ = a + int(np.argmax(B[a:b + 1])); dip = float(np.min(B[end + 1:pk_]))
+                    r = pk_
+                    while r - 1 > end and B[r - 1] > B[pk_] - AUD_BURST_DB: r -= 1
+                    burst = (raw[pk_] and B[pk_] - dip >= AUD_BURST_DB + 5     # a closure, then an abrupt rise
+                             and (pk_ - r + 1) * hop <= AUD_BURST_RISE)
+                    if burst:
+                        top = min(hi, pk_ + int(round(AUD_RELEASE / hop))); e2 = pk_   # down to 20 dB under the burst
+                        while e2 + 1 <= top and raw[e2 + 1] and B[e2 + 1] > B[pk_] - AUD_RELEASE_DB: e2 += 1
+                        if e2 < top:                          # it fell away: a release (a breath does not)
+                            end = e2
             on_t, off_t = tm(ons[j]) - hop / 2, tm(max(end, ons[j])) + hop / 2
             out.append(dict(w, on=round(on_t, 3), off=round(max(off_t, on_t + hop), 3)))
         rec['audible_end'] = out[-1]['off']; rec['audible_start'] = out[-len(ws)]['on']
@@ -1183,15 +1201,22 @@ AUDIBLE_HOW = {
     'off': "the last moment the word's own sound is above the background, release and decay included (s, 5 ms resolution)",
     'frames': f'{AUD_WIN * 1000:.0f} ms Hann windows every {AUD_HOP * 1000:.0f} ms, on vo.wav itself',
     'background': f"per line: a frame is sound if its broadband level, or its level above {AUD_HIGH / 1000:.1f} kHz, is within "
-                  f"{AUD_SOUND_DB:.0f} dB of the line's loud level in that band (the 95th percentile of the line's frames that are not digital silence)",
-    'on_after_a_pause': f"from t0 back over sound (quiet under {AUD_BRIDGE_ON * 1000:.0f} ms bridged), no earlier than the previous word's t1 "
-                        f"nor {AUD_REACH:.2f} s before t0; if t0 is in quiet, forward to the first sound",
+                  f"{AUD_SOUND_DB:.0f} dB of the line's loud level in that band (the 95th percentile of the line's frames that are not digital "
+                  f"silence) and at least {AUD_FLOOR_DB:.0f} dB over that band's floor (its 5th percentile); the walks follow envelopes "
+                  f"median-filtered over {AUD_MEDIAN * 1000:.0f} ms (a click is not a word); a frame more than {AUD_WEAK_DB:.0f} dB under the word's "
+                  f"own peak nearby (its first or last 50 ms as aligned) is weak (a breath, room noise, the last of a decay)",
+    'on_after_a_pause': f"from t0 back over sound (quiet under {AUD_BRIDGE_ON * 1000:.0f} ms bridged; at most {AUD_WEAK_ON * 1000:.0f} ms of weak "
+                        f"frames running unless they are frication; stopping at a dip with sound before it), no earlier than the previous word's t1 nor {AUD_REACH:.2f} s before t0; "
+                        f"if t0 is in quiet, forward to the first sound",
     'on_inside_a_phrase': f"where the previous word runs into t0 (no gap, sound across it): back over frication, a frame whose level above "
                           f"{AUD_HIGH / 1000:.1f} kHz is within {AUD_FRIC_DB:.0f} dB of the line's loud level there and not under its level below "
                           f"{AUD_LOW / 1000:.0f} kHz, no further than {AUD_REACH:.2f} s nor the middle of the previous word (whose own sound ends where the frication begins)",
-    'off': f"from t1 on over sound (quiet under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged); after a word spelt with a final stop, over the closure "
-           f"(up to {AUD_CLOSURE:.2f} s) to a release of at most {AUD_RELEASE:.2f} s; back to the last sound if t1 is in quiet; never past "
-           f"the next word's on, nor {AUD_REACH:.2f} s after t1",
+    'off_rule': f"from t1 on over sound (quiet under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged; at most {AUD_WEAK_OFF * 1000:.0f} ms of weak frames "
+                f"running; stopping at a dip once the level rises {AUD_RISE_DB:.0f} dB over it for {AUD_RISE_FOR * 1000:.0f} ms); after a word spelt with a final stop, over the closure (up to {AUD_CLOSURE:.2f} s) to a release (the loudest frame "
+                f"within {AUD_CLOSURE + 0.04:.2f} s, {AUD_BURST_DB + 5:.0f} dB over the closure, rising its last {AUD_BURST_DB:.0f} dB within "
+                f"{AUD_BURST_RISE * 1000:.0f} ms), to where it falls "
+                f"{AUD_RELEASE_DB:.0f} dB under its peak within {AUD_RELEASE:.2f} s (sound that does not fall so is a breath, not a release); back to the last sound if t1 is in quiet; never past "
+                f"the next word's on, nor {AUD_REACH:.2f} s after t1",
     'unspoken': "a word marked spoken: false has on = off = t0",
     'line_audible_end': "the off of the line's last word; holds' audible_quiet_s is the next line's first on minus it",
     'checked': 'see audio/README.md (v3): 40 words by eye on spectrogram crops, and against Whisper word starts in a row pass',

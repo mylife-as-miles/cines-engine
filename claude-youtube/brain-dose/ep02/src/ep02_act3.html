@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep02 Act 3</title>
+<!--
+  Brain Dose Episode 02, ACT 3 (rows 13-21, N13-N21; episode frames [4436, 6844) = 184.833-285.167 s). Built on
+  src/ep02_act_template.html: window.draw('act3', t) with t on the EPISODE clock; every beat hangs on a word or a hold.
+  Shots (all cuts; no dissolves):
+    3A  machineSpace wide: the printer, turned to Nora, motor running. "this little machine": it swivels to face us.
+        "sing the next note": it side-steps out of frame (a shuffle, to the right).
+    3B  "Out loud.": the six note marks alone on forest (they arrive one by one), the seventh place empty. The hold
+        after N13: the dot sets off on "Lit" and crosses the six (EP.SONG, 3.33 s), reaches the empty place and waits
+        there more than one full second. Nothing else moves.
+    3C  "Actually,": the machine, back in its niche, facing us. "off the hook.": a ticket prints and slides towards us.
+    3D  the hold after N14: the ticket, close, on the counter: it stands up face up: RELIEF.
+    3E  "If a little part of you went": cams.machine, the casing open on the works; an inset at the frame edge: her
+        hand round the phone. Tension winds up; the thumb hovers, taps DELETE; "Oh, thank God": the spring lets go.
+        "when she deletes a take": again, the thumb there earlier, the tap before the tension is full. "relief": a
+        ticket prints. "more likely to hit delete next time": the thumb already hovering.
+    3F  "psychologists call that": the ticket, close again: NEGATIVE REINFORCEMENT types along its edge on the words.
+    3G  "Welcome to the Relief Machine": it rotates slowly (turn 0 -> 1.5); "no coin slot": its plain far side;
+        "So what, exactly": its back; the hatch opens on one square button (the motor becomes the lab tone); push in.
+    3H  cut on the push, cream (Study B, studyBSquare): "this square" lights; "electric shock"; "A button";
+        "Do you press it?": a finger hovers; the hold: push in on the button and the finger. "You do.": it presses.
+    3I  "No shock.": back to the wide: the shock mark goes dashed. Nothing happens.
+    3J  "Did the button save you?": two identical screens turn round (studyBScreens); "Or": one cable lies loose and
+        rocks; "never": they turn back; "coming?": both squares pop: they look the same.
+    3K  Study B (studyB), wide: card B large, the five names land on their words, the year on "two", the journal; it
+        settles on "First,"; four squares on "which coloured squares", outcomes on "predicted"; the burnt one is
+        followed into a top row and repeated in a lower row (the silence after N19).
+    3L  "One group could still press the button.": closer on the two rows: the top row's finger presses on "press";
+        "The other couldn't.": the lower row's dashed place; the square comes and goes on its own (no shock anywhere).
+    3M  "For the final test": the wide again: "nobody": the button lifts away; the square lights and holds through
+        "Who still expected a shock?"; "people": the top group's bubble (square, then a shock); "others": the lower
+        group's (square, then nothing). The last drawings: the top square begins to fold towards the phone's DELETE
+        (Act 4's close: K.phone at {960, 545} s 10, recorder stopped); it completes in Act 4.
+  Every beat: EP.W / EP.say / EP.hold / EP.cutAfter. Research's three boards take a local t and cues rebased on words.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="../kit/ep02_kit.js"></script>
+<script src="../kit/nora.js"></script>
+<script src="../kit/family.js"></script>
+<script src="../kit/sets.js"></script>
+<script src="../kit/machine.js"></script>
+<script src="../kit/research.js"></script>
+<script src="vo_timing.js"></script>
+<script src="ep02_common.js"></script>
+<script>
+'use strict';
+const ACT_N = 3;
+const A = EP.act(ACT_N), { fl12, q12, c12, ev, clamp, lerp, smooth, easeOut, W, say, hold, mid, cutAfter } = EP;
+const K = POPW.ep02, C = POPP.ep02, TOK = K.TOK;
+POPW.setPalette('editorial');
+const DRY = document.createElement('canvas').getContext('2d');   // anchors only: nothing it draws is seen
+const D12 = t => Math.floor(t * 12 + 1e-6);
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word or a hold
+const T = {};
+// row 13
+T.swivel = q12(W('N13', 'this').t0);                     // "this little machine": it swivels to face us (12 drawings)
+T.swivelEnd = T.swivel + 1.0;
+T.step = q12(W('N13', 'sing').t0);                       // "sing the next note": it side-steps out of frame
+T.stepEnd = T.step + 1.5;
+T.notes = ev(W('N13', 'Out').t0);                        // cut: the six notes alone on forest
+const H13 = hold('N13');
+T.lit = c12(H13.t0 + 0.33);                              // the dot sets off: "Lit"
+T.slot = T.lit + EP.SONG.six;                            // it reaches the empty seventh place ...
+// row 14
+T.c14 = ev(W('N14', 'Actually').t0);                     // ... and waits there until the narrator speaks again
+T.print14 = q12(W('N14', 'off').t0);                     // "off the hook.": a ticket prints (3 drawings) ...
+T.slide14 = T.print14 + 3 / 12;                          // ... and slides towards us (3 drawings)
+T.slide14End = T.slide14 + 3 / 12;
+T.c14b = T.slide14End;                                   // the hold: the ticket, close, stands up face up
+T.rise = T.c14b + 1 / 12;
+// row 15
+T.c15 = ev(W('N15a', 'If').t0 - 0.1);                    // the casing
+T.wind1 = q12(W('N15a', 'little').t0);
+T.hover1 = q12(W('N15a', 'went').t0);
+T.tap1 = q12(W('N15a', 'Oh').t0 - 0.25);                 // the tap, then "Oh, thank God": the release
+T.rate = T.tap1 - T.wind1;                               // seconds for the spring to wind full
+T.hover2 = q12(W('N15a', 'Nora').t0);                    // the second time the thumb is there first ...
+T.wind2 = q12(W('N15a', 'gets').t1);
+T.tap2 = q12(W('N15a', 'deletes').t0);                   // ... and taps before the tension is full
+T.print15 = q12(W('N15b', 'relief').t0);                 // "When the relief": a ticket prints
+T.hover3 = q12(W('N15b', 'likely').t0);                  // "more likely to hit delete next time": hovering again
+T.c15b = mid(W('N15b', 'time').t1, W('N15b', 'psychologists').t0);
+T.neg = W('N15b', 'negative'); T.rein = W('N15b', 'reinforcement');
+// row 16
+T.c16 = cutAfter('N15b');
+T.rot0 = q12(W('N16', 'Welcome').t0);
+T.side = q12(W('N16', 'coin').t0);                       // "no coin slot": its plain far side (turn 1.5)
+T.back0 = q12(W('N16', 'So').t0);
+T.back1 = q12(W('N16', 'what').t1 + 0.25);               // its back (turn 2)
+T.hatch = q12(W('N16', 'exactly').t0);                   // the hatch opens on one square button: the lab tone
+T.push0 = q12(W('N16', 'paying').t0);
+// row 17-18: studyBSquare (cream)
+T.c17 = cutAfter('N16');
+const H17 = hold('N17');
+T.pushB0 = q12(H17.t0); T.pushB1 = T.pushB0 + 0.75;      // the hold: the button, alone
+T.c17b = ev(W('N18', 'No').t0 - 0.12);                   // "No shock.": back to the wide
+T.c18 = mid(W('N18', 'shock').t1, W('N18', 'Did').t0);   // the two screens
+// rows 19-21: studyB
+T.c19 = cutAfter('N18');
+T.c20 = ev(say('N20', 'One group').t0 - 0.2);
+T.c21 = ev(W('N21', 'final').t0);                        // after the third trial has gone: "the final test"
+T.lastDrawing = (A.f1 - 2) / 24;
+
+// the boards' cues, rebased on the narration (seconds after each board's first frame)
+function squareCues() {
+  const b = T.c17;
+  return { light: W('N17', 'this').t0 - b, means: W('N17', 'electric').t0 - 2 / 12 - b, button: W('N17', 'button').t0 - b,
+    ask: W('N17', 'Do').t0 - b, press: W('N18', 'do').t0 - b, noShock: W('N18', 'No').t0 + 0.1 - b };
+}
+function screensCues() {
+  const b = T.c18;
+  return { in: 0, turn: W('N18', 'save').t0 - b, cable: W('N18', 'Or').t0 - b, back: W('N18', 'never').t0 - b, same: W('N18', 'coming').t1 - b };
+}
+// Act 4 continues this board (the fold completes there): copy this function to draw the same board.
+function studyBCues() {
+  const b = T.c19, w = (l, x, n) => W(l, x, n).t0 - b;
+  const follow = W('N19', 'shock').t1 + 0.1 - b;
+  return {
+    source: 2 / 12, names: [w('N19', 'Lovibond'), w('N19', 'Mitchell'), w('N19', 'Minard'), w('N19', 'Brady'), w('N19', 'Menzies')],
+    year: w('N19', 'two'), journal: W('N19', 'nine').t1 + 0.1 - b, settle: w('N19', 'First'),
+    squares: w('N19', 'which'), learn: w('N19', 'predicted'), follow, rows: follow + 1.0,
+    stop: w('N20', 'stopped'), button: say('N20', 'One group').t0 - b,
+    trials: [w('N20', 'press') - 4 / 12, w('N20', 'other'), W('N20', 'couldnt').t1 + 0.45 - b], noButton: w('N20', 'other') - 2 / 12,
+    remove: w('N21', 'nobody'), test: W('N21', 'button').t1 - b, bubbleA: w('N21', 'people'), bubbleB: w('N21', 'others'),
+    fold: T.lastDrawing - 3 / 12 - b,
+  };
+}
+const CUE_SQ = squareCues(), CUE_SCR = screensCues(), CUE_B = studyBCues();
+
+// ------------------------------------------------------------------ anchors computed once (nothing drawn)
+const MS0 = K.machineSpace.at({ x: 0, y: 0, scale: 1 }).anchors;
+const M_S = 4.8;                                                       // the machine in its niche (wide)
+const TRAY1 = K.machine(DRY, MS0.machine.x, MS0.machine.y, M_S, { turn: 1, arm: 'rest', print: 1 }).ticket;
+const BTN = (() => { const b = K.machine(DRY, MS0.machine.x, MS0.machine.y, M_S, { turn: 2, hatch: 1 }).button; return b ? { x: b.x + (b.rot != null ? 0 : b.w / 2), y: b.y + (b.rot != null ? 0 : b.h / 2) } : { x: 960, y: 620 }; })();
+// the phone's DELETE in Act 4's close-up (the fold's target)
+const PHONE4 = { x: 960, y: 545, s: 10 };
+const DEL4 = K.phone(DRY, PHONE4.x, PHONE4.y, PHONE4.s, { screen: 'recorder', state: 'stopped' }).del;
+const NOTES = { x: 187, y: 600, s: 2.2 };                              // the widest inside title safe, slot included
+
+// ------------------------------------------------------------------ shots (cuts), in order
+const SHOTS = [
+  { id: '3A', t0: A.t0, what: 'machineSpace wide: the printer swivels to face us ("this little machine"), side-steps out of frame ("sing the next note")' },
+  { id: '3B', t0: T.notes, what: 'the six notes alone on forest; the hold: the dot crosses the six and waits in the empty seventh place' },
+  { id: '3C', t0: T.c14, what: '"Actually,": the machine facing us; "off the hook.": a ticket prints and slides towards us' },
+  { id: '3D', t0: T.c14b, what: 'the ticket close on the counter: it stands up face up, RELIEF' },
+  { id: '3E', t0: T.c15, what: 'cams.machine, casing open; inset: her thumb on DELETE; tension, tap, release; again, earlier; a ticket prints' },
+  { id: '3F', t0: T.c15b, what: 'the ticket close: NEGATIVE REINFORCEMENT types along its edge on the words' },
+  { id: '3G', t0: T.c16, what: 'the machine rotates slowly: plain far side ("no coin slot"), its back, the hatch on one square button; push in' },
+  { id: '3H', t0: T.c17, what: 'cream, studyBSquare: the square lights, a shock, a button, a finger hovers; the hold: push in; "You do.": press' },
+  { id: '3I', t0: T.c17b, what: '"No shock.": the wide: the shock mark goes dashed' },
+  { id: '3J', t0: T.c18, what: 'studyBScreens: two identical screens turn round, one cable loose, they turn back: the same' },
+  { id: '3K', t0: T.c19, what: 'studyB wide: card B, five names, the year on "two"; four squares; the burnt one followed into two rows' },
+  { id: '3L', t0: T.c20, what: 'studyB closer on the rows: the top row presses; the lower row\'s square comes and goes on its own' },
+  { id: '3M', t0: T.c21, what: 'studyB wide: the button removed; the test square holds; two thought bubbles; the square begins to fold' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ helpers
+const u01 = (t, a, b) => clamp((t - a) / Math.max(1e-6, b - a), 0, 1);
+const camOf = (c, set) => { const k = typeof c === 'string' ? K[set || 'machineSpace'].cams[c] : c; return EP.frameIn(k.px, k.py, k.z); };
+// the machine's space under a camera {x, y, scale}; P maps a set point to the page
+function ms(g, t, cam, o) {
+  const z = cam.scale, lw = K.LW * Math.pow(z, 0.6);
+  const R = K.machineSpace(g, Object.assign({ x: cam.x, y: cam.y, scale: z, lw, t: fl12(t) }, o || {}));
+  R.z = z; R.lw = lw; R.P = (x, y) => ({ x: cam.x + x * z, y: cam.y + y * z });
+  return R;
+}
+const boxOf = cam => ({ x: cam.x, y: cam.y, w: 1920 * cam.scale, h: 1080 * cam.scale });
+
+// ------------------------------------------------------------------ 3A: the printer swivels, then steps out
+function shot3A(t, g) {
+  const tq = fl12(t), R = ms(g, t, camOf('wide')), a = R.anchors;
+  const turn = smooth(u01(tq, T.swivel, T.swivelEnd));
+  let dx = 0, shuffle = null;
+  if (tq >= T.step) { const wk = K.machine.walk(u01(tq, T.step, T.stepEnd), 6, 235); dx = wk.dx; shuffle = wk.shuffle; }
+  K.machine(g, a.machine.x + dx * R.z, a.machine.y, M_S * R.z, { turn, arm: 'rest', gear: true, t: tq, lw: R.lw, shuffle, dir: 1 });
+}
+
+// ------------------------------------------------------------------ 3B: six notes, an empty seventh, the dot
+function shot3B(t, g) {
+  const tq = fl12(t);
+  ms(g, t, camOf('wide'), { niche: false });
+  const show = u01(tq, T.notes, T.notes + 0.5);
+  const u = tq < T.lit ? -1 : K.sixNotes.uAt(tq - T.lit);
+  K.sixNotes(g, NOTES.x, NOTES.y, NOTES.s, { show, u, dotColour: 'line' });
+}
+
+// ------------------------------------------------------------------ 3C: facing us, a ticket prints and slides towards us
+function shot3C(t, g) {
+  const tq = fl12(t), R = ms(g, t, camOf('wide')), a = R.anchors;
+  const printing = tq >= T.print14 && tq < T.slide14;
+  K.machine(g, a.machine.x, a.machine.y, M_S * R.z, { turn: 1, arm: 'rest', gear: true, t: tq, lw: R.lw,
+    print: printing ? (D12(tq) - D12(T.print14) + 1) / 3 : 0, ticket: { text: 'RELIEF' } });
+  if (tq >= T.slide14) {
+    const u = easeOut((D12(tq) - D12(T.slide14) + 1) / 3), x = lerp(TRAY1.x, 960, u), y = lerp(TRAY1.y, 790, u), w = lerp(TRAY1.w, 520, u);
+    g.save(); g.translate(x, y); g.scale(1, lerp(0.32, 0.2, u)); K.ticket(g, 0, 0, w / 400, { text: 'RELIEF', lw: R.lw * 1.4 }); g.restore();
+  }
+}
+
+// ------------------------------------------------------------------ 3D, 3F: the ticket, close, standing on the counter
+const TK = { x: 960, base: 770, s: 3.0 };
+function ticketClose(g, t, o) {
+  const tq = fl12(t), k0 = o.zoom0 || 1, k1 = o.zoom1 || 1.04;
+  const z = lerp(k0, k1, smooth(u01(tq, o.t0, o.t0 + o.len))), cam = EP.frameIn(960, 560, z);
+  const R = ms(g, t, cam, { niche: false });
+  const base = R.P(TK.x, TK.base), s = TK.s * z, up = o.up == null ? 1 : o.up;
+  g.save(); g.translate(base.x, base.y); g.scale(1, Math.max(0.04, up));
+  K.ticket(g, 0, -100 * s, s, Object.assign({ text: 'RELIEF', lw: K.LW * Math.pow(z, 0.6) * 1.2 }, o.ticket || {}));
+  g.restore();
+}
+function shot3D(t, g) {
+  const tq = fl12(t), d = D12(tq) - D12(T.rise);
+  const up = d < 0 ? 0.05 : [0.22, 0.52, 0.82, 1.03, 1][Math.min(4, d)];
+  ticketClose(g, t, { t0: T.rise, len: 2.0, up, zoom0: 1, zoom1: 1.03 });
+}
+function shot3F(t, g) {
+  const tq = fl12(t), n = 'NEGATIVE REINFORCEMENT'.length, a = 'NEGATIVE'.length / n, b = ('NEGATIVE'.length + 1) / n;
+  const edgeU = tq < T.neg.t0 ? 0 : tq < T.neg.t1 ? lerp(0, a, u01(tq, T.neg.t0, T.neg.t1)) : tq < T.rein.t0 ? a : lerp(b, 1, u01(tq, T.rein.t0, T.rein.t1 - 0.05));
+  ticketClose(g, t, { t0: T.c15b, len: 3.0, zoom0: 1.03, zoom1: 1.07, ticket: { edge: 'NEGATIVE REINFORCEMENT', edgeU } });
+}
+
+// ------------------------------------------------------------------ 3E: the casing, tension, the tap, release (twice)
+function tensionAt(tq) {
+  const fall = (t0) => { const d = D12(tq) - D12(t0); return d < 0 ? null : d >= 3 ? 0 : [0.55, 0.2, 0.05][d]; };
+  if (tq >= T.tap2 + 2 / 12) { const f = fall(T.tap2 + 2 / 12); return f == null ? 0 : f * ((T.tap2 - T.wind2) / T.rate); }
+  if (tq >= T.wind2) return clamp((tq - T.wind2) / T.rate, 0, 1);
+  if (tq >= T.tap1 + 2 / 12) return fall(T.tap1 + 2 / 12);
+  if (tq >= T.wind1) return clamp((tq - T.wind1) / T.rate, 0, 1);
+  return 0;
+}
+// the thumb: 'rest' | 'hover' | 'press'; the recorder: a take, or deleted
+function thumbAt(tq) {
+  const pressed = tap => tq >= tap && tq < tap + 4 / 12;
+  if (pressed(T.tap1) || pressed(T.tap2)) return 'press';
+  if ((tq >= T.hover1 && tq < T.tap1) || (tq >= T.hover2 && tq < T.tap2) || tq >= T.hover3) return 'hover';
+  return 'rest';
+}
+function recorderAt(tq) {
+  if (tq >= T.hover3) return 'stopped';                     // next time: a new take
+  if (tq >= T.tap2 + 1 / 12) return 'deleted';
+  if (tq >= T.wind2 - 0.5) return 'stopped';                // a new take
+  if (tq >= T.tap1 + 1 / 12) return 'deleted';
+  return 'stopped';
+}
+const INSET = { x: 1500, y: 250, w: 360, h: 560 };
+function shot3E(t, g) {
+  const tq = fl12(t), R = ms(g, t, camOf('machine')), a = R.anchors;
+  const casing = (D12(tq) - D12(T.c15) + 1) / 6, printing = tq >= T.print15 ? Math.min(1, (D12(tq) - D12(T.print15) + 1) / 6) : 0;
+  K.machine(g, a.machine.x, a.machine.y, 3.4 * R.z, { turn: 0, arm: 'rest', gear: true, t: tq, lw: R.lw, casing: clamp(casing, 0, 1),
+    tension: tensionAt(tq), print: printing, ticket: { text: 'RELIEF' } });
+  // the inset: her hand round the phone, at the frame's edge (the page's own frame)
+  const I = INSET, mode = thumbAt(tq);
+  g.save(); g.fillStyle = TOK.night; g.strokeStyle = TOK.line; g.lineWidth = K.LW; g.beginPath(); g.rect(I.x, I.y, I.w, I.h); g.fill(); g.stroke(); g.clip();
+  const o = { x: I.x + I.w / 2 - 10, y: I.y + I.h / 2 - 20, scale: 3.2, t: tq };
+  const b = C.noraHand(g, Object.assign({ layer: 'back' }, o));
+  const ph = K.phone(g, b.phone.x, b.phone.y, b.phone.s, { rot: b.phone.rot, screen: 'recorder', state: recorderAt(tq), press: mode === 'press' ? 'del' : undefined });
+  C.noraHand(g, Object.assign({ layer: 'front' }, o, mode === 'rest' ? {} : { thumb: ph.del, press: mode === 'press' ? 1 : 0 }));
+  g.restore();
+  g.save(); g.strokeStyle = TOK.line; g.lineWidth = K.LW; g.strokeRect(I.x, I.y, I.w, I.h); g.restore();
+}
+
+// ------------------------------------------------------------------ 3G: it rotates; no coin slot; the hatch; push in
+const CAM_3G = () => [{ t: T.push0, px: 960, py: 540, z: 1 }, { t: T.c17 - 1 / 12, px: BTN.x, py: BTN.y, z: 3.4, ease: 'in' }];
+function turnAt(tq) {
+  if (tq < T.rot0) return 0;
+  if (tq < T.side) return 1.5 * smooth(u01(tq, T.rot0, T.side));
+  if (tq < T.back0) return 1.5;
+  return 1.5 + 0.5 * smooth(u01(tq, T.back0, T.back1));
+}
+function shot3G(t, g) {
+  const tq = fl12(t), cam = EP.camAt(t, CAM_3G()), R = ms(g, t, cam), a = R.anchors;
+  const hatch = tq < T.hatch ? 0 : Math.min(1, (D12(tq) - D12(T.hatch) + 1) / 8);
+  K.machine(g, a.machine.x, a.machine.y, M_S * R.z, { turn: turnAt(tq), arm: 'rest', gear: tq < T.hatch, t: tq, lw: R.lw, hatch });
+}
+
+// ------------------------------------------------------------------ 3H, 3I: the square and the button (cream)
+const CAM_3H = () => [{ t: T.pushB0, px: 960, py: 540, z: 1 }, { t: T.pushB1, px: 1300, py: 610, z: 1.35, ease: 'smooth' }];
+function shot3H(t, g) {
+  const cam = EP.camAt(t, CAM_3H());
+  K.studyBSquare(g, boxOf(cam), { t: fl12(t) - T.c17, cues: CUE_SQ });
+}
+function shot3I(t, g) { K.studyBSquare(g, null, { t: fl12(t) - T.c17, cues: CUE_SQ }); }
+// ------------------------------------------------------------------ 3J: two screens
+function shot3J(t, g) { K.studyBScreens(g, null, { t: fl12(t) - T.c18, cues: CUE_SCR, loose: 1 }); }
+// ------------------------------------------------------------------ 3K-3M: Study B's board
+const CAM_3L = EP.frameIn(600, 570, 1.4);
+function shotB(t, g, close) {
+  const o = { t: fl12(t) - T.c19, cues: CUE_B, target: DEL4 };
+  if (close) { o.source = false; K.studyB(g, boxOf(CAM_3L), o); } else K.studyB(g, null, o);
+}
+
+function drawAct(t, g) {
+  const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;   // outside this act: black
+  const s = shotAt(t).id;
+  if (s === '3A') shot3A(t, g); else if (s === '3B') shot3B(t, g); else if (s === '3C') shot3C(t, g);
+  else if (s === '3D') shot3D(t, g); else if (s === '3E') shot3E(t, g); else if (s === '3F') shot3F(t, g);
+  else if (s === '3G') shot3G(t, g); else if (s === '3H') shot3H(t, g); else if (s === '3I') shot3I(t, g);
+  else if (s === '3J') shot3J(t, g); else if (s === '3K' || s === '3M') shotB(t, g, false); else if (s === '3L') shotB(t, g, true);
+}
+
+// ------------------------------------------------------------------ cues for Sound (design/cues_act3.json)
+function buildCues() {
+  const S = EP.cueSheet({ act: ACT_N }), cq = (id, t, kind, what, x, anchor) => S.cue(id, t, kind, what, { x, anchor });
+  for (const s of SHOTS) S.cut(s.id, s.t0, s.what);
+  // row 13
+  cq('motor.hum', A.t0, 'foley', 'the machine\'s motor runs (its gear turns through the window); continues under rows 13-16 until the lab tone', 960, 'act start (after the delete in row 10)');
+  cq('machine.swivel', T.swivel, 'foley', 'the printer swivels to face us (1 s): a soft brass turn', 960, 'N13 "this little machine"');
+  for (let i = 0; i < 6; i++) cq('machine.step' + (i + 1), T.step + i * (T.stepEnd - T.step) / 6, 'foley', 'a small shuffle step to the right (' + (i + 1) + ' of 6)', 960 + 235 * i, 'N13 "sing the next note"');
+  cq('notes.show', T.notes, 'sync', 'the six note marks arrive one by one', 640, 'N13 "Out loud."');
+  for (let i = 0; i < 6; i++) cq('note.' + (i + 1), T.lit + EP.SONG.at[i], 'song', 'the dot on note ' + (i + 1) + ' (' + EP.SONG.syll[i] + ', ' + EP.SONG.note[i] + '): a plain soft piano-like tone, ' + EP.SONG.len[i].toFixed(3) + ' s', 187 + 2.2 * (EP.SONG.at[i] / EP.SONG.beat) * 140, 'hold after N13');
+  cq('notes.slot', T.slot, 'sync', 'the dot reaches the empty seventh place and waits (no tone: silence, at least 1 s)', 1500, 'hold after N13');
+  // row 14
+  cq('ticket.print', T.print14, 'foley', 'a ticket prints out of the slot', 960, 'N14 "off the hook."');
+  cq('ticket.slide', T.slide14, 'foley', 'the ticket slides towards us across the counter', 960, 'N14 "hook."');
+  cq('ticket.up', T.rise, 'foley', 'the ticket stands up face up: RELIEF (a paper flick)', 960, 'hold after N14');
+  // row 15
+  cq('casing.open', T.c15, 'foley', 'the side door swings open on the works', 760, 'N15a "If"');
+  cq('tension.1', T.wind1, 'foley', 'the mainspring winds tight (a ratchet, rising) until the tap', 760, 'N15a "little"');
+  cq('tap.1', T.tap1, 'foley', 'her thumb taps DELETE (inset, right)', 1680, 'N15a before "Oh, thank God"');
+  cq('release.1', T.tap1 + 2 / 12, 'foley', 'the spring lets go: release', 760, 'N15a "Oh, thank God"');
+  cq('tension.2', T.wind2, 'foley', 'the spring winds again', 760, 'N15a "gets"');
+  cq('tap.2', T.tap2, 'foley', 'the thumb taps DELETE earlier, before the tension is full', 1680, 'N15a "deletes"');
+  cq('release.2', T.tap2 + 2 / 12, 'foley', 'release', 760, 'N15a "a take"');
+  cq('ticket.print2', T.print15, 'foley', 'a ticket prints onto the tray', 900, 'N15b "relief"');
+  cq('edge.negative', T.neg.t0, 'sync', 'NEGATIVE types along the ticket\'s edge, letter by letter', 760, 'N15b "negative"');
+  cq('edge.reinforcement', T.rein.t0, 'sync', 'REINFORCEMENT types on', 1100, 'N15b "reinforcement"');
+  // row 16
+  cq('machine.rotate', T.rot0, 'foley', 'the machine rotates slowly (turn 0 to 1.5 over the line)', 960, 'N16 "Welcome"');
+  cq('machine.back', T.back0, 'foley', 'it turns on to its back', 960, 'N16 "So what"');
+  cq('hatch.open', T.hatch, 'foley', 'the inspection hatch opens on one square button', 960, 'N16 "exactly"');
+  cq('motor.to.lab', T.hatch, 'sync', 'the motor stops and becomes a quiet lab tone (continues under rows 17-21)', 960, 'N16 "exactly"');
+  cq('cam.push.button', T.push0, 'camera', 'push in on the button (on 2s), cut to cream on the push', 960, 'N16 "paying with?"');
+  // row 17-18
+  cq('square.light', T.c17 + CUE_SQ.light, 'sync', 'one coloured square lights (a soft lab blip)', 520, 'N17 "this square"');
+  cq('square.shock', T.c17 + CUE_SQ.means + 2 / 12, 'sync', 'the shock mark lands in its slot (no zap: a plain mark)', 1010, 'N17 "electric shock"');
+  cq('button.in', T.c17 + CUE_SQ.button, 'sync', 'the lab button pops in', 1400, 'N17 "A button"');
+  cq('finger.in', T.c17 + CUE_SQ.ask, 'sync', 'a finger comes in over the button and hovers', 1400, 'N17 "Do you press it?"');
+  cq('cam.push.hold', T.pushB0, 'camera', 'the hold: push in on the button and the finger', 1330, 'hold after N17');
+  cq('button.press', T.c17 + CUE_SQ.press, 'foley', 'click: the button goes down', 1400, 'N18 "You do."');
+  cq('noshock', T.c17 + CUE_SQ.noShock, 'sync', 'the shock mark goes dashed: nothing happens', 1010, 'N18 "No shock."');
+  cq('screens.turn', T.c18 + CUE_SCR.turn, 'foley', 'two screens turn round', 900, 'N18 "save"');
+  cq('cable.rock', T.c18 + CUE_SCR.cable, 'foley', 'the loose plug rocks: two small ticks', 1290, 'N18 "Or"');
+  cq('screens.back', T.c18 + CUE_SCR.back, 'foley', 'the screens turn back', 900, 'N18 "never"');
+  cq('screens.same', T.c18 + CUE_SCR.same, 'sync', 'both squares pop once: they look the same', 900, 'N18 "coming?"');
+  // rows 19-21
+  const B = CUE_B, b = T.c19;
+  cq('card.B', b + B.source, 'sync', 'source card B wipes in, large', 400, 'before N19 "Peter"');
+  B.names.forEach((v, i) => cq('card.name' + (i + 1), b + v, 'sync', 'a name lands on the card', 400 + 160 * i, 'N19 surname ' + (i + 1)));
+  cq('card.year', b + B.year, 'sync', 'the year lands (2009)', 900, 'N19 "two" (never "and")');
+  cq('squares', b + B.squares, 'sync', 'four squares light one after another (3 drawings apart)', 960, 'N19 "which coloured squares"');
+  cq('learn', b + B.learn, 'sync', 'an outcome lands under each square', 960, 'N19 "predicted"');
+  cq('follow', b + B.follow, 'sync', 'the burnt square is followed into the top row', 300, 'after N19');
+  cq('rows', b + B.rows, 'sync', 'it repeats into the lower row', 300, 'after N19');
+  cq('stop', b + B.stop, 'sync', 'the shocks leave both slots, quietly', 588, 'N20 "stopped"');
+  cq('rowbutton', b + B.button, 'sync', 'the top row gets the button and a finger', 830, 'N20 "One group"');
+  B.trials.forEach((v, i) => { cq('trial' + (i + 1), b + v, 'sync', 'trial ' + (i + 1) + ': the square comes on in both rows (10 drawings)', 300); cq('trial' + (i + 1) + '.press', b + v + 4 / 12, 'foley', 'click: the top row\'s finger presses', 830, i === 0 ? 'N20 "press"' : 'trial ' + (i + 1)); });
+  cq('nobutton', b + B.noButton, 'sync', 'the lower row: a dashed place where a button would be', 830, 'N20 "The other"');
+  cq('button.removed', b + B.remove, 'sync', 'the button lifts away', 830, 'N21 "nobody"');
+  cq('test', b + B.test, 'sync', 'the test square lights in both rows and holds', 300, 'N21 "button."');
+  cq('bubble.top', b + B.bubbleA, 'sync', 'the top group\'s thought: the square, then a shock', 1500, 'N21 "people"');
+  cq('bubble.lower', b + B.bubbleB, 'sync', 'the lower group\'s thought: the square, then nothing', 1500, 'N21 "others"');
+  cq('fold', b + B.fold, 'sync', 'the top square begins to fold towards the phone\'s DELETE (completes in Act 4)', 300, 'after N21 "nothing."');
+  return S.export({ fold: { note: 'Act 4 continues the fold: K.studyB(g, null, {t: t - ' + b.toFixed(3) + ', cues: (src/ep02_act3.html studyBCues()), target: K.phone(.., 960, 545, 10, {screen: "recorder", state: "stopped"}).del})', boardT0: EP.r3(b), cues: B } });
+}
+// one board frame per shot, at the drawing that tells its story
+const BOARD = () => [
+  ['3A', (T.swivelEnd + T.step) / 2, 'facing us ("work for you")'],
+  ['3B', T.slot + 0.5, 'the dot waits in the empty seventh place'],
+  ['3C', T.slide14 + 1 / 12, 'a ticket slides towards us'],
+  ['3D', T.rise + 0.6, 'RELIEF, face up'],
+  ['3E', T.tap1, 'casing: tension full, the tap'],
+  ['3F', T.rein.t1 + 0.2, 'NEGATIVE REINFORCEMENT'],
+  ['3G', (T.hatch + T.push0) / 2 + 0.2, 'the hatch: one square button'],
+  ['3H', T.pushB1 + 0.2, 'the hold: the button and the finger'],
+  ['3I', T.c17 + CUE_SQ.noShock + 0.3, 'No shock.'],
+  ['3J', T.c18 + CUE_SCR.cable + 0.2, 'one cable loose'],
+  ['3K', T.c20 - 0.3, 'card B, two rows'],
+  ['3L', T.c19 + CUE_B.trials[0] + 5 / 12, 'the top row presses'],
+  ['3M', T.c19 + CUE_B.bubbleB + 0.6, 'two thought bubbles'],
+];
+
+window.T = T; window.SHOTS = SHOTS; window.CUE_B = CUE_B;
+EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues, board: BOARD });
+</script>
+</body>
+</html>

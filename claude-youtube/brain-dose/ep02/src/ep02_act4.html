@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep02 Act 4</title>
+<!--
+  Brain Dose Episode 02, ACT 4 (script rows 22-31, 04:50-06:59; design/SHOTS.md). Built on src/ep02_act_template.html:
+  window.draw('act4', t) with t on the EPISODE clock; frames [f0, f1) of design/acts.json; every beat hangs on a word or
+  a hold. Deterministic. Shots (all cuts; no dissolves):
+    4A  row 22  Study B's top square finishes its fold onto the phone's DELETE (cream)
+    4B          MATCH CUT: the recorder, close, in her hand: DELETE where the square landed; "Nora's thumb": the tap
+    4C          "impeccable": machineSpace, the brass: the seal die comes down on the ticket on the tray ("record")
+    4D          "In sixteen years": the ticket, large: the seal; "nobody has ever laughed": the price prints
+    4E          "recording she's deleted": the bedroom, medium: she pockets it without looking; held into row 23
+    4F  row 23  "without ever having to be right": the six notes on forest; the hold: the dot sets off; on "me" the stamp
+    4G          "Have you heard the next note?": the ticket flips: the choir photograph, a gap in the second row
+    4H  row 24  the solo invitation held out; she steps aside; a ticket slips in between
+    4I          the choir poster; she steps aside; another ticket
+    4J          the birthday kitchen (year 1): the family sings; she steps aside; a third ticket; the camera up
+    4K, 4L      the flip through the birthdays: years 2 and 3, one cut each, a ticket more each year
+    4M  row 25  "Then one year": a hand gives her the camera before she moves; the relieved smile held a beat too long;
+                the pull out: the tickets stand as bars across the room (row 26 opens on this framing)
+    4N  row 26  "avoidance can protect you": the laughing class behind the same bars
+    4O          "one small design flaw": the birthday kitchen
+    4P          "It works in every room.": the empty bedroom (the machine on its table)
+    4Q  row 27  the recorder, close: her pulse flashes on it
+    4R          "Let's ask a karaoke machine.": machineSpace: the machine shuffles aside (one squeak); the console comes in
+    4S  row 28  the score display opens out of the console's screen: Study D (card D, the bars, the question, the finding)
+    4T  row 29  "A slightly awkward finding": the sales arm lowers its ticket and tucks it under the counter (front())
+    4U  row 30  our draft: ruled lines, a cursor by SEND; "when you close it?": the draft closes
+    4V          the hold: the machine offers its ticket to us (RELIEF drawn large on machine().ticket)
+    4W  row 31  Ellie's message, close: the reply space empty; "keep closing it?": her thumb to the message; the hold:
+                she replays it: two taps in the bubble's trace (the act's last drawing is the second tap)
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="../kit/ep02_kit.js"></script>
+<script src="../kit/nora.js"></script>
+<script src="../kit/family.js"></script>
+<script src="../kit/sets.js"></script>
+<script src="../kit/machine.js"></script>
+<script src="../kit/research.js"></script>
+<script src="vo_timing.js"></script>
+<script src="ep02_common.js"></script>
+<script>
+'use strict';
+const ACT_N = 4;
+const A = EP.act(ACT_N), { fl12, fl24, q12, q24, c12, ev, clamp, lerp, smooth, easeOut, easeIn, W, say, hold } = EP;
+const K = POPW.ep02, C = POPP.ep02, TOK = K.TOK;
+POPW.setPalette('editorial');
+const D12 = EP.D12, LW = K.LW, WD = 1920, HT = 1080;
+const w0 = (l, w, n) => W(l, w, n).t0, w1 = (l, w, n) => W(l, w, n).t1;
+const dk = (t, t0) => D12(t) - D12(t0);                                   // drawings since t0 (on 2s)
+const ramp = (t, t0, n, ease) => { const k = dk(t, t0); if (k < 0) return 0; if (k >= n) return 1; return (ease || smooth)((k + 1) / n); };
+const field = (g, c) => { g.fillStyle = c; g.fillRect(0, 0, WD, HT); };
+const camOf = (set, name) => { const k = K[set].cams[name]; return EP.frameIn(k.px, k.py, k.z); };
+const keyOf = (set, name, t, ease) => Object.assign({ t, ease }, K[set].cams[name]);
+const roomAt = (g, set, cam, o) => K[set](g, Object.assign({ x: cam.x, y: cam.y, scale: cam.scale, lw: LW * cam.scale }, o));
+const dryC = document.createElement('canvas'); dryC.width = 8; dryC.height = 8; const dry = dryC.getContext('2d');
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word or a hold
+const T = { start: A.t0, end: A.t1 };
+// row 22 N22: "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In sixteen years,
+// nobody has ever laughed at a recording she's deleted."
+T.fold0 = A.t0;                                   // the square resumes its fold where Act 3 left it
+T.foldN = 8;                                      // drawings to land on DELETE
+T.cutB = A.t0 + 10 / 12;                          // 4B: two drawings held on the landed square, then the match cut ("catch")
+T.thumbIn = q12(w0('N22', "Nora's"));             // her thumb comes over DELETE
+T.press = q12(w0('N22', 'thumb'));                // ... and taps it
+T.release = q12(w0('N22', 'has'));
+T.cutC = q12(w0('N22', 'impeccable'));            // 4C the brass
+T.stampDown = q12(w0('N22', 'record')) - 3 / 12;  // the die comes down over 3 drawings ...
+T.stampHit = q12(w0('N22', 'record'));            // ... and lands on "record"
+T.stampUp = T.stampHit + 6 / 12;
+T.cutD = q12(w0('N22', 'In'));                    // 4D the ticket, large
+T.price = q12(w0('N22', 'nobody'));               // the price prints (10 drawings)
+T.cutE = q12(w0('N22', 'recording'));             // 4E the bedroom: she holds it, thumb over the print
+T.pocket = q12(w0('N22', 'deleted'));             // ... and pockets it without a look
+T.pushE0 = q12(w0('N23a', 'Her'));                // a slow push on her through "Her prediction can survive for years"
+T.pushE1 = q12(w0('N23a', 'years'));
+// row 23 N23a + hold (3.2 s), N23b
+T.cutF = q12(w0('N23a', 'without'));              // 4F the six notes on forest (the marks arrive)
+T.lit = q12(hold('N23a').t0);                     // the dot sets off: "Lit"
+T.me = T.lit + EP.SONG.at[5];                     // "me": the stamp lands (2.5 s in)
+T.cutG = q12(w0('N23b', 'Have'));                 // 4G the ticket ...
+T.flip = q12(w0('N23b', 'next'));                 // ... flips to the choir photograph (6 drawings)
+// row 24 N24a, N24b
+T.cutH = EP.cutAfter('N23b');                     // 4H the solo invitation
+T.asideH = q12(w0('N24a', 'turned'));
+T.tickH = q12(w0('N24a', 'solos'));
+T.cutI = q12(w0('N24a', 'When'));                 // 4I the choir poster
+T.asideI = q12(w0('N24a', 'offered'));
+T.tickI = q12(w0('N24a', 'design'));
+T.cutJ = q12(w0('N24b', 'At'));                   // 4J the birthday kitchen, year 1
+T.singJ = q12(w0('N24b', 'started'));             // everybody starts singing
+T.asideJ = q12(w0('N24b', 'singing'));            // she steps aside
+T.tickJ = q12(w0('N24b', 'Nora'));                // a third ticket
+T.camUpJ = q12(w0('N24b', 'would'));              // camera up
+T.cutK = q12(w0('N24b', 'volunteer'));            // 4K year 2
+T.cutL = q12(w0('N24b', 'camera'));               // 4L year 3
+// row 25 N25 + hold; row 26 N26
+T.cutM = EP.cutAfter('N24b');                     // 4M "Then one year"
+T.handIn = q12(w0('N25', 'hands')) - 8 / 12;      // the hand reaches in (8 drawings) ...
+T.hands = q12(w0('N25', 'hands'));                // ... and is there on "hands": she sees it
+T.take = q12(w0('N25', 'She'));                   // she takes it: "She hasn't even asked."
+T.takeHas = T.take + 14 / 24;                     // e2_n28_camera_take drawing 2 (8 + 6 frames)
+T.camUp = q12(w0('N25', 'And'));                  // "And for a second, ..."
+T.smile = q12(w0('N25', 'relief'));               // the smile, held a beat too long (64 frames)
+T.pull0 = q12(hold('N25').t0 + 0.4);              // the pull out ...
+T.pull1 = T.pull0 + 10 / 12;                      // ... 10 drawings; the bars stand up across the room as it goes
+T.singM = T.pull0;                                // the family's singing starts
+T.cutN = q12(w0('N26', 'avoidance'));             // 4N the laughing class
+T.cutO = q12(w0('N26', 'one'));                   // 4O "one small design flaw": the birthday kitchen
+T.cutP = q12(w0('N26', 'It'));                    // 4P "It works in every room.": the empty bedroom
+// row 27 N27
+T.cutQ = EP.cutAfter('N26');                      // 4Q the recorder, her pulse
+T.cutR = q12(w0('N27', "Let's"));                 // 4R machineSpace
+T.walk0 = T.cutR + 2 / 12;                        // the machine shuffles aside (12 drawings, 4 small steps) ...
+T.walkN = 12;
+T.console0 = q12(w0('N27', 'karaoke'));           // ... and the console comes in along the counter (8 drawings)
+// row 28 N28a, N28b + hold, N28c; row 29 N29
+T.D0 = q12(w0('N28a', 'For'));                    // the display opens out of the console's screen (4 drawings)
+T.cutS = T.D0 + 4 / 12;                           // 4S full cream
+T.cutT = q12(say('N29', 'A slightly').t0);        // 4T the sales arm
+T.tuck0 = q12(w0('N29', 'awkward'));              // it lowers the ticket ...
+T.tuckN = 16;                                     // ... and tucks it under the counter
+T.rest0 = q12(w0('N29', 'relief'));               // the arm folds home, empty
+// row 30 N30 + hold (1.5 s)
+T.cutU = EP.cutAfter('N29');                      // 4U our draft
+T.close = q12(w0('N30', 'close'));                // the draft closes (8 drawings)
+T.cutV = q12(hold('N30').t0);                     // 4V the hold: the machine offers us its ticket
+// row 31 N31 + hold (2.0 s, the act ends half-way through it)
+T.cutW = ev(EP.LINE('N31').t0);                   // 4W Ellie's message, close
+T.thumbW = q12(w0('N31', 'keep'));                // her thumb goes to the message
+T.play = q12(hold('N31').t0);                     // she replays it
+T.tap2 = (A.f1 - 2) / 24;                         // the second tap: the act's last drawing
+T.tap1 = q12(T.tap2 - 0.32);                      // the first, the film's two-tap gap before it
+T.msgLen = 5.8;                                   // the voice message's length in this playback (s): bars 1 and 2 are the taps
+
+// ------------------------------------------------------------------ shots (cuts), in order; the first starts at the act's t0
+const SHOTS = [
+  { id: '4A', t0: A.t0, what: 'row 22: Study B square folds onto DELETE (cream)' },
+  { id: '4B', t0: T.cutB, what: 'match cut: the recorder close in her hand; the thumb taps DELETE' },
+  { id: '4C', t0: T.cutC, what: 'machineSpace, the brass: the seal die stamps the ticket on the tray' },
+  { id: '4D', t0: T.cutD, what: 'the ticket large: the seal; the price prints' },
+  { id: '4E', t0: T.cutE, what: 'bedroom medium: she pockets the ticket without looking' },
+  { id: '4F', t0: T.cutF, what: 'row 23: six notes on forest; the dot; the stamp on "me"' },
+  { id: '4G', t0: T.cutG, what: 'the ticket flips: the choir photograph with a gap' },
+  { id: '4H', t0: T.cutH, what: 'row 24: the solo invitation; she steps aside; a ticket' },
+  { id: '4I', t0: T.cutI, what: 'the choir poster; she steps aside; another ticket' },
+  { id: '4J', t0: T.cutJ, what: 'birthday kitchen, year 1: singing; aside; a third ticket; camera up' },
+  { id: '4K', t0: T.cutK, what: 'birthday, year 2' },
+  { id: '4L', t0: T.cutL, what: 'birthday, year 3' },
+  { id: '4M', t0: T.cutM, what: 'row 25: a hand gives her the camera; the smile; pull out: the bars' },
+  { id: '4N', t0: T.cutN, what: 'row 26: the laughing class behind the bars' },
+  { id: '4O', t0: T.cutO, what: 'the birthday kitchen behind the bars' },
+  { id: '4P', t0: T.cutP, what: 'the empty bedroom behind the bars' },
+  { id: '4Q', t0: T.cutQ, what: 'row 27: the recorder close, her pulse' },
+  { id: '4R', t0: T.cutR, what: 'machineSpace: the machine shuffles aside; the console comes in' },
+  { id: '4S', t0: T.cutS, what: 'row 28-29: Study D on cream; the question; the finding' },
+  { id: '4T', t0: T.cutT, what: 'the sales arm tucks its ticket under the counter' },
+  { id: '4U', t0: T.cutU, what: 'row 30: our draft; the cursor by SEND; the draft closes' },
+  { id: '4V', t0: T.cutV, what: 'the machine offers its ticket to us' },
+  { id: '4W', t0: T.cutW, what: 'row 31: the message, the reply space empty; she replays it: two taps' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ shared pieces
+// the phone close in her hand (Nora's noraHand round Machine's phone), centred like Act 3's fold target
+const PH = { x: 960, y: 545, s: 10 };
+function handPhone(g, po, thumb, press) {
+  const o = { x: PH.x, y: PH.y, scale: PH.s };
+  const b = C.noraHand(g, Object.assign({ layer: 'back' }, o));
+  const ph = K.phone(g, b.phone.x, b.phone.y, b.phone.s, Object.assign({ rot: b.phone.rot }, po));
+  const tg = typeof thumb === 'function' ? thumb(ph) : thumb;
+  C.noraHand(g, Object.assign({ layer: 'front', press: press || 0 }, o, tg ? { thumb: tg } : null));
+  return ph;
+}
+// where DELETE sits on that phone (Study B's fold target): measured once, off the page
+let DEL = null;
+function delRect() {
+  if (DEL) return DEL;
+  const b = C.noraHand(dry, { layer: 'back', x: PH.x, y: PH.y, scale: PH.s });
+  DEL = K.phone(dry, b.phone.x, b.phone.y, b.phone.s, { rot: b.phone.rot, screen: 'recorder', state: 'stopped' }).del;
+  return DEL;
+}
+// the machine on the bedside table (continuity: there in every bedroom shot from row 11)
+const bedMachine = (g, R, cam, t, o) => K.machine(g, R.anchors.bedside.x, R.anchors.bedside.y, 1.15 * cam.scale, Object.assign({ facing: -1, arm: 'rest', t, lw: LW * cam.scale }, o));
+// row 26's bars: fixed in the frame at cams.row26 (page px), carried into any other framing of the same set as set px
+const BARS = { xs: [85, 335, 585, 835, 1085, 1335, 1585, 1835], top: 60, w: 64 };
+function rowBars(g, set, cam, R, us) {
+  const c = camOf(set, 'row26'), k = cam.scale / c.scale;
+  return K.ticketBars(g, { xs: BARS.xs.map(x => cam.x + (x - c.x) * k), top: cam.y + (BARS.top - c.y) * k, w: BARS.w * k, floorY: R.floorY, lw: LW * cam.scale, us });
+}
+// the kitchen's slipped tickets (row 24b): the same tickets, standing at anchors.tickets[i], tops on row 26's line
+const KTOP = (() => { const c = camOf('familyKitchen', 'row26'); return { top: (BARS.top - c.y) / c.scale, w: BARS.w / c.scale }; })();
+function kitchenTickets(g, cam, R, list) {   // list: [[i, u], ...]
+  const xs = list.map(([i]) => R.anchors.tickets[i].x), us = list.map(([, u]) => u);
+  return K.ticketBars(g, { xs, top: cam.y + KTOP.top * cam.scale, w: KTOP.w * cam.scale, floorY: R.floorY, lw: LW * cam.scale, us });
+}
+// the family round the cake (crowd, the set's table, Research's cake)
+function family(g, R, cam, v, t, sing) {
+  const F = C.crowd(g, Object.assign({ kind: 'family', variant: v, t, sing: sing ? undefined : false }, R.anchors.group, { cake: false }));
+  R.front();
+  K.cake(g, R.anchors.cake.x, R.anchors.cake.y, F.cakeW / 300, { variant: v, lit: true, t, lw: LW * cam.scale });
+  return F;
+}
+const nora = (g, o) => C.figure(g, 'nora28', o);
+
+// ------------------------------------------------------------------ 4A the fold completes (Study B on cream)
+function shot4A(t, g) {
+  const u = lerp(0.2, 1, ramp(t, T.fold0, T.foldN));
+  K.studyB(g, null, { target: delRect(), fold: u });
+}
+// ------------------------------------------------------------------ 4B the recorder, close: her thumb has a track record
+function shot4B(t, g) {
+  field(g, TOK.night);
+  const pressed = t >= T.press - 1e-6 && t < T.release - 1e-6, after = t >= T.release - 1e-6;
+  const po = { screen: 'recorder', state: after ? 'deleted' : 'stopped', press: pressed ? 'del' : undefined, t };
+  const kIn = ramp(t, T.thumbIn, 4);
+  handPhone(g, po, ph => {
+    const d = ph.del, rest = { x: d.x + 70, y: d.y + 230, w: d.w, h: d.h };
+    return { x: lerp(rest.x, d.x, kIn), y: lerp(rest.y, d.y, kIn), w: d.w, h: d.h, rot: d.rot };
+  }, pressed ? 1 : 0);
+}
+// ------------------------------------------------------------------ 4C machineSpace: the seal comes down on the ticket
+const CAM_C = { px: 960, py: 640, z: 2 };
+function shot4C(t, g) {
+  const cam = EP.camAt(t, [{ t: T.cutC, px: CAM_C.px, py: CAM_C.py, z: CAM_C.z }, { t: T.cutD, px: CAM_C.px, py: CAM_C.py + 10, z: CAM_C.z * 1.03, ease: 'linear' }]);
+  const R = roomAt(g, 'machineSpace', cam, { t }), a = R.anchors;
+  const st = t < T.stampDown ? 0 : t < T.stampHit ? ramp(t, T.stampDown, 3) * 0.999 : t < T.stampUp ? 1 : 1 - ramp(t, T.stampUp, 4);
+  K.machine(g, a.machine.x, a.machine.y, 4.8 * cam.scale, { turn: 0.35, arm: 'rest', print: 1, stamp: st, ticket: { text: 'RELIEF', seal: t >= T.stampHit - 1e-6 ? 1 : 0 }, gear: true, t, lw: LW * cam.scale });
+}
+// ------------------------------------------------------------------ 4D the ticket, large: the seal, the price
+function shot4D(t, g) {
+  roomAt(g, 'machineSpace', EP.frameIn(960, 540, 1), { niche: false, t });
+  const z = 1 + 0.025 * ramp(t, T.cutD, 36, x => x);
+  g.save(); g.translate(960, 430); g.scale(z, z); g.translate(-960, -430);
+  K.ticket(g, 960, 380, 2.2, { text: 'RELIEF', admit: true, seal: 1, price: ramp(t, T.price, 10, x => x) });
+  g.restore();
+}
+// ------------------------------------------------------------------ 4E the bedroom: pocketed unread
+const PERF_E = EP.perform([EP.HOLD(T.cutE, 'e2_n28_chair_ticket', 3), EP.PLAY(T.pocket, 'e2_n28_chair_pocket')]);
+function shot4E(t, g) {
+  const cam = EP.camAt(t, [keyOf('bedroom', 'nora', T.pushE0), { t: T.pushE1 + 0.5, px: 1000, py: 620, z: 1.95, ease: 'smooth' }]);
+  const R = roomAt(g, 'bedroom', cam, { t, phoneOpts: { screen: 'recorder', state: 'deleted' } }), a = R.anchors;
+  bedMachine(g, R, cam, t);
+  nora(g, Object.assign({ seat: a.chair, scale: a.chair.s }, PERF_E(t)));
+  R.front();
+}
+// ------------------------------------------------------------------ 4F the six notes: the stamp on "me"
+const NOTES = { x: 187, y: 600, s: 2.2 };   // Machine's staging (kit/sheets/all scenes 16a-c): inside title safe
+function shot4F(t, g) {
+  roomAt(g, 'machineSpace', EP.frameIn(960, 540, 1), { niche: false, t });
+  const show = ramp(t, T.cutF, 6, x => x), song = fl12(t) - T.lit;
+  const u = song < 0 ? -1 : Math.min(5, K.sixNotes.uAt(song));
+  const st = t < T.me - 3 / 12 ? null : t < T.me ? ramp(t, T.me - 3 / 12, 3) * 0.999 : t < T.me + 8 / 12 ? 1 : 1 - ramp(t, T.me + 8 / 12, 4);
+  const sl = t >= T.me - 1e-6 ? 1 : 0;
+  const z = t < T.me ? 1 : 1 + 0.03 * ramp(t, T.me + 1, 48, x => x);   // the held figure drifts, slowly
+  g.save(); g.translate(960, 560); g.scale(z, z); g.translate(-960, -560);
+  K.sixNotes(g, NOTES.x, NOTES.y, NOTES.s, { u, show, dotColour: 'line', stamp: st == null ? undefined : st, seal: sl });
+  g.restore();
+}
+// ------------------------------------------------------------------ 4G the ticket flips: the choir photograph
+const photo = (g, r) => K.photoFrame(g, r, { photo: (g2, q) => C.crowd(g2, q) });
+function shot4G(t, g) {
+  roomAt(g, 'machineSpace', EP.frameIn(960, 540, 1), { niche: false, t });
+  const z = 1 + 0.02 * ramp(t, T.cutG, 30, x => x);
+  g.save(); g.translate(960, 470); g.scale(z, z); g.translate(-960, -470);
+  K.ticket(g, 960, 470, 3.6, { text: 'RELIEF', admit: true, seal: 1, flip: ramp(t, T.flip, 6), photo });
+  g.restore();
+}
+// ------------------------------------------------------------------ 4H, 4I the solo invitation, the choir poster (plum, a floor)
+const FLOOR24 = 950, TICK24 = { top: 250, w: 52 };
+function plumRoom(g) {
+  field(g, TOK.plum); g.save(); g.strokeStyle = TOK.line; g.lineWidth = LW; g.beginPath(); g.moveTo(0, FLOOR24); g.lineTo(WD, FLOOR24); g.stroke(); g.restore();
+}
+function noraAside(t, x0, tAside) {   // standing; one polite step aside at tAside (back = +x, she faces -1)
+  if (t < tAside) return { x: x0, y: FLOOR24, scale: C.SCALE.adult, facing: -1, wear: 'day', pose: 'e2_n28_day', t };
+  return { x: x0, y: FLOOR24, scale: C.SCALE.adult, facing: -1, wear: 'day', pose: 'e2_n28_aside', t: t - tAside };
+}
+function shot4H(t, g) {
+  plumRoom(g);
+  const hx = lerp(-260, 690, ramp(t, T.cutH, 6, easeOut));
+  C.cameraHand(g, { x: hx, y: 560, s: 110, from: 'left', camera: (gg, c) => K.invitation(gg, c.x, c.y, c.w / 280) });
+  K.ticketBars(g, { xs: [990], top: TICK24.top, w: TICK24.w, floorY: FLOOR24, u: ramp(t, T.tickH, 4, easeOut) });
+  nora(g, noraAside(t, 1180, T.asideH));
+}
+function shot4I(t, g) {
+  plumRoom(g);
+  const z = 1 + 0.02 * ramp(t, T.cutI, 30, x => x);
+  K.choirPoster(g, 600, 470, 1.6 * z, {});
+  K.ticketBars(g, { xs: [1010], top: TICK24.top, w: TICK24.w, floorY: FLOOR24, u: ramp(t, T.tickI, 4, easeOut) });
+  nora(g, noraAside(t, 1240, T.asideI));
+}
+// ------------------------------------------------------------------ 4J-4L the birthdays
+function kitchenWide(t, g, v, step, tickets, noraOpts, sing) {
+  const cam = camOf('familyKitchen', 'wide'), R = roomAt(g, 'familyKitchen', cam, { variant: v, t }), a = R.anchors;
+  family(g, R, cam, v, t, sing);
+  const st = a.steps[step];
+  nora(g, Object.assign({ x: st.x, y: st.y, scale: st.s, facing: st.facing, wear: 'day', t }, noraOpts));
+  kitchenTickets(g, cam, R, tickets);
+}
+function shot4J(t, g) {
+  let step = 0, no = { pose: 'e2_n28_day' };
+  if (t >= T.camUpJ) { step = 1; no = { pose: 'e2_n28_camera_up', t: t - T.camUpJ }; }
+  else if (t >= T.asideJ) { no = { pose: 'e2_n28_aside', t: t - T.asideJ }; }
+  kitchenWide(t, g, 0, step, [[1, ramp(t, T.tickJ, 4, easeOut)]], no, t >= T.singJ);
+}
+function shot4K(t, g) { kitchenWide(t, g, 1, 2, [[1, 1], [2, 1]], { pose: 'e2_n28_camera_up', drawing: 1 }, true); }
+function shot4L(t, g) { kitchenWide(t, g, 2, 3, [[1, 1], [2, 1], [3, 1]], { pose: 'e2_n28_camera_up', drawing: 1 }, true); }
+// ------------------------------------------------------------------ 4M "Then one year": the camera handed over; the pull out
+const PERF_M = EP.perform([EP.PLAY(T.cutM, 'e2_n28_day'), EP.HOLD(T.hands, 'e2_n28_camera_take', 0),
+  EP.PLAY(T.take, 'e2_n28_camera_take'), EP.PLAY(T.camUp, 'e2_n28_camera_up'), EP.PLAY(T.smile, 'e2_n28_camera_smile')], { wear: 'day' });
+const HAND_U = 0.85;
+function handAt(a, u) { const h = a.handIn; return { x: lerp(h.x, h.to.x, u), y: lerp(h.y, h.to.y, u) }; }
+function shot4M(t, g) {
+  const cam = EP.camAt(t, [keyOf('familyKitchen', 'nora', T.pull0), keyOf('familyKitchen', 'row26', T.pull1, 'smooth')]);
+  const R = roomAt(g, 'familyKitchen', cam, { variant: 2, t }), a = R.anchors, mk = a.marks.row26;
+  family(g, R, cam, 2, t, t >= T.singM);
+  // the hand: in over 8 drawings, there on "hands"; it lets go and leaves when she has the camera
+  const uIn = ramp(t, T.handIn, 8, easeOut), uOut = ramp(t, T.takeHas, 4, easeIn), held = t < T.takeHas - 1e-6;
+  const hp = handAt(a, HAND_U * uIn - 0.5 * uOut);
+  const no = Object.assign({ x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing }, PERF_M(t));
+  if (t >= T.hands - 1e-6 && t < T.takeHas) no.aimF = handAt(a, HAND_U);
+  if (no.pose === 'e2_n28_camera_take' && held) no.camera = false;   // the camera is in the hand until she has it
+  nora(g, no);
+  if (t >= T.handIn - 1e-6 && uOut < 1) C.cameraHand(g, { x: hp.x, y: hp.y, s: 65 * cam.scale, from: 'left', camera: held ? K.camera : () => null });
+  if (t >= T.pull0 - 1e-6) rowBars(g, 'familyKitchen', cam, R, BARS.xs.map((x, i) => ramp(t, T.pull0 + (i % 4) / 12, 6, easeOut)));
+}
+// ------------------------------------------------------------------ 4N-4P row 26: the bars hold, the room changes behind them
+function row26Nora(g, R, t) { const mk = R.anchors.marks.row26; return nora(g, { x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing, wear: 'day', pose: 'e2_n28_camera_smile', t: 3 + (t - T.cutN) }); }
+function shot4N(t, g) {
+  const cam = camOf('classroom', 'row26'), tl = t - T.cutN;
+  const R = roomAt(g, 'classroom', cam, { t, sitter: C.classSitter({ laugh: 1, t: tl, each: (d, id) => (id === 'boy' ? { laugh: 1, t: tl } : null) }) });
+  R.front(); row26Nora(g, R, t); rowBars(g, 'classroom', cam, R);
+}
+function shot4O(t, g) {
+  const cam = camOf('familyKitchen', 'row26'), R = roomAt(g, 'familyKitchen', cam, { variant: 2, t });
+  family(g, R, cam, 2, t, true); row26Nora(g, R, t); rowBars(g, 'familyKitchen', cam, R);
+}
+function shot4P(t, g) {
+  const cam = camOf('bedroom', 'row26'), R = roomAt(g, 'bedroom', cam, { t, phoneOpts: { screen: 'recorder', state: 'deleted' } });
+  bedMachine(g, R, cam, t); R.front(); row26Nora(g, R, t); rowBars(g, 'bedroom', cam, R);
+}
+// ------------------------------------------------------------------ 4Q the recorder: her pulse
+const BEAT_S = 0.75;
+function pulseAt(t) { const k = D12(t - T.cutQ) % 9; return k < 2 ? 1 : 0.55; }   // one beat every 9 drawings (.75 s)
+function shot4Q(t, g) {
+  field(g, TOK.night);
+  handPhone(g, { screen: 'recorder', state: 'stopped', pulse: pulseAt(t), t });
+}
+// ------------------------------------------------------------------ 4R the machine shuffles aside; the console
+const MS = 4.8;   // the machine's size in its own space (as Acts 2-3)
+function msMachineAside(t) {   // x and shuffle of the machine stepping from its niche to anchors.aside
+  const a = K.machineSpace.at({ x: 0, y: 0, scale: 1 }).anchors, u = ramp(t, T.walk0, T.walkN, x => x);
+  const wk = K.machine.walk(u, 4, (a.machine.x - a.aside.x) / 4);
+  return { x: a.machine.x - wk.dx, shuffle: wk.shuffle, walking: t >= T.walk0 && u < 1 };
+}
+const consoleX = t => lerp(2260, K.machineSpace.at({ x: 0, y: 0, scale: 1 }).anchors.console.x, ramp(t, T.console0, 8, easeOut));
+function shot4R(t, g) {
+  const R = roomAt(g, 'machineSpace', EP.frameIn(960, 540, 1), { t }), a = R.anchors, mw = msMachineAside(t);
+  const k = t >= T.console0 ? K.karaoke(g, consoleX(t), a.console.y, a.console.s, { t, screen: 'idle' }) : null;
+  K.machine(g, mw.x, a.machine.y, MS, { turn: 0, facing: 1, arm: 'rest', shuffle: mw.walking ? mw.shuffle : undefined, dir: -1,
+    squeak: t >= T.walk0 && t < T.walk0 + 4 / 12 ? ramp(t, T.walk0, 4, x => x) : undefined, squeakAt: 'feet', t, lw: LW });
+  if (t >= T.D0 - 1e-6 && k) K.studyD(g, null, { t: t - T.D0, from: k.screen, cues: D_CUES() });
+}
+// ------------------------------------------------------------------ 4S Study D (rows 28-29), on its own cream
+let DC = null;
+function D_CUES() {
+  if (DC) return DC;
+  const r = x => Math.round((x - T.D0) * 1000) / 1000;
+  const close = q12(w0('N28c', 'Did')), q = q12(w0('N28c', 'anxious'));
+  DC = { open: 0, source: r(q12(w0('N28a', 'twenty'))), axis: 1.0, title: 1.5,
+    labels: { excited: r(q12(w0('N28b', 'excited'))), anxious: r(q12(w0('N28b', 'anxious'))), none: r(q12(w0('N28b', 'nothing'))) },
+    excited: r(q12(w0('N28b', 'excited', 2))), none: r(q12(w0('N28b', 'highest'))), anxious: r(q12(w0('N28b', 'average'))),
+    highest: r(q12(w0('N28b', 'highest'))), note: r(q12(w0('N28b', 'score'))),
+    close: r(close), question: r(q), scale: r(q + 0.5), finding: r(q12(w0('N29', 'clear'))) };
+  return DC;
+}
+function shot4S(t, g) {
+  const c = D_CUES(), tl = t - T.D0, shut = tl >= c.close + 4 / 12;
+  const z = shut ? 1 + 0.03 * ramp(t, T.D0 + c.close + 4 / 12, 120, x => x) : 1;   // after the chart closes: a slow drift on the question
+  field(g, TOK.cream);
+  g.save(); g.translate(960, 520); g.scale(z, z); g.translate(-960, -520);
+  K.studyD(g, null, { t: tl, cues: c });
+  g.restore();
+}
+// ------------------------------------------------------------------ 4T the sales arm tucks its ticket under the counter
+function shot4T(t, g) {
+  const R = roomAt(g, 'machineSpace', EP.frameIn(960, 540, 1), { t }), a = R.anchors;
+  K.karaoke(g, a.console.x, a.console.y, a.console.s, { t, screen: 'idle' });
+  const to = { x: a.aside.x + 470, y: a.aside.y - 300 };
+  let mo;
+  if (t < T.tuck0) mo = { arm: 'offer', to };
+  else if (t < T.rest0) mo = { arm: 'tuck', from: 'offer', u: ramp(t, T.tuck0, T.tuckN), to: a.underCounterAside };
+  else mo = { arm: 'rest', from: 'tuck', u: ramp(t, T.rest0, 6), hold: false };
+  K.machine(g, a.aside.x, a.aside.y, MS, Object.assign({ turn: 0, facing: 1, t, lw: LW }, mo));
+  R.front();   // the counter's edge in front of the hand and the ticket (every frame of this shot)
+}
+// ------------------------------------------------------------------ 4U our draft: the cursor by SEND; it closes
+function shot4U(t, g) {
+  field(g, TOK.night);
+  const z = 1 + 0.02 * ramp(t, T.cutU, 60, x => x);
+  K.phone(g, PH.x, PH.y - 5, PH.s * z, { screen: 'draft', typed: 1, close: ramp(t, T.close, 8), t });
+}
+// ------------------------------------------------------------------ 4V the machine offers us its ticket
+function shot4V(t, g) {
+  const R = roomAt(g, 'machineSpace', EP.frameIn(960, 540, 1), { t }), a = R.anchors;
+  const m = K.machine(g, a.machine.x, a.machine.y, MS, { turn: 1, arm: 'offerUs', from: 'rest', u: ramp(t, T.cutV, 6), t, lw: LW });
+  if (m.ticket) K.ticket(g, m.ticket.x, m.ticket.y, m.ticket.w / 400, { rot: m.ticket.rot, text: 'RELIEF' });
+}
+// ------------------------------------------------------------------ 4W the message: the reply space empty; two taps
+const TAPQ = [1, 2];   // the voice message's bars that are the taps
+const voiceTrace = (q, i) => (TAPQ.includes(i) ? 0.95 : i < 4 ? 0.06 : i < 13 ? 0.35 + 0.3 * Math.abs(Math.sin(i * 1.7)) : 0.12);
+function shot4W(t, g) {
+  field(g, TOK.night);
+  const playing = t >= T.play - 1e-6, u = playing ? clamp((fl12(t) - T.play) / T.msgLen, 0, 1) : 0;
+  const kIn = ramp(t, T.thumbW, 5), pressed = t >= T.play - 1e-6 && t < T.play + 4 / 12;
+  handPhone(g, { screen: 'message', voice: true, playing, u, voiceTrace, reply: 'empty', t }, ph => {
+    const p = ph.play, rest = { x: p.x + 210, y: p.y + 260 };
+    return { x: lerp(rest.x, p.x, kIn), y: lerp(rest.y, p.y, kIn), r: p.r };
+  }, pressed ? 1 : 0);
+}
+
+function drawAct(t, g) {
+  const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;   // outside this act: black
+  const s = shotAt(t).id;
+  ({ '4A': shot4A, '4B': shot4B, '4C': shot4C, '4D': shot4D, '4E': shot4E, '4F': shot4F, '4G': shot4G, '4H': shot4H, '4I': shot4I,
+    '4J': shot4J, '4K': shot4K, '4L': shot4L, '4M': shot4M, '4N': shot4N, '4O': shot4O, '4P': shot4P, '4Q': shot4Q, '4R': shot4R,
+    '4S': shot4S, '4T': shot4T, '4U': shot4U, '4V': shot4V, '4W': shot4W })[s](fl12(t), g);   // everything on 2s (no 1s window in this act)
+}
+
+// ------------------------------------------------------------------ cues for Sound (design/cues_act4.json)
+function buildCues() {
+  const S = EP.cueSheet({ act: ACT_N });
+  for (const s of SHOTS) S.cut(s.id, s.t0, s.what);
+  const a = (id, line, word, n) => 'N' + line.slice(1) + ' "' + word + '"';
+  S.cue('fold.land', T.fold0 + (T.foldN - 1) / 12, 'sync', 'the square lands on DELETE', { x: 960, anchor: 'act start + 8 drawings' });
+  S.cue('tap.delete', T.press, 'foley', 'her thumb taps DELETE (one tap)', { x: 960, anchor: a(0, 'N22', 'thumb') });
+  S.cue('machine.hum', T.cutC, 'foley', 'the machine: a low hum under the brass shot', { x: 960, anchor: a(0, 'N22', 'impeccable') });
+  S.cue('stamp.down', T.stampHit, 'foley', 'the seal die stamps the ticket: a brass click', { x: 960, anchor: a(0, 'N22', 'record') });
+  S.cue('price.print', T.price, 'foley', 'the price prints: a paper zip (10 drawings)', { x: 960, anchor: a(0, 'N22', 'nobody') });
+  S.cue('pocket', T.pocket + 6 / 24, 'foley', 'the ticket into her pocket: paper on cloth', { x: 900, anchor: a(0, 'N22', 'deleted') });
+  for (let i = 0; i < 5; i++) S.cue('note.' + (i + 1), T.lit + EP.SONG.at[i], 'song', 'six notes, plain tone: ' + EP.SONG.syll[i] + ' (' + EP.SONG.note[i] + ')', { x: 187 + 2.2 * 100 * i, anchor: 'hold after N23a + ' + EP.SONG.at[i].toFixed(3) });
+  S.cue('stamp.me', T.me, 'foley', 'the stamp lands on "me" and cuts the tune off (no sixth note)', { x: 960, anchor: 'hold after N23a + 2.5' });
+  S.cue('ticket.flip', T.flip, 'foley', 'the ticket flips: a paper flick', { x: 960, anchor: a(0, 'N23b', 'next') });
+  S.cue('aside.1', T.asideH, 'foley', 'she steps aside (a soft step)', { x: 1180, anchor: a(0, 'N24a', 'turned') });
+  S.cue('ticket.slip.1', T.tickH, 'foley', 'a ticket slips in (paper slide)', { x: 990, anchor: a(0, 'N24a', 'solos') });
+  S.cue('aside.2', T.asideI, 'foley', 'she steps aside', { x: 1240, anchor: a(0, 'N24a', 'offered') });
+  S.cue('ticket.slip.2', T.tickI, 'foley', 'another ticket slips in', { x: 1010, anchor: a(0, 'N24a', 'design') });
+  S.cue('family.sing', T.singJ, 'sync', 'the family starts singing (picture only: no tune; Sound decides)', { x: 800, anchor: a(0, 'N24b', 'started') });
+  S.cue('aside.3', T.asideJ, 'foley', 'she steps aside', { x: 1340, anchor: a(0, 'N24b', 'singing') });
+  S.cue('ticket.slip.3', T.tickJ, 'foley', 'a third ticket slips in', { x: 1320, anchor: a(0, 'N24b', 'Nora') });
+  S.cue('camera.up', T.camUpJ, 'foley', 'the camera comes up', { x: 1400, anchor: a(0, 'N24b', 'would') });
+  S.cue('hand.in', T.handIn, 'foley', 'a hand reaches in with the camera', { x: 500, anchor: 'N25 "hands" - 8 drawings' });
+  S.cue('camera.take', T.takeHas, 'foley', 'she has the camera (a small handling sound)', { x: 870, anchor: a(0, 'N25', 'She') });
+  S.cue('smile', T.smile, 'sync', 'her relieved smile (held too long)', { x: 870, anchor: a(0, 'N25', 'relief') });
+  S.cue('cam.pullout', T.pull0, 'camera', 'pull out to the room; the tickets stand up as bars', { x: 960, anchor: 'hold after N25 + .4' });
+  S.cue('bars.up', T.pull0, 'foley', 'the bars stand up across the room (soft card knocks, staggered over 9 drawings)', { x: 960, anchor: 'hold after N25 + .4' });
+  S.cue('class.laugh', T.cutN + 0.25, 'foley', 'the class laughs behind the bars (the one laugh, room echo)', { x: 500, anchor: a(0, 'N26', 'avoidance') });
+  for (const [id, t0, t1] of [['4E', T.cutE, T.cutF], ['4P', T.cutP, T.cutQ]]) {   // the fan's ticks in the bedroom shots
+    for (let d = D12(t0); d < D12(t1); d++) { const tk = K.fanTick(d / 12, true); if (tk.tick) S.cue('fan.' + id + '.' + d, d / 12, 'foley', 'the fan ticks', { x: 1700 }); }
+  }
+  for (let k = 0; T.cutQ + k * BEAT_S < T.cutR; k++) S.cue('pulse.' + (k + 1), T.cutQ + k * BEAT_S, 'sync', 'her pulse flashes on the recorder', { x: 960 });
+  S.cue('machine.squeak', T.walk0, 'foley', 'one small squeak as the machine shuffles aside', { x: 800, anchor: a(0, 'N27', "Let's") });
+  for (let i = 0; i < 4; i++) S.cue('machine.step.' + (i + 1), T.walk0 + i * T.walkN / 4 / 12, 'foley', 'a small brass step', { x: 960 - 122 * i });
+  S.cue('console.in', T.console0, 'foley', 'the karaoke console slides in along the counter', { x: 1400, anchor: a(0, 'N27', 'karaoke') });
+  S.cue('display.open', T.D0, 'foley', 'the score display opens out of the console screen; the lab tone under the study', { x: 960, anchor: a(0, 'N28a', 'For') });
+  const c = D_CUES();
+  for (const k of ['excited', 'none', 'anxious']) S.cue('bar.' + k, T.D0 + c[k], 'sync', 'the ' + k + ' bar rises (4 drawings)', { x: 960 });
+  S.cue('display.close', T.D0 + c.close, 'foley', 'the display closes', { x: 960, anchor: a(0, 'N28c', 'Did') });
+  S.cue('finding', T.D0 + c.finding, 'sync', 'No clear difference in reported anxiety', { x: 960, anchor: a(0, 'N29', 'clear') });
+  S.cue('tuck', T.tuck0, 'foley', 'the arm lowers its ticket (a brass joint)', { x: 600, anchor: a(0, 'N29', 'awkward') });
+  S.cue('tuck.in', T.tuck0 + T.tuckN / 12, 'foley', 'the ticket goes under the counter (a paper slide)', { x: 550 });
+  S.cue('draft.close', T.close, 'foley', 'the draft closes', { x: 960, anchor: a(0, 'N30', 'close') });
+  S.cue('offer.us', T.cutV, 'foley', 'the machine offers us its ticket: click and hum', { x: 960, anchor: 'hold after N30' });
+  S.cue('thumb.message', T.thumbW, 'sync', 'her thumb goes to Ellie\'s message', { x: 960, anchor: a(0, 'N31', 'keep') });
+  S.cue('play.press', T.play, 'foley', 'she presses play (a soft tap on glass)', { x: 960, anchor: 'hold after N31' });
+  S.cue('taps.1', T.tap1, 'foley', 'two taps (the message): first tap', { x: 960, anchor: 'the act\'s last drawing - .32 s' });
+  S.cue('taps.2', T.tap2, 'foley', 'two taps (the message): second tap = the act\'s last drawing (Act 5 match cuts to the heel)', { x: 960, anchor: 'act end' });
+  return S.export();
+}
+// one board frame per shot, at the drawing that tells its story
+const BOARD = () => [
+  ['4A', T.fold0 + 4 / 12, 'fold onto DELETE'], ['4B', T.press, 'the thumb on DELETE'], ['4C', T.stampHit, 'the seal stamp'],
+  ['4D', T.price + 1, 'the price printed'], ['4E', T.pocket + 10 / 24, 'pocketed unread'], ['4F', T.me + 2 / 12, 'stamped on "me"'],
+  ['4G', T.flip + 1, 'the choir photograph'], ['4H', T.tickH + 0.5, 'invitation: aside, a ticket'], ['4I', T.tickI + 0.5, 'poster: aside, a ticket'],
+  ['4J', T.camUpJ + 0.2, 'year 1: aside, camera'], ['4K', T.cutK + 0.4, 'year 2'], ['4L', T.cutL + 0.5, 'year 3'],
+  ['4M', T.hands + 0.2, 'the hand with the camera'], ['4M2', T.pull1 + 0.3, 'pulled out: the bars'], ['4N', T.cutN + 1, 'the laughing class'],
+  ['4O', T.cutO + 0.5, 'the kitchen'], ['4P', T.cutP + 0.5, 'the empty bedroom'], ['4Q', T.cutQ + 0.5, 'her pulse'],
+  ['4R', T.console0 + 1, 'aside; the console'], ['4S', T.D0 + D_CUES().note + 1, 'Study D, the scores'], ['4S2', T.D0 + D_CUES().finding + 1, 'the question, the finding'],
+  ['4T', T.tuck0 + 0.6, 'the ticket tucked away'], ['4U', T.cutU + 1, 'our draft'], ['4V', T.cutV + 0.8, 'the offer to us'],
+  ['4W', T.tap2, 'the second tap (last drawing)'],
+];
+
+window.T = T; window.SHOTS = SHOTS;
+EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues, board: BOARD });
+</script>
+</body>
+</html>
