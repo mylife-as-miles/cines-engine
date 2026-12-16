@@ -1,0 +1,6521 @@
+{
+ "about": "tools/mix_ep02.py: the whole soundtrack from design/cues_act*.json; vo, words and picks read at mix time; scoreless",
+ "fast_preview": false,
+ "file": "audio/ep02_mix.wav",
+ "sample_rate": 48000,
+ "channels": 2,
+ "samples": 24144000,
+ "duration_s": 503.0,
+ "integrated_lufs": -14.0,
+ "true_peak_dbtp": -2.3,
+ "ceiling_dbtp": -2.3,
+ "master_gain_db": 11.7,
+ "limiter_max_db": 0.54,
+ "limiter_over_1db_ms": 0,
+ "ffmpeg_ebur128": {
+  "integrated_lufs": -14.0,
+  "lra_lu": 4.4,
+  "true_peak_dbtp": -2.3
+ },
+ "stems_lufs": {
+  "vo": -13.93,
+  "sung": -16.22,
+  "fx": -32.91,
+  "beds": -51.78
+ },
+ "by_act_lufs": {
+  "1": -14.04,
+  "2": -13.67,
+  "3": -14.23,
+  "4": -14.04,
+  "5": -14.07
+ },
+ "quietest_gap_400ms_lufs": -56.3,
+ "vo": {
+  "file": "audio/vo/vo.wav",
+  "duration_s": 486.512,
+  "words": 973,
+  "lufs_after_chain": -25.62,
+  "chain": {
+   "deess_max_db": 10.0,
+   "deess_ms_over_3db": 53047,
+   "comp_threshold_dbfs": -17.4,
+   "comp_max_gr_db": 8.7,
+   "limiter_max_db": 7.74
+  }
+ },
+ "sheets": [
+  {
+   "file": "design/cues_act1.json",
+   "act": 1,
+   "cues": 98,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+  },
+  {
+   "file": "design/cues_act2.json",
+   "act": 2,
+   "cues": 98,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+  },
+  {
+   "file": "design/cues_act3.json",
+   "act": 3,
+   "cues": 83,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+  },
+  {
+   "file": "design/cues_act4.json",
+   "act": 4,
+   "cues": 87,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+  },
+  {
+   "file": "design/cues_act5.json",
+   "act": 5,
+   "cues": 75,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+  }
+ ],
+ "stale_clock": [],
+ "counts": {
+  "cues": 441,
+  "foley_and_song": 253,
+  "placed": 253,
+  "skipped": 0,
+  "hits": 248,
+  "ignored_by_brief": {
+   "cut": 85,
+   "camera": 9,
+   "sync": 94
+  }
+ },
+ "songs": [
+  "  12.028  nora12_six  fit lit:-135 tle:-12 boat:102 car:98 ry:-58 me:135",
+  "  23.102  nora28_attempt1_six  fit lit:-135 tle:-22 boat:-18 car:128 ry:-38 me:135",
+  "  70.898  nora28_attempt1_carry_me  fit car:-65 ry:-92 me:92",
+  " 486.715  nora28_final  fit lit:-185 tle:-2 boat:112 car:158 ry:12 me:185 home:152"
+ ],
+ "beds": [
+  {
+   "sound": "fan",
+   "from": 19.833,
+   "to": 41.85,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 67.0,
+   "to": 74.1,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 86.5,
+   "to": 90.6,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 98.5,
+   "to": 116.85,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 138.25,
+   "to": 158.1,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 165.25,
+   "to": 167.1,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 295.0,
+   "to": 301.35,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 351.25,
+   "to": 353.85,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "fan",
+   "from": 496.0,
+   "to": 500.85,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
+  {
+   "sound": "lab_tone",
+   "from": 228.917,
+   "to": 285.167,
+   "rel_lu": -38.0,
+   "fade_in_s": 1.0,
+   "fade_out_s": 0.6,
+   "duck": true,
+   "pan": 0.0,
+   "why": "a3.motor.to.lab: the quiet lab tone (made), to 285.167"
+  },
+  {
+   "sound": "lab_tone",
+   "from": 361,
+   "to": 382.167,
+   "rel_lu": -38.0,
+   "fade_in_s": 1.0,
+   "fade_out_s": 0.6,
+   "duck": true,
+   "pan": 0.0,
+   "why": "a4.display.open: the quiet lab tone (made), to 382.167"
+  },
+  {
+   "sound": "motor",
+   "from": 153.333,
+   "to": 228.917,
+   "rel_lu": -33.0,
+   "fade_in_s": 1.2,
+   "fade_out_s": 1.5,
+   "duck": true,
+   "pan": 0.0,
+   "why": "a2.motor.start: the machine's motor (made), to 228.917; a3.motor.hum: the machine's motor (made), to 228.917"
+  },
+  {
+   "sound": "motor",
+   "from": 290.5,
+   "to": 292.333,
+   "rel_lu": -34.0,
+   "fade_in_s": 0.3,
+   "fade_out_s": 0.4,
+   "duck": true,
+   "pan": 0.0,
+   "why": "a4.machine.hum: the machine's hum (made), to 292.333"
+  },
+  {
+   "sound": "motor",
+   "from": 406.583,
+   "to": 409.083,
+   "rel_lu": -34.0,
+   "fade_in_s": 0.3,
+   "fade_out_s": 0.4,
+   "duck": true,
+   "pan": 0.0,
+   "why": "a4.offer.us: the machine's hum (made), to 409.083"
+  },
+  {
+   "sound": "room",
+   "from": 0.0,
+   "to": 503.0,
+   "rel_lu": -40.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 2.0,
+   "duck": false,
+   "pan": 0.0,
+   "why": "Ep01's bedroom room tone under the whole episode, low: the narration's silences never go dead"
+  }
+ ],
+ "cues": [
+  {
+   "id": "a1.light.on",
+   "t": 0.5,
+   "kind": "foley",
+   "what": "the record light pops on (a soft electric click); black before it",
+   "why": "a soft electric click: Ep01's switch, low",
+   "sounds": [
+    {
+     "sound": "switch",
+     "file": "ep01/audio/sfx/switch.flac",
+     "at": 0.5,
+     "start": 0.479,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": false,
+     "gain_db": -26.7,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0,
+     "lp": 6000
+    }
+   ]
+  },
+  {
+   "id": "a1.song.n12",
+   "t": 12.333,
+   "kind": "song",
+   "what": "Nora at twelve sings the six notes (audio/sung/picks/nora12_six), unaccompanied, classroom room tone",
+   "why": "nora12_six, fitted to the score from 12.333 in a classroom",
+   "sounds": [
+    {
+     "sound": "audio/sung/picks/nora12_six.wav",
+     "start": 12.028,
+     "end": 15.567,
+     "rel_lu": -3.0,
+     "phone_speaker": false,
+     "verb": [
+      "class",
+      -10
+     ],
+     "pan": 0.038
+    }
+   ],
+   "fit": [
+    {
+     "syl": "lit",
+     "target": 12.333,
+     "sung": 12.198,
+     "err_ms": -135
+    },
+    {
+     "syl": "tle",
+     "target": 12.75,
+     "sung": 12.738,
+     "err_ms": -12
+    },
+    {
+     "syl": "boat",
+     "target": 13.166,
+     "sung": 13.268,
+     "err_ms": 102
+    },
+    {
+     "syl": "car",
+     "target": 14.0,
+     "sung": 14.098,
+     "err_ms": 98
+    },
+    {
+     "syl": "ry",
+     "target": 14.416,
+     "sung": 14.358,
+     "err_ms": -58
+    },
+    {
+     "syl": "me",
+     "target": 14.833,
+     "sung": 14.968,
+     "err_ms": 135
+    }
+   ]
+  },
+  {
+   "id": "a1.rec.room",
+   "t": 20.333,
+   "kind": "foley",
+   "what": "the bedroom at 2 a.m.: room tone, the desk fan (ticks below); the phone is recording",
+   "why": "the desk fan bed starts here (its ticks follow); room tone runs under the whole episode",
+   "placed": "bed"
+  },
+  {
+   "id": "a1.fan.tick1",
+   "t": 21,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 21,
+     "start": 20.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick2",
+   "t": 21.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 21.75,
+     "start": 21.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick3",
+   "t": 22.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 22.5,
+     "start": 22.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick4",
+   "t": 23.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 23.25,
+     "start": 23.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.song.n28",
+   "t": 23.417,
+   "kind": "song",
+   "what": "Nora at 28 sings the same six notes, first attempt (audio/sung/picks/nora28_attempt1_six), into the phone",
+   "why": "nora28_attempt1_six, fitted to the score from 23.417",
+   "sounds": [
+    {
+     "sound": "audio/sung/picks/nora28_attempt1_six.wav",
+     "start": 23.102,
+     "end": 26.724,
+     "rel_lu": -3.0,
+     "phone_speaker": false,
+     "verb": null,
+     "pan": 0.005
+    }
+   ],
+   "fit": [
+    {
+     "syl": "lit",
+     "target": 23.417,
+     "sung": 23.282,
+     "err_ms": -135
+    },
+    {
+     "syl": "tle",
+     "target": 23.834,
+     "sung": 23.812,
+     "err_ms": -22
+    },
+    {
+     "syl": "boat",
+     "target": 24.25,
+     "sung": 24.232,
+     "err_ms": -18
+    },
+    {
+     "syl": "car",
+     "target": 25.084,
+     "sung": 25.212,
+     "err_ms": 128
+    },
+    {
+     "syl": "ry",
+     "target": 25.5,
+     "sung": 25.462,
+     "err_ms": -38
+    },
+    {
+     "syl": "me",
+     "target": 25.917,
+     "sung": 26.052,
+     "err_ms": 135
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick5",
+   "t": 24,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 24,
+     "start": 23.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick6",
+   "t": 24.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 24.75,
+     "start": 24.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick7",
+   "t": 25.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 25.5,
+     "start": 25.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick8",
+   "t": 26.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 26.25,
+     "start": 26.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick9",
+   "t": 27,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 27,
+     "start": 26.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick10",
+   "t": 27.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 27.75,
+     "start": 27.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick11",
+   "t": 28.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 28.5,
+     "start": 28.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick12",
+   "t": 29.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 29.25,
+     "start": 29.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick13",
+   "t": 30,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 30,
+     "start": 29.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick14",
+   "t": 30.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 30.75,
+     "start": 30.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick15",
+   "t": 31.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 31.5,
+     "start": 31.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick16",
+   "t": 32.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 32.25,
+     "start": 32.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick17",
+   "t": 33,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 33,
+     "start": 32.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.rec.stop",
+   "t": 33.167,
+   "kind": "foley",
+   "what": "she lifts the phone off its stand: a small plastic tick; the recording stops",
+   "why": "a small plastic click: Ep01's hook, low",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 33.167,
+     "start": 33.161,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -34.0,
+     "peak_capped": false,
+     "pan": 0.049,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick18",
+   "t": 33.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 2C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 33.75,
+     "start": 33.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick19",
+   "t": 34.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 34.5,
+     "start": 34.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick20",
+   "t": 35.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 35.25,
+     "start": 35.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick21",
+   "t": 36,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 36,
+     "start": 35.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.desk.slide",
+   "t": 36.25,
+   "kind": "foley",
+   "what": "a school desk slides into the empty floor behind her (wooden legs on boards, short) and stops",
+   "why": "a school desk slides in on wooden legs: Ep01's scrape / chair",
+   "sounds": [
+    {
+     "sound": "scrape",
+     "file": "ep01/audio/sfx/scrape.flac",
+     "at": 36.25,
+     "start": 36.153,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -32.3,
+     "peak_capped": false,
+     "pan": -0.172,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick22",
+   "t": 36.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 36.75,
+     "start": 36.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick23",
+   "t": 37.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 37.5,
+     "start": 37.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick24",
+   "t": 38.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 38.25,
+     "start": 38.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick25",
+   "t": 39,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 39,
+     "start": 38.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick26",
+   "t": 39.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 39.75,
+     "start": 39.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick27",
+   "t": 40.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 40.5,
+     "start": 40.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick28",
+   "t": 41.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 3B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 41.25,
+     "start": 41.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.msg.play",
+   "t": 55.292,
+   "kind": "foley",
+   "what": "she presses play: a soft screen tap; the voice message starts",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 55.292,
+     "start": 55.29,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -30.0,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.msg.tap1",
+   "t": 55.833,
+   "kind": "foley",
+   "what": "in the voice message: Ellie's thumb taps her phone (1 of 2, 0.32 s apart: the film's two-tap rhythm)",
+   "why": "a thumb tap on the phone (made), heard through the phone speaker",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 55.833,
+     "start": 55.831,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -11.0,
+     "peak_capped": false,
+     "pan": 0.01,
+     "governor_db": 0.0,
+     "phone": true
+    }
+   ]
+  },
+  {
+   "id": "a1.msg.tap2",
+   "t": 56.167,
+   "kind": "foley",
+   "what": "in the voice message: Ellie's thumb taps her phone (2 of 2, 0.32 s apart: the film's two-tap rhythm)",
+   "why": "a thumb tap on the phone (made), heard through the phone speaker",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 56.167,
+     "start": 56.165,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -13.3,
+     "peak_capped": false,
+     "pan": 0.01,
+     "governor_db": 0.0,
+     "phone": true
+    }
+   ]
+  },
+  {
+   "id": "a1.baby.cry",
+   "t": 56.417,
+   "kind": "foley",
+   "what": "the baby, nine days old and very awake, cries: it fills the voice message (phone-speaker colour)",
+   "why": "the baby (made), through the phone speaker",
+   "sounds": [
+    {
+     "sound": "baby_cry",
+     "file": "ep02/audio/sfx/baby_cry.flac",
+     "at": 56.417,
+     "start": 56.271,
+     "align": "onset",
+     "class": "story",
+     "rel_db": -10.0,
+     "on_word": false,
+     "gain_db": -24.8,
+     "peak_capped": false,
+     "pan": 0.049,
+     "governor_db": 0.0,
+     "dur": 2.5,
+     "phone": true
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick29",
+   "t": 67.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 67.5,
+     "start": 67.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.rec.play",
+   "t": 67.5,
+   "kind": "foley",
+   "what": "she presses play on the recorder: a soft tap",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 67.5,
+     "start": 67.498,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -29.4,
+     "peak_capped": false,
+     "pan": -0.052,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick30",
+   "t": 68.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 68.25,
+     "start": 68.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick31",
+   "t": 69,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 69,
+     "start": 68.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick32",
+   "t": 69.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 69.75,
+     "start": 69.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick33",
+   "t": 70.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 70.5,
+     "start": 70.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.bus.pass",
+   "t": 70.583,
+   "kind": "foley",
+   "what": "a bus passes outside: its light crosses the blind left to right",
+   "why": "the bus (made), its peak 1 s after the light enters; panned left to right with the light",
+   "sounds": [
+    {
+     "sound": "bus_pass",
+     "file": "ep02/audio/sfx/bus_pass.flac",
+     "at": 71.583,
+     "start": 69.225,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -15.0,
+     "on_word": false,
+     "gain_db": -25.4,
+     "peak_capped": false,
+     "pan": [
+      -0.25,
+      0.25
+     ],
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.playback.carry",
+   "t": 71.083,
+   "kind": "song",
+   "what": "the playback: \"car-ry me\" from the phone speaker (audio/sung/picks/nora28_attempt1_carry_me, 1.78 s); fan and bus in it; NO laugh",
+   "why": "nora28_attempt1_carry_me, fitted to the score from 71.083 through the phone speaker",
+   "sounds": [
+    {
+     "sound": "audio/sung/picks/nora28_attempt1_carry_me.wav",
+     "start": 70.898,
+     "end": 72.673,
+     "rel_lu": -9.0,
+     "phone_speaker": true,
+     "verb": null,
+     "pan": -0.026
+    }
+   ],
+   "fit": [
+    {
+     "syl": "car",
+     "target": 71.083,
+     "sung": 71.018,
+     "err_ms": -65
+    },
+    {
+     "syl": "ry",
+     "target": 71.5,
+     "sung": 71.408,
+     "err_ms": -92
+    },
+    {
+     "syl": "me",
+     "target": 71.916,
+     "sung": 72.008,
+     "err_ms": 92
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick34",
+   "t": 71.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 71.25,
+     "start": 71.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick35",
+   "t": 72,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 72,
+     "start": 71.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick36",
+   "t": 72.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 72.75,
+     "start": 72.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.breath",
+   "t": 73,
+   "kind": "foley",
+   "what": "she breathes out, then in (small, close)",
+   "why": "a small close breath (made)",
+   "sounds": [
+    {
+     "sound": "breath",
+     "file": "ep02/audio/sfx/breath.flac",
+     "at": 73,
+     "start": 72.689,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -29.6,
+     "peak_capped": false,
+     "pan": -0.052,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick37",
+   "t": 73.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 5B)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 73.5,
+     "start": 73.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick38",
+   "t": 87,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 87,
+     "start": 86.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.desks.row1",
+   "t": 87.75,
+   "kind": "foley",
+   "what": "a row of school desks slides into the bedroom from the left (row 1 of 3)",
+   "why": "a school desk slides in on wooden legs: Ep01's scrape / chair",
+   "sounds": [
+    {
+     "sound": "chair",
+     "file": "ep01/audio/sfx/chair.flac",
+     "at": 87.75,
+     "start": 87.626,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -32.1,
+     "peak_capped": false,
+     "pan": -0.185,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick39",
+   "t": 87.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 87.75,
+     "start": 87.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick40",
+   "t": 88.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 88.5,
+     "start": 88.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.desks.row2",
+   "t": 88.917,
+   "kind": "foley",
+   "what": "a row of school desks slides into the bedroom from the left (row 2 of 3)",
+   "why": "a school desk slides in on wooden legs: Ep01's scrape / chair",
+   "sounds": [
+    {
+     "sound": "scrape",
+     "file": "ep01/audio/sfx/scrape.flac",
+     "at": 88.917,
+     "start": 88.82,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -32.3,
+     "peak_capped": false,
+     "pan": -0.185,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick41",
+   "t": 89.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 89.25,
+     "start": 89.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.desks.row3",
+   "t": 89.5,
+   "kind": "foley",
+   "what": "a row of school desks slides into the bedroom from the left (row 3 of 3)",
+   "why": "a school desk slides in on wooden legs: Ep01's scrape / chair",
+   "sounds": [
+    {
+     "sound": "chair",
+     "file": "ep01/audio/sfx/chair.flac",
+     "at": 89.5,
+     "start": 89.376,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -32.1,
+     "peak_capped": false,
+     "pan": -0.185,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick42",
+   "t": 90,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 90,
+     "start": 89.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick43",
+   "t": 99,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 99,
+     "start": 98.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick44",
+   "t": 99.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 99.75,
+     "start": 99.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick45",
+   "t": 100.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 100.5,
+     "start": 100.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick46",
+   "t": 101.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 101.25,
+     "start": 101.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick47",
+   "t": 102,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 102,
+     "start": 101.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick48",
+   "t": 102.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 102.75,
+     "start": 102.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick49",
+   "t": 103.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 7C)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 103.5,
+     "start": 103.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1251",
+   "t": 104.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 104.25,
+     "start": 104.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.tape.unwind",
+   "t": 104.334,
+   "kind": "foley",
+   "what": "the reel behind her chair starts to unwind: tape across the floor (runs to tape.stop)",
+   "why": "the reel rolling out across the floor: Ep01's little trolley wheels, until 110.667",
+   "sounds": [
+    {
+     "sound": "trolley",
+     "file": "ep01/audio/sfx/trolley.flac",
+     "at": 104.334,
+     "start": 104.334,
+     "align": "start",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -33.7,
+     "peak_capped": false,
+     "pan": 0.013,
+     "governor_db": 0.0,
+     "until": 110.667,
+     "lp": 5000
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1260",
+   "t": 105,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 105,
+     "start": 104.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1269",
+   "t": 105.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 105.75,
+     "start": 105.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1278",
+   "t": 106.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 106.5,
+     "start": 106.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1287",
+   "t": 107.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 107.25,
+     "start": 107.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1296",
+   "t": 108,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 108,
+     "start": 107.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1305",
+   "t": 108.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 108.75,
+     "start": 108.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1314",
+   "t": 109.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 109.5,
+     "start": 109.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1323",
+   "t": 110.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 110.25,
+     "start": 110.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.tape.stop",
+   "t": 110.667,
+   "kind": "foley",
+   "what": "the tape reaches the boy's desk and stops",
+   "why": "the tape stops against the desk: Ep01's trolley bump",
+   "sounds": [
+    {
+     "sound": "bump",
+     "file": "ep01/audio/sfx/bump.flac",
+     "at": 110.667,
+     "start": 110.548,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -34.9,
+     "peak_capped": false,
+     "pan": -0.109,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1332",
+   "t": 111,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 111,
+     "start": 110.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1341",
+   "t": 111.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 111.75,
+     "start": 111.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1350",
+   "t": 112.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 112.5,
+     "start": 112.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1359",
+   "t": 113.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 113.25,
+     "start": 113.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1368",
+   "t": 114,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 114,
+     "start": 113.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1377",
+   "t": 114.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 114.75,
+     "start": 114.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1386",
+   "t": 115.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 115.5,
+     "start": 115.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2A.1395",
+   "t": 116.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 116.25,
+     "start": 116.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1665",
+   "t": 138.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 138.75,
+     "start": 138.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.196,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1674",
+   "t": 139.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 139.5,
+     "start": 139.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.199,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1683",
+   "t": 140.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 140.25,
+     "start": 140.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.201,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1692",
+   "t": 141,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 141,
+     "start": 140.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.204,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1701",
+   "t": 141.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 141.75,
+     "start": 141.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.207,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1710",
+   "t": 142.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 142.5,
+     "start": 142.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.209,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1719",
+   "t": 143.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 143.25,
+     "start": 143.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.212,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1728",
+   "t": 144,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 144,
+     "start": 143.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.215,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1737",
+   "t": 144.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 144.75,
+     "start": 144.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.217,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1746",
+   "t": 145.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 145.5,
+     "start": 145.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.22,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1755",
+   "t": 146.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 146.25,
+     "start": 146.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.223,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1764",
+   "t": 147,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 147,
+     "start": 146.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.226,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2E.1773",
+   "t": 147.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 147.75,
+     "start": 147.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.229,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2F.1782",
+   "t": 148.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 148.5,
+     "start": 148.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2F.1791",
+   "t": 149.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 149.25,
+     "start": 149.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2F.1800",
+   "t": 150,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 150,
+     "start": 149.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2F.1809",
+   "t": 150.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 150.75,
+     "start": 150.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.phone.tap",
+   "t": 152.417,
+   "kind": "foley",
+   "what": "her thumb taps DELETE (one tap, close)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 152.417,
+     "start": 152.415,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -30.0,
+     "peak_capped": false,
+     "pan": 0.01,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.desks.retract",
+   "t": 152.917,
+   "kind": "foley",
+   "what": "the desks slide away right behind her and under the bed (runs 1.33 s)",
+   "why": "the desks slide away: Ep01's table slide",
+   "sounds": [
+    {
+     "sound": "slide",
+     "file": "ep01/audio/sfx/slide.flac",
+     "at": 152.917,
+     "start": 152.781,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -26.7,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2H.1836",
+   "t": 153,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 153,
+     "start": 152.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.motor.start",
+   "t": 153.333,
+   "kind": "foley",
+   "what": "a soft motor starts beneath the fan and runs on (the Relief Machine's; heard through row 12)",
+   "why": "the machine's motor bed (made: motor), to the cue where it stops",
+   "placed": "bed"
+  },
+  {
+   "id": "a2.fan.tick.2H.1845",
+   "t": 153.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 153.75,
+     "start": 153.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2H.1854",
+   "t": 154.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 154.5,
+     "start": 154.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2H.1863",
+   "t": 155.25,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 155.25,
+     "start": 155.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2H.1872",
+   "t": 156,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 156,
+     "start": 155.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.pencil.tick",
+   "t": 156.5,
+   "kind": "foley",
+   "what": "a small pencil tick beside her shoulder at the old height",
+   "why": "a pencil tick: Ep01's tick_2",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 156.5,
+     "start": 156.494,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -31.6,
+     "peak_capped": false,
+     "pan": 0.005,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2H.1881",
+   "t": 156.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 156.75,
+     "start": 156.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2H.1890",
+   "t": 157.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 157.5,
+     "start": 157.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.gear.click",
+   "t": 158,
+   "kind": "foley",
+   "what": "brass click: the cut on the first tooth of the gear; the gear turns with the low motor",
+   "why": "a small brass click: Ep01's hook",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 158,
+     "start": 157.994,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -38.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.feed.in",
+   "t": 159.75,
+   "kind": "foley",
+   "what": "the deleted trace feeds in at the crown (a paper slide) until feed.end",
+   "why": "paper sliding: Ep01's paper_slide / card",
+   "sounds": [
+    {
+     "sound": "paper_slide",
+     "file": "ep01/audio/sfx/paper_slide.flac",
+     "at": 159.75,
+     "start": 159.601,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -31.3,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.ticket.print",
+   "t": 161.833,
+   "kind": "foley",
+   "what": "paper zip: a ticket prints out of the slot onto the tray (8 drawings)",
+   "why": "the ticket printer (made), cut to its drawings (0.79 s)",
+   "sounds": [
+    {
+     "sound": "ticket_print",
+     "file": "ep02/audio/sfx/ticket_print.flac",
+     "at": 161.833,
+     "start": 161.833,
+     "align": "start",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -36.2,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0,
+     "dur": 0.7866666666666666
+    }
+   ]
+  },
+  {
+   "id": "a2.arm.take",
+   "t": 163.25,
+   "kind": "foley",
+   "what": "the arm takes the ticket off the tray (a small brass joint)",
+   "why": "a small brass click: Ep01's hook",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 163.25,
+     "start": 163.244,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -38.0,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.arm.offer",
+   "t": 163.917,
+   "kind": "foley",
+   "what": "the arm holds the ticket out to the left (towards Nora)",
+   "why": "the ticket held out: Ep01's card, at texture level",
+   "sounds": [
+    {
+     "sound": "card_1",
+     "file": "ep01/audio/sfx/card_1.flac",
+     "at": 163.917,
+     "start": 163.784,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -37.5,
+     "peak_capped": false,
+     "pan": -0.089,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.arm.offer.bedroom",
+   "t": 165.25,
+   "kind": "foley",
+   "what": "on the bedside table the arm holds the ticket out to her",
+   "why": "the ticket held out: Ep01's card, at texture level",
+   "sounds": [
+    {
+     "sound": "card_1",
+     "file": "ep01/audio/sfx/card_1.flac",
+     "at": 165.25,
+     "start": 165.117,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -17.0,
+     "on_word": false,
+     "gain_db": -32.5,
+     "peak_capped": false,
+     "pan": 0.076,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2K.1989",
+   "t": 165.75,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 165.75,
+     "start": 165.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.ticket.taken",
+   "t": 166,
+   "kind": "foley",
+   "what": "she takes the ticket by its free end (paper)",
+   "why": "the ticket taken: Ep01's card_3",
+   "sounds": [
+    {
+     "sound": "card_3",
+     "file": "ep01/audio/sfx/card_3.flac",
+     "at": 166,
+     "start": 165.817,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -35.4,
+     "peak_capped": false,
+     "pan": 0.036,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.fan.tick.2K.1998",
+   "t": 166.5,
+   "kind": "foley",
+   "what": "the bedroom fan ticks (the bent blade), off screen",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 166.5,
+     "start": 166.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.book.slide",
+   "t": 170.917,
+   "kind": "foley",
+   "what": "ALFRED ADLER slides in from the right ...",
+   "why": "the book slides in: Ep01's slide",
+   "sounds": [
+    {
+     "sound": "slide",
+     "file": "ep01/audio/sfx/slide.flac",
+     "at": 170.917,
+     "start": 170.781,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -31.7,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.book.land",
+   "t": 173.417,
+   "kind": "foley",
+   "what": "... and lands beside FREUD",
+   "why": "the book lands: Ep01's dull slap",
+   "sounds": [
+    {
+     "sound": "slap_3",
+     "file": "ep01/audio/sfx/slap_3.flac",
+     "at": 173.417,
+     "start": 173.356,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -31.1,
+     "peak_capped": false,
+     "pan": 0.031,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.envelope.drop",
+   "t": 181.417,
+   "kind": "foley",
+   "what": "the envelope falls (6 drawings) into the box",
+   "why": "the envelope falls: Ep01's envelope slap",
+   "sounds": [
+    {
+     "sound": "slap_2",
+     "file": "ep01/audio/sfx/slap_2.flac",
+     "at": 181.417,
+     "start": 181.267,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -30.9,
+     "peak_capped": false,
+     "pan": 0.167,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.box.lid",
+   "t": 183.167,
+   "kind": "foley",
+   "what": "the lid comes down (3 drawings)",
+   "why": "the box lid: Ep01's box shut",
+   "sounds": [
+    {
+     "sound": "box",
+     "file": "ep01/audio/sfx/box.flac",
+     "at": 183.167,
+     "start": 183.067,
+     "align": "peak",
+     "class": "story",
+     "rel_db": -15.0,
+     "on_word": true,
+     "gain_db": -23.9,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a2.box.latch",
+   "t": 183.917,
+   "kind": "foley",
+   "what": "the latch clicks shut (two small ticks)",
+   "why": "the latch's two small ticks: Ep01's hook, twice",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 183.917,
+     "start": 183.911,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -38.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    },
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 184.037,
+     "start": 184.031,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -40.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.motor.hum",
+   "t": 184.833,
+   "kind": "foley",
+   "what": "the machine's motor runs (its gear turns through the window); continues under rows 13-16 until the lab tone",
+   "why": "the machine's motor bed (made: motor), to the cue where it stops",
+   "placed": "bed"
+  },
+  {
+   "id": "a3.machine.swivel",
+   "t": 187.083,
+   "kind": "foley",
+   "what": "the printer swivels to face us (1 s): a soft brass turn",
+   "why": "a soft brass turn: Ep01's shudder, darkened",
+   "sounds": [
+    {
+     "sound": "shudder",
+     "file": "ep01/audio/sfx/shudder.flac",
+     "at": 187.083,
+     "start": 186.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -28.2,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0,
+     "lp": 3000
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.step1",
+   "t": 192.25,
+   "kind": "foley",
+   "what": "a small shuffle step to the right (1 of 6)",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 192.25,
+     "start": 192.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.step2",
+   "t": 192.5,
+   "kind": "foley",
+   "what": "a small shuffle step to the right (2 of 6)",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "settle",
+     "file": "ep01/audio/sfx/settle.flac",
+     "at": 192.5,
+     "start": 192.487,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -37.7,
+     "peak_capped": false,
+     "pan": 0.061,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.step3",
+   "t": 192.75,
+   "kind": "foley",
+   "what": "a small shuffle step to the right (3 of 6)",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 192.75,
+     "start": 192.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.122,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.step4",
+   "t": 193,
+   "kind": "foley",
+   "what": "a small shuffle step to the right (4 of 6)",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "settle",
+     "file": "ep01/audio/sfx/settle.flac",
+     "at": 193,
+     "start": 192.987,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -37.7,
+     "peak_capped": false,
+     "pan": 0.184,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.step5",
+   "t": 193.25,
+   "kind": "foley",
+   "what": "a small shuffle step to the right (5 of 6)",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 193.25,
+     "start": 193.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.245,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.step6",
+   "t": 193.5,
+   "kind": "foley",
+   "what": "a small shuffle step to the right (6 of 6)",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "settle",
+     "file": "ep01/audio/sfx/settle.flac",
+     "at": 193.5,
+     "start": 193.487,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -37.7,
+     "peak_capped": false,
+     "pan": 0.25,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.note.1",
+   "t": 196.75,
+   "kind": "song",
+   "what": "the dot on note 1 (Lit, D4): a plain soft piano-like tone, 0.417 s",
+   "why": "a plain soft tone D4 (made), 0.417 s",
+   "sounds": [
+    {
+     "sound": "tone_D4",
+     "file": "ep02/audio/sfx/tone_D4.flac",
+     "at": 196.75,
+     "start": 196.75,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.201,
+     "governor_db": 0.0,
+     "dur": 0.417
+    }
+   ]
+  },
+  {
+   "id": "a3.note.2",
+   "t": 197.167,
+   "kind": "song",
+   "what": "the dot on note 2 (tle, E4): a plain soft piano-like tone, 0.417 s",
+   "why": "a plain soft tone E4 (made), 0.417 s",
+   "sounds": [
+    {
+     "sound": "tone_E4",
+     "file": "ep02/audio/sfx/tone_E4.flac",
+     "at": 197.167,
+     "start": 197.167,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.161,
+     "governor_db": 0.0,
+     "dur": 0.417
+    }
+   ]
+  },
+  {
+   "id": "a3.note.3",
+   "t": 197.583,
+   "kind": "song",
+   "what": "the dot on note 3 (boat, G4): a plain soft piano-like tone, 0.833 s",
+   "why": "a plain soft tone G4 (made), 0.833 s",
+   "sounds": [
+    {
+     "sound": "tone_G4",
+     "file": "ep02/audio/sfx/tone_G4.flac",
+     "at": 197.583,
+     "start": 197.583,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.121,
+     "governor_db": 0.0,
+     "dur": 0.833
+    }
+   ]
+  },
+  {
+   "id": "a3.note.4",
+   "t": 198.417,
+   "kind": "song",
+   "what": "the dot on note 4 (car, A4): a plain soft piano-like tone, 0.417 s",
+   "why": "a plain soft tone A4 (made), 0.417 s",
+   "sounds": [
+    {
+     "sound": "tone_A4",
+     "file": "ep02/audio/sfx/tone_A4.flac",
+     "at": 198.417,
+     "start": 198.417,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.041,
+     "governor_db": 0.0,
+     "dur": 0.417
+    }
+   ]
+  },
+  {
+   "id": "a3.note.5",
+   "t": 198.833,
+   "kind": "song",
+   "what": "the dot on note 5 (ry, G4): a plain soft piano-like tone, 0.417 s",
+   "why": "a plain soft tone G4 (made), 0.417 s",
+   "sounds": [
+    {
+     "sound": "tone_G4",
+     "file": "ep02/audio/sfx/tone_G4.flac",
+     "at": 198.833,
+     "start": 198.833,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.001,
+     "governor_db": 0.0,
+     "dur": 0.417
+    }
+   ]
+  },
+  {
+   "id": "a3.note.6",
+   "t": 199.25,
+   "kind": "song",
+   "what": "the dot on note 6 (me, E4): a plain soft piano-like tone, 0.833 s",
+   "why": "a plain soft tone E4 (made), 0.833 s",
+   "sounds": [
+    {
+     "sound": "tone_E4",
+     "file": "ep02/audio/sfx/tone_E4.flac",
+     "at": 199.25,
+     "start": 199.25,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": 0.039,
+     "governor_db": 0.0,
+     "dur": 0.833
+    }
+   ]
+  },
+  {
+   "id": "a3.ticket.print",
+   "t": 202.25,
+   "kind": "foley",
+   "what": "a ticket prints out of the slot",
+   "why": "the ticket printer (made), cut to its drawings (0.75 s)",
+   "sounds": [
+    {
+     "sound": "ticket_print",
+     "file": "ep02/audio/sfx/ticket_print.flac",
+     "at": 202.25,
+     "start": 202.25,
+     "align": "start",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -36.2,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0,
+     "dur": 0.75
+    }
+   ]
+  },
+  {
+   "id": "a3.ticket.slide",
+   "t": 202.5,
+   "kind": "foley",
+   "what": "the ticket slides towards us across the counter",
+   "why": "paper sliding: Ep01's paper_slide / card",
+   "sounds": [
+    {
+     "sound": "card_2",
+     "file": "ep01/audio/sfx/card_2.flac",
+     "at": 202.5,
+     "start": 202.375,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -34.9,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.ticket.up",
+   "t": 202.833,
+   "kind": "foley",
+   "what": "the ticket stands up face up: RELIEF (a paper flick)",
+   "why": "a paper flick: Ep01's card",
+   "sounds": [
+    {
+     "sound": "card_1",
+     "file": "ep01/audio/sfx/card_1.flac",
+     "at": 202.833,
+     "start": 202.7,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -29.5,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.casing.open",
+   "t": 204.083,
+   "kind": "foley",
+   "what": "the side door swings open on the works",
+   "why": "a small door latch: Ep01's hook",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 204.083,
+     "start": 204.077,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -34.0,
+     "peak_capped": false,
+     "pan": -0.052,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.tension.1",
+   "t": 205.167,
+   "kind": "foley",
+   "what": "the mainspring winds tight (a ratchet, rising) until the tap",
+   "why": "the mainspring ratchet (made), until the release at 206.917",
+   "sounds": [
+    {
+     "sound": "ratchet",
+     "file": "ep02/audio/sfx/ratchet.flac",
+     "at": 205.167,
+     "start": 205.167,
+     "align": "start",
+     "class": "small",
+     "rel_db": -15.0,
+     "on_word": false,
+     "gain_db": -17.1,
+     "peak_capped": false,
+     "pan": -0.052,
+     "governor_db": 0.0,
+     "until": 206.917
+    }
+   ]
+  },
+  {
+   "id": "a3.tap.1",
+   "t": 206.75,
+   "kind": "foley",
+   "what": "her thumb taps DELETE (inset, right)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 206.75,
+     "start": 206.748,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -24.4,
+     "peak_capped": false,
+     "pan": 0.188,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.release.1",
+   "t": 206.917,
+   "kind": "foley",
+   "what": "the spring lets go: release",
+   "why": "the spring lets go: Ep01's soft whoosh",
+   "sounds": [
+    {
+     "sound": "whoosh_soft",
+     "file": "ep01/audio/sfx/whoosh_soft.flac",
+     "at": 206.917,
+     "start": 206.686,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -28.1,
+     "peak_capped": false,
+     "pan": -0.052,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.tension.2",
+   "t": 210.25,
+   "kind": "foley",
+   "what": "the spring winds again",
+   "why": "the mainspring ratchet (made), until the release at 211.250",
+   "sounds": [
+    {
+     "sound": "ratchet",
+     "file": "ep02/audio/sfx/ratchet.flac",
+     "at": 210.25,
+     "start": 210.25,
+     "align": "start",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -19.5,
+     "peak_capped": false,
+     "pan": -0.052,
+     "governor_db": 0.0,
+     "until": 211.25
+    }
+   ]
+  },
+  {
+   "id": "a3.tap.2",
+   "t": 211.083,
+   "kind": "foley",
+   "what": "the thumb taps DELETE earlier, before the tension is full",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 211.083,
+     "start": 211.081,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -30.0,
+     "peak_capped": false,
+     "pan": 0.188,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.release.2",
+   "t": 211.25,
+   "kind": "foley",
+   "what": "release",
+   "why": "the spring lets go: Ep01's soft whoosh",
+   "sounds": [
+    {
+     "sound": "whoosh_soft",
+     "file": "ep01/audio/sfx/whoosh_soft.flac",
+     "at": 211.25,
+     "start": 211.019,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -33.1,
+     "peak_capped": false,
+     "pan": -0.052,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.ticket.print2",
+   "t": 213,
+   "kind": "foley",
+   "what": "a ticket prints onto the tray",
+   "why": "the ticket printer (made), cut to its drawings (0.75 s)",
+   "sounds": [
+    {
+     "sound": "ticket_print",
+     "file": "ep02/audio/sfx/ticket_print.flac",
+     "at": 213,
+     "start": 213.0,
+     "align": "start",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -36.2,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0,
+     "dur": 0.75
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.rotate",
+   "t": 221.5,
+   "kind": "foley",
+   "what": "the machine rotates slowly (turn 0 to 1.5 over the line)",
+   "why": "a slow turn: Ep01's creak, darkened",
+   "sounds": [
+    {
+     "sound": "creak",
+     "file": "ep01/audio/sfx/creak.flac",
+     "at": 221.5,
+     "start": 221.5,
+     "align": "start",
+     "class": "texture",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -31.4,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0,
+     "dur": 2.6,
+     "lp": 4000
+    }
+   ]
+  },
+  {
+   "id": "a3.machine.back",
+   "t": 227.583,
+   "kind": "foley",
+   "what": "it turns on to its back",
+   "why": "it settles on its back: Ep01's thunk",
+   "sounds": [
+    {
+     "sound": "thunk",
+     "file": "ep01/audio/sfx/thunk.flac",
+     "at": 227.583,
+     "start": 227.554,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -33.2,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.hatch.open",
+   "t": 228.917,
+   "kind": "foley",
+   "what": "the inspection hatch opens on one square button",
+   "why": "a small door latch: Ep01's hook",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 228.917,
+     "start": 228.911,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -39.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.button.press",
+   "t": 240.512,
+   "kind": "foley",
+   "what": "click: the button goes down",
+   "why": "a button click: Ep01's switch",
+   "sounds": [
+    {
+     "sound": "switch",
+     "file": "ep01/audio/sfx/switch.flac",
+     "at": 240.512,
+     "start": 240.491,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -30.2,
+     "peak_capped": false,
+     "pan": 0.115,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.screens.turn",
+   "t": 243.432,
+   "kind": "foley",
+   "what": "two screens turn round",
+   "why": "a soft movement: Ep01's soft whoosh",
+   "sounds": [
+    {
+     "sound": "whoosh_soft",
+     "file": "ep01/audio/sfx/whoosh_soft.flac",
+     "at": 243.432,
+     "start": 243.201,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -36.1,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.cable.rock",
+   "t": 244.652,
+   "kind": "foley",
+   "what": "the loose plug rocks: two small ticks",
+   "why": "two small ticks: Ep01's tick_1, tick_2",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 244.652,
+     "start": 244.645,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.086,
+     "governor_db": 0.0
+    },
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 244.792,
+     "start": 244.786,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -35.6,
+     "peak_capped": false,
+     "pan": 0.086,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.screens.back",
+   "t": 245.652,
+   "kind": "foley",
+   "what": "the screens turn back",
+   "why": "a soft movement: Ep01's soft whoosh",
+   "sounds": [
+    {
+     "sound": "whoosh_soft",
+     "file": "ep01/audio/sfx/whoosh_soft.flac",
+     "at": 245.652,
+     "start": 245.421,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -36.1,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.trial1.press",
+   "t": 268.766,
+   "kind": "foley",
+   "what": "click: the top row's finger presses",
+   "why": "a button click: Ep01's switch",
+   "sounds": [
+    {
+     "sound": "switch",
+     "file": "ep01/audio/sfx/switch.flac",
+     "at": 268.766,
+     "start": 268.745,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -30.2,
+     "peak_capped": false,
+     "pan": -0.034,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.trial2.press",
+   "t": 270.599,
+   "kind": "foley",
+   "what": "click: the top row's finger presses",
+   "why": "a button click: Ep01's switch",
+   "sounds": [
+    {
+     "sound": "switch",
+     "file": "ep01/audio/sfx/switch.flac",
+     "at": 270.599,
+     "start": 270.578,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -30.2,
+     "peak_capped": false,
+     "pan": -0.034,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a3.trial3.press",
+   "t": 271.689,
+   "kind": "foley",
+   "what": "click: the top row's finger presses",
+   "why": "a button click: Ep01's switch",
+   "sounds": [
+    {
+     "sound": "switch",
+     "file": "ep01/audio/sfx/switch.flac",
+     "at": 271.689,
+     "start": 271.668,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -15.0,
+     "on_word": false,
+     "gain_db": -25.2,
+     "peak_capped": false,
+     "pan": -0.034,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.tap.delete",
+   "t": 289.5,
+   "kind": "foley",
+   "what": "her thumb taps DELETE (one tap)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 289.5,
+     "start": 289.498,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -29.4,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.machine.hum",
+   "t": 290.5,
+   "kind": "foley",
+   "what": "the machine: a low hum under the brass shot",
+   "why": "the machine's motor bed, to the end of the shot",
+   "placed": "bed"
+  },
+  {
+   "id": "a4.stamp.down",
+   "t": 291.333,
+   "kind": "foley",
+   "what": "the seal die stamps the ticket: a brass click",
+   "why": "the seal die (made: a stamp with a brass click on its peak)",
+   "sounds": [
+    {
+     "sound": "seal_stamp",
+     "file": "ep02/audio/sfx/seal_stamp.flac",
+     "at": 291.333,
+     "start": 291.326,
+     "align": "peak",
+     "class": "story",
+     "rel_db": -13.0,
+     "on_word": true,
+     "gain_db": -25.7,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.price.print",
+   "t": 294,
+   "kind": "foley",
+   "what": "the price prints: a paper zip (10 drawings)",
+   "why": "the ticket printer (made), cut to its drawings (0.95 s)",
+   "sounds": [
+    {
+     "sound": "ticket_print",
+     "file": "ep02/audio/sfx/ticket_print.flac",
+     "at": 294,
+     "start": 294.0,
+     "align": "start",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -36.2,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0,
+     "dur": 0.9533333333333334
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3546",
+   "t": 295.5,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 295.5,
+     "start": 295.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3555",
+   "t": 296.25,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 296.25,
+     "start": 296.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.pocket",
+   "t": 296.417,
+   "kind": "foley",
+   "what": "the ticket into her pocket: paper on cloth",
+   "why": "paper into cloth: Ep01's paper_slide, darkened",
+   "sounds": [
+    {
+     "sound": "paper_slide",
+     "file": "ep01/audio/sfx/paper_slide.flac",
+     "at": 296.417,
+     "start": 296.268,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -31.4,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0,
+     "lp": 3500
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3564",
+   "t": 297,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 297,
+     "start": 296.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3573",
+   "t": 297.75,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 297.75,
+     "start": 297.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3582",
+   "t": 298.5,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 298.5,
+     "start": 298.493,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3591",
+   "t": 299.25,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 299.25,
+     "start": 299.244,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3600",
+   "t": 300,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 300,
+     "start": 299.993,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4E.3609",
+   "t": 300.75,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 300.75,
+     "start": 300.744,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.note.1",
+   "t": 303.25,
+   "kind": "song",
+   "what": "six notes, plain tone: Lit (D4)",
+   "why": "a plain soft tone D4 (made), 0.417 s",
+   "sounds": [
+    {
+     "sound": "tone_D4",
+     "file": "ep02/audio/sfx/tone_D4.flac",
+     "at": 303.25,
+     "start": 303.25,
+     "align": "start",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": true,
+     "gain_db": -37.0,
+     "peak_capped": false,
+     "pan": -0.201,
+     "governor_db": 0.0,
+     "dur": 0.4166666666666667
+    }
+   ]
+  },
+  {
+   "id": "a4.note.2",
+   "t": 303.667,
+   "kind": "song",
+   "what": "six notes, plain tone: tle (E4)",
+   "why": "a plain soft tone E4 (made), 0.417 s",
+   "sounds": [
+    {
+     "sound": "tone_E4",
+     "file": "ep02/audio/sfx/tone_E4.flac",
+     "at": 303.667,
+     "start": 303.667,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.144,
+     "governor_db": 0.0,
+     "dur": 0.4166666666666667
+    }
+   ]
+  },
+  {
+   "id": "a4.note.3",
+   "t": 304.083,
+   "kind": "song",
+   "what": "six notes, plain tone: boat (G4)",
+   "why": "a plain soft tone G4 (made), 0.833 s",
+   "sounds": [
+    {
+     "sound": "tone_G4",
+     "file": "ep02/audio/sfx/tone_G4.flac",
+     "at": 304.083,
+     "start": 304.083,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.087,
+     "governor_db": 0.0,
+     "dur": 0.8333333333333334
+    }
+   ]
+  },
+  {
+   "id": "a4.note.4",
+   "t": 304.917,
+   "kind": "song",
+   "what": "six notes, plain tone: car (A4)",
+   "why": "a plain soft tone A4 (made), 0.417 s",
+   "sounds": [
+    {
+     "sound": "tone_A4",
+     "file": "ep02/audio/sfx/tone_A4.flac",
+     "at": 304.917,
+     "start": 304.917,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": -0.029,
+     "governor_db": 0.0,
+     "dur": 0.4166666666666667
+    }
+   ]
+  },
+  {
+   "id": "a4.note.5",
+   "t": 305.333,
+   "kind": "song",
+   "what": "six notes, plain tone: ry (G4)",
+   "why": "a plain soft tone G4 (made), 0.417 s, cut by the stamp at 305.750",
+   "sounds": [
+    {
+     "sound": "tone_G4",
+     "file": "ep02/audio/sfx/tone_G4.flac",
+     "at": 305.333,
+     "start": 305.333,
+     "align": "start",
+     "class": "small",
+     "rel_db": -13.0,
+     "on_word": false,
+     "gain_db": -32.0,
+     "peak_capped": false,
+     "pan": 0.028,
+     "governor_db": 0.0,
+     "dur": 0.4166666666666667
+    }
+   ]
+  },
+  {
+   "id": "a4.stamp.me",
+   "t": 305.75,
+   "kind": "foley",
+   "what": "the stamp lands on \"me\" and cuts the tune off (no sixth note)",
+   "why": "the seal die (made: a stamp with a brass click on its peak)",
+   "sounds": [
+    {
+     "sound": "seal_stamp",
+     "file": "ep02/audio/sfx/seal_stamp.flac",
+     "at": 305.75,
+     "start": 305.743,
+     "align": "peak",
+     "class": "story",
+     "rel_db": -8.0,
+     "on_word": false,
+     "gain_db": -20.7,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.ticket.flip",
+   "t": 310.333,
+   "kind": "foley",
+   "what": "the ticket flips: a paper flick",
+   "why": "a paper flick: Ep01's card",
+   "sounds": [
+    {
+     "sound": "card_3",
+     "file": "ep01/audio/sfx/card_3.flac",
+     "at": 310.333,
+     "start": 310.15,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -34.4,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.aside.1",
+   "t": 313.833,
+   "kind": "foley",
+   "what": "she steps aside (a soft step)",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_1",
+     "file": "ep01/audio/sfx/sock_1.flac",
+     "at": 313.833,
+     "start": 313.773,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -31.0,
+     "peak_capped": false,
+     "pan": 0.057,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.ticket.slip.1",
+   "t": 314.917,
+   "kind": "foley",
+   "what": "a ticket slips in (paper slide)",
+   "why": "paper sliding: Ep01's paper_slide / card",
+   "sounds": [
+    {
+     "sound": "paper_slide",
+     "file": "ep01/audio/sfx/paper_slide.flac",
+     "at": 314.917,
+     "start": 314.768,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -31.3,
+     "peak_capped": false,
+     "pan": 0.008,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.aside.2",
+   "t": 319,
+   "kind": "foley",
+   "what": "she steps aside",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_2",
+     "file": "ep01/audio/sfx/sock_2.flac",
+     "at": 319,
+     "start": 318.984,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -35.8,
+     "peak_capped": false,
+     "pan": 0.073,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.ticket.slip.2",
+   "t": 320,
+   "kind": "foley",
+   "what": "another ticket slips in",
+   "why": "paper sliding: Ep01's paper_slide / card",
+   "sounds": [
+    {
+     "sound": "card_2",
+     "file": "ep01/audio/sfx/card_2.flac",
+     "at": 320,
+     "start": 319.875,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -34.9,
+     "peak_capped": false,
+     "pan": 0.013,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.aside.3",
+   "t": 325.417,
+   "kind": "foley",
+   "what": "she steps aside",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_1",
+     "file": "ep01/audio/sfx/sock_1.flac",
+     "at": 325.417,
+     "start": 325.357,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -31.0,
+     "peak_capped": false,
+     "pan": 0.099,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.ticket.slip.3",
+   "t": 326.167,
+   "kind": "foley",
+   "what": "a third ticket slips in",
+   "why": "paper sliding: Ep01's paper_slide / card",
+   "sounds": [
+    {
+     "sound": "paper_slide",
+     "file": "ep01/audio/sfx/paper_slide.flac",
+     "at": 326.167,
+     "start": 326.018,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -31.3,
+     "peak_capped": false,
+     "pan": 0.094,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.camera.up",
+   "t": 326.833,
+   "kind": "foley",
+   "what": "the camera comes up",
+   "why": "a small handling sound: Ep01's hat",
+   "sounds": [
+    {
+     "sound": "hat",
+     "file": "ep01/audio/sfx/hat.flac",
+     "at": 326.833,
+     "start": 326.57,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -33.8,
+     "peak_capped": false,
+     "pan": 0.115,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.hand.in",
+   "t": 334,
+   "kind": "foley",
+   "what": "a hand reaches in with the camera",
+   "why": "a soft movement: Ep01's soft whoosh",
+   "sounds": [
+    {
+     "sound": "whoosh_soft",
+     "file": "ep01/audio/sfx/whoosh_soft.flac",
+     "at": 334,
+     "start": 333.769,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -17.0,
+     "on_word": false,
+     "gain_db": -31.1,
+     "peak_capped": false,
+     "pan": -0.12,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.camera.take",
+   "t": 337,
+   "kind": "foley",
+   "what": "she has the camera (a small handling sound)",
+   "why": "a small handling sound: Ep01's hat",
+   "sounds": [
+    {
+     "sound": "hat",
+     "file": "ep01/audio/sfx/hat.flac",
+     "at": 337,
+     "start": 336.737,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -33.8,
+     "peak_capped": false,
+     "pan": -0.023,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.bars.up",
+   "t": 341,
+   "kind": "foley",
+   "what": "the bars stand up across the room (soft card knocks, staggered over 9 drawings)",
+   "why": "soft card knocks, staggered: Ep01's bounce / settle x4",
+   "sounds": [
+    {
+     "sound": "bounce",
+     "file": "ep01/audio/sfx/bounce.flac",
+     "at": 341.0,
+     "start": 340.987,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -25.1,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    },
+    {
+     "sound": "settle",
+     "file": "ep01/audio/sfx/settle.flac",
+     "at": 341.17,
+     "start": 341.157,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -17.0,
+     "on_word": false,
+     "gain_db": -31.7,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    },
+    {
+     "sound": "bounce",
+     "file": "ep01/audio/sfx/bounce.flac",
+     "at": 341.34,
+     "start": 341.327,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -18.0,
+     "on_word": false,
+     "gain_db": -27.1,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    },
+    {
+     "sound": "settle",
+     "file": "ep01/audio/sfx/settle.flac",
+     "at": 341.51,
+     "start": 341.497,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": false,
+     "gain_db": -33.7,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.class.laugh",
+   "t": 345.833,
+   "kind": "foley",
+   "what": "the class laughs behind the bars (the one laugh, room echo)",
+   "why": "the class laugh (made), with a small room",
+   "sounds": [
+    {
+     "sound": "class_laugh",
+     "file": "ep02/audio/sfx/class_laugh.flac",
+     "at": 345.833,
+     "start": 345.514,
+     "align": "onset",
+     "class": "story",
+     "rel_db": -14.0,
+     "on_word": true,
+     "gain_db": -28.5,
+     "peak_capped": false,
+     "pan": -0.12,
+     "governor_db": 0.0,
+     "verb": [
+      "class",
+      -8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4P.4221",
+   "t": 351.75,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 351.75,
+     "start": 351.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4P.4230",
+   "t": 352.5,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 352.5,
+     "start": 352.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.fan.4P.4239",
+   "t": 353.25,
+   "kind": "foley",
+   "what": "the fan ticks",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 353.25,
+     "start": 353.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.machine.squeak",
+   "t": 358.083,
+   "kind": "foley",
+   "what": "one small squeak as the machine shuffles aside",
+   "why": "one small squeak: Ep01's cork squeak, low",
+   "sounds": [
+    {
+     "sound": "cork_squeak",
+     "file": "ep01/audio/sfx/cork_squeak.flac",
+     "at": 358.083,
+     "start": 357.799,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -31.6,
+     "peak_capped": false,
+     "pan": -0.042,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.machine.step.1",
+   "t": 358.083,
+   "kind": "foley",
+   "what": "a small brass step",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 358.083,
+     "start": 358.077,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.machine.step.2",
+   "t": 358.333,
+   "kind": "foley",
+   "what": "a small brass step",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "settle",
+     "file": "ep01/audio/sfx/settle.flac",
+     "at": 358.333,
+     "start": 358.32,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -37.7,
+     "peak_capped": false,
+     "pan": -0.032,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.machine.step.3",
+   "t": 358.583,
+   "kind": "foley",
+   "what": "a small brass step",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 358.583,
+     "start": 358.577,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": -0.064,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.console.in",
+   "t": 358.667,
+   "kind": "foley",
+   "what": "the karaoke console slides in along the counter",
+   "why": "the console slides along the counter: Ep01's slide",
+   "sounds": [
+    {
+     "sound": "slide",
+     "file": "ep01/audio/sfx/slide.flac",
+     "at": 358.667,
+     "start": 358.531,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -31.7,
+     "peak_capped": false,
+     "pan": 0.115,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.machine.step.4",
+   "t": 358.833,
+   "kind": "foley",
+   "what": "a small brass step",
+   "why": "a small brass step: Ep01's hook click / lid settle, alternating",
+   "sounds": [
+    {
+     "sound": "settle",
+     "file": "ep01/audio/sfx/settle.flac",
+     "at": 358.833,
+     "start": 358.82,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -23.0,
+     "on_word": true,
+     "gain_db": -37.7,
+     "peak_capped": false,
+     "pan": -0.095,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.display.open",
+   "t": 361,
+   "kind": "foley",
+   "what": "the score display opens out of the console screen; the lab tone under the study",
+   "why": "the display opens (Ep01 popup_3); the lab tone bed (made) runs to the display closing",
+   "sounds": [
+    {
+     "sound": "popup_3",
+     "file": "ep01/audio/sfx/popup_3.flac",
+     "at": 361,
+     "start": 360.857,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -32.8,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.display.close",
+   "t": 382.167,
+   "kind": "foley",
+   "what": "the display closes",
+   "why": "it folds shut: Ep01's fold",
+   "sounds": [
+    {
+     "sound": "fold",
+     "file": "ep01/audio/sfx/fold.flac",
+     "at": 382.167,
+     "start": 381.841,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -35.2,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.tuck",
+   "t": 395.583,
+   "kind": "foley",
+   "what": "the arm lowers its ticket (a brass joint)",
+   "why": "a small brass click: Ep01's hook",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 395.583,
+     "start": 395.577,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -38.0,
+     "peak_capped": false,
+     "pan": -0.094,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.tuck.in",
+   "t": 396.917,
+   "kind": "foley",
+   "what": "the ticket goes under the counter (a paper slide)",
+   "why": "paper sliding: Ep01's paper_slide / card",
+   "sounds": [
+    {
+     "sound": "card_2",
+     "file": "ep01/audio/sfx/card_2.flac",
+     "at": 396.917,
+     "start": 396.792,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -20.0,
+     "on_word": true,
+     "gain_db": -34.9,
+     "peak_capped": false,
+     "pan": -0.107,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.draft.close",
+   "t": 406.083,
+   "kind": "foley",
+   "what": "the draft closes",
+   "why": "it folds shut: Ep01's fold",
+   "sounds": [
+    {
+     "sound": "fold",
+     "file": "ep01/audio/sfx/fold.flac",
+     "at": 406.083,
+     "start": 405.757,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -35.2,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.offer.us",
+   "t": 406.583,
+   "kind": "foley",
+   "what": "the machine offers us its ticket: click and hum",
+   "why": "the machine's click (Ep01 hook) and a short motor hum (bed)",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 406.583,
+     "start": 406.577,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -37.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.play.press",
+   "t": 413.083,
+   "kind": "foley",
+   "what": "she presses play (a soft tap on glass)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 413.083,
+     "start": 413.081,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -30.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a4.taps.1",
+   "t": 413.667,
+   "kind": "foley",
+   "what": "two taps (the message): first tap",
+   "why": "a thumb tap on the phone (made), heard through the phone speaker",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 413.667,
+     "start": 413.665,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -11.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0,
+     "phone": true
+    }
+   ]
+  },
+  {
+   "id": "a4.taps.2",
+   "t": 414,
+   "kind": "foley",
+   "what": "two taps (the message): second tap = the act's last drawing (Act 5 match cuts to the heel)",
+   "why": "a thumb tap on the phone (made), heard through the phone speaker",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 414,
+     "start": 413.998,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -13.3,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0,
+     "phone": true
+    }
+   ]
+  },
+  {
+   "id": "a5.bunk.knock1.1",
+   "t": 426.417,
+   "kind": "foley",
+   "what": "Ellie's heel knocks on the slats (two taps' rhythm)",
+   "why": "a heel on wooden slats: Ep01's thunk / bounce",
+   "sounds": [
+    {
+     "sound": "thunk",
+     "file": "ep01/audio/sfx/thunk.flac",
+     "at": 426.417,
+     "start": 426.393,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -26.2,
+     "peak_capped": false,
+     "pan": 0.01,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.bunk.knock1.2",
+   "t": 426.75,
+   "kind": "foley",
+   "what": "Ellie's heel knocks on the slats (two taps' rhythm)",
+   "why": "a heel on wooden slats: Ep01's thunk / bounce",
+   "sounds": [
+    {
+     "sound": "bounce",
+     "file": "ep01/audio/sfx/bounce.flac",
+     "at": 426.75,
+     "start": 426.749,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -23.1,
+     "peak_capped": false,
+     "pan": 0.01,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.bunk.knock2.1",
+   "t": 428.833,
+   "kind": "foley",
+   "what": "two more knocks (heard from the top bunk)",
+   "why": "a heel on wooden slats: Ep01's thunk / bounce, duller from the top bunk",
+   "sounds": [
+    {
+     "sound": "thunk",
+     "file": "ep01/audio/sfx/thunk.flac",
+     "at": 428.833,
+     "start": 428.809,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -17.0,
+     "on_word": false,
+     "gain_db": -28.8,
+     "peak_capped": false,
+     "pan": 0.089,
+     "governor_db": 0.0,
+     "lp": 2500
+    }
+   ]
+  },
+  {
+   "id": "a5.bunk.knock2.2",
+   "t": 429.167,
+   "kind": "foley",
+   "what": "two more knocks (heard from the top bunk)",
+   "why": "a heel on wooden slats: Ep01's thunk / bounce, duller from the top bunk",
+   "sounds": [
+    {
+     "sound": "bounce",
+     "file": "ep01/audio/sfx/bounce.flac",
+     "at": 429.167,
+     "start": 429.166,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -17.0,
+     "on_word": false,
+     "gain_db": -19.8,
+     "peak_capped": false,
+     "pan": 0.089,
+     "governor_db": 0.0,
+     "lp": 2500
+    }
+   ]
+  },
+  {
+   "id": "a5.ellie.tap1",
+   "t": 432,
+   "kind": "foley",
+   "what": "Ellie's thumb taps her phone (the same rhythm)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 432,
+     "start": 431.998,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -24.4,
+     "peak_capped": false,
+     "pan": -0.068,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.ellie.tap2",
+   "t": 432.333,
+   "kind": "foley",
+   "what": "Ellie's thumb taps her phone (the same rhythm)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 432.333,
+     "start": 432.331,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -25.0,
+     "peak_capped": false,
+     "pan": -0.068,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.baby.cry",
+   "t": 432.583,
+   "kind": "foley",
+   "what": "the baby, very awake, starts to cry (Ellie's kitchen)",
+   "why": "the baby (made)",
+   "sounds": [
+    {
+     "sound": "baby_cry",
+     "file": "ep02/audio/sfx/baby_cry.flac",
+     "at": 432.583,
+     "start": 432.28,
+     "align": "onset",
+     "class": "story",
+     "rel_db": -9.0,
+     "on_word": false,
+     "gain_db": -26.2,
+     "peak_capped": false,
+     "pan": 0.036,
+     "governor_db": 0.0,
+     "dur": 2.5
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.breath",
+   "t": 457.5,
+   "kind": "foley",
+   "what": "Nora breathes once in the master (one breath in both rooms)",
+   "why": "a small close breath (made)",
+   "sounds": [
+    {
+     "sound": "breath",
+     "file": "ep02/audio/sfx/breath.flac",
+     "at": 457.5,
+     "start": 457.189,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -29.6,
+     "peak_capped": false,
+     "pan": -0.026,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.rise",
+   "t": 464.333,
+   "kind": "foley",
+   "what": "she gets up from the chair (chair creak)",
+   "why": "the chair creaks: Ep01's creak (its run-up trimmed)",
+   "sounds": [
+    {
+     "sound": "creak",
+     "file": "ep01/audio/sfx/creak.flac",
+     "at": 464.333,
+     "start": 463.537,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -30.9,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0,
+     "skip_s": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a5.phone.fetch",
+   "t": 465.667,
+   "kind": "foley",
+   "what": "the phone lifted off its stand (a small click)",
+   "why": "a small plastic click: Ep01's hook, low",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 465.667,
+     "start": 465.661,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -39.0,
+     "peak_capped": false,
+     "pan": 0.049,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.step1",
+   "t": 466.167,
+   "kind": "foley",
+   "what": "a bare footstep on the floor",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_2",
+     "file": "ep01/audio/sfx/sock_2.flac",
+     "at": 466.167,
+     "start": 466.151,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -35.8,
+     "peak_capped": false,
+     "pan": 0.007,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.step2",
+   "t": 466.5,
+   "kind": "foley",
+   "what": "a bare footstep on the floor",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_1",
+     "file": "ep01/audio/sfx/sock_1.flac",
+     "at": 466.5,
+     "start": 466.44,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -31.0,
+     "peak_capped": false,
+     "pan": 0.029,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.step3",
+   "t": 466.833,
+   "kind": "foley",
+   "what": "a bare footstep on the floor",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_2",
+     "file": "ep01/audio/sfx/sock_2.flac",
+     "at": 466.833,
+     "start": 466.817,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -35.8,
+     "peak_capped": false,
+     "pan": 0.051,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.step4",
+   "t": 467.167,
+   "kind": "foley",
+   "what": "a bare footstep on the floor",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_1",
+     "file": "ep01/audio/sfx/sock_1.flac",
+     "at": 467.167,
+     "start": 467.107,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -17.0,
+     "on_word": false,
+     "gain_db": -26.0,
+     "peak_capped": false,
+     "pan": 0.073,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.step5",
+   "t": 467.5,
+   "kind": "foley",
+   "what": "a bare footstep on the floor",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_2",
+     "file": "ep01/audio/sfx/sock_2.flac",
+     "at": 467.5,
+     "start": 467.484,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -17.0,
+     "on_word": false,
+     "gain_db": -30.8,
+     "peak_capped": false,
+     "pan": 0.095,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.step6",
+   "t": 467.833,
+   "kind": "foley",
+   "what": "a bare footstep on the floor",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_1",
+     "file": "ep01/audio/sfx/sock_1.flac",
+     "at": 467.833,
+     "start": 467.773,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -31.0,
+     "peak_capped": false,
+     "pan": 0.117,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.step7",
+   "t": 468.167,
+   "kind": "foley",
+   "what": "a bare footstep on the floor",
+   "why": "a soft bare step: Ep01's sock steps",
+   "sounds": [
+    {
+     "sound": "sock_2",
+     "file": "ep01/audio/sfx/sock_2.flac",
+     "at": 468.167,
+     "start": 468.151,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": true,
+     "gain_db": -35.8,
+     "peak_capped": false,
+     "pan": 0.139,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.phone.pillow",
+   "t": 468.833,
+   "kind": "foley",
+   "what": "the phone set down on the pillow (soft)",
+   "why": "the phone on the pillow: Ep01's soft pat",
+   "sounds": [
+    {
+     "sound": "pat",
+     "file": "ep01/audio/sfx/pat.flac",
+     "at": 468.833,
+     "start": 468.691,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -33.0,
+     "peak_capped": false,
+     "pan": 0.125,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.sit",
+   "t": 469.333,
+   "kind": "foley",
+   "what": "she sits on the bed by the pillow (a soft give, off screen)",
+   "why": "a soft give: Ep01's cushion",
+   "sounds": [
+    {
+     "sound": "cushion",
+     "file": "ep01/audio/sfx/cushion.flac",
+     "at": 469.333,
+     "start": 468.723,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -30.6,
+     "peak_capped": false,
+     "pan": 0.188,
+     "governor_db": 0.0,
+     "skip_s": 1.4
+    }
+   ]
+  },
+  {
+   "id": "a5.phone.rec",
+   "t": 470.583,
+   "kind": "foley",
+   "what": "her thumb presses record: the red dots (a soft tap)",
+   "why": "a thumb tap (made) and a soft record beep (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 470.583,
+     "start": 470.581,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -19.0,
+     "on_word": true,
+     "gain_db": -29.4,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    },
+    {
+     "sound": "rec_beep",
+     "file": "ep02/audio/sfx/rec_beep.flac",
+     "at": 470.643,
+     "start": 470.643,
+     "align": "start",
+     "class": "texture",
+     "rel_db": -24.0,
+     "on_word": true,
+     "gain_db": -45.6,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.machine.rise",
+   "t": 471.75,
+   "kind": "foley",
+   "what": "the machine's arm rises with its ticket (a small brass click; no motor)",
+   "why": "a small brass click: Ep01's hook",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 471.75,
+     "start": 471.744,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -15.0,
+     "on_word": false,
+     "gain_db": -33.0,
+     "peak_capped": false,
+     "pan": -0.068,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.nora.breathIn",
+   "t": 485.083,
+   "kind": "foley",
+   "what": "a small breath in",
+   "why": "a small close breath (made)",
+   "sounds": [
+    {
+     "sound": "breath",
+     "file": "ep02/audio/sfx/breath.flac",
+     "at": 485.083,
+     "start": 484.772,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -21.0,
+     "on_word": true,
+     "gain_db": -34.6,
+     "peak_capped": false,
+     "pan": 0.057,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.countin.tap1",
+   "t": 485.833,
+   "kind": "foley",
+   "what": "Ellie's two taps from the phone count her in",
+   "why": "a thumb tap on the phone (made), heard through the phone speaker",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 485.833,
+     "start": 485.831,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -13.3,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0,
+     "phone": true
+    }
+   ]
+  },
+  {
+   "id": "a5.countin.tap2",
+   "t": 486.167,
+   "kind": "foley",
+   "what": "Ellie's two taps from the phone count her in",
+   "why": "a thumb tap on the phone (made), heard through the phone speaker",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 486.167,
+     "start": 486.165,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -16.0,
+     "on_word": false,
+     "gain_db": -11.0,
+     "peak_capped": false,
+     "pan": -0.016,
+     "governor_db": 0.0,
+     "phone": true
+    }
+   ]
+  },
+  {
+   "id": "a5.take.syl0",
+   "t": 487,
+   "kind": "song",
+   "what": "Nora sings \"Lit\" (D4)",
+   "why": "nora28_final: the whole line, fitted to the take block's seven syllables",
+   "sounds": [
+    {
+     "sound": "audio/sung/picks/nora28_final.wav",
+     "start": 486.715,
+     "end": 493.832,
+     "rel_lu": -1.0,
+     "phone_speaker": false,
+     "verb": null,
+     "pan": 0.034
+    }
+   ],
+   "fit": [
+    {
+     "syl": "lit",
+     "target": 487,
+     "sung": 486.815,
+     "err_ms": -185
+    },
+    {
+     "syl": "tle",
+     "target": 487.417,
+     "sung": 487.415,
+     "err_ms": -2
+    },
+    {
+     "syl": "boat",
+     "target": 487.833,
+     "sung": 487.945,
+     "err_ms": 112
+    },
+    {
+     "syl": "car",
+     "target": 488.667,
+     "sung": 488.825,
+     "err_ms": 158
+    },
+    {
+     "syl": "ry",
+     "target": 489.083,
+     "sung": 489.095,
+     "err_ms": 12
+    },
+    {
+     "syl": "me",
+     "target": 489.5,
+     "sung": 489.685,
+     "err_ms": 185
+    },
+    {
+     "syl": "home",
+     "target": 490.333,
+     "sung": 490.485,
+     "err_ms": 152
+    }
+   ]
+  },
+  {
+   "id": "a5.take.syl1",
+   "t": 487.417,
+   "kind": "song",
+   "what": "Nora sings \"tle\" (E4)",
+   "why": "sung inside nora28_final (placed on the take block; see songs[].fit)",
+   "placed": "in_take"
+  },
+  {
+   "id": "a5.take.syl2",
+   "t": 487.833,
+   "kind": "song",
+   "what": "Nora sings \"boat\" (G4)",
+   "why": "sung inside nora28_final (placed on the take block; see songs[].fit)",
+   "placed": "in_take"
+  },
+  {
+   "id": "a5.take.syl3",
+   "t": 488.667,
+   "kind": "song",
+   "what": "Nora sings \"car\" (A4)",
+   "why": "sung inside nora28_final (placed on the take block; see songs[].fit)",
+   "placed": "in_take"
+  },
+  {
+   "id": "a5.take.syl4",
+   "t": 489.083,
+   "kind": "song",
+   "what": "Nora sings \"ry\" (G4)",
+   "why": "sung inside nora28_final (placed on the take block; see songs[].fit)",
+   "placed": "in_take"
+  },
+  {
+   "id": "a5.machine.offer",
+   "t": 489.5,
+   "kind": "foley",
+   "what": "the arm extends and offers RELIEF (a brass tick)",
+   "why": "a small brass click: Ep01's hook",
+   "sounds": [
+    {
+     "sound": "hook",
+     "file": "ep01/audio/sfx/hook.flac",
+     "at": 489.5,
+     "start": 489.494,
+     "align": "peak",
+     "class": "small",
+     "rel_db": -15.0,
+     "on_word": false,
+     "gain_db": -33.0,
+     "peak_capped": false,
+     "pan": -0.068,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.take.laugh",
+   "t": 489.5,
+   "kind": "foley",
+   "what": "the laugh returns on \"me\" (the one recording, short room echo); her eyes flick, she does not stop",
+   "why": "the class laugh (made), with a small room; the same recording under her singing, lower",
+   "sounds": [
+    {
+     "sound": "class_laugh",
+     "file": "ep02/audio/sfx/class_laugh.flac",
+     "at": 489.5,
+     "start": 489.181,
+     "align": "onset",
+     "class": "story",
+     "rel_db": -12.0,
+     "on_word": false,
+     "gain_db": -26.5,
+     "peak_capped": false,
+     "pan": -0.172,
+     "governor_db": 0.0,
+     "dur": 2.4,
+     "verb": [
+      "class",
+      -8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a5.take.syl5",
+   "t": 489.5,
+   "kind": "song",
+   "what": "Nora sings \"me\" (E4)",
+   "why": "sung inside nora28_final (placed on the take block; see songs[].fit)",
+   "placed": "in_take"
+  },
+  {
+   "id": "a5.take.syl6",
+   "t": 490.333,
+   "kind": "song",
+   "what": "Nora sings \"home\" (D4)",
+   "why": "sung inside nora28_final (placed on the take block; see songs[].fit)",
+   "placed": "in_take"
+  },
+  {
+   "id": "a5.take.homeEnd",
+   "t": 492.833,
+   "kind": "song",
+   "what": "\"home\" ends (2.5 s on D4)",
+   "why": "sung inside nora28_final (placed on the take block; see songs[].fit)",
+   "placed": "in_take"
+  },
+  {
+   "id": "a5.phone.stop",
+   "t": 493,
+   "kind": "foley",
+   "what": "her thumb stops the recording (a soft tap)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_1",
+     "file": "ep02/audio/sfx/phone_tap_1.flac",
+     "at": 493,
+     "start": 492.998,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -25.0,
+     "peak_capped": false,
+     "pan": 0.0,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.phone.send",
+   "t": 493.583,
+   "kind": "foley",
+   "what": "her thumb presses SEND (a soft tap)",
+   "why": "a thumb tap on the phone (made)",
+   "sounds": [
+    {
+     "sound": "phone_tap_2",
+     "file": "ep02/audio/sfx/phone_tap_2.flac",
+     "at": 493.583,
+     "start": 493.581,
+     "align": "onset",
+     "class": "small",
+     "rel_db": -14.0,
+     "on_word": false,
+     "gain_db": -24.4,
+     "peak_capped": false,
+     "pan": 0.01,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.fan.tick.11916",
+   "t": 496.5,
+   "kind": "foley",
+   "what": "the fan ticks (the hold on the untaken ticket)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 496.5,
+     "start": 496.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.fan.tick.11934",
+   "t": 497.25,
+   "kind": "foley",
+   "what": "the fan ticks (the hold on the untaken ticket)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 497.25,
+     "start": 497.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.fan.tick.11952",
+   "t": 498,
+   "kind": "foley",
+   "what": "the fan ticks (the hold on the untaken ticket)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 498,
+     "start": 497.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.fan.tick.11970",
+   "t": 498.75,
+   "kind": "foley",
+   "what": "the fan ticks (the hold on the untaken ticket)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 498.75,
+     "start": 498.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.fan.tick.11988",
+   "t": 499.5,
+   "kind": "foley",
+   "what": "the fan ticks (the hold on the untaken ticket)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 499.5,
+     "start": 499.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a5.fan.tick.12006",
+   "t": 500.25,
+   "kind": "foley",
+   "what": "the fan ticks (the hold on the untaken ticket)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 500.25,
+     "start": 500.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.193,
+     "governor_db": 0.0
+    }
+   ]
+  }
+ ],
+ "skipped": [],
+ "ignored_by_brief": {
+  "cut": [
+   "a1.cut.1A",
+   "a1.cut.1B",
+   "a1.cut.1C",
+   "a1.cut.1D",
+   "a1.cut.2A",
+   "a1.cut.2B",
+   "a1.cut.2C",
+   "a1.cut.3A",
+   "a1.cut.3B",
+   "a1.cut.4A",
+   "a1.cut.4B",
+   "a1.cut.4C",
+   "a1.cut.5A",
+   "a1.cut.5B",
+   "a1.cut.6A",
+   "a1.cut.7A",
+   "a1.cut.7B",
+   "a1.cut.7C",
+   "a2.cut.2A",
+   "a2.cut.2C",
+   "a2.cut.2D",
+   "a2.cut.2E",
+   "a2.cut.2F",
+   "a2.cut.2G",
+   "a2.cut.2H",
+   "a2.cut.2I",
+   "a2.cut.2J",
+   "a2.cut.2K",
+   "a2.cut.2L",
+   "a2.cut.2M",
+   "a3.cut.3A",
+   "a3.cut.3B",
+   "a3.cut.3C",
+   "a3.cut.3D",
+   "a3.cut.3E",
+   "a3.cut.3F",
+   "a3.cut.3G",
+   "a3.cut.3H",
+   "a3.cut.3I",
+   "a3.cut.3J",
+   "a3.cut.3K",
+   "a3.cut.3L",
+   "a3.cut.3M",
+   "a4.cut.4A",
+   "a4.cut.4B",
+   "a4.cut.4C",
+   "a4.cut.4D",
+   "a4.cut.4E",
+   "a4.cut.4F",
+   "a4.cut.4G",
+   "a4.cut.4H",
+   "a4.cut.4I",
+   "a4.cut.4J",
+   "a4.cut.4K",
+   "a4.cut.4L",
+   "a4.cut.4M",
+   "a4.cut.4N",
+   "a4.cut.4O",
+   "a4.cut.4P",
+   "a4.cut.4Q",
+   "a4.cut.4R",
+   "a4.cut.4S",
+   "a4.cut.4T",
+   "a4.cut.4U",
+   "a4.cut.4V",
+   "a4.cut.4W",
+   "a5.cut.5A",
+   "a5.cut.5B",
+   "a5.cut.5C",
+   "a5.cut.5D",
+   "a5.cut.5E",
+   "a5.cut.5F",
+   "a5.cut.5G",
+   "a5.cut.5H",
+   "a5.cut.5I",
+   "a5.cut.5J",
+   "a5.cut.5K",
+   "a5.cut.5L",
+   "a5.cut.5M",
+   "a5.cut.5N",
+   "a5.cut.5O",
+   "a5.cut.5P",
+   "a5.cut.5Q",
+   "a5.cut.5R",
+   "a5.cut.5S"
+  ],
+  "camera": [
+   "a1.cam.pull1",
+   "a1.cam.push5",
+   "a1.cam.paper",
+   "a1.cam.pull7",
+   "a2.cam.follow",
+   "a3.cam.push.button",
+   "a3.cam.push.hold",
+   "a4.cam.pullout",
+   "a5.cam.pullBack"
+  ],
+  "sync": [
+   "a1.laugh.1",
+   "a1.match.mouth",
+   "a1.laugh.2",
+   "a1.msg.thumb",
+   "a1.msg.pause",
+   "a1.nolaugh",
+   "a1.paper.bus",
+   "a1.paper.fan",
+   "a1.paper.flat",
+   "a1.match.gap",
+   "a2.book.stand",
+   "a2.studyA.card",
+   "a2.studyA.year",
+   "a2.studyA.name1",
+   "a2.studyA.name2",
+   "a2.studyA.name3",
+   "a2.studyA.people",
+   "a2.studyA.cards",
+   "a2.studyA.count",
+   "a2.studyA.portrait",
+   "a2.studyA.room1",
+   "a2.studyA.room2",
+   "a2.studyA.room3",
+   "a2.studyA.most",
+   "a2.studyA.link",
+   "a2.studyA.memory",
+   "a2.class.turn",
+   "a2.phone.deleted",
+   "a2.shoulders.drop",
+   "a2.desks.gone",
+   "a2.shoulders.settled",
+   "a2.feed.end",
+   "a2.ticket.held",
+   "a2.envelope.in",
+   "a3.notes.show",
+   "a3.notes.slot",
+   "a3.edge.negative",
+   "a3.edge.reinforcement",
+   "a3.motor.to.lab",
+   "a3.square.light",
+   "a3.square.shock",
+   "a3.button.in",
+   "a3.finger.in",
+   "a3.noshock",
+   "a3.screens.same",
+   "a3.card.B",
+   "a3.card.name1",
+   "a3.card.name2",
+   "a3.card.name3",
+   "a3.card.name4",
+   "a3.card.name5",
+   "a3.card.year",
+   "a3.squares",
+   "a3.learn",
+   "a3.follow",
+   "a3.rows",
+   "a3.stop",
+   "a3.rowbutton",
+   "a3.trial1",
+   "a3.nobutton",
+   "a3.trial2",
+   "a3.trial3",
+   "a3.button.removed",
+   "a3.test",
+   "a3.bubble.top",
+   "a3.bubble.lower",
+   "a3.fold",
+   "a4.fold.land",
+   "a4.family.sing",
+   "a4.smile",
+   "a4.pulse.1",
+   "a4.pulse.2",
+   "a4.pulse.3",
+   "a4.pulse.4",
+   "a4.pulse.5",
+   "a4.pulse.6",
+   "a4.bar.excited",
+   "a4.bar.none",
+   "a4.bar.anxious",
+   "a4.finding",
+   "a4.thumb.message",
+   "a5.nora10.roll",
+   "a5.nora10.eye",
+   "a5.msg.plays",
+   "a5.msg.transcript",
+   "a5.msg.end",
+   "a5.baby.fingers",
+   "a5.hand.slip",
+   "a5.hand.off",
+   "a5.hand.steady",
+   "a5.nora.shake",
+   "a5.phone.sent",
+   "a5.machine.nod",
+   "a5.wordmark"
+  ]
+ },
+ "made_sounds": {
+  "motor": {
+   "file": "audio/sfx/motor.flac",
+   "why": "the Relief Machine's motor (numpy): a low 100 Hz hum and its harmonics, the gear's slow tooth beat, a faint whine",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": true,
+   "dur_s": 12.0,
+   "peak_s": 8.513
+  },
+  "lab_tone": {
+   "file": "audio/sfx/lab_tone.flac",
+   "why": "the quiet lab tone (numpy): A4 and a half-hertz-detuned A4, a slow beat",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": true,
+   "dur_s": 10.0,
+   "peak_s": 9.997
+  },
+  "fan": {
+   "file": "audio/sfx/fan.flac",
+   "why": "the bedroom's desk fan (earshot from words)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": true,
+   "dur_s": 8.106,
+   "peak_s": 4.647
+  },
+  "bus_pass": {
+   "file": "audio/sfx/bus_pass.flac",
+   "why": "a bus passing outside the closed window (numpy): engine, rumble and tyres swelling and falling, doppler, through glass",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 4.594,
+   "peak_s": 2.358
+  },
+  "ticket_print": {
+   "file": "audio/sfx/ticket_print.flac",
+   "why": "the machine's ticket printer (earshot fax/machine, first 1.6 s); each cue cuts it to its drawings",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 1.583,
+   "peak_s": 0.306
+  },
+  "baby_cry": {
+   "file": "audio/sfx/baby_cry.flac",
+   "why": "a newborn cries (earshot baby/cry)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 2.516,
+   "peak_s": 0.619
+  },
+  "class_laugh": {
+   "file": "audio/sfx/class_laugh.flac",
+   "why": "the class laughs, once (earshot laugh/crowd); the one recording, used twice",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 3.09,
+   "peak_s": 0.711
+  },
+  "phone_tap_1": {
+   "file": "audio/sfx/phone_tap_1.flac",
+   "why": "a thumb on a phone screen (earshot tap/finger)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 0.12,
+   "peak_s": 0.001
+  },
+  "phone_tap_2": {
+   "file": "audio/sfx/phone_tap_2.flac",
+   "why": "the second tap, another take (earshot tap/finger)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 0.12,
+   "peak_s": 0.008
+  },
+  "breath": {
+   "file": "audio/sfx/breath.flac",
+   "why": "a small close breath (earshot gasp/breath)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 0.782,
+   "peak_s": 0.311
+  },
+  "ratchet": {
+   "file": "audio/sfx/ratchet.flac",
+   "why": "the mainspring winding (numpy): a click train that speeds up and rises",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 1.72,
+   "peak_s": 1.511
+  },
+  "seal_stamp": {
+   "file": "audio/sfx/seal_stamp.flac",
+   "why": "the seal die (earshot stamp/press with Ep01's brass hook click on its peak)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 0.411,
+   "peak_s": 0.007
+  },
+  "rec_beep": {
+   "file": "audio/sfx/rec_beep.flac",
+   "why": "a soft record beep (numpy, C6, 140 ms)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 0.14,
+   "peak_s": 0.061
+  },
+  "tone_D4": {
+   "file": "audio/sfx/tone_D4.flac",
+   "why": "a plain soft piano-like tone, D4 (numpy, eight partials)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 1.6,
+   "peak_s": 0.009
+  },
+  "tone_E4": {
+   "file": "audio/sfx/tone_E4.flac",
+   "why": "a plain soft piano-like tone, E4 (numpy, eight partials)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 1.6,
+   "peak_s": 0.01
+  },
+  "tone_G4": {
+   "file": "audio/sfx/tone_G4.flac",
+   "why": "a plain soft piano-like tone, G4 (numpy, eight partials)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 1.6,
+   "peak_s": 0.009
+  },
+  "tone_A4": {
+   "file": "audio/sfx/tone_A4.flac",
+   "why": "a plain soft piano-like tone, A4 (numpy, eight partials)",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 1.6,
+   "peak_s": 0.009
+  }
+ }
+}

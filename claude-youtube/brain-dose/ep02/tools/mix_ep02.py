@@ -498,7 +498,7 @@ def main():
             y, sr = sf.read(A('audio', 'sung', 'picks', S['pick'] + '.wav'), always_2d=True); y = y.mean(axis=1)
             on = syl_onsets(y, [SONG_NOTE[k] for k in S['syl']])
             pairs = [(tg, o) for tg, o in zip(S['targets'], on) if o is not None]
-            off = float(np.median([tg - o for tg, o in pairs])) if pairs else S['targets'][0] - attack(y)
+            d_ = [tg - o for tg, o in pairs]; off = float((min(d_) + max(d_)) / 2) if pairs else S['targets'][0] - attack(y)   # minimax: the worst syllable as close as it can be
             fit = [{'syl': SONG_SYLL[k], 'target': round(tg, 3), 'sung': round(o + off, 3) if o is not None else None,
                     'err_ms': round((o + off - tg) * 1000) if o is not None else None} for k, tg, o in zip(S['syl'], S['targets'], on)]
             if S['phone']: y = phone(y)

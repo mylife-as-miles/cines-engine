@@ -1062,13 +1062,14 @@ AUD_WEAK_DB = 25.0                # a frame this far under the word's own peak n
 AUD_WEAK_ON, AUD_WEAK_OFF = 0.030, 0.060   # word as aligned) is weak: at most this much of it, running, before an
 #                                   onset (unless it is frication) or after an end (a decay's last, not a breath)
 AUD_REACH = 0.30                  # an onset is looked for at most this far before t0, an end this far after t1
-STOP_START = re.compile(r"^(?:(?!th|ph|kn)[ptkbdg]|c(?![eihy])|qu)")   # spellings that start with a stop ("the", "phone", "know" do not)
+STOP_START = re.compile(r"^(?:(?!th|ph|kn)[ptkbdgj]|ch|c(?![eihy])|qu)")   # a first stop or affricate ("the", "phone", "know" are not)
 FRIC_START = re.compile(r"^(?:s|z|f|ph|th|sh|ch|c[eiy]|v|x|j|g[eiy])")     # spellings that start with frication
 FRIC_END = re.compile(r"(?:s|z|x|ce|se|ze|sh|ch|f|ph|th|ve|ge)$")          # ... and that end with it
 AUD_BURST_BEFORE = 0.060   # a word that starts with a stop: 'on' goes back to its burst, up to 60 ms before t0 ...
 AUD_VOT = 0.100            # ... or, spelt with a voiceless one (p, t, k), to an abrupt rise up to 100 ms before its voice
-VOICELESS_START = re.compile(r"^(?:(?!th|ph|kn)[ptk]|c(?![eihy])|qu)")
-AUD_BURST_DB, AUD_BURST_RISE = 10.0, 0.015   # a release: 15 dB over the closure, rising its last 10 dB within 15 ms
+VOICELESS_START = re.compile(r"^(?:(?!th|ph|kn)[ptk]|ch|c(?![eihy])|qu)")
+AUD_BURST_GAP = 0.050      # a further burst within 50 ms of a release's end is part of it
+AUD_BURST_DB, AUD_BURST_RISE = 10.0, 0.015   # a burst: a rise of 10 dB in one 5 ms step (15 over a closure), its peak within 15 ms
 AUD_RISE_DB, AUD_RISE_FOR = 6.0, 0.015   # a walk stops at a dip once the level rises 6 dB over it for 15 ms (a breath, a click)
 AUD_FLOOR_DB = 12.0               # ... and at least 12 dB over the band's own floor (its 5th percentile): the high band's
 #                                   loud level is low, and 45 dB under it is the band's noise
@@ -1104,9 +1105,8 @@ def audible(y, words, recs):
     (AUD_FRIC_DB), for a word spelt with a first fricative, no further than AUD_REACH or the middle of the previous word,
     split at its middle when the previous word ends in one (FRIC_END); a word's off is never after the next word's on.
     'off': from t1 on over sound (quiet under AUD_BRIDGE_OFF bridged), at most AUD_WEAK_OFF of weak frames running;
-    after a word spelt with a final stop (STOP_END), over the closure (up to AUD_CLOSURE) to a release (the loudest frame
-    within AUD_CLOSURE + 40 ms, AUD_BURST_DB + 5 over the closure, rising AUD_BURST_DB in one 5 ms step within
-    AUD_BURST_RISE of its peak),
+    after a word spelt with a final stop (STOP_END), over the closure (up to AUD_CLOSURE) to a release (the first rise of
+    AUD_BURST_DB in one 5 ms step within AUD_CLOSURE + 40 ms, AUD_BURST_DB + 5 over the closure; its peak within AUD_BURST_RISE; further bursts within AUD_BURST_GAP),
     to where it falls AUD_RELEASE_DB under its peak (AUD_RELEASE at most); back to the last sound if t1 is in quiet; never past the next
     word's 'on' nor AUD_REACH after t1. A band's threshold is never less than AUD_FLOOR_DB over its own floor."""
     from scipy.signal import medfilt
@@ -1164,7 +1164,7 @@ def audible(y, words, recs):
                 while k < min(fr(w['t1']), n - 1) and not (snd[k] or fric[k]): k += 1
             wn = re.sub(r"[^a-z]", '', w['w'].lower())
             if STOP_START.match(wn):                          # its own burst may stand apart from the vowel
-                lo2 = max(lo, fr(w['t0'] - AUD_BURST_BEFORE)); g = k - 1; q = 0
+                lo2 = max(lo, fr(w['t0'] - AUD_BURST_BEFORE)); g = k - 1; q = 0; kv = min(k, k0)
                 while g >= lo2:
                     if raw[g]: k = g; q = 0
                     else:
@@ -1172,7 +1172,7 @@ def audible(y, words, recs):
                         if q * hop >= AUD_BRIDGE_OFF: break
                     g -= 1
                 reach = AUD_VOT if VOICELESS_START.match(wn) else AUD_BURST_BEFORE   # p t k: burst, then aspiration, then voice
-                lo3 = max(lo, 1, min(k, k0) - int(round(reach / hop)))
+                lo3 = max(lo, 1, kv - int(round(reach / hop)))
                 jump = [f for f in range(lo3, k) if raw[f] and B[f] - B[f - 1] >= AUD_BURST_DB]
                 if jump: k = jump[0]
             ons.append(k)
@@ -1205,17 +1205,18 @@ def audible(y, words, recs):
             end = k
             if STOP_END.search(re.sub(r"[^a-z]", '', w['w'].lower())):   # the closure, then the release
                 a, b = end + 2, min(hi, end + int(round((AUD_CLOSURE + 0.04) / hop)))
-                if b > a:
-                    pk_ = a + int(np.argmax(B[a:b + 1])); dip = float(np.min(B[end + 1:pk_]))
-                    r = pk_
-                    while r - 1 > end and B[r - 1] > B[pk_] - AUD_BURST_DB and (pk_ - r) * hop < AUD_BURST_RISE: r -= 1
-                    burst = (raw[pk_] and B[pk_] - dip >= AUD_BURST_DB + 5     # a closure, then an abrupt rise:
-                             and B[r] - B[r - 1] >= AUD_BURST_DB)              # 10 dB in one 5 ms step, within 15 ms of the peak
-                    if burst:
-                        top = min(hi, pk_ + int(round(AUD_RELEASE / hop))); e2 = pk_   # down to 20 dB under the burst
-                        while e2 + 1 <= top and raw[e2 + 1] and B[e2 + 1] > B[pk_] - AUD_RELEASE_DB: e2 += 1
-                        if e2 < top:                          # it fell away: a release (a breath does not)
-                            end = e2
+                steps = [f for f in range(a, b + 1)                 # a closure, then an abrupt rise: 10 dB in one 5 ms step,
+                         if raw[f] and B[f] - B[f - 1] >= AUD_BURST_DB and B[f] - np.min(B[end + 1:f]) >= AUD_BURST_DB + 5]   # 15 over the closure
+                rel_end = None
+                while steps:                                  # a release may come in more than one burst (k, g often do)
+                    g = steps[0]; pk_ = g + int(np.argmax(B[g:g + int(round(AUD_BURST_RISE / hop)) + 1]))
+                    rtop = pk_ + int(round(AUD_RELEASE / hop)); top = min(hi, rtop); e2 = pk_   # down to 20 dB under the burst
+                    while e2 + 1 <= top and raw[e2 + 1] and B[e2 + 1] > B[pk_] - AUD_RELEASE_DB: e2 += 1
+                    if e2 >= rtop: break                      # it did not fall away: a breath, not a release
+                    rel_end = e2                              # it fell away, or the next word took over: a release
+                    nb = min(b, hi, e2 + int(round(AUD_BURST_GAP / hop)))
+                    steps = [f for f in range(e2 + 1, nb + 1) if raw[f] and B[f] - B[f - 1] >= AUD_BURST_DB]
+                if rel_end is not None: end = rel_end
             on_t, off_t = tm(ons[j]) - hop / 2, tm(max(end, ons[j])) + hop / 2
             if nx is not None:
                 off_t = min(off_t, tm(ons[nx]) - hop / 2)     # inside a phrase a word's sound ends where the next one's begins
@@ -1243,9 +1244,9 @@ AUDIBLE_HOW = {
                           f"{AUD_LOW / 1000:.0f} kHz, no further than {AUD_REACH:.2f} s nor the middle of the previous word; when the previous word is spelt with a last fricative "
                           f"(\"Let's see\") the frication is shared and split at its middle; otherwise on is t0",
     'off_rule': f"from t1 on over sound (quiet under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged; at most {AUD_WEAK_OFF * 1000:.0f} ms of weak frames "
-                f"running; stopping at a dip once the level rises {AUD_RISE_DB:.0f} dB over it for {AUD_RISE_FOR * 1000:.0f} ms); after a word spelt with a final stop, over the closure (up to {AUD_CLOSURE:.2f} s) to a release (the loudest frame "
-                f"within {AUD_CLOSURE + 0.04:.2f} s, {AUD_BURST_DB + 5:.0f} dB over the closure, rising {AUD_BURST_DB:.0f} dB in one 5 ms step within "
-                f"{AUD_BURST_RISE * 1000:.0f} ms of its peak), to where it falls "
+                f"running; stopping at a dip once the level rises {AUD_RISE_DB:.0f} dB over it for {AUD_RISE_FOR * 1000:.0f} ms); after a word spelt with a final stop, over the closure (up to {AUD_CLOSURE:.2f} s) to a release (the first rise "
+                f"of {AUD_BURST_DB:.0f} dB in one 5 ms step within {AUD_CLOSURE + 0.04:.2f} s, {AUD_BURST_DB + 5:.0f} dB over the closure; its peak within "
+                f"{AUD_BURST_RISE * 1000:.0f} ms; a further burst within {AUD_BURST_GAP * 1000:.0f} ms of its end is part of it), to where it falls "
                 f"{AUD_RELEASE_DB:.0f} dB under its peak within {AUD_RELEASE:.2f} s (sound that does not fall so is a breath, not a release); back to the last sound if t1 is in quiet; never past "
                 f"the next word's on (inside a phrase a word's off is the next word's on), nor {AUD_REACH:.2f} s after t1",
     'unspoken': "a word marked spoken: false has on = off = t0",
@@ -1332,7 +1333,8 @@ def soften_clicks(y, words, recs):
                      'spare_ms': [round((c0 - CLICK_FADE - a) * 1000), round((b - c1 - CLICK_FADE) * 1000)]}
                 if c1 - c0 - 2 * CLICK_PAD > CLICK_MAX:
                     e['why'] = f'longer than {CLICK_MAX * 1000:.0f} ms: not a click'; refused.append(e); continue
-                rel = prev_w and STOP_END.search(re.sub(r"[^a-z]", '', prev_w['w'].lower())) and c0 - a < AUD_CLOSURE + 0.04
+                stop = prev_w and STOP_END.search(re.sub(r"[^a-z]", '', prev_w['w'].lower()))
+                rel = stop and (c0 - a < AUD_BURST_GAP or (c0 - a < AUD_CLOSURE + 0.04 and prev_w['off'] - prev_w['t1'] < 0.020))
                 bur = w and VOICELESS_START.match(re.sub(r"[^a-z]", '', w['w'].lower())) and b - c1 < AUD_VOT
                 if rel or bur:
                     e['why'] = (f"may be the release of '{e['after']}' ({e['spare_ms'][0]} ms after its off)" if rel
@@ -1350,8 +1352,9 @@ def soften_clicks(y, words, recs):
               f"(gaps up to 3 ms joined) of frames {CLICK_DB:.0f} dB over the median of the 61 ms around them in either band and at least "
               f"{CLICK_ABS:.0f} dBFS, no longer than {CLICK_MAX * 1000:.0f} ms, inside a pause (a word's off to the next word's on, holds, head and "
               f"tail); softened {CLICK_CUT_DB:.0f} dB over the run +- {CLICK_PAD * 1000:.0f} ms with {CLICK_FADE * 1000:.0f} ms raised-cosine ramps outside it, "
-              f"only where all of that lies {CLICK_SPARE * 1000:.0f} ms or more from both words, and not within {(AUD_CLOSURE + 0.04) * 1000:.0f} ms after "
-              f"a word spelt with a last stop (its release) nor {AUD_VOT * 1000:.0f} ms before one spelt with a first p, t or k (its burst); times in track seconds")
+              f"only where all of that lies {CLICK_SPARE * 1000:.0f} ms or more from both words, and not within {AUD_BURST_GAP * 1000:.0f} ms after "
+              f"a word spelt with a last stop (a further burst of its release), nor {(AUD_CLOSURE + 0.04) * 1000:.0f} ms after one whose off is not 20 ms or "
+              f"more past its t1 (its release, not found), nor {AUD_VOT * 1000:.0f} ms before one spelt with a first p, t or k (its burst); times in track seconds")
     return {'method': method, 'done': done, 'refused': refused}
 
 
