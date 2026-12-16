@@ -27,17 +27,17 @@
   big(1, 0, 'print .5', { print: 0.5 }, ['slot', 'ticket']);
   big(2, 0, 'print 1 · take u .6', { print: 1, arm: 'take', u: 0.6 }, ['tip', 'slot']);
   big(3, 0, 'take u 1 (grip closes)', { print: 1, arm: 'take', u: 1 });
-  big(4, 0, 'offer u .35 from take', { arm: 'offer', from: 'take', u: 0.35, print: 1 }, ['tip', 'ticket']);
-  big(5, 0, 'offer u .7 from take', { arm: 'offer', from: 'take', u: 0.7, print: 1 }, ['tip', 'ticket']);
-  big(6, 0, 'offer u 1 (default point)', { arm: 'offer', from: 'take', u: 1 }, ['tip', 'ticketFree']);
-  big(7, 0, 'offer to: a high point', { arm: 'offer', to: { x: 470, y: 120 } }, ['tip', 'ticketFree']);
-  big(8, 0, 'offer to: a low point', { arm: 'offer', to: { x: 480, y: 330 } }, ['tip', 'ticketFree']);
+  big(4, 0, 'offer u .35 from take', { x: 140, arm: 'offer', from: 'take', u: 0.35, print: 1 }, ['tip', 'ticket']);
+  big(5, 0, 'offer u .7 from take', { x: 140, arm: 'offer', from: 'take', u: 0.7, print: 1 }, ['tip', 'ticket']);
+  big(6, 0, 'offer u 1 (default point)', { x: 140, arm: 'offer', from: 'take', u: 1 }, ['tip', 'ticketFree']);
+  big(7, 0, 'offer to: a high point', { x: 140, arm: 'offer', to: { x: 400, y: 110 } }, ['tip', 'ticketFree']);
+  big(8, 0, 'offer to: a low point', { x: 140, arm: 'offer', to: { x: 410, y: 340 } }, ['tip', 'ticketFree']);
   // row 1
-  big(0, 1, 'wait (t 0)', { arm: 'wait', t: 0 });
-  big(1, 1, 'wait (t 2/12: the small nod)', { arm: 'wait', t: 2 / 12 });
+  big(0, 1, 'wait (t 0)', { x: 140, arm: 'wait', t: 0 });
+  big(1, 1, 'wait (t 2/12: the small nod)', { x: 140, arm: 'wait', t: 2 / 12 });
   big(2, 1, 'tuck u .5 from offer', { arm: 'tuck', from: 'offer', u: 0.5, to: { x: 330, y: 500 } });
   big(3, 1, 'tuck u 1 (to: under the counter)', { arm: 'tuck', to: { x: 330, y: 500 } });
-  big(4, 1, 'rise u .5 from tuck', { arm: 'rise', from: 'tuck', u: 0.5 });
+  big(4, 1, 'rise u .5 from tuck', { x: 140, arm: 'rise', from: 'tuck', u: 0.5 });
   big(5, 1, 'rise u 1', { arm: 'rise' });
   big(6, 1, 'turn 1 · offerUs u .5', { turn: 1, arm: 'offerUs', from: 'rise', u: 0.5, x: 270 }, ['tip', 'ticket']);
   big(7, 1, 'turn 1 · offerUs', { turn: 1, arm: 'offerUs', x: 270 }, ['tip', 'ticket']);

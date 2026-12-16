@@ -683,16 +683,18 @@
   // ================================================================== STUDY A (Hackmann, Clark & McManus 2000; row 9)
   // An interview study of 22 patients. It shows a link, not a cause: the tie to a memory is a plain line with two
   // ends, never an arrow, and `most` stays a word (no share of the cards is ever marked).
-  const A_HAIR = ['none', 'crop', 'bob', 'bun', 'long', 'part', 'curls', 'tail', 'fringe', 'tuft', 'sides'];
-  // who the i-th of the 22 is: no two share hair, tone and build
+  // who each of the 22 is: [hair, tone (0 ink, 1 soft), glasses]. No two share hair and tone, and the second row is
+  // not the first row again; height, build, head and collar come from a seeded hash of the index
+  const A_WHO = [['bob', 0, 0], ['curls', 1, 0], ['sides', 0, 0], ['bun', 1, 0], ['tail', 0, 0], ['none', 0, 0], ['long', 0, 1], ['fringe', 1, 0], ['crop', 0, 1], ['part', 1, 0], ['tuft', 0, 0],
+    ['part', 0, 0], ['none', 0, 1], ['crop', 1, 0], ['long', 1, 0], ['tuft', 0, 1], ['bob', 1, 0], ['sides', 1, 1], ['bun', 0, 0], ['curls', 0, 0], ['fringe', 0, 0], ['tail', 1, 0]];
   function whoOf(i) {
-    const r = n => hash(i * 13 + 5, n * 7 + 1), second = i >= 11;
-    return { hair: A_HAIR[(i * 4 + 2) % 11], tone: (i + (second ? 1 : 0)) % 2, tall: 0.9 + 0.14 * r(1), build: 0.43 + 0.13 * r(2), head: 0.94 + 0.14 * r(3), wide: 0.9 + 0.12 * r(4),
-      round: 0.55 + 0.4 * r(5), glasses: r(6) > 0.74, collar: Math.floor(r(7) * 4), lean: (r(8) - 0.5) * 0.05 };
+    const r = n => hash(i * 13 + 5, n * 7 + 1), w = A_WHO[i];
+    return { hair: w[0], tone: w[1], glasses: !!w[2], tall: 0.84 + 0.16 * r(1), build: 0.42 + 0.1 * r(2), head: 0.96 + 0.12 * r(3), wide: 0.9 + 0.12 * r(4),
+      round: 0.55 + 0.4 * r(5), collar: Math.floor(r(7) * 4), lean: (r(8) - 0.5) * 0.034 };
   }
   // one of the 22: an individual outline (feet at x, y; h = the tallest of them). i 0-21 picks who; k = a pop
   function outline(g, x, y, h, i, o) {
-    o = o || {}; const who = whoOf(((i % 22) + 22) % 22), ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, k = o.k || 1, fill = o.fill || TOK.paper;
+    o = o || {}; const who = whoOf((((i | 0) % 22) + 22) % 22), ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, k = o.k || 1, fill = o.fill || TOK.paper;
     const hh = h * who.tall, hr = hh * 0.15 * who.head, bw = hh * who.build, top = -(hh - hr * 2 - hh * 0.03), cr = bw / 2 * who.round, hy = -hh + hr, hx = hr * who.wide;
     const tone = who.tone ? TOK.soft : ink, hair = who.hair;
     g.save(); g.translate(x, y); g.scale(k, k); g.rotate(who.lean); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = lw / k; g.strokeStyle = ink;
@@ -755,7 +757,7 @@
       g.strokeStyle = o.pencil || TOK.soft; g.lineWidth = 2.6; g.lineCap = 'round'; g.lineJoin = 'round';
       const cx = 4, cy = -50, rx = 60, ry = 74, oval = []; for (let a = -100; a <= 290; a += 30) oval.push([cx + rx * Math.cos(a * DEG), cy + ry * Math.sin(a * DEG)]);
       pencil(g, oval, 1, 2.2);
-      const hairPts = []; for (let i = 0; i <= 13; i++) { const hx = -52 + i * 8.6, u = clamp((hx - cx) / (rx + 2), -1, 1), yt = cy - (ry + 7) * Math.sqrt(1 - u * u); hairPts.push([hx, i % 2 ? yt + 24 + (i % 3) * 6 : yt]); }
+      const hairPts = []; for (let i = 0; i <= 13; i++) { const hx = -52 + i * 8.6, u = clamp((hx - cx) / (rx + 2), -1, 1), yt = cy - (ry + 7) * Math.sqrt(1 - u * u); hairPts.push([hx, i % 2 ? yt + 15 + (i % 3) * 5 : yt]); }
       pencil(g, hairPts, 2, 2.4);
       pencil(g, [[-58, -58], [-52, -112], [-6, -134], [48, -118], [66, -62]], 3, 2);
       pencil(g, [[-38, -64], [-24, -71], [-11, -76]], 4, 1.2); pencil(g, [[15, -76], [28, -71], [41, -64]], 5, 1.2);      // brows: the inner ends raised
@@ -765,7 +767,7 @@
       pencil(g, [[-20, 18], [-22, 40], [-28, 60]], 30, 1.4); pencil(g, [[27, 18], [29, 40], [35, 60]], 31, 1.4);
       pencil(g, [[-28, 60], [-82, 70], [-114, 102], [-122, 196]], 32, 2); pencil(g, [[35, 60], [86, 70], [118, 102], [126, 196]], 33, 2);   // shoulders, drawn up
       pencil(g, [[-28, 60], [3, 88], [35, 60]], 34, 1.4);
-      g.lineWidth = 2; for (let i = 0; i < 7; i++) pencil(g, [[76 + i * 8, -112 + i * 12], [96 + i * 8, -84 + i * 12]], 40 + i, 1.2);     // a shadow beside the head
+      g.lineWidth = 2; for (let i = 0; i < 5; i++) pencil(g, [[92 + i * 11, -112 + i * 5], [78 + i * 11, -80 + i * 5]], 40 + i, 1.2);     // a shadow beside the head
       for (let i = 0; i < 6; i++) pencil(g, [[-140 + i * 9, 150 - i * 3], [-128 + i * 9, 122 - i * 3]], 50 + i, 1.2);
       g.restore();
       return { rect: { x: -150, y: -190, w: 300, h: 380 }, centre: { x: 0, y: 0 }, left: { x: -150, y: 0 }, right: { x: 150 + deck * 7, y: 0 }, top: { x: 0, y: -190 }, bottom: { x: 0, y: 190 } };
@@ -840,8 +842,8 @@
     'portrait: one card (opts.pick, default the 6th) grows to the middle and is the pencilled self-portrait; the 22 draw down into a strip along the bottom (5 drawings).',
     'rooms[3]: a plain room cuts in behind the card and changes twice (moss hallway, plum table, night seats). The card does not change by one line: the same drawing over every room. HOLD on any of them.',
     'most: the room goes; the card moves left and a pile shows behind it; the word most lands beside it. link: a plain tie draws to the right (no arrowhead). memory: a dashed, older frame pops at its end.'];
-  const AL = { cols: 11, x0: 250, dx: 132, rows: [500, 810], h: 205, num: { x: 1740, y: 800, size: 136 }, strip: { x0: 520, dx: 40, y: 932, h: 78, num: { x: 1404, y: 930, size: 56 } },
-    room: { x: 330, y: 170, w: 1260, h: 650 }, card: { x: 960, y: 498 }, cardMost: { x: 800, y: 498 }, most: { x: 340, y: 545, size: 132 }, mem: { x: 1250, y: 338, w: 380, h: 320 }, small: 44 };
+  const AL = { cols: 11, x0: 228, dx: 136, rows: [520, 852], h: 232, num: { x: 1742, y: 842, size: 136 }, strip: { x0: 520, dx: 40, y: 932, h: 78, num: { x: 1404, y: 930, size: 56 } },
+    room: { x: 330, y: 170, w: 1260, h: 650 }, card: { x: 960, y: 496 }, cardMost: { x: 790, y: 496 }, cardS: 1.2, most: { x: 330, y: 545, size: 132 }, mem: { x: 1290, y: 320, w: 400, h: 352 }, small: 48 };
   function studyA(g, box, o) {
     o = o || {}; const c = cuesOf('studyA', o), t = o.t, bx = box || FRAME, ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, every = Math.max(1, o.every || 2), pick = o.pick == null ? 5 : o.pick;
     if (o.cues && o.cues.people != null && !('count' in o.cues)) c.count = c.people + 22 * every / 12;
@@ -878,14 +880,14 @@
         const from = gridAt(pick), fw = whoOf(pick), fc = { x: from.x, y: from.y - from.h * fw.tall * 0.47 }, u = ease(Math.min(1, (dP + 1) / 5));
         const mv = dM < 0 ? 0 : ease(Math.min(1, (dM + 1) / 4)), home = { x: lerp(AL.card.x, AL.cardMost.x, mv), y: lerp(AL.card.y, AL.cardMost.y, mv) };
         const deck = dM >= 2 ? Math.min(5, dM - 1) : 0;
-        A.card = selfPortrait(g, lerp(fc.x, home.x, u), lerp(fc.y, home.y, u), lerp(AL.small / 300, 1, u), { rot: lerp(0, -0.035, u), deck, ink, lw });
+        A.card = selfPortrait(g, lerp(fc.x, home.x, u), lerp(fc.y, home.y, u), lerp(AL.small / 300, AL.cardS, u), { rot: lerp(0, -0.035, u), deck, ink, lw });
       }
       // ---- most of those images were linked to memories: a word, a tie, a memory
       if (at(t, c.most)) {
         const k = pop(t, c.most + 2 / 12, [1.12, 0.97]);
         if (dM >= 2) { g.save(); scaleAbout(g, AL.most.x, AL.most.y - 40, k); A.most = type(g, TEXT.most, AL.most.x, AL.most.y, { role: 'value', size: AL.most.size, colour: ink, align: 'center' }); g.restore(); }
       }
-      if (at(t, c.link)) { const a = { x: AL.cardMost.x + 150 + 5 * 7 + 30, y: AL.cardMost.y }, b = { x: AL.mem.x - 26, y: AL.cardMost.y }; tie(g, a, b, prog(t, c.link, 3), { ink, lw }); A.tie = { a, b }; }
+      if (at(t, c.link)) { const a = { x: AL.cardMost.x + (150 + 5 * 7) * AL.cardS + 28, y: AL.cardMost.y }, b = { x: AL.mem.x - 26, y: AL.cardMost.y }; tie(g, a, b, prog(t, c.link, 3), { ink, lw }); A.tie = { a, b }; }
       if (at(t, c.memory)) A.memory = memoryFrame(g, AL.mem, { k: pop(t, c.memory, [1.08, 0.98]), lw });
       g.restore();
       if (o.source !== false && at(t, c.source)) {

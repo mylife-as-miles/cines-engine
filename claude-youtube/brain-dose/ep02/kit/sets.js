@@ -51,9 +51,11 @@
  *           pillowPhone {1456, 626, rot -0.3}; bedSeat {1686, 656, floor 862, facing -1} (the bed's edge, on the duvet,
  *           beside the pillow); bedTop line y 664 from x 1394; bedside {1271, 646, w 138} (the table top: the machine
  *           stands here, base centre; 411 px from the chair seat: she leans and reaches, its arm does the rest);
- *           window rect {262, 150, 396 x 416}; blind rect {282, 170, 356 x 344}; slats[12] {x, y 190, w 23.6, h 324, lit};
- *           slatGap rect {480.1, 190, 19 x 324} (the one wide gap, between slats 6 and 7; the bead chain is broken
- *           there); slatEnds {489.6, 514} (the gap at the slats' lower ends); slatPair rect {456.5, 418, 62.2 x 96};
+ *           window rect {262, 150, 396 x 416}; blind rect {282, 170, 356 x 344}; slats[9] {x, y 190, w 33.1, h 324, lit}
+ *           (vertical, hanging from the head rail: a row of them is a row of teeth); slatGap rect {470.6, 190, 19 x 324}
+ *           (the one wide gap, between slats 4 and 5; the other gaps are 5; the bead chain is broken there and slat 5
+ *           hangs askew); slatEnds {480.1, 514} (the gap at the slats' lower ends); slatPair rect {437.4, 418, 81.2 x 96}
+ *           (the two slat ends and the gap: slat 33, gap 19, slat 29);
  *           underBed rect {1410, 742, 236 x 94}; fan {1704, 312, r 50}; shelf {1500, 396, w 290};
  *           empty rect {40, 822, 790 x 138} (the floor behind her); deskSlots[9] and desks[] (those standing now):
  *           {i, row, lane, x, y, s, fs, u, vis, boy, seat {x, y, floor, facing}, top {x, y, w}, topFront, back, under}.
@@ -62,8 +64,8 @@
  *   marks   nora = chair; bed = bedSeat; up {980, 930} (standing by the chair); byBed {1580, 880, facing -1};
  *           room {520, 930} (the empty floor); row26 {1380, 930, facing -1}.
  *   cams    wide {960, 540, 1}; behind {700, 640, 1.5} (her and the floor behind her: row 3); nora {1010, 640, 1.7}
- *           (medium: chair, stand, bedside table, pillow); close {1010, 570, 3}; class {520, 640, 1.45}; slats {489, 440, 5};
- *           gap {489, 478, 12} (match with the tooth gap: two slat ends and the dark between); bed {1560, 610, 1.9}
+ *           (medium: chair, stand, bedside table, pillow); close {1010, 570, 3}; class {520, 640, 1.45}; slats {480, 440, 5};
+ *           gap {480, 484, 10} (match with the tooth gap: two slat ends and the dark between); bed {1560, 610, 1.9}
  *           (the final take); bedside {1300, 600, 3.2}; fan {1704, 330, 4}; row26 {1180, 620, 1.3}.
  *
  * ---------------------------------------------------------------------------------------------- classroom (moss, ink line)
@@ -359,7 +361,7 @@
     retract: { x: 1990, y: 836, s: 0.4, hideX: 1830 },
     cams: {
       wide: { px: 960, py: 540, z: 1 }, behind: { px: 700, py: 640, z: 1.5 }, nora: { px: 1010, py: 640, z: 1.7 }, close: { px: 1010, py: 570, z: 3 },
-      class: { px: 520, py: 640, z: 1.45 }, slats: { px: BR_GAP.cx, py: 440, z: 5 }, gap: { px: BR_GAP.cx, py: 478, z: 12 },
+      class: { px: 520, py: 640, z: 1.45 }, slats: { px: BR_GAP.cx, py: 440, z: 5 }, gap: { px: BR_GAP.cx, py: 484, z: 10 },
       bed: { px: 1560, py: 610, z: 1.9 }, bedside: { px: 1300, py: 600, z: 3.2 }, fan: { px: 1704, py: 330, z: 4 }, row26: ROW26.cam,
     },
   });

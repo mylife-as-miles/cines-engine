@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 machine kit: paper</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../../src/ep02_common.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../machine.js"></script>
+<script src="sheet.js"></script>
+<script>
+(async () => {
+  await SH.ready();
+  SH.start(2560, 1440, 'Paper waveform · tape · six notes', 'POPW.ep02.wavePaper(g, x, y, s, {w, scroll, bus, fan, drawn, rot, t}) · origin = left end, centre line · tape(g, {path, u}) · sixNotes(g, x, y, s, {u, stamp, seal})');
+  SH.head('WAVE PAPER · the whole strip · s 1.3 · green = flat (where the laugh should be), a/b its ends', 40, 176);
+  SH.cell(40, 190, 2480, 240, 1, T.night, 'bus .15 · fan 0', (g, W, H) => { const a = K.wavePaper(g, 5, H / 2, 1.3, { bus: 0.15 }); g.strokeStyle = T.moss; g.lineWidth = 3; g.strokeRect(a.flat.x - a.flat.w / 2, a.flat.y - a.flat.h / 2, a.flat.w, a.flat.h); SH.dot(g, a.flat.a, T.moss); SH.dot(g, a.flat.b, T.moss); SH.dot(g, a.peak); });
+  SH.cell(40, 470, 2480, 240, 1, T.night, 'bus .62 · fan 1 (t .25) · drawn .9', (g, W, H) => { const a = K.wavePaper(g, 5, H / 2, 1.3, { bus: 0.62, fan: 1, t: 0.25, drawn: 0.9 }); SH.dot(g, a.fan); SH.dot(g, a.pen); });
+  SH.head('TRACKED · s 4 · scroll', 40, 766);
+  SH.cell(40, 780, 1920, 1080, 0.33, T.night, 'scroll 330, bus .5 (a 1920 frame at .33)', (g, W, H) => K.wavePaper(g, 0, 560, 4, { scroll: 330, w: 480, bus: 0.5 }));
+  SH.cell(690, 780, 1920, 1080, 0.33, T.night, 'scroll 780, fan .5', (g, W, H) => K.wavePaper(g, 0, 560, 4, { scroll: 780, w: 480, fan: 0.5, bus: 1 }));
+  SH.cell(1340, 780, 1920, 1080, 0.33, T.night, 'scroll 780, fan 1 (t .5)', (g, W, H) => K.wavePaper(g, 0, 560, 4, { scroll: 780, w: 480, fan: 1, t: 0.5 }));
+  SH.cell(1990, 780, 1060, 1080, 0.33, T.forest, 'rot 90: down into the machine (feed .2)', (g, W, H) => { const a = K.machine(g, 500, 980, 6, { feed: 0.2, gear: 2 }); });
+  SH.cell(2350, 780, 340, 714, 0.5, T.forest, 'vertical strip, rot π/2', (g, W, H) => K.wavePaper(g, W / 2, 10, 0.92, { rot: Math.PI / 2, w: 760, scroll: 300 }));
+  SH.head('TAPE · SIX NOTES', 40, 1166);
+  const path = [[150, 150], [330, 190], [470, 110], [640, 150], [820, 230], [990, 140], [1160, 170]];
+  SH.cell(40, 1180, 1240, 320, 0.5, T.cream, 'tape u .45', (g, W, H) => { const a = K.tape(g, { path, u: 0.45 }); SH.dot(g, a.head); });
+  SH.cell(670, 1180, 1240, 320, 0.5, T.forest, 'tape u 1 (the reel nearly empty) · on forest', (g, W, H) => K.tape(g, { path, u: 1 }));
+  const sn = (i, lab, o) => SH.cell(1300 + i * 306, 1180, 596, 400, 0.5, T.forest, lab, (g, W, H) => { const a = K.sixNotes(g, 44, 330, 0.7, o); return a; });
+  sn(0, 'bare (u -1)', {}); sn(1, 'u 2.4', { u: 2.4 }); sn(2, 'u 5 · stamp .6', { u: 5, stamp: 0.6 }); sn(3, 'stamp 1 · seal 1 (cut on "me")', { u: 5, stamp: 0.25, seal: 1 });
+  window.FRAME_READY = true;
+})();
+</script>
+</body></html>
