@@ -1,6 +1,141 @@
 /*!
- * research.js: Episode 02's research boards (studies A, B, D on cream, in BDR's look) and its props. Owner: Research and props.
- * HEADER PLACEHOLDER (the API is written last).
+ * kit/research.js: Episode 02's three studies on cream (BDR's research look) and the props. Owner: Research and props.
+ * Load after pop_world.js, pop_people.js, brain-dose/kit/bd_research.js and kit/ep02_kit.js; await BDR.fonts() before
+ * drawing type. Everything is added through POPW.ep02.add (K = POPW.ep02 below); nothing in POPW or BDR is changed.
+ * Sheets (each cell 480 px wide; page.html?cell=N draws one cell at 1920 x 1080): kit/sheets/research/study_d.html,
+ * study_b1.html, study_b2.html, study_a.html, props.html (props.html?all=1 also loads the other kit files).
+ *
+ * CONVENTIONS
+ *   Builders  K.name(g, box, opts) -> anchors in page px. box = {x, y, w, h}, null = the 1920 x 1080 frame; a board is
+ *             designed at 1920 x 1080 and scaled into its box (a box under 1625 px wide puts the source card under 22 px).
+ *             opts.t = seconds since the board began; t omitted = the finished build, without drift.
+ *             opts.cues = {step: seconds} over K.name.CUES (the defaults below; K.name.BUILD says the order in words).
+ *             A cue set to null switches its step off. Drawings are on 2s: a step shows from floor(t * 12); things pop
+ *             over 2 drawings. Nothing reads a clock or a random number: the same t draws the same frame.
+ *   Drift     a board never sits frozen: a stepped zoom of up to 3% about its middle between two of its cues; the
+ *             source card stays put. opts.drift: false | a number (the zoom itself) | {t0, t1, max}.
+ *   Common    opts.bg (a colour; false = paint no ground), opts.ink, opts.lw, opts.source: false (no source card),
+ *             opts.sourcePulse (a scale for a beat on the card).
+ *   Props     K.name(g, x, y, s, opts) -> anchors in page px. opts.rot (rad), opts.lw (page px, default 2.75),
+ *             opts.ink. Rects are {x, y, w, h} from the top-left corner; points are {x, y}.
+ *   Words     K.researchText() returns every string this file can write (frozen; STORY.md's, character for
+ *             character). Lato in BDR's roles, Marcellus for the spines and the envelope; all of it joins
+ *             BDR.setEdge and BDR.textLog. Nothing is under 22 px at s = 1 or in a full-frame box.
+ *   Numbers   on screen: 22; 80.52% 69.27% 52.98%; the ticks 0% 25% 50% 75% 100%; 113; the cards' years. No others.
+ *   Colours   POPW.ep02.TOK only; no rec, no ochre. The source card's bar is forest (BDR.sourceCard is not used: it
+ *             writes "[n] Authors (Year), Journal" with an ochre bar; this file's card has BDR's measures).
+ *   Caption   nothing that must be read sits in x 480-1440, y 960-1026 on any full-frame board.
+ *
+ * SOURCE CARDS (the boards draw their own; call this only for a card on its own)
+ *   K.sourceCard(g, which 'A' | 'B' | 'D', x 96, y 54, {t, scale 1, reveal, pulse, mark, bar, fill, ink})
+ *       -> {x, y, w, h, shown, text}. 62 px high, Lato 700 / 400 at 26 px; wipes in over 2 drawings, whole words only.
+ *       reveal = [seconds, one per unit of K.sourceCard.UNITS[which]]: a unit waits for its time and gets a reading
+ *       mark when it lands (mark: false = none).
+ *
+ * STUDY D (Brooks 2014, Study 1; rows 27-29)
+ *   K.karaoke(g, x, y, s, {t, screen 'idle' | 'off' | 'score'})   the invented console; origin = the middle of its base
+ *       -> {base, top, screen (rect), mic {x, y, r}, hook, body, left, right, footprint}. 336 x 384 at s 1; the
+ *       microphone hangs on a hook at its right (to x +224). 'idle' ticks step with t; 'score' = the three bars, small.
+ *   K.studyD(g, box, {t, cues, from, open, title, note, marks, beats, barColour, edge})   the score display, then the question
+ *       cues  open 0, source 0.5, axis 1.0, title 1.5, excited 6.0, anxious 8.25, none 10.5, note 12.0, highest 15.0,
+ *             close 22.0, question 22.5, scale 23.0, finding 25.5 (and labels: one time for all three bar labels)
+ *       from  = the console's screen rect: the display opens out of it over 4 drawings from cue open (open 0-1 drives
+ *             that by hand; while it opens the result is {open, panel}). title: false = no MEAN ACCURACY tag.
+ *             note: false = no small line. beats {excited | none | anxious: [seconds]} = a pop on that value.
+ *             marks: true = the three groups' mean ratings as dots on the scale (off by default; no numbers).
+ *       The bars stand left to right EXCITED, NO STATEMENT, ANXIOUS and build in the narration's order (excited,
+ *       anxious, none); each top is its number on the 0-100% axis; a value lands whole when its bar has stopped.
+ *       After close + 4 drawings: How anxious did you feel? (84 px), seven empty circles, then the finding on a plate.
+ *       t omitted = the last state (the question and the finding); for the finished chart pass cues {close: null}.
+ *       -> {open, shut, panel, axis (rect), zero (y), bars [3: {key, value, rect, top, valueBox}], note, source,
+ *           question, scale, finding}
+ *   K.anxietyCard(g, x, y, s, {t, cues {card 0, question 0.25, scale 0.75, finding 3.0}, marks, card: false, scale: false})
+ *       the question and the finding on a card of their own, centre (x, y); 1380 x 500 at s 1 (s >= 0.43 keeps the
+ *       finding at 22 px). -> {card, question, scale, finding}
+ *
+ * STUDY B (Lovibond, Mitchell, Minard, Brady & Menzies 2009; rows 17-21)
+ *   K.studyBSquare(g, box, {t, cues, colour 'burnt', dark, buttonColour, buttonShade, fingerColour})   row 17
+ *       cues  light 0.25, means 2.2, button 4.5, ask 6.5, press 9.0, noShock 10.0
+ *       a square lights; a line to a slot and the shock mark: it means a shock; the button; a hand hovers over it
+ *       (HOLD); it presses (6 drawings); the mark goes dashed: no shock. dark: true = for a forest ground the page
+ *       has painted (cream line, pale button and hand, no ground of its own).
+ *       -> {square, slot, button {top, cap, base}, finger}
+ *   K.studyBScreens(g, box, {t, cues, loose 1, colour 'burnt'})   row 18
+ *       cues  in 0, turn 1.0, cable 2.4, back 5.0, same 6.5
+ *       two identical screens turn round (6 drawings): one cable is in, one (screen `loose`, 0 | 1) lies loose and
+ *       rocks; they turn back; both squares pop: from the seat they look the same.
+ *       -> {desk (y), screens [2: {rect, centre, plug, back}], buttons [2: {top, base}], loose}
+ *   K.studyB(g, box, {t, cues, target, fold, clear, targetR, shocks ['plum', 'burnt'], follow 'burnt', cardBig 1.3})   rows 19-21
+ *       cues  source 0.17, names [0.4, 1.6, 2.8, 3.8, 4.9], year 7.0, journal 7.7, settle 8.6, squares 9.6, learn 11.2,
+ *             follow 12.6, rows 13.6, stop 15.5, button 20.0, trials [20.8, 23.4, 25.0], noButton 22.8, remove 26.5,
+ *             test 28.2, bubbleA 31.5, bubbleB 34.5, fold 38.5
+ *       card B large and empty, five names landing on their words, year, journal, the card settling to its size;
+ *       four squares (slate, moss, plum, burnt) and what each predicted; the burnt one followed into a top row and
+ *       repeated in a lower row, a group of pictogram people by each; the shocks stop; the top row gets the button
+ *       and a hand, the lower row a dashed place; each trial the square comes and goes in both rows and only the
+ *       top row presses; the button is removed; the square is held; the top group's thought (square, then a shock),
+ *       the lower group's (square, then nothing); the top square folds into `target`.
+ *       target = the phone's delete button rect in page px (the fold runs 10 drawings from cue fold, or drive
+ *       fold 0-1 yourself); targetR = its corner radius; clear 0-1 fades the rest of the board.
+ *       -> {rows [2: {screen, square, slot, button {top, base}, finger, person, head, bubble}], learn [4 rects],
+ *           fold (0-1), foldRect, source, square (the top row's square)}
+ *   Pieces, for a page that needs one alone:
+ *   K.labSquare(g, x, y, size, {colour slate | moss | plum | burnt, lit 1, k, rays 1 | 2, alpha, ghost}) -> rect (centre x, y)
+ *   K.shockMark(g, x, y, s, {ghost, k, rot, alpha, weight}) -> rect   a small plain zigzag, 44 x 80 at s 1; ink, never red
+ *   K.labButton(g, x, y, s, {press 0-1, ghost, alpha, colour, shade}) -> {top, cap, base, rest, w, h}   origin = middle of its base; 160 x 126
+ *   K.labFinger(g, x, y, s, {rot, halo, alpha, colour}) -> {tip, wrist}   a pictogram hand, the fingertip at (x, y); 124 x 292, rot leans the cuff
+ *   K.labScreen(g, x, y, w, h, {turn 0-1, cable 'in' | 'loose', wob, square, squareSize, lit, k, rays, standTo, bezel})
+ *       -> {rect, centre, square, foot, back, plug, socket}   centre (x, y); turn 0.5 = edge-on, 1 = its back
+ *   K.thoughtBubble(g, x, y, w, h, {to {x, y}, k, puffs 0-3, fill}) -> the room inside it (rect)
+ *   K.foldSquare(g, from (rect), to (rect), u 0-1, {colour, back, r}) -> the rect now (u 1 = exactly `to`)
+ *
+ * STUDY A (Hackmann, Clark & McManus 2000; row 9). A link, not a cause: no arrow anywhere; `most` is only a word.
+ *   K.studyA(g, box, {t, cues, every 2, pick 5, room: false})
+ *       cues  source 0.17, year 0.5, names [1.6, 2.7, 3.6], journal 4.6, people 5.2, count 8.9, all 9.6, portrait 11.2,
+ *             rooms [12.2, 13.1, 14.0], most 15.2, link 16.4, memory 17.0
+ *       card A (the year lands first, as the narration says it); the 22 arrive one at a time in reading order, two
+ *       rows of 11, one every `every` drawings; the numeral 22 lands when the last has (cues.people given without
+ *       cues.count moves count with it); a small image card pops at each chest; card `pick` grows to the middle and
+ *       is the pencilled self-portrait while the 22 draw down to a strip along the bottom; a plain room cuts in
+ *       behind the card and changes twice (the card does not change by one line); the room goes, the card moves left
+ *       with a pile behind it and the word most lands; a plain tie draws to a dashed memory frame.
+ *       -> {people [rects of those who have arrived], count, card {rect, centre, right}, room, most, tie {a, b}, memory, source}
+ *   K.outline(g, x, y, h, i 0-21, {k, alpha, fill}) -> {head {x, y, r}, top, chest, w, h, rect}   one of the 22; feet at (x, y)
+ *   K.selfPortrait(g, x, y, s, {rot, deck 0-5, alpha, paper, pencil}) -> {rect, centre, left, right, top, bottom}   300 x 380, origin its centre
+ *   K.imageCard(g, x, y, w, i, {k, alpha}) -> rect      K.plainRoom(g, rect, n 0 | 1 | 2) -> rect (moss hallway, plum table, night seats)
+ *   K.tie(g, a, b, k 0-1)   a line with two round ends      K.memoryFrame(g, rect, {k}) -> rect
+ *
+ * BOOKS, THE ENVELOPE, ITS BOX (rows 8, 12)
+ *   K.books(g, x, y, s, {n 2, u 1, lay 'flat' | 'stand', place 'beside' | 'on', slide 760})
+ *       (x, y) = the left end of the first book ON its base line (the desk top: Sets' K.desk). Spines to us:
+ *       SIGMUND FREUD • PSYCHOANALYSIS (plum), ALFRED ADLER • TELEOLOGY (slate), Marcellus 30 px at s 1 (s >= 0.74
+ *       keeps 22 px). A spine is 92 thick and as long as its words. n: 1 = the first alone. u 0-1 = the second
+ *       sliding in from the right (0 = not there, 1 = home). lay 'stand' = upright, the words reading down.
+ *       -> {first, second (its home), secondNow, top, right}
+ *   K.envelope(g, x, y, s, {rot, seal: false, figure 'lato', alpha}) -> {rect, centre, top, bottom, words}
+ *       sealed, marked TAKE 1 at 44 px; origin its centre; 320 x 200 at s 1. Marcellus draws the figure 1 like a
+ *       capital I: figure: 'lato' sets that one figure in Lato.
+ *   K.latchBox(g, x, y, s, {open 0-1, latch 0-1, layer 'all' | 'back' | 'front', colour, inside, lid, metal})
+ *       -> {rect, mouth, inside, latch, top, base}   origin = the middle of its base; 420 x 230 shut; night colours,
+ *       a cream line. Draw 'back', then what falls in, then 'front'.
+ *   K.takeDrop(g, x, y, s, {t, cues {drop 0, lid 0.9, latch 1.4}, from {x, y}, envScale 0.78, figure, envelope: false})
+ *       (x, y, s) = the box. The envelope waits at `from` (page px), falls (6 drawings) and goes down inside; the
+ *       lid comes down (3 drawings); the latch swings shut (2 drawings, two ticks). -> {box, mouth, latch, envelope, shut, latched, landed}
+ *
+ * SMALL PROPS (rows 23-25)
+ *   K.camera(g, x, y, s, {dir 1 | -1, colour, top}) -> {rect, lens, button, grip, centre}   a compact camera, front on;
+ *       240 x 152, origin its centre; the grip and the shutter are on the side away from dir. Also K.camera(g, {x, y,
+ *       w, h, dir}): Family's cameraHand takes it as is (camera: K.camera).
+ *   K.invitation(g, x, y, s, {rot, paper, trim}) -> {rect, centre, note}   the solo invitation: one note mark; 280 x 190
+ *   K.choirPoster(g, x, y, s, {rot, paper}) -> {rect, centre, top}   ornament, note marks, ruled bars; no words; 320 x 440
+ *   K.noteMark(g, x, y, h, {flag: false, ink})   one note; (x, y) = its head
+ *   K.cake(g, x, y, s, {candles, variant 0 | 1 | 2, lit: false, t}) -> {rect, top, flames [points], candles, plate}
+ *       origin = the middle of its base; 300 wide (the plate 372) at s 1; candles default 3, 4, 5 by variant; the
+ *       flames are `line`. Also K.cake(g, {x, y, w, candles}): Family's family takes it as is (cake: K.cake).
+ *   K.photoFrame(g, rect, {photo(g, inner), wall, floor, edge 0.05}) -> {rect, inner, photo, gap}
+ *       the photograph for the back of a ticket: a white edge, a moss wall, the choir. photo draws the choir inside
+ *       `inner` (Family's crowd); without it a plain choir with a gap in the second row. For the Machine's ticket:
+ *       K.ticket(g, x, y, s, {flip: 1, photo: (g, r) => K.photoFrame(g, r, {photo: (g, q) => POPP.ep02.crowd(g, q)})}).
  */
 (function (root) {
   'use strict';
@@ -842,7 +977,7 @@
     'portrait: one card (opts.pick, default the 6th) grows to the middle and is the pencilled self-portrait; the 22 draw down into a strip along the bottom (5 drawings).',
     'rooms[3]: a plain room cuts in behind the card and changes twice (moss hallway, plum table, night seats). The card does not change by one line: the same drawing over every room. HOLD on any of them.',
     'most: the room goes; the card moves left and a pile shows behind it; the word most lands beside it. link: a plain tie draws to the right (no arrowhead). memory: a dashed, older frame pops at its end.'];
-  const AL = { cols: 11, x0: 228, dx: 136, rows: [520, 852], h: 232, num: { x: 1742, y: 842, size: 136 }, strip: { x0: 520, dx: 40, y: 932, h: 78, num: { x: 1404, y: 930, size: 56 } },
+  const AL = { cols: 11, x0: 196, dx: 132, rows: [520, 852], h: 232, num: { x: 1732, y: 842, size: 136 }, strip: { x0: 520, dx: 40, y: 932, h: 78, num: { x: 1404, y: 930, size: 56 } },
     room: { x: 330, y: 170, w: 1260, h: 650 }, card: { x: 960, y: 496 }, cardMost: { x: 790, y: 496 }, cardS: 1.2, most: { x: 330, y: 545, size: 132 }, mem: { x: 1290, y: 320, w: 400, h: 352 }, small: 48 };
   function studyA(g, box, o) {
     o = o || {}; const c = cuesOf('studyA', o), t = o.t, bx = box || FRAME, ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, every = Math.max(1, o.every || 2), pick = o.pick == null ? 5 : o.pick;
@@ -899,6 +1034,221 @@
       tie: A.tie ? { a: M.pt(A.tie.a), b: M.pt(A.tie.b) } : null, memory: M.rect(A.memory), source: A.source ? M.fixed.rect(A.source) : null };
   }
 
+  // ================================================================== BOOKS, THE ENVELOPE AND ITS BOX (rows 8, 12)
+  // The two books: spines to us, lying on a base line (lay 'flat', the default) or standing on it (lay 'stand', the
+  // words reading down the spine). (x, y) = the left end of the first book ON the base line (the desk top). s = 1: a
+  // spine 92 thick and as long as its words in Marcellus at 30 px (so s >= 0.74 keeps them at 22 px).
+  // n = 1 | 2 books; u 0-1 = the second sliding into place from the right (0 = not there, 1 = home), beside the first
+  // (place 'beside') or on top of it (place 'on'). -> {first, second (its home), secondNow, top, right} rects in output px
+  const BOOKS = [{ text: TEXT.freud, cover: TOK.plum, band: TOK.plumDeep }, { text: TEXT.adler, cover: TOK.slate, band: TOK.night }];
+  function books(g, x, y, s, o) {
+    o = o || {}; const stand = o.lay === 'stand', n = o.n === 1 ? 1 : 2, u = o.u == null ? 1 : clamp(o.u, 0, 1), on = o.place === 'on', Tk = 92, size = 30;
+    return prop(g, x, y, s, o, (lw, ink) => {
+      const L = BOOKS.map(b => Math.ceil(measure(g, b.text, 'plaque', size)) + 148);
+      const spine = (b, len) => {
+        rr(g, 0, -Tk, len, Tk, 7); paint(g, b.cover);
+        g.fillStyle = b.band; g.fillRect(22, -Tk + lw / 2, 14, Tk - lw); g.fillRect(len - 36, -Tk + lw / 2, 14, Tk - lw);
+        g.save(); g.lineWidth = lw * 0.8; seg(g, 22, -Tk, 22, 0); seg(g, 36, -Tk, 36, 0); seg(g, len - 36, -Tk, len - 36, 0); seg(g, len - 22, -Tk, len - 22, 0);
+        rr(g, 52, -Tk + 17, len - 104, Tk - 34, 4); g.fillStyle = TOK.paper; g.fill(); g.stroke(); g.restore();
+        type(g, b.text, len / 2, -Tk / 2 + size * 0.36, { role: 'plaque', size, colour: TOK.ink, align: 'center' });
+      };
+      const home = [{ x: 0, y: 0 }, stand ? { x: Tk + 8, y: 0 } : on ? { x: 26, y: -Tk } : { x: L[0] + 16, y: 0 }], slide = (1 - u) * (o.slide == null ? 760 : o.slide);
+      const rectOf = (i, dx) => stand ? { x: home[i].x + dx, y: -L[i], w: Tk, h: L[i] } : { x: home[i].x + dx, y: home[i].y - Tk, w: L[i], h: Tk };
+      const draw = (i, dx) => { g.save(); if (stand) { g.translate(home[i].x + dx, -L[i]); g.rotate(Math.PI / 2); } else g.translate(home[i].x + dx, home[i].y); spine(BOOKS[i], L[i]); g.restore(); };
+      draw(0, 0); if (n === 2 && u > 0) draw(1, slide);
+      const A = { first: rectOf(0, 0), second: n === 2 ? rectOf(1, 0) : null, secondNow: n === 2 && u > 0 ? rectOf(1, slide) : null };
+      const last = n === 2 ? A.second : A.first; A.top = { x: 0, y: Math.min(A.first.y, last.y) }; A.right = { x: Math.max(A.first.x + A.first.w, last.x + last.w), y: 0 };
+      return A;
+    });
+  }
+  // The sealed envelope, marked TAKE 1 (its back: the flap down, a small plum seal). Origin its centre; 320 x 200 at s = 1.
+  function envelope(g, x, y, s, o) {
+    o = o || {};
+    return prop(g, x, y, s, o, (lw, ink) => {
+      if (o.alpha != null) g.globalAlpha *= o.alpha;
+      rr(g, -160, -100, 320, 200, 8); paint(g, o.paper || TOK.paper);
+      g.save(); g.lineWidth = lw * 0.85; g.beginPath(); g.moveTo(-158, -96); g.lineTo(0, -6); g.lineTo(158, -96); g.stroke(); g.restore();
+      if (o.seal !== false) { g.beginPath(); g.arc(0, -8, 15, 0, TAU); paint(g, TOK.plum); g.save(); g.lineWidth = lw * 0.7; g.beginPath(); g.arc(0, -8, 8, 0, TAU); g.stroke(); g.restore(); }
+      // the words: Marcellus, as the look asks. Its figure 1 is drawn like a capital I; figure: 'lato' sets that one figure in Lato
+      let tb;
+      if (o.figure === 'lato') {
+        const a = TEXT.take.slice(0, -1), b = TEXT.take.slice(-1), wa = measure(g, a, 'plaque', 44), wb = measure(g, b, 'count', 46), x0 = -(wa + wb) / 2;
+        const ra = type(g, a, x0, 66, { role: 'plaque', size: 44, colour: TOK.ink }), rb = type(g, b, x0 + wa, 66, { role: 'count', size: 46, colour: TOK.ink });
+        tb = { x: ra.x, y: ra.y, w: wa + wb, h: ra.h };
+      } else tb = type(g, TEXT.take, 0, 66, { role: 'plaque', size: 44, colour: TOK.ink, align: 'center' });
+      return { rect: { x: -160, y: -100, w: 320, h: 200 }, centre: { x: 0, y: 0 }, top: { x: 0, y: -100 }, bottom: { x: 0, y: 100 }, words: tb };
+    });
+  }
+  // The box it drops into: a small box with a lid and a latch, seen a little from above. Origin = the middle of its
+  // base; 420 x 230 (shut) at s = 1. open 0-1 = the lid (1 = standing open); latch 0-1 (1 = down over its staple);
+  // layer 'back' (the inside, and the lid while it stands open) | 'front' (the front, the shut lid, the latch) | 'all':
+  // draw back, then what falls in, then front. Night colours and a cream line by default (it belongs to tonight's room).
+  function latchBox(g, x, y, s, o) {
+    o = o || {}; const open = clamp(o.open == null ? 0 : o.open, 0, 1), latch = clamp(o.latch == null ? (open > 0 ? 0 : 1) : o.latch, 0, 1), layer = o.layer || 'all';
+    return prop(g, x, y, s, Object.assign({}, o, { ink: o.ink || TOK.line }), (lw, ink) => {
+      const col = o.colour || TOK.nightLit, inside = o.inside || TOK.nightDeep, lidCol = o.lid || TOK.slate, metal = o.metal || TOK.slatePale;
+      const ey = lerp(-230, -430, open), ew = lerp(210, 186, open), up = open >= 0.5;
+      const lid = () => {
+        g.beginPath(); g.moveTo(-180, -290); g.lineTo(180, -290); g.lineTo(ew, ey); g.lineTo(-ew, ey); g.closePath(); paint(g, up ? inside : lidCol);
+        if (!up) { rr(g, -ew - 4, ey - 4, ew * 2 + 8, 24, 5); paint(g, lidCol); } else { rr(g, -ew - 3, ey - 16, ew * 2 + 6, 18, 5); paint(g, lidCol); }
+      };
+      if (layer !== 'front') {
+        g.beginPath(); g.moveTo(-180, -290); g.lineTo(180, -290); g.lineTo(210, -230); g.lineTo(-210, -230); g.closePath(); paint(g, inside);
+        if (up) lid();
+      }
+      if (layer !== 'back') {
+        rr(g, -210, -230, 420, 230, 8); paint(g, col);
+        g.save(); g.lineWidth = lw * 0.8; g.globalAlpha *= 0.55; seg(g, -186, -36, 186, -36); g.restore();
+        if (!up) lid();
+        // the latch: a staple on the front, a hasp on the lid's edge
+        g.save(); g.lineWidth = lw * 0.9; rr(g, -9, -196, 18, 24, 6); g.stroke(); g.restore();
+        if (!up) { g.save(); g.translate(0, ey + 8); g.rotate(-Math.PI * 0.72 * (1 - latch)); rr(g, -17, -6, 34, 60, 7); paint(g, metal); rr(g, -6, 20, 12, 24, 5); g.fillStyle = col; g.fill(); g.stroke(); g.restore(); }
+      }
+      return { rect: { x: -210, y: -230, w: 420, h: 230 }, mouth: { x: 0, y: -260 }, inside: { x: 0, y: -112 }, latch: { x: 0, y: -196 }, top: { x: 0, y: up ? ey - 16 : -290 }, base: { x: 0, y: 0 } };
+    });
+  }
+  // Row 12: the envelope drops out of the desk's reach and a latch clicks. (x, y) = the middle of the box's base, s its
+  // scale; from = where the envelope starts (page px; default 330 s above the box's mouth).
+  CUES.takeDrop = { drop: 0, lid: 0.9, latch: 1.4 };
+  BUILD.takeDrop = ['Before drop: the box stands open and the envelope waits at opts.from. drop: it falls (6 drawings, gathering speed, turning a little) and goes down inside the box.',
+    'lid: the lid comes down (3 drawings). latch: the hasp swings down over its staple (2 drawings) and two small ticks mark the click. HOLD: shut.'];
+  function takeDrop(g, x, y, s, o) {
+    o = o || {}; s = s || 1; const c = cuesOf('takeDrop', o), t = o.t, lw = o.lw != null ? o.lw : LW;
+    const dD = since(t, c.drop), dL = since(t, c.lid), dK = since(t, c.latch), es = (o.envScale || 0.78) * s;
+    const open = dL < 0 ? 1 : dL >= 3 ? 0 : [0.7, 0.3, 0.06][dL], latch = dK < 0 ? 0 : dK >= 2 ? 1 : [0.45, 0.9][dK];
+    const from = o.from || { x: x - 30 * s, y: y - 590 * s }, into = { x, y: y - 108 * s };
+    const bo = { open, latch, lw, ink: o.ink, colour: o.colour, inside: o.inside, lid: o.lid, metal: o.metal };
+    const A = latchBox(g, x, y, s, Object.assign({ layer: 'back' }, bo));
+    let env = null;
+    if (o.envelope !== false) {
+      const u = dD < 0 ? 0 : Math.min(1, (dD + 1) / 6), uu = u * u, ex = lerp(from.x, into.x, u), ey = lerp(from.y, into.y, uu);
+      g.save(); g.beginPath(); g.rect(x - 2000, y - 4000, 4000, 4000 - 4 * s); g.clip();
+      env = envelope(g, ex, ey, es, { rot: lerp(o.rot == null ? -0.1 : o.rot, 0.04, u) + (dD >= 0 && dD < 6 ? [0.05, -0.04][dD % 2] : 0), lw, seal: o.seal, figure: o.figure });
+      g.restore();
+    }
+    latchBox(g, x, y, s, Object.assign({ layer: 'front' }, bo));
+    if (dK >= 1 && dK < 3) { g.save(); g.strokeStyle = o.ink || TOK.line; g.lineWidth = lw; g.lineCap = 'round'; const ly = y - 214 * s, r0 = (34 + 8 * (dK - 1)) * s; for (const sx of [-1, 1]) { seg(g, x + sx * r0, ly - 16 * s, x + sx * (r0 + 22 * s), ly - 30 * s); seg(g, x + sx * (r0 + 4 * s), ly + 8 * s, x + sx * (r0 + 28 * s), ly + 8 * s); } g.restore(); }
+    return { box: A.rect, mouth: A.mouth, latch: A.latch, envelope: env ? env.rect : null, shut: dL >= 3, latched: dK >= 2, landed: dD >= 5 };
+  }
+
+  // ================================================================== SMALL PROPS (rows 23-25)
+  // A compact camera, front on (no brand, no words): origin its centre, 240 x 152 at s = 1. dir 1 | -1 = the side its
+  // lens sits toward; the grip and the shutter button are on the other side (the hand's). Also takes Family's
+  // cameraHand rect: camera(g, {x, y, w, h, dir}) (pass `camera: POPW.ep02.camera`).
+  function camera(g, x, y, s, o) {
+    if (x && typeof x === 'object') { o = Object.assign({ dir: x.dir }, y && typeof y === 'object' ? y : null); s = (x.w || 240) / 240; y = x.y; x = x.x; }
+    o = o || {}; const d = o.dir === -1 ? -1 : 1;
+    return prop(g, x, y, s, o, (lw, ink) => {
+      g.scale(d, 1);
+      rr(g, -72 - 15, -76 - 13, 30, 16, 5); paint(g, TOK.rule);                              // the shutter button (hand side)
+      rr(g, 40, -76 - 9, 46, 12, 4); paint(g, TOK.soft);                                       // a dial
+      rr(g, -120, -76, 240, 152, 16); paint(g, o.colour || TOK.slate);                         // the body
+      g.save(); rr(g, -120, -76, 240, 152, 16); g.clip(); g.fillStyle = o.top || TOK.slatePale; g.fillRect(-120, -76, 240, 34); g.restore();
+      g.save(); g.lineWidth = lw * 0.8; seg(g, -120, -42, 120, -42); g.restore(); rr(g, -120, -76, 240, 152, 16); g.stroke();
+      rr(g, -112, -30, 44, 98, 10); paint(g, TOK.soft);                                        // the grip
+      rr(g, 58, -68, 44, 20, 4); paint(g, TOK.line); rr(g, -8, -68, 26, 20, 4); paint(g, TOK.nightDeep);   // a flash window, the viewfinder
+      const lx = 30, ly = 18;
+      g.beginPath(); g.arc(lx, ly, 52, 0, TAU); paint(g, TOK.rule); g.beginPath(); g.arc(lx, ly, 40, 0, TAU); paint(g, TOK.ink);
+      g.beginPath(); g.arc(lx, ly, 26, 0, TAU); paint(g, TOK.nightDeep, false); g.save(); g.strokeStyle = TOK.slatePale; g.lineWidth = 4; g.beginPath(); g.arc(lx, ly, 17, Math.PI * 1.08, Math.PI * 1.5); g.stroke(); g.restore();
+      return { rect: { x: -120, y: -76, w: 240, h: 152 }, lens: { x: d * lx, y: ly }, button: { x: d * -72, y: -89 }, grip: { x: d * -90, y: 19 }, centre: { x: 0, y: 0 } };
+    });
+  }
+  // one note mark: a tilted head, a stem, a flag. (x, y) = the head's centre; h = the note's height
+  function noteMark(g, x, y, h, o) {
+    o = o || {}; const hw = h * 0.22;
+    g.save(); g.translate(x, y); g.fillStyle = g.strokeStyle = o.ink || TOK.ink; g.lineCap = 'round'; g.lineWidth = Math.max(2, h * 0.055);
+    g.beginPath(); g.ellipse(0, 0, hw, hw * 0.72, -0.4, 0, TAU); g.fill(); seg(g, hw * 0.9, -hw * 0.2, hw * 0.9, -h * 0.86);
+    if (o.flag !== false) { g.beginPath(); g.moveTo(hw * 0.9, -h * 0.86); g.quadraticCurveTo(hw * 2.5, -h * 0.66, hw * 1.9, -h * 0.34); g.quadraticCurveTo(hw * 2.0, -h * 0.58, hw * 0.9, -h * 0.66); g.closePath(); g.fill(); }
+    g.restore();
+  }
+  // The solo invitation: a card with one note mark on it and nothing to read. Origin its centre; 280 x 190 at s = 1.
+  function invitation(g, x, y, s, o) {
+    o = o || {};
+    return prop(g, x, y, s, o, (lw, ink) => {
+      rr(g, -140, -95, 280, 190, 8); paint(g, o.paper || TOK.paper);
+      g.save(); g.strokeStyle = o.trim || TOK.moss; g.lineWidth = 3; rr(g, -126, -81, 252, 162, 4); g.stroke(); g.restore();
+      noteMark(g, -8, 22, 84, { ink: TOK.ink });
+      g.fillStyle = TOK.rule; rr(g, -70, 54, 140, 8, 4); g.fill(); rr(g, -46, 68, 92, 6, 3); g.fill();
+      return { rect: { x: -140, y: -95, w: 280, h: 190 }, centre: { x: 0, y: 0 }, note: { x: -8, y: -10 } };
+    });
+  }
+  // The choir poster: beautifully lettered, and nothing on it can be read: ornament, note marks, ruled bars where the
+  // words would be. Origin its centre; 320 x 440 at s = 1. No ochre, no red.
+  function choirPoster(g, x, y, s, o) {
+    o = o || {};
+    return prop(g, x, y, s, o, (lw, ink) => {
+      rr(g, -160, -220, 320, 440, 6); paint(g, o.paper || TOK.paper);
+      g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.strokeStyle = TOK.moss; g.lineWidth = 6; g.strokeRect(-142, -202, 284, 404); g.strokeStyle = TOK.mossDeep; g.lineWidth = 1.6; g.strokeRect(-132, -192, 264, 384);
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) { g.fillStyle = TOK.plum; g.beginPath(); g.arc(sx * 142, sy * 202, 9, 0, TAU); g.fill(); }
+      // a flourish at the top: two scrolls about a lozenge
+      g.strokeStyle = TOK.plum; g.lineWidth = 4;
+      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 14, -150); g.bezierCurveTo(sx * 50, -186, sx * 104, -176, sx * 100, -146); g.bezierCurveTo(sx * 97, -126, sx * 70, -128, sx * 74, -146); g.stroke();
+        g.beginPath(); g.moveTo(sx * 14, -150); g.bezierCurveTo(sx * 44, -128, sx * 60, -118, sx * 112, -122); g.stroke(); }
+      g.fillStyle = TOK.plumDeep; g.beginPath(); g.moveTo(0, -166); g.lineTo(11, -150); g.lineTo(0, -134); g.lineTo(-11, -150); g.closePath(); g.fill();
+      // a wreath of leaves round three note marks
+      for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; g.save(); g.translate(Math.cos(a) * 84, -18 + Math.sin(a) * 84); g.rotate(a + 0.9); g.fillStyle = i % 2 ? TOK.moss : TOK.mossDeep; g.beginPath(); g.ellipse(0, 0, 14, 6, 0, 0, TAU); g.fill(); g.restore(); }
+      noteMark(g, -40, 4, 60, { ink: TOK.ink }); noteMark(g, -2, -12, 70, { ink: TOK.ink }); noteMark(g, 36, 6, 56, { ink: TOK.ink });
+      // where the words would be: a ribbon and ruled bars, an ornament line
+      g.fillStyle = TOK.slate; g.beginPath(); g.moveTo(-112, 94); g.lineTo(112, 94); g.lineTo(100, 110); g.lineTo(112, 126); g.lineTo(-112, 126); g.lineTo(-100, 110); g.closePath(); g.fill();
+      g.fillStyle = TOK.paper; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(-66 + i * 22, 110, i % 2 ? 3 : 5, 0, TAU); g.fill(); }
+      g.fillStyle = TOK.plumPale; rr(g, -84, 142, 168, 9, 4.5); g.fill(); g.fillStyle = TOK.rule; rr(g, -60, 160, 120, 7, 3.5); g.fill();
+      g.strokeStyle = TOK.mossDeep; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 12; i++) { const px = -72 + i * 12, py = 182 + (i % 2 ? -4 : 4); if (i) g.lineTo(px, py); else g.moveTo(px, py); } g.stroke();
+      g.restore();
+      return { rect: { x: -160, y: -220, w: 320, h: 440 }, centre: { x: 0, y: 0 }, top: { x: 0, y: -220 } };
+    });
+  }
+  // A birthday cake with candles. Origin = the middle of its base (on the table); 300 wide at s = 1. candles n
+  // (default 3, 4, 5 for variant 0, 1, 2), variant 0-2 (plum, moss or slate icing), lit false = no flames,
+  // t = the flames lean on 2s (every 3 drawings). The flames are `line`, never ochre. Also takes Family's rect:
+  // cake(g, {x, y, w, candles}) (pass `cake: POPW.ep02.cake`).
+  function cake(g, x, y, s, o) {
+    if (x && typeof x === 'object') { o = Object.assign({ candles: x.candles }, y && typeof y === 'object' ? y : null); s = (x.w || 300) / 300; y = x.y; x = x.x; }
+    o = o || {}; const v = (((o.variant | 0) % 3) + 3) % 3, n = Math.max(0, o.candles == null ? [3, 4, 5][v] : o.candles | 0), fam = [[TOK.plum, TOK.plumDeep], [TOK.moss, TOK.mossDeep], [TOK.slate, TOK.night]][v];
+    return prop(g, x, y, s, o, (lw, ink) => {
+      rr(g, -186, -16, 372, 16, 8); paint(g, TOK.rule);                                   // the plate
+      rr(g, -150, -122, 300, 108, 12); paint(g, TOK.cream);                               // the cake
+      g.save(); rr(g, -150, -122, 300, 108, 12); g.clip(); g.fillStyle = fam[0]; g.fillRect(-150, -74, 300, 22); g.fillStyle = fam[1]; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(-132 + i * 33, -63, 5, 0, TAU); g.fill(); }
+      g.fillStyle = TOK.paper; g.fillRect(-150, -124, 300, 22); for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(-131 + i * 37.5, -102, 18.5, 0, Math.PI); g.fill(); } g.restore();
+      g.save(); g.lineWidth = lw * 0.8; g.beginPath(); g.moveTo(-150, -102); for (let i = 0; i < 8; i++) g.arc(-131 + i * 37.5, -102, 18.5, Math.PI, 0, true); g.stroke(); g.restore();
+      rr(g, -150, -122, 300, 108, 12); g.stroke();
+      const flames = [], lean = o.t == null ? 0 : [0, 1, 0, -1][Math.floor(D(o.t) / 3) % 4];
+      for (let i = 0; i < n; i++) {
+        const cx = n === 1 ? 0 : -108 + i * (216 / (n - 1)), top = -122 - 58;
+        rr(g, cx - 6, top, 12, 60, 3); paint(g, [TOK.slatePale, TOK.mossPale, TOK.plumPale][(i + v) % 3]);
+        g.save(); g.lineWidth = lw * 0.8; seg(g, cx, top, cx, top - 8); g.restore();
+        if (o.lit !== false) { const l = lean * (i % 2 ? -3 : 3); g.beginPath(); g.moveTo(cx + l, top - 44); g.quadraticCurveTo(cx + 12, top - 20, cx, top - 6); g.quadraticCurveTo(cx - 12, top - 20, cx + l, top - 44); g.closePath(); paint(g, TOK.line); flames.push({ x: cx + l / 2, y: top - 24 }); }
+      }
+      return { rect: { x: -150, y: -122, w: 300, h: 122 }, top: { x: 0, y: -122 }, flames, candles: n, plate: { x: -186, y: -16, w: 372, h: 16 } };
+    });
+  }
+  // The photograph on the back of a ticket: a print with a white edge, a plain wall and risers. rect = where it goes
+  // ({x, y, w, h}; the Machine's ticket passes one to its `photo` callback). opts.photo(g, inner) draws the choir
+  // (Family's crowd) inside `inner`; without it, a plain choir in three rows with a gap in the second row.
+  function photoFrame(g, r, o) {
+    o = o || {}; const m = Math.max(3, Math.min(r.w, r.h) * (o.edge == null ? 0.05 : o.edge)), inner = { x: r.x + m, y: r.y + m, w: r.w - 2 * m, h: r.h - 2 * m };
+    let out = null;
+    g.save(); g.lineJoin = 'round';
+    g.fillStyle = o.paper || TOK.paper; g.fillRect(r.x, r.y, r.w, r.h);
+    g.save(); g.beginPath(); g.rect(inner.x, inner.y, inner.w, inner.h); g.clip();
+    g.fillStyle = o.wall || TOK.mossPale; g.fillRect(inner.x, inner.y, inner.w, inner.h); g.fillStyle = o.floor || TOK.mossDeep; g.fillRect(inner.x, inner.y + inner.h * 0.84, inner.w, inner.h * 0.16 + 1);
+    if (typeof o.photo === 'function') out = o.photo(g, { x: inner.x + inner.w * 0.04, y: inner.y + inner.h * 0.1, w: inner.w * 0.92, h: inner.h * 0.86 });
+    else {
+      const rows = [6, 7, 6], hd = inner.h * 0.075, sp = inner.w / 8.2;
+      for (let rI = 2; rI >= 0; rI--) for (let i = 0; i < rows[rI]; i++) {
+        const cx = inner.x + inner.w / 2 + (i - (rows[rI] - 1) / 2) * sp, cy = inner.y + inner.h * (0.62 - rI * 0.17);
+        if (rI === 1 && i === 3) { out = { gap: { x: cx - sp / 2, y: cy - hd * 1.4, w: sp, h: inner.h * 0.3 } }; continue; }
+        g.fillStyle = TOK.slate; g.beginPath(); g.roundRect(cx - hd * 1.5, cy + hd * 0.9, hd * 3, inner.h, hd * 1.1); g.fill();
+        g.fillStyle = TOK.cream; g.beginPath(); g.arc(cx, cy, hd, 0, TAU); g.fill();
+        g.fillStyle = (i + rI) % 3 ? TOK.ink : TOK.soft; g.beginPath(); g.arc(cx, cy - hd * 0.15, hd * 1.04, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); g.fill();
+      }
+    }
+    g.restore();
+    g.strokeStyle = o.ink || TOK.ink; g.lineWidth = o.lw != null ? o.lw : Math.max(1.2, LW * 0.7); g.strokeRect(inner.x, inner.y, inner.w, inner.h);
+    g.restore();
+    return { rect: r, inner, photo: out, gap: out && out.gap ? out.gap : null };
+  }
+
   // ================================================================== exports
   studyD.CUES = CUES.studyD; studyD.BUILD = BUILD.studyD; studyD.TEXT = TEXT;
   studyB.CUES = CUES.studyB; studyB.BUILD = BUILD.studyB; studyBSquare.CUES = CUES.studyBSquare; studyBSquare.BUILD = BUILD.studyBSquare;
@@ -909,6 +1259,9 @@
   studyA.CUES = CUES.studyA; studyA.BUILD = BUILD.studyA;
   K.add('graphic', 'studyA', studyA); K.add('prop', 'outline', outline); K.add('prop', 'selfPortrait', selfPortrait); K.add('prop', 'imageCard', imageCard);
   K.add('prop', 'plainRoom', plainRoom); K.add('prop', 'tie', tie); K.add('prop', 'memoryFrame', memoryFrame);
+  takeDrop.CUES = CUES.takeDrop; takeDrop.BUILD = BUILD.takeDrop;
+  K.add('prop', 'books', books); K.add('prop', 'envelope', envelope); K.add('prop', 'latchBox', latchBox); K.add('graphic', 'takeDrop', takeDrop);
+  K.add('prop', 'camera', camera); K.add('prop', 'noteMark', noteMark); K.add('prop', 'invitation', invitation); K.add('prop', 'choirPoster', choirPoster); K.add('prop', 'cake', cake); K.add('prop', 'photoFrame', photoFrame);
   K.add('graphic', 'sourceCard', sourceCard);
   K.add('graphic', 'studyD', studyD);
   K.add('graphic', 'anxietyCard', anxietyCard);

@@ -14,7 +14,7 @@
   await SH.ready();
   SH.start(2560, 1440, 'The Relief Machine · arm poses and states', 'arm: rest | take | offer {to} | offerUs | tuck {to} | rise | wait, each with u 0-1 (from: the pose it leaves) · red dots = returned anchors (tip, slot, ticket, button, gearWindow, feed) · blue ring = the page point passed as `to`');
   const big = (i, j, lab, o, extra) => SH.cell(40 + i * 280, 190 + j * 318, 540, 560, 0.5, T.forest, lab, (g, w, h) => {
-    const by = 440; g.fillStyle = T.forestDeep; g.fillRect(0, by, w, h - by); SH.surface(g, by, w);
+    const by = 470; g.fillStyle = T.forestDeep; g.fillRect(0, by, w, h - by); SH.surface(g, by, w);
     const x = o.x == null ? w / 2 - 40 : o.x;
     if (o.to) { g.strokeStyle = T.slatePale; g.lineWidth = 3; g.beginPath(); g.arc(o.to.x, o.to.y, 13, 0, 7); g.stroke(); }
     const a = K.machine(g, x, by, 4, o);
@@ -30,13 +30,13 @@
   big(4, 0, 'offer u .35 from take', { x: 140, arm: 'offer', from: 'take', u: 0.35, print: 1 }, ['tip', 'ticket']);
   big(5, 0, 'offer u .7 from take', { x: 140, arm: 'offer', from: 'take', u: 0.7, print: 1 }, ['tip', 'ticket']);
   big(6, 0, 'offer u 1 (default point)', { x: 140, arm: 'offer', from: 'take', u: 1 }, ['tip', 'ticketFree']);
-  big(7, 0, 'offer to: a high point', { x: 140, arm: 'offer', to: { x: 400, y: 110 } }, ['tip', 'ticketFree']);
-  big(8, 0, 'offer to: a low point', { x: 140, arm: 'offer', to: { x: 410, y: 340 } }, ['tip', 'ticketFree']);
+  big(7, 0, 'offer to: a high point', { x: 140, arm: 'offer', to: { x: 400, y: 140 } }, ['tip', 'ticketFree']);
+  big(8, 0, 'offer to: a low point', { x: 140, arm: 'offer', to: { x: 410, y: 370 } }, ['tip', 'ticketFree']);
   // row 1
   big(0, 1, 'wait (t 0)', { x: 140, arm: 'wait', t: 0 });
   big(1, 1, 'wait (t 2/12: the small nod)', { x: 140, arm: 'wait', t: 2 / 12 });
-  big(2, 1, 'tuck u .5 from offer', { arm: 'tuck', from: 'offer', u: 0.5, to: { x: 330, y: 500 } });
-  big(3, 1, 'tuck u 1 (to: under the counter)', { arm: 'tuck', to: { x: 330, y: 500 } });
+  big(2, 1, 'tuck u .5 from offer', { arm: 'tuck', from: 'offer', u: 0.5, to: { x: 330, y: 528 } });
+  big(3, 1, 'tuck u 1 (to: under the counter)', { arm: 'tuck', to: { x: 330, y: 528 } });
   big(4, 1, 'rise u .5 from tuck', { x: 140, arm: 'rise', from: 'tuck', u: 0.5 });
   big(5, 1, 'rise u 1', { arm: 'rise' });
   big(6, 1, 'turn 1 · offerUs u .5', { turn: 1, arm: 'offerUs', from: 'rise', u: 0.5, x: 270 }, ['tip', 'ticket']);
@@ -50,7 +50,7 @@
   big(4, 2, 'stamp 0 → 1 · print 1 · seal', { print: 1, stamp: 1, turn: 0.5, ticket: { seal: 1 } }, ['die']);
   big(5, 2, 'turn 1.75 · hatch .5', { turn: 1.75, hatch: 0.5 }, ['hatch']);
   big(6, 2, 'turn 2 · hatch 1 · the button', { turn: 2, hatch: 1 }, ['button']);
-  big(7, 2, 'turn 2 · button pressed, rec', { turn: 2, hatch: 1, button: { press: 1 } }, ['button']);
+  big(7, 2, 'turn 2 · button press 1', { turn: 2, hatch: 1, button: { press: 1 } }, ['button']);
   big(8, 2, 'shuffle 0.5 · squeak .5', Object.assign({ squeak: 0.5 }, { shuffle: 0.5, x: 230 + POPW.ep02.machine.walk(0.125, 4, 60).dx }), []);
   // row 3: small, on night, 1:1
   SH.head('SMALL · s 1.2 · night · 1:1', 40, 1166);

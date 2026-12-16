@@ -27,25 +27,30 @@
   ph(8, 'draft · close .8', { screen: 'draft', close: 0.8 });
   SH.head('A 1920 x 1080 FRAME SHOWN AT 480 px WIDE · every word must read here', 40, 766);
   const fr = (i, lab, fn) => SH.cell(40 + i * 490, 780, 1920, 1080, 0.25, T.night, lab, fn);
+  // (the fifth frame sits under the bedside crops' column on the right)
   fr(0, 'recorder, close-up s 10', (g, W, H) => K.phone(g, W / 2, H / 2, 10, { screen: 'recorder' }));
   fr(1, 'message, close-up s 10', (g, W, H) => K.phone(g, W / 2, H / 2, 10, { screen: 'message', dot: 1, transcript: 1, reply: 'empty' }));
   fr(2, 'draft, close-up s 10', (g, W, H) => K.phone(g, W / 2, H / 2, 10, { screen: 'draft' }));
-  fr(3, 'in a hand-sized two-shot: s 6.5, rot .08', (g, W, H) => K.phone(g, W / 2 + 300, H / 2 + 40, 6.5, { screen: 'message', rot: 0.08, transcript: 1, playing: true, u: 0.3 }));
-  fr(4, 'the wide: on its stand, phone s 1.3; machine s 1.2', (g, W, H) => {
-    g.fillStyle = T.nightLit; g.fillRect(1150, 700, 420, 14); g.fillStyle = T.nightDeep; g.fillRect(1170, 714, 380, 366);
-    const st = K.phoneStand(g, 1260, 700, 1.3, { layer: 'back' }); K.phone(g, st.phone.x, st.phone.y, 1.3, { screen: 'recorder' }); K.phoneStand(g, 1260, 700, 1.3, { layer: 'front' });
-    K.machine(g, 1450, 700, 1.2, { facing: -1 });
-  });
+  // the bedroom wide, to Sets' numbers (REQUESTS.md): stand foot {1150, 606.8} and phone s .9; bedside top {1271, 646}, 138 wide; machine s 1.15
+  const bedside = (g, o) => {
+    g.strokeStyle = T.nightLit; g.lineWidth = 5; g.beginPath(); g.moveTo(1150, 606.8); g.lineTo(1150, 930); g.moveTo(1150, 760); g.lineTo(1110, 930); g.moveTo(1150, 760); g.lineTo(1190, 930); g.stroke();
+    g.fillStyle = T.nightLit; g.fillRect(1202, 646, 138, 10); g.fillStyle = T.nightDeep; g.fillRect(1212, 656, 118, 274);
+    const st = K.phoneStand(g, 1150, 606.8, 0.9, { layer: 'back' }); K.phone(g, st.phone.x, st.phone.y, 0.9, { screen: 'recorder' }); K.phoneStand(g, 1150, 606.8, 0.9, { layer: 'front' });
+    return K.machine(g, 1271, 646, 1.15, Object.assign({ facing: -1 }, o));
+  };
+  fr(3, 'the wide (Sets\' numbers): phone s .9 on its stand, machine s 1.15', (g, W, H) => bedside(g, { arm: 'wait', to: { x: 1214, y: 586 } }));
   SH.head('SMALL · 1:1 · words give way to ruled bars, then to the dot and the trace', 40, 1096);
   let xx = 40; const sm = (s, o, lab, stand) => { const w = Math.max(70, 50 * s + 50), h = 100 * 2.6 + 30; SH.cell(xx, 1110, w, h, 1, T.night, lab, (g, W, H) => {
     if (stand) { g.fillStyle = T.nightLit; g.fillRect(0, H - 20, W, 20); const st = K.phoneStand(g, W / 2, H - 20, s, { layer: 'back' }); K.phone(g, st.phone.x, st.phone.y, s, o); K.phoneStand(g, W / 2, H - 20, s, { layer: 'front' }); }
     else K.phone(g, W / 2, H / 2, s, o); }); xx += w + 10; };
   for (const scr of ['recorder', 'message', 'draft']) for (const s of [2.6, 1.6, 1]) sm(s, { screen: scr, dot: 1, reply: 'empty', transcript: 1 }, scr.slice(0, 3) + ' ' + s);
   sm(1.3, { screen: 'recorder' }, 'stand 1.3', true); sm(0.8, { screen: 'recorder' }, '.8', true); sm(0.55, { screen: 'recorder' }, '.55', true); sm(1.3, { screen: 'off' }, 'off', true);
-  SH.cell(xx, 1110, 420, 290, 1, T.ink, 'recLight: on · on .4 · ring .3 · ring .7 · off · socket', (g, W, H) => {
-    K.recLight(g, 50, 80, 26, {}); K.recLight(g, 130, 80, 26, { on: 0.4 }); K.recLight(g, 220, 80, 26, { ring: 0.3 }); K.recLight(g, 320, 80, 26, { ring: 0.7 });
-    K.recLight(g, 50, 210, 26, { on: 0 }); K.recLight(g, 130, 210, 26, { socket: 'nightLit' }); K.recLight(g, 220, 210, 8, {}); K.recLight(g, 320, 210, 60, {});
+  SH.cell(xx, 1110, 200, 290, 1, T.ink, 'recLight', (g, W, H) => {
+    K.recLight(g, 52, 45, 22, {}); K.recLight(g, 146, 45, 22, { on: 0.4 }); K.recLight(g, 52, 118, 18, { ring: 0.3 }); K.recLight(g, 146, 118, 18, { ring: 0.7 });
+    K.recLight(g, 52, 190, 22, { on: 0 }); K.recLight(g, 146, 190, 22, { socket: 'nightLit' }); K.recLight(g, 52, 255, 7, {}); K.recLight(g, 146, 255, 26, { blink: true, t: 0.1 });
   });
+  SH.head('THE BEDSIDE AT 1:1 (cropped)', 2030, 766);
+  [['rest', {}], ['rise', { arm: 'rise' }], ['wait · to {1214, 586}', { arm: 'wait', to: { x: 1214, y: 586 } }]].forEach(([lab, o], i) => SH.cell(2030, 780 + i * 222, 330, 200, 1, T.night, null, (g, W, H) => { g.translate(-1080, -470); const a = bedside(g, o); g.fillStyle = T.line; g.font = '700 15px Lato'; g.fillText(lab + (a.ticketFree ? ' · free end x ' + a.ticketFree.x.toFixed(0) : ''), 1088, 488); }));
   window.FRAME_READY = true;
 })();
 </script>

@@ -4,6 +4,8 @@
  * drawn over its room), sets_5_row26.png. Adds through POPW.ep02.add only; nothing in POPW or POPP is touched.
  * Deterministic: seeded line wobble, motion only from opts.t (stepped on floor(t * 12)) and the state options.
  * Colours: POPW.ep02.TOK only; no rec red and no ochre in any room. Light is a flat shape. Nothing written anywhere.
+ * Needs no other Episode 02 kit file; it looks Machine's phone and phoneStand up at CALL time and draws plain ones if
+ * they are not loaded.
  *
  * ---------------------------------------------------------------------------------------------- HOW A SET WORKS
  *   const K = POPW.ep02, cam = EP.camAt(t, [{t, ...K.bedroom.cams.wide}, {t, ...K.bedroom.cams.nora, ease: 'smooth'}]);
@@ -18,37 +20,40 @@
  *          K.<set>.field, K.<set>.ink, K.<set>.at(opts) -> the same result with nothing drawn (anchors before drawing).
  * Anchors are in PAGE px (x + X * scale): points {x, y}, rects {x, y, w, h}, lines {x0, x1, y}. All numbers below are
  * SET px (scale 1).
- *   A mark  {x, y (feet), s, facing, h}: s = the figure scale of an ADULT there (POPP.ep02.SCALE.adult x the set's
- *           scale = .93 at scale 1; the shared rig's adult is then 568 px tall); h = the standing height the room was
- *           sized for (568 adult, 454 nora12, 409 nora10, 341 ellie6: SCALE x 568). A child's own scale is the cast's.
+ *   A mark  {x, y (feet), s, facing, h}: s = the figure scale to draw a person at there (POPP.ep02.SCALE.adult x the
+ *           set's scale = .93 at scale 1; children's specs are smaller at the same scale); h = the standing height the
+ *           room was sized for (568 adult, 454 nora12, 409 nora10, 341 ellie6: SCALE x 568).
  *   A seat  {x, y (seat top), floor, facing, s, h}: pass it as POPP's `seat` option (pelvis on y, feet to floor).
  *
  * ---------------------------------------------------------------------------------------------- bedroom (night, cream line)
  * Nora's bedroom at 2 a.m., the master "One chair. One person.". Left: the window with a vertical-slat blind over an
- * empty floor (the desks come here). Centre: the chair facing right, the phone on its stand, a rug (the one lit patch
- * of floor). Right, against the wall: the bedside table, the bed (head at the left, a dark space under it, the duvet
- * down to the floor, off the right edge), a shelf with books and the desk fan. floorY 930; the furniture against the
- * wall stands on y 836.
+ * empty floor (the desks come here). Centre: the chair facing right, the phone on its stand (a light tripod), a rug
+ * (the one lit patch of floor). Right, against the wall: the bedside table, the bed (head at the left, a dark space
+ * under it, the duvet down to the floor, off the right edge), a shelf with books and the desk fan. floorY 930; the
+ * furniture against the wall stands on y 836.
  *   opts   desks   0 none | n: the first n desks stand (a fraction = the next one part-way in from the left edge) |
  *                  true: all 9 | [u0..u8]: each slot's own slide 0-1. Slot 0 is the boy's desk (row 3: desks: 0 -> 1).
  *                  Order: second row (lanes A B C), then the row nearest her, then the row at the left edge.
  *          retract 0-1: the desks leave, the nearest to the bed first: they slide right BEHIND her chair, shrink to .4,
  *                  pass behind the bedside table, cross the dark under the bed and go behind the hanging duvet.
  *          sitter  (g, desk) => after?: called for each desk between its chair and its desk, in page px (desk = an
- *                  entry of anchors.desks); may return a function(g) drawn after the desk (arms on the lid).
+ *                  entry of anchors.desks); may return a function(g) drawn after the desk (arms on the lid):
+ *                  sitter: (g, d) => { C.classKid(g, i, {seat: d.seat, table: {top: d.top.y}, scale: d.fs, ...}); ... }
  *          bus     0-1: a bus passes: a band of slats lit (nightLit) crosses the blind left to right, its stripes
  *                  cross the floor under the window the other way (busFloor: false = blind only). Off at 0, 1, null.
  *          fan     false = still. Else the blades step 40 degrees a drawing: 9 drawings a turn, and the bent blade
  *                  TICKS on the first drawing of each turn (two marks by the cage; result.state.fanTick is true
  *                  on that drawing: every 0.75 s). K.fanTick(t, on) -> {d, a, tick, period} for the sound cue.
- *          phone   'stand' (default) | 'pillow' | false; phoneFn(g, {x, y, rot, s, on}) draws it (x, y = the middle of
- *                  its bottom edge, page px); without phoneFn a plain 44 x 90 fallback phone is drawn.
+ *          phone   'stand' (default) | 'pillow' | false. Drawn by Machine's K.phone(g, x, y, .9, {rot, t, ...phoneOpts})
+ *                  (phoneOpts: its screen and states) with K.phoneStand as the stand's head; plain ones if those are
+ *                  not loaded. phoneFn(g, {x, y, s, rot, on, bottom}) draws it yourself (page px; x, y = its centre).
  *          rug     false = no rug.
  *   front() redraws the desks' front halves (only when no sitter callback was given and nothing retracts).
  *   anchors chair {860, 770, floor 930, facing 1} (seat top 160 above the floor); chairBack {774, 592};
- *           stand {1150, 596} (the cradle: the phone's bottom edge; her eye line seated is about y 545);
- *           phone {x, y, rot, on} where it is now, or null; pillow rect {1404, 620, 142 x 48};
- *           pillowPhone {1456, 626, rot -0.3}; bedSeat {1686, 656, floor 862, facing -1} (the bed's edge, on the duvet,
+ *           stand {1150, 596, floor 930} (the cradle: the phone's bottom edge; her eye line seated is about y 545);
+ *           standPhone {1150, 551, s .9, rot 0, bottom {1150, 596}} and pillowPhone {1442.7, 583, s .9, rot -0.3, bottom
+ *           {1456, 626}}: the phone's two places (centre, Machine's phone scale, lean); phone = the one in use, or null;
+ *           pillow rect {1404, 620, 142 x 48}; bedSeat {1686, 656, floor 862, facing -1} (the bed's edge, on the duvet,
  *           beside the pillow); bedTop line y 664 from x 1394; bedside {1271, 646, w 138} (the table top: the machine
  *           stands here, base centre; 411 px from the chair seat: she leans and reaches, its arm does the rest);
  *           window rect {262, 150, 396 x 416}; blind rect {282, 170, 356 x 344}; slats[9] {x, y 190, w 33.1, h 324, lit}
@@ -58,15 +63,17 @@
  *           (the two slat ends and the gap: slat 33, gap 19, slat 29);
  *           underBed rect {1410, 742, 236 x 94}; fan {1704, 312, r 50}; shelf {1500, 396, w 290};
  *           empty rect {40, 822, 790 x 138} (the floor behind her); deskSlots[9] and desks[] (those standing now):
- *           {i, row, lane, x, y, s, fs, u, vis, boy, seat {x, y, floor, facing}, top {x, y, w}, topFront, back, under}.
- *           Slots: rows x 340 (second row), 590 (nearest her), 90; lanes A y 930 s 1, B y 890 s .93 (x - 78),
- *           C y 852 s .86 (x - 156). A sitter's figure scale is desk.fs (= .93 x desk.s x set scale) x the child's.
+ *           {i, row, lane, x, y, s, fs, u, vis, boy, seat {x, y, floor, facing}, top {x, y, w}, topNear, topFront,
+ *           back, under}. Slots: rows x 306 (second row; slot 0, the boy's: seat {306, 820}, top {411, 744, w 128}),
+ *           556 (nearest her), 56; lanes A y 930 s 1, B y 890 s .93 (x - 78), C y 852 s .86 (x - 156).
+ *           A sitter's figure scale is desk.fs (= .93 x desk.s x the set's scale).
  *   marks   nora = chair; bed = bedSeat; up {980, 930} (standing by the chair); byBed {1580, 880, facing -1};
  *           room {520, 930} (the empty floor); row26 {1380, 930, facing -1}.
  *   cams    wide {960, 540, 1}; behind {700, 640, 1.5} (her and the floor behind her: row 3); nora {1010, 640, 1.7}
- *           (medium: chair, stand, bedside table, pillow); close {1010, 570, 3}; class {520, 640, 1.45}; slats {480, 440, 5};
- *           gap {480, 484, 10} (match with the tooth gap: two slat ends and the dark between); bed {1560, 610, 1.9}
- *           (the final take); bedside {1300, 600, 3.2}; fan {1704, 330, 4}; row26 {1180, 620, 1.3}.
+ *           (medium: chair, stand, bedside table, pillow); close {1010, 570, 3}; class {520, 640, 1.45};
+ *           desk {400, 770, 3.2} (the boy's desk, close: rows 8, 12); slats {480, 440, 5}; gap {480, 484, 10} (match
+ *           with the tooth gap: two slat ends and the dark between); bed {1560, 610, 1.9} (the final take);
+ *           bedside {1300, 600, 3.2}; fan {1704, 330, 4}; row26 {1180, 620, 1.3}.
  *
  * ---------------------------------------------------------------------------------------------- classroom (moss, ink line)
  * The front of the room is at the right: a wiped blackboard, the door. Three tall windows. 14 desks in five rows face
@@ -74,9 +81,9 @@
  *   opts   desks (as in the bedroom; default all 14; the order is row by row from the front), sitter (as above).
  *   front() redraws the desks' front halves (when no sitter callback was given): call it if you draw sitters yourself.
  *   anchors front = marks.front {1420, 900, facing -1, h 454} (Nora at twelve); desks[row][lane] (row 0 nearest her:
- *           rows x 1050, 800, 550, 300, 50; lanes y 900 s 1 | y 862 s .93 (x - 78) | y 826 s .86 (x - 156); the last
- *           row has two): each as a bedroom desk; boy = desks[1][0] (x 800: seat {760, 782, floor 900}, top
- *           {874, 714, w 128}); list (the desks standing now); board rect {1240, 226, 560 x 330}.
+ *           rows x 1016, 766, 516, 266, 16; lanes y 900 s 1 | y 862 s .93 (x - 78) | y 826 s .86 (x - 156); the last
+ *           row has two): each as a bedroom desk; boy = desks[1][0] (x 766: seat {766, 790, floor 900}, top
+ *           {871, 714, w 128}); list (the desks standing now); board rect {1240, 226, 560 x 330}.
  *   marks   front, nora12 (the same), door {1840, 900}, row26 {1380, 900, facing -1, h 568}.
  *   cams    wide; front {1400, 640, 2}; boy {790, 660, 2.8}; class {560, 640, 1.5}; row2 {700, 650, 2}; row26.
  *
@@ -93,14 +100,16 @@
  * mattress, a ladder at the foot, a window with a moon, a child's drawing of a boat, a toy shelf, a rug. floorY 900.
  *   opts   view: 'below' = the slats from underneath, from Ellie's pillow (three planks across, the mattress above;
  *          anchors slats[3] rects, heel {960, 480}, heelSlat, hand {700, 562}; cam `under`). Else the side view:
- *   anchors top {x0 626, x1 1294, y 504, head {700, 504}, h 409} and bottom {.., y 742, .., h 341}: the mattress lines
- *           (lie the sleeper on y, head at head.x); slats[9] rects {640 + 72 i, 548, 50 x 18}; slatLine y 566 (their underside);
- *           heel {881, 566} (the underside of slat 3: where her heel knocks) and heelSlat; hand {809, 566} (slat 2) and
- *           handSlat; topPillow {636, 464, 128 x 40}; bottomPillow {636, 702, 128 x 40}; gap rect {626, 566, 668 x 176}
- *           (between the bunks: 176 px, a six-year-old's leg); ladder {1364, 900}; boat rect {1560, 250, 170 x 130}.
+ *   anchors top {x0 626, x1 1294, y 512, head {700, 512}, h 409} and bottom {.., y 734, head {700, 734}, h 341}: the
+ *           mattress lines (lie the sleeper on y, head at head.x); slats[9] rects {640 + 72 i, 556, 50 x 18};
+ *           slatLine y 574 (their underside: 160 above the bottom mattress = Family's comfortable knee, 170 x .93);
+ *           heel {881, 574} (the underside of slat 3: where her heel knocks) and heelSlat; hand {809, 574} (slat 2) and
+ *           handSlat; topPillow {636, 472, 128 x 40}; bottomPillow {636, 694, 128 x 40}; gap rect {626, 574, 668 x 160}
+ *           (between the bunks); ladder {1364, 900}; boat rect {1560, 250, 170 x 130}.
+ *           C.ellieBunk(g, {x, y: bottom.y, scale: bottom.s, slatY: slatLine.y, slatX: hand.x, ...}).
  *   marks   nora10 = top; ellie6 = bottom; floor {430, 900}.
- *   cams    full {960, 540, 1}; wide {970, 610, 1.35}; slats {890, 652, 3}; top {760, 470, 3.2}; bottom {770, 706, 3.2};
- *           heel {881, 600, 6}; hand {809, 610, 6}; under {960, 540, 1} (for view: 'below').
+ *   cams    full {960, 540, 1}; wide {970, 610, 1.35}; slats {890, 652, 3}; top {760, 478, 3.2}; bottom {770, 700, 3.2};
+ *           heel {881, 612, 6}; hand {809, 618, 6}; under {960, 540, 1} (for view: 'below').
  *
  * ---------------------------------------------------------------------------------------------- familyKitchen (plum, cream line)
  * The family's kitchen at a birthday, by day: a dresser with plates, a window, bunting and balloons, a doorway at the
@@ -108,9 +117,10 @@
  *   opts   variant 0 | 1 | 2 (or year): three birthdays: the bunting, the balloons and the cloth change.
  *   front() draws the TABLE (its cloth, plates, cups, a jug at the far end): the family stand behind it.
  *   anchors table rect {440, 716, 720 x 22}; tableTop line y 716 (x 440-1160; 234 above the floor); cake {800, 716}
- *           (kept clear); group rect {470, 320, 660 x 440} (five or six people behind the table, feet near y 900);
- *           nora = steps[0] {1340, 950, facing -1}; steps[0..3] (each 92 px further right: she steps aside);
- *           tickets[0..3] {1262 + 92 i, 950} (where a ticket slips in between her and the group);
+ *           (kept clear); group rect {409, 327, 783 x 590}: Family's crowd rect: C.crowd(g, {kind: 'family', ...group,
+ *           variant}) stands the family on y 917, its table line (y + .66 h) on this table top and its cake point on
+ *           `cake`; nora = steps[0] {1340, 950, facing -1} (at the edge of the group); steps[0..3] (each 92 px further
+ *           right: she steps aside); tickets[0..3] {1262 + 92 i, 950} (where a ticket slips in beside her);
  *           handIn {984, 610, to {1270, 620}} (a hand enters at the left edge of cam `nora`, over the low end of the
  *           table); door rect {1650, 196, 200 x 624}; window rect {250, 168, 310 x 290}.
  *   marks   nora, aside (= steps[3]), door {1750, 900}, row26 {1380, 950, facing -1}.
@@ -129,11 +139,13 @@
  *
  * ---------------------------------------------------------------------------------------------- the desk, the guides
  *   K.desk(g, x, y, s, {part: 'all' | 'back' (the chair) | 'front' (the desk), chair: false, facing 1 | -1, lw, seed})
- *       the small school desk (moss, ink line), the same drawing in the classroom and the bedroom. Origin: the floor
- *       under the seat's front edge; the sitter faces +x. At s 1: 242 wide (x -104..138), 238 high; -> page px
- *       {seat {x - 40, y - 118, floor, facing}, top {x + 74, y - 186, w 128}, topFront {x + 138, y - 191},
- *        back {x - 96, y - 238}, under {x + 80, y - 150}, x0, x1, floor, s, fs}. g null = anchors only. K.desk.DIM.
- *       Sized for a child 454 px tall (nora12): seat 118 above the floor, lid 186.
+ *       the small school desk (moss, ink line), the same drawing in the classroom and the bedroom. Origin (x, y): the
+ *       floor under the sitter (the seat point); the sitter faces +x. At s 1: x -70..169, 230 high; -> page px
+ *       {seat {x, y - 110, floor, facing}, top {x + 105, y - 186, w 128}, topNear {x + 41, y - 180},
+ *        topFront {x + 169, y - 191}, back {x - 60, y - 230}, under {x + 110, y - 150}, x0, x1, floor, s, fs}.
+ *       g null = anchors only. K.desk.DIM = these numbers. Sized to Family's seated child (familyLook().seat: 118, 198,
+ *       44 at figure scale 1 = seat 110, lid 184, near edge 41 ahead here): C.classKid(g, i, {x, y, scale: fs}) sits on
+ *       it as it is, and its `desk` callback can draw K.desk(g, x, y, s, {part: 'front'}).
  *   K.setGuides(g, result, {labels, band, safe, size}): a set's anchors, marks, floorY, the caption band and title safe,
  *       drawn over the frame (sheets and staging only).
  *   K.fanTick(t, on) -> {d, a, tick, period .75}: the bedroom fan's drawing and its tick, without drawing.
@@ -257,29 +269,30 @@
   const ROW26 = deepFreeze({ x: 1380, cam: { px: 1180, py: 620, z: 1.3 } });   // row 26: one mark x and one camera for classroom, familyKitchen and bedroom
 
   // ================================================================== THE SCHOOL DESK (moss, ink line)
-  // Local units at s = 1, origin = the floor under the sitter's seat edge, the sitter facing +x. Sized for a twelve-year-old
-  // (454 px tall): seat top 118 above the floor, desk top 186, chair back 238.
-  const DESK = deepFreeze({ seat: { x: -40, y: -118 }, top: { x: 74, y: -186, w: 128 }, topFront: { x: 138, y: -191 }, back: { x: -96, y: -238 }, under: { x: 80, y: -150 }, x0: -104, x1: 138, h: 238 });
+  // Local units at s = 1, origin = the floor under the sitter (the seat point), the sitter facing +x. Sized to Family's
+  // seated child (POPP.ep02.familyLook().seat: seat 118 and desk top 198 at figure scale 1, the desk's near edge 44 ahead
+  // = 110, 184 and 41 px here, where a figure is drawn at .93): seat top 110 above the floor, lid 180 (near) to 191 (far).
+  const DESK = deepFreeze({ seat: { x: 0, y: -110 }, top: { x: 105, y: -186, w: 128 }, topNear: { x: 41, y: -180 }, topFront: { x: 169, y: -191 }, back: { x: -60, y: -230 }, under: { x: 110, y: -150 }, x0: -70, x1: 169, h: 230 });
   function deskDraw(g, o, lw, P) {
     const part = o.part || 'all', ink = TOK.ink;
     g.strokeStyle = ink; g.lineWidth = lw;
     const quad = (pts, fill) => P.poly(pts, true, fill);
     if (part !== 'front' && o.chair !== false) {
-      quad([[-90, -108], [-81, -108], [-85, 0], [-94, 0]], TOK.mossDeep);                 // rear leg
-      quad([[-5, -108], [4, -108], [9, 0], [0, 0]], TOK.mossDeep);                        // front leg
-      thin(g, 0.8, () => P.rect(-87, -54, 90, 7, TOK.mossDeep));                         // stretcher
-      quad([[-93, -116], [-83, -116], [-91, -232], [-101, -232]], TOK.mossDeep);         // back post
-      P.rrect(-105, -238, 17, 66, 7, TOK.moss);                                          // the back board, edge-on
-      P.rrect(-97, -118, 110, 13, 5, TOK.moss);                                          // seat
+      quad([[-55, -100], [-46, -100], [-50, 0], [-59, 0]], TOK.mossDeep);                 // rear leg
+      quad([[30, -100], [39, -100], [44, 0], [35, 0]], TOK.mossDeep);                     // front leg
+      thin(g, 0.8, () => P.rect(-52, -50, 90, 7, TOK.mossDeep));                         // stretcher
+      quad([[-58, -108], [-48, -108], [-56, -224], [-66, -224]], TOK.mossDeep);          // back post
+      P.rrect(-70, -230, 17, 66, 7, TOK.moss);                                           // the back board, edge-on
+      P.rrect(-62, -110, 110, 13, 5, TOK.moss);                                          // seat
     }
     if (part !== 'back') {
-      quad([[30, -152], [39, -152], [35, 0], [26, 0]], TOK.mossDeep);                     // the frame: two legs and a foot rail
-      quad([[121, -152], [130, -152], [134, 0], [125, 0]], TOK.mossDeep);
-      thin(g, 0.8, () => P.rect(30, -36, 100, 7, TOK.mossDeep));
-      quad([[24, -170], [134, -179], [134, -152], [24, -152]], TOK.moss);                 // the book box under the lid
-      thin(g, 0.7, () => P.line(32, -161, 126, -167));
-      quad([[10, -180], [138, -191], [138, -179], [10, -168]], TOK.mossPale);             // the lid, sloped to the sitter
-      thin(g, 0.7, () => { g.beginPath(); g.ellipse(120, -191.5, 6, 2.2, -0.085, 0, TAU); g.fillStyle = TOK.mossDeep; g.fill(); g.stroke(); });   // the inkwell
+      quad([[61, -152], [70, -152], [66, 0], [57, 0]], TOK.mossDeep);                     // the frame: two legs and a foot rail
+      quad([[152, -152], [161, -152], [165, 0], [156, 0]], TOK.mossDeep);
+      thin(g, 0.8, () => P.rect(61, -36, 100, 7, TOK.mossDeep));
+      quad([[55, -170], [165, -179], [165, -152], [55, -152]], TOK.moss);                 // the book box under the lid
+      thin(g, 0.7, () => P.line(63, -161, 157, -167));
+      quad([[41, -180], [169, -191], [169, -179], [41, -168]], TOK.mossPale);             // the lid, sloped to the sitter
+      thin(g, 0.7, () => { g.beginPath(); g.ellipse(151, -191.5, 6, 2.2, -0.085, 0, TAU); g.fillStyle = TOK.mossDeep; g.fill(); g.stroke(); });   // the inkwell
     }
     return copy(DESK);
   }
@@ -292,7 +305,7 @@
       g.restore();
     }
     const p = q => ({ x: x + q.x * s * f, y: y + q.y * s });
-    return { seat: Object.assign(p(DESK.seat), { floor: y, facing: f }), top: Object.assign(p(DESK.top), { w: DESK.top.w * s }), topFront: p(DESK.topFront), back: p(DESK.back), under: p(DESK.under),
+    return { seat: Object.assign(p(DESK.seat), { floor: y, facing: f }), top: Object.assign(p(DESK.top), { w: DESK.top.w * s }), topNear: p(DESK.topNear), topFront: p(DESK.topFront), back: p(DESK.back), under: p(DESK.under),
       x0: x + (f > 0 ? DESK.x0 : -DESK.x1) * s, x1: x + (f > 0 ? DESK.x1 : -DESK.x0) * s, floor: y, s, fs: ADULT * s, facing: f };
   }
   // the desks of a room: which stand, how far each has slid in (from the left edge), and where a retract has taken them
@@ -300,7 +313,7 @@
     const n = slots.length, arr = Array.isArray(o.desks) ? o.desks : null, num = arr ? 0 : (o.desks === true ? n : +o.desks || 0), out = [];
     slots.forEach((S, i) => {
       const u = cl01(arr ? arr[i] : num - i); if (u <= 0) return;
-      out.push({ i, row: S.row, lane: S.lane, u, x: lerp(-(DESK.x1 + 14) * S.s, S.x, u), y: S.y, s: S.s, vis: 1, home: { x: S.x, y: S.y } });
+      out.push({ i, row: S.row, lane: S.lane, u, x: lerp(-(DESK.x1 + 14) * S.s, S.x, u), y: S.y, s: S.s, vis: 1 });
     });
     const r = cl01(o.retract), T = cfg && cfg.retract;
     if (r > 0 && T) {
@@ -314,7 +327,7 @@
   }
   const deskAnchor = (d, boy) => {
     const a = desk(null, d.x, d.y, d.s, {});
-    return { i: d.i, row: d.row, lane: d.lane, x: d.x, y: d.y, s: d.s, fs: a.fs, u: d.u, vis: d.vis, facing: 1, boy: !!boy, seat: a.seat, top: a.top, topFront: a.topFront, back: a.back, under: a.under };
+    return { i: d.i, row: d.row, lane: d.lane, x: d.x, y: d.y, s: d.s, fs: a.fs, u: d.u, vis: d.vis, facing: 1, boy: !!boy, seat: a.seat, top: a.top, topNear: a.topNear, topFront: a.topFront, back: a.back, under: a.under };
   };
   // draws the desks back to front; opts.sitter(g, deskAnchor in page px) is called between a desk's chair and its desk,
   // and may return a function drawn after the desk (arms on the lid)
@@ -356,12 +369,12 @@
     pillow: { x: 1404, y: 620, w: 142, h: 48 }, pillowPhone: { x: 1456, y: 626, rot: -0.3 },
     ns: { x0: 1212, x1: 1330, top: 646 },
     chair: { x: 860, y: 770 }, stand: { x: 1150, y: 596 }, rug: { x: 1005, y: 926, rx: 300, ry: 34 }, bedSeat: { x: 1686, y: 656, floor: 862 },
-    rows: [590, 340, 90], lanes: [{ dx: 0, y: 930, s: 1 }, { dx: -78, y: 890, s: 0.93 }, { dx: -156, y: 852, s: 0.86 }],
+    rows: [556, 306, 56], lanes: [{ dx: 0, y: 930, s: 1 }, { dx: -78, y: 890, s: 0.93 }, { dx: -156, y: 852, s: 0.86 }],
     order: [[1, 0], [1, 1], [1, 2], [0, 0], [0, 1], [0, 2], [2, 0], [2, 1], [2, 2]],
-    retract: { x: 1990, y: 836, s: 0.4, hideX: 1830 },
+    retract: { x: 1960, y: 836, s: 0.4, hideX: 1800 },
     cams: {
       wide: { px: 960, py: 540, z: 1 }, behind: { px: 700, py: 640, z: 1.5 }, nora: { px: 1010, py: 640, z: 1.7 }, close: { px: 1010, py: 570, z: 3 },
-      class: { px: 520, py: 640, z: 1.45 }, slats: { px: BR_GAP.cx, py: 440, z: 5 }, gap: { px: BR_GAP.cx, py: 484, z: 10 },
+      class: { px: 520, py: 640, z: 1.45 }, desk: { px: 400, py: 770, z: 3.2 }, slats: { px: BR_GAP.cx, py: 440, z: 5 }, gap: { px: BR_GAP.cx, py: 484, z: 10 },
       bed: { px: 1560, py: 610, z: 1.9 }, bedside: { px: 1300, py: 600, z: 3.2 }, fan: { px: 1704, py: 330, z: 4 }, row26: ROW26.cam,
     },
   });
@@ -379,15 +392,18 @@
     const deskA = {}; for (const d of desks) deskA[d.i] = deskAnchor(d, d.i === 0);
     const fan = fanTick(o.t, o.fan);
     const a = slats[W.after], b = slats[W.after + 1], gx = a.x + a.w, gw = b.x - gx;
-    const phoneAt = o.phone === 'pillow' ? { x: BR.pillowPhone.x, y: BR.pillowPhone.y, rot: BR.pillowPhone.rot, on: 'pillow' } : o.phone === false ? null : { x: BR.stand.x, y: BR.stand.y, rot: 0, on: 'stand' };
+    // the phone's two places, as Machine's phone wants them: its CENTRE, its scale (s 1 = 50 x 100 px) and its lean
+    const place = (b, rot, on) => ({ x: b.x + Math.sin(rot) * PHONE_S * 50, y: b.y - Math.cos(rot) * PHONE_S * 50, s: PHONE_S, rot, on, bottom: { x: b.x, y: b.y } });
+    const standPhone = place(BR.stand, 0, 'stand'), pillowPhone = place(BR.pillowPhone, BR.pillowPhone.rot, 'pillow');
+    const phoneAt = o.phone === 'pillow' ? pillowPhone : o.phone === false ? null : standPhone;
     const chair = { x: BR.chair.x, y: BR.chair.y, floor: BR.floorY, facing: 1, s: ADULT, h: ADULT_H };
     const bedSeat = { x: BR.bedSeat.x, y: BR.bedSeat.y, floor: BR.bedSeat.floor, facing: -1, s: ADULT, h: ADULT_H };
     return {
       slats, busX, desks, deskA, fan, phoneAt,
       state: { fanTick: fan.tick, fanD: fan.d, bus: busOn ? bus : null, desks: desks.length, phone: phoneAt ? phoneAt.on : null },
       anchors: {
-        chair, chairBack: { x: BR.chair.x - 86, y: BR.chair.y - 178 }, stand: { x: BR.stand.x, y: BR.stand.y, rot: 0, floor: BR.floorY }, phone: phoneAt,
-        pillow: copy(BR.pillow), pillowPhone: copy(BR.pillowPhone), bedSeat, bedTop: { x0: BR.bed.hx1, x1: FW, y: BR.bed.top },
+        chair, chairBack: { x: BR.chair.x - 86, y: BR.chair.y - 178 }, stand: { x: BR.stand.x, y: BR.stand.y, floor: BR.floorY }, phone: phoneAt, standPhone, pillowPhone,
+        pillow: copy(BR.pillow), bedSeat, bedTop: { x0: BR.bed.hx1, x1: FW, y: BR.bed.top },
         bedside: { x: (BR.ns.x0 + BR.ns.x1) / 2, y: BR.ns.top, w: BR.ns.x1 - BR.ns.x0 + 20 },
         window: { x: W.x0, y: W.y0, w: W.x1 - W.x0, h: W.y1 - W.y0 }, blind: { x: W.ix0, y: W.iy0, w: W.ix1 - W.ix0, h: W.slatBot - W.iy0 },
         slats: slats.map(s => ({ x: s.x, y: s.y, w: s.w, h: s.h, lit: s.lit })),
@@ -402,11 +418,12 @@
       },
     };
   }
-  function phoneFallback(g, lw, s) {   // a plain small phone: ink body, paper screen. Machine's phone replaces it through opts.phoneFn
-    s = s || 1;
-    g.save(); g.scale(s, s); g.lineWidth = lw / s;
-    g.beginPath(); g.roundRect(-22, -90, 44, 90, 7); g.fillStyle = TOK.ink; g.fill(); g.strokeStyle = TOK.line; g.stroke();
-    g.beginPath(); g.roundRect(-17, -84, 34, 72, 3); g.fillStyle = TOK.paper; g.fill();
+  const PHONE_S = 0.9;   // Machine's phone at s 1 is 50 x 100 px: 45 x 90 in the wide
+  function phoneFallback(g, lw, ps) {   // a plain small phone, centre origin: ink body, paper screen (until Machine's phone is loaded)
+    const w = 50 * ps, h = 100 * ps;
+    g.save(); g.lineWidth = lw;
+    g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 7 * ps); g.fillStyle = TOK.ink; g.fill(); g.strokeStyle = TOK.line; g.stroke();
+    g.beginPath(); g.roundRect(-w / 2 + 5 * ps, -h / 2 + 7 * ps, w - 10 * ps, h - 20 * ps, 3 * ps); g.fillStyle = TOK.paper; g.fill();
     g.restore();
   }
   function bedroomBack(g, o, F, pen, L, C) {
@@ -506,33 +523,41 @@
       P.rrect(c.x - 96, c.y - 182, 20, 78, 8, bg);                                                       // the back rest, edge-on
       P.rrect(c.x - 82, c.y, 160, 15, 6, bg);                                                            // seat
     }
-    { const s = BR.stand, fl = BR.floorY;
-      const Ps = pen(8);
+    // ---- the stand: a light tripod; its head is Machine's phoneStand (looked up now), the phone sits in it
+    const drawPhone = p => {
+      if (typeof o.phoneFn === 'function') { C.cast(o.phoneFn, p); return; }
+      if (K.has('phone')) {
+        try { K.phone(g, p.x, p.y, p.s, Object.assign({ rot: p.rot, t: o.t, lw }, o.phoneOpts || {})); return; } catch (e) { L.state.phoneError = String(e && e.message || e); }
+      }
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot); phoneFallback(g, lw, p.s); g.restore();
+    };
+    { const s = BR.stand, fl = BR.floorY, foot = s.y + 12 * PHONE_S, Ps = pen(8), onStand = L.phoneAt && L.phoneAt.on === 'stand';
       Ps.line(s.x, fl - 58, s.x - 50, fl + 2); Ps.line(s.x, fl - 58, s.x + 50, fl + 2); Ps.line(s.x, fl - 58, s.x + 10, fl + 8);
-      Ps.rect(s.x - 3.5, s.y + 12, 7, fl - 58 - s.y - 12, bg);
+      Ps.rect(s.x - 3.5, foot, 7, fl - 58 - foot, bg);
       Ps.rrect(s.x - 8, fl - 70, 16, 14, 4, bg);
-      Ps.rrect(s.x - 8, s.y + 8, 16, 12, 4, bg);
-      g.beginPath(); g.moveTo(s.x - 26, s.y - 8); g.lineTo(s.x - 26, s.y + 2); g.lineTo(s.x + 26, s.y + 2); g.lineTo(s.x + 26, s.y - 8); g.stroke();   // the cradle
-      g.beginPath(); g.roundRect(s.x - 26, s.y + 1, 52, 8, 3); g.fillStyle = bg; g.fill(); g.stroke();
+      Ps.rrect(s.x - 8, foot, 16, 12, 4, bg);
+      let head = false;
+      if (K.has('phoneStand')) { try { K.phoneStand(g, s.x, foot, PHONE_S, { layer: 'back', lw }); head = true; } catch (e) { L.state.standError = String(e && e.message || e); } }
+      if (!head) { g.beginPath(); g.roundRect(s.x - 28, foot - 6, 56, 6, 3); g.fillStyle = bg; g.fill(); g.stroke(); g.beginPath(); g.roundRect(s.x - 7, foot - 58, 14, 54, 4); g.fill(); g.stroke(); }
+      if (onStand) drawPhone(L.phoneAt);
+      if (head) K.phoneStand(g, s.x, foot, PHONE_S, { layer: 'front', lw });
+      else { g.beginPath(); g.roundRect(s.x - 22, foot - 15, 44, 10, 4); g.fillStyle = bg; g.fill(); g.stroke(); }
+      g.strokeStyle = F.ink; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
     }
-    // ---- the phone, small (Machine's phone through opts.phoneFn; else a plain one)
-    if (L.phoneAt) {
-      const p = L.phoneAt;
-      if (typeof o.phoneFn === 'function') C.cast(o.phoneFn, { x: p.x, y: p.y, rot: p.rot, s: 1, on: p.on });
-      else { g.save(); g.translate(p.x, p.y); g.rotate(p.rot); phoneFallback(g, lw, 1); g.restore(); }
-    }
+    // ---- the phone on the pillow
+    if (L.phoneAt && L.phoneAt.on === 'pillow') drawPhone(L.phoneAt);
   }
   function bedroomFront(g, o, F, pen, L) { frontDesks(g, o, F, pen, L); }
 
   // ================================================================== 2. THE CLASSROOM, SIXTEEN YEARS AGO (moss, ink line)
   const CL = deepFreeze({
     floorY: 900, skirt: [752, 772],
-    rows: [1050, 800, 550, 300, 50], lanes: [{ dx: 0, y: 900, s: 1 }, { dx: -78, y: 862, s: 0.93 }, { dx: -156, y: 826, s: 0.86 }],
+    rows: [1016, 766, 516, 266, 16], lanes: [{ dx: 0, y: 900, s: 1 }, { dx: -78, y: 862, s: 0.93 }, { dx: -156, y: 826, s: 0.86 }],
     front: { x: 1420, y: 900 }, board: { x: 1240, y: 226, w: 560, h: 330 },
     cams: { wide: { px: 960, py: 540, z: 1 }, front: { px: 1400, py: 640, z: 2 }, boy: { px: 790, py: 660, z: 2.8 }, class: { px: 560, py: 640, z: 1.5 }, row2: { px: 700, py: 650, z: 2 }, row26: ROW26.cam },
   });
   const CL_SLOTS = [];
-  CL.rows.forEach((rx, row) => CL.lanes.forEach((ln, lane) => { if (rx + ln.dx > -80) CL_SLOTS.push({ row, lane, x: rx + ln.dx, y: ln.y, s: ln.s }); }));
+  CL.rows.forEach((rx, row) => CL.lanes.forEach((ln, lane) => { if (rx + ln.dx > -120) CL_SLOTS.push({ row, lane, x: rx + ln.dx, y: ln.y, s: ln.s }); }));
   function classroomLayout(o) {
     const oo = Object.assign({}, o, { desks: o.desks == null ? true : o.desks, retract: 0 });
     const desks = deskStates(oo, CL_SLOTS, null), deskA = {};
@@ -648,10 +673,10 @@
   // ================================================================== 4. THE BUNK-BED ROOM, YEARS AGO (plum, cream line)
   const BK = deepFreeze({
     floorY: 900, skirt: [770, 790], x0: 600, x1: 1320, post: 26, top: 420,
-    up: { slatY: 548, slatH: 18, mat: 504, pillow: { x: 636, y: 464, w: 128, h: 40 } },
-    low: { mat: 742, rail: 786, under: 812, pillow: { x: 636, y: 702, w: 128, h: 40 } },
+    up: { slatY: 556, slatH: 18, mat: 512, pillow: { x: 636, y: 472, w: 128, h: 40 } },
+    low: { mat: 734, rail: 786, under: 812, pillow: { x: 636, y: 694, w: 128, h: 40 } },
     slat0: 640, slatW: 50, slatP: 72, nSlat: 9, heelSlat: 3, handSlat: 2,
-    cams: { full: { px: 960, py: 540, z: 1 }, wide: { px: 970, py: 610, z: 1.35 }, slats: { px: 890, py: 652, z: 3 }, top: { px: 760, py: 470, z: 3.2 }, bottom: { px: 770, py: 706, z: 3.2 }, heel: { px: 881, py: 600, z: 6 }, hand: { px: 809, py: 610, z: 6 }, under: { px: 960, py: 540, z: 1 } },
+    cams: { full: { px: 960, py: 540, z: 1 }, wide: { px: 970, py: 610, z: 1.35 }, slats: { px: 890, py: 652, z: 3 }, top: { px: 760, py: 478, z: 3.2 }, bottom: { px: 770, py: 700, z: 3.2 }, heel: { px: 881, py: 612, z: 6 }, hand: { px: 809, py: 618, z: 6 }, under: { px: 960, py: 540, z: 1 } },
   });
   const bkSlats = () => { const out = []; for (let i = 0; i < BK.nSlat; i++) out.push({ i, x: BK.slat0 + i * BK.slatP, y: BK.up.slatY, w: BK.slatW, h: BK.up.slatH }); return out; };
   // the same slats from underneath (opts.view 'below'): Ellie's view from her pillow, looking up
@@ -770,7 +795,7 @@
     const T = FK.table, cn = FK.cams.nora, steps = [0, 1, 2, 3].map(i => mark(FK.nora.x + i * FK.step, FK.floorY, -1));
     return { variant: ((+o.variant || +o.year || 0) % 3 + 3) % 3, anchors: {
       table: { x: T.x0, y: T.y, w: T.x1 - T.x0, h: 22 }, tableTop: { x0: T.x0, x1: T.x1, y: T.y }, cake: copy(FK.cake),
-      group: { x: 470, y: 320, w: 660, h: 440 }, nora: steps[0], steps,
+      group: { x: 409, y: 327, w: 783, h: 590 }, nora: steps[0], steps,
       tickets: [0, 1, 2, 3].map(i => ({ x: FK.nora.x - 78 + i * FK.step, y: FK.floorY })),
       handIn: { x: 960 - 960 / cn.z + (cn.px - 960), y: 610, to: { x: FK.nora.x - 70, y: 620 } },
       door: { x: 1650, y: 196, w: 200, h: 624 }, window: { x: 250, y: 168, w: 310, h: 290 },

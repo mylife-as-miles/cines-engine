@@ -1,5 +1,117 @@
 /*!
- * machine.js: HEADER TO BE WRITTEN LAST (the API). Work in progress.
+ * machine.js: Brain Dose Ep 02, "Machine and phone". The Relief Machine, its tickets and gear, the phone and its
+ * screens, the paper waveform, the tape, the six notes. Additive: everything is added through POPW.ep02.add and
+ * called as POPW.ep02.<name>(...). Load after pop_world.js and ep02_kit.js; no other kit file is needed.
+ * Sheets (what each piece looks like, at the sizes it is used): kit/sheets/machine/01_turnaround .. 05_paper (.html, .png).
+ *
+ * Shared rules
+ *   Props are (g, x, y, s, opts) -> anchors, in the page's px. Points are {x, y}; circles add r.
+ *   Rects of pieces that can be turned (ticket, phone, held tickets, wavePaper.flat) are given by their CENTRE:
+ *   {x, y, w, h, rot}. Rects of ticketBars are plain {x, y, w, h} (top left).
+ *   Motion comes only from opts.t (seconds, stepped on floor(t * 12)) and from state options (u 0-1 and the like).
+ *   Colours are tokens of POPW.ep02.TOK (pass a token NAME to any colour option). Ochre = the machine, its gear, its
+ *   tickets, its seal. rec = record lights and dots only (sixNotes' travelling dot uses it by default: dotColour).
+ *   Words are drawn only where they can be read: below about 9-12 px they become ruled bars, by themselves.
+ *
+ * machine(g, x, y, s, opts) -> anchors                              origin = the centre of its base, on a surface
+ *   Size: 1 unit = s px. The body is 93 units tall, 78 wide at the plinth; about 113 tall with the arm at rest.
+ *         Large in its own space: s 5 to 6. On the bedside table: s 1.15 to 1.25. The arm reaches 85 units from the shoulder.
+ *   turn      0 = three-quarter towards Nora (default) · 1 = facing us · 1.5 = its far side · 2 = its back (the hatch).
+ *             Any value from -0.55 (side on, gear window) to 2. Or yaw (degrees) directly.
+ *   facing    1 (default): its front points to screen right · -1: to screen left. Nothing is mirrored (type stays readable).
+ *   arm       'rest' | 'take' | 'offer' | 'offerUs' | 'tuck' | 'rise' | 'wait'   with u 0-1 and from (the pose it leaves, default 'rest')
+ *               rest     folded above the roof, grip empty
+ *               take     the grip goes down to the printed ticket on the tray (open on the way, closed at u 1)
+ *               offer    holds the ticket out by its end to a page point: to {x, y} (default: out in front, towards facing)
+ *               wait     the same as offer, with a small nod of the wrist every 2.5 s when t is given (the final take)
+ *               offerUs  holds the ticket up to the camera, face on (use with turn about 1)
+ *               tuck     puts the ticket down at a page point: to {x, y}, e.g. below the counter's edge (draw the counter's
+ *                        front after the machine if the hand should go behind it)
+ *               rise     lifts the ticket up, poised and ready (row 35)
+ *             hold true|false: a ticket in the grip (default: true for offer, wait, offerUs, tuck, rise). grip 0-1 opens the fingers.
+ *             ticket {...}: options of `ticket` for the held and the printed ticket (seal, edge, text, ...).
+ *             With from: 'take' the ticket turns up off the tray as u goes 0 to 0.5 and the tray is left empty.
+ *   print     0-1: a ticket slides out of the slot onto the tray (set it back to 0 once the arm holds it, unless from is 'take')
+ *   feed      0-1: paper goes in at the slot in the crown (0 = all of it above, 1 = gone). feedLen (units, 70), feedWave(q) -> -1..1
+ *   gear      true: a half-tooth step per drawing of t (the motor runs) · or a step count. Seen through the round window.
+ *   casing    0-1: the side door with the window swings open on the works (gear, pinion, mainspring, a needle on ticks)
+ *   tension   0-1: the mainspring winds tight, the needle climbs, the machine stands a little taller (posture -1..1 overrides)
+ *   hatch     0-1: the brass inspection hatch on its back opens on one square button. button {colour: 'cream', side, press 0-1}
+ *   stamp     0-1: the seal die under the brow comes down onto the tray (pair it with ticket: {seal})
+ *   shuffle   phase (0, 1, 2 ...: one small step per whole number; it rocks from foot to foot), dir 1 | -1.
+ *             machine.walk(u, n, stride) -> {dx, shuffle}: add dx to x and pass shuffle on.
+ *   squeak    0-1: three short ticks off a joint. squeakAt 'elbow' | 'shoulder' | 'wrist' | 'hatch' | 'feet' (default: elbow; feet while it shuffles)
+ *   also      lean (shear), squash, lw, ink, line (the cream edge colour), enamel, enamelShade, dark
+ *   -> { base, slot, tray, feed (the crown slot), feedTop (the paper's upper end), top,
+ *        tip (the grip), wrist, elbow, shoulder, reach, holding,
+ *        ticket {x, y, w, h, rot} (the held one; or the printed one on the tray, with flat: true), ticketPrint (the word on the held
+ *        ticket: for a thumb), ticketFree (its free end: where a hand would take it),
+ *        hatch {x, y, w, h}, button {x, y, w, h} (while the hatch is open and seen), die, gearWindow {x, y, r, rx} (null when unseen),
+ *        yaw, facing, box }
+ *
+ * ticket(g, x, y, s, opts) -> anchors                               origin = its centre · 400 x 200 px at s 1
+ *   s 1 is the smallest size at which its words are 22 px (ONE ADMISSION, NO. 002, the edge line; RELIEF is 60).
+ *   text 'RELIEF' | null · admit true (ONE ADMISSION above, NO. 002 up the stub) · ticks true (the ruled bars)
+ *   edge 'NEGATIVE REINFORCEMENT' | null: a band along the lower edge; edgeU 0-1 types it on
+ *   seal 0-1: the seal of approval lands (a scalloped ring and a tick, across the perforation)
+ *   price 0-1: a tail prints below the ticket, "One chance to find out."
+ *   flip 0-1: turns over to its back, a photograph: photo(g, rect) draws it (rect {x, y, w, h}, top left, in the ticket's
+ *             own units, already clipped); a plain group-photo stand-in otherwise
+ *   rot · mask(g, anchors): called last, in page px, for a thumb over the print (Cast's hand) · colour, print, ink, lw
+ *   -> { centre, rect, corners[4], ends {L, R}, print (the word), admit, stub, seal {x, y, r}, edge, price, bottom, top,
+ *        back (true when the back shows), photo, s, rot }
+ *
+ * ticketBars(g, {xs, top, floorY | floorAt(x, i), w 64, u | us[] (0-1: each bar grows from the floor), text 'RELIEF' | null,
+ *                feet true, wobble, colour, print, ink, lw}) -> { bars: [{x, top, floor, rect, foot} | null], gaps: [{x, w, cx}], w }
+ *   Tall tickets stood on end as bars, each on two little brass feet on that floor (page px; no origin).
+ *
+ * gear(g, x, y, r, {teeth 12, a (rad), step (half teeth), depth, holes 5, colour, shade, ink, lw}) -> { centre, r, root, teeth, pitch, tooth, tip(i) }
+ *
+ * phone(g, x, y, s, opts) -> anchors                                origin = its centre · 50 x 100 px at s 1 · rot
+ *   An invented handset: ink body, paper screen. Close-up s 10 (words read with the frame at 480 px wide); words are
+ *   22 px or more from about s 6; below s 2.9 they are ruled bars; below s 1.6 only the dot, the trace and blocks remain.
+ *   screen 'recorder' (default) | 'message' | 'draft' | 'off'
+ *   recorder  state 'recording' (the dot is lit; with t it blinks and the trace runs) | 'stopped' | 'deleted' (the trace gone)
+ *             u 0-1 (how much of the take is on the trace) · trace(q, i) -> 0-1 (your own levels) · pulse 0-1 (row 27: her pulse)
+ *             press 'del' | 'send' · dot true|false (force the light)        -> dot, trace, bin, del, send
+ *   message   header `ELLIE • little sister` with dot 0-1 (the red dot beside her name; dotBlink with t)
+ *             text (the bubble `Still awake? Can you send the boat song?`; false hides it)
+ *             voice (the voice message: false hides it) with playing true|false and u 0-1 (progress)
+ *             transcript 0-1 (`How does it end again?`, a word at a time) · reply 'none' | 'empty' (a dashed place) | 'sent'
+ *             compose 'idle' | 'recording' | 'stopped' · press 'send'        -> dot, text, bubble, play, transcript, reply, recDot, send
+ *   draft     ruled lines, no words: lines 4, typed 0-1, cursor true|false (default: it blinks with t), close 0-1 (the lines
+ *             go, then the field shuts) · press 'send'                        -> cursor, field, send
+ *   also      body, rim, paper, ink, lw
+ *   -> the screen's anchors above, and { centre, body, screen, top, bottom, left, right, corners[4], s, rot }
+ *      (hands are Cast's: draw the back layer, the phone, then the thumb on `send` / `del` / `bin`)
+ *
+ * phoneStand(g, x, y, s, {layer 'all' | 'back' | 'front', lean, phone (the phone's s, default s), colour, shade, ink})
+ *   origin = its foot's centre on a surface. -> { base, seat, phone (the centre for that phone), phoneAt(s), rot, top }
+ *   Draw layer 'back', the phone at .phone, then layer 'front'.
+ *
+ * recLight(g, x, y, r, {on true | 0-1 (it pops on), blink (with t), ring 0-1 (one flat ring opening), socket, off}) -> { x, y, r, on }
+ *
+ * wavePaper(g, x, y, s, opts) -> anchors                            origin = the left end of the strip, on its centre line
+ *   A paper strip 150 units high with one ink line; world X runs along it (0 to 1900): the bus's peak at 560, the fan's
+ *   peak at 980, the flat stretch from 1250 to 1560 (wavePaper.AT; `at` overrides).
+ *   w (the length shown, default 1900) · scroll (the world X at the left end: track by raising it) · drawn 0-1 (how far the line is inked)
+ *   bus 0-1 (a tiny bus rides over the first peak) · fan 0-1 (the second peak gives way to a small fan; with t it turns and wobbles)
+ *   rot (e.g. Math.PI / 2 to hang it) · colour, trace, traceW, ink, lw
+ *   -> { left, right, rect, flat {x, y, w, h, rot, a, b} (where the laugh should be; a and b are its ends on the line),
+ *        peak, bus {x, y, rot}, fan {x, y, r}, pen (the inked end), at(X) -> the line's point at world X, h }
+ *   Into the machine: machine {feed} draws the same line going in at its crown; bring the strip's end to machine.feed.
+ *
+ * tape(g, {path: [{x, y}, ...] (page px, smoothed), u 0-1 (how much of the path has tape on it), w 18, r 78 (the reel),
+ *          side 1 | -1 (which side of the path the reel sits), spool {x, y} | false, empties, colour 'soft', reel, ink, lw})
+ *   -> { head {x, y, ang}, spool {x, y, r, wound}, start, length, at(q) -> {x, y, ang} }   (follow it backwards with at(q))
+ *
+ * sixNotes(g, x, y, s, opts) -> anchors                             origin = the left end of its plain line
+ *   Six marks at the tune's heights (EP.SONG.step, EP.SONG.at) and a dashed, empty seventh place. w 560 (four beats), stepH 30.
+ *   u: the travelling dot; 0 = on "Lit", 5 = on "me", 6 = in the empty place (-1 or no u: no dot). Marks fill as it passes.
+ *      sixNotes.uAt(sec) gives u for a time in seconds after "Lit".
+ *   stamp 0-1 (the machine's seal die comes down on "me") · seal 0-1 (the seal it leaves) · cut 0-1 (the line that ends the figure; default = seal)
+ *   show 0-1 (the marks arrive one by one) · ink 'line', hollow 'forest' (the ground's colour), dotColour 'rec', sealColour 'ochre', lw
+ *   -> { marks[6], slot {x, y, w, h}, me, dot, die, line {a, b}, top, w, h }
  */
 (function (root) {
   'use strict';
@@ -18,10 +130,11 @@
   const hash = (a, b) => { const h = Math.imul((a | 0) ^ 0x45d9f3b, 0x27d4eb2d) ^ Math.imul((b | 0) + 0x165667b1, 0x85ebca6b); return (h ^ (h >>> 15)) | 0; };
   const jit = (i, s) => ((hash(i, s) >>> 0) % 1000) / 1000 - 0.5;
   const pt = p => (Array.isArray(p) ? { x: p[0], y: p[1] } : p);
-  function col(c, d) {
+  const TOKV = new Set(Object.keys(TOK).map(k => TOK[k]).filter(v => typeof v === 'string').map(v => v.toUpperCase()));
+  function col(c, d) {   // a token's name (or one of the tokens' own values); anything else is refused
     if (c == null || c === true) c = d;
-    const v = TOK[c] || c;
-    if (typeof v !== 'string' || v[0] !== '#') throw new Error('ep02 machine.js: colour "' + c + '" is not a token of POPW.ep02.TOK');
+    const v = typeof TOK[c] === 'string' ? TOK[c] : (typeof c === 'string' && TOKV.has(c.toUpperCase()) ? c : null);
+    if (!v) throw new Error('ep02 machine.js: colour "' + c + '" is not a token of POPW.ep02.TOK');
     K.guard(v, 'machine.js colour');
     return v;
   }
@@ -86,7 +199,7 @@
   // ================================================================== THE TICKET
   // Local units: 400 x 200, centre origin; the stub is the right 78. Marcellus capitals, forest print on the ticket ochre.
   const TK = { w: 400, h: 200, stub: 78, r: 13, notch: 13, perf: 5.5, band: 34, tail: 58 };
-  const TKX = TK.w / 2 - TK.stub, TKC = (-TK.w / 2 + TKX) / 2;   // the perforation x; the main part's centre x
+  const TKX = TK.w / 2 - TK.stub, TKC = (-TK.w / 2 + TKX) / 2, TCX = TKC - 12, SEALR = 36;   // the perforation x; the main part's centre x; the print's centre x (room is left for the seal)
   function ticketPath(g) {
     const w = TK.w / 2, h = TK.h / 2, r = TK.r;
     g.moveTo(-w + r, -h); g.lineTo(TKX - TK.perf, -h); g.arc(TKX, -h, TK.perf, Math.PI, 0, true);
@@ -111,35 +224,35 @@
     const text = o.text === undefined ? 'RELIEF' : o.text;
     // the price: a tail the machine prints below the ticket
     if (price > 0) {
-      const tw = (TKX + w) - 44, tx = -w + 22, th = TK.tail * price;
+      const tw = (TKX + w) - 20, tx = -w + 10, th = TK.tail * price;
       g.beginPath(); g.roundRect(tx, h - 6, tw, th + 6, [0, 0, 6, 6]); g.fillStyle = paperC; g.fill(); g.strokeStyle = ink; g.stroke();
       g.save(); g.beginPath(); g.rect(tx, h, tw, th); g.clip();
       g.fillStyle = print; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      if (!greek) { g.font = `400 27px ${SERIF}`; ls(g, 0.4); g.fillText('One chance to find out.', tx + tw / 2, h + th - 18); ls(g, 0); }
+      if (!greek) { let fs = 26; g.font = `400 ${fs}px ${SERIF}`; ls(g, 0.3); const wd = g.measureText('One chance to find out.').width; if (wd > tw - 26) { fs *= (tw - 26) / wd; g.font = `400 ${fs}px ${SERIF}`; } g.fillText('One chance to find out.', tx + tw / 2, h + th - 18); ls(g, 0); }
       else g.fillRect(tx + 24, h + th - 30, tw - 48, 9);
       g.restore();
     }
     g.beginPath(); ticketPath(g); g.fillStyle = paperC; g.fill();
     g.save(); g.beginPath(); ticketPath(g); g.clip();
-    if (edge) { g.fillStyle = col(o.bandColour, 'ochre'); g.fillRect(-w, h - TK.band, TKX + w, TK.band); }
+    if (edge) { g.fillStyle = col(o.bandColour, 'ochre'); g.fillRect(-w, h - TK.band, TK.w, TK.band); }
     // the perforation
-    g.strokeStyle = print; g.lineWidth = Math.max(lw * 0.8, 1.6); g.setLineDash([7, 7]); seg(g, TKX, -h + 10, TKX, h - 10); g.setLineDash([]);
+    g.strokeStyle = print; g.lineWidth = Math.max(lw * 0.8, 1.6); g.setLineDash([7, 7]); seg(g, TKX, -h + 10, TKX, edge ? h - TK.band - 5 : h - 10); g.setLineDash([]);
     if (price > 0) { g.setLineDash([5, 6]); seg(g, -w + 30, h - 1.5, TKX - 26, h - 1.5); g.setLineDash([]); }
     g.fillStyle = print; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     const dy = edge ? -15 : 0;
     if (tiny) {   // far away: ink bars where the words are
-      if (text) g.fillRect(TKC - 92, -20 + dy, 184, 34);
-      if (o.admit !== false) g.fillRect(TKC - 70, -62 + dy, 140, 9);
-      g.fillRect(TKX + 32, -52, 12, 104);
+      if (text) g.fillRect(TCX - 92, -20 + dy, 184, 34);
+      if (o.admit !== false) g.fillRect(TCX - 70, -62 + dy, 140, 9);
+      g.fillRect(TKX + 32, -52 + dy, 12, 104);
     } else {
       if (o.admit !== false) {
-        if (greek) g.fillRect(TKC - 84, -64 + dy, 168, 10);
-        else { g.font = `400 22px ${SERIF}`; ls(g, 3.2); g.fillText('ONE ADMISSION', TKC + 1.6, -48 + dy); }
+        if (greek) g.fillRect(TCX - 84, -64 + dy, 168, 10);
+        else { g.font = `400 22px ${SERIF}`; ls(g, 3.2); g.fillText('ONE ADMISSION', TCX + 1.6, -46 + dy); }
       }
-      if (text) { g.font = `400 66px ${SERIF}`; ls(g, 5); g.fillText(String(text), TKC + 2.5, 24 + dy); }
+      if (text) { g.font = `400 60px ${SERIF}`; ls(g, 5); g.fillText(String(text), TCX + 2.5, 22 + dy); }
       // NO. 002 up the stub
       if (o.admit !== false) {
-        g.save(); g.translate(TKX + 47, 0); g.rotate(-Math.PI / 2);
+        g.save(); g.translate(TKX + 47, dy); g.rotate(-Math.PI / 2);
         if (greek) g.fillRect(-52, -8, 104, 10); else { g.font = `400 22px ${SERIF}`; ls(g, 2.6); g.fillText('NO. 002', 1.3, 0); }
         g.restore();
       }
@@ -147,16 +260,21 @@
     }
     // the ruled ticks under the word (not a code that scans: plain bars)
     if (o.ticks !== false && !tiny) {
-      const y0 = 50 + dy, n = 26; let x = TKC - 84;
-      for (let i = 0; i < n && x < TKC + 84; i++) { const bw = 2 + ((hash(i, 5) >>> 0) % 3) * 1.4; g.fillRect(x, y0, bw, edge ? 15 : 22); x += bw + 2.6 + ((hash(i, 9) >>> 0) % 2) * 1.6; }
+      const y0 = 48 + dy, n = 26; let x = TCX - 84;
+      for (let i = 0; i < n && x < TCX + 84; i++) { const bw = 2 + ((hash(i, 5) >>> 0) % 3) * 1.4; g.fillRect(x, y0, bw, edge ? 15 : 22); x += bw + 2.6 + ((hash(i, 9) >>> 0) % 2) * 1.6; }
     }
     if (edge) {
       const n = Math.round(cl01(o.edgeU == null ? 1 : o.edgeU) * edge.length), str = edge.slice(0, n);
-      if (greek) g.fillRect(-w + 26, h - 22, (TKX + w - 52) * n / edge.length, 9);
-      else { g.font = `400 22px ${SERIF}`; ls(g, 1.1); g.textAlign = 'left'; g.fillStyle = print; g.fillText(str, -w + 21, h - 9.5); ls(g, 0); }
+      if (greek) g.fillRect(-w + 26, h - 22, (TK.w - 52) * n / edge.length, 9);
+      else {   // across the whole lower edge, typed on from the left; it keeps its place while it grows
+        let fs = 22, sp = 1.1; g.font = `400 ${fs}px ${SERIF}`; ls(g, sp); let full = g.measureText(edge).width;
+        if (full > TK.w - 40) { sp = 0.2; ls(g, sp); full = g.measureText(edge).width; }
+        if (full > TK.w - 40) { fs *= (TK.w - 40) / full; g.font = `400 ${fs}px ${SERIF}`; full = TK.w - 40; }
+        g.textAlign = 'left'; g.fillStyle = print; g.fillText(str, -full / 2, h - 9.5); ls(g, 0);
+      }
     }
     const seal = cl01(o.seal);
-    if (seal > 0) { const k = 1 + 0.16 * (1 - seal); g.save(); g.translate(TKX - 44, 44 + dy * 0.4); g.scale(k, k); sealMark(g, 0, 0, 43, print, Math.max(lw, 2.2)); g.restore(); }
+    if (seal > 0) { const k = 1 + 0.16 * (1 - seal); g.save(); g.translate(TKX - 14, edge ? 30 : 46); g.scale(k, k); sealMark(g, 0, 0, SEALR, print, Math.max(lw, 2.2)); g.restore(); }
     g.restore();
     g.beginPath(); ticketPath(g); g.strokeStyle = ink; g.lineWidth = lw; g.stroke();
     return { dy };
@@ -208,9 +326,9 @@
     const R = (cx, cy, rw, rh) => Object.assign(P(cx, cy), { w: rw * s * kx, h: rh * s, rot });   // a rect given by its CENTRE (it may be turned)
     const a = {
       centre: P(0, 0), rect: R(0, 0, TK.w, TK.h), corners: [P(-w, -h), P(w, -h), P(w, h), P(-w, h)], ends: { L: P(-w, 0), R: P(w, 0) },
-      print: R(TKC, 2 + dy, 268, 70), admit: R(TKC, -56 + dy, 220, 26), stub: R(TKX + 39, 0, 78, TK.h),
-      seal: Object.assign(P(TKX - 44, 44 + dy * 0.4), { r: 43 * s }), edge: R(TKC, h - TK.band / 2, TKX + w, TK.band),
-      price: R(TKC, h + TK.tail / 2, TKX + w - 44, TK.tail), bottom: P(TKC, h + TK.tail * cl01(o.price)), top: P(0, -h),
+      print: R(TCX, 2 + dy, 250, 64), admit: R(TCX, -54 + dy, 220, 26), stub: R(TKX + 39, 0, 78, TK.h),
+      seal: Object.assign(P(TKX - 14, o.edge ? 30 : 46), { r: SEALR * s }), edge: R(0, h - TK.band / 2, TK.w, TK.band),
+      price: R(TKC, h + TK.tail / 2, TKX + w - 20, TK.tail), bottom: P(TKC, h + TK.tail * cl01(o.price)), top: P(0, -h),
       back, photo: photo ? R(photo.x + photo.w / 2, photo.y + photo.h / 2, photo.w, photo.h) : null, s, rot,
     };
     if (typeof o.mask === 'function') o.mask(g, a);   // e.g. Nora's thumb over the print (Cast's), in page px
@@ -292,7 +410,7 @@
   };
   const POSES = {   // degrees, in the machine's own frame (az 0 = its front, 90 = its +x side; el 0 = level, 90 = up)
     rest: { az1: -6, el1: 104, az2: 24, el2: -14, azh: 24, elh: -70, open: 0 },
-    rise: { az1: -4, el1: 98, az2: 6, el2: 30, azh: 6, elh: -6, open: 0 },
+    rise: { az1: -4, el1: 100, az2: 6, el2: 16, azh: 6, elh: -4, open: 0 },
   };
   function camOf(yaw, f) {
     const c = Math.cos(yaw), s = Math.sin(yaw);
@@ -680,7 +798,7 @@
       drawTicketIn(F, null);
       const W2 = TK.w / 2, at = (lx, ly) => ({ x: F.o[0] + F.u[0] * lx + F.v[0] * ly, y: F.o[1] + F.u[1] * lx + F.v[1] * ly });
       A.ticket = Object.assign(at(0, 0), { w: TK.w * sc, h: TK.h * sc, rot: Math.atan2(F.u[1], F.u[0]) });
-      A.ticketPrint = Object.assign(at(TKC, 2), { w: 268 * sc, h: 70 * sc });
+      A.ticketPrint = Object.assign(at(TCX, 2), { w: 250 * sc, h: 64 * sc });
       A.ticketFree = at(flipE > 0 || usPose > 0.5 ? W2 : -W2, 0);
     }
     // ---- a squeak: three short ticks off a joint (they open and close with squeak 0-1); nothing is written
@@ -922,7 +1040,7 @@
   const gauss = (X, c, w) => Math.exp(-((X - c) * (X - c)) / (2 * w * w));
   function wpLevel(X, at, fanU) {   // 0-1: the line's height above its base at X
     const fl = at.flat, m = X <= fl[0] - 36 ? 1 : X >= fl[1] + 36 ? 1 : X >= fl[0] && X <= fl[1] ? 0 : X < fl[0] ? (fl[0] - X) / 36 : (X - fl[1]) / 36;
-    const rip = 0.035 * Math.sin(X * 0.21) + 0.03 * Math.sin(X * 0.083 + 1) + 0.02 * Math.sin(X * 0.47 + 2);
+    const rip = 0.03 * Math.sin(X * 0.17) + 0.03 * Math.sin(X * 0.083 + 1) + 0.01 * Math.sin(X * 0.41 + 2);
     const hills = 0.72 * gauss(X, at.bus, 86) + 0.8 * (1 - (fanU || 0)) * gauss(X, at.fan, 40) + 0.26 * gauss(X, at.bus - 330, 46) + 0.2 * gauss(X, at.fan + 150, 30) + 0.34 * gauss(X, fl[1] + 190, 52) + 0.16 * gauss(X, at.bus + 215, 34);
     return Math.max(0, (0.07 + rip + hills)) * smooth(m);
   }
@@ -941,13 +1059,14 @@
     for (let X = sc; X <= X1 + 0.01; X += 3) { const yy = Y(X); if (X === sc) g.moveTo(0, yy); else g.lineTo(X - sc, yy); }
     g.strokeStyle = col(o.trace, 'ink'); g.lineWidth = Math.max(lw, (o.traceW || 4.2)); g.stroke();
     const A = {};
-    // the fan where the second peak was: a hub and three blades, turning with a wobble
+    // the fan where the second peak was: a small desk fan seen from the front (guard ring, three blades), turning with a wobble
     if (fanU > 0 && at.fan >= sc - 80 && at.fan <= sc + W + 80) {
-      const R = 46 * smooth(fanU), cx = at.fan - sc + (o.t != null ? [0, 1.6, 0, -1.6][d12 % 4] : 0), cy = Y(at.fan) - R - 7, a0 = (o.t != null ? d12 * 0.42 : 0.3) + (o.fanA || 0);
-      g.save(); g.translate(cx, cy); g.rotate(o.t != null ? [0.05, 0, -0.05, 0][d12 % 4] : 0);
-      g.strokeStyle = TOK.ink; g.lineWidth = Math.max(lw, 3.4); seg(g, 0, 0, 0, R + 7);
-      for (let i = 0; i < 3; i++) { const a = a0 + i * TAU / 3; g.save(); g.rotate(a); g.beginPath(); g.moveTo(R * 0.12, 0); g.bezierCurveTo(R * 0.35, -R * 0.34, R * 0.9, -R * 0.3, R, 0); g.bezierCurveTo(R * 0.9, R * 0.14, R * 0.4, R * 0.12, R * 0.12, 0); g.closePath(); g.fillStyle = TOK.ink; g.fill(); g.restore(); }
-      g.beginPath(); g.arc(0, 0, R * 0.16, 0, TAU); g.fillStyle = TOK.paper; g.fill(); g.stroke();
+      const R = 42 * smooth(fanU), cx = at.fan - sc + (o.t != null ? [0, 1.6, 0, -1.6][d12 % 4] : 0), by = Y(at.fan), cy = by - R - 10, a0 = (o.t != null ? d12 * 0.42 : 0.3) + (o.fanA || 0);
+      g.strokeStyle = TOK.ink; g.lineWidth = Math.max(lw, 3.6); seg(g, cx, by - 10, cx, by); seg(g, cx - R * 0.5, by, cx + R * 0.5, by);
+      g.save(); g.translate(cx, cy); g.rotate(o.t != null ? [0.06, 0, -0.06, 0][d12 % 4] : 0);
+      g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fillStyle = col(o.colour, 'paper'); g.fill(); g.stroke();
+      for (let i = 0; i < 3; i++) { const a = a0 + i * TAU / 3, r = R * 0.8; g.save(); g.rotate(a); g.beginPath(); g.moveTo(r * 0.12, 0); g.bezierCurveTo(r * 0.3, -r * 0.42, r * 0.92, -r * 0.36, r, -r * 0.04); g.bezierCurveTo(r * 0.9, r * 0.16, r * 0.4, r * 0.12, r * 0.12, 0); g.closePath(); g.fillStyle = TOK.ink; g.fill(); g.restore(); }
+      g.beginPath(); g.arc(0, 0, R * 0.15, 0, TAU); g.fillStyle = col(o.colour, 'paper'); g.fill(); g.lineWidth = Math.max(lw, 2.6); g.stroke();
       g.restore(); A.fan = Object.assign(P(cx, cy), { r: R * s });
     } else A.fan = Object.assign(P(at.fan - sc, Y(at.fan)), { r: 0 });
     // the bus: a tiny ink bus riding the line over the first peak

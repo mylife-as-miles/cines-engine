@@ -10,26 +10,27 @@
 
   // ---------------------------------------------------------------- 1: the line-up
   P[1] = () => {
-    S.head(1, OF, 'The line-up', 'Everyone standing on one floor at the adult figure scale ' + A + ' (shown x 1.42). Heights per POPP.ep02.SCALE: Ellie at six 0.60 of the adult, the boy 0.80; the class 0.74 to 0.85.');
-    const Z = 1.42, sc = A * Z;
+    S.head(1, OF, 'The line-up', 'Everyone on one floor at the figure scale ' + A + ' (shown x 1.3), Nora beside them (kit/nora.js) as the measure: the adult = Nora at 28. Ellie at six 0.60 of the adult, the boy 0.80, the class 0.75 to 0.85.');
+    const Z = 1.3, sc = A * Z;
     function lineup(g, w, h, small) {
-      const gy = h - 70, cols = [[0, 760, TOK.night], [760, 430, TOK.plum], [1190, w - 1190, TOK.moss]];
+      const gy = h - 70, cols = [[0, 640, TOK.night], [640, 520, TOK.plum], [1160, w - 1160, TOK.moss]];
       for (const c of cols) { g.fillStyle = c[2]; g.fillRect(c[0], 0, c[1], h); }
       g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, gy, w, h - gy);
-      const AH = 592 * sc;
+      const AH = C.familyLook().adultHeight * sc;
       g.save(); g.setLineDash([10, 10]); g.lineWidth = 1.5;
       for (const [f, name] of [[1, 'adult 1.00'], [.8, '0.80'], [.6, '0.60']]) { g.strokeStyle = TOK.line; g.globalAlpha = .55; g.beginPath(); g.moveTo(0, gy - AH * f); g.lineTo(w, gy - AH * f); g.stroke(); g.globalAlpha = 1;
         if (!small) { g.font = '700 17px Lato, sans-serif'; g.fillStyle = TOK.line; g.fillText(name, 12, gy - AH * f - 8); } }
       g.restore();
-      const who = [['ellie', 380, 'Ellie, grown, with the baby'], ['ellie6', 975, 'Ellie at six'], ['boy', 1400, 'the boy'], [0, 1650, 'class 0'], [1, 1880, 'class 1'], [4, 2100, 'class 4'], [9, 2310, 'class 9']];
+      const who = [['nora28', 170, 'Nora at 28 (reference)'], ['ellie', 450, 'Ellie, grown, with the baby'], ['nora10', 780, 'Nora at 10 (reference)'], ['ellie6', 1010, 'Ellie at six'], ['nora12', 1290, 'Nora at 12 (reference)'], ['boy', 1500, 'the boy'], [0, 1690, 'class 0'], [3, 1860, 'class 3'], [5, 2020, 'class 5'], [7, 2180, 'class 7'], [12, 2340, 'class 12']];
       for (const [id, x, name] of who) {
+        if (typeof id === 'string' && !C.cast[id]) continue;
         const o = { x, y: gy, scale: sc, drawing: 0 };
         const info = typeof id === 'number' ? C.classKid(g, id, Object.assign({ stand: 1 }, o)) : C.figure(g, id, o);
         if (!small) { g.font = '700 18px Lato, sans-serif'; g.fillStyle = TOK.line; g.textAlign = 'center'; g.fillText(name, x, gy + 30);
-          g.font = '400 15px Lato, sans-serif'; g.fillText('head top ' + ((gy - info.head[1]) / AH).toFixed(3) + ' of the adult', x, gy + 52); g.textAlign = 'left'; }
+          g.font = '400 15px Lato, sans-serif'; g.fillText(((gy - info.head[1]) / AH).toFixed(3) + ' of the adult', x, gy + 52); g.textAlign = 'left'; }
       }
     }
-    S.cell(60, 220, 2440, 960, TOK.night, 'At the size of a close two-shot (the adult about 780 px tall). Fields: night (Ellie\'s kitchen), plum (the bunk room), moss (the classroom).', (g, w, h) => lineup(g, w, h));
+    S.cell(60, 220, 2440, 960, TOK.night, 'At the size of a close two-shot (the adult about 690 px tall). Fields: night (Ellie\'s kitchen), plum (the bunk room), moss (the classroom).', (g, w, h) => lineup(g, w, h));
     S.cell(60, 1226, 480, 189, TOK.night, '', (g, w, h) => { g.scale(480 / 2440, 480 / 2440); lineup(g, 2440, 960, true); });
     S.txt('The same, 480 px wide', 560, 1250, 18, { c: TOK.ink });
   };
@@ -40,11 +41,12 @@
     row(60, 215, 296, 640, 10, 8, TOK.night, (g, w, h, i) => { C.figure(g, 'ellie', { x: w * .47, y: h - 30, scale: A, pose: 'e2_ellie_sway', drawing: i }); }, i => 'sway ' + i);
     S.sec('The thumb taps twice (opts.tap = seconds since the pattern began; contacts at .25 s and .50 s, as the heel)', 928);
     const names = ['0 rest (4 f)', '1 lift (2 f)', '2 CONTACT (4 f)', '3 lift (2 f)', '4 CONTACT (4 f)', '5 rest'], ts = [0, 4.5 / 24, 6.5 / 24, 10.5 / 24, 12.5 / 24, 1];
-    row(60, 960, 250, 250, 10, 6, TOK.night, (g, w, h, i) => { g.translate(-430, -330); C.figure(g, 'ellie', { x: 170, y: 1010, scale: A * 2.1, pose: 'e2_ellie_sway', drawing: 0, tap: ts[i] }); }, i => names[i]);
-    S.cell(1630, 960, 296, 430, TOK.night, 'phone: false, baby: \'asleep\'', (g, w, h) => { C.figure(g, 'ellie', { x: w * .47, y: h - 20, scale: A * .7, pose: 'e2_ellie_sway', drawing: 2, phone: false, baby: 'asleep' }); });
-    S.cell(1936, 960, 296, 430, TOK.night, 'facing -1, baby: \'cry\'', (g, w, h) => { C.figure(g, 'ellie', { x: w * .53, y: h - 20, scale: A * .7, facing: -1, pose: 'e2_ellie_sway', drawing: 5, baby: 'cry', babyDrawing: 2 }); });
-    frame480(60, 1150 + 90, TOK.night, '', (g) => { for (let i = 0; i < 4; i++) C.figure(g, 'ellie', { x: 330 + i * 420, y: 960, scale: A, pose: 'e2_ellie_sway', drawing: i * 2, tap: i === 3 ? 6.5 / 24 : null }); });
-    S.txt('480 px wide: a 1920 frame, sway 0 2 4 and a tap', 560, 1260, 18, { c: TOK.ink });
+    const M = document.createElement('canvas').getContext('2d');
+    row(60, 960, 230, 250, 8, 6, TOK.night, (g, w, h, i) => { const o = { x: 0, y: 0, scale: A * 2.3, pose: 'e2_ellie_sway', drawing: 0, tap: ts[i] }, m = C.figure(M, 'ellie', o);
+      g.translate(w * .46 - m.phone[0], h * .52 - m.phone[1]); C.figure(g, 'ellie', o); }, i => names[i]);
+    S.cell(1500, 960, 220, 400, TOK.night, 'phone: false, baby: \'asleep\'', (g, w, h) => { C.figure(g, 'ellie', { x: w * .45, y: h - 16, scale: A * .68, pose: 'e2_ellie_sway', drawing: 2, phone: false, baby: 'asleep' }); });
+    S.cell(1730, 960, 220, 400, TOK.night, 'facing -1, baby: \'cry\'', (g, w, h) => { C.figure(g, 'ellie', { x: w * .55, y: h - 16, scale: A * .68, facing: -1, pose: 'e2_ellie_sway', drawing: 5, baby: 'cry', babyDrawing: 2 }); });
+    frame480(1960, 960, TOK.night, '480 px wide: a 1920 frame, sway 0 2 4 and a tap', (g) => { for (let i = 0; i < 4; i++) C.figure(g, 'ellie', { x: 330 + i * 420, y: 960, scale: A, pose: 'e2_ellie_sway', drawing: i * 2, tap: i === 3 ? 6.5 / 24 : null }); });
   };
 
   // ---------------------------------------------------------------- 3: Ellie steadies the head; the baby

@@ -1,7 +1,7 @@
 'use strict';
 window.SHEET = function (S) {
   const { panel, sam, page, text, TOK } = S;
-  page('EP02 SETS 1/5: NORA\'S BEDROOM, 2 A.M.  (K.bedroom)', 'every figure is a stand-in (the shared rig\'s sam); phone = plain fallback until Machine\'s lands');
+  page('EP02 SETS 1/5: NORA\'S BEDROOM, 2 A.M.  (K.bedroom)', 'every figure is a stand-in (the shared rig\'s sam); the phone, the stand\'s head and the machine are Machine\'s props, looked up at call time');
   const onChair = (g, r) => sam(r.anchors.chair, { pose: 'sit_phone', label: 'stand-in' });
   // the master
   panel(40, 96, 1600, { set: 'bedroom', cam: 'wide', title: 'the master: "One chair. One person."', cast: onChair });

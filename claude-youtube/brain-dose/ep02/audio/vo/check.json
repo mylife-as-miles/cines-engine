@@ -1744,6 +1744,134 @@
       "minard->menard"
      ],
      "pick_score": -20.649
+    },
+    {
+     "file": "audio/vo/takes/N19_t7.wav",
+     "style": "clear, matter-of-fact, low and even, at a relaxed, measured pace; the surname Luvvibond is said LUV-ih-bond, Minnerd is said MIN-erd with the stress on MIN, and Menzies is said MEN-zeez; the year is said in full, \"two thousand and nine\", with the word \"and\"",
+     "ends": ".",
+     "seconds": 14.77,
+     "speech_s": 14.76,
+     "wpm_read": 113.8,
+     "f0_median": 95.2,
+     "f0_p90_p10": 1.53,
+     "f0_sentences": [
+      95.2,
+      96.9
+     ],
+     "end_st": -0.3,
+     "peak": 0.86,
+     "rate_wps": 2.35,
+     "timbre_dist": 1.35,
+     "wpm": 127.2,
+     "edit_s": 13.21,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "spelled": "PETER LOVEYBOND CHRISTOPHER MITCHELL ARRON MINNARD ALLISON BRADY AND ROSS MENZIE'S TESTED THAT QUESTION IN TWO THOUSAND A NINE FIRST PEOPLE LEARNED WHICH COLORED SQUARES PREDICTED A SHOCK",
+     "flags": [],
+     "name_notes": [],
+     "names": {
+      "Lovibond": "l ʌ v i b ɑː n d",
+      "Minard": "m ɪ n ɚ t",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ʌ v i b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl æ ɹ ə n m ɪ n ɚ t æ l ɪ s ə n b ɹ eɪ d i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ ʃ tʃ ə n ɪ n t uː θ aʊ z ə n d ə n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w eɪ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 6.59,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.2)",
+     "pre_score": 4.918,
+     "heard": "Peter Loviebond, Christopher Mitchell, Aaron Minnert, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 2,
+     "ops": [
+      "lovibond->loviebond",
+      "minard->minnert"
+     ],
+     "pick_score": -15.082
+    },
+    {
+     "file": "audio/vo/takes/N19_t8.wav",
+     "style": "clear, matter-of-fact, low and even, at a relaxed, measured pace; the surname Luvvibond is said LUV-ih-bond, Minnerd is said MIN-erd with the stress on MIN, and Menzies is said MEN-zeez; the year is said in full, \"two thousand and nine\", with the word \"and\"",
+     "ends": ".",
+     "seconds": 14.78,
+     "speech_s": 14.77,
+     "wpm_read": 113.7,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.64,
+     "f0_sentences": [
+      91.2,
+      108.5
+     ],
+     "end_st": -6.0,
+     "peak": 0.888,
+     "rate_wps": 2.32,
+     "timbre_dist": 2.52,
+     "wpm": 124.7,
+     "edit_s": 13.47,
+     "breaks_moved_s": -0.25,
+     "pace_held": true,
+     "spelled": "PETER LOVEBOND CHRISTOPHER MITCHELL ARON MINNARD ALLISON BRADY AND ROSS MENZIE'S TESTED THAT QUESTION IN TWO THOUSAND A NINE FIRST PEOPLE LEARNED WITCH COLOURED SQUARES PREDICTED A SHOCK",
+     "flags": [
+      "pace slow 124.7 wpm"
+     ],
+     "name_notes": [],
+     "names": {
+      "Lovibond": "l ʌ v b ɑː n d",
+      "Minard": "m ɪ n ɚ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ʌ v b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl ɛ ɹ ə n m ɪ n ɚ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ s tʃ ə n ɪ n t uː θ aʊ z ə n d ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w eɪ z p ɹ ᵻ d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 5.65,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.9)",
+     "pre_score": 0.368,
+     "heard": "Peter Lovebond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.368
+    },
+    {
+     "file": "audio/vo/takes/N19_t9.wav",
+     "style": "clear, matter-of-fact, low and even, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond, Minnerd is said MIN-erd with the stress on MIN, and Menzies is said MEN-zeez; the year is said in full, \"two thousand and nine\", with the word \"and\"",
+     "ends": ".",
+     "seconds": 13.97,
+     "speech_s": 13.97,
+     "wpm_read": 120.3,
+     "f0_median": 91.2,
+     "f0_p90_p10": 1.61,
+     "f0_sentences": [
+      88.9,
+      105.7
+     ],
+     "end_st": -5.3,
+     "peak": 0.864,
+     "rate_wps": 2.43,
+     "timbre_dist": 2.24,
+     "wpm": 131.7,
+     "edit_s": 12.76,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "spelled": "PETER LEVABOND CHRISTOPHER MITCHELL ARON MINNARD ALICE AN BRADY AND ROSS MENZIE'S TESTED THAT QUESTION IN TWO THOUSAND NINE FIRST PEOPLE LEARNED WHICH COLORED SQUARES PREDICTED A SHOCK",
+     "flags": [
+      "'two thousand and nine' not heard in the take's own spelling"
+     ],
+     "name_notes": [
+      "Lovibond heard as /l ɛ v ə b ɑː n d/"
+     ],
+     "names": {
+      "Lovibond": "l ɛ v ə b ɑː n d",
+      "Minard": "m ɪ n ɚ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ɛ v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl æ ɹ ə n m ɪ n ɚ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ s tʃ ə n ɪ n t uː θ aʊ z ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w ɛ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 5.47,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 0.616,
+     "heard": "Peter Levibond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 1,
+     "ops": [
+      "lovibond->levibond"
+     ],
+     "pick_score": -9.384
     }
    ],
    "pick": 2,
@@ -5777,11 +5905,110 @@
      "word_errors": 0,
      "ops": [],
      "pick_score": -2.617
+    },
+    {
+     "file": "audio/vo/takes/N31_t7.wav",
+     "style": "clear, matter-of-fact, slow and plain, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 5.33,
+     "speech_s": 5.32,
+     "wpm_read": 157.9,
+     "f0_median": 106.3,
+     "f0_p90_p10": 1.5,
+     "f0_sentences": [
+      106.3
+     ],
+     "end_st": -3.0,
+     "peak": 0.856,
+     "rate_wps": 3.66,
+     "timbre_dist": 2.6,
+     "wpm": 171.8,
+     "edit_s": 4.89,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pitch high 106.3 Hz",
+      "pace fast 171.8 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 3.02,
+     "rank_verdict": "strong",
+     "rank_like": "a vocal chop (z +3.9)",
+     "pre_score": -7.463,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.463
+    },
+    {
+     "file": "audio/vo/takes/N31_t8.wav",
+     "style": "calm, quiet, slow and plain, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 5.71,
+     "speech_s": 5.7,
+     "wpm_read": 147.4,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.51,
+     "f0_sentences": [
+      99.7
+     ],
+     "end_st": -2.6,
+     "peak": 0.716,
+     "rate_wps": 2.87,
+     "timbre_dist": 3.31,
+     "wpm": 166.3,
+     "edit_s": 5.05,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 2.94,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.6)",
+     "pre_score": 0.719,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.719
+    },
+    {
+     "file": "audio/vo/takes/N31_t9.wav",
+     "style": "clear, matter-of-fact, slow and plain, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 4.46,
+     "speech_s": 4.45,
+     "wpm_read": 188.8,
+     "f0_median": 105.1,
+     "f0_p90_p10": 1.6,
+     "f0_sentences": [
+      105.1
+     ],
+     "end_st": -2.2,
+     "peak": 0.829,
+     "rate_wps": 3.37,
+     "timbre_dist": 2.49,
+     "wpm": 191.8,
+     "edit_s": 4.38,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pitch high 105.1 Hz",
+      "pace fast 191.8 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 3.65,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": -5.918,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.918
     }
    ],
-   "pick": 4,
-   "scored_pick": 4,
-   "retake": true,
+   "pick": 8,
+   "scored_pick": 8,
+   "retake": false,
    "why": "every take is flagged. t4 (picked) is the closest to Ep01's voice but fast: 194.9 wpm for a 14-word question (the band ends at 170); t3 is in the band (163.4 wpm) but its pitch median is 106.9 Hz (the limit is 102.1); t1, t2, t6 are faster or as fast, t5 fast and high"
   },
   "N32a": {
@@ -6735,9 +6962,9 @@
  "length": {
   "target_last_word_s": 485.0,
   "within_s": 0.5,
-  "row_gap_wanted_s": 1.418,
-  "last_word_s": 484.52,
-  "five_minutes_s": 306.58,
+  "row_gap_wanted_s": 1.39,
+  "last_word_s": 485.0,
+  "five_minutes_s": 306.42,
   "lines_moved": [
    "N01a",
    "N04",
@@ -6747,6 +6974,7 @@
    "N33",
    "N35"
   ],
-  "how": "The length (NARRATION.md: the last word at about 8:05 by the between-row gap alone, inside 0.85-1.40 s, and \"five minutes\" inside its window). The takes are never stretched and no pause is; so where the scored picks read too fast for the gap to reach, a line gives up its scored pick for a slower take of its own, only a clean one (no flag, no word error), the cheapest in score for each second won, and only as many as the length needs. Lines picked by hand are left"
+  "how": "The length (NARRATION.md: the last word at about 8:05 by the between-row gap alone, inside 0.85-1.40 s, and \"five minutes\" inside its window). The takes are never stretched and no pause is; so where the scored picks read too fast for the gap to reach, a line gives up its scored pick for a slower take of its own, only a clean one (no flag, no word error), the cheapest in score for each second won, and only as many as the length needs. Lines picked by hand are left",
+  "fixed": "the seven lines the pass moved for the first delivery (N19 at t2, N31 at t4) are kept as they were when N19 and N31 got their takes 7-9, so that no other line's pick changed; the pass does not search again"
  }
 }

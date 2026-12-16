@@ -38,12 +38,12 @@ const cells = [
   V('t 6.5  same', 6.5, 'both squares pop'),
   Object.assign(V('t 8  hold', 8, 'guides'), { guides: true }),
   V('loose: 0', 2.0, 'the other one', { loose: 0 }),
-  { label: 'pieces at 1:1', note: 'labSquare lit / dashed, shockMark / ghost, labButton rest / pressed / ghost, labFinger, thoughtBubble', draw: g => {
+  { label: 'pieces', note: 'labSquare lit / dashed, shockMark / ghost, labButton rest / pressed / ghost, labFinger, thoughtBubble', draw: g => {
     K.labSquare(g, 200, 250, 220, { colour: 'burnt', rays: 1 }); K.labSquare(g, 480, 250, 220, { colour: 'slate' }); K.labSquare(g, 760, 250, 220, { colour: 'moss' }); K.labSquare(g, 1040, 250, 220, { colour: 'plum' }); K.labSquare(g, 1320, 250, 220, { colour: 'burnt', lit: 0 });
     K.shockMark(g, 1560, 250, 2.4); K.shockMark(g, 1740, 250, 2.4, { ghost: true });
-    K.labButton(g, 240, 820, 2); K.labButton(g, 640, 820, 2, { press: 1 }); K.labButton(g, 1040, 820, 2, { ghost: true });
-    K.labFinger(g, 240, 560, 1.6, { rot: 0.42 });
-    K.thoughtBubble(g, 1520, 700, 520, 300, { to: { x: 1200, y: 960 } }); K.shockMark(g, 1520, 700, 1.6);
+    K.labButton(g, 220, 960, 1.7); K.labButton(g, 560, 960, 1.7, { press: 1 }); K.labButton(g, 900, 960, 1.7, { ghost: true });
+    K.labFinger(g, 560, 880, 1.25, { rot: 0.3 }); K.labFinger(g, 1160, 900, 1.4, {});
+    K.thoughtBubble(g, 1580, 700, 480, 290, { to: { x: 1300, y: 960 } }); K.shockMark(g, 1580, 700, 1.6);
   } },
 ];
 SHEET.run({ title: 'Study B, rows 17-18: the square, the button, the two screens', sub: 'studyBSquare cues ' + JSON.stringify(K.studyBSquare.CUES).replace(/"/g, '').replace(/,/g, ', ') + '  ·  studyBScreens cues ' + JSON.stringify(K.studyBScreens.CUES).replace(/"/g, '').replace(/,/g, ', '), cells });
