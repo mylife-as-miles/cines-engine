@@ -1,0 +1,8 @@
+{
+ "id": "N7",
+ "role": "home",
+ "model": "lyria-3.5",
+ "prompt": "Instrumental. A short, warm closing phrase for the very end of a gentle animated essay, after a quiet, brave moment at night: a soft felt piano and a solo cello playing a simple, unhurried cadence, with a harp and a few soft celesta notes, settling home. 72 BPM in 4/4, in D major. Calm, kind and quietly hopeful, low and even in level: no build, no crescendo, no drop, no percussion, no big ending. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, plays short gentle phrases that each come to rest on a soft D major chord, and ends on a long, soft D major chord that rings out into silence. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+ "mime_type": "audio/mpeg",
+ "model_text": "[[A0]]\n[[B1]]\n[[C2]]\n[[D3]]"
+}

@@ -446,13 +446,27 @@ def piece_audio(tk, p, n):
     return y[:n]
 
 
+def score_file(take, semis):
+    """the take's mp3, or (semis != 0) its copy moved by that many semitones with the length kept (ffmpeg rubberband,
+    made once: audio/score/<take>_<+n>st.flac). Lyria 3.5 does not keep the key it is asked for (Ep01's takes neither)."""
+    src = A('audio', 'score', take + '.mp3')
+    if not semis: return src
+    dst = A('audio', 'score', f'{take}_{semis:+d}st.flac')
+    if not os.path.exists(dst):
+        import subprocess
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', src, '-af',
+                        f'aresample={SR},rubberband=pitch={2 ** (semis / 12):.6f}:pitchq=quality:channels=together:transients=mixed',
+                        '-c:a', 'flac', '-sample_fmt', 's32', dst], check=True)
+    return dst
+
+
 def score_layer(N, Lv, spans, acts):
     """the music bus from audio/score_plan.json `placement` -> (music (N, 2), report)"""
     plan = json.load(open(A('audio', 'score_plan.json'))); P = plan.get('placement')
     if not P: return np.zeros((N, 2)), None
     takes, music, log = {}, np.zeros((N, 2)), []
     for p in P['pieces']:
-        if p['take'] not in takes: takes[p['take']] = load(A('audio', 'score', p['take'] + '.mp3'))
+        if p['take'] not in takes: takes[p['take']] = load(score_file(p['take'], P.get('transpose', {}).get(p['take'], 0)))
         tk = takes[p['take']]; i0, i1 = int(round(p['at'] * SR)), min(N, int(round(p['to'] * SR))); n = i1 - i0
         if p.get('src_end') is not None: p = {**p, 'src': p['src_end'] - n / SR}         # end on the take's own ending
         if p.get('jump') == 'auto':
@@ -687,10 +701,9 @@ def main():
         under = (vc - mc)[sp]
         scorelog['voice_over_score_lu_while_speaking'] = {'median': round(float(np.median(under)), 1), 'p10': round(float(np.percentile(under, 10)), 1)}
         scorelog['score_lufs_by_act'] = {a_['act']: round(lufs(S['score'][int(a_['t0'] * SR):int(a_['t1'] * SR)]), 2) for a_ in acts['acts']}
-        sl = loud_curve(S['score'], 0.4)
-        scorelog['silent_under_song_check'] = {f"{o['silent_from']}-{o['silent_to']}": round(float(sl[int(o['silent_from'] * SR):int(o['silent_to'] * SR)].max()), 1)
-                                               for o in scorelog['outs']}
-        del vc, mc, sp, under, sl
+        scorelog['silent_under_song_peak_dbfs'] = {f"{o['silent_from']}-{o['silent_to']}": round(db(float(np.abs(S['score'][int(o['silent_from'] * SR):int(o['silent_to'] * SR)]).max()) + 1e-12), 1)
+                                                   for o in scorelog['outs']}   # sample peak of the score stem inside each out: -240 is silence
+        del vc, mc, sp, under
     by_act = {a_['act']: round(lufs(out[int(a_['t0'] * SR):int(a_['t1'] * SR)]), 2) for a_ in acts['acts']}
     gaps = ~bx.activity(spans, N, pre=0.05, post=0.05); gap_level = loud_curve(out, 0.4)[gaps]
     placed_rows = [r for r in rows if r.get('sounds') or r.get('placed')]

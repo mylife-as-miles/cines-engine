@@ -44,9 +44,192 @@
    "use": "after SEND (493.0): one soft closing phrase under the ticket hold and the BRAIN DOSE card, its last chord rung out and faded by 503.0",
    "prompt": "Instrumental. A short, warm closing phrase for the very end of a gentle animated essay, after a quiet, brave moment at night: a soft felt piano and a solo cello playing a simple, unhurried cadence, with a harp and a few soft celesta notes, settling home. 72 BPM in 4/4, in D major. Calm, kind and quietly hopeful, low and even in level: no build, no crescendo, no drop, no percussion, no big ending. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, plays short gentle phrases that each come to rest on a soft D major chord, and ends on a long, soft D major chord that rings out into silence. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
   },
-  {"id": "X1", "role": "reserve", "use": "held back: a retake of one of N1-N7 that fails its check; no prompt until then"},
-  {"id": "X2", "role": "reserve", "use": "held back, as X1"},
-  {"id": "X3", "role": "reserve", "use": "held back, as X1"},
-  {"id": "X4", "role": "reserve", "use": "held back, as X1"}
- ]
+  {
+   "id": "X1",
+   "role": "reserve",
+   "use": "held back: a retake of one of N1-N7 that fails its check; no prompt until then"
+  },
+  {
+   "id": "X2",
+   "role": "reserve",
+   "use": "held back, as X1"
+  },
+  {
+   "id": "X3",
+   "role": "reserve",
+   "use": "held back, as X1"
+  },
+  {
+   "id": "X4",
+   "role": "reserve",
+   "use": "held back, as X1"
+  }
+ ],
+ "placement": {
+  "about": "Read by tools/mix_ep02.py at mix time. Times on the episode clock (design/acts.json; narration from audio/vo/words.json). A piece with src_end ends on that point of its take (the take's own final chord), its start following from its length. transpose: semitones, the length kept (Lyria ignored the asked keys: N1 B-flat, N2 C, N3 G, N4 E, N6 F, N7 C major), so the lullaby cue and the closing phrase are in Nora's D major. outs: the music goes to silence under Nora's singing and the plain six-note tones (she sings alone): fade_from -> silent_from, silent to silent_to, back by back_by.",
+  "transpose": {
+   "N6": -3,
+   "N7": 2
+  },
+  "level": {
+   "under_voice_lu": 15.0,
+   "gap_swell_db": 3.0,
+   "ride": 0.3,
+   "dyn": {
+    "ratio": 2.0,
+    "below_p95": 6.0,
+    "att": 0.005,
+    "rel": 0.15,
+    "plr": 10.0
+   },
+   "why": "Ep01's music bus (audio/mix_plan_ep01.json music): 15 LU under the voice while it speaks, 3 dB up in the pauses, the 3 s ride, 2:1 bus compression"
+  },
+  "pieces": [
+   {
+    "id": "open",
+    "take": "N6",
+    "at": 0.4,
+    "to": 11.95,
+    "src": 0.1,
+    "fade_in_s": 0.6,
+    "fade_out_s": 1.6,
+    "what": "act 1, the record light and the opening line: the lullaby cue's first bars (in D), gone before Nora at twelve sings (her pick from 12.08)"
+   },
+   {
+    "id": "night",
+    "take": "N1",
+    "at": 34.0,
+    "to": 104.9,
+    "src_end": 89.0,
+    "fade_in_s": 2.5,
+    "fade_out_s": 1.2,
+    "what": "act 1 from the school desk (cut 3A, 34.25; 'If something happened...') to the act's end, ending on its own last chord on the cut to act 2; out under the playback's 'carry me'"
+   },
+   {
+    "id": "study",
+    "take": "N2",
+    "at": 103.9,
+    "to": 185.4,
+    "src_end": 91.8,
+    "fade_in_s": 1.4,
+    "fade_out_s": 0.6,
+    "what": "act 2: Freud, the interview study, the 22, delete and the first relief, the printer; ends on its single plucked note at the act's end"
+   },
+   {
+    "id": "machine A",
+    "take": "N3",
+    "at": 184.5,
+    "to": 196.35,
+    "src": 0.4,
+    "fade_in_s": 0.8,
+    "fade_out_s": 0.8,
+    "what": "act 3: the printer turns to us, 'Let's see if I can get this little machine to work for you'; out for the six notes and the second of nothing"
+   },
+   {
+    "id": "machine B",
+    "take": "N3",
+    "at": 202.9,
+    "to": 285.9,
+    "src_end": 90.3,
+    "fade_in_s": 1.8,
+    "fade_out_s": 0.7,
+    "what": "act 3 after 'Actually, you're off the hook': the relief, negative reinforcement, the Relief Machine, the square and the button; the minuet starts again and ends on its own final chord at the act's end"
+   },
+   {
+    "id": "cost A",
+    "take": "N4",
+    "at": 284.9,
+    "to": 354.4,
+    "src": 0.7,
+    "fade_in_s": 1.5,
+    "fade_out_s": 1.8,
+    "what": "act 4: DELETE, the seal, the price; out for the six notes stamped off on 'me'; the choir photograph, the solos, the camera, the bars, the rooms"
+   },
+   {
+    "id": "karaoke",
+    "take": "N2",
+    "at": 353.6,
+    "to": 399.8,
+    "src": 20.0,
+    "fade_in_s": 1.6,
+    "fade_out_s": 1.6,
+    "what": "act 4's turn: 'Does Nora have to feel calm to sing? Let's ask a karaoke machine.' The study's plucked cue again, under the karaoke study (N27-N29)"
+   },
+   {
+    "id": "cost B",
+    "take": "N4",
+    "at": 399.0,
+    "to": 414.9,
+    "src_end": 88.6,
+    "fade_in_s": 1.5,
+    "fade_out_s": 1.0,
+    "what": "act 4's end: the message never sent, the empty reply, Ellie's message again; N4's last open chord on the cut to act 5"
+   },
+   {
+    "id": "lullaby",
+    "take": "N6",
+    "at": 413.9,
+    "to": 485.3,
+    "src": 0.1,
+    "fade_in_s": 1.2,
+    "fade_out_s": 2.0,
+    "what": "act 5: the bunk beds, the heel on the slats, Ellie and the baby, 'How does it end again?' (in D, the opening's bars again); thins away under the last line, gone before the count-in taps (485.83)"
+   },
+   {
+    "id": "home",
+    "take": "N7",
+    "at": 493.05,
+    "to": 503.0,
+    "src_end": 58.95,
+    "fade_in_s": 0.5,
+    "fade_out_s": 1.2,
+    "what": "after SEND (493.0): one soft closing phrase in D under the ticket hold and the BRAIN DOSE card; its last chord rings and is faded by 503.0"
+   }
+  ],
+  "outs": [
+   {
+    "fade_from": 11.95,
+    "silent_from": 11.95,
+    "silent_to": 34.0,
+    "back_by": 34.0,
+    "why": "the cold open's singing: Nora at twelve (12.08-15.9), the laugh, Nora at 28 (23.2-27.0), the same laugh; the score is not there"
+   },
+   {
+    "fade_from": 70.3,
+    "silent_from": 70.95,
+    "silent_to": 72.95,
+    "back_by": 74.2,
+    "why": "the playback: 'car-ry me' from the phone speaker (71.08-72.86)"
+   },
+   {
+    "fade_from": 195.55,
+    "silent_from": 196.35,
+    "silent_to": 202.9,
+    "back_by": 202.9,
+    "why": "act 3: the dot on the six notes (196.75-200.1) and the second of nothing, through 'Actually, you're off the hook'"
+   },
+   {
+    "fade_from": 302.4,
+    "silent_from": 303.1,
+    "silent_to": 306.4,
+    "back_by": 308.0,
+    "why": "act 4: the six notes, stamped off on 'me' (303.25-305.75)"
+   },
+   {
+    "fade_from": 483.3,
+    "silent_from": 485.3,
+    "silent_to": 493.05,
+    "back_by": 493.05,
+    "why": "the final take: the count-in taps (485.83, 486.17) and Nora's line (487.0-492.83); the score returns after SEND"
+   }
+  ],
+  "hold": [
+   [
+    493.0,
+    503.0,
+    0.0,
+    "the closing phrase stays at the under-voice level: no swell over the ticket and the card"
+   ]
+  ]
+ }
 }
