@@ -3,35 +3,33 @@
  "sr": 48000,
  "bits": 24,
  "channels": 1,
- "duration": 485.97,
+ "duration": 486.512,
  "voice": "voice_6hu17124neiz",
  "model": "gemini-3.8-flash-tts",
  "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's); gaps are speech end to next speech start",
  "head_s": 1.0,
  "tail_s": 1.5,
  "gap_s": 0.55,
- "row_gap_s": 1.4,
+ "row_gap_s": 1.392,
  "row_gap_nominal_s": 1.1,
  "row_gap_range_s": [
   0.85,
   1.4
  ],
  "row_gaps": 26,
- "row_gap_notes": [
-  "the gap that lands the last word on 8:05.000 would be 1.420 s, outside (0.85, 1.4): held at 1.40"
- ],
+ "row_gap_notes": [],
  "sentence_gap_range_s": [
   0.45,
   0.7
  ],
  "target_last_word_s": 485.0,
- "last_word_end_s": 484.47,
- "last_word_end": "8:04.470",
+ "last_word_end_s": 485.012,
+ "last_word_end": "8:05.012",
  "five_minutes": {
   "line": "N23b",
   "word": "You've",
-  "t0": 306.6,
-  "at": "5:06.600",
+  "t0": 306.472,
+  "at": "5:06.472",
   "window_s": [
    300.0,
    315.0
@@ -40,7 +38,7 @@
  },
  "pace": {
   "words": 973,
-  "wpm_in_line": 143.2,
+  "wpm_in_line": 142.9,
   "wpm_in_line_median": 142.5,
   "band": [
    125.0,
@@ -52,12 +50,6 @@
     "kind": "hook",
     "words": 5,
     "wpm": 192.3
-   },
-   {
-    "id": "N31",
-    "kind": "question",
-    "words": 14,
-    "wpm": 195.3
    },
    {
     "id": "N32b",
@@ -217,9 +209,9 @@
    "row": 2,
    "scripted": "00:15-00:30",
    "scripted_start": 15,
-   "start": 18.07,
-   "diff_s": 3.07,
-   "end": 32.93,
+   "start": 18.062,
+   "diff_s": 3.062,
+   "end": 32.922,
    "words": 26,
    "lines": [
     "N02a",
@@ -230,9 +222,9 @@
    "row": 3,
    "scripted": "00:30-00:39",
    "scripted_start": 30,
-   "start": 34.33,
-   "diff_s": 4.33,
-   "end": 40.91,
+   "start": 34.314,
+   "diff_s": 4.314,
+   "end": 40.894,
    "words": 17,
    "lines": [
     "N03"
@@ -242,9 +234,9 @@
    "row": 4,
    "scripted": "00:39-00:54",
    "scripted_start": 39,
-   "start": 42.31,
-   "diff_s": 3.31,
-   "end": 55.54,
+   "start": 42.286,
+   "diff_s": 3.286,
+   "end": 55.516,
    "words": 28,
    "lines": [
     "N04"
@@ -254,9 +246,9 @@
    "row": 5,
    "scripted": "00:54-01:10",
    "scripted_start": 54,
-   "start": 58.54,
-   "diff_s": 4.54,
-   "end": 70.81,
+   "start": 58.516,
+   "diff_s": 4.516,
+   "end": 70.786,
    "words": 30,
    "lines": [
     "N05"
@@ -266,9 +258,9 @@
    "row": 6,
    "scripted": "01:10-01:23",
    "scripted_start": 70,
-   "start": 73.81,
-   "diff_s": 3.81,
-   "end": 86.36,
+   "start": 73.786,
+   "diff_s": 3.786,
+   "end": 86.336,
    "words": 28,
    "lines": [
     "N06"
@@ -278,9 +270,9 @@
    "row": 7,
    "scripted": "01:23-01:41",
    "scripted_start": 83,
-   "start": 87.76,
-   "diff_s": 4.76,
-   "end": 103.53,
+   "start": 87.728,
+   "diff_s": 4.728,
+   "end": 103.498,
    "words": 39,
    "lines": [
     "N07a",
@@ -291,9 +283,9 @@
    "row": 8,
    "scripted": "01:41-01:55",
    "scripted_start": 101,
-   "start": 104.93,
-   "diff_s": 3.93,
-   "end": 117.58,
+   "start": 104.89,
+   "diff_s": 3.89,
+   "end": 117.54,
    "words": 32,
    "lines": [
     "N08"
@@ -303,9 +295,9 @@
    "row": 9,
    "scripted": "01:55-02:15",
    "scripted_start": 115,
-   "start": 118.98,
-   "diff_s": 3.98,
-   "end": 137.45,
+   "start": 118.932,
+   "diff_s": 3.932,
+   "end": 137.402,
    "words": 40,
    "lines": [
     "N09a",
@@ -316,9 +308,9 @@
    "row": 10,
    "scripted": "02:15-02:30",
    "scripted_start": 135,
-   "start": 138.85,
-   "diff_s": 3.85,
-   "end": 152.49,
+   "start": 138.794,
+   "diff_s": 3.794,
+   "end": 152.434,
    "words": 33,
    "lines": [
     "N10a",
@@ -329,9 +321,9 @@
    "row": 11,
    "scripted": "02:30-02:44",
    "scripted_start": 150,
-   "start": 153.99,
-   "diff_s": 3.99,
-   "end": 166.38,
+   "start": 153.934,
+   "diff_s": 3.934,
+   "end": 166.324,
    "words": 30,
    "lines": [
     "N11"
@@ -341,9 +333,9 @@
    "row": 12,
    "scripted": "02:44-03:02",
    "scripted_start": 164,
-   "start": 167.78,
-   "diff_s": 3.78,
-   "end": 184.21,
+   "start": 167.716,
+   "diff_s": 3.716,
+   "end": 184.146,
    "words": 39,
    "lines": [
     "N12a",
@@ -354,9 +346,9 @@
    "row": 13,
    "scripted": "03:02-03:15",
    "scripted_start": 182,
-   "start": 185.61,
-   "diff_s": 3.61,
-   "end": 196.42,
+   "start": 185.538,
+   "diff_s": 3.538,
+   "end": 196.348,
    "words": 29,
    "lines": [
     "N13"
@@ -366,9 +358,9 @@
    "row": 14,
    "scripted": "03:15-03:24",
    "scripted_start": 195,
-   "start": 201.22,
-   "diff_s": 6.22,
-   "end": 202.78,
+   "start": 201.148,
+   "diff_s": 6.148,
+   "end": 202.708,
    "words": 5,
    "lines": [
     "N14"
@@ -378,9 +370,9 @@
    "row": 15,
    "scripted": "03:24-03:41",
    "scripted_start": 204,
-   "start": 204.28,
-   "diff_s": 0.28,
-   "end": 220.16,
+   "start": 204.208,
+   "diff_s": 0.208,
+   "end": 220.088,
    "words": 37,
    "lines": [
     "N15a",
@@ -391,9 +383,9 @@
    "row": 16,
    "scripted": "03:41-03:51",
    "scripted_start": 221,
-   "start": 221.56,
-   "diff_s": 0.56,
-   "end": 230.88,
+   "start": 221.48,
+   "diff_s": 0.48,
+   "end": 230.8,
    "words": 20,
    "lines": [
     "N16"
@@ -403,9 +395,9 @@
    "row": 17,
    "scripted": "03:51-04:01",
    "scripted_start": 231,
-   "start": 232.28,
-   "diff_s": 1.28,
-   "end": 239.07,
+   "start": 232.192,
+   "diff_s": 1.192,
+   "end": 238.982,
    "words": 18,
    "lines": [
     "N17"
@@ -415,9 +407,9 @@
    "row": 18,
    "scripted": "04:01-04:10",
    "scripted_start": 241,
-   "start": 240.37,
-   "diff_s": -0.63,
-   "end": 246.32,
+   "start": 240.282,
+   "diff_s": -0.718,
+   "end": 246.232,
    "words": 15,
    "lines": [
     "N18"
@@ -427,9 +419,9 @@
    "row": 19,
    "scripted": "04:10-04:25",
    "scripted_start": 250,
-   "start": 247.72,
-   "diff_s": -2.28,
-   "end": 260.04,
+   "start": 247.624,
+   "diff_s": -2.376,
+   "end": 259.944,
    "words": 28,
    "lines": [
     "N19"
@@ -439,9 +431,9 @@
    "row": 20,
    "scripted": "04:25-04:36",
    "scripted_start": 265,
-   "start": 261.44,
-   "diff_s": -3.56,
-   "end": 271.01,
+   "start": 261.336,
+   "diff_s": -3.664,
+   "end": 270.906,
    "words": 21,
    "lines": [
     "N20"
@@ -451,9 +443,9 @@
    "row": 21,
    "scripted": "04:36-04:50",
    "scripted_start": 276,
-   "start": 272.41,
-   "diff_s": -3.59,
-   "end": 284.64,
+   "start": 272.298,
+   "diff_s": -3.702,
+   "end": 284.528,
    "words": 31,
    "lines": [
     "N21"
@@ -463,9 +455,9 @@
    "row": 22,
    "scripted": "04:50-05:02",
    "scripted_start": 290,
-   "start": 286.04,
-   "diff_s": -3.96,
-   "end": 296.74,
+   "start": 285.92,
+   "diff_s": -4.08,
+   "end": 296.62,
    "words": 25,
    "lines": [
     "N22"
@@ -475,9 +467,9 @@
    "row": 23,
    "scripted": "05:02-05:16",
    "scripted_start": 302,
-   "start": 298.14,
-   "diff_s": -3.86,
-   "end": 310.94,
+   "start": 298.012,
+   "diff_s": -3.988,
+   "end": 310.812,
    "words": 24,
    "lines": [
     "N23a",
@@ -488,9 +480,9 @@
    "row": 24,
    "scripted": "05:16-05:32",
    "scripted_start": 316,
-   "start": 312.34,
-   "diff_s": -3.66,
-   "end": 328.69,
+   "start": 312.204,
+   "diff_s": -3.796,
+   "end": 328.554,
    "words": 34,
    "lines": [
     "N24a",
@@ -501,9 +493,9 @@
    "row": 25,
    "scripted": "05:32-05:44",
    "scripted_start": 332,
-   "start": 330.09,
-   "diff_s": -1.91,
-   "end": 340.75,
+   "start": 329.946,
+   "diff_s": -2.054,
+   "end": 340.606,
    "words": 25,
    "lines": [
     "N25"
@@ -513,9 +505,9 @@
    "row": 26,
    "scripted": "05:44-05:56",
    "scripted_start": 344,
-   "start": 342.15,
-   "diff_s": -1.85,
-   "end": 353.16,
+   "start": 341.998,
+   "diff_s": -2.002,
+   "end": 353.008,
    "words": 24,
    "lines": [
     "N26"
@@ -525,9 +517,9 @@
    "row": 27,
    "scripted": "05:56-06:02",
    "scripted_start": 356,
-   "start": 354.56,
-   "diff_s": -1.44,
-   "end": 359.76,
+   "start": 354.4,
+   "diff_s": -1.6,
+   "end": 359.6,
    "words": 13,
    "lines": [
     "N27"
@@ -537,9 +529,9 @@
    "row": 28,
    "scripted": "06:02-06:26",
    "scripted_start": 362,
-   "start": 361.16,
-   "diff_s": -0.84,
-   "end": 384.51,
+   "start": 360.992,
+   "diff_s": -1.008,
+   "end": 384.342,
    "words": 49,
    "lines": [
     "N28a",
@@ -551,9 +543,9 @@
    "row": 29,
    "scripted": "06:26-06:41",
    "scripted_start": 386,
-   "start": 385.91,
-   "diff_s": -0.09,
-   "end": 398.63,
+   "start": 385.734,
+   "diff_s": -0.266,
+   "end": 398.454,
    "words": 31,
    "lines": [
     "N29"
@@ -563,9 +555,9 @@
    "row": 30,
    "scripted": "06:41-06:50",
    "scripted_start": 401,
-   "start": 400.03,
-   "diff_s": -0.97,
-   "end": 406.73,
+   "start": 399.846,
+   "diff_s": -1.154,
+   "end": 406.546,
    "words": 18,
    "lines": [
     "N30"
@@ -575,9 +567,9 @@
    "row": 31,
    "scripted": "06:50-06:59",
    "scripted_start": 410,
-   "start": 408.23,
-   "diff_s": -1.77,
-   "end": 412.53,
+   "start": 408.046,
+   "diff_s": -1.954,
+   "end": 413.096,
    "words": 14,
    "lines": [
     "N31"
@@ -587,9 +579,9 @@
    "row": 32,
    "scripted": "06:59-07:17",
    "scripted_start": 419,
-   "start": 414.53,
-   "diff_s": -4.47,
-   "end": 431.19,
+   "start": 415.096,
+   "diff_s": -3.904,
+   "end": 431.756,
    "words": 39,
    "lines": [
     "N32a",
@@ -601,9 +593,9 @@
    "row": 33,
    "scripted": "07:17-07:29",
    "scripted_start": 437,
-   "start": 432.59,
-   "diff_s": -4.41,
-   "end": 445.34,
+   "start": 433.148,
+   "diff_s": -3.852,
+   "end": 445.898,
    "words": 27,
    "lines": [
     "N33"
@@ -613,9 +605,9 @@
    "row": 34,
    "scripted": "07:29-07:40",
    "scripted_start": 449,
-   "start": 446.74,
-   "diff_s": -2.26,
-   "end": 455.93,
+   "start": 447.29,
+   "diff_s": -1.71,
+   "end": 456.48,
    "words": 21,
    "lines": [
     "N34"
@@ -625,9 +617,9 @@
    "row": 35,
    "scripted": "07:40-07:53",
    "scripted_start": 460,
-   "start": 457.73,
-   "diff_s": -2.27,
-   "end": 470.37,
+   "start": 458.28,
+   "diff_s": -1.72,
+   "end": 470.92,
    "words": 27,
    "lines": [
     "N35"
@@ -637,9 +629,9 @@
    "row": 36,
    "scripted": "07:53-08:07",
    "scripted_start": 473,
-   "start": 471.77,
-   "diff_s": -1.23,
-   "end": 484.47,
+   "start": 472.312,
+   "diff_s": -0.688,
+   "end": 485.012,
    "words": 29,
    "lines": [
     "N36"
@@ -729,7 +721,7 @@
    "gain_db": -3.25,
    "file_t0": 15.84,
    "file_t1": 16.829,
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -739,9 +731,9 @@
    "kind": "story",
    "text": "Sixteen years later, she's recording herself singing in an empty bedroom.",
    "style": "calm, observational, at a relaxed, measured pace",
-   "start": 18.07,
-   "end": 23.2,
-   "gap_before_s": 1.4,
+   "start": 18.062,
+   "end": 23.192,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 11,
    "wpm": 128.7,
@@ -755,8 +747,8 @@
    "f0_median": 93.6,
    "timbre_dist": 4.17,
    "gain_db": -4.09,
-   "file_t0": 18.06,
-   "file_t1": 23.27,
+   "file_t0": 18.052,
+   "file_t1": 23.262,
    "tightened": [
     {
      "at": 1.68,
@@ -784,8 +776,8 @@
    "kind": "story",
    "text": "She reaches the exact same note. And hears that laugh again. The room is empty.",
    "style": "calm, dry, plain, no lift at the end",
-   "start": 27.0,
-   "end": 32.93,
+   "start": 26.992,
+   "end": 32.922,
    "gap_before_s": 3.8,
    "gap_before": "hold",
    "words": 15,
@@ -800,8 +792,8 @@
    "f0_median": 93.6,
    "timbre_dist": 2.8,
    "gain_db": -3.47,
-   "file_t0": 27.0,
-   "file_t1": 32.971,
+   "file_t0": 26.992,
+   "file_t1": 32.963,
    "tightened": [
     {
      "at": 2.39,
@@ -826,7 +818,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -836,9 +828,9 @@
    "kind": "question",
    "text": "If something happened to you sixteen years ago, how is it still making decisions for you today?",
    "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
-   "start": 34.33,
-   "end": 40.91,
-   "gap_before_s": 1.4,
+   "start": 34.314,
+   "end": 40.894,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 17,
    "wpm": 155.0,
@@ -852,8 +844,8 @@
    "f0_median": 101.5,
    "timbre_dist": 3.58,
    "gain_db": -2.77,
-   "file_t0": 34.33,
-   "file_t1": 40.94,
+   "file_t0": 34.314,
+   "file_t1": 40.924,
    "tightened": [
     {
      "at": 3.73,
@@ -861,7 +853,7 @@
      "now_s": 0.25
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -871,9 +863,9 @@
    "kind": "story",
    "text": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
    "style": "dry, a small smile, at a slow, deliberate pace",
-   "start": 42.31,
-   "end": 55.54,
-   "gap_before_s": 1.4,
+   "start": 42.286,
+   "end": 55.516,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 28,
    "wpm": 127.0,
@@ -890,8 +882,8 @@
    "f0_median": 92.0,
    "timbre_dist": 1.49,
    "gain_db": -2.12,
-   "file_t0": 42.28,
-   "file_t1": 55.559,
+   "file_t0": 42.256,
+   "file_t1": 55.535,
    "tightened": [
     {
      "at": 1.29,
@@ -937,8 +929,8 @@
    "kind": "story",
    "text": "It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully.",
    "style": "calm, observational, at a relaxed, measured pace",
-   "start": 58.54,
-   "end": 70.81,
+   "start": 58.516,
+   "end": 70.786,
    "gap_before_s": 3.0,
    "gap_before": "hold",
    "words": 30,
@@ -953,8 +945,8 @@
    "f0_median": 89.9,
    "timbre_dist": 2.57,
    "gain_db": -2.32,
-   "file_t0": 58.54,
-   "file_t1": 70.98,
+   "file_t0": 58.516,
+   "file_t1": 70.956,
    "tightened": [
     {
      "at": 0.6,
@@ -1019,8 +1011,8 @@
    "kind": "story",
    "text": "There's the bus going past. There's the fan doing that thing it does. And there's the exact spot where somebody laughed. Except the microphone didn't pick it up.",
    "style": "calm, dry, listing them evenly",
-   "start": 73.81,
-   "end": 86.36,
+   "start": 73.786,
+   "end": 86.336,
    "gap_before_s": 3.0,
    "gap_before": "hold",
    "words": 28,
@@ -1035,8 +1027,8 @@
    "f0_median": 86.3,
    "timbre_dist": 1.91,
    "gain_db": -2.07,
-   "file_t0": 73.76,
-   "file_t1": 86.51,
+   "file_t0": 73.736,
+   "file_t1": 86.486,
    "tightened": [
     {
      "at": 2.18,
@@ -1086,7 +1078,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1096,9 +1088,9 @@
    "kind": "story",
    "text": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
    "style": "calm, dry, unhurried, every word given its time, at a slow, deliberate pace",
-   "start": 87.76,
-   "end": 98.7,
-   "gap_before_s": 1.4,
+   "start": 87.728,
+   "end": 98.668,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 27,
    "wpm": 148.1,
@@ -1115,8 +1107,8 @@
    "f0_median": 91.5,
    "timbre_dist": 1.93,
    "gain_db": -2.65,
-   "file_t0": 87.76,
-   "file_t1": 98.76,
+   "file_t0": 87.728,
+   "file_t1": 98.728,
    "tightened": [
     {
      "at": 8.48,
@@ -1141,8 +1133,8 @@
    "kind": "question",
    "text": "How does a face like that get into a room like this?",
    "style": "calm, dry, a plain question, every word given its time, low and even, at a slow, deliberate pace",
-   "start": 99.25,
-   "end": 103.53,
+   "start": 99.218,
+   "end": 103.498,
    "gap_before_s": 0.55,
    "gap_before": "line",
    "words": 12,
@@ -1160,8 +1152,8 @@
    "f0_median": 86.6,
    "timbre_dist": 2.3,
    "gain_db": -2.19,
-   "file_t0": 99.19,
-   "file_t1": 103.55,
+   "file_t0": 99.158,
+   "file_t1": 103.518,
    "tightened": [
     {
      "at": 2.03,
@@ -1169,7 +1161,7 @@
      "now_s": 0.25
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1179,9 +1171,9 @@
    "kind": "explain",
    "text": "Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom and you end up at a very small desk.",
    "style": "clear, matter-of-fact, at a relaxed, measured pace",
-   "start": 104.93,
-   "end": 117.58,
-   "gap_before_s": 1.4,
+   "start": 104.89,
+   "end": 117.54,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 32,
    "wpm": 151.8,
@@ -1195,8 +1187,8 @@
    "f0_median": 96.9,
    "timbre_dist": 1.7,
    "gain_db": -3.52,
-   "file_t0": 104.82,
-   "file_t1": 117.739,
+   "file_t0": 104.78,
+   "file_t1": 117.699,
    "tightened": [
     {
      "at": 7.24,
@@ -1211,7 +1203,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1221,9 +1213,9 @@
    "kind": "explain",
    "text": "In two thousand, Ann Hackmann, David Clark and Freda McManus interviewed twenty-two people with social phobia.",
    "style": "clear, matter-of-fact, at a relaxed, measured pace",
-   "start": 118.98,
-   "end": 126.54,
-   "gap_before_s": 1.4,
+   "start": 118.932,
+   "end": 126.492,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 16,
    "wpm": 127.0,
@@ -1237,8 +1229,8 @@
    "f0_median": 98.6,
    "timbre_dist": 2.48,
    "gain_db": -3.2,
-   "file_t0": 118.98,
-   "file_t1": 126.568,
+   "file_t0": 118.932,
+   "file_t1": 126.52,
    "gap_after_s": 0.55,
    "gap_after": "line"
   },
@@ -1249,8 +1241,8 @@
    "kind": "explain",
    "text": "All twenty-two described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters.",
    "style": "clear, matter-of-fact, at a relaxed, measured pace",
-   "start": 127.09,
-   "end": 137.45,
+   "start": 127.042,
+   "end": 137.402,
    "gap_before_s": 0.55,
    "gap_before": "line",
    "words": 24,
@@ -1265,8 +1257,8 @@
    "f0_median": 99.5,
    "timbre_dist": 2.38,
    "gain_db": -3.52,
-   "file_t0": 127.08,
-   "file_t1": 137.469,
+   "file_t0": 127.032,
+   "file_t1": 137.421,
    "tightened": [
     {
      "at": 5.87,
@@ -1281,7 +1273,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1291,9 +1283,9 @@
    "kind": "story",
    "text": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
    "style": "calm, observational, at a slow, deliberate pace",
-   "start": 138.85,
-   "end": 148.0,
-   "gap_before_s": 1.4,
+   "start": 138.794,
+   "end": 147.944,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 22,
    "wpm": 144.3,
@@ -1310,8 +1302,8 @@
    "f0_median": 95.8,
    "timbre_dist": 4.08,
    "gain_db": -2.97,
-   "file_t0": 138.81,
-   "file_t1": 148.06,
+   "file_t0": 138.754,
+   "file_t1": 148.004,
    "tightened": [
     {
      "at": 0.89,
@@ -1351,8 +1343,8 @@
    "kind": "story",
    "text": "But watch what happens to Nora's shoulders when she presses delete.",
    "style": "calm, observational, at a relaxed, measured pace",
-   "start": 148.55,
-   "end": 152.49,
+   "start": 148.494,
+   "end": 152.434,
    "gap_before_s": 0.55,
    "gap_before": "line",
    "words": 11,
@@ -1367,8 +1359,8 @@
    "f0_median": 95.5,
    "timbre_dist": 3.3,
    "gain_db": -3.52,
-   "file_t0": 148.55,
-   "file_t1": 152.6,
+   "file_t0": 148.494,
+   "file_t1": 152.544,
    "tightened": [
     {
      "at": 2.67,
@@ -1391,8 +1383,8 @@
    "kind": "story",
    "text": "There. Her shoulders drop a good two inches. If we only ask what happened to Nora when she was twelve, we miss what just happened to her two seconds ago.",
    "style": "calm, observational, at a slow, deliberate pace",
-   "start": 153.99,
-   "end": 166.38,
+   "start": 153.934,
+   "end": 166.324,
    "gap_before_s": 1.5,
    "gap_before": "hold",
    "words": 30,
@@ -1407,8 +1399,8 @@
    "f0_median": 96.9,
    "timbre_dist": 2.52,
    "gain_db": -2.49,
-   "file_t0": 153.89,
-   "file_t1": 166.411,
+   "file_t0": 153.834,
+   "file_t1": 166.355,
    "tightened": [
     {
      "at": 0.47,
@@ -1443,7 +1435,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1453,9 +1445,9 @@
    "kind": "explain",
    "text": "Alfred Adler was interested in the goals our behaviour serves. That way of thinking is called teleology.",
    "style": "clear, matter-of-fact, naming it, low and even",
-   "start": 167.78,
-   "end": 174.18,
-   "gap_before_s": 1.4,
+   "start": 167.716,
+   "end": 174.116,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 17,
    "wpm": 159.4,
@@ -1469,8 +1461,8 @@
    "f0_median": 89.4,
    "timbre_dist": 2.29,
    "gain_db": -2.18,
-   "file_t0": 167.64,
-   "file_t1": 174.211,
+   "file_t0": 167.576,
+   "file_t1": 174.147,
    "tightened": [
     {
      "at": 3.82,
@@ -1495,8 +1487,8 @@
    "kind": "story",
    "text": "What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take.",
    "style": "dry: a plain question, a beat, then a flat answer, low and even, at a slow, deliberate pace",
-   "start": 174.73,
-   "end": 184.21,
+   "start": 174.666,
+   "end": 184.146,
    "gap_before_s": 0.55,
    "gap_before": "line",
    "words": 22,
@@ -1511,8 +1503,8 @@
    "f0_median": 95.8,
    "timbre_dist": 2.86,
    "gain_db": -2.27,
-   "file_t0": 174.72,
-   "file_t1": 184.37,
+   "file_t0": 174.656,
+   "file_t1": 184.306,
    "tightened": [
     {
      "at": 2.18,
@@ -1542,7 +1534,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1552,9 +1544,9 @@
    "kind": "story",
    "text": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note. Out loud. Wherever you are.",
    "style": "calm, plain, perfectly sincere, low and even, at a slow, deliberate pace",
-   "start": 185.61,
-   "end": 196.42,
-   "gap_before_s": 1.4,
+   "start": 185.538,
+   "end": 196.348,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 29,
    "wpm": 161.0,
@@ -1571,8 +1563,8 @@
    "f0_median": 93.6,
    "timbre_dist": 2.4,
    "gain_db": -2.99,
-   "file_t0": 185.6,
-   "file_t1": 196.45,
+   "file_t0": 185.528,
+   "file_t1": 196.378,
    "tightened": [
     {
      "at": 3.94,
@@ -1627,8 +1619,8 @@
    "kind": "hook",
    "text": "Actually, you're off the hook.",
    "style": "calm, plain, sincere, low and even, no lift at the end",
-   "start": 201.22,
-   "end": 202.78,
+   "start": 201.148,
+   "end": 202.708,
    "gap_before_s": 4.8,
    "gap_before": "hold",
    "words": 5,
@@ -1643,8 +1635,8 @@
    "f0_median": 96.4,
    "timbre_dist": 4.6,
    "gain_db": -2.23,
-   "file_t0": 201.22,
-   "file_t1": 203.0,
+   "file_t0": 201.148,
+   "file_t1": 202.928,
    "gap_after_s": 1.5,
    "gap_after": "hold",
    "hold_after": {
@@ -1660,8 +1652,8 @@
    "kind": "story",
    "text": "If a little part of you went, \"Oh, thank God,\" that's the feeling Nora gets when she deletes a take.",
    "style": "calm, dry, the quoted words said plainly, at a slow, deliberate pace",
-   "start": 204.28,
-   "end": 212.14,
+   "start": 204.208,
+   "end": 212.068,
    "gap_before_s": 1.5,
    "gap_before": "hold",
    "words": 20,
@@ -1676,8 +1668,8 @@
    "f0_median": 97.5,
    "timbre_dist": 2.1,
    "gain_db": -2.59,
-   "file_t0": 204.28,
-   "file_t1": 212.277,
+   "file_t0": 204.208,
+   "file_t1": 212.205,
    "tightened": [
     {
      "at": 3.77,
@@ -1695,8 +1687,8 @@
    "kind": "explain",
    "text": "When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement.",
    "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace",
-   "start": 212.69,
-   "end": 220.16,
+   "start": 212.618,
+   "end": 220.088,
    "gap_before_s": 0.55,
    "gap_before": "line",
    "words": 17,
@@ -1711,8 +1703,8 @@
    "f0_median": 87.8,
    "timbre_dist": 1.91,
    "gain_db": -2.02,
-   "file_t0": 212.68,
-   "file_t1": 220.201,
+   "file_t0": 212.608,
+   "file_t1": 220.129,
    "tightened": [
     {
      "at": 4.48,
@@ -1720,7 +1712,7 @@
      "now_s": 0.251
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1730,9 +1722,9 @@
    "kind": "story",
    "text": "Welcome to the Relief Machine. It works in seconds. There's no coin slot. So what, exactly, is she paying with?",
    "style": "calm, dry, a small smile: three plain statements, then a quiet question, at a slow, deliberate pace",
-   "start": 221.56,
-   "end": 230.88,
-   "gap_before_s": 1.4,
+   "start": 221.48,
+   "end": 230.8,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 20,
    "wpm": 128.8,
@@ -1746,8 +1738,8 @@
    "f0_median": 96.9,
    "timbre_dist": 1.66,
    "gain_db": -2.43,
-   "file_t0": 221.55,
-   "file_t1": 230.939,
+   "file_t0": 221.47,
+   "file_t1": 230.859,
    "tightened": [
     {
      "at": 2.06,
@@ -1787,7 +1779,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1797,9 +1789,9 @@
    "kind": "story",
    "text": "You've learned that this square means an electric shock. A button can stop it. Do you press it?",
    "style": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even, at a slow, deliberate pace",
-   "start": 232.28,
-   "end": 239.07,
-   "gap_before_s": 1.4,
+   "start": 232.192,
+   "end": 238.982,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 18,
    "wpm": 159.1,
@@ -1813,8 +1805,8 @@
    "f0_median": 92.5,
    "timbre_dist": 2.16,
    "gain_db": -2.34,
-   "file_t0": 232.27,
-   "file_t1": 239.06,
+   "file_t0": 232.182,
+   "file_t1": 238.972,
    "tightened": [
     {
      "at": 2.17,
@@ -1859,8 +1851,8 @@
    "kind": "story",
    "text": "You do. No shock. Did the button save you? Or was the shock never coming?",
    "style": "calm, dry: two flat statements, then two quiet questions, low and even",
-   "start": 240.37,
-   "end": 246.32,
+   "start": 240.282,
+   "end": 246.232,
    "gap_before_s": 1.3,
    "gap_before": "hold",
    "words": 15,
@@ -1875,8 +1867,8 @@
    "f0_median": 86.1,
    "timbre_dist": 2.79,
    "gain_db": -1.52,
-   "file_t0": 240.34,
-   "file_t1": 246.41,
+   "file_t0": 240.252,
+   "file_t1": 246.322,
    "tightened": [
     {
      "at": 0.58,
@@ -1911,7 +1903,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1921,9 +1913,9 @@
    "kind": "explain",
    "text": "Peter Lovibond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in two thousand and nine. First, people learned which coloured squares predicted a shock.",
    "style": "clear, matter-of-fact, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez",
-   "start": 247.72,
-   "end": 260.04,
-   "gap_before_s": 1.4,
+   "start": 247.624,
+   "end": 259.944,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 28,
    "wpm": 136.4,
@@ -1933,17 +1925,20 @@
     "audio/vo/takes/N19_t3.wav",
     "audio/vo/takes/N19_t4.wav",
     "audio/vo/takes/N19_t5.wav",
-    "audio/vo/takes/N19_t6.wav"
+    "audio/vo/takes/N19_t6.wav",
+    "audio/vo/takes/N19_t7.wav",
+    "audio/vo/takes/N19_t8.wav",
+    "audio/vo/takes/N19_t9.wav"
    ],
-   "why": "no take has all of it. t2 (picked) says every name as the guide has it (LUV-uh-bond, MIN-erd, MEN-zeez) but the year as 'two thousand nine', without the 'and'; t1 says the 'and' but Lovibond in two syllables ('Lovebond') and Minard as 'Menard'; t5 says the 'and' but Minard as 'Myerd'; t3, t4 and t6 drop the 'and' and miss a name. The names come first",
+   "why": "kept at t2 after nine takes: none has both the 'and' of the year and all three names (the director's rule: then t2, the names first). t2 says every name as the guide has it (LUV-uh-bond, MIN-erd, MEN-zeez) but the year as 'two thousand nine'. Of takes 7-9, sent with the names spelt as they sound and the 'and' set apart: t7 says the 'and' (reduced: thousand-'n'-nine), LUV-ee-bond and MEN-zeez, but ends Minard on an unvoiced stop (Whisper writes 'Minnert'); t8 says a clear 'and' and MIN-erd but Lovibond in two syllables ('Lovebond'), and is 124.7 wpm; t9 drops the 'and' and says 'LEV-uh-bond'",
    "flags": [
     "'two thousand and nine' not heard in the take's own spelling"
    ],
    "f0_median": 95.8,
    "timbre_dist": 1.94,
    "gain_db": -3.55,
-   "file_t0": 247.72,
-   "file_t1": 260.15,
+   "file_t0": 247.624,
+   "file_t1": 260.054,
    "tightened": [
     {
      "at": 3.42,
@@ -1968,7 +1963,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -1978,9 +1973,9 @@
    "kind": "explain",
    "text": "Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't.",
    "style": "clear, matter-of-fact, at a relaxed, measured pace",
-   "start": 261.44,
-   "end": 271.01,
-   "gap_before_s": 1.4,
+   "start": 261.336,
+   "end": 270.906,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 21,
    "wpm": 131.7,
@@ -1994,8 +1989,8 @@
    "f0_median": 89.9,
    "timbre_dist": 2.08,
    "gain_db": -2.9,
-   "file_t0": 261.41,
-   "file_t1": 271.149,
+   "file_t0": 261.306,
+   "file_t1": 271.045,
    "tightened": [
     {
      "at": 6.16,
@@ -2020,7 +2015,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2030,9 +2025,9 @@
    "kind": "explain",
    "text": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
    "style": "clear, matter-of-fact, at a slow, deliberate pace",
-   "start": 272.41,
-   "end": 284.64,
-   "gap_before_s": 1.4,
+   "start": 272.298,
+   "end": 284.528,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 31,
    "wpm": 152.1,
@@ -2049,8 +2044,8 @@
    "f0_median": 98.0,
    "timbre_dist": 1.93,
    "gain_db": -4.4,
-   "file_t0": 272.33,
-   "file_t1": 284.7,
+   "file_t0": 272.218,
+   "file_t1": 284.588,
    "tightened": [
     {
      "at": 1.52,
@@ -2100,7 +2095,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2110,9 +2105,9 @@
    "kind": "explain",
    "text": "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In sixteen years, nobody has ever laughed at a recording she's deleted.",
    "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace",
-   "start": 286.04,
-   "end": 296.74,
-   "gap_before_s": 1.4,
+   "start": 285.92,
+   "end": 296.62,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 25,
    "wpm": 140.2,
@@ -2126,8 +2121,8 @@
    "f0_median": 94.2,
    "timbre_dist": 2.88,
    "gain_db": -3.22,
-   "file_t0": 286.03,
-   "file_t1": 296.779,
+   "file_t0": 285.91,
+   "file_t1": 296.659,
    "tightened": [
     {
      "at": 2.48,
@@ -2157,7 +2152,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2167,9 +2162,9 @@
    "kind": "explain",
    "text": "Her prediction can survive for years without ever having to be right.",
    "style": "calm, dry, no lift at the end, at a relaxed, measured pace",
-   "start": 298.14,
-   "end": 303.4,
-   "gap_before_s": 1.4,
+   "start": 298.012,
+   "end": 303.272,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 12,
    "wpm": 136.9,
@@ -2183,8 +2178,8 @@
    "f0_median": 89.1,
    "timbre_dist": 2.23,
    "gain_db": -1.3,
-   "file_t0": 298.14,
-   "file_t1": 303.519,
+   "file_t0": 298.012,
+   "file_t1": 303.391,
    "tightened": [
     {
      "at": 3.04,
@@ -2207,8 +2202,8 @@
    "kind": "story",
    "text": "You've been here for five minutes. Have you heard the next note?",
    "style": "calm, dry: a plain statement, then a quiet question to the listener, low and even, at a slow, deliberate pace",
-   "start": 306.6,
-   "end": 310.94,
+   "start": 306.472,
+   "end": 310.812,
    "gap_before_s": 3.2,
    "gap_before": "hold",
    "words": 12,
@@ -2223,8 +2218,8 @@
    "f0_median": 98.6,
    "timbre_dist": 2.99,
    "gain_db": -4.49,
-   "file_t0": 306.56,
-   "file_t1": 310.971,
+   "file_t0": 306.432,
+   "file_t1": 310.843,
    "tightened": [
     {
      "at": 2.62,
@@ -2239,7 +2234,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2249,9 +2244,9 @@
    "kind": "story",
    "text": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
    "style": "calm, observational, at a slow, deliberate pace",
-   "start": 312.34,
-   "end": 321.21,
-   "gap_before_s": 1.4,
+   "start": 312.204,
+   "end": 321.074,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 19,
    "wpm": 128.5,
@@ -2265,8 +2260,8 @@
    "f0_median": 88.9,
    "timbre_dist": 2.45,
    "gain_db": -3.27,
-   "file_t0": 312.33,
-   "file_t1": 321.57,
+   "file_t0": 312.194,
+   "file_t1": 321.434,
    "tightened": [
     {
      "at": 3.74,
@@ -2296,8 +2291,8 @@
    "kind": "story",
    "text": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
    "style": "calm, observational, at a relaxed, measured pace",
-   "start": 321.76,
-   "end": 328.69,
+   "start": 321.624,
+   "end": 328.554,
    "gap_before_s": 0.55,
    "gap_before": "line",
    "words": 15,
@@ -2312,8 +2307,8 @@
    "f0_median": 94.2,
    "timbre_dist": 2.1,
    "gain_db": -3.41,
-   "file_t0": 321.73,
-   "file_t1": 329.079,
+   "file_t0": 321.594,
+   "file_t1": 328.943,
    "tightened": [
     {
      "at": 1.7,
@@ -2326,7 +2321,7 @@
      "now_s": 0.25
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2336,9 +2331,9 @@
    "kind": "story",
    "text": "Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief, too.",
    "style": "calm, observational, at a relaxed, measured pace",
-   "start": 330.09,
-   "end": 340.75,
-   "gap_before_s": 1.4,
+   "start": 329.946,
+   "end": 340.606,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 25,
    "wpm": 140.7,
@@ -2352,8 +2347,8 @@
    "f0_median": 90.9,
    "timbre_dist": 2.55,
    "gain_db": -2.65,
-   "file_t0": 330.01,
-   "file_t1": 340.809,
+   "file_t0": 329.866,
+   "file_t1": 340.665,
    "tightened": [
     {
      "at": 4.08,
@@ -2388,7 +2383,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2398,9 +2393,9 @@
    "kind": "explain",
    "text": "As Stefan Hofmann and Aleena Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
    "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
-   "start": 342.15,
-   "end": 353.16,
-   "gap_before_s": 1.4,
+   "start": 341.998,
+   "end": 353.008,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 24,
    "wpm": 130.8,
@@ -2414,8 +2409,8 @@
    "f0_median": 100.9,
    "timbre_dist": 1.62,
    "gain_db": -2.62,
-   "file_t0": 342.13,
-   "file_t1": 353.2,
+   "file_t0": 341.978,
+   "file_t1": 353.048,
    "tightened": [
     {
      "at": 3.24,
@@ -2445,7 +2440,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2455,9 +2450,9 @@
    "kind": "story",
    "text": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
    "style": "dry, a small smile: a plain question, then a flat answer, unhurried",
-   "start": 354.56,
-   "end": 359.76,
-   "gap_before_s": 1.4,
+   "start": 354.4,
+   "end": 359.6,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 13,
    "wpm": 150.0,
@@ -2471,8 +2466,8 @@
    "f0_median": 89.9,
    "timbre_dist": 2.51,
    "gain_db": -2.03,
-   "file_t0": 354.54,
-   "file_t1": 359.8,
+   "file_t0": 354.38,
+   "file_t1": 359.64,
    "tightened": [
     {
      "at": 2.91,
@@ -2492,7 +2487,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2502,9 +2497,9 @@
    "kind": "explain",
    "text": "For a study published in twenty fourteen, Alison Wood Brooks asked people to sing in front of a stranger.",
    "style": "clear, matter-of-fact, at a relaxed, measured pace",
-   "start": 361.16,
-   "end": 368.41,
-   "gap_before_s": 1.4,
+   "start": 360.992,
+   "end": 368.242,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 19,
    "wpm": 157.2,
@@ -2518,8 +2513,8 @@
    "f0_median": 95.2,
    "timbre_dist": 3.06,
    "gain_db": -3.89,
-   "file_t0": 361.15,
-   "file_t1": 368.44,
+   "file_t0": 360.982,
+   "file_t1": 368.272,
    "tightened": [
     {
      "at": 2.69,
@@ -2537,8 +2532,8 @@
    "kind": "explain",
    "text": "Some said, \"I am excited.\" Some said, \"I am anxious.\" Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
    "style": "clear, matter-of-fact, the quoted words said plainly, at a relaxed, measured pace",
-   "start": 368.96,
-   "end": 380.33,
+   "start": 368.792,
+   "end": 380.162,
    "gap_before_s": 0.55,
    "gap_before": "line",
    "words": 25,
@@ -2553,8 +2548,8 @@
    "f0_median": 89.9,
    "timbre_dist": 2.58,
    "gain_db": -2.41,
-   "file_t0": 368.93,
-   "file_t1": 380.361,
+   "file_t0": 368.762,
+   "file_t1": 380.193,
    "tightened": [
     {
      "at": 2.03,
@@ -2604,8 +2599,8 @@
    "kind": "question",
    "text": "Did they feel less anxious?",
    "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
-   "start": 382.33,
-   "end": 384.51,
+   "start": 382.162,
+   "end": 384.342,
    "gap_before_s": 2.0,
    "gap_before": "hold",
    "words": 5,
@@ -2623,9 +2618,9 @@
    "f0_median": 100.9,
    "timbre_dist": 3.0,
    "gain_db": -2.27,
-   "file_t0": 382.33,
-   "file_t1": 384.54,
-   "gap_after_s": 1.4,
+   "file_t0": 382.162,
+   "file_t1": 384.372,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2635,9 +2630,9 @@
    "kind": "explain",
    "text": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine selling relief.",
    "style": "clear, matter-of-fact, then dry, at a relaxed, measured pace",
-   "start": 385.91,
-   "end": 398.63,
-   "gap_before_s": 1.4,
+   "start": 385.734,
+   "end": 398.454,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 31,
    "wpm": 146.2,
@@ -2651,8 +2646,8 @@
    "f0_median": 100.9,
    "timbre_dist": 2.03,
    "gain_db": -4.21,
-   "file_t0": 385.77,
-   "file_t1": 398.931,
+   "file_t0": 385.594,
+   "file_t1": 398.755,
    "tightened": [
     {
      "at": 4.36,
@@ -2682,7 +2677,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2692,9 +2687,9 @@
    "kind": "story",
    "text": "Think of the message you've written ten times and never sent. What gets easier when you close it?",
    "style": "gentle, matter-of-fact, then a quiet question to the listener, low and even, at a slow, deliberate pace",
-   "start": 400.03,
-   "end": 406.73,
-   "gap_before_s": 1.4,
+   "start": 399.846,
+   "end": 406.546,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 18,
    "wpm": 161.2,
@@ -2708,8 +2703,8 @@
    "f0_median": 92.0,
    "timbre_dist": 1.84,
    "gain_db": -3.96,
-   "file_t0": 400.03,
-   "file_t1": 406.829,
+   "file_t0": 399.846,
+   "file_t1": 406.645,
    "tightened": [
     {
      "at": 2.96,
@@ -2748,35 +2743,36 @@
    "row_scripted": "06:50-06:59",
    "kind": "question",
    "text": "And what do you never get to find out if you keep closing it?",
-   "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
-   "start": 408.23,
-   "end": 412.53,
+   "style": "calm, quiet, slow and plain, low and even, at a slow, deliberate pace",
+   "start": 408.046,
+   "end": 413.096,
    "gap_before_s": 1.5,
    "gap_before": "hold",
    "words": 14,
-   "wpm": 195.3,
-   "take": "audio/vo/takes/N31_t4.wav",
+   "wpm": 166.3,
+   "take": "audio/vo/takes/N31_t8.wav",
    "alternates": [
     "audio/vo/takes/N31_t1.wav",
     "audio/vo/takes/N31_t2.wav",
     "audio/vo/takes/N31_t3.wav",
+    "audio/vo/takes/N31_t4.wav",
     "audio/vo/takes/N31_t5.wav",
-    "audio/vo/takes/N31_t6.wav"
+    "audio/vo/takes/N31_t6.wav",
+    "audio/vo/takes/N31_t7.wav",
+    "audio/vo/takes/N31_t9.wav"
    ],
-   "why": "every take is flagged. t4 (picked) is the closest to Ep01's voice but fast: 194.9 wpm for a 14-word question (the band ends at 170); t3 is in the band (163.4 wpm) but its pitch median is 106.9 Hz (the limit is 102.1); t1, t2, t6 are faster or as fast, t5 fast and high",
-   "flags": [
-    "pace fast 194.9 wpm"
-   ],
-   "f0_median": 93.3,
-   "timbre_dist": 3.72,
-   "gain_db": -4.01,
-   "file_t0": 408.13,
-   "file_t1": 412.548,
+   "why": "t8, of the second set of retakes: the one take of nine inside the band (166.3 wpm) and inside Ep01's pitch limits (99.7 Hz). t7 is 171.8 wpm and 106.3 Hz, t9 191.8 wpm and 105.1 Hz; of takes 1-6 only t3 was in the band, at 106.9 Hz",
+   "flags": [],
+   "f0_median": 99.7,
+   "timbre_dist": 3.31,
+   "gain_db": -2.17,
+   "file_t0": 408.036,
+   "file_t1": 413.176,
    "tightened": [
     {
-     "at": 2.7,
-     "was_s": 0.57,
-     "now_s": 0.248
+     "at": 3.43,
+     "was_s": 0.82,
+     "now_s": 0.25
     }
    ],
    "gap_after_s": 2.0,
@@ -2794,8 +2790,8 @@
    "kind": "story",
    "text": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
    "style": "calm, observational, at a slow, deliberate pace",
-   "start": 414.53,
-   "end": 425.58,
+   "start": 415.096,
+   "end": 426.146,
    "gap_before_s": 2.0,
    "gap_before": "hold",
    "words": 27,
@@ -2810,8 +2806,8 @@
    "f0_median": 90.9,
    "timbre_dist": 1.96,
    "gain_db": -2.52,
-   "file_t0": 414.53,
-   "file_t1": 425.589,
+   "file_t0": 415.096,
+   "file_t1": 426.155,
    "tightened": [
     {
      "at": 1.01,
@@ -2856,8 +2852,8 @@
    "kind": "hook",
    "text": "That was the play button.",
    "style": "dry, a small smile, no lift at the end",
-   "start": 426.68,
-   "end": 428.0,
+   "start": 427.246,
+   "end": 428.566,
    "gap_before_s": 1.1,
    "gap_before": "hold",
    "words": 5,
@@ -2872,8 +2868,8 @@
    "f0_median": 96.9,
    "timbre_dist": 4.03,
    "gain_db": -1.94,
-   "file_t0": 426.5,
-   "file_t1": 428.399,
+   "file_t0": 427.066,
+   "file_t1": 428.965,
    "gap_after_s": 1.1,
    "gap_after": "hold",
    "hold_after": {
@@ -2889,8 +2885,8 @@
    "kind": "hook",
    "text": "Occasionally, it was also the repeat button.",
    "style": "dry, a small smile, no lift at the end",
-   "start": 429.1,
-   "end": 431.19,
+   "start": 429.666,
+   "end": 431.756,
    "gap_before_s": 1.1,
    "gap_before": "hold",
    "words": 7,
@@ -2905,9 +2901,9 @@
    "f0_median": 85.3,
    "timbre_dist": 3.5,
    "gain_db": -1.62,
-   "file_t0": 429.09,
-   "file_t1": 431.23,
-   "gap_after_s": 1.4,
+   "file_t0": 429.656,
+   "file_t1": 431.796,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2917,9 +2913,9 @@
    "kind": "story",
    "text": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as \"carry me.\" That's all she remembers.",
    "style": "calm, observational, the quoted words said plainly, at a slow, deliberate pace",
-   "start": 432.59,
-   "end": 445.34,
-   "gap_before_s": 1.4,
+   "start": 433.148,
+   "end": 445.898,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 27,
    "wpm": 127.1,
@@ -2933,8 +2929,8 @@
    "f0_median": 88.4,
    "timbre_dist": 3.52,
    "gain_db": -2.75,
-   "file_t0": 432.58,
-   "file_t1": 445.364,
+   "file_t0": 433.138,
+   "file_t1": 445.922,
    "tightened": [
     {
      "at": 3.2,
@@ -2975,7 +2971,7 @@
     }
    ],
    "sentence_gaps_moved_s": -0.164,
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -2985,9 +2981,9 @@
    "kind": "story",
    "text": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
    "style": "calm, quiet, low and even, at a slow, deliberate pace",
-   "start": 446.74,
-   "end": 455.93,
-   "gap_before_s": 1.4,
+   "start": 447.29,
+   "end": 456.48,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 21,
    "wpm": 137.1,
@@ -3004,8 +3000,8 @@
    "f0_median": 96.1,
    "timbre_dist": 3.09,
    "gain_db": -2.36,
-   "file_t0": 446.73,
-   "file_t1": 456.09,
+   "file_t0": 447.28,
+   "file_t1": 456.64,
    "tightened": [
     {
      "at": 1.49,
@@ -3045,8 +3041,8 @@
    "kind": "story",
    "text": "Nora's been asking herself whether she's ready to sing in front of people. Tonight she tries a smaller question. \"Can I sing one line for my sister?\"",
    "style": "calm, observational, the quoted words said plainly, at a slow, deliberate pace",
-   "start": 457.73,
-   "end": 470.37,
+   "start": 458.28,
+   "end": 470.92,
    "gap_before_s": 1.8,
    "gap_before": "hold",
    "words": 27,
@@ -3061,8 +3057,8 @@
    "f0_median": 94.2,
    "timbre_dist": 2.6,
    "gain_db": -3.62,
-   "file_t0": 457.71,
-   "file_t1": 470.508,
+   "file_t0": 458.26,
+   "file_t1": 471.058,
    "tightened": [
     {
      "at": 5.39,
@@ -3102,7 +3098,7 @@
      "now_s": 0.7
     }
    ],
-   "gap_after_s": 1.4,
+   "gap_after_s": 1.392,
    "gap_after": "row"
   },
   {
@@ -3112,9 +3108,9 @@
    "kind": "story",
    "text": "At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
    "style": "calm, quiet, plain, no lift at the end, at a relaxed, measured pace",
-   "start": 471.77,
-   "end": 484.47,
-   "gap_before_s": 1.4,
+   "start": 472.312,
+   "end": 485.012,
+   "gap_before_s": 1.392,
    "gap_before": "row",
    "words": 29,
    "wpm": 137.0,
@@ -3123,13 +3119,13 @@
     "audio/vo/takes/N36_t1.wav",
     "audio/vo/takes/N36_t3.wav"
    ],
-   "why": "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in the track (as 'who laughed' on its own); t2 is heard as 'laughed' every way. The phoneme recogniser hears l-ae-f-t in both",
+   "why": "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in the track (as 'who laughed' on its own). t2 is heard as 'laughed' on its own, by row and in the track as assembled, but not robustly: in a trial assembly whose between-row gaps differed by half a millisecond Whisper wrote 'who left' for t2 as well (and a 'thank you' in the silence of the tail). The phoneme recogniser hears l-ae-f-t in both",
    "flags": [],
    "f0_median": 90.4,
    "timbre_dist": 2.06,
    "gain_db": -3.24,
-   "file_t0": 471.77,
-   "file_t1": 484.83,
+   "file_t0": 472.312,
+   "file_t1": 485.372,
    "tightened": [
     {
      "at": 0.9,
@@ -3182,13 +3178,13 @@
    }
   }
  ],
- "md5_f32": "610bf29af63beac663ef091b4d6f9853",
+ "md5_f32": "0939e105adc91506df239fc9fc68e631",
  "whisper": {
   "word_errors": 0,
   "tokens": 975,
   "words": 973,
   "ops": [],
-  "text": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was 12, she performed in front of her classmates. Someone laughed. Sixteen years later, she's recording herself singing in an empty bedroom. She reaches the exact same note, and hears that laugh again. The room is empty. If something happened to you 16 years ago, how is it still making decisions for you today? Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this. It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully. There's the bus going past. There's the fan doing that thing it does. And there's the exact spot where somebody laughed, except the microphone didn't pick it up. Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her. How does a face like that get into a room like this? Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk. In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia. All 22 described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters. Think about that. You can walk into a room full of people you've never met and bring your old audience with you. But watch what happens to Nora's shoulders when she presses delete. There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago. Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology. What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take. Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are. Actually, you're off the hook. If a little part of you went, oh thank God, that's the feeling Nora gets when she deletes a take. When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement. Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with? You've learned that this square means an electric shock. A button can stop it. Do you press it? You do. No shock. Did the button save you? Or was the shock never coming? Peter Lovabond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock. Then, the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't. For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing. That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted. Her prediction can survive for years. without ever having to be right. You've been here for five minutes. Have you heard the next note? At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters. At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera. Then, one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief, too. As Stefan Hoffman and Alina Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room. Does Nora have to feel calm to sing? Let's ask a karaoke machine. For a study published in 2014, Allison Woodbrooks asked people to sing in front of a stranger. Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score. Did they feel less anxious? There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well, a slightly awkward finding for a machine-selling relief. Think of the message you've written ten times and never sent. What gets easier when you close it? And what do you never get to find out if you keep closing it? When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice. That was the play button. Occasionally, it was also the repeat button. Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as, carry me. That's all she remembers. Of course, it is. All those years, by the time Nora got to the next line, her little sister was asleep. Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister? At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note."
+  "text": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was 12, she performed in front of her classmates. Someone laughed. Sixteen years later, she's recording herself singing in an empty bedroom. She reaches the exact same note, and hears that laugh again. The room is empty. If something happened to you 16 years ago, how is it still making decisions for you today? Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this. It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully. There's the bus going past. There's the fan doing that thing it does. And there's the exact spot where somebody laughed, except the microphone didn't pick it up. Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her. How does a face like that get into a room like this? Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk. In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia. All 22 described a distressing image that kept coming back in social situations. most of those images were linked to memories of painful encounters. Think about that. You can walk into a room full of people you've never met and bring your old audience with you. But watch what happens to Nora's shoulders when she presses delete. There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago. Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology. What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take. Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are. Actually, you're off the hook. If a little part of you went, oh, thank God, that's the feeling Nora gets when she deletes a take. When the relief makes her more likely to hit delete next time. Psychologists call that negative reinforcement. Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with? You've learned that this square means an electric shock. A button can stop it. Do you press it? You do. No shock. Did the button save you? Or was the shock never coming? Peter Lovabond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock. Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't. For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing. That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted. Her prediction can survive for years without ever having to be right. You've been here for five minutes. Have you heard the next note? At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters. At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera. Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too. As Stefan Hoffman and Alina Hay point out. Avoidance can protect you. Nora's machine has one small design flaw. It works in every room. Does Nora have to feel calm to sing? Let's ask a karaoke machine. For a study published in 2014, Allison Wood Brooks asked people to sing in front of a stranger. Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score. Did they feel less anxious? There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well, a slightly awkward finding for a machine-selling relief. Think of the message you've written ten times and never sent. What gets easier when you close it? And what do you never get to find out if you keep closing it? When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice. That was the play button. Occasionally, it was also the repeat button. Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers. Of course, it is. All those years, by the time Nora got to the next line. Her little sister was asleep. Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister? At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note."
  },
  "whisper_by_row": {
   "word_errors": 0,

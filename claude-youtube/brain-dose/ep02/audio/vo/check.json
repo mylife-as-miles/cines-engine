@@ -6907,7 +6907,7 @@
    "pick": 2,
    "scored_pick": 2,
    "retake": false,
-   "why": "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in the track (as 'who laughed' on its own); t2 is heard as 'laughed' every way. The phoneme recogniser hears l-ae-f-t in both"
+   "why": "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in the track (as 'who laughed' on its own). t2 is heard as 'laughed' on its own, by row and in the track as assembled, but not robustly: in a trial assembly whose between-row gaps differed by half a millisecond Whisper wrote 'who left' for t2 as well (and a 'thank you' in the silence of the tail). The phoneme recogniser hears l-ae-f-t in both"
   }
  },
  "ep01_voice": {

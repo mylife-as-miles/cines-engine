@@ -473,7 +473,9 @@ LENGTH_LOSS = 2.5              # ... and never gives a line a take that scores w
 PICKS = {'N36': 2}             # a pick fixed by hand (id -> take): the length pass leaves it
 PICK_WHY = {                   # the hand-fixed pick, and the two lines that had a second set of retakes
     'N36': "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in "
-           "the track (as 'who laughed' on its own); t2 is heard as 'laughed' every way. The phoneme recogniser hears l-ae-f-t in both",
+           "the track (as 'who laughed' on its own). t2 is heard as 'laughed' on its own, by row and in the track as assembled, but not "
+           "robustly: in a trial assembly whose between-row gaps differed by half a millisecond Whisper wrote 'who left' for t2 as well "
+           "(and a 'thank you' in the silence of the tail). The phoneme recogniser hears l-ae-f-t in both",
     'N19': "kept at t2 after nine takes: none has both the 'and' of the year and all three names (the director's rule: then t2, the "
            "names first). t2 says every name as the guide has it (LUV-uh-bond, MIN-erd, MEN-zeez) but the year as 'two thousand nine'. "
            "Of takes 7-9, sent with the names spelt as they sound and the 'and' set apart: t7 says the 'and' (reduced: thousand-'n'-nine), "
@@ -916,7 +918,8 @@ def cmd_assemble():
     if '--row-gap' in a:
         g = float(a[a.index('--row-gap') + 1]); note.append(f'the gap was given by hand: {g}')
         assert ROW_GAP_RANGE[0] <= g <= ROW_GAP_RANGE[1], 'the between-row gap must stay in its range'
-    g = round(g, 3)
+    g = round(g, 3)                                           # one gap, to the millisecond: every time in the track stays on the
+    #                                                           millisecond, and the last word lands within 13 ms of its target (26 gaps)
     pieces, recs, words = [], [], []; prev_end = None
     for i, line in enumerate(L):
         lid = line['id']; seg, W = A[lid]; n, _, tight, gaps, lv, moved = picked[lid]

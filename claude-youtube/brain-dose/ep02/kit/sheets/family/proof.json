@@ -1,0 +1,381 @@
+{
+ "page": "kit/sheets/family/proof.html",
+ "note": "with=0: pop_world.js, pop_people.js, bd_research.js, ep02_kit.js, nora.js. with=1: the same, then kit/family.js, with every call it offers exercised before the tests. Each test draws only calls that existed before family.js.",
+ "tests": [
+  {
+   "name": "all_poses_sam_0",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 321831,
+   "hashWithout": "7d0b7a93",
+   "hashWith": "7d0b7a93",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_1",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 301046,
+   "hashWithout": "0025ebc8",
+   "hashWith": "0025ebc8",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_2",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 299588,
+   "hashWithout": "5cae5d60",
+   "hashWith": "5cae5d60",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_3",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 276818,
+   "hashWithout": "9e9d18f3",
+   "hashWith": "9e9d18f3",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_4",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 306593,
+   "hashWithout": "39345036",
+   "hashWith": "39345036",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "all_poses_sam_5",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 189151,
+   "hashWithout": "f7ea4d4c",
+   "hashWith": "f7ea4d4c",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "sam_at_093",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 335008,
+   "hashWithout": "7bcc1d16",
+   "hashWith": "7bcc1d16",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_dex",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 101484,
+   "hashWithout": "8c9498b2",
+   "hashWith": "8c9498b2",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_rosa",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 49071,
+   "hashWithout": "4a3798e7",
+   "hashWith": "4a3798e7",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_mo",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 65598,
+   "hashWithout": "9c8ba6ee",
+   "hashWith": "9c8ba6ee",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_lena",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 91922,
+   "hashWithout": "56a09f2d",
+   "hashWith": "56a09f2d",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_pip",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 48842,
+   "hashWithout": "3e256834",
+   "hashWith": "3e256834",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_bo",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 88754,
+   "hashWithout": "e7594cc9",
+   "hashWith": "e7594cc9",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_zuzu",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 51179,
+   "hashWithout": "648d58f7",
+   "hashWith": "648d58f7",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_biscuit",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 24596,
+   "hashWithout": "1caab1a0",
+   "hashWith": "1caab1a0",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_dele",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 101484,
+   "hashWithout": "8c9498b2",
+   "hashWith": "8c9498b2",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_femi",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 89374,
+   "hashWithout": "6313234e",
+   "hashWith": "6313234e",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_mira",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 91922,
+   "hashWithout": "92063dfe",
+   "hashWith": "92063dfe",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_sam",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 87427,
+   "hashWithout": "713e4a80",
+   "hashWith": "713e4a80",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_guard",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 28540,
+   "hashWithout": "afc5ffdf",
+   "hashWith": "afc5ffdf",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_futuresam",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 87685,
+   "hashWithout": "fced6ca0",
+   "hashWith": "fced6ca0",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_friend",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 91637,
+   "hashWithout": "57da7483",
+   "hashWith": "57da7483",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_worker_a",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 107263,
+   "hashWithout": "bc8960c3",
+   "hashWith": "bc8960c3",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "cast_worker_b",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 93050,
+   "hashWithout": "13990e0c",
+   "hashWith": "13990e0c",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "options",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 277924,
+   "hashWithout": "a6446c6b",
+   "hashWith": "a6446c6b",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  },
+  {
+   "name": "nora_three_ages",
+   "size": "1920x1080",
+   "pixels": 2073600,
+   "drawnPixels": 251855,
+   "hashWithout": "a6e0ee8b",
+   "hashWith": "a6e0ee8b",
+   "differing": 0,
+   "maxChannelDelta": 0,
+   "bytesEqual": true
+  }
+ ],
+ "state": {
+  "identical": true,
+  "parts": 13,
+  "without": {
+   "sharedPoses": "9442fc18:230704",
+   "posesBeforeFamily": "19f27ad7:279955",
+   "sharedCast": "e1840cfc:17077",
+   "popp": "657b3c7a:285",
+   "poppPal": "ee6a6441:331",
+   "poppLists": "c00f1a80:1444",
+   "popw": "338d5ff4:1498",
+   "popwEp02": "43de658e:67",
+   "tok": "5e74f84e:497",
+   "scale": "b67e7871:64",
+   "castBeforeFamily": "93fffb4d:2232",
+   "hooksBeforeFamily": "f59c59df:265",
+   "bdr": "0686e498:290"
+  },
+  "with": {
+   "sharedPoses": "9442fc18:230704",
+   "posesBeforeFamily": "19f27ad7:279955",
+   "sharedCast": "e1840cfc:17077",
+   "popp": "657b3c7a:285",
+   "poppPal": "ee6a6441:331",
+   "poppLists": "c00f1a80:1444",
+   "popw": "338d5ff4:1498",
+   "popwEp02": "43de658e:67",
+   "tok": "5e74f84e:497",
+   "scale": "b67e7871:64",
+   "castBeforeFamily": "93fffb4d:2232",
+   "hooksBeforeFamily": "f59c59df:265",
+   "bdr": "0686e498:290"
+  },
+  "sharedPoses": 105,
+  "sharedDrawings": 633,
+  "sharedCast": 17,
+  "addedByFamily": {
+   "poses": [
+    "e2_ellie_sway",
+    "e2_ellie_steady",
+    "e2_ellie_hold",
+    "e2_kid_stand",
+    "e2_kid_sit",
+    "e2_kid_laugh",
+    "e2_boy_laugh",
+    "e2_bunk_rest",
+    "e2_bunk_knock",
+    "e2_bunk_reach",
+    "e2_bunk_slip",
+    "e2_bunk_asleep"
+   ],
+   "cast": [
+    "ellie",
+    "ellie6",
+    "boy",
+    "baby"
+   ],
+   "hooks": [
+    "classKid",
+    "classSitter",
+    "ellieBunk",
+    "gapSmile",
+    "crowd",
+    "babyHand",
+    "slatHand",
+    "headHand",
+    "cameraHand",
+    "twoTaps",
+    "familyLook"
+   ]
+  },
+  "addedWithout": {
+   "poses": [],
+   "cast": [],
+   "hooks": []
+  },
+  "exercise": {
+   "calls": 1082,
+   "look": 18
+  }
+ },
+ "errors": {
+  "without": [],
+  "with": []
+ },
+ "totalDiffering": 0,
+ "pixelsCompared": 53913600,
+ "drawnPixels": 3859642,
+ "verdict": "PASS: 0 px"
+}

@@ -1,5 +1,148 @@
 /*!
- * kit/family.js: Episode 02's people who are not Nora. (API header: written last, see the end of the build.)
+ * kit/family.js: Episode 02's people who are not Nora. Owner: Cast, Family. Sheets: kit/sheets/family/01..08 (+ proof.json).
+ * Load after pop_world.js, pop_people.js, ep02_kit.js (and after kit/nora.js when it is there: see "The look").
+ * Additive: 4 cast ids, 12 poses (all e2_*), 11 hooks on POPP.ep02; nothing in the shared kits is replaced.
+ *
+ * READ FIRST
+ *   C = POPP.ep02. Figures: C.figure(g, id, opts). Hooks: C.<name>(g, opts).
+ *   scale     every figure here takes the SAME scale as Nora: the mark's `s` (SCALE.adult .93 x the set's scale). The
+ *             children are built small: do NOT multiply by SCALE.ellie6 / SCALE.boy. Heights at scale .93: Ellie 544 px
+ *             (Nora at 28: 550), Ellie at six 330, the boy 440, the class 434 to 464.
+ *   time      opts.t (seconds) or opts.drawing (an index). Drawings are on 2s (12 a second); "x 5" below = each
+ *             drawing held 5 of those (10 frames). One-shots hold their last drawing. No t and no drawing = drawing 0.
+ *   points    every point or rect RETURNED here is in the coordinates of the call (page px when you draw on the page):
+ *             [x, y] for points, {x, y, w, h} (top-left) for rects. The rig's info (head = top of the head, face, mouth,
+ *             chest, hip, handB, handF, footB, footF, drawing, drawings) comes back the same way. B and F are the rig's
+ *             two arms and legs: Ellie's B hand holds the baby, her F hand the phone; in the bunk, B is the leg and the
+ *             arm that go up.
+ *   facing    1 = looks right (default), -1 = mirrored. Nobody here speaks: there are no talking mouths.
+ *   colours   TOK only, plus the shared rig's own skin and hair tones. No `rec`, no ochre.
+ *
+ * CAST (C.figure(g, id, {x, y, scale, facing, pose, t | drawing, offset, expr, mod, lw}); (x, y) = between the feet, on the floor)
+ *   'ellie'   Ellie, grown (rows 4, 32-34): burnt cardigan over a cream nightdress, slippers, hair in a loose knot; the
+ *             baby on her near shoulder, the phone in her far hand. Default pose e2_ellie_sway. One call draws all of her
+ *             (no layer passes), in profile only (with opts.look / view the rig draws her alone, without the baby).
+ *             Needs from the set: a floor; nothing in front of her above the knee.
+ *               baby      'awake' (default) | 'cry' | 'settle' | 'asleep' | false (no baby: the near arm hangs)
+ *               babyT, babyDrawing   the baby's own clock (default: t) or drawing (cry 0-2, settle 0-3)
+ *               tap       seconds since her thumb's two taps began (C.twoTaps; contacts at .25 s and .50 s); tapGap (s)
+ *               phone     false = no phone (the far arm hangs); tired: false = no line under her eye; mark = colour of
+ *                         the baby's cry marks (default TOK.line)
+ *             -> the rig's info + baby [x, y] (the centre of the baby's head), babyR, babyDrawing, phone [x, y] (the
+ *                screen's centre, while she holds it), tap (C.twoTaps' result when opts.tap is given).
+ *   'baby'    the baby alone: {x, y (the CENTRE of its head), scale, state 'awake' | 'cry' | 'settle' | 'asleep', t |
+ *             drawing, rot (deg; 0 = the bundle hangs down), facing, mark} -> {head, r, drawing, drawings}. Cream swaddle.
+ *             cry: 3 drawings, loop on 2s. settle: 4 drawings x 5, one-shot (whimper, eyes half, closing, asleep).
+ *   'ellie6'  Ellie at about six, standing (the line-up only; default pose e2_kid_stand): burnt pyjamas, bare feet, a
+ *             sprout of a ponytail (no fringe: the fringe is Nora's). In the bunk she is drawn by C.ellieBunk.
+ *   'boy'     the boy in the second row, standing (default e2_kid_stand): the class's slate uniform, cream buttons,
+ *             shorts, a side parting. At his desk use C.classKid(g, 'boy', ...).
+ *
+ * POSES (pass as opts.pose; drawings x hold)
+ *   e2_ellie_sway    loop, 8 x 5 (3.33 s): the slow sway, weight from the back foot to the front and back. 'ellie'.
+ *   e2_ellie_steady  one-shot, 7 drawings held 2 2 2 1 1 2 6 (1.33 s): 0 as the sway, 1 the phone comes down, 2 into the
+ *                    cardigan pocket, 3 the free hand comes up, 4 arrives, 5 on the baby's head, 6 settled, her head
+ *                    bowed to the baby (row 34). 'ellie'.
+ *   e2_ellie_hold    loop, 8 x 5: after the steady (drawing 0 = steady 6): the hand stays on the head, a smaller sway.
+ *   e2_kid_stand     loop, 2 x 10: a child standing. 'ellie6', 'boy', C.classKid(.., {stand: true}).
+ *   e2_kid_sit       loop, 2 x 12: a child at a desk (C.classKid lays each child's own hands and head over it).
+ *   e2_kid_laugh     loop, 4 x 2: the class laughing (C.classKid(.., {laugh: 1})).
+ *   e2_boy_laugh     one-shot, 7 drawings held 3 2 2 2 2 4 6 (1.75 s): 0 looking at the front, 1 it catches him, 2-4
+ *                    ha, ha, 5 a hand over his mouth, 6 quiet again (C.classKid(g, 'boy', {laugh: 1, t})).
+ *   e2_bunk_rest     loop, 2 x 8;  e2_bunk_knock  one-shot, 6 x 2 (rest, lift, CONTACT, lift, CONTACT, rest);
+ *   e2_bunk_reach    loop, 2 x 10; e2_bunk_slip   one-shot, 6 drawings held 3 3 2 1 2 6 (1.42 s); e2_bunk_asleep
+ *                    loop, 2 x 14. All five only through C.ellieBunk (pose 'rest' | 'knock' | 'reach' | 'slip' | 'asleep').
+ *
+ * HOOKS
+ *   C.classKid(g, i, opts)   one child of the class, seated at a desk. i = 0-15 (sixteen children, each their own; they
+ *       wrap) or 'boy'. (x, y) = the SEAT POINT on the floor (under the hips).
+ *         look     0 = away (each child's own: down at the desk, back to a friend, up at the window) .. 1 = at the front
+ *                  (default 1; .34 to .67 = halfway): rows 1 and 7, "heads turn to the front"
+ *         laugh    1 = laughing: the class loops e2_kid_laugh, each on their own count; the boy plays e2_boy_laugh once
+ *                  from t = 0
+ *         front    true = the face turned to the camera;  stand: true = standing, (x, y) at the feet
+ *         desk     true = this file's plain chair and desk | function(g, {x, y, scale, facing, seat, top, dx}) = yours,
+ *                  called between the body and the arms | a desk anchor of kit/sets.js (.seat {x, y, floor, facing},
+ *                  .topNear, .fs): x, y, scale, facing, seat and table are taken from it and no furniture is drawn
+ *         part     'body' (the body and the arm behind it: then draw the desk's front) | 'arms' (the arm in front,
+ *                  over the lid)
+ *         scale, facing, t | drawing, offset, pose, mod, expr, lw, seat, table: as the rig takes them
+ *       Needs from the set, x scale: the seat's top 118 above the floor, the desk's top 198 above the floor, the desk's
+ *       near edge 44 ahead of the seat point (C.familyLook().seat = {h: 118, desk: 198, dx: 44, deskW: 150}).
+ *       -> the rig's info (with part: that pass's).
+ *   C.classSitter(opts)      -> the function kit/sets.js's classroom takes as `sitter`: it seats a child at every desk
+ *       (the boy at the desk marked `boy`), the body before the desk's front and the arms after it. opts = classKid's
+ *       (look, laugh, t ...) + each(desk, id) -> more options for that child, or false for an empty desk.
+ *         K.classroom(g, {..., sitter: C.classSitter({look: 1, each: (d, id) => id === 'boy' ? {laugh: 1, t} : null})})
+ *   C.ellieBunk(g, opts)     Ellie at six on her back in the bottom bunk, side-on (rows 31-32, 34).
+ *         x | headX  her hip's page x, or headX = the centre of her head;  y = the mattress line she lies on
+ *         facing   1 = her head at the left (default)
+ *         slatY    the underside of the slats above her (default y - 170 x scale)
+ *         heelX    where along the bed her heel lands (default: a little headward of her hip, the knee over her middle)
+ *         slatX    the page x of the slat her hand holds (default: over her shoulder)
+ *         room     kit/sets.js's bunkRoom anchors: gives y, headX, scale, slatY, heelX and slatX at once
+ *         pose     'rest' (one foot up, the sole flat on the slats) | 'knock' | 'reach' (a hand on a slat) | 'slip' (the
+ *                  hand slides off, the arm falls, asleep) | 'asleep';  t | drawing
+ *         knock    seconds since the two knocks began: plays the knock on C.twoTaps' timing (contacts ON .25 s and
+ *                  .25 + knockGap, default gap .25 s: the same rhythm as Ellie's thumb, opts.tap)
+ *         bed      true = a plain stand-in bunk;  scale, expr, mod, lw
+ *       Needs from the set, x scale: a mattress line; the slats' underside 120 to 196 above it (170 is a comfortable
+ *       knee; kit/sets.js has 172); she is 355 long, her head's centre 148 headward of her hip; her hand reaches a slat
+ *       within about 95 of her shoulder (which is 114 headward of her hip) at that height.
+ *       -> the rig's info + heel [x, y] (while the foot is up; ON the slat line at a contact), sole, contact (the sole
+ *          is on the slat in this drawing), hit (true on the first frame of each contact, with opts.knock: the sound),
+ *          reach (false = the slats are beyond her leg), slatHand [x, y] (where the hand holds, while it does), slatY,
+ *          mattressY, knock (C.twoTaps' result).
+ *   C.gapSmile(g, {x, y, w, open, gap, face, skin, lw})   the boy's smile, close (rows 1, 7). The mouth is w wide,
+ *       centred on x, its corners at y - .08 w. open 0 (shut) .. 1 (a laugh); gap = the space between his two front
+ *       teeth, in tooth widths (default .24); face: true = the lower face around it (default: the mouth alone).
+ *       -> {gap {x, y, w, h} (the dark space between the front teeth), mouth {x, y, w, h}, teeth (their height)}.
+ *   C.crowd(g, {kind, x, y, w, h, ...})   flat, small people drawn into the rect you give (no kind = the choir).
+ *       kind 'choir' (row 23: the photograph): rows [6, 7, 6] (front row first), gap [1, 3] (row, place: the empty
+ *         place in the second row, both counted from 0; false = nobody missing), t (the mouths sing, each on their
+ *         own count), sing: false,
+ *         sway: false, lw -> {people [{x, y, h, head, r}], gap {x, y, w, h} (the empty place), spot {x, y, h}}.
+ *       kind 'family' (rows 24-25: five or six round a cake, singing, clapping): variant 0 | 1 | 2 (three birthdays:
+ *         the people change places, Ellie grows), t, sing: false, sway: false, arms: false, ellie: false, floor (the
+ *         page y of their feet; default y + h), tableY (default: .34 of the way from the floor up to y = y + .66 h),
+ *         table: true (a stand-in table), cake: true (a stand-in) | function(g, {x, y, w, candles}) (kit/research.js's
+ *         K.cake), candles, lw. The table is the set's: draw the crowd, then the set's front().
+ *         -> {people, table {x, y, w, h}, cakeAt [x, y], cakeW, floor, adult (an adult's height, px), spot {x, y, h}}.
+ *         K.familyKitchen: C.crowd(g, Object.assign({kind: 'family', variant}, anchors.group)).
+ *   Hands, large (from the back, fingers up; s = the hand's width across the knuckles, px; skin defaults to the sisters'):
+ *   C.babyHand(g, {x, y, s, curl | drawing, finger, sleeve, rot, flip, arm, skin, lw})   the baby's fingers curling
+ *       over a grown finger (row 33). (x, y) = where its middle finger goes over the upper edge of the finger it
+ *       holds. curl 0 (open) .. 1 (closed); drawing 0-4. finger: true = a stand-in finger | function(g, rect).
+ *       -> {curl, edge, knuckles [x, y]}.
+ *   C.slatHand(g, {x, y, s, slip | drawing, slat, age, sleeve, rot, flip, arm, skin, lw})   Ellie's hand at six on a
+ *       slat (rows 33-34). (x, y) = where her middle finger goes over the slat's upper edge. slip 0 (hooked over it) ..
+ *       .6 (the fingers have come back over the edge) .. 1 (gone, falling); drawing 0-7. slat: true = a stand-in |
+ *       function(g, rect). THE MATCH CUT: babyHand and slatHand given the same x, y, s put the knuckles in the same
+ *       place at the same width (babyHand curl 1 = slatHand slip 0). -> {slip, edge, knuckles, off, gone}.
+ *   C.headHand(g, {x, y, s, p | drawing, head, sleeve, rot, flip, arm, skin, babySkin, lw})   the same hand, grown, on
+ *       the baby's head (row 34). (x, y) = the centre of the baby's head seen from behind (its radius .82 s). p 0
+ *       (arriving) .. 1 (resting); drawing 0-3. head: false = the hand alone. -> {p, head, r, knuckles}.
+ *   C.cameraHand(g, {x, y, s, from, camera, sleeve, arm, skin, lw})   a hand reaching in with a camera (row 25).
+ *       (x, y) = the camera's centre; from 'right' (default) | 'left' = the side the arm comes in from (the lens looks
+ *       the other way); camera: function(g, {x, y (centre), w, h, dir}) = kit/research.js's K.camera (a plain one
+ *       without it); sleeve = a colour (default nightDeep: nobody in the family wears it on top, so the arm is
+ *       nobody's in the group) | null; arm = its length past the camera, in hand widths (default 3).
+ *       -> {camera {x, y, w, h}, lens [x, y], dir, button [x, y]}.
+ *   C.twoTaps(t, gap)   the timing the thumb and the heel share: t = seconds since the pattern began. 24 fps: at rest
+ *       4 frames, lift 2, CONTACT on t = .25 s, lift 2, CONTACT on t = .25 + gap (default .25 s), then at rest.
+ *       -> {drawing 0-5, contact, hit (the first frame of a contact), done}.
+ *   C.familyLook(set?)  -> the look and the numbers the sets build to: {skin, hair, nose, adultHeight 592, seat, bunk,
+ *       kids 16, slip [...], ...}. familyLook({followNora: false, hair: '#3b2a22'}) changes LOOKS (below) for the page.
+ *
+ * THE LOOK
+ *   Ellie is Nora's little sister: with kit/nora.js loaded she takes Nora's skin, hair colour and nose at call time
+ *   (cast.nora28) and the class takes the colours of Nora-at-12's uniform (a `rec` on it becomes cream: the one red
+ *   button is Nora's alone). She is her own person: her hair pulled back off the forehead into a loose knot (the
+ *   fringe and the loose strand are Nora's alone), a long cardigan, slippers. Without nora.js, LOOKS below.
+ *
+ * FROM OTHER OWNERS (each has a plain stand-in here): the desk and the bunk (kit/sets.js: `desk`, `room`, classSitter),
+ *   the table (the set's front()), the cake and the camera (kit/research.js: `cake`, `camera`). Ellie's phone is the
+ *   shared rig's phone hand (a dark slab, a slate glint); for a phone that must be read, cut to kit/machine.js's.
  */
 (function (root) {
   'use strict';
@@ -16,12 +159,12 @@
   // scale); the children's bodies are built small, so SCALE's fractions are already in the specs.
   const LOOKS = {
     followNora: true,
-    skin: '#e2ad86',            // the sisters' skin (the shared rig's editorial tones)
-    hair: '#5a3424',            // the sisters' hair
+    skin: '#e2ad86',            // the sisters' skin (every skin and hair tone in this file is one the shared rig uses)
+    hair: '#3b2a22',            // the sisters' hair
     ellieHair: 'knot',          // grown: hair pulled back off the forehead into a loose top-knot, wisps at the nape
     ellie6Hair: 'sprout',       // at six: a short cap of hair and a sprout of a ponytail on top (no fringe: that is Nora's)
     nose: 'pointy',             // the sisters' nose (the rig's NOSE table); at six it is 'button'
-    boySkin: '#f0c4a0', boyHair: '#b07850',   // the boy: sandy, a side parting with a cowlick (the only one in the class)
+    boySkin: '#f1c7a3', boyHair: '#5a4032',   // the boy: fair, mid-brown hair, a side parting with a cowlick (the only one in the class)
     uniformTop: { type: 'cardigan', color: TOK.slate, inner: TOK.cream, buttons: TOK.cream, sleeve: .96, ease: 9, hem: -.08 },
     uniformDark: TOK.nightDeep, // skirt and shorts
     socks: TOK.cream, shoes: TOK.ink,
@@ -42,11 +185,6 @@
   const X = (base, over) => merge(base, over);
   const lg = (x, y, a, b, x2) => Object.assign({ f: [x, y], a: a || 0, b: b == null ? 1 : b }, x2);
   const am = (x, y, s, b, r, z, x2) => Object.assign({ h: [x, y], s: s || 'relax', b: b == null ? -1 : b, r: r || 0, z: z || 'front' }, x2);
-  function mixHex(a, b, t) {
-    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), ch = (n, s) => (n >> s) & 255;
-    const m = s => Math.round(lerp(ch(pa, s), ch(pb, s), t));
-    return '#' + ((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1);
-  }
   // paths (Path2D). A point is [x, y] or [x, y, 1] (a corner).
   function pBlob(pts) {
     const p = new Path2D(), n = pts.length;
@@ -110,7 +248,10 @@
   }
 
   // ================================================================== the cast's specs (the shared rig's fields)
-  const SKINS = ['#e3a882', '#8a573a', '#f0c4a0', '#d9a27a', '#7a4e36', '#e6ad86', '#b97c55', '#5e3a28', '#e0a986', '#c98b62', '#9a6142', '#e2ad86', '#b07850', '#7a4a33', '#d9a27a', '#e3a882'];
+  const SKINS = ['#e3a882', '#8a573a', '#f1c7a3', '#e2ad86', '#7a4e36', '#f1c7a3', '#b4673a', '#5e2f1c', '#e2ad86', '#c98b62', '#a35a32', '#e3a882', '#b4673a', '#7a4e36', '#f1c7a3', '#e3a882'];
+  // the inside of an open mouth's tongue: the next darker of the rig's skins (no red)
+  const TONGUE = { '#f1c7a3': '#b4673a', '#e3a882': '#b4673a', '#e2ad86': '#b4673a', '#c98b62': '#8a573a', '#b4673a': '#7a4e36', '#a35a32': '#7a4e36', '#8a573a': '#5e2f1c', '#7a4e36': '#5e2f1c', '#5e2f1c': '#3e2116' };
+  const tongueOf = skin => TONGUE[String(skin).toLowerCase()] || '#8a573a';
   // the class: sixteen children, each their own (index 0-15; the director seats about fourteen)
   //   g: a girl (skirt) | a boy (shorts); k: height against the boy's; hair: the shared rig's cut, or own: a cut drawn
   //   here over a profile head ('round' 'pony' 'plait'; hair is then what the rig draws on a head turned to camera);
@@ -152,14 +293,15 @@
     return { top: Object.assign({}, LOOKS.uniformTop, { color: of('top', LOOKS.uniformTop.color) }), dark, skirt: { type: 'skirt', color: dark, hem: .5 },
       socks: { color: of('socks', LOOKS.socks), h: .34 }, shoes: { type: 'lace', color: shoe, sole: shoe } };
   }
-  // Heights at scale 1 (the top of the skull above the floor). The adult is Nora at 28 as kit/nora.js draws her (569; 529
-  // at SCALE.adult); a child = the adult x POPP.ep02.SCALE[...]: Ellie at six 0.60 (341), the boy 0.80 (455), the class
-  // 0.75 to 0.85. Children are not small adults: the head stays close to the adult's and the body under it is short
-  // (head with hair: about a fifth of a twelve-year-old, about a quarter of a six-year-old), short necks, small hands.
-  const ADULT_H = 569;
+  // Heights at scale 1 (the top of the skull above the floor). The adult is 592 (550 at SCALE.adult), the same as Nora at
+  // 28 in kit/nora.js; a child = the adult x POPP.ep02.SCALE[...]: Ellie at six 0.60 (355), the boy 0.80 (474), the class
+  // 0.75 to 0.85. Children are not small adults: the head is as large as the adult's or larger and the body under it is
+  // short (the head with its hair: about a fifth of a twelve-year-old, about a quarter of a six-year-old), short necks,
+  // small hands and feet.
+  const ADULT_H = 592;
   const BASE = {
     ellie: { id: 'ellie', name: 'Ellie', seed: 23, expr: 'calm',
-      head: 66, neck: 17, neckW: 24, torso: 172, leg: 298, arm: 268, ankle: 23, hipW: 25, shW: 46, hand: 64, shoe: 84,
+      head: 66, neck: 18, neckW: 24, torso: 177, leg: 312, arm: 276, ankle: 23, hipW: 25, shW: 46, hand: 64, shoe: 88,
       body: { hip: 49, waist: 41, chest: 46, sh: 47, belly: 4, bust: 6 },
       legW: { thigh: 46, knee: 30, calf: 32, ankle: 19 }, armW: { up: 27, el: 23, fo: 25, wr: 19 },
       face: { nose: 'pointy', ear: 1, brow: 1, lash: 1 },
@@ -167,15 +309,15 @@
       bottom: { type: 'skirt', color: TOK.cream, hem: .9 },                                   // a nightdress to the ankle
       shoes: { type: 'slipper', color: LOOKS.slippers, sole: TOK.cream, fluff: TOK.cream }, acc: {} },
     ellie6: { id: 'ellie6', name: 'Ellie at six', seed: 29, expr: 'neutral', headK: [1.06, 1, .95],
-      head: 64, neck: 7, neckW: 18, torso: 98, leg: 162, arm: 140, ankle: 16, hipW: 16, shW: 31, hand: 38, shoe: 60,
+      head: 72, neck: 5, neckW: 18, torso: 107, leg: 160, arm: 144, ankle: 16, hipW: 16, shW: 31, hand: 40, shoe: 62,
       body: { hip: 32, waist: 30, chest: 31, sh: 32, belly: 5 },
       legW: { thigh: 27, knee: 19, calf: 21, ankle: 14 }, armW: { up: 19, el: 16, fo: 17, wr: 13 },
       face: { nose: 'button', ear: 1, brow: 1, lash: 1 },
       top: { type: 'cardigan', color: TOK.burnt, inner: TOK.cream, buttons: TOK.cream, sleeve: .95, ease: 12, hem: -.2 },   // a pyjama jacket (its V shows her skin: set in spec())
       bottom: { type: 'wide', color: TOK.burnt, w: [38, 33, 35], cuff: 0, lines: TOK.burntDeep, spotless: 1 },
-      shoes: { type: 'sock', color: '#000000', shade: '#000000' }, acc: {} },   // bare feet: the sock in her skin (set in spec())
+      shoes: { type: 'sock', color: TOK.ink, shade: TOK.ink }, acc: {} },   // bare feet: the sock in her skin (set in spec())
     boy: { id: 'boy', name: 'The boy in the second row', seed: 41, expr: 'neutral', headK: [1.04, 1, .96],
-      head: 72, neck: 8, neckW: 20, torso: 136, leg: 228, arm: 192, ankle: 19, hipW: 19, shW: 36, hand: 45, shoe: 64,
+      head: 76, neck: 8, neckW: 20, torso: 148, leg: 232, arm: 202, ankle: 18, hipW: 19, shW: 36, hand: 48, shoe: 70,
       body: { hip: 36, waist: 32, chest: 35, sh: 36, belly: 3 },
       legW: { thigh: 30, knee: 21, calf: 23, ankle: 15 }, armW: { up: 20, el: 17, fo: 18, wr: 14 },
       face: { nose: 'button', ear: 1, brow: 1 }, acc: {} }
@@ -209,7 +351,7 @@
   // ================================================================== hair and faces drawn over the rig's head
   // (profile heads only: with opts.look / view the sisters wear the rig's own coloured bun instead)
   function hairOver(g, F, ch, lw) {
-    const col = ch.hairCol, lite = mixHex(col, '#ffffff', .26), ink = TOK.ink;
+    const col = ch.hairCol, lite = TOK.ink, ink = TOK.ink;   // the comb lines are ink, as the rig's own bun
     if (ch.headK) F = { O: F.O, U: mul(F.U, ch.headK[0]), V: F.V };   // a wider skull, a wider cap
     inFrame(g, F, u => {
       const w = lw / u;
@@ -254,7 +396,7 @@
   // tired: one soft line under the eye
   function tiredEye(g, F, ch, lw) {
     const ey = (ch.face || {}).eyeY || -.56;
-    inFrame(g, F, u => line(g, pCurve([[.16, ey + .085], [.22, ey + .105], [.29, ey + .09]]), lw / u * .6, mixHex(ch.skin, TOK.ink, .55)));
+    inFrame(g, F, u => line(g, pCurve([[.16, ey + .085], [.22, ey + .105], [.29, ey + .09]]), lw / u * .6, TOK.soft));
   }
 
   // ================================================================== timing shared by the thumb and the heel
@@ -294,7 +436,7 @@
     union(g, [bundle], TOK.cream, w, ink);
     line(g, pCurve([at(2, 25), at(30, 4), at(52, -28)]), w * .8, ink);
     line(g, pCurve([at(0, -22), at(14, -6), at(22, 6)]), w * .7, ink);
-    line(g, pCurve([at(84, 24), at(92, 6), at(104, -6)]), w * .6, mixHex(TOK.cream, ink, .35));
+    line(g, pCurve([at(84, 24), at(92, 6), at(104, -6)]), w * .6, TOK.soft);
     // a fist out of the swaddle when it cries
     if (cry) {
       const fp = add(at(6, -27), [[0, 0], [-3, -7], [2, -3]][d]);
@@ -313,7 +455,7 @@
       const mw = [9.5, 7.5, 11][d], mh = [8.5, 6.5, 10][d], mx = -4, my = 14.2;
       const m = pBlob([[mx - mw, my - mh * .55], [mx, my - mh * .8], [mx + mw, my - mh * .55], [mx + mw * .7, my + mh * .75], [mx, my + mh], [mx - mw * .7, my + mh * .75]]);
       union(g, [m], ink, w * .4, ink);
-      g.save(); g.clip(m); fill(g, pEll(mx, my + mh * 1.05, mw * .62, mh * .6, 0), mixHex(skin, ink, .3)); g.restore();
+      g.save(); g.clip(m); fill(g, pEll(mx, my + mh * 1.05, mw * .62, mh * .6, 0), tongueOf(skin)); g.restore();
       for (const a of [-2.75, -2.25, -1.8]) { const c = Math.cos(a), s = Math.sin(a), r0 = R + [8, 6, 10][d], r1 = r0 + [9, 7, 12][d]; line(g, pCurve([[c * r0, s * r0], [c * r1, s * r1]]), w * .9, mark); }
     } else if (asleep) {
       for (const x of ex) line(g, pCurve([[x - 4, ey + .5], [x, ey + 3.2], [x + 4, ey + .5]]), w * .85, ink);
@@ -346,6 +488,9 @@
   const swayKey = i => { const s = Math.cos(i / 8 * TAU), c = Math.cos((i - 1) / 8 * TAU);
     return X(EL, { root: [.008 - .04 * s, -.975 + .006 * (1 - Math.abs(s))], lean: -1 + 1.8 * s, ptilt: 4 * s, tilt: -1.6 * s, head: { tilt: 17 - 2.5 * c, dx: .03 } }); };
   const ES = X(EL, { lean: 0, head: { tilt: 12, dx: .02 } });
+  const HOLD = X(ES, { fOver: 1, hold: [31, -19], lean: -1.5, aF: am(-.09, -.02, 'relax', 1, 0, 'front', { ra: -174, k: [.125, .41] }), head: { tilt: 19, dx: -.03 }, expr: 'serene' });
+  const holdKey = i => { const u = (1 - Math.cos(i / 8 * TAU)) / 2, c = Math.cos((i - 1) / 8 * TAU);
+    return X(HOLD, { root: [-.032 + .03 * u, -.975 + .004 * Math.sin(i / 8 * TAU * 2) ** 2], lean: -1.5 - .8 * u, ptilt: 4 - 3 * u, tilt: -1.6 + 1.2 * u, head: { tilt: 19 - 1.5 * (c - Math.SQRT1_2), dx: -.03 } }); };
   // ---- children at a desk (seated: opts.seat, opts.table as the rig takes them)
   const KS = { seat: 1, turn: .35, root: [-.06, 0], lean: 4, legs: 'FB', lF: lg(.36, 0, -4, 1), lB: lg(.44, 0, 4, 1, { r: .7 }), head: { tilt: 3 }, expr: 'neutral' };
   const ON = (x, y, s, r, z, x2) => am(0, 0, s || 'relax', 1, r == null ? -6 : r, z || 'front', Object.assign({ tb: [x, y], fl: 1, at: null, tk: null }, x2));
@@ -363,7 +508,7 @@
     lF: lg(-.10, -.02, -6, 1), lB: lg(.80, -1.19, -90, 1),
     aB: am(.27, .43, 'relax', -1, 0, 'front', { ra: 70, k: [.03, .33] }),
     aF: am(-.09, .82, 'relax', -1, 0, 'back') };
-  const BR = X(BK, { lB: lg(-.085, -.02, 0, 1), lF: lg(-.07, -.44, 90, 1), aB: am(0, 0, 'grip', -1, 0, 'front', { at: 'aim', ra: 0, k: null, hi: 'aim' }) });   // the hand on a slat (opts.aimB)
+  const BR = X(BK, { lB: lg(-.085, -.02, 0, 1), lF: lg(-.07, -.44, 90, 1), aB: am(0, 0, 'grip', -1, 0, 'front', { at: 'aim', ra: 0, k: null, hi: 'aim', st: .12 }) });   // the hand on a slat (opts.aimB)
   const BA = X(BR, { lF: lg(-.10, -.05, -4, 1), aB: am(.27, .43, 'relax', -1, 0, 'front', { at: null, ra: 70, k: [.03, .33] }), head: { tilt: 12 }, expr: 'serene' });   // asleep
   const NEW = {
     e2_ellie_sway: { loop: true, hold: 5, keys: [0, 1, 2, 3, 4, 5, 6, 7].map(swayKey) },
@@ -376,7 +521,9 @@
       // the hand lies back over the crown and leaves the baby's face clear
       X(ES, { fOver: 1, hold: [52, 12], aF: am(-.02, .02, 'relax', 1, 0, 'front', { ra: -138, k: [.17, .40] }), head: { tilt: 8 }, fr: 1 }),
       X(ES, { fOver: 1, hold: [35, -20], lean: -1, aF: am(-.08, -.03, 'relax', 1, 0, 'front', { ra: -168, k: [.135, .40] }), head: { tilt: 16, dx: -.02 }, expr: 'serene', fr: 2 }),
-      X(ES, { fOver: 1, hold: [31, -19], lean: -1.5, aF: am(-.09, -.02, 'relax', 1, 0, 'front', { ra: -174, k: [.125, .41] }), head: { tilt: 19, dx: -.03 }, expr: 'serene', fr: 6 })] },
+      X(HOLD, { fr: 6 })] },
+    // after the steady: the hand stays on the baby's head and the sway goes on, smaller (u = 0: on the back foot, as steady 6)
+    e2_ellie_hold: { loop: true, hold: 5, keys: [0, 1, 2, 3, 4, 5, 6, 7].map(holdKey) },
     // children, standing (the line-up)
     e2_kid_stand: { loop: true, hold: 10, keys: [
       { turn: .25, root: [.01, -.96], lean: 1, ptilt: 3, head: { tilt: 2 }, lB: lg(-.12, 0, 0), lF: lg(.12, 0, 0), aB: am(-.07, .93, 'relax', -1, 4), aF: am(.07, .93, 'relax', 1, -2) },
@@ -399,7 +546,7 @@
     // the bottom bunk (drawn through ellieBunk, which sets the foot and the hand to the slats)
     e2_bunk_rest: { loop: true, hold: 8, keys: [BK, X(BK, { lB: { a: -84 }, head: { tilt: 4 } })] },
     e2_bunk_knock: { loop: false, hold: 2, keys: [
-      BK, X(BK, { lB: { a: -80 }, knock: 1 }), X(BK, { knock: 2 }), X(BK, { lB: { a: -80 }, knock: 1 }), X(BK, { knock: 2 }), X(BK, { head: { tilt: 4 } })] },
+      BK, X(BK, { lB: { a: -74 }, knock: 1 }), X(BK, { knock: 2 }), X(BK, { lB: { a: -74 }, knock: 1 }), X(BK, { knock: 2 }), X(BK, { head: { tilt: 4 } })] },
     e2_bunk_reach: { loop: true, hold: 10, keys: [X(BR, { expr: 'calm' }), X(BR, { expr: 'sleepy', head: { tilt: 6 } })] },
     e2_bunk_slip: { loop: false, hold: 2, keys: [
       X(BR, { expr: 'sleepy', head: { tilt: 7 }, fr: 3 }),                                                                 // 0 the hand on the slat, eyes heavy
@@ -534,9 +681,18 @@
     o = Object.assign({}, o);
     const boy = i === 'boy', n = KIDS.length, idx = boy ? -1 : ((((i | 0) % n) + n) % n), kd = boy ? { idle: 'desk', away: 'down' } : KIDS[idx];
     const ch = spec(boy ? 'boy' : 'kid' + idx), scale = o.scale == null ? 1 : o.scale, facing = (o.facing || 1) < 0 ? -1 : 1;
-    const laugh = o.laugh, look = o.look == null ? 1 : +o.look, desk = o.desk; delete o.laugh; delete o.look; delete o.desk;
+    const laugh = o.laugh, look = o.look == null ? 1 : +o.look, part = o.part; let desk = o.desk; delete o.laugh; delete o.look; delete o.desk; delete o.part;
     if (o.front) o.look = 1;
     if (o.stand) return person(g, ch, Object.assign({ pose: 'e2_kid_stand' }, o));
+    if (isObj(desk) && desk.seat) {   // a desk anchor of kit/sets.js: the seat point, the seat top, the lid's near edge, the figure scale
+      const st = desk.seat, tn = desk.topNear || desk.top;
+      if (o.scale == null) o.scale = desk.fs || 1;
+      if (o.facing == null) o.facing = st.facing || desk.facing || 1;
+      o.x = st.x; o.y = st.floor != null ? st.floor : desk.floor; o.seat = o.y - st.y;
+      if (tn) o.table = { top: tn.y, dx: Math.abs((desk.topNear ? tn.x : tn.x - (tn.w || 0) / 2 * (o.facing < 0 ? -1 : 1)) - st.x) };
+      desk = null;
+      return classKid(g, i, Object.assign(o, { laugh, look, part }));
+    }
     if (o.seat == null) o.seat = SEAT.h * scale;
     if (o.table == null) o.table = { h: SEAT.desk * scale, dx: SEAT.dx * scale };
     let mod = {};
@@ -550,24 +706,43 @@
       if (!fn) deskFallback(g, fx, fy, scale, facing, 'chair');
       o.between = gg => fn ? fn(gg, { x: fx, y: fy, scale, facing, seat: SEAT.h * scale, top: SEAT.desk * scale, dx: SEAT.dx * scale }) : deskFallback(gg, fx, fy, scale, facing, 'desk');
     }
+    if (part === 'arms') return person(g, ch, Object.assign(o, { layer: 'arms' }));
+    if (part === 'body') { person(g, ch, Object.assign({}, o, { layer: 'back' })); return person(g, ch, Object.assign(o, { layer: 'body' })); }
     return person(g, ch, o);
+  }
+  // classSitter(opts) -> the function a set takes as `sitter` (kit/sets.js: classroom, bedroom): it seats a child at each
+  // desk (the boy at the desk marked `boy`), the body before the desk and the arms after it. opts = classKid's (look,
+  // laugh, t ...) plus each(desk, id) -> more options for that child, or false for an empty desk.
+  function classSitter(opts) {
+    opts = opts || {};
+    return function (g, desk) {
+      const id = desk.boy ? 'boy' : (desk.i | 0), extra = typeof opts.each === 'function' ? opts.each(desk, id) : null;
+      if (extra === false) return null;
+      const o = Object.assign({}, opts, extra, { desk }); delete o.each;
+      classKid(g, id, Object.assign({}, o, { part: 'body' }));
+      return function (g2) { classKid(g2 || g, id, Object.assign({}, o, { part: 'arms' })); };
+    };
   }
 
   // ================================================================== Ellie at six in the bottom bunk
   // BUNK: what she needs from the bunk-bed set, px at figure scale 1 (x scale): her back lies `back` above the mattress
   // line; the underside of the slats `best` above the mattress line is a comfortable knee (she reaches `min` to `max`).
-  const BUNK = { back: 30, min: 120, best: 165, max: 198, hip: .97 * BASE.ellie6.leg + BASE.ellie6.ankle };
+  const BUNK = { back: 30, min: 120, best: 170, max: 196, hip: .97 * BASE.ellie6.leg + BASE.ellie6.ankle, head: BASE.ellie6.torso + BASE.ellie6.neck + BASE.ellie6.head * .5, arm: BASE.ellie6.arm * 1.12 };
   function bedFallback(g, x, y, s, facing, slatY) {   // plain stand-ins: the bunk bed is Sets'
     g.save(); g.translate(x, y); g.scale((facing < 0 ? -1 : 1) * s, s); const w = LW * .8 / s, sy = (slatY - y) / s;
     union(g, [pRR(-330, sy - 46, 600, 34, 6)], TOK.plumDeep, w, TOK.line);                              // the top bunk's mattress
     for (let i = 0; i < 10; i++) union(g, [pRR(-318 + i * 60, sy - 12, 38, 12, 2)], TOK.plumPale, w, TOK.line);   // its slats, end on
     union(g, [pRR(-330, 0, 600, 40, 8)], TOK.plumPale, w, TOK.line);                                    // her mattress
-    union(g, [pBlob([[-318, 2], [-306, -20], [-250, -26], [-196, -18], [-188, 2]])], TOK.cream, w, TOK.ink);    // the pillow
+    union(g, [pBlob([[-BUNK.head - 74, 2], [-BUNK.head - 62, -18], [-BUNK.head - 6, -24], [-BUNK.head + 48, -16], [-BUNK.head + 56, 2]])], TOK.cream, w, TOK.ink);    // the pillow
     g.restore();
   }
   function ellieBunk(g, o) {
     o = Object.assign({}, o);
-    const ch = spec('ellie6'), s = o.scale == null ? 1 : o.scale, facing = (o.facing || 1) < 0 ? -1 : 1, x = o.x || 0, y = o.y || 0, L = ch.leg;
+    const R = o.room;   // the anchors of kit/sets.js's bunkRoom: her mattress line, the slats' underside, the heel's and the hand's slat
+    if (R && R.bottom) { const num = v => typeof v === 'number' ? v : v && v.y;
+      o = Object.assign({ y: num(R.bottom), headX: R.bottom.head && R.bottom.head.x, scale: typeof R.bottom.s === 'number' ? R.bottom.s : undefined, slatY: R.slatLine != null ? num(R.slatLine) : R.heel && R.heel.y, heelX: R.heel && R.heel.x, slatX: R.hand && R.hand.x }, o); }
+    const ch = spec('ellie6'), s = o.scale == null ? 1 : o.scale, facing = (o.facing || 1) < 0 ? -1 : 1, y = o.y || 0, L = ch.leg;
+    const x = o.x != null ? o.x : o.headX != null ? o.headX + facing * BUNK.head * s : 0;
     const slatY = o.slatY != null ? o.slatY : y - BUNK.best * s, axisY = y - BUNK.back * s;
     const pose = { rest: 'e2_bunk_rest', knock: 'e2_bunk_knock', reach: 'e2_bunk_reach', slip: 'e2_bunk_slip', asleep: 'e2_bunk_asleep' }[o.pose || 'rest'] || o.pose;
     const tp = o.knock != null ? twoTaps(o.knock, o.knockGap) : null;
@@ -576,15 +751,17 @@
     if (o.bed) bedFallback(g, x, y, s, facing, slatY);
     // the slats' underside in her own units: +x off the mattress. The near foot's sole goes flat to it (the knee takes up
     // the difference); a slat out of reach is not touched
-    const Xs = (axisY - slatY) / s, lift = k.knock === 1 ? 13 : 0, mod = Object.assign({}, o.mod);
+    const Xs = (axisY - slatY) / s, lift = k.knock === 1 ? 20 : 0, mod = Object.assign({}, o.mod);
     let reach = true;
     if ((k.lB || {}).a < -45) {
-      const ax = Xs - ch.ankle - lift, mx = Math.sqrt(Math.max(0, (.965 * L) * (.965 * L) - (.22 * L) * (.22 * L)));
+      // along the bed the heel goes to opts.heelX (default: a little headward of her hip, the knee over her middle)
+      const dy = o.heelX != null ? clamp(facing * (o.heelX - x) / s - .16 * ch.shoe, -.5 * L, .8 * L) : -.22 * L;
+      const ax = Xs - ch.ankle - lift, mx = Math.sqrt(Math.max(0, (.965 * L) * (.965 * L) - dy * dy));
       reach = ax <= mx + .5;
-      mod.lB = Object.assign({ f: [Math.min(ax, mx) / L, -1.19] }, mod.lB);
+      mod.lB = Object.assign({ f: [Math.min(ax, mx) / L, -.97 + dy / L] }, mod.lB);
     }
     // the hand on a slat: opts.slatX = the slat's page x (default: over her shoulder); a key's slip drops it
-    const H = ch.hand, hx = o.slatX != null ? o.slatX : x - facing * (BUNK.hip * 0 + ch.torso * .82 + 26) * s;
+    const H = ch.hand, hx = o.slatX != null ? o.slatX : x - facing * (ch.torso * .82 + 26) * s;
     const handPage = [hx, slatY + (.36 * H + (k.slip || 0) * 9) * s];
     const base = { x: 0, y: BUNK.hip * s, scale: s, pose: po.pose, drawing: pick(po.pose, po).i, mod, lw: lwFor(o, s), expr: o.expr };
     if ((k.aB || {}).at === 'aim') base.aimB = [axisY - handPage[1], facing * (handPage[0] - x)];
@@ -613,13 +790,13 @@
     if (o.face) {   // the lower face around it: cheeks, chin, the tip of the nose
       union(g, [pBlob([[-1.02, -.95], [-1.06, -.2], [-.80, .52], [-.30, .92], [.30, .92], [.80, .52], [1.06, -.2], [1.02, -.95]])], skin, lw, TOK.ink);
       line(g, pCurve([[-.13, -.50], [-.06, -.42], [.05, -.42], [.13, -.50]]), lw * .9, TOK.ink);
-      line(g, pCurve([[-.20, botM + .30], [0, botM + .35], [.20, botM + .30]]), lw * .8, mixHex(skin, TOK.ink, .5));
+      line(g, pCurve([[-.20, botM + .30], [0, botM + .35], [.20, botM + .30]]), lw * .8, TOK.soft);
     }
     const mouth = new Path2D(); mouth.moveTo(-.5, -.08); mouth.quadraticCurveTo(0, cyT, .5, -.08); mouth.quadraticCurveTo(0, cyB, -.5, -.08); mouth.closePath();
     if (open > .02) {
       fill(g, mouth, TOK.ink);
       g.save(); g.clip(mouth);
-      if (open > .45) fill(g, pEll(0, botM + .05, .26, .16 * open, 0), mixHex(skin, TOK.ink, .42));      // the tongue, no red
+      if (open > .45) fill(g, pEll(0, botM + .05, .26, .16 * open, 0), tongueOf(skin));      // the tongue, no red
       // the top teeth: a band under the lip, the two front ones apart
       const band = new Path2D(); band.moveTo(-.5, -.08); band.quadraticCurveTo(0, cyT, .5, -.08); band.lineTo(.5, -.08 + th); band.quadraticCurveTo(0, cyT + th, -.5, -.08 + th); band.closePath();
       fill(g, band, TOK.line);
@@ -639,7 +816,8 @@
   }
 
   // ================================================================== crowds: flat and small (the choir, the family)
-  // one flat person, front on: {x, y (feet), h, body, skin, hair, cut, child, sing 0|1|2, tilt, collar}
+  // one flat person, front on: {x, y (feet), h, body, skin, hair, cut, child, sing 0|1|2, tilt, collar, legs (a colour: a
+  // top over two legs; without it a robe to the floor), skirt, arms 'down' | 'clap' (beat 0|1)}
   function mini(g, m, lw) {
     const h = m.h, hd = h * (m.child ? .215 : .158), rx = hd * .43, ry = hd * .5, sh = h * (m.child ? .15 : .145), top = m.y - h, cx = m.x, cy = top + ry + hd * .02, shY = top + hd * 1.08;
     g.save(); g.translate(m.x, m.y); g.rotate((m.tilt || 0) * D2R); g.translate(-m.x, -m.y); g.lineCap = 'round'; g.lineJoin = 'round';
@@ -649,8 +827,24 @@
     if (m.cut === 'bun' || m.cut === 'knot') union(g, [pCirc(cx + (m.cut === 'knot' ? rx * .2 : 0), cy - ry * 1.28, rx * .46)], hair, lw, ink);
     if (m.cut === 'sprout') union(g, [pBlob([[cx - rx * .16, cy - ry * 1.0], [cx - rx * .62, cy - ry * 1.6, 1], [cx - rx * .12, cy - ry * 1.42], [cx, cy - ry * 1.86, 1], [cx + rx * .12, cy - ry * 1.42], [cx + rx * .62, cy - ry * 1.6, 1], [cx + rx * .16, cy - ry * 1.0]])], hair, lw, ink);
     // the body: a soft bell from the shoulders to the floor; the neck; a collar
-    union(g, [pBlob([[cx - sh, shY + h * .035], [cx - sh * .5, shY - h * .004], [cx + sh * .5, shY - h * .004], [cx + sh, shY + h * .035], [cx + sh * 1.12, m.y - h * .32], [cx + sh * 1.0, m.y, 1], [cx - sh * 1.0, m.y, 1], [cx - sh * 1.12, m.y - h * .32]]),
-      pRR(cx - rx * .3, cy + ry * .6, rx * .6, hd * .3, rx * .1)], m.body, lw, ink);
+    const hipY = m.y - h * (m.child ? .40 : .47);
+    let bell = pBlob([[cx - sh, shY + h * .035], [cx - sh * .5, shY - h * .004], [cx + sh * .5, shY - h * .004], [cx + sh, shY + h * .035], [cx + sh * 1.12, m.y - h * .32], [cx + sh * 1.0, m.y, 1], [cx - sh * 1.0, m.y, 1], [cx - sh * 1.12, m.y - h * .32]]);
+    if (m.legs) {
+      const lw2 = sh * .5, lx = sh * .44, ly = hipY - h * .03, lh = m.y - ly - h * .014, hemY = hipY + h * (m.skirt ? .17 : .03);
+      union(g, [pRR(cx - lx - lw2 / 2, ly, lw2, lh, lw2 * .2), pRR(cx + lx - lw2 / 2, ly, lw2, lh, lw2 * .2)], m.legs, lw, ink);
+      union(g, [pRR(cx - lx - lw2 * .66, m.y - h * .03, lw2 * 1.32, h * .03, h * .012), pRR(cx + lx - lw2 * .66, m.y - h * .03, lw2 * 1.32, h * .03, h * .012)], ink, 0);
+      bell = pBlob([[cx - sh, shY + h * .035], [cx - sh * .5, shY - h * .004], [cx + sh * .5, shY - h * .004], [cx + sh, shY + h * .035], [cx + sh * 1.05, hipY - h * .1], [cx + sh * (m.skirt ? 1.16 : 1.02), hemY, 1], [cx - sh * (m.skirt ? 1.16 : 1.02), hemY, 1], [cx - sh * 1.05, hipY - h * .1]]);
+    }
+    union(g, [bell, pRR(cx - rx * .3, cy + ry * .6, rx * .6, hd * .3, rx * .1)], m.body, lw, ink);
+    if (m.arms) {   // sleeves: down at the sides, or the hands together in front (clapping: beat 1 = together)
+      const ar = sh * .25, hr = hd * .16;
+      for (const sx of [-1, 1]) {
+        const a = [cx + sx * sh * .84, shY + h * .065], clap = m.arms === 'clap';
+        const b = clap ? [cx + sx * hd * (m.beat ? .16 : .42), shY + h * (m.beat ? .17 : .19)] : [cx + sx * sh * 1.04, hipY - h * .015];
+        union(g, [pCaps(a, b, ar, ar * .86)], m.body, lw, ink);
+        union(g, [pCirc(b[0] - (clap ? sx * hr * .15 : 0), b[1] + (clap ? -hr * .3 : hr * 1.0), hr)], m.skin, lw, ink);
+      }
+    }
     fill(g, pRR(cx - rx * .3, cy + ry * .6, rx * .6, hd * .24, rx * .1), m.skin);
     if (m.collar) { const c = new Path2D(); c.moveTo(cx - sh * .46, shY - h * .004); c.lineTo(cx, shY + h * .075); c.lineTo(cx + sh * .46, shY - h * .004); c.closePath(); union(g, [c], m.collar, lw * .8, ink); }
     // the head, the ears, the hair on top
@@ -671,7 +865,7 @@
     return { x: m.x, y: m.y, h, head: [cx, cy], r: ry };
   }
   const CUTS = ['crop', 'bob', 'bun', 'long', 'crop', 'bob', 'long', 'crop'];
-  const DARKS = ['#231a17', '#3b2a22', '#1f1714', '#4a3328', '#2a1d16', '#1d1613'];
+  const DARKS = ['#231a17', '#3b2a22', '#1f1714', '#4a3328', '#2a1d17', TOK.ink];
   // singing on 2s: every person holds each mouth 3 drawings, each on their own count
   const singAt = (t, i) => t == null ? 1 + (i % 2) : 1 + ((Math.floor(t * 12 / 3 + 1e-6) + i * 2 + (i % 3)) % 2);
   const swayAt = (t, i) => t == null ? 0 : [0, 1.6, 0, -1.6][(Math.floor(t * 12 / 5 + 1e-6) + i) % 4];
@@ -692,16 +886,20 @@
     }
     return out;
   }
-  // the family round the cake: three birthdays (variant 0, 1, 2). u = place across the rect (0-1), k = height (1 = an adult)
+  // the family round the cake: three birthdays (variant 0, 1, 2). u = place across the rect (0-1), k = height (1 = an
+  // adult); the middle of the rect is left clear for the cake, and the child (Ellie, in burnt) stands beside it
   const FAMILY = [
-    [{ u: .10, k: .93, body: 'plumPale', hair: '#9a948c', cut: 'bun' }, { u: .27, k: 1.0, body: 'slate', hair: '#231a17', cut: 'crop' }, { u: .74, k: .95, body: 'moss', hair: 'fam', cut: 'bob' },
-      { u: .91, k: .98, body: 'mossPale', hair: '#3b2a22', cut: 'bald' }, { u: .585, k: .50, body: 'burnt', hair: 'fam', cut: 'sprout', child: 1 }],
-    [{ u: .08, k: 1.0, body: 'slate', hair: '#231a17', cut: 'crop' }, { u: .24, k: .92, body: 'plumPale', hair: '#9a948c', cut: 'bun' }, { u: .60, k: .96, body: 'cream', hair: '#2a1d16', cut: 'long' },
-      { u: .76, k: .95, body: 'moss', hair: 'fam', cut: 'bob' }, { u: .92, k: .99, body: 'mossPale', hair: '#3b2a22', cut: 'bald' }, { u: .435, k: .58, body: 'burnt', hair: 'fam', cut: 'sprout', child: 1 }],
-    [{ u: .09, k: .95, body: 'moss', hair: 'fam', cut: 'bob' }, { u: .26, k: .98, body: 'slatePale', hair: '#9a948c', cut: 'bald' }, { u: .73, k: .91, body: 'plumPale', hair: '#cfc6b6', cut: 'bun' },
-      { u: .90, k: 1.0, body: 'slate', hair: '#231a17', cut: 'crop' }, { u: .57, k: .68, body: 'burnt', hair: 'fam', cut: 'knot', child: 1 }]
+    [{ u: .10, k: .92, body: 'plumPale', hair: '#cfc6b6', cut: 'bun', arms: 'clap' }, { u: .27, k: 1.0, body: 'slate', legs: 'nightDeep', hair: '#231a17', cut: 'crop', arms: 'down', skin: '#a35a32' },
+      { u: .75, k: .95, body: 'moss', hair: 'fam', cut: 'bob', arms: 'clap' }, { u: .91, k: .98, body: 'mossPale', legs: 'mossDeep', hair: '#3b2a22', cut: 'bald', arms: 'down' },
+      { u: .635, k: .58, body: 'burnt', legs: 'skin', skirt: 1, hair: 'fam', cut: 'sprout', child: 1, arms: 'clap' }],
+    [{ u: .08, k: 1.0, body: 'slate', legs: 'nightDeep', hair: '#231a17', cut: 'crop', arms: 'clap', skin: '#a35a32' }, { u: .235, k: .91, body: 'plumPale', hair: '#cfc6b6', cut: 'bun', arms: 'down' },
+      { u: .635, k: .96, body: 'cream', legs: 'plumDeep', skirt: 1, hair: '#2a1d17', cut: 'long', arms: 'down' }, { u: .775, k: .95, body: 'moss', hair: 'fam', cut: 'bob', arms: 'clap' },
+      { u: .92, k: .99, body: 'mossPale', legs: 'mossDeep', hair: '#3b2a22', cut: 'bald', arms: 'down' }, { u: .365, k: .64, body: 'burnt', legs: 'skin', skirt: 1, hair: 'fam', cut: 'sprout', child: 1, arms: 'clap' }],
+    [{ u: .09, k: .95, body: 'moss', hair: 'fam', cut: 'bob', arms: 'down' }, { u: .255, k: .98, body: 'slatePale', legs: 'nightDeep', hair: '#cfc6b6', cut: 'bald', arms: 'clap' },
+      { u: .76, k: .90, body: 'plumPale', hair: '#cfc6b6', cut: 'bun', arms: 'clap' }, { u: .91, k: 1.0, body: 'slate', legs: 'nightDeep', hair: '#231a17', cut: 'crop', arms: 'down', skin: '#a35a32' },
+      { u: .63, k: .72, body: 'burnt', legs: 'skin', skirt: 1, hair: 'fam', cut: 'knot', child: 1, arms: 'clap' }]
   ];
-  const NORA_U = [.43, .285, .415];   // where Nora stands in each (the gap they leave)
+  const NORA_U = [.44, .50, .44];   // a free place by the cake in each (where a sixth could stand)
   function cakeFallback(g, x, y, w, n) {   // a plain cake (the cake is Research's): cream, a plum band, candles with pale flames
     const lw = clamp(w / 70, 1, 2.4), hh = w * .34;
     union(g, [pRR(x - w * .62, y - w * .05, w * 1.24, w * .09, w * .04)], TOK.plumPale, lw, TOK.ink);
@@ -713,17 +911,20 @@
   }
   function family(g, o) {
     const x = o.x || 0, y = o.y || 0, w = o.w || 700, h = o.h || 420, v = (((o.variant | 0) % 3) + 3) % 3, list = FAMILY[v], fam = familyLook();
-    const lw = o.lw || clamp(h / 210, 1.1, 2.6), A = h * .96, people = [], floor = y + h, tableY = y + h * .66;
+    const floor = o.floor != null ? o.floor : y + h, A = (floor - y) * .97, lw = o.lw || clamp(A / 200, 1.1, 2.6), people = [];
+    const tableY = o.tableY != null ? o.tableY : floor - (floor - y) * .34;   // y + .66 h when the feet are on the rect's foot: kit/sets.js's table top
     const order = list.map((m, i) => [m, i]).sort((a, b) => a[0].k - b[0].k < 0 ? 1 : -1);   // tall ones first (behind)
     for (const [m, i] of order) {
-      if (m.cut === 'sprout' && o.ellie === false || m.cut === 'knot' && o.ellie === false) continue;
-      people.push(mini(g, { x: x + m.u * w, y: floor, h: A * m.k, child: m.child, body: TOK[m.body], skin: i === 0 || m.hair === 'fam' || i % 2 ? fam.skin : mixHex(fam.skin, '#8a573a', .35),
+      if (m.child && o.ellie === false) continue;
+      const skin = m.skin || fam.skin, beat = o.t == null ? i % 2 : (Math.floor(o.t * 12 / 3 + 1e-6) + i) % 2;
+      people.push(mini(g, { x: x + m.u * w, y: floor, h: A * m.k, child: m.child, body: TOK[m.body], skin, legs: m.legs === 'skin' ? skin : m.legs ? TOK[m.legs] : null, skirt: m.skirt,
+        arms: o.arms === false ? null : o.sing === false ? (m.arms && 'down') : m.arms, beat,
         hair: m.hair === 'fam' ? fam.hair : m.hair, cut: m.cut, part: (i % 3 - 1) * .3, collar: m.body === 'slate' ? TOK.cream : null,
         sing: o.sing === false ? 0 : singAt(o.t, i + v), shut: i % 3 === 1, tilt: o.sway === false ? 0 : swayAt(o.t, i + v) }, lw));
     }
-    const out = { people, spot: { x: x + NORA_U[v] * w, y: floor, h: A * [.72, .80, 1.0][v] }, table: { x: x + w * .04, y: tableY, w: w * .92, h: floor - tableY }, cakeAt: [x + w * .5, tableY], cakeW: w * .2 };
-    if (o.table) { union(g, [pRR(out.table.x, tableY, out.table.w, h * .07, 4)], TOK.plumPale, lw, TOK.line);
-      g.save(); g.fillStyle = TOK.plumDeep; g.fillRect(out.table.x + w * .03, tableY + h * .07, out.table.w - w * .06, floor - tableY - h * .07); g.restore(); }
+    const out = { people, spot: { x: x + NORA_U[v] * w, y: floor, h: A * [.72, .80, 1.0][v] }, table: { x: x + w * .04, y: tableY, w: w * .92, h: floor - tableY }, cakeAt: [x + w * .5, tableY], cakeW: w * .2, floor, adult: A };
+    if (o.table) { union(g, [pRR(out.table.x, tableY, out.table.w, A * .07, 4)], TOK.plumPale, lw, TOK.line);
+      g.save(); g.fillStyle = TOK.plumDeep; g.fillRect(out.table.x + w * .03, tableY + A * .07, out.table.w - w * .06, floor - tableY - A * .07); g.restore(); }
     if (typeof o.cake === 'function') o.cake(g, { x: out.cakeAt[0], y: tableY, w: out.cakeW, candles: o.candles || [3, 4, 5][v] });
     else if (o.cake) cakeFallback(g, out.cakeAt[0], tableY, out.cakeW, o.candles || [3, 4, 5][v]);
     return out;
@@ -767,7 +968,7 @@
       if (f.folded) { if (f.L > r * 1.6) line(g, pCurve([[f.t[0] - n[0] * r * .62 - c * r * .5, f.t[1] - n[1] * r * .62 - sn * r * .5], [f.t[0] - c * r * .78, f.t[1] - sn * r * .78], [f.t[0] + n[0] * r * .62 - c * r * .5, f.t[1] + n[1] * r * .62 - sn * r * .5]]), w * .7, ink); }
       else line(g, pCurve([[f.t[0] - n[0] * r * .52 - c * r * .5, f.t[1] - n[1] * r * .52 - sn * r * .5], [f.t[0] - n[0] * r * .5 + c * r * .25, f.t[1] - n[1] * r * .5 + sn * r * .25], [f.t[0] + c * r * .58, f.t[1] + sn * r * .58],
         [f.t[0] + n[0] * r * .5 + c * r * .25, f.t[1] + n[1] * r * .5 + sn * r * .25], [f.t[0] + n[0] * r * .52 - c * r * .5, f.t[1] + n[1] * r * .52 - sn * r * .5]]), w * .6, ink);
-      if (h.age === 'baby') fill(g, pCirc(FBX[i], FBY[i] + .16, .017), mixHex(skin, ink, .55));
+      if (h.age === 'baby') fill(g, pCirc(FBX[i], FBY[i] + .16, .017), TOK.soft);
       else line(g, pCurve([[FBX[i] - .055, FBY[i] + .15], [FBX[i], FBY[i] + .115], [FBX[i] + .055, FBY[i] + .15]]), w * .7, ink);
     }
     if (h.age === 'baby') line(g, pCurve([[-pw * .8, A.palm - .03], [0, A.palm + .03], [pw * .8, A.palm - .03]]), w * .7, ink);
@@ -831,7 +1032,7 @@
       line(g, pCurve([[x - R * .5, y + R * .8], [x + R * .1, y + R * 1.2], [x + R * .9, y + R * 1.0]]), lw * .8, TOK.ink);
       union(g, [pEll(x - R * .98, y + R * .12, R * .13, R * .2, 0), pEll(x + R * .98, y + R * .12, R * .13, R * .2, 0), pEll(x, y, R, R * .97, 0)], o.babySkin || look.skin, lw, TOK.ink);
       line(g, pCurve([[x - R * .1, y - R * .96], [x + R * .08, y - R * 1.2], [x + R * .3, y - R * 1.27], [x + R * .38, y - R * 1.1], [x + R * .22, y - R * 1.04]]), lw * 1.5, look.hair);
-      for (const dx of [-.3, .0, .26]) line(g, pCurve([[x + R * dx, y - R * .62], [x + R * (dx + .05), y - R * .42], [x + R * (dx - .02), y - R * .24]]), lw * .7, mixHex(o.babySkin || look.skin, look.hair, .55));
+      for (const dx of [-.3, .0, .26]) line(g, pCurve([[x + R * dx, y - R * .62], [x + R * (dx + .05), y - R * .42], [x + R * (dx - .02), y - R * .24]]), lw * .6, look.hair);
       g.restore();
     }
     const kx = x + (.10 + q * .34) * s, ky = y + (.34 + q * .5) * s, bend = lerp(1, .86, p);
@@ -851,7 +1052,7 @@
   }
   function cameraHand(g, o) {
     o = o || {};
-    const s = o.s || 220, x = o.x || 0, y = o.y || 0, lw = o.lw || LW, from = o.from === 'left' ? -1 : 1, skin = o.skin || familyLook().skin, sleeve = o.sleeve === undefined ? TOK.moss : o.sleeve;
+    const s = o.s || 220, x = o.x || 0, y = o.y || 0, lw = o.lw || LW, from = o.from === 'left' ? -1 : 1, skin = o.skin || familyLook().skin, sleeve = o.sleeve === undefined ? TOK.nightDeep : o.sleeve;
     const cw = s * 1.5, chh = s * .95, gx = x + from * cw * .34, w = lw;   // the grip: the camera's near end
     g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
     // the arm and the palm, behind the camera
@@ -881,6 +1082,7 @@
     return person(g, spec('boy'), Object.assign({ pose: 'e2_kid_stand' }, o)); });
   C.addCast('baby', { id: 'baby', name: 'The baby', skin: LOOKS.skin, swaddle: TOK.cream }, babyFig);
   C.add('classKid', classKid);
+  C.add('classSitter', classSitter);
   C.add('ellieBunk', ellieBunk);
   C.add('gapSmile', gapSmile);
   C.add('crowd', crowd);

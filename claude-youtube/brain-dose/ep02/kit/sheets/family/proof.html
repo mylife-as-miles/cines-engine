@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 family: the additive proof</title>
+<style>html,body{margin:0;background:#000}</style></head>
+<body>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../nora.js"></script>
+<script>
+'use strict';
+// The additive proof for kit/family.js. ?with=0: pop_world.js, pop_people.js, bd_research.js, ep02_kit.js and nora.js.
+// ?with=1: the same, then kit/family.js, and every call it offers exercised on a scratch canvas BEFORE the tests run.
+// Each test draws calls that existed before family.js: every drawing of every shared pose on Sam, Sam at the episode's
+// size, the other shared cast, the option paths, and Nora at her three ages. The driver (proof.js) compares every test's
+// RGBA between the two pages (must be 0 differing px) and the state: every pre-existing pose, every shared cast spec,
+// the export lists, the palettes and TOK, serialised.
+const WITH = new URLSearchParams(location.search).get('with') === '1';
+function load(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('cannot load ' + src)); document.head.appendChild(s); }); }
+const W = 1920, H = 1080, E2 = POPP.ep02, TOK = POPW.ep02.TOK;
+const BEFORE = Object.keys(POPP._POSES);                      // every pose that exists before family.js
+const SHARED = BEFORE.filter(n => !/^e2_/.test(n));           // the shared rig's own
+const CAST_BEFORE = Object.keys(E2.cast), HOOKS_BEFORE = Object.keys(E2).sort();
+function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); }
+function fnvBytes(a) { let h = 0x811c9dc5; for (let i = 0; i < a.length; i++) { h ^= a[i]; h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); }
+const ser = v => JSON.stringify(v, (k, x) => typeof x === 'function' ? 'fn:' + x.toString().length : x);
+function snapshot() {
+  const parts = {
+    sharedPoses: ser(SHARED.map(n => [n, POPP._POSES[n]])),
+    posesBeforeFamily: ser(BEFORE.map(n => [n, POPP._POSES[n]])),
+    sharedCast: ser(POPP.cast), popp: ser(Object.keys(POPP).sort()), poppPal: ser(POPP.PAL), poppLists: ser([POPP.poses, POPP.dogPoses, POPP.ids, POPP.aliases, POPP.HAND_SHAPES]),
+    popw: ser(Object.keys(POPW).sort()), popwEp02: ser(Object.keys(POPW.ep02).sort()), tok: ser(TOK), scale: ser(E2.SCALE),
+    castBeforeFamily: ser(CAST_BEFORE.map(id => [id, E2.cast[id]])), hooksBeforeFamily: ser(HOOKS_BEFORE.map(k => [k, typeof E2[k] === 'function' ? E2[k].toString().length : typeof E2[k]])),
+    bdr: ser(window.BDR ? Object.keys(BDR).sort() : null)
+  };
+  const out = {}; for (const k in parts) out[k] = fnv(parts[k]) + ':' + parts[k].length; return out;
+}
+function grid(g, list, cw, ch, fn) { const per = Math.floor(W / cw); list.forEach((it, i) => fn(g, it, (i % per) * cw + cw / 2, Math.floor(i / per) * ch + ch - 14)); }
+const TESTS = [];
+// 1. every drawing of every shared pose, on Sam (scale .18), the editorial palette (Episode 02's)
+const ALL = []; for (const p of SHARED) { const n = POPP._POSES[p].keys.length; for (let d = 0; d < n; d++) ALL.push([p, d]); }
+const PER = 16 * 7;
+for (let k = 0; k * PER < ALL.length; k++) {
+  const part = ALL.slice(k * PER, (k + 1) * PER);
+  TESTS.push(['all_poses_sam_' + k, g => { POPP.setPalette('editorial'); g.fillStyle = TOK.slate; g.fillRect(0, 0, W, H);
+    grid(g, part, 120, 154, (g, [p, d], x, y) => POPP.figure(g, 'sam', { pose: p, drawing: d, x, y, scale: .18, facing: d % 2 ? -1 : 1 })); }]);
+}
+// 2. Sam at the episode's size (.93), driven by t, both facings
+TESTS.push(['sam_at_093', g => { POPP.setPalette('editorial'); g.fillStyle = TOK.night; g.fillRect(0, 0, W, H);
+  ['stand', 'walk', 'stand_v2', 'phone_v2', 'sit_phone'].forEach((p, i) => { if (!POPP._POSES[p]) return;
+    const seated = (POPP._POSES[p].keys[0] || {}).seat;
+    POPP.figure(g, 'sam', Object.assign({ pose: p, t: .4 + i * .31, x: 220 + i * 370, y: 1010, scale: .93, facing: i % 2 ? -1 : 1 }, seated ? { seat: 150, table: { h: 250 } } : null)); }); }]);
+// 3. the other shared cast: a strip of poses each, on the bright palette too
+const STRIP = SHARED.filter((_, i) => i % 9 === 0).slice(0, 12);
+Object.keys(POPP.cast).forEach((id, n) => {
+  TESTS.push(['cast_' + id, g => { POPP.setPalette(n % 2 ? 'bright' : 'editorial'); g.fillStyle = TOK.forest; g.fillRect(0, 0, W, H);
+    const dog = !!POPP.cast[id].dog, list = dog ? POPP.dogPoses.slice(0, 12) : STRIP;
+    grid(g, list.map((p, i) => [p, i]), 160, 360, (g, [p, i], x, y) => POPP.figure(g, id, { pose: p, t: 1.25 + i * .37, x, y, scale: .3, facing: i % 2 ? -1 : 1 })); }]);
+});
+// 4. option paths: seats, tables, aims, layers, mods, views, look, lw, a variant, a bare hand
+TESTS.push(['options', g => { POPP.setPalette('editorial'); g.fillStyle = TOK.paper; g.fillRect(0, 0, W, H);
+  POPP.figure(g, 'sam', { pose: 'sit_table', t: .5, x: 200, y: 900, scale: .8, seat: 300, table: { h: 380 } });
+  POPP.figure(g, 'sam', { pose: 'sit_table', drawing: 0, seat: { x: 420, y: 760, floor: 960 }, table: { top: 640 }, scale: .8 });
+  POPP.figure(g, 'sam', { pose: 'stand_v2', drawing: 0, x: 640, y: 1000, scale: .7, mod: { aF: { at: 'aim', s: 'grip', b: 1 } }, aimF: [740, 500] });
+  POPP.figure(g, 'sam', { pose: 'stand_v2', drawing: 1, x: 860, y: 1000, scale: .6, facing: -1, mod: { head: { tilt: 12 } } });
+  POPP.figure(g, 'sam', { pose: 'stand_v2', drawing: 0, x: 1060, y: 1000, scale: .6, view: 'front' });
+  POPP.figure(g, 'sam', { pose: 'stand_v2', drawing: 1, x: 1240, y: 1000, scale: .6, look: 1, expr: 'blank' });
+  for (const layer of ['back', 'body', 'arms']) POPP.figure(g, 'sam', { pose: 'stand', t: 3.5, offset: 7, x: 1420, y: 1000, scale: .6, layer });
+  POPP.figure(g, POPP.variant('sam', { id: 'proof_v', seed: 7, top: { color: TOK.burnt } }), { pose: 'walk', t: .75, x: 1620, y: 1000, scale: .6, lw: 4 });
+  POPP.hand(g, 1800, 500, 'relax', { size: 120, angle: -30, skin: POPP.cast.sam.skin, facing: 1, lw: 3 }); }]);
+// 5. Nora (kit/nora.js, loaded before family.js in both pages): her three ages through POPP.ep02.figure
+TESTS.push(['nora_three_ages', g => { POPP.setPalette('editorial'); g.fillStyle = TOK.plum; g.fillRect(0, 0, W, H);
+  ['nora28', 'nora12', 'nora10'].forEach((id, i) => { if (!E2.cast[id]) return;
+    for (let k = 0; k < 2; k++) E2.figure(g, id, { x: 220 + (i * 2 + k) * 300, y: 1000, scale: .93, t: .3 + k * .7, facing: k ? -1 : 1 }); }); }]);
+
+// every call of family.js, every drawing (with=1 only, before the tests and the second snapshot)
+function exercise() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), C = E2; let calls = 0;
+  const n = p => POPP._POSES[p].keys.length, F = (id, o) => { calls++; return C.figure(g, id, o); };
+  for (const facing of [1, -1]) {
+    for (const p of ['e2_ellie_sway', 'e2_ellie_steady', 'e2_ellie_hold']) for (let d = 0; d < n(p); d++) for (const baby of ['awake', 'cry', 'settle', 'asleep', false])
+      F('ellie', { x: 600, y: 1000, scale: .93, facing, pose: p, drawing: d, baby, babyDrawing: d, tap: d / 24 * 3, phone: d % 3 !== 0, tired: d % 2 === 0 });
+    F('ellie', { x: 600, y: 1000, scale: .93, facing, t: 1.3, look: 1 });
+    for (const st of ['awake', 'cry', 'settle', 'asleep']) for (let d = 0; d < 4; d++) F('baby', { x: 300, y: 300, scale: 2, state: st, drawing: d, t: d * .2, rot: d * 20, facing });
+    for (const id of ['ellie6', 'boy']) for (let d = 0; d < 2; d++) { F(id, { x: 900, y: 1000, scale: .93, facing, drawing: d }); F(id, { x: 900, y: 1000, scale: .93, facing, t: d * .9, look: 1 }); }
+    F('boy', { x: 900, y: 1000, scale: .93, facing, pose: 'e2_boy_laugh', t: .6 });
+    for (const i of [...Array(17).keys(), 'boy']) {
+      for (const look of [0, .5, 1]) { calls++; C.classKid(g, i, { x: 500, y: 900, scale: .93, facing, look, t: .4, desk: look === 1 }); }
+      for (let d = 0; d < 7; d++) { calls++; C.classKid(g, i, { x: 500, y: 900, scale: .93, facing, laugh: 1, drawing: d, desk: (gg, r) => gg.strokeRect(r.x, r.y - r.top, 100, 8) }); }
+      calls += 4; C.classKid(g, i, { x: 500, y: 900, scale: .93, facing, front: true }); C.classKid(g, i, { x: 500, y: 900, scale: .93, facing, stand: true, t: 1 });
+      C.classKid(g, i, { x: 500, y: 900, scale: .93, facing, part: 'body' }); C.classKid(g, i, { x: 500, y: 900, scale: .93, facing, part: 'arms' });
+    }
+    const desk = { i: 3, boy: facing < 0, seat: { x: 700, y: 790, floor: 900, facing }, topNear: { x: 700 + facing * 41, y: 716 }, top: { x: 700 + facing * 100, y: 716, w: 140 }, fs: .93, facing };
+    const after = C.classSitter({ look: 1, each: (d, id) => id === 'boy' ? { laugh: 1, t: .5 } : null })(g, desk); if (after) after(g); calls += 2;
+    C.classSitter({ each: () => false })(g, desk);
+    for (const pose of ['rest', 'knock', 'reach', 'slip', 'asleep']) for (let d = 0; d < 6; d++) { calls++; C.ellieBunk(g, { x: 900, y: 800, scale: .93, facing, pose, drawing: d, bed: d % 2 === 0, slatY: 800 - (120 + d * 15) * .93, heelX: d % 3 ? 900 + facing * 40 : undefined, slatX: d % 2 ? 900 - facing * 60 : undefined }); }
+    for (let f = 0; f < 20; f++) { calls++; C.ellieBunk(g, { headX: 700, y: 734, scale: .93, facing, knock: f / 24, knockGap: .3 }); }
+    C.ellieBunk(g, { room: { bottom: { y: 734, s: .93, head: { x: 700, y: 734 } }, slatLine: { y: 574 }, heel: { x: 881, y: 574 }, hand: { x: 809, y: 574 } }, pose: 'reach', t: .5, facing }); calls++;
+  }
+  for (const o of [{ open: 0 }, { open: .5, gap: .4 }, { open: 1, face: true }, {}]) { calls++; C.gapSmile(g, Object.assign({ x: 900, y: 500, w: 400 }, o)); }
+  for (const t of [undefined, 0, .25, .9]) { calls += 3; C.crowd(g, { x: 100, y: 100, w: 900, h: 540, t }); C.crowd(g, { kind: 'choir', x: 100, y: 100, w: 300, h: 180, t, gap: false, rows: [5, 6], sing: false, sway: false });
+    C.crowd(g, { kind: 'choir', x: 100, y: 100, w: 300, h: 180, t, gap: [0, 2] });
+    for (let v = 0; v < 3; v++) { calls += 2; C.crowd(g, { kind: 'family', x: 400, y: 300, w: 800, h: 590, variant: v, t, table: true, cake: true });
+      C.crowd(g, { kind: 'family', x: 400, y: 300, w: 800, h: 590, floor: 900, tableY: 716, variant: v, t, cake: (gg, r) => gg.fillRect(r.x - r.w / 2, r.y - 20, r.w, 20), ellie: false, arms: v > 0, sing: v !== 1, sway: v !== 2, candles: 6 }); } }
+  for (let d = 0; d < 8; d++) for (const flip of [false, true]) { calls += 4;
+    C.babyHand(g, { x: 600, y: 300, s: 300, drawing: d, finger: d % 2 ? true : (gg, r) => gg.strokeRect(r.x, r.y, r.w, r.h), flip }); C.babyHand(g, { x: 600, y: 300, s: 120, curl: d / 7, flip, sleeve: null });
+    C.slatHand(g, { x: 600, y: 300, s: 300, drawing: d, slat: d % 2 ? true : (gg, r) => gg.strokeRect(r.x, r.y, r.w, r.h), flip, age: ['six', 'baby', 'grown'][d % 3] }); C.slatHand(g, { x: 600, y: 300, s: 120, slip: d / 7, flip, rot: 5, sleeve: null });
+    calls += 3; C.headHand(g, { x: 900, y: 500, s: 300, drawing: d, flip }); C.headHand(g, { x: 900, y: 500, s: 120, p: d / 7, head: false, sleeve: null });
+    C.cameraHand(g, { x: 900, y: 500, s: 220, from: flip ? 'left' : 'right', camera: d % 2 ? (gg, r) => gg.strokeRect(r.x - r.w / 2, r.y - r.h / 2, r.w, r.h) : null, sleeve: d % 3 ? TOK.moss : null }); }
+  for (let f = -2; f < 30; f++) { calls++; C.twoTaps(f / 24, f % 2 ? .25 : .4); }
+  C.twoTaps(null); const look = C.familyLook(); C.familyLook({ followNora: false }); F('ellie', { x: 600, y: 1000, scale: .93, t: .2 }); C.classKid(g, 2, { x: 500, y: 900, scale: .93 }); C.familyLook({ followNora: true }); calls += 5;
+  return { calls, look: Object.keys(look).length };
+}
+function b64(u8) { let s = ''; const CH = 0x8000; for (let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH)); return btoa(s); }
+window.run = i => {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
+  let err = null; try { TESTS[i][1](g); } catch (e) { err = String(e && e.message || e); }
+  const d = g.getImageData(0, 0, W, H).data, u8 = new Uint8Array(d.buffer);
+  return { name: TESTS[i][0], w: W, h: H, hash: fnvBytes(u8), rgba: b64(u8), err };
+};
+(async () => {
+  const before = snapshot(); let ex = null, error = null;
+  try {
+    if (WITH) { await load('../../family.js'); ex = exercise(); }
+  } catch (e) { error = String(e && e.stack || e); }
+  const after = snapshot();
+  window.STATE = { with: WITH, before, after, same: ser(before) === ser(after), exercise: ex, error,
+    hasFamily: typeof E2.classKid === 'function',
+    posesAdded: Object.keys(POPP._POSES).filter(n => BEFORE.indexOf(n) < 0), castAdded: Object.keys(E2.cast).filter(n => CAST_BEFORE.indexOf(n) < 0),
+    hooksAdded: Object.keys(E2).filter(n => HOOKS_BEFORE.indexOf(n) < 0), sharedPoses: SHARED.length, sharedDrawings: ALL.length, sharedCast: Object.keys(POPP.cast).length };
+  window.TESTS_N = TESTS.map(t => t[0]);
+  window.READY = true;
+})();
+</script>
+</body></html>

@@ -14,7 +14,7 @@
 const C = POPP.ep02, TOK = POPW.ep02.TOK, A = C.SCALE.adult;
 SH.boot(() => {
   const G = SH.sheet(2560, 1440);
-  SH.head(1, 6, 'One woman at three ages', 'nora28, nora12, nora10 at film size (figure scale 0.93, set scale 1). Same head, hair, fringe and loose strand; the body under it shrinks (0.80 and 0.72 of her adult height).');
+  SH.head(1, 6, 'One woman at three ages', 'nora28, nora12, nora10 at film size (figure scale 0.93, set scale 1). Same hair, fringe and loose strand; a younger face and the proportions of a child at 12 and 10 (0.80 and 0.72 of her adult height; the head about a fifth of it).');
   const fig = (g, id, x, y, o) => C.figure(g, id, Object.assign({ x, y, scale: A, drawing: 0 }, o));
   const heights = {};
   // ---- row 1: side by side, neutral and smiling, on paper, with height rules
@@ -32,17 +32,23 @@ SH.boot(() => {
     fig(g, 'nora28', 330, y, { wear: 'day', expr: 'smile', facing: -1 }); fig(g, 'nora28', 650, y, { expr: 'smile', facing: -1 });
     fig(g, 'nora12', 990, y, { expr: 'smile', facing: -1 }); fig(g, 'nora10', 1300, y, { expr: 'smile', facing: -1 });
   });
-  // ---- row 2: each on her own field + heads
-  SH.sec('ON THEIR OWN FIELDS, AND THE HEAD CLOSE (noraFace)', 930, 'night / moss / plum at 1:1; then noraFace at 12 and 28: rest, "me" (sing 5), "boat" (sing 2), the mouth on the same point (red cross)');
-  const fields = [['nora28', TOK.night, TOK.line, 'tonight: night #26334A'], ['nora12', TOK.moss, TOK.ink, 'school: moss #8A8A45'], ['nora10', TOK.plum, TOK.line, 'home: plum #7B5E8C']];
-  fields.forEach((f, i) => SH.cell(60 + i * 214, 950, 200, 420, { bg: f[1], win: [0, -215, 290], label: f[0], sub: f[3] }, g => { SH.floor(g, 0, f[2]); fig(g, f[0], 0, 0, { scale: A * .68 / .93 * 1 }); }));
-  const faces = [[12, 'rest', {}], [12, '"me" (5)', { sing: 5 }], [28, '"me" (5)', { sing: 5 }], [28, 'rest', {}], [12, '"boat" (2)', { sing: 2 }], [28, '"boat" (2)', { sing: 2 }]];
-  faces.forEach((f, i) => SH.cell(712 + i * 298, 950, 284, 420, { bg: f[0] === 12 ? TOK.moss : TOK.night, win: [0, -70, 760], label: 'noraFace ' + f[0] + ' ' + f[1], sub: 'scale 1 shown at 0.37' }, g => {
+  // ---- row 2: each on her own field; the faces alone (clothes covered); the match-cut pairs
+  SH.sec('ON THEIR OWN FIELDS / THE FACE ALONE, CLOTHES COVERED / noraFace: THE MATCH CUT', 930, 'the three faces must be told apart with the clothes covered; then noraFace 12 and 28 with the mouth on the same point (red cross), same size');
+  const fields = [['nora28', TOK.night, TOK.line, 'night'], ['nora12', TOK.moss, TOK.ink, 'moss'], ['nora10', TOK.plum, TOK.line, 'plum']];
+  fields.forEach((f, i) => SH.cell(60 + i * 172, 950, 160, 420, { bg: f[1], win: [0, -215, 232], label: f[0], sub: f[3] }, g => { SH.floor(g, 0, f[2]); fig(g, f[0], 0, 0, {}); }));
+  [[10, 'about 10'], [12, '12'], [28, '28']].forEach((f, i) => SH.cell(590 + i * 262, 950, 250, 420, { win: [-40, -330, 640], label: 'the face alone: ' + f[1], sub: 'noraFace, neck and clothes covered' }, g => {
+    const r = C.noraFace(g, { age: f[0], x: 60, y: 0, scale: 1 });
+    g.fillStyle = TOK.paper; g.fillRect(-600, 118, 1200, 800);
+    return r;
+  }));
+  const faces = [[12, 'rest', {}], [12, '"me" (5)', { sing: 5 }], [28, '"me" (5)', { sing: 5 }], [28, 'rest', {}]];
+  faces.forEach((f, i) => SH.cell(1390 + i * 280, 950, 268, 420, { bg: f[0] === 12 ? TOK.moss : TOK.night, win: [-30, -150, 900], label: 'noraFace ' + f[0] + ' ' + f[1], sub: 'scale 1 shown at 0.30' }, g => {
     const r = C.noraFace(g, Object.assign({ age: f[0], x: 60, y: 60, scale: 1 }, f[2]));
     g.save(); g.strokeStyle = TOK.rec; g.lineWidth = 3; g.beginPath(); g.moveTo(40, 60); g.lineTo(80, 60); g.moveTo(60, 40); g.lineTo(60, 80); g.stroke(); g.restore();
     return r;
   }));
-  SH.txt('heights at scale 0.93: ' + Object.keys(heights).map(k => k + ' ' + heights[k].toFixed(0) + ' px (' + (heights[k] / heights.nora28).toFixed(2) + ')').join('   '), 60, 1425, 18, { w: 700, c: TOK.soft });
+  SH.txt('heights at scale 0.93 (top of the skull): ' + Object.keys(heights).map(k => k + ' ' + heights[k].toFixed(0) + ' px (' + (heights[k] / heights.nora28).toFixed(2) + ')').join('   '), 60, 1425, 18, { w: 700, c: TOK.soft });
+  document.title = 'heights ' + JSON.stringify(heights);
 });
 </script>
 </body></html>
