@@ -1,0 +1,39 @@
+{
+  "short": "short06",
+  "note": "Burned-in captions plan, in the shape of Short 04's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. 'from'/'to' hang each segment on words (LINE.word[#nth][.end][+/-s], the page's line ids S6_1 .. S6_11 = the paragraphs of the locked narration); tools/retime.js resolves them into t0/t1 every time it runs. Lato. Outside the segments the caption sits on 'lower' (y 1395): there it crosses only Sam's torso and legs, the sketchbook, the readers' legs, the stair and the floor, never a face, a plaque, a label or the source card (y 262-358).",
+  "bands": {
+    "lower": 1395,
+    "calendars": 1462,
+    "top": 300
+  },
+  "default": "lower",
+  "display": {},
+  "break_after": [],
+  "join_after": [],
+  "segments": [
+    {
+      "from": "S6_4.upward+0.42",
+      "to": "S6_4.comparison.end+0.3",
+      "band": "hidden",
+      "why": "shot STAIR: the label UPWARD SOCIAL COMPARISON (x 300-710, y 300-470) drops in 2 drawings after the cut (on the end of 'upward') and shows the words; 'That's upward' is captioned before it, on the lower band",
+      "t0": 8.5,
+      "t1": 9.87
+    },
+    {
+      "from": "S6_8.One-0.05",
+      "to": "S6_8.graduation.end+0.2",
+      "band": "calendars",
+      "why": "shot CALENDARS: the two flip calendars hang over the readers' legs, x 120-450 and 570-900, y 1100-1390 with the YEAR 1 stack; the band drops to 1462 (outline about 1430-1494, inside the 1500 safe edge), under them",
+      "t0": 23.93,
+      "t1": 29.04
+    },
+    {
+      "from": "S6_10.And-0.05",
+      "to": "S6_11.deadline.end+0.25",
+      "band": "top",
+      "why": "shot PULLBACK: the artists' faces and the AGE 14 / AGE 9 plaques pass through the lower third as the camera pulls back (the 14-year-old's face near y 1320 at 35.4 s, the 9-year-old's near 1480 at 37.3 s, AGE 9 at 1440 by 38.7 s); the top band (y 300, outline 270-330) is the empty depth of the hall above the frames for the whole move. It ends with the last word: the 3 s tail is uncaptioned",
+      "t0": 33.54,
+      "t1": 38.87
+    }
+  ]
+}

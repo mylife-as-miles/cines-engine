@@ -111,3 +111,36 @@ The details are in `audio/gen/score_s03/rank.json`.
   artefact of Whisper's 30 s windows. The same mix from 20 to 35 s, and the voice stem, are heard word for word.
 - **Short 01's stamp and slam:** they sit under words. Their "unmasked" figure (measured only from 400 Hz up) is
   negative because both are low thumps. earshot still hears the stamp at 89 % over the voice.
+
+## Shorts 05 and 06 (2026-12-16)
+
+Two more standalone Shorts, made the way Short 04 was. Each is its own batch in `tools/vo_shorts.py` (`short05`, `short06`),
+on the same voice, model, ledger and `check.json`. Shorts 01-04 rebuild as before: `plan` and the caption plans for
+01-04 compare identical with the earlier tools.
+
+| Short | Picture | Narration | Music | Beds | Loudness and peak (AAC) |
+|---|---|---|---|---|---|
+| 05 Would You Still Love It If AI Made It? | 1008 frames, 42.0 s | 42.00 s; the words run 0.25-39.00, then 3.00 s of silence | Ep01's E1 (the museum's minuet) from frame 0, cut dead 50 ms before the wooden clack on "All thirty"; E1 again from its top on the match to the opening composition, held 4 dB lower under the last question and faded out before the clasp click | the gallery's hush (Ep01's `hush`) to the research grid, and back from `s05.bias.room` (room tone returns) | -14.0 LUFS, -2.2 dBTP |
+| 06 Why You Suddenly Feel Behind in Life | 1000 frames, 41.667 s | 41.62 s; the words run 0.30-38.62, then 3.00 s of silence | Ep01's R5 (the hall) from its first beat on the clock's drop, faded out before the calendars' ticking; its last phrase (51-61 s in the take) under the pullback, faded with the last question so "deadline?" falls into quiet | the hush to the campus paper, and from the sketchbook match to the end; one distant chime (low-passed, long hall reverb) | -14.0 LUFS, -2.4 dBTP |
+
+**Narration.** One line per paragraph of the clean voice-over, each inside one PDF row. Requests: Short 05 39 of its 48
+(36 + one retake line, S5_6), Short 06 42 of its 45 (33 + three retake lines, S6_6-S6_8); none refused.
+- Page 3's direction is in the styles, the holds (0.50 s before "All thirty.", 0.70 s before "Six percent.") and the tails
+  (`TAIL` 3.00 s). Short 05's head is 0.25 s (its director's).
+- The names are said by a style note (Bellaiche bel-ESH; Ziva ZEE-vuh, Kunda KOON-duh). Whisper's spellings of those sounds
+  count as right (S5_5's pick is heard "Bilesh"; wav2vec2 spells it BALLECHE). The years are written as words, and each
+  take's wav2vec2 spelling must say them so.
+- Drifts kept on purpose: S5_6 t6 is fast and a little high (4.0 w/s, 107.5 Hz), the only take of six that says "picked"
+  (the others read "pick"); S5_7 reads its list slowly (2.58 w/s, all three takes). The timbre flag on the short lines
+  (S5_2, S5_8, S5_9, S5_11) and the missing pitch reading on S6_7 ("Six percent.", all six takes) are measurement limits
+  on lines of two to six words: Whisper hears them word for word.
+
+**Effects.** New earshot designs: `wood_clack` (gavel1), `pencil_click` (ball1), `chime` (words1). The dry brush is
+Ep01's `pen`, cut at 0.6 s (it ranked above every new brush). The rest is reused (`REUSE_S0506` in `tools/foley_shorts.py`).
+
+**Listen notes.** Over the full mixes Whisper hears Short 05's "AI" as "AI I" (assemble's pass over `vo.wav` heard it
+right), and Short 06's "should've" as "should have", which the mixer's word check counts as two errors.
+
+Rebuild: `python3 tools/vo_shorts.py speak --go short05` (paid), `flock <whisper.lock> $EP tools/vo_shorts.py check short05`,
+`retake --go S5_6`, `assemble short05`; `$EP tools/foley_shorts.py cand|rank|final short05_06`; `$EP tools/mix_shorts.py
+short05 --mux --listen`; `python3 tools/captions.py plan|render|check short05`. The same for short06.

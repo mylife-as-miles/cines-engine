@@ -1,0 +1,279 @@
+{
+ "about": "Short 06, Why You Suddenly Feel Behind in Life (the director's sheet short06/design/cues.json, ids s06.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short06/audio/vo/words.json; 's06.tick.*' is one cue for each of the sheet's cues that begin so. Pans from the sheet's x (0.3 x (x - 540) / 540). The music is Ep01's paid score, R5 (the hall: the minuet pared down to a harpsichord and a violin with long rests, G major, about 72 BPM; no new request), in two pieces: from its first beat on the clock's drop (the cold open, the pencil click and the heavy chime stay dry) through the maths, the term and the study, faded out as the calendars' ticking takes over; then its last, thinning phrase under the pullback, faded with the last question so 'deadline?' falls into quiet (the PDF). The hush of the gallery carries the open and the end, where one distant chime (the plaque's chime, low-passed and in a long hall reverb) sounds before the hard cut.",
+ "status": "final sheet (Sound, 16 Dec 2026): hung on the director's cues.json (1000 frames, provisional: false) and the recorded vo.wav",
+ "classes": {
+  "hero": -4.0,
+  "story": -7.0,
+  "small": -12.0,
+  "texture": -19.0
+ },
+ "over_words_db": -5.0,
+ "hp_default": 80,
+ "voice": {
+  "hp": 70,
+  "comp_ratio": 3.0,
+  "comp_below_p95_db": 7.0,
+  "attack_s": 0.004,
+  "release_s": 0.12,
+  "plr_db": 10.0,
+  "deess": {
+   "f": 4500,
+   "pct": 80,
+   "ratio": 1.0,
+   "max_db": 10
+  },
+  "why": "Ep01's chain unchanged (same narrator, model and style annotations), as Shorts 01-03"
+ },
+ "reverb": {
+  "hall": {
+   "rt60_s": 2.4,
+   "predelay_s": 0.03,
+   "lp_hz": 5000,
+   "hp_hz": 150,
+   "why": "the gallery's long hall, on the two chimes: a little on the heavy one, much on the distant one"
+  }
+ },
+ "music": {
+  "under_voice_lu": 15.0,
+  "gap_swell_db": 3.0,
+  "ride": 0.3,
+  "dyn": {
+   "ratio": 2.0,
+   "below_p95": 6.0,
+   "att": 0.005,
+   "rel": 0.15,
+   "plr": 10.0
+  },
+  "hold": [
+   [
+    "s06.cut.GRAPH",
+    "s06.cal.unfold",
+    -1.5,
+    "the graph: R5 a little lower and no swell in the hold before 'Six percent.', so the number stands alone"
+   ]
+  ],
+  "duck": [],
+  "pieces": [
+   {
+    "name": "the clock",
+    "take": "R5",
+    "src": [
+     0.0,
+     26.0
+    ],
+    "anchor_src": 2.183,
+    "snap": true,
+    "at": "s06.cut.CLOCK",
+    "fade_out": [
+     [
+      "s06.cal.unfold",
+      -0.6
+     ],
+     [
+      "s06.tick.24",
+      -0.05
+     ]
+    ],
+    "why": "R5's first beat as the giant clock drops behind Sam (the open stays dry: the pencil click and the heavy chime ring alone); on under the maths, the term, the campus paper and the graph; faded out over the 0.55 s before the calendars' first tick, so the ticking is the only rhythm from there"
+   },
+   {
+    "name": "the pullback",
+    "take": "R5",
+    "src": [
+     51.0,
+     61.0
+    ],
+    "anchor_src": 51.0,
+    "at": "s06.pull.start",
+    "fade_in_s": 0.5,
+    "fade_out": [
+     "w:S6_11:when",
+     [
+      "w:S6_11:deadline:end",
+      0.1
+     ]
+    ],
+    "why": "after 'by now' lands in silence (the ticking stops), R5's last, thinning phrase (51-61 s in the take) comes in with the continuous pullback, faded in over 0.5 s; faded out across the last question, so the last word falls into quiet (the PDF) and only the hall and the distant chime are left"
+   }
+  ]
+ },
+ "beds": [
+  {
+   "sound": "hush",
+   "from": 0.0,
+   "to": "s06.cut.PAPER",
+   "fade_in_s": 0.01,
+   "fade_out_s": 0.4,
+   "rel_lu": -34.0,
+   "why": "the gallery's hush (Ep01's empty marble museum gallery) under the open, the plaque, the clock, the maths and the stair; it leaves as the sketchbook folds into the campus paper"
+  },
+  {
+   "sound": "hush",
+   "from": "s06.cut.SKETCH",
+   "to": "end",
+   "fade_in_s": 0.5,
+   "cut": "dead",
+   "cut_at": "end",
+   "rel_lu": -32.0,
+   "why": "back in the gallery as the last calendar page becomes Sam's sketchbook; the quiet the last word falls into, to the hard cut"
+  }
+ ],
+ "cues": [
+  {
+   "at": "s06.gallery.open",
+   "sound": "book_open",
+   "class": "small",
+   "trim_db": -3.0,
+   "pan": -0.07,
+   "why": "the sketchbook cover lifts over its rings, a soft paper flip"
+  },
+  {
+   "at": "s06.gallery.pencil.click",
+   "sound": "pencil_click",
+   "class": "story",
+   "pan": 0.04,
+   "why": "the PDF: a mechanical pencil clicks"
+  },
+  {
+   "at": "s06.plaque.chime",
+   "sound": "chime",
+   "class": "hero",
+   "verb": [
+    "hall",
+    -10.0
+   ],
+   "pan": 0.0,
+   "why": "the PDF: one heavy chime, on the cut to the plaque (PAINTED AT / AGE 19), just before 'nineteen' (a little of the hall on it)"
+  },
+  {
+   "at": "s06.clock.fall",
+   "sound": "whoosh_soft",
+   "class": "small",
+   "pan": 0.03,
+   "why": "the giant clock falls in from above"
+  },
+  {
+   "at": "s06.clock.land",
+   "sound": "thunk",
+   "class": "story",
+   "pan": 0.03,
+   "why": "the clock lands behind Sam: a heavy wooden thud"
+  },
+  {
+   "at": "s06.maths.turn",
+   "sound": "paper_slide",
+   "class": "small",
+   "trim_db": -2.0,
+   "pan": -0.02,
+   "why": "he turns the sketchbook sideways, a soft paper slide"
+  },
+  {
+   "at": "s06.maths.scratch.*",
+   "sound": "pen",
+   "class": "small",
+   "dur": 0.22,
+   "align": "start",
+   "trim_db": -2.0,
+   "pan": -0.13,
+   "why": "the PDF: pencil scratches (the scrawled number, then minus nineteen)"
+  },
+  {
+   "at": "s06.maths.climb",
+   "sound": "pen",
+   "class": "small",
+   "dur": 0.55,
+   "align": "start",
+   "skip_s": 0.3,
+   "pan": -0.03,
+   "why": "the pencil line climbs like a stair: one long stroke"
+  },
+  {
+   "at": "s06.stair.tick",
+   "sound": "tick_2",
+   "class": "story",
+   "pan": -0.19,
+   "why": "the PDF: one clock tick, the small clock behind him"
+  },
+  {
+   "at": "s06.paper.fold",
+   "sound": "fold",
+   "class": "small",
+   "pan": -0.02,
+   "why": "the sketchbook folds shut and opens as a campus paper"
+  },
+  {
+   "at": "s06.paper.src",
+   "sound": "tick_1",
+   "class": "small",
+   "trim_db": -2.0,
+   "pan": -0.12,
+   "why": "the source card in"
+  },
+  {
+   "at": "s06.paper.turn.1",
+   "sound": "flip",
+   "class": "small",
+   "trim_db": -3.0,
+   "pan": -0.14,
+   "why": "the PDF: two soft page turns, 1: YEAR 1 turns a page"
+  },
+  {
+   "at": "s06.paper.turn.2",
+   "sound": "flip",
+   "class": "small",
+   "trim_db": -4.0,
+   "pan": 0.11,
+   "why": "the PDF: two soft page turns, 2: YEAR 4 turns a page of the same profile"
+  },
+  {
+   "at": "s06.graph.82",
+   "sound": "tick_1",
+   "class": "small",
+   "pan": -0.14,
+   "why": "the PDF: two restrained ticks, 1: YEAR 1 / 82%"
+  },
+  {
+   "at": "s06.graph.6",
+   "sound": "tick_1",
+   "class": "small",
+   "trim_db": -1.0,
+   "pan": 0.11,
+   "why": "the PDF: two restrained ticks, 2: YEAR 4 / 6%, under 'Six percent.'"
+  },
+  {
+   "at": "s06.tick.*",
+   "sound": "tick_2",
+   "class": "texture",
+   "trim_db": 2.0,
+   "pan": 0.0,
+   "why": "the ticking under the calendars and the sketch, once a second; it stops on \"now\""
+  },
+  {
+   "at": "s06.cal.page.*",
+   "sound": "flip",
+   "class": "texture",
+   "pan": 0.11,
+   "why": "the PDF: page turns slow down (YEAR 4's calendar, slower each time)"
+  },
+  {
+   "at": "s06.pull.click",
+   "sound": "pencil_click",
+   "class": "story",
+   "pan": 0.03,
+   "why": "the PDF: the same pencil click, as her eyes find the next plaque"
+  },
+  {
+   "at": "s06.pull.chime",
+   "sound": "chime",
+   "class": "small",
+   "lp": 2200,
+   "verb": [
+    "hall",
+    0.0
+   ],
+   "word": false,
+   "pan": 0.01,
+   "why": "the PDF: one distant chime: the plaque chime far away (low-passed, in the long hall)"
+  }
+ ]
+}

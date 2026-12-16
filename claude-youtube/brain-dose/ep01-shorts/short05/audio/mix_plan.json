@@ -1,6 +1,6 @@
 {
  "about": "Short 05, Would You Still Love It If AI Made It? (the director's sheet short05/design/cues.json, ids s05.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short05/audio/vo/words.json; 's05.tight.rasp.*' is one cue for each of the sheet's cues that begin so. Pans from the sheet's x (0.3 x (x - 540) / 540). The music is Ep01's paid score, E1 (the museum's minuet, D major, 76 BPM in 3/4; no new request): the gallery's own music from frame 0, cut dead just before the wooden clack on 'All thirty', so the reveal lands dry; the gallery's hush returns with the swing back (the PDF: room tone returns at 31.5 s); E1 again from its top on the match to the opening composition, held 4 dB lower under the last question (the PDF: duck the music under the question) and faded out under the guard's silent tail, so the clasp click and the heel land on the hush.",
- "status": "draft on the provisional sheet (PDF timing, 1006 frames): re-run once the director re-times cues.json to words.json",
+ "status": "final sheet (Sound, 16 Dec 2026): hung on the director's re-timed cues.json (1008 frames, provisional: false) and the recorded vo.wav",
  "classes": {
   "hero": -4.0,
   "story": -7.0,
@@ -287,14 +287,14 @@
    "at": "s05.tail.plant",
    "sound": "settle",
    "class": "small",
-   "pan": -0.12,
+   "pan": -0.13,
    "why": "the post set down upright, a soft bump"
   },
   {
    "at": "s05.tail.clasp",
    "sound": "hook",
    "class": "hero",
-   "pan": -0.12,
+   "pan": -0.13,
    "why": "the PDF: clasp clicks: the rope hooked round just the plaque, in the hush"
   },
   {

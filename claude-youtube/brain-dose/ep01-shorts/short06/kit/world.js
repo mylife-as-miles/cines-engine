@@ -291,7 +291,7 @@
     g.save(); g.translate(x, y); g.lineWidth = lw; g.strokeStyle = C.ink; g.lineJoin = 'round';
     // turned pages hang over the top, behind the binding
     if (flipped > 0) {
-      const t = Math.min(14, 2 + flipped * .3) * s;
+      const t = Math.min(34, 3 + flipped * .62) * s;
       g.fillStyle = C.rule; g.fillRect(-w / 2 + 6 * s, -t - 8 * s, w - 12 * s, t); g.strokeRect(-w / 2 + 6 * s, -t - 8 * s, w - 12 * s, t);
     }
     const ph = h * unfold;

@@ -27,8 +27,8 @@
                      rests on the empty page, head down (the downward glance), 9 the same, a breath.
      s06_lean_out    an artist in her frame: 0 the portrait (brush up, three-quarter), 1 a hand to the frame's edge,
                      2 leaning out over it, head down (the downward glance), 3 held (a breath).
-     s06_read        a student reading the paper held at the chest by its sides (pairHeld = its centre): 0 reading,
-                     1 the near hand lifts (a page turn), 2 reading on.
+     s06_read        a student reading a paper held at the chest in both hands (the page draws the paper between
+                     info.handF and info.handB): 0 reading, 1 the near hand lifts (a page turn), 2 reading on.
    ===================================================================================== */
 (function (W) {
   'use strict';
@@ -143,8 +143,8 @@
     X(CT(2), { head: { tilt: 24 }, expr: 'meh', fr: 1 }),                                              // 5
     X(CT(3), { head: { tilt: 25 }, expr: 'meh', fr: 1 }),                                              // 6
     X(CT(4), { head: { tilt: 24 }, expr: 'meh', fr: 1 }),                                              // 7
-    X(CT(5), { head: { tilt: 28, dx: .04 }, expr: 'wistful', fr: 4 }),                                 // 8 the pencil rests: the downward glance
-    X(CT(5), { head: { tilt: 29, dx: .04 }, tst: 1.01, expr: 'wistful', fr: 8, settle: 1 })] };       // 9 held, a breath
+    X(CT(4), { head: { tilt: 28, dx: .04 }, expr: 'wistful', fr: 4 }),                                 // 8 the pencil rests on the page: the downward glance
+    X(CT(4), { head: { tilt: 29, dx: .04 }, tst: 1.01, expr: 'wistful', fr: 8, settle: 1 })] };       // 9 held, a breath
   BOOK.s06_sam_book = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => ({ deg: 0, sideways: d >= 4 && d <= 7, open: 1 }));
 
   // ================================================================== the artists: leaning out of the frame

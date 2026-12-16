@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Captions: the burned-in, word-by-word caption layer for the Brain Dose Shorts 01-04.
+"""Captions: the burned-in, word-by-word caption layer for the Brain Dose Shorts 01-06.
 
 Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
 
@@ -75,6 +75,11 @@ SHORTS = {
                             "passes y 1260-1350 at x 230-305 on f892-f893, under 'conducted' at the default x 505; centred "
                             "on x 630 the chunk's ink spans x 316-942 (solid letters x 332-926), right of her face and "
                             "inside x 950; 'studies' returns to x 505 when the pan has landed"}]},
+    # Shorts 05 and 06 (2026-12-16): as short04, clearing on the directors' cuts. Their narration keeps the script's
+    # double quotes (“human.”, “I could do that”): unq() reads a word's punctuation inside a closing quote,
+    # and a caption shows “human” without the stop (display). Words without quotes (all of 01-04) read as before
+    'short05': {'clean': ['short05_clean.mp4'], 'out': ['short05.mp4'], 'clear_at_cuts': True},
+    'short06': {'clean': ['short06_clean.mp4'], 'out': ['short06.mp4'], 'clear_at_cuts': True},
 }
 DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart']
@@ -92,9 +97,16 @@ def tc(f): s = f / FPS; return f'{int(s // 60):02d}:{s % 60:06.3f}'
 
 # ------------------------------------------------------------------ words and chunks
 def display(w):
-    """Caption text for one spoken word: curly apostrophes, no trailing commas, stops, colons or dashes; '?' kept."""
+    """Caption text for one spoken word: curly apostrophes, no trailing commas, stops, colons or dashes; '?' kept. A stop
+    inside a closing quote goes too (\u201chuman.\u201d -> \u201chuman\u201d; Shorts 05-06)"""
     s = w.replace("'", '\u2019')
+    s = re.sub(r'[,.;:!]+(\u201d)$', r'\1', s)
     return re.sub(r'[\s,.;:!\u2014\u2013-]+$', '', s)
+
+
+def unq(w):
+    """a word without its closing quote, so its punctuation reads (\u201chuman.\u201d ends a sentence); others unchanged"""
+    return w.rstrip('\u201d')
 
 
 def key(w): return f"{re.sub(r'[^A-Za-z0-9]', '', w['w'])}@{w['t0']:.2f}"
@@ -162,8 +174,8 @@ def chunk_run(ws, cfg, end_t):
             if i < n and key(last) in join: continue                          # a forced join across this end
             if line_w([w['text'] for w in c]) > ws[0]['seg'].get('max_w', STYLE['max_w']) and k > 1: continue
             cost = 1.0 + {1: 1.2, 2: 0.2, 3: 0.0}[k] + (0.6 if k == 1 and len(last['text']) < 6 else 0)   # a short word alone flickers
-            if any(re.search(r'[,.;:?!\u2014]$', w['w']) for w in c[:-1]): cost += 3.0     # break at punctuation
-            if i < n and not re.search(r'[,.;:?!\u2014]$', last['w']): cost += WEAK.get(last['w'].lower().strip(',.?'), 0)
+            if any(re.search(r'[,.;:?!\u2014]$', unq(w['w'])) for w in c[:-1]): cost += 3.0     # break at punctuation
+            if i < n and not re.search(r'[,.;:?!\u2014]$', unq(last['w'])): cost += WEAK.get(last['w'].lower().strip(',.?\u201c\u201d'), 0)
             vis = (ws[i]['t0'] if i < n else end_t) - c[0]['t0']
             if vis < 0.3: cost += 2.5
             elif vis < 0.5: cost += 0.8
@@ -341,12 +353,12 @@ def wjoin(ws):
     return txt.replace("'", '\u2019')
 
 
-def bare(w): return w['w'].lower().strip(',.?!;:\u2014')
+def bare(w): return w['w'].lower().strip(',.?!;:\u2014\u201c\u201d')
 
 
 def brk_cost(a, b):
     """How poor a cue or line break between words a and b is: 0 after punctuation, more after a word that binds forward."""
-    if re.search(r'[,;:?!\u2014]$', a['w']): return 0.0
+    if re.search(r'[,;:?!\u2014]$', unq(a['w'])): return 0.0
     c = 1.0 + WEAK.get(bare(a), 0) + (1.5 if bare(b) in PARTICLES else 0)
     return c - (0.6 if bare(b) in STARTS else 0)
 
@@ -390,7 +402,7 @@ def sentences(p):
     sents, cur = [], []
     for w in p['words']:
         cur.append(w)
-        if re.search(r'[.?!]$', w['w']) or key(w) in forced: sents.append(cur); cur = []
+        if re.search(r'[.?!]$', unq(w['w'])) or key(w) in forced: sents.append(cur); cur = []
     if cur: sents.append(cur)
     cues = []
     for s in sents:

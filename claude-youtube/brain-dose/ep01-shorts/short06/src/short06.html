@@ -234,7 +234,7 @@ function shotGallery(t, g) {
 
 // ===================================================================================== PLAQUE (T.plaque -> T.clock)
 function shotPlaque(t, g) {
-  const u = (t - T.plaque) / Math.max(.5, T.clock - T.plaque), k = 1 + .05 * S06.fl12(u * 12) / 12;
+  const k = 1 + .05 * clamp((S06.fl12(t) - T.plaque) / Math.max(.5, T.clock - T.plaque), 0, 1);   // a slow push, on 2s
   wall(g, 1, { dado: 2400 });
   g.save(); g.translate(505, 900); g.scale(k, k); g.translate(-505, -900);
   K.plaque(g, 505, 560, 2.85, { kicker: 'PAINTED AT', title: 'AGE 19', lw: LW });
@@ -456,10 +456,10 @@ function galleryCam(t) {
   } else {
     const k0 = Math.log(kSam) - .04 * clamp((T.pull - T.rest) / 4, 0, 1), T1 = T.end;
     const span = T1 - T.pull, at = f => T.pull + span * f;
-    lk = pchip([[T.pull, k0], [at(.15), Math.log(4.6)], [at(.35), Math.log(2.4)], [at(.6), Math.log(1.3)], [at(.85), Math.log(.95)], [T1, Math.log(end.k)]], tq);
+    lk = pchip([[T.pull, k0], [at(.12), Math.log(4.2)], [at(.3), Math.log(1.9)], [at(.45), Math.log(1.25)], [at(.7), Math.log(.97)], [T1, Math.log(end.k)]], tq);
     // the point at the frame centre: Sam's chest -> the 19 frame -> AGE 14 -> AGE 9 -> the end
-    const xs = [[T.pull, samChest[0]], [at(.2), -40], [at(.45), 60], [at(.7), -60], [T1, end.p[0]]];
-    const ys = [[T.pull, samChest[1]], [at(.2), 190], [at(.45), 400], [at(.7), 640], [T1, end.p[1]]];
+    const xs = [[T.pull, samChest[0]], [at(.12), -40], [at(.3), 90], [at(.45), -170], [at(.7), -90], [T1, end.p[0]]];
+    const ys = [[T.pull, samChest[1]], [at(.12), 180], [at(.3), 330], [at(.45), 760], [at(.7), 680], [T1, end.p[1]]];
     p = [pchip(xs, tq), pchip(ys, tq)];
   }
   return { k: Math.exp(lk), px: p[0], py: p[1] };
