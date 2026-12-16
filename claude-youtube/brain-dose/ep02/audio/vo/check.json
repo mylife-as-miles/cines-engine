@@ -1730,7 +1730,12 @@
      "phones": "æ z s t ɛ f ə n h ɑː f m ə n æ n d ɐ l iː n ɐ h eɪ p oɪ n t aʊ t ɐ v oɪ d ə n s k æ n p ɹ ə t ɛ k t j uː n ɔːɹ ɹ ə z m ə ʃ iː n h æ z w ʌ n s m ɑː l d ᵻ z aɪ n f l aʊ p ɪ t w ɜː k s ɪ n ɛ v ɹ i ɹ uː m",
      "rank_z": 5.96,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.7)"
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": 3.958,
+     "heard": "As Stefan Hoffman and Alina Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.958
     },
     {
      "file": "audio/vo/takes/N26_t2.wav",
@@ -1764,7 +1769,12 @@
      "phones": "æ z s t ɛ f ə n h ɑː f m ə n æ n d ð ə l iː n ɐ h eɪ p oɪ n t aʊ t ɐ v oɪ d ə n s k æ n p ɹ ə t ɛ k t j uː n ɔːɹ ɹ ɪ z m ə ʃ iː n h æ z w ʌ n s m ɔː l d ᵻ z aɪ n f l ɑː ɪ t w ɜː k s ɪ n ɛ v ɹ i ɹ ʊ m",
      "rank_z": 5.85,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.9)"
+     "rank_like": "a voice-over narration (z +5.9)",
+     "pre_score": 4.361,
+     "heard": "As Stefan Hoffman and Alina Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.361
     },
     {
      "file": "audio/vo/takes/N26_t3.wav",
@@ -1802,9 +1812,20 @@
      "phones": "æ z ʃ t ɛ f ə n h ɑː f m ə n æ n d ə l eɪ n ɐ h eɪ p oɪ n t aʊ t ɐ v oɪ d ə n s k æ n p ɹ ə t ɛ k t j uː n ɔːɹ ɹ ɪ z m ə ʃ iː n h æ z w ʌ n s m ɔː l d ɪ z aɪ n f l aʊ ɪ t w ɜː k s ɪ n ɛ v ɹ i ɹ uː m",
      "rank_z": 6.26,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.8)"
+     "rank_like": "a voice-over narration (z +5.8)",
+     "pre_score": 0.962,
+     "heard": "As Stefan Hoffman and Elena Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
+     "word_errors": 1,
+     "ops": [
+      "aleena->elena"
+     ],
+     "pick_score": -9.038
     }
-   ]
+   ],
+   "pick": 2,
+   "scored_pick": 2,
+   "retake": false,
+   "why": "best score"
   },
   "N12b": {
    "row": 12,
@@ -2061,7 +2082,12 @@
      "name_notes": [],
      "rank_z": 3.47,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.0)"
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": 1.635,
+     "heard": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.635
     },
     {
      "file": "audio/vo/takes/N27_t2.wav",
@@ -2089,7 +2115,12 @@
      "name_notes": [],
      "rank_z": 4.63,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.2)"
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -3.285,
+     "heard": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.285
     },
     {
      "file": "audio/vo/takes/N27_t3.wav",
@@ -2115,9 +2146,18 @@
      "name_notes": [],
      "rank_z": 3.99,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.7)"
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 2.211,
+     "heard": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.211
     }
-   ]
+   ],
+   "pick": 3,
+   "scored_pick": 3,
+   "retake": false,
+   "why": "best score"
   },
   "N01a": {
    "row": 1,
@@ -3684,7 +3724,12 @@
      "name_notes": [],
      "rank_z": 3.69,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.5)"
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 1.008,
+     "heard": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.008
     },
     {
      "file": "audio/vo/takes/N24a_t2.wav",
@@ -3710,7 +3755,12 @@
      "name_notes": [],
      "rank_z": 4.44,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.1)"
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 2.405,
+     "heard": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.405
     },
     {
      "file": "audio/vo/takes/N24a_t3.wav",
@@ -3736,9 +3786,18 @@
      "name_notes": [],
      "rank_z": 5.17,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.3)"
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": 2.748,
+     "heard": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.748
     }
-   ]
+   ],
+   "pick": 3,
+   "scored_pick": 3,
+   "retake": false,
+   "why": "best score"
   },
   "N24b": {
    "row": 24,
@@ -3769,7 +3828,12 @@
      "name_notes": [],
      "rank_z": 4.01,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.8)"
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.069,
+     "heard": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.069
     },
     {
      "file": "audio/vo/takes/N24b_t2.wav",
@@ -3796,7 +3860,12 @@
      "name_notes": [],
      "rank_z": 4.32,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.7)"
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -1.414,
+     "heard": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.414
     },
     {
      "file": "audio/vo/takes/N24b_t3.wav",
@@ -3823,9 +3892,18 @@
      "name_notes": [],
      "rank_z": 4.59,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.9)"
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -0.864,
+     "heard": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.864
     }
-   ]
+   ],
+   "pick": 1,
+   "scored_pick": 1,
+   "retake": false,
+   "why": "best score"
   },
   "N25": {
    "row": 25,
@@ -3860,7 +3938,12 @@
      "name_notes": [],
      "rank_z": 5.59,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.7)"
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": -0.271,
+     "heard": "Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.271
     },
     {
      "file": "audio/vo/takes/N25_t2.wav",
@@ -3887,7 +3970,12 @@
      "name_notes": [],
      "rank_z": 5.21,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.6)"
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": 3.342,
+     "heard": "Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.342
     },
     {
      "file": "audio/vo/takes/N25_t3.wav",
@@ -3916,9 +4004,18 @@
      "name_notes": [],
      "rank_z": 4.75,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.8)"
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 0.307,
+     "heard": "Then, one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief, too.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.307
     }
-   ]
+   ],
+   "pick": 2,
+   "scored_pick": 2,
+   "retake": false,
+   "why": "best score"
   },
   "N28a": {
    "row": 28,
@@ -3958,7 +4055,12 @@
      "phones": "f ɔːɹ ɹ ɐ s t ʌ d i p ʌ b l ɪ ʃ t ɪ n t w ɛ n i f oːɹ t iː n æ l ɪ s ə n w ʊ d b ɹ ʊ k s æ s k t p iː p əl t ə s ɪ ŋ ɪ n f ɹ ʌ n t ʌ v ɐ s t ɹ eɪ n dʒ ɚ",
      "rank_z": 4.39,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.7)"
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -0.798,
+     "heard": "For a study published in 2014, Alison Wood Brooks asked people to sing in front of a stranger.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.798
     },
     {
      "file": "audio/vo/takes/N28a_t2.wav",
@@ -3990,7 +4092,15 @@
      "phones": "f ɔːɹ ɹ ɐ s t ʌ d i p ʌ b l ɪ ʃ t ɪ n t w ɛ n i f oːɹ t iː n æ l ɪ s ə n w ʊ d b ɹ ʊ k s æ s k t p iː p əl t ə s ɪ ŋ ɪ n f ɹ ʌ n t ʌ v ɐ s t ɹ eɪ n dʒ ɚ",
      "rank_z": 3.97,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.1)"
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 2.207,
+     "heard": "For a study published in 2014, Allison Woodbrooks asked people to sing in front of a stranger.",
+     "word_errors": 2,
+     "ops": [
+      "-wood",
+      "brooks->woodbrooks"
+     ],
+     "pick_score": -17.793
     },
     {
      "file": "audio/vo/takes/N28a_t3.wav",
@@ -4024,9 +4134,18 @@
      "phones": "f ɔːɹ ɹ ɐ s t ʌ d i p ʌ b l ɪ ʃ t ɪ n t w ɛ n i f oːɹ t iː n æ l ɪ s ə n w ʊ d b ɹ ʊ k s æ s t p iː p əl t ə s ɪ ŋ ɪ n f ɹ ʌ n t ʌ v ɐ s t ɹ eɪ n dʒ ɚ",
      "rank_z": 5.0,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.9)"
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -2.191,
+     "heard": "For a study published in 2014, Alison Wood Brooks asked people to sing in front of a stranger.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.191
     }
-   ]
+   ],
+   "pick": 1,
+   "scored_pick": 1,
+   "retake": true,
+   "why": "pitch high 104.5 Hz"
   },
   "N28b": {
    "row": 28,
@@ -4060,7 +4179,12 @@
      "name_notes": [],
      "rank_z": 5.83,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.8)"
+     "rank_like": "a voice-over narration (z +5.8)",
+     "pre_score": 4.19,
+     "heard": "Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.19
     },
     {
      "file": "audio/vo/takes/N28b_t2.wav",
@@ -4088,7 +4212,12 @@
      "name_notes": [],
      "rank_z": 4.95,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.2)"
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": 3.1,
+     "heard": "Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.1
     },
     {
      "file": "audio/vo/takes/N28b_t3.wav",
@@ -4116,9 +4245,18 @@
      "name_notes": [],
      "rank_z": 4.54,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.3)"
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": 2.95,
+     "heard": "Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.95
     }
-   ]
+   ],
+   "pick": 1,
+   "scored_pick": 1,
+   "retake": false,
+   "why": "best score"
   },
   "N28c": {
    "row": 28,
@@ -4151,7 +4289,12 @@
      "name_notes": [],
      "rank_z": 4.28,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.1)"
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -3.137,
+     "heard": "Did they feel less anxious?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.137
     },
     {
      "file": "audio/vo/takes/N28c_t2.wav",
@@ -4178,7 +4321,12 @@
      "name_notes": [],
      "rank_z": 3.67,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.4)"
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -4.539,
+     "heard": "Did they feel less anxious?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.539
     },
     {
      "file": "audio/vo/takes/N28c_t3.wav",
@@ -4205,9 +4353,20 @@
      "name_notes": [],
      "rank_z": 3.91,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.2)"
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -1.658,
+     "heard": "Do they feel less anxious?",
+     "word_errors": 1,
+     "ops": [
+      "did->do"
+     ],
+     "pick_score": -11.658
     }
-   ]
+   ],
+   "pick": 1,
+   "scored_pick": 1,
+   "retake": true,
+   "why": "pitch high 113.3 Hz"
   },
   "N29": {
    "row": 29,
@@ -4240,7 +4399,12 @@
      "name_notes": [],
      "rank_z": 5.45,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 3.662,
+     "heard": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well, a slightly awkward finding for a machine-selling relief.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.662
     },
     {
      "file": "audio/vo/takes/N29_t2.wav",
@@ -4267,7 +4431,12 @@
      "name_notes": [],
      "rank_z": 5.27,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.7)"
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": 3.6,
+     "heard": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine selling relief.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.6
     },
     {
      "file": "audio/vo/takes/N29_t3.wav",
@@ -4294,9 +4463,18 @@
      "name_notes": [],
      "rank_z": 6.05,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.1)"
+     "rank_like": "a voice-over narration (z +6.1)",
+     "pre_score": 4.356,
+     "heard": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine-selling relief.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.356
     }
-   ]
+   ],
+   "pick": 3,
+   "scored_pick": 3,
+   "retake": false,
+   "why": "best score"
   },
   "N30": {
    "row": 30,
@@ -4330,7 +4508,12 @@
      "name_notes": [],
      "rank_z": 3.98,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.0)"
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -1.759,
+     "heard": "think of the message you've written 10 times and never sent. What gets easier when you close it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.759
     },
     {
      "file": "audio/vo/takes/N30_t2.wav",
@@ -4356,7 +4539,12 @@
      "name_notes": [],
      "rank_z": 3.65,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.7)"
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 1.822,
+     "heard": "Think of the message you've written 10 times and never sent. What gets easier when you close it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.822
     },
     {
      "file": "audio/vo/takes/N30_t3.wav",
@@ -4382,9 +4570,18 @@
      "name_notes": [],
      "rank_z": 4.28,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 2.44,
+     "heard": "Think of the message you've written 10 times and never sent. What gets easier when you close it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.44
     }
-   ]
+   ],
+   "pick": 3,
+   "scored_pick": 3,
+   "retake": false,
+   "why": "best score"
   },
   "N31": {
    "row": 31,
@@ -4415,7 +4612,12 @@
      "name_notes": [],
      "rank_z": 4.22,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.0)"
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -0.15,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.15
     },
     {
      "file": "audio/vo/takes/N31_t2.wav",
@@ -4440,7 +4642,12 @@
      "name_notes": [],
      "rank_z": 3.87,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.7)"
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -0.483,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.483
     },
     {
      "file": "audio/vo/takes/N31_t3.wav",
@@ -4467,9 +4674,18 @@
      "name_notes": [],
      "rank_z": 3.39,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.1)"
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -4.681,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.681
     }
-   ]
+   ],
+   "pick": 1,
+   "scored_pick": 1,
+   "retake": false,
+   "why": "best score"
   },
   "N32a": {
    "row": 32,
@@ -4503,7 +4719,12 @@
      "name_notes": [],
      "rank_z": 6.07,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.2)"
+     "rank_like": "a voice-over narration (z +6.2)",
+     "pre_score": 0.222,
+     "heard": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.222
     },
     {
      "file": "audio/vo/takes/N32a_t2.wav",
@@ -4529,7 +4750,12 @@
      "name_notes": [],
      "rank_z": 5.67,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.0)"
+     "rank_like": "a voice-over narration (z +6.0)",
+     "pre_score": 4.206,
+     "heard": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.206
     },
     {
      "file": "audio/vo/takes/N32a_t3.wav",
@@ -4555,9 +4781,18 @@
      "name_notes": [],
      "rank_z": 5.62,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.0)"
+     "rank_like": "a voice-over narration (z +6.0)",
+     "pre_score": 3.556,
+     "heard": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.556
     }
-   ]
+   ],
+   "pick": 2,
+   "scored_pick": 2,
+   "retake": false,
+   "why": "best score"
   },
   "N32b": {
    "row": 32,
@@ -4588,7 +4823,12 @@
      "name_notes": [],
      "rank_z": 3.67,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +3.9)"
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 0.416,
+     "heard": "That was the play button.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.416
     },
     {
      "file": "audio/vo/takes/N32b_t2.wav",
@@ -4615,7 +4855,12 @@
      "name_notes": [],
      "rank_z": 3.82,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.3)"
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -3.468,
+     "heard": "That was the play button.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.468
     },
     {
      "file": "audio/vo/takes/N32b_t3.wav",
@@ -4640,9 +4885,20 @@
      "name_notes": [],
      "rank_z": 3.81,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +3.7)"
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": 0.065,
+     "heard": "And that was the play button.",
+     "word_errors": 1,
+     "ops": [
+      "+and"
+     ],
+     "pick_score": -9.935
     }
-   ]
+   ],
+   "pick": 1,
+   "scored_pick": 1,
+   "retake": false,
+   "why": "best score"
   },
   "N32c": {
    "row": 32,
@@ -4675,7 +4931,12 @@
      "name_notes": [],
      "rank_z": 3.82,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.3)"
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -1.752,
+     "heard": "Occasionally it was also the repeat button.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.752
     },
     {
      "file": "audio/vo/takes/N32c_t2.wav",
@@ -4702,7 +4963,12 @@
      "name_notes": [],
      "rank_z": 4.64,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.8)"
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -1.005,
+     "heard": "Occasionally, it was also the repeat button.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.005
     },
     {
      "file": "audio/vo/takes/N32c_t3.wav",
@@ -4727,9 +4993,18 @@
      "name_notes": [],
      "rank_z": 4.35,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +3.9)"
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 1.128,
+     "heard": "Occasionally it was also the repeat button.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.128
     }
-   ]
+   ],
+   "pick": 3,
+   "scored_pick": 3,
+   "retake": false,
+   "why": "best score"
   },
   "N33": {
    "row": 33,
@@ -4763,7 +5038,12 @@
      "name_notes": [],
      "rank_z": 4.48,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.1)"
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 1.871,
+     "heard": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.871
     },
     {
      "file": "audio/vo/takes/N33_t2.wav",
@@ -4793,7 +5073,12 @@
      "name_notes": [],
      "rank_z": 4.63,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.1)"
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -1.315,
+     "heard": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.315
     },
     {
      "file": "audio/vo/takes/N33_t3.wav",
@@ -4821,9 +5106,18 @@
      "name_notes": [],
      "rank_z": 3.87,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.8)"
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 1.591,
+     "heard": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.591
     }
-   ]
+   ],
+   "pick": 1,
+   "scored_pick": 1,
+   "retake": false,
+   "why": "best score"
   },
   "N34": {
    "row": 34,
@@ -4857,7 +5151,12 @@
      "name_notes": [],
      "rank_z": 4.58,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.6)"
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -1.883,
+     "heard": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.883
     },
     {
      "file": "audio/vo/takes/N34_t2.wav",
@@ -4885,7 +5184,12 @@
      "name_notes": [],
      "rank_z": 3.94,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.5)"
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -1.731,
+     "heard": "Of course it is. All those years. By the time Nora got to the next line, her little sister was asleep.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.731
     },
     {
      "file": "audio/vo/takes/N34_t3.wav",
@@ -4913,9 +5217,18 @@
      "name_notes": [],
      "rank_z": 6.09,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.0)"
+     "rank_like": "a voice-over narration (z +6.0)",
+     "pre_score": -0.197,
+     "heard": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.197
     }
-   ]
+   ],
+   "pick": 3,
+   "scored_pick": 3,
+   "retake": true,
+   "why": "pitch high 108.8 Hz"
   },
   "N35": {
    "row": 35,
@@ -4950,7 +5263,15 @@
      "name_notes": [],
      "rank_z": 5.39,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.3)"
+     "rank_like": "a voice-over narration (z +5.3)",
+     "pre_score": 0.02,
+     "heard": "Nora has been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister?",
+     "word_errors": 2,
+     "ops": [
+      "+nora",
+      "nora's->has"
+     ],
+     "pick_score": -19.98
     },
     {
      "file": "audio/vo/takes/N35_t2.wav",
@@ -4977,7 +5298,12 @@
      "name_notes": [],
      "rank_z": 5.99,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 4.057,
+     "heard": "Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.057
     },
     {
      "file": "audio/vo/takes/N35_t3.wav",
@@ -5004,9 +5330,18 @@
      "name_notes": [],
      "rank_z": 5.38,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.7)"
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": 3.211,
+     "heard": "Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.211
     }
-   ]
+   ],
+   "pick": 2,
+   "scored_pick": 2,
+   "retake": false,
+   "why": "best score"
   },
   "N36": {
    "row": 36,
@@ -5039,7 +5374,14 @@
      "name_notes": [],
      "rank_z": 5.56,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.6)"
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": 3.929,
+     "heard": "At 12, Nora had no say in who left. 16 years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
+     "word_errors": 1,
+     "ops": [
+      "laughed->left"
+     ],
+     "pick_score": -6.071
     },
     {
      "file": "audio/vo/takes/N36_t2.wav",
@@ -5066,7 +5408,12 @@
      "name_notes": [],
      "rank_z": 4.74,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.1)"
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 3.555,
+     "heard": "At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.555
     },
     {
      "file": "audio/vo/takes/N36_t3.wav",
@@ -5093,9 +5440,18 @@
      "name_notes": [],
      "rank_z": 4.39,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.8)"
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": 2.781,
+     "heard": "At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.781
     }
-   ]
+   ],
+   "pick": 2,
+   "scored_pick": 2,
+   "retake": false,
+   "why": "best score"
   }
  },
  "ep01_voice": {
