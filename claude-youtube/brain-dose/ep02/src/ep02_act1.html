@@ -101,7 +101,7 @@ T.cutBed2 = cutOn(w0('N02a', 'recording'));                   // the bedroom, me
 const H2 = hold('N02a');
 T.lit2 = EP.ev(H2.t0 + 0.25);
 T.me2 = T.lit2 + SONG.at[5];                                  // the same laugh
-T.cutWide2 = cutOn(w0('N02b', 'The'));                        // "The room is empty.": the master
+T.cutWide2 = cutOn(say('N02b', 'The room is empty').t0);                        // "The room is empty.": the master
 T.take = EP.ev(w1('N02b', 'empty'));                          // she takes the phone off its stand (the recording stops)
 // row 3: the bin, the desk
 T.cut3 = cutOn(LINEt0('N03'));
@@ -177,7 +177,7 @@ const LIGHT_R = 130;                                          // the record ligh
 const CAM1 = {
   btn: { x: 960 - BTN.x * (LIGHT_R / BTN.r), y: 540 - BTN.y * (LIGHT_R / BTN.r), scale: LIGHT_R / BTN.r },
   land: fr0(1180, 600, 1.35),                                 // Nora at the front, the class at their desks
-  sing: fr0(1250, 610, 1.5),                                  // a creep in while she sings
+  sing: fr0(1330, 600, 2.0),                                  // a push in while she sings (her mouth must read)
 };
 const n12Perf = EP.perform([
   EP.HOLD(T.cut1B, 'e2_n12_stand', 0),                         // held still while the camera pulls off the button
@@ -322,8 +322,9 @@ const n28Row5 = EP.perform([
   EP.PLAY(T.playPress - 2 / 24 + EP.poseLen('e2_n28_chair_tap') / FPS, 'e2_n28_chair_phone'),
 ]);
 const headAt = t => { const tq = fl12(t); if (tq < T.playPress) return 0; if (tq < T.carry) return 0.5 * (tq - T.playPress) / (T.carry - T.playPress); return Math.min(1, 0.5 + 0.5 * (tq - T.carry) / (T.carryEnd - T.carry)); };
+const CAM5 = { a: camOf('bedroom', 'behind'), b: fr0(860, 560, 2.3) };   // a push in on her as she listens
 function shot5B(t, g) {
-  const cam = camOf('bedroom', 'behind'), tq = fl12(t);
+  const tq = fl12(t), cam = camLerp(t, T.carry - 0.5, T.carryMe + 0.6, CAM5.a, CAM5.b, smooth);
   const bus = tq >= T.bus0 ? (D12(t) - D12(T.bus0)) / T.busN : null;
   const R = bedroom(g, cam, t, { phone: false, bus: bus != null && bus < 1 ? bus : null });
   const o = n28Row5(tq), playing = tq >= T.playPress && tq < T.carryEnd;
@@ -433,6 +434,7 @@ function buildCues() {
   // row 5
   S.cue('rec.play', T.playPress, 'foley', 'she presses play on the recorder: a soft tap', { x: 760, anchor: '"plays back"' });
   S.cue('playback.carry', T.carry, 'song', 'the playback: "car-ry me" from the phone speaker (audio/sung/picks/nora28_attempt1_carry_me, 1.78 s); fan and bus in it; NO laugh', { x: 760, pick: 'nora28_attempt1_carry_me', until: EP.r3(T.carryEnd), anchor: 'hold after N05 + .3 s' });
+  S.cue('cam.push5', T.carry - 0.5, 'camera', 'a push in on her as she listens to the playback', { x: 860, until: EP.r3(T.carryMe + 0.6), anchor: 'the playback' });
   S.cue('bus.pass', T.bus0, 'foley', 'a bus passes outside: its light crosses the blind left to right', { x: 450, until: EP.r3(T.bus0 + T.busN / 12), anchor: 'the playback' });
   S.cue('nolaugh', T.carryMe, 'sync', 'where the laugh was: nothing. Her eyes go to the room behind her', { x: 760, anchor: '"me" in the playback' });
   S.cue('breath', T.breath, 'foley', 'she breathes out, then in (small, close)', { x: 760, anchor: 'end of the playback' });

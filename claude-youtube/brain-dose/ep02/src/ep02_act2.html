@@ -75,7 +75,7 @@ T.cut2C = q12(w0('N08', 'very'));                     // CUT: the desk close on 
 // row 9: Study A on cream (K.studyA's cues, rebased on the narration)
 T.cut2D = EP.cutAfter('N08');
 const SA = {
-  source: T.cut2D + 2 / 12,
+  source: T.cut2D,
   year: w0('N09a', 'two'),                            // the year lands on "two" (thousand)
   names: [w0('N09a', 'Hackmann'), w0('N09a', 'Clark'), w0('N09a', 'McManus')],
   journal: w0('N09a', 'interviewed'),
@@ -173,7 +173,7 @@ function bookOn(g, x, y, s, o) {
 
 // ------------------------------------------------------------------ 2A: the tape back to the desk, FREUD stands up
 const CAM_2A = [key(A.t0, CAMB.behind), key(T.follow, { px: 684, py: 650, z: 1.56 }, 'linear'), key(T.followEnd, { px: 432, py: 760, z: 2.6 }, 'smooth')];
-const REEL = { x: 735, y: 890, r: 40 };               // set px: the reel stands on the floor behind her chair
+const REEL = { x: 724, y: 890, r: 40 };               // set px: the reel stands on the floor behind her chair
 function shot2A(t, g) {
   const cam = EP.camAt(t, CAM_2A), k = cam.scale;
   const R = bedroom(g, cam, t, { desks: true, phone: false }), a = R.anchors;
@@ -181,7 +181,7 @@ function shot2A(t, g) {
   R.front();
   // the tape: off the bottom of the reel's winding, down to the floor and back along it to the boy's desk
   const u = span(t, T.tape0, T.tape1, easeOut), wound = lerp(REEL.r * 0.88, REEL.r * 0.36, u);
-  const path = [[REEL.x, REEL.y + wound], [712, 942], [640, 951], [540, 947], [452, 942]].map(([x, y]) => at(cam, x, y));
+  const path = [[REEL.x, REEL.y + wound], [702, 942], [630, 951], [530, 947], [450, 943], [404, 940]].map(([x, y]) => at(cam, x, y));
   K.tape(g, { path, u, w: 9 * k, r: REEL.r * k, spool: at(cam, REEL.x, REEL.y), lw: LWz(k) });
   // the book: on the boy's desk (slot 0), standing up on "Freud"
   const d = a.deskSlots[0], bs = 0.231 * k;
@@ -263,7 +263,7 @@ const GEAR = { x: 960, y: 610, r: 380 };
 function shot2I(t, g) {
   field(g, TOK.forest);
   const u = ramp(t, T.cut2I + 2 / 12, 14, smooth), z = lerp(3.3, 1, u);
-  const F = { x: GEAR.x, y: GEAR.y - GEAR.r }, P = { x: lerp(960, F.x, u), y: lerp(560, F.y, u) };   // the top tooth's tip, centred, then the whole gear
+  const F = { x: GEAR.x, y: GEAR.y - GEAR.r }, P = { x: lerp(960, F.x, u), y: lerp(330, F.y, u) };   // the top tooth's tip high in the frame, the gear filling it below; then the whole gear
   g.save(); g.translate(P.x, P.y); g.scale(z, z); g.translate(-F.x, -F.y);
   K.gear(g, GEAR.x, GEAR.y, GEAR.r, { teeth: 12, step: dk(t, T.cut2I) * 0.2, lw: LWz(z) * 1.25 / z });
   g.restore();
@@ -341,11 +341,11 @@ function buildCues() {
   }
   // 2A
   S.cue('tape.unwind', T.tape0, 'foley', 'the reel behind her chair starts to unwind: tape across the floor (runs to tape.stop)', { x: 1010, anchor: 'cut + 2 drawings' });
-  S.cue('tape.stop', T.tape1, 'foley', 'the tape reaches the boy\'s desk and stops', { x: 590, anchor: 'N08 "barely"' });
+  S.cue('tape.stop', T.tape1, 'foley', 'the tape reaches the boy\'s desk and stops', { x: 540, anchor: 'N08 "barely"' });
   S.cue('book.stand', T.book + 3 / 12, 'sync', 'SIGMUND FREUD stands upright on the boy\'s desk (a book set down)', { x: 560, anchor: 'N08 "Freud"' });
   S.cue('cam.follow', T.follow, 'camera', 'the camera follows the tape in to the desk (to z 2.6 by "bedroom")', { x: 600, anchor: 'N08 "Follow"' });
   // 2D
-  S.cue('studyA.card', SA.source, 'sync', 'source card A wipes in', { x: 400, anchor: 'cut + 2 drawings' });
+  S.cue('studyA.card', SA.source, 'sync', 'source card A wipes in', { x: 400, anchor: 'on the cut' });
   S.cue('studyA.year', SA.year, 'sync', 'the year lands on the card', { x: 520, anchor: 'N09a "two"' });
   SA.names.forEach((v, i) => S.cue('studyA.name' + (i + 1), v, 'sync', ['Hackmann', 'Clark', 'McManus'][i] + ' lands on the card', { x: 300 + 140 * i, anchor: 'N09a surname' }));
   S.cue('studyA.people', SA.people, 'sync', 'the 22 outlines arrive one at a time, one every 2 drawings (22 soft ticks, 1/6 s apart)', { x: 960, anchor: 'N09a "twenty-two"' });
