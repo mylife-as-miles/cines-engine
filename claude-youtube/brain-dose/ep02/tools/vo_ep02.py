@@ -1280,12 +1280,63 @@ def fix_words(words, recs):
             rec['word_fix'][f"{i} {v[0]}"] = [w['t0'], w['t1']] + (['not spoken'] if len(v) > 3 and v[3] is False else [])
 
 
-CLICKS = {}
+# ---------------------------------------------------------------- v3: mouth clicks in pauses (checkers' F6)
+CLICK_DB = 20.0          # a 1 ms frame whose sample peak is this far over the median of the 61 ms around it, broadband or above 2 kHz
+CLICK_ABS = -50.0        # ... and at least this loud (dBFS, either band): 47 dB under the track's peak, quieter is left alone
+CLICK_MAX = 0.015        # a click is short: runs of such frames (gaps up to 3 ms joined) no longer than this
+CLICK_PAD = 0.002        # the softened stretch reaches this far either side of the run
+CLICK_CUT_DB = 12.0      # attenuation
+CLICK_FADE = 0.005       # raised-cosine ramps into and out of it, outside the stretch
+CLICK_SPARE = 0.030      # the stretch and its ramps must lie wholly inside a pause: from the last word's off + this to the next word's on - this
 
 
 def soften_clicks(y, words, recs):
-    """placeholder"""
-    return {'done': [], 'refused': []}
+    """F6: find short transients in the pauses of vo.wav (between one word's off and the next word's on, holds, head and
+    tail included) and soften each by CLICK_CUT_DB where it lies wholly inside the pause with CLICK_SPARE to spare; in
+    place. Returns {'method', 'done': [...], 'refused': [...]} with each click's times, level, where it is and why."""
+    from scipy.signal import butter, sosfiltfilt
+    from scipy.ndimage import median_filter
+    ms = SR // 1000; n = len(y) // ms
+    hp = sosfiltfilt(butter(4, 2000, 'highpass', fs=SR, output='sos'), y)
+    lv = lambda x: 20 * np.log10(np.abs(x[:n * ms]).reshape(n, ms).max(1) + 1e-9)   # noqa: E731
+    F, Hh = lv(y), lv(hp)
+    hit = ((F > median_filter(F, 61, mode='nearest') + CLICK_DB) | (Hh > median_filter(Hh, 61, mode='nearest') + CLICK_DB)) \
+        & (np.maximum(F, Hh) >= CLICK_ABS)
+    spoken = [w for w in words if w.get('spoken') is not False]
+    line_of = lambda t: next((r['id'] for r in recs if r['file_t0'] - 0.3 <= t <= r['file_t1'] + 0.3), None)   # noqa: E731
+    done, refused = [], []
+    prev_off, prev_w = 0.0, None
+    for w in spoken + [None]:
+        a, b = prev_off, (w['on'] if w else len(y) / SR)
+        if b - a > 2 * CLICK_SPARE:
+            k = np.where(hit[int(np.ceil(a * 1000)):int(b * 1000)])[0] + int(np.ceil(a * 1000)); runs = []
+            for i in k:
+                if runs and i - runs[-1][1] <= 3: runs[-1][1] = i
+                else: runs.append([i, i])
+            for r0, r1 in runs:
+                c0, c1 = r0 / 1000 - CLICK_PAD, (r1 + 1) / 1000 + CLICK_PAD
+                e = {'t0': round(c0, 3), 't1': round(c1, 3), 'peak_dbfs': round(float(max(F[r0:r1 + 1].max(), Hh[r0:r1 + 1].max())), 1),
+                     'over_median_db': round(float(max((F - median_filter(F, 61, mode='nearest'))[r0:r1 + 1].max(),
+                                                       (Hh - median_filter(Hh, 61, mode='nearest'))[r0:r1 + 1].max())), 1),
+                     'line': line_of(c0) or 'hold', 'after': prev_w['w'] if prev_w else None, 'before': w['w'] if w else None,
+                     'spare_ms': [round((c0 - CLICK_FADE - a) * 1000), round((b - c1 - CLICK_FADE) * 1000)]}
+                if c1 - c0 - 2 * CLICK_PAD > CLICK_MAX:
+                    e['why'] = f'longer than {CLICK_MAX * 1000:.0f} ms: not a click'; refused.append(e); continue
+                if min(e['spare_ms']) < CLICK_SPARE * 1000:
+                    e['why'] = (f"{e['spare_ms'][0]} ms after the off of '{e['after']}'" if e['spare_ms'][0] < CLICK_SPARE * 1000
+                                else f"{e['spare_ms'][1]} ms before the on of '{e['before']}'") + f" (under {CLICK_SPARE * 1000:.0f} ms to spare)"
+                    refused.append(e); continue
+                i0, i1, f = int(round(c0 * SR)), int(round(c1 * SR)), int(round(CLICK_FADE * SR))
+                g = 10 ** (-CLICK_CUT_DB / 20); ramp = g + (1 - g) * 0.5 * (1 + np.cos(np.linspace(0, np.pi, f)))
+                y[i0 - f:i0] *= ramp; y[i0:i1] *= g; y[i1:i1 + f] *= ramp[::-1]
+                done.append(e)
+        if w: prev_off, prev_w = max(prev_off, w['off']), w
+    method = (f"1 ms sample peaks of vo.wav, broadband and above 2 kHz (4th-order Butterworth, both ways); a click is a run "
+              f"(gaps up to 3 ms joined) of frames {CLICK_DB:.0f} dB over the median of the 61 ms around them in either band and at least "
+              f"{CLICK_ABS:.0f} dBFS, no longer than {CLICK_MAX * 1000:.0f} ms, inside a pause (a word's off to the next word's on, holds, head and "
+              f"tail); softened {CLICK_CUT_DB:.0f} dB over the run +- {CLICK_PAD * 1000:.0f} ms with {CLICK_FADE * 1000:.0f} ms raised-cosine ramps outside it, "
+              f"only where all of that lies {CLICK_SPARE * 1000:.0f} ms or more from both words; times in track seconds")
+    return {'method': method, 'done': done, 'refused': refused}
 
 
 def wpm_of(ws):
