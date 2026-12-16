@@ -160,7 +160,7 @@ const CAM_5D = [{ t: T.cutBed, ...BED.nora }, { t: T.cutMsg, px: 1030, py: 620, 
 const CAM_5E = [{ t: T.cutMsg, px: 1150, py: 552, z: 9 }, { t: T.cutBaby, px: 1150, py: 548, z: 9.6, ease: 'linear' }];
 const PILLOW = { px: 1446, py: 588, z: 8.6 };
 const CAM_5K = [{ t: T.cutMedium, ...BED.bed }];
-const CAM_5L = [{ t: T.cutHand, px: 1450, py: 572, z: 3.3 }, { t: T.cutWide, px: 1440, py: 575, z: 3.5, ease: 'linear' }];
+const CAM_5L = [{ t: T.cutHand, px: 1445, py: 538, z: 2.9 }, { t: T.cutWide, px: 1440, py: 542, z: 3.1, ease: 'linear' }];
 const TAKE0 = BED.bed, TAKE1 = { px: 1500, py: 540, z: 2.3 };
 const CAM_5O = [{ t: T.cutTake, ...TAKE0 }, { t: T.cutSend, ...TAKE1, ease: 'smooth' }];
 const CAM_5R = [{ t: T.cutTicket, px: 1396, py: 548, z: 7.2 }, { t: T.cutMark, px: 1392, py: 545, z: 7.8, ease: 'linear' }];
@@ -176,10 +176,10 @@ function noraBunkDrawing(t) {
   return 3;                                                       // one eye open
 }
 function bunk(g, t, cam) {
-  const R = K.bunkRoom(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: lwOf(cam.scale), t: fl12(t) }), a = R.anchors;
-  C.noraBunk(g, { x: a.top.head.x, y: a.top.head.y, scale: a.top.s, drawing: noraBunkDrawing(t) });
-  const kn = knockA(t) != null ? knockA(t) : knockB(t);
-  const eo = kn != null ? { room: a, pose: 'knock', knock: kn, knockGap: GAP } : { room: a, pose: 'rest', t: fl12(t) };
+  const tq = fl12(t), R = K.bunkRoom(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: lwOf(cam.scale), t: tq }), a = R.anchors;
+  C.noraBunk(g, { x: a.top.head.x, y: a.top.head.y, scale: a.top.s, drawing: noraBunkDrawing(tq) });
+  const kn = knockA(tq) != null ? knockA(tq) : knockB(tq);
+  const eo = kn != null ? { room: a, pose: 'knock', knock: kn, knockGap: GAP } : { room: a, pose: 'rest', t: tq };
   C.ellieBunk(g, eo);
   R.front();
   return R;
@@ -254,7 +254,7 @@ function machineAt(t, cam) {
 }
 function bedroom(g, t, cam, o) {
   o = o || {};
-  const where = phoneWhere(t), tq = fl12(t);
+  const tq = fl12(t), where = phoneWhere(tq);
   const R = K.bedroom(g, Object.assign({ x: cam.x, y: cam.y, scale: cam.scale, lw: lwOf(cam.scale), t: tq, phone: where, phoneOpts: msg(t) }, o.set));
   const m = K.machine(g, R.anchors.bedside.x, R.anchors.bedside.y, 1.15 * cam.scale, machineAt(t, cam));
   let n = null;
@@ -276,20 +276,20 @@ function phoneClose(g, t, cam, where, thumb) {
   let P = null;
   const phoneFn = (gg, p) => { P = K.phone(gg, p.x, p.y, p.s, Object.assign({}, msg(t), { rot: p.rot, lw: K.LW * 1.5 })); };
   const R = K.bedroom(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: lwOf(cam.scale), t: fl12(t), phone: where, phoneFn });
-  if (where === 'pillow') {   // the machine at the frame's edge is not in these frames; Nora is only her hand
-    if (thumb && P) {
-      const ph = R.anchors.pillowPhone;
-      C.noraHand(g, { layer: 'front', x: ph.x, y: ph.y, scale: ph.s, rot: ph.rot, hold: false, thumb: thumb(P), press: thumb.press, lw: K.LW * 1.4 });
-    }
-  }
+  if (where === 'pillow') K.machine(g, R.anchors.bedside.x, R.anchors.bedside.y, 1.15 * cam.scale, machineAt(t, cam));   // its ticket at the frame's top edge
+  // (on the stand close the machine would be a sliver of green at the frame's edge: cheated out of that one frame)
+  if (where === 'pillow' && thumb && P)   // Nora is only her hand here: the thumb over the phone that lies on the pillow
+    C.noraHand(g, { layer: 'front', x: P.centre.x, y: P.centre.y, scale: P.s, rot: P.rot, hold: false, thumb: thumb(P), press: thumb.press, lw: K.LW * 1.4 });
   R.front();
   return { R, P };
 }
 function shot5E(t, g) { phoneClose(g, t, EP.camAt(t, CAM_5E), 'stand'); }
+const OFF = { x: 230, y: 170 };   // where her thumb comes from and goes to (page px from its target): the lower right, her side
 function shot5J(t, g) {
-  const tq = fl12(t), th = P => P.recDot;
+  const tq = fl12(t), a = T.rec - 7 / 12, uIn = smooth(clamp((tq - a) / (4 / 12), 0, 1)), uOut = smooth(clamp((tq - T.rec - 3 / 12) / (4 / 12), 0, 1));
+  const th = P => ({ x: P.recDot.x + OFF.x * (1 - uIn + uOut), y: P.recDot.y + OFF.y * (1 - uIn + uOut), r: P.recDot.r });
   th.press = tq >= T.rec - 1 / 12 - 1e-6 && tq < T.rec + 3 / 12 - 1e-6 ? (tq < T.rec - 1e-6 ? 0.5 : 1) : 0;
-  phoneClose(g, t, EP.camAt(t, hold1(PILLOW)), 'pillow', tq < T.rec + 9 / 12 ? th : null);
+  phoneClose(g, t, EP.camAt(t, hold1(PILLOW)), 'pillow', tq >= a - 1e-6 && tq < T.rec + 7 / 12 - 1e-6 ? th : null);
 }
 function shot5P(t, g) {
   const tq = fl12(t);
@@ -297,7 +297,7 @@ function shot5P(t, g) {
   if (tq < T.cross - 1e-6) { th = P => P.recDot; press = tq >= T.stop - 1e-6 ? 1 : tq >= T.stop - 2 / 12 - 1e-6 ? 0.5 : 0; }
   else if (tq < T.sendPress - 1e-6) { const u = smooth(clamp((tq - T.cross) / (T.sendPress - 1 / 12 - T.cross), 0, 1)); th = P => ({ x: lerp(P.recDot.x, P.send.x, u), y: lerp(P.recDot.y, P.send.y, u) }); press = 0; }
   else if (tq < T.thumbOff - 1e-6) { th = P => P.send; press = 1; }
-  else { const u = clamp((tq - T.thumbOff) / (3 / 12), 0, 1); th = P => ({ x: P.send.x + u * 180, y: P.send.y + u * 120 }); press = 0; }
+  else { const u = smooth(clamp((tq - T.thumbOff) / (3 / 12), 0, 1)); th = P => ({ x: P.send.x + u * OFF.x, y: P.send.y + u * OFF.y }); press = 0; }
   th.press = press;
   phoneClose(g, t, EP.camAt(t, hold1(PILLOW)), 'pillow', th);
 }
@@ -337,15 +337,15 @@ const DRY = () => dryG || (dryG = (typeof OffscreenCanvas !== 'undefined' ? new 
 // ------------------------------------------------------------------ her face (5N)
 function shot5N(t, g) {
   const tq = fl12(t), u = clamp((tq - T.cutFace) / (T.cutTake - T.cutFace), 0, 1), z = lerp(7, 7.5, u);
-  const M = { x: 1630, y: 459 };                                   // her mouth in the master, seated by the pillow
-  const px = M.x - (FACE.mouthX - 960) / z, py = M.y - (FACE.mouthY - 540) / z, cam = EP.frameIn(px, py, z);
+  // the room behind her: the plain wall between the shelf and the bed, right of her (the shelf would cross her head)
+  const cam = EP.frameIn(1790 - 10 * u, 545, z);
   const R = K.bedroom(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: lwOf(cam.scale), t: tq, phone: 'pillow', phoneOpts: msg(t) });
-  const mouth = at(cam, M.x, M.y);
+  const mouth = { x: FACE.mouthX, y: FACE.mouthY };
   let sing = 'rest';
   if (tq >= T.breathIn - 1e-6 && tq < T.breathIn + 6 / 12) sing = 'breath';
   // Ellie's two taps count her in: her head gives the smallest nod on each
   const tp = tq >= T.countIn - 1e-6 ? C.twoTaps(tq - T.countIn, GAP) : null, nod = tp && tp.contact ? 5 : 0;
-  C.noraFace(g, { age: 28, x: mouth.x, y: mouth.y + nod, scale: 61 * z / 540, facing: -1, sing, eyes: 'down', t: tq });
+  C.noraFace(g, { age: 28, x: mouth.x, y: mouth.y + nod, scale: 61 * z / 540, facing: -1, sing, expr: 'calm', eyes: 'down', t: tq });
   R.front();
 }
 
