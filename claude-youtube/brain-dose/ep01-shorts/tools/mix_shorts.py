@@ -45,7 +45,7 @@ import mix_ep01_full as mf                    # noqa: E402  (also sets build_mix
 from mix_ep01 import bx, SR, lufs, loud_curve, load, ebur128, ramp, pan, peak_time, end_time, undb, db, attack, loop, reverb_ir, unmasked  # noqa: E402
 
 FPS = 24
-SHORTS = ('short01', 'short02', 'short03', 'short04')
+SHORTS = ('short01', 'short02', 'short03', 'short04', 'short05', 'short06')
 WHAT = {   # for the forced choice: what each story or hero sound should be heard as
     'unroll': 'a long strip of paper unrolling across a floor', 'key': 'a key turned in a stiff lock',
     'glass_lift': 'a glass case lifted off its base', 'case_down': 'a glass case set down with a small clink',
@@ -67,7 +67,11 @@ WHAT = {   # for the forced choice: what each story or hero sound should be hear
     'cup_rattle': 'a teacup rattling on its saucer', 'door_click': 'a door closing with a latch click',
     'visitor_step': 'a footstep on a wooden floor', 'visitor_step_2': 'a footstep on a wooden floor',
     'conv_click': 'a mechanical ratchet click', 'conv_stop': 'a machine winding down and stopping',
-    'sphere_set': 'a soft thump on a table', 'pluck_C4': 'a plucked string note'}
+    'sphere_set': 'a soft thump on a table', 'pluck_C4': 'a plucked string note',
+    # Shorts 05 and 06
+    'hook': 'a small brass clasp clicking', 'wood_clack': 'a flat wooden clack', 'fold': 'a sheet of paper folded',
+    'pencil_click': 'a mechanical pencil clicked', 'chime': 'a clock chiming once', 'tick_2': 'a small tick',
+    'card_2': 'a paper card flicked', 'card_3': 'a paper card flicked'}
 
 
 def plan_path(short):

@@ -532,7 +532,8 @@
   "peak_s": 0.133,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01: the guard flicks the three invitation cards"
+  "why_here": "short01: the guard flicks the three invitation cards",
+  "why_short05_06": "short05: the thirty frames settle like playing cards"
  },
  "card_2": {
   "file": "../ep01/audio/sfx/card_2.flac",
@@ -549,7 +550,8 @@
   "peak_s": 0.125,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01: the second card"
+  "why_here": "short01: the second card",
+  "why_short05_06": "short05: the same"
  },
  "card_3": {
   "file": "../ep01/audio/sfx/card_3.flac",
@@ -566,7 +568,8 @@
   "peak_s": 0.183,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01: the third card"
+  "why_here": "short01: the third card",
+  "why_short05_06": "short05: the same"
  },
  "pat": {
   "file": "../ep01/audio/sfx/pat.flac",
@@ -583,7 +586,8 @@
   "peak_s": 0.142,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01: a card lands, soft"
+  "why_here": "short01: a card lands, soft",
+  "why_short05_06": "short05: a frame lands, soft"
  },
  "pen": {
   "file": "../ep01/audio/sfx/pen.flac",
@@ -601,7 +605,8 @@
   "peak_s": 0.637,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01: Sam rings Tuesday; short03: a word circled"
+  "why_here": "short01: Sam rings Tuesday; short03: a word circled",
+  "why_short05_06": "short05: the dry brush rasp (cut at 0.7 s: rank.json 'brush_rasp', 98 %, z +5.5); short06: the pencil scratches"
  },
  "zip": {
   "file": "../ep01/audio/sfx/zip.flac",
@@ -724,7 +729,8 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short01: Sam walks out",
-  "why_short04": "short04: Sam steps off the belt"
+  "why_short04": "short04: Sam steps off the belt",
+  "why_short05_06": "short05: the guard rises on tiptoe beside HUMAN (soft shoe taps)"
  },
  "heel_1": {
   "file": "../ep01/audio/sfx/heel_1.flac",
@@ -831,7 +837,8 @@
   "bed": true,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short01 and short03: the room tone",
-  "why_short04": "short04: the tea room's soft tone, the cold open, Sam alone and the payoff"
+  "why_short04": "short04: the tea room's soft tone, the cold open, Sam alone and the payoff",
+  "why_short05_06": "short05: the gallery's tone, returning at 31.5 s; short06: the gallery"
  },
  "hush": {
   "file": "../ep01/audio/sfx/hush.flac",
@@ -849,7 +856,8 @@
   "peak_s": 11.588,
   "bed": true,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short01: the crown jewels' hall"
+  "why_here": "short01: the crown jewels' hall",
+  "why_short05_06": "short06: the endless gallery's hush in the pullback"
  },
  "teacup": {
   "file": "../ep01/audio/sfx/teacup.flac",
@@ -1059,7 +1067,8 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short03: a tiny tick",
-  "why_short04": "short04: the research canvas ticks (the password dots, source card [2], the three findings)"
+  "why_short04": "short04: the research canvas ticks (the password dots, source card [2], the three findings)",
+  "why_short05_06": "short05: the two offset clicks as the labels settle; short06: the restrained ticks"
  },
  "tick_2": {
   "file": "../ep01/audio/sfx/tick_2.flac",
@@ -1078,7 +1087,8 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short03: another tick",
-  "why_short04": "short04: the other canvas tick, so runs alternate"
+  "why_short04": "short04: the other canvas tick, so runs alternate",
+  "why_short05_06": "short05: the second click; short06: the second tick"
  },
  "flip": {
   "file": "../ep01/audio/sfx/flip.flac",
@@ -1095,7 +1105,8 @@
   "peak_s": 0.401,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short03: the board flips to GAZE AVERSION"
+  "why_here": "short03: the board flips to GAZE AVERSION",
+  "why_short05_06": "short06: the page turns (campus paper, calendars)"
  },
  "cork_squeak": {
   "file": "../ep01/audio/sfx/cork_squeak.flac",
@@ -1112,7 +1123,8 @@
   "peak_s": 0.284,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short03: Sam grabs his bubble (a soft squeak)"
+  "why_here": "short03: Sam grabs his bubble (a soft squeak)",
+  "why_short05_06": "short05: one tiny squeak of the magnifying glass"
  },
  "pluck_D5": {
   "file": "../ep01/audio/sfx/pluck_D5.flac",
@@ -1370,5 +1382,87 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short04: a small sphere pops up on participant A's desk as he gets angrier"
+ },
+ "wood_clack": {
+  "file": "audio/sfx/wood_clack.flac",
+  "variant": "wood_clack/gavel1",
+  "made_by": {
+   "sound": "gavel/strike",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a stack of wooden picture frames turned over together onto a table, one flat wooden clack",
+  "earshot": "99 %, z +3.2 against a gunshot, a door knock, a drum hit, hands clapping",
+  "why": "short05: all thirty frames turn over on 'All thirty': one flat wooden clack, half a second after the question (99 %, z +3.2; the worded clacks read as a gunshot)",
+  "dur_s": 0.591,
+  "peak_s": 0.365,
+  "bed": false
+ },
+ "pencil_click": {
+  "file": "audio/sfx/pencil_click.flac",
+  "variant": "pencil_click/ball1",
+  "made_by": {
+   "sound": "pen/ballpoint",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a mechanical pencil clicked once, a tiny plastic click",
+  "earshot": "100 %, z +4.7 against a light switch, a gunshot, a clock ticking, a door knock",
+  "why": "short06: Sam's mechanical pencil, at the open and again as the artist leans out (100 %, z +4.7)",
+  "dur_s": 0.267,
+  "peak_s": 0.04,
+  "bed": false
+ },
+ "chime": {
+  "file": "audio/sfx/chime.flac",
+  "variant": "chime/words1",
+  "made_by": {
+   "want": "a grandfather clock striking once, one heavy low bell chime ringing out",
+   "seed": 1,
+   "dur": 4.0
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a big old clock chiming once, one heavy low bell strike ringing out",
+  "earshot": "79 %, z +2.2 against a gong, a doorbell, a bicycle bell, a glass breaking",
+  "why": "short06: the giant clock's one heavy chime on 'nineteen', and the one distant chime at the end (79 %, z +2.2; 20 % a doorbell, as every bell did)",
+  "dur_s": 1.377,
+  "peak_s": 0.084,
+  "bed": false
+ },
+ "hook": {
+  "file": "../ep01/audio/sfx/hook.flac",
+  "variant": "hook/tick1",
+  "made_by": {
+   "sound": "tick/metal",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small brass hook clipped onto a metal ring, a light metal click",
+  "earshot": "99 %, z +3.5 against keys jingling, a coin dropped on a table, a door latch, a bell ringing",
+  "why": "a small metal click (99 %); the latches read as a door latch",
+  "dur_s": 0.442,
+  "peak_s": 0.006,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short05: the brass click as the guard flips HUMAN to AI (2.5 s), and the rope's clasp at the end"
+ },
+ "fold": {
+  "file": "../ep01/audio/sfx/fold.flac",
+  "variant": "fold/page1_low",
+  "made_by": {
+   "sound": "paper/page",
+   "seed": 1,
+   "size": 0.6,
+   "st": -4
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a big sheet of stiff card folding flat: a papery whoosh and a soft cardboard thump",
+  "earshot": "100 %, z +3.6 against a door slamming, a gust of wind, paper being torn, a drum hit",
+  "why": "a big sheet of card: a page turn slowed 4 semitones (100 %, z +3.6); the thumps read as a drum hit",
+  "dur_s": 0.685,
+  "peak_s": 0.326,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short05: BEAUTY, DEPTH and VALUE unfold, three light paper folds"
  }
 }

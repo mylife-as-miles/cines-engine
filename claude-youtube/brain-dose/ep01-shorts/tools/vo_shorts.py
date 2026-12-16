@@ -59,6 +59,23 @@ check.json. Name it (or one of its S4_ ids) and every command works on it alone;
 - the researchers' names: Whisper's spellings of the same sounds (Rae for Ray, and the like) are not misreads;
 - assemble levels Short 04's lines among themselves, as 01-03 were levelled together, so 01-03 never change;
 - `assemble ... --out DIR` and `speak/retake ... --dry` are dry runs: nothing is sent, nothing in the Shorts is written.
+
+Shorts 05 (Would You Still Love It If AI Made It?) and 06 (Why You Suddenly Feel Behind in Life), 2026-12-16, are two
+more batches made the way Short 04's was: name short05 (or an S5_ id) or short06 (or an S6_ id), one batch a command.
+
+    python3 tools/vo_shorts.py speak --go short05      # 12 lines x 3: 36 requests; retake cap 4 lines (12); budget 48
+    python3 tools/vo_shorts.py speak --go short06      # 11 lines x 3: 33 requests; retake cap 4 lines (12); budget 45
+    flock <whisper.lock> $EP tools/vo_shorts.py check short05     (and assemble short05; the same for short06)
+
+- one line per paragraph of the clean narration (script/Brain_Dose_Short_0N_Voiceover.txt), each inside one PDF row;
+- page 3's direction: the questions to one person, the dry lines (kind 'dry', held to the voice only) ordinary; the holds
+  before "All thirty." (0.50 s, S5_8) and "Six percent." (S6_6); 3 s after the last word (the PDF's last three seconds);
+- the years are written as words and said as written: Whisper's digits fold back ("2023" = "twenty twenty three"), and
+  the check reads wav2vec2's own spelling of the take (YEAR_WORDS), so "two thousand twenty-three" is flagged;
+- the names (Bellaiche bel-ESH, Ziva ZEE-vuh, Kunda KOON-duh) are said by the style note; Whisper's spellings of those
+  sounds are not misreads, and each take's wav2vec2 spelling is kept in check.json ('spelled') to hear the name by;
+- the double quotes are kept in the text (the captions show them): a sentence ends at a stop inside a closing quote;
+- Whisper's "A.I." reads as "AI", "should have" as "should've", "labeled" as "labelled" (these batches only).
 """
 import json, os, re, sys
 import numpy as np
@@ -78,7 +95,18 @@ vo.VO = VO
 vo.TAKES = os.path.join(VO, 'takes')
 vo.PICKS, vo.PICK_WHY = {}, {}
 SR = vo.SR
-norm_words = E.norm_words                     # Ep01's: plain letters, numbers said, em dash and hyphen split
+def norm_words(s):
+    """Ep01's (plain letters, numbers said, em dash and hyphen split); for Shorts 05-06 also "A.I." as AI and "'ve" as
+    "have", on both sides of the check, so either way Whisper writes them compares equal. Shorts 01-04: Ep01's, unchanged"""
+    if BATCH not in NEWER:
+        return E.norm_words(s)
+    s = re.sub(r'\bA\.\s?I\b\.?', 'AI', s)
+    out = []
+    for w in E.norm_words(s):
+        out += [w[:-3], 'have'] if w.endswith("'ve") else [w]
+    return out
+
+
 E.YEARS['2016'] = 'twenty sixteen'            # the word check: "2016" and "twenty sixteen" compare equal
 E.SPOKEN['2016'] = 'twenty sixteen'           # the alignment: aligned as the words it is said as, folded back into one
 E.YEARS['2008'] = 'two thousand eight'        # Short 04, the same two ways
@@ -90,6 +118,16 @@ vo.SOUNDALIKE.update({         # Short 04's researchers: Whisper's spellings of 
     'wilhelm': {'willhelm', 'wilhem', 'vilhelm'}, 'gross': {'gros', 'grosse', 'groce', 'grose'}})
 SHORTS = ('short01', 'short02', 'short03')
 S04 = ('short04',)
+S05, S06 = ('short05',), ('short06',)
+NEWER = (S05, S06)             # Shorts 05 and 06: Short 04's rules, and the few below (2026-12-16)
+E.YEARS['2023'] = 'twenty twenty three'      # Short 05: written as words; Whisper may write the digits
+E.YEARS['1997'] = 'nineteen ninety seven'    # Short 06, the same
+YEAR_WORDS = {'twenty twenty-three': r'TWENTY\s*TWENTY', 'nineteen ninety-seven': r'NINETEEN\s*NINET'}   # wav2vec2's spelling
+vo.SOUNDALIKE.update({         # Shorts 05-06: Whisper's spellings of the same sounds, not misreads
+    'bellaiche': {'bellesh', 'belesh', 'bellaish', 'belaish', 'bellech', 'belleche', 'beleche', 'belaiche', 'bellaishe',
+                  'bellesch', 'bellash', 'bilesh', 'billesh', 'balesh'},   # 'bilesh': S5_5 t1, which wav2vec2 spells BALLECHE
+    'ziva': {'zeeva', 'zivah', 'zeva', 'zieva'}, 'kunda': {'koonda', 'kundah', 'kounda', 'kunder'},
+    'labelled': {'labeled'}, 'years': {"year's"}})
 BATCH = SHORTS                 # the batch a command works on: Shorts 01-03 unless short04 or an S4_ id is named (__main__)
 OUT_DIR = None                 # assemble --out DIR: a dry run, written to DIR/shortNN/ instead of shortNN/audio/vo/
 
@@ -98,7 +136,8 @@ N_TAKES = 3                    # takes 1-3 of every line
 RETAKES = (4, 5, 6)            # the retake round
 RETAKE_LINES = 8               # at most this many lines (of 26) get a retake round: 24 requests
 RETAKE_CAP = {SHORTS: RETAKE_LINES,
-              S04: 5}          # Short 04: at most 5 of its 14 lines (about the same share as 8 of 26): 15 requests
+              S04: 5,          # Short 04: at most 5 of its 14 lines (about the same share as 8 of 26): 15 requests
+              S05: 4, S06: 4}  # Shorts 05 and 06: at most 4 lines each (the author's cap): 12 requests each          # Short 04: at most 5 of its 14 lines (about the same share as 8 of 26): 15 requests
 RELAXED, LOW = 'at a relaxed, measured pace', 'low and even'
 
 
@@ -119,11 +158,14 @@ REF_RATE = 2.78                   # Ep01's picks, the median voiced rate: the cl
 
 # ---------------------------------------------------------------- timing (seconds of vo.wav; speech end to next speech start)
 HEAD = 0.30          # before the first word: a Short starts on the voice
+HEADS = {'short05': 0.25}  # a Short's own head: Short 05's director (frame 0 already moves: Sam's finger tracing)
 TAIL = {'short01': 1.50,   # after "jewels.": Sam walks out, the hard cut to the guard by the crown jewels
         'short02': 1.50,   # after "problems.": the phone face-down, the book opening, the hard cut
         'short03': 1.20,   # after "thinking.": the bubble snaps into place (323), a tiny beat, the hard cut
-        'short04': 1.40}   # after "mood.": the sphere set down, the quiet cup clink, a beat, the hard cut that loops to
+        'short04': 1.40,   # after "mood.": the sphere set down, the quiet cup clink, a beat, the hard cut that loops to
                            # frame 0 (the Short 04 director's)
+        'short05': 3.00,   # after "admiring?": the PDF's last three seconds, the guard ropes off the plaque (39.0-42.0)
+        'short06': 3.00}   # after "deadline?": the PDF's last three seconds, the pullback and the one distant chime
 GAP = 0.40           # between two lines in one script row (Ep01: 0.60)
 ROW_GAP = 0.55       # between two script rows (Ep01: 1.10 between sections)
 SENT = (0.30, 0.45)  # a sentence break inside a take keeps the read's own pause, held inside this range (Ep01: 0.50-0.75)
@@ -136,6 +178,9 @@ HOLD = {             # after this line: (gap, why); the directors' holds go here
     'S4_6': (0.50, 'the door click on "gone", then the cut to the machine'),
     'S4_12': (1.20, "the PDF's brief active hold (01:08-01:16) after the observer question: Sam watches the incident from the "
                     "side, the belt winds down"),
+    # Shorts 05 and 06: page 3's holds
+    'S5_8': (0.50, 'page 3: "All thirty" gets half a second of space before it (the frames tilt, then turn over on it)'),
+    'S6_6': (0.70, 'page 3: "Six percent" stands alone, after the fourth-years question'),
 }
 MAX_HOLD = {'S3_2': 2.0}   # the script's ceilings on a hold
 PICKS = {'S4_7': 2}        # overrides of the scored pick, with the reasons
@@ -200,7 +245,7 @@ def cmd_plan():
     print(f"request body ({L[0]['id']}):", json.dumps(body(L[0]), ensure_ascii=False))
     if BATCH != SHORTS:
         print('the shared ledger:', len(ledger()), 'requests in all;', len(ledger(True)), 'of them for this batch, which is',
-              'refused past its own budget; the words count "2008" as the three it is said as')
+              'refused past its own budget' + ('; the words count "2008" as the three it is said as' if BATCH == S04 else ''))
         word_check_selftest()
 
 
@@ -211,10 +256,30 @@ HEARD_AS = {'S4_8': ['In 2008, researchers Rebecca Ray, Frank Wilhelm and James 
                      'in which participants recalled an experience that had recently made them angry.',
                      'In 2008 researchers Rebekah Wray, Frank Wilhelm and James Gros conducted two studies in which '
                      'participants recalled an experience that had recently made them angry']}
+HEARD_AS.update({
+    'S5_5': ['In 2023, Lucas Bellesh and his team showed people 30 paintings.',
+             'In twenty twenty-three, Lucas Bellaiche and his team showed people thirty paintings.',
+             'In 2023 Lucas Belaish and his team showed people thirty paintings'],
+    'S5_6': ['They picked the labels at random. You see human. I see A.I. Same painting.',
+             'They picked the labels at random. You see "human". I see "AI". Same painting.'],
+    'S5_7': ['On average, paintings labeled "human" scored higher for beauty, depth and value.'],
+    'S6_5': ['In 1997, Penelope Lockwood and Zeeva Koonda wrote a mock news story about an award-winning student.',
+             'In nineteen ninety-seven, Penelope Lockwood and Ziva Kunda wrote a mock news story about an award winning student.'],
+    'S6_6': ["Among first-years who read it, 82% expressed inspiration. Among fourth-years?",
+             "Among first year's who read it, eighty-two percent expressed inspiration. Among fourth years?"],
+    'S6_9': ['"I could do that" becomes "I should have done that by now."', 'I could do that becomes I should\'ve done that by now.'],
+    'S6_10': ['And the 19-year-old?']})
 MISHEARD_AS = {'S4_8': ['In 2008, researchers Rebecca Ray, Frank William and James Gross conducted two studies in which '
                         'participants recalled an experience that had recently made them angry.',
                         'In twenty oh eight, researchers Rebecca Ray, Frank Wilhelm and James Gross conducted two studies '
                         'in which participants recalled an experience that had recently made them angry.']}
+MISHEARD_AS.update({
+    'S5_5': ['In two thousand twenty-three, Lucas Bellaiche and his team showed people thirty paintings.',
+             'In 2023, Lucas Bellatchy and his team showed people thirty paintings.'],
+    'S5_6': ['They picked the labels at random. You see human. I see eye. Same painting.'],
+    'S6_3': ["Now he's doing math."],
+    'S6_5': ['In 1997, Penelope Lockwood and Siva Kunda wrote a mock news story about an award-winning student.'],
+    'S6_9': ['"I could do that" becomes "I should do that by now."']})
 
 
 def word_check_selftest():
@@ -379,8 +444,23 @@ def measure(t, line, R):
         if re.search(rf'\b{y}\b', line['text']):
             if 'year_read' not in t: t['year_read'] = year_reading(p, line['text'], y)
             if not re.search(want, t['year_read']): flags.append(f"{y} read as '{t['year_read'].lower()}'")
+    for ph, want in YEAR_WORDS.items():       # Shorts 05-06: the year said as written (wav2vec2's own spelling of the take)
+        if ph in line['text'].lower():
+            if 'spelled' not in t: t['spelled'] = spelled(p)
+            if not re.search(want, t['spelled']): flags.append(f"year '{ph}' not heard as written")
+    if BATCH in NEWER and 'spelled' not in t:  # the names and AI: kept to listen by, not flagged
+        t['spelled'] = spelled(p)
     t['flags'] = flags
     return t
+
+
+def spelled(p):
+    """wav2vec2-base-960h's greedy spelling of a whole take (numbers come out as words)"""
+    import torch
+    proc, model = vo.ctc_model()
+    with torch.no_grad():
+        ids_ = torch.argmax(model(proc(vo.load(p, 16000), sampling_rate=16000, return_tensors='pt').input_values).logits[0], -1)
+    return proc.decode(ids_).upper()
 
 
 def year_reading(p, text, year):
@@ -491,7 +571,7 @@ def segment(p, text, lid):
     """a take cut as Ep01's were (40 ms before the voice, 120 ms after, past any click), mid-sentence hesitations capped
     (CAP), each sentence break set (BEAT for a pair, else the read's own pause held in SENT), faded"""
     seg = E.cut_take(p)
-    W = E.align(text, seg); br = E.sentence_breaks(W)
+    W = E.align(text, seg); br = sentence_breaks(W)
     natural = [W[k][1] - W[k - 1][2] for k in br]
     seg, tight = vo.tighten(seg, longest=CAP[0], keep=CAP[1])
     W = E.align(text, seg); gaps = []
@@ -501,6 +581,13 @@ def segment(p, text, lid):
         seg, d = E.set_gap(seg, int(W[k - 1][2] * SR), int(W[k][1] * SR), w)
         gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(w, 3), 'beat': lid in BEAT})
     return E.fade(seg), tight, gaps[::-1]
+
+
+def sentence_breaks(W):
+    """Ep01's; for Shorts 05-06 a stop inside a closing quote ends a sentence too (You see \u201chuman.\u201d I see ...)"""
+    if BATCH not in NEWER:
+        return E.sentence_breaks(W)
+    return [k for k in range(1, len(W)) if W[k - 1][0].rstrip('\u201d"\u2019').endswith(('.', '?', '!'))]
 
 
 def wpm(ws):
@@ -522,14 +609,14 @@ def cmd_assemble():
     G = 10 ** (-3.0 / 20) / peak                              # one gain for both: the louder Short's peak at -3 dBFS
     for short in want:
         pieces, L, words = [], [], []
-        t = HEAD; prev = None
+        head = HEADS.get(short, HEAD); prev = None
         for line in lines(short):
             lid = line['id']; _, n, p, seg, tight, gaps, lv = picked[lid]
             seg = (seg * gain[lid] * G).astype(np.float64)
             W = E.align(line['text'], seg)
             if prev is None:
-                gap, why = HEAD, 'head'
-                start = HEAD - W[0][1]
+                gap, why = head, 'head'
+                start = head - W[0][1]
             else:
                 gap, why = HOLD.get(prev['id']) or ((ROW_GAP, 'between rows') if line['row'] != prev['row'] else (GAP, None))
                 start = prev_end + gap - W[0][1]
@@ -571,7 +658,7 @@ def cmd_assemble():
         rec = {'file': os.path.relpath(os.path.join(SH, short, 'audio', 'vo', 'vo.wav'), SH), 'sr': SR, 'duration': round(N / SR, 3),
                'target_s': vo.load_script()['shorts'][short]['target_s'], 'voice': vo.VOICE, 'model': vo.MODEL,
                'word_timing': f'CTC forced alignment ({vo.CTC_MODEL}) + energy refine (Ep01\'s)',
-               'head_s': HEAD, 'tail_s': TAIL[short], 'gap_s': GAP, 'row_gap_s': ROW_GAP, 'sentence_gap_range_s': list(SENT),
+               'head_s': head, 'tail_s': TAIL[short], 'gap_s': GAP, 'row_gap_s': ROW_GAP, 'sentence_gap_range_s': list(SENT),
                'beat_s': {k: v for k, v in BEAT.items() if k in {l['id'] for l in L}}, 'holds': {k: {'gap_s': v[0], 'why': v[1], 'max_s': MAX_HOLD.get(k)} for k, v in HOLD.items() if k in {l['id'] for l in L}},
                'level': {'how': ("each line 70 % of the way to the median loud level of all the Shorts' picks; one peak gain for all "
                                  "(the loudest Short peaks at -3 dBFS); the mix sets the level") if BATCH == SHORTS else
@@ -590,11 +677,13 @@ def cmd_assemble():
 
 
 def batch_of(args):
-    """Shorts 01-03 (the default, as before), or Short 04 when 'short04' or one of its S4_ ids is named; never both"""
-    s04 = any(a in S04 or a.startswith('S4_') for a in args)
-    if s04 and any(a in SHORTS or re.match(r'S[123]_', a) for a in args):
-        raise SystemExit('one batch at a time: Shorts 01-03, or short04')
-    return S04 if s04 else SHORTS
+    """Shorts 01-03 (the default, as before), or Short 04, 05 or 06 when it or one of its S4_/S5_/S6_ ids is named;
+    one batch at a time"""
+    hit = [b for b, pre in ((S04, 'S4_'), (S05, 'S5_'), (S06, 'S6_')) if any(a in b or a.startswith(pre) for a in args)]
+    old = any(a in SHORTS or re.match(r'S[123]_', a) for a in args)
+    if len(hit) + old > 1:
+        raise SystemExit('one batch at a time: Shorts 01-03, short04, short05 or short06')
+    return hit[0] if hit else SHORTS
 
 
 if __name__ == '__main__':

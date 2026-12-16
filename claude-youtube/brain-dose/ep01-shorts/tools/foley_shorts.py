@@ -276,6 +276,38 @@ LIB = {
               ('words3', W('a quiet city square, a soft murmur of passers-by and distant traffic (loop)', 3, dur=20)),
               ('words4', W('a quiet city square, a soft murmur of passers-by and distant traffic (loop)', 4, dur=20))], True),
 }
+# ---- Shorts 05 and 06 (2026-12-16): what the PDF's Animation & Sound column asks for that neither library has. The
+# rest is reused (REUSE_S0506): the shoe taps, the brass click and clasp (Ep01's hook), the glass squeak, the cards, the
+# folds, the ticks, the page turns, the pencil scratches, the room. Ep01's nearest takes are ranked beside the new ones
+LIB.update({
+    'brush_rasp': ("a dry paintbrush dragged across rough paper, a short bristly rasp",
+                   ['a broom sweeping', 'paper being torn', 'a zipper', 'sandpaper on wood'],
+                   [('words1', W('a dry paintbrush dragged once across rough paper, a short bristly rasp')),
+                    ('words2', W('a dry paintbrush dragged once across rough paper, a short bristly rasp', 2)),
+                    ('words3', W('a stiff dry brush stroke on a canvas, a short scratchy swish', 3)),
+                    ('pencil1', S('pencil/write', 1, dur=0.8)), ('ep_pen', L(dict(ep01='pen', b=0.7)))], False),
+    'wood_clack': ("a stack of wooden picture frames turned over together onto a table, one flat wooden clack",
+                   ['a gunshot', 'a door knock', 'a drum hit', 'hands clapping'],
+                   [('gavel1', S('gavel/strike', 1)), ('gavel2', S('gavel/strike', 2)), ('clap1', S('clapperboard/clap', 1)),
+                    ('knock1', S('knock/table', 1)), ('book1', S('book/close', 1)), ('book2', S('book/close', 2)),
+                    ('words1', W('wooden picture frames all turned face down onto a table at once, one flat wooden clack')),
+                    ('words2', W('wooden picture frames all turned face down onto a table at once, one flat wooden clack', 2)),
+                    ('ep_thunk', L(dict(ep01='thunk')))], False),
+    'pencil_click': ("a mechanical pencil clicked once, a tiny plastic click",
+                     ['a light switch', 'a gunshot', 'a clock ticking', 'a door knock'],
+                     [('ball1', S('pen/ballpoint', 1)), ('ball2', S('pen/ballpoint', 2)), ('ball3', S('pen/ballpoint', 3)),
+                      ('cap1', S('pen/cap', 1)), ('mouse1', S('click/mouse', 1)),
+                      ('words1', W('a mechanical pencil clicked once with the thumb, a tiny plastic click')),
+                      ('words2', W('a mechanical pencil clicked once with the thumb, a tiny plastic click', 2))], False),
+    'chime': ("a big old clock chiming once, one heavy low bell strike ringing out",
+              ['a gong', 'a doorbell', 'a bicycle bell', 'a glass breaking'],
+              [('words1', W('a grandfather clock striking once, one heavy low bell chime ringing out', dur=4.0)),
+               ('words2', W('a grandfather clock striking once, one heavy low bell chime ringing out', 2, dur=4.0)),
+               ('words3', W('a single deep clock chime, a heavy bell struck once and left to ring', 3, dur=4.0)),
+               ('pan1', S('saucepan/hit', 1)), ('desk_low', S('bell/desk', 1, st=-12)), ('shop_low', S('bell/shop', 1, st=-10)),
+               ('ep_bell_low', L(dict(ep01='bell_1')))], False),
+})
+S05_06_NAMES = ['brush_rasp', 'wood_clack', 'pencil_click', 'chime']
 S04_NAMES = ['cup_rattle', 'sphere_thud', 'door_click', 'conveyor', 'conv_click', 'conv_stop', 'visitor_step', 'city']
 
 # the chosen take of each name, with the reason (name: (lib, variant, why)). Scores are earshot's forced choice alone,
@@ -331,6 +363,17 @@ FINAL_S04 = {
                                'cheering, as every murmur read): a bed under the voice and R2'),
 }
 FINAL.update(FINAL_S04)
+# Shorts 05 and 06 (2026-12-16). The brush rasp is Ep01's pen, reused (REUSE_S0506): cut at 0.7 s it beat every new
+# design (rank.json 'brush_rasp', ep_pen 98 %, z +5.5; the worded brushes read as paper torn)
+FINAL_S0506 = {
+    'wood_clack': ('wood_clack', 'gavel1', "short05: all thirty frames turn over on 'All thirty': one flat wooden clack, half a "
+                                           "second after the question (99 %, z +3.2; the worded clacks read as a gunshot)"),
+    'pencil_click': ('pencil_click', 'ball1', "short06: Sam's mechanical pencil, at the open and again as the artist leans out "
+                                              "(100 %, z +4.7)"),
+    'chime': ('chime', 'words1', "short06: the giant clock's one heavy chime on 'nineteen', and the one distant chime at the end "
+                                 "(79 %, z +2.2; 20 % a doorbell, as every bell did)"),
+}
+FINAL.update(FINAL_S0506)
 
 # Ep01's library, reused as it is (the mixer reads ep01/audio/sfx/<name>.flac): name -> what it is for here
 REUSE = {
@@ -372,6 +415,23 @@ REUSE_S04 = {
 }
 
 
+# Shorts 05 and 06's reuses of Ep01's library: names already in REUSE gain a 'why_short05_06'
+REUSE_S0506 = {
+    'step_shoe': 'short05: the guard rises on tiptoe beside HUMAN (soft shoe taps)',
+    'hook': "short05: the brass click as the guard flips HUMAN to AI (2.5 s), and the rope's clasp at the end",
+    'pen': "short05: the dry brush rasp (cut at 0.7 s: rank.json 'brush_rasp', 98 %, z +5.5); short06: the pencil scratches",
+    'cork_squeak': "short05: one tiny squeak of the magnifying glass",
+    'card_1': 'short05: the thirty frames settle like playing cards', 'card_2': 'short05: the same', 'card_3': 'short05: the same',
+    'pat': 'short05: a frame lands, soft',
+    'tick_1': 'short05: the two offset clicks as the labels settle; short06: the restrained ticks',
+    'tick_2': 'short05: the second click; short06: the second tick',
+    'fold': 'short05: BEAUTY, DEPTH and VALUE unfold, three light paper folds',
+    'flip': 'short06: the page turns (campus paper, calendars)',
+    'room': "short05: the gallery's tone, returning at 31.5 s; short06: the gallery",
+    'hush': "short06: the endless gallery's hush in the pullback",
+}
+
+
 def reuse_plan():
     """the reused Ep01 sounds, recorded in this plan by reference, with Ep01's own record of each"""
     ep = json.load(open(os.path.join(EP01, 'audio', 'sfx', 'plan.json')))
@@ -385,6 +445,12 @@ def reuse_plan():
         else:
             e = dict(ep[k]); e['file'] = os.path.relpath(os.path.join(EP01, e['file']), SH); e['reused_from'] = 'ep01/audio/sfx'
             e['why_here'] = why; out[k] = e
+    for k, why in REUSE_S0506.items():
+        if k in out:
+            out[k]['why_short05_06'] = why
+        else:
+            e = dict(ep[k]); e['file'] = os.path.relpath(os.path.join(EP01, e['file']), SH); e['reused_from'] = 'ep01/audio/sfx'
+            e['why_here'] = why; out[k] = e
     return out
 
 
@@ -393,6 +459,8 @@ if __name__ == '__main__':
     cmd = sys.argv[1]; names = sys.argv[2:] or (list(FINAL) if cmd == 'final' else list(LIB))
     if names == ['short04']:                  # Short 04's names only (its finals: FINAL_S04's)
         names = list(FINAL_S04) if cmd == 'final' else S04_NAMES
+    if names == ['short05_06']:               # Shorts 05 and 06's new names only (their finals: FINAL_S0506's)
+        names = list(FINAL_S0506) if cmd == 'final' else S05_06_NAMES
     {'cand': cand, 'rank': F.rank, 'final': F.final}[cmd](names)
     if cmd == 'final':
         pp = os.path.join(F.SFX, 'plan.json'); plan = json.load(open(pp))

@@ -27,6 +27,22 @@
    "standalone": true,
    "source": "script/Brain_Dose_Short_04_Expanded_Research_Voiceover.txt (the clean narration, 171 words, verbatim; the PDF Brain_Dose_Short_04_Why_Anger_Is_Contagious_Expanded_Research.pdf, page 2, CLEAN VOICEOVER / RECORD IN ORDER). Cut at sentences as Short 03 was: one line per paragraph of the clean narration (the author already sets each question and each naming line apart). The three questions to the listener use Ep01's settled question style; the lines that name a term use 'low and even'. 2008 is aligned as 'two thousand eight'. Requested on its own budget (tools/vo_shorts.py short04), counted in the same ledger.",
    "brief_active_hold": "the PDF's brief active hold (01:08-01:16) sits after the observer question, S4_12"
+  },
+  "short05": {
+   "title": "Would You Still Love It If AI Made It?",
+   "target_s": 42,
+   "words": 87,
+   "standalone": true,
+   "source": "script/Brain_Dose_Short_05_Voiceover.txt (the clean narration, verbatim) and script/Brain_Dose_Sam_Shorts_05_06_Production_Scripts.pdf (page 1, the rows; page 3, the voice direction). One line per paragraph of the clean narration, each inside one PDF row (the row field). Curly apostrophes written straight, the double quotes kept; the year is written as words and said as written. Requested on its own budget (tools/vo_shorts.py short05), counted in the same ledger.",
+   "direction": "one calm baritone; each question read to one person; the dry lines given an ordinary delivery. 'ten' lands before about 2.5 s; 'All thirty' gets half a second of space (a hold after S5_8); AI said as two letters; the last question ends by about 39.0 s, then 3 s of silence"
+  },
+  "short06": {
+   "title": "Why You Suddenly Feel Behind in Life",
+   "target_s": 44,
+   "words": 85,
+   "standalone": true,
+   "source": "script/Brain_Dose_Short_06_Voiceover.txt (the clean narration, verbatim) and script/Brain_Dose_Sam_Shorts_05_06_Production_Scripts.pdf (page 2, the rows; page 3, the voice direction). One line per paragraph of the clean narration, each inside one PDF row (the row field). Curly apostrophes written straight, the double quotes kept; the year is written as words and said as written. Requested on its own budget (tools/vo_shorts.py short06), counted in the same ledger.",
+   "direction": "one calm baritone; each question read to one person; 'Now he's doing maths' matter-of-fact; 'Six percent' stands alone (a hold after S6_6); the second half of 'I should've done that by now' softer; the last question ends by about 41.0 s, then 3 s of silence. Names: Bellaiche bel-ESH, Ziva ZEE-vuh, Kunda KOON-duh"
   }
  },
  "pauses": [],
@@ -350,6 +366,190 @@
    "kind": "closer",
    "text": "You just don't have to inherit their mood.",
    "style": "calm, plain, quiet, no lift at the end"
+  },
+  {
+   "id": "S5_1",
+   "short": "short05",
+   "row": "00:00.0-02.5",
+   "kind": "direct",
+   "text": "Rate this painting out of ten.",
+   "style": "calm, a plain invitation to one person, low and even"
+  },
+  {
+   "id": "S5_2",
+   "short": "short05",
+   "row": "00:02.5-04.5",
+   "kind": "question",
+   "text": "Still the same number?",
+   "style": "gentle, a quiet question to one person, low and even"
+  },
+  {
+   "id": "S5_3",
+   "short": "short05",
+   "row": "00:04.5-08.5",
+   "kind": "explain",
+   "text": "Sam thought that crooked line took hours to perfect.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S5_4",
+   "short": "short05",
+   "row": "00:08.5-11.5",
+   "kind": "dry",
+   "text": "Two letters later, it's a glitch.",
+   "style": "dry, plain, an ordinary delivery, no lift at the end"
+  },
+  {
+   "id": "S5_5",
+   "short": "short05",
+   "row": "00:11.5-16.5",
+   "kind": "explain",
+   "text": "In twenty twenty-three, Lucas Bellaiche and his team showed people thirty paintings.",
+   "style": "clear, matter-of-fact; Bellaiche is said bel-ESH"
+  },
+  {
+   "id": "S5_6",
+   "short": "short05",
+   "row": "00:16.5-22.5",
+   "kind": "explain",
+   "text": "They picked the labels at random. You see “human.” I see “AI.” Same painting.",
+   "style": "clear, matter-of-fact; AI is said as two letters, A I"
+  },
+  {
+   "id": "S5_7",
+   "short": "short05",
+   "row": "00:22.5-27.5",
+   "kind": "explain",
+   "text": "On average, paintings labelled “human” scored higher for beauty, depth, and value.",
+   "style": "clear, matter-of-fact, listing them evenly"
+  },
+  {
+   "id": "S5_8",
+   "short": "short05",
+   "row": "00:27.5-31.5",
+   "kind": "question",
+   "text": "How many did AI actually make?",
+   "style": "gentle, a quiet question to one person, low and even; AI is said as two letters, A I"
+  },
+  {
+   "id": "S5_9",
+   "short": "short05",
+   "row": "00:27.5-31.5",
+   "kind": "dry",
+   "text": "All thirty.",
+   "style": "dry, plain, an ordinary delivery, no lift at the end"
+  },
+  {
+   "id": "S5_10",
+   "short": "short05",
+   "row": "00:31.5-34.5",
+   "kind": "term",
+   "text": "The researchers called it anti-AI bias.",
+   "style": "clear, matter-of-fact, naming it, low and even; AI is said as two letters, A I"
+  },
+  {
+   "id": "S5_11",
+   "short": "short05",
+   "row": "00:34.5-39.0",
+   "kind": "dry",
+   "text": "The painting hasn't changed.",
+   "style": "calm, plain, an ordinary delivery"
+  },
+  {
+   "id": "S5_12",
+   "short": "short05",
+   "row": "00:34.5-39.0",
+   "kind": "question",
+   "text": "So what exactly were you admiring?",
+   "style": "gentle, a quiet question to one person, low and even"
+  },
+  {
+   "id": "S6_1",
+   "short": "short06",
+   "row": "00:00.0-02.5",
+   "kind": "hook",
+   "text": "This made Sam want to paint.",
+   "style": "calm, observational, plain"
+  },
+  {
+   "id": "S6_2",
+   "short": "short06",
+   "row": "00:02.5-05.5",
+   "kind": "hook",
+   "text": "Then he saw the artist was nineteen.",
+   "style": "calm, plain, no lift at the end"
+  },
+  {
+   "id": "S6_3",
+   "short": "short06",
+   "row": "00:05.5-08.0",
+   "kind": "dry",
+   "text": "Now he's doing maths.",
+   "style": "dry, plain, matter-of-fact, an ordinary delivery"
+  },
+  {
+   "id": "S6_4",
+   "short": "short06",
+   "row": "00:08.0-10.5",
+   "kind": "term",
+   "text": "That's upward social comparison.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "S6_5",
+   "short": "short06",
+   "row": "00:10.5-17.5",
+   "kind": "explain",
+   "text": "In nineteen ninety-seven, Penelope Lockwood and Ziva Kunda wrote a mock news story about an award-winning student.",
+   "style": "clear, matter-of-fact; Ziva is said ZEE-vuh, Kunda is said KOON-duh"
+  },
+  {
+   "id": "S6_6",
+   "short": "short06",
+   "row": "00:17.5-23.5",
+   "kind": "explain",
+   "text": "Among first-years who read it, eighty-two percent expressed inspiration. Among fourth-years?",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S6_7",
+   "short": "short06",
+   "row": "00:17.5-23.5",
+   "kind": "dry",
+   "text": "Six percent.",
+   "style": "plain, matter-of-fact, no lift at the end"
+  },
+  {
+   "id": "S6_8",
+   "short": "short06",
+   "row": "00:23.5-28.5",
+   "kind": "explain",
+   "text": "One clue? First-years still had time to match that record before graduation.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S6_9",
+   "short": "short06",
+   "row": "00:28.5-34.0",
+   "kind": "closer",
+   "text": "“I could do that” becomes “I should've done that by now.”",
+   "style": "calm, plain, the second half softer and quieter"
+  },
+  {
+   "id": "S6_10",
+   "short": "short06",
+   "row": "00:34.0-37.0",
+   "kind": "question",
+   "text": "And the nineteen-year-old?",
+   "style": "gentle, a quiet question to one person, low and even"
+  },
+  {
+   "id": "S6_11",
+   "short": "short06",
+   "row": "00:37.0-41.0",
+   "kind": "question",
+   "text": "When did someone else's birthday become your deadline?",
+   "style": "gentle, a quiet question to one person, low and even"
   }
  ]
 }
