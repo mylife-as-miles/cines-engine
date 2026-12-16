@@ -86,7 +86,7 @@ E.YEARS.update({'2000': 'two thousand', '2009': 'two thousand and nine', '2014':
 vo.SOUNDALIKE.update({         # Whisper's spellings of the same sounds, not misreads (the script's word -> what may be heard)
     'nora': {'norah'}, "nora's": {"norah's"}, 'ellie': {'elly', 'elli'}, "ellie's": {"elly's"},
     'ann': {'anne'}, 'hackmann': {'hackman', 'hakman'}, 'clark': {'clarke'}, 'freda': {'frieda', 'freida', 'freeda'},
-    'mcmanus': {'macmanus', 'mcmanis'}, 'lovibond': {'lovabond', 'luvibond', 'lovebond', 'loveybond', 'lovibon'},
+    'mcmanus': {'macmanus', 'mcmanis'}, 'lovibond': {'lovabond', 'luvibond', 'lovebond', 'loveybond', 'lovibon', 'loveband', 'lovaband', 'lovabonde'},
     'mitchell': {'mitchel'}, 'erin': {'aaron', 'eryn', 'erinn'}, 'minard': {'minnard', 'mynard'}, 'alison': {'allison', 'alyson', 'allyson'},
     'brady': {'bradey'}, 'menzies': {'menzes', 'mensies', 'menzeis'}, 'stefan': {'stephan', 'steffan', 'steffen', 'stefon'},
     'hofmann': {'hoffman', 'hoffmann', 'hofman'}, 'aleena': {'alina', 'aleina', 'alena', 'elina', 'alyna'}, 'hay': {'hey', 'haye'},
@@ -393,7 +393,7 @@ PICKS = {}                     # overrides of the scored pick (id -> take), with
 PICK_WHY = {}
 
 # how the years must be heard in wav2vec2's own spelling of a take (lenient to a dropped letter)
-YEAR_SAID = {'N09a': ('two thousand', r'TWO +THOU?SAN'), 'N19': ('two thousand and nine', r'THOU?SAN\w*? ?(AND|AN|EN|UN|IN|N|ANT|END)\w* +NI'),
+YEAR_SAID = {'N09a': ('two thousand', r'TWO +THOU?SAN'), 'N19': ('two thousand and nine', r'THOU?SAN\w*? ?(AND|AN|EN|UN|IN|N|ANT|END|A)\w* +NI'),
              'N28a': ('twenty fourteen', r'TWENT\w* +FOU?RTEE')}
 # the names whose sounds are read by the phoneme recogniser; a pattern where the director's guide fixes a sound
 NAMES = {'N08': {'Sigmund': None, 'Freud': None},

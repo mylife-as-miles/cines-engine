@@ -1,0 +1,167 @@
+{
+  "episode": "ep02",
+  "fps": 24,
+  "frames": 12072,
+  "duration": 503,
+  "vo": "PROVISIONAL: audio/vo/script.json laid out at an even rate (no recording yet)",
+  "provisional": true,
+  "rule": "frames [f0, f1) on the episode clock (t = 0 = first frame = 0.000 s of vo.wav). A boundary between two script rows sits mid-way through the silence between them, on an even frame. The last act ends with the final take: 16 s, no narration, starting at 08:07.0 (or 1.6 s after the last narrated word if the narration runs long). Rules live in src/ep02_common.js (EP.ACTS, EP.take); regenerate with node src/sync.js acts.",
+  "take": {
+    "t0": 487,
+    "frame": 11688,
+    "syllables": [
+      {
+        "s": "Lit",
+        "note": "D4",
+        "t": 487,
+        "len": 0.417
+      },
+      {
+        "s": "tle",
+        "note": "E4",
+        "t": 487.417,
+        "len": 0.417
+      },
+      {
+        "s": "boat",
+        "note": "G4",
+        "t": 487.833,
+        "len": 0.833
+      },
+      {
+        "s": "car",
+        "note": "A4",
+        "t": 488.667,
+        "len": 0.417
+      },
+      {
+        "s": "ry",
+        "note": "G4",
+        "t": 489.083,
+        "len": 0.417
+      },
+      {
+        "s": "me",
+        "note": "E4",
+        "t": 489.5,
+        "len": 0.833
+      },
+      {
+        "s": "home",
+        "note": "D4",
+        "t": 490.333,
+        "len": 2.5
+      }
+    ],
+    "laugh_on_me": 489.5,
+    "home": 490.333,
+    "home_end": 492.833,
+    "send": 493,
+    "ticket_hold": 496,
+    "wordmark": 501,
+    "end": 503
+  },
+  "acts": [
+    {
+      "act": 1,
+      "rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "page": "src/ep02_act1.html",
+      "mode": "act1",
+      "f0": 0,
+      "f1": 2430,
+      "t0": 0,
+      "t1": 101.25,
+      "frames": 2430,
+      "part": "out/parts/ep02_act1.mkv"
+    },
+    {
+      "act": 2,
+      "rows": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "page": "src/ep02_act2.html",
+      "mode": "act2",
+      "f0": 2430,
+      "f1": 4404,
+      "t0": 101.25,
+      "t1": 183.5,
+      "frames": 1974,
+      "part": "out/parts/ep02_act2.mkv"
+    },
+    {
+      "act": 3,
+      "rows": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "page": "src/ep02_act3.html",
+      "mode": "act3",
+      "f0": 4404,
+      "f1": 6906,
+      "t0": 183.5,
+      "t1": 287.75,
+      "frames": 2502,
+      "part": "out/parts/ep02_act3.mkv"
+    },
+    {
+      "act": 4,
+      "rows": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "page": "src/ep02_act4.html",
+      "mode": "act4",
+      "f0": 6906,
+      "f1": 10032,
+      "t0": 287.75,
+      "t1": 418,
+      "frames": 3126,
+      "part": "out/parts/ep02_act4.mkv"
+    },
+    {
+      "act": 5,
+      "rows": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "page": "src/ep02_act5.html",
+      "mode": "act5",
+      "f0": 10032,
+      "f1": 12072,
+      "t0": 418,
+      "t1": 503,
+      "frames": 2040,
+      "part": "out/parts/ep02_act5.mkv"
+    }
+  ]
+}
