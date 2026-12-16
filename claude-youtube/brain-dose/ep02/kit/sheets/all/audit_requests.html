@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep02 requests audit</title>
+<!--
+  The requests audit (design/REQUESTS.md, the kit headers, design/SHOTS.md): loads everything in the act template's
+  order, calls the real functions and writes what they return and draw to window.RESULT. The visible canvas carries
+  the evidence frames for the Director's decisions D1 (the camera's body colour) and D2 (the family crowd's height).
+  Reads only: nothing here changes a kit file. Deterministic: no clock, no random number.
+  Run (through the team lock): node <runner> kit/sheets/all/audit_requests.html  ->  window.RESULT, window.FRAME_READY
+-->
+<style>html,body{margin:0;background:#1B1820}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../nora.js"></script>
+<script src="../../family.js"></script>
+<script src="../../sets.js"></script>
+<script src="../../machine.js"></script>
+<script src="../../research.js"></script>
+<script src="../../../src/vo_timing.js"></script>
+<script src="../../../src/ep02_common.js"></script>
+<script src="audit_requests.js"></script>
+</body>
+</html>

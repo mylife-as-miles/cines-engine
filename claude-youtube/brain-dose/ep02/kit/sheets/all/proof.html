@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02: the combined proof</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body>
+<!--
+  kit/sheets/all/proof.html: the page side of the combined proof of the five Episode 02 kits. Run by proof.js (see its
+  header for the one command). Not a kit file, not a sheet: it draws nothing for the film.
+    ?with=0            only the shared files (pop_world.js, pop_people.js, bd_research.js): the reference for section A
+    ?with=1            the act template's order: shared, kit/ep02_kit.js, nora, family, sets, machine, research,
+                       src/vo_timing.js, src/ep02_common.js; then sections A to G
+    ?with=1&spy=1      the same, with a pass-through spy on POPP.figure, Math.random, Date and performance.now (H, D)
+    ?with=1&only=a,b   loads only those kit files after the base (B: no kit needs another at load time)
+    ?with=1&reverse=1  loads the five kit files in reverse order (B: the names do not depend on the order)
+  proof_page.js loads everything else itself, one script at a time, so it can look between two files.
+-->
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="proof_page.js"></script>
+</body></html>

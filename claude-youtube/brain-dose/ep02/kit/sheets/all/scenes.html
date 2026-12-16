@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep02 cross-kit scenes</title>
+<!--
+  kit/sheets/all/scenes.html: the cross-kit scenes (reconcile pass). Loads everything in the act template's order and
+  draws ONE moment of the film at 1920 x 1080 with the kits' real documented APIs, the sets' own anchors, marks and
+  cams, and the act pages' camera helper (EP.camAt in src/ep02_common.js). Reads only: nothing here changes a kit file.
+  Deterministic: no clock, no random number.
+    ?scene=<name>          one scene (a name or its number_name id from window.SCENE_LIST); window.MEASURE = its numbers
+    ?scene=<name>&marks=1  the same with the measured points marked (staging only)
+    ?sheet=1               the contact sheet, 2560 wide: every scene with its name (&part=1 | 2 for half of it)
+    ?left=1                every e2_n28 / e2_n12 / e2_n10 pose at facing -1 that Nora's own sheets do not show
+  Shoot (from ep02/, through the team lock):
+    chromium_turn.sh node kit/sheets/all/scenes_run.js [all | sheet | left | <scene> ...]
+  window.FRAME_READY is set when the drawing is done; window.SCENE_ERROR carries a throw.
+-->
+<style>html,body{margin:0;background:#1B1820}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../nora.js"></script>
+<script src="../../family.js"></script>
+<script src="../../sets.js"></script>
+<script src="../../machine.js"></script>
+<script src="../../research.js"></script>
+<script src="../../../src/vo_timing.js"></script>
+<script src="../../../src/ep02_common.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
