@@ -106,7 +106,7 @@ function exercise() {
     C.babyHand(g, { x: 600, y: 300, s: 300, drawing: d, finger: d % 2 ? true : (gg, r) => gg.strokeRect(r.x, r.y, r.w, r.h), flip }); C.babyHand(g, { x: 600, y: 300, s: 120, curl: d / 7, flip, sleeve: null });
     C.slatHand(g, { x: 600, y: 300, s: 300, drawing: d, slat: d % 2 ? true : (gg, r) => gg.strokeRect(r.x, r.y, r.w, r.h), flip, age: ['six', 'baby', 'grown'][d % 3] }); C.slatHand(g, { x: 600, y: 300, s: 120, slip: d / 7, flip, rot: 5, sleeve: null });
     calls += 3; C.headHand(g, { x: 900, y: 500, s: 300, drawing: d, flip }); C.headHand(g, { x: 900, y: 500, s: 120, p: d / 7, head: false, sleeve: null });
-    C.cameraHand(g, { x: 900, y: 500, s: 220, from: flip ? 'left' : 'right', camera: d % 2 ? (gg, r) => gg.strokeRect(r.x - r.w / 2, r.y - r.h / 2, r.w, r.h) : null, sleeve: d % 3 ? TOK.moss : null }); }
+    C.cameraHand(g, { x: 900, y: 500, s: 220, from: flip ? 'left' : 'right', camera: d % 2 ? (gg, r) => gg.strokeRect(r.x - r.w / 2, r.y - r.h / 2, r.w, r.h) : null, sleeve: d % 3 === 1 ? TOK.moss : d % 3 ? undefined : null }); }
   for (let f = -2; f < 30; f++) { calls++; C.twoTaps(f / 24, f % 2 ? .25 : .4); }
   C.twoTaps(null); const look = C.familyLook(); C.familyLook({ followNora: false }); F('ellie', { x: 600, y: 1000, scale: .93, t: .2 }); C.classKid(g, 2, { x: 500, y: 900, scale: .93 }); C.familyLook({ followNora: true }); calls += 5;
   return { calls, look: Object.keys(look).length };

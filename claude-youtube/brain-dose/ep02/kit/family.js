@@ -87,8 +87,9 @@
  *                  .25 + knockGap, default gap .25 s: the same rhythm as Ellie's thumb, opts.tap)
  *         bed      true = a plain stand-in bunk;  scale, expr, mod, lw
  *       Needs from the set, x scale: a mattress line; the slats' underside 120 to 196 above it (170 is a comfortable
- *       knee; kit/sets.js has 172); she is 355 long, her head's centre 148 headward of her hip; her hand reaches a slat
- *       within about 95 of her shoulder (which is 114 headward of her hip) at that height.
+ *       knee; kit/sets.js has 172); she is 355 long, her head's centre 148 headward of her hip; at that height her
+ *       hand reaches a slat from 65 headward to 100 footward of her shoulder, which is 114 headward of her hip
+ *       (measured in kit/sets.js's bunk room at scale .93: slatX 672 to 827; its `hand` slat at 809 is in reach).
  *       -> the rig's info + heel [x, y] (while the foot is up; ON the slat line at a contact), sole, contact (the sole
  *          is on the slat in this drawing), hit (true on the first frame of each contact, with opts.knock: the sound),
  *          reach (false = the slats are beyond her leg), slatHand [x, y] (where the hand holds, while it does), slatY,

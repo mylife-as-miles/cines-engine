@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 Nora: additive proof</title></head>
+<body>
+<!-- proof.html?with=0 | 1: the same shared-rig drawings with and without kit/nora.js loaded (run by proof.js) -->
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script>
+  window.WITH = /with=1/.test(location.search);
+  // the state before her file: every pose, the exports, the cast
+  const snap = () => { const P = {}; for (const k of Object.keys(POPP._POSES)) P[k] = JSON.stringify(POPP._POSES[k]); return P; };
+  window.BEFORE = { poses: snap(), popp: Object.keys(POPP).sort().join(','), popw: Object.keys(POPW).sort().join(','), e2p: Object.keys(POPP.ep02).sort().join(','), e2w: Object.keys(POPW.ep02).sort().join(','), tok: JSON.stringify(POPW.ep02.TOK), pal: JSON.stringify(POPP.PAL || null), cast: JSON.stringify(POPP.CAST || POPP._CAST || null) };
+  if (window.WITH) document.write('<script src="../../nora.js"><\/script>');
+</script>
+<script>
+'use strict';
+(function () {
+  POPW.setPalette('editorial');
+  const C = POPP.ep02, cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const hash = d => { let h = 2166136261 >>> 0; for (let i = 0; i < d.length; i++) { h ^= d[i]; h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
+  const facts = {};
+  if (window.WITH) {
+    // exercise everything of hers first: every drawing of every pose on each age, both wears, the hooks, both facings
+    const c = cv(900, 900), g = c.getContext('2d'); let n = 0;
+    const mine = Object.keys(POPP._POSES).filter(k => !(k in window.BEFORE.poses));
+    for (const id of ['nora28', 'nora12', 'nora10']) for (const pose of mine) { const K = POPP._POSES[pose].keys.length;
+      for (let d = 0; d < K; d++) for (const f of [1, -1]) { C.figure(g, id, { x: 450, y: 850, scale: .93, pose, drawing: d, facing: f, wear: d % 2 ? 'day' : undefined, sing: d % 3 ? d % 7 : 'breath', seat: POPP._POSES[pose].keys[d].seat ? { x: 430, y: 700, floor: 850, facing: f } : undefined, aimF: { x: 450 + 200 * f, y: 500 } }); n++; } }
+    for (const age of [12, 28, 10]) for (const s of [0, 1, 2, 3, 4, 5, 6, 'rest', 'breath', 'smile']) { C.noraFace(g, { age, x: 450, y: 450, scale: 1, sing: s, look: s === 3 ? 1 : undefined }); n++; }
+    for (const l of ['back', 'front']) for (const d of [0, 1]) { C.noraHand(g, { layer: l, x: 450, y: 450, scale: 6, thumb: { x: 420, y: 600 }, press: d, shake: 6, drawing: d }); n++; }
+    for (let d = 0; d < 4; d++) { C.noraBunk(g, { x: 200, y: 500, scale: .93, drawing: d }); n++; }
+    for (let t = -1; t < 8; t += .1) C.noraSing(t);
+    facts.exercised = n; facts.added = mine;
+    // facts the header states
+    const m = cv(10, 10).getContext('2d'), H = id => { const r = C.figure(m, id, { x: 0, y: 0, scale: .93 }); return +(-r.top).toFixed(1); };
+    facts.heights = { nora28: H('nora28'), nora12: H('nora12'), nora10: H('nora10') };
+    const seat = { x: 860, y: 770, floor: 930, facing: 1 }, sh = d => C.figure(m, 'nora28', { scale: .93, seat, pose: 'e2_n28_chair_drop', drawing: d, phone: false }).shoulderB.y;
+    facts.drop = { before: +sh(0).toFixed(1), after: +sh(3).toFixed(1), px: +(sh(3) - sh(0)).toFixed(1) };
+    facts.riseNext = +C.figure(m, 'nora28', { scale: .93, seat, pose: 'e2_n28_rise', drawing: 2 }).next.x.toFixed(1);
+    const a0 = C.figure(m, 'nora28', { x: 0, y: 0, scale: .93, wear: 'day', pose: 'e2_n28_aside', drawing: 3 });
+    facts.asideNext = +a0.next.x.toFixed(1);
+    const f12 = C.noraFace(m, { age: 12, x: 300, y: 400, scale: 1, sing: 5 }), f28 = C.noraFace(m, { age: 28, x: 300, y: 400, scale: 1, sing: 5 });
+    facts.faceMouth = { at12: [+f12.mouth.x.toFixed(2), +f12.mouth.y.toFixed(2)], at28: [+f28.mouth.x.toFixed(2), +f28.mouth.y.toFixed(2)], headH12: +f12.headH.toFixed(1), headH28: +f28.headH.toFixed(1), button: f12.button ? [+f12.button.x.toFixed(1), +f12.button.y.toFixed(1), +f12.button.r.toFixed(1)] : null };
+    const ph = C.figure(m, 'nora28', { scale: .93, seat, pose: 'e2_n28_chair_phone', drawing: 0, phone: false });
+    facts.phoneInHand = { w: +ph.phone.w.toFixed(1), h: +ph.phone.h.toFixed(1), s: +ph.phone.s.toFixed(3) };
+    const tk = C.figure(m, 'nora28', { scale: .93, seat, pose: 'e2_n28_chair_ticket', drawing: 3, ticket: false });
+    facts.ticketInHand = { w: +tk.ticket.w.toFixed(1), h: +tk.ticket.h.toFixed(1) };
+    const cm = C.figure(m, 'nora28', { x: 0, y: 0, scale: .93, wear: 'day', pose: 'e2_n28_camera_up', drawing: 1, camera: false });
+    facts.cameraInHand = { w: +cm.camera.w.toFixed(1), h: +cm.camera.h.toFixed(1) };
+    const bk = C.noraBunk(m, { x: 0, y: 0, scale: .93, drawing: 0 }); facts.bunkFeet = +bk.feet.x.toFixed(1);
+    const src = null;
+  }
+  // the state after
+  const after = {}; for (const k of Object.keys(window.BEFORE.poses)) after[k] = JSON.stringify(POPP._POSES[k]);
+  let samePoses = true; for (const k in after) if (after[k] !== window.BEFORE.poses[k]) samePoses = false;
+  const added = Object.keys(POPP._POSES).filter(k => !(k in window.BEFORE.poses));
+  window.STATE = { with: window.WITH, preExistingPoses: Object.keys(after).length, samePoses, added: added.length, addedAllE2N: added.every(k => /^e2_n/.test(k)),
+    sameExports: Object.keys(POPP).sort().join(',') === window.BEFORE.popp && Object.keys(POPW).sort().join(',') === window.BEFORE.popw,
+    sameTok: JSON.stringify(POPW.ep02.TOK) === window.BEFORE.tok, samePal: JSON.stringify(POPP.PAL || null) === window.BEFORE.pal, sameCast: JSON.stringify(POPP.CAST || POPP._CAST || null) === window.BEFORE.cast,
+    ep02People: Object.keys(POPP.ep02).sort().filter(k => !window.BEFORE.e2p.split(',').includes(k)), ep02World: Object.keys(POPW.ep02).sort().filter(k => !window.BEFORE.e2w.split(',').includes(k)),
+    ep02Cast: Object.keys(POPP.ep02.cast || {}).sort(), facts };
+  // the tests: existing poses of the shared rig on 'sam' (every 4th pre-existing pose, three drawings each, both facings, one seated)
+  const names = Object.keys(window.BEFORE.poses).sort(), T = [];
+  for (let i = 0; i < names.length; i += 4) T.push(names[i]);
+  window.TESTS = T;
+  window.run = i => {
+    const pose = T[i], c = cv(520, 640), g = c.getContext('2d'), n = POPP._POSES[pose].keys.length;
+    g.fillStyle = '#FAF6EC'; g.fillRect(0, 0, 520, 640);
+    try {
+      for (const [k, d] of [[0, 0], [1, Math.floor(n / 2)], [2, n - 1]]) {
+        const seated = POPP._POSES[pose].keys[d].seat;
+        POPP.figure(g, 'sam', { x: 110 + k * 150, y: 600, scale: .55, pose, drawing: d, facing: k === 1 ? -1 : 1, seat: seated ? 90 : undefined });
+      }
+    } catch (e) { g.fillStyle = '#c00'; g.fillText(String(e.message).slice(0, 60), 10, 20); }
+    return { name: pose, hash: hash(g.getImageData(0, 0, 520, 640).data), px: 520 * 640 };
+  };
+  window.READY = true;
+})();
+</script>
+</body></html>

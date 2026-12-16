@@ -1,0 +1,218 @@
+{
+ "page": "kit/sheets/nora/proof.html",
+ "verdict": "PASS: identical",
+ "tests": 12,
+ "pixelsCompared": 3993600,
+ "differingTests": 0,
+ "state": {
+  "without": {
+   "with": false,
+   "preExistingPoses": 105,
+   "samePoses": true,
+   "added": 0,
+   "addedAllE2N": true,
+   "sameExports": true,
+   "sameTok": true,
+   "samePal": true,
+   "sameCast": true,
+   "ep02People": [],
+   "ep02World": [],
+   "ep02Cast": []
+  },
+  "with": {
+   "with": true,
+   "preExistingPoses": 105,
+   "samePoses": true,
+   "added": 34,
+   "addedAllE2N": true,
+   "sameExports": true,
+   "sameTok": true,
+   "samePal": true,
+   "sameCast": true,
+   "ep02People": [
+    "noraBunk",
+    "noraFace",
+    "noraHand",
+    "noraSing"
+   ],
+   "ep02World": [],
+   "ep02Cast": [
+    "nora10",
+    "nora12",
+    "nora28"
+   ]
+  }
+ },
+ "facts": {
+  "exercised": 584,
+  "added": [
+   "e2_n28_stand",
+   "e2_n12_stand",
+   "e2_n10_stand",
+   "e2_n_bust",
+   "e2_n28_chair",
+   "e2_n28_chair_sing",
+   "e2_n28_chair_laugh",
+   "e2_n28_chair_take",
+   "e2_n28_chair_put",
+   "e2_n28_chair_phone",
+   "e2_n28_chair_tap",
+   "e2_n28_chair_drop",
+   "e2_n28_chair_low",
+   "e2_n28_chair_ticket",
+   "e2_n28_chair_pocket",
+   "e2_n28_chair_shake",
+   "e2_n28_rise",
+   "e2_n28_fetch",
+   "e2_n28_carry",
+   "e2_n28_bed_place",
+   "e2_n28_bed_sit",
+   "e2_n28_bed",
+   "e2_n28_bed_sing",
+   "e2_n28_bed_flinch",
+   "e2_n28_bed_tap",
+   "e2_n28_bed_shake",
+   "e2_n28_bed_stay",
+   "e2_n28_day",
+   "e2_n28_aside",
+   "e2_n28_relief",
+   "e2_n28_camera_take",
+   "e2_n28_camera_up",
+   "e2_n28_camera_smile",
+   "e2_n12_freeze"
+  ],
+  "heights": {
+   "nora28": 550.4,
+   "nora12": 440.3,
+   "nora10": 395.5
+  },
+  "drop": {
+   "before": 565.8,
+   "after": 602.3,
+   "px": 36.5
+  },
+  "riseNext": 987.7,
+  "asideNext": -58,
+  "faceMouth": {
+   "at12": [
+    300,
+    400
+   ],
+   "at28": [
+    300,
+    400
+   ],
+   "headH12": 540,
+   "headH28": 540,
+   "button": [
+    162.5,
+    666.5,
+    37.4
+   ]
+  },
+  "phoneInHand": {
+   "w": 45,
+   "h": 90,
+   "s": 0.9
+  },
+  "ticketInHand": {
+   "w": 43.6,
+   "h": 21.8
+  },
+  "cameraInHand": {
+   "w": 98.4,
+   "h": 62.3
+  },
+  "bunkFeet": 363.6
+ },
+ "errors": {
+  "without": [],
+  "with": []
+ },
+ "hashes": [
+  {
+   "name": "accept_v2",
+   "without": "39cc465e",
+   "with": "39cc465e",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "dance_b",
+   "without": "b07d06c5",
+   "with": "b07d06c5",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "hat_fix_v3",
+   "without": "2279ceae",
+   "with": "2279ceae",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "lid_open_v2",
+   "without": "cffa4f6f",
+   "with": "cffa4f6f",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "place",
+   "without": "17ccc19c",
+   "with": "17ccc19c",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "pour",
+   "without": "15660cc3",
+   "with": "15660cc3",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "recoil_v2",
+   "without": "7c9c67f7",
+   "with": "7c9c67f7",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "shoe_on_v3",
+   "without": "254361d7",
+   "with": "254361d7",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "sit_lace",
+   "without": "23bc0418",
+   "with": "23bc0418",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "slouch",
+   "without": "fe004a6d",
+   "with": "fe004a6d",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "think_v2",
+   "without": "8e93599c",
+   "with": "8e93599c",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "usher_wobble_v2",
+   "without": "e40d71d6",
+   "with": "e40d71d6",
+   "same": true,
+   "px": 332800
+  }
+ ]
+}

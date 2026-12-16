@@ -3,7 +3,7 @@
   "fps": 24,
   "frames": 12072,
   "duration": 503,
-  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 485.97 s, md5 610bf29af63beac663ef091b4d6f9853)",
+  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)",
   "provisional": false,
   "rule": "frames [f0, f1) on the episode clock (t = 0 = first frame = 0.000 s of vo.wav). A boundary between two script rows sits mid-way through the silence between them, on an even frame. The last act ends with the final take: 16 s, no narration, starting at 08:07.0 (or 1.6 s after the last narrated word if the narration runs long). Rules live in src/ep02_common.js (EP.ACTS, EP.take); regenerate with node src/sync.js acts.",
   "take": {
@@ -76,10 +76,10 @@
       "page": "src/ep02_act1.html",
       "mode": "act1",
       "f0": 0,
-      "f1": 2502,
+      "f1": 2500,
       "t0": 0,
-      "t1": 104.25,
-      "frames": 2502,
+      "t1": 104.167,
+      "frames": 2500,
       "part": "out/parts/ep02_act1.mkv"
     },
     {
@@ -93,10 +93,10 @@
       ],
       "page": "src/ep02_act2.html",
       "mode": "act2",
-      "f0": 2502,
-      "f1": 4438,
-      "t0": 104.25,
-      "t1": 184.917,
+      "f0": 2500,
+      "f1": 4436,
+      "t0": 104.167,
+      "t1": 184.833,
       "frames": 1936,
       "part": "out/parts/ep02_act2.mkv"
     },
@@ -115,11 +115,11 @@
       ],
       "page": "src/ep02_act3.html",
       "mode": "act3",
-      "f0": 4438,
-      "f1": 6848,
-      "t0": 184.917,
-      "t1": 285.333,
-      "frames": 2410,
+      "f0": 4436,
+      "f1": 6844,
+      "t0": 184.833,
+      "t1": 285.167,
+      "frames": 2408,
       "part": "out/parts/ep02_act3.mkv"
     },
     {
@@ -138,11 +138,11 @@
       ],
       "page": "src/ep02_act4.html",
       "mode": "act4",
-      "f0": 6848,
-      "f1": 9924,
-      "t0": 285.333,
-      "t1": 413.5,
-      "frames": 3076,
+      "f0": 6844,
+      "f1": 9938,
+      "t0": 285.167,
+      "t1": 414.083,
+      "frames": 3094,
       "part": "out/parts/ep02_act4.mkv"
     },
     {
@@ -156,11 +156,11 @@
       ],
       "page": "src/ep02_act5.html",
       "mode": "act5",
-      "f0": 9924,
+      "f0": 9938,
       "f1": 12072,
-      "t0": 413.5,
+      "t0": 414.083,
       "t1": 503,
-      "frames": 2148,
+      "frames": 2134,
       "part": "out/parts/ep02_act5.mkv"
     }
   ]

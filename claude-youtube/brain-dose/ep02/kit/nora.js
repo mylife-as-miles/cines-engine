@@ -122,7 +122,7 @@
  *     540 px tall. At the same x, y, scale the mouth is the same place and size at 12 and at 28 (row 1 to row 2's
  *     match cut), and sing draws the same shape. look: a number is the rig's (above .5 = front on); a name or [dx, dy]
  *     is where her eyes go (= eyes). info as for the figure: mouth (= x, y), eye, head, shoulderB, shoulderF and, at
- *     12, button {x, y, r} (the red button, about 0.07 x the head's height across).
+ *     12, button {x, y, r} (the red button; r is about .07 x the head's height: 37 px at scale 1).
  *   POPP.ep02.noraHand(g, {x, y, scale, rot, layer: 'back' | 'front', thumb: {x, y}, press 0-1, shake, t | drawing, hand, lw})
  *     Her hand round the phone, in two layers so the page draws the phone between them:
  *       const h = noraHand(g, {layer: 'back', x, y, scale, ...}); phone(g, x, y, scale, {...}); noraHand(g, {layer: 'front', ...same});
