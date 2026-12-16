@@ -77,7 +77,401 @@ vo.ROOT = EP02
 vo.SCRIPT = os.path.join(VO, 'script.json')
 vo.VO = VO
 vo.TAKES = os.path.join(VO, 'takes')
-vo.PICKS, vo.PICK_WHY = {                   # the hand-fixed pick, and the two lines that had a second set of retakes
+vo.PICKS, vo.PICK_WHY = {}, {}
+SR = vo.SR
+LEDGER = os.path.join(vo.TAKES, 'requests.jsonl')
+CHECK = os.path.join(VO, 'check.json')
+COPY = os.path.join(EP02, 'script', 'Brain_Dose_Ep02_Draft_02.txt')
+assert vo.VOICE == 'voice_6hu17124neiz' and vo.MODEL == 'gemini-3.8-flash-tts', (vo.VOICE, vo.MODEL)
+WORDS = 973
+
+# ---------------------------------------------------------------- the word check's rules
+E.YEARS.update({'2000': 'two thousand', '2009': 'two thousand and nine', '2014': 'twenty fourteen'})   # as Whisper writes them
+vo.SOUNDALIKE.update({         # Whisper's spellings of the same sounds, not misreads (the script's word -> what may be heard)
+    'nora': {'norah'}, "nora's": {"norah's"}, 'ellie': {'elly', 'elli'}, "ellie's": {"elly's"},
+    'ann': {'anne'}, 'hackmann': {'hackman', 'hakman'}, 'clark': {'clarke'}, 'freda': {'frieda', 'freida', 'freeda'},
+    'mcmanus': {'macmanus', 'mcmanis'}, 'lovibond': {'lovabond', 'luvibond', 'lovebond', 'loveybond', 'lovibon', 'loveband', 'lovaband', 'lovabonde', 'loviebond'},
+    'mitchell': {'mitchel'}, 'erin': {'aaron', 'eryn', 'erinn'}, 'minard': {'minnard', 'mynard'}, 'alison': {'allison', 'alyson', 'allyson'},
+    'brady': {'bradey'}, 'menzies': {'menzes', 'mensies', 'menzeis'}, 'stefan': {'stephan', 'steffan', 'steffen', 'stefon'},
+    'hofmann': {'hoffman', 'hoffmann', 'hofman'}, 'aleena': {'alina', 'aleina', 'alena', 'elina', 'alyna'}, 'hay': {'hey', 'haye'},
+    'brooks': {'brookes'}, 'sigmund': {'siegmund'}, 'behaviour': {'behavior'}, 'coloured': {'colored'}})
+_norm_e = E.norm_words
+
+
+def norm_words(s):
+    """Ep01's word normalising (plain letters, numbers said, hyphens split), after joining what Whisper may write in two"""
+    s = s.replace('’', "'").replace('‘', "'")
+    s = re.sub(r"\b[Ll][ou]v\w{0,3}[ -][Bb]ond\b", 'Lovibond', s)       # "Lovi Bond": the same sounds
+    s = re.sub(r"\b[Mm]a?c[ -][Mm]anus\b", 'McManus', s)
+    s = re.sub(r"\b([Bb])efore hand\b", r'\1eforehand', s)
+    s = re.sub(r"\b[Ww]ood[- ]?[Bb]rooke?s\b", 'Wood Brooks', s)         # "Woodbrooks": the same sounds
+    return _norm_e(s)
+
+
+vo.norm_words = norm_words
+
+# ---------------------------------------------------------------- requests
+N_TAKES = 3                    # takes 1-3 of every line
+RETAKES = (4, 5, 6)            # the retake round
+RETAKES_2 = (7, 8, 9)          # a second set for a line that already has takes 4-6 (the director, 16 December: N19, N31)
+RETAKE_LINES = 12              # at most this many sets of three (NARRATION.md): 36 requests
+CUE, SLOW, LOW = E.PACE_CUE, E.SLOW, E.LOW     # 'at a relaxed, measured pace', 'at a slow, deliberate pace', 'low and even'
+REFUSAL = re.compile(r'HTTP 40[23]\b|\b429\b|quota|rate.?limit|resource.?exhausted|\bcap\b|credits?\b.*deplet|'
+                     r'payment.?required|billing|prepay', re.I)       # the Shorts' list (14 December: HTTP 402, credits depleted)
+# the retake round: a line's own style, or one style a take, and why (id -> (style(s), why)); else retake_style().
+# What round 1 measured: the slow cue takes a line about 14 % slower than the measured one; 'calm, observational'
+# reads slower than 'calm, dry'; a line with no pace cue at all read fastest (N04 180-192 wpm, N07a 216-240).
+_OBS, _YEAR = 'calm, observational', 'the year is said in full, "two thousand and nine", with the word "and"'
+_PLAINQ = 'calm, dry, a plain question, every word given its time, ' + E.LOW + ', ' + E.SLOW
+_OBSQ = 'calm, observational, a quiet question, ' + E.LOW + ', ' + E.SLOW
+RESTYLE = {
+    'N04': ('dry, a small smile, ' + E.SLOW, 'every take fast (179-192 wpm) with no pace cue: the slow cue'),
+    'N07a': ([_OBS + ', ' + E.SLOW, 'calm, dry, unhurried, every word given its time, ' + E.SLOW, _OBS + ', then dry, ' + E.SLOW],
+             "every take fast (216-240 wpm) as 'calm, dry' with no cue: the slow cue, and the slower register"),
+    'N07b': ([_OBSQ, _PLAINQ, _OBSQ], 'a 12-word question at 182-209 wpm even with the slow cue: a slower register as well'),
+    'N10a': ([_OBS + ', ' + E.SLOW, 'calm, dry, plain, ' + E.SLOW, _OBS + ', ' + E.SLOW],
+             'every take fast (191-209 wpm) with the measured cue: the slow cue'),
+    'N13': (['calm, plain, perfectly sincere, ' + E.LOW + ', ' + E.SLOW] * 2 + ['calm, quiet, perfectly sincere, ' + E.LOW + ', ' + E.SLOW],
+            "every take fast (191-198 wpm) and high (104.5-105.1 Hz) as 'warm, inviting': plain and sincere, low, the slow cue"),
+    'N19': (['clear, matter-of-fact, ' + E.PACE_CUE + '; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez; ' + _YEAR] * 2
+            + ['clear, matter-of-fact, ' + E.PACE_CUE + '; ' + _YEAR],
+            "t2 and t3 say 'two thousand nine' (no 'and'); t1 says it but clips Lovibond to two syllables"),
+    'N21': (['clear, matter-of-fact, ' + E.SLOW] * 2 + ['calm, matter-of-fact, ' + E.LOW + ', ' + E.SLOW],
+            'every take fast (180-192 wpm) with the measured cue: the slow cue'),
+    'N28c': (['gentle, a quiet question to the listener, ' + E.LOW + ', ' + E.SLOW, 'calm, dry, a plain question, ' + E.LOW,
+              'calm, dry, a plain question, ' + E.LOW + ', ' + E.SLOW], 'every take high (102.7-113.6 Hz; the limit is 102.1)'),
+    'N31': (['gentle, a quiet question to the listener, ' + E.LOW + ', ' + E.SLOW, _PLAINQ, _OBSQ],
+            'a 14-word question at 194 and 210 wpm; the one take in the band (163) is high (106.9 Hz)'),
+    'N34': ('calm, quiet, ' + E.LOW + ', ' + E.SLOW, 'fast with the measured cue (172-184 wpm); the slow take is in the band but high (108.8 Hz)'),
+}
+
+
+# The second set (takes 7-9), asked for by the director for the two lines no take had right. What takes 1-6 showed:
+# a hint in the style does not decide how a name or the year is said (the "and" was said in 2 of 6 with and without
+# the hint; Minard came out five ways), so these takes are steered in the text itself: a name is spelt as it should
+# sound and the year is written so that its "and" stands as a word of its own. The words are the script's (same_words).
+_N19 = ('Peter {lov}, Christopher Mitchell, Erin Minnerd, Alison Brady and Ross Menzies tested that question in {year}. '
+        'First, people learned which coloured squares predicted a shock.')
+_N31 = 'And what do you never get to find out, if you keep closing it?'      # a comma: a breath before the condition
+SAY = {('N19', 7): _N19.format(lov='Luvvibond', year='2000 and nine'),
+       ('N19', 8): _N19.format(lov='Luvvibond', year='two thousand and-nine'),
+       ('N19', 9): _N19.format(lov='Lovibond', year='2000 and nine'),
+       ('N31', 7): _N31, ('N31', 8): _N31, ('N31', 9): _N31}
+RESPELT = {'luvvibond': 'lovibond', 'minnerd': 'minard'}     # a name as sent -> the script's
+_N19_S = 'clear, matter-of-fact, ' + E.LOW + ', ' + E.PACE_CUE + '; the surname {lov}, Minnerd is said MIN-erd with the stress on MIN, ' \
+         'and Menzies is said MEN-zeez; ' + _YEAR
+RESTYLE_2 = {
+    'N19': ([_N19_S.format(lov='Luvvibond is said LUV-ih-bond')] * 2 + [_N19_S.format(lov='Lovibond is pronounced LUV-ih-bond')],
+            "takes 1-6: none says the 'and' of the year and all three names; t2 has the names, t1 the 'and'"),
+    'N31': (['clear, matter-of-fact, slow and plain, ' + E.LOW + ', ' + E.SLOW, 'calm, quiet, slow and plain, ' + E.LOW + ', ' + E.SLOW,
+             'clear, matter-of-fact, slow and plain, ' + E.LOW + ', ' + E.SLOW],
+            "takes 1-6: fast (180-210 wpm) or high; asked as a 'gentle, quiet question' it is rushed, so the plain register of the study lines"),
+}
+
+
+def same_words(sent_text, script_text):
+    """a take's text as sent says the script's words: the same after the word rules, a respelt name read as its own"""
+    return [RESPELT.get(w, w) for w in norm_words(sent_text)] == norm_words(script_text)
+
+
+def budget():
+    """every request the spec allows: 3 takes a line, plus the capped retake round (lines x 3 + 36)"""
+    return len(lines()) * N_TAKES + RETAKE_LINES * len(RETAKES)
+
+
+def lines():
+    return vo.load_script()['lines']
+
+
+def take_path(lid, n):
+    return os.path.join(vo.TAKES, f'{lid}_t{n}.wav')
+
+
+def take_no(f):
+    return int(re.search(r'_t(\d+)\.wav$', f).group(1))
+
+
+def style_for(line, n):
+    """the style take n of a line is requested with (script.json: 'style', or 'styles' for a take of its own)"""
+    return line.get('styles', {}).get(str(n), line['style'])
+
+
+def ledger():
+    return [json.loads(x) for x in open(LEDGER) if x.strip()] if os.path.exists(LEDGER) else []
+
+
+def sent(L=None):
+    """the requests that went out: one 'sent' line each, written before the request"""
+    return [r for r in (ledger() if L is None else L) if r.get('phase') == 'sent']
+
+
+def log(entry):
+    os.makedirs(vo.TAKES, exist_ok=True)
+    with open(LEDGER, 'a') as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + '\n'); f.flush(); os.fsync(f.fileno())
+
+
+def now():
+    return time.strftime('%Y-%m-%dT%H:%M:%S')
+
+
+def take_styles():
+    """the style each take was requested with, from the ledger"""
+    return {(r['id'], r['take']): r['style'] for r in ledger() if 'style' in r}
+
+
+def ids():
+    a = sys.argv[2:]; skip = set()
+    for flag in ('--out', '--row-gap'):
+        if flag in a: skip.add(a[a.index(flag) + 1])
+    known = {l['id'] for l in lines()}
+    got = [x for x in a if not x.startswith('--') and x not in skip]
+    bad = [x for x in got if x not in known]
+    if bad:
+        raise SystemExit(f'not a line id: {bad}')
+    return set(got)
+
+
+def run_jobs(jobs):
+    """send each (line, take, style) once, one at a time, the ledger first; stop at the first failure of any kind"""
+    L = ledger(); done = {(r['id'], r['take']) for r in sent(L)}
+    todo = [(l, n, s) for l, n, s in jobs if (l['id'], n) not in done and not os.path.exists(take_path(l['id'], n))]
+    lost = [(l['id'], n) for l, n, s in jobs if (l['id'], n) in done and not os.path.exists(take_path(l['id'], n))]
+    spent = len(sent(L))
+    retaken = {(i, (n - 1) // 3) for i, n in done if n > N_TAKES} | {(l['id'], (n - 1) // 3) for l, n, s in todo if n > N_TAKES}
+    over = spent + len(todo) > budget()
+    order = {l['id']: k for k, l in enumerate(lines())}
+    which = ', '.join(sorted({l['id'] for l, _, _ in todo}, key=order.get)) or 'none'
+    dur = sum(len(l['text'].split()) for l, _, _ in todo) / 146 * 60
+    print(f"{len(todo)} requests to send ({which}); {spent} in the ledger; budget {budget()} "
+          f"({len(lines())} lines x {N_TAKES} + {RETAKE_LINES} x {len(RETAKES)}); retake sets {len(retaken)} of {RETAKE_LINES}; "
+          f"about {dur:.0f} s of audio, about ${dur / 10 * 0.00225:.3f}", flush=True)
+    if lost:
+        print('sent before, no file, never sent again:', lost)
+    for l, n, s in todo:
+        if s != l['style']:
+            print(f"  {l['id']} take {n}: [{s}]")
+        if (l['id'], n) in SAY:
+            if not same_words(SAY[(l['id'], n)], l['text']):
+                raise SystemExit(f"REFUSED: {l['id']} take {n}: the text to send does not say the script's words")
+            print(f"  {l['id']} take {n} is sent as: {SAY[(l['id'], n)]}")
+    if len(retaken) > RETAKE_LINES:
+        raise SystemExit(f'REFUSED: {len(retaken)} sets of retakes; the round is capped at {RETAKE_LINES}')
+    if over:
+        raise SystemExit(f'REFUSED: {spent} requests in the ledger + {len(todo)} would pass the budget of {budget()}')
+    if '--dry' in sys.argv:
+        print('dry run, nothing sent: within the budget', flush=True)
+        return
+    if '--go' not in sys.argv:
+        raise SystemExit("paid TTS: run with --go, and only once the author's go has been relayed (or --dry)")
+    vo.call = S.call_once                     # each request sent once, never resent (vo.call backs off and resends)
+    for k, (l, n, s) in enumerate(todo, 1):
+        txt = SAY.get((l['id'], n), l['text'])                         # the text as sent (the ledger's 'text')
+        base = {'id': l['id'], 'take': n, 'model': vo.MODEL, 'voice': vo.VOICE, 'text': txt, 'style': s}
+        log(dict(base, phase='sent', at=now()))                       # the ledger first
+        try:
+            out, mime = vo.speak_one(dict(l, style=s, text=txt), n)             # vo.py's request (vo_shorts.body()); logs its result
+        except BaseException as e:
+            msg = f'{type(e).__name__}: {e}'[:600]; refused = bool(REFUSAL.search(msg))
+            log(dict(base, failed=msg, refused=refused, at=now()))
+            print(f"{k}/{len(todo)} {l['id']} t{n} FAILED {msg}", flush=True)
+            raise SystemExit(('REFUSED (payment, quota, cap or rate limit)' if refused else 'a request failed') +
+                             f": stopped after {k} of {len(todo)}; nothing retried; {len(todo) - k} not sent")
+        print(f"{k}/{len(todo)} {l['id']} t{n} {mime} {os.path.getsize(out) / 48000:.1f} s", flush=True)
+    print('sent', len(todo), '; in the ledger now', len(sent()), 'of', budget(), flush=True)
+
+
+def cmd_speak():
+    only = ids()
+    run_jobs([(l, n, style_for(l, n)) for l in lines() if not only or l['id'] in only for n in range(1, N_TAKES + 1)])
+
+
+def retake_style(line, flags):
+    """the retake round's style, from the pick's flags: fast -> the measured cue (or, if it has it, the slow one);
+    slow -> without the cue; high -> 'low and even'; low -> without it; a misread or a timbre flag -> the same style"""
+    s = line['style']
+
+    def drop(s, c):                               # a cue is a phrase with a comma of its own: take it out whole
+        return s.replace(', ' + c, '').replace(c + ', ', '').replace(c, '').strip(' ,')
+    if any(f.startswith('pace fast') for f in flags):
+        s = s.replace(CUE, SLOW) if CUE in s else s if SLOW in s else s + ', ' + CUE
+    if any(f.startswith('pace slow') for f in flags):
+        s = s.replace(SLOW, CUE) if SLOW in s else drop(s, CUE)
+    if any(f.startswith('pitch high') for f in flags) and LOW not in s:
+        s += ', ' + LOW
+    if any(f.startswith('pitch low') for f in flags) and LOW in s:
+        s = drop(s, LOW)
+    return s
+
+
+def cmd_retake():
+    rep = json.load(open(CHECK)); only = ids(); by_id = {l['id']: l for l in lines()}
+    had = {(r['id'], (r['take'] - 1) // 3) for r in sent() if r['take'] > N_TAKES}       # the sets of three already sent
+
+    def next_set(lid):
+        """takes 4-6, then 7-9; a set that is already in the ledger is the one to finish"""
+        return RETAKES if (lid, (RETAKES[0] - 1) // 3) not in had else RETAKES_2
+    want = [(lid, L) for lid, L in rep['lines'].items() if lid in by_id and (lid in only if only else L.get('retake'))]
+    want.sort(key=lambda x: x[1]['takes'][[take_no(t['file']) for t in x[1]['takes']].index(x[1]['pick'])].get('pick_score', 0))
+    room = RETAKE_LINES - len(had - {(lid, (next_set(lid)[0] - 1) // 3) for lid, _ in want})
+    if len(want) > room:
+        print('capped at', RETAKE_LINES, 'sets; not retaken:', [lid for lid, _ in want[room:]])
+        want = want[:room]
+    jobs = []
+    for lid, L in sorted(want, key=lambda x: list(by_id).index(x[0])):
+        pk = next(t for t in L['takes'] if take_no(t['file']) == L['pick'])
+        flags = pk.get('flags', []) + [f'misread {o}' for o in pk.get('ops', [])]
+        nos = next_set(lid); table = RESTYLE if nos == RETAKES else RESTYLE_2
+        s, why = table[lid] if lid in table else (retake_style(by_id[lid], flags), 'by the flags')
+        ss = list(s) if isinstance(s, (list, tuple)) else [s] * len(nos)      # one style, or one a take
+        assert len(ss) == len(nos), lid
+        print(f"{lid} pick t{L['pick']} {flags} (takes {nos[0]}-{nos[-1]}: {why})")
+        jobs += [(by_id[lid], n, st) for n, st in zip(nos, ss)]
+    run_jobs(jobs)
+
+
+# ---------------------------------------------------------------- plan
+def recording_copy():
+    """pages 10-11 of the draft, the clean recording copy, as one string (straight quotes, single spaces)"""
+    out, on = [], False
+    for ln in open(COPY, encoding='utf-8').read().replace('\f', '\n').split('\n'):
+        s = ln.strip()
+        if 'RECORDING COPY' in s:
+            on = 'title'; continue                 # the page header; the next line is the title with the page's window
+        if on == 'title':
+            if s: on = True
+            continue
+        if on is True:
+            if s.startswith('THE RELIEF MACHINE'):
+                on = False
+            elif s:
+                out.append(s)
+    s = ' '.join(out)
+    for a, b in (('’', "'"), ('‘', "'"), ('“', '"'), ('”', '"')):
+        s = s.replace(a, b)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def mmss(t):
+    return f'{int(t // 60)}:{t % 60:06.3f}'
+
+
+def clock(s):
+    m, x = s.split(':'); return int(m) * 60 + int(x)
+
+
+# what Whisper may write for the names and years: each must read as no error; the misreads must not
+HEARD_AS = {
+    'N09a': ['In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia.',
+             'In two thousand, Ann Hackmann, David Clarke and Freda Mac Manus interviewed twenty-two people with social phobia.'],
+    'N12a': ['Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology.'],
+    'N19': ['Peter Lovibond, Christopher Mitchell, Aaron Minard, Allison Brady, and Ross Menzies tested that question in 2009. '
+            'First, people learned which colored squares predicted a shock.',
+            'Peter Lovi Bond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in two '
+            'thousand and nine. First, people learned which coloured squares predicted a shock.'],
+    'N26': ["As Stephan Hoffman and Alina Hay point out, avoidance can protect you. Norah's machine has one small design flaw. "
+            "It works in every room."],
+    'N28a': ['For a study published in 2014, Allison Wood Brooks asked people to sing in front of a stranger.'],
+}
+MISHEARD_AS = {
+    'N09a': ['In 2000, Ann Hackman, David Clark and Freda McManus interviewed 20 people with social phobia.',
+             'In 2001, Ann Hackman, David Clark and Freda McManus interviewed 22 people with social phobia.'],
+    'N12a': ['Alfred Adler was interested in the goals our behavior serves. That way of thinking is called theology.'],
+    'N19': ['Peter Lovibond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in 2019. '
+            'First, people learned which colored squares predicted a shock.',
+            'Peter Lovibond, Christopher Mitchell, Erin Maynard, Alison Brady and Ross Menzies tested that question in 2009. '
+            'First, people learned which colored squares predicted a shock.'],
+    'N28a': ['For a study published in 2040, Alison Wood Brooks asked people to sing in front of a stranger.'],
+}
+
+
+def selftest():
+    """no audio, no request: the word check against spellings Whisper may give, and the request body against vo_shorts'"""
+    by_id = {l['id']: l for l in lines()}; ok = True
+    for good, heard in ((True, HEARD_AS), (False, MISHEARD_AS)):
+        for lid, alts in heard.items():
+            ref = norm_words(by_id[lid]['text'])
+            for h in alts:
+                e, ops = vo.word_errors(ref, norm_words(h)); ok &= (e == 0) == good
+                print(f"  word check {lid}: {'right read' if good else 'misread  '} -> {e} error(s) {ops}")
+    print('word check self-test:', 'passes' if ok else 'FAILS')
+
+    class Caught(Exception):
+        pass
+    seen = {}
+
+    def catch(b):                                 # vo.speak_one's request, caught before it is sent
+        seen['body'] = b; raise Caught()
+    l = dict(by_id['N01a']); keep = vo.call; vo.call = catch
+    try:
+        vo.speak_one(l, 0)                        # take 0 never exists; nothing is sent, saved or logged
+    except Caught:
+        pass
+    finally:
+        vo.call = keep
+    same = seen.get('body') == S.body(l)
+    print("request body: vo.speak_one's is", 'identical to' if same else 'DIFFERENT FROM', 'vo_shorts.body()')
+    print(' ', json.dumps(S.body(l), ensure_ascii=False))
+    return ok and same
+
+
+def cmd_plan():
+    script = vo.load_script(); L = script['lines']; rows = {r['row']: r for r in script['rows']}
+    for l in L:
+        print(f"{l['id']:5} r{l['row']:02d} {rows[l['row']]['t0']} {l['kind']:8} {len(l['text'].split()):3}w  [{l['style']}]  {l['text']}")
+        for n, s in sorted(l.get('styles', {}).items()):
+            print(f"{'':10}take {n}: [{s}]")
+    n = sum(len(l['text'].split()) for l in L); copy = recording_copy(); mine = ' '.join(l['text'] for l in L)
+    print(f"\nwords: {n} (the spec: {WORDS}); the recording copy (pages 10-11): {len(copy.split())} words; "
+          f"script.json against it, word for word: {'IDENTICAL' if copy == mine else 'DIFFERENT'}")
+    if copy != mine:
+        a, b = copy.split(), mine.split()
+        k = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        print('  first difference at word', k, a[max(0, k - 3):k + 4], b[max(0, k - 3):k + 4])
+    print(f"lines: {len(L)} in {len({l['row'] for l in L})} rows; kinds {dict((k, sum(1 for l in L if l['kind'] == k)) for k in dict.fromkeys(l['kind'] for l in L))}")
+    print(f"word-check tokens (hyphens split): {sum(len(norm_words(l['text'])) for l in L)}")
+    by_id = {l['id']: l for l in L}; okh = True
+    print(f"holds: head {script['head_s']:.2f} s", end='')
+    for h in script['holds']:
+        end = by_id[h['after']]['text'].endswith(h['words'].lstrip('.')); okh &= end
+        print(f"; {h['after']} {h['s']:.2f}" + ('' if end else ' (WORDS DO NOT MATCH)'), end='')
+    print(f"; tail {script['tail_s']:.2f} s | {len(script['holds'])} holds, {sum(h['s'] for h in script['holds']):.2f} s"
+          f" + head and tail; the hold words end their lines: {okh}")
+    sp = sent()
+    print(f"first round: {len(L) * N_TAKES} requests; retake round at most {RETAKE_LINES * len(RETAKES)}; budget {budget()}; "
+          f"in the ledger now: {len(sp)} sent, {sum(1 for r in ledger() if 'failed' in r)} failed")
+    ok = selftest()
+    if n != WORDS or copy != mine or not okh or not ok or len({l['id'] for l in L}) != len(L):
+        raise SystemExit('PLAN FAILS: see above')
+    print('plan: passes')
+
+
+# ---------------------------------------------------------------- pace, voice, timing
+WPM = (125.0, 170.0)           # a line's in-line pace, as assembled (NARRATION.md's acceptance); Ep01's picks: 146
+WPM_KEEP = (127.0, 168.0)      # sentence breaks move inside SENT to keep a line this far inside it
+SHORT_Q = 8                    # the hooks and the short questions are held to the voice, not to the pace band;
+#                                a question is short at this many words or fewer, a longer one is held to the band too
+
+
+def pace_free(kind, text):
+    """a hook, or a short question: outside the pace band by the acceptance list's own exception"""
+    return kind == 'hook' or (kind == 'question' and len(text.split()) <= SHORT_Q)
+
+HEAD_TOL = 0.010               # the holds: exact to 10 ms
+GAP = 0.55                     # between two lines of one row (Ep01's figure)
+ROW_GAP = 1.10                 # between two rows, nominal (Ep01's between sections) ...
+ROW_GAP_RANGE = (0.85, 1.40)   # ... and the range it may be scaled in to land the last word
+SENT = (0.45, 0.70)            # a sentence break inside a take: the read's own pause, held inside this range
+CAP = E.CAP                    # a silence inside a sentence longer than 0.30 s is cut to 0.25 s (Ep01's)
+LAST_WORD = 485.0              # 8:05, so that the film is 8:23 with the 16-second final take and wordmark
+FIVE = ('N23b', 300.0, 315.0)  # "You've been here for five minutes" must start between 5:00 and 5:15
+LENGTH_TOL = 0.5               # the length pass stops when the last word, at the widest between-row gap, is this near its target (s)
+# The pass ran once, for the first delivery, and moved these seven lines. They are fixed here since: when N19 and N31
+# got their takes 7-9 no other line's pick was to change (the director). None: let the pass search again.
+LENGTH_FIXED = {'N01a': 3, 'N04': 4, 'N05': 3, 'N06': 3, 'N11': 2, 'N33': 3, 'N35': 3}
+LENGTH_LOSS = 2.5              # ... and never gives a line a take that scores worse than its best by more than this (a flag is 3)
+PICKS = {'N36': 2}             # a pick fixed by hand (id -> take): the length pass leaves it
+PICK_WHY = {                   # the hand-fixed pick, and the two lines that had a second set of retakes
     'N36': "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in "
            "the track (as 'who laughed' on its own); t2 is heard as 'laughed' every way. The phoneme recogniser hears l-ae-f-t in both",
     'N19': "kept at t2 after nine takes: none has both the 'and' of the year and all three names (the director's rule: then t2, the "
