@@ -1,0 +1,625 @@
+{
+ "rank_query": "a calm, warm male narrator speaking clearly and unhurried, close to the microphone",
+ "lines": {
+  "N02a": {
+   "row": 2,
+   "kind": "story",
+   "text": "Sixteen years later, she's recording herself singing in an empty bedroom.",
+   "style": "calm, observational, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N02a_t1.wav",
+     "style": "calm, observational, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 5.99,
+     "speech_s": 5.98,
+     "wpm_read": 110.4,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.38,
+     "f0_sentences": [
+      89.4
+     ],
+     "end_st": -0.2,
+     "peak": 0.844,
+     "rate_wps": 2.39,
+     "timbre_dist": 3.14,
+     "wpm": 121.8,
+     "edit_s": 5.42,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace slow 121.8 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N02a_t2.wav",
+     "style": "calm, observational, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 5.27,
+     "speech_s": 5.27,
+     "wpm_read": 125.2,
+     "f0_median": 106.3,
+     "f0_p90_p10": 1.46,
+     "f0_sentences": [
+      106.3
+     ],
+     "end_st": -2.9,
+     "peak": 0.812,
+     "rate_wps": 2.46,
+     "timbre_dist": 3.44,
+     "wpm": 133.1,
+     "edit_s": 4.96,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch high 106.3 Hz"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N02a_t3.wav",
+     "style": "calm, observational, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 5.67,
+     "speech_s": 5.63,
+     "wpm_read": 117.2,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.64,
+     "f0_sentences": [
+      93.6
+     ],
+     "end_st": 5.6,
+     "peak": 0.85,
+     "rate_wps": 2.38,
+     "timbre_dist": 4.17,
+     "wpm": 129.7,
+     "edit_s": 5.09,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N02b": {
+   "row": 2,
+   "kind": "story",
+   "text": "She reaches the exact same note. And hears that laugh again. The room is empty.",
+   "style": "calm, dry, plain, no lift at the end",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N02b_t1.wav",
+     "style": "calm, dry, plain, no lift at the end",
+     "ends": ".",
+     "seconds": 6.08,
+     "speech_s": 6.06,
+     "wpm_read": 148.5,
+     "f0_median": 81.0,
+     "f0_p90_p10": 1.2,
+     "f0_sentences": [
+      80.8,
+      82.2,
+      83.9
+     ],
+     "end_st": -0.9,
+     "peak": 0.819,
+     "rate_wps": 3.44,
+     "timbre_dist": 2.91,
+     "wpm": 162.2,
+     "edit_s": 5.55,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch low 81.0 Hz"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N02b_t2.wav",
+     "style": "calm, dry, plain, no lift at the end",
+     "ends": ".",
+     "seconds": 6.32,
+     "speech_s": 6.31,
+     "wpm_read": 142.6,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.4,
+     "f0_sentences": [
+      94.7,
+      90.4,
+      87.8
+     ],
+     "end_st": -0.5,
+     "peak": 0.835,
+     "rate_wps": 3.34,
+     "timbre_dist": 2.24,
+     "wpm": 163.6,
+     "edit_s": 5.5,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N02b_t3.wav",
+     "style": "calm, dry, plain, no lift at the end",
+     "ends": ".",
+     "seconds": 6.61,
+     "speech_s": 6.59,
+     "wpm_read": 136.6,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.39,
+     "f0_sentences": [
+      89.9,
+      97.5,
+      95.8
+     ],
+     "end_st": -2.0,
+     "peak": 0.835,
+     "rate_wps": 3.2,
+     "timbre_dist": 2.8,
+     "wpm": 151.8,
+     "edit_s": 5.93,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N03": {
+   "row": 3,
+   "kind": "question",
+   "text": "If something happened to you sixteen years ago, how is it still making decisions for you today?",
+   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N03_t1.wav",
+     "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+     "ends": "?",
+     "seconds": 6.46,
+     "speech_s": 6.45,
+     "wpm_read": 158.1,
+     "f0_median": 99.5,
+     "f0_p90_p10": 1.8,
+     "f0_sentences": [
+      99.5
+     ],
+     "end_st": -1.5,
+     "peak": 0.807,
+     "rate_wps": 3.04,
+     "timbre_dist": 3.7,
+     "wpm": 168.0,
+     "edit_s": 6.07,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N03_t2.wav",
+     "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+     "ends": "?",
+     "seconds": 6.85,
+     "speech_s": 6.84,
+     "wpm_read": 149.1,
+     "f0_median": 101.5,
+     "f0_p90_p10": 2.57,
+     "f0_sentences": [
+      101.5
+     ],
+     "end_st": 1.9,
+     "peak": 0.818,
+     "rate_wps": 2.81,
+     "timbre_dist": 3.58,
+     "wpm": 155.0,
+     "edit_s": 6.58,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N03_t3.wav",
+     "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+     "ends": "?",
+     "seconds": 7.12,
+     "speech_s": 7.11,
+     "wpm_read": 143.5,
+     "f0_median": 94.7,
+     "f0_p90_p10": 2.04,
+     "f0_sentences": [
+      94.7
+     ],
+     "end_st": -0.5,
+     "peak": 0.802,
+     "rate_wps": 2.74,
+     "timbre_dist": 3.72,
+     "wpm": 148.5,
+     "edit_s": 6.87,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N04": {
+   "row": 4,
+   "kind": "story",
+   "text": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
+   "style": "dry, a small smile",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N04_t1.wav",
+     "style": "dry, a small smile",
+     "ends": ".",
+     "seconds": 9.53,
+     "speech_s": 9.53,
+     "wpm_read": 176.3,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.37,
+     "f0_sentences": [
+      90.4,
+      92.0,
+      92.0
+     ],
+     "end_st": -0.2,
+     "peak": 0.839,
+     "rate_wps": 3.57,
+     "timbre_dist": 2.22,
+     "wpm": 191.6,
+     "edit_s": 8.77,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace fast 191.6 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N04_t2.wav",
+     "style": "dry, a small smile",
+     "ends": ".",
+     "seconds": 9.78,
+     "speech_s": 9.78,
+     "wpm_read": 171.8,
+     "f0_median": 95.8,
+     "f0_p90_p10": 1.53,
+     "f0_sentences": [
+      88.4,
+      106.9,
+      93.6
+     ],
+     "end_st": -3.8,
+     "peak": 0.842,
+     "rate_wps": 3.44,
+     "timbre_dist": 2.3,
+     "wpm": 179.5,
+     "edit_s": 9.36,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace fast 179.5 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N04_t3.wav",
+     "style": "dry, a small smile",
+     "ends": ".",
+     "seconds": 10.92,
+     "speech_s": 10.78,
+     "wpm_read": 155.8,
+     "f0_median": 78.3,
+     "f0_p90_p10": 1.7,
+     "f0_sentences": [
+      85.5,
+      70.1,
+      78.5
+     ],
+     "end_st": -0.7,
+     "peak": 0.89,
+     "rate_wps": 3.2,
+     "timbre_dist": 2.5,
+     "wpm": 178.7,
+     "edit_s": 9.4,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch low 78.3 Hz",
+      "pace fast 178.7 wpm"
+     ],
+     "name_notes": []
+    }
+   ]
+  },
+  "N05": {
+   "row": 5,
+   "kind": "story",
+   "text": "It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully.",
+   "style": "calm, observational, at a relaxed, measured pace",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N05_t1.wav",
+     "style": "calm, observational, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 12.06,
+     "speech_s": 12.05,
+     "wpm_read": 149.4,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.42,
+     "f0_sentences": [
+      113.6,
+      90.9,
+      112.0,
+      115.9
+     ],
+     "end_st": null,
+     "peak": 0.831,
+     "rate_wps": 3.15,
+     "timbre_dist": 2.03,
+     "wpm": 162.3,
+     "edit_s": 11.09,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N05_t2.wav",
+     "style": "calm, observational, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 11.74,
+     "speech_s": 11.73,
+     "wpm_read": 153.5,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.46,
+     "f0_sentences": [
+      90.4,
+      100.6,
+      95.2,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.87,
+     "rate_wps": 3.15,
+     "timbre_dist": 1.96,
+     "wpm": 164.8,
+     "edit_s": 10.92,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N05_t3.wav",
+     "style": "calm, observational, at a relaxed, measured pace",
+     "ends": ".",
+     "seconds": 13.84,
+     "speech_s": 13.84,
+     "wpm_read": 130.1,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.55,
+     "f0_sentences": [
+      98.0,
+      88.1,
+      81.7,
+      115.2
+     ],
+     "end_st": 0.1,
+     "peak": 0.851,
+     "rate_wps": 3.03,
+     "timbre_dist": 2.57,
+     "wpm": 146.7,
+     "edit_s": 12.27,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N06": {
+   "row": 6,
+   "kind": "story",
+   "text": "There's the bus going past. There's the fan doing that thing it does. And there's the exact spot where somebody laughed. Except the microphone didn't pick it up.",
+   "style": "calm, dry, listing them evenly",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N06_t1.wav",
+     "style": "calm, dry, listing them evenly",
+     "ends": ".",
+     "seconds": 12.87,
+     "speech_s": 12.87,
+     "wpm_read": 130.5,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.46,
+     "f0_sentences": [
+      93.6,
+      86.6,
+      91.2,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.891,
+     "rate_wps": 2.76,
+     "timbre_dist": 2.92,
+     "wpm": 150.8,
+     "edit_s": 11.14,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N06_t2.wav",
+     "style": "calm, dry, listing them evenly",
+     "ends": ".",
+     "seconds": 12.5,
+     "speech_s": 12.5,
+     "wpm_read": 134.4,
+     "f0_median": 87.3,
+     "f0_p90_p10": 1.24,
+     "f0_sentences": [
+      92.5,
+      83.4,
+      92.0,
+      82.0
+     ],
+     "end_st": null,
+     "peak": 0.84,
+     "rate_wps": 3.07,
+     "timbre_dist": 1.85,
+     "wpm": 161.1,
+     "edit_s": 10.43,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N06_t3.wav",
+     "style": "calm, dry, listing them evenly",
+     "ends": ".",
+     "seconds": 14.37,
+     "speech_s": 14.37,
+     "wpm_read": 116.9,
+     "f0_median": 86.3,
+     "f0_p90_p10": 1.41,
+     "f0_sentences": [
+      85.8,
+      81.0,
+      93.1,
+      72.2
+     ],
+     "end_st": null,
+     "peak": 0.845,
+     "rate_wps": 2.66,
+     "timbre_dist": 1.91,
+     "wpm": 133.9,
+     "edit_s": 12.55,
+     "breaks_moved_s": 0.0,
+     "flags": [],
+     "name_notes": []
+    }
+   ]
+  },
+  "N07a": {
+   "row": 7,
+   "kind": "story",
+   "text": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
+   "style": "calm, dry",
+   "takes": [
+    {
+     "file": "audio/vo/takes/N07a_t1.wav",
+     "style": "calm, dry",
+     "ends": ".",
+     "seconds": 7.43,
+     "speech_s": 7.43,
+     "wpm_read": 218.0,
+     "f0_median": 80.8,
+     "f0_p90_p10": 1.66,
+     "f0_sentences": [
+      80.8,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.836,
+     "rate_wps": 4.58,
+     "timbre_dist": 2.41,
+     "wpm": 231.1,
+     "edit_s": 7.01,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch low 80.8 Hz",
+      "pace fast 231.1 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N07a_t2.wav",
+     "style": "calm, dry",
+     "ends": ".",
+     "seconds": 7.02,
+     "speech_s": 7.02,
+     "wpm_read": 230.8,
+     "f0_median": 82.0,
+     "f0_p90_p10": 1.45,
+     "f0_sentences": [
+      82.4,
+      81.5
+     ],
+     "end_st": 0.2,
+     "peak": 0.833,
+     "rate_wps": 4.34,
+     "timbre_dist": 1.94,
+     "wpm": 240.0,
+     "edit_s": 6.75,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pitch low 82.0 Hz",
+      "pace fast 240.0 wpm"
+     ],
+     "name_notes": []
+    },
+    {
+     "file": "audio/vo/takes/N07a_t3.wav",
+     "style": "calm, dry",
+     "ends": ".",
+     "seconds": 8.02,
+     "speech_s": 8.01,
+     "wpm_read": 202.2,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.89,
+     "f0_sentences": [
+      96.4,
+      67.0
+     ],
+     "end_st": null,
+     "peak": 0.854,
+     "rate_wps": 3.92,
+     "timbre_dist": 1.94,
+     "wpm": 216.3,
+     "edit_s": 7.49,
+     "breaks_moved_s": 0.0,
+     "flags": [
+      "pace fast 216.3 wpm"
+     ],
+     "name_notes": []
+    }
+   ]
+  }
+ },
+ "ep01_voice": {
+  "about": "the pilot's picked takes (P1, P2), the voice the episode must match",
+  "f0_median": 92.1,
+  "f0_range": [
+   82.7,
+   96.1
+  ],
+  "rate_wps": 2.75,
+  "rate_range": [
+   2.07,
+   2.89
+  ],
+  "timbre_db": [
+   6.3,
+   8.14,
+   2.48,
+   8.15,
+   8.91,
+   5.36,
+   4.58,
+   2.84,
+   -0.03,
+   -2.15,
+   -2.34,
+   -2.94,
+   -1.85,
+   -5.77,
+   -7.23,
+   -8.79,
+   -8.21,
+   -5.04,
+   -2.4
+  ],
+  "timbre_dist_max": 4.42,
+  "source": "ep01/audio/vo/check.json 'episode_ref'",
+  "limits": {
+   "pitch_hz": [
+    82.1,
+    102.1
+   ],
+   "timbre_dist_db": 5.42,
+   "wpm_in_line": [
+    125.0,
+    170.0
+   ],
+   "how": "vo_ep01.measure's rules: pitch within 10 Hz of the median, timbre within the picks' own spread + 1 dB"
+  }
+ }
+}

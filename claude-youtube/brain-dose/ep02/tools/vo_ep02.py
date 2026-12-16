@@ -1,0 +1,901 @@
+#!/usr/bin/env python3
+"""Brain Dose Episode 02 ("Is Your Past Really Controlling You?"): the narration, 973 words, on Episode 01's voice.
+The contract is design/NARRATION.md; the lines, their styles and the holds are audio/vo/script.json.
+
+    python3 tools/vo_ep02.py plan                  # no request: lines, styles, words (973, compared with the recording
+                                                   # copy word for word), the holds, the budget, one request body
+    python3 tools/vo_ep02.py speak --dry [ids]     # no request: what `speak --go` would send, against the budget
+    python3 tools/vo_ep02.py speak --go [ids]      # paid: takes 1-3 of every line (or the ids), one request at a time
+    $EP tools/vo_ep02.py check [ids] [--quick]     # pace, pitch, timbre against Ep01's voice; earshot; Whisper; the years
+                                                   # and names -> audio/vo/check.json with each line's pick and retake flag
+                                                   # (--quick: the measures only, no earshot, no Whisper, no pick)
+    python3 tools/vo_ep02.py retake --dry [ids]    # no request: the capped retake round as it would be sent
+    python3 tools/vo_ep02.py retake --go [ids]     # paid: takes 4-6 of the flagged lines, at most RETAKE_LINES lines
+    $EP tools/vo_ep02.py assemble [--row-gap S] [--no-whisper] [--out DIR]
+                                                   # the picks -> audio/vo/vo.wav (48 kHz, 24-bit, mono), words.json,
+                                                   # lines.json; Whisper on the whole track
+    $EP tools/vo_ep02.py verify [--rows]           # the acceptance list, measured on the delivered files alone
+                                                   # (--rows: Whisper again, one script row at a time)
+
+$EP is the earshot venv python (/home/user/leonxlnx/earshot/.venv/bin/python). Run from claude-youtube/brain-dose/ep02.
+`speak` and `retake` send paid TTS requests: they refuse to run without --go (given only once the author's go has been
+relayed), and never past budget() requests in the ledger (audio/vo/takes/requests.jsonl).
+
+The machinery is imported, never copied: pop-test/tools/vo.py (the request, the audio helpers, Whisper, the CTC word
+alignment, the zero-crossing cuts), ep01/tools/vo_ep01.py (the word rules, cut_take, align, set_gap, fade, the voiced
+rate and the timbre measure) and ep01-shorts/tools/vo_shorts.py (call_once, which sends a request once and never
+resends, and body(), the request shown by `plan`). The shared module is re-pointed at ep02/audio/vo, as vo_ep01.py and
+vo_shorts.py re-point it. Nothing under ep01/, ep01-shorts/ or pop-test/ is written (no bytecode either).
+
+What is Episode 02's own:
+- the ledger is written before the request: a 'sent' line goes in first, then the request goes out, then its result
+  line (vo.speak_one's on success, a 'failed' line otherwise). The budget counts the 'sent' lines, so a request that
+  failed, or a run that was killed mid-request, still counts and is never sent twice: a take number that is in the
+  ledger is not requested again, whether or not its file exists;
+- one request at a time; ANY failure stops the run (a payment, quota, cap or rate-limit answer is marked 'refused');
+  nothing is retried, by this tool or by the HTTP helper;
+- the budget is lines x 3 + 36 (NARRATION.md): takes 1-3 of each line, and a retake round of takes 4-6 for at most 12
+  lines, enforced against the ledger;
+- pace: Episode 01's reading (146 wpm in-line, 2.75 words a second of voiced time). A line is held to 125-170 wpm
+  measured as it will be assembled (first word to last word of the line, its sentence breaks set as `assemble` sets
+  them); the short questions and the hooks are held to the voice only;
+- voice: Episode 01's limits, from ep01/audio/vo/check.json 'episode_ref' (read, never written): pitch within 10 Hz of
+  its median, timbre no further from its mean than its own picks + 1 dB (vo_ep01.measure's rules);
+- the years are spelled out in the copy, and Whisper writes them as digits either way, so the check also reads how
+  each take says them (wav2vec2's own spelling: "two thousand AND nine" must have its "and");
+- the researchers' names: Whisper's spellings of the same sounds are not misreads (SOUNDALIKE); how a name is said is
+  read with a phoneme recogniser (wav2vec2-lv-60-espeak-cv-ft, cached locally) and compared with the director's guide;
+- the timing: the holds of NARRATION.md's table (script.json 'holds') are exact, speech end to next speech start;
+  0.55 s between lines of a row; the between-row gap is the one free figure, scaled within 0.85-1.40 s so the last
+  word ends near 8:05 and "You've been here for five minutes" starts between 5:00 and 5:15; sentence breaks inside a
+  take keep the read's own pause held in 0.45-0.70 s (and move inside that range, never outside it, when a line would
+  otherwise leave 125-170 wpm). Cuts are silence only, at zero crossings with 5 ms fades, as before.
+"""
+import json, os, re, sys, time
+
+sys.dont_write_bytecode = True                # importing the earlier episodes' tools must not write into their folders
+os.environ.setdefault('HF_HUB_OFFLINE', '1')  # the listening models are cached locally: no request for them either
+os.environ.setdefault('TRANSFORMERS_OFFLINE', '1')
+import numpy as np                            # noqa: E402
+
+EP02 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))     # brain-dose/ep02
+BD = os.path.normpath(os.path.join(EP02, '..'))
+EP01 = os.path.join(BD, 'ep01')
+POP = os.path.normpath(os.path.join(BD, '..', 'pop-test'))
+for _d in (os.path.join(POP, 'tools'), os.path.join(EP01, 'tools'), os.path.join(BD, 'ep01-shorts', 'tools')):
+    sys.path.insert(0, _d)
+import vo                                     # noqa: E402
+import vo_ep01 as E                           # noqa: E402  (Ep01's helpers and word rules)
+import vo_shorts as S                         # noqa: E402  (call_once and body; it points vo at the Shorts, so re-point)
+
+VO = os.path.join(EP02, 'audio', 'vo')
+vo.ROOT = EP02
+vo.SCRIPT = os.path.join(VO, 'script.json')
+vo.VO = VO
+vo.TAKES = os.path.join(VO, 'takes')
+vo.PICKS, vo.PICK_WHY = {}, {}
+SR = vo.SR
+LEDGER = os.path.join(vo.TAKES, 'requests.jsonl')
+CHECK = os.path.join(VO, 'check.json')
+COPY = os.path.join(EP02, 'script', 'Brain_Dose_Ep02_Draft_02.txt')
+assert vo.VOICE == 'voice_6hu17124neiz' and vo.MODEL == 'gemini-3.8-flash-tts', (vo.VOICE, vo.MODEL)
+WORDS = 973
+
+# ---------------------------------------------------------------- the word check's rules
+E.YEARS.update({'2000': 'two thousand', '2009': 'two thousand and nine', '2014': 'twenty fourteen'})   # as Whisper writes them
+vo.SOUNDALIKE.update({         # Whisper's spellings of the same sounds, not misreads (the script's word -> what may be heard)
+    'nora': {'norah'}, "nora's": {"norah's"}, 'ellie': {'elly', 'elli'}, "ellie's": {"elly's"},
+    'ann': {'anne'}, 'hackmann': {'hackman', 'hakman'}, 'clark': {'clarke'}, 'freda': {'frieda', 'freida', 'freeda'},
+    'mcmanus': {'macmanus', 'mcmanis'}, 'lovibond': {'lovabond', 'luvibond', 'lovebond', 'loveybond', 'lovibon'},
+    'mitchell': {'mitchel'}, 'erin': {'aaron', 'eryn', 'erinn'}, 'minard': {'minnard', 'mynard'}, 'alison': {'allison', 'alyson', 'allyson'},
+    'brady': {'bradey'}, 'menzies': {'menzes', 'mensies', 'menzeis'}, 'stefan': {'stephan', 'steffan', 'steffen', 'stefon'},
+    'hofmann': {'hoffman', 'hoffmann', 'hofman'}, 'aleena': {'alina', 'aleina', 'alena', 'elina', 'alyna'}, 'hay': {'hey', 'haye'},
+    'brooks': {'brookes'}, 'sigmund': {'siegmund'}, 'behaviour': {'behavior'}, 'coloured': {'colored'}})
+_norm_e = E.norm_words
+
+
+def norm_words(s):
+    """Ep01's word normalising (plain letters, numbers said, hyphens split), after joining what Whisper may write in two"""
+    s = s.replace('’', "'").replace('‘', "'")
+    s = re.sub(r"\b[Ll][ou]v\w{0,3}[ -][Bb]ond\b", 'Lovibond', s)       # "Lovi Bond": the same sounds
+    s = re.sub(r"\b[Mm]a?c[ -][Mm]anus\b", 'McManus', s)
+    s = re.sub(r"\b([Bb])efore hand\b", r'\1eforehand', s)
+    return _norm_e(s)
+
+
+vo.norm_words = norm_words
+
+# ---------------------------------------------------------------- requests
+N_TAKES = 3                    # takes 1-3 of every line
+RETAKES = (4, 5, 6)            # the retake round
+RETAKE_LINES = 12              # at most this many lines get one (NARRATION.md): 36 requests
+CUE, SLOW, LOW = E.PACE_CUE, E.SLOW, E.LOW     # 'at a relaxed, measured pace', 'at a slow, deliberate pace', 'low and even'
+REFUSAL = re.compile(r'HTTP 40[23]\b|\b429\b|quota|rate.?limit|resource.?exhausted|\bcap\b|credits?\b.*deplet|'
+                     r'payment.?required|billing|prepay', re.I)       # the Shorts' list (14 December: HTTP 402, credits depleted)
+RESTYLE = {}                   # the retake round: a line's own style and why (id -> (style, why)); else retake_style()
+
+
+def budget():
+    """every request the spec allows: 3 takes a line, plus the capped retake round (lines x 3 + 36)"""
+    return len(lines()) * N_TAKES + RETAKE_LINES * len(RETAKES)
+
+
+def lines():
+    return vo.load_script()['lines']
+
+
+def take_path(lid, n):
+    return os.path.join(vo.TAKES, f'{lid}_t{n}.wav')
+
+
+def take_no(f):
+    return int(re.search(r'_t(\d+)\.wav$', f).group(1))
+
+
+def style_for(line, n):
+    """the style take n of a line is requested with (script.json: 'style', or 'styles' for a take of its own)"""
+    return line.get('styles', {}).get(str(n), line['style'])
+
+
+def ledger():
+    return [json.loads(x) for x in open(LEDGER) if x.strip()] if os.path.exists(LEDGER) else []
+
+
+def sent(L=None):
+    """the requests that went out: one 'sent' line each, written before the request"""
+    return [r for r in (ledger() if L is None else L) if r.get('phase') == 'sent']
+
+
+def log(entry):
+    os.makedirs(vo.TAKES, exist_ok=True)
+    with open(LEDGER, 'a') as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + '\n'); f.flush(); os.fsync(f.fileno())
+
+
+def now():
+    return time.strftime('%Y-%m-%dT%H:%M:%S')
+
+
+def take_styles():
+    """the style each take was requested with, from the ledger"""
+    return {(r['id'], r['take']): r['style'] for r in ledger() if 'style' in r}
+
+
+def ids():
+    a = sys.argv[2:]; skip = set()
+    for flag in ('--out', '--row-gap'):
+        if flag in a: skip.add(a[a.index(flag) + 1])
+    known = {l['id'] for l in lines()}
+    got = [x for x in a if not x.startswith('--') and x not in skip]
+    bad = [x for x in got if x not in known]
+    if bad:
+        raise SystemExit(f'not a line id: {bad}')
+    return set(got)
+
+
+def run_jobs(jobs):
+    """send each (line, take, style) once, one at a time, the ledger first; stop at the first failure of any kind"""
+    L = ledger(); done = {(r['id'], r['take']) for r in sent(L)}
+    todo = [(l, n, s) for l, n, s in jobs if (l['id'], n) not in done and not os.path.exists(take_path(l['id'], n))]
+    lost = [(l['id'], n) for l, n, s in jobs if (l['id'], n) in done and not os.path.exists(take_path(l['id'], n))]
+    spent = len(sent(L))
+    retaken = {i for i, n in done if n > N_TAKES} | {l['id'] for l, n, s in todo if n > N_TAKES}
+    over = spent + len(todo) > budget()
+    order = {l['id']: k for k, l in enumerate(lines())}
+    which = ', '.join(sorted({l['id'] for l, _, _ in todo}, key=order.get)) or 'none'
+    dur = sum(len(l['text'].split()) for l, _, _ in todo) / 146 * 60
+    print(f"{len(todo)} requests to send ({which}); {spent} in the ledger; budget {budget()} "
+          f"({len(lines())} lines x {N_TAKES} + {RETAKE_LINES} x {len(RETAKES)}); retake lines {len(retaken)} of {RETAKE_LINES}; "
+          f"about {dur:.0f} s of audio, about ${dur / 10 * 0.00225:.3f}", flush=True)
+    if lost:
+        print('sent before, no file, never sent again:', lost)
+    for l, n, s in todo:
+        if s != l['style']:
+            print(f"  {l['id']} take {n}: [{s}]")
+    if len(retaken) > RETAKE_LINES:
+        raise SystemExit(f'REFUSED: {len(retaken)} lines would have retakes; the round is capped at {RETAKE_LINES}')
+    if over:
+        raise SystemExit(f'REFUSED: {spent} requests in the ledger + {len(todo)} would pass the budget of {budget()}')
+    if '--dry' in sys.argv:
+        print('dry run, nothing sent: within the budget', flush=True)
+        return
+    if '--go' not in sys.argv:
+        raise SystemExit("paid TTS: run with --go, and only once the author's go has been relayed (or --dry)")
+    vo.call = S.call_once                     # each request sent once, never resent (vo.call backs off and resends)
+    for k, (l, n, s) in enumerate(todo, 1):
+        base = {'id': l['id'], 'take': n, 'model': vo.MODEL, 'voice': vo.VOICE, 'text': l['text'], 'style': s}
+        log(dict(base, phase='sent', at=now()))                       # the ledger first
+        try:
+            out, mime = vo.speak_one(dict(l, style=s), n)             # vo.py's request (vo_shorts.body()); logs its result
+        except BaseException as e:
+            msg = f'{type(e).__name__}: {e}'[:600]; refused = bool(REFUSAL.search(msg))
+            log(dict(base, failed=msg, refused=refused, at=now()))
+            print(f"{k}/{len(todo)} {l['id']} t{n} FAILED {msg}", flush=True)
+            raise SystemExit(('REFUSED (payment, quota, cap or rate limit)' if refused else 'a request failed') +
+                             f": stopped after {k} of {len(todo)}; nothing retried; {len(todo) - k} not sent")
+        print(f"{k}/{len(todo)} {l['id']} t{n} {mime} {os.path.getsize(out) / 48000:.1f} s", flush=True)
+    print('sent', len(todo), '; in the ledger now', len(sent()), 'of', budget(), flush=True)
+
+
+def cmd_speak():
+    only = ids()
+    run_jobs([(l, n, style_for(l, n)) for l in lines() if not only or l['id'] in only for n in range(1, N_TAKES + 1)])
+
+
+def retake_style(line, flags):
+    """the retake round's style, from the pick's flags: fast -> the measured cue (or, if it has it, the slow one);
+    slow -> without the cue; high -> 'low and even'; low -> without it; a misread or a timbre flag -> the same style"""
+    s = line['style']
+
+    def drop(s, c):                               # a cue is a phrase with a comma of its own: take it out whole
+        return s.replace(', ' + c, '').replace(c + ', ', '').replace(c, '').strip(' ,')
+    if any(f.startswith('pace fast') for f in flags):
+        s = s.replace(CUE, SLOW) if CUE in s else s if SLOW in s else s + ', ' + CUE
+    if any(f.startswith('pace slow') for f in flags):
+        s = s.replace(SLOW, CUE) if SLOW in s else drop(s, CUE)
+    if any(f.startswith('pitch high') for f in flags) and LOW not in s:
+        s += ', ' + LOW
+    if any(f.startswith('pitch low') for f in flags) and LOW in s:
+        s = drop(s, LOW)
+    return s
+
+
+def cmd_retake():
+    rep = json.load(open(CHECK)); only = ids(); by_id = {l['id']: l for l in lines()}
+    had = {r['id'] for r in sent() if r['take'] > N_TAKES}
+    want = [(lid, L) for lid, L in rep['lines'].items() if lid in by_id and (lid in only if only else L.get('retake'))]
+    want.sort(key=lambda x: x[1]['takes'][[take_no(t['file']) for t in x[1]['takes']].index(x[1]['pick'])].get('pick_score', 0))
+    room = RETAKE_LINES - len(had - {lid for lid, _ in want})
+    if len(want) > room:
+        print('capped at', RETAKE_LINES, 'lines; not retaken:', [lid for lid, _ in want[room:]])
+        want = want[:room]
+    jobs = []
+    for lid, L in sorted(want, key=lambda x: list(by_id).index(x[0])):
+        pk = next(t for t in L['takes'] if take_no(t['file']) == L['pick'])
+        flags = pk.get('flags', []) + [f'misread {o}' for o in pk.get('ops', [])]
+        s, why = RESTYLE[lid] if lid in RESTYLE else (retake_style(by_id[lid], flags), 'by the flags')
+        print(f"{lid} pick t{L['pick']} {flags} -> [{s}] ({why})")
+        jobs += [(by_id[lid], n, s) for n in RETAKES]
+    run_jobs(jobs)
+
+
+# ---------------------------------------------------------------- plan
+def recording_copy():
+    """pages 10-11 of the draft, the clean recording copy, as one string (straight quotes, single spaces)"""
+    out, on = [], False
+    for ln in open(COPY, encoding='utf-8').read().replace('\f', '\n').split('\n'):
+        s = ln.strip()
+        if 'RECORDING COPY' in s:
+            on = 'title'; continue                 # the page header; the next line is the title with the page's window
+        if on == 'title':
+            if s: on = True
+            continue
+        if on is True:
+            if s.startswith('THE RELIEF MACHINE'):
+                on = False
+            elif s:
+                out.append(s)
+    s = ' '.join(out)
+    for a, b in (('’', "'"), ('‘', "'"), ('“', '"'), ('”', '"')):
+        s = s.replace(a, b)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def mmss(t):
+    return f'{int(t // 60)}:{t % 60:06.3f}'
+
+
+def clock(s):
+    m, x = s.split(':'); return int(m) * 60 + int(x)
+
+
+# what Whisper may write for the names and years: each must read as no error; the misreads must not
+HEARD_AS = {
+    'N09a': ['In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia.',
+             'In two thousand, Ann Hackmann, David Clarke and Freda Mac Manus interviewed twenty-two people with social phobia.'],
+    'N12a': ['Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology.'],
+    'N19': ['Peter Lovibond, Christopher Mitchell, Aaron Minard, Allison Brady, and Ross Menzies tested that question in 2009. '
+            'First, people learned which colored squares predicted a shock.',
+            'Peter Lovi Bond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in two '
+            'thousand and nine. First, people learned which coloured squares predicted a shock.'],
+    'N26': ["As Stephan Hoffman and Alina Hay point out, avoidance can protect you. Norah's machine has one small design flaw. "
+            "It works in every room."],
+    'N28a': ['For a study published in 2014, Allison Wood Brooks asked people to sing in front of a stranger.'],
+}
+MISHEARD_AS = {
+    'N09a': ['In 2000, Ann Hackman, David Clark and Freda McManus interviewed 20 people with social phobia.',
+             'In 2001, Ann Hackman, David Clark and Freda McManus interviewed 22 people with social phobia.'],
+    'N12a': ['Alfred Adler was interested in the goals our behavior serves. That way of thinking is called theology.'],
+    'N19': ['Peter Lovibond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in 2019. '
+            'First, people learned which colored squares predicted a shock.',
+            'Peter Lovibond, Christopher Mitchell, Erin Maynard, Alison Brady and Ross Menzies tested that question in 2009. '
+            'First, people learned which colored squares predicted a shock.'],
+    'N28a': ['For a study published in 2040, Alison Wood Brooks asked people to sing in front of a stranger.'],
+}
+
+
+def selftest():
+    """no audio, no request: the word check against spellings Whisper may give, and the request body against vo_shorts'"""
+    by_id = {l['id']: l for l in lines()}; ok = True
+    for good, heard in ((True, HEARD_AS), (False, MISHEARD_AS)):
+        for lid, alts in heard.items():
+            ref = norm_words(by_id[lid]['text'])
+            for h in alts:
+                e, ops = vo.word_errors(ref, norm_words(h)); ok &= (e == 0) == good
+                print(f"  word check {lid}: {'right read' if good else 'misread  '} -> {e} error(s) {ops}")
+    print('word check self-test:', 'passes' if ok else 'FAILS')
+
+    class Caught(Exception):
+        pass
+    seen = {}
+
+    def catch(b):                                 # vo.speak_one's request, caught before it is sent
+        seen['body'] = b; raise Caught()
+    l = dict(by_id['N01a']); keep = vo.call; vo.call = catch
+    try:
+        vo.speak_one(l, 0)                        # take 0 never exists; nothing is sent, saved or logged
+    except Caught:
+        pass
+    finally:
+        vo.call = keep
+    same = seen.get('body') == S.body(l)
+    print("request body: vo.speak_one's is", 'identical to' if same else 'DIFFERENT FROM', 'vo_shorts.body()')
+    print(' ', json.dumps(S.body(l), ensure_ascii=False))
+    return ok and same
+
+
+def cmd_plan():
+    script = vo.load_script(); L = script['lines']; rows = {r['row']: r for r in script['rows']}
+    for l in L:
+        print(f"{l['id']:5} r{l['row']:02d} {rows[l['row']]['t0']} {l['kind']:8} {len(l['text'].split()):3}w  [{l['style']}]  {l['text']}")
+        for n, s in sorted(l.get('styles', {}).items()):
+            print(f"{'':10}take {n}: [{s}]")
+    n = sum(len(l['text'].split()) for l in L); copy = recording_copy(); mine = ' '.join(l['text'] for l in L)
+    print(f"\nwords: {n} (the spec: {WORDS}); the recording copy (pages 10-11): {len(copy.split())} words; "
+          f"script.json against it, word for word: {'IDENTICAL' if copy == mine else 'DIFFERENT'}")
+    if copy != mine:
+        a, b = copy.split(), mine.split()
+        k = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        print('  first difference at word', k, a[max(0, k - 3):k + 4], b[max(0, k - 3):k + 4])
+    print(f"lines: {len(L)} in {len({l['row'] for l in L})} rows; kinds {dict((k, sum(1 for l in L if l['kind'] == k)) for k in dict.fromkeys(l['kind'] for l in L))}")
+    print(f"word-check tokens (hyphens split): {sum(len(norm_words(l['text'])) for l in L)}")
+    by_id = {l['id']: l for l in L}; okh = True
+    print(f"holds: head {script['head_s']:.2f} s", end='')
+    for h in script['holds']:
+        end = by_id[h['after']]['text'].endswith(h['words'].lstrip('.')); okh &= end
+        print(f"; {h['after']} {h['s']:.2f}" + ('' if end else ' (WORDS DO NOT MATCH)'), end='')
+    print(f"; tail {script['tail_s']:.2f} s | {len(script['holds'])} holds, {sum(h['s'] for h in script['holds']):.2f} s"
+          f" + head and tail; the hold words end their lines: {okh}")
+    sp = sent()
+    print(f"first round: {len(L) * N_TAKES} requests; retake round at most {RETAKE_LINES * len(RETAKES)}; budget {budget()}; "
+          f"in the ledger now: {len(sp)} sent, {sum(1 for r in ledger() if 'failed' in r)} failed")
+    ok = selftest()
+    if n != WORDS or copy != mine or not okh or not ok or len({l['id'] for l in L}) != len(L):
+        raise SystemExit('PLAN FAILS: see above')
+    print('plan: passes')
+
+
+# ---------------------------------------------------------------- pace, voice, timing
+WPM = (125.0, 170.0)           # a line's in-line pace, as assembled (NARRATION.md's acceptance); Ep01's picks: 146
+WPM_KEEP = (127.0, 168.0)      # sentence breaks move inside SENT to keep a line this far inside it
+FREE = ('question', 'hook')    # the short questions and the hooks: held to the voice, not to the pace band
+HEAD_TOL = 0.010               # the holds: exact to 10 ms
+GAP = 0.55                     # between two lines of one row (Ep01's figure)
+ROW_GAP = 1.10                 # between two rows, nominal (Ep01's between sections) ...
+ROW_GAP_RANGE = (0.85, 1.40)   # ... and the range it may be scaled in to land the last word
+SENT = (0.45, 0.70)            # a sentence break inside a take: the read's own pause, held inside this range
+CAP = E.CAP                    # a silence inside a sentence longer than 0.30 s is cut to 0.25 s (Ep01's)
+LAST_WORD = 485.0              # 8:05, so that the film is 8:23 with the 16-second final take and wordmark
+FIVE = ('N23b', 300.0, 315.0)  # "You've been here for five minutes" must start between 5:00 and 5:15
+PICKS = {}                     # overrides of the scored pick (id -> take), with the reasons
+PICK_WHY = {}
+
+# how the years must be heard in wav2vec2's own spelling of a take (lenient to a dropped letter)
+YEAR_SAID = {'N09a': ('two thousand', r'TWO +THOU?SAN'), 'N19': ('two thousand and nine', r'THOU?SAN\w*? ?(AND|AN|EN|UN|IN|N|ANT|END)\w* +NI'),
+             'N28a': ('twenty fourteen', r'TWENT\w* +FOU?RTEE')}
+# the names whose sounds are read by the phoneme recogniser; a pattern where the director's guide fixes a sound
+NAMES = {'N08': {'Sigmund': None, 'Freud': None},
+         'N09a': {'Ann': None, 'Hackmann': r'h æ k m', 'Freda': r'f ɹ iː d', 'McManus': r'm æ n'},
+         'N12a': {'Adler': r'æ d l', 'teleology': r't (ɛ|iː|ɪ|i) l (i|iː|ɪ) ?(ɑː|ɔː|ɔ|ɒ|ɑ)'},
+         'N19': {'Lovibond': r'l (ʌ|ə|ɐ) v', 'Minard': None, 'Menzies': r'm ɛ n z (iː|i|ɪ) z'},
+         'N26': {'Stefan': None, 'Hofmann': r'h (ɑː|ɔː|ɔ|ɒ|ɑ) f', 'Aleena': r'(ə|ɐ|æ|ʌ) l iː n', 'Hay': r'h eɪ'},
+         'N28a': {'Alison': r'æ l', 'Wood': None, 'Brooks': None}}
+PHONE_MODEL = 'facebook/wav2vec2-lv-60-espeak-cv-ft'
+
+
+def ep01_voice():
+    """Episode 01's voice: the reference its own episode lines were held to (ep01/audio/vo/check.json, read only)"""
+    R = dict(json.load(open(os.path.join(EP01, 'audio', 'vo', 'check.json')))['episode_ref'])
+    R['source'] = "ep01/audio/vo/check.json 'episode_ref'"
+    R['limits'] = {'pitch_hz': [round(R['f0_median'] - 10, 1), round(R['f0_median'] + 10, 1)],
+                   'timbre_dist_db': round(R['timbre_dist_max'] + 1.0, 2), 'wpm_in_line': list(WPM),
+                   'how': "vo_ep01.measure's rules: pitch within 10 Hz of the median, timbre within the picks' own spread + 1 dB"}
+    return R
+
+
+def breaks(W):
+    """word indices that start a sentence inside a take (a closing quotation mark after the stop is still a stop)"""
+    return [k for k in range(1, len(W)) if W[k - 1][0].rstrip('"\'’”)').endswith(('.', '?', '!'))]
+
+
+def segment(p, text, kind):
+    """a take cut as Ep01's were (40 ms before the voice, 120 ms after, past any click), hesitations inside a sentence
+    capped (CAP), each sentence break set to the read's own pause held in SENT, faded. If the line would then leave
+    WPM_KEEP, its breaks move inside SENT (all by the same share) to bring it back. Returns the segment, the cuts, the
+    breaks and the line's speech length as it will be heard."""
+    seg = E.cut_take(p)
+    W = E.align(text, seg); br = breaks(W)
+    natural = [W[k][1] - W[k - 1][2] for k in br]
+    seg, tight = vo.tighten(seg, longest=CAP[0], keep=CAP[1])
+    W = E.align(text, seg)
+    now_ = [W[k][1] - W[k - 1][2] for k in br]
+    want = [float(min(max(g, SENT[0]), SENT[1])) for g in natural]
+    nw = len(text.split()); dur = (W[-1][2] - W[0][1]) - sum(now_) + sum(want); moved = 0.0
+    if br and kind not in FREE:
+        lo, hi = 60 * nw / WPM_KEEP[1], 60 * nw / WPM_KEEP[0]            # the length that keeps the line in WPM_KEEP
+        if dur > hi:
+            room = sum(w - SENT[0] for w in want); f = min(1.0, (dur - hi) / room) if room > 1e-6 else 0.0
+            new = [w - f * (w - SENT[0]) for w in want]
+        elif dur < lo:
+            room = sum(SENT[1] - w for w in want); f = min(1.0, (lo - dur) / room) if room > 1e-6 else 0.0
+            new = [w + f * (SENT[1] - w) for w in want]
+        else:
+            new = want
+        moved = sum(new) - sum(want); dur += moved; want = new
+    gaps = []
+    for j in range(len(br) - 1, -1, -1):                      # last break first, so the earlier ones stay put
+        k = br[j]
+        seg, d = E.set_gap(seg, int(W[k - 1][2] * SR), int(W[k][1] * SR), want[j])
+        gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(want[j], 3)})
+    return E.fade(seg), tight, gaps[::-1], dur, moved
+
+
+def pitch(p):
+    """vo.pitch_median's own reading (the same call, so the same numbers as Ep01's and the Shorts'), and the pyin
+    track it was taken from, for the pitch of each sentence"""
+    import librosa
+    cap = {}; orig = librosa.pyin
+
+    def spy(*a, **k):
+        r = orig(*a, **k); cap['f0'], cap['vf'] = r[0], r[1]; return r
+    librosa.pyin = spy
+    try:
+        med, spread = vo.pitch_median(vo.load(p, 24000), 24000)
+    finally:
+        librosa.pyin = orig
+    return med, spread, np.where(cap['vf'] & np.isfinite(cap['f0']), cap['f0'], np.nan), 256 / 16000.0
+
+
+def sentence_pitch(W, f0, hop):
+    """median pitch of each sentence of a take, and how far the last voiced third of a second sits from its sentence
+    (semitones: a statement that lifts at the end reads as a question)"""
+    br = [0] + breaks(W) + [len(W)]; out = []; end = None
+    for a, b in zip(br, br[1:]):
+        v = f0[int(W[a][1] / hop):int(W[b - 1][2] / hop) + 1]; v = v[np.isfinite(v)]
+        out.append(round(float(np.median(v)), 1) if len(v) >= 5 else None)
+        if b == len(W) and len(v) >= 30:
+            end = round(float(12 * np.log2(np.median(v[-20:]) / np.median(v))), 1)
+    return out, end
+
+
+def ctc_spelling(p):
+    """wav2vec2-base-960h's own spelling of a take (greedy CTC; it writes numbers as words), as vo_shorts.year_reading read it"""
+    import torch
+    proc, model = vo.ctc_model()
+    with torch.no_grad():
+        i = torch.argmax(model(proc(vo.load(p, 16000), sampling_rate=16000, return_tensors='pt').input_values).logits[0], -1)
+    return proc.decode(i).upper()
+
+
+def measure(t, line, R):
+    """a take's measures (kept once made) and its flags"""
+    p = os.path.join(EP02, t['file']); text = line['text']; nw = len(norm_words(text)); nws = len(text.split())
+    if 'f0_median' not in t:
+        x = vo.load(p, 16000); a, b = vo.speech_span(x, 16000)
+        f0, spread, track, hop = pitch(p)
+        Wr = E.align(text, vo.load(p, SR)); sf0, end = sentence_pitch(Wr, track, hop)
+        t.update({'seconds': round(len(x) / 16000, 2), 'speech_s': round(b - a, 3), 'wpm_read': round(60 * nws / max(b - a, 0.1), 1),
+                  'f0_median': f0 and round(f0, 1), 'f0_p90_p10': spread and round(spread, 2), 'f0_sentences': sf0, 'end_st': end,
+                  'peak': round(float(np.max(np.abs(vo.load(p, 24000)))), 3)})
+    if 'rate_wps' not in t: t['rate_wps'] = round(E.artic_rate(p, nw), 2)
+    if 'timbre_dist' not in t:
+        t['timbre_dist'] = round(float(np.sqrt(np.mean((E.timbre(p) - np.array(R['timbre_db'])) ** 2))), 2)
+    if 'wpm' not in t:
+        seg, tight, gaps, dur, moved = segment(p, text, line['kind'])
+        t.update({'wpm': round(60 * nws / dur, 1), 'edit_s': round(dur, 3), 'breaks_moved_s': round(moved, 3)})
+    if line['id'] in YEAR_SAID and 'spelled' not in t: t['spelled'] = ctc_spelling(p)
+    lo, hi = R['limits']['pitch_hz']; flags = []
+    if t.get('f0_median') and t['f0_median'] > hi: flags.append(f"pitch high {t['f0_median']} Hz")
+    if t.get('f0_median') and t['f0_median'] < lo: flags.append(f"pitch low {t['f0_median']} Hz")
+    if not t.get('f0_median'): flags.append('no pitch reading (pyin finds no voicing: creak or breath?)')
+    if line['kind'] not in FREE:
+        if t['wpm'] > WPM[1]: flags.append(f"pace fast {t['wpm']} wpm")
+        if t['wpm'] < WPM[0]: flags.append(f"pace slow {t['wpm']} wpm")
+    if t['timbre_dist'] > R['limits']['timbre_dist_db']: flags.append(f"timbre {t['timbre_dist']} dB off")
+    if t['peak'] >= 0.999: flags.append('clipped')
+    if line['id'] in YEAR_SAID:
+        said, pat = YEAR_SAID[line['id']]
+        if not re.search(pat, t['spelled']): flags.append(f"'{said}' not heard in the take's own spelling")
+    t['flags'] = flags
+    # the names are a note, not a flag: the recogniser's window can take in a neighbour's sound, so they are read by hand
+    t['name_notes'] = [f"{nm} heard as /{ph}/" for nm, ph in t.get('names', {}).items()
+                       if NAMES[line['id']].get(nm) and not re.search(NAMES[line['id']][nm], ph)]
+    return t
+
+
+def pre_score(t, R):
+    """everything but the words: 3 points a flag, earshot's z, then closeness to Ep01 in pace, pitch and timbre
+    (vo_shorts' score), and half a point a semitone for a statement that lifts more than 2 st at its end"""
+    d = abs((t.get('f0_median') or R['f0_median']) - R['f0_median'])
+    s = -3.0 * len(t['flags']) + float(t.get('rank_z') or 0)
+    s -= 6.0 * abs(t['rate_wps'] / R['rate_wps'] - 1) + 0.04 * d + 0.15 * max(0.0, d - 10)
+    s -= 0.5 * t['timbre_dist']
+    if t.get('end_st') is not None and t.get('ends') == '.':
+        s -= 0.5 * max(0.0, t['end_st'] - 2.0)
+    return round(s, 3)
+
+
+def pick(rep, only=()):
+    """word-perfect first; then no drift from Ep01's voice and no pace outside the band; then earshot and closeness.
+    Only takes Whisper has heard can be picked."""
+    for lid, L in rep['lines'].items():
+        if only and lid not in only:
+            continue
+        best, bs = None, -1e9
+        for t in L['takes']:
+            if 'word_errors' not in t:
+                continue
+            t['pick_score'] = round(t['pre_score'] - 10.0 * t['word_errors'], 3)
+            if t['pick_score'] > bs:
+                best, bs = take_no(t['file']), t['pick_score']
+        if best is None:
+            continue
+        L['pick'] = PICKS.get(lid, best); L['scored_pick'] = best
+        pk = next(t for t in L['takes'] if take_no(t['file']) == L['pick'])
+        why = pk['flags'] + ([f"{pk['word_errors']} word error(s): {' '.join(pk['ops'])}"] if pk['word_errors'] else [])
+        L['retake'] = bool(why); L['why'] = PICK_WHY.get(lid, '; '.join(why) or 'best score')
+        print('pick', lid, f"t{L['pick']}", {take_no(t['file']): t.get('pick_score') for t in L['takes']},
+              'FLAGGED ' + '; '.join(why) if why else '', flush=True)
+
+
+def phone_model():
+    import glob, torch                                        # noqa: F401
+    from transformers import Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
+    fe = Wav2Vec2FeatureExtractor.from_pretrained(PHONE_MODEL); m = Wav2Vec2ForCTC.from_pretrained(PHONE_MODEL).eval()
+    vp = glob.glob(os.path.expanduser('~/.cache/huggingface/hub/models--' + PHONE_MODEL.replace('/', '--') + '/snapshots/*/vocab.json'))[0]
+    return fe, m, {v: k for k, v in json.load(open(vp)).items()}
+
+
+def phones(p, pm):
+    """the phoneme recogniser's own reading of a take: [(seconds, phone)], greedy CTC on 20 ms frames"""
+    import torch
+    fe, m, inv = pm
+    with torch.no_grad():
+        idx = m(fe(vo.load(p, 16000), sampling_rate=16000, return_tensors='pt').input_values).logits[0].argmax(-1).numpy()
+    out, prev = [], -1
+    for i, k in enumerate(idx):
+        if k != prev and k != m.config.pad_token_id:
+            out.append((i * 0.02, inv[int(k)]))
+        prev = k
+    return out
+
+
+def cmd_check():
+    import subprocess
+    only = ids(); quick = '--quick' in sys.argv
+    rep = json.load(open(CHECK)) if os.path.exists(CHECK) else {'rank_query': vo.RANK_QUERY, 'lines': {}}
+    R = rep['ep01_voice'] = ep01_voice(); styles = take_styles()
+    print('Ep01 voice:', {k: v for k, v in R.items() if k != 'timbre_db'}, flush=True)
+    todo = [l for l in lines() if not only or l['id'] in only]
+
+    def save():
+        json.dump(rep, open(CHECK, 'w'), indent=1, ensure_ascii=False)
+
+    # 1. the measures (pyin, the CTC alignment, the take as it will be edited): every take of every line
+    for line in todo:
+        lid = line['id']; old = {t['file']: t for t in rep['lines'].get(lid, {}).get('takes', [])}; takes = []
+        for n in range(1, 10):
+            p = take_path(lid, n)
+            if not os.path.exists(p):
+                continue
+            f = os.path.relpath(p, EP02); t = dict(old.get(f, {'file': f}))
+            t['style'] = styles.get((lid, n)); t['ends'] = line['text'].rstrip('"')[-1]
+            measure(t, line, R); takes.append(t)
+            print(f"{lid} t{n} {t['wpm']:6.1f} wpm ({t['rate_wps']:.2f} w/s voiced, read {t['wpm_read']:.0f}) {t['f0_median']} Hz "
+                  f"{t['f0_sentences']} end {t['end_st']} st  timbre {t['timbre_dist']}  {t['flags'] or ''}"
+                  + (f"  | {t['spelled']}" if 'spelled' in t else ''), flush=True)
+        if takes:
+            rep['lines'][lid] = dict(rep['lines'].get(lid, {}), row=line['row'], kind=line['kind'], text=line['text'],
+                                     style=line['style'], takes=takes)
+            save()
+    vo._CTC.clear()
+    if quick:
+        return summary(rep, todo)
+    # 2. the names, as the phoneme recogniser hears them (one model at a time)
+    need = [l for l in todo if l['id'] in NAMES and any('names' not in t for t in rep['lines'].get(l['id'], {}).get('takes', []))]
+    if need:
+        pm = phone_model()
+        for line in need:
+            for t in rep['lines'][line['id']]['takes']:
+                if 'names' in t:
+                    continue
+                p = os.path.join(EP02, t['file']); W = E.align(line['text'], vo.load(p, SR)); ph = phones(p, pm); t['names'] = {}
+                for w, a, b in W:
+                    core = w.strip('.,?!:;"')
+                    if core in NAMES[line['id']]:
+                        t['names'][core] = ' '.join(x for s, x in ph if a - 0.03 <= s < b + 0.03)
+                t['phones'] = ' '.join(x for _, x in ph)
+                measure(t, line, R)
+                print(line['id'], f"t{take_no(t['file'])}", t['names'], t['name_notes'] or '', flush=True)
+            save()
+        del pm; vo._CTC.clear()
+    # 3. earshot's rank among a line's takes
+    ear = os.path.join(os.path.dirname(sys.executable), 'earshot')
+    for line in todo:
+        L = rep['lines'].get(line['id'])
+        if not L or all('rank_z' in t for t in L['takes']):
+            continue
+        out = subprocess.run([ear, 'rank', vo.RANK_QUERY, *[os.path.join(EP02, t['file']) for t in L['takes']], '--json'],
+                             capture_output=True, text=True)
+        try:
+            for it in json.loads(out.stdout).get('results', []):
+                f = os.path.relpath(it.get('path') or it.get('file'), EP02)
+                for t in L['takes']:
+                    if t['file'] == f:
+                        t['rank_z'] = it.get('z'); t['rank_verdict'] = it.get('verdict'); t['rank_like'] = it.get('sounds_most_like')
+        except Exception:
+            print('earshot failed', line['id'], out.stderr[-300:])
+        print(line['id'], 'earshot', [(take_no(t['file']), t.get('rank_z') and round(t['rank_z'], 2)) for t in L['takes']], flush=True)
+        save()
+    # 4. Whisper hears every take; then the pick
+    for line in todo:
+        lid = line['id']; L = rep['lines'].get(lid)
+        if not L:
+            continue
+        ref = norm_words(line['text'])
+        for t in L['takes']:
+            measure(t, line, R); t['pre_score'] = pre_score(t, R)
+            if 'heard' not in t:
+                r = vo.transcribe(vo.load(os.path.join(EP02, t['file']), 16000)); t['heard'] = r['text'].strip()
+            t['word_errors'], t['ops'] = vo.word_errors(ref, norm_words(t['heard']))
+            print(lid, f"t{take_no(t['file'])}", t['word_errors'], t['ops'], t['wpm'], 'wpm', t['f0_median'], 'Hz', t['flags'], '|', t['heard'], flush=True)
+        pick(rep, {lid}); save()
+    vo._ASR.clear()
+    summary(rep, todo)
+
+
+def summary(rep, todo):
+    R = rep['ep01_voice']; rows = []
+    for l in todo:
+        for t in rep['lines'].get(l['id'], {}).get('takes', []):
+            rows.append((l, t))
+    if not rows:
+        return
+    for key, name in (('wpm', 'in-line wpm'), ('rate_wps', 'voiced w/s'), ('f0_median', 'pitch Hz'), ('timbre_dist', 'timbre dB')):
+        v = np.array([t[key] for l, t in rows if t.get(key) and (key != 'wpm' or l['kind'] not in FREE)])
+        print(f"  {name:12} median {np.median(v):.2f}  p10-p90 {np.percentile(v, 10):.2f}-{np.percentile(v, 90):.2f}  (n={len(v)})")
+    print('  takes with a flag:', sum(1 for l, t in rows if t['flags']), 'of', len(rows))
+    mine = {l['id'] for l in todo}
+    bad = [lid for lid, L in rep['lines'].items() if lid in mine and L.get('retake')]
+    none = [l['id'] for l in todo if l['id'] in rep['lines'] and all(t['flags'] for t in rep['lines'][l['id']]['takes'])]
+    print('lines with every take flagged (before the words):', none or 'none')
+    if any('pick' in L for L in rep['lines'].values()):
+        print('lines whose pick is flagged:', bad or 'none', '| a retake round would take', min(len(bad), RETAKE_LINES) * len(RETAKES), 'requests')
+
+
+# ---------------------------------------------------------------- assemble
+def wpm_of(ws):
+    return round(60 * len(ws) / max(ws[-1]['t1'] - ws[0]['t0'], 0.1), 1)
+
+
+def cmd_assemble():
+    import hashlib, soundfile as sf
+    a = sys.argv[2:]
+    out = os.path.abspath(a[a.index('--out') + 1]) if '--out' in a else VO          # --out DIR: a dry run
+    script = vo.load_script(); chk = json.load(open(CHECK)); L = script['lines']
+    hold = {h['after']: h for h in script['holds']}; rows = {r['row']: r for r in script['rows']}
+    HEAD, TAIL = script['head_s'], script['tail_s']
+    picked = {}
+    for line in L:
+        lid = line['id']; n = PICKS.get(lid, chk['lines'][lid]['pick'])
+        seg, tight, gaps, dur, moved = segment(take_path(lid, n), line['text'], line['kind'])
+        picked[lid] = (n, seg, tight, gaps, float(np.percentile(vo.env_db(seg, SR), 95)), moved)
+    ref = float(np.median([q[4] for q in picked.values()]))
+    gain = {lid: 10 ** ((ref - q[4]) / 20 * 0.7) for lid, q in picked.items()}     # each line 70 % of the way to the median level
+    G = 10 ** (-3.0 / 20) / max(float(np.max(np.abs(q[1]))) * gain[lid] for lid, q in picked.items())   # the peak at -3 dBFS
+    A = {}
+    for line in L:
+        lid = line['id']; seg = (picked[lid][1] * gain[lid] * G).astype(np.float64)
+        A[lid] = (seg, E.align(line['text'], seg))
+
+    def gap_after(i, g):
+        a_, b_ = L[i], L[i + 1]
+        if a_['id'] in hold: return hold[a_['id']]['s'], 'hold'
+        return (g, 'row') if a_['row'] != b_['row'] else (GAP, 'line')
+
+    def starts(g):
+        """each line's first-word time and the last word's end, for a between-row gap g"""
+        t = HEAD; st = {}
+        for i, line in enumerate(L):
+            W = A[line['id']][1]; st[line['id']] = t; t += W[-1][2] - W[0][1]
+            if i + 1 < len(L): t += gap_after(i, g)[0]
+        return st, t
+    n_row = sum(1 for i in range(len(L) - 1) if gap_after(i, 0)[1] == 'row')
+    n_five = sum(1 for i in range([l['id'] for l in L].index(FIVE[0])) if gap_after(i, 0)[1] == 'row')
+    base = starts(0.0); free = (LAST_WORD - base[1]) / n_row
+    g = float(min(max(free, ROW_GAP_RANGE[0]), ROW_GAP_RANGE[1])); note = []
+    if abs(g - free) > 1e-9:
+        note.append(f'the gap that lands the last word on {mmss(LAST_WORD)} would be {free:.3f} s, outside {ROW_GAP_RANGE}: held at {g:.2f}')
+    five = base[0][FIVE[0]] + n_five * g
+    if not FIVE[1] <= five <= FIVE[2]:                        # the window comes first: move g, inside its range, to meet it
+        g2 = float(min(max((min(max(five, FIVE[1] + 0.05), FIVE[2] - 0.05) - base[0][FIVE[0]]) / n_five, ROW_GAP_RANGE[0]), ROW_GAP_RANGE[1]))
+        note.append(f'at {g:.3f} s "five minutes" would start at {mmss(five)}; the gap is moved to {g2:.3f} s for its window')
+        g = g2
+    if '--row-gap' in a:
+        g = float(a[a.index('--row-gap') + 1]); note.append(f'the gap was given by hand: {g}')
+        assert ROW_GAP_RANGE[0] <= g <= ROW_GAP_RANGE[1], 'the between-row gap must stay in its range'
+    g = round(g, 3)
+    pieces, recs, words = [], [], []; prev_end = None
+    for i, line in enumerate(L):
+        lid = line['id']; seg, W = A[lid]; n, _, tight, gaps, lv, moved = picked[lid]
+        gap, kind = (HEAD, 'head') if i == 0 else gap_after(i - 1, g)
+        start = (0.0 if i == 0 else prev_end) + gap - W[0][1]
+        s0 = int(round(start * SR))
+        assert s0 >= 0 and (not pieces or s0 >= pieces[-1][0] + len(pieces[-1][1])), f"{lid}: the gap {gap} s is shorter than the takes' own edges"
+        pieces.append((s0, seg)); t0 = s0 / SR
+        for w, a_, b_ in W:
+            words.append({'w': w, 't0': round(t0 + a_, 3), 't1': round(t0 + b_, 3), 'line': lid, 'row': line['row']})
+        c = chk['lines'][lid]; pk = next(t for t in c['takes'] if take_no(t['file']) == n)
+        rec = {'id': lid, 'row': line['row'], 'row_scripted': f"{rows[line['row']]['t0']}-{rows[line['row']]['t1']}", 'kind': line['kind'],
+               'text': line['text'], 'style': pk.get('style') or line['style'],
+               'start': round(t0 + W[0][1], 3), 'end': round(t0 + W[-1][2], 3), 'gap_before_s': round(gap, 3), 'gap_before': kind,
+               'words': len(W), 'wpm': round(60 * len(W) / (W[-1][2] - W[0][1]), 1),
+               'take': os.path.relpath(take_path(lid, n), EP02),
+               'alternates': [os.path.relpath(take_path(lid, k), EP02) for k in range(1, 10) if k != n and os.path.exists(take_path(lid, k))],
+               'why': c.get('why', 'best score'), 'flags': pk.get('flags', []), 'f0_median': pk.get('f0_median'),
+               'timbre_dist': pk.get('timbre_dist'), 'gain_db': round(float(20 * np.log10(gain[lid] * G)), 2),
+               'file_t0': round(t0, 3), 'file_t1': round(t0 + len(seg) / SR, 3)}
+        if tight: rec['tightened'] = tight
+        if gaps: rec['sentence_gaps'] = gaps
+        if abs(moved) > 1e-4: rec['sentence_gaps_moved_s'] = round(moved, 3)
+        recs.append(rec); prev_end = t0 + W[-1][2]
+    for i, rec in enumerate(recs):                            # the silence after each line, and what it is
+        if i + 1 < len(recs):
+            s, kind = gap_after(i, g); rec['gap_after_s'] = round(s, 3); rec['gap_after'] = kind
+            if kind == 'hold': rec['hold_after'] = {'s': hold[rec['id']]['s'], 'for': hold[rec['id']]['for'],
+                                                    'got_s': round(recs[i + 1]['start'] - rec['end'], 3)}
+        else:
+            rec['gap_after_s'] = TAIL; rec['gap_after'] = 'tail'; rec['hold_after'] = {'s': TAIL, 'for': script['tail_for']}
+    N = int(round((prev_end + TAIL) * SR))
+    y = np.zeros(N, np.float64)
+    for s0, seg in pieces:
+        y[s0:s0 + len(seg)] = seg
+    os.makedirs(out, exist_ok=True)
+    sf.write(os.path.join(out, 'vo.wav'), y.astype(np.float32), SR, subtype='PCM_24')
+    json.dump(words, open(os.path.join(out, 'words.json'), 'w'), indent=0, ensure_ascii=False)
+    rtab = []
+    for r in script['rows']:
+        ws = [w for w in words if w['row'] == r['row']]; sc = clock(r['t0'])
+        rtab.append({'row': r['row'], 'scripted': f"{r['t0']}-{r['t1']}", 'scripted_start': sc, 'start': ws[0]['t0'],
+                     'diff_s': round(ws[0]['t0'] - sc, 3), 'end': ws[-1]['t1'], 'words': len(ws),
+                     'lines': [x['id'] for x in recs if x['row'] == r['row']]})
+    first = next(w for w in words if w['line'] == FIVE[0])
+    holds = [{'after': 'head', 'words': '(before the first word)', 's': HEAD, 'got_s': words[0]['t0'], 'for': script['head_for']}]
+    holds += [{'after': x['id'], 'words': hold[x['id']]['words'], 's': x['hold_after']['s'], 'got_s': x['hold_after']['got_s'],
+               'for': x['hold_after']['for']} for x in recs[:-1] if x.get('gap_after') == 'hold']
+    holds.append({'after': recs[-1]['id'], 'words': '...who hears the next note.', 's': TAIL, 'got_s': round(N / SR - words[-1]['t1'], 3),
+                  'for': script['tail_for']})
+    held = [x for x in recs if x['kind'] not in FREE]
+    rec = {'file': 'audio/vo/vo.wav', 'sr': SR, 'bits': 24, 'channels': 1, 'duration': round(N / SR, 3), 'voice': vo.VOICE, 'model': vo.MODEL,
+           'word_timing': f"CTC forced alignment ({vo.CTC_MODEL}) + energy refine (Ep01's); gaps are speech end to next speech start",
+           'head_s': HEAD, 'tail_s': TAIL, 'gap_s': GAP, 'row_gap_s': g, 'row_gap_nominal_s': ROW_GAP, 'row_gap_range_s': list(ROW_GAP_RANGE),
+           'row_gaps': n_row, 'row_gap_notes': note, 'sentence_gap_range_s': list(SENT),
+           'target_last_word_s': LAST_WORD, 'last_word_end_s': words[-1]['t1'], 'last_word_end': mmss(words[-1]['t1']),
+           'five_minutes': {'line': FIVE[0], 'word': first['w'], 't0': first['t0'], 'at': mmss(first['t0']), 'window_s': [FIVE[1], FIVE[2]],
+                            'inside': FIVE[1] <= first['t0'] <= FIVE[2]},
+           'pace': {'words': len(words), 'wpm_in_line': round(60 * len(words) / sum(x['end'] - x['start'] for x in recs), 1),
+                    'wpm_in_line_median': float(np.median([x['wpm'] for x in held])), 'band': list(WPM),
+                    'outside_band': [{'id': x['id'], 'kind': x['kind'], 'words': x['words'], 'wpm': x['wpm']} for x in recs if not WPM[0] <= x['wpm'] <= WPM[1]],
+                    'how': 'words / (first word start to last word end) of a line; the whole: words / the sum of the lines'},
+           'level': {'how': "each line 70 % of the way to the median loud level of the picks; one peak gain, the peak at -3 dBFS; the mix sets the level",
+                     'peak_dbfs': round(float(20 * np.log10(np.abs(y).max() + 1e-12)), 2)},
+           'holds': holds, 'rows': rtab, 'lines': recs, 'md5_f32': hashlib.md5(y.astype(np.float32).tobytes()).hexdigest()}
+    json.dump(rec, open(os.path.join(out, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
+    print(f"vo.wav {rec['duration']} s; last word ends {rec['last_word_end']} (target {mmss(LAST_WORD)}); between-row gap {g} s x {n_row}"
+          f" (the gap for the target: {free:.3f}); 'five minutes' starts {rec['five_minutes']['at']}; in-line {rec['pace']['wpm_in_line']} wpm", flush=True)
+    for nline in note: print('  note:', nline)
+    for h in holds: print(f"  hold after {h['after']:5} {h['s']:.2f} s, got {h['got_s']:.3f}  {h['words']}")
+    if '--no-whisper' not in a:
+        r = vo.transcribe(vo.load(os.path.join(out, 'vo.wav'), 16000))
+        ref_w = [w for l in L for w in norm_words(l['text'])]
+        errs, ops = vo.word_errors(ref_w, norm_words(r['text']))
+        rec['whisper'] = {'word_errors': errs, 'tokens': len(ref_w), 'words': len(words), 'ops': ops, 'text': r['text'].strip()}
+        json.dump(rec, open(os.path.join(out, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
+        print('whisper on vo.wav:', errs, 'of', len(words), 'words', ops, flush=True)
+
+
+# ---------------------------------------------------------------- verify: the acceptance list, on the delivered files alone
+def cmd_verify():
+    import soundfile as sf
+    script = vo.load_script(); J = json.load(open(os.path.join(VO, 'lines.json'))); words = json.load(open(os.path.join(VO, 'words.json')))
+    chk = json.load(open(CHECK)); R = chk['ep01_voice']; ok = True
+
+    def say(good, text):
+        nonlocal ok; ok &= bool(good); print(('  ok   ' if good else '  FAIL ') + text, flush=True)
+    info = sf.info(os.path.join(VO, 'vo.wav')); y, sr = sf.read(os.path.join(VO, 'vo.wav'), dtype='float64')
+    say(info.samplerate == 48000 and info.subtype == 'PCM_24' and info.channels == 1, f'vo.wav is {info.samplerate} Hz, {info.subtype}, {info.channels} channel(s), {len(y) / sr:.3f} s')
+    toks = [w for l in script['lines'] for w in l['text'].split()]
+    say(len(words) == WORDS and [w['w'] for w in words] == toks, f'words.json has {len(words)} words, the script\'s own, in order')
+    say(all(a['t0'] < a['t1'] for a in words) and all(a['t1'] <= b['t0'] + 1e-9 for a, b in zip(words, words[1:])), 'every word has t0 < t1 and none overlaps the next')
+    by_line = {}
+    for w in words: by_line.setdefault(w['line'], []).append(w)
+    e = vo.env_db(y.astype(np.float32), sr); loud = np.percentile(e[e > -80], 95); on = e > loud - 40      # 10 ms frames within 40 dB of the loud level
+
+    def silence(t_end, t_start):
+        """the quiet between two words as the audio has it: last loud frame before the middle, first after"""
+        mid = int((t_end + t_start) / 2 / 0.010); a = mid
+        while a > 0 and not on[a - 1]: a -= 1
+        b = mid
+        while b < len(on) and not on[b]: b += 1
+        return a * 0.010, b * 0.010
+    print('holds (words.json: the next word\'s start minus the last word\'s end; audio: the quiet at -40 dB re the loud level):')
+    order = [l['id'] for l in script['lines']]; worst = 0.0
+    got = words[0]['t0']
+    say(abs(got - script['head_s']) <= HEAD_TOL, f"head {script['head_s']:.2f} s: first word at {got:.3f} (audio: voice from {int(np.argmax(on)) * 0.010:.2f})")
+    for h in script['holds']:
+        nxt = order[order.index(h['after']) + 1]; t1 = by_line[h['after']][-1]['t1']; t0 = by_line[nxt][0]['t0']
+        a_, b_ = silence(t1, t0); worst = max(worst, abs(t0 - t1 - h['s']))
+        say(abs(t0 - t1 - h['s']) <= HEAD_TOL, f"after {h['after']:5} {h['s']:.2f} s: {t0 - t1:.3f} ({t1:.3f} -> {t0:.3f}; audio quiet {a_:.2f}-{b_:.2f} = {b_ - a_:.2f} s)  {h['words']}")
+    tail = len(y) / sr - words[-1]['t1']; worst = max(worst, abs(tail - script['tail_s']))
+    say(abs(tail - script['tail_s']) <= HEAD_TOL, f"tail {script['tail_s']:.2f} s: {tail:.3f} after the last word ({words[-1]['t1']:.3f})")
+    print(f'  the worst hold is {worst * 1000:.1f} ms from its figure')
+    gl = [(a['line'], b['t0'] - a['t1']) for a, b in zip(words, words[1:]) if a['line'] != b['line']]
+    holds = {h['after'] for h in script['holds']}; row_of = {l['id']: l['row'] for l in script['lines']}
+    rowg = [d for (lid, d) in gl if lid not in holds and row_of[lid] != row_of[order[order.index(lid) + 1]]]
+    lineg = [d for (lid, d) in gl if lid not in holds and row_of[lid] == row_of[order[order.index(lid) + 1]]]
+    say(max(abs(d - GAP) for d in lineg) <= HEAD_TOL, f'between lines of a row: {len(lineg)} gaps, {min(lineg):.3f}-{max(lineg):.3f} s (0.55)')
+    say(ROW_GAP_RANGE[0] - HEAD_TOL <= min(rowg) and max(rowg) <= ROW_GAP_RANGE[1] + HEAD_TOL, f'between rows: {len(rowg)} gaps, {min(rowg):.3f}-{max(rowg):.3f} s (range 0.85-1.40)')
+    sg = [g['now_s'] for l in J['lines'] for g in l.get('sentence_gaps', [])]
+    say(min(sg) >= SENT[0] - 1e-6 and max(sg) <= SENT[1] + 1e-6, f'sentence breaks inside takes: {len(sg)}, {min(sg):.2f}-{max(sg):.2f} s (0.45-0.70)')
+    last = words[-1]['t1']; five = by_line[FIVE[0]][0]
+    print(f"length: the last word ends at {mmss(last)} ({last:.3f} s; the target {mmss(LAST_WORD)}: {last - LAST_WORD:+.2f} s); the file is {len(y) / sr:.3f} s; between-row gap {J['row_gap_s']} s")
+    say(FIVE[1] <= five['t0'] <= FIVE[2], f"\"{five['w']} been here for five minutes\" starts at {mmss(five['t0'])} ({five['t0']:.3f} s; window 5:00-5:15)")
+    print('rows (scripted start, actual start, difference):')
+    for r in script['rows']:
+        ws = [w for w in words if w['row'] == r['row']]; sc = clock(r['t0'])
+        print(f"  {r['row']:2d} {r['t0']} {mmss(ws[0]['t0'])[:-2]} {ws[0]['t0'] - sc:+6.1f}  {' '.join(w['w'] for w in ws[:4])}")
+    print('pace (in-line wpm per line; the band 125-170):')
+    out_band = []
+    for l in script['lines']:
+        ws = by_line[l['id']]; v = 60 * len(ws) / (ws[-1]['t1'] - ws[0]['t0'])
+        if not WPM[0] <= v <= WPM[1]: out_band.append((l['id'], l['kind'], len(ws), round(v, 1)))
+    tot = 60 * len(words) / sum(by_line[i][-1]['t1'] - by_line[i][0]['t0'] for i in order)
+    say(all(k in FREE for _, k, _, _ in out_band), f'in-line {tot:.1f} wpm over the lines; outside the band: {out_band or "none"}')
+    print('voice (each picked take against Ep01\'s limits):')
+    bad = []
+    for l in J['lines']:
+        t = next(t for t in chk['lines'][l['id']]['takes'] if t['file'] == l['take'])
+        if t['flags'] or t.get('word_errors'): bad.append((l['id'], take_no(l['take']), t['flags'], t.get('ops')))
+    f0 = [next(t for t in chk['lines'][l['id']]['takes'] if t['file'] == l['take'])['f0_median'] for l in J['lines']]
+    tb = [next(t for t in chk['lines'][l['id']]['takes'] if t['file'] == l['take'])['timbre_dist'] for l in J['lines']]
+    say(not bad, f"picks' pitch {min(f0)}-{max(f0)} Hz (median {np.median(f0):.1f}; limits {R['limits']['pitch_hz']}), timbre up to {max(tb)} dB (limit {R['limits']['timbre_dist_db']}); flagged picks: {bad or 'none'}")
+    w = J.get('whisper')
+    if w: say(w['word_errors'] == 0, f"Whisper on the whole track: {w['word_errors']} errors of {w['words']} words {w['ops']}")
+    if '--rows' in sys.argv:                                  # Whisper again, one script row at a time (no 30 s seams, no long silences)
+        x16 = vo.load(os.path.join(VO, 'vo.wav'), 16000); tot_e = 0; res = []
+        for r in script['rows']:
+            ws = [w_ for w_ in words if w_['row'] == r['row']]
+            clip = x16[int(max(0, ws[0]['t0'] - 0.3) * 16000):int((ws[-1]['t1'] + 0.3) * 16000)]
+            h = vo.transcribe(clip)['text'].strip(); ref = [t for l in script['lines'] if l['row'] == r['row'] for t in norm_words(l['text'])]
+            e_, ops = vo.word_errors(ref, norm_words(h)); tot_e += e_; res.append({'row': r['row'], 'word_errors': e_, 'ops': ops, 'text': h})
+            print(f"  row {r['row']:2d} {e_} {ops if e_ else ''} | {h}", flush=True)
+        J['whisper_by_row'] = {'word_errors': tot_e, 'rows': res}
+        json.dump(J, open(os.path.join(VO, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
+        say(tot_e == 0, f'Whisper row by row: {tot_e} errors')
+    print('verify:', 'every check passes' if ok else 'SOMETHING FAILS (see above)')
+
+
+if __name__ == '__main__':
+    os.makedirs(vo.TAKES, exist_ok=True)
+    {'plan': cmd_plan, 'speak': cmd_speak, 'retake': cmd_retake, 'check': cmd_check, 'assemble': cmd_assemble,
+     'verify': cmd_verify}[sys.argv[1]]()

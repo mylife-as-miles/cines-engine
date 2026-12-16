@@ -1,0 +1,634 @@
+{
+ "source": "script/Brain_Dose_Ep02_Draft_02.txt (draft 02), pages 10-11, the recording copy: 973 words, verbatim (`plan` compares this file with those pages word for word). One line per script row (pages 1-7 give each row's window), N01-N36, with a letter where a row is split: at a hold of design/NARRATION.md's table that falls inside the row (N01, N02, N23, N28, N32), or at a sentence break where the row is longer than about 32 words (N07, N09, N10, N12, N15, N24, N28). A question and its answer in the same row stay in one line. Curly apostrophes and quotation marks are written straight (as in Ep01's script.json, so the word check reads them); numbers are spelled out in the copy.",
+ "voice": "Quiet Essayist (US), voice_6hu17124neiz, gemini-3.8-flash-tts; the direction goes in a speech_metadata style annotation, as on Ep01 and the Shorts, so it is never spoken",
+ "pace": "page 8: 'a calm, dry baritone at about 150 words per minute between pauses'; Ep01's picks measure 146 wpm in-line (2.75 words a second of voiced time). Ep01's episode pace cue ('at a relaxed, measured pace') is on the styles that ran fast without it there (calm/clear/gentle: 3.0-3.5 w/s voiced without, 2.6-2.8 with); the dry, deadpan, quiet and 'low and even' styles read 2.3-2.7 without it and are left without.",
+ "words": 973,
+ "head_s": 1.0,
+ "tail_s": 1.5,
+ "tail_for": "the narration ends; the final take (16 s, no narration) is the director's",
+ "head_for": "the record light",
+ "rows": [
+  {
+   "row": 1,
+   "t0": "00:00",
+   "t1": "00:15"
+  },
+  {
+   "row": 2,
+   "t0": "00:15",
+   "t1": "00:30"
+  },
+  {
+   "row": 3,
+   "t0": "00:30",
+   "t1": "00:39"
+  },
+  {
+   "row": 4,
+   "t0": "00:39",
+   "t1": "00:54"
+  },
+  {
+   "row": 5,
+   "t0": "00:54",
+   "t1": "01:10"
+  },
+  {
+   "row": 6,
+   "t0": "01:10",
+   "t1": "01:23"
+  },
+  {
+   "row": 7,
+   "t0": "01:23",
+   "t1": "01:41"
+  },
+  {
+   "row": 8,
+   "t0": "01:41",
+   "t1": "01:55"
+  },
+  {
+   "row": 9,
+   "t0": "01:55",
+   "t1": "02:15"
+  },
+  {
+   "row": 10,
+   "t0": "02:15",
+   "t1": "02:30"
+  },
+  {
+   "row": 11,
+   "t0": "02:30",
+   "t1": "02:44"
+  },
+  {
+   "row": 12,
+   "t0": "02:44",
+   "t1": "03:02"
+  },
+  {
+   "row": 13,
+   "t0": "03:02",
+   "t1": "03:15"
+  },
+  {
+   "row": 14,
+   "t0": "03:15",
+   "t1": "03:24"
+  },
+  {
+   "row": 15,
+   "t0": "03:24",
+   "t1": "03:41"
+  },
+  {
+   "row": 16,
+   "t0": "03:41",
+   "t1": "03:51"
+  },
+  {
+   "row": 17,
+   "t0": "03:51",
+   "t1": "04:01"
+  },
+  {
+   "row": 18,
+   "t0": "04:01",
+   "t1": "04:10"
+  },
+  {
+   "row": 19,
+   "t0": "04:10",
+   "t1": "04:25"
+  },
+  {
+   "row": 20,
+   "t0": "04:25",
+   "t1": "04:36"
+  },
+  {
+   "row": 21,
+   "t0": "04:36",
+   "t1": "04:50"
+  },
+  {
+   "row": 22,
+   "t0": "04:50",
+   "t1": "05:02"
+  },
+  {
+   "row": 23,
+   "t0": "05:02",
+   "t1": "05:16"
+  },
+  {
+   "row": 24,
+   "t0": "05:16",
+   "t1": "05:32"
+  },
+  {
+   "row": 25,
+   "t0": "05:32",
+   "t1": "05:44"
+  },
+  {
+   "row": 26,
+   "t0": "05:44",
+   "t1": "05:56"
+  },
+  {
+   "row": 27,
+   "t0": "05:56",
+   "t1": "06:02"
+  },
+  {
+   "row": 28,
+   "t0": "06:02",
+   "t1": "06:26"
+  },
+  {
+   "row": 29,
+   "t0": "06:26",
+   "t1": "06:41"
+  },
+  {
+   "row": 30,
+   "t0": "06:41",
+   "t1": "06:50"
+  },
+  {
+   "row": 31,
+   "t0": "06:50",
+   "t1": "06:59"
+  },
+  {
+   "row": 32,
+   "t0": "06:59",
+   "t1": "07:17"
+  },
+  {
+   "row": 33,
+   "t0": "07:17",
+   "t1": "07:29"
+  },
+  {
+   "row": 34,
+   "t0": "07:29",
+   "t1": "07:40"
+  },
+  {
+   "row": 35,
+   "t0": "07:40",
+   "t1": "07:53"
+  },
+  {
+   "row": 36,
+   "t0": "07:53",
+   "t1": "08:07"
+  }
+ ],
+ "holds": [
+  {
+   "after": "N01a",
+   "s": 3.8,
+   "words": "...in front of her classmates.",
+   "for": "Nora at twelve sings six notes (3.33 s); a child laughs on \"me\""
+  },
+  {
+   "after": "N02a",
+   "s": 3.8,
+   "words": "...in an empty bedroom.",
+   "for": "Nora at 28 sings six notes; the same laugh on \"me\""
+  },
+  {
+   "after": "N04",
+   "s": 3.0,
+   "words": "...on the subject has been this.",
+   "for": "two taps, then the baby"
+  },
+  {
+   "after": "N05",
+   "s": 3.0,
+   "words": "Listen carefully.",
+   "for": "playback of \"car-ry me\": fan, bus, breath, no laugh"
+  },
+  {
+   "after": "N10b",
+   "s": 1.5,
+   "words": "...when she presses delete.",
+   "for": "the tap; her shoulders drop"
+  },
+  {
+   "after": "N13",
+   "s": 4.8,
+   "words": "Wherever you are.",
+   "for": "six notes over 3.33 s, then one full second of nothing"
+  },
+  {
+   "after": "N14",
+   "s": 1.5,
+   "words": "Actually, you're off the hook.",
+   "for": "the ticket slides out: RELIEF"
+  },
+  {
+   "after": "N17",
+   "s": 1.3,
+   "words": "Do you press it?",
+   "for": "one second on the button"
+  },
+  {
+   "after": "N23a",
+   "s": 3.2,
+   "words": "...without ever having to be right.",
+   "for": "the six notes again, cut off on \"me\" by the stamp"
+  },
+  {
+   "after": "N28b",
+   "s": 2.0,
+   "words": "...the highest average score.",
+   "for": "the viewer reads the three scores"
+  },
+  {
+   "after": "N30",
+   "s": 1.5,
+   "words": "What gets easier when you close it?",
+   "for": "a breath; the machine offers its ticket"
+  },
+  {
+   "after": "N31",
+   "s": 2.0,
+   "words": "...if you keep closing it?",
+   "for": "two taps break the silence"
+  },
+  {
+   "after": "N32a",
+   "s": 1.1,
+   "words": "...and knock twice.",
+   "for": "two taps"
+  },
+  {
+   "after": "N32b",
+   "s": 1.1,
+   "words": "That was the play button.",
+   "for": "two more taps"
+  },
+  {
+   "after": "N34",
+   "s": 1.8,
+   "words": "...her little sister was asleep.",
+   "for": "the two rooms share a breath"
+  }
+ ],
+ "lines": [
+  {
+   "id": "N01a",
+   "row": 1,
+   "kind": "story",
+   "text": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was twelve, she performed in front of her classmates.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N01b",
+   "row": 1,
+   "kind": "hook",
+   "text": "Someone laughed.",
+   "style": "calm, plain, quiet, no lift at the end"
+  },
+  {
+   "id": "N02a",
+   "row": 2,
+   "kind": "story",
+   "text": "Sixteen years later, she's recording herself singing in an empty bedroom.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N02b",
+   "row": 2,
+   "kind": "story",
+   "text": "She reaches the exact same note. And hears that laugh again. The room is empty.",
+   "style": "calm, dry, plain, no lift at the end"
+  },
+  {
+   "id": "N03",
+   "row": 3,
+   "kind": "question",
+   "text": "If something happened to you sixteen years ago, how is it still making decisions for you today?",
+   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace"
+  },
+  {
+   "id": "N04",
+   "row": 4,
+   "kind": "story",
+   "text": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
+   "style": "dry, a small smile"
+  },
+  {
+   "id": "N05",
+   "row": 5,
+   "kind": "story",
+   "text": "It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N06",
+   "row": 6,
+   "kind": "story",
+   "text": "There's the bus going past. There's the fan doing that thing it does. And there's the exact spot where somebody laughed. Except the microphone didn't pick it up.",
+   "style": "calm, dry, listing them evenly"
+  },
+  {
+   "id": "N07a",
+   "row": 7,
+   "kind": "story",
+   "text": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
+   "style": "calm, dry"
+  },
+  {
+   "id": "N07b",
+   "row": 7,
+   "kind": "question",
+   "text": "How does a face like that get into a room like this?",
+   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace"
+  },
+  {
+   "id": "N08",
+   "row": 8,
+   "kind": "explain",
+   "text": "Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom and you end up at a very small desk.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace"
+  },
+  {
+   "id": "N09a",
+   "row": 9,
+   "kind": "explain",
+   "text": "In two thousand, Ann Hackmann, David Clark and Freda McManus interviewed twenty-two people with social phobia.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace"
+  },
+  {
+   "id": "N09b",
+   "row": 9,
+   "kind": "explain",
+   "text": "All twenty-two described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace"
+  },
+  {
+   "id": "N10a",
+   "row": 10,
+   "kind": "story",
+   "text": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
+   "style": "calm, dry"
+  },
+  {
+   "id": "N10b",
+   "row": 10,
+   "kind": "story",
+   "text": "But watch what happens to Nora's shoulders when she presses delete.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N11",
+   "row": 11,
+   "kind": "story",
+   "text": "There. Her shoulders drop a good two inches. If we only ask what happened to Nora when she was twelve, we miss what just happened to her two seconds ago.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N12a",
+   "row": 12,
+   "kind": "explain",
+   "text": "Alfred Adler was interested in the goals our behaviour serves. That way of thinking is called teleology.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "N12b",
+   "row": 12,
+   "kind": "story",
+   "text": "What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take.",
+   "style": "dry: a plain question, a beat, then a flat answer, low and even"
+  },
+  {
+   "id": "N13",
+   "row": 13,
+   "kind": "story",
+   "text": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note. Out loud. Wherever you are.",
+   "style": "calm, warm, perfectly sincere, inviting, at a relaxed, measured pace"
+  },
+  {
+   "id": "N14",
+   "row": 14,
+   "kind": "hook",
+   "text": "Actually, you're off the hook.",
+   "style": "calm, warm, perfectly sincere, plain, no lift at the end"
+  },
+  {
+   "id": "N15a",
+   "row": 15,
+   "kind": "story",
+   "text": "If a little part of you went, \"Oh, thank God,\" that's the feeling Nora gets when she deletes a take.",
+   "style": "calm, dry, the quoted words said plainly"
+  },
+  {
+   "id": "N15b",
+   "row": 15,
+   "kind": "explain",
+   "text": "When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "N16",
+   "row": 16,
+   "kind": "story",
+   "text": "Welcome to the Relief Machine. It works in seconds. There's no coin slot. So what, exactly, is she paying with?",
+   "style": "calm, dry, a small smile: three plain statements, then a quiet question"
+  },
+  {
+   "id": "N17",
+   "row": 17,
+   "kind": "story",
+   "text": "You've learned that this square means an electric shock. A button can stop it. Do you press it?",
+   "style": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even"
+  },
+  {
+   "id": "N18",
+   "row": 18,
+   "kind": "story",
+   "text": "You do. No shock. Did the button save you? Or was the shock never coming?",
+   "style": "calm, dry: two flat statements, then two quiet questions, low and even"
+  },
+  {
+   "id": "N19",
+   "row": 19,
+   "kind": "explain",
+   "text": "Peter Lovibond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in two thousand and nine. First, people learned which coloured squares predicted a shock.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace",
+   "styles": {
+    "1": "clear, matter-of-fact, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez",
+    "2": "clear, matter-of-fact, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez"
+   },
+   "styles_why": "takes 1-2 carry the director's pronunciation guide for the two surnames a reader could say another way (the guide is direction, in the style annotation, never in the text); take 3 is the plain style, the control"
+  },
+  {
+   "id": "N20",
+   "row": 20,
+   "kind": "explain",
+   "text": "Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace"
+  },
+  {
+   "id": "N21",
+   "row": 21,
+   "kind": "explain",
+   "text": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace"
+  },
+  {
+   "id": "N22",
+   "row": 22,
+   "kind": "explain",
+   "text": "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In sixteen years, nobody has ever laughed at a recording she's deleted.",
+   "style": "clear, matter-of-fact, naming it, low and even"
+  },
+  {
+   "id": "N23a",
+   "row": 23,
+   "kind": "explain",
+   "text": "Her prediction can survive for years without ever having to be right.",
+   "style": "calm, dry, no lift at the end"
+  },
+  {
+   "id": "N23b",
+   "row": 23,
+   "kind": "story",
+   "text": "You've been here for five minutes. Have you heard the next note?",
+   "style": "calm, dry: a plain statement, then a quiet question to the listener, low and even"
+  },
+  {
+   "id": "N24a",
+   "row": 24,
+   "kind": "story",
+   "text": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N24b",
+   "row": 24,
+   "kind": "story",
+   "text": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N25",
+   "row": 25,
+   "kind": "story",
+   "text": "Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief, too.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N26",
+   "row": 26,
+   "kind": "explain",
+   "text": "As Stefan Hofmann and Aleena Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
+   "style": "clear, matter-of-fact, then dry"
+  },
+  {
+   "id": "N27",
+   "row": 27,
+   "kind": "story",
+   "text": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
+   "style": "dry, a small smile: a plain question, then a flat answer"
+  },
+  {
+   "id": "N28a",
+   "row": 28,
+   "kind": "explain",
+   "text": "For a study published in twenty fourteen, Alison Wood Brooks asked people to sing in front of a stranger.",
+   "style": "clear, matter-of-fact, at a relaxed, measured pace"
+  },
+  {
+   "id": "N28b",
+   "row": 28,
+   "kind": "explain",
+   "text": "Some said, \"I am excited.\" Some said, \"I am anxious.\" Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
+   "style": "clear, matter-of-fact, the quoted words said plainly, at a relaxed, measured pace"
+  },
+  {
+   "id": "N28c",
+   "row": 28,
+   "kind": "question",
+   "text": "Did they feel less anxious?",
+   "style": "gentle, a quiet question to the listener, low and even"
+  },
+  {
+   "id": "N29",
+   "row": 29,
+   "kind": "explain",
+   "text": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine selling relief.",
+   "style": "clear, matter-of-fact, then dry"
+  },
+  {
+   "id": "N30",
+   "row": 30,
+   "kind": "story",
+   "text": "Think of the message you've written ten times and never sent. What gets easier when you close it?",
+   "style": "gentle, matter-of-fact, then a quiet question to the listener, low and even, at a relaxed, measured pace"
+  },
+  {
+   "id": "N31",
+   "row": 31,
+   "kind": "question",
+   "text": "And what do you never get to find out if you keep closing it?",
+   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace"
+  },
+  {
+   "id": "N32a",
+   "row": 32,
+   "kind": "story",
+   "text": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
+   "style": "calm, observational, at a relaxed, measured pace"
+  },
+  {
+   "id": "N32b",
+   "row": 32,
+   "kind": "hook",
+   "text": "That was the play button.",
+   "style": "dry, a small smile, no lift at the end"
+  },
+  {
+   "id": "N32c",
+   "row": 32,
+   "kind": "hook",
+   "text": "Occasionally, it was also the repeat button.",
+   "style": "dry, a small smile, no lift at the end"
+  },
+  {
+   "id": "N33",
+   "row": 33,
+   "kind": "story",
+   "text": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as \"carry me.\" That's all she remembers.",
+   "style": "calm, observational, the quoted words said plainly, at a relaxed, measured pace"
+  },
+  {
+   "id": "N34",
+   "row": 34,
+   "kind": "story",
+   "text": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
+   "style": "calm, quiet, at a relaxed, measured pace"
+  },
+  {
+   "id": "N35",
+   "row": 35,
+   "kind": "story",
+   "text": "Nora's been asking herself whether she's ready to sing in front of people. Tonight she tries a smaller question. \"Can I sing one line for my sister?\"",
+   "style": "calm, observational, the quoted words said plainly, at a relaxed, measured pace"
+  },
+  {
+   "id": "N36",
+   "row": 36,
+   "kind": "story",
+   "text": "At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
+   "style": "calm, quiet, plain, no lift at the end, at a relaxed, measured pace"
+  }
+ ]
+}
