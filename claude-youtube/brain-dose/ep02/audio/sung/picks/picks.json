@@ -1,0 +1,13 @@
+{
+ "source": "nora28_lyria_b.wav",
+ "final_take": 3,
+ "attempt1_take": 1,
+ "child_from_take": 5,
+ "child_formant_ratio": 1.19,
+ "files": {
+  "nora28_final": 7.117,
+  "nora28_attempt1_six": 3.622,
+  "nora28_attempt1_carry_me": 1.775,
+  "nora12_six": 3.539
+ }
+}
