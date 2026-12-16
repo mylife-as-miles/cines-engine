@@ -1,0 +1,603 @@
+#!/usr/bin/env python3
+"""Mix the whole of Brain Dose Ep02, "Is Your Past Really Controlling You?", from the cue sheets: one pass, scoreless.
+
+  /home/user/leonxlnx/earshot/.venv/bin/python tools/mix_ep02.py [--make] [--fast]
+      -> audio/ep02_mix.wav (48 kHz stereo 24-bit, the picture's length: design/acts.json, 503.000 s),
+         audio/mix_report.json (loudness, true peak, length, every cue -> sound, the skipped cues and why)
+      --make  remake Ep02's own sounds (audio/sfx/*.flac); they are made anyway when missing
+      --fast  one master pass, no limiter governor (a quick listen; never a delivery)
+
+Reads, at mix time: audio/vo/vo.wav and words.json (never copied: a fix pass may replace them), design/acts.json and
+whatever design/cues_act<n>.json exist (re-run when a sheet lands or changes), audio/sung/picks/*.wav.
+
+Adapted from Ep01 (ep01/tools/mix_ep01_full.py and the pilot mixer it imports): the voice chain, the effect classes
+against the voice (the loudest 100 ms at the class, over_words_db more on a word), the peak cap under the voice's peak,
+looped beds with crossfades, the limiter governor, the true-peak master (-14 LUFS) and the BS.1770 meter. Added here:
+- every `foley` cue is mapped to a sound by its `what` text (cue_rule); `song` cues place Nora's picks, each fitted to
+  its syllable times by a pitch track (the fit's error per syllable is reported), and the plain six-note tones;
+- the sound library is Ep01's audio/sfx (hits aligned by plan.json's peak_s); what Ep01 has nothing close to is made
+  here, once, into Ep02's audio/sfx (earshot designs, no network, no paid generation; or numpy): see MADE;
+- room tone (Ep01's bedroom room.flac) under the whole episode; the fan, the machine's motor and the lab tone are beds
+  drawn from the cues, ducked while words are spoken.
+Scoreless: the only music is Nora's singing.
+"""
+import glob, json, os, re, sys, tempfile, time
+import numpy as np
+import soundfile as sf
+from scipy import signal
+
+HERE = os.path.dirname(os.path.abspath(__file__)); EP02 = os.path.dirname(HERE)
+EP01 = os.path.join(os.path.dirname(EP02), 'ep01')
+sys.path.insert(0, os.path.join(EP01, 'tools'))
+import mix_ep01_full as mf                              # noqa: E402  (patches build_mix.true_peaks to 20 s blocks)
+from mix_ep01 import bx, SR, lufs, loud_curve, ebur128, pan, peak_time, undb, db, attack, loop, reverb_ir  # noqa: E402
+import foley_ep01 as fe                                 # noqa: E402  (finish, mono: Ep01's way of finishing a sound)
+
+A = lambda *p: os.path.join(EP02, *p)
+S1 = lambda *p: os.path.join(EP01, 'audio', 'sfx', *p)
+FPS = 24
+CEIL = -2.3            # the wav's true-peak ceiling: under -2.0 dBTP, and the AAC 256k encode overshoots it by 0.15-0.3 dB
+LIM_FX = 2.0           # an effect may drive the master limiter this deep, no deeper
+VOICE = {'hp': 70, 'comp_ratio': 3.0, 'comp_below_p95_db': 7.0, 'attack_s': 0.004, 'release_s': 0.12, 'plr_db': 10.0,
+         'deess': {'f': 4500, 'pct': 80, 'ratio': 1.0, 'max_db': 10}}            # Ep01's chain: the same narrator
+CLASSES = {'hero': -4.0, 'story': -7.0, 'small': -12.0, 'texture': -19.0}        # an effect's loudest 100 ms, LU from the voice
+OVER_WORDS_DB = -5.0   # more when the effect's loudest moment lands on a spoken word
+HP_DEFAULT = 80
+BED_DUCK_DB = 4.0      # the fan / motor / lab beds dip this much while words are spoken
+PAN_W = 0.25           # screen x 0-1920 -> pan -0.25..+0.25 (gentle)
+REVERB = {'class': {'rt60_s': 0.7, 'predelay_s': 0.015, 'lp_hz': 6000, 'hp_hz': 200},
+          'room': {'rt60_s': 0.45, 'predelay_s': 0.01, 'lp_hz': 6000, 'hp_hz': 250}}
+SONG_AT = [0, 0.5, 1, 2, 2.5, 3, 4]                     # src/ep02_common.js EP.SONG.at, in beats (72 BPM)
+SONG_LEN = [0.5, 0.5, 1, 0.5, 0.5, 1, 3]
+SONG_NOTE = ['D4', 'E4', 'G4', 'A4', 'G4', 'E4', 'D4']
+SONG_SYLL = ['lit', 'tle', 'boat', 'car', 'ry', 'me', 'home']
+BEAT = 60 / 72
+HZ = {'D4': 293.66, 'E4': 329.63, 'G4': 392.00, 'A4': 440.00}
+MIDI = {'D4': 62, 'E4': 64, 'G4': 67, 'A4': 69}
+
+
+# ------------------------------------------------------------------ Ep02's own sounds (only what Ep01 has nothing close to)
+def _es(**kw):
+    from earshot import api
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'x.wav'); api.make(out=p, mono=True, **kw); return fe.mono(p)
+
+
+def _fade(y, fin=0.0, fout=0.0): return fe.fade(y, fin, fout)
+
+
+def _motor():
+    n = 12 * SR; t = np.arange(n) / SR; rng = np.random.default_rng(11)
+    hum = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((100, 1.0), (200, 0.45), (300, 0.22), (400, 0.10), (500, 0.05)))
+    tooth = 1 + 0.16 * np.sin(2 * np.pi * 2.5 * t)                     # the gear's slow tooth beat (30 in the loop)
+    whine = 0.04 * np.sin(2 * np.pi * 733.25 * t) * (1 + 0.5 * np.sin(2 * np.pi * 0.25 * t))
+    nz = bx.lp(rng.standard_normal(n), 350); nz *= 0.35 / np.sqrt((nz ** 2).mean())
+    return (hum / np.sqrt((hum ** 2).mean()) * 0.5 * tooth + whine + nz)
+
+
+def _lab():
+    n = 10 * SR; t = np.arange(n) / SR
+    return 0.5 * np.sin(2 * np.pi * 440 * t) + 0.35 * np.sin(2 * np.pi * 440.5 * t) + 0.12 * np.sin(2 * np.pi * 880 * t)
+
+
+def _bus():
+    n = int(4.6 * SR); t = np.arange(n) / SR; rng = np.random.default_rng(7); tc = 2.3
+    env = np.exp(-0.5 * ((t - tc) / 0.8) ** 2)
+    fac = 1 + 0.035 * -np.tanh((t - tc) / 0.5)                         # doppler, a bus is slow
+    ph = 2 * np.pi * np.cumsum(46.0 * fac) / SR
+    eng = sum(np.sin(k * ph) / k ** 1.2 for k in range(1, 14)); eng /= np.sqrt((eng ** 2).mean())
+    rum = bx.lp(rng.standard_normal(n), 220); rum /= np.sqrt((rum ** 2).mean())
+    tyre = bx.hp(bx.lp(rng.standard_normal(n), 2200), 500); tyre /= np.sqrt((tyre ** 2).mean())
+    y = (0.5 * eng + 0.7 * rum + 0.25 * tyre * env ** 0.5) * env
+    return bx.lp(y, 1300)                                               # heard through the closed window
+
+
+def _ratchet():
+    n = int(1.9 * SR); y = np.zeros(n); rng = np.random.default_rng(5); t = 0.0; k = 0
+    while t < 1.75:
+        a = 0.4 + 0.6 * t / 1.75; m = int(0.008 * SR); tt = np.arange(m) / SR
+        click = rng.standard_normal(m) * np.exp(-tt / 0.0012) + 0.6 * np.sin(2 * np.pi * (2700 + 300 * t) * tt) * np.exp(-tt / 0.004)
+        i = int(t * SR); y[i:i + m] += a * click[:n - i]; k += 1
+        t += 0.11 * (0.42 ** (t / 1.75))                                 # the winding speeds up as the spring tightens
+    return bx.hp(y, 1200)
+
+
+def _beep():
+    n = int(0.14 * SR); t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * 1046.5 * t) + 0.15 * np.sin(2 * np.pi * 2093 * t)
+    return _fade(y, 0.006, 0.03)
+
+
+def _tone(note):
+    def f():
+        f0 = HZ[note]; n = int(1.6 * SR); t = np.arange(n) / SR
+        y = sum((1 / k ** 1.7) * np.sin(2 * np.pi * f0 * k * np.sqrt(1 + 0.0004 * k * k) * t) * np.exp(-t * (1.1 + 0.7 * k)) for k in range(1, 9))
+        return _fade(y, 0.004, 0.05)
+    return f
+
+
+def _seal():
+    st = _es(sound='stamp/press', seed=1); hk = sf.read(S1('hook.flac'))[0]
+    if hk.ndim > 1: hk = hk.mean(axis=1)
+    i = int(round((peak_time(st) - peak_time(hk)) * SR)); y = np.zeros(max(len(st), i + len(hk))); y[:len(st)] += st
+    y[max(0, i):max(0, i) + len(hk)] += 0.55 * hk[max(0, -i):] / np.abs(hk).max() * np.abs(st).max()
+    return y
+
+
+def _print():
+    y = _es(sound='fax/machine', seed=1); return _fade(y[:int(1.6 * SR)], 0.0, 0.25)
+
+
+MADE = {   # name: (maker, bed?, what it is)
+    'motor':        (_motor, True, "the Relief Machine's motor (numpy): a low 100 Hz hum and its harmonics, the gear's slow tooth beat, a faint whine"),
+    'lab_tone':     (_lab, True, 'the quiet lab tone (numpy): A4 and a half-hertz-detuned A4, a slow beat'),
+    'fan':          (lambda: _es(want='a small electric desk fan running, steady (loop)', dur=10, seed=1), True, "the bedroom's desk fan (earshot from words)"),
+    'bus_pass':     (_bus, False, 'a bus passing outside the closed window (numpy): engine, rumble and tyres swelling and falling, doppler, through glass'),
+    'ticket_print': (_print, False, "the machine's ticket printer (earshot fax/machine, first 1.6 s); each cue cuts it to its drawings"),
+    'baby_cry':     (lambda: _es(sound='baby/cry', dur=2.5, seed=1), False, 'a newborn cries (earshot baby/cry)'),
+    'class_laugh':  (lambda: _es(sound='laugh/crowd', seed=1), False, 'the class laughs, once (earshot laugh/crowd); the one recording, used twice'),
+    'phone_tap_1':  (lambda: _es(sound='tap/finger', seed=1), False, 'a thumb on a phone screen (earshot tap/finger)'),
+    'phone_tap_2':  (lambda: _es(sound='tap/finger', seed=2), False, 'the second tap, another take (earshot tap/finger)'),
+    'breath':       (lambda: _es(sound='gasp/breath', seed=1), False, 'a small close breath (earshot gasp/breath)'),
+    'ratchet':      (_ratchet, False, 'the mainspring winding (numpy): a click train that speeds up and rises'),
+    'seal_stamp':   (_seal, False, "the seal die (earshot stamp/press with Ep01's brass hook click on its peak)"),
+    'rec_beep':     (_beep, False, 'a soft record beep (numpy, C6, 140 ms)'),
+    **{f'tone_{n}': (_tone(n), False, f'a plain soft piano-like tone, {n} (numpy, eight partials)') for n in HZ},
+}
+
+
+def make_sounds(force):
+    d = A('audio', 'sfx'); os.makedirs(d, exist_ok=True); pp = os.path.join(d, 'plan.json')
+    plan = json.load(open(pp)) if os.path.exists(pp) else {}
+    for name, (fn, bed, why) in MADE.items():
+        out = os.path.join(d, name + '.flac')
+        if os.path.exists(out) and not force and name in plan: continue
+        y = fe.finish(np.asarray(fn(), float), bed)
+        sf.write(out, y, SR, subtype='PCM_24')
+        plan[name] = {'file': os.path.relpath(out, EP02), 'why': why, 'source': 'made locally: earshot or numpy (no network, no paid generation)',
+                      'bed': bed, 'dur_s': round(len(y) / SR, 3), 'peak_s': round(peak_time(y), 3)}
+        print('  made', name, plan[name]['dur_s'], 's', flush=True)
+    json.dump(plan, open(pp, 'w'), indent=1)
+    return plan
+
+
+# ------------------------------------------------------------------ the library
+PLAN = {}
+_cache = {}
+
+
+def sfx_path(name):
+    p = A('audio', 'sfx', name + '.flac')
+    return p if os.path.exists(p) else S1(name + '.flac')
+
+
+def snd(name):
+    if name not in _cache:
+        x, sr = sf.read(sfx_path(name), always_2d=True); x = x.mean(axis=1)
+        if sr != SR:
+            import soxr; x = soxr.resample(x, sr, SR)
+        _cache[name] = x
+    return _cache[name]
+
+
+def xpan(x): return float(np.clip((float(x) / 1920 * 2 - 1) * PAN_W, -PAN_W, PAN_W)) if x is not None else 0.0
+
+
+def phone(x): return bx.lp(bx.hp(x, 450, 4), 3400, 4)
+
+
+# ------------------------------------------------------------------ the cue sheet -> sounds
+class Ctx:
+    def __init__(self, cues, cuts):
+        self.cues, self.cuts, self.n = cues, sorted(cuts), {}
+
+    def alt(self, key, names):
+        k = self.n.get(key, 0); self.n[key] = k + 1; return names[k % len(names)]
+
+    def next_cue(self, t, pat, within=None, kinds=None):
+        for c in self.cues:
+            if c['t'] > t + 1e-6 and re.search(pat, (c['id'] + ' ' + c['what']).lower()) and (kinds is None or c['kind'] in kinds):
+                if within is None or c['t'] - t <= within: return c['t']
+                return None
+        return None
+
+    def next_cut(self, t):
+        return next((u for u in self.cuts if u > t + 0.05), None)
+
+
+def drawings(w, default=0.75):
+    m = re.search(r'\((\d+) drawings\)', w)
+    return int(m.group(1)) / 12 + 0.12 if m else default
+
+
+def cue_rule(c, X):
+    """a foley cue -> ([hits], why) | ('bed', why) | ('skip', why); a hit is {sound, at, cls, ...}"""
+    s = (c['id'] + ' ' + c['what']).lower(); w = c['what'].lower(); t = c['t']; P = xpan(c.get('x'))
+    H = lambda sound, **k: {'sound': sound, 'at': t, 'pan': P, **k}
+    tel = bool(re.search(r'in the voice message|fills the voice message|from the phone|\(the message\)', w))
+    if 'room tone' in w:
+        return 'bed', 'the desk fan bed starts here (its ticks follow); room tone runs under the whole episode'
+    if 'fan' in s and 'tick' in s:
+        return [H(X.alt('fan', ['tick_1', 'tick_2']), cls='texture', trim=-3.0, hp=500)], "the fan's bent blade: Ep01's small paper ticks, alternating"
+    if 'motor' in s and re.search(r'starts|runs', w):
+        return 'bed', "the machine's motor bed (made: motor), to the cue where it stops"
+    if 'low hum' in w:
+        return 'bed', "the machine's motor bed, to the end of the shot"
+    if 'lab tone' in w:
+        return [H('popup_3', cls='small', trim=-4.0)], 'the display opens (Ep01 popup_3); the lab tone bed (made) runs to the display closing'
+    if 'bus passes' in w:
+        return [H('bus_pass', at=t + 1.0, cls='small', trim=-3.0, pan=[-PAN_W, PAN_W])], 'the bus (made), its peak 1 s after the light enters; panned left to right with the light'
+    if 'baby' in w:
+        return [H('baby_cry', cls='story', trim=-3.0 if tel else -2.0, dur=2.5, phone=tel, align='onset')], 'the baby (made)' + (', through the phone speaker' if tel else '')
+    if 'laugh' in w:
+        ret = 'returns' in w
+        return [H('class_laugh', cls='story', trim=-5.0 if ret else -2.0, verb=['class', -8], align='onset', dur=2.4 if ret else None)], \
+            'the class laugh (made), with a small room' + ('; the same recording under her singing, lower' if ret else '')
+    if 'breath' in w:
+        return [H('breath', cls='small', trim=-4.0, hp=200)], 'a small close breath (made)'
+    if 'winds' in w:
+        u = X.next_cue(t, r'release|lets go', within=4.0) or t + 1.6
+        return [H('ratchet', cls='small', trim=-3.0, align='start', until=u)], f'the mainspring ratchet (made), until the release at {u:.3f}'
+    if 'bars stand up' in w:
+        return [H(['bounce', 'settle'][k % 2], at=t + 0.17 * k, cls='small', trim=-4.0 - k) for k in range(4)], \
+            "soft card knocks, staggered: Ep01's bounce / settle x4"
+    if re.search(r'knock', w):
+        far = 'top bunk' in w
+        return [H(X.alt('knock', ['thunk', 'bounce']), cls='small', trim=-5.0 if far else -2.0, lp=2500 if far else None, align='onset')], \
+            "a heel on wooden slats: Ep01's thunk / bounce" + (', duller from the top bunk' if far else '')
+    if 'presses record' in w or 'record:' in w:
+        return [H(X.alt('tap', ['phone_tap_1', 'phone_tap_2']), cls='small', trim=-2.0, align='onset'),
+                H('rec_beep', at=t + 0.06, cls='texture', trim=0.0, align='start')], 'a thumb tap (made) and a soft record beep (made)'
+    if re.search(r'\btaps?\b|presses play|presses send|thumb', w) and 'light' not in w:
+        return [H(X.alt('tap', ['phone_tap_1', 'phone_tap_2']), cls='small', trim=-4.0 if tel else -2.0, phone=tel, align='onset')], \
+            'a thumb tap on the phone (made)' + (', heard through the phone speaker' if tel else '')
+    if re.search(r'prints|paper zip', w):
+        return [H('ticket_print', cls='small', trim=-1.0, dur=drawings(w), align='start')], f'the ticket printer (made), cut to its drawings ({drawings(w):.2f} s)'
+    if 'stamp' in w:
+        return [H('seal_stamp', cls='story', trim=-1.0)], 'the seal die (made: a stamp with a brass click on its peak)'
+    if 'lets go' in w or re.search(r'\.release\.', c['id'] + '.'):
+        return [H('whoosh_soft', cls='small', trim=-2.0)], "the spring lets go: Ep01's soft whoosh"
+    if 'squeak' in w:
+        return [H('cork_squeak', cls='texture', trim=2.0)], "one small squeak: Ep01's cork squeak, low"
+    if 'tape' in w and 'unwind' in w:
+        u = X.next_cue(t, r'tape.*stop|tape reaches', within=15.0) or t + 4.0
+        return [H('trolley', cls='texture', trim=2.0, align='start', until=u, lp=5000)], f"the reel rolling out across the floor: Ep01's little trolley wheels, until {u:.3f}"
+    if 'tape reaches' in w or ('tape' in s and 'stop' in s):
+        return [H('bump', cls='small', trim=-3.0, align='onset')], "the tape stops against the desk: Ep01's trolley bump"
+    if re.search(r'slide away|slides away', w):
+        return [H('slide', cls='small', trim=-2.0)], "the desks slide away: Ep01's table slide"
+    if re.search(r'desk slides|desks slides|row of school desks|school desk', w):
+        return [H(X.alt('desk', ['scrape', 'chair']), cls='small', trim=-1.0)], "a school desk slides in on wooden legs: Ep01's scrape / chair"
+    if re.search(r'brass step|shuffle step', w):
+        return [H(X.alt('bstep', ['hook', 'settle']), cls='texture', trim=1.0)], "a small brass step: Ep01's hook click / lid settle, alternating"
+    if re.search(r'footstep|steps aside|soft step', w):
+        return [H(X.alt('step', ['sock_1', 'sock_2']), cls='texture', trim=2.0)], "a soft bare step: Ep01's sock steps"
+    if 'latch' in w and 'two' in w:
+        return [H('hook', cls='small', trim=-3.0), H('hook', at=t + 0.12, cls='small', trim=-5.0)], "the latch's two small ticks: Ep01's hook, twice"
+    if 'two small ticks' in w:
+        return [H('tick_1', cls='texture', trim=2.0), H('tick_2', at=t + 0.14, cls='texture', trim=1.0)], "two small ticks: Ep01's tick_1, tick_2"
+    if re.search(r'swings open|hatch opens', w):
+        return [H('hook', cls='small', trim=-4.0)], "a small door latch: Ep01's hook"
+    if 'button' in w or re.search(r'^click:', w):
+        return [H('switch', cls='small', trim=-3.0)], "a button click: Ep01's switch"
+    if 'pencil' in w:
+        return [H('tick_2', cls='small', trim=-2.0)], "a pencil tick: Ep01's tick_2"
+    if 'record light' in w:
+        return [H('switch', cls='small', trim=-7.0, lp=6000)], "a soft electric click: Ep01's switch, low"
+    if re.search(r'plastic tick|lifted off|lifts the phone', w):
+        return [H('hook', cls='small', trim=-4.0)], "a small plastic click: Ep01's hook, low"
+    if 'click and hum' in w:
+        return [H('hook', cls='small', trim=-2.0)], "the machine's click (Ep01 hook) and a short motor hum (bed)"
+    if 'swivel' in w:
+        return [H('shudder', cls='texture', trim=2.0, lp=3000)], "a soft brass turn: Ep01's shudder, darkened"
+    if 'brass' in w:
+        return [H('hook', cls='small', trim=-3.0)], "a small brass click: Ep01's hook"
+    if re.search(r'feeds in|paper slide|slips in|slides towards|under the counter', w):
+        return [H(X.alt('paper', ['paper_slide', 'card_2']), cls='small', trim=-3.0)], "paper sliding: Ep01's paper_slide / card"
+    if re.search(r'paper flick|flips', w):
+        return [H(X.alt('card', ['card_1', 'card_3']), cls='small', trim=-2.0)], "a paper flick: Ep01's card"
+    if re.search(r'takes the ticket|free end', w):
+        return [H('card_3', cls='small', trim=-3.0)], "the ticket taken: Ep01's card_3"
+    if 'pocket' in w:
+        return [H('paper_slide', cls='texture', trim=3.0, lp=3500)], "paper into cloth: Ep01's paper_slide, darkened"
+    if 'holds the ticket' in w:
+        return [H('card_1', cls='texture', trim=2.0)], "the ticket held out: Ep01's card, at texture level"
+    if 'lands beside' in w:
+        return [H('slap_3', cls='small', trim=-2.0)], "the book lands: Ep01's dull slap"
+    if 'book' in s or 'slides in from' in w:
+        return [H('slide', cls='small', trim=-2.0)], "the book slides in: Ep01's slide"
+    if 'envelope' in w:
+        return [H('slap_2', cls='small', trim=-2.0)], "the envelope falls: Ep01's envelope slap"
+    if 'lid comes down' in w:
+        return [H('box', cls='story', trim=-3.0)], "the box lid: Ep01's box shut"
+    if 'rotates' in w:
+        return [H('creak', cls='texture', trim=3.0, lp=4000, align='start', dur=2.6)], "a slow turn: Ep01's creak, darkened"
+    if 'on to its back' in w:
+        return [H('thunk', cls='small', trim=-4.0)], "it settles on its back: Ep01's thunk"
+    if re.search(r'screens turn|turn back|hand reaches in', w):
+        return [H('whoosh_soft', cls='texture', trim=2.0)], "a soft movement: Ep01's soft whoosh"
+    if 'camera' in w:
+        return [H('hat', cls='small', trim=-4.0)], "a small handling sound: Ep01's hat"
+    if 'console slides' in w:
+        return [H('slide', cls='small', trim=-2.0)], "the console slides along the counter: Ep01's slide"
+    if 'closes' in w:
+        return [H('fold', cls='texture', trim=2.0)], "it folds shut: Ep01's fold"
+    if re.search(r'chair creak|gets up', w):
+        return [H('creak', cls='small', trim=-4.0, skip_s=1.6)], "the chair creaks: Ep01's creak (its run-up trimmed)"
+    if 'sits on the bed' in w or 'soft give' in w:
+        return [H('cushion', cls='texture', trim=3.0, skip_s=1.4)], "a soft give: Ep01's cushion"
+    if 'pillow' in w:
+        return [H('pat', cls='texture', trim=3.0)], "the phone on the pillow: Ep01's soft pat"
+    return 'skip', 'no sound in Ep01 or the made set fits this description'
+
+
+def song_rule(c, X, take):
+    w = c['what']; t = c['t']
+    m = re.search(r'sung/picks/(\w+)', w)
+    if m:
+        name = m.group(1); syl = {'nora28_attempt1_carry_me': [3, 4, 5]}.get(name, [0, 1, 2, 3, 4, 5])
+        tel = 'phone speaker' in w; kid = 'twelve' in w
+        rel = -9.0 if tel else -3.0
+        return {'pick': name, 'syl': syl, 'targets': [t + (SONG_AT[k] - SONG_AT[syl[0]]) * BEAT for k in syl], 'phone': tel,
+                'verb': ['class', -10] if kid else None, 'rel_lu': rel, 'pan': xpan(c.get('x')) * 0.5}, \
+            f'{name}, fitted to the score from {t:.3f}' + (' through the phone speaker' if tel else '') + (' in a classroom' if kid else '')
+    mm = re.search(r'\b(\w+) \(([A-G]\d)\)|\((\w+), ([A-G]\d)\)', w)
+    if 'tone' in w and mm:
+        syl, note = (mm.group(1), mm.group(2)) if mm.group(1) else (mm.group(3), mm.group(4))
+        k = SONG_SYLL.index(syl.lower()) if syl.lower() in SONG_SYLL else 0
+        ml = re.search(r'([\d.]+) s\b', w); dur = float(ml.group(1)) if ml else SONG_LEN[k] * BEAT
+        u = X.next_cue(t, r'stamp', within=dur + 0.05, kinds=('foley',))
+        return {'tone': note, 'at': t, 'dur': min(dur, u - t) if u else dur, 'pan': xpan(c.get('x'))}, \
+            f'a plain soft tone {note} (made), {dur:.3f} s' + (f', cut by the stamp at {u:.3f}' if u else '')
+    if take and re.search(r'\.take\.syl0$', c['id']):
+        name = 'nora28_final'
+        tg = take['syll'] if 'syll' in take else [x['t'] for x in take['syllables']]
+        return {'pick': name, 'syl': list(range(7)), 'targets': tg, 'phone': False, 'verb': None, 'rel_lu': -1.0, 'pan': xpan(c.get('x')) * 0.3}, \
+            'nora28_final: the whole line, fitted to the take block\'s seven syllables'
+    if take and re.search(r'\.take\.', c['id']):
+        return 'in_take', 'sung inside nora28_final (placed on the take block; see songs[].fit)'
+    return 'skip', 'no pick or tone named'
+
+
+# ------------------------------------------------------------------ fitting a pick to its syllables
+def f0_track(y, hop=0.01, win=0.04):
+    n, h = int(win * SR), int(hop * SR); w = np.hanning(n); thr = np.sqrt((y ** 2).mean()) * 0.25; out = []
+    lo, hi = SR // 600, SR // 150
+    for i in range(0, len(y) - n, h):
+        s = y[i:i + n] * w
+        if np.sqrt((s ** 2).mean()) < thr: out.append(0.0); continue
+        ac = np.fft.irfft(np.abs(np.fft.rfft(s, 2 * n)) ** 2)[:n]
+        k = lo + int(np.argmax(ac[lo:hi])); out.append(SR / k if ac[k] > 0.45 * ac[0] else 0.0)
+    return np.array(out)
+
+
+def syl_onsets(y, notes):
+    f = f0_track(y); m = np.where(f > 0, 69 + 12 * np.log2(np.maximum(f, 1) / 440), np.nan)
+    exp = [MIDI[n] for n in notes]; on = [None] * len(notes); j = -1
+    for i in range(len(m) - 3):
+        nx = j + 1
+        if nx >= len(exp): break
+        seg = m[i:i + 3]
+        if np.all(np.isfinite(seg)) and np.all(np.abs(seg - exp[nx]) < 0.8):
+            on[nx] = i * 0.01; j = nx
+            if nx == 0:              # the first note: back up to where the voice starts
+                k = i
+                while k > 0 and f[k - 1] > 0: k -= 1
+                on[0] = k * 0.01
+    return on
+
+
+# ------------------------------------------------------------------ the mix
+def main():
+    a = sys.argv[1:]; fast = '--fast' in a; T0 = time.time()
+    global PLAN
+    PLAN = {**json.load(open(S1('plan.json'))), **make_sounds('--make' in a)}
+    bx.CEIL = CEIL
+    acts = json.load(open(A('design', 'acts.json')))
+    N = int(round(acts['acts'][-1]['f1'] / FPS * SR))
+    sheets, cues, cuts, take = [], [], [], None
+    for p in sorted(glob.glob(A('design', 'cues_act*.json')), key=lambda p: int(re.search(r'act(\d+)', p).group(1))):
+        K = json.load(open(p)); sheets.append({'file': os.path.relpath(p, EP02), 'act': K.get('act'), 'cues': len(K['cues']), 'vo': K.get('vo')})
+        cues += K['cues']; cuts += [u['t'] for u in K.get('cuts', [])]
+        if K.get('take'): take = K['take']
+    cues.sort(key=lambda c: c['t'])
+    words = json.load(open(A('audio', 'vo', 'words.json')))
+    vo_info = sf.info(A('audio', 'vo', 'vo.wav')); vo_s = round(vo_info.duration, 3)
+    stale = [f"{s['file']}: synced to {m.group(1)} s vo.wav, this one is {vo_s} s" for s in sheets
+             for m in [re.search(r'([\d.]+) s,', s['vo'] or '')] if m and abs(float(m.group(1)) - vo_s) > 0.01]
+    print(f'picture {N / SR:.3f} s; vo.wav {vo_s} s, {len(words)} words; {len(sheets)} cue sheets, {len(cues)} cues', flush=True)
+    for s in stale: print('  STALE CLOCK:', s)
+    # ---- voice
+    vo_raw, sr = sf.read(A('audio', 'vo', 'vo.wav'), always_2d=True); vo_raw = vo_raw.mean(axis=1)
+    if sr != SR:
+        import soxr; vo_raw = soxr.resample(vo_raw, sr, SR)
+    vo_proc, V_info = bx.voice_chain(vo_raw, VOICE)
+    Lv = lufs(np.stack([vo_proc, vo_proc], 1)); vpk = float(np.abs(vo_proc).max())
+    voice = np.zeros(N); n = min(N, len(vo_proc)); voice[:n] = vo_proc[:n]; del vo_raw, vo_proc
+    spans = [(x['t0'], x['t1']) for x in words]
+    voiced = bx.activity(spans, N, pre=0.0, post=0.0)
+    print(f'  voice chain {V_info}, {Lv:.2f} LUFS ({time.time() - T0:.0f} s)', flush=True)
+    # ---- plan every cue
+    X = Ctx(cues, cuts); hits, songs, beds, rows, skipped, ignored = [], [], [], [], [], {}
+    for c in cues:
+        k = c['kind']
+        if k in ('cut', 'camera', 'sync'): ignored.setdefault(k, []).append(c['id']); continue
+        r, why = (cue_rule(c, X) if k == 'foley' else song_rule(c, X, take))
+        row = {'id': c['id'], 't': c['t'], 'kind': k, 'what': c['what'], 'why': why}
+        if r == 'skip': row['skipped'] = why; skipped.append(row)
+        elif r in ('bed', 'in_take'): row['placed'] = r; rows.append(row)
+        elif isinstance(r, dict): row['song'] = r; songs.append(row); rows.append(row)
+        else:
+            for h in r: h['cue'] = c['id']; hits.append(h)
+            row['sounds'] = []; rows.append(row)
+    byid = {r['id']: r for r in rows}
+    # ---- beds: room tone everywhere; the fan, the motor and the lab tone from the cues
+    T = lambda pat, kinds=None: [c for c in cues if re.search(pat, (c['id'] + ' ' + c['what']).lower()) and (kinds is None or c['kind'] in kinds)]
+    beds.append({'sound': 'room', 'from': 0.0, 'to': N / SR, 'rel_lu': -40.0, 'fade_in_s': 0.4, 'fade_out_s': 2.0, 'duck': False, 'pan': 0.0,
+                 'why': "Ep01's bedroom room tone under the whole episode, low: the narration's silences never go dead"})
+    ft = sorted([c['t'] for c in T(r'fan', ('foley',)) if 'tick' in c['id'] + c['what']] + [c['t'] for c in T(r'room tone', ('foley',))])
+    grp = []
+    for t in ft:
+        if grp and t - grp[-1][1] <= 4.0: grp[-1][1] = t
+        else: grp.append([t, t])
+    for g0, g1 in grp:
+        beds.append({'sound': 'fan', 'from': max(0.0, g0 - 0.5), 'to': min(N / SR, g1 + 0.6), 'rel_lu': -37.0, 'fade_in_s': 0.4, 'fade_out_s': 0.5,
+                     'duck': True, 'pan': 0.12, 'lp': 3500, 'why': 'the desk fan (made) while its ticks are heard'})
+    for c in T(r'motor', ('foley',)):
+        if re.search(r'starts|runs', c['what'].lower()):
+            u = X.next_cue(c['t'], r'motor stops') or next((a_['t1'] for a_ in acts['acts'] if a_['t0'] <= c['t'] < a_['t1']), N / SR)
+            beds.append({'sound': 'motor', 'from': c['t'], 'to': u, 'rel_lu': -33.0, 'fade_in_s': 1.2 if 'start' in c['what'] else 0.05, 'fade_out_s': 1.5,
+                         'duck': True, 'pan': 0.0, 'why': f"{c['id']}: the machine's motor (made), to {u:.3f}"})
+    for c in T(r'low hum|click and hum', ('foley',)):
+        u = (X.next_cut(c['t']) or c['t'] + 3.0) if 'low hum' in c['what'] else c['t'] + 2.5
+        beds.append({'sound': 'motor', 'from': c['t'], 'to': u, 'rel_lu': -34.0, 'fade_in_s': 0.3, 'fade_out_s': 0.4, 'duck': True, 'pan': 0.0,
+                     'why': f"{c['id']}: the machine's hum (made), to {u:.3f}"})
+    for c in T(r'becomes a quiet lab tone|lab tone under'):
+        if c['kind'] == 'sync':
+            u = next((a_['t1'] for a_ in acts['acts'] if a_['t0'] <= c['t'] < a_['t1']), N / SR)
+        else:
+            u = X.next_cue(c['t'], r'display closes') or c['t'] + 10.0
+        beds.append({'sound': 'lab_tone', 'from': c['t'], 'to': u, 'rel_lu': -38.0, 'fade_in_s': 1.0, 'fade_out_s': 0.6, 'duck': True, 'pan': 0.0,
+                     'why': f"{c['id']}: the quiet lab tone (made), to {u:.3f}"})
+    merged = []                                                     # overlapping spans of one bed become one span
+    for b in sorted(beds, key=lambda b: (b['sound'], b['from'])):
+        if merged and merged[-1]['sound'] == b['sound'] and b['from'] <= merged[-1]['to']:
+            merged[-1]['to'] = max(merged[-1]['to'], b['to']); merged[-1]['why'] += '; ' + b['why']
+        else: merged.append(dict(b))
+    beds = merged
+    bed = np.zeros((N, 2)); bed_d = np.zeros((N, 2)); bedlog = []
+    for b in beds:
+        x = snd(b['sound']); i0, i1 = int(round(b['from'] * SR)), min(N, int(round(b['to'] * SR)))
+        if i1 - i0 < SR // 10: continue
+        ref = np.stack([x, np.roll(x, len(x) // 2)], 1)
+        if b.get('lp'): ref = bx.lp(ref, b['lp'])
+        g = undb(Lv + b['rel_lu'] - lufs(ref)); del ref
+        y = np.stack([loop(x, i1 - i0), loop(x, i1 - i0, start=len(x) // 2)], 1)
+        if b.get('lp'): y = bx.lp(y, b['lp'])
+        y *= g
+        if b['pan']: th = (b['pan'] + 1) * np.pi / 4; y[:, 0] *= np.cos(th) * np.sqrt(2); y[:, 1] *= np.sin(th) * np.sqrt(2)
+        f = min(int(b['fade_in_s'] * SR), (i1 - i0) // 2); y[:f] *= (np.sin(np.linspace(0, np.pi / 2, f)) ** 2)[:, None]
+        f = min(int(b['fade_out_s'] * SR), (i1 - i0) // 2); y[-f:] *= (np.cos(np.linspace(0, np.pi / 2, f)) ** 2)[:, None]
+        (bed_d if b['duck'] else bed)[i0:i1] += y
+        bedlog.append({k: (round(v, 3) if isinstance(v, float) else v) for k, v in b.items()})
+    duck = bx.smooth_db(np.where(bx.activity(spans, N, pre=0.15, post=0.3), -BED_DUCK_DB, 0.0))
+    bed += bed_d * undb(duck)[:, None]; del bed_d, duck
+    print(f'  {len(bedlog)} bed spans ({time.time() - T0:.0f} s)', flush=True)
+    # ---- Nora: the picks, fitted to their syllables, and the plain tones
+    irs = {k: reverb_ir(r, i + 3) for i, (k, r) in enumerate(REVERB.items())}
+
+    def wet(y, v):
+        ir = irs[v[0]]; wt = np.stack([signal.fftconvolve(y.mean(axis=1), ir[:, k]) for k in (0, 1)], 1)
+        wt *= undb(v[1]) * np.sqrt((y ** 2).sum() / ((wt ** 2).sum() + 1e-20))
+        return np.vstack([y, np.zeros((len(wt) - len(y), 2))]) + wt
+
+    sing = np.zeros((N, 2)); songlog = []
+    for r in songs:
+        S = r['song']
+        if 'pick' in S:
+            y, sr = sf.read(A('audio', 'sung', 'picks', S['pick'] + '.wav'), always_2d=True); y = y.mean(axis=1)
+            on = syl_onsets(y, [SONG_NOTE[k] for k in S['syl']])
+            pairs = [(tg, o) for tg, o in zip(S['targets'], on) if o is not None]
+            off = float(np.median([tg - o for tg, o in pairs])) if pairs else S['targets'][0] - attack(y)
+            fit = [{'syl': SONG_SYLL[k], 'target': round(tg, 3), 'sung': round(o + off, 3) if o is not None else None,
+                    'err_ms': round((o + off - tg) * 1000) if o is not None else None} for k, tg, o in zip(S['syl'], S['targets'], on)]
+            if S['phone']: y = phone(y)
+            y = y * undb(Lv + S['rel_lu'] - lufs(np.stack([y, y], 1)))
+            st = pan(y, S['pan'])
+            if S['verb']: st = wet(st, S['verb'])
+            i0 = int(round(off * SR)); st = st[max(0, -i0):N - max(0, i0)]; i0 = max(0, i0)
+            sing[i0:i0 + len(st)] += st
+            r['sounds'] = [{'sound': f"audio/sung/picks/{S['pick']}.wav", 'start': round(off, 4), 'end': round(off + len(y) / SR, 3), 'rel_lu': S['rel_lu'],
+                            'phone_speaker': S['phone'], 'verb': S['verb'], 'pan': round(S['pan'], 3)}]
+            r['fit'] = fit; del r['song']
+            songlog.append(f"{off:8.3f}  {S['pick']}  fit " + ' '.join(f"{f_['syl']}:{f_['err_ms']}" for f_ in fit))
+        else:
+            hits.append({'sound': 'tone_' + S['tone'], 'at': S['at'], 'cls': 'small', 'trim': -1.0, 'align': 'start', 'dur': S['dur'], 'pan': S['pan'],
+                         'cue': r['id'], 'tone': True}); r['sounds'] = []; del r['song']
+    # ---- the hits, with the limiter governor
+    hits.sort(key=lambda h: h['at']); gov = {}
+    for _pass in range(1 if fast else 3):
+        fx = np.zeros((N, 2)); placed = []
+        for hi, h in enumerate(hits):
+            x = snd(h['sound']).copy(); pk = PLAN.get(h['sound'], {}).get('peak_s')
+            if h.get('skip_s'):
+                x = x[int(h['skip_s'] * SR):].copy(); f = int(0.005 * SR); x[:f] *= np.sin(np.linspace(0, np.pi / 2, f)) ** 2; pk = None
+            if h.get('phone'): x = phone(x); pk = None
+            if h.get('lp'): x = bx.lp(x, h['lp'])
+            hpf = h.get('hp', None if h.get('tone') else HP_DEFAULT)
+            if hpf: x = bx.hp(x, hpf)
+            al = h.get('align', 'peak')
+            off = {'peak': pk if pk is not None else peak_time(x), 'start': 0.0, 'onset': attack(x)}[al]
+            t0 = h['at'] - off; i0 = int(round(t0 * SR))
+            if i0 < 0: x = x[-i0:].copy(); i0 = 0
+            if h.get('until'):
+                n_ = max(1, int(round((h['until'] - i0 / SR) * SR))); x = x[:n_].copy(); f = min(int(0.03 * SR), n_)
+                x[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
+            if h.get('dur'):
+                n_ = int(h['dur'] * SR); x = x[:n_].copy(); f = min(int(0.04 * SR), max(1, n_ // 4)); x[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
+            x = x[:N - i0]
+            if len(x) < 10: continue
+            rel = CLASSES[h['cls']] + h.get('trim', 0.0)
+            lc = loud_curve(x, 0.1); kmax = int(np.argmax(lc)); tl = (i0 + kmax) / SR
+            on_word = bool(voiced[max(0, int((tl - 0.1) * SR)):min(N, int((tl + 0.1) * SR))].any())
+            if on_word: rel += OVER_WORDS_DB
+            g_db = Lv + rel - float(lc.max()) - gov.get(hi, 0.0)
+            cap = db(vpk) - 1.0; pk_fx = db(np.abs(x).max()) + g_db; capped = pk_fx > cap
+            if capped: g_db -= pk_fx - cap
+            pp = h.get('pan', 0.0)
+            if isinstance(pp, list):
+                th = (np.clip(np.linspace(pp[0], pp[1], len(x)), -0.3, 0.3) + 1) * np.pi / 4
+                y = np.stack([x * np.cos(th), x * np.sin(th)], axis=1) * np.sqrt(2) * undb(g_db)
+            else:
+                y = pan(x * undb(g_db), pp)
+            if h.get('verb'): y = wet(y, h['verb'])[:N - i0]
+            fx[i0:i0 + len(y)] += y; placed.append((hi, i0, y))
+            h['_row'] = {'sound': h['sound'], 'file': os.path.relpath(sfx_path(h['sound']), os.path.dirname(EP02)), 'at': round(h['at'], 4),
+                         'start': round(t0, 4), 'align': al, 'class': h['cls'], 'rel_db': round(rel, 1), 'on_word': on_word, 'gain_db': round(float(g_db), 1),
+                         'peak_capped': bool(capped), 'pan': pp if isinstance(pp, list) else round(pp, 3), 'governor_db': round(gov.get(hi, 0.0), 2),
+                         **{k: h[k] for k in ('dur', 'until', 'lp', 'skip_s', 'phone', 'verb') if h.get(k)}}
+        if fast: break
+        out, gain_db, g = bx.master(np.stack([voice, voice], 1) + sing + fx + bed); del out
+        gr = -20 * np.log10(g); worst = 0.0
+        for hi, i0, y in placed:
+            k = i0 + int(np.argmax(np.abs(y).max(axis=1))); d = float(gr[max(0, k - 480):k + 480].max())
+            if d > LIM_FX and float(np.abs(y[max(0, k - i0 - 240):k - i0 + 240]).max()) * undb(gain_db) > 0.3 * undb(CEIL):
+                gov[hi] = gov.get(hi, 0.0) + (d - LIM_FX + 0.2); worst = max(worst, d)
+        print(f'  governor pass {_pass + 1}: worst {worst:.2f} dB, {len(gov)} effects turned down ({time.time() - T0:.0f} s)', flush=True)
+        if worst == 0.0: break
+    for h in hits:
+        if '_row' in h:
+            r = byid[h['cue']]; r.setdefault('sounds', []).append(h['_row'])
+    # ---- the master
+    out, gain_db, g = bx.master(np.stack([voice, voice], 1) + sing + fx + bed)
+    assert len(out) == N
+    p = A('audio', 'ep02_mix.wav'); sf.write(p, out, SR, subtype='PCM_24')
+    gr = -20 * np.log10(g)
+    S = {k: v * undb(gain_db) * g[:, None] for k, v in (('vo', np.stack([voice, voice], 1)), ('sung', sing), ('fx', fx), ('beds', bed))}
+    del fx, bed, sing
+    by_act = {a_['act']: round(lufs(out[int(a_['t0'] * SR):int(a_['t1'] * SR)]), 2) for a_ in acts['acts']}
+    gaps = ~bx.activity(spans, N, pre=0.05, post=0.05); gap_level = loud_curve(out, 0.4)[gaps]
+    placed_rows = [r for r in rows if r.get('sounds') or r.get('placed')]
+    rep = {'about': 'tools/mix_ep02.py: the whole soundtrack from design/cues_act*.json; vo, words and picks read at mix time; scoreless',
+           'fast_preview': fast, 'file': os.path.relpath(p, EP02), 'sample_rate': SR, 'channels': 2, 'samples': N, 'duration_s': N / SR,
+           'integrated_lufs': round(lufs(out), 2), 'true_peak_dbtp': round(db(mf.true_peaks(out).max()), 2), 'ceiling_dbtp': CEIL,
+           'master_gain_db': round(float(gain_db), 2), 'limiter_max_db': round(float(gr.max()), 2), 'limiter_over_1db_ms': int((gr > 1.0).sum() / SR * 1000),
+           'ffmpeg_ebur128': ebur128(p), 'stems_lufs': {k: round(lufs(v), 2) for k, v in S.items()}, 'by_act_lufs': by_act,
+           'quietest_gap_400ms_lufs': round(float(np.percentile(gap_level, 1)), 1),
+           'vo': {'file': 'audio/vo/vo.wav', 'duration_s': vo_s, 'words': len(words), 'lufs_after_chain': round(Lv, 2), 'chain': V_info},
+           'sheets': sheets, 'stale_clock': stale,
+           'counts': {'cues': len(cues), 'foley_and_song': len(rows) + len(skipped), 'placed': len(placed_rows), 'skipped': len(skipped),
+                      'hits': sum(len(r.get('sounds', [])) for r in rows), 'ignored_by_brief': {k: len(v) for k, v in ignored.items()}},
+           'songs': songlog, 'beds': bedlog, 'cues': rows, 'skipped': skipped, 'ignored_by_brief': ignored,
+           'made_sounds': {k: v for k, v in PLAN.items() if k in MADE}}
+    json.dump(rep, open(A('audio', 'mix_report.json'), 'w'), indent=1, default=float)
+    print(f"== {rep['integrated_lufs']} LUFS, {rep['true_peak_dbtp']} dBTP, {N / SR:.3f} s; limiter {rep['limiter_max_db']} dB "
+          f"({rep['limiter_over_1db_ms']} ms over 1 dB); ffmpeg {rep['ffmpeg_ebur128']}")
+    print('   stems', rep['stems_lufs'], '| by act', by_act, '| quietest gap', rep['quietest_gap_400ms_lufs'])
+    print('   cues', rep['counts']); print('  ', '\n   '.join(songlog))
+    for r in skipped: print('   SKIPPED', r['id'], r['skipped'])
+    print(f'   done in {time.time() - T0:.0f} s')
+
+
+if __name__ == '__main__':
+    main()

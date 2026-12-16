@@ -1,0 +1,138 @@
+{
+ "motor": {
+  "file": "audio/sfx/motor.flac",
+  "why": "the Relief Machine's motor (numpy): a low 100 Hz hum and its harmonics, the gear's slow tooth beat, a faint whine",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": true,
+  "dur_s": 12.0,
+  "peak_s": 8.513
+ },
+ "lab_tone": {
+  "file": "audio/sfx/lab_tone.flac",
+  "why": "the quiet lab tone (numpy): A4 and a half-hertz-detuned A4, a slow beat",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": true,
+  "dur_s": 10.0,
+  "peak_s": 9.997
+ },
+ "fan": {
+  "file": "audio/sfx/fan.flac",
+  "why": "the bedroom's desk fan (earshot from words)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": true,
+  "dur_s": 8.106,
+  "peak_s": 4.647
+ },
+ "bus_pass": {
+  "file": "audio/sfx/bus_pass.flac",
+  "why": "a bus passing outside the closed window (numpy): engine, rumble and tyres swelling and falling, doppler, through glass",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 4.594,
+  "peak_s": 2.358
+ },
+ "ticket_print": {
+  "file": "audio/sfx/ticket_print.flac",
+  "why": "the machine's ticket printer (earshot fax/machine, first 1.6 s); each cue cuts it to its drawings",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 1.583,
+  "peak_s": 0.306
+ },
+ "baby_cry": {
+  "file": "audio/sfx/baby_cry.flac",
+  "why": "a newborn cries (earshot baby/cry)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 2.516,
+  "peak_s": 0.619
+ },
+ "class_laugh": {
+  "file": "audio/sfx/class_laugh.flac",
+  "why": "the class laughs, once (earshot laugh/crowd); the one recording, used twice",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 3.09,
+  "peak_s": 0.711
+ },
+ "phone_tap_1": {
+  "file": "audio/sfx/phone_tap_1.flac",
+  "why": "a thumb on a phone screen (earshot tap/finger)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 0.12,
+  "peak_s": 0.001
+ },
+ "phone_tap_2": {
+  "file": "audio/sfx/phone_tap_2.flac",
+  "why": "the second tap, another take (earshot tap/finger)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 0.12,
+  "peak_s": 0.008
+ },
+ "breath": {
+  "file": "audio/sfx/breath.flac",
+  "why": "a small close breath (earshot gasp/breath)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 0.782,
+  "peak_s": 0.311
+ },
+ "ratchet": {
+  "file": "audio/sfx/ratchet.flac",
+  "why": "the mainspring winding (numpy): a click train that speeds up and rises",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 1.72,
+  "peak_s": 1.511
+ },
+ "seal_stamp": {
+  "file": "audio/sfx/seal_stamp.flac",
+  "why": "the seal die (earshot stamp/press with Ep01's brass hook click on its peak)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 0.411,
+  "peak_s": 0.007
+ },
+ "rec_beep": {
+  "file": "audio/sfx/rec_beep.flac",
+  "why": "a soft record beep (numpy, C6, 140 ms)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 0.14,
+  "peak_s": 0.061
+ },
+ "tone_D4": {
+  "file": "audio/sfx/tone_D4.flac",
+  "why": "a plain soft piano-like tone, D4 (numpy, eight partials)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 1.6,
+  "peak_s": 0.009
+ },
+ "tone_E4": {
+  "file": "audio/sfx/tone_E4.flac",
+  "why": "a plain soft piano-like tone, E4 (numpy, eight partials)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 1.6,
+  "peak_s": 0.01
+ },
+ "tone_G4": {
+  "file": "audio/sfx/tone_G4.flac",
+  "why": "a plain soft piano-like tone, G4 (numpy, eight partials)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 1.6,
+  "peak_s": 0.009
+ },
+ "tone_A4": {
+  "file": "audio/sfx/tone_A4.flac",
+  "why": "a plain soft piano-like tone, A4 (numpy, eight partials)",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 1.6,
+  "peak_s": 0.009
+ }
+}
