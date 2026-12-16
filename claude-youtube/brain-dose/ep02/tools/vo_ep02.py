@@ -513,11 +513,160 @@ def breaks(W):
     return [k for k in range(1, len(W)) if W[k - 1][0].rstrip('"\'’”)').endswith(('.', '?', '!'))]
 
 
-def segment(p, text, kind):
+# ---------------------------------------------------------------- v3: where a sentence break is cut (17 December)
+# v2 cut or padded each sentence break (E.set_gap) at the quietest 10 ms between the aligner's word end and the next
+# word's start. For a word ending in a stop that is the closure, and the aligner ends the word inside the closure, so
+# 4 of the 20 cuts took speech (the /k/ releases of "public." N01a and "shock?" N21, two creak pulses after "row." N07a,
+# the first 8-10 ms of "And" N06) and N20's cut took the decay of "him" above -40 dB re the line's peak. v3 keeps every
+# break's length to the sample (the v2 rule's own count, so no word moves) and only chooses WHERE the samples go:
+BREAK_SOUND_DB = 45.0   # a 10 ms frame above (the line's loud level, its 95th percentile) - 45 dB is sound: tail, breath, onset
+BREAK_KEEP_DB = 40.0    # a 10 ms frame whose sample peak reaches (the line's sample peak) - 40 dB is never cut, anywhere
+TAIL_AFTER = 0.020      # a cut starts at least this long after the word's tail (release, decay, creak) ...
+ONSET_BEFORE = 0.060    # ... ends at least this long before the next word's onset ...
+KEEP_MARGIN = 0.020     # ... and stays this far from any frame that reaches BREAK_KEEP_DB (so its fades never touch one)
+CLOSURE = 0.200         # the tail is looked for this far past the aligner's word end (a stop's closure, then its release)
+TAIL_MAX = 0.200        # ... and is at most this long: sound past it (a breath) is kept by BREAK_KEEP_DB, not as the tail
+BRIDGE = 0.030          # quiet shorter than this inside a tail or an onset does not end it (creak pulses, the gap before a burst)
+LONG_FADE = 0.020       # a cut's fade is 20 ms where the 20 ms beside it is sound (above loud - BREAK_SOUND_DB; the
+#                         proposal's -45 dBFS is a subset of that), else 5 ms; the margins are never shorter than a fade
+
+
+def _runs(mask):
+    """(start, end) of each run of True"""
+    d = np.diff(np.concatenate([[0], mask.astype(np.int8), [0]]))
+    return list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
+
+
+def v2_count(seg, a, b, want):
+    """the samples v2's rule (E.set_gap) removed (< 0) or inserted (> 0) at this break: kept, so every gap keeps its
+    v2 length to the sample. The count only: where they go is break_room's choice"""
+    d = want - (b - a) / SR
+    e = vo.env_db(seg[a:b], SR)
+    if len(e) < 3:
+        return 0
+    if d >= 0:
+        return int(round(d * SR))
+    k = int(np.argmin(np.convolve(e, np.ones(3) / 3, 'same')))
+    c = vo.zc(seg, a + k * int(0.010 * SR) + int(0.005 * SR), SR); nf = int(E.FADE * SR); n = int(round(-d * SR))
+    c0 = vo.zc(seg, max(a + nf, c - n // 2), SR); c1 = vo.zc(seg, min(b - nf, c0 + n), SR)
+    return -(c1 - c0)
+
+
+def break_room(seg, a, b, margin=1.0):
+    """the samples of the break a..b that may be cut: not the word's tail (the first sound within CLOSURE of the word
+    end, with what follows it across quiet shorter than BRIDGE) + TAIL_AFTER, not the onset (the sound reaching b,
+    across quiet shorter than BRIDGE) - ONSET_BEFORE, not within KEEP_MARGIN of a frame that reaches BREAK_KEEP_DB.
+    Returns the free runs (sample ranges), the sound mask and the tail end and onset start (samples)."""
+    F = int(0.010 * SR); e = vo.env_db(seg, SR); snd = e > np.percentile(e, 95) - BREAK_SOUND_DB
+    pk = float(np.max(np.abs(seg))); fa, fb = -(-a // F), b // F; br = int(BRIDGE / 0.010)
+    tail = a
+    first = next((f for f in range(fa, min(fa + int(CLOSURE / 0.010), fb)) if snd[f]), None)
+    if first is not None:
+        last = f = first; tmax = first + int(round(TAIL_MAX / 0.010))
+        while f < min(fb, tmax) and f - last <= br:
+            if snd[f]: last = f
+            f += 1
+        tail = (last + 1) * F
+    on = b
+    near = [f for f in range(max(fa, fb - br), fb) if snd[f]]
+    if near:
+        first = f = near[-1]
+        while f >= fa and first - f <= br:
+            if snd[f]: first = f
+            f -= 1
+        on = first * F
+    free = np.zeros(b - a, bool)
+    lo, hi = tail + int(TAIL_AFTER * margin * SR), on - int(ONSET_BEFORE * margin * SR)
+    if hi > lo:
+        free[lo - a:hi - a] = True
+    km = int(KEEP_MARGIN * margin * SR)
+    for f in range(max(0, fa - 3), min(len(e), fb + 3)):
+        if np.max(np.abs(seg[f * F:(f + 1) * F])) >= pk * 10 ** (-BREAK_KEEP_DB / 20):
+            free[max(0, f * F - km - a):max(0, (f + 1) * F + km - a)] = False
+    return [(a + int(s), a + int(t)) for s, t in _runs(free)], snd, tail, on, np.percentile(e, 95) - BREAK_SOUND_DB
+
+
+def set_break(seg, a, b, want):
+    """v3's E.set_gap: the same number of samples as v2 removed or inserted (v2_count), placed in break_room: a cut in
+    the window (or, when no free run holds it, the fewest windows, shared by length) that removes the least energy; a
+    pad of digital silence at the middle of the longest quiet stretch. Fades: 5 ms, or LONG_FADE where the audio beside
+    a cut is sound (a breath). Returns the segment, the change (s) and what was done."""
+    n = v2_count(seg, a, b, want)
+    if n == 0:
+        return seg, 0.0, {'kind': 'none'}
+    for margin in (1.0, 0.5):                                 # half margins only if the full ones leave no room (never, measured)
+        free, snd, tail, on, thr = break_room(seg, a, b, margin)
+        if n > 0 or sum(t - s for s, t in free) >= -n:
+            break
+    else:
+        raise SystemExit(f'set_break: {-n / SR:.3f} s to cut at {a / SR:.3f}-{b / SR:.3f} s and only {sum(t - s for s, t in free) / SR:.3f} s is free')
+    info = {'kind': 'cut' if n < 0 else 'pad', 'samples': abs(n), 'tail_end_s': round(tail / SR, 4), 'onset_s': round(on / SR, 4),
+            'margins': margin}
+    if n > 0:                                                 # a pad: the longest quiet stretch inside the free runs
+        F = int(0.010 * SR); best = None
+        for s, t in free:
+            q = ~snd[-(-s // F):t // F]
+            for u, v in _runs(q):
+                if best is None or v - u > best[1] - best[0]:
+                    best = ((-(-s // F) + u) * F, (-(-s // F) + v) * F)
+        if best is None:
+            best = max(free, key=lambda r: r[1] - r[0]) if free else (a, b)
+        c = vo.zc(seg, (best[0] + best[1]) // 2, SR); nf = int(E.FADE * SR)
+        left, right = seg[:c].copy(), seg[c:].copy()
+        left[-nf:] *= np.linspace(1, 0, nf); right[:nf] *= np.linspace(0, 1, nf)
+        info['at_s'] = round(c / SR, 4)
+        return np.concatenate([left, np.zeros(n, seg.dtype), right]), n / SR, info
+    m = -n; c2 = np.concatenate([[0.0], np.cumsum(seg.astype(np.float64) ** 2)])
+    fit = [r for r in free if r[1] - r[0] >= m]
+    if fit:
+        parts = [(r, m) for r in fit]
+        cand = []
+        for (s, t), k in parts:
+            st = np.arange(s, t - k + 1); en = c2[st + k] - c2[st]; j = int(np.argmin(en)); cand.append((en[j], int(st[j]), k))
+        _, s0, k = min(cand); pieces = [(s0, s0 + k)]
+    else:
+        rs = sorted(free, key=lambda r: r[0] - r[1]); use, tot = [], 0
+        for r in rs:
+            use.append(r); tot += r[1] - r[0]
+            if tot >= m: break
+        share = [int(m * (r[1] - r[0]) / tot) for r in use]; share[0] += m - sum(share)
+        pieces = []
+        for (s, t), k in zip(use, share):
+            st = np.arange(s, t - k + 1); en = c2[st + k] - c2[st]; s0 = int(st[int(np.argmin(en))]); pieces.append((s0, s0 + k))
+    out = seg; nlf, nsf = int(LONG_FADE * SR), int(E.FADE * SR); fades = []
+
+    def lvl(x):
+        return 20 * np.log10(np.sqrt(np.mean(x.astype(np.float64) ** 2)) + 1e-12)
+    for c0, c1 in sorted(pieces, reverse=True):               # last first: the earlier positions stay put
+        nl = nlf if lvl(out[max(0, c0 - nlf):c0]) > thr else nsf
+        nr = nlf if lvl(out[c1:c1 + nlf]) > thr else nsf
+        fades.append([nl / SR, nr / SR])
+        left, right = out[:c0].copy(), out[c1:].copy()
+        left[-nl:] *= np.linspace(1, 0, nl); right[:nr] *= np.linspace(0, 1, nr)
+        out = np.concatenate([left, right])
+    info['pieces_s'] = [[round(c0 / SR, 4), round(c1 / SR, 4)] for c0, c1 in pieces]; info['fades_s'] = fades[::-1]
+    return out, n / SR, info
+
+
+HEAD_TRIM = {   # take seconds dropped from the head of a line's cut, at a zero crossing, before the usual 10 ms fade-in
+    # N25: the raw take N25_t2.wav opens with a low-frequency pop (one ~5 ms cycle at 0.020-0.036 s, sample peak
+    # -3.1 dBFS in the take, -5.8 dBFS in the v2 track at 329.892 s; 97 % of its energy below 300 Hz), then its
+    # sub-150 Hz decay. No voicing before 0.10 s (pitch); the frication of "Then" rises at 0.072-0.076 s, its t0 is
+    # 0.080 s. Dropping 45 ms (fade-in 0.045-0.055 s) removes the pop; "Then" keeps its track time (it is placed by t0).
+    'N25': 0.045,
+}
+
+
+def segment(p, text, kind, lid=None, twin=False):
     """a take cut as Ep01's were (40 ms before the voice, 120 ms after, past any click), hesitations inside a sentence
     capped (CAP), each sentence break set to the read's own pause held in SENT, faded. If the line would then leave
     WPM_KEEP, its breaks move inside SENT (all by the same share) to bring it back. Returns the segment, the cuts, the
-    breaks and the line's speech length as it will be heard."""
+    breaks and the line's speech length as it will be heard.
+    v3: each break is set by set_break (v2's length, placed where there is no sound), and a line's head can be trimmed
+    (HEAD_TRIM, after everything else, so nothing else in the line moves). With twin=True it also returns the timing
+    twin: the same segment with its breaks placed as v2 placed them (E.set_gap) and its head untrimmed, the same length
+    to the sample. The words are timed on the twin (cmd_assemble): the edits are only in silence, so the words sit at
+    the same samples in both, and the twin is the segment v2 was aligned on, so no word time moves with a cut."""
     seg = E.cut_take(p)
     W = E.align(text, seg); br = breaks(W)
     natural = [W[k][1] - W[k - 1][2] for k in br]
@@ -537,12 +686,16 @@ def segment(p, text, kind):
         else:
             new = want
         moved = sum(new) - sum(want); dur += moved; want = new
-    gaps = []
+    gaps = []; tw = seg.copy()
     for j in range(len(br) - 1, -1, -1):                      # last break first, so the earlier ones stay put
-        k = br[j]
-        seg, d = E.set_gap(seg, int(W[k - 1][2] * SR), int(W[k][1] * SR), want[j])
-        gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(want[j], 3)})
-    return E.fade(seg), tight, gaps[::-1], dur, moved
+        k = br[j]; a, b = int(W[k - 1][2] * SR), int(W[k][1] * SR)
+        seg, d, how = set_break(seg, a, b, want[j])
+        tw, _ = E.set_gap(tw, a, b, want[j])                  # v2's placement, for the timing twin
+        assert len(tw) == len(seg), (p, j, len(tw), len(seg))
+        gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(want[j], 3), 'set': how})
+    head = vo.zc(seg, int(HEAD_TRIM[lid] * SR), SR) if lid in HEAD_TRIM else 0
+    out = (E.fade(seg[head:]), tight, gaps[::-1], dur, moved)
+    return out + ((E.fade(tw), head),) if twin else out
 
 
 def pitch(p):
@@ -868,6 +1021,205 @@ def summary(rep, todo):
 
 
 # ---------------------------------------------------------------- assemble
+LINE_TRIM_DB = {   # a line's own level change in dB, after the peak gain (the track's peak stays where the other lines put it)
+    # N32c "Occasionally, it was also the repeat button.": the fastest line (6.2-6.7 syllables/s) and the second
+    # quietest of the track; no other take is acceptable, so +1 dB brings it level with its neighbours (v3)
+    'N32c': 1.0,
+}
+
+
+PEAK_DBFS = -3.0
+
+
+def line_trim(seg, db):
+    """LINE_TRIM_DB on a line, its samples kept under the track's peak (PEAK_DBFS): where the trim would lift one over,
+    the gain dips around it (running minimum over +-10 ms, smoothed by a 10 ms Hann, so never above the ceiling).
+    Returns the line and the deepest dip (dB, 0 if none)"""
+    from scipy.ndimage import minimum_filter1d
+    y = seg * 10 ** (db / 20); ceil = 10 ** (PEAK_DBFS / 20)
+    g = np.minimum(1.0, ceil / np.maximum(np.abs(y), 1e-12))
+    if g.min() >= 1.0:
+        return y, 0.0
+    g = minimum_filter1d(g, 2 * int(0.010 * SR) + 1)
+    h = np.hanning(int(0.010 * SR) + 1); g = np.convolve(g, h / h.sum(), 'same')
+    return y * g, round(float(20 * np.log10(g.min())), 2)
+
+
+# ---------------------------------------------------------------- v3: what the ear gets, word by word
+# t0 and t1 are the aligner's (CTC + Ep01's energy refine). After a pause t0 is the energy onset to a few ms; inside a
+# phrase a word that starts with frication (s, sh, f, th) or aspiration starts up to 0.16 s before t0; a word that
+# ends in a stop ends at t1 inside its closure, and its release sounds up to 0.17 s later. Two measured fields carry
+# what is heard, t0 and t1 left as they are: 'on', the first moment the word's own sound is above the background,
+# frication and aspiration included; 'off', the last moment it is, release and decay included.
+AUD_HOP, AUD_WIN = 0.005, 0.010   # frames: a 10 ms Hann window every 5 ms
+AUD_HIGH = 2500.0                 # Hz: the band for frication, aspiration and bursts (2.5-12 kHz) ...
+AUD_LOW = 1000.0                  # ... against the band under 1 kHz (voicing), for frication inside a phrase
+AUD_SOUND_DB = 45.0               # a frame is sound if broadband or the high band is above (its line's loud level, the 95th
+#                                   percentile of its frames) - 45 dB: the line's own threshold, as the cuts' (BREAK_SOUND_DB)
+AUD_BRIDGE_ON, AUD_BRIDGE_OFF = 0.015, 0.030   # quiet shorter than this does not end an onset / a decay
+AUD_REACH = 0.30                  # an onset is looked for at most this far before t0, an end this far after t1
+AUD_CLOSURE, AUD_RELEASE = 0.20, 0.15   # after a stop-final word: a release is sound starting within 0.20 s of the decay's
+#                                         end (the closure) and lasting at most 0.15 s, with quiet after it
+AUD_FRIC_DB = 35.0                # inside a phrase: frication is a frame whose high band is above loud_high - 35 dB and
+#                                   not under the band below 1 kHz; the run of it that reaches t0 starts the word
+STOP_END = re.compile(r"(?:[ptkbdgc]|ck|[ptkbdg]e|que)$")   # spellings that end in a stop (make, note, side: the e is silent)
+
+
+def _aud_frames(x):
+    """broadband, high-band and low-band level (dBFS) of 10 ms Hann frames every 5 ms; frame k is centred at k * hop"""
+    from scipy.signal import butter, sosfiltfilt
+    hop, win = int(AUD_HOP * SR), int(AUD_WIN * SR); w = np.hanning(win); w /= w.sum()
+    out = []
+    for z in (x, sosfiltfilt(butter(4, AUD_HIGH, 'high', fs=SR, output='sos'), x), sosfiltfilt(butter(4, AUD_LOW, 'low', fs=SR, output='sos'), x)):
+        p = np.convolve(z.astype(np.float64) ** 2, w, 'same')[::hop]
+        out.append(10 * np.log10(np.maximum(p, 1e-18)))
+    return out
+
+
+def audible(y, words, recs):
+    """'on' and 'off' for every word (seconds, 5 ms resolution), measured on the track. Per line: its loud level is the
+    95th percentile of its frames that are not digital silence, broadband and high band each; a frame is sound if
+    either is within AUD_SOUND_DB of it. 'on': from t0 back over sound (quiet shorter than AUD_BRIDGE_ON bridged), no
+    further than the previous word's t1 and AUD_REACH; if t0 is itself in quiet, forward to the first sound. Inside a
+    phrase (the previous word runs into t0), back over frication (AUD_FRIC_DB) instead, no further than AUD_REACH or
+    the middle of the previous word: the previous word's own sound ends there. 'off': from t1 on over sound (quiet
+    shorter than AUD_BRIDGE_OFF bridged); after a word that ends in a stop (STOP_END) also over the closure to its
+    release (AUD_CLOSURE, AUD_RELEASE); back to the last sound if t1 is in quiet; never past the next word's 'on' nor
+    AUD_REACH. Returns the words with 'on' and 'off' added (t0, t1 untouched)."""
+    hop = AUD_HOP; by = {}
+    for w in words: by.setdefault(w['line'], []).append(w)
+    out = []
+    for rec in recs:
+        ws = by[rec['id']]; r0 = max(0.0, rec['file_t0'] - AUD_REACH - 0.05); r1 = min(len(y) / SR, rec['file_t1'] + AUD_REACH + 0.05)
+        B, H, Lo = _aud_frames(y[int(r0 * SR):int(r1 * SR)])
+        live = B > -150
+        thrB = np.percentile(B[live], 95) - AUD_SOUND_DB; loudH = np.percentile(H[live], 95); thrH = loudH - AUD_SOUND_DB
+        snd = (B > thrB) | (H > thrH); fric = (H > loudH - AUD_FRIC_DB) & (H >= Lo)
+        fr = lambda t: int(round((t - r0) / hop))             # noqa: E731
+        tm = lambda k: round(r0 + k * hop, 3)                 # noqa: E731
+        n = len(snd); ons = []
+        for j, w in enumerate(ws):                            # onsets first: an end never runs past the next onset
+            k0 = fr(w['t0']); prev_t1 = ws[j - 1]['t1'] if j else w['t0'] - AUD_REACH
+            if w.get('spoken') is False:                      # a word in the script the take does not say: no sound of its own
+                ons.append(k0); continue
+            lo = max(fr(prev_t1), fr(w['t0'] - AUD_REACH), 0)
+            joined = j and w['t0'] - prev_t1 < 0.0125 and snd[max(0, k0 - 2):k0].all()
+            if joined:                                        # inside a phrase: frication running into t0
+                lo = max(fr(w['t0'] - AUD_REACH), fr((ws[j - 1]['t0'] + prev_t1) / 2))
+                k = k0
+                if fric[k0:k0 + 3].any():
+                    g = k0 + int(np.argmax(fric[k0:k0 + 3])); k = g; q = 0
+                    while k - 1 >= lo and q * hop < AUD_BRIDGE_ON:
+                        k -= 1; q = 0 if fric[k] else q + 1
+                    k = k + q
+                    while k < g and not fric[k]: k += 1
+                    k = min(k, k0)
+                ons.append(k)
+                continue
+            if snd[min(k0, n - 1)]:
+                k = k0; q = 0
+                while k - 1 >= lo and (snd[k - 1] or (q + 1) * hop < AUD_BRIDGE_ON):
+                    k -= 1; q = 0 if snd[k] else q + 1
+                while not snd[k]: k += 1
+            else:
+                k = k0
+                while k < min(fr(w['t1']), n - 1) and not snd[k]: k += 1
+            ons.append(k)
+        for j, w in enumerate(ws):
+            if w.get('spoken') is False:
+                out.append(dict(w, on=w['t0'], off=w['t0'])); continue
+            k1 = min(fr(w['t1']), n - 1); hi = min(fr(w['t1'] + AUD_REACH), n - 1)
+            if j + 1 < len(ws): hi = min(hi, ons[j + 1])
+            else:
+                nxt = next((x for x in words if x['t0'] > w['t1']), None)
+                if nxt is not None: hi = min(hi, fr(nxt['t0']) - 1)
+            if snd[k1] or (k1 > 0 and snd[k1 - 1]):
+                k = k1; q = 0
+                while k + 1 <= hi and (snd[k + 1] or (q + 1) * hop < AUD_BRIDGE_OFF):
+                    k += 1; q = 0 if snd[k] else q + 1
+                while k > 0 and not snd[k]: k -= 1
+            else:
+                k = k1
+                while k > ons[j] and not snd[k]: k -= 1
+            end = k
+            if STOP_END.search(re.sub(r"[^a-z]", '', w['w'].lower())):   # the closure, then the release
+                g = end + 1
+                while g <= hi and not snd[g] and (g - end) * hop <= AUD_CLOSURE: g += 1
+                if g <= hi and snd[g] and (g - end) * hop <= AUD_CLOSURE:
+                    e2 = g; q = 0
+                    while e2 + 1 <= hi and (snd[e2 + 1] or (q + 1) * hop < AUD_BRIDGE_OFF) and (e2 - g) * hop < AUD_RELEASE + 0.05:
+                        e2 += 1; q = 0 if snd[e2] else q + 1
+                    while not snd[e2]: e2 -= 1
+                    if (e2 - g + 1) * hop <= AUD_RELEASE:
+                        end = e2
+            on_t, off_t = tm(ons[j]) - hop / 2, tm(max(end, ons[j])) + hop / 2
+            out.append(dict(w, on=round(on_t, 3), off=round(max(off_t, on_t + hop), 3)))
+        rec['audible_end'] = out[-1]['off']; rec['audible_start'] = out[-len(ws)]['on']
+    return out
+
+
+AUDIBLE_HOW = {
+    'on': "the first moment the word's own sound is above the background, frication and aspiration included (s, 5 ms resolution)",
+    'off': "the last moment the word's own sound is above the background, release and decay included (s, 5 ms resolution)",
+    'frames': f'{AUD_WIN * 1000:.0f} ms Hann windows every {AUD_HOP * 1000:.0f} ms, on vo.wav itself',
+    'background': f"per line: a frame is sound if its broadband level, or its level above {AUD_HIGH / 1000:.1f} kHz, is within "
+                  f"{AUD_SOUND_DB:.0f} dB of the line's loud level in that band (the 95th percentile of the line's frames that are not digital silence)",
+    'on_after_a_pause': f"from t0 back over sound (quiet under {AUD_BRIDGE_ON * 1000:.0f} ms bridged), no earlier than the previous word's t1 "
+                        f"nor {AUD_REACH:.2f} s before t0; if t0 is in quiet, forward to the first sound",
+    'on_inside_a_phrase': f"where the previous word runs into t0 (no gap, sound across it): back over frication, a frame whose level above "
+                          f"{AUD_HIGH / 1000:.1f} kHz is within {AUD_FRIC_DB:.0f} dB of the line's loud level there and not under its level below "
+                          f"{AUD_LOW / 1000:.0f} kHz, no further than {AUD_REACH:.2f} s nor the middle of the previous word (whose own sound ends where the frication begins)",
+    'off': f"from t1 on over sound (quiet under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged); after a word spelt with a final stop, over the closure "
+           f"(up to {AUD_CLOSURE:.2f} s) to a release of at most {AUD_RELEASE:.2f} s; back to the last sound if t1 is in quiet; never past "
+           f"the next word's on, nor {AUD_REACH:.2f} s after t1",
+    'unspoken': "a word marked spoken: false has on = off = t0",
+    'line_audible_end': "the off of the line's last word; holds' audible_quiet_s is the next line's first on minus it",
+    'checked': 'see audio/README.md (v3): 40 words by eye on spectrogram crops, and against Whisper word starts in a row pass',
+}
+
+
+# ---------------------------------------------------------------- v3: word times fixed by measurement
+WORD_FIX = {
+    # N19 is take 2, which says "two thousand nine" with no "and" (the director kept it for the five names). The
+    # aligner still gave "and" 0.18 s, which was really the start of "nine", and "nine." 0.15-0.18 s late. Measured on
+    # the track (Praat formants and pitch, 2.5 kHz band, 5 ms frames; spectrogram): the frication of "thousand" ends
+    # 255.365, its schwa 255.370-255.400; one long nasal 255.400-255.525 (F1 about 270 Hz, no frication) is the n of
+    # "thousand" and the n of "nine" in one; the vowel of "nine" starts 255.525 (F1 434 rising to 800); voicing ends
+    # 255.760 (the last 10 ms frame above loud - 32 dB, the aligner's own rule for a word end). The shared nasal is split
+    # at its middle, 255.462. 973 entries are kept (the engine and the checks count the script's words): "and" has no
+    # length, at that boundary, and is marked spoken: false. Times are from the line's first word ("Peter" t0) so a
+    # re-assembly keeps them; 'check' is the aligner's own t0 of "thousand" and t1 of "nine." (from the line's first
+    # word) for this take as edited: if either differs, the line has changed and the fix is refused, to be measured again.
+    'N19': {'take': 'audio/vo/takes/N19_t2.wav', 'check': {'thousand': 7.520, 'nine.': 8.140},
+            'words': {'thousand': (7.520, 7.838), 'and': (7.838, 7.838, False), 'nine.': (7.838, 8.136)},
+            'measured': {'nasal_s': [7.776, 7.901], 'vowel_nine_s': 7.901, 'voicing_ends_s': 8.136}},
+}
+
+
+def fix_words(words, recs):
+    """WORD_FIX into words (in place): each listed word's t0, t1 (and spoken: false) from its line's first word"""
+    for lid, fx in WORD_FIX.items():
+        rec = next(r for r in recs if r['id'] == lid); ws = [w for w in words if w['line'] == lid]; base = ws[0]['t0']
+        got = {w['w']: (round(w['t0'] - base, 3), round(w['t1'] - base, 3)) for w in ws}
+        ok = rec['take'] == fx['take'] and abs(got['thousand'][0] - fx['check']['thousand']) < 1e-6 and abs(got['nine.'][1] - fx['check']['nine.']) < 1e-6
+        if not ok:
+            raise SystemExit(f"WORD_FIX {lid}: the line is not the one measured ({rec['take']}, thousand {got.get('thousand')}, nine. {got.get('nine.')}): measure again")
+        for w in ws:
+            if w['w'] in fx['words']:
+                v = fx['words'][w['w']]; w['t0'], w['t1'] = round(base + v[0], 3), round(base + v[1], 3)
+                if len(v) > 2 and v[2] is False: w['spoken'] = False
+        rec['word_fix'] = {w: [round(base + v[0], 3), round(base + v[1], 3)] + (['not spoken'] if len(v) > 2 and v[2] is False else [])
+                           for w, v in fx['words'].items()}
+
+
+CLICKS = {}
+
+
+def soften_clicks(y, words, recs):
+    """placeholder"""
+    return {'done': [], 'refused': []}
+
+
 def wpm_of(ws):
     return round(60 * len(ws) / max(ws[-1]['t1'] - ws[0]['t0'], 0.1), 1)
 
@@ -882,15 +1234,20 @@ def cmd_assemble():
     picked = {}
     for line in L:
         lid = line['id']; n = PICKS.get(lid, chk['lines'][lid]['pick'])
-        seg, tight, gaps, dur, moved = segment(take_path(lid, n), line['text'], line['kind'])
-        picked[lid] = (n, seg, tight, gaps, float(np.percentile(vo.env_db(seg, SR), 95)), moved)
+        seg, tight, gaps, dur, moved, (tw, head) = segment(take_path(lid, n), line['text'], line['kind'], lid, twin=True)
+        picked[lid] = (n, seg, tight, gaps, float(np.percentile(vo.env_db(tw, SR), 95)), moved, tw, head)
+    # the level is v2's to the bit: measured on the timing twins (the segments as v2 had them)
     ref = float(np.median([q[4] for q in picked.values()]))
     gain = {lid: 10 ** ((ref - q[4]) / 20 * 0.7) for lid, q in picked.items()}     # each line 70 % of the way to the median level
-    G = 10 ** (-3.0 / 20) / max(float(np.max(np.abs(q[1]))) * gain[lid] for lid, q in picked.items())   # the peak at -3 dBFS
-    A = {}
-    for line in L:
-        lid = line['id']; seg = (picked[lid][1] * gain[lid] * G).astype(np.float64)
-        A[lid] = (seg, E.align(line['text'], seg))
+    G = 10 ** (-3.0 / 20) / max(float(np.max(np.abs(q[6]))) * gain[lid] for lid, q in picked.items())   # the peak at -3 dBFS
+    A, trims = {}, {}
+    for line in L:                                            # the words are timed on the twin, then moved by the head trim
+        lid = line['id']; tw, head = picked[lid][6], picked[lid][7]
+        seg = (picked[lid][1] * gain[lid] * G).astype(np.float64)
+        if lid in LINE_TRIM_DB:
+            seg, dip = line_trim(seg, LINE_TRIM_DB[lid]); trims[lid] = dip
+        W = E.align(line['text'], (tw * gain[lid] * G).astype(np.float64))
+        A[lid] = (seg, [[w, a_ - head / SR, b_ - head / SR] for w, a_, b_ in W])
 
     def gap_after(i, g):
         a_, b_ = L[i], L[i + 1]
@@ -922,7 +1279,7 @@ def cmd_assemble():
     #                                                           millisecond, and the last word lands within 13 ms of its target (26 gaps)
     pieces, recs, words = [], [], []; prev_end = None
     for i, line in enumerate(L):
-        lid = line['id']; seg, W = A[lid]; n, _, tight, gaps, lv, moved = picked[lid]
+        lid = line['id']; seg, W = A[lid]; n, _, tight, gaps, lv, moved = picked[lid][:6]
         gap, kind = (HEAD, 'head') if i == 0 else gap_after(i - 1, g)
         start = (0.0 if i == 0 else prev_end) + gap - W[0][1]
         s0 = int(round(start * SR))
@@ -939,8 +1296,10 @@ def cmd_assemble():
                'take': os.path.relpath(take_path(lid, n), EP02),
                'alternates': [os.path.relpath(take_path(lid, k), EP02) for k in range(1, 10) if k != n and os.path.exists(take_path(lid, k))],
                'why': c.get('why', 'best score'), 'flags': pk.get('flags', []), 'f0_median': pk.get('f0_median'),
-               'timbre_dist': pk.get('timbre_dist'), 'gain_db': round(float(20 * np.log10(gain[lid] * G)), 2),
+               'timbre_dist': pk.get('timbre_dist'), 'gain_db': round(float(20 * np.log10(gain[lid] * G)) + LINE_TRIM_DB.get(lid, 0.0), 2),
                'file_t0': round(t0, 3), 'file_t1': round(t0 + len(seg) / SR, 3)}
+        if lid in LINE_TRIM_DB: rec['trim_db'] = {'db': LINE_TRIM_DB[lid], 'peak_dip_db': trims[lid], 'why': 'LINE_TRIM_DB'}
+        if lid in HEAD_TRIM: rec['head_trim_s'] = {'take_s': HEAD_TRIM[lid], 'samples': picked[lid][7], 'why': 'HEAD_TRIM: a pop in the raw take'}
         if tight: rec['tightened'] = tight
         if gaps: rec['sentence_gaps'] = gaps
         if abs(moved) > 1e-4: rec['sentence_gaps_moved_s'] = round(moved, 3)
@@ -956,6 +1315,9 @@ def cmd_assemble():
     y = np.zeros(N, np.float64)
     for s0, seg in pieces:
         y[s0:s0 + len(seg)] = seg
+    fix_words(words, recs)                                    # v3: N19's year, by measurement
+    words = audible(y, words, recs)                           # v3: 'on' and 'off' of every word
+    clicks = soften_clicks(y, words, recs)                    # v3: mouth clicks inside pauses, -12 dB
     os.makedirs(out, exist_ok=True)
     sf.write(os.path.join(out, 'vo.wav'), y.astype(np.float32), SR, subtype='PCM_24')
     json.dump(words, open(os.path.join(out, 'words.json'), 'w'), indent=0, ensure_ascii=False)
@@ -968,9 +1330,11 @@ def cmd_assemble():
     first = next(w for w in words if w['line'] == FIVE[0])
     holds = [{'after': 'head', 'words': '(before the first word)', 's': HEAD, 'got_s': words[0]['t0'], 'for': script['head_for']}]
     holds += [{'after': x['id'], 'words': hold[x['id']]['words'], 's': x['hold_after']['s'], 'got_s': x['hold_after']['got_s'],
-               'for': x['hold_after']['for']} for x in recs[:-1] if x.get('gap_after') == 'hold']
+               'audible_quiet_s': round(recs[i + 1]['audible_start'] - x['audible_end'], 3),
+               'for': x['hold_after']['for']} for i, x in enumerate(recs[:-1]) if x.get('gap_after') == 'hold']
+    holds[0]['audible_quiet_s'] = recs[0]['audible_start']
     holds.append({'after': recs[-1]['id'], 'words': '...who hears the next note.', 's': TAIL, 'got_s': round(N / SR - words[-1]['t1'], 3),
-                  'for': script['tail_for']})
+                  'audible_quiet_s': round(N / SR - recs[-1]['audible_end'], 3), 'for': script['tail_for']})
     held = [x for x in recs if not pace_free(x['kind'], x['text'])]
     rec = {'file': 'audio/vo/vo.wav', 'sr': SR, 'bits': 24, 'channels': 1, 'duration': round(N / SR, 3), 'voice': vo.VOICE, 'model': vo.MODEL,
            'word_timing': f"CTC forced alignment ({vo.CTC_MODEL}) + energy refine (Ep01's); gaps are speech end to next speech start",
@@ -985,12 +1349,14 @@ def cmd_assemble():
                     'how': 'words / (first word start to last word end) of a line; the whole: words / the sum of the lines'},
            'level': {'how': "each line 70 % of the way to the median loud level of the picks; one peak gain, the peak at -3 dBFS; the mix sets the level",
                      'peak_dbfs': round(float(20 * np.log10(np.abs(y).max() + 1e-12)), 2)},
-           'holds': holds, 'rows': rtab, 'lines': recs, 'md5_f32': hashlib.md5(y.astype(np.float32).tobytes()).hexdigest()}
+           'holds': holds, 'rows': rtab, 'lines': recs, 'audible': AUDIBLE_HOW, 'clicks': clicks, 'word_fix': {k: v['measured'] for k, v in WORD_FIX.items()},
+           'md5_f32': hashlib.md5(y.astype(np.float32).tobytes()).hexdigest()}
     json.dump(rec, open(os.path.join(out, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
     print(f"vo.wav {rec['duration']} s; last word ends {rec['last_word_end']} (target {mmss(LAST_WORD)}); between-row gap {g} s x {n_row}"
           f" (the gap for the target: {free:.3f}); 'five minutes' starts {rec['five_minutes']['at']}; in-line {rec['pace']['wpm_in_line']} wpm", flush=True)
     for nline in note: print('  note:', nline)
-    for h in holds: print(f"  hold after {h['after']:5} {h['s']:.2f} s, got {h['got_s']:.3f}  {h['words']}")
+    for h in holds: print(f"  hold after {h['after']:5} {h['s']:.2f} s, got {h['got_s']:.3f} (audible quiet {h['audible_quiet_s']:.3f})  {h['words']}")
+    print(f"  clicks softened: {len(clicks['done'])}, refused: {len(clicks['refused'])}")
     if '--no-whisper' not in a:
         r = vo.transcribe(vo.load(os.path.join(out, 'vo.wav'), 16000))
         ref_w = [w for l in L for w in norm_words(l['text'])]

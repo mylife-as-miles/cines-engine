@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep02 KIT_API.md check</title>
+<!--
+  The page side of the proof of design/KIT_API.md. Loads everything in the act template's order, then api_check.js,
+  which calls every function, pose and hook the document lists (the node side of api_check.js injects the document).
+  Run (from the ep02 folder, through the team lock):
+    /tmp/claude-0/-home-user/8a62f68b-8b0e-5610-a72d-0c00b1ecdab5/scratchpad/chromium_turn.sh node kit/sheets/all/api_check.js [result.json] [card.png]
+  Reads only. Deterministic. Not a sheet: the canvas shows the counts.
+-->
+<style>html,body{margin:0;background:#1B1820}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../nora.js"></script>
+<script src="../../family.js"></script>
+<script src="../../sets.js"></script>
+<script src="../../machine.js"></script>
+<script src="../../research.js"></script>
+<script src="../../../src/vo_timing.js"></script>
+<script src="../../../src/ep02_common.js"></script>
+<script src="api_check.js"></script>
+</body>
+</html>
