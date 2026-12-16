@@ -97,9 +97,9 @@
       K.desk(g, w * .66, h - 22, 1, { part: 'front', facing: -1 }); C.classKid(g, 9, { desk: dk, part: 'arms', look: 1 }); });
     // the class, small (about 150 px tall seated; in the classroom set they are 120 to 200)
     const strip = (o) => (g, w, h) => { for (let i = 0; i < 6; i++) { const id = i === 2 ? 'boy' : [0, 3, 0, 5, 7, 12][i]; C.classKid(g, id, Object.assign({ x: 40 + i * 128, y: h - 14, scale: .52, desk: true, t: o.t }, o.kid(id))); } };
-    S.cell(60, 1115, 800, 300, TOK.moss, 'small, heads anywhere (look 0)', strip({ kid: () => ({ look: 0 }) }));
-    S.cell(880, 1115, 800, 300, TOK.moss, 'heads turn to the front (look 1); the boy laughs (drawing 2)', strip({ kid: id => id === 'boy' ? { laugh: 1, drawing: 2 } : { look: 1 } }));
-    S.cell(1700, 1115, 800, 300, TOK.moss, 'the laughing class (laugh: 1, t = .3 s): each on their own count', strip({ t: .3, kid: () => ({ laugh: 1 }) }));
+    S.cell(60, 1115, 800, 286, TOK.moss, 'small, heads anywhere (look 0)', strip({ kid: () => ({ look: 0 }) }));
+    S.cell(880, 1115, 800, 286, TOK.moss, 'heads turn to the front (look 1); the boy laughs (drawing 2)', strip({ kid: id => id === 'boy' ? { laugh: 1, drawing: 2 } : { look: 1 } }));
+    S.cell(1700, 1115, 800, 286, TOK.moss, 'the laughing class (laugh: 1, t = .3 s): each on their own count', strip({ t: .3, kid: () => ({ laugh: 1 }) }));
   };
 
   // ---------------------------------------------------------------- 6: the choir, the family at a birthday
@@ -113,7 +113,7 @@
       if (onTicket) { K.ticket(g, 150, 90, .7, { flip: 1, photo: (gg, r) => K.photoFrame(gg, r, { photo: (g2, q) => C.crowd(g2, q) }) }); return; }
       g.fillStyle = TOK.plumPale; g.fillRect(10, 6, 280, 168); g.fillStyle = TOK.cream; g.fillRect(20, 14, 260, 152); C.crowd(g, { kind: 'choir', x: 24, y: 16, w: 252, h: 148, sing: false }); });
     S.cell(980, 545, 480, 210, TOK.cream, 'choir, gap: false, rows [5, 6]', (g, w, h) => { C.crowd(g, { kind: 'choir', x: 20, y: 10, w: w - 40, h: h - 20, gap: false, rows: [5, 6] }); });
-    for (let v = 0; v < 3; v++) S.cell(60 + v * 820, 815, 800, 400, TOK.plum, 'family, variant ' + v + ' (800 x 400): info.spot, a free place by the cake, outlined', (g, w, h) => { const r = C.crowd(g, { kind: 'family', x: 60, y: 20, w: w - 120, h: h - 20, variant: v, table: true, cake: K.cake || true, t: v * .25 });
+    for (let v = 0; v < 3; v++) S.cell(60 + v * 820, 803, 800, 400, TOK.plum, 'family, variant ' + v + ' (800 x 400): info.spot, a free place by the cake, outlined', (g, w, h) => { const r = C.crowd(g, { kind: 'family', x: 60, y: 20, w: w - 120, h: h - 20, variant: v, table: true, cake: K.cake || true, t: v * .25 });
       g.setLineDash([6, 6]); g.strokeStyle = TOK.line; g.lineWidth = 1.5; g.strokeRect(r.spot.x - r.spot.h * .12, r.spot.y - r.spot.h, r.spot.h * .24, r.spot.h); });
     if (typeof K.familyKitchen === 'function') S.cell(1980, 440, 520, 292, TOK.plum, 'familyKitchen, cams.nora, 520 px wide:', (g) => { g.scale(520 / 1920, 520 / 1920);
       const c = camOf(K.familyKitchen, 'nora'), R = K.familyKitchen(g, Object.assign({ variant: 0 }, c)), gr = R.anchors.group;
@@ -122,8 +122,8 @@
       if (K.cake) K.cake(g, { x: R.anchors.cake.x, y: R.anchors.cake.y, w: f.cakeW, candles: 3 });
       if (C.cast.nora12) C.figure(g, 'nora12', { x: R.anchors.nora.x, y: R.anchors.nora.y, scale: R.anchors.nora.s, facing: R.anchors.nora.facing });
       const hi = R.anchors.handIn; C.cameraHand(g, { x: hi.x + (hi.to.x - hi.x) * .7, y: hi.to.y, s: 46 * c.scale, from: 'left', camera: K.camera, arm: 12 }); }, 'cameraHand({from: \'left\'}) 0.7 of the way along anchors.handIn');
-    for (let v = 0; v < 3; v++) S.cell(60 + v * 420, 1255, 400, 160, TOK.plum, v ? '' : 'family, 300 x 150 (people about 140 px tall)', (g, w, h) => { C.crowd(g, { kind: 'family', x: 50, y: 6, w: 300, h: 154, variant: v, table: true, cake: true, t: .5 }); });
-    S.cell(1320, 1255, 400, 160, TOK.plum, 'ellie: false, sing: false, no table (legs and long dresses)', (g, w, h) => { C.crowd(g, { kind: 'family', x: 50, y: 6, w: 300, h: 154, variant: 0, ellie: false, sing: false }); });
+    for (let v = 0; v < 3; v++) S.cell(60 + v * 420, 1243, 400, 160, TOK.plum, v ? '' : 'family, 300 x 150 (people about 140 px tall)', (g, w, h) => { C.crowd(g, { kind: 'family', x: 50, y: 6, w: 300, h: 154, variant: v, table: true, cake: true, t: .5 }); });
+    S.cell(1320, 1243, 400, 160, TOK.plum, 'ellie: false, sing: false, no table (legs and long dresses)', (g, w, h) => { C.crowd(g, { kind: 'family', x: 50, y: 6, w: 300, h: 154, variant: 0, ellie: false, sing: false }); });
   };
 
   // ---------------------------------------------------------------- 7: the close-ups

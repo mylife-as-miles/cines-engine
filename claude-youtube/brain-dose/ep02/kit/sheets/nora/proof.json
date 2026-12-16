@@ -1,8 +1,8 @@
 {
  "page": "kit/sheets/nora/proof.html",
  "verdict": "PASS: identical",
- "tests": 12,
- "pixelsCompared": 3993600,
+ "tests": 27,
+ "pixelsCompared": 8985600,
  "differingTests": 0,
  "state": {
   "without": {
@@ -138,23 +138,58 @@
    "px": 332800
   },
   {
-   "name": "dance_b",
-   "without": "b07d06c5",
-   "with": "b07d06c5",
+   "name": "catch_sign_v2",
+   "without": "c4fdf390",
+   "with": "c4fdf390",
    "same": true,
    "px": 332800
   },
   {
-   "name": "hat_fix_v3",
-   "without": "2279ceae",
-   "with": "2279ceae",
+   "name": "dance_a",
+   "without": "5ebc5bb1",
+   "with": "5ebc5bb1",
    "same": true,
    "px": 332800
   },
   {
-   "name": "lid_open_v2",
-   "without": "cffa4f6f",
-   "with": "cffa4f6f",
+   "name": "finger_rule_v2",
+   "without": "2b524815",
+   "with": "2b524815",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "hat_fix",
+   "without": "7ccdafde",
+   "with": "7ccdafde",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "heel_clicks_v2",
+   "without": "865be6b8",
+   "with": "865be6b8",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "jump",
+   "without": "13894336",
+   "with": "13894336",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "lift_pair",
+   "without": "7c38bc50",
+   "with": "7c38bc50",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "look_up_v2",
+   "without": "e70d68c5",
+   "with": "e70d68c5",
    "same": true,
    "px": 332800
   },
@@ -166,23 +201,58 @@
    "px": 332800
   },
   {
-   "name": "pour",
-   "without": "15660cc3",
-   "with": "15660cc3",
+   "name": "plate_walk_v2",
+   "without": "7390dbab",
+   "with": "7390dbab",
    "same": true,
    "px": 332800
   },
   {
-   "name": "recoil_v2",
-   "without": "7c9c67f7",
-   "with": "7c9c67f7",
+   "name": "pop",
+   "without": "7a4d9933",
+   "with": "7a4d9933",
    "same": true,
    "px": 332800
   },
   {
-   "name": "shoe_on_v3",
-   "without": "254361d7",
-   "with": "254361d7",
+   "name": "promoted_v3",
+   "without": "fcce53bd",
+   "with": "fcce53bd",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "reach_shoes",
+   "without": "3607aacc",
+   "with": "3607aacc",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "retreat_v2",
+   "without": "489b3973",
+   "with": "489b3973",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "salute_v2",
+   "without": "23c3ed3c",
+   "with": "23c3ed3c",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "shrug",
+   "without": "2dc848c4",
+   "with": "2dc848c4",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "sit",
+   "without": "234d9a01",
+   "with": "234d9a01",
    "same": true,
    "px": 332800
   },
@@ -194,23 +264,58 @@
    "px": 332800
   },
   {
-   "name": "slouch",
-   "without": "fe004a6d",
-   "with": "fe004a6d",
+   "name": "sit_reach",
+   "without": "84516d58",
+   "with": "84516d58",
    "same": true,
    "px": 332800
   },
   {
-   "name": "think_v2",
-   "without": "8e93599c",
-   "with": "8e93599c",
+   "name": "skate_push",
+   "without": "060a869f",
+   "with": "060a869f",
    "same": true,
    "px": 332800
   },
   {
-   "name": "usher_wobble_v2",
-   "without": "e40d71d6",
-   "with": "e40d71d6",
+   "name": "stamp_v2",
+   "without": "75274107",
+   "with": "75274107",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "stroll",
+   "without": "aeaae5b0",
+   "with": "aeaae5b0",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "trolley",
+   "without": "5ca724e9",
+   "with": "5ca724e9",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "turnaround",
+   "without": "9b41ff3e",
+   "with": "9b41ff3e",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "walk",
+   "without": "16430b50",
+   "with": "16430b50",
+   "same": true,
+   "px": 332800
+  },
+  {
+   "name": "work_stand_v2",
+   "without": "eaa999dc",
+   "with": "eaa999dc",
    "same": true,
    "px": 332800
   }

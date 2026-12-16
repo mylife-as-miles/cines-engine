@@ -101,14 +101,16 @@
  *   C.crowd(g, {kind, x, y, w, h, ...})   flat, small people drawn into the rect you give (no kind = the choir).
  *       kind 'choir' (row 23: the photograph): rows [6, 7, 6] (front row first), gap [1, 3] (row, place: the empty
  *         place in the second row, both counted from 0; false = nobody missing), t (the mouths sing, each on their
- *         own count), sing: false,
- *         sway: false, lw -> {people [{x, y, h, head, r}], gap {x, y, w, h} (the empty place), spot {x, y, h}}.
+ *         own count), sing: false, sway: false, lw
+ *         -> {people [{x, y, h, head, r}], gap {x, y, w, h} (the empty place), spot {x, y, h} (the feet and the
+ *            height of whoever is missing)}.
  *       kind 'family' (rows 24-25: five or six round a cake, singing, clapping): variant 0 | 1 | 2 (three birthdays:
  *         the people change places, Ellie grows), t, sing: false, sway: false, arms: false, ellie: false, floor (the
- *         page y of their feet; default y + h), tableY (default: .34 of the way from the floor up to y = y + .66 h),
+ *         page y of their feet; default y + h), tableY (default: .34 of the way up from the floor to y: y + .66 h),
  *         table: true (a stand-in table), cake: true (a stand-in) | function(g, {x, y, w, candles}) (kit/research.js's
  *         K.cake), candles, lw. The table is the set's: draw the crowd, then the set's front().
- *         -> {people, table {x, y, w, h}, cakeAt [x, y], cakeW, floor, adult (an adult's height, px), spot {x, y, h}}.
+ *         -> {people, table {x, y, w, h}, cakeAt [x, y] (the middle of the table line), cakeW, floor, adult (an
+ *            adult's height, px), spot {x, y, h} (a free place behind the table, by or behind the cake)}.
  *         K.familyKitchen: C.crowd(g, Object.assign({kind: 'family', variant}, anchors.group)).
  *   Hands, large (from the back, fingers up; s = the hand's width across the knuckles, px; skin defaults to the sisters'):
  *   C.babyHand(g, {x, y, s, curl | drawing, finger, sleeve, rot, flip, arm, skin, lw})   the baby's fingers curling

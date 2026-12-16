@@ -6,7 +6,7 @@
 'use strict';
 (function () {
   const C = POPP.ep02, K = POPW.ep02, TOK = K.TOK, A = C.SCALE.adult;
-  const H = { chair_a: 1700, chair_b: 2240, bed_a: 2480, bed_b: 1800, day: 1700, close: 1700 };
+  const H = { chair_a: 1700, chair_b: 2240, bed_a: 2480, bed_b: 1800, day: 1800, close: 1700 };
   const has = n => typeof K[n] === 'function';
   const NIGHT = { bg: TOK.night, ink: TOK.line }, PAPER = { bg: TOK.paper, ink: TOK.rule };
   const frames = (pose, d) => { const k = POPP._POSES[pose].keys[d], h = POPP._POSES[pose].hold; return (k.fr || h || 1) * 2; };
@@ -135,6 +135,14 @@
       SH.sec('A HAND GIVES HER THE CAMERA (aimF = where it is held out) / SHE HOLDS IT UP / THE SMILE, HELD A BEAT TOO LONG', y + 6);
       const hand = { x: 215, y: -330 };
       y = strip(y + 30, [['e2_n28_camera_take', [0]], ['e2_n28_camera_take', [1], { opts: { aimF: hand } }], ['e2_n28_camera_take', [2]], ['e2_n28_camera_up', [0, 1]], ['e2_n28_camera_smile', [0, 1, 2]]], { h: 590, cols: 8, win: [50, -285], field: PAPER, draw });
+      // every drawing again at a quarter: the figure as it is with the frame at 480 px wide (and twelve's, from sheet 7)
+      const all = [];
+      for (const [pose, n] of [['e2_n28_day', 2], ['e2_n28_aside', 4], ['e2_n28_relief', 3], ['e2_n28_camera_take', 3], ['e2_n28_camera_up', 2], ['e2_n28_camera_smile', 3]]) for (let d = 0; d < n; d++) all.push(['nora28', pose, d, { wear: 'day' }]);
+      for (const [pose, n, ex] of [['e2_n12_stand', 2, { sing: 2 }], ['e2_n12_freeze', 3, {}]]) for (let d = 0; d < n; d++) all.push(['nora12', pose, d, ex]);
+      SH.cell(60, y + 30, 2440, 170, { win: [(all.length - 1) * 210, -290, 9760], label: 'the same drawings at a quarter, as with the frame at 480 px wide: nora28 day, aside, relief, camera_take, camera_up, camera_smile; then nora12 stand (sing 2) and freeze', sub: null }, g => {
+        SH.floor(g, 0, TOK.rule);
+        all.forEach((a, i) => C.figure(g, a[0], Object.assign({ x: i * 420, y: 0, scale: A, pose: a[1], drawing: a[2] }, a[3], a[1] === 'e2_n28_camera_take' && a[2] === 1 ? { aimF: { x: i * 420 + 215, y: -330 } } : null)));
+      });
     },
     close() {
       SH.head(7, 7, 'Close-ups, the song, twelve at the front of the class, ten in the top bunk', 'noraFace (scale 1 = a 540 px head; shown at 0.25), noraHand (round Machine\'s phone when machine.js is loaded), noraBunk, noraSing.');
@@ -150,11 +158,12 @@
       const dry = document.createElement('canvas').getContext('2d'), an0 = has('phone') ? K.phone(dry, 0, 0, S6, { screen: 'recorder', state: 'stopped' }) : {};
       const pt = (a, fb) => (a && a.x != null ? { x: a.x, y: a.y } : fb);
       const del = pt(an0.del || an0.bin, { x: -40, y: 190 }), send = pt(an0.send, { x: 80, y: 200 });
-      const hands = [['thumb over delete, press 0', { thumb: del }, {}], ['delete, press 1', { thumb: del, press: 1 }, { press: 'del' }], ['crossing to send', { thumb: { x: (del.x + send.x) / 2, y: (del.y + send.y) / 2 - 20 }, press: 0 }, {}], ['send, press 1', { thumb: send, press: 1 }, { press: 'send' }], ['shake 6, drawing 0', { shake: 6, drawing: 0 }, {}], ['shake 6, drawing 1', { shake: 6, drawing: 1 }, {}]];
-      hands.forEach((h, i) => SH.cell(60 + i * 206, y + 22, 196, 330, { bg: TOK.night, win: [30, 30, 620], label: h[0], sub: 'phone scale 6, shown at 0.32' }, g => {
+      const hands = [['over delete, press 0', { thumb: del }, {}], ['delete, press 1', { thumb: del, press: 1 }, { press: 'del' }], ['crossing to send', { thumb: { x: (del.x + send.x) / 2, y: (del.y + send.y) / 2 - 20 }, press: 0 }, {}], ['send, press 1', { thumb: send, press: 1 }, { press: 'send' }], ['shake 6, drawing 0', { shake: 6, drawing: 0 }, {}], ['shake 6, drawing 1', { shake: 6, drawing: 1 }, {}], ['hold: false, on send', { hold: false, rot: -.3, thumb: send, press: 1 }, { press: 'send' }]];
+      hands.forEach((h, i) => SH.cell(60 + i * 177, y + 22, 168, 330, { bg: TOK.night, win: [40, 30, 640], label: h[0], sub: 'phone scale 6, at 0.26' }, g => {
         const o = Object.assign({ x: 0, y: 0, scale: S6 }, h[1]);
         const b = C.noraHand(g, Object.assign({ layer: 'back' }, o));
         if (has('phone')) K.phone(g, b.phone.x, b.phone.y, b.phone.s, Object.assign({ rot: b.phone.rot, screen: 'recorder', state: 'stopped' }, h[2])); else plain(g, b.phone.x, b.phone.y, b.phone.s, b.phone.rot);
+        if (o.rot && o.thumb) { const c = Math.cos(o.rot), s = Math.sin(o.rot), t = o.thumb; o.thumb = { x: t.x * c - t.y * s, y: t.x * s + t.y * c }; }   // the button, on the leaning phone
         const f = C.noraHand(g, Object.assign({ layer: 'front' }, o)); if (o.thumb) cross(g, [o.thumb.x, o.thumb.y], TOK.rec, 12); return f; }));
       // twelve
       const tw = [['e2_n12_stand', 0, {}], ['e2_n12_stand', 1, { sing: 2 }], ['e2_n12_stand', 0, { sing: 5 }], ['e2_n12_freeze', 0, {}], ['e2_n12_freeze', 1, {}], ['e2_n12_freeze', 2, {}]];

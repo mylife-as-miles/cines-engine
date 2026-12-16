@@ -294,7 +294,7 @@
   "parts": 13,
   "without": {
    "sharedPoses": "9442fc18:230704",
-   "posesBeforeFamily": "19f27ad7:279955",
+   "posesBeforeFamily": "7be11db2:279957",
    "sharedCast": "e1840cfc:17077",
    "popp": "657b3c7a:285",
    "poppPal": "ee6a6441:331",
@@ -304,12 +304,12 @@
    "tok": "5e74f84e:497",
    "scale": "b67e7871:64",
    "castBeforeFamily": "93fffb4d:2232",
-   "hooksBeforeFamily": "f59c59df:265",
+   "hooksBeforeFamily": "9fc54fa9:265",
    "bdr": "0686e498:290"
   },
   "with": {
    "sharedPoses": "9442fc18:230704",
-   "posesBeforeFamily": "19f27ad7:279955",
+   "posesBeforeFamily": "7be11db2:279957",
    "sharedCast": "e1840cfc:17077",
    "popp": "657b3c7a:285",
    "poppPal": "ee6a6441:331",
@@ -319,7 +319,7 @@
    "tok": "5e74f84e:497",
    "scale": "b67e7871:64",
    "castBeforeFamily": "93fffb4d:2232",
-   "hooksBeforeFamily": "f59c59df:265",
+   "hooksBeforeFamily": "9fc54fa9:265",
    "bdr": "0686e498:290"
   },
   "sharedPoses": 105,

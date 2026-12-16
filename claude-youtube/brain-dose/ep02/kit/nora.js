@@ -123,7 +123,7 @@
  *     match cut), and sing draws the same shape. look: a number is the rig's (above .5 = front on); a name or [dx, dy]
  *     is where her eyes go (= eyes). info as for the figure: mouth (= x, y), eye, head, shoulderB, shoulderF and, at
  *     12, button {x, y, r} (the red button; r is about .07 x the head's height: 37 px at scale 1).
- *   POPP.ep02.noraHand(g, {x, y, scale, rot, layer: 'back' | 'front', thumb: {x, y}, press 0-1, shake, t | drawing, hand, lw})
+ *   POPP.ep02.noraHand(g, {x, y, scale, rot, layer: 'back' | 'front', thumb: {x, y}, press 0-1, shake, t | drawing, hold, hand, lw})
  *     Her hand round the phone, in two layers so the page draws the phone between them:
  *       const h = noraHand(g, {layer: 'back', x, y, scale, ...}); phone(g, x, y, scale, {...}); noraHand(g, {layer: 'front', ...same});
  *     (x, y), scale, rot = the phone's, as POPW.ep02.phone takes them (its centre; 50 x 100 px at scale 1; or give w, h).
@@ -131,6 +131,8 @@
  *     thumb, in from the lower right. thumb = where its tip goes, page px (phone(...).del, .send, .bin; default: low on
  *     the screen). press 0 = hovering just off the glass, 1 = on it. shake (px): the hand and the phone it holds
  *     shift by that much, two drawings alternating (t or drawing): draw the phone at the returned phone {x, y, rot}.
+ *     hold: false = the phone is not in her hand (it lies on the pillow, rot = its lean): the back layer draws
+ *     nothing; the front layer is her closed hand beside its right edge and the thumb over the screen.
  *     hand: 'left' mirrors it. -> { phone {x, y, s, rot, w, h}, thumb [x, y], press, shake {x, y} }
  *   POPP.ep02.noraBunk(g, {x, y, scale, facing, drawing | t, blanket, pillow, lw}) -> { drawing, drawings: 4, head, eye, mouth, hand, feet }
  *     ROW 32: Nora at ten in the top bunk. (x, y) = the mattress line under the middle of her pillow (bunkRoom
@@ -860,9 +862,9 @@
 
     // twelve: the laugh. 0 the note stops on "me", 1 frozen with the mouth still open (the close-up holds this), 2 shut
     e2_n12_freeze: { loop: false, hero: 1, keys: [
-      X(C12, { shrug: .2, tst: 1.03, head: { tilt: -2, dx: .02 }, expr: 'startle', fr: 2 }),
-      X(C12, { shrug: .3, tst: 1.02, head: { tilt: 5, dx: .02 }, expr: 'startle', eyes: 'down', aF: { h: [-.10, .785] }, aB: { h: [.19, .775] }, fr: 12 }),
-      X(C12, { shrug: .34, tst: 1.01, lean: 1, head: { tilt: 12, dx: .03 }, expr: 'hurt', eyes: 'down', aF: { h: [-.10, .78] }, aB: { h: [.19, .77] }, fr: 12 })] }
+      X(C12, { shrug: .06, tst: 1.035, head: { tilt: -3, dx: .02 }, expr: 'startle', fr: 2 }),
+      X(C12, { shrug: .1, tst: 1.03, head: { tilt: 5, dx: .02 }, expr: 'startle', eyes: 'down', aF: { h: [-.10, .785] }, aB: { h: [.19, .775] }, fr: 12 }),
+      X(C12, { shrug: .12, tst: 1.02, lean: 1, head: { tilt: 13, dx: .03 }, expr: 'hurt', eyes: 'down', aF: { h: [-.10, .78] }, aB: { h: [.19, .77] }, fr: 12 })] }
   });
 
   // ------------------------------------------------------------------ close-up: her face (row 1 to row 2's match cut)
@@ -906,7 +908,8 @@
     const fy = [-.50, -.76, -1.02, -1.27];   // the four fingers, index highest
     g.save(); g.transform(M.a, M.b, M.c, M.d, M.e, M.f); g.lineJoin = 'round'; g.lineCap = 'round';
     const pen = new Pen(g, lw);
-    if (layer !== 'front') {
+    const held = o.hold !== false;
+    if (layer !== 'front' && held) {
       // the forearm, the palm behind the phone (its heel under the bottom edge, the ball of the thumb beside it), the fingers going round
       pen.shape([capsule(W(.50, .06), W(1.45, 2.3), .40 * w, .44 * w)], skin, 1);
       pen.shape([blob([W(-.34, .14), W(.18, .30), W(.70, .22), W(.93, -.14), W(.95, -.52), W(.80, -.86), W(.50, -1.02), W(0, -1.0), W(-.36, -.8), W(-.44, -.3)])], skin, 1);
@@ -914,8 +917,14 @@
       pen.line(curve([W(.62, .16), W(.80, -.02), W(.86, -.24)]), .8);   // the crease at the wrist
     }
     if (layer !== 'back') {
-      pen.shape(fy.map((v, i) => capsule(W(-.60, v + .01), W(-.33 + (i === 3 ? -.03 : 0), v - .015), .12 * w, .108 * w)), skin, 1);
-      for (const v of fy) pen.line(curve([W(-.40, v - .085), W(-.345, v - .02), W(-.40, v + .06)]), .7);   // the nails
+      if (held) {
+        pen.shape(fy.map((v, i) => capsule(W(-.60, v + .01), W(-.33 + (i === 3 ? -.03 : 0), v - .015), .12 * w, .108 * w)), skin, 1);
+        for (const v of fy) pen.line(curve([W(-.40, v - .085), W(-.345, v - .02), W(-.40, v + .06)]), .7);   // the nails
+      } else {   // the phone lies where it was put: her forearm and her closed hand come in beside it, the thumb over it
+        pen.shape([capsule(W(1.12, -.2), W(2.0, 2.1), .40 * w, .44 * w)], skin, 1);
+        pen.shape([blob([W(.60, -.08), W(.92, .16), W(1.36, .02), W(1.52, -.5), W(1.3, -.98), W(.86, -1.04), W(.6, -.66)])], skin, 1);
+        for (const v of [-.3, -.56, -.8]) pen.line(curve([W(1.5 + v * .06, v - .1), W(1.22, v - .02), W(1.08, v + .06)]), .7);   // the folded fingers
+      }
       const r0 = .185 * w, r1 = .165 * w, r2 = .14 * w * (1 + .1 * press);
       pen.shape([capsule(B, Kn, r0, r1), capsule(Kn, T, r1, r2)], skin, 1);
       const u = norm(sub(T, Kn)), nrm = [u[1], -u[0]], up = nrm[1] < 0 ? nrm : [-nrm[0], -nrm[1]];
