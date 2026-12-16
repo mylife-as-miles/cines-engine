@@ -1,0 +1,801 @@
+{
+ "short": "short05",
+ "title": "Would You Still Love It If AI Made It?",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "frames": 1008,
+ "duration": 42,
+ "vo": "audio/vo/words.json",
+ "provisional": false,
+ "clock": "Short clock: t = 0 is the first frame = 0.000 s of short05 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
+ "note": "frame = round(t*24). kind: cut = picture edit; foley = a sound to sync; sync = an action on a word; text = on-screen text in; music = a hit point. x = screen x of the source (0-1080) for panning. anchor = the word it hangs on.",
+ "cuts": [
+  {
+   "shot": "GALLERY",
+   "t": 0,
+   "frame": 0,
+   "what": "the opening: Sam traces the crooked ochre line in the air; RATE THIS 1–10; the guard on tiptoe flips the plaque HUMAN -> AI (brass click); Sam recoils, fingertip still"
+  },
+  {
+   "shot": "TIGHT",
+   "t": 4.167,
+   "frame": 100,
+   "what": "tight on the line; Sam's imagined painter (an outline) tries the curve again and again on scrap paper; then vanishes"
+  },
+  {
+   "shot": "MAGNIFY",
+   "t": 8.333,
+   "frame": 200,
+   "what": "Sam inspects the same wobble through a magnifying glass (the lens shows the same painting at 2.2x); one tiny squeak"
+  },
+  {
+   "shot": "GRID",
+   "t": 10.417,
+   "frame": 250,
+   "what": "the frame shrinks into a 5 x 6 grid of thirty; the source card top left; the other 29 settle like playing cards"
+  },
+  {
+   "shot": "VIEWERS",
+   "t": 15.417,
+   "frame": 370,
+   "what": "two viewers, identical copies; the labels shuffle independently, then settle on HUMAN and AI (two offset clicks)"
+  },
+  {
+   "shot": "RESULTS",
+   "t": 20.75,
+   "frame": 498,
+   "what": "the grid with its random labels; BEAUTY, DEPTH, VALUE unfold beneath HUMAN, one per beat"
+  },
+  {
+   "shot": "FLIP",
+   "t": 26.833,
+   "frame": 644,
+   "what": "the labels fold away; all thirty tilt forward as he asks, then turn over together on \"All thirty\": every back reads AI (the clack)"
+  },
+  {
+   "shot": "SWING",
+   "t": 31.167,
+   "frame": 748,
+   "what": "one frame turns face up and swings forward, back to the gallery"
+  },
+  {
+   "shot": "BIAS",
+   "t": 32.167,
+   "frame": 772,
+   "what": "the gallery: Sam's glass on the wobble; ANTI-AI BIAS above it; the source card clears"
+  },
+  {
+   "shot": "MATCH",
+   "t": 34.5,
+   "frame": 828,
+   "what": "the opening composition again: Sam's eyes drift from the line to the plaque; the guard unhooks the rope, then (no narration) drags the post over and ropes off just the plaque; hold; cut"
+  }
+ ],
+ "ones": [
+  {
+   "label": "flip + recoil",
+   "t0": 2.333,
+   "t1": 2.75,
+   "f0": 56,
+   "f1": 66
+  },
+  {
+   "label": "glass jiggle",
+   "t0": 9.583,
+   "t1": 9.833,
+   "f0": 230,
+   "f1": 236
+  },
+  {
+   "label": "the turn",
+   "t0": 29.75,
+   "t1": 30,
+   "f0": 714,
+   "f1": 720
+  },
+  {
+   "label": "the unhook",
+   "t0": 37.417,
+   "t1": 37.583,
+   "f0": 898,
+   "f1": 902
+  },
+  {
+   "label": "the clasp",
+   "t0": 40.583,
+   "t1": 40.75,
+   "f0": 974,
+   "f1": 978
+  },
+  {
+   "label": "heel click",
+   "t0": 41.083,
+   "t1": 41.583,
+   "f0": 986,
+   "f1": 998
+  }
+ ],
+ "cues": [
+  {
+   "id": "s05.cut.GALLERY",
+   "t": 0,
+   "frame": 0,
+   "kind": "cut",
+   "what": "the opening: Sam traces the crooked ochre line in the air; RATE THIS 1–10; the guard on tiptoe flips the plaque HUMAN -> AI (brass click); Sam recoils, fingertip still"
+  },
+  {
+   "id": "s05.gallery.rate",
+   "t": 0.25,
+   "frame": 6,
+   "kind": "text",
+   "what": "RATE THIS 1–10 flashes in above the frame (3-drawing drop)",
+   "x": 500,
+   "anchor": "S5_1 Rate"
+  },
+  {
+   "id": "s05.guard.tap.01",
+   "t": 1.75,
+   "frame": 42,
+   "kind": "foley",
+   "what": "soft shoe tap: the guard up on tiptoe",
+   "x": 330,
+   "anchor": "S5_1 out"
+  },
+  {
+   "id": "s05.guard.tap.02",
+   "t": 1.917,
+   "frame": 46,
+   "kind": "foley",
+   "what": "soft shoe tap (settles on his toes)",
+   "x": 330
+  },
+  {
+   "id": "s05.plaque.click",
+   "t": 2.5,
+   "frame": 60,
+   "kind": "foley",
+   "what": "BRASS CLICK: the plaque lands on AI (the script: 2.5 s)",
+   "x": 196,
+   "anchor": "end of S5_1 ten"
+  },
+  {
+   "id": "s05.sam.recoil",
+   "t": 2.583,
+   "frame": 62,
+   "kind": "sync",
+   "what": "Sam recoils (1s); his fingertip stays exactly where it was",
+   "x": 812
+  },
+  {
+   "id": "s05.cut.TIGHT",
+   "t": 4.167,
+   "frame": 100,
+   "kind": "cut",
+   "what": "tight on the line; Sam's imagined painter (an outline) tries the curve again and again on scrap paper; then vanishes"
+  },
+  {
+   "id": "s05.tight.rasp.01",
+   "t": 4.75,
+   "frame": 114,
+   "kind": "foley",
+   "what": "dry brush rasp: the imagined painter tries the curve (try 1, 4 drawings)",
+   "x": 690,
+   "anchor": "S5_3 thought"
+  },
+  {
+   "id": "s05.tight.crumple.01",
+   "t": 5.083,
+   "frame": 122,
+   "kind": "foley",
+   "what": "the try crumples and drops on the pile (soft paper)",
+   "x": 820
+  },
+  {
+   "id": "s05.tight.rasp.02",
+   "t": 5.25,
+   "frame": 126,
+   "kind": "foley",
+   "what": "dry brush rasp: the imagined painter tries the curve (try 2, 4 drawings)",
+   "x": 690,
+   "anchor": "S5_3 crooked"
+  },
+  {
+   "id": "s05.tight.crumple.02",
+   "t": 5.833,
+   "frame": 140,
+   "kind": "foley",
+   "what": "the try crumples and drops on the pile (soft paper)",
+   "x": 820
+  },
+  {
+   "id": "s05.tight.rasp.03",
+   "t": 6,
+   "frame": 144,
+   "kind": "foley",
+   "what": "dry brush rasp: the imagined painter tries the curve (try 3, 4 drawings)",
+   "x": 690,
+   "anchor": "S5_3 took"
+  },
+  {
+   "id": "s05.tight.crumple.03",
+   "t": 6.333,
+   "frame": 152,
+   "kind": "foley",
+   "what": "the try crumples and drops on the pile (soft paper)",
+   "x": 820
+  },
+  {
+   "id": "s05.tight.rasp.04",
+   "t": 6.5,
+   "frame": 156,
+   "kind": "foley",
+   "what": "dry brush rasp: the imagined painter tries the curve (try 4, 4 drawings)",
+   "x": 690,
+   "anchor": "S5_3 hours"
+  },
+  {
+   "id": "s05.tight.crumple.04",
+   "t": 6.833,
+   "frame": 164,
+   "kind": "foley",
+   "what": "the try crumples and drops on the pile (soft paper)",
+   "x": 820
+  },
+  {
+   "id": "s05.tight.rasp.05",
+   "t": 7,
+   "frame": 168,
+   "kind": "foley",
+   "what": "dry brush rasp: the imagined painter tries the curve (try 5, 4 drawings)",
+   "x": 690,
+   "anchor": "S5_3 perfect"
+  },
+  {
+   "id": "s05.tight.poof",
+   "t": 7.75,
+   "frame": 186,
+   "kind": "foley",
+   "what": "the painter vanishes (a breath of air, very small)",
+   "x": 400,
+   "anchor": "S5_4 Two"
+  },
+  {
+   "id": "s05.cut.MAGNIFY",
+   "t": 8.333,
+   "frame": 200,
+   "kind": "cut",
+   "what": "Sam inspects the same wobble through a magnifying glass (the lens shows the same painting at 2.2x); one tiny squeak"
+  },
+  {
+   "id": "s05.mag.squeak",
+   "t": 9.583,
+   "frame": 230,
+   "kind": "foley",
+   "what": "one tiny glass squeak: the glass stops on the wobble",
+   "x": 420,
+   "anchor": "S5_4 glitch"
+  },
+  {
+   "id": "s05.cut.GRID",
+   "t": 10.417,
+   "frame": 250,
+   "kind": "cut",
+   "what": "the frame shrinks into a 5 x 6 grid of thirty; the source card top left; the other 29 settle like playing cards"
+  },
+  {
+   "id": "s05.grid.shrink",
+   "t": 10.583,
+   "frame": 254,
+   "kind": "sync",
+   "what": "the frame shrinks into the grid (14 drawings)",
+   "x": 540
+  },
+  {
+   "id": "s05.grid.src",
+   "t": 11.917,
+   "frame": 286,
+   "kind": "text",
+   "what": "source card in: Lucas Bellaiche et al. (2023) / Study 1",
+   "x": 330,
+   "anchor": "S5_5 Lucas"
+  },
+  {
+   "id": "s05.grid.deal.01",
+   "t": 12.417,
+   "frame": 298,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 1 of 29)",
+   "x": 212
+  },
+  {
+   "id": "s05.grid.deal.02",
+   "t": 12.5,
+   "frame": 300,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 2 of 29)",
+   "x": 376
+  },
+  {
+   "id": "s05.grid.deal.03",
+   "t": 12.583,
+   "frame": 302,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 3 of 29)",
+   "x": 540
+  },
+  {
+   "id": "s05.grid.deal.04",
+   "t": 12.667,
+   "frame": 304,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 4 of 29)",
+   "x": 704
+  },
+  {
+   "id": "s05.grid.deal.05",
+   "t": 12.75,
+   "frame": 306,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 5 of 29)",
+   "x": 868
+  },
+  {
+   "id": "s05.grid.deal.06",
+   "t": 12.833,
+   "frame": 308,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 6 of 29)",
+   "x": 212
+  },
+  {
+   "id": "s05.grid.deal.07",
+   "t": 12.917,
+   "frame": 310,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 7 of 29)",
+   "x": 376
+  },
+  {
+   "id": "s05.grid.deal.08",
+   "t": 13,
+   "frame": 312,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 8 of 29)",
+   "x": 540
+  },
+  {
+   "id": "s05.grid.deal.09",
+   "t": 13.083,
+   "frame": 314,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 9 of 29)",
+   "x": 704
+  },
+  {
+   "id": "s05.grid.deal.10",
+   "t": 13.167,
+   "frame": 316,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 10 of 29)",
+   "x": 868
+  },
+  {
+   "id": "s05.grid.deal.11",
+   "t": 13.25,
+   "frame": 318,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 11 of 29)",
+   "x": 212
+  },
+  {
+   "id": "s05.grid.deal.12",
+   "t": 13.333,
+   "frame": 320,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 12 of 29)",
+   "x": 376
+  },
+  {
+   "id": "s05.grid.deal.13",
+   "t": 13.417,
+   "frame": 322,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 13 of 29)",
+   "x": 704
+  },
+  {
+   "id": "s05.grid.deal.14",
+   "t": 13.5,
+   "frame": 324,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 14 of 29)",
+   "x": 868
+  },
+  {
+   "id": "s05.grid.deal.15",
+   "t": 13.583,
+   "frame": 326,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 15 of 29)",
+   "x": 212
+  },
+  {
+   "id": "s05.grid.deal.16",
+   "t": 13.583,
+   "frame": 326,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 16 of 29)",
+   "x": 376
+  },
+  {
+   "id": "s05.grid.deal.17",
+   "t": 13.667,
+   "frame": 328,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 17 of 29)",
+   "x": 540
+  },
+  {
+   "id": "s05.grid.deal.18",
+   "t": 13.75,
+   "frame": 330,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 18 of 29)",
+   "x": 704
+  },
+  {
+   "id": "s05.grid.deal.19",
+   "t": 13.833,
+   "frame": 332,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 19 of 29)",
+   "x": 868
+  },
+  {
+   "id": "s05.grid.deal.20",
+   "t": 13.917,
+   "frame": 334,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 20 of 29)",
+   "x": 212
+  },
+  {
+   "id": "s05.grid.deal.21",
+   "t": 14,
+   "frame": 336,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 21 of 29)",
+   "x": 376
+  },
+  {
+   "id": "s05.grid.deal.22",
+   "t": 14.083,
+   "frame": 338,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 22 of 29)",
+   "x": 540
+  },
+  {
+   "id": "s05.grid.deal.23",
+   "t": 14.167,
+   "frame": 340,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 23 of 29)",
+   "x": 704
+  },
+  {
+   "id": "s05.grid.deal.24",
+   "t": 14.25,
+   "frame": 342,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 24 of 29)",
+   "x": 868
+  },
+  {
+   "id": "s05.grid.deal.25",
+   "t": 14.333,
+   "frame": 344,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 25 of 29)",
+   "x": 212
+  },
+  {
+   "id": "s05.grid.deal.26",
+   "t": 14.417,
+   "frame": 346,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 26 of 29)",
+   "x": 376
+  },
+  {
+   "id": "s05.grid.deal.27",
+   "t": 14.5,
+   "frame": 348,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 27 of 29)",
+   "x": 540
+  },
+  {
+   "id": "s05.grid.deal.28",
+   "t": 14.583,
+   "frame": 350,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 28 of 29)",
+   "x": 704
+  },
+  {
+   "id": "s05.grid.deal.29",
+   "t": 14.667,
+   "frame": 352,
+   "kind": "foley",
+   "what": "a frame settles like a playing card (card 29 of 29)",
+   "x": 868
+  },
+  {
+   "id": "s05.cut.VIEWERS",
+   "t": 15.417,
+   "frame": 370,
+   "kind": "cut",
+   "what": "two viewers, identical copies; the labels shuffle independently, then settle on HUMAN and AI (two offset clicks)"
+  },
+  {
+   "id": "s05.view.shuffle",
+   "t": 16,
+   "frame": 384,
+   "kind": "foley",
+   "what": "the labels start to shuffle (light flap ticks, two rhythms: left every 3 drawings, right every 4)",
+   "x": 540,
+   "anchor": "S5_6 labels"
+  },
+  {
+   "id": "s05.view.click.L",
+   "t": 17.667,
+   "frame": 424,
+   "kind": "foley",
+   "what": "click 1: the left label settles on HUMAN",
+   "x": 296,
+   "anchor": "S5_6 human"
+  },
+  {
+   "id": "s05.view.click.R",
+   "t": 19,
+   "frame": 456,
+   "kind": "foley",
+   "what": "click 2: the right label settles on AI (offset)",
+   "x": 784,
+   "anchor": "S5_6 AI"
+  },
+  {
+   "id": "s05.view.same",
+   "t": 19.75,
+   "frame": 474,
+   "kind": "sync",
+   "what": "a dashed line joins the two copies",
+   "x": 540,
+   "anchor": "S5_6 Same"
+  },
+  {
+   "id": "s05.cut.RESULTS",
+   "t": 20.75,
+   "frame": 498,
+   "kind": "cut",
+   "what": "the grid with its random labels; BEAUTY, DEPTH, VALUE unfold beneath HUMAN, one per beat"
+  },
+  {
+   "id": "s05.res.labels",
+   "t": 21.917,
+   "frame": 526,
+   "kind": "text",
+   "what": "HUMAN and AI plaques under the grid",
+   "x": 540
+  },
+  {
+   "id": "s05.res.fold.1",
+   "t": 24.417,
+   "frame": 586,
+   "kind": "foley",
+   "what": "light paper fold: BEAUTY unfolds under HUMAN",
+   "x": 300,
+   "anchor": "S5_7 beauty"
+  },
+  {
+   "id": "s05.res.fold.2",
+   "t": 25.167,
+   "frame": 604,
+   "kind": "foley",
+   "what": "light paper fold: DEPTH",
+   "x": 300,
+   "anchor": "S5_7 depth"
+  },
+  {
+   "id": "s05.res.fold.3",
+   "t": 26,
+   "frame": 624,
+   "kind": "foley",
+   "what": "light paper fold: VALUE",
+   "x": 300,
+   "anchor": "S5_7 value"
+  },
+  {
+   "id": "s05.cut.FLIP",
+   "t": 26.833,
+   "frame": 644,
+   "kind": "cut",
+   "what": "the labels fold away; all thirty tilt forward as he asks, then turn over together on \"All thirty\": every back reads AI (the clack)"
+  },
+  {
+   "id": "s05.flip.tilt",
+   "t": 27.333,
+   "frame": 656,
+   "kind": "sync",
+   "what": "all thirty tilt forward through the question",
+   "x": 540
+  },
+  {
+   "id": "s05.flip.clack",
+   "t": 29.917,
+   "frame": 718,
+   "kind": "foley",
+   "what": "ONE WOODEN CLACK: all thirty land face down together (half a second after the question, on \"All\")",
+   "x": 540,
+   "anchor": "S5_9 All"
+  },
+  {
+   "id": "s05.bias.swing",
+   "t": 31.167,
+   "frame": 748,
+   "kind": "foley",
+   "what": "one frame turns back face up and swings forward (a soft whoosh)",
+   "x": 540,
+   "anchor": "S5_10 The"
+  },
+  {
+   "id": "s05.cut.SWING",
+   "t": 31.167,
+   "frame": 748,
+   "kind": "cut",
+   "what": "one frame turns face up and swings forward, back to the gallery"
+  },
+  {
+   "id": "s05.bias.room",
+   "t": 32.167,
+   "frame": 772,
+   "kind": "music",
+   "what": "room tone returns (the gallery)",
+   "x": 540
+  },
+  {
+   "id": "s05.cut.BIAS",
+   "t": 32.167,
+   "frame": 772,
+   "kind": "cut",
+   "what": "the gallery: Sam's glass on the wobble; ANTI-AI BIAS above it; the source card clears"
+  },
+  {
+   "id": "s05.bias.label",
+   "t": 32.5,
+   "frame": 780,
+   "kind": "text",
+   "what": "ANTI-AI BIAS drops in above the magnifying glass",
+   "x": 500,
+   "anchor": "S5_10 anti"
+  },
+  {
+   "id": "s05.bias.srcOut",
+   "t": 34.167,
+   "frame": 820,
+   "kind": "text",
+   "what": "the source card clears",
+   "x": 330
+  },
+  {
+   "id": "s05.cut.MATCH",
+   "t": 34.5,
+   "frame": 828,
+   "kind": "cut",
+   "what": "the opening composition again: Sam's eyes drift from the line to the plaque; the guard unhooks the rope, then (no narration) drags the post over and ropes off just the plaque; hold; cut"
+  },
+  {
+   "id": "s05.match.drift",
+   "t": 35.583,
+   "frame": 854,
+   "kind": "sync",
+   "what": "Sam's eyes drift from the line to the plaque",
+   "x": 812,
+   "anchor": "S5_11 changed"
+  },
+  {
+   "id": "s05.match.step.01",
+   "t": 35.833,
+   "frame": 860,
+   "kind": "foley",
+   "what": "the guard's small step (walking to post B)",
+   "x": 330
+  },
+  {
+   "id": "s05.match.step.02",
+   "t": 36.167,
+   "frame": 868,
+   "kind": "foley",
+   "what": "the guard's small step (walking to post B)",
+   "x": 392
+  },
+  {
+   "id": "s05.match.duck",
+   "t": 36.42,
+   "frame": 874,
+   "kind": "music",
+   "what": "duck the music under the question",
+   "x": 540,
+   "anchor": "S5_12 So"
+  },
+  {
+   "id": "s05.match.step.03",
+   "t": 36.5,
+   "frame": 876,
+   "kind": "foley",
+   "what": "the guard's small step (walking to post B)",
+   "x": 455
+  },
+  {
+   "id": "s05.match.step.04",
+   "t": 36.833,
+   "frame": 884,
+   "kind": "foley",
+   "what": "the guard's small step (walking to post B)",
+   "x": 517
+  },
+  {
+   "id": "s05.match.unhook",
+   "t": 37.5,
+   "frame": 900,
+   "kind": "foley",
+   "what": "the rope's clasp unhooked from post B, quietly",
+   "x": 610,
+   "anchor": "S5_12 exactly"
+  },
+  {
+   "id": "s05.tail.drag",
+   "t": 39.083,
+   "frame": 938,
+   "kind": "foley",
+   "what": "the post's brass foot scrapes as he drags it (no narration from here)",
+   "x": 460
+  },
+  {
+   "id": "s05.tail.plant",
+   "t": 40.25,
+   "frame": 966,
+   "kind": "foley",
+   "what": "the post set down upright (a soft brass bump)",
+   "x": 306
+  },
+  {
+   "id": "s05.tail.clasp",
+   "t": 40.667,
+   "frame": 976,
+   "kind": "foley",
+   "what": "CLASP CLICK: the rope hooked round just the plaque",
+   "x": 306
+  },
+  {
+   "id": "s05.tail.heel",
+   "t": 41.333,
+   "frame": 992,
+   "kind": "foley",
+   "what": "one small proud heel click",
+   "x": 372
+  },
+  {
+   "id": "s05.end",
+   "t": 42,
+   "frame": 1008,
+   "kind": "cut",
+   "what": "hard cut, no end card (last word + 3.0 s)",
+   "x": 540
+  }
+ ],
+ "lastWord": 39,
+ "tail": 3
+}

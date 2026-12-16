@@ -1,0 +1,53 @@
+{
+  "short": "short05",
+  "note": "Burned-in captions plan, in the shape of Short 04's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. Segments hang on words ('from'/'to': LINE.word[#nth][.end][+/-s]); tools/retime.js resolves them into t0/t1 every time it runs, so the plan follows the narration when Sound's words.json lands. Lato; never #F8CC00, glow blue or lavender.",
+  "bands": {
+    "lower": 1440
+  },
+  "default": "lower",
+  "display": {},
+  "break_after": [],
+  "join_after": [],
+  "segments": [
+    {
+      "from": "S5_4.later-0.05",
+      "to": "S5_4.glitch.end+0.4",
+      "band": "lower",
+      "x": 610,
+      "max_w": 680,
+      "why": "shot MAGNIFY (camera k 1.5): the guard's head sits at the left edge (screen x 40-130, y 1330-1400); centred on x 610 with max_w 680 the chunks (x 270-950) stay right of him and under Sam's glass hand",
+      "t0": 8.34,
+      "t1": 10.4
+    },
+    {
+      "from": "S5_10.The-0.15",
+      "to": "S5_10.it.end+0.05",
+      "band": "lower",
+      "x": 610,
+      "max_w": 680,
+      "why": "shot SWING then BIAS (k 1.5): as MAGNIFY, clear of the guard's head at the left edge",
+      "t0": 31.14,
+      "t1": 32.4
+    },
+    {
+      "from": "S5_10.anti-AI-0.05",
+      "to": "S5_10.bias.end+0.3",
+      "band": "hidden",
+      "why": "shot BIAS: the board ANTI-AI BIAS (y about 500-600) drops in on 'anti' and shows the words",
+      "t0": 32.48,
+      "t1": 34.33
+    }
+  ],
+  "placement_by_shot": {
+    "GALLERY": "lower 1440: over Sam's shins (x 700-900) and the guard's feet (his face y 1150-1230 and Sam's 790-900 stay clear); the plaque (1116-1188) and the RATE THIS board (380-470) stay clear",
+    "TIGHT": "lower 1440: over the imagined painter's legs and the crumpled pile; his face (about 1110-1180) and the pad (1110-1330) stay clear",
+    "MAGNIFY": "lower 1440 at x 610, max_w 680: over Sam's hip; the guard's head at the left edge stays clear",
+    "GRID": "lower 1440: under the grid (last row's frames end at 1300); the source card (272-338) stays clear",
+    "VIEWERS": "lower 1440: over the viewers' shins; their faces (850-960), the copies (980-1210) and the labels (1230-1290) stay clear",
+    "RESULTS": "lower 1440: under VALUE (ends 1372); the grid, HUMAN / AI and the words stay clear",
+    "FLIP": "lower 1440: under the grid",
+    "SWING": "lower 1440 at x 610",
+    "BIAS": "lower 1440 at x 610 for 'The researchers called it'; hidden while ANTI-AI BIAS shows the words",
+    "MATCH": "lower 1440: as GALLERY; the tail (after the last word) has no captions"
+  }
+}

@@ -1,0 +1,477 @@
+{
+ "file": "short05/audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 42.0,
+ "target_s": 42,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's)",
+ "head_s": 0.25,
+ "tail_s": 3.0,
+ "gap_s": 0.4,
+ "row_gap_s": 0.55,
+ "sentence_gap_range_s": [
+  0.3,
+  0.45
+ ],
+ "beat_s": {},
+ "holds": {
+  "S5_8": {
+   "gap_s": 0.5,
+   "why": "page 3: \"All thirty\" gets half a second of space before it (the frames tilt, then turn over on it)",
+   "max_s": null
+  }
+ },
+ "level": {
+  "how": "each line 70 % of the way to the median loud level of short05's own picks (its own batch, so Shorts 01-03 never change); one peak gain, the peak at -3 dBFS; the mix sets the level",
+  "peak_dbfs": -3.0
+ },
+ "pace": {
+  "words": 87,
+  "speech_s": 38.75,
+  "wpm_first_to_last_word": 134.7,
+  "wpm_explanatory_rows_median": 169.5,
+  "target_wpm": [
+   150,
+   155
+  ],
+  "how": "words / (first word start to last word end), per script row and over the Short"
+ },
+ "rows": [
+  {
+   "row": "00:00.0-02.5",
+   "pdf": "00:00.0-02.5",
+   "speech_t0": 0.25,
+   "speech_t1": 2.31,
+   "words": 6,
+   "wpm": 174.8,
+   "explanatory": false,
+   "lines": [
+    "S5_1"
+   ]
+  },
+  {
+   "row": "00:02.5-04.5",
+   "pdf": "00:02.5-04.5",
+   "speech_t0": 2.86,
+   "speech_t1": 3.85,
+   "words": 4,
+   "wpm": 242.4,
+   "explanatory": false,
+   "lines": [
+    "S5_2"
+   ]
+  },
+  {
+   "row": "00:04.5-08.5",
+   "pdf": "00:04.5-08.5",
+   "speech_t0": 4.4,
+   "speech_t1": 7.22,
+   "words": 9,
+   "wpm": 191.5,
+   "explanatory": true,
+   "lines": [
+    "S5_3"
+   ]
+  },
+  {
+   "row": "00:08.5-11.5",
+   "pdf": "00:08.5-11.5",
+   "speech_t0": 7.77,
+   "speech_t1": 10.0,
+   "words": 6,
+   "wpm": 161.4,
+   "explanatory": false,
+   "lines": [
+    "S5_4"
+   ]
+  },
+  {
+   "row": "00:11.5-16.5",
+   "pdf": "00:11.5-16.5",
+   "speech_t0": 10.55,
+   "speech_t1": 14.98,
+   "words": 12,
+   "wpm": 162.5,
+   "explanatory": true,
+   "lines": [
+    "S5_5"
+   ]
+  },
+  {
+   "row": "00:16.5-22.5",
+   "pdf": "00:16.5-22.5",
+   "speech_t0": 15.53,
+   "speech_t1": 20.29,
+   "words": 14,
+   "wpm": 176.5,
+   "explanatory": true,
+   "lines": [
+    "S5_6"
+   ]
+  },
+  {
+   "row": "00:22.5-27.5",
+   "pdf": "00:22.5-27.5",
+   "speech_t0": 20.84,
+   "speech_t1": 26.4,
+   "words": 12,
+   "wpm": 129.5,
+   "explanatory": true,
+   "lines": [
+    "S5_7"
+   ]
+  },
+  {
+   "row": "00:27.5-31.5",
+   "pdf": "00:27.5-31.5",
+   "speech_t0": 26.95,
+   "speech_t1": 30.74,
+   "words": 8,
+   "wpm": 126.6,
+   "explanatory": false,
+   "lines": [
+    "S5_8",
+    "S5_9"
+   ]
+  },
+  {
+   "row": "00:31.5-34.5",
+   "pdf": "00:31.5-34.5",
+   "speech_t0": 31.29,
+   "speech_t1": 34.03,
+   "words": 6,
+   "wpm": 131.4,
+   "explanatory": false,
+   "lines": [
+    "S5_10"
+   ]
+  },
+  {
+   "row": "00:34.5-39.0",
+   "pdf": "00:34.5-39.0",
+   "speech_t0": 34.58,
+   "speech_t1": 39.0,
+   "words": 10,
+   "wpm": 135.7,
+   "explanatory": false,
+   "lines": [
+    "S5_11",
+    "S5_12"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "S5_1",
+   "row": "00:00.0-02.5",
+   "kind": "direct",
+   "text": "Rate this painting out of ten.",
+   "style": "calm, a plain invitation to one person, low and even",
+   "t0": 0.18,
+   "t1": 2.348,
+   "speech_t0": 0.25,
+   "speech_t1": 2.31,
+   "gap_before_s": 0.25,
+   "take": "audio/vo/takes/S5_1_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S5_1_t1.wav",
+    "audio/vo/takes/S5_1_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.59
+  },
+  {
+   "id": "S5_2",
+   "row": "00:02.5-04.5",
+   "kind": "question",
+   "text": "Still the same number?",
+   "style": "gentle, a quiet question to one person, low and even",
+   "t0": 2.5,
+   "t1": 3.94,
+   "speech_t0": 2.86,
+   "speech_t1": 3.85,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_2_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S5_2_t1.wav",
+    "audio/vo/takes/S5_2_t3.wav"
+   ],
+   "why": "timbre 4.7 dB off",
+   "gain_db": -3.49,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S5_3",
+   "row": "00:04.5-08.5",
+   "kind": "explain",
+   "text": "Sam thought that crooked line took hours to perfect.",
+   "style": "clear, matter-of-fact",
+   "t0": 4.39,
+   "t1": 7.32,
+   "speech_t0": 4.4,
+   "speech_t1": 7.22,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_3_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S5_3_t1.wav",
+    "audio/vo/takes/S5_3_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.99,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S5_4",
+   "row": "00:08.5-11.5",
+   "kind": "dry",
+   "text": "Two letters later, it's a glitch.",
+   "style": "dry, plain, an ordinary delivery, no lift at the end",
+   "t0": 7.67,
+   "t1": 10.028,
+   "speech_t0": 7.77,
+   "speech_t1": 10.0,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_4_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S5_4_t2.wav",
+    "audio/vo/takes/S5_4_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.34,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 1.34,
+     "was_s": 0.41,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S5_5",
+   "row": "00:11.5-16.5",
+   "kind": "explain",
+   "text": "In twenty twenty-three, Lucas Bellaiche and his team showed people thirty paintings.",
+   "style": "clear, matter-of-fact; Bellaiche is said bel-ESH",
+   "t0": 10.54,
+   "t1": 15.01,
+   "speech_t0": 10.55,
+   "speech_t1": 14.98,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_5_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S5_5_t2.wav",
+    "audio/vo/takes/S5_5_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -5.04,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S5_6",
+   "row": "00:16.5-22.5",
+   "kind": "explain",
+   "text": "They picked the labels at random. You see “human.” I see “AI.” Same painting.",
+   "style": "clear, matter-of-fact; AI is said as two letters, A I",
+   "t0": 15.5,
+   "t1": 20.309,
+   "speech_t0": 15.53,
+   "speech_t1": 20.29,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_6_t6.wav",
+   "alternates": [
+    "audio/vo/takes/S5_6_t1.wav",
+    "audio/vo/takes/S5_6_t2.wav",
+    "audio/vo/takes/S5_6_t3.wav",
+    "audio/vo/takes/S5_6_t4.wav",
+    "audio/vo/takes/S5_6_t5.wav"
+   ],
+   "why": "pitch high 107.5 Hz; pace fast 4.0 w/s",
+   "gain_db": -4.18,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 1.35,
+     "was_s": 0.77,
+     "now_s": 0.25
+    },
+    {
+     "at": 3.1,
+     "was_s": 0.4,
+     "now_s": 0.25
+    },
+    {
+     "at": 4.33,
+     "was_s": 0.88,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "You",
+     "read_s": 0.8,
+     "now_s": 0.45,
+     "beat": false
+    },
+    {
+     "before": "I",
+     "read_s": 0.56,
+     "now_s": 0.45,
+     "beat": false
+    },
+    {
+     "before": "Same",
+     "read_s": 0.94,
+     "now_s": 0.45,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S5_7",
+   "row": "00:22.5-27.5",
+   "kind": "explain",
+   "text": "On average, paintings labelled “human” scored higher for beauty, depth, and value.",
+   "style": "clear, matter-of-fact, listing them evenly",
+   "t0": 20.84,
+   "t1": 26.53,
+   "speech_t0": 20.84,
+   "speech_t1": 26.4,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_7_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S5_7_t2.wav",
+    "audio/vo/takes/S5_7_t3.wav"
+   ],
+   "why": "pace slow 2.58 w/s",
+   "gain_db": -4.83,
+   "gap_why": "between rows",
+   "tightened": [
+    {
+     "at": 4.07,
+     "was_s": 0.49,
+     "now_s": 0.25
+    },
+    {
+     "at": 5.0,
+     "was_s": 0.36,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S5_8",
+   "row": "00:27.5-31.5",
+   "kind": "question",
+   "text": "How many did AI actually make?",
+   "style": "gentle, a quiet question to one person, low and even; AI is said as two letters, A I",
+   "t0": 26.85,
+   "t1": 29.59,
+   "speech_t0": 26.95,
+   "speech_t1": 29.45,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_8_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S5_8_t1.wav",
+    "audio/vo/takes/S5_8_t3.wav"
+   ],
+   "why": "timbre 5.16 dB off",
+   "gain_db": -0.2,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S5_9",
+   "row": "00:27.5-31.5",
+   "kind": "dry",
+   "text": "All thirty.",
+   "style": "dry, plain, an ordinary delivery, no lift at the end",
+   "t0": 29.89,
+   "t1": 31.039,
+   "speech_t0": 29.95,
+   "speech_t1": 30.74,
+   "gap_before_s": 0.5,
+   "take": "audio/vo/takes/S5_9_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S5_9_t2.wav",
+    "audio/vo/takes/S5_9_t3.wav"
+   ],
+   "why": "timbre 7.11 dB off",
+   "gain_db": -1.95,
+   "gap_why": "page 3: \"All thirty\" gets half a second of space before it (the frames tilt, then turn over on it)"
+  },
+  {
+   "id": "S5_10",
+   "row": "00:31.5-34.5",
+   "kind": "term",
+   "text": "The researchers called it anti-AI bias.",
+   "style": "clear, matter-of-fact, naming it, low and even; AI is said as two letters, A I",
+   "t0": 31.27,
+   "t1": 34.05,
+   "speech_t0": 31.29,
+   "speech_t1": 34.03,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_10_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S5_10_t1.wav",
+    "audio/vo/takes/S5_10_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.96,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S5_11",
+   "row": "00:34.5-39.0",
+   "kind": "dry",
+   "text": "The painting hasn't changed.",
+   "style": "calm, plain, an ordinary delivery",
+   "t0": 34.52,
+   "t1": 36.129,
+   "speech_t0": 34.58,
+   "speech_t1": 36.02,
+   "gap_before_s": 0.55,
+   "take": "audio/vo/takes/S5_11_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S5_11_t2.wav",
+    "audio/vo/takes/S5_11_t3.wav"
+   ],
+   "why": "timbre 4.43 dB off",
+   "gain_db": -5.08,
+   "gap_why": "between rows"
+  },
+  {
+   "id": "S5_12",
+   "row": "00:34.5-39.0",
+   "kind": "question",
+   "text": "So what exactly were you admiring?",
+   "style": "gentle, a quiet question to one person, low and even",
+   "t0": 36.39,
+   "t1": 39.03,
+   "speech_t0": 36.42,
+   "speech_t1": 39.0,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S5_12_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S5_12_t2.wav",
+    "audio/vo/takes/S5_12_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.41,
+   "tightened": [
+    {
+     "at": 0.43,
+     "was_s": 0.4,
+     "now_s": 0.25
+    }
+   ]
+  }
+ ],
+ "md5_f32": "e93b7e7a5ed7ffa2ecbd4df748f4c737",
+ "whisper": {
+  "word_errors": 0,
+  "words": 89,
+  "ops": [],
+  "text": "Rate this painting out of 10. Still the same number? Sam thought that crooked line took hours to perfect. Two letters later, it's a glitch. In 2023, Lucas Bilesh and his team showed people 30 paintings. They picked the labels at random. You see human, I see AI. Same painting. On average, paintings labeled human scored higher for beauty, depth, and value. How many did AI actually make? All 30. The researchers called it anti-AI bias. The painting hasn't changed. So what exactly were you admiring?"
+ }
+}

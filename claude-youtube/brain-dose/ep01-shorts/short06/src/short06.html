@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short 06: Why You Suddenly Feel Behind in Life</title>
+<!--
+  Brain Dose Short 06, "Why You Suddenly Feel Behind in Life" (9:16). Owner: the Short 06 director.
+  Contract: canvas #c 1080x1920; window.draw('short06', t), t = seconds on the Short's clock (0 = first frame = 0.000 s of
+  short06 vo.wav); window.CUES (design/cues.json); window.READY; window.BOARD (the key drawings). 24 fps, drawings on 2s
+  (floor(t*12)), 1s only inside the declared windows. Deterministic: no Math.random, no clock.
+  Timing: every beat hangs on a word of the page's line ids (S6_1 .. S6_11, one per paragraph of the locked narration)
+  through S06.W; src/s06_timing.js is the word table (tools/retime.js aligns Sound's words.json to the script). Nothing
+  narrated is hard-coded in seconds.
+  Kits (read-only): POPW / POPP / BDR / kit/shorts_people.js, and Short 06's own: kit/world.js (POPW.short06: the frames,
+  plaques, clock, sketchbook, pencil, marks, stair, campus paper, flip calendars) and kit/people.js (POPP.short06: the
+  three artists, the two readers, Sam's sketchbook poses). The page stages: sets, marks, cameras, acting, timing, type.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="../../kit/shorts_people.js"></script>
+<script src="../kit/people.js"></script>
+<script src="../kit/world.js"></script>
+<script src="s06_timing.js"></script>
+<script src="s06_common.js"></script>
+<script>
+'use strict';
+const { q12, c12, clamp, lerp, smooth, easeOut, easeIn, D12, W } = S06;
+POPW.setPalette('editorial');
+const K = POPW.short06, P6 = POPP.short06, C = K.C, LW = 2.75, TAU = Math.PI * 2;
+
+// ===================================================================================== the timeline (every beat on a word)
+const Wd = (l, w, n) => W(l, w, n).t0, We = (l, w, n) => W(l, w, n).t1;
+const T = {};
+function buildT() {
+  // ---- GALLERY: Sam grins at the painting, opens the sketchbook; FEELING BEHIND? flashes; the gaze goes down
+  T.flash = 2 / 12;                                                     // the hook flashes in on frame 4
+  T.open = q12(Math.max(3 / 12, Wd('S6_1', 'made')));                   // the cover lifts (3 drawings)
+  T.pclick = q12(Math.max(T.open + 4 / 12, Wd('S6_1', 'want')));        // the mechanical pencil clicks
+  T.gaze = q12(Math.max(T.flash + 9 / 12, Wd('S6_1', 'to')));           // ~1.0 s: his eyes go down; the camera follows to the plaque
+  T.flashOut = T.gaze;
+  // ---- PLAQUE: fills the frame; the heavy chime
+  T.plaque = q12(Math.max(T.gaze + 8 / 12, Wd('S6_2', 'Then') - 0.05));
+  // ---- CLOCK: back on Sam; the giant clock drops behind him and lands on "nineteen"; the smile fades
+  T.clock = q12(Math.max(T.plaque + 12 / 12, Wd('S6_2', 'was')));
+  T.land = q12(Math.max(T.clock + 3 / 12, Wd('S6_2', 'nineteen')));
+  T.fade = T.land + 2 / 12; T.flat = T.land + 6 / 12;
+  // ---- MATHS: the sketchbook insert; he turns it sideways and subtracts nineteen from a scribbled number
+  T.maths = q12(Math.max(T.flat + 2 / 12, Wd('S6_3', 'Now') - 0.15));
+  T.turn = T.maths + 2 / 12;                                            // turns sideways over 3 drawings
+  T.write = q12(Math.max(T.turn + 4 / 12, Wd('S6_3', 'doing')));       // the scrawl, then "- 19"
+  T.writeEnd = q12(Math.max(T.write + 16 / 12, We('S6_3', 'maths') + 0.35));
+  T.climb = T.writeEnd + 2 / 12;                                        // the pencil line climbs like a stair
+  // ---- STAIR: Sam one step beneath the framed artist; UPWARD SOCIAL COMPARISON
+  T.stair = q12(Math.max(T.climb + 8 / 12, Wd('S6_4', 'upward') - 0.1));
+  T.term = q12(Math.max(T.stair + 2 / 12, Wd('S6_4', 'upward')));      // the term drops in; one clock tick
+  // ---- PAPER: the sketchbook folds into a campus paper; two readers; YEAR 1 / YEAR 4; the source card
+  T.paper = q12(Math.max(T.term + 14 / 12, Wd('S6_5', 'In') - 0.1));
+  T.reveal = T.paper + 7 / 12;                                          // pull back off the paper to the two readers
+  T.src = T.reveal + 4 / 12;                                            // the source card wipes on (PDF 10.5 s)
+  T.years = q12(Math.max(T.reveal + 8 / 12, Wd('S6_5', 'Penelope')));  // YEAR 1, YEAR 4
+  T.turnA = q12(Wd('S6_5', 'story'));                                   // two soft page turns
+  T.turnB = q12(Math.max(T.turnA + 6 / 12, Wd('S6_5', 'student')));
+  // ---- GRAPH: INSPIRATION IN WRITTEN RESPONSES; YEAR 1 / 82%, then YEAR 4 / 6%
+  T.graph = q12(Math.max(T.turnB + 6 / 12, Wd('S6_6', 'Among') - 0.1));
+  T.head = T.graph + 4 / 12;
+  T.p82 = q12(Math.max(T.head + 4 / 12, Wd('S6_6', 'eighty')));
+  T.p6 = q12(Math.max(T.p82 + 12 / 12, Wd('S6_7', 'Six')));
+  // ---- CALENDARS: under each reader a four-year calendar; one nearly all blank, the other on its last page
+  T.cal = q12(Math.max(T.p6 + 8 / 12, Wd('S6_8', 'One') - 0.1));
+  const f0 = q12(Math.max(T.cal + 5 / 12, Wd('S6_8', 'First')));
+  T.flips = [0, 3, 7, 12, 19].map(d => f0 + d / 12);                    // the YEAR 4 pages turn, slower each time
+  T.last = T.flips[T.flips.length - 1] + 5 / 12;
+  // ---- SKETCH: the last page becomes Sam's sketchbook; the pencil rests; "by now" lands; the ticking stops
+  T.push = q12(Math.max(T.last + 2 / 12, We('S6_8', 'graduation') + 0.05));
+  T.sketch = T.push + 4 / 12;
+  T.rest = T.sketch + 10 / 12;
+  T.stop = q12(Math.max(T.rest, Wd('S6_9', 'now')));                    // the ticking stops
+  // ---- PULLBACK: one continuous move from here to the cut
+  T.pull = q12(Math.max(T.stop + 6 / 12, Wd('S6_10', 'And') - 0.2));
+  T.lean19 = q12(Math.max(T.pull + 4 / 12, Wd('S6_10', 'nineteen')));  // she leans out of her frame
+  T.find19 = q12(Math.max(T.lean19 + 6 / 12, We('S6_10', 'nineteen') + 0.05)); // her eyes find the next plaque: the pencil click
+  T.age14 = q12(Wd('S6_11', 'When'));
+  T.age9 = q12(Wd('S6_11', 'birthday'));
+  T.recede = q12(We('S6_11', 'deadline') + 0.1);
+  T.chime = q12(We('S6_11', 'deadline') + 1.25);                        // one distant chime
+  T.end = c12(We('S6_11', 'deadline') + 3.0);                           // the 3 s tail, then the cut
+  T.frames = Math.round(T.end * 24);
+}
+buildT();
+
+const SHOTS = [
+  { id: 'GALLERY', t0: 0, what: 'cold open: Sam grins at the painting (the 19-year-old artist at her easel) and opens his sketchbook; FEELING BEHIND? flashes; at ~1.0 s his eyes go down and the camera follows to the plaque' },
+  { id: 'PLAQUE', t0: T.plaque, what: 'the plaque fills the frame: PAINTED AT / AGE 19 (Marcellus)' },
+  { id: 'CLOCK', t0: T.clock, what: 'Sam, medium: a giant clock drops in behind him and lands on "nineteen"; his smile fades' },
+  { id: 'MATHS', t0: T.maths, what: 'insert: the sketchbook turns sideways; a scribbled number minus 19 (no age given); the pencil line climbs like a stair' },
+  { id: 'STAIR', t0: T.stair, what: 'a line-art stair in the museum: Sam one step beneath the framed artist; UPWARD SOCIAL COMPARISON above him' },
+  { id: 'PAPER', t0: T.paper, what: 'the sketchbook folds into a campus paper; pull back: two readers hold the same profile; YEAR 1 / YEAR 4; source card' },
+  { id: 'GRAPH', t0: T.graph, what: 'INSPIRATION IN WRITTEN RESPONSES: YEAR 1 / 82%, then YEAR 4 / 6%, both kept; source card held' },
+  { id: 'CALENDARS', t0: T.cal, what: 'under each reader a four-year flip calendar: YEAR 1 nearly all blank pages; YEAR 4 turns to its last page, slower each turn' },
+  { id: 'SKETCH', t0: T.sketch, what: 'the last calendar page becomes Sam\'s sketchbook page; pull back to Sam, pencil resting on the empty page; the ticking stops' },
+  { id: 'PULLBACK', t0: T.pull, what: 'one continuous pullback: the 19-year-old leans out of her frame toward AGE 14, whose artist leans toward AGE 9; the gallery recedes, Sam\'s clock to a dot; cut' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ===================================================================================== helpers
+const dr = (t, c) => D12(t) - D12(c);
+const prog = (t, c, n) => { const k = dr(t, c); if (k < 0) return 0; if (k >= n) return 1; return (k + 1) / (n + 1); };
+const on = (t, c) => t >= c - 1e-6;
+const field = (g, col) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, 1080, 1920); g.restore(); };
+const pick = (t, list) => { let v = list[0][1]; for (const [a, x] of list) if (t >= a - 1e-6) v = x; return v; };
+// a monotone cubic through [t, v] keys (no overshoot): continuous velocity for the long pullback
+function pchip(keys, t) {
+  const n = keys.length; if (t <= keys[0][0]) return keys[0][1]; if (t >= keys[n - 1][0]) return keys[n - 1][1];
+  const h = [], d = [], m = [];
+  for (let i = 0; i < n - 1; i++) { h[i] = keys[i + 1][0] - keys[i][0]; d[i] = (keys[i + 1][1] - keys[i][1]) / h[i]; }
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (h[i - 1] + h[i]) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i]);
+  let i = 0; while (t > keys[i + 1][0]) i++;
+  const u = (t - keys[i][0]) / h[i], u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * keys[i][1] + (u3 - 2 * u2 + u) * h[i] * m[i] + (-2 * u3 + 3 * u2) * keys[i + 1][1] + (u3 - u2) * h[i] * m[i + 1];
+}
+// type: Lato for labels and captions
+function font(g, px, weight, track) { g.font = `${weight || 900} ${px}px Lato`; if ('letterSpacing' in g) g.letterSpacing = ((track || 0) * px) + 'px'; }
+function labelBox(g, lines, cx, y, size, o) {
+  o = o || {}; g.save(); font(g, size, 900, .05);
+  const ws = lines.map(s => g.measureText(s).width), w = Math.max(...ws) + size * 1.1, lh = size * 1.12, h = lines.length * lh + size * .55;
+  const sc = o.pop || 1; g.translate(cx, y + h / 2); g.scale(sc, sc); g.translate(-cx, -(y + h / 2));
+  g.fillStyle = o.fill || C.cream; g.fillRect(cx - w / 2, y, w, h);
+  g.strokeStyle = C.ink; g.lineWidth = 2.75; g.strokeRect(cx - w / 2, y, w, h);
+  g.fillStyle = C.ochre; g.fillRect(cx - w / 2 + 16, y + h - 10, w - 32, 5);
+  g.fillStyle = o.ink || C.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  lines.forEach((s, i) => g.fillText(s, cx + size * .025, y + size * .28 + lh * (i + .78)));
+  if ('letterSpacing' in g) g.letterSpacing = '0px'; g.restore();
+  return { x: cx - w / 2, y, w, h };
+}
+// a 2-drawing pop: 1.12 then 1
+const popK = (t, c) => { const k = dr(t, c); return k === 0 ? 1.12 : 1; };
+const blinkAt = (t, cues) => { for (const c of cues) { const k = dr(t, c); if (k === 0) return 1; } return 0; };
+
+// ===================================================================================== the museum wall
+const FOREST = C.forest, LINE = '#F6EEDC';
+function wall(g, k, o) {
+  o = o || {};
+  field(g, FOREST);
+  g.save(); g.strokeStyle = LINE; g.globalAlpha = .55; g.lineWidth = LW / k;
+  const y0 = o.dado || 1420;
+  g.beginPath(); g.moveTo(-4000, y0); g.lineTo(5000, y0); g.moveTo(-4000, y0 + 22); g.lineTo(5000, y0 + 22); g.stroke();
+  if (o.floor != null) { g.beginPath(); g.moveTo(-4000, o.floor); g.lineTo(5000, o.floor); g.stroke(); }
+  // marble veins in the panels
+  g.globalAlpha = .18;
+  for (const [x, y] of [[90, 420], [880, 520], [140, 1180], [960, 1250]]) { g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 40, y + 120, x - 30, y + 220, x + 20, y + 360); g.stroke(); }
+  g.restore();
+}
+// the painting: the 19-year-old artist at her easel (her own portrait); and the other two in theirs
+const ART = {
+  artist19: { tint: C.cream, block: C.terracotta, floor: C.ochreLight, easelX: .18, daub: C.forest },
+  artist14: { tint: '#E7DCC4', block: C.slate, floor: '#CFC3A6', easelX: .2, daub: C.terracotta },
+  artist9: { tint: '#F0E3C2', block: C.moss, floor: C.ochreLight, easelX: .2, daub: C.slate },
+};
+// an artist in her frame: frame centre (x, y), frame scale s; pose drawing d (s06_lean_out 0-3), facing; lw in call px
+function framedArtist(g, who, x, y, s, d, facing, lw, o) {
+  o = o || {};
+  const A = ART[who], fr = K.artFrame(g, x, y, s, { part: 'back', lw, tint: A.tint, paint: (g2, r) => K.studio(g2, r, Object.assign({ lw, wall: A.tint }, A, { easelX: facing > 0 ? .18 : .82 })) });
+  const sc = s * (who === 'artist9' ? 1.55 : who === 'artist14' ? 1.12 : 1.06);
+  const leanSide = facing > 0 ? .64 : .36;
+  const fx = fr.inner.x + fr.inner.w * (d >= 2 ? leanSide : .5 + (facing > 0 ? -.06 : .06)), fy = fr.sill + (who === 'artist9' ? 200 : 300) * sc;
+  g.save(); g.beginPath(); g.rect(fr.outer.x - 900 * s, fr.outer.y - 900 * s, fr.outer.w + 1800 * s, fr.sill - (fr.outer.y - 900 * s)); g.clip();
+  if (d < 2) { g.beginPath(); g.rect(fr.inner.x, fr.inner.y, fr.inner.w, fr.inner.h); g.clip(); }
+  const info = P6.figure(g, who, { pose: 's06_lean_out', drawing: d, x: fx, y: fy, scale: sc, facing, lw, blink: o.blink });
+  g.restore();
+  K.artFrame(g, x, y, s, { part: 'rail', lw });
+  return { frame: fr, info };
+}
+
+// a fist round a pencil's grip G; the forearm comes in from the right (Sam's skin, the rolled cream sleeve)
+const SKIN = '#c98b62';
+function handGrip(g, G, angDeg, H) {
+  const a = angDeg * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+  const w = [G[0] - dx * .26 * H, G[1] - dy * .26 * H], e = [w[0] - dx * 520 - 80, w[1] - dy * 520 + 260];
+  g.save(); g.lineCap = 'round';
+  g.strokeStyle = C.ink; g.lineWidth = .36 * H + 5.5; g.beginPath(); g.moveTo(w[0], w[1]); g.lineTo(e[0], e[1]); g.stroke();
+  g.strokeStyle = SKIN; g.lineWidth = .36 * H; g.stroke();
+  const m = [lerp(w[0], e[0], .45), lerp(w[1], e[1], .45)];
+  g.strokeStyle = C.ink; g.lineWidth = .52 * H + 5.5; g.beginPath(); g.moveTo(m[0], m[1]); g.lineTo(e[0] + (e[0] - m[0]), e[1] + (e[1] - m[1])); g.stroke();
+  g.strokeStyle = C.cream; g.lineWidth = .52 * H; g.stroke();
+  g.restore();
+  POPP.hand(g, w[0], w[1], 'grip', { size: H, angle: angDeg, skin: SKIN, lw: LW });
+}
+// Sam with the sketchbook: the far hand holds it at his chest (the kit's pairHeld), the pencil in his near hand
+function samBook(g, o) {
+  const d = o.drawing, book = P6.book('s06_sam_book', d) || { sideways: false };
+  const bs = (o.bookS || .36) * o.scale / 1.45;
+  const holdB = (g2, a) => {
+    if (!a || !a.pair) return;
+    const [px, py] = Array.isArray(a.pair) ? a.pair : [a.pair.x, a.pair.y];
+    const rot = book.sideways ? -Math.PI / 2 * o.facing : 0;
+    K.sketchbook(g2, px + (o.bookDX || 0) * o.facing * o.scale, py + (o.bookDY || 0) * o.scale, bs * 1.45, { open: o.open == null ? 1 : o.open, rot, lw: o.lw, page: o.page });
+  };
+  return POPP.figure(g, 'sam', { pose: 's06_sam_book', drawing: d, x: o.x, y: o.y, scale: o.scale, facing: o.facing, lw: o.lw, holdB, blink: o.blink });
+}
+
+// ===================================================================================== GALLERY (0 -> T.plaque)
+const G1 = { frame: [600, 640], fs: 1.0, plaque: [700, 1070], samX: 300, samY: 1960, samS: 1.42 };
+function shotGallery(t, g) {
+  // the camera: holds, then follows his gaze down to the plaque (6 drawings)
+  const u = smooth(prog(t, T.gaze, 6));
+  const k = lerp(1, 1.45, u), px = lerp(540, 590, u), py = lerp(960, 1060, u);
+  g.save(); g.translate(540, 960); g.scale(k, k); g.translate(-px, -py);
+  wall(g, k, { dado: 1520 });
+  // the spot on the painting
+  g.save(); g.globalAlpha = .07; g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(560, 120); g.lineTo(640, 120); g.lineTo(900, 1000); g.lineTo(300, 1000); g.closePath(); g.fill(); g.restore();
+  framedArtist(g, 'artist19', G1.frame[0], G1.frame[1], G1.fs, 0, -1, LW / k);
+  K.plaque(g, G1.plaque[0], G1.plaque[1], .62, { kicker: 'PAINTED AT', title: 'AGE 19', lw: LW / k });
+  // Sam, facing right, looking up at it
+  const d = on(t, T.gaze) ? 1 : 0;
+  const open = clamp(prog(t, T.open, 3), 0, 1);
+  samBook(g, { x: G1.samX, y: G1.samY, scale: G1.samS, facing: 1, drawing: d, lw: LW / k, open });
+  // the pencil click: two tick marks at the cap
+  if (dr(t, T.pclick) >= 0 && dr(t, T.pclick) < 2) {
+    g.save(); g.strokeStyle = LINE; g.lineWidth = 4 / k; g.lineCap = 'round';
+    const cx = 610, cy = 1080;
+    for (const a of [-.9, -.3, .3]) { g.beginPath(); g.moveTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26 - 30); g.lineTo(cx + Math.cos(a) * 44, cy + Math.sin(a) * 44 - 30); g.stroke(); }
+    g.restore();
+  }
+  g.restore();
+  // FEELING BEHIND? flashes (screen space, top)
+  if (on(t, T.flash) && !on(t, T.flashOut)) labelBox(g, ['FEELING BEHIND?'], 505, 268, 76, { pop: popK(t, T.flash), fill: C.paper });
+}
+
+// ===================================================================================== PLAQUE (T.plaque -> T.clock)
+function shotPlaque(t, g) {
+  const u = (t - T.plaque) / Math.max(.5, T.clock - T.plaque), k = 1 + .05 * S06.fl12(u * 12) / 12;
+  wall(g, 1, { dado: 2400 });
+  g.save(); g.translate(505, 900); g.scale(k, k); g.translate(-505, -900);
+  K.plaque(g, 505, 560, 2.85, { kicker: 'PAINTED AT', title: 'AGE 19', lw: LW });
+  g.restore();
+}
+
+// ===================================================================================== CLOCK (T.clock -> T.maths)
+const CL = { x: 600, y: 700, r: 380, samX: 360, samY: 2080, samS: 1.75 };
+function clockDrop(t) {
+  // falls in 3 drawings, lands on T.land (squash on 1s), one small bounce, settles
+  const fall = [-1500, -900, -330];
+  const k = dr(t, T.clock), kl = Math.floor((t - T.land) * 24 + 1e-6);
+  if (t < T.land) { const i = clamp(k, 0, 2); return { dy: fall[Math.min(i, fall.length - 1)], sq: [.96, 1.06] }; }
+  if (kl < 2) return { dy: 26, sq: [1.07, .92] };
+  if (kl < 4) return { dy: -28, sq: [.98, 1.03] };
+  if (kl < 8) return { dy: -8, sq: [1, 1] };
+  return { dy: 0, sq: [1, 1] };
+}
+// one tick a second from c; stops at T.stop
+const secAt = t => (Math.floor(t + 1e-6) % 60) / 60;
+function shotClock(t, g) {
+  wall(g, 1, { dado: 1700 });
+  const c = clockDrop(t);
+  K.clock(g, CL.x, CL.y + c.dy, CL.r, { hour: .31, min: .05, sec: secAt(t), squash: c.sq, lw: LW });
+  if (on(t, T.land) && Math.floor((t - T.land) * 24) < 4) {   // the impact: a few dust ticks at the base
+    g.save(); g.strokeStyle = LINE; g.lineWidth = 4; g.lineCap = 'round';
+    for (const a of [-1, 1]) for (const j of [0, 1]) { g.beginPath(); g.moveTo(CL.x + a * (CL.r * .7 + j * 40), CL.y + CL.r * .95 - j * 30); g.lineTo(CL.x + a * (CL.r * .95 + j * 60), CL.y + CL.r * .75 - j * 50); g.stroke(); }
+    g.restore();
+  }
+  const d = on(t, T.flat) ? 3 : on(t, T.fade) ? 2 : 1;
+  samBook(g, { x: CL.samX, y: CL.samY, scale: CL.samS, facing: 1, drawing: d, lw: LW, blink: blinkAt(t, [T.land]) });
+}
+
+// ===================================================================================== MATHS + the stair line (T.maths -> T.stair)
+const MB = { x: 505, y: 1000, s: 2.1 };
+function shotMaths(t, g) {
+  field(g, FOREST);
+  const ru = prog(t, T.turn, 3), rot = -Math.PI / 2 * smooth(ru);
+  // the book: portrait -> landscape; his hands hold it by the sides
+  K.sketchbook(g, MB.x, MB.y, MB.s, { open: 1, rot, lw: LW, cover: true });
+  const landscape = ru >= 1;
+  if (landscape) {
+    // the page, screen-aligned: 840 x 630 centred on (505, 1000)
+    const pw = 400 * MB.s, ph = 300 * MB.s, x0 = MB.x - pw / 2, y0 = MB.y - ph / 2;
+    const L = { x: x0 + 70, y: y0 + 70, size: 120 };
+    // the scrawl, then "- 19": written over [T.write, T.writeEnd]
+    const wu = clamp(S06.fl12(t - T.write) / Math.max(.1, T.writeEnd - T.write), 0, 1);
+    const scrawlU = clamp(wu / .45, 0, 1), restU = clamp((wu - .5) / .5, 0, 1);
+    const a = K.strokes(g, L.x, L.y, L.size, '~', { u: scrawlU, lw: 7, colour: C.graphite });
+    const b = K.strokes(g, L.x + 175, L.y, L.size, ' -19', { u: restU, lw: 7, colour: C.graphite });
+    let tip = wu < .5 ? a.end : b.end;
+    // the underline, then the line climbs like a stair (3 steps) to the page's top right
+    if (on(t, T.climb)) {
+      const su = prog(t, T.climb, 7), base = L.y + L.size + 34, x1 = L.x + 470;
+      const uu = clamp(su / .4, 0, 1);
+      g.save(); g.strokeStyle = C.graphite; g.lineWidth = 7; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(L.x - 10, base); g.lineTo(lerp(L.x - 10, x1, uu), base); g.stroke(); g.restore();
+      tip = [lerp(L.x - 10, x1, uu), base];
+      if (su > .4) tip = K.stair(g, x1, base, 3, 92, 72, { u: (su - .4) / .6, lw: 7, colour: C.graphite }).end;
+    }
+    // the pencil in his near hand, its tip on the line (a scratch wiggle on 2s)
+    const wig = (D12(t) % 2) * 6;
+    const P = K.pencil(g, tip[0] + wig, tip[1] - wig * .5, 1.5, { rot: -Math.PI * .28, lw: LW });
+    handGrip(g, P.grip, 196, 150);
+  } else {
+    const P = K.pencil(g, 760, 1180, 1.5, { rot: -Math.PI * .3, lw: LW });
+    handGrip(g, P.grip, 196, 150);
+  }
+  // the far hand on the book's left edge
+  POPP.hand(g, landscape ? 60 : 160, 1060, 'grip', { size: 150, angle: 90, facing: -1, skin: '#c98b62' });
+}
+
+// ===================================================================================== STAIR (T.stair -> T.paper)
+const ST = { x0: 0, y0: 1700, w: 300, h: 210, steps: 4 };
+function shotStair(t, g) {
+  wall(g, 1, { dado: 3000 });
+  // the stair in line art: steps up to the right
+  const s = K.stair(g, -40, 1720, 4, 300, 205, { lw: 4, colour: LINE });
+  g.save(); g.strokeStyle = LINE; g.globalAlpha = .5; g.lineWidth = 2.75;
+  for (let i = 0; i < 4; i++) { const x = -40 + i * 300 + 300, y = 1720 - i * 205; g.beginPath(); g.moveTo(x, y); g.lineTo(x, 2000); g.stroke(); }
+  g.restore();
+  // the framed artist on the step above Sam
+  framedArtist(g, 'artist19', 712, 1035, .78, 0, -1, LW);
+  // Sam one step beneath, looking up at her
+  samBook(g, { x: 330, y: 1515, scale: 1.0, facing: 1, drawing: 0, lw: LW, blink: blinkAt(t, [T.term + 8 / 12]) });
+  // his clock, small on the wall behind, ticks once on the term
+  K.clock(g, 190, 640, 120, { hour: .31, min: .05, sec: on(t, T.term) ? 1 / 60 : 0, lw: LW });
+  if (on(t, T.term)) labelBox(g, ['UPWARD SOCIAL', 'COMPARISON'], 505, 300, 64, { pop: popK(t, T.term) });
+}
+
+// ===================================================================================== PAPER / GRAPH / CALENDARS (T.paper -> T.sketch)
+const RD = { a: { x: 285, who: 'year1', facing: 1 }, b: { x: 735, who: 'year4', facing: -1 }, y: 1330, s: .82 };
+const SRC = { authors: 'Penelope Lockwood & Ziva Kunda', year: '1997', journal: 'Study 2' };
+function paperFold(t, g) {
+  // the sketchbook (stair drawn on it) folds shut down its middle, and opens as the campus paper (6 drawings)
+  field(g, C.paper);
+  const k = dr(t, T.paper);
+  const sx = [1, .55, .12, .12, .55, 1][clamp(k, 0, 5)];
+  g.save(); g.translate(505, 960); g.scale(sx, 1);
+  if (k < 3) {
+    K.sketchbook(g, 0, 0, 2.1, { open: 1, rot: -Math.PI / 2, lw: LW / Math.max(sx, .3) });
+    K.stair(g, -350, 120, 4, 150, 95, { lw: 7, colour: C.graphite });
+  } else K.campusPaper(g, 0, 0, 2.2, { lw: LW / Math.max(sx, .3) });
+  g.restore();
+}
+function readersCam(t) {
+  // the reveal: from the paper filling the frame to the two readers (k 1.3), then out to the whole graphic (k 1)
+  const ku = smooth(prog(t, T.reveal, 6)), gu = smooth(prog(t, T.graph, 6));
+  let k = lerp(3.4, 1.28, ku), px = lerp(RD.a.x, 520, ku), py = lerp(1010, 1000, ku);
+  k = lerp(k, 1, gu); px = lerp(px, 540, gu); py = lerp(py, 960, gu);
+  return { k, px, py };
+}
+function reader(g, R, t, lw, turnAt, cam) {
+  const k = dr(t, turnAt);
+  const d = k >= 0 && k < 2 ? 1 : 0;
+  const ti = (k >= 0 && k < 3) ? [0.33, .66, .9][k] : 0;
+  const info = P6.figure(g, R.who, { pose: 's06_read', drawing: d === 1 ? 1 : 0, x: R.x, y: RD.y, scale: RD.s, facing: R.facing, lw, blink: blinkAt(t, [turnAt + 10 / 12]) });
+  // the paper, between the hands (info is in device px: back to the world)
+  const toW = p => [(p[0] - 540) / cam.k + cam.px, (p[1] - 960) / cam.k + cam.py];
+  const hb = toW(P2(info.handB)), hf = toW(P2(d === 1 ? info.handB : info.handF));
+  const c = d === 1 ? [hb[0] + 30 * R.facing, hb[1] + 20] : [(hb[0] + hf[0]) / 2, (hb[1] + hf[1]) / 2 + 26];
+  K.campusPaper(g, c[0], c[1], .7 * RD.s, { lw, turn: ti });
+  return info;
+}
+const P2 = v => Array.isArray(v) ? v : [v.x, v.y];
+function calendars(g, t, lw) {
+  const u = prog(t, T.cal, 3);
+  if (u <= 0) return;
+  // YEAR 1: nearly four years still to come, the top page blank
+  K.flipCalendar(g, RD.a.x, 1110, .82, { left: 46, flipped: 1, unfold: u, lw });
+  // YEAR 4: the pages turn, slower each time, to the last one
+  let left = 5, flipped = 43, flip = 0;
+  T.flips.forEach(f => { if (on(t, f + 2 / 12)) { left--; flipped++; } else if (on(t, f)) flip = dr(t, f) === 0 ? .3 : .7; });
+  K.flipCalendar(g, RD.b.x, 1110, .82, { left: Math.max(1, left), flipped, flip, unfold: u, lw });
+}
+function shotReaders(t, g) {
+  if (t < T.reveal) return paperFold(t, g);
+  field(g, C.paper);
+  const cam = readersCam(t);
+  g.save(); g.translate(540, 960); g.scale(cam.k, cam.k); g.translate(-cam.px, -cam.py);
+  const lw = LW / cam.k;
+  // a faint floor line
+  g.save(); g.strokeStyle = C.rule; g.lineWidth = lw; g.beginPath(); g.moveTo(-500, RD.y); g.lineTo(1600, RD.y); g.stroke(); g.restore();
+  reader(g, RD.a, t, lw, T.turnA, cam);
+  reader(g, RD.b, t, lw, T.turnB, cam);
+  calendars(g, t, lw);
+  // YEAR 1 / YEAR 4 (in the world, over each reader)
+  if (on(t, T.years)) {
+    g.save(); font(g, 46, 900, .08); g.textAlign = 'center'; g.fillStyle = C.forest;
+    for (const [R, s] of [[RD.a, 'YEAR 1'], [RD.b, 'YEAR 4']]) {
+      const p = popK(t, T.years); g.save(); g.translate(R.x, 575); g.scale(p, p); g.fillText(s, 0, 0); g.restore();
+      g.fillStyle = C.ochre; g.fillRect(R.x - 70, 592, 140, 6); g.fillStyle = C.forest;
+    }
+    if ('letterSpacing' in g) g.letterSpacing = '0px'; g.restore();
+  }
+  // the results, under each YEAR label: the percent and a 0-100% bar (both kept in view)
+  const pct = (R, v, c) => {
+    if (!on(t, c)) return;
+    const p = popK(t, c);
+    g.save(); g.translate(R.x, 735); g.scale(p, p); font(g, 128, 900, 0); g.textAlign = 'center'; g.fillStyle = C.terracotta; g.fillText(v + '%', 0, 0); g.restore();
+    const bw = 340, bu = prog(t, c, 3);
+    g.fillStyle = C.rule; g.fillRect(R.x - bw / 2, 762, bw, 16);
+    g.fillStyle = C.terracotta; g.fillRect(R.x - bw / 2, 762, bw * v / 100 * bu, 16);
+    g.strokeStyle = C.ink; g.lineWidth = lw; g.strokeRect(R.x - bw / 2, 762, bw, 16);
+  };
+  pct(RD.a, 82, T.p82); pct(RD.b, 6, T.p6);
+  g.restore();
+  // screen space: the heading and the source card
+  if (on(t, T.head)) labelBox(g, ['INSPIRATION IN', 'WRITTEN RESPONSES'], 505, 392, 44, { pop: popK(t, T.head) });
+  if (on(t, T.src)) BDR.sourceCard(g, 60, 262, Object.assign({ n: null, stack: true, t: t - T.src }, SRC));
+  // the push into YEAR 4's last page
+  if (on(t, T.push)) {
+    const u = prog(t, T.push, 3);
+    g.save(); g.globalAlpha = u; g.fillStyle = C.paper; g.fillRect(0, 0, 1080, 1920); g.restore();
+  }
+}
+
+// ===================================================================================== THE GALLERY (T.sketch -> end)
+// One-point hall seen from above eye level: vanishing point VP at the world origin; an item at depth scale s stands on
+// the floor at y = FLOOR * s. Frames hang on free-standing panels, staggered left and right, nearer = bigger and lower.
+const FLOOR = 1500;
+const CHAIN = [
+  { who: 'artist9', s: 1.0, X: -420, face: 1, age: 'AGE 9' },
+  { who: 'artist14', s: .46, X: 420, face: -1, age: 'AGE 14' },
+  { who: 'artist19', s: .2, X: -420, face: 1, age: 'AGE 19', kicker: 'PAINTED AT' },
+];
+const DEEP = [.13, .085, .056, .037, .025, .017, .012, .008, .0055].map((s, i) => ({ s, X: i % 2 ? -420 : 420 }));
+const SAM_G = { s: .225, X: 60 };
+const CLOCK_G = { s: .17, X: 60 };
+function panel(g, s, X, lw) {
+  const x0 = (X - 300) * s, y0 = 40 * s, w = 600 * s, h = (FLOOR - 40) * s;
+  g.fillStyle = C.forestMid; g.fillRect(x0, y0, w, h);
+  g.strokeStyle = LINE; g.lineWidth = lw; g.strokeRect(x0, y0, w, h);
+  g.globalAlpha = .4; g.beginPath(); g.moveTo(x0, y0 + h * .82); g.lineTo(x0 + w, y0 + h * .82); g.stroke(); g.globalAlpha = 1;
+  // the spot
+  g.save(); g.globalAlpha = .06; g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo((X - 40) * s, y0); g.lineTo((X + 40) * s, y0); g.lineTo((X + 300) * s, 1000 * s); g.lineTo((X - 300) * s, 1000 * s); g.closePath(); g.fill(); g.restore();
+}
+function hall(g, k, lw) {
+  // the floor and the walls' lines to the vanishing point
+  g.fillStyle = '#1C3828'; g.fillRect(-20000, 0, 40000, 40000);
+  g.strokeStyle = LINE; g.lineWidth = lw; g.globalAlpha = .35;
+  for (const x of [-1100, -700, -260, 260, 700, 1100]) { g.beginPath(); g.moveTo(0, 0); g.lineTo(x * 20, FLOOR * 20); g.stroke(); }
+  g.globalAlpha = .2;
+  for (let s = .006; s < 30; s *= 1.6) { g.beginPath(); g.moveTo(-1100 * s, FLOOR * s); g.lineTo(1100 * s, FLOOR * s); g.stroke(); }
+  g.globalAlpha = 1;
+}
+function galleryCam(t) {
+  // SKETCH: from the page filling the frame to Sam, waist up (T.sketch -> T.rest); a slow drift; then the pullback
+  const samChest = [SAM_G.X * SAM_G.s + 4, FLOOR * SAM_G.s - 560 * SAM_G.s * .93];
+  const kSam = 9.0, kPage = 34;
+  const end = { k: .84, p: [-60, 655] };   // the last frame: the VP high, AGE 9 low left
+  const tq = S06.fl12(t);
+  let lk, p;
+  if (tq < T.pull) {
+    const u = smooth(prog(t, T.sketch, 9));
+    lk = lerp(Math.log(kPage), Math.log(kSam), u) - .04 * clamp((tq - T.rest) / 4, 0, 1);
+    const page = [samChest[0] - 40 * SAM_G.s, samChest[1] + 30 * SAM_G.s];
+    p = [lerp(page[0], samChest[0], u), lerp(page[1], samChest[1], u)];
+  } else {
+    const k0 = Math.log(kSam) - .04 * clamp((T.pull - T.rest) / 4, 0, 1), T1 = T.end;
+    const span = T1 - T.pull, at = f => T.pull + span * f;
+    lk = pchip([[T.pull, k0], [at(.15), Math.log(4.6)], [at(.35), Math.log(2.4)], [at(.6), Math.log(1.3)], [at(.85), Math.log(.95)], [T1, Math.log(end.k)]], tq);
+    // the point at the frame centre: Sam's chest -> the 19 frame -> AGE 14 -> AGE 9 -> the end
+    const xs = [[T.pull, samChest[0]], [at(.2), -40], [at(.45), 60], [at(.7), -60], [T1, end.p[0]]];
+    const ys = [[T.pull, samChest[1]], [at(.2), 190], [at(.45), 400], [at(.7), 640], [T1, end.p[1]]];
+    p = [pchip(xs, tq), pchip(ys, tq)];
+  }
+  return { k: Math.exp(lk), px: p[0], py: p[1] };
+}
+function shotGallery2(t, g) {
+  field(g, FOREST);
+  const cam = galleryCam(t), k = cam.k;
+  g.save(); g.translate(540, 900); g.scale(k, k); g.translate(-cam.px, -cam.py);
+  const lw = LW / k;
+  hall(g, k, lw);
+  // back to front: the deep frames, the 19 panel, the clock, Sam, then 14 and 9
+  const items = [];
+  DEEP.forEach(D => items.push({ s: D.s, fn: () => { panel(g, D.s, D.X, lw); K.artFrame(g, D.X * D.s, 650 * D.s, D.s, { lw, tint: C.cream, paint: (g2, r) => K.studio(g2, r, { lw, easelX: .5 }) }); } }));
+  CHAIN.forEach((A, i) => items.push({ s: A.s, fn: () => {
+    panel(g, A.s, A.X, lw);
+    let d = 3;
+    if (A.who === 'artist19') d = !on(t, T.lean19) ? 0 : dr(t, T.lean19) < 2 ? 1 : dr(t, T.lean19) < 5 ? 2 : 3;
+    framedArtist(g, A.who, A.X * A.s, 650 * A.s, A.s, d, A.face, lw, { blink: 0 });
+    K.plaque(g, A.X * A.s, 1010 * A.s, A.s * 1.35, { title: A.age, kicker: A.kicker, lw });
+  } }));
+  items.push({ s: CLOCK_G.s, fn: () => {
+    const r = 260 * CLOCK_G.s;
+    K.clock(g, CLOCK_G.X * CLOCK_G.s, FLOOR * CLOCK_G.s - r, r, { hour: .31, min: .05, sec: secAt(Math.min(t, T.stop)), lw });
+  } });
+  items.push({ s: SAM_G.s, fn: () => {
+    const d = on(t, T.rest) ? (on(t, T.stop) ? 9 : 8) : 8;
+    samBook(g, { x: SAM_G.X * SAM_G.s, y: FLOOR * SAM_G.s, scale: .93 * SAM_G.s, facing: -1, drawing: d, lw, page: null });
+  } });
+  items.sort((a, b) => a.s - b.s).forEach(it => it.fn());
+  g.restore();
+  // the match: the paper fills the frame on the cut, then the book pulls away from it
+  if (t < T.sketch + 3 / 12) { const a = [1, .66, .33][clamp(dr(t, T.sketch), 0, 2)]; g.save(); g.globalAlpha = a; g.fillStyle = C.paper; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+}
+
+// ===================================================================================== the film
+function short06(t, g) {
+  const s = shotAt(t).id;
+  if (s === 'GALLERY') shotGallery(t, g);
+  else if (s === 'PLAQUE') shotPlaque(t, g);
+  else if (s === 'CLOCK') shotClock(t, g);
+  else if (s === 'MATHS') shotMaths(t, g);
+  else if (s === 'STAIR') shotStair(t, g);
+  else if (s === 'PAPER' || s === 'GRAPH' || s === 'CALENDARS') shotReaders(t, g);
+  else shotGallery2(t, g);
+}
+
+// ===================================================================================== cues (design/cues.json)
+function cues() {
+  const S = S06.cueSheet({ frames: T.frames });
+  const { cue, cut, window1s } = S;
+  SHOTS.forEach(s => cut(s.id, s.t0, s.what));
+  cue('gallery.flash', T.flash, 'text', 'FEELING BEHIND? flashes in at the top (out on the gaze)', { x: 505 });
+  cue('gallery.open', T.open, 'foley', 'the sketchbook cover lifts over its rings (3 drawings): a soft paper flip', { x: 420 });
+  cue('gallery.pencil.click', T.pclick, 'foley', 'a mechanical pencil clicks (his near hand), one click', { x: 610, anchor: 'S6_1 want' });
+  cue('gallery.gaze', T.gaze, 'sync', 'his eyes go down to the plaque; the camera follows (6 drawings)', { x: 640 });
+  cue('plaque.chime', T.plaque, 'foley', 'ONE HEAVY CHIME on the cut to the plaque (PAINTED AT / AGE 19)', { x: 540, anchor: 'S6_2 Then' });
+  cue('clock.fall', T.clock, 'foley', 'the giant clock falls in from above (3 drawings): a short whoosh', { x: 600 });
+  cue('clock.land', T.land, 'foley', 'the clock lands behind Sam: a heavy wooden thud with a ring in the works (squash on 1s)', { x: 600, anchor: 'S6_2 nineteen' });
+  window1s('the clock lands: squash and bounce on 1s', T.land, T.land + 8 / 24);
+  cue('clock.smile', T.fade, 'sync', 'his smile fades (2 drawings), flat by ' + S06.r3(T.flat) + ' s', { x: 360 });
+  cue('maths.turn', T.turn, 'foley', 'he turns the sketchbook sideways: a soft paper slide', { x: 505 });
+  [0, .2, .4, .55, .7, .85].forEach((f, i) => cue('maths.scratch.' + (i + 1), q12(T.write + (T.writeEnd - T.write) * f), 'foley', 'pencil scratches on paper (the scrawled number, then minus nineteen)', { x: 300 + i * 60 }));
+  cue('maths.climb', T.climb, 'foley', 'the pencil line climbs like a stair: one long scratching stroke (7 drawings)', { x: 480 });
+  cue('stair.term', T.term, 'text', 'UPWARD SOCIAL COMPARISON drops in above Sam', { x: 505, anchor: 'S6_4 upward' });
+  cue('stair.tick', T.term, 'foley', 'ONE CLOCK TICK (the small clock behind him, upper left)', { x: 190 });
+  cue('paper.fold', T.paper, 'foley', 'the sketchbook folds shut down its middle and opens as a campus paper: a paper fold', { x: 505 });
+  cue('paper.src', T.src, 'text', 'source card: Penelope Lockwood & Ziva Kunda (1997) / Study 2 (to ' + S06.r3(T.push) + ' s)', { x: 330 });
+  cue('paper.years', T.years, 'text', 'YEAR 1 (left) and YEAR 4 (right) over the two readers', { x: 505 });
+  cue('paper.turn.1', T.turnA, 'foley', 'SOFT PAGE TURN 1: YEAR 1 turns a page of the profile', { x: 285 });
+  cue('paper.turn.2', T.turnB, 'foley', 'SOFT PAGE TURN 2: YEAR 4 turns a page of the same profile', { x: 735 });
+  cue('graph.head', T.head, 'text', 'INSPIRATION IN WRITTEN RESPONSES', { x: 505 });
+  cue('graph.82', T.p82, 'foley', 'RESTRAINED TICK 1: YEAR 1 / 82% (the bar fills, 3 drawings)', { x: 285, anchor: 'S6_6 eighty' });
+  cue('graph.6', T.p6, 'foley', 'RESTRAINED TICK 2: YEAR 4 / 6% (both stay in view)', { x: 735, anchor: 'S6_7 Six' });
+  cue('cal.unfold', T.cal, 'foley', 'two flip calendars unfold under the readers (3 drawings)', { x: 505 });
+  T.flips.forEach((f, i) => cue('cal.page.' + (i + 1), f, 'foley', 'PAGE TURN on YEAR 4\'s calendar (' + (i + 1) + ' of ' + T.flips.length + '; slower each time; the last leaves its last page)', { x: 735 }));
+  for (let s = Math.ceil(T.cal); s < T.stop; s++) cue('tick.' + String(s).padStart(2, '0'), s, 'foley', 'clock tick (the ticking under the calendars and the sketch; it stops at ' + S06.r3(T.stop) + ' s)', { x: 540 });
+  cue('sketch.match', T.sketch, 'cut', 'the last calendar page becomes Sam\'s sketchbook page (the paper holds, then pulls away)', { x: 505 });
+  cue('sketch.rest', T.rest, 'sync', 'the pencil rests on the empty page; his downward glance', { x: 505 });
+  cue('sketch.stop', T.stop, 'foley', 'THE TICKING STOPS (the second hand stops on "now")', { x: 600, anchor: 'S6_9 now' });
+  cue('pull.start', T.pull, 'music', 'one continuous pullback starts and runs to the cut', { x: 540 });
+  cue('pull.lean19', T.lean19, 'sync', 'the 19-year-old leans out of her frame and looks down', { x: 420, anchor: 'S6_10 nineteen' });
+  cue('pull.click', T.find19, 'foley', 'THE SAME PENCIL CLICK (her eyes find the next plaque)', { x: 600 });
+  cue('pull.age14', T.age14, 'text', 'AGE 14 in reading size; its artist already leans toward AGE 9', { x: 680 });
+  cue('pull.age9', T.age9, 'text', 'AGE 9 in reading size', { x: 300 });
+  cue('pull.recede', T.recede, 'sync', 'the frames recede into an endless gallery; Sam\'s clock shrinks to a dot (no narration from here)', { x: 540 });
+  cue('pull.chime', T.chime, 'foley', 'ONE DISTANT CHIME (the plaque chime, far away)', { x: 560 });
+  cue('end', T.end, 'cut', 'hard cut (no end card)', { x: 540 });
+  return S.export({ T: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, Array.isArray(v) ? v.map(S06.r3) : S06.r3(v)])) });
+}
+
+// ===================================================================================== board
+window.BOARD = [
+  { id: '1a', t: 0.25, label: 'frame 6: Sam grins at the painting; FEELING BEHIND? flashes' },
+  { id: '1b', t: T.gaze + 8 / 12, label: 'his eyes go down; the camera follows to the plaque' },
+  { id: '2', t: T.plaque + .5, label: 'the plaque fills the frame (heavy chime)' },
+  { id: '3', t: T.flat + 2 / 12, label: 'the giant clock has landed on "nineteen"; the smile gone' },
+  { id: '4a', t: T.writeEnd - 2 / 12, label: 'sideways: a scrawled number minus 19 (no age given)' },
+  { id: '4b', t: T.stair - 1 / 12, label: 'the pencil line climbs like a stair' },
+  { id: '5', t: T.term + 1, label: 'one step beneath the framed artist: UPWARD SOCIAL COMPARISON' },
+  { id: '6', t: T.turnB + 2 / 12, label: 'two readers, the same profile; YEAR 1 / YEAR 4; source card' },
+  { id: '7', t: T.p6 + 1, label: 'INSPIRATION IN WRITTEN RESPONSES: 82%, 6%, both in view' },
+  { id: '8', t: T.last + 2 / 12, label: 'four-year calendars: YEAR 1 nearly all blank, YEAR 4 on its last page' },
+  { id: '9', t: T.stop + 4 / 12, label: '"by now": the pencil rests on the empty page; the ticking stops' },
+  { id: '10a', t: T.find19 + 6 / 12, label: 'the pullback: she leans out of her frame and looks down' },
+  { id: '10b', t: T.age9 + 6 / 12, label: 'AGE 14 leans toward AGE 9; each looks one frame ahead' },
+  { id: '10c', t: T.end - 1 / 24, label: 'the last frame: an endless gallery, Sam\'s clock a dot; cut' },
+];
+
+S06.boot({ modes: { short06 }, cues });
+</script>
+</body>
+</html>

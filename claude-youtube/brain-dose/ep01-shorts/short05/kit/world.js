@@ -80,7 +80,7 @@
   const G = {
     floor: 1400,                                   // wall base
     painting: { x: 200, y: 520, w: 600, h: 450 },  // the outer frame
-    plaque: { x: 196, y: 1158, w: 176, h: 64, base: 1412 },
+    plaque: { x: 196, y: 1152, w: 196, h: 72, base: 1412 },
     postA: { x: 86, y: 1428 }, postB: { x: 610, y: 1428 }, postB2: { x: 318, y: 1428 },   // B2: where the guard plants B
     guard: { x: 330, y: 1470, scale: 1.1 },
     sam: { x: 812, y: 1500, scale: 1.15 },
@@ -378,7 +378,7 @@
     o = o || {}; const lw = o.lw || LW;
     const wipe = o.t == null ? 1 : clamp((Math.floor(o.t * 12 + 1e-6) + 1) / 3, 0, 1);
     if (wipe <= 0) return { x, y, w: 0, h: 0 };
-    const a = 'Lucas Bellaiche et al. (2023)', b = ' / Study 1', size = 32;
+    const a = 'Lucas Bellaiche et al. (2023)', b = ' / Study 1', size = 34;
     g.save();
     g.font = `900 ${size}px ${SANS}`; const wa = g.measureText(a).width; g.font = `700 ${size}px ${SANS}`; const wb = g.measureText(b).width;
     const w = wa + wb + 48, h = 64;
@@ -413,7 +413,7 @@
     o = o || {}; const lw = o.lw || LW, size = o.size || 46, u = clamp(o.u == null ? 1 : o.u, 0, 1);
     if (u <= 0) return;
     g.save(); g.font = `900 ${size}px ${SANS}`; track(g, size * .08);
-    const tw = g.measureText(text).width, ch = o.chevron ? size * .9 : 0, w = tw + size * .9 + ch, h = size * 1.4;
+    const tw = g.measureText(text).width, ch = o.chevron ? size * 1.05 : 0, w = tw + size * .9 + ch, h = size * 1.4;
     // unfolds downward from its top edge: the lower half swings down (scaleY), then it lies flat
     const top = y - h / 2;
     g.translate(x, top); g.scale(1, u);
@@ -421,12 +421,12 @@
     if (u < 1) { g.save(); g.globalAlpha = .18 * (1 - u) + .06; g.fillStyle = TOK.ink; g.fillRect(-w / 2, h / 2, w, h / 2); g.restore(); }
     g.save(); g.globalAlpha = .35; g.beginPath(); g.moveTo(-w / 2, h / 2); g.lineTo(w / 2, h / 2); g.lineWidth = lw * .5; g.stroke(); g.restore();
     if (o.chevron) {
-      const cx = -w / 2 + size * .45 + ch / 2, cy = h / 2;
+      const cx = -w / 2 + size * .42 + size * .36, cy = h / 2;
       g.fillStyle = TOK.forest; g.beginPath(); g.arc(cx, cy, size * .36, 0, Math.PI * 2); g.fill();
       g.strokeStyle = TOK.paper; g.lineWidth = size * .09; g.lineCap = 'round'; g.lineJoin = 'round';
       g.beginPath(); g.moveTo(cx - size * .16, cy + size * .07); g.lineTo(cx, cy - size * .1); g.lineTo(cx + size * .16, cy + size * .07); g.stroke();
     }
-    g.fillStyle = TOK.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, ch / 2 + size * .03, h / 2 + size * .02);
+    g.fillStyle = TOK.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, -w / 2 + size * .45 + ch + tw / 2, h / 2 + size * .02);
     track(g, 0); g.restore();
   }
 

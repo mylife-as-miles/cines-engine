@@ -1,0 +1,631 @@
+{
+ "short": "short06",
+ "title": "Why You Suddenly Feel Behind in Life",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "frames": 1000,
+ "duration": 41.667,
+ "vo": "audio/vo/words.json",
+ "provisional": false,
+ "clock": "Short clock: t = 0 is the first frame = 0.000 s of short06 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
+ "note": "frame = round(t*24). kind: cut = picture edit; foley = a sound to sync; sync = an action on a word; text = on-screen text in; music = a hit point. x = screen x of the source (0-1080) for panning. anchor = the word it hangs on.",
+ "cuts": [
+  {
+   "shot": "GALLERY",
+   "t": 0,
+   "frame": 0,
+   "what": "cold open: Sam grins at the painting (the 19-year-old artist at her easel) and opens his sketchbook; FEELING BEHIND? flashes; at ~1.0 s his eyes go down and the camera follows to the plaque"
+  },
+  {
+   "shot": "PLAQUE",
+   "t": 2.667,
+   "frame": 64,
+   "what": "the plaque fills the frame: PAINTED AT / AGE 19 (Marcellus)"
+  },
+  {
+   "shot": "CLOCK",
+   "t": 4.083,
+   "frame": 98,
+   "what": "Sam, medium: a giant clock drops in behind him and lands on \"nineteen\"; his smile fades"
+  },
+  {
+   "shot": "MATHS",
+   "t": 5.417,
+   "frame": 130,
+   "what": "insert: the sketchbook turns sideways; a scribbled number minus 19 (no age given); the pencil line climbs like a stair"
+  },
+  {
+   "shot": "STAIR",
+   "t": 8.333,
+   "frame": 200,
+   "what": "a line-art stair in the museum: Sam one step beneath the framed artist; UPWARD SOCIAL COMPARISON above him"
+  },
+  {
+   "shot": "PAPER",
+   "t": 10,
+   "frame": 240,
+   "what": "the sketchbook folds into a campus paper; pull back: two readers hold the same profile; YEAR 1 / YEAR 4; source card"
+  },
+  {
+   "shot": "GRAPH",
+   "t": 16.5,
+   "frame": 396,
+   "what": "INSPIRATION IN WRITTEN RESPONSES: YEAR 1 / 82%, then YEAR 4 / 6%, both kept; source card held"
+  },
+  {
+   "shot": "CALENDARS",
+   "t": 23.917,
+   "frame": 574,
+   "what": "under each reader a four-year flip calendar: YEAR 1 nearly all blank pages; YEAR 4 turns to its last page, slower each turn"
+  },
+  {
+   "shot": "SKETCH",
+   "t": 29.25,
+   "frame": 702,
+   "what": "the last calendar page becomes Sam's sketchbook page; pull back to Sam, pencil resting on the empty page; the ticking stops"
+  },
+  {
+   "shot": "PULLBACK",
+   "t": 33.417,
+   "frame": 802,
+   "what": "one continuous pullback: the 19-year-old leans out of her frame toward AGE 14, whose artist leans toward AGE 9; the gallery recedes, Sam's clock to a dot; cut"
+  }
+ ],
+ "ones": [
+  {
+   "label": "the clock lands: squash and bounce on 1s",
+   "t0": 4.417,
+   "t1": 4.75,
+   "f0": 106,
+   "f1": 114
+  }
+ ],
+ "cues": [
+  {
+   "id": "s06.cut.GALLERY",
+   "t": 0,
+   "frame": 0,
+   "kind": "cut",
+   "what": "cold open: Sam grins at the painting (the 19-year-old artist at her easel) and opens his sketchbook; FEELING BEHIND? flashes; at ~1.0 s his eyes go down and the camera follows to the plaque"
+  },
+  {
+   "id": "s06.gallery.flash",
+   "t": 0.167,
+   "frame": 4,
+   "kind": "text",
+   "what": "FEELING BEHIND? flashes in at the top (out on the gaze)",
+   "x": 505
+  },
+  {
+   "id": "s06.gallery.open",
+   "t": 0.583,
+   "frame": 14,
+   "kind": "foley",
+   "what": "the sketchbook cover lifts over its rings (3 drawings): a soft paper flip",
+   "x": 420
+  },
+  {
+   "id": "s06.gallery.pencil.click",
+   "t": 1.333,
+   "frame": 32,
+   "kind": "foley",
+   "what": "a mechanical pencil clicks (his near hand), one click",
+   "x": 610,
+   "anchor": "S6_1 want"
+  },
+  {
+   "id": "s06.gallery.gaze",
+   "t": 1.667,
+   "frame": 40,
+   "kind": "sync",
+   "what": "his eyes go down to the plaque; the camera follows (6 drawings)",
+   "x": 640
+  },
+  {
+   "id": "s06.cut.PLAQUE",
+   "t": 2.667,
+   "frame": 64,
+   "kind": "cut",
+   "what": "the plaque fills the frame: PAINTED AT / AGE 19 (Marcellus)"
+  },
+  {
+   "id": "s06.plaque.chime",
+   "t": 2.667,
+   "frame": 64,
+   "kind": "foley",
+   "what": "ONE HEAVY CHIME on the cut to the plaque (PAINTED AT / AGE 19)",
+   "x": 540,
+   "anchor": "S6_2 Then"
+  },
+  {
+   "id": "s06.clock.fall",
+   "t": 4.083,
+   "frame": 98,
+   "kind": "foley",
+   "what": "the giant clock falls in from above (3 drawings): a short whoosh",
+   "x": 600
+  },
+  {
+   "id": "s06.cut.CLOCK",
+   "t": 4.083,
+   "frame": 98,
+   "kind": "cut",
+   "what": "Sam, medium: a giant clock drops in behind him and lands on \"nineteen\"; his smile fades"
+  },
+  {
+   "id": "s06.clock.land",
+   "t": 4.417,
+   "frame": 106,
+   "kind": "foley",
+   "what": "the clock lands behind Sam: a heavy wooden thud with a ring in the works (squash on 1s)",
+   "x": 600,
+   "anchor": "S6_2 nineteen"
+  },
+  {
+   "id": "s06.clock.smile",
+   "t": 4.583,
+   "frame": 110,
+   "kind": "sync",
+   "what": "his smile fades (2 drawings), flat by 4.917 s",
+   "x": 360
+  },
+  {
+   "id": "s06.cut.MATHS",
+   "t": 5.417,
+   "frame": 130,
+   "kind": "cut",
+   "what": "insert: the sketchbook turns sideways; a scribbled number minus 19 (no age given); the pencil line climbs like a stair"
+  },
+  {
+   "id": "s06.maths.turn",
+   "t": 5.583,
+   "frame": 134,
+   "kind": "foley",
+   "what": "he turns the sketchbook sideways: a soft paper slide",
+   "x": 505
+  },
+  {
+   "id": "s06.maths.scratch.1",
+   "t": 6.167,
+   "frame": 148,
+   "kind": "foley",
+   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "x": 300
+  },
+  {
+   "id": "s06.maths.scratch.2",
+   "t": 6.417,
+   "frame": 154,
+   "kind": "foley",
+   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "x": 360
+  },
+  {
+   "id": "s06.maths.scratch.3",
+   "t": 6.667,
+   "frame": 160,
+   "kind": "foley",
+   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "x": 420
+  },
+  {
+   "id": "s06.maths.scratch.4",
+   "t": 6.917,
+   "frame": 166,
+   "kind": "foley",
+   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "x": 480
+  },
+  {
+   "id": "s06.maths.scratch.5",
+   "t": 7.083,
+   "frame": 170,
+   "kind": "foley",
+   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "x": 540
+  },
+  {
+   "id": "s06.maths.scratch.6",
+   "t": 7.333,
+   "frame": 176,
+   "kind": "foley",
+   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "x": 600
+  },
+  {
+   "id": "s06.maths.climb",
+   "t": 7.667,
+   "frame": 184,
+   "kind": "foley",
+   "what": "the pencil line climbs like a stair: one long scratching stroke (7 drawings)",
+   "x": 480
+  },
+  {
+   "id": "s06.cut.STAIR",
+   "t": 8.333,
+   "frame": 200,
+   "kind": "cut",
+   "what": "a line-art stair in the museum: Sam one step beneath the framed artist; UPWARD SOCIAL COMPARISON above him"
+  },
+  {
+   "id": "s06.stair.term",
+   "t": 8.5,
+   "frame": 204,
+   "kind": "text",
+   "what": "UPWARD SOCIAL COMPARISON drops in above Sam",
+   "x": 505,
+   "anchor": "S6_4 upward"
+  },
+  {
+   "id": "s06.stair.tick",
+   "t": 8.5,
+   "frame": 204,
+   "kind": "foley",
+   "what": "ONE CLOCK TICK (the small clock behind him, upper left)",
+   "x": 190
+  },
+  {
+   "id": "s06.cut.PAPER",
+   "t": 10,
+   "frame": 240,
+   "kind": "cut",
+   "what": "the sketchbook folds into a campus paper; pull back: two readers hold the same profile; YEAR 1 / YEAR 4; source card"
+  },
+  {
+   "id": "s06.paper.fold",
+   "t": 10,
+   "frame": 240,
+   "kind": "foley",
+   "what": "the sketchbook folds shut down its middle and opens as a campus paper: a paper fold",
+   "x": 505
+  },
+  {
+   "id": "s06.paper.src",
+   "t": 10.917,
+   "frame": 262,
+   "kind": "text",
+   "what": "source card: Penelope Lockwood & Ziva Kunda (1997) / Study 2 (to 28.917 s)",
+   "x": 330
+  },
+  {
+   "id": "s06.paper.years",
+   "t": 11.417,
+   "frame": 274,
+   "kind": "text",
+   "what": "YEAR 1 (left) and YEAR 4 (right) over the two readers",
+   "x": 505
+  },
+  {
+   "id": "s06.paper.turn.1",
+   "t": 14.25,
+   "frame": 342,
+   "kind": "foley",
+   "what": "SOFT PAGE TURN 1: YEAR 1 turns a page of the profile",
+   "x": 285
+  },
+  {
+   "id": "s06.paper.turn.2",
+   "t": 15.75,
+   "frame": 378,
+   "kind": "foley",
+   "what": "SOFT PAGE TURN 2: YEAR 4 turns a page of the same profile",
+   "x": 735
+  },
+  {
+   "id": "s06.cut.GRAPH",
+   "t": 16.5,
+   "frame": 396,
+   "kind": "cut",
+   "what": "INSPIRATION IN WRITTEN RESPONSES: YEAR 1 / 82%, then YEAR 4 / 6%, both kept; source card held"
+  },
+  {
+   "id": "s06.graph.head",
+   "t": 16.833,
+   "frame": 404,
+   "kind": "text",
+   "what": "INSPIRATION IN WRITTEN RESPONSES",
+   "x": 505
+  },
+  {
+   "id": "s06.graph.82",
+   "t": 18.333,
+   "frame": 440,
+   "kind": "foley",
+   "what": "RESTRAINED TICK 1: YEAR 1 / 82% (the bar fills, 3 drawings)",
+   "x": 285,
+   "anchor": "S6_6 eighty"
+  },
+  {
+   "id": "s06.graph.6",
+   "t": 22.75,
+   "frame": 546,
+   "kind": "foley",
+   "what": "RESTRAINED TICK 2: YEAR 4 / 6% (both stay in view)",
+   "x": 735,
+   "anchor": "S6_7 Six"
+  },
+  {
+   "id": "s06.cal.unfold",
+   "t": 23.917,
+   "frame": 574,
+   "kind": "foley",
+   "what": "two flip calendars unfold under the readers (3 drawings)",
+   "x": 505
+  },
+  {
+   "id": "s06.cut.CALENDARS",
+   "t": 23.917,
+   "frame": 574,
+   "kind": "cut",
+   "what": "under each reader a four-year flip calendar: YEAR 1 nearly all blank pages; YEAR 4 turns to its last page, slower each turn"
+  },
+  {
+   "id": "s06.tick.24",
+   "t": 24,
+   "frame": 576,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.tick.25",
+   "t": 25,
+   "frame": 600,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.cal.page.1",
+   "t": 25.083,
+   "frame": 602,
+   "kind": "foley",
+   "what": "PAGE TURN on YEAR 4's calendar (1 of 5; slower each time; the last leaves its last page)",
+   "x": 735
+  },
+  {
+   "id": "s06.cal.page.2",
+   "t": 25.333,
+   "frame": 608,
+   "kind": "foley",
+   "what": "PAGE TURN on YEAR 4's calendar (2 of 5; slower each time; the last leaves its last page)",
+   "x": 735
+  },
+  {
+   "id": "s06.cal.page.3",
+   "t": 25.667,
+   "frame": 616,
+   "kind": "foley",
+   "what": "PAGE TURN on YEAR 4's calendar (3 of 5; slower each time; the last leaves its last page)",
+   "x": 735
+  },
+  {
+   "id": "s06.tick.26",
+   "t": 26,
+   "frame": 624,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.cal.page.4",
+   "t": 26.083,
+   "frame": 626,
+   "kind": "foley",
+   "what": "PAGE TURN on YEAR 4's calendar (4 of 5; slower each time; the last leaves its last page)",
+   "x": 735
+  },
+  {
+   "id": "s06.cal.page.5",
+   "t": 26.667,
+   "frame": 640,
+   "kind": "foley",
+   "what": "PAGE TURN on YEAR 4's calendar (5 of 5; slower each time; the last leaves its last page)",
+   "x": 735
+  },
+  {
+   "id": "s06.tick.27",
+   "t": 27,
+   "frame": 648,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.tick.28",
+   "t": 28,
+   "frame": 672,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.tick.29",
+   "t": 29,
+   "frame": 696,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.cut.SKETCH",
+   "t": 29.25,
+   "frame": 702,
+   "kind": "cut",
+   "what": "the last calendar page becomes Sam's sketchbook page; pull back to Sam, pencil resting on the empty page; the ticking stops"
+  },
+  {
+   "id": "s06.sketch.match",
+   "t": 29.25,
+   "frame": 702,
+   "kind": "cut",
+   "what": "the last calendar page becomes Sam's sketchbook page (the paper holds, then pulls away)",
+   "x": 505
+  },
+  {
+   "id": "s06.tick.30",
+   "t": 30,
+   "frame": 720,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.sketch.rest",
+   "t": 30.083,
+   "frame": 722,
+   "kind": "sync",
+   "what": "the pencil rests on the empty page; his downward glance",
+   "x": 505
+  },
+  {
+   "id": "s06.tick.31",
+   "t": 31,
+   "frame": 744,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.tick.32",
+   "t": 32,
+   "frame": 768,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "x": 540
+  },
+  {
+   "id": "s06.sketch.stop",
+   "t": 32.833,
+   "frame": 788,
+   "kind": "foley",
+   "what": "THE TICKING STOPS (the second hand stops on \"now\")",
+   "x": 600,
+   "anchor": "S6_9 now"
+  },
+  {
+   "id": "s06.cut.PULLBACK",
+   "t": 33.417,
+   "frame": 802,
+   "kind": "cut",
+   "what": "one continuous pullback: the 19-year-old leans out of her frame toward AGE 14, whose artist leans toward AGE 9; the gallery recedes, Sam's clock to a dot; cut"
+  },
+  {
+   "id": "s06.pull.start",
+   "t": 33.417,
+   "frame": 802,
+   "kind": "music",
+   "what": "one continuous pullback starts and runs to the cut",
+   "x": 540
+  },
+  {
+   "id": "s06.pull.lean19",
+   "t": 34.583,
+   "frame": 830,
+   "kind": "sync",
+   "what": "the 19-year-old leans out of her frame and looks down",
+   "x": 420,
+   "anchor": "S6_10 nineteen"
+  },
+  {
+   "id": "s06.pull.click",
+   "t": 35.417,
+   "frame": 850,
+   "kind": "foley",
+   "what": "THE SAME PENCIL CLICK (her eyes find the next plaque)",
+   "x": 600
+  },
+  {
+   "id": "s06.pull.age14",
+   "t": 35.917,
+   "frame": 862,
+   "kind": "text",
+   "what": "AGE 14 in reading size; its artist already leans toward AGE 9",
+   "x": 680
+  },
+  {
+   "id": "s06.pull.age9",
+   "t": 37,
+   "frame": 888,
+   "kind": "text",
+   "what": "AGE 9 in reading size",
+   "x": 300
+  },
+  {
+   "id": "s06.pull.recede",
+   "t": 38.75,
+   "frame": 930,
+   "kind": "sync",
+   "what": "the frames recede into an endless gallery; Sam's clock shrinks to a dot (no narration from here)",
+   "x": 540
+  },
+  {
+   "id": "s06.pull.chime",
+   "t": 39.833,
+   "frame": 956,
+   "kind": "foley",
+   "what": "ONE DISTANT CHIME (the plaque chime, far away)",
+   "x": 560
+  },
+  {
+   "id": "s06.end",
+   "t": 41.667,
+   "frame": 1000,
+   "kind": "cut",
+   "what": "hard cut (no end card)",
+   "x": 540
+  }
+ ],
+ "T": {
+  "flash": 0.167,
+  "open": 0.583,
+  "pclick": 1.333,
+  "gaze": 1.667,
+  "flashOut": 1.667,
+  "plaque": 2.667,
+  "clock": 4.083,
+  "land": 4.417,
+  "fade": 4.583,
+  "flat": 4.917,
+  "maths": 5.417,
+  "turn": 5.583,
+  "write": 6.167,
+  "writeEnd": 7.5,
+  "climb": 7.667,
+  "stair": 8.333,
+  "term": 8.5,
+  "paper": 10,
+  "reveal": 10.583,
+  "src": 10.917,
+  "years": 11.417,
+  "turnA": 14.25,
+  "turnB": 15.75,
+  "graph": 16.5,
+  "head": 16.833,
+  "p82": 18.333,
+  "p6": 22.75,
+  "cal": 23.917,
+  "flips": [
+   25.083,
+   25.333,
+   25.667,
+   26.083,
+   26.667
+  ],
+  "last": 27.083,
+  "push": 28.917,
+  "sketch": 29.25,
+  "rest": 30.083,
+  "stop": 32.833,
+  "pull": 33.417,
+  "lean19": 34.583,
+  "find19": 35.417,
+  "age14": 35.917,
+  "age9": 37,
+  "recede": 38.75,
+  "chime": 39.833,
+  "end": 41.667,
+  "frames": 1000
+ }
+}

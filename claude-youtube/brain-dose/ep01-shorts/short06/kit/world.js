@@ -110,9 +110,12 @@
   function plaque(g, x, y, s, o) {
     o = o || {}; s = s || 1;
     const size = (o.size || 46) * s, title = String(o.title || '').toUpperCase(), lw = o.lw || LW;
+    const kick = o.kicker ? String(o.kicker).toUpperCase() : '', ks = size * .46, kh = kick ? ks * 1.25 : 0;
     g.save();
+    let kw = 0;
+    if (kick) { g.font = `400 ${ks}px Marcellus`; if ('letterSpacing' in g) g.letterSpacing = (ks * .16) + 'px'; kw = g.measureText(kick).width; }
     g.font = `400 ${size}px Marcellus`; if ('letterSpacing' in g) g.letterSpacing = (size * .1) + 'px';
-    const tw = g.measureText(title).width, w = tw + size * 1.7, h = size * 1.95, x0 = x - w / 2;
+    const tw = Math.max(g.measureText(title).width, kw), w = tw + size * 1.7, h = size * 1.95 + kh, x0 = x - w / 2;
     const e = Math.max(2, 5 * s);
     g.fillStyle = C.ochre; rr(g, x0 - e, y - e, w + 2 * e, h + 2 * e, 8 * s); g.fill();
     g.strokeStyle = C.ink; g.lineWidth = lw * .8; g.stroke();
@@ -120,7 +123,8 @@
     g.fillStyle = C.ochreDeep;
     [[x0 + 12 * s, y + 12 * s], [x0 + w - 12 * s, y + 12 * s], [x0 + 12 * s, y + h - 12 * s], [x0 + w - 12 * s, y + h - 12 * s]].forEach(([a, b]) => { g.beginPath(); g.arc(a, b, 3.5 * s, 0, TAU); g.fill(); });
     g.fillStyle = C.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.fillText(title, x + size * .05, y + size * 1.33);
+    g.fillText(title, x + size * .05, y + kh + size * 1.33);
+    if (kick) { g.font = `400 ${ks}px Marcellus`; if ('letterSpacing' in g) g.letterSpacing = (ks * .16) + 'px'; g.fillStyle = C.soft; g.fillText(kick, x + ks * .08, y + ks * 1.55); }
     if ('letterSpacing' in g) g.letterSpacing = '0px';
     g.restore();
     return { x: x0, y, w, h };
@@ -205,7 +209,10 @@
     '=': { w: .62, s: [[[.06, .42], [.54, .40]], [[.06, .68], [.54, .66]]] },
     '?': { w: .55, s: [circ(.27, .28, .22, Math.PI * 1.1, Math.PI * 2.3, 10).concat([[.28, .66]]), [[.28, .9], [.29, .96]]] },
     // a scrawled two-digit number: loops and a slash nobody can read
-    '~': { w: 1.15, s: [[[.04, .3], [.18, .05], [.26, .4], [.12, .95], [.3, .8], [.46, .35], [.5, .1], [.58, .5], [.48, .9], [.66, .7], [.78, .2], [.92, .05], [.86, .55], [.98, .98], [1.1, .6]]] },
+    '~': { w: 1.25, s: [
+      [[.06, .25], [.22, .04], [.30, .45], [.10, .96], [.34, .9]],                                   // a first digit, half formed
+      circ(.68, .34, .22, -1.2, TAU - 1.6, 12).concat([[.58, .62], [.78, .98], [.96, .7]]),           // a second one
+      [[.0, .55], [.16, .3], [.26, .7], [.42, .28], [.52, .74], [.68, .3], [.80, .72], [.94, .34], [1.06, .7], [1.16, .4]]] },   // scribbled over
     ' ': { w: .3, s: [] },
   };
   function strokes(g, x, y, size, text, o) {

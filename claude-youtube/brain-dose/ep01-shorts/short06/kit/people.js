@@ -157,11 +157,13 @@
     LO({ root: [.03, -.97], lean: 27, bend: 8, tst: 1.01, head: { tilt: 36, dx: .05 }, expr: 'neutral', aF: am(.62, .46, 'grip', -1, -10, 'front'), aB: am(.52, .52, 'grip', -1, -10, 'back'), fr: 8, settle: 1 })] };   // 3 held
 
   // ================================================================== the readers
-  const RD = d => KEY('card_catch_read', d);
+  // held at the chest by both hands (the page draws the paper over the hands: between info.handF and info.handB)
+  const RDK = x2 => X(STAND, X({ turn: .3, tuck: .5, root: [0, -.98], lean: 3, lB: lg(-.12, 0, -2), lF: lg(.12, 0, 3), head: { tilt: 22, dx: .04 }, expr: 'neutral',
+    aF: am(.42, .30, 'grip', -1, -80, 'front'), aB: am(.30, .32, 'grip', -1, -80, 'back') }, x2));
   NEW.s06_read = { loop: false, follow: true, hero: 0, keys: [
-    X(RD(5), { head: { tilt: 20 }, expr: 'neutral', fr: 4 }),                                                        // 0 reading
-    X(RD(5), { head: { tilt: 16 }, expr: 'neutral', aF: am(.46, .02, 'open', -1, -60, 'front'), fr: 2 }),           // 1 the near hand lifts: a page turn
-    X(RD(5), { head: { tilt: 22 }, expr: 'neutral', fr: 8, settle: 1 })] };                                         // 2 reading on
+    RDK({ fr: 4 }),                                                                                                   // 0 reading
+    RDK({ head: { tilt: 16 }, aF: am(.50, .12, 'open', -1, -40, 'front'), fr: 2 }),                                  // 1 the near hand lifts: a page turn
+    RDK({ head: { tilt: 24 }, fr: 8, settle: 1 })] };                                                                // 2 reading on
 
   // ---- register (never replacing an existing pose)
   const names = [];

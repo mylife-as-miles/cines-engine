@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short 05: Would You Still Love It If AI Made It?</title>
+<!--
+  Brain Dose Short 05, "Would You Still Love It If AI Made It?" (Sam's museum, 9:16). Owner: the Short 05 director.
+  Contract: canvas #c 1080x1920; window.draw('short05', t), t = seconds on the Short's clock (0 = first frame = 0.000 s
+  of short05 vo.wav); window.CUES (design/cues.json); window.READY; window.BOARD (the key drawings). 24 fps, drawings on
+  2s (floor(t*12)), 1s only inside the declared windows. Deterministic: no Math.random, no clock.
+  Timing: every beat hangs on a word of Sound's line ids (S5_1 .. S5_12) through S05.W; src/s05_timing.js is the word
+  table (tools/retime.js). Nothing narrated is hard-coded in seconds. The length is the last word's end + 3.0 s.
+  Kits (read-only): POPW / POPP / BDR, and Short 05's own: kit/world.js (POPW.short05: the gallery, THE painting, the
+  grid pictures, plaques, rope, magnifier, scraps, the card and the boards) and kit/people.js (POPP.short05: the s05_*
+  poses, the two viewers, the imagined painter).
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="../kit/world.js"></script>
+<script src="../kit/people.js"></script>
+<script src="s05_timing.js"></script>
+<script src="s05_common.js"></script>
+<script>
+'use strict';
+const { q12, clamp, lerp, smooth, easeOut, easeIn, D12, W } = S05;
+POPW.setPalette('editorial');
+const K = POPW.short05, P5 = POPP.short05, TOK = K.TOK, G = K.G, LW = 2.75;
+
+// ===================================================================================== the timeline (every beat on a word)
+const Wd = (l, w, n) => W(l, w, n).t0, We = (l, w, n) => W(l, w, n).t1;
+const T = {};
+function buildT() {
+  // ---- GALLERY: frame 0 already moves (Sam tracing the line in the air)
+  T.rate = q12(Wd('S5_1', 'Rate'));                                     // RATE THIS 1–10 flashes in above the frame
+  T.tiptoe = q12(Math.max(T.rate + 6 / 12, Wd('S5_1', 'out') - 0.1));   // the guard rises on tiptoe beside HUMAN (shoe taps)
+  T.flick = q12(Math.max(T.tiptoe + 8 / 12, We('S5_1', 'ten') + 0.02)); // the flick: 4 frames on 1s ...
+  T.click = T.flick + 4 / 24;                                           // ... the plaque lands on AI: the BRASS CLICK
+  T.recoil = T.click + 2 / 24;                                          // Sam recoils; his fingertip stays where it was (1s)
+  // ---- TIGHT: the line; the imagined painter tries the curve again and again
+  T.tight = q12(Math.max(T.recoil + 1.0, Wd('S5_3', 'Sam') - 0.25));
+  T.tries = ['thought', 'crooked', 'took', 'hours', 'perfect'].map(w => q12(Wd('S5_3', w)));
+  T.tries[0] = Math.max(T.tries[0], T.tight + 4 / 12);
+  for (let i = 1; i < T.tries.length; i++) T.tries[i] = Math.max(T.tries[i], T.tries[i - 1] + 6 / 12);
+  T.poof = q12(Math.max(T.tries[4] + 8 / 12, Wd('S5_4', 'Two')));      // the painter vanishes
+  // ---- MAGNIFY: the same wobble through a magnifying glass
+  T.mag = q12(Math.max(T.poof + 4 / 12, Wd('S5_4', 'later') - 0.05));
+  T.squeak = q12(Math.max(T.mag + 6 / 12, Wd('S5_4', 'glitch')));      // the glass stops on the wobble: one tiny squeak
+  // ---- GRID: the frame shrinks into 5 x 6; the source card; the frames settle like playing cards
+  T.grid = q12(Math.max(T.squeak + 8 / 12, Wd('S5_5', 'In') - 0.1));
+  T.src = q12(Math.max(T.grid + 6 / 12, Wd('S5_5', 'Lucas')));
+  const d0 = q12(Math.max(T.grid + 8 / 12, Wd('S5_5', 'Bellaiche'))), d1 = q12(Math.max(d0 + 2, Wd('S5_5', 'paintings')));
+  T.deal = DEAL_ORDER.map((c, k) => d0 + Math.round(k * (d1 - d0) / (DEAL_ORDER.length - 1) * 12) / 12);
+  // ---- VIEWERS: two viewers, identical copies; the labels shuffle, then settle on HUMAN and AI
+  T.viewers = q12(Math.max(T.deal[T.deal.length - 1] + 8 / 12, Wd('S5_6', 'They') - 0.15));
+  T.shuf = q12(Math.max(T.viewers + 4 / 12, Wd('S5_6', 'labels')));
+  T.setL = q12(Math.max(T.shuf + 10 / 12, Wd('S5_6', 'human')));      // click 1: HUMAN
+  T.setR = q12(Math.max(T.setL + 6 / 12, Wd('S5_6', 'AI')));          // click 2: AI
+  T.same = q12(Wd('S5_6', 'Same'));
+  // ---- RESULTS: back to the grid; BEAUTY, DEPTH, VALUE unfold beneath HUMAN, one per beat
+  T.results = q12(Math.max(T.same + 8 / 12, Wd('S5_7', 'On') - 0.1));
+  T.human = q12(Math.max(T.results + 6 / 12, Wd('S5_7', 'paintings')));
+  T.beauty = q12(Wd('S5_7', 'beauty')); T.depth = q12(Math.max(T.beauty + 4 / 12, Wd('S5_7', 'depth'))); T.value = q12(Math.max(T.depth + 4 / 12, Wd('S5_7', 'value')));
+  // ---- FLIP: tilt all thirty forward as he asks; turn them over together on "All thirty"; every back reads AI
+  T.flipShot = q12(Math.max(T.value + 10 / 12, Wd('S5_8', 'How') - 0.1));
+  T.tilt0 = T.flipShot + 6 / 12; T.tilt1 = q12(Math.max(T.tilt0 + 8 / 12, We('S5_8', 'make')));
+  T.clack = q12(Math.max(T.tilt1 + 6 / 12, Wd('S5_9', 'All')));       // the turn lands: the WOODEN CLACK (1s window before it)
+  T.turn = T.clack - 4 / 24;
+  // ---- BIAS: one frame swings back to the gallery; ANTI-AI BIAS above the magnifying glass; the card clears
+  T.swing = q12(Math.max(T.clack + 12 / 12, Wd('S5_10', 'The') - 0.1));
+  T.bias = T.swing + 12 / 12;                                           // the cut to the gallery (the glass on the wobble)
+  T.anti = q12(Math.max(T.bias + 2 / 12, Wd('S5_10', 'anti')));
+  T.srcOut = q12(Math.max(T.anti + 8 / 12, We('S5_10', 'bias') + 0.15));
+  // ---- MATCH: the opening composition; Sam's eyes drift to the plaque; the guard quietly unhooks the rope
+  T.match = q12(Math.max(T.srcOut + 2 / 12, Wd('S5_11', 'The') - 0.1));
+  T.drift = q12(Math.max(T.match + 6 / 12, Wd('S5_11', 'changed')));
+  T.gGo = q12(Math.max(T.match + 6 / 12, Wd('S5_11', 'changed') + 0.2));   // the guard walks to post B
+  const V = S05.VO();
+  T.last = V.words[V.words.length - 1].t1;
+  T.end = Math.round((T.last + 3.0) * 24) / 24;                         // the guard's three silent seconds, then cut
+  T.frames = Math.round(T.end * 24);
+  // the guard's timetable (walk -> unhook -> drag B to the plaque -> hook -> proud)
+  T.gArrive = T.gGo + GUARD.walkDrawings / 12;
+  T.unhook = q12(Math.max(T.gArrive + 2 / 12, Wd('S5_12', 'exactly')));
+  T.drag = q12(Math.max(T.unhook + 8 / 12, T.last + 0.1));              // the tail: he drags the post (no narration)
+  T.plant = T.drag + GUARD.dragDrawings / 12;
+  T.hook = T.plant + 4 / 12;                                            // the clasp click
+  T.hookClick = T.hook + 2 / 24;
+  T.proud = T.hook + 6 / 12;
+}
+
+// ===================================================================================== helpers
+const dr = (t, c) => D12(t) - D12(c);
+const f24 = (t, c) => Math.floor((t - c) * 24 + 1e-6);
+const prog = (t, c, n) => { const k = dr(t, c); if (k < 0) return 0; if (k >= n) return 1; return (k + 1) / (n + 1); };
+const eprog = (t, c, n, ease) => (ease || smooth)(prog(t, c, n));
+const on = (t, c) => t >= c - 1e-6;
+const pick = (t, list) => { let v = list[0][1]; for (const [a, x] of list) if (t >= a - 1e-6) v = x; return v; };
+const field = (g, col) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, 1080, 1920); g.restore(); };
+const PROBE = (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(4, 4) : Object.assign(document.createElement('canvas'), { width: 4, height: 4 })).getContext('2d');
+const probeFig = (who, o) => { PROBE.setTransform(1, 0, 0, 1, 0, 0); return POPP.figure(PROBE, who, o); };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+const P2 = v => Array.isArray(v) ? v : [v.x, v.y];
+// a figure whose pointing fingertip lands exactly on `tip` (scene px): probe, correct the aim, draw
+function figTip(g, who, o, tip) {
+  let aimF = tip.slice();
+  for (let k = 0; k < 2; k++) { const i = probeFig(who, Object.assign({}, o, { aimF, tips: true })); if (!i.tipF) break; aimF = add(aimF, sub(tip, P2(i.tipF))); }
+  return POPP.figure(g, who, Object.assign({}, o, { aimF, tips: true }));
+}
+
+// ===================================================================================== the gallery (GALLERY, MAGNIFY, BIAS, MATCH)
+const PB = G.painting;
+const LINE = u => K.lineAt(PB, u);
+const SAM = { x: G.sam.x, y: G.sam.y, scale: G.sam.scale, facing: -1 };
+const GRD = { x: G.guard.x, y: G.guard.y, scale: G.guard.scale, facing: -1 };
+const PLQ = G.plaque;
+const PLAQUE_EDGE = [PLQ.x + PLQ.w / 2 - 22, PLQ.y - 6 + PLQ.h / 2 + 4];      // where his glove meets the plaque
+const GUARD = { walkDrawings: 14, dragDrawings: 14, unhookX: 548, dragTo: 372 };
+// the trace: the fingertip runs up and down the near half of the line, on 2s
+const TRACE = [.86, .8, .72, .64, .57, .52, .5, .55, .62, .7, .78, .84];
+function traceU(t) { const k = D12(t); return TRACE[k % TRACE.length]; }
+// Sam in the opening
+function samGallery(g, t, lw) {
+  const base = Object.assign({}, SAM, { lw });
+  if (t < T.recoil) {
+    const d = D12(t) % 6 < 2 ? 0 : D12(t) % 6 < 4 ? 1 : 2;
+    return figTip(g, 'sam', Object.assign(base, { pose: 's05_sam_trace', drawing: d }), LINE(traceU(t)));
+  }
+  const held = LINE(traceU(T.recoil - 1e-3)), f = f24(t, T.recoil);
+  const d = f < 2 ? 0 : f < 4 ? 1 : t < T.recoil + 6 / 12 ? 2 : 3;
+  return figTip(g, 'sam', Object.assign(base, { pose: 's05_sam_recoil', drawing: d }), held);
+}
+// the guard in the opening: stand, tiptoe at the plaque, the flick (1s), down, proud
+function guardGallery(t) {
+  const o = Object.assign({}, GRD);
+  if (t < T.tiptoe) return Object.assign(o, { pose: 's05_g_stand', drawing: Math.floor(D12(t) / 10) % 2 });
+  if (t < T.flick) { const k = dr(t, T.tiptoe); return Object.assign(o, { pose: 's05_g_tiptoe', drawing: Math.min(2, k), aimF: PLAQUE_EDGE }); }
+  const f = f24(t, T.flick);
+  if (f < 2) return Object.assign(o, { pose: 's05_g_flip', drawing: 0, aimF: PLAQUE_EDGE });
+  if (f < 4) return Object.assign(o, { pose: 's05_g_flip', drawing: 1, aimF: PLAQUE_EDGE });
+  return Object.assign(o, { pose: 's05_g_flip', drawing: t < T.click + 4 / 12 ? 2 : 3 });
+}
+function plaqueGallery(t) {
+  if (t < T.flick) return { text: 'HUMAN' };
+  const f = f24(t, T.flick);
+  if (f >= 4) return { text: 'AI' };
+  return { flip: { u: [.22, .45, .62, .85][f], from: 'HUMAN', to: 'AI' } };
+}
+// the tail, one state for the guard, post B and the rope: walk to B, unhook (the clasp in his near glove), push B ahead
+// of him to the plaque (B in the near glove, the clasp in the far one), plant it, hook the clasp on it, proud
+const POST_H = 196 * .9;
+const postTop = (x, tilt, f) => [x + Math.sin(tilt) * POST_H * f, G.postB.y - Math.cos(tilt) * POST_H * f];
+function endState(t) {
+  const A = [G.postA.x, G.postA.y], B0 = [G.postB.x, G.postB.y], o = Object.assign({}, GRD);
+  const st = { A, B: B0, tiltB: 0, rope: 'hooked', hand: 'F' };
+  if (!T.gGo || t < T.gGo) return Object.assign(st, { guard: Object.assign(o, { pose: 's05_g_flip', drawing: 3 }) });
+  if (t < T.gArrive) { const k = dr(t, T.gGo); return Object.assign(st, { guard: Object.assign(o, { facing: 1, pose: 's05_g_walk', drawing: k % 8, x: lerp(GRD.x, GUARD.unhookX, k / GUARD.walkDrawings) }) }); }
+  if (t < T.drag) {
+    const d = t < T.unhook ? 0 : f24(t, T.unhook) < 2 ? 1 : 2;
+    if (d >= 1 && f24(t, T.unhook) >= 2) st.rope = 'held';
+    return Object.assign(st, { guard: Object.assign(o, { facing: 1, x: GUARD.unhookX, pose: 's05_g_reach', drawing: d, aimF: d < 2 ? postTop(B0[0], 0, .93) : [GUARD.unhookX + 40, 1340] }) });
+  }
+  if (t < T.plant) {
+    const k = dr(t, T.drag), u = k / GUARD.dragDrawings, gx = lerp(GUARD.unhookX + 20, GUARD.dragTo, u), bx = gx - 66, tilt = .22;
+    return Object.assign(st, { B: [bx, B0[1]], tiltB: tilt, rope: 'held', hand: 'B',
+      guard: Object.assign(o, { facing: -1, pose: 's05_g_carry', drawing: k % 8, x: gx, aimF: postTop(bx, tilt, .62), aimB: [gx + 34, 1336] }) });
+  }
+  const bx = GUARD.dragTo - 66, hookB = postTop(bx, 0, .93);
+  if (t < T.proud) {
+    const d = t < T.hook ? 0 : f24(t, T.hook) < 2 ? 1 : 2;
+    return Object.assign(st, { B: [bx, B0[1]], rope: on(t, T.hookClick) ? 'hooked' : 'held', hand: 'F',
+      guard: Object.assign(o, { facing: -1, x: GUARD.dragTo, pose: 's05_g_hook', drawing: d, aimF: hookB }) });
+  }
+  return Object.assign(st, { B: [bx, B0[1]], guard: Object.assign(o, { facing: -1, x: GUARD.dragTo, pose: 'heel_click', drawing: Math.min(4, dr(t, T.proud)) }) });
+}
+// the opening set and everyone in it (also the MATCH and the tail). opts: {sam (fn), guard (opts), plaque, rate, lw}
+function gallerySet(g, t, lw, o) {
+  K.gallery(g, { lw });
+  const pa = K.painting(g, PB.x, PB.y, PB.w, PB.h, { lw });
+  if (o.rate != null) K.board(g, 'RATE THIS 1–10', G.rate.x, G.rate.y, { t: o.rate, size: 50, lw });
+  // back plane: the plaque stand, the posts and the rope
+  K.plaqueStand(g, Object.assign({ lw }, o.plaque));
+  const rs = o.rope || { A: [G.postA.x, G.postA.y], B: [G.postB.x, G.postB.y], tiltB: 0, rope: 'hooked' };
+  const pA = K.post(g, rs.A[0], rs.A[1], .9, { lw });
+  const pB = K.post(g, rs.B[0], rs.B[1], .9, { lw, tilt: rs.tiltB });
+  let gi = null;
+  // the guard (in front of the posts)
+  if (o.guard) gi = POPP.figure(g, 'guard', Object.assign({ lw }, o.guard));
+  if (rs.rope === 'hooked') K.rope(g, pA.hook, pB.hook, { sag: 60 });
+  else if (rs.rope === 'held' && gi) {
+    const hv = gi['hand' + (rs.hand || 'F')], hf = hv ? P2(hv) : pB.hook;
+    K.rope(g, pA.hook, hf, { sag: Math.max(30, 140 - Math.abs(hf[0] - pA.hook[0]) * .15), free: true });
+  }
+  if (gi && o.guard && /s05_g_(reach|hook|carry)/.test(o.guard.pose)) POPP.figure(g, 'guard', Object.assign({ lw, layer: 'arms' }, o.guard));
+  const si = o.sam ? o.sam(g) : null;
+  return { pa, si, gi };
+}
+function shotGALLERY(t, g) {
+  const lw = LW;
+  gallerySet(g, t, lw, {
+    rate: on(t, T.rate) ? t - T.rate : null,
+    plaque: plaqueGallery(t), guard: guardGallery(t),
+    sam: gg => samGallery(gg, t, lw),
+  });
+}
+// MAGNIFY / BIAS: medium on the line, Sam holding the glass over it
+const MAGCAM = { k: 1.5, px: 640, py: 900, fx: 540, fy: 960 };
+const LENS_U = .62;
+function magnifySet(g, t, lw, o) {
+  K.gallery(g, { lw });
+  const pa = K.painting(g, PB.x, PB.y, PB.w, PB.h, { lw });
+  K.plaqueStand(g, { lw, text: 'AI' });
+  const pA = K.post(g, G.postA.x, G.postA.y, .9, { lw }), pB = K.post(g, G.postB.x, G.postB.y, .9, { lw });
+  POPP.figure(g, 'guard', Object.assign({}, GRD, { lw, pose: 's05_g_flip', drawing: 3 }));
+  K.rope(g, pA.hook, pB.hook, { sag: 60 });
+  // the lens over the wobble; the glass rides in, stops (the squeak), a tiny jiggle
+  const L0 = LINE(LENS_U), r = 62;
+  const j = o.jig || [0, 0], cx = L0[0] + j[0], cy = L0[1] + j[1];
+  const rot = .55;
+  const grip = [cx + Math.cos(rot) * (r * 1.28 + 71 * .55 * 1.15), cy + Math.sin(rot) * (r * 1.28 + 71 * .55 * 1.15)];
+  const so = Object.assign({}, SAM, { lw, pose: 's05_sam_magnify', drawing: o.d || 0, aimF: grip });
+  POPP.figure(g, 'sam', so);
+  const box = pa.canvas;
+  K.magnifier(g, cx, cy, r, { rot, lw, lens: (gg, x, y, rr) => { gg.save(); gg.translate(x, y); gg.scale(2.2, 2.2); gg.translate(-x, -y); K.painting(gg, PB.x, PB.y, PB.w, PB.h, { lw: lw / 2.2 }); gg.restore(); } });
+  POPP.figure(g, 'sam', Object.assign({}, so, { layer: 'arms' }));
+  return { lens: [cx, cy], r };
+}
+function shotMAGNIFY(t, g) {
+  const cam = S05.camAt(t, [{ t: T.mag, k: 1.38, px: 660, py: 920 }, { t: T.squeak, ...MAGCAM, ease: 'out' }]);
+  const lw = LW / cam.k;
+  g.save(); S05.applyCam(g, cam);
+  // the glass rides in from the right until the squeak, then a tiny jiggle (1s window)
+  let jig = [0, 0];
+  if (t < T.squeak) { const u = eprog(t, T.mag, Math.max(1, dr(T.squeak, T.mag) - 1), easeOut); jig = [lerp(90, 0, u), lerp(40, 0, u)]; }
+  else { const f = f24(t, T.squeak); jig = f < 6 ? [[2, -1], [-1.5, .5], [1, 0], [-.5, 0], [0, 0], [0, 0]][f] : [0, 0]; }
+  const d = t < T.squeak ? 0 : 1 + (Math.floor(dr(t, T.squeak) / 6) % 2);
+  magnifySet(g, t, lw, { jig, d });
+  g.restore();
+}
+function shotBIAS(t, g) {
+  const cam = MAGCAM, lw = LW / cam.k;
+  g.save(); S05.applyCam(g, cam);
+  const m = magnifySet(g, t, lw, { d: 1 + (Math.floor(dr(t, T.bias) / 6) % 2) });
+  g.restore();
+  // ANTI-AI BIAS above the glass (screen px)
+  const lx = S05.toFrame(cam, m.lens[0], m.lens[1]);
+  if (on(t, T.anti)) K.board(g, 'ANTI-AI BIAS', 500, Math.min(lx[1] - m.r * cam.k - 120, 560), { t: t - T.anti, size: 64 });
+  srcCard(g, t);
+}
+function shotMATCH(t, g) {
+  const lw = LW;
+  const k = dr(t, T.drift), tilt = on(t, T.drift) ? lerp(-6, 18, Math.min(1, (k + 1) / 4)) : -6;
+  const glass = [SAM.x - 70, 1250], ES = endState(t);
+  gallerySet(g, t, lw, {
+    plaque: { text: 'AI' }, guard: ES.guard, rope: ES,
+    sam: gg => {
+      const so = Object.assign({}, SAM, { lw, pose: 's05_sam_lower', drawing: Math.floor(D12(t) / 10) % 2, aimF: glass, mod: { head: { tilt } }, expr: on(t, T.drift) ? 'notice' : 'neutral' });
+      const i = POPP.figure(gg, 'sam', so);
+      K.magnifier(gg, glass[0] - 10, glass[1] + 92, 40, { rot: -Math.PI / 2 + .12, lw });
+      POPP.figure(gg, 'sam', Object.assign({}, so, { layer: 'arms' }));
+      return i;
+    },
+  });
+}
+
+// ===================================================================================== TIGHT: the line, and the imagined painter
+const TIGHTCAM = { k: 2.3, px: 540, py: 852, fx: 540, fy: 620 };
+const SCRAP = { x: 690, y: 1200, s: 1.25 };
+function shotTIGHT(t, g) {
+  const cam = S05.camAt(t, [{ t: T.tight, k: 2.15, px: 540, py: 860, fx: 540, fy: 640 }, { t: T.poof + 6 / 12, ...TIGHTCAM, ease: 'linear' }]);
+  const lw = LW / cam.k;
+  g.save(); S05.applyCam(g, cam);
+  K.gallery(g, { lw });
+  K.painting(g, PB.x, PB.y, PB.w, PB.h, { lw });
+  g.restore();
+  // the imagined painter (screen px): an outline figure at a scrap pad, trying the curve again and again
+  const gone = on(t, T.poof) ? dr(t, T.poof) : -1;
+  if (gone >= 4) return;
+  g.save();
+  if (gone >= 0) g.globalAlpha = [1, .7, .4, .15][gone];
+  // the imagination's field: a soft paper glow behind the painter
+  g.save(); g.globalAlpha *= .1; g.fillStyle = TOK.paper; g.beginPath(); g.ellipse(560, 1240, 470, 290, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  // the pile of failed tries (crumpled) on the floor
+  let tryN = 0; for (let i = 0; i < T.tries.length; i++) if (on(t, T.tries[i])) tryN = i + 1;
+  const pile = [[880, 1440, 1.0, .3], [800, 1456, .92, -.6], [940, 1462, .95, 1.2], [730, 1468, .9, 2.1]];
+  for (let i = 0; i < Math.min(pile.length, Math.max(0, tryN - 1)); i++) K.scrap(g, pile[i][0], pile[i][1], pile[i][2], { crumple: 1, seed: 11 + i, rot: pile[i][3] });
+  // the pad on its easel legs
+  g.strokeStyle = TOK.forestLine; g.lineWidth = 3; g.beginPath(); g.moveTo(SCRAP.x - 90, 1480); g.lineTo(SCRAP.x - 40, 1300); g.moveTo(SCRAP.x + 90, 1480); g.lineTo(SCRAP.x + 40, 1300); g.stroke();
+  // the current try: the stroke draws over 4 drawings, holds, then (if not the last) crumples away as the next begins
+  let u = 0, cr = 0, wob = 1;
+  if (tryN > 0) {
+    const c = T.tries[tryN - 1], k = dr(t, c);
+    u = Math.min(1, (k + 1) / 4); wob = tryN === T.tries.length ? .35 : 1;
+    const next = T.tries[tryN];
+    if (next != null && dr(next, c) - k <= 2 && k >= 4) cr = (k - (dr(next, c) - 2) + 1) / 3;
+  }
+  const sp = K.scrap(g, SCRAP.x, SCRAP.y, SCRAP.s, { u, crumple: cr * .45, wob: tryN * 1.3, wobble: wob, lw: 2.75 });
+  // the painter (an outline: Sam's imagining), facing the pad; the brush tip rides the stroke
+  const tip = sp ? sp.tip : [SCRAP.x - 70, SCRAP.y - 40];
+  const pd = tryN > 0 && u < 1 ? (dr(t, T.tries[tryN - 1]) % 3) : 3;
+  POPP.figure(g, P5.cast.painter, { x: 380, y: 1480, scale: .6, facing: 1, pose: 's05_p_paint', drawing: pd, aimF: [tip[0] - 14, tip[1] + 22], lw: 2.6,
+    absent: true, absentColor: TOK.paper, absentFill: TOK.forest });
+  g.restore();
+  if (gone >= 0 && gone < 4) {   // the poof: a few dust ticks where he stood
+    g.save(); g.strokeStyle = TOK.paper; g.lineWidth = 3; g.lineCap = 'round'; g.globalAlpha = [1, .8, .5, .2][gone];
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, r0 = 70 + gone * 40, r1 = r0 + 26; g.beginPath(); g.moveTo(400 + Math.cos(a) * r0, 1300 + Math.sin(a) * r0); g.lineTo(400 + Math.cos(a) * r1, 1300 + Math.sin(a) * r1); g.stroke(); }
+    g.restore();
+  }
+}
+
+// ===================================================================================== the grid (GRID, RESULTS, FLIP, BIAS's swing)
+const GR = { cols: 5, rows: 6, cw: 164, ch: 150, fw: 146, fh: 110 };
+const cellXY = i => [540 + ((i % 5) - 2) * GR.cw, 495 + Math.floor(i / 5) * GR.ch];
+const HERO = K.HERO;
+// the deal: row by row, from the top, the hero already there
+const DEAL_ORDER = [...Array(30).keys()].filter(i => i !== HERO);
+// the study's labels at random: 15 HUMAN, 15 AI (seeded)
+const LABELS = (() => { const R = K.rng(2023), a = [...Array(30).keys()].map(i => ({ i, r: R() })).sort((x, y) => x.r - y.r); const L = []; a.forEach((x, k) => { L[x.i] = k < 15 ? 'HUMAN' : 'AI'; }); return L; })();
+function card(g, i, x, y, o) {
+  // o: {alpha, turnA (deg: 0 face up, 180 back up), tilt (deg forward, about the bottom edge), rot, s, plaque (text)}
+  const s = o.s || 1, w = GR.fw * s, h = GR.fh * s, lw = o.lw || LW * .8;
+  const a = ((o.turnA || 0) + (o.tilt || 0)) * Math.PI / 180, sy = Math.cos(a);
+  g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot);
+  if (o.tilt && !o.turnA) { g.translate(0, h / 2); g.scale(1, Math.max(.02, sy)); g.translate(0, -h / 2); }
+  else g.scale(1, Math.max(.02, Math.abs(sy)) * (sy < 0 ? 1 : 1));
+  if (sy >= 0) K.thumb(g, i, 0, 0, w, h, { lw });
+  else K.frameBack(g, 0, 0, w, h, { lw, tag: 'AI' });
+  if (o.tilt && sy > 0) { g.fillStyle = 'rgba(27,24,32,' + (.25 * (1 - sy)).toFixed(3) + ')'; g.fillRect(-w / 2, -h / 2, w, h); }
+  g.restore();
+  if (o.plaque) K.plaque(g, x, y + h / 2 + 18 * s, 104 * s, 24 * s, { text: o.plaque, lw: lw * .8, size: 14 * s, sy: o.plaqueSy == null ? 1 : o.plaqueSy });
+}
+function dealPose(t, i) {
+  // a card's flight in: 3 drawings (from the deck at the bottom, a spin), then it lies flat
+  const k = DEAL_ORDER.indexOf(i), c = T.deal[k];
+  if (!on(t, c)) return null;
+  const n = dr(t, c), [x, y] = cellXY(i);
+  if (n === 0) return { x: lerp(540, x, .35), y: lerp(1700, y, .35), rot: (i % 2 ? .5 : -.45), s: 1.15 };
+  if (n === 1) return { x: lerp(540, x, .85), y: lerp(1700, y, .85), rot: (i % 2 ? .12 : -.1), s: 1.05 };
+  if (n === 2) return { x: x + (i % 2 ? -4 : 4), y: y - 6, rot: (i % 2 ? -.03 : .03), s: 1 };
+  return { x, y, rot: 0, s: 1 };
+}
+function srcCard(g, t) {
+  if (!on(t, T.src)) return;
+  if (on(t, T.srcOut)) {   // clears: a 2-drawing wipe off
+    const k = dr(t, T.srcOut); if (k >= 2) return;
+    g.save(); g.beginPath(); g.rect(60, 250, 900 * (1 - (k + 1) / 3), 120); g.clip(); K.sourceCard(g, 60, 272, {}); g.restore(); return;
+  }
+  K.sourceCard(g, 60, 272, { t: t - T.src });
+}
+function shotGRID(t, g) {
+  field(g, TOK.forest);
+  const kBig = 900 / GR.fw, [hx, hy] = cellXY(HERO);
+  const cam = S05.camAt(t, [{ t: T.grid, k: kBig, px: hx, py: hy, fx: 540, fy: 900 }, { t: T.grid + 2 / 12, k: kBig, px: hx, py: hy, fx: 540, fy: 900 },
+    { t: T.grid + 16 / 12, k: 1, px: 540, py: 960, ease: 'smooth' }]);
+  g.save(); S05.applyCam(g, cam);
+  gridWall(g, LW / cam.k);
+  for (const i of DEAL_ORDER) { const p = dealPose(t, i); if (p) card(g, i, p.x, p.y, { rot: p.rot, s: p.s, lw: LW * .8 / cam.k }); }
+  card(g, HERO, hx, hy, { lw: LW * .8 / cam.k });
+  g.restore();
+  srcCard(g, t);
+}
+function gridWall(g, lw) {
+  // the grid's wall: forest with the gallery's cornice lines, faint
+  g.save(); g.strokeStyle = TOK.forestLine; g.globalAlpha = .25; g.lineWidth = lw;
+  for (let i = 0; i < 30; i++) { const [x, y] = cellXY(i); g.strokeRect(x - GR.fw / 2 - 6, y - GR.fh / 2 - 6, GR.fw + 12, GR.fh + 12); }
+  g.restore();
+}
+// RESULTS: the grid with its labels, pulled up; HUMAN / AI below; the words unfold under HUMAN
+const RESCAM = { k: .7, px: 540, py: 870, fx: 540, fy: 700 };
+function shotRESULTS(t, g) {
+  field(g, TOK.forest);
+  const cam = S05.camAt(t, [{ t: T.results, k: 1, px: 540, py: 960 }, { t: T.results + 6 / 12, ...RESCAM, ease: 'smooth' }]);
+  g.save(); S05.applyCam(g, cam);
+  gridWall(g, LW / cam.k);
+  for (let i = 0; i < 30; i++) { const [x, y] = cellXY(i); card(g, i, x, y, { lw: LW * .8 / cam.k, plaque: LABELS[i] }); }
+  g.restore();
+  if (on(t, T.human)) {
+    const k = dr(t, T.human), sy = k === 0 ? .3 : k === 1 ? .8 : 1;
+    K.plaque(g, 300, 1090, 250, 76, { text: 'HUMAN', size: 38, sy });
+    K.plaque(g, 780, 1090, 250, 76, { text: 'AI', size: 38, sy });
+  }
+  const unf = (c) => on(t, c) ? Math.min(1, [.25, .6, .9, 1][Math.min(3, dr(t, c))]) : 0;
+  K.word(g, 'BEAUTY', 300, 1185, { u: unf(T.beauty), size: 44, chevron: true });
+  K.word(g, 'DEPTH', 300, 1263, { u: unf(T.depth), size: 44, chevron: true });
+  K.word(g, 'VALUE', 300, 1341, { u: unf(T.value), size: 44, chevron: true });
+  srcCard(g, t);
+}
+// FLIP: the labels fold away, the grid comes back to full, all thirty tilt forward, then turn over together (1s)
+function shotFLIP(t, g) {
+  field(g, TOK.forest);
+  const cam = S05.camAt(t, [{ t: T.flipShot, ...RESCAM }, { t: T.flipShot + 6 / 12, k: 1, px: 540, py: 960, ease: 'smooth' }], {});
+  g.save(); S05.applyCam(g, cam);
+  gridWall(g, LW / cam.k);
+  const tiltA = on(t, T.tilt0) ? 32 * smooth(Math.min(1, (dr(t, T.tilt0) + 1) / Math.max(1, dr(T.tilt1, T.tilt0)))) : 0;
+  let turnA = 0;
+  if (on(t, T.turn)) { const f = f24(t, T.turn); turnA = f >= 4 ? 180 : [60, 100, 135, 165][f]; }
+  const plaqueSy = Math.max(0, 1 - (dr(t, T.flipShot) + 1) / 3);
+  for (let i = 0; i < 30; i++) {
+    const [x, y] = cellXY(i);
+    if (turnA >= 180) card(g, i, x, y, { lw: LW * .8 / cam.k, turnA: 180 });
+    else if (turnA > 0) card(g, i, x, y, { lw: LW * .8 / cam.k, turnA: turnA, tilt: 0 });
+    else card(g, i, x, y, { lw: LW * .8 / cam.k, tilt: tiltA, plaque: plaqueSy > 0 ? LABELS[i] : null, plaqueSy });
+  }
+  g.restore();
+  // the words fold back up as the shot starts
+  const fold = 1 - Math.min(1, (dr(t, T.flipShot) + 1) / 3);
+  if (fold > 0) {
+    K.plaque(g, 300, 1090, 250, 76, { text: 'HUMAN', size: 38, sy: fold }); K.plaque(g, 780, 1090, 250, 76, { text: 'AI', size: 38, sy: fold });
+    for (const [w, y] of [['BEAUTY', 1185], ['DEPTH', 1263], ['VALUE', 1341]]) K.word(g, w, 300, y, { u: fold, size: 44, chevron: true });
+  }
+  srcCard(g, t);
+}
+// BIAS, part 1 (the swing): the hero card turns back face up and swings forward to fill the frame, then the cut
+function shotSWING(t, g) {
+  field(g, TOK.forest);
+  const [hx, hy] = cellXY(HERO), kBig = 900 / GR.fw;
+  const cam = S05.camAt(t, [{ t: T.swing + 3 / 12, k: 1, px: 540, py: 960 }, { t: T.bias, k: kBig * 1.1, px: hx, py: hy, fx: 540, fy: 900, ease: 'in' }]);
+  g.save(); S05.applyCam(g, cam);
+  gridWall(g, LW / cam.k);
+  const k = dr(t, T.swing), heroA = k >= 3 ? 360 : [225, 270, 315][k];
+  for (let i = 0; i < 30; i++) { if (i === HERO) continue; const [x, y] = cellXY(i); card(g, i, x, y, { lw: LW * .8 / cam.k, turnA: 180 }); }
+  card(g, HERO, hx, hy, { lw: LW * .8 / cam.k, turnA: heroA % 360 === 0 ? 0 : heroA });
+  g.restore();
+  srcCard(g, t);
+}
+
+// ===================================================================================== VIEWERS: two viewers, identical copies
+const VW = [{ x: 296, facing: 1, spec: () => P5.cast.viewerA }, { x: 784, facing: -1, spec: () => P5.cast.viewerB }];
+const COPY = { y: 1095, w: 300, h: 225 };
+function labelAt(t, side) {
+  // shuffles: each side flips on its own rhythm (L every 3 drawings, R every 4, offset), then settles
+  const set = side === 0 ? T.setL : T.setR, fin = side === 0 ? 'HUMAN' : 'AI';
+  if (!on(t, T.shuf)) return { text: side === 0 ? 'AI' : 'HUMAN', sy: 1 };
+  if (on(t, set)) { const k = dr(t, set); return { text: fin, sy: k === 0 ? .35 : 1 }; }
+  const per = side === 0 ? 3 : 4, off = side === 0 ? 0 : 1, k = dr(t, T.shuf) + off, n = Math.floor(k / per), ph = k % per;
+  const seq = side === 0 ? ['HUMAN', 'AI'] : ['AI', 'HUMAN'];
+  return { text: seq[n % 2], sy: ph === 0 ? .3 : 1 };
+}
+function shotVIEWERS(t, g) {
+  field(g, TOK.cream);
+  // a plain research floor
+  g.strokeStyle = TOK.ink; g.lineWidth = LW; g.beginPath(); g.moveTo(0, 1480); g.lineTo(1080, 1480); g.stroke();
+  g.save(); g.globalAlpha = .2; for (const y of [1540, 1640]) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); } g.restore();
+  VW.forEach((v, side) => {
+    const cx = v.x + v.facing * 10, cy = COPY.y;
+    const hold = { x: v.x, y: 1500, scale: 1.12, facing: v.facing, pose: 's05_v_hold', drawing: Math.floor((D12(t) + side * 5) / 10) % 2, lw: LW,
+      aimF: [cx + v.facing * (COPY.w / 2 + 14), cy + 34], aimB: [cx - v.facing * (COPY.w / 2 + 14), cy + 40] };
+    POPP.figure(g, v.spec(), hold);
+    card(g, HERO, cx, cy, { s: COPY.w / GR.fw, lw: LW });
+    // the label hangs under the copy on two short chains
+    const L = labelAt(t, side), ly = cy + COPY.h / 2 + 52;
+    g.strokeStyle = TOK.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 60, cy + COPY.h / 2); g.lineTo(cx - 60, ly - 26); g.moveTo(cx + 60, cy + COPY.h / 2); g.lineTo(cx + 60, ly - 26); g.stroke();
+    K.plaque(g, cx, ly, 210, 56, { text: L.text, size: 30, sy: L.sy });
+  });
+  // "Same painting": a dashed ochre line joins the two copies
+  if (on(t, T.same)) {
+    const u = Math.min(1, (dr(t, T.same) + 1) / 3), x0 = VW[0].x + 10 + COPY.w / 2 + 8, x1 = VW[1].x - 10 - COPY.w / 2 - 8;
+    g.save(); g.strokeStyle = TOK.ochreDeep; g.lineWidth = 5; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(x0, COPY.y); g.lineTo(lerp(x0, x1, u), COPY.y); g.stroke(); g.restore();
+  }
+  srcCard(g, t);
+}
+
+// ===================================================================================== shots and the film
+const SHOTS = [];
+function buildShots() {
+  SHOTS.length = 0;
+  SHOTS.push(
+    { id: 'GALLERY', t0: 0, draw: shotGALLERY, what: 'the opening: Sam traces the crooked ochre line in the air; RATE THIS 1–10; the guard on tiptoe flips the plaque HUMAN -> AI (brass click); Sam recoils, fingertip still' },
+    { id: 'TIGHT', t0: T.tight, draw: shotTIGHT, what: 'tight on the line; Sam\'s imagined painter (an outline) tries the curve again and again on scrap paper; then vanishes' },
+    { id: 'MAGNIFY', t0: T.mag, draw: shotMAGNIFY, what: 'Sam inspects the same wobble through a magnifying glass (the lens shows the same painting at 2.2x); one tiny squeak' },
+    { id: 'GRID', t0: T.grid, draw: shotGRID, what: 'the frame shrinks into a 5 x 6 grid of thirty; the source card top left; the other 29 settle like playing cards' },
+    { id: 'VIEWERS', t0: T.viewers, draw: shotVIEWERS, what: 'two viewers, identical copies; the labels shuffle independently, then settle on HUMAN and AI (two offset clicks)' },
+    { id: 'RESULTS', t0: T.results, draw: shotRESULTS, what: 'the grid with its random labels; BEAUTY, DEPTH, VALUE unfold beneath HUMAN, one per beat' },
+    { id: 'FLIP', t0: T.flipShot, draw: shotFLIP, what: 'the labels fold away; all thirty tilt forward as he asks, then turn over together on "All thirty": every back reads AI (the clack)' },
+    { id: 'SWING', t0: T.swing, draw: shotSWING, what: 'one frame turns face up and swings forward, back to the gallery' },
+    { id: 'BIAS', t0: T.bias, draw: shotBIAS, what: 'the gallery: Sam\'s glass on the wobble; ANTI-AI BIAS above it; the source card clears' },
+    { id: 'MATCH', t0: T.match, draw: shotMATCH, what: 'the opening composition again: Sam\'s eyes drift from the line to the plaque; the guard unhooks the rope, then (no narration) drags the post over and ropes off just the plaque; hold; cut' },
+  );
+}
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+function film(t, g) { shotAt(t).draw(t, g); }
+
+// ===================================================================================== cues (design/cues.json)
+function cues() {
+  const C = S05.cueSheet({ frames: T.frames });
+  const { cue, cut, window1s } = C;
+  for (const s of SHOTS) cut(s.id, s.t0, s.what);
+  cue('gallery.rate', T.rate, 'text', 'RATE THIS 1–10 flashes in above the frame (3-drawing drop)', { x: 500, anchor: 'S5_1 Rate' });
+  cue('guard.tap.01', T.tiptoe + 1 / 12, 'foley', 'soft shoe tap: the guard up on tiptoe', { x: GRD.x, anchor: 'S5_1 out' });
+  cue('guard.tap.02', T.tiptoe + 3 / 12, 'foley', 'soft shoe tap (settles on his toes)', { x: GRD.x });
+  cue('plaque.click', T.click, 'foley', 'BRASS CLICK: the plaque lands on AI (the script: 2.5 s)', { x: PLQ.x, anchor: 'end of S5_1 ten' });
+  cue('sam.recoil', T.recoil, 'sync', 'Sam recoils (1s); his fingertip stays exactly where it was', { x: SAM.x });
+  window1s('flip + recoil', T.flick, T.recoil + 4 / 24);
+  T.tries.forEach((c, i) => {
+    cue('tight.rasp.' + String(i + 1).padStart(2, '0'), c, 'foley', 'dry brush rasp: the imagined painter tries the curve (try ' + (i + 1) + ', 4 drawings)', { x: 690, anchor: 'S5_3 ' + ['thought', 'crooked', 'took', 'hours', 'perfect'][i] });
+    if (i < T.tries.length - 1) cue('tight.crumple.' + String(i + 1).padStart(2, '0'), T.tries[i + 1] - 2 / 12, 'foley', 'the try crumples and drops on the pile (soft paper)', { x: 820 });
+  });
+  cue('tight.poof', T.poof, 'foley', 'the painter vanishes (a breath of air, very small)', { x: 400, anchor: 'S5_4 Two' });
+  cue('mag.squeak', T.squeak, 'foley', 'one tiny glass squeak: the glass stops on the wobble', { x: 420, anchor: 'S5_4 glitch' });
+  window1s('glass jiggle', T.squeak, T.squeak + 6 / 24);
+  cue('grid.shrink', T.grid + 2 / 12, 'sync', 'the frame shrinks into the grid (14 drawings)', { x: 540 });
+  cue('grid.src', T.src, 'text', 'source card in: Lucas Bellaiche et al. (2023) / Study 1', { x: 330, anchor: 'S5_5 Lucas' });
+  DEAL_ORDER.forEach((i, k) => cue('grid.deal.' + String(k + 1).padStart(2, '0'), T.deal[k] + 2 / 12, 'foley', 'a frame settles like a playing card (card ' + (k + 1) + ' of 29)', { x: cellXY(i)[0] }));
+  cue('view.shuffle', T.shuf, 'foley', 'the labels start to shuffle (light flap ticks, two rhythms: left every 3 drawings, right every 4)', { x: 540, anchor: 'S5_6 labels' });
+  cue('view.click.L', T.setL, 'foley', 'click 1: the left label settles on HUMAN', { x: VW[0].x, anchor: 'S5_6 human' });
+  cue('view.click.R', T.setR, 'foley', 'click 2: the right label settles on AI (offset)', { x: VW[1].x, anchor: 'S5_6 AI' });
+  cue('view.same', T.same, 'sync', 'a dashed line joins the two copies', { x: 540, anchor: 'S5_6 Same' });
+  cue('res.labels', T.human, 'text', 'HUMAN and AI plaques under the grid', { x: 540 });
+  cue('res.fold.1', T.beauty, 'foley', 'light paper fold: BEAUTY unfolds under HUMAN', { x: 300, anchor: 'S5_7 beauty' });
+  cue('res.fold.2', T.depth, 'foley', 'light paper fold: DEPTH', { x: 300, anchor: 'S5_7 depth' });
+  cue('res.fold.3', T.value, 'foley', 'light paper fold: VALUE', { x: 300, anchor: 'S5_7 value' });
+  cue('flip.tilt', T.tilt0, 'sync', 'all thirty tilt forward through the question', { x: 540 });
+  cue('flip.clack', T.clack, 'foley', 'ONE WOODEN CLACK: all thirty land face down together (half a second after the question, on "All")', { x: 540, anchor: 'S5_9 All' });
+  window1s('the turn', T.turn, T.clack + 2 / 24);
+  cue('bias.swing', T.swing, 'foley', 'one frame turns back face up and swings forward (a soft whoosh)', { x: 540, anchor: 'S5_10 The' });
+  cue('bias.room', T.bias, 'music', 'room tone returns (the gallery)', { x: 540 });
+  cue('bias.label', T.anti, 'text', 'ANTI-AI BIAS drops in above the magnifying glass', { x: 500, anchor: 'S5_10 anti' });
+  cue('bias.srcOut', T.srcOut, 'text', 'the source card clears', { x: 330 });
+  cue('match.drift', T.drift, 'sync', 'Sam\'s eyes drift from the line to the plaque', { x: SAM.x, anchor: 'S5_11 changed' });
+  cue('match.duck', Wd('S5_12', 'So'), 'music', 'duck the music under the question', { x: 540, anchor: 'S5_12 So' });
+  for (let k = 0; k < GUARD.walkDrawings; k += 4) cue('match.step.' + String(k / 4 + 1).padStart(2, '0'), T.gGo + k / 12, 'foley', 'the guard\'s small step (walking to post B)', { x: Math.round(lerp(GRD.x, GUARD.unhookX, k / GUARD.walkDrawings)) });
+  window1s('the unhook', T.unhook, T.unhook + 4 / 24);
+  cue('match.unhook', T.unhook + 2 / 24, 'foley', 'the rope\'s clasp unhooked from post B, quietly', { x: G.postB.x, anchor: 'S5_12 exactly' });
+  cue('tail.drag', T.drag, 'foley', 'the post\'s brass foot scrapes as he drags it (no narration from here)', { x: Math.round((GUARD.unhookX + GUARD.dragTo) / 2) });
+  cue('tail.plant', T.plant, 'foley', 'the post set down upright (a soft brass bump)', { x: GUARD.dragTo - 66 });
+  cue('tail.clasp', T.hookClick, 'foley', 'CLASP CLICK: the rope hooked round just the plaque', { x: GUARD.dragTo - 66 });
+  window1s('the clasp', T.hook, T.hook + 4 / 24);
+  cue('tail.heel', T.proud + 3 / 12, 'foley', 'one small proud heel click', { x: GUARD.dragTo });
+  window1s('heel click', T.proud, T.proud + 12 / 24);
+  cue('end', T.end, 'cut', 'hard cut, no end card (last word + 3.0 s)', { x: 540 });
+  return C.export({ lastWord: S05.r3(T.last), tail: 3.0 });
+}
+
+// ===================================================================================== the board
+function board() {
+  const B = [
+    ['1a', 0.5, 'frame 0 moves: Sam traces the crooked ochre line in the air'],
+    ['1b', T.flick - 1 / 12, 'RATE THIS 1–10; the guard on tiptoe beside HUMAN'],
+    ['1c', T.recoil + 10 / 12, 'the brass click: AI; Sam recoils, fingertip held'],
+    ['2a', T.tries[2] + 3 / 12, 'tight on the line: the imagined painter tries the curve again'],
+    ['3a', T.squeak + 6 / 12, 'the same wobble through a magnifying glass'],
+    ['4a', T.grid + 8 / 12, 'the frame shrinks into the grid'],
+    ['4b', T.deal[T.deal.length - 1] + 4 / 12, 'thirty paintings; the source card top left'],
+    ['5a', T.setR + 6 / 12, 'two viewers, identical copies: HUMAN and AI'],
+    ['6a', T.value + 6 / 12, 'BEAUTY, DEPTH, VALUE beneath HUMAN'],
+    ['7a', T.tilt1, 'all thirty tilt forward'],
+    ['7b', T.clack + 6 / 12, '"All thirty": every back reads AI'],
+    ['8a', T.anti + 8 / 12, 'back to the gallery: ANTI-AI BIAS above the glass'],
+    ['9a', T.unhook + 6 / 12, 'the match: eyes on the plaque; the guard unhooks the rope'],
+    ['9b', T.end - 1 / 24, 'the last frame: just the plaque roped off; cut'],
+  ];
+  return B.map(([id, t, label]) => ({ id, t: S05.r3(Math.round(t * 24) / 24), label }));
+}
+
+S05.boot({
+  modes: { short05: film },
+  init: () => { buildT(); buildShots(); window.T = T; window.BOARD = board(); },
+  cues,
+});
+</script>
+</body>
+</html>

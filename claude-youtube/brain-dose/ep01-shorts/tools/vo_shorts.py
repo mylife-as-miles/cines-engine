@@ -369,6 +369,10 @@ def retake_style(line, flags):
         # Short 04: the mirror of the high rule. 'low and even' took S4_7's three takes to 77-84 Hz (Ep01's picks: 95),
         # so a low read loses it (Shorts 01-03 had no low flag; their rules are as they were)
         s = ', '.join(p for p in s.split(', ') if p != LOW)
+    if BATCH in NEWER and any(f.startswith('no pitch reading') for f in flags):
+        # Shorts 05-06: a take pyin finds no voicing in is creaked or breathed (S6_7's "Six percent.", all three takes):
+        # the retake loses 'no lift at the end' (which drops the voice into fry) and asks for a clear, voiced read
+        s = ', '.join(p for p in s.split(', ') if p != 'no lift at the end') + ', clear and fully voiced'
     return s
 
 
@@ -580,6 +584,13 @@ def segment(p, text, lid):
         w = BEAT[lid] if lid in BEAT else float(min(max(natural[j], SENT[0]), SENT[1]))
         seg, d = E.set_gap(seg, int(W[k - 1][2] * SR), int(W[k][1] * SR), w)
         gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(w, 3), 'beat': lid in BEAT})
+    if BATCH == S06:
+        # Short 06: a take whose cut runs on past its last word (S6_3 t3: 0.6 s of near-silence, -61 dB, after "maths.",
+        # which overlapped the next line at a 0.55 s row gap) ends 0.15 s after the last word, at a zero crossing. Short 05
+        # was assembled without it (none of its picks needed it; the re-alignment would move its words by a few ms)
+        W = E.align(text, seg); end = int((W[-1][2] + 0.15) * SR)
+        if len(seg) > end + int(0.05 * SR):
+            seg = seg[:vo.zc(seg, end)].copy()
     return E.fade(seg), tight, gaps[::-1]
 
 
