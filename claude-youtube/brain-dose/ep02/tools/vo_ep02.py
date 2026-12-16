@@ -254,8 +254,10 @@ def cmd_retake():
         pk = next(t for t in L['takes'] if take_no(t['file']) == L['pick'])
         flags = pk.get('flags', []) + [f'misread {o}' for o in pk.get('ops', [])]
         s, why = RESTYLE[lid] if lid in RESTYLE else (retake_style(by_id[lid], flags), 'by the flags')
-        print(f"{lid} pick t{L['pick']} {flags} -> [{s}] ({why})")
-        jobs += [(by_id[lid], n, s) for n in RETAKES]
+        ss = list(s) if isinstance(s, (list, tuple)) else [s] * len(RETAKES)      # one style, or one a take
+        assert len(ss) == len(RETAKES), lid
+        print(f"{lid} pick t{L['pick']} {flags} ({why})")
+        jobs += [(by_id[lid], n, st) for n, st in zip(RETAKES, ss)]
     run_jobs(jobs)
 
 

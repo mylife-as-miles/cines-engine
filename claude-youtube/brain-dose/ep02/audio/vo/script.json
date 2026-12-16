@@ -287,7 +287,12 @@
    "row": 1,
    "kind": "story",
    "text": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was twelve, she performed in front of her classmates.",
-   "style": "calm, observational, at a relaxed, measured pace"
+   "style": "calm, observational, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, observational, at a slow, deliberate pace",
+    "3": "calm, observational, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N01b",
@@ -350,7 +355,12 @@
    "row": 7,
    "kind": "question",
    "text": "How does a face like that get into a room like this?",
-   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace"
+   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+   "styles": {
+    "2": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+    "3": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N08",
@@ -385,14 +395,24 @@
    "row": 10,
    "kind": "story",
    "text": "But watch what happens to Nora's shoulders when she presses delete.",
-   "style": "calm, observational, at a relaxed, measured pace"
+   "style": "calm, observational, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, observational, at a slow, deliberate pace",
+    "3": "calm, observational, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N11",
    "row": 11,
    "kind": "story",
    "text": "There. Her shoulders drop a good two inches. If we only ask what happened to Nora when she was twelve, we miss what just happened to her two seconds ago.",
-   "style": "calm, observational, at a relaxed, measured pace"
+   "style": "calm, observational, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, observational, at a slow, deliberate pace",
+    "3": "calm, observational, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N12a",
@@ -432,7 +452,12 @@
    "row": 15,
    "kind": "story",
    "text": "If a little part of you went, \"Oh, thank God,\" that's the feeling Nora gets when she deletes a take.",
-   "style": "calm, dry, the quoted words said plainly, at a relaxed, measured pace"
+   "style": "calm, dry, the quoted words said plainly, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, dry, the quoted words said plainly, at a slow, deliberate pace",
+    "3": "calm, dry, the quoted words said plainly, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N15b",
@@ -458,7 +483,12 @@
    "row": 17,
    "kind": "story",
    "text": "You've learned that this square means an electric shock. A button can stop it. Do you press it?",
-   "style": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even, at a relaxed, measured pace"
+   "style": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even, at a slow, deliberate pace",
+    "3": "calm, matter-of-fact: two plain statements, then a quiet question to the listener, low and even, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N18",
@@ -498,7 +528,7 @@
    "row": 22,
    "kind": "explain",
    "text": "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In sixteen years, nobody has ever laughed at a recording she's deleted.",
-   "style": "clear, matter-of-fact, naming it, low and even"
+   "style": "clear, matter-of-fact, naming it, low and even, at a relaxed, measured pace"
   },
   {
    "id": "N23a",
@@ -512,28 +542,47 @@
    "row": 23,
    "kind": "story",
    "text": "You've been here for five minutes. Have you heard the next note?",
-   "style": "calm, dry: a plain statement, then a quiet question to the listener, low and even, at a relaxed, measured pace"
+   "style": "calm, dry: a plain statement, then a quiet question to the listener, low and even, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, dry: a plain statement, then a quiet question to the listener, low and even, at a slow, deliberate pace",
+    "3": "calm, dry: a plain statement, then a quiet question to the listener, low and even, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N24a",
    "row": 24,
    "kind": "story",
    "text": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
-   "style": "calm, observational, at a relaxed, measured pace"
+   "style": "calm, observational, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, observational, at a slow, deliberate pace",
+    "3": "calm, observational, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N24b",
    "row": 24,
    "kind": "story",
    "text": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
-   "style": "calm, observational, at a relaxed, measured pace"
+   "style": "calm, observational, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, observational, at a slow, deliberate pace",
+    "3": "calm, observational, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N25",
    "row": 25,
    "kind": "story",
    "text": "Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief, too.",
-   "style": "calm, observational, at a relaxed, measured pace"
+   "style": "calm, observational, at a relaxed, measured pace",
+   "styles": {
+    "3": "calm, observational, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N26",
@@ -591,21 +640,36 @@
    "row": 30,
    "kind": "story",
    "text": "Think of the message you've written ten times and never sent. What gets easier when you close it?",
-   "style": "gentle, matter-of-fact, then a quiet question to the listener, low and even, at a relaxed, measured pace"
+   "style": "gentle, matter-of-fact, then a quiet question to the listener, low and even, at a relaxed, measured pace",
+   "styles": {
+    "2": "gentle, matter-of-fact, then a quiet question to the listener, low and even, at a slow, deliberate pace",
+    "3": "gentle, matter-of-fact, then a quiet question to the listener, low and even, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N31",
    "row": 31,
    "kind": "question",
    "text": "And what do you never get to find out if you keep closing it?",
-   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace"
+   "style": "gentle, a quiet question to the listener, low and even, at a relaxed, measured pace",
+   "styles": {
+    "2": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+    "3": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N32a",
    "row": 32,
    "kind": "story",
    "text": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
-   "style": "calm, observational, at a relaxed, measured pace"
+   "style": "calm, observational, at a relaxed, measured pace",
+   "styles": {
+    "2": "calm, observational, at a slow, deliberate pace",
+    "3": "calm, observational, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N32b",
@@ -626,28 +690,44 @@
    "row": 33,
    "kind": "story",
    "text": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as \"carry me.\" That's all she remembers.",
-   "style": "calm, observational, the quoted words said plainly, at a relaxed, measured pace"
+   "style": "calm, observational, the quoted words said plainly, at a relaxed, measured pace",
+   "styles": {
+    "3": "calm, observational, the quoted words said plainly, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N34",
    "row": 34,
    "kind": "story",
    "text": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
-   "style": "calm, quiet, at a relaxed, measured pace"
+   "style": "calm, quiet, at a relaxed, measured pace",
+   "styles": {
+    "3": "calm, quiet, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N35",
    "row": 35,
    "kind": "story",
    "text": "Nora's been asking herself whether she's ready to sing in front of people. Tonight she tries a smaller question. \"Can I sing one line for my sister?\"",
-   "style": "calm, observational, the quoted words said plainly, at a relaxed, measured pace"
+   "style": "calm, observational, the quoted words said plainly, at a relaxed, measured pace",
+   "styles": {
+    "3": "calm, observational, the quoted words said plainly, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   },
   {
    "id": "N36",
    "row": 36,
    "kind": "story",
    "text": "At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
-   "style": "calm, quiet, plain, no lift at the end, at a relaxed, measured pace"
+   "style": "calm, quiet, plain, no lift at the end, at a relaxed, measured pace",
+   "styles": {
+    "3": "calm, quiet, plain, no lift at the end, at a slow, deliberate pace"
+   },
+   "styles_why": "one pace cue a take, from what the first 19 lines showed: Ep01's measured cue held the explanatory lines at 2.4-2.8 words a second of voiced time but left the lines that speak to the viewer or tell the story at 3.0-4.1; Ep01's slow cue held those at 2.6-2.8 (N12b, N16, N27, one take each). So such a line gets the measured cue on take 1 and the slow cue on takes 2-3 (a line with two or more sentence breaks: the slow cue on take 3 only)"
   }
  ]
 }
