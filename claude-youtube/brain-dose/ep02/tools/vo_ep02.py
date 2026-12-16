@@ -1062,6 +1062,8 @@ AUD_WEAK_DB = 25.0                # a frame this far under the word's own peak n
 AUD_WEAK_ON, AUD_WEAK_OFF = 0.030, 0.060   # word as aligned) is weak: at most this much of it, running, before an
 #                                   onset (unless it is frication) or after an end (a decay's last, not a breath)
 AUD_REACH = 0.30                  # an onset is looked for at most this far before t0, an end this far after t1
+STOP_START = re.compile(r"^(?:[ptkbdg]|c[^h]|qu)")
+AUD_BURST_BEFORE = 0.060   # a word that starts with a stop: 'on' goes back to its burst, up to 60 ms before t0
 AUD_BURST_DB, AUD_BURST_RISE = 10.0, 0.015   # a release: 15 dB over the closure, rising its last 10 dB within 15 ms
 AUD_RISE_DB, AUD_RISE_FOR = 6.0, 0.015   # a walk stops at a dip once the level rises 6 dB over it for 15 ms (a breath, a click)
 AUD_FLOOR_DB = 12.0               # ... and at least 12 dB over the band's own floor (its 5th percentile): the high band's
@@ -1150,6 +1152,14 @@ def audible(y, words, recs):
             else:
                 k = k0
                 while k < min(fr(w['t1']), n - 1) and not (snd[k] or fric[k]): k += 1
+            if STOP_START.match(re.sub(r"[^a-z]", '', w['w'].lower())):   # its own burst may stand apart from the vowel
+                lo2 = max(lo, fr(w['t0'] - AUD_BURST_BEFORE)); g = k - 1; q = 0
+                while g >= lo2:
+                    if raw[g]: k = g; q = 0
+                    else:
+                        q += 1
+                        if q * hop >= AUD_BRIDGE_OFF: break
+                    g -= 1
             ons.append(k)
         for j, w in enumerate(ws):
             if w.get('spoken') is False:
@@ -1207,7 +1217,8 @@ AUDIBLE_HOW = {
                   f"own peak nearby (its first or last 50 ms as aligned) is weak (a breath, room noise, the last of a decay)",
     'on_after_a_pause': f"from t0 back over sound (quiet under {AUD_BRIDGE_ON * 1000:.0f} ms bridged; at most {AUD_WEAK_ON * 1000:.0f} ms of weak "
                         f"frames running unless they are frication; stopping at a dip with sound before it), no earlier than the previous word's t1 nor {AUD_REACH:.2f} s before t0; "
-                        f"if t0 is in quiet, forward to the first sound",
+                        f"if t0 is in quiet, forward to the first sound; a word spelt with a first stop then goes back to its burst (unfiltered "
+                        f"sound, gaps under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged, up to {AUD_BURST_BEFORE * 1000:.0f} ms before t0)",
     'on_inside_a_phrase': f"where the previous word runs into t0 (no gap, sound across it): back over frication, a frame whose level above "
                           f"{AUD_HIGH / 1000:.1f} kHz is within {AUD_FRIC_DB:.0f} dB of the line's loud level there and not under its level below "
                           f"{AUD_LOW / 1000:.0f} kHz, no further than {AUD_REACH:.2f} s nor the middle of the previous word (whose own sound ends where the frication begins)",

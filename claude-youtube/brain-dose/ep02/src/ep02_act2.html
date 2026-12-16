@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ep02 Act 2</title>
+<!--
+  Brain Dose Episode 02, ACT 2: script rows 8-12 (N08-N12b), episode frames [2500, 4436). Built on
+  src/ep02_act_template.html: window.draw('act2', t) with t on the EPISODE clock; every beat hangs on a word or a hold.
+  Shots (cuts only, no dissolves):
+    2A  row 8   the bedroom from behind her (cams.behind): a reel by her chair unwinds a tape across the floor back to the
+                boy's desk; on "Sigmund Freud" a book stands up on it; on "Follow that idea back" the camera follows the
+                tape in to the desk (the spine's words are ruled bars until the close: under 22 px)
+    2C  row 8   CUT on "very small desk": the desk close on moss (K.desk s 3.2), SIGMUND FREUD • PSYCHOANALYSIS readable
+    2D  row 9   CUT mid-silence: Study A on cream (K.studyA, cues rebased on the words): card A, the 22, the count, the
+                image cards, the one pencilled self-portrait over three rooms, `most`, the tie, the memory
+    2E  row 10a CUT mid-silence: the master, wide: the class at the desks behind her; heads turn to her back on "bring"
+    2F  row 10b CUT mid-silence: medium (cams.nora): the children gone, the desks still there; the phone in her hand
+    2G  row 10b CUT on "when she presses delete": her hand and the phone, close (s 10): the thumb over DELETE, pressed
+                at the end of "delete." (the trace goes)
+    2H  hold    CUT: the master, wide: the desks retract under the bed, her shoulders drop, the motor starts; N11
+                "There." on the settled shoulders; a pencil tick at the old height on "two inches"
+    2I  row 11  CUT on "If": the brass gear, the first tooth large, pulling back
+    2J  row 11  CUT on "what happened": machineSpace: the deleted trace feeds in at the crown, a ticket prints on
+                "twelve", the arm takes it ("we miss") and offers it to the left ("just happened")
+    2K  row 11  CUT before "two seconds ago": the bedroom, medium (cams.nora): the machine on the bedside table offers the
+                ticket (aimed at {1216, 500} in the master, above the phone); she takes it, her thumb over the print
+    2L  row 12a CUT mid-silence: the desk close on moss again: ALFRED ADLER • TELEOLOGY slides in, landing on "teleology"
+    2M  row 12b CUT mid-silence: the classroom (cams.row2): the boy at his desk; on "do" the envelope TAKE 1 is there,
+                out of his reach; it drops into the box on "impossible", the lid on "laugh", the latch on "take."
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../pop-test/kit/pop_people.js"></script>
+<script src="../../kit/bd_research.js"></script>
+<script src="../kit/ep02_kit.js"></script>
+<script src="../kit/nora.js"></script>
+<script src="../kit/family.js"></script>
+<script src="../kit/sets.js"></script>
+<script src="../kit/machine.js"></script>
+<script src="../kit/research.js"></script>
+<script src="vo_timing.js"></script>
+<script src="ep02_common.js"></script>
+<script>
+'use strict';
+const ACT_N = 2;
+const A = EP.act(ACT_N), { fl12, q12, clamp, lerp, smooth, easeOut, W, say } = EP;
+const K = POPW.ep02, C = POPP.ep02, TOK = K.TOK;
+POPW.setPalette('editorial');
+
+// ------------------------------------------------------------------ helpers
+const D12 = EP.D12;
+const dk = (t, t0) => D12(t) - D12(t0);                                   // drawings since t0 (on 2s)
+const ramp = (t, t0, n, ease) => { const k = dk(t, t0); if (k < 0) return 0; if (k >= n) return 1; return (ease || smooth)((k + 1) / n); };
+const span = (t, a, b, ease) => (ease || smooth)(clamp((fl12(t) - a) / Math.max(1e-6, b - a), 0, 1));   // a stepped move from a to b
+const w0 = (line, word, n) => W(line, word, n).t0, w1 = (line, word, n) => W(line, word, n).t1;
+const LWz = z => K.LW * Math.pow(z, 0.6);                                 // the set's and the props' line at a push (= the figures' curve)
+const key = (t, c, ease) => Object.assign({ t, px: c.px, py: c.py, z: c.z }, ease ? { ease } : {});
+const at = (cam, x, y) => ({ x: cam.x + x * cam.scale, y: cam.y + y * cam.scale });   // a master (set px) point on the page
+const field = (g, c) => { g.fillStyle = c; g.fillRect(0, 0, 1920, 1080); };
+const probeG = (() => { const c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(4, 4) : Object.assign(document.createElement('canvas'), { width: 4, height: 4 }); return c.getContext('2d'); })();
+const CAMB = K.bedroom.cams;
+
+// ------------------------------------------------------------------ the timeline: every beat hangs on a word or a hold
+const T = { start: A.t0, end: A.t1 };
+// row 8: N08 "Sigmund Freud argued ... Follow that idea back through Nora's bedroom and you end up at a very small desk."
+T.tape0 = A.t0 + 2 / 12;                              // the reel starts to unwind two drawings after the cut
+T.tape1 = q12(w0('N08', 'barely'));                   // ... and the tape reaches the boy's desk on "barely aware"
+T.book = q12(w0('N08', 'Freud')) - 3 / 12;            // the book stands up (4 drawings), upright on "Freud"
+T.follow = q12(w0('N08', 'Follow'));                  // the camera follows the tape in to the desk ...
+T.followEnd = q12(w1('N08', 'bedroom'));              // ... arriving on "bedroom"
+T.cut2C = q12(w0('N08', 'very'));                     // CUT: the desk close on moss, "a very small desk."
+// row 9: Study A on cream (K.studyA's cues, rebased on the narration)
+T.cut2D = EP.cutAfter('N08');
+const SA = {
+  source: T.cut2D + 2 / 12,
+  year: w0('N09a', 'two'),                            // the year lands on "two" (thousand)
+  names: [w0('N09a', 'Hackmann'), w0('N09a', 'Clark'), w0('N09a', 'McManus')],
+  journal: w0('N09a', 'interviewed'),
+  people: w0('N09a', 'twenty-two'),                   // the 22, one every 2 drawings (the count lands with the last)
+  all: w0('N09b', 'All'),                             // an image card pops at each chest
+  portrait: w0('N09b', 'distressing'),                // the one card grows: the pencilled self-portrait
+  rooms: [w0('N09b', 'kept'), w0('N09b', 'back'), w0('N09b', 'social')],
+  most: w0('N09b', 'Most'),
+  link: w0('N09b', 'linked'),
+  memory: w0('N09b', 'memories'),
+};
+const relSA = () => { const o = {}; for (const k in SA) o[k] = Array.isArray(SA[k]) ? SA[k].map(v => v - T.cut2D) : SA[k] - T.cut2D; return o; };
+const SA_REL = relSA(), SA_COUNT = SA.people + 22 * 2 / 12;
+// row 10
+T.cut2E = EP.cutAfter('N09b');
+T.look = q12(w0('N10a', 'bring'));                    // the class's heads turn to her back: "bring your old audience"
+T.cut2F = EP.mid(EP.LINE('N10a').t1, EP.LINE('N10b').t0);   // "But watch what happens to Nora's shoulders"
+T.cut2G = q12(w0('N10b', 'when'));                    // the close: her thumb over DELETE
+T.press = q12(w1('N10b', 'delete'));                  // the tap, as "delete." ends (the hold begins)
+T.gone = T.press + 2 / 12;                            // the trace goes
+T.cut2H = T.press + 6 / 12;                           // CUT to the wide
+T.retract0 = T.cut2H; T.retract1 = T.cut2H + 16 / 12;  // the desks retract under the bed
+T.drop = T.cut2H + 3 / 12;                            // her shoulders drop (e2_n28_chair_drop, 38 frames)
+T.dropEnd = T.drop + EP.poseLen('e2_n28_chair_drop') / 24;
+T.motor = T.drop + EP.frameOfDrawing('e2_n28_chair_drop', 1) / 24;   // a soft motor starts as the breath goes out
+T.there = w0('N11', 'There');
+T.tick = q12(w0('N11', 'two'));                       // a pencil tick at the old height: "a good two inches"
+// row 11
+T.cut2I = q12(w0('N11', 'If'));                       // CUT on the first tooth of the brass gear
+T.cut2J = q12(w0('N11', 'what'));                     // machineSpace
+T.feed0 = T.cut2J; T.feed1 = q12(w0('N11', 'was'));   // the deleted trace feeds in at the crown
+T.print = q12(w0('N11', 'twelve'));                   // a ticket prints (8 drawings): paper zip
+T.take = q12(w0('N11', 'miss'));                      // the arm takes it (6 drawings)
+T.offer = q12(w0('N11', 'just'));                     // and holds it out towards Nora (8 drawings)
+T.cut2K = q12(w0('N11', 'two', 2)) - 4 / 12;          // the bedroom, medium: "two seconds ago."
+T.hand = T.cut2K + 2 / 12;                            // e2_n28_chair_ticket starts (she looks up)
+T.has = T.hand + EP.frameOfDrawing('e2_n28_chair_ticket', 2) / 24;   // she has it by its free end
+T.held = T.hand + EP.frameOfDrawing('e2_n28_chair_ticket', 3) / 24;  // held, her thumb over the print
+// row 12
+T.cut2L = EP.cutAfter('N11');
+T.adler0 = q12(w0('N12a', 'serves'));                 // ADLER slides in ...
+T.adler1 = q12(w0('N12a', 'teleology'));              // ... landing on "teleology."
+T.cut2M = EP.cutAfter('N12a');
+T.env = q12(w0('N12b', 'do'));                        // the envelope is there, out of his reach: "do for Nora right now?"
+T.drop2 = q12(w0('N12b', 'impossible'));              // it drops into the box
+T.lid = q12(w0('N12b', 'laugh'));                     // the lid comes down
+T.latch = q12(w0('N12b', 'take'));                    // the latch closes on "take."
+
+// ------------------------------------------------------------------ shots (cuts), in order; the first starts at the act's t0
+const SHOTS = [
+  { id: '2A', t0: A.t0, what: 'bedroom from behind her: a tape unwinds back to the boy\'s desk; FREUD stands on it; follow the tape in' },
+  { id: '2C', t0: T.cut2C, what: 'the desk close on moss: SIGMUND FREUD • PSYCHOANALYSIS' },
+  { id: '2D', t0: T.cut2D, what: 'Study A on cream: card A, the 22, the self-portrait over three rooms, most' },
+  { id: '2E', t0: T.cut2E, what: 'the master: the class at the desks, looking at her back' },
+  { id: '2F', t0: T.cut2F, what: 'medium on Nora: the children gone, the desks still there, the phone in her hand' },
+  { id: '2G', t0: T.cut2G, what: 'her hand and the phone close: thumb over DELETE, the tap' },
+  { id: '2H', t0: T.cut2H, what: 'the master: the desks retract, her shoulders drop, the motor; a pencil tick on "two inches"' },
+  { id: '2I', t0: T.cut2I, what: 'the brass gear, first tooth large, pulling back' },
+  { id: '2J', t0: T.cut2J, what: 'machineSpace: the deleted trace feeds in, a ticket prints, the arm takes it and offers it' },
+  { id: '2K', t0: T.cut2K, what: 'the bedroom, medium: the machine offers the ticket; she takes it, thumb over the print' },
+  { id: '2L', t0: T.cut2L, what: 'the desk close on moss: ALFRED ADLER • TELEOLOGY slides in on "teleology"' },
+  { id: '2M', t0: T.cut2M, what: 'the classroom: TAKE 1 out of the boy\'s reach; it drops into the box; the latch' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ------------------------------------------------------------------ shared pieces
+function bedroom(g, cam, t, o) {
+  return K.bedroom(g, Object.assign({ x: cam.x, y: cam.y, scale: cam.scale, lw: LWz(cam.scale), t: fl12(t) }, o));
+}
+function noraChair(g, R, o) { const seat = R.anchors.chair; return C.figure(g, 'nora28', Object.assign({ seat, scale: seat.s }, o)); }
+const PHONE_STOPPED = { screen: 'recorder', state: 'stopped' }, PHONE_GONE = { screen: 'recorder', state: 'deleted' };
+
+// A book on a desk top (page px): K.books, standing, and while its words would be under 22 px they are ruled bars
+// (Machine's rule for small words: the spine is read in the close, 2C / 2L). rise 0-1: it stands up (tips up from its
+// lower left corner); u: ADLER beside it (n 2).
+const BOOK_PX = 0.74;                                  // K.books scale at which the spine's type is 22 px
+function bookOn(g, x, y, s, o) {
+  o = o || {}; const n = o.n || 1, rise = o.rise == null ? 1 : o.rise;
+  if (rise <= 0) return null;
+  g.save();
+  if (rise < 1) { const a = [-1.05, -0.5, 0.07, 0][Math.min(3, Math.floor(rise * 4))]; g.translate(x, y); g.rotate(a); g.translate(-x, -y); }
+  const bk = K.books(g, x, y, s, { n, u: o.u == null ? 1 : o.u, lay: 'stand', lw: o.lw, slide: o.slide });
+  if (s < BOOK_PX) {   // the words as ruled bars
+    for (const r of [bk.first, n === 2 && o.u > 0 ? bk.secondNow : null]) if (r) {
+      const k = r.w / 92, lx = r.x + 19 * k, ly = r.y + 54 * k, lw2 = r.w - 38 * k, lh = r.h - 108 * k;
+      g.fillStyle = TOK.paper; g.fillRect(lx, ly, lw2, lh);
+      g.strokeStyle = TOK.ink; g.lineCap = 'round'; g.lineWidth = Math.max(1.2, 7 * k);
+      const cx = lx + lw2 / 2;
+      for (const [a0, a1] of [[0.06, 0.4], [0.49, 0.51], [0.6, 0.94]]) { g.beginPath(); g.moveTo(cx, ly + lh * a0); g.lineTo(cx, ly + lh * a1); g.stroke(); }
+    }
+  }
+  g.restore();
+  return bk;
+}
+
+// ------------------------------------------------------------------ 2A: the tape back to the desk, FREUD stands up
+const CAM_2A = [key(A.t0, CAMB.behind), key(T.follow, { px: 684, py: 650, z: 1.56 }, 'linear'), key(T.followEnd, { px: 432, py: 760, z: 2.6 }, 'smooth')];
+const REEL = { x: 735, y: 890, r: 40 };               // set px: the reel stands on the floor behind her chair
+function shot2A(t, g) {
+  const cam = EP.camAt(t, CAM_2A), k = cam.scale;
+  const R = bedroom(g, cam, t, { desks: true, phone: false }), a = R.anchors;
+  noraChair(g, R, { pose: 'e2_n28_chair_phone', t: t - A.t0, phoneOpts: PHONE_STOPPED });
+  R.front();
+  // the tape: off the bottom of the reel's winding, down to the floor and back along it to the boy's desk
+  const u = span(t, T.tape0, T.tape1, easeOut), wound = lerp(REEL.r * 0.88, REEL.r * 0.36, u);
+  const path = [[REEL.x, REEL.y + wound], [712, 942], [640, 951], [540, 947], [452, 942]].map(([x, y]) => at(cam, x, y));
+  K.tape(g, { path, u, w: 9 * k, r: REEL.r * k, spool: at(cam, REEL.x, REEL.y), lw: LWz(k) });
+  // the book: on the boy's desk (slot 0), standing up on "Freud"
+  const d = a.deskSlots[0], bs = 0.231 * k;
+  bookOn(g, d.top.x - 16 * k, d.top.y, bs, { rise: ramp(t, T.book, 4, x => x), lw: LWz(k) });
+}
+
+// ------------------------------------------------------------------ 2C, 2L: the desk close on moss
+const DESK_S = 3.2;
+let DESK_AT = null;                                    // laid out once: the book's top 66 px below the frame's top
+function deskLayout() {
+  if (DESK_AT) return DESK_AT;
+  const bk = K.books(probeG, 0, 0, BOOK_PX, { n: 1, lay: 'stand' });
+  const topY = 66 + bk.first.h, floor = topY + 186 * DESK_S, x = 1000 - 105 * DESK_S;
+  return (DESK_AT = { x, floor, topY, bookX: 1000 - 71 * BOOK_PX * 1.36 });
+}
+function deskClose(g, t, t0, o) {
+  field(g, TOK.moss);
+  const L = deskLayout(), z = 1 + 0.03 * span(t, t0, t0 + 7, x => x);   // a slow drift in, on 2s
+  g.save(); g.translate(1000, 560); g.scale(z, z); g.translate(-1000, -560);
+  const lw = LWz(DESK_S) / z;
+  const d = K.desk(g, L.x, L.floor, DESK_S, { lw });
+  const bx = d.top.x - 71 * BOOK_PX;
+  const homeX = bx + (92 + 8) * BOOK_PX, slide = (2050 - homeX) / BOOK_PX;
+  K.books(g, bx, d.top.y, BOOK_PX, { n: o.n || 1, u: o.u == null ? 1 : o.u, lay: 'stand', lw: K.LW / z, slide });
+  g.restore();
+}
+function shot2C(t, g) { deskClose(g, t, T.cut2C, { n: 1 }); }
+function shot2L(t, g) { const u = span(t, T.adler0, T.adler1, smooth); deskClose(g, t, T.cut2L, { n: u > 0 ? 2 : 1, u }); }
+
+// ------------------------------------------------------------------ 2D: Study A on cream
+function shot2D(t, g) { K.studyA(g, null, { t: t - T.cut2D, cues: SA_REL }); }
+
+// ------------------------------------------------------------------ 2E: the class at the desks, looking at her back
+const CAM_2E = [key(T.cut2E, CAMB.wide), key(T.cut2F, { px: 900, py: 590, z: 1.1 }, 'linear')];
+function shot2E(t, g) {
+  const cam = EP.camAt(t, CAM_2E);
+  const look = t < T.look ? 0.12 : [0.45, 0.8, 1][Math.min(2, dk(t, T.look))];
+  const R = bedroom(g, cam, t, { desks: true, phone: false, sitter: C.classSitter({ look, t: fl12(t) - T.cut2E }) });
+  noraChair(g, R, { pose: 'e2_n28_chair_phone', t: t - T.cut2E, phoneOpts: PHONE_STOPPED });
+}
+
+// ------------------------------------------------------------------ 2F: medium on Nora, the desks empty behind her
+const CAM_2F = [key(T.cut2F, CAMB.nora), key(T.cut2G, { px: 1000, py: 630, z: 1.82 }, 'linear')];
+function shot2F(t, g) {
+  const cam = EP.camAt(t, CAM_2F);
+  const R = bedroom(g, cam, t, { desks: true, phone: false });
+  noraChair(g, R, { pose: 'e2_n28_chair_phone', t: t - T.cut2E, phoneOpts: PHONE_STOPPED });
+  R.front();
+}
+
+// ------------------------------------------------------------------ 2G: her hand and the phone, close: DELETE
+function shot2G(t, g) {
+  field(g, TOK.night);
+  const s = 10 + 0.25 * span(t, T.cut2G, T.cut2H, x => x), x = 960, y = 548;
+  const press = t < T.press - 1 / 12 ? 0 : t < T.press ? 0.55 : t < T.press + 3 / 12 ? 1 : t < T.press + 4 / 12 ? 0.45 : 0;
+  const o = { x, y, scale: s };
+  const b = C.noraHand(g, Object.assign({ layer: 'back' }, o));
+  const ph = K.phone(g, b.phone.x, b.phone.y, b.phone.s, Object.assign({ rot: b.phone.rot, t: fl12(t) }, t >= T.gone ? PHONE_GONE : PHONE_STOPPED, press >= 1 ? { press: 'del' } : null));
+  C.noraHand(g, Object.assign({ layer: 'front', thumb: ph.del, press }, o));
+}
+
+// ------------------------------------------------------------------ 2H: the master: retract, drop, the tick
+const NORA_2H = EP.perform([EP.HOLD(T.cut2H, 'e2_n28_chair_tap', 2), EP.PLAY(T.drop, 'e2_n28_chair_drop'), EP.PLAY(T.dropEnd, 'e2_n28_chair_low')]);
+function shot2H(t, g) {
+  const cam = EP.camAt(t, [key(T.cut2H, CAMB.wide)]);
+  const R = bedroom(g, cam, t, { desks: true, retract: span(t, T.retract0, T.retract1, smooth), phone: false });
+  noraChair(g, R, Object.assign(NORA_2H(t), { phoneOpts: PHONE_GONE }));
+  // the old height: a plain pencil tick beside her shoulder, drawn on over two drawings on "two inches"
+  if (t >= T.tick) {
+    const b0 = C.figure(probeG, 'nora28', { seat: R.anchors.chair, scale: R.anchors.chair.s, pose: 'e2_n28_chair_drop', drawing: 0 }).shoulderB;
+    const u = ramp(t, T.tick, 2, x => x), x1 = b0[0] - 14, x0 = x1 - 34 * u;
+    g.save(); g.strokeStyle = TOK.line; g.lineWidth = 3.4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x0, b0[1]); g.lineTo(x1, b0[1]); g.stroke(); g.restore();
+  }
+}
+
+// ------------------------------------------------------------------ 2I: the brass gear, the first tooth
+const GEAR = { x: 960, y: 610, r: 380 };
+function shot2I(t, g) {
+  field(g, TOK.forest);
+  const u = ramp(t, T.cut2I + 2 / 12, 14, smooth), z = lerp(3.3, 1, u);
+  const F = { x: GEAR.x, y: GEAR.y - GEAR.r }, P = { x: lerp(960, F.x, u), y: lerp(560, F.y, u) };   // the top tooth's tip, centred, then the whole gear
+  g.save(); g.translate(P.x, P.y); g.scale(z, z); g.translate(-F.x, -F.y);
+  K.gear(g, GEAR.x, GEAR.y, GEAR.r, { teeth: 12, step: dk(t, T.cut2I) * 0.2, lw: LWz(z) * 1.25 / z });
+  g.restore();
+}
+
+// ------------------------------------------------------------------ 2J: the machine's own space: feed, print, take, offer
+const CAM_2J = [key(T.cut2J, { px: 960, py: 540, z: 1 }), key(T.cut2K, { px: 900, py: 560, z: 1.08 }, 'linear')];
+function machineArm2J(t, a, cam) {
+  const to = { x: a.machine.x - 470 * cam.scale, y: a.counter.y - 420 * cam.scale };
+  if (t < T.take) return { arm: 'rest' };
+  if (t < T.offer) return { arm: 'take', u: ramp(t, T.take, 6) };
+  return { arm: 'offer', from: 'take', u: ramp(t, T.offer, 8), to };
+}
+function shot2J(t, g) {
+  const cam = EP.camAt(t, CAM_2J);
+  const R = K.machineSpace(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: LWz(cam.scale), t: fl12(t) }), a = R.anchors;
+  const feed = span(t, T.feed0, T.feed1, x => x);
+  K.machine(g, a.machine.x, a.machine.y, 4.6 * cam.scale, Object.assign({
+    facing: -1, turn: 0, gear: true, t: fl12(t), feed: feed < 1 ? feed : null, feedLen: 130, print: ramp(t, T.print, 8, easeOut), lw: LWz(cam.scale),
+  }, machineArm2J(t, a, cam)));
+}
+
+// ------------------------------------------------------------------ 2K: the hand-over, medium
+const HANDOVER_TO = { x: 1216, y: 500 };              // in the master (D6 / R20: above the phone's top edge)
+function shot2K(t, g) {
+  const cam = EP.camAt(t, [key(T.cut2K, CAMB.nora), key(T.cut2L, { px: 1020, py: 630, z: 1.76 }, 'linear')]);
+  const R = bedroom(g, cam, t, { phoneOpts: Object.assign({ t: fl12(t) }, PHONE_GONE) }), a = R.anchors;
+  const ms = 1.15 * cam.scale, to = at(cam, HANDOVER_TO.x, HANDOVER_TO.y), base = { facing: -1, t: fl12(t), gear: true, lw: LWz(cam.scale) };
+  const tl = t - T.hand;
+  const mo = t < T.has ? { arm: 'offer', from: 'rest', u: ramp(t, T.cut2K, 4, easeOut), to }
+    : t < T.held ? { arm: 'offer', to, hold: false, grip: 1 }
+    : { arm: 'rest', from: 'offer', u: ramp(t, T.held, 6), hold: false };
+  K.machine(g, a.bedside.x, a.bedside.y, ms, Object.assign({}, base, mo));
+  const m0 = K.machine(probeG, a.bedside.x, a.bedside.y, ms, Object.assign({}, base, { arm: 'offer', to }));
+  noraChair(g, R, Object.assign({ pose: 'e2_n28_chair_ticket', aimF: m0.ticketFree, ticketRot: m0.ticket.rot }, tl < 0 ? { drawing: 0 } : { t: tl }));
+  R.front();
+}
+
+// ------------------------------------------------------------------ 2M: the classroom: TAKE 1, the drop, the latch
+const CAM_2M = [key(T.cut2M, K.classroom.cams.row2), key(A.t1, { px: 716, py: 660, z: 2.06 }, 'linear')];
+function shot2M(t, g) {
+  const cam = EP.camAt(t, CAM_2M), k = cam.scale / 2;
+  const R = K.classroom(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: LWz(cam.scale), t: fl12(t), sitter: C.classSitter({ look: 1, t: fl12(t) - T.cut2M }) });
+  const d = R.anchors.boy, bx = d.topFront.x + 270 * k, by = R.floorY, bs = 0.8 * k;
+  const bob = [0, -2, -3, -2, 0, 1][((D12(t) % 12) / 2 | 0) % 6] * k;   // it waits in the air, breathing a little
+  const from = { x: d.topFront.x + 100 * k, y: d.top.y - 70 * k + (t < T.drop2 ? bob : 0) };
+  const lw = LWz(cam.scale), tl = t - T.drop2, cues = { drop: 0, lid: T.lid - T.drop2, latch: T.latch - T.drop2 };
+  const popping = t >= T.env && dk(t, T.env) < 2;
+  K.takeDrop(g, bx, by, bs, { t: tl, cues, from, lw, envelope: t >= T.env && !popping });
+  if (popping) {   // it is there: a two-drawing pop where it waits
+    const kk = [1.12, 0.97][dk(t, T.env)];
+    K.envelope(g, from.x, from.y, 0.78 * bs * kk, { rot: -0.1, lw });
+  }
+}
+
+function drawAct(t, g) {
+  const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;   // outside this act: black
+  const s = shotAt(t).id;
+  ({ '2A': shot2A, '2C': shot2C, '2D': shot2D, '2E': shot2E, '2F': shot2F, '2G': shot2G, '2H': shot2H,
+    '2I': shot2I, '2J': shot2J, '2K': shot2K, '2L': shot2L, '2M': shot2M })[s](t, g);
+}
+
+// ------------------------------------------------------------------ cues for Sound (design/cues_act2.json)
+function buildCues() {
+  const S = EP.cueSheet({ act: ACT_N });
+  for (const s of SHOTS) S.cut(s.id, s.t0, s.what);
+  // the fan: one tick a turn wherever the bedroom is on screen (x: the fan, 1704 in the master)
+  for (const [id, a, b, cams] of [['2A', A.t0, T.cut2C, CAM_2A], ['2E', T.cut2E, T.cut2F, CAM_2E], ['2F', T.cut2F, T.cut2G, CAM_2F], ['2H', T.cut2H, T.cut2I, null], ['2K', T.cut2K, T.cut2L, null]]) {
+    for (let d = Math.ceil(a * 12 - 1e-6); d / 12 < b - 1e-6; d++) {
+      const tt = d / 12; if (!K.fanTick(tt).tick) continue;
+      const cam = cams ? EP.camAt(tt, cams) : id === '2K' ? EP.frameIn(CAMB.nora.px, CAMB.nora.py, CAMB.nora.z) : EP.frameIn(960, 540, 1);
+      const fx = cam.x + 1704 * cam.scale;
+      S.cue('fan.tick.' + id + '.' + d, tt, 'foley', 'the bedroom fan ticks (the bent blade)' + (fx > 1920 ? ', off screen' : ''), { x: Math.round(clamp(fx, 0, 1920)), anchor: 'K.fanTick' });
+    }
+  }
+  // 2A
+  S.cue('tape.unwind', T.tape0, 'foley', 'the reel behind her chair starts to unwind: tape across the floor (runs to tape.stop)', { x: 1010, anchor: 'cut + 2 drawings' });
+  S.cue('tape.stop', T.tape1, 'foley', 'the tape reaches the boy\'s desk and stops', { x: 590, anchor: 'N08 "barely"' });
+  S.cue('book.stand', T.book + 3 / 12, 'sync', 'SIGMUND FREUD stands upright on the boy\'s desk (a book set down)', { x: 560, anchor: 'N08 "Freud"' });
+  S.cue('cam.follow', T.follow, 'camera', 'the camera follows the tape in to the desk (to z 2.6 by "bedroom")', { x: 600, anchor: 'N08 "Follow"' });
+  // 2D
+  S.cue('studyA.card', SA.source, 'sync', 'source card A wipes in', { x: 400, anchor: 'cut + 2 drawings' });
+  S.cue('studyA.year', SA.year, 'sync', 'the year lands on the card', { x: 520, anchor: 'N09a "two"' });
+  SA.names.forEach((v, i) => S.cue('studyA.name' + (i + 1), v, 'sync', ['Hackmann', 'Clark', 'McManus'][i] + ' lands on the card', { x: 300 + 140 * i, anchor: 'N09a surname' }));
+  S.cue('studyA.people', SA.people, 'sync', 'the 22 outlines arrive one at a time, one every 2 drawings (22 soft ticks, 1/6 s apart)', { x: 960, anchor: 'N09a "twenty-two"' });
+  S.cue('studyA.count', SA_COUNT, 'sync', 'the numeral 22 lands with the last outline', { x: 1714, anchor: 'the last of the 22' });
+  S.cue('studyA.cards', SA.all, 'sync', 'an image card pops at each chest, one a drawing', { x: 960, anchor: 'N09b "All"' });
+  S.cue('studyA.portrait', SA.portrait, 'sync', 'one card grows to the middle: the pencilled self-portrait; the 22 draw down to a strip', { x: 960, anchor: 'N09b "distressing"' });
+  SA.rooms.forEach((v, i) => S.cue('studyA.room' + (i + 1), v, 'sync', 'a plain room cuts in behind the card (' + ['moss hallway', 'plum table', 'night seats'][i] + ')', { x: 960, anchor: 'N09b "' + ['kept', 'back', 'social'][i] + '"' }));
+  S.cue('studyA.most', SA.most + 2 / 12, 'sync', 'the word most lands', { x: 330, anchor: 'N09b "Most"' });
+  S.cue('studyA.link', SA.link, 'sync', 'a plain tie draws to the right', { x: 1100, anchor: 'N09b "linked"' });
+  S.cue('studyA.memory', SA.memory, 'sync', 'a dashed memory frame pops', { x: 1490, anchor: 'N09b "memories"' });
+  // 2E-2H
+  S.cue('class.turn', T.look, 'sync', 'the class\'s heads turn to her back', { x: 360, anchor: 'N10a "bring"' });
+  S.cue('phone.tap', T.press, 'foley', 'her thumb taps DELETE (one tap, close)', { x: 1000, anchor: 'N10b end of "delete."' });
+  S.cue('phone.deleted', T.gone, 'sync', 'the trace on the recorder goes', { x: 960, anchor: 'tap + 2 drawings' });
+  S.cue('desks.retract', T.retract0, 'foley', 'the desks slide away right behind her and under the bed (runs ' + (T.retract1 - T.retract0).toFixed(2) + ' s)', { x: 900, anchor: 'the cut after the tap' });
+  S.cue('desks.gone', T.retract1, 'sync', 'the last desk is under the bed', { x: 1530, anchor: 'retract end' });
+  S.cue('shoulders.drop', T.drop, 'sync', 'her shoulders drop: a breath out (e2_n28_chair_drop)', { x: 1000, anchor: 'hold after N10b' });
+  S.cue('motor.start', T.motor, 'foley', 'a soft motor starts beneath the fan and runs on (the Relief Machine\'s; heard through row 12)', { x: 1500, anchor: 'the drop, drawing 1' });
+  S.cue('shoulders.settled', T.dropEnd, 'sync', 'her shoulders settled, lowered', { x: 1000, anchor: 'N11 "There."' });
+  S.cue('pencil.tick', T.tick, 'foley', 'a small pencil tick beside her shoulder at the old height', { x: 980, anchor: 'N11 "two inches"' });
+  // 2I-2K
+  S.cue('gear.click', T.cut2I, 'foley', 'brass click: the cut on the first tooth of the gear; the gear turns with the low motor', { x: 960, anchor: 'N11 "If"' });
+  S.cue('feed.in', T.feed0, 'foley', 'the deleted trace feeds in at the crown (a paper slide) until feed.end', { x: 960, anchor: 'N11 "what"' });
+  S.cue('feed.end', T.feed1, 'sync', 'the end of the paper goes in', { x: 960, anchor: 'N11 "was"' });
+  S.cue('ticket.print', T.print, 'foley', 'paper zip: a ticket prints out of the slot onto the tray (8 drawings)', { x: 900, anchor: 'N11 "twelve"' });
+  S.cue('arm.take', T.take, 'foley', 'the arm takes the ticket off the tray (a small brass joint)', { x: 900, anchor: 'N11 "miss"' });
+  S.cue('arm.offer', T.offer, 'foley', 'the arm holds the ticket out to the left (towards Nora)', { x: 620, anchor: 'N11 "just"' });
+  S.cue('arm.offer.bedroom', T.cut2K, 'foley', 'on the bedside table the arm holds the ticket out to her', { x: 1250, anchor: 'N11 "two seconds" - 4 drawings' });
+  S.cue('ticket.taken', T.has, 'foley', 'she takes the ticket by its free end (paper)', { x: 1100, anchor: 'e2_n28_chair_ticket drawing 2' });
+  S.cue('ticket.held', T.held, 'sync', 'held in front of her, her thumb over the print; the arm folds back', { x: 900, anchor: 'e2_n28_chair_ticket drawing 3' });
+  // 2L-2M
+  S.cue('book.slide', T.adler0, 'foley', 'ALFRED ADLER slides in from the right ...', { x: 1700, anchor: 'N12a "serves"' });
+  S.cue('book.land', T.adler1, 'foley', '... and lands beside FREUD', { x: 1080, anchor: 'N12a "teleology"' });
+  S.cue('envelope.in', T.env, 'sync', 'the envelope TAKE 1 is there, just out of the boy\'s reach', { x: 1500, anchor: 'N12b "do"' });
+  S.cue('envelope.drop', T.drop2, 'foley', 'the envelope falls (6 drawings) into the box', { x: 1600, anchor: 'N12b "impossible"' });
+  S.cue('box.lid', T.lid, 'foley', 'the lid comes down (3 drawings)', { x: 1700, anchor: 'N12b "laugh"' });
+  S.cue('box.latch', T.latch + 1 / 12, 'foley', 'the latch clicks shut (two small ticks)', { x: 1700, anchor: 'N12b "take."' });
+  return S.export();
+}
+// one board frame per shot, at the drawing that tells its story
+const BOARD = () => [
+  ['2A', T.follow - 1, 'tape back to the desk; FREUD stands'], ['2C', T.cut2C + 1, 'desk close: FREUD'],
+  ['2D', SA.rooms[1] + 0.3, 'Study A: the self-portrait over a room'], ['2E', T.look + 1, 'the class behind her'],
+  ['2F', T.cut2F + 1.5, 'medium: the desks empty'], ['2G', T.press - 0.4, 'thumb over DELETE'],
+  ['2H', T.tick + 0.5, 'shoulders down, the tick'], ['2I', T.cut2I + 0.5, 'the first tooth'],
+  ['2J', T.offer - 0.25, 'the arm takes the ticket'], ['2K', T.held + 0.2, 'she holds it, thumb over the print'],
+  ['2L', T.adler1 + 0.3, 'ADLER beside FREUD'], ['2M', T.env + 1.5, 'TAKE 1 out of his reach'],
+];
+
+window.T = T; window.SHOTS = SHOTS;
+EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues, board: BOARD });
+</script>
+</body>
+</html>

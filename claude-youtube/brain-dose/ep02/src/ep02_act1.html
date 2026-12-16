@@ -308,7 +308,7 @@ function shot4C(t, g) {
   handPhone(g, MSGPOS.x, MSGPOS.y, 10, MSG(t, !paused, paused ? U_PAUSE : voiceU(t), false), ph => ({ thumb: ph.play, press: k >= 0 && k < 4 ? 1 : 0 }));
 }
 // row 5: the same screen with Ellie's text above the voice message; framed on the two bubbles
-const TXT0 = (() => { const a = K.phone(dryG, 0, 0, 1, MSG(0, false, U_PAUSE, true)); return { cx: a.text.x + a.text.w / 2, cy: (a.text.y + a.bubble.y + a.bubble.h) / 2 }; })();
+const TXT0 = (() => { const a = K.phone(dryG, 0, 0, 1, MSG(0, false, U_PAUSE, true)); return { cx: a.text.x, cy: (a.text.y - a.text.h / 2 + a.bubble.y + a.bubble.h / 2) / 2 }; })();   // Machine's rects are by their centre
 function shot5A(t, g) {
   field(g, TOK.night);
   const s = lerp(10.4, 11.4, smooth(clamp((fl12(t) - T.cut5) / (T.cut5B - T.cut5), 0, 1)));
@@ -470,7 +470,7 @@ const BOARD = () => [
   ['5A', T.cut5 + 3, 'Still awake? Can you send the boat song?'],
   ['5B', T.carryMe + 0.3, 'car-ry me; the bus light; no laugh'],
   ['6A', T.pStop + 1, 'the flat stretch where the laugh was'],
-  ['7A', T.rowsIn[2] + 1, 'the single desk becomes a classroom'],
+  ['7A', T.cutSmile - 1 / 12, 'the single desk becomes a classroom'],
   ['7B', T.cutSmile + 2, 'the gap between his front teeth'],
   ['7C', T.pull7End + 0.3, 'the slat gap pulls back to the master with the desks'],
 ];

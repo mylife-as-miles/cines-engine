@@ -67,9 +67,9 @@ const dryC = document.createElement('canvas'); dryC.width = 8; dryC.height = 8; 
 const T = { start: A.t0, end: A.t1 };
 // row 22 N22: "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In sixteen years,
 // nobody has ever laughed at a recording she's deleted."
-T.fold0 = A.t0;                                   // the square resumes its fold where Act 3 left it
+T.fold0 = A.f0 / 24;                             // the square resumes its fold where Act 3 left it
 T.foldN = 8;                                      // drawings to land on DELETE
-T.cutB = A.t0 + 10 / 12;                          // 4B: two drawings held on the landed square, then the match cut ("catch")
+T.cutB = (A.f0 + 20) / 24;                          // 4B: two drawings held on the landed square, then the match cut ("catch")
 T.thumbIn = q12(w0('N22', "Nora's"));             // her thumb comes over DELETE
 T.press = q12(w0('N22', 'thumb'));                // ... and taps it
 T.release = q12(w0('N22', 'has'));
@@ -229,7 +229,7 @@ function shot4B(t, g) {
   }, pressed ? 1 : 0);
 }
 // ------------------------------------------------------------------ 4C machineSpace: the seal comes down on the ticket
-const CAM_C = { px: 960, py: 640, z: 2 };
+const CAM_C = { px: 1070, py: 610, z: 2.2 };   // centred on the tray and the seal die
 function shot4C(t, g) {
   const cam = EP.camAt(t, [{ t: T.cutC, px: CAM_C.px, py: CAM_C.py, z: CAM_C.z }, { t: T.cutD, px: CAM_C.px, py: CAM_C.py + 10, z: CAM_C.z * 1.03, ease: 'linear' }]);
   const R = roomAt(g, 'machineSpace', cam, { t }), a = R.anchors;
@@ -411,9 +411,9 @@ function shot4U(t, g) {
 }
 // ------------------------------------------------------------------ 4V the machine offers us its ticket
 function shot4V(t, g) {
-  const R = roomAt(g, 'machineSpace', EP.frameIn(960, 540, 1), { t }), a = R.anchors;
-  const m = K.machine(g, a.machine.x, a.machine.y, MS, { turn: 1, arm: 'offerUs', from: 'rest', u: ramp(t, T.cutV, 6), t, lw: LW });
-  if (m.ticket) K.ticket(g, m.ticket.x, m.ticket.y, m.ticket.w / 400, { rot: m.ticket.rot, text: 'RELIEF' });
+  const cam = camOf('machineSpace', 'machine'), R = roomAt(g, 'machineSpace', cam, { t }), a = R.anchors;
+  const m = K.machine(g, a.machine.x, a.machine.y, MS * cam.scale, { turn: 1, arm: 'offerUs', from: 'rest', u: ramp(t, T.cutV, 6), t, lw: LW * cam.scale });
+  if (m.ticket) K.ticket(g, m.ticket.x, m.ticket.y, m.ticket.w / 400, { rot: m.ticket.rot, text: 'RELIEF', admit: true, lw: LW * cam.scale });
 }
 // ------------------------------------------------------------------ 4W the message: the reply space empty; two taps
 const TAPQ = [1, 2];   // the voice message's bars that are the taps
@@ -421,7 +421,8 @@ const voiceTrace = (q, i) => (TAPQ.includes(i) ? 0.95 : i < 4 ? 0.06 : i < 13 ? 
 function shot4W(t, g) {
   field(g, TOK.night);
   const playing = t >= T.play - 1e-6, u = playing ? clamp((fl12(t) - T.play) / T.msgLen, 0, 1) : 0;
-  const kIn = ramp(t, T.thumbW, 5), pressed = t >= T.play - 1e-6 && t < T.play + 4 / 12;
+  // the thumb comes to the play mark on "keep", presses it in the hold, and lifts off so the bubble's trace shows the taps
+  const kIn = ramp(t, T.thumbW, 5) * (1 - ramp(t, T.play + 3 / 12, 4)), pressed = t >= T.play - 1e-6 && t < T.play + 3 / 12;
   handPhone(g, { screen: 'message', voice: true, playing, u, voiceTrace, reply: 'empty', t }, ph => {
     const p = ph.play, rest = { x: p.x + 210, y: p.y + 260 };
     return { x: lerp(rest.x, p.x, kIn), y: lerp(rest.y, p.y, kIn), r: p.r };
