@@ -1780,12 +1780,11 @@
      "rank_like": "a voice-over narration (z +6.2)",
      "pre_score": 4.918,
      "heard": "Peter Loviebond, Christopher Mitchell, Aaron Minnert, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
-     "word_errors": 2,
+     "word_errors": 1,
      "ops": [
-      "lovibond->loviebond",
       "minard->minnert"
      ],
-     "pick_score": -15.082
+     "pick_score": -5.082
     },
     {
      "file": "audio/vo/takes/N19_t8.wav",
@@ -1877,7 +1876,7 @@
    "pick": 2,
    "scored_pick": 2,
    "retake": true,
-   "why": "no take has all of it. t2 (picked) says every name as the guide has it (LUV-uh-bond, MIN-erd, MEN-zeez) but the year as 'two thousand nine', without the 'and'; t1 says the 'and' but Lovibond in two syllables ('Lovebond') and Minard as 'Menard'; t5 says the 'and' but Minard as 'Myerd'; t3, t4 and t6 drop the 'and' and miss a name. The names come first"
+   "why": "kept at t2 after nine takes: none has both the 'and' of the year and all three names (the director's rule: then t2, the names first). t2 says every name as the guide has it (LUV-uh-bond, MIN-erd, MEN-zeez) but the year as 'two thousand nine'. Of takes 7-9, sent with the names spelt as they sound and the 'and' set apart: t7 says the 'and' (reduced: thousand-'n'-nine), LUV-ee-bond and MEN-zeez, but ends Minard on an unvoiced stop (Whisper writes 'Minnert'); t8 says a clear 'and' and MIN-erd but Lovibond in two syllables ('Lovebond'), and is 124.7 wpm; t9 drops the 'and' and says 'LEV-uh-bond'"
   },
   "N20": {
    "row": 20,
@@ -6009,7 +6008,7 @@
    "pick": 8,
    "scored_pick": 8,
    "retake": false,
-   "why": "every take is flagged. t4 (picked) is the closest to Ep01's voice but fast: 194.9 wpm for a 14-word question (the band ends at 170); t3 is in the band (163.4 wpm) but its pitch median is 106.9 Hz (the limit is 102.1); t1, t2, t6 are faster or as fast, t5 fast and high"
+   "why": "t8, of the second set of retakes: the one take of nine inside the band (166.3 wpm) and inside Ep01's pitch limits (99.7 Hz). t7 is 171.8 wpm and 106.3 Hz, t9 191.8 wpm and 105.1 Hz; of takes 1-6 only t3 was in the band, at 106.9 Hz"
   },
   "N32a": {
    "row": 32,
