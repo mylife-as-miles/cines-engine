@@ -40,10 +40,10 @@ Requests between owners: `design/REQUESTS.md`.
   render, a full-length mix and a Whisper or earshot batch at the same time (4 cores, 15 GB, no swap).
 - Disk is short (about 5 GB free): delete previews and stills you no longer need; never write renders outside `out/`.
 - Time comes from the narration (`src/vo_timing.js`, written by `node src/sync.js`): hang every beat on a word or a
-  hold, never on a typed second. Until the recording lands the timing is provisional and says so.
-- One Chromium at a time across the whole team: every command that opens Chromium goes through
-  `/tmp/claude-0/-home-user/8a62f68b-8b0e-5610-a72d-0c00b1ecdab5/scratchpad/chromium_turn.sh <command>`. Never run a
-  render, a full-length mix and a Whisper or earshot batch at the same time (4 cores, 15 GB, no swap).
-- Disk is short (about 5 GB free): delete previews and stills you no longer need; never write renders outside `out/`.
-- Time comes from the narration (`src/vo_timing.js`, written by `node src/sync.js`): hang every beat on a word or a
-  hold, never on a typed second. Until the recording lands the timing is provisional and says so.
+  hold, never on a typed second. The narration is recorded (v2, 486.512 s); after any change to `audio/vo/` run `node src/sync.js vo` and `node src/sync.js acts`.
+
+## Where the build stands (16 December 2026)
+- The five kits are finished. A reconcile pass makes them meet and writes `design/KIT_API.md`, the reference the act
+  directors work from; `kit/sheets/all/` holds the combined proof and the cross-kit scenes.
+- There is no Sam in this film. 'sam' is the shared rig's default figure: it never appears in an Episode 02 sheet,
+  board or frame, not even as a size stand-in.
