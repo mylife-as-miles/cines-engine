@@ -3,7 +3,7 @@
   "fps": 24,
   "frames": 12072,
   "duration": 503,
-  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)",
+  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 60c4d0c0fea9261dedcc6b5098afc5f3)",
   "provisional": false,
   "rule": "frames [f0, f1) on the episode clock (t = 0 = first frame = 0.000 s of vo.wav). A boundary between two script rows sits mid-way through the silence between them, on an even frame. The last act ends with the final take: 16 s, no narration, starting at 08:07.0 (or 1.6 s after the last narrated word if the narration runs long). Rules live in src/ep02_common.js (EP.ACTS, EP.take); regenerate with node src/sync.js acts.",
   "take": {

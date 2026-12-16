@@ -1,0 +1,595 @@
+{
+ "method": "Brain Dose Ep02 narration, v3: the F2 proof. Run from claude-youtube/brain-dose/ep02 with the earshot venv python:\n    $EP tools/vo_ep02_proof.py [vo.wav lines.json out.json]     (default: audio/vo/vo.wav, audio/vo/lines.json,\n                                                                  audio/vo/proof.json)\nEach picked take, resampled 24 -> 48 kHz (polyphase, x2), mapped onto the track by cross-correlation:\nan anchor (the take's loudest 200 ms, searched over the whole line), then every 10 ms block (5 ms hop) of take audio\nwhose sample peak is at or above -40 dB re the take's peak, searched forward and backward from the anchor within\n-1.5..+0.5 s (forward) or -0.5..+1.5 s (backward) of the last block's lag, in order (a block may not map before the one\nbefore it). A block is in the track if its normalised correlation there is >= 0.95. F6's softened clicks are undone\n(each one's gain curve is in lines.json: cut_db and fade_ms; where two meet the deeper gain holds, as soften_clicks\napplies them) before the search, so a softened click counts as present. A block that is not there whole is\nlooked for in 2.5 ms pieces at the lag of the mapped blocks either side of it: there under a fade (an edit's, or the\nline's own 10 ms fade-in or 40 ms fade-out: each piece is the take under a gain that changes linearly across it, a\nleast-squares fit of [take, take x ramp] whose correlation with the track is >= 0.95 and whose gain is not negative; its\nlevel is given), or removed. A block can only be removed where the track does not hold it at all.",
+ "lines": {
+  "N01a": {
+   "take": "audio/vo/takes/N01a_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1734,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -22.1,
+     "corr": 0.145,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.005,
+     "peak_db_re_take_peak": -22.1,
+     "corr": 0.1,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.01,
+     "peak_db_re_take_peak": -26.8,
+     "corr": 0.228,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.015,
+     "peak_db_re_take_peak": -26.8,
+     "corr": 0.092,
+     "verdict": "removed"
+    }
+   ],
+   "worst_corr": 0.0922
+  },
+  "N01b": {
+   "take": "audio/vo/takes/N01b_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 185,
+   "missing": [],
+   "worst_corr": 0.9836
+  },
+  "N02a": {
+   "take": "audio/vo/takes/N02a_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 861,
+   "missing": [],
+   "worst_corr": 0.9521
+  },
+  "N02b": {
+   "take": "audio/vo/takes/N02b_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 903,
+   "missing": [],
+   "worst_corr": 0.9918
+  },
+  "N03": {
+   "take": "audio/vo/takes/N03_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1091,
+   "missing": [],
+   "worst_corr": 0.9856
+  },
+  "N04": {
+   "take": "audio/vo/takes/N04_t4.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 2109,
+   "missing": [],
+   "worst_corr": 0.9727
+  },
+  "N05": {
+   "take": "audio/vo/takes/N05_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1756,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -10.7,
+     "corr": 0.933,
+     "verdict": "present at 58.515 s, under a fade (level across it -15.5 to -3.5 dB re the take)"
+    },
+    {
+     "take_s": 13.83,
+     "peak_db_re_take_peak": -38.4,
+     "corr": 0.935,
+     "verdict": "present at 70.946 s, under a fade (level across it -22.6 to -19.5 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9331
+  },
+  "N06": {
+   "take": "audio/vo/takes/N06_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1825,
+   "missing": [],
+   "worst_corr": 0.9539
+  },
+  "N07a": {
+   "take": "audio/vo/takes/N07a_t5.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1665,
+   "missing": [],
+   "worst_corr": 0.9918
+  },
+  "N07b": {
+   "take": "audio/vo/takes/N07b_t5.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 754,
+   "missing": [],
+   "worst_corr": 0.9732
+  },
+  "N08": {
+   "take": "audio/vo/takes/N08_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 2211,
+   "missing": [],
+   "worst_corr": 0.988
+  },
+  "N09a": {
+   "take": "audio/vo/takes/N09a_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1184,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -19.1,
+     "corr": 0.906,
+     "verdict": "present at 118.930 s, under a fade (level across it -18.7 to -4.4 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9058
+  },
+  "N09b": {
+   "take": "audio/vo/takes/N09b_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1798,
+   "missing": [
+    {
+     "take_s": 10.535,
+     "peak_db_re_take_peak": -29.3,
+     "corr": 0.935,
+     "verdict": "present at 137.406 s, under a fade (level across it -20.1 to -12.7 dB re the take)"
+    },
+    {
+     "take_s": 10.54,
+     "peak_db_re_take_peak": -29.3,
+     "corr": 0.931,
+     "verdict": "present at 137.411 s, under a fade (level across it -30.1 to -16.7 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9314
+  },
+  "N10a": {
+   "take": "audio/vo/takes/N10a_t4.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1252,
+   "missing": [],
+   "worst_corr": 0.9613
+  },
+  "N10b": {
+   "take": "audio/vo/takes/N10b_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 704,
+   "missing": [],
+   "worst_corr": 0.9665
+  },
+  "N11": {
+   "take": "audio/vo/takes/N11_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1866,
+   "missing": [],
+   "worst_corr": 0.9851
+  },
+  "N12a": {
+   "take": "audio/vo/takes/N12a_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1096,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -33.5,
+     "corr": 0.367,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.005,
+     "peak_db_re_take_peak": -33.5,
+     "corr": 0.418,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.02,
+     "peak_db_re_take_peak": -38.5,
+     "corr": 0.679,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.025,
+     "peak_db_re_take_peak": -34.0,
+     "corr": 0.552,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.03,
+     "peak_db_re_take_peak": -34.0,
+     "corr": 0.507,
+     "verdict": "removed"
+    }
+   ],
+   "worst_corr": 0.3671
+  },
+  "N12b": {
+   "take": "audio/vo/takes/N12b_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1359,
+   "missing": [],
+   "worst_corr": 0.9971
+  },
+  "N13": {
+   "take": "audio/vo/takes/N13_t4.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1547,
+   "missing": [],
+   "worst_corr": 0.9666
+  },
+  "N14": {
+   "take": "audio/vo/takes/N14_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 283,
+   "missing": [],
+   "worst_corr": 0.9772
+  },
+  "N15a": {
+   "take": "audio/vo/takes/N15a_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1224,
+   "missing": [
+    {
+     "take_s": 8.71,
+     "peak_db_re_take_peak": -39.5,
+     "corr": 0.94,
+     "verdict": "present at 212.195 s, under a fade (level across it -15.2 to -15.2 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9402
+  },
+  "N15b": {
+   "take": "audio/vo/takes/N15b_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1155,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -29.2,
+     "corr": 0.923,
+     "verdict": "present at 212.608 s, under a fade (level across it -15.5 to -3.0 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9231
+  },
+  "N16": {
+   "take": "audio/vo/takes/N16_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1249,
+   "missing": [
+    {
+     "take_s": 10.49,
+     "peak_db_re_take_peak": -39.2,
+     "corr": 0.934,
+     "verdict": "present at 230.849 s, under a fade (level across it -18.1 to -18.1 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9338
+  },
+  "N17": {
+   "take": "audio/vo/takes/N17_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 894,
+   "missing": [],
+   "worst_corr": 0.9749
+  },
+  "N18": {
+   "take": "audio/vo/takes/N18_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 818,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -39.0,
+     "corr": 0.901,
+     "verdict": "present at 240.252 s, under a fade (level across it -2.7 to -2.7 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9006
+  },
+  "N19": {
+   "take": "audio/vo/takes/N19_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1898,
+   "missing": [],
+   "worst_corr": 0.9782
+  },
+  "N20": {
+   "take": "audio/vo/takes/N20_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1379,
+   "missing": [],
+   "worst_corr": 0.9902
+  },
+  "N21": {
+   "take": "audio/vo/takes/N21_t5.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1831,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -37.3,
+     "corr": 0.894,
+     "verdict": "present at 272.218 s, under a fade (level across it -12.1 to -5.2 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.8943
+  },
+  "N22": {
+   "take": "audio/vo/takes/N22_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1672,
+   "missing": [],
+   "worst_corr": 0.9716
+  },
+  "N23a": {
+   "take": "audio/vo/takes/N23a_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 888,
+   "missing": [
+    {
+     "take_s": 5.43,
+     "peak_db_re_take_peak": -33.6,
+     "corr": 0.899,
+     "verdict": "present at 303.381 s, under a fade (level across it -29.5 to -14.3 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.8994
+  },
+  "N23b": {
+   "take": "audio/vo/takes/N23b_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 661,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -28.5,
+     "corr": 0.911,
+     "verdict": "present at 306.432 s, under a fade (level across it -19.8 to -5.5 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9113
+  },
+  "N24a": {
+   "take": "audio/vo/takes/N24a_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1447,
+   "missing": [],
+   "worst_corr": 0.9967
+  },
+  "N24b": {
+   "take": "audio/vo/takes/N24b_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1197,
+   "missing": [],
+   "worst_corr": 0.9926
+  },
+  "N25": {
+   "take": "audio/vo/takes/N25_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1468,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -28.6,
+     "corr": 0.545,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.005,
+     "peak_db_re_take_peak": -28.6,
+     "corr": 0.399,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.01,
+     "peak_db_re_take_peak": -25.2,
+     "corr": 0.675,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.015,
+     "peak_db_re_take_peak": -8.4,
+     "corr": 0.697,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.02,
+     "peak_db_re_take_peak": -1.2,
+     "corr": 0.0,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.025,
+     "peak_db_re_take_peak": -1.2,
+     "corr": 0.0,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.03,
+     "peak_db_re_take_peak": -12.0,
+     "corr": 0.781,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.035,
+     "peak_db_re_take_peak": -12.0,
+     "corr": 0.22,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.04,
+     "peak_db_re_take_peak": -24.5,
+     "corr": 0.703,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.045,
+     "peak_db_re_take_peak": -25.3,
+     "corr": 0.817,
+     "verdict": "removed"
+    }
+   ],
+   "worst_corr": 0.0
+  },
+  "N26": {
+   "take": "audio/vo/takes/N26_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1695,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -34.9,
+     "corr": 0.911,
+     "verdict": "present at 341.978 s, under a fade (level across it -20.3 to -3.4 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.911
+  },
+  "N27": {
+   "take": "audio/vo/takes/N27_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 803,
+   "missing": [],
+   "worst_corr": 0.9736
+  },
+  "N28a": {
+   "take": "audio/vo/takes/N28a_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1269,
+   "missing": [],
+   "worst_corr": 0.9519
+  },
+  "N28b": {
+   "take": "audio/vo/takes/N28b_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1709,
+   "missing": [],
+   "worst_corr": 0.9764
+  },
+  "N28c": {
+   "take": "audio/vo/takes/N28c_t4.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 370,
+   "missing": [],
+   "worst_corr": 0.9742
+  },
+  "N29": {
+   "take": "audio/vo/takes/N29_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 2122,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -32.1,
+     "corr": 0.277,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.005,
+     "peak_db_re_take_peak": -32.1,
+     "corr": 0.243,
+     "verdict": "removed"
+    },
+    {
+     "take_s": 0.01,
+     "peak_db_re_take_peak": -36.5,
+     "corr": 0.246,
+     "verdict": "removed"
+    }
+   ],
+   "worst_corr": 0.2432
+  },
+  "N30": {
+   "take": "audio/vo/takes/N30_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1048,
+   "missing": [],
+   "worst_corr": 0.9724
+  },
+  "N31": {
+   "take": "audio/vo/takes/N31_t8.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 807,
+   "missing": [],
+   "worst_corr": 0.9809
+  },
+  "N32a": {
+   "take": "audio/vo/takes/N32a_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1592,
+   "missing": [],
+   "worst_corr": 0.986
+  },
+  "N32b": {
+   "take": "audio/vo/takes/N32b_t1.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 280,
+   "missing": [],
+   "worst_corr": 0.9523
+  },
+  "N32c": {
+   "take": "audio/vo/takes/N32c_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 402,
+   "missing": [],
+   "worst_corr": 0.9844
+  },
+  "N33": {
+   "take": "audio/vo/takes/N33_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1825,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -31.7,
+     "corr": 0.939,
+     "verdict": "present at 433.137 s, under a fade (level across it -6.6 to -3.3 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.939
+  },
+  "N34": {
+   "take": "audio/vo/takes/N34_t6.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1398,
+   "missing": [
+    {
+     "take_s": 10.03,
+     "peak_db_re_take_peak": -39.1,
+     "corr": 0.921,
+     "verdict": "present at 456.630 s, under a fade (level across it -23.2 to -23.2 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.9206
+  },
+  "N35": {
+   "take": "audio/vo/takes/N35_t3.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1970,
+   "missing": [],
+   "worst_corr": 0.9799
+  },
+  "N36": {
+   "take": "audio/vo/takes/N36_t2.wav",
+   "anchor_corr": 1.0,
+   "blocks_checked": 1920,
+   "missing": [
+    {
+     "take_s": 0.0,
+     "peak_db_re_take_peak": -14.3,
+     "corr": 0.878,
+     "verdict": "present at 472.311 s, under a fade (level across it -16.8 to -4.3 dB re the take)"
+    }
+   ],
+   "worst_corr": 0.8784
+  }
+ },
+ "removed_blocks": 22
+}

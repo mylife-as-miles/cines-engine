@@ -49,11 +49,24 @@ What is Episode 02's own:
   0.55 s between lines of a row; the between-row gap is the one free figure, scaled within 0.85-1.40 s so the last
   word ends near 8:05 and "You've been here for five minutes" starts between 5:00 and 5:15; sentence breaks inside a
   take keep the read's own pause held in 0.45-0.70 s (and move inside that range, never outside it, when a line would
-  otherwise leave 125-170 wpm). Cuts are silence only, at zero crossings with 5 ms fades, as before;
+  otherwise leave 125-170 wpm). Inside a take, every quiet run (10 ms frames under the line's loud level - 45 dB)
+  longer than 0.30 s is cut to 0.25 s of quiet (vo.tighten: zero crossings, 5 ms fades); the word-to-word gaps can stay
+  longer, since a breath or a decay is not quiet by that rule. Each sentence break keeps v2's length to the sample, and
+  since v3 its cut or pad goes where it takes no frame within 40 dB of the line's sample peak and no word's tail or
+  onset (set_break);
 - the length: nothing is stretched. Where the best-scored picks read too fast for the widest gap to reach 8:05,
   `check` ends with a length pass: a line gives up its scored pick for a slower take of its own, only a clean one
   (no flag, no word error), cheapest in score for each second won, and only until the last word is within half a
-  second of its target (length_pass; check.json 'length' and each moved line's 'for_length').
+  second of its target (length_pass; check.json 'length' and each moved line's 'for_length');
+- v3 (16 December, the checkers' F1-F9; audio/README.md "v3"): the breaks placed by set_break (F2); N25 starts 45 ms
+  later in its take, past a pop (HEAD_TRIM, F1); N19's year timed by measurement, its unspoken "and" kept with no
+  length and spoken: false (WORD_FIX, F3); every word's audible 'on' and 'off' and each line's audible_start and
+  audible_end (audible(), F4); N32c +1 dB (LINE_TRIM_DB, F5); mouth clicks inside pauses softened 12 dB (soften_clicks,
+  F6). Word times are aligned on a timing twin, each line as v2 had it, so no t0 or t1 moves but N19's year;
+- second pass (16 December, the verifier's X1-X9; audio/README.md "Second pass"): 'on' after a pause is moved past a quiet
+  gap or a valley to the word's own sound (X3; no 'off' moves); a click nearer a word than 30 ms is softened where a
+  measured dip sets it apart (2 ms ramps), and loud clicks are taken down to -40 dBFS sample peak (X1, X2, X7); N32c's
+  +1 dB is taken out (X4). No t0, t1 or edit point moves: the audio changes only by the click gains and N32c's level.
 """
 import json, os, re, sys, time
 
@@ -513,11 +526,11 @@ def breaks(W):
     return [k for k in range(1, len(W)) if W[k - 1][0].rstrip('"\'’”)').endswith(('.', '?', '!'))]
 
 
-# ---------------------------------------------------------------- v3: where a sentence break is cut (17 December)
+# ---------------------------------------------------------------- v3: where a sentence break is cut (16 December)
 # v2 cut or padded each sentence break (E.set_gap) at the quietest 10 ms between the aligner's word end and the next
 # word's start. For a word ending in a stop that is the closure, and the aligner ends the word inside the closure, so
 # 4 of the 20 cuts took speech (the /k/ releases of "public." N01a and "shock?" N21, two creak pulses after "row." N07a,
-# the first 8-10 ms of "And" N06) and N20's cut took the decay of "him" above -40 dB re the line's peak. v3 keeps every
+# the first 8-10 ms of "And" N06); tools/vo_ep02_proof.py on the v2 track finds no other take audio missing. v3 keeps every
 # break's length to the sample (the v2 rule's own count, so no word moves) and only chooses WHERE the samples go:
 BREAK_SOUND_DB = 45.0   # a 10 ms frame above (the line's loud level, its 95th percentile) - 45 dB is sound: tail, breath, onset
 BREAK_KEEP_DB = 40.0    # a 10 ms frame whose sample peak reaches (the line's sample peak) - 40 dB is never cut, anywhere
@@ -655,6 +668,16 @@ HEAD_TRIM = {   # take seconds dropped from the head of a line's cut, at a zero 
     # 0.080 s. Dropping 45 ms (fade-in 0.045-0.055 s) removes the pop; "Then" keeps its track time (it is placed by t0).
     'N25': 0.045,
 }
+TAKE_HEAD_MAX = 0.010   # a cut that starts this close to its take's first sample (the take begins in its voice: N09a's
+#                         "In" is at -20 dB re the take's peak from sample 0, and cut_take's zero crossing left out 2.2 ms
+#                         of it) starts at the take's first sample instead, with the same 10 ms fade-in; nothing moves
+
+
+def cut_start(p, seg0):
+    """where E.cut_take's segment starts in its take (samples at SR): the cut is a copy of the loaded take"""
+    x = vo.load(p, SR); n = min(len(seg0), 512)
+    a = next((a for a in range(0, min(len(x) - n, int(0.5 * SR))) if np.array_equal(x[a:a + n], seg0[:n])), None)
+    return x, a
 
 
 def segment(p, text, kind, lid=None, twin=False):
@@ -663,11 +686,12 @@ def segment(p, text, kind, lid=None, twin=False):
     WPM_KEEP, its breaks move inside SENT (all by the same share) to bring it back. Returns the segment, the cuts, the
     breaks and the line's speech length as it will be heard.
     v3: each break is set by set_break (v2's length, placed where there is no sound), and a line's head can be trimmed
-    (HEAD_TRIM, after everything else, so nothing else in the line moves). With twin=True it also returns the timing
+    (HEAD_TRIM, after everything else, so nothing else in the line moves), or start at its take's first sample
+    (TAKE_HEAD_MAX; head is then negative). With twin=True it also returns the timing
     twin: the same segment with its breaks placed as v2 placed them (E.set_gap) and its head untrimmed, the same length
     to the sample. The words are timed on the twin (cmd_assemble): the edits are only in silence, so the words sit at
     the same samples in both, and the twin is the segment v2 was aligned on, so no word time moves with a cut."""
-    seg = E.cut_take(p)
+    seg = E.cut_take(p); seg0 = seg.copy()
     W = E.align(text, seg); br = breaks(W)
     natural = [W[k][1] - W[k - 1][2] for k in br]
     seg, tight = vo.tighten(seg, longest=CAP[0], keep=CAP[1])
@@ -694,7 +718,11 @@ def segment(p, text, kind, lid=None, twin=False):
         assert len(tw) == len(seg), (p, j, len(tw), len(seg))
         gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(want[j], 3), 'set': how})
     head = vo.zc(seg, int(HEAD_TRIM[lid] * SR), SR) if lid in HEAD_TRIM else 0
-    out = (E.fade(seg[head:]), tight, gaps[::-1], dur, moved)
+    if lid not in HEAD_TRIM:
+        x, a0 = cut_start(p, seg0)
+        if a0 is not None and 0 < a0 <= int(TAKE_HEAD_MAX * SR):  # the take begins in its voice: from its first sample
+            seg = np.concatenate([x[:a0].astype(seg.dtype), seg]); head = -a0
+    out = (E.fade(seg[max(head, 0):]), tight, gaps[::-1], dur, moved)
     return out + ((E.fade(tw), head),) if twin else out
 
 
@@ -1022,9 +1050,10 @@ def summary(rep, todo):
 
 # ---------------------------------------------------------------- assemble
 LINE_TRIM_DB = {   # a line's own level change in dB, after the peak gain (the track's peak stays where the other lines put it)
-    # N32c "Occasionally, it was also the repeat button.": the fastest line (6.2-6.7 syllables/s) and the second
-    # quietest of the track; no other take is acceptable, so +1 dB brings it level with its neighbours (v3)
-    'N32c': 1.0,
+    # v3 gave N32c "Occasionally, it was also the repeat button." +1 dB (F5: the second quietest by its 95th-percentile
+    # frame level). Second pass (X4): by BS.1770 gated loudness it never was quiet: -21.8 LUFS without the trim against a
+    # line median of -22.1 and its neighbours N32a -22.3, N32b -22.7; with it, -20.8, the loudest line of the 49. Its
+    # sibilance is what the unweighted measures miss. Taken out; the mechanism stays for the mix's notes.
 }
 
 
@@ -1035,13 +1064,13 @@ def line_trim(seg, db):
     """LINE_TRIM_DB on a line, its samples kept under the track's peak (PEAK_DBFS): where the trim would lift one over,
     the gain dips around it (running minimum over +-10 ms, smoothed by a 10 ms Hann, so never above the ceiling).
     Returns the line and the deepest dip (dB, 0 if none)"""
-    from scipy.ndimage import minimum_filter1d
+    from scipy.ndimage import minimum_filter1d, convolve1d
     y = seg * 10 ** (db / 20); ceil = 10 ** (PEAK_DBFS / 20)
     g = np.minimum(1.0, ceil / np.maximum(np.abs(y), 1e-12))
     if g.min() >= 1.0:
         return y, 0.0
-    g = minimum_filter1d(g, 2 * int(0.010 * SR) + 1)
-    h = np.hanning(int(0.010 * SR) + 1); g = np.convolve(g, h / h.sum(), 'same')
+    g = minimum_filter1d(g, 2 * int(0.010 * SR) + 1, mode='nearest')
+    h = np.hanning(int(0.010 * SR) + 1); g = convolve1d(g, h / h.sum(), mode='nearest')   # (edges held, not zero-padded)
     return y * g, round(float(20 * np.log10(g.min())), 2)
 
 
@@ -1065,6 +1094,8 @@ AUD_REACH = 0.30                  # an onset is looked for at most this far befo
 STOP_START = re.compile(r"^(?:(?!th|ph|kn)[ptkbdgj]|ch|c(?![eihy])|qu)")   # a first stop or affricate ("the", "phone", "know" are not)
 FRIC_START = re.compile(r"^(?:s|z|f|ph|th|sh|ch|c[eiy]|v|x|j|g[eiy])")     # spellings that start with frication
 FRIC_END = re.compile(r"(?:s|z|x|ce|se|ze|sh|ch|f|ph|th|ve|ge)$")          # ... and that end with it
+H_START = re.compile(r"^(?:h|wh(?=o))")    # a first h ("who", "whole": wh before o); with FRIC_START, the words whose onset
+#                                            after a pause may run back over weak frication (any other word: a breath)
 AUD_BURST_BEFORE = 0.060   # a word that starts with a stop: 'on' goes back to its burst, up to 60 ms before t0 ...
 AUD_VOT = 0.100            # ... or, spelt with a voiceless one (p, t, k), to an abrupt rise up to 100 ms before its voice
 VOICELESS_START = re.compile(r"^(?:(?!th|ph|kn)[ptk]|ch|c(?![eihy])|qu)")
@@ -1078,6 +1109,24 @@ AUD_RELEASE_DB = 20.0             # end (the closure), lasting at most 0.15 s, a
 AUD_FRIC_DB = 35.0                # inside a phrase: frication is a frame whose high band is above loud_high - 35 dB and
 #                                   not under the band below 1 kHz; the run of it that reaches t0 starts the word
 STOP_END = re.compile(r"(?:[ptkbdgc]|ck|[ptkbd]e|que)$")   # spellings that end in a stop (make, note, side: the e is silent; not -ge)
+# second pass (16 December, the verifier's X3): after a pause, 'on' could land on a separate sound before the word (a
+# mouth click, a lip thump, the tail of the word before) because the stop rule took the earliest 10 dB step up to 100 ms
+# before the voice, and the walk bridged short quiet. A word's sound is connected: so 'on' is moved past any run of
+# quiet (2.5 ms frames under the line's own sound threshold in both bands) between it and the word's anchor (the first
+# such frame of sound at or after t0) that lasts AUD_GAP, or AUD_GAP_STOP before a word spelt with a first stop (a
+# stop's burst is joined to its aspiration or voice; a voiced stop's burst-to-voice interval is shorter than this).
+AUD_FINE = 0.0025                 # s: the fine frames (RMS, rectangular) for the gap test
+AUD_GAP, AUD_GAP_STOP = 0.010, 0.020
+AUD_VALLEY_DB, AUD_VALLEY_DEEP = 10.0, 30.0   # ... and past a valley: from 'on' the level falls (its highest within the
+#                                   first 10 ms) by this much into a minimum this far under the word's peak, then rises: the
+#                                   fall is the word before's decay or a separate sound, the word starts where the rise does
+#                                   ("was twelve", "Her prediction", "Did they": the closure or pause never reaches the quiet);
+#                                   for a word spelt with a first stop only where 'on' is the word before's end (its own burst
+#                                   falls into a dip before the voice), with a first fricative or h only where the valley is
+#                                   quiet above 2.5 kHz too, and no later than t0 (a weak th or f may never rise 6 dB)
+AUD_GAP_HIGH_DB = 6.0             # the high band's quiet is its threshold + this: that threshold is its 5th percentile + 12 dB,
+#                                   and the 5th percentile sits in the lines' fades, under the pauses' own breath noise
+#                                   ("ten", N30: -72 to -79 dBFS above 2.5 kHz between a tick and the burst, threshold -74)
 
 
 def _aud_frames(x):
@@ -1091,6 +1140,40 @@ def _aud_frames(x):
     return out
 
 
+def _aud_fine(x, thrB, thrH):
+    """AUD_FINE frames (RMS, rectangular) of x: quiet where both broadband and the band above AUD_HIGH are at or under the
+    line's own sound thresholds; and the broadband level (dBFS)"""
+    from scipy.signal import butter, sosfiltfilt
+    n = int(round(AUD_FINE * SR)); m = len(x) // n
+    hx = sosfiltfilt(butter(4, AUD_HIGH, 'high', fs=SR, output='sos'), x)
+    lv = lambda z: 10 * np.log10(np.mean(z[:m * n].astype(np.float64).reshape(m, n) ** 2, 1) + 1e-18)   # noqa: E731
+    Bf, Hf = lv(x), lv(hx)
+    return (Bf <= thrB) & (Hf <= thrH + AUD_GAP_HIGH_DB), Bf, Hf
+
+
+def _valley(Bf, Hf, a, z0, e, r0, hq=None):
+    """the AUD_VALLEY rule on fine frames (broadband Bf, above AUD_HIGH Hf; dBFS) for a word whose 'on' is frame a, t0
+    frame z0, t1 frame e: None, or the time where the word's own rise out of the valley begins, in either band (a weak
+    th or f rises above 2.5 kHz first). hq (a word spelt with a first fricative or h): the valley must also be quiet above
+    2.5 kHz, at or under hq dBFS, or its frication runs through it and the 'fall' is its own onset ("First,")"""
+    n = len(Bf); e = min(e, n - 1)
+    if e - z0 < 4 or a >= n - 3: return None
+    L = 10 * np.log10(np.convolve(10 ** (Bf / 10), np.ones(3) / 3, 'same') + 1e-18)   # 7.5 ms
+    wpk = float(L[z0:min(e, z0 + 80)].max())                   # the word's peak (its first 0.2 s)
+    z = z0
+    while z < e and L[z] < wpk - AUD_VALLEY_DEEP: z += 1        # where the word clearly sounds, at or after t0
+    if z - a < 6: return None
+    m = a + int(np.argmin(L[a:z])); first = float(L[a:a + 4].max())
+    if (m - a < 4 or first < L[m] + AUD_VALLEY_DB or L[m] > wpk - AUD_VALLEY_DEEP
+            or int(np.argmax(L[a:m + 1])) > 3                     # it falls from 'on' (highest in its first 10 ms)
+            or (hq is not None and float(Hf[max(a, m - 1):m + 2].max()) > hq)):
+        return None
+    Lh = 10 * np.log10(np.convolve(10 ** (Hf / 10), np.ones(3) / 3, 'same') + 1e-18); hm = float(Lh[max(a, m - 2):m + 3].min())
+    f = m                                                      # the rise: 3 frames running 6 dB over the valley's floor
+    while f + 2 < z + 4 and not ((Bf[f:f + 3] >= L[m] + 6.0).all() or (Hf[f:f + 3] >= hm + 6.0).all()): f += 1
+    return r0 + f * AUD_FINE if f + 2 < z + 4 else None
+
+
 def audible(y, words, recs):
     """'on' and 'off' for every word (seconds, 5 ms resolution), measured on the track; t0 and t1 are not touched.
     Per line: its loud level is the 95th percentile of its frames that are not digital silence, broadband and high band
@@ -1098,7 +1181,8 @@ def audible(y, words, recs):
     click cannot carry a walk; the release search alone uses the unfiltered ones). A frame more than AUD_WEAK_DB under
     the word's own nearby peak is weak: a breath, room noise, the last of a decay.
     'on' after a pause: from t0 back over sound (quiet under AUD_BRIDGE_ON bridged), at most AUD_WEAK_ON of weak frames
-    running that are not frication, no earlier than the previous word's t1 nor AUD_REACH before t0; if t0 is in quiet,
+    running (weak frication is not counted for a word spelt with a first fricative or h, FRIC_START or H_START; before
+    any other word it is a breath), no earlier than the previous word's t1 nor AUD_REACH before t0; if t0 is in quiet,
     forward to the first sound; a word spelt with a first stop (STOP_START) then reaches back to its own burst (unfiltered,
     gaps under AUD_BRIDGE_OFF bridged, up to AUD_BURST_BEFORE before t0; a first p, t or k: to the earliest 10 dB step up
     to AUD_VOT before its voice). 'on' inside a phrase (the previous word runs into t0): back over frication
@@ -1112,7 +1196,8 @@ def audible(y, words, recs):
     from scipy.signal import medfilt
     hop = AUD_HOP; by = {}; md = int(round(AUD_MEDIAN / hop)) | 1
     for w in words: by.setdefault(w['line'], []).append(w)
-    out = []
+    out = []; moved_on = {}; idx = {id(w): i for i, w in enumerate(words)}
+    w_index = lambda w: idx[id(w)]                            # noqa: E731
     for rec in recs:
         ws = by[rec['id']]; r0 = max(0.0, rec['file_t0'] - AUD_REACH - 0.05); r1 = min(len(y) / SR, rec['file_t1'] + AUD_REACH + 0.05)
         B, H, Lo = _aud_frames(y[int(r0 * SR):int(r1 * SR)])
@@ -1124,11 +1209,14 @@ def audible(y, words, recs):
         fric = (Hm > max(loudH - AUD_FRIC_DB, thrH)) & (H >= Lo)
         fr = lambda t: int(round((t - r0) / hop))             # noqa: E731
         tm = lambda k: round(r0 + k * hop, 3)                 # noqa: E731
-        n = len(snd); ons = []
+        q2, B2, H2 = _aud_fine(y[int(r0 * SR):int(r1 * SR)], thrB, thrH)   # 2.5 ms frames: quiet at the line's own threshold
+        fr2 = lambda t: int(np.floor((t - r0) / AUD_FINE + 1e-9))     # noqa: E731
+        rec['audible_thr_dbfs'] = {'broadband': round(float(thrB), 1), 'above_2_5_khz': round(float(thrH), 1)}
+        n = len(snd); ons, ont, pre = [], [], []             # pre: each 'on' before the gap test (frame), the bound for the ends
         for j, w in enumerate(ws):                            # onsets first: an end never runs past the next onset
             k0 = min(fr(w['t0']), n - 1); prev_t1 = ws[j - 1]['t1'] if j else w['t0'] - AUD_REACH
             if w.get('spoken') is False:                      # a word in the script the take does not say: no sound of its own
-                ons.append(k0); continue
+                ons.append(k0); ont.append(w['t0']); pre.append(k0); continue
             joined = j and w['t0'] - prev_t1 < 0.0125 and snd[max(0, k0 - 2):k0].all()
             if joined:                                        # inside a phrase: frication running into t0
                 lo = max(fr(w['t0'] - AUD_REACH), fr((ws[j - 1]['t0'] + prev_t1) / 2))
@@ -1142,16 +1230,17 @@ def audible(y, words, recs):
                     k = min(k, k0)
                     if FRIC_END.search(re.sub(r"[^a-z]", '', ws[j - 1]['w'].lower())):
                         k = (k + k0) // 2                     # "Let's see": one frication for two words, split at its middle
-                ons.append(k)
+                ons.append(k); ont.append(tm(k) - hop / 2); pre.append(k)
                 continue
             lo = max(fr(prev_t1), fr(w['t0'] - AUD_REACH), 0)
+            wn = re.sub(r"[^a-z]", '', w['w'].lower()); fw = bool(FRIC_START.match(wn) or H_START.match(wn))
             if snd[k0] or fric[k0]:
                 pk = float(np.max(Bm[k0:k0 + 10])); k = k0; q = weak = up = 0; km = k0
                 while k - 1 >= lo:
                     f = k - 1
                     q = 0 if (snd[f] or fric[f]) else q + 1
                     if q * hop >= AUD_BRIDGE_ON: break
-                    weak = 0 if (Bm[f] > pk - AUD_WEAK_DB or fric[f]) else weak + 1
+                    weak = 0 if (Bm[f] > pk - AUD_WEAK_DB or (fw and fric[f])) else weak + 1
                     if weak * hop > AUD_WEAK_ON: break
                     if Bm[f] < Bm[km]: km = f
                     up = up + 1 if Bm[f] > Bm[km] + AUD_RISE_DB else 0
@@ -1162,7 +1251,6 @@ def audible(y, words, recs):
             else:
                 k = k0
                 while k < min(fr(w['t1']), n - 1) and not (snd[k] or fric[k]): k += 1
-            wn = re.sub(r"[^a-z]", '', w['w'].lower())
             if STOP_START.match(wn):                          # its own burst may stand apart from the vowel
                 lo2 = max(lo, fr(w['t0'] - AUD_BURST_BEFORE)); g = k - 1; q = 0; kv = min(k, k0)
                 while g >= lo2:
@@ -1175,13 +1263,30 @@ def audible(y, words, recs):
                 lo3 = max(lo, 1, kv - int(round(reach / hop)))
                 jump = [f for f in range(lo3, k) if raw[f] and B[f] - B[f - 1] >= AUD_BURST_DB]
                 if jump: k = jump[0]
-            ons.append(k)
+            pre.append(k); t_on = tm(k) - hop / 2             # (X3) a word's sound is connected: past any quiet run
+            a2, z2, e2_ = max(0, fr2(t_on)), fr2(w['t0']), fr2(w['t1'])   # of AUD_GAP (AUD_GAP_STOP) between 'on' and
+            while z2 < min(e2_, len(q2)) and q2[z2]: z2 += 1  # the anchor, the first sound at or after t0
+            need = int(round((AUD_GAP_STOP if STOP_START.match(wn) else AUD_GAP) / AUD_FINE))
+            long_ = [(s_, e_) for s_, e_ in _runs(q2[a2:z2]) if e_ - s_ >= need] if z2 > a2 else []
+            how = None
+            if long_:
+                t_on = r0 + (a2 + int(long_[-1][1])) * AUD_FINE; how = 'gap'
+            stop0 = bool(STOP_START.match(wn)); at_prev = j > 0 and t_on <= ws[j - 1]['t1'] + 0.0075
+            t_on2 = (None if stop0 and not at_prev else        # a stop's own burst falls into a dip before its voice:
+                     _valley(B2, H2, fr2(t_on), fr2(w['t0']), fr2(w['t1']), r0, thrH + AUD_GAP_HIGH_DB if fw else None))
+            #                                                     for a stop, only the word before's decay is cut ("have to")
+            if t_on2 is not None and fw: t_on2 = min(t_on2, w['t0'])    # a weak th, f or h may not rise 6 dB: no later than t0
+            if t_on2 is not None and t_on2 > t_on: t_on = t_on2; how = 'valley' if how is None else how + '+valley'
+            if how:
+                moved_on[w_index(w)] = (round(tm(k) - hop / 2, 3), round(t_on, 3), how)
+                k = max(k, int(np.floor((t_on - r0) / hop + 0.5)))
+            ons.append(k); ont.append(t_on)
         for j, w in enumerate(ws):
             if w.get('spoken') is False:
                 out.append(dict(w, on=w['t0'], off=w['t0'])); continue
             k1 = min(fr(w['t1']), n - 1); hi = min(fr(w['t1'] + AUD_REACH), n - 1)
             nx = next((i for i in range(j + 1, len(ws)) if ws[i].get('spoken') is not False), None)
-            if nx is not None: hi = min(hi, ons[nx] - 1)
+            if nx is not None: hi = min(hi, pre[nx] - 1)       # (X3) not into a sound before the next word, nor into its own
             else:
                 nxt = next((x for x in words if x['t0'] > w['t1']), None)
                 if nxt is not None: hi = min(hi, fr(nxt['t0']) - 1)
@@ -1217,11 +1322,12 @@ def audible(y, words, recs):
                     nb = min(b, hi, e2 + int(round(AUD_BURST_GAP / hop)))
                     steps = [f for f in range(e2 + 1, nb + 1) if raw[f] and B[f] - B[f - 1] >= AUD_BURST_DB]
                 if rel_end is not None: end = rel_end
-            on_t, off_t = tm(ons[j]) - hop / 2, tm(max(end, ons[j])) + hop / 2
+            on_t, off_t = ont[j], tm(max(end, ons[j])) + hop / 2
             if nx is not None:
-                off_t = min(off_t, tm(ons[nx]) - hop / 2)     # inside a phrase a word's sound ends where the next one's begins
+                off_t = min(off_t, tm(pre[nx]) - hop / 2, ont[nx])   # inside a phrase a word's sound ends where the next one's begins
             out.append(dict(w, on=round(on_t, 3), off=round(max(off_t, on_t + hop), 3)))
         rec['audible_end'] = out[-1]['off']; rec['audible_start'] = out[-len(ws)]['on']
+    audible.moved_on = moved_on                               # word index -> (on by v3's rule, on, which test moved it)
     return out
 
 
@@ -1235,7 +1341,7 @@ AUDIBLE_HOW = {
                   f"median-filtered over {AUD_MEDIAN * 1000:.0f} ms (a click is not a word); a frame more than {AUD_WEAK_DB:.0f} dB under the word's "
                   f"own peak nearby (its first or last 50 ms as aligned) is weak (a breath, room noise, the last of a decay)",
     'on_after_a_pause': f"from t0 back over sound (quiet under {AUD_BRIDGE_ON * 1000:.0f} ms bridged; at most {AUD_WEAK_ON * 1000:.0f} ms of weak "
-                        f"frames running unless they are frication; stopping at a dip with sound before it), no earlier than the previous word's t1 nor {AUD_REACH:.2f} s before t0; "
+                        f"frames running, frication included unless the word is spelt with a first fricative or h (before any other word a weak hiss is a breath); stopping at a dip with sound before it), no earlier than the previous word's t1 nor {AUD_REACH:.2f} s before t0; "
                         f"if t0 is in quiet, forward to the first sound; a word spelt with a first stop then goes back to its burst (unfiltered "
                         f"sound, gaps under {AUD_BRIDGE_OFF * 1000:.0f} ms bridged, up to {AUD_BURST_BEFORE * 1000:.0f} ms before t0; with a first p, t or k, "
                         f"to the earliest rise of {AUD_BURST_DB:.0f} dB in one 5 ms step up to {AUD_VOT * 1000:.0f} ms before its voice, the burst before the aspiration)",
@@ -1248,10 +1354,20 @@ AUDIBLE_HOW = {
                 f"of {AUD_BURST_DB:.0f} dB in one 5 ms step within {AUD_CLOSURE + 0.04:.2f} s, {AUD_BURST_DB + 5:.0f} dB over the closure; its peak within "
                 f"{AUD_BURST_RISE * 1000:.0f} ms; a further burst within {AUD_BURST_GAP * 1000:.0f} ms of its end is part of it), to where it falls "
                 f"{AUD_RELEASE_DB:.0f} dB under its peak within {AUD_RELEASE:.2f} s (sound that does not fall so is a breath, not a release); back to the last sound if t1 is in quiet; never past "
-                f"the next word's on (inside a phrase a word's off is the next word's on), nor {AUD_REACH:.2f} s after t1",
+                f"where sound before the next word begins (its on by the rule above, before the second pass's tests: so no off moved in the second pass) nor the next word's on "
+                f"(inside a phrase a word's off is the next word's on), nor {AUD_REACH:.2f} s after t1",
+    'on_second_pass': f"(16 December, the verifier's X3) after a pause, 'on' as above is then moved later past (1) any run of {AUD_GAP * 1000:.0f} ms or longer "
+                      f"({AUD_GAP_STOP * 1000:.0f} ms before a word spelt with a first stop) of {AUD_FINE * 1000:.1f} ms RMS frames that are quiet, at or under the line's "
+                      f"broadband sound threshold and its threshold above {AUD_HIGH / 1000:.1f} kHz + {AUD_GAP_HIGH_DB:.0f} dB, between it and the first sound at or "
+                      f"after t0 (a click, a thump, a tick: a word's sound is connected); and (2) a valley: from 'on' the level (7.5 ms) falls, highest in its "
+                      f"first 10 ms, by {AUD_VALLEY_DB:.0f} dB or more into a minimum {AUD_VALLEY_DEEP:.0f} dB or more under the word's peak, then rises: 'on' goes to "
+                      f"where the rise begins (3 frames running 6 dB over the valley, in either band). The valley test is used for a word spelt with a first stop "
+                      f"only where 'on' is the previous word's end (its decay; a stop's own burst also falls into a dip before its voice), and for a word spelt "
+                      f"with a first fricative or h only where the valley is quiet above {AUD_HIGH / 1000:.1f} kHz too and no later than t0. "
+                      f"'moved_second_pass' lists every word moved, with its on by the v3 rule and the test that moved it",
     'unspoken': "a word marked spoken: false has on = off = t0",
     'line_audible_end': "the off of the line's last word; holds' audible_quiet_s is the next line's first on minus it",
-    'checked': 'see audio/README.md (v3): 40 words by eye on spectrogram crops, and against Whisper word starts in a row pass',
+    'checked': 'see audio/README.md (v3 and second pass): by eye on spectrogram crops (v3: 40 words; second pass: 60 of the moved onsets), against Whisper word starts in a row pass, and an audit for quiet before the main onset',
 }
 
 
@@ -1270,7 +1386,8 @@ WORD_FIX = {
     # Words are keyed by their place in the line, from 0: the line says "and" twice ("Brady and Ross" is spoken).
     'N19': {'take': 'audio/vo/takes/N19_t2.wav', 'check': {16: ('thousand', 't0', 7.520), 18: ('nine.', 't1', 8.140)},
             'words': {16: ('thousand', 7.520, 7.838), 17: ('and', 7.838, 7.838, False), 18: ('nine.', 7.838, 8.136)},
-            'measured': {'nasal_s': [7.776, 7.901], 'vowel_nine_s': 7.901, 'voicing_ends_s': 8.136}},
+            'measured': {'nasal_s': [7.776, 7.901], 'vowel_nine_s': 7.901, 'voicing_ends_s': 8.136},
+            'why': 'take 2 says "two thousand nine", no "and": the aligner gave "and" the start of "nine"; times measured on the track'},
 }
 
 
@@ -1291,70 +1408,143 @@ def fix_words(words, recs):
             rec['word_fix'][f"{i} {v[0]}"] = [w['t0'], w['t1']] + (['not spoken'] if len(v) > 3 and v[3] is False else [])
 
 
-# ---------------------------------------------------------------- v3: mouth clicks in pauses (checkers' F6)
+# ---------------------------------------------------------------- v3: mouth clicks in pauses (checkers' F6; second pass X1, X2)
 CLICK_DB = 20.0          # a 1 ms frame whose sample peak is this far over the median of the 61 ms around it, broadband or above 2 kHz
 CLICK_ABS = -50.0        # ... and at least this loud (dBFS, either band): 47 dB under the track's peak, quieter is left alone
 CLICK_MAX = 0.015        # a click is short: runs of such frames (gaps up to 3 ms joined) no longer than this
-CLICK_PAD = 0.002        # the softened stretch reaches this far either side of the run
-CLICK_CUT_DB = 12.0      # attenuation
+CLICK_PAD = 0.002        # the softened stretch reaches this far either side of the run ...
+CLICK_DECAY, CLICK_DECAY_DB = 0.010, 6.0   # ... and on over the click's own decay, while its 1 ms peaks stay 6 dB over their
+#                          median, for at most 10 ms (second pass: N06's click at 80.277 s rings for 10 ms)
+CLICK_CUT_DB = 12.0      # attenuation, at least ...
+CLICK_TARGET = -40.0     # ... and more where 12 dB leaves the click's sample peak above this (dBFS) (second pass: a -12 dBFS
+CLICK_ABOVE = 6.0        # click was left at -24, X1), but never under (the median around it + this): a click is brought down
+#                          to about its surroundings, never into a hole. -50 (CLICK_ABS) was tried: 79 clicks deeper, and the
+#                          whole-track Whisper pass then wrote "her her" at the N22/N23a row gap, where no sample had changed
+#                          (its reading is not robust, README); -40 is kept, with 0 errors
 CLICK_FADE = 0.005       # raised-cosine ramps into and out of it, outside the stretch
-CLICK_SPARE = 0.030      # the stretch and its ramps must lie wholly inside a pause: from the last word's off + this to the next word's on - this
+CLICK_SPARE = 0.030      # the stretch and its ramps lie wholly inside a pause: from the last word's off + this to the next word's on - this
+CLICK_NEAR_FADE = 0.002  # second pass: nearer a word than CLICK_SPARE, a click is still softened, with 2 ms ramps, where the
+CLICK_NEAR_SPARE = 0.003 # stretch and its ramps end this far from the word's on (start this far after its off) and the click
+CLICK_DIP = 0.010        # stands apart from the word: between them, 2.5 ms frames this long or longer run CLICK_DIP_CLICK_DB under
+CLICK_DIP_CLICK_DB, CLICK_DIP_WORD_DB = 20.0, 30.0   # the click and CLICK_DIP_WORD_DB under the word's own peak (its first or
+#                          last 0.2 s). The same dip, AUD_GAP_STOP long, before a word spelt with a first p, t or k shows the
+#                          click is not its burst (v3 refused anything within 100 ms before such a word)
+
+
+def click_gain(e, sr=None):
+    """the gain of one softened click (an entry of lines.json clicks.done) by sample: CLICK_CUT_DB (or its 'cut_db') over
+    t0..t1, raised-cosine ramps of 'fade_ms' (5 ms by default) outside it. tools/vo_ep02_proof.py undoes the same curves."""
+    sr = sr or SR; i0, i1 = int(round(e['t0'] * sr)), int(round(e['t1'] * sr)); f = int(round(e.get('fade_ms', 5.0) / 1000 * sr))
+    g = 10 ** (-e.get('cut_db', CLICK_CUT_DB) / 20); ramp = g + (1 - g) * 0.5 * (1 + np.cos(np.linspace(0, np.pi, f)))
+    out = {i0 - f + k: float(ramp[k]) for k in range(f)}
+    out.update({i: g for i in range(i0, i1)}); out.update({i1 + k: float(ramp[::-1][k]) for k in range(f)})
+    return out
 
 
 def soften_clicks(y, words, recs):
     """F6: find short transients in the pauses of vo.wav (between one word's off and the next word's on, holds, head and
-    tail included) and soften each by CLICK_CUT_DB where it lies wholly inside the pause with CLICK_SPARE to spare; in
-    place. Returns {'method', 'done': [...], 'refused': [...]} with each click's times, level, where it is and why."""
+    tail included) and soften each where it lies wholly inside the pause: CLICK_SPARE from both words, or nearer with a
+    measured dip between (CLICK_NEAR_*, CLICK_DIP); by CLICK_CUT_DB or down to CLICK_TARGET; in place. Returns {'method',
+    'done': [...], 'refused': [...]} with each click's times, level, where it is, what was done and why."""
     from scipy.signal import butter, sosfiltfilt
-    from scipy.ndimage import median_filter
+    import warnings
     ms = SR // 1000; n = len(y) // ms
     hp = sosfiltfilt(butter(4, 2000, 'highpass', fs=SR, output='sos'), y)
     lv = lambda x: 20 * np.log10(np.abs(x[:n * ms]).reshape(n, ms).max(1) + 1e-9)   # noqa: E731
     F, Hh = lv(y), lv(hp)
-    hit = ((F > median_filter(F, 61, mode='nearest') + CLICK_DB) | (Hh > median_filter(Hh, 61, mode='nearest') + CLICK_DB)) \
-        & (np.maximum(F, Hh) >= CLICK_ABS)
+    n2 = int(round(AUD_FINE * SR)); m2 = len(y) // n2                 # 2.5 ms RMS frames, for the dips
+    R2 = 10 * np.log10(np.mean(y[:m2 * n2].astype(np.float64).reshape(m2, n2) ** 2, 1) + 1e-18)
+    f2 = lambda t: int(np.floor(t / AUD_FINE + 1e-9))                  # noqa: E731
+
+    def med(x, w=61):                                         # the median of the frames around, digital silence left out
+        xs = np.where(F < -150, np.nan, x); xp = np.pad(xs, w // 2, constant_values=np.nan); out = np.empty_like(x)
+        V = np.lib.stride_tricks.sliding_window_view(xp, w)
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', RuntimeWarning)
+            for i in range(0, len(x), 50000): out[i:i + 50000] = np.nanmedian(V[i:i + 50000], axis=1)
+        return out
+    mF, mH = med(F), med(Hh)
+    hit = ((F > mF + CLICK_DB) | (Hh > mH + CLICK_DB)) & (np.maximum(F, Hh) >= CLICK_ABS)
     spoken = [w for w in words if w.get('spoken') is not False]
     line_of = lambda t: next((r['id'] for r in recs if r['file_t0'] - 0.3 <= t <= r['file_t1'] + 0.3), None)   # noqa: E731
+
+    def dip(t_a, t_b, click_db, word_db):
+        """the longest run (s) of 2.5 ms frames in t_a..t_b under both the click - CLICK_DIP_CLICK_DB and the word -
+        CLICK_DIP_WORD_DB"""
+        i, j = f2(t_a), f2(t_b)
+        if j <= i: return 0.0
+        q = R2[i:j] <= min(click_db - CLICK_DIP_CLICK_DB, word_db - CLICK_DIP_WORD_DB)
+        return max((int(e_) - int(s_) for s_, e_ in _runs(q)), default=0) * AUD_FINE
     done, refused = [], []
-    prev_off, prev_w = 0.0, None
+    G = {}                                                    # sample -> gain: where two stretches meet, the deeper gain
+    prev_off, prev_w = 0.0, None                              # holds (a minimum, never a product)
     for w in spoken + [None]:
         a, b = prev_off, (w['on'] if w else len(y) / SR)
-        if b - a > 2 * CLICK_SPARE:
+        if b - a > 2 * (CLICK_NEAR_SPARE + CLICK_NEAR_FADE + CLICK_PAD):
             k = np.where(hit[int(np.ceil(a * 1000)):int(b * 1000)])[0] + int(np.ceil(a * 1000)); runs = []
             for i in k:
                 if runs and i - runs[-1][1] <= 3: runs[-1][1] = i
                 else: runs.append([i, i])
             for r0, r1 in runs:
-                c0, c1 = r0 / 1000 - CLICK_PAD, (r1 + 1) / 1000 + CLICK_PAD
-                e = {'t0': round(c0, 3), 't1': round(c1, 3), 'peak_dbfs': round(float(max(F[r0:r1 + 1].max(), Hh[r0:r1 + 1].max())), 1),
-                     'over_median_db': round(float(max((F - median_filter(F, 61, mode='nearest'))[r0:r1 + 1].max(),
-                                                       (Hh - median_filter(Hh, 61, mode='nearest'))[r0:r1 + 1].max())), 1),
+                d1 = r1                                       # the click's own decay
+                while d1 + 1 < min(n, int(b * 1000)) and d1 - r1 < CLICK_DECAY * 1000 and max(F[d1 + 1] - mF[d1 + 1], Hh[d1 + 1] - mH[d1 + 1]) >= CLICK_DECAY_DB:
+                    d1 += 1
+                c0, c1 = r0 / 1000 - CLICK_PAD, (d1 + 1) / 1000 + CLICK_PAD
+                pk = float(max(F[r0:r1 + 1].max(), Hh[r0:r1 + 1].max())); over = float(max(np.nanmax((F - mF)[r0:r1 + 1]), np.nanmax((Hh - mH)[r0:r1 + 1])))
+                e = {'t0': round(c0, 3), 't1': round(c1, 3), 'peak_dbfs': round(pk, 1), 'over_median_db': round(over, 1),
                      'line': line_of(c0) or 'hold', 'after': prev_w['w'] if prev_w else None, 'before': w['w'] if w else None,
                      'spare_ms': [round((c0 - CLICK_FADE - a) * 1000), round((b - c1 - CLICK_FADE) * 1000)]}
-                if c1 - c0 - 2 * CLICK_PAD > CLICK_MAX:
+                if (r1 - r0 + 1) / 1000 > CLICK_MAX:
                     e['why'] = f'longer than {CLICK_MAX * 1000:.0f} ms: not a click'; refused.append(e); continue
+                cdb = float(R2[f2(r0 / 1000):f2((r1 + 1) / 1000) + 1].max())   # the click's own 2.5 ms level
+                near = {}                                     # side -> the dip that sets it apart from the word there
+                for side, wd in ((0, prev_w), (1, w)):
+                    if wd is None or e['spare_ms'][side] >= CLICK_SPARE * 1000: continue
+                    if side == 1:
+                        wpk = float(R2[f2(wd['on']):f2(min(wd['off'], wd['on'] + 0.2)) + 1].max()); near[1] = dip((r1 + 1) / 1000, wd['on'], cdb, wpk)
+                    else:
+                        wpk = float(R2[f2(max(wd['on'], wd['off'] - 0.2)):f2(wd['off']) + 1].max()); near[0] = dip(wd['off'], r0 / 1000, cdb, wpk)
                 stop = prev_w and STOP_END.search(re.sub(r"[^a-z]", '', prev_w['w'].lower()))
                 rel = stop and (c0 - a < AUD_BURST_GAP or (c0 - a < AUD_CLOSURE + 0.04 and prev_w['off'] - prev_w['t1'] < 0.020))
                 bur = w and VOICELESS_START.match(re.sub(r"[^a-z]", '', w['w'].lower())) and b - c1 < AUD_VOT
+                if bur:                                       # not its burst if a dip AUD_GAP_STOP long lies between
+                    wpk = float(R2[f2(w['on']):f2(min(w['off'], w['on'] + 0.2)) + 1].max())
+                    e['dip_to_word_ms'] = round(dip((r1 + 1) / 1000, w['on'], cdb, wpk) * 1000, 1)
+                    bur = e['dip_to_word_ms'] < AUD_GAP_STOP * 1000 - 1e-6
                 if rel or bur:
                     e['why'] = (f"may be the release of '{e['after']}' ({e['spare_ms'][0]} ms after its off)" if rel
-                                else f"may be the burst of '{e['before']}' ({e['spare_ms'][1]} ms before its on)"); refused.append(e); continue
-                if min(e['spare_ms']) < CLICK_SPARE * 1000:
-                    e['why'] = (f"{e['spare_ms'][0]} ms after the off of '{e['after']}'" if e['spare_ms'][0] < CLICK_SPARE * 1000
-                                else f"{e['spare_ms'][1]} ms before the on of '{e['before']}'") + f" (under {CLICK_SPARE * 1000:.0f} ms to spare)"
-                    refused.append(e); continue
-                i0, i1, f = int(round(c0 * SR)), int(round(c1 * SR)), int(round(CLICK_FADE * SR))
-                g = 10 ** (-CLICK_CUT_DB / 20); ramp = g + (1 - g) * 0.5 * (1 + np.cos(np.linspace(0, np.pi, f)))
-                y[i0 - f:i0] *= ramp; y[i0:i1] *= g; y[i1:i1 + f] *= ramp[::-1]
+                                else f"may be the burst of '{e['before']}' ({e['spare_ms'][1]} ms before its on, a dip of {e['dip_to_word_ms']} ms between)"); refused.append(e); continue
+                fade = CLICK_FADE
+                if near:
+                    room = [round((c0 - CLICK_NEAR_FADE - a) * 1000, 1), round((b - c1 - CLICK_NEAR_FADE) * 1000, 1)]
+                    bad = [s_ for s_ in near if room[s_] < CLICK_NEAR_SPARE * 1000 or near[s_] < CLICK_DIP - 1e-6]
+                    e['near'] = {('after_off' if s_ == 0 else 'before_on'): {'dip_ms': round(near[s_] * 1000, 1), 'room_ms': room[s_]} for s_ in near}
+                    if bad:
+                        s_ = bad[0]
+                        e['why'] = ((f"{e['spare_ms'][0]} ms after the off of '{e['after']}'" if s_ == 0 else f"{e['spare_ms'][1]} ms before the on of '{e['before']}'")
+                                    + f" (under {CLICK_SPARE * 1000:.0f} ms to spare, and " + (f"only {room[s_]} ms of room for 2 ms ramps" if room[s_] < CLICK_NEAR_SPARE * 1000
+                                                                                               else f"no dip of {CLICK_DIP * 1000:.0f} ms between, only {near[s_] * 1000:.1f} ms") + ")")
+                        refused.append(e); continue
+                    fade = CLICK_NEAR_FADE
+                cut = max(CLICK_CUT_DB, min(pk - CLICK_TARGET, over - CLICK_ABOVE))
+                cut = round(cut, 2); e['cut_db'] = cut; e['fade_ms'] = round(fade * 1000, 1); e['peak_after_dbfs'] = round(pk - cut, 1)
+                for i, gi in click_gain(e).items(): G[i] = min(G.get(i, 1.0), gi)
                 done.append(e)
         if w: prev_off, prev_w = max(prev_off, w['off']), w
+    if G:
+        idx = np.fromiter(G.keys(), int, len(G)); y[idx] *= np.fromiter(G.values(), float, len(G))
     method = (f"1 ms sample peaks of vo.wav, broadband and above 2 kHz (4th-order Butterworth, both ways); a click is a run "
-              f"(gaps up to 3 ms joined) of frames {CLICK_DB:.0f} dB over the median of the 61 ms around them in either band and at least "
+              f"(gaps up to 3 ms joined) of frames {CLICK_DB:.0f} dB over the median of the 61 ms around them (digital silence left out) in either band and at least "
               f"{CLICK_ABS:.0f} dBFS, no longer than {CLICK_MAX * 1000:.0f} ms, inside a pause (a word's off to the next word's on, holds, head and "
-              f"tail); softened {CLICK_CUT_DB:.0f} dB over the run +- {CLICK_PAD * 1000:.0f} ms with {CLICK_FADE * 1000:.0f} ms raised-cosine ramps outside it, "
-              f"only where all of that lies {CLICK_SPARE * 1000:.0f} ms or more from both words, and not within {AUD_BURST_GAP * 1000:.0f} ms after "
+              f"tail); softened over the run +- {CLICK_PAD * 1000:.0f} ms and its own decay (1 ms peaks {CLICK_DECAY_DB:.0f} dB over their median, up to "
+              f"{CLICK_DECAY * 1000:.0f} ms) by {CLICK_CUT_DB:.0f} dB, or down to a sample peak of {CLICK_TARGET:.0f} dBFS where that is deeper but never under "
+              f"its surroundings' median + {CLICK_ABOVE:.0f} dB ('cut_db'), with {CLICK_FADE * 1000:.0f} ms raised-cosine ramps outside it, where all of that "
+              f"lies {CLICK_SPARE * 1000:.0f} ms or more from both words; nearer a word, with {CLICK_NEAR_FADE * 1000:.0f} ms ramps ending {CLICK_NEAR_SPARE * 1000:.0f} ms "
+              f"or more from it, only where 2.5 ms frames run {CLICK_DIP * 1000:.0f} ms or longer between the click and the word at {CLICK_DIP_CLICK_DB:.0f} dB "
+              f"under the click and {CLICK_DIP_WORD_DB:.0f} dB under the word's peak ('near'); not within {AUD_BURST_GAP * 1000:.0f} ms after "
               f"a word spelt with a last stop (a further burst of its release), nor {(AUD_CLOSURE + 0.04) * 1000:.0f} ms after one whose off is not 20 ms or "
-              f"more past its t1 (its release, not found), nor {AUD_VOT * 1000:.0f} ms before one spelt with a first p, t or k (its burst); times in track seconds")
+              f"more past its t1 (its release, not found), nor {AUD_VOT * 1000:.0f} ms before one spelt with a first p, t or k unless such a dip "
+              f"{AUD_GAP_STOP * 1000:.0f} ms or longer lies between (else it may be its burst); times in track seconds")
     return {'method': method, 'done': done, 'refused': refused}
 
 
@@ -1438,6 +1628,8 @@ def cmd_assemble():
                'file_t0': round(t0, 3), 'file_t1': round(t0 + len(seg) / SR, 3)}
         if lid in LINE_TRIM_DB: rec['trim_db'] = {'db': LINE_TRIM_DB[lid], 'peak_dip_db': trims[lid], 'why': 'LINE_TRIM_DB'}
         if lid in HEAD_TRIM: rec['head_trim_s'] = {'take_s': HEAD_TRIM[lid], 'samples': picked[lid][7], 'why': 'HEAD_TRIM: a pop in the raw take'}
+        elif picked[lid][7] < 0: rec['head_trim_s'] = {'take_s': round(picked[lid][7] / SR, 5), 'samples': picked[lid][7],
+                                                        'why': 'TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample'}
         if tight: rec['tightened'] = tight
         if gaps: rec['sentence_gaps'] = gaps
         if abs(moved) > 1e-4: rec['sentence_gaps_moved_s'] = round(moved, 3)
@@ -1454,7 +1646,9 @@ def cmd_assemble():
     for s0, seg in pieces:
         y[s0:s0 + len(seg)] = seg
     fix_words(words, recs)                                    # v3: N19's year, by measurement
-    words = audible(y, words, recs)                           # v3: 'on' and 'off' of every word
+    words = audible(y, words, recs)                           # v3: 'on' and 'off' of every word (second pass: X3)
+    moved = [{'i': i, 'line': words[i]['line'], 'w': words[i]['w'], 'on_v3_rule': v[0], 'on': words[i]['on'], 'by': v[2]}
+             for i, v in sorted(audible.moved_on.items())]
     clicks = soften_clicks(y, words, recs)                    # v3: mouth clicks inside pauses, -12 dB
     os.makedirs(out, exist_ok=True)
     sf.write(os.path.join(out, 'vo.wav'), y.astype(np.float32), SR, subtype='PCM_24')
@@ -1487,7 +1681,8 @@ def cmd_assemble():
                     'how': 'words / (first word start to last word end) of a line; the whole: words / the sum of the lines'},
            'level': {'how': "each line 70 % of the way to the median loud level of the picks; one peak gain, the peak at -3 dBFS; the mix sets the level",
                      'peak_dbfs': round(float(20 * np.log10(np.abs(y).max() + 1e-12)), 2)},
-           'holds': holds, 'rows': rtab, 'lines': recs, 'audible': AUDIBLE_HOW, 'clicks': clicks, 'word_fix': {k: v['measured'] for k, v in WORD_FIX.items()},
+           'holds': holds, 'rows': rtab, 'lines': recs, 'audible': dict(AUDIBLE_HOW, moved_second_pass=moved), 'clicks': clicks, 'word_fix': {k: {'why': v['why'], 'measured_s_after_first_word': v['measured'], 'set': next(r.get('word_fix') for r in recs if r['id'] == k)}
+                                                                            for k, v in WORD_FIX.items()},
            'md5_f32': hashlib.md5(y.astype(np.float32).tobytes()).hexdigest()}
     json.dump(rec, open(os.path.join(out, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
     print(f"vo.wav {rec['duration']} s; last word ends {rec['last_word_end']} (target {mmss(LAST_WORD)}); between-row gap {g} s x {n_row}"
@@ -1516,9 +1711,33 @@ def cmd_verify():
     say(info.samplerate == 48000 and info.subtype == 'PCM_24' and info.channels == 1, f'vo.wav is {info.samplerate} Hz, {info.subtype}, {info.channels} channel(s), {len(y) / sr:.3f} s')
     toks = [w for l in script['lines'] for w in l['text'].split()]
     say(len(words) == WORDS and [w['w'] for w in words] == toks, f'words.json has {len(words)} words, the script\'s own, in order')
-    say(all(a['t0'] < a['t1'] for a in words) and all(a['t1'] <= b['t0'] + 1e-9 for a, b in zip(words, words[1:])), 'every word has t0 < t1 and none overlaps the next')
+    mute = [w for w in words if w.get('spoken') is False]
+    say(all(a['t0'] < a['t1'] or (a.get('spoken') is False and a['t0'] == a['t1']) for a in words)
+        and all(a['t1'] <= b['t0'] + 1e-9 for a, b in zip(words, words[1:])),
+        f"every word has t0 < t1 (the {len(mute)} not spoken: t0 = t1: {', '.join(w['line'] + ' ' + w['w'] for w in mute) or 'none'}) and none overlaps the next")
     by_line = {}
     for w in words: by_line.setdefault(w['line'], []).append(w)
+    # v3: 'on' and 'off', the audible extent (lines.json 'audible' says how they are measured)
+    has = all('on' in w and 'off' in w for w in words)
+    say(has, "every word has 'on' and 'off'")
+    if has:
+        sp = lambda ws: [w for w in ws if w.get('spoken') is not False]   # noqa: E731
+        order_ok = all(w['on'] <= w['off'] for w in words) and all(a['off'] <= b['on'] + 1e-9 for ws in by_line.values() for a, b in zip(sp(ws), sp(ws)[1:]))
+        near = max(max(abs(w['on'] - w['t0']), abs(w['off'] - w['t1'])) for w in words)
+        say(order_ok and near <= AUD_REACH + 0.01 and all(w['on'] == w['off'] == w['t0'] for w in mute),
+            f"on <= off for every word, a word's off never after the next word's on in its line, none more than {near * 1000:.0f} ms from t0/t1 (reach {AUD_REACH:.2f} s); not spoken: on = off = t0")
+        d_on = np.array([w['t0'] - w['on'] for w in sp(words)]) * 1000; d_off = np.array([w['off'] - w['t1'] for w in sp(words)]) * 1000
+        print(f"  t0 - on: median {np.median(d_on):.0f} ms, 95th percentile {np.percentile(d_on, 95):.0f}, most {d_on.max():.0f}, least {d_on.min():.0f}; "
+              f"off - t1: median {np.median(d_off):.0f} ms, 95th {np.percentile(d_off, 95):.0f}, most {d_off.max():.0f}, least {d_off.min():.0f}")
+        say(all('audible_end' in l and 'audible_start' in l for l in J['lines']) and all(abs(l['audible_end'] - by_line[l['id']][-1]['off']) < 1e-9 for l in J['lines']),
+            "every line has audible_start and audible_end (its first on, its last off)")
+        cd = J.get('clicks', {}).get('done', [])               # second pass: the softened clicks never touch a word
+        ov = [(e['t0'], w['line'], w['w']) for e in cd for w in sp(words)
+              if e['t0'] - e.get('fade_ms', 5.0) / 1000 < w['off'] and e['t1'] + e.get('fade_ms', 5.0) / 1000 > w['on']]
+        if cd:
+            say(not ov, f"{len(cd)} softened clicks, each with its ramps outside every spoken word's on..off{': ' + str(ov[:5]) if ov else ''}; "
+                        f"cut {min(e.get('cut_db', 12) for e in cd):.1f}-{max(e.get('cut_db', 12) for e in cd):.1f} dB, sample peaks after "
+                        f"{min(e.get('peak_after_dbfs', e['peak_dbfs'] - 12) for e in cd):.1f} to {max(e.get('peak_after_dbfs', e['peak_dbfs'] - 12) for e in cd):.1f} dBFS")
     e = vo.env_db(y.astype(np.float32), sr); loud = np.percentile(e[e > -80], 95); on = e > loud - 40      # 10 ms frames within 40 dB of the loud level
 
     def silence(t_end, t_start):
@@ -1535,7 +1754,9 @@ def cmd_verify():
     for h in script['holds']:
         nxt = order[order.index(h['after']) + 1]; t1 = by_line[h['after']][-1]['t1']; t0 = by_line[nxt][0]['t0']
         a_, b_ = silence(t1, t0); worst = max(worst, abs(t0 - t1 - h['s']))
-        say(abs(t0 - t1 - h['s']) <= HEAD_TOL, f"after {h['after']:5} {h['s']:.2f} s: {t0 - t1:.3f} ({t1:.3f} -> {t0:.3f}; audio quiet {a_:.2f}-{b_:.2f} = {b_ - a_:.2f} s)  {h['words']}")
+        aq = next((x.get('audible_quiet_s') for x in J.get('holds', []) if x.get('after') == h['after']), None)
+        say(abs(t0 - t1 - h['s']) <= HEAD_TOL, f"after {h['after']:5} {h['s']:.2f} s: {t0 - t1:.3f} ({t1:.3f} -> {t0:.3f}; audio quiet {a_:.2f}-{b_:.2f} = {b_ - a_:.2f} s; "
+                                                f"off to on {aq} s)  {h['words']}")
     tail = len(y) / sr - words[-1]['t1']; worst = max(worst, abs(tail - script['tail_s']))
     say(abs(tail - script['tail_s']) <= HEAD_TOL, f"tail {script['tail_s']:.2f} s: {tail:.3f} after the last word ({words[-1]['t1']:.3f})")
     print(f'  the worst hold is {worst * 1000:.1f} ms from its figure')

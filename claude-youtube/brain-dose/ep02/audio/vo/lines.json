@@ -76,13 +76,15 @@
    "words": "(before the first word)",
    "s": 1.0,
    "got_s": 1.0,
-   "for": "the record light"
+   "for": "the record light",
+   "audible_quiet_s": 0.995
   },
   {
    "after": "N01a",
    "words": "...in front of her classmates.",
    "s": 3.8,
    "got_s": 3.8,
+   "audible_quiet_s": 3.724,
    "for": "Nora at twelve sings six notes (3.33 s); a child laughs on \"me\""
   },
   {
@@ -90,6 +92,7 @@
    "words": "...in an empty bedroom.",
    "s": 3.8,
    "got_s": 3.8,
+   "audible_quiet_s": 3.755,
    "for": "Nora at 28 sings six notes; the same laugh on \"me\""
   },
   {
@@ -97,6 +100,7 @@
    "words": "...on the subject has been this.",
    "s": 3.0,
    "got_s": 3.0,
+   "audible_quiet_s": 2.98,
    "for": "two taps, then the baby"
   },
   {
@@ -104,6 +108,7 @@
    "words": "Listen carefully.",
    "s": 3.0,
    "got_s": 3.0,
+   "audible_quiet_s": 2.971,
    "for": "playback of \"car-ry me\": fan, bus, breath, no laugh"
   },
   {
@@ -111,6 +116,7 @@
    "words": "...when she presses delete.",
    "s": 1.5,
    "got_s": 1.5,
+   "audible_quiet_s": 1.455,
    "for": "the tap; her shoulders drop"
   },
   {
@@ -118,6 +124,7 @@
    "words": "Wherever you are.",
    "s": 4.8,
    "got_s": 4.8,
+   "audible_quiet_s": 4.784,
    "for": "six notes over 3.33 s, then one full second of nothing"
   },
   {
@@ -125,6 +132,7 @@
    "words": "Actually, you're off the hook.",
    "s": 1.5,
    "got_s": 1.5,
+   "audible_quiet_s": 1.428,
    "for": "the ticket slides out: RELIEF"
   },
   {
@@ -132,6 +140,7 @@
    "words": "Do you press it?",
    "s": 1.3,
    "got_s": 1.3,
+   "audible_quiet_s": 1.291,
    "for": "one second on the button"
   },
   {
@@ -139,6 +148,7 @@
    "words": "...without ever having to be right.",
    "s": 3.2,
    "got_s": 3.2,
+   "audible_quiet_s": 3.045,
    "for": "the six notes again, cut off on \"me\" by the stamp"
   },
   {
@@ -146,6 +156,7 @@
    "words": "...the highest average score.",
    "s": 2.0,
    "got_s": 2.0,
+   "audible_quiet_s": 1.984,
    "for": "the viewer reads the three scores"
   },
   {
@@ -153,6 +164,7 @@
    "words": "What gets easier when you close it?",
    "s": 1.5,
    "got_s": 1.5,
+   "audible_quiet_s": 1.42,
    "for": "a breath; the machine offers its ticket"
   },
   {
@@ -160,6 +172,7 @@
    "words": "...if you keep closing it?",
    "s": 2.0,
    "got_s": 2.0,
+   "audible_quiet_s": 1.96,
    "for": "two taps break the silence"
   },
   {
@@ -167,6 +180,7 @@
    "words": "...and knock twice.",
    "s": 1.1,
    "got_s": 1.1,
+   "audible_quiet_s": 1.088,
    "for": "two taps"
   },
   {
@@ -174,6 +188,7 @@
    "words": "That was the play button.",
    "s": 1.1,
    "got_s": 1.1,
+   "audible_quiet_s": 1.046,
    "for": "two more taps"
   },
   {
@@ -181,6 +196,7 @@
    "words": "...her little sister was asleep.",
    "s": 1.8,
    "got_s": 1.8,
+   "audible_quiet_s": 1.652,
    "for": "the two rooms share a breath"
   },
   {
@@ -188,6 +204,7 @@
    "words": "...who hears the next note.",
    "s": 1.5,
    "got_s": 1.5,
+   "audible_quiet_s": 1.433,
    "for": "the narration ends; the final take (16 s, no narration) is the director's"
   }
  ],
@@ -685,7 +702,26 @@
     {
      "before": "When",
      "read_s": 1.64,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 13458,
+      "tail_end_s": 6.59,
+      "onset_s": 7.39,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        7.0496,
+        7.33
+       ]
+      ],
+      "fades_s": [
+       [
+        0.02,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 3.8,
@@ -694,7 +730,13 @@
     "s": 3.8,
     "for": "Nora at twelve sings six notes (3.33 s); a child laughs on \"me\"",
     "got_s": 3.8
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.3,
+    "above_2_5_khz": -74.9
+   },
+   "audible_end": 12.117,
+   "audible_start": 0.995
   },
   {
    "id": "N01b",
@@ -719,10 +761,21 @@
    "f0_median": 84.6,
    "timbre_dist": 4.71,
    "gain_db": -3.25,
-   "file_t0": 15.84,
+   "file_t0": 15.839,
    "file_t1": 16.829,
+   "head_trim_s": {
+    "take_s": -0.00106,
+    "samples": -51,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -52.3,
+    "above_2_5_khz": -67.9
+   },
+   "audible_end": 16.727,
+   "audible_start": 15.841
   },
   {
    "id": "N02a",
@@ -749,6 +802,11 @@
    "gain_db": -4.09,
    "file_t0": 18.052,
    "file_t1": 23.262,
+   "head_trim_s": {
+    "take_s": -0.00015,
+    "samples": -7,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 1.68,
@@ -767,7 +825,13 @@
     "s": 3.8,
     "for": "Nora at 28 sings six notes; the same laugh on \"me\"",
     "got_s": 3.8
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -59.8,
+    "above_2_5_khz": -65.1
+   },
+   "audible_end": 23.239,
+   "audible_start": 18.049
   },
   {
    "id": "N02b",
@@ -794,6 +858,11 @@
    "gain_db": -3.47,
    "file_t0": 26.992,
    "file_t1": 32.963,
+   "head_trim_s": {
+    "take_s": -0.00025,
+    "samples": -12,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.39,
@@ -810,16 +879,38 @@
     {
      "before": "And",
      "read_s": 0.93,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 3360,
+      "tail_end_s": 2.14,
+      "onset_s": 2.64,
+      "margins": 1.0,
+      "at_s": 2.2152
+     }
     },
     {
      "before": "The",
      "read_s": 1.08,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 19680,
+      "tail_end_s": 4.4,
+      "onset_s": 4.65,
+      "margins": 1.0,
+      "at_s": 4.5059
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.7,
+    "above_2_5_khz": -71.0
+   },
+   "audible_end": 32.944,
+   "audible_start": 26.994
   },
   {
    "id": "N03",
@@ -844,8 +935,13 @@
    "f0_median": 101.5,
    "timbre_dist": 3.58,
    "gain_db": -2.77,
-   "file_t0": 34.314,
+   "file_t0": 34.313,
    "file_t1": 40.924,
+   "head_trim_s": {
+    "take_s": -0.00063,
+    "samples": -30,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.73,
@@ -854,7 +950,13 @@
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.3,
+    "above_2_5_khz": -69.4
+   },
+   "audible_end": 40.905,
+   "audible_start": 34.316
   },
   {
    "id": "N04",
@@ -884,6 +986,11 @@
    "gain_db": -2.12,
    "file_t0": 42.256,
    "file_t1": 55.535,
+   "head_trim_s": {
+    "take_s": -2e-05,
+    "samples": -1,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 1.29,
@@ -905,12 +1012,28 @@
     {
      "before": "The",
      "read_s": 0.85,
-     "now_s": 0.589
+     "now_s": 0.589,
+     "set": {
+      "kind": "pad",
+      "samples": 12920,
+      "tail_end_s": 1.28,
+      "onset_s": 1.54,
+      "margins": 1.0,
+      "at_s": 1.3893
+     }
     },
     {
      "before": "So",
      "read_s": 1.12,
-     "now_s": 0.589
+     "now_s": 0.589,
+     "set": {
+      "kind": "pad",
+      "samples": 6680,
+      "tail_end_s": 7.52,
+      "onset_s": 7.77,
+      "margins": 1.0,
+      "at_s": 7.6249
+     }
     }
    ],
    "sentence_gaps_moved_s": -0.222,
@@ -920,7 +1043,13 @@
     "s": 3.0,
     "for": "two taps, then the baby",
     "got_s": 3.0
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.5,
+    "above_2_5_khz": -71.1
+   },
+   "audible_end": 55.533,
+   "audible_start": 42.259
   },
   {
    "id": "N05",
@@ -945,8 +1074,13 @@
    "f0_median": 89.9,
    "timbre_dist": 2.57,
    "gain_db": -2.32,
-   "file_t0": 58.516,
+   "file_t0": 58.515,
    "file_t1": 70.956,
+   "head_trim_s": {
+    "take_s": -0.00083,
+    "samples": -40,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 0.6,
@@ -983,17 +1117,52 @@
     {
      "before": "Her",
      "read_s": 0.84,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 480,
+      "tail_end_s": 1.69,
+      "onset_s": 2.25,
+      "margins": 1.0,
+      "at_s": 1.83
+     }
     },
     {
      "before": "Nora",
      "read_s": 1.34,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 480,
+      "tail_end_s": 7.99,
+      "onset_s": 8.56,
+      "margins": 1.0,
+      "at_s": 8.0647
+     }
     },
     {
      "before": "Listen",
      "read_s": 1.07,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 2894,
+      "tail_end_s": 10.49,
+      "onset_s": 11.04,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        10.8578,
+        10.9181
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 3.0,
@@ -1002,7 +1171,13 @@
     "s": 3.0,
     "for": "playback of \"car-ry me\": fan, bus, breath, no laugh",
     "got_s": 3.0
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.3,
+    "above_2_5_khz": -70.9
+   },
+   "audible_end": 70.808,
+   "audible_start": 58.513
   },
   {
    "id": "N06",
@@ -1029,6 +1204,11 @@
    "gain_db": -2.07,
    "file_t0": 73.736,
    "file_t1": 86.486,
+   "head_trim_s": {
+    "take_s": -0.0001,
+    "samples": -5,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.18,
@@ -1065,21 +1245,84 @@
     {
      "before": "There's",
      "read_s": 1.13,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 479,
+      "tail_end_s": 2.17,
+      "onset_s": 2.7,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        2.3014,
+        2.3113
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     },
     {
      "before": "And",
      "read_s": 1.23,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 15831,
+      "tail_end_s": 6.22,
+      "onset_s": 6.88,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        6.4902,
+        6.82
+       ]
+      ],
+      "fades_s": [
+       [
+        0.02,
+        0.005
+       ]
+      ]
+     }
     },
     {
      "before": "Except",
      "read_s": 0.9,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 3833,
+      "tail_end_s": 10.42,
+      "onset_s": 11.04,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        10.8025,
+        10.8824
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.7,
+    "above_2_5_khz": -72.6
+   },
+   "audible_end": 86.478,
+   "audible_start": 73.779
   },
   {
    "id": "N07a",
@@ -1109,6 +1352,11 @@
    "gain_db": -2.65,
    "file_t0": 87.728,
    "file_t1": 98.728,
+   "head_trim_s": {
+    "take_s": -8e-05,
+    "samples": -4,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 8.48,
@@ -1120,11 +1368,44 @@
     {
      "before": "She",
      "read_s": 1.65,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 29265,
+      "tail_end_s": 7.57,
+      "onset_s": 8.73,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        8.2004,
+        8.67
+       ],
+       [
+        7.88,
+        8.0201
+       ]
+      ],
+      "fades_s": [
+       [
+        0.02,
+        0.02
+       ],
+       [
+        0.02,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 0.55,
-   "gap_after": "line"
+   "gap_after": "line",
+   "audible_thr_dbfs": {
+    "broadband": -60.0,
+    "above_2_5_khz": -71.7
+   },
+   "audible_end": 98.71,
+   "audible_start": 87.731
   },
   {
    "id": "N07b",
@@ -1154,6 +1435,11 @@
    "gain_db": -2.19,
    "file_t0": 99.158,
    "file_t1": 103.518,
+   "head_trim_s": {
+    "take_s": -6e-05,
+    "samples": -3,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.03,
@@ -1162,7 +1448,13 @@
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -57.5,
+    "above_2_5_khz": -72.2
+   },
+   "audible_end": 103.51,
+   "audible_start": 99.216
   },
   {
    "id": "N08",
@@ -1189,6 +1481,11 @@
    "gain_db": -3.52,
    "file_t0": 104.78,
    "file_t1": 117.699,
+   "head_trim_s": {
+    "take_s": -0.0004,
+    "samples": -19,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 7.24,
@@ -1200,11 +1497,36 @@
     {
      "before": "Follow",
      "read_s": 1.06,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 10568,
+      "tail_end_s": 6.79,
+      "onset_s": 7.49,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        7.2098,
+        7.43
+       ]
+      ],
+      "fades_s": [
+       [
+        0.02,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.8,
+    "above_2_5_khz": -73.2
+   },
+   "audible_end": 117.653,
+   "audible_start": 104.89
   },
   {
    "id": "N09a",
@@ -1229,10 +1551,21 @@
    "f0_median": 98.6,
    "timbre_dist": 2.48,
    "gain_db": -3.2,
-   "file_t0": 118.932,
+   "file_t0": 118.93,
    "file_t1": 126.52,
+   "head_trim_s": {
+    "take_s": -0.00219,
+    "samples": -105,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "gap_after_s": 0.55,
-   "gap_after": "line"
+   "gap_after": "line",
+   "audible_thr_dbfs": {
+    "broadband": -59.8,
+    "above_2_5_khz": -77.4
+   },
+   "audible_end": 126.502,
+   "audible_start": 118.928
   },
   {
    "id": "N09b",
@@ -1257,8 +1590,13 @@
    "f0_median": 99.5,
    "timbre_dist": 2.38,
    "gain_db": -3.52,
-   "file_t0": 127.032,
+   "file_t0": 127.031,
    "file_t1": 137.421,
+   "head_trim_s": {
+    "take_s": -0.00079,
+    "samples": -38,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 5.87,
@@ -1270,11 +1608,25 @@
     {
      "before": "Most",
      "read_s": 0.86,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 8640,
+      "tail_end_s": 5.7,
+      "onset_s": 6.12,
+      "margins": 1.0,
+      "at_s": 5.755
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -52.6,
+    "above_2_5_khz": -70.6
+   },
+   "audible_end": 137.418,
+   "audible_start": 127.029
   },
   {
    "id": "N10a",
@@ -1304,6 +1656,11 @@
    "gain_db": -2.97,
    "file_t0": 138.754,
    "file_t1": 148.004,
+   "head_trim_s": {
+    "take_s": -2e-05,
+    "samples": -1,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 0.89,
@@ -1330,11 +1687,25 @@
     {
      "before": "You",
      "read_s": 0.85,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 9600,
+      "tail_end_s": 0.77,
+      "onset_s": 1.18,
+      "margins": 1.0,
+      "at_s": 0.8251
+     }
     }
    ],
    "gap_after_s": 0.55,
-   "gap_after": "line"
+   "gap_after": "line",
+   "audible_thr_dbfs": {
+    "broadband": -60.3,
+    "above_2_5_khz": -75.4
+   },
+   "audible_end": 147.976,
+   "audible_start": 138.781
   },
   {
    "id": "N10b",
@@ -1361,6 +1732,11 @@
    "gain_db": -3.52,
    "file_t0": 148.494,
    "file_t1": 152.544,
+   "head_trim_s": {
+    "take_s": -8e-05,
+    "samples": -4,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.67,
@@ -1374,7 +1750,13 @@
     "s": 1.5,
     "for": "the tap; her shoulders drop",
     "got_s": 1.5
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -59.7,
+    "above_2_5_khz": -69.8
+   },
+   "audible_end": 152.476,
+   "audible_start": 148.496
   },
   {
    "id": "N11",
@@ -1427,16 +1809,38 @@
     {
      "before": "Her",
      "read_s": 0.93,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 20640,
+      "tail_end_s": 0.47,
+      "onset_s": 0.72,
+      "margins": 1.0,
+      "at_s": 0.5751
+     }
     },
     {
      "before": "If",
      "read_s": 1.22,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 18720,
+      "tail_end_s": 3.07,
+      "onset_s": 3.36,
+      "margins": 1.0,
+      "at_s": 3.0959
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.1,
+    "above_2_5_khz": -73.4
+   },
+   "audible_end": 166.341,
+   "audible_start": 153.931
   },
   {
    "id": "N12a",
@@ -1474,11 +1878,25 @@
     {
      "before": "That",
      "read_s": 0.84,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 19680,
+      "tail_end_s": 3.82,
+      "onset_s": 4.07,
+      "margins": 1.0,
+      "at_s": 3.9251
+     }
     }
    ],
    "gap_after_s": 0.55,
-   "gap_after": "line"
+   "gap_after": "line",
+   "audible_thr_dbfs": {
+    "broadband": -60.0,
+    "above_2_5_khz": -70.1
+   },
+   "audible_end": 174.133,
+   "audible_start": 167.681
   },
   {
    "id": "N12b",
@@ -1505,6 +1923,11 @@
    "gain_db": -2.27,
    "file_t0": 174.656,
    "file_t1": 184.306,
+   "head_trim_s": {
+    "take_s": -2e-05,
+    "samples": -1,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.18,
@@ -1531,11 +1954,25 @@
     {
      "before": "Well,",
      "read_s": 1.66,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 17760,
+      "tail_end_s": 4.53,
+      "onset_s": 4.78,
+      "margins": 1.0,
+      "at_s": 4.635
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.5,
+    "above_2_5_khz": -74.7
+   },
+   "audible_end": 184.189,
+   "audible_start": 174.659
   },
   {
    "id": "N13",
@@ -1565,6 +2002,11 @@
    "gain_db": -2.99,
    "file_t0": 185.528,
    "file_t1": 196.378,
+   "head_trim_s": {
+    "take_s": -0.00013,
+    "samples": -6,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.94,
@@ -1591,17 +2033,41 @@
     {
      "before": "In",
      "read_s": 1.17,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 16800,
+      "tail_end_s": 3.94,
+      "onset_s": 4.25,
+      "margins": 1.0,
+      "at_s": 4.065
+     }
     },
     {
      "before": "Out",
      "read_s": 1.08,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 12960,
+      "tail_end_s": 7.94,
+      "onset_s": 8.19,
+      "margins": 1.0,
+      "at_s": 8.0453
+     }
     },
     {
      "before": "Wherever",
      "read_s": 0.95,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 15840,
+      "tail_end_s": 8.82,
+      "onset_s": 9.07,
+      "margins": 1.0,
+      "at_s": 8.9254
+     }
     }
    ],
    "gap_after_s": 4.8,
@@ -1610,7 +2076,13 @@
     "s": 4.8,
     "for": "six notes over 3.33 s, then one full second of nothing",
     "got_s": 4.8
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.2,
+    "above_2_5_khz": -73.3
+   },
+   "audible_end": 196.361,
+   "audible_start": 185.53
   },
   {
    "id": "N14",
@@ -1637,13 +2109,24 @@
    "gain_db": -2.23,
    "file_t0": 201.148,
    "file_t1": 202.928,
+   "head_trim_s": {
+    "take_s": -0.0001,
+    "samples": -5,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "gap_after_s": 1.5,
    "gap_after": "hold",
    "hold_after": {
     "s": 1.5,
     "for": "the ticket slides out: RELIEF",
     "got_s": 1.5
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -59.1,
+    "above_2_5_khz": -68.4
+   },
+   "audible_end": 202.78,
+   "audible_start": 201.145
   },
   {
    "id": "N15a",
@@ -1668,8 +2151,13 @@
    "f0_median": 97.5,
    "timbre_dist": 2.1,
    "gain_db": -2.59,
-   "file_t0": 204.208,
+   "file_t0": 204.205,
    "file_t1": 212.205,
+   "head_trim_s": {
+    "take_s": -0.00294,
+    "samples": -141,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.77,
@@ -1678,7 +2166,13 @@
     }
    ],
    "gap_after_s": 0.55,
-   "gap_after": "line"
+   "gap_after": "line",
+   "audible_thr_dbfs": {
+    "broadband": -60.7,
+    "above_2_5_khz": -72.1
+   },
+   "audible_end": 212.142,
+   "audible_start": 204.208
   },
   {
    "id": "N15b",
@@ -1705,6 +2199,11 @@
    "gain_db": -2.02,
    "file_t0": 212.608,
    "file_t1": 220.129,
+   "head_trim_s": {
+    "take_s": -6e-05,
+    "samples": -3,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 4.48,
@@ -1713,7 +2212,13 @@
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.3,
+    "above_2_5_khz": -75.5
+   },
+   "audible_end": 220.111,
+   "audible_start": 212.606
   },
   {
    "id": "N16",
@@ -1738,8 +2243,13 @@
    "f0_median": 96.9,
    "timbre_dist": 1.66,
    "gain_db": -2.43,
-   "file_t0": 221.47,
+   "file_t0": 221.469,
    "file_t1": 230.859,
+   "head_trim_s": {
+    "take_s": -0.00077,
+    "samples": -37,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.06,
@@ -1766,21 +2276,62 @@
     {
      "before": "It",
      "read_s": 0.96,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 1920,
+      "tail_end_s": 1.68,
+      "onset_s": 2.31,
+      "margins": 1.0,
+      "at_s": 1.745
+     }
     },
     {
      "before": "There's",
      "read_s": 0.99,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 19680,
+      "tail_end_s": 3.53,
+      "onset_s": 3.78,
+      "margins": 1.0,
+      "at_s": 3.6354
+     }
     },
     {
      "before": "So",
      "read_s": 1.21,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 480,
+      "tail_end_s": 5.03,
+      "onset_s": 5.63,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        5.5037,
+        5.5137
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.2,
+    "above_2_5_khz": -72.4
+   },
+   "audible_end": 230.851,
+   "audible_start": 221.471
   },
   {
    "id": "N17",
@@ -1807,6 +2358,11 @@
    "gain_db": -2.34,
    "file_t0": 232.182,
    "file_t1": 238.972,
+   "head_trim_s": {
+    "take_s": -0.00025,
+    "samples": -12,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.17,
@@ -1828,12 +2384,50 @@
     {
      "before": "A",
      "read_s": 1.51,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 3839,
+      "tail_end_s": 3.73,
+      "onset_s": 4.42,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        4.249,
+        4.329
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     },
     {
      "before": "Do",
      "read_s": 1.42,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 2398,
+      "tail_end_s": 5.62,
+      "onset_s": 6.36,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        6.164,
+        6.214
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.3,
@@ -1842,7 +2436,13 @@
     "s": 1.3,
     "for": "one second on the button",
     "got_s": 1.3
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.2,
+    "above_2_5_khz": -70.7
+   },
+   "audible_end": 238.964,
+   "audible_start": 232.185
   },
   {
    "id": "N18",
@@ -1869,6 +2469,11 @@
    "gain_db": -1.52,
    "file_t0": 240.252,
    "file_t1": 246.322,
+   "head_trim_s": {
+    "take_s": -0.00017,
+    "samples": -8,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 0.58,
@@ -1890,21 +2495,62 @@
     {
      "before": "No",
      "read_s": 0.99,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 3360,
+      "tail_end_s": 0.58,
+      "onset_s": 1.09,
+      "margins": 1.0,
+      "at_s": 0.715
+     }
     },
     {
      "before": "Did",
      "read_s": 1.31,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 5280,
+      "tail_end_s": 1.64,
+      "onset_s": 2.22,
+      "margins": 1.0,
+      "at_s": 1.9297
+     }
     },
     {
      "before": "Or",
      "read_s": 1.0,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 14402,
+      "tail_end_s": 3.53,
+      "onset_s": 4.45,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        4.0876,
+        4.3877
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.6,
+    "above_2_5_khz": -72.7
+   },
+   "audible_end": 246.294,
+   "audible_start": 240.255
   },
   {
    "id": "N19",
@@ -1939,6 +2585,11 @@
    "gain_db": -3.55,
    "file_t0": 247.624,
    "file_t1": 260.054,
+   "head_trim_s": {
+    "take_s": -8e-05,
+    "samples": -4,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.42,
@@ -1960,11 +2611,40 @@
     {
      "before": "First,",
      "read_s": 0.99,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 3840,
+      "tail_end_s": 8.25,
+      "onset_s": 8.65,
+      "margins": 1.0,
+      "at_s": 8.3199
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "word_fix": {
+    "16 thousand": [
+     255.144,
+     255.462
+    ],
+    "17 and": [
+     255.462,
+     255.462,
+     "not spoken"
+    ],
+    "18 nine.": [
+     255.462,
+     255.76
+    ]
+   },
+   "audible_thr_dbfs": {
+    "broadband": -59.8,
+    "above_2_5_khz": -75.6
+   },
+   "audible_end": 260.022,
+   "audible_start": 247.626
   },
   {
    "id": "N20",
@@ -1991,6 +2671,11 @@
    "gain_db": -2.9,
    "file_t0": 261.306,
    "file_t1": 271.045,
+   "head_trim_s": {
+    "take_s": -0.00048,
+    "samples": -23,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 6.16,
@@ -2007,16 +2692,49 @@
     {
      "before": "One",
      "read_s": 1.0,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 5770,
+      "tail_end_s": 5.71,
+      "onset_s": 6.51,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        6.2206,
+        6.3408
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     },
     {
      "before": "The",
      "read_s": 0.8,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 17280,
+      "tail_end_s": 8.31,
+      "onset_s": 8.56,
+      "margins": 1.0,
+      "at_s": 8.4146
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.8,
+    "above_2_5_khz": -72.1
+   },
+   "audible_end": 271.014,
+   "audible_start": 261.308
   },
   {
    "id": "N21",
@@ -2046,6 +2764,11 @@
    "gain_db": -4.4,
    "file_t0": 272.218,
    "file_t1": 284.588,
+   "head_trim_s": {
+    "take_s": -0.00013,
+    "samples": -6,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 1.52,
@@ -2082,21 +2805,62 @@
     {
      "before": "Who",
      "read_s": 1.16,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 13920,
+      "tail_end_s": 3.22,
+      "onset_s": 3.47,
+      "margins": 1.0,
+      "at_s": 3.325
+     }
     },
     {
      "before": "The",
      "read_s": 1.06,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 6236,
+      "tail_end_s": 5.47,
+      "onset_s": 6.15,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        5.9601,
+        6.09
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     },
     {
      "before": "The",
      "read_s": 0.99,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 6240,
+      "tail_end_s": 8.29,
+      "onset_s": 8.74,
+      "margins": 1.0,
+      "at_s": 8.42
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.2,
+    "above_2_5_khz": -75.0
+   },
+   "audible_end": 284.57,
+   "audible_start": 272.216
   },
   {
    "id": "N22",
@@ -2121,8 +2885,13 @@
    "f0_median": 94.2,
    "timbre_dist": 2.88,
    "gain_db": -3.22,
-   "file_t0": 285.91,
+   "file_t0": 285.909,
    "file_t1": 296.659,
+   "head_trim_s": {
+    "take_s": -0.0006,
+    "samples": -29,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.48,
@@ -2144,16 +2913,38 @@
     {
      "before": "Nora's",
      "read_s": 0.97,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 17760,
+      "tail_end_s": 2.48,
+      "onset_s": 2.73,
+      "margins": 1.0,
+      "at_s": 2.5849
+     }
     },
     {
      "before": "In",
      "read_s": 0.94,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 10080,
+      "tail_end_s": 5.43,
+      "onset_s": 5.8,
+      "margins": 1.0,
+      "at_s": 5.495
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.0,
+    "above_2_5_khz": -70.6
+   },
+   "audible_end": 296.642,
+   "audible_start": 285.911
   },
   {
    "id": "N23a",
@@ -2180,6 +2971,11 @@
    "gain_db": -1.3,
    "file_t0": 298.012,
    "file_t1": 303.391,
+   "head_trim_s": {
+    "take_s": -0.00042,
+    "samples": -20,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.04,
@@ -2193,7 +2989,13 @@
     "s": 3.2,
     "for": "the six notes again, cut off on \"me\" by the stamp",
     "got_s": 3.2
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -61.0,
+    "above_2_5_khz": -74.0
+   },
+   "audible_end": 303.385,
+   "audible_start": 298.014
   },
   {
    "id": "N23b",
@@ -2220,6 +3022,11 @@
    "gain_db": -4.49,
    "file_t0": 306.432,
    "file_t1": 310.843,
+   "head_trim_s": {
+    "take_s": -4e-05,
+    "samples": -2,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.62,
@@ -2231,11 +3038,25 @@
     {
      "before": "Have",
      "read_s": 1.3,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 19200,
+      "tail_end_s": 2.62,
+      "onset_s": 2.87,
+      "margins": 1.0,
+      "at_s": 2.7249
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.0,
+    "above_2_5_khz": -75.3
+   },
+   "audible_end": 310.82,
+   "audible_start": 306.43
   },
   {
    "id": "N24a",
@@ -2262,6 +3083,11 @@
    "gain_db": -3.27,
    "file_t0": 312.194,
    "file_t1": 321.434,
+   "head_trim_s": {
+    "take_s": -0.00023,
+    "samples": -11,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.74,
@@ -2278,11 +3104,36 @@
     {
      "before": "When",
      "read_s": 1.07,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 1442,
+      "tail_end_s": 3.33,
+      "onset_s": 3.99,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        3.8869,
+        3.917
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 0.55,
-   "gap_after": "line"
+   "gap_after": "line",
+   "audible_thr_dbfs": {
+    "broadband": -60.2,
+    "above_2_5_khz": -71.4
+   },
+   "audible_end": 321.156,
+   "audible_start": 312.197
   },
   {
    "id": "N24b",
@@ -2309,6 +3160,11 @@
    "gain_db": -3.41,
    "file_t0": 321.594,
    "file_t1": 328.943,
+   "head_trim_s": {
+    "take_s": -0.00033,
+    "samples": -16,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 1.7,
@@ -2322,7 +3178,13 @@
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.9,
+    "above_2_5_khz": -74.8
+   },
+   "audible_end": 328.577,
+   "audible_start": 321.596
   },
   {
    "id": "N25",
@@ -2347,8 +3209,13 @@
    "f0_median": 90.9,
    "timbre_dist": 2.55,
    "gain_db": -2.65,
-   "file_t0": 329.866,
+   "file_t0": 329.912,
    "file_t1": 340.665,
+   "head_trim_s": {
+    "take_s": 0.045,
+    "samples": 2205,
+    "why": "HEAD_TRIM: a pop in the raw take"
+   },
    "tightened": [
     {
      "at": 4.08,
@@ -2375,16 +3242,38 @@
     {
      "before": "She",
      "read_s": 1.06,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 14880,
+      "tail_end_s": 5.86,
+      "onset_s": 6.11,
+      "margins": 1.0,
+      "at_s": 5.965
+     }
     },
     {
      "before": "And",
      "read_s": 1.13,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 6720,
+      "tail_end_s": 7.54,
+      "onset_s": 7.92,
+      "margins": 1.0,
+      "at_s": 7.6
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.5,
+    "above_2_5_khz": -73.7
+   },
+   "audible_end": 340.644,
+   "audible_start": 329.909
   },
   {
    "id": "N26",
@@ -2411,6 +3300,11 @@
    "gain_db": -2.62,
    "file_t0": 341.978,
    "file_t1": 353.048,
+   "head_trim_s": {
+    "take_s": -0.00015,
+    "samples": -7,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.24,
@@ -2432,16 +3326,38 @@
     {
      "before": "Nora's",
      "read_s": 1.07,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 17760,
+      "tail_end_s": 5.47,
+      "onset_s": 5.72,
+      "margins": 1.0,
+      "at_s": 5.5751
+     }
     },
     {
      "before": "It",
      "read_s": 0.94,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 19680,
+      "tail_end_s": 8.66,
+      "onset_s": 8.91,
+      "margins": 1.0,
+      "at_s": 8.765
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.2,
+    "above_2_5_khz": -71.1
+   },
+   "audible_end": 353.036,
+   "audible_start": 341.981
   },
   {
    "id": "N27",
@@ -2468,6 +3384,11 @@
    "gain_db": -2.03,
    "file_t0": 354.38,
    "file_t1": 359.64,
+   "head_trim_s": {
+    "take_s": -8e-05,
+    "samples": -4,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.91,
@@ -2484,11 +3405,25 @@
     {
      "before": "Let's",
      "read_s": 1.59,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 4800,
+      "tail_end_s": 2.91,
+      "onset_s": 3.43,
+      "margins": 1.0,
+      "at_s": 3.0344
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.0,
+    "above_2_5_khz": -69.3
+   },
+   "audible_end": 359.623,
+   "audible_start": 354.377
   },
   {
    "id": "N28a",
@@ -2515,6 +3450,11 @@
    "gain_db": -3.89,
    "file_t0": 360.982,
    "file_t1": 368.272,
+   "head_trim_s": {
+    "take_s": -2e-05,
+    "samples": -1,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.69,
@@ -2523,7 +3463,13 @@
     }
    ],
    "gap_after_s": 0.55,
-   "gap_after": "line"
+   "gap_after": "line",
+   "audible_thr_dbfs": {
+    "broadband": -59.9,
+    "above_2_5_khz": -72.2
+   },
+   "audible_end": 368.255,
+   "audible_start": 360.985
   },
   {
    "id": "N28b",
@@ -2550,6 +3496,11 @@
    "gain_db": -2.41,
    "file_t0": 368.762,
    "file_t1": 380.193,
+   "head_trim_s": {
+    "take_s": -4e-05,
+    "samples": -2,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.03,
@@ -2571,17 +3522,52 @@
     {
      "before": "Some",
      "read_s": 0.68,
-     "now_s": 0.68
+     "now_s": 0.68,
+     "set": {
+      "kind": "pad",
+      "samples": 13920,
+      "tail_end_s": 2.03,
+      "onset_s": 2.28,
+      "margins": 1.0,
+      "at_s": 2.1347
+     }
     },
     {
      "before": "Others",
      "read_s": 0.69,
-     "now_s": 0.69
+     "now_s": 0.69,
+     "set": {
+      "kind": "pad",
+      "samples": 17280,
+      "tail_end_s": 4.04,
+      "onset_s": 4.3,
+      "margins": 1.0,
+      "at_s": 4.1502
+     }
     },
     {
      "before": "The",
      "read_s": 1.11,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 3834,
+      "tail_end_s": 5.97,
+      "onset_s": 6.66,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        6.5189,
+        6.5987
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 2.0,
@@ -2590,7 +3576,13 @@
     "s": 2.0,
     "for": "the viewer reads the three scores",
     "got_s": 2.0
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -59.9,
+    "above_2_5_khz": -71.8
+   },
+   "audible_end": 380.18,
+   "audible_start": 368.764
   },
   {
    "id": "N28c",
@@ -2620,8 +3612,19 @@
    "gain_db": -2.27,
    "file_t0": 382.162,
    "file_t1": 384.372,
+   "head_trim_s": {
+    "take_s": -0.00027,
+    "samples": -13,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -60.3,
+    "above_2_5_khz": -66.6
+   },
+   "audible_end": 384.36,
+   "audible_start": 382.164
   },
   {
    "id": "N29",
@@ -2669,16 +3672,60 @@
     {
      "before": "In",
      "read_s": 0.9,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 946,
+      "tail_end_s": 4.2,
+      "onset_s": 4.61,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        4.4841,
+        4.5038
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     },
     {
      "before": "A",
      "read_s": 1.17,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 1912,
+      "tail_end_s": 8.23,
+      "onset_s": 8.92,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        8.7914,
+        8.8313
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.6,
+    "above_2_5_khz": -73.9
+   },
+   "audible_end": 398.481,
+   "audible_start": 385.731
   },
   {
    "id": "N30",
@@ -2703,8 +3750,13 @@
    "f0_median": 92.0,
    "timbre_dist": 1.84,
    "gain_db": -3.96,
-   "file_t0": 399.846,
+   "file_t0": 399.845,
    "file_t1": 406.645,
+   "head_trim_s": {
+    "take_s": -0.00065,
+    "samples": -31,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 2.96,
@@ -2726,7 +3778,26 @@
     {
      "before": "What",
      "read_s": 1.52,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 962,
+      "tail_end_s": 4.06,
+      "onset_s": 4.63,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        4.14,
+        4.16
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.5,
@@ -2735,7 +3806,13 @@
     "s": 1.5,
     "for": "a breath; the machine offers its ticket",
     "got_s": 1.5
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.2,
+    "above_2_5_khz": -74.1
+   },
+   "audible_end": 406.618,
+   "audible_start": 399.843
   },
   {
    "id": "N31",
@@ -2768,6 +3845,11 @@
    "gain_db": -2.17,
    "file_t0": 408.036,
    "file_t1": 413.176,
+   "head_trim_s": {
+    "take_s": -2e-05,
+    "samples": -1,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.43,
@@ -2781,7 +3863,13 @@
     "s": 2.0,
     "for": "two taps break the silence",
     "got_s": 2.0
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.6,
+    "above_2_5_khz": -74.5
+   },
+   "audible_end": 413.139,
+   "audible_start": 408.038
   },
   {
    "id": "N32a",
@@ -2808,6 +3896,11 @@
    "gain_db": -2.52,
    "file_t0": 415.096,
    "file_t1": 426.155,
+   "head_trim_s": {
+    "take_s": -0.00013,
+    "samples": -6,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 1.01,
@@ -2834,7 +3927,26 @@
     {
      "before": "If",
      "read_s": 1.57,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 3393,
+      "tail_end_s": 3.31,
+      "onset_s": 4.06,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        3.9289,
+        3.9995
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     }
    ],
    "gap_after_s": 1.1,
@@ -2843,7 +3955,13 @@
     "s": 1.1,
     "for": "two taps",
     "got_s": 1.1
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.3,
+    "above_2_5_khz": -72.2
+   },
+   "audible_end": 426.144,
+   "audible_start": 415.099
   },
   {
    "id": "N32b",
@@ -2868,15 +3986,26 @@
    "f0_median": 96.9,
    "timbre_dist": 4.03,
    "gain_db": -1.94,
-   "file_t0": 427.066,
+   "file_t0": 427.065,
    "file_t1": 428.965,
+   "head_trim_s": {
+    "take_s": -0.00073,
+    "samples": -35,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "gap_after_s": 1.1,
    "gap_after": "hold",
    "hold_after": {
     "s": 1.1,
     "for": "two more taps",
     "got_s": 1.1
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -58.2,
+    "above_2_5_khz": -70.1
+   },
+   "audible_end": 428.613,
+   "audible_start": 427.232
   },
   {
    "id": "N32c",
@@ -2903,8 +4032,19 @@
    "gain_db": -1.62,
    "file_t0": 429.656,
    "file_t1": 431.796,
+   "head_trim_s": {
+    "take_s": -0.0001,
+    "samples": -5,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -47.4,
+    "above_2_5_khz": -68.5
+   },
+   "audible_end": 431.748,
+   "audible_start": 429.659
   },
   {
    "id": "N33",
@@ -2929,8 +4069,13 @@
    "f0_median": 88.4,
    "timbre_dist": 3.52,
    "gain_db": -2.75,
-   "file_t0": 433.138,
+   "file_t0": 433.137,
    "file_t1": 445.922,
+   "head_trim_s": {
+    "take_s": -0.00058,
+    "samples": -28,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 3.2,
@@ -2957,22 +4102,52 @@
     {
      "before": "Ellie's",
      "read_s": 1.39,
-     "now_s": 0.645
+     "now_s": 0.645,
+     "set": {
+      "kind": "pad",
+      "samples": 8414,
+      "tail_end_s": 3.2,
+      "onset_s": 3.45,
+      "margins": 1.0,
+      "at_s": 3.305
+     }
     },
     {
      "before": "She",
      "read_s": 1.07,
-     "now_s": 0.645
+     "now_s": 0.645,
+     "set": {
+      "kind": "pad",
+      "samples": 14654,
+      "tail_end_s": 6.57,
+      "onset_s": 6.82,
+      "margins": 1.0,
+      "at_s": 6.675
+     }
     },
     {
      "before": "That's",
      "read_s": 1.12,
-     "now_s": 0.645
+     "now_s": 0.645,
+     "set": {
+      "kind": "pad",
+      "samples": 14174,
+      "tail_end_s": 9.94,
+      "onset_s": 10.19,
+      "margins": 1.0,
+      "at_s": 10.045
+     }
     }
    ],
    "sentence_gaps_moved_s": -0.164,
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.9,
+    "above_2_5_khz": -67.1
+   },
+   "audible_end": 445.904,
+   "audible_start": 433.139
   },
   {
    "id": "N34",
@@ -3002,6 +4177,11 @@
    "gain_db": -2.36,
    "file_t0": 447.28,
    "file_t1": 456.64,
+   "head_trim_s": {
+    "take_s": -4e-05,
+    "samples": -2,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 1.49,
@@ -3023,7 +4203,15 @@
     {
      "before": "All",
      "read_s": 1.07,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 15840,
+      "tail_end_s": 1.49,
+      "onset_s": 1.85,
+      "margins": 1.0,
+      "at_s": 1.6248
+     }
     }
    ],
    "gap_after_s": 1.8,
@@ -3032,7 +4220,13 @@
     "s": 1.8,
     "for": "the two rooms share a breath",
     "got_s": 1.8
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.2,
+    "above_2_5_khz": -71.3
+   },
+   "audible_end": 456.608,
+   "audible_start": 447.283
   },
   {
    "id": "N35",
@@ -3057,8 +4251,13 @@
    "f0_median": 94.2,
    "timbre_dist": 2.6,
    "gain_db": -3.62,
-   "file_t0": 458.26,
+   "file_t0": 458.258,
    "file_t1": 471.058,
+   "head_trim_s": {
+    "take_s": -0.00196,
+    "samples": -94,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 5.39,
@@ -3090,16 +4289,49 @@
     {
      "before": "Tonight",
      "read_s": 1.53,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "cut",
+      "samples": 9608,
+      "tail_end_s": 5.39,
+      "onset_s": 6.25,
+      "margins": 1.0,
+      "pieces_s": [
+       [
+        5.4253,
+        5.6254
+       ]
+      ],
+      "fades_s": [
+       [
+        0.005,
+        0.005
+       ]
+      ]
+     }
     },
     {
      "before": "\"Can",
      "read_s": 1.17,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 2400,
+      "tail_end_s": 8.97,
+      "onset_s": 9.57,
+      "margins": 1.0,
+      "at_s": 9.1099
+     }
     }
    ],
    "gap_after_s": 1.392,
-   "gap_after": "row"
+   "gap_after": "row",
+   "audible_thr_dbfs": {
+    "broadband": -59.8,
+    "above_2_5_khz": -70.6
+   },
+   "audible_end": 470.925,
+   "audible_start": 458.26
   },
   {
    "id": "N36",
@@ -3124,8 +4356,13 @@
    "f0_median": 90.4,
    "timbre_dist": 2.06,
    "gain_db": -3.24,
-   "file_t0": 472.312,
+   "file_t0": 472.311,
    "file_t1": 485.372,
+   "head_trim_s": {
+    "take_s": -0.0011,
+    "samples": -53,
+    "why": "TAKE_HEAD_MAX: the take begins in its voice, so the line starts at its first sample"
+   },
    "tightened": [
     {
      "at": 0.9,
@@ -3162,12 +4399,28 @@
     {
      "before": "Sixteen",
      "read_s": 1.23,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 13920,
+      "tail_end_s": 3.74,
+      "onset_s": 3.99,
+      "margins": 1.0,
+      "at_s": 3.8451
+     }
     },
     {
      "before": "She",
      "read_s": 1.19,
-     "now_s": 0.7
+     "now_s": 0.7,
+     "set": {
+      "kind": "pad",
+      "samples": 13440,
+      "tail_end_s": 8.7,
+      "onset_s": 9.09,
+      "margins": 1.0,
+      "at_s": 8.725
+     }
     }
    ],
    "gap_after_s": 1.5,
@@ -3175,16 +4428,4132 @@
    "hold_after": {
     "s": 1.5,
     "for": "the narration ends; the final take (16 s, no narration) is the director's"
-   }
+   },
+   "audible_thr_dbfs": {
+    "broadband": -60.4,
+    "above_2_5_khz": -72.9
+   },
+   "audible_end": 485.079,
+   "audible_start": 472.308
   }
  ],
- "md5_f32": "0939e105adc91506df239fc9fc68e631",
+ "audible": {
+  "on": "the first moment the word's own sound is above the background, frication and aspiration included (s, 5 ms resolution)",
+  "off": "the last moment the word's own sound is above the background, release and decay included (s, 5 ms resolution)",
+  "frames": "10 ms Hann windows every 5 ms, on vo.wav itself",
+  "background": "per line: a frame is sound if its broadband level, or its level above 2.5 kHz, is within 45 dB of the line's loud level in that band (the 95th percentile of the line's frames that are not digital silence) and at least 12 dB over that band's floor (its 5th percentile); the walks follow envelopes median-filtered over 25 ms (a click is not a word); a frame more than 25 dB under the word's own peak nearby (its first or last 50 ms as aligned) is weak (a breath, room noise, the last of a decay)",
+  "on_after_a_pause": "from t0 back over sound (quiet under 15 ms bridged; at most 30 ms of weak frames running, frication included unless the word is spelt with a first fricative or h (before any other word a weak hiss is a breath); stopping at a dip with sound before it), no earlier than the previous word's t1 nor 0.30 s before t0; if t0 is in quiet, forward to the first sound; a word spelt with a first stop then goes back to its burst (unfiltered sound, gaps under 30 ms bridged, up to 60 ms before t0; with a first p, t or k, to the earliest rise of 10 dB in one 5 ms step up to 100 ms before its voice, the burst before the aspiration)",
+  "on_inside_a_phrase": "where the previous word runs into t0 (no gap, sound across it) and the word is spelt with a first fricative: back over frication, a frame whose level above 2.5 kHz is within 35 dB of the line's loud level there and not under its level below 1 kHz, no further than 0.30 s nor the middle of the previous word; when the previous word is spelt with a last fricative (\"Let's see\") the frication is shared and split at its middle; otherwise on is t0",
+  "off_rule": "from t1 on over sound (quiet under 30 ms bridged; at most 60 ms of weak frames running; stopping at a dip once the level rises 6 dB over it for 15 ms); after a word spelt with a final stop, over the closure (up to 0.20 s) to a release (the first rise of 10 dB in one 5 ms step within 0.24 s, 15 dB over the closure; its peak within 15 ms; a further burst within 50 ms of its end is part of it), to where it falls 20 dB under its peak within 0.15 s (sound that does not fall so is a breath, not a release); back to the last sound if t1 is in quiet; never past where sound before the next word begins (its on by the rule above, before the second pass's tests: so no off moved in the second pass) nor the next word's on (inside a phrase a word's off is the next word's on), nor 0.30 s after t1",
+  "on_second_pass": "(16 December, the verifier's X3) after a pause, 'on' as above is then moved later past (1) any run of 10 ms or longer (20 ms before a word spelt with a first stop) of 2.5 ms RMS frames that are quiet, at or under the line's broadband sound threshold and its threshold above 2.5 kHz + 6 dB, between it and the first sound at or after t0 (a click, a thump, a tick: a word's sound is connected); and (2) a valley: from 'on' the level (7.5 ms) falls, highest in its first 10 ms, by 10 dB or more into a minimum 30 dB or more under the word's peak, then rises: 'on' goes to where the rise begins (3 frames running 6 dB over the valley, in either band). The valley test is used for a word spelt with a first stop only where 'on' is the previous word's end (its decay; a stop's own burst also falls into a dip before its voice), and for a word spelt with a first fricative or h only where the valley is quiet above 2.5 kHz too and no later than t0. 'moved_second_pass' lists every word moved, with its on by the v3 rule and the test that moved it",
+  "unspoken": "a word marked spoken: false has on = off = t0",
+  "line_audible_end": "the off of the line's last word; holds' audible_quiet_s is the next line's first on minus it",
+  "checked": "see audio/README.md (v3 and second pass): by eye on spectrogram crops (v3: 40 words; second pass: 60 of the moved onsets), against Whisper word starts in a row pass, and an audit for quiet before the main onset",
+  "moved_second_pass": [
+   {
+    "i": 0,
+    "line": "N01a",
+    "w": "Imagine",
+    "on_v3_rule": 0.968,
+    "on": 0.995,
+    "by": "gap"
+   },
+   {
+    "i": 17,
+    "line": "N01a",
+    "w": "twelve,",
+    "on_v3_rule": 8.598,
+    "on": 8.633,
+    "by": "valley"
+   },
+   {
+    "i": 19,
+    "line": "N01a",
+    "w": "performed",
+    "on_v3_rule": 10.078,
+    "on": 10.125,
+    "by": "valley"
+   },
+   {
+    "i": 36,
+    "line": "N02a",
+    "w": "empty",
+    "on_v3_rule": 22.404,
+    "on": 22.424,
+    "by": "gap"
+   },
+   {
+    "i": 37,
+    "line": "N02a",
+    "w": "bedroom.",
+    "on_v3_rule": 22.769,
+    "on": 22.807,
+    "by": "gap"
+   },
+   {
+    "i": 69,
+    "line": "N03",
+    "w": "today?",
+    "on_v3_rule": 40.41,
+    "on": 40.448,
+    "by": "valley"
+   },
+   {
+    "i": 74,
+    "line": "N04",
+    "w": "person",
+    "on_v3_rule": 44.224,
+    "on": 44.259,
+    "by": "valley"
+   },
+   {
+    "i": 76,
+    "line": "N04",
+    "w": "trying",
+    "on_v3_rule": 45.214,
+    "on": 45.271,
+    "by": "gap"
+   },
+   {
+    "i": 77,
+    "line": "N04",
+    "w": "to",
+    "on_v3_rule": 45.644,
+    "on": 45.676,
+    "by": "gap"
+   },
+   {
+    "i": 89,
+    "line": "N04",
+    "w": "only",
+    "on_v3_rule": 51.659,
+    "on": 51.679,
+    "by": "gap"
+   },
+   {
+    "i": 96,
+    "line": "N04",
+    "w": "been",
+    "on_v3_rule": 54.274,
+    "on": 54.319,
+    "by": "gap"
+   },
+   {
+    "i": 97,
+    "line": "N04",
+    "w": "this.",
+    "on_v3_rule": 55.204,
+    "on": 55.216,
+    "by": "gap"
+   },
+   {
+    "i": 120,
+    "line": "N05",
+    "w": "Nora",
+    "on_v3_rule": 67.103,
+    "on": 67.12,
+    "by": "valley"
+   },
+   {
+    "i": 121,
+    "line": "N05",
+    "w": "plays",
+    "on_v3_rule": 67.422,
+    "on": 67.468,
+    "by": "gap"
+   },
+   {
+    "i": 127,
+    "line": "N05",
+    "w": "carefully.",
+    "on_v3_rule": 70.258,
+    "on": 70.32,
+    "by": "gap"
+   },
+   {
+    "i": 149,
+    "line": "N06",
+    "w": "Except",
+    "on_v3_rule": 84.338,
+    "on": 84.361,
+    "by": "gap"
+   },
+   {
+    "i": 153,
+    "line": "N06",
+    "w": "pick",
+    "on_v3_rule": 85.963,
+    "on": 85.989,
+    "by": "valley"
+   },
+   {
+    "i": 157,
+    "line": "N07a",
+    "w": "can",
+    "on_v3_rule": 88.566,
+    "on": 88.63,
+    "by": "gap"
+   },
+   {
+    "i": 160,
+    "line": "N07a",
+    "w": "the",
+    "on_v3_rule": 90.27,
+    "on": 90.296,
+    "by": "gap"
+   },
+   {
+    "i": 165,
+    "line": "N07a",
+    "w": "teeth",
+    "on_v3_rule": 92.296,
+    "on": 92.368,
+    "by": "gap"
+   },
+   {
+    "i": 174,
+    "line": "N07a",
+    "w": "couldn't",
+    "on_v3_rule": 96.056,
+    "on": 96.088,
+    "by": "valley"
+   },
+   {
+    "i": 175,
+    "line": "N07a",
+    "w": "tell",
+    "on_v3_rule": 96.541,
+    "on": 96.6,
+    "by": "gap"
+   },
+   {
+    "i": 181,
+    "line": "N07a",
+    "w": "paid",
+    "on_v3_rule": 98.145,
+    "on": 98.171,
+    "by": "valley"
+   },
+   {
+    "i": 188,
+    "line": "N07b",
+    "w": "that",
+    "on_v3_rule": 100.671,
+    "on": 100.691,
+    "by": "gap"
+   },
+   {
+    "i": 189,
+    "line": "N07b",
+    "w": "get",
+    "on_v3_rule": 101.466,
+    "on": 101.533,
+    "by": "gap"
+   },
+   {
+    "i": 194,
+    "line": "N07b",
+    "w": "this?",
+    "on_v3_rule": 103.076,
+    "on": 103.118,
+    "by": "valley"
+   },
+   {
+    "i": 195,
+    "line": "N08",
+    "w": "Sigmund",
+    "on_v3_rule": 104.868,
+    "on": 104.89,
+    "by": "valley"
+   },
+   {
+    "i": 202,
+    "line": "N08",
+    "w": "can",
+    "on_v3_rule": 108.803,
+    "on": 108.873,
+    "by": "gap"
+   },
+   {
+    "i": 205,
+    "line": "N08",
+    "w": "in",
+    "on_v3_rule": 109.877,
+    "on": 109.895,
+    "by": "valley"
+   },
+   {
+    "i": 207,
+    "line": "N08",
+    "w": "we're",
+    "on_v3_rule": 110.418,
+    "on": 110.453,
+    "by": "gap"
+   },
+   {
+    "i": 226,
+    "line": "N08",
+    "w": "desk.",
+    "on_v3_rule": 117.198,
+    "on": 117.238,
+    "by": "valley"
+   },
+   {
+    "i": 230,
+    "line": "N09a",
+    "w": "Ann",
+    "on_v3_rule": 120.078,
+    "on": 120.098,
+    "by": "gap"
+   },
+   {
+    "i": 233,
+    "line": "N09a",
+    "w": "Clark",
+    "on_v3_rule": 121.538,
+    "on": 121.58,
+    "by": "valley"
+   },
+   {
+    "i": 239,
+    "line": "N09a",
+    "w": "people",
+    "on_v3_rule": 124.888,
+    "on": 124.923,
+    "by": "valley"
+   },
+   {
+    "i": 251,
+    "line": "N09b",
+    "w": "coming",
+    "on_v3_rule": 130.619,
+    "on": 130.654,
+    "by": "gap"
+   },
+   {
+    "i": 256,
+    "line": "N09b",
+    "w": "Most",
+    "on_v3_rule": 133.379,
+    "on": 133.406,
+    "by": "gap"
+   },
+   {
+    "i": 262,
+    "line": "N09b",
+    "w": "to",
+    "on_v3_rule": 135.108,
+    "on": 135.149,
+    "by": "gap"
+   },
+   {
+    "i": 267,
+    "line": "N10a",
+    "w": "Think",
+    "on_v3_rule": 138.751,
+    "on": 138.781,
+    "by": "valley"
+   },
+   {
+    "i": 270,
+    "line": "N10a",
+    "w": "You",
+    "on_v3_rule": 140.142,
+    "on": 140.166,
+    "by": "valley"
+   },
+   {
+    "i": 293,
+    "line": "N10b",
+    "w": "to",
+    "on_v3_rule": 149.631,
+    "on": 149.654,
+    "by": "valley"
+   },
+   {
+    "i": 298,
+    "line": "N10b",
+    "w": "presses",
+    "on_v3_rule": 151.702,
+    "on": 151.729,
+    "by": "valley"
+   },
+   {
+    "i": 299,
+    "line": "N10b",
+    "w": "delete.",
+    "on_v3_rule": 152.091,
+    "on": 152.136,
+    "by": "gap"
+   },
+   {
+    "i": 303,
+    "line": "N11",
+    "w": "drop",
+    "on_v3_rule": 155.672,
+    "on": 155.689,
+    "by": "valley"
+   },
+   {
+    "i": 308,
+    "line": "N11",
+    "w": "If",
+    "on_v3_rule": 158.001,
+    "on": 158.016,
+    "by": "gap"
+   },
+   {
+    "i": 310,
+    "line": "N11",
+    "w": "only",
+    "on_v3_rule": 158.362,
+    "on": 158.379,
+    "by": "valley"
+   },
+   {
+    "i": 314,
+    "line": "N11",
+    "w": "to",
+    "on_v3_rule": 160.631,
+    "on": 160.706,
+    "by": "gap"
+   },
+   {
+    "i": 319,
+    "line": "N11",
+    "w": "twelve,",
+    "on_v3_rule": 161.751,
+    "on": 161.789,
+    "by": "gap"
+   },
+   {
+    "i": 322,
+    "line": "N11",
+    "w": "what",
+    "on_v3_rule": 163.531,
+    "on": 163.556,
+    "by": "gap"
+   },
+   {
+    "i": 330,
+    "line": "N12a",
+    "w": "Alfred",
+    "on_v3_rule": 167.654,
+    "on": 167.681,
+    "by": "gap"
+   },
+   {
+    "i": 336,
+    "line": "N12a",
+    "w": "goals",
+    "on_v3_rule": 169.809,
+    "on": 169.843,
+    "by": "gap"
+   },
+   {
+    "i": 345,
+    "line": "N12a",
+    "w": "called",
+    "on_v3_rule": 172.934,
+    "on": 172.993,
+    "by": "gap"
+   },
+   {
+    "i": 348,
+    "line": "N12b",
+    "w": "does",
+    "on_v3_rule": 174.874,
+    "on": 174.938,
+    "by": "gap"
+   },
+   {
+    "i": 373,
+    "line": "N13",
+    "w": "can",
+    "on_v3_rule": 186.576,
+    "on": 186.6,
+    "by": "valley"
+   },
+   {
+    "i": 380,
+    "line": "N13",
+    "w": "for",
+    "on_v3_rule": 188.99,
+    "on": 189.008,
+    "by": "gap"
+   },
+   {
+    "i": 385,
+    "line": "N13",
+    "w": "I'd",
+    "on_v3_rule": 191.326,
+    "on": 191.35,
+    "by": "valley"
+   },
+   {
+    "i": 388,
+    "line": "N13",
+    "w": "to",
+    "on_v3_rule": 191.956,
+    "on": 192.015,
+    "by": "gap"
+   },
+   {
+    "i": 393,
+    "line": "N13",
+    "w": "Out",
+    "on_v3_rule": 194.351,
+    "on": 194.36,
+    "by": "gap"
+   },
+   {
+    "i": 404,
+    "line": "N15a",
+    "w": "a",
+    "on_v3_rule": 204.998,
+    "on": 205.025,
+    "by": "gap"
+   },
+   {
+    "i": 406,
+    "line": "N15a",
+    "w": "part",
+    "on_v3_rule": 205.377,
+    "on": 205.407,
+    "by": "gap"
+   },
+   {
+    "i": 410,
+    "line": "N15a",
+    "w": "\"Oh,",
+    "on_v3_rule": 206.998,
+    "on": 207.015,
+    "by": "gap"
+   },
+   {
+    "i": 421,
+    "line": "N15a",
+    "w": "a",
+    "on_v3_rule": 211.708,
+    "on": 211.727,
+    "by": "valley"
+   },
+   {
+    "i": 426,
+    "line": "N15b",
+    "w": "makes",
+    "on_v3_rule": 213.826,
+    "on": 213.853,
+    "by": "gap"
+   },
+   {
+    "i": 434,
+    "line": "N15b",
+    "w": "time,",
+    "on_v3_rule": 216.386,
+    "on": 216.415,
+    "by": "valley"
+   },
+   {
+    "i": 436,
+    "line": "N15b",
+    "w": "call",
+    "on_v3_rule": 218.025,
+    "on": 218.068,
+    "by": "valley"
+   },
+   {
+    "i": 444,
+    "line": "N16",
+    "w": "Machine.",
+    "on_v3_rule": 222.587,
+    "on": 222.609,
+    "by": "gap"
+   },
+   {
+    "i": 445,
+    "line": "N16",
+    "w": "It",
+    "on_v3_rule": 223.797,
+    "on": 223.814,
+    "by": "gap"
+   },
+   {
+    "i": 455,
+    "line": "N16",
+    "w": "exactly,",
+    "on_v3_rule": 228.822,
+    "on": 228.841,
+    "by": "valley"
+   },
+   {
+    "i": 458,
+    "line": "N16",
+    "w": "paying",
+    "on_v3_rule": 230.227,
+    "on": 230.286,
+    "by": "valley"
+   },
+   {
+    "i": 462,
+    "line": "N17",
+    "w": "that",
+    "on_v3_rule": 232.894,
+    "on": 232.914,
+    "by": "gap"
+   },
+   {
+    "i": 471,
+    "line": "N17",
+    "w": "can",
+    "on_v3_rule": 237.155,
+    "on": 237.197,
+    "by": "gap"
+   },
+   {
+    "i": 474,
+    "line": "N17",
+    "w": "Do",
+    "on_v3_rule": 238.364,
+    "on": 238.432,
+    "by": "gap"
+   },
+   {
+    "i": 476,
+    "line": "N17",
+    "w": "press",
+    "on_v3_rule": 238.609,
+    "on": 238.647,
+    "by": "valley"
+   },
+   {
+    "i": 487,
+    "line": "N18",
+    "w": "Or",
+    "on_v3_rule": 244.579,
+    "on": 244.607,
+    "by": "valley"
+   },
+   {
+    "i": 491,
+    "line": "N18",
+    "w": "never",
+    "on_v3_rule": 245.609,
+    "on": 245.627,
+    "by": "gap"
+   },
+   {
+    "i": 492,
+    "line": "N18",
+    "w": "coming?",
+    "on_v3_rule": 245.859,
+    "on": 245.894,
+    "by": "valley"
+   },
+   {
+    "i": 495,
+    "line": "N19",
+    "w": "Christopher",
+    "on_v3_rule": 248.931,
+    "on": 248.976,
+    "by": "gap"
+   },
+   {
+    "i": 503,
+    "line": "N19",
+    "w": "Menzies",
+    "on_v3_rule": 252.971,
+    "on": 253.011,
+    "by": "valley"
+   },
+   {
+    "i": 504,
+    "line": "N19",
+    "w": "tested",
+    "on_v3_rule": 253.811,
+    "on": 253.886,
+    "by": "gap"
+   },
+   {
+    "i": 516,
+    "line": "N19",
+    "w": "coloured",
+    "on_v3_rule": 258.111,
+    "on": 258.174,
+    "by": "gap"
+   },
+   {
+    "i": 522,
+    "line": "N20",
+    "w": "the",
+    "on_v3_rule": 262.094,
+    "on": 262.111,
+    "by": "gap"
+   },
+   {
+    "i": 528,
+    "line": "N20",
+    "w": "after",
+    "on_v3_rule": 265.519,
+    "on": 265.533,
+    "by": "gap"
+   },
+   {
+    "i": 532,
+    "line": "N20",
+    "w": "One",
+    "on_v3_rule": 267.663,
+    "on": 267.696,
+    "by": "gap"
+   },
+   {
+    "i": 537,
+    "line": "N20",
+    "w": "the",
+    "on_v3_rule": 268.993,
+    "on": 269.021,
+    "by": "gap"
+   },
+   {
+    "i": 545,
+    "line": "N21",
+    "w": "test,",
+    "on_v3_rule": 273.156,
+    "on": 273.19,
+    "by": "gap"
+   },
+   {
+    "i": 550,
+    "line": "N21",
+    "w": "Who",
+    "on_v3_rule": 275.945,
+    "on": 275.958,
+    "by": "gap"
+   },
+   {
+    "i": 556,
+    "line": "N21",
+    "w": "people",
+    "on_v3_rule": 278.656,
+    "on": 278.688,
+    "by": "gap"
+   },
+   {
+    "i": 574,
+    "line": "N22",
+    "w": "the",
+    "on_v3_rule": 286.296,
+    "on": 286.329,
+    "by": "gap"
+   },
+   {
+    "i": 575,
+    "line": "N22",
+    "w": "catch",
+    "on_v3_rule": 286.426,
+    "on": 286.451,
+    "by": "valley"
+   },
+   {
+    "i": 577,
+    "line": "N22",
+    "w": "avoidance",
+    "on_v3_rule": 287.286,
+    "on": 287.306,
+    "by": "gap"
+   },
+   {
+    "i": 586,
+    "line": "N22",
+    "w": "In",
+    "on_v3_rule": 292.307,
+    "on": 292.329,
+    "by": "gap"
+   },
+   {
+    "i": 597,
+    "line": "N22",
+    "w": "deleted.",
+    "on_v3_rule": 296.166,
+    "on": 296.199,
+    "by": "gap"
+   },
+   {
+    "i": 599,
+    "line": "N23a",
+    "w": "prediction",
+    "on_v3_rule": 298.24,
+    "on": 298.282,
+    "by": "valley"
+   },
+   {
+    "i": 626,
+    "line": "N24a",
+    "w": "down",
+    "on_v3_rule": 314.242,
+    "on": 314.286,
+    "by": "gap"
+   },
+   {
+    "i": 633,
+    "line": "N24a",
+    "w": "to",
+    "on_v3_rule": 317.721,
+    "on": 317.759,
+    "by": "valley"
+   },
+   {
+    "i": 637,
+    "line": "N24a",
+    "w": "to",
+    "on_v3_rule": 319.332,
+    "on": 319.364,
+    "by": "valley"
+   },
+   {
+    "i": 640,
+    "line": "N24a",
+    "w": "posters.",
+    "on_v3_rule": 320.551,
+    "on": 320.594,
+    "by": "gap"
+   },
+   {
+    "i": 652,
+    "line": "N24b",
+    "w": "to",
+    "on_v3_rule": 327.721,
+    "on": 327.764,
+    "by": "gap"
+   },
+   {
+    "i": 670,
+    "line": "N25",
+    "w": "hasn't",
+    "on_v3_rule": 336.764,
+    "on": 336.797,
+    "by": "gap"
+   },
+   {
+    "i": 674,
+    "line": "N25",
+    "w": "for",
+    "on_v3_rule": 338.695,
+    "on": 338.747,
+    "by": "gap"
+   },
+   {
+    "i": 687,
+    "line": "N26",
+    "w": "point",
+    "on_v3_rule": 344.346,
+    "on": 344.38,
+    "by": "valley"
+   },
+   {
+    "i": 690,
+    "line": "N26",
+    "w": "can",
+    "on_v3_rule": 346.456,
+    "on": 346.523,
+    "by": "gap"
+   },
+   {
+    "i": 691,
+    "line": "N26",
+    "w": "protect",
+    "on_v3_rule": 346.865,
+    "on": 346.9,
+    "by": "valley"
+   },
+   {
+    "i": 694,
+    "line": "N26",
+    "w": "machine",
+    "on_v3_rule": 348.435,
+    "on": 348.458,
+    "by": "valley"
+   },
+   {
+    "i": 704,
+    "line": "N26",
+    "w": "room.",
+    "on_v3_rule": 352.755,
+    "on": 352.778,
+    "by": "valley"
+   },
+   {
+    "i": 708,
+    "line": "N27",
+    "w": "to",
+    "on_v3_rule": 355.887,
+    "on": 355.922,
+    "by": "gap"
+   },
+   {
+    "i": 715,
+    "line": "N27",
+    "w": "a",
+    "on_v3_rule": 358.308,
+    "on": 358.335,
+    "by": "gap"
+   },
+   {
+    "i": 716,
+    "line": "N27",
+    "w": "karaoke",
+    "on_v3_rule": 358.603,
+    "on": 358.672,
+    "by": "gap"
+   },
+   {
+    "i": 728,
+    "line": "N28a",
+    "w": "asked",
+    "on_v3_rule": 365.61,
+    "on": 365.625,
+    "by": "gap"
+   },
+   {
+    "i": 750,
+    "line": "N28b",
+    "w": "beforehand.",
+    "on_v3_rule": 374.76,
+    "on": 374.789,
+    "by": "valley"
+   },
+   {
+    "i": 760,
+    "line": "N28b",
+    "w": "average",
+    "on_v3_rule": 379.385,
+    "on": 379.412,
+    "by": "valley"
+   },
+   {
+    "i": 767,
+    "line": "N29",
+    "w": "There",
+    "on_v3_rule": 385.702,
+    "on": 385.731,
+    "by": "valley"
+   },
+   {
+    "i": 770,
+    "line": "N29",
+    "w": "clear",
+    "on_v3_rule": 386.262,
+    "on": 386.311,
+    "by": "valley"
+   },
+   {
+    "i": 777,
+    "line": "N29",
+    "w": "groups.",
+    "on_v3_rule": 389.091,
+    "on": 389.116,
+    "by": "valley"
+   },
+   {
+    "i": 782,
+    "line": "N29",
+    "w": "could",
+    "on_v3_rule": 391.401,
+    "on": 391.466,
+    "by": "gap"
+   },
+   {
+    "i": 804,
+    "line": "N30",
+    "w": "ten",
+    "on_v3_rule": 401.632,
+    "on": 401.765,
+    "by": "gap"
+   },
+   {
+    "i": 809,
+    "line": "N30",
+    "w": "What",
+    "on_v3_rule": 404.447,
+    "on": 404.48,
+    "by": "gap"
+   },
+   {
+    "i": 810,
+    "line": "N30",
+    "w": "gets",
+    "on_v3_rule": 404.683,
+    "on": 404.728,
+    "by": "gap"
+   },
+   {
+    "i": 825,
+    "line": "N31",
+    "w": "if",
+    "on_v3_rule": 411.719,
+    "on": 411.753,
+    "by": "valley"
+   },
+   {
+    "i": 828,
+    "line": "N31",
+    "w": "closing",
+    "on_v3_rule": 412.384,
+    "on": 412.438,
+    "by": "gap"
+   },
+   {
+    "i": 842,
+    "line": "N32a",
+    "w": "couldn't",
+    "on_v3_rule": 419.353,
+    "on": 419.386,
+    "by": "valley"
+   },
+   {
+    "i": 857,
+    "line": "N32b",
+    "w": "That",
+    "on_v3_rule": 427.212,
+    "on": 427.232,
+    "by": "gap"
+   },
+   {
+    "i": 858,
+    "line": "N32b",
+    "w": "was",
+    "on_v3_rule": 427.522,
+    "on": 427.56,
+    "by": "valley"
+   },
+   {
+    "i": 870,
+    "line": "N33",
+    "w": "lets",
+    "on_v3_rule": 433.875,
+    "on": 433.909,
+    "by": "valley"
+   },
+   {
+    "i": 878,
+    "line": "N33",
+    "w": "been",
+    "on_v3_rule": 437.204,
+    "on": 437.234,
+    "by": "valley"
+   },
+   {
+    "i": 879,
+    "line": "N33",
+    "w": "trying",
+    "on_v3_rule": 437.755,
+    "on": 437.834,
+    "by": "gap"
+   },
+   {
+    "i": 880,
+    "line": "N33",
+    "w": "to",
+    "on_v3_rule": 438.164,
+    "on": 438.195,
+    "by": "valley"
+   },
+   {
+    "i": 886,
+    "line": "N33",
+    "w": "gets",
+    "on_v3_rule": 441.065,
+    "on": 441.112,
+    "by": "gap"
+   },
+   {
+    "i": 905,
+    "line": "N34",
+    "w": "time",
+    "on_v3_rule": 451.317,
+    "on": 451.382,
+    "by": "gap"
+   },
+   {
+    "i": 908,
+    "line": "N34",
+    "w": "to",
+    "on_v3_rule": 452.707,
+    "on": 452.802,
+    "by": "gap"
+   },
+   {
+    "i": 924,
+    "line": "N35",
+    "w": "to",
+    "on_v3_rule": 461.906,
+    "on": 461.96,
+    "by": "valley"
+   },
+   {
+    "i": 930,
+    "line": "N35",
+    "w": "Tonight",
+    "on_v3_rule": 464.24,
+    "on": 464.318,
+    "by": "gap"
+   },
+   {
+    "i": 932,
+    "line": "N35",
+    "w": "tries",
+    "on_v3_rule": 465.255,
+    "on": 465.268,
+    "by": "valley"
+   },
+   {
+    "i": 936,
+    "line": "N35",
+    "w": "\"Can",
+    "on_v3_rule": 467.625,
+    "on": 467.685,
+    "by": "gap"
+   },
+   {
+    "i": 963,
+    "line": "N36",
+    "w": "comes",
+    "on_v3_rule": 480.699,
+    "on": 480.736,
+    "by": "valley"
+   },
+   {
+    "i": 964,
+    "line": "N36",
+    "w": "back.",
+    "on_v3_rule": 480.988,
+    "on": 481.038,
+    "by": "gap"
+   },
+   {
+    "i": 965,
+    "line": "N36",
+    "w": "She",
+    "on_v3_rule": 481.959,
+    "on": 481.992,
+    "by": "gap+valley"
+   }
+  ]
+ },
+ "clicks": {
+  "method": "1 ms sample peaks of vo.wav, broadband and above 2 kHz (4th-order Butterworth, both ways); a click is a run (gaps up to 3 ms joined) of frames 20 dB over the median of the 61 ms around them (digital silence left out) in either band and at least -50 dBFS, no longer than 15 ms, inside a pause (a word's off to the next word's on, holds, head and tail); softened over the run +- 2 ms and its own decay (1 ms peaks 6 dB over their median, up to 10 ms) by 12 dB, or down to a sample peak of -40 dBFS where that is deeper but never under its surroundings' median + 6 dB ('cut_db'), with 5 ms raised-cosine ramps outside it, where all of that lies 30 ms or more from both words; nearer a word, with 2 ms ramps ending 3 ms or more from it, only where 2.5 ms frames run 10 ms or longer between the click and the word at 20 dB under the click and 30 dB under the word's peak ('near'); not within 50 ms after a word spelt with a last stop (a further burst of its release), nor 240 ms after one whose off is not 20 ms or more past its t1 (its release, not found), nor 100 ms before one spelt with a first p, t or k unless such a dip 20 ms or longer lies between (else it may be its burst); times in track seconds",
+  "done": [
+   {
+    "t0": 0.907,
+    "t1": 0.917,
+    "peak_dbfs": -42.1,
+    "over_median_db": 24.9,
+    "line": "N01a",
+    "after": null,
+    "before": "Imagine",
+    "spare_ms": [
+     902,
+     73
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -54.1
+   },
+   {
+    "t0": 2.542,
+    "t1": 2.549,
+    "peak_dbfs": -47.1,
+    "over_median_db": 29.1,
+    "line": "N01a",
+    "after": "woman",
+    "before": "who",
+    "spare_ms": [
+     204,
+     53
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -59.1
+   },
+   {
+    "t0": 19.984,
+    "t1": 19.997,
+    "peak_dbfs": -29.2,
+    "over_median_db": 31.4,
+    "line": "N02a",
+    "after": "later,",
+    "before": "she's",
+    "spare_ms": [
+     254,
+     22
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 27.5,
+      "room_ms": 25.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -41.2
+   },
+   {
+    "t0": 22.051,
+    "t1": 22.059,
+    "peak_dbfs": -37.3,
+    "over_median_db": 38.8,
+    "line": "N02a",
+    "after": "singing",
+    "before": "in",
+    "spare_ms": [
+     246,
+     11
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 17.5,
+      "room_ms": 14.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -49.3
+   },
+   {
+    "t0": 35.93,
+    "t1": 35.938,
+    "peak_dbfs": -37.0,
+    "over_median_db": 21.6,
+    "line": "N03",
+    "after": "you",
+    "before": "sixteen",
+    "spare_ms": [
+     79,
+     302
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -49.0
+   },
+   {
+    "t0": 54.937,
+    "t1": 54.947,
+    "peak_dbfs": -44.0,
+    "over_median_db": 20.8,
+    "line": "N04",
+    "after": "been",
+    "before": "this.",
+    "spare_ms": [
+     84,
+     264
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -56.0
+   },
+   {
+    "t0": 55.195,
+    "t1": 55.205,
+    "peak_dbfs": -28.3,
+    "over_median_db": 36.6,
+    "line": "N04",
+    "after": "been",
+    "before": "this.",
+    "spare_ms": [
+     342,
+     6
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 9.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.3
+   },
+   {
+    "t0": 60.5,
+    "t1": 60.51,
+    "peak_dbfs": -42.2,
+    "over_median_db": 24.7,
+    "line": "N05",
+    "after": "morning.",
+    "before": "Her",
+    "spare_ms": [
+     303,
+     258
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -54.2
+   },
+   {
+    "t0": 69.274,
+    "t1": 69.284,
+    "peak_dbfs": -48.0,
+    "over_median_db": 25.5,
+    "line": "N05",
+    "after": "attempt.",
+    "before": "Listen",
+    "spare_ms": [
+     297,
+     234
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -60.0
+   },
+   {
+    "t0": 69.319,
+    "t1": 69.329,
+    "peak_dbfs": -44.3,
+    "over_median_db": 34.1,
+    "line": "N05",
+    "after": "attempt.",
+    "before": "Listen",
+    "spare_ms": [
+     342,
+     189
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -56.3
+   },
+   {
+    "t0": 70.259,
+    "t1": 70.276,
+    "peak_dbfs": -19.7,
+    "over_median_db": 45.3,
+    "line": "N05",
+    "after": "Listen",
+    "before": "carefully.",
+    "spare_ms": [
+     82,
+     39
+    ],
+    "dip_to_word_ms": 50.0,
+    "cut_db": 20.27,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 76.162,
+    "t1": 76.179,
+    "peak_dbfs": -40.3,
+    "over_median_db": 29.3,
+    "line": "N06",
+    "after": "past.",
+    "before": "There's",
+    "spare_ms": [
+     304,
+     264
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -52.3
+   },
+   {
+    "t0": 78.632,
+    "t1": 78.645,
+    "peak_dbfs": -41.2,
+    "over_median_db": 31.8,
+    "line": "N06",
+    "after": "that",
+    "before": "thing",
+    "spare_ms": [
+     254,
+     89
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -53.2
+   },
+   {
+    "t0": 80.277,
+    "t1": 80.293,
+    "peak_dbfs": -11.9,
+    "over_median_db": 38.3,
+    "line": "N06",
+    "after": "does.",
+    "before": "And",
+    "spare_ms": [
+     613,
+     5
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 15.0,
+      "room_ms": 8.0
+     }
+    },
+    "cut_db": 28.07,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 84.173,
+    "t1": 84.185,
+    "peak_dbfs": -46.3,
+    "over_median_db": 27.0,
+    "line": "N06",
+    "after": "laughed.",
+    "before": "Except",
+    "spare_ms": [
+     405,
+     171
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -58.3
+   },
+   {
+    "t0": 85.142,
+    "t1": 85.154,
+    "peak_dbfs": -38.3,
+    "over_median_db": 25.9,
+    "line": "N06",
+    "after": "Except",
+    "before": "the",
+    "spare_ms": [
+     279,
+     30
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -50.3
+   },
+   {
+    "t0": 88.566,
+    "t1": 88.58,
+    "peak_dbfs": -34.0,
+    "over_median_db": 25.9,
+    "line": "N07a",
+    "after": "Nora",
+    "before": "can",
+    "spare_ms": [
+     101,
+     45
+    ],
+    "dip_to_word_ms": 47.5,
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -46.0
+   },
+   {
+    "t0": 90.226,
+    "t1": 90.24,
+    "peak_dbfs": -37.8,
+    "over_median_db": 31.0,
+    "line": "N07a",
+    "after": "picture",
+    "before": "the",
+    "spare_ms": [
+     56,
+     51
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -49.8
+   },
+   {
+    "t0": 93.169,
+    "t1": 93.181,
+    "peak_dbfs": -41.5,
+    "over_median_db": 25.1,
+    "line": "N07a",
+    "after": "teeth",
+    "before": "of",
+    "spare_ms": [
+     184,
+     15
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 17.5,
+      "room_ms": 18.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -53.5
+   },
+   {
+    "t0": 95.488,
+    "t1": 95.497,
+    "peak_dbfs": -29.3,
+    "over_median_db": 39.4,
+    "line": "N07a",
+    "after": "row.",
+    "before": "She",
+    "spare_ms": [
+     312,
+     348
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -41.3
+   },
+   {
+    "t0": 95.515,
+    "t1": 95.523,
+    "peak_dbfs": -27.9,
+    "over_median_db": 41.7,
+    "line": "N07a",
+    "after": "row.",
+    "before": "She",
+    "spare_ms": [
+     339,
+     322
+    ],
+    "cut_db": 12.15,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 95.562,
+    "t1": 95.575,
+    "peak_dbfs": -28.9,
+    "over_median_db": 30.6,
+    "line": "N07a",
+    "after": "row.",
+    "before": "She",
+    "spare_ms": [
+     386,
+     270
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.9
+   },
+   {
+    "t0": 95.579,
+    "t1": 95.588,
+    "peak_dbfs": -37.3,
+    "over_median_db": 25.7,
+    "line": "N07a",
+    "after": "row.",
+    "before": "She",
+    "spare_ms": [
+     403,
+     257
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -49.3
+   },
+   {
+    "t0": 96.557,
+    "t1": 96.572,
+    "peak_dbfs": -30.6,
+    "over_median_db": 26.5,
+    "line": "N07a",
+    "after": "couldn't",
+    "before": "tell",
+    "spare_ms": [
+     161,
+     23
+    ],
+    "dip_to_word_ms": 30.0,
+    "near": {
+     "before_on": {
+      "dip_ms": 30.0,
+      "room_ms": 26.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -42.6
+   },
+   {
+    "t0": 99.16,
+    "t1": 99.167,
+    "peak_dbfs": -33.2,
+    "over_median_db": 29.9,
+    "line": "N07b",
+    "after": "her.",
+    "before": "How",
+    "spare_ms": [
+     445,
+     44
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -45.2
+   },
+   {
+    "t0": 101.467,
+    "t1": 101.48,
+    "peak_dbfs": -17.5,
+    "over_median_db": 35.6,
+    "line": "N07b",
+    "after": "that",
+    "before": "get",
+    "spare_ms": [
+     351,
+     48
+    ],
+    "cut_db": 22.53,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 104.781,
+    "t1": 104.792,
+    "peak_dbfs": -40.2,
+    "over_median_db": 29.8,
+    "line": "N08",
+    "after": "this?",
+    "before": "Sigmund",
+    "spare_ms": [
+     1266,
+     93
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -52.2
+   },
+   {
+    "t0": 104.805,
+    "t1": 104.811,
+    "peak_dbfs": -47.8,
+    "over_median_db": 21.5,
+    "line": "N08",
+    "after": "this?",
+    "before": "Sigmund",
+    "spare_ms": [
+     1290,
+     74
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -59.8
+   },
+   {
+    "t0": 107.005,
+    "t1": 107.021,
+    "peak_dbfs": -26.4,
+    "over_median_db": 36.5,
+    "line": "N08",
+    "after": "that",
+    "before": "experiences",
+    "spare_ms": [
+     118,
+     12
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 20.0,
+      "room_ms": 15.0
+     }
+    },
+    "cut_db": 13.64,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 108.805,
+    "t1": 108.817,
+    "peak_dbfs": -35.4,
+    "over_median_db": 28.5,
+    "line": "N08",
+    "after": "childhood",
+    "before": "can",
+    "spare_ms": [
+     143,
+     51
+    ],
+    "dip_to_word_ms": 50.0,
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -47.4
+   },
+   {
+    "t0": 122.157,
+    "t1": 122.172,
+    "peak_dbfs": -42.3,
+    "over_median_db": 25.5,
+    "line": "N09a",
+    "after": "Clark",
+    "before": "and",
+    "spare_ms": [
+     255,
+     6
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 12.5,
+      "room_ms": 9.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -54.3
+   },
+   {
+    "t0": 136.015,
+    "t1": 136.023,
+    "peak_dbfs": -22.8,
+    "over_median_db": 20.4,
+    "line": "N09b",
+    "after": "memories",
+    "before": "of",
+    "spare_ms": [
+     32,
+     41
+    ],
+    "cut_db": 14.43,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -37.2
+   },
+   {
+    "t0": 138.754,
+    "t1": 138.762,
+    "peak_dbfs": -29.9,
+    "over_median_db": 27.3,
+    "line": "N10a",
+    "after": "encounters.",
+    "before": "Think",
+    "spare_ms": [
+     1331,
+     14
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 15.0,
+      "room_ms": 17.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -41.9
+   },
+   {
+    "t0": 140.092,
+    "t1": 140.102,
+    "peak_dbfs": -36.2,
+    "over_median_db": 34.8,
+    "line": "N10a",
+    "after": "that.",
+    "before": "You",
+    "spare_ms": [
+     600,
+     59
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -48.2
+   },
+   {
+    "t0": 140.14,
+    "t1": 140.153,
+    "peak_dbfs": -15.0,
+    "over_median_db": 48.9,
+    "line": "N10a",
+    "after": "that.",
+    "before": "You",
+    "spare_ms": [
+     648,
+     8
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 17.5,
+      "room_ms": 11.0
+     }
+    },
+    "cut_db": 24.97,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 141.105,
+    "t1": 141.117,
+    "peak_dbfs": -32.0,
+    "over_median_db": 20.5,
+    "line": "N10a",
+    "after": "walk",
+    "before": "into",
+    "spare_ms": [
+     169,
+     249
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -44.0
+   },
+   {
+    "t0": 151.264,
+    "t1": 151.274,
+    "peak_dbfs": -47.1,
+    "over_median_db": 29.2,
+    "line": "N10b",
+    "after": "shoulders",
+    "before": "when",
+    "spare_ms": [
+     112,
+     143
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -59.1
+   },
+   {
+    "t0": 162.972,
+    "t1": 162.987,
+    "peak_dbfs": -20.0,
+    "over_median_db": 32.9,
+    "line": "N11",
+    "after": "twelve,",
+    "before": "we",
+    "spare_ms": [
+     691,
+     9
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 15.0,
+      "room_ms": 12.0
+     }
+    },
+    "cut_db": 19.98,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 165.417,
+    "t1": 165.435,
+    "peak_dbfs": -31.4,
+    "over_median_db": 42.3,
+    "line": "N11",
+    "after": "her",
+    "before": "two",
+    "spare_ms": [
+     251,
+     156
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -43.4
+   },
+   {
+    "t0": 177.087,
+    "t1": 177.1,
+    "peak_dbfs": -34.2,
+    "over_median_db": 35.5,
+    "line": "N12b",
+    "after": "recording",
+    "before": "do",
+    "spare_ms": [
+     249,
+     49
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -46.2
+   },
+   {
+    "t0": 179.811,
+    "t1": 179.823,
+    "peak_dbfs": -23.8,
+    "over_median_db": 34.0,
+    "line": "N12b",
+    "after": "now?",
+    "before": "Well,",
+    "spare_ms": [
+     643,
+     6
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 9.0
+     }
+    },
+    "cut_db": 16.18,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 180.663,
+    "t1": 180.678,
+    "peak_dbfs": -22.4,
+    "over_median_db": 50.7,
+    "line": "N12b",
+    "after": "Well,",
+    "before": "it",
+    "spare_ms": [
+     249,
+     31
+    ],
+    "cut_db": 17.6,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 183.062,
+    "t1": 183.084,
+    "peak_dbfs": -23.0,
+    "over_median_db": 38.4,
+    "line": "N12b",
+    "after": "to",
+    "before": "laugh",
+    "spare_ms": [
+     174,
+     40
+    ],
+    "cut_db": 16.97,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 187.544,
+    "t1": 187.553,
+    "peak_dbfs": -27.3,
+    "over_median_db": 21.3,
+    "line": "N13",
+    "after": "this",
+    "before": "little",
+    "spare_ms": [
+     34,
+     78
+    ],
+    "cut_db": 12.65,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 190.075,
+    "t1": 190.083,
+    "peak_dbfs": -36.1,
+    "over_median_db": 34.1,
+    "line": "N13",
+    "after": "you.",
+    "before": "In",
+    "spare_ms": [
+     600,
+     37
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -48.1
+   },
+   {
+    "t0": 201.997,
+    "t1": 202.01,
+    "peak_dbfs": -33.5,
+    "over_median_db": 28.1,
+    "line": "N14",
+    "after": "Actually,",
+    "before": "you're",
+    "spare_ms": [
+     192,
+     10
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 15.0,
+      "room_ms": 13.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -45.5
+   },
+   {
+    "t0": 206.975,
+    "t1": 206.996,
+    "peak_dbfs": -22.5,
+    "over_median_db": 33.8,
+    "line": "N15a",
+    "after": "went,",
+    "before": "\"Oh,",
+    "spare_ms": [
+     542,
+     14
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 22.5,
+      "room_ms": 17.0
+     }
+    },
+    "cut_db": 17.53,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 208.228,
+    "t1": 208.239,
+    "peak_dbfs": -32.6,
+    "over_median_db": 31.7,
+    "line": "N15a",
+    "after": "God,\"",
+    "before": "that's",
+    "spare_ms": [
+     311,
+     8
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 12.5,
+      "room_ms": 11.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -44.6
+   },
+   {
+    "t0": 228.754,
+    "t1": 228.773,
+    "peak_dbfs": -35.6,
+    "over_median_db": 35.2,
+    "line": "N16",
+    "after": "what,",
+    "before": "exactly,",
+    "spare_ms": [
+     283,
+     63
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -47.6
+   },
+   {
+    "t0": 233.402,
+    "t1": 233.416,
+    "peak_dbfs": -30.7,
+    "over_median_db": 24.5,
+    "line": "N17",
+    "after": "that",
+    "before": "this",
+    "spare_ms": [
+     248,
+     29
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 27.5,
+      "room_ms": 32.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -42.7
+   },
+   {
+    "t0": 237.158,
+    "t1": 237.17,
+    "peak_dbfs": -26.6,
+    "over_median_db": 31.8,
+    "line": "N17",
+    "after": "button",
+    "before": "can",
+    "spare_ms": [
+     39,
+     22
+    ],
+    "dip_to_word_ms": 27.5,
+    "near": {
+     "before_on": {
+      "dip_ms": 27.5,
+      "room_ms": 25.0
+     }
+    },
+    "cut_db": 13.43,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 238.365,
+    "t1": 238.379,
+    "peak_dbfs": -40.8,
+    "over_median_db": 26.3,
+    "line": "N17",
+    "after": "it.",
+    "before": "Do",
+    "spare_ms": [
+     526,
+     48
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -52.8
+   },
+   {
+    "t0": 241.411,
+    "t1": 241.424,
+    "peak_dbfs": -30.3,
+    "over_median_db": 32.4,
+    "line": "N18",
+    "after": "do.",
+    "before": "No",
+    "spare_ms": [
+     586,
+     11
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 17.5,
+      "room_ms": 14.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -42.3
+   },
+   {
+    "t0": 242.499,
+    "t1": 242.516,
+    "peak_dbfs": -29.0,
+    "over_median_db": 22.4,
+    "line": "N18",
+    "after": "shock.",
+    "before": "Did",
+    "spare_ms": [
+     450,
+     134
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -41.0
+   },
+   {
+    "t0": 244.582,
+    "t1": 244.595,
+    "peak_dbfs": -28.7,
+    "over_median_db": 31.5,
+    "line": "N18",
+    "after": "you?",
+    "before": "Or",
+    "spare_ms": [
+     618,
+     7
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 12.5,
+      "room_ms": 10.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.7
+   },
+   {
+    "t0": 248.934,
+    "t1": 248.947,
+    "peak_dbfs": -42.3,
+    "over_median_db": 29.2,
+    "line": "N19",
+    "after": "Lovibond,",
+    "before": "Christopher",
+    "spare_ms": [
+     268,
+     24
+    ],
+    "dip_to_word_ms": 30.0,
+    "near": {
+     "before_on": {
+      "dip_ms": 30.0,
+      "room_ms": 27.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -54.3
+   },
+   {
+    "t0": 249.839,
+    "t1": 249.846,
+    "peak_dbfs": -42.2,
+    "over_median_db": 31.5,
+    "line": "N19",
+    "after": "Mitchell,",
+    "before": "Erin",
+    "spare_ms": [
+     32,
+     511
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -54.2
+   },
+   {
+    "t0": 250.291,
+    "t1": 250.298,
+    "peak_dbfs": -36.3,
+    "over_median_db": 33.6,
+    "line": "N19",
+    "after": "Mitchell,",
+    "before": "Erin",
+    "spare_ms": [
+     484,
+     59
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -48.3
+   },
+   {
+    "t0": 251.299,
+    "t1": 251.309,
+    "peak_dbfs": -41.8,
+    "over_median_db": 32.5,
+    "line": "N19",
+    "after": "Minard,",
+    "before": "Alison",
+    "spare_ms": [
+     277,
+     38
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -53.8
+   },
+   {
+    "t0": 252.344,
+    "t1": 252.353,
+    "peak_dbfs": -45.8,
+    "over_median_db": 37.5,
+    "line": "N19",
+    "after": "Brady",
+    "before": "and",
+    "spare_ms": [
+     97,
+     129
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -57.8
+   },
+   {
+    "t0": 253.812,
+    "t1": 253.823,
+    "peak_dbfs": -43.3,
+    "over_median_db": 20.8,
+    "line": "N19",
+    "after": "Menzies",
+    "before": "tested",
+    "spare_ms": [
+     290,
+     58
+    ],
+    "dip_to_word_ms": 60.0,
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -55.3
+   },
+   {
+    "t0": 256.093,
+    "t1": 256.107,
+    "peak_dbfs": -38.7,
+    "over_median_db": 36.1,
+    "line": "N19",
+    "after": "nine.",
+    "before": "First,",
+    "spare_ms": [
+     312,
+     275
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -50.7
+   },
+   {
+    "t0": 256.359,
+    "t1": 256.369,
+    "peak_dbfs": -36.0,
+    "over_median_db": 29.3,
+    "line": "N19",
+    "after": "nine.",
+    "before": "First,",
+    "spare_ms": [
+     578,
+     13
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 16.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -48.0
+   },
+   {
+    "t0": 262.048,
+    "t1": 262.062,
+    "peak_dbfs": -39.3,
+    "over_median_db": 26.2,
+    "line": "N20",
+    "after": "Then",
+    "before": "the",
+    "spare_ms": [
+     170,
+     44
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -51.3
+   },
+   {
+    "t0": 267.602,
+    "t1": 267.613,
+    "peak_dbfs": -37.6,
+    "over_median_db": 22.9,
+    "line": "N20",
+    "after": "square.",
+    "before": "One",
+    "spare_ms": [
+     583,
+     78
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -49.6
+   },
+   {
+    "t0": 278.012,
+    "t1": 278.02,
+    "peak_dbfs": -38.6,
+    "over_median_db": 21.1,
+    "line": "N21",
+    "after": "shock?",
+    "before": "The",
+    "spare_ms": [
+     96,
+     506
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -50.6
+   },
+   {
+    "t0": 281.063,
+    "t1": 281.077,
+    "peak_dbfs": -23.9,
+    "over_median_db": 38.8,
+    "line": "N21",
+    "after": "it.",
+    "before": "The",
+    "spare_ms": [
+     378,
+     168
+    ],
+    "cut_db": 16.13,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 292.296,
+    "t1": 292.311,
+    "peak_dbfs": -34.1,
+    "over_median_db": 27.5,
+    "line": "N22",
+    "after": "record.",
+    "before": "In",
+    "spare_ms": [
+     599,
+     13
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 15.0,
+      "room_ms": 16.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -46.1
+   },
+   {
+    "t0": 293.542,
+    "t1": 293.55,
+    "peak_dbfs": -44.3,
+    "over_median_db": 20.8,
+    "line": "N22",
+    "after": "years,",
+    "before": "nobody",
+    "spare_ms": [
+     35,
+     431
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -56.3
+   },
+   {
+    "t0": 307.742,
+    "t1": 307.752,
+    "peak_dbfs": -28.5,
+    "over_median_db": 32.9,
+    "line": "N23b",
+    "after": "here",
+    "before": "for",
+    "spare_ms": [
+     278,
+     22
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 22.5,
+      "room_ms": 25.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.5
+   },
+   {
+    "t0": 326.099,
+    "t1": 326.113,
+    "peak_dbfs": -45.1,
+    "over_median_db": 28.6,
+    "line": "N24b",
+    "after": "singing,",
+    "before": "Nora",
+    "spare_ms": [
+     262,
+     58
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -57.1
+   },
+   {
+    "t0": 330.62,
+    "t1": 330.637,
+    "peak_dbfs": -34.7,
+    "over_median_db": 29.9,
+    "line": "N25",
+    "after": "Then",
+    "before": "one",
+    "spare_ms": [
+     276,
+     33
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -46.7
+   },
+   {
+    "t0": 331.688,
+    "t1": 331.707,
+    "peak_dbfs": -32.2,
+    "over_median_db": 28.3,
+    "line": "N25",
+    "after": "year,",
+    "before": "just",
+    "spare_ms": [
+     274,
+     108
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -44.2
+   },
+   {
+    "t0": 337.978,
+    "t1": 337.989,
+    "peak_dbfs": -43.2,
+    "over_median_db": 31.0,
+    "line": "N25",
+    "after": "asked.",
+    "before": "And",
+    "spare_ms": [
+     254,
+     275
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -55.2
+   },
+   {
+    "t0": 339.724,
+    "t1": 339.739,
+    "peak_dbfs": -32.2,
+    "over_median_db": 34.1,
+    "line": "N25",
+    "after": "second,",
+    "before": "that's",
+    "spare_ms": [
+     245,
+     16
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 25.0,
+      "room_ms": 19.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -44.2
+   },
+   {
+    "t0": 345.475,
+    "t1": 345.487,
+    "peak_dbfs": -40.6,
+    "over_median_db": 29.2,
+    "line": "N26",
+    "after": "out,",
+    "before": "avoidance",
+    "spare_ms": [
+     580,
+     58
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -52.6
+   },
+   {
+    "t0": 345.529,
+    "t1": 345.538,
+    "peak_dbfs": -38.3,
+    "over_median_db": 33.0,
+    "line": "N26",
+    "after": "out,",
+    "before": "avoidance",
+    "spare_ms": [
+     634,
+     7
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 12.5,
+      "room_ms": 10.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -50.3
+   },
+   {
+    "t0": 346.456,
+    "t1": 346.472,
+    "peak_dbfs": -32.1,
+    "over_median_db": 32.3,
+    "line": "N26",
+    "after": "avoidance",
+    "before": "can",
+    "spare_ms": [
+     196,
+     46
+    ],
+    "dip_to_word_ms": 52.5,
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -44.1
+   },
+   {
+    "t0": 349.127,
+    "t1": 349.137,
+    "peak_dbfs": -37.7,
+    "over_median_db": 25.6,
+    "line": "N26",
+    "after": "machine",
+    "before": "has",
+    "spare_ms": [
+     117,
+     9
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 12.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -49.7
+   },
+   {
+    "t0": 354.791,
+    "t1": 354.813,
+    "peak_dbfs": -26.3,
+    "over_median_db": 28.9,
+    "line": "N27",
+    "after": "Does",
+    "before": "Nora",
+    "spare_ms": [
+     9,
+     269
+    ],
+    "near": {
+     "after_off": {
+      "dip_ms": 17.5,
+      "room_ms": 12.0
+     }
+    },
+    "cut_db": 13.72,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 354.843,
+    "t1": 354.862,
+    "peak_dbfs": -17.9,
+    "over_median_db": 40.1,
+    "line": "N27",
+    "after": "Does",
+    "before": "Nora",
+    "spare_ms": [
+     61,
+     220
+    ],
+    "cut_db": 22.07,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 357.641,
+    "t1": 357.657,
+    "peak_dbfs": -30.8,
+    "over_median_db": 34.6,
+    "line": "N27",
+    "after": "sing?",
+    "before": "Let's",
+    "spare_ms": [
+     369,
+     251
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -42.8
+   },
+   {
+    "t0": 358.606,
+    "t1": 358.623,
+    "peak_dbfs": -21.0,
+    "over_median_db": 43.7,
+    "line": "N27",
+    "after": "a",
+    "before": "karaoke",
+    "spare_ms": [
+     53,
+     44
+    ],
+    "dip_to_word_ms": 55.0,
+    "cut_db": 19.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 363.924,
+    "t1": 363.938,
+    "peak_dbfs": -43.5,
+    "over_median_db": 23.8,
+    "line": "N28a",
+    "after": "fourteen,",
+    "before": "Alison",
+    "spare_ms": [
+     250,
+     76
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -55.5
+   },
+   {
+    "t0": 365.558,
+    "t1": 365.574,
+    "peak_dbfs": -23.1,
+    "over_median_db": 43.9,
+    "line": "N28a",
+    "after": "Brooks",
+    "before": "asked",
+    "spare_ms": [
+     89,
+     46
+    ],
+    "cut_db": 16.91,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 369.881,
+    "t1": 369.898,
+    "peak_dbfs": -42.7,
+    "over_median_db": 20.8,
+    "line": "N28b",
+    "after": "said,",
+    "before": "\"I",
+    "spare_ms": [
+     537,
+     42
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -54.7
+   },
+   {
+    "t0": 382.857,
+    "t1": 382.873,
+    "peak_dbfs": -30.8,
+    "over_median_db": 33.3,
+    "line": "N28c",
+    "after": "they",
+    "before": "feel",
+    "spare_ms": [
+     253,
+     52
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -42.8
+   },
+   {
+    "t0": 393.869,
+    "t1": 393.879,
+    "peak_dbfs": -27.6,
+    "over_median_db": 29.6,
+    "line": "N29",
+    "after": "well.",
+    "before": "A",
+    "spare_ms": [
+     58,
+     597
+    ],
+    "cut_db": 12.43,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 394.459,
+    "t1": 394.472,
+    "peak_dbfs": -29.6,
+    "over_median_db": 27.3,
+    "line": "N29",
+    "after": "well.",
+    "before": "A",
+    "spare_ms": [
+     648,
+     4
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 7.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -41.6
+   },
+   {
+    "t0": 395.342,
+    "t1": 395.359,
+    "peak_dbfs": -25.7,
+    "over_median_db": 40.8,
+    "line": "N29",
+    "after": "slightly",
+    "before": "awkward",
+    "spare_ms": [
+     111,
+     182
+    ],
+    "cut_db": 14.32,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 395.405,
+    "t1": 395.418,
+    "peak_dbfs": -44.9,
+    "over_median_db": 24.2,
+    "line": "N29",
+    "after": "slightly",
+    "before": "awkward",
+    "spare_ms": [
+     174,
+     123
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -56.9
+   },
+   {
+    "t0": 395.496,
+    "t1": 395.517,
+    "peak_dbfs": -38.4,
+    "over_median_db": 27.8,
+    "line": "N29",
+    "after": "slightly",
+    "before": "awkward",
+    "spare_ms": [
+     265,
+     24
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 30.0,
+      "room_ms": 27.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -50.4
+   },
+   {
+    "t0": 398.741,
+    "t1": 398.75,
+    "peak_dbfs": -49.2,
+    "over_median_db": 26.3,
+    "line": "N29",
+    "after": "relief.",
+    "before": "Think",
+    "spare_ms": [
+     255,
+     1088
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -61.2
+   },
+   {
+    "t0": 401.634,
+    "t1": 401.645,
+    "peak_dbfs": -41.1,
+    "over_median_db": 27.0,
+    "line": "N30",
+    "after": "written",
+    "before": "ten",
+    "spare_ms": [
+     127,
+     115
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -53.1
+   },
+   {
+    "t0": 401.731,
+    "t1": 401.741,
+    "peak_dbfs": -30.0,
+    "over_median_db": 35.7,
+    "line": "N30",
+    "after": "written",
+    "before": "ten",
+    "spare_ms": [
+     224,
+     19
+    ],
+    "dip_to_word_ms": 25.0,
+    "near": {
+     "before_on": {
+      "dip_ms": 25.0,
+      "room_ms": 22.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -42.0
+   },
+   {
+    "t0": 409.402,
+    "t1": 409.424,
+    "peak_dbfs": -31.4,
+    "over_median_db": 33.8,
+    "line": "N31",
+    "after": "you",
+    "before": "never",
+    "spare_ms": [
+     154,
+     74
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -43.4
+   },
+   {
+    "t0": 421.23,
+    "t1": 421.247,
+    "peak_dbfs": -27.6,
+    "over_median_db": 39.7,
+    "line": "N32a",
+    "after": "put",
+    "before": "one",
+    "spare_ms": [
+     107,
+     22
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 30.0,
+      "room_ms": 25.0
+     }
+    },
+    "cut_db": 12.35,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 425.374,
+    "t1": 425.384,
+    "peak_dbfs": -24.7,
+    "over_median_db": 22.1,
+    "line": "N32a",
+    "after": "knock",
+    "before": "twice.",
+    "spare_ms": [
+     76,
+     305
+    ],
+    "cut_db": 15.34,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 436.763,
+    "t1": 436.778,
+    "peak_dbfs": -19.3,
+    "over_median_db": 43.0,
+    "line": "N33",
+    "after": "end.",
+    "before": "Ellie's",
+    "spare_ms": [
+     479,
+     51
+    ],
+    "cut_db": 20.67,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 436.807,
+    "t1": 436.816,
+    "peak_dbfs": -34.8,
+    "over_median_db": 31.6,
+    "line": "N33",
+    "after": "end.",
+    "before": "Ellie's",
+    "spare_ms": [
+     523,
+     13
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 17.5,
+      "room_ms": 16.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -46.8
+   },
+   {
+    "t0": 437.756,
+    "t1": 437.775,
+    "peak_dbfs": -19.8,
+    "over_median_db": 48.4,
+    "line": "N33",
+    "after": "been",
+    "before": "trying",
+    "spare_ms": [
+     176,
+     54
+    ],
+    "dip_to_word_ms": 67.5,
+    "cut_db": 20.16,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 440.438,
+    "t1": 440.453,
+    "peak_dbfs": -32.8,
+    "over_median_db": 32.4,
+    "line": "N33",
+    "after": "herself.",
+    "before": "She",
+    "spare_ms": [
+     548,
+     16
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 17.5,
+      "room_ms": 19.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -44.8
+   },
+   {
+    "t0": 441.065,
+    "t1": 441.084,
+    "peak_dbfs": -22.4,
+    "over_median_db": 41.4,
+    "line": "N33",
+    "after": "She",
+    "before": "gets",
+    "spare_ms": [
+     200,
+     23
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 35.0,
+      "room_ms": 26.0
+     }
+    },
+    "cut_db": 17.61,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 442.663,
+    "t1": 442.676,
+    "peak_dbfs": -38.1,
+    "over_median_db": 34.4,
+    "line": "N33",
+    "after": "as",
+    "before": "\"carry",
+    "spare_ms": [
+     543,
+     179
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -50.1
+   },
+   {
+    "t0": 442.706,
+    "t1": 442.713,
+    "peak_dbfs": -47.8,
+    "over_median_db": 24.2,
+    "line": "N33",
+    "after": "as",
+    "before": "\"carry",
+    "spare_ms": [
+     586,
+     142
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -59.8
+   },
+   {
+    "t0": 444.111,
+    "t1": 444.127,
+    "peak_dbfs": -28.7,
+    "over_median_db": 21.7,
+    "line": "N33",
+    "after": "me.\"",
+    "before": "That's",
+    "spare_ms": [
+     546,
+     17
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 20.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.7
+   },
+   {
+    "t0": 444.119,
+    "t1": 444.128,
+    "peak_dbfs": -27.5,
+    "over_median_db": 22.8,
+    "line": "N33",
+    "after": "me.\"",
+    "before": "That's",
+    "spare_ms": [
+     554,
+     16
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 19.0
+     }
+    },
+    "cut_db": 12.47,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 444.798,
+    "t1": 444.815,
+    "peak_dbfs": -35.8,
+    "over_median_db": 36.4,
+    "line": "N33",
+    "after": "That's",
+    "before": "all",
+    "spare_ms": [
+     249,
+     115
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -47.8
+   },
+   {
+    "t0": 444.855,
+    "t1": 444.868,
+    "peak_dbfs": -35.1,
+    "over_median_db": 30.7,
+    "line": "N33",
+    "after": "That's",
+    "before": "all",
+    "spare_ms": [
+     306,
+     62
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -47.1
+   },
+   {
+    "t0": 444.877,
+    "t1": 444.885,
+    "peak_dbfs": -39.0,
+    "over_median_db": 24.0,
+    "line": "N33",
+    "after": "That's",
+    "before": "all",
+    "spare_ms": [
+     328,
+     45
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -51.0
+   },
+   {
+    "t0": 444.901,
+    "t1": 444.912,
+    "peak_dbfs": -38.0,
+    "over_median_db": 25.0,
+    "line": "N33",
+    "after": "That's",
+    "before": "all",
+    "spare_ms": [
+     352,
+     18
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 15.0,
+      "room_ms": 21.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -50.0
+   },
+   {
+    "t0": 449.356,
+    "t1": 449.368,
+    "peak_dbfs": -43.7,
+    "over_median_db": 21.3,
+    "line": "N34",
+    "after": "is.",
+    "before": "All",
+    "spare_ms": [
+     579,
+     84
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -55.7
+   },
+   {
+    "t0": 449.41,
+    "t1": 449.421,
+    "peak_dbfs": -45.1,
+    "over_median_db": 22.1,
+    "line": "N34",
+    "after": "is.",
+    "before": "All",
+    "spare_ms": [
+     633,
+     31
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -57.1
+   },
+   {
+    "t0": 454.339,
+    "t1": 454.359,
+    "peak_dbfs": -41.4,
+    "over_median_db": 25.7,
+    "line": "N34",
+    "after": "line,",
+    "before": "her",
+    "spare_ms": [
+     577,
+     249
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -53.4
+   },
+   {
+    "t0": 461.136,
+    "t1": 461.154,
+    "peak_dbfs": -29.5,
+    "over_median_db": 31.3,
+    "line": "N35",
+    "after": "whether",
+    "before": "she's",
+    "spare_ms": [
+     25,
+     77
+    ],
+    "near": {
+     "after_off": {
+      "dip_ms": 32.5,
+      "room_ms": 28.0
+     }
+    },
+    "cut_db": 12.0,
+    "fade_ms": 2.0,
+    "peak_after_dbfs": -41.5
+   },
+   {
+    "t0": 463.709,
+    "t1": 463.722,
+    "peak_dbfs": -20.7,
+    "over_median_db": 31.8,
+    "line": "N35",
+    "after": "people.",
+    "before": "Tonight",
+    "spare_ms": [
+     59,
+     591
+    ],
+    "cut_db": 19.26,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 464.245,
+    "t1": 464.261,
+    "peak_dbfs": -31.9,
+    "over_median_db": 30.7,
+    "line": "N35",
+    "after": "people.",
+    "before": "Tonight",
+    "spare_ms": [
+     595,
+     52
+    ],
+    "dip_to_word_ms": 57.5,
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -43.9
+   },
+   {
+    "t0": 467.074,
+    "t1": 467.088,
+    "peak_dbfs": -38.7,
+    "over_median_db": 24.8,
+    "line": "N35",
+    "after": "question.",
+    "before": "\"Can",
+    "spare_ms": [
+     38,
+     592
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -50.7
+   },
+   {
+    "t0": 467.307,
+    "t1": 467.32,
+    "peak_dbfs": -41.7,
+    "over_median_db": 28.9,
+    "line": "N35",
+    "after": "question.",
+    "before": "\"Can",
+    "spare_ms": [
+     271,
+     360
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -53.7
+   },
+   {
+    "t0": 467.573,
+    "t1": 467.585,
+    "peak_dbfs": -37.3,
+    "over_median_db": 24.6,
+    "line": "N35",
+    "after": "question.",
+    "before": "\"Can",
+    "spare_ms": [
+     537,
+     95
+    ],
+    "dip_to_word_ms": 25.0,
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -49.3
+   },
+   {
+    "t0": 467.598,
+    "t1": 467.606,
+    "peak_dbfs": -36.6,
+    "over_median_db": 30.7,
+    "line": "N35",
+    "after": "question.",
+    "before": "\"Can",
+    "spare_ms": [
+     562,
+     74
+    ],
+    "dip_to_word_ms": 22.5,
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -48.6
+   },
+   {
+    "t0": 467.626,
+    "t1": 467.636,
+    "peak_dbfs": -26.1,
+    "over_median_db": 38.7,
+    "line": "N35",
+    "after": "question.",
+    "before": "\"Can",
+    "spare_ms": [
+     590,
+     44
+    ],
+    "dip_to_word_ms": 52.5,
+    "cut_db": 13.94,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 468.893,
+    "t1": 468.908,
+    "peak_dbfs": -27.5,
+    "over_median_db": 28.4,
+    "line": "N35",
+    "after": "sing",
+    "before": "one",
+    "spare_ms": [
+     248,
+     102
+    ],
+    "cut_db": 12.46,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -40.0
+   },
+   {
+    "t0": 481.631,
+    "t1": 481.638,
+    "peak_dbfs": -17.1,
+    "over_median_db": 26.1,
+    "line": "N36",
+    "after": "back.",
+    "before": "She",
+    "spare_ms": [
+     323,
+     349
+    ],
+    "cut_db": 20.08,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -37.2
+   },
+   {
+    "t0": 485.359,
+    "t1": 485.367,
+    "peak_dbfs": -45.4,
+    "over_median_db": 33.7,
+    "line": "N36",
+    "after": "note.",
+    "before": null,
+    "spare_ms": [
+     275,
+     1140
+    ],
+    "cut_db": 12.0,
+    "fade_ms": 5.0,
+    "peak_after_dbfs": -57.4
+   }
+  ],
+  "refused": [
+   {
+    "t0": 8.014,
+    "t1": 8.028,
+    "peak_dbfs": -23.5,
+    "over_median_db": 22.9,
+    "line": "N01a",
+    "after": "public.",
+    "before": "When",
+    "spare_ms": [
+     516,
+     4
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 7.0
+     }
+    },
+    "why": "4 ms before the on of 'When' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 22.323,
+    "t1": 22.331,
+    "peak_dbfs": -46.4,
+    "over_median_db": 21.5,
+    "line": "N02a",
+    "after": "an",
+    "before": "empty",
+    "spare_ms": [
+     -7,
+     88
+    ],
+    "near": {
+     "after_off": {
+      "dip_ms": 0.0,
+      "room_ms": -4.0
+     }
+    },
+    "why": "-7 ms after the off of 'an' (under 30 ms to spare, and only -4.0 ms of room for 2 ms ramps)"
+   },
+   {
+    "t0": 31.008,
+    "t1": 31.018,
+    "peak_dbfs": -11.9,
+    "over_median_db": 26.8,
+    "line": "N02b",
+    "after": "laugh",
+    "before": "again.",
+    "spare_ms": [
+     48,
+     6
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 9.0
+     }
+    },
+    "why": "6 ms before the on of 'again.' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 50.435,
+    "t1": 50.453,
+    "peak_dbfs": -24.8,
+    "over_median_db": 28.6,
+    "line": "N04",
+    "after": "days.",
+    "before": "So",
+    "spare_ms": [
+     512,
+     6
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 5.0,
+      "room_ms": 9.0
+     }
+    },
+    "why": "6 ms before the on of 'So' (under 30 ms to spare, and no dip of 10 ms between, only 5.0 ms)"
+   },
+   {
+    "t0": 62.032,
+    "t1": 62.046,
+    "peak_dbfs": -44.8,
+    "over_median_db": 21.4,
+    "line": "N05",
+    "after": "sister,",
+    "before": "Ellie,",
+    "spare_ms": [
+     230,
+     17
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 20.0
+     }
+    },
+    "why": "17 ms before the on of 'Ellie,' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 76.432,
+    "t1": 76.443,
+    "peak_dbfs": -27.8,
+    "over_median_db": 27.5,
+    "line": "N06",
+    "after": "past.",
+    "before": "There's",
+    "spare_ms": [
+     574,
+     0
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 5.0,
+      "room_ms": 3.0
+     }
+    },
+    "why": "0 ms before the on of 'There's' (under 30 ms to spare, and no dip of 10 ms between, only 5.0 ms)"
+   },
+   {
+    "t0": 81.818,
+    "t1": 81.825,
+    "peak_dbfs": -45.6,
+    "over_median_db": 26.6,
+    "line": "N06",
+    "after": "exact",
+    "before": "spot",
+    "spare_ms": [
+     10,
+     8
+    ],
+    "why": "may be the release of 'exact' (10 ms after its off)"
+   },
+   {
+    "t0": 92.296,
+    "t1": 92.305,
+    "peak_dbfs": -40.1,
+    "over_median_db": 33.1,
+    "line": "N07a",
+    "after": "front",
+    "before": "teeth",
+    "spare_ms": [
+     1,
+     58
+    ],
+    "dip_to_word_ms": 60.0,
+    "why": "may be the release of 'front' (1 ms after its off)"
+   },
+   {
+    "t0": 99.185,
+    "t1": 99.2,
+    "peak_dbfs": -24.8,
+    "over_median_db": 21.2,
+    "line": "N07b",
+    "after": "her.",
+    "before": "How",
+    "spare_ms": [
+     470,
+     11
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 14.0
+     }
+    },
+    "why": "11 ms before the on of 'How' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 104.869,
+    "t1": 104.88,
+    "peak_dbfs": -30.0,
+    "over_median_db": 23.2,
+    "line": "N08",
+    "after": "this?",
+    "before": "Sigmund",
+    "spare_ms": [
+     1354,
+     5
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 8.0
+     }
+    },
+    "why": "5 ms before the on of 'Sigmund' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 130.164,
+    "t1": 130.172,
+    "peak_dbfs": -44.5,
+    "over_median_db": 28.9,
+    "line": "N09b",
+    "after": "image",
+    "before": "that",
+    "spare_ms": [
+     95,
+     12
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 15.0
+     }
+    },
+    "why": "12 ms before the on of 'that' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 133.693,
+    "t1": 133.707,
+    "peak_dbfs": -23.2,
+    "over_median_db": 21.6,
+    "line": "N09b",
+    "after": "Most",
+    "before": "of",
+    "spare_ms": [
+     15,
+     -3
+    ],
+    "why": "may be the release of 'Most' (15 ms after its off)"
+   },
+   {
+    "t0": 159.25,
+    "t1": 159.258,
+    "peak_dbfs": -21.0,
+    "over_median_db": 22.2,
+    "line": "N11",
+    "after": "ask",
+    "before": "what",
+    "spare_ms": [
+     8,
+     488
+    ],
+    "why": "may be the release of 'ask' (8 ms after its off)"
+   },
+   {
+    "t0": 159.269,
+    "t1": 159.278,
+    "peak_dbfs": -17.5,
+    "over_median_db": 22.3,
+    "line": "N11",
+    "after": "ask",
+    "before": "what",
+    "spare_ms": [
+     27,
+     468
+    ],
+    "why": "may be the release of 'ask' (27 ms after its off)"
+   },
+   {
+    "t0": 190.687,
+    "t1": 190.699,
+    "peak_dbfs": -30.4,
+    "over_median_db": 29.6,
+    "line": "N13",
+    "after": "moment,",
+    "before": "I'd",
+    "spare_ms": [
+     32,
+     646
+    ],
+    "why": "may be the release of 'moment,' (32 ms after its off)"
+   },
+   {
+    "t0": 191.328,
+    "t1": 191.339,
+    "peak_dbfs": -17.1,
+    "over_median_db": 26.9,
+    "line": "N13",
+    "after": "moment,",
+    "before": "I'd",
+    "spare_ms": [
+     673,
+     6
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 7.5,
+      "room_ms": 9.0
+     }
+    },
+    "why": "6 ms before the on of 'I'd' (under 30 ms to spare, and no dip of 10 ms between, only 7.5 ms)"
+   },
+   {
+    "t0": 194.341,
+    "t1": 194.35,
+    "peak_dbfs": -34.6,
+    "over_median_db": 34.2,
+    "line": "N13",
+    "after": "note.",
+    "before": "Out",
+    "spare_ms": [
+     586,
+     5
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 8.0
+     }
+    },
+    "why": "5 ms before the on of 'Out' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 204.67,
+    "t1": 204.681,
+    "peak_dbfs": -26.0,
+    "over_median_db": 26.1,
+    "line": "N15a",
+    "after": "If",
+    "before": "a",
+    "spare_ms": [
+     8,
+     339
+    ],
+    "near": {
+     "after_off": {
+      "dip_ms": 0.0,
+      "room_ms": 11.0
+     }
+    },
+    "why": "8 ms after the off of 'If' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 204.993,
+    "t1": 205.008,
+    "peak_dbfs": -39.0,
+    "over_median_db": 23.9,
+    "line": "N15a",
+    "after": "If",
+    "before": "a",
+    "spare_ms": [
+     331,
+     12
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 15.0
+     }
+    },
+    "why": "12 ms before the on of 'a' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 265.515,
+    "t1": 265.524,
+    "peak_dbfs": -34.4,
+    "over_median_db": 23.1,
+    "line": "N20",
+    "after": "shocks",
+    "before": "after",
+    "spare_ms": [
+     142,
+     4
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 7.0
+     }
+    },
+    "why": "4 ms before the on of 'after' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 299.159,
+    "t1": 299.167,
+    "peak_dbfs": -43.0,
+    "over_median_db": 20.2,
+    "line": "N23a",
+    "after": "prediction",
+    "before": "can",
+    "spare_ms": [
+     5,
+     32
+    ],
+    "dip_to_word_ms": 17.5,
+    "why": "may be the burst of 'can' (32 ms before its on, a dip of 17.5 ms between)"
+   },
+   {
+    "t0": 317.118,
+    "t1": 317.129,
+    "peak_dbfs": -18.9,
+    "over_median_db": 25.7,
+    "line": "N24a",
+    "after": "choir",
+    "before": "asked",
+    "spare_ms": [
+     17,
+     3
+    ],
+    "near": {
+     "after_off": {
+      "dip_ms": 5.0,
+      "room_ms": 20.0
+     },
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 6.0
+     }
+    },
+    "why": "17 ms after the off of 'choir' (under 30 ms to spare, and no dip of 10 ms between, only 5.0 ms)"
+   },
+   {
+    "t0": 336.289,
+    "t1": 336.301,
+    "peak_dbfs": -31.4,
+    "over_median_db": 29.9,
+    "line": "N25",
+    "after": "camera.",
+    "before": "She",
+    "spare_ms": [
+     565,
+     23
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 7.5,
+      "room_ms": 26.0
+     }
+    },
+    "why": "23 ms before the on of 'She' (under 30 ms to spare, and no dip of 10 ms between, only 7.5 ms)"
+   },
+   {
+    "t0": 336.313,
+    "t1": 336.323,
+    "peak_dbfs": -30.1,
+    "over_median_db": 22.7,
+    "line": "N25",
+    "after": "camera.",
+    "before": "She",
+    "spare_ms": [
+     589,
+     1
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 4.0
+     }
+    },
+    "why": "1 ms before the on of 'She' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 343.314,
+    "t1": 343.324,
+    "peak_dbfs": -10.7,
+    "over_median_db": 26.7,
+    "line": "N26",
+    "after": "Hofmann",
+    "before": "and",
+    "spare_ms": [
+     39,
+     12
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 15.0
+     }
+    },
+    "why": "12 ms before the on of 'and' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 352.247,
+    "t1": 352.261,
+    "peak_dbfs": -18.1,
+    "over_median_db": 26.7,
+    "line": "N26",
+    "after": "works",
+    "before": "in",
+    "spare_ms": [
+     6,
+     5
+    ],
+    "near": {
+     "after_off": {
+      "dip_ms": 7.5,
+      "room_ms": 9.0
+     },
+     "before_on": {
+      "dip_ms": 10.0,
+      "room_ms": 8.0
+     }
+    },
+    "why": "6 ms after the off of 'works' (under 30 ms to spare, and no dip of 10 ms between, only 7.5 ms)"
+   },
+   {
+    "t0": 363.985,
+    "t1": 364.002,
+    "peak_dbfs": -23.5,
+    "over_median_db": 30.1,
+    "line": "N28a",
+    "after": "fourteen,",
+    "before": "Alison",
+    "spare_ms": [
+     311,
+     12
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 15.0
+     }
+    },
+    "why": "12 ms before the on of 'Alison' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 363.996,
+    "t1": 364.009,
+    "peak_dbfs": -10.2,
+    "over_median_db": 30.5,
+    "line": "N28a",
+    "after": "fourteen,",
+    "before": "Alison",
+    "spare_ms": [
+     322,
+     5
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 8.0
+     }
+    },
+    "why": "5 ms before the on of 'Alison' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 373.715,
+    "t1": 373.729,
+    "peak_dbfs": -37.1,
+    "over_median_db": 22.1,
+    "line": "N28b",
+    "after": "anxious.\"",
+    "before": "Others",
+    "spare_ms": [
+     616,
+     11
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 14.0
+     }
+    },
+    "why": "11 ms before the on of 'Others' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 385.702,
+    "t1": 385.713,
+    "peak_dbfs": -23.0,
+    "over_median_db": 24.1,
+    "line": "N29",
+    "after": "anxious?",
+    "before": "There",
+    "spare_ms": [
+     1337,
+     13
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 5.0,
+      "room_ms": 16.0
+     }
+    },
+    "why": "13 ms before the on of 'There' (under 30 ms to spare, and no dip of 10 ms between, only 5.0 ms)"
+   },
+   {
+    "t0": 404.682,
+    "t1": 404.694,
+    "peak_dbfs": -24.9,
+    "over_median_db": 35.3,
+    "line": "N30",
+    "after": "What",
+    "before": "gets",
+    "spare_ms": [
+     -6,
+     29
+    ],
+    "why": "may be the release of 'What' (-6 ms after its off)"
+   },
+   {
+    "t0": 411.721,
+    "t1": 411.732,
+    "peak_dbfs": -25.6,
+    "over_median_db": 23.7,
+    "line": "N31",
+    "after": "out",
+    "before": "if",
+    "spare_ms": [
+     348,
+     16
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 0.0,
+      "room_ms": 19.0
+     }
+    },
+    "why": "16 ms before the on of 'if' (under 30 ms to spare, and no dip of 10 ms between, only 0.0 ms)"
+   },
+   {
+    "t0": 412.386,
+    "t1": 412.403,
+    "peak_dbfs": -31.4,
+    "over_median_db": 32.7,
+    "line": "N31",
+    "after": "keep",
+    "before": "closing",
+    "spare_ms": [
+     28,
+     30
+    ],
+    "dip_to_word_ms": 37.5,
+    "why": "may be the release of 'keep' (28 ms after its off)"
+   },
+   {
+    "t0": 417.251,
+    "t1": 417.264,
+    "peak_dbfs": -8.7,
+    "over_median_db": 25.7,
+    "line": "N32a",
+    "after": "slept",
+    "before": "on",
+    "spare_ms": [
+     32,
+     5
+    ],
+    "why": "may be the release of 'slept' (32 ms after its off)"
+   },
+   {
+    "t0": 421.975,
+    "t1": 421.985,
+    "peak_dbfs": -27.3,
+    "over_median_db": 22.6,
+    "line": "N32a",
+    "after": "foot",
+    "before": "against",
+    "spare_ms": [
+     11,
+     224
+    ],
+    "why": "may be the release of 'foot' (11 ms after its off)"
+   },
+   {
+    "t0": 433.87,
+    "t1": 433.882,
+    "peak_dbfs": -31.3,
+    "over_median_db": 23.5,
+    "line": "N33",
+    "after": "Nora",
+    "before": "lets",
+    "spare_ms": [
+     170,
+     22
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 25.0
+     }
+    },
+    "why": "22 ms before the on of 'lets' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   },
+   {
+    "t0": 452.711,
+    "t1": 452.726,
+    "peak_dbfs": -39.4,
+    "over_median_db": 21.9,
+    "line": "N34",
+    "after": "got",
+    "before": "to",
+    "spare_ms": [
+     28,
+     71
+    ],
+    "dip_to_word_ms": 55.0,
+    "why": "may be the release of 'got' (28 ms after its off)"
+   },
+   {
+    "t0": 452.72,
+    "t1": 452.737,
+    "peak_dbfs": -34.1,
+    "over_median_db": 25.1,
+    "line": "N34",
+    "after": "got",
+    "before": "to",
+    "spare_ms": [
+     37,
+     60
+    ],
+    "dip_to_word_ms": 65.0,
+    "why": "may be the release of 'got' (37 ms after its off)"
+   },
+   {
+    "t0": 464.76,
+    "t1": 464.771,
+    "peak_dbfs": -41.6,
+    "over_median_db": 21.6,
+    "line": "N35",
+    "after": "Tonight",
+    "before": "she",
+    "spare_ms": [
+     19,
+     239
+    ],
+    "why": "may be the release of 'Tonight' (19 ms after its off)"
+   },
+   {
+    "t0": 470.213,
+    "t1": 470.224,
+    "peak_dbfs": -41.9,
+    "over_median_db": 22.2,
+    "line": "N35",
+    "after": "line",
+    "before": "for",
+    "spare_ms": [
+     222,
+     21
+    ],
+    "near": {
+     "before_on": {
+      "dip_ms": 2.5,
+      "room_ms": 24.0
+     }
+    },
+    "why": "21 ms before the on of 'for' (under 30 ms to spare, and no dip of 10 ms between, only 2.5 ms)"
+   }
+  ]
+ },
+ "word_fix": {
+  "N19": {
+   "why": "take 2 says \"two thousand nine\", no \"and\": the aligner gave \"and\" the start of \"nine\"; times measured on the track",
+   "measured_s_after_first_word": {
+    "nasal_s": [
+     7.776,
+     7.901
+    ],
+    "vowel_nine_s": 7.901,
+    "voicing_ends_s": 8.136
+   },
+   "set": {
+    "16 thousand": [
+     255.144,
+     255.462
+    ],
+    "17 and": [
+     255.462,
+     255.462,
+     "not spoken"
+    ],
+    "18 nine.": [
+     255.462,
+     255.76
+    ]
+   }
+  }
+ },
+ "md5_f32": "60c4d0c0fea9261dedcc6b5098afc5f3",
  "whisper": {
   "word_errors": 0,
   "tokens": 975,
   "words": 973,
   "ops": [],
-  "text": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was 12, she performed in front of her classmates. Someone laughed. Sixteen years later, she's recording herself singing in an empty bedroom. She reaches the exact same note, and hears that laugh again. The room is empty. If something happened to you 16 years ago, how is it still making decisions for you today? Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this. It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully. There's the bus going past. There's the fan doing that thing it does. And there's the exact spot where somebody laughed, except the microphone didn't pick it up. Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her. How does a face like that get into a room like this? Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk. In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia. All 22 described a distressing image that kept coming back in social situations. most of those images were linked to memories of painful encounters. Think about that. You can walk into a room full of people you've never met and bring your old audience with you. But watch what happens to Nora's shoulders when she presses delete. There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago. Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology. What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take. Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are. Actually, you're off the hook. If a little part of you went, oh, thank God, that's the feeling Nora gets when she deletes a take. When the relief makes her more likely to hit delete next time. Psychologists call that negative reinforcement. Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with? You've learned that this square means an electric shock. A button can stop it. Do you press it? You do. No shock. Did the button save you? Or was the shock never coming? Peter Lovabond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock. Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't. For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing. That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted. Her prediction can survive for years without ever having to be right. You've been here for five minutes. Have you heard the next note? At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters. At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera. Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too. As Stefan Hoffman and Alina Hay point out. Avoidance can protect you. Nora's machine has one small design flaw. It works in every room. Does Nora have to feel calm to sing? Let's ask a karaoke machine. For a study published in 2014, Allison Wood Brooks asked people to sing in front of a stranger. Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score. Did they feel less anxious? There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well, a slightly awkward finding for a machine-selling relief. Think of the message you've written ten times and never sent. What gets easier when you close it? And what do you never get to find out if you keep closing it? When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice. That was the play button. Occasionally, it was also the repeat button. Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers. Of course, it is. All those years, by the time Nora got to the next line. Her little sister was asleep. Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister? At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note."
+  "text": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was 12, she performed in front of her classmates. Someone laughed. Sixteen years later, she's recording herself singing in an empty bedroom. She reaches the exact same note, and hears that laugh again. The room is empty. If something happened to you 16 years ago, how is it still making decisions for you today? Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this. It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully. There's the bus going past, there's the fan doing that thing it does, And there's the exact spot where somebody laughed, except the microphone didn't pick it up. Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her. How does a face like that get into a room like this? Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk. In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia. All 22 described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters. Think about that. You can walk into a room full of people you've never met and bring your old audience with you. But watch what happens to Nora's shoulders when she presses delete. There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago. Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology. What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take. Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are. Actually, you're off the hook. If a little part of you went, oh, thank God, that's the feeling Nora gets when she deletes a take. When the relief makes her more likely to hit delete next time. Psychologists call that negative reinforcement. Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with? You've learned that this square means an electric shock. A button can stop it. Do you press it? You do. No shock. Did the button save you? Or was the shock never coming? Peter Lovabond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock. Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't. For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing. That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted. Her prediction can survive for years without ever having to be right. You've been here for five minutes. Have you heard the next note? At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters. At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera. Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too. As Stefan Hoffman and Alina Hay point out. Avoidance can protect you. Nora's machine has one small design flaw. It works in every room. Does Nora have to feel calm to sing? Let's ask a karaoke machine. For a study published in 2014, Allison Wood Brooks asked people to sing in front of a stranger. Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score. Did they feel less anxious? There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well, a slightly awkward finding for a machine-selling relief. Think of the message you've written ten times and never sent. What gets easier when you close it? And what do you never get to find out if you keep closing it? When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice. That was the play button. Occasionally, it was also the repeat button. Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers. Of course, it is. All those years, by the time Nora got to the next line. Her little sister was asleep. Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister? At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. she can choose who hears the next note."
  },
  "whisper_by_row": {
   "word_errors": 0,
