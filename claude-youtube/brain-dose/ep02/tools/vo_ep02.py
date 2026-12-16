@@ -100,6 +100,7 @@ def norm_words(s):
     s = re.sub(r"\b[Ll][ou]v\w{0,3}[ -][Bb]ond\b", 'Lovibond', s)       # "Lovi Bond": the same sounds
     s = re.sub(r"\b[Mm]a?c[ -][Mm]anus\b", 'McManus', s)
     s = re.sub(r"\b([Bb])efore hand\b", r'\1eforehand', s)
+    s = re.sub(r"\b[Ww]ood[- ]?[Bb]rooke?s\b", 'Wood Brooks', s)         # "Woodbrooks": the same sounds
     return _norm_e(s)
 
 
@@ -112,7 +113,32 @@ RETAKE_LINES = 12              # at most this many lines get one (NARRATION.md):
 CUE, SLOW, LOW = E.PACE_CUE, E.SLOW, E.LOW     # 'at a relaxed, measured pace', 'at a slow, deliberate pace', 'low and even'
 REFUSAL = re.compile(r'HTTP 40[23]\b|\b429\b|quota|rate.?limit|resource.?exhausted|\bcap\b|credits?\b.*deplet|'
                      r'payment.?required|billing|prepay', re.I)       # the Shorts' list (14 December: HTTP 402, credits depleted)
-RESTYLE = {}                   # the retake round: a line's own style and why (id -> (style, why)); else retake_style()
+# the retake round: a line's own style, or one style a take, and why (id -> (style(s), why)); else retake_style().
+# What round 1 measured: the slow cue takes a line about a fifth slower than the measured one; 'calm, observational'
+# reads slower than 'calm, dry'; a line with no pace cue at all read fastest (N04 180-192 wpm, N07a 216-240).
+_OBS, _YEAR = 'calm, observational', 'the year is said in full, "two thousand and nine", with the word "and"'
+_PLAINQ = 'calm, dry, a plain question, every word given its time, ' + E.LOW + ', ' + E.SLOW
+_OBSQ = 'calm, observational, a quiet question, ' + E.LOW + ', ' + E.SLOW
+RESTYLE = {
+    'N04': ('dry, a small smile, ' + E.SLOW, 'every take fast (179-192 wpm) with no pace cue: the slow cue'),
+    'N07a': ([_OBS + ', ' + E.SLOW, 'calm, dry, unhurried, every word given its time, ' + E.SLOW, _OBS + ', then dry, ' + E.SLOW],
+             "every take fast (216-240 wpm) as 'calm, dry' with no cue: the slow cue, and the slower register"),
+    'N07b': ([_OBSQ, _PLAINQ, _OBSQ], 'a 12-word question at 182-209 wpm even with the slow cue: a slower register as well'),
+    'N10a': ([_OBS + ', ' + E.SLOW, 'calm, dry, plain, ' + E.SLOW, _OBS + ', ' + E.SLOW],
+             'every take fast (191-209 wpm) with the measured cue: the slow cue'),
+    'N13': (['calm, plain, perfectly sincere, ' + E.LOW + ', ' + E.SLOW] * 2 + ['calm, quiet, perfectly sincere, ' + E.LOW + ', ' + E.SLOW],
+            "every take fast (191-198 wpm) and high (104.5-105.1 Hz) as 'warm, inviting': plain and sincere, low, the slow cue"),
+    'N19': (['clear, matter-of-fact, ' + E.PACE_CUE + '; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez; ' + _YEAR] * 2
+            + ['clear, matter-of-fact, ' + E.PACE_CUE + '; ' + _YEAR],
+            "t2 and t3 say 'two thousand nine' (no 'and'); t1 says it but clips Lovibond to two syllables"),
+    'N21': (['clear, matter-of-fact, ' + E.SLOW] * 2 + ['calm, matter-of-fact, ' + E.LOW + ', ' + E.SLOW],
+            'every take fast (180-192 wpm) with the measured cue: the slow cue'),
+    'N28c': (['gentle, a quiet question to the listener, ' + E.LOW + ', ' + E.SLOW, 'calm, dry, a plain question, ' + E.LOW,
+              'calm, dry, a plain question, ' + E.LOW + ', ' + E.SLOW], 'every take high (102.7-113.6 Hz; the limit is 102.1)'),
+    'N31': (['gentle, a quiet question to the listener, ' + E.LOW + ', ' + E.SLOW, _PLAINQ, _OBSQ],
+            'a 14-word question at 194 and 210 wpm; the one take in the band (163) is high (106.9 Hz)'),
+    'N34': ('calm, quiet, ' + E.LOW + ', ' + E.SLOW, 'fast with the measured cue (172-184 wpm); the slow take is in the band but high (108.8 Hz)'),
+}
 
 
 def budget():
@@ -380,7 +406,14 @@ def cmd_plan():
 # ---------------------------------------------------------------- pace, voice, timing
 WPM = (125.0, 170.0)           # a line's in-line pace, as assembled (NARRATION.md's acceptance); Ep01's picks: 146
 WPM_KEEP = (127.0, 168.0)      # sentence breaks move inside SENT to keep a line this far inside it
-FREE = ('question', 'hook')    # the short questions and the hooks: held to the voice, not to the pace band
+SHORT_Q = 8                    # the hooks and the short questions are held to the voice, not to the pace band;
+#                                a question is short at this many words or fewer, a longer one is held to the band too
+
+
+def pace_free(kind, text):
+    """a hook, or a short question: outside the pace band by the acceptance list's own exception"""
+    return kind == 'hook' or (kind == 'question' and len(text.split()) <= SHORT_Q)
+
 HEAD_TOL = 0.010               # the holds: exact to 10 ms
 GAP = 0.55                     # between two lines of one row (Ep01's figure)
 ROW_GAP = 1.10                 # between two rows, nominal (Ep01's between sections) ...
@@ -389,6 +422,8 @@ SENT = (0.45, 0.70)            # a sentence break inside a take: the read's own 
 CAP = E.CAP                    # a silence inside a sentence longer than 0.30 s is cut to 0.25 s (Ep01's)
 LAST_WORD = 485.0              # 8:05, so that the film is 8:23 with the 16-second final take and wordmark
 FIVE = ('N23b', 300.0, 315.0)  # "You've been here for five minutes" must start between 5:00 and 5:15
+LENGTH_GAP = 1.36              # the length pass stops when the between-row gap that lands the last word is this or less
+LENGTH_LOSS = 2.5              # ... and never gives a line a take that scores worse than its best by more than this (a flag is 3)
 PICKS = {}                     # overrides of the scored pick (id -> take), with the reasons
 PICK_WHY = {}
 
@@ -433,7 +468,7 @@ def segment(p, text, kind):
     now_ = [W[k][1] - W[k - 1][2] for k in br]
     want = [float(min(max(g, SENT[0]), SENT[1])) for g in natural]
     nw = len(text.split()); dur = (W[-1][2] - W[0][1]) - sum(now_) + sum(want); moved = 0.0
-    if br and kind not in FREE:
+    if br and not pace_free(kind, text):
         lo, hi = 60 * nw / WPM_KEEP[1], 60 * nw / WPM_KEEP[0]            # the length that keeps the line in WPM_KEEP
         if dur > hi:
             room = sum(w - SENT[0] for w in want); f = min(1.0, (dur - hi) / room) if room > 1e-6 else 0.0
@@ -502,15 +537,16 @@ def measure(t, line, R):
     if 'rate_wps' not in t: t['rate_wps'] = round(E.artic_rate(p, nw), 2)
     if 'timbre_dist' not in t:
         t['timbre_dist'] = round(float(np.sqrt(np.mean((E.timbre(p) - np.array(R['timbre_db'])) ** 2))), 2)
-    if 'wpm' not in t:
+    held = not pace_free(line['kind'], text)
+    if 'wpm' not in t or t.get('pace_held') != held:           # the take as it will be edited (again if the rule for it changed)
         seg, tight, gaps, dur, moved = segment(p, text, line['kind'])
-        t.update({'wpm': round(60 * nws / dur, 1), 'edit_s': round(dur, 3), 'breaks_moved_s': round(moved, 3)})
+        t.update({'wpm': round(60 * nws / dur, 1), 'edit_s': round(dur, 3), 'breaks_moved_s': round(moved, 3), 'pace_held': held})
     if line['id'] in YEAR_SAID and 'spelled' not in t: t['spelled'] = ctc_spelling(p)
     lo, hi = R['limits']['pitch_hz']; flags = []
     if t.get('f0_median') and t['f0_median'] > hi: flags.append(f"pitch high {t['f0_median']} Hz")
     if t.get('f0_median') and t['f0_median'] < lo: flags.append(f"pitch low {t['f0_median']} Hz")
     if not t.get('f0_median'): flags.append('no pitch reading (pyin finds no voicing: creak or breath?)')
-    if line['kind'] not in FREE:
+    if held:
         if t['wpm'] > WPM[1]: flags.append(f"pace fast {t['wpm']} wpm")
         if t['wpm'] < WPM[0]: flags.append(f"pace slow {t['wpm']} wpm")
     if t['timbre_dist'] > R['limits']['timbre_dist_db']: flags.append(f"timbre {t['timbre_dist']} dB off")
@@ -552,12 +588,83 @@ def pick(rep, only=()):
                 best, bs = take_no(t['file']), t['pick_score']
         if best is None:
             continue
-        L['pick'] = PICKS.get(lid, best); L['scored_pick'] = best
-        pk = next(t for t in L['takes'] if take_no(t['file']) == L['pick'])
-        why = pk['flags'] + ([f"{pk['word_errors']} word error(s): {' '.join(pk['ops'])}"] if pk['word_errors'] else [])
-        L['retake'] = bool(why); L['why'] = PICK_WHY.get(lid, '; '.join(why) or 'best score')
+        L['scored_pick'] = best; why = settle(lid, L)
         print('pick', lid, f"t{L['pick']}", {take_no(t['file']): t.get('pick_score') for t in L['takes']},
               'FLAGGED ' + '; '.join(why) if why else '', flush=True)
+
+
+def take_of(L, n):
+    return next(t for t in L['takes'] if take_no(t['file']) == n)
+
+
+def settle(lid, L):
+    """a line's pick before the length is looked at: the scored one, or the one named by hand (PICKS)"""
+    L['pick'] = PICKS.get(lid, L['scored_pick']); pk = take_of(L, L['pick']); L.pop('for_length', None)
+    why = pk['flags'] + ([f"{pk['word_errors']} word error(s): {' '.join(pk['ops'])}"] if pk['word_errors'] else [])
+    L['retake'] = bool(why); L['why'] = PICK_WHY.get(lid, '; '.join(why) or 'best score')
+    return why
+
+
+def length_pass(rep):
+    """The length (NARRATION.md: the last word at about 8:05 by the between-row gap alone, inside 0.85-1.40 s, and "five
+    minutes" inside its window). The takes are never stretched and no pause is; so where the scored picks read too
+    fast for the gap to reach, a line gives up its scored pick for a slower take of its own, only a clean one (no
+    flag, no word error), the cheapest in score for each second won, and only as many as the length needs. Lines
+    picked by hand are left. Works on the lengths the check measured (each take as it will be edited)."""
+    script = vo.load_script(); L = script['lines']; hold = {h['after']: h['s'] for h in script['holds']}
+    C = rep['lines']
+    if any('scored_pick' not in C.get(l['id'], {}) for l in L):
+        return
+    for l in L:
+        settle(l['id'], C[l['id']])
+
+    def layout():
+        """everything but the between-row gaps, their count, and the same up to the five-minute line"""
+        fixed = script['head_s']; n_row = 0; five = None
+        for i, l in enumerate(L):
+            if l['id'] == FIVE[0]: five = (fixed, n_row)
+            fixed += take_of(C[l['id']], C[l['id']]['pick'])['edit_s']
+            if i + 1 < len(L):
+                if l['id'] in hold: fixed += hold[l['id']]
+                elif l['row'] != L[i + 1]['row']: n_row += 1
+                else: fixed += GAP
+        return fixed, n_row, five
+
+    def gap():
+        fixed, n_row, five = layout(); g = (LAST_WORD - fixed) / n_row
+        gc = min(max(g, ROW_GAP_RANGE[0]), ROW_GAP_RANGE[1])
+        return g, five[0] + five[1] * gc, fixed + n_row * gc
+    order = [l['id'] for l in L]; i5 = order.index(FIVE[0]); swaps = []
+    g, five, end = gap(); print(f"length: the scored picks want a between-row gap of {g:.3f} s (range {ROW_GAP_RANGE}); "
+                                f"at {min(max(g, ROW_GAP_RANGE[0]), ROW_GAP_RANGE[1]):.2f} the last word ends {mmss(end)}, 'five minutes' starts {mmss(five)}")
+    while g > LENGTH_GAP or five < FIVE[1] + 0.5:
+        best = None
+        for k, l in enumerate(L):
+            lid = l['id']; c = C[lid]; cur = take_of(c, c['pick'])
+            if lid in PICKS or (g <= LENGTH_GAP and k >= i5):        # only the window is short: only a line before it helps
+                continue
+            for t in c['takes']:
+                if t.get('flags') or t.get('word_errors') != 0 or t.get('name_notes') or t['wpm'] < WPM[0]:
+                    continue
+                won = t['edit_s'] - cur['edit_s']; lost = cur['pick_score'] - t['pick_score']
+                if won < 0.3 or lost > LENGTH_LOSS:
+                    continue
+                cost = max(lost, 0.05) / won
+                if best is None or cost < best[0]:
+                    best = (cost, lid, take_no(t['file']), won, lost)
+        if best is None:
+            print('length: no clean slower take is left to give'); break
+        _, lid, n, won, lost = best; c = C[lid]; old = c['pick']
+        c['pick'] = n; swaps.append(lid); g, five, end = gap()
+        c['for_length'] = {'scored_pick': c['scored_pick'], 'won_s': round(take_of(c, n)['edit_s'] - take_of(c, c['scored_pick'])['edit_s'], 3),
+                           'score': [take_of(c, c['scored_pick'])['pick_score'], take_of(c, n)['pick_score']]}
+        c['why'] = (f"for the length: t{n} ({take_of(c, n)['wpm']} wpm) over the scored t{c['scored_pick']} "
+                    f"({take_of(c, c['scored_pick'])['wpm']} wpm); both clean, score {take_of(c, n)['pick_score']} against {take_of(c, c['scored_pick'])['pick_score']}")
+        c['retake'] = False
+        print(f"  {lid}: t{old} -> t{n}  +{won:.2f} s for {lost:.2f} points; the gap {g:.3f} s, the last word {mmss(end)}, 'five minutes' {mmss(five)}")
+    rep['length'] = {'target_last_word_s': LAST_WORD, 'gap_aimed_at_s': LENGTH_GAP, 'row_gap_wanted_s': round(g, 3), 'last_word_s': round(end, 2),
+                     'five_minutes_s': round(five, 2), 'lines_moved': sorted(set(swaps), key=order.index),
+                     'how': length_pass.__doc__.split('. Works')[0].replace('\n    ', ' ')}
 
 
 def phone_model():
@@ -663,6 +770,7 @@ def cmd_check():
             print(lid, f"t{take_no(t['file'])}", t['word_errors'], t['ops'], t['wpm'], 'wpm', t['f0_median'], 'Hz', t['flags'], '|', t['heard'], flush=True)
         pick(rep, {lid}); save()
     vo._ASR.clear()
+    length_pass(rep); save()
     summary(rep, todo)
 
 
@@ -674,7 +782,7 @@ def summary(rep, todo):
     if not rows:
         return
     for key, name in (('wpm', 'in-line wpm'), ('rate_wps', 'voiced w/s'), ('f0_median', 'pitch Hz'), ('timbre_dist', 'timbre dB')):
-        v = np.array([t[key] for l, t in rows if t.get(key) and (key != 'wpm' or l['kind'] not in FREE)])
+        v = np.array([t[key] for l, t in rows if t.get(key) and (key != 'wpm' or not pace_free(l['kind'], l['text']))])
         print(f"  {name:12} median {np.median(v):.2f}  p10-p90 {np.percentile(v, 10):.2f}-{np.percentile(v, 90):.2f}  (n={len(v)})")
     print('  takes with a flag:', sum(1 for l, t in rows if t['flags']), 'of', len(rows))
     mine = {l['id'] for l in todo}
@@ -787,7 +895,7 @@ def cmd_assemble():
                'for': x['hold_after']['for']} for x in recs[:-1] if x.get('gap_after') == 'hold']
     holds.append({'after': recs[-1]['id'], 'words': '...who hears the next note.', 's': TAIL, 'got_s': round(N / SR - words[-1]['t1'], 3),
                   'for': script['tail_for']})
-    held = [x for x in recs if x['kind'] not in FREE]
+    held = [x for x in recs if not pace_free(x['kind'], x['text'])]
     rec = {'file': 'audio/vo/vo.wav', 'sr': SR, 'bits': 24, 'channels': 1, 'duration': round(N / SR, 3), 'voice': vo.VOICE, 'model': vo.MODEL,
            'word_timing': f"CTC forced alignment ({vo.CTC_MODEL}) + energy refine (Ep01's); gaps are speech end to next speech start",
            'head_s': HEAD, 'tail_s': TAIL, 'gap_s': GAP, 'row_gap_s': g, 'row_gap_nominal_s': ROW_GAP, 'row_gap_range_s': list(ROW_GAP_RANGE),
@@ -872,7 +980,7 @@ def cmd_verify():
         ws = by_line[l['id']]; v = 60 * len(ws) / (ws[-1]['t1'] - ws[0]['t0'])
         if not WPM[0] <= v <= WPM[1]: out_band.append((l['id'], l['kind'], len(ws), round(v, 1)))
     tot = 60 * len(words) / sum(by_line[i][-1]['t1'] - by_line[i][0]['t0'] for i in order)
-    say(all(k in FREE for _, k, _, _ in out_band), f'in-line {tot:.1f} wpm over the lines; outside the band: {out_band or "none"}')
+    say(all(k == 'hook' or (k == 'question' and n_ <= SHORT_Q) for _, k, n_, _ in out_band), f'in-line {tot:.1f} wpm over the lines; outside the band: {out_band or "none"}')
     print('voice (each picked take against Ep01\'s limits):')
     bad = []
     for l in J['lines']:

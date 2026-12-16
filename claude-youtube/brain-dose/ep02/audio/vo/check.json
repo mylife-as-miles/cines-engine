@@ -37,7 +37,8 @@
      "heard": "16 years later, she's recording herself singing in an empty bedroom.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.483
+     "pick_score": -1.483,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N02a_t2.wav",
@@ -69,7 +70,8 @@
      "heard": "16 years later, she's recording herself singing in an empty bedroom.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.641
+     "pick_score": -2.641,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N02a_t3.wav",
@@ -99,7 +101,8 @@
      "heard": "Sixteen years later, she's recording herself singing in an empty bedroom.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.042
+     "pick_score": -1.042,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -145,7 +148,8 @@
      "heard": "She reaches the exact same note and hears that laugh again. The room is empty.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.449
+     "pick_score": -4.449,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N02b_t2.wav",
@@ -177,7 +181,8 @@
      "heard": "She reaches the exact same note and hears that laugh again. The room is empty.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.309
+     "pick_score": 1.309,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N02b_t3.wav",
@@ -209,7 +214,8 @@
      "heard": "She reaches the exact same note and hears that laugh again. The room is empty.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.988
+     "pick_score": 1.988,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -251,7 +257,8 @@
      "heard": "If something happened to you 16 years ago, how is it still making decisions for you today?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.831
+     "pick_score": 1.831,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N03_t2.wav",
@@ -281,7 +288,8 @@
      "heard": "If something happened to you 16 years ago, how is it still making decisions for you today?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.993
+     "pick_score": 1.993,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N03_t3.wav",
@@ -311,7 +319,8 @@
      "heard": "If something happened to you 16 years ago, how is it still making decisions for you today?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.774
+     "pick_score": 1.774,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -357,7 +366,8 @@
      "heard": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.103
+     "pick_score": -2.103,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N04_t2.wav",
@@ -391,7 +401,8 @@
      "heard": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.623
+     "pick_score": -0.623,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N04_t3.wav",
@@ -426,13 +437,113 @@
      "heard": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.304
+     "pick_score": -4.304,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N04_t4.wav",
+     "style": "dry, a small smile, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 14.36,
+     "speech_s": 14.36,
+     "wpm_read": 117.0,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.59,
+     "f0_sentences": [
+      91.5,
+      90.7,
+      96.4
+     ],
+     "end_st": 0.5,
+     "peak": 0.872,
+     "rate_wps": 2.45,
+     "timbre_dist": 1.49,
+     "wpm": 127.0,
+     "edit_s": 13.228,
+     "breaks_moved_s": -0.222,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 4.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 3.346,
+     "heard": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.346
+    },
+    {
+     "file": "audio/vo/takes/N04_t5.wav",
+     "style": "dry, a small smile, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 13.18,
+     "speech_s": 13.18,
+     "wpm_read": 127.5,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.33,
+     "f0_sentences": [
+      95.2,
+      88.9,
+      96.4
+     ],
+     "end_st": -0.8,
+     "peak": 0.871,
+     "rate_wps": 2.73,
+     "timbre_dist": 1.86,
+     "wpm": 137.8,
+     "edit_s": 12.19,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 5.1,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 4.122,
+     "heard": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.122
+    },
+    {
+     "file": "audio/vo/takes/N04_t6.wav",
+     "style": "dry, a small smile, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 12.12,
+     "speech_s": 12.11,
+     "wpm_read": 138.7,
+     "f0_median": 83.9,
+     "f0_p90_p10": 1.38,
+     "f0_sentences": [
+      90.9,
+      81.3,
+      95.2
+     ],
+     "end_st": -1.3,
+     "peak": 0.874,
+     "rate_wps": 2.73,
+     "timbre_dist": 2.54,
+     "wpm": 151.4,
+     "edit_s": 11.1,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 5.62,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": 3.978,
+     "heard": "Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.978
     }
    ],
-   "pick": 2,
-   "scored_pick": 2,
-   "retake": true,
-   "why": "pace fast 179.5 wpm"
+   "pick": 5,
+   "scored_pick": 5,
+   "retake": false,
+   "why": "best score"
   },
   "N05": {
    "row": 5,
@@ -471,7 +582,8 @@
      "heard": "It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.958
+     "pick_score": 3.958,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N05_t2.wav",
@@ -506,7 +618,8 @@
      "ops": [
       "ellie->allie"
      ],
-     "pick_score": -6.559
+     "pick_score": -6.559,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N05_t3.wav",
@@ -539,7 +652,8 @@
      "heard": "It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.786
+     "pick_score": 2.786,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -584,7 +698,8 @@
      "heard": "There's the bus going past, there's the fan doing that thing it does, and there's the exact spot where somebody laughed, except the microphone didn't pick it up.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.154
+     "pick_score": 4.154,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N06_t2.wav",
@@ -617,7 +732,8 @@
      "heard": "There's the bus going past. There's the fan doing that thing it does. And there's the exact spot where somebody laughed. Except the microphone didn't pick it up.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.145
+     "pick_score": 3.145,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N06_t3.wav",
@@ -650,7 +766,8 @@
      "heard": "There's the bus going past, there's the fan doing that thing it does, and there's the exact spot where somebody laughed, except the microphone didn't pick it up.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.017
+     "pick_score": 4.017,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -696,7 +813,8 @@
      "heard": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -8.205
+     "pick_score": -8.205,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N07a_t2.wav",
@@ -730,7 +848,8 @@
      "heard": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -7.008
+     "pick_score": -7.008,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N07a_t3.wav",
@@ -763,13 +882,114 @@
      "heard": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.737
+     "pick_score": -2.737,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N07a_t4.wav",
+     "style": "calm, observational, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 10.53,
+     "speech_s": 10.52,
+     "wpm_read": 154.0,
+     "f0_median": 82.9,
+     "f0_p90_p10": 1.92,
+     "f0_sentences": [
+      89.9,
+      80.1
+     ],
+     "end_st": -0.6,
+     "peak": 0.82,
+     "rate_wps": 3.19,
+     "timbre_dist": 2.15,
+     "wpm": 172.3,
+     "edit_s": 9.4,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pace fast 172.3 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 4.98,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": -0.423,
+     "heard": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.423
+    },
+    {
+     "file": "audio/vo/takes/N07a_t5.wav",
+     "style": "calm, dry, unhurried, every word given its time, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 11.95,
+     "speech_s": 11.93,
+     "wpm_read": 135.8,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.57,
+     "f0_sentences": [
+      92.5,
+      85.8
+     ],
+     "end_st": -0.2,
+     "peak": 0.909,
+     "rate_wps": 2.68,
+     "timbre_dist": 1.93,
+     "wpm": 148.1,
+     "edit_s": 10.94,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 5.6,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 4.458,
+     "heard": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.458
+    },
+    {
+     "file": "audio/vo/takes/N07a_t6.wav",
+     "style": "calm, observational, then dry, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 9.59,
+     "speech_s": 9.59,
+     "wpm_read": 168.9,
+     "f0_median": 87.3,
+     "f0_p90_p10": 1.97,
+     "f0_sentences": [
+      98.9,
+      75.6
+     ],
+     "end_st": 0.1,
+     "peak": 0.852,
+     "rate_wps": 3.16,
+     "timbre_dist": 2.66,
+     "wpm": 180.8,
+     "edit_s": 8.96,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pace fast 180.8 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 3.9,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -1.517,
+     "heard": "Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.517
     }
    ],
-   "pick": 3,
-   "scored_pick": 3,
-   "retake": true,
-   "why": "pace fast 216.3 wpm"
+   "pick": 5,
+   "scored_pick": 5,
+   "retake": false,
+   "why": "best score"
   },
   "N12a": {
    "row": 12,
@@ -813,7 +1033,8 @@
      "heard": "Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.005
+     "pick_score": 1.005,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N12a_t2.wav",
@@ -851,7 +1072,8 @@
      "heard": "Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.232
+     "pick_score": 3.232,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N12a_t3.wav",
@@ -887,7 +1109,8 @@
      "heard": "Alfred Adler was interested in the goals our behavior serves. That way of thinking is called teleology.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.514
+     "pick_score": 1.514,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -935,7 +1158,8 @@
      "heard": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.374
+     "pick_score": -5.374,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N13_t2.wav",
@@ -971,7 +1195,8 @@
      "heard": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.636
+     "pick_score": -5.636,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N13_t3.wav",
@@ -1007,7 +1232,97 @@
      "heard": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.763
+     "pick_score": -5.763,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N13_t4.wav",
+     "style": "calm, plain, perfectly sincere, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 12.13,
+     "speech_s": 12.11,
+     "wpm_read": 143.7,
+     "f0_median": 93.6,
+     "f0_p90_p10": 1.47,
+     "f0_sentences": [
+      93.9,
+      95.8,
+      null,
+      88.9
+     ],
+     "end_st": -1.3,
+     "peak": 0.86,
+     "rate_wps": 3.31,
+     "timbre_dist": 2.4,
+     "wpm": 161.1,
+     "edit_s": 10.8,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 5.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.1)"
+    },
+    {
+     "file": "audio/vo/takes/N13_t5.wav",
+     "style": "calm, plain, perfectly sincere, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 13.19,
+     "speech_s": 13.19,
+     "wpm_read": 131.9,
+     "f0_median": 85.8,
+     "f0_p90_p10": 1.89,
+     "f0_sentences": [
+      88.9,
+      80.3,
+      null,
+      82.7
+     ],
+     "end_st": -1.4,
+     "peak": 0.839,
+     "rate_wps": 3.26,
+     "timbre_dist": 1.71,
+     "wpm": 167.1,
+     "edit_s": 10.41,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 5.09,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)"
+    },
+    {
+     "file": "audio/vo/takes/N13_t6.wav",
+     "style": "calm, quiet, perfectly sincere, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 12.14,
+     "speech_s": 12.14,
+     "wpm_read": 143.3,
+     "f0_median": 90.9,
+     "f0_p90_p10": 1.52,
+     "f0_sentences": [
+      90.4,
+      95.0,
+      null,
+      null
+     ],
+     "end_st": null,
+     "peak": 0.814,
+     "rate_wps": 3.65,
+     "timbre_dist": 2.62,
+     "wpm": 175.6,
+     "edit_s": 9.91,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pace fast 175.6 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 4.82,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.4)"
     }
    ],
    "pick": 1,
@@ -1052,7 +1367,8 @@
      "heard": "You do. No shock. Did the button save you? Or was the shock never coming?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.279
+     "pick_score": -0.279,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N18_t2.wav",
@@ -1085,7 +1401,8 @@
      "heard": "You do. No shock. Did the button save you? Or was the shock never coming?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.064
+     "pick_score": 2.064,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N18_t3.wav",
@@ -1120,7 +1437,8 @@
      "heard": "You do, no shock. Did the button save you or was the shock never coming?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.551
+     "pick_score": -5.551,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -1155,9 +1473,7 @@
      "edit_s": 13.21,
      "breaks_moved_s": 0.0,
      "spelled": "PETER LOVE BOND CHRISTOPHER MITCHELL AARON MANARD ALICEAN BRADY AND ROSS MENZI'S TESTED THAT QUESTION IN TWO THOUSAND A NINE FIRST PEOPLE LEARNED WHICH COLOURED SQUARES PREDICTED A SHOCK",
-     "flags": [
-      "'two thousand and nine' not heard in the take's own spelling"
-     ],
+     "flags": [],
      "name_notes": [],
      "names": {
       "Lovibond": "l ʌ v b ɑː n d",
@@ -1168,13 +1484,14 @@
      "rank_z": 5.5,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.5)",
-     "pre_score": 0.157,
+     "pre_score": 3.157,
      "heard": "Peter Lovebond, Christopher Mitchell, Aaron Menard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
      "word_errors": 1,
      "ops": [
       "minard->menard"
      ],
-     "pick_score": -9.843
+     "pick_score": -6.843,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N19_t2.wav",
@@ -1214,7 +1531,8 @@
      "heard": "Peter Lovabond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.267
+     "pick_score": 1.267,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N19_t3.wav",
@@ -1253,12 +1571,120 @@
      "rank_like": "a voice-over narration (z +5.9)",
      "pre_score": -4.272,
      "heard": "Peter Loveband, Christopher Mitchell, Aaron Maynard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
-     "word_errors": 2,
+     "word_errors": 1,
      "ops": [
-      "lovibond->loveband",
       "minard->maynard"
      ],
-     "pick_score": -24.272
+     "pick_score": -14.272,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N19_t4.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez; the year is said in full, \"two thousand and nine\", with the word \"and\"",
+     "ends": ".",
+     "seconds": 14.38,
+     "speech_s": 14.37,
+     "wpm_read": 116.9,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.77,
+     "f0_sentences": [
+      95.8,
+      125.7
+     ],
+     "end_st": -5.6,
+     "peak": 0.856,
+     "rate_wps": 2.46,
+     "timbre_dist": 2.21,
+     "wpm": 128.7,
+     "edit_s": 13.05,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "spelled": "PETER LAVA BONDE CHRISTOPHER MITCHELL ARON MINARD ALLESON BRADY AND ROSS MENZI'S TESTED THAT QUESTION IN TWO THOUSAND NINE FIRST PEOPLE LEARNED WHICH COLOURED SQUARES PREDICTED A SHOCK",
+     "flags": [
+      "'two thousand and nine' not heard in the take's own spelling"
+     ],
+     "name_notes": [],
+     "names": {
+      "Lovibond": "l ʌ v ə b ɑː n d",
+      "Minard": "m aɪ n ɑːɹ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ʌ v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl ɛ ɹ ə n m aɪ n ɑːɹ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ ʃ tʃ ə n ɪ n t uː θ aʊ z ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w ɛ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː",
+     "rank_z": 4.99,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)"
+    },
+    {
+     "file": "audio/vo/takes/N19_t5.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace; the surname Lovibond is pronounced LUV-ih-bond and Menzies is pronounced MEN-zeez; the year is said in full, \"two thousand and nine\", with the word \"and\"",
+     "ends": ".",
+     "seconds": 13.8,
+     "speech_s": 13.74,
+     "wpm_read": 122.3,
+     "f0_median": 94.7,
+     "f0_p90_p10": 1.82,
+     "f0_sentences": [
+      93.9,
+      97.5
+     ],
+     "end_st": -2.9,
+     "peak": 0.915,
+     "rate_wps": 2.42,
+     "timbre_dist": 2.3,
+     "wpm": 128.4,
+     "edit_s": 13.08,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "spelled": "PETER LEVEBOND CHRISTOPHER MITCHELL ARONDMIRED ALISEON BRADY AND ROSS MENZIE'S TESTED THAT QUESTION IN TWO THOUSAND A NINE FIRST PEOPLE LEARNED WHICH COLOURED SQUARES PREDICTED A SHOCK",
+     "flags": [],
+     "name_notes": [],
+     "names": {
+      "Lovibond": "l ʌ v ə b ɑː n d",
+      "Minard": "m aɪ ɚ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ʌ v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl æ ɹ ə n m aɪ ɚ d æ l ɪ s ə n b ɹ eɪ d i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ s tʃ ə n ɪ n t uː θ aʊ z ə n d ə n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w eɪ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 5.8,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)"
+    },
+    {
+     "file": "audio/vo/takes/N19_t6.wav",
+     "style": "clear, matter-of-fact, at a relaxed, measured pace; the year is said in full, \"two thousand and nine\", with the word \"and\"",
+     "ends": ".",
+     "seconds": 14.56,
+     "speech_s": 14.52,
+     "wpm_read": 115.7,
+     "f0_median": 86.8,
+     "f0_p90_p10": 1.54,
+     "f0_sentences": [
+      85.8,
+      91.5
+     ],
+     "end_st": -2.8,
+     "peak": 0.85,
+     "rate_wps": 2.41,
+     "timbre_dist": 2.47,
+     "wpm": 127.0,
+     "edit_s": 13.228,
+     "breaks_moved_s": -0.232,
+     "pace_held": true,
+     "spelled": "PETER LAVABONDE CHRISTOPHER MITCHELL ARON MINARD ALLISAN BRADY AND ROSS MENZI'S TESTED THAT QUESTION IN TWO THOUSAND NINE FIRST PEOPLE LEARNED WHICH COLORED SQUARES PREDICTED A SHOCK",
+     "flags": [
+      "'two thousand and nine' not heard in the take's own spelling"
+     ],
+     "name_notes": [
+      "Lovibond heard as /l ɑː v ə b ɑː n d/"
+     ],
+     "names": {
+      "Lovibond": "l ɑː v ə b ɑː n d",
+      "Minard": "m ə n ɑːɹ d",
+      "Menzies": "m ɛ n z i z"
+     },
+     "phones": "p iː ɾ ɚ l ɑː v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl æ ɹ ə n m ə n ɑːɹ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ s tʃ ə n ɪ n t uː θ aʊ z ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w ɛ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː k",
+     "rank_z": 4.54,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)"
     }
    ],
    "pick": 2,
@@ -1302,7 +1728,8 @@
      "heard": "Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.39
+     "pick_score": 4.39,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N20_t2.wav",
@@ -1334,7 +1761,8 @@
      "heard": "Then the researchers quietly stopped giving shocks after one particular square. One group could still press the button, the other couldn't.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.031
+     "pick_score": 4.031,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N20_t3.wav",
@@ -1366,7 +1794,8 @@
      "heard": "Then, the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.476
+     "pick_score": 3.476,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -1411,7 +1840,8 @@
      "heard": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.039
+     "pick_score": -3.039,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N10a_t2.wav",
@@ -1445,7 +1875,8 @@
      "heard": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -8.841
+     "pick_score": -8.841,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N10a_t3.wav",
@@ -1478,13 +1909,112 @@
      "heard": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.097
+     "pick_score": -4.097,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N10a_t4.wav",
+     "style": "calm, observational, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 9.99,
+     "speech_s": 9.96,
+     "wpm_read": 132.5,
+     "f0_median": 95.8,
+     "f0_p90_p10": 1.4,
+     "f0_sentences": [
+      null,
+      95.8
+     ],
+     "end_st": -1.0,
+     "peak": 0.874,
+     "rate_wps": 3.14,
+     "timbre_dist": 4.08,
+     "wpm": 145.1,
+     "edit_s": 9.1,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 4.7,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 1.661,
+     "heard": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.661
+    },
+    {
+     "file": "audio/vo/takes/N10a_t5.wav",
+     "style": "calm, dry, plain, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 9.66,
+     "speech_s": 9.65,
+     "wpm_read": 136.8,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.58,
+     "f0_sentences": [
+      118.6,
+      92.0
+     ],
+     "end_st": 2.7,
+     "peak": 0.879,
+     "rate_wps": 3.19,
+     "timbre_dist": 3.87,
+     "wpm": 164.6,
+     "edit_s": 8.02,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 3.96,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": 0.691,
+     "heard": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.691
+    },
+    {
+     "file": "audio/vo/takes/N10a_t6.wav",
+     "style": "calm, observational, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 10.14,
+     "speech_s": 10.13,
+     "wpm_read": 130.3,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.79,
+     "f0_sentences": [
+      141.9,
+      101.8
+     ],
+     "end_st": -3.1,
+     "peak": 0.828,
+     "rate_wps": 2.76,
+     "timbre_dist": 4.78,
+     "wpm": 138.7,
+     "edit_s": 9.52,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pitch high 103.3 Hz"
+     ],
+     "name_notes": [],
+     "rank_z": 4.9,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -1.14,
+     "heard": "Think about that. You can walk into a room full of people you've never met and bring your old audience with you.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.14
     }
    ],
-   "pick": 1,
-   "scored_pick": 1,
-   "retake": true,
-   "why": "pace fast 191.3 wpm"
+   "pick": 4,
+   "scored_pick": 4,
+   "retake": false,
+   "why": "best score"
   },
   "N15b": {
    "row": 15,
@@ -1520,7 +2050,8 @@
      "heard": "When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.373
+     "pick_score": 3.373,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N15b_t2.wav",
@@ -1550,7 +2081,8 @@
      "heard": "when the relief makes her more likely to hit delete next time. Psychologists call that negative reinforcement.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.75
+     "pick_score": 2.75,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N15b_t3.wav",
@@ -1580,7 +2112,8 @@
      "heard": "When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.763
+     "pick_score": 2.763,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -1622,7 +2155,8 @@
      "heard": "Her prediction can survive for years without ever having to be right.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.84
+     "pick_score": 1.84,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N23a_t2.wav",
@@ -1652,7 +2186,8 @@
      "heard": "Her prediction can survive for years without ever having to be right.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.272
+     "pick_score": 1.272,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N23a_t3.wav",
@@ -1682,7 +2217,8 @@
      "heard": "Her prediction can survive for years without ever having to be right.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 0.799
+     "pick_score": 0.799,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -1735,7 +2271,8 @@
      "heard": "As Stefan Hoffman and Alina Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.958
+     "pick_score": 3.958,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N26_t2.wav",
@@ -1774,7 +2311,8 @@
      "heard": "As Stefan Hoffman and Alina Hay point out, avoidance can protect you. Nora's machine has one small design flaw. It works in every room.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.361
+     "pick_score": 4.361,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N26_t3.wav",
@@ -1819,7 +2357,8 @@
      "ops": [
       "aleena->elena"
      ],
-     "pick_score": -9.038
+     "pick_score": -9.038,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -1865,7 +2404,8 @@
      "heard": "What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.356
+     "pick_score": -5.356,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N12b_t2.wav",
@@ -1896,7 +2436,8 @@
      "heard": "What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.612
+     "pick_score": 3.612,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N12b_t3.wav",
@@ -1929,7 +2470,8 @@
      "heard": "What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.641
+     "pick_score": -0.641,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -1976,7 +2518,8 @@
      "heard": "Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.107
+     "pick_score": -1.107,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N16_t2.wav",
@@ -2009,7 +2552,8 @@
      "heard": "Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.261
+     "pick_score": 4.261,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N16_t3.wav",
@@ -2044,7 +2588,8 @@
      "heard": "Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.583
+     "pick_score": -0.583,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -2087,7 +2632,8 @@
      "heard": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.635
+     "pick_score": 1.635,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N27_t2.wav",
@@ -2120,7 +2666,8 @@
      "heard": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.285
+     "pick_score": -3.285,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N27_t3.wav",
@@ -2151,7 +2698,8 @@
      "heard": "Does Nora have to feel calm to sing? Let's ask a karaoke machine.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.211
+     "pick_score": 2.211,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -2194,7 +2742,8 @@
      "heard": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was 12, she performed in front of her classmates.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.328
+     "pick_score": 4.328,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N01a_t2.wav",
@@ -2225,7 +2774,8 @@
      "heard": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was 12, she performed in front of her classmates.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.706
+     "pick_score": 3.706,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N01a_t3.wav",
@@ -2256,7 +2806,8 @@
      "heard": "Imagine a woman who has spent her entire adult life avoiding singing in public. When she was 12, she performed in front of her classmates.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.139
+     "pick_score": 4.139,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -2298,7 +2849,8 @@
      "heard": "Someone laughed.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.686
+     "pick_score": -2.686,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N01b_t2.wav",
@@ -2328,7 +2880,8 @@
      "heard": "someone laughed.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.669
+     "pick_score": -2.669,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N01b_t3.wav",
@@ -2358,7 +2911,8 @@
      "heard": "Someone laughed.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.394
+     "pick_score": -2.394,
+     "pace_held": false
     }
    ],
    "pick": 3,
@@ -2392,17 +2946,19 @@
      "edit_s": 3.44,
      "breaks_moved_s": 0.0,
      "flags": [
-      "pitch high 111.6 Hz"
+      "pitch high 111.6 Hz",
+      "pace fast 209.3 wpm"
      ],
      "name_notes": [],
      "rank_z": 4.2,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.5)",
-     "pre_score": -5.104,
+     "pre_score": -8.104,
      "heard": "How does a face like that get into a room like this?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -5.104
+     "pick_score": -8.104,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N07b_t2.wav",
@@ -2423,16 +2979,19 @@
      "wpm": 187.0,
      "edit_s": 3.85,
      "breaks_moved_s": 0.0,
-     "flags": [],
+     "flags": [
+      "pace fast 187.0 wpm"
+     ],
      "name_notes": [],
      "rank_z": 4.08,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": 1.928,
+     "pre_score": -1.072,
      "heard": "How does a face like that get into a room like this?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.928
+     "pick_score": -1.072,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N07b_t3.wav",
@@ -2453,20 +3012,121 @@
      "wpm": 181.8,
      "edit_s": 3.96,
      "breaks_moved_s": 0.0,
-     "flags": [],
+     "flags": [
+      "pace fast 181.8 wpm"
+     ],
      "name_notes": [],
      "rank_z": 4.48,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.1)",
-     "pre_score": 1.128,
+     "pre_score": -1.872,
      "heard": "How does a face like that get into a room like this?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.128
+     "pick_score": -1.872,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N07b_t4.wav",
+     "style": "calm, observational, a quiet question, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 4.45,
+     "speech_s": 4.45,
+     "wpm_read": 161.8,
+     "f0_median": 111.6,
+     "f0_p90_p10": 1.75,
+     "f0_sentences": [
+      111.6
+     ],
+     "end_st": -0.9,
+     "peak": 0.827,
+     "rate_wps": 3.01,
+     "timbre_dist": 2.48,
+     "wpm": 173.5,
+     "edit_s": 4.15,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pitch high 111.6 Hz",
+      "pace fast 173.5 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 5.39,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": -4.622,
+     "heard": "How does a face like that get into a room like this?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.622
+    },
+    {
+     "file": "audio/vo/takes/N07b_t5.wav",
+     "style": "calm, dry, a plain question, every word given its time, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 4.71,
+     "speech_s": 4.71,
+     "wpm_read": 152.9,
+     "f0_median": 86.6,
+     "f0_p90_p10": 2.29,
+     "f0_sentences": [
+      86.6
+     ],
+     "end_st": -1.6,
+     "peak": 0.827,
+     "rate_wps": 2.92,
+     "timbre_dist": 2.3,
+     "wpm": 167.8,
+     "edit_s": 4.29,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 4.14,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 2.399,
+     "heard": "How does a face like that get into a room like this?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.399
+    },
+    {
+     "file": "audio/vo/takes/N07b_t6.wav",
+     "style": "calm, observational, a quiet question, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 4.41,
+     "speech_s": 4.4,
+     "wpm_read": 163.6,
+     "f0_median": 95.5,
+     "f0_p90_p10": 1.79,
+     "f0_sentences": [
+      95.5
+     ],
+     "end_st": -2.7,
+     "peak": 0.84,
+     "rate_wps": 3.26,
+     "timbre_dist": 2.11,
+     "wpm": 179.1,
+     "edit_s": 4.02,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pace fast 179.1 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 3.89,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -1.414,
+     "heard": "How does a face like that get into a room like this?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.414
     }
    ],
-   "pick": 2,
-   "scored_pick": 2,
+   "pick": 5,
+   "scored_pick": 5,
    "retake": false,
    "why": "best score"
   },
@@ -2510,7 +3170,8 @@
      "heard": "Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.201
+     "pick_score": 4.201,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N08_t2.wav",
@@ -2546,7 +3207,8 @@
      "heard": "Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.539
+     "pick_score": 3.539,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N08_t3.wav",
@@ -2584,7 +3246,8 @@
      "ops": [
       "sigmund->schigmund"
      ],
-     "pick_score": -5.537
+     "pick_score": -5.537,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -2637,7 +3300,8 @@
      "heard": "In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.494
+     "pick_score": -3.494,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N09a_t2.wav",
@@ -2675,7 +3339,8 @@
      "heard": "In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.024
+     "pick_score": 3.024,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N09a_t3.wav",
@@ -2715,7 +3380,8 @@
      "heard": "In 2000, Anne Hackman, David Clark, and Frieda McManus interviewed 22 people with social phobia.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.541
+     "pick_score": -2.541,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -2758,7 +3424,8 @@
      "heard": "All 22 described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.966
+     "pick_score": 3.966,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N09b_t2.wav",
@@ -2789,7 +3456,8 @@
      "heard": "All 22 described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.822
+     "pick_score": 3.822,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N09b_t3.wav",
@@ -2820,7 +3488,8 @@
      "heard": "All 22 described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.021
+     "pick_score": 4.021,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -2862,7 +3531,8 @@
      "heard": "But watch what happens to Nora's shoulders when she presses delete.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.616
+     "pick_score": 3.616,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N10b_t2.wav",
@@ -2892,7 +3562,8 @@
      "heard": "But watch what happens to Nora's shoulders when she presses Delete.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.301
+     "pick_score": 2.301,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N10b_t3.wav",
@@ -2922,7 +3593,8 @@
      "heard": "But watch what happens to Nora's shoulders when she presses delete.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.554
+     "pick_score": -0.554,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -2968,7 +3640,8 @@
      "heard": "There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.504
+     "pick_score": -0.504,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N11_t2.wav",
@@ -3000,7 +3673,8 @@
      "heard": "There. Her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.145
+     "pick_score": 3.145,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N11_t3.wav",
@@ -3032,7 +3706,8 @@
      "heard": "There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.439
+     "pick_score": 3.439,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -3076,7 +3751,8 @@
      "heard": "Actually, you're off the hook.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.855
+     "pick_score": -4.855,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N14_t2.wav",
@@ -3106,7 +3782,8 @@
      "heard": "Actually, you're off the hook.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.597
+     "pick_score": 1.597,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N14_t3.wav",
@@ -3136,7 +3813,8 @@
      "heard": "Actually, you're off the hook.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.089
+     "pick_score": -0.089,
+     "pace_held": false
     }
    ],
    "pick": 2,
@@ -3180,7 +3858,8 @@
      "heard": "If a little part of you went, oh, thank God. That's the feeling Nora gets when she deletes a take.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.26
+     "pick_score": -3.26,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N15a_t2.wav",
@@ -3210,7 +3889,8 @@
      "heard": "If a little part of you went, oh thank God, that's the feeling Nora gets when she deletes a take.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.438
+     "pick_score": 2.438,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N15a_t3.wav",
@@ -3240,7 +3920,8 @@
      "heard": "If a little part of you went, oh, thank God. That's the feeling Nora gets when she deletes a take.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.429
+     "pick_score": 2.429,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -3286,7 +3967,8 @@
      "heard": "You've learned that this square means an electric shock. A button can stop it. Do you press it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.507
+     "pick_score": -2.507,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N17_t2.wav",
@@ -3318,7 +4000,8 @@
      "heard": "You've learned that this square means an electric shock. A button can stop it. Do you press it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.719
+     "pick_score": 1.719,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N17_t3.wav",
@@ -3350,7 +4033,8 @@
      "heard": "You've learned that this square means an electric shock. A button can stop it. Do you press it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.339
+     "pick_score": 1.339,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -3397,7 +4081,8 @@
      "heard": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.899
+     "pick_score": -0.899,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N21_t2.wav",
@@ -3432,7 +4117,8 @@
      "heard": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 0.837
+     "pick_score": 0.837,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N21_t3.wav",
@@ -3467,7 +4153,97 @@
      "heard": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.31
+     "pick_score": -0.31,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N21_t4.wav",
+     "style": "clear, matter-of-fact, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 12.86,
+     "speech_s": 12.83,
+     "wpm_read": 145.0,
+     "f0_median": 99.7,
+     "f0_p90_p10": 2.07,
+     "f0_sentences": [
+      104.8,
+      176.2,
+      99.7,
+      80.6
+     ],
+     "end_st": -0.1,
+     "peak": 0.9,
+     "rate_wps": 3.12,
+     "timbre_dist": 2.14,
+     "wpm": 160.8,
+     "edit_s": 11.57,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 5.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.7)"
+    },
+    {
+     "file": "audio/vo/takes/N21_t5.wav",
+     "style": "clear, matter-of-fact, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 14.11,
+     "speech_s": 14.07,
+     "wpm_read": 132.2,
+     "f0_median": 98.0,
+     "f0_p90_p10": 2.06,
+     "f0_sentences": [
+      113.9,
+      97.8,
+      110.7,
+      88.1
+     ],
+     "end_st": -0.8,
+     "peak": 0.892,
+     "rate_wps": 2.97,
+     "timbre_dist": 1.93,
+     "wpm": 152.1,
+     "edit_s": 12.23,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 6.12,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.4)"
+    },
+    {
+     "file": "audio/vo/takes/N21_t6.wav",
+     "style": "calm, matter-of-fact, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 14.91,
+     "speech_s": 14.9,
+     "wpm_read": 124.8,
+     "f0_median": 103.9,
+     "f0_p90_p10": 1.46,
+     "f0_sentences": [
+      105.1,
+      121.4,
+      103.9,
+      85.6
+     ],
+     "end_st": -0.7,
+     "peak": 0.87,
+     "rate_wps": 2.86,
+     "timbre_dist": 1.54,
+     "wpm": 144.1,
+     "edit_s": 12.91,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pitch high 103.9 Hz"
+     ],
+     "name_notes": [],
+     "rank_z": 5.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.9)"
     }
    ],
    "pick": 2,
@@ -3511,7 +4287,8 @@
      "heard": "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.742
+     "pick_score": 3.742,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N22_t2.wav",
@@ -3545,7 +4322,8 @@
      "heard": "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.017
+     "pick_score": -0.017,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N22_t3.wav",
@@ -3577,7 +4355,8 @@
      "heard": "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.126
+     "pick_score": 4.126,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -3622,7 +4401,8 @@
      "heard": "You've been here for five minutes. Have you heard the next note?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.069
+     "pick_score": -2.069,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N23b_t2.wav",
@@ -3653,7 +4433,8 @@
      "heard": "You've been here for five minutes. Have you heard the next note?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.341
+     "pick_score": -0.341,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N23b_t3.wav",
@@ -3686,7 +4467,8 @@
      "heard": "You've been here for five minutes. Have you heard the next note?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.822
+     "pick_score": -3.822,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -3729,7 +4511,8 @@
      "heard": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.008
+     "pick_score": 1.008,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N24a_t2.wav",
@@ -3760,7 +4543,8 @@
      "heard": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.405
+     "pick_score": 2.405,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N24a_t3.wav",
@@ -3791,7 +4575,8 @@
      "heard": "At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.748
+     "pick_score": 2.748,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -3833,7 +4618,8 @@
      "heard": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.069
+     "pick_score": 2.069,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N24b_t2.wav",
@@ -3865,7 +4651,8 @@
      "heard": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.414
+     "pick_score": -1.414,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N24b_t3.wav",
@@ -3897,7 +4684,8 @@
      "heard": "At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.864
+     "pick_score": -0.864,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -3943,7 +4731,8 @@
      "heard": "Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.271
+     "pick_score": -0.271,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N25_t2.wav",
@@ -3975,7 +4764,8 @@
      "heard": "Then one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.342
+     "pick_score": 3.342,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N25_t3.wav",
@@ -4009,7 +4799,8 @@
      "heard": "Then, one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief, too.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 0.307
+     "pick_score": 0.307,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -4060,7 +4851,8 @@
      "heard": "For a study published in 2014, Alison Wood Brooks asked people to sing in front of a stranger.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.798
+     "pick_score": -0.798,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N28a_t2.wav",
@@ -4095,12 +4887,10 @@
      "rank_like": "a voice-over narration (z +4.1)",
      "pre_score": 2.207,
      "heard": "For a study published in 2014, Allison Woodbrooks asked people to sing in front of a stranger.",
-     "word_errors": 2,
-     "ops": [
-      "-wood",
-      "brooks->woodbrooks"
-     ],
-     "pick_score": -17.793
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.207,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N28a_t3.wav",
@@ -4139,13 +4929,14 @@
      "heard": "For a study published in 2014, Alison Wood Brooks asked people to sing in front of a stranger.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -2.191
+     "pick_score": -2.191,
+     "pace_held": true
     }
    ],
-   "pick": 1,
-   "scored_pick": 1,
-   "retake": true,
-   "why": "pitch high 104.5 Hz"
+   "pick": 2,
+   "scored_pick": 2,
+   "retake": false,
+   "why": "best score"
   },
   "N28b": {
    "row": 28,
@@ -4184,7 +4975,8 @@
      "heard": "Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.19
+     "pick_score": 4.19,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N28b_t2.wav",
@@ -4217,7 +5009,8 @@
      "heard": "Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.1
+     "pick_score": 3.1,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N28b_t3.wav",
@@ -4250,7 +5043,8 @@
      "heard": "Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.95
+     "pick_score": 2.95,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -4294,7 +5088,8 @@
      "heard": "Did they feel less anxious?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.137
+     "pick_score": -3.137,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N28c_t2.wav",
@@ -4326,7 +5121,8 @@
      "heard": "Did they feel less anxious?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.539
+     "pick_score": -4.539,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N28c_t3.wav",
@@ -4360,7 +5156,90 @@
      "ops": [
       "did->do"
      ],
-     "pick_score": -11.658
+     "pick_score": -11.658,
+     "pace_held": false
+    },
+    {
+     "file": "audio/vo/takes/N28c_t4.wav",
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 2.21,
+     "speech_s": 2.2,
+     "wpm_read": 136.4,
+     "f0_median": 100.9,
+     "f0_p90_p10": 1.38,
+     "f0_sentences": [
+      100.9
+     ],
+     "end_st": -0.3,
+     "peak": 0.727,
+     "rate_wps": 2.58,
+     "timbre_dist": 3.0,
+     "wpm": 137.6,
+     "edit_s": 2.18,
+     "breaks_moved_s": 0.0,
+     "pace_held": false,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 3.36,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.5)"
+    },
+    {
+     "file": "audio/vo/takes/N28c_t5.wav",
+     "style": "calm, dry, a plain question, low and even",
+     "ends": "?",
+     "seconds": 2.41,
+     "speech_s": 2.35,
+     "wpm_read": 127.7,
+     "f0_median": 78.7,
+     "f0_p90_p10": 1.11,
+     "f0_sentences": [
+      78.7
+     ],
+     "end_st": 0.1,
+     "peak": 0.69,
+     "rate_wps": 2.49,
+     "timbre_dist": 3.29,
+     "wpm": 140.8,
+     "edit_s": 2.13,
+     "breaks_moved_s": 0.0,
+     "pace_held": false,
+     "flags": [
+      "pitch low 78.7 Hz"
+     ],
+     "name_notes": [],
+     "rank_z": 3.12,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)"
+    },
+    {
+     "file": "audio/vo/takes/N28c_t6.wav",
+     "style": "calm, dry, a plain question, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 2.3,
+     "speech_s": 2.28,
+     "wpm_read": 131.6,
+     "f0_median": 112.0,
+     "f0_p90_p10": 1.38,
+     "f0_sentences": [
+      111.3
+     ],
+     "end_st": -3.8,
+     "peak": 0.842,
+     "rate_wps": 2.19,
+     "timbre_dist": 2.49,
+     "wpm": 139.5,
+     "edit_s": 2.15,
+     "breaks_moved_s": 0.0,
+     "pace_held": false,
+     "flags": [
+      "pitch high 112.0 Hz"
+     ],
+     "name_notes": [],
+     "rank_z": 3.38,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)"
     }
    ],
    "pick": 1,
@@ -4404,7 +5283,8 @@
      "heard": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well, a slightly awkward finding for a machine-selling relief.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.662
+     "pick_score": 3.662,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N29_t2.wav",
@@ -4436,7 +5316,8 @@
      "heard": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine selling relief.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.6
+     "pick_score": 3.6,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N29_t3.wav",
@@ -4468,7 +5349,8 @@
      "heard": "There was no clear difference in reported anxiety between the groups. In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine-selling relief.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.356
+     "pick_score": 4.356,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -4513,7 +5395,8 @@
      "heard": "think of the message you've written 10 times and never sent. What gets easier when you close it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.759
+     "pick_score": -1.759,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N30_t2.wav",
@@ -4544,7 +5427,8 @@
      "heard": "Think of the message you've written 10 times and never sent. What gets easier when you close it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.822
+     "pick_score": 1.822,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N30_t3.wav",
@@ -4575,7 +5459,8 @@
      "heard": "Think of the message you've written 10 times and never sent. What gets easier when you close it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.44
+     "pick_score": 2.44,
+     "pace_held": true
     }
    ],
    "pick": 3,
@@ -4608,16 +5493,19 @@
      "wpm": 194.4,
      "edit_s": 4.32,
      "breaks_moved_s": 0.0,
-     "flags": [],
+     "flags": [
+      "pace fast 194.4 wpm"
+     ],
      "name_notes": [],
      "rank_z": 4.22,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +5.0)",
-     "pre_score": -0.15,
+     "pre_score": -3.15,
      "heard": "And what do you never get to find out if you keep closing it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.15
+     "pick_score": -3.15,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N31_t2.wav",
@@ -4638,16 +5526,19 @@
      "wpm": 210.5,
      "edit_s": 3.99,
      "breaks_moved_s": 0.0,
-     "flags": [],
+     "flags": [
+      "pace fast 210.5 wpm"
+     ],
      "name_notes": [],
      "rank_z": 3.87,
      "rank_verdict": "strong",
      "rank_like": "a voice-over narration (z +4.7)",
-     "pre_score": -0.483,
+     "pre_score": -3.483,
      "heard": "And what do you never get to find out if you keep closing it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.483
+     "pick_score": -3.483,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N31_t3.wav",
@@ -4679,13 +5570,99 @@
      "heard": "And what do you never get to find out if you keep closing it?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -4.681
+     "pick_score": -4.681,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N31_t4.wav",
+     "style": "gentle, a quiet question to the listener, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 4.92,
+     "speech_s": 4.91,
+     "wpm_read": 171.1,
+     "f0_median": 93.3,
+     "f0_p90_p10": 1.75,
+     "f0_sentences": [
+      93.3
+     ],
+     "end_st": 0.5,
+     "peak": 0.809,
+     "rate_wps": 3.64,
+     "timbre_dist": 3.72,
+     "wpm": 194.9,
+     "edit_s": 4.31,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pace fast 194.9 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 4.84,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)"
+    },
+    {
+     "file": "audio/vo/takes/N31_t5.wav",
+     "style": "calm, dry, a plain question, every word given its time, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 5.54,
+     "speech_s": 5.53,
+     "wpm_read": 151.9,
+     "f0_median": 112.0,
+     "f0_p90_p10": 1.53,
+     "f0_sentences": [
+      112.0
+     ],
+     "end_st": -2.5,
+     "peak": 0.816,
+     "rate_wps": 3.23,
+     "timbre_dist": 4.58,
+     "wpm": 179.5,
+     "edit_s": 4.68,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pitch high 112.0 Hz",
+      "pace fast 179.5 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 3.02,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.8)"
+    },
+    {
+     "file": "audio/vo/takes/N31_t6.wav",
+     "style": "calm, observational, a quiet question, low and even, at a slow, deliberate pace",
+     "ends": "?",
+     "seconds": 4.45,
+     "speech_s": 4.44,
+     "wpm_read": 189.2,
+     "f0_median": 88.6,
+     "f0_p90_p10": 1.62,
+     "f0_sentences": [
+      88.6
+     ],
+     "end_st": -1.3,
+     "peak": 0.8,
+     "rate_wps": 3.75,
+     "timbre_dist": 3.93,
+     "wpm": 201.9,
+     "edit_s": 4.16,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [
+      "pace fast 201.9 wpm"
+     ],
+     "name_notes": [],
+     "rank_z": 4.67,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)"
     }
    ],
    "pick": 1,
    "scored_pick": 1,
-   "retake": false,
-   "why": "best score"
+   "retake": true,
+   "why": "pace fast 194.4 wpm"
   },
   "N32a": {
    "row": 32,
@@ -4724,7 +5701,8 @@
      "heard": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 0.222
+     "pick_score": 0.222,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N32a_t2.wav",
@@ -4755,7 +5733,8 @@
      "heard": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.206
+     "pick_score": 4.206,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N32a_t3.wav",
@@ -4786,7 +5765,8 @@
      "heard": "When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.556
+     "pick_score": 3.556,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -4828,7 +5808,8 @@
      "heard": "That was the play button.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 0.416
+     "pick_score": 0.416,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N32b_t2.wav",
@@ -4860,7 +5841,8 @@
      "heard": "That was the play button.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -3.468
+     "pick_score": -3.468,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N32b_t3.wav",
@@ -4892,7 +5874,8 @@
      "ops": [
       "+and"
      ],
-     "pick_score": -9.935
+     "pick_score": -9.935,
+     "pace_held": false
     }
    ],
    "pick": 1,
@@ -4936,7 +5919,8 @@
      "heard": "Occasionally it was also the repeat button.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.752
+     "pick_score": -1.752,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N32c_t2.wav",
@@ -4968,7 +5952,8 @@
      "heard": "Occasionally, it was also the repeat button.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.005
+     "pick_score": -1.005,
+     "pace_held": false
     },
     {
      "file": "audio/vo/takes/N32c_t3.wav",
@@ -4998,7 +5983,8 @@
      "heard": "Occasionally it was also the repeat button.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.128
+     "pick_score": 1.128,
+     "pace_held": false
     }
    ],
    "pick": 3,
@@ -5043,7 +6029,8 @@
      "heard": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.871
+     "pick_score": 1.871,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N33_t2.wav",
@@ -5078,7 +6065,8 @@
      "heard": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.315
+     "pick_score": -1.315,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N33_t3.wav",
@@ -5111,7 +6099,8 @@
      "heard": "Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as carry me. That's all she remembers.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 1.591
+     "pick_score": 1.591,
+     "pace_held": true
     }
    ],
    "pick": 1,
@@ -5156,7 +6145,8 @@
      "heard": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.883
+     "pick_score": -1.883,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N34_t2.wav",
@@ -5189,7 +6179,8 @@
      "heard": "Of course it is. All those years. By the time Nora got to the next line, her little sister was asleep.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -1.731
+     "pick_score": -1.731,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N34_t3.wav",
@@ -5222,7 +6213,89 @@
      "heard": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": -0.197
+     "pick_score": -0.197,
+     "pace_held": true
+    },
+    {
+     "file": "audio/vo/takes/N34_t4.wav",
+     "style": "calm, quiet, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 10.15,
+     "speech_s": 10.14,
+     "wpm_read": 124.3,
+     "f0_median": 88.9,
+     "f0_p90_p10": 1.41,
+     "f0_sentences": [
+      null,
+      88.9
+     ],
+     "end_st": -0.3,
+     "peak": 0.871,
+     "rate_wps": 3.06,
+     "timbre_dist": 2.81,
+     "wpm": 165.8,
+     "edit_s": 7.6,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 4.91,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)"
+    },
+    {
+     "file": "audio/vo/takes/N34_t5.wav",
+     "style": "calm, quiet, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 9.93,
+     "speech_s": 9.92,
+     "wpm_read": 127.0,
+     "f0_median": 95.2,
+     "f0_p90_p10": 1.35,
+     "f0_sentences": [
+      null,
+      95.2
+     ],
+     "end_st": -0.4,
+     "peak": 0.875,
+     "rate_wps": 2.79,
+     "timbre_dist": 2.97,
+     "wpm": 149.1,
+     "edit_s": 8.45,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 4.89,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)"
+    },
+    {
+     "file": "audio/vo/takes/N34_t6.wav",
+     "style": "calm, quiet, low and even, at a slow, deliberate pace",
+     "ends": ".",
+     "seconds": 10.04,
+     "speech_s": 10.04,
+     "wpm_read": 125.5,
+     "f0_median": 96.1,
+     "f0_p90_p10": 1.52,
+     "f0_sentences": [
+      null,
+      96.1
+     ],
+     "end_st": 1.2,
+     "peak": 0.866,
+     "rate_wps": 2.75,
+     "timbre_dist": 3.09,
+     "wpm": 137.0,
+     "edit_s": 9.2,
+     "breaks_moved_s": 0.0,
+     "pace_held": true,
+     "flags": [],
+     "name_notes": [],
+     "rank_z": 6.01,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +6.0)"
     }
    ],
    "pick": 3,
@@ -5271,7 +6344,8 @@
       "+nora",
       "nora's->has"
      ],
-     "pick_score": -19.98
+     "pick_score": -19.98,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N35_t2.wav",
@@ -5303,7 +6377,8 @@
      "heard": "Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 4.057
+     "pick_score": 4.057,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N35_t3.wav",
@@ -5335,7 +6410,8 @@
      "heard": "Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister?",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.211
+     "pick_score": 3.211,
+     "pace_held": true
     }
    ],
    "pick": 2,
@@ -5381,7 +6457,8 @@
      "ops": [
       "laughed->left"
      ],
-     "pick_score": -6.071
+     "pick_score": -6.071,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N36_t2.wav",
@@ -5413,7 +6490,8 @@
      "heard": "At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 3.555
+     "pick_score": 3.555,
+     "pace_held": true
     },
     {
      "file": "audio/vo/takes/N36_t3.wav",
@@ -5445,7 +6523,8 @@
      "heard": "At twelve, Nora had no say in who laughed. Sixteen years later, she still can't choose when that memory comes back. She can choose who hears the next note.",
      "word_errors": 0,
      "ops": [],
-     "pick_score": 2.781
+     "pick_score": 2.781,
+     "pace_held": true
     }
    ],
    "pick": 2,
