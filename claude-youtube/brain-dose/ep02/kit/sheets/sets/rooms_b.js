@@ -33,10 +33,10 @@ window.SHEET = function (S) {
   };
   const tuck = r => ({ arm: 'tuck', from: 'offer', u: 1, to: r.anchors.underCounter });
   panel(X[2], Y0, W, { set: 'machineSpace', cam: 'wide', cast: mach('machine'), front: false, title: 'machineSpace: wide (Machine\'s prop at s 3.6 on anchors.machine)' });
-  panel(sx(2, 0), sy(0), w, { set: 'machineSpace', cam: 'machine', cast: mach('machine', tuck), front: false, title: 'machine: arm tuck to underCounter', size: 17 });
-  panel(sx(2, 1), sy(1), w, { set: 'machineSpace', cam: 'machine', cast: mach('machine', tuck), title: 'the same, then front() (row 29)', size: 17 });
+  panel(sx(2, 0), sy(0), w, { set: 'machineSpace', cam: 'machine', cast: mach('machine', tuck), title: 'machine: tuck to underCounter, then front()', size: 17 });
+  panel(sx(2, 1), sy(1), w, { set: 'machineSpace', cam: 'slot', cast: mach('machine'), front: false, title: 'slot (the lip a ticket tucks under)', size: 17 });
   panel(sx(2, 2), sy(2), w, { set: 'machineSpace', cam: 'aside', cast: mach('aside'), front: false, title: 'aside (anchors.aside; console in the niche)', size: 17 });
-  panel(sx(2, 3), sy(3), w, { set: 'machineSpace', cam: 'slot', cast: mach('machine'), front: false, title: 'slot (the lip a ticket tucks under)', size: 17 });
+  panel(sx(2, 3), sy(3), w, { set: 'machineSpace', cam: 'wide', opts: { niche: false }, front: false, title: 'niche: false (bare, for the six notes)', size: 17 });
   // ---- the desk prop
   const dx = sx(2, 4), dy = sy(4), dw = 2 * w + 20, dh = 225;
   g.fillStyle = TOK.moss; g.fillRect(dx, dy, dw, dh); g.strokeStyle = TOK.ink; g.lineWidth = 2; g.strokeRect(dx, dy, dw, dh);
