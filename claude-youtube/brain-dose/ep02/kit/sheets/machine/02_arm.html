@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 machine: arm and states</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../machine.js"></script>
+<script src="sheet.js"></script>
+<script>
+(async () => {
+  await SH.ready();
+  SH.start(2560, 1440, 'The Relief Machine · arm poses and states', 'arm: rest | take | offer {to} | offerUs | tuck {to} | rise | wait, each with u 0-1 (from: the pose it leaves) · red dots = returned anchors (tip, slot, ticket, button, gearWindow, feed) · blue ring = the page point passed as `to`');
+  const big = (i, j, lab, o, extra) => SH.cell(40 + i * 280, 190 + j * 318, 540, 560, 0.5, T.forest, lab, (g, w, h) => {
+    const by = 440; g.fillStyle = T.forestDeep; g.fillRect(0, by, w, h - by); SH.surface(g, by, w);
+    const x = o.x == null ? w / 2 - 40 : o.x;
+    if (o.to) { g.strokeStyle = T.slatePale; g.lineWidth = 3; g.beginPath(); g.arc(o.to.x, o.to.y, 13, 0, 7); g.stroke(); }
+    const a = K.machine(g, x, by, 4, o);
+    (extra || ['tip']).forEach(k => { const p = a[k]; if (p) SH.dot(g, p, T.rec, 6); });
+    return a;
+  });
+  const tk = {};
+  // row 0: the arm
+  big(0, 0, 'rest', {});
+  big(1, 0, 'print .5', { print: 0.5 }, ['slot', 'ticket']);
+  big(2, 0, 'print 1 · take u .6', { print: 1, arm: 'take', u: 0.6 }, ['tip', 'slot']);
+  big(3, 0, 'take u 1 (grip closes)', { print: 1, arm: 'take', u: 1 });
+  big(4, 0, 'offer u .35 from take', { arm: 'offer', from: 'take', u: 0.35, print: 1 }, ['tip', 'ticket']);
+  big(5, 0, 'offer u .7 from take', { arm: 'offer', from: 'take', u: 0.7, print: 1 }, ['tip', 'ticket']);
+  big(6, 0, 'offer u 1 (default point)', { arm: 'offer', from: 'take', u: 1 }, ['tip', 'ticketFree']);
+  big(7, 0, 'offer to: a high point', { arm: 'offer', to: { x: 470, y: 120 } }, ['tip', 'ticketFree']);
+  big(8, 0, 'offer to: a low point', { arm: 'offer', to: { x: 480, y: 330 } }, ['tip', 'ticketFree']);
+  // row 1
+  big(0, 1, 'wait (t 0)', { arm: 'wait', t: 0 });
+  big(1, 1, 'wait (t 2/12: the small nod)', { arm: 'wait', t: 2 / 12 });
+  big(2, 1, 'tuck u .5 from offer', { arm: 'tuck', from: 'offer', u: 0.5, to: { x: 330, y: 500 } });
+  big(3, 1, 'tuck u 1 (to: under the counter)', { arm: 'tuck', to: { x: 330, y: 500 } });
+  big(4, 1, 'rise u .5 from tuck', { arm: 'rise', from: 'tuck', u: 0.5 });
+  big(5, 1, 'rise u 1', { arm: 'rise' });
+  big(6, 1, 'turn 1 · offerUs u .5', { turn: 1, arm: 'offerUs', from: 'rise', u: 0.5, x: 270 }, ['tip', 'ticket']);
+  big(7, 1, 'turn 1 · offerUs', { turn: 1, arm: 'offerUs', x: 270 }, ['tip', 'ticket']);
+  big(8, 1, 'turn .6 · offerUs · seal', { turn: 0.6, arm: 'offerUs', x: 250, ticket: { seal: 1 } }, ['ticketPrint']);
+  // row 2: states
+  big(0, 2, 'feed .25 (paper in at the top)', { feed: 0.25, gear: 3 }, ['feed', 'feedTop']);
+  big(1, 2, 'gear: step 0 | 1 in the window', { gear: 1, turn: -0.2 }, ['gearWindow']);
+  big(2, 2, 'casing .5 · tension 0', { casing: 0.5, tension: 0, turn: -0.2 }, ['gearWindow']);
+  big(3, 2, 'casing 1 · tension 1 (stands tall)', { casing: 1, tension: 1, turn: -0.2 }, ['gearWindow']);
+  big(4, 2, 'stamp 0 → 1 · print 1 · seal', { print: 1, stamp: 1, turn: 0.5, ticket: { seal: 1 } }, ['die']);
+  big(5, 2, 'turn 1.75 · hatch .5', { turn: 1.75, hatch: 0.5 }, ['hatch']);
+  big(6, 2, 'turn 2 · hatch 1 · the button', { turn: 2, hatch: 1 }, ['button']);
+  big(7, 2, 'turn 2 · button pressed, rec', { turn: 2, hatch: 1, button: { press: 1 } }, ['button']);
+  big(8, 2, 'shuffle 0.5 · squeak .5', Object.assign({ squeak: 0.5 }, { shuffle: 0.5, x: 230 + POPW.ep02.machine.walk(0.125, 4, 60).dx }), []);
+  // row 3: small, on night, 1:1
+  SH.head('SMALL · s 1.2 · night · 1:1', 40, 1166);
+  const small = (i, lab, o) => SH.cell(40 + i * 208, 1180, 200, 200, 1, T.night, lab, (g, w, h) => {
+    g.fillStyle = T.nightLit; g.fillRect(0, 160, w, 8); SH.surface(g, 160, w);
+    K.machine(g, o.x == null ? 80 : o.x, 160, 1.2, o);
+  });
+  small(0, 'rest', {}); small(1, 'print 1', { print: 1 }); small(2, 'take', { print: 1, arm: 'take' });
+  small(3, 'offer', { arm: 'offer' }); small(4, 'offer -1', { arm: 'offer', facing: -1, x: 120 }); small(5, 'wait', { arm: 'wait' });
+  small(6, 'tuck', { arm: 'tuck', to: { x: 110, y: 176 } }); small(7, 'rise', { arm: 'rise' }); small(8, 'offerUs', { arm: 'offerUs', turn: 1, x: 100 });
+  small(9, 'casing', { casing: 1, tension: 1, x: 110 }); small(10, 'hatch', { turn: 2, hatch: 1, x: 100 }); small(11, 'feed', { feed: 0.3, x: 100 });
+  window.FRAME_READY = true;
+})();
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 research: Study D</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script>if (new URLSearchParams(location.search).get('all') === '1') document.write(['nora', 'family', 'sets', 'machine'].map(n => '<script src="../../' + n + '.js"><\/script>').join(''));</script>
+<script src="../../research.js"></script>
+<script src="sheet.js"></script>
+<script>
+'use strict';
+// Study D (Brooks 2014, Study 1; rows 27-29): the karaoke console, the score display's build, the question, the finding.
+// Every chart cell is POPW.ep02.studyD at its DEFAULT cues, t = the label's seconds. Cells are 480 px wide.
+const K = POPW.ep02, T = K.TOK, C = K.studyD.CUES;
+BDR.setEdge(32);
+const D = (label, t, note, extra) => ({ label, note, draw: g => K.studyD(g, null, Object.assign({ t }, extra || {})) });
+// the machine's space, stood in for by a plain forest field and a counter line (Sets draws the real one)
+function space(g) { g.fillStyle = T.forest; g.fillRect(0, 0, 1920, 1080); g.strokeStyle = T.line; g.lineWidth = 2.75; g.beginPath(); g.moveTo(0, 820); g.lineTo(1920, 820); g.stroke(); g.fillStyle = T.forestDeep; g.fillRect(0, 822, 1920, 258); }
+function consoleShot(g, t, scr, from) {
+  space(g); const a = K.karaoke(g, 1180, 820, 1.25, { t, screen: scr });
+  // the Relief Machine stands to its left: a dashed place only (Machine draws it)
+  g.save(); g.setLineDash([14, 10]); g.strokeStyle = T.line; g.lineWidth = 2.5; g.strokeRect(520, 520, 330, 300); g.restore();
+  return a;
+}
+const cells = [
+  { label: 'karaoke(g, 1180, 820, 1.25) screen idle', note: 'row 27: beside the machine (dashed place); forest field stand-in', bg: T.forest, draw: g => { consoleShot(g, 0.5, 'idle'); } },
+  { label: 'open 0.5: the display leaves the screen', note: 'studyD {from: anchors.screen, open}', bg: T.forest, draw: g => { const a = consoleShot(g, 0, 'score'); K.studyD(g, null, { from: a.screen, open: 0.5 }); } },
+  D('t 0.75  source', 0.75, 'card D wiping in: whole words only'),
+  D('t 1.25  axis', 1.25, 'grid draws, 4 drawings'),
+  D('t 2.0  title', 2.0, 'MEAN ACCURACY tag; ticks'),
+  D('t 6.17  excited (bar growing)', 6.17, 'no value while it grows'),
+  D('t 7.0  EXCITED 80.52%', 7.0),
+  D('t 9.0  ANXIOUS 52.98%', 9.0, 'second named, third place'),
+  D('t 11.5  NO STATEMENT 69.27%', 11.5),
+  Object.assign(D('t 13  note; the HOLD', 13, 'guides: title safe, caption band'), { guides: true }),
+  D('t 15.0  highest: a pop on 80.52%', 15.0),
+  D('t 21.9  end of drift (3%)', 21.9, 'the card stays put'),
+  D('t 22.17  close', 22.17, 'bars sink, 4 drawings'),
+  D('t 22.6  question', 22.6),
+  D('t 23.3  scale: seven circles', 23.3, 'no numbers'),
+  D('t 26  finding', 26),
+  D('t 26  marks: true (opt-in)', 26, 'means 4.81 / 4.92 / 4.97 of 7', { marks: true }),
+  { label: 'anxietyCard(g, 1180, 400, .62) in the space', note: 'question 52 px, finding 32 px', bg: T.forest, draw: g => { space(g); K.karaoke(g, 420, 820, 1.1, { screen: 'off' }); K.anxietyCard(g, 1220, 420, 0.62, {}); } },
+  { label: 'karaoke screens: off / idle / score', note: 's 0.8', bg: T.forest, draw: g => { space(g); ['off', 'idle', 'score'].forEach((s, i) => K.karaoke(g, 400 + i * 560, 820, 0.8, { screen: s, t: 1 })); } },
+  { label: 'studyD in a box (960 x 540), edge', note: 'a card in the space; chart at half size', bg: T.forest, draw: g => { space(g); K.studyD(g, { x: 480, y: 150, w: 960, h: 540 }, { t: 13, edge: true }); } },
+];
+SHEET.run({ title: 'Study D: the karaoke console and the score display', sub: 'POPW.ep02.studyD(g, box, {t, cues}) at default cues ' + JSON.stringify(C).replace(/"/g, '').replace(/,/g, ', ') + '  ·  cells 480 px wide', cells });
+</script>
+</body></html>

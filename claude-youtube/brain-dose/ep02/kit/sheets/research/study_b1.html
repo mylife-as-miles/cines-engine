@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 research: Study B, rows 17-18</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script>if (new URLSearchParams(location.search).get('all') === '1') document.write(['nora', 'family', 'sets', 'machine'].map(n => '<script src="../../' + n + '.js"><\/script>').join(''));</script>
+<script src="../../research.js"></script>
+<script src="sheet.js"></script>
+<script>
+'use strict';
+// Study B (Lovibond et al. 2009), rows 17-18: one square and one button; two identical screens turn round and back.
+// Cells are POPW.ep02.studyBSquare / studyBScreens at their DEFAULT cues, t = the label's seconds. 480 px wide.
+const K = POPW.ep02, T = K.TOK;
+BDR.setEdge(32);
+const S = (label, t, note, extra) => ({ label: 'square  ' + label, note, draw: g => K.studyBSquare(g, null, Object.assign({ t }, extra || {})) });
+const V = (label, t, note, extra) => ({ label: 'screens  ' + label, note, draw: g => K.studyBScreens(g, null, Object.assign({ t }, extra || {})) });
+const cells = [
+  S('t 0.1  a dashed place', 0.1),
+  S('t 0.25  light', 0.25, 'a pop and flat ticks, 2 drawings'),
+  S('t 2.6  means', 2.6, 'this square means a shock'),
+  S('t 5.0  button', 5.0),
+  Object.assign(S('t 7.5  ask: the HOLD', 7.5, 'the finger hovers; guides'), { guides: true }),
+  S('t 9.0  press (first drawing)', 9.0),
+  S('t 9.2  pressed', 9.2, 'the cap sinks'),
+  S('t 10.0  noShock', 10.0, 'the mark goes dashed; ticks'),
+  S('t 11  after', 11, 'the finger has lifted'),
+  { label: 'square  t 10.2  dark: true', note: 'on a forest ground (the page paints it)', bg: T.forest, draw: g => { K.studyBSquare(g, null, { t: 10.2, dark: true }); } },
+  V('t 0.5  in', 0.5, 'two identical screens'),
+  V('t 1.08  turn (drawing 2)', 1.08),
+  V('t 1.25  turn (edge-on / past it)', 1.25),
+  V('t 1.7  backs', 1.7, 'one cable in, one loose'),
+  V('t 2.4  cable', 2.4, 'the loose plug rocks'),
+  V('t 5.17  back (turning)', 5.17),
+  V('t 6.5  same', 6.5, 'both squares pop'),
+  Object.assign(V('t 8  hold', 8, 'guides'), { guides: true }),
+  V('loose: 0', 2.0, 'the other one', { loose: 0 }),
+  { label: 'pieces at 1:1', note: 'labSquare lit / dashed, shockMark / ghost, labButton rest / pressed / ghost, labFinger, thoughtBubble', draw: g => {
+    K.labSquare(g, 200, 250, 220, { colour: 'burnt', rays: 1 }); K.labSquare(g, 480, 250, 220, { colour: 'slate' }); K.labSquare(g, 760, 250, 220, { colour: 'moss' }); K.labSquare(g, 1040, 250, 220, { colour: 'plum' }); K.labSquare(g, 1320, 250, 220, { colour: 'burnt', lit: 0 });
+    K.shockMark(g, 1560, 250, 2.4); K.shockMark(g, 1740, 250, 2.4, { ghost: true });
+    K.labButton(g, 240, 820, 2); K.labButton(g, 640, 820, 2, { press: 1 }); K.labButton(g, 1040, 820, 2, { ghost: true });
+    K.labFinger(g, 240, 560, 1.6, { rot: 0.42 });
+    K.thoughtBubble(g, 1520, 700, 520, 300, { to: { x: 1200, y: 960 } }); K.shockMark(g, 1520, 700, 1.6);
+  } },
+];
+SHEET.run({ title: 'Study B, rows 17-18: the square, the button, the two screens', sub: 'studyBSquare cues ' + JSON.stringify(K.studyBSquare.CUES).replace(/"/g, '').replace(/,/g, ', ') + '  ·  studyBScreens cues ' + JSON.stringify(K.studyBScreens.CUES).replace(/"/g, '').replace(/,/g, ', '), cells });
+</script>
+</body></html>

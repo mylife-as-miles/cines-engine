@@ -540,10 +540,18 @@
      "pick_score": 3.978
     }
    ],
-   "pick": 5,
+   "pick": 4,
    "scored_pick": 5,
    "retake": false,
-   "why": "best score"
+   "why": "for the length: t4 (127.0 wpm) over the scored t5 (137.8 wpm); both clean, score 3.346 against 4.122",
+   "for_length": {
+    "scored_pick": 5,
+    "won_s": 1.038,
+    "score": [
+     4.122,
+     3.346
+    ]
+   }
   },
   "N05": {
    "row": 5,
@@ -656,10 +664,18 @@
      "pace_held": true
     }
    ],
-   "pick": 1,
+   "pick": 3,
    "scored_pick": 1,
    "retake": false,
-   "why": "best score"
+   "why": "for the length: t3 (146.7 wpm) over the scored t1 (162.3 wpm); both clean, score 2.786 against 3.958",
+   "for_length": {
+    "scored_pick": 1,
+    "won_s": 1.18,
+    "score": [
+     3.958,
+     2.786
+    ]
+   }
   },
   "N06": {
    "row": 6,
@@ -770,10 +786,18 @@
      "pace_held": true
     }
    ],
-   "pick": 1,
+   "pick": 3,
    "scored_pick": 1,
    "retake": false,
-   "why": "best score"
+   "why": "for the length: t3 (133.9 wpm) over the scored t1 (150.8 wpm); both clean, score 4.017 against 4.154",
+   "for_length": {
+    "scored_pick": 1,
+    "won_s": 1.41,
+    "score": [
+     4.154,
+     4.017
+    ]
+   }
   },
   "N07a": {
    "row": 7,
@@ -1262,7 +1286,12 @@
      "name_notes": [],
      "rank_z": 5.43,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.1)"
+     "rank_like": "a voice-over narration (z +6.1)",
+     "pre_score": 2.948,
+     "heard": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.948
     },
     {
      "file": "audio/vo/takes/N13_t5.wav",
@@ -1291,7 +1320,12 @@
      "name_notes": [],
      "rank_z": 5.09,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 2.87,
+     "heard": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.87
     },
     {
      "file": "audio/vo/takes/N13_t6.wav",
@@ -1322,13 +1356,18 @@
      "name_notes": [],
      "rank_z": 4.82,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.4)"
+     "rank_like": "a voice-over narration (z +5.4)",
+     "pre_score": -1.502,
+     "heard": "Let's see if I can get this little machine to work for you. In a moment, I'd like you to sing the next note, out loud, wherever you are.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.502
     }
    ],
-   "pick": 1,
-   "scored_pick": 1,
-   "retake": true,
-   "why": "pitch high 104.5 Hz; pace fast 197.7 wpm"
+   "pick": 4,
+   "scored_pick": 4,
+   "retake": false,
+   "why": "best score"
   },
   "N18": {
    "row": 18,
@@ -1612,7 +1651,12 @@
      "phones": "p iː ɾ ɚ l ʌ v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl ɛ ɹ ə n m aɪ n ɑːɹ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ ʃ tʃ ə n ɪ n t uː θ aʊ z ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w ɛ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː",
      "rank_z": 4.99,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 0.06,
+     "heard": "Peter Lovabond, Christopher Mitchell, Aaron Minard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.06
     },
     {
      "file": "audio/vo/takes/N19_t5.wav",
@@ -1646,7 +1690,14 @@
      "phones": "p iː ɾ ɚ l ʌ v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl æ ɹ ə n m aɪ ɚ d æ l ɪ s ə n b ɹ eɪ d i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ s tʃ ə n ɪ n t uː θ aʊ z ə n d ə n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w eɪ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː k",
      "rank_z": 5.8,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 3.826,
+     "heard": "Peter Lovebond, Christopher Mitchell, Aaron Mayard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 1,
+     "ops": [
+      "minard->mayard"
+     ],
+     "pick_score": -6.174
     },
     {
      "file": "audio/vo/takes/N19_t6.wav",
@@ -1684,13 +1735,21 @@
      "phones": "p iː ɾ ɚ l ɑː v ə b ɑː n d k ɹ ɪ s t ɪ f ɚ m ɪ tʃ əl æ ɹ ə n m ə n ɑːɹ d æ l ɪ s ə n b ɹ eɪ ɾ i æ n d ɹ ɑː s m ɛ n z i z t ɛ s t ᵻ d ð æ t k w ɛ s tʃ ə n ɪ n t uː θ aʊ z ə n d n aɪ n f ɜː s t p iː p əl l ɜː n d w ɪ tʃ k ʌ l ɚ d s k w ɛ z p ɹ ə d ɪ k t ᵻ d ɐ ʃ ɑː k",
      "rank_z": 4.54,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.2)"
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": -0.649,
+     "heard": "Peter Lavabond, Christopher Mitchell, Aaron Menard, Alison Brady, and Ross Menzies tested that question in 2009. First, people learned which colored squares predicted a shock.",
+     "word_errors": 2,
+     "ops": [
+      "lovibond->lavabond",
+      "minard->menard"
+     ],
+     "pick_score": -20.649
     }
    ],
    "pick": 2,
    "scored_pick": 2,
    "retake": true,
-   "why": "'two thousand and nine' not heard in the take's own spelling"
+   "why": "no take has all of it. t2 (picked) says every name as the guide has it (LUV-uh-bond, MIN-erd, MEN-zeez) but the year as 'two thousand nine', without the 'and'; t1 says the 'and' but Lovibond in two syllables ('Lovebond') and Minard as 'Menard'; t5 says the 'and' but Minard as 'Myerd'; t3, t4 and t6 drop the 'and' and miss a name. The names come first"
   },
   "N20": {
    "row": 20,
@@ -2810,10 +2869,18 @@
      "pace_held": true
     }
    ],
-   "pick": 1,
+   "pick": 3,
    "scored_pick": 1,
    "retake": false,
-   "why": "best score"
+   "why": "for the length: t3 (134.9 wpm) over the scored t1 (158.9 wpm); both clean, score 4.139 against 4.328",
+   "for_length": {
+    "scored_pick": 1,
+    "won_s": 1.68,
+    "score": [
+     4.328,
+     4.139
+    ]
+   }
   },
   "N01b": {
    "row": 1,
@@ -3710,10 +3777,18 @@
      "pace_held": true
     }
    ],
-   "pick": 3,
+   "pick": 2,
    "scored_pick": 3,
    "retake": false,
-   "why": "best score"
+   "why": "for the length: t2 (145.2 wpm) over the scored t3 (154.8 wpm); both clean, score 3.145 against 3.439",
+   "for_length": {
+    "scored_pick": 3,
+    "won_s": 0.77,
+    "score": [
+     3.439,
+     3.145
+    ]
+   }
   },
   "N14": {
    "row": 14,
@@ -4183,7 +4258,12 @@
      "name_notes": [],
      "rank_z": 5.35,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.7)"
+     "rank_like": "a voice-over narration (z +5.7)",
+     "pre_score": 3.169,
+     "heard": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.169
     },
     {
      "file": "audio/vo/takes/N21_t5.wav",
@@ -4212,7 +4292,12 @@
      "name_notes": [],
      "rank_z": 6.12,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.4)"
+     "rank_like": "a voice-over narration (z +6.4)",
+     "pre_score": 4.439,
+     "heard": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.439
     },
     {
      "file": "audio/vo/takes/N21_t6.wav",
@@ -4243,13 +4328,18 @@
      "name_notes": [],
      "rank_z": 5.76,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.9)"
+     "rank_like": "a voice-over narration (z +5.9)",
+     "pre_score": 1.008,
+     "heard": "For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.008
     }
    ],
-   "pick": 2,
-   "scored_pick": 2,
-   "retake": true,
-   "why": "pace fast 180.4 wpm"
+   "pick": 5,
+   "scored_pick": 5,
+   "retake": false,
+   "why": "best score"
   },
   "N22": {
    "row": 22,
@@ -5183,7 +5273,12 @@
      "name_notes": [],
      "rank_z": 3.36,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +3.5)"
+     "rank_like": "a voice-over narration (z +3.5)",
+     "pre_score": 1.137,
+     "heard": "Did they feel less anxious?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.137
     },
     {
      "file": "audio/vo/takes/N28c_t5.wav",
@@ -5211,7 +5306,12 @@
      "name_notes": [],
      "rank_z": 3.12,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +4.1)"
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -3.138,
+     "heard": "Did they feel less anxious?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.138
     },
     {
      "file": "audio/vo/takes/N28c_t6.wav",
@@ -5239,13 +5339,18 @@
      "name_notes": [],
      "rank_z": 3.38,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +3.9)"
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": -4.368,
+     "heard": "Did they feel less anxious?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.368
     }
    ],
-   "pick": 1,
-   "scored_pick": 1,
-   "retake": true,
-   "why": "pitch high 113.3 Hz"
+   "pick": 4,
+   "scored_pick": 4,
+   "retake": false,
+   "why": "best score"
   },
   "N29": {
    "row": 29,
@@ -5599,7 +5704,12 @@
      "name_notes": [],
      "rank_z": 4.84,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": -2.01,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.01
     },
     {
      "file": "audio/vo/takes/N31_t5.wav",
@@ -5628,7 +5738,12 @@
      "name_notes": [],
      "rank_z": 3.02,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +3.8)"
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": -8.598,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -8.598
     },
     {
      "file": "audio/vo/takes/N31_t6.wav",
@@ -5656,13 +5771,18 @@
      "name_notes": [],
      "rank_z": 4.67,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.0)"
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -2.617,
+     "heard": "And what do you never get to find out if you keep closing it?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.617
     }
    ],
-   "pick": 1,
-   "scored_pick": 1,
+   "pick": 4,
+   "scored_pick": 4,
    "retake": true,
-   "why": "pace fast 194.4 wpm"
+   "why": "every take is flagged. t4 (picked) is the closest to Ep01's voice but fast: 194.9 wpm for a 14-word question (the band ends at 170); t3 is in the band (163.4 wpm) but its pitch median is 106.9 Hz (the limit is 102.1); t1, t2, t6 are faster or as fast, t5 fast and high"
   },
   "N32a": {
    "row": 32,
@@ -6103,10 +6223,18 @@
      "pace_held": true
     }
    ],
-   "pick": 1,
+   "pick": 3,
    "scored_pick": 1,
    "retake": false,
-   "why": "best score"
+   "why": "for the length: t3 (127.0 wpm) over the scored t1 (162.5 wpm); both clean, score 1.591 against 1.871",
+   "for_length": {
+    "scored_pick": 1,
+    "won_s": 2.786,
+    "score": [
+     1.871,
+     1.591
+    ]
+   }
   },
   "N34": {
    "row": 34,
@@ -6241,7 +6369,12 @@
      "name_notes": [],
      "rank_z": 4.91,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.0)"
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 2.701,
+     "heard": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.701
     },
     {
      "file": "audio/vo/takes/N34_t5.wav",
@@ -6268,7 +6401,12 @@
      "name_notes": [],
      "rank_z": 4.89,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +5.5)"
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": 3.194,
+     "heard": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.194
     },
     {
      "file": "audio/vo/takes/N34_t6.wav",
@@ -6295,13 +6433,18 @@
      "name_notes": [],
      "rank_z": 6.01,
      "rank_verdict": "strong",
-     "rank_like": "a voice-over narration (z +6.0)"
+     "rank_like": "a voice-over narration (z +6.0)",
+     "pre_score": 4.305,
+     "heard": "Of course it is. All those years, by the time Nora got to the next line, her little sister was asleep.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 4.305
     }
    ],
-   "pick": 3,
-   "scored_pick": 3,
-   "retake": true,
-   "why": "pitch high 108.8 Hz"
+   "pick": 6,
+   "scored_pick": 6,
+   "retake": false,
+   "why": "best score"
   },
   "N35": {
    "row": 35,
@@ -6414,10 +6557,18 @@
      "pace_held": true
     }
    ],
-   "pick": 2,
+   "pick": 3,
    "scored_pick": 2,
    "retake": false,
-   "why": "best score"
+   "why": "for the length: t3 (128.1 wpm) over the scored t2 (165.1 wpm); both clean, score 3.211 against 4.057",
+   "for_length": {
+    "scored_pick": 2,
+    "won_s": 2.84,
+    "score": [
+     4.057,
+     3.211
+    ]
+   }
   },
   "N36": {
    "row": 36,
@@ -6530,7 +6681,7 @@
    "pick": 2,
    "scored_pick": 2,
    "retake": false,
-   "why": "best score"
+   "why": "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in the track (as 'who laughed' on its own); t2 is heard as 'laughed' every way. The phoneme recogniser hears l-ae-f-t in both"
   }
  },
  "ep01_voice": {
@@ -6580,5 +6731,22 @@
    ],
    "how": "vo_ep01.measure's rules: pitch within 10 Hz of the median, timbre within the picks' own spread + 1 dB"
   }
+ },
+ "length": {
+  "target_last_word_s": 485.0,
+  "within_s": 0.5,
+  "row_gap_wanted_s": 1.418,
+  "last_word_s": 484.52,
+  "five_minutes_s": 306.58,
+  "lines_moved": [
+   "N01a",
+   "N04",
+   "N05",
+   "N06",
+   "N11",
+   "N33",
+   "N35"
+  ],
+  "how": "The length (NARRATION.md: the last word at about 8:05 by the between-row gap alone, inside 0.85-1.40 s, and \"five minutes\" inside its window). The takes are never stretched and no pause is; so where the scored picks read too fast for the gap to reach, a line gives up its scored pick for a slower take of its own, only a clean one (no flag, no word error), the cheapest in score for each second won, and only as many as the length needs. Lines picked by hand are left"
  }
 }

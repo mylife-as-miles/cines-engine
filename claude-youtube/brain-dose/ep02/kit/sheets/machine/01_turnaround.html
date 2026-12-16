@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 machine: turnaround</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../machine.js"></script>
+<script src="sheet.js"></script>
+<script>
+(async () => {
+  await SH.ready();
+  SH.start(2560, 1440, 'The Relief Machine · turnaround', 'POPW.ep02.machine(g, x, y, s, {turn, facing, ...}) · origin = base centre on a surface · large s 5 (its own space, forest) · small s 1.25 (bedside table, night)');
+  const turns = [[-0.55, 'turn -.55 (side)'], [0, 'turn 0 · towards Nora'], [0.5, 'turn .5'], [1, 'turn 1 · facing us'], [1.5, 'turn 1.5 (far side)'], [1.75, 'turn 1.75'], [2, 'turn 2 · its back']];
+  SH.head('LARGE · s 5 · forest (shown at 0.6)', 40, 176);
+  turns.forEach(([tn, lab], i) => {
+    SH.cell(40 + i * 356, 190, 580, 760, 0.6, T.forest, lab, (g, w, h) => {
+      g.fillStyle = T.forestDeep; g.fillRect(0, 640, w, h - 640); SH.surface(g, 640, w);
+      K.machine(g, w / 2, 640, 5, { turn: tn });
+    });
+  });
+  SH.head('SMALL · s 1.25 (about 125 px tall) · night · 1:1, and facing -1', 40, 706);
+  turns.forEach(([tn, lab], i) => {
+    SH.cell(40 + i * 200, 720, 190, 200, 1, T.night, lab.split(' · ')[0], (g, w, h) => {
+      g.fillStyle = T.nightLit; g.fillRect(0, 160, w, 8); SH.surface(g, 160, w);
+      K.machine(g, w / 2, 160, 1.25, { turn: tn });
+    });
+  });
+  [[0, 'facing -1 · turn 0'], [0.5, '.5'], [1, '1']].forEach(([tn, lab], i) => {
+    SH.cell(1440 + i * 200, 720, 190, 200, 1, T.night, lab, (g, w, h) => {
+      g.fillStyle = T.nightLit; g.fillRect(0, 160, w, 8); SH.surface(g, 160, w);
+      K.machine(g, w / 2, 160, 1.25, { turn: tn, facing: -1 });
+    });
+  });
+  SH.head('SILHOUETTE · the same drawings as flat shapes', 40, 986);
+  turns.forEach(([tn, lab], i) => {
+    SH.cell(40 + i * 200, 1000, 380, 400, 0.5, T.paper, lab.split(' · ')[0], (g, w, h) => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d');
+      K.machine(q, w / 2, 330, 2.5, { turn: tn });
+      q.globalCompositeOperation = 'source-in'; q.fillStyle = T.ink; q.fillRect(0, 0, w, h);
+      g.drawImage(c, 0, 0);
+    });
+  });
+  SH.head('FACING -1 · large', 1460, 986);
+  [[0, 'facing -1 · turn 0'], [1, 'turn 1'], [2, 'turn 2']].forEach(([tn, lab], i) => {
+    SH.cell(1460 + i * 300, 1000, 580, 760, 0.5, T.forest, lab, (g, w, h) => {
+      g.fillStyle = T.forestDeep; g.fillRect(0, 640, w, h - 640); SH.surface(g, 640, w);
+      K.machine(g, w / 2, 640, 5, { turn: tn, facing: -1 });
+    });
+  });
+  window.FRAME_READY = true;
+})();
+</script>
+</body></html>

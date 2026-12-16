@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 research: Study B, rows 19-21</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script>if (new URLSearchParams(location.search).get('all') === '1') document.write(['nora', 'family', 'sets', 'machine'].map(n => '<script src="../../' + n + '.js"><\/script>').join(''));</script>
+<script src="../../research.js"></script>
+<script src="sheet.js"></script>
+<script>
+'use strict';
+// Study B (Lovibond et al. 2009), rows 19-21: the board. POPW.ep02.studyB at its DEFAULT cues, t = the label's seconds.
+const K = POPW.ep02, T = K.TOK;
+BDR.setEdge(32);
+const TARGET = { x: 1430, y: 880, w: 230, h: 84 };   // a stand-in for the phone's delete button rect (Machine passes the real one)
+const B = (label, t, note, extra) => ({ label, note, draw: g => { const a = K.studyB(g, null, Object.assign({ t }, extra || {})); if (extra && extra.target) { g.save(); g.setLineDash([10, 8]); g.strokeStyle = T.soft; g.lineWidth = 2; g.strokeRect(TARGET.x, TARGET.y, TARGET.w, TARGET.h); g.restore(); } } });
+const cells = [
+  B('t 0.33  source (empty, large)', 0.33, 'card B gives the names room'),
+  B('t 3.0  names: the third lands', 3.0, 'a reading mark under the newest'),
+  Object.assign(B('t 8.0  names, year, journal', 8.0, 'cardBig 1.3; guides'), { guides: true }),
+  B('t 10.1  settle; squares lighting', 10.1, 'card at its normal size'),
+  B('t 12.0  learn', 12.0, 'which squares predicted a shock'),
+  B('t 12.77  follow (on its way)', 12.77),
+  B('t 13.4  the top row', 13.4),
+  B('t 13.77  rows (repeating)', 13.77),
+  B('t 14.6  two rows', 14.6, 'the square means a shock in both'),
+  B('t 16.0  stop', 16.0, 'the shocks leave, quietly'),
+  B('t 20.5  button', 20.5, 'top row: could still press'),
+  B('t 21.2  trial: the press', 21.2, 'bottom: the square on its own'),
+  B('t 21.75  trial: off, the slots pulse', 21.75, 'neither row gets a shock'),
+  B('t 23.0  noButton', 23.0, 'a dashed place: could not'),
+  B('t 26.58  remove', 26.58, 'the button lifts away'),
+  Object.assign(B('t 29  test: the HOLD', 29, 'nobody has a button; guides'), { guides: true }),
+  B('t 32  bubbleA', 32, 'still expects a shock'),
+  B('t 36  bubbleB', 36, 'expects nothing'),
+  B('fold 0.3 (target dashed)', 37, 'opts.fold, opts.target', { fold: 0.3, target: TARGET }),
+  B('fold 0.6, clear 0.5', 37, '', { fold: 0.6, clear: 0.5, target: TARGET }),
+];
+SHEET.run({ title: 'Study B, rows 19-21: card B, the squares, two rows, the test', sub: 'studyB cues ' + JSON.stringify(K.studyB.CUES).replace(/"/g, '').replace(/,/g, ', '), cells });
+</script>
+</body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 Nora 1: three ages</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script src="../../nora.js"></script>
+<script src="sheet_lib.js"></script>
+<script>
+'use strict';
+const C = POPP.ep02, TOK = POPW.ep02.TOK, A = C.SCALE.adult;
+SH.boot(() => {
+  const G = SH.sheet(2560, 1440);
+  SH.head(1, 6, 'One woman at three ages', 'nora28, nora12, nora10 at film size (figure scale 0.93, set scale 1). Same head, hair, fringe and loose strand; the body under it shrinks (0.80 and 0.72 of her adult height).');
+  const fig = (g, id, x, y, o) => C.figure(g, id, Object.assign({ x, y, scale: A, drawing: 0 }, o));
+  const heights = {};
+  // ---- row 1: side by side, neutral and smiling, on paper, with height rules
+  const three = (o, rules) => g => {
+    const y = 700; SH.floor(g, y, TOK.rule);
+    const a = fig(g, 'nora10', 330, y, o), b = fig(g, 'nora12', 640, y, o), c = fig(g, 'nora28', 980, y, o);
+    const d = fig(g, 'nora28', 1300, y, Object.assign({ wear: 'day' }, o));
+    if (rules) for (const [n, i] of [['nora10', a], ['nora12', b], ['nora28', c]]) { heights[n] = y - i.top; g.save(); g.strokeStyle = TOK.rec; g.lineWidth = 1; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(180, i.top); g.lineTo(1450, i.top); g.stroke(); g.restore(); }
+    return c;
+  };
+  SH.sec('THE THREE AGES, SIDE BY SIDE (1:1)', 176, 'left: neutral, with the top of each head ruled. right: smiling (expr smile), facing the other way.');
+  SH.cell(60, 200, 1210, 640, { win: [815, 400, 1340], label: 'about 10 (pyjamas) / 12 (uniform, the red button) / 28 (tonight) / 28 wear: day', sub: 'expr neutral' }, three({}, true));
+  SH.cell(1290, 200, 1210, 640, { win: [815, 400, 1340], label: 'the same four, expr smile', sub: 'facing -1' }, g => {
+    const y = 700; SH.floor(g, y, TOK.rule);
+    fig(g, 'nora28', 330, y, { wear: 'day', expr: 'smile', facing: -1 }); fig(g, 'nora28', 650, y, { expr: 'smile', facing: -1 });
+    fig(g, 'nora12', 990, y, { expr: 'smile', facing: -1 }); fig(g, 'nora10', 1300, y, { expr: 'smile', facing: -1 });
+  });
+  // ---- row 2: each on her own field + heads
+  SH.sec('ON THEIR OWN FIELDS, AND THE HEAD CLOSE (noraFace)', 930, 'night / moss / plum at 1:1; then noraFace at 12 and 28: rest, "me" (sing 5), "boat" (sing 2), the mouth on the same point (red cross)');
+  const fields = [['nora28', TOK.night, TOK.line, 'tonight: night #26334A'], ['nora12', TOK.moss, TOK.ink, 'school: moss #8A8A45'], ['nora10', TOK.plum, TOK.line, 'home: plum #7B5E8C']];
+  fields.forEach((f, i) => SH.cell(60 + i * 214, 950, 200, 420, { bg: f[1], win: [0, -215, 290], label: f[0], sub: f[3] }, g => { SH.floor(g, 0, f[2]); fig(g, f[0], 0, 0, { scale: A * .68 / .93 * 1 }); }));
+  const faces = [[12, 'rest', {}], [12, '"me" (5)', { sing: 5 }], [28, '"me" (5)', { sing: 5 }], [28, 'rest', {}], [12, '"boat" (2)', { sing: 2 }], [28, '"boat" (2)', { sing: 2 }]];
+  faces.forEach((f, i) => SH.cell(712 + i * 298, 950, 284, 420, { bg: f[0] === 12 ? TOK.moss : TOK.night, win: [0, -70, 760], label: 'noraFace ' + f[0] + ' ' + f[1], sub: 'scale 1 shown at 0.37' }, g => {
+    const r = C.noraFace(g, Object.assign({ age: f[0], x: 60, y: 60, scale: 1 }, f[2]));
+    g.save(); g.strokeStyle = TOK.rec; g.lineWidth = 3; g.beginPath(); g.moveTo(40, 60); g.lineTo(80, 60); g.moveTo(60, 40); g.lineTo(60, 80); g.stroke(); g.restore();
+    return r;
+  }));
+  SH.txt('heights at scale 0.93: ' + Object.keys(heights).map(k => k + ' ' + heights[k].toFixed(0) + ' px (' + (heights[k] / heights.nora28).toFixed(2) + ')').join('   '), 60, 1425, 18, { w: 700, c: TOK.soft });
+});
+</script>
+</body></html>

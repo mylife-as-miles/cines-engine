@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ep02 research: Study A, row 9</title>
+<style>html,body{margin:0;background:#FAF6EC}canvas{display:block}</style></head>
+<body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../../kit/bd_research.js"></script>
+<script src="../../ep02_kit.js"></script>
+<script>if (new URLSearchParams(location.search).get('all') === '1') document.write(['nora', 'family', 'sets', 'machine'].map(n => '<script src="../../' + n + '.js"><\/script>').join(''));</script>
+<script src="../../research.js"></script>
+<script src="sheet.js"></script>
+<script>
+'use strict';
+// Study A (Hackmann, Clark & McManus 2000), row 9. POPW.ep02.studyA at its DEFAULT cues, t = the label's seconds.
+const K = POPW.ep02, T = K.TOK;
+BDR.setEdge(32);
+const A = (label, t, note, extra) => ({ label, note, draw: g => { K.studyA(g, null, Object.assign({ t }, extra || {})); } });
+const cells = [
+  A('t 0.6  source, year', 0.6, 'the narration says the year first'),
+  A('t 3.0  names: the second lands', 3.0),
+  A('t 5.5  people: the first few', 5.5, 'one every 2 drawings'),
+  A('t 7.0  people: the second row begins', 7.0),
+  A('t 8.75  people: the last one lands', 8.75),
+  Object.assign(A('t 9.2  count: 22', 9.2, 'guides'), { guides: true }),
+  A('t 10.3  all: cards, one a drawing', 10.3),
+  A('t 11.0  all 22 hold a card', 11.0),
+  A('t 11.37  portrait (on its way)', 11.37, 'the 22 draw down to a strip'),
+  A('t 11.9  the self-portrait card', 11.9),
+  A('t 12.5  room 1', 12.5, 'moss: a hallway'),
+  A('t 13.4  room 2', 13.4, 'plum: a table'),
+  Object.assign(A('t 14.5  room 3', 14.5, 'night: seats; guides'), { guides: true }),
+  A('t 15.28  most (the room goes)', 15.28),
+  A('t 16.0  most', 16.0, 'a word, never a share'),
+  A('t 16.6  link', 16.6, 'a plain tie: no arrowhead'),
+  Object.assign(A('t 18  memory: the HOLD', 18, 'guides'), { guides: true }),
+  A('finished build (t omitted)', null, 'no drift'),
+  { label: 'studyA in a 960 x 540 box, t 14.5', note: 'the builder scales into any box', draw: g => { g.fillStyle = T.forest; g.fillRect(0, 0, 1920, 1080); K.studyA(g, { x: 480, y: 270, w: 960, h: 540 }, { t: 14.5 }); } },
+  { label: 'pieces: outline (0-21), selfPortrait, imageCard, memoryFrame, tie', note: 'the 22 at 150 px; the card at s 1.4', draw: g => {
+    for (let i = 0; i < 22; i++) K.outline(g, 90 + (i % 11) * 104, 240 + Math.floor(i / 11) * 190, 150, i);
+    K.selfPortrait(g, 1520, 500, 1.4, { rot: -0.035 });
+    for (let i = 0; i < 8; i++) K.imageCard(g, 110 + i * 120, 560, 80, i);
+    K.memoryFrame(g, { x: 100, y: 680, w: 380, h: 320 }); K.tie(g, { x: 560, y: 840 }, { x: 800, y: 840 }, 1);
+    K.selfPortrait(g, 1000, 840, 0.75, { deck: 5 });
+  } },
+];
+SHEET.run({ title: 'Study A, row 9: 22 outlines, one self-portrait over three rooms, most', sub: 'studyA cues ' + JSON.stringify(K.studyA.CUES).replace(/"/g, '').replace(/,/g, ', '), cells });
+</script>
+</body></html>

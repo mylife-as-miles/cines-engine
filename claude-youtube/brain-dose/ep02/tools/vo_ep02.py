@@ -38,7 +38,7 @@ What is Episode 02's own:
   lines, enforced against the ledger;
 - pace: Episode 01's reading (146 wpm in-line, 2.75 words a second of voiced time). A line is held to 125-170 wpm
   measured as it will be assembled (first word to last word of the line, its sentence breaks set as `assemble` sets
-  them); the short questions and the hooks are held to the voice only;
+  them); the hooks and the short questions (8 words or fewer) are held to the voice only;
 - voice: Episode 01's limits, from ep01/audio/vo/check.json 'episode_ref' (read, never written): pitch within 10 Hz of
   its median, timbre no further from its mean than its own picks + 1 dB (vo_ep01.measure's rules);
 - the years are spelled out in the copy, and Whisper writes them as digits either way, so the check also reads how
@@ -49,7 +49,11 @@ What is Episode 02's own:
   0.55 s between lines of a row; the between-row gap is the one free figure, scaled within 0.85-1.40 s so the last
   word ends near 8:05 and "You've been here for five minutes" starts between 5:00 and 5:15; sentence breaks inside a
   take keep the read's own pause held in 0.45-0.70 s (and move inside that range, never outside it, when a line would
-  otherwise leave 125-170 wpm). Cuts are silence only, at zero crossings with 5 ms fades, as before.
+  otherwise leave 125-170 wpm). Cuts are silence only, at zero crossings with 5 ms fades, as before;
+- the length: nothing is stretched. Where the best-scored picks read too fast for the widest gap to reach 8:05,
+  `check` ends with a length pass: a line gives up its scored pick for a slower take of its own, only a clean one
+  (no flag, no word error), cheapest in score for each second won, and only until the last word is within half a
+  second of its target (length_pass; check.json 'length' and each moved line's 'for_length').
 """
 import json, os, re, sys, time
 
@@ -114,7 +118,7 @@ CUE, SLOW, LOW = E.PACE_CUE, E.SLOW, E.LOW     # 'at a relaxed, measured pace', 
 REFUSAL = re.compile(r'HTTP 40[23]\b|\b429\b|quota|rate.?limit|resource.?exhausted|\bcap\b|credits?\b.*deplet|'
                      r'payment.?required|billing|prepay', re.I)       # the Shorts' list (14 December: HTTP 402, credits depleted)
 # the retake round: a line's own style, or one style a take, and why (id -> (style(s), why)); else retake_style().
-# What round 1 measured: the slow cue takes a line about a fifth slower than the measured one; 'calm, observational'
+# What round 1 measured: the slow cue takes a line about 14 % slower than the measured one; 'calm, observational'
 # reads slower than 'calm, dry'; a line with no pace cue at all read fastest (N04 180-192 wpm, N07a 216-240).
 _OBS, _YEAR = 'calm, observational', 'the year is said in full, "two thousand and nine", with the word "and"'
 _PLAINQ = 'calm, dry, a plain question, every word given its time, ' + E.LOW + ', ' + E.SLOW
@@ -422,10 +426,18 @@ SENT = (0.45, 0.70)            # a sentence break inside a take: the read's own 
 CAP = E.CAP                    # a silence inside a sentence longer than 0.30 s is cut to 0.25 s (Ep01's)
 LAST_WORD = 485.0              # 8:05, so that the film is 8:23 with the 16-second final take and wordmark
 FIVE = ('N23b', 300.0, 315.0)  # "You've been here for five minutes" must start between 5:00 and 5:15
-LENGTH_GAP = 1.36              # the length pass stops when the between-row gap that lands the last word is this or less
+LENGTH_TOL = 0.5               # the length pass stops when the last word, at the widest between-row gap, is this near its target (s)
 LENGTH_LOSS = 2.5              # ... and never gives a line a take that scores worse than its best by more than this (a flag is 3)
-PICKS = {}                     # overrides of the scored pick (id -> take), with the reasons
-PICK_WHY = {}
+PICKS = {'N36': 2}             # a pick fixed by hand (id -> take): the length pass leaves it
+PICK_WHY = {                   # the hand-fixed pick, and the two lines no take gets right (their picks are the scored ones)
+    'N36': "the scored pick, kept by hand: the slower t3 the length pass would take is heard by Whisper as 'who left' once it is in "
+           "the track (as 'who laughed' on its own); t2 is heard as 'laughed' every way. The phoneme recogniser hears l-ae-f-t in both",
+    'N19': "no take has all of it. t2 (picked) says every name as the guide has it (LUV-uh-bond, MIN-erd, MEN-zeez) but the year as "
+           "'two thousand nine', without the 'and'; t1 says the 'and' but Lovibond in two syllables ('Lovebond') and Minard as 'Menard'; "
+           "t5 says the 'and' but Minard as 'Myerd'; t3, t4 and t6 drop the 'and' and miss a name. The names come first",
+    'N31': "every take is flagged. t4 (picked) is the closest to Ep01's voice but fast: 194.9 wpm for a 14-word question (the band ends "
+           "at 170); t3 is in the band (163.4 wpm) but its pitch median is 106.9 Hz (the limit is 102.1); t1, t2, t6 are faster or as fast, t5 fast and high",
+}
 
 # how the years must be heard in wav2vec2's own spelling of a take (lenient to a dropped letter)
 YEAR_SAID = {'N09a': ('two thousand', r'TWO +THOU?SAN'), 'N19': ('two thousand and nine', r'THOU?SAN\w*? ?(AND|AN|EN|UN|IN|N|ANT|END|A)\w* +NI'),
@@ -637,11 +649,12 @@ def length_pass(rep):
     order = [l['id'] for l in L]; i5 = order.index(FIVE[0]); swaps = []
     g, five, end = gap(); print(f"length: the scored picks want a between-row gap of {g:.3f} s (range {ROW_GAP_RANGE}); "
                                 f"at {min(max(g, ROW_GAP_RANGE[0]), ROW_GAP_RANGE[1]):.2f} the last word ends {mmss(end)}, 'five minutes' starts {mmss(five)}")
-    while g > LENGTH_GAP or five < FIVE[1] + 0.5:
+    top = ROW_GAP_RANGE[1] + LENGTH_TOL / layout()[1]          # the widest gap, and what LENGTH_TOL is worth a gap
+    while g > top or five < FIVE[1] + 0.5:
         best = None
         for k, l in enumerate(L):
             lid = l['id']; c = C[lid]; cur = take_of(c, c['pick'])
-            if lid in PICKS or (g <= LENGTH_GAP and k >= i5):        # only the window is short: only a line before it helps
+            if lid in PICKS or (g <= top and k >= i5):               # only the window is short: only a line before it helps
                 continue
             for t in c['takes']:
                 if t.get('flags') or t.get('word_errors') != 0 or t.get('name_notes') or t['wpm'] < WPM[0]:
@@ -662,9 +675,9 @@ def length_pass(rep):
                     f"({take_of(c, c['scored_pick'])['wpm']} wpm); both clean, score {take_of(c, n)['pick_score']} against {take_of(c, c['scored_pick'])['pick_score']}")
         c['retake'] = False
         print(f"  {lid}: t{old} -> t{n}  +{won:.2f} s for {lost:.2f} points; the gap {g:.3f} s, the last word {mmss(end)}, 'five minutes' {mmss(five)}")
-    rep['length'] = {'target_last_word_s': LAST_WORD, 'gap_aimed_at_s': LENGTH_GAP, 'row_gap_wanted_s': round(g, 3), 'last_word_s': round(end, 2),
+    rep['length'] = {'target_last_word_s': LAST_WORD, 'within_s': LENGTH_TOL, 'row_gap_wanted_s': round(g, 3), 'last_word_s': round(end, 2),
                      'five_minutes_s': round(five, 2), 'lines_moved': sorted(set(swaps), key=order.index),
-                     'how': length_pass.__doc__.split('. Works')[0].replace('\n    ', ' ')}
+                     'how': ' '.join(length_pass.__doc__.split('. Works')[0].split())}
 
 
 def phone_model():
@@ -853,7 +866,8 @@ def cmd_assemble():
         s0 = int(round(start * SR))
         assert s0 >= 0 and (not pieces or s0 >= pieces[-1][0] + len(pieces[-1][1])), f"{lid}: the gap {gap} s is shorter than the takes' own edges"
         pieces.append((s0, seg)); t0 = s0 / SR
-        for w, a_, b_ in W:
+        for j, (w, a_, b_) in enumerate(W):                   # a word ends where the next begins at the latest (the aligner's
+            if j + 1 < len(W): b_ = min(b_, W[j + 1][1])      # refine can leave 10 ms of overlap between two words of a line)
             words.append({'w': w, 't0': round(t0 + a_, 3), 't1': round(t0 + b_, 3), 'line': lid, 'row': line['row']})
         c = chk['lines'][lid]; pk = next(t for t in c['takes'] if take_no(t['file']) == n)
         rec = {'id': lid, 'row': line['row'], 'row_scripted': f"{rows[line['row']]['t0']}-{rows[line['row']]['t1']}", 'kind': line['kind'],
