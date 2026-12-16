@@ -15,7 +15,7 @@
  *   Drift     a board never sits frozen: a stepped zoom of up to 3% about its middle between two of its cues; the
  *             source card stays put. opts.drift: false | a number (the zoom itself) | {t0, t1, max}.
  *   Common    opts.bg (a colour; false = paint no ground), opts.ink, opts.lw, opts.source: false (no source card),
- *             opts.sourcePulse (a scale for a beat on the card).
+ *             opts.sourcePulse (a scale for a beat on the card), opts.cardScale (the card's size, default 1 = 26 px type).
  *   Props     K.name(g, x, y, s, opts) -> anchors in page px. opts.rot (rad), opts.lw (page px, default 2.75),
  *             opts.ink. Rects are {x, y, w, h} from the top-left corner; points are {x, y}.
  *   Words     K.researchText() returns every string this file can write (frozen; STORY.md's, character for
@@ -364,7 +364,7 @@
         if (o.note !== false && at(t, c.note) && closing < 0) A.note = type(g, TEXT.note, 1100, 932, { role: 'note', size: 34, align: 'center', colour: ink });
       } else A.anxiety = anxietyDraw(g, 960, 520, 1, { t, cues: c, marks: o.marks, ink });
       g.restore();
-      if (o.source !== false && at(t, c.source)) A.source = sourceCard(g, 'D', 96, 54, { t: t == null ? null : t - c.source, pulse: o.sourcePulse });
+      if (o.source !== false && at(t, c.source)) A.source = sourceCard(g, 'D', 96, 54, { t: t == null ? null : t - c.source, pulse: o.sourcePulse, scale: o.cardScale });
     });
     if (o.edge) { g.save(); g.strokeStyle = ink; g.lineWidth = o.lw || LW; g.lineJoin = 'round'; g.strokeRect(bx.x, bx.y, bx.w, bx.h); g.restore(); }
     // anchors in output px
@@ -802,7 +802,7 @@
       g.restore();
       // ---- source card B, outside the drift: large while the five names are read, then its normal size
       if (o.source !== false && at(t, c.source)) {
-        const big = o.cardBig || 1.3, s = at(t, c.settle) ? lerp(big, 1, prog(t, c.settle, 3)) : big;
+        const big = o.cardBig || 1.3, small = o.cardScale || 1, s = at(t, c.settle) ? lerp(big, small, prog(t, c.settle, 3)) : big;
         const rv = (c.names || []).concat([c.year, c.journal]).map(v => v == null ? null : v - c.source);
         g.save(); g.globalAlpha *= 1 - clear;
         A.source = sourceCard(g, 'B', 96, 54, { t: t == null ? null : t - c.source, scale: s, reveal: t == null ? null : rv, pulse: o.sourcePulse });
@@ -930,20 +930,22 @@
   function plainRoom(g, R, n, o) {
     o = o || {}; const fam = [[TOK.moss, TOK.mossDeep, TOK.mossPale], [TOK.plum, TOK.plumDeep, TOK.plumPale], [TOK.night, TOK.nightDeep, TOK.nightLit]][((n % 3) + 3) % 3];
     const X = u => R.x + R.w * u, Y = v => R.y + R.h * v, ph = R.h * 0.5;
+    // the people in it: flat shapes in the floor's colour, standing up out of the floor (cut at the floor line)
+    const folk = list => { g.save(); g.beginPath(); g.rect(R.x, R.y, R.w, R.h * 0.76 + 1); g.clip(); list.forEach(([u, v, k2]) => person(g, X(u), Y(v), ph * k2, { fill: fam[1], halo: fam[0], haloW: 5 })); g.restore(); };
     g.save(); g.lineJoin = 'round'; rr(g, R.x, R.y, R.w, R.h, 16); g.save(); g.clip();
     g.fillStyle = fam[0]; g.fillRect(R.x, R.y, R.w, R.h); g.fillStyle = fam[1]; g.fillRect(R.x, Y(0.76), R.w, R.h * 0.24 + 1);
     n = ((n % 3) + 3) % 3;
     if (n === 0) {
       g.fillStyle = fam[2]; g.fillRect(X(0.07), Y(0.2), R.w * 0.12, R.h * 0.56); g.fillStyle = fam[1]; g.beginPath(); g.arc(X(0.17), Y(0.5), 6, 0, TAU); g.fill();
       g.fillRect(X(0.74), Y(0.16), R.w * 0.18, 8); g.fillRect(X(0.74), Y(0.16), 8, R.h * 0.2); g.fillRect(X(0.92) - 8, Y(0.16), 8, R.h * 0.2); g.fillRect(X(0.74), Y(0.36) - 8, R.w * 0.18, 8);
-      [[0.27, 0.9], [0.72, 0.84], [0.8, 0.94], [0.89, 0.86]].forEach(([u, k2]) => person(g, X(u), Y(0.93), ph * k2, { fill: fam[1], halo: fam[0], haloW: 5 }));
+      folk([[0.27, 0.93, 0.9], [0.72, 0.93, 0.84], [0.8, 0.93, 0.94], [0.89, 0.93, 0.86]]);
     } else if (n === 1) {
       g.fillStyle = fam[1]; g.fillRect(X(0.5) - 3, R.y, 6, R.h * 0.1); g.fillStyle = fam[2]; g.beginPath(); g.moveTo(X(0.5) - 70, Y(0.17)); g.lineTo(X(0.5) - 34, Y(0.1)); g.lineTo(X(0.5) + 34, Y(0.1)); g.lineTo(X(0.5) + 70, Y(0.17)); g.closePath(); g.fill();
-      [0.12, 0.25, 0.75, 0.88].forEach((u, j) => person(g, X(u), Y(0.82), ph * (0.92 + 0.08 * (j % 2)), { fill: fam[1], halo: fam[0], haloW: 5 }));
-      g.fillStyle = fam[2]; g.fillRect(X(0.04), Y(0.62), R.w * 0.92, R.h * 0.075); g.fillStyle = fam[1]; g.fillRect(X(0.08), Y(0.695), 16, R.h * 0.2); g.fillRect(X(0.92) - 16, Y(0.695), 16, R.h * 0.2);
+      folk([[0.12, 0.82, 0.92], [0.25, 0.82, 1], [0.75, 0.82, 0.92], [0.88, 0.82, 1]]);
+      g.fillStyle = fam[2]; g.fillRect(X(0.04), Y(0.62), R.w * 0.92, R.h * 0.075); g.fillStyle = fam[1]; g.fillRect(X(0.08), Y(0.695), 16, R.h * 0.07); g.fillRect(X(0.92) - 16, Y(0.695), 16, R.h * 0.07);
     } else {
       g.fillStyle = fam[2]; g.fillRect(X(0.72), Y(0.12), R.w * 0.2, R.h * 0.34); g.fillStyle = fam[0]; g.fillRect(X(0.82) - 4, Y(0.12), 8, R.h * 0.34); g.fillRect(X(0.72), Y(0.29) - 4, R.w * 0.2, 8);
-      for (let j = 0; j < 10; j++) person(g, X(0.07 + j * 0.096), Y(1.1), ph * (0.86 + 0.1 * hash(j, 3)), { fill: fam[1], halo: fam[0], haloW: 5 });
+      const rowOf = []; for (let j = 0; j < 10; j++) rowOf.push([0.07 + j * 0.096, 1.1, 0.86 + 0.1 * hash(j, 3)]); folk(rowOf);
     }
     g.restore(); rr(g, R.x, R.y, R.w, R.h, 16); g.strokeStyle = o.ink || TOK.ink; g.lineWidth = o.lw != null ? o.lw : LW; g.stroke(); g.restore();
     return R;
@@ -977,7 +979,7 @@
     'portrait: one card (opts.pick, default the 6th) grows to the middle and is the pencilled self-portrait; the 22 draw down into a strip along the bottom (5 drawings).',
     'rooms[3]: a plain room cuts in behind the card and changes twice (moss hallway, plum table, night seats). The card does not change by one line: the same drawing over every room. HOLD on any of them.',
     'most: the room goes; the card moves left and a pile shows behind it; the word most lands beside it. link: a plain tie draws to the right (no arrowhead). memory: a dashed, older frame pops at its end.'];
-  const AL = { cols: 11, x0: 196, dx: 132, rows: [520, 852], h: 232, num: { x: 1732, y: 842, size: 136 }, strip: { x0: 520, dx: 40, y: 932, h: 78, num: { x: 1404, y: 930, size: 56 } },
+  const AL = { cols: 11, x0: 196, dx: 132, rows: [520, 852], h: 232, num: { x: 1714, y: 842, size: 136 }, strip: { x0: 500, dx: 40, y: 932, h: 78, num: { x: 1408, y: 930, size: 56 } },
     room: { x: 330, y: 170, w: 1260, h: 650 }, card: { x: 960, y: 496 }, cardMost: { x: 790, y: 496 }, cardS: 1.2, most: { x: 330, y: 545, size: 132 }, mem: { x: 1290, y: 320, w: 400, h: 352 }, small: 48 };
   function studyA(g, box, o) {
     o = o || {}; const c = cuesOf('studyA', o), t = o.t, bx = box || FRAME, ink = o.ink || TOK.ink, lw = o.lw != null ? o.lw : LW, every = Math.max(1, o.every || 2), pick = o.pick == null ? 5 : o.pick;
@@ -1027,7 +1029,7 @@
       g.restore();
       if (o.source !== false && at(t, c.source)) {
         const rv = (c.names || []).concat([c.year, c.journal]).map(v => v == null ? null : v - c.source);
-        A.source = sourceCard(g, 'A', 96, 54, { t: t == null ? null : t - c.source, reveal: t == null ? null : rv, pulse: o.sourcePulse });
+        A.source = sourceCard(g, 'A', 96, 54, { t: t == null ? null : t - c.source, reveal: t == null ? null : rv, pulse: o.sourcePulse, scale: o.cardScale });
       }
     });
     return { people: A.people.map(r => M.rect(r)), count: M.rect(A.count), card: A.card ? { rect: M.rect(A.card.rect), centre: M.pt(A.card.centre), right: M.pt(A.card.right) } : null, room: M.rect(A.room), most: M.rect(A.most),
@@ -1072,8 +1074,8 @@
       // the words: Marcellus, as the look asks. Its figure 1 is drawn like a capital I; figure: 'lato' sets that one figure in Lato
       let tb;
       if (o.figure === 'lato') {
-        const a = TEXT.take.slice(0, -1), b = TEXT.take.slice(-1), wa = measure(g, a, 'plaque', 44), wb = measure(g, b, 'count', 46), x0 = -(wa + wb) / 2;
-        const ra = type(g, a, x0, 66, { role: 'plaque', size: 44, colour: TOK.ink }), rb = type(g, b, x0 + wa, 66, { role: 'count', size: 46, colour: TOK.ink });
+        const a = TEXT.take.slice(0, -1), b = TEXT.take.slice(-1), wa = measure(g, a, 'plaque', 44), wb = measure(g, b, 'sourceJ', 47), x0 = -(wa + wb) / 2;
+        const ra = type(g, a, x0, 66, { role: 'plaque', size: 44, colour: TOK.ink }), rb = type(g, b, x0 + wa, 66, { role: 'sourceJ', size: 47, colour: TOK.ink });
         tb = { x: ra.x, y: ra.y, w: wa + wb, h: ra.h };
       } else tb = type(g, TEXT.take, 0, 66, { role: 'plaque', size: 44, colour: TOK.ink, align: 'center' });
       return { rect: { x: -160, y: -100, w: 320, h: 200 }, centre: { x: 0, y: 0 }, top: { x: 0, y: -100 }, bottom: { x: 0, y: 100 }, words: tb };
@@ -1240,7 +1242,7 @@
         if (rI === 1 && i === 3) { out = { gap: { x: cx - sp / 2, y: cy - hd * 1.4, w: sp, h: inner.h * 0.3 } }; continue; }
         g.fillStyle = TOK.slate; g.beginPath(); g.roundRect(cx - hd * 1.5, cy + hd * 0.9, hd * 3, inner.h, hd * 1.1); g.fill();
         g.fillStyle = TOK.cream; g.beginPath(); g.arc(cx, cy, hd, 0, TAU); g.fill();
-        g.fillStyle = (i + rI) % 3 ? TOK.ink : TOK.soft; g.beginPath(); g.arc(cx, cy - hd * 0.15, hd * 1.04, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); g.fill();
+        g.fillStyle = (i + rI) % 3 ? TOK.ink : TOK.soft; g.beginPath(); g.arc(cx, cy - hd * 0.1, hd * 1.04, Math.PI * 1.14, Math.PI * 1.86); g.closePath(); g.fill();
       }
     }
     g.restore();

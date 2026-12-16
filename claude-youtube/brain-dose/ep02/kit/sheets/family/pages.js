@@ -54,7 +54,7 @@
     S.head(3, OF, 'Ellie steadies the baby\'s head; the baby', 'pose e2_ellie_steady (one-shot, 7 drawings: 4 4 4 2 2 4 then held). The phone goes into the cardigan pocket; the free hand comes up and rests on the head.');
     const fr = ['4 f', '4 f', '4 f', '2 f', '2 f', '4 f', 'held'];
     row(60, 215, 296, 640, 10, 7, TOK.night, (g, w, h, i) => { C.figure(g, 'ellie', { x: w * .47, y: h - 30, scale: A, pose: 'e2_ellie_steady', drawing: i, baby: i > 4 ? 'asleep' : i > 2 ? 'settle' : 'awake', babyDrawing: i > 2 ? i - 3 : 0 }); }, i => 'steady ' + i + ' (' + fr[i] + ')');
-    S.cell(60 + 7 * 306, 215, 296, 640, TOK.night, 'steady 6, twice the size', (g, w, h) => { g.translate(-260, -110); C.figure(g, 'ellie', { x: 330, y: 1180, scale: A * 2, pose: 'e2_ellie_steady', drawing: 6, baby: 'asleep' }); });
+    S.cell(60 + 7 * 306, 215, 296, 640, TOK.night, 'steady 6, twice the size', (g, w, h) => { g.translate(-150, -80); C.figure(g, 'ellie', { x: 330, y: 1180, scale: A * 2, pose: 'e2_ellie_steady', drawing: 6, baby: 'asleep' }); });
     S.sec('The baby: figure(g, \'baby\', {x, y, scale, state, t}) or Ellie\'s opts.baby. Shown x 3.4', 928);
     const st = [['awake', 0, 'awake (very)'], ['cry', 0, 'cry 0'], ['cry', 1, 'cry 1'], ['cry', 2, 'cry 2'], ['settle', 0, 'settle 0'], ['settle', 1, 'settle 1'], ['settle', 2, 'settle 2'], ['settle', 3, 'settle 3'], ['asleep', 0, 'asleep']];
     row(60, 960, 214, 300, 8, 9, TOK.night, (g, w, h, i) => { C.figure(g, 'baby', { x: w * .46, y: 100, scale: 3.4 * .5, state: st[i][0], drawing: st[i][1] }); }, i => st[i][2]);

@@ -11,14 +11,14 @@
     return { x: Math.min(0, Math.max(FW - FW * z, 960 - c.px * z)), y: Math.min(0, Math.max(FH - FH * z, 540 - c.py * z)), scale: z };
   }
   function text(s, x, y, size, colour, weight, align) { g.save(); g.font = `${weight || 700} ${size}px ${FONT}`; g.fillStyle = colour || TOK.ink; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); g.restore(); }
-  // one framed view of a set. o: {set, opts, cam (name | {px,py,z}), cast(g, res, S), guides, title, note}
+  // one framed view of a set. o: {set, opts, cam (name | {px,py,z}), cast(g, res, S), front: false (skip res.front()), guides, title, note}
   function panel(X, Y, W, o) {
     const s = W / FW, H = W * 9 / 16, fn = K[o.set];
     const camDef = typeof o.cam === 'string' ? fn.cams[o.cam] : o.cam, c = camOf(camDef);
     g.save(); g.beginPath(); g.rect(X, Y, W, H); g.clip(); g.translate(X, Y); g.scale(s, s);
     const res = fn(g, Object.assign({}, o.opts || {}, { x: c.x, y: c.y, scale: c.scale, lw: K.LW * c.scale }));
     if (o.cast) o.cast(g, res, API);
-    res.front();
+    if (o.front !== false) res.front();
     if (o.guides) K.setGuides(g, res, typeof o.guides === 'object' ? o.guides : {});
     if (o.over) o.over(g, res, API);
     g.restore();

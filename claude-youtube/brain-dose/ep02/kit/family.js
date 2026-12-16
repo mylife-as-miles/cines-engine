@@ -372,9 +372,11 @@
       X(ES, { aF: am(.17, .50, 'phone', -1, -30, 'front', { tt: 0, glint: GL }), fr: 2 }),
       X(ES, { aF: am(.06, .60, 'pocket', 1, 0, 'front'), head: { tilt: 8 }, fr: 2 }),
       X(ES, { aF: am(.20, .42, 'relax', -1, -10, 'front'), head: { tilt: 6 }, fr: 1 }),
-      X(ES, { fOver: 1, aF: am(-.04, .07, 'open', 1, 0, 'front', { ra: -112, k: [.15, .40] }), head: { tilt: 8 }, fr: 1 }),
-      X(ES, { fOver: 1, lean: -1, aF: am(-.10, -.02, 'relax', 1, 0, 'front', { ra: -118, k: [.13, .40] }), head: { tilt: 16, dx: -.02 }, expr: 'serene', fr: 2 }),
-      X(ES, { fOver: 1, lean: -1.5, aF: am(-.105, -.012, 'relax', 1, 0, 'front', { ra: -120, k: [.125, .41] }), head: { tilt: 19, dx: -.03 }, expr: 'serene', fr: 6 })] },
+      // hold: [x, y] = her wrist from the centre of the baby's head (px at scale 1: +x toward her face, +y down her spine);
+      // the hand lies back over the crown and leaves the baby's face clear
+      X(ES, { fOver: 1, hold: [52, 12], aF: am(-.02, .02, 'relax', 1, 0, 'front', { ra: -138, k: [.17, .40] }), head: { tilt: 8 }, fr: 1 }),
+      X(ES, { fOver: 1, hold: [35, -20], lean: -1, aF: am(-.08, -.03, 'relax', 1, 0, 'front', { ra: -168, k: [.135, .40] }), head: { tilt: 16, dx: -.02 }, expr: 'serene', fr: 2 }),
+      X(ES, { fOver: 1, hold: [31, -19], lean: -1.5, aF: am(-.09, -.02, 'relax', 1, 0, 'front', { ra: -174, k: [.125, .41] }), head: { tilt: 19, dx: -.03 }, expr: 'serene', fr: 6 })] },
     // children, standing (the line-up)
     e2_kid_stand: { loop: true, hold: 10, keys: [
       { turn: .25, root: [.01, -.96], lean: 1, ptilt: 3, head: { tilt: 2 }, lB: lg(-.12, 0, 0), lF: lg(.12, 0, 0), aB: am(-.07, .93, 'relax', -1, 4), aF: am(.07, .93, 'relax', 1, -2) },
@@ -491,7 +493,10 @@
       const hb = P(iB.handB), aB = k.aB || {};
       POPP.hand(g, hb[0], hb[1], aB.s || 'relax', { size: ch.hand * scale, angle: aB.ra == null ? 0 : aB.ra, skin: ch.skin, facing: o.facing, lw: o.lw, flip: false });
       out.handB = hb; out.baby = P(O); out.babyR = BABY.R * scale; out.babyDrawing = d;
-      if (!iF) iF = pass('arms', { aB: { z: 'back' } });
+      if (!iF) {
+        const hp = k.hold ? P(add(O, add(mul(U, k.hold[0]), mul(V, k.hold[1])))) : null;
+        iF = POPP.figure(g, ch, Object.assign({}, base, { layer: 'arms', mod: merge(mod, { aB: { z: 'back' }, aF: hp ? { at: 'aim', hi: 'aim' } : {} }) }, hp ? { aimF: hp } : null));
+      }
     } else {
       const iA = pass('arms', { aB: { h: [-.07, .93], s: 'relax', b: -1, r: 4, ra: null, k: null } });
       out.handB = P(iA.handB); iF = iA;

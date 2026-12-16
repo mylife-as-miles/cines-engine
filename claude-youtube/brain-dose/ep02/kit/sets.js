@@ -130,11 +130,20 @@
  * The machine's own space: a counter across the frame with a lip a ticket can be tucked under, a deeper front below
  * it (the caption band falls on it, plain) and an arched niche behind the machine. floorY = the counter top, 770.
  *   opts   niche: false = no niche (a bare wall).
- *   anchors counter line y 770; machine {960, 770} (its base, in the niche; the niche holds the prop up to about s 5);
+ *   anchors counter line y 770; machine {960, 770} (its base, in the niche; the niche holds the prop up to about s 4.8:
+ *           Machine's prop is 465 px tall at s 5, 565 with its arm at rest, about 640 at `rise`);
  *           aside {470, 770} (where it steps to); console {960, 770} (the karaoke console takes the niche) and
  *           beside {1480, 770} (or stands beside it); lip line y 806 (the lip is y 770-806); slot rect
  *           {810, 806, 300 x 16} (the dark under the lip in front of the machine) and slotAside {320, 806, 300 x 16};
- *           niche rect {640, 150, 640 x 620}; us {960, 1010} (where a ticket slid towards us ends).
+ *           niche rect {640, 150, 640 x 620}; us {960, 1010} (where a ticket slid towards us ends);
+ *           underCounter {1040, 802} and underCounterAside {550, 802}: the point just below the counter's edge for
+ *           Machine's `arm: 'tuck', to` (base x + 80, counter + 32: its own default at s 3.6, in reach from s 3 up;
+ *           for facing -1 use base x - 80).
+ *   front() redraws the COUNTER (lip, slot and front: everything below y 770) over what was drawn: call it after the
+ *           machine in row 29 and the hand and the ticket go down behind the counter. It also cuts the near feet of
+ *           the machine's plinth (they dip about 3 x s px below its base) and leaves the counter's top line a hair
+ *           bolder, so call it on every frame of that shot or on none. Do not call it when something lies on the
+ *           counter's front or comes towards us (the tucked ticket in `slot`, the ticket at `us`).
  *   cams    wide; machine {960, 560, 1.5}; brass {960, 600, 2.4}; slot {960, 800, 3}; aside {720, 560, 1.35}.
  *
  * ---------------------------------------------------------------------------------------------- the desk, the guides
@@ -875,7 +884,7 @@
 
   // ================================================================== 6. THE MACHINE'S OWN SPACE (forest, cream line)
   const MS = deepFreeze({
-    counterY: 770, lip: 36, niche: { x0: 640, x1: 1280, top: 150 }, machine: { x: 960, y: 770 }, aside: { x: 470, y: 770 }, console: { x: 960, y: 770 }, beside: { x: 1480, y: 770 },
+    counterY: 770, lip: 36, tuck: { dx: 80, dy: 32 }, niche: { x0: 640, x1: 1280, top: 150 }, machine: { x: 960, y: 770 }, aside: { x: 470, y: 770 }, console: { x: 960, y: 770 }, beside: { x: 1480, y: 770 },
     cams: { wide: { px: 960, py: 540, z: 1 }, machine: { px: 960, py: 560, z: 1.5 }, slot: { px: 960, py: 800, z: 3 }, aside: { px: 720, py: 560, z: 1.35 }, brass: { px: 960, py: 600, z: 2.4 } },
   });
   function machineSpaceLayout() {
@@ -884,12 +893,12 @@
       counter: { x0: 0, x1: FW, y }, machine: copy(MS.machine), aside: copy(MS.aside), console: copy(MS.console), beside: copy(MS.beside),
       slot: { x: MS.machine.x - 150, y: y + MS.lip, w: 300, h: 16 }, slotAside: { x: MS.aside.x - 150, y: y + MS.lip, w: 300, h: 16 }, lip: { x0: 0, x1: FW, y: y + MS.lip },
       niche: { x: MS.niche.x0, y: MS.niche.top, w: MS.niche.x1 - MS.niche.x0, h: y - MS.niche.top }, us: { x: 960, y: 1010 },
+      underCounter: { x: MS.machine.x + MS.tuck.dx, y: y + MS.tuck.dy }, underCounterAside: { x: MS.aside.x + MS.tuck.dx, y: y + MS.tuck.dy },
       marks: { machine: copy(MS.machine), aside: copy(MS.aside), console: copy(MS.console), beside: copy(MS.beside) },
     } };
   }
   function machineSpaceBack(g, o, F, pen) {
-    const bg = F.bg, y = MS.counterY, N = MS.niche;
-    let P = pen(1);
+    const y = MS.counterY, N = MS.niche, P = pen(1);
     // the niche the machine stands in: an arched recess, a shade deeper
     if (o.niche !== false) {
       const r = (N.x1 - N.x0) / 2, cx = (N.x0 + N.x1) / 2;
@@ -897,14 +906,19 @@
       thin(g, 0.7, () => { g.beginPath(); g.moveTo(N.x0 - 22, y); g.lineTo(N.x0 - 22, N.top + r); g.arc(cx, N.top + r, r + 22, Math.PI, 0); g.lineTo(N.x1 + 22, y); g.stroke(); });
     }
     thin(g, 0.7, () => { if (o.niche === false) P.line(0, 610, FW, 610); else { P.line(0, 610, N.x0 - 22, 610); P.line(N.x1 + 22, 610, FW, 610); } });   // a dado line
-    // the counter: its top edge has a lip a ticket can be tucked under; the front is a shade deeper
-    P = pen(2);
+    machineSpaceCounter(g, F, pen);
+  }
+  // the counter: its top edge has a lip a ticket can be tucked under; the front is a shade deeper. Drawn by the back and
+  // again by front() (the same pen, so the same line), over an arm that goes down behind it (row 29).
+  function machineSpaceCounter(g, F, pen) {
+    const y = MS.counterY, P = pen(2);
     g.fillStyle = TOK.forestDeep; g.fillRect(0, y + MS.lip, FW, FH - y - MS.lip);
     thin(g, 0.7, () => { for (const x of [240, 1680]) P.line(x, y + MS.lip + 22, x, FH); P.line(0, y + MS.lip + 22, FW, y + MS.lip + 22); });
     g.fillStyle = TOK.ink; g.fillRect(0, y + MS.lip, FW, 9);                                                  // the dark under the lip: the slot
-    P.rect(-20, y, FW + 40, MS.lip, bg);
+    P.rect(-20, y, FW + 40, MS.lip, F.bg);
     thin(g, 0.6, () => P.line(0, y + 11, FW, y + 11));
   }
+  function machineSpaceFront(g, o, F, pen) { machineSpaceCounter(g, F, pen); }
 
   // ================================================================== guides (for sheets and for staging)
   // setGuides(g, res, {labels: true, band: true, safe: true}): draws a set result's anchors, floor line, caption band and
@@ -953,7 +967,7 @@
   K.add('set', 'ellieKitchen', makeSet('ellieKitchen', { field: 'night', ink: 'line', floorY: EK.floorY, cams: EK.cams, layout: ellieKitchenLayout, back: ellieKitchenBack }));
   K.add('set', 'bunkRoom', makeSet('bunkRoom', { field: 'plum', ink: 'line', floorY: BK.floorY, cams: BK.cams, layout: bunkLayout, back: bunkBack }));
   K.add('set', 'familyKitchen', makeSet('familyKitchen', { field: 'plum', ink: 'line', floorY: FK.floorY, cams: FK.cams, layout: familyKitchenLayout, back: familyKitchenBack, front: familyKitchenFront }));
-  K.add('set', 'machineSpace', makeSet('machineSpace', { field: 'forest', ink: 'line', floorY: MS.counterY, cams: MS.cams, layout: machineSpaceLayout, back: machineSpaceBack }));
+  K.add('set', 'machineSpace', makeSet('machineSpace', { field: 'forest', ink: 'line', floorY: MS.counterY, cams: MS.cams, layout: machineSpaceLayout, back: machineSpaceBack, front: machineSpaceFront }));
   K.add('graphic', 'setGuides', setGuides);
   K.add('graphic', 'fanTick', fanTick);
   K.desk.DIM = DESK;
