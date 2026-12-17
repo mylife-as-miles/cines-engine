@@ -47,6 +47,7 @@ VOICE = {'hp': 70, 'comp_ratio': 3.0, 'comp_below_p95_db': 7.0, 'attack_s': 0.00
          'deess': {'f': 4500, 'pct': 80, 'ratio': 1.0, 'max_db': 10}}            # Ep01's chain: the same narrator
 CLASSES = {'hero': -4.0, 'story': -7.0, 'small': -12.0, 'texture': -19.0}        # an effect's loudest 100 ms, LU from the voice
 OVER_WORDS_DB = -5.0   # more when the effect's loudest moment lands on a spoken word
+VO_CLICKS = [(437.763, 'a mouth click in the gap between "been" and "trying" (N33), -19.8 dBFS in the scored mix')]   # softened here, never in audio/vo
 HP_DEFAULT = 80
 BED_DUCK_DB = 4.0      # the fan / motor / lab beds dip this much while words are spoken
 PAN_W = 0.25           # screen x 0-1920 -> pan -0.25..+0.25 (gentle)
@@ -129,6 +130,16 @@ def _seal():
     return y
 
 
+def _kid_laugh():
+    """one boy laughing, three bursts (CC0: Freesound 365632 by OBXJohn, 'Boy or Young Child Laughing', its HQ preview,
+    1.15-2.50 s; fetched by tools/fetch_cc0_ep02.py into audio/gen, credited in audio/CREDITS.md)"""
+    y, sr = sf.read(A('audio', 'gen', 'cc0_365632.wav'), always_2d=True); y = y.mean(axis=1)
+    if sr != SR:
+        import soxr; y = soxr.resample(y, sr, SR)
+    y = bx.hp(y[int(1.15 * SR):int(2.50 * SR)], 120)
+    return _fade(y, 0.01, 0.12)
+
+
 def _print():
     y = _es(sound='fax/machine', seed=1); return _fade(y[:int(1.6 * SR)], 0.0, 0.25)
 
@@ -140,7 +151,8 @@ MADE = {   # name: (maker, bed?, what it is)
     'bus_pass':     (_bus, False, 'a bus passing outside the closed window (numpy): engine, rumble and tyres swelling and falling, doppler, through glass'),
     'ticket_print': (_print, False, "the machine's ticket printer (earshot fax/machine, first 1.6 s); each cue cuts it to its drawings"),
     'baby_cry':     (lambda: _es(sound='baby/cry', dur=2.5, seed=1), False, 'a newborn cries (earshot baby/cry)'),
-    'class_laugh':  (lambda: _es(sound='laugh/crowd', seed=1), False, 'the class laughs, once (earshot laugh/crowd); the one recording, used twice'),
+    'class_laugh':  (lambda: _es(sound='laugh/crowd', seed=1), False, 'the class laughs, once (earshot laugh/crowd); no longer used: kid_laugh replaced it'),
+    'kid_laugh':    (_kid_laugh, False, "one boy laughing, three bursts: CC0 recording (Freesound 365632, OBXJohn), cut 1.15-2.50 s; the one laugh, used at every laugh cue"),
     'phone_tap_1':  (lambda: _es(sound='tap/finger', seed=1), False, 'a thumb on a phone screen (earshot tap/finger)'),
     'phone_tap_2':  (lambda: _es(sound='tap/finger', seed=2), False, 'the second tap, another take (earshot tap/finger)'),
     'breath':       (lambda: _es(sound='gasp/breath', seed=1), False, 'a small close breath (earshot gasp/breath)'),
@@ -234,10 +246,18 @@ def cue_rule(c, X):
         return [H('bus_pass', at=t + 1.0, cls='small', trim=-3.0, pan=[-PAN_W, PAN_W])], 'the bus (made), its peak 1 s after the light enters; panned left to right with the light'
     if 'baby' in w:
         return [H('baby_cry', cls='story', trim=-3.0 if tel else -2.0, dur=2.5, phone=tel, align='onset')], 'the baby (made)' + (', through the phone speaker' if tel else '')
-    if 'laugh' in w:
-        ret = 'returns' in w
-        return [H('class_laugh', cls='story', trim=-5.0 if ret else -2.0, verb=['class', -8], align='onset', dur=2.4 if ret else None)], \
-            'the class laugh (made), with a small room' + ('; the same recording under her singing, lower' if ret else '')
+    if 'laugh' in w:            # the one laugh: a single boy (CC0), a small room; the voice dips around it where they meet
+        if 'returns' in w:
+            return [H('kid_laugh', cls='story', trim=0.0, verb=['class', -6], align='onset', word=False)], \
+                'the one laugh (CC0 boy) returns on "me" in the final take, a small room, clearly over the room but under her singing'
+        if 'same laugh' in w:
+            return [H('kid_laugh', cls='story', trim=2.0, verb=['class', -5], align='onset', lp=6500, duck_voice=4.0, word=False)], \
+                'the same laugh in her head in the bedroom: a touch further away (more room, a little darker); the narration dips if they meet'
+        if 'class laughs' in w:
+            return [H('kid_laugh', cls='story', trim=-2.0, verb=['class', -6], align='onset')], \
+                'the one laugh (CC0 boy) behind the bars, under the narration (a montage, not a beat of its own)'
+        return [H('kid_laugh', cls='story', trim=4.0, verb=['class', -7], align='onset', duck_voice=4.0, word=False)], \
+            'ONE child laughs on "me" in the classroom (CC0 boy), a short room echo, in the narration gap; the narration dips if they meet'
     if 'breath' in w:
         return [H('breath', cls='small', trim=-4.0, hp=200)], 'a small close breath (made)'
     if 'winds' in w:
@@ -433,6 +453,12 @@ def loop_jump(m, s0, s1, beats_per_bar, bpm, min_loop=16.0):
 def piece_audio(tk, p, n):
     """n samples of a take for one piece: from src on; past jump[1] it goes back to jump[0] (again and again)"""
     s0 = int(round(p['src'] * SR)); xf = int(SCORE_XF * SR); h = xf // 2
+    if p.get('skip'):                                   # once, forward: play to skip[0], go on from skip[1] (past a bad stretch)
+        e, a = (int(round(v * SR)) for v in p['skip'])
+        up = np.sin(np.linspace(0, np.pi / 2, xf))[:, None]; dn = np.cos(np.linspace(0, np.pi / 2, xf))[:, None]
+        y = np.zeros((n + xf, 2)); s1 = tk[s0:e + h].copy(); s1[-xf:] *= dn; y[:len(s1)] += s1
+        s2 = tk[a - h:a + n - (e - s0)].copy(); s2[:xf] *= up; st = e - s0 - h; L = min(len(s2), len(y) - st); y[st:st + L] += s2[:L]
+        return y[:n]
     if 'jump' not in p or s0 + n <= int(p['jump'][1] * SR) + h:
         y = tk[s0:s0 + n].copy()
         return np.vstack([y, np.zeros((n - len(y), 2))]) if len(y) < n else y
@@ -480,12 +506,13 @@ def score_layer(N, Lv, spans, acts):
         if fo: y[-fo:] *= (np.cos(np.linspace(0, np.pi / 2, fo)) ** 2)[:, None]
         music[i0:i1] += y
         rows = {'id': p['id'], 'take': p['take'], 'timeline': [p['at'], round(i1 / SR, 3)], 'take_from': round(p['src'], 3),
-                'jump': p.get('jump'), 'jump_sim': p.get('jump_sim'), 'loops': (int(np.ceil((n / SR - (p['jump'][1] - p['src'])) / (p['jump'][1] - p['jump'][0])))
+                'jump': p.get('jump'), 'jump_sim': p.get('jump_sim'), 'skip': p.get('skip'), 'loops': (int(np.ceil((n / SR - (p['jump'][1] - p['src'])) / (p['jump'][1] - p['jump'][0])))
                                                                                   if p.get('jump') and n / SR > p['jump'][1] - p['src'] else 0),
                 'fade_in_s': p.get('fade_in_s'), 'fade_out_s': p.get('fade_out_s'), 'gain_db': p.get('gain_db', 0.0), 'what': p.get('what', '')}
         log.append(rows)
         print(f"  score {p['at']:7.2f}-{i1 / SR:7.2f}  {p['id']:10s} {p['take']} from {p['src']:.2f}" +
-              (f", loops {p['jump'][1]:.2f} -> {p['jump'][0]:.2f} (sim {p.get('jump_sim')}) x{rows['loops']}" if rows['loops'] else ''), flush=True)
+              (f", loops {p['jump'][1]:.2f} -> {p['jump'][0]:.2f} (sim {p.get('jump_sim')}) x{rows['loops']}" if rows['loops'] else '') +
+              (f", skips {p['skip'][0]:.2f} -> {p['skip'][1]:.2f}" if p.get('skip') else ''), flush=True)
     del takes
     L = P['level']
     music, m_dyn = bx.bus_comp(music, **L['dyn'])
@@ -536,12 +563,24 @@ def main():
     spans = [(x['t0'], x['t1']) for x in words]
     voiced = bx.activity(spans, N, pre=0.0, post=0.0)
     print(f'  voice chain {V_info}, {Lv:.2f} LUFS ({time.time() - T0:.0f} s)', flush=True)
+    vfix = []
+    for tc, why in VO_CLICKS:            # a click: the loudest 1 ms within 30 ms of tc, 10 dB over the 40 ms around it -> 18 dB down for 10 ms
+        a0 = int((tc - 0.03) * SR); seg = np.abs(voice[a0:a0 + int(0.06 * SR)]); k = a0 + int(np.argmax(seg))
+        around = np.median(np.abs(voice[k - int(0.02 * SR):k + int(0.02 * SR)])) + 1e-9
+        over = db(float(np.abs(voice[k]))) - db(float(around))
+        if over < 10: vfix.append({'t': tc, 'found': False, 'why': why, 'over_db': round(over, 1)}); continue
+        g = np.ones(int(0.014 * SR)); r = int(0.002 * SR); g[r:-r] = undb(-18.0)
+        g[:r] = np.linspace(1, undb(-18.0), r); g[-r:] = np.linspace(undb(-18.0), 1, r)
+        i0 = k - int(0.005 * SR); voice[i0:i0 + len(g)] *= g
+        vfix.append({'t': tc, 'peak_s': round(k / SR, 4), 'over_db': round(over, 1), 'cut_db': -18.0, 'span_ms': 14, 'why': why})
+    print('  voice clicks softened', vfix, flush=True)
     # ---- plan every cue
     X = Ctx(cues, cuts); hits, songs, beds, rows, skipped, ignored = [], [], [], [], [], {}
     for c in cues:
         k = c['kind']
-        if k in ('cut', 'camera', 'sync'): ignored.setdefault(k, []).append(c['id']); continue
-        r, why = (cue_rule(c, X) if k == 'foley' else song_rule(c, X, take))
+        laugh_sync = k == 'sync' and re.search(r'\blaugh', c['what'].lower()) and not re.search(r'nothing|silence|no laugh|should be', c['what'].lower())
+        if k in ('cut', 'camera', 'sync') and not laugh_sync: ignored.setdefault(k, []).append(c['id']); continue
+        r, why = (cue_rule(c, X) if k in ('foley', 'sync') else song_rule(c, X, take))
         row = {'id': c['id'], 't': c['t'], 'kind': k, 'what': c['what'], 'why': why}
         if r == 'skip': row['skipped'] = why; skipped.append(row)
         elif r in ('bed', 'in_take'): row['placed'] = r; rows.append(row)
@@ -635,6 +674,18 @@ def main():
         else:
             hits.append({'sound': 'tone_' + S['tone'], 'at': S['at'], 'cls': 'small', 'trim': -1.0, 'align': 'start', 'dur': S['dur'], 'pan': S['pan'],
                          'cue': r['id'], 'tone': True}); r['sounds'] = []; del r['song']
+    # ---- the narration dips around a laugh that meets it (the laugh is not turned down for the voice)
+    for h in hits:
+        if not h.get('duck_voice'): continue
+        x = snd(h['sound']); t0 = h['at'] - attack(x); t1 = t0 + len(x) / SR + 0.25
+        meet = [(max(t0, w0), min(t1, w1)) for w0, w1 in spans if w0 < t1 and w1 > t0]
+        if not meet: vfix.append({'laugh': h['cue'], 'span': [round(t0, 3), round(t1, 3)], 'voice_dip_db': 0.0, 'why': 'no word meets it'}); continue
+        d0, d1 = min(m[0] for m in meet) - 0.06, max(m[1] for m in meet) + 0.06
+        env = np.zeros(N); i0, i1 = int(d0 * SR), int(d1 * SR); r = int(0.06 * SR); env[i0:i1] = 1.0
+        env[i0 - r:i0] = np.linspace(0, 1, r); env[i1:i1 + r] = np.linspace(1, 0, r)
+        voice *= undb(-h['duck_voice'] * env); del env
+        vfix.append({'laugh': h['cue'], 'span': [round(t0, 3), round(t1, 3)], 'voice_dip_db': -h['duck_voice'], 'dip': [round(d0, 3), round(d1, 3)],
+                     'words': [w['w'] for w in words if w['t0'] < t1 and w['t1'] > t0]})
     # ---- the hits, with the limiter governor
     hits.sort(key=lambda h: h['at']); gov = {}
     for _pass in range(1 if fast else 3):
@@ -660,7 +711,7 @@ def main():
             if len(x) < 10: continue
             rel = CLASSES[h['cls']] + h.get('trim', 0.0)
             lc = loud_curve(x, 0.1); kmax = int(np.argmax(lc)); tl = (i0 + kmax) / SR
-            on_word = bool(voiced[max(0, int((tl - 0.1) * SR)):min(N, int((tl + 0.1) * SR))].any())
+            on_word = bool(voiced[max(0, int((tl - 0.1) * SR)):min(N, int((tl + 0.1) * SR))].any()) if 'word' not in h else bool(h['word'])
             if on_word: rel += OVER_WORDS_DB
             g_db = Lv + rel - float(lc.max()) - gov.get(hi, 0.0)
             cap = db(vpk) - 1.0; pk_fx = db(np.abs(x).max()) + g_db; capped = pk_fx > cap
@@ -676,7 +727,7 @@ def main():
             h['_row'] = {'sound': h['sound'], 'file': os.path.relpath(sfx_path(h['sound']), os.path.dirname(EP02)), 'at': round(h['at'], 4),
                          'start': round(t0, 4), 'align': al, 'class': h['cls'], 'rel_db': round(rel, 1), 'on_word': on_word, 'gain_db': round(float(g_db), 1),
                          'peak_capped': bool(capped), 'pan': pp if isinstance(pp, list) else round(pp, 3), 'governor_db': round(gov.get(hi, 0.0), 2),
-                         **{k: h[k] for k in ('dur', 'until', 'lp', 'skip_s', 'phone', 'verb') if h.get(k)}}
+                         **{k: h[k] for k in ('dur', 'until', 'lp', 'skip_s', 'phone', 'verb', 'duck_voice') if h.get(k)}}
         if fast: break
         out, gain_db, g = bx.master(np.stack([voice, voice], 1) + sing + fx + bed + music); del out
         gr = -20 * np.log10(g); worst = 0.0
@@ -696,6 +747,14 @@ def main():
     gr = -20 * np.log10(g)
     S = {k: v * undb(gain_db) * g[:, None] for k, v in (('vo', np.stack([voice, voice], 1)), ('sung', sing), ('fx', fx), ('beds', bed), ('score', music))}
     del fx, bed, sing, music
+    laughs = []                          # each laugh against what plays with it: its loudest 100 ms and the others' there
+    for h in hits:
+        if h['sound'] != 'kid_laugh' or '_row' not in h: continue
+        a0 = int(h['_row']['start'] * SR); a1 = a0 + len(snd('kid_laugh')); k = a0 + int(np.argmax(loud_curve(S['fx'][a0:a1], 0.1)))
+        lv = {n: round(float(loud_curve(S[n][max(0, k - int(0.05 * SR)):k + int(0.05 * SR)], 0.1).max()), 1) for n in ('fx', 'vo', 'sung', 'score', 'beds')}
+        laughs.append({'cue': h['cue'], 'at': h['at'], 'peak_t': round(k / SR, 3), 'loudness_100ms': lv,
+                       'laugh_over_voice_db': round(lv['fx'] - lv['vo'], 1), 'laugh_over_singing_db': round(lv['fx'] - lv['sung'], 1)})
+    print('   laughs', laughs, flush=True)
     if scorelog:
         vc, mc = loud_curve(S['vo'], 0.4), loud_curve(S['score'], 0.4); sp = bx.activity(spans, N, pre=0.0, post=0.0) & (mc > -70)
         under = (vc - mc)[sp]
@@ -717,7 +776,7 @@ def main():
            'sheets': sheets, 'stale_clock': stale,
            'counts': {'cues': len(cues), 'foley_and_song': len(rows) + len(skipped), 'placed': len(placed_rows), 'skipped': len(skipped),
                       'hits': sum(len(r.get('sounds', [])) for r in rows), 'ignored_by_brief': {k: len(v) for k, v in ignored.items()}},
-           'score': scorelog, 'songs': songlog, 'beds': bedlog, 'cues': rows, 'skipped': skipped, 'ignored_by_brief': ignored,
+           'score': scorelog, 'voice_fixes': vfix, 'laughs': laughs, 'songs': songlog, 'beds': bedlog, 'cues': rows, 'skipped': skipped, 'ignored_by_brief': ignored,
            'made_sounds': {k: v for k, v in PLAN.items() if k in MADE}}
     json.dump(rep, open(A('audio', 'mix_report.json'), 'w'), indent=1, default=float)
     print(f"== {rep['integrated_lufs']} LUFS, {rep['true_peak_dbtp']} dBTP, {N / SR:.3f} s; limiter {rep['limiter_max_db']} dB "

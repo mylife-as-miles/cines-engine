@@ -134,5 +134,13 @@
   "bed": false,
   "dur_s": 1.6,
   "peak_s": 0.009
+ },
+ "kid_laugh": {
+  "file": "audio/sfx/kid_laugh.flac",
+  "why": "one boy laughing, three bursts: CC0 recording (Freesound 365632, OBXJohn), cut 1.15-2.50 s; the one laugh, used at every laugh cue",
+  "source": "made locally: earshot or numpy (no network, no paid generation)",
+  "bed": false,
+  "dur_s": 1.219,
+  "peak_s": 0.846
  }
 }

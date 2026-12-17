@@ -1,0 +1,1104 @@
+{
+ "about": "Vocal check of every Ep02 take, 17 December: earshot api.describe on 2.5 s windows of each mp3 (48 kHz); vocal = the highest AudioSet voice label (Speech, Singing, Humming, Choir, Whistling, Laughter ...); flagged at 0.15 or more. Only N3 57.5-65.0 s is flagged.",
+ "takes": {
+  "N3": {
+   "windows_2_5s": [
+    {
+     "t": 0.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 2.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 5.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 7.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 10.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 12.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 15.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 17.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 20.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 22.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 25.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 27.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 30.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 32.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 35.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 37.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 40.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 42.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 45.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 47.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 50.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 52.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 55.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 57.5,
+     "vocal": 0.73,
+     "labels": [
+      [
+       "Speech",
+       0.73
+      ]
+     ]
+    },
+    {
+     "t": 60.0,
+     "vocal": 0.642,
+     "labels": [
+      [
+       "Speech",
+       0.642
+      ]
+     ]
+    },
+    {
+     "t": 62.5,
+     "vocal": 0.518,
+     "labels": [
+      [
+       "Speech",
+       0.518
+      ]
+     ]
+    },
+    {
+     "t": 65.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 67.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 70.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 72.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 75.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 77.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 80.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 82.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 85.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 87.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 90.0,
+     "vocal": 0.0,
+     "labels": []
+    }
+   ],
+   "flagged": [
+    57.5,
+    60.0,
+    62.5
+   ]
+  },
+  "N1": {
+   "windows_2_5s": [
+    {
+     "t": 0.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 2.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 5.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 7.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 10.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 12.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 15.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 17.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 20.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 22.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 25.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 27.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 30.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 32.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 35.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 37.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 40.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 42.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 45.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 47.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 50.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 52.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 55.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 57.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 60.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 62.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 65.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 67.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 70.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 72.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 75.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 77.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 80.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 82.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 85.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 87.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 90.0,
+     "vocal": 0.0,
+     "labels": []
+    }
+   ],
+   "flagged": []
+  },
+  "N2": {
+   "windows_2_5s": [
+    {
+     "t": 0.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 2.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 5.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 7.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 10.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 12.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 15.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 17.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 20.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 22.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 25.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 27.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 30.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 32.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 35.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 37.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 40.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 42.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 45.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 47.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 50.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 52.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 55.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 57.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 60.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 62.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 65.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 67.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 70.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 72.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 75.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 77.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 80.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 82.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 85.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 87.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 90.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 92.5,
+     "vocal": 0.0,
+     "labels": []
+    }
+   ],
+   "flagged": []
+  },
+  "N4": {
+   "windows_2_5s": [
+    {
+     "t": 0.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 2.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 5.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 7.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 10.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 12.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 15.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 17.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 20.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 22.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 25.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 27.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 30.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 32.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 35.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 37.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 40.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 42.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 45.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 47.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 50.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 52.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 55.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 57.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 60.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 62.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 65.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 67.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 70.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 72.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 75.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 77.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 80.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 82.5,
+     "vocal": 0.057,
+     "labels": [
+      [
+       "Humming",
+       0.057
+      ]
+     ]
+    },
+    {
+     "t": 85.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 87.5,
+     "vocal": 0.0,
+     "labels": []
+    }
+   ],
+   "flagged": []
+  },
+  "N6": {
+   "windows_2_5s": [
+    {
+     "t": 0.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 2.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 5.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 7.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 10.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 12.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 15.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 17.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 20.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 22.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 25.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 27.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 30.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 32.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 35.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 37.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 40.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 42.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 45.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 47.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 50.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 52.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 55.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 57.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 60.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 62.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 65.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 67.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 70.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 72.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 75.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 77.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 80.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 82.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 85.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 87.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 90.0,
+     "vocal": 0.0,
+     "labels": []
+    }
+   ],
+   "flagged": []
+  },
+  "N7": {
+   "windows_2_5s": [
+    {
+     "t": 0.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 2.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 5.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 7.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 10.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 12.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 15.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 17.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 20.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 22.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 25.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 27.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 30.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 32.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 35.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 37.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 40.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 42.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 45.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 47.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 50.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 52.5,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 55.0,
+     "vocal": 0.0,
+     "labels": []
+    },
+    {
+     "t": 57.5,
+     "vocal": 0.0,
+     "labels": []
+    }
+   ],
+   "flagged": []
+  }
+ }
+}

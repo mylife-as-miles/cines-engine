@@ -9,29 +9,29 @@
  "integrated_lufs": -14.02,
  "true_peak_dbtp": -2.7,
  "ceiling_dbtp": -2.7,
- "master_gain_db": 12.18,
- "limiter_max_db": 1.91,
- "limiter_over_1db_ms": 13450,
+ "master_gain_db": 12.22,
+ "limiter_max_db": 1.95,
+ "limiter_over_1db_ms": 16239,
  "ffmpeg_ebur128": {
   "integrated_lufs": -14.0,
   "lra_lu": 4.4,
   "true_peak_dbtp": -2.7
  },
  "stems_lufs": {
-  "vo": -13.95,
-  "sung": -15.78,
-  "fx": -32.52,
-  "beds": -51.49,
-  "score": -28.66
+  "vo": -13.96,
+  "sung": -15.74,
+  "fx": -30.63,
+  "beds": -51.43,
+  "score": -28.63
  },
  "by_act_lufs": {
-  "1": -14.08,
-  "2": -13.62,
-  "3": -14.2,
-  "4": -14.07,
-  "5": -14.13
+  "1": -14.13,
+  "2": -13.61,
+  "3": -14.22,
+  "4": -14.06,
+  "5": -14.1
  },
- "quietest_gap_400ms_lufs": -53.6,
+ "quietest_gap_400ms_lufs": -53.5,
  "vo": {
   "file": "audio/vo/vo.wav",
   "duration_s": 486.512,
@@ -49,45 +49,45 @@
   {
    "file": "design/cues_act1.json",
    "act": 1,
-   "cues": 98,
-   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+   "cues": 111,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 60c4d0c0fea9261dedcc6b5098afc5f3)"
   },
   {
    "file": "design/cues_act2.json",
    "act": 2,
-   "cues": 98,
-   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+   "cues": 99,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 60c4d0c0fea9261dedcc6b5098afc5f3)"
   },
   {
    "file": "design/cues_act3.json",
    "act": 3,
    "cues": 83,
-   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 60c4d0c0fea9261dedcc6b5098afc5f3)"
   },
   {
    "file": "design/cues_act4.json",
    "act": 4,
-   "cues": 87,
-   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+   "cues": 90,
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 60c4d0c0fea9261dedcc6b5098afc5f3)"
   },
   {
    "file": "design/cues_act5.json",
    "act": 5,
    "cues": 75,
-   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 0939e105adc91506df239fc9fc68e631)"
+   "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 60c4d0c0fea9261dedcc6b5098afc5f3)"
   }
  ],
  "stale_clock": [],
  "counts": {
-  "cues": 441,
-  "foley_and_song": 253,
-  "placed": 253,
+  "cues": 458,
+  "foley_and_song": 266,
+  "placed": 266,
   "skipped": 0,
-  "hits": 248,
+  "hits": 260,
   "ignored_by_brief": {
    "cut": 85,
-   "camera": 9,
-   "sync": 94
+   "camera": 11,
+   "sync": 96
   }
  },
  "score": {
@@ -102,6 +102,7 @@
     "take_from": 0.1,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 0.6,
     "fade_out_s": 1.6,
@@ -118,6 +119,7 @@
     "take_from": 18.1,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 2.5,
     "fade_out_s": 1.2,
@@ -134,6 +136,7 @@
     "take_from": 10.3,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 1.4,
     "fade_out_s": 0.6,
@@ -150,6 +153,7 @@
     "take_from": 0.4,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 0.8,
     "fade_out_s": 0.8,
@@ -160,17 +164,21 @@
     "id": "machine B",
     "take": "N3",
     "timeline": [
-     202.9,
-     285.9
+     204.6,
+     282.67
     ],
-    "take_from": 7.3,
+    "take_from": 0.4,
     "jump": null,
     "jump_sim": null,
+    "skip": [
+     55.45,
+     67.28
+    ],
     "loops": 0,
     "fade_in_s": 1.8,
     "fade_out_s": 0.7,
     "gain_db": 0.0,
-    "what": "act 3 after 'Actually, you're off the hook': the relief, negative reinforcement, the Relief Machine, the square and the button; the minuet starts again and ends on its own final chord at the act's end"
+    "what": "act 3 from 'Oh, thank God' (N15a): the relief, negative reinforcement, the Relief Machine, the square and the button; the minuet from its start again, skipping take 55.45 -> 67.28 (five bars, chroma 0.972, onset-aligned) past the speech Lyria left in N3 at 57.5-65.0 (audio/score/check.json); it ends on its own final chord under 'The people who'd been able to press it'"
    },
    {
     "id": "cost A",
@@ -182,6 +190,7 @@
     "take_from": 0.7,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 1.5,
     "fade_out_s": 1.8,
@@ -198,6 +207,7 @@
     "take_from": 20.0,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 1.6,
     "fade_out_s": 1.6,
@@ -214,6 +224,7 @@
     "take_from": 72.7,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 1.5,
     "fade_out_s": 1.0,
@@ -230,6 +241,7 @@
     "take_from": 0.1,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 1.2,
     "fade_out_s": 2.0,
@@ -246,6 +258,7 @@
     "take_from": 49.0,
     "jump": null,
     "jump_sim": null,
+    "skip": null,
     "loops": 0,
     "fade_in_s": 0.5,
     "fade_out_s": 1.2,
@@ -313,18 +326,18 @@
   },
   "bus_dyn": {
    "comp_max_gr_db": 5.8,
-   "limiter_max_db": 3.12
+   "limiter_max_db": 3.13
   },
   "voice_over_score_lu_while_speaking": {
    "median": 15.5,
-   "p10": 10.9
+   "p10": 11.0
   },
   "score_lufs_by_act": {
-   "1": -28.54,
-   "2": -29.06,
-   "3": -28.84,
-   "4": -28.6,
-   "5": -28.3
+   "1": -28.51,
+   "2": -29.03,
+   "3": -28.81,
+   "4": -28.56,
+   "5": -28.27
   },
   "silent_under_song_peak_dbfs": {
    "11.95-34.0": -234.0,
@@ -334,6 +347,105 @@
    "485.3-493.05": -234.0
   }
  },
+ "voice_fixes": [
+  {
+   "t": 437.763,
+   "peak_s": 437.7615,
+   "over_db": 39.6,
+   "cut_db": -18.0,
+   "span_ms": 14,
+   "why": "a mouth click in the gap between \"been\" and \"trying\" (N33), -19.8 dBFS in the scored mix"
+  },
+  {
+   "laugh": "a1.laugh.1",
+   "span": [
+    14.788,
+    16.257
+   ],
+   "voice_dip_db": -4.0,
+   "dip": [
+    15.82,
+    16.317
+   ],
+   "words": [
+    "Someone"
+   ]
+  },
+  {
+   "laugh": "a1.laugh.2",
+   "span": [
+    25.872,
+    27.341
+   ],
+   "voice_dip_db": -4.0,
+   "dip": [
+    26.932,
+    27.401
+   ],
+   "words": [
+    "She",
+    "reaches"
+   ]
+  }
+ ],
+ "laughs": [
+  {
+   "cue": "a1.laugh.1",
+   "at": 14.833,
+   "peak_t": 15.672,
+   "loudness_100ms": {
+    "fx": -11.0,
+    "vo": -120.7,
+    "sung": -49.8,
+    "score": -120.7,
+    "beds": -53.5
+   },
+   "laugh_over_voice_db": 109.7,
+   "laugh_over_singing_db": 38.8
+  },
+  {
+   "cue": "a1.laugh.2",
+   "at": 25.917,
+   "peak_t": 26.757,
+   "loudness_100ms": {
+    "fx": -12.9,
+    "vo": -120.7,
+    "sung": -54.3,
+    "score": -120.7,
+    "beds": -48.6
+   },
+   "laugh_over_voice_db": 107.8,
+   "laugh_over_singing_db": 41.4
+  },
+  {
+   "cue": "a4.class.laugh",
+   "at": 345.833,
+   "peak_t": 346.672,
+   "loudness_100ms": {
+    "fx": -22.7,
+    "vo": -10.9,
+    "sung": -120.7,
+    "score": -49.7,
+    "beds": -51.7
+   },
+   "laugh_over_voice_db": -11.8,
+   "laugh_over_singing_db": 98.0
+  },
+  {
+   "cue": "a5.take.laugh",
+   "at": 489.5,
+   "peak_t": 490.339,
+   "loudness_100ms": {
+    "fx": -15.0,
+    "vo": -120.7,
+    "sung": -20.5,
+    "score": -120.7,
+    "beds": -52.6
+   },
+   "laugh_over_voice_db": 105.7,
+   "laugh_over_singing_db": 5.5
+  }
+ ],
  "songs": [
   "  12.028  nora12_six  fit lit:-135 tle:-12 boat:102 car:98 ry:-58 me:135",
   "  23.102  nora28_attempt1_six  fit lit:-135 tle:-22 boat:-18 car:128 ry:-38 me:135",
@@ -341,6 +453,18 @@
   " 486.715  nora28_final  fit lit:-185 tle:-2 boat:112 car:158 ry:12 me:185 home:152"
  ],
  "beds": [
+  {
+   "sound": "fan",
+   "from": 0.25,
+   "to": 8.1,
+   "rel_lu": -37.0,
+   "fade_in_s": 0.4,
+   "fade_out_s": 0.5,
+   "duck": true,
+   "pan": 0.12,
+   "lp": 3500,
+   "why": "the desk fan (made) while its ticks are heard"
+  },
   {
    "sound": "fan",
    "from": 19.833,
@@ -542,6 +666,244 @@
    ]
   },
   {
+   "id": "a1.fan.tick1",
+   "t": 0.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 0.75,
+     "start": 0.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -36.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.room.open",
+   "t": 1,
+   "kind": "foley",
+   "what": "the bedroom at 2 a.m. opens up under the narration: room tone, the desk fan (ticks below)",
+   "why": "the desk fan bed starts here (its ticks follow); room tone runs under the whole episode",
+   "placed": "bed"
+  },
+  {
+   "id": "a1.fan.tick2",
+   "t": 1.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 1.5,
+     "start": 1.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick3",
+   "t": 2.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 2.25,
+     "start": 2.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick4",
+   "t": 3,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 3,
+     "start": 2.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick5",
+   "t": 3.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 3.75,
+     "start": 3.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick6",
+   "t": 4.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 4.5,
+     "start": 4.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick7",
+   "t": 5.25,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 5.25,
+     "start": 5.243,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick8",
+   "t": 6,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 6,
+     "start": 5.994,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -39.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick9",
+   "t": 6.75,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_1",
+     "file": "ep01/audio/sfx/tick_1.flac",
+     "at": 6.75,
+     "start": 6.743,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -27.0,
+     "on_word": true,
+     "gain_db": -41.0,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick10",
+   "t": 7.5,
+   "kind": "foley",
+   "what": "the desk fan's bent blade ticks (shot 1A)",
+   "why": "the fan's bent blade: Ep01's small paper ticks, alternating",
+   "sounds": [
+    {
+     "sound": "tick_2",
+     "file": "ep01/audio/sfx/tick_2.flac",
+     "at": 7.5,
+     "start": 7.494,
+     "align": "peak",
+     "class": "texture",
+     "rel_db": -22.0,
+     "on_word": false,
+     "gain_db": -34.3,
+     "peak_capped": false,
+     "pan": 0.194,
+     "governor_db": 0.0
+    }
+   ]
+  },
+  {
    "id": "a1.song.n12",
    "t": 12.333,
    "kind": "song",
@@ -601,6 +963,34 @@
    ]
   },
   {
+   "id": "a1.laugh.1",
+   "t": 14.833,
+   "kind": "sync",
+   "what": "ONE child laughs on \"me\": the boy in the second row (the one laugh recording, short room echo); she stops",
+   "why": "ONE child laughs on \"me\" in the classroom (CC0 boy), a short room echo, in the narration gap; the narration dips if they meet",
+   "sounds": [
+    {
+     "sound": "kid_laugh",
+     "file": "ep02/audio/sfx/kid_laugh.flac",
+     "at": 14.833,
+     "start": 14.788,
+     "align": "onset",
+     "class": "story",
+     "rel_db": -3.0,
+     "on_word": false,
+     "gain_db": -15.9,
+     "peak_capped": false,
+     "pan": -0.068,
+     "governor_db": 0.0,
+     "verb": [
+      "class",
+      -7
+     ],
+     "duck_voice": 4.0
+    }
+   ]
+  },
+  {
    "id": "a1.rec.room",
    "t": 20.333,
    "kind": "foley",
@@ -609,7 +999,7 @@
    "placed": "bed"
   },
   {
-   "id": "a1.fan.tick1",
+   "id": "a1.fan.tick11",
    "t": 21,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -632,7 +1022,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick2",
+   "id": "a1.fan.tick12",
    "t": 21.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -655,7 +1045,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick3",
+   "id": "a1.fan.tick13",
    "t": 22.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -678,7 +1068,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick4",
+   "id": "a1.fan.tick14",
    "t": 23.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -757,7 +1147,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick5",
+   "id": "a1.fan.tick15",
    "t": 24,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -780,7 +1170,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick6",
+   "id": "a1.fan.tick16",
    "t": 24.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -803,7 +1193,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick7",
+   "id": "a1.fan.tick17",
    "t": 25.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -826,7 +1216,36 @@
    ]
   },
   {
-   "id": "a1.fan.tick8",
+   "id": "a1.laugh.2",
+   "t": 25.917,
+   "kind": "sync",
+   "what": "the SAME laugh on \"me\" (same recording, the classroom echo, a touch further away): it is in her head, not the room",
+   "why": "the same laugh in her head in the bedroom: a touch further away (more room, a little darker); the narration dips if they meet",
+   "sounds": [
+    {
+     "sound": "kid_laugh",
+     "file": "ep02/audio/sfx/kid_laugh.flac",
+     "at": 25.917,
+     "start": 25.872,
+     "align": "onset",
+     "class": "story",
+     "rel_db": -5.0,
+     "on_word": false,
+     "gain_db": -17.8,
+     "peak_capped": false,
+     "pan": -0.068,
+     "governor_db": 0.0,
+     "lp": 6500,
+     "verb": [
+      "class",
+      -5
+     ],
+     "duck_voice": 4.0
+    }
+   ]
+  },
+  {
+   "id": "a1.fan.tick18",
    "t": 26.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -849,7 +1268,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick9",
+   "id": "a1.fan.tick19",
    "t": 27,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -872,7 +1291,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick10",
+   "id": "a1.fan.tick20",
    "t": 27.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -895,7 +1314,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick11",
+   "id": "a1.fan.tick21",
    "t": 28.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -918,7 +1337,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick12",
+   "id": "a1.fan.tick22",
    "t": 29.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -941,7 +1360,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick13",
+   "id": "a1.fan.tick23",
    "t": 30,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -964,7 +1383,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick14",
+   "id": "a1.fan.tick24",
    "t": 30.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -987,7 +1406,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick15",
+   "id": "a1.fan.tick25",
    "t": 31.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2B)",
@@ -1010,7 +1429,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick16",
+   "id": "a1.fan.tick26",
    "t": 32.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2C)",
@@ -1033,7 +1452,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick17",
+   "id": "a1.fan.tick27",
    "t": 33,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2C)",
@@ -1079,7 +1498,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick18",
+   "id": "a1.fan.tick28",
    "t": 33.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 2C)",
@@ -1102,7 +1521,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick19",
+   "id": "a1.fan.tick29",
    "t": 34.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1125,7 +1544,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick20",
+   "id": "a1.fan.tick30",
    "t": 35.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1148,7 +1567,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick21",
+   "id": "a1.fan.tick31",
    "t": 36,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1194,7 +1613,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick22",
+   "id": "a1.fan.tick32",
    "t": 36.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1217,7 +1636,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick23",
+   "id": "a1.fan.tick33",
    "t": 37.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1240,7 +1659,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick24",
+   "id": "a1.fan.tick34",
    "t": 38.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1263,7 +1682,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick25",
+   "id": "a1.fan.tick35",
    "t": 39,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1286,7 +1705,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick26",
+   "id": "a1.fan.tick36",
    "t": 39.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3A)",
@@ -1309,7 +1728,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick27",
+   "id": "a1.fan.tick37",
    "t": 40.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3B)",
@@ -1332,7 +1751,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick28",
+   "id": "a1.fan.tick38",
    "t": 41.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 3B)",
@@ -1451,7 +1870,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick29",
+   "id": "a1.fan.tick39",
    "t": 67.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1497,7 +1916,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick30",
+   "id": "a1.fan.tick40",
    "t": 68.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1520,7 +1939,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick31",
+   "id": "a1.fan.tick41",
    "t": 69,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1543,7 +1962,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick32",
+   "id": "a1.fan.tick42",
    "t": 69.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1566,7 +1985,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick33",
+   "id": "a1.fan.tick43",
    "t": 70.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1653,7 +2072,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick34",
+   "id": "a1.fan.tick44",
    "t": 71.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1676,7 +2095,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick35",
+   "id": "a1.fan.tick45",
    "t": 72,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1699,7 +2118,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick36",
+   "id": "a1.fan.tick46",
    "t": 72.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1745,7 +2164,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick37",
+   "id": "a1.fan.tick47",
    "t": 73.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 5B)",
@@ -1768,7 +2187,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick38",
+   "id": "a1.fan.tick48",
    "t": 87,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7A)",
@@ -1814,7 +2233,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick39",
+   "id": "a1.fan.tick49",
    "t": 87.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7A)",
@@ -1837,7 +2256,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick40",
+   "id": "a1.fan.tick50",
    "t": 88.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7A)",
@@ -1883,7 +2302,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick41",
+   "id": "a1.fan.tick51",
    "t": 89.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7A)",
@@ -1929,7 +2348,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick42",
+   "id": "a1.fan.tick52",
    "t": 90,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7A)",
@@ -1952,7 +2371,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick43",
+   "id": "a1.fan.tick53",
    "t": 99,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7C)",
@@ -1975,7 +2394,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick44",
+   "id": "a1.fan.tick54",
    "t": 99.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7C)",
@@ -1998,7 +2417,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick45",
+   "id": "a1.fan.tick55",
    "t": 100.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7C)",
@@ -2021,7 +2440,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick46",
+   "id": "a1.fan.tick56",
    "t": 101.25,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7C)",
@@ -2044,7 +2463,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick47",
+   "id": "a1.fan.tick57",
    "t": 102,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7C)",
@@ -2067,7 +2486,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick48",
+   "id": "a1.fan.tick58",
    "t": 102.75,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7C)",
@@ -2090,7 +2509,7 @@
    ]
   },
   {
-   "id": "a1.fan.tick49",
+   "id": "a1.fan.tick59",
    "t": 103.5,
    "kind": "foley",
    "what": "the desk fan's bent blade ticks (shot 7C)",
@@ -5063,24 +5482,24 @@
    "t": 345.833,
    "kind": "foley",
    "what": "the class laughs behind the bars (the one laugh, room echo)",
-   "why": "the class laugh (made), with a small room",
+   "why": "the one laugh (CC0 boy) behind the bars, under the narration (a montage, not a beat of its own)",
    "sounds": [
     {
-     "sound": "class_laugh",
-     "file": "ep02/audio/sfx/class_laugh.flac",
+     "sound": "kid_laugh",
+     "file": "ep02/audio/sfx/kid_laugh.flac",
      "at": 345.833,
-     "start": 345.514,
+     "start": 345.788,
      "align": "onset",
      "class": "story",
      "rel_db": -14.0,
      "on_word": true,
-     "gain_db": -28.5,
+     "gain_db": -26.9,
      "peak_capped": false,
      "pan": -0.12,
      "governor_db": 0.0,
      "verb": [
       "class",
-      -8
+      -6
      ]
     }
    ]
@@ -6196,25 +6615,24 @@
    "t": 489.5,
    "kind": "foley",
    "what": "the laugh returns on \"me\" (the one recording, short room echo); her eyes flick, she does not stop",
-   "why": "the class laugh (made), with a small room; the same recording under her singing, lower",
+   "why": "the one laugh (CC0 boy) returns on \"me\" in the final take, a small room, clearly over the room but under her singing",
    "sounds": [
     {
-     "sound": "class_laugh",
-     "file": "ep02/audio/sfx/class_laugh.flac",
+     "sound": "kid_laugh",
+     "file": "ep02/audio/sfx/kid_laugh.flac",
      "at": 489.5,
-     "start": 489.181,
+     "start": 489.455,
      "align": "onset",
      "class": "story",
-     "rel_db": -12.0,
+     "rel_db": -7.0,
      "on_word": false,
-     "gain_db": -26.5,
+     "gain_db": -19.9,
      "peak_capped": false,
      "pan": -0.172,
      "governor_db": 0.0,
-     "dur": 2.4,
      "verb": [
       "class",
-      -8
+      -6
      ]
     }
    ]
@@ -6518,6 +6936,8 @@
    "a5.cut.5S"
   ],
   "camera": [
+   "a1.cam.pull0",
+   "a1.cam.push0",
    "a1.cam.pull1",
    "a1.cam.push5",
    "a1.cam.paper",
@@ -6529,9 +6949,7 @@
    "a5.cam.pullBack"
   ],
   "sync": [
-   "a1.laugh.1",
    "a1.match.mouth",
-   "a1.laugh.2",
    "a1.msg.thumb",
    "a1.msg.pause",
    "a1.nolaugh",
@@ -6542,6 +6960,7 @@
    "a2.book.stand",
    "a2.studyA.card",
    "a2.studyA.year",
+   "a2.studyA.row1",
    "a2.studyA.name1",
    "a2.studyA.name2",
    "a2.studyA.name3",
@@ -6575,13 +6994,13 @@
    "a3.noshock",
    "a3.screens.same",
    "a3.card.B",
+   "a3.squares",
    "a3.card.name1",
    "a3.card.name2",
    "a3.card.name3",
    "a3.card.name4",
    "a3.card.name5",
    "a3.card.year",
-   "a3.squares",
    "a3.learn",
    "a3.follow",
    "a3.rows",
@@ -6605,6 +7024,9 @@
    "a4.pulse.4",
    "a4.pulse.5",
    "a4.pulse.6",
+   "a4.said.excited",
+   "a4.said.anxious",
+   "a4.said.none",
    "a4.bar.excited",
    "a4.bar.none",
    "a4.bar.anxious",
@@ -6761,6 +7183,14 @@
    "bed": false,
    "dur_s": 1.6,
    "peak_s": 0.009
+  },
+  "kid_laugh": {
+   "file": "audio/sfx/kid_laugh.flac",
+   "why": "one boy laughing, three bursts: CC0 recording (Freesound 365632, OBXJohn), cut 1.15-2.50 s; the one laugh, used at every laugh cue",
+   "source": "made locally: earshot or numpy (no network, no paid generation)",
+   "bed": false,
+   "dur_s": 1.219,
+   "peak_s": 0.846
   }
  }
 }

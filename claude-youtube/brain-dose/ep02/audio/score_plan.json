@@ -21,7 +21,8 @@
    "role": "machine",
    "model": "lyria-3.5",
    "use": "act 3: the Relief Machine, a small, courteous brass ticket printer; out under the six notes and the second of nothing (196.4-201.1), back on the relief after 'off the hook'",
-   "prompt": "Instrumental. A small, polite, clockwork chamber minuet for a gently comic animated essay about a courteous little brass ticket-printing machine: a celesta and a music box playing neat, tidy figures over pizzicato strings and a soft harpsichord, with a pizzicato cello on the bass line, like a well-mannered mechanism ticking over. 76 BPM in 3/4, in G major. Precise, quaint and a little self-satisfied, but quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close chamber recording in a small room. It starts at once on the downbeat with no intro, keeps the same tidy feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+   "prompt": "Instrumental. A small, polite, clockwork chamber minuet for a gently comic animated essay about a courteous little brass ticket-printing machine: a celesta and a music box playing neat, tidy figures over pizzicato strings and a soft harpsichord, with a pizzicato cello on the bass line, like a well-mannered mechanism ticking over. 76 BPM in 3/4, in G major. Precise, quaint and a little self-satisfied, but quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close chamber recording in a small room. It starts at once on the downbeat with no intro, keeps the same tidy feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+   "check": "speech at 57.5-65.0 s (AudioSet Speech up to 0.73): never placed; the rest of the take is clean"
   },
   {
    "id": "N4",
@@ -66,7 +67,7 @@
   }
  ],
  "placement": {
-  "about": "Read by tools/mix_ep02.py at mix time. Times on the episode clock (design/acts.json; narration from audio/vo/words.json). A piece with src_end ends on that point of its take (the take's own final chord), its start following from its length. transpose: semitones, the length kept (Lyria ignored the asked keys: N1 B-flat, N2 C, N3 G, N4 E, N6 F, N7 C major), so the lullaby cue and the closing phrase are in Nora's D major. outs: the music goes to silence under Nora's singing and the plain six-note tones (she sings alone): fade_from -> silent_from, silent to silent_to, back by back_by.",
+  "about": "Read by tools/mix_ep02.py at mix time. Times on the episode clock (design/acts.json; narration from audio/vo/words.json). A piece with src_end ends on that point of its take (the take's own final chord), its start following from its length. transpose: semitones, the length kept (Lyria ignored the asked keys: N1 B-flat, N2 C, N3 G, N4 E, N6 F, N7 C major), so the lullaby cue and the closing phrase are in Nora's D major. outs: the music goes to silence under Nora's singing and the plain six-note tones (she sings alone): fade_from -> silent_from, silent to silent_to, back by back_by. skip: [e, a], play the take to e and go on from a (a > e) once, a 1.5 s equal-power crossfade, to step past a bad stretch of a take.",
   "transpose": {
    "N6": -3,
    "N7": 2
@@ -128,12 +129,16 @@
    {
     "id": "machine B",
     "take": "N3",
-    "at": 202.9,
-    "to": 285.9,
-    "src_end": 90.3,
+    "at": 204.6,
+    "to": 282.67,
+    "src": 0.4,
+    "skip": [
+     55.45,
+     67.28
+    ],
     "fade_in_s": 1.8,
     "fade_out_s": 0.7,
-    "what": "act 3 after 'Actually, you're off the hook': the relief, negative reinforcement, the Relief Machine, the square and the button; the minuet starts again and ends on its own final chord at the act's end"
+    "what": "act 3 from 'Oh, thank God' (N15a): the relief, negative reinforcement, the Relief Machine, the square and the button; the minuet from its start again, skipping take 55.45 -> 67.28 (five bars, chroma 0.972, onset-aligned) past the speech Lyria left in N3 at 57.5-65.0 (audio/score/check.json); it ends on its own final chord under 'The people who'd been able to press it'"
    },
    {
     "id": "cost A",
@@ -230,6 +235,20 @@
     0.0,
     "the closing phrase stays at the under-voice level: no swell over the ticket and the card"
    ]
+  ]
+ },
+ "checked": {
+  "about": "Every take's vocal check (earshot AudioSet labels on 2.5 s windows; flagged at 0.15 or more on any voice label), 17 December, after the reviewers heard a second voice at 4:14-4:19: audio/score/check.json.",
+  "flagged": {
+   "N3": "57.5-65.0 s: Speech 0.73 / 0.64 / 0.52 (a quiet spoken voice inside the take); machine B no longer plays it"
+  },
+  "clean": [
+   "N1",
+   "N2",
+   "N4",
+   "N6",
+   "N7",
+   "N3 outside 57.5-65.0"
   ]
  }
 }
