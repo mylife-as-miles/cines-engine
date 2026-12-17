@@ -1,6 +1,6 @@
 {
  "about": "Short 05, Would You Still Love It If AI Made It? (the director's sheet short05/design/cues.json, ids s05.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short05/audio/vo/words.json; 's05.tight.rasp.*' is one cue for each of the sheet's cues that begin so. Pans from the sheet's x (0.3 x (x - 540) / 540). The music is Ep01's paid score, E1 (the museum's minuet, D major, 76 BPM in 3/4; no new request): the gallery's own music from frame 0, cut dead just before the wooden clack on 'All thirty', so the reveal lands dry; the gallery's hush returns with the swing back (the PDF: room tone returns at 31.5 s); E1 again from its top on the match to the opening composition, held 4 dB lower under the last question (the PDF: duck the music under the question) and faded out under the guard's silent tail, so the clasp click and the heel land on the hush.",
- "status": "final sheet (Sound, 16 Dec 2026): hung on the director's re-timed cues.json (1008 frames, provisional: false) and the recorded vo.wav",
+ "status": "final sheet (Sound, 17 Dec 2026): hung on the director's final cues.json (1008 frames, 12 cuts with the two new inserts, provisional: false) and the recorded vo.wav",
  "classes": {
   "hero": -4.0,
   "story": -7.0,
@@ -197,6 +197,7 @@
    "at": "s05.view.click.L",
    "sound": "tick_2",
    "class": "story",
+   "trim_db": 1.0,
    "pan": -0.14,
    "why": "the PDF: two offset clicks, 1 of 2: the left label settles on HUMAN"
   },
@@ -204,9 +205,10 @@
    "at": "s05.view.click.R",
    "sound": "tick_2",
    "class": "story",
-   "trim_db": -1.0,
+   "trim_db": 7.0,
+   "peak_over": 2.0,
    "pan": 0.14,
-   "why": "the PDF: two offset clicks, 2 of 2: the right label settles on AI"
+   "why": "the PDF: two offset clicks, 2 of 2: the right label settles on AI. Raised 8 dB and let 2 dB over the voice's peak (the author, 2026-12-17: it was masked under 'I see AI', 17 % in the forced choice; +4 dB capped at the voice's peak still read 19 %)"
   },
   {
    "at": "s05.res.fold.1",

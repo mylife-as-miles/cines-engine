@@ -17,26 +17,26 @@
    "what": "vo"
   },
   {
-   "t": 3.363,
-   "db": 0.61,
+   "t": 3.364,
+   "db": 0.6,
    "what": "vo"
   },
   {
-   "t": 17.973,
+   "t": 17.974,
    "db": 0.52,
    "what": "vo"
   },
   {
-   "t": 14.245,
-   "db": 0.52,
+   "t": 14.246,
+   "db": 0.51,
    "what": "vo"
   }
  ],
  "stems_lufs": {
   "vo": -13.96,
   "music": -29.18,
-  "fx": -30.63,
-  "bed": -46.96
+  "fx": -30.24,
+  "bed": -46.97
  },
  "voice_over_music_lu_while_speaking": {
   "median": 15.8,
@@ -142,7 +142,7 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "the second soft tap: he settles on his toes",
-   "fx_loud_db": -32.9,
+   "fx_loud_db": -33.0,
    "over_voice_or_music_db": -17.2,
    "attack_s": 1.9108,
    "attack_frame": 45,
@@ -243,7 +243,7 @@
    "governor_db": 0.0,
    "why": "a dry brush rasp each time the imagined painter tries the curve (Ep01's pen, 0.6 s of it: rank.json 'brush_rasp' 98 %) (2 of 5)",
    "fx_loud_db": -27.9,
-   "over_voice_or_music_db": -16.1,
+   "over_voice_or_music_db": -16.2,
    "attack_s": 5.278,
    "attack_frame": 126,
    "main_s": 5.4419,
@@ -618,7 +618,7 @@
    "governor_db": 0.0,
    "why": "the PDF: frames settle like playing cards (one soft card flick a frame) (5 of 29)",
    "fx_loud_db": -38.9,
-   "over_voice_or_music_db": -26.9,
+   "over_voice_or_music_db": -27.0,
    "attack_s": 12.6301,
    "attack_frame": 303,
    "main_s": 12.729,
@@ -1017,7 +1017,7 @@
    "verb": null,
    "governor_db": 0.0,
    "why": "the PDF: frames settle like playing cards (one soft card flick a frame) (21 of 29)",
-   "fx_loud_db": -38.9,
+   "fx_loud_db": -39.0,
    "over_voice_or_music_db": -26.9,
    "attack_s": 13.8801,
    "attack_frame": 333,
@@ -1234,21 +1234,21 @@
    "start": 17.6667,
    "align": "peak",
    "class": "story",
-   "rel_db": -12.0,
+   "rel_db": -11.0,
    "on_word": true,
-   "gain_db": -24.8,
+   "gain_db": -23.8,
    "peak_capped": false,
    "pan": -0.14,
    "verb": null,
    "governor_db": 0.0,
    "why": "the PDF: two offset clicks, 1 of 2: the left label settles on HUMAN",
-   "fx_loud_db": -22.9,
-   "over_voice_or_music_db": -11.9,
+   "fx_loud_db": -21.9,
+   "over_voice_or_music_db": -10.9,
    "attack_s": 17.6667,
    "attack_frame": 424,
    "main_s": 17.6667,
    "main_frame": 424,
-   "unmasked_db": 5.9,
+   "unmasked_db": 6.9,
    "unmasked_band_hz": 1600
   },
   {
@@ -1259,21 +1259,21 @@
    "start": 19.0,
    "align": "peak",
    "class": "story",
-   "rel_db": -13.0,
+   "rel_db": -5.0,
    "on_word": true,
-   "gain_db": -25.8,
+   "gain_db": -17.8,
    "peak_capped": false,
    "pan": 0.14,
    "verb": null,
    "governor_db": 0.0,
-   "why": "the PDF: two offset clicks, 2 of 2: the right label settles on AI",
-   "fx_loud_db": -23.9,
-   "over_voice_or_music_db": -12.7,
+   "why": "the PDF: two offset clicks, 2 of 2: the right label settles on AI. Raised 8 dB and let 2 dB over the voice's peak (the author, 2026-12-17: it was masked under 'I see AI', 17 % in the forced choice; +4 dB capped at the voice's peak still read 19 %)",
+   "fx_loud_db": -15.9,
+   "over_voice_or_music_db": -4.7,
    "attack_s": 19.0,
    "attack_frame": 456,
    "main_s": 19.0,
    "main_frame": 456,
-   "unmasked_db": -1.7,
+   "unmasked_db": 6.3,
    "unmasked_band_hz": 1008
   },
   {
@@ -1683,7 +1683,7 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.16,
+    "aac_true_peak_dbtp": -2.24,
     "aac_ffmpeg_peak_dbtp": -2.2
    }
   ]

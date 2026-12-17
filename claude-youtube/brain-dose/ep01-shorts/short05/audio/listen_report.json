@@ -18,7 +18,7 @@
    "context": "a man talking calmly",
    "unmasked_db": 31.4,
    "p": 0.645,
-   "z": -0.56,
+   "z": -0.55,
    "alts": {
     "a man talking calmly alone": 0.007,
     "a man talking calmly and a drum hit": 0.347
@@ -31,12 +31,12 @@
    "frame": 424,
    "attack_frame": 424,
    "context": "a man talking calmly",
-   "unmasked_db": 5.9,
-   "p": 0.563,
-   "z": 1.72,
+   "unmasked_db": 6.9,
+   "p": 0.547,
+   "z": 1.71,
    "alts": {
-    "a man talking calmly alone": 0.04,
-    "a man talking calmly and a drum hit": 0.397
+    "a man talking calmly alone": 0.036,
+    "a man talking calmly and a drum hit": 0.417
    }
   },
   {
@@ -46,12 +46,12 @@
    "frame": 456,
    "attack_frame": 456,
    "context": "a man talking calmly",
-   "unmasked_db": -1.7,
-   "p": 0.168,
-   "z": 1.43,
+   "unmasked_db": 6.3,
+   "p": 0.184,
+   "z": 1.79,
    "alts": {
-    "a man talking calmly alone": 0.098,
-    "a man talking calmly and a drum hit": 0.734
+    "a man talking calmly alone": 0.044,
+    "a man talking calmly and a drum hit": 0.772
    }
   },
   {
@@ -63,7 +63,7 @@
    "context": "a man talking calmly",
    "unmasked_db": 36.3,
    "p": 0.811,
-   "z": 1.24,
+   "z": 1.25,
    "alts": {
     "a man talking calmly alone": 0.01,
     "a man talking calmly and a drum hit": 0.179
@@ -89,14 +89,14 @@
   "file": "short05/out/short05_clean.mp4",
   "video_frames": 1008,
   "video_s": 42.0,
-  "audio": "aac 48000 Hz 2 ch 263 kb/s",
+  "audio": "aac 48000 Hz 2 ch 264 kb/s",
   "audio_s": 42.0,
   "picture_frames": 1008,
-  "video_md5": "MD5=20dfa543a5093864ad4acd5e74c50cdc",
-  "picture_md5": "MD5=20dfa543a5093864ad4acd5e74c50cdc",
+  "video_md5": "MD5=a6dfb0316202073930a17036717f9995",
+  "picture_md5": "MD5=a6dfb0316202073930a17036717f9995",
   "video_identical": true,
   "integrated_lufs": -14.02,
-  "true_peak_dbtp": -2.16,
+  "true_peak_dbtp": -2.24,
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
    "lra_lu": 2.1,
@@ -108,7 +108,7 @@
    "nonzero": []
   }
  },
- "timeline": "short05_clean.mp4: 0:00.00-0:42.01 (42.0 s). Loudness -14.0 LUFS integrated, true peak -2.2 dBTP, LRA 2.0 LU; loudest 0:10.50-0:13.50 (-13.0 LUFS short-term). 5 stop-down(s)/gap(s): 0:30.75 0.3 s drop, 0:34.05 0.5 s drop, 0:39.95 0.3 s drop, 0:40.35 0.3 s drop, 0:40.75 0.6 s drop. Quiet tail 0.7 s (drop). No steady beat grid (pulse clarity 0.03 < 0.15). 3 section(s): 0:00.00-0:31.05 inspirational corporate background music, pizzicato strings, confident and cool | also: violin, fiddle (AST) | voice: voice-over narration; 0:31.05-0:34.55 amb: crackling fire | voice: voice-over narration; 0:34.55-0:42.01 inspirational corporate background music?, vocal chop | also: violin, fiddle (AST) | voice: voice-over narration. 267 events (6.4/s); 20 tagged (7 ui, 7 note, 5 voice, 1 foley; tags are hints). Strongest accents over a running bed: 0:32.53 +44 dB (speech (AST 0.80)), 0:34.82 +43 dB, 0:01.22 +42 dB. Sync to 21 cuts: 57% have an onset within 1 frame (chance 50%), 86% within 100 ms, median |offset| 26 ms; 24% land on a strong accent (>= 20 dB over the bed) within 1 frame (chance 11%); 1 only by a level peak (soft whoosh / swell?); 2 without a hit: 0:04.17, 0:09.00.",
+ "timeline": "short05_clean.mp4: 0:00.00-0:42.01 (42.0 s). Loudness -14.0 LUFS integrated, true peak -2.2 dBTP, LRA 2.0 LU; loudest 0:10.50-0:13.50 (-13.0 LUFS short-term). 5 stop-down(s)/gap(s): 0:30.75 0.3 s drop, 0:34.05 0.5 s drop, 0:39.95 0.3 s drop, 0:40.35 0.3 s drop, 0:40.75 0.6 s drop. Quiet tail 0.7 s (drop). No steady beat grid (pulse clarity 0.03 < 0.15). 3 section(s): 0:00.00-0:31.05 inspirational corporate background music, pizzicato strings, confident and cool | also: violin, fiddle (AST) | voice: voice-over narration; 0:31.05-0:34.55 amb: crackling fire | voice: voice-over narration; 0:34.55-0:42.01 inspirational corporate background music?, vocal chop | also: violin, fiddle (AST) | voice: voice-over narration. 266 events (6.3/s); 20 tagged (8 note, 6 ui, 4 voice, 2 foley; tags are hints). Strongest accents over a running bed: 0:32.53 +44 dB (speech (AST 0.80)), 0:34.82 +43 dB, 0:01.22 +41 dB. Sync to 26 cuts: 62% have an onset within 1 frame (chance 50%), 88% within 100 ms, median |offset| 30 ms; 19% land on a strong accent (>= 20 dB over the bed) within 1 frame (chance 11%); 1 only by a level peak (soft whoosh / swell?); 2 without a hit: 0:04.17, 0:09.00.",
  "sync": {
   "cuts": {
    "items": [
@@ -117,8 +117,51 @@
      "offset_ms": 5.0,
      "status": "OK",
      "event_t": 0.255,
-     "event_prominence_db": 20.9,
+     "event_prominence_db": 20.8,
      "accent_offset_ms": 5.0
+    },
+    {
+     "t": 2.167,
+     "offset_ms": -31.0,
+     "status": "OK",
+     "event_t": 2.136,
+     "event_prominence_db": 12.3,
+     "event": "plucked string note",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 2.375,
+     "offset_ms": 60.0,
+     "status": "near",
+     "event_t": 2.435,
+     "event_prominence_db": 9.8,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 2.5,
+     "offset_ms": -8.0,
+     "status": "OK",
+     "event_t": 2.492,
+     "event_prominence_db": 11.5,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 2.833,
+     "offset_ms": 36.0,
+     "status": "OK",
+     "event_t": 2.869,
+     "event_prominence_db": 16.0,
+     "event": "wooden block hit",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 3.0,
+     "offset_ms": 24.0,
+     "status": "OK",
+     "event_t": 3.024,
+     "event_prominence_db": 15.3,
+     "event": "spoken word",
+     "accent_offset_ms": null
     },
     {
      "t": 4.167,
@@ -148,11 +191,10 @@
     },
     {
      "t": 8.75,
-     "offset_ms": 82.0,
+     "offset_ms": 98.0,
      "status": "near",
-     "event_t": 8.832,
+     "event_t": 8.848,
      "event_prominence_db": 0.0,
-     "event": "orchestral stab",
      "accent_offset_ms": null
     },
     {
@@ -292,10 +334,10 @@
     }
    ],
    "stats": {
-    "n": 21,
-    "hit_within_1_frame": 0.571,
-    "hit_within_100ms": 0.857,
-    "median_abs_offset_ms": 26.5,
+    "n": 26,
+    "hit_within_1_frame": 0.615,
+    "hit_within_100ms": 0.885,
+    "median_abs_offset_ms": 30.0,
     "answered_by_swell": 0,
     "answered_by_level_peak": 1,
     "no_sound": [
@@ -303,18 +345,23 @@
      9.0
     ],
     "frame_ms": 41.7,
-    "chance_within_1_frame": 0.497,
+    "chance_within_1_frame": 0.496,
     "chance_within_100ms": 0.818,
-    "accent_min_db": 19.6,
-    "accent_within_1_frame": 0.238,
+    "accent_min_db": 19.7,
+    "accent_within_1_frame": 0.192,
     "accent_chance_within_1_frame": 0.109,
-    "accent_within_100ms": 0.333,
+    "accent_within_100ms": 0.269,
     "accent_chance_within_100ms": 0.228
    }
   }
  },
  "cuts": [
   0.25,
+  2.167,
+  2.375,
+  2.5,
+  2.833,
+  3.0,
   4.167,
   8.333,
   8.583,

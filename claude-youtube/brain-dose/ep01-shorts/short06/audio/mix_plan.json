@@ -1,6 +1,6 @@
 {
  "about": "Short 06, Why You Suddenly Feel Behind in Life (the director's sheet short06/design/cues.json, ids s06.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short06/audio/vo/words.json; 's06.tick.*' is one cue for each of the sheet's cues that begin so. Pans from the sheet's x (0.3 x (x - 540) / 540). The music is Ep01's paid score, R5 (the hall: the minuet pared down to a harpsichord and a violin with long rests, G major, about 72 BPM; no new request), in two pieces: from its first beat on the clock's drop (the cold open, the pencil click and the heavy chime stay dry) through the maths, the term and the study, faded out as the calendars' ticking takes over; then its last, thinning phrase under the pullback, faded with the last question so 'deadline?' falls into quiet (the PDF). The hush of the gallery carries the open and the end, where one distant chime (the plaque's chime, low-passed and in a long hall reverb) sounds before the hard cut.",
- "status": "final sheet (Sound, 16 Dec 2026): hung on the director's cues.json (1000 frames, provisional: false) and the recorded vo.wav",
+ "status": "final sheet (Sound, 17 Dec 2026): hung on the director's final cues.json (990 frames, provisional: false) and the re-recorded vo.wav ('math')",
  "classes": {
   "hero": -4.0,
   "story": -7.0,
@@ -191,8 +191,9 @@
    "at": "s06.stair.tick",
    "sound": "tick_2",
    "class": "story",
+   "delay_s": 0.03,
    "pan": -0.19,
-   "why": "the PDF: one clock tick, the small clock behind him"
+   "why": "the PDF: one clock tick, the small clock behind him. 30 ms after the cue (still frame 192): on the frame itself its click summed with the 'p' of 'upward' (7.993 s) into a 2.5 dB limiter hit"
   },
   {
    "at": "s06.paper.fold",

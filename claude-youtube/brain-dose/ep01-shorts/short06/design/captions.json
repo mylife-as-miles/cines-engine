@@ -1,10 +1,10 @@
 {
   "short": "short06",
-  "note": "Burned-in captions plan, in the shape of Short 04's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. 'from'/'to' hang each segment on words (LINE.word[#nth][.end][+/-s], the page's line ids S6_1 .. S6_11 = the paragraphs of the locked narration); tools/retime.js resolves them into t0/t1 every time it runs. Lato. Outside the segments the caption sits on 'lower' (y 1395): there it crosses only Sam's torso and legs, the sketchbook, the readers' legs, the stair and the floor, never a face, a plaque, a label or the source card (y 262-358). The top band (y 258) is for the pullback only.",
+  "note": "Burned-in captions plan, in the shape of Short 04's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. 'from'/'to' hang each segment on words (LINE.word[#nth][.end][+/-s], the page's line ids S6_1 .. S6_11 = the paragraphs of the locked narration); tools/retime.js resolves them into t0/t1 every time it runs. Lato. Outside the segments the caption sits on 'lower' (y 1395): there it crosses only Sam's torso and legs, the sketchbook, the readers' legs, the stair and the floor, never a face, a plaque, a label or the source card (y 262-358). The top band (y 272: its outline stays below the 240 px app chrome) is for the pullback only.",
   "bands": {
     "lower": 1395,
     "calendars": 1462,
-    "top": 258
+    "top": 272
   },
   "default": "lower",
   "display": {},
@@ -31,7 +31,7 @@
       "from": "S6_10.And-0.05",
       "to": "S6_10.nineteenyearold.end+0.25",
       "band": "top",
-      "why": "shot PULLBACK, 'And the nineteen-year-old?': the artists' faces and the AGE plaques pass through the lower third as the camera pulls back; the top band is raised to y 258 (42 px over the old 300, author's note) into the empty ceiling over the hall, clear of the vanishing point where Sam and his clock stand (y 300 and lower while this line plays)",
+      "why": "shot PULLBACK, 'And the nineteen-year-old?': the artists' faces and the AGE plaques pass through the lower third as the camera pulls back; the top band is raised to y 272 (28 px over the old 300; its outline stays below the 240 px app chrome) into the empty ceiling over the hall, clear of the vanishing point where Sam and his clock stand (y 300 and lower while this line plays)",
       "t0": 33.16,
       "t1": 35.2
     },
@@ -41,7 +41,7 @@
       "band": "top",
       "x": 300,
       "max_w": 470,
-      "why": "shot PULLBACK, 'When did someone else's birthday become your deadline?': at y 258 and also moved to the left half (x 65-535, one or two words a chunk): from 36.4 s Sam and his clock climb through y 160-460 at x 590-820 as the hall recedes, so a centred caption crossed them at any height; the left half is a bare panel there. It ends with the last word: the 3 s tail is uncaptioned",
+      "why": "shot PULLBACK, 'When did someone else's birthday become your deadline?': at y 272 and also moved to the left half (x 65-535, one or two words a chunk): from 36.4 s Sam and his clock climb through y 160-460 at x 590-820 as the hall recedes, so a centred caption crossed them at any height; the left half is a bare panel there. It ends with the last word: the 3 s tail is uncaptioned",
       "t0": 35.45,
       "t1": 38.49
     }

@@ -236,17 +236,23 @@ def plan(short):
     # a segment whose states would draw past the safe box's top or bottom (descenders and their soft shadow under a low y;
     # the overlay canvas would clip them flat) moves as a whole by the least amount that keeps every state inside, pop
     # frames included: one shift per segment, so its line never jitters. (No state of Shorts 01-03 reaches the edge.)
-    shift = {}
-    for n in range(frames):
-        st = state(p, n)
-        if st is None: continue
-        bx = ink_box(*place(p, st)); sg = id(st[0]['words'][0]['seg']); lo, hi = shift.get(sg, (0, 0))
-        shift[sg] = (max(lo, bx[3] - SAFE['y1']), max(hi, SAFE['y0'] - bx[1]))
-    for ch in vis:
-        lo, hi = shift.get(id(ch['words'][0]['seg']), (0, 0))
-        if lo > 0 or hi > 0:
-            ch['y'] = band_y(p, ch) - lo + hi; ch['y_shift'] = hi - lo
-            ch['key'] = ch['key'][:4] + (ch['y'],) + ch['key'][5:]
+    # Measured again after the move, and moved by what is still over (Short 06, 17 Dec 2026: the pop frames of a shifted
+    # segment drew 1 px over the top edge, the scaled tile rounding differently at the new y). A segment that was inside
+    # on the first pass is never moved, so Shorts 01-05 place exactly as before.
+    for _ in range(3):
+        shift = {}
+        for n in range(frames):
+            st = state(p, n)
+            if st is None: continue
+            bx = ink_box(*place(p, st)); sg = id(st[0]['words'][0]['seg']); lo, hi = shift.get(sg, (0, 0))
+            shift[sg] = (max(lo, bx[3] - SAFE['y1']), max(hi, SAFE['y0'] - bx[1]))
+        moved = False
+        for ch in vis:
+            lo, hi = shift.get(id(ch['words'][0]['seg']), (0, 0))
+            if lo > 0 or hi > 0:
+                ch['y'] = band_y(p, ch) - lo + hi; ch['y_shift'] = ch.get('y_shift', 0) + hi - lo; moved = True
+                ch['key'] = ch['key'][:4] + (ch['y'],) + ch['key'][5:]
+        if not moved: break
     return p
 
 

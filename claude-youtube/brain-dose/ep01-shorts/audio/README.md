@@ -121,7 +121,7 @@ on the same voice, model, ledger and `check.json`. Shorts 01-04 rebuild as befor
 | Short | Picture | Narration | Music | Beds | Loudness and peak (AAC) |
 |---|---|---|---|---|---|
 | 05 Would You Still Love It If AI Made It? | 1008 frames, 42.0 s | 42.00 s; the words run 0.25-39.00, then 3.00 s of silence | Ep01's E1 (the museum's minuet) from frame 0, cut dead 50 ms before the wooden clack on "All thirty"; E1 again from its top on the match to the opening composition, held 4 dB lower under the last question and faded out before the clasp click | the gallery's hush (Ep01's `hush`) to the research grid, and back from `s05.bias.room` (room tone returns) | -14.0 LUFS, -2.2 dBTP |
-| 06 Why You Suddenly Feel Behind in Life | 1000 frames, 41.667 s | 41.62 s; the words run 0.30-38.62, then 3.00 s of silence | Ep01's R5 (the hall) from its first beat on the clock's drop, faded out before the calendars' ticking; its last phrase (51-61 s in the take) under the pullback, faded with the last question so "deadline?" falls into quiet | the hush to the campus paper, and from the sketchbook match to the end; one distant chime (low-passed, long hall reverb) | -14.0 LUFS, -2.4 dBTP |
+| 06 Why You Suddenly Feel Behind in Life | 990 frames, 41.25 s | 41.24 s; the words run 0.30-38.24, then 3.00 s of silence (re-assembled 17 Dec on 'math') | Ep01's R5 (the hall) from its first beat on the clock's drop, faded out before the calendars' ticking; its last phrase (51-61 s in the take) under the pullback, faded with the last question so "deadline?" falls into quiet | the hush to the campus paper, and from the sketchbook match to the end; one distant chime (low-passed, long hall reverb) | -14.0 LUFS, -2.3 dBTP |
 
 **Narration.** One line per paragraph of the clean voice-over, each inside one PDF row. Requests: Short 05 39 of its 48
 (36 + one retake line, S5_6), Short 06 42 of its 45 (33 + three retake lines, S6_6-S6_8); none refused.
@@ -144,3 +144,23 @@ right), and Short 06's "should've" as "should have", which the mixer's word chec
 Rebuild: `python3 tools/vo_shorts.py speak --go short05` (paid), `flock <whisper.lock> $EP tools/vo_shorts.py check short05`,
 `retake --go S5_6`, `assemble short05`; `$EP tools/foley_shorts.py cand|rank|final short05_06`; `$EP tools/mix_shorts.py
 short05 --mux --listen`; `python3 tools/captions.py plan|render|check short05`. The same for short06.
+
+### Round 2 (2026-12-17): the author's review and the final pictures
+
+- **"math".** The author changed S6_3 "Now he's doing maths." to "Now he's doing math." (US English). The change lives in
+  `TEXT_CHANGES` in `tools/vo_shorts.py` (`script.json` keeps the old text); the old takes 1-3 are `SUPERSEDED` (never
+  checked or picked again). Takes 4-6 used Short 06's last 3 requests: 45 of 45, none refused. Picked t4 (Whisper hears
+  "math", 2.9 w/s; pitch 83.4 Hz is flagged low, the old take was 85.3). Short 06 re-assembled: 41.24 s, last word 38.24.
+- **Captions.** Short 05 spells "labeled" (`SHORTS['short05']['spell']` in `tools/captions.py`; the narration's words.json
+  keeps Whisper's spelling); Short 06's follow the new words. A segment moved off the safe box's edge is now measured again
+  after the move (Short 06's raised top band drew its pop frames 1 px over y 240); segments of Shorts 01-05 that were
+  inside place exactly as before.
+- **Re-mixed on the final pictures** (Short 05: 1008 frames, 12 cuts with the two new inserts; Short 06: 990 frames).
+  Raised under the voice: Short 05's second offset click (`s05.view.click.R`, +7 dB and allowed 2 dB over the voice's
+  peak: unmasked +6.3 dB, as the first click's +6.9; the forced-choice label stays low, 18 %, because it sits on the vowel
+  of "AI"); Short 06's page turns (story class: 72 % and 84 % in the forced choice). Short 06's stair tick moved 30 ms
+  later inside its frame: on the frame start its click summed with the "p" of "upward" into a 2.5 dB limiter hit (now
+  0.1 dB). Both: -14.0 LUFS, true peak -2.2 (05) and -2.3 (06) dBTP on the AAC, video stream identical to the picture,
+  sync lag 0 frames.
+- The plan scripts that write `shortNN/audio/mix_plan.json` were one-off; the plans themselves are the record.
+

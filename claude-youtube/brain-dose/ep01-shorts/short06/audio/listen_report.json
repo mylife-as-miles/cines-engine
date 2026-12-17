@@ -7,7 +7,7 @@
    "+should",
    "should've->have"
   ],
-  "heard": "This made Sam want to paint. Then he saw the artist was 19. Now he's doing maths. That's upward social comparison. In 1997, Penelope Lockwood and Ziva Kunda wrote a mock news story about an award-winning student. Among first-years who read it, 82% expressed inspiration. Among fourth-years, 6%. One clue? First-years still had time to match that record before graduation. I could do that becomes I should have done that by now. And the 19 year old? When did someone else's birthday become your deadline?"
+  "heard": "This made Sam want to paint. Then he saw the artist was 19. Now he's doing math. That's upward social comparison. In 1997, Penelope Lockwood and Ziva Kunda wrote a mock news story about an award-winning student. Among first-years who read it, 82% expressed inspiration. Among fourth-years, 6%. One clue? First-years still had time to match that record before graduation. I could do that becomes I should have done that by now. And the 19-year-old? When did someone else's birthday become your deadline?"
  },
  "effects": [
   {
@@ -18,11 +18,11 @@
    "attack_frame": 31,
    "context": "a man talking calmly",
    "unmasked_db": 40.0,
-   "p": 0.98,
+   "p": 0.981,
    "z": 1.75,
    "alts": {
     "a man talking calmly alone": 0.001,
-    "a man talking calmly and a drum hit": 0.02
+    "a man talking calmly and a drum hit": 0.018
    }
   },
   {
@@ -32,12 +32,12 @@
    "frame": 64,
    "attack_frame": 62,
    "context": "a man talking calmly",
-   "unmasked_db": 18.4,
-   "p": 0.454,
+   "unmasked_db": 18.3,
+   "p": 0.458,
    "z": 1.98,
    "alts": {
-    "a man talking calmly alone": 0.226,
-    "a man talking calmly and a drum hit": 0.32
+    "a man talking calmly alone": 0.219,
+    "a man talking calmly and a drum hit": 0.323
    }
   },
   {
@@ -48,95 +48,125 @@
    "attack_frame": 105,
    "context": "a man talking calmly",
    "unmasked_db": 3.4,
-   "p": 0.935,
+   "p": 0.933,
    "z": 3.5,
    "alts": {
     "a man talking calmly alone": 0.003,
-    "a man talking calmly and a drum hit": 0.062
+    "a man talking calmly and a drum hit": 0.064
    }
   },
   {
    "sound": "tick_2",
    "at": "s06.stair.tick",
-   "t": 8.5,
-   "frame": 204,
-   "attack_frame": 204,
+   "t": 8.03,
+   "frame": 192,
+   "attack_frame": 192,
    "context": "a man talking calmly",
-   "unmasked_db": 2.8,
-   "p": 0.522,
-   "z": 1.75,
+   "unmasked_db": 15.2,
+   "p": 0.776,
+   "z": 2.44,
    "alts": {
-    "a man talking calmly alone": 0.064,
-    "a man talking calmly and a drum hit": 0.414
+    "a man talking calmly alone": 0.031,
+    "a man talking calmly and a drum hit": 0.192
+   }
+  },
+  {
+   "sound": "flip",
+   "at": "s06.paper.turn.1",
+   "t": 13.8333,
+   "frame": 332,
+   "attack_frame": 323,
+   "context": "a man talking calmly",
+   "unmasked_db": 11.5,
+   "p": 0.718,
+   "z": 0.41,
+   "alts": {
+    "a man talking calmly alone": 0.141,
+    "a man talking calmly and a drum hit": 0.141
+   }
+  },
+  {
+   "sound": "flip",
+   "at": "s06.paper.turn.2",
+   "t": 15.4167,
+   "frame": 370,
+   "attack_frame": 361,
+   "context": "a man talking calmly",
+   "unmasked_db": 0.2,
+   "p": 0.837,
+   "z": 1.17,
+   "alts": {
+    "a man talking calmly alone": 0.005,
+    "a man talking calmly and a drum hit": 0.158
    }
   },
   {
    "sound": "pencil_click",
    "at": "s06.pull.click",
-   "t": 35.4167,
-   "frame": 850,
-   "attack_frame": 849,
+   "t": 35.0,
+   "frame": 840,
+   "attack_frame": 839,
    "context": "a man talking calmly",
-   "unmasked_db": 34.3,
-   "p": 0.874,
-   "z": -0.0,
+   "unmasked_db": 29.8,
+   "p": 0.42,
+   "z": -0.06,
    "alts": {
-    "a man talking calmly alone": 0.018,
-    "a man talking calmly and a drum hit": 0.108
+    "a man talking calmly alone": 0.007,
+    "a man talking calmly and a drum hit": 0.573
    }
   }
  ],
  "mp4": {
   "file": "short06/out/short06_clean.mp4",
-  "video_frames": 1000,
-  "video_s": 41.666667,
-  "audio": "aac 48000 Hz 2 ch 262 kb/s",
-  "audio_s": 41.666,
-  "picture_frames": 1000,
-  "video_md5": "MD5=907f8c5a64de28ca690e14cdc40c80d1",
-  "picture_md5": "MD5=907f8c5a64de28ca690e14cdc40c80d1",
+  "video_frames": 990,
+  "video_s": 41.25,
+  "audio": "aac 48000 Hz 2 ch 260 kb/s",
+  "audio_s": 41.25,
+  "picture_frames": 990,
+  "video_md5": "MD5=c86e5bdd0eb67499d079c53b0305a9d8",
+  "picture_md5": "MD5=c86e5bdd0eb67499d079c53b0305a9d8",
   "video_identical": true,
-  "integrated_lufs": -14.03,
-  "true_peak_dbtp": -2.4,
+  "integrated_lufs": -14.02,
+  "true_peak_dbtp": -2.3,
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
-   "lra_lu": 3.2,
-   "true_peak_dbtp": -2.4
+   "lra_lu": 3.3,
+   "true_peak_dbtp": -2.3
   },
   "aac_lag_samples": {
-   "events": 5,
+   "events": 7,
    "max_abs": 0,
    "nonzero": []
   }
  },
- "timeline": "short06_clean.mp4: 0:00.00-0:41.69 (41.7 s). Loudness -14.0 LUFS integrated, true peak -2.4 dBTP, LRA 3.2 LU; loudest 0:10.00-0:13.00 (-12.3 LUFS short-term). 9 stop-down(s)/gap(s): 0:02.30 0.3 s drop, 0:16.10 0.5 s drop, 0:23.55 0.4 s drop, 0:24.60 0.3 s drop, 0:28.85 0.5 s drop. Quiet tail 1.4 s (drop). No steady beat grid (pulse clarity 0.09 < 0.15). 4 section(s): 0:00.00-0:02.65 funk music?, vocal chop | voice: voice-over narration; 0:02.65-0:16.65 inspirational corporate background music, pizzicato strings, confident and cool | also: violin, fiddle, bowed string instrument (AST) | voice: voice-over narration; 0:16.65-0:28.90 funk music, vocal chop, confident and cool | also: violin, fiddle, cello (AST) | voice: voice-over narration; 0:28.90-0:41.69 inspirational corporate background music?, vocal chop | also: violin, fiddle (AST) | voice: voice-over narration. 242 events (5.8/s); 20 tagged (6 voice, 5 ui, 4 note, 2 step, 1 hit, 1 drum, 1 foley; tags are hints). Strongest accents over a running bed: 0:02.86 +43 dB, 0:23.99 +42 dB, 0:01.18 +42 dB. Sync to 35 cuts: 46% have an onset within 1 frame (chance 47%), 83% within 100 ms, median |offset| 42 ms; 11% land on a strong accent (>= 20 dB over the bed) within 1 frame (chance 9%); 1 met by a whoosh / riser peak; 4 only by a level peak (soft whoosh / swell?); 1 without a hit: 0:29.17.",
+ "timeline": "short06_clean.mp4: 0:00.00-0:41.26 (41.3 s). Loudness -14.0 LUFS integrated, true peak -2.3 dBTP, LRA 3.3 LU; loudest 0:11.00-0:14.00 (-12.3 LUFS short-term). 8 stop-down(s)/gap(s): 0:02.30 0.3 s drop, 0:15.70 0.5 s drop, 0:24.25 0.3 s drop, 0:28.45 0.6 s drop, 0:30.05 0.3 s drop. Quiet tail 1.3 s (drop). No steady beat grid (pulse clarity 0.08 < 0.15). 4 section(s): 0:00.00-0:02.65 funk music?, vocal chop | voice: voice-over narration; 0:02.65-0:28.50 inspirational corporate background music, pizzicato strings, confident and cool | also: violin, fiddle, bowed string instrument (AST) | voice: voice-over narration; 0:28.50-0:33.20 also: speech synthesizer (AST) | voice: voice-over narration; 0:33.20-0:41.26 inspirational corporate background music?, vocal chop, confident and cool | also: violin, fiddle (AST) | voice: voice-over narration. 258 events (6.3/s); 20 tagged (6 voice, 5 ui, 4 note, 2 step, 2 foley, 1 hit; tags are hints). Strongest accents over a running bed: 0:02.86 +43 dB, 0:01.18 +42 dB, 0:29.45 +40 dB (short vocal sound). Sync to 36 cuts: 47% have an onset within 1 frame (chance 49%), 81% within 100 ms, median |offset| 40 ms; 17% land on a strong accent (>= 20 dB over the bed) within 1 frame (chance 10%); 1 met by a whoosh / riser peak; 4 only by a level peak (soft whoosh / swell?); 2 without a hit: 0:28.75, 0:29.25.",
  "sync": {
   "cuts": {
    "items": [
     {
      "t": 0.167,
-     "offset_ms": -72.0,
+     "offset_ms": 50.0,
      "status": "near",
-     "event_t": 0.095,
-     "event_prominence_db": 13.4,
-     "event": "mouse click",
-     "accent_offset_ms": 99.0
+     "event_t": 0.217,
+     "event_prominence_db": 30.3,
+     "event": "chat message pop",
+     "accent_offset_ms": 50.0
     },
     {
      "t": 2.0,
-     "offset_ms": 58.0,
-     "status": "near",
-     "event_t": 2.058,
-     "event_prominence_db": 12.6,
+     "offset_ms": 23.0,
+     "status": "OK",
+     "event_t": 2.023,
+     "event_prominence_db": 15.0,
      "event": "chat message pop",
      "accent_offset_ms": null
     },
     {
      "t": 2.167,
-     "offset_ms": 69.0,
+     "offset_ms": -69.0,
      "status": "near",
-     "event_t": 2.236,
-     "event_prominence_db": 5.7,
+     "event_t": 2.098,
+     "event_prominence_db": 4.9,
      "accent_offset_ms": null
     },
     {
@@ -161,7 +191,7 @@
      "offset_ms": 70.0,
      "status": "peak",
      "event_t": 4.32,
-     "event_prominence_db": 15.3,
+     "event_prominence_db": 15.4,
      "accent_offset_ms": null
     },
     {
@@ -182,251 +212,257 @@
     },
     {
      "t": 5.417,
-     "offset_ms": 46.0,
-     "status": "near",
-     "event_t": 5.463,
-     "event_prominence_db": 10.5,
+     "offset_ms": 23.0,
+     "status": "OK",
+     "event_t": 5.44,
+     "event_prominence_db": 23.4,
      "event": "spoken word",
-     "accent_offset_ms": null
+     "accent_offset_ms": 23.0
     },
     {
      "t": 5.667,
-     "offset_ms": -26.0,
-     "status": "OK",
-     "event_t": 5.641,
-     "event_prominence_db": 17.0,
-     "event": "spoken word",
+     "offset_ms": -90.0,
+     "status": "near",
+     "event_t": 5.577,
+     "event_prominence_db": 15.3,
+     "event": "sub bass drop",
      "accent_offset_ms": null
     },
     {
      "t": 5.833,
-     "offset_ms": 187.0,
+     "offset_ms": 117.0,
      "status": "swell",
-     "event_t": 6.02,
-     "event_prominence_db": 23.4,
+     "event_t": 5.95,
+     "event_prominence_db": 16.9,
      "accent_offset_ms": null
     },
     {
      "t": 6.333,
-     "offset_ms": 97.0,
-     "status": "peak",
-     "event_t": 6.43,
-     "event_prominence_db": 10.2,
+     "offset_ms": 10.0,
+     "status": "OK",
+     "event_t": 6.343,
+     "event_prominence_db": 2.8,
      "accent_offset_ms": null
     },
     {
-     "t": 6.917,
+     "t": 6.5,
+     "offset_ms": -130.0,
+     "status": "peak",
+     "event_t": 6.37,
+     "event_prominence_db": 11.2,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 6.75,
      "offset_ms": 42.0,
      "status": "near",
-     "event_t": 6.959,
-     "event_prominence_db": 0.0,
+     "event_t": 6.792,
+     "event_prominence_db": 5.0,
      "accent_offset_ms": null
     },
     {
      "t": 7.167,
-     "offset_ms": -58.0,
+     "offset_ms": 60.0,
      "status": "near",
-     "event_t": 7.109,
-     "event_prominence_db": 0.0,
-     "accent_offset_ms": null
+     "event_t": 7.227,
+     "event_prominence_db": 21.2,
+     "event": "spoken word",
+     "accent_offset_ms": 60.0
     },
     {
      "t": 7.333,
-     "offset_ms": 34.0,
+     "offset_ms": 3.0,
      "status": "OK",
-     "event_t": 7.367,
-     "event_prominence_db": 0.5,
-     "accent_offset_ms": null
+     "event_t": 7.336,
+     "event_prominence_db": 19.7,
+     "event": "notification ding",
+     "accent_offset_ms": 3.0
     },
     {
      "t": 7.5,
-     "offset_ms": 24.0,
+     "offset_ms": -20.0,
      "status": "OK",
-     "event_t": 7.524,
-     "event_prominence_db": 11.2,
-     "event": "chat message pop",
-     "accent_offset_ms": null
-    },
-    {
-     "t": 7.75,
-     "offset_ms": 20.0,
-     "status": "OK",
-     "event_t": 7.77,
-     "event_prominence_db": 22.7,
-     "event": "glockenspiel note",
-     "accent_offset_ms": 20.0
-    },
-    {
-     "t": 7.917,
-     "offset_ms": -57.0,
-     "status": "near",
-     "event_t": 7.86,
+     "event_t": 7.48,
      "event_prominence_db": 0.0,
      "accent_offset_ms": null
     },
     {
-     "t": 8.333,
-     "offset_ms": -39.0,
+     "t": 7.833,
+     "offset_ms": 10.0,
      "status": "OK",
-     "event_t": 8.294,
-     "event_prominence_db": 14.5,
+     "event_t": 7.843,
+     "event_prominence_db": 15.1,
      "event": "chat message pop",
      "accent_offset_ms": null
     },
     {
-     "t": 8.5,
-     "offset_ms": 1.0,
+     "t": 8.0,
+     "offset_ms": 30.0,
      "status": "OK",
-     "event_t": 8.501,
-     "event_prominence_db": 2.2,
+     "event_t": 8.03,
+     "event_prominence_db": 5.8,
      "accent_offset_ms": null
     },
     {
-     "t": 10.0,
-     "offset_ms": 130.0,
+     "t": 9.667,
+     "offset_ms": 83.0,
      "status": "peak",
-     "event_t": 10.13,
-     "event_prominence_db": 11.3,
+     "event_t": 9.75,
+     "event_prominence_db": 14.3,
      "accent_offset_ms": null
     },
     {
-     "t": 10.167,
-     "offset_ms": -40.0,
-     "status": "OK",
-     "event_t": 10.127,
-     "event_prominence_db": 16.8,
+     "t": 9.833,
+     "offset_ms": -59.0,
+     "status": "near",
+     "event_t": 9.774,
+     "event_prominence_db": 18.3,
      "event": "spoken word",
      "accent_offset_ms": null
     },
     {
-     "t": 10.417,
-     "offset_ms": 6.0,
+     "t": 10.083,
+     "offset_ms": 36.0,
      "status": "OK",
-     "event_t": 10.423,
-     "event_prominence_db": 2.7,
+     "event_t": 10.119,
+     "event_prominence_db": 2.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 10.25,
+     "offset_ms": -95.0,
+     "status": "near",
+     "event_t": 10.155,
+     "event_prominence_db": 1.5,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 10.417,
+     "offset_ms": -6.0,
+     "status": "OK",
+     "event_t": 10.411,
+     "event_prominence_db": 0.0,
      "accent_offset_ms": null
     },
     {
      "t": 10.583,
-     "offset_ms": -84.0,
-     "status": "near",
-     "event_t": 10.499,
-     "event_prominence_db": 2.3,
+     "offset_ms": 5.0,
+     "status": "OK",
+     "event_t": 10.588,
+     "event_prominence_db": 0.0,
      "accent_offset_ms": null
     },
     {
      "t": 10.75,
-     "offset_ms": -4.0,
+     "offset_ms": -19.0,
      "status": "OK",
-     "event_t": 10.746,
-     "event_prominence_db": 1.6,
-     "accent_offset_ms": null
-    },
-    {
-     "t": 10.917,
-     "offset_ms": -15.0,
-     "status": "OK",
-     "event_t": 10.902,
-     "event_prominence_db": 1.4,
-     "accent_offset_ms": null
-    },
-    {
-     "t": 11.083,
-     "offset_ms": 28.0,
-     "status": "OK",
-     "event_t": 11.111,
+     "event_t": 10.731,
      "event_prominence_db": 0.9,
      "accent_offset_ms": null
     },
     {
-     "t": 16.833,
-     "offset_ms": 47.0,
-     "status": "near",
-     "event_t": 16.88,
-     "event_prominence_db": 36.5,
+     "t": 16.5,
+     "offset_ms": 0.0,
+     "status": "OK",
+     "event_t": 16.5,
+     "event_prominence_db": 32.8,
      "event": "plucked string note",
-     "accent_offset_ms": 47.0
+     "accent_offset_ms": 0.0
     },
     {
-     "t": 29.167,
-     "offset_ms": -167.0,
+     "t": 28.5,
+     "offset_ms": -10.0,
+     "status": "OK",
+     "event_t": 28.49,
+     "event_prominence_db": 0.0,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 28.75,
+     "offset_ms": null,
+     "status": "no sound",
+     "accent_offset_ms": null
+    },
+    {
+     "t": 29.25,
+     "offset_ms": 119.0,
      "status": "off",
-     "event_t": 29.0,
-     "event_prominence_db": 18.6,
-     "accent_offset_ms": null
-    },
-    {
-     "t": 29.667,
-     "offset_ms": 82.0,
-     "status": "near",
-     "event_t": 29.749,
-     "event_prominence_db": 39.5,
+     "event_t": 29.369,
+     "event_prominence_db": 39.0,
      "event": "wooden block hit",
-     "accent_offset_ms": 82.0
-    },
-    {
-     "t": 29.833,
-     "offset_ms": -6.0,
-     "status": "OK",
-     "event_t": 29.827,
-     "event_prominence_db": 40.2,
-     "event": "speech (AST 0.55)",
-     "accent_offset_ms": -6.0
-    },
-    {
-     "t": 30.0,
-     "offset_ms": 40.0,
-     "status": "OK",
-     "event_t": 30.04,
-     "event_prominence_db": 2.2,
      "accent_offset_ms": null
     },
     {
-     "t": 33.583,
-     "offset_ms": 21.0,
+     "t": 29.417,
+     "offset_ms": 30.0,
      "status": "OK",
-     "event_t": 33.604,
-     "event_prominence_db": 34.3,
+     "event_t": 29.447,
+     "event_prominence_db": 39.7,
      "event": "short vocal sound",
-     "accent_offset_ms": 21.0
+     "accent_offset_ms": 30.0
     },
     {
-     "t": 33.75,
-     "offset_ms": 70.0,
+     "t": 29.583,
+     "offset_ms": 77.0,
      "status": "near",
-     "event_t": 33.82,
-     "event_prominence_db": 38.9,
-     "event": "chat message pop",
-     "accent_offset_ms": 70.0
+     "event_t": 29.66,
+     "event_prominence_db": 2.3,
+     "accent_offset_ms": null
     },
     {
-     "t": 33.917,
-     "offset_ms": -97.0,
+     "t": 33.167,
+     "offset_ms": 57.0,
      "status": "near",
-     "event_t": 33.82,
-     "event_prominence_db": 38.9,
+     "event_t": 33.224,
+     "event_prominence_db": 30.0,
+     "event": "footsteps on grass",
+     "accent_offset_ms": 57.0
+    },
+    {
+     "t": 33.417,
+     "offset_ms": 23.0,
+     "status": "OK",
+     "event_t": 33.44,
+     "event_prominence_db": 38.6,
      "event": "chat message pop",
-     "accent_offset_ms": -97.0
+     "accent_offset_ms": 23.0
+    },
+    {
+     "t": 36.25,
+     "offset_ms": -61.0,
+     "status": "near",
+     "event_t": 36.189,
+     "event_prominence_db": 0.7,
+     "accent_offset_ms": null
+    },
+    {
+     "t": 36.417,
+     "offset_ms": 57.0,
+     "status": "near",
+     "event_t": 36.474,
+     "event_prominence_db": 2.7,
+     "accent_offset_ms": null
     }
    ],
    "stats": {
-    "n": 35,
-    "hit_within_1_frame": 0.457,
-    "hit_within_100ms": 0.829,
-    "median_abs_offset_ms": 42.0,
+    "n": 36,
+    "hit_within_1_frame": 0.472,
+    "hit_within_100ms": 0.806,
+    "median_abs_offset_ms": 40.0,
     "answered_by_swell": 1,
     "answered_by_level_peak": 4,
     "no_sound": [
-     29.167
+     28.75,
+     29.25
     ],
     "frame_ms": 41.7,
-    "chance_within_1_frame": 0.467,
-    "chance_within_100ms": 0.806,
-    "accent_min_db": 20.3,
-    "accent_within_1_frame": 0.114,
-    "accent_chance_within_1_frame": 0.092,
-    "accent_within_100ms": 0.257,
-    "accent_chance_within_100ms": 0.185
+    "chance_within_1_frame": 0.493,
+    "chance_within_100ms": 0.817,
+    "accent_min_db": 19.5,
+    "accent_within_1_frame": 0.167,
+    "accent_chance_within_1_frame": 0.1,
+    "accent_within_100ms": 0.25,
+    "accent_chance_within_100ms": 0.201
    }
   }
  },
@@ -443,28 +479,29 @@
   5.667,
   5.833,
   6.333,
-  6.917,
+  6.5,
+  6.75,
   7.167,
   7.333,
   7.5,
-  7.75,
-  7.917,
-  8.333,
-  8.5,
-  10.0,
-  10.167,
+  7.833,
+  8.0,
+  9.667,
+  9.833,
+  10.083,
+  10.25,
   10.417,
   10.583,
   10.75,
-  10.917,
-  11.083,
-  16.833,
-  29.167,
-  29.667,
-  29.833,
-  30.0,
-  33.583,
-  33.75,
-  33.917
+  16.5,
+  28.5,
+  28.75,
+  29.25,
+  29.417,
+  29.583,
+  33.167,
+  33.417,
+  36.25,
+  36.417
  ]
 }
