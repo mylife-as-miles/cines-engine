@@ -11,7 +11,8 @@
                 boy's desk; on "Sigmund Freud" a book stands up on it; on "Follow that idea back" the camera follows the
                 tape in to the desk (the spine's words are ruled bars until the close: under 22 px)
     2C  row 8   CUT on "very small desk": the desk close on moss (K.desk s 3.2), SIGMUND FREUD • PSYCHOANALYSIS readable
-    2D  row 9   CUT mid-silence: Study A on cream (K.studyA, cues rebased on the words): card A, the 22, the count, the
+    2D  row 9   CUT mid-silence: Study A on cream (K.studyA, cues rebased on the words): card A, row 1 of the 22 behind the
+                citation, row 2 on "twenty-two", the count, the
                 image cards, the one pencilled self-portrait over three rooms, `most`, the tie, the memory
     2E  row 10a CUT mid-silence: the master, wide: the class at the desks behind her; heads turn to her back on "bring"
     2F  row 10b CUT mid-silence: medium (cams.nora): the children gone, the desks still there; the phone in her hand
@@ -88,7 +89,8 @@ const SA = {
   memory: w0('N09b', 'memories'),
 };
 const relSA = () => { const o = {}; for (const k in SA) o[k] = Array.isArray(SA[k]) ? SA[k].map(v => v - T.cut2D) : SA[k] - T.cut2D; return o; };
-const SA_REL = relSA(), SA_COUNT = SA.people + 22 * 2 / 12;
+const SA_REL = relSA(), SA_COUNT = SA.people + 22 * 2 / 12;   // the numeral 22: where it has always landed (with N09b's "twenty-two")
+T.row1 = w0('N09a', 'thousand');                      // the first row of 11 comes in early, behind the citation (done by ~2:01)
 // row 10
 T.cut2E = EP.cutAfter('N09b');
 T.look = q12(w0('N10a', 'bring'));                    // the class's heads turn to her back: "bring your old audience"
@@ -212,7 +214,22 @@ function shot2C(t, g) { deskClose(g, t, T.cut2C, { n: 1 }); }
 function shot2L(t, g) { const u = span(t, T.adler0, T.adler1, smooth); deskClose(g, t, T.cut2L, { n: u > 0 ? 2 : 1, u }); }
 
 // ------------------------------------------------------------------ 2D: Study A on cream
-function shot2D(t, g) { K.studyA(g, null, { t: t - T.cut2D, cues: SA_REL }); }
+// The kit brings the 22 in one stream from `people`. Here the stream starts 22 drawings before "twenty-two" so the
+// second row of 11 begins on the word; the first row is drawn ahead of it, from T.row1, by a second call clipped to
+// the first row's band, until the main stream has the whole row (the drawing of "twenty-two").
+const SA_MAIN = Object.assign({}, SA_REL, { people: SA_REL.people - 22 / 12, count: SA_COUNT - T.cut2D });
+const SA_ROW1 = Object.assign({}, SA_MAIN, { people: T.row1 - T.cut2D });
+const SA_DRIFT = { t0: SA_REL.people, t1: SA_REL.memory + 3 };   // the slow push keeps its old start
+const ROW1_BAND = { y0: 170, y1: 600 };                  // row 1's outlines (feet y 520, at most 232 + pop tall); the citation is above, row 2 below
+function shot2D(t, g) {
+  const tl = t - T.cut2D;
+  K.studyA(g, null, { t: tl, cues: SA_MAIN, drift: SA_DRIFT });
+  if (t >= T.row1 && dk(t, SA.people) < 0) {
+    g.save(); g.beginPath(); g.rect(0, ROW1_BAND.y0, 1920, ROW1_BAND.y1 - ROW1_BAND.y0); g.clip();
+    K.studyA(g, null, { t: tl, cues: SA_ROW1, drift: SA_DRIFT });
+    g.restore();
+  }
+}
 
 // ------------------------------------------------------------------ 2E: the class at the desks, looking at her back
 const CAM_2E = [key(T.cut2E, CAMB.wide), key(T.cut2F, { px: 900, py: 590, z: 1.1 }, 'linear')];
@@ -348,8 +365,9 @@ function buildCues() {
   S.cue('studyA.card', SA.source, 'sync', 'source card A wipes in', { x: 400, anchor: 'on the cut' });
   S.cue('studyA.year', SA.year, 'sync', 'the year lands on the card', { x: 520, anchor: 'N09a "two"' });
   SA.names.forEach((v, i) => S.cue('studyA.name' + (i + 1), v, 'sync', ['Hackmann', 'Clark', 'McManus'][i] + ' lands on the card', { x: 300 + 140 * i, anchor: 'N09a surname' }));
-  S.cue('studyA.people', SA.people, 'sync', 'the 22 outlines arrive one at a time, one every 2 drawings (22 soft ticks, 1/6 s apart)', { x: 960, anchor: 'N09a "twenty-two"' });
-  S.cue('studyA.count', SA_COUNT, 'sync', 'the numeral 22 lands with the last outline', { x: 1714, anchor: 'the last of the 22' });
+  S.cue('studyA.row1', T.row1, 'sync', 'the first row of 11 outlines arrives one at a time, one every 2 drawings (11 soft ticks, 1/6 s apart)', { x: 860, anchor: 'N09a "thousand"' });
+  S.cue('studyA.people', SA.people, 'sync', 'the second row of 11 outlines arrives one at a time, one every 2 drawings (11 soft ticks, 1/6 s apart)', { x: 860, anchor: 'N09a "twenty-two"' });
+  S.cue('studyA.count', SA_COUNT, 'sync', 'the numeral 22 lands, on "All twenty-two" (time unchanged)', { x: 1714, anchor: 'N09b "twenty-two"' });
   S.cue('studyA.cards', SA.all, 'sync', 'an image card pops at each chest, one a drawing', { x: 960, anchor: 'N09b "All"' });
   S.cue('studyA.portrait', SA.portrait, 'sync', 'one card grows to the middle: the pencilled self-portrait; the 22 draw down to a strip', { x: 960, anchor: 'N09b "distressing"' });
   SA.rooms.forEach((v, i) => S.cue('studyA.room' + (i + 1), v, 'sync', 'a plain room cuts in behind the card (' + ['moss hallway', 'plum table', 'night seats'][i] + ')', { x: 960, anchor: 'N09b "' + ['kept', 'back', 'social'][i] + '"' }));

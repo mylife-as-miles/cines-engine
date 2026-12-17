@@ -579,6 +579,7 @@
     let mod = singMod(p0, o);
     if (o.mod) mod = merge(mod || {}, o.mod);
     const p = mod ? merge(p0, mod) : p0;
+    const chT = tenseTop(ch, p);   // the rig draws her body from this (the sleeve cap slims in a raised shoulder)
     const scale = o.scale == null ? 1 : o.scale, lw = o.lw || 2.6 * Math.pow(scale, .6);
     const M0 = g.getTransform(), k0 = Math.sqrt(Math.abs(M0.a * M0.d - M0.b * M0.c)) || 1, lwPx = lw * k0;
     const base = Object.assign({}, o, { pose, drawing: i, mod: mod || undefined, expr: 'neutral', lw });
@@ -639,7 +640,7 @@
     const backHold = hd => hd.z === 'under' || (p['a' + (hd.side || 'F')] || {}).z === 'back';
     // 1: the arm behind (and, from a profile head, the head's frame for this drawing)
     pass = 'back';
-    const i0 = POPP.figure(g, ch, Object.assign({}, base, { layer: 'back', look: 0 }));
+    const i0 = POPP.figure(g, chT, Object.assign({}, base, { layer: 'back', look: 0 }));
     for (const hd of holds) if (backHold(hd)) drawHold(hd);
     const P0 = i0.head, d1 = sub(i0.face, P0), d2 = sub(i0.mouth, P0), det = .085;
     const U = [(.87 * d1[0] - .55 * d2[0]) / det, (.87 * d1[1] - .55 * d2[1]) / det], V = [(.3 * d2[0] - .32 * d1[0]) / det, (.3 * d2[1] - .32 * d1[1]) / det];
@@ -651,7 +652,7 @@
     const Mt = new DOMMatrix([U[0] / h, U[1] / h, V[0] / h, V[1] / h, i0.hip[0], i0.hip[1]]).rotate(-hA);
     // 2: the body (the rig is given a head of no size: hers is drawn here), then what is hers on it
     pass = 'body';
-    const info = POPP.figure(g, Object.assign({}, ch, { head: .02 }), Object.assign({}, base, { layer: 'body' }));
+    const info = POPP.figure(g, Object.assign({}, chT, { head: .02 }), Object.assign({}, base, { layer: 'body' }));
     let button = null, bt = null;
     if (ch.barefoot && !view) bareFeet(g, Mt, lwPx, ch, p, info);
     if (ch.uniform && view !== 'back') { bt = inFrame(g, Mt, lwPx, pen => uniform(pen, ch, p)); button = { c: mpt(Mt, bt.c), r: bt.r * Math.hypot(Mt.a, Mt.b) }; }
@@ -659,7 +660,7 @@
     inFrame(g, Mh, lwPx, pen => hv === 'front' ? headFront(pen, ch, st, o.eyePair) : hv === 'back' ? headBack(pen) : headProfile(pen, ch, st));
     // 3: the arms in front, then what they hold
     pass = 'arms';
-    POPP.figure(g, ch, Object.assign({}, base, { layer: 'arms' }));
+    POPP.figure(g, chT, Object.assign({}, base, { layer: 'arms' }));
     // the red button again, over the sleeves: at twelve it is always a whole disc (row 1 cuts from the record light to it)
     if (bt) inFrame(g, Mt, lwPx, pen => pen.shape([circ(bt.c[0], bt.c[1], bt.r)], TOK.rec, .45));
     for (const hd of holds) if (!backHold(hd)) drawHold(hd);
@@ -679,6 +680,14 @@
     for (const k in got) { out[k] = got[k]; if (out[k].x == null) { out[k].x = out[k][0]; out[k].y = out[k][1]; } }
     if (def.step) out.next = pg([(base.x != null ? base.x : o.x || 0) + def.step * ch.leg * scale * facing, base.y != null ? base.y : o.y || 0]);
     return out;
+  }
+  // a raised shoulder (review fix): as the shrug rises past .16 the sleeve's ease comes in, to .58 of it at .3 and up,
+  // so the sleeve's cap tucks under her jaw instead of swelling up beside it into a block that swallows the chin. The
+  // sung breath (+.16 on a level key) is untouched.
+  function tenseTop(ch, p) {
+    const k = clamp(((p.shrug || 0) - .16) / .14, 0, 1);
+    if (!k || !ch.top || ch.top.sleeveEase == null) return ch;
+    return Object.assign({}, ch, { top: Object.assign({}, ch.top, { sleeveEase: ch.top.sleeveEase * (1 - .42 * k) }) });
   }
   // the body sings too: the chest lifts on the breath, the head tips a little on the long notes
   function singMod(p, o) {
@@ -720,10 +729,16 @@
   const CS = X(CH, { lean: 0, tst: 1.012, head: { tilt: 1 }, aF: { ko: [-.55, -.46] }, aB: { ko: [-.4, -.46] } });
   // the phone in her hand (the screen is turned to us, as the set's is on its stand): tense, the head down to it
   const PH = { item: 'phone', side: 'F', at: [.34, .52], rot: -8, thumb: 0 };
-  const CP = X(CH, { lean: 4, shrug: .54, tst: 1.02, head: { tilt: 14, dx: .04 }, expr: 'worry', eyes: 'phone',
-    aF: am(.37, .50, 'fist', -1, -52, 'front', { hs: 'fist', up: .08 }), aB: { up: .08 }, nx: PH });
-  // after the delete: the shoulders down, the back let go, the phone lowered to her lap
-  const CD = X(CP, { lean: 5, bend: 4, shrug: -.38, tst: .978, head: { tilt: 14, dx: .04 }, expr: 'calm', eyes: 'phone',
+  // a raised shoulder keeps her neck: the rig sinks the neck by shrug x .5, so a tense key gives it back (head.nl), and
+  // the figure slims the sleeve cap as the shrug rises (see tenseTop), so the chin and the neck still read above it
+  const NK = s => 1 / (1 - s * .5);
+  // (review fix: shrug .3, was .54; the near shoulder no longer lifted on its own (aF up 0, was .08); the neck given back.
+  // The sweater swelled into a block that swallowed her chin.)
+  const CP = X(CH, { lean: 4, shrug: .3, tst: 1.02, head: { tilt: 12, dx: .06, nl: NK(.3) }, expr: 'worry', eyes: 'phone',
+    aF: am(.37, .50, 'fist', -1, -52, 'front', { hs: 'fist', up: 0 }), aB: { up: .08 }, nx: PH });
+  // after the delete: the shoulders down, the back let go, the phone lowered to her lap (shrug -.5, was -.38, so the
+  // drop from CP stays about 36 px at the master: the two inches)
+  const CD = X(CP, { lean: 5, bend: 4, shrug: -.5, tst: .978, head: { tilt: 14, dx: .04, nl: 1 }, expr: 'calm', eyes: 'phone',
     aF: am(.34, .60, 'fist', -1, -44, 'front', { hs: 'fist', up: -.28 }), aB: { up: -.28 }, nx: X(PH, { rot: -22, thumb: .2 }) });
   // a hand out to something offered (opts.aimF = the page point; with none it reaches ahead of her)
   const REACH = (x, y, s, ao, x2) => am(x, y, s, -1, -14, 'front', Object.assign({ at: 'aim', ao: ao || [0, 0], lead: .35 }, x2));
@@ -768,15 +783,15 @@
     e2_n28_chair_sing: { loop: true, keys: [X(CS, { fr: 6 }), X(CS, { head: { tilt: -1 }, tst: 1.02, fr: 6 })] },
     // the laugh lands: 0 the note cut off on "me", 1 her eyes go to the room behind her, 2 the mouth shuts, 3 held
     e2_n28_chair_laugh: { loop: false, hero: 1, keys: [
-      X(CS, { shrug: .4, tst: 1.035, head: { tilt: -4 }, expr: 'startle', fr: 2 }),
-      X(CS, { shrug: .5, tst: 1.025, head: { tilt: -2 }, expr: 'startle', eyes: 'back', fr: 5 }),
-      X(CS, { shrug: .55, tst: 1.02, lean: -1, head: { tilt: -7, dx: -.01 }, expr: 'hurt', fr: 4 }),
-      X(CS, { shrug: .55, tst: 1.02, lean: 0, head: { tilt: -5 }, expr: 'hurt', fr: 12 })] },
+      X(CS, { shrug: .26, tst: 1.035, head: { tilt: -4, nl: NK(.26) }, expr: 'startle', fr: 2 }),
+      X(CS, { shrug: .32, tst: 1.025, head: { tilt: -2, nl: NK(.32) }, expr: 'startle', eyes: 'back', fr: 5 }),
+      X(CS, { shrug: .36, tst: 1.02, lean: -1, head: { tilt: -7, dx: -.01, nl: NK(.36) }, expr: 'hurt', fr: 4 }),
+      X(CS, { shrug: .36, tst: 1.02, lean: 0, head: { tilt: -5, nl: NK(.36) }, expr: 'hurt', fr: 12 })] },
     // the phone off its stand and into her hand: 0 she leans and takes it (opts.aimF = the set's stand anchor: the phone
     // is drawn standing on that point), 1 half-way in, 2 held. _put is the same back again.
     e2_n28_chair_take: { loop: false, hero: 2, keys: [
       X(CH, { lean: 19, bend: 5, head: { tilt: -3, dx: .04 }, aF: TAKE(.92, -.06, [-.10, .65], -80), nx: SNAP, fr: 3 }),
-      X(CH, { lean: 10, shrug: .3, head: { tilt: 8, dx: .04 }, aF: am(.62, .28, 'fist', -1, -60, 'front', { hs: 'fist' }), nx: X(PH, { rot: -4 }), fr: 3 }),
+      X(CH, { lean: 10, shrug: .3, head: { tilt: 8, dx: .04, nl: NK(.3) }, aF: am(.62, .28, 'fist', -1, -60, 'front', { hs: 'fist' }), nx: X(PH, { rot: -4 }), fr: 3 }),
       X(CP, { fr: 6 })] },
     e2_n28_chair_put: { loop: false, hero: 2, keys: [
       X(CH, { lean: 10, shrug: .1, head: { tilt: 6, dx: .04 }, aF: am(.62, .28, 'fist', -1, -60, 'front', { hs: 'fist' }), nx: X(PH, { rot: -4 }), fr: 3 }),
@@ -792,8 +807,8 @@
     // her shoulders drop a good two inches: 0 before (= _chair_phone), 1 going, 2 past it, 3 settled (= _chair_low)
     e2_n28_chair_drop: { loop: false, hero: 3, keys: [
       X(CP, { fr: 2 }),
-      X(CP, { lean: 5, bend: 2, shrug: .15, tst: 1.0, head: { tilt: 16 }, expr: 'calm', eyes: 'closed', mouth: 'breath', aF: am(.36, .55, 'fist', -1, -48, 'front', { hs: 'fist', up: -.05 }), aB: { up: -.05 }, nx: X(PH, { rot: -16, thumb: .2 }), fr: 2 }),
-      X(CD, { lean: 6, bend: 6, shrug: -.5, tst: .966, head: { tilt: 19, dx: .05 }, eyes: 'closed', mouth: 'breath', aF: { h: [.34, .615], up: -.38 }, aB: { up: -.38 }, fr: 3 }),
+      X(CP, { lean: 5, bend: 2, shrug: .15, tst: 1.0, head: { tilt: 16, nl: NK(.15) }, expr: 'calm', eyes: 'closed', mouth: 'breath', aF: am(.36, .55, 'fist', -1, -48, 'front', { hs: 'fist', up: -.05 }), aB: { up: -.05 }, nx: X(PH, { rot: -16, thumb: .2 }), fr: 2 }),
+      X(CD, { lean: 6, bend: 6, shrug: -.6, tst: .966, head: { tilt: 19, dx: .05 }, eyes: 'closed', mouth: 'breath', aF: { h: [.34, .615], up: -.38 }, aB: { up: -.38 }, fr: 3 }),
       X(CD, { fr: 12 })] },
     e2_n28_chair_low: { loop: true, keys: breathe(CD) },
     // the offered ticket (opts.aimF = the grip of the machine's arm): 0 she looks up at it, 1 her hand goes out,
@@ -841,9 +856,9 @@
     // on "me" the laugh comes back: 0 her eyes flick to the room, 1 they come back, 2 she is singing still. The page
     // keeps passing sing: the mouth never stops.
     e2_n28_bed_flinch: { loop: false, hero: 0, keys: [
-      X(BS, { shrug: .5, head: { tilt: 9 }, eyes: 'back', fr: 3 }),
-      X(BS, { shrug: .32, head: { tilt: 13 }, eyes: 'down', fr: 2 }),
-      X(BS, { shrug: .12, fr: 6 })] },
+      X(BS, { shrug: .34, head: { tilt: 9, nl: NK(.34) }, eyes: 'back', fr: 3 }),
+      X(BS, { shrug: .24, head: { tilt: 13, nl: NK(.24) }, eyes: 'down', fr: 2 }),
+      X(BS, { shrug: .12, head: { nl: NK(.12) }, fr: 6 })] },
     // a finger to the phone on the pillow (opts.aimF = the point on its screen: stop, or SEND): 0 over it, 1 pressed, 2 away
     e2_n28_bed_tap: { loop: false, hero: 1, keys: [
       BTAP([-1.04, -.14], { fr: 3 }), BTAP([-.93, -.03], { lean: 16, fr: 3 }),

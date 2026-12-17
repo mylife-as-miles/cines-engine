@@ -340,7 +340,9 @@ function shot4M(t, g) {
   if (t >= T.pull0 - 1e-6) rowBars(g, 'familyKitchen', cam, R, BARS.xs.map((x, i) => ramp(t, T.pull0 + (i % 4) / 12, 6, easeOut)));
 }
 // ------------------------------------------------------------------ 4N-4P row 26: the bars hold, the room changes behind them
-function row26Nora(g, R, t) { const mk = R.anchors.marks.row26; return nora(g, { x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing, wear: 'day', pose: 'e2_n28_camera_smile', t: 3 + (t - T.cutN) }); }
+function row26Nora(g, R, t, o) { const mk = R.anchors.marks.row26; return nora(g, Object.assign({ x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing, wear: 'day', pose: 'e2_n28_camera_smile', t: 3 + (t - T.cutN) }, o)); }
+// the bedroom cut: her phone (DELETE on its recorder) in her hands where the camera was, held long in the camera's grip
+const PHONE_FOR_CAMERA = { camera: (gg, A) => K.phone(gg, A.x, A.y, A.w / 100, { rot: (A.rot || 0) - Math.PI / 2, screen: 'recorder', state: 'deleted', lw: LW * A.w / 240 }) };
 function shot4N(t, g) {
   const cam = camOf('classroom', 'row26'), tl = t - T.cutN;
   const R = roomAt(g, 'classroom', cam, { t, sitter: C.classSitter({ laugh: 1, t: tl, each: (d, id) => (id === 'boy' ? { laugh: 1, t: tl } : null) }) });
@@ -351,8 +353,8 @@ function shot4O(t, g) {
   family(g, R, cam, 2, t, true); row26Nora(g, R, t); rowBars(g, 'familyKitchen', cam, R);
 }
 function shot4P(t, g) {
-  const cam = camOf('bedroom', 'row26'), R = roomAt(g, 'bedroom', cam, { t, phoneOpts: { screen: 'recorder', state: 'deleted' } });
-  bedMachine(g, R, cam, t); R.front(); row26Nora(g, R, t); rowBars(g, 'bedroom', cam, R);
+  const cam = camOf('bedroom', 'row26'), R = roomAt(g, 'bedroom', cam, { t, phone: false });   // the phone is in her hands
+  bedMachine(g, R, cam, t); R.front(); row26Nora(g, R, t, PHONE_FOR_CAMERA); rowBars(g, 'bedroom', cam, R);
 }
 // ------------------------------------------------------------------ 4Q the recorder: her pulse
 const BEAT_S = 0.75;
@@ -389,12 +391,35 @@ function D_CUES() {
     close: r(close), question: r(q), scale: r(q + 0.5), finding: r(q12(w0('N29', 'clear'))) };
   return DC;
 }
+// row 28b: what each group said, in a small speech bubble over its bar's label, from its words until its bar rises
+// (the bars stand EXCITED, NO STATEMENT, ANXIOUS; the silent group's bubble is an ellipsis)
+const SAID = [['excited', 'I am excited.', 'I', 1], ['none', '\u2026', 'nothing', 1], ['anxious', 'I am anxious.', 'I', 2]];
+const saidAt = i => q12(w0('N28b', SAID[i][2], SAID[i][3]));
+function saidBubbles(g, D, t, c) {
+  if (!D || !D.axis) return;
+  const k = D.axis.w / 1260, X = x => D.axis.x + (x - 470) * k, Y = y => D.axis.y + (y - 290) * k;   // Study D's design space -> page
+  SAID.forEach((s, i) => {
+    const dIn = dk(t, saidAt(i)), dOut = dk(t, q12(T.D0 + c[s[0]]));
+    if (dIn < 0 || dOut >= -1) return;                       // gone the drawing before its bar starts to rise
+    const sc = dOut === -2 ? 0.6 : dIn === 0 ? 0.72 : dIn === 1 ? 1.07 : 1, cx = 470 + 420 * (i + 0.5), tip = 776;
+    g.save(); g.translate(X(cx), Y(tip)); g.scale(k * sc, k * sc);
+    BDR.font(g, 'count', 40); g.textBaseline = 'middle'; g.textAlign = 'center';
+    const w = Math.max(96, g.measureText(s[1]).width + 64), h = 78, by = -112;
+    g.lineJoin = 'round'; g.lineWidth = 3.5; g.strokeStyle = TOK.forest; g.fillStyle = TOK.paper;
+    g.beginPath(); g.roundRect(-w / 2, by - h / 2, w, h, h / 2); g.moveTo(-18, by + h / 2 - 2); g.lineTo(0, 0); g.lineTo(16, by + h / 2 - 2);
+    g.fill(); g.stroke();
+    g.beginPath(); g.rect(-20, by + h / 2 - 6, 38, 5); g.fill();   // the tail joins the bubble without a line across it
+    g.fillStyle = TOK.ink; g.fillText(s[1], 0, by + 2);
+    g.restore();
+  });
+}
 function shot4S(t, g) {
   const c = D_CUES(), tl = t - T.D0, shut = tl >= c.close + 4 / 12;
   const z = shut ? 1 + 0.03 * ramp(t, T.D0 + c.close + 4 / 12, 120, x => x) : 1;   // after the chart closes: a slow drift on the question
   field(g, TOK.cream);
   g.save(); g.translate(960, 520); g.scale(z, z); g.translate(-960, -520);
-  K.studyD(g, null, { t: tl, cues: c });
+  const D = K.studyD(g, null, { t: tl, cues: c });
+  if (!shut) saidBubbles(g, D, t, c);
   g.restore();
 }
 // ------------------------------------------------------------------ 4T the sales arm tucks its ticket under the counter
@@ -481,6 +506,7 @@ function buildCues() {
   S.cue('console.in', T.console0, 'foley', 'the karaoke console slides in along the counter', { x: 1400, anchor: a(0, 'N27', 'karaoke') });
   S.cue('display.open', T.D0, 'foley', 'the score display opens out of the console screen; the lab tone under the study', { x: 960, anchor: a(0, 'N28a', 'For') });
   const c = D_CUES();
+  SAID.forEach((s, i) => S.cue('said.' + s[0], saidAt(i), 'sync', 'a small speech bubble pops over ' + s[0].toUpperCase() + ': ' + s[1], { x: 470 + 420 * (i + 0.5), anchor: 'N28b "' + s[2] + '"' + (s[3] > 1 ? ' (2nd)' : '') }));
   for (const k of ['excited', 'none', 'anxious']) S.cue('bar.' + k, T.D0 + c[k], 'sync', 'the ' + k + ' bar rises (4 drawings)', { x: 960 });
   S.cue('display.close', T.D0 + c.close, 'foley', 'the display closes', { x: 960, anchor: a(0, 'N28c', 'Did') });
   S.cue('finding', T.D0 + c.finding, 'sync', 'No clear difference in reported anxiety', { x: 960, anchor: a(0, 'N29', 'clear') });

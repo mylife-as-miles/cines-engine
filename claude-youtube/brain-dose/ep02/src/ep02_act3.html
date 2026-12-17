@@ -27,7 +27,7 @@
     3J  "Did the button save you?": two identical screens turn round (studyBScreens); "Or": one cable lies loose and
         rocks; "never": they turn back; "coming?": both squares pop: they look the same.
     3K  Study B (studyB), wide: card B large, the five names land on their words, the year on "two", the journal; it
-        settles on "First,"; four squares on "which coloured squares", outcomes on "predicted"; the burnt one is
+        settles on "First,"; four squares light on "Peter" (they wait while the names land), outcomes on "predicted"; the burnt one is
         followed into a top row and repeated in a lower row (the silence after N19).
     3L  "One group could still press the button.": closer on the two rows: the top row's finger presses on "press";
         "The other couldn't.": the lower row's dashed place; the square comes and goes on its own (no shock anywhere).
@@ -129,7 +129,7 @@ function studyBCues() {
   return {
     source: 2 / 12, names: [w('N19', 'Lovibond'), w('N19', 'Mitchell'), w('N19', 'Minard'), w('N19', 'Brady'), w('N19', 'Menzies')],
     year: w('N19', 'two'), journal: W('N19', 'nine').t1 + 0.1 - b, settle: w('N19', 'First'),
-    squares: w('N19', 'which'), learn: w('N19', 'predicted'), follow, rows: follow + 1.0,
+    squares: w('N19', 'Peter'), learn: w('N19', 'predicted'), follow, rows: follow + 1.0,
     stop: w('N20', 'stopped'), button: say('N20', 'One group').t0 - b,
     trials: [w('N20', 'press') - 4 / 12, w('N20', 'other'), W('N20', 'couldnt').t1 + 0.45 - b], noButton: w('N20', 'other') - 2 / 12,
     remove: w('N21', 'nobody'), test: W('N21', 'button').t1 - b, bubbleA: w('N21', 'people'), bubbleB: w('N21', 'others'),
@@ -358,7 +358,7 @@ function buildCues() {
   cq('card.B', b + B.source, 'sync', 'source card B wipes in, large', 400, 'before N19 "Peter"');
   B.names.forEach((v, i) => cq('card.name' + (i + 1), b + v, 'sync', 'a name lands on the card', 400 + 160 * i, 'N19 surname ' + (i + 1)));
   cq('card.year', b + B.year, 'sync', 'the year lands (2009)', 900, 'N19 "two" (never "and")');
-  cq('squares', b + B.squares, 'sync', 'four squares light one after another (3 drawings apart)', 960, 'N19 "which coloured squares"');
+  cq('squares', b + B.squares, 'sync', 'four squares light one after another (3 drawings apart) and wait while the names land', 960, 'N19 "Peter"');
   cq('learn', b + B.learn, 'sync', 'an outcome lands under each square', 960, 'N19 "predicted"');
   cq('follow', b + B.follow, 'sync', 'the burnt square is followed into the top row', 300, 'after N19');
   cq('rows', b + B.rows, 'sync', 'it repeats into the lower row', 300, 'after N19');

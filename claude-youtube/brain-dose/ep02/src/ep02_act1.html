@@ -10,8 +10,10 @@
   Every beat hangs on a word or a hold (EP.W / EP.say / EP.hold / EP.cutAfter); drawings on 2s; deterministic.
 
   Shots (cuts only, no dissolves; = marks a match cut)
-    1A  black, then the record light pops on alone in a night field (one flat ring); a slow push on 2s brings it to
-        r 130 at the frame's centre for the cut on "When".
+    1A  black, then the record light pops on (one flat ring): it is the record dot on Nora's phone, filling the frame.
+        On "Imagine" a log pull back on 2s finds the phone recording on its stand in her bedroom and her, 28, on the
+        chair facing it (landed on "who", 2.67 s). On "avoiding" a push back in to the dot brings it to r 130 at the
+        frame's centre on the last drawing before the cut on "When".
     1B  = the light is the red button on Nora's uniform at twelve (same place, same size); a log pull back on 2s reveals
         her at the front of the classroom and the class at their desks. In the hold she sings the six notes, a mouth on
         each syllable.
@@ -87,6 +89,9 @@ const sing = (t, lit) => C.noraSing(fl12(t) - lit, SONG).sing;
 const T = { start: A.t0, end: A.t1 };
 // row 1: the record light, the button, the class, the laugh
 T.lightOn = EP.ev(w0('N01a', 'Imagine') / 2);                 // half-way through the head's silence, black before it
+T.pull0 = q12(w0('N01a', 'Imagine'));                         // pull back off the light: her phone, her room, her
+T.pull1 = q12(w0('N01a', 'who'));                             // ... landed: "a woman who"
+T.push0 = q12(w0('N01a', 'avoiding'));                        // push back in to the dot for the match cut on "When"
 T.cut1B = cutOn(w0('N01a', 'When'));                          // MATCH CUT: the light is the red button
 T.pullEnd = q12(w0('N01a', 'classmates') + 0.25);             // the pull back lands on "classmates"
 const H1 = hold('N01a');
@@ -147,7 +152,7 @@ function LINEt0(id) { return EP.LINE(id).t0; }
 
 // ------------------------------------------------------------------ shots (cuts), in order
 const SHOTS = [
-  { id: '1A', t0: A.t0, what: 'black, then the record light alone in a night field; a slow push' },
+  { id: '1A', t0: A.t0, what: 'black, then the record light: pull back to her phone recording on its stand, Nora on the chair; push back in to the dot' },
   { id: '1B', t0: T.cut1B, what: 'MATCH CUT: the red button on her uniform; pull back: Nora at twelve, the class; she sings six notes' },
   { id: '1C', t0: T.cutBoy, what: 'on "me": the boy in the second row laughs' },
   { id: '1D', t0: T.cutFace12, what: 'Someone laughed: her face at twelve, stopped on the "me" mouth' },
@@ -389,14 +394,29 @@ function shot7C(t, g) {
   R.front();
 }
 
-// ------------------------------------------------------------------ row 1: the record light
+// ------------------------------------------------------------------ row 1: the record light is her phone's
+// The stand phone's record dot as the phone draws it near (its screen from z 1.78 up: the dot at [0, -384], r 34 screen
+// units, .1 px a unit at phone s 1). The set's anchors give the far-off screen's dot, so the near one is worked out here.
+const SP = BR0.standPhone, DOT = { x: SP.x, y: SP.y - 384 * .1 * SP.s, r: 34 * .1 * SP.s };
+const onDot = (r, z) => ({ x: 960 - DOT.x * z, y: 540 - DOT.y * z, scale: z });
+const CAM0 = {
+  close: onDot(100, 100 / DOT.r),                             // the light alone, r 100 at the centre
+  med: fr0(1005, 642, 1.86),                                  // Nora on the chair, the phone on its stand (near screen: z > 1.78)
+  med2: fr0(1012, 634, 1.96),                                 // a creep in while the narration names her
+  end: onDot(LIGHT_R, LIGHT_R / DOT.r),                       // r 130 at the centre = the button at the cut
+};
 function shot1A(t, g) {
   const tq = fl12(t);
   if (tq < T.lightOn) { field(g, '#000'); return; }
-  field(g, TOK.night);
-  const u = clamp((tq - T.lightOn) / (T.cut1B - 1 / 12 - T.lightOn), 0, 1), r = lerp(100, LIGHT_R, u);
   const k = D12(t) - D12(T.lightOn);
-  K.recLight(g, 960, 540, r, { on: k < 1 ? 0.6 : 1, ring: k < 8 ? (k + 1) / 9 : null });
+  const cam = tq < T.pull1 ? logMove(t, T.pull0, T.pull1, CAM0.close, CAM0.med, DOT, smooth)
+    : tq < T.push0 ? camLerp(t, T.pull1, T.push0, CAM0.med, CAM0.med2, u => u)
+    : logMove(t, T.push0, T.cut1B - 1 / 12, CAM0.med2, CAM0.end, DOT, smooth);
+  const R = bedroom(g, cam, t, { phoneOpts: { screen: 'recorder', state: 'recording', t: tq, dot: k >= 1 } });
+  nora28(g, R, { pose: 'e2_n28_chair', t: tq - T.lightOn });
+  R.front();
+  // the light pops on over the phone's own dot (the same red, the same size): one flat ring opens
+  if (k < 8) { const z = cam.scale; K.recLight(g, cam.x + DOT.x * z, cam.y + DOT.y * z, DOT.r * z, { on: k < 1 ? 0.6 : 1, ring: (k + 1) / 9 }); }
 }
 
 // ------------------------------------------------------------------ drawing
@@ -414,6 +434,9 @@ function buildCues() {
   const syl = lit => SONG.at.slice(0, 6).map((a, i) => ({ s: SONG.syll[i], note: SONG.note[i], t: EP.r3(lit + a) }));
   // row 1
   S.cue('light.on', T.lightOn, 'foley', 'the record light pops on (a soft electric click); black before it', { x: 960, anchor: 'half the head silence before "Imagine"' });
+  S.cue('cam.pull0', T.pull0, 'camera', 'pull back off the record light: her phone recording on its stand, Nora on the chair (log zoom, on 2s)', { x: 1100, until: EP.r3(T.pull1), anchor: '"Imagine" -> "who"' });
+  S.cue('room.open', T.pull0, 'foley', 'the bedroom at 2 a.m. opens up under the narration: room tone, the desk fan (ticks below)', { x: 1100, anchor: '"Imagine"' });
+  S.cue('cam.push0', T.push0, 'camera', 'push back in to the phone\'s record dot: it fills the frame for the match cut on "When"', { x: 1150, until: EP.r3(T.cut1B - 1 / 12), anchor: '"avoiding" -> "When"' });
   S.cue('cam.pull1', T.cut1B, 'camera', 'pull back off the red button to the classroom (log zoom, on 2s)', { x: 960, until: EP.r3(T.pullEnd), anchor: '"When" -> "classmates"' });
   S.cue('song.n12', T.lit1, 'song', 'Nora at twelve sings the six notes (audio/sung/picks/nora12_six), unaccompanied, classroom room tone', { x: 1250, pick: 'nora12_six', syllables: syl(T.lit1), anchor: 'hold after N01a + .25 s' });
   S.cue('laugh.1', T.me1, 'sync', 'ONE child laughs on "me": the boy in the second row (the one laugh recording, short room echo); she stops', { x: 700, anchor: '"me" of the six notes' });
@@ -449,15 +472,15 @@ function buildCues() {
   S.cue('cam.pull7', T.pull7, 'camera', 'pull back from the blind to the master with the desks', { x: 480, until: EP.r3(T.pull7End), anchor: '"a room like this?"' });
   // the bedroom fan's tick (kit/sets.js K.fanTick: the bent blade, one tick every .75 s) in the bedroom shots
   let n = 0;
-  for (const id of ['2B', '2C', '3A', '3B', '5B', '7A', '7C']) {
-    const s0 = SHOTS.find(s => s.id === id).t0, s1 = shotEnd(id);
+  for (const id of ['1A', '2B', '2C', '3A', '3B', '5B', '7A', '7C']) {
+    const s0 = id === '1A' ? T.lightOn : SHOTS.find(s => s.id === id).t0, s1 = shotEnd(id);
     for (let d = Math.ceil(s0 * 12 - 1e-6); d / 12 < s1 - 1e-6; d++) if (K.fanTick(d / 12, fanOn).tick) S.cue('fan.tick' + (++n), d / 12, 'foley', 'the desk fan\'s bent blade ticks (shot ' + id + ')', { x: 1704, anchor: 'K.fanTick' });
   }
   return S.export();
 }
 // one board frame per shot, at the drawing that tells its story
 const BOARD = () => [
-  ['1A', (T.lightOn + T.cut1B) / 2, 'the record light, alone'],
+  ['1A', (T.pull1 + T.push0) / 2, 'off the record light: her phone recording on its stand, Nora on the chair'],
   ['1B', T.me1 - 0.5, 'the button pulls back: Nora at twelve sings to the class'],
   ['1C', T.me1 + 6 / 24, 'the boy in the second row laughs'],
   ['1D', T.cutFace12 + 0.4, 'Someone laughed: stopped on "me"'],

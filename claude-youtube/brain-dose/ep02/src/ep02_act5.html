@@ -22,7 +22,7 @@
             on "carry me" the transcript, a word at a time: How does it end again?
     5F  33  "That's all she remembers.": the baby's fingers curl round a grown finger (night).
     5G  34  MATCH CUT (cutAfter N33): six-year-old Ellie's hand on the slat, same place and size (plum). "by the time
-            Nora got to the next line": it starts to slip; "asleep.": it slips off.
+            Nora got to the next line": it glides from "All those years"; "asleep.": it has slipped off.
     5H  34  MATCH CUT (N34's hold): the same hand, grown, steadies the baby's head (night); one breath. No motor.
     5I  35  The original bedroom angle (the master, mid N34's hold): one breath. "Tonight": she rises, takes the phone
             from the stand, carries it to the bed and sets it on the pillow.
@@ -90,7 +90,7 @@ T.msgEnd = q12(w1('N33', 'me'));                         // the bubble reaches i
 T.cutBaby = q12(w0('N33', "That's"));                    // 5F the baby's fingers
 T.cutSlat = EP.cutAfter('N33');                          // 5G MATCH CUT: six-year-old Ellie's hand
 // row 34
-T.slip0 = q12(w0('N34', 'time'));                        // "by the time Nora got to the next line": it starts to slip
+T.slip0 = q12(w0('N34', 'All'));                         // "All those years, by the time ...": it starts to slip, a slow glide
 T.slip1 = q12(w0('N34', 'asleep'));                      // "asleep.": it has slipped off
 T.cutHead = q12(hold('N34').t0);                         // 5H MATCH CUT: the same hand, grown
 T.cutMaster = EP.cutAfter('N34');                        // 5I the original bedroom angle
@@ -312,7 +312,7 @@ function shot5F(t, g) {
 function slipAt(t) {
   const tq = fl12(t);
   if (tq < T.slip0 - 1e-6) return tq >= T.cutSlat + 1.5 && tq < T.cutSlat + 1.5 + 4 / 12 ? 0.04 : 0;   // a sleepy grip, once
-  return 0.6 * easeIn(clamp((tq - T.slip0) / (T.slip1 - T.slip0), 0, 1));
+  return 0.6 * smooth(clamp((tq - T.slip0) / (T.slip1 - T.slip0), 0, 1));
 }
 function shot5G(t, g) {
   field(g, TOK.plum);
@@ -382,7 +382,7 @@ function buildCues() {
   S.cue('msg.transcript', T.trans, 'sync', 'the transcript appears a word at a time: How does it end again?', { x: 960, anchor: 'N33 "carry"' });
   S.cue('msg.end', T.msgEnd, 'sync', 'the voice message reaches its end (play mark returns)', { x: 960, anchor: 'N33 "me"' });
   S.cue('baby.fingers', T.cutBaby, 'sync', "the baby's fingers curl round a grown finger", { x: 960, anchor: 'N33 "That\'s"' });
-  S.cue('hand.slip', T.slip0, 'sync', "little Ellie's hand starts to slip from the slat", { x: 960, anchor: 'N34 "time"' });
+  S.cue('hand.slip', T.slip0, 'sync', "little Ellie's hand starts to slip from the slat (a slow glide)", { x: 960, anchor: 'N34 "All"' });
   S.cue('hand.off', T.slip1, 'sync', 'the hand has slipped off the slat (asleep)', { x: 960, anchor: 'N34 "asleep"' });
   S.cue('hand.steady', T.cutHead, 'sync', "the grown hand on the baby's head; one breath (no motor in rows 32-34)", { x: 960, anchor: 'hold after N34' });
   S.cue('nora.breath', T.breath, 'foley', 'Nora breathes once in the master (one breath in both rooms)', { x: 860 });
