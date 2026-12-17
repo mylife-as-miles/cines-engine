@@ -18,6 +18,18 @@
    "what": "the opening: Sam traces the crooked ochre line in the air; RATE THIS 1–10; the guard on tiptoe flips the plaque HUMAN -> AI (brass click); Sam recoils, fingertip still"
   },
   {
+   "shot": "INSERT",
+   "t": 2.167,
+   "frame": 52,
+   "what": "insert: the plaque big; the guard's glove flicks it HUMAN -> AI (brass click); AI holds"
+  },
+  {
+   "shot": "GALLERY2",
+   "t": 3,
+   "frame": 72,
+   "what": "back to the wide: Sam recoils, fingertip still"
+  },
+  {
    "shot": "TIGHT",
    "t": 4.167,
    "frame": 100,
@@ -76,9 +88,9 @@
   {
    "label": "flip + recoil",
    "t0": 2.333,
-   "t1": 2.75,
+   "t1": 3.167,
    "f0": 56,
-   "f1": 66
+   "f1": 76
   },
   {
    "label": "glass jiggle",
@@ -151,6 +163,13 @@
    "x": 330
   },
   {
+   "id": "s05.cut.INSERT",
+   "t": 2.167,
+   "frame": 52,
+   "kind": "cut",
+   "what": "insert: the plaque big; the guard's glove flicks it HUMAN -> AI (brass click); AI holds"
+  },
+  {
    "id": "s05.plaque.click",
    "t": 2.5,
    "frame": 60,
@@ -160,11 +179,18 @@
    "anchor": "end of S5_1 ten"
   },
   {
+   "id": "s05.cut.GALLERY2",
+   "t": 3,
+   "frame": 72,
+   "kind": "cut",
+   "what": "back to the wide: Sam recoils, fingertip still"
+  },
+  {
    "id": "s05.sam.recoil",
-   "t": 2.583,
-   "frame": 62,
+   "t": 3,
+   "frame": 72,
    "kind": "sync",
-   "what": "Sam recoils (1s); his fingertip stays exactly where it was",
+   "what": "back to the wide: Sam recoils (1s); his fingertip stays exactly where it was",
    "x": 812
   },
   {

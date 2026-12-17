@@ -212,18 +212,18 @@
   {
    "at": "s06.paper.turn.1",
    "sound": "flip",
-   "class": "small",
-   "trim_db": -3.0,
+   "class": "story",
+   "trim_db": 1.0,
    "pan": -0.14,
-   "why": "the PDF: two soft page turns, 1: YEAR 1 turns a page"
+   "why": "the PDF: two soft page turns, 1: YEAR 1 turns a page. Raised 9 dB (the author, 2026-12-17: both turns were masked under the voice, -8 and -3 dB unmasked)"
   },
   {
    "at": "s06.paper.turn.2",
    "sound": "flip",
-   "class": "small",
-   "trim_db": -4.0,
+   "class": "story",
+   "trim_db": 0.0,
    "pan": 0.11,
-   "why": "the PDF: two soft page turns, 2: YEAR 4 turns a page of the same profile"
+   "why": "the PDF: two soft page turns, 2: YEAR 4 turns a page of the same profile. Raised 9 dB (the author, 2026-12-17)"
   },
   {
    "at": "s06.graph.82",

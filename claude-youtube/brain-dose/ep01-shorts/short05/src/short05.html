@@ -40,7 +40,9 @@ function buildT() {
   T.tiptoe = q12(Math.max(T.rate + 6 / 12, Wd('S5_1', 'out') - 0.1));   // the guard rises on tiptoe beside HUMAN (shoe taps)
   T.flick = q12(Math.max(T.tiptoe + 8 / 12, We('S5_1', 'ten') + 0.02)); // the flick: 4 frames on 1s ...
   T.click = T.flick + 4 / 24;                                           // ... the plaque lands on AI: the BRASS CLICK
-  T.recoil = T.click + 2 / 24;                                          // Sam recoils; his fingertip stays where it was (1s)
+  T.ins = T.flick - 2 / 12;                                             // INSERT: punch in on the plaque for the flip ...
+  T.insOut = T.click + 6 / 12;                                          // ... AI holds half a second, then back to the wide
+  T.recoil = T.insOut;                                                  // Sam recoils on the cut back; his fingertip stays where it was (1s)
   // ---- TIGHT: the line; the imagined painter tries the curve again and again
   T.tight = q12(Math.max(T.recoil + 1.0, Wd('S5_3', 'Sam') - 0.25));
   T.tries = ['thought', 'crooked', 'took', 'hours', 'perfect'].map(w => q12(Wd('S5_3', w)));
@@ -207,6 +209,14 @@ function shotGALLERY(t, g) {
     sam: gg => samGallery(gg, t, lw),
   });
 }
+// INSERT: the plaque big for the flip (static camera, so it stays on 2s); the guard's glove flicks it HUMAN -> AI
+const INSCAM = { k: 3.0, px: 236, py: 1168, fx: 540, fy: 960 };
+function shotINSERT(t, g) {
+  const cam = INSCAM, lw = LW / cam.k;
+  g.save(); S05.applyCam(g, cam);
+  gallerySet(g, t, lw, { plaque: plaqueGallery(t), guard: guardGallery(t), sam: gg => samGallery(gg, t, lw) });
+  g.restore();
+}
 // MAGNIFY / BIAS: medium on the line, Sam holding the glass over it
 const MAGCAM = { k: 1.5, px: 640, py: 900, fx: 540, fy: 960 };
 const LENS_U = .62;
@@ -258,7 +268,8 @@ function shotMATCH(t, g) {
   gallerySet(g, t, lw, {
     plaque: { text: 'AI' }, guard: ES.guard, rope: ES,
     sam: gg => {
-      const so = Object.assign({}, SAM, { lw, pose: 's05_sam_lower', drawing: Math.floor(D12(t) / 10) % 2, aimF: glass, mod: { head: { tilt } }, expr: on(t, T.drift) ? 'notice' : 'neutral' });
+      const hd = t < T.match + 4 / 12 ? 3 : t < T.match + 6 / 12 ? 2 : Math.floor(D12(t) / 10) % 2;   // the far hand drops to his side
+      const so = Object.assign({}, SAM, { lw, pose: 's05_sam_lower', drawing: hd, aimF: glass, mod: { head: { tilt } }, expr: on(t, T.drift) ? 'notice' : 'neutral' });
       const i = POPP.figure(gg, 'sam', so);
       K.magnifier(gg, glass[0] - 10, glass[1] + 92, 40, { rot: -Math.PI / 2 + .12, lw });
       POPP.figure(gg, 'sam', Object.assign({}, so, { layer: 'arms' }));
@@ -380,13 +391,13 @@ function shotRESULTS(t, g) {
   g.restore();
   if (on(t, T.human)) {
     const k = dr(t, T.human), sy = k === 0 ? .3 : k === 1 ? .8 : 1;
-    K.plaque(g, 300, 1090, 250, 76, { text: 'HUMAN', size: 38, sy });
-    K.plaque(g, 780, 1090, 250, 76, { text: 'AI', size: 38, sy });
+    K.plaque(g, 300, 1058, 250, 76, { text: 'HUMAN', size: 38, sy });
+    K.plaque(g, 780, 1058, 250, 76, { text: 'AI', size: 38, sy });
   }
   const unf = (c) => on(t, c) ? Math.min(1, [.25, .6, .9, 1][Math.min(3, dr(t, c))]) : 0;
-  K.word(g, 'BEAUTY', 300, 1185, { u: unf(T.beauty), size: 44, chevron: true });
-  K.word(g, 'DEPTH', 300, 1263, { u: unf(T.depth), size: 44, chevron: true });
-  K.word(g, 'VALUE', 300, 1341, { u: unf(T.value), size: 44, chevron: true });
+  K.word(g, 'BEAUTY', 300, 1153, { u: unf(T.beauty), size: 44, chevron: true });
+  K.word(g, 'DEPTH', 300, 1231, { u: unf(T.depth), size: 44, chevron: true });
+  K.word(g, 'VALUE', 300, 1309, { u: unf(T.value), size: 44, chevron: true });
   srcCard(g, t);
 }
 // FLIP: the labels fold away, the grid comes back to full, all thirty tilt forward, then turn over together (1s)
@@ -409,8 +420,8 @@ function shotFLIP(t, g) {
   // the words fold back up as the shot starts
   const fold = 1 - Math.min(1, (dr(t, T.flipShot) + 1) / 3);
   if (fold > 0) {
-    K.plaque(g, 300, 1090, 250, 76, { text: 'HUMAN', size: 38, sy: fold }); K.plaque(g, 780, 1090, 250, 76, { text: 'AI', size: 38, sy: fold });
-    for (const [w, y] of [['BEAUTY', 1185], ['DEPTH', 1263], ['VALUE', 1341]]) K.word(g, w, 300, y, { u: fold, size: 44, chevron: true });
+    K.plaque(g, 300, 1058, 250, 76, { text: 'HUMAN', size: 38, sy: fold }); K.plaque(g, 780, 1058, 250, 76, { text: 'AI', size: 38, sy: fold });
+    for (const [w, y] of [['BEAUTY', 1153], ['DEPTH', 1231], ['VALUE', 1309]]) K.word(g, w, 300, y, { u: fold, size: 44, chevron: true });
   }
   srcCard(g, t);
 }
@@ -470,6 +481,8 @@ function buildShots() {
   SHOTS.length = 0;
   SHOTS.push(
     { id: 'GALLERY', t0: 0, draw: shotGALLERY, what: 'the opening: Sam traces the crooked ochre line in the air; RATE THIS 1–10; the guard on tiptoe flips the plaque HUMAN -> AI (brass click); Sam recoils, fingertip still' },
+    { id: 'INSERT', t0: T.ins, draw: shotINSERT, what: 'insert: the plaque big; the guard\'s glove flicks it HUMAN -> AI (brass click); AI holds' },
+    { id: 'GALLERY2', t0: T.insOut, draw: shotGALLERY, what: 'back to the wide: Sam recoils, fingertip still' },
     { id: 'TIGHT', t0: T.tight, draw: shotTIGHT, what: 'tight on the line; Sam\'s imagined painter (an outline) tries the curve again and again on scrap paper; then vanishes' },
     { id: 'MAGNIFY', t0: T.mag, draw: shotMAGNIFY, what: 'Sam inspects the same wobble through a magnifying glass (the lens shows the same painting at 2.2x); one tiny squeak' },
     { id: 'GRID', t0: T.grid, draw: shotGRID, what: 'the frame shrinks into a 5 x 6 grid of thirty; the source card top left; the other 29 settle like playing cards' },
@@ -493,7 +506,7 @@ function cues() {
   cue('guard.tap.01', T.tiptoe + 1 / 12, 'foley', 'soft shoe tap: the guard up on tiptoe', { x: GRD.x, anchor: 'S5_1 out' });
   cue('guard.tap.02', T.tiptoe + 3 / 12, 'foley', 'soft shoe tap (settles on his toes)', { x: GRD.x });
   cue('plaque.click', T.click, 'foley', 'BRASS CLICK: the plaque lands on AI (the script: 2.5 s)', { x: PLQ.x, anchor: 'end of S5_1 ten' });
-  cue('sam.recoil', T.recoil, 'sync', 'Sam recoils (1s); his fingertip stays exactly where it was', { x: SAM.x });
+  cue('sam.recoil', T.recoil, 'sync', 'back to the wide: Sam recoils (1s); his fingertip stays exactly where it was', { x: SAM.x });
   window1s('flip + recoil', T.flick, T.recoil + 4 / 24);
   T.tries.forEach((c, i) => {
     cue('tight.rasp.' + String(i + 1).padStart(2, '0'), c, 'foley', 'dry brush rasp: the imagined painter tries the curve (try ' + (i + 1) + ', 4 drawings)', { x: 690, anchor: 'S5_3 ' + ['thought', 'crooked', 'took', 'hours', 'perfect'][i] });
@@ -539,8 +552,9 @@ function cues() {
 function board() {
   const B = [
     ['1a', 0.5, 'frame 0 moves: Sam traces the crooked ochre line in the air'],
-    ['1b', T.flick - 1 / 12, 'RATE THIS 1–10; the guard on tiptoe beside HUMAN'],
-    ['1c', T.recoil + 10 / 12, 'the brass click: AI; Sam recoils, fingertip held'],
+    ['1b', T.ins - 1 / 12, 'RATE THIS 1–10; the guard on tiptoe beside HUMAN'],
+    ['1c', T.click + 4 / 12, 'insert: the plaque big, flipped to AI (brass click)'],
+    ['1d', T.recoil + 10 / 12, 'back wide: Sam recoils, fingertip held'],
     ['2a', T.tries[2] + 3 / 12, 'tight on the line: the imagined painter tries the curve again'],
     ['3a', T.squeak + 6 / 12, 'the same wobble through a magnifying glass'],
     ['4a', T.grid + 8 / 12, 'the frame shrinks into the grid'],

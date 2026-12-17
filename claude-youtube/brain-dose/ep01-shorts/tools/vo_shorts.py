@@ -194,9 +194,24 @@ PICK_WHY = {
 assert all(HOLD[k][0] <= v for k, v in MAX_HOLD.items() if k in HOLD), 'a hold is longer than the script allows'
 
 
+# the author's changes to a line after the script was recorded: id -> (new text, why). audio/vo/script.json keeps the
+# voice-over as it was sent; every command here reads the line with its new text
+TEXT_CHANGES = {
+    'S6_3': ("Now he's doing math.", "the author, 2026-12-17: US English 'math' for 'maths', the same matter-of-fact "
+                                     "delivery; re-recorded as takes 4-6 (the batch's last 3 requests)"),
+}
+SUPERSEDED = {'S6_3': (1, 2, 3)}   # takes of the old text: never checked or picked again
+
+
 def lines(short=None):
-    """one Short's lines, or (no Short named) the lines of the batch the command works on"""
-    return [l for l in vo.load_script()['lines'] if (l['short'] == short if short else l['short'] in BATCH)]
+    """one Short's lines, or (no Short named) the lines of the batch the command works on (TEXT_CHANGES applied)"""
+    out = []
+    for l in vo.load_script()['lines']:
+        if not (l['short'] == short if short else l['short'] in BATCH): continue
+        if l['id'] in TEXT_CHANGES:
+            l = dict(l, text=TEXT_CHANGES[l['id']][0], text_was=l['text'], text_why=TEXT_CHANGES[l['id']][1])
+        out.append(l)
+    return out
 
 
 def take_path(lid, n):
@@ -277,7 +292,7 @@ MISHEARD_AS.update({
     'S5_5': ['In two thousand twenty-three, Lucas Bellaiche and his team showed people thirty paintings.',
              'In 2023, Lucas Bellatchy and his team showed people thirty paintings.'],
     'S5_6': ['They picked the labels at random. You see human. I see eye. Same painting.'],
-    'S6_3': ["Now he's doing math."],
+    'S6_3': ["Now he's doing maths."],      # the author's change (TEXT_CHANGES): "math" is now the right read
     'S6_5': ['In 1997, Penelope Lockwood and Siva Kunda wrote a mock news story about an award-winning student.'],
     'S6_9': ['"I could do that" becomes "I should do that by now."']})
 
@@ -533,6 +548,8 @@ def cmd_check():
             p = take_path(lid, n)
             if not os.path.exists(p):
                 break
+            if n in SUPERSEDED.get(lid, ()):
+                continue
             f = os.path.relpath(p, SH); t = dict(old.get(f, {'file': f}))
             measure(t, line, R); t['style'] = styles.get((lid, n))
             takes.append(t)
@@ -612,6 +629,8 @@ def cmd_assemble():
     picked = {}
     for line in lines():                                      # every Short, so the levelling is shared
         lid = line['id']; n = PICKS.get(lid, chk['lines'][lid]['pick'])
+        if lid in SUPERSEDED and lid not in PICKS:   # check.json's pick counts the takes it lists, which skip the superseded
+            n = int(re.search(r'_t(\d+)\.wav$', chk['lines'][lid]['takes'][n - 1]['file']).group(1))
         p = take_path(lid, n); seg, tight, gaps = segment(p, line['text'], lid)
         picked[lid] = (line, n, p, seg, tight, gaps, float(np.percentile(vo.env_db(seg, SR), 95)))
     ref = float(np.median([q[6] for q in picked.values()]))
@@ -641,7 +660,7 @@ def cmd_assemble():
                    't0': round(t0, 3), 't1': round(t0 + len(seg) / SR, 3), 'speech_t0': round(t0 + W[0][1], 3),
                    'speech_t1': round(t0 + W[-1][2], 3), 'gap_before_s': round(t0 + W[0][1] - (prev_end if prev else 0.0), 3),
                    'take': os.path.relpath(p, SH),
-                   'alternates': [os.path.relpath(take_path(lid, k), SH) for k in range(1, 10) if k != n and os.path.exists(take_path(lid, k))],
+                   'alternates': [os.path.relpath(take_path(lid, k), SH) for k in range(1, 10) if k != n and k not in SUPERSEDED.get(lid, ()) and os.path.exists(take_path(lid, k))],
                    'why': chk['lines'][lid].get('why', 'best score in check.json'), 'gain_db': round(float(20 * np.log10(gain[lid] * G)), 2)}
             if why and prev is not None: rec['gap_why'] = why
             if tight: rec['tightened'] = tight

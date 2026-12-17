@@ -22,7 +22,8 @@
      s05_sam_recoil   4  the snap back from the plaque flip: 0 (1s) the jolt, 1 (1s) past it, 2 settle, 3 hold; the
                          fingertip stays at aimF (the arm stretches: st), wide eyes
      s05_sam_magnify  3  the magnifying glass held up at aimF (the grip), leaning in, squinting; the far hand behind
-     s05_sam_lower    2  the glass lowered at his side (aimF = its grip), standing straight; head tilt by opts.mod
+     s05_sam_lower    4  the glass lowered at his side (aimF = its grip), standing straight; head tilt by opts.mod; 0-1 the
+                        far hand hangs loose, 2 the far hand dropping, 3 the far hand still behind his back
    The guard (Ep01 cast 'guard'; mark (330, 1470), scale 1.1, facing -1):
      s05_g_stand      2  deadpan, beside the plaque
      s05_g_tiptoe     3  0 the dip, 1 up on tiptoe (the shoe tap), 2 up, the near glove at aimF (the plaque's edge)
@@ -125,7 +126,9 @@
     X(MG, { expr: 'focus', fr: 4 }), X(MG, { fr: 6 }), X(MG, { root: [.055, -.975], lean: 13, head: { tilt: -5, dx: .085 }, fr: 6 })] };
   // the glass lowered, standing: the MATCH composition (head tilt by opts.mod: the eyes drift to the plaque)
   const LO = X(SAM1, X(behind, { turn: .4, root: [.02, -.98], lean: 5, bend: 2, expr: 'neutral', head: { tilt: -6, dx: .05 }, aF: aim('grip', -1, -20, 'front') }));
-  NEW.s05_sam_lower = { loop: true, follow: true, keys: [X(LO, { fr: 10 }), X(LO, { root: [.02, -.982], tst: 1.008, fr: 10 })] };
+  // drawings 0-1: the far hand hangs loose at his side; 2: the hand on its way down; 3: still behind his back (the cut in)
+  const HANG = { aB: am(-.08, .93, 'relax', -1, 4, 'back') }, DROP = { aB: am(-.17, .87, 'relax', -1, 18, 'back') };
+  NEW.s05_sam_lower = { loop: true, follow: true, keys: [X(LO, X(HANG, { fr: 10 })), X(LO, X(HANG, { root: [.02, -.982], tst: 1.008, fr: 10 })), X(LO, X(DROP, { fr: 2 })), X(LO, { fr: 4 })] };
 
   // the guard
   NEW.s05_g_stand = { loop: true, keys: [X(GD, { expr: 'deadpan', fr: 10 }), X(GD, { expr: 'deadpan', head: { tilt: -17 }, fr: 10 })] };

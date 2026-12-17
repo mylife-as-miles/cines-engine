@@ -44,7 +44,7 @@
     "MAGNIFY": "lower 1440 at x 610, max_w 680: over Sam's hip; the guard's head at the left edge stays clear",
     "GRID": "lower 1440: under the grid (last row's frames end at 1300); the source card (272-338) stays clear",
     "VIEWERS": "lower 1440: over the viewers' shins; their faces (850-960), the copies (980-1210) and the labels (1230-1290) stay clear",
-    "RESULTS": "lower 1440: under VALUE (ends 1372); the grid, HUMAN / AI and the words stay clear",
+    "RESULTS": "lower 1440: under VALUE (raised 32 px; ends about 1340); the grid, HUMAN / AI and the words stay clear",
     "FLIP": "lower 1440: under the grid",
     "SWING": "lower 1440 at x 610",
     "BIAS": "lower 1440 at x 610 for 'The researchers called it'; hidden while ANTI-AI BIAS shows the words",

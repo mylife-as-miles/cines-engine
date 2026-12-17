@@ -4,8 +4,8 @@
  "fps": 24,
  "width": 1080,
  "height": 1920,
- "frames": 1000,
- "duration": 41.667,
+ "frames": 990,
+ "duration": 41.25,
  "vo": "audio/vo/words.json",
  "provisional": false,
  "clock": "Short clock: t = 0 is the first frame = 0.000 s of short06 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
@@ -37,38 +37,38 @@
   },
   {
    "shot": "STAIR",
-   "t": 8.333,
-   "frame": 200,
+   "t": 7.833,
+   "frame": 188,
    "what": "a line-art stair in the museum: Sam one step beneath the framed artist; UPWARD SOCIAL COMPARISON above him"
   },
   {
    "shot": "PAPER",
-   "t": 10,
-   "frame": 240,
+   "t": 9.667,
+   "frame": 232,
    "what": "the sketchbook folds into a campus paper; pull back: two readers hold the same profile; YEAR 1 / YEAR 4; source card"
   },
   {
    "shot": "GRAPH",
-   "t": 16.5,
-   "frame": 396,
+   "t": 16.167,
+   "frame": 388,
    "what": "INSPIRATION IN WRITTEN RESPONSES: YEAR 1 / 82%, then YEAR 4 / 6%, both kept; source card held"
   },
   {
    "shot": "CALENDARS",
-   "t": 23.917,
-   "frame": 574,
+   "t": 23.5,
+   "frame": 564,
    "what": "under each reader a four-year flip calendar: YEAR 1 nearly all blank pages; YEAR 4 turns to its last page, slower each turn"
   },
   {
    "shot": "SKETCH",
-   "t": 29.25,
-   "frame": 702,
+   "t": 28.833,
+   "frame": 692,
    "what": "the last calendar page becomes Sam's sketchbook page; pull back to Sam, pencil resting on the empty page; the ticking stops"
   },
   {
    "shot": "PULLBACK",
-   "t": 33.417,
-   "frame": 802,
+   "t": 33,
+   "frame": 792,
    "what": "one continuous pullback: the 19-year-old leans out of her frame toward AGE 14, whose artist leans toward AGE 9; the gallery recedes, Sam's clock to a dot; cut"
   }
  ],
@@ -187,71 +187,71 @@
   },
   {
    "id": "s06.maths.scratch.1",
-   "t": 6.167,
-   "frame": 148,
+   "t": 5.833,
+   "frame": 140,
    "kind": "foley",
-   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "what": "pencil writes his age: two quick strokes",
    "x": 300
   },
   {
    "id": "s06.maths.scratch.2",
-   "t": 6.417,
-   "frame": 154,
+   "t": 5.917,
+   "frame": 142,
    "kind": "foley",
-   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "what": "pencil scratch",
    "x": 360
   },
   {
    "id": "s06.maths.scratch.3",
-   "t": 6.667,
-   "frame": 160,
+   "t": 6.333,
+   "frame": 152,
    "kind": "foley",
-   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "what": "he scratches the age out: a hard zigzag",
    "x": 420
   },
   {
    "id": "s06.maths.scratch.4",
-   "t": 6.917,
-   "frame": 166,
+   "t": 6.417,
+   "frame": 154,
    "kind": "foley",
-   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "what": "pencil scratch",
    "x": 480
   },
   {
    "id": "s06.maths.scratch.5",
-   "t": 7.083,
-   "frame": 170,
+   "t": 6.5,
+   "frame": 156,
    "kind": "foley",
-   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "what": "minus nineteen",
    "x": 540
   },
   {
    "id": "s06.maths.scratch.6",
-   "t": 7.333,
-   "frame": 176,
+   "t": 6.667,
+   "frame": 160,
    "kind": "foley",
-   "what": "pencil scratches on paper (the scrawled number, then minus nineteen)",
+   "what": "pencil scratch",
    "x": 600
   },
   {
    "id": "s06.maths.climb",
-   "t": 7.667,
-   "frame": 184,
+   "t": 7.167,
+   "frame": 172,
    "kind": "foley",
    "what": "the pencil line climbs like a stair: one long scratching stroke (7 drawings)",
    "x": 480
   },
   {
    "id": "s06.cut.STAIR",
-   "t": 8.333,
-   "frame": 200,
+   "t": 7.833,
+   "frame": 188,
    "kind": "cut",
    "what": "a line-art stair in the museum: Sam one step beneath the framed artist; UPWARD SOCIAL COMPARISON above him"
   },
   {
    "id": "s06.stair.term",
-   "t": 8.5,
-   "frame": 204,
+   "t": 8,
+   "frame": 192,
    "kind": "text",
    "what": "UPWARD SOCIAL COMPARISON drops in above Sam",
    "x": 505,
@@ -259,78 +259,78 @@
   },
   {
    "id": "s06.stair.tick",
-   "t": 8.5,
-   "frame": 204,
+   "t": 8,
+   "frame": 192,
    "kind": "foley",
    "what": "ONE CLOCK TICK (the small clock behind him, upper left)",
    "x": 190
   },
   {
    "id": "s06.cut.PAPER",
-   "t": 10,
-   "frame": 240,
+   "t": 9.667,
+   "frame": 232,
    "kind": "cut",
    "what": "the sketchbook folds into a campus paper; pull back: two readers hold the same profile; YEAR 1 / YEAR 4; source card"
   },
   {
    "id": "s06.paper.fold",
-   "t": 10,
-   "frame": 240,
+   "t": 9.667,
+   "frame": 232,
    "kind": "foley",
    "what": "the sketchbook folds shut down its middle and opens as a campus paper: a paper fold",
    "x": 505
   },
   {
    "id": "s06.paper.src",
-   "t": 10.917,
-   "frame": 262,
+   "t": 10.583,
+   "frame": 254,
    "kind": "text",
-   "what": "source card: Penelope Lockwood & Ziva Kunda (1997) / Study 2 (to 28.917 s)",
+   "what": "source card: Penelope Lockwood & Ziva Kunda (1997) / Study 2 (to 28.5 s)",
    "x": 330
   },
   {
    "id": "s06.paper.years",
-   "t": 11.417,
-   "frame": 274,
+   "t": 11,
+   "frame": 264,
    "kind": "text",
    "what": "YEAR 1 (left) and YEAR 4 (right) over the two readers",
    "x": 505
   },
   {
    "id": "s06.paper.turn.1",
-   "t": 14.25,
-   "frame": 342,
+   "t": 13.833,
+   "frame": 332,
    "kind": "foley",
    "what": "SOFT PAGE TURN 1: YEAR 1 turns a page of the profile",
    "x": 285
   },
   {
    "id": "s06.paper.turn.2",
-   "t": 15.75,
-   "frame": 378,
+   "t": 15.417,
+   "frame": 370,
    "kind": "foley",
    "what": "SOFT PAGE TURN 2: YEAR 4 turns a page of the same profile",
    "x": 735
   },
   {
    "id": "s06.cut.GRAPH",
-   "t": 16.5,
-   "frame": 396,
+   "t": 16.167,
+   "frame": 388,
    "kind": "cut",
    "what": "INSPIRATION IN WRITTEN RESPONSES: YEAR 1 / 82%, then YEAR 4 / 6%, both kept; source card held"
   },
   {
    "id": "s06.graph.head",
-   "t": 16.833,
-   "frame": 404,
+   "t": 16.5,
+   "frame": 396,
    "kind": "text",
    "what": "INSPIRATION IN WRITTEN RESPONSES",
    "x": 505
   },
   {
    "id": "s06.graph.82",
-   "t": 18.333,
-   "frame": 440,
+   "t": 17.917,
+   "frame": 430,
    "kind": "foley",
    "what": "RESTRAINED TICK 1: YEAR 1 / 82% (the bar fills, 3 drawings)",
    "x": 285,
@@ -338,8 +338,8 @@
   },
   {
    "id": "s06.graph.6",
-   "t": 22.75,
-   "frame": 546,
+   "t": 22.417,
+   "frame": 538,
    "kind": "foley",
    "what": "RESTRAINED TICK 2: YEAR 4 / 6% (both stay in view)",
    "x": 735,
@@ -347,16 +347,16 @@
   },
   {
    "id": "s06.cal.unfold",
-   "t": 23.917,
-   "frame": 574,
+   "t": 23.5,
+   "frame": 564,
    "kind": "foley",
    "what": "two flip calendars unfold under the readers (3 drawings)",
    "x": 505
   },
   {
    "id": "s06.cut.CALENDARS",
-   "t": 23.917,
-   "frame": 574,
+   "t": 23.5,
+   "frame": 564,
    "kind": "cut",
    "what": "under each reader a four-year flip calendar: YEAR 1 nearly all blank pages; YEAR 4 turns to its last page, slower each turn"
   },
@@ -365,39 +365,47 @@
    "t": 24,
    "frame": 576,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
-   "x": 540
-  },
-  {
-   "id": "s06.tick.25",
-   "t": 25,
-   "frame": 600,
-   "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
   },
   {
    "id": "s06.cal.page.1",
-   "t": 25.083,
-   "frame": 602,
+   "t": 24.667,
+   "frame": 592,
    "kind": "foley",
    "what": "PAGE TURN on YEAR 4's calendar (1 of 5; slower each time; the last leaves its last page)",
    "x": 735
   },
   {
    "id": "s06.cal.page.2",
-   "t": 25.333,
-   "frame": 608,
+   "t": 24.917,
+   "frame": 598,
    "kind": "foley",
    "what": "PAGE TURN on YEAR 4's calendar (2 of 5; slower each time; the last leaves its last page)",
    "x": 735
   },
   {
+   "id": "s06.tick.25",
+   "t": 25,
+   "frame": 600,
+   "kind": "foley",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
+   "x": 540
+  },
+  {
    "id": "s06.cal.page.3",
+   "t": 25.25,
+   "frame": 606,
+   "kind": "foley",
+   "what": "PAGE TURN on YEAR 4's calendar (3 of 5; slower each time; the last leaves its last page)",
+   "x": 735
+  },
+  {
+   "id": "s06.cal.page.4",
    "t": 25.667,
    "frame": 616,
    "kind": "foley",
-   "what": "PAGE TURN on YEAR 4's calendar (3 of 5; slower each time; the last leaves its last page)",
+   "what": "PAGE TURN on YEAR 4's calendar (4 of 5; slower each time; the last leaves its last page)",
    "x": 735
   },
   {
@@ -405,21 +413,13 @@
    "t": 26,
    "frame": 624,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
   },
   {
-   "id": "s06.cal.page.4",
-   "t": 26.083,
-   "frame": 626,
-   "kind": "foley",
-   "what": "PAGE TURN on YEAR 4's calendar (4 of 5; slower each time; the last leaves its last page)",
-   "x": 735
-  },
-  {
    "id": "s06.cal.page.5",
-   "t": 26.667,
-   "frame": 640,
+   "t": 26.25,
+   "frame": 630,
    "kind": "foley",
    "what": "PAGE TURN on YEAR 4's calendar (5 of 5; slower each time; the last leaves its last page)",
    "x": 735
@@ -429,7 +429,7 @@
    "t": 27,
    "frame": 648,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
   },
   {
@@ -437,30 +437,38 @@
    "t": 28,
    "frame": 672,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
+  },
+  {
+   "id": "s06.cut.SKETCH",
+   "t": 28.833,
+   "frame": 692,
+   "kind": "cut",
+   "what": "the last calendar page becomes Sam's sketchbook page; pull back to Sam, pencil resting on the empty page; the ticking stops"
+  },
+  {
+   "id": "s06.sketch.match",
+   "t": 28.833,
+   "frame": 692,
+   "kind": "cut",
+   "what": "the last calendar page becomes Sam's sketchbook page (the paper holds, then pulls away)",
+   "x": 505
   },
   {
    "id": "s06.tick.29",
    "t": 29,
    "frame": 696,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
   },
   {
-   "id": "s06.cut.SKETCH",
-   "t": 29.25,
-   "frame": 702,
-   "kind": "cut",
-   "what": "the last calendar page becomes Sam's sketchbook page; pull back to Sam, pencil resting on the empty page; the ticking stops"
-  },
-  {
-   "id": "s06.sketch.match",
-   "t": 29.25,
-   "frame": 702,
-   "kind": "cut",
-   "what": "the last calendar page becomes Sam's sketchbook page (the paper holds, then pulls away)",
+   "id": "s06.sketch.rest",
+   "t": 29.667,
+   "frame": 712,
+   "kind": "sync",
+   "what": "the pencil rests on the empty page; his downward glance",
    "x": 505
   },
   {
@@ -468,23 +476,15 @@
    "t": 30,
    "frame": 720,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
-  },
-  {
-   "id": "s06.sketch.rest",
-   "t": 30.083,
-   "frame": 722,
-   "kind": "sync",
-   "what": "the pencil rests on the empty page; his downward glance",
-   "x": 505
   },
   {
    "id": "s06.tick.31",
    "t": 31,
    "frame": 744,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
   },
   {
@@ -492,13 +492,13 @@
    "t": 32,
    "frame": 768,
    "kind": "foley",
-   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.833 s)",
+   "what": "clock tick (the ticking under the calendars and the sketch; it stops at 32.5 s)",
    "x": 540
   },
   {
    "id": "s06.sketch.stop",
-   "t": 32.833,
-   "frame": 788,
+   "t": 32.5,
+   "frame": 780,
    "kind": "foley",
    "what": "THE TICKING STOPS (the second hand stops on \"now\")",
    "x": 600,
@@ -506,23 +506,23 @@
   },
   {
    "id": "s06.cut.PULLBACK",
-   "t": 33.417,
-   "frame": 802,
+   "t": 33,
+   "frame": 792,
    "kind": "cut",
    "what": "one continuous pullback: the 19-year-old leans out of her frame toward AGE 14, whose artist leans toward AGE 9; the gallery recedes, Sam's clock to a dot; cut"
   },
   {
    "id": "s06.pull.start",
-   "t": 33.417,
-   "frame": 802,
+   "t": 33,
+   "frame": 792,
    "kind": "music",
    "what": "one continuous pullback starts and runs to the cut",
    "x": 540
   },
   {
    "id": "s06.pull.lean19",
-   "t": 34.583,
-   "frame": 830,
+   "t": 34.25,
+   "frame": 822,
    "kind": "sync",
    "what": "the 19-year-old leans out of her frame and looks down",
    "x": 420,
@@ -530,48 +530,48 @@
   },
   {
    "id": "s06.pull.click",
-   "t": 35.417,
-   "frame": 850,
+   "t": 35,
+   "frame": 840,
    "kind": "foley",
    "what": "THE SAME PENCIL CLICK (her eyes find the next plaque)",
    "x": 600
   },
   {
    "id": "s06.pull.age14",
-   "t": 35.917,
-   "frame": 862,
+   "t": 35.5,
+   "frame": 852,
    "kind": "text",
    "what": "AGE 14 in reading size; its artist already leans toward AGE 9",
    "x": 680
   },
   {
    "id": "s06.pull.age9",
-   "t": 37,
-   "frame": 888,
+   "t": 36.583,
+   "frame": 878,
    "kind": "text",
    "what": "AGE 9 in reading size",
    "x": 300
   },
   {
    "id": "s06.pull.recede",
-   "t": 38.75,
-   "frame": 930,
+   "t": 38.333,
+   "frame": 920,
    "kind": "sync",
    "what": "the frames recede into an endless gallery; Sam's clock shrinks to a dot (no narration from here)",
    "x": 540
   },
   {
    "id": "s06.pull.chime",
-   "t": 39.833,
-   "frame": 956,
+   "t": 39.5,
+   "frame": 948,
    "kind": "foley",
    "what": "ONE DISTANT CHIME (the plaque chime, far away)",
    "x": 560
   },
   {
    "id": "s06.end",
-   "t": 41.667,
-   "frame": 1000,
+   "t": 41.25,
+   "frame": 990,
    "kind": "cut",
    "what": "hard cut (no end card)",
    "x": 540
@@ -590,42 +590,43 @@
   "flat": 4.917,
   "maths": 5.417,
   "turn": 5.583,
-  "write": 6.167,
-  "writeEnd": 7.5,
-  "climb": 7.667,
-  "stair": 8.333,
-  "term": 8.5,
-  "paper": 10,
-  "reveal": 10.583,
-  "src": 10.917,
-  "years": 11.417,
-  "turnA": 14.25,
-  "turnB": 15.75,
-  "graph": 16.5,
-  "head": 16.833,
-  "p82": 18.333,
-  "p6": 22.75,
-  "cal": 23.917,
+  "age": 5.833,
+  "write": 6.333,
+  "writeEnd": 7,
+  "climb": 7.167,
+  "stair": 7.833,
+  "term": 8,
+  "paper": 9.667,
+  "reveal": 10.25,
+  "src": 10.583,
+  "years": 11,
+  "turnA": 13.833,
+  "turnB": 15.417,
+  "graph": 16.167,
+  "head": 16.5,
+  "p82": 17.917,
+  "p6": 22.417,
+  "cal": 23.5,
   "flips": [
-   25.083,
-   25.333,
+   24.667,
+   24.917,
+   25.25,
    25.667,
-   26.083,
-   26.667
+   26.25
   ],
-  "last": 27.083,
-  "push": 28.917,
-  "sketch": 29.25,
-  "rest": 30.083,
-  "stop": 32.833,
-  "pull": 33.417,
-  "lean19": 34.583,
-  "find19": 35.417,
-  "age14": 35.917,
-  "age9": 37,
-  "recede": 38.75,
-  "chime": 39.833,
-  "end": 41.667,
-  "frames": 1000
+  "last": 26.667,
+  "push": 28.5,
+  "sketch": 28.833,
+  "rest": 29.667,
+  "stop": 32.5,
+  "pull": 33,
+  "lean19": 34.25,
+  "find19": 35,
+  "age14": 35.5,
+  "age9": 36.583,
+  "recede": 38.333,
+  "chime": 39.5,
+  "end": 41.25,
+  "frames": 990
  }
 }

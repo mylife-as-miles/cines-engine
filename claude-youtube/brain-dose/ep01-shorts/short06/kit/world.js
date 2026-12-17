@@ -31,9 +31,12 @@
  *   campusPaper(g, x, y, s, {lw, turn 0-1})   a folded campus paper, 300 x 420 at s 1, origin = its centre: a wordless
  *                                      masthead bar, headline bars, the profile photo (a student with a medal), columns.
  *                                      turn: a soft page turn (the right half lifts over, 3 drawings).
- *   flipCalendar(g, x, y, s, {left, flipped, flip 0-1, unfold 0-1, lw})   a wall flip calendar, origin = the binding's
- *                                      centre; page 360 x 280 at s 1, blank (no numbers). left = pages still to come (the
- *                                      stack's depth), flipped = pages turned over the top, flip = one page mid-turn.
+ *   flipCalendar(g, x, y, s, {left, flipped, flip 0-1, unfold 0-1, lw, perPage, cross, label, ring})   a wall flip
+ *                                      calendar, origin = the binding's centre; page 360 x 280 at s 1, no numbers.
+ *                                      left = pages still to come (the stack's depth, perPage px each at s 1),
+ *                                      flipped = pages turned over the top, flip = one page mid-turn (outlined, shadowed),
+ *                                      cross = days crossed off in muted terracotta (of 35), label = a word on the header
+ *                                      band (the last page: GRADUATION), ring = the last day circled.
  */
 (function (W) {
   'use strict';
@@ -213,6 +216,10 @@
       [[.06, .25], [.22, .04], [.30, .45], [.10, .96], [.34, .9]],                                   // a first digit, half formed
       circ(.68, .34, .22, -1.2, TAU - 1.6, 12).concat([[.58, .62], [.78, .98], [.96, .7]]),           // a second one
       [[.0, .55], [.16, .3], [.26, .7], [.42, .28], [.52, .74], [.68, .3], [.80, .72], [.94, .34], [1.06, .7], [1.16, .4]]] },   // scribbled over
+    '2': { w: .62, s: [circ(.30, .30, .24, Math.PI * 1.08, Math.PI * 2.22, 12).concat([[.08, .98], [.60, .97]])] },
+    '8': { w: .62, s: [circ(.31, .27, .2, Math.PI * .5, Math.PI * 2.5, 14), circ(.31, .72, .25, -Math.PI * .5, Math.PI * 1.5, 16)] },
+    // the scratch-out: a hard zigzag over a two-digit number (drawn at the number's own origin)
+    '%': { w: 1.4, s: [[[-.06, .5], [.12, .18], [.2, .86], [.38, .14], [.46, .88], [.66, .12], [.74, .86], [.94, .16], [1.02, .84], [1.22, .22], [1.34, .62]]] },
     ' ': { w: .3, s: [] },
   };
   function strokes(g, x, y, size, text, o) {
@@ -285,9 +292,37 @@
   }
 
   // ------------------------------------------------------------------ flip calendar
+  // one month's face: a header band (optionally a word on it) and a 7 x 5 grid, days crossed off, the last ringed
+  function monthFace(g, w, h, s, o) {
+    const lw = o.lw || LW, bh = (o.label ? 64 : 40) * s;
+    g.fillStyle = C.ochre; g.fillRect(-w / 2 + 3, 3, w - 6, bh);
+    if (o.label) {
+      g.save(); g.fillStyle = C.forest; g.font = '900 ' + (44 * s) + 'px Lato'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      if ('letterSpacing' in g) g.letterSpacing = (2 * s) + 'px';
+      g.fillText(o.label, 0, 3 + bh / 2 + 1 * s); g.restore();
+    }
+    g.strokeStyle = C.rule; g.lineWidth = lw * .7;
+    const gx = -w / 2 + 16 * s, gy = bh + 18 * s, gw = w - 32 * s, gh = h - bh - 34 * s;
+    for (let c = 0; c <= 7; c++) { g.beginPath(); g.moveTo(gx + gw * c / 7, gy); g.lineTo(gx + gw * c / 7, gy + gh); g.stroke(); }
+    for (let r = 0; r <= 5; r++) { g.beginPath(); g.moveTo(gx, gy + gh * r / 5); g.lineTo(gx + gw, gy + gh * r / 5); g.stroke(); }
+    const cw = gw / 7, ch = gh / 5;
+    if (o.cross) {
+      g.save(); g.strokeStyle = C.terracotta; g.globalAlpha = .62; g.lineWidth = 4 * s; g.lineCap = 'round';
+      for (let i = 0; i < Math.min(35, o.cross); i++) {
+        const cx = gx + cw * (i % 7), cy = gy + ch * Math.floor(i / 7), m = 6 * s;
+        g.beginPath(); g.moveTo(cx + m, cy + m); g.lineTo(cx + cw - m, cy + ch - m); g.moveTo(cx + cw - m, cy + m); g.lineTo(cx + m, cy + ch - m); g.stroke();
+      }
+      g.restore();
+    }
+    if (o.ring) {
+      g.save(); g.strokeStyle = C.terracotta; g.lineWidth = 5 * s;
+      g.beginPath(); g.ellipse(gx + cw * 6.5, gy + ch * 4.5, cw * .62, ch * .62, -.2, 0, TAU); g.stroke(); g.restore();
+    }
+  }
   function flipCalendar(g, x, y, s, o) {
     o = o || {}; s = s || 1; const lw = o.lw || LW, w = 360 * s, h = 280 * s;
     const unfold = o.unfold == null ? 1 : o.unfold, left = Math.max(1, o.left == null ? 1 : o.left), flipped = o.flipped || 0;
+    const shade = 'rgba(26,51,36,.22)';
     g.save(); g.translate(x, y); g.lineWidth = lw; g.strokeStyle = C.ink; g.lineJoin = 'round';
     // turned pages hang over the top, behind the binding
     if (flipped > 0) {
@@ -296,29 +331,28 @@
     }
     const ph = h * unfold;
     if (ph > 1) {
-      // the stack below the top page: one line per few pages
-      const depth = Math.min(46, left) * 1.15 * s * unfold;
+      // the stack below the top page: its depth is the pages still to come
+      const depth = left > 1 ? Math.min(48, left) * (o.perPage || 1.15) * s * unfold : 0;
+      g.fillStyle = shade; g.fillRect(-w / 2 + 12 * s, 12 * s, w, ph + depth);                  // a soft drop shadow
       if (left > 1) {
         g.fillStyle = C.cream; g.fillRect(-w / 2, 0, w, ph + depth); g.strokeRect(-w / 2, 0, w, ph + depth);
-        g.strokeStyle = C.rule; g.lineWidth = lw * .6;
-        for (let i = 1; i < Math.min(16, left); i++) { const yy = ph + depth * i / Math.min(16, left); g.beginPath(); g.moveTo(-w / 2 + 3, yy); g.lineTo(w / 2 - 3, yy); g.stroke(); }
+        const n = Math.min(24, left);
+        g.strokeStyle = C.ochreDeep; g.lineWidth = lw * .5;
+        for (let i = 1; i < n; i++) { const yy = ph + depth * i / n; g.beginPath(); g.moveTo(-w / 2 + 3, yy); g.lineTo(w / 2 - 3, yy); g.stroke(); }
         g.strokeStyle = C.ink; g.lineWidth = lw;
       }
       g.fillStyle = C.paper; g.fillRect(-w / 2, 0, w, ph); g.strokeRect(-w / 2, 0, w, ph);
-      // a blank month: a header band and a faint grid, no numbers
       g.save(); g.beginPath(); g.rect(-w / 2, 0, w, ph); g.clip();
-      g.fillStyle = C.ochre; g.fillRect(-w / 2 + 3, 3, w - 6, 40 * s);
-      g.strokeStyle = C.rule; g.lineWidth = lw * .7;
-      const gx = -w / 2 + 16 * s, gy = 58 * s, gw = w - 32 * s, gh = h - 74 * s;
-      for (let c = 0; c <= 7; c++) { g.beginPath(); g.moveTo(gx + gw * c / 7, gy); g.lineTo(gx + gw * c / 7, gy + gh); g.stroke(); }
-      for (let r = 0; r <= 5; r++) { g.beginPath(); g.moveTo(gx, gy + gh * r / 5); g.lineTo(gx + gw, gy + gh * r / 5); g.stroke(); }
+      monthFace(g, w, h, s, { lw, cross: o.cross, label: o.label, ring: o.ring });
       g.restore();
     }
-    // one page mid-turn: it rises over the binding (foreshortened)
+    // one page mid-turn: it rises over the binding (foreshortened), outlined and shadowed so it reads on the cream
     if (o.flip && o.flip > 0 && o.flip < 1) {
-      const u = o.flip, fh = h * Math.cos(u * Math.PI);
-      g.fillStyle = u < .5 ? C.paper : C.cream;
-      g.beginPath(); g.rect(-w / 2, Math.min(0, fh), w, Math.abs(fh)); g.fill(); g.stroke();
+      const u = o.flip, fh = h * Math.cos(u * Math.PI), y0 = Math.min(0, fh), hh = Math.abs(fh);
+      g.fillStyle = shade; g.fillRect(-w / 2 + 10 * s, y0 + (u < .5 ? 10 : -10) * s, w, hh);
+      g.fillStyle = u < .5 ? C.paper : C.cream; g.fillRect(-w / 2, y0, w, hh);
+      if (u < .5) { g.save(); g.beginPath(); g.rect(-w / 2, y0, w, hh); g.clip(); g.translate(0, 0); g.scale(1, hh / h); monthFace(g, w, h, s, { lw, cross: o.flipCross }); g.restore(); }
+      g.lineWidth = lw * 1.6; g.strokeStyle = C.ink; g.strokeRect(-w / 2, y0, w, hh); g.lineWidth = lw;
     }
     // the binding bar and rings
     g.fillStyle = C.forestDeep; rr(g, -w / 2 - 8 * s, -12 * s, w + 16 * s, 20 * s, 5 * s); g.fill(); g.stroke();

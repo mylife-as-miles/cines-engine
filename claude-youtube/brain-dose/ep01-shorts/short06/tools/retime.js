@@ -21,7 +21,7 @@ for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) { opt[argv[i
 const LINES = [
   { id: 'S6_1', row: '00:00.0-00:02.5', sentences: ['This made Sam want to paint.'], spans: [[0.25, 1.85]] },
   { id: 'S6_2', row: '00:02.5-00:05.5', sentences: ['Then he saw the artist was nineteen.'], spans: [[2.55, 4.75]] },
-  { id: 'S6_3', row: '00:05.5-00:08.0', sentences: ['Now he’s doing maths.'], spans: [[5.60, 6.90]] },
+  { id: 'S6_3', row: '00:05.5-00:08.0', sentences: ['Now he’s doing math.'], spans: [[5.60, 6.90]] },
   { id: 'S6_4', row: '00:08.0-00:10.5', sentences: ['That’s upward social comparison.'], spans: [[8.10, 9.95]] },
   { id: 'S6_5', row: '00:10.5-00:17.5', sentences: ['In nineteen ninety-seven, Penelope Lockwood and Ziva Kunda wrote a mock news story about an award-winning student.'], spans: [[10.65, 17.05]] },
   { id: 'S6_6', row: '00:17.5-00:23.5', sentences: ['Among first-years who read it, eighty-two percent expressed inspiration.', 'Among fourth-years?'], spans: [[17.60, 21.05], [21.40, 22.35]] },

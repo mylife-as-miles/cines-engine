@@ -52,8 +52,9 @@ function buildT() {
   // ---- MATHS: the sketchbook insert; he turns it sideways and subtracts nineteen from a scribbled number
   T.maths = q12(Math.max(T.flat + 2 / 12, Wd('S6_3', 'Now') - 0.15));
   T.turn = T.maths + 2 / 12;                                            // turns sideways over 3 drawings
-  T.write = q12(Math.max(T.turn + 4 / 12, Wd('S6_3', 'doing')));       // the scrawl, then "- 19"
-  T.writeEnd = q12(Math.max(T.write + 16 / 12, We('S6_3', 'maths') + 0.35));
+  T.age = T.turn + 3 / 12;                                              // landscape: he writes his age, clearly (2 drawings)
+  T.write = q12(Math.max(T.age + 6 / 12, Wd('S6_3', 'doing')));        // it holds, then he scratches it out, then "- 19"
+  T.writeEnd = q12(Math.max(T.write + 8 / 12, We('S6_3', 'math') + 0.2));   // scratch-out (2) + "- 19" (4) + a beat
   T.climb = T.writeEnd + 2 / 12;                                        // the pencil line climbs like a stair
   // ---- STAIR: Sam one step beneath the framed artist; UPWARD SOCIAL COMPARISON
   T.stair = q12(Math.max(T.climb + 8 / 12, Wd('S6_4', 'upward') - 0.1));
@@ -181,13 +182,17 @@ function framedArtist(g, who, x, y, s, d, facing, lw, o) {
 const SKIN = '#c98b62';
 function handGrip(g, G, angDeg, H) {
   const a = angDeg * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
-  const w = [G[0] - dx * .26 * H, G[1] - dy * .26 * H], e = [w[0] - dx * 520 - 80, w[1] - dy * 520 + 260];
-  g.save(); g.lineCap = 'round';
+  const w = [G[0] - dx * .26 * H, G[1] - dy * .26 * H];
+  // forearm out along the hand's line to the elbow, then the upper arm drops steeply out of frame: a clear bend
+  const e = [w[0] - dx * 330 + 40, w[1] - dy * 330 + 120], sh = [e[0] - 40, e[1] + 900];
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
   g.strokeStyle = C.ink; g.lineWidth = .36 * H + 5.5; g.beginPath(); g.moveTo(w[0], w[1]); g.lineTo(e[0], e[1]); g.stroke();
   g.strokeStyle = SKIN; g.lineWidth = .36 * H; g.stroke();
-  const m = [lerp(w[0], e[0], .45), lerp(w[1], e[1], .45)];
-  g.strokeStyle = C.ink; g.lineWidth = .52 * H + 5.5; g.beginPath(); g.moveTo(m[0], m[1]); g.lineTo(e[0] + (e[0] - m[0]), e[1] + (e[1] - m[1])); g.stroke();
-  g.strokeStyle = C.cream; g.lineWidth = .52 * H; g.stroke();
+  const m = [lerp(w[0], e[0], .55), lerp(w[1], e[1], .55)];
+  const sleeve = () => { g.beginPath(); g.moveTo(m[0], m[1]); g.lineTo(e[0], e[1]); g.lineTo(sh[0], sh[1]); };
+  g.strokeStyle = C.ink; g.lineWidth = .56 * H + 5.5; sleeve(); g.stroke();
+  g.strokeStyle = C.cream; g.lineWidth = .56 * H; sleeve(); g.stroke();
+  g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(e[0] - 18, e[1] - 4); g.quadraticCurveTo(e[0] + 4, e[1] + 10, e[0] + 26, e[1] + 2); g.stroke();   // the elbow crease
   g.restore();
   POPP.hand(g, w[0], w[1], 'grip', { size: H, angle: angDeg, skin: SKIN, lw: LW });
 }
@@ -280,12 +285,12 @@ function shotMaths(t, g) {
     // the page, screen-aligned: 840 x 630 centred on (505, 1000)
     const pw = 400 * MB.s, ph = 300 * MB.s, x0 = MB.x - pw / 2, y0 = MB.y - ph / 2;
     const L = { x: x0 + 70, y: y0 + 70, size: 120 };
-    // the scrawl, then "- 19": written over [T.write, T.writeEnd]
-    const wu = clamp(S06.fl12(t - T.write) / Math.max(.1, T.writeEnd - T.write), 0, 1);
-    const scrawlU = clamp(wu / .45, 0, 1), restU = clamp((wu - .5) / .5, 0, 1);
-    const a = K.strokes(g, L.x, L.y, L.size, '~', { u: scrawlU, lw: 7, colour: C.graphite });
+    // his age, written clearly (2 drawings) and held; scratched out on "doing" (2 drawings); then "- 19" (4 drawings)
+    const ageU = prog(t, T.age, 2), xU = prog(t, T.write, 2), restU = prog(t, T.write + 2 / 12, 4);
+    const a = K.strokes(g, L.x, L.y, L.size, '28', { u: ageU, lw: 7, colour: C.graphite });
+    const x = xU > 0 ? K.strokes(g, L.x, L.y, L.size, '%', { u: xU, lw: 8, colour: C.graphite }) : null;
     const b = K.strokes(g, L.x + 175, L.y, L.size, ' -19', { u: restU, lw: 7, colour: C.graphite });
-    let tip = wu < .5 ? a.end : b.end;
+    let tip = restU > 0 ? b.end : x ? x.end : ageU >= 1 ? [a.end[0] + 14, a.end[1] - 26] : a.end;
     // the underline, then the line climbs like a stair (3 steps) to the page's top right
     if (on(t, T.climb)) {
       const su = prog(t, T.climb, 7), base = L.y + L.size + 34, x1 = L.x + 470;
@@ -364,11 +369,13 @@ function calendars(g, t, lw) {
   const u = prog(t, T.cal, 3);
   if (u <= 0) return;
   // YEAR 1: nearly four years still to come, the top page blank
-  K.flipCalendar(g, RD.a.x, 1110, .82, { left: 46, flipped: 1, unfold: u, lw });
+  K.flipCalendar(g, RD.a.x, 1092, .82, { left: 46, perPage: 2.3, flipped: 1, unfold: u, lw });
   // YEAR 4: the pages turn, slower each time, to the last one
-  let left = 5, flipped = 43, flip = 0;
+  let left = 6, flipped = 42, flip = 0;
   T.flips.forEach(f => { if (on(t, f + 2 / 12)) { left--; flipped++; } else if (on(t, f)) flip = dr(t, f) === 0 ? .3 : .7; });
-  K.flipCalendar(g, RD.b.x, 1110, .82, { left: Math.max(1, left), flipped, flip, unfold: u, lw });
+  const lastPage = left <= 1;
+  K.flipCalendar(g, RD.b.x, 1092, .82, { left: Math.max(1, left), perPage: 2.3, flipped, flip, flipCross: 35, unfold: u, lw,
+    cross: lastPage ? 34 : 35, label: lastPage ? 'GRADUATION' : '', ring: lastPage });
 }
 function shotReaders(t, g) {
   if (t < T.reveal) return paperFold(t, g);
@@ -521,7 +528,7 @@ function cues() {
   window1s('the clock lands: squash and bounce on 1s', T.land, T.land + 8 / 24);
   cue('clock.smile', T.fade, 'sync', 'his smile fades (2 drawings), flat by ' + S06.r3(T.flat) + ' s', { x: 360 });
   cue('maths.turn', T.turn, 'foley', 'he turns the sketchbook sideways: a soft paper slide', { x: 505 });
-  [0, .2, .4, .55, .7, .85].forEach((f, i) => cue('maths.scratch.' + (i + 1), q12(T.write + (T.writeEnd - T.write) * f), 'foley', 'pencil scratches on paper (the scrawled number, then minus nineteen)', { x: 300 + i * 60 }));
+  [T.age, T.age + 1 / 12, T.write, T.write + 1 / 12, T.write + 2 / 12, T.write + 4 / 12].forEach((c, i) => cue('maths.scratch.' + (i + 1), c, 'foley', ['pencil writes his age: two quick strokes', '', 'he scratches the age out: a hard zigzag', '', 'minus nineteen', ''][i] || 'pencil scratch', { x: 300 + i * 60 }));
   cue('maths.climb', T.climb, 'foley', 'the pencil line climbs like a stair: one long scratching stroke (7 drawings)', { x: 480 });
   cue('stair.term', T.term, 'text', 'UPWARD SOCIAL COMPARISON drops in above Sam', { x: 505, anchor: 'S6_4 upward' });
   cue('stair.tick', T.term, 'foley', 'ONE CLOCK TICK (the small clock behind him, upper left)', { x: 190 });
@@ -556,7 +563,7 @@ window.BOARD = [
   { id: '1b', t: T.gaze + 8 / 12, label: 'his eyes go down; the camera follows to the plaque' },
   { id: '2', t: T.plaque + .5, label: 'the plaque fills the frame (heavy chime)' },
   { id: '3', t: T.flat + 2 / 12, label: 'the giant clock has landed on "nineteen"; the smile gone' },
-  { id: '4a', t: T.writeEnd - 2 / 12, label: 'sideways: a scrawled number minus 19 (no age given)' },
+  { id: '4a', t: T.writeEnd - 2 / 12, label: 'sideways: his age, scratched out, minus 19' },
   { id: '4b', t: T.stair - 1 / 12, label: 'the pencil line climbs like a stair' },
   { id: '5', t: T.term + 1, label: 'one step beneath the framed artist: UPWARD SOCIAL COMPARISON' },
   { id: '6', t: T.turnB + 2 / 12, label: 'two readers, the same profile; YEAR 1 / YEAR 4; source card' },

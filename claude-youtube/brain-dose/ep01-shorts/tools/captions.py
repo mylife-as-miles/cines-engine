@@ -78,7 +78,9 @@ SHORTS = {
     # Shorts 05 and 06 (2026-12-16): as short04, clearing on the directors' cuts. Their narration keeps the script's
     # double quotes (“human.”, “I could do that”): unq() reads a word's punctuation inside a closing quote,
     # and a caption shows “human” without the stop (display). Words without quotes (all of 01-04) read as before
-    'short05': {'clean': ['short05_clean.mp4'], 'out': ['short05.mp4'], 'clear_at_cuts': True},
+    # 'spell': the author's spelling for the captions and subtitles where the narration script spells a word otherwise
+    # (2026-12-17: US 'labeled'; the voice says the same word either way)
+    'short05': {'clean': ['short05_clean.mp4'], 'out': ['short05.mp4'], 'clear_at_cuts': True, 'spell': {'labelled': 'labeled'}},
     'short06': {'clean': ['short06_clean.mp4'], 'out': ['short06.mp4'], 'clear_at_cuts': True},
 }
 DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
@@ -112,8 +114,16 @@ def unq(w):
 def key(w): return f"{re.sub(r'[^A-Za-z0-9]', '', w['w'])}@{w['t0']:.2f}"
 
 
+def respell(short, text):
+    """the Short's caption spellings (SHORTS[short]['spell']) applied to whole words; other Shorts unchanged"""
+    for a, b in SHORTS.get(short, {}).get('spell', {}).items():
+        text = re.sub(rf'\b{a}\b', b, text); text = re.sub(rf'\b{a.capitalize()}\b', b.capitalize(), text)
+    return text
+
+
 def load(short):
     words = json.load(open(P(short, 'audio', 'vo', 'words.json')))
+    for w in words: w['w'] = respell(short, w['w'])
     cfg = json.load(open(P(short, 'design', 'captions.json')))
     cues = json.load(open(P(short, 'design', 'cues.json')))
     frames = int(cues['frames'])
@@ -424,7 +434,7 @@ def write_subs(p):
     short = p['short']; subs = sentences(p)
     # the cues must join back into the narration lines' text exactly (apostrophes made typographic)
     lines = json.load(open(P(short, 'audio', 'vo', 'lines.json')))['lines']
-    script = ' '.join(l['text'] for l in lines).replace("'", '\u2019')
+    script = respell(short, ' '.join(l['text'] for l in lines)).replace("'", '\u2019')
     joined = wjoin([w for s in subs for w in s[3]])
     assert joined == script, f'{short}: subtitle text differs from lines.json\n{joined}\n{script}'
     for a, b, ls, ws in subs:
