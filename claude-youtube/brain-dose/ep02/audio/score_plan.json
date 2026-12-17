@@ -73,7 +73,7 @@
    "N7": 2
   },
   "level": {
-   "under_voice_lu": 8.0,
+   "under_voice_lu": 11.0,
    "gap_swell_db": 4.0,
    "ride": 0.3,
    "dyn": {
@@ -83,7 +83,7 @@
     "rel": 0.15,
     "plr": 10.0
    },
-   "why": "Raised 7 dB after preview 4 (author: 'I can barely hear the score'): 8 LU under the voice while it speaks (was Ep01's 15), 4 dB up in the pauses; the 3 s ride and 2:1 bus compression as Ep01"
+   "why": "Author, after preview 4 ('I can barely hear the score') and 4b ('Reduce the song'): 11 LU under the voice while it speaks (Ep01's 15 was too quiet, 8 too loud), 4 dB up in the pauses; the 3 s ride and 2:1 bus compression as Ep01"
   },
   "pieces": [
    {

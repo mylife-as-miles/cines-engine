@@ -7,31 +7,31 @@
  "samples": 20252000,
  "duration_s": 421.9166666666667,
  "integrated_lufs": -14.02,
- "true_peak_dbtp": -2.7,
- "ceiling_dbtp": -2.7,
- "master_gain_db": 12.33,
- "limiter_max_db": 3.1,
- "limiter_over_1db_ms": 50272,
+ "true_peak_dbtp": -3.0,
+ "ceiling_dbtp": -3.0,
+ "master_gain_db": 13.2,
+ "limiter_max_db": 3.64,
+ "limiter_over_1db_ms": 123872,
  "ffmpeg_ebur128": {
   "integrated_lufs": -14.0,
-  "lra_lu": 3.4,
-  "true_peak_dbtp": -2.7
+  "lra_lu": 3.6,
+  "true_peak_dbtp": -3.0
  },
  "stems_lufs": {
-  "vo": -14.16,
-  "sung": -15.53,
-  "fx": -30.43,
-  "beds": -51.5,
-  "score": -21.82
+  "vo": -13.94,
+  "sung": -14.76,
+  "fx": -29.62,
+  "beds": -50.88,
+  "score": -24.22
  },
  "by_act_lufs": {
-  "1": -13.99,
-  "2": -13.49,
-  "3": -14.3,
-  "4": -14.08,
-  "5": -14.16
+  "1": -13.91,
+  "2": -13.48,
+  "3": -14.36,
+  "4": -14.16,
+  "5": -14.12
  },
- "quietest_gap_400ms_lufs": -50.8,
+ "quietest_gap_400ms_lufs": -50.2,
  "vo": {
   "file": "audio/vo/vo.wav",
   "duration_s": 405.848,
@@ -431,7 +431,7 @@
    ]
   ],
   "level": {
-   "under_voice_lu": 8.0,
+   "under_voice_lu": 11.0,
    "gap_swell_db": 4.0,
    "ride": 0.3,
    "dyn": {
@@ -441,22 +441,22 @@
     "rel": 0.15,
     "plr": 10.0
    },
-   "why": "Raised 7 dB after preview 4 (author: 'I can barely hear the score'): 8 LU under the voice while it speaks (was Ep01's 15), 4 dB up in the pauses; the 3 s ride and 2:1 bus compression as Ep01"
+   "why": "Author, after preview 4 ('I can barely hear the score') and 4b ('Reduce the song'): 11 LU under the voice while it speaks (Ep01's 15 was too quiet, 8 too loud), 4 dB up in the pauses; the 3 s ride and 2:1 bus compression as Ep01"
   },
   "bus_dyn": {
    "comp_max_gr_db": 5.7,
    "limiter_max_db": 3.02
   },
   "voice_over_score_lu_while_speaking": {
-   "median": 8.4,
-   "p10": 3.9
+   "median": 11.2,
+   "p10": 6.6
   },
   "score_lufs_by_act": {
-   "1": -21.74,
-   "2": -22.26,
-   "3": -22.0,
-   "4": -21.74,
-   "5": -21.42
+   "1": -24.14,
+   "2": -24.7,
+   "3": -24.4,
+   "4": -24.13,
+   "5": -23.78
   },
   "silent_under_song_peak_dbfs": {
    "158.759-164.409": -234.0,
@@ -509,55 +509,55 @@
    "at": 2.083,
    "peak_t": 2.923,
    "loudness_100ms": {
-    "fx": -12.9,
+    "fx": -12.0,
     "vo": -120.7,
     "sung": -120.7,
     "score": -120.7,
-    "beds": -43.1
+    "beds": -42.2
    },
-   "laugh_over_voice_db": 107.8,
-   "laugh_over_singing_db": 107.8
+   "laugh_over_voice_db": 108.7,
+   "laugh_over_singing_db": 108.7
   },
   {
    "cue": "a1.laugh.1",
    "at": 23.75,
    "peak_t": 24.589,
    "loudness_100ms": {
-    "fx": -11.0,
+    "fx": -10.1,
     "vo": -120.7,
-    "sung": -49.7,
+    "sung": -48.9,
     "score": -120.7,
-    "beds": -52.6
+    "beds": -51.8
    },
-   "laugh_over_voice_db": 109.7,
-   "laugh_over_singing_db": 38.7
+   "laugh_over_voice_db": 110.6,
+   "laugh_over_singing_db": 38.8
   },
   {
    "cue": "a4.class.laugh",
    "at": 283,
    "peak_t": 283.839,
    "loudness_100ms": {
-    "fx": -23.3,
-    "vo": -12.1,
+    "fx": -22.9,
+    "vo": -12.0,
     "sung": -120.7,
-    "score": -21.8,
-    "beds": -55.7
+    "score": -24.4,
+    "beds": -55.3
    },
-   "laugh_over_voice_db": -11.2,
-   "laugh_over_singing_db": 97.4
+   "laugh_over_voice_db": -10.9,
+   "laugh_over_singing_db": 97.8
   },
   {
    "cue": "a5.take.laugh",
    "at": 408.417,
    "peak_t": 409.257,
    "loudness_100ms": {
-    "fx": -12.4,
+    "fx": -11.5,
     "vo": -120.7,
-    "sung": -20.4,
+    "sung": -19.5,
     "score": -120.7,
-    "beds": -52.5
+    "beds": -51.6
    },
-   "laugh_over_voice_db": 108.3,
+   "laugh_over_voice_db": 109.2,
    "laugh_over_singing_db": 8.0
   }
  ],
