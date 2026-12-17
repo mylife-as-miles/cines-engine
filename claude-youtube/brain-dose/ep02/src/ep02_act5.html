@@ -13,8 +13,8 @@
     5A  32  MATCH CUT from Act 4's second tap: the bunk room close under the slats (cams.heel): a small heel resting on wood.
             On "When" pull back to the wide (lands on "bunk."), then a slow drift in. In N32a's hold: the heel knocks
             twice (C.twoTaps, .32 s); Nora at ten rolls over, smiling into her pillow.
-    5B  32  "That was the play button.": the top bunk, close (cams.top). In the hold: two more knocks (the heel at the
-            bottom of the frame); on the second, one eye opens.
+    5B  32  "That was the play button.": the top bunk, close (cams.top). On "play button": two more knocks (the heel
+            at the bottom of the frame); as the line ends, one eye opens.
     5C  32  "Occasionally, it was also the repeat button.": Ellie's kitchen tonight (cams.ellie, a slow push). On
             "repeat": her thumb taps the same rhythm on the phone; the baby starts to cry.
     5D  33  "Nora lets the message play": her bedroom, medium (cams.nora): she listens; the phone on its stand plays.
@@ -78,7 +78,7 @@ T.pullBack = q12(w0('N32a', 'When'));                    // the heel close holds
 T.wideIn = q12(w1('N32a', 'bunk'));                      // ... lands on the wide on "bunk."
 T.knock1 = ev(hold('N32a').t0);                          // two knocks in N32a's hold
 T.cutTop = q12(w0('N32b', 'That'));                      // 5B the top bunk
-T.knock2 = ev(hold('N32b').t0);                          // two more knocks in N32b's hold; one eye opens
+T.knock2 = ev(w0('N32b', 'play') - 0.25);                // two more knocks ARE the "play button" (first contact on "play"); one eye opens as it ends
 T.cutKitchen = q12(w0('N32c', 'Occasionally'));          // 5C Ellie's kitchen tonight
 T.ktap = ev(w0('N32c', 'repeat'));                       // her thumb's two taps ARE the "repeat button" (inside the line)
 T.cry = T.ktap + 10 / 12;                                 // the baby, very awake, cries after the taps
@@ -377,7 +377,7 @@ function buildCues() {
   k1.forEach((t, i) => S.cue('bunk.knock1.' + (i + 1), t, 'foley', "Ellie's heel knocks on the slats (two taps' rhythm)", { x: 1000, anchor: 'hold after N32a' }));
   S.cue('nora10.roll', T.knock1 + 0.25 + GAP + 2 / 12, 'sync', 'Nora at ten rolls over, smiling into her pillow (bedding rustle)', { x: 700 });
   S.cue('cam.pullBack', T.pullBack, 'camera', 'pull back from the heel to the bunk-room wide (on 2s)', { anchor: 'N32a "When"' });
-  k2.forEach((t, i) => S.cue('bunk.knock2.' + (i + 1), t, 'foley', 'two more knocks (heard from the top bunk)', { x: 1300, anchor: 'hold after N32b' }));
+  k2.forEach((t, i) => S.cue('bunk.knock2.' + (i + 1), t, 'foley', 'two more knocks (heard from the top bunk)', { x: 1300, anchor: 'N32b "play" "button"' }));
   S.cue('nora10.eye', T.knock2 + 0.25 + GAP + 2 / 12, 'sync', 'Nora at ten opens one eye', { x: 900 });
   contactsOf(T.ktap, 1, x => tw(x, GAP)).forEach((t, i) => S.cue('ellie.tap' + (i + 1), t, 'foley', "Ellie's thumb taps her phone (the same rhythm)", { x: 700, anchor: 'N32c "repeat"' }));
   S.cue('baby.cry', T.cry, 'foley', 'the baby, very awake, starts to cry (Ellie\'s kitchen)', { x: 1100 });

@@ -4843,13 +4843,14 @@
 "off": 251.197
 },
 {
-"w": "five",
+"w": "four",
 "t0": 251.329,
 "t1": 251.679,
 "line": "N23b",
 "row": 23,
 "on": 251.197,
-"off": 251.676
+"off": 251.676,
+"spliced": "N23b_four_t1.wav (new take, \"You've been here for four minutes.\"): its voice from 1.1353 s, -7.4 dB, no pitch change; replaces 'five' (v4's /f/ kept)"
 },
 {
 "w": "minutes.",

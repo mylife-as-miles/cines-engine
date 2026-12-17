@@ -14,12 +14,12 @@
         there more than one full second. Nothing else moves.
     3C  "Actually,": the machine, back in its niche, facing us. "off the hook.": a ticket prints and slides towards us.
     3D  the hold after N14: the ticket, close, on the counter: it stands up face up: RELIEF.
-    3E  "If a little part of you went": cams.machine, the casing open on the works; an inset at the frame edge: her
+    3E  "little part of you went": cams.machine, the casing open on the works; an inset at the frame edge: her
         hand round the phone. Tension winds up; the thumb hovers, taps DELETE; "Oh, thank God": the spring lets go.
         "when she deletes a take": again, the thumb there earlier, the tap before the tension is full. "relief": a
         ticket prints. "more likely to hit delete next time": the thumb already hovering.
     3F  "psychologists call that": the ticket, close again: NEGATIVE REINFORCEMENT types along its edge on the words.
-    3G  "Welcome to the Relief Machine": it rotates slowly (turn 0 -> 1.5); "no coin slot": its plain far side;
+    3G  "Relief Machine": it rotates slowly (turn 0 -> 1.5); "no coin slot": its plain far side;
         "So what, exactly": its back; the hatch opens on one square button (the motor becomes the lab tone); push in.
     3H  cut on the push, cream (Study B, studyBSquare): "this square" lights; "electric shock"; "A button";
         "means": the square pulses. "Do you press it?": Nora's hand comes in (her thumb, her cream sleeve) and hovers;
@@ -84,8 +84,9 @@ T.slide14End = T.slide14 + 3 / 12;
 T.c14b = T.slide14End;                                   // the hold: the ticket, close, stands up face up
 T.rise = T.c14b + 1 / 12;
 // row 15
-T.c15 = ev(W('N15a', 'If').t0 - 0.1);                    // the casing
-T.wind1 = q12(W('N15a', 'little').t0);
+// the hold after N14 is short (0.8 s): RELIEF stays on screen into "If a", the casing cuts in on "little"
+T.c15 = Math.max(ev(W('N15a', 'little').t0 - 0.1), T.rise + 1.0);   // the casing
+T.wind1 = Math.max(q12(W('N15a', 'little').t0), T.c15 + 6 / 12);     // it winds once the door is open
 T.hover1 = q12(W('N15a', 'went').t0);
 T.tap1 = q12(W('N15a', 'Oh').t0 - 0.25);                 // the tap, then "Oh, thank God": the release
 T.rate = T.tap1 - T.wind1;                               // seconds for the spring to wind full
@@ -97,8 +98,9 @@ T.hover3 = q12(W('N15b', 'likely').t0);                  // "more likely to hit 
 T.c15b = mid(W('N15b', 'time').t1, W('N15b', 'psychologists').t0);
 T.neg = W('N15b', 'negative'); T.rein = W('N15b', 'reinforcement');
 // row 16
-T.c16 = cutAfter('N15b');
-T.rot0 = q12(W('N16', 'Welcome').t0);
+// the pause after N15b is short (0.5 s): the whole edge line stays up through "Welcome to the"; the machine cuts in on "Relief"
+T.c16 = ev(W('N16', 'Relief').t0);
+T.rot0 = Math.max(q12(W('N16', 'Welcome').t0), T.c16);
 T.side = q12(W('N16', 'coin').t0);                       // "no coin slot": its plain far side (turn 1.5)
 T.back0 = q12(W('N16', 'So').t0);
 T.back1 = q12(W('N16', 'what').t1 + 0.25);               // its back (turn 2)
@@ -388,7 +390,7 @@ function buildCues() {
   cq('ticket.slide', T.slide14, 'foley', 'the ticket slides towards us across the counter', 960, 'N14 "hook."');
   cq('ticket.up', T.rise, 'foley', 'the ticket stands up face up: RELIEF (a paper flick)', 960, 'hold after N14');
   // row 15
-  cq('casing.open', T.c15, 'foley', 'the side door swings open on the works', 760, 'N15a "If"');
+  cq('casing.open', T.c15, 'foley', 'the side door swings open on the works', 760, 'N15a "little"');
   cq('tension.1', T.wind1, 'foley', 'the mainspring winds tight (a ratchet, rising) until the tap', 760, 'N15a "little"');
   cq('tap.1', T.tap1, 'foley', 'her thumb taps DELETE (inset, right)', 1680, 'N15a before "Oh, thank God"');
   cq('release.1', T.tap1 + 2 / 12, 'foley', 'the spring lets go: release', 760, 'N15a "Oh, thank God"');
@@ -399,7 +401,7 @@ function buildCues() {
   cq('edge.negative', T.neg.t0, 'sync', 'NEGATIVE types along the ticket\'s edge, letter by letter', 760, 'N15b "negative"');
   cq('edge.reinforcement', T.rein.t0, 'sync', 'REINFORCEMENT types on', 1100, 'N15b "reinforcement"');
   // row 16
-  cq('machine.rotate', T.rot0, 'foley', 'the machine rotates slowly (turn 0 to 1.5 over the line)', 960, 'N16 "Welcome"');
+  cq('machine.rotate', T.rot0, 'foley', 'the machine rotates slowly (turn 0 to 1.5 over the line)', 960, 'N16 "Relief Machine"');
   cq('machine.back', T.back0, 'foley', 'it turns on to its back', 960, 'N16 "So what"');
   cq('hatch.open', T.hatch, 'foley', 'the inspection hatch opens on one square button', 960, 'N16 "exactly"');
   cq('motor.to.lab', T.hatch, 'sync', 'the motor stops and becomes a quiet lab tone (continues under rows 17-21)', 960, 'N16 "exactly"');

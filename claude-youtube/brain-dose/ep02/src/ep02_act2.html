@@ -12,7 +12,7 @@
                 tape in to the desk (the spine's words are ruled bars until the close: under 22 px)
     2C  row 8   CUT on "very small desk": the desk close on moss (K.desk s 3.2), SIGMUND FREUD • PSYCHOANALYSIS readable
     2D  row 9   CUT mid-silence: Study A on cream (K.studyA, cues rebased on the words): card A (the credit typed in, not
-                spoken), row 1 of the 22 on "Researchers", row 2 on "twenty-two", the count on "All twenty-two", the
+                spoken), the 22 from the cut, row 2 on "twenty-two", the count on "All twenty-two", the
                 image cards, the one pencilled self-portrait over three rooms, `most`, the tie, the memory
     2E  row 10a CUT mid-silence: the master, wide: the class at the desks behind her; heads turn to her back on "bring"
     2F  row 10b CUT mid-silence: medium (cams.nora): the children gone, the desks still there; the phone in her hand
@@ -93,10 +93,11 @@ const SA = {
 };
 const relSA = () => { const o = {}; for (const k in SA) o[k] = Array.isArray(SA[k]) ? SA[k].map(v => v - T.cut2D) : SA[k] - T.cut2D; return o; };
 const SA_REL = relSA();
-T.row1 = q12(EP.LINE('N09a').t0);                     // the first row of 11 starts on the line's first word ("Researchers")
-T.row2 = q12(SA.people);                              // the second row starts on "twenty-two" ...
-T.stream = Math.max(T.row1, T.row2 - 22 / 12);        // ... unless row 1 is still arriving then: one stream from row 1
-T.row2 = T.stream + 22 / 12;
+// The 22 come in one stream, one every 2 drawings: the second row of 11 on "twenty-two", the first counting back from
+// it, but never before the cut (v4: the stream starts on the cut, 3 drawings before "Researchers", and the second row
+// lands inside "twenty-two").
+T.stream = Math.max(T.cut2D, q12(SA.people) - 22 / 12);
+T.row1 = T.stream; T.row2 = T.stream + 22 / 12;
 const SA_COUNT = Math.max(q12(w0('N09b', 'twenty-two')), T.stream + 44 / 12);   // the numeral 22 on "All twenty-two" (never before the last outline)
 // row 10
 T.cut2E = EP.cutAfter('N09b');
@@ -222,22 +223,9 @@ function shot2C(t, g) { deskClose(g, t, T.cut2C, { n: 1 }); }
 function shot2L(t, g) { const u = span(t, T.adler0, T.adler1, smooth); deskClose(g, t, T.cut2L, { n: u > 0 ? 2 : 1, u }); }
 
 // ------------------------------------------------------------------ 2D: Study A on cream
-// The kit brings the 22 in one stream from `people` (one every 2 drawings). The stream starts at T.stream, so the
-// second row of 11 begins on "twenty-two" when there is room; when row 1 has to start earlier than that, it is drawn
-// ahead of the stream from T.row1 by a second call clipped to row 1's band, until the stream has the whole row.
 const SA_MAIN = Object.assign({}, SA_REL, { people: T.stream - T.cut2D, count: SA_COUNT - T.cut2D });
-const SA_ROW1 = Object.assign({}, SA_MAIN, { people: T.row1 - T.cut2D });
 const SA_DRIFT = { t0: 0, t1: SA_REL.memory + 3 };      // the kit's slow push, from the cut: never a still card
-const ROW1_BAND = { y0: 170, y1: 600 };                  // row 1's outlines (feet y 520, at most 232 + pop tall); the citation is above, row 2 below
-function shot2D(t, g) {
-  const tl = t - T.cut2D;
-  K.studyA(g, null, { t: tl, cues: SA_MAIN, drift: SA_DRIFT });
-  if (T.row1 < T.stream && t >= T.row1 && dk(t, T.row2) < 0) {
-    g.save(); g.beginPath(); g.rect(0, ROW1_BAND.y0, 1920, ROW1_BAND.y1 - ROW1_BAND.y0); g.clip();
-    K.studyA(g, null, { t: tl, cues: SA_ROW1, drift: SA_DRIFT });
-    g.restore();
-  }
-}
+function shot2D(t, g) { K.studyA(g, null, { t: t - T.cut2D, cues: SA_MAIN, drift: SA_DRIFT }); }
 
 // ------------------------------------------------------------------ 2E: the class at the desks, looking at her back
 const CAM_2E = [key(T.cut2E, CAMB.wide), key(T.cut2F, { px: 900, py: 590, z: 1.1 }, 'linear')];
@@ -339,7 +327,7 @@ function shot2K(t, g) {
 }
 
 // ------------------------------------------------------------------ 2M: the classroom: TAKE 1, the drop, the latch
-const CAM_2M = [key(T.cut2M, K.classroom.cams.row2), key(A.t1, { px: 716, py: 660, z: 2.06 }, 'linear')];
+const CAM_2M = [key(T.cut2M, K.classroom.cams.row2), key(A.t1, { px: 740, py: 664, z: 2.16 }, 'linear')];   // a slow push through the wait
 function shot2M(t, g) {
   const cam = EP.camAt(t, CAM_2M), k = cam.scale / 2;
   const R = K.classroom(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: LWz(cam.scale), t: fl12(t), sitter: C.classSitter({ look: 1, t: fl12(t) - T.cut2M }) });
@@ -384,8 +372,8 @@ function buildCues() {
   S.cue('studyA.card', SA.source, 'sync', 'source card A wipes in', { x: 400, anchor: 'on the cut' });
   SA.names.forEach((v, i) => S.cue('studyA.name' + (i + 1), v, 'sync', ['Hackmann', 'Clark', 'McManus'][i] + ' types onto the card (not spoken)', { x: 200 + 130 * i, anchor: 'the cut + ' + (2 * i + 2) + ' drawings' }));
   S.cue('studyA.year', SA.year, 'sync', 'the year (2000) types onto the card', { x: 560, anchor: 'the cut + 8 drawings' });
-  S.cue('studyA.row1', T.row1, 'sync', 'the first row of 11 outlines arrives one at a time, one every 2 drawings (11 soft ticks, 1/6 s apart)', { x: 860, anchor: 'N09a first word ("Researchers")' });
-  S.cue('studyA.people', T.row2, 'sync', 'the second row of 11 outlines arrives one at a time, one every 2 drawings (11 soft ticks, 1/6 s apart)', { x: 860, anchor: T.stream > T.row1 ? 'N09a "twenty-two"' : 'straight after row 1' });
+  S.cue('studyA.row1', T.row1, 'sync', 'the first row of 11 outlines arrives one at a time, one every 2 drawings (11 soft ticks, 1/6 s apart)', { x: 860, anchor: T.row1 > T.cut2D ? 'N09a "twenty-two" - 22 drawings' : 'the cut (3 drawings before "Researchers")' });
+  S.cue('studyA.people', T.row2, 'sync', 'the second row of 11 outlines arrives one at a time, one every 2 drawings (11 soft ticks, 1/6 s apart)', { x: 860, anchor: 'N09a "twenty-two"' });
   S.cue('studyA.count', SA_COUNT, 'sync', 'the numeral 22 lands', { x: 1714, anchor: 'N09b "twenty-two"' });
   S.cue('studyA.cards', SA.all, 'sync', 'an image card pops at each chest, one a drawing', { x: 960, anchor: 'N09b "All"' });
   S.cue('studyA.portrait', SA.portrait, 'sync', 'one card grows to the middle: the pencilled self-portrait; the 22 draw down to a strip', { x: 960, anchor: 'N09b "distressing"' });

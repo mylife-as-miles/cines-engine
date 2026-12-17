@@ -2,7 +2,7 @@
 """Mix the whole of Brain Dose Ep02, "Is Your Past Really Controlling You?", from the cue sheets and the score plan: one pass.
 
   /home/user/leonxlnx/earshot/.venv/bin/python tools/mix_ep02.py [--make] [--fast]
-      -> audio/ep02_mix.wav (48 kHz stereo 24-bit, the picture's length: design/acts.json, 503.000 s),
+      -> audio/ep02_mix.wav (48 kHz stereo 24-bit, the picture's length: design/acts.json's last frame),
          audio/mix_report.json (loudness, true peak, length, every cue -> sound, the skipped cues and why)
       --make  remake Ep02's own sounds (audio/sfx/*.flac); they are made anyway when missing
       --fast  one master pass, no limiter governor (a quick listen; never a delivery)
@@ -19,11 +19,15 @@ looped beds with crossfades, the limiter governor, the true-peak master (-14 LUF
   here, once, into Ep02's audio/sfx (earshot designs, no network, no paid generation; or numpy): see MADE;
 - room tone (Ep01's bedroom room.flac) under the whole episode; the fan, the machine's motor and the lab tone are beds
   drawn from the cues, ducked while words are spoken.
+- times in the score plan and VO_CLICKS are events (Clock): a number, "w:LINE:word[:end]" (the first word of LINE in
+  audio/vo/words.json starting so; a number for the k-th word, -1 the last), "act:N:t0|t1", "take:KEY" (the take block),
+  "cue:ID", or [event, offset]; so they follow the narration and the cue sheets when those are re-timed.
 - the score (Composer): audio/score_plan.json `placement`, the Lyria takes in audio/score/ placed piece by piece; a piece
   longer than its take loops back by a whole number of bars (the jump whose chroma matches best, onset-aligned, 1.5 s
   equal-power crossfade; never stretched); pieces crossfade at act and section boundaries. The music bus is Ep01's
   (mix_ep01_full.py): bus compression, `under_voice_lu` under the voice while it speaks, `gap_swell_db` in the pauses,
-  the 3 s ride, holds; then `outs` take it to silence under Nora's singing (she sings alone).
+  the 3 s ride, holds; then `outs` take it to silence under Nora's singing (she sings alone): every placed pick and plain
+  tone makes its own out (auto_outs), and the plan adds the holds around them.
       --ceil X  the wav's true-peak ceiling in dBTP (default CEIL), to bring the AAC under -2.0 dBTP
 """
 import glob, json, os, re, sys, tempfile, time
@@ -47,7 +51,31 @@ VOICE = {'hp': 70, 'comp_ratio': 3.0, 'comp_below_p95_db': 7.0, 'attack_s': 0.00
          'deess': {'f': 4500, 'pct': 80, 'ratio': 1.0, 'max_db': 10}}            # Ep01's chain: the same narrator
 CLASSES = {'hero': -4.0, 'story': -7.0, 'small': -12.0, 'texture': -19.0}        # an effect's loudest 100 ms, LU from the voice
 OVER_WORDS_DB = -5.0   # more when the effect's loudest moment lands on a spoken word
-VO_CLICKS = [(437.763, 'a mouth click in the gap between "been" and "trying" (N33), -19.8 dBFS in the scored mix')]   # softened here, never in audio/vo
+VO_CLICKS = [(['w:N33:been:end', 0.194], 'a mouth click in the gap between "been" and "trying" (N33; 437.763 s in v3), -19.8 dBFS in the scored mix')]   # softened here, never in audio/vo
+ROOM_HEAD_DB = 8.0     # the room tone is this much up from frame 0 to the first narrated word (a sound-first cold open), back over 1.5 s
+AUTO_OUT = {'pre_s': 0.25, 'fade_s': 0.6, 'post_s': 0.3, 'back_s': 1.0}   # the score's silence around each placed pick / tone
+
+
+def plain(s): return re.sub(r"[^a-z0-9']", '', s.lower())
+
+
+class Clock:
+    """events -> seconds on the episode clock (see the docstring)"""
+    def __init__(self, words, acts, cues, take):
+        self.words, self.acts, self.cues, self.take = words, {a_['act']: a_ for a_ in acts['acts']}, {c['id']: c['t'] for c in cues}, take or {}
+
+    def __call__(self, spec):
+        if spec is None or isinstance(spec, (int, float)): return spec
+        if isinstance(spec, list): return self(spec[0]) + (float(spec[1]) if len(spec) > 1 else 0.0)
+        kind, *rest = spec.split(':')
+        if kind == 'w':
+            line, w = rest[0], rest[1]; ws = [x for x in self.words if x['line'] == line]
+            x = ws[int(w)] if re.fullmatch(r'-?\d+', w) else next(x for x in ws if plain(x['w']).startswith(plain(w)))
+            return float(x['t1'] if rest[2:] == ['end'] else x['t0'])
+        if kind == 'act': return float(self.acts[int(rest[0])][rest[1]])
+        if kind == 'take': return float(self.take[rest[0]])
+        if kind == 'cue': return float(self.cues[rest[0]])
+        raise KeyError(spec)
 HP_DEFAULT = 80
 BED_DUCK_DB = 4.0      # the fan / motor / lab beds dip this much while words are spoken
 PAN_W = 0.25           # screen x 0-1920 -> pan -0.25..+0.25 (gentle)
@@ -486,15 +514,20 @@ def score_file(take, semis):
     return dst
 
 
-def score_layer(N, Lv, spans, acts):
-    """the music bus from audio/score_plan.json `placement` -> (music (N, 2), report)"""
+def score_layer(N, Lv, spans, acts, ev, auto_outs=()):
+    """the music bus from audio/score_plan.json `placement` (times are Clock events) -> (music (N, 2), report)"""
     plan = json.load(open(A('audio', 'score_plan.json'))); P = plan.get('placement')
     if not P: return np.zeros((N, 2)), None
     takes, music, log = {}, np.zeros((N, 2)), []
     for p in P['pieces']:
+        p = {**p, 'at_event': p['at'], 'to_event': p['to'], 'at': round(ev(p['at']), 3), 'to': round(min(N / SR, ev(p['to'])), 3)}
         if p['take'] not in takes: takes[p['take']] = load(score_file(p['take'], P.get('transpose', {}).get(p['take'], 0)))
         tk = takes[p['take']]; i0, i1 = int(round(p['at'] * SR)), min(N, int(round(p['to'] * SR))); n = i1 - i0
-        if p.get('src_end') is not None: p = {**p, 'src': p['src_end'] - n / SR}         # end on the take's own ending
+        if p.get('src_end') is not None and p.get('skip'):                              # end on the take's ending, past the skip
+            p = {**p, 'src': round(p['skip'][0] - (n / SR - (p['src_end'] - p['skip'][1])), 3)}
+            assert 0.0 <= p['src'] < p['skip'][0], f"{p['id']}: too long for its take with the skip"
+        elif p.get('src_end') is not None: p = {**p, 'src': p['src_end'] - n / SR}         # end on the take's own ending
+        assert p['src'] >= 0.0, f"{p['id']}: {n / SR:.2f} s is longer than its take before src_end" 
         if p.get('jump') == 'auto':
             sim, a, e = loop_jump(tk.mean(axis=1), p['src'], p.get('body_end', len(tk) / SR - 4.0), p.get('beats_per_bar', 4), p['bpm'])
             p = {**p, 'jump': [a, e], 'jump_sim': sim}
@@ -505,7 +538,7 @@ def score_layer(N, Lv, spans, acts):
         if fi: y[:fi] *= (np.sin(np.linspace(0, np.pi / 2, fi)) ** 2)[:, None]
         if fo: y[-fo:] *= (np.cos(np.linspace(0, np.pi / 2, fo)) ** 2)[:, None]
         music[i0:i1] += y
-        rows = {'id': p['id'], 'take': p['take'], 'timeline': [p['at'], round(i1 / SR, 3)], 'take_from': round(p['src'], 3),
+        rows = {'id': p['id'], 'take': p['take'], 'timeline': [p['at'], round(i1 / SR, 3)], 'events': [p['at_event'], p['to_event']], 'take_from': round(p['src'], 3),
                 'jump': p.get('jump'), 'jump_sim': p.get('jump_sim'), 'skip': p.get('skip'), 'loops': (int(np.ceil((n / SR - (p['jump'][1] - p['src'])) / (p['jump'][1] - p['jump'][0])))
                                                                                   if p.get('jump') and n / SR > p['jump'][1] - p['src'] else 0),
                 'fade_in_s': p.get('fade_in_s'), 'fade_out_s': p.get('fade_out_s'), 'gain_db': p.get('gain_db', 0.0), 'what': p.get('what', '')}
@@ -520,17 +553,19 @@ def score_layer(N, Lv, spans, acts):
     ride = np.where(live, np.clip(L['ride'] * (Lm - stc), -4, 4), 0.0)
     act = bx.activity(spans, N)
     target = np.full(N, Lv - L['under_voice_lu'] + L['gap_swell_db']); target[act] = Lv - L['under_voice_lu']
-    for h0, h1, d, _why in P.get('hold', []):
+    holds = [[round(ev(h0), 3), round(ev(h1), 3), d, why] for h0, h1, d, why in P.get('hold', [])]
+    for h0, h1, d, _why in holds:
         target[int(h0 * SR):int(h1 * SR)] = Lv - L['under_voice_lu'] + d
     gdb = bx.smooth_db(target) - Lm + ride; del target, ride, stc, live
     env = np.ones(N)
-    for o in P.get('outs', []):                       # Nora sings alone: the music goes to silence, and comes back
-        a0, a1, b0, b1 = (int(round(v * SR)) for v in (o['fade_from'], o['silent_from'], o['silent_to'], o['back_by']))
+    outs = [{**{k: round(ev(o[k]), 3) for k in ('fade_from', 'silent_from', 'silent_to', 'back_by')}, 'why': o.get('why', '')} for o in P.get('outs', [])] + list(auto_outs)
+    for o in outs:                                    # Nora sings alone: the music goes to silence, and comes back
+        a0, a1, b0, b1 = (min(N, max(0, int(round(v * SR)))) for v in (o['fade_from'], o['silent_from'], o['silent_to'], o['back_by']))
         if a1 > a0: env[a0:a1] = np.minimum(env[a0:a1], np.cos(np.linspace(0, np.pi / 2, a1 - a0)) ** 2)
         env[a1:b0] = 0.0
         if b1 > b0: env[b0:b1] = np.minimum(env[b0:b1], np.sin(np.linspace(0, np.pi / 2, b1 - b0)) ** 2)
     music *= (undb(gdb) * env)[:, None]; del gdb, env
-    return music, {'pieces': log, 'outs': P.get('outs', []), 'hold': P.get('hold', []), 'level': L, 'bus_dyn': m_dyn}
+    return music, {'pieces': log, 'outs': outs, 'hold': holds, 'level': L, 'bus_dyn': m_dyn}
 
 
 # ------------------------------------------------------------------ the mix
@@ -563,8 +598,9 @@ def main():
     spans = [(x['t0'], x['t1']) for x in words]
     voiced = bx.activity(spans, N, pre=0.0, post=0.0)
     print(f'  voice chain {V_info}, {Lv:.2f} LUFS ({time.time() - T0:.0f} s)', flush=True)
-    vfix = []
-    for tc, why in VO_CLICKS:            # a click: the loudest 1 ms within 30 ms of tc, 10 dB over the 40 ms around it -> 18 dB down for 10 ms
+    ev = Clock(words, acts, cues, take or acts.get('take')); vfix = []
+    for tc, why in VO_CLICKS:
+        tc = ev(tc)            # a click: the loudest 1 ms within 30 ms of tc, 10 dB over the 40 ms around it -> 18 dB down for 10 ms
         a0 = int((tc - 0.03) * SR); seg = np.abs(voice[a0:a0 + int(0.06 * SR)]); k = a0 + int(np.argmax(seg))
         around = np.median(np.abs(voice[k - int(0.02 * SR):k + int(0.02 * SR)])) + 1e-9
         over = db(float(np.abs(voice[k]))) - db(float(around))
@@ -591,8 +627,10 @@ def main():
     byid = {r['id']: r for r in rows}
     # ---- beds: room tone everywhere; the fan, the motor and the lab tone from the cues
     T = lambda pat, kinds=None: [c for c in cues if re.search(pat, (c['id'] + ' ' + c['what']).lower()) and (kinds is None or c['kind'] in kinds)]
-    beds.append({'sound': 'room', 'from': 0.0, 'to': N / SR, 'rel_lu': -40.0, 'fade_in_s': 0.4, 'fade_out_s': 2.0, 'duck': False, 'pan': 0.0,
-                 'why': "Ep01's bedroom room tone under the whole episode, low: the narration's silences never go dead"})
+    beds.append({'sound': 'room', 'from': 0.0, 'to': N / SR, 'rel_lu': -40.0, 'fade_in_s': 0.01, 'fade_out_s': 2.0, 'duck': False, 'pan': 0.0,
+                 'lift': [0.0, words[0]['t0'], ROOM_HEAD_DB, 1.5],
+                 'why': "Ep01's bedroom room tone under the whole episode, low: the narration's silences never go dead; from frame 0, "
+                        f"{ROOM_HEAD_DB:g} dB up until the first narrated word (the cold open starts on sound, not silence)"})
     ft = sorted([c['t'] for c in T(r'fan', ('foley',)) if 'tick' in c['id'] + c['what']] + [c['t'] for c in T(r'room tone', ('foley',))])
     grp = []
     for t in ft:
@@ -636,13 +674,14 @@ def main():
         if b['pan']: th = (b['pan'] + 1) * np.pi / 4; y[:, 0] *= np.cos(th) * np.sqrt(2); y[:, 1] *= np.sin(th) * np.sqrt(2)
         f = min(int(b['fade_in_s'] * SR), (i1 - i0) // 2); y[:f] *= (np.sin(np.linspace(0, np.pi / 2, f)) ** 2)[:, None]
         f = min(int(b['fade_out_s'] * SR), (i1 - i0) // 2); y[-f:] *= (np.cos(np.linspace(0, np.pi / 2, f)) ** 2)[:, None]
+        if b.get('lift'):                                  # [from, to, dB, ramp back s]
+            l0, l1, ldb, lr = b['lift']; gl = np.zeros(i1 - i0); k0, k1 = int(l0 * SR) - i0, int(l1 * SR) - i0; r = int(lr * SR)
+            gl[max(0, k0):k1] = ldb; gl[k1:k1 + r] = np.linspace(ldb, 0, len(gl[k1:k1 + r])); y *= undb(gl)[:, None]
         (bed_d if b['duck'] else bed)[i0:i1] += y
         bedlog.append({k: (round(v, 3) if isinstance(v, float) else v) for k, v in b.items()})
     duck = bx.smooth_db(np.where(bx.activity(spans, N, pre=0.15, post=0.3), -BED_DUCK_DB, 0.0))
     bed += bed_d * undb(duck)[:, None]; del bed_d, duck
     print(f'  {len(bedlog)} bed spans ({time.time() - T0:.0f} s)', flush=True)
-    music, scorelog = score_layer(N, Lv, spans, acts)
-    print(f'  score: {len(scorelog["pieces"]) if scorelog else 0} pieces ({time.time() - T0:.0f} s)', flush=True)
     # ---- Nora: the picks, fitted to their syllables, and the plain tones
     irs = {k: reverb_ir(r, i + 3) for i, (k, r) in enumerate(REVERB.items())}
 
@@ -674,6 +713,21 @@ def main():
         else:
             hits.append({'sound': 'tone_' + S['tone'], 'at': S['at'], 'cls': 'small', 'trim': -1.0, 'align': 'start', 'dur': S['dur'], 'pan': S['pan'],
                          'cue': r['id'], 'tone': True}); r['sounds'] = []; del r['song']
+    # ---- the score, silent around every placed pick and plain tone
+    auto = []
+    for r in songs:
+        for so in r.get('sounds', []): auto.append((so['start'], so['end'], r['id']))
+    for h in hits:
+        if h.get('tone'): auto.append((h['at'], h['at'] + h['dur'], h['cue']))
+    auto.sort(); merged_o = []
+    for t0, t1, cid in auto:
+        if merged_o and t0 - AUTO_OUT['pre_s'] <= merged_o[-1]['silent_to'] + AUTO_OUT['back_s']:
+            merged_o[-1]['silent_to'] = round(max(merged_o[-1]['silent_to'], t1 + AUTO_OUT['post_s']), 3); merged_o[-1]['why'] += ', ' + cid
+        else: merged_o.append({'silent_from': round(t0 - AUTO_OUT['pre_s'], 3), 'silent_to': round(t1 + AUTO_OUT['post_s'], 3), 'why': 'auto: ' + cid})
+    for o in merged_o:
+        o['fade_from'] = round(o['silent_from'] - AUTO_OUT['fade_s'], 3); o['back_by'] = round(o['silent_to'] + AUTO_OUT['back_s'], 3)
+    music, scorelog = score_layer(N, Lv, spans, acts, ev, merged_o)
+    print(f'  score: {len(scorelog["pieces"]) if scorelog else 0} pieces, {len(scorelog["outs"]) if scorelog else 0} outs ({time.time() - T0:.0f} s)', flush=True)
     # ---- the narration dips around a laugh that meets it (the laugh is not turned down for the voice)
     for h in hits:
         if not h.get('duck_voice'): continue

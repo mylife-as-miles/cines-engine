@@ -6,44 +6,44 @@
    "id": "N1",
    "role": "night",
    "model": "lyria-3.5",
-   "use": "act 1: under the opening line on the record light, gone before Nora at twelve sings (12.3 s); back on the school desk (34.25) to the end of the act, dropping out under the playback's 'carry me' (71.1-72.9)",
-   "prompt": "Instrumental. Quiet, warm night-time chamber music for a gentle, deadpan animated essay: a young woman alone in her bedroom at two in the morning. A soft felt piano playing slow, spacious broken chords in the low-middle register, a solo cello holding long, low notes underneath, and muted strings breathing very softly. 72 BPM in 4/4, in D major. Intimate, tender and a little lonely, but kind; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one calm feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+   "prompt": "Instrumental. Quiet, warm night-time chamber music for a gentle, deadpan animated essay: a young woman alone in her bedroom at two in the morning. A soft felt piano playing slow, spacious broken chords in the low-middle register, a solo cello holding long, low notes underneath, and muted strings breathing very softly. 72 BPM in 4/4, in D major. Intimate, tender and a little lonely, but kind; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one calm feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+   "use_v3": "act 1: under the opening line on the record light, gone before Nora at twelve sings (12.3 s); back on the school desk (34.25) to the end of the act, dropping out under the playback's 'carry me' (71.1-72.9)"
   },
   {
    "id": "N2",
    "role": "study",
    "model": "lyria-3.5",
-   "use": "act 2 (the interview study, the 22 outlines, delete and the first relief); reused in act 4 under the karaoke study (N27-N29)",
-   "prompt": "Instrumental. A restrained, curious plucked rhythm for the explanation scenes of a gentle, deadpan animated essay about a psychology study, late at night: pizzicato strings, a harp and a soft felt piano playing a quiet, patient circling figure, with a pizzicato cello and a light upright bass underneath. 92 BPM in 4/4, in G major. Warm, attentive and a touch playful, never busy; even, low dynamics and plenty of space so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close, clean small-room recording. It starts at once on the downbeat with no intro, keeps one steady feel for about ninety seconds, and ends cleanly on a single plucked note. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+   "prompt": "Instrumental. A restrained, curious plucked rhythm for the explanation scenes of a gentle, deadpan animated essay about a psychology study, late at night: pizzicato strings, a harp and a soft felt piano playing a quiet, patient circling figure, with a pizzicato cello and a light upright bass underneath. 92 BPM in 4/4, in G major. Warm, attentive and a touch playful, never busy; even, low dynamics and plenty of space so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close, clean small-room recording. It starts at once on the downbeat with no intro, keeps one steady feel for about ninety seconds, and ends cleanly on a single plucked note. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+   "use_v3": "act 2 (the interview study, the 22 outlines, delete and the first relief); reused in act 4 under the karaoke study (N27-N29)"
   },
   {
    "id": "N3",
    "role": "machine",
    "model": "lyria-3.5",
-   "use": "act 3: the Relief Machine, a small, courteous brass ticket printer; out under the six notes and the second of nothing (196.4-201.1), back on the relief after 'off the hook'",
    "prompt": "Instrumental. A small, polite, clockwork chamber minuet for a gently comic animated essay about a courteous little brass ticket-printing machine: a celesta and a music box playing neat, tidy figures over pizzicato strings and a soft harpsichord, with a pizzicato cello on the bass line, like a well-mannered mechanism ticking over. 76 BPM in 3/4, in G major. Precise, quaint and a little self-satisfied, but quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no drums. A dry, close chamber recording in a small room. It starts at once on the downbeat with no intro, keeps the same tidy feel for about ninety seconds, and ends on a soft final chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
-   "check": "speech at 57.5-65.0 s (AudioSet Speech up to 0.73): never placed; the rest of the take is clean"
+   "check": "speech at 57.5-65.0 s (AudioSet Speech up to 0.73): never placed; the rest of the take is clean",
+   "use_v3": "act 3: the Relief Machine, a small, courteous brass ticket printer; out under the six notes and the second of nothing (196.4-201.1), back on the relief after 'off the hook'"
   },
   {
    "id": "N4",
    "role": "cost",
    "model": "lyria-3.5",
-   "use": "act 4: what the relief costs (the seal, the choir photograph, the tickets between her and the room, the bars); out under the six notes stamped off on 'me' (303.3-306.5); back for the unsent message (N30-N31) into act 5",
-   "prompt": "Instrumental. Tender, wistful chamber music for a reflective, quietly sad moment in a gentle animated essay: a woman realising what years of avoiding things have cost her. A soft felt piano with slow, sparse chords, a solo cello in its low register playing long, sighing notes, a low clarinet holding soft tones, and very soft sustained strings. 66 BPM in 4/4, in B minor. Warm, intimate and night-time, reflective but never dramatic; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no swelling strings, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one quiet feel for about ninety seconds, and ends on a soft, open chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+   "prompt": "Instrumental. Tender, wistful chamber music for a reflective, quietly sad moment in a gentle animated essay: a woman realising what years of avoiding things have cost her. A soft felt piano with slow, sparse chords, a solo cello in its low register playing long, sighing notes, a low clarinet holding soft tones, and very soft sustained strings. 66 BPM in 4/4, in B minor. Warm, intimate and night-time, reflective but never dramatic; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no swelling strings, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one quiet feel for about ninety seconds, and ends on a soft, open chord. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+   "use_v3": "act 4: what the relief costs (the seal, the choir photograph, the tickets between her and the room, the bars); out under the six notes stamped off on 'me' (303.3-306.5); back for the unsent message (N30-N31) into act 5"
   },
   {
    "id": "N6",
    "role": "lullaby",
    "model": "lyria-3.5",
-   "use": "act 5: the bunk beds, the two sisters, Ellie and the baby; thins away under the last line, gone before the count-in taps (485.83)",
-   "prompt": "Instrumental. A warm, gentle lullaby-like chamber piece for an intimate night-time scene in an animated essay: two little sisters in bunk beds, one tapping her foot on the slats to ask for a song. A soft felt piano rocking gently between two chords, a harp, a quiet celesta adding a few small, high twinkles, and a solo cello on a soft, low bass line. 72 BPM in 4/4, in D major. Tender, cosy and kind, like a room at night with a small lamp on; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one gentle feel for about ninety seconds, and ends on a soft final chord that rings out. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+   "prompt": "Instrumental. A warm, gentle lullaby-like chamber piece for an intimate night-time scene in an animated essay: two little sisters in bunk beds, one tapping her foot on the slats to ask for a song. A soft felt piano rocking gently between two chords, a harp, a quiet celesta adding a few small, high twinkles, and a solo cello on a soft, low bass line. 72 BPM in 4/4, in D major. Tender, cosy and kind, like a room at night with a small lamp on; quiet and even in level so a calm spoken narration sits clearly on top: no lead melody in the voice's register, no build, no crescendo, no drop, no percussion. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, keeps one gentle feel for about ninety seconds, and ends on a soft final chord that rings out. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+   "use_v3": "act 5: the bunk beds, the two sisters, Ellie and the baby; thins away under the last line, gone before the count-in taps (485.83)"
   },
   {
    "id": "N7",
    "role": "home",
    "model": "lyria-3.5",
-   "use": "after SEND (493.0): one soft closing phrase under the ticket hold and the BRAIN DOSE card, its last chord rung out and faded by 503.0",
-   "prompt": "Instrumental. A short, warm closing phrase for the very end of a gentle animated essay, after a quiet, brave moment at night: a soft felt piano and a solo cello playing a simple, unhurried cadence, with a harp and a few soft celesta notes, settling home. 72 BPM in 4/4, in D major. Calm, kind and quietly hopeful, low and even in level: no build, no crescendo, no drop, no percussion, no big ending. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, plays short gentle phrases that each come to rest on a soft D major chord, and ends on a long, soft D major chord that rings out into silence. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440."
+   "prompt": "Instrumental. A short, warm closing phrase for the very end of a gentle animated essay, after a quiet, brave moment at night: a soft felt piano and a solo cello playing a simple, unhurried cadence, with a harp and a few soft celesta notes, settling home. 72 BPM in 4/4, in D major. Calm, kind and quietly hopeful, low and even in level: no build, no crescendo, no drop, no percussion, no big ending. A dry, close, warm small-room recording. It starts at once on the downbeat with no intro, plays short gentle phrases that each come to rest on a soft D major chord, and ends on a long, soft D major chord that rings out into silence. No vocals, no singing, no choir, no humming, no spoken words. In tune at A = 440.",
+   "use_v3": "after SEND (493.0): one soft closing phrase under the ticket hold and the BRAIN DOSE card, its last chord rung out and faded by 503.0"
   },
   {
    "id": "X1",
@@ -67,7 +67,7 @@
   }
  ],
  "placement": {
-  "about": "Read by tools/mix_ep02.py at mix time. Times on the episode clock (design/acts.json; narration from audio/vo/words.json). A piece with src_end ends on that point of its take (the take's own final chord), its start following from its length. transpose: semitones, the length kept (Lyria ignored the asked keys: N1 B-flat, N2 C, N3 G, N4 E, N6 F, N7 C major), so the lullaby cue and the closing phrase are in Nora's D major. outs: the music goes to silence under Nora's singing and the plain six-note tones (she sings alone): fade_from -> silent_from, silent to silent_to, back by back_by. skip: [e, a], play the take to e and go on from a (a > e) once, a 1.5 s equal-power crossfade, to step past a bad stretch of a take.",
+  "about": "Read by tools/mix_ep02.py at mix time, on the v4 clock (narration v4, 405.848 s; picture 421.917 s, design/acts.json). Every time is an event (tools/mix_ep02.py Clock): 'w:LINE:word[:end]' on audio/vo/words.json (a number for the k-th word, -1 the last), 'act:N:t0|t1', 'take:KEY' (the take block), 'cue:ID', or [event, offset]; so the cues follow the narration and the sheets. A piece with src_end ends on that point of its take (the take's own final chord), its start following from its length; with skip [e, a] too, it plays to e and goes on from a once (a 1.5 s crossfade), its start following from both. transpose: semitones, the length kept (Lyria ignored the asked keys: N1 B-flat, N2 C, N3 G, N4 E, N6 F, N7 C major), so the lullaby cue and the closing phrase are in Nora's D major. Outs: the mixer silences the score around every placed sung pick and plain tone by itself (auto, AUTO_OUT in the mixer); the outs here add the holds around them (fade_from -> silent_from, silent to silent_to, back by back_by). v3 placement (17 December, preview 3): in git history.",
   "transpose": {
    "N6": -3,
    "N7": 2
@@ -89,28 +89,46 @@
    {
     "id": "open",
     "take": "N6",
-    "at": 0.4,
-    "to": 11.95,
+    "at": [
+     "w:N03:if",
+     -0.3
+    ],
+    "to": [
+     "w:N01a:-1:end",
+     0.05
+    ],
     "src": 0.1,
-    "fade_in_s": 0.6,
-    "fade_out_s": 1.6,
-    "what": "act 1, the record light and the opening line: the lullaby cue's first bars (in D), gone before Nora at twelve sings (her pick from 12.08)"
+    "fade_in_s": 1.5,
+    "fade_out_s": 1.2,
+    "what": "act 1: the score arrives on the title question (N03), after a sound-first head (the adult's sung attempt and the laugh over room tone and the fan, then 'She reaches the exact same note' on room tone); the lullaby cue's first bars in D, gone before Nora at twelve sings after 'in front of her classmates.'"
    },
    {
     "id": "night",
     "take": "N1",
-    "at": 34.0,
-    "to": 104.9,
+    "at": [
+     "w:N04:her",
+     -0.6
+    ],
+    "to": [
+     "act:1:t1",
+     0.8
+    ],
     "src_end": 89.0,
-    "fade_in_s": 2.5,
+    "fade_in_s": 2.0,
     "fade_out_s": 1.2,
-    "what": "act 1 from the school desk (cut 3A, 34.25; 'If something happened...') to the act's end, ending on its own last chord on the cut to act 2; out under the playback's 'carry me'"
+    "what": "act 1 from 'Her name's Nora' (after 'Someone laughed.') to the act's end, ending on its own last chord on the cut to act 2; out under the playback's 'carry me' (auto)"
    },
    {
     "id": "study",
     "take": "N2",
-    "at": 103.9,
-    "to": 185.4,
+    "at": [
+     "act:2:t0",
+     -0.3
+    ],
+    "to": [
+     "act:2:t1",
+     0.6
+    ],
     "src_end": 91.8,
     "fade_in_s": 1.4,
     "fade_out_s": 0.6,
@@ -119,42 +137,65 @@
    {
     "id": "machine A",
     "take": "N3",
-    "at": 184.5,
-    "to": 196.35,
+    "at": [
+     "act:3:t0",
+     -0.3
+    ],
+    "to": [
+     "w:N13:wherever"
+    ],
     "src": 0.4,
     "fade_in_s": 0.8,
     "fade_out_s": 0.8,
-    "what": "act 3: the printer turns to us, 'Let's see if I can get this little machine to work for you'; out for the six notes and the second of nothing"
+    "what": "act 3: the printer turns to us, 'In a moment, I'd like you to sing the next note. Out loud.'; gone on 'Wherever you are.', where the six tones start"
    },
    {
     "id": "machine B",
     "take": "N3",
-    "at": 204.6,
-    "to": 282.67,
-    "src": 0.4,
+    "at": [
+     "w:N15a:if",
+     -0.3
+    ],
+    "to": [
+     "act:3:t1",
+     0.7
+    ],
+    "src_end": 90.3,
     "skip": [
      55.45,
      67.28
     ],
     "fade_in_s": 1.8,
     "fade_out_s": 0.7,
-    "what": "act 3 from 'Oh, thank God' (N15a): the relief, negative reinforcement, the Relief Machine, the square and the button; the minuet from its start again, skipping take 55.45 -> 67.28 (five bars, chroma 0.972, onset-aligned) past the speech Lyria left in N3 at 57.5-65.0 (audio/score/check.json); it ends on its own final chord under 'The people who'd been able to press it'"
+    "what": "act 3 from 'If a little part of you went, \"Oh, thank God,\"': the relief, negative reinforcement, the Relief Machine, the square and the button; the minuet skips take 55.45 -> 67.28 (five bars, chroma 0.972, onset-aligned) past the speech Lyria left in N3 at 57.5-65.0 (audio/score/check.json), and ends on its own final chord at the act's end"
    },
    {
     "id": "cost A",
     "take": "N4",
-    "at": 284.9,
-    "to": 354.4,
+    "at": [
+     "act:4:t0",
+     -0.3
+    ],
+    "to": [
+     "w:N27:does",
+     0.2
+    ],
     "src": 0.7,
     "fade_in_s": 1.5,
     "fade_out_s": 1.8,
-    "what": "act 4: DELETE, the seal, the price; out for the six notes stamped off on 'me'; the choir photograph, the solos, the camera, the bars, the rooms"
+    "what": "act 4: DELETE, the seal, the price; out for the six notes stamped off on 'me' (auto); the choir photograph, the solos, the camera, the bars, the rooms, avoidance"
    },
    {
     "id": "karaoke",
     "take": "N2",
-    "at": 353.6,
-    "to": 399.8,
+    "at": [
+     "w:N27:does",
+     -0.3
+    ],
+    "to": [
+     "w:N30:think",
+     0.4
+    ],
     "src": 20.0,
     "fade_in_s": 1.6,
     "fade_out_s": 1.6,
@@ -163,8 +204,14 @@
    {
     "id": "cost B",
     "take": "N4",
-    "at": 399.0,
-    "to": 414.9,
+    "at": [
+     "w:N30:think",
+     -0.4
+    ],
+    "to": [
+     "act:4:t1",
+     0.8
+    ],
     "src_end": 88.6,
     "fade_in_s": 1.5,
     "fade_out_s": 1.0,
@@ -173,65 +220,78 @@
    {
     "id": "lullaby",
     "take": "N6",
-    "at": 413.9,
-    "to": 485.3,
+    "at": [
+     "act:5:t0",
+     -0.3
+    ],
+    "to": [
+     "w:N36:-1:end",
+     0.1
+    ],
     "src": 0.1,
     "fade_in_s": 1.2,
     "fade_out_s": 2.0,
-    "what": "act 5: the bunk beds, the heel on the slats, Ellie and the baby, 'How does it end again?' (in D, the opening's bars again); thins away under the last line, gone before the count-in taps (485.83)"
+    "what": "act 5: the bunk beds, the heel on the slats, Ellie and the baby, 'How does it end again?' (in D, the opening's bars again); thins away under the last line, gone with its last word, before the count-in taps"
    },
    {
     "id": "home",
     "take": "N7",
-    "at": 493.05,
-    "to": 503.0,
+    "at": [
+     "take:send",
+     0.05
+    ],
+    "to": [
+     "take:end"
+    ],
     "src_end": 58.95,
     "fade_in_s": 0.5,
     "fade_out_s": 1.2,
-    "what": "after SEND (493.0): one soft closing phrase in D under the ticket hold and the BRAIN DOSE card; its last chord rings and is faded by 503.0"
+    "what": "after SEND: one soft closing phrase in D under the ticket hold and the BRAIN DOSE card; its last chord rings and is faded by the last frame"
    }
   ],
   "outs": [
    {
-    "fade_from": 11.95,
-    "silent_from": 11.95,
-    "silent_to": 34.0,
-    "back_by": 34.0,
-    "why": "the cold open's singing: Nora at twelve (12.08-15.9), the laugh, Nora at 28 (23.2-27.0), the same laugh; the score is not there"
+    "fade_from": [
+     "w:N13:wherever",
+     -0.8
+    ],
+    "silent_from": [
+     "w:N13:wherever"
+    ],
+    "silent_to": [
+     "w:N14:-1:end",
+     0.3
+    ],
+    "back_by": [
+     "w:N14:-1:end",
+     0.3
+    ],
+    "why": "act 3, the sing-along: from 'Wherever you are.' (the six tones start in it) through the hold and 'Actually, you're off the hook.'; machine B comes back on the relief"
    },
    {
-    "fade_from": 70.3,
-    "silent_from": 70.95,
-    "silent_to": 72.95,
-    "back_by": 74.2,
-    "why": "the playback: 'car-ry me' from the phone speaker (71.08-72.86)"
-   },
-   {
-    "fade_from": 195.55,
-    "silent_from": 196.35,
-    "silent_to": 202.9,
-    "back_by": 202.9,
-    "why": "act 3: the dot on the six notes (196.75-200.1) and the second of nothing, through 'Actually, you're off the hook'"
-   },
-   {
-    "fade_from": 302.4,
-    "silent_from": 303.1,
-    "silent_to": 306.4,
-    "back_by": 308.0,
-    "why": "act 4: the six notes, stamped off on 'me' (303.25-305.75)"
-   },
-   {
-    "fade_from": 483.3,
-    "silent_from": 485.3,
-    "silent_to": 493.05,
-    "back_by": 493.05,
-    "why": "the final take: the count-in taps (485.83, 486.17) and Nora's line (487.0-492.83); the score returns after SEND"
+    "fade_from": [
+     "w:N36:-1:end",
+     0.1
+    ],
+    "silent_from": [
+     "w:N36:-1:end",
+     0.1
+    ],
+    "silent_to": [
+     "take:send",
+     0.05
+    ],
+    "back_by": [
+     "take:send",
+     0.05
+    ],
+    "why": "the final take: the count-in taps and Nora's line; the score returns after SEND"
    }
   ],
   "hold": [
    [
-    493.0,
-    503.0,
+    "take:send",
+    "take:end",
     0.0,
     "the closing phrase stays at the under-voice level: no swell over the ticket and the card"
    ]

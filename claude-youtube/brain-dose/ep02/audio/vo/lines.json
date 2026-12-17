@@ -1,5 +1,5 @@
 {
- "status": "CANDIDATE (v4, 17 December): not delivered; audio/vo/ (v3) and src/ are untouched",
+ "status": "v4 (17 December), accepted by the coordinator: built in audio/vo/v4/ from v3 (audio/vo/v3/); the coordinator copies it to audio/vo/; src/ untouched here",
  "file": "audio/vo/v4/vo.wav",
  "sr": 48000,
  "bits": 24,
@@ -144,6 +144,79 @@
   "how": "a deletion saves its words (first t0 to last t1) and the shorter of the two gaps beside them, less the spliced word and its gap; the rest is the gap table, with the head's change from v3's 1.0 s included (+2.8 s)"
  },
  "peak_dbfs": -3.0,
+ "patches": [
+  {
+   "kind": "replace",
+   "line": "N23b",
+   "replaces": "five",
+   "with": "four",
+   "source_take": "audio/vo/v4/takes/N23b_four_t1.wav",
+   "take_t0": 1.1303,
+   "take_t1": 1.4541,
+   "v4_t0": 251.3572,
+   "v4_t1": 251.681,
+   "map": "v4 = take +250.2269 s",
+   "gain_db": -7.38,
+   "pitch_st": 0.0,
+   "xfade_ms": 10.0,
+   "left_join_v4_s": 251.3622,
+   "left_join_take_s": 1.1353,
+   "left_join_db": [
+    -45.0,
+    -46.4
+   ],
+   "left_join": "in the quiet between the /f/ and the voice of the word: v4's /f/ (from 'five') is kept, the take's voice follows",
+   "right_join_v4_s": 251.676,
+   "right_join": "at 'minutes' on, in the end of five's /v/ closure (v4 about -47 dB), the take's vowel crossfaded out into it",
+   "vowel_rms_db": {
+    "five_v4": -21.6,
+    "four_take": -14.3,
+    "four_v4": -21.6
+   },
+   "word_times": "'four' keeps five's t0/t1/on/off; every other word is unchanged; the audio outside v4 251.3572-251.6810 s is unchanged",
+   "checks": {
+    "line_f0_median": 93.1,
+    "line_timbre_dist_db": 3.05,
+    "limits": {
+     "pitch_hz": [
+      82.1,
+      102.1
+     ],
+     "timbre_dist_db": 5.42,
+     "wpm_in_line": [
+      125.0,
+      170.0
+     ],
+     "how": "vo_ep01.measure's rules: pitch within 10 Hz of the median, timbre within the picks' own spread + 1 dB"
+    },
+    "inside_limits": true,
+    "v3_take": "N23b t2: f0 median and timbre in audio/vo/check.json",
+    "words": [
+     {
+      "w": "here",
+      "f0_median": 98.5,
+      "level_p95_db": -14.2
+     },
+     {
+      "w": "for",
+      "f0_median": "none (creak)",
+      "level_p95_db": -16.0
+     },
+     {
+      "w": "four",
+      "f0_median": 90.8,
+      "level_p95_db": -19.6
+     },
+     {
+      "w": "minutes.",
+      "f0_median": "none (creak)",
+      "level_p95_db": -21.0
+     }
+    ],
+    "other_takes_say_five": "N23b t1 83.8 Hz and t3 101.4 Hz, modal; t2 (the pick) in creak"
+   }
+  }
+ ],
  "lines": [
   {
    "id": "N02b",
@@ -770,7 +843,7 @@
    "order": 30,
    "row": 23,
    "kind": "story",
-   "text": "You've been here for five minutes. Have you heard the next note?",
+   "text": "You've been here for four minutes. Have you heard the next note?",
    "text_v3": "You've been here for five minutes. Have you heard the next note?",
    "start": 249.689,
    "end": 254.029,
@@ -1171,7 +1244,15 @@
    "gap_after": "tail"
   }
  ],
- "md5_f32": "4601b6b6db601cf98dfa0353c122e066",
+ "md5_f32": "0bb2b2d2d3a7f1eacd3a2c4bfb129704",
+ "five_minutes": {
+  "line": "N23b",
+  "word": "You've",
+  "t0": 249.689,
+  "at": "4:09.689",
+  "says": "four minutes",
+  "note": "the claim now matches its time: the line starts at 4:09.689, so it says 'four minutes' ('five' replaced from a new take, `patches`)"
+ },
  "splice": {
   "how": "N20's 'researchers' (v3 262.287-262.930 s; take audio/vo/takes/N20_t1.wav), +1 dB, +0 st by resampling (1/1), ramps 6/10 ms; the same audio in both lines",
   "checks": {
@@ -1257,7 +1338,7 @@
   "word_errors": 0,
   "words": 871,
   "ops": [],
-  "text": "She reaches the exact same note, and hears that laugh again. The room is empty. If something happened to you 16 years ago, how is it still making decisions for you today? When she was 12, she performed in front of her classmates. Someone laughed. Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this. It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully. There's the bus going past, there's the fan doing that thing it does, and there's the exact spot where somebody laughed, except the microphone didn't pick it up. Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her. How does a face like that get into a room like this? Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk. Researchers interviewed 22 people with social phobia. All 22 described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters. You can walk into a room full of people you've never met and bring your old audience with you. But watch what happens to Nora's shoulders when she presses delete. There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago. Alfred Adler was interested in the goals our behavior serves. What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take. In a moment, I'd like you to sing the next note, out loud, wherever you are. Actually, you're off the hook. If a little part of you went, oh thank god, that's the feeling Nora gets when she deletes a take. When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement. Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with? You've learned that this square means an electric shock. A button can stop it. Do you press it? You do. No shock. Did the button save you, or was the shock never coming? First, people learned which colored squares predicted a shock. Then, the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't. For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing. That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted. Her prediction can survive for years without ever having to be right. You've been here for five minutes. Have you heard the next note? At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters. At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera. Then, one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too. Avoidance can protect you. Nora's machine has one small design flaw. It works in every room. Does Nora have to feel calm to sing? Let's ask a karaoke machine. Researchers asked people to sing in front of a stranger. Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score. Did they feel less anxious? In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine-selling relief. Think of the message you've written ten times and never sent. What gets easier when you close it? And what do you never get to find out if you keep closing it? When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice. That was the play button. Occasionally, it was also the repeat button. Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as, carry me. That's all she remembers. Of course, it is. All those years, By the time Nora got to the next line, her little sister was asleep. Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister? At 12, Nora had no say in who laughed. 16 years later, she still can't choose when that memory comes back. She can choose who hears the next note."
+  "text": "She reaches the exact same note, and hears that laugh again. The room is empty. If something happened to you 16 years ago, how is it still making decisions for you today? When she was 12, she performed in front of her classmates. Someone laughed. Her name's Nora. The person she's trying to sing for has been alive for nine days. So far, his only public statement on the subject has been this. It's two in the morning. Her little sister, Ellie, wants a recording of the song Nora used to sing her to sleep. Nora plays back her first attempt. Listen carefully. There's the bus going past, there's the fan doing that thing it does, and there's the exact spot where somebody laughed, except the microphone didn't pick it up. Nora can still picture the gap between the front teeth of the boy in the second row. She couldn't tell you his name if you paid her. How does a face like that get into a room like this? Sigmund Freud argued that experiences in childhood can shape us in ways we're barely aware of. Follow that idea back through Nora's bedroom, and you end up at a very small desk. Researchers interviewed 22 people with social phobia. All 22 described a distressing image that kept coming back in social situations. Most of those images were linked to memories of painful encounters. You can walk into a room full of people you've never met and bring your old audience with you. But watch what happens to Nora's shoulders when she presses delete. There, her shoulders drop a good two inches. If we only ask what happened to Nora when she was 12, we miss what just happened to her two seconds ago. Alfred Adler was interested in the goals our behavior serves. What does deleting the recording do for Nora right now? Well, it makes it impossible for anybody to laugh at that take. In a moment, I'd like you to sing the next note, out loud, wherever you are. Actually, you're off the hook. If a little part of you went, oh thank god, that's the feeling Nora gets when she deletes a take. When the relief makes her more likely to hit delete next time, psychologists call that negative reinforcement. Welcome to the relief machine. It works in seconds. There's no coin slot. So what exactly is she paying with? You've learned that this square means an electric shock. A button can stop it. Do you press it? You do. No shock. Did the button save you, or was the shock never coming? First, people learned which colored squares predicted a shock. Then, the researchers quietly stopped giving shocks after one particular square. One group could still press the button. The other couldn't. For the final test, nobody had a button. Who still expected a shock? The people who'd been able to press it. The others had seen what happened when they did nothing. That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In 16 years, nobody has ever laughed at a recording she's deleted. Her prediction can survive for years without ever having to be right. You've been here for four minutes. Have you heard the next note? At first, Nora turned down solos. When the choir asked her to join, she offered to design their posters. At family birthdays, the second everybody started singing, Nora would volunteer to hold the camera. Then, one year, just before the singing starts, somebody hands her the camera. She hasn't even asked. And for a second, that's a relief too. Avoidance can protect you. Nora's machine has one small design flaw. It works in every room. Does Nora have to feel calm to sing? Let's ask a karaoke machine. Researchers asked people to sing in front of a stranger. Some said, I am excited. Some said, I am anxious. Others said nothing beforehand. The karaoke software gave the excited group the highest average score. Did they feel less anxious? In that room, people could feel nervous and still sing well. A slightly awkward finding for a machine-selling relief. Think of the message you've written ten times and never sent. What gets easier when you close it? And what do you never get to find out if you keep closing it? When they were little, Ellie slept on the bottom bunk. If she couldn't sleep, she'd put one foot against the wooden slats above her and knock twice. That was the play button. Occasionally, it was also the repeat button. Nora lets the message play to the end. Ellie's been trying to sing the song herself. She gets as far as, carry me. That's all she remembers. Of course, it is. All those years, By the time Nora got to the next line, her little sister was asleep. Nora's been asking herself whether she's ready to sing in front of people. Tonight, she tries a smaller question. Can I sing one line for my sister? At 12, Nora had no say in who laughed. 16 years later, she still can't choose when that memory comes back. She can choose who hears the next note."
  },
  "whisper_cut_lines": [
   {
@@ -1295,6 +1376,12 @@
    "word_errors": 0,
    "ops": [],
    "text": "First, people learned which colored squares predicted a shock."
+  },
+  {
+   "line": "N23b",
+   "word_errors": 0,
+   "ops": [],
+   "text": "You've been here for four minutes. Have you heard the next note?"
   },
   {
    "line": "N26",

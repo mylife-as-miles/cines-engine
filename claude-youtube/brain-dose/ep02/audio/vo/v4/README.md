@@ -1,19 +1,25 @@
-# Narration v4: a candidate (17 December)
+# Narration v4 (17 December)
 
-**Not delivered.** `audio/vo/` (v3) and `src/` are untouched; the pages still play v3. v4 is v3's `vo.wav` cut, reordered and
-re-spaced to the five reviews' consolidated spec, with one word spliced in. No new take and no TTS request (0 used).
+**Accepted by the coordinator,** who copies this folder's files to `audio/vo/`. v3 now lives in `audio/vo/v3/`, byte for byte
+the v3 this was cut from. `src/` was not touched here.
+
+v4 is v3's `vo.wav` cut, reordered and re-spaced to the five reviews' consolidated spec, with two words spliced in:
+- "Researchers", from N20, in N09a and N28a;
+- "four", in N23b, from one new TTS take (1 of the 3 requests the coordinator authorised).
 
 Built by `$EP tools/vo_ep02.py v4` (`$EP` = `/home/user/leonxlnx/earshot/.venv/bin/python`). To change the cut, edit the
-`V4_*` tables in `tools/vo_ep02.py` and run it again (about 4 min with Whisper, `--no-whisper` for seconds, `--out DIR` for
-a trial). It reads only the v3 files and writes only this folder.
+`V4_*` tables in `tools/vo_ep02.py` and run it again: about 4 min with Whisper, seconds with `--no-whisper`, and
+`--out DIR` for a trial. It reads v3 from `audio/vo/v3/` (or from `audio/vo/` while v3 is still there), puts "four" in
+whenever its take is on disk (`V4_FOUR`), and writes only this folder.
 
 | | v3 | v4 |
 |---|---|---|
 | Length | 486.512 s | **405.848 s** (6:45.8), 80.664 s shorter |
 | Last word ends | 485.012 s | **404.348 s** (6:44.348) |
 | Final take (1.6 s after the last word) | | 405.948 s (`lines.json` `final_take_t0_s`; `src`'s `EP.take` still says 08:07.0) |
-| Words | 973 | 869 (106 dropped, 2 spliced) |
-| Whisper, whole track | 0 errors | **0 errors** of 871 reference tokens; also 0 on each of the 9 cut lines heard alone |
+| Words | 973 | 869 (106 dropped, 2 spliced; "five" is now "four") |
+| Whisper, whole track | 0 errors | **0 errors** of 871 reference tokens (with "four"); also 0 on each of the 10 cut or patched lines heard alone |
+| "You've been here for ... minutes" | "five", at 5:06.5 | **"four"**, at 4:09.689 (`lines.json` `five_minutes`): the claim now matches its time |
 | Peak | -3.0 dBFS | -3.0 dBFS |
 
 ## What was cut
@@ -25,7 +31,7 @@ a trial). It reads only the v3 files and writes only this folder.
 - **Other deletions:** N10a "Think about that.", N12a "That way of thinking is called teleology.", N13 "Let's see if I can
   get this little machine to work for you.", N29's first sentence. N28c and N11 stay.
 - **Saved:** names 20.552 s (N19 8.840, N09a 4.211, N28a 3.941, N26 3.560); other deletions 25.842 s; the gap table
-  37.07 s, less 2.8 s for the longer head (net 34.27 s). A deletion is credited with its words and the shorter of the two
+  37.07 s, minus 2.8 s for the longer head (net 34.27 s). A deletion is credited with its words and the shorter of the two
   gaps beside it, less the spliced word.
 
 ## The gap table (`V4_GAPS`)
@@ -72,14 +78,39 @@ N32b two more taps 0.5.
   N19's second 103.9 Hz: over the line limit, which was set for whole takes. N29 reads 102.1 Hz. This is for information;
   nothing was changed for it.
 
+## "four minutes" (N23b)
+
+- **The request** (`v4-four-speak --go`): one request, not refused, on `gemini-3.8-flash-tts`, voice `voice_6hu17124neiz`
+  (Quiet Essayist). It used N23b t2's style word for word and asked for "You've been here for four minutes.". The take is
+  `takes/N23b_four_t1.wav`; the ledger is `takes/requests.jsonl` (a `sent` line before the request, the result after). It is
+  kept apart from `audio/vo/takes/requests.jsonl` and outside the 183-request budget.
+- **The take:** Whisper hears "You've been here for four minutes." Line median 91.2 Hz, timbre 3.28 dB: inside Ep01's limits.
+- **Only the voiced part of "four" is used**: take 1.1303-1.4541 s. It goes over "five" in v4 251.357-251.681 s.
+- **The left join** is in the quiet between the /f/ and the vowel: v4 -45.0 dB, take -46.4 dB, a 10 ms crossfade.
+  v4's own /f/ (from "five") is kept. The new vowel lands within about 8 ms of where "five"'s did.
+- **The right join** is at "minutes"'s `on` (251.676 s), in the end of "five"'s /v/ closure (about -47 dB). The take's vowel
+  is crossfaded out over 10 ms there, so it is voiced on the take's side only.
+- **Level:** -7.38 dB on the take, so that its vowel RMS equals "five"'s (-21.6 dB). "five" sat 0.5 dB under "for" and
+  5.9 dB over "minutes", and "four" keeps that place. In the track "four" has p95 -19.6 dB, between "for" -16.0 and
+  "minutes" -21.0.
+- **Pitch:** no change. "four" is modal at 90.8 Hz, at Ep01's median (92.1). v3's pick said "for five minutes" in creak
+  (pyin finds no pitch from 40 Hz up); N23b's other takes said "five" modal, t1 at 83.8 Hz and t3 at 101.4 Hz. Bringing
+  91 Hz down to creak would take 4-5 semitones; resampling would move the formants by about 25 %.
+- **The patched line** reads 93.1 Hz, timbre 3.05 dB: inside the limits.
+- **Every other word keeps its v4 time exactly.** "four" keeps "five"'s `t0`/`t1`/`on`/`off`. Against the v4 that was
+  accepted, only the 15,540 samples from 251.3572 to 251.6810 s differ, and nothing after 251.681 s changed.
+- **Records:** `lines.json` and `edit_list.json` record it under `patches`. In `edit_list.json`, the word carries
+  `replaces: "five"` and its v3 times are "five"'s.
+
 ## Files
 
 | File | What it is |
 |---|---|
-| `vo.wav` | 48 kHz, 24-bit, mono, 405.848 s |
-| `words.json` | v3's format: `w`, `t0`, `t1`, `line`, `row`, `on`, `off`. The v3 line ids are kept. N26's "avoidance" keeps its lowercase text, and `lines.json` gives the line capitalised. The two spliced words carry a `spliced` note. N09a and N28a number their words afresh from "Researchers" |
-| `lines.json` | `order` (the v4 line order), and for each line: `order`, `text`, `text_v3`, `start`/`end`, `audible_start`/`audible_end`, `v3_start`/`v3_end`, `dropped`, `spliced`, the gap after it and its rule. Also `gap_table`, `accounting_s`, `splice` (the checks), `whisper`, `whisper_cut_lines` and `final_take_t0_s` |
-| `edit_list.json` | `pieces` (each v3 stretch with `src_t0`/`src_t1`, `v4_t0`/`v4_t1`, its offset as `map`, and its ramps; the splice; the zeros); `joins` (every join and how it was cut); `cuts_v3` (every unused v3 span and the words it held); `words` (every kept word's v3 and v4 `t0`/`t1`/`on`/`off`, and its index in its line before and after, `k_v3`/`k_v4`); `removed_words` |
+| `vo.wav` | 48 kHz, 24-bit, mono, 405.848 s (md5 00ebf8693e5d9d61fafd719773cfe2ac) |
+| `words.json` | v3's format: `w`, `t0`, `t1`, `line`, `row`, `on`, `off`. The v3 line ids are kept. N26's "avoidance" keeps its lowercase text, and `lines.json` gives the line capitalised. The three spliced words ("Researchers" twice, "four") carry a `spliced` note. N09a and N28a number their words afresh from "Researchers" |
+| `lines.json` | `order` (the v4 line order), and for each line: `order`, `text`, `text_v3`, `start`/`end`, `audible_start`/`audible_end`, `v3_start`/`v3_end`, `dropped`, `spliced`, the gap after it and its rule. Also `five_minutes`, `patches`, `gap_table`, `accounting_s`, `splice` (the checks), `whisper`, `whisper_cut_lines` and `final_take_t0_s` |
+| `takes/` | `N23b_four_t1.wav`, the new take, and its ledger `requests.jsonl` |
+| `edit_list.json` | `patches` ("four"), `pieces` (each v3 stretch with `src_t0`/`src_t1`, `v4_t0`/`v4_t1`, its offset as `map`, and its ramps; the splice; the zeros); `joins` (every join and how it was cut); `cuts_v3` (every unused v3 span and the words it held); `words` (every kept word's v3 and v4 `t0`/`t1`/`on`/`off`, and its index in its line before and after, `k_v3`/`k_v4`); `removed_words` |
 
 To re-hang a beat: a v3 time inside a piece maps to `v4_t0 + (t - src_t0)`. A time inside a cut has no v4 time.
-"You've been here for five minutes" now starts at 4:09.7, so its words no longer hold.
+"You've been here for four minutes" starts at 4:09.689.

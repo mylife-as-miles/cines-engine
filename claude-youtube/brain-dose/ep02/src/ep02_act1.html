@@ -90,8 +90,8 @@ const sing = (t, lit) => C.noraSing(fl12(t) - lit, SONG).sing;
 const T = { start: A.t0, end: A.t1 };
 // v4 order: [the head: her sung attempt] N02b, N03, N01a from "When", [the sung hold at twelve], N01b, N04 ...
 // row 2 first: the bedroom at 2 a.m., mid-note; the same laugh; the grin; the empty room
-T.lit2 = LINEt0('N02b') - SONG.six;                           // V4: her attempt's "me" ends as N02b starts (frame 0 is mid-phrase)
-T.me2 = T.lit2 + SONG.at[5];                                  // the same laugh: the note stops
+T.me2 = EP.ev(LINEt0('N02b') - 1.7);                         // the same laugh on "me", in the head's silence (1.7 s before N02b) ...
+T.lit2 = T.me2 - SONG.at[5];                                  // ... so "Lit" is before frame 0: she is mid-phrase as the act opens
 T.grin = cutOn(w0('N02b', 'laugh'));                          // SMASH CUT on "that laugh": the gap-tooth grin ...
 T.grinEnd = T.grin + 14 / 24;                                 // ... 14 frames, then back to the empty room
 T.take = EP.ev(w1('N02b', 'empty'));                          // she takes the phone off its stand (the recording stops)
@@ -120,8 +120,8 @@ T.tap = EP.ev(H4.t0 + 0.08);                                  // the hold: two t
 T.TAPGAP = 0.32;                                              // SHOTS.md: two taps 0.32 s apart until Sound publishes the spacing
 T.tapHits = [T.tap + 0.25, T.tap + 0.25 + Math.max(4, Math.round(T.TAPGAP * 24)) / 24];
 T.cry = q12(T.tapHits[1] + 0.25);                             // the baby, very awake, cries
-T.cutPause = EP.ev(H4.t1 - 0.85);                             // back on Nora's phone ...
-if (T.cutPause < T.cry + 0.5) T.cutPause = cutOn(LINEt0('N05'));   // ... (no 4C when the hold has no room for it)
+T.cutPause = EP.ev(Math.max(H4.t1 - 0.85, T.cry + 0.5));     // back on Nora's phone, the cry heard first ...
+if (cutOn(LINEt0('N05')) - T.cutPause < 10 / 24) T.cutPause = cutOn(LINEt0('N05'));   // ... (no 4C when the hold has no room for it)
 T.pause = T.cutPause + 4 / 24;                                // ... as she pauses it: the bubble stops part-way
 // row 5: the text; the playback
 T.cut5 = cutOn(LINEt0('N05'));
@@ -272,7 +272,8 @@ function shot3B(t, g) {
 
 // ------------------------------------------------------------------ the message (rows 4, 5)
 const MSG = (t, playing, u, text) => ({ screen: 'message', text: !!text, voice: true, playing, u, t: fl12(t) });
-const voiceU = t => clamp((fl12(t) - T.press4) / 5.8, 0, 1);    // the voice message's progress (about 5.8 s long)
+const VOICE_LEN = T.cry + 2.5 - T.press4;                      // the voice message: from the press to the cry and 2.5 s on
+const voiceU = t => clamp((fl12(t) - T.press4) / VOICE_LEN, 0, 1);   // its progress (the pause stops it part-way)
 const U_PAUSE = voiceU(T.pause);
 const thumbRest = s => { const r = C.noraHand(dryG, { layer: 'front', x: 960, y: 545, scale: s }); return { x: r.thumb[0] - 960, y: r.thumb[1] - 545 }; };
 function msgThumb(t, x, y, s) {   // her thumb: resting, then to the play mark on "nine", pressed on "this."
@@ -321,9 +322,10 @@ const n28Row5 = EP.perform([
   EP.PLAY(T.playPress - 2 / 24 + EP.poseLen('e2_n28_chair_tap') / FPS, 'e2_n28_chair_phone'),
 ]);
 const headAt = t => { const tq = fl12(t); if (tq < T.playPress) return 0; if (tq < T.carry) return 0.5 * (tq - T.playPress) / (T.carry - T.playPress); return Math.min(1, 0.5 + 0.5 * (tq - T.carry) / (T.carryEnd - T.carry)); };
-const CAM5 = { a: camOf('bedroom', 'behind'), b: fr0(860, 560, 2.3) };   // a push in on her as she listens
+const CAM5 = { a: camOf('bedroom', 'behind'), b: fr0(860, 560, 2.3) };   // a push in on her as she listens:
+CAM5.m = { x: lerp(CAM5.a.x, CAM5.b.x, 0.3), y: lerp(CAM5.a.y, CAM5.b.y, 0.3), scale: lerp(CAM5.a.scale, CAM5.b.scale, 0.3) };   // a creep from the cut, then the push
 function shot5B(t, g) {
-  const tq = fl12(t), cam = camLerp(t, T.carry - 0.5, T.carryMe + 0.6, CAM5.a, CAM5.b, smooth);
+  const tq = fl12(t), cam = tq < T.carry - 0.5 ? camLerp(t, T.cut5B, T.carry - 0.5, CAM5.a, CAM5.m, u => u) : camLerp(t, T.carry - 0.5, T.carryMe + 0.6, CAM5.m, CAM5.b, smooth);
   const bus = tq >= T.bus0 ? (D12(t) - D12(T.bus0)) / T.busN : null;
   const R = bedroom(g, cam, t, { phone: false, bus: bus != null && bus < 1 ? bus : null });
   const o = n28Row5(tq), playing = tq >= T.playPress && tq < T.carryEnd;
@@ -409,7 +411,7 @@ function buildCues() {
   const syl = lit => SONG.at.slice(0, 6).map((a, i) => ({ s: SONG.syll[i], note: SONG.note[i], t: EP.r3(lit + a) }));
   // row 2 (the open, v4)
   S.cue('room.open', T.start, 'foley', 'frame 0: the bedroom at 2 a.m., room tone, the desk fan (ticks below); the phone is recording', { x: 1100, anchor: 'the head of the act' });
-  S.cue('song.n28', Math.max(T.start, T.lit2), 'song', 'Nora at 28 sings her first attempt into the phone (audio/sung/picks/nora28_attempt1_six), already mid-phrase at frame 0: start the pick pickIn s in', { x: 1000, pick: 'nora28_attempt1_six', pickIn: EP.r3(Math.max(0, T.start - T.lit2)), syllables: syl(T.lit2).filter(q => q.t >= T.start), anchor: 'V4: "me" ends as N02b starts' });
+  S.cue('song.n28', Math.max(T.start, T.lit2), 'song', 'Nora at 28 sings her first attempt into the phone (audio/sung/picks/nora28_attempt1_six), already mid-phrase at frame 0: start the pick pickIn s in', { x: 1000, pick: 'nora28_attempt1_six', pickIn: EP.r3(Math.max(0, T.start - T.lit2)), syllables: syl(T.lit2).filter(q => q.t >= T.start), anchor: '"me" 1.7 s before N02b, in the head silence' });
   S.cue('cam.open', T.start, 'camera', 'a slow push in on the still wide', { x: 985, until: EP.r3(T.grin), anchor: 'frame 0 -> "laugh"' });
   S.cue('laugh.2', T.me2, 'sync', 'the SAME laugh on "me" (same recording, the classroom echo, a touch further away): her note stops; it is in her head, not the room', { x: 700, anchor: '"me" of her attempt' });
   S.cue('grin.cut', T.grin, 'sync', 'SMASH CUT on "laugh": the gap-tooth grin for 14 frames, then back to the empty room (a hit of the laugh\'s echo here is Sound\'s call)', { x: 960, until: EP.r3(T.grinEnd), anchor: '"that laugh"' });
@@ -430,7 +432,7 @@ function buildCues() {
   // row 5
   S.cue('rec.play', T.playPress, 'foley', 'she presses play on the recorder: a soft tap', { x: 760, anchor: '"plays back"' });
   S.cue('playback.carry', T.carry, 'song', 'the playback: "car-ry me" from the phone speaker (audio/sung/picks/nora28_attempt1_carry_me, 1.78 s); fan and bus in it; NO laugh', { x: 760, pick: 'nora28_attempt1_carry_me', until: EP.r3(T.carryEnd), anchor: 'hold after N05 + .3 s' });
-  S.cue('cam.push5', T.carry - 0.5, 'camera', 'a push in on her as she listens to the playback', { x: 860, until: EP.r3(T.carryMe + 0.6), anchor: 'the playback' });
+  S.cue('cam.push5', T.cut5B, 'camera', 'a creep in from the cut, then a push in on her as she listens to the playback', { x: 860, until: EP.r3(T.carryMe + 0.6), anchor: 'the playback' });
   S.cue('bus.pass', T.bus0, 'foley', 'a bus passes outside: its light crosses the blind left to right', { x: 450, until: EP.r3(T.bus0 + T.busN / 12), anchor: 'the playback' });
   S.cue('nolaugh', T.carryMe, 'sync', 'where the laugh was: nothing. Her eyes go to the room behind her', { x: 760, anchor: '"me" in the playback' });
   S.cue('breath', T.breath, 'foley', 'she breathes out, then in (small, close)', { x: 760, anchor: 'end of the playback' });

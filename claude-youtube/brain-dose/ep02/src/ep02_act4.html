@@ -67,9 +67,13 @@ const dryC = document.createElement('canvas'); dryC.width = 8; dryC.height = 8; 
 const T = { start: A.t0, end: A.t1 };
 // row 22 N22: "That's the catch with avoidance learning. Nora's thumb has an impeccable track record. In sixteen years,
 // nobody has ever laughed at a recording she's deleted."
-T.fold0 = A.f0 / 24;                             // the square resumes its fold where Act 3 left it
-T.foldN = 8;                                      // drawings to land on DELETE
-T.cutB = (A.f0 + 20) / 24;                          // 4B: two drawings held on the landed square, then the match cut ("catch")
+// Study B's board continues from Act 3 (its studyBCues(), copied below, and the same K.studyB call): the fold began
+// 3 drawings before Act 3's last drawing and runs the kit's 10 drawings, so it lands 5 drawings into this act
+T.c19 = EP.cutAfter('N18');                       // Act 3's T.c19: the board's t = 0
+T.last3 = (A.f0 - 2) / 24;                        // Act 3's T.lastDrawing
+T.fold0 = A.f0 / 24;
+T.foldLand = T.last3 - 3 / 12 + 9 / 12;           // the kit's fold reaches 1 on its 10th drawing
+T.cutB = Math.max(q12(w0('N22', 'catch')), T.foldLand + 2 / 12);   // 4B: the match cut on "catch", the landed square held
 T.thumbIn = q12(w0('N22', "Nora's"));             // her thumb comes over DELETE
 T.press = q12(w0('N22', 'thumb'));                // ... and taps it
 T.release = q12(w0('N22', 'has'));
@@ -146,6 +150,21 @@ T.tap1 = q12(T.tap2 - 0.32);                      // the first, the film's two-t
 T.play = Math.min(q12(hold('N31').t0), q12(T.tap1 - 6 / 12));   // she replays it (in the hold; before the taps however short it is)
 T.msgLen = 5.8;                                   // the voice message's length in this playback (s): bars 1 and 2 are the taps
 
+// Act 3's studyBCues(), copied from src/ep02_act3.html as Act 3 asked (REQUESTS.md); T.c19 and T.last3 are its
+// T.c19 and T.lastDrawing. Act 3 tells us if it changes.
+function studyBCues() {
+  const b = T.c19, w = (l, x, n) => W(l, x, n).t0 - b;
+  const follow = W('N19', 'shock').t1 + 0.1 - b;
+  return {
+    squares: w('N19', 'First'), learn: w('N19', 'predicted'), follow, rows: follow + 1.0,
+    stop: w('N20', 'stopped'), button: null, rowButton: say('N20', 'One group').t0 - b,
+    trials: [w('N20', 'press') - 4 / 12, w('N20', 'other'), W('N20', 'couldnt').t1 + 0.45 - b], noButton: w('N20', 'other') - 2 / 12,
+    remove: w('N21', 'nobody'), test: W('N21', 'button').t1 - b, bubbleA: w('N21', 'people'), bubbleB: w('N21', 'others'),
+    fold: T.last3 - 3 / 12 - b,
+  };
+}
+const CUE_B = studyBCues();
+
 // ------------------------------------------------------------------ shots (cuts), in order; the first starts at the act's t0
 const SHOTS = [
   { id: '4A', t0: A.t0, what: 'row 22: Study B square folds onto DELETE (cream)' },
@@ -218,8 +237,8 @@ const nora = (g, o) => C.figure(g, 'nora28', o);
 
 // ------------------------------------------------------------------ 4A the fold completes (Study B on cream)
 function shot4A(t, g) {
-  const u = lerp(0.2, 1, ramp(t, T.fold0, T.foldN));
-  K.studyB(g, null, { target: delRect(), fold: u });
+  K.studyB(g, null, { t: fl12(t) - T.c19, cues: CUE_B, target: delRect(), source: false });   // Act 3's call (its DEL4 = delRect())
+  K.sourceCard(g, 'B', 96, 54, {});                                                      // card B, whole (Act 3 draws it in the page)
 }
 // ------------------------------------------------------------------ 4B the recorder, close: her thumb has a track record
 function shot4B(t, g) {
@@ -520,7 +539,7 @@ function buildCues() {
   const S = EP.cueSheet({ act: ACT_N });
   for (const s of SHOTS) S.cut(s.id, s.t0, s.what);
   const a = (id, line, word, n) => 'N' + line.slice(1) + ' "' + word + '"';
-  S.cue('fold.land', T.fold0 + (T.foldN - 1) / 12, 'sync', 'the square lands on DELETE', { x: 960, anchor: 'act start + 8 drawings' });
+  S.cue('fold.land', T.foldLand, 'sync', 'the square lands on DELETE', { x: 960, anchor: 'act start + 5 drawings (the fold began in Act 3)' });
   S.cue('tap.delete', T.press, 'foley', 'her thumb taps DELETE (one tap)', { x: 960, anchor: a(0, 'N22', 'thumb') });
   S.cue('machine.hum', T.cutC, 'foley', 'the machine: a low hum under the brass shot', { x: 960, anchor: a(0, 'N22', 'impeccable') });
   S.cue('stamp.down', T.stampHit, 'foley', 'the seal die stamps the ticket: a brass click', { x: 960, anchor: a(0, 'N22', 'record') });
@@ -570,7 +589,7 @@ function buildCues() {
 }
 // one board frame per shot, at the drawing that tells its story
 const BOARD = () => [
-  ['4A', T.fold0 + 4 / 12, 'fold onto DELETE'], ['4B', T.press, 'the thumb on DELETE'], ['4C', T.stampHit, 'the seal stamp'],
+  ['4A', T.fold0 + 2 / 12, 'fold onto DELETE'], ['4B', T.press, 'the thumb on DELETE'], ['4C', T.stampHit, 'the seal stamp'],
   ['4D', T.price + 1, 'the price printed'], ['4E', T.pocket + 10 / 24, 'pocketed unread'], ['4F', T.me + 2 / 12, 'stamped on "me"'],
   ['4G', T.flip + 1, 'the choir photograph'], ['4H', T.tickH + 0.5, 'invitation: aside, a ticket'], ['4I', T.tickI + 0.5, 'poster: aside, a ticket'],
   ['4J', T.camUpJ + 0.2, 'year 1: aside, camera'], ['4K', T.cutK + 0.4, 'year 2'], ['4L', T.cutL + 0.5, 'year 3'],
