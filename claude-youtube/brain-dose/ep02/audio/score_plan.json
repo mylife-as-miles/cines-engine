@@ -73,8 +73,8 @@
    "N7": 2
   },
   "level": {
-   "under_voice_lu": 15.0,
-   "gap_swell_db": 3.0,
+   "under_voice_lu": 8.0,
+   "gap_swell_db": 4.0,
    "ride": 0.3,
    "dyn": {
     "ratio": 2.0,
@@ -83,7 +83,7 @@
     "rel": 0.15,
     "plr": 10.0
    },
-   "why": "Ep01's music bus (audio/mix_plan_ep01.json music): 15 LU under the voice while it speaks, 3 dB up in the pauses, the 3 s ride, 2:1 bus compression"
+   "why": "Raised 7 dB after preview 4 (author: 'I can barely hear the score'): 8 LU under the voice while it speaks (was Ep01's 15), 4 dB up in the pauses; the 3 s ride and 2:1 bus compression as Ep01"
   },
   "pieces": [
    {
