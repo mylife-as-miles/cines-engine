@@ -21,7 +21,7 @@
   "t0": 231.583,
   "t1": 336.917,
   "frames": 2528,
-  "vo": "audio/vo/words.json + lines.json (audio/vo/v4/vo.wav, 405.848 s, md5 4601b6b6db601cf98dfa0353c122e066)",
+  "vo": "audio/vo/words.json + lines.json (audio/vo/v4/vo.wav, 405.848 s, md5 0bb2b2d2d3a7f1eacd3a2c4bfb129704)",
   "provisional": false,
   "clock": "episode clock: t = 0 is the first frame of the episode = 0.000 s of vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
   "note": "frames are episode frames (round(t*24)); this act renders [f0, f1). kind foley = a sound to sync; sync = an action on a word; cut = picture edit; song = a sung or toned note; camera = a camera move.",

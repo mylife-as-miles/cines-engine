@@ -442,11 +442,13 @@ let DC = null;
 function D_CUES() {
   if (DC) return DC;
   const r = x => Math.round((x - T.D0) * 1000) / 1000;
-  const close = q12(w0('N28c', 'Did')), q = q12(w0('N28c', 'anxious'));
+  // v4: the question types in as the chart finishes closing (4 drawings), not on "anxious" (1.25 s of bare cream)
+  const close = q12(w0('N28c', 'Did')), q = close + 4 / 12;
   // each bar rises as its condition is spoken (its label pops with it); Brooks's card on "asked" (the year and her
   // name have left the voice); the finding on N29's first word (its first sentence, which said it, is cut)
   const ex = r(q12(w0('N28b', 'excited'))), an = r(q12(w0('N28b', 'anxious'))), no = r(q12(w0('N28b', 'nothing')));
-  DC = { open: 0, source: r(q12(w0('N28a', 'asked'))), axis: 1.0, title: 1.5,
+  // v4: the axis and title draw straight after the open (0.25 / 0.42 s): at 1.0 / 1.5 s the display sat blank cream
+  DC = { open: 0, source: r(q12(w0('N28a', 'asked'))), axis: 0.25, title: 0.42,
     labels: { excited: ex, anxious: an, none: no }, excited: ex, anxious: an, none: no,
     highest: r(q12(w0('N28b', 'highest'))), note: r(q12(w0('N28b', 'score'))),
     close: r(close), question: r(q), scale: r(q + 0.5), finding: r(q12(EP.LINE('N29').t0)) };

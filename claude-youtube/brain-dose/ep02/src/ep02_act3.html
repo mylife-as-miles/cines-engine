@@ -126,7 +126,8 @@ T.pulseTest = q12(W('N21', 'expected').t0);
 // the boards' cues, rebased on the narration (seconds after each board's first frame)
 function squareCues() {
   const b = T.c17;
-  return { light: W('N17', 'this').t0 - b, means: W('N17', 'electric').t0 - 2 / 12 - b, button: W('N17', 'button').t0 - b,
+  // v4: the square lights on "learned", not "this" (an empty outline held 1.5 s after the cut)
+  return { light: W('N17', 'learned').t0 - b, means: W('N17', 'electric').t0 - 2 / 12 - b, button: W('N17', 'button').t0 - b,
     ask: W('N17', 'Do').t0 - b, press: W('N18', 'do').t0 - b, noShock: W('N18', 'No').t0 + 0.1 - b };
 }
 function screensCues() {

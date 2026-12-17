@@ -276,7 +276,7 @@ def cue_rule(c, X):
         return [H('baby_cry', cls='story', trim=-3.0 if tel else -2.0, dur=2.5, phone=tel, align='onset')], 'the baby (made)' + (', through the phone speaker' if tel else '')
     if 'laugh' in w:            # the one laugh: a single boy (CC0), a small room; the voice dips around it where they meet
         if 'returns' in w:
-            return [H('kid_laugh', cls='story', trim=0.0, verb=['class', -6], align='onset', word=False)], \
+            return [H('kid_laugh', cls='story', trim=2.5, verb=['class', -6], align='onset', word=False)], \
                 'the one laugh (CC0 boy) returns on "me" in the final take, a small room, clearly over the room but under her singing'
         if 'same laugh' in w:
             return [H('kid_laugh', cls='story', trim=2.0, verb=['class', -5], align='onset', lp=6500, duck_voice=4.0, word=False)], \
@@ -391,7 +391,10 @@ def song_rule(c, X, take):
         name = m.group(1); syl = {'nora28_attempt1_carry_me': [3, 4, 5]}.get(name, [0, 1, 2, 3, 4, 5])
         tel = 'phone speaker' in w; kid = 'twelve' in w
         rel = -9.0 if tel else -3.0
-        return {'pick': name, 'syl': syl, 'targets': [t + (SONG_AT[k] - SONG_AT[syl[0]]) * BEAT for k in syl], 'phone': tel,
+        tg = [t + (SONG_AT[k] - SONG_AT[syl[0]]) * BEAT for k in syl]
+        if c.get('syllables'):                          # the sheet's own syllable times win (v4's head starts mid-phrase: 'Lit' is before frame 0)
+            syl = [SONG_SYLL.index(x['s'].lower()) for x in c['syllables']]; tg = [float(x['t']) for x in c['syllables']]
+        return {'pick': name, 'syl': syl, 'targets': tg, 'phone': tel,
                 'verb': ['class', -10] if kid else None, 'rel_lu': rel, 'pan': xpan(c.get('x')) * 0.5}, \
             f'{name}, fitted to the score from {t:.3f}' + (' through the phone speaker' if tel else '') + (' in a classroom' if kid else '')
     mm = re.search(r'\b(\w+) \(([A-G]\d)\)|\((\w+), ([A-G]\d)\)', w)
@@ -614,7 +617,9 @@ def main():
     X = Ctx(cues, cuts); hits, songs, beds, rows, skipped, ignored = [], [], [], [], [], {}
     for c in cues:
         k = c['kind']
-        laugh_sync = k == 'sync' and re.search(r'\blaugh', c['what'].lower()) and not re.search(r'nothing|silence|no laugh|should be', c['what'].lower())
+        laugh_sync = k == 'sync' and re.search(r'\blaugh', c['what'].lower()) and not re.search(r"nothing|silence|no laugh|should be|sound's call", c['what'].lower())
+        # "Sound's call" picture beats (v4: a1.grin.cut 7.17 on the word "laugh", a1.boy.ha 25.17 on "laughed") get no second laugh:
+        # each would double the one just heard (2.08, 23.75) or sit on the narration's own word
         if k in ('cut', 'camera', 'sync') and not laugh_sync: ignored.setdefault(k, []).append(c['id']); continue
         r, why = (cue_rule(c, X) if k in ('foley', 'sync') else song_rule(c, X, take))
         row = {'id': c['id'], 't': c['t'], 'kind': k, 'what': c['what'], 'why': why}
@@ -637,7 +642,7 @@ def main():
         if grp and t - grp[-1][1] <= 4.0: grp[-1][1] = t
         else: grp.append([t, t])
     for g0, g1 in grp:
-        beds.append({'sound': 'fan', 'from': max(0.0, g0 - 0.5), 'to': min(N / SR, g1 + 0.6), 'rel_lu': -37.0, 'fade_in_s': 0.4, 'fade_out_s': 0.5,
+        beds.append({'sound': 'fan', 'from': max(0.0, g0 - 0.5), 'to': min(N / SR, g1 + 0.6), 'rel_lu': -37.0, 'fade_in_s': 0.01 if g0 < 0.5 else 0.4, 'fade_out_s': 0.5,
                      'duck': True, 'pan': 0.12, 'lp': 3500, 'why': 'the desk fan (made) while its ticks are heard'})
     for c in T(r'motor', ('foley',)):
         if re.search(r'starts|runs', c['what'].lower()):
@@ -704,15 +709,18 @@ def main():
             y = y * undb(Lv + S['rel_lu'] - lufs(np.stack([y, y], 1)))
             st = pan(y, S['pan'])
             if S['verb']: st = wet(st, S['verb'])
-            i0 = int(round(off * SR)); st = st[max(0, -i0):N - max(0, i0)]; i0 = max(0, i0)
+            i0 = int(round(off * SR)); st = st[max(0, -i0):N - max(0, i0)]
+            if i0 < 0: st = st.copy(); f = int(0.01 * SR); st[:f] *= (np.sin(np.linspace(0, np.pi / 2, f)) ** 2)[:, None]   # cut in mid-phrase at frame 0
+            i0 = max(0, i0)
             sing[i0:i0 + len(st)] += st
             r['sounds'] = [{'sound': f"audio/sung/picks/{S['pick']}.wav", 'start': round(off, 4), 'end': round(off + len(y) / SR, 3), 'rel_lu': S['rel_lu'],
                             'phone_speaker': S['phone'], 'verb': S['verb'], 'pan': round(S['pan'], 3)}]
             r['fit'] = fit; del r['song']
             songlog.append(f"{off:8.3f}  {S['pick']}  fit " + ' '.join(f"{f_['syl']}:{f_['err_ms']}" for f_ in fit))
         else:
-            hits.append({'sound': 'tone_' + S['tone'], 'at': S['at'], 'cls': 'small', 'trim': -1.0, 'align': 'start', 'dur': S['dur'], 'pan': S['pan'],
-                         'cue': r['id'], 'tone': True}); r['sounds'] = []; del r['song']
+            hits.append({'sound': 'tone_' + S['tone'], 'at': S['at'], 'cls': 'small', 'trim': -4.0, 'align': 'start', 'dur': S['dur'], 'pan': S['pan'],
+                         'cue': r['id'], 'tone': True, 'word': False}); r['sounds'] = []; del r['song']
+            # one level for all six (-16 LU from the voice), on a word or not: v4 runs them under "Wherever you are." and "four minutes" 
     # ---- the score, silent around every placed pick and plain tone
     auto = []
     for r in songs:
@@ -814,7 +822,7 @@ def main():
         under = (vc - mc)[sp]
         scorelog['voice_over_score_lu_while_speaking'] = {'median': round(float(np.median(under)), 1), 'p10': round(float(np.percentile(under, 10)), 1)}
         scorelog['score_lufs_by_act'] = {a_['act']: round(lufs(S['score'][int(a_['t0'] * SR):int(a_['t1'] * SR)]), 2) for a_ in acts['acts']}
-        scorelog['silent_under_song_peak_dbfs'] = {f"{o['silent_from']}-{o['silent_to']}": round(db(float(np.abs(S['score'][int(o['silent_from'] * SR):int(o['silent_to'] * SR)]).max()) + 1e-12), 1)
+        scorelog['silent_under_song_peak_dbfs'] = {f"{o['silent_from']}-{o['silent_to']}": round(db(float(np.abs(S['score'][max(0, int(o['silent_from'] * SR)):max(1, int(o['silent_to'] * SR))]).max()) + 1e-12), 1)
                                                    for o in scorelog['outs']}   # sample peak of the score stem inside each out: -240 is silence
         del vc, mc, sp, under
     by_act = {a_['act']: round(lufs(out[int(a_['t0'] * SR):int(a_['t1'] * SR)]), 2) for a_ in acts['acts']}
