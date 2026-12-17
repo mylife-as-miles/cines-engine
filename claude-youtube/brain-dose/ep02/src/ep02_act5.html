@@ -15,8 +15,8 @@
             twice (C.twoTaps, .32 s); Nora at ten rolls over, smiling into her pillow.
     5B  32  "That was the play button.": the top bunk, close (cams.top). In the hold: two more knocks (the heel at the
             bottom of the frame); on the second, one eye opens.
-    5C  32  "Occasionally, it was also the repeat button.": Ellie's kitchen tonight (cams.ellie, a slow push). After the
-            line: her thumb taps the same rhythm on the phone; the baby starts to cry.
+    5C  32  "Occasionally, it was also the repeat button.": Ellie's kitchen tonight (cams.ellie, a slow push). On
+            "repeat": her thumb taps the same rhythm on the phone; the baby starts to cry.
     5D  33  "Nora lets the message play": her bedroom, medium (cams.nora): she listens; the phone on its stand plays.
     5E  33  "Ellie's been trying...": the message screen, close on the stand: the bubble plays past the cry to its end;
             on "carry me" the transcript, a word at a time: How does it end again?
@@ -24,8 +24,8 @@
     5G  34  MATCH CUT (cutAfter N33): six-year-old Ellie's hand on the slat, same place and size (plum). "by the time
             Nora got to the next line": it glides from "All those years"; "asleep.": it has slipped off.
     5H  34  MATCH CUT (N34's hold): the same hand, grown, steadies the baby's head (night); one breath. No motor.
-    5I  35  The original bedroom angle (the master, mid N34's hold): one breath. "Tonight": she rises, takes the phone
-            from the stand, carries it to the bed and sets it on the pillow.
+    5I  35  The original bedroom angle (the master, mid N34's hold), then a slow push in: one breath. On "ready" she
+            rises, takes the phone from the stand, carries it to the bed; on "a smaller question" it goes on the pillow.
     5J  35  "one line for my sister?": the phone on the pillow, close: ELLIE • little sister; her thumb presses record on
             "sister": the red dots.
     5K  35  N35's hold: the take's medium (cams.bed): she sits by the pillow; the machine's arm rises with its ticket.
@@ -37,8 +37,8 @@
             "home" held to its end. One unbroken shot: the performance is not cut.
     5P  take  home's end: the phone, close: send - 0.0 s her thumb stops the recording, crosses the screen, presses SEND.
     5Q  take  The medium again: her hand comes home; she stays, looking at it. The arm waits.
-    5R  take  ticket (+9.0 s): hold on the offered ticket, close: RELIEF over the phone (ELLIE • little sister). The arm
-            waits (its small nod). Nobody takes it. The fan ticks.
+    5R  take  ticket (+9.0 s, never less than 5 s before the wordmark): hold on the offered ticket, close, a still frame
+            (YouTube's end-screen links sit over it): RELIEF over the phone. The arm waits (its small nod). The fan ticks.
     5S  take  wordmark (+14.0 s) to end (+16.0 s): BRAIN DOSE on paper. No animation. No applause.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
@@ -80,7 +80,7 @@ T.knock1 = ev(hold('N32a').t0);                          // two knocks in N32a's
 T.cutTop = q12(w0('N32b', 'That'));                      // 5B the top bunk
 T.knock2 = ev(hold('N32b').t0);                          // two more knocks in N32b's hold; one eye opens
 T.cutKitchen = q12(w0('N32c', 'Occasionally'));          // 5C Ellie's kitchen tonight
-T.ktap = ev(hold('N32c').t0);                            // her thumb's two taps, after "repeat button."
+T.ktap = ev(w0('N32c', 'repeat'));                       // her thumb's two taps ARE the "repeat button" (inside the line)
 T.cry = T.ktap + 10 / 12;                                 // the baby, very awake, cries after the taps
 // row 33
 T.cutBed = q12(w0('N33', 'Nora'));                       // 5D the bedroom, medium
@@ -96,12 +96,13 @@ T.cutHead = q12(hold('N34').t0);                         // 5H MATCH CUT: the sa
 T.cutMaster = EP.cutAfter('N34');                        // 5I the original bedroom angle
 T.breath = T.cutMaster + 2 / 12;                          // one breath in both rooms
 // row 35
-T.rise = c12(w0('N35', 'Tonight'));                      // up from the chair (24 f)
+T.cutPillow = q12(w0('N35', 'one'));                     // 5J the phone on the pillow, close
+const MOVE = (24 + 20 + 56 + 8) / 24;                       // rise, fetch, carry, place until the phone lies on the pillow
+T.rise = Math.min(c12(w0('N35', 'ready')), ev(T.cutPillow - MOVE - 0.5));   // up from the chair on "ready" (24 f)
 T.fetch = T.rise + 1;                                     // the phone off the stand (20 f)
 T.carry = T.fetch + 20 / 24;                              // 14 drawings of 4 f to the bed
 T.place = T.carry + 56 / 24;                              // onto the pillow (20 f)
 T.sit = T.place + 20 / 24;                                // down onto the bed (18 f)
-T.cutPillow = q12(w0('N35', 'one'));                     // 5J the phone on the pillow, close
 T.rec = q12(w0('N35', 'sister'));                        // her thumb presses record: the red dots
 T.cutMedium = EP.cutAfter('N35');                        // 5K the take's medium
 T.armRise = T.cutMedium + 2 / 12;                         // the arm rises with its ticket (8 drawings)
@@ -122,7 +123,7 @@ T.sendPress = T.cross + 5 / 12;                           // presses SEND
 T.sent = T.sendPress + 2 / 12;
 T.thumbOff = T.sent + 1 / 12;
 T.cutStay = T.thumbOff + 4 / 12;                          // 5Q the medium: her hand comes home
-T.cutTicket = TK.ticket;                                  // 5R hold on the offered ticket
+T.cutTicket = Math.min(TK.ticket, ev(TK.wordmark - 5));   // 5R hold on the offered ticket: >= 5 s held before the wordmark
 T.cutMark = TK.wordmark;                                  // 5S BRAIN DOSE
 T.endT = TK.end;
 
@@ -163,7 +164,7 @@ const CAM_5K = [{ t: T.cutMedium, ...BED.bed }];
 const CAM_5L = [{ t: T.cutHand, px: 1445, py: 538, z: 2.9 }, { t: T.cutWide, px: 1440, py: 542, z: 3.1, ease: 'linear' }];
 const TAKE0 = BED.bed, TAKE1 = { px: 1500, py: 540, z: 2.3 };
 const CAM_5O = [{ t: T.cutTake, ...TAKE0 }, { t: T.cutSend, ...TAKE1, ease: 'smooth' }];
-const CAM_5R = [{ t: T.cutTicket, px: 1396, py: 548, z: 7.2 }, { t: T.cutMark, px: 1392, py: 545, z: 7.8, ease: 'linear' }];
+const CAM_5R = [{ t: T.cutTicket, px: 1394, py: 546, z: 7.4 }];   // held still: a clean frame for the end-screen links
 const FACE = { mouthX: 1180, mouthY: 640 };   // where her mouth sits in the face close (page px); the room behind is the master at that zoom
 
 // ------------------------------------------------------------------ the sisters' bunk room (5A, 5B)
@@ -263,7 +264,8 @@ function bedroom(g, t, cam, o) {
   return { R, m, n };
 }
 function shot5D(t, g) { bedroom(g, t, EP.camAt(t, CAM_5D)); }
-function shot5I(t, g) { bedroom(g, t, EP.camAt(t, hold1(BED.wide))); }
+const CAM_5I = [{ t: T.cutMaster, ...BED.wide }, { t: T.cutPillow, px: 1100, py: 600, z: 1.15, ease: 'linear' }];
+function shot5I(t, g) { bedroom(g, t, EP.camAt(t, CAM_5I)); }
 function shot5K(t, g) { bedroom(g, t, EP.camAt(t, CAM_5K)); }
 function shot5L(t, g) { bedroom(g, t, EP.camAt(t, CAM_5L)); }
 function shot5M(t, g) { bedroom(g, t, EP.camAt(t, hold1(BED.wide))); }
@@ -323,13 +325,14 @@ function shot5H(t, g) {
   field(g, TOK.night);
   if (!HEADAT) HEADAT = headPlace(g);
   const k = dk(t, T.cutHead), lift = k >= 3 && k < 7 ? -4 : 0;   // one breath under her hand
-  C.headHand(g, { x: HEADAT.x, y: HEADAT.y + lift, s: HEADAT.s, p: 1 });
+  const f = 1 + 0.05 * smooth(clamp((k - 2) / 10, 0, 1)), K0 = HEADAT.kn;   // a slow push about the knuckles (the match holds 2 drawings)
+  C.headHand(g, { x: K0.x + (HEADAT.x - K0.x) * f, y: K0.y + (HEADAT.y - K0.y) * f + lift, s: HEADAT.s * f, p: 1 });
 }
 function headPlace(g) {
   const s = slatS(T.cutHead - 1 / 24), sl = C.slatHand(DRY(), { x: HAND.x, y: HAND.y, s, slip: slipAt(T.cutHead - 1 / 24) });
   const h0 = C.headHand(DRY(), { x: 960, y: 540, s, p: 1 });
   const P = p => Array.isArray(p) ? { x: p[0], y: p[1] } : p;
-  return { x: 960 + P(sl.knuckles).x - P(h0.knuckles).x, y: 540 + P(sl.knuckles).y - P(h0.knuckles).y, s };
+  return { x: 960 + P(sl.knuckles).x - P(h0.knuckles).x, y: 540 + P(sl.knuckles).y - P(h0.knuckles).y, s, kn: P(sl.knuckles) };
 }
 let dryG = null;
 const DRY = () => dryG || (dryG = (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(4, 4) : Object.assign(document.createElement('canvas'), { width: 4, height: 4 })).getContext('2d'));
@@ -376,7 +379,7 @@ function buildCues() {
   S.cue('cam.pullBack', T.pullBack, 'camera', 'pull back from the heel to the bunk-room wide (on 2s)', { anchor: 'N32a "When"' });
   k2.forEach((t, i) => S.cue('bunk.knock2.' + (i + 1), t, 'foley', 'two more knocks (heard from the top bunk)', { x: 1300, anchor: 'hold after N32b' }));
   S.cue('nora10.eye', T.knock2 + 0.25 + GAP + 2 / 12, 'sync', 'Nora at ten opens one eye', { x: 900 });
-  contactsOf(T.ktap, 1, x => tw(x, GAP)).forEach((t, i) => S.cue('ellie.tap' + (i + 1), t, 'foley', "Ellie's thumb taps her phone (the same rhythm)", { x: 700, anchor: 'hold after N32c' }));
+  contactsOf(T.ktap, 1, x => tw(x, GAP)).forEach((t, i) => S.cue('ellie.tap' + (i + 1), t, 'foley', "Ellie's thumb taps her phone (the same rhythm)", { x: 700, anchor: 'N32c "repeat"' }));
   S.cue('baby.cry', T.cry, 'foley', 'the baby, very awake, starts to cry (Ellie\'s kitchen)', { x: 1100 });
   S.cue('msg.plays', T.cutBed, 'sync', "Ellie's message plays on past the cry (phone on its stand)", { x: 1150, anchor: 'N33 "Nora"' });
   S.cue('msg.transcript', T.trans, 'sync', 'the transcript appears a word at a time: How does it end again?', { x: 960, anchor: 'N33 "carry"' });
@@ -386,7 +389,7 @@ function buildCues() {
   S.cue('hand.off', T.slip1, 'sync', 'the hand has slipped off the slat (asleep)', { x: 960, anchor: 'N34 "asleep"' });
   S.cue('hand.steady', T.cutHead, 'sync', "the grown hand on the baby's head; one breath (no motor in rows 32-34)", { x: 960, anchor: 'hold after N34' });
   S.cue('nora.breath', T.breath, 'foley', 'Nora breathes once in the master (one breath in both rooms)', { x: 860 });
-  S.cue('nora.rise', T.rise, 'foley', 'she gets up from the chair (chair creak)', { x: 900, anchor: 'N35 "Tonight"' });
+  S.cue('nora.rise', T.rise, 'foley', 'she gets up from the chair (chair creak)', { x: 900, anchor: 'N35 "ready" (or earlier, so the phone is on the pillow before "one")' });
   S.cue('phone.fetch', T.fetch + 8 / 24, 'foley', 'the phone lifted off its stand (a small click)', { x: 1150 });
   for (let d = 0; d < 14; d += 2) S.cue('nora.step' + (d / 2 + 1), T.carry + d * 4 / 24, 'foley', 'a bare footstep on the floor', { x: Math.round(988 + d * STEP * 0.93) });
   S.cue('phone.pillow', T.place + 8 / 24, 'foley', 'the phone set down on the pillow (soft)', { x: 1440 });

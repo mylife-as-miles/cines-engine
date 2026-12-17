@@ -16,6 +16,9 @@ The contract is design/NARRATION.md; the lines, their styles and the holds are a
                                                    # lines.json; Whisper on the whole track
     $EP tools/vo_ep02.py verify [--rows]           # the acceptance list, measured on the delivered files alone
                                                    # (--rows: Whisper again, one script row at a time)
+    $EP tools/vo_ep02.py v4 [--no-whisper] [--out DIR]
+                                                   # v4 CANDIDATE: v3's vo.wav cut, reordered and re-spaced by the V4_*
+                                                   # tables, "researchers" spliced in -> audio/vo/v4/ (nothing else written)
 
 $EP is the earshot venv python (/home/user/leonxlnx/earshot/.venv/bin/python). Run from claude-youtube/brain-dose/ep02.
 `speak` and `retake` send paid TTS requests: they refuse to run without --go (given only once the author's go has been
@@ -1806,7 +1809,374 @@ def cmd_verify():
     print('verify:', 'every check passes' if ok else 'SOMETHING FAILS (see above)')
 
 
+# ---------------------------------------------------------------- v4 (17 December): a CANDIDATE, cut from the v3 track
+# No take and no request: v4 is v3's vo.wav cut, reordered and re-spaced (the five reviews' consolidated spec), plus one
+# word ("researchers", N20) spliced into the two lines that lose their researchers' names. It reads audio/vo/vo.wav,
+# words.json and lines.json (v3) and writes only audio/vo/v4/. Change the tables below and run `v4` again.
+V4_DIR = os.path.join(VO, 'v4')
+V4_OPEN = ['N02b', 'N03', 'N01a', 'N01b']     # the cold open, reordered; then N04 onwards in script order (N02a dropped)
+V4_DROP = {   # line -> its words dropped, exactly as the script has them (a run at the start or the end of the line)
+    'N01a': 'Imagine a woman who has spent her entire adult life avoiding singing in public.',
+    'N02a': "Sixteen years later, she's recording herself singing in an empty bedroom.",          # the whole line
+    'N09a': 'In two thousand, Ann Hackmann, David Clark and Freda McManus',                       # names
+    'N10a': 'Think about that.',
+    'N12a': 'That way of thinking is called teleology.',
+    'N13': "Let's see if I can get this little machine to work for you.",
+    'N19': 'Peter Lovibond, Christopher Mitchell, Erin Minard, Alison Brady and Ross Menzies tested that question in two thousand and nine.',
+    'N26': 'As Stefan Hofmann and Aleena Hay point out,',                                         # names
+    'N28a': 'For a study published in twenty fourteen, Alison Wood Brooks',                      # names
+    'N29': 'There was no clear difference in reported anxiety between the groups.',
+}
+V4_NAMES = ('N09a', 'N19', 'N26', 'N28a')      # the roll calls (for the accounting only)
+V4_SPLICE = {'N09a': 'interviewed', 'N28a': 'asked'}     # "Researchers" goes in before this word
+V4_SPLICE_SRC = {'line': 'N20', 'w': 'researchers', 'as': 'Researchers', 'take': 'audio/vo/takes/N20_t1.wav',
+                 'v3_s': (0.0, 262.930),      # start: N20's "researchers" t0 (set below); end: in the /k/ closure before "quietly"
+                 'fade_in_s': 0.006,          # it starts in voice ("the" runs into it): a short ramp, the one join not in silence
+                 'fade_out_s': 0.010, 'gain_db': 1.0, 'pitch_st': 0.0}   # "a little lift": +1 dB. Not in pitch: the word is
+#   already at the narrator's sentence-start pitch (120 Hz; "In" 114, "For" 126, "As" 115), and +0.5 st (by resampling)
+#   tipped N09a's line median (pyin, bimodal there) from 100.9 to 115.3 Hz, over Ep01's 102.1 Hz limit.
+V4_HEAD = 3.8         # before the first word: v3's 3.80 s after N02a, where the adult's sung attempt and the laugh play (the coordinator)
+V4_TAIL = 1.5         # after the last word, as v3 (the final take is the director's: 1.6 s after the last word, V4_FINAL_TAKE)
+V4_FINAL_TAKE = 1.6
+V4_ROW = 0.50         # between rows, and any gap of 0.8 s or more that the table does not list (C)
+V4_LINE = 0.45        # between two lines of one row, where v3 had under 0.8 s (0.55) and the table does not list it (the brief)
+V4_SPLICE_GAP = 0.12  # "Researchers" t1 to the next word's t0 (about 0.10 s off to on)
+V4_GAPS = {           # the gap after a kept word, by that word's v3 end (t1, the gap's start in v3): seconds, or None = as v3
+    12.08: None,      # young Nora's sung hold, before "Someone laughed." (3.80)
+    70.79: None,      # "Listen carefully." (the playback, 3.00)
+    426.15: None,     # the knock (1.10)
+    453.74: None,     # N34 "line," / "her" inside the sentence (0.89)
+    456.48: None,     # "asleep." (1.80)
+    196.35: 3.0,      # the sing-along after N13 (v3 4.80)
+    55.52: 2.0, 303.27: 1.4, 152.43: 1.0, 413.10: 1.0, 380.16: 0.6,
+    16.67: 0.8, 32.92: 0.8, 40.89: 0.8, 166.32: 0.8, 202.71: 0.8, 238.98: 0.8, 310.81: 0.8, 398.45: 0.8, 406.55: 0.8, 431.76: 0.8,
+    86.34: 0.5, 103.50: 0.5, 117.54: 0.5, 137.40: 0.5, 184.15: 0.5, 220.09: 0.5, 230.80: 0.5, 246.23: 0.5, 259.94: 0.5,
+    270.91: 0.5, 284.53: 0.5, 296.62: 0.5, 328.55: 0.5, 340.61: 0.5, 353.01: 0.5, 359.60: 0.5, 384.34: 0.5, 428.57: 0.5,
+    445.90: 0.5, 470.92: 0.5,
+    9.08: 0.35, 37.47: 0.35, 144.27: 0.35, 48.46: 0.35,      # pauses inside a sentence (inside the take)
+}   # 23.19 (after N02a, the adult's sung attempt) is the head now (V4_HEAD). Sentence breaks inside a take not listed: as v3.
+V4_CLEAR = 0.020      # a cut, with its fade, stays this far from any kept word's on/off (and any dropped word's)
+V4_FADE = 0.010       # raised-cosine ramps where a cut lands in room tone (not where it lands in v3's digital zero)
+V4_KEEP = 0.020       # a cut inside a take keeps this much quiet beyond the clearance and the ramp, then the quietest spot near it
+
+
+def _v4_rule(t1):
+    k = next((k for k in V4_GAPS if abs(k - t1) < 0.006), None)
+    return (k, V4_GAPS[k]) if k is not None else (None, None)
+
+
+def cmd_v4():
+    import soundfile as sf, hashlib
+    from fractions import Fraction
+    from scipy.signal import resample_poly
+    args = sys.argv[2:]
+    out = os.path.abspath(args[args.index('--out') + 1]) if '--out' in args else V4_DIR
+    J = json.load(open(os.path.join(VO, 'lines.json'))); W3 = json.load(open(os.path.join(VO, 'words.json')))
+    y, sr = sf.read(os.path.join(VO, 'vo.wav'), dtype='float32'); assert sr == SR
+    V3_DUR = len(y) / SR
+    L3 = {l['id']: l for l in J['lines']}; ids = [l['id'] for l in J['lines']]
+    byl = {}
+    for i, w in enumerate(W3):
+        byl.setdefault(w['line'], []).append(dict(w, i=i, k=len(byl.get(w['line'], [])), src='v3'))
+    order = V4_OPEN + ids[ids.index('N04'):]
+    gone = [l for l in ids if l not in order]
+    fl = lambda t: round(np.floor(t * 1000 + 1e-6) / 1000, 3)    # noqa: E731
+    ce = lambda t: round(np.ceil(t * 1000 - 1e-6) / 1000, 3)     # noqa: E731
+
+    def db(arr, t0, t1):
+        a, b = max(int(round(t0 * SR)), 0), max(int(round(t1 * SR)), 0); s = arr[a:b]
+        return -200.0 if not len(s) or not np.any(s) else float(20 * np.log10(np.sqrt(np.mean(np.asarray(s, np.float64) ** 2))))
+
+    # the splice: N20's "researchers" from the v3 track (N20 t1 at its v3 gain), +1 dB, +0.5 st by resampling
+    S = V4_SPLICE_SRC; sw3 = next(w for w in byl[S['line']] if w['w'] == S['w'])
+    s0 = int(round(sw3['t0'] * SR)); s1 = int(round(S['v3_s'][1] * SR))
+    zc = np.where(np.diff(np.signbit(y[s0 - 48:s0 + 48])))[0]                   # the zero crossing nearest t0 (within 1 ms)
+    if len(zc): s0 = s0 - 48 + int(zc[np.argmin(np.abs(zc - 48))]) + 1
+    x = y[s0:s1].astype(np.float64) * 10 ** (S['gain_db'] / 20)
+    fi, fo = int(S['fade_in_s'] * SR), int(S['fade_out_s'] * SR)
+    x[:fi] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(fi) / fi); x[-fo:] *= 0.5 + 0.5 * np.cos(np.pi * np.arange(1, fo + 1) / fo)
+    r = Fraction(2 ** (S['pitch_st'] / 12)).limit_denominator(64)                # 35/34
+    x = resample_poly(x, r.denominator, r.numerator); x = x[:len(x) // 48 * 48]   # whole milliseconds
+    sc = r.denominator / r.numerator; loc = lambda t: round(max(t - s0 / SR, 0.0) * sc, 3)   # noqa: E731
+    spl_src = {'v3_s0': round(s0 / SR, 5), 'v3_s1': round(s1 / SR, 5)}
+
+    def spliced(lid):
+        w = {'w': S['as'], 't0': loc(sw3['t0']), 't1': loc(sw3['t1']), 'on': loc(sw3['on']), 'off': loc(sw3['off']),
+             'line': lid, 'row': L3[lid]['row'], 'src': 'splice', 'from': dict(line=S['line'], w=S['w'], k=sw3['k'], t0=sw3['t0'], t1=sw3['t1'])}
+        return {'src': 'splice', 'arr': x, 'words': [w], 'lo': 0.0, 'hi': len(x) / SR, 'lo_nat': True, 'hi_nat': True, 'line': lid}
+
+    # the runs: stretches of one source kept whole, in v4 order
+    runs, drops = [], {}
+    for lid in order:
+        ws, L = byl[lid], L3[lid]; parts = [[ws, L['file_t0'], True, L['file_t1'], True]]
+        if lid in V4_DROP:
+            tok = V4_DROP[lid].split(); n = len(tok)
+            i0 = next(i for i in range(len(ws) - n + 1) if [w['w'] for w in ws[i:i + n]] == tok)
+            d = ws[i0:i0 + n]; drops[lid] = d; parts = []
+            if i0: parts.append([ws[:i0], L['file_t0'], True, d[0]['on'] - V4_CLEAR, False])
+            if i0 + n < len(ws): parts.append([ws[i0 + n:], d[-1]['off'] + V4_CLEAR, False, L['file_t1'], True])
+        for p in parts:                                        # split at a listed pause inside the take
+            cur = dict(src='v3', arr=y, words=[p[0][0]], lo=p[1], lo_nat=p[2], line=lid)
+            for a_, b_ in zip(p[0], p[0][1:]):
+                if _v4_rule(a_['t1'])[0] is not None:
+                    cur.update(hi=b_['on'] - V4_CLEAR, hi_nat=False); runs.append(cur)
+                    cur = dict(src='v3', arr=y, words=[b_], lo=a_['off'] + V4_CLEAR, lo_nat=False, line=lid)
+                else:
+                    cur['words'].append(b_)
+            cur.update(hi=p[3], hi_nat=p[4])
+            if lid in V4_SPLICE and cur['words'][0]['w'] == V4_SPLICE[lid]: runs.append(spliced(lid))
+            runs.append(cur)
+    for lid in gone:
+        assert V4_DROP.get(lid, '').split() == [w['w'] for w in byl[lid]], f'{lid} is left out of the order but not dropped whole'
+        drops[lid] = byl[lid]
+
+    def end_of(run, L):
+        a_min = ce(L['off'] + V4_CLEAR + V4_FADE)
+        if run['hi_nat']: return ce(run['hi']), a_min, True
+        hi = fl(run['hi']); a = min(hi, round(a_min + V4_KEEP, 3))
+        c = [round(t, 3) for t in np.arange(max(a_min, a - 0.015), min(hi, a + 0.015) + 1e-9, 0.001)]
+        return min(c, key=lambda t: db(run['arr'], t - V4_FADE, t)), a_min, False
+
+    def start_of(run, R):
+        b_max = fl(R['on'] - V4_CLEAR - V4_FADE)
+        if run['lo_nat']: return fl(run['lo']), b_max, True
+        lo = ce(run['lo']); b = max(lo, round(b_max - V4_KEEP, 3))
+        c = [round(t, 3) for t in np.arange(max(lo, b - 0.015), min(b_max, b + 0.015) + 1e-9, 0.001)]
+        return min(c, key=lambda t: db(run['arr'], t, t + V4_FADE)), b_max, False
+
+    def target(L, R, rl, rr):
+        if L['src'] == 'splice': return V4_SPLICE_GAP, 'splice', None, None
+        k, v = _v4_rule(L['t1']); nxt = W3[L['i'] + 1] if L['i'] + 1 < len(W3) else None
+        g3 = round(nxt['t0'] - L['t1'], 3) if nxt else None
+        if k is not None: return (g3 if v is None else v), ('keep' if v is None else 'table'), k, g3
+        if rl['line'] == rr['line']: raise SystemExit(f"a split inside {rl['line']} with no table entry")
+        same_row = L3[rl['line']]['row'] == L3[rr['line']]['row']
+        return (V4_LINE, 'default: lines of one row', None, g3) if same_row else (V4_ROW, 'default: between rows', None, g3)
+
+    A_, B_, Z, joins = [None] * len(runs), [None] * len(runs), [0.0] * len(runs), []
+    B_[0] = fl(runs[0]['lo']); head_z = round(V4_HEAD - (runs[0]['words'][0]['t0'] - B_[0]), 3)
+    nat = {}
+    for i in range(len(runs) - 1):
+        rl, rr = runs[i], runs[i + 1]; L, R = rl['words'][-1], rr['words'][0]
+        G, how, key, g3 = target(L, R, rl, rr)
+        a, a_min, an = end_of(rl, L); b, b_max, bn = start_of(rr, R)
+        z = round(G - (a - L['t1']) - (R['t0'] - b), 3); short = 0.0
+        if z < 0:                                              # the takes' own tails and heads are longer than the gap: trim
+            need = -z; da = min(need, max(0.0, a - a_min)); a = round(a - da, 3); need -= da; an = an and da == 0
+            dbb = min(need, max(0.0, b_max - b)); b = round(b + dbb, 3); need -= dbb; bn = bn and dbb == 0
+            short = round(need, 3); z = 0.0 if need > 1e-9 else round(G - (a - L['t1']) - (R['t0'] - b), 3)
+        if rl['arr'] is rr['arr'] and rl['src'] == 'v3' and rr['src'] == 'v3' and rl['line'] == rr['line']: assert a <= b, (L, R)
+        A_[i], B_[i + 1], Z[i] = a, b, z; nat[(i, 'out')] = an; nat[(i + 1, 'in')] = bn
+        joins.append({'after': {'line': L['line'], 'w': L['w'], 'src': L['src']}, 'before': {'line': R['line'], 'w': R['w'], 'src': R['src']},
+                      'v3_after_t1': L['t1'] if L['src'] == 'v3' else None, 'table_key': key, 'rule': how, 'target_s': G,
+                      'v3_gap_s': g3 if L['src'] == 'v3' and R['src'] == 'v3' and R['i'] == L['i'] + 1 else None,
+                      'v3_next_word_t0': W3[L['i'] + 1]['t0'] if L['src'] == 'v3' and L['i'] + 1 < len(W3) else None,
+                      'left_end_src_s': a, 'right_start_src_s': b, 'zeros_s': z, 'not_reached_by_s': short,
+                      'left_end': 'line end (v3 digital zero)' if an else 'cut, ramp out', 'right_start': 'line start (v3 digital zero)' if bn else 'cut, ramp in'})
+    A_[-1] = ce(runs[-1]['hi']); nat[(len(runs) - 1, 'out')] = True; nat[(0, 'in')] = True
+    tail_z = round(V4_TAIL - (A_[-1] - runs[-1]['words'][-1]['t1']), 3)
+
+    # assemble
+    pieces, words, edits = [np.zeros(int(round(head_z * SR)))], [], []
+    cur = len(pieces[0]); edits.append({'kind': 'silence', 'v4_t0': 0.0, 'v4_t1': round(cur / SR, 3), 'what': 'head (digital zero)'})
+    for i, run in enumerate(runs):
+        bs, as_ = int(round(B_[i] * SR)), int(round(A_[i] * SR)); seg = np.asarray(run['arr'][bs:as_], np.float64).copy()
+        n = int(V4_FADE * SR); fin = fout = 0
+        if not nat[(i, 'in')] and np.any(seg[:n]): seg[:n] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(n) / n); fin = 10
+        if not nat[(i, 'out')] and np.any(seg[-n:]): seg[-n:] *= 0.5 + 0.5 * np.cos(np.pi * np.arange(1, n + 1) / n); fout = 10
+        v0 = cur / SR
+        for w in run['words']:
+            nw = {'w': w['w'], 't0': round(v0 + w['t0'] - B_[i], 3), 't1': round(v0 + w['t1'] - B_[i], 3), 'line': w['line'], 'row': w['row'],
+                  'on': round(v0 + w['on'] - B_[i], 3), 'off': round(v0 + w['off'] - B_[i], 3)}
+            if w['src'] == 'splice': nw['spliced'] = f"{S['line']} '{S['w']}' {w['from']['t0']:.3f}-{w['from']['t1']:.3f} s of v3, +{S['gain_db']:g} dB, +{S['pitch_st']:g} st"
+            words.append((nw, w))
+        e = {'kind': 'v3' if run['src'] == 'v3' else 'splice', 'line': run['line'], 'v4_t0': round(v0, 3), 'v4_t1': round(v0 + len(seg) / SR, 3),
+             'source': 'audio/vo/vo.wav (v3)', 'src_t0': B_[i], 'src_t1': A_[i], 'fade_in_ms': fin, 'fade_out_ms': fout,
+             'words': f"{run['words'][0]['w']} ... {run['words'][-1]['w']}" if len(run['words']) > 1 else run['words'][0]['w']}
+        if run['src'] == 'splice':
+            e.update(src_t0=spl_src['v3_s0'], src_t1=spl_src['v3_s1'], source_line=S['line'], source_take=S['take'], gain_db=S['gain_db'],
+                     pitch_st=round(12 * np.log2(float(r)), 3), resample=f'{r.denominator}/{r.numerator} (played at 48 kHz: pitch x{float(r):.4f}, length x{sc:.4f})',
+                     fade_in_ms=S['fade_in_s'] * 1000, fade_out_ms=S['fade_out_s'] * 1000,
+                     note="the source's start is a word boundary inside N20's phrase 'the researchers' (voiced): the one join not in silence")
+        else:
+            e['map'] = f"v4 = v3 + {round(v0 - B_[i], 3):+.3f} s"
+        edits.append(e); pieces.append(seg); cur += len(seg)
+        zz = Z[i] if i + 1 < len(runs) else tail_z
+        zs = np.zeros(int(round(zz * SR))); pieces.append(zs)
+        edits.append({'kind': 'silence', 'v4_t0': round(cur / SR, 3), 'v4_t1': round((cur + len(zs)) / SR, 3),
+                      'what': 'tail (digital zero)' if i + 1 == len(runs) else 'digital zero between the joined stretches'})
+        cur += len(zs)
+    yv = np.concatenate(pieces)
+    W4 = [w for w, _ in words]
+    for a_, b_ in zip(W4, W4[1:]): assert a_['t1'] <= b_['t0'] + 1e-9 and a_['on'] <= a_['off'], (a_, b_)
+    k4 = {}
+    for nw, w in words: nw_k = k4.setdefault(nw['line'], 0); k4[nw['line']] += 1; w['k4'] = nw_k
+    # every join: its gap as heard, and its clearance from the words (verified)
+    wi = {id(w): j for j, (_, w) in enumerate(words)}
+    for jn, i in zip(joins, range(len(runs) - 1)):
+        Lw, Rw = runs[i]['words'][-1], runs[i + 1]['words'][0]; L4, R4 = W4[wi[id(Lw)]], W4[wi[id(Rw)]]
+        jn.update(v4_after_t1=L4['t1'], v4_before_t0=R4['t0'], got_s=round(R4['t0'] - L4['t1'], 3), audible_quiet_s=round(R4['on'] - L4['off'], 3),
+                  clear_left_ms=None if nat[(i, 'out')] else round((A_[i] - V4_FADE - Lw['off']) * 1000),
+                  clear_right_ms=None if nat[(i + 1, 'in')] else round((Rw['on'] - B_[i + 1] - V4_FADE) * 1000))
+        for c in ('clear_left_ms', 'clear_right_ms'):
+            assert jn[c] is None or jn[c] >= V4_CLEAR * 1000 - 0.5, jn
+    # the v3 audio not used: every cut, and what it held
+    used = sorted((B_[i], A_[i]) for i, r_ in enumerate(runs) if r_['src'] == 'v3'); cuts, t = [], 0.0
+    for b_, a_ in used + [(V3_DUR, V3_DUR)]:
+        if b_ - t > 0.0005:
+            gone_w = [w for w in W3 if w['t0'] >= t - 1e-9 and w['t1'] <= b_ + 1e-9]
+            cuts.append({'v3_t0': round(t, 3), 'v3_t1': round(b_, 3), 's': round(b_ - t, 3),
+                         'words': ' '.join(w['w'] for w in gone_w) or None, 'lines': sorted({w['line'] for w in gone_w}) or None})
+        t = max(t, a_)
+    kept = {w['i'] for _, w in words if w['src'] == 'v3'}
+    removed = [{'line': w['line'], 'k_v3': next(x['k'] for x in byl[w['line']] if x['i'] == i), 'w': w['w'], 'v3_t0': w['t0'], 'v3_t1': w['t1']}
+               for i, w in enumerate(W3) if i not in kept]
+    os.makedirs(out, exist_ok=True)
+    sf.write(os.path.join(out, 'vo.wav'), yv.astype(np.float32), SR, subtype='PCM_24')
+    json.dump(W4, open(os.path.join(out, 'words.json'), 'w'), indent=0, ensure_ascii=False)
+    # the accounting
+    def drop_saving(lid):
+        d = drops[lid]; i0, i1 = d[0]['i'], d[-1]['i']
+        gl = d[0]['t0'] - W3[i0 - 1]['t1'] if i0 else 0.0; gr = W3[i1 + 1]['t0'] - d[-1]['t1'] if i1 + 1 < len(W3) else 0.0
+        s = d[-1]['t1'] - d[0]['t0'] + min(gl, gr)
+        if lid in V4_SPLICE: s -= (loc(sw3['t1']) - loc(sw3['t0'])) + V4_SPLICE_GAP
+        return round(s, 3)
+    sav = {lid: drop_saving(lid) for lid in drops}
+    total = round(V3_DUR - len(yv) / SR, 3); names = round(sum(sav[l] for l in V4_NAMES), 3); other = round(sum(v for l, v in sav.items() if l not in V4_NAMES), 3)
+    # lines
+    recs = []
+    for o, lid in enumerate(order):
+        ws = [w for w in W4 if w['line'] == lid]; L = L3[lid]
+        text = ' '.join(w['w'] for w in ws); text = text[0].upper() + text[1:]
+        rec = {'id': lid, 'order': o + 1, 'row': L['row'], 'kind': L['kind'], 'text': text, 'text_v3': L['text'],
+               'start': ws[0]['t0'], 'end': ws[-1]['t1'], 'audible_start': ws[0]['on'], 'audible_end': ws[-1]['off'], 'words': len(ws),
+               'wpm': round(60 * len(ws) / (ws[-1]['t1'] - ws[0]['t0']), 1), 'take': L['take'], 'v3_start': L['start'], 'v3_end': L['end']}
+        if lid in drops: rec['dropped'] = V4_DROP[lid]
+        if lid in V4_SPLICE: rec['spliced'] = {'w': S['as'], 'before': V4_SPLICE[lid], 'from': f"{S['line']} ({S['take']}), v3 {spl_src['v3_s0']:.3f}-{spl_src['v3_s1']:.3f} s"}
+        recs.append(rec)
+    for o, rec in enumerate(recs):
+        if o + 1 < len(recs):
+            jn = next(j for j in joins if j['after']['line'] == rec['id'] and j['before']['line'] == recs[o + 1]['id'] and j['after']['w'] == [w for w in W4 if w['line'] == rec['id']][-1]['w'])
+            rec.update(gap_after_s=jn['got_s'], gap_after=jn['rule'], gap_after_key=jn['table_key'], audible_quiet_after_s=jn['audible_quiet_s'])
+        else:
+            rec.update(gap_after_s=V4_TAIL, gap_after='tail')
+    last = W4[-1]['t1']
+    rec = {'status': 'CANDIDATE (v4, 17 December): not delivered; audio/vo/ (v3) and src/ are untouched',
+           'file': 'audio/vo/v4/vo.wav', 'sr': SR, 'bits': 24, 'channels': 1, 'duration': round(len(yv) / SR, 3),
+           'v3_duration': round(V3_DUR, 3), 'saved_s': total, 'order': order, 'dropped_lines': gone,
+           'head_s': V4_HEAD, 'tail_s': V4_TAIL, 'last_word_end_s': last, 'last_word_end': mmss(last),
+           'final_take_t0_s': round(last + V4_FINAL_TAKE, 3),
+           'final_take_note': f'the final take starts {V4_FINAL_TAKE} s after the last word (the spec); src/ (EP.take) still says 08:07.0 or 1.6 s after the last word, whichever is later, and was not changed',
+           'words': len(W4), 'gap_table': {'after_v3_t1': {f'{k:.2f}': v for k, v in sorted(V4_GAPS.items())}, 'head_s': V4_HEAD, 'tail_s': V4_TAIL,
+                                           'row_default_s': V4_ROW, 'line_in_row_default_s': V4_LINE, 'splice_gap_s': V4_SPLICE_GAP,
+                                           'how': 'gaps are word to word (t1 to the next t0), as v3; None = as v3; sentence breaks inside a take not listed are as v3'},
+           'accounting_s': {'total': total, 'names': names, 'names_by_line': {l: sav[l] for l in V4_NAMES}, 'other_deletions': other,
+                            'other_by_line': {l: v for l, v in sav.items() if l not in V4_NAMES}, 'gaps_and_head': round(total - names - other, 3),
+                            'how': "a deletion saves its words (first t0 to last t1) and the shorter of the two gaps beside them, less the spliced word and its gap; the rest is the gap table, with the head's change from v3's 1.0 s included (" + f"{V4_HEAD - 1.0:+.1f} s)"},
+           'peak_dbfs': round(float(20 * np.log10(np.abs(yv).max())), 2), 'lines': recs,
+           'md5_f32': hashlib.md5(yv.astype(np.float32).tobytes()).hexdigest()}
+    # the splice: voice against Ep01's limits (check.json), level and pitch against its neighbours
+    chk = json.load(open(CHECK)); R = chk['ep01_voice']; spl = {}
+    import librosa
+    for lid in V4_SPLICE:
+        ws = [w for w in W4 if w['line'] == lid]; a_, b_ = max(ws[0]['on'] - 0.05, 0), ws[-1]['off'] + 0.05
+        clip = yv[int(a_ * SR):int(b_ * SR)].astype(np.float32); tmp = os.path.join(out, f'_check_{lid}.wav'); sf.write(tmp, clip, SR, subtype='PCM_24')
+        f0, spread = vo.pitch_median(librosa.resample(clip, orig_sr=SR, target_sr=24000), 24000)
+        tim = round(float(np.sqrt(np.mean((E.timbre(tmp) - np.array(R['timbre_db'])) ** 2))), 2); os.remove(tmp)
+
+        def wf(w):
+            s_ = yv[int(w['on'] * SR):int(w['off'] * SR)].astype(np.float32); e_ = vo.env_db(s_, SR)
+            f, v, _ = librosa.pyin(librosa.resample(s_, orig_sr=SR, target_sr=16000), fmin=60, fmax=250, sr=16000, frame_length=1024, hop_length=80)
+            f = f[v & np.isfinite(f)]
+            return {'w': w['w'], 'f0_median': round(float(np.median(f)), 1) if len(f) else None, 'level_p95_db': round(float(np.percentile(e_, 95)), 1)}
+        lv = [wf(w) for w in ws[:3]]
+        spl[lid] = {'line_f0_median': round(f0, 1), 'line_timbre_dist_db': tim, 'limits': R['limits'],
+                    'inside_limits': R['limits']['pitch_hz'][0] <= f0 <= R['limits']['pitch_hz'][1] and tim <= R['limits']['timbre_dist_db'],
+                    'v3_take': {'f0_median': L3[lid]['f0_median'], 'timbre_dist': L3[lid]['timbre_dist']}, 'first_words': lv}
+    rec['splice'] = {'how': f"N20's 'researchers' (v3 {spl_src['v3_s0']:.3f}-{spl_src['v3_s1']:.3f} s; take {S['take']}), +{S['gain_db']:g} dB, "
+                            f"+{S['pitch_st']:g} st by resampling ({r.denominator}/{r.numerator}), ramps {S['fade_in_s'] * 1000:g}/{S['fade_out_s'] * 1000:g} ms; the same audio in both lines",
+                     'checks': spl}
+    print(f"v4 vo.wav {rec['duration']} s (v3 {V3_DUR:.3f}, saved {total} s); last word {mmss(last)} ({last}); final take at {rec['final_take_t0_s']}; peak {rec['peak_dbfs']} dBFS")
+    print(f"  saved: names {names} s {rec['accounting_s']['names_by_line']}; other deletions {other} s; gap table and head {rec['accounting_s']['gaps_and_head']} s")
+    for jn in joins:
+        if jn['not_reached_by_s']: print('  NOT REACHED:', jn)
+    for lid, c in spl.items(): print(f"  splice {lid}: line f0 {c['line_f0_median']} Hz, timbre {c['line_timbre_dist_db']} dB, inside limits {c['inside_limits']}; {c['first_words']}")
+    if '--no-whisper' not in args:
+        ref = [t for x in recs for t in norm_words(x['text'])]
+        r_ = vo.transcribe(vo.load(os.path.join(out, 'vo.wav'), 16000)); errs, ops = vo.word_errors(ref, norm_words(r_['text']))
+        rec['whisper'] = {'word_errors': errs, 'words': len(ref), 'ops': ops, 'text': r_['text'].strip()}
+        print('whisper on v4 vo.wav:', errs, 'of', len(ref), ops, flush=True)
+        x16 = vo.load(os.path.join(out, 'vo.wav'), 16000); by = []
+        for x_ in recs:
+            if x_['id'] not in V4_SPLICE and x_['id'] not in drops: continue
+            h = vo.transcribe(x16[int(max(0, x_['start'] - 0.3) * 16000):int((x_['end'] + 0.3) * 16000)])['text'].strip()
+            e_, o_ = vo.word_errors(norm_words(x_['text']), norm_words(h)); by.append({'line': x_['id'], 'word_errors': e_, 'ops': o_, 'text': h})
+            print(f"  {x_['id']:5} {e_} {o_ if e_ else ''} | {h}", flush=True)
+        rec['whisper_cut_lines'] = by
+    json.dump(rec, open(os.path.join(out, 'lines.json'), 'w'), indent=1, ensure_ascii=False)
+    el = {'status': rec['status'], 'source': 'audio/vo/vo.wav, words.json, lines.json (v3, 486.512 s)', 'target': 'audio/vo/v4/vo.wav',
+          'how_to_map': "a v3 time inside a 'v3' piece maps to v4 = v4_t0 + (t - src_t0) (its 'map'); a v3 time inside a cut has no v4 time. "
+                        "Beats hung on words: 'words' gives every kept word's v3 and v4 times and its index in its line (k), before and after",
+          'order': order, 'pieces': edits, 'joins': joins, 'cuts_v3': cuts,
+          'words': [{'line': nw['line'], 'w': nw['w'], 'k_v4': w['k4'], 'k_v3': w.get('k') if w['src'] == 'v3' else None,
+                     'v3': {k: w[k] for k in ('t0', 't1', 'on', 'off')} if w['src'] == 'v3' else None,
+                     'v4': {k: nw[k] for k in ('t0', 't1', 'on', 'off')}, **({'spliced': nw['spliced']} if 'spliced' in nw else {})} for nw, w in words],
+          'removed_words': removed}
+    json.dump(el, open(os.path.join(out, 'edit_list.json'), 'w'), indent=1, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------- v4: "four minutes" (N23b), the coordinator's job of 17 December
+# "You've been here for five minutes" plays at 4:09.7 in v4, so "five" becomes "four", cut from a new take of the
+# sentence on the same model, voice and style as N23b t2 (the request body is vo.speak_one's). At most V4_FOUR_MAX
+# requests, authorised on their own, outside the 183-request budget. Takes and their ledger go to audio/vo/v4/takes/
+# (never audio/vo/takes/): a 'sent' line before each request, its result after; any failure stops the run.
+V4_FOUR_DIR = os.path.join(V4_DIR, 'takes')
+V4_FOUR_LEDGER = os.path.join(V4_FOUR_DIR, 'requests.jsonl')
+V4_FOUR_MAX = 3
+V4_FOUR_TEXT = "You've been here for four minutes."
+V4_FOUR_LIKE = ('N23b', 2)       # the take whose model, voice and style are matched
+
+
+def cmd_v4_four_speak():
+    L = [json.loads(x) for x in open(V4_FOUR_LEDGER)] if os.path.exists(V4_FOUR_LEDGER) else []
+    spent = sum(1 for r in L if r.get('phase') == 'sent')
+    like = next(r for r in ledger() if r['id'] == V4_FOUR_LIKE[0] and r['take'] == V4_FOUR_LIKE[1] and r.get('phase') == 'sent')
+    assert like['model'] == vo.MODEL and like['voice'] == vo.VOICE, like
+    n = spent + 1; out = os.path.join(V4_FOUR_DIR, f'N23b_four_t{n}.wav')
+    print(f"request {n} of {V4_FOUR_MAX}: {V4_FOUR_TEXT!r} [{like['style']}] on {vo.MODEL}, {vo.VOICE}", flush=True)
+    if spent >= V4_FOUR_MAX: raise SystemExit(f'REFUSED: {spent} of {V4_FOUR_MAX} requests already sent')
+    if os.path.exists(out): raise SystemExit(f'REFUSED: {out} exists')
+    if '--go' not in sys.argv: raise SystemExit('paid TTS: run with --go (the coordinator authorised at most 3)')
+    os.makedirs(V4_FOUR_DIR, exist_ok=True)
+    base = {'id': 'N23b', 'take': f'four_t{n}', 'model': vo.MODEL, 'voice': vo.VOICE, 'text': V4_FOUR_TEXT, 'style': like['style'],
+            'like': f'{V4_FOUR_LIKE[0]} t{V4_FOUR_LIKE[1]}'}
+
+    def logv4(e):
+        with open(V4_FOUR_LEDGER, 'a') as f:
+            f.write(json.dumps(e, ensure_ascii=False) + '\n'); f.flush(); os.fsync(f.fileno())
+    logv4(dict(base, phase='sent', at=now()))
+    body = {'model': vo.MODEL, 'response_format': {'type': 'audio'},              # vo.speak_one's body, word for word
+            'generation_config': {'speech_config': [{'voice': vo.VOICE}]},
+            'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': V4_FOUR_TEXT,
+                      'annotations': [{'type': 'speech_metadata', 'style': like['style']}]}]}]}
+    t = time.time()
+    try:
+        r = S.call_once(body); aud = None                                        # sent once, never resent
+        for st in r.get('steps', []):
+            if st.get('type') == 'model_output':
+                for c in st.get('content', []):
+                    if c.get('type') == 'audio': aud = c
+        if not aud: raise RuntimeError('no audio in response: ' + json.dumps(r)[:400])
+        vo.save_audio(aud['data'], aud.get('mime_type'), out)
+    except BaseException as e:
+        msg = f'{type(e).__name__}: {e}'[:600]; refused = bool(REFUSAL.search(msg))
+        logv4(dict(base, failed=msg, refused=refused, at=now()))
+        raise SystemExit(('REFUSED (payment, quota, cap or rate limit): ' if refused else 'the request failed: ') + msg)
+    logv4(dict(base, mime=aud.get('mime_type'), seconds=round(time.time() - t, 1), file=os.path.relpath(out, EP02), at=now()))
+    print('saved', os.path.relpath(out, EP02), aud.get('mime_type'), flush=True)
+
+
 if __name__ == '__main__':
     os.makedirs(vo.TAKES, exist_ok=True)
     {'plan': cmd_plan, 'speak': cmd_speak, 'retake': cmd_retake, 'check': cmd_check, 'assemble': cmd_assemble,
-     'verify': cmd_verify}[sys.argv[1]]()
+     'verify': cmd_verify, 'v4': cmd_v4}[sys.argv[1]]()

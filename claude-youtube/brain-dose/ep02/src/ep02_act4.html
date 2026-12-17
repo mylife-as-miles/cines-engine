@@ -111,10 +111,13 @@ T.take = q12(w0('N25', 'She'));                   // she takes it: "She hasn't e
 T.takeHas = T.take + 14 / 24;                     // e2_n28_camera_take drawing 2 (8 + 6 frames)
 T.camUp = q12(w0('N25', 'And'));                  // "And for a second, ..."
 T.smile = q12(w0('N25', 'relief'));               // the smile, held a beat too long (64 frames)
-T.pull0 = q12(hold('N25').t0 + 0.4);              // the pull out ...
-T.pull1 = T.pull0 + 10 / 12;                      // ... 10 drawings; the bars stand up across the room as it goes
+T.cutN = q12(w0('N26', 'avoidance'));             // 4N the laughing class ("Avoidance can protect you.")
+T.cardC = T.cutN + 2 / 12;                        // Hofmann & Hay's source card wipes in, two drawings after the cut
+// the pull out: 10 drawings, the bars standing up across the room as it goes; it lands at least 10 drawings before
+// the cut however short the pause after N25 is (the re-cut drops the names that used to open N26)
+T.pull0 = Math.min(q12(hold('N25').t0 + 0.4), q12(T.cutN - 20 / 12));
+T.pull1 = T.pull0 + 10 / 12;
 T.singM = T.pull0;                                // the family's singing starts
-T.cutN = q12(w0('N26', 'avoidance'));             // 4N the laughing class
 T.cutO = q12(w0('N26', 'one'));                   // 4O "one small design flaw": the birthday kitchen
 T.cutP = q12(w0('N26', 'It'));                    // 4P "It works in every room.": the empty bedroom
 // row 27 N27
@@ -124,7 +127,7 @@ T.walk0 = T.cutR + 2 / 12;                        // the machine shuffles aside 
 T.walkN = 12;
 T.console0 = q12(w0('N27', 'karaoke'));           // ... and the console comes in along the counter (8 drawings)
 // row 28 N28a, N28b + hold, N28c; row 29 N29
-T.D0 = q12(w0('N28a', 'For'));                    // the display opens out of the console's screen (4 drawings)
+T.D0 = q12(EP.LINE('N28a').t0);                   // the display opens out of the console's screen (4 drawings) on N28a's first word
 T.cutS = T.D0 + 4 / 12;                           // 4S full cream
 T.cutT = q12(say('N29', 'A slightly').t0);        // 4T the sales arm
 T.tuck0 = q12(w0('N29', 'awkward'));              // it lowers the ticket ...
@@ -136,10 +139,11 @@ T.close = q12(w0('N30', 'close'));                // the draft closes (8 drawing
 T.cutV = q12(hold('N30').t0);                     // 4V the hold: the machine offers us its ticket
 // row 31 N31 + hold (2.0 s, the act ends half-way through it)
 T.cutW = ev(EP.LINE('N31').t0);                   // 4W Ellie's message, close
+if (T.cutW - T.cutV < 1.25) T.cutW = q12(w0('N31', 'never'));   // a short pause after N30: the offer runs on under "And what do you"
 T.thumbW = q12(w0('N31', 'keep'));                // her thumb goes to the message
-T.play = q12(hold('N31').t0);                     // she replays it
 T.tap2 = (A.f1 - 2) / 24;                         // the second tap: the act's last drawing
 T.tap1 = q12(T.tap2 - 0.32);                      // the first, the film's two-tap gap before it
+T.play = Math.min(q12(hold('N31').t0), q12(T.tap1 - 6 / 12));   // she replays it (in the hold; before the taps however short it is)
 T.msgLen = 5.8;                                   // the voice message's length in this playback (s): bars 1 and 2 are the taps
 
 // ------------------------------------------------------------------ shots (cuts), in order; the first starts at the act's t0
@@ -290,7 +294,15 @@ function noraAside(t, x0, tAside) {   // standing; one polite step aside at tAsi
   if (t < tAside) return { x: x0, y: FLOOR24, scale: C.SCALE.adult, facing: -1, wear: 'day', pose: 'e2_n28_day', t };
   return { x: x0, y: FLOOR24, scale: C.SCALE.adult, facing: -1, wear: 'day', pose: 'e2_n28_aside', t: t - tAside };
 }
+// a slow push across a whole shot (on 2s), for the shots that would otherwise sit still for more than about 3 s
+function pushIn(g, t, t0, t1, z1, px, py) {
+  const n = Math.max(1, D12(t1) - D12(t0)), z = 1 + (z1 - 1) * clamp((D12(t) - D12(t0)) / n, 0, 1);
+  g.translate(px, py); g.scale(z, z); g.translate(-px, -py);
+}
 function shot4H(t, g) {
+  g.save(); pushIn(g, t, T.cutH, T.cutI, 1.05, 1060, 640); shot4H_(t, g); g.restore();
+}
+function shot4H_(t, g) {
   plumRoom(g);
   const hx = lerp(-260, 690, ramp(t, T.cutH, 6, easeOut));
   C.cameraHand(g, { x: hx, y: 560, s: 110, from: 'left', camera: (gg, c) => K.invitation(gg, c.x, c.y, c.w / 280) });
@@ -298,11 +310,13 @@ function shot4H(t, g) {
   nora(g, noraAside(t, 1180, T.asideH));
 }
 function shot4I(t, g) {
+  g.save(); pushIn(g, t, T.cutI, T.cutJ, 1.05, 940, 600);
   plumRoom(g);
   const z = 1 + 0.02 * ramp(t, T.cutI, 30, x => x);
   K.choirPoster(g, 600, 470, 1.6 * z, {});
   K.ticketBars(g, { xs: [1010], top: TICK24.top, w: TICK24.w, floorY: FLOOR24, u: ramp(t, T.tickI, 4, easeOut) });
   nora(g, noraAside(t, 1240, T.asideI));
+  g.restore();
 }
 // ------------------------------------------------------------------ 4J-4L the birthdays
 function kitchenWide(t, g, v, step, tickets, noraOpts, sing) {
@@ -347,6 +361,30 @@ function shot4N(t, g) {
   const cam = camOf('classroom', 'row26'), tl = t - T.cutN;
   const R = roomAt(g, 'classroom', cam, { t, sitter: C.classSitter({ laugh: 1, t: tl, each: (d, id) => (id === 'boy' ? { laugh: 1, t: tl } : null) }) });
   R.front(); row26Nora(g, R, t); rowBars(g, 'classroom', cam, R);
+  sourceCardC(g, t, T.cardC);
+}
+// Hofmann & Hay's source card on "Avoidance can protect you.": K.sourceCard has only A, B and D (requested in
+// REQUESTS.md), so it is drawn here with the kit card's measures: 62 px high, 22 px padding, an 8 px forest bar, Lato
+// 700 / 400 at 26 px, at (96, 54), wiping in from the left over 2 drawings, whole words only. STORY.md spells it.
+const SRC_C = [['Hofmann', 1], ['& Hay', 1], ['(2018)', 1], ['\u00b7 Journal of Anxiety Disorders', 0]];
+function sourceCardC(g, t, t0) {
+  const d = dk(t, t0); if (d < 0) return;
+  const pad = 22, bar = 8, h = 62, k = d >= 2 ? 1 : 1 - Math.pow(1 - (d + 1) / 3, 2), text = SRC_C.map(u => u[0]).join(' ');
+  g.save(); g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  BDR.font(g, 'source'); const sp = g.measureText('a a').width - 2 * g.measureText('a').width;
+  let cx = bar + pad; const U = SRC_C.map(([str, bold]) => { BDR.font(g, bold ? 'source' : 'sourceJ'); const w = g.measureText(str).width, u = { str, bold, x: cx, w }; cx += w + sp; return u; });
+  const w = cx - sp + pad + 8;
+  g.translate(96, 54);
+  const ea = BDR.edgeAlpha(g, 0, 0, w, h, text);
+  if (ea > 0) {
+    g.globalAlpha *= ea;
+    g.beginPath(); g.rect(-2, -2, (w + 4) * k, h + 4); g.clip();
+    g.fillStyle = TOK.line; g.beginPath(); g.roundRect(0, 0, w, h, 6); g.fill();
+    g.fillStyle = TOK.forest; g.fillRect(0, 0, bar, h);
+    const edge = -2 + (w + 4) * k - 2;
+    for (const u of U) { if (k < 1 && u.x + u.w > edge) continue; BDR.font(g, u.bold ? 'source' : 'sourceJ'); g.fillStyle = TOK.ink; g.fillText(u.str, u.x, 41); }
+  }
+  g.restore();
 }
 function shot4O(t, g) {
   const cam = camOf('familyKitchen', 'row26'), R = roomAt(g, 'familyKitchen', cam, { variant: 2, t });
@@ -360,8 +398,10 @@ function shot4P(t, g) {
 const BEAT_S = 0.75;
 function pulseAt(t) { const k = D12(t - T.cutQ) % 9; return k < 2 ? 1 : 0.55; }   // one beat every 9 drawings (.75 s)
 function shot4Q(t, g) {
+  g.save(); pushIn(g, t, T.cutQ, T.cutR, 1.05, 960, 520);
   field(g, TOK.night);
   handPhone(g, { screen: 'recorder', state: 'stopped', pulse: pulseAt(t), t });
+  g.restore();
 }
 // ------------------------------------------------------------------ 4R the machine shuffles aside; the console
 const MS = 4.8;   // the machine's size in its own space (as Acts 2-3)
@@ -384,32 +424,38 @@ function D_CUES() {
   if (DC) return DC;
   const r = x => Math.round((x - T.D0) * 1000) / 1000;
   const close = q12(w0('N28c', 'Did')), q = q12(w0('N28c', 'anxious'));
-  DC = { open: 0, source: r(q12(w0('N28a', 'twenty'))), axis: 1.0, title: 1.5,
-    labels: { excited: r(q12(w0('N28b', 'excited'))), anxious: r(q12(w0('N28b', 'anxious'))), none: r(q12(w0('N28b', 'nothing'))) },
-    excited: r(q12(w0('N28b', 'excited', 2))), none: r(q12(w0('N28b', 'highest'))), anxious: r(q12(w0('N28b', 'average'))),
+  // each bar rises as its condition is spoken (its label pops with it); Brooks's card on "asked" (the year and her
+  // name have left the voice); the finding on N29's first word (its first sentence, which said it, is cut)
+  const ex = r(q12(w0('N28b', 'excited'))), an = r(q12(w0('N28b', 'anxious'))), no = r(q12(w0('N28b', 'nothing')));
+  DC = { open: 0, source: r(q12(w0('N28a', 'asked'))), axis: 1.0, title: 1.5,
+    labels: { excited: ex, anxious: an, none: no }, excited: ex, anxious: an, none: no,
     highest: r(q12(w0('N28b', 'highest'))), note: r(q12(w0('N28b', 'score'))),
-    close: r(close), question: r(q), scale: r(q + 0.5), finding: r(q12(w0('N29', 'clear'))) };
+    close: r(close), question: r(q), scale: r(q + 0.5), finding: r(q12(EP.LINE('N29').t0)) };
   return DC;
 }
-// row 28b: what each group said, in a small speech bubble over its bar's label, from its words until its bar rises
-// (the bars stand EXCITED, NO STATEMENT, ANXIOUS; the silent group's bubble is an ellipsis)
+// row 28b: what each group said, in a small speech bubble over its bar's label from its words; when its bar rises it
+// rides up on it, over the number, until the chart closes (the bars stand EXCITED, NO STATEMENT, ANXIOUS; the silent
+// group's bubble is an ellipsis)
 const SAID = [['excited', 'I am excited.', 'I', 1], ['none', '\u2026', 'nothing', 1], ['anxious', 'I am anxious.', 'I', 2]];
 const saidAt = i => q12(w0('N28b', SAID[i][2], SAID[i][3]));
 function saidBubbles(g, D, t, c) {
-  if (!D || !D.axis) return;
-  const k = D.axis.w / 1260, X = x => D.axis.x + (x - 470) * k, Y = y => D.axis.y + (y - 290) * k;   // Study D's design space -> page
+  if (!D || !D.axis || t >= q12(T.D0 + c.close) - 1e-6) return;   // they go as the chart closes
+  const k = D.axis.w / 1260, X = x => D.axis.x + (x - 470) * k, Y = y => D.axis.y + (y - 290) * k, dY = y => (y - D.axis.y) / k + 290;   // Study D's design space <-> page
   SAID.forEach((s, i) => {
-    const dIn = dk(t, saidAt(i)), dOut = dk(t, q12(T.D0 + c[s[0]]));
-    if (dIn < 0 || dOut >= -1) return;                       // gone the drawing before its bar starts to rise
-    const sc = dOut === -2 ? 0.6 : dIn === 0 ? 0.72 : dIn === 1 ? 1.07 : 1, cx = 470 + 420 * (i + 0.5), tip = 776;
+    const dIn = dk(t, saidAt(i)); if (dIn < 0) return;
+    const b = D.bars[i], tip = Math.min(776, b ? dY(b.top.y) - 80 : 776);   // NO STATEMENT's stays clear of the MEAN ACCURACY tag
+    const sc = dIn === 0 ? 0.72 : dIn === 1 ? 1.07 : 1, cx = 470 + 420 * (i + 0.5);
     g.save(); g.translate(X(cx), Y(tip)); g.scale(k * sc, k * sc);
     BDR.font(g, 'count', 40); g.textBaseline = 'middle'; g.textAlign = 'center';
-    const w = Math.max(96, g.measureText(s[1]).width + 64), h = 78, by = -112;
-    g.lineJoin = 'round'; g.lineWidth = 3.5; g.strokeStyle = TOK.forest; g.fillStyle = TOK.paper;
-    g.beginPath(); g.roundRect(-w / 2, by - h / 2, w, h, h / 2); g.moveTo(-18, by + h / 2 - 2); g.lineTo(0, 0); g.lineTo(16, by + h / 2 - 2);
-    g.fill(); g.stroke();
-    g.beginPath(); g.rect(-20, by + h / 2 - 6, 38, 5); g.fill();   // the tail joins the bubble without a line across it
-    g.fillStyle = TOK.ink; g.fillText(s[1], 0, by + 2);
+    const w = Math.max(96, g.measureText(s[1]).width + 64), h = 72, by = -64;
+    const ea = BDR.edgeAlpha(g, -w / 2, by - h / 2, w, h, s[1]);
+    if (ea > 0) {
+      g.globalAlpha *= ea; g.lineJoin = 'round'; g.lineWidth = 3.5; g.strokeStyle = TOK.forest; g.fillStyle = TOK.paper;
+      g.beginPath(); g.roundRect(-w / 2, by - h / 2, w, h, h / 2); g.moveTo(-12, by + h / 2 - 2); g.lineTo(0, 0); g.lineTo(10, by + h / 2 - 2);
+      g.fill(); g.stroke();
+      g.beginPath(); g.rect(-14, by + h / 2 - 6, 26, 5); g.fill();   // the tail joins the bubble without a line across it
+      g.fillStyle = TOK.ink; g.fillText(s[1], 0, by + 2);
+    }
     g.restore();
   });
 }
@@ -418,7 +464,7 @@ function shot4S(t, g) {
   const z = shut ? 1 + 0.03 * ramp(t, T.D0 + c.close + 4 / 12, 120, x => x) : 1;   // after the chart closes: a slow drift on the question
   field(g, TOK.cream);
   g.save(); g.translate(960, 520); g.scale(z, z); g.translate(-960, -520);
-  const D = K.studyD(g, null, { t: tl, cues: c });
+  const D = K.studyD(g, null, { t: tl, cues: c, drift: { max: 0.05 } });   // a slow push on the chart (the kit's drift, axis to close; the card stays put)
   if (!shut) saidBubbles(g, D, t, c);
   g.restore();
 }
@@ -494,8 +540,9 @@ function buildCues() {
   S.cue('hand.in', T.handIn, 'foley', 'a hand reaches in with the camera', { x: 500, anchor: 'N25 "hands" - 8 drawings' });
   S.cue('camera.take', T.takeHas, 'foley', 'she has the camera (a small handling sound)', { x: 870, anchor: a(0, 'N25', 'She') });
   S.cue('smile', T.smile, 'sync', 'her relieved smile (held too long)', { x: 870, anchor: a(0, 'N25', 'relief') });
-  S.cue('cam.pullout', T.pull0, 'camera', 'pull out to the room; the tickets stand up as bars', { x: 960, anchor: 'hold after N25 + .4' });
-  S.cue('bars.up', T.pull0, 'foley', 'the bars stand up across the room (soft card knocks, staggered over 9 drawings)', { x: 960, anchor: 'hold after N25 + .4' });
+  S.cue('cam.pullout', T.pull0, 'camera', 'pull out to the room; the tickets stand up as bars', { x: 960, anchor: 'hold after N25 + .4, or 20 drawings before the 4N cut' });
+  S.cue('bars.up', T.pull0, 'foley', 'the bars stand up across the room (soft card knocks, staggered over 9 drawings)', { x: 960, anchor: 'hold after N25 + .4, or 20 drawings before the 4N cut' });
+  S.cue('card.C', T.cardC, 'sync', 'Hofmann & Hay\'s source card wipes in', { x: 400, anchor: a(0, 'N26', 'avoidance') });
   S.cue('class.laugh', T.cutN + 0.25, 'foley', 'the class laughs behind the bars (the one laugh, room echo)', { x: 500, anchor: a(0, 'N26', 'avoidance') });
   for (const [id, t0, t1] of [['4E', T.cutE, T.cutF], ['4P', T.cutP, T.cutQ]]) {   // the fan's ticks in the bedroom shots
     for (let d = D12(t0); d < D12(t1); d++) { const tk = K.fanTick(d / 12, true); if (tk.tick) S.cue('fan.' + id + '.' + d, d / 12, 'foley', 'the fan ticks', { x: 1700 }); }
@@ -504,12 +551,13 @@ function buildCues() {
   S.cue('machine.squeak', T.walk0, 'foley', 'one small squeak as the machine shuffles aside', { x: 800, anchor: a(0, 'N27', "Let's") });
   for (let i = 0; i < 4; i++) S.cue('machine.step.' + (i + 1), T.walk0 + i * T.walkN / 4 / 12, 'foley', 'a small brass step', { x: 960 - 122 * i });
   S.cue('console.in', T.console0, 'foley', 'the karaoke console slides in along the counter', { x: 1400, anchor: a(0, 'N27', 'karaoke') });
-  S.cue('display.open', T.D0, 'foley', 'the score display opens out of the console screen; the lab tone under the study', { x: 960, anchor: a(0, 'N28a', 'For') });
+  S.cue('display.open', T.D0, 'foley', 'the score display opens out of the console screen; the lab tone under the study', { x: 960, anchor: 'N28a first word' });
   const c = D_CUES();
+  S.cue('card.D', T.D0 + c.source, 'sync', 'Brooks\'s source card wipes in', { x: 400, anchor: a(0, 'N28a', 'asked') });
   SAID.forEach((s, i) => S.cue('said.' + s[0], saidAt(i), 'sync', 'a small speech bubble pops over ' + s[0].toUpperCase() + ': ' + s[1], { x: 470 + 420 * (i + 0.5), anchor: 'N28b "' + s[2] + '"' + (s[3] > 1 ? ' (2nd)' : '') }));
-  for (const k of ['excited', 'none', 'anxious']) S.cue('bar.' + k, T.D0 + c[k], 'sync', 'the ' + k + ' bar rises (4 drawings)', { x: 960 });
+  for (const [k, wd, x] of [['excited', 'excited', 680], ['anxious', 'anxious', 1520], ['none', 'nothing', 1100]]) S.cue('bar.' + k, T.D0 + c[k], 'sync', 'the ' + k + ' bar rises as it is spoken (4 drawings)', { x, anchor: a(0, 'N28b', wd) });
   S.cue('display.close', T.D0 + c.close, 'foley', 'the display closes', { x: 960, anchor: a(0, 'N28c', 'Did') });
-  S.cue('finding', T.D0 + c.finding, 'sync', 'No clear difference in reported anxiety', { x: 960, anchor: a(0, 'N29', 'clear') });
+  S.cue('finding', T.D0 + c.finding, 'sync', 'No clear difference in reported anxiety', { x: 960, anchor: 'N29 first word' });
   S.cue('tuck', T.tuck0, 'foley', 'the arm lowers its ticket (a brass joint)', { x: 600, anchor: a(0, 'N29', 'awkward') });
   S.cue('tuck.in', T.tuck0 + T.tuckN / 12, 'foley', 'the ticket goes under the counter (a paper slide)', { x: 550 });
   S.cue('draft.close', T.close, 'foley', 'the draft closes', { x: 960, anchor: a(0, 'N30', 'close') });

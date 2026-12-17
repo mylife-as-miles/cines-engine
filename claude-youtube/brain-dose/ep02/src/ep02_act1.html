@@ -9,27 +9,28 @@
   canvas #c 1920x1080; window.draw('act1', t) on the EPISODE clock; window.CUES; window.BOARD; window.READY).
   Every beat hangs on a word or a hold (EP.W / EP.say / EP.hold / EP.cutAfter); drawings on 2s; deterministic.
 
-  Shots (cuts only, no dissolves; = marks a match cut)
-    1A  black, then the record light pops on (one flat ring): it is the record dot on Nora's phone, filling the frame.
-        On "Imagine" a log pull back on 2s finds the phone recording on its stand in her bedroom and her, 28, on the
-        chair facing it (landed on "who", 2.67 s). On "avoiding" a push back in to the dot brings it to r 130 at the
-        frame's centre on the last drawing before the cut on "When".
-    1B  = the light is the red button on Nora's uniform at twelve (same place, same size); a log pull back on 2s reveals
-        her at the front of the classroom and the class at their desks. In the hold she sings the six notes, a mouth on
-        each syllable.
-    1C  on "me": the boy in the second row laughs (e2_boy_laugh), a hand over his mouth; nobody else does.
-    1D  "Someone laughed.": noraFace at twelve on moss, stopped on the "me" mouth, eyes down. Nothing else moves but a breath.
-    2A  = "Sixteen": noraFace at 28, same place and size, the "me" mouth for half a second; then it closes.
-    2B  "recording": the bedroom, medium: Nora on the chair, the phone recording on its stand. In the hold she sings the
-        same six notes; on "me" the same laugh; she stops and her eyes go to the room behind her. A slow creep in.
-    2C  "The room is empty.": the master, wide. One chair, one person. She takes the phone off the stand (it stops).
+  Shots in the v4 narration order (cuts only, no dissolves; = marks a match cut). v4: [the head, about 2.5 s, no
+  narration: her sung attempt] N02b, N03, N01a from "When", [the sung hold at twelve], N01b, N04 ... N01a's first
+  sentence ("Imagine a woman ...") and N02a ("Sixteen years later ...") are cut, and with them the record light (old
+  1A), the mouth match (old 2A) and the light-to-button match cut. Shot ids keep their old row letters.
+    2B  frame 0: the bedroom at 2 a.m., the still wide, mid-note: Nora on the chair singing into the phone recording on
+        its stand; a slow push in. On "me" the same laugh: the note stops, her eyes go to the room behind her.
+    2G  "that laugh": a smash cut, 14 frames, to the boy's gap-tooth grin on moss (7B's drawing, settling into place).
+    2C  back to the empty room, the wide: one chair, one person. After "empty." she takes the phone off the stand.
     3A  row 3, cams.behind: she holds the phone; on "sixteen years ago" a school desk (moss, ink line) slides into the
         empty floor behind her and stops.
     3B  "for you today?": close, her thumb held over the bin icon (noraHand round the recorder, s 6).
-    4A  "Cut back two minutes": the message screen, close: ELLIE • little sister and one voice message; a push in; on
-        "nine days" her thumb comes to the play mark; on "this." it presses.
-    4B  the hold: Ellie's kitchen: Ellie with the baby on her shoulder; her thumb taps twice; the baby cries.
-    4C  back on Nora's phone: she pauses it; the bubble stops part-way.
+    1B  "When": a cut to the red button on her uniform at twelve (r 130 at the centre); a log pull back on 2s reveals
+        her at the front of the classroom, landing on "classmates". In the hold she sings the six notes; on "me" the
+        laugh, and she freezes (e2_n12_freeze), the mouth still open.
+    1C  "Someone laughed.": the boy in the second row laughs (e2_boy_laugh), his "ha" on "laughed", a hand over his mouth.
+    1D  her face at twelve on moss, stopped on the "me" mouth, eyes down, in the air before N04 (no 1D when that air
+        is under 10 frames).
+    4A  N04: the message screen, readable at once: Ellie's text and her voice message; her thumb comes to the play
+        mark on "sing" and presses just before "nine".
+    4B  "nine days": Ellie's kitchen, a slow push: Ellie with the baby on her shoulder (the message playing); in the
+        hold her thumb taps twice and the baby cries.
+    4C  back on Nora's phone: she pauses it; the bubble stops part-way (no 4C when the hold after N04 has no room).
     5A  row 5: the message screen, the text: Still awake? Can you send the boat song? (and the paused voice message).
     5B  "Nora plays back": the bedroom, medium (cams.behind): play on "plays"; the hold: "car-ry me" runs under the
         playhead, a bus light crosses the blind, she waits for the laugh (her eyes go back) and it does not come; a breath.
@@ -87,43 +88,40 @@ const sing = (t, lit) => C.noraSing(fl12(t) - lit, SONG).sing;
 
 // ------------------------------------------------------------------ the timeline: every beat hangs on a word or a hold
 const T = { start: A.t0, end: A.t1 };
-// row 1: the record light, the button, the class, the laugh
-T.lightOn = EP.ev(w0('N01a', 'Imagine') / 2);                 // half-way through the head's silence, black before it
-T.pull0 = q12(w0('N01a', 'Imagine'));                         // pull back off the light: her phone, her room, her
-T.pull1 = q12(w0('N01a', 'who'));                             // ... landed: "a woman who"
-T.push0 = q12(w0('N01a', 'avoiding'));                        // push back in to the dot for the match cut on "When"
-T.cut1B = cutOn(w0('N01a', 'When'));                          // MATCH CUT: the light is the red button
-T.pullEnd = q12(w0('N01a', 'classmates') + 0.25);             // the pull back lands on "classmates"
-const H1 = hold('N01a');
-T.lit1 = EP.ev(H1.t0 + 0.25);                                 // Nora at twelve: "Lit" (the six notes, EP.SONG)
-T.me1 = T.lit1 + SONG.at[5];                                  // "me": the boy laughs
-T.cutBoy = EP.ev(T.me1);
-T.boyStart = T.cutBoy - 10 / 24;                              // e2_boy_laugh: drawing 2 ("ha") lands on "me"
-T.cutFace12 = cutOn(w0('N01b', 'Someone'));                   // "Someone laughed.": her face, stopped on "me"
-// row 2: the match on the mouth, the bedroom, the same six notes, the same laugh, the empty room
-T.cutFace28 = cutOn(w0('N02a', 'Sixteen'));                   // MATCH CUT on the mouth: 12 -> 28
-T.cutBed2 = cutOn(w0('N02a', 'recording'));                   // the bedroom, medium
-const H2 = hold('N02a');
-T.lit2 = EP.ev(H2.t0 + 0.25);
-T.me2 = T.lit2 + SONG.at[5];                                  // the same laugh
-T.cutWide2 = cutOn(say('N02b', 'The room is empty').t0);                        // "The room is empty.": the master
+// v4 order: [the head: her sung attempt] N02b, N03, N01a from "When", [the sung hold at twelve], N01b, N04 ...
+// row 2 first: the bedroom at 2 a.m., mid-note; the same laugh; the grin; the empty room
+T.lit2 = LINEt0('N02b') - SONG.six;                           // V4: her attempt's "me" ends as N02b starts (frame 0 is mid-phrase)
+T.me2 = T.lit2 + SONG.at[5];                                  // the same laugh: the note stops
+T.grin = cutOn(w0('N02b', 'laugh'));                          // SMASH CUT on "that laugh": the gap-tooth grin ...
+T.grinEnd = T.grin + 14 / 24;                                 // ... 14 frames, then back to the empty room
 T.take = EP.ev(w1('N02b', 'empty'));                          // she takes the phone off its stand (the recording stops)
 // row 3: the bin, the desk
 T.cut3 = cutOn(LINEt0('N03'));
 T.desk = q12(w0('N03', 'sixteen'));                           // a school desk slides in ...
 T.deskN = 10;                                                 // ... over 10 drawings, stopping on "ago"
 T.cut3B = cutOn(w0('N03', 'for'));                            // "for you today?": the thumb over the bin
-// row 4: two minutes earlier, Ellie's message
-T.cut4 = EP.cutAfter('N03');
-T.playMark = q12(w0('N04', 'nine'));                          // her thumb comes to the play mark
-T.press4 = q12(w0('N04', 'this'));                            // ... and presses on "this."
+// row 1: the button, the class, the six notes, the laugh
+T.cut1B = cutOn(w0('N01a', 'When'));                          // the red button on her uniform
+T.pullEnd = q12(w0('N01a', 'classmates') + 0.25);             // the pull back lands on "classmates"
+const H1 = hold('N01a');
+T.lit1 = EP.ev(H1.t0 + 0.25);                                 // Nora at twelve: "Lit" (the six notes, EP.SONG)
+T.me1 = T.lit1 + SONG.at[5];                                  // "me": the laugh; she freezes
+T.cutBoy = cutOn(w0('N01b', 'Someone'));                      // "Someone laughed.": the boy ...
+T.boyStart = EP.ev(w0('N01b', 'laughed') - EP.frameOfDrawing('e2_boy_laugh', 2) / FPS);   // ... his "ha" (drawing 2) on "laughed"
+T.cut4 = cutOn(LINEt0('N04'));
+T.cutFace12 = cutOn(w1('N01b', 'laughed') + 0.1);             // her face, in the air before N04 ...
+if (T.cut4 - T.cutFace12 < 10 / 24) T.cutFace12 = T.cut4;      // ... none when that air is under 10 frames
+// row 4: Ellie's message
+T.playMark = q12(w0('N04', 'sing'));                          // her thumb comes to the play mark ...
+T.cutEllie = cutOn(w0('N04', 'nine'));                        // "nine days": Ellie and the baby
+T.press4 = T.cutEllie - 4 / 24;                               // ... and presses play as the cut comes
 const H4 = hold('N04');
-T.cutKitchen = EP.ev(H4.t0 + 0.08);                           // the hold: what the message holds
-T.tap = T.cutKitchen;                                         // two taps (C.twoTaps): contacts at +.25 and +.25 + TAPGAP
+T.tap = EP.ev(H4.t0 + 0.08);                                  // the hold: two taps (C.twoTaps): contacts at +.25 and +.25 + TAPGAP
 T.TAPGAP = 0.32;                                              // SHOTS.md: two taps 0.32 s apart until Sound publishes the spacing
 T.tapHits = [T.tap + 0.25, T.tap + 0.25 + Math.max(4, Math.round(T.TAPGAP * 24)) / 24];
 T.cry = q12(T.tapHits[1] + 0.25);                             // the baby, very awake, cries
 T.cutPause = EP.ev(H4.t1 - 0.85);                             // back on Nora's phone ...
+if (T.cutPause < T.cry + 0.5) T.cutPause = cutOn(LINEt0('N05'));   // ... (no 4C when the hold has no room for it)
 T.pause = T.cutPause + 4 / 24;                                // ... as she pauses it: the bubble stops part-way
 // row 5: the text; the playback
 T.cut5 = cutOn(LINEt0('N05'));
@@ -152,17 +150,16 @@ function LINEt0(id) { return EP.LINE(id).t0; }
 
 // ------------------------------------------------------------------ shots (cuts), in order
 const SHOTS = [
-  { id: '1A', t0: A.t0, what: 'black, then the record light: pull back to her phone recording on its stand, Nora on the chair; push back in to the dot' },
-  { id: '1B', t0: T.cut1B, what: 'MATCH CUT: the red button on her uniform; pull back: Nora at twelve, the class; she sings six notes' },
-  { id: '1C', t0: T.cutBoy, what: 'on "me": the boy in the second row laughs' },
-  { id: '1D', t0: T.cutFace12, what: 'Someone laughed: her face at twelve, stopped on the "me" mouth' },
-  { id: '2A', t0: T.cutFace28, what: 'MATCH CUT on the mouth: her face at 28' },
-  { id: '2B', t0: T.cutBed2, what: 'the bedroom, medium: she records; the same six notes, the same laugh; her eyes go to the room' },
-  { id: '2C', t0: T.cutWide2, what: 'the master: one chair, one person; she takes the phone off the stand' },
+  { id: '2B', t0: A.t0, what: 'frame 0, mid-note: the still wide, Nora singing into the phone on its stand; a slow push; the same laugh on "me"' },
+  { id: '2G', t0: T.grin, what: 'SMASH CUT on "laugh": the gap-tooth grin on moss, 14 frames' },
+  { id: '2C', t0: T.grinEnd, what: 'back to the empty room, wide: one chair, one person; she takes the phone off the stand' },
   { id: '3A', t0: T.cut3, what: 'she holds the phone; a school desk slides into the floor behind her' },
   { id: '3B', t0: T.cut3B, what: 'close: her thumb over the bin icon' },
-  { id: '4A', t0: T.cut4, what: 'two minutes earlier: ELLIE • little sister, one voice message; thumb to play; press' },
-  { id: '4B', t0: T.cutKitchen, what: "Ellie's kitchen: two taps, the baby cries" },
+  { id: '1B', t0: T.cut1B, what: '"When": the red button on her uniform; pull back: Nora at twelve, the class; six notes; she freezes on "me"' },
+  { id: '1C', t0: T.cutBoy, what: '"Someone laughed": the boy in the second row laughs' },
+  { id: '1D', t0: T.cutFace12, what: 'her face at twelve, stopped on the "me" mouth' },
+  { id: '4A', t0: T.cut4, what: "Nora's phone: Ellie's text and voice message; thumb to play; press" },
+  { id: '4B', t0: T.cutEllie, what: '"nine days": Ellie and the baby in her kitchen; two taps, the baby cries' },
   { id: '4C', t0: T.cutPause, what: "Nora's phone: she pauses it, the bubble stops part-way" },
   { id: '5A', t0: T.cut5, what: 'the text: Still awake? Can you send the boat song?' },
   { id: '5B', t0: T.cut5B, what: 'the bedroom: play; car-ry me; a bus light crosses the blind; no laugh' },
@@ -170,7 +167,8 @@ const SHOTS = [
   { id: '7A', t0: T.cut7, what: 'the master: the single desk becomes a classroom of desks' },
   { id: '7B', t0: T.cutSmile, what: "the gap between the boy's front teeth, a hand-drawn smile on moss" },
   { id: '7C', t0: T.cutSlats, what: 'MATCH CUT: the gap between two slats of her blind; pull back to the master with the desks' },
-];
+].filter((s, i, a) => i + 1 === a.length || Math.abs(a[i + 1].t0 - s.t0) > 1e-6);   // a shot with no room is left out
+if (SHOTS.some((s, i) => i && s.t0 < SHOTS[i - 1].t0)) console.warn('act 1: the shots are out of time order: vo_timing.js is not the v4 cut yet');
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
 const shotEnd = id => { const i = SHOTS.findIndex(s => s.id === id); return i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : A.t1; };
 
@@ -187,13 +185,14 @@ const CAM1 = {
 const n12Perf = EP.perform([
   EP.HOLD(T.cut1B, 'e2_n12_stand', 0),                         // held still while the camera pulls off the button
   EP.PLAY(T.pullEnd, 'e2_n12_stand'),
+  EP.PLAY(EP.ev(T.me1), 'e2_n12_freeze'),                      // the laugh on "me": the note stops, she freezes
 ]);
 function shot1B(t, g) {
   const cam = fl12(t) < T.pullEnd ? logMove(t, T.cut1B, T.pullEnd, CAM1.btn, CAM1.land, BTN, u => smooth(Math.pow(u, 0.8)))
     : camLerp(t, T.lit1 - 0.4, T.cutBoy, CAM1.land, CAM1.sing, smooth);
   const R = K.classroom(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: LWz(cam.scale), t: fl12(t), sitter: C.classSitter({ look: 1, t: fl12(t) }) });
   const mk = R.anchors.front, o = n12Perf(fl12(t));
-  if (fl12(t) >= T.lit1 - 0.4) o.sing = sing(t, T.lit1);
+  if (fl12(t) >= T.lit1 - 0.4) o.sing = fl12(t) < T.me1 ? sing(t, T.lit1) : 5;   // frozen on the "me" mouth
   C.figure(g, 'nora12', Object.assign({ x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing }, o));
   R.front();
 }
@@ -209,11 +208,6 @@ function shot1D(t, g) {
   field(g, TOK.moss);
   C.noraFace(g, Object.assign({ age: 12, sing: 5, eyes: 'down', blink: false, t: fl12(t) - T.cutFace12 }, FACE));
 }
-function shot2A(t, g) {
-  field(g, TOK.night);
-  const k = D12(t) - D12(T.cutFace28);
-  C.noraFace(g, Object.assign({ age: 28, t: fl12(t) - T.cutFace28 }, FACE, k < 6 ? { sing: 5, blink: false } : { mouth: 'rest', expr: 'calm' }));
-}
 
 // ------------------------------------------------------------------ the bedroom (rows 2, 3, 5, 7)
 const BR0 = K.bedroom.at({ x: 0, y: 0, scale: 1 }).anchors;
@@ -225,18 +219,17 @@ function nora28(g, R, opts) {
   const seat = R.anchors.chair;
   return C.figure(g, 'nora28', Object.assign({ seat, scale: seat.s }, opts));
 }
-// row 2: she records, sings, hears the laugh, looks behind her; then (wide) takes the phone
+// row 2 (the open): mid-note at frame 0, the laugh on "me", her eyes to the room behind her; then she takes the phone
 const n28Row2 = EP.perform([
-  EP.PLAY(T.cutBed2, 'e2_n28_chair'),
-  EP.PLAY(EP.ev(T.lit2 - 0.4), 'e2_n28_chair_sing'),
+  EP.PLAY(T.start, 'e2_n28_chair_sing'),
   EP.PLAY(EP.ev(T.me2), 'e2_n28_chair_laugh'),
   EP.PLAY(T.take, 'e2_n28_chair_take'),
   EP.PLAY(T.take + EP.poseLen('e2_n28_chair_take') / FPS, 'e2_n28_chair_phone'),
 ]);
 const REC = (t, state) => ({ screen: 'recorder', state, t: fl12(t) });
-const BEDCAM2 = { a: camOf('bedroom', 'nora'), b: fr0(995, 610, 2.05) };
+const OPEN = { a: camOf('bedroom', 'wide'), b: fr0(985, 600, 1.3) };   // the still wide, a slow push in to the grin
 function shot2B(t, g) {
-  const cam = camLerp(t, T.lit2 - 0.4, T.cutWide2, BEDCAM2.a, BEDCAM2.b, smooth);
+  const cam = camLerp(t, T.start, T.grin, OPEN.a, OPEN.b, u => u);
   const R = bedroom(g, cam, t, { phoneOpts: REC(t, 'recording') });
   const o = n28Row2(fl12(t));
   if (o.pose === 'e2_n28_chair_sing') o.sing = sing(t, T.lit2);
@@ -292,33 +285,34 @@ function msgThumb(t, x, y, s) {   // her thumb: resting, then to the play mark o
     return { thumb: ph.play, press: k >= 0 && k < 4 ? 1 : 0 };
   };
 }
-const MSGPOS = { x: 960, y: 560 };
-function shot4A(t, g) {
+// the message screen with Ellie's text above her voice message, framed on the two bubbles (as 5A)
+const msgAt = s => ({ x: 960 - TXT0.cx * s, y: 470 - TXT0.cy * s });
+function shot4A(t, g) {   // readable at once: the text and the voice message; her thumb to play; the press
   field(g, TOK.night);
-  const s = lerp(8.2, 10, smooth(clamp((fl12(t) - T.cut4) / (T.playMark - T.cut4), 0, 1)));
+  const s = lerp(10, 10.4, smooth(clamp((fl12(t) - T.cut4) / (T.cutEllie - T.cut4), 0, 1))), m = msgAt(s);
   const playing = fl12(t) >= T.press4;
-  handPhone(g, MSGPOS.x, MSGPOS.y, s, MSG(t, playing, voiceU(t), false), msgThumb(t, MSGPOS.x, MSGPOS.y, s));
+  handPhone(g, m.x, m.y, s, MSG(t, playing, voiceU(t), true), msgThumb(t, m.x, m.y, s));
 }
-function shot4B(t, g) {
-  const cam = camOf('ellieKitchen', 'ellie');
+const ELLIECAM = (() => { const k = K.ellieKitchen.cams.ellie; return { a: fr0(k.px, k.py, k.z), b: fr0(k.px, k.py - 30, k.z * 1.18) }; })();
+function shot4B(t, g) {   // "nine days": Ellie and the baby; the message plays: two taps, the cry
+  const cam = camLerp(t, T.cutEllie, shotEnd('4B'), ELLIECAM.a, ELLIECAM.b, u => u);
   const R = K.ellieKitchen(g, { x: cam.x, y: cam.y, scale: cam.scale, lw: LWz(cam.scale), t: fl12(t) }), mk = R.anchors.ellie;
   const crying = fl12(t) >= T.cry;
-  C.figure(g, 'ellie', { x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing, pose: 'e2_ellie_sway', t: fl12(t) - T.cutKitchen,
+  C.figure(g, 'ellie', { x: mk.x, y: mk.y, scale: mk.s, facing: mk.facing, pose: 'e2_ellie_sway', t: fl12(t) - T.cutEllie,
     baby: crying ? 'cry' : 'awake', babyT: crying ? fl12(t) - T.cry : fl12(t), tap: fl12(t) - T.tap, tapGap: T.TAPGAP });
   if (R.front) R.front();
 }
 function shot4C(t, g) {
   field(g, TOK.night);
-  const paused = fl12(t) >= T.pause, k = D12(t) - D12(T.pause);
-  handPhone(g, MSGPOS.x, MSGPOS.y, 10, MSG(t, !paused, paused ? U_PAUSE : voiceU(t), false), ph => ({ thumb: ph.play, press: k >= 0 && k < 4 ? 1 : 0 }));
+  const paused = fl12(t) >= T.pause, k = D12(t) - D12(T.pause), m = msgAt(10.4);
+  handPhone(g, m.x, m.y, 10.4, MSG(t, !paused, paused ? U_PAUSE : voiceU(t), true), ph => ({ thumb: ph.play, press: k >= 0 && k < 4 ? 1 : 0 }));
 }
 // row 5: the same screen with Ellie's text above the voice message; framed on the two bubbles
 const TXT0 = (() => { const a = K.phone(dryG, 0, 0, 1, MSG(0, false, U_PAUSE, true)); return { cx: a.text.x, cy: (a.text.y - a.text.h / 2 + a.bubble.y + a.bubble.h / 2) / 2 }; })();   // Machine's rects are by their centre
 function shot5A(t, g) {
   field(g, TOK.night);
-  const s = lerp(10.4, 11.4, smooth(clamp((fl12(t) - T.cut5) / (T.cut5B - T.cut5), 0, 1)));
-  const x = 960 - TXT0.cx * s, y = 470 - TXT0.cy * s;
-  handPhone(g, x, y, s, MSG(t, false, U_PAUSE, true), null);
+  const s = lerp(10.4, 11.4, smooth(clamp((fl12(t) - T.cut5) / (T.cut5B - T.cut5), 0, 1))), m = msgAt(s);
+  handPhone(g, m.x, m.y, s, MSG(t, false, U_PAUSE, true), null);
 }
 // row 5: play, "car-ry me", the bus light, no laugh, a breath
 const n28Row5 = EP.perform([
@@ -377,6 +371,12 @@ const SMILE = (() => {
   const cx = sg.x + sg.w / 2 - (s0.gap.x + s0.gap.w / 2) * w / 1000, cy = se.y - (s0.gap.y + s0.gap.h) * w / 1000;
   return { w, cx, cy, gx: sg.x + sg.w / 2, gy: se.y };
 })();
+// 2G: the smash cut on "laugh": 7B's grin at its last size and place, settling in on 2s
+function shot2G(t, g) {
+  field(g, TOK.moss);
+  const k = lerp(1.06, 1, smooth(clamp((fl12(t) - T.grin) / (T.grinEnd - 1 / 12 - T.grin), 0, 1)));
+  C.gapSmile(g, { x: SMILE.gx + (SMILE.cx - SMILE.gx) * k, y: SMILE.gy + (SMILE.cy - SMILE.gy) * k, w: SMILE.w * k, open: 0.55, gap: 0.6, face: true });
+}
 function shot7B(t, g) {
   field(g, TOK.moss);
   const e = smooth(clamp((fl12(t) - T.cutSmile) / (shotEnd('7B') - 1 / 12 - T.cutSmile), 0, 1)), k = lerp(0.82, 1, e);
@@ -394,33 +394,8 @@ function shot7C(t, g) {
   R.front();
 }
 
-// ------------------------------------------------------------------ row 1: the record light is her phone's
-// The stand phone's record dot as the phone draws it near (its screen from z 1.78 up: the dot at [0, -384], r 34 screen
-// units, .1 px a unit at phone s 1). The set's anchors give the far-off screen's dot, so the near one is worked out here.
-const SP = BR0.standPhone, DOT = { x: SP.x, y: SP.y - 384 * .1 * SP.s, r: 34 * .1 * SP.s };
-const onDot = (r, z) => ({ x: 960 - DOT.x * z, y: 540 - DOT.y * z, scale: z });
-const CAM0 = {
-  close: onDot(100, 100 / DOT.r),                             // the light alone, r 100 at the centre
-  med: fr0(1005, 642, 1.86),                                  // Nora on the chair, the phone on its stand (near screen: z > 1.78)
-  med2: fr0(1012, 634, 1.96),                                 // a creep in while the narration names her
-  end: onDot(LIGHT_R, LIGHT_R / DOT.r),                       // r 130 at the centre = the button at the cut
-};
-function shot1A(t, g) {
-  const tq = fl12(t);
-  if (tq < T.lightOn) { field(g, '#000'); return; }
-  const k = D12(t) - D12(T.lightOn);
-  const cam = tq < T.pull1 ? logMove(t, T.pull0, T.pull1, CAM0.close, CAM0.med, DOT, smooth)
-    : tq < T.push0 ? camLerp(t, T.pull1, T.push0, CAM0.med, CAM0.med2, u => u)
-    : logMove(t, T.push0, T.cut1B - 1 / 12, CAM0.med2, CAM0.end, DOT, smooth);
-  const R = bedroom(g, cam, t, { phoneOpts: { screen: 'recorder', state: 'recording', t: tq, dot: k >= 1 } });
-  nora28(g, R, { pose: 'e2_n28_chair', t: tq - T.lightOn });
-  R.front();
-  // the light pops on over the phone's own dot (the same red, the same size): one flat ring opens
-  if (k < 8) { const z = cam.scale; K.recLight(g, cam.x + DOT.x * z, cam.y + DOT.y * z, DOT.r * z, { on: k < 1 ? 0.6 : 1, ring: (k + 1) / 9 }); }
-}
-
 // ------------------------------------------------------------------ drawing
-const DRAW = { '1A': shot1A, '1B': shot1B, '1C': shot1C, '1D': shot1D, '2A': shot2A, '2B': shot2B, '2C': shot2C, '3A': shot3A, '3B': shot3B,
+const DRAW = { '2B': shot2B, '2G': shot2G, '2C': shot2C, '3A': shot3A, '3B': shot3B, '1B': shot1B, '1C': shot1C, '1D': shot1D,
   '4A': shot4A, '4B': shot4B, '4C': shot4C, '5A': shot5A, '5B': shot5B, '6A': shot6A, '7A': shot7A, '7B': shot7B, '7C': shot7C };
 function drawAct(t, g) {
   const f = Math.floor(t * 24 + 1e-6); if (f < A.f0 || f >= A.f1) return;   // outside this act: black
@@ -432,28 +407,26 @@ function buildCues() {
   const S = EP.cueSheet({ act: ACT_N });
   for (const s of SHOTS) S.cut(s.id, s.t0, s.what);
   const syl = lit => SONG.at.slice(0, 6).map((a, i) => ({ s: SONG.syll[i], note: SONG.note[i], t: EP.r3(lit + a) }));
-  // row 1
-  S.cue('light.on', T.lightOn, 'foley', 'the record light pops on (a soft electric click); black before it', { x: 960, anchor: 'half the head silence before "Imagine"' });
-  S.cue('cam.pull0', T.pull0, 'camera', 'pull back off the record light: her phone recording on its stand, Nora on the chair (log zoom, on 2s)', { x: 1100, until: EP.r3(T.pull1), anchor: '"Imagine" -> "who"' });
-  S.cue('room.open', T.pull0, 'foley', 'the bedroom at 2 a.m. opens up under the narration: room tone, the desk fan (ticks below)', { x: 1100, anchor: '"Imagine"' });
-  S.cue('cam.push0', T.push0, 'camera', 'push back in to the phone\'s record dot: it fills the frame for the match cut on "When"', { x: 1150, until: EP.r3(T.cut1B - 1 / 12), anchor: '"avoiding" -> "When"' });
-  S.cue('cam.pull1', T.cut1B, 'camera', 'pull back off the red button to the classroom (log zoom, on 2s)', { x: 960, until: EP.r3(T.pullEnd), anchor: '"When" -> "classmates"' });
-  S.cue('song.n12', T.lit1, 'song', 'Nora at twelve sings the six notes (audio/sung/picks/nora12_six), unaccompanied, classroom room tone', { x: 1250, pick: 'nora12_six', syllables: syl(T.lit1), anchor: 'hold after N01a + .25 s' });
-  S.cue('laugh.1', T.me1, 'sync', 'ONE child laughs on "me": the boy in the second row (the one laugh recording, short room echo); she stops', { x: 700, anchor: '"me" of the six notes' });
-  // row 2
-  S.cue('match.mouth', T.cutFace28, 'sync', 'match cut on her mouth: twelve -> twenty-eight (no sound of its own)', { x: 960, anchor: '"Sixteen"' });
-  S.cue('rec.room', T.cutBed2, 'foley', 'the bedroom at 2 a.m.: room tone, the desk fan (ticks below); the phone is recording', { x: 1100, anchor: '"recording"' });
-  S.cue('song.n28', T.lit2, 'song', 'Nora at 28 sings the same six notes, first attempt (audio/sung/picks/nora28_attempt1_six), into the phone', { x: 1000, pick: 'nora28_attempt1_six', syllables: syl(T.lit2), anchor: 'hold after N02a + .25 s' });
-  S.cue('laugh.2', T.me2, 'sync', 'the SAME laugh on "me" (same recording, the classroom echo, a touch further away): it is in her head, not the room', { x: 700, anchor: '"me" of the six notes' });
+  // row 2 (the open, v4)
+  S.cue('room.open', T.start, 'foley', 'frame 0: the bedroom at 2 a.m., room tone, the desk fan (ticks below); the phone is recording', { x: 1100, anchor: 'the head of the act' });
+  S.cue('song.n28', Math.max(T.start, T.lit2), 'song', 'Nora at 28 sings her first attempt into the phone (audio/sung/picks/nora28_attempt1_six), already mid-phrase at frame 0: start the pick pickIn s in', { x: 1000, pick: 'nora28_attempt1_six', pickIn: EP.r3(Math.max(0, T.start - T.lit2)), syllables: syl(T.lit2).filter(q => q.t >= T.start), anchor: 'V4: "me" ends as N02b starts' });
+  S.cue('cam.open', T.start, 'camera', 'a slow push in on the still wide', { x: 985, until: EP.r3(T.grin), anchor: 'frame 0 -> "laugh"' });
+  S.cue('laugh.2', T.me2, 'sync', 'the SAME laugh on "me" (same recording, the classroom echo, a touch further away): her note stops; it is in her head, not the room', { x: 700, anchor: '"me" of her attempt' });
+  S.cue('grin.cut', T.grin, 'sync', 'SMASH CUT on "laugh": the gap-tooth grin for 14 frames, then back to the empty room (a hit of the laugh\'s echo here is Sound\'s call)', { x: 960, until: EP.r3(T.grinEnd), anchor: '"that laugh"' });
   S.cue('rec.stop', T.take + 6 / 24, 'foley', 'she lifts the phone off its stand: a small plastic tick; the recording stops', { x: 1150, anchor: 'after "empty."' });
   // row 3
   S.cue('desk.slide', T.desk, 'foley', 'a school desk slides into the empty floor behind her (wooden legs on boards, short) and stops', { x: 300, until: EP.r3(T.desk + T.deskN / 12), anchor: '"sixteen years ago"' });
+  // row 1 (after row 3 in v4)
+  S.cue('cam.pull1', T.cut1B, 'camera', 'a cut on "When" to the red button on her uniform, then pull back to the classroom (log zoom, on 2s)', { x: 960, until: EP.r3(T.pullEnd), anchor: '"When" -> "classmates"' });
+  S.cue('song.n12', T.lit1, 'song', 'Nora at twelve sings the six notes (audio/sung/picks/nora12_six), unaccompanied, classroom room tone', { x: 1250, pick: 'nora12_six', syllables: syl(T.lit1), anchor: 'hold after N01a + .25 s' });
+  S.cue('laugh.1', T.me1, 'sync', 'ONE child laughs on "me" (the one laugh recording, short room echo); her note stops and she freezes', { x: 700, anchor: '"me" of the six notes' });
+  S.cue('boy.ha', T.boyStart + EP.frameOfDrawing('e2_boy_laugh', 2) / FPS, 'sync', 'on screen the boy in the second row laughs, his "ha" on "laughed" (picture; a second hit of his laugh is Sound\'s call)', { x: 700, anchor: '"Someone laughed."' });
   // row 4
-  S.cue('msg.thumb', T.playMark, 'sync', 'her thumb comes to the play mark (no sound)', { x: 900, anchor: '"nine days"' });
-  S.cue('msg.play', T.press4 + 1 / 24, 'foley', 'she presses play: a soft screen tap; the voice message starts', { x: 900, anchor: '"this."' });
+  S.cue('msg.thumb', T.playMark, 'sync', 'her thumb comes to the play mark (no sound)', { x: 900, anchor: '"sing"' });
+  S.cue('msg.play', T.press4 + 1 / 24, 'foley', 'she presses play: a soft screen tap; the voice message starts (room tone in Ellie\'s kitchen)', { x: 900, anchor: 'just before "nine"' });
   T.tapHits.forEach((h, i) => S.cue('msg.tap' + (i + 1), h, 'foley', 'in the voice message: Ellie\'s thumb taps her phone (' + (i + 1) + ' of 2, ' + T.TAPGAP + ' s apart: the film\'s two-tap rhythm)', { x: 1000, anchor: 'hold after N04' }));
   S.cue('baby.cry', T.cry, 'foley', 'the baby, nine days old and very awake, cries: it fills the voice message (phone-speaker colour)', { x: 1150, until: EP.r3(T.pause), anchor: 'after the two taps' });
-  S.cue('msg.pause', T.pause, 'sync', 'she pauses it: a soft tap; the cry cuts off mid-breath (let it land)', { x: 900, anchor: 'hold after N04, .85 s before row 5' });
+  S.cue('msg.pause', T.pause, 'sync', T.cutPause < T.cut5 ? 'she pauses it: a soft tap; the cry cuts off mid-breath (let it land)' : 'the cry cuts off as N05 starts (no room in the hold for the pause shot)', { x: 900, anchor: 'hold after N04, .85 s before row 5' });
   // row 5
   S.cue('rec.play', T.playPress, 'foley', 'she presses play on the recorder: a soft tap', { x: 760, anchor: '"plays back"' });
   S.cue('playback.carry', T.carry, 'song', 'the playback: "car-ry me" from the phone speaker (audio/sung/picks/nora28_attempt1_carry_me, 1.78 s); fan and bus in it; NO laugh', { x: 760, pick: 'nora28_attempt1_carry_me', until: EP.r3(T.carryEnd), anchor: 'hold after N05 + .3 s' });
@@ -472,25 +445,25 @@ function buildCues() {
   S.cue('cam.pull7', T.pull7, 'camera', 'pull back from the blind to the master with the desks', { x: 480, until: EP.r3(T.pull7End), anchor: '"a room like this?"' });
   // the bedroom fan's tick (kit/sets.js K.fanTick: the bent blade, one tick every .75 s) in the bedroom shots
   let n = 0;
-  for (const id of ['1A', '2B', '2C', '3A', '3B', '5B', '7A', '7C']) {
-    const s0 = id === '1A' ? T.lightOn : SHOTS.find(s => s.id === id).t0, s1 = shotEnd(id);
+  for (const id of ['2B', '2C', '3A', '3B', '5B', '7A', '7C']) {
+    const sh = SHOTS.find(s => s.id === id); if (!sh) continue;
+    const s0 = sh.t0, s1 = shotEnd(id);
     for (let d = Math.ceil(s0 * 12 - 1e-6); d / 12 < s1 - 1e-6; d++) if (K.fanTick(d / 12, fanOn).tick) S.cue('fan.tick' + (++n), d / 12, 'foley', 'the desk fan\'s bent blade ticks (shot ' + id + ')', { x: 1704, anchor: 'K.fanTick' });
   }
   return S.export();
 }
 // one board frame per shot, at the drawing that tells its story
 const BOARD = () => [
-  ['1A', (T.pull1 + T.push0) / 2, 'off the record light: her phone recording on its stand, Nora on the chair'],
-  ['1B', T.me1 - 0.5, 'the button pulls back: Nora at twelve sings to the class'],
-  ['1C', T.me1 + 6 / 24, 'the boy in the second row laughs'],
-  ['1D', T.cutFace12 + 0.4, 'Someone laughed: stopped on "me"'],
-  ['2A', T.cutFace28, 'match cut on the mouth: 28'],
-  ['2B', T.me2 + 1.0, 'the same laugh; her eyes go to the room behind her'],
+  ['2B', Math.max(T.start, T.me2 - 0.5), 'frame 0, mid-note: she sings into the phone on its stand'],
+  ['2G', T.grin + 1 / 12, 'smash cut on "laugh": the gap-tooth grin'],
   ['2C', T.take + 0.6, 'the room is empty: one chair, one person'],
   ['3A', T.desk + T.deskN / 12 + 0.5, 'a school desk has slid in behind her'],
   ['3B', T.cut3B + 0.5, 'her thumb over the bin'],
-  ['4A', T.playMark + 1.0, 'ELLIE • little sister: thumb to play'],
-  ['4B', T.cry + 0.3, 'two taps, then the baby cries'],
+  ['1B', T.me1 - 0.5, 'the button pulls back: Nora at twelve sings to the class'],
+  ['1C', T.boyStart + EP.frameOfDrawing('e2_boy_laugh', 2) / FPS + 1 / 12, 'Someone laughed: the boy in the second row'],
+  ['1D', T.cutFace12 + 0.2, 'stopped on "me"'],
+  ['4A', T.playMark + 0.5, "Ellie's text and voice message: thumb to play"],
+  ['4B', T.cutEllie + 1.0, 'nine days: Ellie and the baby'],
   ['4C', T.pause + 0.25, 'paused part-way'],
   ['5A', T.cut5 + 3, 'Still awake? Can you send the boat song?'],
   ['5B', T.carryMe + 0.3, 'car-ry me; the bus light; no laugh'],
@@ -498,7 +471,7 @@ const BOARD = () => [
   ['7A', T.cutSmile - 1 / 12, 'the single desk becomes a classroom'],
   ['7B', T.cutSmile + 2, 'the gap between his front teeth'],
   ['7C', T.pull7End + 0.3, 'the slat gap pulls back to the master with the desks'],
-];
+].filter(b => SHOTS.some(s => s.id === b[0]));
 
 window.T = T; window.SHOTS = SHOTS;
 EP.boot({ modes: { ['act' + ACT_N]: drawAct }, cues: buildCues, board: BOARD });

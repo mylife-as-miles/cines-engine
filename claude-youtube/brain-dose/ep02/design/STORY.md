@@ -57,10 +57,13 @@ wobbling fan blade).
   - A: `Hackmann, Clark & McManus (2000) · Behaviour Research and Therapy`
   - B: `Lovibond, Mitchell, Minard, Brady & Menzies (2009) · Behaviour Research and Therapy`
   - D: `Brooks (2014) · Journal of Experimental Psychology: General · Study 1`
-  - C (Hofmann & Hay 2018) is in the video description only, not on screen.
+  - C: `Hofmann & Hay (2018) · Journal of Anxiety Disorders` (re-cut: on "Avoidance can protect you.", now that their
+    names have left the voice; the full reference stays in the video description).
 - Study A: 22 outlines; the word `most` stays a word (no percentage).
 - Study D chart: mean accuracy on a 0-100% axis: `EXCITED 80.52%` · `NO STATEMENT 69.27%` · `ANXIOUS 52.98%`, and a
   small `113 students · one song · one study` (the director's addition, to be confirmed by the author at the board). Then the question, without quote marks: How anxious did you feel?
+  Over each bar, a small speech bubble with what that group said (the author's review): `I am excited.` ·
+  `I am anxious.` · `…` (NO STATEMENT).
   The finding is stated in words: `No clear difference in reported anxiety`.
 - End: the `BRAIN DOSE` wordmark, two seconds.
 

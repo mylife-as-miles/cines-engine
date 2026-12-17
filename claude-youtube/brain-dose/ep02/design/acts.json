@@ -1,65 +1,65 @@
 {
   "episode": "ep02",
   "fps": 24,
-  "frames": 12072,
-  "duration": 503,
-  "vo": "audio/vo/words.json + lines.json (audio/vo/vo.wav, 486.512 s, md5 60c4d0c0fea9261dedcc6b5098afc5f3)",
+  "frames": 10126,
+  "duration": 421.917,
+  "vo": "audio/vo/words.json + lines.json (audio/vo/v4/vo.wav, 405.848 s, md5 4601b6b6db601cf98dfa0353c122e066)",
   "provisional": false,
   "rule": "frames [f0, f1) on the episode clock (t = 0 = first frame = 0.000 s of vo.wav). A boundary between two script rows sits mid-way through the silence between them, on an even frame. The last act ends with the final take: 16 s, no narration, starting at 08:07.0 (or 1.6 s after the last narrated word if the narration runs long). Rules live in src/ep02_common.js (EP.ACTS, EP.take); regenerate with node src/sync.js acts.",
   "take": {
-    "t0": 487,
-    "frame": 11688,
+    "t0": 405.9166666666667,
+    "frame": 9742,
     "syllables": [
       {
         "s": "Lit",
         "note": "D4",
-        "t": 487,
+        "t": 405.917,
         "len": 0.417
       },
       {
         "s": "tle",
         "note": "E4",
-        "t": 487.417,
+        "t": 406.333,
         "len": 0.417
       },
       {
         "s": "boat",
         "note": "G4",
-        "t": 487.833,
+        "t": 406.75,
         "len": 0.833
       },
       {
         "s": "car",
         "note": "A4",
-        "t": 488.667,
+        "t": 407.583,
         "len": 0.417
       },
       {
         "s": "ry",
         "note": "G4",
-        "t": 489.083,
+        "t": 408,
         "len": 0.417
       },
       {
         "s": "me",
         "note": "E4",
-        "t": 489.5,
+        "t": 408.417,
         "len": 0.833
       },
       {
         "s": "home",
         "note": "D4",
-        "t": 490.333,
+        "t": 409.25,
         "len": 2.5
       }
     ],
-    "laugh_on_me": 489.5,
-    "home": 490.333,
-    "home_end": 492.833,
-    "send": 493,
-    "ticket_hold": 496,
-    "wordmark": 501,
-    "end": 503
+    "laugh_on_me": 408.417,
+    "home": 409.25,
+    "home_end": 411.75,
+    "send": 411.9166666666667,
+    "ticket_hold": 414.9166666666667,
+    "wordmark": 419.9166666666667,
+    "end": 421.9166666666667
   },
   "acts": [
     {
@@ -76,10 +76,10 @@
       "page": "src/ep02_act1.html",
       "mode": "act1",
       "f0": 0,
-      "f1": 2500,
+      "f1": 2048,
       "t0": 0,
-      "t1": 104.167,
-      "frames": 2500,
+      "t1": 85.333,
+      "frames": 2048,
       "part": "out/parts/ep02_act1.mkv"
     },
     {
@@ -93,11 +93,11 @@
       ],
       "page": "src/ep02_act2.html",
       "mode": "act2",
-      "f0": 2500,
-      "f1": 4436,
-      "t0": 104.167,
-      "t1": 184.833,
-      "frames": 1936,
+      "f0": 2048,
+      "f1": 3674,
+      "t0": 85.333,
+      "t1": 153.083,
+      "frames": 1626,
       "part": "out/parts/ep02_act2.mkv"
     },
     {
@@ -115,11 +115,11 @@
       ],
       "page": "src/ep02_act3.html",
       "mode": "act3",
-      "f0": 4436,
-      "f1": 6844,
-      "t0": 184.833,
-      "t1": 285.167,
-      "frames": 2408,
+      "f0": 3674,
+      "f1": 5558,
+      "t0": 153.083,
+      "t1": 231.583,
+      "frames": 1884,
       "part": "out/parts/ep02_act3.mkv"
     },
     {
@@ -138,11 +138,11 @@
       ],
       "page": "src/ep02_act4.html",
       "mode": "act4",
-      "f0": 6844,
-      "f1": 9938,
-      "t0": 285.167,
-      "t1": 414.083,
-      "frames": 3094,
+      "f0": 5558,
+      "f1": 8086,
+      "t0": 231.583,
+      "t1": 336.917,
+      "frames": 2528,
       "part": "out/parts/ep02_act4.mkv"
     },
     {
@@ -156,11 +156,11 @@
       ],
       "page": "src/ep02_act5.html",
       "mode": "act5",
-      "f0": 9938,
-      "f1": 12072,
-      "t0": 414.083,
-      "t1": 503,
-      "frames": 2134,
+      "f0": 8086,
+      "f1": 10126,
+      "t0": 336.917,
+      "t1": 421.917,
+      "frames": 2040,
       "part": "out/parts/ep02_act5.mkv"
     }
   ]

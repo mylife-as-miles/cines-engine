@@ -7,7 +7,7 @@
   Brain Dose Episode 02, ACT 3 (rows 13-21, N13-N21; episode frames [4436, 6844) = 184.833-285.167 s). Built on
   src/ep02_act_template.html: window.draw('act3', t) with t on the EPISODE clock; every beat hangs on a word or a hold.
   Shots (all cuts; no dissolves):
-    3A  machineSpace wide: the printer, turned to Nora, motor running. "this little machine": it swivels to face us.
+    3A  machineSpace wide: the printer, turned to Nora, motor running. "In a moment": it swivels to face us.
         "sing the next note": it side-steps out of frame (a shuffle, to the right).
     3B  "Out loud.": the six note marks alone on forest (they arrive one by one), the seventh place empty. The hold
         after N13: the dot sets off on "Lit" and crosses the six (EP.SONG, 3.33 s), reaches the empty place and waits
@@ -22,17 +22,19 @@
     3G  "Welcome to the Relief Machine": it rotates slowly (turn 0 -> 1.5); "no coin slot": its plain far side;
         "So what, exactly": its back; the hatch opens on one square button (the motor becomes the lab tone); push in.
     3H  cut on the push, cream (Study B, studyBSquare): "this square" lights; "electric shock"; "A button";
-        "Do you press it?": a finger hovers; the hold: push in on the button and the finger. "You do.": it presses.
+        "means": the square pulses. "Do you press it?": Nora's hand comes in (her thumb, her cream sleeve) and hovers;
+        the hold: push in on the button and her hand. "You do.": her thumb presses.
     3I  "No shock.": back to the wide: the shock mark goes dashed. Nothing happens.
     3J  "Did the button save you?": two identical screens turn round (studyBScreens); "Or": one cable lies loose and
         rocks; "never": they turn back; "coming?": both squares pop: they look the same.
-    3K  Study B (studyB), wide: card B large, the five names land on their words, the year on "two", the journal; it
-        settles on "First,"; four squares light on "Peter" (they wait while the names land), outcomes on "predicted"; the burnt one is
-        followed into a top row and repeated in a lower row (the silence after N19).
-    3L  "One group could still press the button.": closer on the two rows: the top row's finger presses on "press";
+    3K  Study B (studyB), wide: card B, whole (the names are on the card, not read). "First,": four squares light one
+        after another; "coloured": they pulse in a ripple; "predicted": outcomes; the burnt one is followed into a top
+        row and repeated in a lower row (the pause after N19). "particular square": the two squares pulse.
+    3L  "One group could still press the button.": closer on the two rows: the top row's button and Nora's hand; her thumb
+        presses on "press";
         "The other couldn't.": the lower row's dashed place; the square comes and goes on its own (no shock anywhere).
     3M  "For the final test": the wide again: "nobody": the button lifts away; the square lights and holds through
-        "Who still expected a shock?"; "people": the top group's bubble (square, then a shock); "others": the lower
+        "Who still expected a shock?" (they pulse on "expected"); "people": the top group's bubble (square, then a shock); "others": the lower
         group's (square, then nothing). The last drawings: the top square begins to fold towards the phone's DELETE
         (Act 4's close: K.phone at {960, 545} s 10, recorder stopped); it completes in Act 4.
   Every beat: EP.W / EP.say / EP.hold / EP.cutAfter. Research's three boards take a local t and cues rebased on words.
@@ -64,13 +66,15 @@ const D12 = t => Math.floor(t * 12 + 1e-6);
 // ------------------------------------------------------------------ the timeline: every beat hangs on a word or a hold
 const T = {};
 // row 13
-T.swivel = q12(W('N13', 'this').t0);                     // "this little machine": it swivels to face us (12 drawings)
+T.swivel = q12(W('N13', 'moment').t0);                   // "In a moment": it swivels to face us (12 drawings)
 T.swivelEnd = T.swivel + 1.0;
 T.step = q12(W('N13', 'sing').t0);                       // "sing the next note": it side-steps out of frame
-T.stepEnd = T.step + 1.5;
 T.notes = ev(W('N13', 'Out').t0);                        // cut: the six notes alone on forest
+T.stepEnd = Math.min(T.step + 1.5, T.notes - 2 / 12);
 const H13 = hold('N13');
-T.lit = c12(H13.t0 + 0.33);                              // the dot sets off: "Lit"
+// the dot sets off ("Lit") so that it crosses the six (3.33 s) and still waits one full second in the empty place before
+// the narrator speaks again; with a short pause it sets off during "Wherever you are." (never before the marks are up)
+T.lit = Math.max(c12(T.notes + 0.5), Math.floor((H13.t1 - 1.05 - EP.SONG.six) * 12) / 12);
 T.slot = T.lit + EP.SONG.six;                            // it reaches the empty seventh place ...
 // row 14
 T.c14 = ev(W('N14', 'Actually').t0);                     // ... and waits there until the narrator speaks again
@@ -111,6 +115,11 @@ T.c19 = cutAfter('N18');
 T.c20 = ev(say('N20', 'One group').t0 - 0.2);
 T.c21 = ev(W('N21', 'final').t0);                        // after the third trial has gone: "the final test"
 T.lastDrawing = (A.f1 - 2) / 24;
+T.card = T.c19 + 2 / 12;                                 // card B, whole (the names are on it, not read)
+T.pulseSq = q12(W('N17', 'means').t0);                   // the squares pulse on the words that point at them
+T.pulseLearn = q12(W('N19', 'coloured').t0);
+T.pulseRows = q12(W('N20', 'particular').t0);
+T.pulseTest = q12(W('N21', 'expected').t0);
 
 // the boards' cues, rebased on the narration (seconds after each board's first frame)
 function squareCues() {
@@ -126,11 +135,11 @@ function screensCues() {
 function studyBCues() {
   const b = T.c19, w = (l, x, n) => W(l, x, n).t0 - b;
   const follow = W('N19', 'shock').t1 + 0.1 - b;
+  // card B is drawn whole by the page (studyB {source: false}); the top row's button and Nora's hand are the page's
+  // too (cue `button` is null for the kit; `rowButton` is the page's), so no kit finger is drawn
   return {
-    source: 2 / 12, names: [w('N19', 'Lovibond'), w('N19', 'Mitchell'), w('N19', 'Minard'), w('N19', 'Brady'), w('N19', 'Menzies')],
-    year: w('N19', 'two'), journal: W('N19', 'nine').t1 + 0.1 - b, settle: w('N19', 'First'),
-    squares: w('N19', 'Peter'), learn: w('N19', 'predicted'), follow, rows: follow + 1.0,
-    stop: w('N20', 'stopped'), button: say('N20', 'One group').t0 - b,
+    squares: w('N19', 'First'), learn: w('N19', 'predicted'), follow, rows: follow + 1.0,
+    stop: w('N20', 'stopped'), button: null, rowButton: say('N20', 'One group').t0 - b,
     trials: [w('N20', 'press') - 4 / 12, w('N20', 'other'), W('N20', 'couldnt').t1 + 0.45 - b], noButton: w('N20', 'other') - 2 / 12,
     remove: w('N21', 'nobody'), test: W('N21', 'button').t1 - b, bubbleA: w('N21', 'people'), bubbleB: w('N21', 'others'),
     fold: T.lastDrawing - 3 / 12 - b,
@@ -150,7 +159,7 @@ const NOTES = { x: 187, y: 600, s: 2.2 };                              // the wi
 
 // ------------------------------------------------------------------ shots (cuts), in order
 const SHOTS = [
-  { id: '3A', t0: A.t0, what: 'machineSpace wide: the printer swivels to face us ("this little machine"), side-steps out of frame ("sing the next note")' },
+  { id: '3A', t0: A.t0, what: 'machineSpace wide: the printer swivels to face us ("In a moment"), side-steps out of frame ("sing the next note")' },
   { id: '3B', t0: T.notes, what: 'the six notes alone on forest; the hold: the dot crosses the six and waits in the empty seventh place' },
   { id: '3C', t0: T.c14, what: '"Actually,": the machine facing us; "off the hook.": a ticket prints and slides towards us' },
   { id: '3D', t0: T.c14b, what: 'the ticket close on the counter: it stands up face up, RELIEF' },
@@ -160,7 +169,7 @@ const SHOTS = [
   { id: '3H', t0: T.c17, what: 'cream, studyBSquare: the square lights, a shock, a button, a finger hovers; the hold: push in; "You do.": press' },
   { id: '3I', t0: T.c17b, what: '"No shock.": the wide: the shock mark goes dashed' },
   { id: '3J', t0: T.c18, what: 'studyBScreens: two identical screens turn round, one cable loose, they turn back: the same' },
-  { id: '3K', t0: T.c19, what: 'studyB wide: card B, five names, the year on "two"; four squares; the burnt one followed into two rows' },
+  { id: '3K', t0: T.c19, what: 'studyB wide: card B whole; four squares on "First", a ripple on "coloured", outcomes; the burnt one followed into two rows' },
   { id: '3L', t0: T.c20, what: 'studyB closer on the rows: the top row presses; the lower row\'s square comes and goes on its own' },
   { id: '3M', t0: T.c21, what: 'studyB wide: the button removed; the test square holds; two thought bubbles; the square begins to fold' },
 ];
@@ -288,16 +297,70 @@ function shot3G(t, g) {
 const CAM_3H = () => [{ t: T.pushB0, px: 960, py: 540, z: 1 }, { t: T.pushB1, px: 1300, py: 610, z: 1.35, ease: 'smooth' }];
 function shot3H(t, g) {
   const cam = EP.camAt(t, CAM_3H());
-  K.studyBSquare(g, boxOf(cam), { t: fl12(t) - T.c17, cues: CUE_SQ });
+  squareShot(g, t, boxOf(cam), cam.scale);
 }
-function shot3I(t, g) { K.studyBSquare(g, null, { t: fl12(t) - T.c17, cues: CUE_SQ }); }
+function shot3I(t, g) { squareShot(g, t, null, 1); }
+const CUE_SQ_KIT = Object.assign({}, CUE_SQ, { ask: null });
+function squareShot(g, t, box, z) {
+  const tq = fl12(t), tl = tq - T.c17, Q = K.studyBSquare(g, box, { t: tl, cues: CUE_SQ_KIT });
+  if (Q.square) pulseSquare(g, Q.square, 'burnt', tq, T.pulseSq, 0);
+  if (!Q.button || tl < CUE_SQ.ask - 1e-6) return;
+  // Nora's hand: in from the top right (3 drawings), it hovers (a small bob every 3 drawings), her thumb presses
+  const bw = Q.button.base.w, w = 0.62 * bw, da = D12(tl) - D12(CUE_SQ.ask), dp = D12(tl) - D12(CUE_SQ.press);
+  const press = dp === 0 ? 0.5 : dp >= 1 && dp < 7 ? 1 : 0;
+  const hov = press ? 0 : 0.42 * w + (dp < 0 && da >= 3 ? (Math.floor(da / 3) % 2) * 0.06 * w : 0);
+  noraPress(g, { x: Q.button.top.x, y: Q.button.top.y - hov }, w, press, tq, da < 3 ? 1 - (da + 1) / 4 : 0);
+}
 // ------------------------------------------------------------------ 3J: two screens
 function shot3J(t, g) { K.studyBScreens(g, null, { t: fl12(t) - T.c18, cues: CUE_SCR, loose: 1 }); }
 // ------------------------------------------------------------------ 3K-3M: Study B's board
 const CAM_3L = EP.frameIn(600, 570, 1.4);
 function shotB(t, g, close) {
-  const o = { t: fl12(t) - T.c19, cues: CUE_B, target: DEL4 };
-  if (close) { o.source = false; K.studyB(g, boxOf(CAM_3L), o); } else K.studyB(g, null, o);
+  const tq = fl12(t), tl = tq - T.c19, c = CUE_B, B = K.studyB(g, close ? boxOf(CAM_3L) : null, { t: tl, cues: c, target: DEL4, source: false });
+  // the board's design space on the page, from its top square (design rect {240, 320, 100, 100})
+  const k = B.square.w / 100, ox = B.square.x - 240 * k, oy = B.square.y - 320 * k, P = (x, y) => ({ x: ox + x * k, y: oy + y * k });
+  const since = cue => cue == null ? -1 : D12(tl) - D12(cue);
+  // the squares pulse on the words that point at them
+  if (since(c.follow) < 0) B.learn.forEach((r, i) => { if (r) pulseSquare(g, r, SQ_ORDER[i], tq, T.pulseLearn, i); });
+  [0, 1].forEach(r => { const R = B.rows[r]; if (R && R.screen && R.square) { pulseSquare(g, R.square, 'burnt', tq, T.pulseRows, r); pulseSquare(g, R.square, 'burnt', tq, T.pulseTest, r); } });
+  // the top row's button (the kit's own, drawn here) and Nora's hand over it; the trials press it; it lifts away at remove
+  const dB = since(c.rowButton), dRm = since(c.remove);
+  if (dB >= 0 && dRm < 2 && B.fold === 0) {
+    let tr = null; for (const v of c.trials) if (since(v) >= 0) tr = since(v);
+    const press = tr != null && tr >= 4 && tr < 8 ? 1 : 0, lift = dRm < 0 ? 0 : [26, 64][dRm], al = dRm < 0 ? 1 : [0.7, 0.35][dRm];
+    const base = P(830, 500), pop = dB === 0 ? 1.12 : dB === 1 ? 0.97 : 1, lw = K.LW * k;
+    if (dRm >= 0) K.labButton(g, base.x, base.y, 0.85 * k, { ghost: true, lw });
+    const b = K.labButton(g, base.x, base.y - lift * k, 0.85 * k * pop, { press, alpha: al, lw });
+    if (dB >= 2 && dRm < 0) {
+      const hov = (tr === 3 ? 18 : press ? 0 : 44) * k, w = 0.62 * 160 * 0.85 * k;
+      noraPress(g, { x: b.top.x, y: b.top.y - hov }, w, press, tq, dB < 5 ? 1 - (dB - 1) / 4 : 0);
+    }
+  }
+  if (!close) K.sourceCard(g, 'B', 96, 54, { t: tq - T.card });
+}
+const SQ_ORDER = ['slate', 'moss', 'plum', 'burnt'];
+// a pulse: the square drawn again over itself, a touch larger, for 2 drawings (a ripple: `lag` drawings later per square)
+function pulseSquare(g, r, colour, tq, at, lag) {
+  const d = D12(tq) - D12(at) - (lag || 0); if (d < 0 || d > 1) return;
+  K.labSquare(g, r.x + r.w / 2, r.y + r.h / 2, r.w, { colour, k: [1.14, 1.06][d], lw: K.LW * r.w / 100 });
+}
+// Nora's hand pressing a lab button from above with her thumb (as on DELETE): her closed hand (C.noraHand, hold: false,
+// skin from the kit) and the cream sleeve of her T-shirt at the elbow, going out of frame. p = the thumb's tip (page px),
+// w = the hand's size (one phone width), press 0-1, enter 0-1 (1 = still out along the arm, 0 = home)
+const HAND_ROT = -1.75, HRc = Math.cos(HAND_ROT), HRs = Math.sin(HAND_ROT), rotv = (x, y) => ({ x: x * HRc - y * HRs, y: x * HRs + y * HRc });
+const SLEEVE = (C.cast && C.cast.nora28 && C.cast.nora28.top && C.cast.nora28.top.color) || TOK.cream;
+function noraPress(g, p, w, press, tq, enter) {
+  const arm = rotv(2.0 * w, 3.1 * w), al = Math.hypot(arm.x, arm.y), ux = arm.x / al, uy = arm.y / al;
+  if (enter) p = { x: p.x + ux * 2.4 * w * enter, y: p.y + uy * 2.4 * w * enter };
+  const off = rotv(-0.2 * w, 0.4 * w), cx = p.x - off.x, cy = p.y - off.y;
+  C.noraHand(g, { x: cx, y: cy, scale: w / 50, rot: HAND_ROT, layer: 'front', hold: false, thumb: p, hover: 0, press, t: tq });
+  // the sleeve: from the elbow (the forearm's far end) out along the arm, past the frame's edge
+  const ex = cx + arm.x, ey = cy + arm.y, hw = 0.56 * w, nx = -uy, ny = ux, a0 = -0.12 * w, a1 = 6 * w;
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round'; g.lineWidth = K.LW * Math.max(1, Math.pow(w / 50, 0.55)); g.strokeStyle = TOK.ink; g.fillStyle = SLEEVE;
+  g.beginPath(); g.moveTo(ex + ux * a0 + nx * hw, ey + uy * a0 + ny * hw); g.lineTo(ex + ux * a1 + nx * hw, ey + uy * a1 + ny * hw);
+  g.lineTo(ex + ux * a1 - nx * hw, ey + uy * a1 - ny * hw); g.lineTo(ex + ux * a0 - nx * hw, ey + uy * a0 - ny * hw); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(ex + ux * 0.22 * w + nx * hw, ey + uy * 0.22 * w + ny * hw); g.lineTo(ex + ux * 0.22 * w - nx * hw, ey + uy * 0.22 * w - ny * hw); g.lineWidth *= 0.7; g.stroke();   // the hem
+  g.restore();
 }
 
 function drawAct(t, g) {
@@ -315,7 +378,7 @@ function buildCues() {
   for (const s of SHOTS) S.cut(s.id, s.t0, s.what);
   // row 13
   cq('motor.hum', A.t0, 'foley', 'the machine\'s motor runs (its gear turns through the window); continues under rows 13-16 until the lab tone', 960, 'act start (after the delete in row 10)');
-  cq('machine.swivel', T.swivel, 'foley', 'the printer swivels to face us (1 s): a soft brass turn', 960, 'N13 "this little machine"');
+  cq('machine.swivel', T.swivel, 'foley', 'the printer swivels to face us (1 s): a soft brass turn', 960, 'N13 "In a moment"');
   for (let i = 0; i < 6; i++) cq('machine.step' + (i + 1), T.step + i * (T.stepEnd - T.step) / 6, 'foley', 'a small shuffle step to the right (' + (i + 1) + ' of 6)', 960 + 235 * i, 'N13 "sing the next note"');
   cq('notes.show', T.notes, 'sync', 'the six note marks arrive one by one', 640, 'N13 "Out loud."');
   for (let i = 0; i < 6; i++) cq('note.' + (i + 1), T.lit + EP.SONG.at[i], 'song', 'the dot on note ' + (i + 1) + ' (' + EP.SONG.syll[i] + ', ' + EP.SONG.note[i] + '): a plain soft piano-like tone, ' + EP.SONG.len[i].toFixed(3) + ' s', 187 + 2.2 * (EP.SONG.at[i] / EP.SONG.beat) * 140, 'hold after N13');
@@ -345,7 +408,8 @@ function buildCues() {
   cq('square.light', T.c17 + CUE_SQ.light, 'sync', 'one coloured square lights (a soft lab blip)', 520, 'N17 "this square"');
   cq('square.shock', T.c17 + CUE_SQ.means + 2 / 12, 'sync', 'the shock mark lands in its slot (no zap: a plain mark)', 1010, 'N17 "electric shock"');
   cq('button.in', T.c17 + CUE_SQ.button, 'sync', 'the lab button pops in', 1400, 'N17 "A button"');
-  cq('finger.in', T.c17 + CUE_SQ.ask, 'sync', 'a finger comes in over the button and hovers', 1400, 'N17 "Do you press it?"');
+  cq('square.pulse', T.pulseSq, 'sync', 'the square pulses', 520, 'N17 "means"');
+  cq('hand.in', T.c17 + CUE_SQ.ask, 'sync', 'Nora\'s hand comes in over the button and hovers', 1400, 'N17 "Do you press it?"');
   cq('cam.push.hold', T.pushB0, 'camera', 'the hold: push in on the button and the finger', 1330, 'hold after N17');
   cq('button.press', T.c17 + CUE_SQ.press, 'foley', 'click: the button goes down', 1400, 'N18 "You do."');
   cq('noshock', T.c17 + CUE_SQ.noShock, 'sync', 'the shock mark goes dashed: nothing happens', 1010, 'N18 "No shock."');
@@ -355,18 +419,19 @@ function buildCues() {
   cq('screens.same', T.c18 + CUE_SCR.same, 'sync', 'both squares pop once: they look the same', 900, 'N18 "coming?"');
   // rows 19-21
   const B = CUE_B, b = T.c19;
-  cq('card.B', b + B.source, 'sync', 'source card B wipes in, large', 400, 'before N19 "Peter"');
-  B.names.forEach((v, i) => cq('card.name' + (i + 1), b + v, 'sync', 'a name lands on the card', 400 + 160 * i, 'N19 surname ' + (i + 1)));
-  cq('card.year', b + B.year, 'sync', 'the year lands (2009)', 900, 'N19 "two" (never "and")');
-  cq('squares', b + B.squares, 'sync', 'four squares light one after another (3 drawings apart) and wait while the names land', 960, 'N19 "Peter"');
+  cq('card.B', T.card, 'sync', 'source card B wipes in, whole (no names read)', 400, 'the cut after N18');
+  cq('squares', b + B.squares, 'sync', 'four squares light one after another (3 drawings apart)', 960, 'N19 "First"');
+  cq('squares.pulse', T.pulseLearn, 'sync', 'the four squares pulse, a ripple left to right', 960, 'N19 "coloured"');
   cq('learn', b + B.learn, 'sync', 'an outcome lands under each square', 960, 'N19 "predicted"');
   cq('follow', b + B.follow, 'sync', 'the burnt square is followed into the top row', 300, 'after N19');
   cq('rows', b + B.rows, 'sync', 'it repeats into the lower row', 300, 'after N19');
   cq('stop', b + B.stop, 'sync', 'the shocks leave both slots, quietly', 588, 'N20 "stopped"');
-  cq('rowbutton', b + B.button, 'sync', 'the top row gets the button and a finger', 830, 'N20 "One group"');
-  B.trials.forEach((v, i) => { cq('trial' + (i + 1), b + v, 'sync', 'trial ' + (i + 1) + ': the square comes on in both rows (10 drawings)', 300); cq('trial' + (i + 1) + '.press', b + v + 4 / 12, 'foley', 'click: the top row\'s finger presses', 830, i === 0 ? 'N20 "press"' : 'trial ' + (i + 1)); });
+  cq('rows.pulse', T.pulseRows, 'sync', 'the two rows\' squares pulse', 300, 'N20 "particular"');
+  cq('rowbutton', b + B.rowButton, 'sync', 'the top row gets the button and Nora\'s hand', 830, 'N20 "One group"');
+  B.trials.forEach((v, i) => { cq('trial' + (i + 1), b + v, 'sync', 'trial ' + (i + 1) + ': the square comes on in both rows (10 drawings)', 300); cq('trial' + (i + 1) + '.press', b + v + 4 / 12, 'foley', 'click: Nora\'s thumb presses the top row\'s button', 830, i === 0 ? 'N20 "press"' : 'trial ' + (i + 1)); });
   cq('nobutton', b + B.noButton, 'sync', 'the lower row: a dashed place where a button would be', 830, 'N20 "The other"');
   cq('button.removed', b + B.remove, 'sync', 'the button lifts away', 830, 'N21 "nobody"');
+  cq('test.pulse', T.pulseTest, 'sync', 'the test squares pulse', 300, 'N21 "expected"');
   cq('test', b + B.test, 'sync', 'the test square lights in both rows and holds', 300, 'N21 "button."');
   cq('bubble.top', b + B.bubbleA, 'sync', 'the top group\'s thought: the square, then a shock', 1500, 'N21 "people"');
   cq('bubble.lower', b + B.bubbleB, 'sync', 'the lower group\'s thought: the square, then nothing', 1500, 'N21 "others"');

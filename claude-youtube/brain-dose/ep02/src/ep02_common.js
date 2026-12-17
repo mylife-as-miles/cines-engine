@@ -108,8 +108,9 @@
     len: [0.5, 0.5, 1, 0.5, 0.5, 1, 3].map(b => b * BEAT),
     six: 4 * BEAT,                                      // "Lit-tle boat, car-ry me" = 3.33 s; the seventh note is "home"
   };
-  // The final take has no narration. It starts at 08:07.0, or 1.6 s after the last narrated word if the narration runs long.
-  const TAKE_AT = 487.0, TAKE_LEN = 16.0;
+  // The final take has no narration. It starts 1.6 s after the last narrated word (v4 retention cut: the old 08:07.0
+  // floor would leave dead air once the narration was tightened).
+  const TAKE_AT = 0, TAKE_LEN = 16.0;
   function take() {
     const L = vo().lines, last = L[L.length - 1];
     const t0 = ev(Math.max(TAKE_AT, last.t1 + 1.6));
