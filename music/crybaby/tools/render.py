@@ -62,9 +62,9 @@ def at(beat):
 
 # ---------------------------------------------------------------- dynamics: base velocity at bar starts
 DYN = [(1, .25), (6, .29), (7, .32), (10, .35), (11, .39), (18, .43), (19, .49), (26, .53), (27, .52), (30, .57),
-       (31, .65), (33, .69), (34, .60), (35, .40), (36, .35), (37, .41), (41, .43), (44, .50), (45, .56), (47, .57),
+       (31, .62), (33, .65), (34, .58), (35, .40), (36, .35), (37, .41), (41, .43), (44, .50), (45, .56), (47, .57),
        (49, .63), (52, .64), (53, .62),
-       (56, .64), (57, .68), (60, .70), (61, .71), (62, .62), (63, .33), (64, .31), (65, .34), (67, .31), (68, .30),
+       (56, .64), (57, .66), (60, .67), (61, .68), (62, .62), (63, .33), (64, .31), (65, .34), (67, .31), (68, .30),
        (69, .27), (71, .25)]
 dyn_b = np.array([(b - 1) * 4 for b, _ in DYN], float)
 dyn_v = np.array([v for _, v in DYN])
@@ -161,7 +161,7 @@ def put(name, y, t):
 
 
 sp_piano = bank.spec('piano')
-LAYER_UP = 0.14
+LAYER_UP = 0.22
 for ev in events:
     m = ev['midi']; v = ev['vel']
     s = bank.sample('piano', max(m, 36), min(1.0, v + LAYER_UP))     # brighter recording, same loudness
@@ -253,17 +253,6 @@ def hall_ir(rt=4.2, seed=11, predelay=0.028, length=6.0):
 
 ir = hall_ir()
 SEND = {'piano': 0.85, 'strings': 0.5, 'sub': 0.0}
-AIR_SEND, AIR_DRY = 1.3, 0.06
-
-
-def air(x, lo=1800.0, hi=4000.0, tc=0.01):
-    """an exciter: the piano's upper partials, rectified at their own level, make new overtones above `hi` Hz.
-    TWELVE's piano samples hold almost nothing over 4 kHz; the original's top end is airy and sustained."""
-    h = D.highpass(x, lo, 2)
-    k = max(1, int(tc * SR))
-    env = np.sqrt(uniform_filter1d(h ** 2, k, axis=0) + 1e-12)
-    z = np.abs(h) - env * np.sqrt(2 / np.pi)                             # the rectified wave less its mean
-    return D.highpass(D.highpass(z, hi, 2), hi, 2).astype(np.float32)
 wet_bus = np.zeros((N + len(ir) - 1, 2), np.float32)
 dry_sum = np.zeros((N, 2), np.float32)
 stems_out = {}
@@ -274,9 +263,6 @@ for k in stem:
         x = D.highpass(x, 28, 2)
         x = shelf(shelf(x, 140, PIANO_LOW_DB, 'low'), 3500, PIANO_HIGH_DB, 'high')
     snd = D.highpass(x, 90, 2)                                          # the hall gets no rumble
-    if k == 'piano':
-        snd = snd + air(x) * AIR_SEND
-        x = x + air(x) * AIR_DRY
     w = D.convolve(snd, ir) * SEND[k]
     stems_out[k] = np.pad(x, ((0, len(w) - len(x)), (0, 0))) + w
     dry_sum += x
@@ -289,11 +275,14 @@ for k in stems_out:
 
 
 # the original's tone: a smooth EQ curve (Hz, dB) worked out from the long-term spectrum of the iTunes preview
-# against this render's, over the same bars (scratch tool tone.py); linear phase, applied to the whole mix
-MATCH = [(31.5, -1.0), (40, -1.9), (50, -0.8), (63, 0.2), (80, 0.4), (100, -1.0), (125, -2.3), (160, -1.9), (200, 0.6),
-         (250, 3.0), (315, 3.0), (400, 2.5), (500, 1.7), (630, -1.7), (800, -3.0), (1000, -2.9), (1250, -3.0), (1600, -2.7),
-         (2000, 1.7), (2500, 2.9), (3150, 2.8), (4000, 3.2), (5000, 1.1), (6300, 0.2), (8000, 1.2), (10000, -1.2),
-         (12500, -2.1), (16000, 1.9)]
+# against this render's, over the same bars; linear phase (no distortion), applied to the whole mix. Boosts stop at
+# 10 kHz: above that the piano samples hold only their recording's noise, so the top is left darker than Ushio's.
+# (An exciter that made the missing top by rectifying the piano was tried and taken out: its products, louder than
+# the piano itself above 4 kHz, made the sound grainy.)
+MATCH = [(31.5, -1.0), (40, -2.3), (50, -0.4), (63, 1.0), (80, 1.1), (100, -0.6), (125, -2.2), (160, -2.2), (200, 0.7),
+         (250, 3.0), (315, 3.0), (400, 3.0), (500, 3.0), (630, -2.7), (800, -3.0), (1000, -3.0), (1250, -3.0), (1600, -3.0),
+         (2000, 1.8), (2500, 2.2), (3150, 1.7), (4000, 3.6), (5000, 3.1), (6300, 4.9), (8000, 8.0), (10000, 9.0),
+         (12500, 4.0), (16000, 0.0)]
 
 
 def match_eq(x, pts, taps=2049):
@@ -311,7 +300,7 @@ for k in stems_out:
 
 
 # gentle glue: a slow 2:1 compressor on the loud passages only
-def glue(x, thr_db=-20.0, ratio=2.0, att=0.08, rel=0.6):
+def glue(x, thr_db=-23.0, ratio=2.0, att=0.08, rel=0.6):
     p = np.mean(x ** 2, axis=1)
     a = np.exp(-1 / (att * SR)); r_ = np.exp(-1 / (rel * SR))
     env = np.sqrt(lfilter([1 - r_], [1, -r_], p) + 1e-12)
@@ -360,6 +349,8 @@ for it in range(4):
 fade = np.clip((L / SR - np.arange(L) / SR) / 3.0, 0, 1) ** 2
 out *= fade[:, None]
 red = -20 * np.log10(gs + 1e-12)
+if TUNE:
+    np.save(os.environ.get('CRY_GR', '/dev/null'), red[::480].astype(np.float32))
 print(f'bars 41-49: {lu:.1f} LUFS; whole: {meter.integrated_loudness(out):.1f} LUFS; '
       f'limiter max {red.max():.1f} dB, over 2 dB on {(red > 2).mean() * 100:.2f}% of samples')
 sf.write(os.path.join(OUT, 'crybaby.wav'), out.astype(np.float32), SR, subtype='PCM_24')

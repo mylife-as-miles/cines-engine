@@ -36,9 +36,9 @@ a cover for private listening. Uploaded to YouTube or elsewhere, it would very l
 4. **Sound:**
    - TWELVE's sample bank and sample player: Salamander Grand Piano, with a contrabass and a cello section an
      octave up, plus a soft sine sub, under bars 31–34 and 45–62;
-   - an exciter that adds air above 4 kHz, which the piano samples lack;
    - a bright synthetic hall (RT 4.2 s, airy tail);
-   - a linear-phase EQ curve fitted to the preview's long-term spectrum;
+   - a linear-phase EQ curve fitted to the preview's long-term spectrum, with boosts stopping at 10 kHz (above that
+     the samples hold only their recording's noise);
    - a slow 2:1 glue compressor and a true-peak limiter at −1.5 dBTP;
    - bars 41–49 matched to the preview's −15.1 LUFS.
 
@@ -46,14 +46,21 @@ a cover for private listening. Uploaded to YouTube or elsewhere, it would very l
 
 | | original preview | this render |
 |---|---|---|
-| loudness | −15.1 LUFS, LRA 4.7 | −15.1 LUFS, LRA 4.6 |
-| brightness (spectral centroid) | 961 Hz | 878 Hz |
-| sub / low / low-mid / mid (dB share) | −21.6 / −4.9 / −2.0 / −13.8 | −20.2 / −4.6 / −2.2 / −13.8 |
-| presence / air / top | −33.1 / −48.7 / −55.4 | −35.9 / −49.0 / −56.2 |
+| loudness | −15.1 LUFS, LRA 4.7 | −15.1 LUFS, LRA 4.8 |
+| brightness (spectral centroid) | 961 Hz | 695 Hz |
+| sub / low / low-mid / mid (dB share) | −21.6 / −4.9 / −2.0 / −13.8 | −19.9 / −4.9 / −2.1 / −13.7 |
+| presence / air / top | −33.1 / −48.7 / −55.4 | −36.1 / −53.8 / −89.1 |
+| 4–10 kHz flatness (0 tone, 1 noise) | 0.128 | 0.048 |
 | side/mid | −4.0 dB | −3.8 dB |
-| attacks against sustained sound | −22.5 dB | −17.9 dB (harder attacks) |
+| attacks against sustained sound | −22.5 dB | −17.8 dB (harder attacks) |
 
-Whole track: 249.3 s (the original is 249.3 s), −15.4 LUFS, true peak −1.3 dBTP after AAC.
+Whole track: 249.3 s (the original is 249.3 s), −15.4 LUFS, true peak −1.4 dBTP after AAC. The limiter takes at most
+3.7 dB, and more than 2 dB on only 0.5% of the track.
+
+**Cleaner rather than brighter.** The first version sent to the author also had an exciter, which made the missing
+top end by rectifying the piano. Above 4 kHz its distortion was as loud as the piano itself (and 14 dB louder above
+8 kHz), and the author heard it as grainy and scratching. It was taken out. The top end is now the piano's own,
+lifted only by linear EQ. That leaves it about 5 dB darker than Ushio's above 8 kHz, and nothing above 12 kHz.
 
 The arrangement is not the recording, so the melody sits about 5 dB further forward around 600–800 Hz than in
 Ushio's mix. The EQ curve leaves that alone and does not chase single voicings.
