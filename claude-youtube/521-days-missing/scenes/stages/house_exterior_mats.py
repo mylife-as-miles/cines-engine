@@ -227,6 +227,40 @@ def concrete(name="concrete", base=(0.26, 0.26, 0.255), lift=0.3):
     return m
 
 
+def stoop(name="stoop concrete", base=(0.27, 0.268, 0.258)):
+    """Poured stoop and steps: a broom finish across the tread, blotchy cure, a few hairline cracks, darker grime
+    where feet go and against the wall, lighter worn arrises are left to the bevels."""
+    m, nt, b = _new(name)
+    o = _world(nt)
+    x, y, z = _xyz(nt, o)
+    col = _mix(nt, _maprange(nt, _noise(nt, o, 1.6, 5.0, 0.62), 0.3, 0.7, 0.0, 1.0),
+               tuple(c * 0.74 for c in base), tuple(c * 1.1 for c in base))
+    grime = _maprange(nt, _noise(nt, o, 0.6, 3.0, 0.6), 0.45, 0.68, 0.0, 0.55)
+    col = _mix(nt, grime, col, (0.12, 0.118, 0.11))
+    wall = _maprange(nt, y, 11.55, 11.98, 0.0, 0.5, smooth=True)
+    col = _mix(nt, wall, col, (0.1, 0.1, 0.095))
+    warp = _n(nt, "ShaderNodeVectorMath", operation="ADD")
+    _link(nt, o, warp.inputs[0])
+    wn = _n(nt, "ShaderNodeTexNoise")
+    wn.inputs["Scale"].default_value = 2.0
+    _link(nt, o, wn.inputs["Vector"])
+    sc = _n(nt, "ShaderNodeVectorMath", operation="SCALE")
+    sc.inputs["Scale"].default_value = 0.25
+    _link(nt, wn.outputs["Color"], sc.inputs[0])
+    _link(nt, sc.outputs[0], warp.inputs[1])
+    edge_d = _voronoi(nt, warp.outputs[0], 0.9, out="Distance", feature="DISTANCE_TO_EDGE")
+    mask = _maprange(nt, _noise(nt, o, 0.8, 3.0, 0.6), 0.5, 0.6, 0.0, 1.0)
+    crack = _math(nt, "MULTIPLY", _maprange(nt, edge_d, 0.0, 0.004, 1.0, 0.0), mask)
+    col = _mix(nt, _math(nt, "MULTIPLY", crack, 0.85), col, (0.04, 0.04, 0.038))
+    _link(nt, col, b.inputs["Base Color"])
+    _link(nt, _maprange(nt, _noise(nt, o, 9.0, 3.0, 0.6), 0.3, 0.7, 0.74, 0.92), b.inputs["Roughness"])
+    broom = _noise(nt, o, 40.0, 3.0, 0.6, mapping=(0.25, 6.0, 6.0))
+    pits = _maprange(nt, _voronoi(nt, o, 120.0), 0.0, 0.12, -1.0, 0.0)
+    h = _math(nt, "ADD", _math(nt, "ADD", broom, _math(nt, "MULTIPLY", pits, 0.5)), _math(nt, "MULTIPLY", crack, -1.5))
+    _bump(nt, b, h, 0.4, 0.0015)
+    return m
+
+
 def painted_wood(name, rgb, rough=(0.55, 0.75), grain=True):
     """Painted trim and door wood: grain shows through the paint as bump, the tone chalks unevenly."""
     m, nt, b = _new(name)
@@ -260,8 +294,10 @@ def ground(name="ground"):
     o = _world(nt)
     big = _maprange(nt, _noise(nt, o, 0.12, 5.0, 0.6), 0.35, 0.65, 0.0, 1.0)
     mid = _maprange(nt, _noise(nt, o, 0.9, 5.0, 0.6), 0.4, 0.62, 0.0, 1.0)
-    col = _mix(nt, big, (0.135, 0.13, 0.118), (0.18, 0.172, 0.152))
-    col = _mix(nt, _math(nt, "MULTIPLY", mid, 0.6), col, (0.095, 0.094, 0.085))
+    col = _mix(nt, big, (0.105, 0.1, 0.09), (0.19, 0.182, 0.162))
+    col = _mix(nt, _math(nt, "MULTIPLY", mid, 0.75), col, (0.07, 0.07, 0.064))
+    crust = _maprange(nt, _noise(nt, o, 4.0, 4.0, 0.6), 0.35, 0.65, 0.0, 1.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", crust, 0.35), col, (0.21, 0.205, 0.19))
     peb = _voronoi(nt, o, 28.0)
     pebm = _maprange(nt, peb, 0.0, 0.18, 1.0, 0.0)
     col = _mix(nt, _math(nt, "MULTIPLY", pebm, 0.35), col, (0.23, 0.225, 0.21))
@@ -358,8 +394,10 @@ def dusty_glass(name="basement glass"):
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     o = _world(nt)
     x, y, z = _xyz(nt, o)
-    dust = _math(nt, "ADD", _maprange(nt, _noise(nt, o, 14.0, 6.0, 0.7), 0.35, 0.7, 0.12, 0.55),
-                 _maprange(nt, z, 0.12, 0.3, 0.3, 0.0))
+    film = _maprange(nt, _noise(nt, o, 55.0, 8.0, 0.7), 0.3, 0.7, 0.22, 0.42)
+    drips = _maprange(nt, _noise(nt, o, 9.0, 4.0, 0.6, mapping=(14.0, 14.0, 0.6)), 0.55, 0.72, 0.0, -0.18)
+    blot = _maprange(nt, _noise(nt, o, 6.0, 4.0, 0.6), 0.45, 0.7, 0.0, 0.12)
+    dust = _math(nt, "ADD", _math(nt, "ADD", film, drips), _math(nt, "ADD", blot, _maprange(nt, z, 0.14, 0.26, 0.3, 0.0)))
     dust = _math(nt, "MINIMUM", dust, 0.8)
     tr = _n(nt, "ShaderNodeBsdfTransparent")
     tr.inputs["Color"].default_value = (0.78, 0.8, 0.8, 1)
@@ -405,29 +443,52 @@ def light_bar(name, rgb, strength):
 
 
 # ---------------------------------------------------------------- the far hills
-def hills(name, rgb, fog_rgb, fog_k):
-    """Distant hills: matt dark scrub, with a camera-distance haze toward the sky colour (cheap aerial perspective,
-    no volume)."""
-    m = bpy.data.materials.new(name)
-    m.use_nodes = True
-    nt = m.node_tree
-    b = nt.nodes["Principled BSDF"]
+def hills(name, rgb):
+    """Distant hills: matt dark scrub in drifts (the aerial haze is added later by haze_all, like everything else)."""
+    m, nt, b = _new(name)
     o = _world(nt)
     col = _mix(nt, _maprange(nt, _noise(nt, o, 0.01, 6.0, 0.65), 0.35, 0.65, 0.0, 1.0),
                tuple(c * 0.7 for c in rgb), tuple(c * 1.25 for c in rgb))
+    col = _mix(nt, _maprange(nt, _noise(nt, o, 0.08, 4.0, 0.6), 0.5, 0.7, 0.0, 0.5), col, tuple(c * 0.55 for c in rgb))
     _link(nt, col, b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.95
+    return m
+
+
+def haze_wrap(m, fog_rgb, k, d0=250.0, dd=2300.0):
+    """Aerial perspective without a volume: camera rays fade toward the fog colour with distance,
+    f = k (1 - exp(-(d - d0) / dd)). Nothing nearer than d0 changes; light bounces are untouched."""
+    nt = m.node_tree
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    if not out.inputs["Surface"].links:
+        return m
+    src = out.inputs["Surface"].links[0].from_socket
     lp = _n(nt, "ShaderNodeLightPath")
-    f = _math(nt, "MULTIPLY", _maprange(nt, lp.outputs["Ray Length"], 300.0, 3000.0, 0.0, 1.0), fog_k)
+    d = _math(nt, "MAXIMUM", _math(nt, "SUBTRACT", lp.outputs["Ray Length"], d0), 0.0)
+    e = _math(nt, "EXPONENT", _math(nt, "DIVIDE", d, -dd))
+    f = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", 1.0, e), k), lp.outputs["Is Camera Ray"])
     em = _n(nt, "ShaderNodeEmission")
     em.inputs["Color"].default_value = (*fog_rgb, 1)
     em.inputs["Strength"].default_value = 1.0
     mx = _n(nt, "ShaderNodeMixShader")
     _link(nt, f, mx.inputs[0])
-    _link(nt, b.outputs[0], mx.inputs[1])
+    _link(nt, src, mx.inputs[1])
     _link(nt, em.outputs[0], mx.inputs[2])
-    _link(nt, mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    _link(nt, mx.outputs[0], out.inputs["Surface"])
     return m
+
+
+FOG = {"night": ((0.056, 0.067, 0.088), 0.93), "afternoon": ((1.42, 1.47, 1.54), 0.86)}
+NO_HAZE = ("street lens", "far window", "far lamp", "bar white", "bar blue", "basement glass")
+
+
+def haze_all(time, mats=None):
+    rgb, k = FOG[time]
+    for m in (mats if mats is not None else list(M.values())):
+        if m.name.split(".")[0] in NO_HAZE or m.get("hazed"):
+            continue
+        haze_wrap(m, rgb, k)
+        m["hazed"] = True
 
 
 # ---------------------------------------------------------------- sky (the world, rebuilt at render time)
@@ -543,8 +604,6 @@ def materials(time):
     M["far_window"] = emit("far window", (0.62, 0.74, 0.95), 1.2, sampling="NONE")
     M["far_lamp"] = emit("far lamp", COLD, 30.0, sampling="NONE")
     # far
-    if time == "night":
-        M["hills"] = hills("hills", (0.05, 0.05, 0.048), (0.042, 0.052, 0.072), 0.75)
-    else:
-        M["hills"] = hills("hills", (0.16, 0.155, 0.145), (1.45, 1.5, 1.58), 0.62)
+    M["hills"] = hills("hills", (0.05, 0.05, 0.048) if time == "night" else (0.16, 0.155, 0.145))
+    M["stoop"] = stoop()
     return M

@@ -174,19 +174,28 @@ def bench_z(s, t):
 
 # ---------------------------------------------------------------- dressing
 def _blobs(name, pts, m, seed, sub=1):
-    """Low-poly shrubs/trees: jittered, squashed icospheres merged into one mesh. pts: (x, y, z, radius, height)."""
+    """Low-poly shrubs/trees: jittered, squashed icospheres merged into one mesh. pts: (x, y, z, radius, height).
+    One icosphere template, copied with numpy (one bmesh call per shrub was minutes for thousands)."""
     rng = np.random.RandomState(seed)
     bm = bmesh.new()
-    for (x, y, z, r, h) in pts:
-        geom = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
-        vs = geom["verts"]
-        for v in vs:
-            j = 1.0 + 0.22 * rng.uniform(-1, 1)
-            v.co.x, v.co.y = v.co.x * r * j, v.co.y * r * j
-            v.co.z = (v.co.z * 0.5 + 0.5) * h * (0.9 + 0.2 * rng.uniform()) + z - 0.05 * h
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
+    bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
+    tv = np.array([v.co[:] for v in bm.verts])
+    tf = [[v.index for v in f.verts] for f in bm.faces]
     bm.free()
+    if not pts:
+        return None
+    P = np.array(pts, float)
+    n, k = len(P), len(tv)
+    jit = 1.0 + 0.22 * rng.uniform(-1, 1, (n, k))
+    hj = 0.9 + 0.2 * rng.uniform(size=(n, k))
+    X = P[:, 0:1] + tv[None, :, 0] * P[:, 3:4] * jit
+    Y = P[:, 1:2] + tv[None, :, 1] * P[:, 3:4] * jit
+    Z = (tv[None, :, 2] * 0.5 + 0.5) * P[:, 4:5] * hj + P[:, 2:3] - 0.05 * P[:, 4:5]
+    V = np.stack([X, Y, Z], -1).reshape(-1, 3)
+    F = np.array(tf, np.int64)[None, :, :] + (np.arange(n) * k)[:, None, None]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(V.tolist(), [], F.reshape(-1, 3).tolist())
+    me.update()
     me.materials.append(m)
     for p in me.polygons:
         p.use_smooth = True
@@ -209,6 +218,7 @@ def valley(st):
     M["sage_far"] = mt.pbr("sage far", (0.085, 0.09, 0.078), rough=(0.85, 0.95), nscale=0.05, cvar=0.25)
     M["juniper"] = mt.pbr("juniper", (0.028, 0.034, 0.03), rough=(0.85, 0.95), nscale=0.05, cvar=0.2)
     bench()
+    scrub()
     hfov = 2 * math.atan(18.0 / FAR_LENS)
 
     def in_view(s, t, margin=1.25):
@@ -337,26 +347,64 @@ def valley(st):
             co[i, 2] += bench_z(d.dot(_V), d.dot(_R))
         me.vertices.foreach_set("co", co.ravel())
         me.update()
-    # fence: from right-front of the lens, receding up the bench edge and down onto the floor
+    # fence: an old ranch fence of wooden posts along the bench, receding from the right edge of the frame toward
+    # the valley (the posts cross the horizon, soft at 135 mm), three sagging wires
     tops = []
-    for i in range(16):
-        s = 9.0 + i * 3.0
-        t = 4.2 + 0.11 * s
+    for i in range(15):
+        s = 11.0 + i * 4.2
+        t = 0.4 + 0.085 * s
         x, y, _ = local(s, t)
         z0 = bench_z(s, t)
-        if i in (0, 15):
-            st.sk.cyl("bfence_post", 0.07, 1.45, (x, y, z0 + 0.6), M["post_wood"], verts=10)
-            tops.append((x, y, z0 + 1.25, z0))
-        else:
-            h = 1.12 + rng.uniform(-0.05, 0.05)
-            ob = st.sk.box("bfence_tpost", (0.045, 0.04, h), (x, y, z0 + h / 2 - 0.06), M["tpost"], bevel=0.004)
-            ob.rotation_euler = (rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.05), math.atan2(_V.y, _V.x))
-            tops.append((x, y, z0 + h - 0.1, z0))
+        h = 1.38 + rng.uniform(-0.08, 0.1)
+        ob = st.sk.cyl("bfence_post", 0.065 + rng.uniform(-0.01, 0.01), h + 0.3, (x, y, z0 + h / 2 - 0.15), M["post_wood"],
+                       verts=10)
+        ob.rotation_euler = (rng.uniform(-0.06, 0.06), rng.uniform(-0.06, 0.06), rng.uniform(0, 3))
+        tops.append((x, y, z0 + h - 0.08, z0))
     for wk, f in enumerate((0.33, 0.62, 0.9)):
         pts_w = []
         for i in range(len(tops) - 1):
             a = (tops[i][0], tops[i][1], tops[i][3] + f * (tops[i][2] - tops[i][3]))
             b = (tops[i + 1][0], tops[i + 1][1], tops[i + 1][3] + f * (tops[i + 1][2] - tops[i + 1][3]))
-            seg = st.sag(a, b, 0.05, n=6)
+            seg = st.sag(a, b, 0.06, n=6)
             pts_w += seg if not pts_w else seg[1:]
-        st.wire(f"bfence_wire{wk}", pts_w, 0.0018, M["wire"])
+        st.wire(f"bfence_wire{wk}", pts_w, 0.002, M["wire"])
+    # tall dry grass right in front of the lens (very soft): left and right of the frame, never over the house
+    tall = []
+    for _ in range(400):
+        s = rng.uniform(3.2, 9.0)
+        a = rng.uniform(-0.15, 0.15)
+        house_a = (1.0 / 3.0 - 0.5) * hfov
+        if abs(a - house_a) < 0.045 or len(tall) >= 30:
+            continue
+        tall.append((s, a * s))
+    ob = st.tufts("grass_bench_tall", [local(s, t)[:2] for s, t in tall], M["grass"], per=(10, 18), h=(0.55, 1.05),
+                  spread=0.08, lean=0.5, seed=54)
+    if ob is not None:
+        me = ob.data
+        co = np.zeros(len(me.vertices) * 3)
+        me.vertices.foreach_get("co", co)
+        co = co.reshape(-1, 3)
+        for i in range(len(co)):
+            d = Vector((co[i, 0] - CAM_XY[0], co[i, 1] - CAM_XY[1], 0))
+            co[i, 2] += bench_z(d.dot(_V), d.dot(_R))
+        me.vertices.foreach_set("co", co.ravel())
+        me.update()
+
+
+def scrub(wide_cam=(-20.5, -12.2)):
+    """Sage around the lot as low clumps of three blobs, 25-170 m out: the texture of the ground seen from the high
+    camera and beyond the house in the wide. Kept off the road, out of the wide camera's near field."""
+    rng = np.random.RandomState(61)
+    pts = []
+    for _ in range(4000):
+        a = rng.uniform(0, 2 * math.pi)
+        r = math.sqrt(rng.uniform(25.0 ** 2, 170.0 ** 2))
+        x, y = r * math.cos(a), 16.0 + r * math.sin(a)
+        if abs(y) < 6.5 or math.hypot(x - wide_cam[0], y - wide_cam[1]) < 45.0:
+            continue
+        if rng.uniform() > 0.35 + 0.65 * (0.5 + 0.5 * math.sin(x * 0.11 + 0.7) * math.sin(y * 0.09 + 2.1)):
+            continue
+        for _k in range(3):
+            rr = rng.uniform(0.2, 0.42)
+            pts.append((x + rng.uniform(-0.4, 0.4), y + rng.uniform(-0.4, 0.4), 0.0, rr, rr * rng.uniform(1.1, 1.8)))
+    return _blobs("scrub_lot", pts, M["sage_far"], 8, sub=1)

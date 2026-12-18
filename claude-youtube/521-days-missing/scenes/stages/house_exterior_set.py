@@ -9,7 +9,8 @@ two front windows with closed blinds, corner boards and casings. Behind the base
 seen). The door hangs on a hinge empty so TIME=afternoon can stand it open. A dark vehicle stands unlit on a
 gravel pad beside the house. Low fences of steel T-posts and wire run along the road on both sides; wooden
 utility poles carry sagging lines down the road and one service drop to the house; the pole down the road
-carries the one cold streetlamp. Four far-apart houses, a ring of low bare hills, dry grass and sage as geometry.
+carries the one cold streetlamp. Six far-apart houses, three layers of low bare hills (house_exterior_far.py), dry
+grass and sage as geometry.
 No number, name, sign or text anywhere.
 """
 import math
@@ -46,7 +47,7 @@ STREETLAMP_X = 21.0
 POLES_X = (-26.0, STREETLAMP_X, 66.0)
 POLE_Y = 5.4
 ROAD_HW, SHOULDER = 3.4, 1.2
-FENCE_N, FENCE_S = 6.6, -6.4
+FENCE_N, FENCE_S = 6.6, -10.6                    # the south field fence stands back from the road
 TIME = "night"
 
 
@@ -287,9 +288,9 @@ def house():
 
     # stoop, steps, porch roof on two posts, the porch light (off)
     sx0, sx1, sy0, sy1 = STOOP
-    bx("stoop", sx0, sx1, sy0, sy1, -0.05, FOUND - 0.02, M["step"], bevel=0.02)
+    bx("stoop", sx0, sx1, sy0, sy1, -0.05, FOUND - 0.02, M["stoop"], bevel=0.025)
     for k, h in enumerate((0.5, 0.25)):
-        bx(f"step{k}", sx0 + 0.25, sx1 - 0.25, sy0 - 0.3 * (k + 1), sy0 - 0.3 * k, -0.05, h - 0.02, M["step"], bevel=0.02)
+        bx(f"step{k}", sx0 + 0.25, sx1 - 0.25, sy0 - 0.3 * (k + 1), sy0 - 0.3 * k, -0.05, h - 0.02, M["stoop"], bevel=0.025)
     # the porch roof is a low shed tied into the main slope above the eave (so there is headroom under it)
     yw = HY0 + 0.6
     pz_wall, pz_front = EAVE + 0.6 * math.tan(PITCH) + 0.03, EAVE - 0.2
@@ -345,11 +346,11 @@ def basement():
     # the glow: the phone, never seen, lies low and to the left inside; a faint amber light, plus a weaker one near
     # the glass so a little of it falls out onto the ground in front
     li = bpy.data.lights.new("amber_glow", "POINT")
-    li.energy, li.color, li.shadow_soft_size = 50.0, mt.AMBER, 0.08
+    li.energy, li.color, li.shadow_soft_size = 42.0, mt.AMBER, 0.12
     lo = _link(bpy.data.objects.new("amber_glow", li))
-    lo.location = (2.75, 13.6, -0.3)
+    lo.location = (2.35, 14.3, -1.2)
     l2 = bpy.data.lights.new("amber_spill", "POINT")
-    l2.energy, l2.color, l2.shadow_soft_size = 14.0, mt.AMBER, 0.1
+    l2.energy, l2.color, l2.shadow_soft_size = 9.0, mt.AMBER, 0.1
     lo2 = _link(bpy.data.objects.new("amber_spill", l2))
     lo2.location = (3.05, 12.42, 0.3)
     OBJ["amber"] = [lo, lo2]
@@ -482,8 +483,16 @@ def far_house(name, x, y, w, d, heading, window=False):
     parts.append(mesh_obj(f"{name}_roof", v, [(0, 1, 2, 3), (3, 2, 5, 4)], M["roof"]))
     for sx in (-1, 1):
         parts.append(mesh_obj(f"{name}_gable{sx}", [(sx * w / 2, -d / 2, 3.0), (sx * w / 2, d / 2, 3.0), (sx * w / 2, 0, rz)], [(0, 1, 2)], M["siding_far"]))
+    for k, u in enumerate((-w / 2 + 1.4, w / 2 - 2.6, w / 2 - 1.2 if w > 10 else None)):
+        if u is None or (window and k == 0):
+            continue
+        parts.append(bx(f"{name}_pane{k}", u - 0.5, u + 0.5, -d / 2 - 0.03, -d / 2 + 0.01, 1.45, 2.4, M["pane"]))
+        parts.append(bx(f"{name}_sill{k}", u - 0.6, u + 0.6, -d / 2 - 0.07, -d / 2 + 0.01, 1.38, 1.45, M["trim"]))
+    parts.append(bx(f"{name}_door", -0.6, 0.35, -d / 2 - 0.03, -d / 2 + 0.01, 0.6, 2.6, M["door"]))
+    for sx in (-1, 1):
+        parts.append(bx(f"{name}_spane{sx}", sx * w / 2 - 0.03, sx * w / 2 + 0.03, -0.6, 0.6, 1.45, 2.4, M["pane"]))
     if window:
-        parts.append(bx(f"{name}_win", -1.2, -0.2, -d / 2 - 0.02, -d / 2 + 0.01, 1.5, 2.5, M["far_window"]))
+        parts.append(bx(f"{name}_win", -w / 2 + 0.9, -w / 2 + 1.9, -d / 2 - 0.02, -d / 2 + 0.01, 1.45, 2.4, M["far_window"]))
     for p in parts:
         p.parent = holder
     holder.location, holder.rotation_euler = (x, y, 0), (0, 0, rot)
@@ -622,7 +631,7 @@ def vegetation():
     north_verge = _scatter(rng, -60, 60, ROAD_HW + SHOULDER + 0.1, 6.9, 1.2, (drive,))
     tufts("grass_verge", north_verge, M["grass"], per=(8, 18), h=(0.12, 0.4), spread=0.06, seed=8)
     # tall foreground clumps right in front of the wide camera
-    fg = [(-13.0 + rng.uniform(-3.5, 3.5), rng.uniform(-6.9, -5.0)) for _ in range(30)]
+    fg = [(-19.0 + rng.uniform(-4.0, 4.0), rng.uniform(-11.6, -9.4)) for _ in range(34)]
     tufts("grass_fg", fg, M["grass"], per=(20, 34), h=(0.3, 0.75), spread=0.09, lean=0.8, seed=9)
 
 
@@ -642,6 +651,9 @@ def build(time="night"):
     mailbox()
     propane_and_bits()
     town()
-    hills_ring()
+    import house_exterior_far as far
+    OBJ["hills"] = far.hills_layers()
+    far.valley(__import__(__name__))
     vegetation()
+    mt.haze_all(time)
     print(f"HOUSE set ({time}): {len(bpy.data.objects)} objects", flush=True)

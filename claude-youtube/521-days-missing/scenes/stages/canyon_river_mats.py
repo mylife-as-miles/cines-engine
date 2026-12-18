@@ -289,11 +289,24 @@ def water(eddy_uv, name="river"):
     b.inputs["IOR"].default_value = 1.333
     b.inputs["Roughness"].default_value = 0.035
     b.inputs["Specular IOR Level"].default_value = 0.85
+    # the river is a closed slab: what goes in is absorbed within a metre, so the water reads black and only its
+    # surface (the sky it reflects, the rings) and what lies just under it show
+    ab = _n(nt, "ShaderNodeVolumeAbsorption")
+    ab.name = "absorb"
+    ab.inputs["Color"].default_value = (0.30, 0.42, 0.42, 1)
+    ab.inputs["Density"].default_value = 3.2
+    _link(nt, ab.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
     uv = _uv(nt)
     u, v, _ = _xyz(nt, uv)
-    # distance from the ring centre
-    du = _math(nt, "SUBTRACT", u, eddy_uv[1])
-    dv = _math(nt, "SUBTRACT", v, eddy_uv[0])
+    # distance from the ring centre (set per camera: where the phone went in)
+    cu = _n(nt, "ShaderNodeValue")
+    cu.name = "ring_cu"
+    cu.outputs[0].default_value = eddy_uv[1]
+    cv = _n(nt, "ShaderNodeValue")
+    cv.name = "ring_cv"
+    cv.outputs[0].default_value = eddy_uv[0]
+    du = _math(nt, "SUBTRACT", u, cu.outputs[0])
+    dv = _math(nt, "SUBTRACT", v, cv.outputs[0])
     r = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "MULTIPLY", du, du), _math(nt, "MULTIPLY", dv, dv)))
     # the current: long ripples across the flow, short chop, both moving down +s; calmer in the eddy and near banks
     mp = _n(nt, "ShaderNodeMapping")
@@ -306,6 +319,10 @@ def water(eddy_uv, name="river"):
     calm = _maprange(nt, r, 1.2, 4.8, 0.12, 1.0, smooth=True)
     cur = _math(nt, "MULTIPLY", _math(nt, "ADD", flow, _math(nt, "MULTIPLY", chop, 0.35)),
                 _math(nt, "MULTIPLY", calm, bank))
+    fa = _n(nt, "ShaderNodeValue")
+    fa.name = "flow_amp"
+    fa.outputs[0].default_value = 1.0
+    cur = _math(nt, "MULTIPLY", cur, fa.outputs[0])
     # rings: a decaying wave train between the inner and the outer front
     r0 = _n(nt, "ShaderNodeValue")
     r0.name = "ring_r0"
@@ -336,9 +353,82 @@ def water(eddy_uv, name="river"):
     bn.inputs["Strength"].default_value = 1.0
     bn.inputs["Distance"].default_value = 0.05
     _link(nt, cur, bn.inputs["Height"])
-    _bump(nt, b, ring, 1.0, 0.012, normal=bn.outputs["Normal"])
+    rb = _bump(nt, b, ring, 1.0, 0.004, normal=bn.outputs["Normal"])
+    rb.name = "ring_bump"
     M[name] = m
     M["water_nodes"] = nt
+    return m
+
+
+def sky_card(name="sky_card"):
+    """What the slack water mirrors when the camera looks straight down: the strip of last light between the canyon
+    rims, its edges broken by the tree line, dark beyond. Seen only by glossy rays (a mirror image, never the camera
+    or the diffuse light). Object coordinates: the strip runs along local Y; `card_edge_lo/hi` set where its edges
+    fall across local X (per camera, so the edge crosses the rings)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    o = _n(nt, "ShaderNodeTexCoord").outputs["Object"]
+    x, y, _ = _xyz(nt, o)
+    tree = _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", _noise(nt, o, 0.35, 6.0, 0.7), 0.5), 3.2)
+    lo = _n(nt, "ShaderNodeValue")
+    lo.name = "card_edge_lo"
+    lo.outputs[0].default_value = -6.0
+    hi = _n(nt, "ShaderNodeValue")
+    hi.name = "card_edge_hi"
+    hi.outputs[0].default_value = 6.0
+    xe = _math(nt, "ADD", x, tree)
+    e1 = _n(nt, "ShaderNodeMapRange")
+    e1.interpolation_type = "SMOOTHSTEP"
+    _link(nt, xe, e1.inputs["Value"])
+    _link(nt, lo.outputs[0], e1.inputs["From Min"])
+    _link(nt, _math(nt, "ADD", lo.outputs[0], 1.6), e1.inputs["From Max"])
+    e2 = _n(nt, "ShaderNodeMapRange")
+    e2.interpolation_type = "SMOOTHSTEP"
+    _link(nt, xe, e2.inputs["Value"])
+    _link(nt, hi.outputs[0], e2.inputs["From Min"])
+    _link(nt, _math(nt, "SUBTRACT", hi.outputs[0], 1.6), e2.inputs["From Max"])
+    band = _math(nt, "MULTIPLY", e1.outputs["Result"], e2.outputs["Result"])
+    # brighter toward one end of the strip (where the light went), never even
+    grad = _maprange(nt, y, -30.0, 30.0, 0.45, 1.0)
+    cloud = _maprange(nt, _noise(nt, o, 0.08, 3.0, 0.5), 0.3, 0.7, 0.75, 1.1)
+    k = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", band, grad), cloud)
+    # the canyon walls themselves are not quite black in the mirror
+    k = _math(nt, "ADD", _math(nt, "MULTIPLY", k, 0.94), 0.06)
+    em = _n(nt, "ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.34, 0.45, 0.62, 1)
+    st = _n(nt, "ShaderNodeValue")
+    st.name = "card_strength"
+    st.outputs[0].default_value = 6.0
+    _link(nt, _math(nt, "MULTIPLY", k, st.outputs[0]), em.inputs["Strength"])
+    _link(nt, em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    m.cycles.emission_sampling = "NONE"
+    M[name] = m
+    return m
+
+
+def phone_glass(name="phone_screen"):
+    """The phone's face: black glass over the display. `screen_strength` lights the display amber (0 = dark glass,
+    which still mirrors the cold sky)."""
+    m, nt, b = _new(name)
+    b.inputs["Base Color"].default_value = (0.004, 0.004, 0.005, 1)
+    b.inputs["Roughness"].default_value = 0.06
+    b.inputs["Specular IOR Level"].default_value = 0.6
+    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.03
+    b.inputs["Emission Color"].default_value = (1.0, 0.50, 0.14, 1)
+    st = _n(nt, "ShaderNodeValue")
+    st.name = "screen_strength"
+    st.outputs[0].default_value = 0.0
+    # a display is brighter in its middle than at its edge, and never perfectly even
+    gen = _xyz(nt, _n(nt, "ShaderNodeTexCoord").outputs["Generated"])
+    cx = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", gen[0], 0.5))
+    cy = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", gen[1], 0.5))
+    fall = _maprange(nt, _math(nt, "MAXIMUM", cx, cy), 0.25, 0.5, 1.0, 0.7, smooth=True)
+    _link(nt, _math(nt, "MULTIPLY", st.outputs[0], fall), b.inputs["Emission Strength"])
+    m.cycles.emission_sampling = "FRONT"
+    M[name] = m
     return m
 
 
@@ -523,10 +613,11 @@ def build_all():
     pbr("tyre", (0.018, 0.018, 0.018), (0.75, 0.9), cvar=0.05, fog=False)
     pbr("plate", (0.16, 0.16, 0.16), (0.5, 0.6), cvar=0.03, fog=False)
     # tail lamps: dull, desaturated, not a red accent (the brief)
-    lamp_lens("tail_lamp", (0.70, 0.32, 0.28), 1.0)
+    lamp_lens("tail_lamp", (0.58, 0.40, 0.38), 2.6)
     lamp_lens("head_lamp", (0.86, 0.90, 1.0), 40.0)
-    # the phone: amber, the film's only colour
-    pbr("phone_body", (0.015, 0.015, 0.016), (0.25, 0.35), cvar=0.02, fog=False)
-    emit("phone_screen", (1.0, 0.50, 0.14), 2.5, sampling="FRONT")
+    # the phone: a generic slab, a dark satin frame; its face is black glass, amber only while it still has a signal
+    pbr("phone_body", (0.030, 0.031, 0.034), (0.28, 0.42), metal=0.8, cvar=0.04, fog=False)
+    phone_glass()
     underwater_glow()
+    sky_card()
     return M

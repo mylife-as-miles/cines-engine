@@ -64,11 +64,39 @@ def terrain():
 
 
 def water():
+    """The river surface as the top of a closed slab 3 m deep, so its absorbing volume turns what lies under it black.
+    Shadow rays ignore it (the bed and the phone still receive the sky's light, unrefracted)."""
     s_vals = np.arange(g.S0 + 10, g.S1 - 10, 1.0)
     t_vals = np.linspace(-9.6, 9.6, 49)
     ob = _grid("river", s_vals, t_vals, lambda S, T: 0.0 * S, mt.M["river"])
+    so = ob.modifiers.new("slab", "SOLIDIFY")
+    so.thickness, so.offset, so.use_rim = 3.0, -1.0, True
     ob.visible_shadow = False
     OBJ["river"] = ob
+    return ob
+
+
+def far_ridges():
+    """The ranges beyond the canyon's ends: a ring of hazed ridges 2.6 km out, so no line of sight leaves the model;
+    up and down the canyon they stand as a pale layer under the last of the sky."""
+    cx, cy, _ = g.to_world(250.0, 0.0, 0.0)
+    n = 1440
+    th = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    R = 2600.0
+    h = 330.0 + 170.0 * g.fbm(np.cos(th) * 6.0, np.sin(th) * 6.0, 2.0, octaves=6) \
+        + 90.0 * g.fbm(np.cos(th) * 22.0, np.sin(th) * 22.0, 7.0, octaves=4)
+    rows = [(R + 500.0, -40.0 + 0 * h), (R + 120.0, 0.55 * h), (R, h), (R - 260.0, 0.35 * h)]
+    V = []
+    for (rr, zz) in rows:
+        V += list(zip(cx + rr * np.cos(th), cy + rr * np.sin(th), zz))
+    F = []
+    for k in range(len(rows) - 1):
+        for i in range(n):
+            a, b = k * n + i, k * n + (i + 1) % n
+            F.append((a, b, b + n, a + n))
+    ob = _mesh("far_ridges", np.array(V), F, mt.M["limestone"])
+    ob.visible_shadow = False
+    OBJ["far_ridges"] = ob
     return ob
 
 
@@ -264,19 +292,49 @@ def _tree_mesh(name, rs, h=1.0):
     return me, trunk
 
 
-def trees():
+def _in_view(p, views):
+    """True if world point p stands inside one of the views' horizontal frustum closer than its clear distance."""
+    for (C, A, lens, dmax) in views:
+        f = np.asarray(A, float) - C
+        f /= np.linalg.norm(f)
+        r = np.cross(f, (0.0, 0.0, 1.0))
+        r /= np.linalg.norm(r)
+        d = np.asarray(p, float) - C
+        z = d @ f
+        if 0.0 < z < dmax and abs((d @ r) / z * lens / 36.0) < 0.62:
+            return True
+    return False
+
+
+def trees(clear_views=(), extra=()):
+    """Conifers on the slopes. `clear_views` is a list of (camera, aim, lens, distance): trees standing in that
+    frustum nearer than the distance are left out, so a camera on the wooded bank sees past its feet. `extra` adds
+    placed trees ((x, y, z), height, radius, variant): a framing silhouette for one camera."""
     rs = np.random.RandomState(3)
     variants = [_tree_mesh(f"conifer_{i}", rs) for i in range(6)]
     slots = g.tree_slots()
+    views = [(np.asarray(C, float), A, lens, d) for (C, A, lens, d) in clear_views]
+    n = 0
     for i, (s, t, z, h, r, var) in enumerate(slots):
-        me, tr = variants[var % len(variants)]
         p = g.to_world(s, t, z)
+        rot = (rs.uniform(-0.03, 0.03), rs.uniform(-0.03, 0.03), rs.uniform(0, 6.28))
+        if views and _in_view(p, views):
+            continue
+        me, tr = variants[var % len(variants)]
         for mesh, tag in ((me, "c"), (tr, "k")):
             ob = _link(bpy.data.objects.new(f"tree{tag}_{i}", mesh))
             ob.location = tuple(p)
             ob.scale = (5.0 * r, 5.0 * r, h)
-            ob.rotation_euler = (rs.uniform(-0.03, 0.03), rs.uniform(-0.03, 0.03), rs.uniform(0, 6.28))
-    print(f"CANYON trees: {len(slots)}", flush=True)
+            ob.rotation_euler = rot
+        n += 1
+    for j, (p, h, r, var) in enumerate(extra):
+        me, tr = variants[var % len(variants)]
+        for mesh, tag in ((me, "c"), (tr, "k")):
+            ob = _link(bpy.data.objects.new(f"tree_frame{tag}_{j}", mesh))
+            ob.location = tuple(p)
+            ob.scale = (5.0 * r, 5.0 * r, h)
+            ob.rotation_euler = (0.0, 0.0, 0.7 + j)
+    print(f"CANYON trees: {n} of {len(slots)} (+{len(extra)} placed)", flush=True)
 
 
 # ---------------------------------------------------------------- the vehicle (a generic dark crossover, no make)
@@ -358,7 +416,7 @@ def vehicle():
     # the lamps' light: tail glow on the road behind, headlight beams ahead
     li = bpy.data.lights.new("tail_glow", "AREA")
     li.shape, li.size, li.size_y = "RECTANGLE", 1.6, 0.12
-    li.energy, li.color = 6.0, (0.70, 0.42, 0.38)
+    li.energy, li.color = 3.0, (0.62, 0.48, 0.46)
     lo = _link(bpy.data.objects.new("tail_glow", li))
     lo.location, lo.rotation_euler = (0, -2.45, 0.96), (math.radians(-80), 0, 0)
     parts.append(lo)
@@ -398,47 +456,113 @@ def place_vehicle(s, lane_t=18.75):
 
 
 # ---------------------------------------------------------------- the phone under the water
+PHONE = dict(w=0.0742, l=0.1522, d=0.0080, r=0.0095, disp_w=0.0682, disp_l=0.1462, disp_r=0.0068)
+
+
+def _rounded_rect(w, l, r, seg=8):
+    pts = []
+    for (cx, cy, a0) in ((w / 2 - r, l / 2 - r, 0), (-w / 2 + r, l / 2 - r, 90), (-w / 2 + r, -l / 2 + r, 180),
+                         (w / 2 - r, -l / 2 + r, 270)):
+        for k in range(seg + 1):
+            a = math.radians(a0 + 90.0 * k / seg)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
 def phone():
-    es, et = g.EDDY
+    """A generic slab phone (no brand, no buttons that read): a rounded satin frame, a black glass face, the display
+    a separate flat rectangle `screen_phone` 0.1 mm proud of the glass (local XY, facing +Z) so its corners can be
+    projected. Built at the origin face up, long axis along local Y; parented to the empty `phone`, placed per camera.
+    The amber point light sits just in front of the display; the halo volume is placed round it per camera."""
+    P = PHONE
     root = _link(bpy.data.objects.new("phone", None))
-    body = _box("phone_body", (0.074, 0.152, 0.008), (0, 0, 0), mt.M["phone_body"], bevel=0.003)
-    me = bpy.data.meshes.new("phone_glow")
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5,
-                          matrix=Matrix.Diagonal((0.066, 0.140, 1, 1)))
+    ring = _rounded_rect(P["w"], P["l"], P["r"])
+    bot = [bm.verts.new((x, y, -P["d"] / 2)) for (x, y) in ring]
+    top = [bm.verts.new((x, y, P["d"] / 2)) for (x, y) in ring]
+    bm.faces.new(bot[::-1])
+    ft = bm.faces.new(top)
+    ft.material_index = 1
+    n = len(ring)
+    for i in range(n):
+        bm.faces.new((bot[i], bot[(i + 1) % n], top[(i + 1) % n], top[i]))
+    me = bpy.data.meshes.new("phone_body")
     bm.to_mesh(me)
     bm.free()
-    scr = _link(bpy.data.objects.new("phone_glow", me))
-    scr.location = (0, 0, 0.0042)
-    scr.data.materials.append(mt.M["phone_screen"])
+    body = _link(bpy.data.objects.new("phone_body", me))
+    me.materials.append(mt.M["phone_body"])
+    me.materials.append(mt.M["phone_bezel"])
+    bv = body.modifiers.new("bevel", "BEVEL")
+    bv.width, bv.segments, bv.limit_method = 0.0016, 4, "ANGLE"
+    bv.angle_limit = math.radians(50)
+    body.modifiers.new("wn", "WEIGHTED_NORMAL")
+    for p in me.polygons:
+        p.use_smooth = True
+    # the display: a flat rectangle (the corners the graphics need), its own glass and glow
+    me = bpy.data.meshes.new("screen_phone")
+    hw, hl = P["disp_w"] / 2, P["disp_l"] / 2
+    me.from_pydata([(-hw, -hl, 0), (hw, -hl, 0), (hw, hl, 0), (-hw, hl, 0)], [], [(0, 1, 2, 3)])
+    lay = me.uv_layers.new(name="UVMap")
+    for k, uv in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        lay.data[k].uv = uv
+    scr = _link(bpy.data.objects.new("screen_phone", me))
+    scr.location = (0, 0, P["d"] / 2 + 0.0001)
+    me.materials.append(mt.M["phone_screen"])
     for o in (body, scr):
         o.parent = root
-    th = g.heading(es)
-    root.location = tuple(g.to_world(es + 0.05, et - 0.05, -0.30))
-    root.rotation_euler = (math.radians(24), math.radians(-12), -th + math.radians(35))
-    li = bpy.data.lights.new("phone_light", "POINT")
-    li.energy, li.color, li.shadow_soft_size = 0.9, (1.0, 0.52, 0.17), 0.05
+    # the display's light into the water: an area the size of the display just in front of it, facing out
+    li = bpy.data.lights.new("phone_light", "AREA")
+    li.shape, li.size, li.size_y = "RECTANGLE", P["disp_w"], P["disp_l"]
+    li.energy, li.color = 0.9, (1.0, 0.52, 0.17)
     lo = _link(bpy.data.objects.new("phone_light", li))
-    lo.location = tuple(g.to_world(es + 0.05, et - 0.05, -0.24))
-    # the volume of slack water round it, for the halo (top kept just under the surface)
-    vol = _box("phone_halo", (1.8, 1.8, 0.7), (0, 0, 0), mt.M["glow_water"])
-    vol.location = tuple(g.to_world(es, et, -0.40))
-    vol.rotation_euler = (0, 0, -th)
+    lo.location, lo.rotation_euler = (0, 0, P["d"] / 2 + 0.004), (math.pi, 0, 0)
+    lo.parent = root
+    vol = _box("phone_halo", (1.6, 1.6, 0.8), (0, 0, 0), mt.M["glow_water"])
     vol.visible_shadow = False
-    OBJ["phone"], OBJ["phone_light"], OBJ["phone_halo"], OBJ["phone_glow"] = root, lo, vol, scr
+    OBJ["phone"], OBJ["phone_light"], OBJ["phone_halo"], OBJ["screen_phone"] = root, lo, vol, scr
+    OBJ["phone_body"] = body
     return root
 
 
-def build():
+def water_lights():
+    """For the cameras that look straight down into the water: the sky card (the strip of last light as the water
+    mirrors it; glossy and transmission rays only) and a soft cold key from the open sky above, for the close shot,
+    that never shows as a reflection. Both hidden unless a camera turns them on."""
+    me = bpy.data.meshes.new("sky_card")
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=40.0)
+    bm.to_mesh(me)
+    bm.free()
+    card = _link(bpy.data.objects.new("sky_card", me))
+    me.materials.append(mt.M["sky_card"])
+    card.visible_camera = False
+    card.visible_diffuse = False
+    card.visible_shadow = False
+    card.visible_volume_scatter = False
+    card.hide_render = True
+    li = bpy.data.lights.new("water_key", "AREA")
+    li.shape, li.size, li.size_y = "RECTANGLE", 3.0, 1.5
+    li.energy, li.color = 40.0, (0.70, 0.80, 1.0)
+    key = _link(bpy.data.objects.new("water_key", li))
+    key.visible_glossy = False
+    key.visible_transmission = False
+    key.hide_render = True
+    OBJ["sky_card"], OBJ["water_key"] = card, key
+
+
+def build(clear_views=(), extra_trees=()):
     OBJ.clear()
     mt.build_all()
+    mt.phone_glass("phone_bezel")
     mt.water(g.EDDY)
     terrain()
+    far_ridges()
     water()
     road()
     guardrail()
     delineators()
     boulders()
-    trees()
+    trees(clear_views, extra_trees)
     vehicle()
     phone()
+    water_lights()
