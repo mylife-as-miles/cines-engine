@@ -76,6 +76,7 @@ function buildT() {
   T.never = q12(Wd('S7_6', 'never'));
   T.dupLand = q12(Wd('S7_7', 'did'));
   T.dupGo = T.dupLand - 4 / 12;
+  T.dupIn = T.dupGo - 4 / 12;                                             // the second print slides in from the right edge
   T.run1 = T.dupGo - 2 / 12;
   // ---- DEMO: playful dog, the face; snarling dog, the identical face; the two portraits; KULESHOV EFFECT
   T.dog1 = q12(Math.max(T.dupLand + 8 / 12, Wd('S7_8', 'Volunteers') - 0.1));
@@ -138,7 +139,8 @@ const act = (look, expr, tilt, x) => Object.assign({ look, expr, mod: Object.ass
 
 // ===================================================================================== THE CLIP: 48 frames, one function
 // one entry per drawing (on 2s). Mid-turn at frame 0 (three-quarter, turning to you); to camera with a small overshoot;
-// the half-smile holds; ONE blink (lids shut on frames 26-27); a tiny catch of breath (the shoulders rise, the chin
+// the half-smile holds; ONE blink (lids shut on frames 26-29: two drawings, so a viewer catches it); a tiny catch of
+// breath (the shoulders rise, the chin
 // lifts); the head dips; she turns away to three-quarter (frames 44-47), which flows into frame 0: the clip loops.
 // ONE FACE: every drawing wears the same half-smile ('smile'); only the blink shuts the lids. Wherever her face is seen
 // outside the café wide it is a frame of this clip, so no frame of it may read as a second expression.
@@ -150,7 +152,8 @@ const CLIP = [
   act(1, 'smile', -2), act(1, 'smile', -2), act(1, 'smile', -2), act(1, 'smile', -2),   // d8-11
   act(1, 'smile', -2),                                   // d12
   act(1, 'smile', -2, { blink: 1 }),                     // d13 f26-27 the blink: SHUT
-  act(1, 'smile', -2), act(1, 'smile', -2),              // d14-15
+  act(1, 'smile', -2, { blink: 1 }),                     // d14 f28-29 still shut (author: two frames longer)
+  act(1, 'smile', -2),                                   // d15
   act(1, 'smile', -5, { mod: { shrug: .12, tst: 1.015 } }),     // d16 f32  the catch of breath: shoulders up, chin up
   act(1, 'smile', -6, { mod: { shrug: .16, tst: 1.02 } }),
   act(1, 'smile', -3, { mod: { shrug: .06, tst: 1.005 } }),
@@ -279,10 +282,12 @@ function pose1(t) {
   const c = i => CLIP[i];
   return held(t, [
     [T.wide, c(0)], [T.wide + 1 / 12, c(1)], [T.wide + 2 / 12, c(2)], [T.wide + 4 / 12, c(4)],
-    [T.land - 2 / 12, act(1, 'smile', 6)], [T.land, act(1, 'neutral', 11)],            // she looks down at the phone
-    [T.up - 2 / 12, act(1, 'neutral', 8)], [T.up, act(1, 'smile', -3)],                 // her eyes come up to you
+    // ONE FACE here too: she looks down at the phone and back up with the head alone; the half-smile never leaves (a
+    // 'neutral' mouth on the glance read as a frown at 3.0-3.4 s, a second expression the narration says isn't there)
+    [T.land - 2 / 12, act(1, 'smile', 6)], [T.land, act(1, 'smile', 11)],              // she looks down at the phone
+    [T.up - 2 / 12, act(1, 'smile', 8)], [T.up, act(1, 'smile', -3)],                   // her eyes come up to you
     [T.nod, act(1, 'smile', 5)], [T.nod + 2 / 12, act(1, 'smile', -4)], [T.nod + 4 / 12, act(1, 'smile', -2)],
-    [T.blink1, act(1, 'smile', -2, { blink: 1 })], [T.blink1 + 1 / 12, act(1, 'smile', -2)],
+    [T.blink1, act(1, 'smile', -2, { blink: 1 })], [T.blink1 + 2 / 12, act(1, 'smile', -2)],
   ]);
 }
 function phoneAt(t) {
@@ -389,11 +394,13 @@ function sprockets(g, scroll, y0, y1) {
   const off = ((-scroll % step) + step) % step;
   for (let y = y0 - step + off; y < y1; y += step) for (const x of [x0 + (STRIP.m - hw) / 2, x0 + STRIP.w + STRIP.m + (STRIP.m - hw) / 2]) { K.rr(g, x, y, hw, hh, 4); g.fill(); }
 }
-// the second print: tucked behind her frame, peeking out to the right; on "They did" it lands in the empty frame
+// the second print: off canvas until just before "They did"; it slides in from the right edge behind the strip (4
+// drawings), lifts out and lands in the empty frame. (It used to peek out from behind her frame for 6 s, which read as
+// a stray layer, not a tease.)
 function dupState(t) {
-  if (!on(t, T.peek)) return null;
   const k = dr(t, T.dupGo);
-  if (k < 0) { const u = prog(t, T.peek, 3); return { dx: 250 * u, rot: .05 * u, front: false, lift: 0 }; }
+  if (k < -4) return null;
+  if (k < 0) return { dx: [900, 680, 510, 400][k + 4], rot: .07, front: false, lift: 0 };
   const P = [[340, .07, 0, 0], [230, .04, 1, 1], [104, .02, 1, .8], [28, .005, 1, .5], [0, 0, 1, 0]];
   const p = P[Math.min(k, 4)];
   return { dx: p[0], rot: p[1], front: !!p[2], lift: p[3], sq: k === 4 ? 1.03 : 1 };
@@ -532,9 +539,9 @@ function cues() {
   const S = S07.cueSheet({ frames: T.frames });
   const { cue, cut, window1s } = S, r3 = S07.r3, F = t => Math.round(t * 24);
   SHOTS.forEach(s => cut(s.id, s.t0, s.what));
-  const clip = (id, t0, what) => cue(id, t0, 'sync', what + ': THE CLIP, frames ' + F(t0) + '-' + (F(t0) + 47) + ' = the Short\'s frames 0-47 exactly (picture byte-identical; her lids shut on frames ' + (F(t0) + 26) + '-' + (F(t0) + 27) + ')', { x: 540 });
+  const clip = (id, t0, what) => cue(id, t0, 'sync', what + ': THE CLIP, frames ' + F(t0) + '-' + (F(t0) + 47) + ' = the Short\'s frames 0-47 exactly (picture byte-identical; her lids shut on frames ' + (F(t0) + 26) + '-' + (F(t0) + 29) + ')', { x: 540 });
   clip('open.clip', 0, 'the open, "Is she happy for you?" (café chatter; a beat to decide)');
-  cue('open.blink', 26 / 24, 'sync', 'her blink in the open (lids shut frames 26-27): no sound of its own', { x: 450 });
+  cue('open.blink', 26 / 24, 'sync', 'her blink in the open (lids shut frames 26-29): no sound of its own', { x: 450 });
   cue('open.breath', 32 / 24, 'sync', 'the tiny catch of breath (frames 32-39): her shoulders rise, the chin lifts; the half-smile stays', { x: 540 });
   cue('cafe.widen', T.wide, 'sync', 'match on her face, the camera widens to the café table: two cups', { x: 540 });
   cue('phone.slide', T.slide, 'foley', 'the phone slides across the table from you to her (6 drawings)', { x: 720 });
@@ -553,7 +560,7 @@ function cues() {
   cue('stack.slide', T.merge, 'foley', 'the copies slide together (6 drawings) and become one full-frame take (a soft slide)', { x: 540, anchor: 'S7_5 only' });
   cue('film.slide', T.film, 'foley', 'the one take shrinks into a filmstrip on cream (the strip rises, 4 drawings): a soft paper slide', { x: 540 });
   cue('src.card', T.src, 'text', 'source card top left: Mobbs et al. (2006) (to ' + r3(T.dog1) + ' s)', { x: 250 });
-  cue('film.peek', T.peek, 'foley', 'a second print peeks out behind hers (3 drawings): a faint paper whisper', { x: 900 });
+  cue('film.peek', T.dupIn, 'foley', 'a second print slides in from the right edge, behind the strip (4 drawings): a faint paper whisper', { x: 960 });
   cue('film.run', T.run0, 'sync', 'the filmstrip runs upward, strangers\' faces pass (to ' + r3(T.run1) + ' s)', { x: 540 });
   cue('film.norepeats', T.never, 'text', 'NO REPEATS drops in over the strip', { x: 540, anchor: 'S7_6 never' });
   cue('dup.go', T.dupGo, 'sync', 'the second print lifts out from behind the strip', { x: 880 });
@@ -587,7 +594,7 @@ window.BOARD = [
   { id: '6', t: T.click, label: 'the stack: both lids shut on the same frame (the dry click)' },
   { id: '7', t: T.merge + 3 / 12, label: 'the copies slide together into one full-frame take' },
   { id: '7b', t: T.film + 2 / 12, label: 'the one take shrinks into the filmstrip' },
-  { id: '8', t: T.never + 6 / 12, label: 'the filmstrip: strangers pass; the print peeks out; NO REPEATS' },
+  { id: '8', t: T.never + 6 / 12, label: 'the filmstrip: strangers pass; NO REPEATS' },
   { id: '9', t: T.dupLand + 4 / 12, label: '"They did": the duplicate in the empty frame' },
   { id: '10', t: T.dog1 + 1, label: 'a playful dog (silent)' },
   { id: '11', t: T.dog2 + 1, label: 'a snarling dog (silent)' },

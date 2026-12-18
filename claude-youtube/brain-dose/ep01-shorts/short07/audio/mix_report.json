@@ -17,17 +17,17 @@
    "what": "vo"
   },
   {
-   "t": 6.967,
+   "t": 6.968,
    "db": 1.61,
    "what": "vo"
   },
   {
-   "t": 4.803,
+   "t": 4.801,
    "db": 1.06,
    "what": "vo"
   },
   {
-   "t": 20.42,
+   "t": 20.418,
    "db": 1.04,
    "what": "vo"
   },
@@ -42,7 +42,7 @@
    "what": "vo"
   },
   {
-   "t": 6.257,
+   "t": 6.255,
    "db": 0.83,
    "what": "vo"
   },
@@ -57,7 +57,7 @@
    "what": "vo"
   },
   {
-   "t": 9.302,
+   "t": 9.303,
    "db": 0.72,
    "what": "vo"
   },
@@ -67,7 +67,7 @@
    "what": "vo"
   },
   {
-   "t": 22.29,
+   "t": 22.288,
    "db": 0.71,
    "what": "vo"
   }
@@ -75,7 +75,7 @@
  "stems_lufs": {
   "vo": -13.81,
   "music": -24.72,
-  "fx": -30.32,
+  "fx": -30.61,
   "bed": -41.17
  },
  "voice_over_music_lu_while_speaking": {
@@ -341,31 +341,6 @@
    "unmasked_band_hz": null
   },
   {
-   "sound": "paper_slide",
-   "at": "s07.film.peek",
-   "t": 18.8333,
-   "frame": 452,
-   "start": 18.8333,
-   "align": "start",
-   "class": "texture",
-   "rel_db": -27.0,
-   "on_word": true,
-   "gain_db": -38.0,
-   "peak_capped": false,
-   "pan": 0.2,
-   "verb": null,
-   "governor_db": 0.0,
-   "why": "a second print peeks out behind hers: a faint paper whisper",
-   "fx_loud_db": -37.7,
-   "over_voice_or_music_db": -27.3,
-   "attack_s": 18.8423,
-   "attack_frame": 452,
-   "main_s": 18.9753,
-   "main_frame": 455,
-   "unmasked_db": 15.9,
-   "unmasked_band_hz": 5080
-  },
-  {
    "sound": "tick_2",
    "at": "s07.film.norepeats",
    "t": 23.25,
@@ -389,6 +364,31 @@
    "main_frame": 558,
    "unmasked_db": -11.9,
    "unmasked_band_hz": 1008
+  },
+  {
+   "sound": "paper_slide",
+   "at": "s07.film.peek",
+   "t": 25.4167,
+   "frame": 610,
+   "start": 25.4167,
+   "align": "start",
+   "class": "texture",
+   "rel_db": -22.0,
+   "on_word": false,
+   "gain_db": -33.0,
+   "peak_capped": false,
+   "pan": 0.2,
+   "verb": null,
+   "governor_db": 0.0,
+   "why": "a second print peeks out behind hers: a faint paper whisper",
+   "fx_loud_db": -32.7,
+   "over_voice_or_music_db": -18.1,
+   "attack_s": 25.4257,
+   "attack_frame": 610,
+   "main_s": 25.5587,
+   "main_frame": 613,
+   "unmasked_db": 26.0,
+   "unmasked_band_hz": 3200
   },
   {
    "sound": "pat",
@@ -497,8 +497,8 @@
   "tries": [
    {
     "wav_ceiling_dbtp": -2.3,
-    "aac_true_peak_dbtp": -2.15,
-    "aac_ffmpeg_peak_dbtp": -2.1
+    "aac_true_peak_dbtp": -2.19,
+    "aac_ffmpeg_peak_dbtp": -2.2
    }
   ]
  },
@@ -513,7 +513,7 @@
   "ffmpeg_ebur128": {
    "integrated_lufs": -14.0,
    "lra_lu": 4.3,
-   "true_peak_dbtp": -2.1
+   "true_peak_dbtp": -2.2
   }
  }
 }

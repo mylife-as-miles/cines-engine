@@ -106,7 +106,7 @@
    "t": 0,
    "frame": 0,
    "kind": "sync",
-   "what": "the open, \"Is she happy for you?\" (café chatter; a beat to decide): THE CLIP, frames 0-47 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 26-27)",
+   "what": "the open, \"Is she happy for you?\" (café chatter; a beat to decide): THE CLIP, frames 0-47 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 26-29)",
    "x": 540
   },
   {
@@ -114,7 +114,7 @@
    "t": 1.083,
    "frame": 26,
    "kind": "sync",
-   "what": "her blink in the open (lids shut frames 26-27): no sound of its own",
+   "what": "her blink in the open (lids shut frames 26-29): no sound of its own",
    "x": 450
   },
   {
@@ -229,7 +229,7 @@
    "t": 12.333,
    "frame": 296,
    "kind": "sync",
-   "what": "THE REPLAY (copy the open's room tone and effects onto it; nothing else sounds; music out): THE CLIP, frames 296-343 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 322-323)",
+   "what": "THE REPLAY (copy the open's room tone and effects onto it; nothing else sounds; music out): THE CLIP, frames 296-343 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 322-325)",
    "x": 540
   },
   {
@@ -281,14 +281,6 @@
    "x": 540
   },
   {
-   "id": "s07.film.peek",
-   "t": 18.833,
-   "frame": 452,
-   "kind": "foley",
-   "what": "a second print peeks out behind hers (3 drawings): a faint paper whisper",
-   "x": 900
-  },
-  {
    "id": "s07.src.card",
    "t": 18.833,
    "frame": 452,
@@ -312,6 +304,14 @@
    "what": "NO REPEATS drops in over the strip",
    "x": 540,
    "anchor": "S7_6 never"
+  },
+  {
+   "id": "s07.film.peek",
+   "t": 25.417,
+   "frame": 610,
+   "kind": "foley",
+   "what": "a second print slides in from the right edge, behind the strip (4 drawings): a faint paper whisper",
+   "x": 960
   },
   {
    "id": "s07.dup.go",
@@ -357,7 +357,7 @@
    "t": 29.167,
    "frame": 700,
    "kind": "sync",
-   "what": "the face after the playful dog: THE CLIP, frames 700-747 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 726-727)",
+   "what": "the face after the playful dog: THE CLIP, frames 700-747 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 726-729)",
    "x": 540
   },
   {
@@ -387,7 +387,7 @@
    "t": 32.667,
    "frame": 784,
    "kind": "sync",
-   "what": "the identical face after the snarling dog: THE CLIP, frames 784-831 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 810-811)",
+   "what": "the identical face after the snarling dog: THE CLIP, frames 784-831 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 810-813)",
    "x": 540
   },
   {
@@ -483,7 +483,7 @@
    "t": 44,
    "frame": 1056,
    "kind": "sync",
-   "what": "THE FINAL MATCH (café chatter only; the last blink finishes in silence): THE CLIP, frames 1056-1103 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 1082-1083)",
+   "what": "THE FINAL MATCH (café chatter only; the last blink finishes in silence): THE CLIP, frames 1056-1103 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 1082-1085)",
    "x": 540
   },
   {
@@ -562,6 +562,7 @@
   "never": 23.25,
   "dupLand": 26.083,
   "dupGo": 25.75,
+  "dupIn": 25.417,
   "run1": 25.583,
   "dog1": 27.417,
   "face1": 29.167,

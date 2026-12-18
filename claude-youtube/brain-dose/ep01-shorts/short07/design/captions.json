@@ -24,8 +24,9 @@
     {
       "from": "S7_3.I-0.05",
       "to": "S7_3.detail.end+0.3",
-      "band": "top",
-      "why": "shot CAFE, the push into the phone, 'I left out one detail.': at 6.2-6.5 s the offer's 'You got the job!' headline passes y 1380-1430, under the lower band, so the line stays on the top band with the one before it (y 272: over her jumper as the camera pushes in, then the phone's top bezel above the card, which starts at y 316); 'She was the other finalist.' drops to the lower band over the phone's blank screen under the finalists card (the card ends at y 1212)",
+      "band": "lower",
+      "x": 300,
+      "why": "shot CAFE, the push into the phone, 'I left out one detail.': on the top band her face rose through y 272 as the camera pushed in (6.3-6.5 s, review: 'I left out' crossed her face). On the lower band, centred, it crossed the offer's 'You got the job!' headline (x 560-700, y 1310-1430 at 6.2-6.4 s); y below 1460 is off limits (the Shorts UI). So the lower band, moved left (x centre 300, so x 60-540): left of the phone while the headline passes (the phone is at x 540+ until 6.45 s), then over the phone's blank lower screen once the push has carried the card above y 1300 (from 6.5 s on). 'She was the other finalist.' then sits centred on the same band",
       "t0": 6.19,
       "t1": 7.96
     },
