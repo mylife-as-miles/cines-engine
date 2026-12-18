@@ -76,6 +76,42 @@ more batches made the way Short 04's was: name short05 (or an S5_ id) or short06
   sounds are not misreads, and each take's wav2vec2 spelling is kept in check.json ('spelled') to hear the name by;
 - the double quotes are kept in the text (the captions show them): a sentence ends at a stop inside a closing quote;
 - Whisper's "A.I." reads as "AI", "should have" as "should've", "labeled" as "labelled" (these batches only).
+
+Shorts 07 (Can You Really Read Someone's Face?) and 08 (Why You Want to Do Everything but Do Nothing), 2026-12-18, are two
+more batches made the way Shorts 05 and 06 were (their rules, NEWER): name short07 (or an S7_ id) or short08 (an S8_ id).
+
+    python3 tools/vo_shorts.py speak --go short07      # 11 lines x 3: 33 requests; retake cap 4 lines (12); budget 45
+    python3 tools/vo_shorts.py speak --go short08      # 11 lines x 3: 33 requests; retake cap 4 lines (12); budget 45
+    flock <whisper.lock> $EP tools/vo_shorts.py check short07     (and assemble short07; the same for short08)
+
+- one line per paragraph of the clean narration (script/Brain_Dose_Short_0N_Voiceover.txt), each its own PDF row: the row
+  is the line's cue on pages 1 and 3 of script/Brain_Dose_Shorts_07_08_Production_Scripts.pdf, to the next cue;
+- the gaps land each line near its cue (LAND): the gap before a line is its cue less the last word's end, held in
+  0.40-1.20 s, so a long read takes from the next gap and a quick one leaves a beat, never a hole; the directors re-time
+  their pictures to the real word times in words.json. lines.json gives each line's cue and how far off it starts;
+- the PDF sets cues, not 150-155 WPM, and the reads run ahead of them: a sentence break inside a take keeps the read's
+  own pause in 0.35-0.75 s (SENT_NEWEST; 05-06 0.30-0.45), and S7_8 keeps its 0.80 s before "Change the clip" (BEAT), so
+  the instruction stands as its own sentence;
+- the performance notes: "They did." and "She did." in one style, word for word (and the same beat before each, HOLD);
+  "One free hour. Pick a door." at a game's pace (0.45 s between); half a beat (0.35 s) after each offer in "Start that
+  novel. Play piano. Bake bread."; 0.50 s before "And she spent her whole hour in the hallway." (the camera pulls back;
+  the author: about 0.4-0.6 s, kept natural); after the last word, 2.0 s in Short 07 (the 48-frame close-up,
+  so the last blink finishes in silence) and 2.0 s in Short 08 (the final second to the clock);
+- Short 08's picture asked (2026-12-18, gaps only): a breath (0.45 s, HOLD) before "How about another?", 0.65 s after
+  "With shrinking doors?" (0.5-0.8 s asked; SPLIT, one sentence break set by itself) and about 2 s after "hallway.";
+- the years are written as words and said as written ("two thousand six", "two thousand four"): Whisper's digits fold
+  back, and wav2vec2's spelling of the take must hear THOUSAND then the year, with no "and" (YEAR_WORDS); Whisper's "100"
+  reads as "a hundred";
+- the names (Mobbs MOBBS, Nikolaus Weiskopf NIK-oh-lus VICE-kopf, Kuleshov koo-leh-SHOFF, Jiwoong Shin JEE-woong SHIN,
+  Ariely AIR-ee-lee) are said by the style note; Whisper's spellings of those sounds are not misreads (SOUNDALIKE), and
+  each take's wav2vec2 spelling is kept in check.json ('spelled'). How each name is said is read as Ep02 reads its
+  names, with the phoneme recogniser wav2vec2-lv-60-espeak-cv-ft (cached; check.json 'names' and 'phones'), and a take
+  whose name breaks the guide is flagged (NAMES: the /v/ of VICE-kopf, the /f/ of SHOFF, AIR-ee-lee with no /ɛ/ before
+  the /l/, ...). The first round said Weiskopf with a /w/ in all three takes, so it is flagged, not explained away;
+- the retake round: a high read that already had 'low and even' loses its colour words (LIFTING); a name heard against
+  the guide adds that name's note (NAME_NOTE); a line every first-round take missed the same way adds its own note
+  (RETAKE_NOTE). The text is never changed. With more flagged lines than the cap, the lines are named on the command
+  line, the misreads and the names first (check.json 'retake_round' says which and why).
 """
 import json, os, re, sys
 import numpy as np
@@ -96,10 +132,16 @@ vo.TAKES = os.path.join(VO, 'takes')
 vo.PICKS, vo.PICK_WHY = {}, {}
 SR = vo.SR
 def norm_words(s):
-    """Ep01's (plain letters, numbers said, em dash and hyphen split); for Shorts 05-06 also "A.I." as AI and "'ve" as
-    "have", on both sides of the check, so either way Whisper writes them compares equal. Shorts 01-04: Ep01's, unchanged"""
+    """Ep01's (plain letters, numbers said, em dash and hyphen split); for Shorts 05-08 also "A.I." as AI and "'ve" as
+    "have", on both sides of the check, so either way Whisper writes them compares equal; for Shorts 07-08 also "100" as
+    "a hundred" and the hyphened "Ji-woong" as one word. Shorts 01-04: Ep01's, unchanged"""
     if BATCH not in NEWER:
         return E.norm_words(s)
+    if BATCH in NEWEST:
+        s = re.sub(r'\b(?:a |one )?100\b', 'a hundred', s)
+        # the hyphened or split name as one word: "Ji-woong", and "Ji-Wung", Whisper's spelling of the same JEE-woong
+        # (S8_6 t2, t4, t6, whose phones read /dʒ iː w uː|ʊ ŋ/); "Ji Wong" (/ɔ/, /ʌ/) joins too, and stays an error
+        s = re.sub(r'\bJi[- ]w(oo|u|o)ng\b', lambda m: 'Jiw' + m.group(1).lower() + 'ng', s, flags=re.I)
     s = re.sub(r'\bA\.\s?I\b\.?', 'AI', s)
     out = []
     for w in E.norm_words(s):
@@ -119,16 +161,30 @@ vo.SOUNDALIKE.update({         # Short 04's researchers: Whisper's spellings of 
 SHORTS = ('short01', 'short02', 'short03')
 S04 = ('short04',)
 S05, S06 = ('short05',), ('short06',)
-NEWER = (S05, S06)             # Shorts 05 and 06: Short 04's rules, and the few below (2026-12-16)
+S07, S08 = ('short07',), ('short08',)
+NEWEST = (S07, S08)            # Shorts 07 and 08: 05-06's rules, and the few below (2026-12-18)
+NEWER = (S05, S06) + NEWEST    # Shorts 05 and 06: Short 04's rules, and the few below (2026-12-16)
 E.YEARS['2023'] = 'twenty twenty three'      # Short 05: written as words; Whisper may write the digits
 E.YEARS['1997'] = 'nineteen ninety seven'    # Short 06, the same
-YEAR_WORDS = {'twenty twenty-three': r'TWENTY\s*TWENTY', 'nineteen ninety-seven': r'NINETEEN\s*NINET'}   # wav2vec2's spelling
+E.YEARS['2006'] = 'two thousand six'         # Short 07, the same
+E.YEARS['2004'] = 'two thousand four'        # Short 08, the same
+YEAR_WORDS = {'twenty twenty-three': r'TWENTY\s*TWENTY', 'nineteen ninety-seven': r'NINETEEN\s*NINET',   # wav2vec2's spelling
+              'two thousand six': r'THOUSA\w*\s*SI', 'two thousand four': r'THOUSA\w*\s*FO'}   # 07-08: no "and" before it
 vo.SOUNDALIKE.update({         # Shorts 05-06: Whisper's spellings of the same sounds, not misreads
     'bellaiche': {'bellesh', 'belesh', 'bellaish', 'belaish', 'bellech', 'belleche', 'beleche', 'belaiche', 'bellaishe',
                   'bellesch', 'bellash', 'bilesh', 'billesh', 'balesh'},   # 'bilesh': S5_5 t1, which wav2vec2 spells BALLECHE
     'ziva': {'zeeva', 'zivah', 'zeva', 'zieva'}, 'kunda': {'koonda', 'kundah', 'kounda', 'kunder'},
     'labelled': {'labeled'}, 'years': {"year's"}})
-BATCH = SHORTS                 # the batch a command works on: Shorts 01-03 unless short04 or an S4_ id is named (__main__)
+vo.SOUNDALIKE.update({         # Shorts 07-08: Whisper's spellings of the same sounds, not misreads
+    'mobbs': {'mobs', "mobb's", 'mobb'},                                  # MOBBS
+    'nikolaus': {'nicholas', 'nikolas', 'nicolas', 'nicolaus', 'nicholaus', 'nikolaos'},   # NIK-oh-lus
+    'weiskopf': {'weisskopf', 'vicekopf', 'viceskopf', 'vyskopf', 'weiskoff', 'weisskoff', 'vicekoff',   # VICE-kopf
+                 'vyskov'},    # 'vyskov': S7_6 t4 and t6, the /v/ retakes (phones /v aɪ s k ɑː f/)
+    'kuleshov': {'kuleshoff', 'kuleshof', 'kulishov', 'koolashov', 'kulashov'},   # koo-leh-SHOFF
+    'jiwoong': {'jiwung', 'jeewoong'},                                     # JEE-woong ('Ji-woong': norm_words)
+    'ariely': {'arieli', 'ariley', 'airely'},                              # AIR-ee-lee
+    "door's": {'doors'}})
+BATCH = SHORTS                # the batch a command works on: Shorts 01-03 unless short04 or an S4_ id is named (__main__)
 OUT_DIR = None                 # assemble --out DIR: a dry run, written to DIR/shortNN/ instead of shortNN/audio/vo/
 
 # ---------------------------------------------------------------- requests
@@ -137,8 +193,10 @@ RETAKES = (4, 5, 6)            # the retake round
 RETAKE_LINES = 8               # at most this many lines (of 26) get a retake round: 24 requests
 RETAKE_CAP = {SHORTS: RETAKE_LINES,
               S04: 5,          # Short 04: at most 5 of its 14 lines (about the same share as 8 of 26): 15 requests
-              S05: 4, S06: 4}  # Shorts 05 and 06: at most 4 lines each (the author's cap): 12 requests each          # Short 04: at most 5 of its 14 lines (about the same share as 8 of 26): 15 requests
+              S05: 4, S06: 4,  # Shorts 05 and 06: at most 4 lines each (the author's cap): 12 requests each
+              S07: 4, S08: 4}  # Shorts 07 and 08: the same (the author's cap): 12 requests each; budgets 45 and 45
 RELAXED, LOW = 'at a relaxed, measured pace', 'low and even'
+LIFTING = ('warm', 'playful', 'light', 'bright', 'a little urgent')   # 07-08: colour words a high retake drops
 
 
 def retake_lines():
@@ -165,12 +223,34 @@ TAIL = {'short01': 1.50,   # after "jewels.": Sam walks out, the hard cut to the
         'short04': 1.40,   # after "mood.": the sphere set down, the quiet cup clink, a beat, the hard cut that loops to
                            # frame 0 (the Short 04 director's)
         'short05': 3.00,   # after "admiring?": the PDF's last three seconds, the guard ropes off the plaque (39.0-42.0)
-        'short06': 3.00}   # after "deadline?": the PDF's last three seconds, the pullback and the one distant chime
+        'short06': 3.00,   # after "deadline?": the PDF's last three seconds, the pullback and the one distant chime
+        'short07': 2.00,   # after "She did.": the 48-frame (2.0 s) close-up plays once more, so the last blink finishes in
+                           # silence wherever it falls in the clip (page 1: "Let the last blink finish in silence")
+        'short08': 2.00}   # after "hallway.": the Short 08 picture (2026-12-18), about 2 s, so the final second belongs to
+                           # the clock (page 4: "Leave the final second to the clock")
 GAP = 0.40           # between two lines in one script row (Ep01: 0.60)
 ROW_GAP = 0.55       # between two script rows (Ep01: 1.10 between sections)
 SENT = (0.30, 0.45)  # a sentence break inside a take keeps the read's own pause, held inside this range (Ep01: 0.50-0.75)
+SENT_NEWEST = (0.35, 0.75)   # Shorts 07-08: their PDF sets cues, not 150-155 WPM, and the reads run ahead of the cues:
+                             # a sentence break keeps more of the read's own pause (to Ep01's ceiling)
 CAP = (0.30, 0.25)   # a silence inside a sentence longer than 0.30 s is cut to 0.25 s (Ep01's)
-BEAT = {'S1_9': 0.60, 'S2_1': 0.55, 'S2_8': 0.55}   # the pairs: the beat between the two sentences, set in the edit
+BEAT = {'S1_9': 0.60, 'S2_1': 0.55, 'S2_8': 0.55,   # the pairs: the beat between the two sentences, set in the edit
+        'S8_1': 0.45,   # Short 08, page 3: "Start like a game": "One free hour. Pick a door." at a game's pace (read: 0.84 s)
+        'S8_2': 0.35,   # Short 08, page 3: "Give the viewer half a beat after each offer" (Start that novel. Play piano. ...):
+                        # half of this edit's beat (0.55-0.60 s); the PDF gives the three offers 3.0 s (reads: 1.09, 0.99 s)
+        'S7_8': 0.80}   # Short 07: the read's own pause before "Change the clip" (t5: 0.80 s), so the instruction stands as
+                        # its own sentence (cut to 0.45 s, Whisper on the whole track ran it on: "felt, changed the clip")
+SPLIT = {   # one sentence break inside a take, set by itself: id -> {the word after the break: gap}
+    'S8_8': {'Nearly': 0.65},   # Short 08's picture (2026-12-18): 0.5-0.8 s after "With shrinking doors?", so the empty
+                                # chart row holds before "Nearly seventeen." (the read: 0.34 s); the middle
+}
+# Shorts 07-08: the gap before a line lands its first word near the PDF cue (the line's row start): the cue less the last
+# word's end, held in LAND_GAP; LAND_AFTER holds the gap after one line in its own range. A HOLD comes first
+LAND_SHORTS = ('short07', 'short08')
+LAND_GAP = (0.40, 1.20)
+LAND_AFTER = {
+    'S8_2': (0.35, 1.20, 'page 3: half a beat after each offer, the last one too'),
+}
 HOLD = {             # after this line: (gap, why); the directors' holds go here once their picture asks for room
     'S3_2': (1.80, 'the editorial hold after the arithmetic question (the PDF: 2.0 s at most): the tiny blink and the tick'),
     # Short 04: the director's holds (short04/design/REQUESTS.md, 2026-12-14)
@@ -181,15 +261,42 @@ HOLD = {             # after this line: (gap, why); the directors' holds go here
     # Shorts 05 and 06: page 3's holds
     'S5_8': (0.50, 'page 3: "All thirty" gets half a second of space before it (the frames tilt, then turn over on it)'),
     'S6_6': (0.70, 'page 3: "Six percent" stands alone, after the fourth-years question'),
+    # Short 07, page 1: "Give 'They did' and 'She did' the same quiet rhythm": the same beat before each (the cue gap held
+    # at LAND_GAP's top, where the landing put both)
+    'S7_6': (1.20, 'page 1: the same beat before "They did." as before "She did." (the duplicate lands on it)'),
+    'S7_10': (1.20, 'page 1: the same beat before "She did." as before "They did." (the photo is revealed on it)'),
+    # Short 08, page 3: "Let the camera pull back before you say 'hallway'"; the author: about 0.4-0.6 s, kept natural
+    'S8_10': (0.50, 'page 3: the camera pulls back before "hallway" (the author: about 0.4-0.6 s; the middle, kept natural)'),
+    'S8_4': (0.45, 'the Short 08 picture (2026-12-18): a breath before "How about another?"'),
 }
 MAX_HOLD = {'S3_2': 2.0}   # the script's ceilings on a hold
-PICKS = {'S4_7': 2}        # overrides of the scored pick, with the reasons
+PICKS = {'S4_7': 2,        # overrides of the scored pick, with the reasons
+         'S7_11': 6}
 PICK_WHY = {
     'S4_7': ("all three takes drift low and slow with 'low and even' (t1 83.4 Hz 2.37 w/s, t2 83.9 Hz 2.28, t3 77.4 Hz "
              "2.59; scores -4.87/-4.94/-4.86, a tie) and the retake round was refused (HTTP 402, prepayment credits "
              "depleted; nothing resent). t2 is the one without vocal fry, the nearest to Ep01's voice: pyin frames under "
              "75 Hz by sentence 0/0/10 % (t3 0/63/24 %, t1 7/33/33 %), and earshot hears its last sentence as a smooth "
              "narrator (gravelly 0.11 of the forced choice; t3 0.88). Still slow and low: a drift kept on purpose"),
+    'S7_11': ("the author: 'They did.' and 'She did.' the same quiet rhythm. Every take of the six is flagged, so the pick is "
+              "the one nearest S7_7's pick (t1: They 0.22 s, did 0.18 s, did 105 -> 103 Hz). t6: She 0.21 s, did 0.22 s "
+              "(0.05 s from it in all), 'did' falls 123 -> 110 Hz, Whisper writes 'She did.'; its timbre and earshot sit "
+              "level with t1's (6.2 dB vs 6.36, z 1.98 vs 1.97). t5's rhythm is closer still (0.02 s) but it is the loudest "
+              "and brightest read (timbre 8.04 dB off, z 1.37): not quiet. t1 is heard as 'She did?', t2 and t4 rise on "
+              "'did' (to 116 and 109 Hz), t3 rises to 155 Hz on it. pyin's 'no voicing' on t3-t5 is its 60 Hz floor and "
+              "short frame on a half-second take: at 35 Hz with a 2048 frame they read 114-117 Hz. Every 'She did.' "
+              "sits higher than 'They did.' (t6 about 118 Hz against 97): a drift kept, the retake round spent"),
+    'S7_8': ("the scored pick, kept with its flag: t5 is the one take of six that says 'Change the clip' (t1-t4 and t6: "
+             "'Changed', heard so by Whisper and by wav2vec2 both); it reads 3.41 w/s, 0.16 above the band, and the "
+             "line's 9 s row leaves the gap after it room"),
+    'S7_9': ("the scored pick, kept with its flag: Kuleshov ends on /v/ (koo-lih-SHAHV) in t5, where the guide has SHOFF; "
+             "of six takes only t3 (breathy, 11 of 88 frames voiced) and t4 (115 Hz, timbre 4.57 dB off) end on /f/. No "
+             "take puts the stress on SHOFF: in all six the first vowel, KOO, is the loudest. t4 is the alternate if the "
+             "/f/ matters more than the pitch"),
+    'S8_6': ("the scored pick, kept with its flag: no take of six says Ariely as AIR-ee-lee. t4-t6 (the retakes) begin it "
+             "AIR, t1-t3 AR, and all six put an /ɛ/ before the /l/ (AIR-ee-EL-ee; wav2vec2: ARIELLI). t6 says JEE-woong "
+             "(Whisper: Ji-Wung; the nasal reads /m/ before Shin, wav2vec2 'G WUM'), Shin and 'two thousand four', at "
+             "94.2 Hz and 3.07 w/s. t4 is the alternate: the same name reads with a clean /uː ŋ/, at 105.7 Hz"),
 }
 assert all(HOLD[k][0] <= v for k, v in MAX_HOLD.items() if k in HOLD), 'a hold is longer than the script allows'
 
@@ -283,7 +390,17 @@ HEARD_AS.update({
     'S6_6': ["Among first-years who read it, 82% expressed inspiration. Among fourth-years?",
              "Among first year's who read it, eighty-two percent expressed inspiration. Among fourth years?"],
     'S6_9': ['"I could do that" becomes "I should have done that by now."', 'I could do that becomes I should\'ve done that by now.'],
-    'S6_10': ['And the 19-year-old?']})
+    'S6_10': ['And the 19-year-old?'],
+    # Shorts 07-08: the years, "100", the names as Whisper may spell them
+    'S7_6': ["In 2006, Dean Mobbs, Nikolaus Weiskopf and their team told volunteers they'd never see the same face twice.",
+             "In two thousand six, Dean Mobs, Nicholas Weisskopf, and their team told volunteers they'd never see the same face twice.",
+             "In 2006, Dean Mobbs, Nicholas Vyskov, and their team told volunteers they'd never see the same face twice."],
+    'S7_9': ["That's the Kuleshov effect.", "That's the Kuleshoff effect."],
+    'S8_6': ['In their 2004 study, Keeping Doors Open, Jiwoong Shin and Dan Ariely gave players 100 clicks.',
+             'In their two thousand four study, "Keeping Doors Open," Ji-woong Shin and Dan Arieli gave players a hundred clicks.',
+             'In their 2004 study, Keeping Doors Open, Ji-Wung Shin and Dan Ariely gave players 100 clicks.'],
+    'S8_8': ['With fixed doors, players averaged just over 7 switches. With shrinking doors? Nearly 17.'],
+    'S8_10': ["She did it. Every door's open.", 'She did it. Every doors open.']})
 MISHEARD_AS = {'S4_8': ['In 2008, researchers Rebecca Ray, Frank William and James Gross conducted two studies in which '
                         'participants recalled an experience that had recently made them angry.',
                         'In twenty oh eight, researchers Rebecca Ray, Frank Wilhelm and James Gross conducted two studies '
@@ -294,7 +411,13 @@ MISHEARD_AS.update({
     'S5_6': ['They picked the labels at random. You see human. I see eye. Same painting.'],
     'S6_3': ["Now he's doing maths."],      # the author's change (TEXT_CHANGES): "math" is now the right read
     'S6_5': ['In 1997, Penelope Lockwood and Siva Kunda wrote a mock news story about an award-winning student.'],
-    'S6_9': ['"I could do that" becomes "I should do that by now."']})
+    'S6_9': ['"I could do that" becomes "I should do that by now."'],
+    'S7_6': ["In two thousand and six, Dean Mobbs, Nikolaus Weiskopf and their team told volunteers they'd never see the same face twice.",
+             "In 2006, Dean Mobbs, Nicholas Wise and their team told volunteers they'd never see the same face twice."],
+    'S8_6': ['In their 2004 study, Keeping Doors Open, Jiwoong Shin and Dan Ariely gave players 200 clicks.',
+             'In their 2004 study, Keeping Doors Open, Jiwon Shin and Dan Ariely gave players a hundred clicks.',
+             'In their 2004 study, Keeping Doors Open, Ji Wong Shin and Dan Ariely gave players 100 clicks.'],
+    'S8_10': ['She did it. Every door is open.']})
 
 
 def word_check_selftest():
@@ -384,10 +507,25 @@ def retake_style(line, flags):
         # Short 04: the mirror of the high rule. 'low and even' took S4_7's three takes to 77-84 Hz (Ep01's picks: 95),
         # so a low read loses it (Shorts 01-03 had no low flag; their rules are as they were)
         s = ', '.join(p for p in s.split(', ') if p != LOW)
+    if BATCH in NEWEST and any(f.startswith('pitch') and 'high' in f for f in flags) and LOW in line['style']:
+        # Shorts 07-08: a high read that already had 'low and even' was lifted by a colour word (S7_1's 'warm': its three
+        # takes 108-151 Hz; the settled question style read 87-104 Hz in 04-06): the retake loses the colour words and
+        # keeps the author's direction ('as a friend would ask it', 'like the start of a game')
+        s = ', '.join(p for p in s.split(', ') if p not in LIFTING)
     if BATCH in NEWER and any(f.startswith('no pitch reading') for f in flags):
         # Shorts 05-06: a take pyin finds no voicing in is creaked or breathed (S6_7's "Six percent.", all three takes):
         # the retake loses 'no lift at the end' (which drops the voice into fry) and asks for a clear, voiced read
         s = ', '.join(p for p in s.split(', ') if p != 'no lift at the end') + ', clear and fully voiced'
+    if BATCH in NEWEST and any(f.startswith('no pitch reading') for f in flags):
+        # Shorts 07-08: the colour words also whisper a read (S8_3, 'playful, a little urgent': t1 and t3 have no voiced
+        # frame at all), so a take with no voicing loses them too
+        s = ', '.join(p for p in s.split(', ') if p not in LIFTING)
+    if BATCH in NEWEST:
+        # Shorts 07-08: a name heard against the guide gets its note; a line every take missed the same way gets its own
+        for nm in [m.group(1) for f in flags for m in [re.match(r'(\w+) heard as /', f)] if m and m.group(1) in NAME_NOTE]:
+            s += '; ' + NAME_NOTE[nm]
+        if line['id'] in RETAKE_NOTE:
+            s += '; ' + RETAKE_NOTE[line['id']]
     return s
 
 
@@ -469,8 +607,92 @@ def measure(t, line, R):
             if not re.search(want, t['spelled']): flags.append(f"year '{ph}' not heard as written")
     if BATCH in NEWER and 'spelled' not in t:  # the names and AI: kept to listen by, not flagged
         t['spelled'] = spelled(p)
+    if line['id'] in NAMES:                    # Shorts 07-08: each name as the phoneme recogniser hears it, against the guide
+        if 'names' not in t:
+            t['names'], t['phones'] = name_phones(p, line)
+        for nm, pat in NAMES[line['id']].items():
+            if not re.search(pat, t['names'].get(nm, '')):
+                flags.append(f"{nm} heard as /{t['names'].get(nm, '')}/")
     t['flags'] = flags
     return t
+
+
+# Shorts 07-08: how each name must sound, from the author's guide, in the phoneme recogniser's IPA (Ep02's method,
+# ep02/tools/vo_ep02.py: wav2vec2-lv-60-espeak-cv-ft, cached locally; the phones inside the name's aligned span +-30 ms)
+PHONE_MODEL = 'facebook/wav2vec2-lv-60-espeak-cv-ft'
+_V = '(ɑ|ɑː|ɒ|ɔ|ɔː|a|aː|ʌ|o|oː|oʊ)'      # the open back vowel of MOBBS and SHOFF
+NAMES = {
+    'S7_6': {'Mobbs': rf'm {_V} b',                               # MOBBS
+             'Nikolaus': r'n (ɪ|i|iː) k',                         # NIK-oh-lus
+             'Weiskopf': r'v (aɪ|a|aː|ɑ|ɑː|æ)'},                  # VICE-kopf: a /v/ and the "ai" of vice, not /w/
+    'S7_9': {'Kuleshov': rf'k (uː|u|ʊ) l .*ʃ {_V} ?f'},           # koo-leh-SHOFF: SHOFF, ending on /f/
+    'S8_6': {'Jiwoong': r'(dʒ|d ʒ|ʒ) (iː|i|ɪ) w (uː|u|ʊ|oʊ|o)',  # JEE-woong: the "oo", not "wahng" or "wung"
+             'Shin': r'ʃ (ɪ|i|iː) n',                             # SHIN
+             'Ariely': r'(ɛ|e|æ|eɪ|eə)ː? ?ɹ (i|iː|ɪ) l (i|iː|ɪ)'},  # AIR-ee-lee: no /ɛ/ between the ee and the l
+}
+NAME_SPAN = 0.06   # the name's aligned word +-60 ms (Ep02's 30 ms put S8_6 t2's /ʃ/ of Shin in Jiwoong's span)
+# a retake of a line whose pick says a name against the guide adds this to its style (the text stays as written)
+NAME_NOTE = {'Mobbs': 'Mobbs rhymes with mobs', 'Nikolaus': 'Nikolaus is NIK-oh-lus',
+             'Weiskopf': 'Weiskopf begins with a V sound, like the word vice: VICE-kopf',
+             'Kuleshov': 'Kuleshov ends on an F sound, with the stress on the last syllable: koo-leh-SHOFF',
+             'Jiwoong': 'Jiwoong is JEE-woong, with the oo of soon',
+             'Shin': 'Shin is said SHIN', 'Ariely': 'Ariely is three syllables, AIR-ee-lee, beginning like the word air'}
+# a retake of these lines adds this note: what every first-round take missed the same way (check.json has the takes)
+RETAKE_NOTE = {
+    'S7_8': "'Change the clip' is an instruction to the listener: change, not changed",   # t1-t3: Whisper and wav2vec2
+                                                                                          # both hear CHANGED THE CLIP
+    'S7_11': 'a settled answer, falling at the end, not a question',   # t1 heard as "She did?", t2 rises 92 -> 117 Hz
+}
+RETAKE_ROUND = {    # Shorts 07-08: the lines named for the capped retake round, and why (written to check.json by check)
+    'short07': {
+        'lines': ['S7_6', 'S7_8', 'S7_9', 'S7_11'],
+        'not_retaken': ['S7_1', 'S7_7'],
+        'why': ("six lines flagged, four allowed: the misread and the author's names first. S7_8: every take says 'changed "
+                "the clip' (Whisper and wav2vec2 both). S7_6: every take says Weiskopf with a /w/ (the guide: VICE-kopf). "
+                "S7_9: t1 and t2 end Kuleshov on /v/ (the guide: SHOFF); t3 ends on /f/ but is breathy (11 of 88 frames "
+                "voiced) and about 107 Hz (pyin's 201.8 is an octave error). S7_11: no take to keep: t1 is heard as 'She "
+                "did?', t2 rises 92 -> 117 Hz, t3 is creak (no voicing). Not retaken: S7_1 t1 (word-perfect, 108.2 Hz, the "
+                "rise of a friend's question at its end, earshot z 3.76) and S7_7 t1 (96.4 Hz, falling; the timbre flag is on "
+                "a 0.53 s take, where the third-octave spectrum is thin)")},
+    'short08': {
+        'lines': ['S8_6', 'S8_3', 'S8_2', 'S8_9'],
+        'not_retaken': ['S8_1', 'S8_4', 'S8_5', 'S8_8', 'S8_10'],
+        'why': ("nine lines flagged, four allowed: the names, then the lines with no take in Ep01's voice. S8_6: every take "
+                "says Jiwoong as JEE-wahng/-wung (Whisper: Jiwon, Ji Wong, Ji-Wung) and Ariely with an /ɛ/ before the /l/ "
+                "(the guide: JEE-woong, AIR-ee-lee). S8_3: t1 and t3 are whispered (no voiced frame), t2 climbs to 170-200 "
+                "Hz. S8_2: every take lifts each offer towards 200 Hz (t3 sits at 147-204 Hz). S8_9: t1 and t3 read 108-109 "
+                "Hz; t2 is on pitch but slow (2.69 w/s) and wav2vec2 hears 'payout' swallowed ('PAL'). Not retaken: S8_1 t3 "
+                "(94.9 Hz with a game's lift on 'hour'; timbre 5.57 dB off), S8_4 t3 (98 Hz with a question's rise, 105.7 Hz "
+                "by the check's pyin), S8_5 t3 and S8_10 t2 (on pitch; the timbre flag on short takes; S8_10 t2 is the one "
+                "take that says door's, not door is), S8_8 t3 (word-perfect, 96.4 Hz, but 2.35 w/s: all three takes read "
+                "2.35-2.39, so a retake in the same style would not be quicker)")},
+}
+_PM = {}
+
+
+def name_phones(p, line):
+    """the phoneme recogniser's reading of a take: each name's phones (inside its aligned word +-NAME_SPAN) and the whole"""
+    import glob, torch
+    from transformers import Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
+    if not _PM:
+        vp = glob.glob(os.path.expanduser('~/.cache/huggingface/hub/models--' + PHONE_MODEL.replace('/', '--') + '/snapshots/*/vocab.json'))[0]
+        _PM['fe'] = Wav2Vec2FeatureExtractor.from_pretrained(PHONE_MODEL)
+        _PM['m'] = Wav2Vec2ForCTC.from_pretrained(PHONE_MODEL).eval()
+        _PM['inv'] = {v: k for k, v in json.load(open(vp)).items()}
+    fe, m, inv = _PM['fe'], _PM['m'], _PM['inv']
+    with torch.no_grad():
+        idx = m(fe(vo.load(p, 16000), sampling_rate=16000, return_tensors='pt').input_values).logits[0].argmax(-1).numpy()
+    ph, prev = [], -1
+    for i, k in enumerate(idx):
+        if k != prev and k != m.config.pad_token_id:
+            ph.append((i * 0.02, inv[int(k)]))
+        prev = k
+    W = E.align(line['text'], vo.load(p, SR)); out = {}
+    for w, a, b in W:
+        core = w.strip('.,?!:;"\'')
+        if core in NAMES[line['id']]:
+            out[core] = ' '.join(x for s, x in ph if a - NAME_SPAN <= s < b + NAME_SPAN)
+    return out, ' '.join(x for _, x in ph)
 
 
 def spelled(p):
@@ -582,6 +804,10 @@ def cmd_check():
         pick(rep, {lid})
         json.dump(rep, open(cp, 'w'), indent=1, ensure_ascii=False)
     vo._ASR.clear()
+    for s in BATCH:                           # Shorts 07-08: the lines the capped retake round took, and why
+        if s in RETAKE_ROUND:
+            rep.setdefault('retake_round', {})[s] = RETAKE_ROUND[s]
+            json.dump(rep, open(cp, 'w'), indent=1, ensure_ascii=False)
     mine = {l['id'] for l in lines()}
     bad = [lid for lid, L in rep['lines'].items() if lid in mine and L.get('retake')]
     print('lines whose pick still drifts or misreads:', bad or 'none', '| retake round would take', min(len(bad), retake_lines()) * len(RETAKES), 'requests')
@@ -598,12 +824,15 @@ def segment(p, text, lid):
     W = E.align(text, seg); gaps = []
     for j in range(len(br) - 1, -1, -1):                      # last break first, so the earlier ones stay put
         k = br[j]
-        w = BEAT[lid] if lid in BEAT else float(min(max(natural[j], SENT[0]), SENT[1]))
+        lo, hi = SENT_NEWEST if BATCH in NEWEST else SENT
+        split = SPLIT.get(lid, {}).get(W[k][0].strip('.,?!:;"\''))
+        w = split if split is not None else BEAT[lid] if lid in BEAT else float(min(max(natural[j], lo), hi))
         seg, d = E.set_gap(seg, int(W[k - 1][2] * SR), int(W[k][1] * SR), w)
-        gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(w, 3), 'beat': lid in BEAT})
-    if BATCH == S06:
-        # Short 06: a take whose cut runs on past its last word (S6_3 t3: 0.6 s of near-silence, -61 dB, after "maths.",
-        # which overlapped the next line at a 0.55 s row gap) ends 0.15 s after the last word, at a zero crossing. Short 05
+        gaps.append({'before': W[k][0], 'read_s': round(natural[j], 3), 'now_s': round(w, 3), 'beat': lid in BEAT or split is not None})
+    if BATCH in (S06,) + NEWEST:
+        # Short 06 (and 07-08, made after it): a take whose cut runs on past its last word (S6_3 t3: 0.6 s of
+        # near-silence, -61 dB, after "maths.", which overlapped the next line at a 0.55 s row gap) ends 0.15 s after the
+        # last word, at a zero crossing. Short 05
         # was assembled without it (none of its picks needed it; the re-alignment would move its words by a few ms)
         W = E.align(text, seg); end = int((W[-1][2] + 0.15) * SR)
         if len(seg) > end + int(0.05 * SR):
@@ -620,6 +849,12 @@ def sentence_breaks(W):
 
 def wpm(ws):
     return round(60 * len(ws) / max(ws[-1]['t1'] - ws[0]['t0'], 0.1), 1)
+
+
+def row_start(row):
+    """a row's cue in seconds: '00:18.2-26.5' -> 18.2"""
+    m, s = re.match(r'(\d+):(\d+(?:\.\d+)?)', row).groups()
+    return round(60 * int(m) + float(s), 3)
 
 
 def cmd_assemble():
@@ -644,9 +879,16 @@ def cmd_assemble():
             lid = line['id']; _, n, p, seg, tight, gaps, lv = picked[lid]
             seg = (seg * gain[lid] * G).astype(np.float64)
             W = E.align(line['text'], seg)
+            cue = row_start(line['row']) if short in LAND_SHORTS else None
             if prev is None:
                 gap, why = head, 'head'
                 start = head - W[0][1]
+            elif prev['id'] not in HOLD and cue is not None:          # Shorts 07-08: land the line near its cue
+                lo, hi = LAND_AFTER.get(prev['id'], LAND_GAP)[:2]
+                gap = float(min(max(cue - prev_end, lo), hi))
+                why = (f'lands near the PDF cue {cue:.1f} s, the gap held in {lo:.2f}-{hi:.2f} s'
+                       + (f' ({LAND_AFTER[prev["id"]][2]})' if prev['id'] in LAND_AFTER else ''))
+                start = prev_end + gap - W[0][1]
             else:
                 gap, why = HOLD.get(prev['id']) or ((ROW_GAP, 'between rows') if line['row'] != prev['row'] else (GAP, None))
                 start = prev_end + gap - W[0][1]
@@ -663,6 +905,7 @@ def cmd_assemble():
                    'alternates': [os.path.relpath(take_path(lid, k), SH) for k in range(1, 10) if k != n and k not in SUPERSEDED.get(lid, ()) and os.path.exists(take_path(lid, k))],
                    'why': chk['lines'][lid].get('why', 'best score in check.json'), 'gain_db': round(float(20 * np.log10(gain[lid] * G)), 2)}
             if why and prev is not None: rec['gap_why'] = why
+            if cue is not None: rec['cue_s'] = cue; rec['cue_off_s'] = round(rec['speech_t0'] - cue, 3)
             if tight: rec['tightened'] = tight
             if gaps: rec['sentence_gaps'] = gaps
             L.append(rec); prev = line; prev_end = t0 + W[-1][2]
@@ -688,7 +931,8 @@ def cmd_assemble():
         rec = {'file': os.path.relpath(os.path.join(SH, short, 'audio', 'vo', 'vo.wav'), SH), 'sr': SR, 'duration': round(N / SR, 3),
                'target_s': vo.load_script()['shorts'][short]['target_s'], 'voice': vo.VOICE, 'model': vo.MODEL,
                'word_timing': f'CTC forced alignment ({vo.CTC_MODEL}) + energy refine (Ep01\'s)',
-               'head_s': head, 'tail_s': TAIL[short], 'gap_s': GAP, 'row_gap_s': ROW_GAP, 'sentence_gap_range_s': list(SENT),
+               'head_s': head, 'tail_s': TAIL[short], 'gap_s': GAP, 'row_gap_s': ROW_GAP,
+               'sentence_gap_range_s': list(SENT_NEWEST if BATCH in NEWEST else SENT),
                'beat_s': {k: v for k, v in BEAT.items() if k in {l['id'] for l in L}}, 'holds': {k: {'gap_s': v[0], 'why': v[1], 'max_s': MAX_HOLD.get(k)} for k, v in HOLD.items() if k in {l['id'] for l in L}},
                'level': {'how': ("each line 70 % of the way to the median loud level of all the Shorts' picks; one peak gain for all "
                                  "(the loudest Short peaks at -3 dBFS); the mix sets the level") if BATCH == SHORTS else
@@ -707,12 +951,13 @@ def cmd_assemble():
 
 
 def batch_of(args):
-    """Shorts 01-03 (the default, as before), or Short 04, 05 or 06 when it or one of its S4_/S5_/S6_ ids is named;
-    one batch at a time"""
-    hit = [b for b, pre in ((S04, 'S4_'), (S05, 'S5_'), (S06, 'S6_')) if any(a in b or a.startswith(pre) for a in args)]
+    """Shorts 01-03 (the default, as before), or Short 04, 05, 06, 07 or 08 when it or one of its S4_ ... S8_ ids is
+    named; one batch at a time"""
+    hit = [b for b, pre in ((S04, 'S4_'), (S05, 'S5_'), (S06, 'S6_'), (S07, 'S7_'), (S08, 'S8_'))
+           if any(a in b or a.startswith(pre) for a in args)]
     old = any(a in SHORTS or re.match(r'S[123]_', a) for a in args)
     if len(hit) + old > 1:
-        raise SystemExit('one batch at a time: Shorts 01-03, short04, short05 or short06')
+        raise SystemExit('one batch at a time: Shorts 01-03, short04, short05, short06, short07 or short08')
     return hit[0] if hit else SHORTS
 
 

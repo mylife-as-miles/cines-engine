@@ -17,7 +17,13 @@ The clock is the director's sheet, shortNN/design/cues.json: {"fps": 24, "frames
 of the recorded narration: "w:S1_3:berger" is the start of the first word of line S1_3 that begins "berger" (":end" for
 its end), from shortNN/audio/vo/words.json (tools/vo_shorts.py assemble). Short 04: a cue whose "at" ends in "*" is one
 cue for every sheet cue id that begins with the rest, in time order, and "within": [from, to] keeps those in that span
-("s04.belt.click.*": every ratchet click the director's sheet has, however many and however fast).
+("s04.belt.click.*": every ratchet click the director's sheet has, however many and however fast). Shorts 07-08: a bed's
+"offset_s" (seconds or an event) starts its loop that far into the sound, so a bed can carry on from where an earlier
+piece of it stopped; "ends_on_src": s places the loop so the bed's last sample is the one just before s in the sound
+(0: the end of the Short runs on into a bed that starts the Short at 0, so the loop to frame 0 is seamless);
+"same_gain_as": k gives a bed the gain of bed k (an index in "beds") instead of its own loudness match, so the pieces of
+one continuous bed join with no step; "replay": [{"src": [from, to], "at": event, "stems": ["bed", "fx"]}] copies those
+stems of a span, sample for sample, onto a later span (Short 07 replays its first 48 frames with their own room tone).
 
 The plan is shortNN/audio/mix_plan.json, in Ep01's format (audio/mix_plan_ep01.json): voice chain, effect classes against
 the voice (hero -4, story -7, small -12, texture -19; -5 more over words), cues (align peak / onset / start / end /
@@ -45,7 +51,7 @@ import mix_ep01_full as mf                    # noqa: E402  (also sets build_mix
 from mix_ep01 import bx, SR, lufs, loud_curve, load, ebur128, ramp, pan, peak_time, end_time, undb, db, attack, loop, reverb_ir, unmasked  # noqa: E402
 
 FPS = 24
-SHORTS = ('short01', 'short02', 'short03', 'short04', 'short05', 'short06')
+SHORTS = ('short01', 'short02', 'short03', 'short04', 'short05', 'short06', 'short07', 'short08')
 WHAT = {   # for the forced choice: what each story or hero sound should be heard as
     'unroll': 'a long strip of paper unrolling across a floor', 'key': 'a key turned in a stiff lock',
     'glass_lift': 'a glass case lifted off its base', 'case_down': 'a glass case set down with a small clink',
@@ -71,7 +77,13 @@ WHAT = {   # for the forced choice: what each story or hero sound should be hear
     # Shorts 05 and 06
     'hook': 'a small brass clasp clicking', 'wood_clack': 'a flat wooden clack', 'fold': 'a sheet of paper folded',
     'pencil_click': 'a mechanical pencil clicked', 'chime': 'a clock chiming once', 'tick_2': 'a small tick',
-    'card_2': 'a paper card flicked', 'card_3': 'a paper card flicked'}
+    'card_2': 'a paper card flicked', 'card_3': 'a paper card flicked',
+    # Shorts 07 and 08
+    'phone_buzz': 'a phone vibrating on a table', 'paper_flick': 'a sheet of paper flicked over', 'dry_click': 'a small dry click',
+    'cup_scrape': 'a cup scraped across a table', 'latch': 'a door handle turned and its latch clicking',
+    'type_key': 'a typewriter key struck', 'piano_note': 'a single piano note', 'crust': 'a crusty loaf of bread cracking',
+    'creak_short': 'a short wooden creak', 'hall_tick': 'a clock ticking once', 'mouse_click': 'a computer mouse clicked',
+    'coin': 'a coin dropped onto a pile of coins'}
 
 
 def plan_path(short):
@@ -249,14 +261,21 @@ def mix(short):
         else:
             music, mlog, marks, m_dyn, ducks = np.zeros((N, 2)), [], {}, None, []
         # ---- beds
-        bed = np.zeros((N, 2)); bedlog = []
+        bed = np.zeros((N, 2)); bedlog = []; bed_gain = []
         for b in C.get('beds', []):
             x = snd(b['sound']); i0 = int(round(mf.ev(b['from'], E) * SR))
             i1 = int(round((mf.cut_time(b['cut_at'], E) if b.get('cut') == 'dead' else mf.ev(b['to'], E)) * SR))
-            y = np.stack([loop(x, i1 - i0), loop(x, i1 - i0, start=len(x) // 2)], 1)
+            o = int(round(mf.ev(b['offset_s'], E) * SR)) if b.get('offset_s') else 0   # Short 07: a bed that carries on from where it was
+            if 'ends_on_src' in b:                # Short 07: the bed's last sample is the one just before this point of the sound,
+                o = int(round(b['ends_on_src'] * SR)) - (i1 - i0)   # so the end runs on into a bed that starts there (the loop to frame 0)
+                assert i1 - i0 <= len(x) - SR, 'ends_on_src needs a bed shorter than one pass of its loop'
+            y = np.stack([loop(x, i1 - i0, start=o % len(x)), loop(x, i1 - i0, start=(o + len(x) // 2) % len(x))], 1)
             if b.get('lp'): y = bx.lp(y, b['lp'])
             if b.get('hp'): y = bx.hp(y, b['hp'])
-            y *= undb(Lv + b['rel_lu'] - lufs(y))
+            # "same_gain_as": k (an earlier bed's index) takes that bed's gain, not its own loudness match, so a bed that
+            # carries on from another (offset_s, ends_on_src) joins it with no step in level
+            g = bed_gain[b['same_gain_as']] if 'same_gain_as' in b else undb(Lv + b['rel_lu'] - lufs(y))
+            bed_gain.append(g); y *= g
             if b.get('cut') == 'dead': f = int(0.003 * SR); y[-f:] *= ramp(f, False)
             else: f = int(b.get('fade_out_s', 0.010) * SR); y[-f:] *= (np.cos(np.linspace(0, np.pi / 2, f)) ** 2)[:, None]
             if b.get('fade_in_to'):
@@ -265,6 +284,13 @@ def mix(short):
                 f = int(b.get('fade_in_s', 0.25) * SR); y[:f] *= np.sin(np.linspace(0, np.pi / 2, f))[:, None] ** 2
             bed[i0:i1] += y
             bedlog.append(f"{i0 / SR:7.3f}-{i1 / SR:7.3f}  {b['sound']} at {b['rel_lu']} LU against the voice" + (', cut dead' if b.get('cut') == 'dead' else ''))
+        # ---- replays (Short 07: "Reuse the same 48 frames ... Keep the crop, light, sound and blink identical"): the
+        # beds and effects of a span of the mix copied sample for sample onto a later span (the voice and music are not)
+        for r in C.get('replay', []):
+            a0, a1 = (int(round(mf.ev(v, E) * SR)) for v in r['src']); c0 = int(round(mf.ev(r['at'], E) * SR)); n = min(a1 - a0, N - c0)
+            for st in r.get('stems', ['bed', 'fx']):
+                arr = {'bed': bed, 'fx': fx}[st]; arr[c0:c0 + n] = arr[a0:a0 + n]
+            bedlog.append(f"{c0 / SR:7.3f}-{(c0 + n) / SR:7.3f}  replay of {a0 / SR:.3f}-{(a0 + n) / SR:.3f} ({', '.join(r.get('stems', ['bed', 'fx']))}), sample for sample")
         voice2 = np.stack([voice, voice], 1)
         if fast: break
         out, gain_db, g = bx.master(voice2 + music + fx + bed); del out

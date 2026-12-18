@@ -20,3 +20,14 @@ Local models (no network, nothing paid):
 
 The tools are `tools/vo_shorts.py`, `foley_shorts.py`, `score_short03.py` and `mix_shorts.py`. They import Ep01's (`../ep01/tools`) and
 `pop-test/tools/` (vo, build_mix, brain_mix).
+
+## Shorts 07 and 08 (2026-12-18)
+
+| What | Source | Licence / terms | Requests |
+|---|---|---|---|
+| Music | Reused, no new request. Short 07: Ep01's paid score R3 (the café), plus Ep02's N2 (the study) under the filmstrip. Short 08: Ep02's N3 (the clockwork minuet). All are Lyria 3.5 and carry a SynthID watermark. Their records are `../ep01/audio/score/sources.json` and `../ep02/audio/score/*.json`; N3 is placed only from 0-47.5 s of the take, away from its spoken voice at 57.5-65.0 s | Google generative AI terms | none: no Lyria, no ElevenLabs |
+| 10 new effects in `sfx/`. Short 07: the dry click (blinks line up). Short 08: the latch, typewriter key, piano note (D5), crust cracking, short wooden creak, hall clock tick, mouse click, coin and carpet skid | earshot `make` and `build` (local procedural designs; no network, no paid generation). Three are cut or layered in code (`tools/foley_shorts.py`, `L()`): the latch is the first 0.32 s of a door opening, the key is one strike of a run of three, and the skid is a sweep ending in Ep01's `sock_2`. The crust is an earshot `build` of twig snaps over an apple bite, with its recipe inline in `LIB`. Each was picked from 4-14 candidates with earshot's CLAP ranking (`gen/rank.json`, gitignored). Each pick's recipe, score and reason are in `sfx/plan.json` | made here | none |
+| Ep01's effects, reused by reference: the café chatter (`cafe`), room tone, phone buzz, paper flick (`card_1`), cup scrape, pat, paper slide, slide and ticks; Short 06's `chime` for the eight o'clock chime | earshot `make`, as credited in `../ep01/audio/CREDITS.md` and above | made here | none |
+
+Every Short 07/08 sound is either an earshot design or a reuse. Nothing was downloaded, and no brand or product sound
+(phone, app, operating system or game) was imitated: the buzz is a plain vibration and the click a generic mouse.

@@ -1,0 +1,316 @@
+{
+ "about": "Short 07, Can You Really Read Someone's Face? (the director's sheet short07/design/cues.json, ids s07.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short07/audio/vo/words.json. Pans from the sheet's x (0.3 x (x - 540) / 540). The rule of the Short is the PDF's 'Keep the crop, light, sound and blink identical': wherever the clip's frame 0 plays full frame again (the replay, the stack, the face after each dog), the open's own two seconds of café chatter play with it, copied sample for sample ('replay'); the voice and the music are never copied. The café bed is one continuous loop of Ep01's cafe: it carries on from each copy where the copy stops, and its last piece is placed so the last frame runs on into frame 0 (the Short loops). The music is Ep01's paid score and Ep02's library (no new request): R3 (the café: warm jazz guitar, D major, about 90 BPM) from the widen to the replay, cut dead as the replay lands, so nothing sinister sits under 'finalist' and the replay is bare; N2 (Ep02's study: pizzicato and harp) under the filmstrip, out before 'They did.'; R3 again on the cut back to the café, out before 'She did.', so the two lines fall into the same quiet (the PDF). The dog shots are silent: no bed, no music, no effects.",
+ "status": "draft (Sound, 18 Dec 2026): hung on the director's provisional cues.json (1118 frames, the PDF's timecodes); waits for the recorded vo.wav and words.json and the sheet re-timed to them",
+ "classes": {
+  "hero": -4.0,
+  "story": -7.0,
+  "small": -12.0,
+  "texture": -19.0
+ },
+ "over_words_db": -5.0,
+ "hp_default": 80,
+ "voice": {
+  "hp": 70,
+  "comp_ratio": 3.0,
+  "comp_below_p95_db": 7.0,
+  "attack_s": 0.004,
+  "release_s": 0.12,
+  "plr_db": 10.0,
+  "deess": {
+   "f": 4500,
+   "pct": 80,
+   "ratio": 1.0,
+   "max_db": 10
+  },
+  "why": "Ep01's chain unchanged (same narrator, model and style annotations), as Shorts 01-06"
+ },
+ "reverb": {},
+ "music": {
+  "under_voice_lu": 11.0,
+  "gap_swell_db": 3.0,
+  "ride": 0.3,
+  "dyn": {
+   "ratio": 2.0,
+   "below_p95": 6.0,
+   "att": 0.005,
+   "rel": 0.15,
+   "plr": 10.0
+  },
+  "hold": [],
+  "duck": [],
+  "pieces": [
+   {
+    "name": "the café",
+    "take": "R3",
+    "src": [
+     34.78,
+     45.6
+    ],
+    "anchor_src": 34.783,
+    "snap": true,
+    "at": "s07.cut.CAFE",
+    "cut": "dead",
+    "cut_at": [
+     "s07.replay.start",
+     -0.04
+    ],
+    "why": "R3's warm guitar (34.8-45.2 s in the take: earshot's best window for a warm, easygoing café, z +6.2) from a beat on the widen to the café table (the open is chatter alone: a beat to decide); it stays warm under 'finalist' (the PDF: no sinister music); cut dead 40 ms before the replay lands, so the replay is the open's sound alone"
+   },
+   {
+    "name": "the filmstrip",
+    "take": "N2",
+    "file": "../ep02/audio/score/N2.mp3",
+    "src": [
+     24.28,
+     34.0
+    ],
+    "anchor_src": 24.288,
+    "snap": true,
+    "at": "s07.film.slide",
+    "fade_out": [
+     [
+      "w:S7_7:they",
+      -0.9
+     ],
+     [
+      "w:S7_7:they",
+      -0.12
+     ]
+    ],
+    "why": "Ep02's study cue (pizzicato and harp; 24-32 s in the take read 92 % light and playful) from a beat as the portrait slides into the filmstrip, under the study and NO REPEATS; faded out before 'They did.', which falls into the same quiet as 'She did.' (the PDF: the same quiet rhythm); out through the dogs"
+   },
+   {
+    "name": "the café again",
+    "take": "R3",
+    "src": [
+     10.12,
+     16.5
+    ],
+    "anchor_src": 10.124,
+    "snap": true,
+    "at": "s07.cafe.back",
+    "fade_out": [
+     [
+      "w:S7_11:she",
+      -1.0
+     ],
+     [
+      "w:S7_11:she",
+      -0.12
+     ]
+    ],
+    "why": "R3 again (its second-best café window, 10-20 s, z +6.1) from a beat on the cut back to the café table; faded out before 'She did.', so the reveal and the last blink finish on the café chatter alone (the PDF: the last blink finishes in silence)"
+   }
+  ]
+ },
+ "beds": [
+  {
+   "sound": "cafe",
+   "from": 0.0,
+   "to": "s07.replay.start",
+   "fade_in_s": 0.003,
+   "cut": "dead",
+   "cut_at": "s07.replay.start",
+   "rel_lu": -26.0,
+   "why": "the PDF: start with café chatter (Ep01's cafe, from its first sample at frame 0, no fade: the end runs into it); on to the replay, where the copy of its own first two seconds takes over"
+  },
+  {
+   "sound": "cafe",
+   "from": [
+    "s07.stack.start",
+    2.0
+   ],
+   "to": "s07.cut.FILM",
+   "offset_s": 2.0,
+   "same_gain_as": 0,
+   "fade_in_s": 0.003,
+   "cut": "dead",
+   "cut_at": "s07.cut.FILM",
+   "rel_lu": -26.0,
+   "why": "the stack: after its copy of the open's two seconds, the chatter carries on from 2.0 s in the loop, the same samples that followed the open, at the open's gain; cut dead as the portrait slides into the filmstrip"
+  },
+  {
+   "sound": "room",
+   "from": "s07.cut.FILM",
+   "to": "s07.cut.DOG1",
+   "fade_in_s": 0.2,
+   "cut": "dead",
+   "cut_at": "s07.cut.DOG1",
+   "rel_lu": -36.0,
+   "why": "the cream paper's quiet room under the filmstrip; cut dead on the first dog (the PDF: keep the dog shots silent)"
+  },
+  {
+   "sound": "room",
+   "from": "s07.cut.PAIR",
+   "to": "s07.cafe.back",
+   "fade_in_s": 0.15,
+   "cut": "dead",
+   "cut_at": "s07.cafe.back",
+   "rel_lu": -36.0,
+   "why": "the two portraits under their dogs, KULESHOV EFFECT: the paper's room again, cut dead on the café"
+  },
+  {
+   "sound": "cafe",
+   "from": "s07.cafe.back",
+   "to": "end",
+   "ends_on_src": 0.0,
+   "same_gain_as": 0,
+   "fade_in_s": 0.02,
+   "cut": "dead",
+   "cut_at": "end",
+   "rel_lu": -26.0,
+   "why": "back at the café to the last frame, at the open's gain, placed in the loop so its last sample is the one before the open's first: the Short loops into frame 0 with no seam in the chatter (the PDF: match the last pose to the first for replay)"
+  }
+ ],
+ "replay": [
+  {
+   "src": [
+    0.0,
+    "s07.cut.CAFE"
+   ],
+   "at": "s07.replay.start",
+   "stems": [
+    "bed",
+    "fx"
+   ],
+   "why": "the PDF: replay the first two seconds exactly, reuse the same room tone: frames 298-345 are frames 0-47, and so is their sound (the open has no effects, so nothing else sounds)"
+  },
+  {
+   "src": [
+    0.0,
+    "s07.cut.CAFE"
+   ],
+   "at": "s07.stack.start",
+   "stems": [
+    "bed"
+   ],
+   "why": "the stack plays the clip from frame 0 again: the same two seconds of chatter (the bed only, so the dry click on the blink stays)"
+  },
+  {
+   "src": [
+    0.0,
+    "s07.cut.CAFE"
+   ],
+   "at": "s07.face1.clip",
+   "stems": [
+    "bed",
+    "fx"
+   ],
+   "why": "the face after the playful dog is the clip's frames 0-47: its own two seconds of café chatter, between two silences"
+  },
+  {
+   "src": [
+    0.0,
+    "s07.cut.CAFE"
+   ],
+   "at": "s07.face2.clip",
+   "stems": [
+    "bed",
+    "fx"
+   ],
+   "why": "the identical face after the snarling dog: the identical sound (the PDF: let the change of scene do the work)"
+  }
+ ],
+ "cues": [
+  {
+   "at": "s07.phone.slide",
+   "sound": "slide",
+   "class": "texture",
+   "align": "start",
+   "pan": 0.1,
+   "why": "the phone slides across the table from you to her"
+  },
+  {
+   "at": "s07.phone.buzz",
+   "sound": "buzz",
+   "class": "story",
+   "align": "onset",
+   "dur": 0.6,
+   "pan": 0.08,
+   "why": "the PDF: one phone buzz as it stops (Ep01's buzz, cut to 0.4 s of buzzing: the sheet's 8 frames of jitter)"
+  },
+  {
+   "at": "s07.offer.flick",
+   "sound": "card_1",
+   "class": "story",
+   "align": "onset",
+   "pan": 0.08,
+   "why": "the PDF: a paper flick as the offer folds back to the two finalist photos"
+  },
+  {
+   "at": "s07.blink.align",
+   "sound": "dry_click",
+   "class": "story",
+   "pan": 0.0,
+   "why": "the PDF: one dry click as the blinks line up (both stacked takes' lids shut on this frame)"
+  },
+  {
+   "at": "s07.stack.slide",
+   "sound": "paper_slide",
+   "class": "texture",
+   "align": "start",
+   "pan": 0.0,
+   "why": "the copies slide together and become one"
+  },
+  {
+   "at": "s07.film.slide",
+   "sound": "paper_slide",
+   "class": "small",
+   "align": "start",
+   "pan": 0.0,
+   "why": "the portrait slides into the filmstrip on cream paper"
+  },
+  {
+   "at": "s07.src.card",
+   "sound": "tick_1",
+   "class": "small",
+   "pan": -0.16,
+   "why": "the source card in (Mobbs et al. (2006))"
+  },
+  {
+   "at": "s07.film.peek",
+   "sound": "paper_slide",
+   "class": "texture",
+   "align": "start",
+   "trim_db": -3.0,
+   "pan": 0.2,
+   "why": "a second print peeks out behind hers: a faint paper whisper"
+  },
+  {
+   "at": "s07.film.norepeats",
+   "sound": "tick_2",
+   "class": "small",
+   "pan": 0.0,
+   "why": "NO REPEATS drops in over the strip"
+  },
+  {
+   "at": "s07.dup.land",
+   "sound": "pat",
+   "class": "story",
+   "pan": 0.0,
+   "why": "the PDF: let the duplicate land on 'They did' (a small paper slap, in the quiet the music left)"
+  },
+  {
+   "at": "s07.pair.kuleshov",
+   "sound": "tick_1",
+   "class": "texture",
+   "pan": 0.0,
+   "why": "KULESHOV EFFECT drops in under the two portraits (barely there: the change of scene does the work)"
+  },
+  {
+   "at": "s07.cup.scrape",
+   "sound": "scrape",
+   "class": "story",
+   "align": "onset",
+   "pan": 0.0,
+   "why": "the PDF: a soft scrape of a cup as she draws it toward her"
+  },
+  {
+   "at": "s07.form.scroll",
+   "sound": "tick_2",
+   "class": "texture",
+   "pan": 0.09,
+   "why": "the form scrolls up to 'Referred by' (a faint scroll tick)"
+  }
+ ]
+}

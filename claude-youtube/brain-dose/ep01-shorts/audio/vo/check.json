@@ -5052,6 +5052,2342 @@
    "pick": 1,
    "retake": false,
    "why": "best score"
+  },
+  "S7_1": {
+   "short": "short07",
+   "kind": "question",
+   "text": "Is she happy for you?",
+   "style": "gentle, warm, a quiet question to one person, as a friend would ask it, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_1_t1.wav",
+     "speech_s": 1.81,
+     "wps_line": 2.76,
+     "f0_median": 108.2,
+     "f0_p90_p10": 1.41,
+     "peak": 0.699,
+     "rate_wps": 3.76,
+     "timbre_dist": 4.19,
+     "spelled": "IS SHE HAPPY FOR YOU",
+     "flags": [
+      "pitch high 108.2 Hz"
+     ],
+     "style": "gentle, warm, a quiet question to one person, as a friend would ask it, low and even",
+     "rank_z": 3.76,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": -4.496,
+     "heard": "Is she happy for you?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.496
+    },
+    {
+     "file": "audio/vo/takes/S7_1_t2.wav",
+     "speech_s": 1.67,
+     "wps_line": 2.99,
+     "f0_median": 151.2,
+     "f0_p90_p10": 1.79,
+     "peak": 0.635,
+     "rate_wps": 2.99,
+     "timbre_dist": 4.92,
+     "spelled": "IS SHE HAPPY FOR YOU",
+     "flags": [
+      "pitch high 151.2 Hz",
+      "timbre 4.92 dB off"
+     ],
+     "style": "gentle, warm, a quiet question to one person, as a friend would ask it, low and even",
+     "rank_z": 2.69,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.2)",
+     "pre_score": -15.439,
+     "heard": "Is she happy for you?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -15.439
+    },
+    {
+     "file": "audio/vo/takes/S7_1_t3.wav",
+     "speech_s": 1.22,
+     "wps_line": 4.1,
+     "f0_median": 138.3,
+     "f0_p90_p10": 1.54,
+     "peak": 0.689,
+     "rate_wps": 4.1,
+     "timbre_dist": 3.62,
+     "spelled": "IS SHE HAPPY FOR YOU",
+     "flags": [
+      "pitch high 138.3 Hz"
+     ],
+     "style": "gentle, warm, a quiet question to one person, as a friend would ask it, low and even",
+     "rank_z": 3.31,
+     "rank_verdict": "strong",
+     "rank_like": "a vocal chop (z +3.0)",
+     "pre_score": -11.114,
+     "heard": "Is she happy for you?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -11.114
+    }
+   ],
+   "pick": 1,
+   "retake": true,
+   "why": "pitch high 108.2 Hz"
+  },
+  "S7_2": {
+   "short": "short07",
+   "kind": "hook",
+   "text": "You just told your best friend you got the job.",
+   "style": "calm, warm, plain, telling one person",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_2_t1.wav",
+     "speech_s": 2.76,
+     "wps_line": 3.62,
+     "f0_median": 89.6,
+     "f0_p90_p10": 1.18,
+     "peak": 0.821,
+     "rate_wps": 3.95,
+     "timbre_dist": 3.2,
+     "spelled": "YOU JUST TOLD YOUR BEST FRIEND YOU GOT THE JOB",
+     "flags": [],
+     "style": "calm, warm, plain, telling one person",
+     "rank_z": 2.71,
+     "rank_verdict": "plausible",
+     "rank_like": "a vocal chop (z +3.1)",
+     "pre_score": -1.623,
+     "heard": "You just told your best friend you got the job.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.623
+    },
+    {
+     "file": "audio/vo/takes/S7_2_t2.wav",
+     "speech_s": 2.31,
+     "wps_line": 4.33,
+     "f0_median": 103.6,
+     "f0_p90_p10": 1.3,
+     "peak": 0.812,
+     "rate_wps": 4.33,
+     "timbre_dist": 2.5,
+     "spelled": "YOU JUST TOLD YOUR BEST FRIEND YOU GOT THE JOB",
+     "flags": [],
+     "style": "calm, warm, plain, telling one person",
+     "rank_z": 2.64,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +2.8)",
+     "pre_score": -2.307
+    },
+    {
+     "file": "audio/vo/takes/S7_2_t3.wav",
+     "speech_s": 2.25,
+     "wps_line": 4.44,
+     "f0_median": 84.4,
+     "f0_p90_p10": 1.37,
+     "peak": 0.832,
+     "rate_wps": 4.44,
+     "timbre_dist": 2.5,
+     "spelled": "YOU JUST TOLD YOUR BEST FRIEND YOU GOT THE JOB",
+     "flags": [
+      "pitch low 84.4 Hz"
+     ],
+     "style": "calm, warm, plain, telling one person",
+     "rank_z": 2.89,
+     "rank_verdict": "plausible",
+     "rank_like": "digging in soil (z +3.1)",
+     "pre_score": -5.419
+    }
+   ],
+   "pick": 1,
+   "retake": false,
+   "why": "best score"
+  },
+  "S7_3": {
+   "short": "short07",
+   "kind": "dry",
+   "text": "I left out one detail. She was the other finalist.",
+   "style": "plain, matter-of-fact, an ordinary delivery, not ominous",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_3_t1.wav",
+     "speech_s": 3.04,
+     "wps_line": 3.29,
+     "f0_median": 84.1,
+     "f0_p90_p10": 1.73,
+     "peak": 0.868,
+     "rate_wps": 4.33,
+     "timbre_dist": 2.93,
+     "spelled": "I LEFT OUT ONE DETAIL SHE WAS THE OTHER FINALIST",
+     "flags": [
+      "pitch low 84.1 Hz"
+     ],
+     "style": "plain, matter-of-fact, an ordinary delivery, not ominous",
+     "rank_z": 3.48,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": -4.863
+    },
+    {
+     "file": "audio/vo/takes/S7_3_t2.wav",
+     "speech_s": 3.47,
+     "wps_line": 2.88,
+     "f0_median": 84.9,
+     "f0_p90_p10": 1.23,
+     "peak": 0.803,
+     "rate_wps": 3.82,
+     "timbre_dist": 3.49,
+     "spelled": "I LEFT OUT ONE DETAIL SHE WAS THE OTHER FINALIST",
+     "flags": [],
+     "style": "plain, matter-of-fact, an ordinary delivery, not ominous",
+     "rank_z": 3.39,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -0.996
+    },
+    {
+     "file": "audio/vo/takes/S7_3_t3.wav",
+     "speech_s": 3.6,
+     "wps_line": 2.78,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.39,
+     "peak": 0.825,
+     "rate_wps": 3.4,
+     "timbre_dist": 2.52,
+     "spelled": "I LEFT OUT ONE DETAIL SHE WAS THE OTHER FINALIST",
+     "flags": [],
+     "style": "plain, matter-of-fact, an ordinary delivery, not ominous",
+     "rank_z": 4.54,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": 1.766,
+     "heard": "I left out one detail. She was the other finalist.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.766
+    }
+   ],
+   "pick": 3,
+   "retake": false,
+   "why": "best score"
+  },
+  "S7_4": {
+   "short": "short07",
+   "kind": "question",
+   "text": "Look again. Does that smile feel different?",
+   "style": "neutral, plain, a quiet question to one person, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_4_t1.wav",
+     "speech_s": 3.55,
+     "wps_line": 1.97,
+     "f0_median": 107.2,
+     "f0_p90_p10": 1.5,
+     "peak": 0.72,
+     "rate_wps": 3.0,
+     "timbre_dist": 3.27,
+     "spelled": "LOOK AGAIN DOES THAT SMILE FEEL DIFFERENT",
+     "flags": [
+      "pitch high 107.2 Hz"
+     ],
+     "style": "neutral, plain, a quiet question to one person, low and even",
+     "rank_z": 4.16,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": -1.806
+    },
+    {
+     "file": "audio/vo/takes/S7_4_t2.wav",
+     "speech_s": 3.94,
+     "wps_line": 1.78,
+     "f0_median": 111.0,
+     "f0_p90_p10": 1.69,
+     "peak": 0.843,
+     "rate_wps": 2.57,
+     "timbre_dist": 2.83,
+     "spelled": "LOOK AGAIN DOES THAT SMILE FEEL DIFFERENT",
+     "flags": [
+      "pitch high 111.0 Hz"
+     ],
+     "style": "neutral, plain, a quiet question to one person, low and even",
+     "rank_z": 3.64,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -2.806
+    },
+    {
+     "file": "audio/vo/takes/S7_4_t3.wav",
+     "speech_s": 3.63,
+     "wps_line": 1.93,
+     "f0_median": 90.9,
+     "f0_p90_p10": 1.46,
+     "peak": 0.822,
+     "rate_wps": 2.7,
+     "timbre_dist": 2.9,
+     "spelled": "LOOK AGAIN DOES THAT SMILE FEEL DIFFERENT",
+     "flags": [],
+     "style": "neutral, plain, a quiet question to one person, low and even",
+     "rank_z": 3.18,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.6)",
+     "pre_score": 1.401,
+     "heard": "Look again. Does that smile feel different?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.401
+    }
+   ],
+   "pick": 3,
+   "retake": false,
+   "why": "best score"
+  },
+  "S7_5": {
+   "short": "short07",
+   "kind": "dry",
+   "text": "Watch the blink. I only animated her once.",
+   "style": "neutral, plain, matter-of-fact, an ordinary delivery",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_5_t1.wav",
+     "speech_s": 2.53,
+     "wps_line": 3.16,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.44,
+     "peak": 0.881,
+     "rate_wps": 4.17,
+     "timbre_dist": 2.4,
+     "spelled": "WATCH THE BLINK I ONLY ANIMATED HER ONCE",
+     "flags": [],
+     "style": "neutral, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 3.66,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -0.608
+    },
+    {
+     "file": "audio/vo/takes/S7_5_t2.wav",
+     "speech_s": 2.63,
+     "wps_line": 3.04,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.33,
+     "peak": 0.859,
+     "rate_wps": 3.49,
+     "timbre_dist": 2.16,
+     "spelled": "WATCH THE BLANK I ONLY ANIMATED HER ONCE",
+     "flags": [],
+     "style": "neutral, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 2.87,
+     "rank_verdict": "plausible",
+     "rank_like": "funk music (z +3.4)",
+     "pre_score": 0.19,
+     "heard": "Watch the blink. I only animated her once.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.19
+    },
+    {
+     "file": "audio/vo/takes/S7_5_t3.wav",
+     "speech_s": 2.66,
+     "wps_line": 3.01,
+     "f0_median": 98.0,
+     "f0_p90_p10": 1.35,
+     "peak": 0.832,
+     "rate_wps": 3.56,
+     "timbre_dist": 2.05,
+     "spelled": "WATCH THE BLINK I ONLY ANIMATED HER ONCE",
+     "flags": [],
+     "style": "neutral, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 2.97,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": 0.134
+    }
+   ],
+   "pick": 2,
+   "retake": false,
+   "why": "best score"
+  },
+  "S7_6": {
+   "short": "short07",
+   "kind": "explain",
+   "text": "In two thousand six, Dean Mobbs, Nikolaus Weiskopf and their team told volunteers they'd never see the same face twice.",
+   "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_6_t1.wav",
+     "speech_s": 6.5,
+     "wps_line": 3.08,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.66,
+     "peak": 0.858,
+     "rate_wps": 3.08,
+     "timbre_dist": 1.26,
+     "spelled": "IN TWO THOUSAND SIX DEAN MOBS NICHOLAS WEISS KOP AND THEIR TEAM TOLD VOLUNTEERS THEY'D NEVER SEE THE SAME FACE TWICE",
+     "flags": [
+      "Weiskopf heard as /w aɪ s k ɑː p/"
+     ],
+     "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf",
+     "rank_z": 3.96,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 0.086,
+     "heard": "In 2006, Dean Mobbs, Nicholas Weiskopf, and their team told volunteers they'd never see the same face twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.086,
+     "names": {
+      "Mobbs": "m ɑː b z",
+      "Nikolaus": "n ɪ k əl l ə s w",
+      "Weiskopf": "w aɪ s k ɑː p"
+     },
+     "phones": "ɪ n t uː ð aʊ z ə n d s ɪ k s d iː n m ɑː b z n ɪ k əl l ə s w aɪ s k ɑː p f æ n ð ɛ t iː m t oʊ l d v ɑː l ə n t ɪɹ z ð eɪ d n ɛ v ɚ s iː ð ə s eɪ m f eɪ s t w aɪ s"
+    },
+    {
+     "file": "audio/vo/takes/S7_6_t2.wav",
+     "speech_s": 6.69,
+     "wps_line": 2.99,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.75,
+     "peak": 0.844,
+     "rate_wps": 2.99,
+     "timbre_dist": 2.0,
+     "spelled": "IN TWO THOUSAND SIX DEAN MOBS NICHOLAS WEISKOFF AND THEIR TEAM TOLD VOLUNTEERS THEY'D NEVER SEE THE SAME FACE TWICE",
+     "flags": [
+      "Weiskopf heard as /w aɪ s k ɑː f/"
+     ],
+     "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf",
+     "rank_z": 4.14,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": -0.268,
+     "names": {
+      "Mobbs": "m ɑː b z",
+      "Nikolaus": "n ɪ k l ə s w aɪ",
+      "Weiskopf": "w aɪ s k ɑː f"
+     },
+     "phones": "ɪ n t uː ð aʊ z ə n s ɪ k s d iː n m ɑː b z n ɪ k l ə s w aɪ s k ɑː f æ n ð ɛ t iː m t oʊ l d v ɑː l ə n t ɪ z ð eɪ d n ɛ v ɚ s iː ð ə s eɪ m f eɪ s t w aɪ s",
+     "heard": "In 2006, Dean Mobs, Nicholas Weisskopf, and their team told volunteers they'd never see the same face twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.268
+    },
+    {
+     "file": "audio/vo/takes/S7_6_t3.wav",
+     "speech_s": 6.57,
+     "wps_line": 3.04,
+     "f0_median": 110.7,
+     "f0_p90_p10": 1.58,
+     "peak": 0.859,
+     "rate_wps": 3.28,
+     "timbre_dist": 2.16,
+     "spelled": "IN TWO THOUSAND SIX DEAN MOBS NICHOLAS WEISKOV AND THEIR TEAM TOLD VOLUNTEERS THEY'D NEVER SEE THE SAME FACE TWICE",
+     "flags": [
+      "pitch high 110.7 Hz",
+      "pace fast 3.28 w/s",
+      "Mobbs heard as /m b z/",
+      "Weiskopf heard as /w aɪ s k ɑː f/"
+     ],
+     "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf",
+     "rank_z": 4.67,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -10.491,
+     "names": {
+      "Mobbs": "m b z",
+      "Nikolaus": "n ɪ k əl l ə s w",
+      "Weiskopf": "w aɪ s k ɑː f"
+     },
+     "phones": "ɪ n t uː θ aʊ z ə n s ɪ k s d iː n m b z n ɪ k əl l ə s w aɪ s k ɑː f æ n ð ɚ t iː m t oʊ l d v ɑː l ə n t ɪɹ z ð eɪ d n ɛ v ɚ s iː ð ə s eɪ m f eɪ s t w aɪ s",
+     "heard": "In 2006, Dean Mobs, Nicholas Weiskopf, and their team told volunteers they'd never see the same face twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.491
+    },
+    {
+     "file": "audio/vo/takes/S7_6_t4.wav",
+     "speech_s": 6.54,
+     "wps_line": 3.06,
+     "f0_median": 102.1,
+     "f0_p90_p10": 1.79,
+     "peak": 0.84,
+     "rate_wps": 3.06,
+     "timbre_dist": 2.15,
+     "spelled": "IN TWO THOUSAND SIX DEAN MOBS NICHOLAS WICKOUG AND THEIR TEAM TOLD VOLUNTEERS THEY'D NEVER SEE THE SAME FACE TWICE",
+     "names": {
+      "Mobbs": "m ɑː b z",
+      "Nikolaus": "n ɪ k ə l ə s v",
+      "Weiskopf": "s v aɪ s k ɑː f"
+     },
+     "phones": "ɪ n t uː θ aʊ z ə n s ɪ k s d iː n m ɑː b z n ɪ k ə l ə s v aɪ s k ɑː f æ n ð ɛ t iː m t oʊ l d v ɑː l ə n t iː z ð eɪ d n ɛ v ɚ s iː ð ə s eɪ m f eɪ s t w aɪ s",
+     "flags": [],
+     "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf; Weiskopf begins with a V sound, like the word vice: VICE-kopf",
+     "rank_z": 4.16,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": 2.673,
+     "heard": "In 2006, Dean Mobbs, Nicholas Vyskov, and their team told volunteers they'd never see the same face twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 2.673
+    },
+    {
+     "file": "audio/vo/takes/S7_6_t5.wav",
+     "speech_s": 6.59,
+     "wps_line": 3.03,
+     "f0_median": 109.4,
+     "f0_p90_p10": 1.91,
+     "peak": 0.9,
+     "rate_wps": 3.03,
+     "timbre_dist": 2.01,
+     "spelled": "IN TWO THOUSAND SIX DEAN MOBS NICHOLAS WEISESKOUF AND THEIR TEAM TOLD VOLUNTEERS THEY'D NEVER SEE THE SAME FACE TWICE",
+     "names": {
+      "Mobbs": "m ɑː b z",
+      "Nikolaus": "n ɪ k əl l ə s w",
+      "Weiskopf": "w aɪ s k ɑː f æ"
+     },
+     "phones": "ɪ n t uː θ aʊ z ə n d s ɪ k s d iː n m ɑː b z n ɪ k əl l ə s w aɪ s k ɑː f æ n d ð ɛ t iː m t oʊ l d v ɑː l ə n t ɪɹ z ð eɪ d n ɛ v ɚ s iː ð ə s eɪ m f eɪ s t w aɪ s",
+     "flags": [
+      "pitch high 109.4 Hz",
+      "Weiskopf heard as /w aɪ s k ɑː f æ/"
+     ],
+     "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf; Weiskopf begins with a V sound, like the word vice: VICE-kopf",
+     "rank_z": 4.01,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": -4.329,
+     "heard": "In 2006, Dean Mobs, Nicholas Weiskopf, and their team told volunteers they'd never see the same face twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.329
+    },
+    {
+     "file": "audio/vo/takes/S7_6_t6.wav",
+     "speech_s": 7.53,
+     "wps_line": 2.66,
+     "f0_median": 107.8,
+     "f0_p90_p10": 2.32,
+     "peak": 0.833,
+     "rate_wps": 2.66,
+     "timbre_dist": 2.46,
+     "spelled": "IN TWO THOUSAND SIX DEAN MOBS NICHOLAS VICEKOFF AND THEIR TEAM TOLD VOLUNTEERS THEY'D NEVER SEE THE SAME FACE TWICE",
+     "names": {
+      "Mobbs": "m ɑː b z",
+      "Nikolaus": "n ɪ k əl l ə s v",
+      "Weiskopf": "v aɪ s k ɑː f"
+     },
+     "phones": "ɪ n t uː θ aʊ z ə n d s ɪ k s d iː n m ɑː b z n ɪ k əl l ə s v aɪ s k ɑː f æ n d ð ɛ t iː m t oʊ l d v ɑː l ə n t iː z ð eɪ d n ɛ v ɚ s iː ð ə s eɪ m f eɪ s t w aɪ s",
+     "flags": [
+      "pitch high 107.8 Hz",
+      "pace slow 2.66 w/s"
+     ],
+     "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf; Weiskopf begins with a V sound, like the word vice: VICE-kopf",
+     "rank_z": 4.5,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.4)",
+     "pre_score": -4.38,
+     "heard": "In 2006, Dean Mobbs, Nicholas Vyskov, and their team told volunteers they'd never see the same face twice.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -4.38
+    }
+   ],
+   "pick": 4,
+   "retake": false,
+   "why": "best score"
+  },
+  "S7_7": {
+   "short": "short07",
+   "kind": "dry",
+   "text": "They did.",
+   "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_7_t1.wav",
+     "speech_s": 0.53,
+     "wps_line": 3.77,
+     "f0_median": 96.4,
+     "f0_p90_p10": 1.38,
+     "peak": 0.688,
+     "rate_wps": 3.77,
+     "timbre_dist": 6.36,
+     "spelled": "THEY DID",
+     "flags": [
+      "timbre 6.36 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 1.97,
+     "rank_verdict": "no match",
+     "rank_like": "a voice-over narration (z +3.3)",
+     "pre_score": -6.411,
+     "heard": "They did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.411
+    },
+    {
+     "file": "audio/vo/takes/S7_7_t2.wav",
+     "speech_s": 0.4,
+     "wps_line": 5.0,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.17,
+     "peak": 0.801,
+     "rate_wps": 5.0,
+     "timbre_dist": 6.16,
+     "spelled": "TEY DID",
+     "flags": [
+      "timbre 6.16 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 1.33,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +3.6)",
+     "pre_score": -9.929,
+     "heard": "They did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -9.929
+    },
+    {
+     "file": "audio/vo/takes/S7_7_t3.wav",
+     "speech_s": 0.44,
+     "wps_line": 4.55,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.708,
+     "rate_wps": 4.55,
+     "timbre_dist": 5.66,
+     "spelled": "YET",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "timbre 5.66 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 1.09,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +3.0)",
+     "pre_score": -11.56,
+     "heard": "they did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -11.56
+    }
+   ],
+   "pick": 1,
+   "retake": true,
+   "why": "timbre 6.36 dB off"
+  },
+  "S7_8": {
+   "short": "short07",
+   "kind": "explain",
+   "text": "Volunteers watched a clip, then judged how someone felt. Change the clip, and people read different emotions into the same face.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_8_t1.wav",
+     "speech_s": 7.88,
+     "wps_line": 2.66,
+     "f0_median": 110.7,
+     "f0_p90_p10": 1.68,
+     "peak": 0.843,
+     "rate_wps": 3.0,
+     "timbre_dist": 2.17,
+     "spelled": "VOLUNTEERS WATCHED ECLIP THEN JUDGED HOW SOME ONE FELT CHANGED THE CLIP AND PEOPLE READ DIFFERENT EMOTIONS INTO THE SAME FACE",
+     "flags": [
+      "pitch high 110.7 Hz"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 5.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": -0.176,
+     "heard": "Volunteers watched a clip, then judged how someone felt, changed the clip, and people read different emotions into the same face.",
+     "word_errors": 1,
+     "ops": [
+      "change->changed"
+     ],
+     "pick_score": -10.176
+    },
+    {
+     "file": "audio/vo/takes/S7_8_t2.wav",
+     "speech_s": 8.0,
+     "wps_line": 2.62,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.54,
+     "peak": 0.928,
+     "rate_wps": 2.93,
+     "timbre_dist": 2.6,
+     "spelled": "VOLUNTEERS WATCHED E CLIP THEN JUDGED HOW SOME ONE FELT CHANGED THE CLIP AND PEOPLE READ DIFFERENT EMOTIONS INTO THE SAME FACE",
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 5.11,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.0)",
+     "pre_score": 3.646,
+     "heard": "Volunteers watched a clip, then judged how someone felt. Changed the clip, and people read different emotions into the same face.",
+     "word_errors": 1,
+     "ops": [
+      "change->changed"
+     ],
+     "pick_score": -6.354
+    },
+    {
+     "file": "audio/vo/takes/S7_8_t3.wav",
+     "speech_s": 7.88,
+     "wps_line": 2.66,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.42,
+     "peak": 0.847,
+     "rate_wps": 2.91,
+     "timbre_dist": 1.94,
+     "spelled": "VOLUNTEERS WATCHED A CLIP THEN JUDGED HOW SOME ONE FELT CHANGED THE CLIP AND PEOPLE READ DIFFERENT EMOTIONS INTO THE SAME FACE",
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 5.4,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.2)",
+     "pre_score": 3.862,
+     "heard": "Volunteers watched a clip, then judged how someone felt. Changed the clip, and people read different emotions into the same face.",
+     "word_errors": 1,
+     "ops": [
+      "change->changed"
+     ],
+     "pick_score": -6.138
+    },
+    {
+     "file": "audio/vo/takes/S7_8_t4.wav",
+     "speech_s": 7.79,
+     "wps_line": 2.7,
+     "f0_median": 95.8,
+     "f0_p90_p10": 1.44,
+     "peak": 0.84,
+     "rate_wps": 2.96,
+     "timbre_dist": 1.68,
+     "spelled": "VOLUNTEERS WATCHED ECLIP THEN JUDGED HOW SOME ONE FELT CHANGED THE CLIP AND PEOPLE READ DIFFERENT EMOTIONS INTO THE SAME FACE",
+     "flags": [],
+     "style": "clear, matter-of-fact; 'Change the clip' is an instruction to the listener: change, not changed",
+     "rank_z": 4.63,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": 3.67,
+     "heard": "Volunteers watched a clip, then judged how someone felt. Changed the clip, and people read different emotions into the same face.",
+     "word_errors": 1,
+     "ops": [
+      "change->changed"
+     ],
+     "pick_score": -6.33
+    },
+    {
+     "file": "audio/vo/takes/S7_8_t5.wav",
+     "speech_s": 7.51,
+     "wps_line": 2.8,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.77,
+     "peak": 0.887,
+     "rate_wps": 3.41,
+     "timbre_dist": 2.25,
+     "spelled": "VOLUNTEERS WATCH THE CLIP THEN JUDGED HOW SOME ONE FELT CHANGE THE CLIP AND PEOPLE READ DIFFERENT EMOTIONS INTO THE SAME FACE",
+     "flags": [
+      "pace fast 3.41 w/s"
+     ],
+     "style": "clear, matter-of-fact; 'Change the clip' is an instruction to the listener: change, not changed",
+     "rank_z": 4.61,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -0.723,
+     "heard": "Volunteers watched a clip, then judged how someone felt. Change the clip, and people read different emotions into the same face.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.723
+    },
+    {
+     "file": "audio/vo/takes/S7_8_t6.wav",
+     "speech_s": 7.3,
+     "wps_line": 2.88,
+     "f0_median": 96.9,
+     "f0_p90_p10": 1.66,
+     "peak": 0.875,
+     "rate_wps": 3.44,
+     "timbre_dist": 2.05,
+     "spelled": "VOLUNTEERS WATCH THE CLIP THEN JUDGED HOW SOMEONE FELT CHANGE THE CLIP AND PEOPLE READ DIFFERENT EMOTIONS INTO THE SAME FACE",
+     "flags": [
+      "pace fast 3.44 w/s"
+     ],
+     "style": "clear, matter-of-fact; 'Change the clip' is an instruction to the listener: change, not changed",
+     "rank_z": 4.28,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -0.709,
+     "heard": "Volunteers watched a clip, then judged how someone felt. Changed the clip, and people read different emotions into the same face.",
+     "word_errors": 1,
+     "ops": [
+      "change->changed"
+     ],
+     "pick_score": -10.709
+    }
+   ],
+   "pick": 5,
+   "retake": true,
+   "why": "the scored pick, kept with its flag: t5 is the one take of six that says 'Change the clip' (t1-t4 and t6: 'Changed', heard so by Whisper and by wav2vec2 both); it reads 3.41 w/s, 0.16 above the band, and the line's 9 s row leaves the gap after it room"
+  },
+  "S7_9": {
+   "short": "short07",
+   "kind": "term",
+   "text": "That's the Kuleshov effect.",
+   "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_9_t1.wav",
+     "speech_s": 1.8,
+     "wps_line": 2.22,
+     "f0_median": 117.9,
+     "f0_p90_p10": 1.31,
+     "peak": 0.833,
+     "rate_wps": 2.22,
+     "timbre_dist": 4.6,
+     "spelled": "THAT'S THE KOOLISHAV EFFECT",
+     "flags": [
+      "pitch high 117.9 Hz",
+      "timbre 4.6 dB off",
+      "Kuleshov heard as /k uː l ɪ ʃ ɑː v ɪ f/"
+     ],
+     "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF",
+     "rank_z": 3.15,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -12.248,
+     "names": {
+      "Kuleshov": "k uː l ɪ ʃ ɑː v ɪ f"
+     },
+     "phones": "ð æ t s ð ə k uː l ɪ ʃ ɑː v ɪ f ɛ k t",
+     "heard": "That's the Kuleshov effect.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -12.248
+    },
+    {
+     "file": "audio/vo/takes/S7_9_t2.wav",
+     "speech_s": 1.68,
+     "wps_line": 2.38,
+     "f0_median": 104.5,
+     "f0_p90_p10": 1.14,
+     "peak": 0.815,
+     "rate_wps": 2.38,
+     "timbre_dist": 4.05,
+     "spelled": "THAT'S THE COOLISH OF A FECT",
+     "flags": [
+      "Kuleshov heard as /k uː l ɪ ʃ ɑː v ə/"
+     ],
+     "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF",
+     "rank_z": 3.24,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.4)",
+     "pre_score": -3.036,
+     "heard": "That's the Kuleshov effect.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.036,
+     "names": {
+      "Kuleshov": "k uː l ɪ ʃ ɑː v ə"
+     },
+     "phones": "ð æ t s ð ə k uː l ɪ ʃ ɑː v ə f ɛ k t"
+    },
+    {
+     "file": "audio/vo/takes/S7_9_t3.wav",
+     "speech_s": 1.36,
+     "wps_line": 2.94,
+     "f0_median": 201.8,
+     "f0_p90_p10": 1.28,
+     "peak": 0.871,
+     "rate_wps": 2.94,
+     "timbre_dist": 3.31,
+     "spelled": "THAT'S THE COOLISH OF EFFECT",
+     "flags": [
+      "pitch high 201.8 Hz"
+     ],
+     "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF",
+     "rank_z": 2.02,
+     "rank_verdict": "weak",
+     "rank_like": "a vocal chop (z +3.4)",
+     "pre_score": -21.81,
+     "names": {
+      "Kuleshov": "k uː l ɚ ʃ ɑː f"
+     },
+     "phones": "ð æ t s ð ə k uː l ɚ ʃ ɑː f ɪ f ɛ k t",
+     "heard": "That's the Kuleshov effect.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -21.81
+    },
+    {
+     "file": "audio/vo/takes/S7_9_t4.wav",
+     "speech_s": 1.7,
+     "wps_line": 2.35,
+     "f0_median": 114.6,
+     "f0_p90_p10": 1.19,
+     "peak": 0.86,
+     "rate_wps": 2.35,
+     "timbre_dist": 4.57,
+     "spelled": "THAT'S THE COOLISH OFFEFFECT",
+     "names": {
+      "Kuleshov": "k uː l ɪ ʃ ɑː f ɪ"
+     },
+     "phones": "ð æ t s ð ə k uː l ɪ ʃ ɑː f ɪ f ɛ k t",
+     "flags": [
+      "pitch high 114.6 Hz",
+      "timbre 4.57 dB off"
+     ],
+     "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF; Kuleshov ends on an F sound, with the stress on the last syllable: koo-leh-SHOFF",
+     "rank_z": 2.42,
+     "rank_verdict": "weak",
+     "rank_like": "a vocal chop (z +3.1)",
+     "pre_score": -9.055,
+     "heard": "That's the Kuleshov effect.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -9.055
+    },
+    {
+     "file": "audio/vo/takes/S7_9_t5.wav",
+     "speech_s": 1.48,
+     "wps_line": 2.7,
+     "f0_median": 103.3,
+     "f0_p90_p10": 1.21,
+     "peak": 0.812,
+     "rate_wps": 2.7,
+     "timbre_dist": 3.37,
+     "spelled": "THAT'S THE COOLISH OF EFFECT",
+     "names": {
+      "Kuleshov": "k uː l ɪ ʃ ɑː v ɪ"
+     },
+     "phones": "ð æ s ð ə k uː l ɪ ʃ ɑː v ɪ f ɛ k t",
+     "flags": [
+      "Kuleshov heard as /k uː l ɪ ʃ ɑː v ɪ/"
+     ],
+     "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF; Kuleshov ends on an F sound, with the stress on the last syllable: koo-leh-SHOFF",
+     "rank_z": 2.83,
+     "rank_verdict": "plausible",
+     "rank_like": "digging in soil (z +3.2)",
+     "pre_score": -2.368,
+     "heard": "That's the Kuleshov effect.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -2.368
+    },
+    {
+     "file": "audio/vo/takes/S7_9_t6.wav",
+     "speech_s": 1.3,
+     "wps_line": 3.08,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.943,
+     "rate_wps": 3.08,
+     "timbre_dist": 2.77,
+     "spelled": "THAT'S THE COOLISH OF EFFECT",
+     "names": {
+      "Kuleshov": "ɡ uː l ɪ ʃ ɑː v ɐ"
+     },
+     "phones": "ð æ t s ð ə ɡ uː l ɪ ʃ ɑː v ɐ f ɛ k t",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "Kuleshov heard as /ɡ uː l ɪ ʃ ɑː v ɐ/"
+     ],
+     "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF; Kuleshov ends on an F sound, with the stress on the last syllable: koo-leh-SHOFF",
+     "rank_z": 2.75,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.2)",
+     "pre_score": -5.282,
+     "heard": "That's the Kuleshov effect.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.282
+    }
+   ],
+   "pick": 5,
+   "retake": true,
+   "why": "the scored pick, kept with its flag: Kuleshov ends on /v/ (koo-lih-SHAHV) in t5, where the guide has SHOFF; of six takes only t3 (breathy, 11 of 88 frames voiced) and t4 (115 Hz, timbre 4.57 dB off) end on /f/. No take puts the stress on SHOFF: in all six the first vowel, KOO, is the loudest. t4 is the alternate if the /f/ matters more than the pitch"
+  },
+  "S7_10": {
+   "short": "short07",
+   "kind": "question",
+   "text": "Oh, and guess who recommended you for the job?",
+   "style": "gentle, a quiet question to one person, a casual afterthought, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_10_t1.wav",
+     "speech_s": 3.3,
+     "wps_line": 2.73,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.39,
+     "peak": 0.724,
+     "rate_wps": 3.49,
+     "timbre_dist": 2.16,
+     "spelled": "OH AND GUESS WHO RECOMMENDED YOU FOR THE JOP",
+     "flags": [],
+     "style": "gentle, a quiet question to one person, a casual afterthought, low and even",
+     "rank_z": 3.67,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 0.99,
+     "heard": "Oh, and guess who recommended you for the job?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.99
+    },
+    {
+     "file": "audio/vo/takes/S7_10_t2.wav",
+     "speech_s": 2.78,
+     "wps_line": 3.24,
+     "f0_median": 89.4,
+     "f0_p90_p10": 1.3,
+     "peak": 0.729,
+     "rate_wps": 3.61,
+     "timbre_dist": 2.84,
+     "spelled": "AND GUESS WHO RECOMMENDED YOU FOR THE JOB",
+     "flags": [],
+     "style": "gentle, a quiet question to one person, a casual afterthought, low and even",
+     "rank_z": 3.67,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 0.243
+    },
+    {
+     "file": "audio/vo/takes/S7_10_t3.wav",
+     "speech_s": 2.51,
+     "wps_line": 3.59,
+     "f0_median": 113.6,
+     "f0_p90_p10": 1.73,
+     "peak": 0.888,
+     "rate_wps": 4.0,
+     "timbre_dist": 2.8,
+     "spelled": "AND GUISS WHO RECOMMENDED YOU FOR THE JOB",
+     "flags": [
+      "pitch high 113.6 Hz"
+     ],
+     "style": "gentle, a quiet question to one person, a casual afterthought, low and even",
+     "rank_z": 3.04,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.3)",
+     "pre_score": -6.065
+    }
+   ],
+   "pick": 1,
+   "retake": false,
+   "why": "best score"
+  },
+  "S7_11": {
+   "short": "short07",
+   "kind": "dry",
+   "text": "She did.",
+   "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S7_11_t1.wav",
+     "speech_s": 1.01,
+     "wps_line": 1.98,
+     "f0_median": 122.8,
+     "f0_p90_p10": 1.32,
+     "peak": 0.639,
+     "rate_wps": 2.63,
+     "timbre_dist": 4.44,
+     "spelled": "SHE DID",
+     "flags": [
+      "pitch high 122.8 Hz",
+      "timbre 4.44 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 1.49,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +3.9)",
+     "pre_score": -10.874,
+     "heard": "She did?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.874
+    },
+    {
+     "file": "audio/vo/takes/S7_11_t2.wav",
+     "speech_s": 0.6,
+     "wps_line": 3.33,
+     "f0_median": 108.8,
+     "f0_p90_p10": 1.26,
+     "peak": 0.566,
+     "rate_wps": 3.33,
+     "timbre_dist": 5.51,
+     "spelled": "SHE DID",
+     "flags": [
+      "pitch high 108.8 Hz",
+      "timbre 5.51 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 2.09,
+     "rank_verdict": "weak",
+     "rank_like": "a vocal chop (z +3.9)",
+     "pre_score": -9.012,
+     "heard": "She did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -9.012
+    },
+    {
+     "file": "audio/vo/takes/S7_11_t3.wav",
+     "speech_s": 0.62,
+     "wps_line": 3.23,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.713,
+     "rate_wps": 3.23,
+     "timbre_dist": 6.8,
+     "spelled": "SHE DID",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "timbre 6.8 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+     "rank_z": 1.65,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +3.6)",
+     "pre_score": -8.721,
+     "heard": "She did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -8.721
+    },
+    {
+     "file": "audio/vo/takes/S7_11_t4.wav",
+     "speech_s": 0.55,
+     "wps_line": 3.64,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.802,
+     "rate_wps": 3.64,
+     "timbre_dist": 6.3,
+     "spelled": "SHE DID",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "timbre 6.3 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery, clear and fully voiced; a settled answer, falling at the end, not a question",
+     "rank_z": 1.61,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +2.9)",
+     "pre_score": -9.396,
+     "heard": "She did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -9.396
+    },
+    {
+     "file": "audio/vo/takes/S7_11_t5.wav",
+     "speech_s": 0.53,
+     "wps_line": 3.77,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.815,
+     "rate_wps": 3.77,
+     "timbre_dist": 8.04,
+     "spelled": "SHE DID",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "timbre 8.04 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery, clear and fully voiced; a settled answer, falling at the end, not a question",
+     "rank_z": 1.37,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +3.8)",
+     "pre_score": -10.787,
+     "heard": "She did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.787
+    },
+    {
+     "file": "audio/vo/takes/S7_11_t6.wav",
+     "speech_s": 0.53,
+     "wps_line": 3.77,
+     "f0_median": 116.6,
+     "f0_p90_p10": 1.39,
+     "peak": 0.621,
+     "rate_wps": 3.77,
+     "timbre_dist": 6.2,
+     "spelled": "SHE DID",
+     "flags": [
+      "pitch high 116.6 Hz",
+      "timbre 6.2 dB off"
+     ],
+     "style": "quiet, plain, matter-of-fact, an ordinary delivery, clear and fully voiced; a settled answer, falling at the end, not a question",
+     "rank_z": 1.98,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +3.7)",
+     "pre_score": -11.899,
+     "heard": "She did.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -11.899
+    }
+   ],
+   "pick": 6,
+   "retake": true,
+   "why": "the author: 'They did.' and 'She did.' the same quiet rhythm. Every take of the six is flagged, so the pick is the one nearest S7_7's pick (t1: They 0.22 s, did 0.18 s, did 105 -> 103 Hz). t6: She 0.21 s, did 0.22 s (0.05 s from it in all), 'did' falls 123 -> 110 Hz, Whisper writes 'She did.'; its timbre and earshot sit level with t1's (6.2 dB vs 6.36, z 1.98 vs 1.97). t5's rhythm is closer still (0.02 s) but it is the loudest and brightest read (timbre 8.04 dB off, z 1.37): not quiet. t1 is heard as 'She did?', t2 and t4 rise on 'did' (to 116 and 109 Hz), t3 rises to 155 Hz on it. pyin's 'no voicing' on t3-t5 is its 60 Hz floor and short frame on a half-second take: at 35 Hz with a 2048 frame they read 114-117 Hz. Every 'She did.' sits higher than 'They did.' (t6 about 118 Hz against 97): a drift kept, the retake round spent"
+  },
+  "S8_1": {
+   "short": "short08",
+   "kind": "hook",
+   "text": "One free hour. Pick a door.",
+   "style": "playful, like the start of a game, a light invitation to one person, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_1_t1.wav",
+     "speech_s": 2.9,
+     "wps_line": 2.07,
+     "f0_median": 175.8,
+     "f0_p90_p10": 2.22,
+     "peak": 0.83,
+     "rate_wps": 2.87,
+     "timbre_dist": 7.47,
+     "spelled": "ONE FREE HOUR PICCADOR",
+     "flags": [
+      "pitch high 175.8 Hz",
+      "timbre 7.47 dB off"
+     ],
+     "style": "playful, like the start of a game, a light invitation to one person, low and even",
+     "rank_z": 2.7,
+     "rank_verdict": "plausible",
+     "rank_like": "funk music (z +3.5)",
+     "pre_score": -21.119,
+     "heard": "one free hour. Pick a door.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -21.119
+    },
+    {
+     "file": "audio/vo/takes/S8_1_t2.wav",
+     "speech_s": 2.81,
+     "wps_line": 2.14,
+     "f0_median": 125.7,
+     "f0_p90_p10": 1.91,
+     "peak": 0.803,
+     "rate_wps": 3.05,
+     "timbre_dist": 7.11,
+     "spelled": "ONE FREE HOUR PICK A DOOR",
+     "flags": [
+      "pitch high 125.7 Hz",
+      "timbre 7.11 dB off"
+     ],
+     "style": "playful, like the start of a game, a light invitation to one person, low and even",
+     "rank_z": 2.45,
+     "rank_verdict": "weak",
+     "rank_like": "a voice-over narration (z +3.4)",
+     "pre_score": -12.059,
+     "heard": "One free hour. Pick a door.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -12.059
+    },
+    {
+     "file": "audio/vo/takes/S8_1_t3.wav",
+     "speech_s": 3.29,
+     "wps_line": 1.82,
+     "f0_median": 97.5,
+     "f0_p90_p10": 1.61,
+     "peak": 0.864,
+     "rate_wps": 2.43,
+     "timbre_dist": 5.57,
+     "spelled": "ONE FREE HOUR PICADOR",
+     "flags": [
+      "timbre 5.57 dB off"
+     ],
+     "style": "playful, like the start of a game, a light invitation to one person, low and even",
+     "rank_z": 2.66,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.8)",
+     "pre_score": -3.988,
+     "heard": "One free hour. Pick a door.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.988
+    }
+   ],
+   "pick": 3,
+   "retake": true,
+   "why": "timbre 5.57 dB off"
+  },
+  "S8_2": {
+   "short": "short08",
+   "kind": "hook",
+   "text": "Start that novel. Play piano. Bake bread.",
+   "style": "playful, light, three offers to one person, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_2_t1.wav",
+     "speech_s": 3.59,
+     "wps_line": 1.95,
+     "f0_median": 113.4,
+     "f0_p90_p10": 2.64,
+     "peak": 0.898,
+     "rate_wps": 2.89,
+     "timbre_dist": 2.79,
+     "spelled": "START THAT NOVEL PLAY PIANO BAKE BREAD",
+     "flags": [
+      "pitch high 113.4 Hz"
+     ],
+     "style": "playful, light, three offers to one person, low and even",
+     "rank_z": 3.09,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": -3.576,
+     "heard": "start that novel, play piano, bake bread,",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.576
+    },
+    {
+     "file": "audio/vo/takes/S8_2_t2.wav",
+     "speech_s": 4.5,
+     "wps_line": 1.56,
+     "f0_median": 118.3,
+     "f0_p90_p10": 2.15,
+     "peak": 0.847,
+     "rate_wps": 2.44,
+     "timbre_dist": 3.18,
+     "spelled": "START THAT NOVEL PLAY PIANO BAKE BREAD",
+     "flags": [
+      "pitch high 118.3 Hz"
+     ],
+     "style": "playful, light, three offers to one person, low and even",
+     "rank_z": 3.14,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -5.149,
+     "heard": "Start that novel. Play piano. Bake bread.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.149
+    },
+    {
+     "file": "audio/vo/takes/S8_2_t3.wav",
+     "speech_s": 4.01,
+     "wps_line": 1.75,
+     "f0_median": 187.8,
+     "f0_p90_p10": 1.13,
+     "peak": 0.826,
+     "rate_wps": 2.87,
+     "timbre_dist": 4.19,
+     "spelled": "START THAT NOVEL PLAYPIANO BAKE BREAD",
+     "flags": [
+      "pitch high 187.8 Hz"
+     ],
+     "style": "playful, light, three offers to one person, low and even",
+     "rank_z": 4.18,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -17.279,
+     "heard": "Start that novel. Play piano. Bake bread.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -17.279
+    },
+    {
+     "file": "audio/vo/takes/S8_2_t4.wav",
+     "speech_s": 4.08,
+     "wps_line": 1.72,
+     "f0_median": 90.4,
+     "f0_p90_p10": 1.66,
+     "peak": 0.839,
+     "rate_wps": 3.12,
+     "timbre_dist": 2.06,
+     "spelled": "STIRT THAT NOVEL PLAY PIANO BAKE BREAD",
+     "flags": [],
+     "style": "three offers to one person, low and even",
+     "rank_z": 3.28,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.5)",
+     "pre_score": 1.34
+    },
+    {
+     "file": "audio/vo/takes/S8_2_t5.wav",
+     "speech_s": 4.12,
+     "wps_line": 1.7,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.1,
+     "peak": 0.851,
+     "rate_wps": 2.92,
+     "timbre_dist": 2.87,
+     "spelled": "START THAT NOVEL PLAY PIANO BAKE BREAD",
+     "flags": [],
+     "style": "three offers to one person, low and even",
+     "rank_z": 2.97,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.9)",
+     "pre_score": 1.165
+    },
+    {
+     "file": "audio/vo/takes/S8_2_t6.wav",
+     "speech_s": 4.41,
+     "wps_line": 1.59,
+     "f0_median": 89.6,
+     "f0_p90_p10": 1.44,
+     "peak": 0.831,
+     "rate_wps": 2.89,
+     "timbre_dist": 2.57,
+     "spelled": "START THAT NOVEL PLAY PIANO BAKEBREAT",
+     "flags": [],
+     "style": "three offers to one person, low and even",
+     "rank_z": 3.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": 1.7,
+     "heard": "Start that novel. Play piano. Bake bread.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.7
+    }
+   ],
+   "pick": 6,
+   "retake": false,
+   "why": "best score"
+  },
+  "S8_3": {
+   "short": "short08",
+   "kind": "hook",
+   "text": "Quick. The other two are shrinking.",
+   "style": "playful, a little urgent, like a game, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_3_t1.wav",
+     "speech_s": 1.71,
+     "wps_line": 3.51,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.911,
+     "rate_wps": 5.08,
+     "timbre_dist": 4.64,
+     "spelled": "UICK THE OTHER TWO WERE SHRINKING",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "timbre 4.64 dB off"
+     ],
+     "style": "playful, a little urgent, like a game, low and even",
+     "rank_z": 3.18,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -10.104,
+     "heard": "Quick! The other two are shrinking.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.104
+    },
+    {
+     "file": "audio/vo/takes/S8_3_t2.wav",
+     "speech_s": 2.07,
+     "wps_line": 2.9,
+     "f0_median": 165.8,
+     "f0_p90_p10": 1.51,
+     "peak": 0.835,
+     "rate_wps": 2.9,
+     "timbre_dist": 5.28,
+     "spelled": "QUICK THE OTHER TWO ARE SHRINKING",
+     "flags": [
+      "pitch high 165.8 Hz",
+      "timbre 5.28 dB off"
+     ],
+     "style": "playful, a little urgent, like a game, low and even",
+     "rank_z": 3.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.5)",
+     "pre_score": -17.459,
+     "heard": "Quick, the other two are shrinking.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -17.459
+    },
+    {
+     "file": "audio/vo/takes/S8_3_t3.wav",
+     "speech_s": 1.8,
+     "wps_line": 3.33,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.894,
+     "rate_wps": 3.8,
+     "timbre_dist": 5.15,
+     "spelled": "QUICK THE OTHER TWO WERE SHRINKING",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "timbre 5.15 dB off"
+     ],
+     "style": "playful, a little urgent, like a game, low and even",
+     "rank_z": 4.23,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.2)",
+     "pre_score": -6.546,
+     "heard": "Quick, the other two are shrinking.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -6.546
+    },
+    {
+     "file": "audio/vo/takes/S8_3_t4.wav",
+     "speech_s": 2.37,
+     "wps_line": 2.53,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.822,
+     "rate_wps": 3.33,
+     "timbre_dist": 3.09,
+     "spelled": "QUICK THE OTHER TWO ARE SHRINKING",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)"
+     ],
+     "style": "like a game, low and even, clear and fully voiced",
+     "rank_z": 2.88,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.3)",
+     "pre_score": -2.852
+    },
+    {
+     "file": "audio/vo/takes/S8_3_t5.wav",
+     "speech_s": 2.86,
+     "wps_line": 2.1,
+     "f0_median": null,
+     "f0_p90_p10": null,
+     "peak": 0.876,
+     "rate_wps": 2.76,
+     "timbre_dist": 4.86,
+     "spelled": "QUICK THE OTHER TWO ARE SHRINKING",
+     "flags": [
+      "no pitch reading (pyin finds no voicing: creak or breath?)",
+      "timbre 4.86 dB off"
+     ],
+     "style": "like a game, low and even, clear and fully voiced",
+     "rank_z": 2.73,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -5.743
+    },
+    {
+     "file": "audio/vo/takes/S8_3_t6.wav",
+     "speech_s": 2.27,
+     "wps_line": 2.64,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.38,
+     "peak": 0.87,
+     "rate_wps": 3.19,
+     "timbre_dist": 3.38,
+     "spelled": "QUICK THE OTHER TWO ARE SHRINKING",
+     "flags": [],
+     "style": "like a game, low and even, clear and fully voiced",
+     "rank_z": 2.81,
+     "rank_verdict": "plausible",
+     "rank_like": "a vocal chop (z +3.6)",
+     "pre_score": 0.211,
+     "heard": "Quick, the other two are shrinking.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 0.211
+    }
+   ],
+   "pick": 6,
+   "retake": false,
+   "why": "best score"
+  },
+  "S8_4": {
+   "short": "short08",
+   "kind": "question",
+   "text": "Would you give up a minute to keep one open?",
+   "style": "gentle, a quiet question to one person, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_4_t1.wav",
+     "speech_s": 2.85,
+     "wps_line": 3.51,
+     "f0_median": 127.1,
+     "f0_p90_p10": 1.8,
+     "peak": 0.801,
+     "rate_wps": 4.57,
+     "timbre_dist": 3.53,
+     "spelled": "WOULD YOU GIVE UP A MINUTE TO KEEP ONE OPEN",
+     "flags": [
+      "pitch high 127.1 Hz"
+     ],
+     "style": "gentle, a quiet question to one person, low and even",
+     "rank_z": 3.08,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -10.185,
+     "heard": "Would you give up a minute to keep one open?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.185
+    },
+    {
+     "file": "audio/vo/takes/S8_4_t2.wav",
+     "speech_s": 2.46,
+     "wps_line": 4.07,
+     "f0_median": 106.9,
+     "f0_p90_p10": 1.65,
+     "peak": 0.686,
+     "rate_wps": 4.63,
+     "timbre_dist": 3.3,
+     "spelled": "WOULD YOU GIVE UP A MINUTE TO KEEP ONE OPEN",
+     "flags": [
+      "pitch high 106.9 Hz"
+     ],
+     "style": "gentle, a quiet question to one person, low and even",
+     "rank_z": 4.05,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -5.392,
+     "heard": "Would you give up a minute to keep one open?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.392
+    },
+    {
+     "file": "audio/vo/takes/S8_4_t3.wav",
+     "speech_s": 2.7,
+     "wps_line": 3.7,
+     "f0_median": 105.7,
+     "f0_p90_p10": 1.7,
+     "peak": 0.825,
+     "rate_wps": 4.05,
+     "timbre_dist": 3.69,
+     "spelled": "WOULD YOU GIVE UP A MINUTE TO KEEP ONE OPEN",
+     "flags": [
+      "pitch high 105.7 Hz"
+     ],
+     "style": "gentle, a quiet question to one person, low and even",
+     "rank_z": 4.44,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -3.717,
+     "heard": "Would you give up a minute to keep one open?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.717
+    }
+   ],
+   "pick": 3,
+   "retake": true,
+   "why": "pitch high 105.7 Hz"
+  },
+  "S8_5": {
+   "short": "short08",
+   "kind": "question",
+   "text": "How about another?",
+   "style": "gentle, a quiet question to one person, low and even",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_5_t1.wav",
+     "speech_s": 0.94,
+     "wps_line": 3.19,
+     "f0_median": 115.9,
+     "f0_p90_p10": 1.63,
+     "peak": 0.684,
+     "rate_wps": 3.19,
+     "timbre_dist": 7.35,
+     "spelled": "ALL BOUT ANOTHER",
+     "flags": [
+      "pitch high 115.9 Hz",
+      "timbre 7.35 dB off"
+     ],
+     "style": "gentle, a quiet question to one person, low and even",
+     "rank_z": 2.57,
+     "rank_verdict": "plausible",
+     "rank_like": "a vocal chop (z +3.4)",
+     "pre_score": -10.499,
+     "heard": "How about another?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -10.499
+    },
+    {
+     "file": "audio/vo/takes/S8_5_t2.wav",
+     "speech_s": 0.92,
+     "wps_line": 3.26,
+     "f0_median": 88.4,
+     "f0_p90_p10": 1.02,
+     "peak": 0.83,
+     "rate_wps": 3.26,
+     "timbre_dist": 7.33,
+     "spelled": "HOW ABOUT ANOTHER",
+     "flags": [
+      "timbre 7.33 dB off"
+     ],
+     "style": "gentle, a quiet question to one person, low and even",
+     "rank_z": 2.38,
+     "rank_verdict": "weak",
+     "rank_like": "a vocal chop (z +3.3)",
+     "pre_score": -5.577,
+     "heard": "How about another?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.577
+    },
+    {
+     "file": "audio/vo/takes/S8_5_t3.wav",
+     "speech_s": 1.01,
+     "wps_line": 2.97,
+     "f0_median": 89.9,
+     "f0_p90_p10": 1.54,
+     "peak": 0.763,
+     "rate_wps": 2.97,
+     "timbre_dist": 7.43,
+     "spelled": "HOW ABOUT ANOTHER",
+     "flags": [
+      "timbre 7.43 dB off"
+     ],
+     "style": "gentle, a quiet question to one person, low and even",
+     "rank_z": 1.91,
+     "rank_verdict": "no match",
+     "rank_like": "a vocal chop (z +3.8)",
+     "pre_score": -5.411,
+     "heard": "How about another?",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.411
+    }
+   ],
+   "pick": 3,
+   "retake": true,
+   "why": "timbre 7.43 dB off"
+  },
+  "S8_6": {
+   "short": "short08",
+   "kind": "explain",
+   "text": "In their two thousand four study, Keeping Doors Open, Jiwoong Shin and Dan Ariely gave players a hundred clicks.",
+   "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_6_t1.wav",
+     "speech_s": 6.47,
+     "wps_line": 2.94,
+     "f0_median": 100.3,
+     "f0_p90_p10": 1.78,
+     "peak": 0.856,
+     "rate_wps": 3.11,
+     "timbre_dist": 1.99,
+     "spelled": "IN THEIR TWO THOUSAND FOUR STUDY KEEPING DOORS OPEN GI WONG SHIN AND DAN ARIELLI GAVE PLAYERS A HUNDRED CLICKS",
+     "names": {
+      "Jiwoong": "dʒ iː w ɑː ŋ ʃ",
+      "Shin": "ʃ ɪ n æ n",
+      "Ariely": "ɑːɹ ɹ i ɛ l i ɡ"
+     },
+     "phones": "ɪ n ð ɛɹ t uː θ aʊ z ə n d f oːɹ s t ʌ d i k iː p ɪ ŋ d oʊ z oʊ p ə n dʒ iː w ɑː ŋ ʃ ɪ n æ n d d æ n ɑːɹ ɹ i ɛ l i ɡ eɪ v p l eɪ ɚ z ɐ h ʌ n d ɹ ə d k l ɪ k s",
+     "flags": [
+      "Jiwoong heard as /dʒ iː w ɑː ŋ ʃ/",
+      "Ariely heard as /ɑːɹ ɹ i ɛ l i ɡ/"
+     ],
+     "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee",
+     "rank_z": 4.16,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -3.275,
+     "heard": "In their 2004 study, Keeping Doors Open, Jiwon Shin and Dan Ariely gave players 100 clicks.",
+     "word_errors": 1,
+     "ops": [
+      "jiwoong->jiwon"
+     ],
+     "pick_score": -13.275
+    },
+    {
+     "file": "audio/vo/takes/S8_6_t2.wav",
+     "speech_s": 6.95,
+     "wps_line": 2.73,
+     "f0_median": 105.1,
+     "f0_p90_p10": 1.58,
+     "peak": 0.842,
+     "rate_wps": 2.84,
+     "timbre_dist": 2.61,
+     "spelled": "IN THEIR TWO THOUSAND FOR STUDY KEEPING DOORS OPEN GWOUM SCHIN AND DAN ARIELLI GAVE PLAYERS A HUNDRED CLICKS",
+     "names": {
+      "Jiwoong": "dʒ iː w uː ŋ ʃ",
+      "Shin": "ʃ ɪ n æ",
+      "Ariely": "ɛ ɹ i ɛ l i"
+     },
+     "phones": "ɪ n ð ɛɹ t uː θ aʊ z ə n d f oːɹ s t ʌ d i k iː p ɪ ŋ d oʊ z oʊ p ə n dʒ iː w uː ŋ ʃ ɪ n æ n d d æ n ɛ ɹ i ɛ l i ɡ eɪ v p l eɪ ɚ z ɐ h ʌ n d ɹ ᵻ d k l ɪ k s",
+     "flags": [
+      "pitch high 105.1 Hz",
+      "Ariely heard as /ɛ ɹ i ɛ l i/"
+     ],
+     "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee",
+     "rank_z": 4.88,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -3.202,
+     "heard": "In their 2004 study, Keeping Doors Open, Ji-Wung Shin and Dan Ariely gave players 100 clicks.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.202
+    },
+    {
+     "file": "audio/vo/takes/S8_6_t3.wav",
+     "speech_s": 7.17,
+     "wps_line": 2.65,
+     "f0_median": 99.2,
+     "f0_p90_p10": 1.76,
+     "peak": 0.82,
+     "rate_wps": 2.84,
+     "timbre_dist": 2.23,
+     "spelled": "IN THEIR TWO THOUSAND FOR STUDY KEEPING DOORS OPEN G WONG SHIN AND DAND ARIELLI GAVE PLAYERS A HUNDRED CLICKS",
+     "names": {
+      "Jiwoong": "dʒ iː w ʌ ŋ ʃ",
+      "Shin": "ʃ ɪ n æ n",
+      "Ariely": "ɑːɹ ɹ i æ l i"
+     },
+     "phones": "ɪ n ð ɛ t uː θ aʊ z ə n d f oːɹ s t ʌ d i k iː p ɪ ŋ d oʊ z oʊ p ə n dʒ iː w ʌ ŋ ʃ ɪ n æ n d d æ n d ɑːɹ ɹ i æ l i ɡ eɪ v p l eɪ ɚ z ɐ h ʌ n d ɹ ə d k l ɪ k s",
+     "flags": [
+      "Jiwoong heard as /dʒ iː w ʌ ŋ ʃ/",
+      "Ariely heard as /ɑːɹ ɹ i æ l i/"
+     ],
+     "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee",
+     "rank_z": 4.77,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -2.841,
+     "heard": "In their 2004 study, Keeping Doors Open, Ji Wong Shin and Dan Ariely gave players 100 clicks.",
+     "word_errors": 1,
+     "ops": [
+      "jiwoong->jiwong"
+     ],
+     "pick_score": -12.841
+    },
+    {
+     "file": "audio/vo/takes/S8_6_t4.wav",
+     "speech_s": 7.27,
+     "wps_line": 2.61,
+     "f0_median": 105.7,
+     "f0_p90_p10": 1.48,
+     "peak": 0.824,
+     "rate_wps": 2.9,
+     "timbre_dist": 2.29,
+     "spelled": "IN THEIR TWO THOUSAND FOUR STUDY KEEPING DOORS OPEN G WOON SHIN AND DAN AERIELLI GAVE PLAYERS A HUNDRED CLICKS",
+     "names": {
+      "Jiwoong": "dʒ iː w uː ŋ ʃ",
+      "Shin": "ʃ ɪ n æ",
+      "Ariely": "ɛ ɹ i ɛ l i"
+     },
+     "phones": "ɪ n ð ɛɹ t uː θ aʊ z ə n d f oːɹ s t ʌ d i k iː p ɪ ŋ d oʊ z oʊ p ə n dʒ iː w uː ŋ ʃ ɪ n æ n d d æ n ɛ ɹ i ɛ l i ɡ eɪ v p l eɪ ɚ z ɐ h ʌ n d ɹ ᵻ d k l ɪ k s",
+     "flags": [
+      "pitch high 105.7 Hz",
+      "Ariely heard as /ɛ ɹ i ɛ l i/"
+     ],
+     "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee; Jiwoong is JEE-woong, with the oo of soon; Ariely is three syllables, AIR-ee-lee, beginning like the word air",
+     "rank_z": 4.75,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.8)",
+     "pre_score": -3.166,
+     "heard": "In their 2004 study, Keeping Doors Open, Ji-Wung Shin and Dan Ariely gave players 100 clicks.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.166
+    },
+    {
+     "file": "audio/vo/takes/S8_6_t5.wav",
+     "speech_s": 6.83,
+     "wps_line": 2.78,
+     "f0_median": 91.5,
+     "f0_p90_p10": 1.39,
+     "peak": 0.896,
+     "rate_wps": 2.9,
+     "timbre_dist": 2.35,
+     "spelled": "IN THEIR TWO MOUSANFOUR STUDY KEEPING DOORS OPEN GI WONG SCHIN AND DAN ARIELLI GAVE PLAYERS A HUNDRED CLICKS",
+     "names": {
+      "Jiwoong": "dʒ iː w ɔ ŋ ʃ",
+      "Shin": "ʃ ɪ n æ n",
+      "Ariely": "ɛ ɹ i ɛ l i"
+     },
+     "phones": "ɪ n ð ɛ t uː ð aʊ z ə n d f oːɹ s t ʌ d i k iː p ɪ ŋ d oʊ z oʊ p ə n dʒ iː w ɔ ŋ ʃ ɪ n æ n d d æ n ɛ ɹ i ɛ l i ɡ eɪ v p l eɪ ɚ z ɐ h ʌ n d ɹ ə d k l ɪ k s",
+     "flags": [
+      "year 'two thousand four' not heard as written",
+      "Jiwoong heard as /dʒ iː w ɔ ŋ ʃ/",
+      "Ariely heard as /ɛ ɹ i ɛ l i/"
+     ],
+     "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee; Jiwoong is JEE-woong, with the oo of soon; Ariely is three syllables, AIR-ee-lee, beginning like the word air",
+     "rank_z": 4.68,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -5.827,
+     "heard": "In their 2004 study, Keeping Doors Open, Ji Wong Shin and Dan Ariely gave players 100 clicks.",
+     "word_errors": 1,
+     "ops": [
+      "jiwoong->jiwong"
+     ],
+     "pick_score": -15.827
+    },
+    {
+     "file": "audio/vo/takes/S8_6_t6.wav",
+     "speech_s": 6.92,
+     "wps_line": 2.75,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.58,
+     "peak": 0.819,
+     "rate_wps": 3.07,
+     "timbre_dist": 1.92,
+     "spelled": "IN THEIR TWO THOUSAND FOUR STUDY KEEPING DOORS OPEN G WUM SCHIN AND DAN ERIELLI GAVE PLAYERS A HUNDRED CLICKS",
+     "names": {
+      "Jiwoong": "dʒ iː w uː m ʃ",
+      "Shin": "ʃ ɪ n æ n",
+      "Ariely": "n ɛ ɹ i ɛ l i"
+     },
+     "phones": "ɪ n ð ɛɹ t uː θ aʊ z ə n d f oːɹ s t ʌ d i k iː p ɪ ŋ d oːɹ z oʊ p ə n dʒ iː w uː m ʃ ɪ n æ n d d æ n ɛ ɹ i ɛ l i ɡ eɪ v p l eɪ ɚ z ɐ h ʌ n d ɹ ə d k l ɪ k s",
+     "flags": [
+      "Ariely heard as /n ɛ ɹ i ɛ l i/"
+     ],
+     "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee; Jiwoong is JEE-woong, with the oo of soon; Ariely is three syllables, AIR-ee-lee, beginning like the word air",
+     "rank_z": 5.2,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.1)",
+     "pre_score": 1.076,
+     "heard": "In their 2004 study, Keeping Doors Open, Ji-Wung Shin and Dan Ariely gave players 100 clicks.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.076
+    }
+   ],
+   "pick": 6,
+   "retake": true,
+   "why": "the scored pick, kept with its flag: no take of six says Ariely as AIR-ee-lee. t4-t6 (the retakes) begin it AIR, t1-t3 AR, and all six put an /ɛ/ before the /l/ (AIR-ee-EL-ee; wav2vec2: ARIELLI). t6 says JEE-woong (Whisper: Ji-Wung; the nasal reads /m/ before Shin, wav2vec2 'G WUM'), Shin and 'two thousand four', at 94.2 Hz and 3.07 w/s. t4 is the alternate: the same name reads with a clean /uː ŋ/, at 105.7 Hz"
+  },
+  "S8_7": {
+   "short": "short08",
+   "kind": "explain",
+   "text": "Three rooms. Clicks inside could earn money. Each switch cost a click.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_7_t1.wav",
+     "speech_s": 5.16,
+     "wps_line": 2.33,
+     "f0_median": 100.3,
+     "f0_p90_p10": 1.6,
+     "peak": 0.848,
+     "rate_wps": 3.04,
+     "timbre_dist": 2.5,
+     "spelled": "THREE ROOMS CLICKS INSIDE COULD EARN MONEY EACH SWITCH CAST A CLICK",
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 2.34,
+     "rank_verdict": "weak",
+     "rank_like": "a voice-over narration (z +3.2)",
+     "pre_score": 0.79
+    },
+    {
+     "file": "audio/vo/takes/S8_7_t2.wav",
+     "speech_s": 5.0,
+     "wps_line": 2.4,
+     "f0_median": 86.8,
+     "f0_p90_p10": 1.85,
+     "peak": 0.86,
+     "rate_wps": 2.99,
+     "timbre_dist": 3.21,
+     "spelled": "THREE ROOMS CLICKS INSIDE COULD EARN MONEY EACH SWITCH COST A CLICK",
+     "flags": [],
+     "style": "clear, matter-of-fact",
+     "rank_z": 5.6,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.6)",
+     "pre_score": 3.655,
+     "heard": "Three rooms. Clicks inside could earn money. Each switch cost a click.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 3.655
+    },
+    {
+     "file": "audio/vo/takes/S8_7_t3.wav",
+     "speech_s": 4.98,
+     "wps_line": 2.41,
+     "f0_median": 99.7,
+     "f0_p90_p10": 1.64,
+     "peak": 0.845,
+     "rate_wps": 3.3,
+     "timbre_dist": 2.56,
+     "spelled": "THREE ROOMS CLICKS INSIDE COULD EARN MONEY EACH SWITCH COST A CLICK",
+     "flags": [
+      "pace fast 3.3 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.04,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +5.5)",
+     "pre_score": -1.036
+    }
+   ],
+   "pick": 2,
+   "retake": false,
+   "why": "best score"
+  },
+  "S8_8": {
+   "short": "short08",
+   "kind": "explain",
+   "text": "With fixed doors, players averaged just over seven switches. With shrinking doors? Nearly seventeen.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_8_t1.wav",
+     "speech_s": 6.66,
+     "wps_line": 2.1,
+     "f0_median": 96.4,
+     "f0_p90_p10": 1.29,
+     "peak": 0.913,
+     "rate_wps": 2.39,
+     "timbre_dist": 2.8,
+     "spelled": "WITH FIXD DOORS PLAYERS AVERAGE JUST OVER SEVEN SWITCHES WITH SHRINKING DOORS NEARLY SEVENTEEN",
+     "flags": [
+      "pace slow 2.39 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": -1.254,
+     "heard": "With fixed doors, players averaged just over 7 switches. With shrinking doors, nearly 17.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.254
+    },
+    {
+     "file": "audio/vo/takes/S8_8_t2.wav",
+     "speech_s": 6.72,
+     "wps_line": 2.08,
+     "f0_median": 119.3,
+     "f0_p90_p10": 2.28,
+     "peak": 0.84,
+     "rate_wps": 2.35,
+     "timbre_dist": 2.56,
+     "spelled": "WITH FIXED DOORS PLAYERS AVERAGED JUST OVER SEVEN SWITCHES WITH SHRINKING DOORS NEARLY SEVENTEEN",
+     "flags": [
+      "pitch high 119.3 Hz",
+      "pace slow 2.35 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.09,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.0)",
+     "pre_score": -7.645,
+     "heard": "With fixed doors, players averaged just over seven switches. With shrinking doors, nearly 17.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -7.645
+    },
+    {
+     "file": "audio/vo/takes/S8_8_t3.wav",
+     "speech_s": 6.66,
+     "wps_line": 2.1,
+     "f0_median": 96.4,
+     "f0_p90_p10": 2.06,
+     "peak": 0.837,
+     "rate_wps": 2.35,
+     "timbre_dist": 2.42,
+     "spelled": "WITH FIXED DOORS PLAYERS AVERAGED JUST OVER SEVEN SWITCHES WITH SHRINKING DOORS NEARLY SEVENTEEN",
+     "flags": [
+      "pace slow 2.35 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 4.62,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.3)",
+     "pre_score": -0.954,
+     "heard": "With fixed doors, players averaged just over seven switches. With shrinking doors, nearly 17.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -0.954
+    }
+   ],
+   "pick": 3,
+   "retake": true,
+   "why": "pace slow 2.35 w/s"
+  },
+  "S8_9": {
+   "short": "short08",
+   "kind": "explain",
+   "text": "And every room offered the same average payout.",
+   "style": "clear, matter-of-fact",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_9_t1.wav",
+     "speech_s": 2.65,
+     "wps_line": 3.02,
+     "f0_median": 120.3,
+     "f0_p90_p10": 1.47,
+     "peak": 0.81,
+     "rate_wps": 3.02,
+     "timbre_dist": 3.29,
+     "spelled": "AND EVERY ROOM OFFERED THE SAME AVERAGE PAY OUT",
+     "flags": [
+      "pitch high 120.3 Hz"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 2.63,
+     "rank_verdict": "plausible",
+     "rank_like": "funk music (z +2.8)",
+     "pre_score": -5.4,
+     "heard": "and every room offered the same average payout.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -5.4
+    },
+    {
+     "file": "audio/vo/takes/S8_9_t2.wav",
+     "speech_s": 2.97,
+     "wps_line": 2.69,
+     "f0_median": 94.2,
+     "f0_p90_p10": 1.62,
+     "peak": 0.818,
+     "rate_wps": 2.69,
+     "timbre_dist": 3.2,
+     "spelled": "AND EVERY ROOM OFFERED THE SAME AVERAGE PAL",
+     "flags": [
+      "pace slow 2.69 w/s"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 1.78,
+     "rank_verdict": "no match",
+     "rank_like": "digging in soil (z +2.9)",
+     "pre_score": -3.464,
+     "heard": "and every room offered the same average payout.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.464
+    },
+    {
+     "file": "audio/vo/takes/S8_9_t3.wav",
+     "speech_s": 2.8,
+     "wps_line": 2.86,
+     "f0_median": 110.7,
+     "f0_p90_p10": 1.42,
+     "peak": 0.829,
+     "rate_wps": 3.08,
+     "timbre_dist": 3.16,
+     "spelled": "AND EVERY ROOM OFFERED THE SAME AVERAGE PAY OUT",
+     "flags": [
+      "pitch high 110.7 Hz"
+     ],
+     "style": "clear, matter-of-fact",
+     "rank_z": 3.07,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.2)",
+     "pre_score": -3.191,
+     "heard": "and every room offered the same average payout.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -3.191
+    },
+    {
+     "file": "audio/vo/takes/S8_9_t4.wav",
+     "speech_s": 2.71,
+     "wps_line": 2.95,
+     "f0_median": 97.8,
+     "f0_p90_p10": 1.39,
+     "peak": 0.875,
+     "rate_wps": 2.95,
+     "timbre_dist": 2.72,
+     "spelled": "AND EVERY ROOM OFFERED THE SAME AVERAGE PAY OUT",
+     "flags": [],
+     "style": "clear, matter-of-fact, low and even",
+     "rank_z": 3.24,
+     "rank_verdict": "strong",
+     "rank_like": "funk music (z +3.2)",
+     "pre_score": 1.66,
+     "heard": "and every room offered the same average payout.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.66
+    },
+    {
+     "file": "audio/vo/takes/S8_9_t5.wav",
+     "speech_s": 3.17,
+     "wps_line": 2.52,
+     "f0_median": 91.7,
+     "f0_p90_p10": 1.5,
+     "peak": 0.824,
+     "rate_wps": 2.52,
+     "timbre_dist": 2.25,
+     "spelled": "AND EVERY ROOM OFFERED THE SAME AVERAGE PAY OUT",
+     "flags": [
+      "pace slow 2.52 w/s"
+     ],
+     "style": "clear, matter-of-fact, low and even",
+     "rank_z": 3.92,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.4)",
+     "pre_score": -1.289
+    },
+    {
+     "file": "audio/vo/takes/S8_9_t6.wav",
+     "speech_s": 2.95,
+     "wps_line": 2.71,
+     "f0_median": 93.1,
+     "f0_p90_p10": 1.25,
+     "peak": 0.82,
+     "rate_wps": 2.71,
+     "timbre_dist": 2.57,
+     "spelled": "AND EVERY ROOM OFFERED THE SAME AVERAGE PAA",
+     "flags": [
+      "pace slow 2.71 w/s"
+     ],
+     "style": "clear, matter-of-fact, low and even",
+     "rank_z": 3.71,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +3.7)",
+     "pre_score": -1.223
+    }
+   ],
+   "pick": 4,
+   "retake": false,
+   "why": "best score"
+  },
+  "S8_10": {
+   "short": "short08",
+   "kind": "closer",
+   "text": "She did it. Every door's open.",
+   "style": "warm, quiet pride, plain",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_10_t1.wav",
+     "speech_s": 2.75,
+     "wps_line": 2.18,
+     "f0_median": 105.7,
+     "f0_p90_p10": 1.39,
+     "peak": 0.835,
+     "rate_wps": 3.9,
+     "timbre_dist": 2.43,
+     "spelled": "SHE DID IT EVERY DOOR IS OPEN",
+     "flags": [
+      "pitch high 105.7 Hz"
+     ],
+     "style": "warm, quiet pride, plain",
+     "rank_z": 3.35,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.7)",
+     "pre_score": -3.853,
+     "heard": "She did it. Every door is open.",
+     "word_errors": 2,
+     "ops": [
+      "+door",
+      "door's->is"
+     ],
+     "pick_score": -23.853
+    },
+    {
+     "file": "audio/vo/takes/S8_10_t2.wav",
+     "speech_s": 3.21,
+     "wps_line": 1.87,
+     "f0_median": 93.3,
+     "f0_p90_p10": 1.42,
+     "peak": 0.73,
+     "rate_wps": 2.84,
+     "timbre_dist": 4.7,
+     "spelled": "SHE DID IT EVERY DOOR'S OPEN",
+     "flags": [
+      "timbre 4.7 dB off"
+     ],
+     "style": "warm, quiet pride, plain",
+     "rank_z": 4.38,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.9)",
+     "pre_score": -1.159,
+     "heard": "She did it. Every door's open.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": -1.159
+    },
+    {
+     "file": "audio/vo/takes/S8_10_t3.wav",
+     "speech_s": 2.7,
+     "wps_line": 2.22,
+     "f0_median": 125.0,
+     "f0_p90_p10": 1.27,
+     "peak": 0.834,
+     "rate_wps": 3.35,
+     "timbre_dist": 5.03,
+     "spelled": "SHE DID IT EVERY DOOR IS OPEN",
+     "flags": [
+      "pitch high 125.0 Hz",
+      "timbre 5.03 dB off"
+     ],
+     "style": "warm, quiet pride, plain",
+     "rank_z": 3.43,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.6)",
+     "pre_score": -10.553,
+     "heard": "She did it. Every door is open.",
+     "word_errors": 2,
+     "ops": [
+      "+door",
+      "door's->is"
+     ],
+     "pick_score": -30.553
+    }
+   ],
+   "pick": 2,
+   "retake": true,
+   "why": "timbre 4.7 dB off"
+  },
+  "S8_11": {
+   "short": "short08",
+   "kind": "closer",
+   "text": "And she spent her whole hour in the hallway.",
+   "style": "calm, plain, quiet, an ordinary delivery",
+   "takes": [
+    {
+     "file": "audio/vo/takes/S8_11_t1.wav",
+     "speech_s": 2.6,
+     "wps_line": 3.46,
+     "f0_median": 92.0,
+     "f0_p90_p10": 1.13,
+     "peak": 0.847,
+     "rate_wps": 3.46,
+     "timbre_dist": 4.07,
+     "spelled": "AND SHE SPENT HER WHOLE HOUR IN THE HALLWAY",
+     "flags": [],
+     "style": "calm, plain, quiet, an ordinary delivery",
+     "rank_z": 2.72,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +2.9)",
+     "pre_score": -0.895
+    },
+    {
+     "file": "audio/vo/takes/S8_11_t2.wav",
+     "speech_s": 3.03,
+     "wps_line": 2.97,
+     "f0_median": 98.3,
+     "f0_p90_p10": 1.07,
+     "peak": 0.757,
+     "rate_wps": 3.37,
+     "timbre_dist": 2.76,
+     "spelled": "AND SHE SPENT HER WHOLE HOUR IN THE HALLWAY",
+     "flags": [],
+     "style": "calm, plain, quiet, an ordinary delivery",
+     "rank_z": 3.99,
+     "rank_verdict": "strong",
+     "rank_like": "a voice-over narration (z +4.1)",
+     "pre_score": 1.197,
+     "heard": "and she spent her whole hour in the hallway.",
+     "word_errors": 0,
+     "ops": [],
+     "pick_score": 1.197
+    },
+    {
+     "file": "audio/vo/takes/S8_11_t3.wav",
+     "speech_s": 3.02,
+     "wps_line": 2.98,
+     "f0_median": 83.9,
+     "f0_p90_p10": 1.16,
+     "peak": 0.829,
+     "rate_wps": 3.35,
+     "timbre_dist": 3.67,
+     "spelled": "AND SHE SPENT HER WHOLE HOUR IN THE HALLWAY",
+     "flags": [
+      "pitch low 83.9 Hz"
+     ],
+     "style": "calm, plain, quiet, an ordinary delivery",
+     "rank_z": 2.57,
+     "rank_verdict": "plausible",
+     "rank_like": "a voice-over narration (z +3.3)",
+     "pre_score": -4.066
+    }
+   ],
+   "pick": 2,
+   "retake": false,
+   "why": "best score"
   }
  },
  "ep01_ref": {
@@ -5089,5 +7425,36 @@
    -1.35
   ],
   "timbre_dist_p90": 3.23
+ },
+ "retake_round": {
+  "short07": {
+   "lines": [
+    "S7_6",
+    "S7_8",
+    "S7_9",
+    "S7_11"
+   ],
+   "not_retaken": [
+    "S7_1",
+    "S7_7"
+   ],
+   "why": "six lines flagged, four allowed: the misread and the author's names first. S7_8: every take says 'changed the clip' (Whisper and wav2vec2 both). S7_6: every take says Weiskopf with a /w/ (the guide: VICE-kopf). S7_9: t1 and t2 end Kuleshov on /v/ (the guide: SHOFF); t3 ends on /f/ but is breathy (11 of 88 frames voiced) and about 107 Hz (pyin's 201.8 is an octave error). S7_11: no take to keep: t1 is heard as 'She did?', t2 rises 92 -> 117 Hz, t3 is creak (no voicing). Not retaken: S7_1 t1 (word-perfect, 108.2 Hz, the rise of a friend's question at its end, earshot z 3.76) and S7_7 t1 (96.4 Hz, falling; the timbre flag is on a 0.53 s take, where the third-octave spectrum is thin)"
+  },
+  "short08": {
+   "lines": [
+    "S8_6",
+    "S8_3",
+    "S8_2",
+    "S8_9"
+   ],
+   "not_retaken": [
+    "S8_1",
+    "S8_4",
+    "S8_5",
+    "S8_8",
+    "S8_10"
+   ],
+   "why": "nine lines flagged, four allowed: the names, then the lines with no take in Ep01's voice. S8_6: every take says Jiwoong as JEE-wahng/-wung (Whisper: Jiwon, Ji Wong, Ji-Wung) and Ariely with an /ɛ/ before the /l/ (the guide: JEE-woong, AIR-ee-lee). S8_3: t1 and t3 are whispered (no voiced frame), t2 climbs to 170-200 Hz. S8_2: every take lifts each offer towards 200 Hz (t3 sits at 147-204 Hz). S8_9: t1 and t3 read 108-109 Hz; t2 is on pitch but slow (2.69 w/s) and wav2vec2 hears 'payout' swallowed ('PAL'). Not retaken: S8_1 t3 (94.9 Hz with a game's lift on 'hour'; timbre 5.57 dB off), S8_4 t3 (98 Hz with a question's rise, 105.7 Hz by the check's pyin), S8_5 t3 and S8_10 t2 (on pitch; the timbre flag on short takes; S8_10 t2 is the one take that says door's, not door is), S8_8 t3 (word-perfect, 96.4 Hz, but 2.35 w/s: all three takes read 2.35-2.39, so a retake in the same style would not be quicker)"
+  }
  }
 }

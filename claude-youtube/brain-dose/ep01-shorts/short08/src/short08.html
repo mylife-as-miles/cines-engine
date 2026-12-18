@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Short 08: Why You Want to Do Everything but Do Nothing</title>
+<!--
+  Brain Dose Short 08, "Why You Want to Do Everything but Do Nothing" (The Hallway; 9:16). Owner: the Short 08 director.
+  Contract: canvas #c 1080x1920; window.draw('short08', t), t = seconds on the Short's clock (0 = first frame = 0.000 s of
+  short08 vo.wav); window.CUES (design/cues.json); window.READY; window.BOARD (the key drawings). 24 fps, drawings on 2s
+  (floor(t*12)), 1s only inside the declared windows. Deterministic: no Math.random, no clock.
+  Timing: every beat hangs on a word of the page's line ids (S8_1 .. S8_11, one per paragraph of the locked narration)
+  through S08.W; src/s08_timing.js is the word table (tools/retime.js aligns Sound's words.json to the script). Nothing
+  narrated is hard-coded in seconds.
+  Kits (read-only): POPW / POPP / BDR / kit/shorts_people.js, and Short 08's own: kit/world.js (POPW.short08: the hall,
+  the three doors and their rooms, the carpet and its worn path, the clock, the study screen's flat doors, cursor, coins)
+  and kit/people.js (POPP.short08: the player and her poses). The page stages: sets, marks, cameras, acting, timing, type.
+  The rules from the script (p. 4): all three thresholds stay in view in the hall, so each choice is seen to cost time;
+  the click counter only during the experiment (the study used clicks; the one-minute fee is the story's); the clock
+  again for the final pullback, and the final second is the clock's.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="../../kit/shorts_people.js"></script>
+<script src="../kit/people.js"></script>
+<script src="../kit/world.js"></script>
+<script src="s08_timing.js"></script>
+<script src="s08_common.js"></script>
+<script>
+'use strict';
+const { q12, c12, clamp, lerp, smooth, easeOut, easeIn, D12, W, fl12, fl24 } = S08;
+POPW.setPalette('editorial');
+const K = POPW.short08, P8 = POPP.short08, C = K.C, LW = 2.75, TAU = Math.PI * 2;
+
+// ===================================================================================== the timeline (every beat on a word)
+const Wd = (l, w, n) => W(l, w, n).t0, We = (l, w, n) => W(l, w, n).t1;
+const T = {};
+function buildT() {
+  // ---- OPEN: frame 0 is mid-skid; she stops on drawing 4; PICK ONE; the three latches; the clock reads 7:00
+  T.stop = 4 / 12; T.settle = 5 / 12; T.look = 6 / 12;
+  T.pick = 5 / 12;                                                       // PICK ONE pops as she stops
+  T.latch = [8 / 12, 11 / 12, 14 / 12];                                  // the three handles turn: L, M, R
+  // ---- OFFERS: each window lights on its word; she reaches for the desk door; "Quick" pinches the other two
+  T.novel = q12(Wd('S8_2', 'novel'));
+  T.piano = q12(Wd('S8_2', 'piano'));
+  T.bread = q12(Wd('S8_2', 'bread'));
+  T.reach = q12(Math.max(T.bread + 4 / 12, We('S8_2', 'bread') - .05));
+  T.pickOut = T.reach;
+  T.quick = q12(Math.max(T.reach + 2 / 12, Wd('S8_3', 'Quick')));       // the creak: the frames pinch in (on the word)
+  T.glance = T.quick + 2 / 12;                                           // she whips round to them
+  T.wait1 = q12(T.glance + 1.2);                                         // torn: back to the desk door ...
+  T.wait2 = q12(Math.max(T.wait1 + 8 / 12, Wd('S8_4', 'Would')));        // ... and the shrinking two, on "Would"
+  // ---- KEEP: a minute a tap; the pairs speed up into the cut
+  T.tap1 = q12(Wd('S8_4', 'minute'));                                    // the piano door springs back: 7:01
+  T.go1 = T.tap1 - 2 / 12;                                               // she leaves the desk door
+  T.look2 = q12(Math.max(T.tap1 + 8 / 12, We('S8_4', 'open') - .2));     // a look at the shrinking two
+  T.look3 = T.look2 + 8 / 12;
+  T.tap2 = q12(Wd('S8_5', 'another'));                                   // the bread door: 7:02; now the piano door shrinks
+  T.go2 = T.tap2 - 4 / 12;
+  T.study = q12(Wd('S8_6', 'In') - .05);                                 // the hall becomes the study screen
+  T.fast = [];
+  { let t = T.tap2; for (const g of [5, 4, 3, 3, 3, 3]) { t += g / 12; if (t > T.study - 1.5 / 12 + 1e-6) break; T.fast.push(t); } }
+  // ---- STUDY: the scan wipe (a mouse click replaces the latch); flat doors and symbols; the clock becomes 100 CLICKS
+  T.sym = [q12(Wd('S8_6', 'Keeping')), q12(Wd('S8_6', 'Doors')), q12(Wd('S8_6', 'Open'))];
+  T.src = q12(Wd('S8_6', 'study'));                                     // the source card, on "study"
+  T.names = q12(Wd('S8_6', 'Jiwoong'));                                 // it pulses on the names
+  T.flip = q12(Wd('S8_6', 'hundred') - 2 / 12);                          // the clock flips over ...
+  T.counter = T.flip + 2 / 12;                                           // ... into 100 CLICKS, on "hundred"
+  T.room = q12(Wd('S8_7', 'rooms'));                                     // open a room: 99
+  T.earn = q12(Wd('S8_7', 'earn'));                                      // a click inside pays: 98, coins
+  T.switch = q12(Wd('S8_7', 'switch'));                                  // a switch: 97, the pile stays put
+  // ---- CHART: AVERAGE ROOM SWITCHES; Fixed doors 7.47; an empty row held; Shrinking doors 16.70
+  T.chart = q12(Wd('S8_8', 'With') - .1);
+  T.head = T.chart + 2 / 12;
+  T.fixed = q12(Math.max(T.head + 2 / 12, Wd('S8_8', 'fixed')));
+  T.bar1 = q12(Math.max(T.fixed + 2 / 12, Wd('S8_8', 'averaged')));
+  T.v1 = q12(Math.max(T.bar1 + 6 / 12, Wd('S8_8', 'seven')));
+  T.empty = q12(Wd('S8_8', 'shrinking'));                                // the empty row: a beat
+  T.row2 = q12(Wd('S8_8', 'Nearly'));
+  T.v2 = q12(Math.max(T.row2 + 4 / 12, Wd('S8_8', 'seventeen')));      // 16.70 lands on "seventeen" (the bar fills in 4)
+  // ---- PAYOUT: AVERAGE PER CLICK, 3¢ on each room
+  T.pay = q12(Wd('S8_9', 'And'));                                        // 16.70 holds to "And"
+  T.cents = [q12(Wd('S8_9', 'every')), q12(Wd('S8_9', 'room')), q12(Wd('S8_9', 'offered'))];
+  T.same = q12(Wd('S8_9', 'same'));
+  // ---- HALL 2: the click becomes the eight o'clock chime; every door open; the pullback; the clock's last second
+  T.hall2 = q12(Wd('S8_10', 'She') - .05);
+  T.click = T.hall2 - 2 / 12;                                            // the last click (it becomes the chime)
+  T.every = q12(Wd('S8_10', 'Every'));
+  T.proud = q12(Wd('S8_10', 'open'));
+  T.end = c12(We('S8_11', 'hallway') + 2.0);
+  T.pull = q12(Math.min(Wd('S8_11', 'And') - .45, We('S8_10', 'open') + .1));   // the pullback starts before "And"
+  T.pullEnd = q12(T.end - 1.0);                                          // the final second belongs to the clock
+  T.frames = Math.round(T.end * 24);
+}
+buildT();
+
+const SHOTS = [
+  { id: 'HALL', t0: 0, what: 'cold open, in motion: she skids to a stop before three doors; the three handles turn; the hall clock 7:00; PICK ONE above her. The offers light in the windows; she reaches for the desk door; the other two pinch in; she taps to keep them, a minute a tap, faster and faster' },
+  { id: 'STUDY', t0: T.study, what: 'the hall becomes the study screen (a scan wipe): flat doors with symbols, the clock becomes 100 CLICKS, Shin & Ariely (2004) top left; open a room (99), a paying click (98, coins), a switch (97, the pile stays)' },
+  { id: 'CHART', t0: T.chart, what: 'AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held; Shrinking doors 16.70' },
+  { id: 'PAYOUT', t0: T.pay, what: 'AVERAGE PER CLICK: all three rooms open, 3¢ on each' },
+  { id: 'HALL2', t0: T.hall2, what: 'the click becomes the eight o\'clock chime: 8:00, every door open, she stands proud; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock\'s' },
+];
+const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
+
+// ===================================================================================== helpers
+const dr = (t, c) => D12(t) - D12(c);
+const prog = (t, c, n) => { const k = dr(t, c); if (k < 0) return 0; if (k >= n) return 1; return (k + 1) / (n + 1); };
+const on = (t, c) => t >= c - 1e-6;
+const field = (g, col) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, 1080, 1920); g.restore(); };
+function font(g, px, weight, track) { g.font = `${weight || 900} ${px}px Lato`; if ('letterSpacing' in g) g.letterSpacing = ((track || 0) * px) + 'px'; }
+function labelBox(g, lines, cx, y, size, o) {
+  o = o || {}; g.save(); font(g, size, 900, .05);
+  { const w0 = Math.max(...lines.map(s => g.measureText(s).width)) + size * 1.1, mw = o.maxW || 880; if (w0 > mw) { size = Math.floor(size * mw / w0); font(g, size, 900, .05); } }
+  const ws = lines.map(s => g.measureText(s).width), w = Math.max(...ws) + size * 1.1, lh = size * 1.12, h = lines.length * lh + size * .55;
+  cx = clamp(cx, 60 + w / 2, 950 - w / 2);
+  const sc = o.pop || 1; g.translate(cx, y + h / 2); g.scale(sc, sc); g.translate(-cx, -(y + h / 2));
+  g.fillStyle = o.fill || C.cream; g.fillRect(cx - w / 2, y, w, h);
+  g.strokeStyle = C.ink; g.lineWidth = 2.75; g.strokeRect(cx - w / 2, y, w, h);
+  g.fillStyle = C.ochre; g.fillRect(cx - w / 2 + 16, y + h - 10, w - 32, 5);
+  g.fillStyle = o.ink || C.forest; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  lines.forEach((s, i) => g.fillText(s, cx + size * .025, y + size * .28 + lh * (i + .78)));
+  if ('letterSpacing' in g) g.letterSpacing = '0px'; g.restore();
+  return { x: cx - w / 2, y, w, h };
+}
+const popK = (t, c) => dr(t, c) === 0 ? 1.12 : 1;
+const blinkAt = (t, cues) => { for (const c of cues) if (dr(t, c) === 0) return 1; return 0; };
+
+// ===================================================================================== the doors: shrink and spring
+// A door shrinks while she is away from it (after "Quick"): it pinches in over 2 drawings, then loses SHRINK a second
+// (on 2s), never below SMIN. A tap springs it back: on 1s, 1.12, .94, 1.04, 1 (a 4-frame window). ATTEND lists, per
+// door, when she has it (it holds at full size): [from, to].
+const SHRINK = .09, SMIN = .34, SPRING = [1.12, .94, 1.04, 1];
+let ATTEND = [], TAPS = [];
+function buildDoors() {
+  // her taps: {t (the finger on the handle), door, x (her mark), facing}; the door springs and the clock ticks 1 drawing on
+  TAPS = [{ t: T.tap1, door: 1, x: 461, facing: 1 }, { t: T.tap2, door: 2, x: 639, facing: 1 }];
+  const seq = [[1, 461, 1], [0, 360, -1], [1, 461, 1], [2, 639, 1], [1, 461, 1], [0, 360, -1]];
+  T.fast.forEach((t, i) => TAPS.push({ t, door: seq[i][0], x: seq[i][1], facing: seq[i][2] }));
+  ATTEND = [[[-99, T.go1]], [[-99, T.quick]], [[-99, T.quick]]];
+  TAPS.forEach((p, i) => {
+    const next = TAPS[i + 1];
+    // she has the door from the spring until she runs for the next one (the spring always plays out: 2 drawings)
+    const leave = i === 0 ? T.go2 : next ? p.t + 2 / 12 : T.study;
+    ATTEND[p.door].push([p.t + 1 / 12, Math.max(p.t + 3 / 12, leave)]);
+  });
+}
+buildDoors();
+function doorS(i, t) {
+  const tq = fl12(t), iv = ATTEND[i];
+  let last = -99;
+  for (const [a, b] of iv) {
+    if (t >= a - 1e-6 && t < b - 1e-6) {
+      const f = Math.floor((t - a) * 24 + 1e-6);
+      return a > 0 && f < SPRING.length ? SPRING[f] : 1;
+    }
+    if (b <= t + 1e-6) last = Math.max(last, b);
+  }
+  if (last < -50) return 1;
+  const u = tq - fl12(last), k = Math.round(u * 12);
+  const pinch = k <= 0 ? .07 : .12;
+  return Math.max(SMIN, 1 - pinch - SHRINK * Math.max(0, u));
+}
+const minutesAt = t => TAPS.filter(p => t >= p.t + 1 / 12 - 1e-6).length;
+
+// ===================================================================================== her performance
+// holds on the 2s grid: {t, x, facing, pose, drawing, aim: door index | null}; each holds until the next one
+const HER_Z = 100, HER_Y = K.floorPt(400, HER_Z)[1], HS = .83;
+let HER = [];
+function buildHer() {
+  HER = [];
+  const put = (t, o) => HER.push(Object.assign({ t: q12(t) }, o));
+  // the slide, decelerating to her mark (400), the stop, back on her heels, settled and looking up
+  [[150, 0], [236, 1], [304, 0], [354, 1], [404, 2], [402, 3], [400, 4]].forEach(([x, d], i) => put(i / 12, { x, facing: 1, pose: 's08_skid', drawing: d }));
+  put(T.latch[0] + 1 / 12, { x: 400, facing: -1, pose: 's08_stand', drawing: 0 });  // the latches: she looks left ...
+  put(T.latch[2] + 1 / 12, { x: 400, facing: 1, pose: 's08_stand', drawing: 0 });   // ... and right
+  put(T.latch[2] + 1.0, { x: 400, facing: 1, pose: 's08_stand', drawing: 1 });      // a breath under PICK ONE
+  put(T.novel + 1 / 12, { x: 400, facing: -1, pose: 's08_stand', drawing: 0 });     // the desk
+  put(T.piano + 1 / 12, { x: 400, facing: 1, pose: 's08_stand', drawing: 0 });      // the piano
+  put(T.bread + 1 / 12, { x: 404, facing: 1, pose: 's08_stand', drawing: 1 });      // the bread
+  put(T.reach, { x: 420, facing: -1, pose: 's08_reach', drawing: 0, aim: 0 });       // she reaches for the desk door
+  put(T.reach + 2 / 12, { x: 436, facing: -1, pose: 's08_reach', drawing: 1, aim: 0 });
+  put(T.reach + 4 / 12, { x: 436, facing: -1, pose: 's08_reach', drawing: 2, aim: 0 });
+  put(T.glance, { x: 400, facing: 1, pose: 's08_stand', drawing: 2 });              // "Quick": she whips round
+  if (T.wait1 < T.go1 - 6 / 12) put(T.wait1, { x: 404, facing: -1, pose: 's08_stand', drawing: 1 });   // back to her desk door ...
+  if (T.wait2 < T.go1 - 4 / 12) put(T.wait2, { x: 400, facing: 1, pose: 's08_stand', drawing: 2 });    // ... and the two again
+  // the taps: arrive (tap 0), TAP (1), off it (2); the runs between them on the dash cycle
+  let x = 400, f = 1;
+  TAPS.forEach((p, i) => {
+    const arrive = p.t - 1 / 12, runFrom = i === 0 ? p.t - 3 / 12 : i === 1 ? T.go2 : TAPS[i - 1].t + 2 / 12;
+    const dist = p.x - x;
+    if (Math.abs(dist) > 40 && arrive - runFrom >= 1 / 12) {
+      const n = Math.round((arrive - runFrom) * 12);
+      for (let k = 0; k < n; k++) put(runFrom + k / 12, { x: Math.round(x + dist * (k + 1) / (n + 1)), facing: Math.sign(dist), pose: 's08_dash', drawing: (k * 2 + 1) % 8, run: 1 });
+    }
+    put(arrive, { x: p.x - p.facing * 14, facing: p.facing, pose: 's08_tap', drawing: 0, aim: p.door });
+    put(p.t, { x: p.x, facing: p.facing, pose: 's08_tap', drawing: 1, aim: p.door, tap: 1 });
+    put(p.t + 2 / 12, { x: p.x, facing: p.facing, pose: 's08_tap', drawing: 2 });
+    x = p.x; f = p.facing;
+    if (i === 0) {   // at the piano door: she watches the other two shrink
+      put(p.t + 5 / 12, { x, facing: 1, pose: 's08_brake', drawing: 1 });
+      put(T.look2, { x, facing: -1, pose: 's08_stand', drawing: 2 });
+      put(T.look3, { x, facing: 1, pose: 's08_stand', drawing: 2 });
+    }
+  });
+  HER.sort((a, b) => a.t - b.t);
+}
+buildHer();
+const herAt = t => { let h = HER[0]; for (const x of HER) if (t >= x.t - 1e-6) h = x; return h; };
+
+// ===================================================================================== the hall
+const HALL_CLOCK = { x: 540, y: 572, r: 128 };
+function hallClock(g, t, lw, o) {
+  o = o || {};
+  const m = o.min != null ? o.min : minutesAt(t), tick = o.min == null && TAPS.some(p => dr(t, p.t + 1 / 12) === 0);
+  const mm = m + (tick ? .35 : 0), hour = o.hour != null ? o.hour : 7;
+  const sec = o.sec != null ? o.sec : (Math.floor(t + 1e-6) % 60) / 60;
+  K.clock(g, HALL_CLOCK.x, HALL_CLOCK.y, HALL_CLOCK.r, { hour: (hour + mm / 60) / 12, min: mm / 60, sec, lw, ring: o.ring });
+  // a minute gone: the hand's jump is marked by a short arc outside the dial (2 drawings), so a phone sees it
+  const ticked = o.min == null && TAPS.find(p => { const k = dr(t, p.t + 1 / 12); return k >= 0 && k < 2; });
+  if (ticked) {
+    const R = HALL_CLOCK.r * 1.16, a1 = m / 60 * TAU - Math.PI / 2, a0 = a1 - .34;
+    g.save(); g.strokeStyle = C.line; g.lineCap = 'round'; g.lineWidth = 7;
+    g.beginPath(); g.arc(HALL_CLOCK.x, HALL_CLOCK.y, R, a0, a1); g.stroke();
+    g.lineWidth = 5; for (const d of [0, 1]) { const a = a1 + .1 + d * .12; g.beginPath(); g.moveTo(HALL_CLOCK.x + Math.cos(a) * R * .98, HALL_CLOCK.y + Math.sin(a) * R * .98); g.lineTo(HALL_CLOCK.x + Math.cos(a) * R * 1.12, HALL_CLOCK.y + Math.sin(a) * R * 1.12); g.stroke(); }
+    g.restore();
+  }
+}
+function speedLines(g, x, y, dir, n, lw) {
+  g.save(); g.strokeStyle = C.line; g.globalAlpha = .55; g.lineCap = 'round'; g.lineWidth = 5;
+  for (let i = 0; i < n; i++) { const yy = y - 120 - i * 95, len = 120 + (i % 2) * 60, x0 = x - dir * (90 + (i % 3) * 20); g.beginPath(); g.moveTo(x0, yy); g.lineTo(x0 - dir * len, yy); g.stroke(); }
+  g.restore();
+}
+function tapMarks(g, p, lw) {
+  g.save(); g.strokeStyle = C.line; g.lineWidth = 4.5; g.lineCap = 'round';
+  for (const a of [-2.2, -1.57, -.95]) { g.beginPath(); g.moveTo(p[0] + Math.cos(a) * 26, p[1] + Math.sin(a) * 26); g.lineTo(p[0] + Math.cos(a) * 46, p[1] + Math.sin(a) * 46); g.stroke(); }
+  g.restore();
+}
+function hallCam(t) {
+  // the wide holds all three thresholds; a small push on "Quick", eased back after the first tap
+  return S08.camAt(t, [
+    { t: 0, k: 1, px: 540, py: 940 },
+    { t: T.quick, k: 1, px: 540, py: 940 },
+    { t: T.quick + 10 / 12, k: 1.04, px: 545, py: 960, ease: 'out' },
+    { t: T.tap1 + 2 / 12, k: 1.04, px: 545, py: 960 },
+    { t: T.tap1 + 14 / 12, k: 1, px: 540, py: 940 },
+  ]);
+}
+// the hall, its doors, the carpet, the clock and her. o.end: the 8 o'clock state (every door open, the worn path)
+function hallScene(g, t, cam, o) {
+  o = o || {};
+  const lw = LW / cam.k;
+  field(g, C.forest);
+  g.save(); S08.applyCam(g, cam);
+  K.wall(g, { lw });
+  // the doors
+  const DI = [];
+  for (let i = 0; i < 3; i++) {
+    let st;
+    if (o.end) st = { open: 1, lit: 1, s: 1 };
+    else {
+      const lat = T.latch[i], hk = dr(t, lat);
+      const handle = hk === 0 ? 1 : hk === 1 ? .45 : 0;
+      const ajar = hk < 0 ? 0 : hk === 0 ? .45 : 1;
+      const litAt = [T.novel, T.piano, T.bread][i], lk = dr(t, litAt);
+      const lit = lk < 0 ? 0 : lk === 0 ? .45 : 1;
+      st = { ajar, handle, lit, s: doorS(i, t) };
+    }
+    DI.push(K.door(g, i, Object.assign({ lw }, st)));
+  }
+  // the carpet: the skid streaks; at 8:00 the worn path
+  const h = herAt(t);
+  K.carpet(g, { lw, skid: o.end ? 1 : 1, skidX: o.end ? 400 : Math.min(400, h.x), worn: o.end ? 1 : 0 });
+  hallClock(g, t, lw, o.clock);
+  // her
+  let fig;
+  if (o.end) {
+    const k = Math.floor((t - T.hall2) / 1.0 + 1e-6);
+    const d = on(t, T.proud) ? 4 : (k % 2 ? 4 : 3);
+    fig = { x: 400, facing: 1, pose: 's08_stand', drawing: d };
+  } else fig = h;
+  const scale = HS, aim = fig.aim != null ? DI[fig.aim].handle : null;
+  // speed lines behind a slide or a run
+  if (!o.end && ((fig.pose === 's08_skid' && fig.drawing <= 1) || fig.run)) speedLines(g, fig.x, HER_Y, fig.facing, fig.run ? 3 : 4, lw);
+  P8.figure(g, 'player', Object.assign({ x: fig.x, y: HER_Y, scale, facing: fig.facing, pose: fig.pose, drawing: fig.drawing, lw: LW / cam.k * 1.0,
+    blink: blinkAt(t, o.end ? [T.every] : [T.look + 6 / 12, T.tap1 + 8 / 12]) }, aim ? { aimF: aim } : {}));
+  // the skid's dust: pile fluff at her front foot
+  if (!o.end && fig.pose === 's08_skid' && fig.drawing <= 2) {
+    g.save(); g.fillStyle = C.worn; g.strokeStyle = C.ink; g.lineWidth = lw;
+    const fx = fig.x + 150 * scale;
+    for (const [dx, dy, r] of [[0, -6, 16], [-26, -14, 12], [20, -22, 10]]) { g.beginPath(); g.arc(fx + dx - D12(t) * 4, HER_Y + dy, r, 0, TAU); g.fill(); g.stroke(); }
+    g.restore();
+  }
+  if (!o.end && fig.tap && aim) tapMarks(g, aim, lw);
+  g.restore();
+  return DI;
+}
+
+function shotHall(t, g) {
+  const cam = hallCam(t);
+  hallScene(g, t, cam);
+  // PICK ONE above her (screen space)
+  if (on(t, T.pick) && !on(t, T.pickOut)) labelBox(g, ['PICK ONE'], 400, 292, 80, { pop: popK(t, T.pick) });
+}
+
+// ===================================================================================== the study screen
+const SD = { base: 1320, w: 250, h: 660, xs: [200, 530, 860], cols: [C.slate, C.terracotta, C.moss], syms: ['circle', 'triangle', 'square'] };
+// the study screen fills the safe area (the doors centred at 530 so the right room's 3¢ sits whole inside x 950): the source card 272-336, the counter 475-615, the doors 660-1320, the coin pile
+// 1371-1413; the captions band (outline 1430-1494) stays clear
+const COUNTER = { x: 530, y: 545 }, PILE = { x: 530, y: 1388 };
+const SRC = { main: 'Shin & Ariely (2004)', part: 'Experiment 1' };
+const srcCard = (g, o) => K.sourceCard(g, 60, 272, Object.assign({ lw: LW }, SRC, o || {}));
+const clicksAt = t => !on(t, T.room) ? 100 : !on(t, T.earn) ? 99 : !on(t, T.switch) ? 98 : 97;
+const CUR = () => [
+  { t: T.study, x: 830, y: 1000 },
+  { t: T.sym[0], x: 218, y: 935 }, { t: T.sym[1], x: 548, y: 935 }, { t: T.sym[2], x: 878, y: 935 },
+  { t: T.src + 4 / 12, x: 760, y: 1160 },
+  { t: T.flip - 2 / 12, x: 665, y: 600 }, { t: T.counter + 6 / 12, x: 705, y: 660 },
+  { t: T.room - 3 / 12, x: 218, y: 960 }, { t: T.room + 4 / 12, x: 218, y: 960 },
+  { t: T.earn - 3 / 12, x: 214, y: 1000 }, { t: T.earn + 4 / 12, x: 214, y: 1000 },
+  { t: T.switch - 3 / 12, x: 548, y: 960 },
+];
+const PRESS = () => [T.study, T.room, T.earn, T.switch];
+function cursorAt(t, keys) {
+  const tq = fl12(t); let a = keys[0], b = null;
+  for (let i = 0; i < keys.length; i++) if (tq >= keys[i].t - 1e-6) { a = keys[i]; b = keys[i + 1] || null; }
+  if (tq < keys[0].t || !b) return [a.x, a.y];
+  const u = smooth((tq - a.t) / (b.t - a.t));
+  return [lerp(a.x, b.x, u), lerp(a.y, b.y, u)];
+}
+function flatClock(g, t) {
+  // the hall clock stripped flat: a ring and two hands (7:0x), until it flips into the counter
+  const k = dr(t, T.flip), sx = k < 0 ? 1 : [.55, .12][k] || 0;
+  if (sx <= 0) return;
+  const m = minutesAt(T.study - 1e-3), a = (7 + m / 60) / 12 * TAU, b = m / 60 * TAU, r = 96;
+  g.save(); g.translate(COUNTER.x, COUNTER.y); g.scale(sx, 1);
+  g.fillStyle = C.forest; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  g.fillStyle = C.paper; g.beginPath(); g.arc(0, 0, r * .8, 0, TAU); g.fill();
+  g.strokeStyle = C.forest; g.lineCap = 'round';
+  g.lineWidth = 10; for (let i = 0; i < 4; i++) { const q = i / 4 * TAU; g.beginPath(); g.moveTo(Math.sin(q) * r * .58, -Math.cos(q) * r * .58); g.lineTo(Math.sin(q) * r * .7, -Math.cos(q) * r * .7); g.stroke(); }
+  g.lineWidth = 14; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(a) * r * .42, -Math.cos(a) * r * .42); g.stroke();
+  g.lineWidth = 9; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(b) * r * .64, -Math.cos(b) * r * .64); g.stroke();
+  g.restore();
+}
+function counterBox(g, t) {
+  if (!on(t, T.counter)) return;
+  const n = clicksAt(t), changed = [T.room, T.earn, T.switch].find(c => dr(t, c) === 0 || dr(t, c) === 1);
+  const k = dr(t, T.counter), sx = k === 0 ? .5 : 1;
+  g.save(); g.translate(COUNTER.x, 0); g.scale(sx, 1); g.translate(-COUNTER.x, 0);
+  const pop = changed != null ? (dr(t, changed) === 0 ? 1.14 : 1.04) : 1;
+  labelBox(g, [n + ' CLICKS'], COUNTER.x, COUNTER.y - 70, 84, { pop });
+  g.restore();
+}
+function studyDoors(g, t, o) {
+  o = o || {}; const lw = LW, info = [];
+  for (let i = 0; i < 3; i++) {
+    const sym = o.syms === false ? null : (o.allSyms || on(t, T.sym[i]) ? SD.syms[i] : null);
+    const popS = !o.allSyms && dr(t, T.sym[i]) === 0 ? 1.04 : 1;
+    let open = 0;
+    if (o.open) open = o.open(i);
+    const hover = o.hover != null && o.hover === i;
+    g.save(); g.translate(0, o.dy ? o.dy(i) : 0);
+    info.push(K.flatDoor(g, SD.xs[i], SD.base, SD.w, SD.h, { colour: SD.cols[i], symbol: sym, open, hover, s: popS, lw }));
+    g.restore();
+  }
+  return info;
+}
+function roomOpen(i, t) {
+  // door 0 opens on "rooms" and shuts on the switch; door 1 opens on the switch
+  const opening = c => prog(t, c, 2), closing = c => 1 - prog(t, c, 2);
+  if (i === 0) return !on(t, T.room) ? 0 : !on(t, T.switch) ? opening(T.room) : closing(T.switch);
+  if (i === 1) return on(t, T.switch) ? opening(T.switch) : 0;
+  return 0;
+}
+// the coins: three fly from the paying click to the pile (4 drawings each, one drawing apart), and stay
+const COIN_FROM = [214, 1000];
+function coins(g, t) {
+  let landed = 0;
+  for (let i = 0; i < 3; i++) {
+    const c0 = T.earn + i / 12, k = dr(t, c0);
+    if (k < 0) continue;
+    if (k >= 4) { landed++; continue; }
+    const u = (k + 1) / 5, to = [PILE.x + [0, -34, 32][i], PILE.y + [0, 6, 8][i]];
+    const x = lerp(COIN_FROM[0], to[0], u), y = lerp(COIN_FROM[1], to[1], u) - 260 * Math.sin(Math.PI * u);
+    K.coin(g, x, y, 30, { lw: LW });
+  }
+  // the pile, in landing order (K.coinPile's layout: the first three slots)
+  if (landed) K.coinPile(g, PILE.x, PILE.y, landed, { r: 30, lw: LW });
+}
+function shotStudy(t, g, under) {
+  // the scan wipe from the hall: 4 drawings, a cream scan line at the edge
+  const wk = dr(t, T.study), wy = wk >= 3 ? 1e9 : [480, 960, 1440][wk];
+  if (wy < 1e8 && under) under();
+  g.save();
+  if (wy < 1e8) { g.beginPath(); g.rect(0, 0, 1080, wy); g.clip(); }
+  field(g, C.paper);
+  const hover = [T.sym[0], T.sym[1], T.sym[2]].reduce((h, c, i) => on(t, c) && !on(t, c + 4 / 12) ? i : h, null);
+  studyDoors(g, t, { open: i => roomOpen(i, t), hover: on(t, T.room - 3 / 12) ? null : hover });
+  flatClock(g, t);
+  counterBox(g, t);
+  coins(g, t);
+  if (on(t, T.src)) srcCard(g, { t: t - T.src, pulse: [1.08, 1.03][dr(t, T.names)] || 1 });
+  const cp = cursorAt(t, CUR()), press = PRESS().some(c => dr(t, c) === 0);
+  K.cursor(g, cp[0], cp[1], 1.3, { press, lw: LW });
+  g.restore();
+  if (wy < 1e8) { g.save(); g.fillStyle = C.line; g.fillRect(0, wy - 5, 1080, 10); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(-2, wy - 5, 1084, 10); g.restore(); }
+}
+
+// ===================================================================================== the chart
+const CH = { x0: 90, x1: 940, max: 17, rows: [{ y: 790, label: 'Fixed doors', v: 7.47, s: '7.47', col: C.slate }, { y: 1170, label: 'Shrinking doors', v: 16.70, s: '16.70', col: C.terracotta }] };
+function chartRow(g, t, R, o) {
+  const tw = CH.x1 - CH.x0, ty = R.y + 50, th = 130, unit = tw / CH.max;
+  // the track: dashed while the row is empty; 17 unit cells
+  g.save(); g.lineWidth = LW; g.strokeStyle = C.ink;
+  g.fillStyle = C.cream; g.fillRect(CH.x0, ty, tw, th);
+  if (o.empty) { g.setLineDash([14, 10]); g.lineWidth = o.beat ? 5 : LW; }
+  g.strokeRect(CH.x0, ty, tw, th); g.setLineDash([]);
+  // the bar, cell by cell
+  if (o.u > 0) { g.fillStyle = R.col; g.fillRect(CH.x0, ty, R.v * unit * o.u, th); g.lineWidth = LW; g.strokeRect(CH.x0, ty, R.v * unit * o.u, th); }
+  g.strokeStyle = C.paper; g.globalAlpha = .55; g.lineWidth = 2;
+  for (let i = 1; i < CH.max; i++) { const x = CH.x0 + i * unit; if (x > CH.x0 + R.v * unit * o.u) break; g.beginPath(); g.moveTo(x, ty + 8); g.lineTo(x, ty + th - 8); g.stroke(); }
+  g.restore();
+  if (o.label) {
+    g.save(); const p = o.labelPop || 1; g.translate(CH.x0, R.y); g.scale(p, p); font(g, 60, 900, .01); g.fillStyle = C.forest; g.textAlign = 'left'; g.fillText(R.label, 0, 0);
+    if ('letterSpacing' in g) g.letterSpacing = '0px'; g.restore();
+  }
+  if (o.value) {
+    g.save(); const p = o.valuePop || 1; g.translate(CH.x1, R.y + 6); g.scale(p, p); font(g, 112, 900, 0); g.fillStyle = R.col === C.slate ? C.slateDeep : C.terracotta; g.textAlign = 'right'; g.fillText(R.s, 0, 0);
+    if ('letterSpacing' in g) g.letterSpacing = '0px'; g.restore();
+  }
+}
+function shotChart(t, g) {
+  field(g, C.paper);
+  // the doors drop away (3 drawings) as the chart builds
+  const out = prog(t, T.chart, 3);
+  if (out < 1) {
+    g.save(); g.globalAlpha = 1 - out;
+    studyDoors(g, t, { allSyms: true, open: i => i === 1 ? 1 : 0, dy: () => 700 * easeIn(out) });
+    g.globalAlpha = 1; g.restore();
+  }
+  if (!on(t, T.head)) counterBox(g, T.switch + 1);
+  if (on(t, T.head)) labelBox(g, ['AVERAGE ROOM SWITCHES'], 540, 470, 62, { pop: popK(t, T.head) });
+  srcCard(g);
+  if (on(t, T.head + 1 / 12)) {
+    const R1 = CH.rows[0], R2 = CH.rows[1];
+    chartRow(g, t, R1, { u: smooth(prog(t, T.bar1, 6) * 1), label: on(t, T.fixed), labelPop: popK(t, T.fixed), value: on(t, T.v1), valuePop: popK(t, T.v1) });
+    const drop = dr(t, T.row2), dy = drop < 0 ? 0 : drop === 0 ? -70 : drop === 1 ? 12 : 0;
+    g.save(); g.translate(0, on(t, T.row2) ? dy : 0);
+    chartRow(g, t, R2, { empty: !on(t, T.row2), beat: dr(t, T.empty) >= 0 && dr(t, T.empty) < 2, u: smooth(prog(t, T.row2, 4)), label: on(t, T.row2), value: on(t, T.v2), valuePop: popK(t, T.v2) });
+    g.restore();
+  }
+}
+
+// ===================================================================================== the payout
+function shotPayout(t, g) {
+  field(g, C.paper);
+  // the chart lifts away (2 drawings) as the rooms come back up
+  const k = dr(t, T.pay);
+  if (k < 2) {
+    g.save(); g.globalAlpha = k === 0 ? .6 : .25; g.translate(0, -120 * (k + 1));
+    chartRow(g, t, CH.rows[0], { u: 1, label: true, value: true }); chartRow(g, t, CH.rows[1], { u: 1, label: true, value: true });
+    g.restore();
+  }
+  labelBox(g, [k < 1 ? 'AVERAGE ROOM SWITCHES' : 'AVERAGE PER CLICK'], 540, 470, k < 1 ? 62 : 66, { pop: k === 1 ? 1.12 : 1 });
+  srcCard(g);
+  const rise = i => { const r = dr(t, T.pay + (i + 1) / 12); return r < 0 ? 1200 : r === 0 ? 240 : r === 1 ? -26 : 0; };
+  studyDoors(g, t, { allSyms: true, open: () => 1, dy: rise });
+  // 3¢ on each room
+  for (let i = 0; i < 3; i++) {
+    if (!on(t, T.cents[i])) continue;
+    const pulse = dr(t, T.same) >= 0 && dr(t, T.same) < 2 ? [1.14, 1.05][dr(t, T.same)] : popK(t, T.cents[i]);
+    labelBox(g, ['3¢'], SD.xs[i] + 8, 720, 80, { pop: pulse });
+  }
+  // the cursor comes back and makes the last click (it becomes the chime)
+  if (on(t, T.same + 4 / 12)) {
+    const cp = cursorAt(t, [{ t: T.same + 4 / 12, x: 760, y: 1380 }, { t: T.click - 2 / 12, x: 878, y: 1000 }]);
+    K.cursor(g, cp[0], cp[1], 1.3, { press: dr(t, T.click) === 0, lw: LW });
+  }
+}
+
+// ===================================================================================== HALL 2: eight o'clock
+function hall2Cam(t) {
+  return S08.camAt(t, [
+    { t: T.hall2, k: 1, px: 540, py: 940 },
+    { t: T.pull, k: 1, px: 540, py: 940 },
+    { t: T.pullEnd, k: .76, px: 540, py: 1370, ease: 'smooth' },
+  ]);
+}
+function shotHall2(t, g) {
+  const cam = hall2Cam(t);
+  const ringing = t < T.hall2 + 1.0 - 1e-6 ? (D12(t) % 2 ? .2 : .8) : 0;
+  hallScene(g, t, cam, { end: true, clock: { hour: 8, min: 0, sec: (Math.floor(t - T.hall2 + 1e-6) % 60) / 60, ring: ringing } });
+}
+
+// ===================================================================================== the film
+function short08(t, g) {
+  const s = shotAt(t).id;
+  if (s === 'HALL') shotHall(t, g);
+  else if (s === 'STUDY') shotStudy(t, g, () => { g.save(); shotHall(t, g); g.restore(); });
+  else if (s === 'CHART') shotChart(t, g);
+  else if (s === 'PAYOUT') shotPayout(t, g);
+  else shotHall2(t, g);
+}
+
+// ===================================================================================== cues (design/cues.json)
+function cues() {
+  const S = S08.cueSheet({ frames: T.frames });
+  const { cue, cut, window1s } = S;
+  SHOTS.forEach(s => cut(s.id, s.t0, s.what));
+  cue('open.skid', 0, 'foley', 'COLD OPEN IN MOTION: trainers skidding on carpet, decelerating to a stop on frame ' + S08.fr(T.stop) + ' (the stop: a squeak and a scuff)', { x: 260 });
+  cue('open.stop', T.stop, 'foley', 'the stop: she pitches forward and back onto her heels', { x: 400 });
+  cue('open.pick', T.pick, 'text', 'PICK ONE pops above her (to ' + S08.r3(T.pickOut) + ' s)', { x: 400 });
+  ['L', 'M', 'R'].forEach((s, i) => cue('open.latch.' + s, T.latch[i], 'foley', 'LATCH CLICK ' + (i + 1) + ' of 3: the ' + ['left (desk)', 'middle (piano)', 'right (bread)'][i] + ' door\'s lever turns and the door springs ajar', { x: [190, 540, 890][i] }));
+  cue('offer.novel', T.novel, 'foley', 'ANSWER 1: A TYPEWRITER KEY: the desk door\'s window lights on "novel" (a desk, a typewriter)', { x: 190, anchor: 'S8_2 novel' });
+  cue('offer.piano', T.piano, 'foley', 'ANSWER 2: A PIANO NOTE: the piano door\'s window lights on "piano" (an upright piano)', { x: 540, anchor: 'S8_2 piano' });
+  cue('offer.bread', T.bread, 'foley', 'ANSWER 3: A CRUST CRACKING: the bread door\'s window lights on "bread" (a warm loaf)', { x: 890, anchor: 'S8_2 bread' });
+  cue('offer.reach', T.reach, 'sync', 'she reaches for the desk door (3 drawings)', { x: 330 });
+  cue('quick.creak', T.quick, 'foley', 'A SHORT WOODEN CREAK under "Quick": the piano and bread frames pinch inward, then keep shrinking', { x: 715, anchor: 'S8_3 Quick' });
+  cue('quick.glance', T.glance, 'sync', 'she whips round to the shrinking two', { x: 400 });
+  TAPS.forEach((p, i) => {
+    const n = String(i + 1);
+    cue('keep.click.' + n, p.t, 'foley', 'CLICK (pair ' + n + ' of ' + TAPS.length + '): her finger on the ' + ['desk', 'piano', 'bread'][p.door] + ' door\'s handle' + (i === 0 ? ' on "minute"' : i === 1 ? ' on "another"' : '; the pairs come faster'), { x: Math.round(K.handleAt(p.door, 1)[0]), anchor: i === 0 ? 'S8_4 minute' : i === 1 ? 'S8_5 another' : undefined });
+    cue('keep.tick.' + n, p.t + 1 / 12, 'foley', 'CLOCK TICK (pair ' + n + '): the door springs back to full size and the minute hand jumps to 7:0' + (i + 1), { x: 540 });
+  });
+  TAPS.forEach((p, i) => window1s('the ' + ['desk', 'piano', 'bread'][p.door] + ' door springs back (tap ' + (i + 1) + ')', p.t + 1 / 12, p.t + 1 / 12 + 4 / 24));
+  cue('study.wipe', T.study, 'foley', 'A MOUSE CLICK REPLACES THE LATCH: the hall becomes the study screen (a scan wipe down, 4 drawings)', { x: 815, anchor: 'S8_6 In' });
+  T.sym.forEach((c, i) => cue('study.symbol.' + (i + 1), c, 'text', 'the ' + SD.syms[i] + ' on the ' + ['slate', 'terracotta', 'moss'][i] + ' door ("' + ['Keeping', 'Doors', 'Open'][i] + '")', { x: SD.xs[i] }));
+  cue('study.source', T.src, 'text', 'source card: Shin & Ariely (2004) / Experiment 1 (held to ' + S08.r3(T.hall2) + ' s); it pulses on "Jiwoong" (' + S08.r3(T.names) + ' s)', { x: 240, anchor: 'S8_6 study' });
+  cue('study.counter', T.counter, 'text', 'the clock flips into 100 CLICKS (on "hundred")', { x: 540, anchor: 'S8_6 hundred' });
+  cue('study.open', T.room, 'foley', 'MOUSE CLICK: open a room (the circle door): 99 CLICKS. Dry', { x: 218, anchor: 'S8_7 rooms' });
+  cue('study.pay', T.earn, 'foley', 'MOUSE CLICK, PAYING: a click inside pays (98 CLICKS); three coins leap from it and land on the pile (study.coin.land.1-3)', { x: 214, anchor: 'S8_7 earn' });
+  [0, 1, 2].forEach(i => cue('study.coin.land.' + (i + 1), T.earn + (i + 4) / 12, 'foley', 'COIN ' + (i + 1) + ' of 3 lands on the pile (the paying click\'s coins; the only coins in the Short)', { x: [530, 496, 562][i] }));
+  cue('study.switch', T.switch, 'foley', 'MOUSE CLICK, DRY: a switch (the triangle door): 97 CLICKS; the coin pile stays put. No coin', { x: 548, anchor: 'S8_7 switch' });
+  cue('chart.head', T.head, 'text', 'AVERAGE ROOM SWITCHES', { x: 540 });
+  cue('chart.fixed', T.fixed, 'text', 'Fixed doors', { x: 300, anchor: 'S8_8 fixed' });
+  cue('chart.bar1', T.bar1, 'sync', 'the fixed-doors bar fills cell by cell (6 drawings)', { x: 270 });
+  cue('chart.v1', T.v1, 'text', '7.47 lands (on "seven")', { x: 860, anchor: 'S8_8 seven' });
+  cue('chart.empty', T.empty, 'sync', 'the empty row: a beat (its dashed outline thickens for 2 drawings)', { x: 540, anchor: 'S8_8 shrinking' });
+  cue('chart.row2', T.row2, 'foley', 'Shrinking doors drops in (a soft drop) and its bar fills (4 drawings)', { x: 300, anchor: 'S8_8 Nearly' });
+  cue('chart.v2', T.v2, 'text', '16.70 lands (on "seventeen")', { x: 860, anchor: 'S8_8 seventeen' });
+  cue('pay.head', T.pay + 1 / 12, 'text', 'AVERAGE PER CLICK; the three rooms rise back in, open', { x: 540 });
+  T.cents.forEach((c, i) => cue('pay.cents.' + (i + 1), c, 'text', '3¢ on the ' + SD.syms[i] + ' room', { x: SD.xs[i] }));
+  cue('pay.same', T.same, 'sync', 'the three 3¢ tags pulse together on "same"', { x: 540, anchor: 'S8_9 same' });
+  cue('pay.click', T.click, 'foley', 'THE LAST MOUSE CLICK: it becomes the eight o\'clock chime on the cut', { x: 878 });
+  cue('hall2.chime', T.hall2, 'foley', 'THE EIGHT O\'CLOCK CHIME on the cut back to the hall (the click becomes it): the clock reads 8:00 and shivers for 1 s; every door stands open', { x: 540, anchor: 'S8_10 She' });
+  cue('hall2.proud', T.proud, 'sync', 'quiet pride: chin up, hands on hips ("open")', { x: 400, anchor: 'S8_10 open' });
+  cue('hall2.pull', T.pull, 'music', 'the pullback starts (before "And ... hallway"): it reveals the path worn into the carpet, stopping at every threshold; it settles at ' + S08.r3(T.pullEnd) + ' s', { x: 540 });
+  for (let s = Math.ceil(T.hall2 + 1); T.hall2 + (s - Math.ceil(T.hall2 + 1)) + 1 < T.end; s++) {
+    const tt = T.hall2 + (s - Math.ceil(T.hall2 + 1)) + 1;
+    cue('tail.tick.' + String(s).padStart(2, '0'), tt, 'foley', 'the hall clock\'s second hand ticks' + (tt >= T.pullEnd - 1e-6 ? ' (THE FINAL SECOND IS THE CLOCK\'S: no narration, only the clock)' : ''), { x: 540 });
+  }
+  cue('end', T.end, 'cut', 'hard cut (no end card)', { x: 540 });
+  return S.export({ T: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, Array.isArray(v) ? v.map(S08.r3) : S08.r3(v)])) });
+}
+
+// ===================================================================================== board
+window.BOARD = [
+  { id: '1a', t: 1 / 24, label: 'frame 1, in motion: she skids in; three shut doors; the clock reads 7:00' },
+  { id: '1b', t: T.latch[2] + 3 / 12, label: 'stopped: the three handles turned, the doors ajar; PICK ONE above her' },
+  { id: '2', t: T.reach + 5 / 12, label: 'desk, piano, loaf lit in the windows; she reaches for the desk door' },
+  { id: '3', t: T.quick + 14 / 12, label: '"Quick": the other two pinch in and keep shrinking' },
+  { id: '4', t: T.tap1 + 2 / 12, label: 'a tap: the piano door springs back; 7:01' },
+  { id: '5', t: T.tap2 + 2 / 12, label: '"another": the bread door springs back (7:02); now the piano door shrinks' },
+  { id: '6', t: T.fast[T.fast.length - 1], label: 'faster: a minute a tap' },
+  { id: '7', t: T.study + 2 / 12, label: 'the hall becomes the study screen (a scan wipe)' },
+  { id: '8', t: T.counter + 1, label: 'flat doors and symbols; 100 CLICKS; Shin & Ariely (2004)' },
+  { id: '9', t: T.earn + 6 / 12, label: 'a paying click: 98, coins to the pile' },
+  { id: '10', t: T.switch + 6 / 12, label: 'a switch: 97; the pile stays put' },
+  { id: '11', t: T.empty + 2 / 12, label: 'AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held' },
+  { id: '12', t: T.v2 + 8 / 12, label: 'Shrinking doors 16.70' },
+  { id: '13', t: T.same + 4 / 12, label: 'AVERAGE PER CLICK: 3¢ in every room' },
+  { id: '14', t: T.hall2 + 4 / 12, label: 'the chime: 8:00, every door open, quiet pride' },
+  { id: '15', t: T.end - 1 / 24, label: 'the pullback: the path worn into the carpet stops at every threshold; the clock' },
+];
+
+S08.boot({ modes: { short08 }, cues });
+</script>
+</body>
+</html>

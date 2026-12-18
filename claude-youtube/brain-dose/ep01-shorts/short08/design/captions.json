@@ -1,0 +1,15 @@
+{
+  "short": "short08",
+  "note": "Burned-in captions plan, in the shape of Short 06's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. 'from'/'to' hang each segment on words (LINE.word[#nth][.end][+/-s], the page's line ids S8_1 .. S8_11 = the paragraphs of the locked narration); tools/retime.js resolves them into t0/t1 every time it runs. Lato. The whole Short sits on 'lower' (y 1460: outline about 1430-1494, inside the 1500 safe edge). There it crosses only the hall carpet under her feet (her feet are at y 1387-1391 in the hall, the skid streaks and dust above 1400), the empty paper under the study screen's doors (doors end at 1250, the coin pile at 1312-1390), the empty paper under the chart (the second bar ends at 1244) and the payout rooms (end at 1250), never a face, a label, a number or the source card (y 262-358). In the final pullback it crosses the carpet over the deepest loops of the worn path; the line ends about 1.7 s before the last frame, which leaves the reveal and the clock clear. No segment is hidden: no on-screen label repeats a narrated line word for word (PICK ONE / 'Pick a door', 100 CLICKS / 'a hundred clicks', 7.47 / 'just over seven', 16.70 / 'Nearly seventeen'). The top band (y 272) is not used. Captions (18 Dec 2026): break_after 'inside', so the chunk reads 'Clicks inside' / 'could earn money' (not 'Clicks inside could' / 'earn money').",
+  "bands": {
+    "lower": 1460,
+    "top": 272
+  },
+  "default": "lower",
+  "display": {},
+  "break_after": [
+    "inside@24.05"
+  ],
+  "join_after": [],
+  "segments": []
+}

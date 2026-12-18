@@ -1,0 +1,561 @@
+{
+ "short": "short07",
+ "title": "Can You Really Read Someone’s Face?",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "frames": 1118,
+ "duration": 46.583,
+ "vo": "provisional: the PDF timecodes (Short 07 production script), words spread inside each row; re-time with --words",
+ "provisional": true,
+ "clock": "Short clock: t = 0 is the first frame = 0.000 s of short07 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
+ "note": "frame = round(t*24). kind: cut = picture edit; foley = a sound to sync; sync = an action on a word; text = on-screen text in; music = a hit point. x = screen x of the source (0-1080) for panning. anchor = the word it hangs on.",
+ "cuts": [
+  {
+   "shot": "CU",
+   "t": 0,
+   "frame": 0,
+   "what": "cold open: the friend's two-second close-up, the clip's frames 0-47 (mid-turn, a half-smile, one blink, a catch of breath)"
+  },
+  {
+   "shot": "CAFE",
+   "t": 2,
+   "frame": 48,
+   "what": "the café: match on her face, widen to two cups; the phone slides across (\"You got the job!\"); push into the phone; the offer folds back to two finalist photos; her hoop glints"
+  },
+  {
+   "shot": "REPLAY",
+   "t": 12.417,
+   "frame": 298,
+   "what": "the push into her finalist photo lands on the close-up: the clip's frames 0-47 again, exactly"
+  },
+  {
+   "shot": "STACK",
+   "t": 14.417,
+   "frame": 346,
+   "what": "the two takes stacked; both lids shut on the same frame; the copies slide together"
+  },
+  {
+   "shot": "FILM",
+   "t": 18.417,
+   "frame": 442,
+   "what": "the portrait slides into a filmstrip on cream; a second print peeks out; source card; NO REPEATS; the duplicate lands"
+  },
+  {
+   "shot": "DOG1",
+   "t": 27.75,
+   "frame": 666,
+   "what": "a playful dog (silent)"
+  },
+  {
+   "shot": "FACE1",
+   "t": 29.333,
+   "frame": 704,
+   "what": "the face: the clip's frames 0-47"
+  },
+  {
+   "shot": "DOG2",
+   "t": 31.333,
+   "frame": 752,
+   "what": "a snarling dog (silent)"
+  },
+  {
+   "shot": "FACE2",
+   "t": 32.833,
+   "frame": 788,
+   "what": "the identical face: the clip's frames 0-47"
+  },
+  {
+   "shot": "PAIR",
+   "t": 34.833,
+   "frame": 836,
+   "what": "the two portraits under their dogs; KULESHOV EFFECT under them"
+  },
+  {
+   "shot": "CAFE2",
+   "t": 38.917,
+   "frame": 934,
+   "what": "back at the café: the cup scrape; the application scrolls to \"Referred by\"; her photo on \"She\""
+  },
+  {
+   "shot": "FINAL",
+   "t": 44.583,
+   "frame": 1070,
+   "what": "the push into her referral photo lands on the close-up: the clip's frames 0-47; the last frame loops to the first"
+  }
+ ],
+ "ones": [
+  {
+   "label": "the phone buzz: jitter on 1s",
+   "t0": 2.917,
+   "t1": 3.25,
+   "f0": 70,
+   "f1": 78
+  }
+ ],
+ "cues": [
+  {
+   "id": "s07.cut.CU",
+   "t": 0,
+   "frame": 0,
+   "kind": "cut",
+   "what": "cold open: the friend's two-second close-up, the clip's frames 0-47 (mid-turn, a half-smile, one blink, a catch of breath)"
+  },
+  {
+   "id": "s07.open.clip",
+   "t": 0,
+   "frame": 0,
+   "kind": "sync",
+   "what": "the open, \"Is she happy for you?\" (café chatter; a beat to decide): THE CLIP, frames 0-47 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 26-27)",
+   "x": 540
+  },
+  {
+   "id": "s07.open.blink",
+   "t": 1.083,
+   "frame": 26,
+   "kind": "sync",
+   "what": "her blink in the open (lids shut frames 26-27): no sound of its own",
+   "x": 450
+  },
+  {
+   "id": "s07.open.breath",
+   "t": 1.333,
+   "frame": 32,
+   "kind": "sync",
+   "what": "the tiny catch of breath (frames 32-39): her shoulders rise, lips part",
+   "x": 540
+  },
+  {
+   "id": "s07.cafe.widen",
+   "t": 2,
+   "frame": 48,
+   "kind": "sync",
+   "what": "match on her face, the camera widens to the café table: two cups",
+   "x": 540
+  },
+  {
+   "id": "s07.cut.CAFE",
+   "t": 2,
+   "frame": 48,
+   "kind": "cut",
+   "what": "the café: match on her face, widen to two cups; the phone slides across (\"You got the job!\"); push into the phone; the offer folds back to two finalist photos; her hoop glints"
+  },
+  {
+   "id": "s07.phone.slide",
+   "t": 2.417,
+   "frame": 58,
+   "kind": "foley",
+   "what": "the phone slides across the table from you to her (6 drawings)",
+   "x": 720
+  },
+  {
+   "id": "s07.phone.buzz",
+   "t": 2.917,
+   "frame": 70,
+   "kind": "foley",
+   "what": "ONE PHONE BUZZ as it stops (8 frames of jitter on 1s)",
+   "x": 690
+  },
+  {
+   "id": "s07.cafe.up",
+   "t": 3.667,
+   "frame": 88,
+   "kind": "sync",
+   "what": "her eyes come up from the phone to you; the half-smile (keep it ambiguous)",
+   "x": 540,
+   "anchor": "S7_2 friend"
+  },
+  {
+   "id": "s07.cafe.nod",
+   "t": 4.75,
+   "frame": 114,
+   "kind": "sync",
+   "what": "a small nod",
+   "x": 540,
+   "anchor": "S7_2 job"
+  },
+  {
+   "id": "s07.phone.push",
+   "t": 6.583,
+   "frame": 158,
+   "kind": "sync",
+   "what": "the camera pushes into the phone (10 drawings)",
+   "x": 690
+  },
+  {
+   "id": "s07.offer.flick",
+   "t": 7.583,
+   "frame": 182,
+   "kind": "foley",
+   "what": "THE PAPER FLICK: the offer card folds back (4 drawings) to two finalist photos",
+   "x": 690,
+   "anchor": "S7_3 detail"
+  },
+  {
+   "id": "s07.photo.glint",
+   "t": 8.083,
+   "frame": 194,
+   "kind": "sync",
+   "what": "her hoop glints in the finalist photo, just before \"She\" (no sinister music)",
+   "x": 700
+  },
+  {
+   "id": "s07.photo.ring",
+   "t": 9.167,
+   "frame": 220,
+   "kind": "sync",
+   "what": "a soft ochre ring round her photo",
+   "x": 700,
+   "anchor": "S7_3 other"
+  },
+  {
+   "id": "s07.replay.push",
+   "t": 11.083,
+   "frame": 266,
+   "kind": "sync",
+   "what": "\"Look again\": the camera pushes into her photo until it is the close-up (lands 12.417 s)",
+   "x": 560,
+   "anchor": "S7_4 Look"
+  },
+  {
+   "id": "s07.cut.REPLAY",
+   "t": 12.417,
+   "frame": 298,
+   "kind": "cut",
+   "what": "the push into her finalist photo lands on the close-up: the clip's frames 0-47 again, exactly"
+  },
+  {
+   "id": "s07.replay.start",
+   "t": 12.417,
+   "frame": 298,
+   "kind": "sync",
+   "what": "THE REPLAY (copy the open's room tone and effects onto it; nothing else sounds; music out): THE CLIP, frames 298-345 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 324-325)",
+   "x": 540
+  },
+  {
+   "id": "s07.cut.STACK",
+   "t": 14.417,
+   "frame": 346,
+   "kind": "cut",
+   "what": "the two takes stacked; both lids shut on the same frame; the copies slide together"
+  },
+  {
+   "id": "s07.stack.start",
+   "t": 14.417,
+   "frame": 346,
+   "kind": "cut",
+   "what": "the two takes stacked, both playing the clip from frame 0 in step",
+   "x": 540
+  },
+  {
+   "id": "s07.blink.align",
+   "t": 15.5,
+   "frame": 372,
+   "kind": "foley",
+   "what": "ONE DRY CLICK: both stacked takes' lids shut on this frame (an ochre registration line joins the eyes, 3 drawings)",
+   "x": 540,
+   "anchor": "S7_5 blink"
+  },
+  {
+   "id": "s07.stack.slide",
+   "t": 16.083,
+   "frame": 386,
+   "kind": "foley",
+   "what": "the copies slide together (6 drawings) and become one (a soft slide)",
+   "x": 540,
+   "anchor": "S7_5 only"
+  },
+  {
+   "id": "s07.cut.FILM",
+   "t": 18.417,
+   "frame": 442,
+   "kind": "cut",
+   "what": "the portrait slides into a filmstrip on cream; a second print peeks out; source card; NO REPEATS; the duplicate lands"
+  },
+  {
+   "id": "s07.film.slide",
+   "t": 18.417,
+   "frame": 442,
+   "kind": "foley",
+   "what": "the portrait slides into a filmstrip on cream (the strip rises, 4 drawings): a soft paper slide",
+   "x": 540
+  },
+  {
+   "id": "s07.film.peek",
+   "t": 18.917,
+   "frame": 454,
+   "kind": "foley",
+   "what": "a second print peeks out behind hers (3 drawings): a faint paper whisper",
+   "x": 900
+  },
+  {
+   "id": "s07.src.card",
+   "t": 18.917,
+   "frame": 454,
+   "kind": "text",
+   "what": "source card top left: Mobbs et al. (2006) (to 27.75 s)",
+   "x": 250
+  },
+  {
+   "id": "s07.film.run",
+   "t": 19.417,
+   "frame": 466,
+   "kind": "sync",
+   "what": "the filmstrip runs upward, strangers' faces pass (to 26.333 s)",
+   "x": 540
+  },
+  {
+   "id": "s07.film.norepeats",
+   "t": 23.5,
+   "frame": 564,
+   "kind": "text",
+   "what": "NO REPEATS drops in over the strip",
+   "x": 540,
+   "anchor": "S7_6 never"
+  },
+  {
+   "id": "s07.dup.go",
+   "t": 26.5,
+   "frame": 636,
+   "kind": "sync",
+   "what": "the second print lifts out from behind the strip",
+   "x": 880
+  },
+  {
+   "id": "s07.dup.land",
+   "t": 26.833,
+   "frame": 644,
+   "kind": "foley",
+   "what": "THE DUPLICATE LANDS in the empty frame: a small paper slap",
+   "x": 540,
+   "anchor": "S7_7 did"
+  },
+  {
+   "id": "s07.cut.DOG1",
+   "t": 27.75,
+   "frame": 666,
+   "kind": "cut",
+   "what": "a playful dog (silent)"
+  },
+  {
+   "id": "s07.dog1.in",
+   "t": 27.75,
+   "frame": 666,
+   "kind": "cut",
+   "what": "PLAYFUL DOG: SILENT (no music, no effects) to 29.333 s",
+   "x": 540
+  },
+  {
+   "id": "s07.cut.FACE1",
+   "t": 29.333,
+   "frame": 704,
+   "kind": "cut",
+   "what": "the face: the clip's frames 0-47"
+  },
+  {
+   "id": "s07.face1.clip",
+   "t": 29.333,
+   "frame": 704,
+   "kind": "sync",
+   "what": "the face after the playful dog: THE CLIP, frames 704-751 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 730-731)",
+   "x": 540
+  },
+  {
+   "id": "s07.cut.DOG2",
+   "t": 31.333,
+   "frame": 752,
+   "kind": "cut",
+   "what": "a snarling dog (silent)"
+  },
+  {
+   "id": "s07.dog2.in",
+   "t": 31.333,
+   "frame": 752,
+   "kind": "cut",
+   "what": "SNARLING DOG: SILENT (no music, no effects) to 32.833 s",
+   "x": 540
+  },
+  {
+   "id": "s07.cut.FACE2",
+   "t": 32.833,
+   "frame": 788,
+   "kind": "cut",
+   "what": "the identical face: the clip's frames 0-47"
+  },
+  {
+   "id": "s07.face2.clip",
+   "t": 32.833,
+   "frame": 788,
+   "kind": "sync",
+   "what": "the identical face after the snarling dog: THE CLIP, frames 788-835 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 814-815)",
+   "x": 540
+  },
+  {
+   "id": "s07.cut.PAIR",
+   "t": 34.833,
+   "frame": 836,
+   "kind": "cut",
+   "what": "the two portraits under their dogs; KULESHOV EFFECT under them"
+  },
+  {
+   "id": "s07.pair.in",
+   "t": 34.833,
+   "frame": 836,
+   "kind": "cut",
+   "what": "the two portraits under their dogs, both playing the clip in step",
+   "x": 540
+  },
+  {
+   "id": "s07.pair.kuleshov",
+   "t": 37.333,
+   "frame": 896,
+   "kind": "text",
+   "what": "KULESHOV EFFECT drops in under the two portraits",
+   "x": 540,
+   "anchor": "S7_9 Kuleshov"
+  },
+  {
+   "id": "s07.cafe.back",
+   "t": 38.917,
+   "frame": 934,
+   "kind": "cut",
+   "what": "back at the café table",
+   "x": 540
+  },
+  {
+   "id": "s07.cut.CAFE2",
+   "t": 38.917,
+   "frame": 934,
+   "kind": "cut",
+   "what": "back at the café: the cup scrape; the application scrolls to \"Referred by\"; her photo on \"She\""
+  },
+  {
+   "id": "s07.cup.scrape",
+   "t": 39.25,
+   "frame": 942,
+   "kind": "foley",
+   "what": "A SOFT CUP SCRAPE: she draws her cup toward her (2 drawings)",
+   "x": 540
+  },
+  {
+   "id": "s07.form.push",
+   "t": 39.75,
+   "frame": 954,
+   "kind": "sync",
+   "what": "the camera pushes into the phone: the application",
+   "x": 690
+  },
+  {
+   "id": "s07.form.scroll",
+   "t": 40.417,
+   "frame": 970,
+   "kind": "foley",
+   "what": "the form scrolls up to \"Referred by\" (8 drawings): a faint scroll tick if any",
+   "x": 690,
+   "anchor": "S7_10 recommended"
+  },
+  {
+   "id": "s07.photo.reveal",
+   "t": 43.167,
+   "frame": 1036,
+   "kind": "sync",
+   "what": "her photo pops into the referral field on \"She\" (no sound; the music is out)",
+   "x": 600,
+   "anchor": "S7_11 She"
+  },
+  {
+   "id": "s07.final.push",
+   "t": 43.75,
+   "frame": 1050,
+   "kind": "sync",
+   "what": "the camera pushes into her photo until it is the close-up (lands 44.583 s)",
+   "x": 560
+  },
+  {
+   "id": "s07.cut.FINAL",
+   "t": 44.583,
+   "frame": 1070,
+   "kind": "cut",
+   "what": "the push into her referral photo lands on the close-up: the clip's frames 0-47; the last frame loops to the first"
+  },
+  {
+   "id": "s07.final.clip",
+   "t": 44.583,
+   "frame": 1070,
+   "kind": "sync",
+   "what": "THE FINAL MATCH (café chatter only; the last blink finishes in silence): THE CLIP, frames 1070-1117 = the Short's frames 0-47 exactly (picture byte-identical; her lids shut on frames 1096-1097)",
+   "x": 540
+  },
+  {
+   "id": "s07.end",
+   "t": 46.583,
+   "frame": 1118,
+   "kind": "cut",
+   "what": "the end: frame 1117 is the clip's frame 47, which flows into frame 0 (the Short loops)",
+   "x": 540
+  }
+ ],
+ "clipUses": [
+  {
+   "id": "open",
+   "f0": 0
+  },
+  {
+   "id": "replay",
+   "f0": 298
+  },
+  {
+   "id": "face1",
+   "f0": 704
+  },
+  {
+   "id": "face2",
+   "f0": 788
+  },
+  {
+   "id": "final",
+   "f0": 1070
+  }
+ ],
+ "T": {
+  "wide": 2,
+  "slide": 2.417,
+  "land": 2.917,
+  "up": 3.667,
+  "nod": 4.75,
+  "blink1": 5.583,
+  "push": 6.583,
+  "fold": 7.583,
+  "glint": 8.083,
+  "ring": 9.167,
+  "look": 11.083,
+  "stack": 14.417,
+  "replay": 12.417,
+  "click": 15.5,
+  "merge": 16.083,
+  "film": 18.417,
+  "inStrip": 18.833,
+  "peek": 18.917,
+  "src": 18.917,
+  "run0": 19.417,
+  "never": 23.5,
+  "dupLand": 26.833,
+  "dupGo": 26.5,
+  "run1": 26.333,
+  "dog1": 27.75,
+  "face1": 29.333,
+  "dog2": 31.333,
+  "face2": 32.833,
+  "pair": 34.833,
+  "kule": 37.333,
+  "back": 38.917,
+  "scrape": 39.25,
+  "push2": 39.75,
+  "scroll": 40.417,
+  "reveal": 43.167,
+  "match": 43.75,
+  "final": 44.583,
+  "end": 46.583,
+  "frames": 1118
+ }
+}

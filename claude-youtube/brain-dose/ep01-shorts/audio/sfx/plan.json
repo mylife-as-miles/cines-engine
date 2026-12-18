@@ -533,7 +533,8 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short01: the guard flicks the three invitation cards",
-  "why_short05_06": "short05: the thirty frames settle like playing cards"
+  "why_short05_06": "short05: the thirty frames settle like playing cards",
+  "why_short07_08": "short07: the paper flick as the offer folds back (rank.json 'paper_flick', ep_card1 99 %, z +3.4)"
  },
  "card_2": {
   "file": "../ep01/audio/sfx/card_2.flac",
@@ -587,7 +588,8 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short01: a card lands, soft",
-  "why_short05_06": "short05: a frame lands, soft"
+  "why_short05_06": "short05: a frame lands, soft",
+  "why_short07_08": "short07: the duplicate print lands on 'They did'; short08: 'Shrinking doors' drops in after the empty row"
  },
  "pen": {
   "file": "../ep01/audio/sfx/pen.flac",
@@ -838,7 +840,8 @@
   "reused_from": "ep01/audio/sfx",
   "why_here": "short01 and short03: the room tone",
   "why_short04": "short04: the tea room's soft tone, the cold open, Sam alone and the payoff",
-  "why_short05_06": "short05: the gallery's tone, returning at 31.5 s; short06: the gallery"
+  "why_short05_06": "short05: the gallery's tone, returning at 31.5 s; short06: the gallery",
+  "why_short07_08": "short07: the cream paper's quiet room; short08: the hallway"
  },
  "hush": {
   "file": "../ep01/audio/sfx/hush.flac",
@@ -979,7 +982,8 @@
   "peak_s": 0.149,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short02: the calendar square cleared; short03: a card to the done pile"
+  "why_here": "short02: the calendar square cleared; short03: a card to the done pile",
+  "why_short07_08": "short07: the portrait slides into the filmstrip, the stacked copies slide together, the second print peeks out"
  },
  "cal_pop": {
   "file": "../ep01/audio/sfx/cal_pop.flac",
@@ -1031,7 +1035,8 @@
   "peak_s": 0.205,
   "bed": false,
   "reused_from": "ep01/audio/sfx",
-  "why_here": "short02: the phone buzzes"
+  "why_here": "short02: the phone buzzes",
+  "why_short07_08": "short07: the one phone buzz as the phone stops in front of her (rank.json 'phone_buzz', ep_buzz 100 %, z +6.1)"
  },
  "whoosh_soft": {
   "file": "../ep01/audio/sfx/whoosh_soft.flac",
@@ -1068,7 +1073,8 @@
   "reused_from": "ep01/audio/sfx",
   "why_here": "short03: a tiny tick",
   "why_short04": "short04: the research canvas ticks (the password dots, source card [2], the three findings)",
-  "why_short05_06": "short05: the two offset clicks as the labels settle; short06: the restrained ticks"
+  "why_short05_06": "short05: the two offset clicks as the labels settle; short06: the restrained ticks",
+  "why_short07_08": "short07: the source card, KULESHOV EFFECT; short08: the source card, 7.47 and 16.70 land"
  },
  "tick_2": {
   "file": "../ep01/audio/sfx/tick_2.flac",
@@ -1088,7 +1094,8 @@
   "reused_from": "ep01/audio/sfx",
   "why_here": "short03: another tick",
   "why_short04": "short04: the other canvas tick, so runs alternate",
-  "why_short05_06": "short05: the second click; short06: the second tick"
+  "why_short05_06": "short05: the second click; short06: the second tick",
+  "why_short07_08": "short07: NO REPEATS, the form's scroll; short08: 100 CLICKS, the three 3\u00a2 tags"
  },
  "flip": {
   "file": "../ep01/audio/sfx/flip.flac",
@@ -1464,5 +1471,272 @@
   "bed": false,
   "reused_from": "ep01/audio/sfx",
   "why_here": "short05: BEAUTY, DEPTH and VALUE unfold, three light paper folds"
+ },
+ "dry_click": {
+  "file": "audio/sfx/dry_click.flac",
+  "variant": "dry_click/key1",
+  "made_by": {
+   "sound": "tick/key",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "one single dry click, a small hard mechanical click",
+  "earshot": "100 %, z +4.6 against a drip of water, a gunshot, a door knock, a bell ringing",
+  "why": "short07: one dry click as the two stacked takes' eyelids close on the same frame: the bright top of a key press, 50 ms (100 %, z +4.6)",
+  "dur_s": 0.054,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "latch": {
+  "file": "audio/sfx/latch.flac",
+  "variant": "latch/opening1_cut",
+  "made_by": {
+   "layers": [
+    {
+     "sound": "door/opening",
+     "seed": 1,
+     "b": 0.32
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a door handle turned and its latch clicking open, a small metal clack",
+  "earshot": "98 %, z +2.2 against a gunshot, a light switch, keys jingling, a camera shutter",
+  "why": "short08: the three door handles turn: the first 0.32 s of a door opening, handle and latch (98 %, z +2.2; every plain latch read as a light switch, as Ep01's did); the mixer varies its speed per door, and it is the click of the handle taps too",
+  "dur_s": 0.32,
+  "peak_s": 0.09,
+  "bed": false
+ },
+ "type_key": {
+  "file": "audio/sfx/type_key.flac",
+  "variant": "type_key/tw4_main",
+  "made_by": {
+   "layers": [
+    {
+     "sound": "typewriter/key",
+     "seed": 4,
+     "size": 0.3,
+     "a": 0.2,
+     "b": 0.4
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a single typewriter key struck",
+  "earshot": "100 %, z +5.7 against a computer keyboard key, a gunshot, a clock ticking, a door knock",
+  "why": "short08: 'Start that novel': one strike of a typewriter key (typewriter/key is a run of three; its loudest, 0.2 s: 100 %, z +5.7)",
+  "dur_s": 0.197,
+  "peak_s": 0.027,
+  "bed": false
+ },
+ "piano_note": {
+  "file": "audio/sfx/piano_note.flac",
+  "variant": "piano_note/grand_D5",
+  "made_by": {
+   "sound": "note/grand_piano",
+   "seed": 1,
+   "pitch": "D5",
+   "dur": 3.0
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a single soft piano note",
+  "earshot": "100 %, z +4.9 against a bell ringing, a guitar string plucked, a xylophone note, a doorbell",
+  "why": "short08: 'Play piano': one grand piano note, D5, the fifth of the hallway's music (N3, G major, +3 cents) (100 %, z +4.9)",
+  "dur_s": 3.23,
+  "peak_s": 0.016,
+  "bed": false
+ },
+ "crust": {
+  "file": "audio/sfx/crust.flac",
+  "variant": "crust/build_twig",
+  "made_by": {
+   "recipe": {
+    "name": "crust_twig_bite",
+    "layers": [
+     {
+      "sound": "twigs/snap"
+     },
+     {
+      "sound": "apple/bite",
+      "gain": 12.0
+     }
+    ]
+   },
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a crusty loaf of bread broken open, the crisp crust crackling",
+  "earshot": "89 %, z +4.0 against paper being crumpled, a fire crackling, footsteps on gravel, a twig snapping",
+  "why": "short08: 'Bake bread': the crust cracking, built by earshot (twig snaps over an apple bite, its recipe inline in LIB) (89 %, z +4.0; against a plate breaking, a crate, a bite, a squelch and dry leaves 94 %, z +4.4, where every crunch and the crate read as a crate or a squelch)",
+  "dur_s": 1.027,
+  "peak_s": 0.272,
+  "bed": false
+ },
+ "creak_short": {
+  "file": "audio/sfx/creak_short.flac",
+  "variant": "creak_short/door3",
+  "made_by": {
+   "layers": [
+    {
+     "sound": "door/creak",
+     "seed": 3,
+     "a": 0.4,
+     "b": 1.0
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a short wooden creak, a door frame flexing",
+  "earshot": "100 %, z +3.8 against a door slamming, a squeaky toy, a violin note, a bird chirping",
+  "why": "short08: a short wooden creak under 'Quick' as the other two frames pinch in: 0.4-1.0 s of a door's creak (100 %, z +3.8)",
+  "dur_s": 0.6,
+  "peak_s": 0.047,
+  "bed": false
+ },
+ "hall_tick": {
+  "file": "audio/sfx/hall_tick.flac",
+  "variant": "hall_tick/sh_tt_one",
+  "made_by": {
+   "layers": [
+    {
+     "sfx": "clock_tt",
+     "b": 0.45
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a wall clock ticking once, a small mechanical tick",
+  "earshot": "99 %, z +3.4 against a drip of water, a finger snap, a wooden knock, a typewriter key",
+  "why": "short08: the hall clock's tick, paired with each handle tap and left the final second: the tick of Short 03's tick-tock, 0.45 s (99 %, z +3.4; a tick alone read as a drip)",
+  "dur_s": 0.44,
+  "peak_s": 0.009,
+  "bed": false
+ },
+ "mouse_click": {
+  "file": "audio/sfx/mouse_click.flac",
+  "variant": "mouse_click/mouse3",
+  "made_by": {
+   "sound": "click/mouse",
+   "seed": 3
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a computer mouse button clicked",
+  "earshot": "96 %, z +3.4 against a light switch, a ballpoint pen clicked, a gunshot, a clock ticking",
+  "why": "short08: the study's mouse click that replaces the latch, press and release (96 %, z +3.4)",
+  "dur_s": 0.319,
+  "peak_s": 0.126,
+  "bed": false
+ },
+ "coin": {
+  "file": "audio/sfx/coin.flac",
+  "variant": "coin/metal2",
+  "made_by": {
+   "sound": "tick/metal",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a coin dropped onto a small pile of coins, a bright metal clink",
+  "earshot": "100 %, z +4.1 against a bell ringing, keys jingling, a glass breaking, a video game coin pickup",
+  "why": "short08: a coin onto the pile, only on a paying click: one small clink, 0.4 s (100 %, z +4.1; the coin drops read as a video game coin)",
+  "dur_s": 0.407,
+  "peak_s": 0.006,
+  "bed": false
+ },
+ "cafe": {
+  "file": "../ep01/audio/sfx/cafe.flac",
+  "variant": "cafe/busy2",
+  "made_by": {
+   "sound": "cafe/busy",
+   "seed": 2,
+   "dur": 20,
+   "energy": -0.5
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a quiet neighbourhood caf\u00e9: a soft murmur of a few people, cups and saucers, a coffee machine far off",
+  "earshot": "89 %, z +5.0 against a busy train station, a loud bar, rain falling, a crowd cheering",
+  "why": "the caf\u00e9 (89 %, z +5.0): a quiet murmur, cups; nothing in it says France",
+  "dur_s": 20.0,
+  "peak_s": 12.15,
+  "bed": true,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short07: the caf\u00e9 chatter, the room tone under the caf\u00e9, its replay (the same samples) and the return"
+ },
+ "scrape": {
+  "file": "../ep01/audio/sfx/scrape.flac",
+  "variant": "scrape/panel2",
+  "made_by": {
+   "sound": "slide/panel",
+   "seed": 2
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a paper block shoved along a floor, a short scrape",
+  "earshot": "98 %, z +3.8 against a car skidding, a door creaking, paper tearing, a sword swing",
+  "why": "the block shoved to the next Saturday (98 %, z +3.8)",
+  "dur_s": 0.527,
+  "peak_s": 0.097,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short07: the soft scrape of a cup back in the caf\u00e9 (rank.json 'cup_scrape', ep_scrape 100 %, z +4.1)"
+ },
+ "skid": {
+  "file": "audio/sfx/skid.flac",
+  "variant": "skid/sweep_stop",
+  "made_by": {
+   "layers": [
+    {
+     "sound": "slide/sweep",
+     "seed": 2,
+     "size": 0.3
+    },
+    {
+     "ep01": "sock_2",
+     "at": 0.26,
+     "db": -4
+    }
+   ]
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "trainers skidding to a stop on a hallway carpet, a short soft scuff",
+  "earshot": "79 %, z +2.5 against a car braking, a broom sweeping, a whoosh, a door creaking",
+  "why": "short08's cold open: her trainers skid to a stop on the hall carpet: a soft sweep, then Ep01's sock_2 as the stop (79 %, z +2.5; every swipe and slide alone read as a whoosh)",
+  "dur_s": 0.697,
+  "peak_s": 0.274,
+  "bed": false
+ },
+ "slide": {
+  "file": "../ep01/audio/sfx/slide.flac",
+  "variant": "slide/panel1",
+  "made_by": {
+   "sound": "slide/panel",
+   "seed": 1
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a small wooden table pushed across a floor, a short smooth slide",
+  "earshot": "98 %, z +3.7 against a drawer opening, a door creaking, a car skidding, a gust of wind",
+  "why": "the table slid off by a fingertip (98 %, z +3.7); the glides read as wind",
+  "dur_s": 0.542,
+  "peak_s": 0.136,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short07: the phone slides across the caf\u00e9 table"
+ },
+ "sock_2": {
+  "file": "../ep01/audio/sfx/sock_2.flac",
+  "variant": "sock/board2",
+  "made_by": {
+   "sound": "step/floorboard",
+   "seed": 2,
+   "hard": -0.9,
+   "size": -0.5
+  },
+  "source": "earshot make (no network, no paid generation)",
+  "want": "a soft footstep in socks on a wooden floor, a muffled pad",
+  "earshot": "84 %, z +2.6 against a door knock, a drum hit, a footstep in hard shoes, a heartbeat",
+  "why": "a second sock step, another design (84 %, z +2.6)",
+  "dur_s": 0.459,
+  "peak_s": 0.016,
+  "bed": false,
+  "reused_from": "ep01/audio/sfx",
+  "why_here": "short08: the stop at the end of the carpet skid (a layer of `skid`)"
  }
 }

@@ -1,0 +1,529 @@
+{
+ "file": "short07/audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 45.05,
+ "target_s": 45,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's)",
+ "head_s": 0.3,
+ "tail_s": 2.0,
+ "gap_s": 0.4,
+ "row_gap_s": 0.55,
+ "sentence_gap_range_s": [
+  0.35,
+  0.75
+ ],
+ "beat_s": {
+  "S7_8": 0.8
+ },
+ "holds": {
+  "S7_6": {
+   "gap_s": 1.2,
+   "why": "page 1: the same beat before \"They did.\" as before \"She did.\" (the duplicate lands on it)",
+   "max_s": null
+  },
+  "S7_10": {
+   "gap_s": 1.2,
+   "why": "page 1: the same beat before \"She did.\" as before \"They did.\" (the photo is revealed on it)",
+   "max_s": null
+  }
+ },
+ "level": {
+  "how": "each line 70 % of the way to the median loud level of short07's own picks (its own batch, so Shorts 01-03 never change); one peak gain, the peak at -3 dBFS; the mix sets the level",
+  "peak_dbfs": -3.0
+ },
+ "pace": {
+  "words": 98,
+  "speech_s": 42.75,
+  "wpm_first_to_last_word": 137.5,
+  "wpm_explanatory_rows_median": 178.9,
+  "target_wpm": [
+   150,
+   155
+  ],
+  "how": "words / (first word start to last word end), per script row and over the Short"
+ },
+ "rows": [
+  {
+   "row": "00:00.0-02.4",
+   "pdf": "00:00.0-02.4",
+   "speech_t0": 0.3,
+   "speech_t1": 1.86,
+   "words": 5,
+   "wpm": 192.3,
+   "explanatory": false,
+   "lines": [
+    "S7_1"
+   ]
+  },
+  {
+   "row": "00:02.4-06.6",
+   "pdf": "00:02.4-06.6",
+   "speech_t0": 2.4,
+   "speech_t1": 5.04,
+   "words": 10,
+   "wpm": 227.3,
+   "explanatory": false,
+   "lines": [
+    "S7_2"
+   ]
+  },
+  {
+   "row": "00:06.6-11.0",
+   "pdf": "00:06.6-11.0",
+   "speech_t0": 6.24,
+   "speech_t1": 9.7,
+   "words": 10,
+   "wpm": 173.4,
+   "explanatory": false,
+   "lines": [
+    "S7_3"
+   ]
+  },
+  {
+   "row": "00:11.0-14.5",
+   "pdf": "00:11.0-14.5",
+   "speech_t0": 10.9,
+   "speech_t1": 14.27,
+   "words": 7,
+   "wpm": 124.6,
+   "explanatory": false,
+   "lines": [
+    "S7_4"
+   ]
+  },
+  {
+   "row": "00:14.5-18.2",
+   "pdf": "00:14.5-18.2",
+   "speech_t0": 14.67,
+   "speech_t1": 17.27,
+   "words": 8,
+   "wpm": 184.6,
+   "explanatory": false,
+   "lines": [
+    "S7_5"
+   ]
+  },
+  {
+   "row": "00:18.2-26.5",
+   "pdf": "00:18.2-26.5",
+   "speech_t0": 18.2,
+   "speech_t1": 24.72,
+   "words": 20,
+   "wpm": 184.0,
+   "explanatory": true,
+   "lines": [
+    "S7_6"
+   ]
+  },
+  {
+   "row": "00:26.5-27.8",
+   "pdf": "00:26.5-27.8",
+   "speech_t0": 25.92,
+   "speech_t1": 26.31,
+   "words": 2,
+   "wpm": 307.7,
+   "explanatory": false,
+   "lines": [
+    "S7_7"
+   ]
+  },
+  {
+   "row": "00:27.8-36.8",
+   "pdf": "00:27.8-36.8",
+   "speech_t0": 27.51,
+   "speech_t1": 34.76,
+   "words": 21,
+   "wpm": 173.8,
+   "explanatory": true,
+   "lines": [
+    "S7_8"
+   ]
+  },
+  {
+   "row": "00:36.8-39.0",
+   "pdf": "00:36.8-39.0",
+   "speech_t0": 35.96,
+   "speech_t1": 37.31,
+   "words": 4,
+   "wpm": 177.8,
+   "explanatory": false,
+   "lines": [
+    "S7_9"
+   ]
+  },
+  {
+   "row": "00:39.0-43.1",
+   "pdf": "00:39.0-43.1",
+   "speech_t0": 38.51,
+   "speech_t1": 41.43,
+   "words": 9,
+   "wpm": 184.9,
+   "explanatory": false,
+   "lines": [
+    "S7_10"
+   ]
+  },
+  {
+   "row": "00:43.1-45.0",
+   "pdf": "00:43.1-45.0",
+   "speech_t0": 42.63,
+   "speech_t1": 43.05,
+   "words": 2,
+   "wpm": 285.7,
+   "explanatory": false,
+   "lines": [
+    "S7_11"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "S7_1",
+   "row": "00:00.0-02.4",
+   "kind": "question",
+   "text": "Is she happy for you?",
+   "style": "gentle, warm, a quiet question to one person, as a friend would ask it, low and even",
+   "t0": 0.3,
+   "t1": 1.89,
+   "speech_t0": 0.3,
+   "speech_t1": 1.86,
+   "gap_before_s": 0.3,
+   "take": "audio/vo/takes/S7_1_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S7_1_t2.wav",
+    "audio/vo/takes/S7_1_t3.wav"
+   ],
+   "why": "pitch high 108.2 Hz",
+   "gain_db": -0.38,
+   "cue_s": 0.0,
+   "cue_off_s": 0.3,
+   "tightened": [
+    {
+     "at": 0.47,
+     "was_s": 0.47,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S7_2",
+   "row": "00:02.4-06.6",
+   "kind": "hook",
+   "text": "You just told your best friend you got the job.",
+   "style": "calm, warm, plain, telling one person",
+   "t0": 2.4,
+   "t1": 5.16,
+   "speech_t0": 2.4,
+   "speech_t1": 5.04,
+   "gap_before_s": 0.54,
+   "take": "audio/vo/takes/S7_2_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S7_2_t2.wav",
+    "audio/vo/takes/S7_2_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.29,
+   "gap_why": "lands near the PDF cue 2.4 s, the gap held in 0.40-1.20 s",
+   "cue_s": 2.4,
+   "cue_off_s": 0.0
+  },
+  {
+   "id": "S7_3",
+   "row": "00:06.6-11.0",
+   "kind": "dry",
+   "text": "I left out one detail. She was the other finalist.",
+   "style": "plain, matter-of-fact, an ordinary delivery, not ominous",
+   "t0": 6.2,
+   "t1": 9.8,
+   "speech_t0": 6.24,
+   "speech_t1": 9.7,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S7_3_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S7_3_t1.wav",
+    "audio/vo/takes/S7_3_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.99,
+   "gap_why": "lands near the PDF cue 6.6 s, the gap held in 0.40-1.20 s",
+   "cue_s": 6.6,
+   "cue_off_s": -0.36,
+   "tightened": [
+    {
+     "at": 1.56,
+     "was_s": 0.58,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "She",
+     "read_s": 0.74,
+     "now_s": 0.74,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S7_4",
+   "row": "00:11.0-14.5",
+   "kind": "question",
+   "text": "Look again. Does that smile feel different?",
+   "style": "neutral, plain, a quiet question to one person, low and even",
+   "t0": 10.9,
+   "t1": 14.287,
+   "speech_t0": 10.9,
+   "speech_t1": 14.27,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S7_4_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S7_4_t1.wav",
+    "audio/vo/takes/S7_4_t2.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.58,
+   "gap_why": "lands near the PDF cue 11.0 s, the gap held in 0.40-1.20 s",
+   "cue_s": 11.0,
+   "cue_off_s": -0.1,
+   "tightened": [
+    {
+     "at": 0.78,
+     "was_s": 0.64,
+     "now_s": 0.248
+    },
+    {
+     "at": 1.94,
+     "was_s": 0.37,
+     "now_s": 0.251
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Does",
+     "read_s": 0.86,
+     "now_s": 0.75,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S7_5",
+   "row": "00:14.5-18.2",
+   "kind": "dry",
+   "text": "Watch the blink. I only animated her once.",
+   "style": "neutral, plain, matter-of-fact, an ordinary delivery",
+   "t0": 14.65,
+   "t1": 17.29,
+   "speech_t0": 14.67,
+   "speech_t1": 17.27,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S7_5_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S7_5_t1.wav",
+    "audio/vo/takes/S7_5_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.62,
+   "gap_why": "lands near the PDF cue 14.5 s, the gap held in 0.40-1.20 s",
+   "cue_s": 14.5,
+   "cue_off_s": 0.17,
+   "tightened": [
+    {
+     "at": 0.85,
+     "was_s": 0.31,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "I",
+     "read_s": 0.56,
+     "now_s": 0.56,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S7_6",
+   "row": "00:18.2-26.5",
+   "kind": "explain",
+   "text": "In two thousand six, Dean Mobbs, Nikolaus Weiskopf and their team told volunteers they'd never see the same face twice.",
+   "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf",
+   "t0": 18.2,
+   "t1": 24.745,
+   "speech_t0": 18.2,
+   "speech_t1": 24.72,
+   "gap_before_s": 0.93,
+   "take": "audio/vo/takes/S7_6_t4.wav",
+   "alternates": [
+    "audio/vo/takes/S7_6_t1.wav",
+    "audio/vo/takes/S7_6_t2.wav",
+    "audio/vo/takes/S7_6_t3.wav",
+    "audio/vo/takes/S7_6_t5.wav",
+    "audio/vo/takes/S7_6_t6.wav"
+   ],
+   "why": "best score",
+   "gain_db": -4.62,
+   "gap_why": "lands near the PDF cue 18.2 s, the gap held in 0.40-1.20 s",
+   "cue_s": 18.2,
+   "cue_off_s": 0.0
+  },
+  {
+   "id": "S7_7",
+   "row": "00:26.5-27.8",
+   "kind": "dry",
+   "text": "They did.",
+   "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+   "t0": 25.92,
+   "t1": 26.469,
+   "speech_t0": 25.92,
+   "speech_t1": 26.31,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S7_7_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S7_7_t2.wav",
+    "audio/vo/takes/S7_7_t3.wav"
+   ],
+   "why": "timbre 6.36 dB off",
+   "gain_db": -3.52,
+   "gap_why": "page 1: the same beat before \"They did.\" as before \"She did.\" (the duplicate lands on it)",
+   "cue_s": 26.5,
+   "cue_off_s": -0.58
+  },
+  {
+   "id": "S7_8",
+   "row": "00:27.8-36.8",
+   "kind": "explain",
+   "text": "Volunteers watched a clip, then judged how someone felt. Change the clip, and people read different emotions into the same face.",
+   "style": "clear, matter-of-fact",
+   "t0": 27.4,
+   "t1": 34.8,
+   "speech_t0": 27.51,
+   "speech_t1": 34.76,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S7_8_t5.wav",
+   "alternates": [
+    "audio/vo/takes/S7_8_t1.wav",
+    "audio/vo/takes/S7_8_t2.wav",
+    "audio/vo/takes/S7_8_t3.wav",
+    "audio/vo/takes/S7_8_t4.wav",
+    "audio/vo/takes/S7_8_t6.wav"
+   ],
+   "why": "the scored pick, kept with its flag: t5 is the one take of six that says 'Change the clip' (t1-t4 and t6: 'Changed', heard so by Whisper and by wav2vec2 both); it reads 3.41 w/s, 0.16 above the band, and the line's 9 s row leaves the gap after it room",
+   "gain_db": -4.3,
+   "gap_why": "lands near the PDF cue 27.8 s, the gap held in 0.40-1.20 s",
+   "cue_s": 27.8,
+   "cue_off_s": -0.29,
+   "tightened": [
+    {
+     "at": 3.21,
+     "was_s": 0.58,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Change",
+     "read_s": 0.8,
+     "now_s": 0.8,
+     "beat": true
+    }
+   ]
+  },
+  {
+   "id": "S7_9",
+   "row": "00:36.8-39.0",
+   "kind": "term",
+   "text": "That's the Kuleshov effect.",
+   "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF",
+   "t0": 35.95,
+   "t1": 37.458,
+   "speech_t0": 35.96,
+   "speech_t1": 37.31,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S7_9_t5.wav",
+   "alternates": [
+    "audio/vo/takes/S7_9_t1.wav",
+    "audio/vo/takes/S7_9_t2.wav",
+    "audio/vo/takes/S7_9_t3.wav",
+    "audio/vo/takes/S7_9_t4.wav",
+    "audio/vo/takes/S7_9_t6.wav"
+   ],
+   "why": "the scored pick, kept with its flag: Kuleshov ends on /v/ (koo-lih-SHAHV) in t5, where the guide has SHOFF; of six takes only t3 (breathy, 11 of 88 frames voiced) and t4 (115 Hz, timbre 4.57 dB off) end on /f/. No take puts the stress on SHOFF: in all six the first vowel, KOO, is the loudest. t4 is the alternate if the /f/ matters more than the pitch",
+   "gain_db": -3.27,
+   "gap_why": "lands near the PDF cue 36.8 s, the gap held in 0.40-1.20 s",
+   "cue_s": 36.8,
+   "cue_off_s": -0.84
+  },
+  {
+   "id": "S7_10",
+   "row": "00:39.0-43.1",
+   "kind": "question",
+   "text": "Oh, and guess who recommended you for the job?",
+   "style": "gentle, a quiet question to one person, a casual afterthought, low and even",
+   "t0": 38.43,
+   "t1": 41.53,
+   "speech_t0": 38.51,
+   "speech_t1": 41.43,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S7_10_t1.wav",
+   "alternates": [
+    "audio/vo/takes/S7_10_t2.wav",
+    "audio/vo/takes/S7_10_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.6,
+   "gap_why": "lands near the PDF cue 39.0 s, the gap held in 0.40-1.20 s",
+   "cue_s": 39.0,
+   "cue_off_s": -0.49,
+   "tightened": [
+    {
+     "at": 0.45,
+     "was_s": 0.39,
+     "now_s": 0.25
+    },
+    {
+     "at": 1.08,
+     "was_s": 0.31,
+     "now_s": 0.25
+    }
+   ]
+  },
+  {
+   "id": "S7_11",
+   "row": "00:43.1-45.0",
+   "kind": "dry",
+   "text": "She did.",
+   "style": "quiet, plain, matter-of-fact, an ordinary delivery",
+   "t0": 42.6,
+   "t1": 43.129,
+   "speech_t0": 42.63,
+   "speech_t1": 43.05,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S7_11_t6.wav",
+   "alternates": [
+    "audio/vo/takes/S7_11_t1.wav",
+    "audio/vo/takes/S7_11_t2.wav",
+    "audio/vo/takes/S7_11_t3.wav",
+    "audio/vo/takes/S7_11_t4.wav",
+    "audio/vo/takes/S7_11_t5.wav"
+   ],
+   "why": "the author: 'They did.' and 'She did.' the same quiet rhythm. Every take of the six is flagged, so the pick is the one nearest S7_7's pick (t1: They 0.22 s, did 0.18 s, did 105 -> 103 Hz). t6: She 0.21 s, did 0.22 s (0.05 s from it in all), 'did' falls 123 -> 110 Hz, Whisper writes 'She did.'; its timbre and earshot sit level with t1's (6.2 dB vs 6.36, z 1.98 vs 1.97). t5's rhythm is closer still (0.02 s) but it is the loudest and brightest read (timbre 8.04 dB off, z 1.37): not quiet. t1 is heard as 'She did?', t2 and t4 rise on 'did' (to 116 and 109 Hz), t3 rises to 155 Hz on it. pyin's 'no voicing' on t3-t5 is its 60 Hz floor and short frame on a half-second take: at 35 Hz with a 2048 frame they read 114-117 Hz. Every 'She did.' sits higher than 'They did.' (t6 about 118 Hz against 97): a drift kept, the retake round spent",
+   "gain_db": -2.22,
+   "gap_why": "page 1: the same beat before \"She did.\" as before \"They did.\" (the photo is revealed on it)",
+   "cue_s": 43.1,
+   "cue_off_s": -0.47
+  }
+ ],
+ "md5_f32": "ca5fcdaf50f37154cff31ca63d8f941c",
+ "whisper": {
+  "word_errors": 1,
+  "words": 98,
+  "ops": [
+   "change->changed"
+  ],
+  "text": "Is she happy for you? You just told your best friend you got the job. I left out one detail. She was the other finalist. Look again. Does that smile feel different? Watch the blink. I only animated her once. In 2006, Dean Mobs, Nicholas Vyskov, and their team told volunteers they'd never see the same face twice. They did. Volunteers watched a clip, then judged how someone felt. Changed the clip, and people read different emotions into the same face. That's the Kuleshov effect. Oh, and guess who recommended you for the job? She did."
+ }
+}

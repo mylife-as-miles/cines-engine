@@ -43,6 +43,22 @@
    "standalone": true,
    "source": "script/Brain_Dose_Short_06_Voiceover.txt (the clean narration, verbatim) and script/Brain_Dose_Sam_Shorts_05_06_Production_Scripts.pdf (page 2, the rows; page 3, the voice direction). One line per paragraph of the clean narration, each inside one PDF row (the row field). Curly apostrophes written straight, the double quotes kept; the year is written as words and said as written. Requested on its own budget (tools/vo_shorts.py short06), counted in the same ledger.",
    "direction": "one calm baritone; each question read to one person; 'Now he's doing maths' matter-of-fact; 'Six percent' stands alone (a hold after S6_6); the second half of 'I should've done that by now' softer; the last question ends by about 41.0 s, then 3 s of silence. Names: Bellaiche bel-ESH, Ziva ZEE-vuh, Kunda KOON-duh"
+  },
+  "short07": {
+   "title": "Can You Really Read Someone's Face?",
+   "target_s": 45,
+   "words": 98,
+   "standalone": true,
+   "source": "script/Brain_Dose_Short_07_Voiceover.txt (the clean narration, verbatim) and script/Brain_Dose_Shorts_07_08_Production_Scripts.pdf (page 1, the cue rows and the performance note). One line per paragraph of the clean narration, each its own PDF row (the row field: its cue to the next cue); the gaps land each line near its cue. Curly apostrophes written straight; the year is written as words and said as written. Requested on its own budget (tools/vo_shorts.py short07), counted in the same ledger.",
+   "direction": "one calm baritone (the Brain Dose narrator); the first question asked as a friend would; the replay (S7_4-S7_5) neutral; 'They did.' and 'She did.' the same quiet rhythm (the same style, word for word); the last blink finishes in silence (2.0 s after 'She did.', the 48-frame close-up). Names: Dean Mobbs MOBBS, Nikolaus Weiskopf NIK-oh-lus VICE-kopf, Kuleshov koo-leh-SHOFF; 'two thousand six' as written"
+  },
+  "short08": {
+   "title": "Why You Want to Do Everything but Do Nothing",
+   "target_s": 46,
+   "words": 100,
+   "standalone": true,
+   "source": "script/Brain_Dose_Short_08_Voiceover.txt (the clean narration, verbatim) and script/Brain_Dose_Shorts_07_08_Production_Scripts.pdf (page 3, the cue rows and the performance note). One line per paragraph of the clean narration, each its own PDF row (the row field: its cue to the next cue); the gaps land each line near its cue. Curly apostrophes written straight; the year is written as words and said as written. Requested on its own budget (tools/vo_shorts.py short08), counted in the same ledger.",
+   "direction": "one calm baritone; start like a game; half a beat after each offer (Start that novel. Play piano. Bake bread.); 'She did it' with quiet pride; 0.4-0.6 s before 'And she spent her whole hour in the hallway.' (the camera pulls back); the final second to the clock. Names: Jiwoong Shin JEE-woong SHIN, Dan Ariely AIR-ee-lee; 'two thousand four' as written"
   }
  },
  "pauses": [],
@@ -550,6 +566,182 @@
    "kind": "question",
    "text": "When did someone else's birthday become your deadline?",
    "style": "gentle, a quiet question to one person, low and even"
+  },
+  {
+   "id": "S7_1",
+   "short": "short07",
+   "row": "00:00.0-02.4",
+   "kind": "question",
+   "text": "Is she happy for you?",
+   "style": "gentle, warm, a quiet question to one person, as a friend would ask it, low and even"
+  },
+  {
+   "id": "S7_2",
+   "short": "short07",
+   "row": "00:02.4-06.6",
+   "kind": "hook",
+   "text": "You just told your best friend you got the job.",
+   "style": "calm, warm, plain, telling one person"
+  },
+  {
+   "id": "S7_3",
+   "short": "short07",
+   "row": "00:06.6-11.0",
+   "kind": "dry",
+   "text": "I left out one detail. She was the other finalist.",
+   "style": "plain, matter-of-fact, an ordinary delivery, not ominous"
+  },
+  {
+   "id": "S7_4",
+   "short": "short07",
+   "row": "00:11.0-14.5",
+   "kind": "question",
+   "text": "Look again. Does that smile feel different?",
+   "style": "neutral, plain, a quiet question to one person, low and even"
+  },
+  {
+   "id": "S7_5",
+   "short": "short07",
+   "row": "00:14.5-18.2",
+   "kind": "dry",
+   "text": "Watch the blink. I only animated her once.",
+   "style": "neutral, plain, matter-of-fact, an ordinary delivery"
+  },
+  {
+   "id": "S7_6",
+   "short": "short07",
+   "row": "00:18.2-26.5",
+   "kind": "explain",
+   "text": "In two thousand six, Dean Mobbs, Nikolaus Weiskopf and their team told volunteers they'd never see the same face twice.",
+   "style": "clear, matter-of-fact; Mobbs is said MOBBS, Nikolaus Weiskopf is said NIK-oh-lus VICE-kopf"
+  },
+  {
+   "id": "S7_7",
+   "short": "short07",
+   "row": "00:26.5-27.8",
+   "kind": "dry",
+   "text": "They did.",
+   "style": "quiet, plain, matter-of-fact, an ordinary delivery"
+  },
+  {
+   "id": "S7_8",
+   "short": "short07",
+   "row": "00:27.8-36.8",
+   "kind": "explain",
+   "text": "Volunteers watched a clip, then judged how someone felt. Change the clip, and people read different emotions into the same face.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S7_9",
+   "short": "short07",
+   "row": "00:36.8-39.0",
+   "kind": "term",
+   "text": "That's the Kuleshov effect.",
+   "style": "clear, matter-of-fact, naming it, low and even; Kuleshov is said koo-leh-SHOFF"
+  },
+  {
+   "id": "S7_10",
+   "short": "short07",
+   "row": "00:39.0-43.1",
+   "kind": "question",
+   "text": "Oh, and guess who recommended you for the job?",
+   "style": "gentle, a quiet question to one person, a casual afterthought, low and even"
+  },
+  {
+   "id": "S7_11",
+   "short": "short07",
+   "row": "00:43.1-45.0",
+   "kind": "dry",
+   "text": "She did.",
+   "style": "quiet, plain, matter-of-fact, an ordinary delivery"
+  },
+  {
+   "id": "S8_1",
+   "short": "short08",
+   "row": "00:00.0-02.8",
+   "kind": "hook",
+   "text": "One free hour. Pick a door.",
+   "style": "playful, like the start of a game, a light invitation to one person, low and even"
+  },
+  {
+   "id": "S8_2",
+   "short": "short08",
+   "row": "00:02.8-05.8",
+   "kind": "hook",
+   "text": "Start that novel. Play piano. Bake bread.",
+   "style": "playful, light, three offers to one person, low and even"
+  },
+  {
+   "id": "S8_3",
+   "short": "short08",
+   "row": "00:05.8-08.5",
+   "kind": "hook",
+   "text": "Quick. The other two are shrinking.",
+   "style": "playful, a little urgent, like a game, low and even"
+  },
+  {
+   "id": "S8_4",
+   "short": "short08",
+   "row": "00:08.5-13.0",
+   "kind": "question",
+   "text": "Would you give up a minute to keep one open?",
+   "style": "gentle, a quiet question to one person, low and even"
+  },
+  {
+   "id": "S8_5",
+   "short": "short08",
+   "row": "00:13.0-14.8",
+   "kind": "question",
+   "text": "How about another?",
+   "style": "gentle, a quiet question to one person, low and even"
+  },
+  {
+   "id": "S8_6",
+   "short": "short08",
+   "row": "00:14.8-22.8",
+   "kind": "explain",
+   "text": "In their two thousand four study, Keeping Doors Open, Jiwoong Shin and Dan Ariely gave players a hundred clicks.",
+   "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee"
+  },
+  {
+   "id": "S8_7",
+   "short": "short08",
+   "row": "00:22.8-28.2",
+   "kind": "explain",
+   "text": "Three rooms. Clicks inside could earn money. Each switch cost a click.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S8_8",
+   "short": "short08",
+   "row": "00:28.2-34.8",
+   "kind": "explain",
+   "text": "With fixed doors, players averaged just over seven switches. With shrinking doors? Nearly seventeen.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S8_9",
+   "short": "short08",
+   "row": "00:34.8-38.7",
+   "kind": "explain",
+   "text": "And every room offered the same average payout.",
+   "style": "clear, matter-of-fact"
+  },
+  {
+   "id": "S8_10",
+   "short": "short08",
+   "row": "00:38.7-41.6",
+   "kind": "closer",
+   "text": "She did it. Every door's open.",
+   "style": "warm, quiet pride, plain"
+  },
+  {
+   "id": "S8_11",
+   "short": "short08",
+   "row": "00:41.6-46.0",
+   "kind": "closer",
+   "text": "And she spent her whole hour in the hallway.",
+   "style": "calm, plain, quiet, an ordinary delivery"
   }
  ]
 }

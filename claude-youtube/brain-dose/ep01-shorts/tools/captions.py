@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Captions: the burned-in, word-by-word caption layer for the Brain Dose Shorts 01-06.
+"""Captions: the burned-in, word-by-word caption layer for the Brain Dose Shorts 01-08.
 
 Run from ep01-shorts/ with python3 (Pillow + numpy + ffmpeg; no Chromium):
 
@@ -82,6 +82,9 @@ SHORTS = {
     # (2026-12-17: US 'labeled'; the voice says the same word either way)
     'short05': {'clean': ['short05_clean.mp4'], 'out': ['short05.mp4'], 'clear_at_cuts': True, 'spell': {'labelled': 'labeled'}},
     'short06': {'clean': ['short06_clean.mp4'], 'out': ['short06.mp4'], 'clear_at_cuts': True},
+    # Shorts 07 and 08 (2026-12-18): as 05 and 06, clearing on the directors' cuts
+    'short07': {'clean': ['short07_clean.mp4'], 'out': ['short07.mp4'], 'clear_at_cuts': True},
+    'short08': {'clean': ['short08_clean.mp4'], 'out': ['short08.mp4'], 'clear_at_cuts': True},
 }
 DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart']

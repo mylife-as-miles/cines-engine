@@ -1,0 +1,442 @@
+{
+ "about": "Short 08, Why You Want to Do Everything but Do Nothing (the director's sheet short08/design/cues.json, ids s08.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short08/audio/vo/words.json; 's08.keep.tick.*' is one cue for each of the sheet's cues that begin so. Pans from the sheet's x (0.3 x (x - 540) / 540). The music is Ep02's N3 (the polite clockwork minuet: celesta, music box, pizzicato strings and harpsichord, G major, 76 BPM in 3/4; a library cue, no new request), in three pieces: from its first note on frame 0 (the open is in motion, 'start like a game') under the doors and the offers, faded out before the first handle tap so the click-and-tick pairs run dry; from a downbeat on the mouse click that turns the hall into the study screen, through the study, the chart and the payout, cut dead on the last mouse click (the click becomes the eight o'clock chime, which rings alone); and its next phrase under the pullback, faded out after 'hallway' so the final second is the clock's alone (the PDF). The hall's room tone carries the hall and the end; the study screen has none.",
+ "status": "final sheet (Sound, 18 Dec 2026): hung on the director's re-timed cues.json (1126 frames, provisional: false, 66 cues: six tap pairs, the clock's last tick s08.tail.tick.47 in the final second) and the recorded vo.wav (46.87 s, 'hallway' ends 44.87 s)",
+ "classes": {
+  "hero": -4.0,
+  "story": -7.0,
+  "small": -12.0,
+  "texture": -19.0
+ },
+ "over_words_db": -5.0,
+ "hp_default": 80,
+ "voice": {
+  "hp": 70,
+  "comp_ratio": 3.0,
+  "comp_below_p95_db": 7.0,
+  "attack_s": 0.004,
+  "release_s": 0.12,
+  "plr_db": 10.0,
+  "deess": {
+   "f": 4500,
+   "pct": 80,
+   "ratio": 1.0,
+   "max_db": 10
+  },
+  "why": "Ep01's chain unchanged (same narrator, model and style annotations), as Shorts 01-06"
+ },
+ "reverb": {
+  "hall": {
+   "rt60_s": 1.6,
+   "predelay_s": 0.02,
+   "lp_hz": 5000,
+   "hp_hz": 150,
+   "why": "the hallway, on the eight o'clock chime"
+  }
+ },
+ "music": {
+  "under_voice_lu": 11.0,
+  "gap_swell_db": 3.0,
+  "ride": 0.3,
+  "dyn": {
+   "ratio": 2.0,
+   "below_p95": 6.0,
+   "att": 0.005,
+   "rel": 0.15,
+   "plr": 10.0
+  },
+  "hold": [
+   [
+    "s08.chart.empty",
+    "s08.chart.row2",
+    -2.0,
+    "the chart's empty row (the PDF: 'Hold an empty row for a beat'): N3 a little lower and no swell in the pause before 'Nearly seventeen', so the beat stays empty"
+   ]
+  ],
+  "duck": [],
+  "pieces": [
+   {
+    "name": "the hall",
+    "take": "N3",
+    "file": "../ep02/audio/score/N3.mp3",
+    "src": [
+     0.4,
+     11.0
+    ],
+    "anchor_src": 0.522,
+    "at": 0.0,
+    "fade_out": [
+     [
+      "s08.keep.click.1",
+      -0.7
+     ],
+     [
+      "s08.keep.click.1",
+      -0.08
+     ]
+    ],
+    "why": "N3's first note (0.534 s in the take, 12 ms of lead-in kept) on frame 0: the open is in motion and starts like a game; under the skid, the three latches, the offers and 'Quick'; faded out over the 0.6 s before the first handle tap, so the click-and-tick pairs, faster and faster, are the only rhythm"
+   },
+   {
+    "name": "the study",
+    "take": "N3",
+    "file": "../ep02/audio/score/N3.mp3",
+    "src": [
+     12.0,
+     36.5
+    ],
+    "anchor_src": 12.005,
+    "snap": true,
+    "at": "s08.study.wipe",
+    "cut": "dead",
+    "cut_at": [
+     "s08.pay.click",
+     -0.02
+    ],
+    "why": "a downbeat of N3 (12.0 s in the take) on the mouse click that turns the hall into the study screen; on under the study, the rooms, the chart and the payout; cut dead on the last mouse click, which becomes the eight o'clock chime"
+   },
+   {
+    "name": "the pullback",
+    "take": "N3",
+    "file": "../ep02/audio/score/N3.mp3",
+    "src": [
+     40.0,
+     47.5
+    ],
+    "anchor_src": 40.008,
+    "snap": true,
+    "at": "s08.hall2.pull",
+    "fade_in_s": 0.5,
+    "fade_out": [
+     "w:S8_11:hallway",
+     [
+      "s08.tail.tick.46",
+      -0.2
+     ]
+    ],
+    "why": "after the chime and 'She did it. Every door's open.' (quiet pride, no music), N3 comes back with the pullback (the sheet's music cue), faded in over 0.5 s; faded out from 'hallway' to just before the last tick, so the final second is the clock's alone (the PDF)"
+   }
+  ]
+ },
+ "beds": [
+  {
+   "sound": "room",
+   "from": 0.0,
+   "to": "s08.study.wipe",
+   "fade_in_s": 0.01,
+   "cut": "dead",
+   "cut_at": "s08.study.wipe",
+   "rel_lu": -33.0,
+   "why": "the hallway's quiet tone (Ep01's room) from frame 0; cut dead on the mouse click that turns the hall into the study screen"
+  },
+  {
+   "sound": "room",
+   "from": "s08.cut.HALL2",
+   "to": "end",
+   "fade_in_s": 0.02,
+   "cut": "dead",
+   "cut_at": "end",
+   "rel_lu": -31.0,
+   "why": "back in the hall on the chime: the tone the clock's last ticks sit in, to the hard cut"
+  }
+ ],
+ "cues": [
+  {
+   "at": "s08.open.skid",
+   "sound": "skid",
+   "class": "small",
+   "align": "start",
+   "delay_s": 0.05,
+   "pan": -0.16,
+   "why": "the PDF: she skids to a stop before the three doors: a soft sweep, its scuff landing on the stop (s08.open.stop, frame 8)"
+  },
+  {
+   "at": "s08.open.latch.L",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.06,
+   "pan": -0.19,
+   "why": "the PDF: three latch clicks, 1: the left (desk) door's lever turns and it springs ajar"
+  },
+  {
+   "at": "s08.open.latch.M",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "pan": 0.0,
+   "why": "the PDF: three latch clicks, 2: the middle (piano) door"
+  },
+  {
+   "at": "s08.open.latch.R",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 0.94,
+   "pan": 0.19,
+   "why": "the PDF: three latch clicks, 3: the right (bread) door, a little lower"
+  },
+  {
+   "at": "s08.offer.novel",
+   "sound": "type_key",
+   "class": "hero",
+   "align": "onset",
+   "pan": -0.19,
+   "why": "the PDF: the answers, 1: a typewriter key as the desk door's window lights on 'novel'"
+  },
+  {
+   "at": "s08.offer.piano",
+   "sound": "piano_note",
+   "class": "hero",
+   "align": "onset",
+   "dur": 2.2,
+   "pan": 0.0,
+   "why": "the PDF: the answers, 2: a piano note (D5, the fifth of N3's G major) as the piano door's window lights on 'piano'; its ring cut at 2.2 s"
+  },
+  {
+   "at": "s08.offer.bread",
+   "sound": "crust",
+   "class": "hero",
+   "align": "main",
+   "pan": 0.19,
+   "why": "the PDF: the answers, 3: a crust cracking as the bread door's window lights on 'bread'"
+  },
+  {
+   "at": "s08.quick.creak",
+   "sound": "creak_short",
+   "class": "story",
+   "align": "onset",
+   "pan": 0.1,
+   "why": "the PDF: a short wooden creak under 'Quick' as the piano and bread frames pinch inward"
+  },
+  {
+   "at": "s08.keep.click.1",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "pan": 0.05,
+   "why": "the PDF: a click and a clock tick, pair 1: her finger on the piano door's handle"
+  },
+  {
+   "at": "s08.keep.click.2",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "pan": 0.15,
+   "why": "pair 2: the bread door's handle"
+  },
+  {
+   "at": "s08.keep.click.3",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "pan": 0.05,
+   "why": "pair 3, faster: the piano door's handle"
+  },
+  {
+   "at": "s08.keep.click.4",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "pan": -0.15,
+   "why": "pair 4, faster: the desk door's handle"
+  },
+  {
+   "at": "s08.keep.click.5",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "pan": 0.05,
+   "why": "pair 5, fastest: the piano door's handle"
+  },
+  {
+   "at": "s08.keep.click.6",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "pan": 0.15,
+   "why": "pair 6, fastest: the bread door's handle"
+  },
+  {
+   "at": "s08.keep.tick.*",
+   "sound": "hall_tick",
+   "class": "story",
+   "align": "onset",
+   "pan": 0.0,
+   "why": "the PDF: the other half of each pair, the hall clock's tick as the minute hand jumps (7:01 ... 7:05)"
+  },
+  {
+   "at": "s08.study.wipe",
+   "sound": "mouse_click",
+   "class": "story",
+   "align": "main",
+   "pan": 0.15,
+   "why": "the PDF: a mouse click replaces the latch, as the hall becomes the study screen"
+  },
+  {
+   "at": "s08.study.source",
+   "sound": "tick_1",
+   "class": "small",
+   "pan": -0.17,
+   "why": "the source card in (Shin & Ariely (2004))"
+  },
+  {
+   "at": "s08.study.counter",
+   "sound": "tick_2",
+   "class": "small",
+   "pan": 0.0,
+   "why": "the clock flips into 100 CLICKS"
+  },
+  {
+   "at": "s08.study.open",
+   "sound": "mouse_click",
+   "class": "story",
+   "align": "main",
+   "pan": -0.18,
+   "why": "the PDF: open a room (99 CLICKS): a mouse click, dry"
+  },
+  {
+   "at": "s08.study.pay",
+   "sound": "mouse_click",
+   "class": "story",
+   "align": "main",
+   "pan": -0.18,
+   "why": "the PDF: a paying click (98 CLICKS); its coins land just after it"
+  },
+  {
+   "at": "s08.study.coin.land.1",
+   "sound": "coin",
+   "class": "story",
+   "pan": -0.01,
+   "why": "the PDF: the coin sound only on a paying click: the coins land on the pile, 1"
+  },
+  {
+   "at": "s08.study.coin.land.2",
+   "sound": "coin",
+   "class": "small",
+   "rate": 1.06,
+   "pan": -0.02,
+   "why": "the coins land, 2 (softer and a touch higher)"
+  },
+  {
+   "at": "s08.study.coin.land.3",
+   "sound": "coin",
+   "class": "small",
+   "rate": 0.95,
+   "trim_db": -2.0,
+   "why": "the coins land, 3 (softer still, a touch lower)",
+   "pan": 0.01
+  },
+  {
+   "at": "s08.study.switch",
+   "sound": "mouse_click",
+   "class": "story",
+   "align": "main",
+   "pan": 0.0,
+   "why": "the PDF: a switch (97 CLICKS): a mouse click, dry; no coin, the pile stays put"
+  },
+  {
+   "at": "s08.chart.v1",
+   "sound": "tick_1",
+   "class": "small",
+   "pan": 0.18,
+   "why": "7.47 lands"
+  },
+  {
+   "at": "s08.chart.row2",
+   "sound": "pat",
+   "class": "small",
+   "pan": -0.13,
+   "why": "the PDF: after the empty beat, 'Shrinking doors' drops in (a soft drop)"
+  },
+  {
+   "at": "s08.chart.v2",
+   "sound": "tick_1",
+   "class": "small",
+   "pan": 0.18,
+   "why": "16.70 lands"
+  },
+  {
+   "at": "s08.pay.cents.1",
+   "sound": "tick_2",
+   "class": "texture",
+   "pan": -0.19,
+   "why": "3¢ on the circle room"
+  },
+  {
+   "at": "s08.pay.cents.2",
+   "sound": "tick_2",
+   "class": "texture",
+   "pan": -0.01,
+   "why": "3¢ on the triangle room"
+  },
+  {
+   "at": "s08.pay.cents.3",
+   "sound": "tick_2",
+   "class": "texture",
+   "pan": 0.18,
+   "why": "3¢ on the square room"
+  },
+  {
+   "at": "s08.pay.click",
+   "sound": "mouse_click",
+   "class": "story",
+   "align": "main",
+   "pan": 0.19,
+   "why": "the last mouse click, which becomes the eight o'clock chime on the cut"
+  },
+  {
+   "at": "s08.hall2.chime",
+   "sound": "chime",
+   "class": "hero",
+   "verb": [
+    "hall",
+    -6.0
+   ],
+   "pan": 0.0,
+   "why": "the PDF: the click becomes the eight o'clock chime (Short 06's chime, one strike, with the hallway's reverb), on the cut back to the hall at 8:00"
+  },
+  {
+   "at": "s08.tail.tick.*",
+   "within": [
+    "s08.cut.HALL2",
+    "s08.tail.tick.46"
+   ],
+   "sound": "hall_tick",
+   "class": "texture",
+   "trim_db": 3.0,
+   "align": "onset",
+   "pan": 0.0,
+   "why": "the hall clock's second hand under 'She did it', 'Every door's open' and the pullback"
+  },
+  {
+   "at": "s08.tail.tick.46",
+   "sound": "hall_tick",
+   "class": "small",
+   "trim_db": 3.0,
+   "align": "onset",
+   "pan": 0.0,
+   "why": "after 'hallway', as the pullback settles: the clock comes forward"
+  },
+  {
+   "at": "s08.tail.tick.47",
+   "sound": "hall_tick",
+   "class": "story",
+   "align": "onset",
+   "word": false,
+   "pan": 0.0,
+   "why": "the PDF: the final second is the clock's (45.92-46.92 s, the camera stopped): its last tick, alone"
+  }
+ ]
+}

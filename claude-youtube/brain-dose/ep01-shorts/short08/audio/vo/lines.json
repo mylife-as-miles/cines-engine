@@ -1,0 +1,564 @@
+{
+ "file": "short08/audio/vo/vo.wav",
+ "sr": 48000,
+ "duration": 46.87,
+ "target_s": 46,
+ "voice": "voice_6hu17124neiz",
+ "model": "gemini-3.8-flash-tts",
+ "word_timing": "CTC forced alignment (facebook/wav2vec2-base-960h) + energy refine (Ep01's)",
+ "head_s": 0.3,
+ "tail_s": 2.0,
+ "gap_s": 0.4,
+ "row_gap_s": 0.55,
+ "sentence_gap_range_s": [
+  0.35,
+  0.75
+ ],
+ "beat_s": {
+  "S8_1": 0.45,
+  "S8_2": 0.35
+ },
+ "holds": {
+  "S8_10": {
+   "gap_s": 0.5,
+   "why": "page 3: the camera pulls back before \"hallway\" (the author: about 0.4-0.6 s; the middle, kept natural)",
+   "max_s": null
+  },
+  "S8_4": {
+   "gap_s": 0.45,
+   "why": "the Short 08 picture (2026-12-18): a breath before \"How about another?\"",
+   "max_s": null
+  }
+ },
+ "level": {
+  "how": "each line 70 % of the way to the median loud level of short08's own picks (its own batch, so Shorts 01-03 never change); one peak gain, the peak at -3 dBFS; the mix sets the level",
+  "peak_dbfs": -3.0
+ },
+ "pace": {
+  "words": 100,
+  "speech_s": 44.57,
+  "wpm_first_to_last_word": 134.6,
+  "wpm_explanatory_rows_median": 158.25,
+  "target_wpm": [
+   150,
+   155
+  ],
+  "how": "words / (first word start to last word end), per script row and over the Short"
+ },
+ "rows": [
+  {
+   "row": "00:00.0-02.8",
+   "pdf": "00:00.0-02.8",
+   "speech_t0": 0.3,
+   "speech_t1": 2.98,
+   "words": 6,
+   "wpm": 134.3,
+   "explanatory": false,
+   "lines": [
+    "S8_1"
+   ]
+  },
+  {
+   "row": "00:02.8-05.8",
+   "pdf": "00:02.8-05.8",
+   "speech_t0": 3.38,
+   "speech_t1": 6.24,
+   "words": 7,
+   "wpm": 146.9,
+   "explanatory": false,
+   "lines": [
+    "S8_2"
+   ]
+  },
+  {
+   "row": "00:05.8-08.5",
+   "pdf": "00:05.8-08.5",
+   "speech_t0": 6.59,
+   "speech_t1": 8.82,
+   "words": 6,
+   "wpm": 161.4,
+   "explanatory": false,
+   "lines": [
+    "S8_3"
+   ]
+  },
+  {
+   "row": "00:08.5-13.0",
+   "pdf": "00:08.5-13.0",
+   "speech_t0": 9.22,
+   "speech_t1": 11.82,
+   "words": 10,
+   "wpm": 230.8,
+   "explanatory": false,
+   "lines": [
+    "S8_4"
+   ]
+  },
+  {
+   "row": "00:13.0-14.8",
+   "pdf": "00:13.0-14.8",
+   "speech_t0": 12.27,
+   "speech_t1": 13.21,
+   "words": 3,
+   "wpm": 191.5,
+   "explanatory": false,
+   "lines": [
+    "S8_5"
+   ]
+  },
+  {
+   "row": "00:14.8-22.8",
+   "pdf": "00:14.8-22.8",
+   "speech_t0": 14.41,
+   "speech_t1": 21.31,
+   "words": 19,
+   "wpm": 165.2,
+   "explanatory": true,
+   "lines": [
+    "S8_6"
+   ]
+  },
+  {
+   "row": "00:22.8-28.2",
+   "pdf": "00:22.8-28.2",
+   "speech_t0": 22.51,
+   "speech_t1": 27.27,
+   "words": 12,
+   "wpm": 151.3,
+   "explanatory": true,
+   "lines": [
+    "S8_7"
+   ]
+  },
+  {
+   "row": "00:28.2-34.8",
+   "pdf": "00:28.2-34.8",
+   "speech_t0": 28.2,
+   "speech_t1": 35.17,
+   "words": 14,
+   "wpm": 120.5,
+   "explanatory": true,
+   "lines": [
+    "S8_8"
+   ]
+  },
+  {
+   "row": "00:34.8-38.7",
+   "pdf": "00:34.8-38.7",
+   "speech_t0": 35.57,
+   "speech_t1": 38.08,
+   "words": 8,
+   "wpm": 191.2,
+   "explanatory": true,
+   "lines": [
+    "S8_9"
+   ]
+  },
+  {
+   "row": "00:38.7-41.6",
+   "pdf": "00:38.7-41.6",
+   "speech_t0": 38.7,
+   "speech_t1": 41.49,
+   "words": 6,
+   "wpm": 129.0,
+   "explanatory": false,
+   "lines": [
+    "S8_10"
+   ]
+  },
+  {
+   "row": "00:41.6-46.0",
+   "pdf": "00:41.6-46.0",
+   "speech_t0": 41.99,
+   "speech_t1": 44.87,
+   "words": 9,
+   "wpm": 187.5,
+   "explanatory": false,
+   "lines": [
+    "S8_11"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "S8_1",
+   "row": "00:00.0-02.8",
+   "kind": "hook",
+   "text": "One free hour. Pick a door.",
+   "style": "playful, like the start of a game, a light invitation to one person, low and even",
+   "t0": 0.1,
+   "t1": 3.02,
+   "speech_t0": 0.3,
+   "speech_t1": 2.98,
+   "gap_before_s": 0.3,
+   "take": "audio/vo/takes/S8_1_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S8_1_t1.wav",
+    "audio/vo/takes/S8_1_t2.wav"
+   ],
+   "why": "timbre 5.57 dB off",
+   "gain_db": -4.14,
+   "cue_s": 0.0,
+   "cue_off_s": 0.3,
+   "tightened": [
+    {
+     "at": 1.94,
+     "was_s": 0.81,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Pick",
+     "read_s": 0.84,
+     "now_s": 0.45,
+     "beat": true
+    }
+   ]
+  },
+  {
+   "id": "S8_2",
+   "row": "00:02.8-05.8",
+   "kind": "hook",
+   "text": "Start that novel. Play piano. Bake bread.",
+   "style": "playful, light, three offers to one person, low and even",
+   "t0": 3.36,
+   "t1": 6.38,
+   "speech_t0": 3.38,
+   "speech_t1": 6.24,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S8_2_t6.wav",
+   "alternates": [
+    "audio/vo/takes/S8_2_t1.wav",
+    "audio/vo/takes/S8_2_t2.wav",
+    "audio/vo/takes/S8_2_t3.wav",
+    "audio/vo/takes/S8_2_t4.wav",
+    "audio/vo/takes/S8_2_t5.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.88,
+   "gap_why": "lands near the PDF cue 2.8 s, the gap held in 0.40-1.20 s",
+   "cue_s": 2.8,
+   "cue_off_s": 0.58,
+   "tightened": [
+    {
+     "at": 1.07,
+     "was_s": 1.02,
+     "now_s": 0.25
+    },
+    {
+     "at": 2.97,
+     "was_s": 0.9,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Play",
+     "read_s": 1.09,
+     "now_s": 0.35,
+     "beat": true
+    },
+    {
+     "before": "Bake",
+     "read_s": 0.99,
+     "now_s": 0.35,
+     "beat": true
+    }
+   ]
+  },
+  {
+   "id": "S8_3",
+   "row": "00:05.8-08.5",
+   "kind": "hook",
+   "text": "Quick. The other two are shrinking.",
+   "style": "playful, a little urgent, like a game, low and even",
+   "t0": 6.58,
+   "t1": 8.859,
+   "speech_t0": 6.59,
+   "speech_t1": 8.82,
+   "gap_before_s": 0.35,
+   "take": "audio/vo/takes/S8_3_t6.wav",
+   "alternates": [
+    "audio/vo/takes/S8_3_t1.wav",
+    "audio/vo/takes/S8_3_t2.wav",
+    "audio/vo/takes/S8_3_t3.wav",
+    "audio/vo/takes/S8_3_t4.wav",
+    "audio/vo/takes/S8_3_t5.wav"
+   ],
+   "why": "best score",
+   "gain_db": -2.23,
+   "gap_why": "lands near the PDF cue 5.8 s, the gap held in 0.35-1.20 s (page 3: half a beat after each offer, the last one too)",
+   "cue_s": 5.8,
+   "cue_off_s": 0.79,
+   "tightened": [
+    {
+     "at": 0.41,
+     "was_s": 0.34,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "The",
+     "read_s": 0.55,
+     "now_s": 0.55,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S8_4",
+   "row": "00:08.5-13.0",
+   "kind": "question",
+   "text": "Would you give up a minute to keep one open?",
+   "style": "gentle, a quiet question to one person, low and even",
+   "t0": 9.15,
+   "t1": 11.86,
+   "speech_t0": 9.22,
+   "speech_t1": 11.82,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S8_4_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S8_4_t1.wav",
+    "audio/vo/takes/S8_4_t2.wav"
+   ],
+   "why": "pitch high 105.7 Hz",
+   "gain_db": -2.32,
+   "gap_why": "lands near the PDF cue 8.5 s, the gap held in 0.40-1.20 s",
+   "cue_s": 8.5,
+   "cue_off_s": 0.72
+  },
+  {
+   "id": "S8_5",
+   "row": "00:13.0-14.8",
+   "kind": "question",
+   "text": "How about another?",
+   "style": "gentle, a quiet question to one person, low and even",
+   "t0": 12.25,
+   "t1": 13.259,
+   "speech_t0": 12.27,
+   "speech_t1": 13.21,
+   "gap_before_s": 0.45,
+   "take": "audio/vo/takes/S8_5_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S8_5_t1.wav",
+    "audio/vo/takes/S8_5_t2.wav"
+   ],
+   "why": "timbre 7.43 dB off",
+   "gain_db": -0.65,
+   "gap_why": "the Short 08 picture (2026-12-18): a breath before \"How about another?\"",
+   "cue_s": 13.0,
+   "cue_off_s": -0.73
+  },
+  {
+   "id": "S8_6",
+   "row": "00:14.8-22.8",
+   "kind": "explain",
+   "text": "In their two thousand four study, Keeping Doors Open, Jiwoong Shin and Dan Ariely gave players a hundred clicks.",
+   "style": "clear, matter-of-fact; Jiwoong Shin is said JEE-woong SHIN, Ariely is said AIR-ee-lee",
+   "t0": 14.41,
+   "t1": 21.34,
+   "speech_t0": 14.41,
+   "speech_t1": 21.31,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S8_6_t6.wav",
+   "alternates": [
+    "audio/vo/takes/S8_6_t1.wav",
+    "audio/vo/takes/S8_6_t2.wav",
+    "audio/vo/takes/S8_6_t3.wav",
+    "audio/vo/takes/S8_6_t4.wav",
+    "audio/vo/takes/S8_6_t5.wav"
+   ],
+   "why": "the scored pick, kept with its flag: no take of six says Ariely as AIR-ee-lee. t4-t6 (the retakes) begin it AIR, t1-t3 AR, and all six put an /ɛ/ before the /l/ (AIR-ee-EL-ee; wav2vec2: ARIELLI). t6 says JEE-woong (Whisper: Ji-Wung; the nasal reads /m/ before Shin, wav2vec2 'G WUM'), Shin and 'two thousand four', at 94.2 Hz and 3.07 w/s. t4 is the alternate: the same name reads with a clean /uː ŋ/, at 105.7 Hz",
+   "gain_db": -3.28,
+   "gap_why": "lands near the PDF cue 14.8 s, the gap held in 0.40-1.20 s",
+   "cue_s": 14.8,
+   "cue_off_s": -0.39
+  },
+  {
+   "id": "S8_7",
+   "row": "00:22.8-28.2",
+   "kind": "explain",
+   "text": "Three rooms. Clicks inside could earn money. Each switch cost a click.",
+   "style": "clear, matter-of-fact",
+   "t0": 22.43,
+   "t1": 27.41,
+   "speech_t0": 22.51,
+   "speech_t1": 27.27,
+   "gap_before_s": 1.2,
+   "take": "audio/vo/takes/S8_7_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S8_7_t1.wav",
+    "audio/vo/takes/S8_7_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.86,
+   "gap_why": "lands near the PDF cue 22.8 s, the gap held in 0.40-1.20 s",
+   "cue_s": 22.8,
+   "cue_off_s": -0.29,
+   "tightened": [
+    {
+     "at": 3.14,
+     "was_s": 0.4,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Clicks",
+     "read_s": 0.46,
+     "now_s": 0.46,
+     "beat": false
+    },
+    {
+     "before": "Each",
+     "read_s": 0.77,
+     "now_s": 0.75,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S8_8",
+   "row": "00:28.2-34.8",
+   "kind": "explain",
+   "text": "With fixed doors, players averaged just over seven switches. With shrinking doors? Nearly seventeen.",
+   "style": "clear, matter-of-fact",
+   "t0": 28.2,
+   "t1": 35.189,
+   "speech_t0": 28.2,
+   "speech_t1": 35.17,
+   "gap_before_s": 0.93,
+   "take": "audio/vo/takes/S8_8_t3.wav",
+   "alternates": [
+    "audio/vo/takes/S8_8_t1.wav",
+    "audio/vo/takes/S8_8_t2.wav"
+   ],
+   "why": "pace slow 2.35 w/s",
+   "gain_db": -2.88,
+   "gap_why": "lands near the PDF cue 28.2 s, the gap held in 0.40-1.20 s",
+   "cue_s": 28.2,
+   "cue_off_s": 0.0,
+   "tightened": [
+    {
+     "at": 3.86,
+     "was_s": 0.34,
+     "now_s": 0.249
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "With",
+     "read_s": 0.61,
+     "now_s": 0.61,
+     "beat": false
+    },
+    {
+     "before": "Nearly",
+     "read_s": 0.34,
+     "now_s": 0.65,
+     "beat": true
+    }
+   ]
+  },
+  {
+   "id": "S8_9",
+   "row": "00:34.8-38.7",
+   "kind": "explain",
+   "text": "And every room offered the same average payout.",
+   "style": "clear, matter-of-fact",
+   "t0": 35.56,
+   "t1": 38.23,
+   "speech_t0": 35.57,
+   "speech_t1": 38.08,
+   "gap_before_s": 0.4,
+   "take": "audio/vo/takes/S8_9_t4.wav",
+   "alternates": [
+    "audio/vo/takes/S8_9_t1.wav",
+    "audio/vo/takes/S8_9_t2.wav",
+    "audio/vo/takes/S8_9_t3.wav",
+    "audio/vo/takes/S8_9_t5.wav",
+    "audio/vo/takes/S8_9_t6.wav"
+   ],
+   "why": "best score",
+   "gain_db": -3.93,
+   "gap_why": "lands near the PDF cue 34.8 s, the gap held in 0.40-1.20 s",
+   "cue_s": 34.8,
+   "cue_off_s": 0.77
+  },
+  {
+   "id": "S8_10",
+   "row": "00:38.7-41.6",
+   "kind": "closer",
+   "text": "She did it. Every door's open.",
+   "style": "warm, quiet pride, plain",
+   "t0": 38.68,
+   "t1": 41.64,
+   "speech_t0": 38.7,
+   "speech_t1": 41.49,
+   "gap_before_s": 0.62,
+   "take": "audio/vo/takes/S8_10_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S8_10_t1.wav",
+    "audio/vo/takes/S8_10_t3.wav"
+   ],
+   "why": "timbre 4.7 dB off",
+   "gain_db": -1.54,
+   "gap_why": "lands near the PDF cue 38.7 s, the gap held in 0.40-1.20 s",
+   "cue_s": 38.7,
+   "cue_off_s": 0.0,
+   "tightened": [
+    {
+     "at": 0.8,
+     "was_s": 0.83,
+     "now_s": 0.25
+    }
+   ],
+   "sentence_gaps": [
+    {
+     "before": "Every",
+     "read_s": 0.88,
+     "now_s": 0.75,
+     "beat": false
+    }
+   ]
+  },
+  {
+   "id": "S8_11",
+   "row": "00:41.6-46.0",
+   "kind": "closer",
+   "text": "And she spent her whole hour in the hallway.",
+   "style": "calm, plain, quiet, an ordinary delivery",
+   "t0": 41.95,
+   "t1": 44.908,
+   "speech_t0": 41.99,
+   "speech_t1": 44.87,
+   "gap_before_s": 0.5,
+   "take": "audio/vo/takes/S8_11_t2.wav",
+   "alternates": [
+    "audio/vo/takes/S8_11_t1.wav",
+    "audio/vo/takes/S8_11_t3.wav"
+   ],
+   "why": "best score",
+   "gain_db": -1.05,
+   "gap_why": "page 3: the camera pulls back before \"hallway\" (the author: about 0.4-0.6 s; the middle, kept natural)",
+   "cue_s": 41.6,
+   "cue_off_s": 0.39,
+   "tightened": [
+    {
+     "at": 1.99,
+     "was_s": 0.33,
+     "now_s": 0.25
+    }
+   ]
+  }
+ ],
+ "md5_f32": "10101812c1b60b6e8e9c997a85f5c15a",
+ "whisper": {
+  "word_errors": 0,
+  "words": 100,
+  "ops": [],
+  "text": "One free hour. Pick a door. Start that novel. Play piano. Bake bread. Quick. The other two are shrinking. Would you give up a minute to keep one open? How about another? In their 2004 study, Keeping Doors Open, Ji-Wung Shin and Dan Ariely gave players a hundred clicks. Three rooms. Clicks inside could earn money. Each switch cost a click. With fixed doors, players averaged just over 7 switches. With shrinking doors? Nearly 17. And every room offered the same average payout. She did it. Every door's open. And she spent her whole hour in the hallway."
+ }
+}

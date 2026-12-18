@@ -37,6 +37,8 @@ def make_layers(p, layers):
         l = dict(l); at = l.pop('at', 0.0); db = l.pop('db', 0.0); rev = l.pop('rev', False); b = l.pop('b', None); a = l.pop('a', None)
         if 'ep01' in l:
             x = F.mono(os.path.join(EP01, 'audio', 'sfx', l['ep01'] + '.flac'))
+        elif 'sfx' in l:                      # Shorts 07-08: one of the Shorts' own finished sounds (audio/sfx)
+            x = F.mono(os.path.join(SH, 'audio', 'sfx', l['sfx'] + '.flac'))
         else:
             tmp = p[:-4] + f'.layer{i}.wav'; api.make(out=tmp, mono=True, **l); x = F.mono(tmp); os.remove(tmp)
         if b: x = F.fade(x[:int(b * F.SR)], 0.0, 0.04)
@@ -375,6 +377,154 @@ FINAL_S0506 = {
 }
 FINAL.update(FINAL_S0506)
 
+# ---- Shorts 07 and 08 (2026-12-18): what the PDF's Sound & Type column asks for that neither library has. Short 07: one
+# phone buzz, a paper flick, one dry click as the blinks line up, a soft cup scrape (the café chatter is Ep01's `cafe`,
+# REUSE_S0708). Short 08: three latch clicks answered by a typewriter key, a piano note and a crust cracking, a short
+# wooden creak, a clock tick, a mouse click and a coin (the eight o'clock chime is Short 06's `chime`). Ep01's and the
+# Shorts' own nearest takes are ranked beside the new designs (ep01= / sfx=), on the same query
+LIB.update({
+    # short07
+    'phone_buzz': ("a phone vibrating once on a wooden cafe table, one short buzzing rattle",
+                   ['an electric razor', 'a bee buzzing', 'a door buzzer', 'a power drill'],
+                   [('vib1', S('phone/vibrate', 1)), ('vib2', S('phone/vibrate', 2)), ('vib3', S('phone/vibrate', 3)),
+                    ('vib1_one', L(dict(sound='phone/vibrate', seed=1, b=0.6))), ('vib2_one', L(dict(sound='phone/vibrate', seed=2, b=0.6))),
+                    ('ep_buzz', L(dict(ep01='buzz'))), ('ep_buzz_one', L(dict(ep01='buzz', b=0.55))),
+                    ('words1', W('a phone vibrating once on a wooden cafe table, one short buzz')),
+                    ('words2', W('a phone vibrating once on a wooden cafe table, one short buzz', 2))], False),
+    'paper_flick': ("a stiff sheet of paper flicked over with a fingertip, a crisp papery flick",
+                    ['paper being torn', 'a sword swing', 'a bird flapping its wings', 'a gust of wind'],
+                    [('flick1', S('flick/paper', 1)), ('flick2', S('flick/paper', 2)), ('flick3', S('flick/paper', 3)),
+                     ('card1', S('paper/card', 1)), ('page1', S('paper/page', 1)), ('page2', S('paper/page', 2, size=-0.4)),
+                     ('ep_card1', L(dict(ep01='card_1'))), ('ep_flip', L(dict(ep01='flip'))), ('ep_fold', L(dict(ep01='fold'))),
+                     ('words1', W('a stiff sheet of paper folded back with a fingertip, a crisp papery flick')),
+                     ('words2', W('a stiff sheet of paper folded back with a fingertip, a crisp papery flick', 2))], False),
+    'dry_click': ("one single dry click, a small hard mechanical click",
+                  ['a drip of water', 'a gunshot', 'a door knock', 'a bell ringing'],
+                  [('soft1', S('tick/soft', 1)), ('wood1', S('tick/wood', 1)), ('switch1', S('tick/switch', 1)),
+                   ('key1', S('tick/key', 1)), ('clave1', S('clave/click', 1)), ('shut1', S('toggle/shutter_shut', 1)),
+                   ('film1', S('shutter/film', 1)), ('cursor1', S('click/cursor', 1)), ('tock1', S('tock/wood', 1)),
+                   ('ep_tick2', L(dict(ep01='tick_2'))), ('ep_switch', L(dict(ep01='switch'))), ('sh_pencil', L(dict(sfx='pencil_click')))], False),
+    'cup_scrape': ("a ceramic coffee cup slid a little across a table, a short soft scrape",
+                   ['a door creaking', 'a chair dragged across a floor', 'a glass breaking', 'paper being torn'],
+                   [('words1', W('a ceramic coffee cup slid a little across a wooden table, a short soft scrape')),
+                    ('words2', W('a ceramic coffee cup slid a little across a wooden table, a short soft scrape', 2)),
+                    ('words3', W('a mug pushed across a cafe table, a gritty ceramic scrape', 3)),
+                    ('sweep1', S('slide/sweep', 1)), ('sweep2', S('slide/sweep', 2, size=-0.4)), ('set1', S('cup/set', 1)),
+                    ('plate1', S('plate/set', 1, size=-0.5)),
+                    ('ep_scrape', L(dict(ep01='scrape'))), ('ep_slide', L(dict(ep01='slide'))),
+                    ('sweep_cup', L(dict(sound='slide/sweep', seed=1), dict(sound='cup/set', seed=1, at=0.18, db=-14))),
+                    ('ep_slide_cup', L(dict(ep01='slide'), dict(ep01='teacup', at=0.30, db=-16))),
+                    ('ep_scrape_cup', L(dict(ep01='scrape'), dict(ep01='teacup', at=0.36, db=-16)))], False),
+    # short08
+    'latch': ("a door handle turned and its latch clicking open, a small metal clack",
+              ['a gunshot', 'a light switch', 'keys jingling', 'a camera shutter'],
+              [('latch1', S('lock/latch', 1)), ('latch2', S('lock/latch', 2)), ('latch3', S('lock/latch', 3)), ('latch4', S('lock/latch', 4, size=-0.4)),
+               ('toggle1', S('toggle/latch', 1)), ('opening1', L(dict(sound='door/opening', seed=1, b=0.7))),
+               ('opening2', L(dict(sound='door/opening', seed=2, b=0.7))), ('ep_hook', L(dict(ep01='hook'))),
+               ('sh_door', L(dict(sfx='door_click'))),
+               ('words1', W('a brass door handle pressed down and its latch clicking open')),
+               ('words2', W('a brass door handle pressed down and its latch clicking open', 2)),
+               ('words3', W('a door handle turned, the latch bolt clacking back', 3)),
+               ('opening1_cut', L(dict(sound='door/opening', seed=1, b=0.32))),
+               ('handle_latch', L(dict(sound='lock/key', seed=2, b=0.18, db=-8), dict(sound='lock/latch', seed=1, at=0.10))),
+               ('words2_main', L(dict(want='a brass door handle pressed down and its latch clicking open', seed=2, a=0.35, b=0.85)))], False),
+    'type_key': ("a single typewriter key struck",
+                 ['a computer keyboard key', 'a gunshot', 'a clock ticking', 'a door knock'],
+                 [('tw1', S('typewriter/key', 1)), ('tw2', S('typewriter/key', 2)), ('tw3', S('typewriter/key', 3)),
+                  ('tw4', S('typewriter/key', 4, size=0.3)), ('words1', W('one key of an old manual typewriter struck, a metal clack')),
+                  # typewriter/key is a run of three strikes about 0.19 s apart: one strike of it
+                  ('tw1_one', L(dict(sound='typewriter/key', seed=1, b=0.18))), ('tw1_main', L(dict(sound='typewriter/key', seed=1, a=0.18, b=0.36))),
+                  ('tw4_main', L(dict(sound='typewriter/key', seed=4, size=0.3, a=0.2, b=0.4)))], False),
+    # pitched in Short 08's score (N3, G major, +3 cents): the note answers "Play piano."
+    'piano_note': ("a single soft piano note",
+                   ['a bell ringing', 'a guitar string plucked', 'a xylophone note', 'a doorbell'],
+                   [('felt_G4', S('note/felt_piano', 1, pitch='G4')), ('felt_B4', S('note/felt_piano', 1, pitch='B4')),
+                    ('felt_D5', S('note/felt_piano', 1, pitch='D5')), ('grand_G4', S('note/grand_piano', 1, pitch='G4', dur=3.0)),
+                    ('grand_B4', S('note/grand_piano', 1, pitch='B4', dur=3.0)), ('grand_D5', S('note/grand_piano', 1, pitch='D5', dur=3.0))], False),
+    'crust': ("a crusty loaf of bread broken open, the crisp crust crackling",
+              ['paper being crumpled', 'a fire crackling', 'footsteps on gravel', 'a twig snapping'],
+              [('bite1', S('apple/bite', 1)), ('bite2', S('apple/bite', 2)), ('bite3', S('apple/bite', 3, size=-0.3)),
+               ('gravel1', S('step/gravel', 1)), ('crumple_cut', L(dict(sound='paper/crumple', seed=1, b=0.35))),
+               ('crate_small', S('break/crate', 1, size=-0.9)), ('rock_small', S('break/rock', 1, size=-0.9)),
+               ('bite_crumple', L(dict(sound='apple/bite', seed=1), dict(sound='paper/crumple', seed=2, b=0.25, at=0.02, db=-10))),
+               ('words1', W('a crusty bread roll torn open, a dry crisp crackle')),
+               ('words2', W('a crusty bread roll torn open, a dry crisp crackle', 2)),
+               ('twigs1', S('twigs/snap', 1, size=-0.5)), ('apple_drop', S('apple/drop', 1)),
+               ('crate_gravel', L(dict(sound='break/crate', seed=1, size=-0.9), dict(sound='step/gravel', seed=1, db=-4))),
+               # earshot build "a crusty loaf of bread broken in two" (its recipes, inline): from twig snaps and a bite, and
+               # from a plate breaking stretched with a paper tear (the second ear heard the plate: kept as a comparison)
+               ('build_twig', dict(recipe={'name': 'crust_twig_bite', 'layers': [{'sound': 'twigs/snap'}, {'sound': 'apple/bite', 'gain': 12.0}]}, seed=1)),
+               ('build_plate', dict(recipe={'name': 'crust_plate_tear', 'layers': [{'sound': 'plate/break', 'stretch': 0.57},
+                                                                                   {'sound': 'envelope/tear', 'gain': -15.3, 'at': 1.4}]}, seed=1))], False),
+    'creak_short': ("a short wooden creak, a door frame flexing",
+                    ['a door slamming', 'a squeaky toy', 'a violin note', 'a bird chirping'],
+                    [('door1', L(dict(sound='door/creak', seed=1, b=0.6))), ('door2', L(dict(sound='door/creak', seed=2, b=0.6))),
+                     ('door3', L(dict(sound='door/creak', seed=3, a=0.4, b=1.0))), ('swing1', S('swing/creak', 1, size=-0.6)),
+                     ('ep_creak_a', L(dict(ep01='creak', b=0.6))), ('ep_creak_b', L(dict(ep01='creak', a=1.0, b=1.6))),
+                     ('words1', W('a short wooden creak, a door frame flexing')),
+                     ('words2', W('a short wooden creak, a door frame flexing', 2))], False),
+    # the hall clock's tick: a tick alone read as a drip on Short 03 (every take did); these are ranked as a clock
+    'hall_tick': ("a wall clock ticking once, a small mechanical tick",
+                  ['a drip of water', 'a finger snap', 'a wooden knock', 'a typewriter key'],
+                  [('tick1', S('clock/tick', 1)), ('tick2', S('clock/tick', 2)), ('mech1', S('clock/mechanical', 1)),
+                   ('mech2', S('clock/mechanical', 2)), ('tt_one', L(dict(sound='clock/ticktock', seed=1, b=0.45))),
+                   ('sh_tick', L(dict(sfx='clock_tick'))), ('sh_tt_one', L(dict(sfx='clock_tt', b=0.45))),
+                   ('words1', W('a wall clock ticking once, a small mechanical tick'))], False),
+    'mouse_click': ("a computer mouse button clicked",
+                    ['a light switch', 'a ballpoint pen clicked', 'a gunshot', 'a clock ticking'],
+                    [('mouse1', S('click/mouse', 1)), ('mouse2', S('click/mouse', 2)), ('mouse3', S('click/mouse', 3)),
+                     ('cursor1', S('click/cursor', 1)), ('cursor2', S('click/cursor', 2))], False),
+    'coin': ("a coin dropped onto a small pile of coins, a bright metal clink",
+             ['a bell ringing', 'keys jingling', 'a glass breaking', 'a video game coin pickup'],
+             [('drop1', L(dict(sound='coin/drop', seed=1, b=0.4))), ('drop2', L(dict(sound='coin/drop', seed=2, b=0.4))),
+              ('cup1', S('coin/cup', 1)), ('metal1', S('tick/metal', 1)), ('metal2', S('tick/metal', 2)),
+              ('handful_small', L(dict(sound='coins/handful', seed=1, size=-0.8, b=0.45))),
+              ('words1', W('a coin dropped onto a small pile of coins, a bright clink')),
+              ('words2', W('a coin dropped onto a small pile of coins, a bright clink', 2))], False),
+})
+LIB.update({
+    # short08's cold open (the director's s08.open.skid): she skids to a stop on frame 8, trainers on the hall carpet
+    'skid': ("trainers skidding to a stop on a hallway carpet, a short soft scuff",
+             ['a car braking', 'a broom sweeping', 'a whoosh', 'a door creaking'],
+             [('velvet1', S('swipe/velvet', 1)), ('velvet2', S('swipe/velvet', 2, size=-0.3)), ('glide1', S('swipe/glide', 1)),
+              ('sweep1', S('slide/sweep', 1)), ('sweep2', S('slide/sweep', 2, size=0.3)),
+              ('ep_sock', L(dict(ep01='sock_1'))), ('ep_slide', L(dict(ep01='slide'))), ('ep_cushion', L(dict(ep01='cushion_slide', b=0.5))),
+              ('velvet_stop', L(dict(sound='swipe/velvet', seed=1, b=0.33), dict(ep01='sock_2', at=0.28, db=-4))),
+              ('sweep_stop', L(dict(sound='slide/sweep', seed=2, size=0.3), dict(ep01='sock_2', at=0.26, db=-4))),
+              ('words1', W('trainers skidding to a stop on a hallway carpet, a short soft scuff')),
+              ('words2', W('trainers skidding to a stop on a hallway carpet, a short soft scuff', 2))], False),
+})
+S07_08_NAMES = ['phone_buzz', 'paper_flick', 'dry_click', 'cup_scrape', 'latch', 'type_key', 'piano_note', 'crust', 'creak_short',
+                'hall_tick', 'mouse_click', 'coin', 'skid']
+# Shorts 07 and 08 (2026-12-18). The phone buzz, the paper flick and the cup scrape are Ep01's, reused (REUSE_S0708): each
+# tied or beat every new design on its own query (rank.json 'phone_buzz' ep_buzz 100 %, z +6.1, one continuous 1.1 s
+# buzz; 'paper_flick' ep_card1 99 %, z +3.4, one flick where flick/paper and the worded flicks are runs of several;
+# 'cup_scrape' ep_scrape 100 %, z +4.1, where every worded cup and cup/set read as glass breaking)
+FINAL_S0708 = {
+    'dry_click': ('dry_click', 'key1', "short07: one dry click as the two stacked takes' eyelids close on the same frame: the "
+                                       "bright top of a key press, 50 ms (100 %, z +4.6)"),
+    'latch': ('latch', 'opening1_cut', "short08: the three door handles turn: the first 0.32 s of a door opening, handle and latch "
+                                       "(98 %, z +2.2; every plain latch read as a light switch, as Ep01's did); the mixer varies "
+                                       "its speed per door, and it is the click of the handle taps too"),
+    'type_key': ('type_key', 'tw4_main', "short08: 'Start that novel': one strike of a typewriter key (typewriter/key is a run of "
+                                         "three; its loudest, 0.2 s: 100 %, z +5.7)"),
+    'piano_note': ('piano_note', 'grand_D5', "short08: 'Play piano': one grand piano note, D5, the fifth of the hallway's music (N3, "
+                                             "G major, +3 cents) (100 %, z +4.9)"),
+    'crust': ('crust', 'build_twig', "short08: 'Bake bread': the crust cracking, built by earshot (twig snaps over an apple bite, "
+                                     "its recipe inline in LIB) (89 %, z +4.0; against a plate breaking, a crate, a bite, a squelch "
+                                     "and dry leaves 94 %, z +4.4, where every crunch and the crate read as a crate or a squelch)"),
+    'creak_short': ('creak_short', 'door3', "short08: a short wooden creak under 'Quick' as the other two frames pinch in: 0.4-1.0 s "
+                                            "of a door's creak (100 %, z +3.8)"),
+    'hall_tick': ('hall_tick', 'sh_tt_one', "short08: the hall clock's tick, paired with each handle tap and left the final second: "
+                                            "the tick of Short 03's tick-tock, 0.45 s (99 %, z +3.4; a tick alone read as a drip)"),
+    'mouse_click': ('mouse_click', 'mouse3', "short08: the study's mouse click that replaces the latch, press and release (96 %, z +3.4)"),
+    'coin': ('coin', 'metal2', "short08: a coin onto the pile, only on a paying click: one small clink, 0.4 s (100 %, z +4.1; "
+                               "the coin drops read as a video game coin)"),
+    'skid': ('skid', 'sweep_stop', "short08's cold open: her trainers skid to a stop on the hall carpet: a soft sweep, then Ep01's "
+                                   "sock_2 as the stop (79 %, z +2.5; every swipe and slide alone read as a whoosh)"),
+}
+FINAL.update(FINAL_S0708)
+
 # Ep01's library, reused as it is (the mixer reads ep01/audio/sfx/<name>.flac): name -> what it is for here
 REUSE = {
     'stamp': 'short01: the guard stamps the form', 'slam': 'short01: the weight under the form slammed down',
@@ -432,6 +582,23 @@ REUSE_S0506 = {
 }
 
 
+# Shorts 07 and 08's reuses of Ep01's library: names already in REUSE gain a 'why_short07_08'. Short 08's eight o'clock
+# chime is the Shorts' own `chime` (Short 06's), already in audio/sfx
+REUSE_S0708 = {
+    'cafe': "short07: the café chatter, the room tone under the café, its replay (the same samples) and the return",
+    'buzz': "short07: the one phone buzz as the phone stops in front of her (rank.json 'phone_buzz', ep_buzz 100 %, z +6.1)",
+    'card_1': "short07: the paper flick as the offer folds back (rank.json 'paper_flick', ep_card1 99 %, z +3.4)",
+    'scrape': "short07: the soft scrape of a cup back in the café (rank.json 'cup_scrape', ep_scrape 100 %, z +4.1)",
+    'pat': "short07: the duplicate print lands on 'They did'; short08: 'Shrinking doors' drops in after the empty row",
+    'tick_1': 'short07: the source card, KULESHOV EFFECT; short08: the source card, 7.47 and 16.70 land',
+    'tick_2': "short07: NO REPEATS, the form's scroll; short08: 100 CLICKS, the three 3¢ tags",
+    'paper_slide': "short07: the portrait slides into the filmstrip, the stacked copies slide together, the second print peeks out",
+    'slide': 'short07: the phone slides across the café table',
+    'sock_2': "short08: the stop at the end of the carpet skid (a layer of `skid`)",
+    'room': "short07: the cream paper's quiet room; short08: the hallway",
+}
+
+
 def reuse_plan():
     """the reused Ep01 sounds, recorded in this plan by reference, with Ep01's own record of each"""
     ep = json.load(open(os.path.join(EP01, 'audio', 'sfx', 'plan.json')))
@@ -451,6 +618,12 @@ def reuse_plan():
         else:
             e = dict(ep[k]); e['file'] = os.path.relpath(os.path.join(EP01, e['file']), SH); e['reused_from'] = 'ep01/audio/sfx'
             e['why_here'] = why; out[k] = e
+    for k, why in REUSE_S0708.items():
+        if k in out:
+            out[k]['why_short07_08'] = why
+        else:
+            e = dict(ep[k]); e['file'] = os.path.relpath(os.path.join(EP01, e['file']), SH); e['reused_from'] = 'ep01/audio/sfx'
+            e['why_here'] = why; out[k] = e
     return out
 
 
@@ -461,6 +634,8 @@ if __name__ == '__main__':
         names = list(FINAL_S04) if cmd == 'final' else S04_NAMES
     if names == ['short05_06']:               # Shorts 05 and 06's new names only (their finals: FINAL_S0506's)
         names = list(FINAL_S0506) if cmd == 'final' else S05_06_NAMES
+    if names == ['short07_08']:               # Shorts 07 and 08's new names only (their finals: FINAL_S0708's)
+        names = list(FINAL_S0708) if cmd == 'final' else S07_08_NAMES
     {'cand': cand, 'rank': F.rank, 'final': F.final}[cmd](names)
     if cmd == 'final':
         pp = os.path.join(F.SFX, 'plan.json'); plan = json.load(open(pp))

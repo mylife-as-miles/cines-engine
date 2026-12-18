@@ -1,0 +1,702 @@
+{
+ "short": "short08",
+ "title": "Why You Want to Do Everything but Do Nothing",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "frames": 1126,
+ "duration": 46.917,
+ "vo": "audio/vo/words.json",
+ "provisional": false,
+ "clock": "Short clock: t = 0 is the first frame = 0.000 s of short08 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
+ "note": "frame = round(t*24). kind: cut = picture edit; foley = a sound to sync; sync = an action on a word; text = on-screen text in; music = a hit point. x = screen x of the source (0-1080) for panning. anchor = the word it hangs on.",
+ "cuts": [
+  {
+   "shot": "HALL",
+   "t": 0,
+   "frame": 0,
+   "what": "cold open, in motion: she skids to a stop before three doors; the three handles turn; the hall clock 7:00; PICK ONE above her. The offers light in the windows; she reaches for the desk door; the other two pinch in; she taps to keep them, a minute a tap, faster and faster"
+  },
+  {
+   "shot": "STUDY",
+   "t": 14.333,
+   "frame": 344,
+   "what": "the hall becomes the study screen (a scan wipe): flat doors with symbols, the clock becomes 100 CLICKS, Shin & Ariely (2004) top left; open a room (99), a paying click (98, coins), a switch (97, the pile stays)"
+  },
+  {
+   "shot": "CHART",
+   "t": 28.083,
+   "frame": 674,
+   "what": "AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held; Shrinking doors 16.70"
+  },
+  {
+   "shot": "PAYOUT",
+   "t": 35.583,
+   "frame": 854,
+   "what": "AVERAGE PER CLICK: all three rooms open, 3¢ on each"
+  },
+  {
+   "shot": "HALL2",
+   "t": 38.667,
+   "frame": 928,
+   "what": "the click becomes the eight o'clock chime: 8:00, every door open, she stands proud; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock's"
+  }
+ ],
+ "ones": [
+  {
+   "label": "the piano door springs back (tap 1)",
+   "t0": 10,
+   "t1": 10.167,
+   "f0": 240,
+   "f1": 244
+  },
+  {
+   "label": "the bread door springs back (tap 2)",
+   "t0": 12.917,
+   "t1": 13.083,
+   "f0": 310,
+   "f1": 314
+  },
+  {
+   "label": "the piano door springs back (tap 3)",
+   "t0": 13.333,
+   "t1": 13.5,
+   "f0": 320,
+   "f1": 324
+  },
+  {
+   "label": "the desk door springs back (tap 4)",
+   "t0": 13.667,
+   "t1": 13.833,
+   "f0": 328,
+   "f1": 332
+  },
+  {
+   "label": "the piano door springs back (tap 5)",
+   "t0": 13.917,
+   "t1": 14.083,
+   "f0": 334,
+   "f1": 338
+  },
+  {
+   "label": "the bread door springs back (tap 6)",
+   "t0": 14.167,
+   "t1": 14.333,
+   "f0": 340,
+   "f1": 344
+  }
+ ],
+ "cues": [
+  {
+   "id": "s08.cut.HALL",
+   "t": 0,
+   "frame": 0,
+   "kind": "cut",
+   "what": "cold open, in motion: she skids to a stop before three doors; the three handles turn; the hall clock 7:00; PICK ONE above her. The offers light in the windows; she reaches for the desk door; the other two pinch in; she taps to keep them, a minute a tap, faster and faster"
+  },
+  {
+   "id": "s08.open.skid",
+   "t": 0,
+   "frame": 0,
+   "kind": "foley",
+   "what": "COLD OPEN IN MOTION: trainers skidding on carpet, decelerating to a stop on frame 8 (the stop: a squeak and a scuff)",
+   "x": 260
+  },
+  {
+   "id": "s08.open.stop",
+   "t": 0.333,
+   "frame": 8,
+   "kind": "foley",
+   "what": "the stop: she pitches forward and back onto her heels",
+   "x": 400
+  },
+  {
+   "id": "s08.open.pick",
+   "t": 0.417,
+   "frame": 10,
+   "kind": "text",
+   "what": "PICK ONE pops above her (to 6.333 s)",
+   "x": 400
+  },
+  {
+   "id": "s08.open.latch.L",
+   "t": 0.667,
+   "frame": 16,
+   "kind": "foley",
+   "what": "LATCH CLICK 1 of 3: the left (desk) door's lever turns and the door springs ajar",
+   "x": 190
+  },
+  {
+   "id": "s08.open.latch.M",
+   "t": 0.917,
+   "frame": 22,
+   "kind": "foley",
+   "what": "LATCH CLICK 2 of 3: the middle (piano) door's lever turns and the door springs ajar",
+   "x": 540
+  },
+  {
+   "id": "s08.open.latch.R",
+   "t": 1.167,
+   "frame": 28,
+   "kind": "foley",
+   "what": "LATCH CLICK 3 of 3: the right (bread) door's lever turns and the door springs ajar",
+   "x": 890
+  },
+  {
+   "id": "s08.offer.novel",
+   "t": 4,
+   "frame": 96,
+   "kind": "foley",
+   "what": "ANSWER 1: A TYPEWRITER KEY: the desk door's window lights on \"novel\" (a desk, a typewriter)",
+   "x": 190,
+   "anchor": "S8_2 novel"
+  },
+  {
+   "id": "s08.offer.piano",
+   "t": 4.917,
+   "frame": 118,
+   "kind": "foley",
+   "what": "ANSWER 2: A PIANO NOTE: the piano door's window lights on \"piano\" (an upright piano)",
+   "x": 540,
+   "anchor": "S8_2 piano"
+  },
+  {
+   "id": "s08.offer.bread",
+   "t": 6,
+   "frame": 144,
+   "kind": "foley",
+   "what": "ANSWER 3: A CRUST CRACKING: the bread door's window lights on \"bread\" (a warm loaf)",
+   "x": 890,
+   "anchor": "S8_2 bread"
+  },
+  {
+   "id": "s08.offer.reach",
+   "t": 6.333,
+   "frame": 152,
+   "kind": "sync",
+   "what": "she reaches for the desk door (3 drawings)",
+   "x": 330
+  },
+  {
+   "id": "s08.quick.creak",
+   "t": 6.583,
+   "frame": 158,
+   "kind": "foley",
+   "what": "A SHORT WOODEN CREAK under \"Quick\": the piano and bread frames pinch inward, then keep shrinking",
+   "x": 715,
+   "anchor": "S8_3 Quick"
+  },
+  {
+   "id": "s08.quick.glance",
+   "t": 6.75,
+   "frame": 162,
+   "kind": "sync",
+   "what": "she whips round to the shrinking two",
+   "x": 400
+  },
+  {
+   "id": "s08.keep.click.1",
+   "t": 9.917,
+   "frame": 238,
+   "kind": "foley",
+   "what": "CLICK (pair 1 of 6): her finger on the piano door's handle on \"minute\"",
+   "x": 626,
+   "anchor": "S8_4 minute"
+  },
+  {
+   "id": "s08.keep.tick.1",
+   "t": 10,
+   "frame": 240,
+   "kind": "foley",
+   "what": "CLOCK TICK (pair 1): the door springs back to full size and the minute hand jumps to 7:01",
+   "x": 540
+  },
+  {
+   "id": "s08.keep.click.2",
+   "t": 12.833,
+   "frame": 308,
+   "kind": "foley",
+   "what": "CLICK (pair 2 of 6): her finger on the bread door's handle on \"another\"",
+   "x": 804,
+   "anchor": "S8_5 another"
+  },
+  {
+   "id": "s08.keep.tick.2",
+   "t": 12.917,
+   "frame": 310,
+   "kind": "foley",
+   "what": "CLOCK TICK (pair 2): the door springs back to full size and the minute hand jumps to 7:02",
+   "x": 540
+  },
+  {
+   "id": "s08.keep.click.3",
+   "t": 13.25,
+   "frame": 318,
+   "kind": "foley",
+   "what": "CLICK (pair 3 of 6): her finger on the piano door's handle; the pairs come faster",
+   "x": 626
+  },
+  {
+   "id": "s08.keep.tick.3",
+   "t": 13.333,
+   "frame": 320,
+   "kind": "foley",
+   "what": "CLOCK TICK (pair 3): the door springs back to full size and the minute hand jumps to 7:03",
+   "x": 540
+  },
+  {
+   "id": "s08.keep.click.4",
+   "t": 13.583,
+   "frame": 326,
+   "kind": "foley",
+   "what": "CLICK (pair 4 of 6): her finger on the desk door's handle; the pairs come faster",
+   "x": 276
+  },
+  {
+   "id": "s08.keep.tick.4",
+   "t": 13.667,
+   "frame": 328,
+   "kind": "foley",
+   "what": "CLOCK TICK (pair 4): the door springs back to full size and the minute hand jumps to 7:04",
+   "x": 540
+  },
+  {
+   "id": "s08.keep.click.5",
+   "t": 13.833,
+   "frame": 332,
+   "kind": "foley",
+   "what": "CLICK (pair 5 of 6): her finger on the piano door's handle; the pairs come faster",
+   "x": 626
+  },
+  {
+   "id": "s08.keep.tick.5",
+   "t": 13.917,
+   "frame": 334,
+   "kind": "foley",
+   "what": "CLOCK TICK (pair 5): the door springs back to full size and the minute hand jumps to 7:05",
+   "x": 540
+  },
+  {
+   "id": "s08.keep.click.6",
+   "t": 14.083,
+   "frame": 338,
+   "kind": "foley",
+   "what": "CLICK (pair 6 of 6): her finger on the bread door's handle; the pairs come faster",
+   "x": 804
+  },
+  {
+   "id": "s08.keep.tick.6",
+   "t": 14.167,
+   "frame": 340,
+   "kind": "foley",
+   "what": "CLOCK TICK (pair 6): the door springs back to full size and the minute hand jumps to 7:06",
+   "x": 540
+  },
+  {
+   "id": "s08.cut.STUDY",
+   "t": 14.333,
+   "frame": 344,
+   "kind": "cut",
+   "what": "the hall becomes the study screen (a scan wipe): flat doors with symbols, the clock becomes 100 CLICKS, Shin & Ariely (2004) top left; open a room (99), a paying click (98, coins), a switch (97, the pile stays)"
+  },
+  {
+   "id": "s08.study.wipe",
+   "t": 14.333,
+   "frame": 344,
+   "kind": "foley",
+   "what": "A MOUSE CLICK REPLACES THE LATCH: the hall becomes the study screen (a scan wipe down, 4 drawings)",
+   "x": 815,
+   "anchor": "S8_6 In"
+  },
+  {
+   "id": "s08.study.source",
+   "t": 15.417,
+   "frame": 370,
+   "kind": "text",
+   "what": "source card: Shin & Ariely (2004) / Experiment 1 (held to 38.667 s); it pulses on \"Jiwoong\" (17.667 s)",
+   "x": 240,
+   "anchor": "S8_6 study"
+  },
+  {
+   "id": "s08.study.symbol.1",
+   "t": 16,
+   "frame": 384,
+   "kind": "text",
+   "what": "the circle on the slate door (\"Keeping\")",
+   "x": 200
+  },
+  {
+   "id": "s08.study.symbol.2",
+   "t": 16.417,
+   "frame": 394,
+   "kind": "text",
+   "what": "the triangle on the terracotta door (\"Doors\")",
+   "x": 530
+  },
+  {
+   "id": "s08.study.symbol.3",
+   "t": 16.833,
+   "frame": 404,
+   "kind": "text",
+   "what": "the square on the moss door (\"Open\")",
+   "x": 860
+  },
+  {
+   "id": "s08.study.counter",
+   "t": 20.583,
+   "frame": 494,
+   "kind": "text",
+   "what": "the clock flips into 100 CLICKS (on \"hundred\")",
+   "x": 540,
+   "anchor": "S8_6 hundred"
+  },
+  {
+   "id": "s08.study.open",
+   "t": 22.75,
+   "frame": 546,
+   "kind": "foley",
+   "what": "MOUSE CLICK: open a room (the circle door): 99 CLICKS. Dry",
+   "x": 218,
+   "anchor": "S8_7 rooms"
+  },
+  {
+   "id": "s08.study.pay",
+   "t": 24.75,
+   "frame": 594,
+   "kind": "foley",
+   "what": "MOUSE CLICK, PAYING: a click inside pays (98 CLICKS); three coins leap from it and land on the pile (study.coin.land.1-3)",
+   "x": 214,
+   "anchor": "S8_7 earn"
+  },
+  {
+   "id": "s08.study.coin.land.1",
+   "t": 25.083,
+   "frame": 602,
+   "kind": "foley",
+   "what": "COIN 1 of 3 lands on the pile (the paying click's coins; the only coins in the Short)",
+   "x": 530
+  },
+  {
+   "id": "s08.study.coin.land.2",
+   "t": 25.167,
+   "frame": 604,
+   "kind": "foley",
+   "what": "COIN 2 of 3 lands on the pile (the paying click's coins; the only coins in the Short)",
+   "x": 496
+  },
+  {
+   "id": "s08.study.coin.land.3",
+   "t": 25.25,
+   "frame": 606,
+   "kind": "foley",
+   "what": "COIN 3 of 3 lands on the pile (the paying click's coins; the only coins in the Short)",
+   "x": 562
+  },
+  {
+   "id": "s08.study.switch",
+   "t": 26.25,
+   "frame": 630,
+   "kind": "foley",
+   "what": "MOUSE CLICK, DRY: a switch (the triangle door): 97 CLICKS; the coin pile stays put. No coin",
+   "x": 548,
+   "anchor": "S8_7 switch"
+  },
+  {
+   "id": "s08.cut.CHART",
+   "t": 28.083,
+   "frame": 674,
+   "kind": "cut",
+   "what": "AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held; Shrinking doors 16.70"
+  },
+  {
+   "id": "s08.chart.head",
+   "t": 28.25,
+   "frame": 678,
+   "kind": "text",
+   "what": "AVERAGE ROOM SWITCHES",
+   "x": 540
+  },
+  {
+   "id": "s08.chart.fixed",
+   "t": 28.417,
+   "frame": 682,
+   "kind": "text",
+   "what": "Fixed doors",
+   "x": 300,
+   "anchor": "S8_8 fixed"
+  },
+  {
+   "id": "s08.chart.bar1",
+   "t": 29.75,
+   "frame": 714,
+   "kind": "sync",
+   "what": "the fixed-doors bar fills cell by cell (6 drawings)",
+   "x": 270
+  },
+  {
+   "id": "s08.chart.v1",
+   "t": 30.917,
+   "frame": 742,
+   "kind": "text",
+   "what": "7.47 lands (on \"seven\")",
+   "x": 860,
+   "anchor": "S8_8 seven"
+  },
+  {
+   "id": "s08.chart.empty",
+   "t": 32.667,
+   "frame": 784,
+   "kind": "sync",
+   "what": "the empty row: a beat (its dashed outline thickens for 2 drawings)",
+   "x": 540,
+   "anchor": "S8_8 shrinking"
+  },
+  {
+   "id": "s08.chart.row2",
+   "t": 34.167,
+   "frame": 820,
+   "kind": "foley",
+   "what": "Shrinking doors drops in (a soft drop) and its bar fills (4 drawings)",
+   "x": 300,
+   "anchor": "S8_8 Nearly"
+  },
+  {
+   "id": "s08.chart.v2",
+   "t": 34.5,
+   "frame": 828,
+   "kind": "text",
+   "what": "16.70 lands (on \"seventeen\")",
+   "x": 860,
+   "anchor": "S8_8 seventeen"
+  },
+  {
+   "id": "s08.cut.PAYOUT",
+   "t": 35.583,
+   "frame": 854,
+   "kind": "cut",
+   "what": "AVERAGE PER CLICK: all three rooms open, 3¢ on each"
+  },
+  {
+   "id": "s08.pay.head",
+   "t": 35.667,
+   "frame": 856,
+   "kind": "text",
+   "what": "AVERAGE PER CLICK; the three rooms rise back in, open",
+   "x": 540
+  },
+  {
+   "id": "s08.pay.cents.1",
+   "t": 35.75,
+   "frame": 858,
+   "kind": "text",
+   "what": "3¢ on the circle room",
+   "x": 200
+  },
+  {
+   "id": "s08.pay.cents.2",
+   "t": 36,
+   "frame": 864,
+   "kind": "text",
+   "what": "3¢ on the triangle room",
+   "x": 530
+  },
+  {
+   "id": "s08.pay.cents.3",
+   "t": 36.5,
+   "frame": 876,
+   "kind": "text",
+   "what": "3¢ on the square room",
+   "x": 860
+  },
+  {
+   "id": "s08.pay.same",
+   "t": 37,
+   "frame": 888,
+   "kind": "sync",
+   "what": "the three 3¢ tags pulse together on \"same\"",
+   "x": 540,
+   "anchor": "S8_9 same"
+  },
+  {
+   "id": "s08.pay.click",
+   "t": 38.5,
+   "frame": 924,
+   "kind": "foley",
+   "what": "THE LAST MOUSE CLICK: it becomes the eight o'clock chime on the cut",
+   "x": 878
+  },
+  {
+   "id": "s08.cut.HALL2",
+   "t": 38.667,
+   "frame": 928,
+   "kind": "cut",
+   "what": "the click becomes the eight o'clock chime: 8:00, every door open, she stands proud; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock's"
+  },
+  {
+   "id": "s08.hall2.chime",
+   "t": 38.667,
+   "frame": 928,
+   "kind": "foley",
+   "what": "THE EIGHT O'CLOCK CHIME on the cut back to the hall (the click becomes it): the clock reads 8:00 and shivers for 1 s; every door stands open",
+   "x": 540,
+   "anchor": "S8_10 She"
+  },
+  {
+   "id": "s08.tail.tick.40",
+   "t": 39.667,
+   "frame": 952,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks",
+   "x": 540
+  },
+  {
+   "id": "s08.tail.tick.41",
+   "t": 40.667,
+   "frame": 976,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks",
+   "x": 540
+  },
+  {
+   "id": "s08.hall2.proud",
+   "t": 41.083,
+   "frame": 986,
+   "kind": "sync",
+   "what": "quiet pride: chin up, hands on hips (\"open\")",
+   "x": 400,
+   "anchor": "S8_10 open"
+  },
+  {
+   "id": "s08.hall2.pull",
+   "t": 41.5,
+   "frame": 996,
+   "kind": "music",
+   "what": "the pullback starts (before \"And ... hallway\"): it reveals the path worn into the carpet, stopping at every threshold; it settles at 45.917 s",
+   "x": 540
+  },
+  {
+   "id": "s08.tail.tick.42",
+   "t": 41.667,
+   "frame": 1000,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks",
+   "x": 540
+  },
+  {
+   "id": "s08.tail.tick.43",
+   "t": 42.667,
+   "frame": 1024,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks",
+   "x": 540
+  },
+  {
+   "id": "s08.tail.tick.44",
+   "t": 43.667,
+   "frame": 1048,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks",
+   "x": 540
+  },
+  {
+   "id": "s08.tail.tick.45",
+   "t": 44.667,
+   "frame": 1072,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks",
+   "x": 540
+  },
+  {
+   "id": "s08.tail.tick.46",
+   "t": 45.667,
+   "frame": 1096,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks",
+   "x": 540
+  },
+  {
+   "id": "s08.tail.tick.47",
+   "t": 46.667,
+   "frame": 1120,
+   "kind": "foley",
+   "what": "the hall clock's second hand ticks (THE FINAL SECOND IS THE CLOCK'S: no narration, only the clock)",
+   "x": 540
+  },
+  {
+   "id": "s08.end",
+   "t": 46.917,
+   "frame": 1126,
+   "kind": "cut",
+   "what": "hard cut (no end card)",
+   "x": 540
+  }
+ ],
+ "T": {
+  "stop": 0.333,
+  "settle": 0.417,
+  "look": 0.5,
+  "pick": 0.417,
+  "latch": [
+   0.667,
+   0.917,
+   1.167
+  ],
+  "novel": 4,
+  "piano": 4.917,
+  "bread": 6,
+  "reach": 6.333,
+  "pickOut": 6.333,
+  "quick": 6.583,
+  "glance": 6.75,
+  "wait1": 7.917,
+  "wait2": 9.25,
+  "tap1": 9.917,
+  "go1": 9.75,
+  "look2": 11.583,
+  "look3": 12.25,
+  "tap2": 12.833,
+  "go2": 12.5,
+  "study": 14.333,
+  "fast": [
+   13.25,
+   13.583,
+   13.833,
+   14.083
+  ],
+  "sym": [
+   16,
+   16.417,
+   16.833
+  ],
+  "src": 15.417,
+  "names": 17.667,
+  "flip": 20.417,
+  "counter": 20.583,
+  "room": 22.75,
+  "earn": 24.75,
+  "switch": 26.25,
+  "chart": 28.083,
+  "head": 28.25,
+  "fixed": 28.417,
+  "bar1": 29.75,
+  "v1": 30.917,
+  "empty": 32.667,
+  "row2": 34.167,
+  "v2": 34.5,
+  "pay": 35.583,
+  "cents": [
+   35.75,
+   36,
+   36.5
+  ],
+  "same": 37,
+  "hall2": 38.667,
+  "click": 38.5,
+  "every": 40.167,
+  "proud": 41.083,
+  "end": 46.917,
+  "pull": 41.5,
+  "pullEnd": 45.917,
+  "frames": 1126
+ }
+}

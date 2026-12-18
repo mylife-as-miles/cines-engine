@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Short 07 cast sheet</title>
+<!-- A look-development sheet for short07/kit (not part of the Short): window.sheet(name) draws one sheet on #c. -->
+<style>html,body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="2160" height="1920"></canvas>
+<script src="../../../../pop-test/kit/pop_world.js"></script>
+<script src="../../../../pop-test/kit/pop_people.js"></script>
+<script src="../../../kit/bd_research.js"></script>
+<script src="../../kit/shorts_people.js"></script>
+<script src="../kit/people.js"></script>
+<script>
+POPW.setPalette('editorial');
+const P7 = POPP.short07, C = P7.C, g = document.getElementById('c').getContext('2d');
+const dry = (who, o) => { g.save(); g.beginPath(); g.rect(0, 0, 0, 0); g.clip(); const r = P7.figure(g, who, Object.assign({}, o, { x: 0, y: 0 })); g.restore(); return r; };
+// draw a figure so its mouth lands on (mx, my)
+const byMouth = (who, o, mx, my) => { const r = dry(who, o); return P7.figure(g, who, Object.assign({}, o, { x: mx - r.mouth[0], y: my - r.mouth[1] })); };
+const lab = (t, x, y) => { g.fillStyle = C.line; g.font = '700 26px Lato, sans-serif'; g.fillText(t, x, y); };
+window.SHEETS = {
+  seated() {
+    g.fillStyle = C.forest; g.fillRect(0, 0, 2160, 1920);
+    const poses = [['sit_table', {}], ['sit_table', { view: 'front' }], ['sit_table', { look: 1 }], ['sit_chin', {}], ['sit', { view: 'front' }]];
+    poses.forEach(([pose, x], i) => {
+      const cx = 220 + i * 430;
+      P7.figure(g, 'friend', Object.assign({ x: cx, y: 900, scale: 1.25, pose, seat: 260, table: { h: 420 }, expr: 'calm' }, x));
+      g.fillStyle = C.forestDeep; g.fillRect(cx - 200, 900 - 420, 400, 30); lab(pose + ' ' + JSON.stringify(x), cx - 200, 960);
+    });
+    const ex = ['calm', 'smile', 'cool', 'neutral', 'blank', 'meh', 'smug', 'happy'];
+    ex.forEach((e, i) => { byMouth('friend', { scale: 2.4, pose: 'sit_table', seat: 260, table: { h: 420 }, expr: e, look: 1 }, 140 + i * 265, 1300); lab(e, 90 + i * 265, 1480); });
+    ['s1', 's2', 's3', 's4', 's5', 's6'].forEach((k, i) => { byMouth(k, { scale: 2.2, pose: 'sit_table', seat: 260, table: { h: 420 }, expr: 'calm', look: 1 }, 200 + i * 350, 1720); });
+  },
+  cu() {
+    g.fillStyle = C.forest; g.fillRect(0, 0, 2160, 1920);
+    const looks = [[0, 'calm'], ['smear', 'calm'], [1, 'calm'], [1, 'longing'], [1, 'wistful'], [0, 'wistful']];
+    looks.forEach(([lk, e], i) => {
+      const cx = 180 + (i % 3) * 360 + (i >= 3 ? 1080 : 0), cy = 560;
+      g.save(); g.beginPath(); g.rect(cx - 180, 0, 360, 960); g.clip();
+      byMouth('friend', { scale: 5.2, pose: 'sit_table', seat: 260, table: { h: 420 }, expr: e, look: lk, lw: 4.5 }, cx, cy);
+      g.restore(); lab(lk + ' ' + e, cx - 170, 940);
+    });
+    // the blink: a t that lands the seed's blink frame
+    const ch = P7.cast.friend; let tb = 0; for (let f = 0; f < 200; f++) if ((f + ch.seed * 7) % 43 === 0) { tb = f / 12; break; }
+    g.save(); g.beginPath(); g.rect(0, 960, 540, 960); g.clip();
+    byMouth('friend', { scale: 6, pose: 'sit_table', seat: 260, table: { h: 420 }, expr: 'calm', look: 1, t: tb, drawing: 0, lw: 5 }, 270, 1500); g.restore(); lab('blink', 20, 1900);
+    g.save(); g.beginPath(); g.rect(540, 960, 540, 960); g.clip();
+    byMouth('friend', { scale: 6, pose: 'sit_table', seat: 260, table: { h: 420 }, expr: 'calm', look: 1, lw: 5, view: 'front' }, 810, 1500); g.restore(); lab('view front', 560, 1900);
+    g.save(); g.beginPath(); g.rect(1080, 960, 1080, 960); g.clip();
+    byMouth('friend', { scale: 8, pose: 'sit_table', seat: 260, table: { h: 420 }, expr: 'calm', look: 1, lw: 5.5 }, 1620, 1450); g.restore(); lab('scale 8 look 1', 1100, 1900);
+  },
+  stage() {
+    g.fillStyle = C.forest; g.fillRect(0, 0, 2160, 1920);
+    const V = [{ look: 1 }, { look: 1, view: 'front' }, { look: 1, pose: 'sit_chin' }, { look: 1, mod: { turn: .5 } }];
+    V.forEach((v, i) => {
+      const cx = 270 + i * 540, ty = 1150, fy = 1300;
+      const o = Object.assign({ x: cx, y: 1700, scale: 3, pose: 'sit_table', seat: { x: cx, y: 1260, floor: 1700, facing: 1 }, table: { y: fy, back: ty }, expr: 'smile', lw: 3.6 }, v);
+      delete o.x; delete o.y;
+      P7.figure(g, 'friend', o);
+      g.fillStyle = C.forestDeep; g.fillRect(cx - 270, ty, 540, 800); g.strokeStyle = C.line; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 270, ty); g.lineTo(cx + 270, ty); g.stroke();
+      P7.figure(g, 'friend', Object.assign({}, o, { layer: 'table' }));
+      lab(JSON.stringify(v), cx - 260, 1880);
+    });
+  },
+  dogs() {
+    g.fillStyle = C.ochre; g.fillRect(0, 0, 1080, 1920); g.fillStyle = C.night; g.fillRect(1080, 0, 1080, 1920);
+    P7.figure(g, 'dog', { x: 480, y: 900, scale: 2, pose: 'jump', drawing: 0, facing: 1 });
+    P7.figure(g, 'dog', { x: 480, y: 1500, scale: 2, pose: 'beg', drawing: 1, facing: 1 });
+    P7.snarl(g, 'dogNight', { x: 1560, y: 900, scale: 2, facing: -1, d: 0 });
+    P7.snarl(g, 'dog', { x: 1560, y: 1600, scale: 2, facing: -1, d: 1 });
+  },
+};
+window.sheet = name => { g.setTransform(1, 0, 0, 1, 0, 0); window.SHEETS[name](); return document.getElementById('c').toDataURL('image/png'); };
+(async () => { try { await BDR.fonts(); } catch (e) {} await document.fonts.ready; window.READY = true; })();
+</script></body></html>
