@@ -172,8 +172,8 @@
   function bars(g, x, y, ws, h, gap, col) { g.fillStyle = col || C.bar; ws.forEach((bw, i) => { rr(g, x, y + i * (h + gap), bw, h, h / 2); g.fill(); }); }
   function font(g, px, weight) { g.font = `${weight || 900} ${px}px ${SANS}`; }
 
-  // the finalists card: two photo tiles side by side
-  const FIN = { card: { x: 16, y: 64, w: 268, h: 360 }, A: { x: 30, y: 128, w: 114, h: 142 }, B: { x: 156, y: 128, w: 114, h: 142 } };
+  // the finalists card: two photo tiles side by side, each 9:16 (her photo is the close-up's own frame, uncropped)
+  const FIN = { card: { x: 16, y: 64, w: 268, h: 400 }, A: { x: 34, y: 128, w: 108, h: 192 }, B: { x: 158, y: 128, w: 108, h: 192 } };
   function screenFinalists(g, w, h, o) {
     o = o || {};
     chrome(g, w);
@@ -191,7 +191,7 @@
       bars(g, r.x + 6, r.y + r.h + 14, [r.w * .78, r.w * .52], 10, 9);
     }
     if (o.ring > 0) { const r = FIN.B; g.save(); g.globalAlpha = clamp(o.ring, 0, 1); rr(g, r.x - 7, r.y - 7, r.w + 14, r.h + 14, 14); g.strokeStyle = C.ochre; g.lineWidth = 5; g.stroke(); g.restore(); }
-    bars(g, c.x + 14, c.y + 300, [c.w - 28, c.w * .6], 12, 12);
+    bars(g, c.x + 14, c.y + 336, [c.w - 28, c.w * .6], 12, 12);
     return { A: FIN.A, B: FIN.B };
   }
   // the offer card ("You got the job!"); fold 0-1 folds it back over its top edge, showing the finalists card under it
@@ -224,7 +224,8 @@
     g.restore();
   }
   // the application form, scrolled; the "Referred by" field's photo slot
-  const FORM = { top: 64, rowH: 92, slotRow: 6 };
+  // the referral photo slot is 9:16 (81 x 144), the close-up's own shape; the box takes rows 6-7, the rows below move down 24
+  const FORM = { top: 64, rowH: 92, slotRow: 6, slot: { dx: 12, dy: 34, w: 81, h: 144 } };
   function screenForm(g, w, h, o) {
     o = o || {};
     const sc = o.scroll || 0;
@@ -234,8 +235,8 @@
     bars(g, 34, FORM.top + 20, [150, 90], 11, 9, '#4E6E5A');
     // fields: a label bar over an input box
     for (let i = 0; i < 9; i++) {
-      const y = FORM.top + 100 + i * FORM.rowH;
-      if (i === FORM.slotRow) continue;
+      const y = FORM.top + 100 + i * FORM.rowH + (i > FORM.slotRow + 1 ? 24 : 0);
+      if (i === FORM.slotRow || i === FORM.slotRow + 1) continue;
       bars(g, 22, y, [70 + (i * 37) % 60], 10, 0, C.barDark);
       g.strokeStyle = C.rule; g.lineWidth = 2; rr(g, 22, y + 20, w - 44, 50, 10); g.fillStyle = C.paper; g.fill(); g.stroke();
       bars(g, 36, y + 40, [60 + (i * 53) % 110], 10, 0);
@@ -243,9 +244,9 @@
     // the referral field: its name, a tall box, the photo slot and a name bar
     const y = FORM.top + 100 + FORM.slotRow * FORM.rowH;
     font(g, 19, 800); g.fillStyle = C.forest; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('Referred by', 22, y + 12);
-    const box = { x: 22, y: y + 22, w: w - 44, h: 149 };
+    const box = { x: 22, y: y + 22, w: w - 44, h: FORM.slot.h + 24 };
     g.fillStyle = C.paper; rr(g, box.x, box.y, box.w, box.h, 12); g.fill(); g.strokeStyle = C.ochre; g.lineWidth = 3; g.stroke();
-    const slot = { x: box.x + 12, y: box.y + 12, w: 100, h: 125 };
+    const slot = { x: box.x + FORM.slot.dx, y: y + FORM.slot.dy, w: FORM.slot.w, h: FORM.slot.h };
     g.save(); rr(g, slot.x, slot.y, slot.w, slot.h, 10); g.clip(); g.fillStyle = C.rule; g.fillRect(slot.x, slot.y, slot.w, slot.h);
     if (o.photo) { const p = o.pop || 1; g.translate(slot.x + slot.w / 2, slot.y + slot.h / 2); g.scale(p, p); g.translate(-(slot.x + slot.w / 2), -(slot.y + slot.h / 2)); o.photo(g, slot); }
     g.restore();
@@ -357,5 +358,5 @@
     return { ground: GROUND };
   }
 
-  POPW.short07 = { C, CAFE, GROUND, cafe, tableTop, cup, phone, PW, PH, screenOffer, screenFinalists, screenForm, FIN, OFFER, FORM, film, board, sourceCard, park, ball, night, rr, pen, version: '2026-12-18b' };
+  POPW.short07 = { C, CAFE, GROUND, cafe, tableTop, cup, phone, PW, PH, screenOffer, screenFinalists, screenForm, FIN, OFFER, FORM, film, board, sourceCard, park, ball, night, rr, pen, version: '2026-12-18c' };
 })(typeof window !== 'undefined' ? window : globalThis);

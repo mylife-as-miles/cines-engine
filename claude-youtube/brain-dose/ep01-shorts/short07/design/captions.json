@@ -1,0 +1,47 @@
+{
+  "short": "short07",
+  "note": "Burned-in captions plan, in the shape of Short 06's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. 'from'/'to' hang each segment on words (LINE.word[#nth][.end][+/-s], the page's line ids S7_1 .. S7_11 = the paragraphs of the locked narration); tools/retime.js resolves them into t0/t1 every time it runs. Lato Black 84. Outside the segments the caption sits on 'lower' (y 1395): there it crosses her jumper in the close-up (her chin is at about y 1100), the café table and the phone's blank lower screen, the grass under the playful dog, the stray's paws and lamp pool, and the cream under KULESHOV EFFECT (its box ends at y 1305), never her face. The top band (y 272: its outline stays below the 240 px app chrome) holds the café wide and the stack.",
+  "bands": {
+    "lower": 1395,
+    "gap": 1230,
+    "top": 272
+  },
+  "default": "lower",
+  "display": {},
+  "break_after": [],
+  "join_after": [],
+  "segments": [
+    {
+      "from": "S7_2.You-0.05",
+      "to": "S7_2.job.end+0.3",
+      "band": "top",
+      "why": "shot CAFE, 'You just told your best friend you got the job.': the phone lands at y 1252-1748 and its 'You got the job!' headline sits at about y 1354-1390, under the lower band; the top band (y 272) lies over the window's top rail and the lamp cord, above her bun (y 390 and lower in the wide; for the first 0.3 s of the widen it crosses the top of her hair, never her face)",
+      "t0": 2.35,
+      "t1": 5.34
+    },
+    {
+      "from": "S7_3.I-0.05",
+      "to": "S7_3.detail.end+0.3",
+      "band": "top",
+      "why": "shot CAFE, the push into the phone, 'I left out one detail.': at 6.2-6.5 s the offer's 'You got the job!' headline passes y 1380-1430, under the lower band, so the line stays on the top band with the one before it (y 272: over her jumper as the camera pushes in, then the phone's top bezel above the card, which starts at y 316); 'She was the other finalist.' drops to the lower band over the phone's blank screen under the finalists card (the card ends at y 1212)",
+      "t0": 6.19,
+      "t1": 7.96
+    },
+    {
+      "from": "S7_5.Watch-0.05",
+      "to": "S7_5.once.end+0.3",
+      "band": "top",
+      "why": "shot STACK, 'Watch the blink. I only animated her once.': the two half-scale takes fill the frame's height (x 270-810, one above the other); the lower take's eyes are at y 1355 and its mouth at y 1450, under the lower band. At y 272 the caption crosses only the upper take's bun (its eyes are at y 390); after the copies slide together (16.0-16.5 s) it crosses only the top of her hair in the full-frame take",
+      "t0": 14.62,
+      "t1": 17.57
+    },
+    {
+      "from": "S7_6.In-0.05",
+      "to": "S7_7.did.end+0.3",
+      "band": "gap",
+      "why": "shot FILM, the Mobbs line and 'They did.': the source card sits top left (x 60-430, y 272-358) and NO REPEATS at y 420-520, so the top band is taken; at y 1230 the caption sits in the 60 px gap between the strip's centre frame (her print, then the duplicate: y 720-1200) and the next print (y 1260-1740), crossing only their edges while the strip is at rest. While the strip runs (19.3-25.6 s) the strangers' prints pass under it",
+      "t0": 18.15,
+      "t1": 26.61
+    }
+  ]
+}

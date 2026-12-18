@@ -66,9 +66,8 @@ function buildT() {
   T.stack = T.replay + 2;
   // ---- STACK: the two takes, one above the other; both lids shut on frame 26: ONE DRY CLICK; then they slide together
   T.click = T.stack + 26 / 24;
-  T.merge = q12(Math.max(T.click + 4 / 12, Wd('S7_5', 'only')));
-  T.grow = T.merge + 8 / 12;                                              // the one take opens out into a portrait (6 drawings)
-  // ---- FILM: the portrait slides into a filmstrip on cream; the second print peeks out; the strip runs; it lands
+  T.merge = q12(Math.max(T.click + 4 / 12, Wd('S7_5', 'only')));         // the copies slide together into one (6 drawings)
+  // ---- FILM: the one take shrinks into a filmstrip on cream; the second print peeks out; the strip runs; it lands
   T.film = Math.max(q12(Wd('S7_6', 'In') - 0.1), T.stack + 4);
   T.inStrip = T.film + 5 / 12;
   T.peek = T.inStrip + 1 / 12;
@@ -102,8 +101,8 @@ const SHOTS = [
   { id: 'CU', t0: 0, what: 'cold open: the friend\'s two-second close-up, the clip\'s frames 0-47 (mid-turn, a half-smile, one blink, a catch of breath)' },
   { id: 'CAFE', t0: T.wide, what: 'the café: match on her face, widen to two cups; the phone slides across ("You got the job!"); push into the phone; the offer folds back to two finalist photos; her hoop glints' },
   { id: 'REPLAY', t0: T.replay, what: 'the push into her finalist photo lands on the close-up: the clip\'s frames 0-47 again, exactly' },
-  { id: 'STACK', t0: T.stack, what: 'the two takes stacked; both lids shut on the same frame; the copies slide together' },
-  { id: 'FILM', t0: T.film, what: 'the portrait slides into a filmstrip on cream; a second print peeks out; source card; NO REPEATS; the duplicate lands' },
+  { id: 'STACK', t0: T.stack, what: 'the two takes stacked (two half-scale copies of the whole clip, 540x960, one above the other); both lids shut on the same frame; the copies slide together into one full-frame take' },
+  { id: 'FILM', t0: T.film, what: 'the one take shrinks into a filmstrip on cream; a second print peeks out; source card; NO REPEATS; the duplicate lands' },
   { id: 'DOG1', t0: T.dog1, what: 'a playful dog (silent)' },
   { id: 'FACE1', t0: T.face1, what: 'the face: the clip\'s frames 0-47' },
   { id: 'DOG2', t0: T.dog2, what: 'a snarling dog (silent)' },
@@ -114,7 +113,10 @@ const SHOTS = [
 ];
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
 // where the clip plays full frame (byte-identical to frames 0-47): tools/render_s07.js same
-window.CLIPUSES = [['open', 0], ['replay', T.replay], ['face1', T.face1], ['face2', T.face2], ['final', T.final]].map(([id, t]) => ({ id, f0: Math.round(t * 24) }));
+// (the stack's second pass is one too when the copies have slid together into the full frame before it starts)
+window.CLIPUSES = [['open', 0], ['replay', T.replay], ['face1', T.face1], ['face2', T.face2], ['final', T.final]]
+  .concat(T.merge + 6 / 12 <= T.stack + 2 + 1e-6 ? [['merged', T.stack + 2]] : [])
+  .map(([id, t]) => ({ id, f0: Math.round(t * 24) })).sort((a, b) => a.f0 - b.f0);
 
 // ===================================================================================== helpers
 const dr = (t, c) => D12(t) - D12(c);
@@ -136,8 +138,10 @@ const act = (look, expr, tilt, x) => Object.assign({ look, expr, mod: Object.ass
 
 // ===================================================================================== THE CLIP: 48 frames, one function
 // one entry per drawing (on 2s). Mid-turn at frame 0 (three-quarter, turning to you); to camera with a small overshoot;
-// the half-smile holds; ONE blink (lids shut on frames 26-27); a tiny catch of breath (lips part, shoulders up); her
-// eyes drop; she turns away to three-quarter (frames 44-47), which flows into frame 0: the clip loops.
+// the half-smile holds; ONE blink (lids shut on frames 26-27); a tiny catch of breath (the shoulders rise, the chin
+// lifts); the head dips; she turns away to three-quarter (frames 44-47), which flows into frame 0: the clip loops.
+// ONE FACE: every drawing wears the same half-smile ('smile'); only the blink shuts the lids. Wherever her face is seen
+// outside the café wide it is a frame of this clip, so no frame of it may read as a second expression.
 const CLIP = [
   act(0, 'smile', -3),                                   // d0  f0-1   mid-turn
   act(1, 'smile', -8),                                   // d1         to camera, chin up (overshoot)
@@ -147,12 +151,12 @@ const CLIP = [
   act(1, 'smile', -2),                                   // d12
   act(1, 'smile', -2, { blink: 1 }),                     // d13 f26-27 the blink: SHUT
   act(1, 'smile', -2), act(1, 'smile', -2),              // d14-15
-  act(1, 'longing', -5, { mod: { shrug: .12, tst: 1.015 } }),   // d16 f32  the catch of breath: lips part, shoulders up
-  act(1, 'longing', -6, { mod: { shrug: .16, tst: 1.02 } }),
-  act(1, 'calm', -3, { mod: { shrug: .06, tst: 1.005 } }),
-  act(1, 'calm', -2),                                    // d19
-  act(1, 'wistful', 4), act(1, 'wistful', 6),            // d20-21 f40  her eyes drop
-  act(0, 'wistful', 4), act(0, 'smile', 0),              // d22-23 f44  turned away to three-quarter -> d0
+  act(1, 'smile', -5, { mod: { shrug: .12, tst: 1.015 } }),     // d16 f32  the catch of breath: shoulders up, chin up
+  act(1, 'smile', -6, { mod: { shrug: .16, tst: 1.02 } }),
+  act(1, 'smile', -3, { mod: { shrug: .06, tst: 1.005 } }),
+  act(1, 'smile', -2),                                   // d19
+  act(1, 'smile', 3), act(1, 'smile', 5),                // d20-21 f40  the head dips
+  act(0, 'smile', 3), act(0, 'smile', 0),                // d22-23 f44  turned away to three-quarter -> d0
 ];
 const herOf = a => Object.assign({}, HER0, a, { mod: a.mod });
 // the CU: a camera crop of the café, head and shoulders filling the frame (her mouth on frame (540, 980))
@@ -176,13 +180,15 @@ function cuFrame(f) {
 const clipF = (t, t0) => Math.floor((t - t0) * 24 + 1e-6);
 // full frame, scale 1: the identical blit
 function full(g, f) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(cuFrame(f), 0, 0); g.restore(); }
-// the headshot crop of a CU frame (aspect a = w / h): the bun to the shoulders
+// the whole frame, and the headshot crop of a CU frame (aspect a = w / h: the bun to the shoulders; the pair's portraits)
+const FULLR = { x: 0, y: 0, w: 1080, h: 1920 };
 const PHOTO = { cx: 540, y: 250, h: 1060 };
 function photoSrc(a) { const sw = PHOTO.h * a; return { x: PHOTO.cx - sw / 2, y: PHOTO.y, w: sw, h: PHOTO.h }; }
+// HER PHOTO (the finalists card, "Referred by"): a still of the clip's frame 0, the whole 9:16 frame in a 9:16 tile, so
+// the pushes into it land exactly on frame 0
 function photo(g, r, f) {
-  const s = photoSrc(r.w / r.h); g.save(); g.imageSmoothingQuality = 'high';
-  g.drawImage(cuFrame(f || 0), s.x, s.y, s.w, s.h, r.x, r.y, r.w, r.h); g.restore();
-  return { s, m: r.w / s.w, map: (x, y) => [r.x + (x - s.x) * r.w / s.w, r.y + (y - s.y) * r.h / s.h] };
+  g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(cuFrame(f || 0), 0, 0, 1080, 1920, r.x, r.y, r.w, r.h); g.restore();
+  return { map: (x, y) => [r.x + x * r.w / 1080, r.y + y * r.h / 1920] };
 }
 // a scaled copy of frame f, rendered once into its own canvas, so every copy blitted from it is the same pixels
 const SCALED = {};
@@ -249,15 +255,15 @@ function finalists(t) {
     ring: on(t, T.ring) ? clamp(prog(t, T.ring, 2) * (1 - prog(t, T.look, 4)), 0, 1) : 0,
   });
 }
-// the push from a photo on the phone into the full close-up: rect r (screen px) -> the frame
+// the push from a photo on the phone into the full close-up: rect r (screen px, 9:16) -> the frame (the photo IS the frame)
 function pushInto(r) {
-  const s = photoSrc(r.w / r.h), m = r.w / s.w;
-  const F = { x: r.x - s.x * m, y: r.y - s.y * m, w: 1080 * m, h: 1920 * m };
+  const m = r.w / 1080;
+  const F = { x: r.x, y: r.y, w: 1080 * m, h: 1920 * m };
   const Fs = scrR(F), Rs = scrR(r);
   return { Fs, Rs, k: 1080 / Fs.w, px: Fs.x + Fs.w / 2, py: Fs.y + Fs.h / 2 };
 }
 const TILE_B = pushInto(K.FIN.B);
-const CARD_C = scr(150, 244);
+const CARD_C = scr(150, 262);
 const WIDE = { k: 1, px: 540, py: 960 };
 function cafeCam1(t) {
   return S07.camAt(t, [
@@ -304,37 +310,35 @@ function shotCafe(t, g) {
 }
 
 // ===================================================================================== THE STACK
-// two takes (a band of the close-up: brow to chin), nearly full width on cream; the caption sits above them
-const BAND = { sy: 470, sh: 1080 * 580 / 1000, x: 40, w: 1000, h: 580, yA: 330, yB: 930, yM: 630 };
-// after they slide together, the one take opens out into a portrait (the headshot crop), then slides into the filmstrip
-const PORT = { x: 130, y: 330, w: 820, h: 1025 };
-function band(g, f, y, o) {
-  o = o || {};
-  if (o.shadow) { g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(BAND.x + 10, y + 12, BAND.w, BAND.h); return; }
-  g.drawImage(scaled('band', f, { x: 0, y: BAND.sy, w: 1080, h: BAND.sh }, BAND.w, BAND.h), BAND.x, y);
-  g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.strokeRect(BAND.x, y, BAND.w, BAND.h);
-}
-const bandMap = (x, y, by) => [BAND.x + x * BAND.w / 1080, by + (y - BAND.sy) * BAND.h / BAND.sh];
+// the two takes: two half-scale copies of the WHOLE 9:16 clip (540 x 960 each, the same crop as every other use), one
+// above the other, filling the frame's height; both play the clip from frame 0 in step, so both lids shut on its frame
+// 26. One scaled canvas per frame, blitted twice: the two copies are the same pixels. Then they slide together into ONE
+// full-frame copy (the clip at scale 1, byte-identical), which later shrinks into the filmstrip.
+const HALF = { x: 270, w: 540, h: 960, yA: 0, yB: 960 };
+const halfR = y => ({ x: HALF.x, y, w: HALF.w, h: HALF.h });
+const halfMap = (x, y, y0) => [HALF.x + x * HALF.w / 1080, y0 + y * HALF.h / 1920];
 function stackF(t) { const lf = clipF(t, T.stack); return lf >= 96 ? 0 : lf % 48; }
 function shotStack(t, g) {
   field(g, C.cream);
-  const f = stackF(t);
-  if (on(t, T.grow)) {   // the one take opens out into the portrait (6 drawings)
-    const u = smooth(prog(t, T.grow, 6));
-    const d = lerpR({ x: BAND.x, y: BAND.yM, w: BAND.w, h: BAND.h }, PORT, u), sr = lerpR({ x: 0, y: BAND.sy, w: 1080, h: BAND.sh }, photoSrc(PORT.w / PORT.h), u);
-    g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(d.x + 10, d.y + 12, d.w, d.h);
-    blitSrc(g, f, sr, d); g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.strokeRect(d.x, d.y, d.w, d.h);
+  const f = stackF(t), u = on(t, T.merge) ? smooth(prog(t, T.merge, 6)) : 0;
+  if (u >= 1) { full(g, f); return; }                      // one take: the clip, full frame, scale 1
+  if (u > 0) {                                             // the copies slide together and grow into one (6 drawings)
+    const A = lerpR(halfR(HALF.yA), FULLR, u), B = lerpR(halfR(HALF.yB), FULLR, u);
+    g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(B.x + 12, B.y + 12, B.w, B.h); g.fillRect(A.x + 12, A.y + 12, A.w, A.h);
+    g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(cuFrame(f), B.x, B.y, B.w, B.h); g.drawImage(cuFrame(f), A.x, A.y, A.w, A.h); g.restore();
+    g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.strokeRect(A.x, A.y, A.w, A.h); g.strokeRect(B.x, B.y, B.w, B.h);
     return;
   }
-  const u = smooth(prog(t, T.merge, 6));
-  const yA = lerp(BAND.yA, BAND.yM, u), yB = lerp(BAND.yB, BAND.yM, u);
-  band(g, f, yB, { shadow: true }); band(g, f, yA, { shadow: true });
-  band(g, f, yB); band(g, f, yA);
+  g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(HALF.x + 12, 0, HALF.w, 1920);
+  const cv = scaled('half', f, FULLR, HALF.w, HALF.h);
+  g.drawImage(cv, HALF.x, HALF.yA); g.drawImage(cv, HALF.x, HALF.yB);
+  g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.beginPath();
+  g.moveTo(HALF.x, 0); g.lineTo(HALF.x, 1920); g.moveTo(HALF.x + HALF.w, 0); g.lineTo(HALF.x + HALF.w, 1920); g.moveTo(HALF.x, HALF.yB); g.lineTo(HALF.x + HALF.w, HALF.yB); g.stroke();
   // the lids shut together: a registration line joins each eye to its twin for 3 drawings
   const k = dr(t, T.click);
-  if (k >= 0 && k < 3 && u === 0) {
+  if (k >= 0 && k < 3) {
     g.save(); g.strokeStyle = C.ochre; g.lineWidth = 6; g.setLineDash([18, 13]); g.lineCap = 'round';
-    for (const e of EYES) { const a = bandMap(e[0], e[1], yA), b = bandMap(e[0], e[1], yB); g.beginPath(); g.moveTo(a[0], a[1] + 40); g.lineTo(b[0], b[1] - 40); g.stroke(); }
+    for (const e of EYES) { const a = halfMap(e[0], e[1], HALF.yA), b = halfMap(e[0], e[1], HALF.yB); g.beginPath(); g.moveTo(a[0], a[1] + 30); g.lineTo(b[0], b[1] - 30); g.stroke(); }
     g.setLineDash([]); g.restore();
   }
 }
@@ -418,10 +422,10 @@ function shotFilm(t, g) {
     g.strokeStyle = C.ink; g.lineWidth = LW; g.strokeRect(r.x, r.y, r.w, r.h);
   }
   g.restore();
-  // the portrait (the one take) slides down into frame 0
+  // the one take (the full frame) shrinks into frame 0 of the strip
   if (!on(t, T.inStrip)) {
     const u = smooth(prog(t, T.film, 4));
-    const d = lerpR(PORT, frameR(0, 0), u), s = lerpR(photoSrc(PORT.w / PORT.h), PRINT_SRC, u);
+    const d = lerpR(FULLR, frameR(0, 0), u), s = lerpR(FULLR, PRINT_SRC, u);
     g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(d.x + 10, d.y + 12, d.w, d.h);
     blitSrc(g, 0, s, d); g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.strokeRect(d.x, d.y, d.w, d.h);
   }
@@ -445,15 +449,16 @@ function dogShot(g, mood, d) {
     P7.snarl(g, 'dogNight', { x: 640, y: R.ground, scale: 2.4, facing: -1, d: Math.floor(d / 2) });
   }
 }
-const COLS = [{ x: 125, mood: 'play' }, { x: 565, mood: 'snarl' }];
-const THUMB = { y: 290, w: 390, h: 312, src: 560 }, PRINT = { y: 650, w: 390, h: 488 };
+// square dog thumbs: each crops 1080 x 1080 of its shot (src = the crop's top: the leap and ball; the stray and lamp)
+const COLS = [{ x: 115, mood: 'play', src: 170 }, { x: 555, mood: 'snarl', src: 410 }];
+const THUMB = { y: 280, w: 390, h: 390 }, PRINT = { y: 720, w: 390, h: 450 };
 function shotPair(t, g) {
   field(g, C.cream);
   const f = clipF(t, T.pair) % 48, d = D12(t - T.pair);
   for (const c of COLS) {
     const r = { x: c.x, y: THUMB.y, w: THUMB.w, h: THUMB.h };
     g.save(); g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
-    const sc = r.w / 1080; g.translate(r.x, r.y - THUMB.src * sc); g.scale(sc, sc); dogShot(g, c.mood, d);
+    const sc = r.w / 1080; g.translate(r.x, r.y - c.src * sc); g.scale(sc, sc); dogShot(g, c.mood, d);
     g.restore();
     g.strokeStyle = C.ink; g.lineWidth = LW; g.strokeRect(r.x, r.y, r.w, r.h);
     // then: a small chevron down to the face
@@ -464,14 +469,14 @@ function shotPair(t, g) {
     g.drawImage(scaled('pair', f, photoSrc(PRINT.w / PRINT.h), PRINT.w, PRINT.h), p.x, p.y);
     g.strokeStyle = C.ink; g.lineWidth = LW; g.strokeRect(p.x, p.y, p.w, p.h);
   }
-  if (on(t, T.kule)) K.board(g, 'KULESHOV EFFECT', 540, 1245, { size: 64, t: t - T.kule });
+  if (on(t, T.kule)) K.board(g, 'KULESHOV EFFECT', 540, 1255, { size: 64, t: t - T.kule });
 }
 
 // ===================================================================================== BACK AT THE CAFÉ
 const FORM_SCROLL = 470;
-const SLOT = (() => { const y = K.FORM.top + 100 + K.FORM.slotRow * K.FORM.rowH; return { x: 34, y: y + 34 - FORM_SCROLL, w: 100, h: 125 }; })();
+const SLOT = (() => { const y = K.FORM.top + 100 + K.FORM.slotRow * K.FORM.rowH, S = K.FORM.slot; return { x: 22 + S.dx, y: y + S.dy - FORM_SCROLL, w: S.w, h: S.h }; })();
 const SLOT_P = pushInto(SLOT);
-const SLOT_C = scr(150, SLOT.y + 50);
+const SLOT_C = scr(150, SLOT.y + 60);
 function cafeCam2(t) {
   return S07.camAt(t, [
     { t: T.back, ...WIDE },
@@ -530,7 +535,7 @@ function cues() {
   const clip = (id, t0, what) => cue(id, t0, 'sync', what + ': THE CLIP, frames ' + F(t0) + '-' + (F(t0) + 47) + ' = the Short\'s frames 0-47 exactly (picture byte-identical; her lids shut on frames ' + (F(t0) + 26) + '-' + (F(t0) + 27) + ')', { x: 540 });
   clip('open.clip', 0, 'the open, "Is she happy for you?" (café chatter; a beat to decide)');
   cue('open.blink', 26 / 24, 'sync', 'her blink in the open (lids shut frames 26-27): no sound of its own', { x: 450 });
-  cue('open.breath', 32 / 24, 'sync', 'the tiny catch of breath (frames 32-39): her shoulders rise, lips part', { x: 540 });
+  cue('open.breath', 32 / 24, 'sync', 'the tiny catch of breath (frames 32-39): her shoulders rise, the chin lifts; the half-smile stays', { x: 540 });
   cue('cafe.widen', T.wide, 'sync', 'match on her face, the camera widens to the café table: two cups', { x: 540 });
   cue('phone.slide', T.slide, 'foley', 'the phone slides across the table from you to her (6 drawings)', { x: 720 });
   cue('phone.buzz', T.land, 'foley', 'ONE PHONE BUZZ as it stops (8 frames of jitter on 1s)', { x: 690 });
@@ -543,11 +548,10 @@ function cues() {
   cue('photo.ring', T.ring, 'sync', 'a soft ochre ring round her photo', { x: 700, anchor: 'S7_3 other' });
   cue('replay.push', T.look, 'sync', '"Look again": the camera pushes into her photo until it is the close-up (lands ' + r3(T.replay) + ' s)', { x: 560, anchor: 'S7_4 Look' });
   clip('replay.start', T.replay, 'THE REPLAY (copy the open\'s room tone and effects onto it; nothing else sounds; music out)');
-  cue('stack.start', T.stack, 'cut', 'the two takes stacked, both playing the clip from frame 0 in step', { x: 540 });
+  cue('stack.start', T.stack, 'cut', 'the two takes stacked (two half-scale copies of the whole clip, one above the other), both playing the clip from frame 0 in step', { x: 540 });
   cue('blink.align', T.click, 'foley', 'ONE DRY CLICK: both stacked takes\' lids shut on this frame (an ochre registration line joins the eyes, 3 drawings)', { x: 540, anchor: 'S7_5 blink' });
-  cue('stack.slide', T.merge, 'foley', 'the copies slide together (6 drawings) and become one (a soft slide)', { x: 540, anchor: 'S7_5 only' });
-  cue('stack.grow', T.grow, 'sync', 'the one take opens out into a portrait (6 drawings)', { x: 540 });
-  cue('film.slide', T.film, 'foley', 'the portrait slides into a filmstrip on cream (the strip rises, 4 drawings): a soft paper slide', { x: 540 });
+  cue('stack.slide', T.merge, 'foley', 'the copies slide together (6 drawings) and become one full-frame take (a soft slide)', { x: 540, anchor: 'S7_5 only' });
+  cue('film.slide', T.film, 'foley', 'the one take shrinks into a filmstrip on cream (the strip rises, 4 drawings): a soft paper slide', { x: 540 });
   cue('src.card', T.src, 'text', 'source card top left: Mobbs et al. (2006) (to ' + r3(T.dog1) + ' s)', { x: 250 });
   cue('film.peek', T.peek, 'foley', 'a second print peeks out behind hers (3 drawings): a faint paper whisper', { x: 900 });
   cue('film.run', T.run0, 'sync', 'the filmstrip runs upward, strangers\' faces pass (to ' + r3(T.run1) + ' s)', { x: 540 });
@@ -568,7 +572,8 @@ function cues() {
   cue('final.push', T.match, 'sync', 'the camera pushes into her photo until it is the close-up (lands ' + r3(T.final) + ' s)', { x: 560 });
   clip('final.clip', T.final, 'THE FINAL MATCH (café chatter only; the last blink finishes in silence)');
   cue('end', T.end, 'cut', 'the end: frame ' + (T.frames - 1) + ' is the clip\'s frame 47, which flows into frame 0 (the Short loops)', { x: 540 });
-  const L = { band: BAND, pairL: { x: COLS[0].x, y: PRINT.y, w: PRINT.w, h: PRINT.h }, pairR: { x: COLS[1].x, y: PRINT.y, w: PRINT.w, h: PRINT.h } };
+  // the stacked takes for tools/render_s07.js same: each copy inset 4 px (the edge and seam lines sit outside the compare)
+  const L = { band: { x: HALF.x + 4, w: HALF.w - 8, h: HALF.h - 8, yA: HALF.yA + 4, yB: HALF.yB + 4 }, pairL: { x: COLS[0].x, y: PRINT.y, w: PRINT.w, h: PRINT.h }, pairR: { x: COLS[1].x, y: PRINT.y, w: PRINT.w, h: PRINT.h } };
   return S.export({ clipUses: window.CLIPUSES, layout: L, T: Object.fromEntries(Object.entries(T).map(([k, v]) => [k, r3(v)])) });
 }
 
@@ -580,8 +585,8 @@ window.BOARD = [
   { id: '4', t: T.glint + 1 / 12, label: 'the offer folded back: two finalists; her hoop glints' },
   { id: '5', t: T.look + 10 / 12, label: '"Look again": the push into her photo opens into the close-up' },
   { id: '6', t: T.click, label: 'the stack: both lids shut on the same frame (the dry click)' },
-  { id: '7', t: T.merge + 6 / 12, label: 'the copies slide together: one take' },
-  { id: '7b', t: T.grow + 12 / 12, label: 'the one take opens out into a portrait' },
+  { id: '7', t: T.merge + 3 / 12, label: 'the copies slide together into one full-frame take' },
+  { id: '7b', t: T.film + 2 / 12, label: 'the one take shrinks into the filmstrip' },
   { id: '8', t: T.never + 6 / 12, label: 'the filmstrip: strangers pass; the print peeks out; NO REPEATS' },
   { id: '9', t: T.dupLand + 4 / 12, label: '"They did": the duplicate in the empty frame' },
   { id: '10', t: T.dog1 + 1, label: 'a playful dog (silent)' },
@@ -590,7 +595,8 @@ window.BOARD = [
   { id: '12b', t: T.scrape + 3 / 12, label: 'back at the café: the cup scrape; the phone shows the application' },
   { id: '13', t: T.scroll + 12 / 12, label: 'back at the café: the form at Referred by, empty' },
   { id: '14', t: T.reveal + 4 / 12, label: '"She did": her photo in the referral field' },
-  { id: '15', t: T.final - 4 / 12, label: 'the photo opens into the close-up (frame 0 again)' },
+  { id: '15', t: T.final - 4 / 12, label: 'the photo (the clip\'s frame 0) opens into the close-up' },
+  { id: '16', t: T.final, label: 'the push lands: frame 0 again (the Short loops)' },
 ];
 
 S07.boot({ modes: { short07 }, cues, init: () => { findHoop(); cuFrame(0); } });
