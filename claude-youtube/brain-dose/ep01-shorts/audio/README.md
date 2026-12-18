@@ -164,3 +164,41 @@ short05 --mux --listen`; `python3 tools/captions.py plan|render|check short05`. 
   sync lag 0 frames.
 - The plan scripts that write `shortNN/audio/mix_plan.json` were one-off; the plans themselves are the record.
 
+
+## Shorts 07 and 08 (2026-12-18)
+
+Two more standalone Shorts, made the way 05 and 06 were. Their narration is the `short07` / `short08` batches in
+`tools/vo_shorts.py`. The music is reused, with no new request.
+
+| Short | Picture | Narration | Music | Beds | Loudness and peak (AAC) |
+|---|---|---|---|---|---|
+| 07 Can You Really Read Someone's Face? | waiting for the restyled picture | 45.05 s; last word 43.05 s | Ep01's R3 (the café) from the widen, cut dead as the replay lands; Ep02's N2 (study) under the filmstrip, out before "They did."; R3 again on the café's return, out before "She did." The dogs are silent | Ep01's `cafe`, one continuous loop. Wherever the clip plays from its frame 0 full frame (replay, stack, both faces), the opening's two seconds are copied sample for sample (`replay` in the plan). The last café bed ends where the loop restarts, so the last frame's chatter runs into frame 0's (`ends_on_src`) | not mixed yet |
+| 08 Why You Want to Do Everything but Do Nothing | 1126 frames, 46.917 s | 46.87 s; last word 44.87 s | Ep02's N3 (the clockwork minuet). From its first note on frame 0, faded out before the first handle tap. From a downbeat on the mouse click that opens the study, cut dead on the last click, so the chime rings alone. Its next phrase under the pullback, faded out after "hallway" so the final second is the clock's | Ep01's `room` in the hall, cut dead on the study's click and back on the chime; none on the study screen | -14.0 LUFS, -2.2 dBTP (decoded -2.25) |
+
+**Effects.** 10 new earshot designs: `dry_click`, `latch`, `type_key`, `piano_note` (D5), `crust` (an earshot `build`), `creak_short`, `hall_tick`, `mouse_click`, `coin` and `skid`. The rest is Ep01's (`REUSE_S0708`), plus Short 06's `chime`.
+
+**Mixer.** Two new bed options and one new step:
+- `offset_s`: start a bed partway into its loop.
+- `ends_on_src`: place a bed so it ends just before a given point in its loop.
+- `same_gain_as`: give a bed the gain of an earlier bed, so pieces of one continuous bed join with no step.
+- `replay`: copy the bed and effect stems of a span onto a later span.
+
+With none of these set, the mixer computes exactly what it did before.
+
+**Short 08 listen notes.**
+- **Whisper:** 2 of 100 words differ, both the name "Jiwoong" (heard "Ji wung"). The narration's check counts this the same way.
+- **Level changes from the first pass:**
+  - Mouse clicks and the crust are aligned on their onsets; on their loudest events the press came 2-3 frames early and the crackle 6 frames early.
+  - The chime is aligned on its onset at the cut. It is no longer turned down for "She", which starts 33 ms after it: at the word's -5 dB it was heard as a drum hit (6 %, now 72 %).
+  - The tap pairs' ticks are 4 dB up (the first two had been masked by "minute" and "another"). The first coin and the creak are 3 dB up.
+- **Low labels, kept:** the creak (31 %) and the first coin (46 %) under the voice. Both are plainly audible: unmasked +14.7 and +21.8 dB.
+- **Limiter:** at most 2.0 dB, on voice peaks.
+- **Sync:** the video stream is identical to the picture, lag 0 frames.
+
+**Short 08 captions.**
+- One lower band (y 1460), as the director planned, with one break override: "Clicks inside" / "could earn money".
+- After the re-time the study's coin pile lands at y 1376-1410, under the band, so the "Three rooms ... cost a click" paragraph is raised to y 1290 (`SHORTS['short08']['extra_segments']` in `tools/captions.py`), over the doors' plain bottoms. The pile stays visible through the switch, as the PDF asks.
+- `check`: 0 px outside the safe box; the audio is stream-copied (MD5 equal to `_clean`).
+
+Rebuild: `$EP tools/foley_shorts.py cand|rank|final short07_08`; `flock <whisper.lock> $EP tools/mix_shorts.py short08 --mux --listen`;
+`python3 tools/captions.py plan|render|check short08`.

@@ -18,9 +18,10 @@
   the finalist and referral photos, the filmstrip prints, the two portraits). Frame 47 flows into frame 0, so the last
   frame of the Short loops to its first.
 
-  Kits (read-only): POPW / POPP / BDR, and Short 07's own: kit/people.js (POPP.short07: the friend's bust rig, the
-  strangers, the dog) and kit/world.js (POPW.short07: the café, the cups, the phone and its generic screens, film, boards,
-  the source card, the dog clips' backgrounds). The page stages: sets, cameras, acting, timing, type.
+  The house look: every person and dog is the POPP rig (the friend, the strangers and the dog are specs in
+  kit/people.js, POPP.short07); the café is cream line art on forest (kit/world.js, POPW.short07); the close-up is a
+  camera crop of the café (CUCAM), head and shoulders, as Episodes 01-02 frame theirs; research cards are cream with
+  forest type. Kits (read-only): POPW / POPP / BDR and Short 07's own. The page stages: cameras, acting, timing, type.
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -39,6 +40,7 @@
 const { q12, clamp, lerp, smooth, easeOut, D12, W, fl12 } = S07;
 POPW.setPalette('editorial');
 const K = POPW.short07, P7 = POPP.short07, C = K.C, LW = 2.75, TAU = Math.PI * 2;
+const { easeIn } = S07;
 
 // ===================================================================================== the timeline (every beat on a word)
 const Wd = (l, w, n) => W(l, w, n).t0, We = (l, w, n) => W(l, w, n).t1;
@@ -120,56 +122,53 @@ const prog = (t, c, n) => { const k = dr(t, c); if (k < 0) return 0; if (k >= n)
 const on = (t, c) => t >= c - 1e-6;
 const field = (g, col) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, 1080, 1920); g.restore(); };
 const lerpR = (a, b, u) => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w: lerp(a.w, b.w, u), h: lerp(a.h, b.h, u) });
-// keyed acting: keys [t, {fields}], each merged over the last; linear between keys, on 2s
-const POSE0 = { yaw: -.44, gaze: [.25, .03], smile: .36, lid: 0, pitch: .02, roll: -.015, sway: .2, breath: 0, open: 0, brow: 0, asym: 0, glint: 0 };
-function keyed(t, keys, base) {
-  const ks = keys.slice().sort((a, b) => a[0] - b[0]), res = []; let cur = Object.assign({}, base || POSE0);
-  for (const [kt, o] of ks) { cur = Object.assign({}, cur, o); res.push([kt, cur]); }
-  const tq = fl12(t); let i = 0; while (i < res.length - 1 && tq >= res[i + 1][0] - 1e-6) i++;
-  if (tq < res[0][0] || i === res.length - 1) return Object.assign({}, res[i][1]);
-  const [ta, A] = res[i], [tb, B] = res[i + 1], u = (tq - ta) / (tb - ta), o = {};
-  for (const k in B) o[k] = Array.isArray(B[k]) ? B[k].map((v, j) => lerp(A[k][j], v, u)) : typeof B[k] === 'number' ? lerp(A[k], B[k], u) : B[k];
-  return o;
-}
+// line weights through a camera: the screen line grows as k^.35 (Episode 02's pushes keep lines near the figures' 3-5 px)
+const setLw = k => 2.75 * Math.pow(k, .35) / k, figLw = k => 3.6 * Math.pow(k, .35) / k;
+
+// ===================================================================================== the friend on the house rig
+// She sits at the café table's far side, turned three-quarter, her hands in her lap under the table's edge (POPP
+// 'sit_phone'; the table top is drawn over her lap, so the wide reads clean and the close-up stays head and shoulders). Her acting is POPP's own: look (0 three-quarter .. 1 to camera), expr, a head-tilt mod, and
+// the rig's blink (a t that lands the seed's blink frame on the drawing that needs it).
+const CF = K.CAFE, FS = CF.scale, FRIEND = P7.cast.friend;
+const HER0 = { pose: 'sit_phone', drawing: 0, seat: CF.seat, table: { y: CF.front, back: CF.back }, scale: FS };
+const BLINK_T = (() => { for (let f = 0; f < 400; f++) if ((f + FRIEND.seed * 7) % 43 === 0) return f / 12; return 0; })();
+const act = (look, expr, tilt, x) => Object.assign({ look, expr, mod: Object.assign({ head: { tilt: tilt || 0 } }, (x || {}).mod || {}) }, x && x.blink ? { t: BLINK_T } : {});
 
 // ===================================================================================== THE CLIP: 48 frames, one function
-// one row per drawing (on 2s): [yaw, gazeX, gazeY, smile, lid, breath, open, brow, roll, sway, pitch, asym, glint]
+// one entry per drawing (on 2s). Mid-turn at frame 0 (three-quarter, turning to you); to camera with a small overshoot;
+// the half-smile holds; ONE blink (lids shut on frames 26-27); a tiny catch of breath (lips part, shoulders up); her
+// eyes drop; she turns away to three-quarter (frames 44-47), which flows into frame 0: the clip loops.
 const CLIP = [
-  [-.46, .30, .02, .34, 0, 0, 0, 0, -.02, 0, .02, 0, 0],          // d0  f0-1   mid-turn, her eyes already on you
-  [-.40, .27, .02, .38, 0, 0, 0, .03, -.015, -.15, .02, 0, 0],
-  [-.31, .19, .01, .44, 0, 0, 0, .06, -.01, -.45, .01, 0, 0],
-  [-.23, .11, 0, .50, 0, 0, 0, .06, -.005, -.7, .01, 0, 0],
-  [-.18, .07, 0, .55, 0, 0, 0, .05, 0, -.5, 0, 0, 0],               // d4         arrives
-  [-.16, .05, 0, .58, 0, 0, 0, .04, .005, .1, 0, .04, .6],          // d5         the hoop swings through the lamp light
-  [-.15, .04, 0, .60, 0, 0, 0, .04, .01, .5, 0, .08, 1],
-  [-.15, .04, 0, .60, 0, 0, 0, .03, .012, .35, 0, .1, .35],
-  [-.15, .04, 0, .60, 0, 0, 0, .02, .015, .1, 0, .12, 0],            // d8-11      the half-smile holds
-  [-.15, .04, 0, .60, 0, 0, 0, .02, .02, 0, 0, .12, 0],
-  [-.15, .04, 0, .60, 0, 0, 0, .02, .02, 0, 0, .12, 0],
-  [-.15, .04, .01, .59, 0, 0, 0, .02, .02, 0, 0, .12, 0],
-  [-.15, .04, .03, .58, .5, 0, 0, .01, .02, 0, 0, .1, 0],            // d12 f24-25 the blink: half
-  [-.15, .04, .05, .57, 1, 0, 0, 0, .02, 0, 0, .1, 0],               // d13 f26-27 SHUT
-  [-.15, .04, .03, .56, .45, 0, 0, 0, .02, 0, 0, .1, 0],             // d14
-  [-.15, .04, 0, .55, .08, 0, 0, .02, .02, 0, 0, .08, 0],            // d15
-  [-.15, .03, 0, .50, 0, .5, .16, .15, .015, 0, 0, .06, 0],          // d16 f32    the catch of breath
-  [-.15, .02, -.02, .46, 0, 1, .28, .3, .01, 0, -.01, .04, 0],
-  [-.15, .02, -.01, .44, 0, .8, .18, .22, .01, 0, 0, .04, 0],
-  [-.16, .03, 0, .44, 0, .35, .05, .1, .005, 0, 0, .03, 0],
-  [-.20, -.14, .28, .42, .2, .1, 0, 0, 0, .1, .05, .02, 0],          // d20 f40    a glance down
-  [-.28, -.12, .30, .40, .2, 0, 0, 0, -.005, .3, .06, 0, 0],
-  [-.36, .08, .14, .37, .05, 0, 0, 0, -.01, .5, .04, 0, 0],
-  [-.42, .22, .05, .35, 0, 0, 0, 0, -.015, .3, .03, 0, 0],            // d23 f46-47 -> flows into d0
+  act(0, 'smile', -3),                                   // d0  f0-1   mid-turn
+  act(1, 'smile', -8),                                   // d1         to camera, chin up (overshoot)
+  act(1, 'smile', -4), act(1, 'smile', -3),              // d2-3       settle
+  act(1, 'smile', -3), act(1, 'smile', -3), act(1, 'smile', -2), act(1, 'smile', -2),   // d4-7   the half-smile holds (the hoop glints, d5-7)
+  act(1, 'smile', -2), act(1, 'smile', -2), act(1, 'smile', -2), act(1, 'smile', -2),   // d8-11
+  act(1, 'smile', -2),                                   // d12
+  act(1, 'smile', -2, { blink: 1 }),                     // d13 f26-27 the blink: SHUT
+  act(1, 'smile', -2), act(1, 'smile', -2),              // d14-15
+  act(1, 'longing', -5, { mod: { shrug: .12, tst: 1.015 } }),   // d16 f32  the catch of breath: lips part, shoulders up
+  act(1, 'longing', -6, { mod: { shrug: .16, tst: 1.02 } }),
+  act(1, 'calm', -3, { mod: { shrug: .06, tst: 1.005 } }),
+  act(1, 'calm', -2),                                    // d19
+  act(1, 'wistful', 4), act(1, 'wistful', 6),            // d20-21 f40  her eyes drop
+  act(0, 'wistful', 4), act(0, 'smile', 0),              // d22-23 f44  turned away to three-quarter -> d0
 ];
-const CU = { x: 540, y: 800, R: 250 };
-const cuOpts = f => { const a = CLIP[Math.floor(f / 2)]; return { x: CU.x, y: CU.y, R: CU.R, yaw: a[0], gaze: [a[1], a[2]], smile: a[3], lid: a[4], breath: a[5], open: a[6], brow: a[7], roll: a[8], sway: a[9], pitch: a[10], asym: a[11], glint: a[12] }; };
+const herOf = a => Object.assign({}, HER0, a, { mod: a.mod });
+// the CU: a camera crop of the café, head and shoulders filling the frame (her mouth on frame (540, 980))
+const MOUTH = S07.probe(FRIEND, herOf(CLIP[3])).mouth;
+const KCU = 3.1, CUCAM = { k: KCU, px: MOUTH[0], py: MOUTH[1], fx: 540, fy: 980 };
+// her cup sits on the table in front of her; her hands are in her lap, under the table's edge (the table top is drawn
+// over her forearms, so the close-up stays head and shoulders)
+const CHEST = S07.probe(FRIEND, herOf(CLIP[3])).chest;
+const HCUP = { x: Math.round(CHEST[0]) - 30, y: CF.back + 62, s: .5 };
 const cuCv = document.createElement('canvas'); cuCv.width = 1080; cuCv.height = 1920;
-const cuG = cuCv.getContext('2d'); let cuAt = -1; const CUINFO = {};
+const cuG = cuCv.getContext('2d'); let cuAt = -1;
 function cuFrame(f) {
   f = ((Math.floor(f) % 48) + 48) % 48;
   if (cuAt !== f) {
     if (cuG.reset) cuG.reset(); else { cuG.setTransform(1, 0, 0, 1, 0, 0); cuG.globalAlpha = 1; }
-    K.cuBack(cuG);
-    CUINFO[f] = P7.bust(cuG, 'friend', cuOpts(f));
+    scene(cuG, CUCAM, { her: CLIP[Math.floor(f / 2)] });
     cuAt = f;
   }
   return cuCv;
@@ -177,8 +176,8 @@ function cuFrame(f) {
 const clipF = (t, t0) => Math.floor((t - t0) * 24 + 1e-6);
 // full frame, scale 1: the identical blit
 function full(g, f) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(cuFrame(f), 0, 0); g.restore(); }
-// a crop of frame f into rect r: the headshot crop (aspect r.w / r.h, the bun to the shoulders)
-const PHOTO = { cx: 540, y: 380, h: 875 };
+// the headshot crop of a CU frame (aspect a = w / h): the bun to the shoulders
+const PHOTO = { cx: 540, y: 250, h: 1060 };
 function photoSrc(a) { const sw = PHOTO.h * a; return { x: PHOTO.cx - sw / 2, y: PHOTO.y, w: sw, h: PHOTO.h }; }
 function photo(g, r, f) {
   const s = photoSrc(r.w / r.h); g.save(); g.imageSmoothingQuality = 'high';
@@ -195,57 +194,48 @@ function scaled(key, f, s, w, h) {
   return c.cv;
 }
 function blitSrc(g, f, s, d) { g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(cuFrame(f), s.x, s.y, s.w, s.h, d.x, d.y, d.w, d.h); g.restore(); }
+// the hoop in the clip's frame 0 (her right ear, screen left): found once by its colour; the eyes, measured on the rig
+let HOOP0 = { x: 400, y: 900, r: 30 };
+function findHoop() {
+  const cv = cuFrame(0), d = cuG.getImageData(0, 0, 1080, 1920).data, hc = [0xD9, 0xA7, 0x48];
+  let n = 0, sx = 0, sy = 0, x0 = 1e9, x1 = -1;
+  for (let y = 300; y < 1400; y += 2) for (let x = 100; x < 540; x += 2) { const i = (y * 1080 + x) * 4; if (Math.abs(d[i] - hc[0]) < 4 && Math.abs(d[i + 1] - hc[1]) < 4 && Math.abs(d[i + 2] - hc[2]) < 4) { n++; sx += x; sy += y; x0 = Math.min(x0, x); x1 = Math.max(x1, x); } }
+  if (n > 20) HOOP0 = { x: sx / n, y: sy / n, r: (x1 - x0) / 2 };
+}
+const EYES = [[468, 781], [646, 798]];   // measured on the rig (frame 6, ink scan)
 // a four-point sparkle (the hoop's glint)
 function sparkle(g, x, y, r, a) {
-  g.save(); g.globalAlpha = a == null ? 1 : a; g.fillStyle = '#FFF6DC'; g.strokeStyle = C.ink; g.lineWidth = Math.max(1.2, r * .06);
+  g.save(); g.globalAlpha = a == null ? 1 : a; g.fillStyle = C.paper; g.strokeStyle = C.ink; g.lineWidth = Math.max(1.2, r * .06);
   g.beginPath(); for (let i = 0; i < 8; i++) { const ang = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * .22 : r; g.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); } g.closePath(); g.fill(); g.stroke(); g.restore();
 }
 
-// ===================================================================================== THE CAFÉ
-const HER = { x: 540, y: 450, R: 105 };
-const TABLE_Y = 840, CUP = { x: 540, y: 930, s: .56 }, MINE = { x: 190, y: 1660, s: 1.2 };
-const PH = { x: 720, y: 1190, s: .85 }, SHW = .8;
+// ===================================================================================== THE CAFÉ (one scene, any camera)
+const PH = { x: 700, y: 1500, s: .8 };
 const scr = (lx, ly) => [PH.x + (lx - K.PW / 2) * PH.s, PH.y + (ly - K.PH / 2) * PH.s];    // phone screen px -> scene
 const scrR = r => { const [x, y] = scr(r.x, r.y); return { x, y, w: r.w * PH.s, h: r.h * PH.s }; };
-function arms(g, cup, lw) {
-  // her forearms rest on the table, her hands around her cup (drawn after the cup: the fingers wrap it)
-  const ends = [[[HER.x - 215, TABLE_Y + 4], [cup.x - 58, cup.y - 40]], [[HER.x + 215, TABLE_Y + 4], [cup.x + 58, cup.y - 40]]];
-  g.save(); g.lineCap = 'round';
-  for (const [a, b] of ends) { for (const [col, w] of [[C.ink, 60 + 2 * lw], [P7.C.fTop, 60]]) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); } }
-  g.restore();
-}
-function hands(g, cup, lw) {
-  g.save();
-  for (const s of [-1, 1]) {
-    g.fillStyle = P7.C.fSkin; g.strokeStyle = C.ink; g.lineWidth = lw;
-    g.beginPath(); g.ellipse(cup.x + s * 50, cup.y - 40, 26, 32, s * .35, 0, TAU); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(cup.x + s * 34, cup.y - 50); g.quadraticCurveTo(cup.x + s * 41, cup.y - 34, cup.x + s * 34, cup.y - 22); g.strokeStyle = P7.C.fShade; g.lineWidth = lw * .9; g.stroke();
-  }
-  g.restore();
-}
-// the café at camera cam: o.pose (her), o.screen (the phone's screen), o.phone {x, y, jit}, o.cupDy
-function cafe(g, cam, o) {
-  field(g, C.wall);
+// o.her (her acting), o.screen (the phone's screen), o.phone {x, y, jit, buzz}, o.mineDx/mineDy (your cup), o.after(g, lw)
+function scene(g, cam, o) {
+  field(g, C.forest);
   g.save(); S07.applyCam(g, cam);
-  const lw = LW / cam.k;
-  K.wall(g, { lw, x0: -700, x1: 1800, y0: -900, y1: TABLE_Y + 10, wain: 690 });
-  P7.bust(g, 'friend', Object.assign({ x: HER.x, y: HER.y, R: HER.R, lw, shW: SHW }, o.pose));
-  K.table(g, TABLE_Y, { lw });
-  const cup = { x: CUP.x, y: CUP.y + (o.cupDy || 0), s: CUP.s };
-  arms(g, cup, lw);
-  K.cup(g, cup.x, cup.y, cup.s, { lw });
-  hands(g, cup, lw);
-  K.cup(g, MINE.x, MINE.y, MINE.s, { lw });
-  const p = o.phone || PH;
-  if (p.y < 2400) K.phone(g, p.x + (p.jit || 0), p.y, PH.s, { lw, screen: o.screen });
-  if (p.buzz) {   // the buzz: two short arcs at the phone's sides
-    g.save(); g.strokeStyle = C.ink; g.lineWidth = lw * 1.6; g.lineCap = 'round';
-    for (const s of [-1, 1]) for (const k of [0, 1]) { const x = p.x + s * (140 + k * 22), y = p.y - 60; g.beginPath(); g.arc(x - s * 40, y, 40 + k * 22, s > 0 ? -.5 : Math.PI - .5, s > 0 ? .5 : Math.PI + .5); g.stroke(); }
+  const lw = setLw(cam.k), flw = figLw(cam.k);
+  K.cafe(g, { lw });
+  const her = Object.assign(herOf(o.her || CLIP[0]), { lw: flw });
+  P7.figure(g, 'friend', her);
+  K.tableTop(g, { lw });
+  K.cup(g, HCUP.x, HCUP.y, HCUP.s, { lw });
+  K.cup(g, CF.mine.x + (o.mineDx || 0), CF.mine.y + (o.mineDy || 0), CF.mine.s, { lw });
+  const p = o.phone;
+  if (p && p.y < 2600) K.phone(g, p.x + (p.jit || 0), p.y, PH.s, { lw, screen: o.screen });
+  if (p && p.buzz) {   // the buzz: two short arcs at the phone's sides (cream, on the table)
+    g.save(); g.strokeStyle = C.line; g.lineWidth = lw * 1.6; g.lineCap = 'round';
+    for (const s of [-1, 1]) for (const k of [0, 1]) { const x = p.x + s * (150 + k * 22), y = p.y - 60; g.beginPath(); g.arc(x - s * 40, y, 40 + k * 22, s > 0 ? -.5 : Math.PI - .5, s > 0 ? .5 : Math.PI + .5); g.stroke(); }
     g.restore();
   }
   if (o.after) o.after(g, lw);
   g.restore();
 }
+// keyed acting: [t, act] entries, each held until the next (on 2s)
+const held = (t, keys) => { let a = keys[0][1]; for (const [kt, v] of keys) if (fl12(t) >= kt - 1e-6) a = v; return a; };
 
 // ---- the screens (screen px, 300 x 620)
 const youAvatar = (g, r) => P7.avatar(g, r.x, r.y, r.w, r.h, {});
@@ -253,9 +243,8 @@ function finalists(t) {
   return (g, w, h) => K.screenFinalists(g, w, h, {
     photoA: youAvatar,
     photoB: (g2, r) => {
-      const ph = photo(g2, r, 0), hp = CUINFO[0] && CUINFO[0].hoop;
-      const k = dr(t, T.glint);
-      if (hp && k >= 0 && k < 5) { const [x, y] = ph.map(hp.x + hp.r * .5, hp.y - hp.r * .55); sparkle(g2, x, y, [10, 16, 13, 9, 5][k] * 1.0); }
+      const ph = photo(g2, r, 0), k = dr(t, T.glint);
+      if (k >= 0 && k < 5) { const [x, y] = ph.map(HOOP0.x, HOOP0.y - HOOP0.r * .6); sparkle(g2, x, y, [10, 16, 13, 9, 5][k]); }
     },
     ring: on(t, T.ring) ? clamp(prog(t, T.ring, 2) * (1 - prog(t, T.look, 4)), 0, 1) : 0,
   });
@@ -269,33 +258,31 @@ function pushInto(r) {
 }
 const TILE_B = pushInto(K.FIN.B);
 const CARD_C = scr(150, 244);
+const WIDE = { k: 1, px: 540, py: 960 };
 function cafeCam1(t) {
   return S07.camAt(t, [
-    { t: T.wide, k: CU.R / HER.R, px: HER.x, py: HER.y, fx: CU.x, fy: CU.y },
-    { t: T.wide + 12 / 12, k: 1.12, px: 590, py: 905, fx: 540, fy: 960 },    // widen to the table, the offer readable
-    { t: T.push, k: 1.12, px: 590, py: 905 },
+    { t: T.wide, ...CUCAM },
+    { t: T.wide + 12 / 12, ...WIDE },                                           // widen to the table: two cups
+    { t: T.push, ...WIDE },
     { t: T.push + 10 / 12, k: 2.8, px: CARD_C[0], py: CARD_C[1], fx: 540, fy: 760 },
     { t: T.look, k: 2.8, px: CARD_C[0], py: CARD_C[1], fx: 540, fy: 760 },
     { t: T.replay, k: TILE_B.k, px: TILE_B.px, py: TILE_B.py, fx: 540, fy: 960 },
   ]);
 }
 function pose1(t) {
-  return keyed(t, [
-    [T.wide, {}],
-    [T.wide + 4 / 12, { yaw: -.36, gaze: [.18, .06], smile: .38, sway: .1 }],
-    [T.land - 2 / 12, { yaw: -.3, gaze: [.12, .4], pitch: .06 }],
-    [T.land, { yaw: -.26, gaze: [.12, .55], pitch: .1, sway: -.3 }],
-    [T.up - 2 / 12, { yaw: -.24, gaze: [.1, .5], pitch: .09, sway: 0 }],
-    [T.up, { yaw: -.2, gaze: [.06, .06], pitch: .01, smile: .5 }],
-    [T.up + 4 / 12, { smile: .58, asym: .1, sway: .2 }],
-    [T.nod, { pitch: .01, sway: 0 }], [T.nod + 2 / 12, { pitch: .09 }], [T.nod + 4 / 12, { pitch: 0, sway: .4 }], [T.nod + 8 / 12, { sway: 0 }],
-    [T.blink1, { lid: 0 }], [T.blink1 + 1 / 12, { lid: .5 }], [T.blink1 + 2 / 12, { lid: 1 }], [T.blink1 + 3 / 12, { lid: .4 }], [T.blink1 + 4 / 12, { lid: 0 }],
+  const c = i => CLIP[i];
+  return held(t, [
+    [T.wide, c(0)], [T.wide + 1 / 12, c(1)], [T.wide + 2 / 12, c(2)], [T.wide + 4 / 12, c(4)],
+    [T.land - 2 / 12, act(1, 'smile', 6)], [T.land, act(1, 'neutral', 11)],            // she looks down at the phone
+    [T.up - 2 / 12, act(1, 'neutral', 8)], [T.up, act(1, 'smile', -3)],                 // her eyes come up to you
+    [T.nod, act(1, 'smile', 5)], [T.nod + 2 / 12, act(1, 'smile', -4)], [T.nod + 4 / 12, act(1, 'smile', -2)],
+    [T.blink1, act(1, 'smile', -2, { blink: 1 })], [T.blink1 + 1 / 12, act(1, 'smile', -2)],
   ]);
 }
 function phoneAt(t) {
-  if (!on(t, T.slide)) return { x: 780, y: 2600 };
+  if (!on(t, T.slide)) return { x: 600, y: 2700 };
   const k = dr(t, T.slide);
-  if (k < 6) { const u = easeOut((k + 1) / 6); return { x: lerp(780, PH.x, u), y: lerp(2500, PH.y, u) }; }
+  if (k < 6) { const u = easeOut((k + 1) / 6); return { x: lerp(760, PH.x, u), y: lerp(2500, PH.y, u) }; }
   const f = Math.floor((t - T.land) * 24 + 1e-6);
   if (f >= 0 && f < 8) return { x: PH.x, y: PH.y, jit: [4, -4, 4, -3, 3, -2, 1, -1][f], buzz: f < 6 };
   return { x: PH.x, y: PH.y };
@@ -304,7 +291,7 @@ function shotCafe(t, g) {
   const cam = cafeCam1(t);
   const fold = on(t, T.fold) ? prog(t, T.fold, 4) : 0;
   const screen = (g2, w, h) => K.screenOffer(g2, w, h, { fold, under: finalists(t) });
-  const after = on(t, T.look) ? (g2, lw) => {
+  const after = on(t, T.look) ? (g2) => {
     // the photo opens out into the close-up as the camera lands on it
     const u = smooth(clamp((fl12(t) - T.look) / (T.replay - T.look), 0, 1)), uw = smooth(clamp((u - .3) / .7, 0, 1));
     const Wn = lerpR(TILE_B.Rs, TILE_B.Fs, uw);
@@ -312,17 +299,18 @@ function shotCafe(t, g) {
     g2.imageSmoothingQuality = 'high'; g2.drawImage(cuFrame(0), TILE_B.Fs.x, TILE_B.Fs.y, TILE_B.Fs.w, TILE_B.Fs.h);
     g2.restore();
   } : null;
-  cafe(g, cam, { pose: pose1(t), screen, phone: phoneAt(t), after });
+  // the widen starts as the clip's own continuation (frame 47 -> the clip's d0, d1 ...): the cut is invisible
+  scene(g, cam, { her: pose1(t), screen, phone: phoneAt(t), after });
 }
 
 // ===================================================================================== THE STACK
-// two takes, nearly full width, centred low in the frame (the caption sits above them, on the top band)
-const BAND = { sy: 495, sh: 1080 * 580 / 1000, x: 40, w: 1000, h: 580, yA: 330, yB: 930, yM: 630 };
+// two takes (a band of the close-up: brow to chin), nearly full width on cream; the caption sits above them
+const BAND = { sy: 470, sh: 1080 * 580 / 1000, x: 40, w: 1000, h: 580, yA: 330, yB: 930, yM: 630 };
 // after they slide together, the one take opens out into a portrait (the headshot crop), then slides into the filmstrip
 const PORT = { x: 130, y: 330, w: 820, h: 1025 };
 function band(g, f, y, o) {
   o = o || {};
-  if (o.shadow) { g.fillStyle = 'rgba(60,40,30,.16)'; g.fillRect(BAND.x + 10, y + 12, BAND.w, BAND.h); return; }
+  if (o.shadow) { g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(BAND.x + 10, y + 12, BAND.w, BAND.h); return; }
   g.drawImage(scaled('band', f, { x: 0, y: BAND.sy, w: 1080, h: BAND.sh }, BAND.w, BAND.h), BAND.x, y);
   g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.strokeRect(BAND.x, y, BAND.w, BAND.h);
 }
@@ -334,7 +322,7 @@ function shotStack(t, g) {
   if (on(t, T.grow)) {   // the one take opens out into the portrait (6 drawings)
     const u = smooth(prog(t, T.grow, 6));
     const d = lerpR({ x: BAND.x, y: BAND.yM, w: BAND.w, h: BAND.h }, PORT, u), sr = lerpR({ x: 0, y: BAND.sy, w: 1080, h: BAND.sh }, photoSrc(PORT.w / PORT.h), u);
-    g.fillStyle = 'rgba(60,40,30,.16)'; g.fillRect(d.x + 10, d.y + 12, d.w, d.h);
+    g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(d.x + 10, d.y + 12, d.w, d.h);
     blitSrc(g, f, sr, d); g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.strokeRect(d.x, d.y, d.w, d.h);
     return;
   }
@@ -345,25 +333,32 @@ function shotStack(t, g) {
   // the lids shut together: a registration line joins each eye to its twin for 3 drawings
   const k = dr(t, T.click);
   if (k >= 0 && k < 3 && u === 0) {
-    cuFrame(f); const E = CUINFO[f].eyes;
     g.save(); g.strokeStyle = C.ochre; g.lineWidth = 6; g.setLineDash([18, 13]); g.lineCap = 'round';
-    for (const e of E) { const a = bandMap(e[0], e[1], yA), b = bandMap(e[0], e[1], yB); g.beginPath(); g.moveTo(a[0], a[1] + 28); g.lineTo(b[0], b[1] - 28); g.stroke(); }
+    for (const e of EYES) { const a = bandMap(e[0], e[1], yA), b = bandMap(e[0], e[1], yB); g.beginPath(); g.moveTo(a[0], a[1] + 40); g.lineTo(b[0], b[1] - 40); g.stroke(); }
     g.setLineDash([]); g.restore();
   }
 }
 
 // ===================================================================================== THE FILMSTRIP
-// a full-height strip down the middle of the frame; the frame at the centre (y 720-1200) is where her print sits and
-// where the duplicate lands; the frame below starts at 1260, so the caption band crosses only its hair or the stock
+// a full-height strip down the middle of the frame on cream; the frame at the centre (y 720-1200) is where her print
+// sits and where the duplicate lands; the strangers are other people on the same rig, framed the same way
 const STRIP = { x: 240, w: 600, h: 480, pitch: 540, cy: 960, m: 52 };
-const PRINT_SRC = { x: 15, y: 360, w: 1050, h: 840 };            // the close-up -> a 600 x 480 print (scale .571)
+const PRINT_SRC = { x: 15, y: 330, w: 1050, h: 840 };            // the close-up -> a 600 x 480 print
 const STRANGERS = {
-  1: ['s1', '#DCE3D3', { yaw: .2, smile: .25 }], 2: ['s2', '#EFDDC2', { yaw: -.25, smile: .4, gaze: [-.1, 0] }],
-  3: ['s3', '#D6DEE0', { yaw: .12, smile: .15, brow: .2 }], 5: ['s4', '#EAD9C6', { yaw: -.18, smile: .3 }],
-  6: ['s5', '#DCE3D3', { yaw: .28, smile: .5 }], 7: ['s6', '#EFDDC2', { yaw: -.1, smile: .2 }],
-  '-1': ['s6', '#D6DEE0', { yaw: .22, smile: .1 }], '-2': ['s5', '#EAD9C6', { yaw: -.3, smile: .2 }], '-3': ['s2', '#DCE3D3', { yaw: .15, smile: .3 }],
+  1: ['s1', C.ochre, act(1, 'smile', -2)], 2: ['s2', C.cream, act(1, 'neutral', 0)], 3: ['s3', C.teal, act(1, 'cool', -3)],
+  5: ['s4', C.rose, act(1, 'smile', 2)], 6: ['s5', C.ochre, act(1, 'blank', -1)], 7: ['s6', C.slate, act(1, 'smile', -2)],
+  '-1': ['s6', C.moss, act(0, 'neutral', 0)], '-2': ['s5', C.rose, act(1, 'meh', 0)], '-3': ['s2', C.slate, act(0, 'smile', 0)],
 };
 const BLANK = 4, RUN = 4;
+// a stranger's print: drawn once, at the close-up's camera, on a flat colour
+const SPRINT = {};
+function strangerPrint(i) {
+  if (SPRINT[i]) return SPRINT[i];
+  const S = STRANGERS[i], cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920;
+  const g = cv.getContext('2d'); g.fillStyle = S[1]; g.fillRect(0, 0, 1080, 1920);
+  g.save(); S07.applyCam(g, CUCAM); P7.figure(g, S[0], Object.assign(herOf(S[2]), { lw: figLw(KCU) })); g.restore();
+  return (SPRINT[i] = cv);
+}
 const frameR = (i, scroll) => ({ x: STRIP.x, y: STRIP.cy - STRIP.h / 2 + i * STRIP.pitch - scroll, w: STRIP.w, h: STRIP.h });
 function herPrint(g, r, o) {
   o = o || {};
@@ -371,12 +366,8 @@ function herPrint(g, r, o) {
   if (o.edge) { g.strokeStyle = C.ink; g.lineWidth = LW; g.strokeRect(r.x, r.y, r.w, r.h); }
 }
 function stranger(g, i, r) {
-  const S = STRANGERS[i]; if (!S) return;
-  g.save(); g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
-  g.fillStyle = S[1]; g.fillRect(r.x, r.y, r.w, r.h);
-  const sc = r.w / PRINT_SRC.w;
-  P7.bust(g, S[0], Object.assign({ x: r.x + (CU.x - PRINT_SRC.x) * sc, y: r.y + (CU.y - PRINT_SRC.y) * sc, R: CU.R * sc }, S[2]));
-  g.restore();
+  if (!STRANGERS[i]) return;
+  g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(strangerPrint(i), PRINT_SRC.x, PRINT_SRC.y, PRINT_SRC.w, PRINT_SRC.h, r.x, r.y, r.w, r.h); g.restore();
 }
 function stripScroll(t) {
   if (!on(t, T.run0)) return 0;
@@ -431,7 +422,7 @@ function shotFilm(t, g) {
   if (!on(t, T.inStrip)) {
     const u = smooth(prog(t, T.film, 4));
     const d = lerpR(PORT, frameR(0, 0), u), s = lerpR(photoSrc(PORT.w / PORT.h), PRINT_SRC, u);
-    g.fillStyle = 'rgba(60,40,30,.16)'; g.fillRect(d.x + 10, d.y + 12, d.w, d.h);
+    g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(d.x + 10, d.y + 12, d.w, d.h);
     blitSrc(g, 0, s, d); g.strokeStyle = C.ink; g.lineWidth = LW * 1.2; g.strokeRect(d.x, d.y, d.w, d.h);
   }
   if (dup && dup.front) dupDraw(g, t, dup);
@@ -441,23 +432,35 @@ function shotFilm(t, g) {
 }
 
 // ===================================================================================== THE DEMONSTRATION
-function dogShot(g, mood, d) { if (mood === 'play') K.park(g, d); else K.dusk(g, d); P7.dog(g, { x: 540, y: 820, s: 1.3, mood, d }); }
+// the two clips: the same house dog rig, two lights. Day: it leaps for a ball on an ochre field. Night: a stray under a
+// street lamp, head low, snarling. Silent.
+function dogShot(g, mood, d) {
+  if (mood === 'play') {
+    const R = K.park(g, { d });
+    const info = P7.figure(g, 'dog', { x: 420, y: R.ground, scale: 2.4, facing: 1, pose: 'jump', t: d / 12 });
+    const nose = info.mouth || [700, 700];
+    K.ball(g, nose[0] + 60, nose[1] - 190 - (Math.floor(d / 2) % 2) * 18, 46);
+  } else {
+    const R = K.night(g, { d });
+    P7.snarl(g, 'dogNight', { x: 640, y: R.ground, scale: 2.4, facing: -1, d: Math.floor(d / 2) });
+  }
+}
 const COLS = [{ x: 125, mood: 'play' }, { x: 565, mood: 'snarl' }];
-const THUMB = { y: 290, w: 390, h: 312 }, PRINT = { y: 650, w: 390, h: 488 };
+const THUMB = { y: 290, w: 390, h: 312, src: 560 }, PRINT = { y: 650, w: 390, h: 488 };
 function shotPair(t, g) {
   field(g, C.cream);
   const f = clipF(t, T.pair) % 48, d = D12(t - T.pair);
   for (const c of COLS) {
     const r = { x: c.x, y: THUMB.y, w: THUMB.w, h: THUMB.h };
     g.save(); g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
-    const sc = r.w / 1080; g.translate(r.x, r.y - 340 * sc); g.scale(sc, sc); dogShot(g, c.mood, d);
+    const sc = r.w / 1080; g.translate(r.x, r.y - THUMB.src * sc); g.scale(sc, sc); dogShot(g, c.mood, d);
     g.restore();
     g.strokeStyle = C.ink; g.lineWidth = LW; g.strokeRect(r.x, r.y, r.w, r.h);
     // then: a small chevron down to the face
     const cx = c.x + THUMB.w / 2, cy = (THUMB.y + THUMB.h + PRINT.y) / 2;
     g.fillStyle = C.ochre; g.beginPath(); g.moveTo(cx - 22, cy - 10); g.lineTo(cx + 22, cy - 10); g.lineTo(cx, cy + 12); g.closePath(); g.fill();
     const p = { x: c.x, y: PRINT.y, w: PRINT.w, h: PRINT.h };
-    g.fillStyle = 'rgba(60,40,30,.16)'; g.fillRect(p.x + 8, p.y + 10, p.w, p.h);
+    g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(p.x + 8, p.y + 10, p.w, p.h);
     g.drawImage(scaled('pair', f, photoSrc(PRINT.w / PRINT.h), PRINT.w, PRINT.h), p.x, p.y);
     g.strokeStyle = C.ink; g.lineWidth = LW; g.strokeRect(p.x, p.y, p.w, p.h);
   }
@@ -471,27 +474,27 @@ const SLOT_P = pushInto(SLOT);
 const SLOT_C = scr(150, SLOT.y + 50);
 function cafeCam2(t) {
   return S07.camAt(t, [
-    { t: T.back, k: 1, px: 540, py: 960 },
-    { t: T.push2, k: 1, px: 540, py: 960 },
+    { t: T.back, ...WIDE },
+    { t: T.push2, ...WIDE },
     { t: T.push2 + 8 / 12, k: 2.8, px: SLOT_C[0], py: SLOT_C[1], fx: 540, fy: 760 },
     { t: T.match, k: 2.8, px: SLOT_C[0], py: SLOT_C[1], fx: 540, fy: 760 },
     { t: T.final, k: SLOT_P.k, px: SLOT_P.px, py: SLOT_P.py, fx: 540, fy: 960 },
   ]);
 }
 function pose2(t) {
-  return keyed(t, [
-    [T.back, { yaw: -.2, gaze: [.05, .05], smile: .5, pitch: .02, asym: .1, sway: 0 }],
-    [T.scrape, { gaze: [-.04, .45], pitch: .09 }],
-    [T.scrape + 2 / 12, { sway: .3 }],
-    [T.scrape + 6 / 12, { gaze: [.05, .04], pitch: .01, smile: .54, sway: 0 }],
-  ], POSE0);
+  return held(t, [
+    [T.back, act(1, 'smile', -2)],
+    [T.scrape, act(1, 'neutral', 9)],                                          // your cup scrapes aside; her eyes drop to the phone
+    [T.scrape + 6 / 12, act(1, 'smile', -3)],
+  ]);
 }
 function shotCafe2(t, g) {
   const cam = cafeCam2(t);
   const sc = on(t, T.scroll) ? FORM_SCROLL * smooth(prog(t, T.scroll, 8)) : 0;
   const pop = on(t, T.reveal) ? [1.18, .95, 1][Math.min(dr(t, T.reveal), 2)] : 0;
   const screen = (g2, w, h) => K.screenForm(g2, w, h, { scroll: sc, photo: pop ? (g3, r) => photo(g3, r, 0) : null, pop: pop || 1 });
-  const cupDy = on(t, T.scrape) ? (dr(t, T.scrape) === 0 ? -6 : -12) : 0;
+  // the scrape: your cup (front, bottom left) is pushed aside by a hand out of shot, 2 drawings
+  const cupK = on(t, T.scrape) ? Math.min(dr(t, T.scrape), 1) + 1 : 0, mineDx = [0, -14, -24][cupK], mineDy = [0, -4, -6][cupK];
   const after = on(t, T.match) ? (g2) => {
     const u = smooth(clamp((fl12(t) - T.match) / (T.final - T.match), 0, 1)), uw = smooth(clamp((u - .3) / .7, 0, 1));
     const Wn = lerpR(SLOT_P.Rs, SLOT_P.Fs, uw);
@@ -499,7 +502,7 @@ function shotCafe2(t, g) {
     g2.imageSmoothingQuality = 'high'; g2.drawImage(cuFrame(0), SLOT_P.Fs.x, SLOT_P.Fs.y, SLOT_P.Fs.w, SLOT_P.Fs.h);
     g2.restore();
   } : null;
-  cafe(g, cam, { pose: pose2(t), screen, cupDy, after });
+  scene(g, cam, { her: pose2(t), screen, phone: PH, mineDx, mineDy, after });
 }
 
 // ===================================================================================== the film
@@ -558,7 +561,7 @@ function cues() {
   cue('pair.in', T.pair, 'cut', 'the two portraits under their dogs, both playing the clip in step', { x: 540 });
   cue('pair.kuleshov', T.kule, 'text', 'KULESHOV EFFECT drops in under the two portraits', { x: 540, anchor: 'S7_9 Kuleshov' });
   cue('cafe.back', T.back, 'cut', 'back at the café table', { x: 540 });
-  cue('cup.scrape', T.scrape, 'foley', 'A SOFT CUP SCRAPE: she draws her cup toward her (2 drawings)', { x: 540 });
+  cue('cup.scrape', T.scrape, 'foley', 'A SOFT CUP SCRAPE: your cup, front left, is pushed aside (2 drawings); her eyes drop to the phone', { x: 540 });
   cue('form.push', T.push2, 'sync', 'the camera pushes into the phone: the application', { x: 690 });
   cue('form.scroll', T.scroll, 'foley', 'the form scrolls up to "Referred by" (8 drawings): a faint scroll tick if any', { x: 690, anchor: 'S7_10 recommended' });
   cue('photo.reveal', T.reveal, 'sync', 'her photo pops into the referral field on "She" (no sound; the music is out)', { x: 600, anchor: 'S7_11 She' });
@@ -590,7 +593,7 @@ window.BOARD = [
   { id: '15', t: T.final - 4 / 12, label: 'the photo opens into the close-up (frame 0 again)' },
 ];
 
-S07.boot({ modes: { short07 }, cues, init: () => { cuFrame(0); } });
+S07.boot({ modes: { short07 }, cues, init: () => { findHoop(); cuFrame(0); } });
 </script>
 </body>
 </html>

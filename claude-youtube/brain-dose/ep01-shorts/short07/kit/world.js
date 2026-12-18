@@ -2,39 +2,40 @@
  * short07/kit/world.js: POPW.short07, the sets and props of Brain Dose Short 07, "Can You Really Read Someone's Face?"
  * (9:16, 1080 x 1920). Owner: the Short 07 director.
  *
- * LOAD after pop-test/kit/pop_world.js and short07/kit/people.js (the screens draw the friend's photo through a callback
- * the page passes; the kit itself never draws a person). It ADDS ONE KEY to POPW, POPW.short07; nothing in POPW is
- * replaced, wrapped or patched, so every earlier call draws exactly as before.
+ * LOAD after pop-test/kit/pop_world.js (and short07/kit/people.js). It ADDS ONE KEY to POPW, POPW.short07; nothing in
+ * POPW is replaced, wrapped or patched, so every earlier call draws exactly as before.
  *
- * CONVENTIONS: page px at camera rest (1080 x 1920); opts.lw in the call's px (a page zoomed by k passes 2.75 / k).
+ * THE HOUSE LOOK (Shorts 01-06, Episodes 01-02): sets are cream line art on a deep field (the café: forest; the night
+ * clip: navy; the day clip: ochre), filled with the field so they occlude; light is a flat shape; props are flat fills
+ * with thin ink. People and dogs are the POPP rig (short07/kit/people.js). Research cards are cream with forest Lato
+ * Black type and an ochre underline.
+ *
+ * CONVENTIONS: page px at camera rest (1080 x 1920); opts.lw in the call's px (a page zoomed by k passes lw / k).
  * Deterministic: no Math.random, no clock. Editorial colours; no #F8CC00, no lavender, no glow blue (refused at load).
  * No real apps, brands or logos: the phone is a plain slab, its screens are generic cards with placeholder bars. The
  * only words are the script's ("You got the job!", NO REPEATS, KULESHOV EFFECT, Mobbs et al. (2006)) and the two field
- * names it implies ("Finalists", "Referred by"), passed in by the page.
+ * names it implies ("Finalists", "Referred by").
  *
  *   C                                      the colours
- *   wall(g, {x0, y0, x1, y1, lw, wain})    the café wall: dusty rose, a wainscot, the window with its plant, the pendant
- *                                          lamp and a print (the wide set; page px at k 1). -> {floor}
- *   cuBack(g)                              the close-up's background: the same wall, near: a soft lamp light, the window's
- *                                          edge (screen left), the print's corner (screen right). Full frame.
- *   table(g, y, {lw})                      the café table top from y down (warm wood, an ink front edge)
- *   cup(g, x, y, s, {lw, steam, t})        a cappuccino cup on its saucer, seen from a little above; origin = the saucer's
- *                                          centre. -> {rim [x, y], handle [x, y]}
+ *   CAFE                                   the café's marks (page px at k 1): back (the table's far edge, where her
+ *                                          forearms rest), front (the rig's table anchor), seat {x, y, floor, facing},
+ *                                          scale (hers), window, lamp, her cup, your cup
+ *   cafe(g, {lw})                          the room behind her: forest wall, the window (three panes by two), the
+ *                                          pendant lamp and its flat light, her chair's back. Draw before her figure.
+ *   tableTop(g, {lw})                      the table top from CAFE.back down (forest deep, a cream far edge, a lamp
+ *                                          pool). Draw after her figure and before her forearms (POPP layer 'table').
+ *   cup(g, x, y, s, {lw})                  a cup on its saucer, a touch from above; origin = the saucer's centre
+ *                                          -> {rim [x, y]}
  *   phone(g, x, y, s, {lw, rot, squash, screen(g, w, h)})  the phone lying on the table, origin = its centre; the screen
  *                                          is 300 x 620 at s 1, drawn in screen px (0,0 top left), clipped. -> {screen}
- *   screenOffer(g, w, h, {fold 0-1, under(g, w, h)})   the offer card: "You got the job!"; fold folds it back over its top
- *                                          edge (the finalists card is drawn under it by under()).
- *   screenFinalists(g, w, h, {photoA(g, r), photoB(g, r), ring 0-1})   "Finalists": two photo tiles side by side.
- *                                          -> {A, B} the tiles' rects (screen px)
- *   screenForm(g, w, h, {scroll, photo(g, r) | null, pop})   the application form; scroll moves the content up (px);
- *                                          the "Referred by" field's photo slot. -> {slot} its rect (screen px)
- *   FIN / FORM                             the screens' layout constants (screen px)
- *   film(g, r, {lw, holes, bg})            a film frame round rect r = {x, y, w, h}: forest stock with cream sprocket
- *                                          holes down both sides (the script art's frames). -> the stock's rect
- *   board(g, text, x, y, {size, t, lw, w}) a label board (cream, ink Lato Black caps, ochre underline), centre (x, y);
- *                                          t = s since it started (a 3-drawing drop-in). -> its box
- *   sourceCard(g, x, y, {t, lw, size})    "Mobbs et al. (2006)", exactly as the script gives it; (x, y) top left; Lato Black 48
- *   park(g, d) / dusk(g, d)               the two dog clips' backgrounds, full frame (d = drawing, for a small drift)
+ *   screenOffer / screenFinalists / screenForm   the phone's generic screens (cream, paper cards, forest type, ochre)
+ *   FIN / OFFER / FORM                     the screens' layout constants (screen px)
+ *   film(g, r, {lw, holes, bg})            a film frame round rect r: forest stock with cream sprocket holes
+ *   board(g, text, x, y, {size, t, lw, w}) a label board (cream, ink outline, forest Lato Black caps, ochre underline)
+ *   sourceCard(g, x, y, {t, lw, size})     "Mobbs et al. (2006)", exactly as the script gives it; (x, y) top left
+ *   park(g, {lw, d}) / night(g, {lw, d})   the two dog clips' sets, full frame: day (ochre field, cream line art: a
+ *                                          tree, a bench, the grass line, a ball) and night (navy, a picket fence, a
+ *                                          street lamp and its pool of light). -> {ground (the dog's feet line), ball}
  */
 (function (W) {
   'use strict';
@@ -42,14 +43,11 @@
   if (!POPW) throw new Error('short07 world.js: load pop-test/kit/pop_world.js first');
   const TAU = Math.PI * 2;
   const C = {
-    ink: '#1E1A22', paper: '#FAF6EC', cream: '#F3E6C8', forest: '#23432F', forestDeep: '#1B3424', ochre: '#D8A84E',
-    ochreDeep: '#A97B2C', terracotta: '#C4553D', slate: '#5F7FA0', moss: '#8A8A45', teal: '#3E6B6A', rule: '#D9D1BF', soft: '#6B6470',
-    wall: '#E6CFCD', wallDeep: '#D8BAB7', wallLine: '#C9A7A4', light: '#F2E2DA',
-    wood: '#B9875A', woodTop: '#C8976A', woodEdge: '#8E6440', woodGrain: '#AD7C51',
-    cup: '#F6EFE2', cupShade: '#E2D6C2', coffee: '#7A4E33', crema: '#C99B6C',
-    slab: '#24202A', screen: '#FAF6EC', bar: '#D9D1BF', barDark: '#B8AE9C',
-    sky: '#F3E6C8', sun: '#E9B95C', grass: '#8A8A45', grassDeep: '#727235', tree: '#3E6B4A',
-    dusk: '#3B4657', duskDeep: '#2C3544', fence: '#252C38', lampGlow: '#58627A',
+    ink: '#1B1820', paper: '#FAF6EC', cream: '#F3E6C8', line: '#F6EEDC', forest: '#23432F', forestDeep: '#1B3424', forestLit: '#2B5039',
+    ochre: '#D8A84E', ochreDeep: '#A97B2C', terracotta: '#C4553D', slate: '#5F7FA0', moss: '#8A8A45', teal: '#3E6B6A', plum: '#7B5E8C',
+    rose: '#D9957F', umber: '#7A5A44', rule: '#D9D1BF', soft: '#6B6470', bar: '#D9D1BF', barDark: '#B8AE9C',
+    night: '#26334A', nightLit: '#36486A', nightDeep: '#1B2536', ochreLit: '#E2B964', ochreDark: '#C49440',
+    coffee: '#5E3B26', crema: '#B98A5E', slab: '#1B1820',
   };
   // banned colours (load-time check)
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -61,101 +59,93 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u;
   const track = (g, px) => { if ('letterSpacing' in g) g.letterSpacing = px + 'px'; };
   function rr(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-
-  // ------------------------------------------------------------------ the café wall (the wide set)
-  function wall(g, o) {
-    o = o || {}; const lw = o.lw || LW;
-    const x0 = o.x0 == null ? -600 : o.x0, x1 = o.x1 == null ? 1680 : o.x1, y0 = o.y0 == null ? -600 : o.y0, y1 = o.y1 == null ? 1300 : o.y1;
-    g.save();
-    g.fillStyle = C.wall; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-    // the wainscot
-    const wn = o.wain == null ? 860 : o.wain;
-    g.fillStyle = C.wallDeep; g.fillRect(x0, wn, x1 - x0, y1 - wn);
-    g.strokeStyle = C.wallLine; g.lineWidth = lw * 2; g.beginPath(); g.moveTo(x0, wn); g.lineTo(x1, wn); g.stroke();
-    g.lineWidth = lw; for (let x = -560; x < x1; x += 190) { g.beginPath(); g.moveTo(x, wn + 20); g.lineTo(x, y1); g.stroke(); }
-    // the window, screen left: cream light, a mullion, a plant on the sill
-    const wx = -60, wy = 110, ww = 300, wh = 640;
-    g.fillStyle = C.light; g.fillRect(wx, wy, ww, wh);
-    g.fillStyle = '#EADBCB'; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww, wy + wh * .55); g.lineTo(wx + ww, wy + wh); g.closePath(); g.fill();
-    g.strokeStyle = C.ink; g.lineWidth = lw; g.strokeRect(wx, wy, ww, wh);
-    g.fillStyle = C.cream; g.fillRect(wx - 14, wy + wh, ww + 40, 26); g.strokeRect(wx - 14, wy + wh, ww + 40, 26);
-    g.beginPath(); g.moveTo(wx + ww / 2, wy); g.lineTo(wx + ww / 2, wy + wh); g.moveTo(wx, wy + wh * .45); g.lineTo(wx + ww, wy + wh * .45); g.lineWidth = lw * 2.4; g.strokeStyle = C.cream; g.stroke(); g.lineWidth = lw * .8; g.strokeStyle = C.ink; g.stroke();
-    // the plant: a pot and a few leaves
-    const px = wx + 210, py = wy + wh;
-    g.fillStyle = C.terracotta; g.beginPath(); g.moveTo(px - 46, py - 80); g.lineTo(px + 46, py - 80); g.lineTo(px + 34, py); g.lineTo(px - 34, py); g.closePath(); g.fill(); g.lineWidth = lw; g.stroke();
-    g.fillStyle = C.moss;
-    for (const [a, l] of [[-2.2, 150], [-1.8, 190], [-1.4, 170], [-1.0, 140], [-2.6, 110]]) {
-      const tx = px + Math.cos(a) * l, ty = py - 80 + Math.sin(a) * l;
-      g.beginPath(); g.moveTo(px, py - 80); g.quadraticCurveTo((px + tx) / 2 + Math.sin(a) * 30, (py - 80 + ty) / 2 - Math.cos(a) * 30, tx, ty); g.quadraticCurveTo((px + tx) / 2 - Math.sin(a) * 30, (py - 80 + ty) / 2 + Math.cos(a) * 30, px, py - 80); g.fill(); g.stroke();
-    }
-    // a print on the wall, screen right
-    g.fillStyle = C.cream; g.fillRect(830, 330, 230, 290); g.strokeRect(830, 330, 230, 290);
-    g.fillStyle = C.paper; g.fillRect(852, 352, 186, 246);
-    g.fillStyle = C.ochre; g.beginPath(); g.arc(945, 430, 46, 0, TAU); g.fill();
-    g.fillStyle = C.teal; g.beginPath(); g.moveTo(852, 598); g.quadraticCurveTo(920, 470, 1038, 540); g.lineTo(1038, 598); g.closePath(); g.fill();
-    // the pendant lamp
-    g.strokeStyle = C.ink; g.lineWidth = lw; g.beginPath(); g.moveTo(760, y0); g.lineTo(760, 150); g.stroke();
-    g.save(); g.globalAlpha = .35; g.fillStyle = '#F7E9C9'; g.beginPath(); g.moveTo(700, 236); g.lineTo(820, 236); g.lineTo(940, 620); g.lineTo(580, 620); g.closePath(); g.fill(); g.restore();
-    g.fillStyle = C.forest; g.beginPath(); g.moveTo(760, 150); g.bezierCurveTo(690, 158, 676, 210, 672, 236); g.lineTo(848, 236); g.bezierCurveTo(844, 210, 830, 158, 760, 150); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#F7E9C9'; g.beginPath(); g.ellipse(760, 240, 34, 14, 0, 0, Math.PI); g.fill(); g.stroke();
-    g.restore();
-    return { floor: wn };
+  // a pen whose straight lines bow a little (seeded, so it never swims): the sets' drawn line, as Episode 02's
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function pen(g, seed) {
+    const r = rng(seed);
+    const to = (x1, y1, x2, y2) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, b = (r() - .5) * 2 * Math.min(L * .006, 2.4); g.quadraticCurveTo((x1 + x2) / 2 - dy / L * b, (y1 + y2) / 2 + dx / L * b, x2, y2); };
+    const P = {
+      line(x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); to(x1, y1, x2, y2); g.stroke(); },
+      poly(pts, close, fill) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) to(pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]);
+        if (close) { const l = pts[pts.length - 1]; to(l[0], l[1], pts[0][0], pts[0][1]); g.closePath(); } if (fill) { g.fillStyle = fill; g.fill(); } g.stroke(); },
+      rect(x, y, w, h, fill) { P.poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], true, fill); },
+    };
+    return P;
   }
+  const flatLight = (g, pts, col, a) => { g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.restore(); };
 
-  // the close-up's background: the same wall, near (window edge left, lamp light, the print's corner right)
-  function cuBack(g) {
+  // ------------------------------------------------------------------ the café (the wide set; page px at k 1)
+  const CAFE = {
+    back: 1150, front: 1300, seat: { x: 470, y: 1260, floor: 1700, facing: 1 }, scale: 3,
+    window: { x: 120, y: 250, w: 840, h: 800, mx: [400, 680], ty: 760 },
+    lamp: { x: 840, y: 330 },
+    cup: { x: 676, y: 1236, s: .5 }, mine: { x: 150, y: 1830, s: 1.15 },
+  };
+  function cafe(g, o) {
+    o = o || {}; const lw = o.lw || LW, Wd = CAFE.window, L = CAFE.lamp, P = pen(g, 707);
     g.save();
-    g.fillStyle = C.wall; g.fillRect(0, 0, 1080, 1920);
-    // the lamp's light, a soft flat pool behind her head
-    g.fillStyle = '#EDD9D5'; g.beginPath(); g.ellipse(600, 620, 520, 560, 0, 0, TAU); g.fill();
-    g.fillStyle = '#F1E0DC'; g.beginPath(); g.ellipse(620, 600, 330, 360, 0, 0, TAU); g.fill();
-    // the window's edge, screen left
-    g.fillStyle = C.light; g.fillRect(-20, 150, 160, 1100);
-    g.strokeStyle = C.ink; g.lineWidth = 3.5; g.strokeRect(-20, 150, 160, 1100);
-    g.fillStyle = C.cream; g.fillRect(-20, 640, 160, 30); g.strokeRect(-20, 640, 160, 30);
-    g.fillStyle = C.moss; g.beginPath(); g.moveTo(-20, 1250); g.quadraticCurveTo(60, 1020, 150, 980); g.quadraticCurveTo(80, 1100, 40, 1250); g.closePath(); g.fill(); g.stroke();
-    // the print's corner, screen right
-    g.fillStyle = C.cream; g.fillRect(930, 260, 200, 330); g.strokeRect(930, 260, 200, 330);
-    g.fillStyle = C.paper; g.fillRect(956, 286, 160, 278);
-    g.fillStyle = C.ochre; g.beginPath(); g.arc(1040, 380, 52, 0, TAU); g.fill();
-    g.fillStyle = C.teal; g.beginPath(); g.moveTo(956, 564); g.quadraticCurveTo(1010, 470, 1100, 510); g.lineTo(1100, 564); g.closePath(); g.fill();
-    // the wainscot, low behind her shoulders
-    g.fillStyle = C.wallDeep; g.fillRect(0, 1460, 1080, 460);
-    g.strokeStyle = C.wallLine; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 1460); g.lineTo(1080, 1460); g.stroke();
+    g.fillStyle = C.forest; g.fillRect(-2000, -2000, 5080, 5920);
+    g.strokeStyle = C.line; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round';
+    // a picture rail high on the wall
+    P.line(-2000, 214, 3080, 214); P.line(-2000, 226, 3080, 226);
+    // the window: the outer frame (two lines), panes lit a touch, the mullions, the transom, the sill
+    g.fillStyle = C.forestLit; g.fillRect(Wd.x, Wd.y, Wd.w, Wd.h);
+    // across the street, faint: roof lines and windows (line art at 35%)
+    g.save(); g.globalAlpha = .35; g.beginPath(); g.rect(Wd.x, Wd.y, Wd.w, Wd.h); g.clip();
+    P.poly([[Wd.x, 700], [Wd.x + 120, 640], [Wd.x + 260, 640], [Wd.x + 330, 600], [Wd.x + 470, 600], [Wd.x + 520, 660], [Wd.x + 700, 660], [Wd.x + 760, 620], [Wd.x + Wd.w, 620]], false);
+    for (const [x, y] of [[180, 720], [300, 700], [520, 680], [600, 680], [800, 690], [880, 690]]) P.rect(x, y, 46, 70);
+    g.restore();
+    P.rect(Wd.x, Wd.y, Wd.w, Wd.h); P.rect(Wd.x - 18, Wd.y - 18, Wd.w + 36, Wd.h + 36);
+    for (const mx of Wd.mx) { P.line(mx - 6, Wd.y, mx - 6, Wd.y + Wd.h); P.line(mx + 6, Wd.y, mx + 6, Wd.y + Wd.h); }
+    P.line(Wd.x, Wd.ty - 6, Wd.x + Wd.w, Wd.ty - 6); P.line(Wd.x, Wd.ty + 6, Wd.x + Wd.w, Wd.ty + 6);
+    // glare: two short diagonal strokes in three panes
+    g.save(); g.globalAlpha = .45;
+    for (const [x, y] of [[170, 330], [470, 320], [740, 600]]) { P.line(x, y + 60, x + 60, y); P.line(x + 26, y + 80, x + 86, y + 20); }
+    g.restore();
+    g.fillStyle = C.forest; P.rect(Wd.x - 40, Wd.y + Wd.h + 18, Wd.w + 80, 26, C.forest);
+    // the lamp's light: a flat cone to the table (drawn first: the shade sits on it)
+    flatLight(g, [[L.x - 70, L.y + 90], [L.x + 70, L.y + 90], [L.x + 330, CAFE.back], [L.x - 330, CAFE.back]], C.paper, .07);
+    // the pendant lamp: the cord, a dome shade (cream line, field fill), the bulb
+    P.line(L.x, -2000, L.x, L.y);
+    g.fillStyle = C.forest; g.beginPath(); g.moveTo(L.x - 12, L.y); g.lineTo(L.x + 12, L.y); g.bezierCurveTo(L.x + 40, L.y + 8, L.x + 70, L.y + 40, L.x + 80, L.y + 90);
+    g.lineTo(L.x - 80, L.y + 90); g.bezierCurveTo(L.x - 70, L.y + 40, L.x - 40, L.y + 8, L.x - 12, L.y); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = C.paper; g.beginPath(); g.ellipse(L.x, L.y + 92, 30, 14, 0, 0, Math.PI); g.fill(); g.stroke();
+    // her chair's back: two posts and a bent top rail (her body hides the middle)
+    const S = CAFE.seat, cx = S.x + 70;
+    g.fillStyle = C.forest;
+    g.beginPath(); g.moveTo(cx - 190, CAFE.back); g.lineTo(cx - 182, 905); g.quadraticCurveTo(cx, 860, cx + 182, 905); g.lineTo(cx + 190, CAFE.back); g.stroke();
+    g.beginPath(); g.moveTo(cx - 168, CAFE.back); g.lineTo(cx - 162, 930); g.quadraticCurveTo(cx, 890, cx + 162, 930); g.lineTo(cx + 168, CAFE.back); g.stroke();
     g.restore();
   }
-
-  // ------------------------------------------------------------------ the table and the cups
-  function table(g, y, o) {
-    o = o || {}; const lw = o.lw || LW;
+  function tableTop(g, o) {
+    o = o || {}; const lw = o.lw || LW, L = CAFE.lamp, P = pen(g, 708);
     g.save();
-    g.fillStyle = C.woodTop; g.fillRect(-2000, y, 5000, 4000);
-    g.strokeStyle = C.woodGrain; g.lineWidth = lw * 1.3;
-    for (const [x, yy, l] of [[60, 70, 300], [420, 150, 380], [760, 60, 260], [180, 330, 420], [640, 420, 300], [90, 560, 260], [520, 700, 380], [860, 620, 240]]) {
-      g.beginPath(); g.moveTo(x, y + yy); g.bezierCurveTo(x + l * .3, y + yy - 10, x + l * .6, y + yy + 12, x + l, y + yy); g.stroke();
-    }
-    g.fillStyle = C.wood; g.fillRect(-2000, y - 14, 5000, 14);
-    g.strokeStyle = C.ink; g.lineWidth = lw; g.beginPath(); g.moveTo(-2000, y - 14); g.lineTo(3000, y - 14); g.stroke();
+    g.fillStyle = C.forestDeep; g.fillRect(-2000, CAFE.back, 5080, 4000);
+    // the lamp's pool on the table, flat
+    flatLight(g, [[L.x - 330, CAFE.back], [L.x + 330, CAFE.back], [L.x + 470, CAFE.back + 420], [L.x - 470, CAFE.back + 420]], C.paper, .05);
+    g.strokeStyle = C.line; g.lineWidth = lw; g.lineCap = 'round';
+    P.line(-2000, CAFE.back, 3080, CAFE.back);
+    g.save(); g.globalAlpha = .18; for (const [x, y, l] of [[60, 1330, 260], [620, 1420, 300], [300, 1600, 340], [780, 1720, 220], [-40, 1880, 300]]) P.line(x, y, x + l, y); g.restore();
     g.restore();
   }
+  // a cup on its saucer (flat fills, thin ink), a touch from above; origin = the saucer's centre
   function cup(g, x, y, s, o) {
     o = o || {}; const lw = o.lw || LW;
-    g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'round';
-    const L = lw / s;
-    // the saucer
-    g.fillStyle = C.cupShade; g.beginPath(); g.ellipse(0, 6, 128, 40, 0, 0, TAU); g.fill(); g.strokeStyle = C.ink; g.lineWidth = L; g.stroke();
-    g.fillStyle = C.cup; g.beginPath(); g.ellipse(0, 0, 118, 34, 0, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.translate(x, y); g.scale(s, s); g.lineJoin = 'round'; g.lineCap = 'round';
+    g.strokeStyle = C.ink; g.lineWidth = lw / s;
+    g.fillStyle = C.cream; g.beginPath(); g.ellipse(0, 4, 128, 38, 0, 0, TAU); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(0, 2, 84, 22, 0, 0, TAU); g.save(); g.globalAlpha = .5; g.stroke(); g.restore();
     // the handle
-    g.beginPath(); g.ellipse(84, -66, 30, 24, 0, -1.2, 1.9); g.lineWidth = 15; g.strokeStyle = C.ink; g.stroke(); g.lineWidth = 15 - 2 * L; g.strokeStyle = C.cup; g.stroke();
-    // the body
-    g.fillStyle = C.cup; g.beginPath(); g.moveTo(-82, -118); g.bezierCurveTo(-82, -40, -60, -4, 0, -2); g.bezierCurveTo(60, -4, 82, -40, 82, -118); g.closePath(); g.fill(); g.lineWidth = L; g.strokeStyle = C.ink; g.stroke();
-    g.fillStyle = C.cupShade; g.beginPath(); g.moveTo(40, -110); g.bezierCurveTo(46, -50, 30, -12, 4, -6); g.bezierCurveTo(50, -10, 76, -40, 78, -110); g.closePath(); g.fill();
-    // the rim and the coffee
-    g.fillStyle = C.cup; g.beginPath(); g.ellipse(0, -118, 82, 24, 0, 0, TAU); g.fill(); g.stroke();
-    g.fillStyle = C.coffee; g.beginPath(); g.ellipse(0, -116, 70, 18, 0, 0, TAU); g.fill();
-    g.fillStyle = C.crema; g.beginPath(); g.ellipse(-4, -116, 34, 9, 0, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(86, -64, 30, 24, 0, -1.3, 1.9); g.lineWidth = 16; g.stroke(); g.lineWidth = 16 - 2 * lw / s; g.strokeStyle = C.paper; g.stroke();
+    g.strokeStyle = C.ink; g.lineWidth = lw / s;
+    // the body, a terracotta band, the rim, the coffee
+    g.fillStyle = C.paper; g.beginPath(); g.moveTo(-84, -116); g.bezierCurveTo(-84, -40, -62, -4, 0, -2); g.bezierCurveTo(62, -4, 84, -40, 84, -116); g.closePath(); g.fill(); g.stroke();
+    g.save(); g.clip(); g.fillStyle = C.terracotta; g.fillRect(-90, -84, 180, 16); g.restore();
+    g.fillStyle = C.paper; g.beginPath(); g.ellipse(0, -116, 84, 24, 0, 0, TAU); g.fill(); g.stroke();
+    g.fillStyle = C.coffee; g.beginPath(); g.ellipse(0, -114, 70, 17, 0, 0, TAU); g.fill();
+    g.fillStyle = C.crema; g.beginPath(); g.ellipse(-6, -114, 30, 7, 0, 0, TAU); g.fill();
     g.restore();
-    return { rim: [x, y - 118 * s], handle: [x + 84 * s, y - 66 * s] };
+    return { rim: [x, y - 116 * s] };
   }
 
   // ------------------------------------------------------------------ the phone and its screens (generic, wordless but the script's words)
@@ -165,10 +155,10 @@
     g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.scale(s, s * (o.squash == null ? 1 : o.squash));
     const L = lw / s, bw = PW + 28, bh = PH + 40;
     // a soft shadow on the table
-    g.fillStyle = 'rgba(60,35,20,.22)'; rr(g, -bw / 2 + 10, -bh / 2 + 14, bw, bh, 38); g.fill();
+    g.fillStyle = 'rgba(10,20,14,.35)'; rr(g, -bw / 2 + 10, -bh / 2 + 14, bw, bh, 38); g.fill();
     g.fillStyle = C.slab; rr(g, -bw / 2, -bh / 2, bw, bh, 38); g.fill(); g.strokeStyle = C.ink; g.lineWidth = L; g.stroke();
     g.save(); rr(g, -PW / 2, -PH / 2, PW, PH, 24); g.clip(); g.translate(-PW / 2, -PH / 2);
-    g.fillStyle = C.screen; g.fillRect(0, 0, PW, PH);
+    g.fillStyle = C.cream; g.fillRect(0, 0, PW, PH);
     if (o.screen) o.screen(g, PW, PH);
     g.restore();
     g.restore();
@@ -188,13 +178,13 @@
     o = o || {};
     chrome(g, w);
     const c = FIN.card;
-    g.fillStyle = '#FFFFFF'; rr(g, c.x, c.y, c.w, c.h, 16); g.fill(); g.strokeStyle = C.rule; g.lineWidth = 2; g.stroke();
-    font(g, 22, 800); g.fillStyle = C.ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; track(g, 1); g.fillText('Finalists', c.x + 14, c.y + 40); track(g, 0);
+    g.fillStyle = C.paper; rr(g, c.x, c.y, c.w, c.h, 16); g.fill(); g.strokeStyle = C.rule; g.lineWidth = 2; g.stroke();
+    font(g, 22, 800); g.fillStyle = C.forest; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; track(g, 1); g.fillText('Finalists', c.x + 14, c.y + 40); track(g, 0);
     g.fillStyle = C.ochre; g.fillRect(c.x + 14, c.y + 48, 46, 4);
     for (const k of ['A', 'B']) {
       const r = FIN[k];
       g.save(); rr(g, r.x, r.y, r.w, r.h, 10); g.clip();
-      g.fillStyle = '#E3DCCB'; g.fillRect(r.x, r.y, r.w, r.h);
+      g.fillStyle = C.rule; g.fillRect(r.x, r.y, r.w, r.h);
       const fn = k === 'A' ? o.photoA : o.photoB; if (fn) fn(g, r);
       g.restore();
       rr(g, r.x, r.y, r.w, r.h, 10); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
@@ -217,14 +207,14 @@
     const k = Math.cos(f * Math.PI), sy = Math.abs(k);
     g.translate(0, c.y); g.scale(1, Math.max(.02, sy)); if (k < 0) { g.scale(1, -1); } g.translate(0, -c.y);
     g.fillStyle = 'rgba(60,40,30,.12)'; rr(g, c.x + 4, c.y + 8, c.w, c.h, 16); g.fill();
-    g.fillStyle = k >= 0 ? '#FFFFFF' : '#EFE7D8'; rr(g, c.x, c.y, c.w, c.h, 16); g.fill(); g.strokeStyle = C.rule; g.lineWidth = 2; g.stroke();
+    g.fillStyle = k >= 0 ? C.paper : '#EFE7D8'; rr(g, c.x, c.y, c.w, c.h, 16); g.fill(); g.strokeStyle = C.rule; g.lineWidth = 2; g.stroke();
     if (k >= 0) {
       // an envelope glyph, the headline, placeholder lines
       const ex = c.x + 22, ey = c.y + 26;
       g.fillStyle = C.forest; rr(g, ex, ey, 54, 38, 6); g.fill();
       g.strokeStyle = C.paper; g.lineWidth = 3; g.beginPath(); g.moveTo(ex + 6, ey + 7); g.lineTo(ex + 27, ey + 22); g.lineTo(ex + 48, ey + 7); g.stroke();
       bars(g, ex + 70, ey + 4, [110, 70], 10, 9);
-      font(g, 38, 900); g.fillStyle = C.ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      font(g, 38, 900); g.fillStyle = C.forest; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
       g.fillText('You got', c.x + 22, c.y + 128); g.fillText('the job!', c.x + 22, c.y + 172);
       g.fillStyle = C.ochre; g.fillRect(c.x + 22, c.y + 186, 120, 6);
       bars(g, c.x + 22, c.y + 214, [c.w - 44, c.w - 70, c.w * .5], 11, 11);
@@ -247,16 +237,16 @@
       const y = FORM.top + 100 + i * FORM.rowH;
       if (i === FORM.slotRow) continue;
       bars(g, 22, y, [70 + (i * 37) % 60], 10, 0, C.barDark);
-      g.strokeStyle = C.rule; g.lineWidth = 2; rr(g, 22, y + 20, w - 44, 50, 10); g.fillStyle = '#FFFFFF'; g.fill(); g.stroke();
+      g.strokeStyle = C.rule; g.lineWidth = 2; rr(g, 22, y + 20, w - 44, 50, 10); g.fillStyle = C.paper; g.fill(); g.stroke();
       bars(g, 36, y + 40, [60 + (i * 53) % 110], 10, 0);
     }
     // the referral field: its name, a tall box, the photo slot and a name bar
     const y = FORM.top + 100 + FORM.slotRow * FORM.rowH;
-    font(g, 19, 800); g.fillStyle = C.ink; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('Referred by', 22, y + 12);
+    font(g, 19, 800); g.fillStyle = C.forest; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('Referred by', 22, y + 12);
     const box = { x: 22, y: y + 22, w: w - 44, h: 149 };
-    g.fillStyle = '#FFFFFF'; rr(g, box.x, box.y, box.w, box.h, 12); g.fill(); g.strokeStyle = C.ochre; g.lineWidth = 3; g.stroke();
+    g.fillStyle = C.paper; rr(g, box.x, box.y, box.w, box.h, 12); g.fill(); g.strokeStyle = C.ochre; g.lineWidth = 3; g.stroke();
     const slot = { x: box.x + 12, y: box.y + 12, w: 100, h: 125 };
-    g.save(); rr(g, slot.x, slot.y, slot.w, slot.h, 10); g.clip(); g.fillStyle = '#E3DCCB'; g.fillRect(slot.x, slot.y, slot.w, slot.h);
+    g.save(); rr(g, slot.x, slot.y, slot.w, slot.h, 10); g.clip(); g.fillStyle = C.rule; g.fillRect(slot.x, slot.y, slot.w, slot.h);
     if (o.photo) { const p = o.pop || 1; g.translate(slot.x + slot.w / 2, slot.y + slot.h / 2); g.scale(p, p); g.translate(-(slot.x + slot.w / 2), -(slot.y + slot.h / 2)); o.photo(g, slot); }
     g.restore();
     rr(g, slot.x, slot.y, slot.w, slot.h, 10); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
@@ -312,32 +302,60 @@
     return { x, y, w, h };
   }
 
-  // ------------------------------------------------------------------ the dog clips' backgrounds
-  function park(g, d) {
+  // ------------------------------------------------------------------ the dog clips' sets (full frame)
+  // the day: an ochre field, cream line art (a tree, a bench, the grass line, tufts), a ball. The dog stands on GROUND.
+  const GROUND = 1360;
+  function park(g, o) {
+    o = o || {}; const lw = o.lw || LW, d = o.d || 0, P = pen(g, 709);
     g.save();
-    g.fillStyle = C.sky; g.fillRect(0, 0, 1080, 1920);
-    g.fillStyle = C.sun; g.beginPath(); g.arc(860, 330, 120, 0, TAU); g.fill();
-    g.fillStyle = '#F7ECD6'; for (const [x, y, w] of [[160 + (d % 4) * 3, 260, 220], [560 - (d % 4) * 2, 470, 180]]) { g.beginPath(); g.ellipse(x, y, w / 2, 34, 0, 0, TAU); g.ellipse(x + w * .2, y - 24, w * .28, 30, 0, 0, TAU); g.fill(); }
-    g.fillStyle = C.tree; g.beginPath(); g.arc(120, 900, 230, 0, TAU); g.arc(-40, 760, 200, 0, TAU); g.fill();
-    g.fillStyle = C.grass; g.fillRect(0, 1120, 1080, 800);
-    g.fillStyle = C.grassDeep; g.beginPath(); g.moveTo(0, 1120); g.quadraticCurveTo(540, 1060, 1080, 1130); g.lineTo(1080, 1150); g.quadraticCurveTo(540, 1090, 0, 1150); g.closePath(); g.fill();
-    // a ball in the grass
-    g.fillStyle = '#D8A84E'; g.beginPath(); g.arc(880, 1300, 46, 0, TAU); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke();
-    g.beginPath(); g.arc(840, 1300, 46, -.9, .9); g.stroke();
+    g.fillStyle = C.ochre; g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = C.ochreDark; g.fillRect(0, GROUND - 40, 1080, 1920);
+    g.strokeStyle = C.line; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
+    // the sun, a flat disc of lighter ochre with a line
+    g.fillStyle = C.ochreLit; g.beginPath(); g.arc(230, 360, 100, 0, TAU); g.fill(); g.stroke();
+    // a cloud (line), drifting a little on 2s
+    const cx = 760 + (d % 24) * 1.5;
+    g.beginPath(); g.moveTo(cx - 120, 520); g.lineTo(cx + 130, 520); g.arc(cx + 80, 486, 42, .5, -2.2, true); g.arc(cx, 470, 60, -.3, -2.9, true); g.arc(cx - 80, 492, 34, -.9, -3.3, true); g.stroke();
+    if (POPW.cloudTree) { POPW.cloudTree(g, 120, GROUND - 40, 190, { ink: C.line, fill: C.ochre, lw, seed: 7 }); POPW.cloudTree(g, 1010, GROUND - 40, 150, { ink: C.line, fill: C.ochre, lw, seed: 3 }); }
+    // the grass line and tufts
+    P.line(-20, GROUND - 40, 1100, GROUND - 40);
+    for (const [x, y] of [[300, 1420], [760, 1480], [140, 1600], [900, 1650], [520, 1720]]) { g.beginPath(); g.moveTo(x - 14, y); g.lineTo(x - 6, y - 22); g.moveTo(x, y); g.lineTo(x + 2, y - 28); g.moveTo(x + 14, y); g.lineTo(x + 10, y - 20); g.stroke(); }
+    // a bench, far, line art
+    P.line(420, GROUND - 120, 660, GROUND - 120); P.line(420, GROUND - 150, 660, GROUND - 150); P.line(440, GROUND - 120, 440, GROUND - 40); P.line(640, GROUND - 120, 640, GROUND - 40);
+    g.restore();
+    return { ground: GROUND };
+  }
+  // the ball (cream, a terracotta seam), page px; d = drawing: it hangs in the air above the dog's nose
+  function ball(g, x, y, r, o) {
+    o = o || {}; const lw = o.lw || LW;
+    g.save(); g.fillStyle = C.cream; g.strokeStyle = C.ink; g.lineWidth = lw; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.stroke();
+    g.strokeStyle = C.terracotta; g.lineWidth = lw * 1.6; g.beginPath(); g.arc(x - r * .9, y, r * .8, -.9, .9); g.stroke(); g.beginPath(); g.arc(x + r * .9, y, r * .8, Math.PI - .9, Math.PI + .9); g.stroke();
     g.restore();
   }
-  function dusk(g, d) {
+  // the night: navy, a picket fence (cream line, filled navy), a street lamp, a flat pool of light on the pavement
+  function night(g, o) {
+    o = o || {}; const lw = o.lw || LW, P = pen(g, 710), lx = 860;
     g.save();
-    g.fillStyle = C.dusk; g.fillRect(0, 0, 1080, 1920);
-    g.fillStyle = C.lampGlow; g.beginPath(); g.ellipse(880, 260, 260, 260, 0, 0, TAU); g.fill();
-    g.fillStyle = '#C9C2B0'; g.beginPath(); g.arc(880, 260, 34, 0, TAU); g.fill();
-    // a fence of plain slats
-    g.fillStyle = C.fence;
-    for (let i = 0; i < 9; i++) { const x = -20 + i * 130; g.beginPath(); g.moveTo(x, 1500); g.lineTo(x, 640); g.lineTo(x + 50, 600); g.lineTo(x + 100, 640); g.lineTo(x + 100, 1500); g.closePath(); g.fill(); }
-    g.fillRect(-20, 760, 1120, 34); g.fillRect(-20, 1180, 1120, 34);
-    g.fillStyle = C.duskDeep; g.fillRect(0, 1400, 1080, 520);
+    g.fillStyle = C.night; g.fillRect(0, 0, 1080, 1920);
+    g.fillStyle = C.nightDeep; g.fillRect(0, GROUND - 40, 1080, 1920);
+    g.strokeStyle = C.line; g.lineWidth = lw; g.lineCap = 'round'; g.lineJoin = 'round';
+    // the lamp's cone and its pool (flat)
+    flatLight(g, [[lx - 40, 470], [lx + 40, 470], [lx + 380, GROUND - 40], [lx - 640, GROUND - 40]], C.paper, .07);
+    g.save(); g.fillStyle = C.nightLit; g.beginPath(); g.ellipse(lx - 220, GROUND + 60, 560, 120, 0, 0, TAU); g.fill(); g.restore();
+    // the fence: pickets, two rails
+    g.fillStyle = C.night;
+    for (let i = 0; i < 10; i++) { const x = -40 + i * 118; P.poly([[x, GROUND - 40], [x, 820], [x + 36, 780], [x + 72, 820], [x + 72, GROUND - 40]], true, C.night); }
+    P.line(-20, 900, 1100, 900); P.line(-20, 1110, 1100, 1110);
+    // the street lamp: post, arm, head (field-filled), the bulb
+    g.fillStyle = C.night; P.rect(lx - 12, 470, 24, GROUND - 40 - 470, C.night);
+    g.beginPath(); g.moveTo(lx - 70, 470); g.lineTo(lx + 70, 470); g.lineTo(lx + 44, 400); g.lineTo(lx - 44, 400); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = C.paper; g.beginPath(); g.ellipse(lx, 474, 40, 12, 0, 0, Math.PI); g.fill(); g.stroke();
+    // a crescent moon, line
+    g.beginPath(); g.arc(200, 380, 60, -2.2, 1.9); g.arc(226, 368, 50, 1.75, -2.05, true); g.closePath(); g.stroke();
+    P.line(-20, GROUND - 40, 1100, GROUND - 40);
     g.restore();
+    return { ground: GROUND };
   }
 
-  POPW.short07 = { C, wall, cuBack, table, cup, phone, PW, PH, screenOffer, screenFinalists, screenForm, FIN, OFFER, FORM, film, board, sourceCard, park, dusk, rr, version: '2026-12-18' };
+  POPW.short07 = { C, CAFE, GROUND, cafe, tableTop, cup, phone, PW, PH, screenOffer, screenFinalists, screenForm, FIN, OFFER, FORM, film, board, sourceCard, park, ball, night, rr, pen, version: '2026-12-18b' };
 })(typeof window !== 'undefined' ? window : globalThis);

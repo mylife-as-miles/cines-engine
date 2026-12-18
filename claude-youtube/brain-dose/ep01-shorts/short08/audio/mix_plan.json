@@ -196,9 +196,9 @@
    "at": "s08.offer.bread",
    "sound": "crust",
    "class": "hero",
-   "align": "main",
+   "align": "onset",
    "pan": 0.19,
-   "why": "the PDF: the answers, 3: a crust cracking as the bread door's window lights on 'bread'"
+   "why": "the PDF: the answers, 3: a crust cracking as the bread door's window lights on 'bread' (aligned on its first crack: on its loudest the crackle began 6 frames before the window lit)"
   },
   {
    "at": "s08.quick.creak",
@@ -206,7 +206,8 @@
    "class": "story",
    "align": "onset",
    "pan": 0.1,
-   "why": "the PDF: a short wooden creak under 'Quick' as the piano and bread frames pinch inward"
+   "why": "the PDF: a short wooden creak under 'Quick' as the piano and bread frames pinch inward (3 dB up: 26 % in the listen check under 'Quick')",
+   "trim_db": 3.0
   },
   {
    "at": "s08.keep.click.1",
@@ -274,15 +275,16 @@
    "class": "story",
    "align": "onset",
    "pan": 0.0,
-   "why": "the PDF: the other half of each pair, the hall clock's tick as the minute hand jumps (7:01 ... 7:05)"
+   "why": "the PDF: the other half of each pair, the hall clock's tick as the minute hand jumps (7:01 ... 7:05) (4 dB up: under 'minute' and 'another' the first two ticks were masked, -6.5 and -9.6 dB unmasked)",
+   "trim_db": 4.0
   },
   {
    "at": "s08.study.wipe",
    "sound": "mouse_click",
    "class": "story",
-   "align": "main",
+   "align": "onset",
    "pan": 0.15,
-   "why": "the PDF: a mouse click replaces the latch, as the hall becomes the study screen"
+   "why": "the PDF: a mouse click replaces the latch, as the hall becomes the study screen (aligned on its onset: the press on the frame; on its main event, the louder release, the press came 2-3 frames early)"
   },
   {
    "at": "s08.study.source",
@@ -302,24 +304,25 @@
    "at": "s08.study.open",
    "sound": "mouse_click",
    "class": "story",
-   "align": "main",
+   "align": "onset",
    "pan": -0.18,
-   "why": "the PDF: open a room (99 CLICKS): a mouse click, dry"
+   "why": "the PDF: open a room (99 CLICKS): a mouse click, dry (aligned on its onset: the press on the frame; on its main event, the louder release, the press came 2-3 frames early)"
   },
   {
    "at": "s08.study.pay",
    "sound": "mouse_click",
    "class": "story",
-   "align": "main",
+   "align": "onset",
    "pan": -0.18,
-   "why": "the PDF: a paying click (98 CLICKS); its coins land just after it"
+   "why": "the PDF: a paying click (98 CLICKS); its coins land just after it (aligned on its onset: the press on the frame; on its main event, the louder release, the press came 2-3 frames early)"
   },
   {
    "at": "s08.study.coin.land.1",
    "sound": "coin",
    "class": "story",
    "pan": -0.01,
-   "why": "the PDF: the coin sound only on a paying click: the coins land on the pile, 1"
+   "why": "the PDF: the coin sound only on a paying click: the coins land on the pile, 1 (3 dB up: 46 % in the listen check under the voice)",
+   "trim_db": 3.0
   },
   {
    "at": "s08.study.coin.land.2",
@@ -342,9 +345,9 @@
    "at": "s08.study.switch",
    "sound": "mouse_click",
    "class": "story",
-   "align": "main",
+   "align": "onset",
    "pan": 0.0,
-   "why": "the PDF: a switch (97 CLICKS): a mouse click, dry; no coin, the pile stays put"
+   "why": "the PDF: a switch (97 CLICKS): a mouse click, dry; no coin, the pile stays put (aligned on its onset: the press on the frame; on its main event, the louder release, the press came 2-3 frames early)"
   },
   {
    "at": "s08.chart.v1",
@@ -392,9 +395,9 @@
    "at": "s08.pay.click",
    "sound": "mouse_click",
    "class": "story",
-   "align": "main",
+   "align": "onset",
    "pan": 0.19,
-   "why": "the last mouse click, which becomes the eight o'clock chime on the cut"
+   "why": "the last mouse click, which becomes the eight o'clock chime on the cut (aligned on its onset: the press on the frame; on its main event, the louder release, the press came 2-3 frames early)"
   },
   {
    "at": "s08.hall2.chime",
@@ -402,10 +405,13 @@
    "class": "hero",
    "verb": [
     "hall",
-    -6.0
+    -4.0
    ],
    "pan": 0.0,
-   "why": "the PDF: the click becomes the eight o'clock chime (Short 06's chime, one strike, with the hallway's reverb), on the cut back to the hall at 8:00"
+   "why": "the PDF: the click becomes the eight o'clock chime (Short 06's chime, one strike, in the hallway's reverb), its attack on the cut back to the hall at 8:00 (on its peak it began 2 frames before the cut). It sounds 33 ms before 'She', so it is not turned down for the word (word false, hero less 1 dB): at the word's -5 dB the listen check heard it as a drum hit (6 %)",
+   "align": "onset",
+   "word": false,
+   "trim_db": -1.0
   },
   {
    "at": "s08.tail.tick.*",

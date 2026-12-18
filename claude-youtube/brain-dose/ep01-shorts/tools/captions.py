@@ -84,7 +84,15 @@ SHORTS = {
     'short06': {'clean': ['short06_clean.mp4'], 'out': ['short06.mp4'], 'clear_at_cuts': True},
     # Shorts 07 and 08 (2026-12-18): as 05 and 06, clearing on the directors' cuts
     'short07': {'clean': ['short07_clean.mp4'], 'out': ['short07.mp4'], 'clear_at_cuts': True},
-    'short08': {'clean': ['short08_clean.mp4'], 'out': ['short08.mp4'], 'clear_at_cuts': True},
+    'short08': {'clean': ['short08_clean.mp4'], 'out': ['short08.mp4'], 'clear_at_cuts': True,
+                'extra_segments': [
+                    {'from': 'S8_7.Three-0.05', 'to': 'S8_8.With-0.1', 'band': 'lower', 'y': 1290,
+                     'why': "the study screen after the re-time (18 Dec 2026): the paying click's coin pile lands at y 1376-1410, "
+                            "x 468-589, under the lower band (y 1460), and 'could earn money' / 'Each switch cost' hid it from "
+                            "25.1 s to the chart cut, while the PDF's point is that the pile stays put through the switch. Raised "
+                            "to y 1290 for the whole paragraph (Three rooms ... cost a click): the ink spans about y 1250-1365, "
+                            "over the plain bottoms of the three doors (they end at y 1320; the symbols and the cursor are far "
+                            "above), clear of the pile; back on the lower band with 'With fixed doors' on the chart"}]},
 }
 DELIVERY = ['-vf', None, '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slow', '-crf', '16',      # = render_s02.js / render_s03.js
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-an', '-movflags', '+faststart']

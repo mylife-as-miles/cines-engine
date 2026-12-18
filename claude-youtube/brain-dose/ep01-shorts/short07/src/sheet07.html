@@ -59,6 +59,21 @@ window.SHEETS = {
       lab(JSON.stringify(v), cx - 260, 1880);
     });
   },
+  stage2() {
+    g.fillStyle = C.forest; g.fillRect(0, 0, 2160, 1920);
+    const F = P7.cast.friend, slim = Object.assign({}, F, { top: Object.assign({}, F.top, { ease: 4, low: 0, long: 0 }) });
+    const V = [[F, { look: 1, view: 'front' }], [slim, { look: 1, view: 'front' }], [slim, { look: 1, view: 'front', pose: 'sit_phone' }], [slim, { look: 1, view: 'front', pose: 'sit_ask' }],
+               [slim, { look: 1, pose: 'sit_phone' }], [slim, { look: 1, view: 'front', pose: 'sit' }], [slim, { look: 1, view: 'front', holdB: 'teacup' }], [slim, { look: 1, view: 'front', pose: 'sit_chin' }]];
+    V.forEach(([who, v], i) => {
+      const cx = 270 + (i % 4) * 540, oy = i < 4 ? -560 : 360, ty = 1150 + oy, fy = 1300 + oy;
+      g.save(); g.beginPath(); g.rect(cx - 270, oy + 400, 540, 960 - 40); g.clip();
+      const o = Object.assign({ scale: 3, pose: 'sit_table', seat: { x: cx, y: 1260 + oy, floor: 1700 + oy, facing: 1 }, table: { y: fy, back: ty }, expr: 'smile', lw: 3.6 }, v);
+      P7.figure(g, who, o);
+      g.fillStyle = C.forestDeep; g.fillRect(cx - 270, ty, 540, 800); g.strokeStyle = C.line; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 270, ty); g.lineTo(cx + 270, ty); g.stroke();
+      P7.figure(g, who, Object.assign({}, o, { layer: 'table' }));
+      g.restore(); lab(i + ' ' + JSON.stringify(v), cx - 260, oy + 1340);
+    });
+  },
   dogs() {
     g.fillStyle = C.ochre; g.fillRect(0, 0, 1080, 1920); g.fillStyle = C.night; g.fillRect(1080, 0, 1080, 1920);
     P7.figure(g, 'dog', { x: 480, y: 900, scale: 2, pose: 'jump', drawing: 0, facing: 1 });
