@@ -1,6 +1,6 @@
 {
- "about": "Short 08, Why You Want to Do Everything but Do Nothing (the director's sheet short08/design/cues.json, ids s08.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short08/audio/vo/words.json; 's08.keep.tick.*' is one cue for each of the sheet's cues that begin so. Pans from the sheet's x (0.3 x (x - 540) / 540). The music is Ep02's N3 (the polite clockwork minuet: celesta, music box, pizzicato strings and harpsichord, G major, 76 BPM in 3/4; a library cue, no new request), in three pieces: from its first note on frame 0 (the open is in motion, 'start like a game') under the doors and the offers, faded out before the first handle tap so the click-and-tick pairs run dry; from a downbeat on the mouse click that turns the hall into the study screen, through the study, the chart and the payout, cut dead on the last mouse click (the click becomes the eight o'clock chime, which rings alone); and its next phrase under the pullback, faded out after 'hallway' so the final second is the clock's alone (the PDF). The hall's room tone carries the hall and the end; the study screen has none.",
- "status": "final sheet (Sound, 18 Dec 2026): hung on the director's re-timed cues.json (1126 frames, provisional: false, 66 cues: six tap pairs, the clock's last tick s08.tail.tick.47 in the final second) and the recorded vo.wav (46.87 s, 'hallway' ends 44.87 s)",
+ "about": "Short 08, Why You Want to Do Everything but Do Nothing (the director's sheet short08/design/cues.json, ids s08.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short08/audio/vo/words.json; 's08.keep.tick.*' is one cue for each of the sheet's cues that begin so. Pans from the sheet's x (0.3 x (x - 540) / 540). The music is Ep02's N3 (the polite clockwork minuet: celesta, music box, pizzicato strings and harpsichord, G major, 76 BPM in 3/4; a library cue, no new request), in three pieces: from its first note on frame 0 (the open is in motion, 'start like a game') under the doors and the offers, faded out before the first handle tap so the click-and-tick pairs run dry; from a downbeat on the mouse click that turns the hall into the study screen, through the study, the chart and the payout (and under the two hall inserts, RUN 1 and RUN 2, dipped 3 dB there), cut dead on the last mouse click (the click becomes the eight o'clock chime, which rings alone); and its next phrase under the pullback, faded out after 'hallway' so the final second is the clock's alone (the PDF). The hall's room tone carries the hall, the two inserts and the end; the study screen has none.",
+ "status": "revision (the Short 08 director, 18 Dec 2026, the author's notes): hung on the re-cut cues.json (1102 frames, 45.917 s, provisional: false, 87 cues): the two hall inserts RUN 1 (27.000-28.083 s, on 'a click.') and RUN 2 (32.417-33.500 s, on 'With shrinking doors?') carry her own sounds (s08.run1.* / s08.run2.*: latch taps, hall-clock ticks, footsteps, a skid stop) and the hall's room tone; the tail is 1.0 s after 'hallway' (44.87 s), so the clock's last tick is s08.tail.tick.46 (45.667 s, in the final second) and N3 is out by the end of 'hallway'. Existing effects only. Before: Sound's final sheet on 1126 frames (six tap pairs, the last tick s08.tail.tick.47) and the recorded vo.wav (46.87 s, 'hallway' ends 44.87 s)",
  "classes": {
   "hero": -4.0,
   "story": -7.0,
@@ -52,7 +52,22 @@
     "the chart's empty row (the PDF: 'Hold an empty row for a beat'): N3 a little lower and no swell in the pause before 'Nearly seventeen', so the beat stays empty"
    ]
   ],
-  "duck": [],
+  "duck": [
+   [
+    "s08.cut.RUN1",
+    0.0,
+    1.03,
+    3.0,
+    "RUN 1, the hall insert on 'a click.': N3 dips 3 dB so her taps, ticks and steps read as the hall's own; back up on the cut to the chart"
+   ],
+   [
+    "s08.cut.RUN2",
+    0.0,
+    1.03,
+    3.0,
+    "RUN 2, the hall insert on 'With shrinking doors?': as RUN 1"
+   ]
+  ],
   "pieces": [
    {
     "name": "the hall",
@@ -107,13 +122,10 @@
     "at": "s08.hall2.pull",
     "fade_in_s": 0.5,
     "fade_out": [
-     "w:S8_11:hallway",
-     [
-      "s08.tail.tick.46",
-      -0.2
-     ]
+     "w:S8_11:in",
+     "w:S8_11:hallway:end"
     ],
-    "why": "after the chime and 'She did it. Every door's open.' (quiet pride, no music), N3 comes back with the pullback (the sheet's music cue), faded in over 0.5 s; faded out from 'hallway' to just before the last tick, so the final second is the clock's alone (the PDF)"
+    "why": "after the chime and 'She did it. Every door's open.' (quiet pride, no music), N3 comes back with the pullback (the sheet's music cue), faded in over 0.5 s; faded out over 'in the hallway', out as 'hallway' ends (44.87 s), so the final second (44.917-45.917 s, revision tail) is the clock's alone (the PDF)"
    }
   ]
  },
@@ -127,6 +139,28 @@
    "cut_at": "s08.study.wipe",
    "rel_lu": -33.0,
    "why": "the hallway's quiet tone (Ep01's room) from frame 0; cut dead on the mouse click that turns the hall into the study screen"
+  },
+  {
+   "sound": "room",
+   "from": "s08.cut.RUN1",
+   "to": "s08.cut.CHART",
+   "fade_in_s": 0.01,
+   "cut": "dead",
+   "cut_at": "s08.cut.CHART",
+   "rel_lu": -33.0,
+   "same_gain_as": 0,
+   "why": "RUN 1: back in the hall for a second: its tone (the open's gain), cut dead on both cuts"
+  },
+  {
+   "sound": "room",
+   "from": "s08.cut.RUN2",
+   "to": "s08.cut.CHART2",
+   "fade_in_s": 0.01,
+   "cut": "dead",
+   "cut_at": "s08.cut.CHART2",
+   "rel_lu": -33.0,
+   "same_gain_as": 0,
+   "why": "RUN 2: as RUN 1"
   },
   {
    "sound": "room",
@@ -350,6 +384,160 @@
    "why": "the PDF: a switch (97 CLICKS): a mouse click, dry; no coin, the pile stays put (aligned on its onset: the press on the frame; on its main event, the louder release, the press came 2-3 frames early)"
   },
   {
+   "at": "s08.run1.tap.1",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "why": "RUN 1: her finger on a shrinking door's handle, a minute a tap (the open's click-and-tick pairs, as s08.keep.click.*)",
+   "pan": -0.17
+  },
+  {
+   "at": "s08.run1.tap.2",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "why": "RUN 1: another tap",
+   "pan": 0.17
+  },
+  {
+   "at": "s08.run1.tick.*",
+   "sound": "hall_tick",
+   "class": "story",
+   "align": "onset",
+   "pan": 0.0,
+   "trim_db": 7.0,
+   "why": "RUN 1: the other half of each pair, the hall clock's tick as the minute hand jumps (7 dB up: each sits 2 frames after its latch and under a word; at +4 the listen check heard 26 % / 51 % / 18 % under 'click', 'With' and 'doors')"
+  },
+  {
+   "at": "s08.run1.step.1",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "lp": 2500,
+   "why": "RUN 1: her running footsteps on the carpet (Ep01's leather-shoe step, its click taken off at 2.5 kHz for the carpet)",
+   "pan": -0.07
+  },
+  {
+   "at": "s08.run1.step.2",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "lp": 2500,
+   "why": "RUN 1: another step",
+   "pan": 0.01,
+   "rate": 0.94
+  },
+  {
+   "at": "s08.run1.step.3",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "lp": 2500,
+   "why": "RUN 1: another step",
+   "pan": 0.07
+  },
+  {
+   "at": "s08.run1.step.4",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "lp": 2500,
+   "why": "RUN 1: another step",
+   "pan": -0.01,
+   "rate": 0.94
+  },
+  {
+   "at": "s08.run1.skid",
+   "sound": "skid",
+   "class": "small",
+   "align": "start",
+   "delay_s": -0.28,
+   "dur": 0.5,
+   "why": "RUN 1: the brake: the open's skid, shortened, its scuff landing on the stop drawing",
+   "pan": 0.11
+  },
+  {
+   "at": "s08.run2.tap.1",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "why": "RUN 2: her finger on a shrinking door's handle, a minute a tap (the open's click-and-tick pairs, as s08.keep.click.*)",
+   "pan": 0.03
+  },
+  {
+   "at": "s08.run2.tap.2",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "why": "RUN 2: another tap",
+   "pan": 0.18
+  },
+  {
+   "at": "s08.run2.tap.3",
+   "sound": "latch",
+   "class": "story",
+   "align": "main",
+   "rate": 1.12,
+   "dur": 0.2,
+   "why": "RUN 2: another tap",
+   "pan": -0.18
+  },
+  {
+   "at": "s08.run2.tick.*",
+   "sound": "hall_tick",
+   "class": "story",
+   "align": "onset",
+   "pan": 0.0,
+   "trim_db": 7.0,
+   "why": "RUN 2: the other half of each pair, the hall clock's tick as the minute hand jumps (7 dB up: each sits 2 frames after its latch and under a word; at +4 the listen check heard 26 % / 51 % / 18 % under 'click', 'With' and 'doors')"
+  },
+  {
+   "at": "s08.run2.step.1",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "lp": 2500,
+   "why": "RUN 2: her running footsteps on the carpet (Ep01's leather-shoe step, its click taken off at 2.5 kHz for the carpet)",
+   "pan": 0.03
+  },
+  {
+   "at": "s08.run2.step.2",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "lp": 2500,
+   "why": "RUN 2: another step",
+   "pan": 0.04,
+   "rate": 0.94
+  },
+  {
+   "at": "s08.run2.step.3",
+   "sound": "step_shoe",
+   "class": "small",
+   "align": "onset",
+   "lp": 2500,
+   "why": "RUN 2: another step",
+   "pan": -0.08
+  },
+  {
+   "at": "s08.run2.skid",
+   "sound": "skid",
+   "class": "small",
+   "align": "start",
+   "delay_s": -0.28,
+   "dur": 0.5,
+   "why": "RUN 2: the brake: the open's skid, shortened, its scuff landing on the stop drawing",
+   "pan": -0.11
+  },
+  {
    "at": "s08.chart.v1",
    "sound": "tick_1",
    "class": "small",
@@ -424,25 +612,16 @@
    "trim_db": 3.0,
    "align": "onset",
    "pan": 0.0,
-   "why": "the hall clock's second hand under 'She did it', 'Every door's open' and the pullback"
+   "why": "the hall clock's second hand under 'She did it', 'Every door's open' and the pullback (.40-.45; .46 is the final second's)"
   },
   {
    "at": "s08.tail.tick.46",
-   "sound": "hall_tick",
-   "class": "small",
-   "trim_db": 3.0,
-   "align": "onset",
-   "pan": 0.0,
-   "why": "after 'hallway', as the pullback settles: the clock comes forward"
-  },
-  {
-   "at": "s08.tail.tick.47",
    "sound": "hall_tick",
    "class": "story",
    "align": "onset",
    "word": false,
    "pan": 0.0,
-   "why": "the PDF: the final second is the clock's (45.92-46.92 s, the camera stopped): its last tick, alone"
+   "why": "the PDF: the final second is the clock's (44.92-45.92 s, the camera stopped; revision tail, 1.0 s after 'hallway'): its last tick, alone"
   }
  ]
 }

@@ -19,9 +19,12 @@
  *   floorScale(z) -> F                               the scale of a thing standing at depth z (1 at the wall)
  *   wall(g, {lw, x0, x1, top})                       the back wall: ceiling, cornice, picture rail, dado, wainscot,
  *                                                    skirting, three sconces; from x0 to x1 (default -1600 to 2700)
- *   carpet(g, {lw, worn 0-1, skid 0-1, skidX, tracks})   the wall-to-wall carpet with its pile; worn: the path worn
- *                                                    between the thresholds (it stops at every one); skid: the two
- *                                                    trainer streaks of the cold open, drawn to skidX
+ *   carpet(g, {lw, worn 0-1, skid 0-1, skidX})       the wall-to-wall carpet with its pile; worn: the path worn
+ *                                                    between the thresholds by her feet (WORN: the six TRACKS'
+ *                                                    wide lanes, three uneven trips each, stray strands, a turning
+ *                                                    patch with scuffs at each door, faint shoe prints on the main
+ *                                                    line; it stops at every threshold);
+ *                                                    skid: the two trainer streaks of the cold open, drawn to skidX
  *   door(g, i, {open 0-1, ajar 0-1, lit 0-1, s, handle 0-1, lw}) -> {handle [x, y], s, rect}   door i (0 1 2) in the
  *                                                    wall: casing, a leaf with a glazed upper panel, lever handle,
  *                                                    threshold, and the lit room behind (desk + typewriter, upright
@@ -299,6 +302,81 @@
     { a: 'd0', b: 'd2', apex: [536, 470], w: .8 }, { a: 'd2', b: 'd0', apex: [548, 640], w: .7 },
   ];
   const viaOf = T => { const A = STN[T.a], B = STN[T.b]; return T.via || [2 * T.apex[0] - (A[0] + B[0]) / 2, 2 * T.apex[1] - (A[1] + B[1]) / 2]; };
+  // (TRACKS: the first design's six loops. Their footprint, reach and contrast are kept: WORN, below, roughens them.)
+
+  // WORN (revision, 18 Dec 2026, second pass): the first design's path, as wide, as light and reaching as far down the
+  // carpet, made irregular the way feet make it. Built once from a fixed seed (no Math.random: the same carpet every
+  // frame). Laid as before: each pass drawn opaque on a layer and put down at its alpha, so the wear is one surface.
+  //   paths    three trips along each TRACK, none concentric: each starts and ends at its own spot on the threshold
+  //            (+-60), its deepest point moved (+-16 to 44 in X, more for the deep loops), wobbling (two sines), its
+  //            width varying along it (a slow swell and a little roughness, so the edges are not clean)
+  //   strands  a few stray scuffs: narrow worn strands peeling off the lanes (six)
+  //   patches  a worn patch in front of each door, ragged ellipses where she turned to tap it
+  //   scuffs   pivot arcs (light) and drag marks (dark) on the patches
+  //   prints   faint shoe prints (ball and heel, dark: the pile pressed flat) along the main line, the two shallow
+  //            lanes desk door -> piano door -> bread door, both ways (they read in the close part of the pullback)
+  const WORN = (function () {
+    let s = 8008 >>> 0;
+    const R = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const r = (a, b) => a + (b - a) * R();
+    const paths = [], strands = [], patches = [], scuffs = [], prints = [];
+    const JIT = [[16, 12, 1], [44, 30, .8], [38, 34, .86]];     // apex jitter in X and z, width
+    for (const T of TRACKS) JIT.forEach(([jx, jz, ww], v) => {
+      const A = STN[T.a], B = STN[T.b], depthK = .6 + T.apex[1] / 400;
+      const a = [A[0] + r(-60, 60), r(-6, 8)], b = [B[0] + r(-60, 60), r(-6, 8)];
+      const apex = [T.apex[0] + r(-jx, jx) * depthK, T.apex[1] + r(-jz, jz) * depthK];
+      const via = [2 * apex[0] - (a[0] + b[0]) / 2, 2 * apex[1] - (a[1] + b[1]) / 2];
+      const pts = quadPts(a, via, b, 40);
+      const f1 = r(1.2, 2.6), f2 = r(4, 8), p1 = r(0, TAU), p2 = r(0, TAU), ax = r(4, 9) * depthK, az = r(3, 8) * depthK;
+      const f3 = r(1.5, 4), p3 = r(0, TAU), f4 = r(2, 4), p4 = r(0, TAU), base = .75 + .25 * T.w * ww, w = [], lit = [];
+      pts.forEach((p, i) => {
+        const u = i / (pts.length - 1), taper = Math.min(1, u * 6, (1 - u) * 6);
+        p[0] += ax * (Math.sin(u * f1 * TAU + p1) * .7 + Math.sin(u * f2 * TAU + p2) * .3) * taper;
+        p[1] += az * (Math.sin(u * f1 * TAU + p2) * .6 + Math.sin(u * f2 * TAU + p1) * .4) * taper;
+        w.push(base * (1 + .22 * Math.sin(u * f3 * TAU + p3)) * r(.88, 1.12));
+        lit.push(v < 2 && Math.sin(u * f4 * TAU + p4) > -.75);  // the most-trodden line, broken here and there
+      });
+      paths.push({ pts, w, lit, main: v === 0 && T.apex[1] < 200 });
+    });
+    // stray strands: narrow worn scuffs peeling off the lanes
+    for (let k = 0; k < 6; k++) {
+      const P = paths[Math.floor(R() * 12)], i = 6 + Math.floor(R() * 28), p = P.pts[i], q = P.pts[i + 1];
+      let ang = Math.atan2(q[1] - p[1], q[0] - p[0]) + (R() < .5 ? 1 : -1) * r(.18, .4);
+      const len = r(60, 130), bend = r(-.004, .004), pts = [], w = [];
+      let x = p[0], z = p[1];
+      for (let j = 0; j <= 12; j++) { pts.push([x, z]); w.push(r(.2, .3) * Math.min(1, (12 - j) / 4 + .25)); x += Math.cos(ang) * len / 12; z += Math.sin(ang) * len / 12; ang += bend * len / 12; }
+      strands.push({ pts, w });
+    }
+    // where she turned: a worn patch in front of each door, with pivot scuffs and drags
+    [190, 540, 890].forEach(X => {
+      for (let k = 0; k < 4; k++) patches.push({ X: X + r(-80, 80), z: r(16, 48), rx: r(70, 115), rz: r(24, 42), rot: r(-.25, .25), wob: r(.12, .24), ph: r(0, TAU) });
+      for (let k = 0; k < 5; k++) {                          // pivot arcs: a shoe turning on the spot
+        const cx = X + r(-70, 70), cz = r(18, 70), rad = r(18, 40), a0 = r(0, TAU), sp = r(.9, 2.1), pts = [];
+        for (let j = 0; j <= 10; j++) { const u = a0 + sp * j / 10; pts.push([cx + Math.cos(u) * rad, cz + Math.sin(u) * rad * .8]); }
+        scuffs.push({ pts, w: r(4, 6), alpha: r(.3, .45), dark: false });
+      }
+      for (let k = 0; k < 4; k++) {                          // drag marks: the toe dragged as she pushed off
+        const cx = X + r(-90, 90), cz = r(20, 80), ang = r(-.5, .5) + (R() < .5 ? 0 : Math.PI), len = r(30, 60), bend = r(-7, 7), pts = [];
+        for (let j = 0; j <= 6; j++) { const u = j / 6; pts.push([cx + Math.cos(ang) * len * u - Math.sin(ang) * bend * Math.sin(u * Math.PI), cz + Math.sin(ang) * len * u * .6 + Math.cos(ang) * bend * Math.sin(u * Math.PI)]); }
+        scuffs.push({ pts, w: r(3.5, 5.5), alpha: r(.24, .36), dark: true });
+      }
+    });
+    // shoe prints along the main line (the two shallow lanes' first trips), both ways, left and right
+    for (const P of paths.filter(P => P.main)) {
+      const L = P.pts, len = []; let acc = 0;
+      L.forEach((p, i) => { if (i) acc += Math.hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]); len.push(acc); });
+      const at = d => { let i = 1; while (i < L.length - 1 && len[i] < d) i++; const u = (d - len[i - 1]) / ((len[i] - len[i - 1]) || 1), p = L[i - 1], q = L[i]; return { X: p[0] + (q[0] - p[0]) * u, z: p[1] + (q[1] - p[1]) * u, a: Math.atan2(q[1] - p[1], q[0] - p[0]) }; };
+      for (const way of [1, -1]) for (let d = way > 0 ? 40 : 72, n = 0; d < acc - 40; d += r(58, 72), n++) {
+        if (R() < .18) continue;                             // a print scuffed out
+        const Q = at(d), side = (n % 2 ? 1 : -1), off = side * 12 + way * 13, a = Q.a + (way < 0 ? Math.PI : 0) + r(-.16, .16) + side * .08;
+        const nx = -Math.sin(Q.a), nz = Math.cos(Q.a), cx = Q.X + nx * off, cz = Q.z + nz * off, ca = Math.cos(a), sa = Math.sin(a);
+        prints.push({ alpha: r(.34, .5), parts: [
+          { X: cx + ca * 14, z: cz + sa * 14, rx: 15, rz: 11, rot: a, wob: .05, ph: d },           // the ball and toe
+          { X: cx - ca * 17, z: cz - sa * 17, rx: 9.5, rz: 8.5, rot: a, wob: .05, ph: d + 1 }] });  // the heel, a gap between
+      }
+    }
+    return { paths, strands, patches, scuffs, prints };
+  })();
   // draw(L) on an offscreen layer with g's transform, then lay it on g at alpha (g's clip applies)
   let LAYER = null;
   function layer(g, draw, alpha) {
@@ -310,11 +388,14 @@
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = alpha; g.drawImage(LAYER, 0, 0); g.restore();
   }
   function quadPts(a, v, b, n) { const r = []; for (let i = 0; i <= n; i++) { const u = i / n, m = 1 - u; r.push([m * m * a[0] + 2 * m * u * v[0] + u * u * b[0], m * m * a[1] + 2 * m * u * v[1] + u * u * b[1]]); } return r; }
-  function band(g, pts, width) {
-    // a worn band along floor points, its width in floor units at each point (perspective)
+  function band(g, pts, width, on) {
+    // a worn band along floor points, its width in floor units (one number, or one a point) in perspective; on: which
+    // points it is drawn at (optional)
     for (let i = 1; i < pts.length; i++) {
+      if (on && !(on[i] && on[i - 1])) continue;
       const p0 = floorPt(pts[i - 1][0], pts[i - 1][1]), p1 = floorPt(pts[i][0], pts[i][1]), F = floorScale((pts[i][1] + pts[i - 1][1]) / 2);
-      g.lineWidth = width * F; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke();
+      const w = typeof width === 'number' ? width : (width[i] + width[i - 1]) / 2;
+      g.lineWidth = w * F; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke();
     }
   }
   function carpet(g, o) {
@@ -344,28 +425,54 @@
       for (const z of [92, 116]) band(g, [[-1400, z], [xe - 300, z], [xe - 40, z]], 10);
       g.globalAlpha = 1;
     }
-    // the worn path: bands between the stations; each ends on its threshold (z = 0) and never crosses it (the clip).
-    // The pile is flattened along it (a lighter band with a darker trodden edge), and a worn patch at each threshold.
+    // the worn path (revision, 18 Dec 2026): the first design's wide light lanes, door to door and far down the carpet,
+    // roughened (WORN): three passes as before, each laid opaque on a layer and put down at its alpha: the soft outer
+    // edge (66), the worn lane (40) with the patches at the doors, the most-trodden line (18, broken up); then the
+    // pivot scuffs, the drag marks and the shoe prints on top. Everything stops on its threshold (the clip).
     if (o.worn > 0) {
-      g.lineCap = 'round'; g.lineJoin = 'round';
-      const JIT = [[0, 0, 1], [14, 22, .8], [-12, -16, .85]];
-      const tr = [], pts = [];
-      for (const T of (o.tracks || TRACKS)) for (const [dx, dz, ww] of JIT) {
-        const V = Object.assign({}, T, { apex: [T.apex[0] + dx * T.w, T.apex[1] + dz * T.w], w: T.w * ww });
-        tr.push(V); pts.push(quadPts(STN[T.a], viaOf(V), STN[T.b], 28));
-      }
-      // each pass is drawn opaque on a layer, then laid down at its alpha: where tracks cross, the wear is one surface
-      const patches = L => { for (const k of ['d0', 'd1', 'd2']) { const [X] = STN[k]; const a = floorPt(X - 104, 0), b = floorPt(X + 104, 0), c = floorPt(X + 80, 30), d = floorPt(X - 80, 30); L.beginPath(); L.moveTo(a[0], a[1]); L.lineTo(b[0], b[1]); L.lineTo(c[0], c[1]); L.lineTo(d[0], d[1]); L.closePath(); L.fill(); } };
-      const pass = (col, wid, alpha, withPatch) => layer(g, L => {
+      const A = o.worn, W = (P, k) => P.w.map(m => m * k);
+      const pass = (col, k, alpha, extra) => layer(g, L => {
         L.strokeStyle = col; L.fillStyle = col; L.lineCap = 'round'; L.lineJoin = 'round';
-        tr.forEach((T, i) => band(L, pts[i], wid * (.75 + .25 * T.w)));
-        if (withPatch) patches(L);
-      }, alpha * o.worn);
-      pass(C.worn, 66, .2, false);      // the soft outer edge of the wear
-      pass(C.worn, 40, .5, true);       // the worn lane
-      pass(C.wornLight, 18, .22, false);   // the most trodden line
+        for (const P of WORN.paths) band(L, P.pts, W(P, k));
+        extra(L);
+      }, alpha * A);
+      pass(C.worn, 66, .2, L => {
+        for (const S of WORN.strands) band(L, S.pts, W(S, 66 * .8));
+        for (const B of WORN.patches) { floorBlob(L, Object.assign({}, B, { rx: B.rx * 1.25, rz: B.rz * 1.3 })); L.fill(); }
+      });
+      pass(C.worn, 40, .5, L => {
+        for (const S of WORN.strands) band(L, S.pts, W(S, 40));
+        for (const B of WORN.patches) { floorBlob(L, B); L.fill(); }
+      });
+      layer(g, L => {
+        L.strokeStyle = C.wornLight; L.fillStyle = C.wornLight; L.lineCap = 'round'; L.lineJoin = 'round';
+        for (const P of WORN.paths) band(L, P.pts, W(P, 18), P.lit);
+        for (const B of WORN.patches) { floorBlob(L, Object.assign({}, B, { rx: B.rx * .45, rz: B.rz * .45 })); L.fill(); }
+      }, .22 * A);
+      g.lineCap = 'round'; g.lineJoin = 'round';
+      for (const S of WORN.scuffs) {
+        g.strokeStyle = S.dark ? C.wornEdge : C.wornLight; g.globalAlpha = S.alpha * A;
+        const pts = S.pts.map(p => floorPt(p[0], p[1])), F = floorScale(S.pts[0][1]);
+        g.lineWidth = S.w * F; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+      }
+      for (const S of WORN.prints) {
+        g.fillStyle = C.wornEdge; g.globalAlpha = S.alpha * A;
+        for (const e of S.parts) { floorBlob(g, e); g.fill(); }
+      }
+      g.globalAlpha = 1;
     }
     g.restore();
+  }
+  // an ellipse on the floor {X, z, rx, rz, rot, wob?, ph?}, its edge a little ragged (wob), in perspective
+  function floorBlob(g, e) {
+    g.beginPath();
+    for (let i = 0; i <= 28; i++) {
+      const u = i / 28 * TAU, k = 1 + (e.wob || 0) * (Math.sin(u * 3 + (e.ph || 0)) * .6 + Math.sin(u * 5 + (e.ph || 0) * 1.7) * .4);
+      const x = Math.cos(u) * e.rx * k, z = Math.sin(u) * e.rz * k, c = Math.cos(e.rot || 0), s = Math.sin(e.rot || 0);
+      const p = floorPt(e.X + x * c - z * s, e.z + x * s + z * c);
+      i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]);
+    }
+    g.closePath();
   }
 
   // ------------------------------------------------------------------ the clock
@@ -486,5 +593,5 @@
     return { x, y, w, h };
   }
 
-  POPW.short08 = { C, BASE, EYE, DW, DH, CAS, DOORS, STN, TRACKS, viaOf, sourceCard, floorPt, floorScale, wall, carpet, door, handleAt, clock, symbol, flatDoor, cursor, coin, coinPile, mix };
+  POPW.short08 = { C, BASE, EYE, DW, DH, CAS, DOORS, STN, TRACKS, WORN, viaOf, sourceCard, floorPt, floorScale, wall, carpet, door, handleAt, clock, symbol, flatDoor, cursor, coin, coinPile, mix };
 })(typeof window !== 'undefined' ? window : globalThis);

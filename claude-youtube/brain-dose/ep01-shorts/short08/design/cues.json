@@ -4,8 +4,8 @@
  "fps": 24,
  "width": 1080,
  "height": 1920,
- "frames": 1126,
- "duration": 46.917,
+ "frames": 1102,
+ "duration": 45.917,
  "vo": "audio/vo/words.json",
  "provisional": false,
  "clock": "Short clock: t = 0 is the first frame = 0.000 s of short08 vo.wav; drawings on 2s (floor(t*12)), on 1s inside a ones window (floor(t*24))",
@@ -24,10 +24,28 @@
    "what": "the hall becomes the study screen (a scan wipe): flat doors with symbols, the clock becomes 100 CLICKS, Shin & Ariely (2004) top left; open a room (99), a paying click (98, coins), a switch (97, the pile stays)"
   },
   {
+   "shot": "RUN1",
+   "t": 27,
+   "frame": 648,
+   "what": "INSERT, on \"a click\": the hall at 7:31, every door shrinking; she taps the desk door (a minute: 7:32), sprints across, brakes at the bread door, taps it (7:33) and runs on; the second hand sweeps round between taps"
+  },
+  {
    "shot": "CHART",
    "t": 28.083,
    "frame": 674,
-   "what": "AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held; Shrinking doors 16.70"
+   "what": "AVERAGE ROOM SWITCHES: Fixed doors 7.47 (the empty row below it)"
+  },
+  {
+   "shot": "RUN2",
+   "t": 32.417,
+   "frame": 778,
+   "what": "INSERT, on \"With shrinking doors?\": 7:52, the doors near their smallest; faster: three taps in a second (7:53, 7:54, 7:55), a long sprint and a skid stop at the desk door; she is off again for the piano door as it cuts"
+  },
+  {
+   "shot": "CHART2",
+   "t": 33.5,
+   "frame": 804,
+   "what": "back on the chart as \"doors?\" ends: the empty row's beat, held through the pause; Shrinking doors drops in on \"Nearly\", 16.70 on \"seventeen\""
   },
   {
    "shot": "PAYOUT",
@@ -39,7 +57,7 @@
    "shot": "HALL2",
    "t": 38.667,
    "frame": 928,
-   "what": "the click becomes the eight o'clock chime: 8:00, every door open, she stands proud; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock's"
+   "what": "the click becomes the eight o'clock chime: 8:00, every door open, she stands proud, hands on her hips; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock's"
   }
  ],
  "ones": [
@@ -84,6 +102,41 @@
    "t1": 14.333,
    "f0": 340,
    "f1": 344
+  },
+  {
+   "label": "the desk door springs back (RUN1 tap 1)",
+   "t0": 27.167,
+   "t1": 27.333,
+   "f0": 652,
+   "f1": 656
+  },
+  {
+   "label": "the bread door springs back (RUN1 tap 2)",
+   "t0": 27.75,
+   "t1": 27.917,
+   "f0": 666,
+   "f1": 670
+  },
+  {
+   "label": "the piano door springs back (RUN2 tap 1)",
+   "t0": 32.5,
+   "t1": 32.667,
+   "f0": 780,
+   "f1": 784
+  },
+  {
+   "label": "the bread door springs back (RUN2 tap 2)",
+   "t0": 32.833,
+   "t1": 33,
+   "f0": 788,
+   "f1": 792
+  },
+  {
+   "label": "the desk door springs back (RUN2 tap 3)",
+   "t0": 33.25,
+   "t1": 33.417,
+   "f0": 798,
+   "f1": 802
   }
  ],
  "cues": [
@@ -402,19 +455,99 @@
    "anchor": "S8_7 switch"
   },
   {
+   "id": "s08.cut.RUN1",
+   "t": 27,
+   "frame": 648,
+   "kind": "cut",
+   "what": "INSERT, on \"a click\": the hall at 7:31, every door shrinking; she taps the desk door (a minute: 7:32), sprints across, brakes at the bread door, taps it (7:33) and runs on; the second hand sweeps round between taps"
+  },
+  {
+   "id": "s08.run1.tap.1",
+   "t": 27.083,
+   "frame": 650,
+   "kind": "foley",
+   "what": "CLICK (RUN1, tap 1 of 2): her finger on the desk door's handle (the cut lands on it)",
+   "x": 231,
+   "anchor": "S8_7 a"
+  },
+  {
+   "id": "s08.run1.tick.1",
+   "t": 27.167,
+   "frame": 652,
+   "kind": "foley",
+   "what": "CLOCK TICK (RUN1, 1): the door springs back and the minute hand jumps to 7:32 (the second hand has swept once round since the last)",
+   "x": 540
+  },
+  {
+   "id": "s08.run1.step.1",
+   "t": 27.25,
+   "frame": 654,
+   "kind": "foley",
+   "what": "a running step on the carpet (RUN1, trainers, soft)",
+   "x": 421
+  },
+  {
+   "id": "s08.run1.step.2",
+   "t": 27.417,
+   "frame": 658,
+   "kind": "foley",
+   "what": "a running step on the carpet (RUN1, trainers, soft)",
+   "x": 566
+  },
+  {
+   "id": "s08.run1.skid",
+   "t": 27.583,
+   "frame": 662,
+   "kind": "foley",
+   "what": "she brakes at the bread door: a short trainer skid on the carpet, the stop on this frame",
+   "x": 737
+  },
+  {
+   "id": "s08.run1.tap.2",
+   "t": 27.667,
+   "frame": 664,
+   "kind": "foley",
+   "what": "CLICK (RUN1, tap 2 of 2): her finger on the bread door's handle",
+   "x": 855
+  },
+  {
+   "id": "s08.run1.tick.2",
+   "t": 27.75,
+   "frame": 666,
+   "kind": "foley",
+   "what": "CLOCK TICK (RUN1, 2): the door springs back and the minute hand jumps to 7:33 (the second hand has swept once round since the last)",
+   "x": 540
+  },
+  {
+   "id": "s08.run1.step.3",
+   "t": 27.833,
+   "frame": 668,
+   "kind": "foley",
+   "what": "a running step on the carpet (RUN1, trainers, soft)",
+   "x": 664
+  },
+  {
+   "id": "s08.run1.step.4",
+   "t": 28,
+   "frame": 672,
+   "kind": "foley",
+   "what": "a running step on the carpet (RUN1, trainers, soft)",
+   "x": 517
+  },
+  {
+   "id": "s08.chart.head",
+   "t": 28.083,
+   "frame": 674,
+   "kind": "text",
+   "what": "AVERAGE ROOM SWITCHES and the two empty rows, up on the cut back from RUN 1 (revision: no study fade-out under it)",
+   "x": 540
+  },
+  {
    "id": "s08.cut.CHART",
    "t": 28.083,
    "frame": 674,
    "kind": "cut",
-   "what": "AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held; Shrinking doors 16.70"
-  },
-  {
-   "id": "s08.chart.head",
-   "t": 28.25,
-   "frame": 678,
-   "kind": "text",
-   "what": "AVERAGE ROOM SWITCHES",
-   "x": 540
+   "what": "AVERAGE ROOM SWITCHES: Fixed doors 7.47 (the empty row below it)"
   },
   {
    "id": "s08.chart.fixed",
@@ -443,13 +576,108 @@
    "anchor": "S8_8 seven"
   },
   {
+   "id": "s08.cut.RUN2",
+   "t": 32.417,
+   "frame": 778,
+   "kind": "cut",
+   "what": "INSERT, on \"With shrinking doors?\": 7:52, the doors near their smallest; faster: three taps in a second (7:53, 7:54, 7:55), a long sprint and a skid stop at the desk door; she is off again for the piano door as it cuts"
+  },
+  {
+   "id": "s08.run2.tap.1",
+   "t": 32.417,
+   "frame": 778,
+   "kind": "foley",
+   "what": "CLICK (RUN2, tap 1 of 3): her finger on the piano door's handle (the cut lands on it)",
+   "x": 585,
+   "anchor": "S8_8 With (2nd)"
+  },
+  {
+   "id": "s08.run2.tick.1",
+   "t": 32.5,
+   "frame": 780,
+   "kind": "foley",
+   "what": "CLOCK TICK (RUN2, 1): the door springs back and the minute hand jumps to 7:53 (the second hand has swept once round since the last)",
+   "x": 540
+  },
+  {
+   "id": "s08.run2.step.1",
+   "t": 32.583,
+   "frame": 782,
+   "kind": "foley",
+   "what": "a running step on the carpet (RUN2, trainers, soft)",
+   "x": 598
+  },
+  {
+   "id": "s08.run2.tap.2",
+   "t": 32.75,
+   "frame": 786,
+   "kind": "foley",
+   "what": "CLICK (RUN2, tap 2 of 3): her finger on the bread door's handle",
+   "x": 861
+  },
+  {
+   "id": "s08.run2.tick.2",
+   "t": 32.833,
+   "frame": 788,
+   "kind": "foley",
+   "what": "CLOCK TICK (RUN2, 2): the door springs back and the minute hand jumps to 7:54 (the second hand has swept once round since the last)",
+   "x": 540
+  },
+  {
+   "id": "s08.run2.step.2",
+   "t": 32.917,
+   "frame": 790,
+   "kind": "foley",
+   "what": "a running step on the carpet (RUN2, trainers, soft)",
+   "x": 616
+  },
+  {
+   "id": "s08.run2.skid",
+   "t": 33.083,
+   "frame": 794,
+   "kind": "foley",
+   "what": "she brakes at the desk door: a short trainer skid on the carpet, the stop on this frame",
+   "x": 337
+  },
+  {
+   "id": "s08.run2.tap.3",
+   "t": 33.167,
+   "frame": 796,
+   "kind": "foley",
+   "what": "CLICK (RUN2, tap 3 of 3): her finger on the desk door's handle",
+   "x": 219
+  },
+  {
+   "id": "s08.run2.tick.3",
+   "t": 33.25,
+   "frame": 798,
+   "kind": "foley",
+   "what": "CLOCK TICK (RUN2, 3): the door springs back and the minute hand jumps to 7:55 (the second hand has swept once round since the last)",
+   "x": 540
+  },
+  {
+   "id": "s08.run2.step.3",
+   "t": 33.333,
+   "frame": 800,
+   "kind": "foley",
+   "what": "a running step on the carpet (RUN2, trainers, soft)",
+   "x": 398
+  },
+  {
    "id": "s08.chart.empty",
-   "t": 32.667,
-   "frame": 784,
+   "t": 33.5,
+   "frame": 804,
    "kind": "sync",
-   "what": "the empty row: a beat (its dashed outline thickens for 2 drawings)",
+   "what": "back from RUN 2: the empty row, a beat (its dashed outline thickens for 2 drawings), held through the pause to \"Nearly\"",
    "x": 540,
-   "anchor": "S8_8 shrinking"
+   "anchor": "S8_8 doors? (end)"
+  },
+  {
+   "id": "s08.cut.CHART2",
+   "t": 33.5,
+   "frame": 804,
+   "kind": "cut",
+   "what": "back on the chart as \"doors?\" ends: the empty row's beat, held through the pause; Shrinking doors drops in on \"Nearly\", 16.70 on \"seventeen\""
   },
   {
    "id": "s08.chart.row2",
@@ -530,7 +758,7 @@
    "t": 38.667,
    "frame": 928,
    "kind": "cut",
-   "what": "the click becomes the eight o'clock chime: 8:00, every door open, she stands proud; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock's"
+   "what": "the click becomes the eight o'clock chime: 8:00, every door open, she stands proud, hands on her hips; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock's"
   },
   {
    "id": "s08.hall2.chime",
@@ -563,7 +791,7 @@
    "frame": 986,
    "kind": "sync",
    "what": "quiet pride: chin up, hands on hips (\"open\")",
-   "x": 400,
+   "x": 456,
    "anchor": "S8_10 open"
   },
   {
@@ -571,7 +799,7 @@
    "t": 41.5,
    "frame": 996,
    "kind": "music",
-   "what": "the pullback starts (before \"And ... hallway\"): it reveals the path worn into the carpet, stopping at every threshold; it settles at 45.917 s",
+   "what": "the pullback starts (before \"And ... hallway\"): it reveals the path worn into the carpet, stopping at every threshold; it settles at 44.917 s",
    "x": 540
   },
   {
@@ -611,21 +839,13 @@
    "t": 45.667,
    "frame": 1096,
    "kind": "foley",
-   "what": "the hall clock's second hand ticks",
-   "x": 540
-  },
-  {
-   "id": "s08.tail.tick.47",
-   "t": 46.667,
-   "frame": 1120,
-   "kind": "foley",
    "what": "the hall clock's second hand ticks (THE FINAL SECOND IS THE CLOCK'S: no narration, only the clock)",
    "x": 540
   },
   {
    "id": "s08.end",
-   "t": 46.917,
-   "frame": 1126,
+   "t": 45.917,
+   "frame": 1102,
    "kind": "cut",
    "what": "hard cut (no end card)",
    "x": 540
@@ -675,12 +895,15 @@
   "room": 22.75,
   "earn": 24.75,
   "switch": 26.25,
+  "run1": 27,
   "chart": 28.083,
   "head": 28.25,
   "fixed": 28.417,
   "bar1": 29.75,
   "v1": 30.917,
-  "empty": 32.667,
+  "run2": 32.417,
+  "back2": 33.5,
+  "empty": 33.5,
   "row2": 34.167,
   "v2": 34.5,
   "pay": 35.583,
@@ -694,9 +917,9 @@
   "click": 38.5,
   "every": 40.167,
   "proud": 41.083,
-  "end": 46.917,
+  "end": 45.917,
   "pull": 41.5,
-  "pullEnd": 45.917,
-  "frames": 1126
+  "pullEnd": 44.917,
+  "frames": 1102
  }
 }

@@ -82,6 +82,12 @@
     } else if (o && typeof o === 'object') for (const k in o) guard(o[k], path + '.' + k);
   })({ CAST, C }, 'short08');
 
+  // ---- revision (18 Dec 2026, the review): a smaller, natural open hand for the panic beats (the reach, the glance, the
+  // tap's recoil, the brake) in place of the big flat splayed one (reach_v2's oversized hand: hk 1.3, splay 1.7); and
+  // the far arm with a soft elbow while she stands (it hung stiffly straight)
+  const SOFT = { hk: .9, splay: .78, fing: .88 };
+  const FAR = (x, y, r) => am(x, y, 'relax', 1, r, 'back');
+
   // ================================================================== the skid (cold open)
   const STAND = KEY('stand_v2', 0);
   const SK = x2 => X(STAND, X({ turn: .7, tuck: .3 }, x2));
@@ -93,39 +99,43 @@
     SK({ root: [.06, -.93], lean: 16, bend: 6, head: { tilt: 8, dx: .04 }, expr: 'o',
       lF: lg(.20, 0, 0, 1), lB: lg(-.18, -.04, 16, 1), aF: am(.40, .30, 'open', -1, -30, 'front', { splay: 1.3 }), aB: am(.30, .40, 'open', -1, -20, 'back', { splay: 1.3 }), fr: 2 }),   // 2 the stop: pitches forward
     SK({ turn: .45, root: [0, -.975], lean: -4, head: { tilt: -4, dx: .02 }, expr: 'notice',
-      lF: lg(.14, 0, 3, 1), lB: lg(-.14, 0, -2, 1), aF: am(.10, .80, 'relax', -1, 0, 'front'), aB: am(-.08, .84, 'relax', -1, 4, 'back'), fr: 2 }),   // 3 back on her heels
+      lF: lg(.14, 0, 3, 1), lB: lg(-.14, 0, -2, 1), aF: am(.10, .80, 'relax', -1, 0, 'front'), aB: FAR(-.16, .80, 20), fr: 2 }),   // 3 back on her heels (the far arm still swinging)
     SK({ turn: .3, root: [0, -.985], lean: -2, head: { tilt: -14, dx: .02 }, expr: 'hopeful',
-      lF: lg(.12, 0, 3, 1), lB: lg(-.13, 0, -2, 1), aF: am(.02, .94, 'relax', -1, 2, 'front'), aB: am(-.05, .95, 'relax', -1, 2, 'back'), fr: 6, settle: 1 })] };   // 4 settled, looking up
+      lF: lg(.12, 0, 3, 1), lB: lg(-.13, 0, -2, 1), aF: am(.02, .94, 'relax', -1, 2, 'front'), aB: FAR(-.12, .86, 14), fr: 6, settle: 1 })] };   // 4 settled, looking up
 
   // ================================================================== standing beats
+  // 3 / 4, hands on hips (revision): each fist set on her own waist, just inside the cardigan's edge, the elbows out,
+  // so the bent arms read as two clean triangles; with her mark moved to x 456 (short08.html HALL2_X) her body covers
+  // the piano door's handle and the near elbow sits over the cream room wall, clear of the door
+  const HIPF = am(.07, .41, 'fist', 1, 110, 'front', { hk: .92 }), HIPB = am(-.08, .41, 'fist', 1, 110, 'back', { hk: .92 });
   NEW.s08_stand = { loop: false, follow: true, hero: 0, keys: [
-    X(STAND, { turn: .3, head: { tilt: -14, dx: .02 }, expr: 'hopeful', fr: 6 }),                                                    // 0 eyes up to the doors
-    X(STAND, { turn: .3, tst: 1.01, head: { tilt: -13, dx: .02 }, expr: 'hopeful', fr: 6, settle: 1 }),                             // 1 a breath
-    X(STAND, { turn: .55, lean: -4, head: { tilt: -2, dx: -.04 }, look: 0, expr: 'o', aF: am(.14, .70, 'open', -1, -10, 'front'), fr: 2 }),   // 2 a glance back (alarm)
+    X(STAND, { turn: .3, head: { tilt: -14, dx: .02 }, expr: 'hopeful', aB: FAR(-.12, .86, 14), fr: 6 }),                             // 0 eyes up to the doors
+    X(STAND, { turn: .3, tst: 1.01, head: { tilt: -13, dx: .02 }, expr: 'hopeful', aB: FAR(-.10, .87, 10), fr: 6, settle: 1 }),      // 1 a breath
+    X(STAND, { turn: .55, lean: -4, head: { tilt: -2, dx: -.04 }, look: 0, expr: 'o', aF: am(.14, .70, 'open', -1, -10, 'front', SOFT), fr: 2 }),   // 2 a glance back (alarm)
     X(STAND, { turn: .2, root: [0, -.985], lean: -3, head: { tilt: -8, dx: .02 }, expr: 'calm',
-      aF: am(.10, .44, 'fist', 1, 120, 'front'), aB: am(-.10, .44, 'fist', 1, 120, 'back'), lF: lg(.16, 0, 6, 1), lB: lg(-.16, 0, -4, 1), fr: 6 }),          // 3 hands on hips: quiet pride
+      aF: HIPF, aB: HIPB, lF: lg(.16, 0, 6, 1), lB: lg(-.16, 0, -4, 1), fr: 6 }),          // 3 hands on hips: quiet pride
     X(STAND, { turn: .2, root: [0, -.988], lean: -4, tst: 1.012, head: { tilt: -11, dx: .02 }, expr: 'calm',
-      aF: am(.10, .44, 'fist', 1, 120, 'front'), aB: am(-.10, .44, 'fist', 1, 120, 'back'), lF: lg(.16, 0, 6, 1), lB: lg(-.16, 0, -4, 1), fr: 8, settle: 1 })] };   // 4 a breath, chin up
+      aF: HIPF, aB: HIPB, lF: lg(.16, 0, 6, 1), lB: lg(-.16, 0, -4, 1), fr: 8, settle: 1 })] };   // 4 a breath, chin up
 
   // ================================================================== the reach and the tap (aimed at a handle)
   const R3 = KEY('reach_v2', 3), R4 = KEY('reach_v2', 4);
   NEW.s08_reach = { loop: false, follow: true, hero: 1, keys: [
-    X(R3, { expr: 'hopeful', head: { tilt: 6 }, aF: { at: 'aim', ao: [-.4, 0], s: 'open' }, fr: 2 }),            // 0 the lean in
-    X(R4, { expr: 'hopeful', head: { tilt: 8 }, aF: { at: 'aim', ao: [0, 0], s: 'open' }, fr: 2 }),               // 1 reaching (on aim)
-    X(R4, { expr: 'smile', head: { tilt: 8 }, aF: { at: 'aim', ao: [0, 0], s: 'grip' }, fr: 4, settle: 1 })] };  // 2 the fingers on it
+    X(R3, { expr: 'hopeful', head: { tilt: 6 }, aF: Object.assign({ at: 'aim', ao: [-.4, 0], s: 'open' }, SOFT), fr: 2 }),            // 0 the lean in
+    X(R4, { expr: 'hopeful', head: { tilt: 8 }, aF: Object.assign({ at: 'aim', ao: [0, 0], s: 'open' }, SOFT), aB: { s: 'relax' }, fr: 2 }),   // 1 reaching (on aim)
+    X(R4, { expr: 'smile', head: { tilt: 8 }, aF: Object.assign({ at: 'aim', ao: [0, 0], s: 'grip' }, SOFT), aB: { s: 'relax' }, fr: 4, settle: 1 })] };  // 2 the fingers on it
   const TP = x2 => X(STAND, X({ turn: .6, root: [.04, -.965], lean: 8, bend: 3, expr: 'focus', head: { tilt: 6, dx: .04 },
     lF: lg(.24, 0, -2, 1), lB: lg(-.22, -.02, 14, 1), aB: am(-.30, .60, 'fist', 1, 30, 'back') }, x2));
   NEW.s08_tap = { loop: false, follow: true, hero: 1, keys: [
     TP({ aF: { at: 'aim', ao: [-.5, -.2], h: [.7, .3], s: 'point', b: -1, r: -10, z: 'front' }, fr: 1 }),                           // 0 the arm comes up
     TP({ lean: 11, aF: { at: 'aim', ao: [0, 0], h: [.9, .3], s: 'point', b: -1, r: -10, z: 'front' }, sq: [1.03, .97], fr: 2 }),   // 1 TAP
-    TP({ lean: 4, turn: .5, head: { tilt: 0, dx: 0 }, aF: am(.36, .46, 'open', -1, -20, 'front'), fr: 2 })] };                                  // 2 off it
+    TP({ lean: 4, turn: .5, head: { tilt: 0, dx: 0 }, aF: am(.36, .46, 'open', -1, -20, 'front', SOFT), fr: 2 })] };                                  // 2 off it
 
   // ================================================================== the dash
   const RUNK = POSES.run.keys.map(k => { const q = JSON.parse(JSON.stringify(k)); return X(q, { lean: 18, expr: 'focus', head: { tilt: -2 } }); });
   NEW.s08_dash = { loop: true, hold: 1, stride: .3, follow: true, keys: RUNK.map(k => X(k, { fr: 1 })) };
   NEW.s08_brake = { loop: false, follow: true, keys: [
     X(STAND, { turn: .7, root: [-.06, -.92], lean: -12, skew: -5, expr: 'focus', head: { tilt: -4 }, lF: lg(.30, 0, -18, 1), lB: lg(-.18, 0, 6, 1),
-      aF: am(.40, .30, 'open', -1, -30, 'front'), aB: am(-.30, .40, 'open', 1, 30, 'back'), fr: 2 }),
+      aF: am(.40, .30, 'open', -1, -30, 'front', SOFT), aB: am(-.30, .40, 'open', 1, 30, 'back', SOFT), fr: 2 }),
     X(STAND, { turn: .6, root: [.02, -.97], lean: 2, expr: 'focus', head: { tilt: 2 }, lF: lg(.16, 0, 0, 1), lB: lg(-.14, 0, 0, 1), fr: 4, settle: 1 })] };
 
   // ---- register (never replacing an existing pose)

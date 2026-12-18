@@ -17,6 +17,10 @@
   The rules from the script (p. 4): all three thresholds stay in view in the hall, so each choice is seen to cost time;
   the click counter only during the experiment (the study used clicks; the one-minute fee is the story's); the clock
   again for the final pullback, and the final second is the clock's.
+  Revision (18 Dec 2026, one round of the author's notes): RUN 1 ("a click.") and RUN 2 ("With shrinking doors?") cut
+  her back into the hall between the research screens; the worn path is many repeated passes, scuffs, patches and shoe
+  prints (kit/world.js WORN); hands on hips sit on her own waist at a new mark (HALL2_X); softer panic hands; the skid
+  streak fades as she stops; the chart rows sit 35 px higher; the tail is 1.0 s after "hallway." (1102 frames).
 -->
 <style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
 </head>
@@ -73,13 +77,21 @@ function buildT() {
   T.room = q12(Wd('S8_7', 'rooms'));                                     // open a room: 99
   T.earn = q12(Wd('S8_7', 'earn'));                                      // a click inside pays: 98, coins
   T.switch = q12(Wd('S8_7', 'switch'));                                  // a switch: 97, the pile stays put
+  // ---- RUN 1 and RUN 2 (revision, 18 Dec 2026): two inserts of her in the hall, sprinting between the shrinking doors
+  // while the study's switching is explained. RUN 1 on "a click." ("Each switch cost a click."): the study holds 97 and
+  // the still pile from "switch"; she taps a door and the clock takes its minute; it cuts on to the chart on "With".
+  // RUN 2 on "With shrinking doors?": the condition, seen; back to the chart as "doors?" ends, so the narration's pause
+  // holds on the empty row (the question) and 16.70 still lands on "seventeen".
+  T.run1 = q12(Wd('S8_7', 'a'));
   // ---- CHART: AVERAGE ROOM SWITCHES; Fixed doors 7.47; an empty row held; Shrinking doors 16.70
   T.chart = q12(Wd('S8_8', 'With') - .1);
-  T.head = T.chart + 2 / 12;
+  T.head = T.chart + 2 / 12;                                             // (revision: the title is up on the cut; T.head only floors T.fixed)
   T.fixed = q12(Math.max(T.head + 2 / 12, Wd('S8_8', 'fixed')));
   T.bar1 = q12(Math.max(T.fixed + 2 / 12, Wd('S8_8', 'averaged')));
   T.v1 = q12(Math.max(T.bar1 + 6 / 12, Wd('S8_8', 'seven')));
-  T.empty = q12(Wd('S8_8', 'shrinking'));                                // the empty row: a beat
+  T.run2 = q12(Wd('S8_8', 'With', 2));                                   // RUN 2: "With shrinking doors?"
+  T.back2 = q12(We('S8_8', 'doors', 2));                                 // back to the chart as the question ends
+  T.empty = T.back2;                                                     // the empty row: a beat, held through the pause
   T.row2 = q12(Wd('S8_8', 'Nearly'));
   T.v2 = q12(Math.max(T.row2 + 4 / 12, Wd('S8_8', 'seventeen')));      // 16.70 lands on "seventeen" (the bar fills in 4)
   // ---- PAYOUT: AVERAGE PER CLICK, 3¢ on each room
@@ -91,19 +103,28 @@ function buildT() {
   T.click = T.hall2 - 2 / 12;                                            // the last click (it becomes the chime)
   T.every = q12(Wd('S8_10', 'Every'));
   T.proud = q12(Wd('S8_10', 'open'));
-  T.end = c12(We('S8_11', 'hallway') + 2.0);
+  T.end = c12(We('S8_11', 'hallway') + 1.0);                             // revision: a 1 s tail (was 2 s), on the 2-frame grid
   T.pull = q12(Math.min(Wd('S8_11', 'And') - .45, We('S8_10', 'open') + .1));   // the pullback starts before "And"
-  T.pullEnd = q12(T.end - 1.0);                                          // the final second belongs to the clock
+  T.pullEnd = q12(T.end - 1.0);                                          // it settles as the line ends; the final second is the clock's
   T.frames = Math.round(T.end * 24);
+  // the inserts must leave every data beat on screen
+  const need = (ok, what) => { if (!ok) throw new Error('S08 timing: ' + what); };
+  need(T.run1 >= T.switch + 8 / 12, 'RUN 1 would cut away before 97 has held');
+  need(T.chart - T.run1 >= 1 - 1e-6 && T.chart - T.run1 <= 1.5 + 1e-6, 'RUN 1 is not 1-1.5 s');
+  need(T.run2 > T.v1 + 1 && T.back2 - T.run2 >= 1 - 1e-6 && T.back2 - T.run2 <= 1.5 + 1e-6, 'RUN 2 is not 1-1.5 s after 7.47');
+  need(T.row2 - T.back2 >= 4 / 12, 'the empty row would not hold after the question');
 }
 buildT();
 
 const SHOTS = [
   { id: 'HALL', t0: 0, what: 'cold open, in motion: she skids to a stop before three doors; the three handles turn; the hall clock 7:00; PICK ONE above her. The offers light in the windows; she reaches for the desk door; the other two pinch in; she taps to keep them, a minute a tap, faster and faster' },
   { id: 'STUDY', t0: T.study, what: 'the hall becomes the study screen (a scan wipe): flat doors with symbols, the clock becomes 100 CLICKS, Shin & Ariely (2004) top left; open a room (99), a paying click (98, coins), a switch (97, the pile stays)' },
-  { id: 'CHART', t0: T.chart, what: 'AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held; Shrinking doors 16.70' },
+  { id: 'RUN1', t0: T.run1, what: 'INSERT, on "a click": the hall at 7:31, every door shrinking; she taps the desk door (a minute: 7:32), sprints across, brakes at the bread door, taps it (7:33) and runs on; the second hand sweeps round between taps' },
+  { id: 'CHART', t0: T.chart, what: 'AVERAGE ROOM SWITCHES: Fixed doors 7.47 (the empty row below it)' },
+  { id: 'RUN2', t0: T.run2, what: 'INSERT, on "With shrinking doors?": 7:52, the doors near their smallest; faster: three taps in a second (7:53, 7:54, 7:55), a long sprint and a skid stop at the desk door; she is off again for the piano door as it cuts' },
+  { id: 'CHART2', t0: T.back2, what: 'back on the chart as "doors?" ends: the empty row\'s beat, held through the pause; Shrinking doors drops in on "Nearly", 16.70 on "seventeen"' },
   { id: 'PAYOUT', t0: T.pay, what: 'AVERAGE PER CLICK: all three rooms open, 3¢ on each' },
-  { id: 'HALL2', t0: T.hall2, what: 'the click becomes the eight o\'clock chime: 8:00, every door open, she stands proud; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock\'s' },
+  { id: 'HALL2', t0: T.hall2, what: 'the click becomes the eight o\'clock chime: 8:00, every door open, she stands proud, hands on her hips; the pullback reveals the path worn into the carpet, stopping at every threshold; the final second is the clock\'s' },
 ];
 const shotAt = t => { let s = SHOTS[0]; for (const x of SHOTS) if (t >= x.t0 - 1e-6) s = x; return s; };
 
@@ -212,16 +233,78 @@ function buildHer() {
 buildHer();
 const herAt = t => { let h = HER[0]; for (const x of HER) if (t >= x.t - 1e-6) h = x; return h; };
 
+// ===================================================================================== the inserts: RUN 1 and RUN 2
+// The hall at later minutes: every door ajar, lit and shrinking (faster than in the open: rate a second, from s0 on the
+// insert's first drawing). She sprints from door to door and taps each (taps: [k, door], k = the TAP drawing from the
+// insert's first; a k past the insert's end only aims her last run). A tap springs the door back on 1s (as the open's)
+// and the minute hand jumps a drawing later; the second hand sweeps once round between taps, so the faster she taps,
+// the faster the clock runs. Her mark at a door is an arm's length (MARK) off its handle at that door's size; a long
+// run ends in a skid stop (brake: the taps whose arrival is a brake). steps: the run drawings a foot lands on.
+const DOOR_FACE = [-1, 1, 1], MARK = 118;   // she taps the desk door facing left, the piano and bread doors facing right
+let INS = [];
+function insDoorS(I, i, t) {
+  const tq = fl12(t), done = I.taps.filter(p => p.k < I.n && p.door === i && t >= p.t + 1 / 12 - 1e-6);
+  if (!done.length) return Math.max(SMIN, I.s0[i] - I.rate * (tq - I.t0));
+  const p = done[done.length - 1], f = Math.floor((t - p.t - 1 / 12) * 24 + 1e-6);
+  if (f < SPRING.length) return SPRING[f];
+  const u = tq - (p.t + 3 / 12), k = Math.round(u * 12);
+  return Math.max(SMIN, 1 - (k <= 0 ? .07 : .12) - I.rate * Math.max(0, u));
+}
+function buildIns() {
+  INS = [
+    { id: 'RUN1', t0: T.run1, t1: T.chart, m0: 31, rate: .26, s0: [.5, .72, .58], taps: [[1, 0], [8, 2], [14, 1]], brake: [8] },
+    { id: 'RUN2', t0: T.run2, t1: T.back2, m0: 52, rate: .36, s0: [.48, .52, .44], taps: [[0, 1], [4, 2], [9, 0], [13, 1]], brake: [9] },
+  ];
+  for (const I of INS) {
+    I.n = Math.round((I.t1 - I.t0) * 12);
+    I.taps = I.taps.map(([k, door]) => ({ k, door, t: I.t0 + k / 12, facing: DOOR_FACE[door] }));
+    I.taps.forEach(p => { p.x = Math.round(K.handleAt(p.door, insDoorS(I, p.door, p.t))[0] - p.facing * MARK); });
+    I.real = I.taps.filter(p => p.k < I.n);
+    I.H = []; I.steps = []; I.brakes = [];
+    const put = (k, o) => { if (k >= 0 && k < I.n) I.H.push(Object.assign({ t: I.t0 + k / 12, k }, o)); };
+    const dash = (k0, k1, xa, xb) => {
+      const m = k1 - k0;
+      for (let j = 0; j < m; j++) {
+        const x = Math.round(xa + (xb - xa) * (j + 1) / (m + 1));
+        put(k0 + j, { x, facing: Math.sign(xb - xa), pose: 's08_dash', drawing: ((k0 + j) * 2 + 1) % 8, run: 1 });
+        if (j % 2 === 0 && k0 + j < I.n) I.steps.push({ t: I.t0 + (k0 + j) / 12, x });
+      }
+    };
+    I.taps.forEach((p, i) => {
+      const prev = I.taps[i - 1], arrive = p.k - 1, braking = I.brake.includes(p.k);
+      if (prev) dash(prev.k + 2, arrive, prev.x, p.x - p.facing * (braking ? 26 : 14));
+      if (braking) { put(arrive, { x: p.x - p.facing * 26, facing: p.facing, pose: 's08_brake', drawing: 0 }); if (arrive < I.n) I.brakes.push({ t: I.t0 + arrive / 12, x: p.x, door: p.door }); }
+      else put(arrive, { x: p.x - p.facing * 14, facing: p.facing, pose: 's08_tap', drawing: 0, aim: p.door });
+      put(p.k, { x: p.x, facing: p.facing, pose: 's08_tap', drawing: 1, aim: p.door, tap: 1 });
+      put(p.k + 1, { x: p.x, facing: p.facing, pose: 's08_tap', drawing: 2 });
+    });
+    I.H.sort((a, b) => a.t - b.t);
+    for (let k = 0; k < I.n; k++) if (!I.H.some(h => h.k === k)) throw new Error('S08: ' + I.id + ' has no drawing ' + k);
+  }
+}
+buildIns();
+const insHerAt = (I, t) => { let h = I.H[0]; for (const x of I.H) if (t >= x.t - 1e-6) h = x; return h; };
+// the second hand in an insert: once round from one tick to the next (at 12 on each tick), on 2s
+function sweepSec(taps, t) {
+  const ticks = taps.map(p => p.t + 1 / 12), tq = fl12(t);
+  if (ticks.length < 2) return 0;
+  let i = -1; ticks.forEach((c, j) => { if (tq >= c - 1e-6) i = j; });
+  const a = i < 0 ? ticks[0] - (ticks[1] - ticks[0]) : ticks[i];
+  const b = i < 0 ? ticks[0] : i + 1 < ticks.length ? ticks[i + 1] : ticks[i] + (ticks[i] - ticks[i - 1]);
+  return clamp((tq - a) / (b - a), 0, .999);
+}
+
 // ===================================================================================== the hall
 const HALL_CLOCK = { x: 540, y: 572, r: 128 };
 function hallClock(g, t, lw, o) {
   o = o || {};
-  const m = o.min != null ? o.min : minutesAt(t), tick = o.min == null && TAPS.some(p => dr(t, p.t + 1 / 12) === 0);
+  const taps = o.taps || TAPS;   // an insert passes its own taps, its minute (m0) and the sweeping second hand
+  const m = o.min != null ? o.min : (o.m0 || 0) + taps.filter(p => t >= p.t + 1 / 12 - 1e-6).length, tick = o.min == null && taps.some(p => dr(t, p.t + 1 / 12) === 0);
   const mm = m + (tick ? .35 : 0), hour = o.hour != null ? o.hour : 7;
-  const sec = o.sec != null ? o.sec : (Math.floor(t + 1e-6) % 60) / 60;
+  const sec = o.sec != null ? o.sec : o.sweep ? sweepSec(taps, t) : (Math.floor(t + 1e-6) % 60) / 60;
   K.clock(g, HALL_CLOCK.x, HALL_CLOCK.y, HALL_CLOCK.r, { hour: (hour + mm / 60) / 12, min: mm / 60, sec, lw, ring: o.ring });
   // a minute gone: the hand's jump is marked by a short arc outside the dial (2 drawings), so a phone sees it
-  const ticked = o.min == null && TAPS.find(p => { const k = dr(t, p.t + 1 / 12); return k >= 0 && k < 2; });
+  const ticked = o.min == null && taps.find(p => { const k = dr(t, p.t + 1 / 12); return k >= 0 && k < 2; });
   if (ticked) {
     const R = HALL_CLOCK.r * 1.16, a1 = m / 60 * TAU - Math.PI / 2, a0 = a1 - .34;
     g.save(); g.strokeStyle = C.line; g.lineCap = 'round'; g.lineWidth = 7;
@@ -250,10 +333,14 @@ function hallCam(t) {
     { t: T.tap1 + 14 / 12, k: 1, px: 540, py: 940 },
   ]);
 }
-// the hall, its doors, the carpet, the clock and her. o.end: the 8 o'clock state (every door open, the worn path)
+// the hall, its doors, the carpet, the clock and her. o.end: the 8 o'clock state (every door open, the worn path);
+// o.ins: an insert (RUN 1 / RUN 2: its doors, her runs and taps, its clock)
+// her mark at eight o'clock (revision: 400 -> 456, so her body covers the piano door's handle and her akimbo
+// elbow sits over the cream room wall, not over the door)
+const HALL2_X = 456;
 function hallScene(g, t, cam, o) {
   o = o || {};
-  const lw = LW / cam.k;
+  const lw = LW / cam.k, I = o.ins;
   field(g, C.forest);
   g.save(); S08.applyCam(g, cam);
   K.wall(g, { lw });
@@ -262,6 +349,7 @@ function hallScene(g, t, cam, o) {
   for (let i = 0; i < 3; i++) {
     let st;
     if (o.end) st = { open: 1, lit: 1, s: 1 };
+    else if (I) st = { ajar: 1, handle: 0, lit: 1, s: insDoorS(I, i, t) };
     else {
       const lat = T.latch[i], hk = dr(t, lat);
       const handle = hk === 0 ? 1 : hk === 1 ? .45 : 0;
@@ -272,22 +360,24 @@ function hallScene(g, t, cam, o) {
     }
     DI.push(K.door(g, i, Object.assign({ lw }, st)));
   }
-  // the carpet: the skid streaks; at 8:00 the worn path
-  const h = herAt(t);
-  K.carpet(g, { lw, skid: o.end ? 1 : 1, skidX: o.end ? 400 : Math.min(400, h.x), worn: o.end ? 1 : 0 });
-  hallClock(g, t, lw, o.clock);
+  // the carpet: the cold open's skid streaks fade within half a second of her stop (6 drawings), so the carpet is clean
+  // until the worn path at 8:00; none in the inserts
+  const h = I ? insHerAt(I, t) : herAt(t);
+  const skid = o.end || I ? 0 : on(t, T.stop) ? clamp(1 - (dr(t, T.stop) + 1) / 6, 0, 1) : 1;
+  K.carpet(g, { lw, skid, skidX: Math.min(400, h.x), worn: o.end ? 1 : 0 });
+  hallClock(g, t, lw, I ? { taps: I.real, m0: I.m0, sweep: true } : o.clock);
   // her
   let fig;
   if (o.end) {
     const k = Math.floor((t - T.hall2) / 1.0 + 1e-6);
     const d = on(t, T.proud) ? 4 : (k % 2 ? 4 : 3);
-    fig = { x: 400, facing: 1, pose: 's08_stand', drawing: d };
+    fig = { x: HALL2_X, facing: 1, pose: 's08_stand', drawing: d };
   } else fig = h;
   const scale = HS, aim = fig.aim != null ? DI[fig.aim].handle : null;
   // speed lines behind a slide or a run
   if (!o.end && ((fig.pose === 's08_skid' && fig.drawing <= 1) || fig.run)) speedLines(g, fig.x, HER_Y, fig.facing, fig.run ? 3 : 4, lw);
   P8.figure(g, 'player', Object.assign({ x: fig.x, y: HER_Y, scale, facing: fig.facing, pose: fig.pose, drawing: fig.drawing, lw: LW / cam.k * 1.0,
-    blink: blinkAt(t, o.end ? [T.every] : [T.look + 6 / 12, T.tap1 + 8 / 12]) }, aim ? { aimF: aim } : {}));
+    blink: blinkAt(t, o.end ? [T.every] : I ? [] : [T.look + 6 / 12, T.tap1 + 8 / 12]) }, aim ? { aimF: aim } : {}));
   // the skid's dust: pile fluff at her front foot
   if (!o.end && fig.pose === 's08_skid' && fig.drawing <= 2) {
     g.save(); g.fillStyle = C.worn; g.strokeStyle = C.ink; g.lineWidth = lw;
@@ -306,6 +396,8 @@ function shotHall(t, g) {
   // PICK ONE above her (screen space)
   if (on(t, T.pick) && !on(t, T.pickOut)) labelBox(g, ['PICK ONE'], 400, 292, 80, { pop: popK(t, T.pick) });
 }
+// an insert: the open's wide (all three thresholds and the clock in view)
+function shotRun(t, g, I) { hallScene(g, t, { k: 1, px: 540, py: 940, fx: 540, fy: 960 }, { ins: I }); }
 
 // ===================================================================================== the study screen
 const SD = { base: 1320, w: 250, h: 660, xs: [200, 530, 860], cols: [C.slate, C.terracotta, C.moss], syms: ['circle', 'triangle', 'square'] };
@@ -411,7 +503,8 @@ function shotStudy(t, g, under) {
 }
 
 // ===================================================================================== the chart
-const CH = { x0: 90, x1: 940, max: 17, rows: [{ y: 790, label: 'Fixed doors', v: 7.47, s: '7.47', col: C.slate }, { y: 1170, label: 'Shrinking doors', v: 16.70, s: '16.70', col: C.terracotta }] };
+// (revision: both rows 35 px higher, so "Nearly seventeen" on the lower captions band clears the 16.70 bar)
+const CH = { x0: 90, x1: 940, max: 17, rows: [{ y: 755, label: 'Fixed doors', v: 7.47, s: '7.47', col: C.slate }, { y: 1135, label: 'Shrinking doors', v: 16.70, s: '16.70', col: C.terracotta }] };
 function chartRow(g, t, R, o) {
   const tw = CH.x1 - CH.x0, ty = R.y + 50, th = 130, unit = tw / CH.max;
   // the track: dashed while the row is empty; 17 unit cells
@@ -435,17 +528,12 @@ function chartRow(g, t, R, o) {
 }
 function shotChart(t, g) {
   field(g, C.paper);
-  // the doors drop away (3 drawings) as the chart builds
-  const out = prog(t, T.chart, 3);
-  if (out < 1) {
-    g.save(); g.globalAlpha = 1 - out;
-    studyDoors(g, t, { allSyms: true, open: i => i === 1 ? 1 : 0, dy: () => 700 * easeIn(out) });
-    g.globalAlpha = 1; g.restore();
-  }
-  if (!on(t, T.head)) counterBox(g, T.switch + 1);
-  if (on(t, T.head)) labelBox(g, ['AVERAGE ROOM SWITCHES'], 540, 470, 62, { pop: popK(t, T.head) });
+  // (revision: the chart now follows RUN 1, not the study, so it is up on the cut, in its first built state: the title
+  // and the two empty rows; the study's doors no longer drop away under it and the 97 CLICKS counter is gone. Every
+  // beat after that keeps its time: "Fixed doors" on "fixed", the bar on "averaged", 7.47 on "seven".)
+  labelBox(g, ['AVERAGE ROOM SWITCHES'], 540, 470, 62);
   srcCard(g);
-  if (on(t, T.head + 1 / 12)) {
+  {
     const R1 = CH.rows[0], R2 = CH.rows[1];
     chartRow(g, t, R1, { u: smooth(prog(t, T.bar1, 6) * 1), label: on(t, T.fixed), labelPop: popK(t, T.fixed), value: on(t, T.v1), valuePop: popK(t, T.v1) });
     const drop = dr(t, T.row2), dy = drop < 0 ? 0 : drop === 0 ? -70 : drop === 1 ? 12 : 0;
@@ -501,7 +589,9 @@ function short08(t, g) {
   const s = shotAt(t).id;
   if (s === 'HALL') shotHall(t, g);
   else if (s === 'STUDY') shotStudy(t, g, () => { g.save(); shotHall(t, g); g.restore(); });
-  else if (s === 'CHART') shotChart(t, g);
+  else if (s === 'RUN1') shotRun(t, g, INS[0]);
+  else if (s === 'RUN2') shotRun(t, g, INS[1]);
+  else if (s === 'CHART' || s === 'CHART2') shotChart(t, g);
   else if (s === 'PAYOUT') shotPayout(t, g);
   else shotHall2(t, g);
 }
@@ -535,11 +625,24 @@ function cues() {
   cue('study.pay', T.earn, 'foley', 'MOUSE CLICK, PAYING: a click inside pays (98 CLICKS); three coins leap from it and land on the pile (study.coin.land.1-3)', { x: 214, anchor: 'S8_7 earn' });
   [0, 1, 2].forEach(i => cue('study.coin.land.' + (i + 1), T.earn + (i + 4) / 12, 'foley', 'COIN ' + (i + 1) + ' of 3 lands on the pile (the paying click\'s coins; the only coins in the Short)', { x: [530, 496, 562][i] }));
   cue('study.switch', T.switch, 'foley', 'MOUSE CLICK, DRY: a switch (the triangle door): 97 CLICKS; the coin pile stays put. No coin', { x: 548, anchor: 'S8_7 switch' });
-  cue('chart.head', T.head, 'text', 'AVERAGE ROOM SWITCHES', { x: 540 });
+  // the inserts (revision): her runs, taps, ticks and skid stops in the hall, on her own sounds
+  const DN = ['desk', 'piano', 'bread'];
+  INS.forEach((I, j) => {
+    const id = 'run' + (j + 1), first = j === 0 ? 'S8_7 a' : 'S8_8 With (2nd)';
+    I.real.forEach((p, i) => {
+      const hx = Math.round(K.handleAt(p.door, insDoorS(I, p.door, p.t))[0]);
+      cue(id + '.tap.' + (i + 1), p.t, 'foley', 'CLICK (' + I.id + ', tap ' + (i + 1) + ' of ' + I.real.length + '): her finger on the ' + DN[p.door] + ' door\'s handle' + (i === 0 ? ' (the cut lands on it)' : ''), Object.assign({ x: hx }, p.k === 0 || p.k === 1 ? { anchor: first } : {}));
+      if (p.t + 1 / 12 < I.t1 - 1e-6) cue(id + '.tick.' + (i + 1), p.t + 1 / 12, 'foley', 'CLOCK TICK (' + I.id + ', ' + (i + 1) + '): the door springs back and the minute hand jumps to 7:' + (I.m0 + i + 1) + ' (the second hand has swept once round since the last)', { x: 540 });
+      window1s('the ' + DN[p.door] + ' door springs back (' + I.id + ' tap ' + (i + 1) + ')', p.t + 1 / 12, Math.min(I.t1, p.t + 1 / 12 + 4 / 24));
+    });
+    I.steps.forEach((s, i) => cue(id + '.step.' + (i + 1), s.t, 'foley', 'a running step on the carpet (' + I.id + ', trainers, soft)', { x: s.x }));
+    I.brakes.forEach((b, i) => cue(id + '.skid' + (I.brakes.length > 1 ? '.' + (i + 1) : ''), b.t, 'foley', 'she brakes at the ' + DN[b.door] + ' door: a short trainer skid on the carpet, the stop on this frame', { x: b.x }));
+  });
+  cue('chart.head', T.chart, 'text', 'AVERAGE ROOM SWITCHES and the two empty rows, up on the cut back from RUN 1 (revision: no study fade-out under it)', { x: 540 });
   cue('chart.fixed', T.fixed, 'text', 'Fixed doors', { x: 300, anchor: 'S8_8 fixed' });
   cue('chart.bar1', T.bar1, 'sync', 'the fixed-doors bar fills cell by cell (6 drawings)', { x: 270 });
   cue('chart.v1', T.v1, 'text', '7.47 lands (on "seven")', { x: 860, anchor: 'S8_8 seven' });
-  cue('chart.empty', T.empty, 'sync', 'the empty row: a beat (its dashed outline thickens for 2 drawings)', { x: 540, anchor: 'S8_8 shrinking' });
+  cue('chart.empty', T.empty, 'sync', 'back from RUN 2: the empty row, a beat (its dashed outline thickens for 2 drawings), held through the pause to "Nearly"', { x: 540, anchor: 'S8_8 doors? (end)' });
   cue('chart.row2', T.row2, 'foley', 'Shrinking doors drops in (a soft drop) and its bar fills (4 drawings)', { x: 300, anchor: 'S8_8 Nearly' });
   cue('chart.v2', T.v2, 'text', '16.70 lands (on "seventeen")', { x: 860, anchor: 'S8_8 seventeen' });
   cue('pay.head', T.pay + 1 / 12, 'text', 'AVERAGE PER CLICK; the three rooms rise back in, open', { x: 540 });
@@ -547,7 +650,7 @@ function cues() {
   cue('pay.same', T.same, 'sync', 'the three 3¢ tags pulse together on "same"', { x: 540, anchor: 'S8_9 same' });
   cue('pay.click', T.click, 'foley', 'THE LAST MOUSE CLICK: it becomes the eight o\'clock chime on the cut', { x: 878 });
   cue('hall2.chime', T.hall2, 'foley', 'THE EIGHT O\'CLOCK CHIME on the cut back to the hall (the click becomes it): the clock reads 8:00 and shivers for 1 s; every door stands open', { x: 540, anchor: 'S8_10 She' });
-  cue('hall2.proud', T.proud, 'sync', 'quiet pride: chin up, hands on hips ("open")', { x: 400, anchor: 'S8_10 open' });
+  cue('hall2.proud', T.proud, 'sync', 'quiet pride: chin up, hands on hips ("open")', { x: HALL2_X, anchor: 'S8_10 open' });
   cue('hall2.pull', T.pull, 'music', 'the pullback starts (before "And ... hallway"): it reveals the path worn into the carpet, stopping at every threshold; it settles at ' + S08.r3(T.pullEnd) + ' s', { x: 540 });
   for (let s = Math.ceil(T.hall2 + 1); T.hall2 + (s - Math.ceil(T.hall2 + 1)) + 1 < T.end; s++) {
     const tt = T.hall2 + (s - Math.ceil(T.hall2 + 1)) + 1;
@@ -570,7 +673,11 @@ window.BOARD = [
   { id: '8', t: T.counter + 1, label: 'flat doors and symbols; 100 CLICKS; Shin & Ariely (2004)' },
   { id: '9', t: T.earn + 6 / 12, label: 'a paying click: 98, coins to the pile' },
   { id: '10', t: T.switch + 6 / 12, label: 'a switch: 97; the pile stays put' },
-  { id: '11', t: T.empty + 2 / 12, label: 'AVERAGE ROOM SWITCHES: Fixed doors 7.47; the empty row held' },
+  { id: '10b', t: T.run1 + 2 / 12, label: 'RUN 1, "a click": she taps the desk door; a minute goes (7:32)' },
+  { id: '10c', t: T.run1 + 5 / 12, label: 'RUN 1: the sprint across to the bread door' },
+  { id: '11a', t: T.v1 + 6 / 12, label: 'AVERAGE ROOM SWITCHES: Fixed doors 7.47' },
+  { id: '11b', t: T.run2 + 7 / 12, label: 'RUN 2, "With shrinking doors?": faster, the doors near their smallest' },
+  { id: '11', t: T.empty + 2 / 12, label: 'back on the chart: the empty row held' },
   { id: '12', t: T.v2 + 8 / 12, label: 'Shrinking doors 16.70' },
   { id: '13', t: T.same + 4 / 12, label: 'AVERAGE PER CLICK: 3¢ in every room' },
   { id: '14', t: T.hall2 + 4 / 12, label: 'the chime: 8:00, every door open, quiet pride' },
