@@ -1,6 +1,6 @@
 {
   "short": "short07",
-  "note": "Burned-in captions plan, in the shape of Short 06's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. 'from'/'to' hang each segment on words (LINE.word[#nth][.end][+/-s], the page's line ids S7_1 .. S7_11 = the paragraphs of the locked narration); tools/retime.js resolves them into t0/t1 every time it runs. Lato Black 84. Outside the segments the caption sits on 'lower' (y 1395): there it crosses her jumper in the close-up (her chin is at about y 1100), the café table and the phone's blank lower screen, the grass under the playful dog, the stray's paws and lamp pool, and the cream under KULESHOV EFFECT (its box ends at y 1305), never her face. The top band (y 272: its outline stays below the 240 px app chrome) holds the café wide and the stack.",
+  "note": "Burned-in captions plan, in the shape of Short 06's (tools/captions.py): bands are the y of a one-line caption's centre (cap height); segments map time ranges (s, on the Short's clock) to a band, a y, an x centre and max_w of their own, or hidden. 'from'/'to' hang each segment on words (LINE.word[#nth][.end][+/-s], the page's line ids S7_1 .. S7_11 = the paragraphs of the locked narration); tools/retime.js resolves them into t0/t1 every time it runs. Lato Black 84. Outside the segments the caption sits on 'lower' (y 1395): there it crosses her jumper in the close-up (her chin is at about y 1100), the café table and the phone's blank lower screen, the grass under the playful dog, the stray's paws and lamp pool, and the cream under KULESHOV EFFECT (its box ends at y 1305), never her face. The top band (y 272: its outline stays below the 240 px app chrome) holds the café wide and the stack. Captions (18 Dec 2026): break_after S7_9's 'the' ('That's the' / 'Kuleshov effect': the name kept whole, not 'That's the Kuleshov' / 'effect').",
   "bands": {
     "lower": 1395,
     "gap": 1230,
@@ -8,7 +8,9 @@
   },
   "default": "lower",
   "display": {},
-  "break_after": [],
+  "break_after": [
+    "the@36.31"
+  ],
   "join_after": [],
   "segments": [
     {

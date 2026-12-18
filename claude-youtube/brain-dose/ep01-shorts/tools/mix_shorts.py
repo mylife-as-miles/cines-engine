@@ -22,8 +22,11 @@ cue for every sheet cue id that begins with the rest, in time order, and "within
 piece of it stopped; "ends_on_src": s places the loop so the bed's last sample is the one just before s in the sound
 (0: the end of the Short runs on into a bed that starts the Short at 0, so the loop to frame 0 is seamless);
 "same_gain_as": k gives a bed the gain of bed k (an index in "beds") instead of its own loudness match, so the pieces of
-one continuous bed join with no step; "replay": [{"src": [from, to], "at": event, "stems": ["bed", "fx"]}] copies those
-stems of a span, sample for sample, onto a later span (Short 07 replays its first 48 frames with their own room tone).
+one continuous bed join with no step; "cyclic_to": event (with "cyclic_xf_s") crossfades what follows the bed's head
+into the head's start, so the head [from, event) loops on itself seamlessly while running on as it is into the rest
+of the bed (Short 07's two-second clip, whose copies play back to back and loop into frame 0); "replay": [{"src":
+[from, to], "at": event, "stems": ["bed", "fx"]}] copies those stems of a span, sample for sample, onto a later span
+(Short 07 replays its first 48 frames with their own room tone).
 
 The plan is shortNN/audio/mix_plan.json, in Ep01's format (audio/mix_plan_ep01.json): voice chain, effect classes against
 the voice (hero -4, story -7, small -12, texture -19; -5 more over words), cues (align peak / onset / start / end /
@@ -270,6 +273,12 @@ def mix(short):
                 o = int(round(b['ends_on_src'] * SR)) - (i1 - i0)   # so the end runs on into a bed that starts there (the loop to frame 0)
                 assert i1 - i0 <= len(x) - SR, 'ends_on_src needs a bed shorter than one pass of its loop'
             y = np.stack([loop(x, i1 - i0, start=o % len(x)), loop(x, i1 - i0, start=(o + len(x) // 2) % len(x))], 1)
+            if b.get('cyclic_to'):                # Short 07: the bed's head [from, cyclic_to) made a seamless cycle: its first
+                P_ = int(round((mf.ev(b['cyclic_to'], E) - mf.ev(b['from'], E)) * SR))   # cyclic_xf_s crossfade from what
+                X_ = int(round(b.get('cyclic_xf_s', 0.5) * SR))   # follows the head into the head's own start, so the head's
+                assert P_ + X_ <= len(y)          # end runs on into its start (and, as it is, into the rest of the bed)
+                w = np.linspace(0, np.pi / 2, X_)[:, None]
+                y[:X_] = y[:X_] * np.sin(w) + y[P_:P_ + X_] * np.cos(w)
             if b.get('lp'): y = bx.lp(y, b['lp'])
             if b.get('hp'): y = bx.hp(y, b['hp'])
             # "same_gain_as": k (an earlier bed's index) takes that bed's gain, not its own loudness match, so a bed that

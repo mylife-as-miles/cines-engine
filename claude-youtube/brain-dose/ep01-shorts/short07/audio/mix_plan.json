@@ -1,6 +1,6 @@
 {
- "about": "Short 07, Can You Really Read Someone's Face? (the director's sheet short07/design/cues.json, ids s07.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short07/audio/vo/words.json. Pans from the sheet's x (0.3 x (x - 540) / 540). The rule of the Short is the PDF's 'Keep the crop, light, sound and blink identical': wherever the clip's frame 0 plays full frame again (the replay, the stack, the face after each dog), the open's own two seconds of café chatter play with it, copied sample for sample ('replay'); the voice and the music are never copied. The café bed is one continuous loop of Ep01's cafe: it carries on from each copy where the copy stops, and its last piece is placed so the last frame runs on into frame 0 (the Short loops). The music is Ep01's paid score and Ep02's library (no new request): R3 (the café: warm jazz guitar, D major, about 90 BPM) from the widen to the replay, cut dead as the replay lands, so nothing sinister sits under 'finalist' and the replay is bare; N2 (Ep02's study: pizzicato and harp) under the filmstrip, out before 'They did.'; R3 again on the cut back to the café, out before 'She did.', so the two lines fall into the same quiet (the PDF). The dog shots are silent: no bed, no music, no effects.",
- "status": "draft (Sound, 18 Dec 2026): hung on the director's provisional cues.json (1118 frames, the PDF's timecodes); waits for the recorded vo.wav and words.json and the sheet re-timed to them",
+ "about": "Short 07, Can You Really Read Someone's Face? (the director's sheet short07/design/cues.json, ids s07.*, on the recorded narration). Read by tools/mix_shorts.py. Every time here is a cue id, [id, offset s], or a word of short07/audio/vo/words.json. Pans from the sheet's x (0.3 x (x - 540) / 540). The rule of the Short is the PDF's 'Keep the crop, light, sound and blink identical': the open's two seconds of café chatter are the clip's own sound, and they play, copied sample for sample ('replay'), wherever the clip plays from its frame 0: full frame at the replay, the face after each dog and the final match (the director's byte-identical uses, f296, f700, f784, f1056), and under both passes of the stack (two half-scale copies, then one full-frame take). The voice and the music are never copied. Those two seconds are made a seamless cycle (cyclic_to: what follows them is crossfaded into their first 0.5 s), so copies played back to back (the replay and the stack's two passes) join with no seam, and the final match, the same samples, loops into frame 0 with no seam; the café bed before the final match is placed in the loop so it runs into the copy (ends_on_src). The music is Ep01's paid score and Ep02's library (no new request): R3 (the café: warm jazz guitar, D major, about 90 BPM) from the widen to the replay, cut dead as the replay lands, so nothing sinister sits under 'finalist' and the replay is bare; N2 (Ep02's study: pizzicato and harp) under the filmstrip, out before 'They did.'; R3 again on the cut back to the café, out before 'She did.', so the two lines fall into the same quiet (the PDF). The dog shots are silent: no bed, no music, no effects.",
+ "status": "final sheet (Sound, 18 Dec 2026): hung on the director's restyled cues.json (house look, 1104 frames, provisional: false) and the recorded vo.wav (45.05 s, last word 43.05 s; the picture runs 0.95 s past it, on the café chatter)",
  "classes": {
   "hero": -4.0,
   "story": -7.0,
@@ -108,26 +108,13 @@
    "sound": "cafe",
    "from": 0.0,
    "to": "s07.replay.start",
-   "fade_in_s": 0.003,
+   "fade_in_s": 0.0,
    "cut": "dead",
    "cut_at": "s07.replay.start",
    "rel_lu": -26.0,
-   "why": "the PDF: start with café chatter (Ep01's cafe, from its first sample at frame 0, no fade: the end runs into it); on to the replay, where the copy of its own first two seconds takes over"
-  },
-  {
-   "sound": "cafe",
-   "from": [
-    "s07.stack.start",
-    2.0
-   ],
-   "to": "s07.cut.FILM",
-   "offset_s": 2.0,
-   "same_gain_as": 0,
-   "fade_in_s": 0.003,
-   "cut": "dead",
-   "cut_at": "s07.cut.FILM",
-   "rel_lu": -26.0,
-   "why": "the stack: after its copy of the open's two seconds, the chatter carries on from 2.0 s in the loop, the same samples that followed the open, at the open's gain; cut dead as the portrait slides into the filmstrip"
+   "why": "the PDF: start with café chatter (Ep01's cafe, at full level on frame 0: the end loops into it). Its first two seconds (the clip's) are made a cycle: what follows them is crossfaded into their first 0.5 s, so their end runs on into their own start, and, as it is, into the café scene that follows. On to the replay, where the copies take over",
+   "cyclic_to": "s07.cut.CAFE",
+   "cyclic_xf_s": 0.5
   },
   {
    "sound": "room",
@@ -152,14 +139,14 @@
   {
    "sound": "cafe",
    "from": "s07.cafe.back",
-   "to": "end",
-   "ends_on_src": 0.0,
+   "to": "s07.cut.FINAL",
+   "ends_on_src": 2.0,
    "same_gain_as": 0,
    "fade_in_s": 0.02,
    "cut": "dead",
-   "cut_at": "end",
+   "cut_at": "s07.cut.FINAL",
    "rel_lu": -26.0,
-   "why": "back at the café to the last frame, at the open's gain, placed in the loop so its last sample is the one before the open's first: the Short loops into frame 0 with no seam in the chatter (the PDF: match the last pose to the first for replay)"
+   "why": "back at the café, at the open's gain, to the final match; placed in the loop so its last sample is the one before 2.0 s, where the clip's cycle starts, so it runs into the final match's copy with no seam"
   }
  ],
  "replay": [
@@ -173,7 +160,7 @@
     "bed",
     "fx"
    ],
-   "why": "the PDF: replay the first two seconds exactly, reuse the same room tone: frames 298-345 are frames 0-47, and so is their sound (the open has no effects, so nothing else sounds)"
+   "why": "the PDF: replay the first two seconds exactly, reuse the same room tone: f296-343 are f0-47, and so is their sound (the open has no effects, so nothing else sounds; the music is out)"
   },
   {
    "src": [
@@ -184,7 +171,21 @@
    "stems": [
     "bed"
    ],
-   "why": "the stack plays the clip from frame 0 again: the same two seconds of chatter (the bed only, so the dry click on the blink stays)"
+   "why": "the stack's first pass (two half-scale copies of the clip, from its frame 0 in step): the same two seconds, running on from the replay's with no seam (the bed only, so the dry click on the blink stays)"
+  },
+  {
+   "src": [
+    0.0,
+    "s07.cut.CAFE"
+   ],
+   "at": [
+    "s07.stack.start",
+    2.0
+   ],
+   "stems": [
+    "bed"
+   ],
+   "why": "the stack's second pass (f392-439; full frame from f396 once the copies have slid together): the same two seconds once more, to the filmstrip cut (the bed only, so the slide stays)"
   },
   {
    "src": [
@@ -196,7 +197,7 @@
     "bed",
     "fx"
    ],
-   "why": "the face after the playful dog is the clip's frames 0-47: its own two seconds of café chatter, between two silences"
+   "why": "the face after the playful dog is the clip's f0-47: its own two seconds of café chatter, between two silences"
   },
   {
    "src": [
@@ -209,6 +210,18 @@
     "fx"
    ],
    "why": "the identical face after the snarling dog: the identical sound (the PDF: let the change of scene do the work)"
+  },
+  {
+   "src": [
+    0.0,
+    "s07.cut.CAFE"
+   ],
+   "at": "s07.final.clip",
+   "stems": [
+    "bed",
+    "fx"
+   ],
+   "why": "the final match (f1056-1103, the clip's f0-47, the last blink finishing in silence): the open's two seconds, so the Short's last two seconds are its first, and their end loops into frame 0 with no seam"
   }
  ],
  "cues": [
@@ -258,7 +271,7 @@
    "class": "small",
    "align": "start",
    "pan": 0.0,
-   "why": "the portrait slides into the filmstrip on cream paper"
+   "why": "the one take shrinks into the filmstrip on cream paper: a soft paper slide"
   },
   {
    "at": "s07.src.card",
@@ -303,13 +316,13 @@
    "class": "story",
    "align": "onset",
    "pan": 0.0,
-   "why": "the PDF: a soft scrape of a cup as she draws it toward her"
+   "why": "the PDF: a soft scrape of a cup (your cup, pushed aside)"
   },
   {
    "at": "s07.form.scroll",
    "sound": "tick_2",
    "class": "texture",
-   "pan": 0.09,
+   "pan": 0.08,
    "why": "the form scrolls up to 'Referred by' (a faint scroll tick)"
   }
  ]

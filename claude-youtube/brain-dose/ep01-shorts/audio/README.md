@@ -172,13 +172,14 @@ Two more standalone Shorts, made the way 05 and 06 were. Their narration is the 
 
 | Short | Picture | Narration | Music | Beds | Loudness and peak (AAC) |
 |---|---|---|---|---|---|
-| 07 Can You Really Read Someone's Face? | waiting for the restyled picture | 45.05 s; last word 43.05 s | Ep01's R3 (the café) from the widen, cut dead as the replay lands; Ep02's N2 (study) under the filmstrip, out before "They did."; R3 again on the café's return, out before "She did." The dogs are silent | Ep01's `cafe`, one continuous loop. Wherever the clip plays from its frame 0 full frame (replay, stack, both faces), the opening's two seconds are copied sample for sample (`replay` in the plan). The last café bed ends where the loop restarts, so the last frame's chatter runs into frame 0's (`ends_on_src`) | not mixed yet |
+| 07 Can You Really Read Someone's Face? | 1104 frames, 46.000 s | 45.05 s; last word 43.05 s | Ep01's R3 (the café) from the widen, cut dead as the replay lands; Ep02's N2 (study) under the filmstrip, out before "They did."; R3 again on the café's return, out before "She did." The dogs are silent | Ep01's `cafe`. Its first two seconds are made a seamless cycle (`cyclic_to`), then copied sample for sample, beds and effects, wherever the clip plays from its frame 0: the replay (f296), both stack passes (f344, f392), both faces (f700, f784) and the last frame run (f1056, byte-identical to f0). The café return ends on the copy's start (`ends_on_src`, `same_gain_as`), so the last frame's chatter runs into frame 0's. `room` under the filmstrip and the pair; none on the dogs | -14.0 LUFS, -2.1 dBTP (decoded -2.15) |
 | 08 Why You Want to Do Everything but Do Nothing | 1126 frames, 46.917 s | 46.87 s; last word 44.87 s | Ep02's N3 (the clockwork minuet). From its first note on frame 0, faded out before the first handle tap. From a downbeat on the mouse click that opens the study, cut dead on the last click, so the chime rings alone. Its next phrase under the pullback, faded out after "hallway" so the final second is the clock's | Ep01's `room` in the hall, cut dead on the study's click and back on the chime; none on the study screen | -14.0 LUFS, -2.2 dBTP (decoded -2.25) |
 
 **Effects.** 10 new earshot designs: `dry_click`, `latch`, `type_key`, `piano_note` (D5), `crust` (an earshot `build`), `creak_short`, `hall_tick`, `mouse_click`, `coin` and `skid`. The rest is Ep01's (`REUSE_S0708`), plus Short 06's `chime`.
 
-**Mixer.** Two new bed options and one new step:
+**Mixer.** Four new bed options and one new step:
 - `offset_s`: start a bed partway into its loop.
+- `cyclic_to` (with `cyclic_xf_s`, default 0.5 s): crossfade the bed's head with what follows the given point, so the span from `from` to that point loops seamlessly into itself (and into its copies).
 - `ends_on_src`: place a bed so it ends just before a given point in its loop.
 - `same_gain_as`: give a bed the gain of an earlier bed, so pieces of one continuous bed join with no step.
 - `replay`: copy the bed and effect stems of a span onto a later span.
@@ -200,5 +201,23 @@ With none of these set, the mixer computes exactly what it did before.
 - After the re-time the study's coin pile lands at y 1376-1410, under the band, so the "Three rooms ... cost a click" paragraph is raised to y 1290 (`SHORTS['short08']['extra_segments']` in `tools/captions.py`), over the doors' plain bottoms. The pile stays visible through the switch, as the PDF asks.
 - `check`: 0 px outside the safe box; the audio is stream-copied (MD5 equal to `_clean`).
 
-Rebuild: `$EP tools/foley_shorts.py cand|rank|final short07_08`; `flock <whisper.lock> $EP tools/mix_shorts.py short08 --mux --listen`;
-`python3 tools/captions.py plan|render|check short08`.
+**Short 07 listen notes.**
+- **Whisper:** 0 of 98 words differ on the mix.
+- **"Change the clip" (S7_8):** the narration's notes say Whisper hears "changed" on the full track. On the mixed track the listen check's Whisper hears
+  "Change the clip". wav2vec2 (base-960h, greedy) spells "CHANGE THE CLIP" on the voice, the mix and the delivered AAC. Whisper says "Changed" only when given
+  a whole 45 s file (the voice or the AAC), and "Change" on any window around the line, so it is Whisper's context, not the audio.
+- **Effects heard:** buzz 66 %, offer flick 65 %, blink click 84 %, duplicate's pat 93 %. Off-frame cues: 0.
+- **Copies:** each copy's stems equal the open's (differences up to 8e-4, from the limiter's gain; f1056 exactly 0). 50 ms RMS is smooth across every join
+  and across the loop from the last frame into frame 0.
+- **Music:** 11.3 LU under the voice while speaking (median; p10 6.9, p90 17.2). Limiter at most 1.6 dB, on voice peaks.
+- **Sync:** the video stream is identical to the picture, lag 0 frames.
+
+**Short 07 captions.**
+- The director's bands: top for S7_2, S7_3 (to "detail") and S7_5, a mid band at y 1230 for S7_6-S7_7, lower (y 1395) elsewhere. One break override:
+  "That's the" / "Kuleshov effect".
+- Clearance checked on frame crops (f438, f446, f453, f628, f636, f880) of the shrink into the strip, the duplicate print's landing and the KULESHOV EFFECT label: each caption sits on a jacket,
+  a frame border or the strip, never a face or the label.
+- `check`: 0 px outside the safe box; the audio is stream-copied (MD5 equal to `_clean`).
+
+Rebuild: `$EP tools/foley_shorts.py cand|rank|final short07_08`; `flock <whisper.lock> $EP tools/mix_shorts.py short07|short08 --mux --listen`;
+`python3 tools/captions.py plan|render|check short07|short08`.
