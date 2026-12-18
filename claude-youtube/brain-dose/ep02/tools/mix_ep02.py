@@ -77,6 +77,7 @@ class Clock:
         if kind == 'cue': return float(self.cues[rest[0]])
         raise KeyError(spec)
 HP_DEFAULT = 80
+SUNG_TRIM_DB = -6.0    # Nora's sung picks, 6 dB down from their rel_lu (author, after preview 4c: 'reduce the song further')
 BED_DUCK_DB = 4.0      # the fan / motor / lab beds dip this much while words are spoken
 PAN_W = 0.25           # screen x 0-1920 -> pan -0.25..+0.25 (gentle)
 REVERB = {'class': {'rt60_s': 0.7, 'predelay_s': 0.015, 'lp_hz': 6000, 'hp_hz': 200},
@@ -706,7 +707,7 @@ def main():
             fit = [{'syl': SONG_SYLL[k], 'target': round(tg, 3), 'sung': round(o + off, 3) if o is not None else None,
                     'err_ms': round((o + off - tg) * 1000) if o is not None else None} for k, tg, o in zip(S['syl'], S['targets'], on)]
             if S['phone']: y = phone(y)
-            y = y * undb(Lv + S['rel_lu'] - lufs(np.stack([y, y], 1)))
+            y = y * undb(Lv + S['rel_lu'] + SUNG_TRIM_DB - lufs(np.stack([y, y], 1)))
             st = pan(y, S['pan'])
             if S['verb']: st = wet(st, S['verb'])
             i0 = int(round(off * SR)); st = st[max(0, -i0):N - max(0, i0)]
