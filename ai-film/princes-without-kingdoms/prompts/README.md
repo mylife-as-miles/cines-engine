@@ -18,7 +18,7 @@ Kling 4.5 on Higgsfield takes a first frame and a last frame and nothing else: n
 | 4 | **Hands and props:** the gold band with its nick at twelve o'clock and the little brass horn; the unworn crown on blue wool with Cael's linen-wrapped right hand; the brass key, the four faders, the amber lamp, the mic grille and the receiver glass. | not written | After step 2 |
 | 5 | **First frames,** each asked for by itself and in plain words as a first frame. One for each shot as planned, 25 in all; fewer if Kling 4.5 holds a room across a long take. | not written | After steps 1 to 4 |
 | 6 | **One short Kling 4.5 test** before any long take: what it does with a held face, a small move, its own sound, and a JSON prompt on Higgsfield. | not written | The author: "we will get to that later" |
-| 7 | **The takes,** in the author's AUTEUR VIDEO PROMPT written for Kling 4.5. | `AUTEUR_KLING_4_5.md` (the template, a first draft) | After the test |
+| 7 | **The takes,** in the author's AUTEUR VIDEO PROMPT written for Kling 4.5. | `takes/` (the template they were written from, `AUTEUR_KLING_4_5.md`, was removed on 19 December and is in git history, commit `ee8ba317`) | After the test |
 
 Lettering ("Breathe. Begin." and "NO EXTERNAL RESPONSE") is set in the edit, not drawn by a model.
 

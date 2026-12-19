@@ -1,6 +1,6 @@
 # Takes (Kling 4.5 Preview)
 
-One file per generation: the exact JSON that was sent, written from `prompts/AUTEUR_KLING_4_5.md`.
+One file per generation: the exact JSON that was sent, written from `prompts/AUTEUR_KLING_4_5.md` (removed on 19 December; in git history, commit `ee8ba317`).
 
 ## KW1_test: the test take
 

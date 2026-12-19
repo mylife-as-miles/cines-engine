@@ -31,6 +31,7 @@ Settled with the author, or proposed and marked so. Started 15 December 2026. Th
 | 15 December | "In the meantime, also now have it also running that you use that 480p draft to move it to the 1080. I think Kix should support using the 480 draft to 1080." | The test take finished at 1080p through `draft_job_id`: job `8f689c3e-dcb9-4494-931d-7fe403eb9294`, 82.5 credits. |
 | 15 December | "Use elevenlabs", "With eleven music" (after the Gemini refusal) | One Eleven Music request, one take. It failed: "Insufficient funds". Not retried. The author was shown the take with a stand-in score made in code, labelled as such. |
 | 15 December | "Pls there is no time... Start the next" | Take W2 (shot 25, the return) sent at 1080p from the last frame of the 1080p take: `prompts/takes/KW2_from_end_frame.json`, 17 s, 42.5 credits, job `5f24e126-9b04-4680-864c-bf0a27ed2dac`. Balance after it: 214.33. The three room takes still to make are 88 s: 220 credits at 1080p, 5.67 more than is left. |
+| 19 December | "What I want you to do is to create Autuer Anime abd remove Kling auteur" | **`prompts/AUTEUR_KLING_4_5.md` is removed** (in git history, commit `ee8ba317`). The takes written from it stay as sent. Its premise that Kling 4.5 takes only a first and a last frame was wrong: on Higgsfield it also takes up to ten reference images. AUTEUR ANIME, the 2D anime template for Kling 4.5 Preview, is in the skill: `.claude/skills/cines-engine/assets/ai-film/auteur-anime.md`. Other rows that name the old template are history. |
 
 ## The brief
 

@@ -60,7 +60,7 @@ For anything the author will judge (looks, a cut, a thumbnail set), get an indep
 | `scripts/contact_sheet.py video out.jpg [times] [--crop] [--scale]` | Look at a render: evenly spaced or chosen frames, or one crop at full size. |
 | `scripts/canvas_render.js page.html stills|seq …` | Render a graphics page frame by frame (stills to review, `.mov` with alpha or opaque `.mp4`). |
 | `assets/gfx_template.html` + `assets/plan_example.json` | Supers, route bar, captions, product title, end card and notice card, all driven by one JSON plan. |
-| `assets/ai-film/` | The author's AI Film templates: environment reference, character sheet, prop reference, auteur video prompt, and its 2D cel-animation version. |
+| `assets/ai-film/` | The author's AI Film templates: environment reference, character sheet, prop reference, auteur video prompt, its 2D cel-animation version, and AUTEUR ANIME (the 2D anime prompt for Kling 4.5 Preview, with reference images). |
 | `scripts/blender/camrig/` | Blender camera rigs from a `shots.json` (vendored from anyshot, MIT): framing sheets, lens charts, previews, finals. |
 | `references/*.md` | One per studio, plus `beyond-the-ordinary.md` (the author's YouTube channel), the AI film case files (`ai-film-weight-of-heaven.md`, `ai-film-twelve.md`, `ai-film-d-word.md`), `sound.md`, `environment.md`, `research.md`, `external.md`. |
 | `THIRD_PARTY.md` | Licences of the outside work this skill adapts. |
