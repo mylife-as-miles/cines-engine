@@ -6,6 +6,7 @@
 
 - **Take A (0:00–0:45) is made.** The author made and sent it. My check of it is in `prompts/FH1_take_A.md`: every cut landed at its time, and both lines are spoken.
 - **Take B (0:45–1:30) was made by the author as a 480p draft (B1); my check is in its prompt file.** It is in AUTEUR ANIME, the 2D anime template, and is drawn from what take A actually drew: `prompts/FH2_take_B.md`.
+- **Part 2, "ONE HUNDRED PERCENT" (1:30–3:00), is written as two 45 s takes in AUTEUR ANIME.** Take A, `prompts/FH3_P2_take_A.md`, has gone to the author to make. Take B, `prompts/FH4_P2_take_B.md`, is written from take A's planned ending and will be rewritten from its last frame.
 - The author has said the project to work on after this is *Bloodmoon*.
 
 ## How it is built
@@ -22,6 +23,8 @@
 | `prompts/FH1_take_A.json` | Take A's prompt, exactly as delivered |
 | `prompts/FH1_take_A.md` | Take A's log and my check of it |
 | `prompts/FH2_take_B.md` | Take B: my choices, settings, the prompt to send, and its log |
+| `prompts/FH3_P2_take_A.md` | Part 2, take A: my choices, references, settings, the prompt, checks and log |
+| `prompts/FH4_P2_take_B.md` | Part 2, take B: the same, written ahead of take A |
 | `design/DECISIONS.md` | The author's decisions, in their words |
 | `design/SHOTS.md` | The takes and their state |
 
