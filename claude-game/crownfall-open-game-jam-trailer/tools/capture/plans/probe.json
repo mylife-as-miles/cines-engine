@@ -1,0 +1,8 @@
+{
+ "note": "A short probe: the board at rest from a scripted high wide, the real game screen, and the first Pawn duel's frames to time the rig.",
+ "shots": [
+  { "name": "probe-wide", "ply": 0, "t": 0.5, "camera": { "position": [0, 7.5, 10.5], "target": [0, 0.3, 0], "fov": 40 } },
+  { "name": "probe-ui", "ply": 0, "t": 0.8, "framing": "ui" },
+  { "name": "probe-duel", "ply": 7, "t": 1.5, "frames": 3 }
+ ]
+}

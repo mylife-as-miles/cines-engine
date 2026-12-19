@@ -1,0 +1,7 @@
+{
+ "note": "Two 2-second test clips at 30 fps (60 frames each) in the game's own cameras: the Aethelgard Queen's wyvern summon (5. Qxf3) and the Knight's vault with ink wings (10. Nxb5). Encode with ffmpeg (see research/capture-chess.md).",
+ "shots": [
+  { "name": "clip-wyvern", "ply": 9, "t": 1.8, "frames": 60, "note": "the wyvern dives over the board, the struck flash, then banks under the eclipse" },
+  { "name": "clip-knight", "ply": 19, "t": 1.7, "frames": 60, "note": "the duel camera cuts in, the Knight vaults on ink wings, the blow" }
+ ]
+}

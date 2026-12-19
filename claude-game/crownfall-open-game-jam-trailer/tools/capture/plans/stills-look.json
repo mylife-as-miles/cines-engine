@@ -1,0 +1,156 @@
+{
+ "note": "Key stills of the Opera Game with the battlefield look (gameport-look) on Setting 1 Eclipse, at 24 fps (the trailer's rate), clean framing. Times are those of plans/stills.json (surveyed at 30 fps without the look); the look and the frame rate can move a fight's beats, so each shot's frame is checked against the take's ply times. 'game' camera = the match's own cameras. Under the look the depth of field of the old post chain is not drawn (the look has its own passes), so a rig camera's focus does nothing.",
+ "shots": [
+  {
+   "name": "01-opening-wide",
+   "ply": 0,
+   "t": 0.1,
+   "note": "establishing: the untouched board under the painted sky, three-quarter high wide from White's left",
+   "camera": {
+    "position": [
+     -7.2,
+     6.4,
+     8.6
+    ],
+    "target": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "name": "01c-master-eclipse",
+   "ply": 0,
+   "t": 0.3,
+   "note": "candidate master wide: low behind Aethelgard, the whole board towards the eclipse and the sorcerer (the painted sky in frame)",
+   "camera": {
+    "position": [
+     0,
+     2.9,
+     10.5
+    ],
+    "target": [
+     0,
+     1.7,
+     -6
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "name": "08-hero-shoulder",
+   "ply": 0,
+   "t": 0.5,
+   "note": "hero: low over the Aethelgard King's shoulder towards Solforiz and the eclipse",
+   "camera": {
+    "position": [
+     1.0,
+     1.05,
+     5.4
+    ],
+    "target": [
+     0.1,
+     0.75,
+     -2.0
+    ],
+    "fov": 34,
+    "focus": 2.0
+   }
+  },
+  {
+   "name": "03-spell-sun",
+   "ply": 8,
+   "t": 2.5,
+   "note": "4...Bxf3: Solforiz Bishop's sun spell, the flash"
+  },
+  {
+   "name": "03b-spell-burning",
+   "ply": 8,
+   "t": 4.5,
+   "note": "4...Bxf3: the Knight burning"
+  },
+  {
+   "name": "04b-summon-wyvern-close",
+   "ply": 9,
+   "t": 2.0,
+   "note": "5. Qxf3: the Aethelgard Queen's summon, the wyvern dives"
+  },
+  {
+   "name": "04-summon-wyvern",
+   "ply": 9,
+   "t": 4.0,
+   "note": "5. Qxf3: the wyvern over the board under the eclipse"
+  },
+  {
+   "name": "02d-duel-knight-wings",
+   "ply": 19,
+   "t": 2.3,
+   "note": "10. Nxb5: the Knight's vault, ink wings opening"
+  },
+  {
+   "name": "02-duel-knight",
+   "ply": 19,
+   "t": 2.5,
+   "note": "10. Nxb5: the Knight's vault against the eclipse and the skull"
+  },
+  {
+   "name": "07-ui",
+   "ply": 22,
+   "t": 1.6,
+   "framing": "ui",
+   "note": "the real game screen mid-game, after 11...Nbd7"
+  },
+  {
+   "name": "05-midwar-wide",
+   "ply": 32,
+   "t": 9.6,
+   "note": "mid-war three-quarter wide after 16...Nxb8: scars, sigils, steel, ghost trays",
+   "camera": {
+    "position": [
+     -7.2,
+     6.6,
+     8.4
+    ],
+    "target": [
+     0.2,
+     0.0,
+     0.1
+    ],
+    "fov": 42
+   }
+  },
+  {
+   "name": "05d-midwar-master",
+   "ply": 32,
+   "t": 9.8,
+   "note": "the master angle of 01c at mid-war: the scarred board, the trays and the eclipse",
+   "camera": {
+    "position": [
+     0,
+     2.9,
+     10.5
+    ],
+    "target": [
+     0,
+     1.7,
+     -6
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "name": "06b-mate-finisher",
+   "ply": 33,
+   "t": 9.0,
+   "note": "17. Rd8#: Aethelgard's finisher, the sun"
+  },
+  {
+   "name": "06c-downfall-skull",
+   "ply": 33,
+   "t": 15.5,
+   "note": "the downfall: the fallen King at the skull (the grey backdrop of the test stills: does the look fill it?)"
+  }
+ ]
+}

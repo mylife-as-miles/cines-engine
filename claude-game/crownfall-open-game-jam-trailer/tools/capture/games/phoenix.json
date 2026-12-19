@@ -1,0 +1,23 @@
+{
+ "title": "The phoenix: Solforiz's Queen takes a Bishop on move 2 (1. d4 e5 2. Bg5 Qxg5)",
+ "white": "Aethelgard",
+ "black": "Solforiz",
+ "note": "4 plies: 2...Qxg5 is the Solforiz Queen taking an Aethelgard Bishop, so she calls her kingdom's summon, the phoenix (docs/play/SUMMONS.md). Checked legal with chess.js.",
+ "hold": {
+  "quiet": 1.2,
+  "capture": 2.5
+ },
+ "firstMoveAfter": 1.0,
+ "san": [
+  "d4",
+  "e5",
+  "Bg5",
+  "Qxg5"
+ ],
+ "moves": [
+  "d2d4",
+  "e7e5",
+  "c1g5",
+  "d8g5"
+ ]
+}

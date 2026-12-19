@@ -1,0 +1,13 @@
+{
+ "note": "Rig camera moves before the first move (firstMoveAfter gives ply 0 four seconds): a slow push-in on the untouched board and a low orbit along White's line. Then the frost spell re-timed.",
+ "firstMoveAfter": 4.0,
+ "shots": [
+  { "name": "move-push-in", "ply": 0, "t": 0.1, "frames": 45, "note": "1.5 s push-in, three-quarter high wide",
+    "camera": { "from": { "position": [-7.2, 6.4, 8.6], "target": [0.2, 0.2, 0.2], "fov": 40 },
+                "to":   { "position": [-5.4, 4.4, 6.3], "target": [0.2, 0.4, 0.4], "fov": 38 }, "ease": "in-out" } },
+  { "name": "move-orbit-low", "ply": 0, "t": 1.8, "frames": 45, "note": "1.5 s low orbit (25 degrees) behind White's King, towards the eclipse",
+    "camera": { "from": { "position": [1.6, 1.1, 5.6], "target": [0.0, 0.8, -1.5], "fov": 34, "focus": 2.2 }, "path": "orbit", "turn": -25, "ease": "in-out" } },
+  { "name": "03d-spell-frost", "ply": 21, "t": 2.6, "note": "11. Bxb5+: the frost spell, later" },
+  { "name": "03e-spell-frost", "ply": 21, "t": 3.2, "note": "11. Bxb5+: the frost spell, later still" }
+ ]
+}

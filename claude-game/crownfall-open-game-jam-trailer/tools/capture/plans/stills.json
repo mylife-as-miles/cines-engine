@@ -1,0 +1,278 @@
+{
+ "note": "Test stills of the Opera Game (games/opera.json) at full size. Times come from the 960x540 survey (plans/survey.json): t is seconds after the move is played. 'game' camera = the match's own cameras (duel, spell, summon, checkmate, downfall); the rest are rig cameras written over the game's. Board: a1 = (-3.57, 0, 3.57), h8 = (3.57, 0, -3.57), one square = 1.02; White (Aethelgard) at +z. A rig camera hands the game's camera back as it found it, so the game cameras are those of play.",
+ "shots": [
+  {
+   "name": "01-opening-wide",
+   "ply": 0,
+   "t": 0.1,
+   "note": "establishing: the untouched board in the arena, three-quarter high wide from White's left",
+   "camera": {
+    "position": [
+     -7.2,
+     6.4,
+     8.6
+    ],
+    "target": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "name": "01b-opening-versus",
+   "ply": 0,
+   "t": 0.3,
+   "note": "both armies facing, from the side (the engine's own versus framing)",
+   "camera": {
+    "position": [
+     10.8,
+     3.0,
+     0.8
+    ],
+    "target": [
+     0.2,
+     0.6,
+     0
+    ],
+    "fov": 50
+   }
+  },
+  {
+   "name": "08-hero-shoulder",
+   "ply": 0,
+   "t": 0.5,
+   "note": "hero: low over the Aethelgard King's shoulder towards Solforiz",
+   "camera": {
+    "position": [
+     1.0,
+     1.05,
+     5.4
+    ],
+    "target": [
+     0.1,
+     0.75,
+     -2.0
+    ],
+    "fov": 34,
+    "focus": 2.0
+   }
+  },
+  {
+   "name": "08b-hero-wall",
+   "ply": 0,
+   "t": 0.7,
+   "note": "hero: from no-man's land, low, up at Aethelgard's line",
+   "camera": {
+    "position": [
+     1.2,
+     0.32,
+     0.1
+    ],
+    "target": [
+     0.35,
+     1.0,
+     3.6
+    ],
+    "fov": 30,
+    "focus": 2.6
+   }
+  },
+  {
+   "name": "08c-hero-solforiz-king",
+   "ply": 2,
+   "t": 3.0,
+   "note": "hero: low on the Solforiz King through the gap 1...e5 opened, the eclipse side of the arena behind him",
+   "camera": {
+    "position": [
+     0.75,
+     0.3,
+     -2.15
+    ],
+    "target": [
+     0.51,
+     1.2,
+     -3.57
+    ],
+    "fov": 34,
+    "focus": 1.7
+   }
+  },
+  {
+   "name": "02b-duel-pawns",
+   "ply": 7,
+   "t": 2.0,
+   "note": "4. dxe5: the Pawn duel in the game's duel camera, squaring up"
+  },
+  {
+   "name": "02c-duel-strike",
+   "ply": 7,
+   "t": 2.7,
+   "note": "4. dxe5: the blow"
+  },
+  {
+   "name": "03-spell-sun",
+   "ply": 8,
+   "t": 2.5,
+   "note": "4...Bxf3: Solforiz Bishop's sun spell, the flash"
+  },
+  {
+   "name": "03b-spell-burning",
+   "ply": 8,
+   "t": 4.5,
+   "note": "4...Bxf3: the Knight burning"
+  },
+  {
+   "name": "04b-summon-wyvern-close",
+   "ply": 9,
+   "t": 2.0,
+   "note": "5. Qxf3: the Aethelgard Queen's summon, the wyvern dives"
+  },
+  {
+   "name": "04-summon-wyvern",
+   "ply": 9,
+   "t": 4.0,
+   "note": "5. Qxf3: the wyvern over the board under the eclipse"
+  },
+  {
+   "name": "08d-hero-queen",
+   "ply": 13,
+   "t": 5.6,
+   "note": "hero: low close on the Aethelgard Queen on b3",
+   "camera": {
+    "position": [
+     -2.15,
+     0.32,
+     -0.45
+    ],
+    "target": [
+     -2.55,
+     1.05,
+     1.53
+    ],
+    "fov": 30,
+    "focus": 2.1
+   }
+  },
+  {
+   "name": "08e-hero-solforiz-queen",
+   "ply": 14,
+   "t": 3.6,
+   "note": "hero: low on the Solforiz Queen just arrived on e7, the eclipse side behind her",
+   "camera": {
+    "position": [
+     0.85,
+     0.3,
+     -1.2
+    ],
+    "target": [
+     0.51,
+     1.15,
+     -2.55
+    ],
+    "fov": 34,
+    "focus": 1.4
+   }
+  },
+  {
+   "name": "02d-duel-knight-wings",
+   "ply": 19,
+   "t": 2.3,
+   "note": "10. Nxb5: the Knight's vault, ink wings opening"
+  },
+  {
+   "name": "02-duel-knight",
+   "ply": 19,
+   "t": 2.5,
+   "note": "10. Nxb5: the Knight's vault against the eclipse and the skull"
+  },
+  {
+   "name": "03c-spell-frost",
+   "ply": 21,
+   "t": 2.0,
+   "note": "11. Bxb5+: Aethelgard Bishop's frost spell"
+  },
+  {
+   "name": "07-ui",
+   "ply": 22,
+   "t": 1.6,
+   "framing": "ui",
+   "note": "the real game screen mid-game, after 11...Nbd7"
+  },
+  {
+   "name": "05-midwar-wide",
+   "ply": 32,
+   "t": 9.6,
+   "note": "mid-war three-quarter wide after 16...Nxb8: scars, sigils, steel, ghost trays",
+   "camera": {
+    "position": [
+     -7.2,
+     6.6,
+     8.4
+    ],
+    "target": [
+     0.2,
+     0.0,
+     0.1
+    ],
+    "fov": 42
+   }
+  },
+  {
+   "name": "05b-midwar-game",
+   "ply": 32,
+   "t": 10.0,
+   "note": "the same moment in the game's own camera between moves"
+  },
+  {
+   "name": "05c-midwar-top",
+   "ply": 32,
+   "t": 10.4,
+   "note": "top-down on the scarred board and both trays",
+   "camera": {
+    "position": [
+     0,
+     12.5,
+     2.2
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "fov": 45
+   }
+  },
+  {
+   "name": "06-mate-ring",
+   "ply": 33,
+   "t": 8.5,
+   "note": "17. Rd8#: the ring of light round the mated King"
+  },
+  {
+   "name": "06b-mate-finisher",
+   "ply": 33,
+   "t": 9.0,
+   "note": "17. Rd8#: Aethelgard's finisher, the sun"
+  },
+  {
+   "name": "06c-downfall-skull",
+   "ply": 33,
+   "t": 15.5,
+   "note": "the downfall: the fallen King at the skull under the eclipse"
+  },
+  {
+   "name": "06d-downfall-armies",
+   "ply": 33,
+   "t": 18.5,
+   "note": "the downfall: low on the ground among the armies"
+  },
+  {
+   "name": "06e-aftermath-wide",
+   "ply": 33,
+   "t": 22.5,
+   "note": "the end: the scarred board, high wide"
+  }
+ ]
+}

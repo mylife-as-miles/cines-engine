@@ -1,0 +1,7 @@
+{
+ "note": "Probe of the battlefield look (gameport-look): is it on, what does a frame cost at the asked size and quality. Two frames of the opening wide and one low hero, before the first move.",
+ "shots": [
+  { "name": "01-opening-wide", "ply": 0, "t": 0.1, "frames": 3, "camera": { "position": [-7.2, 6.4, 8.6], "target": [0.2, 0.2, 0.2], "fov": 40 } },
+  { "name": "08-hero-shoulder", "ply": 0, "t": 0.5, "camera": { "position": [1.0, 1.05, 5.4], "target": [0.1, 0.75, -2.0], "fov": 34, "focus": 2.0 } }
+ ]
+}

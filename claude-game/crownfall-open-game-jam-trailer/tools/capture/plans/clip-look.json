@@ -1,0 +1,7 @@
+{
+ "note": "The 2-second test clip with the battlefield look at 24 fps (48 frames), in the game's own camera: the Aethelgard Queen's wyvern summon (5. Qxf3). Run with --fps 24. Also the wyvern still at 4.0 s (04-summon-wyvern); 04b-summon-wyvern-close (2.0 s) is the clip's frame f0005.",
+ "shots": [
+  { "name": "clip-wyvern-look", "ply": 9, "t": 1.8, "frames": 48, "note": "the wyvern dives over the board, the struck flash, then banks under the eclipse" },
+  { "name": "04-summon-wyvern", "ply": 9, "t": 4.0, "note": "5. Qxf3: the wyvern over the board under the eclipse" }
+ ]
+}

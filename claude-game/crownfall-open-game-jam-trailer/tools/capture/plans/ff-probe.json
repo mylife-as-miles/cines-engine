@@ -1,0 +1,7 @@
+{
+ "note": "Fast-forward probe with the battlefield look: run with --profile and --lean-ff-from to compare the cost of a skipped frame with and without the main view's clears and resolves, ply by ply. Two stills of the spell and the summon on the way, at 24 fps.",
+ "shots": [
+  { "name": "03-spell-sun", "ply": 8, "t": 2.5 },
+  { "name": "04b-summon-wyvern-close", "ply": 9, "t": 2.0 }
+ ]
+}

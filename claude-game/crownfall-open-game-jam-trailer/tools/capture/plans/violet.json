@@ -1,0 +1,100 @@
+{
+ "note": "Setting 2 Violet Night (run with --setting 2): the opening wide and the mid-war wide of plans/stills-look.json, same cameras, for the master wide's choice of arena.",
+ "shots": [
+  {
+   "name": "v01-opening-wide",
+   "ply": 0,
+   "t": 0.1,
+   "note": "establishing on Violet Night",
+   "camera": {
+    "position": [
+     -7.2,
+     6.4,
+     8.6
+    ],
+    "target": [
+     0.2,
+     0.2,
+     0.2
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "name": "v01c-master-eclipse",
+   "ply": 0,
+   "t": 0.3,
+   "note": "candidate master wide on Violet Night: low behind Aethelgard towards the black hole",
+   "camera": {
+    "position": [
+     0,
+     2.9,
+     10.5
+    ],
+    "target": [
+     0,
+     1.7,
+     -6
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "name": "v08-hero-shoulder",
+   "ply": 0,
+   "t": 0.5,
+   "note": "hero: low over the Aethelgard King's shoulder towards Solforiz on Violet Night",
+   "camera": {
+    "position": [
+     1.0,
+     1.05,
+     5.4
+    ],
+    "target": [
+     0.1,
+     0.75,
+     -2.0
+    ],
+    "fov": 34
+   }
+  },
+  {
+   "name": "v05-midwar-wide",
+   "ply": 32,
+   "t": 9.6,
+   "note": "mid-war wide on Violet Night after 16...Nxb8",
+   "camera": {
+    "position": [
+     -7.2,
+     6.6,
+     8.4
+    ],
+    "target": [
+     0.2,
+     0.0,
+     0.1
+    ],
+    "fov": 42
+   }
+  },
+  {
+   "name": "v05d-midwar-master",
+   "ply": 32,
+   "t": 9.8,
+   "note": "the master angle of 01c at mid-war on Violet Night",
+   "camera": {
+    "position": [
+     0,
+     2.9,
+     10.5
+    ],
+    "target": [
+     0,
+     1.7,
+     -6
+    ],
+    "fov": 44
+   }
+  }
+ ]
+}
