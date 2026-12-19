@@ -1,0 +1,1175 @@
+{
+ "knock1": {
+  "query": "a muffled knock on a thick steel door",
+  "z": 3.06,
+  "verdict": "strong",
+  "p": 0.026,
+  "alts": {
+   "a footstep on mud": 0.0,
+   "a punch": 0.005,
+   "a drum hit": 0.968
+  },
+  "sounds_like": [
+   "a big drum hit",
+   "a kick drum",
+   "a punchy kick drum pattern"
+  ],
+  "pass": false
+ },
+ "knock2": {
+  "query": "a muffled knock on a thick steel door",
+  "z": 3.38,
+  "verdict": "strong",
+  "p": 0.108,
+  "alts": {
+   "a footstep on mud": 0.0,
+   "a punch": 0.016,
+   "a drum hit": 0.876
+  },
+  "sounds_like": [
+   "a big drum hit",
+   "a punchy impact hit",
+   "a heavy thud"
+  ],
+  "pass": false
+ },
+ "knock3": {
+  "query": "a muffled knock on a thick steel door",
+  "z": 3.1,
+  "verdict": "strong",
+  "p": 0.046,
+  "alts": {
+   "a footstep on mud": 0.0,
+   "a punch": 0.048,
+   "a drum hit": 0.906
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a big drum hit",
+   "a heavy thud"
+  ],
+  "pass": false
+ },
+ "knock4": {
+  "query": "a muffled knock on a thick steel door",
+  "z": 3.34,
+  "verdict": "strong",
+  "p": 0.104,
+  "alts": {
+   "a footstep on mud": 0.0,
+   "a punch": 0.022,
+   "a drum hit": 0.874
+  },
+  "sounds_like": [
+   "a big drum hit",
+   "a punchy impact hit",
+   "a heavy thud"
+  ],
+  "pass": false
+ },
+ "tap1": {
+  "query": "a knuckle tapping on metal",
+  "z": 1.32,
+  "verdict": "no match",
+  "p": 0.912,
+  "alts": {
+   "a footstep": 0.05,
+   "a clock tick": 0.033,
+   "a drop of water": 0.005
+  },
+  "sounds_like": [
+   "a wooden knock",
+   "a wooden block hit",
+   "a knife chopping on a board"
+  ],
+  "pass": true
+ },
+ "tap2": {
+  "query": "a knuckle tapping on metal",
+  "z": 1.45,
+  "verdict": "no match",
+  "p": 0.954,
+  "alts": {
+   "a footstep": 0.006,
+   "a clock tick": 0.004,
+   "a drop of water": 0.037
+  },
+  "sounds_like": [
+   "a wooden knock",
+   "a knock on a door",
+   "a door slam"
+  ],
+  "pass": true
+ },
+ "foot1": {
+  "query": "a heavy footstep in wet mud",
+  "z": 2.91,
+  "verdict": "plausible",
+  "p": 0.769,
+  "alts": {
+   "a punch": 0.231,
+   "a door knock": 0.0,
+   "a splash in water": 0.0
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "crisp hi-hats",
+   "footsteps on gravel"
+  ],
+  "pass": true
+ },
+ "foot2": {
+  "query": "a heavy footstep in wet mud",
+  "z": 3.49,
+  "verdict": "strong",
+  "p": 0.819,
+  "alts": {
+   "a punch": 0.181,
+   "a door knock": 0.0,
+   "a splash in water": 0.0
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "digging in soil",
+   "a squishy wet squelch"
+  ],
+  "pass": true
+ },
+ "mud_press": {
+  "query": "a hand squelching in wet mud",
+  "z": 4.05,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "a footstep": 0.0,
+   "someone eating": 0.0,
+   "water splashing": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "digging in soil",
+   "footsteps on gravel"
+  ],
+  "pass": true
+ },
+ "mud_give": {
+  "query": "a hand squelching in wet mud",
+  "z": 3.58,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "a footstep": 0.0,
+   "someone eating": 0.0,
+   "water splashing": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "digging in soil",
+   "a record scratch"
+  ],
+  "pass": true
+ },
+ "mud_push": {
+  "query": "a hand squelching in wet mud",
+  "z": 3.14,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "a footstep": 0.0,
+   "someone eating": 0.0,
+   "water splashing": 0.0
+  },
+  "sounds_like": [
+   "a match being struck",
+   "digging in soil",
+   "a squishy wet squelch"
+  ],
+  "pass": true
+ },
+ "mud_rise": {
+  "query": "a hand squelching in wet mud",
+  "z": 3.9,
+  "verdict": "strong",
+  "p": 0.999,
+  "alts": {
+   "a footstep": 0.001,
+   "someone eating": 0.0,
+   "water splashing": 0.0
+  },
+  "sounds_like": [
+   "digging in soil",
+   "a squishy wet squelch",
+   "footsteps on gravel"
+  ],
+  "pass": true
+ },
+ "land_hand": {
+  "query": "a hand squelching in wet mud",
+  "z": 3.78,
+  "verdict": "strong",
+  "p": 0.999,
+  "alts": {
+   "a footstep": 0.001,
+   "someone eating": 0.0,
+   "water splashing": 0.0
+  },
+  "sounds_like": [
+   "digging in soil",
+   "footsteps on gravel",
+   "a squishy wet squelch"
+  ],
+  "pass": true
+ },
+ "whoosh_fist": {
+  "query": "a fast whoosh of air",
+  "z": 4.94,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "wind": 0.0,
+   "a car passing": 0.0,
+   "a breath": 0.0
+  },
+  "sounds_like": [
+   "a fast whoosh",
+   "a stick swung fast through the air",
+   "a swoosh passing by"
+  ],
+  "pass": true
+ },
+ "whoosh_kick": {
+  "query": "a fast whoosh of air",
+  "z": 5.08,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "wind": 0.0,
+   "a car passing": 0.0,
+   "a breath": 0.0
+  },
+  "sounds_like": [
+   "a fast whoosh",
+   "a stick swung fast through the air",
+   "cloth whipping through the air"
+  ],
+  "pass": true
+ },
+ "whoosh_fling": {
+  "query": "a fast whoosh of air",
+  "z": 4.57,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "wind": 0.0,
+   "a car passing": 0.0,
+   "a breath": 0.0
+  },
+  "sounds_like": [
+   "a fast whoosh",
+   "a stick swung fast through the air",
+   "a swoosh passing by"
+  ],
+  "pass": true
+ },
+ "punch": {
+  "query": "a hard punch to the face",
+  "z": 5.13,
+  "verdict": "strong",
+  "p": 0.999,
+  "alts": {
+   "a gunshot": 0.0,
+   "a door slam": 0.0,
+   "a hand clap": 0.001
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a knife chopping on a board",
+   "a punchy kick drum pattern"
+  ],
+  "pass": true
+ },
+ "hit_crack": {
+  "query": "a hard punch to the face",
+  "z": 4.68,
+  "verdict": "strong",
+  "p": 0.998,
+  "alts": {
+   "a gunshot": 0.0,
+   "a door slam": 0.0,
+   "a hand clap": 0.002
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a knife chopping on a board",
+   "a punchy kick drum pattern"
+  ],
+  "pass": true
+ },
+ "kick": {
+  "query": "a heavy blow to a body, a dull thud",
+  "z": 3.41,
+  "verdict": "strong",
+  "p": 0.64,
+  "alts": {
+   "a door slam": 0.358,
+   "a bass drum": 0.003,
+   "a footstep": 0.0
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a heavy thud",
+   "a door slam"
+  ],
+  "pass": true
+ },
+ "hit_body": {
+  "query": "a heavy blow to a body, a dull thud",
+  "z": 3.41,
+  "verdict": "strong",
+  "p": 0.767,
+  "alts": {
+   "a door slam": 0.231,
+   "a bass drum": 0.002,
+   "a footstep": 0.0
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a heavy thud",
+   "a door slam"
+  ],
+  "pass": true
+ },
+ "land_hip": {
+  "query": "a heavy footstep in wet mud",
+  "z": 3.19,
+  "verdict": "strong",
+  "p": 0.747,
+  "alts": {
+   "a punch": 0.253,
+   "a door knock": 0.0,
+   "a splash in water": 0.0
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a record scratch",
+   "digging in soil"
+  ],
+  "pass": true
+ },
+ "skid": {
+  "query": "a body sliding through wet mud",
+  "z": 3.26,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "rain": 0.0,
+   "a car tyre skidding": 0.0,
+   "water splashing": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "digging in soil",
+   "a match being struck"
+  ],
+  "pass": true
+ },
+ "plough": {
+  "query": "a body sliding through wet mud",
+  "z": 3.09,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "rain": 0.0,
+   "a car tyre skidding": 0.0,
+   "water splashing": 0.0
+  },
+  "sounds_like": [
+   "digging in soil",
+   "walking through dry leaves",
+   "footsteps on gravel"
+  ],
+  "pass": true
+ },
+ "stab": {
+  "query": "a blade stabbing into a body",
+  "z": 2.64,
+  "verdict": "plausible",
+  "p": 0.9,
+  "alts": {
+   "a punch": 0.099,
+   "a door knock": 0.0,
+   "a footstep": 0.001
+  },
+  "sounds_like": [
+   "an old typewriter",
+   "a punchy impact hit",
+   "a camera shutter click"
+  ],
+  "pass": true
+ },
+ "pull": {
+  "query": "a slow wet squelchy creak",
+  "z": 1.9,
+  "verdict": "no match",
+  "p": 1.0,
+  "alts": {
+   "a door creaking": 0.0,
+   "a stomach gurgling": 0.0,
+   "a frog croaking": 0.0
+  },
+  "sounds_like": [
+   "digging in soil",
+   "scissors cutting",
+   "a squishy wet squelch"
+  ],
+  "pass": true
+ },
+ "knot": {
+  "query": "a slow wet squelchy creak",
+  "z": 1.4,
+  "verdict": "no match",
+  "p": 0.998,
+  "alts": {
+   "a door creaking": 0.0,
+   "a stomach gurgling": 0.002,
+   "a frog croaking": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "a record scratch",
+   "a quick swipe"
+  ],
+  "pass": true
+ },
+ "jerk1": {
+  "query": "a slow wet squelchy creak",
+  "z": 1.78,
+  "verdict": "no match",
+  "p": 0.999,
+  "alts": {
+   "a door creaking": 0.0,
+   "a stomach gurgling": 0.0,
+   "a frog croaking": 0.0
+  },
+  "sounds_like": [
+   "an old typewriter",
+   "scissors cutting",
+   "digging in soil"
+  ],
+  "pass": true
+ },
+ "jerk2": {
+  "query": "a slow wet squelchy creak",
+  "z": 0.2,
+  "verdict": "no match",
+  "p": 0.658,
+  "alts": {
+   "a door creaking": 0.151,
+   "a stomach gurgling": 0.014,
+   "a frog croaking": 0.176
+  },
+  "sounds_like": [
+   "a punchy kick drum pattern",
+   "a punchy impact hit",
+   "a kick drum"
+  ],
+  "pass": true
+ },
+ "jerk3": {
+  "query": "a slow wet squelchy creak",
+  "z": 0.98,
+  "verdict": "no match",
+  "p": 0.964,
+  "alts": {
+   "a door creaking": 0.001,
+   "a stomach gurgling": 0.033,
+   "a frog croaking": 0.002
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a punchy kick drum pattern",
+   "a kick drum"
+  ],
+  "pass": true
+ },
+ "creak_coil": {
+  "query": "a slow wet squelchy creak",
+  "z": 1.53,
+  "verdict": "no match",
+  "p": 0.999,
+  "alts": {
+   "a door creaking": 0.0,
+   "a stomach gurgling": 0.001,
+   "a frog croaking": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "a fast whoosh",
+   "a quick swipe"
+  ],
+  "pass": true
+ },
+ "oil_creak": {
+  "query": "a slow wet squelchy creak",
+  "z": 1.66,
+  "verdict": "no match",
+  "p": 0.999,
+  "alts": {
+   "a door creaking": 0.0,
+   "a stomach gurgling": 0.001,
+   "a frog croaking": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "scissors cutting",
+   "a record scratch"
+  ],
+  "pass": true
+ },
+ "heel_drag": {
+  "query": "shoes dragging through mud",
+  "z": 2.46,
+  "verdict": "weak",
+  "p": 0.957,
+  "alts": {
+   "footsteps on gravel": 0.001,
+   "rain": 0.0,
+   "a broom sweeping": 0.041
+  },
+  "sounds_like": [
+   "a camera shutter click",
+   "digging in soil",
+   "a record scratch"
+  ],
+  "pass": true
+ },
+ "neck": {
+  "query": "a bone cracking",
+  "z": 3.62,
+  "verdict": "strong",
+  "p": 0.999,
+  "alts": {
+   "a twig snapping": 0.001,
+   "a gunshot": 0.0,
+   "a door knock": 0.0
+  },
+  "sounds_like": [
+   "a camera shutter click",
+   "a plastic case snapping shut",
+   "a plastic toy snapping together"
+  ],
+  "pass": true
+ },
+ "land": {
+  "query": "a body falling hard into mud",
+  "z": 3.94,
+  "verdict": "strong",
+  "p": 0.987,
+  "alts": {
+   "an explosion": 0.012,
+   "a door slam": 0.0,
+   "a splash into water": 0.0
+  },
+  "sounds_like": [
+   "an apple falling on grass",
+   "a punchy impact hit",
+   "digging in soil"
+  ],
+  "pass": true
+ },
+ "mud_rain_a": {
+  "query": "mud clods falling and pattering on the ground",
+  "z": 3.35,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "rain on a roof": 0.0,
+   "applause": 0.0,
+   "frying": 0.0
+  },
+  "sounds_like": [
+   "a can opening",
+   "digging in soil",
+   "a squishy wet squelch"
+  ],
+  "pass": true
+ },
+ "clods1": {
+  "query": "mud clods falling and pattering on the ground",
+  "z": 3.61,
+  "verdict": "strong",
+  "p": 0.999,
+  "alts": {
+   "rain on a roof": 0.0,
+   "applause": 0.0,
+   "frying": 0.001
+  },
+  "sounds_like": [
+   "digging in soil",
+   "a can opening",
+   "a match being struck"
+  ],
+  "pass": true
+ },
+ "clods2": {
+  "query": "mud clods falling and pattering on the ground",
+  "z": 3.32,
+  "verdict": "strong",
+  "p": 0.999,
+  "alts": {
+   "rain on a roof": 0.0,
+   "applause": 0.0,
+   "frying": 0.001
+  },
+  "sounds_like": [
+   "a match being struck",
+   "a can opening",
+   "digging in soil"
+  ],
+  "pass": true
+ },
+ "tram": {
+  "query": "a distant train passing",
+  "z": 2.05,
+  "verdict": "weak",
+  "p": 0.144,
+  "alts": {
+   "wind": 0.379,
+   "an airplane overhead": 0.478,
+   "traffic noise": 0.0
+  },
+  "sounds_like": [
+   "being underwater",
+   "a big braam",
+   "a downlifter falling sweep"
+  ],
+  "pass": false
+ },
+ "pebbles": {
+  "query": "small pebbles clicking together",
+  "z": 2.81,
+  "verdict": "plausible",
+  "p": 0.8,
+  "alts": {
+   "a clock ticking": 0.001,
+   "a typewriter": 0.183,
+   "a lighter flicked": 0.015
+  },
+  "sounds_like": [
+   "crisp hi-hats",
+   "a squishy wet squelch",
+   "lego bricks clicking"
+  ],
+  "pass": true
+ },
+ "blast": {
+  "query": "an explosion of earth and mud",
+  "z": 4.68,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "thunder": 0.0,
+   "a wave crashing": 0.0,
+   "a gunshot": 0.0
+  },
+  "sounds_like": [
+   "an explosion",
+   "a deep cinematic whoosh",
+   "a cinematic hit with a long tail"
+  ],
+  "pass": true
+ },
+ "tear": {
+  "query": "flesh tearing wetly",
+  "z": 3.62,
+  "verdict": "strong",
+  "p": 0.064,
+  "alts": {
+   "cloth tearing": 0.106,
+   "paper ripping": 0.829,
+   "a zipper": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "scissors cutting",
+   "a record scratch"
+  ],
+  "pass": false
+ },
+ "stitches": {
+  "query": "flesh tearing wetly",
+  "z": 1.91,
+  "verdict": "no match",
+  "p": 0.011,
+  "alts": {
+   "cloth tearing": 0.116,
+   "paper ripping": 0.867,
+   "a zipper": 0.006
+  },
+  "sounds_like": [
+   "a camera shutter click",
+   "a spacebar press",
+   "scissors cutting"
+  ],
+  "pass": false
+ },
+ "tip1": {
+  "query": "a pointed leg tapping into mud",
+  "z": 1.36,
+  "verdict": "no match",
+  "p": 0.981,
+  "alts": {
+   "a footstep": 0.005,
+   "a knock on wood": 0.0,
+   "a drop of water": 0.014
+  },
+  "sounds_like": [
+   "a camera shutter click",
+   "lego bricks clicking",
+   "crisp hi-hats"
+  ],
+  "pass": true
+ },
+ "tip2": {
+  "query": "a pointed leg tapping into mud",
+  "z": 1.83,
+  "verdict": "no match",
+  "p": 0.753,
+  "alts": {
+   "a footstep": 0.227,
+   "a knock on wood": 0.0,
+   "a drop of water": 0.02
+  },
+  "sounds_like": [
+   "a punchy kick drum pattern",
+   "a punchy impact hit",
+   "a stick swung fast through the air"
+  ],
+  "pass": true
+ },
+ "tip3": {
+  "query": "a pointed leg tapping into mud",
+  "z": 1.24,
+  "verdict": "no match",
+  "p": 0.828,
+  "alts": {
+   "a footstep": 0.009,
+   "a knock on wood": 0.0,
+   "a drop of water": 0.163
+  },
+  "sounds_like": [
+   "a scroll wheel tick",
+   "a camera shutter click",
+   "scissors cutting"
+  ],
+  "pass": true
+ },
+ "tip4": {
+  "query": "a pointed leg tapping into mud",
+  "z": 2.33,
+  "verdict": "weak",
+  "p": 0.977,
+  "alts": {
+   "a footstep": 0.022,
+   "a knock on wood": 0.0,
+   "a drop of water": 0.001
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a punchy kick drum pattern",
+   "a knife chopping on a board"
+  ],
+  "pass": true
+ },
+ "hooks": {
+  "query": "a pointed leg tapping into mud",
+  "z": 1.69,
+  "verdict": "no match",
+  "p": 0.998,
+  "alts": {
+   "a footstep": 0.002,
+   "a knock on wood": 0.0,
+   "a drop of water": 0.0
+  },
+  "sounds_like": [
+   "lego bricks clicking",
+   "a camera shutter click",
+   "digging in soil"
+  ],
+  "pass": true
+ },
+ "step1": {
+  "query": "a pointed leg tapping into mud",
+  "z": 1.57,
+  "verdict": "no match",
+  "p": 0.949,
+  "alts": {
+   "a footstep": 0.001,
+   "a knock on wood": 0.0,
+   "a drop of water": 0.05
+  },
+  "sounds_like": [
+   "a can opening",
+   "a punchy impact hit",
+   "crisp hi-hats"
+  ],
+  "pass": true
+ },
+ "step2": {
+  "query": "a pointed leg tapping into mud",
+  "z": 1.86,
+  "verdict": "no match",
+  "p": 0.949,
+  "alts": {
+   "a footstep": 0.041,
+   "a knock on wood": 0.0,
+   "a drop of water": 0.01
+  },
+  "sounds_like": [
+   "a stick swung fast through the air",
+   "a fast whoosh",
+   "a punchy kick drum pattern"
+  ],
+  "pass": true
+ },
+ "step3": {
+  "query": "a pointed leg tapping into mud",
+  "z": 2.08,
+  "verdict": "weak",
+  "p": 0.991,
+  "alts": {
+   "a footstep": 0.006,
+   "a knock on wood": 0.001,
+   "a drop of water": 0.002
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a knife chopping on a board",
+   "a box lid closing"
+  ],
+  "pass": true
+ },
+ "creak_lift": {
+  "query": "insect legs creaking",
+  "z": 2.54,
+  "verdict": "plausible",
+  "p": 0.998,
+  "alts": {
+   "a door creaking": 0.0,
+   "a frog croaking": 0.0,
+   "a squeaky toy": 0.001
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "a rubber stretch",
+   "scissors cutting"
+  ],
+  "pass": true
+ },
+ "creak_rise": {
+  "query": "insect legs creaking",
+  "z": 3.12,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "a door creaking": 0.0,
+   "a frog croaking": 0.0,
+   "a squeaky toy": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "a rubber stretch",
+   "a record scratch"
+  ],
+  "pass": true
+ },
+ "creak_turn": {
+  "query": "insect legs creaking",
+  "z": 1.98,
+  "verdict": "no match",
+  "p": 0.996,
+  "alts": {
+   "a door creaking": 0.0,
+   "a frog croaking": 0.001,
+   "a squeaky toy": 0.003
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "a record scratch",
+   "scissors cutting"
+  ],
+  "pass": true
+ },
+ "breath": {
+  "query": "a person gasping for breath",
+  "z": 5.42,
+  "verdict": "strong",
+  "p": 0.819,
+  "alts": {
+   "wind": 0.0,
+   "a sigh": 0.181,
+   "a snore": 0.0
+  },
+  "sounds_like": [
+   "a person breathing",
+   "a spray can hissing",
+   "singing vocals"
+  ],
+  "pass": true
+ },
+ "whip": {
+  "query": "a whip lashing through the air",
+  "z": 3.7,
+  "verdict": "strong",
+  "p": 0.94,
+  "alts": {
+   "wind gusting": 0.0,
+   "a car passing": 0.0,
+   "a sword swung": 0.06
+  },
+  "sounds_like": [
+   "a fast whoosh",
+   "a stick swung fast through the air",
+   "a swoosh passing by"
+  ],
+  "pass": true
+ },
+ "fence": {
+  "query": "a metal fence screeching and tearing",
+  "z": 4.49,
+  "verdict": "strong",
+  "p": 0.999,
+  "alts": {
+   "a car crash": 0.0,
+   "a train braking": 0.0,
+   "a person screaming": 0.0
+  },
+  "sounds_like": [
+   "a creaking door",
+   "a balloon squeak",
+   "a kettle whistling"
+  ],
+  "pass": true
+ },
+ "pop1": {
+  "query": "a bone popping",
+  "z": 2.53,
+  "verdict": "plausible",
+  "p": 0.282,
+  "alts": {
+   "a knuckle cracking": 0.715,
+   "a cork popping": 0.003,
+   "a mouse click": 0.0
+  },
+  "sounds_like": [
+   "a mouth pop",
+   "a punchy impact hit",
+   "a suction cup pop"
+  ],
+  "pass": false
+ },
+ "pop2": {
+  "query": "a bone popping",
+  "z": 2.65,
+  "verdict": "plausible",
+  "p": 0.582,
+  "alts": {
+   "a knuckle cracking": 0.411,
+   "a cork popping": 0.007,
+   "a mouse click": 0.0
+  },
+  "sounds_like": [
+   "a punchy impact hit",
+   "a mouth pop",
+   "a suction cup pop"
+  ],
+  "pass": false
+ },
+ "drip": {
+  "query": "a drop of liquid dripping",
+  "z": 1.97,
+  "verdict": "no match",
+  "p": 0.989,
+  "alts": {
+   "a tap on wood": 0.0,
+   "a click": 0.011,
+   "a footstep": 0.0
+  },
+  "sounds_like": [
+   "a mouth pop",
+   "a bubble pop",
+   "a suction cup pop"
+  ],
+  "pass": true
+ },
+ "drip2": {
+  "query": "a drop of liquid dripping",
+  "z": 2.41,
+  "verdict": "weak",
+  "p": 0.983,
+  "alts": {
+   "a tap on wood": 0.0,
+   "a click": 0.016,
+   "a footstep": 0.0
+  },
+  "sounds_like": [
+   "a wooden block hit",
+   "a suction cup pop",
+   "a mouth pop"
+  ],
+  "pass": true
+ },
+ "oil_stretch": {
+  "query": "thick slime stretching and squelching",
+  "z": 3.41,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "a door creaking": 0.0,
+   "a stomach gurgling": 0.0,
+   "rain": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "a record scratch",
+   "a spray can hissing"
+  ],
+  "pass": true
+ },
+ "spear": {
+  "query": "thick slime stretching and squelching",
+  "z": 3.45,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "a door creaking": 0.0,
+   "a stomach gurgling": 0.0,
+   "rain": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "scissors cutting",
+   "an old typewriter"
+  ],
+  "pass": true
+ },
+ "orbs": {
+  "query": "slimy blobs squelching",
+  "z": 4.86,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "boiling water": 0.0,
+   "rain": 0.0,
+   "a stomach gurgling": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "bubbles underwater",
+   "a mouth pop"
+  ],
+  "pass": true
+ },
+ "cleaver": {
+  "query": "slimy blobs squelching",
+  "z": 3.38,
+  "verdict": "strong",
+  "p": 1.0,
+  "alts": {
+   "boiling water": 0.0,
+   "rain": 0.0,
+   "a stomach gurgling": 0.0
+  },
+  "sounds_like": [
+   "a squishy wet squelch",
+   "a bubble pop",
+   "a cork pop"
+  ],
+  "pass": true
+ },
+ "blast_sub": {
+  "query": "a deep low boom",
+  "z": 3.07,
+  "verdict": "strong",
+  "p": 0.013,
+  "alts": {
+   "thunder": 0.0,
+   "a car engine": 0.0,
+   "a bass note": 0.987
+  },
+  "sounds_like": [
+   "a sub bass drop",
+   "a deep sub bass",
+   "a deep cinematic boom"
+  ],
+  "pass": false
+ },
+ "hit_thump": {
+  "query": "a deep low boom",
+  "z": 2.54,
+  "verdict": "plausible",
+  "p": 0.096,
+  "alts": {
+   "thunder": 0.0,
+   "a car engine": 0.0,
+   "a bass note": 0.904
+  },
+  "sounds_like": [
+   "a kick drum",
+   "a punchy kick drum pattern",
+   "a deep sub bass"
+  ],
+  "pass": false
+ },
+ "_knocks_A6": {
+  "query": "knocking on a thick steel door, two knocks",
+  "z": 3.89,
+  "verdict": "strong",
+  "p": 0.772,
+  "alts": {
+   "a footstep on mud": 0.0,
+   "a punch": 0.004,
+   "a drum hit": 0.223
+  },
+  "sounds_like": [
+   "a big drum hit",
+   "a deep cinematic boom",
+   "a heavy thud"
+  ],
+  "pass": true
+ },
+ "_knocks_A38": {
+  "query": "knocking on a thick steel door, two knocks",
+  "z": 4.04,
+  "verdict": "strong",
+  "p": 0.814,
+  "alts": {
+   "a footstep on mud": 0.0,
+   "a punch": 0.006,
+   "a drum hit": 0.18
+  },
+  "sounds_like": [
+   "a big drum hit",
+   "a punchy impact hit",
+   "a heavy thud"
+  ],
+  "pass": true
+ },
+ "_wind": {
+  "query": "wind blowing across an open field",
+  "z": 2.32,
+  "verdict": "weak",
+  "p": 0.799,
+  "alts": {
+   "white noise hiss": 0.191,
+   "a waterfall": 0.01,
+   "traffic noise": 0.0
+  },
+  "sounds_like": [
+   "cloth whipping through the air",
+   "a gust of wind rushing past",
+   "cloth rustling"
+  ],
+  "pass": true
+ }
+}
