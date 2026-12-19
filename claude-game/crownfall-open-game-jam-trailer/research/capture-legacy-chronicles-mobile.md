@@ -17,7 +17,7 @@ Read the numbers as an upper bound, and as a guide to which places this machine 
 | --- | --- | --- | --- | --- | --- |
 | Main menu (Home, Play) | Yes, `:5405` | 1–7 s | Sorcerer idle, motes, tab swings | `legacy/desktop-02-menu-play.png` | Nothing |
 | **My Legacy: Bacúch edition** | Yes, built into the ignored `main game/dist-bacuch/`; serve it (§2.3) | **6 min** at the mobile profile; Ultra did not open in 13 min | Village life, chimney smoke, eagle flight, time-lapse | `legacy/bacuch-mobil-1920-20-shot-4.png`, `-shot-9.png` | A GPU machine for Ultra finals; a CC BY credit line |
-| My Legacy: House Ealdholt village (Elderbloom) | **No.** Needs the private release (176 MB for the desktop). The release asset answered from here (HTTP 302), but nothing was downloaded. | n/a | Full film seam (`__ealdholtFilm`) | none (NoAI: human review only) | The release, plus NoAI handling (§2.4) |
+| House Ealdholt village (Elderbloom) | Out of the trailer (decision of 19 Dec: My Legacy is the Bacúch edition only). Not downloaded. | n/a | n/a | none | n/a (§2.4 kept for reference) |
 | Chronicles: the Atlas | Yes, Home → Chronicles | 38–40 s (11 s on the phone) | The pop-up book opening | `chronicles/desktop-20-chronicles-atlas.png` | Nothing |
 | **Chronicles Library entrance** | Yes | 96 s real time; a held frame 3–7 s | **A designed 6.8 s push through the doors** | `chronicles/sharp-22-entrance-held-3065.png` | Nothing |
 | **Library walk and a book** | Yes | Seconds once inside; 4.5 s per sharp frame | A free camera, a book taken down, leaves turning | `chronicles/sharp-23-hall-nave-from-doors.png`, `sharp-26-book-in-hand.png` | Nothing |
@@ -321,7 +321,7 @@ Notes from the phone runs:
   needed no reset. This is a capture artefact, not seen with plain taps. The game's own `scrollIntoView({inline:
   "center"})` in `Encyclopedia.tsx` (seeking a book in the list view) could in principle do the same on a phone.
   That is untested.
-- **My Legacy on a phone** was not filmed. On this dev server it is the Bannerhold, which is not My Legacy. In the
+- **My Legacy on a phone** (the Bacúch edition) was not filmed: the dev server on 5405 is not the Bacúch build. In the
   Bacúch build, `enterLegacy` calls `window.location.assign("./bacuch/")` from inside the frame, so Bacúch would load
   inside the scaled desktop frame. That is untested on a phone. Battlefield history being desktop-only was expected
   and not checked.
@@ -387,8 +387,8 @@ menu needs `embedded=1`, so it is **not** used. Always enter through the Home ti
 
 ## 7. Recommended trailer moments outside the chess match
 
-In trailer order, after the chess beats. DECISIONS names the focus as "the new My Legacy (the Bacúch edition and the
-House Ealdholt village) and the Chronicles library".
+In trailer order, after the chess beats. My Legacy in this trailer is the Bacúch edition only (19 Dec). The production
+clips filmed from these recommendations are in §8.
 
 1. **The doorway: the Home tab** (`legacy/desktop-03-menu-home.png`). Hover, then click the My Legacy tile and the
    Chronicles tile. This is a 1 s bridge from the chess menu into the other two worlds. It films easily (it is light).
@@ -409,11 +409,49 @@ House Ealdholt village) and the Chronicles library".
    it as a 1–1.5 s cut before the library, or as the Chronicles title card.
 7. **Phone frame:** the menu and a match inside a phone mockup, for the "plays in the browser, even on a phone" beat
    (§4).
-8. **House Ealdholt (Elderbloom):** for now, the existing 30 s film at 720p (v5 used 4.6 s), reviewed only by humans,
-   and mind the FIRST BLOOM camera question. For 1080p: download the release (§2.4), reshoot with `shoot.mjs` on a
-   GPU, and keep it off every AI tool.
 
-**Avoid:** the Bannerhold Legacy screen (not My Legacy, by the creator's ruling); the dense two-page text spreads as
+**Avoid:** the dense two-page text spreads as
 still frames; any real-time screen recording from this SwiftShader machine (it is soft and stuttery); the
 **"La Fêlure Demeure"** track bundled into the Bacúch build.
 
+
+---
+
+## 8. Production shots (24 fps), 19 Dec
+
+Each shot is a PNG sequence in `out/capture/<place>/<shot>/f%05d.png`, kept, and an MP4 next to it
+(`tools/scout/encode.sh`: libx264, crf 16, yuv420p, 24 fps). The phone's 2265x945 frames lose one column and one row in the
+MP4 (yuv420p needs even sizes). Seconds per frame is wall time on this machine (SwiftShader, 4 cores, no GPU): the
+drawing plus the grab. Boot time is not included. Every frame was checked with `tools/scout/framediff.py` (change from
+frame to frame, which flags pops and frozen frames) and by looking at sheets of frames.
+
+| Shot | File | Frames (s) | s per frame | Problems and notes |
+| --- | --- | --- | --- | --- |
+| Library entrance push | `out/capture/chronicles/library-entrance.mp4` | 164 (6.83) | 3.78 | Clean: everything but the entrance hidden, black behind it, no "press" hint. Each frame is held sharp (`.ent[data-hold]` = k/24 s) at full resolution, so it is deterministic. It fades up from black over f0–f7, as the game does. There are no pops; the fastest change is the turn to the bookcase at f133. The composition is the game's own: at the start the lintel sits high, and a 2.39:1 crop would cut the CHRONICLES LIBRARY inscription. |
+| Library nave dolly | `out/capture/chronicles/library-nave.mp4` | 108 (4.50) | 4.97 | Virtual clock plus `crownfall:library-place` each frame: z from −2.0 to −7.2, pitch from 0.10 to 0.17, a 0.3 m rise. Linear, so it cuts in and out at any point. The canvas is a full 1920x1080 on every frame, with no dynamic resolution drop. The change per frame is even (median 5.6, max 6.0): no pops. The nearest chandelier touches the top edge, and a 2.39:1 crop would take its top. |
+| Book taken down, a page turned | `out/capture/chronicles/library-book.mp4` | 110 (4.58) | 4.04 | The arrival pose. E is pressed at f6, the book is in the hands at f51, and ArrowRight is pressed at f77. **At f43–46 the plain pages switch to the typeset reading spread** (the game's reading layer comes in, and the left page turns red) in two steps: cut around it (f0–42 is the take-down, and f47–109 is reading plus the page turn). The f27→28 step is the cover swinging open. |
+| Chronicles Atlas opening | `out/capture/chronicles/chronicles-atlas.mp4` | 90 (3.75) | 0.90 | Only the Atlas canvas is shown (UI hidden, dark ground). The book is closed until f3 and opens with an ease-out to about f46, then settles. **At f75 the map's 3D markers appear in a single frame** (the game shows them once the book can be used): trim at f74 if unwanted. |
+| Bacúch: the whole valley and the castle | `out/capture/legacy/bacuch-valley.mp4` | 120 (5.00) | 3.04 | Bacúch view 9 pushed a tenth of the way in and craned down 6 m, with the castle on its hill. The interface is hidden; the fix is confirmed by `legacy/bacuch-clean-test.png`. Mobile profile, drawn at 904x509 and scaled up to 1920x1080 by the temporal pass, so it is softer than the library. 09:10, a morning haze that lifts a little over the shot. No pops (median change 0.6). Residents walk at 1.15 m/s, the right pace. In this run the virtual `Date.now` returned fractions of a millisecond, and the village store refused them (100 page errors, "Population time and generation must be safe nonnegative integers"). The residents still walked normally, and the fix (whole milliseconds) went into the village run. The village took 9.4 min to load. |
+| Bacúch: a low move through the village | `out/capture/legacy/bacuch-village.mp4` | 96 (4.00) | 3.8 | A slow sideways move along the market fence at eye height (1.8 m), from Crownfall's lakeside view, fov 53. Residents walk through the market at 1.15 m/s and the fence slides past in the foreground. The interface is hidden. Mobile profile at 904x509, as in the valley shot, so it is just as soft. 09:08 in the game. No population errors once `Date.now` was rounded. No pops (median change 4.35, highest 5.25). One resident jumps 0.8 m between f94 and f95 (19.8 m/s), but the jump is not visible in frame. If it shows in the edit, drop the last frame. The village took 6 min to load. |
+| Phone: a capture in a Local Duel (Pixel 7) | `out/capture/mobile/phone-capture.mp4` | 108 (4.50) | 2.7 | The real phone screen with the interface on. Eclipse with the full look package (ultra, 1920x800 drawing buffer, `look: true`). 1. e4 d5 are played off camera, and 2. exd5 at f8. **The duel camera triggers on a phone**: a camera cut at f25 (the one large change, by design), then "Skip fight" and the subtitle "Wait, wait! I'm not ready to die!" The blow lands in the game's grey slow motion at f66–69. **Blood from f72: end the shot by f71** (violence rule in DECISIONS). No keyboard hints, no focus outline. The first drawn frame took 140 s (shaders). |
+| Phone menu still | `out/capture/mobile/pixel-7-menu-clean.png` | 1 | — | 2265x945, the Play tab. No Q/E chips, no Enter/Esc hints (`showHints: false`, plus `.controller-hints` hidden), no focus outline. For the phone-frame composite. |
+
+**How the clocks were held.**
+- **Library entrance:** the entrance's own hold seam.
+- **Nave, book and Atlas:** a virtual clock over `performance.now`, timers and `requestAnimationFrame`, stepped 1/24 s
+  per frame.
+- **Phone:** the chess rig's harness, `tools/capture/harness.mjs`, in the game's frame, stepped as three steps of
+  1/72 s per frame with only the last drawn. The phone's dynamic resolution aims at 60 fps and would cut the picture to
+  78% at a steady 24.
+- **Bacúch:** every page clock is virtual, including `Date.now` (which the village store reads), and the scene is held.
+  Each frame steps Crownfall's clock by 1/24 s, places the camera, and draws one picture with `__sk.turn(1/24)`. Both
+  sides keep the same time, and the residents walk at their real pace.
+
+**Scripts.**
+- `tools/scout/shots-library.mjs` (`SHOTS=entrance|nave|book|atlas`; resumes by frame number)
+- `tools/scout/shots-bacuch.mjs` (`MOVES=valley|village`, `PX=`)
+- `tools/scout/shots-phone.mjs`
+- `tools/scout/encode.sh`
+- `tools/scout/framediff.py`
+
+Run logs: `out/capture/logs/run-shots-*.txt` and `shots-*.json`.

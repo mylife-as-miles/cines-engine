@@ -39,7 +39,7 @@ function virtualClock() {
     st: window.setTimeout.bind(window), ct: window.clearTimeout.bind(window), si: window.setInterval.bind(window), ci: window.clearInterval.bind(window) };
   const C = window.__clock = { virtual: false, vt: 0, vt0: 0, d0: 0, rafs: [], timers: [], id: 1e7, R };
   performance.now = () => (C.virtual ? C.vt : R.now());
-  Date.now = () => (C.virtual ? C.d0 + (C.vt - C.vt0) : R.date());
+  Date.now = () => (C.virtual ? Math.round(C.d0 + (C.vt - C.vt0)) : R.date());      // whole milliseconds, as the village store requires
   window.requestAnimationFrame = (cb) => { if (!C.virtual) return R.raf(cb); const id = ++C.id; C.rafs.push({ id, cb }); return id; };
   window.cancelAnimationFrame = (id) => { C.rafs = C.rafs.filter((entry) => entry.id !== id); R.caf(id); };
   window.setTimeout = (cb, ms = 0, ...a) => { if (!C.virtual || typeof cb !== 'function') return R.st(cb, ms, ...a); const id = ++C.id; C.timers.push({ id, cb, a, due: C.vt + Math.max(0, +ms || 0) }); return id; };

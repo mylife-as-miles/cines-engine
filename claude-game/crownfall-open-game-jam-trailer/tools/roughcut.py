@@ -87,7 +87,7 @@ EDL = [
     # Between the wars: "Between the wars, build a house that outlives you." Chronicles and My Legacy (Bacúch).
     ("vid", "chronicles/library-entrance.mp4", 2.0, 2.60, {}),
     ("vid", BACUCH_FILM, 4.5, 2.80, {}),
-    ("vid", BACUCH_FILM, 11.5, 1.60, {}),
+    ("vid", "chronicles/chronicles-atlas.mp4", 0.40, 1.60, {}),
     ("vid", "chronicles/library-book.mp4", 2.2, 1.80, {}),
     ("vid", BACUCH_FILM, 17.0, 1.70, {}),
     ("still", "mobile/pixel-7-33-match-in-play.png", 0.04, 1.69, {"contain": True, "card": "PLAY IN YOUR BROWSER  ·  DESKTOP & MOBILE"}),
