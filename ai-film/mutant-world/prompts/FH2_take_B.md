@@ -277,4 +277,48 @@ NEGATIVE: two of one character or prop; bodies crossing or merging; extra, missi
 
 | Take | Where and how | Cost | Verdict |
 | --- | --- | --- | --- |
-| (none yet) | | | |
+| B1 | Made by the author on Higgsfield as a 480p draft: 848×480, 24 fps, 45.04 s, 1081 frames, AAC stereo | About 45 credits (the quote) | The author's to give; my check is below |
+
+## My check of take B1 (19 December)
+
+How I checked:
+- cut detection over the whole take;
+- contact sheets at about 70 moments;
+- crops of the legs, of Gaku in the field and of the standoff;
+- take A's last frame beside B's opening;
+- loudness and low bass every 0.25 s;
+- Whisper small, listening for words.
+
+I did not watch it at full speed with sound in a player.
+
+What held:
+- **Cuts:** found at 2.0, 3.2, 8.5, 15.0, 20.8, 24.1, 27.6, 30.1, 34.4 and 39.7 s. Every written cut landed within two frames. There is one extra cut at 10.0 s inside cut 4, from Lucy's back seen close to the side layout.
+- **No opening board:** the take opens on the field.
+- **Lucy's face in cut 9 matches reference 2:** the white lock, the split left brow, the bruise on the left cheek, blood from nose and mouth. Her eyes flood black from 30.3 to 31.8 s, and the veins fork from 32.6 s.
+- **Gaku:** shaved head, indigo trousers, yellow cord, bare feet.
+- **Background animation came out in all three cuts:**
+  - cut 4, 12.0–15.0 s: the place turns under her until the sun is behind her;
+  - cut 6, 21.0–22.2 s: it swings from the sun to the viaduct, with Gaku small beneath it;
+  - cut 10, 35.9–38.2 s: it turns as the drawing widens, and Lucy ends in the right half.
+- **Impact frames:**
+  - the snap, 3.08–3.21 s: a yellow burst with black hooked strokes, three drawings;
+  - the hit, 24.42–24.54 s: a white cross-shaped star on black, then a white burst; colour is back at 24.56 s.
+- **Smears:** the cords bursting out (about 9.0 s) and the whip (23.7 s).
+- **The wrong order in cut 5:** hips, then shoulders, black tissue up the spine, then the chin.
+- **The standoff:** horizon low; Gaku at left in full figure before the torn fence; Lucy at right on the legs; the spear between them; the dead defender in the grass.
+- **Sound:**
+  - the wind fades to near silence at 2.0–2.7 s (−53 to −57 dBFS);
+  - the low hit peaks at 3.25 s;
+  - Whisper found no words;
+  - the peak is −3.0 dBFS.
+
+Faults:
+- **More than four legs in several drawings:** about six at 13.0, 35.9 and 39.0 s, so it reads as a spider. There are four at 11.6 and 22.8 s.
+- **Gaku in cuts 1 and 3 is mid-distance and near the centre,** not small at upper left. He walks slowly away, back to us. So the join from take A's last frame is a cut to a new layout of the same field, not a continuation: A's Lucy is near and large, B's smaller and further off.
+- **The snap's flash is three drawings at 3.08 s,** not 12 from 2.7 s. The low hit starts at 2.75 s, before the flash.
+- **Gaku is not carried through the barrier:** the tips withdraw, and the fence behind him is left buckled.
+- **The ribs knocking back in cut 8** do not show in the stills.
+- **Cut 10: Lucy faces out at the viewer** from 35.9 to 37.4 s. At the standoff's size, her black eyes read like sunglasses.
+- **The barrier is a mesh fence on posts,** not a crash barrier.
+- **An unwritten bass boom** at 39.75 s, on the cut to the standoff.
+- **The hatch in cut 4 is a flat red lid lying in the mud,** not the raised box take A drew.
