@@ -68,13 +68,7 @@ def main():
     nov = lambda t: os.path.join(ROOT, "out", "footage", "captures", t, "take.mp4")
     nov_hud = ",crop=iw/1.42:ih/1.42:(iw-iw/1.42)*0.42:(ih-ih/1.42)*0.6,scale=1920:1080:flags=lanczos," + GRADE
     parts = [
-        ("v4", 0, 324),  # Y01-B02: the embers, Cael, the lone King, the Crown shattering
-        # 0:13.5-0:22: "The King's Gambit offered another way. Sixteen living representatives against sixteen."
-        (clip("g-push", os.path.join(CAP, "chess/moves/move-push-in.mp4"), 0.0, 36, "," + GRADE), 0, 36),
-        (clip("g-open", nov("01-a1-opening-position-wide"), 0.5, 60, nov_hud), 0, 60),
-        (clip("g-kvs", up("violet-night-match.mp4"), 10.0, 48, crop_cards), 0, 48),
-        (clip("g-orbit-board", cards, 12.0, 22, crop_cards), 0, 22),
-        (clip("g-orbit", os.path.join(CAP, "chess/moves/move-orbit-low.mp4"), 0.0, 38, "," + GRADE), 0, 38),
+        ("v4", 0, 528),  # Y01-B04 as the author made them: embers, Cael, the King, the Crown, the armies, the Gambit
         # 0:22-0:30, on Le Roi Muet's downbeat: gameplay (was the Prologue film). EVERY CAPTURE IS A BATTLE /
         # EVERY SPELL, A STORM.
         (clip("g-duel-skull", up("downfall-duel.mp4"), 7.2, 40, hud), 0, 40),
