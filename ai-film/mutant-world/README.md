@@ -10,7 +10,7 @@
 
 ## How it is built
 
-- Text to video on Kling 4.5 Preview, 45 s a take, with no start frame and no reference images.
+- Kling 4.5 Preview, 45 s a take, with no start frame. Take A was text to video; take B adds six reference images cut from take A.
 - The take's own voices and effects, no music. Score and lettering would be added in the edit.
 - Prompts follow the author's AUTEUR template in 2D terms. From take B they use AUTEUR ANIME (`.claude/skills/cines-engine/assets/ai-film/auteur-anime.md`).
 - Decisions are in `design/DECISIONS.md`.
