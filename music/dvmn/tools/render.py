@@ -24,6 +24,8 @@ from scipy.ndimage import minimum_filter1d, uniform_filter1d
 from scipy.signal import butter, fftconvolve, firwin2, lfilter, resample_poly, sosfilt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys; sys.path.insert(0, HERE)
+import sampler as SMP                                     # noqa: E402
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, 'out')
 os.makedirs(OUT, exist_ok=True)
@@ -58,13 +60,15 @@ INST = {
     'Vc': (40, 48, None, 0.42), 'Cb': (50, 48, None, 0.58),
 }
 # per-part balance inside a stem, dB (sent as CC7)
-PART_DB = {'Ob': -10.0, 'Cl': -10.0, 'Fl': -1.0, 'Picc': -4.0, 'Hn24': -3.0, 'Tba': -2.0, 'Vln2': -2.5, 'Vla': -1.5,
+PART_DB = {'Ob': -6.9, 'Cl': -6.9, 'Fl': -1.0, 'Picc': -4.0, 'Hn24': -3.0, 'Tba': -2.0, 'Vln2': -2.5, 'Vla': -1.5,
            'Cb': 0.0, 'W': 0.0, 'M': -1.0}
 TREM = {'Vln1': (20, 44), 'Vln2': (25, 44), 'Vla': (30, 44), 'Vc': (40, 44), 'Cb': (50, 44)}
 PIZZ = {'Vln1': (20, 45), 'Vln2': (25, 45), 'Vla': (30, 45), 'Vc': (40, 45), 'Cb': (50, 45)}
 # the section samples rise slowly (14 dB under full 60 ms in), so a short bowed note hardly speaks: under every
 # staccato stroke goes the same section's pizzicato, 7 dB down, and the bow starts 25 ms early
 BITE_DB, BOW_EARLY = -7.0, 0.025
+# the choir's second section: pan, pitch bend (+-8 cents of a 2-semitone range), delay s
+CHOIR2 = {'W': (-0.55, 330, 0.018), 'M': (0.55, -330, 0.022)}
 # drums: part -> list of (bank, program, key, pan, velocity scale) layers; 'G4'/'B4' on the toms staff = low/high
 KIT = {
     'Toms': {'G4': [(DRUM, 0, 43, 0.10, 1.0), (0, 116, 45, 0.05, 0.55)],
@@ -89,6 +93,99 @@ STEM = {
     'violins': ['Vln1', 'Vln2'],
     'lowstrings': ['Vla', 'Vc', 'Cb'],
 }
+
+# ------------------------------------------------------------------ the recorded orchestra
+# Strings, flutes, clarinet, brass and timpani are played from recordings (tools/sampler.py, bank built by
+# tools/bank.py); the oboes, choir, toms, chudaiko and metals stay on MuseScore General. part, art -> layers of
+# (instrument, articulation, dB, release s, other take): "other take" plays the neighbouring recorded note, so two
+# parts in unison never sound the same recording twice (that would comb-filter)
+STR_SHORT = ('st', 'ac')
+KIT_PAN = {'Chu18': 0.15}
+
+
+def rec_layers(part, key, art):
+    alt = part in ('Vln2', 'Hn24')
+    if part in ('Vln1', 'Vln2'):
+        if art in STR_SHORT:
+            return [('violins', 'detache', -3.5, 0.12, alt)] + ([('cello_spic', 'spic', -9.5, 0.15, alt)] if key <= 77 else [])
+        if art == '':
+            return [('violins', 'legato', 0.0, None, alt)]
+    if part == 'Vla' and art in STR_SHORT:
+        return [('cello_spic', 'spic', 0.0, 0.15, False), ('violins', 'detache', -5.0, 0.12, True)]
+    if part == 'Vc' and art in STR_SHORT:
+        return [('cello_spic', 'spic', 0.0, 0.15, False), ('cello', 'detache', -5.0, 0.12, False)]
+    if part == 'Cb' and art in STR_SHORT:
+        return [('contrabass', 'detache', 0.0, 0.12, False), ('cello_spic', 'spic', -5.0, 0.15, True)]
+    if part in ('Vc', 'Cb') and art == 'cl':                 # col legno: a light spiccato; the stick's wood is a kit
+        return [('cello_spic', 'spic', 4.0, 0.08, part == 'Cb')]
+    one = {'Fl': 'flute', 'Picc': 'flute', 'Cl': 'clarinet', 'Hn13': 'horn', 'Hn24': 'horn', 'Tbn': 'trombone',
+           'Tba': 'tuba'}
+    if part in one:
+        return [(one[part], 'legato', 0.0, None, alt)]
+    if part == 'Tpt':
+        return [('trumpet', 'detache', 0.0, 0.15, False)]
+    if part == 'Timp':
+        return [('timpani', 'hit', 0.0, None, False)]
+    if part == 'Chu18':                                       # under the chudaiko: the concert bass drum
+        return [('bassdrum', 'hit', -3.0, None, False)]
+    if art == 'trem' and part in TREM:
+        return [({'Vc': 'cello', 'Cb': 'contrabass'}.get(part, 'violins'), 'legato', 0.0, None, part == 'Vln2')]
+    return []
+
+
+def recorded(part, art):
+    return bool(rec_layers(part, 60, art)) and part != 'Chu18'
+
+
+# a sampled note sounds a little after the recording starts: legato bows start early, detached strokes a touch
+EARLY = {'legato': 0.03, 'detache': 0.008, 'spic': 0.0, 'hit': 0.0}
+INS = None
+
+
+def rec(parts, ev, L):
+    """the recorded instruments of one stem, mixed to stereo"""
+    global INS
+    INS = INS or SMP.load()
+    buf = np.zeros((L, 2), np.float32)
+    r = np.random.default_rng(11)
+    for part, t0, t1, key, vel, art in ev:
+        if part not in parts:
+            continue
+        pan = INST.get(part, (0, 0, None, 0.0))[3] if part in INST else KIT_PAN.get(part, 0.0)
+        for inst, mode, gdb, release, alt in rec_layers(part, key, art):
+            I = INS[inst]
+            dur = max(0.05, t1 - t0)
+            if part == 'Timp':
+                if art == 'roll':                            # strokes at 14 a second, swelling into the next bar
+                    n = max(4, int((t1 - t0) * 14))
+                    for i in range(n):
+                        v = int(np.clip(vel * (0.5 + 0.5 * i / (n - 1)), 1, 127))
+                        y = I.note(key, 0.25, v, 'hit', release=0.35, rng=r)
+                        SMP.mix_in(buf, y, t0 + i / 14 + r.normal(0, 0.004), pan, 0.8, -8.0)
+                    continue
+                dur = 1.6
+            if inst == 'bassdrum':
+                dur, vel = 0.9, int(vel * 0.75)
+            y = I.note(key, dur, vel, mode, release=release, rng=r, alt=alt)
+            if art == 'trem':
+                y = tremolo(y, t0, r)
+            SMP.mix_in(buf, y, t0 - EARLY[mode], pan, 0.8, PART_DB.get(part, 0.0) + gdb)
+    return buf
+
+
+def tremolo(y, t0, r):
+    """bowed tremolo from a sustained note: uneven strokes about 13 a second; bar 58 p < mf, bar 59 mf dim."""
+    n = len(y); t = np.arange(n) / SR
+    f = 6.5 + 0.6 * np.sin(2 * np.pi * 0.7 * t + r.uniform(0, 6))
+    ph = 2 * np.pi * np.cumsum(f) / SR + r.uniform(0, 6)
+    m = 0.55 + 0.45 * np.abs(np.sin(ph)) ** 0.7
+    b = (t0 - LEAD) / SPB
+    if b < 58 * 4 - 2:
+        env = 10 ** ((-12 + 12 * np.clip(t / max(t[-1] - 0.3, 0.1), 0, 1) ** 1.5) / 20)
+    else:
+        env = 10 ** ((-20 * np.clip(t / max(t[-1], 0.1), 0, 1) ** 1.2) / 20)
+    return y * (m * env)[:, None].astype(np.float32)
+
 
 # ------------------------------------------------------------------ performance
 # how long a staccato note sounds (fraction of its written length), legato overlap for held lines
@@ -150,6 +247,8 @@ class Song:
             self.msgs.append((0.0, 2, c, mido.Message('control_change', channel=c, control=7,
                                                           value=int(round(127 * 10 ** (key[3] / 40))))))
             self.msgs.append((0.0, 2, c, mido.Message('control_change', channel=c, control=11, value=127)))
+            if len(key) > 4 and key[4]:
+                self.msgs.append((0.0, 2, c, mido.Message('pitchwheel', channel=c, pitch=int(key[4]))))
         return self.ch[key]
 
     def note(self, key, t0, t1, note, vel):
@@ -209,8 +308,15 @@ def build(parts, ev):
                 tt = t0 + i / 16 + rng.normal(0, 0.006)
                 s.drum(48, tt, tt + 0.2, 30 if i % 2 else 59, int(np.clip(22 + 70 * x ** 1.6 + rng.normal(0, 4), 10, 110)))
             continue
+        if recorded(part, art):
+            if art == 'cl':                           # col legno: the wood of the stick (the note is recorded)
+                s.drum(48, t0, t0 + 0.1, 31, int(vel * 0.55))
+            continue
         bank, prog, _, pan = INST[part]
         vol = PART_DB.get(part, 0.0)
+        if part in CHOIR2:                            # a second, slightly detuned section, a hair late and wider
+            pan2, bend, dly = CHOIR2[part]
+            s.note((bank, prog, pan2, vol - 3.0, bend), t0 + dly, t1 + dly, key, int(vel * 0.92))
         if art == 'trem':
             bank, prog = TREM[part]
         if art == 'cl':
@@ -301,24 +407,28 @@ def width(x, w):
     return np.stack([m + s, m - s], 1)
 
 
-# stem: level dB, hall send, highpass Hz, EQ points, stereo width
+# stem: level dB, hall send, highpass Hz, EQ points, stereo width. The levels put every section back at the balance
+# the soundfont version had, measured per section in LUFS (the recordings are levelled far hotter than the soundfont)
 BUS = {
-    'violins':    (1.5, 0.55, 140, [(200, -1), (400, -1.5), (2500, 1.0), (6000, 1.5), (11000, 0), (16000, -4)], 1.1),
-    'lowstrings': (0.5, 0.45, 35, [(60, 1), (250, -1), (500, -1.5), (3000, 1), (9000, 0), (15000, -4)], 1.0),
-    'winds':      (-2.0, 0.60, 200, [(400, -1), (3000, 1), (9000, 0.5), (15000, -3)], 0.9),
-    'horns':      (-5.0, 0.70, 70, [(250, 0.5), (600, -1), (1800, 0.5), (6000, -1)], 0.9),
-    'trumpet':    (-7.0, 0.55, 150, [(500, -1), (1500, 0.5), (4000, 1), (9000, -1)], 0.8),
-    'lowbrass':   (-12.0, 0.50, 35, [(70, 1), (200, 0), (500, -1.5), (1500, 1), (5000, -1)], 0.8),
-    'timpani':    (-3.0, 0.55, 30, [(60, 1.5), (300, -1.5), (2500, 1)], 0.7),
+    'violins':    (-7.3, 0.55, 140, [(200, -1), (400, -1.5), (2500, 1.0), (6000, 1.5), (11000, 0), (16000, -4)], 1.1),
+    'lowstrings': (-10.6, 0.45, 35, [(60, 1), (250, -1), (500, -1.5), (3000, 0.5), (6000, -2), (10000, -6), (15000, -9)], 1.0),
+    'winds':      (-7.1, 0.60, 200, [(400, -1), (3000, 1), (9000, 0.5), (15000, -3)], 0.9),
+    'horns':      (-10.9, 0.70, 70, [(250, 0.5), (600, -1), (1800, 0.5), (6000, -1)], 0.9),
+    'trumpet':    (-13.4, 0.55, 150, [(500, -1), (1500, 0.5), (4000, 1), (9000, -1)], 0.8),
+    'lowbrass':   (-15.9, 0.50, 35, [(70, 1), (200, 0), (500, -1.5), (1500, 1), (5000, -1)], 0.8),
+    'timpani':    (-4.6, 0.55, 30, [(60, 1.5), (300, -1.5), (2500, 1)], 0.7),
     'toms':       (5.0, 0.45, 40, [(80, 1.5), (250, -1), (500, -2), (3000, 1.0), (9000, 0)], 1.0),
     'taiko':      (2.0, 0.50, 30, [(60, 2), (250, -1), (500, -2), (3000, 1.0), (9000, 0)], 1.1),
     'metals':     (1.0, 0.50, 250, [(500, -2), (4000, 0), (9000, 1), (14000, 0)], 1.2),
-    'choir':      (-0.5, 0.75, 110, [(250, -1), (600, -1.5), (2500, 1.5), (5000, 1), (10000, -1)], 1.15),
+    'choir':      (-1.9, 0.75, 110, [(250, -1), (600, -1.5), (2500, 1.5), (5000, 1), (10000, -1)], 1.15),
 }
 
 
 # minimum-phase lowpass per stem (no pre-ring on hits): the Standard-kit toms carry a bright stick click
 SOFTEN = {'toms': 5000}
+# a percussion bus's sharpest peaks taken down on the bus itself (dB), so the master limiter does not duck the
+# whole orchestra on every recorded timpani stroke
+TAME = {'timpani': 4.0}
 
 
 METER = pyln.Meter(SR)
@@ -335,13 +445,18 @@ def main():
     dry = np.zeros((L, 2), np.float32); wet = np.zeros((L + len(ir), 2), np.float32)
     stems = {}
     for name, parts in STEM.items():
-        x = fluid(build(set(parts), ev), name, end_t)
+        song = build(set(parts), ev)
+        x = fluid(song, name, end_t) if song.msgs else np.zeros((L, 2), np.float32)
         x = np.pad(x, ((0, max(0, L - len(x))), (0, 0)))[:L]
+        x = x + rec(set(parts), ev, L)
         lvl, send, hpf, pts, w = BUS[name]
         x = hp(x, hpf, 2)
         if name in SOFTEN:                                  # the drum-kit tom's 3 ms stick click
             x = lp(x, SOFTEN[name], 2)
         x = eq(x, pts) * 10 ** (lvl / 20)
+        if name in TAME:
+            pk = 20 * np.log10(tp_env(x).max() + 1e-12)
+            x = x * limit(x, pk - TAME[name], rel=0.08)[:, None]
         x = width(x, w)
         snd = hp(x, 160, 2)
         y = fftconvolve(snd, ir, axes=0).astype(np.float32) * send
