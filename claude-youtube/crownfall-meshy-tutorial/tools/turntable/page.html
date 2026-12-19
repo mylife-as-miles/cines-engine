@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#14110e;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const W = 1920, H = 1080;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const BG = 0x14110e;
+const loader = new GLTFLoader();
+const load = (u) => new Promise((res, rej) => loader.load(u, res, undefined, rej));
+
+let scene, camera, spinners = [], mixer = null, action = null, clipDur = 3, job = null, orbitCam = null;
+
+function lights(scene, h) {
+  scene.add(new THREE.HemisphereLight(0xfff1dc, 0x1a120a, 0.55));
+  const key = new THREE.DirectionalLight(0xffe2bd, 2.6);
+  key.position.set(-2.2 * h, 2.4 * h, 2.6 * h); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xbfcde0, 0.45);
+  fill.position.set(2.5 * h, 0.8 * h, 2.0 * h); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffc98a, 3.2);
+  rim.position.set(1.6 * h, 1.8 * h, -2.8 * h); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight(0xd9b8ff, 1.4);
+  rim2.position.set(-2.0 * h, 1.2 * h, -2.4 * h); scene.add(rim2);
+}
+
+function floor(scene, r) {
+  // soft warm pool of light under the figure, fading into the background
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grd.addColorStop(0, 'rgba(70,52,34,0.85)'); grd.addColorStop(0.55, 'rgba(40,30,20,0.45)'); grd.addColorStop(1, 'rgba(20,17,14,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.001; scene.add(m);
+}
+
+function normalise(obj) {
+  // put feet on y=0, centre on x/z, return height
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj, true);
+  const size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  const pivot = new THREE.Group();
+  obj.position.sub(new THREE.Vector3(ctr.x, box.min.y, ctr.z));
+  pivot.add(obj);
+  return { pivot, h: size.y, w: Math.max(size.x, size.z) };
+}
+
+function makeWire(root) {
+  const gold = new THREE.MeshBasicMaterial({ color: 0xe0b45a, wireframe: true, transparent: true, opacity: 0.9, toneMapped: false });
+  const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
+  meshes.forEach(o => {
+    {
+      o.material = new THREE.MeshStandardMaterial({ color: 0x1b1612, roughness: 0.9, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+      const w = new THREE.Mesh(o.geometry, gold); o.add(w);
+    }
+  });
+}
+
+function frameCam(h, w, fill, aspect) {
+  const fov = 30;
+  camera = new THREE.PerspectiveCamera(fov, aspect, 0.01, 1000);
+  const t = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+  const dH = (h / fill) / (2 * t);
+  const dW = (w / 0.9) / (2 * t * aspect);
+  const d = Math.max(dH, dW);
+  return d;
+}
+
+window.setup = async (j) => {
+  job = j; spinners = []; mixer = null; orbitCam = null;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(BG);
+  const aspect = W / H;
+  if (j.type === 'lineup') {
+    const gl = await Promise.all(j.files.map(load));
+    const items = gl.map(g => normalise(g.scene));
+    const hMax = Math.max(...items.map(i => i.h));
+    const gap = hMax * 0.62;
+    items.forEach((it, i) => { it.pivot.position.x = (i - (items.length - 1) / 2) * gap; scene.add(it.pivot); spinners.push(it.pivot); });
+    const total = gap * (items.length - 1) + hMax * 0.6;
+    lights(scene, hMax); floor(scene, total * 0.75);
+    const d = frameCam(hMax, total, 0.62, aspect);
+    camera.position.set(0, hMax * 0.32, d); camera.lookAt(0, hMax * 0.48, 0);
+    return { n: items.length, h: hMax };
+  }
+  if (j.type === 'anim') {
+    const [rig, clipG] = await Promise.all([load(j.rig), load(j.clip)]);
+    const it = normalise(rig.scene);
+    scene.add(it.pivot);
+    const clip = clipG.animations[0];
+    // hold the figure on its spot: drop root-motion translation on the hips (x/z), keep the bob
+    const hipsName = clip.tracks.find(t => /hips/i.test(t.name) && t.name.endsWith('.position'));
+    if (hipsName) {
+      const v = hipsName.values; const x0 = v[0], z0 = v[2];
+      for (let i = 0; i < v.length; i += 3) { v[i] = x0; v[i + 2] = z0; }
+    }
+    mixer = new THREE.AnimationMixer(rig.scene);
+    action = mixer.clipAction(clip); action.play();
+    clipDur = clip.duration;
+    it.pivot.rotation.y = j.yaw ?? 0.5;
+    lights(scene, it.h); floor(scene, it.h * 1.4);
+    const d = frameCam(it.h, it.w, 0.66, aspect);
+    camera.position.set(0, it.h * 0.34, d); camera.lookAt(0, it.h * 0.5, 0);
+    orbitCam = { d, h: it.h };
+    const bound = clip.tracks.filter(t => rig.scene.getObjectByName(t.name.split('.')[0])).length;
+    return { h: it.h, dur: clipDur, tracks: clip.tracks.length, bound };
+  }
+  const g = await load(j.file);
+  if (j.type === 'wire') makeWire(g.scene);
+  const it = normalise(g.scene);
+  scene.add(it.pivot); spinners.push(it.pivot);
+  lights(scene, it.h); floor(scene, it.h * 1.4);
+  const d = frameCam(it.h, it.w, 0.70, aspect);
+  camera.position.set(0, it.h * 0.34, d); camera.lookAt(0, it.h * 0.5, 0);
+  return { h: it.h, w: it.w };
+};
+
+window.renderFrame = (f, nFrames) => {
+  const u = f / nFrames;
+  const a = u * Math.PI * 2 + (job.start ?? 0.6);
+  for (const s of spinners) s.rotation.y = a;
+  if (mixer) {
+    const t = (f / 24) % clipDur;
+    mixer.setTime(t);
+    if (orbitCam) { // gentle 30-degree arc around the figure
+      const th = -0.26 + 0.52 * u;
+      camera.position.set(Math.sin(th) * orbitCam.d, orbitCam.h * 0.34, Math.cos(th) * orbitCam.d);
+      camera.lookAt(0, orbitCam.h * 0.5, 0);
+    }
+  }
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/jpeg', 0.93);
+};
+window.ready = true;
+</script></body></html>

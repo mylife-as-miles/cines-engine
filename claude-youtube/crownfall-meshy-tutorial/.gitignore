@@ -1,0 +1,5 @@
+out/
+cartoon/out/
+cartoon/media/
+tools/turntable/*.jpg
+__pycache__/

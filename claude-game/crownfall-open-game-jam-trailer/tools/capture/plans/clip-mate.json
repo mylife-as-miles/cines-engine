@@ -1,0 +1,24 @@
+{
+ "note": "Production clip, 24 fps: the checkmate 17. Rd8# (ply 33), 2.5 s in the game's cameras: the ring of light, Aethelgard's sun finisher and the start of the whiteout; then the downfall stills, the fallen Solforiz King at the skull.",
+ "shots": [
+  {
+   "name": "clip-mate",
+   "ply": 33,
+   "t": 8.3,
+   "frames": 60,
+   "note": "the ring round the mated King, the finisher's sun, the whiteout"
+  },
+  {
+   "name": "06c-downfall-kneel",
+   "ply": 33,
+   "t": 15.5,
+   "note": "the downfall: the fallen King at the skull under the eclipse"
+  },
+  {
+   "name": "06c2-downfall-kneel",
+   "ply": 33,
+   "t": 16.5,
+   "note": "the downfall, a second later"
+  }
+ ]
+}

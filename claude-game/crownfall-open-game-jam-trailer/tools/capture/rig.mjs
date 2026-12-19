@@ -28,9 +28,8 @@
 //   --preroll <n>        frames drawn (not kept) before each shot's first frame (default 1)
 //   --only a,b           take only the named shots
 //   --profile            time every WebGL call and the clock's steps while fast-forwarding; printed with each ply
-//   --lean-ff            while fast-forwarding, also skip the main view's clears and MSAA resolves (nothing of it is shown)
-//   --lean-ff-from <ply> the same from that ply on (to compare the two in one run)
-//   --no-coalesce        do not hold back texture re-uploads while fast-forwarding (see coalesceUploads)
+//   --no-lean-ff         while fast-forwarding, keep the main view's clears and MSAA resolves (default: skipped, see below)
+//   --lean-ff-from <ply> skip them only from that ply on (to compare the two in one run)
 //   --setting 1|2        the arena: 1 Eclipse (scene-01, default) or 2 Violet Night (scene-02)
 //   --angle <backend>    Chromium's GL backend: swiftshader (default, software, this machine has no GPU); on a
 //                        machine with a GPU try gl, vulkan, d3d11 or metal, or "default" for Chromium's own choice
@@ -72,8 +71,7 @@ const SEED = +arg('seed', '1858');
 const ANGLE = arg('angle', 'swiftshader');
 const SETTING = arg('setting', '1');
 const PROFILE = flag('profile');
-const LEAN_FROM = arg('lean-ff-from', null) ?? (flag('lean-ff') ? '0' : null);
-const COALESCE = !flag('no-coalesce');
+const LEAN_FROM = arg('lean-ff-from', null) ?? (flag('no-lean-ff') ? null : '0');
 const SETTING_NAME = { 1: 'Setting 1 Eclipse (scene-01)', 2: 'Setting 2 Violet Night (scene-02)' }[SETTING];
 const GAME = JSON.parse(await readFile(resolve(arg('game', join(HERE, 'games/opera.json'))), 'utf8'));
 const PLAN = JSON.parse(await readFile(resolve(arg('plan', join(HERE, 'plans/stills.json'))), 'utf8'));
@@ -100,7 +98,6 @@ page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
 page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) errors.push(`${message.type()}: ${message.text().slice(0, 300)}`); });
 const prefs = { quality: QUALITY, automaticGraphics: false, renderScale: 100, frameLimit: 0, motion: true, volume: 65, violence: VIOLENCE, fullscreen: false, subtitles: true };
 await page.addInitScript(initScript, { prefs, gpuName: GPU_NAME === 'none' ? null : GPU_NAME, seed: SEED });
-if (COALESCE) await page.addInitScript(coalesceUploads);
 
 // ---------------------------------------------------------------- page-side helpers
 /** Steps the clock frame by frame. Each frame: the camera pose for it, its draws on or off, one step of 1/fps, then
@@ -114,7 +111,6 @@ async function advance({ count, draw = false, poses = null, grab = false, stop =
     const read = () => { const s = e.controller.getSnapshot(); return { plies: s.sanList.length, busy: !!s.busy, status: s.status, vt: (C.vt - C.vt0) / 1000 }; };
     let done = 0, image = null, stepMs = 0;
     const started = C.R.now();
-    if (draw) window.__flushUploads?.();
     for (let i = 0; i < count; i += 1) {
       window.__rigCam = poses ? poses[Math.min(i, poses.length - 1)] : null;
       window.__skipDraws = !draw;
@@ -137,7 +133,6 @@ async function advance({ count, draw = false, poses = null, grab = false, stop =
 async function ffReport() {
   const out = ff.frames ? `ff ${ff.frames} frames ${(ff.ms / ff.frames).toFixed(0)} ms/frame (step ${(ff.stepMs / ff.frames).toFixed(0)})` : 'ff 0';
   let gl = '';
-  if (COALESCE) { const u = await page.evaluate(() => { const S = window.__uploads; const r = { held: S.held, sent: S.sent, flushes: S.flushes }; S.held = S.sent = S.flushes = 0; return r; }); gl += ` uploads held ${u.held} sent ${u.sent} flushes ${u.flushes}`; }
   if (PROFILE) {
     const top = await page.evaluate(() => { const p = window.__glProfile ?? {}; window.__glProfile = {}; return Object.entries(p).sort((a, b) => b[1][0] - a[1][0]).slice(0, 8); });
     gl = ' gl ' + top.map(([name, [ms, n]]) => `${name} ${(ms / Math.max(1, ff.frames)).toFixed(1)}ms/f x${(n / Math.max(1, ff.frames)).toFixed(0)}`).join(', ');
@@ -155,65 +150,6 @@ const setFraming = (framing, crests) => page.evaluate(({ framing, crests, canvas
   if (framing !== 'clean' && style) style.remove();
   window.__crownfallMatchEngine?.setRankBadges(crests);
 }, { framing, crests, canvas: CANVAS });
-/**
- * While the rig fast-forwards, the game still re-uploads some small textures every frame (a skinned figure's bone
- * matrices, the lava emitters: about 36 full-size texSubImage2D calls a frame). Their draws are skipped, so ANGLE
- * keeps every upload staged until the texture is next drawn with, and the first drawn frame after a long
- * fast-forward then replays them all on SwiftShader's single queue thread: the sun spell's first frame took 12.7 min
- * after 766 skipped frames. Only the last full upload of a texture matters, so while fast-forwarding a full-size
- * upload is held back (its data copied) and replaced by the next; held uploads are sent, in order and with their
- * unpack state, before anything really draws, before any other upload to that texture and before every drawn frame.
- * Partial uploads and uploads from buffers or images pass straight through. --no-coalesce turns it off.
- */
-function coalesceUploads() {
-  const proto = WebGL2RenderingContext.prototype, PIXEL_UNPACK = 0x88EC, TEX2D = 0x0DE1;
-  const original = Object.fromEntries(['activeTexture', 'bindTexture', 'pixelStorei', 'bindBuffer', 'texStorage2D', 'texImage2D', 'texSubImage2D', 'deleteTexture', 'generateMipmap',
-    'copyTexSubImage2D', 'drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements'].map((name) => [name, proto[name]]));
-  // Bindings and unpack state are tracked per context from the page's start (installed as an init script), so a held
-  // upload is sent to the right texture and every binding is put back as the game's renderer left it.
-  const contexts = new WeakMap();
-  const of = (gl) => { let c = contexts.get(gl); if (!c) contexts.set(gl, c = { unit: 0x84C0, bound: new Map(), unpack: new Map(), pbo: null }); return c; };
-  const S = window.__uploads = { pending: new Map(), sizes: new WeakMap(), held: 0, sent: 0, flushes: 0 };
-  const DEFAULTS = new Map([[0x0CF5, 4], [0x9243, 0x9244]]);   // UNPACK_ALIGNMENT, UNPACK_COLORSPACE_CONVERSION_WEBGL
-  const send = (gl, tex, p) => {
-    const c = of(gl), previous = c.bound.get(`${c.unit}:${p.args[0]}`) ?? null, before = new Map(c.unpack);
-    if (c.pbo) original.bindBuffer.call(gl, PIXEL_UNPACK, null);
-    for (const [k, v] of p.unpack) if (before.get(k) !== v) original.pixelStorei.call(gl, k, v);
-    original.bindTexture.call(gl, p.args[0], tex);
-    original.texSubImage2D.apply(gl, p.args);
-    original.bindTexture.call(gl, p.args[0], previous);
-    for (const [k, v] of p.unpack) if (before.get(k) !== v) original.pixelStorei.call(gl, k, before.has(k) ? before.get(k) : DEFAULTS.get(k) ?? 0);
-    if (c.pbo) original.bindBuffer.call(gl, PIXEL_UNPACK, c.pbo);
-    S.sent += 1;
-  };
-  const sendTex = (gl, tex) => { const p = tex && S.pending.get(tex); if (p) { S.pending.delete(tex); send(gl, tex, p); } };
-  window.__flushUploads = () => { if (!S.pending.size) return; const all = [...S.pending]; S.pending.clear(); for (const [tex, p] of all) send(p.gl, tex, p); S.flushes += 1; };
-  const boundTex = (gl, target) => { const c = of(gl); return c.bound.get(`${c.unit}:${target}`); };
-  proto.activeTexture = function (unit) { of(this).unit = unit; return original.activeTexture.call(this, unit); };
-  proto.bindTexture = function (target, tex) { const c = of(this); c.bound.set(`${c.unit}:${target}`, tex); return original.bindTexture.call(this, target, tex); };
-  proto.pixelStorei = function (name, value) { of(this).unpack.set(name, value); return original.pixelStorei.call(this, name, value); };
-  proto.bindBuffer = function (target, buffer) { if (target === PIXEL_UNPACK) of(this).pbo = buffer; return original.bindBuffer.call(this, target, buffer); };
-  proto.texStorage2D = function (target, levels, format, width, height) { const tex = boundTex(this, target); if (tex) { sendTex(this, tex); S.sizes.set(tex, [width, height]); } return original.texStorage2D.call(this, target, levels, format, width, height); };
-  proto.texImage2D = function (...a) { const tex = boundTex(this, a[0]); if (tex) { sendTex(this, tex); if (a.length >= 9 && a[1] === 0) S.sizes.set(tex, [a[3], a[4]]); else if (a[1] === 0) S.sizes.delete(tex); } return original.texImage2D.apply(this, a); };
-  proto.texSubImage2D = function (...a) {
-    const [target, level, x, y, width, height, , , source] = a;
-    const tex = boundTex(this, target), size = tex && S.sizes.get(tex);
-    if (window.__skipDraws && size && target === TEX2D && level === 0 && x === 0 && y === 0 && width === size[0] && height === size[1] && !of(this).pbo && ArrayBuffer.isView(source) && !(source instanceof DataView) && a.length <= 10) {
-      const args = a.slice(); args[8] = new source.constructor(source);
-      S.pending.set(tex, { gl: this, args, unpack: new Map(of(this).unpack) });
-      S.held += 1;
-      return undefined;
-    }
-    sendTex(this, tex);
-    return original.texSubImage2D.apply(this, a);
-  };
-  proto.generateMipmap = function (target) { sendTex(this, boundTex(this, target)); return original.generateMipmap.call(this, target); };
-  proto.copyTexSubImage2D = function (...a) { sendTex(this, boundTex(this, a[0])); return original.copyTexSubImage2D.apply(this, a); };
-  proto.deleteTexture = function (tex) { S.pending.delete(tex); return original.deleteTexture.call(this, tex); };
-  for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
-    proto[name] = function (...a) { if (S.pending.size && !(window.__skipDraws && window.__inMain)) window.__flushUploads(); return original[name].apply(this, a); };
-  }
-}
 /** Whether the match runs the battlefield look (main game/public/gameport-look): the engine's look pipeline, the look's
  *  DEV hook (its setting and quality knobs), and the stats the look reports into the HUD (board model, pixels). */
 const lookState = () => page.evaluate(() => {
@@ -286,6 +222,9 @@ try {
   await page.waitForTimeout(3000);
   take.timings.loadSeconds = (Date.now() - t0) / 1000;
   lap('match ready');
+  // Take the clock now: until then the match draws in real time, and under the look each frame takes seconds, so every
+  // setup call below would wait for one. Nothing between here and the first step moves the game.
+  await page.evaluate(() => window.__clock.go());
   const setup = await page.evaluate(({ rotate }) => {
     const e = window.__crownfallMatchEngine;
     e.autoAdjusted = true;          // no automatic step down from Extra High when the frame rate is low (sampleFps)
@@ -319,8 +258,12 @@ try {
   });
   if (LEAN_FROM !== null) await page.evaluate((now) => {
     window.__leanFF = now;
-    // Nothing the main view draws while fast-forwarding is shown, so its clears and MSAA resolves can go too. Mipmaps
-    // and uploads still run: a texture first used in a skipped frame must be whole when it is drawn.
+    // Nothing the main view draws while fast-forwarding is shown, so its clears and MSAA resolves can go too. This is
+    // not a small saving: under the look a skipped frame still clears and resolves the full-size MSAA scene target and
+    // the glare's targets, ANGLE keeps those commands until something is drawn and presented, and the first drawn
+    // frame after a long fast-forward then runs them all on SwiftShader's single queue thread: about 1 s per skipped
+    // frame (the sun spell's first frame took 12.7 min after 766 skipped frames). Mipmaps and uploads still run: a
+    // texture first used in a skipped frame must be whole when it is drawn.
     const proto = WebGL2RenderingContext.prototype;
     for (const name of ['clear', 'clearBufferfv', 'clearBufferiv', 'clearBufferuiv', 'clearBufferfi', 'blitFramebuffer']) {
       const hooked = proto[name];
@@ -337,13 +280,12 @@ try {
     }
   });
   take.setup = setup;
-  take.fastForward = { leanFromPly: LEAN_FROM === null ? null : +LEAN_FROM, coalesceUploads: COALESCE };
+  take.fastForward = { leanFromPly: LEAN_FROM === null ? null : +LEAN_FROM };
   take.look = { ...(await lookState()), unavailableWarning: errors.some((e) => /battlefield look unavailable/.test(e)) };
   lap(`look ${JSON.stringify(take.look)}`);
   if (!take.look.active || take.look.unavailableWarning) console.warn('WARNING: the battlefield look is not running: the baked arena is staged instead');
   lap(`setup ${JSON.stringify(setup)}`);
   if (setup.preset !== QUALITY || (setup.bypassed && !setup.look) || setup.safeMode || setup.fallbackStage) console.warn('WARNING: the match is not at the asked quality or has fallen back', setup);
-  await page.evaluate(() => window.__clock.go());
 
   // The timeline: one frame at a time on the virtual clock. Move n is played at moveFrame[n]; a shot of ply n starts
   // round(t * fps) frames after it.

@@ -1,0 +1,6 @@
+{
+ "note": "Production clip, 24 fps: the Aethelgard Knight's vault on ink wings (10. Nxb5), 3 s in the game's duel cameras.",
+ "shots": [
+  { "name": "clip-knight", "ply": 19, "t": 1.5, "frames": 72, "note": "the duel camera cuts in, the Knight vaults on ink wings against the eclipse, the blow" }
+ ]
+}

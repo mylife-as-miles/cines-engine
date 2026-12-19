@@ -1,36 +1,29 @@
 # Chess capture: rig, test stills and timing
 
-Crownfall Open Game Jam trailer, capture lead, 2026-12-19.
+Crownfall Open Game Jam trailer, capture lead, 2026-12-19. Phase 1 (sections 1 to 9) was shot without the
+battlefield look; phase 2 (section 10) re-shoots with it, now installed.
 
 Game repository `/home/user/crownfall`, branch `claude/ecstatic-volta-9z6dfh`, HEAD `5397ab15`. It was read only:
-nothing in it was edited. The desktop game was served by the Vite dev server on `http://127.0.0.1:5405/`. The arena is
-`main game/public/gameport/scene-01`. The machine has 4 cores, 15.7 GB of RAM and no GPU, so Chromium 158 drew with
-SwiftShader (WebGL2 in software).
+nothing in it was edited. The desktop game was served by the Vite dev server on `http://127.0.0.1:5405/`. The arenas
+are `main game/public/gameport/scene-01|02` and the look package `main game/public/gameport-look/` (both
+git-ignored). The machine has 4 cores, 15.7 GB of RAM and no GPU, so Chromium 158 drew with SwiftShader (WebGL2 in
+software).
 
 ## Summary
+
+PHASE2_SUMMARY
+
+### Phase 1, without the look (kept for reference)
 
 - **The rig works.** `tools/capture/rig.mjs` opens a Local Duel on Setting 1 Eclipse at 1920×1080 on Extra High,
   with automatic graphics off and the texture cap lifted. It plays a scripted game (the Opera Game, Aethelgard
   against Solforiz) through the match's own controller. It films on a virtual clock at a fixed fps, in clean or ui
   framing, with the game's own fight cameras or scripted rig cameras.
-- **Speed: about 1.9 s of wall time per 1920×1080 frame** (1.8 s draw plus grab), plus about 115 s to boot each run.
-  One second of 30 fps footage costs about a minute.
-- **Stills:** 25 test stills are in `out/capture/chess/stills/`, and 2 re-timed frost stills in `moves/`. The
-  contact sheet is `out/capture/chess/sheet.jpg`.
-- **Test clip:** `out/capture/chess/test-clip.mp4`, 2 s at 30 fps, the Knight's vault. Motion is right, with no
-  virtual-clock stutter. A second clip, `test-clip-wyvern.mp4`, has the wyvern. The rig's own camera moves (a
-  push-in and a low orbit, in `out/capture/chess/moves/`) are smooth too.
-- **Trailer-worthy, even without the look package:**
-  - the wyvern summon under the eclipse,
-  - the Knight's vault on ink wings,
-  - the sun spell and the burning Knight,
-  - the checkmate finisher,
-  - the low hero angles that look into the eclipse side.
-
-  Everything else reads as a well-made game rather than a film.
-- **Blocking full quality:** the private look package (`gameport-look`) and Violet Night (scene-02) are not
-  installed. They need the author's token. The author's GPU captures show they change the picture completely.
-  SwiftShader's speed is the other limit.
+- **Speed without the look: about 1.9 s of wall time per 1920×1080 frame**, plus about 115 s to boot each run.
+- **Stills:** 25 test stills in `out/capture/chess/stills/`, contact sheet `out/capture/chess/sheet.jpg`.
+- **Test clips:** `out/capture/chess/test-clip.mp4` (Knight) and `test-clip-wyvern.mp4`, 2 s at 30 fps. Motion is
+  right, with no virtual-clock stutter. The rig's own camera moves (`out/capture/chess/moves/`) are smooth too.
+- **Without the look** every frame read as a game: flat grey-brown sky, procedural board, flat light.
 
 ## 1. The rig
 
@@ -47,6 +40,9 @@ Files in `tools/capture/`:
 | `plans/moves.json` | Rig camera moves: a push-in and a low orbit, plus two re-timed frost stills. |
 | `plans/survey.json`, `make-survey.mjs` | A 960×540 survey: one frame every 0.5 s after each capture. Use it to find moments before a full-size shoot. |
 | `plans/probe.json` | A three-shot smoke test. |
+| `plans/stills-look.json`, `plans/clip-look.json`, `plans/violet.json` | The re-shoot with the battlefield look (24 fps): the key Eclipse stills, the 48-frame wyvern clip, and the Violet Night wides. |
+| `plans/look-probe.json`, `plans/ff-probe.json` | Probes of the look: the cost of a frame, and of a fast-forward. |
+| `compare-look.py` | Labelled side-by-side panels: `python3 tools/capture/compare-look.py out.jpg --cols 3 --width 640 "label\|path" ...`. |
 | `sheet.py` | Contact sheets: `python3 tools/capture/sheet.py out.jpg a.png b.png ... --cols 3 --width 640`. |
 
 ### Running it
@@ -64,7 +60,9 @@ flock /tmp/claude-0/s/367461839752/scratchpad/webgl.lock \
 
 Options: `--size 1920x1080`, `--fps 30`, `--quality ultra` (`low|medium|high|ultra`), `--violence cinematic`
 (`minimal|cinematic|full`), `--gpu-name "<name>"` or `none`, `--rotate`, `--grab cdp|canvas`, `--jpeg <q>`,
-`--preroll <n>`, `--only a,b`, `--seed <n>` (default 1858), `--angle <backend>` (default `swiftshader`), `--url`. Each option is described at the top of `rig.mjs`.
+`--preroll <n>`, `--only a,b`, `--seed <n>` (default 1858), `--angle <backend>` (default `swiftshader`), `--url`,
+`--setting 1|2` (1 Eclipse, the default, or 2 Violet Night), `--no-lean-ff`, `--lean-ff-from <ply>` and `--profile`
+(times the WebGL calls of the fast-forward). Each option is described at the top of `rig.mjs`.
 
 A plan is a list of shots. Each shot has these fields:
 
@@ -90,7 +88,11 @@ plan may set `firstMoveAfter` to give ply 0 more time. Single frames go to `<out
 `<out>/<name>/f0000.png`. Each run also writes:
 
 - `take.json`: the settings, setup checks, each ply's start and settle time, each shot's game time and camera, the
-  history, steel and tray counts, the timings and the page errors.
+  history, steel and tray counts, the timings and the page errors. `look` records whether the battlefield look runs:
+  `active` (the engine has the look's pipeline), `unavailableWarning` (the match logged `battlefield look
+  unavailable`), the look's `setting` and quality knobs (`knobs`: scale, MSAA, bloom, shadow map, area lamps, embers,
+  ray samples, LUT), and the HUD's `[data-battlefield-stats]` (`boardModel` baked or procedural, `quality`, render
+  scale, pixels). `lookEnd` reads them again at the end of the run, and each shot has `prerollSeconds`.
 - `trace.json`: the engine's combat trace, each entry stamped with its game time `vt`.
 - `sounds.json`: every sound the game started, with its game time, for rebuilding the soundtrack.
 
@@ -108,8 +110,14 @@ plan may set `firstMoveAfter` to give ply 0 more time. Single frames go to `<out
   at 2048 px on High and Extra High. The rig reports a desktop card through `WEBGL_debug_renderer_info` (RTX 3070
   strings). Only those two strings change; every real capability is still SwiftShader's. `getTextureSizeCap()` then
   returns Infinity. `--gpu-name none` turns this off.
-- **The black-frame watchdog.** It runs its checks at 2, 3.4, 4.8, 6.2 and 8 s while the match loads in real time.
-  All five pass before the rig takes the clock (`darkChecks: 5`).
+- **The black-frame watchdog.** It samples the canvas at 2, 3.4, 4.8, 6.2 and 8 s of match time and drops a layer of
+  the picture for each black sample: the post chain, then the reflections, then safe mode. Without the look all five
+  passed while the match loaded in real time (`darkChecks: 5` at setup). Under the look a frame takes seconds, so
+  none has run when the rig takes the clock (`darkChecks: 0`), and they then fall in the fast-forward, where the main
+  view's draws are skipped and the canvas is black on purpose. The first look probe that ran past 8 s
+  (`out/capture/chess/ff-probe/`) went into safe mode that way (`fallbackStage: 4`). The rig now stands the watchdog
+  down at setup, as the game does once it has seen a picture (`darkChecksStoodDown: true`); the rig's own first frames
+  are the proof that the picture is there. Every take since has `fallbackStage: 0` and `safeMode: false`.
 - **The virtual clock.** It is copied from `main game/scripts/verify-cinematic-replay.mjs`. requestAnimationFrame,
   timers, `performance.now`, `Date.now` and the audio clock advance only when the rig steps them. Every frame is exactly
   1/fps of game time after the last, however long SwiftShader takes to draw it.
@@ -118,7 +126,10 @@ plan may set `firstMoveAfter` to give ply 0 more time. Single frames go to `<out
 - **Fast-forward.** Frames that no shot needs are stepped with the main view's draw calls skipped. The gate is
   `postfx.render` and `battlefieldRenderer.render`. The pictures the game paints over time, such as the battlefield
   history and the wound masks, still paint, so scars are right when the camera arrives. One frame is drawn before
-  each shot (`--preroll 1`) so temporal effects are warm.
+  each shot (`--preroll 1`) so temporal effects are warm. Under the look the main view's clears and MSAA resolves are
+  skipped too (`lean`, on by default, `take.fastForward.leanFromPly: 0`): ANGLE otherwise keeps them until something is
+  drawn and presented, and the first drawn frame after a long fast-forward runs them all on SwiftShader's one queue
+  thread, about a second for each skipped frame (section 10).
 - **Board rotation.** `setRotateBoard(false)`: a Local Duel normally swings the view to the side to move. `--rotate`
   keeps the game's behaviour.
 - **Grabbing.** CDP `Page.captureScreenshot` (PNG) of the 1920×1080 viewport at device pixel ratio 1, after the frame
@@ -356,33 +367,24 @@ longer ply-0 moves.
 
 ## 7. Looks and arenas
 
-- **Installed: Setting 1 "Eclipse" (gameport scene-01) only.** `main game/public/gameport/scene-01/` holds
-  `arena.glb` (71 MB), `arena.exr`, `environment.glb` (202 MB) and `environment.exr`, 278 MB in all.
-- **Not installed: Setting 2 "Violet Night" (scene-02).** The manifest (`gameport-manifest.json`, tag
-  `gameport-2026-11-03`) lists it: `arena.glb` 71 MB, `environment.glb` 323 MB and two EXRs, 411 MB in all. It is
-  installed by `node scripts/install-gameport-release.mjs` (repository root). The script downloads from the
-  **private** GitHub repository `mylife-as-miles/Crownfall` and needs `GH_TOKEN` or `GITHUB_TOKEN`. I did not
-  download it, as instructed. The author's GPU captures on branch `trailer-captures` include a Violet Night wide (C06
-  in `research/footage-log.md`), and `docs/evidence/chess-arenas-2026-11-09/violet-night.png` shows it.
-- **Not installed: the battlefield look package (`main game/public/gameport-look/`).** This is the private release
-  `gameport-look-360-2026-11-10`, asset `crownfall-360-panorama-arenas.zip` (278.6 MB, 23 files). It holds the 360°
-  painted panoramas and depth panoramas for both arenas, optimized arenas, the four-armed sorcerer, a baked board, a LUT
-  and decoders. `node scripts/install-look-release.mjs` installs it with a token, or `--zip <file>` from an archive
-  already on disk. It also reuses the scene-01 and scene-02 EXRs, so Violet Night's look needs scene-02 as well.
-  Without the package the match logs `battlefield look unavailable; staging the baked arena instead`. That means:
-  - a baked arena,
-  - a procedural board (flat cream and black tiles),
-  - a flat grey-brown sky wherever the arena has no geometry,
-  - no sorcerer: the Claiming's jade thread comes down from nowhere.
-
-  Everything in this report was shot that way (`setup.look: false` in every `take.json`).
+- **Installed now: the battlefield look package.** The coordinator installed `main game/public/gameport-look/` from
+  release `gameport-look-360-2026-11-10` ("Verified 23 look assets (267180918 bytes) and four required lightmaps"):
+  the painted 360° panoramas and depth panoramas of both settings (`look/setting1_pano.exr`, `setting2_pano.exr` and
+  their `_depth`), the optimized arenas (`optimized/scene-01|02/`), each setting's extras (`look/setting-01|02/`), the
+  baked marble and gold board (`look/board/board.glb`), the AgX LUT and the decoders. The Violet Night lightmaps are in
+  `main game/public/gameport/scene-02/`. Both folders are git-ignored; the game repository is still clean.
+- **A match now gets the look by itself** (`MatchExperience.tsx` about line 488, `main game/src/play/battlefield-look.ts`):
+  the panorama sky, the eclipse (Setting 1) or the black hole (Setting 2), the four-armed sorcerer, embers, lava light,
+  area lamps, light shafts, bloom and the film grade, and the baked board. Every look take records `look.active: true`,
+  `unavailableWarning: false`, `boardModel: "baked"` and the tier's knobs (section 10).
+- **The look's tiers** (`QUALITY` in `battlefield-look.ts`): Extra High (`ultra`) is MSAA 4, eleven area lamps, a
+  2048 shadow map, 2600 embers, 60 samples per light shaft and the LUT. High drops the area lamps except the two that
+  light the pieces, MSAA 2, 2000 embers and 40 samples. The rig's GPU-name override keeps the look off its
+  integrated-graphics path (no dynamic resolution, no Medium cut-downs).
+- **The look has no depth of field.** It replaces the engine's post chain, so `postfx.setCinematic(true, focus)` does
+  nothing under it: a rig camera's `focus` is ignored, and the duel cameras are sharp front to back.
 - **Other local material.** `cines-engine/claude-game/crownfall-arena-skies/out/sky-eclipse.webp` and
-  `sky-violet.webp` are painted skies. The game does not use them, so the rig cannot film them. They could only go
-  into a composite.
-
-What a full-quality chess capture needs: the look package and scene-02, installed by the author or with their token,
-and ideally a machine with a GPU. The rig needs no change for that. It reports `look: true` in `take.json` when the
-package is there.
+  `sky-violet.webp` are painted skies the game does not use. With the look installed they are no longer needed.
 
 ## 8. Problems
 
@@ -475,3 +477,90 @@ To capture at full quality:
   cameras followed the player's camera, not the seed: the seeded `stills` and the unseeded survey framed the fights I
   compared alike (the sun spell, the wyvern, the Knight, the checkmate). `--seed` changed only particles and a few
   fight timings.
+
+## 10. The re-shoot with the battlefield look (phase 2)
+
+Sections 2 to 6 and 8 to 9 were written without the look package. This section is the shoot with it: the same rig,
+game, seed and board, now at **24 fps** (the trailer's rate), clean framing, Setting 1 Eclipse unless noted.
+
+### The look is on
+
+Every look take checks it and writes it to `take.json` (`look`, `lookEnd`, `setup`):
+
+- `look.active: true`: the engine runs the look's pipeline (`battlefieldRenderer`).
+- `look.unavailableWarning: false`: no `[match] battlefield look unavailable` in the console. `take.errors` is empty.
+- `look.setting: 1` (or `2` on Violet Night) and `stats.boardModel: "baked"`: the marble and gold board, not the
+  procedural one.
+- `look.knobs`: the tier. Extra High is `{scale 1, msaa 4, bloom, shadow 2048, area true, pieceArea true, embers 2600,
+  rays 60, lut true}`; High is `{msaa 2, area false, pieceArea true, embers 2000, rays 40}`.
+- `setup.preset` as asked, `fallbackStage: 0`, `safeMode: false`, texture cap lifted.
+
+The sky in every frame is the painted panorama: the eclipse, the giant skull, the stone hand, the four-armed sorcerer
+and the flying wyverns on Eclipse (`stills-look/01c-master-eclipse.png`, `08-hero-shoulder.png`).
+
+### What a frame costs with the look
+
+| Step | Without the look (section 2) | With the look |
+|---|---|---|
+| Boot to a ready match | 112–117 s | 135–186 s, then 20–45 s for the setup checks (the page answers only between frames) |
+| One 1920×1080 frame, Extra High | 1.9 s | **7.5 s** (draw 7.0, grab 0.5; probe `look-probe-ultra`, 4 frames) |
+| One 1920×1080 frame, High | — | **7.5 s** (draw 6.9, grab 0.6; probe `look-probe-high`, 4 frames) |
+| A frame in a fight (sun spell, burning, the wyvern) | 2–4 s | 8.4 s (Extra High); **9.9 s** (High, the wyvern clip: draw 9.1, grab 0.8) |
+| Fast-forward (draws skipped) | 1.3–2× real time | 20–36 ms a frame at 24 fps (1.2–2× real time) once the opening's first plies are past |
+| One second of 24 fps footage | about 46 s | **about 3 minutes** |
+
+**High is not cheaper than Extra High here.** Under SwiftShader the two tiers drew the same frames in the same time
+(6.94 against 6.96 s a draw). What Extra High adds is warm light: the eleven area lamps rim the far sculpts and lift
+the lava pools, so the wide is more golden and the hero's sky haze warmer; High is a little cooler and flatter
+(compare `out/capture/chess/look-probe-ultra/` with `look-probe-high/`). The difference is small. The production clips
+are shot at **High**, as the lead asked, to match the author's November takes.
+
+**Two traps the look exposed, both fixed in the rig:**
+
+1. **The black-frame watchdog put the match into safe mode** (`out/capture/chess/ff-probe/`, `fallbackStage: 4`,
+   warnings "Post-processing produced an empty frame", "switched to plain skylight", "Switched to safe rendering").
+   Its checks at 2–8 s of match time fell in the fast-forward, where the canvas is black on purpose. The rig now
+   stands it down at setup (section 1, "What the rig sets").
+2. **The first drawn frame after a long fast-forward took minutes.** The sun spell's first frame took **12.7 min**
+   after 766 skipped frames (`stills-look.log`, `03-spell-sun`); the wyvern's was still running after 8 min (1135
+   skipped frames). The GPU process showed one thread busy, SwiftShader's queue thread, running JIT-compiled code. The
+   main view's clears and MSAA resolves are not draw calls, so the fast-forward still issued them, and ANGLE ran them
+   all at the first frame that was drawn and presented, at about a second per skipped frame. The rig now skips them
+   too while fast-forwarding (`lean`, on by default). With lean, the wyvern's first frame after 1115 skipped frames
+   took **50.6 s** instead of more than 8 minutes (`clip-wyvern.log`). Holding back texture re-uploads instead was
+   tried and did not help; it was removed. The rig also takes the virtual clock as soon as the match is ready, before
+   its setup checks, which saves about 45 s a run (each check used to wait for a real-time frame).
+
+**What it means for a shoot on this machine.** About 3 minutes of rendering per second of 24 fps footage, plus about
+4 minutes of boot and setup per run, plus the fast-forward to the shot. With runs held under 20 minutes, one run gives
+one 3-second clip and a few stills. A GPU machine would change this completely (section 9).
+
+### Timing beats with the look
+
+The plies settle as before up to the sun spell: 1. e4 at 3.63 s, 2. e5 at 7.29 s … 4. dxe5 (ply 7) at 27.42 s. From
+the spell on, runs with different shot lists drift by a fraction of a second: ply 7 settled at 27.42 s in three runs
+and at 27.58 s in another; ply 8 at 41.79, 42.92 and 43.08 s. Beats inside a fight keep their "t after the move" to
+within a frame or two, so the survey times of section 6 still place the shots. Each take's `plies` gives the exact
+times of its own run.
+
+### The production shoot (24 fps, High)
+
+The lead asked for the production shots in this order, Eclipse first, at High: the wyvern, the Knight's vault, the
+mid-war wide, the mate and the kneel, a low hero, a 3–4 s moving clip for each of the first four, then the Violet
+Night wides. `tools/capture/shoot-production.sh` runs them one by one under the lock (each run under 20 minutes),
+encodes each clip as soon as its run ends (24 fps, H.264 CRF 16, yuv420p, faststart) into
+`out/capture/chess/clips/<shot>.mp4`, copies the stills into `out/capture/chess/stills-look/`, and logs one line per
+file in `out/capture/chess/production.log`. Stills of the fights are frames of their clips. One run fits one clip of
+2.5–3 s: about 4 minutes of boot and setup, the fast-forward, about a minute for the first drawn frame, then 72 frames
+at about 8.8 s. Mid-war and mate are 2.5 s (60 frames) because their fast-forward is longest.
+
+PRODUCTION_TABLE
+
+### Earlier look stills (Extra High, before the switch to High)
+
+| Still | Ply, t | Camera | Verdict |
+|---|---|---|---|
+| `01c-master-eclipse` | 0, 0.3 | rig: low behind Aethelgard, `[0, 2.9, 10.5]` → `[0, 1.7, −6]`, fov 44 | **The master wide.** The whole board, both armies, and behind them the skull, the eclipse, the stone hand and the sorcerer, a wyvern in the sky. A poster frame. |
+| `01-opening-wide` | 0, 0.1 | rig: three-quarter high wide from White's left | Good establishing shot of the marble and gold board in the ruined arena; it looks away from the eclipse, so the sky is only a band of haze. Matches the author's C01 in look. |
+| `03-spell-sun` | 8, 2.5 | game | The spell's moment darkens the arena round a column of white light. Readable, less punchy than without the look. Usable in motion. |
+| `03b-spell-burning` | 8, 4.5 | game | The burning Knight in bright haze. The look's bloom and grade wash the fire out (the author's C03 is as bright). Usable, not a hero frame. |

@@ -39,6 +39,8 @@ def run(cmd):
 
 def seg(name, inputs, vf, n):
     out = os.path.join(OUT, name + ".mp4")
+    if os.environ.get("REUSE") and os.path.exists(out):
+        return out
     run(["ffmpeg", "-y"] + inputs + ["-vf", vf, "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "14",
                                      "-preset", "veryfast", "-pix_fmt", "yuv420p", out])
     return out
@@ -120,7 +122,10 @@ def main():
     text = "PLAY FREE IN YOUR BROWSER  ·  DESKTOP & MOBILE"
     card = (f"drawbox=x=120:y=700:w=1680:h=64:color=black@1:t=fill:enable='gte(t,{t0:.3f})',"
             f"drawtext=fontfile='{FONT}':text='{text}':fontsize=27:fontcolor=0xd8c9a8:x=(w-tw)/2:y=718:"
-            f"alpha='if(lt(t,{t0 + 0.4:.3f}),0,min(1,(t-{t0 + 0.4:.3f})/0.8))'")
+            f"alpha='if(lt(t,{t0 + 0.4:.3f}),0,min(1,(t-{t0 + 0.4:.3f})/0.8))',"
+            f"drawtext=fontfile='{os.path.join(ROOT, 'out', 'fonts', 'Archivo-var.ttf')}':text='opengame.io/g/qpw44j28ni':"
+            f"fontsize=34:fontcolor=0xebd299:x=(w-tw)/2:y=780:alpha='if(lt(t,{t0 + 0.8:.3f}),0,min(1,(t-{t0 + 0.8:.3f})/0.8))',"
+            f"subtitles=filename={os.path.join(ROOT, 'design', 'trailer-subtitles.ass')}:fontsdir={os.path.join(ROOT, 'out', 'fonts')}")
     for name, start in TYPE:
         inputs += ["-framerate", str(FPS), "-i", os.path.join(OUT, "type", name, "%04d.png")]
     parts_g, prev = [], "[0:v]"
@@ -157,7 +162,7 @@ def main():
 
     final = os.path.join(OUT, "crownfall-trailer-browser-v7.mp4")
     run(["ffmpeg", "-y"] + inputs + ["-i", fixed, "-filter_complex", graph, "-map", "[v]", "-map", f"{audio_index}:a",
-         "-c:v", "libx264", "-preset", "medium", "-threads", "3", "-b:v", "5600k", "-maxrate", "8000k", "-bufsize", "12000k",
+         "-c:v", "libx264", "-preset", "medium", "-threads", "2", "-b:v", "5600k", "-maxrate", "8000k", "-bufsize", "12000k",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{3016 / FPS:.4f}", final])
     print(final)
 

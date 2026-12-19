@@ -1,0 +1,105 @@
+{
+ "voice": "Leda",
+ "style": "warm, clear, confident explainer narration for a game-dev tutorial; steady pace",
+ "lines": [
+  {
+   "id": "L1",
+   "step": 0,
+   "text": "This is Crownfall: chess where every piece is a living army. Three of its armies, Korvenia, Solforiz and Kwind-09, were built with Meshy. Here is how we made them, step by step.",
+   "t0": 0.8,
+   "t1": 13.890083,
+   "seg": [
+    0.0,
+    14.33
+   ]
+  },
+  {
+   "id": "L2",
+   "step": 1,
+   "text": "Step one, the reference. For each army we drew a lineup with ChatGPT, in the creator's own account, then one front-view A-pose reference per figure. The A-pose keeps the arms and legs clear for the 3D model.",
+   "t0": 14.33,
+   "t1": 27.395167,
+   "seg": [
+    14.33,
+    27.83
+   ]
+  },
+  {
+   "id": "L3",
+   "step": 2,
+   "text": "Steps two and three: image to 3D, with smart topology. Each reference went into Meshy's image-to-3D, model meshy-t2.5, at about fifteen thousand triangles per figure, textured by meshy-n1 into a 2K WebP base colour. Light enough for a phone browser.",
+   "t0": 27.83,
+   "t1": 47.0275,
+   "seg": [
+    27.83,
+    47.5
+   ]
+  },
+  {
+   "id": "L4",
+   "step": 4,
+   "text": "Step four, the rig. Meshy's auto-rig gave every figure the same twenty-four-bone humanoid skeleton. The hand bones carry the props: sabres, muskets, spears and staffs.",
+   "t0": 47.5,
+   "t1": 58.868207999999996,
+   "seg": [
+    47.5,
+    59.33
+   ]
+  },
+  {
+   "id": "L5",
+   "step": 5,
+   "text": "Step five, the animation library. From Meshy's library we picked clips for each piece: idle, attack, walk and death. A Korvenian pawn draws and fires its musket. A Solforiz rook swings a piston maul.",
+   "t0": 59.33,
+   "t1": 74.068125,
+   "seg": [
+    59.33,
+    74.54
+   ]
+  },
+  {
+   "id": "L6",
+   "step": 6,
+   "text": "Step six, the export. The creator's Blender 5.2 script turns each figure into game files: one rigged figure, one skeleton-only file per clip, and a baked still pose.",
+   "t0": 74.54,
+   "t1": 87.04958300000001,
+   "seg": [
+    74.54,
+    87.5
+   ]
+  },
+  {
+   "id": "L7",
+   "step": 6,
+   "text": "One fix mattered. Meshy's retarget left the hip joints one to six centimetres off, so every clip's limb translations were reset to the rig's rest pose. And if a rig fails, the baked still pose is shown, so a figure never stands in a T-pose.",
+   "t0": 87.5,
+   "t1": 102.974833,
+   "seg": [
+    87.5,
+    103.42
+   ]
+  },
+  {
+   "id": "L8",
+   "step": 7,
+   "text": "Step seven, in the game. three.js binds each clip onto its figure by bone name, and the armies fight on the board. Korvenia cost 201 Meshy credits. Solforiz cost 174. The wyvern and the phoenix are not Meshy: they are Creative Commons models by other artists, credited in the game.",
+   "t0": 103.42,
+   "t1": 122.587958,
+   "seg": [
+    103.42,
+    123.04
+   ]
+  },
+  {
+   "id": "L9",
+   "step": 8,
+   "text": "Crownfall is free to play in the browser, on desktop and on mobile. Made with Meshy.",
+   "t0": 123.04,
+   "t1": 128.43841700000002,
+   "seg": [
+    123.04,
+    132.04
+   ]
+  }
+ ]
+}

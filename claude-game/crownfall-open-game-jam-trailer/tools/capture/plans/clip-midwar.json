@@ -1,0 +1,60 @@
+{
+ "note": "Production clip, 24 fps: a 2.5 s push-in on the scarred board after 16...Nxb8 (ply 32), high three-quarter from White's left: scars, sigils, steel, the ghost trays and the claim's jade thread. Then the low master angle towards the eclipse as a still.",
+ "shots": [
+  {
+   "name": "clip-midwar",
+   "ply": 32,
+   "t": 7.0,
+   "frames": 60,
+   "note": "push-in, ease in-out",
+   "camera": {
+    "from": {
+     "position": [
+      -7.6,
+      7.0,
+      8.9
+     ],
+     "target": [
+      0.2,
+      0.0,
+      0.1
+     ],
+     "fov": 42
+    },
+    "to": {
+     "position": [
+      -5.9,
+      5.3,
+      6.9
+     ],
+     "target": [
+      0.2,
+      0.15,
+      0.2
+     ],
+     "fov": 40
+    },
+    "ease": "in-out"
+   }
+  },
+  {
+   "name": "05d-midwar-master",
+   "ply": 32,
+   "t": 10.3,
+   "note": "the master angle at mid-war: the scarred board, the trays and the eclipse",
+   "camera": {
+    "position": [
+     0,
+     2.9,
+     10.5
+    ],
+    "target": [
+     0,
+     1.7,
+     -6
+    ],
+    "fov": 44
+   }
+  }
+ ]
+}
