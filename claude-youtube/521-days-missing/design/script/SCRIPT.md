@@ -26,8 +26,8 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 
 *ACT I — DISAPPEARANCE · est. 01:12-02:42 · 202 words*
 
-- `02.01` May 29, 2025. Garden City, Utah.
-- `02.02` A teenage girl disappears. Her family is left trying to understand where she went. In later interviews, her mother describes the ordinary details that suddenly become unbearable: a phone that goes silent and belongings left behind.
+- `02.01` May 29, 2025. Northern Utah.
+- `02.02` A teenage girl disappears. Her family is left trying to understand where she went. In later interviews, her mother describes the ordinary details that suddenly become unbearable: a phone that goes silent, a jacket left in the driveway.
 - `02.03` According to the federal criminal complaint filed after her rescue, the girl had been communicating online with an older man. His name was Adam Hunter Harmel. He was thirty-nine at the time of his arrest and lived in Huntington, Oregon.
 - `02.04` Prosecutors allege he had met the girl through a social media application, offered her money connected to traveling to Oregon, and drove into Utah to pick her up.
 - `02.05` The details of their private conversation have not been established publicly in full. And whatever may have been said online, it does not diminish the responsibility of an adult to protect a child from exploitation.
@@ -87,7 +87,7 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 - `05.03` But the device could connect to Wi-Fi.
 - `05.04` That distinction is the hinge of the whole story.
 - `05.05` A phone without a mobile connection is not necessarily cut off from the internet. And this one could access online services when it was connected to a wireless network.
-- `05.06` We do not know why the phone was provided, or how much freedom she had to use it. Those details have not been established in the reporting available so far.
+- `05.06` Prosecutors say it was a way to control whom she could reach. How much freedom she had to use it has not been established.
 - `05.07` What we do know is that in October 2026 she used an internet connection to play a multiplayer game.
 - `05.08` It was not a rescue app. It was not built to handle emergency reports.
 - `05.09` It was Among Us.
@@ -104,9 +104,9 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 
 - `06.01` Among Us is a game built around hidden information. Players work together, but some are secretly trying to sabotage the others. A big part of the experience is deciding whom to trust.
 - `06.02` Sometime in mid-October 2026, the missing teenager connected with another young player through the game.
-- `06.03` What happened next is often compressed in viral posts into a single line: she asked for help in Among Us.
+- `06.03` What happened next is often compressed in headlines into a single line: she asked for help in Among Us.
 - `06.04` The documented sequence is more important—and more remarkable—than that shorthand.
-- `06.05` The two young people continued communicating on another social media platform. According to reporting based on the federal complaint, the missing girl revealed who she was, pointed the other player toward information about her disappearance, and said she was being held against her will at a man's home in Oregon.
+- `06.05` The two young people continued communicating on another social media platform. According to reporting based on the federal complaint, the missing girl revealed who she was, sent the other player news articles about her disappearance, and said she was being held against her will at a man's home in Oregon.
 - `06.06` She also reportedly said she thought the police had stopped looking for her.
 - `06.07` We do not know her exact words. But we know what the disclosure meant: the player was hearing from someone who said she was missing and could not leave.
 - `06.08` This was no longer just a conversation connected to a game.
@@ -143,7 +143,7 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 
 - `08.01` On November 1, a parent of the other child spoke with the missing teenager by video. The FBI listened in.
 - `08.02` According to the account summarized in federal court records, the girl said she had met Harmel online in May 2025. She described being taken from Utah to Oregon. She said her phone had been thrown into a river, that she had been told she could not leave, and that she had experienced violence inside the home.
-- `08.03` Investigators also said she showed them a knife Harmel allegedly kept near the bed—a detail that became part of the evidence supporting the urgency of the situation.
+- `08.03` Investigators also said she showed them a knife Harmel allegedly kept under his pillow—a detail that became part of the evidence supporting the urgency of the situation.
 - `08.04` Think about what had changed.
 - `08.05` For months, there had been a missing teenager, public appeals, and leads that went nowhere visible to the public.
 - `08.06` Now investigators had direct contact with a girl identifying herself as the person they had been searching for, describing a specific location and circumstances they could check.
@@ -162,8 +162,8 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 *ACT III — RESCUE · est. 10:14-11:06 · 112 words*
 
 - `09.01` Oregon State Police, working with the FBI and other law-enforcement partners, recovered the seventeen-year-old from the Huntington home on November 1, 2026.
-- `09.02` She was taken into protective custody and received medical attention.
-- `09.03` Harmel was arrested separately during a traffic stop in Ontario, Oregon. Reporting places that stop roughly thirty miles from the home.
+- `09.02` She was taken into protective custody, Oregon State Police said, and taken for medical treatment.
+- `09.03` Harmel, who was not at the home, was arrested the same day during a traffic stop in Ontario, Oregon, about thirty miles away.
 - `09.04` There are no verified public details of her first private moments after the rescue that belong in a reenactment. And the public record does not need them to show how much had changed.
 - `09.05` It confirms that she was found alive and brought to safety.
 - `09.06` After 521 days missing, the central fact was finally different.
@@ -182,8 +182,8 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 - `10.01` The next day, November 2, federal prosecutors filed a criminal complaint against Adam Hunter Harmel. The charge was transporting a minor across state lines with intent to engage in criminal sexual activity.
 - `10.02` On November 4, Harmel made his initial appearance in federal court in Boise, Idaho.
 - `10.03` The complaint alleges grooming, transportation, confinement, and abuse. The Justice Department also described concerns about online spaces used to exploit children. None of that means the game Among Us was the platform where the original alleged grooming happened; its documented role here was connecting the missing girl with another player who helped raise the alarm.
-- `10.04` And one legal distinction must remain clear: a criminal complaint is an accusation. As of November 7, 2026, there has been no reported conviction in this case. Harmel is presumed innocent unless proven guilty in court.
-- `10.05` The case is still developing. There may be evidence, testimony, and legal proceedings we do not yet know about.
+- `10.04` And one legal distinction must remain clear: a charge is an accusation. On November 10, a federal grand jury in Utah indicted Harmel on the same count, and he is being held until trial. There has been no conviction. He is presumed innocent unless proven guilty in court.
+- `10.05` The case is still developing. The FBI has asked any other possible victims to come forward, and there may be evidence, testimony, and legal proceedings we do not yet know about.
 - `10.06` But the rescue itself is not in dispute.
 
 **Visual direction (script):** Actual, attributed headline graphics of official statements (redraw as text, do not imply access to sealed documents). Text: NOV 2 — COMPLAINT FILED. NOV 4 — FIRST APPEARANCE.

@@ -8,12 +8,26 @@ Checked 3 December 2026.
   narrator), speed 1.0 on every line. There are no per-chapter speed changes.
 - 91 lines, recorded one at a time into `scratch/<chapter>_<nn>.wav` (24 kHz mono, 16-bit, silence trimmed). Each
   line's text, file, duration, pause, word count and phonemes are in `scratch/lines.json`. `scratch/narration.wav`
-  is the whole read: every line laid end to end with a 0.45 s pause after it, **766.0 s** (12 min 46 s). That is
-  725.1 s of speech for 1,903 script words. It measures -27.2 LUFS integrated with a sample peak of -3.4 dBFS, which
+  is the whole read: every line laid end to end with a 0.45 s pause after it, **771.8 s** (12 min 52 s). That is
+  730.8 s of speech for 1,928 script words (after the 20 December re-record below; it was 766.0 s, 725.1 s and 1,903
+  words). It measures -27.2 LUFS integrated with a sample peak of -3.4 dBFS, which
   is unmixed.
 - `timing_scratch.json` gives the same layout per line (`id`, `t0`, `dur`, `pause_after`, `words`, `text`). The
   `t0` values come from the sample counts in `narration.wav`.
 - The script's words are spoken exactly as written. The only thing changed on the way in is a pronunciation hint.
+
+## Re-recorded 20 December 2026: the fact-check wordings
+
+The author approved the ten wordings suggested in `design/FACTCHECK.md`. These lines were changed in the script and
+re-recorded with the same voice and speed: 02_01, 02_02, 05_06, 06_03, 06_05, 08_03, 09_02, 09_03, 10_04 and 10_05.
+The `Oregon` hint applies in 06_05, 09_02 and 09_03. The phonemes read right for the new words: Northern
+`nˈɔɹðəɹn`, whom `hˈum`, pillow `pˈɪlO` and indicted `ɪndˈITᵻd` (in-DY-ted). In the round-trip check all ten are word
+for word, except 09_03, where "thirty" is heard as 30 (a number spelling). The overall WER is 0.004 over 283 words.
+The old takes, the old `lines.json`, `narration.wav` and the timing are in `out/vo_verify/pre_factcheck_2026-12-20/`.
+`narration.wav` was rebuilt and still measures -27.2 LUFS, with a -3.4 dBFS sample peak. The duration changes add
+up to +5.8 s, mostly from 10_04 (+2.6 s), 10_05 (+5.0 s), 09_02 (+1.9 s) and 05_06 (-2.6 s). The pace tables below
+are from 3 December and have not been redone. A reel of the ten new takes for the author is
+`out/521_revoiced_lines_2026-12-20.mp4`.
 
 ## Pronunciation hints (the `SAY` table in `tools/vo_kokoro.py`)
 

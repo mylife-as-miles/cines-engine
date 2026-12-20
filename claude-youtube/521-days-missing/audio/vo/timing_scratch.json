@@ -58,22 +58,22 @@
  {
   "id": "02.01",
   "t0": 62.07,
-  "dur": 3.914,
+  "dur": 3.501,
   "pause_after": 0.45,
-  "words": 6,
-  "text": "May 29, 2025. Garden City, Utah."
+  "words": 5,
+  "text": "May 29, 2025. Northern Utah."
  },
  {
   "id": "02.02",
-  "t0": 66.433,
-  "dur": 15.625,
+  "t0": 66.02,
+  "dur": 16.284,
   "pause_after": 0.45,
-  "words": 36,
-  "text": "A teenage girl disappears. Her family is left trying to understand where she went. In later interviews, her mother describes the ordinary details that suddenly become unbearable: a phone that goes silent and belongings left behind."
+  "words": 38,
+  "text": "A teenage girl disappears. Her family is left trying to understand where she went. In later interviews, her mother describes the ordinary details that suddenly become unbearable: a phone that goes silent, a jacket left in the driveway."
  },
  {
   "id": "02.03",
-  "t0": 82.508,
+  "t0": 82.754,
   "dur": 15.523,
   "pause_after": 0.45,
   "words": 40,
@@ -81,7 +81,7 @@
  },
  {
   "id": "02.04",
-  "t0": 98.481,
+  "t0": 98.727,
   "dur": 10.339,
   "pause_after": 0.45,
   "words": 28,
@@ -89,7 +89,7 @@
  },
  {
   "id": "02.05",
-  "t0": 109.27,
+  "t0": 109.516,
   "dur": 13.376,
   "pause_after": 0.45,
   "words": 35,
@@ -97,7 +97,7 @@
  },
  {
   "id": "02.06",
-  "t0": 123.096,
+  "t0": 123.342,
   "dur": 7.15,
   "pause_after": 0.45,
   "words": 18,
@@ -105,7 +105,7 @@
  },
  {
   "id": "02.07",
-  "t0": 130.696,
+  "t0": 130.942,
   "dur": 4.285,
   "pause_after": 0.45,
   "words": 15,
@@ -113,7 +113,7 @@
  },
  {
   "id": "02.08",
-  "t0": 135.431,
+  "t0": 135.677,
   "dur": 8.636,
   "pause_after": 0.45,
   "words": 24,
@@ -121,7 +121,7 @@
  },
  {
   "id": "03.01",
-  "t0": 144.517,
+  "t0": 144.763,
   "dur": 4.814,
   "pause_after": 0.45,
   "words": 14,
@@ -129,7 +129,7 @@
  },
  {
   "id": "03.02",
-  "t0": 149.781,
+  "t0": 150.027,
   "dur": 11.449,
   "pause_after": 0.45,
   "words": 28,
@@ -137,7 +137,7 @@
  },
  {
   "id": "03.03",
-  "t0": 161.68,
+  "t0": 161.926,
   "dur": 11.816,
   "pause_after": 0.45,
   "words": 28,
@@ -145,7 +145,7 @@
  },
  {
   "id": "03.04",
-  "t0": 173.947,
+  "t0": 174.193,
   "dur": 11.817,
   "pause_after": 0.45,
   "words": 31,
@@ -153,7 +153,7 @@
  },
  {
   "id": "03.05",
-  "t0": 186.214,
+  "t0": 186.46,
   "dur": 11.539,
   "pause_after": 0.45,
   "words": 30,
@@ -161,7 +161,7 @@
  },
  {
   "id": "03.06",
-  "t0": 198.203,
+  "t0": 198.449,
   "dur": 3.463,
   "pause_after": 0.45,
   "words": 10,
@@ -169,7 +169,7 @@
  },
  {
   "id": "03.07",
-  "t0": 202.116,
+  "t0": 202.362,
   "dur": 1.963,
   "pause_after": 0.45,
   "words": 7,
@@ -177,7 +177,7 @@
  },
  {
   "id": "03.08",
-  "t0": 204.529,
+  "t0": 204.775,
   "dur": 1.79,
   "pause_after": 0.45,
   "words": 6,
@@ -185,7 +185,7 @@
  },
  {
   "id": "04.01",
-  "t0": 206.768,
+  "t0": 207.014,
   "dur": 17.036,
   "pause_after": 0.45,
   "words": 39,
@@ -193,7 +193,7 @@
  },
  {
   "id": "04.02",
-  "t0": 224.254,
+  "t0": 224.5,
   "dur": 9.332,
   "pause_after": 0.45,
   "words": 27,
@@ -201,7 +201,7 @@
  },
  {
   "id": "04.03",
-  "t0": 234.036,
+  "t0": 234.282,
   "dur": 2.533,
   "pause_after": 0.45,
   "words": 7,
@@ -209,7 +209,7 @@
  },
  {
   "id": "04.04",
-  "t0": 237.019,
+  "t0": 237.265,
   "dur": 5.568,
   "pause_after": 0.45,
   "words": 15,
@@ -217,7 +217,7 @@
  },
  {
   "id": "04.05",
-  "t0": 243.036,
+  "t0": 243.282,
   "dur": 4.121,
   "pause_after": 0.45,
   "words": 12,
@@ -225,7 +225,7 @@
  },
  {
   "id": "04.06",
-  "t0": 247.607,
+  "t0": 247.853,
   "dur": 9.826,
   "pause_after": 0.45,
   "words": 28,
@@ -233,7 +233,7 @@
  },
  {
   "id": "04.07",
-  "t0": 257.883,
+  "t0": 258.129,
   "dur": 11.061,
   "pause_after": 0.45,
   "words": 28,
@@ -241,7 +241,7 @@
  },
  {
   "id": "05.01",
-  "t0": 269.395,
+  "t0": 269.64,
   "dur": 6.031,
   "pause_after": 0.45,
   "words": 15,
@@ -249,7 +249,7 @@
  },
  {
   "id": "05.02",
-  "t0": 275.875,
+  "t0": 276.121,
   "dur": 8.003,
   "pause_after": 0.45,
   "words": 24,
@@ -257,7 +257,7 @@
  },
  {
   "id": "05.03",
-  "t0": 284.328,
+  "t0": 284.574,
   "dur": 2.047,
   "pause_after": 0.45,
   "words": 7,
@@ -265,7 +265,7 @@
  },
  {
   "id": "05.04",
-  "t0": 286.825,
+  "t0": 287.07,
   "dur": 2.901,
   "pause_after": 0.45,
   "words": 9,
@@ -273,7 +273,7 @@
  },
  {
   "id": "05.05",
-  "t0": 290.175,
+  "t0": 290.421,
   "dur": 10.746,
   "pause_after": 0.45,
   "words": 29,
@@ -281,15 +281,15 @@
  },
  {
   "id": "05.06",
-  "t0": 301.372,
-  "dur": 9.841,
+  "t0": 301.618,
+  "dur": 7.235,
   "pause_after": 0.45,
-  "words": 30,
-  "text": "We do not know why the phone was provided, or how much freedom she had to use it. Those details have not been established in the reporting available so far."
+  "words": 24,
+  "text": "Prosecutors say it was a way to control whom she could reach. How much freedom she had to use it has not been established."
  },
  {
   "id": "05.07",
-  "t0": 311.663,
+  "t0": 309.303,
   "dur": 7.446,
   "pause_after": 0.45,
   "words": 19,
@@ -297,7 +297,7 @@
  },
  {
   "id": "05.08",
-  "t0": 319.559,
+  "t0": 317.199,
   "dur": 4.701,
   "pause_after": 0.45,
   "words": 14,
@@ -305,7 +305,7 @@
  },
  {
   "id": "05.09",
-  "t0": 324.711,
+  "t0": 322.35,
   "dur": 1.102,
   "pause_after": 0.45,
   "words": 4,
@@ -313,7 +313,7 @@
  },
  {
   "id": "06.01",
-  "t0": 326.262,
+  "t0": 323.902,
   "dur": 12.482,
   "pause_after": 0.45,
   "words": 32,
@@ -321,7 +321,7 @@
  },
  {
   "id": "06.02",
-  "t0": 339.195,
+  "t0": 336.834,
   "dur": 7.008,
   "pause_after": 0.45,
   "words": 15,
@@ -329,15 +329,15 @@
  },
  {
   "id": "06.03",
-  "t0": 346.653,
-  "dur": 6.709,
+  "t0": 344.292,
+  "dur": 6.332,
   "pause_after": 0.45,
-  "words": 20,
-  "text": "What happened next is often compressed in viral posts into a single line: she asked for help in Among Us."
+  "words": 19,
+  "text": "What happened next is often compressed in headlines into a single line: she asked for help in Among Us."
  },
  {
   "id": "06.04",
-  "t0": 353.812,
+  "t0": 351.075,
   "dur": 5.189,
   "pause_after": 0.45,
   "words": 10,
@@ -345,15 +345,15 @@
  },
  {
   "id": "06.05",
-  "t0": 359.45,
-  "dur": 19.414,
+  "t0": 356.713,
+  "dur": 18.989,
   "pause_after": 0.45,
   "words": 50,
-  "text": "The two young people continued communicating on another social media platform. According to reporting based on the federal complaint, the missing girl revealed who she was, pointed the other player toward information about her disappearance, and said she was being held against her will at a man's home in Oregon."
+  "text": "The two young people continued communicating on another social media platform. According to reporting based on the federal complaint, the missing girl revealed who she was, sent the other player news articles about her disappearance, and said she was being held against her will at a man's home in Oregon."
  },
  {
   "id": "06.06",
-  "t0": 379.314,
+  "t0": 376.152,
   "dur": 4.342,
   "pause_after": 0.45,
   "words": 13,
@@ -361,7 +361,7 @@
  },
  {
   "id": "06.07",
-  "t0": 384.106,
+  "t0": 380.944,
   "dur": 8.947,
   "pause_after": 0.45,
   "words": 29,
@@ -369,7 +369,7 @@
  },
  {
   "id": "06.08",
-  "t0": 393.503,
+  "t0": 390.341,
   "dur": 3.762,
   "pause_after": 0.45,
   "words": 11,
@@ -377,7 +377,7 @@
  },
  {
   "id": "06.09",
-  "t0": 397.716,
+  "t0": 394.554,
   "dur": 4.535,
   "pause_after": 0.45,
   "words": 14,
@@ -385,7 +385,7 @@
  },
  {
   "id": "07.01",
-  "t0": 402.701,
+  "t0": 399.539,
   "dur": 3.444,
   "pause_after": 0.45,
   "words": 12,
@@ -393,7 +393,7 @@
  },
  {
   "id": "07.02",
-  "t0": 406.594,
+  "t0": 403.432,
   "dur": 1.975,
   "pause_after": 0.45,
   "words": 5,
@@ -401,7 +401,7 @@
  },
  {
   "id": "07.03",
-  "t0": 409.019,
+  "t0": 405.857,
   "dur": 6.447,
   "pause_after": 0.45,
   "words": 18,
@@ -409,7 +409,7 @@
  },
  {
   "id": "07.04",
-  "t0": 415.916,
+  "t0": 412.754,
   "dur": 18.415,
   "pause_after": 0.45,
   "words": 45,
@@ -417,7 +417,7 @@
  },
  {
   "id": "07.05",
-  "t0": 434.781,
+  "t0": 431.619,
   "dur": 10.71,
   "pause_after": 0.45,
   "words": 28,
@@ -425,7 +425,7 @@
  },
  {
   "id": "07.06",
-  "t0": 445.941,
+  "t0": 442.779,
   "dur": 2.523,
   "pause_after": 0.45,
   "words": 9,
@@ -433,7 +433,7 @@
  },
  {
   "id": "07.07",
-  "t0": 448.914,
+  "t0": 445.752,
   "dur": 13.621,
   "pause_after": 0.45,
   "words": 37,
@@ -441,7 +441,7 @@
  },
  {
   "id": "07.08",
-  "t0": 462.985,
+  "t0": 459.823,
   "dur": 2.297,
   "pause_after": 0.45,
   "words": 6,
@@ -449,7 +449,7 @@
  },
  {
   "id": "08.01",
-  "t0": 465.732,
+  "t0": 462.57,
   "dur": 7.305,
   "pause_after": 0.45,
   "words": 20,
@@ -457,7 +457,7 @@
  },
  {
   "id": "08.02",
-  "t0": 473.487,
+  "t0": 470.325,
   "dur": 20.196,
   "pause_after": 0.45,
   "words": 56,
@@ -465,15 +465,15 @@
  },
  {
   "id": "08.03",
-  "t0": 494.133,
-  "dur": 11.012,
+  "t0": 490.971,
+  "dur": 11.141,
   "pause_after": 0.45,
   "words": 27,
-  "text": "Investigators also said she showed them a knife Harmel allegedly kept near the bed—a detail that became part of the evidence supporting the urgency of the situation."
+  "text": "Investigators also said she showed them a knife Harmel allegedly kept under his pillow—a detail that became part of the evidence supporting the urgency of the situation."
  },
  {
   "id": "08.04",
-  "t0": 505.595,
+  "t0": 502.562,
   "dur": 1.516,
   "pause_after": 0.45,
   "words": 5,
@@ -481,7 +481,7 @@
  },
  {
   "id": "08.05",
-  "t0": 507.561,
+  "t0": 504.528,
   "dur": 6.72,
   "pause_after": 0.45,
   "words": 19,
@@ -489,7 +489,7 @@
  },
  {
   "id": "08.06",
-  "t0": 514.731,
+  "t0": 511.698,
   "dur": 11.974,
   "pause_after": 0.45,
   "words": 27,
@@ -497,7 +497,7 @@
  },
  {
   "id": "08.07",
-  "t0": 527.155,
+  "t0": 524.122,
   "dur": 3.406,
   "pause_after": 0.45,
   "words": 10,
@@ -505,7 +505,7 @@
  },
  {
   "id": "08.08",
-  "t0": 531.012,
+  "t0": 527.979,
   "dur": 3.256,
   "pause_after": 0.45,
   "words": 9,
@@ -513,7 +513,7 @@
  },
  {
   "id": "08.09",
-  "t0": 534.718,
+  "t0": 531.684,
   "dur": 3.487,
   "pause_after": 0.45,
   "words": 7,
@@ -521,7 +521,7 @@
  },
  {
   "id": "09.01",
-  "t0": 538.655,
+  "t0": 535.622,
   "dur": 11.404,
   "pause_after": 0.45,
   "words": 22,
@@ -529,23 +529,23 @@
  },
  {
   "id": "09.02",
-  "t0": 550.509,
-  "dur": 4.273,
+  "t0": 547.475,
+  "dur": 6.132,
   "pause_after": 0.45,
-  "words": 10,
-  "text": "She was taken into protective custody and received medical attention."
+  "words": 15,
+  "text": "She was taken into protective custody, Oregon State Police said, and taken for medical treatment."
  },
  {
   "id": "09.03",
-  "t0": 555.232,
-  "dur": 9.053,
+  "t0": 554.058,
+  "dur": 8.447,
   "pause_after": 0.45,
-  "words": 21,
-  "text": "Harmel was arrested separately during a traffic stop in Ontario, Oregon. Reporting places that stop roughly thirty miles from the home."
+  "words": 23,
+  "text": "Harmel, who was not at the home, was arrested the same day during a traffic stop in Ontario, Oregon, about thirty miles away."
  },
  {
   "id": "09.04",
-  "t0": 564.735,
+  "t0": 562.955,
   "dur": 11.384,
   "pause_after": 0.45,
   "words": 33,
@@ -553,7 +553,7 @@
  },
  {
   "id": "09.05",
-  "t0": 576.57,
+  "t0": 574.789,
   "dur": 3.499,
   "pause_after": 0.45,
   "words": 11,
@@ -561,7 +561,7 @@
  },
  {
   "id": "09.06",
-  "t0": 580.518,
+  "t0": 578.738,
   "dur": 5.134,
   "pause_after": 0.45,
   "words": 10,
@@ -569,7 +569,7 @@
  },
  {
   "id": "09.07",
-  "t0": 586.102,
+  "t0": 584.321,
   "dur": 1.604,
   "pause_after": 0.45,
   "words": 5,
@@ -577,7 +577,7 @@
  },
  {
   "id": "10.01",
-  "t0": 588.156,
+  "t0": 586.375,
   "dur": 14.209,
   "pause_after": 0.45,
   "words": 32,
@@ -585,7 +585,7 @@
  },
  {
   "id": "10.02",
-  "t0": 602.815,
+  "t0": 601.034,
   "dur": 5.809,
   "pause_after": 0.45,
   "words": 14,
@@ -593,7 +593,7 @@
  },
  {
   "id": "10.03",
-  "t0": 609.073,
+  "t0": 607.293,
   "dur": 24.094,
   "pause_after": 0.45,
   "words": 55,
@@ -601,23 +601,23 @@
  },
  {
   "id": "10.04",
-  "t0": 633.617,
-  "dur": 16.289,
+  "t0": 631.837,
+  "dur": 18.916,
   "pause_after": 0.45,
-  "words": 36,
-  "text": "And one legal distinction must remain clear: a criminal complaint is an accusation. As of November 7, 2026, there has been no reported conviction in this case. Harmel is presumed innocent unless proven guilty in court."
+  "words": 48,
+  "text": "And one legal distinction must remain clear: a charge is an accusation. On November 10, a federal grand jury in Utah indicted Harmel on the same count, and he is being held until trial. There has been no conviction. He is presumed innocent unless proven guilty in court."
  },
  {
   "id": "10.05",
-  "t0": 650.356,
-  "dur": 6.959,
+  "t0": 651.202,
+  "dur": 11.907,
   "pause_after": 0.45,
-  "words": 19,
-  "text": "The case is still developing. There may be evidence, testimony, and legal proceedings we do not yet know about."
+  "words": 31,
+  "text": "The case is still developing. The FBI has asked any other possible victims to come forward, and there may be evidence, testimony, and legal proceedings we do not yet know about."
  },
  {
   "id": "10.06",
-  "t0": 657.765,
+  "t0": 663.559,
   "dur": 2.631,
   "pause_after": 0.45,
   "words": 8,
@@ -625,7 +625,7 @@
  },
  {
   "id": "11.01",
-  "t0": 660.846,
+  "t0": 666.64,
   "dur": 5.075,
   "pause_after": 0.45,
   "words": 16,
@@ -633,7 +633,7 @@
  },
  {
   "id": "11.02",
-  "t0": 666.371,
+  "t0": 672.165,
   "dur": 3.217,
   "pause_after": 0.45,
   "words": 11,
@@ -641,7 +641,7 @@
  },
  {
   "id": "11.03",
-  "t0": 670.038,
+  "t0": 675.832,
   "dur": 16.256,
   "pause_after": 0.45,
   "words": 36,
@@ -649,7 +649,7 @@
  },
  {
   "id": "11.04",
-  "t0": 686.745,
+  "t0": 692.539,
   "dur": 5.623,
   "pause_after": 0.45,
   "words": 17,
@@ -657,7 +657,7 @@
  },
  {
   "id": "11.05",
-  "t0": 692.817,
+  "t0": 698.611,
   "dur": 16.954,
   "pause_after": 0.45,
   "words": 44,
@@ -665,7 +665,7 @@
  },
  {
   "id": "11.06",
-  "t0": 710.221,
+  "t0": 716.015,
   "dur": 6.597,
   "pause_after": 0.45,
   "words": 19,
@@ -673,7 +673,7 @@
  },
  {
   "id": "12.01",
-  "t0": 717.268,
+  "t0": 723.062,
   "dur": 2.084,
   "pause_after": 0.45,
   "words": 5,
@@ -681,7 +681,7 @@
  },
  {
   "id": "12.02",
-  "t0": 719.802,
+  "t0": 725.596,
   "dur": 7.215,
   "pause_after": 0.45,
   "words": 14,
@@ -689,7 +689,7 @@
  },
  {
   "id": "12.03",
-  "t0": 727.467,
+  "t0": 733.261,
   "dur": 10.678,
   "pause_after": 0.45,
   "words": 34,
@@ -697,7 +697,7 @@
  },
  {
   "id": "12.04",
-  "t0": 738.595,
+  "t0": 744.389,
   "dur": 12.056,
   "pause_after": 0.45,
   "words": 36,
@@ -705,7 +705,7 @@
  },
  {
   "id": "12.05",
-  "t0": 751.101,
+  "t0": 756.895,
   "dur": 4.598,
   "pause_after": 0.45,
   "words": 15,
@@ -713,7 +713,7 @@
  },
  {
   "id": "12.06",
-  "t0": 756.149,
+  "t0": 761.942,
   "dur": 4.396,
   "pause_after": 0.45,
   "words": 15,
@@ -721,7 +721,7 @@
  },
  {
   "id": "12.07",
-  "t0": 760.994,
+  "t0": 766.788,
   "dur": 4.558,
   "pause_after": 0.45,
   "words": 10,
