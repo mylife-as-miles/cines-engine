@@ -71,7 +71,7 @@ $PY -I audio/score/score_cues.py mix WORK FILM.wav OUT.wav         # FILM.wav fr
 - Level against the takes (median short-term): Crybaby level with the opening, 3 LU under the beating and 5.5 LU under its quiet ending in the mud. D.V.M.N. 5 LU under the transformation, 5 LU over the HIT stretch and 9 LU over the quiet standoff, then level with the part 2 fight, the street and the roof.
 - The handover: D.V.M.N.'s first stroke sounds on the blast (−24 dBFS, 0.25 s rms), over Crybaby's last chord dying away; there is no gap.
 - The three lines: Whisper small and medium hear the same words with and without the score (聞こえたよ, まだ立つ気か, 今ので1割だ). Under them the score is 14, 16 and 10 dB below the film.
-- This mix read D.V.M.N. from its m4a (AAC 256k), so it stops at about 16 kHz; a fresh render of `dvmn.wav` would give the full band.
+- D.V.M.N. is read from a fresh 24-bit render (`dvmn.wav`; its m4a came out byte for byte the same as before, so it is the same performance). The mix measures a 16 kHz bandwidth because the takes' own sound stops there (−86 dB at 15 kHz, −132 at 16 kHz); the score runs to 20 kHz.
 - Not yet checked by a person's ear. The place to listen for is the ostinato under the standoff (1:24.5–1:30), where the music is well over the take.
 
 **Rights.** Both pieces are Ushio's music (2018) in other people's arrangements. This is a temp score for the author's own use; published with the film, it would very likely be claimed. `music/dvmn-style/` is an original in D.V.M.N.'s manner that could stand in for D.V.M.N.
