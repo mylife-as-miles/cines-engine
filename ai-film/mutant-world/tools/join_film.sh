@@ -1,10 +1,11 @@
 #!/bin/bash
-# Join the film so far: part 1 (takes A and B) then part 2 take A2, all upscaled to 1920x1080, timed on ones and twos at
+# Join the film so far: part 1 (takes A and B) then part 2 take A2, from the takes as Kling made them (the author rejected
+# the AI upscale: "Remove the upscaler it's messing up"; on_twos.py only resizes to 1920x1080 by Lanczos), timed on ones and twos at
 # 24 fps in one pass (so part 1 is timed exactly as in join_part1.sh, bar its last few frames, which now see the cut
 # into A2), with the takes' own sound and the quiet wind (build_mix.py original_wind_film), in two versions from one
 # pass: subtitled (English, burnt in) and clean, plus the .srt.
 # A2 gets the author's free fixes (below).
-# Usage: join_film.sh A_1080.mp4 B_1080.mp4 P2A2_1080.mp4 FILM.wav OUTDIR
+# Usage: join_film.sh TAKE_A.mp4 TAKE_B.mp4 TAKE_A2.mp4 FILM.wav OUTDIR
 set -euo pipefail
 A=$1; B=$2; A2=$3; WAV=$4; OUT=$5
 HERE=$(cd "$(dirname "$0")" && pwd)

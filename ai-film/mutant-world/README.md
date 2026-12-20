@@ -6,7 +6,7 @@
 
 - **Take A (0:00–0:45) is made.** The author made and sent it. My check of it is in `prompts/FH1_take_A.md`: every cut landed at its time, and both lines are spoken.
 - **Take B (0:45–1:30) was made by the author as a 480p draft (B1); my check is in its prompt file.** It is in AUTEUR ANIME, the 2D anime template, and is drawn from what take A actually drew: `prompts/FH2_take_B.md`.
-- **Part 1 is joined (1:30, sent 20 December):** take A then take B, both upscaled free to 1920×1080, timed at 24 fps on ones and twos, with a soundtrack made here, in two versions: English subtitles burnt in, and clean, plus an `.srt`. See "The part 1 join" below.
+- **Part 1 is joined (1:30, sent 20 December):** take A then take B, both upscaled free to 1920×1080 (the author has since rejected the upscale; the 2:14 below is made without it), timed at 24 fps on ones and twos, with a soundtrack made here, in two versions: English subtitles burnt in, and clean, plus an `.srt`. See "The part 1 join" below.
 - **Part 2, "ONE HUNDRED PERCENT" (1:30–3:00), is written as two 45 s takes in AUTEUR ANIME.** Take A, `prompts/FH3_P2_take_A.md`, has gone to the author to make. Take B, `prompts/FH4_P2_take_B.md`, is written from take A's planned ending and will be rewritten from its last frame.
 - The author has said the project to work on after this is *Bloodmoon*.
 
@@ -37,11 +37,11 @@ PY=python tools/join_part1.sh A_1080.mp4 B_1080.mp4 MW_part1_mix.wav OUTDIR     
 
 ## The film so far: part 1 and part 2's take A2 (2:14)
 
-Part 2's take A2 (the author's, made from their own prompt `prompts/FH3_P2_take_A2_author_prompt.md`) upscaled as above (848×480, two halves in parallel, about 12 min), then joined after part 1 in one pass:
+Part 2's take A2 (the author's, made from their own prompt `prompts/FH3_P2_take_A2_author_prompt.md`) joined after part 1 in one pass, from the takes as Kling made them. The author rejected the AI upscale ("Remove the upscaler it's messing up. The video", 20 December): each frame is only resized to 1920×1080 by Lanczos inside `on_twos.py`, which scales and redraws nothing.
 
 ```
 python -I audio/build_mix.py original_wind_film --a TAKE_A.mp4 --b TAKE_B.mp4 --a2 TAKE_A2.mp4 --out FILM.wav   # about 20 s
-PY=python tools/join_film.sh A_1080.mp4 B_1080.mp4 P2A2_1080.mp4 FILM.wav OUTDIR                               # about 10 min
+PY=python tools/join_film.sh TAKE_A.mp4 TAKE_B.mp4 TAKE_A2.mp4 FILM.wav OUTDIR                                  # about 10 min
 ```
 
 - **Picture:** 3,226 frames (134.417 s), timed on ones and twos in one pass; part 1's timing is unchanged but for its last three, near-still frames. A2 is fast: most of it is on ones by the same rule.
@@ -60,7 +60,7 @@ PY=python tools/join_film.sh A_1080.mp4 B_1080.mp4 P2A2_1080.mp4 FILM.wav OUTDIR
 | `prompts/FH4_P2_take_B.md` | Part 2, take B: the same, written ahead of take A |
 | `tools/on_twos.py` | Times a take on ones and twos at 24 fps, The D-Word's way without its fills |
 | `tools/subtitles.py`, `tools/join_part1.sh` | The English subtitles, and the one-pass join into the subtitled and clean 1:30 |
-| `tools/upscale/` | The free CPU upscale (Real-ESRGAN animevideov3; the weights are not committed) |
+| `tools/upscale/` | The free CPU upscale (Real-ESRGAN animevideov3; the weights are not committed). Rejected by the author on 20 December and no longer used |
 | `audio/` | The part 1 soundtrack: cue sheet, prompts and seeds, build script, credits |
 | `design/DECISIONS.md` | The author's decisions, in their words |
 | `design/SHOTS.md` | The takes and their state |

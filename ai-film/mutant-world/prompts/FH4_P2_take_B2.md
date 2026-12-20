@@ -49,11 +49,10 @@ Beats 08 to 15 of the author's part 2 document, "ONE HUNDRED PERCENT" (19 Decemb
 
 ## The start image
 
-`MW_P2B2_start_frame.png`, 1920×1080: A2's last frame (frame 1063, 44.29 s), from the free 1080p upscale (`tools/upscale/`). It is in the scratchpad, not in git.
+`MW_P2B_start_frame_plain.png`, 848×480: A2's last frame (frame 1063, 44.29 s) exactly as Kling drew it, with no upscale (the author rejected the upscaler on 20 December; it replaces the upscaled `MW_P2B2_start_frame.png`). It is in the scratchpad, not in git.
 
 ```
-WEIGHTS=.../realesr-animevideov3.pth PY=.../python bash tools/upscale/run_take.sh A2.mp4 848 480 last_1080.mp4 up.log "select=eq(n\,1063),"
-ffmpeg -i last_1080.mp4 -frames:v 1 MW_P2B2_start_frame.png
+ffmpeg -i A2.mp4 -vf "select=eq(n\,1063)" -fps_mode passthrough -frames:v 1 MW_P2B_start_frame_plain.png
 ```
 
 What it shows (positions as % of width and height):
@@ -69,7 +68,7 @@ What it shows (positions as % of width and height):
 | What | Value |
 | --- | --- |
 | Model | Kling 4.5 Preview (on Higgsfield: `kling_4_5_preview`, `prompt_mode` `director`) |
-| Inputs | The text below, and `MW_P2B2_start_frame.png` as the start image. No references and no end image. |
+| Inputs | The text below, and `MW_P2B_start_frame_plain.png` as the start image. No references and no end image. |
 | Length | 45 s |
 | Aspect | 16:9 |
 | Resolution | A 480p draft (`draft: true`), about 45 credits as for A2; finishing a keeper at 1080p is about 112.5 more |

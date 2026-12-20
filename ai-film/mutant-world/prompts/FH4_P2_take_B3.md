@@ -19,14 +19,14 @@ The author made A2 from their own prompt, "GROUND STUDY 04" (`FH3_P2_take_A2_aut
 
 ## The start image
 
-`MW_P2B2_start_frame.png`, the same as B2's: A2's last frame (frame 1063), from the free 1080p upscale. The view looks steeply down on the stalled red tram, its roof dented; Lucy sits up in the dent below centre, right sleeve torn away, cleaver in her left hand; an orb waits above her; Gaku stands small on the brick walkway behind the railing at upper left; a gantry at the left edge, an air unit with three fans at upper right; muted mauve and pink dusk.
+`MW_P2B_start_frame_plain.png`, the same as B2's: A2's last frame (frame 1063) exactly as Kling drew it, 848×480, with no upscale. The view looks steeply down on the stalled red tram, its roof dented; Lucy sits up in the dent below centre, right sleeve torn away, cleaver in her left hand; an orb waits above her; Gaku stands small on the brick walkway behind the railing at upper left; a gantry at the left edge, an air unit with three fans at upper right; muted mauve and pink dusk.
 
 ## Settings
 
 | What | Value |
 | --- | --- |
 | Model | Kling 4.5 Preview (on Higgsfield: `kling_4_5_preview`) |
-| Inputs | The text below, and `MW_P2B2_start_frame.png` as the start image. No references and no end image. |
+| Inputs | The text below, and `MW_P2B_start_frame_plain.png` as the start image. No references and no end image. |
 | Length, aspect | 45 s, 16:9 |
 | Resolution | A 480p draft, as A2 |
 
