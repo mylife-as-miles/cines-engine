@@ -86,8 +86,10 @@ The author shared, from their Drive, a cel cleanup and effects pass made elsewhe
 ffmpeg -i Foothold_Knock_Twice.mp4 -i MW_2m14_sound_with_score_v3.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a pcm_s24le -movflags +faststart Foothold_Knock_Twice_master.mov
 ```
 
+**Master v2 (`Foothold_Knock_Twice_master_v2.mov`): the grip fixed.** Frame 452 was the take's own in-between, morphing two of Lucy's hands into each other, and the pass had painted flat hands, a dark kite shape and a flat wrapped hand over it. No drawing of that frame was clean, so 452 now holds 451, the contact drawing: 450 is the swing smear, 451–452 the contact, and 453–455 the hit, timed as the pass had it, so the sound still lands on 453. Only the GOP holding it (frames 420–467) was re-encoded, with the pass's own x264 settings, and spliced back by packet copy (`tools/splice_gop.py`, whose docstring has the commands). Checks: every frame outside 420–467 and the audio are bit-identical to v1 (framemd5 and md5), the re-encoded frames are 46–49 dB PSNR from v1, the new 452 matches 451 at 63.8 dB, the decode is clean with `-xerror`, and frames 448–456 were looked at full size in the finished file.
+
 **Review of its 22 flagged ranges (stills at full size, 3–4 per range, plus crops; not watched in playback).**
-- To fix: frames 450–455 (0:18.18), the grip. At 452 the new hard-edged hand and blade sit over the soft original hand, so two hands show, and the original returns at 455.
+- Fixed in master v2: frames 450–455 (0:18.18), the grip. At 452 the new hard-edged hand and blade sit over the soft original hand, so two hands show; the clean hand is back at 453.
 - Worth a look: the catching palm at 2722 is clean but flatter than the frames around it, with zigzag shading. The lifted floor tiles at 2919–2948 are plain boxes, with a stepped shape in the hole under them.
 - The smeared, painterly frames (the turn at 2338, the glass and carriage at 2556–2578, the turn under the rail at 2714–2719, the background behind the fall at 3146) are in the takes themselves: the reel's "original" side shows the same smears. The pass draws new sharp shapes over them.
 - The contour pass, on three untouched frames against the takes: slightly darker lines (dark pixels up 1 to 3.5 points) and a little smoothing of fine texture in the grass and mud. It is far lighter than the AI upscale the author rejected, but in the same direction.
@@ -104,6 +106,7 @@ ffmpeg -i Foothold_Knock_Twice.mp4 -i MW_2m14_sound_with_score_v3.wav -map 0:v:0
 | `prompts/FH4_P2_take_B.md` | Part 2, take B: the same, written ahead of take A |
 | `tools/on_twos.py` | Times a take on ones and twos at 24 fps, The D-Word's way without its fills |
 | `tools/subtitles.py`, `tools/join_part1.sh` | The English subtitles, and the one-pass join into the subtitled and clean 1:30 |
+| `tools/splice_gop.py` | Replaces one closed GOP of an H.264 master by packet copy, everything else bit-identical (the grip fix) |
 | `tools/upscale/` | The free CPU upscale (Real-ESRGAN animevideov3; the weights are not committed). Rejected by the author on 20 December and no longer used |
 | `audio/` | The part 1 soundtrack: cue sheet, prompts and seeds, build script, credits |
 | `audio/score/score_cues.py` | The score: Crybaby's bars 53–66, then D.V.M.N. from bar 1, each straight through on the 2:14, and the mix under the film's sound |
