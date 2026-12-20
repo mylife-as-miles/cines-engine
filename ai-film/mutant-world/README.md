@@ -95,6 +95,8 @@ ffmpeg -i Foothold_Knock_Twice.mp4 -i MW_2m14_sound_with_score_v3.wav -map 0:v:0
 - The contour pass, on three untouched frames against the takes: slightly darker lines (dark pixels up 1 to 3.5 points) and a little smoothing of fine texture in the grass and mud. It is far lighter than the AI upscale the author rejected, but in the same direction.
 - The other flagged ranges read cleanly at full size: Lucy's hand, the ground slide, the heel lift, the oil arc, the standoff cut, the three-way separation, the fence plant, the approach to the tram, the oil hook, the tram strikes, the second heel hook, the vertical speed drawing, and the new fall and contact.
 
+**Master v2.1 (`Foothold_Knock_Twice_master_v2.1.mov`): the catching palm and the palm hole.** At 2722 the pass had painted a flat vector palm with zigzag shading over the take's morph frame; the palm is redrawn in code (rounded fingers, one ink line, two-tone shading matched to Gaku's clean drawings at 2724 on), and the heel meets the sleeve. Through Gaku's stabbed palm (2175–2196) Lucy was seen running towards him; she and her oil are painted out, and the hole and the finger gap show only the field, the track and the sky, from a clean plate built from the shot's own frames, until it seals at 2197. The two GOPs holding them (2175–2222 and 2691–2723) were re-encoded with the master's settings and spliced in by packet copy (`tools/framefix/`). Checks: 81 frames differ from v2, all inside those two GOPs; the audio is bit-identical (md5); the 58 untouched frames inside the re-encoded GOPs are 46–49 dB PSNR from v2; no subtitle pixel changed; the decode is clean with `-xerror`; the frames were looked at full size in the finished file. Still weak: the far track and the middle of the field in the hole are painted in and do not move, and the slit's edge at 2195–2196 is slightly jagged.
+
 ## Layout
 
 | Path | What it is |
@@ -106,6 +108,7 @@ ffmpeg -i Foothold_Knock_Twice.mp4 -i MW_2m14_sound_with_score_v3.wav -map 0:v:0
 | `prompts/FH4_P2_take_B.md` | Part 2, take B: the same, written ahead of take A |
 | `tools/on_twos.py` | Times a take on ones and twos at 24 fps, The D-Word's way without its fills |
 | `tools/subtitles.py`, `tools/join_part1.sh` | The English subtitles, and the one-pass join into the subtitled and clean 1:30 |
+| `tools/framefix/` | The frame fixes in master v2.1 (palm hole, catching palm) and the segment encoder; its README has the commands |
 | `tools/splice_gop.py` | Replaces one closed GOP of an H.264 master by packet copy, everything else bit-identical (the grip fix) |
 | `tools/upscale/` | The free CPU upscale (Real-ESRGAN animevideov3; the weights are not committed). Rejected by the author on 20 December and no longer used |
 | `audio/` | The part 1 soundtrack: cue sheet, prompts and seeds, build script, credits |
