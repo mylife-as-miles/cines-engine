@@ -1,0 +1,725 @@
+[
+ {
+  "start": 0,
+  "end": 79,
+  "grade": 1,
+  "what": "Opening track: foreground ground and grass motion-streaked; figure lined",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 392,
+  "end": 419,
+  "grade": 1,
+  "what": "Ground slide: Lucy's hair and jacket noisy, not lined",
+  "where": [
+   1200,
+   750,
+   1920,
+   1080
+  ],
+  "smeared": [
+   "body"
+  ]
+ },
+ {
+  "start": 722,
+  "end": 725,
+  "grade": 2,
+  "what": "Throw: Lucy's jacket shaggy, trousers without line work, head lost",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 725
+ },
+ {
+  "start": 726,
+  "end": 731,
+  "grade": 1,
+  "what": "Throw follow-through: red streak, close to a drawn smear shape",
+  "where": null,
+  "smeared": [
+   "body"
+  ]
+ },
+ {
+  "start": 736,
+  "end": 737,
+  "grade": 2,
+  "what": "Lucy enters as a feathered motion smear (top left)",
+  "where": [
+   0,
+   0,
+   700,
+   400
+  ],
+  "smeared": [
+   "body"
+  ],
+  "worst": 736
+ },
+ {
+  "start": 2162,
+  "end": 2174,
+  "grade": 2,
+  "what": "Standoff: figures small and soft, Lucy at the right edge a smear, Gaku's arm smeared",
+  "where": null,
+  "smeared": [
+   "body"
+  ],
+  "worst": 2174
+ },
+ {
+  "start": 2175,
+  "end": 2181,
+  "grade": 1,
+  "what": "Palm hole: debris and grass streaks over the palm",
+  "where": null,
+  "smeared": [
+   "set",
+   "hands"
+  ]
+ },
+ {
+  "start": 2201,
+  "end": 2207,
+  "grade": 1,
+  "what": "Fist closing: knuckles drawn twice in the motion",
+  "where": null,
+  "smeared": [
+   "hands"
+  ]
+ },
+ {
+  "start": 2223,
+  "end": 2240,
+  "grade": 1,
+  "what": "Cleaver forms: far hand and jacket soft in the motion",
+  "where": null,
+  "smeared": [
+   "hands",
+   "body"
+  ]
+ },
+ {
+  "start": 2336,
+  "end": 2342,
+  "grade": 3,
+  "what": "Catch of the oil leg: Gaku's torso and Lucy's head smeared into the oil, no line work",
+  "where": null,
+  "smeared": [
+   "body",
+   "face",
+   "oil"
+  ],
+  "worst": 2338
+ },
+ {
+  "start": 2343,
+  "end": 2369,
+  "grade": 2,
+  "what": "First heel hook and recoil: Gaku's head and torso soft, lines broken; Lucy smeared at the end",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2352
+ },
+ {
+  "start": 2370,
+  "end": 2375,
+  "grade": 3,
+  "what": "Rolling recovery: Lucy a red blob, Gaku soft, oil streaked",
+  "where": null,
+  "smeared": [
+   "body",
+   "face",
+   "oil"
+  ],
+  "worst": 2374
+ },
+ {
+  "start": 2376,
+  "end": 2385,
+  "grade": 2,
+  "what": "Fence approach: Lucy's head and upper body a smear (2378), Gaku soft",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2378
+ },
+ {
+  "start": 2426,
+  "end": 2439,
+  "grade": 3,
+  "what": "Fence roll: Lucy a red-black blob in the net; Gaku a ghost behind the mesh at the start",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2438
+ },
+ {
+  "start": 2458,
+  "end": 2461,
+  "grade": 2,
+  "what": "Wire recoil: oil legs streaked, Lucy's face soft, mesh smeared",
+  "where": null,
+  "smeared": [
+   "face",
+   "oil",
+   "set"
+  ],
+  "worst": 2459
+ },
+ {
+  "start": 2462,
+  "end": 2469,
+  "grade": 1,
+  "what": "Whip pan: sky and ground streaks, no figure",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 2470,
+  "end": 2473,
+  "grade": 3,
+  "what": "Shoulder drive: Lucy and the copy she hits are red and tan ghosts against the sky",
+  "where": [
+   1050,
+   300,
+   1750,
+   820
+  ],
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2473
+ },
+ {
+  "start": 2489,
+  "end": 2496,
+  "grade": 3,
+  "what": "Shoulder flash and release: Lucy a red smear trailing oil streaks; Gaku and the copies have no line work",
+  "where": null,
+  "smeared": [
+   "body",
+   "face",
+   "oil"
+  ],
+  "worst": 2494
+ },
+ {
+  "start": 2497,
+  "end": 2509,
+  "grade": 1,
+  "what": "Pier fracture: dust smear",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 2536,
+  "end": 2537,
+  "grade": 1,
+  "what": "Wide city: soft set",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 2538,
+  "end": 2541,
+  "grade": 2,
+  "what": "City reveal close: Lucy's hand a bloody mush, jacket soft",
+  "where": null,
+  "smeared": [
+   "hands",
+   "body"
+  ],
+  "worst": 2540
+ },
+ {
+  "start": 2542,
+  "end": 2553,
+  "grade": 1,
+  "what": "Tram approach: set in a soft haze, Lucy small and soft",
+  "where": null,
+  "smeared": [
+   "set",
+   "body"
+  ]
+ },
+ {
+  "start": 2554,
+  "end": 2556,
+  "grade": 2,
+  "what": "Tram exterior: windows smeared, Lucy small in the broken window",
+  "where": null,
+  "smeared": [
+   "glass",
+   "body"
+  ],
+  "worst": 2556
+ },
+ {
+  "start": 2557,
+  "end": 2595,
+  "grade": 3,
+  "what": "Tram smash and oil hook: carriage brush streaks, glass smeared sheets, Lucy's face featureless, poles warped",
+  "where": null,
+  "smeared": [
+   "body",
+   "face",
+   "glass",
+   "set"
+  ],
+  "worst": 2560
+ },
+ {
+  "start": 2596,
+  "end": 2599,
+  "grade": 2,
+  "what": "Exit through the glass: oil a smeared mass, Lucy small and soft",
+  "where": null,
+  "smeared": [
+   "oil",
+   "set",
+   "body"
+  ],
+  "worst": 2596
+ },
+ {
+  "start": 2600,
+  "end": 2606,
+  "grade": 1,
+  "what": "Exit into the sky: Lucy small but lined, oil streaks",
+  "where": null,
+  "smeared": [
+   "oil",
+   "set"
+  ]
+ },
+ {
+  "start": 2652,
+  "end": 2659,
+  "grade": 2,
+  "what": "Recoil and aerial tumble: Lucy soft with legs ghosted, Gaku's head soft",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2658
+ },
+ {
+  "start": 2660,
+  "end": 2684,
+  "grade": 1,
+  "what": "Aerial tumble: set soft and streaked",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 2685,
+  "end": 2692,
+  "grade": 1,
+  "what": "Rail passes the lens (intended blur); tan smear of Gaku's arm at the bottom",
+  "where": null,
+  "smeared": [
+   "set",
+   "body"
+  ]
+ },
+ {
+  "start": 2693,
+  "end": 2702,
+  "grade": 3,
+  "what": "Under the rail: Gaku's head and torso a smear (2694), Lucy a ghost (2700-2702)",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2694
+ },
+ {
+  "start": 2703,
+  "end": 2713,
+  "grade": 2,
+  "what": "Under the rail: Lucy's jacket has no line work, oil soft",
+  "where": null,
+  "smeared": [
+   "body"
+  ],
+  "worst": 2713
+ },
+ {
+  "start": 2714,
+  "end": 2721,
+  "grade": 3,
+  "what": "Turn below the rail: Gaku's trousers no line work, hands tan blobs with no fingers",
+  "where": null,
+  "smeared": [
+   "body",
+   "hands"
+  ],
+  "worst": 2716
+ },
+ {
+  "start": 2722,
+  "end": 2722,
+  "grade": 2,
+  "what": "Second heel hook: catching palm drawn, the body and legs below it smeared",
+  "where": [
+   0,
+   300,
+   900,
+   1080
+  ],
+  "smeared": [
+   "body"
+  ],
+  "worst": 2722
+ },
+ {
+  "start": 2746,
+  "end": 2747,
+  "grade": 1,
+  "what": "Gaku reverses the throw: edges soft",
+  "where": null,
+  "smeared": [
+   "body"
+  ]
+ },
+ {
+  "start": 2748,
+  "end": 2749,
+  "grade": 2,
+  "what": "Gaku reverses the throw, lead-in: Lucy's head a dark ball, bodies soft",
+  "where": null,
+  "smeared": [
+   "face",
+   "body"
+  ],
+  "worst": 2749
+ },
+ {
+  "start": 2750,
+  "end": 2752,
+  "grade": 3,
+  "what": "Gaku reverses the throw: both bodies mush, Lucy's head smeared",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2751
+ },
+ {
+  "start": 2753,
+  "end": 2757,
+  "grade": 2,
+  "what": "Gaku reverses the throw, tail: Lucy's jacket a red smear; Gaku lined",
+  "where": null,
+  "smeared": [
+   "body"
+  ],
+  "worst": 2754
+ },
+ {
+  "start": 2758,
+  "end": 2780,
+  "grade": 1,
+  "what": "After the throw: reflections in the set smeared",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 2848,
+  "end": 2849,
+  "grade": 2,
+  "what": "Chest wound: Lucy's jacket and hand soft, Gaku's hand smeared",
+  "where": null,
+  "smeared": [
+   "hands",
+   "body"
+  ],
+  "worst": 2849
+ },
+ {
+  "start": 2850,
+  "end": 2851,
+  "grade": 3,
+  "what": "Chest wound end: Gaku's body mush, Lucy's face streaked",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2850
+ },
+ {
+  "start": 2852,
+  "end": 2858,
+  "grade": 2,
+  "what": "Into the glass: figures small, soft and streaked",
+  "where": null,
+  "smeared": [
+   "body",
+   "glass"
+  ],
+  "worst": 2858
+ },
+ {
+  "start": 2860,
+  "end": 2873,
+  "grade": 2,
+  "what": "Office window: figures ghosted silhouettes through the glass",
+  "where": null,
+  "smeared": [
+   "body",
+   "glass"
+  ],
+  "worst": 2866
+ },
+ {
+  "start": 2874,
+  "end": 2883,
+  "grade": 3,
+  "what": "Office window: Lucy and Gaku one blob bursting through the glass",
+  "where": null,
+  "smeared": [
+   "body",
+   "face",
+   "glass"
+  ],
+  "worst": 2878
+ },
+ {
+  "start": 2884,
+  "end": 2888,
+  "grade": 1,
+  "what": "Office window: Lucy lined, edges soft",
+  "where": null,
+  "smeared": [
+   "body"
+  ]
+ },
+ {
+  "start": 2889,
+  "end": 2889,
+  "grade": 2,
+  "what": "Office window: Lucy's upper body soft",
+  "where": null,
+  "smeared": [
+   "body"
+  ],
+  "worst": 2889
+ },
+ {
+  "start": 2890,
+  "end": 2890,
+  "grade": 3,
+  "what": "Office window: Lucy a smeared mass",
+  "where": null,
+  "smeared": [
+   "body"
+  ],
+  "worst": 2890
+ },
+ {
+  "start": 2891,
+  "end": 2893,
+  "grade": 2,
+  "what": "Office window: Lucy's legs smeared, Gaku soft",
+  "where": null,
+  "smeared": [
+   "body"
+  ],
+  "worst": 2891
+ },
+ {
+  "start": 2894,
+  "end": 2896,
+  "grade": 3,
+  "what": "Downward hammer start: Gaku's face featureless, Lucy smeared in the debris",
+  "where": null,
+  "smeared": [
+   "face",
+   "body",
+   "oil"
+  ],
+  "worst": 2894
+ },
+ {
+  "start": 2897,
+  "end": 2907,
+  "grade": 2,
+  "what": "Downward hammer: Gaku's back and the oil soft, Lucy small",
+  "where": null,
+  "smeared": [
+   "body",
+   "oil"
+  ],
+  "worst": 2907
+ },
+ {
+  "start": 2908,
+  "end": 2911,
+  "grade": 3,
+  "what": "Downward hammer: the two bodies one smeared mass",
+  "where": null,
+  "smeared": [
+   "body",
+   "oil"
+  ],
+  "worst": 2911
+ },
+ {
+  "start": 2912,
+  "end": 2914,
+  "grade": 2,
+  "what": "Hammer end: Lucy's jacket a red smear, face soft but readable",
+  "where": null,
+  "smeared": [
+   "body",
+   "face"
+  ],
+  "worst": 2913
+ },
+ {
+  "start": 2944,
+  "end": 2949,
+  "grade": 1,
+  "what": "Floor into the facade whip: set a soft wash",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 2950,
+  "end": 2953,
+  "grade": 3,
+  "what": "Down the facade: set a soft wash with no lines, Lucy only a tiny dark silhouette",
+  "where": null,
+  "smeared": [
+   "set",
+   "body"
+  ],
+  "worst": 2952
+ },
+ {
+  "start": 2954,
+  "end": 2955,
+  "grade": 2,
+  "what": "Down the facade: ledge and pipe a soft wash, no lines",
+  "where": null,
+  "smeared": [
+   "set"
+  ],
+  "worst": 2954
+ },
+ {
+  "start": 2962,
+  "end": 2962,
+  "grade": 1,
+  "what": "Down the facade: oil legs smeared on one frame",
+  "where": null,
+  "smeared": [
+   "oil"
+  ]
+ },
+ {
+  "start": 3013,
+  "end": 3039,
+  "grade": 1,
+  "what": "Survivor knocks: face and hand behind the cracked glass soft",
+  "where": [
+   700,
+   150,
+   1500,
+   600
+  ],
+  "smeared": [
+   "glass",
+   "face",
+   "hands"
+  ]
+ },
+ {
+  "start": 3085,
+  "end": 3086,
+  "grade": 1,
+  "what": "Uppercut: oil and the figure behind soft",
+  "where": null,
+  "smeared": [
+   "oil",
+   "body"
+  ]
+ },
+ {
+  "start": 3087,
+  "end": 3089,
+  "grade": 2,
+  "what": "Vertical speed moment drawn as smear: set and oil legs streaked through, arm readable",
+  "where": null,
+  "smeared": [
+   "set",
+   "oil",
+   "body"
+  ],
+  "worst": 3087
+ },
+ {
+  "start": 3090,
+  "end": 3090,
+  "grade": 1,
+  "what": "Tower: base motion-blurred",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 3146,
+  "end": 3159,
+  "grade": 1,
+  "what": "Moving roof: set motion smear, Lucy lined",
+  "where": null,
+  "smeared": [
+   "set"
+  ]
+ },
+ {
+  "start": 3160,
+  "end": 3163,
+  "grade": 2,
+  "what": "Contact: Lucy soft on impact, face and hands smeared",
+  "where": null,
+  "smeared": [
+   "body",
+   "face",
+   "hands"
+  ],
+  "worst": 3162
+ }
+]
