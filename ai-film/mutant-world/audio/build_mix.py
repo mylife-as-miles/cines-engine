@@ -9,6 +9,7 @@ Run with earshot's Python (numpy, scipy, soundfile, soxr, pyloudnorm), from the 
     $PY audio/build_mix.py mix --a A.mp4 --b B.mp4 --out MIX.wav [--stems DIR]
     $PY audio/build_mix.py original --a A.mp4 --b B.mp4 --out ORIG.wav
     $PY audio/build_mix.py original_wind --a A.mp4 --b B.mp4 --out ORIG_WIND.wav [--wind-lu -14]
+    $PY audio/build_mix.py original_wind_film --a A.mp4 --b B.mp4 --a2 A2.mp4 --out FILM.wav    part 1 + part 2's A2
 
 Everything is free and local:
   * effects: Stable Audio 3.0 Small SFX through audio.cpp (sfx_plan.json: prompts and seeds). earshot's coded
@@ -586,17 +587,28 @@ def build_original(a_path, b_path):
 ES, SYN, LAY = {}, {}, {}
 
 
+def original_wind_parts(a_path, b_path, wind_lu=-14.0):
+    """part 1's takes and wind before they are summed: the takes' audio, the unit wind bed, its automation, the wind
+    (bed x automation x gain) and the whole-file trim in dB. build_original_wind's output is (orig + wind) * lin(trim)."""
+    orig = build_original(a_path, b_path)
+    n = len(orig)
+    bed = wind_bed(n)
+    auto = automation(n, bed_points(frames(a_path) / FPS))
+    wind = bed * auto[:, None]
+    gain = lin(lufs(orig) + wind_lu - lufs(wind))
+    wind *= gain
+    trim = min(0.0, -2.0 - true_peak_db(orig + wind))
+    return {'orig': orig, 'bed': bed, 'auto': auto, 'gain': gain, 'wind': wind, 'trim': trim}
+
+
 def build_original_wind(a_path, b_path, wind_lu=-14.0):
     """The author, 20 December: "Please bring the original sound" then "Add the wind but not too loud". The takes'
     own audio, untouched, with only the wind bed under it: the same seeded wind and the same automation as the
     local mix (it dips under both lines and drops away where the picture is silent), set wind_lu LU under the takes'
     integrated loudness. No limiter: the whole is only turned down if its true peak would pass -2.0 dBTP."""
-    orig = build_original(a_path, b_path)
-    n = len(orig)
-    wind = wind_bed(n) * automation(n, bed_points(frames(a_path) / FPS))[:, None]
-    wind *= lin(lufs(orig) + wind_lu - lufs(wind))
+    p = original_wind_parts(a_path, b_path, wind_lu)
+    orig, wind, trim = p['orig'], p['wind'], p['trim']
     out = orig + wind
-    trim = min(0.0, -2.0 - true_peak_db(out))
     out *= lin(trim)
     stats = {'original_lufs': round(lufs(orig), 2), 'wind_lufs': round(lufs(wind * lin(trim)), 2),
              'wind_lu_under': wind_lu, 'trim_db': round(trim, 2), 'lufs': round(lufs(out), 2),
@@ -604,13 +616,88 @@ def build_original_wind(a_path, b_path, wind_lu=-14.0):
     return out, stats
 
 
+# The wind under part 2's take A2, as (time, dB) points on the film clock (t0: where A2 starts, 90.083 s), on the same
+# scale as bed_points. It carries on at part 1's last level (-3 from B 39.75); A2 times as measured in A2's own audio
+# and picture (FH3_P2_take_A2.md).
+def a2_bed_points(t0):
+    T = lambda t: t0 + t          # noqa: E731
+    return [
+        (T(0.0), -3),
+        (T(0.60), -3), (T(0.85), -8), (T(2.50), -8), (T(3.00), -3),         # under Gaku's line (heard 0.92-2.50)
+        (T(13.30), -3), (T(13.50), -22), (T(13.542), -45), (T(13.667), -45),  # impact flash 1: three monochrome
+        (T(14.00), -16), (T(15.00), -3),                                     # frames 13.542-13.667 (the take hits)
+        (T(25.30), -3), (T(25.60), -9), (T(26.40), -9), (T(26.70), -3),     # the take goes quiet (-36 to -39 dBFS)
+        (T(36.20), -3), (T(36.40), -7), (T(36.90), -7), (T(37.10), -3),     # the street after the screams stop
+        (T(38.00), -3), (T(38.21), -22), (T(38.25), -45), (T(38.375), -45),  # impact flash 2: 38.25-38.375
+        (T(38.75), -16), (T(39.75), -3),
+        (T(42.00), -3), (T(42.70), -14), (T(43.00), -16),                   # the still hold from 42.0: the wind
+    ]                                                                       # stays, under the take's tail
+
+
+def build_original_wind_film(a_path, b_path, a2_path, wind_lu=-14.0, seed=10, xfade=(89.0, 90.0), join_fade=0.0):
+    """Part 1 as delivered (build_original_wind, sample for sample up to xfade[0]) then part 2's take A2's own audio,
+    untouched, from A's + B's frames / 24 s, cut or padded to A2's frames / 24. The wind carries on under A2: part 1's
+    bed cannot be made longer (wind_bed normalises over its length and draws all its streams from one rng), so a
+    second seeded bed at part 1's wind gain takes over in an equal-power crossfade over xfade (before the join), its
+    gust level over the crossfade matched to part 1's and eased back to the nominal over 4 s. Under A2 it follows
+    a2_bed_points and fades over the last 0.5 s; the takes do not. join_fade: a raised-cosine fade of that many
+    seconds on each side of the join (0: none). The whole is only turned down if the true peak from xfade[0] on
+    would pass -2.0 dBTP."""
+    p = original_wind_parts(a_path, b_path, wind_lu)
+    orig, wind1, trim = p['orig'], p['wind'], p['trim']
+    part1 = orig + wind1
+    part1 *= lin(trim)                                   # = build_original_wind's output
+    n1 = len(orig)
+    t2 = n1 / SR
+    n2 = int(round(frames(a2_path) / FPS * SR))
+    x2 = decode(a2_path)[:n2]
+    take2 = np.zeros((n2, 2))
+    take2[:len(x2)] = x2
+    n = n1 + n2
+    i0, i1 = int(round(xfade[0] * SR)), int(round(xfade[1] * SR))
+    # the continuation bed, from the crossfade to the end
+    bed2 = wind_bed(n - i0, seed=seed)
+    match = rms_db(p['bed'][i0:i1]) - rms_db(bed2[:i1 - i0])
+    m = automation(n - i0, [(0.0, match), ((i1 - i0) / SR, match), ((i1 - i0) / SR + 4.0, 0.0)])
+    auto2 = automation(n, bed_points(frames(a_path) / FPS) + a2_bed_points(t2))[i0:]
+    wind2 = bed2 * (auto2 * m * p['gain'] * lin(trim))[:, None]
+    k = int(0.5 * SR)
+    wind2[-k:] *= rcos(k, False)[:, None]
+    th = np.pi / 2 * np.arange(i1 - i0) / (i1 - i0)
+    windx = wind2.copy()
+    windx[:i1 - i0] = wind1[i0:i1] * lin(trim) * np.cos(th)[:, None] + wind2[:i1 - i0] * np.sin(th)[:, None]
+    # the takes from the crossfade on, with the optional fades either side of the join
+    takes = np.concatenate([orig[i0:] * lin(trim), take2])
+    if join_fade:
+        f = int(join_fade * SR)
+        j = n1 - i0
+        takes[j - f:j] *= rcos(f, False)[:, None]
+        takes[j:j + f] *= rcos(f)[:, None]
+    out = np.zeros((n, 2))
+    out[:i0] = part1[:i0]
+    out[i0:] = takes + windx
+    tp = true_peak_db(out[max(0, i0 - SR):])
+    trim2 = min(0.0, -2.0 - tp)
+    if trim2:
+        out *= lin(trim2)
+    wind_film = np.concatenate([wind1[:i0] * lin(trim), windx]) * lin(trim2)
+    stats = {'length_s': round(n / SR, 6), 'join_s': round(t2, 6), 'xfade_s': list(xfade), 'seed': seed,
+             'gust_match_db': round(match, 2), 'join_fade_ms': join_fade * 1000, 'trim_db': round(trim2, 2),
+             'lufs': round(lufs(out), 2), 'lufs_part1': round(lufs(out[:n1]), 2), 'lufs_a2': round(lufs(out[n1:]), 2),
+             'true_peak_dbtp': round(true_peak_db(out), 2),
+             'wind_lufs_part1': round(lufs(wind_film[:n1]), 2), 'wind_lufs_a2': round(lufs(wind_film[n1:]), 2),
+             'a2_lufs': round(lufs(take2), 2)}
+    return out, stats, wind_film
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['gen', 'mix', 'original', 'original_wind', 'cues'])
+    ap.add_argument('cmd', choices=['gen', 'mix', 'original', 'original_wind', 'original_wind_film', 'cues'])
     ap.add_argument("--wind-lu", type=float, default=-14.0)
     ap.add_argument('names', nargs='*')
     ap.add_argument('--a')
     ap.add_argument('--b')
+    ap.add_argument('--a2')
     ap.add_argument('--out')
     ap.add_argument('--stems')
     a = ap.parse_args()
@@ -638,6 +725,10 @@ def main():
         print(f'{a.out}: {len(out) / SR:.6f} s')
     if a.cmd == 'original_wind':
         out, stats = build_original_wind(a.a, a.b, a.wind_lu)
+        sf.write(a.out, out, SR, subtype='PCM_24')
+        print(f'{a.out}: {len(out) / SR:.6f} s', json.dumps(stats))
+    if a.cmd == 'original_wind_film':
+        out, stats, _ = build_original_wind_film(a.a, a.b, a.a2, a.wind_lu)
         sf.write(a.out, out, SR, subtype='PCM_24')
         print(f'{a.out}: {len(out) / SR:.6f} s', json.dumps(stats))
 

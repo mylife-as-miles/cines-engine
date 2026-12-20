@@ -21,9 +21,11 @@ sky and grass):
    channel), the old drawing stays (mask opened 3x3, grown 7x7, feathered 9x9), as in The D-Word.
 Picture time and frame count are unchanged, so the sound stays in sync.
 
-Usage: on_twos.py IN.mp4 [IN2.mp4 ...] --out OUT.mp4 [--timing timing.txt] [--crf 14]
+Usage: on_twos.py IN.mp4 [IN2.mp4 ...] --out OUT.mp4 [--timing timing.txt] [--crf 14] [--swap N:F=G ...]
 Several inputs are joined end to end first (each one's cuts kept), so a whole part can be timed in one pass.
 Raw frames can also go to stdout (--out -) for a following ffmpeg that adds subtitles and sound.
+--swap is a free picture fix that keeps the frame count: in input N (from 1), frame F (or frames F-F2) shows that
+input's frame G instead. It is applied before the timing is planned, so cuts and ones see the fixed picture.
 """
 import argparse
 import subprocess
@@ -46,10 +48,28 @@ def small_grey(path):
     return np.frombuffer(raw, np.uint8).reshape(-1, 180, 320).astype(np.float32)
 
 
-def plan(inputs, ones_thr=9.0, cut_thr=35.0, window=6):
+def parse_swaps(specs, counts):
+    """['3:485-489=484', ...] -> {global frame: global source frame}"""
+    offs = np.cumsum([0] + list(counts)).tolist()
+    out = {}
+    for spec in specs or []:
+        inp, rest = spec.split(":")
+        frm, src = rest.split("=")
+        a, _, b = frm.partition("-")
+        i = int(inp) - 1
+        a, b, src = int(a), int(b or a), int(src)
+        assert 0 <= a <= b < counts[i] and 0 <= src < counts[i], spec
+        for f in range(a, b + 1):
+            out[offs[i] + f] = offs[i] + src
+    return out
+
+
+def plan(inputs, ones_thr=9.0, cut_thr=35.0, window=6, swaps=None):
     """Per output frame: which source frame it shows, and whether it starts a new drawing."""
     greys = [small_grey(p) for p in inputs]
     g = np.concatenate(greys)
+    swap = parse_swaps(swaps, [len(x) for x in greys])
+    g = g[[swap.get(i, i) for i in range(len(g))]]
     n = len(g)
     d = np.concatenate([[0.0], np.abs(np.diff(g, axis=0)).mean((1, 2))])  # d[i]: change from frame i-1 to i
     starts = set(np.cumsum([0] + [len(x) for x in greys[:-1]]).tolist())  # each take's first frame
@@ -75,7 +95,7 @@ def plan(inputs, ones_thr=9.0, cut_thr=35.0, window=6):
         else:
             show[i], new[i], step[i] = i, True, 2
             i += 1
-    return show, new, step, cuts, d, sweep
+    return show, new, step, cuts, d, sweep, swap
 
 
 def frames(inputs, w, h):
@@ -91,10 +111,26 @@ def frames(inputs, w, h):
         proc.wait()
 
 
-def render(inputs, show, new, cuts, w, h, gate=8.0):
+def swapped(src, swap, n):
+    """The source frames in order, with each swapped frame replaced by its source (which may come before or after)"""
+    last = {}
+    for i in range(n):
+        last[swap.get(i, i)] = i
+    cache, nxt = {}, 0
+    for i in range(n):
+        j = swap.get(i, i)
+        while nxt <= j:
+            cache[nxt] = next(src)
+            nxt += 1
+        yield cache[j]
+        for k in [k for k in cache if last.get(k, -1) <= i]:
+            del cache[k]
+
+
+def render(inputs, show, new, cuts, w, h, gate=8.0, swap=None):
     """Yield output frames. Reads ahead one frame, because a pair shows its second frame."""
     cut_set = set(cuts)
-    src = frames(inputs, w, h)
+    src = swapped(frames(inputs, w, h), swap or {}, len(show))
     buf = {}
     nxt = 0
     shown = ref = None
@@ -130,9 +166,10 @@ def main():
     ap.add_argument("--gate", type=float, default=8.0)
     ap.add_argument("--crf", type=int, default=14)
     ap.add_argument("--timing", default=None, help="write the exposure sheet here")
+    ap.add_argument("--swap", action="append", help="N:F=G or N:F-F2=G, input N's frame(s) F show its frame G")
     a = ap.parse_args()
     w, h = map(int, a.size.split("x")) if a.size else probe(a.inputs[0])
-    show, new, step, cuts, d, sweep = plan(a.inputs, a.ones)
+    show, new, step, cuts, d, sweep, swap = plan(a.inputs, a.ones, swaps=a.swap)
     n = len(show)
     drawings = sum(new)
     print(f"{n} frames, {len(cuts)} cuts, {drawings} drawings ({drawings / n * 24:.1f} a second), "
@@ -142,17 +179,18 @@ def main():
             f.write("frame\ttime\tshows\tnew\ton\tchange\tcut\n")
             cs = set(cuts)
             for k in range(n):
-                f.write(f"{k}\t{k / 24:.3f}\t{show[k]}\t{int(new[k])}\t{step[k]}s\t{d[k]:.2f}\t{int(k in cs)}\n")
+                f.write(f"{k}\t{k / 24:.3f}\t{swap.get(show[k], show[k])}\t{int(new[k])}\t{step[k]}s\t{d[k]:.2f}"
+                        f"\t{int(k in cs)}\n")
     if a.out == "-":
         out = sys.stdout.buffer
-        for img in render(a.inputs, show, new, cuts, w, h, a.gate):
+        for img in render(a.inputs, show, new, cuts, w, h, a.gate, swap):
             out.write(img.tobytes())
         return
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{w}x{h}",
                             "-r", "24", "-i", "-", "-c:v", "libx264", "-crf", str(a.crf), "-preset", "slow",
                             "-sws_flags", "bicubic+accurate_rnd+full_chroma_int", "-pix_fmt", "yuv420p", a.out],
                            stdin=subprocess.PIPE)
-    for img in render(a.inputs, show, new, cuts, w, h, a.gate):
+    for img in render(a.inputs, show, new, cuts, w, h, a.gate, swap):
         enc.stdin.write(img.tobytes())
     enc.stdin.close()
     enc.wait()

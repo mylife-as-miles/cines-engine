@@ -8,8 +8,14 @@ Look (my choice, after Crownfall Runtime and the motion-graphics handbook): one 
 1080p, a dark warm outline and a soft shadow, low centre, no box, no speaker names (each line is spoken by the one face
 in its cut, and The D-Word's rule of naming speakers was for scenes with several people talking).
 
-Usage: subtitles.py OUTDIR [FIRST_INPUT]  -> OUTDIR/sub_1.png, sub_2.png, part1_en.srt, and prints the overlay filter
-for an ffmpeg whose PNG inputs start at index FIRST_INPUT (default 1) and whose picture is labelled [sub_in].
+Part 2's take A2 (20 December) adds Gaku's 「今ので、一割だ。」 right after the join (90.083 s). Measured in A2's own
+audio: the voice starts at A2 0.92 s (the first voiced energy, about 110 Hz; Whisper small and medium still hear 今 in
+a clip cut from 0.85 s, lose it from 1.20 s) and ends at about 2.50 s (だ dies away; small 2.46, medium 2.50-2.70). On
+the film WAV: small 今ので1割だ ending 92.54 s, medium ending 92.72 s. Held 90.90-92.90 s (film time).
+
+Usage: subtitles.py OUTDIR [FIRST_INPUT] [--film]  -> OUTDIR/sub_1.png, sub_2.png, part1_en.srt, and prints the overlay
+filter for an ffmpeg whose PNG inputs start at index FIRST_INPUT (default 1) and whose picture is labelled [sub_in].
+--film: the film so far (part 1 + A2): all three lines, sub_1..sub_3.png and MW_film_en.srt.
 """
 import json
 import os
@@ -24,6 +30,9 @@ BASELINE = H - 92  # the bottom of the text sits this far down: clear of the low
 LINES = [  # (start, end, text): start a little before the voice, end at least 1.5 s later
     (9.20, 10.80, "I heard you."),
     (26.70, 28.30, "Still want to get up?"),
+]
+FILM_LINES = LINES + [  # part 2 from A2, on the film clock (A2 starts at 90.083)
+    (90.90, 92.90, "That was ten percent."),
 ]
 
 
@@ -49,20 +58,23 @@ def srt_time(t):
 
 
 def main():
-    out = sys.argv[1]
-    first = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    film = "--film" in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--film"]
+    out = args[0]
+    first = int(args[1]) if len(args) > 1 else 1
+    lines = FILM_LINES if film else LINES
     os.makedirs(out, exist_ok=True)
     srt = []
     chain, last = [], "[sub_in]"
-    for i, (a, b, text) in enumerate(LINES, 1):
+    for i, (a, b, text) in enumerate(lines, 1):
         draw(text).save(os.path.join(out, f"sub_{i}.png"))
         srt += [str(i), f"{srt_time(a)} --> {srt_time(b)}", text, ""]
-        tag = f"[s{i}]" if i < len(LINES) else "[subbed]"
+        tag = f"[s{i}]" if i < len(lines) else "[subbed]"
         chain.append(f"{last}[{i}:v]overlay=0:0:enable='between(t,{a},{b})'{tag}".replace(f"[{i}:v]", f"[{first + i - 1}:v]"))
         last = tag
-    with open(os.path.join(out, "part1_en.srt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out, "MW_film_en.srt" if film else "part1_en.srt"), "w", encoding="utf-8") as f:
         f.write("\n".join(srt))
-    print(json.dumps({"lines": LINES, "filter": ";".join(chain)}, ensure_ascii=False))
+    print(json.dumps({"lines": lines, "filter": ";".join(chain)}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

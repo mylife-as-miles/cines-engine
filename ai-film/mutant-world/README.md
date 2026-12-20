@@ -35,6 +35,20 @@ PY=python tools/join_part1.sh A_1080.mp4 B_1080.mp4 MW_part1_mix.wav OUTDIR     
 - **Sound, two versions.** The local mix: −16.1 LUFS and −1.5 dBTP measured on the delivered file. At the author's request (20 December), also the takes' original sound with a quiet wind under it (`build_mix.py original_wind`, the wind 14 LU under the takes): −23.1 LUFS, −2.1 dBTP. Whisper small and medium both hear 聞こえたよ and まだ立つ気か in the final mix.
 - **Subtitles (`tools/subtitles.py`):** "I heard you." 9.2–10.8 s and "Still want to get up?" 26.7–28.3 s, in white Inter SemiBold, 54 px, low centre, with no speaker names.
 
+## The film so far: part 1 and part 2's take A2 (2:14)
+
+Part 2's take A2 (the author's, made from their own prompt `prompts/FH3_P2_take_A2_author_prompt.md`) upscaled as above (848×480, two halves in parallel, about 12 min), then joined after part 1 in one pass:
+
+```
+python -I audio/build_mix.py original_wind_film --a TAKE_A.mp4 --b TAKE_B.mp4 --a2 TAKE_A2.mp4 --out FILM.wav   # about 20 s
+PY=python tools/join_film.sh A_1080.mp4 B_1080.mp4 P2A2_1080.mp4 FILM.wav OUTDIR                               # about 10 min
+```
+
+- **Picture:** 3,226 frames (134.417 s), timed on ones and twos in one pass; part 1's timing is unchanged but for its last three, near-still frames. A2 is fast: most of it is on ones by the same rule.
+- **The author's free fixes to A2** (`on_twos.py --swap`, in `join_film.sh`): each impact flash cut to one monochrome frame, the contact held before it; the double Gaku at 20.2 s covered by holding the frame before it for five frames.
+- **Sound:** part 1's sound to the sample up to 89.0 s, then the wind crossfades into a second seeded bed at the same level and carries on under A2's own audio, dipping under the line and on the impact frames, and fading over the last 0.5 s.
+- **Subtitles:** a third line, "That was ten percent.", 90.90–92.90 s (`subtitles.py --film`).
+
 ## Layout
 
 | Path | What it is |
