@@ -5,20 +5,22 @@
      peak: bars 53-66, the second climax (rolled chords over the low strings) and then the tune once more, quietly,
      over the left hand alone. Its own key and tempo (B minor, 72). It starts on bar 53's downbeat 1.4 s into the
      film and its last bar ends on the blast (48.25 s), where her body changes.
-  2  "A track after D.V.M.N." (music/dvmn-style/, an original in D.V.M.N.'s manner: none of Ushio's notes), from its
-     start to the end of the film, as written. Its first bar is only a drone fading in, so it starts one bar before
-     the blast, under Crybaby's last bar, and its first notes (the cell on glass, bar 2) sound on the blast: the
-     intro under the transformation, the build from 1:05, the drop from 1:24.5 through the part 2 fight, the
-     breakdown from 2:03 to the roof.
+  2  Ushio's "D.V.M.N." (Freontwel's orchestral transcription, played in code in music/dvmn/), from its first bar,
+     on the blast, to the end of the film, as written: its own key and tempo (A minor, 66). The drums and the low
+     strings' col legno under the transformation (bars 1-4), the ostinato through the HIT and the standoff (5-12),
+     the violins' semiquavers from part 2 (13-16), the tune through the fight (from 1:46) and the choir from 2:01.
+     The film ends in bar 24.
 
 Nothing inside a piece is cut, reordered, faded out or timed to the picture: the author's notes on the first score
-("you are forcing it ... it's cutting the flow. Keep the music flowing to the end", 20 December). The music dips
-under each of the three lines with slow moves and comes straight back; the film's own sound is unchanged under it.
+("you are forcing it ... it's cutting the flow. Keep the music flowing to the end", 20 December), then "No. Pls bring
+back the orchestra dvwn..." on the second, which had the original after D.V.M.N. in its place. The music dips under
+each of the three lines with slow moves and comes straight back; the film's own sound is unchanged under it.
 
     PY=/root/leonxlnx/earshot/.venv/bin/python
-    $PY -I score_cues.py render WORKDIR                 # Crybaby's bars; the original too, if it is not rendered
+    $PY -I score_cues.py render WORKDIR                 # Crybaby's bars; D.V.M.N. too, if it is not rendered
     $PY -I score_cues.py mix WORKDIR FILM.wav OUT.wav   # the score on the film clock, under the film's sound
 
+D.V.M.N. is read from music/dvmn/out/dvmn.wav, or from its m4a (AAC 256k) when the WAV has been cleared for disk.
 FILM.wav is the film's own sound (build_mix.py original_wind_film: the takes' audio and the wind). The mix writes
 OUT.wav (the film with the score), OUT_score.wav (the score alone, on the same clock) and prints the checks.
 """
@@ -36,8 +38,9 @@ from scipy.signal import resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 CRY = os.path.join(REPO, 'music', 'crybaby', 'tools', 'render.py')
-STYLE = os.path.join(REPO, 'music', 'dvmn-style', 'tools', 'compose.py')
-STYLE_WAV = os.path.join(REPO, 'music', 'dvmn-style', 'out', 'dvmn_style.wav')
+DVMN = os.path.join(REPO, 'music', 'dvmn', 'tools', 'render.py')
+DVMN_WAV = os.path.join(REPO, 'music', 'dvmn', 'out', 'dvmn.wav')
+DVMN_M4A = os.path.join(REPO, 'music', 'dvmn', 'out', 'dvmn.m4a')
 SR = 48000
 FPS = 24
 FRAMES = 1081 + 1081 + 1064                  # part 1 take A, take B, part 2 take A2
@@ -49,12 +52,12 @@ LINES = [(9.04, 10.40), (26.45, 28.15), (90.90, 92.90)]   # "I heard you", "Stil
 CRY_BARS = (53, 66)                          # the second climax (53-62), then the tune once more, quietly (63-66)
 DIP = -15.0                                  # dB under each line
 RAMP = 1.2                                   # s, down before the line and back up after it
-STYLE_BAR = 4 * 60 / 99.4                    # s, one bar of the original (99.4 BPM)
-STYLE_AT = BLAST - STYLE_BAR                 # its bar 2, the first notes, on the blast
+DV_LEAD = 0.5                                # s, D.V.M.N.'s render has half a second before bar 1 (render.py LEAD)
+DV_AT = BLAST - DV_LEAD                      # its bar 1, the drums ff, on the blast
 
 # levels: each piece's loudness (LUFS) over a stretch of it, before the dips
 LEVEL = {'crybaby': (-28.0, (2.0, 34.0)),    # its climax
-         'style': (-22.5, (86.0, 122.5))}    # its first drop, under the part 2 fight
+         'dvmn': (-22.5, (93.0, 122.5))}     # the ostinato and the tune, under the part 2 fight
 
 
 def run(cmd, env=None):
@@ -67,8 +70,18 @@ def render(work):
     out = os.path.join(work, 'crybaby.wav')
     if not os.path.exists(out):
         run([sys.executable, '-I', CRY], {'CRY_BARS': '%d-%d' % CRY_BARS, 'CRY_SEED': '72', 'CRY_OUT': out})
-    if not os.path.exists(STYLE_WAV):
-        run([sys.executable, '-I', STYLE])
+    if not (os.path.exists(DVMN_WAV) or os.path.exists(DVMN_M4A)):
+        run([sys.executable, '-I', DVMN])
+
+
+def read_dvmn():
+    if os.path.exists(DVMN_WAV):
+        x, sr = sf.read(DVMN_WAV, dtype='float64')
+        assert sr == SR
+        return x
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', DVMN_M4A, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
 
 
 def dips(n):
@@ -121,10 +134,10 @@ def mix(work, film_path, out_path):
     cry, s1 = sf.read(os.path.join(work, 'crybaby.wav'), dtype='float64')
     bars = json.load(open(os.path.join(work, 'crybaby.json')))['bars']
     t_cry = BLAST - bars[str(CRY_BARS[1] + 1)]          # its last bar ends on the blast
-    style, s2 = sf.read(STYLE_WAV, dtype='float64')
-    assert s1 == s2 == SR
-    parts = {'crybaby': place(cry, t_cry, n), 'style': place(style, STYLE_AT, n)}
-    report = {'crybaby_bar53': round(t_cry + bars[str(CRY_BARS[0])], 3), 'style_start': round(STYLE_AT, 3), 'style_bar2': BLAST}
+    assert s1 == SR
+    parts = {'crybaby': place(cry, t_cry, n), 'dvmn': place(read_dvmn(), DV_AT, n)}
+    report = {'crybaby_bar53': round(t_cry + bars[str(CRY_BARS[0])], 3), 'dvmn_bar1': BLAST,
+              'dvmn_bar_s': 4 * 60 / 66}
     score = np.zeros((n, 2))
     for name, x in parts.items():
         lo, hi = LEVEL[name][1]
@@ -132,7 +145,7 @@ def mix(work, film_path, out_path):
         score += x * 10 ** (g / 20)
         report[name + '_gain_db'] = round(g, 1)
         print(f'{name}: gain {g:+.1f} dB to {LEVEL[name][0]} LUFS over {lo}-{hi} s')
-    print(f'Crybaby bar 53 at {report["crybaby_bar53"]:.3f} s, bar 67 (the blast) at {BLAST}; the original from {STYLE_AT:.3f}, its bar 2 on the blast')
+    print(f'Crybaby bar 53 at {report["crybaby_bar53"]:.3f} s, bar 67 (the blast) at {BLAST}; D.V.M.N. bar 1 on the blast')
     score *= dips(n)[:, None]
     total = film + score
     gs = limit(total, -2.0)
