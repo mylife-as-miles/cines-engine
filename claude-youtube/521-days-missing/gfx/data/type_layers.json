@@ -1,5 +1,5 @@
 {
- "_about": "Recommended type layers (tools/type.html) per shot id, in the layer shape make_cut/assemble use. Advisory: nothing reads this file automatically. Each list replaces BOTH type layers make_cut builds for that shot (the chapter super and the one from shot.words, which duplicate each other on every chapter opener); keep any non-type layer another group adds. Times assume audio/vo/timing_scratch.json: the 01-28/29/30 counter is one clock, so 01-29/01-30 'in' and 'clk' = (shot.from - 0) x speech(01.07) = 3.36 and 7.36 s; recompute both if the VO is re-recorded. Positions (01-05 beside the call window, 07-14 over the calendar) are unchecked against real plates.",
+ "_about": "Recommended type layers (tools/type.html) per shot id, in the layer shape make_cut/assemble use. Advisory: nothing reads this file automatically; copy a shot's list into design/edit/overrides.json as its \"layers\" to use it. Each list replaces BOTH type layers make_cut builds for that shot (the chapter super and the one from shot.words, which duplicate each other on every chapter opener); keep any non-type layer another group adds (01-28/29/30: the map is the shot itself). An empty list means no type on that shot. Times assume audio/vo/timing_scratch.json: the 01-28/29/30 counter is one clock, so 01-29 'in' and 'clk' = 01-28's length (3.36 s with the scratch voice); recompute both if the VO is re-recorded. Cold open: the counter sits right of the amber point (pos cl, x 0.52, y 0.432, clear of the point at about 700,540), rises at 0.25 s, rolls down on 'earlier' (2.4), the unit sinks (2.75), the spinning digits have emptied 0.34 s into 01-29, and the title lands alone at 0.75 s into 01-29 (the music's peak), set low (y 0.56) so the amber point sliding up-left never touches it, and leaves before the cut: 01-30's Garden City pin lands at the centre 0.35 s in, so 01-30 carries no type. This moves the plan's 'digits empty out' from 01-30 into the head of 01-29; the counter spec (empty before any value, never 0 or 1, before the title) is kept. Assemble overwrites a params 'out' on any layer that is not held to the cut, so end a layer early with t1/until, never with params.out. Fix round (20 Dec 2026, the critic's 8 fixes): shade is now 0..0.6 (a soft area, no glyph shadow; 05-01 0.6, 09-01 0.5 for bright day plates, 02-01 and 10-04 none over cold dusk plates); 03-01 sits top right (left-set) on the real night wide, clear of the power lines that cross its top left; 03-15 spins one cell (to 7, the next beat's cell count); 07-14 and 09-12 roll 0.55 s into their landing. Positions are unchecked against real plates for 01-05 (counter in the dark of the blinds), 03-15..03-18, 07-14 (the counter over the calendar page: keep it off the ringed 1st, the grid's first cell), 09-12/09-13 (over the amber string) and 12-01/12-12 (lake_town).",
  "layers": {
   "01-01": [
    {
@@ -9,7 +9,7 @@
      "a": "NOVEMBER 1, 2026",
      "pos": "tl"
     },
-    "t0": 0.3
+    "t0": 0.5
    }
   ],
   "01-05": [
@@ -31,11 +31,14 @@
     "mode": "counter",
     "params": {
      "to": 521,
-     "enter": "on",
+     "enter": "rise",
+     "t0": 0.25,
      "down": 2.4,
-     "ugo": 2.9,
-     "empty": 8.6,
-     "pos": "tl"
+     "ugo": 2.75,
+     "empty": 3.7,
+     "pos": "cl",
+     "x": 0.52,
+     "y": 0.432
     },
     "t0": 0.0,
     "in": 0.0,
@@ -48,54 +51,39 @@
     "mode": "counter",
     "params": {
      "to": 521,
-     "enter": "on",
+     "enter": "rise",
+     "t0": 0.25,
      "down": 2.4,
-     "ugo": 2.9,
-     "empty": 8.6,
-     "pos": "tl",
+     "ugo": 2.75,
+     "empty": 3.7,
+     "pos": "cl",
+     "x": 0.52,
+     "y": 0.432,
      "clk": 3.36
     },
     "t0": 0.0,
     "in": 3.36,
-    "hold": true
+    "t1": 0.9
    },
    {
     "page": "type",
     "mode": "title",
     "params": {
      "w": "521 DAYS MISSING",
-     "land": 1.2
+     "land": 0.75,
+     "y": 0.56
     },
-    "t0": 0.0,
-    "hold": true
+    "t0": 0.0
    }
   ],
-  "01-30": [
-   {
-    "page": "type",
-    "mode": "counter",
-    "params": {
-     "to": 521,
-     "enter": "on",
-     "down": 2.4,
-     "ugo": 2.9,
-     "empty": 8.6,
-     "pos": "tl",
-     "clk": 7.36
-    },
-    "t0": 0.0,
-    "in": 7.36,
-    "hold": true
-   }
-  ],
+  "01-30": [],
   "02-01": [
    {
     "page": "type",
     "mode": "super",
     "params": {
      "a": "THE DAY SHE DISAPPEARED",
-     "pos": "tl",
-     "shade": 1
+     "pos": "tl"
     },
     "t0": 0.3
    }
@@ -106,8 +94,10 @@
     "mode": "super",
     "params": {
      "a": "MAY 29, 2025",
-     "b": "GARDEN CITY, UTAH",
-     "bt": 0.6,
+     "b": "NORTHERN UTAH",
+     "bat": {
+      "at": "02.01@0.52"
+     },
      "pos": "tl"
     },
     "t0": 0.2
@@ -131,7 +121,8 @@
     "params": {
      "a": "A HOUSE IN OREGON",
      "b": "HUNTINGTON, OREGON / 2025",
-     "pos": "tl"
+     "pos": "tr",
+     "align": "l"
     },
     "t0": 0.3
    }
@@ -141,7 +132,7 @@
     "page": "type",
     "mode": "counter",
     "params": {
-     "to": 521,
+     "to": 7,
      "enter": "spin"
     },
     "t0": 0.0,
@@ -210,7 +201,7 @@
      "a": "THE PHONE WITH NO CELL SERVICE",
      "b": "HUNTINGTON, OREGON / 2026",
      "pos": "tl",
-     "shade": 1
+     "shade": 0.6
     },
     "t0": 0.3
    }
@@ -246,7 +237,7 @@
      "to": 521,
      "enter": "roll",
      "land": 2.2,
-     "run": 1.6
+     "run": 0.55
     },
     "t0": 0.0,
     "hold": true
@@ -271,8 +262,9 @@
     "params": {
      "a": "THE RESCUE",
      "b": "HUNTINGTON, OREGON / NOVEMBER 1, 2026",
-     "pos": "tl",
-     "shade": 1
+     "pos": "tr",
+     "shade": 0.5,
+     "align": "l"
     },
     "t0": 0.3
    }
@@ -296,7 +288,7 @@
      "to": 521,
      "enter": "roll",
      "land": 1.2,
-     "run": 1.2
+     "run": 0.55
     },
     "t0": 0.0,
     "hold": true
@@ -343,8 +335,7 @@
     "mode": "super",
     "params": {
      "a": "BOISE, IDAHO",
-     "pos": "tl",
-     "shade": 1
+     "pos": "tl"
     },
     "t0": 0.3
    }
@@ -389,11 +380,11 @@
     "mode": "super",
     "params": {
      "a": "DAY 521",
-     "b": "GARDEN CITY, UTAH",
-     "pos": "tl",
-     "out": 2.6
+     "b": "NORTHERN UTAH",
+     "pos": "tl"
     },
-    "t0": 0.3
+    "t0": 0.3,
+    "t1": 2.7
    },
    {
     "page": "type",

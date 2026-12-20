@@ -1,0 +1,266 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>phone status</title>
+<style>
+@font-face{font-family:"InterD";src:url("fonts/InterDisplay-SemiBold.otf");font-weight:600}
+@font-face{font-family:"InterD";src:url("fonts/InterDisplay-Regular.otf");font-weight:400}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="720" height="1544"></canvas>
+<script>
+'use strict';
+// THE PHONE'S STATUS SCREEN of "521 Days Missing" (shot plan: graphics, "phone_status"), pinned on basement_room.phone's
+// screen, a full-frame insert of the same face, and one wordless full-frame diagram. An unbranded status screen, not any
+// real phone's: no clock, no battery, no carrier, no brand, no network name, no router, no password. Only the plan's
+// words, NO SERVICE and Wi-Fi CONNECTED (Inter Display SemiBold, a plain device sans, not the story type). Cold white
+// for everything but the signal: the Wi-Fi mark and the light it puts on the face are AMBER.
+// Legibility: on the pinned phone (about 300 px wide and turned in the stand-in) words come out near 22 px caps, which a
+// phone cannot read, so THE PIN CARRIES THE GLYPH ONLY (the empty bars, or the Wi-Fi mark), drawn large. The words go on
+// the full-frame insert (the face upright, fit to 95 % of the frame's height; caps 50-60 px), or on the pin only when
+// PLAN.words is true and the plate holds the face at least 383 px wide (caps 36 px or more at 1080): then NO / SERVICE
+// sit on two lines, larger, with the bars removed.
+// Contract (tools/README.md): window.draw(mode, t) draws from t alone; window.READY; optional window.PLAN.
+//
+// Modes (a shot id works as the mode; "screen" reads PLAN.shot, else PLAN.state; "main" draws PLAN.state full frame,
+// paths by default):
+//   noservice  the face wakes cold at PLAN.wake (0.3 s): four empty bars (and on the insert NO / SERVICE rising)  01-24 05-03
+//   connected  the face wakes at PLAN.wake (0.3 s) with an unlit Wi-Fi mark; from PLAN.lit (wake + 0.35 s) the mark lights
+//              AMBER from its dot outward and warms the face (and on the insert Wi-Fi / CONNECTED rise)          05-06
+//              (wake 0 and lit 0: already lit on the first frame, for a plate that is lit from its first frame)
+//   paths      full frame, no words: a grey dashed line from a phone mark toward a tower glyph stops short; amber arcs rise
+//              off the phone and leave the frame by its top. Its own push (3 % over 3.6 s) and fine grain.  05-09
+// Devices: "phone" (the screen modes): the face, 720 x 1544 (the slab phone's screen, about 1 : 2.15), opaque; PLAN.size
+// [w, h] sets the stage's own aspect. "full" (mode "main" with PLAN.state noservice or connected, or PLAN.device "full"):
+// the insert, 1920 x 1080, the face upright on the film's dark ground in a darker bezel, PLAN.fill of the frame's height
+// (0.95; 1.2 crops its ends and gives 60 px caps on CONNECTED), its own push (PLAN.push 3 % over PLAN.secs 3) and grain.
+// The compositor (tools/composite.py) multiplies the plate's lit screen by this face: the plate's screen must glow a
+// neutral white for these colours to hold (PHONE=dark's black glass shows nothing; an amber-lit face tints the words).
+// PLAN (all optional): shot, state, device, size, words (pin only, false), fill, wake (s), lit (s), push (%), secs,
+// pass: "amber" (only the amber, on black: the mask for laying the signal back after the grade).
+// One amber for the whole film: AMBER #FFB24A (255,178,74). Glows are the same hue at lower alpha, never toward white.
+const AMBER = [255, 178, 74];
+const AMB = a => `rgba(${AMBER},${a})`, COLD = a => `rgba(196,212,228,${a})`, INK = a => `rgba(238,240,242,${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), ramp = (t, a, b) => cl((t - a) / (b - a)), span = (t, a, b) => sm(ramp(t, a, b));
+const oCubic = u => 1 - Math.pow(1 - cl(u), 3);
+const glide = x => { x = cl(x); return Math.sqrt(x) * x * x * (0.4 - 4 * x / 7 + 2 * x * x / 9) / (0.4 - 4 / 7 + 2 / 9); };
+const P = () => window.PLAN || {};
+
+const SHOTS = { '01-24': { state: 'noservice' }, '05-03': { state: 'noservice' }, '05-06': { state: 'connected' },
+  '05-09': { state: 'paths', push: 3, secs: 3.6 } };
+function config(mode) {
+  const p = P(), key = (mode === 'screen' || mode === 'main') ? (p.shot || p.state || (mode === 'main' ? 'paths' : 'noservice')) : mode;
+  const c = Object.assign({ state: key }, SHOTS[key] || {}, p);
+  if (p.state && (mode === 'screen' || mode === 'main')) c.state = p.state;
+  if (!['noservice', 'connected', 'paths'].includes(c.state)) c.state = 'noservice';
+  c.device = c.state === 'paths' ? 'full' : (p.device || (mode === 'main' ? 'full' : 'phone'));
+  c.wake = c.wake ?? 0.3; c.lit = c.lit ?? (c.wake + 0.35);
+  if (c.device === 'full') { c.push = p.push ?? (c.state === 'paths' ? c.push : 3); c.secs = p.secs ?? (c.state === 'paths' ? c.secs : 3); }
+  return c;
+}
+
+// ---- type ---------------------------------------------------------------------------------------------------------
+// A line rises into place out of a mask under its own baseline over 0.5 s (the story type's motion). fitPx: the largest
+// size at which the widest of the lines fits frac of the face's width.
+function setFont(ctx, px, tr) { ctx.font = `600 ${px}px InterD`; ctx.letterSpacing = `${(tr * px).toFixed(2)}px`; }
+function lineW(ctx, s, px, tr) { setFont(ctx, px, tr); return ctx.measureText(s).width - tr * px; }
+function fitPx(ctx, lines, W, frac, tr) { let px = 260; while (px > 12 && Math.max(...lines.map(s => lineW(ctx, s, px, tr))) > frac * W) px -= 1; return px; }
+function riseLine(ctx, s, cx, base, px, tr, u, col) {
+  if (u <= 0) return;
+  ctx.save(); setFont(ctx, px, tr);
+  const w = lineW(ctx, s, px, tr), e = oCubic(u);
+  ctx.beginPath(); ctx.rect(0, base - px * 1.1, ctx.canvas.width, px * 1.1 + px * 0.24); ctx.clip();
+  ctx.fillStyle = col; ctx.textBaseline = 'alphabetic';
+  ctx.globalAlpha = sm(u * 1.6);
+  ctx.fillText(s, cx - w / 2, base + (1 - e) * px * 0.9);
+  ctx.restore();
+}
+
+// ---- glyphs -------------------------------------------------------------------------------------------------------
+// four empty signal bars, bottoms on y, centred on cx; s: the glyph's scale (1 at a 720 wide face)
+function bars(ctx, cx, y, s, a) {
+  const w = 36 * s, g = 21 * s, hs = [62, 102, 142, 182].map(h => h * s), x0 = cx - (4 * w + 3 * g) / 2;
+  ctx.save(); ctx.lineWidth = 6 * s; ctx.lineJoin = 'round';
+  hs.forEach((h, i) => { const x = x0 + i * (w + g);
+    ctx.beginPath(); ctx.roundRect(x, y - h, w, h, 7 * s);
+    ctx.fillStyle = INK(0.035 * a); ctx.fill(); ctx.strokeStyle = INK(0.88 * a); ctx.stroke(); });
+  ctx.restore();
+}
+// the Wi-Fi mark: a dot and three arcs opening upward from it; lit[i] in [0, 1] for the dot (0) and arcs (1-3). The lit
+// parts are the token at full alpha with a same-hue glow; an unlit part is a faint cold shape, gone where it is lit.
+function wifi(ctx, cx, cy, s, lit, base, ao) {
+  const R = [60, 106, 152].map(r => r * s), A0 = -Math.PI / 2 - 0.77, A1 = -Math.PI / 2 + 0.77, lw = 17 * s;
+  const part = (i, path) => {
+    if (!ao && lit[i] < 1) { ctx.globalAlpha = 1 - sm(lit[i]); ctx.shadowBlur = 0; path(COLD(0.16 * base)); }
+    if (lit[i] > 0) { ctx.globalAlpha = sm(lit[i]); ctx.shadowColor = AMB(0.7); ctx.shadowBlur = 22 * s; path(AMB(1)); ctx.shadowBlur = 0; ctx.globalAlpha = 1; }
+  };
+  ctx.save(); ctx.lineCap = 'round';
+  part(0, col => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, 15 * s, 0, 7); ctx.fill(); });
+  R.forEach((r, k) => part(k + 1, col => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(cx, cy, r, A0, A1); ctx.stroke(); }));
+  ctx.restore();
+}
+
+// ---- the face -----------------------------------------------------------------------------------------------------
+// words: false (the glyph alone, 1.6x, a little above the middle), "pin" (the larger two-line NO / SERVICE with no bars;
+// connected keeps the mark and Wi-Fi / CONNECTED), "insert" (the full-frame face: the glyph and the words, the words as
+// large as the face's width allows).
+function face(ctx, W, H, c, t, ao, words) {
+  const s = W / 720, cx = W / 2, wk = span(t, c.wake, c.wake + 0.3);
+  ctx.fillStyle = 'rgb(3,4,5)'; ctx.fillRect(0, 0, W, H);                  // black glass until it wakes
+  if (wk <= 0) return;
+  const gy = words ? H * 0.42 : H * 0.47, gs = words ? s : 1.6 * s;
+  if (!ao) {                                                               // the lit face: a cold luminous gradient
+    ctx.save(); ctx.globalAlpha = wk;
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgb(42,51,62)'); g.addColorStop(1, 'rgb(16,20,26)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const r = ctx.createRadialGradient(cx, gy - 60 * s, 0, cx, gy - 60 * s, W * 0.8);
+    r.addColorStop(0, 'rgba(176,192,210,0.14)'); r.addColorStop(1, 'rgba(176,192,210,0)'); ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+  if (c.state === 'noservice') {
+    if (ao) return;
+    if (words === 'pin') {                                                 // NO / SERVICE, larger, no bars
+      const px = fitPx(ctx, ['SERVICE'], W, 0.86, 0.04), b1 = H * 0.5;
+      riseLine(ctx, 'NO', cx, b1, px, 0.04, ramp(t, c.wake + 0.2, c.wake + 0.7), INK(0.95));
+      riseLine(ctx, 'SERVICE', cx, b1 + px * 1.16, px, 0.04, ramp(t, c.wake + 0.3, c.wake + 0.8), INK(0.95));
+      return;
+    }
+    bars(ctx, cx, gy + 60 * gs, gs, wk);
+    if (words === 'insert') {
+      const px = fitPx(ctx, ['SERVICE'], W, 0.84, 0.04), b1 = gy + 60 * s + px * 1.5;
+      riseLine(ctx, 'NO', cx, b1, px, 0.04, ramp(t, c.wake + 0.2, c.wake + 0.7), INK(0.95));
+      riseLine(ctx, 'SERVICE', cx, b1 + px * 1.16, px, 0.04, ramp(t, c.wake + 0.3, c.wake + 0.8), INK(0.95));
+    }
+    return;
+  }
+  // connected: the mark's dot lights first, then each arc outward; the face warms as it does
+  const L = c.lit, lit = [ramp(t, L, L + 0.25), ramp(t, L + 0.15, L + 0.45), ramp(t, L + 0.3, L + 0.6), ramp(t, L + 0.45, L + 0.75)];
+  const warm = span(t, L, L + 0.9) * wk;
+  if (warm > 0) {
+    const r = ctx.createRadialGradient(cx, gy - 70 * gs, 0, cx, gy - 70 * gs, W * 0.95);
+    r.addColorStop(0, AMB(0.26 * warm)); r.addColorStop(0.45, AMB(0.1 * warm)); r.addColorStop(1, AMB(0));
+    ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+  }
+  wifi(ctx, cx, gy, gs, lit.map(v => v * wk), wk, ao);
+  if (!ao && words) {
+    const tr = words === 'insert' ? 0.04 : 0.06, px = fitPx(ctx, ['CONNECTED'], W, words === 'insert' ? 0.9 : 0.84, tr);
+    const b1 = gy + 150 * s, lead = px * 1.18;
+    riseLine(ctx, 'Wi-Fi', cx, b1, px, tr, ramp(t, L + 0.55, L + 1.05), INK(0.95));
+    riseLine(ctx, 'CONNECTED', cx, b1 + lead, px, tr, ramp(t, L + 0.65, L + 1.15), INK(0.95));
+  }
+}
+
+// the insert: the face upright in a darker bezel on the dark ground, fill of the frame's height, pushed, grained
+let FACE = null;
+function insert(ctx, W, H, c, t, ao) {
+  const fh = H * (c.fill ?? 0.95), fw = fh * 720 / 1544;
+  if (!FACE) FACE = document.createElement('canvas');
+  if (FACE.width !== Math.round(fw) || FACE.height !== Math.round(fh)) { FACE.width = Math.round(fw); FACE.height = Math.round(fh); }
+  const f = FACE.getContext('2d'); f.setTransform(1, 0, 0, 1, 0, 0); f.letterSpacing = '0px';
+  face(f, FACE.width, FACE.height, c, t, ao, 'insert');
+  if (ao) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); } else ground(ctx, W, H);
+  const k = pushK(c, t), x = (W - fw) / 2, y = (H - fh) / 2, r = fw * 0.085, bz = fw * 0.035;
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-W / 2, -H / 2);
+  if (!ao) {                                                   // the bezel: darker than the face, its rim barely lit
+    ctx.fillStyle = 'rgb(9,11,14)'; ctx.beginPath(); ctx.roundRect(x - bz, y - bz, fw + 2 * bz, fh + 2 * bz, r + bz); ctx.fill();
+    ctx.strokeStyle = 'rgba(150,165,182,0.07)'; ctx.lineWidth = 1.5; ctx.stroke();
+    const sp = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, fh * 0.75);   // the face's own light on the ground
+    sp.addColorStop(0, 'rgba(120,136,156,0.07)'); sp.addColorStop(1, 'rgba(120,136,156,0)'); ctx.fillStyle = sp; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, fw, fh, r); ctx.clip(); ctx.drawImage(FACE, x, y, fw, fh); ctx.restore();
+  ctx.restore();
+  if (!ao) grain(ctx, W, H, t);
+}
+
+// ---- paths (full frame) -------------------------------------------------------------------------------------------
+const GND = [5, 7, 10];
+function ground(ctx, W, H) {
+  ctx.fillStyle = `rgb(${GND})`; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.48, 80, W * 0.5, H * 0.5, W * 0.7);
+  g.addColorStop(0, 'rgba(24,31,40,0.55)'); g.addColorStop(0.55, 'rgba(14,19,25,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function grain(ctx, W, H, t) {
+  let s = (9173 + Math.round(t * 24) * 131) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() + r() + r() - 1.5) * 2.6; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+const pushK = (c, t) => c.push ? Math.exp(Math.log(1 + c.push / 100) * t / (c.secs || 4)) : 1;
+// The phone mark sits left of centre and low, the tower right and a little higher; the dashed line sets off toward the
+// tower's top and gives out at 56 % of the way, its last dashes thinning away. Then arcs rise off the phone, one every
+// 0.75 s, growing until their tops pass the frame's top edge. Nothing sits in the bottom-right corner.
+const PH = [700, 640], TOWER = [1390, 700], TOP = [1390, 395];
+function phoneMark(ctx) {
+  const [x, y] = PH, w = 74, h = 144;
+  ctx.fillStyle = 'rgba(30,37,46,0.9)'; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 12); ctx.fill();
+  ctx.strokeStyle = COLD(0.78); ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = COLD(0.35); ctx.beginPath(); ctx.roundRect(x - 10, y - h / 2 + 10, 20, 3, 1.5); ctx.fill();
+}
+function tower(ctx) {
+  const [bx, by] = TOWER, [tx, ty] = TOP, hb = 62, ht = 7;
+  const L = u => [mix(bx - hb, tx - ht, u), mix(by, ty + 40, u)], R = u => [mix(bx + hb, tx + ht, u), mix(by, ty + 40, u)];
+  ctx.save(); ctx.strokeStyle = COLD(0.5); ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(...L(0)); ctx.lineTo(...L(1)); ctx.moveTo(...R(0)); ctx.lineTo(...R(1));
+  const ks = [0, 0.22, 0.42, 0.6, 0.76, 0.89, 1];
+  for (let i = 0; i < ks.length - 1; i++) {                                   // cross-bracing, finer toward the top
+    const a = ks[i], b = ks[i + 1];
+    ctx.moveTo(...L(a)); ctx.lineTo(...R(b)); ctx.moveTo(...R(a)); ctx.lineTo(...L(b));
+    if (i) { ctx.moveTo(...L(a)); ctx.lineTo(...R(a)); }
+  }
+  ctx.moveTo(...L(1)); ctx.lineTo(...R(1));
+  ctx.moveTo(tx, ty + 40); ctx.lineTo(tx, ty);                               // the mast's tip
+  ctx.stroke();
+  ctx.strokeStyle = COLD(0.18); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx - 120, by); ctx.lineTo(bx + 120, by); ctx.stroke();
+  ctx.restore();
+}
+function dashed(ctx, t) {
+  const a = [PH[0] + 58, PH[1] - 46], b = [TOP[0] - 26, TOP[1] + 30], STOP = 0.56;
+  const f = STOP * glide(ramp(t, 0.25, 1.65)), L = Math.hypot(b[0] - a[0], b[1] - a[1]), dash = 16, gap = 13;
+  const ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, end = f * L;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 3;
+  for (let d = 0; d < end; d += dash + gap) {
+    const d1 = Math.min(d + dash, end), fade = 1 - sm(ramp(d, STOP * L * 0.72, STOP * L));   // it thins out as it gives up
+    ctx.strokeStyle = COLD(0.5 * (0.25 + 0.75 * fade));
+    ctx.beginPath(); ctx.moveTo(a[0] + ux * d, a[1] + uy * d); ctx.lineTo(a[0] + ux * d1, a[1] + uy * d1); ctx.stroke();
+  }
+  ctx.restore();
+}
+function arcs(ctx, t, k) {
+  const cx = PH[0], cy = PH[1] - 84, A0 = -Math.PI / 2 - 0.62, A1 = -Math.PI / 2 + 0.62;
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 12; i++) {
+    const t0 = 1.35 + i * 0.75, age = t - t0;
+    if (age <= 0) continue;
+    const r = 26 + 330 * age + 60 * age * age;                                // it rises a little faster as it widens
+    if (cy - r < 540 - 540 / k - 40) continue;                                // its top has left the frame (pushed)
+    const a = sm(age / 0.25) * (1 - 0.3 * cl(r / 700));
+    ctx.shadowColor = AMB(0.6 * a); ctx.shadowBlur = 14; ctx.strokeStyle = AMB(a); ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(cx, cy, r, A0, A1); ctx.stroke();
+  }
+  ctx.shadowBlur = 0; ctx.restore();
+}
+function paths(ctx, W, H, c, t, ao) {
+  if (ao) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); } else ground(ctx, W, H);
+  const k = pushK(c, t);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-W / 2, -H / 2);
+  if (!ao) {
+    ctx.globalAlpha = span(t, 0, 0.3); tower(ctx); phoneMark(ctx); ctx.globalAlpha = 1;
+    dashed(ctx, t);
+  }
+  arcs(ctx, t, k);
+  ctx.restore();
+  if (!ao) grain(ctx, W, H, t);
+}
+
+window.draw = (mode, t) => {
+  const c = config(mode), cv = document.getElementById('c');
+  const [W, H] = c.device === 'full' ? [1920, 1080] : (c.size || [720, 1544]);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d'), ao = c.pass === 'amber';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.shadowBlur = 0; ctx.letterSpacing = '0px';
+  if (c.state === 'paths') return paths(ctx, W, H, c, t, ao);
+  if (c.device === 'full') return insert(ctx, W, H, c, t, ao);
+  face(ctx, W, H, c, t, ao, c.words ? 'pin' : false);
+};
+Promise.all(['600 80px InterD', '400 80px InterD'].map(f => document.fonts.load(f))).then(() => { window.READY = true; });
+</script></body></html>

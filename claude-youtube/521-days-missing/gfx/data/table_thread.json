@@ -1,0 +1,21 @@
+{
+ "_": "gfx/table_thread.html. pawns: the two pawns' base centres on game_table.two as fractions of the plate (stand-ins until the stage writes out/stages/game_table/two_positions.json, whose base_edge_facing_other_px then sets the thread's ends exactly); r: a pawn base's half width as a fraction of the plate's width, used only without those edges (the thread stops at the base's silhouette, not inside it or short of it; 0.013 matches the stand-in pawns, 25 px at 1920).",
+ "plate_size": [
+  1280,
+  720
+ ],
+ "pawns": [
+  [
+   0.425,
+   0.668
+  ],
+  [
+   0.578,
+   0.648
+  ]
+ ],
+ "r": 0.013,
+ "stage_files": [
+  "out/stages/game_table/two_positions.json"
+ ]
+}

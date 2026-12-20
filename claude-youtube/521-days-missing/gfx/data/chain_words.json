@@ -1,0 +1,88 @@
+{
+ "_": "gfx/chain_words.html. words: the four word anchors (GIRL, OTHER PLAYER, PARENT, FBI), each the centre of the word's cap height, as fractions of the plate: stand-ins, used only until the stage writes its own file. stage_files: read first when they exist; then any other .json in stage_dirs (not stage_skip) that holds four pieces. From a stage file (pieces with a contact point and a pool's near rim) each word is centred on its piece, its cap-top gap_k of the pool's projected minor radius below the contact point; cap heights are cap_near x (nearest depth / depth)^0.4 when the file gives depths, else cap; never under cap_min; all in screen px at the plate's rest scale (1920 wide). sizes / size: the stand-ins' type sizes. plates: the renders the LIT states are composited from (mode plate).",
+ "chain": {
+  "plate_size": [
+   1280,
+   720
+  ],
+  "words": [
+   [
+    0.215,
+    0.745
+   ],
+   [
+    0.405,
+    0.745
+   ],
+   [
+    0.595,
+    0.745
+   ],
+   [
+    0.785,
+    0.745
+   ]
+  ],
+  "size": 48,
+  "cap": 36,
+  "cap_min": 34,
+  "gap_k": 0.6,
+  "stage_files": [
+   "out/stages/game_table/chain_positions.json",
+   "out/stages/game_table/chain_words.json",
+   "out/stages/game_table/word_positions.json"
+  ],
+  "stage_dirs": [
+   "out/stages/game_table"
+  ],
+  "stage_skip": [
+   "two_positions.json"
+  ],
+  "plates": {
+   "lit0": "out/stages/game_table/final_chain_0.png",
+   "lit4": "out/stages/game_table/final_chain_4.png",
+   "mattes": [
+    "out/stages/game_table/final_chain_matte_1.png",
+    "out/stages/game_table/final_chain_matte_2.png",
+    "out/stages/game_table/final_chain_matte_3.png",
+    "out/stages/game_table/final_chain_matte_4.png"
+   ]
+  }
+ },
+ "void": {
+  "plate_size": [
+   1280,
+   720
+  ],
+  "words": [
+   [
+    0.1569,
+    0.7758
+   ],
+   [
+    0.4562,
+    0.641
+   ],
+   [
+    0.6304,
+    0.5658
+   ],
+   [
+    0.7445,
+    0.5193
+   ]
+  ],
+  "sizes": [
+   56,
+   52,
+   50,
+   48
+  ],
+  "cap_near": 42,
+  "cap_min": 34,
+  "gap_k": 0.6,
+  "stage_files": [
+   "out/stages/relay_void/word_positions.json"
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>timeline</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+html,body{margin:0;background:#05070a}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE TIMELINE of "521 Days Missing" (shot plan: graphics, "timeline"): four nodes on one cold line, TIP, VIDEO CALL,
+// POLICE RESPONSE, SAFE RECOVERY. A node is cold and unnamed until it lights; it lights amber in 10 frames, its name
+// rising under it in the supers' type (Archivo light capitals tracked 0.13 em, lines 1.15 apart, the supers' cold white 236,239,243),
+// and the line from the node before it turns amber just ahead of it (the chain's trail, a 6 px glow at 25 %). A lit node
+// glows 30 px at 38 %; an unlit node is a 2 px ring of 120,126,136. One slow ring leaves a node once as it lights. No
+// dates, no times.
+// Never used on the knife line (01.04).
+// Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; optional window.PLAN. Opaque, full frame.
+// Modes ("main" reads PLAN.state):
+//   tip    07-15  TIP lights at PLAN.tip (0.5 s)
+//   call   08-17  TIP lit; VIDEO CALL lights at PLAN.call (0.6 s), POLICE RESPONSE at PLAN.police (2.2 s)
+//   safe   09-10  three lit; SAFE RECOVERY lights at PLAN.safe (1.0 s)
+//   all    10-16  all four lit and steady
+// Times are seconds on the page's own clock (the shot's start when "in" is 0).
+const W = 1920, H = 1080, FPS = 24;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a));
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), oCubic = u => 1 - Math.pow(1 - cl(u), 3);
+function bez(x1, y1, x2, y2) { const Bz = (a, b, u) => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
+  return x => { x = cl(x); let lo = 0, hi = 1, u = x; for (let i = 0; i < 24; i++) { if (Bz(x1, x2, u) < x) lo = u; else hi = u; u = (lo + hi) / 2; } return Bz(y1, y2, u); }; }
+const ENTER = bez(.2, .8, .2, 1);
+const PL = () => window.PLAN || {};
+const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
+const INK = a => `rgba(236,239,243,${a})`, COLD = a => `rgba(196,212,228,${a})`, AMB = a => `rgba(255,176,72,${a})`;
+const C_COLD = [196, 212, 228], C_AMB = [255, 176, 72], C_RING = [120, 126, 136];
+const mixc = (a, b, u, al) => `rgba(${a.map((v, i) => Math.round(mix(v, b[i], u))).join(',')},${al})`;
+
+const NAMES = [['TIP'], ['VIDEO', 'CALL'], ['POLICE', 'RESPONSE'], ['SAFE', 'RECOVERY']];
+const LY = 468, NX = [0, 1, 2, 3].map(i => W / 2 + (i - 1.5) * 432);
+const LIT_T = 10 / FPS, TRAIL_T = 8 / FPS;
+const SIZE = 48, TRACK = 0.13, WT = 400, CAP = 0.69, LEAD = 1.15;
+const NODE_GLOW = { r: 30, a: 0.38 }, LINE_GLOW = { blur: 6, a: 0.25 };
+
+// when each node lights (-1: lit before the shot; Infinity: not in this shot)
+function times(mode) {
+  const p = PL(), N = Infinity;
+  if (mode === 'tip') return [num(p.tip, 0.5), N, N, N];
+  if (mode === 'call') return [-1, num(p.call, 0.6), num(p.police, 2.2), N];
+  if (mode === 'safe') return [-1, -1, -1, num(p.safe, 1.0)];
+  if (mode === 'all') return [-1, -1, -1, -1];
+  throw new Error('timeline: unknown mode ' + mode);
+}
+function ground(g) {
+  g.fillStyle = '#05070a'; g.fillRect(0, 0, W, H);
+  const gr = g.createRadialGradient(W * 0.5, LY, 0, W * 0.5, LY, 1000);
+  gr.addColorStop(0, 'rgba(24,31,40,0.62)'); gr.addColorStop(0.55, 'rgba(14,19,25,0.34)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+// a soft amber glow of radius r, peak alpha a at the centre
+function glow(g, x, y, r, a) { if (a <= 0) return; const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, AMB(a)); gr.addColorStop(0.45, AMB(0.4 * a)); gr.addColorStop(1, AMB(0)); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+
+window.draw = (mode, t) => {
+  const g = document.getElementById('c').getContext('2d');
+  if (mode === 'main') mode = PL().state || 'all';
+  const T = times(mode);
+  g.setTransform(1, 0, 0, 1, 0, 0); ground(g);
+  const lit = T.map(s => s <= -1 ? 1 : ramp(t, s, s + LIT_T));
+  // the cold line, with faint tails past the ends (the story goes on both sides)
+  const x0 = NX[0], x3 = NX[3], tail = 230;
+  let gr = g.createLinearGradient(x0 - tail, 0, x0, 0); gr.addColorStop(0, COLD(0)); gr.addColorStop(1, COLD(0.30));
+  g.fillStyle = gr; g.fillRect(x0 - tail, LY - 1, tail, 2);
+  gr = g.createLinearGradient(x3, 0, x3 + tail, 0); gr.addColorStop(0, COLD(0.30)); gr.addColorStop(1, COLD(0));
+  g.fillStyle = gr; g.fillRect(x3, LY - 1, tail, 2);
+  g.fillStyle = COLD(0.30); g.fillRect(x0, LY - 1, x3 - x0, 2);
+  // the trail: amber from a lit node to the next, drawn just before the next lights
+  for (let i = 1; i < 4; i++) {
+    const u = T[i] <= -1 ? 1 : ramp(t, T[i] - TRAIL_T, T[i]); if (u <= 0) continue;
+    const xa = NX[i - 1] + 18, xb = mix(xa, NX[i] - 18, oCubic(u));
+    g.save(); g.shadowColor = AMB(LINE_GLOW.a); g.shadowBlur = LINE_GLOW.blur; g.fillStyle = AMB(0.92); g.fillRect(xa, LY - 1.2, xb - xa, 2.4); g.restore();
+    if (u < 1) glow(g, xb, LY, 14, 0.30);
+  }
+  // nodes
+  for (let i = 0; i < 4; i++) {
+    const x = NX[i], L = lit[i], e = oCubic(L);
+    glow(g, x, LY, NODE_GLOW.r, NODE_GLOW.a * e);
+    g.fillStyle = '#070a0e'; g.beginPath(); g.arc(x, LY, 13, 0, 7); g.fill();              // the node's dark disc over the line
+    g.strokeStyle = mixc(C_RING, C_AMB, e, mix(1, 0.8, e)); g.lineWidth = 2;
+    g.beginPath(); g.arc(x, LY, mix(11, 17, e), 0, 7); g.stroke();
+    if (e > 0) { g.save(); g.shadowColor = AMB(0.5 * e); g.shadowBlur = 6 * e; g.fillStyle = AMB(0.96 * e);
+      g.beginPath(); g.arc(x, LY, mix(3, 8.5, e), 0, 7); g.fill(); g.restore(); }
+    // one slow ring as it lights (not for nodes lit before the shot)
+    if (T[i] > -1 && isFinite(T[i])) { const k = ramp(t, T[i] + LIT_T * 0.5, T[i] + LIT_T * 0.5 + 1.5);
+      if (k > 0 && k < 1) { g.strokeStyle = AMB(0.45 * (1 - k) * (1 - k)); g.lineWidth = 1.5; g.beginPath(); g.arc(x, LY, mix(18, 74, oCubic(k)), 0, 7); g.stroke(); } }
+    // its name, rising out of a mask under its baseline
+    const lines = NAMES[i], p = T[i] <= -1 ? 1 : ramp(t, T[i] + 0.12, T[i] + 1.05);
+    if (p <= 0) continue;
+    g.font = `${WT} ${SIZE}px Archivo`; g.letterSpacing = `${SIZE * TRACK}px`; g.textBaseline = 'alphabetic';
+    lines.forEach((s, k) => {
+      const w = g.measureText(s).width - SIZE * TRACK, by = LY + 96 + k * LEAD * SIZE, pk = cl((p - k * 0.10) / 0.9), en = ENTER(pk);
+      if (pk <= 0) return;
+      g.save(); g.beginPath(); g.rect(x - w / 2 - 40, by - SIZE * 1.2, w + 80, SIZE * 1.42); g.clip();
+      g.globalAlpha = cl(pk * 2.2); g.fillStyle = INK(1); g.fillText(s, x - w / 2, by + (1 - en) * SIZE * 0.95); g.restore();
+    });
+  }
+};
+document.fonts.load(`${WT} ${SIZE}px Archivo`).then(() => { window.READY = true; });
+</script></body></html>

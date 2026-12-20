@@ -1,0 +1,253 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>search_pins</title>
+<style>html,body{margin:0;background:#202226}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1280"></canvas>
+<script>
+'use strict';
+// THE SEARCHERS' BOARD of "521 Days Missing" (shot plan: graphics, "search_pins"): the face of the map board on
+// search_desk.map, as a texture the edit corner-pins onto the board (tools/composite.py, kind "page": an albedo under
+// the plate's own lamp, so this page is opaque and lit by nothing; light and grade come from the plate).
+// The board face is 3:2 (1920 x 1280 here): a dark felt pinboard with a printed wall map of northern Utah pinned to it
+// by its corners (Natural Earth, Lambert conformal conic, gfx/data/search_board.json from tools/prep_map_data.py). The
+// stage should give the board a flat 3:2 quad named page_board covering its whole face (about 1.5 x 1.0 m) and return
+// its corners. No words, no roads, no route: state lines, county lines, lakes and rivers only.
+// The pins are matte, cold (flat white and pale steel heads, no shine), the thread a 1 px cold grey cotton. The paper
+// prints at about 80 % white, so the plate's lamp, not the page, sets its brightness. Every map pin stands inside Utah, east of the
+// Great Salt Lake desert: the board's west side (Utah's west desert and Nevada) stays bare, Oregon is not on the sheet,
+// and no thread leaves the board westward or north-westward. No pin is put at any town but Garden City (the narration's
+// place, the hub where the threads start); the others are unnamed search points scattered through northern Utah.
+// Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY. Opaque; no grain (the plate has it).
+//
+// Modes (a shot id works as the mode; mode "main" reads PLAN.shot):
+//   early   02-33  'where was she?': the first days, a handful of pins around Garden City, Bear Lake and the valley.
+//   report  03-13  'a missing-person report': a few more pins, still all near home; the west side bare.
+//   cold    01-23  the cold open's look at the search: the board as the summer left it, every pin in Utah.
+//   arrive  04-05  'leads from across the United States': from the summer's board, pins arrive one after another,
+//                  spreading through Utah, then threads run off the printed sheet to pins on the felt beyond it (east,
+//                  south and north only); every such thread ends at a pin in the middle of the felt margin, at least
+//                  150 px from any corner of the board, never at the board's edge. One pin about every 0.2 s from 0.25 s to 3.7 s.
+//   months  08-11  'for months': everything 04-05 put up, and more, all on the board; nothing has reached the west.
+// PLAN (optional): shot; n: override the pin count of a static mode.
+const W = 1920, H = 1280;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), ramp = (t, a, b) => cl((t - a) / (b - a));
+const oCubic = u => 1 - Math.pow(1 - cl(u), 3), oBack = u => { u = cl(u); const c = 1.4; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const P = () => window.PLAN || {};
+const hash = (i, s = 0) => { let h = (i * 374761393 + s * 668265263 + 1442695041) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const gauss = (i, s) => { const u = Math.max(1e-6, hash(i, s)), v = hash(i, s + 97); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.2831853 * v); };
+
+// ---- the sheet and its map ---------------------------------------------------------------------------------------
+const SHEET = { x0: 74, y0: 66, x1: 1846, y1: 1214 };        // the printed sheet on the board
+const KM = { x0: -330, x1: 200 };                            // the map's west and east edges (km, board projection)
+const S = (SHEET.x1 - SHEET.x0) / (KM.x1 - KM.x0);           // px per km (about 3.34)
+const KY0 = -172;                                            // the map's top edge (km): Idaho's southern strip above Utah
+const mp = (x, y) => [SHEET.x0 + (x - KM.x0) * S, SHEET.y0 + (y - KY0) * S];
+const pairs = f => { const o = []; for (let i = 0; i < f.length; i += 2) o.push([f[i], f[i + 1]]); return o; };
+let D, ARCS = [], STATES = {}, COUNTIES = [], RICH = [], LAKES = [], RIVERS = [], UTAH = [];
+function build(d) {
+  D = d; ARCS = d.arcs.map(pairs);
+  for (const s in d.states) STATES[s] = d.states[s].map(refs => { const out = [];
+    for (const r of refs) { const a = r >= 0 ? ARCS[r] : ARCS[~r].slice().reverse(); for (let i = out.length ? 1 : 0; i < a.length; i++) out.push(a[i]); }
+    return out; });
+  UTAH = STATES.Utah;
+  COUNTIES = d.counties.map(pairs); RICH = d.rich_county.map(pairs);
+  LAKES = d.lakes.map(l => l.rings.map(pairs)); RIVERS = d.rivers.flatMap(r => r.lines.map(pairs));
+  makePins();
+}
+function inside(pt, rings) {                                 // even-odd over every ring
+  let c = false;
+  for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [xi, yi] = r[i], [xj, yj] = r[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; }
+  return c;
+}
+const inLake = pt => LAKES.some(rs => inside(pt, rs));
+const nearLake = pt => [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [4, 4], [-4, 4], [4, -4], [-4, -4]].some(([dx, dy]) => inLake([pt[0] + dx, pt[1] + dy]));
+
+// ---- the pins ---------------------------------------------------------------------------------------------------
+// Search points: clusters around home (Garden City and Bear Lake), the valley to its west, then the Wasatch Front and
+// the mountains east of it, later wider. km in the board projection; each cluster: centre, spread (km), how many, when.
+const CLUSTERS = [
+  { c: [25, -100], s: 13, n: 5, ord: 0 },    // Garden City, Bear Lake's shores, Rich County
+  { c: [-8, -82], s: 12, n: 4, ord: 1 },     // the valley over the range to the west
+  { c: [12, -55], s: 22, n: 4, ord: 2 },     // the mountains between
+  { c: [-22, -22], s: 14, n: 5, ord: 3 },    // the Wasatch Front
+  { c: [-15, 28], s: 16, n: 5, ord: 4 },
+  { c: [60, -20], s: 30, n: 4, ord: 4 },     // east, toward Wyoming
+  { c: [5, 85], s: 18, n: 4, ord: 5 },
+  { c: [80, 60], s: 40, n: 5, ord: 6 },      // the Uintas, the basin
+  { c: [-60, -60], s: 25, n: 3, ord: 6 },    // the north-west valleys, never past -150 km
+  { c: [40, 140], s: 40, n: 4, ord: 7 },
+];
+const WEST_LIMIT = -150;                     // no pin west of this (km): the west desert stays bare
+let PINS = [];                               // {x, y (px), parent, tone, ord, edge}
+function makePins() {
+  const gc = D.places.garden_city; PINS = [{ x: gc[0] - 2, y: gc[1],     // 2 km west: on Natural Earth's coarse shore (map.html)
+    ord: -1, tone: 0, parent: -1, home: true }];
+  let k = 0;
+  for (const C of CLUSTERS) for (let i = 0, tries = 0; i < C.n && tries < 400; tries++) {
+    k++; const p = [C.c[0] + C.s * gauss(k, 3), C.c[1] + C.s * gauss(k, 5)];
+    if (p[0] < WEST_LIMIT || !inside(p, UTAH) || nearLake(p)) continue;
+    if (PINS.some(q => Math.hypot(q.x - p[0], q.y - p[1]) < 11)) continue;
+    const [sx, sy] = mp(p[0], p[1]); if (sx < SHEET.x0 + 60 || sx > SHEET.x1 - 60 || sy < SHEET.y0 + 60 || sy > SHEET.y1 - 60) continue;
+    PINS.push({ x: p[0], y: p[1], ord: C.ord + hash(k, 9) * 0.9, tone: hash(k, 11) < 0.3 ? 1 : 0 }); i++; }
+  // arrival order: home first, then outward in cluster order
+  PINS.sort((a, b) => a.ord - b.ord);
+  // each pin is threaded to Garden City or to the nearest pin already up (a tree that spreads from home)
+  PINS.forEach((p, i) => { if (!i) return; const near = PINS.slice(0, i).reduce((b, q, j) => Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(PINS[b].x - p.x, PINS[b].y - p.y) ? j : b, 0);
+    p.parent = i < 4 || (hash(i, 21) < 0.2 && Math.hypot(p.x - PINS[0].x, p.y - PINS[0].y) < 70) ? 0 : near; });
+  // leads that run off the sheet: from the outermost pin in that direction (among the pins up by then) out over the
+  // margin to a pin on the felt, or on past the board's edge. Degrees on the board (0 = east, 90 = south, -90 = north):
+  // north, north-east, east, south-east, south; never west of south or north.
+  EDGE = [[0, 0.5, 18], [-30, 1, 19], [42, 1, 20], [88, 0.5, 21], [-72, 1, 22], [18, 1, 23], [66, 1, 24], [-50, 0.55, 25]].map(([deg, inb, upto], j) => {
+    const a = deg * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+    const from = PINS.slice(1, upto).reduce((b, q, k) => { const [qx, qy] = mp(q.x, q.y), [bx, by] = mp(PINS[b].x, PINS[b].y);
+      return qx * dx + qy * dy > bx * dx + by * dy ? k + 1 : b; }, 1);
+    const [sx, sy] = mp(PINS[from].x, PINS[from].y);
+    const hit = (lo, hi) => { let tt = 1e9; if (dx > 1e-6) tt = Math.min(tt, (hi[0] - sx) / dx); if (dx < -1e-6) tt = Math.min(tt, (lo[0] - sx) / dx);
+      if (dy > 1e-6) tt = Math.min(tt, (hi[1] - sy) / dy); if (dy < -1e-6) tt = Math.min(tt, (lo[1] - sy) / dy); return tt; };
+    const tEdge = hit([0, 0], [W, H]), tSheet = hit([SHEET.x0, SHEET.y0], [SHEET.x1, SHEET.y1]);
+    // the pin goes in the middle of the felt margin on the side the thread leaves the sheet by, slid along that margin
+    // until it is 150 px clear of the board's corners (so no thread ever ends at the board's edge or in a corner)
+    const ex = sx + dx * tSheet, ey = sy + dy * tSheet;
+    const side = Math.abs(ex - SHEET.x1) < 1 ? 'r' : Math.abs(ex - SHEET.x0) < 1 ? 'l' : Math.abs(ey - SHEET.y0) < 1 ? 't' : 'b';
+    const end = side === 'r' ? [(SHEET.x1 + W) / 2, cl(ey, 150, H - 150)] : side === 'l' ? [SHEET.x0 / 2, cl(ey, 150, H - 150)]
+      : side === 't' ? [cl(ex, 150, W - 150), SHEET.y0 / 2] : [cl(ex, 150, W - 150), (SHEET.y1 + H) / 2];
+    return { from, end, pin: true };
+  });
+}
+let EDGE = [];
+
+// ---- schedules -----------------------------------------------------------------------------------------------------
+// How many map pins are up in each state, and for 04-05 when each one lands.
+const COUNT = { early: 6, report: 10, cold: 16 };
+const ARR = { from: 10, to: 26, t0: 0.25, t1: 3.1, edge0: 2.0, edge1: 3.75 };
+const MONTHS = 32;
+function state(mode, t) {
+  const n = P().n;
+  if (mode === 'arrive') {
+    const k = ARR.to - ARR.from, land = i => i < ARR.from ? -9 : ARR.t0 + (ARR.t1 - ARR.t0) * Math.pow((i - ARR.from) / (k - 1), 0.85);
+    const ed = j => ARR.edge0 + (ARR.edge1 - ARR.edge0) * j / (EDGE.length - 1);
+    return { n: ARR.to, land, edges: EDGE.map((e, j) => ({ ...e, land: ed(j) })), t };
+  }
+  if (mode === 'months') return { n: Math.min(PINS.length, n || MONTHS), land: () => -9, edges: EDGE.map(e => ({ ...e, land: -9 })), t };
+  return { n: Math.min(PINS.length, n || COUNT[mode] || COUNT.report), land: () => -9, edges: [], t };
+}
+
+// ---- drawing ----------------------------------------------------------------------------------------------------
+const OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H;
+let BASE = null;                                             // the board and the printed sheet never change: drawn once
+function felt(g) {
+  g.fillStyle = 'rgb(112,114,118)'; g.fillRect(0, 0, W, H);   // a mid-grey felt: board surface, not a frame
+  const img = g.getImageData(0, 0, W, H), d = img.data;      // a fine woven felt: two crossing fibre directions + speckle
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4, n = (hash(x * 7 + y * 13, 1) - 0.5) * 7 + Math.sin((x + y) * 0.9) * 1.2 + Math.sin((x - y) * 1.1) * 1.0;
+    d[i] += n; d[i + 1] += n; d[i + 2] += n + 0.6; }
+  g.putImageData(img, 0, 0);
+}
+function sheetPaper(g) {
+  const { x0, y0, x1, y1 } = SHEET;
+  // the sheet's shadow on the felt (it lies a hair off the board between its pins)
+  g.save(); g.filter = 'blur(7px)'; g.fillStyle = 'rgba(0,0,0,0.42)'; g.fillRect(x0 + 5, y0 + 8, x1 - x0, y1 - y0); g.restore();
+  g.fillStyle = 'rgb(233,232,227)'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  const img = g.getImageData(x0, y0, x1 - x0, y1 - y0), d = img.data, w = x1 - x0;   // paper tooth, very faint
+  for (let i = 0; i < d.length; i += 4) { const p = i / 4, n = (hash(p, 7) - 0.5) * 4.5 + Math.sin((p % w) * 0.013 + Math.floor(p / w) * 0.007) * 0.8;
+    d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, x0, y0);
+}
+const path = (g, pts, closed) => { g.beginPath(); pts.forEach((p, i) => { const [x, y] = mp(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (closed) g.closePath(); };
+function printMap(g) {
+  const { x0, y0, x1, y1 } = SHEET, m = 30;                  // the printed area inside a plain margin
+  g.save(); g.beginPath(); g.rect(x0 + m, y0 + m, x1 - x0 - 2 * m, y1 - y0 - 2 * m); g.clip();
+  // neighbouring states printed a light grey, Utah left the paper's white
+  for (const s in STATES) { if (s === 'Utah') continue; g.fillStyle = 'rgb(219,219,215)'; for (const r of STATES[s]) { path(g, r, true); g.fill(); } }
+  // a light shaded band inside Utah's border, as wall maps do
+  g.save(); for (const r of UTAH) { path(g, r, true); } g.clip();
+  g.lineJoin = 'round'; g.strokeStyle = 'rgba(150,154,160,0.28)'; g.lineWidth = 16; for (const r of UTAH) { path(g, r, true); g.stroke(); }
+  g.restore();
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  g.strokeStyle = 'rgb(176,178,180)'; g.lineWidth = 1.1; for (const r of COUNTIES) { path(g, r, true); g.stroke(); }
+  g.strokeStyle = 'rgb(124,128,134)'; g.lineWidth = 1.8; for (const r of RICH) { path(g, r, true); g.stroke(); }   // the sheriff's own county
+  g.strokeStyle = 'rgb(150,166,178)'; g.lineWidth = 1.5; for (const r of RIVERS) { path(g, r); g.stroke(); }
+  for (const rs of LAKES) { g.beginPath(); for (const r of rs) r.forEach((p, i) => { const [x, y] = mp(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.fillStyle = 'rgb(198,207,213)'; g.fill('evenodd'); g.strokeStyle = 'rgb(128,142,152)'; g.lineWidth = 1.2; g.stroke(); }
+  // state lines: dash-dot, dark
+  g.strokeStyle = 'rgb(84,87,92)'; g.lineWidth = 2.4; g.setLineDash([16, 6, 3, 6]);
+  const seen = new Set();
+  D.arc_owners.forEach((ow, i) => { if (ow.length < 2) return; path(g, ARCS[i]); g.stroke(); });
+  g.setLineDash([]);
+  g.restore();
+  // the neatline: a heavy line and a hairline, with plain graduations (no figures)
+  g.strokeStyle = 'rgb(70,72,76)'; g.lineWidth = 2.2; g.strokeRect(x0 + m, y0 + m, x1 - x0 - 2 * m, y1 - y0 - 2 * m);
+  g.lineWidth = 0.9; g.strokeRect(x0 + m - 7, y0 + m - 7, x1 - x0 - 2 * m + 14, y1 - y0 - 2 * m + 14);
+  g.lineWidth = 1;
+  for (let x = x0 + m; x <= x1 - m; x += 42) { g.beginPath(); g.moveTo(x, y0 + m); g.lineTo(x, y0 + m - 7); g.moveTo(x, y1 - m); g.lineTo(x, y1 - m + 7); g.stroke(); }
+  for (let y = y0 + m; y <= y1 - m; y += 42) { g.beginPath(); g.moveTo(x0 + m, y); g.lineTo(x0 + m - 7, y); g.moveTo(x1 - m, y); g.lineTo(x1 - m + 7, y); g.stroke(); }
+}
+function buildBase() {
+  BASE = document.createElement('canvas'); BASE.width = W; BASE.height = H;
+  const g = BASE.getContext('2d', { willReadFrequently: true }); sprites(); felt(g); sheetPaper(g); printMap(g);
+  // the sheet prints at about 80 % white (paper 204 rather than 233): the plate's lamp makes it bright, not the page
+  g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(224,224,224)';
+  g.fillRect(SHEET.x0, SHEET.y0, SHEET.x1 - SHEET.x0, SHEET.y1 - SHEET.y0); g.restore();
+  // the sheet's four corner pins
+  for (const [x, y] of [[SHEET.x0 + 16, SHEET.y0 + 16], [SHEET.x1 - 16, SHEET.y0 + 16], [SHEET.x1 - 16, SHEET.y1 - 16], [SHEET.x0 + 16, SHEET.y1 - 16]]) head(g, x, y, 1, 1, 1);
+}
+
+// A matte map pin seen square on: a flat round head (6 px radius, 12 px across, about 9 mm on a 1.5 m board) with a
+// 1 px darker rim and no shine, over a soft contact shadow (3.5 px blur, 0.25) that falls down and to the right, away
+// from the desk lamp at the board's upper left. tone 0 cold white, 1 pale steel; k: 1 seated, > 1 still in the hand
+// (bigger, its shadow further off and softer). Sprites made once (a canvas blur per pin per frame is far too slow).
+const SPR = {}, PR = 6;
+function sprites() {
+  const n = 40, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d');
+  g.filter = 'blur(3.5px)'; g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.arc(n / 2, n / 2, PR + 0.5, 0, 7); g.fill(); SPR.shadow = c;
+  for (const tone of [0, 1]) { const h = document.createElement('canvas'); h.width = h.height = 16; const q = h.getContext('2d'), x = 8, y = 8;
+    q.fillStyle = tone ? 'rgb(206,212,218)' : 'rgb(236,238,240)'; q.beginPath(); q.arc(x, y, PR, 0, 7); q.fill();
+    q.strokeStyle = tone ? 'rgba(118,126,136,0.9)' : 'rgba(150,156,164,0.9)'; q.lineWidth = 1; q.beginPath(); q.arc(x, y, PR - 0.5, 0, 7); q.stroke();
+    SPR['h' + tone] = h; }
+}
+function head(g, x, y, k = 1, tone = 0, a = 1) {
+  if (a <= 0) return; const off = 1 + 22 * (k - 1), ss = 40 * (1 + 2.4 * (k - 1)), hs = 16 * k;
+  g.save(); g.globalAlpha = a * (1 - 1.6 * (k - 1));
+  g.drawImage(SPR.shadow, x + 2 + off * 0.8 - ss / 2, y + 3 + off * 1.1 - ss / 2, ss, ss);
+  g.globalAlpha = a; g.drawImage(SPR['h' + tone], x - hs / 2, y - hs / 2, hs, hs);
+  g.restore();
+}
+// cotton thread from a to b (px), drawn to f: 1 px cold grey at 0.55, its 1 px shadow a little down and right
+function thread(g, a, b, f = 1) {
+  if (f <= 0) return; const e = [mix(a[0], b[0], f), mix(a[1], b[1], f)];
+  g.save(); g.lineCap = 'round';
+  const ln = (dx, dy) => { g.beginPath(); g.moveTo(a[0] + dx, a[1] + dy); g.lineTo(e[0] + dx, e[1] + dy); g.stroke(); };
+  g.strokeStyle = 'rgba(0,0,0,0.14)'; g.lineWidth = 1; ln(1.5, 2.2);
+  g.strokeStyle = 'rgba(58,62,68,0.55)'; g.lineWidth = 1; ln(0, 0);
+  g.restore();
+}
+const px = p => mp(p.x, p.y);
+const SEAT = 0.32, RUN = 0.34;                               // a lead's thread runs out in RUN s, then its pin is pressed in
+function drawBoard(ctx, st) {
+  ctx.drawImage(BASE, 0, 0);
+  const t = st.t, up = [];
+  for (let i = 0; i < st.n; i++) { const L = st.land(i); if (t >= L) up.push([i, L]); }
+  // threads first (they run under the heads), each from its parent's head to the new pin
+  for (const [i, L] of up) { const p = PINS[i]; if (p.parent < 0) continue;
+    thread(ctx, px(PINS[p.parent]), px(p), sm(ramp(t, L, L + RUN))); }
+  for (const e of st.edges) if (t >= e.land) thread(ctx, px(PINS[e.from]), e.end, sm(ramp(t, e.land, e.land + RUN * 1.4)));
+  for (const [i, L] of up) { const p = PINS[i], s = t - L - RUN * 0.8; if (s < 0 && L > -9) continue;
+    const k = L <= -9 ? 1 : 1 + 0.12 * (1 - oBack(ramp(s, 0, SEAT))), [x, y] = px(p);
+    head(ctx, x, y, k, p.tone, L <= -9 ? 1 : cl(s / 0.08)); }
+  for (const e of st.edges) { if (!e.pin) continue; const s = t - e.land - RUN * 1.4 * 0.9; if (s < 0) continue;
+    head(ctx, e.end[0], e.end[1], 1 + 0.12 * (1 - oBack(ramp(s, 0, SEAT))), 1, cl(s / 0.08)); }
+}
+
+const ALIAS = { '02-33': 'early', '03-13': 'report', '01-23': 'cold', '04-05': 'arrive', '08-11': 'months' };
+window.MODES = ['early', 'report', 'cold', 'arrive', 'months']; window.SHOTS = ALIAS;
+window.draw = (mode, t) => {
+  if (mode === 'main') mode = P().shot || P().mode || 'report';
+  mode = ALIAS[mode] || mode;
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
+  drawBoard(ctx, state(mode, t));
+};
+fetch('data/search_board.json').then(r => r.json()).then(d => { build(d); buildBase(); window.READY = true; });
+</script></body></html>

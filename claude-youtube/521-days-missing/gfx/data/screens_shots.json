@@ -1,0 +1,315 @@
+{
+ "_about": "Advisory, for the lead: how each shot that uses a screens-group graphic (call_window, phone_status, lobby, platform_panel, speaker_light) reaches the right state. Nothing reads this file automatically. make_cut gives a screen texture the mode \"screen\" and a full-frame graphic the mode \"main\", and the assembler passes no PLAN unless the cut carries one, so without these overrides every shot falls back to its page's default state (call_window live, phone_status noservice, lobby held on a monitor, platform_panel held, speaker_light amber). Each page takes a shot id as its mode and reads that shot's state, device and push from its own table. Copy a shot's \"override\" into design/edit/overrides.json. Seconds are from audio/vo/timing_scratch.json; recompute them if the voice is re-recorded.",
+ "shots": {
+  "01-02": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "01-02"
+    }
+   },
+   "state": "live",
+   "face": "laptop 1600 x 1000 (16:10; PLAN.size [w, h] for the stage's own aspect; laid out natively from 16:9 to 16:10)"
+  },
+  "01-04": {
+   "override": {
+    "mode": "01-04"
+   },
+   "state": "wave (full frame; its own 4 % push over 1.4 s and grain)"
+  },
+  "01-05": {
+   "override": {
+    "kind": "screen",
+    "tex": {
+     "gfx": "call_window",
+     "mode": "01-05"
+    },
+    "layers": "keep the type group's counter layer only"
+   },
+   "state": "live",
+   "note": "The plan's gfx \"counter+call_window\" names no page; make_cut turns it into a missing layer. Make the shot a screen shot on call_room.over with the call window on its screen, and keep the counter as its type layer (the type group's).",
+   "lw": "the over-the-shoulder shots draw the trace at 2x weight (in the page's table) so its core stays about 3 px wide in the frame; check on the real call_room.over render"
+  },
+  "01-18": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "01-18"
+    }
+   },
+   "state": "live"
+  },
+  "01-19": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "01-19"
+    }
+   },
+   "state": "live",
+   "note": "over the shoulder: in the stand-in the window is about 450 px wide and the trace about 340 px (pin_over_live.jpg); check the scale on the real call_room.over render",
+   "lw": "the over-the-shoulder shots draw the trace at 2x weight (in the page's table) so its core stays about 3 px wide in the frame; check on the real call_room.over render"
+  },
+  "07-17": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "07-17"
+    }
+   },
+   "state": "waiting (empty tiles, a flat cold line)"
+  },
+  "07-18": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "07-18"
+    }
+   },
+   "state": "golive: waiting until PLAN.live (0.7 s), then the tiles fill and the line warms to amber over 1.2 s (shot 2.75 s)",
+   "lw": "the over-the-shoulder shots draw the trace at 2x weight (in the page's table) so its core stays about 3 px wide in the frame; check on the real call_room.over render"
+  },
+  "08-02": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "08-02"
+    }
+   },
+   "state": "live"
+  },
+  "08-06": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "08-06"
+    }
+   },
+   "state": "live",
+   "lw": "the over-the-shoulder shots draw the trace at 2x weight (in the page's table) so its core stays about 3 px wide in the frame; check on the real call_room.over render"
+  },
+  "08-08": {
+   "override": {
+    "tex": {
+     "gfx": "call_window",
+     "mode": "08-08"
+    }
+   },
+   "state": "live"
+  },
+  "01-24": {
+   "override": {
+    "tex": {
+     "gfx": "phone_status",
+     "mode": "01-24"
+    }
+   },
+   "state": "noservice on the pin: black glass until PLAN.wake (0.3 s), then the cold face and four large empty bars, NO WORDS (on a pinned phone about 300 px wide the words came out at 22 px caps). The words go on the full-frame insert (see inserts) or on the pin with PLAN.words true only if the plate holds the face at least 383 px wide.",
+   "face": "phone 720 x 1544 (PLAN.size for the stage's aspect)"
+  },
+  "05-03": {
+   "override": {
+    "tex": {
+     "gfx": "phone_status",
+     "mode": "05-03"
+    }
+   },
+   "state": "noservice on the pin (the glyph only), or the full-frame NO SERVICE insert in its place: {\"kind\": \"gfx\", \"gfx\": \"phone_status\", \"mode\": \"main\", \"plan\": {\"state\": \"noservice\"}} (caps 68 px)"
+  },
+  "05-06": {
+   "override": {
+    "tex": {
+     "gfx": "phone_status",
+     "mode": "05-06",
+     "plan": {
+      "wake": 0.0,
+      "lit": 0.6
+     }
+    }
+   },
+   "state": "connected on the pin: the Wi-Fi mark lights amber from the dot outward at PLAN.lit and the face warms; no words on the pin",
+   "note": "Hero match cut from 05-05: it must stay on the plate (same pixel), so the words cannot ride on it at this framing. If the lead wants Wi-Fi CONNECTED read, cut to the insert after it (main, plan {state: connected, wake: 0, lit: 0}; caps 50 px, or 63 px with plan.fill 1.2). The plate's screen must render neutral white: the compositor multiplies it by the face."
+  },
+  "05-09": {
+   "override": {
+    "mode": "05-09"
+   },
+   "state": "paths (full frame; its own 3 % push over 3.6 s): the dashed line to the tower gives out, the amber arcs rise past it"
+  },
+  "01-25": {
+   "override": {
+    "mode": "01-25"
+   },
+   "state": "turn (full): her dot turns amber at 0.45 s"
+  },
+  "01-26": {
+   "override": {
+    "tex": {
+     "gfx": "lobby",
+     "mode": "01-26"
+    }
+   },
+   "state": "held on the monitor",
+   "face": "monitor 1920 x 1080, laid out for the screen: no card, the list 88 % of the screen's height, dots 3.5 % (18 px in the stand-in frame)"
+  },
+  "05-14": {
+   "override": {
+    "tex": {
+     "gfx": "lobby",
+     "mode": "05-14"
+    }
+   },
+   "state": "fill on the phone (720 x 1544): the rows arrive one by one, her dot lights as its row lands",
+   "note": "Required: with the default mode \"screen\" the page draws the monitor face, which the phone's pins would squash."
+  },
+  "05-15": {
+   "override": {
+    "mode": "05-15"
+   },
+   "state": "held (full; its own 4 % push over 5.15 s)"
+  },
+  "06-04": {
+   "override": {
+    "mode": "06-04"
+   },
+   "state": "link (full): two rows light from 0.4 s; the amber line draws from 1.6 to 2.9 s (shot 3.5 s)"
+  },
+  "06-06": {
+   "override": {
+    "tex": {
+     "gfx": "lobby",
+     "mode": "06-06"
+    }
+   },
+   "state": "held on the monitor"
+  },
+  "06-07": {
+   "override": {
+    "mode": "06-07",
+    "plan": {
+     "unlit": 3.2
+    }
+   },
+   "state": "fold (full): the ten rows close on her row as one accordion (cubic in-out, 0.15-1.2 s); every row's body is opaque, so rows slide behind their neighbours (the closing rows' bars and dots fade inside their own bodies first); then the one row's bar runs out by 1.95 s; with unlit 3.2 her dot cools before the cut at 3.96 s, so 06-08 (chain_words, an unlit row) follows without a jump. Leave unlit out to keep the dot amber to the cut."
+  },
+  "11-12": {
+   "override": {
+    "mode": "11-12"
+   },
+   "state": "cold (full; its own 3 % push over 4.2 s): every row grey"
+  },
+  "06-09": {
+   "override": {
+    "mode": "06-09"
+   },
+   "state": "arrive (full): her lobby row at the left, the panel (a blank two-pane app: header, six blank entries, an empty pane and input strip) at the right; the amber line leaves her row's dot at 0.5 s and lands on her entry's dot at 2.1 s, drawn under both dots"
+  },
+  "06-10": {
+   "override": {
+    "tex": {
+     "gfx": "platform_panel",
+     "mode": "06-10"
+    }
+   },
+   "state": "held on the monitor (the panel fills the screen; her dot 24 px in the stand-in frame)"
+  },
+  "06-16": {
+   "override": {
+    "tex": {
+     "gfx": "platform_panel",
+     "mode": "06-16"
+    }
+   },
+   "state": "held on the monitor"
+  },
+  "07-03": {
+   "override": {
+    "move": {
+     "push": 0
+    },
+    "add_layers": [
+     {
+      "page": "speaker_light",
+      "mode": "07-03",
+      "hold": true,
+      "plan": {
+       "at": "[x, y] from the stage",
+       "r": "the plate lamp's radius, px",
+       "top": {
+        "c": "[x, y]",
+        "rx": 0,
+        "ry": 0,
+        "rot": 0
+       },
+       "lens": "[r, g, b] of the unlit lens"
+      }
+     }
+    ]
+   },
+   "state": "turn: the layer's own cold-white lamp until 0.8 s, then cold, dim, amber over 11 frames (never a pale mix); the spill falls across the speaker's top in its perspective, inside its ellipse, reaching 260 px",
+   "note": "The layer now owns the light in both states, so call_room.speaker should render its small light UNLIT (a dark lens); PLAN.cover hides a small lit core in the plate but not a halo. The stage should return the lamp's centre and radius and the TOP SURFACE's ellipse (centre, rx, ry, rotation) in 1920 x 1080 frame pixels (it replaces the grille ellipse). make_cut turns \"static\" into a 3 % push: either set the move to {\"push\": 0} as here, or give the layer plan push 3 and secs (frames - 1) / 24."
+  },
+  "11-17": {
+   "override": {
+    "add_layers": [
+     {
+      "page": "speaker_light",
+      "mode": "11-17",
+      "hold": true,
+      "plan": {
+       "push": 2,
+       "secs": "(frames - 1) / 24, about 3.5 s",
+       "at": "from the stage",
+       "r": "from the stage",
+       "top": "from the stage"
+      }
+     }
+    ]
+   },
+   "state": "amber from the first frame, steady; the layer follows the plate's 2 % push"
+  }
+ },
+ "hand_off": {
+  "06-07 to 06-08": "The fold's last frame: one row centred on y 540, her dot at x 616 (r 12), the bar from x 652 to 1312 (16 px tall), the card 480-1440 x 454-626. chain_words' folded row (06-08) is drawn at its own place and size (dot r 7, bar 10 px, cold): the lead decides whether one moves to meet the other.",
+  "05-05 to 05-06": "The match cut lands on the same phone pixel; the face is awake on the cut (wake 0) and the Wi-Fi mark lights at PLAN.lit."
+ },
+ "stage_needs": {
+  "screens multiply": "tools/composite.py multiplies the plate's lit screen by the texture: every screen in call_room, gamer_room and basement_room must render as a neutral white glow (a dark or tinted screen shows nothing or tints the face).",
+  "grade": "The film's grade (hue=s=0.55) runs after the screen composite and turns a screen's amber beige (saturation 0.35-0.39). Every page draws its amber alone on black with PLAN.pass \"amber\". The assembler should lay it back after the grade, by default for every screen shot: warp the amber pass onto the same pins (cv2.warpPerspective, black border), take its red channel as the mask m, and set frame = graded * (1 - m) + AMBER * m (AMBER #FFB24A = 255,178,74, plus the grade's grain inside m). Glows then change only alpha, never hue, and the core lands at 255,178,74 (saturation 0.71). Proven on all ten stand-in pins (scratchpad screens/pin.py, comp()).",
+  "phone type size": "On the pin the phone carries the glyph only. Words on a pinned face need the face at least 383 px wide in the frame for 36 px caps (PLAN.words true: NO / SERVICE on two lines measure 61 px at a 420 px face, CONNECTED 40 px). Otherwise use the inserts.",
+  "speaker light": "call_room.speaker: render the small light UNLIT (a dark lens) and return the lamp's centre and radius and the speaker top surface's ellipse (centre, rx, ry, rotation) in 1920 x 1080 frame pixels, with its screen pins.",
+  "pin edge": "The hot 1-2 px white hairline round every pinned screen was the plate's own white screen showing through the pin's anti-aliased edge (composite.py blends plate and face by a blurred pin mask, and the plate's screen reaches about 1.6 px past its corners). Pinning the texture 3 px outside the screen's corners (each corner moved out along its bisector by 3 / sin(half the corner's angle)) puts those pixels on the dark bezel: the edge then sits within 4-8 levels of its sides (the grade's grain). Do it in the corners the assembler passes to composite.py, or as a grow option there; the face's spill onto the bezel at sigma 6 px (glow sigma_px 6) is enough of an edge."
+ },
+ "inserts": {
+  "_about": "New full-frame modes from the fix round, for the lead to place if wanted (none is in the shot plan yet).",
+  "phone NO SERVICE": {
+   "kind": "gfx",
+   "gfx": "phone_status",
+   "mode": "main",
+   "plan": {
+    "state": "noservice"
+   },
+   "what": "the face upright in its bezel at 95 % of the frame's height, bars, NO / SERVICE rising (caps 68 px); own 3 % push over 3 s"
+  },
+  "phone Wi-Fi CONNECTED": {
+   "kind": "gfx",
+   "gfx": "phone_status",
+   "mode": "main",
+   "plan": {
+    "state": "connected"
+   },
+   "what": "the mark lighting amber, Wi-Fi / CONNECTED rising (caps 50 px; plan.fill 1.2 gives 63 px and crops the face's ends)"
+  },
+  "call window full frame": {
+   "kind": "gfx",
+   "gfx": "call_window",
+   "mode": "main",
+   "plan": {
+    "state": "live"
+   },
+   "what": "the window laid out natively at 16:9 (1920 x 1080), any state (live, waiting, golive)"
+  }
+ },
+ "amber": "One token for every page: AMBER #FFB24A (255,178,74). The other groups' pages still use 255,176,72 (map, map_continent, chain_words, table_thread, timeline, test_signal): two levels off, invisible, but the lead may want one value everywhere.",
+ "wifi_words": "Open for the lead: the plan asks for Wi-Fi CONNECTED as screen content (05-06) and also says 'no CELLULAR or WI-FI captions'. The words are drawn as the phone's own status text, never as a caption; the pins now carry no words at all, and only the optional inserts set them."
+}

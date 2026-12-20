@@ -11,15 +11,21 @@
 //
 // Modes (a shot id works as the mode; mode "main" reads PLAN.shot):
 //   leads 04-04  'leads from across the United States and even from other countries': the Garden City pin (Rich County)
-//                in the dark; cold points arrive one after another across the country, each sending a thin line in to
-//                Utah; later a few lines come in from beyond the frame's edges. None from Oregon, Idaho or Washington,
-//                none crossing Oregon. Pulls back 6 %.
+//                in the dark; twenty cold points arrive one after another across the country (at least 320 km apart),
+//                each sending a thin line in to Utah that arrives at 0.35 and settles to 0.12, its head a plain 2 px
+//                point; the lines stop at the pin's ring, so nothing piles up on it; later four lines come in from
+//                beyond the frame's edges. None from Oregon, Idaho or Washington, none crossing Oregon. Pulls back 6 %.
 //   world 11-13  'the wider digital world': every Natural Earth populated place in the frame as a faint cold point, a
 //                faint network between neighbours; points and links come up through the shot. Pulls back 5 %.
-//   route 11-14  'a route to help': the same frame, static (11-13's last frame); the network dims a little and one
-//                path of three hops lights amber, node by node. The four nodes are generic points in the middle of the
-//                country, far from Utah, Idaho and Oregon: they stand for no real person or place in the story.
-// PLAN (all optional): shot; path: [[x, y] km, ...] to move the amber path's nodes (each snaps to the nearest point).
+//   route 11-14  'a route to help': the same frame, static (11-13's last frame). First the map itself (coasts, borders,
+//                state lines, graticule) sinks to 15 % of its 11-13 level, so the frame reads as a network of points,
+//                not a map of cities; then one path among the points lights amber, hop by hop: five hops along links
+//                that were already in the faint network from 11-13, all inside the middle of the frame (x 700-1250,
+//                y 380-720), its two end hops fading in and out, so it has no start and no goal; no head travels on it.
+//                Its nodes are small places only (under 50,000 people, at least 120 km from any metro over a million),
+//                none in Utah, Idaho, Oregon or Washington; they stand for no real person or place in the story.
+// PLAN (all optional): shot; path: [[fx, fy], ...] screen fractions of the path's stops (each snaps to the nearest
+// eligible small place).
 const W = 1920, H = 1080;
 const INK = a => `rgba(238,240,242,${a})`, COLD = a => `rgba(196,212,228,${a})`, AMB = a => `rgba(255,176,72,${a})`;
 const GND = [5, 7, 10], AMB_RGB = '255,176,72', INK_RGB = '238,240,242', COLD_RGB = '196,212,228';
@@ -59,10 +65,13 @@ function build(d) {
     const k = a.i < b.i ? `h${a.i}-${b.i}` : `h${b.i}-${a.i}`; if (!seen.has(k)) { seen.add(k); HUBL.push([a, b]); } }
   // 04-04's leads: places across the lower 48, spread apart; none in Utah, Idaho, Oregon or Washington (a line from
   // there would cross Oregon), none in the timestamp corner, none within 350 km of Garden City
-  const gc = d.places.garden_city; setCam(LEADF);
+  // (and none in the dark corner at either end of the pull-back: 600 px clear of the bottom-right corner)
+  const gc = d.places.garden_city, clear = p => [pull(LEADF, 0.06, 4.0, 0), LEADF].every(f => { setCam(f); const [x, y] = proj(p.x, p.y);
+    return Math.hypot(W - x, H - y) > 600 && y < H - 40 && x > 30 && x < W - 30 && y > 30; });
   const cand = PTS.filter(p => p.c === 'USA' && !['Utah', 'Idaho', 'Oregon', 'Washington', 'Alaska', 'Hawaii'].includes(p.s)
-    && d2([p.x, p.y], gc) > 350 ** 2 && !inCorner(...proj(p.x, p.y)) && proj(p.x, p.y)[1] < H - 40).sort((a, b) => b.pop - a.pop);
-  for (const p of cand) if (LEADS.length < 46 && LEADS.every(q => d2([p.x, p.y], [q.x, q.y]) > 230 ** 2)) LEADS.push(p);
+    && d2([p.x, p.y], gc) > 350 ** 2 && clear(p)).sort((a, b) => b.pop - a.pop);
+  setCam(LEADF);
+  for (const p of cand) if (LEADS.length < 20 && LEADS.every(q => d2([p.x, p.y], [q.x, q.y]) > 320 ** 2)) LEADS.push(p);
   LEADS.sort((a, b) => a.h - b.h);
 }
 
@@ -87,21 +96,22 @@ function ground(ctx) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 function land(ctx, o) {
+  const gr = o.grat ?? 1, fl = o.fill ?? 1;
   ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  ctx.strokeStyle = COLD(0.035); ctx.lineWidth = 1; for (const g of GRAT) ctx.stroke(pathOf(scr(g)));
-  ctx.fillStyle = 'rgba(130,155,182,0.045)'; for (const r of LAND) ctx.fill(pathOf(scr(r), true));
+  ctx.strokeStyle = COLD(0.035 * gr); ctx.lineWidth = 1; for (const g of GRAT) ctx.stroke(pathOf(scr(g)));
+  ctx.fillStyle = `rgba(130,155,182,${0.045 * fl})`; for (const r of LAND) ctx.fill(pathOf(scr(r), true));
   for (const l of LAKES) for (const r of l) { const p = pathOf(scr(r), true); ctx.fillStyle = `rgba(${GND},0.6)`; ctx.fill(p, 'evenodd');
     ctx.strokeStyle = COLD(0.14 * o.coast); ctx.lineWidth = 0.9; ctx.stroke(p); }
   ctx.strokeStyle = COLD(o.states); ctx.lineWidth = 0.9; for (const l of LINES) ctx.stroke(pathOf(scr(l)));
   ctx.strokeStyle = COLD(0.24 * o.coast); ctx.lineWidth = 1; for (const a of COAST) ctx.stroke(pathOf(scr(a)));
   ctx.strokeStyle = COLD(0.3 * o.coast * o.border); ctx.lineWidth = 1.05; for (const a of BORDER) ctx.stroke(pathOf(scr(a)));
   ctx.restore();
-  corner(ctx);
 }
-// the timestamp corner: the land's lines sink into the ground there
+// the timestamp corner: the land's lines sink toward the ground there, wide and soft as on the map (gfx/map.html)
 function corner(ctx) {
-  const g = ctx.createRadialGradient(W, H, 0, W, H, 480); g.addColorStop(0, `rgba(${GND},0.9)`); g.addColorStop(0.55, `rgba(${GND},0.6)`); g.addColorStop(1, `rgba(${GND},0)`);
-  ctx.fillStyle = g; ctx.fillRect(W - 480, H - 480, 480, 480);
+  const R = 720, g = ctx.createRadialGradient(W, H, 0, W, H, R);
+  for (let i = 0; i <= 12; i++) { const u = i / 12; g.addColorStop(u, `rgba(${GND},${(0.6 * (1 - sm(u)) * (1 - 0.25 * u)).toFixed(4)})`); }
+  ctx.fillStyle = g; ctx.fillRect(W - R, H - R, R, R);
 }
 // a gentle arc between two screen points (bowing to the left of a→b by k of its length), as a polyline
 function arcPts(a, b, k = 0.08, n = 40) {
@@ -120,15 +130,17 @@ function partial(sp, f) {                              // the first f of a polyl
     head = [mix(sp[i - 1][0], sp[i][0], u), mix(sp[i - 1][1], sp[i][1], u)]; p.lineTo(head[0], head[1]); }
   return [p, head];
 }
-// a line being drawn: bright at its head while it travels, settling to a faint trace
+// a line being drawn: 0.35 while it travels, settling to 0.12; its head a plain 2 px cold point, no blur
 function travel(ctx, sp, f, settle, rgb = COLD_RGB, w = 1) {
-  if (f <= 0) return; const [p, h] = partial(sp, f), a = mix(0.5, 0.11, settle);
+  if (f <= 0) return; const [p, h] = partial(sp, f), a = mix(0.35, 0.12, settle);
   ctx.strokeStyle = `rgba(${rgb},${a})`; ctx.lineWidth = w; ctx.stroke(p);
-  if (f < 1) glowDot(ctx, h[0], h[1], 12, rgb, 0.5);
+  if (f < 1) { ctx.fillStyle = INK(0.7); ctx.beginPath(); ctx.arc(h[0], h[1], 1, 0, 7); ctx.fill(); }
 }
+// trim a screen polyline's end by g px (a lead stops at the pin's ring)
+function trimEnd(sp, g) { sp = sp.slice(); while (sp.length > 2) { const a = sp[sp.length - 2], b = sp[sp.length - 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (d > g) { const u = g / d; sp[sp.length - 1] = [mix(b[0], a[0], u), mix(b[1], a[1], u)]; return sp; } g -= d; sp.pop(); } return sp; }
 function pin(ctx, x, y, land) {                        // Garden City, as on the map: a dot and a ring
   const e = oExpo(cl(land / 0.35)); ctx.save(); ctx.globalAlpha = cl(land / 0.12);
-  glowDot(ctx, x, y, 26, INK_RGB, 0.12);
   ctx.fillStyle = `rgba(${GND},0.75)`; ctx.beginPath(); ctx.arc(x, y, 5 * e + 2.2, 0, 7); ctx.fill();
   ctx.fillStyle = INK(1); ctx.beginPath(); ctx.arc(x, y, 5 * e, 0, 7); ctx.fill();
   ctx.strokeStyle = INK(0.55); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 12 * e, 0, 7); ctx.stroke();
@@ -152,19 +164,21 @@ function grain(ctx, t) {
 // 04-04: leads arrive (sqrt spacing: few at first, then faster), each line runs in to Utah in 0.8 s and settles faint;
 // from 1.3 s seven lines come in from beyond the edges (other countries): west, south-west, south, south-east, east,
 // north-east, north; none from the north-west, where Oregon lies.
-const ABROAD = [172, 150, 100, 38, 4, 330, 282];
+// Four lines from beyond the edges (screen degrees, 0 = east, 90 = south): the Pacific to the west-south-west, Mexico
+// to the south, the Atlantic to the east, Canada to the north-north-east; none from the north-west, where Oregon lies.
+const ABROAD = [165, 100, 14, 296];
 function leads(ctx, t) {
   setCam(pull(LEADF, 0.06, 4.0, t));
   land(ctx, { coast: 1, states: 0.07, border: 1 });
-  const g = proj(...D.places.garden_city);
+  const g = proj(...D.places.garden_city), RING = 16;
   ctx.save(); ctx.lineCap = 'round';
-  ABROAD.forEach((deg, k) => { const t0 = 1.3 + 0.27 * k, r = 4200 * CAM.z, a = deg * Math.PI / 180;
+  ABROAD.forEach((deg, k) => { const t0 = 1.5 + 0.42 * k, r = 4200 * CAM.z, a = deg * Math.PI / 180;
     const s = [g[0] + r * Math.cos(a), g[1] + r * Math.sin(a)];
-    travel(ctx, arcPts(s, g, 0.05), glide(ramp(t, t0, t0 + 1.2)), span(t, t0 + 0.9, t0 + 1.9)); });
+    travel(ctx, trimEnd(arcPts(s, g, 0.05), RING), glide(ramp(t, t0, t0 + 1.2)), span(t, t0 + 0.9, t0 + 1.9)); });
   const N = LEADS.length;
   LEADS.forEach((p, i) => { const t0 = 0.3 + 2.9 * Math.sqrt((i + 0.5) / N), s = proj(p.x, p.y);
     if (t < t0) return;
-    travel(ctx, arcPts(s, g, 0.07), glide(ramp(t, t0 + 0.1, t0 + 0.9)), span(t, t0 + 0.7, t0 + 1.6));
+    travel(ctx, trimEnd(arcPts(s, g, 0.07), RING), glide(ramp(t, t0 + 0.1, t0 + 0.9)), span(t, t0 + 0.7, t0 + 1.6));
     dot(ctx, s[0], s[1], 2.4, 0.9, t - t0); });
   ctx.restore();
   pin(ctx, g[0], g[1], t + 0.6);
@@ -172,7 +186,8 @@ function leads(ctx, t) {
 // the world: every point, faint; in 11-13 they come up through the shot, by a scattered delay (a third are up at
 // the cut); the network fades in behind them. A slow shimmer, never a blink.
 function world(ctx, t, o) {
-  land(ctx, { coast: 0.75 * o.dim, states: 0.035 * o.dim, border: 0.55 });
+  const ln = o.lines ?? 1;
+  land(ctx, { coast: 0.75 * o.dim * ln, states: 0.035 * o.dim * ln, border: 0.55, grat: ln, fill: mix(0.55, 1, ln) });
   const up = p => o.all ? 1 : span(t, p.h * 2.2 - 0.75, p.h * 2.2 - 0.25);
   const shimmer = p => 0.86 + 0.14 * Math.sin(t * 1.1 + 6.283 * p.h2);
   const net = (o.all ? 1 : span(t, 0.5, 2.6)) * o.dim;
@@ -181,37 +196,66 @@ function world(ctx, t, o) {
     ctx.lineWidth = 0.8;
     for (const [a, b] of LINKS) { const k = Math.min(up(a), up(b)); if (k <= 0) continue;
       const pa = proj(a.x, a.y), pb = proj(b.x, b.y); if (inCorner(...pa) || inCorner(...pb)) continue;
-      ctx.strokeStyle = COLD(0.075 * k * net); ctx.beginPath(); ctx.moveTo(...pa); ctx.lineTo(...pb); ctx.stroke(); }
+      ctx.strokeStyle = COLD(0.09 * k * net); ctx.beginPath(); ctx.moveTo(...pa); ctx.lineTo(...pb); ctx.stroke(); }
     ctx.lineWidth = 0.9;
     for (const [a, b] of HUBL) { const k = Math.min(up(a), up(b)); if (k <= 0) continue;
       ctx.strokeStyle = COLD(0.09 * k * net); ctx.stroke(pathOf(arcPts(proj(a.x, a.y), proj(b.x, b.y), 0.1, 24))); }
+    if (!ROUTE) ROUTE = findRoute();                  // 11-14's path is already among the faint links from 11-13 on
+    ctx.lineWidth = 0.8;
+    for (let i = 1; i < ROUTE.length; i++) { const a = ROUTE[i - 1], b = ROUTE[i], k = Math.min(up(a), up(b)); if (k <= 0) continue;
+      ctx.strokeStyle = COLD(0.09 * k * net); ctx.beginPath(); ctx.moveTo(...proj(a.x, a.y)); ctx.lineTo(...proj(b.x, b.y)); ctx.stroke(); }
   }
   for (const p of PTS) { const k = up(p); if (k <= 0) continue; const [x, y] = proj(p.x, p.y);
     if (x < -10 || x > W + 10 || y < -10 || y > H + 10 || inCorner(x, y)) continue;
-    const a = k * shimmer(p) * (0.32 + 0.12 * p.r) * mix(1, 0.75, 1 - o.dim);
+    const a = k * shimmer(p) * (0.4 + 0.14 * p.r) * mix(1, 0.75, 1 - o.dim);
     if (p.pop > 4e5) glowDot(ctx, x, y, 7 + 4 * p.r, INK_RGB, 0.08 * k * o.dim);
     ctx.fillStyle = INK(a); ctx.beginPath(); ctx.arc(x, y, p.r * 0.8, 0, 7); ctx.fill(); }
   ctx.restore();
 }
-// 11-14: the path. Nodes snap to the nearest points to its stops (generic places mid-country; see the header).
-const PATH = [[249, 801], [676, 128], [1171, -62], [1434, 319]];
+// 11-14: the path. Six stops (screen fractions of WORLDF) along a gentle zigzag through the plains and the mid-west,
+// each snapped to the nearest eligible place: under 50,000 people, at least 120 km from any metro over a million,
+// outside Utah, Idaho, Oregon and Washington, inside x 700-1250, y 380-720. Five straight hops; the first and last fade
+// in and out over their whole length, so the path has no start and no goal on the map.
+const NOPE = new Set(['Utah', 'Idaho', 'Oregon', 'Washington']);
+const PATH = [[828 / W, 453 / H], [887 / W, 499 / H], [979 / W, 545 / H], [1050 / W, 493 / H], [1121 / W, 563 / H], [1235 / W, 551 / H]];
+const BOX = { x0: 700, x1: 1250, y0: 380, y1: 720 };
+let ROUTE = null;
+function findRoute() {                                // the path's places (map points), chosen in WORLDF's screen space
+  const keep = CAM, metros = PTS.filter(p => p.pop > 1e6); setCam(WORLDF);
+  const C = PTS.filter(p => !NOPE.has(p.s) && p.pop < 5e4 && metros.every(m => Math.hypot(m.x - p.x, m.y - p.y) >= 120))
+    .map(p => ({ p, q: proj(p.x, p.y) })).filter(({ q: [x, y] }) => x >= BOX.x0 && x <= BOX.x1 && y >= BOX.y0 && y <= BOX.y1);
+  const nodes = [];
+  for (const [fx, fy] of (P().path || PATH)) { const q = [fx * W, fy * H];
+    const n = C.filter(c => !nodes.includes(c.p)).reduce((b, c) => d2(c.q, q) < d2(b.q, q) ? c : b); nodes.push(n.p); }
+  CAM = keep; return nodes;
+}
 function route(ctx, t) {
   setCam(WORLDF);
-  const dim = 1 - 0.35 * span(t, 0.2, 1.4);
-  world(ctx, t, { all: true, dim });
-  const stops = (P().path || PATH).map(q => PTS.reduce((b, p) => d2([p.x, p.y], q) < d2([b.x, b.y], q) ? p : b, PTS[0]));
-  const sp = stops.map(p => proj(p.x, p.y));
-  ctx.save(); ctx.lineCap = 'round';
-  for (let k = 0; k < sp.length - 1; k++) { const t0 = 0.55 + 0.9 * k, f = glide(ramp(t, t0, t0 + 0.8));
-    if (f <= 0) continue; const [p, h] = partial(arcPts(sp[k], sp[k + 1], k % 2 ? -0.16 : 0.16), f);
-    ctx.shadowColor = AMB(0.9); ctx.shadowBlur = 12; ctx.strokeStyle = AMB(0.92); ctx.lineWidth = 1.8; ctx.stroke(p); ctx.shadowBlur = 0;
-    if (f < 1) glowDot(ctx, h[0], h[1], 22, AMB_RGB, 0.7); }
-  sp.forEach((q, k) => { const tk = k ? 0.55 + 0.9 * (k - 1) + 0.8 : 0.3, land = t - tk; if (land < 0) return;
-    const e = oExpo(cl(land / 0.35));
-    glowDot(ctx, q[0], q[1], 30, AMB_RGB, 0.32 * e);
-    ctx.fillStyle = `rgba(${GND},0.8)`; ctx.beginPath(); ctx.arc(q[0], q[1], 4 * e + 2, 0, 7); ctx.fill();
-    ctx.fillStyle = AMB(1); ctx.beginPath(); ctx.arc(q[0], q[1], 4 * e, 0, 7); ctx.fill();
-    if (land < 1.1) { const u = oCubic(land / 1.1); ctx.strokeStyle = AMB(0.5 * (1 - u)); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(q[0], q[1], 8 + 30 * u, 0, 7); ctx.stroke(); } });
+  if (!ROUTE) ROUTE = findRoute();
+  const lines = mix(1, 0.15, span(t, 0.15, 0.95));                // the map's own lines sink before the path lights
+  world(ctx, t, { all: true, dim: 1 - 0.3 * span(t, 0.15, 0.95), lines });
+  const sp = ROUTE.map(p => proj(p.x, p.y)), n = sp.length; if (n < 3) return;
+  const acc = [0]; for (let i = 1; i < n; i++) acc.push(acc[i - 1] + Math.hypot(sp[i][0] - sp[i - 1][0], sp[i][1] - sp[i - 1][1]));
+  const L = acc[n - 1], f = glide(ramp(t, 1.05, 3.7)), head = f * L;
+  const alongA = s => s <= acc[1] ? s / acc[1] : s >= acc[n - 2] ? (L - s) / (L - acc[n - 2]) : 1;   // the end hops fade
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (f > 0) { const [p] = partial(sp, f), a = sp[0], b = sp[n - 1];
+    const gr = ctx.createLinearGradient(a[0], a[1], b[0], b[1]), gg = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+    // the gradient runs along a -> b; the hops are near enough to that line that its projection stands in for length
+    const ax = b[0] - a[0], ay = b[1] - a[1], aL = ax * ax + ay * ay;
+    for (let i = 0; i < n; i++) { const u = cl(((sp[i][0] - a[0]) * ax + (sp[i][1] - a[1]) * ay) / aL), k = alongA(acc[i]);
+      gr.addColorStop(u, AMB(0.92 * k)); gg.addColorStop(u, AMB(0.25 * k)); }
+    ctx.save(); ctx.shadowColor = AMB(0.25); ctx.shadowBlur = 6; ctx.strokeStyle = gg; ctx.lineWidth = 6; ctx.stroke(p); ctx.restore();
+    ctx.strokeStyle = gr; ctx.lineWidth = 1.5; ctx.stroke(p); }
+  for (let k = 0; k < n; k++) { const q = sp[k], tk = acc[k]; if (head < tk - 0.5) continue;
+    const land = (head - tk) / (L / 2.65), e = oExpo(cl(land / 0.3)), ka = alongA(tk) || (k === 0 || k === n - 1 ? 0 : 1);
+    if (ka <= 0.02) continue;
+    ctx.globalAlpha = ka;
+    glowDot(ctx, q[0], q[1], 10, AMB_RGB, 0.22 * e);
+    ctx.fillStyle = `rgba(${GND},0.8)`; ctx.beginPath(); ctx.arc(q[0], q[1], 2.8 * e + 1.8, 0, 7); ctx.fill();
+    ctx.fillStyle = AMB(1); ctx.beginPath(); ctx.arc(q[0], q[1], 2.8 * e, 0, 7); ctx.fill();
+    if (land < 0.8) { const u = oCubic(land / 0.8); ctx.strokeStyle = AMB(0.4 * (1 - u)); ctx.lineWidth = 1.1; ctx.beginPath(); ctx.arc(q[0], q[1], 6 + 14 * u, 0, 7); ctx.stroke(); }
+    ctx.globalAlpha = 1; }
   ctx.restore();
 }
 const SCENES = {
@@ -224,9 +268,9 @@ window.MODES = Object.keys(SCENES); window.SHOTS = SHOT;
 window.draw = (mode, t) => {
   if (mode === 'main') mode = P().shot || P().mode || 'world';
   mode = SHOT[mode] || mode;
-  const ctx = document.getElementById('c').getContext('2d');
+  const ctx = document.getElementById('c').getContext('2d', { willReadFrequently: true });
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowBlur = 0;
-  ground(ctx); SCENES[mode](ctx, t); grain(ctx, t);
+  ground(ctx); SCENES[mode](ctx, t); corner(ctx); grain(ctx, t);
 };
 fetch('data/map_continent.json').then(r => r.json()).then(d => { build(d); window.READY = true; });
 </script></body></html>

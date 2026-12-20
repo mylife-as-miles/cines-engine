@@ -1,0 +1,128 @@
+{
+ "_": "gfx/split_frame.html. plates: each panel source by key, a list of candidate files (project-relative, or absolute) tried in order; the first that exists is used. A file whose name holds _graded is used as is; any other gets the film's grade (scenes/shoot.py GRADE) in the page. shots: each mode's defaults (PLAN overrides any field). c: the panel's framing centre as plate fractions, set so the subject sits on the panel's inner third line (right panel: c[0] = subject x + about 0.083 at z 1; left panel: minus); z: extra scale, giving room to put a horizon at 0.4-0.6 with c[1]; swap: the panel cuts to another plate at that second; lit: the panel that stays bright while the other dims; part: when the panels part from the centre (12 frames); pulse: when the gap pulses once (12 frames); push: percent over dur seconds. Framing set from house_exterior's finals (window: glass centre 0.50; high: the lot's centre 0.38) and lake_town's porch preview (house centre 0.45, lake horizon 0.66, brought to 0.61 with z 1.15); the search_desk and basement_room panels stay centred until those stages render.",
+ "plates": {
+  "map": [
+   "out/stages/search_desk/final_map_graded.png",
+   "out/stages/search_desk/final_map.png",
+   "frames/raw/search_desk/map.png"
+  ],
+  "deputy": [
+   "out/stages/search_desk/final_deputy_graded.png",
+   "out/stages/search_desk/final_deputy.png",
+   "frames/raw/search_desk/deputy.png"
+  ],
+  "desk_wide": [
+   "out/stages/search_desk/final_wide_graded.png",
+   "out/stages/search_desk/final_wide.png",
+   "frames/raw/search_desk/wide.png"
+  ],
+  "window_amber0": [
+   "out/stages/house_exterior/final_window_amber0_graded.png",
+   "out/stages/house_exterior/final_window_amber0.png",
+   "frames/raw/house_exterior/window_amber0.png"
+  ],
+  "high_amber1": [
+   "out/stages/house_exterior/final_high_amber1_graded.png",
+   "out/stages/house_exterior/final_a1_high_graded.png",
+   "out/stages/house_exterior/final_high_amber1.png",
+   "out/stages/house_exterior/final_a1_high.png",
+   "frames/raw/house_exterior/high_amber1.png"
+  ],
+  "porch_night": [
+   "out/stages/lake_town/final_porch_night_graded.png",
+   "out/stages/lake_town/final_porch_night.png",
+   "frames/raw/lake_town/porch_night.png"
+  ],
+  "basement_window_night": [
+   "out/stages/basement_room/final_window_night_graded.png",
+   "out/stages/basement_room/final_window_night.png",
+   "frames/raw/basement_room/window_night.png"
+  ]
+ },
+ "shots": {
+  "open": {
+   "left": {
+    "plate": "map",
+    "c": [
+     0.5,
+     0.5
+    ]
+   },
+   "right": {
+    "plate": "window_amber0",
+    "c": [
+     0.58,
+     0.5
+    ]
+   },
+   "part": 0.08
+  },
+  "left": {
+   "left": {
+    "plate": "deputy",
+    "c": [
+     0.5,
+     0.5
+    ],
+    "swap": {
+     "at": 3.0,
+     "plate": "porch_night",
+     "c": [
+      0.38,
+      0.6
+     ],
+     "z": 1.15
+    }
+   },
+   "right": {
+    "plate": "window_amber0",
+    "c": [
+     0.58,
+     0.5
+    ]
+   },
+   "lit": "left",
+   "dim": 0.0,
+   "push": 2,
+   "dur": 6.0
+  },
+  "right": {
+   "left": {
+    "plate": "deputy",
+    "c": [
+     0.5,
+     0.5
+    ]
+   },
+   "right": {
+    "plate": "basement_window_night",
+    "c": [
+     0.5,
+     0.5
+    ]
+   },
+   "lit": "right",
+   "dim": 0.0,
+   "push": 2,
+   "dur": 4.6
+  },
+  "pulse": {
+   "left": {
+    "plate": "desk_wide",
+    "c": [
+     0.5,
+     0.5
+    ]
+   },
+   "right": {
+    "plate": "high_amber1",
+    "c": [
+     0.46,
+     0.5
+    ]
+   },
+   "part": 0.08,
+   "pulse": 2.4
+  }
+ }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>speaker light</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE SPEAKERPHONE'S LIGHT of "521 Days Missing" (shot plan: graphics, "speaker_light"): a layer over call_room.speaker
+// that owns the speaker's small light. It draws the lamp itself, cold white and then AMBER (the tip has landed), and the
+// light it throws on the speaker's top: one radial falloff from the lamp across the whole top surface, laid in the
+// surface's own perspective and held inside the speaker's matte, so the grille's holes pick it up with the rest and
+// nothing is tinted beyond the lamp's reach. Transparent everywhere else; no beep, no ring, no word, no pulse: one
+// quiet change of colour, then steady.
+// The turn goes cold white, then dim, then amber over 11 frames: the cold light falls away over 5 frames while the
+// amber rises over 8 from the 4th, so the lamp never passes through a pale or white mix.
+// The lamp reads at phone size: a tight core (a disc blurred at sigma 4, about 22 px across) and a wide bloom (sigma 30
+// at 25 %), both in the lamp's one colour; the spill is an inverse-square-like falloff reaching PLAN.reach (260 px).
+// The plate: call_room.speaker should render its small light UNLIT (a dark lens), so the layer owns the light in both
+// states; PLAN.cover (true) lays the lens's own dark colour over the plate's lamp first, which hides a small lit core
+// but not a halo the plate throws on the body.
+// Contract (tools/README.md): window.draw(mode, t) draws from t alone; window.READY; optional window.PLAN; setBG(url)
+// for previews only (draws a plate under the layer; the cut never calls it).
+//
+// States (a shot id works as the mode; "main" and "screen" read PLAN.shot, else PLAN.state):
+//   turn   cold white until PLAN.turn (0.8 s), then dim, then amber (11 frames), held                     07-03
+//   amber  amber from the first frame, steady                                                             11-17
+//   cold   the cold white lamp only
+// PLAN: where the light is, in the plate's pixels scaled to 1920 x 1080 (the frame before any move): at [x, y] (the
+// lamp's centre), r (the plate lamp's radius, px, for the cover), top {c: [x, y], rx, ry, rot (degrees)} (the
+// speaker's top surface as an ellipse: the matte the spill stays inside, and the perspective it is laid in), lens
+// [r, g, b] (the unlit lens's colour), reach (px), cover (true). The call_room stage should return these with its
+// screen pins; until it does, the defaults below are the stand-in's and the layer must not be used.
+// A layer does not follow the plate's move in the assembler, so the layer follows it here: push (%), secs (the shot's
+// (frames - 1) / 24), z0 (the assembler's base zoom, 1.004 for a 16:9 plate with no drift). With them the light lands
+// on the same pixel in every frame of a pushed shot; without push the layer is fixed (a locked-off shot).
+// pass: "amber" draws only the amber (the lamp and its spill once amber) on black.
+// One amber for the whole film: AMBER #FFB24A (255,178,74). Glows are the same hue at lower alpha, never toward white.
+const AMBER = [255, 178, 74], COLDW = [214, 226, 240];
+const rgba = (c, a) => `rgba(${c},${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), ramp = (t, a, b) => cl((t - a) / (b - a)), span = (t, a, b) => sm(ramp(t, a, b));
+const P = () => window.PLAN || {};
+const W = 1920, H = 1080, F = 1 / 24;
+
+const SHOTS = { '07-03': { state: 'turn' }, '11-17': { state: 'amber' } };
+const DEF = { at: [1130, 640], r: 6, top: { c: [960, 618], rx: 410, ry: 104, rot: 0 }, lens: [26, 29, 34], reach: 260, cover: true };
+function config(mode) {
+  const p = P(), key = (mode === 'screen' || mode === 'main') ? (p.shot || p.state || 'amber') : mode;
+  const c = Object.assign({ state: key }, DEF, SHOTS[key] || {}, p);
+  if (p.state && (mode === 'screen' || mode === 'main')) c.state = p.state;
+  if (!['turn', 'amber', 'cold'].includes(c.state)) c.state = 'amber';
+  return c;
+}
+// the assembler's move for a 16:9 plate (tools/assemble.py plan_move, move_affine): zoom in log space about the centre
+function zoomAt(c, t) {
+  if (!c.push) return 1;
+  const z0 = c.z0 ?? 1.004, z1 = z0 * (1 + c.push / 100), u = cl(t / (c.secs || 4));
+  return z0 * Math.pow(z1 / z0, u);
+}
+
+let off = null;
+function offCtx() {
+  if (!off) { off = document.createElement('canvas'); off.width = W; off.height = H; }
+  const o = off.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over';
+  o.filter = 'none'; o.clearRect(0, 0, W, H); return o;
+}
+// the spill: an inverse-square-like falloff I(d) = 1 / (1 + (d / d0)^2) (d0 0.27 of the reach), eased to zero at the
+// reach by (1 - (d / reach)^2); laid on the top surface in its perspective (squashed by ry / rx, turned by rot) and kept
+// inside its ellipse. At 1080 it is about 11 % at 100 px and 2 % at 200 px (the grille), gone at 260.
+function spill(ctx, c, z, x, y, col, a) {
+  if (a <= 0) return;
+  const T = c.top, R = c.reach * z, d0 = 0.27 * R, o = offCtx();
+  o.save(); o.translate(x, y); o.rotate((T.rot || 0) * Math.PI / 180); o.scale(1, T.ry / T.rx);
+  const g = o.createRadialGradient(0, 0, 0, 0, 0, R);
+  for (let i = 0; i <= 20; i++) { const u = i / 20, v = (1 - u * u) / (1 + (u * R / d0) ** 2); g.addColorStop(u, rgba(col, a * v)); }
+  o.fillStyle = g; o.fillRect(-R, -R, 2 * R, 2 * R); o.restore();
+  o.globalCompositeOperation = 'destination-in';                       // the speaker's matte, with a 1 px soft edge
+  const [cx, cy] = [W / 2 + z * (T.c[0] - W / 2), H / 2 + z * (T.c[1] - H / 2)];
+  o.filter = 'blur(1px)'; o.fillStyle = '#fff'; o.beginPath(); o.ellipse(cx, cy, T.rx * z, T.ry * z, (T.rot || 0) * Math.PI / 180, 0, 7); o.fill();
+  ctx.drawImage(off, 0, 0);
+}
+// the lamp: a wide bloom (a Gaussian of sigma 30 at 25 %) and a tight core (a disc blurred at sigma 4), one colour
+function lamp(ctx, z, x, y, col, a) {
+  if (a <= 0) return;
+  const s = 30 * z, R = 3 * s, b = ctx.createRadialGradient(x, y, 0, x, y, R);
+  for (let i = 0; i <= 12; i++) { const u = i / 12; b.addColorStop(u, rgba(col, 0.25 * a * Math.exp(-((u * R) ** 2) / (2 * s * s)))); }
+  ctx.fillStyle = b; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
+  ctx.save(); ctx.filter = `blur(${(4 * z).toFixed(2)}px)`; ctx.fillStyle = rgba(col, a);
+  ctx.beginPath(); ctx.arc(x, y, 10 * z, 0, 7); ctx.fill(); ctx.restore();
+}
+
+let bgImg = null;
+window.setBG = url => new Promise(r => { if (!url) { bgImg = null; return r(); } const i = new Image(); i.onload = () => { bgImg = i; r(); }; i.src = url; });
+window.draw = (mode, t) => {
+  const c = config(mode), ctx = document.getElementById('c').getContext('2d'), ao = c.pass === 'amber';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.filter = 'none';
+  const z = zoomAt(c, t), M = ([x, y]) => [W / 2 + z * (x - W / 2), H / 2 + z * (y - H / 2)];
+  if (ao) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  else if (bgImg) {                                  // previews only: the plate under the layer, with the same move
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(bgImg, -W / 2, -H / 2, W, H); ctx.restore();
+  }
+  // cold (1 -> 0 over 5 frames from the turn) and amber (0 -> 1 over 8 frames from the turn's 4th frame)
+  const T = c.turn ?? 0.8;
+  const cold = c.state === 'cold' ? 1 : c.state === 'amber' ? 0 : 1 - span(t, T, T + 5 * F);
+  const amb = c.state === 'amber' ? 1 : c.state === 'cold' ? 0 : span(t, T + 3 * F, T + 11 * F);
+  const [x, y] = M(c.at);
+  if (!ao && c.cover) {                              // the plate's own lamp under the lens's dark colour
+    ctx.save(); ctx.filter = `blur(${(1.2 * z).toFixed(2)}px)`; ctx.fillStyle = rgba(c.lens, 1);
+    ctx.beginPath(); ctx.arc(x, y, (c.r + 2.5) * z, 0, 7); ctx.fill(); ctx.restore();
+  }
+  if (!ao) { spill(ctx, c, z, x, y, COLDW, 0.1 * cold); lamp(ctx, z, x, y, COLDW, 0.9 * cold); }
+  spill(ctx, c, z, x, y, AMBER, 0.4 * amb);
+  lamp(ctx, z, x, y, AMBER, amb);
+};
+window.READY = true;
+</script></body></html>

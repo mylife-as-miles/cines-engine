@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>split frame</title>
+<style>html,body{margin:0;background:#05070a}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE SPLIT of "521 Days Missing" (shot plan: graphics, "split_frame"): two plates side by side, the gap between two
+// realities. A thin cold gap (11 px at rest) with the same soft 24 px shadow on both inner edges; the panels part from the
+// centre in 12 frames; one side stays lit while the other dims; a panel's plate can change inside the shot; the gap can
+// pulse once (06.06): a 3 px cold line down its middle rising to 58 % and falling in 12 frames, its soft 24 px spill the
+// same on both sides. Full frame, opaque.
+// Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; optional window.PLAN; window.setBG.
+//
+// Plates: gfx/data/split_frame.json (or #data=<file>) names each panel source by key with candidate files; the first that
+// exists is used (a missing file is never fetched, so nothing errors while the stages are still rendering). All are loaded
+// before READY because PLAN arrives after it. A file named *_graded* is drawn as is; a raw frame gets the film's grade
+// here (scenes/shoot.py GRADE: the curves, saturation 0.55 and the vignette; the assembler adds the grain). A key with no
+// file draws a dark panel and is listed in window.MISSING.
+//
+// Modes ("main" reads PLAN.state), defaults in the data file's "shots":
+//   open   04-08  left the map board, right the basement window from outside (AMBER=0); the panels part at 0.08 s
+//   left   04-09  left lit: the deputy, then at 3.0 s the porch at night; the right dims from the first frame; push 2 %
+//   right  04-10  right lit: the basement window from inside at night; the left dims; push 2 %
+//   pulse  06-14  left the office, right the house from high with its amber point; the panels part, the gap pulses at 2.4 s
+// PLAN (all optional, over the mode's defaults): left / right ({plate, c: [x, y], z, swap: {at, plate, c}}), lit ("left" |
+// "right"), dim (when the other side starts dimming, s), dimTo (0.42), part (s), pulse (s), push (%), dur (s), gap (11 px).
+// Framing (c, z per panel, in the data file): the subject sits on the panel's inner third line (the third beside the gap):
+// for a plate filling the panel's height, c[0] = subject x + pw / (6 * s * iw) on the right panel (about +0.083 at z 1)
+// and minus that on the left; z > 1 gives room to set a horizon between 0.4 and 0.6 of the frame with c[1].
+const W = 1920, H = 1080, FPS = 24;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a));
+const sm = u => (u = cl(u), u * u * (3 - 2 * u));
+function bez(x1, y1, x2, y2) { const Bz = (a, b, u) => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
+  return x => { x = cl(x); let lo = 0, hi = 1, u = x; for (let i = 0; i < 24; i++) { if (Bz(x1, x2, u) < x) lo = u; else hi = u; u = (lo + hi) / 2; } return Bz(y1, y2, u); }; }
+const ENTER = bez(.2, .8, .2, 1);
+const PL = () => window.PLAN || {};
+const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
+const GROUND = '#05070a', GAP = [11, 15, 20], COLD = [196, 212, 228];
+const REST_GAP = 11, EDGE = { w: 24, a: 0.34 }, PULSE = { line: 3, peak: 0.58, frames: 12, spill: 24, spillA: 0.08 };
+
+// ---- data and plates ----------------------------------------------------------------------------------------------------
+const HASH = new URLSearchParams(location.hash.slice(1));
+const rel = p => p.startsWith('/') ? 'file://' + p : '../' + p;
+let DATA = null; const PLATES = {}; window.MISSING = [];
+const LISTS = {};                                     // file:// directory listings: a missing file is never fetched
+async function listing(u) {
+  if (!(u in LISTS)) LISTS[u] = fetch(u).then(r => r.text()).then(s => new Set([...s.matchAll(/addRow\("((?:[^"\\]|\\.)*)"/g)]
+    .map(m => { try { return JSON.parse('"' + m[1] + '"'); } catch (e) { return m[1]; } }))).catch(() => new Set());
+  return LISTS[u];
+}
+async function exists(p) {
+  const parts = p.split('/').filter(Boolean); let base = p.startsWith('/') ? 'file:///' : '../';
+  for (const part of parts) { if (!(await listing(base)).has(part)) return false; base += part + '/'; }
+  return true;
+}
+const loadImg = u => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = u; });
+
+// the film's grade (scenes/shoot.py): curves (natural cubic through three points per channel), hue=s=0.55 (chroma
+// scaled in BT.601 YUV), vignette angle PI/4.4 (factor cos(a d)^4, d the distance from the centre over the half diagonal)
+function spline3(p) {                                 // natural cubic spline through (0,y0) (.5,y1) (1,y2)
+  const [y0, y1, y2] = p, h = 0.5, M1 = 3 * ((y2 - y1) - (y1 - y0)) / (2 * h * h);
+  return x => { const i = x < h ? 0 : 1, xa = i * h, xb = xa + h, ya = i ? y1 : y0, yb = i ? y2 : y1, Ma = i ? M1 : 0, Mb = i ? 0 : M1;
+    const A = (xb - x) / h, B = (x - xa) / h; return A * ya + B * yb + ((A * A * A - A) * Ma + (B * B * B - B) * Mb) * h * h / 6; };
+}
+const CURVE = [[0.02, 0.46, 0.95], [0.03, 0.5, 0.97], [0.06, 0.56, 1]].map(p => { const f = spline3(p);
+  return Uint8ClampedArray.from({ length: 256 }, (_, i) => Math.round(255 * cl(f(i / 255)))); });
+function graded(im) {
+  const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, w, h), a = d.data;
+  const dmax = Math.hypot(w / 2, h / 2), ang = Math.PI / 4.4;
+  for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p += 4) {
+    let r = CURVE[0][a[p]], gg = CURVE[1][a[p + 1]], b = CURVE[2][a[p + 2]];
+    const Y = 0.299 * r + 0.587 * gg + 0.114 * b; r = Y + 0.55 * (r - Y); gg = Y + 0.55 * (gg - Y); b = Y + 0.55 * (b - Y);
+    const dn = Math.hypot(x + 0.5 - w / 2, y + 0.5 - h / 2) / dmax, cc = Math.cos(ang * dn), v = dn > 1 ? 0 : cc * cc * cc * cc;
+    a[p] = r * v; a[p + 1] = gg * v; a[p + 2] = b * v;
+  }
+  g.putImageData(d, 0, 0); return c;
+}
+async function init() {
+  DATA = await fetch(HASH.get('data') ? rel(HASH.get('data')) : 'data/split_frame.json').then(r => r.json());
+  for (const [key, cands] of Object.entries(DATA.plates)) {
+    let im = null, file = null;
+    for (const f of cands) if (await exists(f)) { im = await loadImg(rel(f)); if (im) { file = f; break; } }
+    if (!im) { window.MISSING.push(key); continue; }
+    PLATES[key] = { file, img: /_graded/.test(file.split('/').pop()) ? im : graded(im) };
+  }
+}
+
+// ---- a panel ---------------------------------------------------------------------------------------------------------
+// x0, x1: the panel's screen span; shift: the plate's offset inside it (px); z: push; bright: 1 lit .. dimTo
+function panel(g, src, x0, x1, shift, z, bright) {
+  const pw = x1 - x0; if (pw <= 0) return;
+  g.save(); g.beginPath(); g.rect(x0, 0, pw, H); g.clip();
+  g.fillStyle = GROUND; g.fillRect(x0, 0, pw, H);
+  const P = src && PLATES[src.plate];
+  if (P) {
+    const im = P.img, iw = im.width, ih = im.height, s = Math.max(pw / iw, H / ih) * z * num(src.z, 1), c = src.c || [0.5, 0.5];
+    let dx = x0 + pw / 2 - s * c[0] * iw + shift, dy = H / 2 - s * c[1] * ih;
+    dx = Math.min(x0, Math.max(x1 - s * iw, dx)); dy = Math.min(0, Math.max(H - s * ih, dy));
+    if (bright < 0.999) g.filter = `brightness(${bright.toFixed(4)}) saturate(${mix(0.55, 1, (bright - 0.42) / 0.58).toFixed(4)})`;
+    g.drawImage(im, dx, dy, s * iw, s * ih); g.filter = 'none';
+  }
+  g.restore();
+}
+
+window.setBG = u => new Promise(r => { const im = new Image(); im.onload = () => { window.__BG = im; r(); }; im.onerror = () => r(); im.src = u; });
+
+const rgb = (c, a) => a === undefined ? `rgb(${c.join(',')})` : `rgba(${c.join(',')},${a})`;
+const merge = (a, b) => Object.assign({}, a || {}, b || {});
+window.draw = (mode, t) => {
+  const g = document.getElementById('c').getContext('2d'), P0 = PL();
+  if (mode === 'main') mode = P0.state || 'open';
+  const D = DATA.shots[mode]; if (!D) throw new Error('split_frame: unknown mode ' + mode);
+  const P = Object.assign({}, D, P0, { left: merge(D.left, P0.left), right: merge(D.right, P0.right) });
+  g.setTransform(1, 0, 0, 1, 0, 0); g.filter = 'none'; g.fillStyle = GROUND; g.fillRect(0, 0, W, H);
+
+  // parting: the gap opens from nothing and the plates slide outward to rest, in 12 frames
+  const part = P.part === undefined || P.part === null ? null : num(P.part, 0), pu = part === null ? 1 : ENTER(ramp(t, part, part + 12 / FPS));
+  const gap = num(P.gap, REST_GAP) * pu, off = 90 * (1 - pu);
+  // push: log-constant over the shot
+  const z = Math.pow(1 + num(P.push, 0) / 100, cl(t / num(P.dur, 5)));
+  // dimming: the side that is not lit
+  const dimU = P.lit ? sm(ramp(t, num(P.dim, 0), num(P.dim, 0) + 0.9)) : 0, dimTo = num(P.dimTo, 0.42);
+  const bL = P.lit === 'right' ? mix(1, dimTo, dimU) : 1, bR = P.lit === 'left' ? mix(1, dimTo, dimU) : 1;
+  const side = s => (s.swap && t >= num(s.swap.at, 1e9)) ? merge(s, s.swap) : s;
+  const mid = W / 2;
+  panel(g, side(P.left), 0, mid - gap / 2, off, z, bL);
+  panel(g, side(P.right), mid + gap / 2, W, -off, z, bR);
+
+  // the frames' own shadow along the inner edges: the same soft falloff on both sides
+  for (const [x, d] of [[mid - gap / 2, -1], [mid + gap / 2, 1]]) {
+    const gr = g.createLinearGradient(x, 0, x + d * EDGE.w, 0);
+    gr.addColorStop(0, `rgba(5,7,10,${EDGE.a})`); gr.addColorStop(0.45, `rgba(5,7,10,${(EDGE.a * 0.35).toFixed(3)})`); gr.addColorStop(1, 'rgba(5,7,10,0)');
+    g.fillStyle = gr; g.fillRect(d < 0 ? x - EDGE.w : x, 0, EDGE.w, H);
+  }
+  if (gap <= 0.01) return;
+  g.fillStyle = rgb(GAP); g.fillRect(mid - gap / 2, 0, gap, H);
+  // the one pulse: a 3 px cold line down the gap's middle, up to 58 % and back in 12 frames (sin^2), and its soft spill,
+  // the same on both sides
+  const p0 = P.pulse === undefined || P.pulse === null ? null : num(P.pulse, 0);
+  const pv = p0 === null ? 0 : Math.sin(Math.PI * ramp(t, p0, p0 + PULSE.frames / FPS)) ** 2;
+  if (pv > 0.004) {
+    const R = gap / 2 + PULSE.spill, gr = g.createLinearGradient(mid - R, 0, mid + R, 0), A = (PULSE.spillA * pv).toFixed(3);
+    gr.addColorStop(0, rgb(COLD, 0)); gr.addColorStop(0.5, rgb(COLD, A)); gr.addColorStop(1, rgb(COLD, 0));
+    g.fillStyle = gr; g.fillRect(mid - R, 0, 2 * R, H);
+    const lw = Math.min(PULSE.line, gap);
+    g.fillStyle = rgb(COLD, (PULSE.peak * pv).toFixed(3)); g.fillRect(mid - lw / 2, 0, lw, H);
+    g.fillStyle = rgb(COLD, (0.35 * PULSE.peak * pv).toFixed(3)); g.fillRect(mid - lw / 2 - 1, 0, 1, H); g.fillRect(mid + lw / 2, 0, 1, H);
+  }
+};
+init().then(() => { window.READY = true; });
+</script></body></html>

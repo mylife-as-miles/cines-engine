@@ -1,0 +1,232 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>lobby</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE LOBBY of "521 Days Missing" (shot plan: graphics, "lobby"): an original plain player list standing for "a game".
+// Ten grey rows in one column, each a small dot and a blank bar: no names, no words, no colour palette, no avatars, no
+// shapes and no layout from any real game (no two-column grid, no tablet, no characters). Only her row's dot is AMBER,
+// and the lines it draws. One quiet card holds the rows; everything else is cold grey on the film's near-black.
+// Contract (tools/README.md): window.draw(mode, t) draws from t alone; window.READY; optional window.PLAN.
+//
+// States (a shot id works as the mode; "screen" and "main" read PLAN.shot, else PLAN.state):
+//   turn   the rows held; her dot turns amber at PLAN.turn (0.45 s)                               01-25 (full)
+//   held   her dot amber, steady                                                 01-26 06-06 (monitor), 05-15 (full)
+//   fill   the rows arrive one after another from the top (from PLAN.fill, 0.25 s, one every 0.13 s); her dot
+//          lights as its row lands                                                                05-14 (phone)
+//   link   two rows light (her row and another, from 0.4 s); an amber line draws from her dot to the other's from
+//          PLAN.link (1.6 s) to 2.9 s, landing on "connected" in 06.02                             06-04 (full)
+//   fold   the ten rows fold into one: from PLAN.fold (0.15 s) the rows close on the frame's centre line in 1.05 s
+//          ("into a single line"), the card closing with them; then the one row's bar runs out into a single line
+//          (1.3-1.95 s). Its last frame is the hand-off to chain_words (06-08): the row centred on y 540, her dot at
+//          x 616 (r 12), the bar from x 652 to 1312, 16 px tall; the card 480-1440 x 454-626. 06-08 opens on an
+//          UNLIT row: PLAN.unlit (s) cools her dot over 0.5 s before the cut (off by default)          06-07 (full)
+//   cold   every row cold, no amber                                                               11-12 (full)
+// Devices: "full" (1920 x 1080, opaque, the film's dark ground, own push and fine grain; the shots' pushes are drawn
+// here: 05-15 4 % over 5.2 s, 11-12 3 % over 4.2 s), "monitor" (1920 x 1080, the gamer room's monitor face, opaque,
+// laid out for the screen itself: no outer card, the list filling 88 % of the screen's height, each row 7.5 % of it,
+// the dots 3.5 %, so the rows hold on a monitor seen across a room), "phone" (720 x 1544, the slab phone's face,
+// opaque). PLAN.size [w, h] sets a screen's own aspect (the layout fits and centres in it). The compositor multiplies a
+// plate's lit screen by the face: a screen must glow neutral white.
+// Layering: every row's body is opaque (its own background under its tint), so rows that meet occlude, never double;
+// a link is drawn over the rows' bodies and under the dots, and stops 3 px short of each dot's edge.
+// PLAN (all optional): shot, state, device, size, her (row, 3), other (row, 7), turn, fill, link, fold, unlit (s),
+// push (%), secs, pass: "amber" (only the amber, on black: the mask for laying the signal back after the grade).
+// One amber for the whole film: AMBER #FFB24A (255,178,74). Glows are the same hue at lower alpha, never toward white.
+const AMBER = [255, 178, 74];
+const AMB = a => `rgba(${AMBER},${a})`, COLD = a => `rgba(196,212,228,${a})`, INK = a => `rgba(238,240,242,${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), ramp = (t, a, b) => cl((t - a) / (b - a)), span = (t, a, b) => sm(ramp(t, a, b));
+const oCubic = u => 1 - Math.pow(1 - cl(u), 3);
+const glide = x => { x = cl(x); return Math.sqrt(x) * x * x * (0.4 - 4 * x / 7 + 2 * x * x / 9) / (0.4 - 4 / 7 + 2 / 9); };
+const P = () => window.PLAN || {};
+const mixRGB = (a, b, u) => a.map((v, i) => Math.round(mix(v, b[i], u)));
+
+const SHOTS = { '01-25': { state: 'turn', device: 'full' }, '01-26': { state: 'held', device: 'monitor' },
+  '05-14': { state: 'fill', device: 'phone' }, '05-15': { state: 'held', device: 'full', push: 4, secs: 5.2 },
+  '06-04': { state: 'link', device: 'full' }, '06-06': { state: 'held', device: 'monitor' },
+  '06-07': { state: 'fold', device: 'full' }, '11-12': { state: 'cold', device: 'full', push: 3, secs: 4.2 } };
+function config(mode) {
+  const p = P(), key = (mode === 'screen' || mode === 'main') ? (p.shot || p.state || 'held') : mode;
+  const c = Object.assign({ state: key }, SHOTS[key] || {}, p);
+  if (p.state && (mode === 'screen' || mode === 'main')) c.state = p.state;
+  if (!['turn', 'held', 'fill', 'link', 'fold', 'cold'].includes(c.state)) c.state = 'held';
+  c.device = c.device || (mode === 'screen' ? 'monitor' : 'full');
+  c.her = c.her ?? 3; c.other = c.other ?? 7;
+  return c;
+}
+
+// ---- layouts ------------------------------------------------------------------------------------------------------
+// Bar lengths stand where names would; they are fixed (the same lobby in every shot) and never spell anything.
+const LEN = [430, 300, 520, 360, 470, 280, 410, 500, 330, 440];
+const N = 10;
+// bg: the colour under a row's tint (the card's, or the bare face's), so a row's body can be drawn opaque
+const WIDE = { W: 1920, H: 1080, card: [480, 112, 960, 856, 22], band: [570, 780], top: 168, pitch: 76, rowH: 60,
+  dotX: 616, dotR: 12, barX: 652, barH: 16, lenK: 1, glow: 44, line: 3.2, bg: [14, 17, 21] };
+const MON = { W: 1920, H: 1080, card: null, band: [380, 1160], top: 65, pitch: 96.5, rowH: 81,
+  dotX: 452, dotR: 19, barX: 506, barH: 22, lenK: 1.3, glow: 66, line: 5, bg: [12, 15, 19] };
+const TALL = { W: 720, H: 1544, card: null, band: [40, 640], top: 184, pitch: 120, rowH: 96,
+  dotX: 96, dotR: 17, barX: 140, barH: 22, lenK: 420 / 520, glow: 58, line: 4.5, bg: [14, 17, 22] };
+const yc = (L, i) => L.top + i * L.pitch + L.rowH / 2;
+
+// one row: a (opacity), lit (0..1: the row brightened), amber (0..1: the dot's amber), sy (its height squashed),
+// y (its centre), len (its bar's length); layer: "body" (the opaque band and its bar), "dot" (the dot), or both;
+// ao: the amber pass
+function row(ctx, L, i, o, ao, layer) {
+  const a = o.a ?? 1, lit = o.lit || 0, am = o.amber || 0, sy = o.sy ?? 1, y = o.y, len = o.len ?? LEN[i] * L.lenK, ink = o.ink ?? 1;
+  if (a <= 0.001) return;
+  const h = L.rowH * sy, body = layer !== 'dot', dotL = layer !== 'body';
+  if (!ao && body) {
+    const rr = Math.min(L.rowH * 0.23, h / 2);
+    ctx.fillStyle = `rgba(${L.bg},${a})`; ctx.beginPath(); ctx.roundRect(L.band[0], y - h / 2, L.band[1], h, rr); ctx.fill();
+    ctx.fillStyle = COLD((0.035 + 0.045 * lit) * a); ctx.fill();
+    const bar = mixRGB([56, 62, 70], [146, 156, 168], lit);
+    if (ink > 0) { ctx.fillStyle = `rgba(${bar},${a * ink})`;
+      ctx.beginPath(); ctx.roundRect(L.barX, y - L.barH * sy / 2, len, L.barH * sy, L.barH * sy / 2); ctx.fill(); }
+  }
+  if (!dotL) return;
+  if (!ao && am < 1 && ink > 0) {
+    const dot = mixRGB([92, 100, 110], [232, 236, 240], o.dotLit || 0);
+    ctx.fillStyle = `rgba(${dot},${a * ink * (1 - am)})`; ctx.beginPath(); ctx.arc(L.dotX, y, L.dotR * Math.min(1, sy + 0.3), 0, 7); ctx.fill();
+  }
+  if (am > 0) {                                           // her dot: amber, with a soft glow of its own light on the row
+    const g = ctx.createRadialGradient(L.dotX, y, 0, L.dotX, y, L.glow);
+    g.addColorStop(0, AMB(0.42 * am * a)); g.addColorStop(0.35, AMB(0.12 * am * a)); g.addColorStop(1, AMB(0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(L.dotX, y, L.glow, 0, 7); ctx.fill();
+    ctx.fillStyle = AMB(am * a); ctx.beginPath(); ctx.arc(L.dotX, y, L.dotR, 0, 7); ctx.fill();
+  }
+}
+function card(ctx, L, top, bot, a = 1) {
+  if (!L.card) return;
+  const [x, , w, , r] = L.card;
+  ctx.fillStyle = `rgba(14,17,21,${a})`; ctx.beginPath(); ctx.roundRect(x, top, w, bot - top, r); ctx.fill();
+  ctx.strokeStyle = COLD(0.07 * a); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(x + 0.75, top + 0.75, w - 1.5, bot - top - 1.5, r); ctx.stroke();
+}
+
+// the amber line between two dots: a bow out to the left of the dots' column, drawn to fraction f (by length)
+function bow(L, y0, y1) {
+  const x = L.dotX, b = L.dotX - L.pitch * 1.15, pts = [];      // the bow's deepest point: 0.75 of the way to b
+  for (let i = 0; i <= 80; i++) { const u = i / 80, v = 1 - u;            // a cubic: out left, down, back in
+    const X = v * v * v * x + 3 * v * v * u * b + 3 * v * u * u * b + u * u * u * x;
+    const Y = v * v * v * y0 + 3 * v * v * u * (y0 + 0.08 * (y1 - y0)) + 3 * v * u * u * (y1 - 0.08 * (y1 - y0)) + u * u * u * y1;
+    pts.push([X, Y]); }
+  return pts;
+}
+// the path with len0 cut from its start and len1 from its end (the gaps at the dots: radius + 3 px)
+function trim(pts, len0, len1) {
+  const acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const T = acc[acc.length - 1], at = d => { let i = 1; while (i < acc.length - 1 && acc[i] < d) i++;
+    const u = (d - acc[i - 1]) / Math.max(1e-6, acc[i] - acc[i - 1]); return [mix(pts[i - 1][0], pts[i][0], u), mix(pts[i - 1][1], pts[i][1], u)]; };
+  const out = [at(len0)]; for (let i = 0; i < pts.length; i++) if (acc[i] > len0 && acc[i] < T - len1) out.push(pts[i]);
+  out.push(at(T - len1)); return out;
+}
+function partial(pts, f) {
+  const acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const goal = acc[acc.length - 1] * cl(f), out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    if (acc[i] <= goal) { out.push(pts[i]); continue; }
+    const u = (goal - acc[i - 1]) / Math.max(1e-6, acc[i] - acc[i - 1]);
+    out.push([mix(pts[i - 1][0], pts[i][0], u), mix(pts[i - 1][1], pts[i][1], u)]); break;
+  }
+  return out;
+}
+function amberLine(ctx, L, pts, f) {
+  if (f <= 0) return;
+  const q = partial(pts, f), path = () => { ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.filter = `blur(${(L.line * 1.4).toFixed(1)}px)`; ctx.strokeStyle = AMB(0.3); ctx.lineWidth = L.line * 2.6; path(); ctx.stroke();
+  ctx.filter = 'none'; ctx.shadowColor = AMB(0.5); ctx.shadowBlur = L.line * 2;
+  ctx.strokeStyle = AMB(1); ctx.lineWidth = L.line; path(); ctx.stroke();      // round caps at both ends, the same gap
+  ctx.shadowBlur = 0;
+  if (f < 1) { const h = q[q.length - 1], g = ctx.createRadialGradient(h[0], h[1], 0, h[0], h[1], L.line * 7);   // the drawing head
+    g.addColorStop(0, AMB(0.6)); g.addColorStop(1, AMB(0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], L.line * 7, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+// ---- the states ---------------------------------------------------------------------------------------------------
+const inOut = u => (u = cl(u), u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+function lobby(ctx, L, c, t, ao) {
+  const H_ = c.her, O_ = c.other;
+  const cardTop = L.card ? L.card[1] : 0, cardBot = L.card ? L.card[1] + L.card[3] : 0;
+  if (c.state === 'fold') {
+    // The rows close on her row as one accordion: every row eases (cubic in-out) toward the centre line together, so
+    // their spacing shrinks evenly; each row's body is opaque and the nearer rows (and hers, last) are drawn over the
+    // farther ones, so a closing row slides behind its neighbour and never shows through it.
+    const F = c.fold ?? 0.15, mid = L.H / 2, g = inOut(ramp(t, F, F + 1.05));
+    const ys = [...Array(N).keys()].map(i => mix(yc(L, i), mid, g));
+    // the card closes with the rows: its edges follow the outermost rows (56 px of margin, as at rest)
+    if (!ao) card(ctx, L, Math.min(...ys) - L.rowH / 2 - (yc(L, 0) - L.rowH / 2 - cardTop), Math.max(...ys) + L.rowH / 2 + (cardBot - yc(L, N - 1) - L.rowH / 2));
+    if (g < 0.999) {
+      const order = [...Array(N).keys()].filter(i => i !== H_).sort((a, b) => Math.abs(b - H_) - Math.abs(a - H_));
+      // farthest first, opaque; a closing row's bar and dot fade inside its own body before the rows begin to meet
+      // (at g 0.33 for the rest geometry), so what stacks is bare slats, never half-hidden marks
+      for (const i of order) row(ctx, L, i, { y: ys[i], sy: 1 - 0.4 * g, ink: 1 - sm(g / 0.3) }, ao);
+    }
+    const run = span(t, F + 1.15, F + 1.8);
+    const U = c.unlit, am = U == null ? 1 : 1 - span(t, U, U + 0.5);   // PLAN.unlit: her dot cools for the cut to 06-08
+    row(ctx, L, H_, { y: ys[H_], amber: am, len: mix(LEN[H_] * L.lenK, 660 * L.lenK, run) }, ao);
+    return;
+  }
+  if (!ao) card(ctx, L, cardTop, cardBot);
+  const os = [];
+  for (let i = 0; i < N; i++) {
+    const o = { y: yc(L, i) };
+    if (c.state === 'turn' && i === H_) { const T = c.turn ?? 0.45; o.amber = span(t, T, T + 0.45); }
+    if ((c.state === 'held' || c.state === 'link') && i === H_) o.amber = 1;
+    if (c.state === 'fill') {
+      const t0 = (c.fill ?? 0.25) + 0.13 * i, u = ramp(t, t0, t0 + 0.38);
+      o.a = oCubic(u); o.y += (1 - oCubic(u)) * L.pitch * 0.2;
+      if (i === H_) o.amber = span(t, t0 + 0.25, t0 + 0.6);
+    }
+    if (c.state === 'link') {
+      const lit = span(t, 0.4, 0.9);
+      if (i === H_ || i === O_) o.lit = lit; else o.a = 1 - 0.42 * lit;
+      if (i === O_) o.dotLit = lit;
+    }
+    os.push(o); row(ctx, L, i, o, ao, 'body');
+  }
+  if (c.state === 'link') {                                   // over the bodies, under the dots, 3 px short of each dot
+    const T = c.link ?? 1.6, gap = L.dotR + 3;
+    amberLine(ctx, L, trim(bow(L, yc(L, H_), yc(L, O_)), gap, gap), glide(ramp(t, T, T + 1.3)));
+  }
+  for (let i = 0; i < N; i++) row(ctx, L, i, os[i], ao, 'dot');
+}
+
+// ---- grounds, grain, the push -------------------------------------------------------------------------------------
+const GND = [5, 7, 10];
+function ground(ctx, W, H) {
+  ctx.fillStyle = `rgb(${GND})`; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.48, 80, W * 0.5, H * 0.5, W * 0.7);
+  g.addColorStop(0, 'rgba(24,31,40,0.55)'); g.addColorStop(0.55, 'rgba(14,19,25,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function screenFace(ctx, W, H) {                  // a device's face: a cold near-black with a breath of light
+  ctx.fillStyle = 'rgb(8,10,13)'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.5, Math.max(W, H) * 0.65);
+  g.addColorStop(0, 'rgba(40,50,62,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function grain(ctx, W, H, t) {
+  let s = (9173 + Math.round(t * 24) * 131) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() + r() + r() - 1.5) * 2.6; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+const pushK = (c, t) => c.push ? Math.exp(Math.log(1 + c.push / 100) * t / (c.secs || 4)) : 1;
+
+window.draw = (mode, t) => {
+  const c = config(mode), cv = document.getElementById('c'), tall = c.device === 'phone';
+  const L = tall ? TALL : c.device === 'monitor' ? MON : WIDE, [W, H] = c.device === 'full' ? [1920, 1080] : (c.size || [L.W, L.H]);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d'), ao = c.pass === 'amber';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.shadowBlur = 0;
+  if (ao) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  else if (c.device === 'full') ground(ctx, W, H); else screenFace(ctx, W, H);
+  const k = Math.min(W / L.W, H / L.H) * pushK(c, t);         // fit the layout in the face, then the shot's push
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-L.W / 2, -L.H / 2);
+  lobby(ctx, L, c, t, ao);
+  ctx.restore();
+  if (c.device === 'full' && !ao) grain(ctx, W, H, t);
+};
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>day grid</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+html,body{margin:0;background:#05070a}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE DAY GRID of "521 Days Missing" (shot plan: graphics, "day_grid"): 521 small cold squares on the dark ground, one
+// per day, one row per month. Day n counts 29 May 2025 as day 0, so the squares run from 30 May 2025 (day 1) to
+// 1 November 2026 (day 521): the first row holds two squares at its right end (the 30th and 31st), the last row one at
+// its left (the 1st). Columns are the day of the month; 2026 sits a little below 2025 (the year gap 1.6 row gaps). A
+// square is solid 38,42,50; a 1 px hairline of 24,27,33 runs down the first column's outer edge (the 1st of every
+// month, where the last day lands). No labels, no months named.
+// Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; optional window.PLAN. Opaque, full frame;
+// every move is drawn here (a full-frame graphic gets no move from the assembler), constant-rate in log zoom.
+// Modes ("main" reads PLAN.state, default stretch):
+//   stretch  12-04  the squares arrive in day order over PLAN.run (1.5 s) from PLAN.t0 (0.15 s), the last one an empty
+//                   outline; the frame pulls back 8 % over PLAN.dur (5.5 s) and keeps that rate after.
+//   found    12-08  the grid whole; the frame pushes 2 % over PLAN.dur (4.5 s) toward the last square, which fills in 12
+//                   frames at PLAN.fill (3.0 s: "found alive") to 236,240,246 with a soft glow while the rest steps back
+//                   a little; 521 sets beside it 0.3 s later in the counter's figures (tools/type.html: Archivo 560,
+//                   tabular cells, no tracking, its ink), cap height one square, on the square's baseline (PLAN.num false: no
+//                   number, when the editor lays the counter instead). The cut's type layer for "521" should be dropped
+//                   if this page sets the number.
+// Amber is not used: the last day is filled cold white.
+const W = 1920, H = 1080, FPS = 24;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a));
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), oCubic = u => 1 - Math.pow(1 - cl(u), 3);
+const ioCubic = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+function bez(x1, y1, x2, y2) { const Bz = (a, b, u) => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
+  return x => { x = cl(x); let lo = 0, hi = 1, u = x; for (let i = 0; i < 24; i++) { if (Bz(x1, x2, u) < x) lo = u; else hi = u; u = (lo + hi) / 2; } return Bz(y1, y2, u); }; }
+const ENTER = bez(.2, .8, .2, 1);                 // the house entrance curve (tools/type.html)
+const PL = () => window.PLAN || {};
+const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
+const INK = a => `rgba(236,239,243,${a})`, COLD = a => `rgba(196,212,228,${a})`;     // INK: the counter's (tools/type.html)
+const C_SQ = [38, 42, 50], C_HAIR = [24, 27, 33], C_FOUND = [236, 240, 246], NUMW = 560;
+const rgba = (c, a) => `rgba(${c.join(',')},${a})`;
+
+// ---- the days -------------------------------------------------------------------------------------------------------
+const DAYS = [];                                   // {k (1..521), row, col}
+(() => { const t0 = Date.UTC(2025, 4, 29);
+  for (let k = 1; k <= 521; k++) { const d = new Date(t0 + k * 86400000), y = d.getUTCFullYear(), m = d.getUTCMonth();
+    DAYS.push({ k, row: (y - 2025) * 12 + m - 4, col: d.getUTCDate() - 1, y, m, d: d.getUTCDate() }); }
+  const last = DAYS[520]; if (last.y !== 2026 || last.m !== 10 || last.d !== 1) throw new Error('day 521 is not 1 Nov 2026');
+})();
+const ROWS = 19, COLS = 31, P = 43, SQ = 27, YGAP = 0.6 * (P - SQ);   // pitch, square; the years' extra gap (1.6 row gaps in all)
+const GW = COLS * P - (P - SQ), GH = ROWS * P - (P - SQ) + YGAP;
+const GX = (W - GW) / 2, GY = (H - GH) / 2 + 6;
+const sqXY = d => [GX + d.col * P, GY + d.row * P + (d.row >= 8 ? YGAP : 0)];
+
+function ground(g) {
+  g.fillStyle = '#05070a'; g.fillRect(0, 0, W, H);
+  const gr = g.createRadialGradient(W * 0.5, H * 0.48, 0, W * 0.5, H * 0.48, 1000);
+  gr.addColorStop(0, 'rgba(24,31,40,0.62)'); gr.addColorStop(0.55, 'rgba(14,19,25,0.34)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+// the camera: zoom z about the pivot (px, py), which stays where it is on screen
+function camera(mode, t) {
+  const p = PL();
+  if (mode === 'stretch') { const D = num(p.dur, 5.5), z0 = 1 + num(p.pull, 8) / 100; return { z: z0 * Math.pow(1 / z0, t / D), px: W / 2, py: H / 2 }; }
+  const D = num(p.dur, 4.5), [lx, ly] = sqXY(DAYS[520]); return { z: Math.pow(1 + num(p.push, 2) / 100, t / D), px: lx + SQ / 2, py: ly + SQ / 2 };
+}
+
+window.draw = (mode, t) => {
+  const g = document.getElementById('c').getContext('2d'), p = PL();
+  if (mode === 'main') mode = p.state || 'stretch';
+  if (mode !== 'stretch' && mode !== 'found') throw new Error('day_grid: unknown mode ' + mode);
+  g.setTransform(1, 0, 0, 1, 0, 0); ground(g);
+  const cam = camera(mode, t);
+  g.save(); g.translate(cam.px, cam.py); g.scale(cam.z, cam.z); g.translate(-cam.px, -cam.py);
+  const t0 = num(p.t0, 0.15), run = num(p.run, 1.5), fill = num(p.fill, 3.0);
+  const dimRest = mode === 'found' ? 1 - 0.28 * sm(ramp(t, fill, fill + 0.8)) : 1;     // the rest steps back as the last day fills
+  // the hairline down the first column's outer edge, from the first row to the last, there as the grid arrives
+  const ha = mode === 'stretch' ? sm(ramp(t, t0, t0 + 0.6)) : 1;
+  if (ha > 0) { const hx = Math.round(GX - (P - SQ) / 2) + 0.5, [, y0] = sqXY(DAYS[0]), [, y1] = sqXY(DAYS[520]);
+    g.strokeStyle = rgba(C_HAIR, ha.toFixed(3)); g.lineWidth = 1 / cam.z; g.beginPath(); g.moveTo(hx, GY - 6); g.lineTo(hx, y1 + SQ + 6); g.stroke(); }
+  for (const d of DAYS) {
+    let a = 1, s = 1;
+    if (mode === 'stretch') { const ta = t0 + run * Math.pow((d.k - 1) / 520, 0.85), u = ramp(t, ta, ta + 0.28); if (u <= 0) continue;
+      a = sm(u); s = mix(0.55, 1, ENTER(u)); }
+    const [x, y] = sqXY(d), cx = x + SQ / 2, cy = y + SQ / 2, q = SQ * s;
+    if (d.k < 521) { g.fillStyle = rgba(C_SQ, (a * dimRest).toFixed(3)); rr(g, cx - q / 2, cy - q / 2, q, q, 2); g.fill();
+      g.fillStyle = COLD(0.04 * a * dimRest); g.fillRect(cx - q / 2 + 2, cy - q / 2, q - 4, 1); continue; }   // a faint lit top edge
+    // day 521: an empty outline until it fills
+    const f = mode === 'found' ? ramp(t, fill, fill + 12 / FPS) : 0;
+    g.strokeStyle = COLD(0.62 * a); g.lineWidth = 2; rr(g, cx - q / 2 + 1, cy - q / 2 + 1, q - 2, q - 2, 2.5); g.stroke();
+    if (f > 0) {
+      const e = oCubic(f), fq = (q - 2) * mix(0.25, 1, e);
+      g.save(); g.shadowColor = rgba(C_FOUND, (0.55 * e).toFixed(3)); g.shadowBlur = 22 * e;
+      g.fillStyle = rgba(C_FOUND, sm(f * 1.6).toFixed(3)); rr(g, cx - fq / 2, cy - fq / 2, fq, fq, 2.5); g.fill(); g.restore();
+    }
+  }
+  // 521, beside the last square, in the counter's figures: Archivo 560, each digit centred in a tabular cell, no
+  // tracking, its ink; the figures' height is the square's, on the square's baseline
+  if (mode === 'found' && p.num !== false) {
+    const u = ramp(t, fill + 0.3, fill + 1.2), [x, y] = sqXY(DAYS[520]);
+    if (u > 0) { const size = NUM_SIZE, bx = x + SQ + 0.6 * SQ, by = y + SQ, e = ENTER(u);
+      g.font = `${NUMW} ${size.toFixed(2)}px Archivo`; g.letterSpacing = '0px'; g.textBaseline = 'alphabetic';
+      const cw = Math.max(...'0123456789'.split('').map(c => g.measureText(c).width)), d0 = g.measureText('5');
+      const x0 = bx - (cw - d0.width) / 2 + d0.actualBoundingBoxLeft;    // the first figure's ink starts at bx
+      g.save(); g.beginPath(); g.rect(bx - 10, by - size, 400, size + 14); g.clip();
+      g.globalAlpha = cl(u * 2.2); g.fillStyle = INK(0.96);
+      '521'.split('').forEach((c, i) => { const w = g.measureText(c).width; g.fillText(c, x0 + i * cw + (cw - w) / 2, by + (1 - e) * size * 0.9); });
+      g.restore(); }
+  }
+  g.restore();
+};
+// the figures' size: their ink height (the figures' ascent) equals one square
+let NUM_SIZE = SQ / 0.70;
+document.fonts.load(`${NUMW} 100px Archivo`).then(() => {
+  const g = document.createElement('canvas').getContext('2d'); g.font = `${NUMW} 100px Archivo`;
+  const a = Math.max(...'0123456789'.split('').map(c => g.measureText(c).actualBoundingBoxAscent));
+  if (a > 0) NUM_SIZE = SQ * 100 / a;
+  window.READY = true;
+});
+</script></body></html>

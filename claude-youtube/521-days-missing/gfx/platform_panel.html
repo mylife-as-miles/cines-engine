@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>platform panel</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE OTHER PLATFORM of "521 Days Missing" (shot plan: graphics, "platform_panel"): a blank, unbranded panel standing
+// for "another social media platform". No messages, no bubbles, no words, no names, no pictures, no logo, no layout
+// copied from any real app. It is built as a plain two-pane app so it reads as another place and not as an unfinished
+// box: a blank header; at the left a column of six blank entries (a round grey mark and two blank bars each); at the
+// right an empty pane with a blank title bar and an empty input strip at its foot: nothing has been written anywhere.
+// Her entry is the second; its round mark is the panel's one AMBER dot, and the amber line from her lobby row lands on
+// it (06.05).
+// Contract (tools/README.md): window.draw(mode, t) draws from t alone; window.READY; optional window.PLAN.
+//
+// States (a shot id works as the mode; "screen" reads PLAN.shot, else PLAN.state; "main" draws PLAN.state full frame):
+//   arrive  full frame: her lobby row at the left (the folded row of 06-07, its dot amber) and the panel at the right;
+//           from PLAN.line (0.5 s) an amber line leaves her dot, rises and runs across into her entry's dot (1.6 s,
+//           glide); the dot lights as it lands; then the lobby row dims (2.5-3.3 s); the line and the dot stay  06-09 (full)
+//   held    the panel alone, her dot amber, steady                                    06-10 06-16 (monitor)
+// Devices: "full" (1920 x 1080, opaque, the film's dark ground, fine grain; nothing in the bottom-right corner),
+// "monitor" (1920 x 1080, the gamer room's monitor face, opaque, laid out for the screen: the panel fills 92 % of its
+// width and 88 % of its height, her dot 3.6 % of the screen's height (at least 18 px when the screen is 500 px tall
+// in the frame); PLAN.size [w, h] for the stage's own aspect). The compositor multiplies a plate's lit screen by the
+// face: the monitor must glow a neutral white.
+// Layering: the line is drawn over the bodies and under the dots, and stops 3 px short of each dot's edge.
+// PLAN (all optional): shot, state, device, size, line (s), pass: "amber" (only the amber, on black: the mask for
+// laying the signal back after the grade).
+// One amber for the whole film: AMBER #FFB24A (255,178,74). Glows are the same hue at lower alpha, never toward white.
+const AMBER = [255, 178, 74];
+const AMB = a => `rgba(${AMBER},${a})`, COLD = a => `rgba(196,212,228,${a})`, INK = a => `rgba(238,240,242,${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), ramp = (t, a, b) => cl((t - a) / (b - a)), span = (t, a, b) => sm(ramp(t, a, b));
+const glide = x => { x = cl(x); return Math.sqrt(x) * x * x * (0.4 - 4 * x / 7 + 2 * x * x / 9) / (0.4 - 4 / 7 + 2 / 9); };
+const P = () => window.PLAN || {};
+
+const SHOTS = { '06-09': { state: 'arrive', device: 'full' }, '06-10': { state: 'held', device: 'monitor' },
+  '06-16': { state: 'held', device: 'monitor' } };
+function config(mode) {
+  const p = P(), key = (mode === 'screen' || mode === 'main') ? (p.shot || p.state || (mode === 'main' ? 'arrive' : 'held')) : mode;
+  const c = Object.assign({ state: key }, SHOTS[key] || {}, p);
+  if (p.state && (mode === 'screen' || mode === 'main')) c.state = p.state;
+  if (!['arrive', 'held'].includes(c.state)) c.state = 'held';
+  c.device = p.device || (mode === 'main' ? 'full' : mode === 'screen' ? 'monitor' : (c.device || (c.state === 'arrive' ? 'full' : 'monitor')));
+  return c;
+}
+
+// ---- parts --------------------------------------------------------------------------------------------------------
+function amberDot(ctx, x, y, r, glow, a) {
+  if (a <= 0) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, glow);
+  g.addColorStop(0, AMB(0.42 * a)); g.addColorStop(0.35, AMB(0.12 * a)); g.addColorStop(1, AMB(0));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, glow, 0, 7); ctx.fill();
+  ctx.fillStyle = AMB(a); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+}
+const HER = 1, ROWS = 6, L1 = [0.62, 0.5, 0.7, 0.44, 0.58, 0.52], L2 = [0.4, 0.46, 0.3, 0.42, 0.34, 0.38];
+// the panel's geometry in a box (x, y, w, h): the header, the column, the rows' centres, her dot
+function geo(B) {
+  const { x, y, w, h } = B, hh = h * 0.115, colW = w * 0.37, top = y + hh + h * 0.02;
+  const pitch = (h - hh - h * 0.04) / 6.4, ar = pitch * 0.21, ax = x + w * 0.035 + ar;
+  const rows = [...Array(ROWS).keys()].map(i => top + pitch * (i + 0.6));
+  return { x, y, w, h, hh, colW, pitch, ar, ax, rows, r: Math.min(w, h) * 0.03, dot: [ax, rows[HER]] };
+}
+// the panel's body (no dots): card, header, column, her entry selected, the empty pane
+function panelBody(ctx, G, a) {
+  const { x, y, w, h, hh, colW, pitch, ar, ax, rows, r } = G;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgb(14,17,21)'; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip();
+  ctx.fillStyle = 'rgb(19,23,28)'; ctx.fillRect(x, y, w, hh);                                    // the header
+  ctx.fillStyle = 'rgb(16,19,24)'; ctx.fillRect(x, y + hh, colW, h - hh);                         // the column
+  ctx.fillStyle = COLD(0.07); ctx.fillRect(x, y + hh, w, 1.5); ctx.fillRect(x + colW, y + hh, 1.5, h - hh);
+  ctx.fillStyle = COLD(0.05);                                                                     // her entry, selected
+  ctx.beginPath(); ctx.roundRect(x + w * 0.012, rows[HER] - pitch * 0.42, colW - w * 0.024, pitch * 0.84, pitch * 0.14); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = COLD(0.08); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5, r); ctx.stroke();
+  const bar = (bx, by, len, bh, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(bx, by - bh / 2, len, bh, bh / 2); ctx.fill(); };
+  bar(x + w * 0.035, y + hh / 2, w * 0.16, hh * 0.2, 'rgb(52,58,66)');                         // the header's blank bar
+  const bx = ax + ar * 1.9, bmax = x + colW - w * 0.03 - bx;
+  rows.forEach((ry, i) => {                                                                        // six blank entries
+    bar(bx, ry - ar * 0.42, bmax * L1[i], ar * 0.44, i === HER ? 'rgb(120,130,142)' : 'rgb(60,66,75)');
+    bar(bx, ry + ar * 0.5, bmax * L2[i], ar * 0.32, 'rgb(40,46,53)');
+  });
+  const px = x + colW + w * 0.04, pw = w - colW - w * 0.08;                                       // the empty pane
+  bar(px, y + hh + h * 0.065, pw * 0.34, ar * 0.44, 'rgb(84,92,102)');                            // its blank title
+  ctx.fillStyle = COLD(0.05); ctx.fillRect(x + colW, y + hh + h * 0.125, w - colW, 1.5);
+  const ih = h * 0.075, iy = y + h - h * 0.04 - ih;                                                // an empty input strip
+  ctx.fillStyle = COLD(0.03); ctx.beginPath(); ctx.roundRect(px, iy, pw, ih, ih / 2); ctx.fill();
+  ctx.strokeStyle = COLD(0.09); ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore();
+}
+// the round marks: grey, hers amber by `lit`
+function panelDots(ctx, G, lit, a, ao) {
+  const { ar, ax, rows } = G;
+  if (!ao) rows.forEach((ry, i) => {
+    ctx.fillStyle = `rgba(62,68,77,${a * (i === HER ? 1 - lit : 1)})`; ctx.beginPath(); ctx.arc(ax, ry, ar, 0, 7); ctx.fill(); });
+  amberDot(ctx, ax, rows[HER], ar, ar * 3.4, lit * a);
+}
+// one lobby row in its own small card (the lobby's grammar and sizes): body, then its amber dot
+const LR = { x: 120, w: 640, y: 600, rowH: 60, pad: 56, dot: [226, 600], r: 12 };
+function lobbyBody(ctx, a) {
+  const { x, w, y, rowH, pad } = LR;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgb(14,17,21)'; ctx.beginPath(); ctx.roundRect(x, y - rowH / 2 - pad, w, rowH + 2 * pad, 22); ctx.fill();
+  ctx.strokeStyle = COLD(0.07); ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = COLD(0.035); ctx.beginPath(); ctx.roundRect(x + 60, y - rowH / 2, w - 120, rowH, 14); ctx.fill();
+  ctx.fillStyle = 'rgb(56,62,70)'; ctx.beginPath(); ctx.roundRect(x + 142, y - 8, 380, 16, 8); ctx.fill();
+  ctx.restore();
+}
+function cubic(p0, p1, p2, p3, n = 160) {
+  const out = [];
+  for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u;
+    out.push([0, 1].map(k => v * v * v * p0[k] + 3 * v * v * u * p1[k] + 3 * v * u * u * p2[k] + u * u * u * p3[k])); }
+  return out;
+}
+function arcLen(pts) { const acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return acc; }
+function trim(pts, len0, len1) {
+  const acc = arcLen(pts), T = acc[acc.length - 1], at = d => { let i = 1; while (i < acc.length - 1 && acc[i] < d) i++;
+    const u = (d - acc[i - 1]) / Math.max(1e-6, acc[i] - acc[i - 1]); return [mix(pts[i - 1][0], pts[i][0], u), mix(pts[i - 1][1], pts[i][1], u)]; };
+  const out = [at(len0)]; for (let i = 0; i < pts.length; i++) if (acc[i] > len0 && acc[i] < T - len1) out.push(pts[i]);
+  out.push(at(T - len1)); return out;
+}
+function partial(pts, f) {
+  const acc = arcLen(pts), goal = acc[acc.length - 1] * cl(f), out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    if (acc[i] <= goal) { out.push(pts[i]); continue; }
+    const u = (goal - acc[i - 1]) / Math.max(1e-6, acc[i] - acc[i - 1]);
+    out.push([mix(pts[i - 1][0], pts[i][0], u), mix(pts[i - 1][1], pts[i][1], u)]); break;
+  }
+  return out;
+}
+function amberLine(ctx, pts, f, lw) {
+  if (f <= 0) return;
+  const q = partial(pts, f), path = () => { ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.filter = `blur(${(lw * 1.4).toFixed(1)}px)`; ctx.strokeStyle = AMB(0.3); ctx.lineWidth = lw * 2.6; path(); ctx.stroke();
+  ctx.filter = 'none'; ctx.shadowColor = AMB(0.5); ctx.shadowBlur = lw * 2;
+  ctx.strokeStyle = AMB(1); ctx.lineWidth = lw; path(); ctx.stroke();
+  ctx.shadowBlur = 0;
+  if (f < 1) { const h = q[q.length - 1], g = ctx.createRadialGradient(h[0], h[1], 0, h[0], h[1], lw * 7);
+    g.addColorStop(0, AMB(0.6)); g.addColorStop(1, AMB(0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h[0], h[1], lw * 7, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
+// ---- grounds, grain -----------------------------------------------------------------------------------------------
+const GND = [5, 7, 10];
+function ground(ctx, W, H) {
+  ctx.fillStyle = `rgb(${GND})`; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.48, 80, W * 0.5, H * 0.5, W * 0.7);
+  g.addColorStop(0, 'rgba(24,31,40,0.55)'); g.addColorStop(0.55, 'rgba(14,19,25,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function screenFace(ctx, W, H) {
+  ctx.fillStyle = 'rgb(8,10,13)'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.5, Math.max(W, H) * 0.65);
+  g.addColorStop(0, 'rgba(40,50,62,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function grain(ctx, W, H, t) {
+  let s = (9173 + Math.round(t * 24) * 131) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() + r() + r() - 1.5) * 2.6; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+
+// the panel's boxes: at the right of the full frame (clear of the bottom-right corner), and filling the monitor
+const FULL_B = { x: 980, y: 190, w: 660, h: 660 };
+const MON_B = { x: 77, y: 65, w: 1766, h: 950 };
+window.draw = (mode, t) => {
+  const c = config(mode), cv = document.getElementById('c');
+  const [W, H] = c.device === 'full' ? [1920, 1080] : (c.size || [1920, 1080]);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d'), ao = c.pass === 'amber';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.shadowBlur = 0;
+  if (ao) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  else if (c.device === 'full') ground(ctx, W, H); else screenFace(ctx, W, H);
+  const k = Math.min(W / 1920, H / 1080);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-960, -540);
+  if (c.state === 'arrive' && c.device === 'full') {
+    const L = c.line ?? 0.5, f = glide(ramp(t, L, L + 1.6)), la = 1 - 0.55 * span(t, L + 2.0, L + 2.8);
+    const G = geo(FULL_B), pa = span(t, 0.1, 0.6), a = LR.dot, d = G.dot;
+    if (!ao) { lobbyBody(ctx, la); panelBody(ctx, G, pa); }
+    const path = trim(cubic(a, [a[0], 300], [d[0] - 300, d[1]], d), LR.r + 3, G.ar + 3);       // under the dots
+    amberLine(ctx, path, f, 3.2);
+    amberDot(ctx, a[0], a[1], LR.r, 44, 0.35 + 0.65 * la);
+    panelDots(ctx, G, span(t, L + 1.5, L + 1.85), pa, ao);                                       // it lights as it lands
+  } else {
+    const G = geo(c.device === 'full' ? FULL_B : MON_B);
+    if (!ao) panelBody(ctx, G, 1);
+    panelDots(ctx, G, 1, 1, ao);
+  }
+  ctx.restore();
+  if (c.device === 'full' && !ao) grain(ctx, W, H, t);
+};
+window.READY = true;
+</script></body></html>
