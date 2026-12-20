@@ -312,4 +312,22 @@ Run on the text between the fences on 20 December:
 
 | Take | Where and how | Cost | Verdict |
 | --- | --- | --- | --- |
-| (none yet) | | | |
+| A2 | The author's generation, sent 20 December with no words: a 480p draft, 848×480, 1,064 frames, 44.33 s (16 frames short of 45) | The author's | The author's to judge. My check is below. |
+
+**My check of A2 (20 December).** Contact sheets every 0.5 s, full-frame checks at the line, her hand, the copies, the oval, the tram, the office, the street and the end. Whisper small and medium. earshot.
+
+- **Pace:** mean motion 14.2 a frame, against A1's 8.25 and part 1's 4.5 to 4.8. The fight runs from the first drawing; the start image moves at once.
+- **The line:** both models hear 今ので一割だ, at about 1.0 to 2.8 s. His mouth opens only from about 1.7 s, and holds one open shape.
+- **Kling made its own cuts and order.** It cut at about 0.5, 2.5, 3.5, 6.5, 9.5, 15.2, 18.5, 25.8, 29.0, 34.0 and 36.6 s, not at the written times. The beats came in this order: the palm hole and healing (0.5 to 2.5), her hand forming the cleaver (2.5 to 3.5), four Gakus in the field with the original catching her leg, the field turning upside down round them, Gaku pinning her against the fence (to 12.3), four Gakus in a row and the pier bursting (12.8 to 15), the boulder over the city, the tram and through its windows (16 to 20.5), the fight on the rail and under it, upside down (20.5 to 25.5), the cleaver across his chest (26), into the office (29 to 31), her look at the street (31.6 to 32.2), the street with a burning shop and an overturned car (33 to 36), her oil lifting the car while he uppercuts her (37 to 38.5), up past the clock tower (39 to 40.5), down onto the tram roof (41 to 44.3).
+- **Faults:**
+  - a tall black oval with a lavender rim stands in the field at 10.4 to 11.0 s, the portal the prompt ruled out;
+  - two Gakus beside the tram for about four frames at 20.3 s;
+  - Gaku's face younger and narrower at 23.5 to 24.2 s;
+  - the thing has about six legs, as the start image drew it;
+  - no passengers in the tram;
+  - the tower's front never falls and nobody dies on screen;
+  - no second exchange in the sky;
+  - near still at 39.0 to 40.2 s (the clock tower) and from 42.0 s to the end, 2.3 s.
+- **What it gave that the prompt did not ask for:** her oil lifting the overturned car off the street when he hits her. It reads as her stopping to help, which is what the uppercut punishes.
+- **Sound:** −21.6 LUFS, −4.8 dBTP, LRA 4.8. I have not listened for music.
+- **The last frame (frame 1063)** is take B's start image: `MW_P2B2_start_frame.png`, made with the free 1080p upscale.
