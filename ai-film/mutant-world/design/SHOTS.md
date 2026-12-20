@@ -4,5 +4,6 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | FH1 | FOOTHOLD · KNOCK TWICE 1/3, take A: the beating, 9 cuts | 45 s | Kling 4.5 Preview, text to video | `prompts/FH1_take_A.json` | A1 (the author's) | The only take. The author's verdict is not yet given; my check is in `prompts/FH1_take_A.md` |
 | FH2 | FOOTHOLD · KNOCK TWICE 1/3, take B: the body moves first, 11 cuts | 45 s | Kling 4.5 Preview, text and six reference images from take A | `prompts/FH2_take_B.md` | B1 (the author's 480p draft) | The only take; joined after A into part 1 (1:30) on 20 December, upscaled free, on ones and twos, with local sound and English subtitles. The author's verdict is not yet given |
-| FH3 | FOOTHOLD · KNOCK TWICE 2/3, take A: ten percent, 15 cuts | 45 s | Kling 4.5 Preview, text and six reference images from part 1 | `prompts/FH3_P2_take_A.md` | none yet | Sent to the author to make |
+| FH3 | FOOTHOLD · KNOCK TWICE 2/3, take A: ten percent, 15 cuts | 45 s | Kling 4.5 Preview, text and six reference images from part 1 | `prompts/FH3_P2_take_A.md` | A1 (the author's 480p draft) | Rejected as too slow |
+| FH3 A2 | The same beats, faster, 11 cuts | 45 s | Kling 4.5 Preview, text and a start image (part 1's last frame), no references | `prompts/FH3_P2_take_A2.md` | none yet | Sent to the author to make |
 | FH4 | FOOTHOLD · KNOCK TWICE 2/3, take B: one hundred percent, 16 cuts | 45 s | Kling 4.5 Preview, text and six reference images | `prompts/FH4_P2_take_B.md` | none yet | Written from take A's planned ending; to be rewritten from part 2 take A's last frame |

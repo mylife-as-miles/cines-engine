@@ -349,4 +349,4 @@ Run on the text between the fences on 19 December:
 
 | Take | Where and how | Cost | Verdict |
 | --- | --- | --- | --- |
-| (none yet) | | | |
+| A1 | Made by the author, 848×480 480p draft, 45.04 s, 1081 frames (`d0a284df-413409.mp4`), sent 20 December | About 45 credits (the author's) | The author: "This is so bad... It is not fast paced to fuckin slow". Remade as A2 from a start frame (`FH3_P2_take_A2.md`), where my check of A1 is. |
