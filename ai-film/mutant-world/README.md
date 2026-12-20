@@ -25,12 +25,14 @@ Rebuild it with:
 tools/upscale/run_take.sh TAKE_A.mp4 1280 720 A_1080.mp4 A.log     # about 43 min on 4 cores; B: 848 480, 22 min
 tools/upscale/run_take.sh TAKE_B.mp4 848 480 B_1080.mp4 B.log
 python -I audio/build_mix.py mix --a TAKE_A.mp4 --b TAKE_B.mp4 --out MW_part1_mix.wav   # see audio/CUES.md
+python -I audio/build_mix.py original_wind --a TAKE_A.mp4 --b TAKE_B.mp4 --out MW_part1_original_wind.wav
+#   then swap the audio: ffmpeg -i JOINED.mp4 -i MW_part1_original_wind.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k OUT.mp4
 PY=python tools/join_part1.sh A_1080.mp4 B_1080.mp4 MW_part1_mix.wav OUTDIR                # about 5 min
 ```
 
 - **Upscale:** Real-ESRGAN `realesr-animevideov3` x4 in bf16 on the CPU, then Lanczos to 1920×1080. Its line work, eyes and the black legs come out crisper than Lanczos alone, and take A (720p) gets the same inked look as take B. It flattens some brush mottling in the sky and smooths far grass a little.
 - **Ones and twos (`tools/on_twos.py`):** 2,162 frames in and out, 22 cuts found, 1,261 drawings (14 a second). 343 frames (16%) are on ones, at blasts, hits and background turns; the rest are on twos. Still areas hold dead still. The D-Word's fill and re-inking are left out.
-- **Sound:** −16.1 LUFS and −1.5 dBTP measured on the delivered file. Whisper small and medium both hear 聞こえたよ and まだ立つ気か in the final mix.
+- **Sound, two versions.** The local mix: −16.1 LUFS and −1.5 dBTP measured on the delivered file. At the author's request (20 December), also the takes' original sound with a quiet wind under it (`build_mix.py original_wind`, the wind 14 LU under the takes): −23.1 LUFS, −2.1 dBTP. Whisper small and medium both hear 聞こえたよ and まだ立つ気か in the final mix.
 - **Subtitles (`tools/subtitles.py`):** "I heard you." 9.2–10.8 s and "Still want to get up?" 26.7–28.3 s, in white Inter SemiBold, 54 px, low centre, with no speaker names.
 
 ## Layout

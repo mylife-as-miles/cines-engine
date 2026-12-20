@@ -8,6 +8,7 @@ Run with earshot's Python (numpy, scipy, soundfile, soxr, pyloudnorm), from the 
     $PY audio/build_mix.py gen                  the Stable Audio takes in sfx_plan.json -> audio/gen/raw/ (cached)
     $PY audio/build_mix.py mix --a A.mp4 --b B.mp4 --out MIX.wav [--stems DIR]
     $PY audio/build_mix.py original --a A.mp4 --b B.mp4 --out ORIG.wav
+    $PY audio/build_mix.py original_wind --a A.mp4 --b B.mp4 --out ORIG_WIND.wav [--wind-lu -14]
 
 Everything is free and local:
   * effects: Stable Audio 3.0 Small SFX through audio.cpp (sfx_plan.json: prompts and seeds). earshot's coded
@@ -585,9 +586,28 @@ def build_original(a_path, b_path):
 ES, SYN, LAY = {}, {}, {}
 
 
+def build_original_wind(a_path, b_path, wind_lu=-14.0):
+    """The author, 20 December: "Please bring the original sound" then "Add the wind but not too loud". The takes'
+    own audio, untouched, with only the wind bed under it: the same seeded wind and the same automation as the
+    local mix (it dips under both lines and drops away where the picture is silent), set wind_lu LU under the takes'
+    integrated loudness. No limiter: the whole is only turned down if its true peak would pass -2.0 dBTP."""
+    orig = build_original(a_path, b_path)
+    n = len(orig)
+    wind = wind_bed(n) * automation(n, bed_points(frames(a_path) / FPS))[:, None]
+    wind *= lin(lufs(orig) + wind_lu - lufs(wind))
+    out = orig + wind
+    trim = min(0.0, -2.0 - true_peak_db(out))
+    out *= lin(trim)
+    stats = {'original_lufs': round(lufs(orig), 2), 'wind_lufs': round(lufs(wind * lin(trim)), 2),
+             'wind_lu_under': wind_lu, 'trim_db': round(trim, 2), 'lufs': round(lufs(out), 2),
+             'true_peak_dbtp': round(true_peak_db(out), 2)}
+    return out, stats
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['gen', 'mix', 'original', 'cues'])
+    ap.add_argument('cmd', choices=['gen', 'mix', 'original', 'original_wind', 'cues'])
+    ap.add_argument("--wind-lu", type=float, default=-14.0)
     ap.add_argument('names', nargs='*')
     ap.add_argument('--a')
     ap.add_argument('--b')
@@ -616,6 +636,10 @@ def main():
         out = build_original(a.a, a.b)
         sf.write(a.out, out, SR, subtype='PCM_24')
         print(f'{a.out}: {len(out) / SR:.6f} s')
+    if a.cmd == 'original_wind':
+        out, stats = build_original_wind(a.a, a.b, a.wind_lu)
+        sf.write(a.out, out, SR, subtype='PCM_24')
+        print(f'{a.out}: {len(out) / SR:.6f} s', json.dumps(stats))
 
 
 # ------------------------------------------------------------------------------------------------ what each cue plays
