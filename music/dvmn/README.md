@@ -14,6 +14,7 @@ python music/dvmn/tools/bank.py --src SCRATCH   # once: fetch the samples, build
 python music/dvmn/tools/render.py               # -> music/dvmn/out/dvmn.wav (24-bit) and dvmn.m4a (AAC 256k)
 DV_STEMS=1 python ...                           # also out/stems/ (large: about 85 MB per stem)
 DV_TUNE=1 python ...                            # tuning runs: no m4a
+DV_PLAN=plan.json DV_OUT=cue.wav python ...     # a film cue: {"bars": [...], "bpm": ...}, bars in that order, 0 a rest
 ```
 
 Needs:

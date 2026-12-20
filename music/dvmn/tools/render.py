@@ -39,6 +39,21 @@ spec = importlib.util.spec_from_file_location('dvmn_notes', os.path.join(ROOT, '
 N = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(N)
 
+# a film cue (ai-film/mutant-world/audio/score/): DV_PLAN is a JSON {"bars": [...], "bpm": ...} that plays the
+# score's bars in that order (0 = a bar's rest), at that tempo; DV_OUT is the cue's file
+PLAN = os.environ.get('DV_PLAN')
+TREM_SPLIT = 58 * 4 - 2                          # the strings' last A: bar 58 swells, bar 59 dies away
+if PLAN:
+    import json
+    plan = json.load(open(PLAN))
+    src, ev = N.EV, []
+    for k, b in enumerate(plan['bars']):
+        for part, beat, beats, key, vel, art in (src if b else []):
+            if (b - 1) * 4 - 1e-6 <= beat < b * 4 - 1e-6:
+                ev.append((part, k * 4 + beat - (b - 1) * 4, beats, key, vel, art))
+    N.EV, N.NBARS, N.BPM = ev, len(plan['bars']), float(plan.get('bpm', N.BPM))
+    if 58 in plan['bars']:
+        TREM_SPLIT = 4 * (plan['bars'].index(58) + 1) - 2
 LEAD = 0.5                                       # silence before bar 1, s
 SPB = 60.0 / N.BPM                               # seconds per crotchet
 
@@ -180,7 +195,7 @@ def tremolo(y, t0, r):
     ph = 2 * np.pi * np.cumsum(f) / SR + r.uniform(0, 6)
     m = 0.55 + 0.45 * np.abs(np.sin(ph)) ** 0.7
     b = (t0 - LEAD) / SPB
-    if b < 58 * 4 - 2:
+    if b < TREM_SPLIT:
         env = 10 ** ((-12 + 12 * np.clip(t / max(t[-1] - 0.3, 0.1), 0, 1) ** 1.5) / 20)
     else:
         env = 10 ** ((-20 * np.clip(t / max(t[-1], 0.1), 0, 1) ** 1.2) / 20)
@@ -342,7 +357,7 @@ def build(parts, ev):
         if art == 'trem':
             # bar 58: p < mf, bar 59: mf dim.
             b = (t0 - LEAD) / SPB
-            if b < 58 * 4 - 2:
+            if b < TREM_SPLIT:
                 s.cc(k, t0, 11, 60); [s.cc(k, t, 11, v) for t, v in cresc(t0, t1, 60, 127)]
             else:
                 [s.cc(k, t, 11, v) for t, v in cresc(t0, t1, 127, 40)]
@@ -433,7 +448,7 @@ TAME = {'timpani': 4.0}
 
 METER = pyln.Meter(SR)
 SECTIONS = [(1, 4), (5, 12), (13, 16), (17, 20), (21, 28), (29, 32), (33, 40), (42, 45), (46, 53), (54, 57),
-            (58, 59)]
+            (58, 59)] if not PLAN else [(1, N.NBARS)]
 
 
 def main():
@@ -539,6 +554,11 @@ def finish(mix, stems):
 
 if __name__ == '__main__':
     out = main()
+    if PLAN:
+        path = os.environ.get('DV_OUT', os.path.join(OUT, 'dvmn_cue.wav'))
+        sf.write(path, out.astype(np.float32), SR, subtype='FLOAT')
+        print(f'cue: {N.NBARS} bars at {N.BPM} bpm -> {path}, {len(out) / SR:.1f} s; bar 1 at {LEAD:.3f} s')
+        raise SystemExit(0)
     sf.write(os.path.join(OUT, 'dvmn.wav'), out.astype(np.float32), SR, subtype='PCM_24')
     if not TUNE:
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(OUT, 'dvmn.wav'), '-c:a', 'aac',

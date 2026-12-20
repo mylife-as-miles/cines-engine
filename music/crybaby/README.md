@@ -7,6 +7,7 @@ B minor, 70 bars), played note for note in code and produced to sound like Ushio
 python music/crybaby/tools/render.py      # -> music/crybaby/out/crybaby.wav (24-bit) and crybaby.m4a (AAC 256k)
 CRY_STEMS=1 python ...                    # also out/stems/{piano,strings,sub}.wav (about 140 MB)
 CRY_TUNE=1 python ...                     # tuning runs: no m4a
+CRY_BARS=3-10 CRY_TRANSPOSE=-2 CRY_OUT=cue.wav python ...   # a film cue: only those bars, at their own times
 ```
 
 **What is not in git:** `data/notes.py`, the transcription (read from the author's four screenshots of the score),

@@ -37,10 +37,18 @@ import score                                                             # noqa:
 SR = D.SR
 OUT = os.path.join(ROOT, 'out')
 os.makedirs(OUT, exist_ok=True)
-rng = np.random.default_rng(72)
+rng = np.random.default_rng(int(os.environ.get('CRY_SEED', '72')))
 M = score.load()
 NOTES = score.notes(M)
 NB = M.NBARS
+# film cues (ai-film/mutant-world/audio/score/): CRY_BARS=a-b plays only those bars, at their own times in the piece;
+# CRY_TRANSPOSE moves every note by that many semitones; CRY_OUT is the cue's file. A cue skips the level match to
+# bars 41-49 and the glue compressor, so cues cut from different bars keep their levels against each other.
+CUE = os.environ.get('CRY_BARS')
+CUE_B0, CUE_B1 = map(int, CUE.split('-')) if CUE else (1, NB)
+SHIFT = int(os.environ.get('CRY_TRANSPOSE', '0'))
+NOTES = [dict(e, midi=e['midi'] + SHIFT, chord=[p + SHIFT for p in e['chord']])
+         for e in NOTES if CUE_B0 <= e['bar'] <= CUE_B1]
 LEAD = 0.6                                  # silence before bar 1, s
 TUNE = bool(os.environ.get('CRY_TUNE'))     # tuning runs: no m4a
 STEMS = bool(os.environ.get('CRY_STEMS'))   # CRY_STEMS=1: also write out/stems/ (about 140 MB)
@@ -177,11 +185,11 @@ def bass_root(b):
     return min(ls) if ls else None
 
 
-STR_BARS = list(range(31, 35)) + list(range(45, 53)) + list(range(53, 63))
+STR_BARS = [b for b in list(range(31, 35)) + list(range(45, 53)) + list(range(53, 63)) if CUE_B0 <= b <= CUE_B1]
 STR_VEL = {b: 0.30 + 0.25 * (base_vel((b - 1) * 4) - 0.5) for b in STR_BARS}
 runs = []
 for b in STR_BARS:
-    r = bass_root(b)
+    r = bass_root(b) + SHIFT
     if b == 34:
         r = score.midi('F#1')
     if b == 62:
@@ -297,6 +305,19 @@ def match_eq(x, pts, taps=2049):
 mix = match_eq(mix, MATCH)
 for k in stems_out:
     stems_out[k] = match_eq(stems_out[k], MATCH) if STEMS else stems_out[k]
+
+if CUE:
+    import json
+    t0 = max(0.0, at((CUE_B0 - 1) * 4) - 1.0)
+    t1 = min(L / SR, at(CUE_B1 * 4) + 8.0)
+    seg = mix[int(round(t0 * SR)):int(round(t1 * SR))]
+    path = os.environ.get('CRY_OUT', os.path.join(OUT, f'crybaby_bars{CUE_B0}-{CUE_B1}.wav'))
+    sf.write(path, seg.astype(np.float32), SR, subtype='FLOAT')
+    bars = {b: at((b - 1) * 4) - t0 for b in range(CUE_B0, CUE_B1 + 2)}
+    json.dump({'bars': bars, 'transpose': SHIFT, 'seed': int(os.environ.get('CRY_SEED', '72'))},
+              open(os.path.splitext(path)[0] + '.json', 'w'), indent=1)
+    print(f'cue: bars {CUE_B0}-{CUE_B1} -> {path}, {len(seg) / SR:.2f} s; bar {CUE_B0} at {bars[CUE_B0]:.3f} s')
+    sys.exit(0)
 
 
 # gentle glue: a slow 2:1 compressor on the loud passages only
