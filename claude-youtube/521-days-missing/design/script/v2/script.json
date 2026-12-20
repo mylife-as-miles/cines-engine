@@ -21,7 +21,7 @@
     },
     {
      "id": "01.04",
-     "text": "To follow it, you need to know what happened to two phones."
+     "text": "To follow it, you need to know what happened to her phones."
     }
    ],
    "directions": []
@@ -44,7 +44,7 @@
     },
     {
      "id": "02.04",
-     "text": "Eight minutes later, she said, her daughter's phone shut off. At ten thirty-seven, her account showed data use on that line. It couldn't tell her who had the phone."
+     "text": "Eight minutes later, she said, her daughter's phone shut off. At ten thirty-seven, she said, data was used on that line."
     },
     {
      "id": "02.05",
@@ -56,7 +56,7 @@
     },
     {
      "id": "02.07",
-     "text": "A deputy went to the house. The sheriff's office alerted other agencies and helped organize searches by drone."
+     "text": "A deputy went straight to the house, the sheriff later said. His office alerted other agencies and helped organize searches by drone."
     },
     {
      "id": "02.08",
@@ -101,7 +101,7 @@
     },
     {
      "id": "04.02",
-     "text": "By December, authorities had entered her details in two national missing persons systems."
+     "text": "By December, her details were in national missing persons databases."
     },
     {
      "id": "04.03",
@@ -109,11 +109,11 @@
     },
     {
      "id": "04.04",
-     "text": "Back in Utah, people gathered for a vigil. A year had passed since that goodnight text. Her mother said they still had no lead on where her daughter was."
+     "text": "Back in Utah, people gathered for a vigil. A year had passed since that goodnight text. Every reported sighting had come to nothing."
     },
     {
      "id": "04.05",
-     "text": "That summer, a stranger could go online and read about that night in detail, right down to the minute she texted her mother goodnight."
+     "text": "By then, a stranger could go online and read about that night in detail, right down to the minute she texted her mother goodnight."
     }
    ],
    "directions": []
@@ -124,7 +124,7 @@
    "lines": [
     {
      "id": "05.01",
-     "text": "At some point in Oregon, according to prosecutors, Harmel gave her another phone."
+     "text": "At some point, according to prosecutors, Harmel gave her another phone."
     },
     {
      "id": "05.02",
@@ -136,7 +136,7 @@
     },
     {
      "id": "05.04",
-     "text": "In October 2026, she used it to play Among Us."
+     "text": "In October 2026, she was online, playing Among Us."
     },
     {
      "id": "05.05",
@@ -163,7 +163,7 @@
     },
     {
      "id": "06.02",
-     "text": "She also shared some news articles."
+     "text": "She also shared some news articles with the family."
     },
     {
      "id": "06.03",
@@ -243,17 +243,17 @@
     },
     {
      "id": "08.04",
-     "text": "She was seventeen now. Officers took her into protective custody and she received medical care."
+     "text": "She was seventeen now. Troopers took her into protective custody, Oregon State Police said, and she received medical care."
     },
     {
      "id": "08.05",
-     "text": "Harmel was away from the house. Police arrested him during a traffic stop in Ontario, Oregon, about thirty miles away."
+     "text": "Police arrested Harmel the same day, during a traffic stop in Ontario, Oregon, about thirty miles away."
     },
     {
      "id": "08.06",
      "text": "Nine days later, a federal grand jury in Utah indicted him. He's presumed innocent unless proven guilty.",
      "direction_after": [
-      "On screen alongside the narration — November 10, 2026 · One count of transporting a minor across state lines with intent to engage in criminal sexual activity."
+      "On screen alongside the narration — November 10, 2026 · Indicted on one count: transportation of a minor with intent to engage in criminal sexual activity"
      ]
     }
    ],
@@ -273,7 +273,7 @@
     },
     {
      "id": "09.03",
-     "text": "This time, one of those stories reached a young person she'd met in a game."
+     "text": "This time, one of those stories reached the family of a young player she'd met in a game."
     },
     {
      "id": "09.04",
@@ -339,5 +339,11 @@
    "words": 235
   }
  ],
- "parts_note": "Chapters on screen (the author, 20 Dec 2026: \"Pls reduce the amount of chapters\"). The nine sections of the V2 script are kept as sections for line ids (CC.NN); only these four parts get a chapter title in the film."
+ "parts_note": "Chapters on screen (the author, 20 Dec 2026: \"Pls reduce the amount of chapters\"). The nine sections of the V2 script are kept as sections for line ids (CC.NN); only these four parts get a chapter title in the film.",
+ "changes": [
+  {
+   "date": "2026-12-20",
+   "what": "The author approved the V2 fact-check wordings (design/FACTCHECK_V2.md, \"Lines that need changes\") for 01.04, 02.04, 02.07, 04.02, 04.04, 04.05, 05.01, 05.04, 06.02, 08.04, 08.05, 09.03 and the 08 card. design/script/v2/SCRIPT_V2_source.md stays as received."
+  }
+ ]
 }
