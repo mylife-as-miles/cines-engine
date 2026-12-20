@@ -49,34 +49,31 @@ PY=python tools/join_film.sh TAKE_A.mp4 TAKE_B.mp4 TAKE_A2.mp4 FILM.wav OUTDIR  
 - **Sound:** part 1's sound to the sample up to 89.0 s, then the wind crossfades into a second seeded bed at the same level and carries on under A2's own audio, dipping under the line and on the impact frames, and fading over the last 0.5 s.
 - **Subtitles:** a third line, "That was ten percent.", 90.90–92.90 s (`subtitles.py --film`).
 
-## The score (20 December): Crybaby and D.V.M.N., fitted to the 2:14
+## The score (20 December): Crybaby from its peak, then the original after D.V.M.N.
 
-The author asked for the two pieces already played in code in this repo, Kensuke Ushio's "Crybaby" (`music/crybaby/`, Countermelody's piano arrangement) and "D.V.M.N." (`music/dvmn/`, Freontwel's orchestral transcription), to be made into this film's score. `audio/score/score_cues.py` holds the cue sheet; both renderers gained a cue mode for it (Crybaby: `CRY_BARS`, `CRY_TRANSPOSE`, `CRY_SEED`, `CRY_OUT`; D.V.M.N.: `DV_PLAN`, `DV_OUT`). Nothing is cut out of a finished recording: each cue is played from the notes in its own bar order, tempo and key, then placed on the film clock.
+Two pieces, each played straight through. The author's notes on the first score, a cue sheet that cut Crybaby and D.V.M.N. into pieces timed to the picture: "Use the dvmn-style original instead of D.V.M.N. ... you are forcing it ... When the action come, you are forcing it again, like it's cutting the flow. Keep the music flowing to the end ... start from the main peak of the Crybaby ... then now proceed to this other DVN style ... and you don't cut the flow."
+
+| Film time | Piece | What plays |
+| --- | --- | --- |
+| 0:01.4–0:48.25 | Kensuke Ushio's "Crybaby" (Countermelody's piano arrangement, `music/crybaby/`), bars 53–66 | From bar 53's downbeat, the main peak: the second climax (bars 53–62, rolled chords over the low strings), then the tune once more, quietly, over the left hand alone (63–66). Its own key and tempo (B minor, 72), as written. Its last bar ends on the blast, where her body changes. |
+| 0:45.8–2:14.4 | "A track after D.V.M.N." (`music/dvmn-style/`, an original), from its start | Its first bar is only a drone fading in, so it starts one bar early, under Crybaby's last bar, and its first notes (the cell on glass) sound on the blast. Then as written, without a cut: the intro under the transformation, the build from 1:05, the drop from 1:24.5 (after the build's one beat of silence) through the standoff and the part 2 fight, and the breakdown from 2:03 to the roof. The film ends 88.6 s into the track, mid-breakdown. |
+
+Nothing inside either piece is cut, reordered, faded to silence or timed to the picture. The only moves are the dips: 15 dB down under each of the three lines, with 1.2 s moves, then straight back. A 0.5 s fade at the very end stops a click. The film's own sound (the takes and the wind) is unchanged under it; one true-peak limiter at −2.0 dBTP goes over the sum. `audio/score/score_cues.py` renders Crybaby's bars with the renderer's cue mode (`CRY_BARS=53-66`, seed 72) and the original with `compose.py` (deterministic), sets each to a level, and mixes:
 
 ```
 PY=/root/leonxlnx/earshot/.venv/bin/python
-$PY -I audio/score/score_cues.py render WORK                       # the four cues, about 3 min
+$PY -I audio/score/score_cues.py render WORK                       # Crybaby's bars; the original too, if not rendered
 $PY -I audio/score/score_cues.py mix WORK FILM.wav OUT.wav         # FILM.wav from build_mix.py original_wind_film
 ```
 
-| Film time | Cue | What plays |
-| --- | --- | --- |
-| 0:02.1–0:28.8 | Crybaby, bars 3–10 | The intro, a tone down in A minor, under the opening, the knocks, "I heard you" and the beating. Bar 10 ends on the pick-up into the tune; the downbeat it leads to is the neck crack, so the piano's dampers fall on the crack and the silence after it stays silent. |
-| 0:33.4–0:46.7 | Crybaby, bars 11–14 | The tune's first phrase as she lies in the mud, a little down under the second knocks; it ends where the wind falls silent before the blast. |
-| 0:48.3–2:10 | D.V.M.N., 23 bars at 65.8 bpm | Ushio's tempo is 66; 65.8 puts a bar line on the HIT and on the street, 15 bars apart. Its intro drums fade in under the blast; the strings' build comes in as the cords tear; the flutes' run into the tune falls on the whip, and the tune on the HIT. It fades before her face, rests, and the choir's chant comes in with the orbs and the standoff. Bar 41 sits under Gaku's line, and its run leads into the tune as the fight starts, with the choir from 1:49. The drum break covers his catch and the still glass, and the ostinato's last bar covers the office. Its cymbal roll swells into the crash on the street, and the strings' last A dies under the piano. Every join keeps the piece's four-bar cycle (Am, G, F♯m7♭5, Fmaj7–G7). |
-| 2:04.9–2:14.4 | Crybaby, bars 10–12 | A second performance (another seed), in A minor. Bar 10 plays from the hand in the car and the two knocks on its glass, and the tune's downbeat lands on the uppercut. Its second long note is held over the roof to the end, unresolved, for take B to pick up. |
-
-The music enters softly and builds. It is 25 dB down under each of the three lines, with moves of more than a second. It is silent on the neck crack, through the wind's cut before the blast, and on her face after the HIT. The film's own sound (the takes and the wind) is unchanged under it; one true-peak limiter at −2.0 dBTP goes over the sum.
-
 **Checks (20 December).**
-- Loudness: the film's sound alone is −22.1 LUFS; with the score it is −21.4 LUFS (earshot), −2.0 dBTP, LRA 12.8. The score alone is −26.6 LUFS. The limiter takes at most 0.8 dB.
-- Level against the takes (median short-term): 3 LU under the beating, level with the take while she lies in the mud, 3 LU under the part 2 fight, and 8 LU under the HIT, which is the loudest moment in the takes.
-- The three lines: Whisper small and medium hear the same words, at the same times, with and without the score (聞こえたよ, まだ立つ気か, 今ので1割だ).
-- In the silences the score sits at −80 dBFS or lower.
-- Timing is by construction. The renderers place every bar on the plan's grid; the chant's entry measures at 80.34 s against 80.36 planned, the tune's first note at 33.405 s, and the uppercut's downbeat at 128.34 s.
-- Not yet checked by a person's ear.
+- Loudness: the film's sound alone is −22.1 LUFS; with the score it is −21.2 LUFS (earshot), −2.0 dBTP, LRA 12.3. The score alone is −25.6 LUFS. The limiter takes at most 0.1 dB.
+- Level against the takes (median short-term): Crybaby level with the opening, 3 LU under the beating and 5.5 LU under its quiet ending in the mud; the original's intro 10 LU under the transformation, the build 4 LU over, the drop 10 LU over the quiet standoff and level with the part 2 fight, and the breakdown 7 LU under the street and the roof.
+- The handover: the score stays between −43 and −33 dBFS (0.25 s rms) through the blast; there is no gap.
+- The three lines: Whisper small and medium hear the same words with and without the score (聞こえたよ, まだ立つ気か, 今ので1割だ). Under them the score is 14, 16 and 9 dB below the film.
+- Not yet checked by a person's ear. The place to listen for is the drop under the standoff (1:24.5–1:30), where the music is well over the take.
 
-**Rights.** Both pieces are Ushio's music (Devilman Crybaby, 2018) in other people's arrangements. This is a temp score for the author's own use; published with the film, it would very likely be claimed. `music/dvmn-style/` is an original in D.V.M.N.'s manner that could stand in.
+**Rights.** Crybaby is Ushio's music (*Devilman Crybaby*, 2018) in Countermelody's arrangement: a temp score for the author's own use, very likely claimed if published with the film. The original after D.V.M.N. uses none of Ushio's notes and is the author's to use.
 
 ## Layout
 
@@ -91,7 +88,7 @@ The music enters softly and builds. It is 25 dB down under each of the three lin
 | `tools/subtitles.py`, `tools/join_part1.sh` | The English subtitles, and the one-pass join into the subtitled and clean 1:30 |
 | `tools/upscale/` | The free CPU upscale (Real-ESRGAN animevideov3; the weights are not committed). Rejected by the author on 20 December and no longer used |
 | `audio/` | The part 1 soundtrack: cue sheet, prompts and seeds, build script, credits |
-| `audio/score/score_cues.py` | The score: the cue sheet for Crybaby and D.V.M.N. on the 2:14, the renders and the mix under the film's sound |
+| `audio/score/score_cues.py` | The score: Crybaby's bars 53–66, then the original after D.V.M.N., each straight through on the 2:14, and the mix under the film's sound |
 | `design/DECISIONS.md` | The author's decisions, in their words |
 | `design/SHOTS.md` | The takes and their state |
 
@@ -101,4 +98,4 @@ The takes themselves are the author's files and are not committed.
 
 A film by Osita Miles. Picture generated with Kling 4.5 Preview; upscale with Real-ESRGAN (BSD-3-Clause); effects made with Stable Audio (see `audio/CREDITS.md`).
 
-Temp score: "Crybaby" and "D.V.M.N." by Kensuke Ushio (*Devilman Crybaby*), in Countermelody's piano arrangement and Freontwel's orchestral transcription, played in code here; not cleared for publication.
+Score: "A track after D.V.M.N.", an original made in code here (`music/dvmn-style/`). Temp score: "Crybaby" by Kensuke Ushio (*Devilman Crybaby*), in Countermelody's piano arrangement, played in code here; not cleared for publication.
