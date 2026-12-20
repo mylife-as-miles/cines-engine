@@ -76,6 +76,23 @@ $PY -I audio/score/score_cues.py mix WORK FILM.wav OUT.wav         # FILM.wav fr
 
 **Rights.** Both pieces are Ushio's music (2018) in other people's arrangements. This is a temp score for the author's own use; published with the film, it would very likely be claimed. `music/dvmn-style/` is an original in D.V.M.N.'s manner that could stand in for D.V.M.N.
 
+## The art pass and the master (20 December): FOOTHOLD / Knock Twice
+
+The author shared, from their Drive, a cel cleanup and effects pass made elsewhere on the 2:14 (the score preview, 1280×720, as its source): "FOOTHOLD / Knock Twice". It keeps the 3226 frames and the cut. It adds a contour pass on every frame, new drawings on 1,124 frames (smears, oil limbs, rubble, glass, the six missing tram poses, a redrawn fall), 582 camera moves, seven one-frame monochrome flashes (the yellow impact frame at the blast is now black and white), and a spline resize to 1080p. It comes with its C++ drawing project, a frame log, a one-third-speed before/after reel and a two-part zip of the full-quality picture. Its own soundtrack is the score preview's AAC.
+
+**The master** (`Foothold_Knock_Twice_master.mov`, not in git) is that full-quality picture, copied untouched, with the 24-bit score mix (`audio/score/score_cues.py mix`) as 24-bit PCM: 3226 frames, 1920×1080, 2:14.417.
+
+```
+ffmpeg -i Foothold_Knock_Twice.mp4 -i MW_2m14_sound_with_score_v3.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a pcm_s24le -movflags +faststart Foothold_Knock_Twice_master.mov
+```
+
+**Review of its 22 flagged ranges (stills at full size, 3–4 per range, plus crops; not watched in playback).**
+- To fix: frames 450–455 (0:18.18), the grip. At 452 the new hard-edged hand and blade sit over the soft original hand, so two hands show, and the original returns at 455.
+- Worth a look: the catching palm at 2722 is clean but flatter than the frames around it, with zigzag shading. The lifted floor tiles at 2919–2948 are plain boxes, with a stepped shape in the hole under them.
+- The smeared, painterly frames (the turn at 2338, the glass and carriage at 2556–2578, the turn under the rail at 2714–2719, the background behind the fall at 3146) are in the takes themselves: the reel's "original" side shows the same smears. The pass draws new sharp shapes over them.
+- The contour pass, on three untouched frames against the takes: slightly darker lines (dark pixels up 1 to 3.5 points) and a little smoothing of fine texture in the grass and mud. It is far lighter than the AI upscale the author rejected, but in the same direction.
+- The other flagged ranges read cleanly at full size: Lucy's hand, the ground slide, the heel lift, the oil arc, the standoff cut, the three-way separation, the fence plant, the approach to the tram, the oil hook, the tram strikes, the second heel hook, the vertical speed drawing, and the new fall and contact.
+
 ## Layout
 
 | Path | What it is |
