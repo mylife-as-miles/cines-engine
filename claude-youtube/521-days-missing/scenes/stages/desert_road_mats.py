@@ -432,13 +432,13 @@ def tpost(name="t-post"):
     """Studded steel T-post: faded green-grey paint, a white-painted top, rust bloom low down."""
     m, nt, b = _new(name)
     o = _world(nt)
-    z = _xyz(nt, o)[2]
+    z = _xyz(nt, _n(nt, "ShaderNodeTexCoord").outputs["Object"])[2]     # height above the post's own ground
     col = _mix(nt, _maprange(nt, _noise(nt, o, 9.0, 4.0, 0.6), 0.3, 0.7, 0.0, 1.0), (0.05, 0.062, 0.055),
                (0.085, 0.1, 0.09))
     rust = _maprange(nt, _noise(nt, o, 14.0, 5.0, 0.65), 0.52, 0.72, 0.0, 0.8)
-    rust = _math(nt, "MULTIPLY", rust, _maprange(nt, z, -0.3, 0.3, 1.0, 0.25))
+    rust = _math(nt, "MULTIPLY", rust, _maprange(nt, z, 0.0, 0.5, 1.0, 0.25))
     col = _mix(nt, rust, col, (0.08, 0.06, 0.05))
-    top = _maprange(nt, z, 0.55, 0.62, 0.0, 1.0)      # z in the post's own height above its ground (set by caller)
+    top = _maprange(nt, z, 0.98, 0.99, 0.0, 1.0)
     at = _n(nt, "ShaderNodeAttribute")
     at.attribute_type = "OBJECT"
     at.attribute_name = "paint_top"

@@ -43,7 +43,7 @@ CLOSET = dict(y0=0.42, y1=1.98, h=2.03)       # bifold doors on the left wall
 LAMP_BASE = (0.36, 3.43)
 LAMP_HEAD = Vector((0.6, 3.3, 1.16))          # centre of the shade's mouth plane, roughly
 LAMP_AIM = Vector((0.86, 3.2, DESK["top"]))   # where the lamp points: the pool's centre
-PHONE_SPOT = (0.99, 3.2)                      # the empty place where a phone would lie (nothing is there)
+PHONE_SPOT = (1.06, 3.2)                      # the empty place where a phone would lie (nothing is there)
 HALL_LIGHT = (2.62, -0.69)
 COOL = (0.9, 0.94, 1.0)                       # the lamp and the hall light: cold white LEDs (never warm)
 DUSK = (0.5, 0.64, 1.0)
@@ -541,7 +541,7 @@ def chair():
     post_h = 0.43
     for i, (lx,) in enumerate(((-0.172,), (0.172,))):
         p = cyl(f"chair_post{i}", 0.0155, post_h, (lx, -0.165 - math.sin(rake) * post_h / 2, 0.455 + math.cos(rake) * post_h / 2),
-                pm, rot=(-rake, 0, 0), verts=20, r2=0.013, parent=h)
+                pm, rot=(rake, 0, 0), verts=20, r2=0.013, parent=h)
         parts.append(p)
     top_z = 0.455 + math.cos(rake) * post_h
     top_y = -0.165 - math.sin(rake) * post_h
@@ -564,7 +564,7 @@ def chair():
     rail = link_bm("chair_toprail", bm, pm)
     rail.parent = h
     rail.location = (0.0, top_y, top_z + 0.004)
-    rail.rotation_euler = (-rake, 0, 0)
+    rail.rotation_euler = (rake, 0, 0)
     bv = rail.modifiers.new("bevel", "BEVEL")
     bv.width, bv.segments, bv.limit_method = 0.006, 3, "ANGLE"
     for p in rail.data.polygons:
@@ -574,7 +574,7 @@ def chair():
     for i, sx in enumerate((-0.075, 0.0, 0.075)):
         ln = top_z - 0.075 - 0.455
         sp_ = cyl(f"chair_spindle{i}", 0.0075, ln, (sx, -0.165 - math.sin(rake) * ln / 2 + 0.028 * (sx / 0.195) ** 2,
-                                                  0.455 + math.cos(rake) * ln / 2), pm, rot=(-rake, 0, 0), verts=12, parent=h)
+                                                  0.455 + math.cos(rake) * ln / 2), pm, rot=(rake, 0, 0), verts=12, parent=h)
         parts.append(sp_)
     return h, parts
 

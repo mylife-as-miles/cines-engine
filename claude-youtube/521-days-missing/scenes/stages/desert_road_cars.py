@@ -22,6 +22,7 @@ import setkit as sk
 import desert_road_mats as mt
 
 M = mt.M
+REG = {}          # holder name -> dict(kind, parts, head, tail, lights): kept in Python, not as custom properties
 
 SPEC = {
     "suv": dict(L=4.95, hw=0.97, r=0.39, wb=2.95, wx=-0.12,
@@ -149,8 +150,9 @@ def vehicle(name, kind):
     if kind == "patrol":
         # the dark band along each side at door height, and the dark rocker
         for sy in (-1, 1):
-            parts.append(_box(f"{name}_band{sy}", (3.3, 0.01, 0.24), (-0.25, sy * (s["hw"] + 0.002), 0.64), M["car band"], bevel=0.004))
-            parts.append(_box(f"{name}_rocker{sy}", (2.2, 0.02, 0.1), (-0.2, sy * (s["hw"] - 0.01), 0.31), M["black trim"], bevel=0.01))
+            # between the wheel arches only (doors)
+            parts.append(_box(f"{name}_band{sy}", (2.02, 0.01, 0.24), (0.05, sy * (s["hw"] + 0.002), 0.64), M["car band"], bevel=0.004))
+            parts.append(_box(f"{name}_rocker{sy}", (2.02, 0.02, 0.1), (0.05, sy * (s["hw"] - 0.008), 0.31), M["black trim"], bevel=0.01))
     # ---------------- glasshouse
     bxf, bxr, bz = s["belt"]
     rxf, rxr, rz, rhw = s["roof"]
@@ -190,9 +192,6 @@ def vehicle(name, kind):
         roof_pts += [(rxf + 0.02, sy * (rhw + 0.015), rz - 0.012), (rxr - 0.02, sy * (rhw + 0.015), rz - 0.006),
                      (rxf - 0.06, sy * (rhw - 0.05), rz + 0.03), (rxr + 0.05, sy * (rhw - 0.05), rz + 0.036)]
     parts.append(_hull(f"{name}_roof", roof_pts, paint, bevel=0.018))
-    # a dark cabin box behind the glass, so the panes have something to sit in front of
-    parts.append(_box(f"{name}_cabin", (bxf - bxr - 0.15, ghw * 2 - 0.12, rz - bz - 0.06),
-                      ((bxf + bxr) / 2, 0, (bz + rz) / 2 - 0.02), M["interior"]))
     # wipers resting at the base of the windscreen
     for k, (y0, y1) in enumerate(((-0.62, 0.05), (0.05, 0.72))):
         w = _box(f"{name}_wiper{k}", (0.018, y1 - y0, 0.014), (bxf - 0.05, (y0 + y1) / 2, bz + 0.03), M["black trim"], bevel=0.004)
@@ -213,11 +212,13 @@ def vehicle(name, kind):
             parts.append(_box(f"{name}_seam{sy}_{k}", (0.007, 0.006, zt - 0.36), (sx, sy * (s["hw"] + 0.0005), (zt + 0.36) / 2 + 0.01),
                               M["rubber"]))
         for k, sx in enumerate(seams[:-1]):
-            parts.append(_box(f"{name}_handle{sy}_{k}", (0.15, 0.025, 0.03), (sx - 0.18 if k == 0 else seams[k + 1] + 0.2, sy * (s["hw"] + 0.01),
-                                                                               _top_z(s, sx) - 0.11), M["black trim"], bevel=0.008))
-        # hood shut lines
-        parts.append(_box(f"{name}_hoodline{sy}", (2.4 - bxf - 0.1, 0.006, 0.004),
-                          ((2.35 + bxf) / 2, sy * (s["hw"] - 0.16), zt_hood + 0.003), M["rubber"]))
+            hx = seams[k + 1] + 0.2
+            parts.append(_box(f"{name}_handle{sy}_{k}", (0.15, 0.025, 0.03), (hx, sy * (s["hw"] + 0.01), _top_z(s, hx) - 0.11),
+                              M["black trim"], bevel=0.008))
+        # hood shut lines, following the hood's slope
+        xa, xb = bxf + 0.08, 2.3
+        parts.append(_strip(f"{name}_hoodline{sy}", (xa, sy * (s["hw"] - 0.16), _top_z(s, xa) + 0.0005),
+                            (xb, sy * (s["hw"] - 0.16), _top_z(s, xb) + 0.0005), (0, 0.006, 0), (0, 0, 0.002), M["rubber"], bevel=0.0))
     # ---------------- wheels
     for ax in axles:
         for sy in (-1, 1):
@@ -295,10 +296,7 @@ def vehicle(name, kind):
         if p.parent is None:
             p.parent = holder
     holder["kind"] = kind
-    holder["parts"] = [p.name for p in parts]
-    holder["lamps_head"] = [p.name for p in lamps["head"]]
-    holder["lamps_tail"] = [p.name for p in lamps["tail"]]
-    holder["lights"] = {k: ([o.name for o in v] if isinstance(v, list) else v.name) for k, v in lights.items()}
+    REG[holder.name] = dict(kind=kind, parts=parts, head=lamps["head"], tail=lamps["tail"], lights=lights)
     return holder
 
 
@@ -349,7 +347,7 @@ def light_bar(name, z0):
 
 # ---------------------------------------------------------------- placing and lamp states
 def _children(holder):
-    return [bpy.data.objects[n] for n in holder["parts"] if n in bpy.data.objects]
+    return REG[holder.name]["parts"]
 
 
 def show(holder, visible):
@@ -379,7 +377,7 @@ def place(holder, x, y, heading_deg, ground):
     pitch = math.atan2(zf - zr, s["wb"])
     roll = math.atan2(zl - zrt, 2 * yw)
     zc = (zf + zr) / 2 - 0.012 + (zf - zr) / s["wb"] * (0 - (axles[0] + axles[1]) / 2)
-    holder.rotation_mode = "ZYX"
+    holder.rotation_mode = "XYZ"          # roll about the car's forward axis, pitch, then the heading
     holder.rotation_euler = (roll, -pitch, h)
     holder.location = (x, y, zc)
     for o in _children(holder):
@@ -389,16 +387,15 @@ def place(holder, x, y, heading_deg, ground):
 def set_lamps(holder, head=0.0, tail=0.0, beam=0.0, tailglow=0.0, bar=None):
     """head/tail: lens emission strengths (0 = off); beam: each headlight spot's energy (W); tailglow: the area
     light behind the tail lamps (W); bar (patrol): dict(blue_a, blue_b, white, side, lights) or None = off."""
-    for n in holder["lamps_head"]:
-        o = bpy.data.objects[n]
+    reg = REG[holder.name]
+    for o in reg["head"]:
         o.active_material = _lens(f"head lamp {holder.name}", "head lamp", head) if head > 0 else M["lens off"]
-    for n in holder["lamps_tail"]:
-        o = bpy.data.objects[n]
+    for o in reg["tail"]:
         o.active_material = _lens(f"tail lamp {holder.name}", "tail lamp", tail) if tail > 0 else M["tail off"]
-    lights = holder["lights"]
-    for n in lights.get("beam", []):
-        bpy.data.objects[n].data.energy = beam
-    bpy.data.objects[lights["tailglow"]].data.energy = tailglow
+    lights = reg["lights"]
+    for o in lights.get("beam", []):
+        o.data.energy = beam
+    lights["tailglow"].data.energy = tailglow
     if holder["kind"] == "patrol":
         b = bar or dict(blue_a=0.0, blue_b=0.0, white=0.0, side=0.0, lights=0.0)
         prefix = holder.name + "_mod_"
@@ -410,7 +407,7 @@ def set_lamps(holder, head=0.0, tail=0.0, beam=0.0, tailglow=0.0, bar=None):
             if o.name.startswith(holder.name + "_alley"):
                 o.active_material = _led("led white side", holder.name, b["side"])
         for key, lk in (("blue_a", "bar_blue_a"), ("blue_b", "bar_blue_b"), ("white", "bar_white")):
-            bpy.data.objects[lights[lk]].data.energy = b["lights"] * (b[key] / 60.0 if key != "white" else b[key] / 40.0)
+            lights[lk].data.energy = b["lights"] * (b[key] / 60.0 if key != "white" else b[key] / 40.0)
 
 
 def _lens(name, base, strength):

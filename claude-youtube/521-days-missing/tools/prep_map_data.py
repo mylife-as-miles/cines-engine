@@ -238,6 +238,11 @@ def size_of(path):
     return f"{path.stat().st_size / 1024:.0f} KB"
 
 
+def area_km2(ring, proj):
+    pts = [proj(lon, lat) for lon, lat in ring]
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+
+
 def region(raw, out):
     proj = LCC(-114.5, 43.5, 41.0, 46.0)
     box = (-128.0, -101.0, 36.0, 51.0)
@@ -247,13 +252,17 @@ def region(raw, out):
         p = f["properties"]
         if p.get("adm0_a3") not in ("USA", "CAN"):
             continue
-        rr = [poly[0] for poly in polys(f["geometry"]) if bbox_hit(poly[0], box)]
+        # islands drop out under an area (km2): offshore rocks along Oregon's coast, the San Juans and the rest of
+        # Puget Sound's islands, which read as noise when the map leans back at 06.05
+        least = 30 if p["name"] in FOCUS else 250
+        rr = [poly[0] for poly in polys(f["geometry"]) if bbox_hit(poly[0], box) and area_km2(poly[0], proj) >= least]
         if rr:
             feats.append((p["name"], rr))
-    tol = lambda ow: 0.25 if FOCUS & set(ow) else 0.8
+    tol = lambda ow: 0.25 if FOCUS & set(ow) else 1.1
     arcs, owners, refs = topology(feats, proj, tol)
-    lakes = lakes_of(load(raw, "ne_10m_lakes"), proj, box, max_rank=8, tol=0.12)
-    lakes += lakes_of(load(raw, "ne_10m_lakes_north_america"), proj, box, names={"Owyhee Reservoir", "Blackfoot Reservoir"}, tol=0.12)
+    # only the lakes that hold their shape at region scale (Natural Earth scalerank 5 or less): the Great Salt Lake,
+    # Utah Lake, Bear Lake (beside Garden City), Malheur ... small reservoirs read as noise at this scale
+    lakes = lakes_of(load(raw, "ne_10m_lakes"), proj, box, max_rank=5, tol=0.12)
     rivers = []
     for f in load(raw, "ne_10m_rivers_lake_centerlines"):
         p = f["properties"]

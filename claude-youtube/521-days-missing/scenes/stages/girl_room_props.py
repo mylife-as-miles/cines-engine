@@ -21,7 +21,8 @@ M = mt.M
 
 
 def props_materials():
-    mt.nylon("pack", (0.032, 0.035, 0.04))
+    mt.nylon("pack", (0.032, 0.035, 0.04), zipper=("Y", -0.024, "Z", 0.13, 1.0))
+    mt.nylon("pack_pocket", (0.032, 0.035, 0.04), zipper=("Z", 0.2, "Y", -1.0, -0.1))
     mt.nylon("pack_dark", (0.018, 0.019, 0.021), rough=0.7)
     mt.pbr("zip_metal", (0.05, 0.05, 0.052), rough=(0.3, 0.42), metal=0.9)
     mt.jacket("jacket", (0.06, 0.08, 0.115))
@@ -165,16 +166,16 @@ def jacket(chair_parts, extra=()):
     loc = ch.matrix_world.inverted() @ rail_top
 
     def keep(u, v):
-        body = abs(u) <= 0.24 and -0.55 <= v <= 0.5
+        body = abs(u) <= 0.24 and -0.53 <= v <= 0.53
         sleeve = abs(v) <= 0.095 - 0.025 * max(0.0, (abs(u) - 0.24) / 0.54) and abs(u) <= 0.78
         return body or sleeve
 
     mw = ch.matrix_world.copy()
 
     def place(u, v):
-        p = Vector((u, loc.y - v * 0.97, loc.z + 0.03 + 0.004 * math.sin(u * 13.0)))
+        p = Vector((u, loc.y + v * 0.97, loc.z + 0.03 + 0.004 * math.sin(u * 13.0)))
         return tuple(mw @ p)
-    ob = cloth_sheet("jacket", keep, (-0.8, 0.8), (-0.56, 0.52), 0.018, place, M["jacket"])
+    ob = cloth_sheet("jacket", keep, (-0.8, 0.8), (-0.54, 0.54), 0.018, place, M["jacket"])
     simulate(ob, list(chair_parts) + list(extra), 85, mass=0.25, tension=18.0, shear=6.0, bending=0.9, quality=8,
              dist=0.004, friction=14.0, air=1.5)
     soften(ob, 0.005, 1.0, 1)
@@ -213,22 +214,19 @@ def pillow(name, a=0.33, b=0.23, t=0.15, seed=1):
 
 
 def pillows():
-    """Two pillows propped against the headboard on the comforter, each a little different."""
+    """Two pillows propped against the headboard on the comforter, each a little different: each is turned and
+    tilted, then moved so its back presses 4 mm into the headboard's channels and its lowest point sinks 1.2 cm into
+    the comforter (a resting pillow squashes; a gap would read as floating)."""
     com = bpy.data.objects["comforter"]
     out = []
     for k, (cx, tilt, turn, seed) in enumerate(((1.925, 33.0, 2.0, 3), (2.575, 37.0, -3.0, 7))):
         p = pillow(f"pillow{k}", seed=seed, t=0.15 - 0.01 * k)
-        r = math.radians(90 - tilt)
-        rot = Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Rotation(r, 4, "X")
-        up = (rot @ Vector((0, 1, 0, 0))).to_3d()
-        nrm = (rot @ Vector((0, 0, 1, 0))).to_3d()
-        half_t = 0.07
-        # rest the bottom-back edge on the comforter, the top-back edge against the headboard's channels
-        y_head = st.HEADBOARD["y0"] - 0.004
-        ctop = _top_of(com, cx, 3.3)
-        c = Vector((cx, 0.0, 0.0))
-        c.y = y_head - (up * 0.23 - nrm * half_t).y
-        c.z = ctop + 0.004 - (-up * 0.23 - nrm * half_t).z
+        rot = Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Rotation(math.radians(90 - tilt), 4, "X")
+        pts = [rot @ v.co for v in p.data.vertices]
+        ymax = max(q.y for q in pts)
+        zmin = min(q.z for q in pts)
+        ctop = _top_of(com, cx, 3.25)
+        c = Vector((cx, st.HEADBOARD["y0"] + 0.004 - ymax, ctop - 0.012 - zmin))
         p.matrix_world = Matrix.Translation(c) @ rot
         out.append(p)
     return out
@@ -354,58 +352,31 @@ def backpack():
         pulls.append(st.span(f"pack_pull{k}", (px - 0.005, px + 0.005), (py - 0.002, py + 0.002), (pz - 0.035, pz), M["zip_metal"],
                              bevel=0.0012))
     parts = [body, pocket, *straps, loop, *pulls]
-    # lean back, turn, set down on the rug; flatten what goes below
+    # lean back, turn, set down on the rug; what would go below the rug is pressed flat onto it (the lean stays in
+    # the object transform, so the zips painted in object space follow the bag)
     lean = Matrix.Rotation(-math.radians(PACK["lean"]), 4, "X")
+    unlean = lean.inverted()
     place = Matrix.Translation((PACK["x"], PACK["y"], st.RUG["t"])) @ Matrix.Rotation(math.radians(PACK["turn"]), 4, "Z")
-    for o in parts:
-        if o.type == "CURVE":
-            o.matrix_world = place @ lean
-            continue
+    for o in (body, pocket):
         me = o.data
         for v in me.vertices:
             p = lean @ v.co
-            if o in (body, pocket):
-                if p.z < 0.03:
-                    p.z = max(0.0, p.z) ** 2 / 0.03 if p.z > 0 else 0.0
-            v.co = p
+            if p.z < 0.03:
+                p.z = max(0.0, p.z) ** 2 / 0.03
+            v.co = unlean @ p
         me.update()
-        o.matrix_world = place
-    for o in (body, pocket):
         o.modifiers.new("sub", "SUBSURF").levels = 1
-    for o in straps + pulls:
-        pass
-    # zips: the main compartment's round its sides and top, the pocket's across its top
-    _zip(body, "y", -0.026, 0.13)
-    _zip(pocket, "z", 0.205, -0.08)
+    pocket.data.materials[0] = M["pack_pocket"]
+    for o in parts:
+        o.matrix_world = place @ lean
     dec = bpy.data.meshes.new("pack_contact")
     dec.from_pydata([(-0.3, -0.3, 0), (0.3, -0.3, 0), (0.3, 0.3, 0), (-0.3, 0.3, 0)], [], [(0, 1, 2, 3)])
     d = bpy.data.objects.new("pack_contact", dec)
     bpy.context.scene.collection.objects.link(d)
     d.data.materials.append(M["contact_pack"])
-    d.matrix_world = place @ Matrix.Translation((0, 0.02, 0.0006))
+    d.matrix_world = place @ Matrix.Translation((0, 0.03, 0.0006))
     d.visible_shadow = False
     return parts
-
-
-def _zip(ob, axis, at, limit):
-    """Give a part of the backpack a zip: a band of the object (in its local frame before placing) along `axis` =
-    `at`, where the other coordinate passes `limit` — painted as dark tape with metal teeth through a second
-    material on the faces it crosses."""
-    zm = M.get("pack_zip")
-    if zm is None:
-        zm = mt.nylon("pack_zip", (0.014, 0.015, 0.016), rough=0.55)
-        nt = zm.node_tree
-        b = nt.nodes["Principled BSDF"]
-        b.inputs["Metallic"].default_value = 0.3
-    ob.data.materials.append(zm)
-    idx = len(ob.data.materials) - 1
-    lean_inv = Matrix.Rotation(math.radians(PACK["lean"]), 4, "X")
-    for p in ob.data.polygons:
-        c = lean_inv @ p.center
-        if axis == "y" and abs(c.y - at) < 0.0075 and c.z > limit:
-            p.material_index = idx
-        if axis == "z" and abs(c.z - at) < 0.008 and c.y < limit:
-            p.material_index = idx
 
 
 # ---------------------------------------------------------------- desk things
@@ -429,8 +400,8 @@ def cable():
     st.span("charger_relief", (0.978, 0.986), (st.R["y1"] - 0.043, st.R["y1"] - 0.035), (0.3, 0.31), M["plug"], bevel=0.001)
     # the plug: strain relief, housing, the metal tip
     pz = top + 0.0028
-    relief = st.cyl("cable_relief", 0.0028, 0.012, (tail.x + 0.006, py + 0.004, top + 0.0028), M["plug"],
-                    rot=(0, math.radians(90), 0), verts=16, r2=0.0021)
+    relief = st.cyl("cable_relief", 0.0021, 0.012, (tail.x + 0.006, py + 0.004, top + 0.0028), M["plug"],
+                    rot=(0, math.radians(90), 0), verts=16, r2=0.0028)
     housing = st.span("cable_plug", (tail.x + 0.011, plug_tip.x - 0.0065), (py + 0.004 - 0.0045, py + 0.004 + 0.0045),
                       (top, top + 0.0056), M["plug"], bevel=0.0018, seg=4)
     tip = st.span("cable_tip", (plug_tip.x - 0.0066, plug_tip.x), (py + 0.004 - 0.0042, py + 0.004 + 0.0042),

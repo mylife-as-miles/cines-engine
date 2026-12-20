@@ -305,6 +305,8 @@ def house():
     pr.rotation_euler = (ang, 0, 0)
     bx("porch_fascia", sx0 - 0.2, sx1 + 0.2, py0 - 0.17, py0 - 0.13, pz_front - 0.1, pz_front + 0.06, M["trim"], bevel=0.005)
     bx("porch_ceiling", sx0 - 0.15, sx1 + 0.15, py0 - 0.13, HY0, pz_front - 0.05, pz_front - 0.03, M["trim"])
+    # a plain coir mat on the stoop (no pattern, no word)
+    bx("door_mat", -2.42, -1.58, HY0 - 0.5, HY0 - 0.06, FOUND - 0.02, FOUND - 0.005, M["mat"], bevel=0.006)
     # porch light beside the door (off): a backplate, a short arm, a frosted globe
     lx = x1 + 0.32
     bx("porchlamp_plate", lx - 0.06, lx + 0.06, HY0 - 0.025, HY0, z0 + 1.55, z0 + 1.75, M["dark_metal"], bevel=0.006)
@@ -346,9 +348,9 @@ def basement():
     # the glow: the phone, never seen, lies low and to the left inside; a faint amber light, plus a weaker one near
     # the glass so a little of it falls out onto the ground in front
     li = bpy.data.lights.new("amber_glow", "POINT")
-    li.energy, li.color, li.shadow_soft_size = 42.0, mt.AMBER, 0.12
+    li.energy, li.color, li.shadow_soft_size = 30.0, mt.AMBER, 0.12
     lo = _link(bpy.data.objects.new("amber_glow", li))
-    lo.location = (2.35, 14.3, -1.2)
+    lo.location = (2.2, 12.9, -1.35)
     l2 = bpy.data.lights.new("amber_spill", "POINT")
     l2.energy, l2.color, l2.shadow_soft_size = 9.0, mt.AMBER, 0.1
     lo2 = _link(bpy.data.objects.new("amber_spill", l2))
@@ -619,10 +621,11 @@ def vegetation():
     tufts("sage_lot", sage, M["sage"], per=(40, 70), h=(0.25, 0.6), spread=0.16, lean=1.0, seed=3)
     # along the foundation: a fringe of dry grass against the concrete, and a little clump at the basement window
     edge = [(x, HY0 - rng.uniform(0.08, 0.6)) for x in rng.uniform(HX0, HX1, 80)
-            if not (STOOP[0] - 0.3 < x < STOOP[1] + 0.3)]
+            if not (STOOP[0] - 0.3 < x < STOOP[1] + 0.3) and not (BWIN[0] - 0.7 < x < BWIN[1] + 0.9)]
     tufts("grass_found", edge, M["grass"], per=(8, 16), h=(0.1, 0.35), spread=0.05, seed=4)
-    win = [(x, HY0 - rng.uniform(0.15, 0.9)) for x in rng.uniform(BWIN[0] - 0.6, BWIN[1] + 0.6, 26)]
-    tufts("grass_window", win, M["grass"], per=(12, 22), h=(0.12, 0.38), spread=0.05, seed=5)
+    # in front of the basement window: a few tufts in shade, read as blades against the glass (not a curtain)
+    win = [(x, HY0 - rng.uniform(0.2, 1.0)) for x in rng.uniform(BWIN[0] - 0.7, BWIN[1] + 0.9, 15)]
+    tufts("grass_window", win, M["grass_dark"], per=(6, 12), h=(0.12, 0.36), spread=0.05, seed=5)
     # the near verge across the road (the wide camera's foreground) and the verge on the house side
     south = _scatter(rng, -60, 40, -16, -ROAD_HW - SHOULDER - 0.1, 1.1, (road,))
     tufts("grass_south", south, M["grass"], per=(10, 22), h=(0.15, 0.5), spread=0.07, seed=6)

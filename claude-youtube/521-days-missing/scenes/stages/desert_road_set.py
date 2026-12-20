@@ -190,7 +190,7 @@ def road():
     nx = len(xs)
     for y in ys:
         for x in xs:
-            z = road_z(min(abs(x), ROAD_HW)) if abs(x) <= ROAD_HW + 1e-6 else -0.03
+            z = road_z(min(abs(x), ROAD_HW)) if abs(x) <= ROAD_HW + 1e-6 else -0.05
             V.append((x, y, z))
     for j in range(len(ys) - 1):
         for i in range(nx - 1):
@@ -413,8 +413,8 @@ def _density(x, y, near, far, r0, r1):
     for fx, y0, y1, _ in FOCI:
         yy = np.clip(y, y0, y1)
         d = np.minimum(d, np.hypot(np.maximum(0.0, np.abs(x) - 0.0) * 1.0, y - yy))
-    t = np.clip((d - r0) / (r1 - r0), 0.0, 1.0)
-    return near * (1 - t) + far * t, d
+    fall = near * np.minimum(1.0, (r0 / np.maximum(d, 1e-3)) ** 1.5)
+    return np.maximum(fall, far * (d < r1)), d
 
 
 def _sample(rng, x0, x1, y0, y1, dmax, dens_fn):
@@ -435,14 +435,14 @@ def vegetation():
     tuft_coll = _variants_collection("tuft variants", tufts)
 
     def sage_d(x, y):
-        dn, dist = _density(x, y, 0.26, 0.012, 140.0, 1500.0)
+        dn, dist = _density(x, y, 0.26, 0.004, 140.0, 1800.0)
         ax = np.abs(x)
         row = np.where(ax < 11.5, 0.0, np.where(ax < FENCE_X - 0.6, 0.18, 1.0))   # inside the fence: few, small
         patch = np.clip(0.75 + 0.6 * fbm(x, y, 35.0, 2, 41), 0.15, 1.3)
         return dn * row * patch
 
     def tuft_d(x, y):
-        dn, dist = _density(x, y, 0.9, 0.0, 60.0, 500.0)
+        dn, dist = _density(x, y, 0.9, 0.0, 70.0, 500.0)
         ax = np.abs(x)
         row = np.where(ax < 5.9, 0.0, np.where(ax < 6.6, 0.5, np.where(ax < FENCE_X + 1.5, 1.35, 0.55)))
         patch = np.clip(0.7 + 0.7 * fbm(x, y, 20.0, 2, 43), 0.05, 1.4)
@@ -532,7 +532,8 @@ def fences(barb_windows):
     for side in (-1, 1):
         ys = np.arange(-600.0, 3200.0, 5.0) + rng.uniform(-0.25, 0.25, 760)
         x = side * FENCE_X + rng.uniform(-0.08, 0.08, len(ys))
-        brace = (np.abs((ys + 100) % 200.0) < 2.6) | (np.abs((ys + 100) % 200.0) > 197.4)
+        kk = np.arange(len(ys))
+        brace = ((kk + (0 if side > 0 else 13)) % 40 == 20) | ((kk + (0 if side > 0 else 13)) % 40 == 21)
         tops = []
         for k, (xx, yy) in enumerate(zip(x, ys)):
             zg = float(terrain_z(xx, yy))
@@ -619,7 +620,7 @@ def delineators():
                 refl.data = refl_me
                 bpy.data.meshes.remove(old)
             refl.parent = post
-            refl.location = (0, ry * 0.0125, 1.25 / 2 - 0.12 + 0.94 - 1.25 / 2)
+            refl.location = (0, ry * 0.0125, 0.47)          # 0.9-1.06 m above the ground
             refl["glint"] = 0.0
             DELINEATORS.append((side, y, refl))
     print(f"ROAD delineators {len(DELINEATORS)}", flush=True)
@@ -679,7 +680,8 @@ def pole_line():
         S.append(1.0)
         I.append(k)
         h = hs[k]
-        tops.append([(x - (-0.95) * 0.0 + 0.95 * 1, y, zg + h - 0.34), (x + 0.3, y, zg + h - 0.34), (x - 0.95, y, zg + h - 0.34)])
+        # the crossarm runs along the pole's local Y; turned 90 degrees, local Y is world -X
+        tops.append([(x + 0.95, y, zg + h - 0.34), (x + 0.3, y, zg + h - 0.34), (x - 0.95, y, zg + h - 0.34)])
     OBJ["poles"] = instance_field("pole_field", coll, P, R, S, I)
     for w in range(3):
         pts = []

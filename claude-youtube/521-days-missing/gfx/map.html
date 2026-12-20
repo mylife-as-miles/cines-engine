@@ -108,40 +108,47 @@ function ground(ctx) {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 
-// The base map. drawOn: seconds since the outlines began to draw (01-11), or null (all drawn). In a tilt, lines fade
-// with distance (fog) so the far map sinks into the dark.
-function baseMap(ctx, t, o = {}) {
-  const on = o.drawOn, k = on == null ? 1 : 0;
-  const fadeIn = (a, b) => on == null ? 1 : span(on, a, b);
-  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  // graticule
-  ctx.strokeStyle = COLD(0.045 * fadeIn(0.2, 1.4)); ctx.lineWidth = 1;
+// The base map. drawOn: seconds since the map began to draw (01-11), or null (all drawn). It draws on as a cold light
+// front spreading out from Garden City (Utah first, then Idaho, Oregon last): everything inside the front is drawn,
+// and the state lines inside a narrow band at the front burn a little brighter as it passes.
+const FRONT = on => 2300 * glide(ramp(on, 0.22, 1.95));
+function baseLayers(ctx, fade = 1) {
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.strokeStyle = COLD(0.045 * fade); ctx.lineWidth = 1;                       // graticule
   for (const g of GRAT) ctx.stroke(pathOf(scr(g)));
-  // land: every state a breath lighter than the ground, the three a little more
-  const fill = fadeIn(0.5, 1.6);
-  for (const s in STATES) { const focus = s === 'Utah' || s === 'Idaho' || s === 'Oregon';
-    ctx.fillStyle = `rgba(130,155,182,${(focus ? 0.075 : 0.035) * fill})`;
+  for (const s in STATES) { const focus = s === 'Utah' || s === 'Idaho' || s === 'Oregon';   // land: the three a breath lighter
+    ctx.fillStyle = `rgba(130,155,182,${(focus ? 0.085 : 0.032) * fade})`;
     for (const r of STATES[s]) ctx.fill(pathOf(scr(r), true)); }
-  // lakes: darker than land, a thin cold shore
-  const lk = fadeIn(0.7, 1.7);
-  for (const l of LAKES) for (const r of l.rings) { const p = pathOf(scr(r), true);
-    ctx.fillStyle = `rgba(${GND},${0.85 * lk})`; ctx.fill(p, 'evenodd'); ctx.strokeStyle = COLD(0.30 * lk); ctx.lineWidth = 1; ctx.stroke(p); }
-  // rivers
-  ctx.strokeStyle = COLD(0.13 * lk); ctx.lineWidth = 1;
+  for (const l of LAKES) for (const r of l.rings) { const p = pathOf(scr(r), true);   // lakes: darker than land, a thin shore
+    ctx.fillStyle = `rgba(${GND},${0.5 * fade})`; ctx.fill(p, 'evenodd'); ctx.strokeStyle = COLD(0.26 * fade); ctx.lineWidth = 1; ctx.stroke(p); }
+  ctx.strokeStyle = COLD(0.12 * fade); ctx.lineWidth = 1;                         // rivers
   for (const r of RIVERS) for (const ln of r.lines) ctx.stroke(pathOf(scr(ln)));
-  // neighbours' borders and coasts: faint
-  ctx.strokeStyle = COLD(0.22 * fadeIn(0.5, 1.5)); ctx.lineWidth = 1.05;
+  ctx.strokeStyle = COLD(0.22 * fade); ctx.lineWidth = 1.05;                      // the neighbours' borders and coasts
   for (const a of NEIGH_ARCS) ctx.stroke(pathOf(scr(a.pts)));
-  // Utah, Idaho, Oregon: thin cold light; drawn on in turn (Utah first) at 01-11
-  ctx.strokeStyle = COLD(0.74); ctx.lineWidth = 1.45;
-  for (const a of FOCUS_ARCS) {
-    if (on == null) { ctx.stroke(pathOf(scr(a.pts))); continue; }
-    const t0 = 0.04 + 0.22 * a.who, f = sm((on - t0) / 1.05);
-    if (f <= 0) continue;
-    const [p, h] = partial(scr(a.pts), f); ctx.stroke(p);
-    if (f < 1) glowDot(ctx, h[0], h[1], 16, COLD_RGB, 0.35 * (1 - f));
-  }
-  ctx.restore();
+  ctx.strokeStyle = COLD(0.74 * fade); ctx.lineWidth = 1.45;                      // Utah, Idaho, Oregon
+  for (const a of FOCUS_ARCS) ctx.stroke(pathOf(scr(a.pts)));
+}
+const OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H;
+function baseMap(ctx, t, o = {}) {
+  const on = o.drawOn;
+  if (on == null) { ctx.save(); baseLayers(ctx); ctx.restore(); return; }
+  const [gx, gy] = proj(...K('garden_city')), r = FRONT(on), soft = 220;
+  if (r <= 1) return;
+  // everything inside the front, its edge soft (drawn off screen, then masked by a radial ramp)
+  const g = OFF.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  g.save(); baseLayers(g); g.restore();
+  const m = g.createRadialGradient(gx, gy, Math.max(0, r - soft), gx, gy, r); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, W, H);
+  ctx.drawImage(OFF, 0, 0);
+  // the front itself: the state lines brighter in a band just inside it, gone by 2.05 s
+  const k = 1 - span(on, 1.35, 2.05), band = 150;
+  if (k > 0) { g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.save(); g.lineJoin = 'round';
+    g.strokeStyle = COLD(0.95); g.lineWidth = 2.1; g.shadowColor = COLD(0.9); g.shadowBlur = 9;
+    for (const a of FOCUS_ARCS) g.stroke(pathOf(scr(a.pts))); g.restore();
+    const b = g.createRadialGradient(gx, gy, Math.max(0, r - band - soft * 0.5), gx, gy, r);
+    b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(0.75, `rgba(0,0,0,${0.85 * k})`); b.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = b; g.fillRect(0, 0, W, H);
+    ctx.drawImage(OFF, 0, 0); }
 }
 
 // Points (screen px sizes). kind: pin (Garden City: a dot and a ring), cold (a plain cold point), amber (the live
@@ -225,8 +232,9 @@ function arc(ctx, R) {
 
 // 07.07's soft zone: a cold haze over eastern Oregon, its centre deliberately off the town, no point and no name;
 // 08.06 tightens it onto Huntington (r -> 0).
-const ZONE_C = () => { const h = K('huntington'); return [h[0] - 34, h[1] - 22]; };
-const ZONE_R = 118;
+const ZONE_C = () => { const h = K('huntington'); return [h[0] - 30, h[1] + 4]; };
+const ZONE_R = 100;
+const ZONEF = [18, 56, 1.9];                           // 07-16, 08-14: TWO lowered so the whole zone sits in frame
 function zone(ctx, Z, t) {
   if (Z.a <= 0) return;
   const c = proj(Z.c[0], Z.c[1]), R = Z.r * CAM.z * (1 + 0.025 * Math.sin(t * 1.7));
@@ -242,9 +250,18 @@ function zone(ctx, Z, t) {
 
 // 06.05: Oregon's outline in faint amber (the one time a border carries the signal)
 function oregonAmber(ctx, k) {
-  if (k <= 0) return; ctx.save(); ctx.lineJoin = 'round'; ctx.shadowColor = AMB(0.8); ctx.shadowBlur = 16;
-  ctx.strokeStyle = AMB(0.5 * k); ctx.lineWidth = 1.7; for (const r of OREGON) ctx.stroke(pathOf(scr(r), true));
+  if (k <= 0) return; ctx.save(); ctx.lineJoin = 'round';
+  // the cold border under it goes first (Idaho's own copy of the line runs a pixel beside Oregon's)
+  ctx.strokeStyle = `rgba(${GND},${0.9 * k})`; ctx.lineWidth = 4.5; for (const r of OREGON) ctx.stroke(pathOf(scr(r), true));
+  ctx.shadowColor = AMB(0.8); ctx.shadowBlur = 16;
+  ctx.strokeStyle = AMB(0.62 * k); ctx.lineWidth = 1.7; for (const r of OREGON) ctx.stroke(pathOf(scr(r), true));
   ctx.shadowBlur = 0; ctx.fillStyle = AMB(0.035 * k); for (const r of OREGON) ctx.fill(pathOf(scr(r), true)); ctx.restore();
+}
+// 06.05: as the map leans back its far edge sinks into the dark (Washington, Canada), so the eye stays on Oregon
+function distance(ctx, k) {
+  const g = ctx.createLinearGradient(0, 0, 0, CAM.py * 0.86);
+  g.addColorStop(0, `rgba(${GND},${0.88 * k})`); g.addColorStop(0.55, `rgba(${GND},${0.5 * k})`); g.addColorStop(1, `rgba(${GND},0)`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, CAM.py * 0.86);
 }
 // 06.05: the line that leaves Oregon by rising out of the map plane, straight up into the dark, toward no place
 function riseLine(ctx, top) {
@@ -299,10 +316,11 @@ const SETTLE = () => [GC()[0], GC()[1] + 6, 3.9];        // 01-29 lands here; 01
 const SLIDE_T = 4.0, CLOSE_T = 3.4;
 
 const SCENES = {
-  // 01-11 "She disappeared from Utah": the three states draw on, Utah first; Garden City's pin; UTAH, GARDEN CITY.
+  // 01-11 "She disappeared from Utah": Garden City's pin lands in the dark, then the map draws on outward from it in a
+  // cold light front (Utah, then Idaho, Oregon last); GARDEN CITY, then UTAH.
   utah: t => { const fr = [80 - 15 * t, 210, 1.5 * Math.exp(PUSH * t)];
-    return { cam: fr, drawOn: t, pts: [{ at: GC(), kind: 'pin', land: t - 0.95 }],
-      labels: [['GARDEN CITY', GC(), 34, 17, 1.15, 'l'], ['UTAH', [232, 332], 0, 0, 1.3, 'c']] }; },
+    return { cam: fr, drawOn: t, pts: [{ at: GC(), kind: 'pin', land: t - 0.12 }],
+      labels: [['GARDEN CITY', GC(), 34, 17, 0.6, 'l'], ['UTAH', [330, 362], 0, 0, 1.25, 'c']] }; },
   // 01-12 "a house in Oregon": the map travels west across Idaho; a small amber point waits in eastern Oregon.
   west: t => { const fr = moveTo([40, 170, 1.45], [-262, 40, 1.56], glide(ramp(t, 0.1, 2.35)));
     return { cam: [fr[0], fr[1], fr[2] * Math.exp(PUSH * t)],
@@ -346,13 +364,13 @@ const SCENES = {
       orAmber: span(t, 0.15, 0.95), rise: Math.pow(ramp(t, 1.25, 4.3), 1.6) * 2600,
       pts: [{ at: GC(), kind: 'pin' }, { at: HU(), kind: 'amber', pulse: 1 - span(t, 1.0, 1.6) }] }; },
   // 07-16 'possible location': a soft cold zone over eastern Oregon, no point, no town; the ruler dissolves into it
-  zone: t => ({ cam: pushAt(TWO, ZONE_C(), t, Math.log(1.02) / 3.4), ruler: { f: 1, fadeR: ZONE_R * TWO[2] * 0.9 },
+  zone: t => ({ cam: pushAt(ZONEF, ZONE_C(), t, Math.log(1.02) / 3.4), ruler: { f: 1, fadeR: ZONE_R * ZONEF[2] * 0.9 },
     zone: { c: ZONE_C(), r: ZONE_R, a: span(t, 0.1, 1.0) }, pts: [{ at: GC(), kind: 'pin' }] }),
   // 08-04 'taken from Utah to Oregon': the plain cold arc redraws fast between the two points; static
   arc_redraw: t => ({ cam: ARCF, arc: { f: oExpo(ramp(t, 0.15, 0.95)), dir: -1 }, pts: [{ at: PE(), kind: 'cold' }, { at: HU(), kind: 'cold' }] }),
   // 08-14 the zone tightens to one point; the ruler reaches it and turns amber from Oregon to Utah; HUNTINGTON, OREGON
   verify: t => { const k = glide(ramp(t, 0.2, 1.3)), zc = ZONE_C(), h = HU();
-    return { cam: pushAt(TWO, HU(), t, Math.log(1.03) / 4), ruler: { f: 1, fadeR: ZONE_R * TWO[2] * 0.9 * (1 - k), amber: glide(ramp(t, 1.35, 2.7)) },
+    return { cam: pushAt(ZONEF, HU(), t, Math.log(1.03) / 4), ruler: { f: 1, fadeR: ZONE_R * ZONEF[2] * 0.9 * (1 - k), amber: glide(ramp(t, 1.35, 2.7)) },
       zone: { c: [mix(zc[0], h[0], k), mix(zc[1], h[1], k)], r: ZONE_R * (1 - k), a: 1 - span(t, 1.0, 1.35) },
       pts: [{ at: GC(), kind: 'pin' }, { at: h, kind: 'amber', land: t - 1.12, pulse: 1, p0: 1.2 }],
       labels: [['HUNTINGTON, OREGON', h, -24, -44, 1.95, 'l']] }; },
@@ -368,7 +386,7 @@ const SCENES = {
   dates: t => { const p = P(), d1 = p.d1 ?? 0.9, d2 = p.d2 ?? 2.4;
     return { cam: [TWO[0] - 8 * t, TWO[1], TWO[2] * Math.exp(PUSH * 0.5 * t)], ruler: { f: 1 },
       pts: [{ at: GC(), kind: 'pin' }, { at: HU(), kind: 'pin' }],
-      labels: [['MAY 29, 2025', GC(), 0, 84, d1, 'c', 'date'], ['NOVEMBER 1, 2026', HU(), 0, 86, d2, 'c', 'date']] }; },
+      labels: [['MAY 29, 2025', GC(), 0, 84, d1, 'c', 'date'], ['NOVEMBER 1, 2026', HU(), 16, 86, d2, 'r', 'date']] }; },
 };
 const SHOT = { '01-11': 'utah', '01-12': 'west', '01-28': 'oregon_close', '01-29': 'slide', '01-30': 'settle', '02-14': 'huntington',
   '02-15': 'huntington_close', '02-18': 'arc_in', '02-19': 'arc_end', '02-32': 'arc_out', '03-14': 'ruler', '04-14': 'ruler_hold',
@@ -384,6 +402,7 @@ window.draw = (mode, t) => {
   ground(ctx); setCam(S.cam, S.camo || {});
   baseMap(ctx, t, { drawOn: S.drawOn ?? null });
   if (S.orAmber) oregonAmber(ctx, S.orAmber);
+  if (CAM.tilt) distance(ctx, CAM.tilt / 0.92);
   if (S.zone) zone(ctx, S.zone, t);
   if (S.ruler) ruler(ctx, S.ruler, t);
   if (S.arc) arc(ctx, S.arc);

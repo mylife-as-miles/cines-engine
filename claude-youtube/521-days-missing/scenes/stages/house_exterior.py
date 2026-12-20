@@ -72,7 +72,7 @@ CAMERAS = {
                      beat="ch03 03-03"),
     "window": dict(loc=(3.55, 10.7, 0.22), aim=(3.0, 12.05, 0.3), lens=50, shift_y=0.0, focus="bwin_glass", fstop=2.8,
                    beat="ch01 01-14, ch03 03-05, ch04 split plates, ch05 05-07, ch06 06-13"),
-    "door": dict(loc=(-2.0, 6.0, 1.6), aim=(-2.0, 12.0, 1.6), lens=40, shift_y=0.02, focus="door_leaf", fstop=5.6,
+    "door": dict(loc=(-2.0, 6.0, 1.25), aim=(-2.0, 12.0, 1.25), lens=40, shift_y=0.093, focus="door_leaf", fstop=5.6,
                  beat="ch01 01-22, ch02 02-11, ch03 03-04, ch09 09-02 night / 09-03 afternoon match cut"),
     "high": dict(loc=(-27.0, -24.0, 22.0), aim=(3.0, 13.5, 0.5), lens=40, shift_y=0.0, focus=None, fstop=8.0,
                  beat="ch01 01-13, ch03 03-07, ch05 05-04 / 05-08, ch08 08-15"),
@@ -84,7 +84,7 @@ PATROL_B = (4.6, -1.6, 0.035, 14.0)
 
 
 MOON = 1.25
-MOON_TRIM = {"high": 0.5}                  # the high frame: the lot isolated in the dark, so the moon is low
+MOON_TRIM = {"high": 0.5, "road_far": 0.75}   # the high and far frames: the lot isolated in the dark
 
 
 def which_camera():

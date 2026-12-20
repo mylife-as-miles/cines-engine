@@ -733,6 +733,37 @@ def _keep_verts(me, keep):
     bm.free()
 
 
+def _subdivide_keep_weights(me):
+    """Split every edge once (finer cloth for folds). bmesh leaves the new vertices without bone weights, so each
+    takes the mean weights of its weighted neighbours (edge midpoints first, then face centres)."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    dl = bm.verts.layers.deform.verify()
+    old = set(bm.verts)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)
+    todo = [v for v in bm.verts if v not in old and len(v[dl]) == 0]
+    while todo:
+        done = {}
+        for v in todo:
+            nb = [e.other_vert(v) for e in v.link_edges]
+            nb = [u for u in nb if len(u[dl]) > 0]
+            if not nb:
+                continue
+            acc = {}
+            for u in nb:
+                for g, w in u[dl].items():
+                    acc[g] = acc.get(g, 0.0) + w / len(nb)
+            done[v] = acc
+        if not done:
+            break
+        for v, acc in done.items():
+            for g, w in acc.items():
+                v[dl][g] = w
+        todo = [v for v in todo if v not in done]
+    bm.to_mesh(me)
+    bm.free()
+
+
 def _set_attr(me, name, values):
     a = me.attributes.get(name) or me.attributes.new(name, "FLOAT", "POINT")
     a.data.foreach_set("value", values)
@@ -821,11 +852,7 @@ def _hoodie(holder, garment="male_casualsuit02", rgb=TEEN_TOP):
     top, trousers = _split_top(holder, garment)
     rig = rigged.rig_of(holder)
     me = top.data
-    bm = bmesh.new()
-    bm.from_mesh(me)
-    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)
-    bm.to_mesh(me)
-    bm.free()
+    _subdivide_keep_weights(me)
     mw = top.matrix_world.copy()
     inv = mw.inverted()
     P = [mw @ v.co for v in me.vertices]
@@ -841,25 +868,27 @@ def _hoodie(holder, garment="male_casualsuit02", rgb=TEEN_TOP):
     shoulder_z = joints["L"][0].z
 
     def on_arm(p, k):
+        """The point's projection on the upper-arm and on the forearm line: [(arc length, foot, axis), ...]."""
         S, E, W = joints[k]
-        best = None
-        for a, b, s0, lo, hi in ((S, E, 0.0, -0.06, None), (E, W, (E - S).length, 0.0, 0.12)):
+        out = []
+        for a, b, s0, lo, hi in ((S, E, 0.0, -0.06, 0.04), (E, W, (E - S).length, -0.04, 0.12)):
             ab = b - a
             L = ab.length
             u = ab / L
-            t = (p - a).dot(u)
-            t = max(lo, min(L + (hi or 0.0), t))
-            c = a + u * t
-            d = (p - c).length
-            if best is None or d < best[0]:
-                best = (d, s0 + t, c, u)
-        return best
+            t = max(lo, min(L + hi, (p - a).dot(u)))
+            out.append((s0 + t, a + u * t, u))
+        return out
 
     # --- the sleeves' frame: arc length from the shoulder, the cuff's end, the angle round the arm
     wa = [max(a, b) for a, b in zip(wl, wr)]
+    fore = lambda k: [f"DEF-forearm.{k}", f"DEF-forearm.{k}.001", f"DEF-hand.{k}"]
+    wfl, wfr = _vg_weights(top, fore("L")), _vg_weights(top, fore("R"))
     side = ["L" if p.x > 0 else "R" for p in P]
+    wf = [(fl if k == "L" else fr) / max(1e-6, w) for fl, fr, k, w in zip(wfl, wfr, side, wa)]
     arm = [on_arm(p, k) if w > 0.2 else None for p, k, w in zip(P, side, wa)]
-    s_end = {k: max((a[1] for a, kk, w in zip(arm, side, wa) if a and kk == k and w > 0.6), default=0.5) for k in "LR"}
+    pick = lambda i: arm[i][1] if wf[i] > 0.5 else arm[i][0]
+    s_end = {k: max((pick(i)[0] for i in range(n) if arm[i] and side[i] == k and wa[i] > 0.6), default=0.5)
+             for k in "LR"}
     L_up = {k: (joints[k][1] - joints[k][0]).length for k in "LR"}
 
     # --- the torso's frame: a centre line per height, polar angle round it, and the straight hang
@@ -940,30 +969,35 @@ def _hoodie(holder, garment="male_casualsuit02", rgb=TEEN_TOP):
         cuff = 0.0
         if b > 0.0 and arm[i] is not None:
             k = side[i]
-            d, s, c, u = arm[i]
-            rv = p - c
-            r = rv.length
-            rh = rv / r if r > 1e-6 else Vector((0, 0, -1))
-            f = Vector((0, -1, 0)) - u * (-u.y)
-            f.normalize()
-            sd = u.cross(f)
-            phi = math.atan2(rh.dot(sd), rh.dot(f))
             L = s_end[k]
-            sc = L - s                                   # distance from the cuff's edge
-            ease = 0.017 + 0.010 * _ss(0.2 * L, 0.85 * L, s)
-            cuff = 1 - _ss(0.048, 0.072, sc)
-            ease = ease * (1 - cuff) + 0.0035 * cuff
-            stack = _ss(0.055, 0.085, sc) * (1 - _ss(0.15, 0.23, sc))
-            ring = math.sin(2 * math.pi * s / 0.034 + 1.3 * math.sin(phi + 0.7) + 0.6 * math.sin(2 * phi))
-            fold = 0.006 * stack * max(0.0, ring) ** 1.5
-            crook = max(0.0, math.cos(phi - (0.6 if k == "L" else -0.6)))
-            elbow = math.exp(-((s - L_up[k]) / 0.055) ** 2)
-            fold += 0.0045 * elbow * crook * max(0.0, math.sin(2 * math.pi * s / 0.026 + 2.0 * phi)) ** 1.3
-            fold += 0.0022 * math.sin(2 * math.pi * s / 0.085 + 2.0 * phi + 0.4) * _ss(0.05, 0.14, s) * (1 - cuff)
-            seam = -0.0016 * math.exp(-((s - 0.045) / 0.004) ** 2)  # dropped shoulder seam
-            q_s = c + rh * (r + ease + fold + seam)
-            if sc < 0.035:                               # cuffs a little long, over the backs of the hands
-                q_s += u * 0.016 * (1 - sc / 0.035)
+            qs = []
+            for s, c, u in arm[i]:
+                rv = p - c
+                r = rv.length
+                rh = rv / r if r > 1e-6 else Vector((0, 0, -1))
+                f = Vector((0, -1, 0)) - u * (-u.y)
+                f.normalize()
+                phi = math.atan2(rh.dot(u.cross(f)), rh.dot(f))
+                sc = L - s                               # distance from the cuff's edge
+                ease = 0.017 + 0.010 * _ss(0.2 * L, 0.85 * L, s)
+                cf = 1 - _ss(0.048, 0.072, sc)
+                ease = ease * (1 - cf) + 0.0035 * cf
+                stack = _ss(0.055, 0.085, sc) * (1 - _ss(0.15, 0.23, sc))
+                ring = math.sin(2 * math.pi * s / 0.034 + 1.3 * math.sin(phi + 0.7) + 0.6 * math.sin(2 * phi))
+                fold = 0.006 * stack * max(0.0, ring) ** 1.5
+                crook = max(0.0, math.cos(phi - (0.6 if k == "L" else -0.6)))
+                elbow = math.exp(-((s - L_up[k]) / 0.055) ** 2)
+                fold += 0.0045 * elbow * crook * max(0.0, math.sin(2 * math.pi * s / 0.026 + 2.0 * phi)) ** 1.3
+                fold += 0.0022 * math.sin(2 * math.pi * s / 0.085 + 2.0 * phi + 0.4) * _ss(0.05, 0.14, s) * (1 - cf)
+                seam = -0.0016 * math.exp(-((s - 0.045) / 0.004) ** 2)  # dropped shoulder seam
+                q = c + rh * (r + ease + fold + seam)
+                if sc < 0.035:                           # cuffs a little long, over the backs of the hands
+                    q += u * 0.016 * (1 - sc / 0.035)
+                qs.append((q, cf, phi, sc))
+            t = _ss(0.3, 0.7, wf[i])
+            q_s = qs[0][0].lerp(qs[1][0], t)
+            _, cuff, phi, sc = qs[1] if t > 0.5 else qs[0]
+            cuff = qs[0][1] * (1 - t) + qs[1][1] * t
             hand_w[k][i] = 0.4 * (1 - _ss(0.0, 0.05, sc)) * b
             if b >= 0.5:
                 rib_c[i], rib_s[i], rib_n[i] = math.cos(phi), math.sin(phi), 72.0
@@ -982,6 +1016,18 @@ def _hoodie(holder, garment="male_casualsuit02", rgb=TEEN_TOP):
         for i, w in enumerate(hand_w[k]):
             if w > 0.001:
                 g.add([i], w, "ADD")
+        # the hem follows the hips, not the thighs: seated, thigh weights would drag it out into a skirt
+        pel = top.vertex_groups.get(f"DEF-pelvis.{k}") or top.vertex_groups.new(name=f"DEF-pelvis.{k}")
+        for gname in (f"DEF-thigh.{k}", f"DEF-thigh.{k}.001", f"DEF-knee-helper.{k}"):
+            tg = top.vertex_groups.get(gname)
+            if tg is None:
+                continue
+            for v in me.vertices:
+                for e in v.groups:
+                    if e.group == tg.index and e.weight > 0:
+                        pel.add([v.index], e.weight, "ADD")
+                        break
+            top.vertex_groups.remove(tg)
     _set_attr(me, "rib", rib)
     _set_attr(me, "rib_c", rib_c)
     _set_attr(me, "rib_s", rib_s)
@@ -1000,11 +1046,9 @@ def _hoodie(holder, garment="male_casualsuit02", rgb=TEEN_TOP):
     _plain(tm)
     trousers.data.materials.clear()
     trousers.data.materials.append(tm)
-    # modifiers: rig, kept outside the body, a little thickness, then smooth
-    body = bpy.data.objects[holder["body"]]
+    # modifiers: rig, a little thickness, then smooth. (No shrinkwrap onto the body: MPFB masks the skin under the
+    # outfit away, so nothing can poke through, and a shrinkwrap would snap the cloth to the edges of those holes.)
     sub = next((m for m in top.modifiers if m.type == "SUBSURF"), None)
-    sw = top.modifiers.new("keep outside", "SHRINKWRAP")
-    sw.target, sw.wrap_method, sw.wrap_mode, sw.offset = body, "NEAREST_SURFACEPOINT", "OUTSIDE", 0.004
     so = top.modifiers.new("cloth", "SOLIDIFY")
     so.thickness, so.offset, so.use_rim, so.use_even_offset = 0.0045, -1.0, True, False
     if sub is not None:
@@ -1047,27 +1091,29 @@ def _hood(holder, hoodie, mat):
         c = [p.y for p in hp if abs(p.z - z) < 0.012 and abs(p.x) < 0.05]
         return max(c) if c else nape + 0.05
 
-    zt = crown + 0.024
-    ycap = cyh + 0.028
-    keys = [  # z, half-width, front, widest at, back
-        (crown - 0.012, W + 0.011, N + 0.004, cyh + 0.006, B + 0.031),
-        (eye_z + 0.045, W + 0.023, N - 0.075, N + 0.036, B + 0.038),
-        (eye_z - 0.035, W + 0.021, N - 0.075, N + 0.032, B + 0.041),
-        (chin + 0.004, W + 0.010, N - 0.036, N + 0.042, B + 0.037),
-        (chin - 0.032, W + 0.017, throat - 0.034, (throat + nape) / 2, nape + 0.048),
-        (neckline - 0.03, W + 0.036, throat - 0.03, (throat + nape) / 2 + 0.01, hoodie_back(neckline - 0.03) + 0.006),
-        (neckline - 0.09, W + 0.058, throat - 0.03, (throat + nape) / 2 + 0.02, hoodie_back(neckline - 0.09) + 0.006),
+    zt = crown + 0.023
+    ycap = cyh + 0.03                                   # the apex sits a little behind the crown
+    z_eq = eye_z + 0.02                                 # the widest ring; above it a full dome
+    z_neck = min(chin - 0.058, neckline - 0.03)
+    keys = [  # z, half-width, front, widest at, back (descending z); the lower rings sit just inside the hoodie so
+        # the keep-outside wrap lays them onto the shoulders and the upper back (the hood falls onto them)
+        (z_eq, W + 0.025, N - 0.075, cyh - 0.008, B + 0.039),
+        (eye_z - 0.035, W + 0.024, N - 0.075, cyh - 0.006, B + 0.041),
+        (chin + 0.004, W + 0.019, N - 0.036, cyh - 0.002, B + 0.038),
+        (chin - 0.028, W + 0.031, throat - 0.034, (throat + nape) / 2, nape + 0.05),
+        (z_neck, W + 0.050, throat - 0.03, (throat + nape) / 2 + 0.01, hoodie_back(z_neck) + 0.002),
+        (z_neck - 0.06, W + 0.075, throat - 0.03, (throat + nape) / 2 + 0.02, hoodie_back(z_neck - 0.06)),
     ]
-    z1 = keys[0][0]
 
     def ring_at(z):
-        if z > z1:
-            f = math.sqrt(max(0.0, 1 - ((z - z1) / (zt - z1)) ** 2))
+        if z > z_eq:
+            t = min(1.0, (z - z_eq) / (zt - z_eq))
+            f = (1 - t ** 2.5) ** 0.4                   # a full dome, not a bucket
             rx, yf, ym, yb = keys[0][1:]
-            return rx * f, ycap - (ycap - yf) * f, ycap - (ycap - ym) * f, ycap + (yb - ycap) * f
+            return (rx * f, ycap - (ycap - yf) * f ** 3, ycap - (ycap - ym) * f, ycap + (yb - ycap) * f)
         return _lerp_keys(keys, z)
 
-    zb_front, zb_side, zb_back = chin - 0.065, neckline - 0.03, neckline - 0.088
+    zb_front, zb_side, zb_back = chin - 0.065, z_neck, z_neck - 0.058
 
     def z_bot(th):
         a = abs(th)
@@ -1112,8 +1158,6 @@ def _hood(holder, hoodie, mat):
         if abs(th) > 1.9:
             w = math.exp(-((z - (chin - 0.01)) / 0.045) ** 2)
             d += 0.0065 * w * (max(0.0, math.sin(6.5 * th + 1.1)) ** 1.4 - 0.25)
-        if abs(x) > W and chin - 0.02 < z < eye_z + 0.05:
-            d += 0.0028 * math.sin(2 * math.pi * y / 0.065 + 18 * z) * _ss(W, W + 0.015, abs(x))
         vert.co += vert.normal * d
     # the face opening: the kept side of three planes, most forward at the nose (edge seen from the side: a C)
     planes = []
@@ -1139,6 +1183,7 @@ def _hood(holder, hoodie, mat):
     head_g, neck_g, chest_g = (hood.vertex_groups.new(name=b) for b in TEEN_SPINE)
     rim_g = hood.vertex_groups.new(name="rim")
     drape_g = hood.vertex_groups.new(name="drape")
+    skull_g = hood.vertex_groups.new(name="skull")
     for v in me.vertices:
         z = v.co.z
         wh = _ss(chin - 0.02, chin + 0.03, z)
@@ -1150,14 +1195,13 @@ def _hood(holder, hoodie, mat):
         dist = -max(nrm.dot(v.co - p0) for p0, nrm in planes)
         rim_g.add([v.index], 1 - _ss(0.0, 0.026, dist), "REPLACE")
         drape_g.add([v.index], drape[v.index], "REPLACE")
+        skull_g.add([v.index], _ss(chin - 0.03, chin, z), "REPLACE")
     am = hood.modifiers.new("rig", "ARMATURE")
     am.object = rig
-    lay = hood.modifiers.new("lie on the hoodie", "SHRINKWRAP")
-    lay.target, lay.wrap_method, lay.wrap_mode, lay.offset = hoodie, "NEAREST_SURFACEPOINT", "OUTSIDE_SURFACE", 0.003
-    lay.vertex_group = "drape"
-    for target, off in ((hoodie, 0.004), (body, 0.014)):
+    for target, off, group in ((hoodie, 0.004, ""), (body, 0.014, "skull")):
         sw = hood.modifiers.new("keep outside", "SHRINKWRAP")
         sw.target, sw.wrap_method, sw.wrap_mode, sw.offset = target, "NEAREST_SURFACEPOINT", "OUTSIDE", off
+        sw.vertex_group = group   # the body only round the head: its skin under the outfit is masked away
     sm = hood.modifiers.new("ease", "SMOOTH")
     sm.factor, sm.iterations = 0.4, 2
     roll = hood.modifiers.new("rolled hem", "DISPLACE")

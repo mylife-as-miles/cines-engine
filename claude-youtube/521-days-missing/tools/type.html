@@ -36,7 +36,7 @@ html,body{margin:0;background:transparent}canvas{display:block}
 //            [shade=1] (a soft dark ellipse under it for a bright plate) [bt=<s>: the lines under the main line wait
 //            this long more, so a place can rise as it is spoken]. The block is in by 0.95 s (22 frames).
 //   legal    the legal steps, rising over the plate's dark edge: a=NOV 2 — COMPLAINT FILED [prev=<the step before,
-//            dimmed above it>] [at=<s the step starts rising, 0.15>] [size=58] [pos=bl] [x] [y] [shade=1].
+//            dimmed above it, rising first>] [at=<s the step starts rising; 0.15, or 0.45 after a prev>] [size=58] [pos=bl] [x] [y] [shade=1].
 //   counter  the day counter: to=521 [unit=DAYS MISSING, unit= for the number alone] [size=210] [nw=<numeral
 //            weight, 720>] [pos=c] [x] [y] [shade=1] and its beats, all on one clock so a counter that runs over
 //            several shots is one function of t (render each shot with in=<its offset> and clk=<the same>):
@@ -95,25 +95,35 @@ function wid(ctx, text, st, size) { font(ctx, st, size); return ctx.measureText(
 const MARGIN = 140, LOW = 822, TOP = 132;
 function inkL(ctx, text, st, size) { font(ctx, st, size); return ctx.measureText(text.charAt(0)).actualBoundingBoxLeft; }   // the origin's offset that puts the first glyph's ink on the left edge
 
-// a word rising out of a mask that sits just under its baseline
-function rise(ctx, text, x, y, size, p, mb = 0.04) {
+// a word rising out of a mask that sits under its baseline, low enough for a comma's tail
+function rise(ctx, text, x, y, size, p, mb = 0.2) {
   if (p <= 0) return;
   if (p >= 1) { ctx.fillText(text, x, y); return; }
-  const e = ENTER(p), w = ctx.measureText(text).width;
+  const e = ENTER(p), w = ctx.measureText(text).width, yy = y + (1 - e) * size * (0.76 + mb);
+  halo(ctx, text, x, yy, e * e);
   ctx.save(); ctx.beginPath(); ctx.rect(x - size * .5, y - size * 1.3, w + size, size * (1.3 + mb)); ctx.clip();
-  ctx.globalAlpha *= cl(p * 2.2);
-  ctx.fillText(text, x, y + (1 - e) * size * (0.76 + mb));
+  ctx.globalAlpha *= cl(p * 2.2); ctx.shadowColor = 'rgba(0,0,0,0)';
+  ctx.fillText(text, x, yy);
   ctx.restore();
 }
 // leaving: it sinks back under the same mask, accelerating
-function sink(ctx, text, x, y, size, q, mb = 0.04) {
+function sink(ctx, text, x, y, size, q, mb = 0.2) {
   if (q >= 1) return;
   if (q <= 0) { ctx.fillText(text, x, y); return; }
-  const w = ctx.measureText(text).width;
+  const w = ctx.measureText(text).width, yy = y + iQuad(q) * size * (0.76 + mb);
+  halo(ctx, text, x, yy, (1 - q) * (1 - q));
   ctx.save(); ctx.beginPath(); ctx.rect(x - size * .5, y - size * 1.3, w + size, size * (1.3 + mb)); ctx.clip();
-  ctx.globalAlpha *= cl((1 - q) * 3);
-  ctx.fillText(text, x, y + iQuad(q) * size * (0.76 + mb));
+  ctx.globalAlpha *= cl((1 - q) * 3); ctx.shadowColor = 'rgba(0,0,0,0)';
+  ctx.fillText(text, x, yy);
   ctx.restore();
+}
+// with shade=1, a masked word's halo is drawn on its own, unclipped (the glyph off the canvas, only its shadow on it),
+// so the mask never cuts the halo into a hard edge; it grows in with the word
+let SHA = 0;
+function halo(ctx, text, x, y, k) {
+  if (SHA <= 0 || k <= 0.01) return;
+  ctx.save(); ctx.shadowColor = `rgba(3,5,8,${(SHA * k).toFixed(3)})`; ctx.shadowOffsetX = 4000;
+  ctx.fillText(text, x - 4000, y); ctx.restore();
 }
 // a key word landing: from a slight scale and blur to sharp, about its own centre
 function slam(ctx, text, x, y, size, p, s0 = 1.06, b0 = 12) {
@@ -125,12 +135,16 @@ function slam(ctx, text, x, y, size, p, s0 = 1.06, b0 = 12) {
   ctx.translate(x + w / 2, cy); ctx.scale(s, s); ctx.fillText(text, -w / 2, y - cy);
   ctx.restore();
 }
-function shade(ctx, cx, cy, rx, ry, a) {
+// shade=1, for a bright plate: a faint wide ellipse, and a soft dark halo hugging each glyph (the text drawn after
+// this carries it), so the plate darkens only where the letters are rather than in a visible smudge
+function shade(ctx, cx, cy, rx, ry, a, blur = 26) {
   if (a <= 0.002) return;
   ctx.save(); ctx.translate(cx, cy); ctx.scale(rx / 330, ry / 330);
-  const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 330);
-  gr.addColorStop(0, `rgba(3,5,8,${a})`); gr.addColorStop(0.55, `rgba(3,5,8,${a * 0.62})`); gr.addColorStop(1, 'rgba(3,5,8,0)');
+  const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 330), e = a * 0.4;
+  gr.addColorStop(0, `rgba(3,5,8,${e})`); gr.addColorStop(0.55, `rgba(3,5,8,${e * 0.62})`); gr.addColorStop(1, 'rgba(3,5,8,0)');
   ctx.fillStyle = gr; ctx.fillRect(-330, -330, 660, 660); ctx.restore();
+  SHA = Math.min(0.75, a * 1.6);
+  ctx.shadowColor = `rgba(3,5,8,${SHA.toFixed(3)})`; ctx.shadowBlur = blur; ctx.shadowOffsetY = 2;
 }
 
 // The exit: items leave in order k (0 first) from OUT, each over 0.3 s, the stagger held so the last one is gone by
@@ -203,24 +217,24 @@ function drawRows(ctx, t, rows, L, wBlock, opt = {}) {
   const n = rows.length;
   rows.forEach((r, i) => {
     const x0 = L.x + (L.align === 'l' ? 0 : L.align === 'r' ? wBlock - r.w : (wBlock - r.w) / 2) + (L.align === 'l' ? r.ink0 : 0);
-    const y = L.y + r.y, q = qOf(t, n - 1 - i, n), dur = opt.dur || 0.6;
+    const y = L.y + r.y, q = qOf(t, n - 1 - i, n), dur = r.dur || opt.dur || 0.6;
     ctx.fillStyle = INK(r.ink == null ? 1 : r.ink);
     let k = 0;
     r.segs.forEach(sg => {
       font(ctx, sg.st, r.size);
       const x = x0 + sg.dx;
-      if (q > 0) { sink(ctx, sg.text, x, y, r.size, q, 0.04); return; }
+      if (q > 0) { sink(ctx, sg.text, x, y, r.size, q); return; }
       if (r.letters) {
-        const nl = sg.text.replace(/ /g, '').length, st = Math.min(0.022, 0.32 / Math.max(1, nl - 1));
+        const nl = sg.text.replace(/ /g, '').length, st = Math.min(0.022, 0.26 / Math.max(1, nl - 1));
         for (let j = 0, m = 0; j < sg.text.length; j++) {
           if (sg.text[j] === ' ') continue;
           const lx = x + ctx.measureText(sg.text.slice(0, j)).width, a0 = r.t0 + m++ * st;
-          rise(ctx, sg.text[j], lx, y, r.size, ramp(t, a0, a0 + dur), 0.04);
+          rise(ctx, sg.text[j], lx, y, r.size, ramp(t, a0, a0 + dur));
         }
       } else {
         const a0 = r.t0 + k++ * 0.07;
         if (sg.key && opt.slam) slam(ctx, sg.text, x, y, r.size, ramp(t, a0, a0 + 0.42));
-        else rise(ctx, sg.text, x, y, r.size, ramp(t, a0, a0 + dur), 0.04);
+        else rise(ctx, sg.text, x, y, r.size, ramp(t, a0, a0 + dur));
       }
     });
     // hairlines (a legal step's dash, a chapter's rule): drawn out left to right, retracted when leaving
@@ -276,14 +290,19 @@ const MODES = {
     const L = place(g('pos', 'tl'), wBlock, hBlock);
     if (has('shade')) shade(ctx, L.x + wBlock / 2, L.y + hBlock / 2, wBlock * 0.8 + 140, hBlock * 0.9 + 100, 0.45 * envOf(t));
     ctx.textBaseline = 'alphabetic';
-    // entrance: rows 0.12 s apart; the whole block is in by about 22 frames
+    // entrance: the main line's rows 0.12 s apart; the smaller lines under it follow once a title is half in (its
+    // letters rise one by one), 0.1 s apart; the whole block is in by about 23 frames
     const bt = gn('bt', 0), iMain = rows.findIndex(r => r.size !== sSub);
-    rows.forEach((r, i) => { r.t0 = 0.02 + i * 0.12 + (i > iMain && r.size === sSub ? bt : 0); });
+    rows.forEach((r, i) => {
+      const pr = rows[i - 1], sub = i > iMain && r.size === sSub, first = sub && pr.size !== sSub;
+      r.t0 = !i ? 0.02 : pr.t0 + (!sub ? 0.12 : first ? (pr.role === 'title' ? 0.28 : 0.12) + bt : 0.1);
+      if (sub) r.dur = 0.55;
+    });
     drawRows(ctx, t, rows, L, wBlock, { dur: 0.6 });
   },
 
   legal: (ctx, t) => {
-    const a = g('a', 'NOV 2 \u2014 COMPLAINT FILED').trim(), prv = g('prev', '').trim(), size = gn('size', 58), at = gn('at', 0.15);
+    const a = g('a', 'NOV 2 \u2014 COMPLAINT FILED').trim(), prv = g('prev', '').trim(), size = gn('size', 58), at = gn('at', prv ? 0.45 : 0.15);
     const rows = []; let y = size * CAP;
     if (prv) { rows.push({ ...pieces(ctx, prv, 'legal', size, false), y, size, ink: 0.46, t0: 0.0 }); y += size * 1.55; }
     rows.push({ ...pieces(ctx, a, 'legal', size, false), y, size, t0: at });
@@ -341,7 +360,7 @@ const MODES = {
       if (q > 0) sink(ctx, w, x, y, size, q);
       else for (let j = 0; j < w.length; j++) {
         const a0 = t0 + m++ * 0.05;
-        rise(ctx, w[j], x + ctx.measureText(w.slice(0, j)).width, y, size, ramp(t, a0, a0 + 0.85), 0.04);
+        rise(ctx, w[j], x + ctx.measureText(w.slice(0, j)).width, y, size, ramp(t, a0, a0 + 0.85));
       }
       m += 2; x += wid(ctx, w, sts[i], size) + sp;
     });
@@ -369,16 +388,17 @@ MODES.supers = MODES.super; MODES.legal_steps = MODES.legal; MODES.story_type = 
 const TITLEF = document.createElement('canvas');
 
 // ---------- the day counter ----------
-// A digit column is a drum. Spinning, it is a vertical streak: each digit smeared over a full digit's travel per
-// frame (a 360-degree shutter at 26 digits a second), faded toward the window's top and bottom, so no frame shows a
-// value. The streak only appears and disappears at speed (it fades in and out); a column slows down only where its
-// true digit rises into place from under the window, alone.
-const VMAX = [26, 23.5, 21.5, 20];                  // digits a second, ones column first (columns do not lock)
+// A digit column is a drum. Spinning, it is a vertical streak: each digit smeared over its own travel in a frame
+// and more (a trail 1.7 frames long), faded toward the window's top and bottom. The drums turn at 8-11 digits a second,
+// under half a digit a frame, so at 24 fps the eye reads them turning the right way (faster, they would strobe and seem
+// to stand still), and a smear about as tall as a figure leaves no digit readable. The streak only appears and disappears at speed (it
+// fades in and out); a column slows down only where its true digit rises into place from under the window, alone.
+const VMAX = [10.6, 9.7, 8.9, 8.3];                 // digits a second, ones column first (columns do not lock)
 const STREAKF = document.createElement('canvas');
 // one column's streak, drawn into the offscreen layer o (composited once per frame through a feathered window)
 function streak(o, cx, cw, y, size, phase, vis, speed) {
   if (vis <= 0.004) return;
-  const pitch = size * 0.98, n = 24, travel = speed / FPS * pitch;
+  const pitch = size * 0.98, n = 32, travel = 1.7 * speed / FPS * pitch;   // a trail longer than the frame's travel
   const k0 = Math.floor(phase) - 1;
   for (let k = k0; k <= k0 + 3; k++) {
     const s = String(((k % 10) + 10) % 10), wd = o.measureText(s).width, base = (k - phase) * pitch;
@@ -401,16 +421,25 @@ function streakComposite(ctx, o, x0, x1, y, size) {
   o.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.globalAlpha = 1; ctx.filter = `blur(${(size / 140).toFixed(2)}px)`; ctx.drawImage(STREAKF, 0, 0); ctx.restore();
 }
-// the true digit, moving by `off` px (down positive) with a blur along its motion of `blurPx`
-function digitAt(ctx, s, cx, cw, y, size, off, blurPx, a) {
+// the true digit, moving by `off` px (down positive) with a blur along its motion of `blurPx`, drawn into the digit
+// layer d (composited through a soft edge just under the baseline: a digit rises out of the dark, not out of a slot)
+function digitAt(d, s, cx, cw, y, size, off, blurPx, a) {
   if (a <= 0.004) return;
-  const wd = ctx.measureText(s).width, n = blurPx > 1 ? Math.min(24, Math.ceil(blurPx / 1.2)) : 1;
-  ctx.save(); ctx.beginPath(); ctx.rect(cx - size * 0.12, y - size * 0.92, cw + size * 0.24, size * 1.1); ctx.clip();
+  const wd = d.measureText(s).width, n = blurPx > 1 ? Math.min(28, Math.ceil(blurPx / 1.2)) : 1;
   for (let i = 0; i < n; i++) {
-    ctx.globalAlpha = n > 1 ? Math.min(1, a * 1.6 / n) : a;
-    ctx.fillText(s, cx + (cw - wd) / 2, y + off + (n > 1 ? (i / (n - 1) - 0.5) * blurPx : 0));
+    d.globalAlpha = n > 1 ? Math.min(1, a * 1.6 / n) : a;
+    d.fillText(s, cx + (cw - wd) / 2, y + off + (n > 1 ? (i / (n - 1) - 0.5) * blurPx : 0));
   }
-  ctx.restore();
+}
+const DIGF = document.createElement('canvas');
+function digitComposite(ctx, y, size) {
+  const d = DIGF.getContext('2d');
+  d.globalAlpha = 1; d.globalCompositeOperation = 'destination-in';
+  const gr = d.createLinearGradient(0, y + size * 0.015, 0, y + size * 0.2);
+  gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  d.fillStyle = gr; d.fillRect(0, 0, W, H);
+  d.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.drawImage(DIGF, 0, 0); ctx.restore();
 }
 function COUNTER(ctx, t, over) {
   const to = over.to != null ? over.to : Math.round(gn('to', 521));
@@ -429,7 +458,7 @@ function COUNTER(ctx, t, over) {
   const hBlock = size * 0.70 + (unit ? gU + sU * CAP : 0);
   const L = place(pos, Math.max(numW, wU), hBlock);
   const wB = Math.max(numW, wU);
-  if (has('shade')) shade(ctx, L.x + wB / 2, L.y + hBlock / 2, wB * 0.75 + 160, hBlock + 90, 0.42 * envOf(t));
+  if (has('shade')) shade(ctx, L.x + wB / 2, L.y + hBlock / 2, wB * 0.75 + 160, hBlock + 90, 0.42 * envOf(t), 36);
   ctx.textBaseline = 'alphabetic';
   // the number's cells; a left-set counter starts its first digit's ink on the margin
   font(ctx, NUM, size);
@@ -439,7 +468,11 @@ function COUNTER(ctx, t, over) {
   const qN = qOf(t, 1, 2);
   const F = STREAKF; if (F.width !== W) { F.width = W; F.height = H; }
   const o = F.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.globalCompositeOperation = 'source-over';
-  font(o, NUM, size); o.fillStyle = INK(0.96); o.textBaseline = 'alphabetic';
+  // the streak is many faint copies: in a grey with equal channels, so 8-bit rounding cannot tint it
+  font(o, NUM, size); o.fillStyle = 'rgb(236,236,236)'; o.textBaseline = 'alphabetic';
+  if (DIGF.width !== W) { DIGF.width = W; DIGF.height = H; }
+  const dg = DIGF.getContext('2d'); dg.setTransform(1, 0, 0, 1, 0, 0); dg.clearRect(0, 0, W, H); dg.globalCompositeOperation = 'source-over';
+  font(dg, NUM, size); dg.fillStyle = 'rgba(238,238,238,0.96)'; dg.textBaseline = 'alphabetic';
   let streaks = false;
   digits.forEach((d, i) => {
     const j = nc - 1 - i;                         // column from the right: 0 is the ones
@@ -476,9 +509,10 @@ function COUNTER(ctx, t, over) {
     if (qN > 0) { const q = ramp(qN, j * 0.08, 1); off += iQuad(q) * size * 0.9; a *= cl((1 - q) * 3); vis *= 1 - q; }
     ctx.globalAlpha = 1;
     if (vis > 0.004) { streak(o, cx, cw, y, size, ph, vis, v); streaks = true; }
-    digitAt(ctx, d, cx, cw, y, size, off, blur, a);
+    digitAt(dg, d, cx, cw, y, size, off, blur, a);
   });
   if (streaks) streakComposite(ctx, o, nx, nx + numW, y, size);
+  digitComposite(ctx, y, size);
   // the unit: rises after the number; its last word lifts away at `lift`; it sinks after an empty
   if (!unit) return;
   const uin = g('uin', '') === 'on' || enter === 'on';
@@ -516,7 +550,7 @@ let bgImg = null;
 window.setBG = url => new Promise(r => { if (!url) { bgImg = null; return r(); } const i = new Image(); i.onload = () => { bgImg = i; r(); }; i.src = url; });
 window.draw = (mode, t) => {
   const ctx = document.getElementById('c').getContext('2d');
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.letterSpacing = '0px'; ctx.wordSpacing = '0px';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.letterSpacing = '0px'; ctx.wordSpacing = '0px'; SHA = 0;
   if (bgImg) ctx.drawImage(bgImg, 0, 0, W, H);
   ctx.save(); (MODES[mode] || MODES.super)(ctx, t); ctx.restore();
 };

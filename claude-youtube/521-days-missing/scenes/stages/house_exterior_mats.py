@@ -478,7 +478,7 @@ def haze_wrap(m, fog_rgb, k, d0=250.0, dd=2300.0):
     return m
 
 
-FOG = {"night": ((0.056, 0.067, 0.088), 0.93), "afternoon": ((1.42, 1.47, 1.54), 0.86)}
+FOG = {"night": ((0.066, 0.08, 0.105), 0.95), "afternoon": ((1.42, 1.47, 1.54), 0.86)}
 NO_HAZE = ("street lens", "far window", "far lamp", "bar white", "bar blue", "basement glass")
 
 
@@ -604,6 +604,8 @@ def materials(time):
     M["far_window"] = emit("far window", (0.62, 0.74, 0.95), 1.2, sampling="NONE")
     M["far_lamp"] = emit("far lamp", COLD, 30.0, sampling="NONE")
     # far
-    M["hills"] = hills("hills", (0.05, 0.05, 0.048) if time == "night" else (0.16, 0.155, 0.145))
+    M["hills"] = hills("hills", (0.035, 0.035, 0.034) if time == "night" else (0.16, 0.155, 0.145))
+    M["grass_dark"] = blades("dry grass shade", (0.09, 0.086, 0.074), (0.16, 0.152, 0.13))
+    M["mat"] = pbr("door mat", (0.05, 0.047, 0.043), rough=(0.85, 0.95), nscale=30.0, cvar=0.3, bump=0.6, bscale=300.0)
     M["stoop"] = stoop()
     return M

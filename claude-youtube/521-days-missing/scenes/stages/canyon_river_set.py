@@ -42,10 +42,9 @@ def _grid(name, s_vals, t_vals, zfun, mat, uv=True, lateral=None):
     P = g.to_world(S.ravel(), Tl.ravel(), Z.ravel())
     ns, nt = S.shape
     idx = np.arange(ns * nt).reshape(ns, nt)
+    # (s, t) -> (s, t+1) -> (s+1, t+1) -> (s+1, t) runs counter-clockwise seen from above (x ~ t, y ~ s), so the
+    # faces face up as written (the 4 Dec version reversed them: the river slab was extruded 3 m upward)
     F = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4)
-    # faces must face up: t increases to the right of +s, so (s, t) -> (s, t+1) -> (s+1, t+1) is clockwise from
-    # above; reverse it
-    F = F[:, ::-1]
     UV = np.stack([T.ravel(), S.ravel()], -1) if uv else None
     return _mesh(name, P, F, mat, UV)
 
@@ -58,7 +57,7 @@ def terrain():
         # cliffs: break the vertical faces sideways with noise in (s, z)
         k = np.interp(T, [-330, -40, -20, 25.5, 33, 330], [1, 1, 0, 0, 1, 1])
         return k * 3.2 * g.fbm(S / 14.0, Z / 11.0, 3.3, octaves=4) * np.sign(T)
-    ob = _grid("terrain", s_vals, g.T_SAMPLES, g.height, mt.M["limestone"], uv=False, lateral=lateral)
+    ob = _grid("terrain", s_vals, g.T_SAMPLES, g.height, mt.M["limestone"], uv=True, lateral=lateral)
     OBJ["terrain"] = ob
     return ob
 
@@ -199,23 +198,25 @@ def _cyl(name, r, depth, loc, mat, verts=16, rot=(0, 0, 0)):
 
 # ---------------------------------------------------------------- boulders
 def _boulder_mesh(name, rs):
+    """Quarried rip-rap: the convex hull of jittered points on a squat ellipsoid (flat fractured faces), its edges
+    bevelled so they catch the sky."""
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
-    sx, sy, sz = rs.uniform(0.8, 1.3), rs.uniform(0.7, 1.1), rs.uniform(0.45, 0.75)
-    off = rs.uniform(0, 100, 3)
-    for v in bm.verts:
-        p = v.co
-        n = g.fbm(p.x * 0.9 + off[0], p.y * 0.9 + off[1], p.z * 0.9 + off[2], octaves=3)
-        k = 1.0 + 0.32 * float(n)
-        # a couple of flat fractured faces
-        v.co = Vector((p.x * sx * k, p.y * sy * k, p.z * sz * k))
-        if v.co.z > 0.38 * sz:
-            v.co.z = 0.38 * sz + (v.co.z - 0.38 * sz) * 0.35
+    sx, sy, sz = rs.uniform(0.8, 1.25), rs.uniform(0.65, 1.0), rs.uniform(0.45, 0.7)
+    pts = []
+    for k in range(rs.randint(16, 24)):
+        v = rs.normal(size=3)
+        v /= np.linalg.norm(v)
+        k_ = rs.uniform(0.82, 1.0)
+        pts.append(bm.verts.new((v[0] * sx * k_, v[1] * sy * k_, max(v[2] * sz * k_, -0.5 * sz))))
+    bmesh.ops.convex_hull(bm, input=pts)
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(4), verts=bm.verts[:], edges=bm.edges[:])
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.035, segments=2, affect="EDGES", profile=0.6,
+                    clamp_overlap=True)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
     for p in me.polygons:
-        p.use_smooth = True
+        p.use_smooth = False
     me.materials.append(mt.M["boulder"])
     return me
 
@@ -234,6 +235,9 @@ def boulders():
         places.append((s, rs.uniform(-10.5, -6.8), rs.uniform(0.3, 1.2) * rs.choice([0.6, 1.0, 1.0, 1.6])))
     for s in rs.uniform(-150, 260, 26):
         places.append((s, rs.uniform(-6.5, 5.0), rs.uniform(0.5, 1.3)))
+    # the far bank's top where the wide stands: rock and scree in its foreground
+    for s in rs.uniform(-1.0, 34.0, 70):
+        places.append((s, rs.uniform(-14.0, -10.2), rs.uniform(0.35, 1.1)))
     es, et = g.EDDY
     for (s, t, sc) in places:
         if (s - es) ** 2 + (t - et) ** 2 < 2.6 ** 2 and t < 8.0:
@@ -422,7 +426,7 @@ def vehicle():
     parts.append(lo)
     for sx in (-1, 1):
         li = bpy.data.lights.new(f"headlight_{sx}", "SPOT")
-        li.energy, li.color = 30000.0, (0.88, 0.92, 1.0)
+        li.energy, li.color = 70000.0, (0.88, 0.92, 1.0)
         li.spot_size, li.spot_blend, li.shadow_soft_size = math.radians(42), 0.45, 0.06
         lo = _link(bpy.data.objects.new(f"headlight_{sx}", li))
         # a spot shines along its local -Z: turn it to point along +Y, a little down
@@ -517,6 +521,8 @@ def phone():
     lo = _link(bpy.data.objects.new("phone_light", li))
     lo.location, lo.rotation_euler = (0, 0, P["d"] / 2 + 0.004), (math.pi, 0, 0)
     lo.parent = root
+    # the light only lights: what the camera sees of the display is its own glass and glow
+    lo.visible_camera = lo.visible_glossy = lo.visible_transmission = False
     vol = _box("phone_halo", (1.6, 1.6, 0.8), (0, 0, 0), mt.M["glow_water"])
     vol.visible_shadow = False
     OBJ["phone"], OBJ["phone_light"], OBJ["phone_halo"], OBJ["screen_phone"] = root, lo, vol, scr
@@ -525,9 +531,9 @@ def phone():
 
 
 def water_lights():
-    """For the cameras that look straight down into the water: the sky card (the strip of last light as the water
-    mirrors it; glossy and transmission rays only) and a soft cold key from the open sky above, for the close shot,
-    that never shows as a reflection. Both hidden unless a camera turns them on."""
+    """For the cameras that look straight down into the water: the sky card (the open sky as the water mirrors it;
+    glossy and transmission rays only) and a soft cold key from the open sky above, for the close shot, placed off to
+    the side so its mirror image falls outside the frame. Both hidden unless a camera turns them on."""
     me = bpy.data.meshes.new("sky_card")
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=40.0)
@@ -544,8 +550,6 @@ def water_lights():
     li.shape, li.size, li.size_y = "RECTANGLE", 3.0, 1.5
     li.energy, li.color = 40.0, (0.70, 0.80, 1.0)
     key = _link(bpy.data.objects.new("water_key", li))
-    key.visible_glossy = False
-    key.visible_transmission = False
     key.hide_render = True
     OBJ["sky_card"], OBJ["water_key"] = card, key
 

@@ -191,30 +191,19 @@ def water_state(u):
     sight through P while its light dies."""
     r1 = 0.22 + 1.05 * u ** 0.85
     depth = 0.07 + 0.45 * u ** 1.15
-    return dict(rings=dict(r0=max(0.0, r1 - (0.14 + 0.55 * u)), r1=r1, amp=1.0 - 0.4 * u, lam=0.15 + 0.03 * u),
+    return dict(rings=dict(r0=max(0.0, r1 - (0.14 + 0.55 * u)), r1=r1, amp=1.0 - 0.35 * u, lam=0.15 + 0.03 * u),
                 phone=dict(depth=depth, yaw=math.radians(-28.0 + 14.0 * u),
                            tilt=(math.radians(18.0 + 10.0 * u), math.radians(-9.0 + 5.0 * u))),
-                glow=dict(light=1.4 * (1.0 - u) ** 1.2 + 0.05, screen=0.55 * (1.0 - u) ** 1.2 + 0.02))
+                glow=dict(light=16.0 * (1.0 - u) ** 1.2 + 0.2, screen=0.30 * (1.0 - u) ** 1.2 + 0.01))
 
 
 STILL_U = 0.3
 
 # ---------------------------------------------------------------- the wide's camera on the far bank, and what it
 # needs cleared in front of it
-C_ROAD = _w(-6.0, -16.0, float(g.height(-6.0, -16.0)) + 2.2)
-A_ROAD = _w(105.0, 10.0, 14.0)
+C_ROAD = _w(-4.0, -11.5, float(g.height(-4.0, -11.5)) + 2.2)
+A_ROAD = _w(105.0, 8.0, 13.0)
 LENS_ROAD = 28.0
-
-
-def _frame_tree():
-    """A conifer standing at the wide's left edge, 11 m out: the dark foreground the frame looks past."""
-    f, r, _ = _basis(C_ROAD, A_ROAD)
-    dist = 11.0
-    x = -0.5 * 36.0 / LENS_ROAD * dist
-    p = C_ROAD + f * dist + r * x
-    s, t = g.world_to_st(np.array([p[0]]), np.array([p[1]]))
-    z = float(g.height(s[0], t[0])) - 0.3
-    return [((float(p[0]), float(p[1]), z), 17.0, 3.2, 2)]
 
 
 CAMERAS = {
@@ -226,7 +215,7 @@ CAMERAS = {
                   beat="ch02 02.06 (02-27, hero)", vehicle=None, rings="state", state=STILL_U, exposure=-0.6),
     "water_gone": dict(loc=tuple(C_WATER), aim=tuple(A_WATER), lens=LENS_WATER, focus="focus_water", fstop=4.0,
                        beat="ch02 02.07 (02-28), 08.02 (08-05)", vehicle=None, rings="gone_water", exposure=-0.6),
-    "away": dict(loc=tuple(_w(-62.0, 13.75, g.ROAD_Z + 1.15)), aim=tuple(_w(117.0, 18.6, g.ROAD_Z + 1.9)), lens=135,
+    "away": dict(loc=tuple(_w(-62.0, 13.75, g.ROAD_Z + 0.70)), aim=tuple(_w(117.0, 18.6, g.ROAD_Z + 2.2)), lens=135,
                  focus="vehicle", fstop=5.6, beat="ch02 02.06 (02-26)", vehicle=117.0, rings="gone", exposure=-1.0),
     "water_close": dict(loc=tuple(C_CLOSE), aim=tuple(A_CLOSE), lens=LENS_CLOSE, focus="focus_close", fstop=5.6,
                         beat="ch02 02.07 (02-29), 05.02 (05-05)", vehicle=None, rings="close", exposure=-0.6),
@@ -281,7 +270,7 @@ def sky_world(strength):
     dot.inputs[1].default_value = (0.70, 0.70, 0.0)
     mr = nt.nodes.new("ShaderNodeMapRange")
     mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = -0.4, 1.0
-    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.55, 1.6
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.75, 1.6
     nt.links.new(dot.outputs["Value"], mr.inputs["Value"])
     low = nt.nodes.new("ShaderNodeMapRange")
     low.inputs["From Min"].default_value, low.inputs["From Max"].default_value = 0.0, 0.5
@@ -347,12 +336,12 @@ def apply_water_state(u):
     return s
 
 
-def _place_card(cam_loc, aim, lens, edge_at=0.40, rot_deg=32.0, L=30.0, strength=14.0):
-    """Put the sky card where the water mirrors it for this camera, its strip's edge crossing the frame at x =
-    `edge_at` (on the frame's middle row), turned `rot_deg` so the edge runs across the frame on a slant."""
+def _place_card(cam_loc, aim, lens, dark=(0.30, 0.95), bright=(0.75, -0.10), L=30.0, strength=24.0):
+    """Put the sky card where the water mirrors it for this camera, and run its sheen from dark at frame point
+    `dark` to full at frame point `bright` (x, y from the top left; the points may lie outside the frame)."""
     import canyon_river_mats as mt
     import canyon_river_set as st
-    from mathutils import Matrix, Vector
+    from mathutils import Matrix
     C = np.asarray(cam_loc, float)
     f, r, u = _basis(C, aim)
 
@@ -364,29 +353,41 @@ def _place_card(cam_loc, aim, lens, edge_at=0.40, rot_deg=32.0, L=30.0, strength
     S0, r0 = ray(0.5, 0.5)
     Q = S0 + r0 * L
     nrm = -r0
-    ax = np.array([1.0, 0.0, 0.0]) if abs(nrm[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
-    yv = np.asarray(g.to_world(ENTRY_ST[0] + 1.0, ENTRY_ST[1], 0.0)) - np.asarray(g.to_world(*ENTRY_ST, 0.0))
-    yv = yv - (yv @ nrm) * nrm
+    yv = np.array([0.0, 0.0, 1.0]) - nrm[2] * nrm
     if np.linalg.norm(yv) < 1e-6:
-        yv = ax - (ax @ nrm) * nrm
+        yv = np.array([0.0, 1.0, 0.0]) - nrm[1] * nrm
     yv /= np.linalg.norm(yv)
     xv = np.cross(yv, nrm)
-    a = math.radians(rot_deg)
-    xr, yr = math.cos(a) * xv + math.sin(a) * yv, -math.sin(a) * xv + math.cos(a) * yv
     card = st.OBJ["sky_card"]
-    M = Matrix(((xr[0], yr[0], nrm[0], Q[0]), (xr[1], yr[1], nrm[1], Q[1]), (xr[2], yr[2], nrm[2], Q[2]),
-                (0, 0, 0, 1)))
-    card.matrix_world = M
+    card.matrix_world = Matrix(((xv[0], yv[0], nrm[0], Q[0]), (xv[1], yv[1], nrm[1], Q[1]),
+                                (xv[2], yv[2], nrm[2], Q[2]), (0, 0, 0, 1)))
     card.hide_render = False
-    # where the frame's middle row at x = edge_at lands on the card (local x): the strip's near edge
-    S1, r1 = ray(edge_at, 0.5)
-    tq = ((Q - S1) @ nrm) / (r1 @ nrm)
-    hit = S1 + r1 * tq - Q
-    lx = float(hit @ xr)
+
+    def local(ix, iy):
+        S1, r1 = ray(ix, iy)
+        tq = ((Q - S1) @ nrm) / (r1 @ nrm)
+        h = S1 + r1 * tq - Q
+        return np.array([h @ xv, h @ yv])
+    a, b = local(*dark), local(*bright)
+    dvec = (b - a) / max((b - a) @ (b - a), 1e-9)
     nodes = mt.M["sky_card"].node_tree.nodes
-    nodes["card_edge_lo"].outputs[0].default_value = lx
-    nodes["card_edge_hi"].outputs[0].default_value = lx + 26.0
-    nodes["card_strength"].outputs[0].default_value = strength
+    for k, v in (("card_ax", a[0]), ("card_ay", a[1]), ("card_dx", dvec[0]), ("card_dy", dvec[1]),
+                 ("card_strength", strength)):
+        nodes[k].outputs[0].default_value = float(v)
+
+
+WATER_CAMS = ("water", "water_gone", "water_close", "water_seq")
+LAND_PREFIX = ("treec_", "treek_", "tree_frame", "rock_", "delin_")
+LAND_NAMES = ("terrain", "far_ridges", "road", "shoulder_river", "shoulder_cut", "guardrail", "rail_posts",
+              "rail_blocks")
+
+
+def _land(visible):
+    """The water cameras see only the surface and what lies just under it (the black water hides the bed, the sky
+    card stands in for the canyon in the mirror): leave the land out of those renders."""
+    for ob in bpy.context.scene.objects:
+        if ob.name in LAND_NAMES or ob.name.startswith(LAND_PREFIX):
+            ob.hide_render = not visible
 
 
 def apply_camera(name):
@@ -404,6 +405,7 @@ def apply_camera(name):
     st.OBJ["beam_haze"].hide_render = hide
     st.OBJ["sky_card"].hide_render = True
     st.OBJ["water_key"].hide_render = True
+    _land(name not in WATER_CAMS)
     nt = mt.M["water_nodes"]
     nt.nodes["flow_amp"].outputs[0].default_value = 1.0
     nt.nodes["absorb"].inputs["Density"].default_value = 3.2
@@ -421,10 +423,12 @@ def apply_camera(name):
         _place_phone(PH_CLOSE, YAW_CLOSE, CLOSE_TILT)
         _set_glow(0.0, 0.0)
         nt.nodes["absorb"].inputs["Density"].default_value = 4.0
-        _place_card(cfg["loc"], cfg["aim"], cfg["lens"], edge_at=0.30, rot_deg=40.0, L=6.0, strength=10.0)
+        _place_card(cfg["loc"], cfg["aim"], cfg["lens"], dark=(0.62, 0.95), bright=(0.15, -0.15), L=6.0,
+                    strength=12.0)
         key = st.OBJ["water_key"]
         f, r, u = _basis(np.asarray(cfg["loc"], float), cfg["aim"])
-        kp = PH_CLOSE + np.array([0, 0, 2.6]) - r * 1.2 + np.array([f[0], f[1], 0.0]) * 0.8
+        fh = np.array([f[0], f[1], 0.0]) / max(np.linalg.norm(f[:2]), 1e-9)
+        kp = PH_CLOSE + np.array([0, 0, 2.0]) - r * 1.6 - fh * 0.4
         key.location = tuple(kp)
         key.rotation_euler = (0, 0, 0)
         dirv = PH_CLOSE - kp
@@ -516,7 +520,7 @@ def render(out, samples=64, res=(1920, 1080), exposure=-0.2, world=0.0, noise_th
     name = which_camera()
     apply_camera(name)
     sc = bpy.context.scene
-    sc.world = sky_world(SKY["strength"])
+    sc.world = sky_world(SKY["strength"] * (0.12 if name in WATER_CAMS else 1.0))
     sc.world.cycles_visibility.scatter = False
     cam = sc.camera
     if cam is not None:
@@ -586,7 +590,7 @@ def frame_metadata(name, scene, res):
 def build(cast=True):
     """No people in this stage: `cast` is ignored."""
     import canyon_river_set as st
-    st.build(clear_views=[(C_ROAD, A_ROAD, LENS_ROAD, 46.0)], extra_trees=_frame_tree())
+    st.build(clear_views=[(C_ROAD, A_ROAD, LENS_ROAD, 46.0)], extra_trees=())
     # focus targets (they must exist before shoot.py makes the camera): the water's entry point, and the close
     # phone's image, which under water sits nearer than the phone itself
     for nm, loc in (("focus_water", E_WATER), ("focus_close", FOCUS_CLOSE)):

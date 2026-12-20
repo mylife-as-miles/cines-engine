@@ -40,7 +40,7 @@ def local(s, t, z=0.0):
     return (CAM_XY[0] + _V.x * s + _R.x * t, CAM_XY[1] + _V.y * s + _R.y * t, z)
 
 
-def road_far_camera(third=1.0 / 3.0, horizon_from_bottom=0.22):
+def road_far_camera(third=1.0 / 3.0, horizon_from_bottom=0.15):
     """Level camera with the house `third` of the way in from the left and the horizon low via lens shift."""
     hfov = 2 * math.atan(18.0 / FAR_LENS)
     off = (third - 0.5) * hfov                       # house left of centre: turn the aim right by -off
@@ -84,9 +84,11 @@ def _profile(rng, na, freqs):
 # ---------------------------------------------------------------- hills: three layers
 LAYERS = [
     # r_in, r_crest, r_out, crest min, crest max, back (fraction of crest kept at r_out), seed, opens toward the camera
-    (600.0, 820.0, 1150.0, 17.0, 38.0, 0.35, 21, True),
-    (1300.0, 1650.0, 2150.0, 36.0, 74.0, 0.4, 22, False),
-    (2400.0, 3250.0, 5200.0, 82.0, 150.0, 0.85, 23, False),
+    # crests set so that from the road_far lens the three skylines stack in distinct bands (about 0-0.009,
+    # 0.012-0.021 and 0.024-0.031 rad above its horizon), each a step paler in the haze
+    (600.0, 820.0, 1150.0, 10.0, 24.0, 0.35, 21, True),
+    (1300.0, 1650.0, 2150.0, 40.0, 62.0, 0.4, 22, False),
+    (2400.0, 3250.0, 5200.0, 105.0, 135.0, 0.85, 23, False),
 ]
 
 
@@ -226,10 +228,12 @@ def valley(st):
 
     # sagebrush across the valley floor in the view wedge (s 120..1500), clumped by a noise of patches
     pts = []
-    for _ in range(9000):
+    for _ in range(7000):
         s = rng.uniform(120.0, 1500.0)
         t = rng.uniform(-1, 1) * (s * math.tan(hfov / 2) * 1.3 + 8)
         x, y, _z = local(s, t)
+        if 450.0 < s < 960.0 and abs(t) < 0.014 * s:          # keep the sightline to the house clear
+            continue
         if abs(y) < 4.8 or (-7.5 < x < 7.5 and 11.5 < y < 20.5) or (6.5 < x < 12 and 4 < y < 20):
             continue
         if math.hypot(x - st.HX0, y - 16) < 30 and rng.uniform() < 0.7:
@@ -237,9 +241,9 @@ def valley(st):
         patch = 0.5 + 0.5 * math.sin(x * 0.021 + 1.3) * math.sin(y * 0.017 + 0.4)
         if rng.uniform() > 0.25 + 0.75 * patch:
             continue
-        r = rng.uniform(0.35, 0.8)
+        r = rng.uniform(0.2, 0.45)
         z = max(0.0, bench_z(s, t)) if s < 140 else 0.0
-        pts.append((x, y, z, r, r * rng.uniform(0.9, 1.4)))
+        pts.append((x, y, z, r, rng.uniform(0.35, 0.8)))
     _blobs("sage_valley", pts, M["sage_far"], 5)
     # junipers: scattered on the floor and up the near hills, the scale cue at distance
     jp = []
@@ -247,7 +251,7 @@ def valley(st):
         s = rng.uniform(200.0, 1250.0)
         t = rng.uniform(-1, 1) * (s * math.tan(hfov / 2) * 1.2 + 10)
         x, y, _z = local(s, t)
-        if abs(y) < 8 or math.hypot(x, y - 14) < 45:
+        if abs(y) < 8 or math.hypot(x, y - 14) < 45 or abs(t) < 0.035 * s:
             continue
         if rng.uniform() < 0.55:
             continue

@@ -1,0 +1,470 @@
+{
+ "_about": "Recommended type layers (tools/type.html) per shot id, in the layer shape make_cut/assemble use. Advisory: nothing reads this file automatically. Each list replaces BOTH type layers make_cut builds for that shot (the chapter super and the one from shot.words, which duplicate each other on every chapter opener); keep any non-type layer another group adds. Times assume audio/vo/timing_scratch.json: the 01-28/29/30 counter is one clock, so 01-29/01-30 'in' and 'clk' = (shot.from - 0) x speech(01.07) = 3.36 and 7.36 s; recompute both if the VO is re-recorded. Positions (01-05 beside the call window, 07-14 over the calendar) are unchecked against real plates.",
+ "layers": {
+  "01-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "NOVEMBER 1, 2026",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "01-05": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "x": 0.56,
+     "y": 0.2
+    },
+    "at": "01.01@0.87",
+    "hold": true
+   }
+  ],
+  "01-28": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "enter": "on",
+     "down": 2.4,
+     "ugo": 2.9,
+     "empty": 8.6,
+     "pos": "tl"
+    },
+    "t0": 0.0,
+    "in": 0.0,
+    "hold": true
+   }
+  ],
+  "01-29": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "enter": "on",
+     "down": 2.4,
+     "ugo": 2.9,
+     "empty": 8.6,
+     "pos": "tl",
+     "clk": 3.36
+    },
+    "t0": 0.0,
+    "in": 3.36,
+    "hold": true
+   },
+   {
+    "page": "type",
+    "mode": "title",
+    "params": {
+     "w": "521 DAYS MISSING",
+     "land": 1.2
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "01-30": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "enter": "on",
+     "down": 2.4,
+     "ugo": 2.9,
+     "empty": 8.6,
+     "pos": "tl",
+     "clk": 7.36
+    },
+    "t0": 0.0,
+    "in": 7.36,
+    "hold": true
+   }
+  ],
+  "02-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "THE DAY SHE DISAPPEARED",
+     "pos": "tl",
+     "shade": 1
+    },
+    "t0": 0.3
+   }
+  ],
+  "02-02": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "MAY 29, 2025",
+     "b": "GARDEN CITY, UTAH",
+     "bt": 0.6,
+     "pos": "tl"
+    },
+    "t0": 0.2
+   }
+  ],
+  "02-24": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "LOGAN CANYON, UTAH",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "03-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "A HOUSE IN OREGON",
+     "b": "HUNTINGTON, OREGON / 2025",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "03-15": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "enter": "spin"
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "03-16": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 7,
+     "land": 0.36,
+     "run": 0.3,
+     "uin": "on"
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "03-17": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 30,
+     "land": 0.36,
+     "run": 0.3,
+     "uin": "on"
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "03-18": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 365,
+     "land": 0.36,
+     "run": 0.3,
+     "uin": "on"
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "04-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "THE SEARCH DID NOT STOP",
+     "b": "RICH COUNTY, UTAH / AUGUST 2025",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "05-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "THE PHONE WITH NO CELL SERVICE",
+     "b": "HUNTINGTON, OREGON / 2026",
+     "pos": "tl",
+     "shade": 1
+    },
+    "t0": 0.3
+   }
+  ],
+  "06-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "THE STRANGER",
+     "b": "OCTOBER 2026",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "07-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "THE PERSON WHO LISTENED",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "07-14": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "enter": "roll",
+     "land": 2.2,
+     "run": 1.6
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "08-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "NOVEMBER FIRST",
+     "b": "NOVEMBER 1, 2026",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "09-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "THE RESCUE",
+     "b": "HUNTINGTON, OREGON / NOVEMBER 1, 2026",
+     "pos": "tl",
+     "shade": 1
+    },
+    "t0": 0.3
+   }
+  ],
+  "09-06": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "ONTARIO, OREGON",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "09-12": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "enter": "roll",
+     "land": 1.2,
+     "run": 1.2
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "09-13": [
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "enter": "on",
+     "lift": 1.1
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "10-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "WHAT THE COURT RECORD SAYS",
+     "pos": "tl"
+    },
+    "t0": 0.3,
+    "hold": true
+   },
+   {
+    "page": "type",
+    "mode": "legal",
+    "params": {
+     "a": "NOV 2 — COMPLAINT FILED",
+     "pos": "bl"
+    },
+    "at": "10.01@0.08",
+    "hold": true
+   }
+  ],
+  "10-04": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "BOISE, IDAHO",
+     "pos": "tl",
+     "shade": 1
+    },
+    "t0": 0.3
+   }
+  ],
+  "10-05": [
+   {
+    "page": "type",
+    "mode": "legal",
+    "params": {
+     "a": "NOV 4 — FIRST APPEARANCE",
+     "prev": "NOV 2 — COMPLAINT FILED",
+     "pos": "bl"
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ],
+  "10-13": [
+   {
+    "page": "type",
+    "mode": "story",
+    "params": {
+     "w": "NOVEMBER 7, 2026"
+    },
+    "t0": 0.0
+   }
+  ],
+  "11-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "WHAT THE GAME DID — AND DID NOT — DO",
+     "pos": "tl"
+    },
+    "t0": 0.3
+   }
+  ],
+  "12-01": [
+   {
+    "page": "type",
+    "mode": "super",
+    "params": {
+     "a": "DAY 521",
+     "b": "GARDEN CITY, UTAH",
+     "pos": "tl",
+     "out": 2.6
+    },
+    "t0": 0.3
+   },
+   {
+    "page": "type",
+    "mode": "counter",
+    "params": {
+     "to": 521,
+     "unit": "",
+     "enter": "rise",
+     "t0": 0.1
+    },
+    "at": "12.01",
+    "hold": true
+   }
+  ],
+  "12-12": [
+   {
+    "page": "type",
+    "mode": "story",
+    "params": {
+     "w": "FOUND SAFE",
+     "y": 0.3
+    },
+    "t0": 0.0,
+    "hold": true
+   }
+  ]
+ },
+ "drop_auto_type": {
+  "_why": "make_cut adds a type layer from shot.words on every non-type shot. On these the words are a note (RELEASE/STATEMENT/RECORD TEXT) or the other graphic already sets them, so the layer would print a label or a second copy over the page.",
+  "notes_not_text": [
+   "02-10",
+   "02-12",
+   "02-13",
+   "02-16",
+   "03-09",
+   "04-03",
+   "08-03",
+   "09-04",
+   "10-02",
+   "10-07",
+   "10-12"
+  ],
+  "drawn_by_their_own_graphic": [
+   "01-11",
+   "01-12",
+   "01-24",
+   "01-27",
+   "02-14",
+   "04-02",
+   "04-11",
+   "04-13",
+   "05-03",
+   "05-06",
+   "06-08",
+   "07-05",
+   "07-06",
+   "07-07",
+   "07-08",
+   "07-09",
+   "07-15",
+   "08-14",
+   "08-17",
+   "09-10",
+   "10-10",
+   "10-14",
+   "10-16",
+   "11-10",
+   "11-11",
+   "12-02",
+   "12-03",
+   "12-08"
+  ]
+ }
+}

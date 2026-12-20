@@ -237,8 +237,13 @@ def rock(name="limestone"):
     # flatter ground: litter and moss, desaturated
     flat = _maprange(nt, nz, 0.62, 0.82, 0.0, 1.0, smooth=True)
     floor = _mix(nt, _maprange(nt, _noise(nt, o, 0.7, 4.0, 0.6), 0.3, 0.7, 0.0, 1.0),
-                 (0.050, 0.052, 0.042), (0.090, 0.088, 0.072))
+                 (0.030, 0.031, 0.026), (0.058, 0.057, 0.047))
     col = _mix(nt, flat, col, floor)
+    # under the conifers (UV x = t, metres across the canyon): needle litter in their shade, darker still
+    ut = _xyz(nt, _uv(nt))[0]
+    shade = _math(nt, "MULTIPLY", _maprange(nt, ut, -14.0, -10.8, 0.5, 1.0),
+                  _maprange(nt, ut, 25.0, 31.0, 1.0, 0.7))
+    col = _mix(nt, _math(nt, "SUBTRACT", 1.0, shade), col, (0.0, 0.0, 0.0))
     # the wet line along the river and the black bed below the water
     wz = _math(nt, "ADD", z, _math(nt, "MULTIPLY", _noise(nt, o, 1.6, 3.0, 0.6), 0.35))
     wet = _maprange(nt, wz, 0.15, 0.9, 1.0, 0.0, smooth=True)
@@ -353,7 +358,7 @@ def water(eddy_uv, name="river"):
     bn.inputs["Strength"].default_value = 1.0
     bn.inputs["Distance"].default_value = 0.05
     _link(nt, cur, bn.inputs["Height"])
-    rb = _bump(nt, b, ring, 1.0, 0.004, normal=bn.outputs["Normal"])
+    rb = _bump(nt, b, ring, 1.0, 0.006, normal=bn.outputs["Normal"])
     rb.name = "ring_bump"
     M[name] = m
     M["water_nodes"] = nt
@@ -361,47 +366,31 @@ def water(eddy_uv, name="river"):
 
 
 def sky_card(name="sky_card"):
-    """What the slack water mirrors when the camera looks straight down: the strip of last light between the canyon
-    rims, its edges broken by the tree line, dark beyond. Seen only by glossy rays (a mirror image, never the camera
-    or the diffuse light). Object coordinates: the strip runs along local Y; `card_edge_lo/hi` set where its edges
-    fall across local X (per camera, so the edge crosses the rings)."""
+    """What the slack water mirrors when the camera looks straight down: the open sky between the canyon rims, a
+    smooth cold sheen brightening toward where the light went, with a slow unevenness. Seen only by glossy and
+    transmission rays (a mirror image, never by the camera or as diffuse light). Object coordinates; the gradient runs
+    from the card point (card_ax, card_ay) (dark end) along (card_dx, card_dy) (1/length scaled), set per camera."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     o = _n(nt, "ShaderNodeTexCoord").outputs["Object"]
     x, y, _ = _xyz(nt, o)
-    tree = _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", _noise(nt, o, 0.35, 6.0, 0.7), 0.5), 3.2)
-    lo = _n(nt, "ShaderNodeValue")
-    lo.name = "card_edge_lo"
-    lo.outputs[0].default_value = -6.0
-    hi = _n(nt, "ShaderNodeValue")
-    hi.name = "card_edge_hi"
-    hi.outputs[0].default_value = 6.0
-    xe = _math(nt, "ADD", x, tree)
-    e1 = _n(nt, "ShaderNodeMapRange")
-    e1.interpolation_type = "SMOOTHSTEP"
-    _link(nt, xe, e1.inputs["Value"])
-    _link(nt, lo.outputs[0], e1.inputs["From Min"])
-    _link(nt, _math(nt, "ADD", lo.outputs[0], 1.6), e1.inputs["From Max"])
-    e2 = _n(nt, "ShaderNodeMapRange")
-    e2.interpolation_type = "SMOOTHSTEP"
-    _link(nt, xe, e2.inputs["Value"])
-    _link(nt, hi.outputs[0], e2.inputs["From Min"])
-    _link(nt, _math(nt, "SUBTRACT", hi.outputs[0], 1.6), e2.inputs["From Max"])
-    band = _math(nt, "MULTIPLY", e1.outputs["Result"], e2.outputs["Result"])
-    # brighter toward one end of the strip (where the light went), never even
-    grad = _maprange(nt, y, -30.0, 30.0, 0.45, 1.0)
-    cloud = _maprange(nt, _noise(nt, o, 0.08, 3.0, 0.5), 0.3, 0.7, 0.75, 1.1)
-    k = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", band, grad), cloud)
-    # the canyon walls themselves are not quite black in the mirror
-    k = _math(nt, "ADD", _math(nt, "MULTIPLY", k, 0.94), 0.06)
+    vals = {}
+    for k, v in (("card_ax", 0.0), ("card_ay", -10.0), ("card_dx", 0.0), ("card_dy", 0.05), ("card_strength", 6.0)):
+        n = _n(nt, "ShaderNodeValue")
+        n.name = k
+        n.outputs[0].default_value = v
+        vals[k] = n.outputs[0]
+    par = _math(nt, "ADD", _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", x, vals["card_ax"]), vals["card_dx"]),
+                _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", y, vals["card_ay"]), vals["card_dy"]))
+    k = _maprange(nt, par, 0.0, 1.0, 0.10, 1.0)
+    k = _math(nt, "MULTIPLY", k, k)
+    cloud = _maprange(nt, _noise(nt, o, 0.06, 3.0, 0.55), 0.3, 0.7, 0.72, 1.12)
+    k = _math(nt, "ADD", _math(nt, "MULTIPLY", k, cloud), 0.025)
     em = _n(nt, "ShaderNodeEmission")
     em.inputs["Color"].default_value = (0.34, 0.45, 0.62, 1)
-    st = _n(nt, "ShaderNodeValue")
-    st.name = "card_strength"
-    st.outputs[0].default_value = 6.0
-    _link(nt, _math(nt, "MULTIPLY", k, st.outputs[0]), em.inputs["Strength"])
+    _link(nt, _math(nt, "MULTIPLY", k, vals["card_strength"]), em.inputs["Strength"])
     _link(nt, em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     m.cycles.emission_sampling = "NONE"
     M[name] = m
@@ -483,8 +472,9 @@ def asphalt(name="asphalt"):
     col = _mix(nt, yel, col, (0.36, 0.30, 0.13))
     col = _mix(nt, wht, col, (0.46, 0.46, 0.45))
     _link(nt, col, b.inputs["Base Color"])
-    rough = _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.50, 0.72)
-    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", tr, 0.16))
+    # damp at dusk beside the river: a little sheen, most in the polished wheel tracks
+    rough = _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.36, 0.58)
+    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", tr, 0.14))
     rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", seal, 0.25))
     _link(nt, rough, b.inputs["Roughness"])
     h = _math(nt, "ADD", agg, _math(nt, "MULTIPLY", seal, -0.6))
@@ -609,7 +599,7 @@ def build_all():
     # the vehicle: dark paint with a clear coat for wet highlights, near-black glass, tyres
     pbr("paint", (0.020, 0.022, 0.026), (0.28, 0.38), metal=0.55, cvar=0.05, coat=1.0, fog=False)
     pbr("trim", (0.012, 0.012, 0.013), (0.5, 0.7), cvar=0.05, fog=False)
-    pbr("glass_dark", (0.006, 0.007, 0.008), (0.04, 0.08), cvar=0.02, coat=0.6, fog=False)
+    pbr("glass_dark", (0.014, 0.016, 0.019), (0.03, 0.06), cvar=0.02, coat=1.0, fog=False)
     pbr("tyre", (0.018, 0.018, 0.018), (0.75, 0.9), cvar=0.05, fog=False)
     pbr("plate", (0.16, 0.16, 0.16), (0.5, 0.6), cvar=0.03, fog=False)
     # tail lamps: dull, desaturated, not a red accent (the brief)

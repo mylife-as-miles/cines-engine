@@ -405,9 +405,10 @@ def curtain(name, rgb=(0.3, 0.31, 0.32), trans=0.35):
     return _remember(name, m)
 
 
-def nylon(name, rgb, rough=0.6, grid=0.006):
-    """Backpack polyester: a fine weave with a ripstop grid, a little synthetic sheen, scuffs paler on the
-    corners (AO-inverse) and dust low down."""
+def nylon(name, rgb, rough=0.6, grid=0.006, zipper=None):
+    """Backpack polyester: a fine weave with a ripstop grid, a little synthetic sheen, dust low down. `zipper` =
+    (axis, at, gate_axis, lo, hi) paints a zip in object space: dark tape and metal teeth along the plane
+    axis = at, where gate_axis lies in [lo, hi]."""
     m, nt, b = _new(name)
     o = _obj(nt)
     weave = _weave(nt, o, 0.00045)
@@ -417,14 +418,32 @@ def nylon(name, rgb, rough=0.6, grid=0.006):
     rip = _math(nt, "MAXIMUM", gx, gz)
     mott = _noise(nt, o, 6.0, 3.0, 0.6)
     col = _mix(nt, _maprange(nt, mott, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.88 for c in rgb), tuple(c * 1.1 for c in rgb))
-    scuff = _maprange(nt, _ao(nt, 0.02, inside=False), 0.95, 1.0, 0.0, 0.0)
     col = _mix(nt, _maprange(nt, z, 0.0, 0.06, 0.35, 0.0), col, (0.09, 0.088, 0.085))
+    rgh = _maprange(nt, mott, 0.3, 0.7, rough - 0.06, rough + 0.06)
+    h = _math(nt, "ADD", weave, _math(nt, "MULTIPLY", rip, 0.6))
+    met = None
+    if zipper:
+        axis, at, gate_axis, lo, hi = zipper
+        comp = {"X": x, "Y": y, "Z": z}
+        d = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", comp[axis], at))
+        gate = _band(nt, comp[gate_axis], lo, hi, 0.004)
+        tape = _math(nt, "MULTIPLY", _maprange(nt, d, 0.0075, 0.0055, 0.0, 1.0), gate)
+        teeth = _math(nt, "MULTIPLY", _maprange(nt, d, 0.003, 0.002, 0.0, 1.0), gate)
+        ridge = _maprange(nt, _math(nt, "SINE", _math(nt, "MULTIPLY", _math(nt, "ADD", _math(nt, "ADD", x, y), z), 1600.0)),
+                          -0.3, 0.7, 0.0, 1.0)
+        col = _mix(nt, tape, col, (0.01, 0.01, 0.011))
+        col = _mix(nt, teeth, col, (0.07, 0.07, 0.072))
+        rgh = _mix(nt, teeth, rgh, 0.35, data_type="FLOAT")
+        met = _math(nt, "MULTIPLY", teeth, 0.85)
+        h = _math(nt, "ADD", _math(nt, "SUBTRACT", h, _math(nt, "MULTIPLY", tape, 0.8)),
+                  _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", teeth, ridge), 2.0))
     _link(nt, col, b.inputs["Base Color"])
-    _link(nt, _maprange(nt, mott, 0.3, 0.7, rough - 0.06, rough + 0.06), b.inputs["Roughness"])
+    _link(nt, rgh, b.inputs["Roughness"])
+    if met is not None:
+        _link(nt, met, b.inputs["Metallic"])
     b.inputs["Specular IOR Level"].default_value = 0.4
     b.inputs["Sheen Weight"].default_value = 0.2
-    _bump(nt, b, _math(nt, "ADD", weave, _math(nt, "MULTIPLY", rip, 0.6)), 0.12, 0.0004)
-    del scuff
+    _bump(nt, b, h, 0.12, 0.0004)
     return _remember(name, m)
 
 
