@@ -1,5 +1,7 @@
 # FH3 remake: FOOTHOLD · KNOCK TWICE 2 of 3 · take A2, faster, from a start frame (1:30–2:15)
 
+**Not used.** The author made A2 from their own prompt, "GROUND STUDY 04" (`FH3_P2_take_A2_author_prompt.md`). This prompt was never sent; it is kept as written, with the take log at the end.
+
 The author on take A1 (`FH3_P2_take_A.md`), 20 December: "This is so bad... It is not fast paced to fuckin slow....we will use start frame only...". Asked which take comes next, the author chose "Remake 2A, faster": the same beats 01 to 07, starting from part 1's last frame, with no references.
 
 ## Why A1 was slow (my check of it, 20 December)
@@ -312,22 +314,25 @@ Run on the text between the fences on 20 December:
 
 | Take | Where and how | Cost | Verdict |
 | --- | --- | --- | --- |
-| A2 | The author's generation, sent 20 December with no words: a 480p draft, 848×480, 1,064 frames, 44.33 s (16 frames short of 45) | The author's | The author's to judge. My check is below. |
+| A2 | The author's generation, sent 20 December with no words, then "I used this prompt": made from the author's own prompt, "GROUND STUDY 04" (`FH3_P2_take_A2_author_prompt.md`), not from the prompt in this file, which was never sent. A 480p draft, 848×480, 1,064 frames, 44.33 s (16 frames short of 45) | The author's | The author's to judge. My check is below. |
 
-**My check of A2 (20 December).** Contact sheets every 0.5 s, full-frame checks at the line, her hand, the copies, the oval, the tram, the office, the street and the end. Whisper small and medium. earshot.
+**My check of A2, against the author's prompt (20 December).** My first check, written before I knew which prompt was used, judged A2 against the prompt in this file and was wrong in several places: what it called Kling's own cuts, a portal, an unasked car lift and a still ending are all in the author's prompt. This check replaces it. Contact sheets every 0.5 s, full-frame checks at the line, her hand, the copies, the shield, the tram, the office, the street and the end. Lone-jump cut detection on the frame differences. Whisper small and medium. earshot.
 
-- **Pace:** mean motion 14.2 a frame, against A1's 8.25 and part 1's 4.5 to 4.8. The fight runs from the first drawing; the start image moves at once.
-- **The line:** both models hear 今ので一割だ, at about 1.0 to 2.8 s. His mouth opens only from about 1.7 s, and holds one open shape.
-- **Kling made its own cuts and order.** It cut at about 0.5, 2.5, 3.5, 6.5, 9.5, 15.2, 18.5, 25.8, 29.0, 34.0 and 36.6 s, not at the written times. The beats came in this order: the palm hole and healing (0.5 to 2.5), her hand forming the cleaver (2.5 to 3.5), four Gakus in the field with the original catching her leg, the field turning upside down round them, Gaku pinning her against the fence (to 12.3), four Gakus in a row and the pier bursting (12.8 to 15), the boulder over the city, the tram and through its windows (16 to 20.5), the fight on the rail and under it, upside down (20.5 to 25.5), the cleaver across his chest (26), into the office (29 to 31), her look at the street (31.6 to 32.2), the street with a burning shop and an overturned car (33 to 36), her oil lifting the car while he uppercuts her (37 to 38.5), up past the clock tower (39 to 40.5), down onto the tram roof (41 to 44.3).
-- **Faults:**
-  - a tall black oval with a lavender rim stands in the field at 10.4 to 11.0 s, the portal the prompt ruled out;
-  - two Gakus beside the tram for about four frames at 20.3 s;
-  - Gaku's face younger and narrower at 23.5 to 24.2 s;
-  - the thing has about six legs, as the start image drew it;
-  - no passengers in the tram;
-  - the tower's front never falls and nobody dies on screen;
-  - no second exchange in the sky;
-  - near still at 39.0 to 40.2 s (the clock tower) and from 42.0 s to the end, 2.3 s.
-- **What it gave that the prompt did not ask for:** her oil lifting the overturned car off the street when he hits her. It reads as her stopping to help, which is what the uppercut punishes.
-- **Sound:** −21.6 LUFS, −4.8 dBTP, LRA 4.8. I have not listened for music.
+- **Kling followed the author's 15 shots, in order, cut for cut, but every cut came 17 frames (0.708 s) early.** The cuts are at 0.54, 2.54, 3.54, 6.54, 9.54, 12.79, 15.54, 18.54, 22.04, 25.79, 29.04, 34.04, 36.58 and 40.33 s; each is the written time less 0.708 s. Shot 01, THE SPEAR, lost the difference: 0.54 s of its 1.25 s. The take is 16 frames short of 45 s.
+- **Pace:** mean motion 14.2 a frame, against A1's 8.25 and part 1's 4.5 to 4.8. The fight moves from the first drawing.
+- **The line:** both models hear 今ので一割だ, at about 1.0 to 2.8 s (written for 1.90). His mouth opens only from about 1.7 s, and holds one open shape.
+- **As written:** the palm hole healing (shot 02); her left hand forming the cleaver (03); four Gakus (04); the upside-down kick, about 7.5 to 8.5 s (05); the black oval with a lavender rim at 10.4 to 11.0 s is shot 06's SHIELD, then the fence and both soles (06); the pier (07); the tram (08); the rail and under the sleepers (09, 10); the kick caught at his jaw, 23.4 to 24.0 s, and the avenue inverted, 25.0 to 25.5 s (10); the cleaver line across his chest, about 26.2 s, a little late; tight on the wound and her inverted face, his two fingers and the glass (11); the office, her knee, the joined fists (12); the street with a torn awning, fire and a water main arc, and the hand inside the overturned car (13); under her chin, the orb spreading over the car, the uppercut (14); the tram roof seen straight down, Lucy in the dent with the right sleeve torn, the cleaver in her left hand and the orb above, held still from 42.0 s as "Hold Lucy below centre in the dent" asks (15).
+- **Faults against the author's prompt:**
+  - every cut 0.708 s early, and shot 01 cut short (above);
+  - the impact frames: at 13.54 s, two black-on-white frames then one white-on-black, where one frame and "No second flash" were asked; at 38.25 s, three white-on-black frames where one was asked (both also land early, as the cuts do);
+  - two solid Gakus beside the tram for about four frames at 20.3 s, after the copies had folded back into him in shot 07;
+  - Gaku's face younger and narrower at 23.5 to 24.2 s, at the catch;
+  - the thing has about six legs, as the start image drew it, not exactly four;
+  - at most one passenger in the tram (a blurred figure at 16.8 s), and no one seen ducking;
+  - no still bodies under the awning in shot 13;
+  - the clock face has hands, and is nearly still at 39.0 to 40.2 s;
+  - Gaku stands on the walkway at upper left in shot 15 and does not turn away.
+- **Not yet checked by ear:** the two taps on the car glass (36.54 and 37.08 s as written), the bell note, the siren, and whether there is any music.
+- **Free fixes I can offer, if wanted:** cut the extra impact frames to one each; hold the frame before the double Gaku over its four frames; neither changes the cut.
+- **Sound:** −21.6 LUFS, −4.8 dBTP, LRA 4.8.
 - **The last frame (frame 1063)** is take B's start image: `MW_P2B2_start_frame.png`, made with the free 1080p upscale.

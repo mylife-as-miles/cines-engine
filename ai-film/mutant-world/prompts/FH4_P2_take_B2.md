@@ -4,7 +4,7 @@ Beats 08 to 15 of the author's part 2 document, "ONE HUNDRED PERCENT" (19 Decemb
 
 ## My choices (the author's to change)
 
-- **The start image is A2's real last frame.** A2 did not end as its prompt planned, so this take opens on what Kling drew:
+- **The start image is A2's real last frame.** A2 ended much as the author's prompt asked (Lucy below centre in the dent), but Gaku stands on the walkway instead of turning away, so this take opens on what Kling drew:
   - The view is from high above the stalled red tram.
   - Lucy sits up in the dent in its roof, with the cleaver in her left hand and her right sleeve torn away.
   - Gaku stands on the brick walkway beside the rail, not in the air.
@@ -26,14 +26,14 @@ Beats 08 to 15 of the author's part 2 document, "ONE HUNDRED PERCENT" (19 Decemb
 - **The cleaver.**
   - It melts back into an orb in the first second, because her missing drawings are punches.
   - It forms again for the swing that passes through him, and stays until it splashes apart on his silver forearm at the one HIT, 38.0 s.
-- **The ending is the doc's loaded fist, before the swing.** Kling held A2's last 2.3 s still. A still drawing on a loaded fist reads as a choice, and part 3 can open on the swing. Everything is still moving in the last cut (they are falling), in case Kling keeps it moving.
+- **The ending is the doc's loaded fist, before the swing.** A2's prompt asked for a hold, and Kling held its last 2.3 s still. A still drawing on a loaded fist reads as a choice, and part 3 can open on the swing. Everything is still moving in the last cut (they are falling), in case Kling keeps it moving.
 - **From A2's faults, now in the locks:**
   - one Gaku only, never copies;
-  - no black oval, hole in the air or portal;
+  - no black oval, hole in the air or portal (written when I took A2's oval for a portal; it was the shield the author's A2 prompt asked for. B2 has no shield, so the ban does no harm, but take it out if her shields should appear);
   - exactly four legs, said again;
   - people in the street.
   - The start image shows the thing with about six legs, and Kling may keep what the frame shows, as it did in A2.
-- **Kept from A2's prompt:**
+- **Kept from my unsent A2 prompt:**
   - faces turned away in the fastest drawings;
   - cubic debris;
   - bodies rebounding off the place;
