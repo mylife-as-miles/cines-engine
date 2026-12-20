@@ -1,0 +1,291 @@
+{
+ "title": "521 Days Missing: The Among Us Rescue",
+ "version": "V2 (False Floor recording script, 20 December 2026)",
+ "source": "design/script/v2/SCRIPT_V2_source.md",
+ "chapters": [
+  {
+   "chapter": "01",
+   "title": "The call",
+   "lines": [
+    {
+     "id": "01.01",
+     "text": "A Utah teenager was missing for 521 days. She found help through someone she met playing Among Us."
+    },
+    {
+     "id": "01.02",
+     "text": "On November first, 2026, the FBI listened in on a video call. The missing teenager was talking to the mother of the player she'd met online."
+    },
+    {
+     "id": "01.03",
+     "text": "How did a conversation between two kids in a game get all the way to the FBI?"
+    },
+    {
+     "id": "01.04",
+     "text": "To follow it, you need to know what happened to two phones."
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "02",
+   "title": "Goodnight",
+   "lines": [
+    {
+     "id": "02.01",
+     "text": "On May 29th, 2025, a fifteen-year-old girl in Utah sent her mother a goodnight text."
+    },
+    {
+     "id": "02.02",
+     "text": "Her mother later recalled the words. “I love you, Mama. Goodnight.”"
+    },
+    {
+     "id": "02.03",
+     "text": "She remembered the time, too. Nine forty-four."
+    },
+    {
+     "id": "02.04",
+     "text": "Eight minutes later, she said, her daughter's phone shut off. At ten thirty-seven, her account showed data use on that line. It couldn't tell her who had the phone."
+    },
+    {
+     "id": "02.05",
+     "text": "By morning, her daughter was gone."
+    },
+    {
+     "id": "02.06",
+     "text": "Some of her things were packed. Her Xbox was missing. Her jacket was lying in the driveway."
+    },
+    {
+     "id": "02.07",
+     "text": "A deputy went to the house. The sheriff's office alerted other agencies and helped organize searches by drone."
+    },
+    {
+     "id": "02.08",
+     "text": "The answer to what happened to her phone would come from the girl herself."
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "03",
+   "title": "Beyond Utah",
+   "lines": [
+    {
+     "id": "03.01",
+     "text": "She told investigators she'd met a man online that May. His name was Adam Hunter Harmel. He lived in Huntington, a small town in eastern Oregon."
+    },
+    {
+     "id": "03.02",
+     "text": "Federal prosecutors say Harmel drove from Oregon to Utah to pick her up. On the way back, according to her account, he threw her phone into a river.",
+     "direction_after": [
+      "Show Utah and eastern Oregon on a broad map. Omit the street address and any speculative route."
+     ]
+    },
+    {
+     "id": "03.03",
+     "text": "When they reached the house in Huntington, she said, Harmel told her she couldn't leave."
+    },
+    {
+     "id": "03.04",
+     "text": "Prosecutors say Harmel confined her in the basement, beat her and sexually assaulted her. She described sleeping up against a wall, with Harmel beside her."
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "04",
+   "title": "A year",
+   "lines": [
+    {
+     "id": "04.01",
+     "text": "In August of 2025, the FBI's Salt Lake City office learned of the disappearance."
+    },
+    {
+     "id": "04.02",
+     "text": "By December, authorities had entered her details in two national missing persons systems."
+    },
+    {
+     "id": "04.03",
+     "text": "Then May came around again."
+    },
+    {
+     "id": "04.04",
+     "text": "Back in Utah, people gathered for a vigil. A year had passed since that goodnight text. Her mother said they still had no lead on where her daughter was."
+    },
+    {
+     "id": "04.05",
+     "text": "That summer, a stranger could go online and read about that night in detail, right down to the minute she texted her mother goodnight."
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "05",
+   "title": "The second phone",
+   "lines": [
+    {
+     "id": "05.01",
+     "text": "At some point in Oregon, according to prosecutors, Harmel gave her another phone."
+    },
+    {
+     "id": "05.02",
+     "text": "It had no cellular service. To get online, she needed Wi-Fi."
+    },
+    {
+     "id": "05.03",
+     "text": "Prosecutors say that was one of the ways he controlled who she could reach. We don't know how often she had the phone to herself."
+    },
+    {
+     "id": "05.04",
+     "text": "In October 2026, she used it to play Among Us."
+    },
+    {
+     "id": "05.05",
+     "text": "It's a game where a crew tries to figure out who's secretly working against them. To do that, players can talk to each other, even if they've never met."
+    },
+    {
+     "id": "05.06",
+     "text": "She met another young player in the game."
+    },
+    {
+     "id": "05.07",
+     "text": "Their conversation continued on a different app."
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "06",
+   "title": "The articles",
+   "lines": [
+    {
+     "id": "06.01",
+     "text": "Local reporting on the federal complaint describes what she told the other player there. She was at a man's house in Oregon, and he was holding her against her will."
+    },
+    {
+     "id": "06.02",
+     "text": "She also shared some news articles."
+    },
+    {
+     "id": "06.03",
+     "text": "They were about a fifteen-year-old who'd gone missing in Utah."
+    },
+    {
+     "id": "06.04",
+     "text": "The person sending them was the girl in the stories.",
+     "direction_after": [
+      "Hold for two beats.",
+      "Let the date on the article give way to October 2026."
+     ]
+    },
+    {
+     "id": "06.05",
+     "text": "The other player's mother got involved. She spoke with the teenager and contacted the FBI. On November first, agents received a tip about where the girl might be."
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "07",
+   "title": "On camera",
+   "lines": [
+    {
+     "id": "07.01",
+     "text": "The articles described a real disappearance. But anyone could have sent those links."
+    },
+    {
+     "id": "07.02",
+     "text": "How could they tell who was sending them?"
+    },
+    {
+     "id": "07.03",
+     "text": "That's where the other player's mother came in again. She got on a video call with the teenager while the FBI listened."
+    },
+    {
+     "id": "07.04",
+     "text": "The girl spoke about Harmel. She described the trip from Utah. She told them about the house and what had happened to her there."
+    },
+    {
+     "id": "07.05",
+     "text": "According to reporting on the complaint, she also showed them something on camera."
+    },
+    {
+     "id": "07.06",
+     "text": "A knife she said Harmel kept under his pillow."
+    },
+    {
+     "id": "07.07",
+     "text": "The mother took pictures of the call and shared them with investigators.",
+     "direction_after": [
+      "Hold on the two ends of the call. Do not recreate private images."
+     ]
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "08",
+   "title": "November first",
+   "lines": [
+    {
+     "id": "08.01",
+     "text": "The FBI passed information to police in Oregon."
+    },
+    {
+     "id": "08.02",
+     "text": "That same day, officers went to the house in Huntington."
+    },
+    {
+     "id": "08.03",
+     "text": "They found her alive.",
+     "direction_after": [
+      "Let the room go quiet."
+     ]
+    },
+    {
+     "id": "08.04",
+     "text": "She was seventeen now. Officers took her into protective custody and she received medical care."
+    },
+    {
+     "id": "08.05",
+     "text": "Harmel was away from the house. Police arrested him during a traffic stop in Ontario, Oregon, about thirty miles away."
+    },
+    {
+     "id": "08.06",
+     "text": "Nine days later, a federal grand jury in Utah indicted him. He's presumed innocent unless proven guilty.",
+     "direction_after": [
+      "On screen alongside the narration — November 10, 2026 · One count of transporting a minor across state lines with intent to engage in criminal sexual activity."
+     ]
+    }
+   ],
+   "directions": []
+  },
+  {
+   "chapter": "09",
+   "title": "Who sent it",
+   "lines": [
+    {
+     "id": "09.01",
+     "text": "For seventeen months, people had been looking for a girl who disappeared from Utah."
+    },
+    {
+     "id": "09.02",
+     "text": "Usually, when someone shares a story about a missing child, they're hoping it'll reach somebody who's seen her."
+    },
+    {
+     "id": "09.03",
+     "text": "This time, one of those stories reached a young person she'd met in a game."
+    },
+    {
+     "id": "09.04",
+     "text": "And the girl they were looking for was the one who sent it.",
+     "direction_after": [
+      "Cut to black. Hold three seconds. No spoken sign-off."
+     ]
+    }
+   ],
+   "directions": [
+    "Return to the article layout from chapter six. Keep all identifying details obscured."
+   ]
+  }
+ ]
+}
