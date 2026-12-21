@@ -40,19 +40,20 @@ def head_frame(body, eyes):
     return o, up, fwd, side
 
 
-def scalp_mask(body, frame, inset=0.0):
+def scalp_mask(body, frame, inset=0.0, nape=0.0):
+    """nape: lower the hairline at the back by up to this much, onto the neck (long hair's nape)."""
     o, up, fwd, side = frame
     rel = body.co - o
     u, f, s = rel @ up, rel @ fwd, rel @ side
     theta = np.arctan2(s, f)
-    line = np.array([_hairline(t) for t in theta]) + inset
-    head = body.region == "head"
+    line = np.array([_hairline(t) for t in theta]) + inset - nape * np.clip((np.abs(theta) - 2.0) / 1.0, 0, 1)
+    head = (body.region == "head") | ((body.region == "neck") & (np.abs(theta) > 2.3) if nape else False)
     # outward-facing skin of the cranium only: away from the head's centre, not the face, ears or mouth
     c = o + up * 0.035 - fwd * 0.075
     d = body.co - c
     outward = np.linalg.norm(d, axis=1) > 0.06
     ears = (np.abs(np.abs(theta) - 1.57) < 0.35) & (u < 0.03) & (np.abs(s) > 0.06)
-    return head & outward & (u > line) & ~ears & (u > -0.11)
+    return head & outward & (u > line) & ~ears & (u > -0.11 - nape)
 
 
 def _tangent_flow(p, n, frame):
@@ -141,10 +142,16 @@ def grow(body, arm, name, eyes, length_mm, color_hex, count=30000, radius=0.0000
     return ob, cap
 
 
-def scalp_cap(body, frame, name, material):
-    """The scalp under the hair, 0.4 mm out and inset 6 mm from the hairline, in a dark hair-coloured matte."""
-    mask = scalp_mask(body, frame, inset=0.006)
+def scalp_cap(body, frame, name, material, nape=0.0, skinned=False):
+    """The scalp under the hair, 0.4 mm out and inset 6 mm from the hairline, in a dark hair-coloured matte.
+    skinned: the cap wears the skin's own weights (it reaches down the nape, which bends with the neck) instead
+    of riding the head bone, and sits 1.2 mm out."""
+    mask = scalp_mask(body, frame, inset=0.006, nape=nape)
     s = tl.from_body(body, mask)
+    if skinned:
+        tl.keep_components(s, min_verts=50)
+        s.co += s.normals() * 0.0012
+        return tl.to_object(s, name, body, material, thickness=0.0, regions=("head", "neck", "torso"))
     s.co += s.normals() * 0.0004
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(p) for p in s.co], [], s.faces)

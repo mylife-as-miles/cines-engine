@@ -35,4 +35,11 @@ page only scales and translates (`map.html` adds its own tilt for 06-12).
 The scripts also look in `archive/media/maps/` (git-ignored) for the files. `prep_map_data.py`'s built-in `--raw` default is a session
 scratch folder that will not exist later: pass `--raw`.
 
+## Article excerpts (`articles.json`, used by `gfx/articles.html`)
+
+Short excerpts of real coverage of the disappearance published before October 2026, quoted exactly, with each source's
+outlet, date and title words (a URL or title that holds a name is withheld). Names of the girl and her family and the
+town are tokens the page draws as visible masks; nothing on screen names an outlet. The file's own note says what was
+left out.
+
 Other files in this folder belong to other graphics and are described by their own pages.

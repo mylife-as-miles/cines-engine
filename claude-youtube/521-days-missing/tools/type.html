@@ -47,6 +47,12 @@ html,body{margin:0;background:transparent}canvas{display:block}
 //            secondary-super size); a long title wraps in two balanced lines.
 //   legal    the legal steps, rising over the plate's dark edge: a=NOV 2 — COMPLAINT FILED [prev=<the step before,
 //            dimmed above it, rising first>] [at=<s the step starts rising; 0.15, or 0.45 after a prev>] [size=58] [pos=bl] [x] [y] [shade].
+//   card     the legal card (V2 08.06): date=NOVEMBER 10, 2026 text=<the document's words, sentence case> [pos=cl] [x] [y]
+//            [ds=<date px, 60>] [ts=<text px, 44>] [wrap=<the text's widest line / frame width, 0.45>] [tt=<s the text
+//            starts rising after the date; 0.28>] [shade]. Line 1 the date in the key weight; under it the text in the
+//            regular weight (400, no tracking) wrapped in two or three balanced lines no wider than wrap (never ending a
+//            line on a short word such as "a", "of" or "to"). It rises like a super, with no hairline dash, no label and
+//            no source line; it is cut with "hold": true, so it stays to the end of its shot. The statute is never set.
 //   counter  the day counter: to=521 [unit=DAYS MISSING, unit= for the number alone] [size=210] [nw=<numeral
 //            weight, 560>] [pos=c] [x] [y] [shade] and its beats, all on one clock so a counter that runs over
 //            several shots is one function of t (render each shot with in=<its offset> and clk=<the same>):
@@ -224,6 +230,27 @@ function wrapTitle(ctx, text, size, maxW) {
   return best ? [best.a, best.b] : [text];
 }
 
+// the legal card's text in two or three balanced lines no wider than maxW: the fewest lines that fit, the break that
+// makes the widest line narrowest, a line never ending on a short word (a, an, of, to, on, in, with, the, and)
+function wrapCard(ctx, text, st, size, maxW) {
+  const ws = text.split(' '), n = ws.length, W1 = (a, b) => wid(ctx, ws.slice(a, b).join(' '), st, size);
+  const weak = /^(a|an|of|to|on|in|with|the|and|for|at|by)$/i;
+  if (W1(0, n) <= maxW) return [text];
+  let best = null;
+  for (const k of [2, 3]) {
+    const cuts = k === 2 ? [...Array(n - 1).keys()].map(i => [i + 1]) :
+      [].concat(...[...Array(n - 2).keys()].map(i => [...Array(n - i - 2).keys()].map(j => [i + 1, i + j + 2])));
+    for (const c of cuts) {
+      const b = [0, ...c, n], ls = b.slice(0, -1).map((a, i) => [a, b[i + 1]]);
+      if (ls.some(([a, z]) => z < n && weak.test(ws[z - 1]))) continue;
+      const m = Math.max(...ls.map(([a, z]) => W1(a, z)));
+      if (m <= maxW && (!best || m < best.m)) best = { m, ls };
+    }
+    if (best) return best.ls.map(([a, z]) => ws.slice(a, z).join(' '));
+  }
+  return [text];
+}
+
 // ---------- drawing a laid-out block ----------
 // rows: [{segs, rules, w, y (baseline, block-relative), size, t0, ink, letters}]; each row enters from its t0 (letters
 // one by one for a title, words one by one otherwise) and leaves bottom row first.
@@ -331,6 +358,28 @@ const MODES = {
     shade(ctx, L.x + wBlock / 2, L.y + y / 2, wBlock, y, envOf(t));
     ctx.textBaseline = 'alphabetic';
     drawRows(ctx, t, rows, L, wBlock, { dur: 0.8 });
+  },
+
+  card: (ctx, t) => {
+    const date = g('date', 'NOVEMBER 10, 2026').trim(), text = g('text', '').trim().replace(/\s+/g, ' ');
+    const ds = gn('ds', 60), ts = gn('ts', 44), maxW = gn('wrap', 0.45) * W, TXT = { fam: SANS, w: 400, track: 0 };
+    const lines = wrapCard(ctx, text, TXT, ts, maxW);
+    const rows = []; let y = ds * CAP;
+    const d = pieces(ctx, date, 'date', ds, false, true);
+    rows.push({ ...d, y, size: ds, t0: 0.02, ink0: inkL(ctx, date, KEY, ds) });
+    y += 40 + ts * CAP;
+    const tt = gn('tt', 0.28);
+    lines.forEach((ln, i) => {
+      if (i) y += Math.round(ts * 1.42);
+      const segs = []; let x = 0; const sp = (font(ctx, TXT, ts), ctx.measureText(' ').width);
+      ln.split(' ').forEach((w, j) => { if (j) x += sp; segs.push({ text: w, st: TXT, dx: x, key: false }); x += wid(ctx, w, TXT, ts); });
+      rows.push({ segs, rules: [], w: x, y, size: ts, t0: 0.02 + tt + i * 0.1, dur: 0.55, ink0: inkL(ctx, ln, TXT, ts) });
+    });
+    const wBlock = Math.max(...rows.map(r => r.w)), hBlock = y;
+    const L = place(g('pos', 'cl'), wBlock, hBlock);
+    shade(ctx, L.x + wBlock / 2, L.y + hBlock / 2, wBlock, hBlock, envOf(t));
+    ctx.textBaseline = 'alphabetic';
+    drawRows(ctx, t, rows, L, wBlock, { dur: 0.6 });
   },
 
   counter: (ctx, t) => COUNTER(ctx, t, {}),
@@ -589,5 +638,5 @@ window.draw = (mode, t) => {
   ctx.save(); (MODES[mode] || MODES.super)(ctx, t); ctx.restore();
 };
 Promise.all(['200 64px Archivo', '300 64px Archivo', '360 64px Archivo', '380 64px Archivo', '540 64px Archivo', '560 64px Archivo',
-  '300 64px CormLT', '400 64px CormLT', '500 32px PlexMono'].map(f => document.fonts.load(f))).then(() => { window.READY = true; });
+  '400 64px Archivo', '300 64px CormLT', '400 64px CormLT', '500 32px PlexMono'].map(f => document.fonts.load(f))).then(() => { window.READY = true; });
 </script></body></html>

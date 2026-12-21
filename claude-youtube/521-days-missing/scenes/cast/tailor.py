@@ -133,6 +133,17 @@ class Body:
     def mid_x_at(self, z):
         return float(np.interp(z, self._mid_z, self._mid_xs))
 
+    def mid_x_many(self, zs):
+        return np.interp(zs, self._mid_z, self._mid_xs)
+
+    def spine_y_many(self, zs):
+        """spine_y for many heights at once (looked up on a 1 cm grid)."""
+        if getattr(self, "_sy", None) is None:
+            t = self.co[self.region == "torso"]
+            grid = np.arange(t[:, 2].min(), t[:, 2].max() + 0.01, 0.01)
+            self._sy = (grid, np.array([self.spine_y(z) for z in grid]))
+        return np.interp(zs, *self._sy)
+
     def front_y(self, z):
         t = self.co[self.region == "torso"]
         band = t[(np.abs(t[:, 2] - z) < 0.015) & (np.abs(t[:, 0] - self.mid_x_at(z)) < 0.04)]
@@ -247,6 +258,66 @@ class Shell:
         self._topology()
         return np.array(used)
 
+    def cut(self, u, eps=0.0015):
+        """Split the faces along the zero line of a per-vertex field u, with new vertices placed on the crossed
+        edges, so a selection by face side afterwards follows the line exactly (a clean edge, not a staircase of
+        whole faces). A vertex within eps of the line counts as on it (no sliver faces). A new vertex wears the
+        skin weights of the nearer end of its edge."""
+        u = np.asarray(u, np.float64).copy()
+        u[np.abs(u) < eps] = 0.0
+        s = np.sign(u)
+        base = len(self.co)
+        new_co, new_src, cross = [], [], {}
+
+        def xv(a, b):
+            k = (a, b) if a < b else (b, a)
+            if k not in cross:
+                t = u[a] / (u[a] - u[b])
+                new_co.append(self.co[a] + (self.co[b] - self.co[a]) * t)
+                new_src.append(self.src[a] if t <= 0.5 else self.src[b])
+                cross[k] = base + len(new_co) - 1
+            return cross[k]
+
+        def split(poly):
+            ss = [s[v] for v in poly]
+            if not (max(ss) > 0 and min(ss) < 0):
+                return [poly]
+            n = len(poly)
+            hits = sum(1 for i in range(n) if ss[i] * ss[(i + 1) % n] < 0) + ss.count(0)
+            if hits > 2 and n > 3:                  # a saddle across a quad: cut its triangles instead
+                return [g for k in range(1, n - 1) for g in split((poly[0], poly[k], poly[k + 1]))]
+            pos, neg = [], []
+            for i in range(n):
+                a, b = poly[i], poly[(i + 1) % n]
+                if s[a] >= 0:
+                    pos.append(a)
+                if s[a] <= 0:
+                    neg.append(a)
+                if s[a] * s[b] < 0:
+                    x = xv(a, b)
+                    pos.append(x)
+                    neg.append(x)
+            return [tuple(pos), tuple(neg)]
+
+        faces = [g for f in self.faces for g in split(f) if len(g) >= 3]
+        if new_co:
+            self.co = np.vstack([self.co, np.array(new_co)])
+            self.src = np.concatenate([self.src, np.array(new_src, np.int64)])
+        self.faces = faces
+        self._topology()
+
+    def face_side(self, u, tol=0.0015):
+        """+1 / -1: which side of a field's zero line each face lies on (after cut() with that field). The vertices
+        made on the line read as about zero, either sign, once the field is evaluated again, so a face goes by its
+        vertex farthest from the line."""
+        u = np.asarray(u, np.float64)
+        out = []
+        for f in self.faces:
+            uf = u[list(f)]
+            k = int(np.argmax(np.abs(uf)))
+            out.append(np.sign(uf[k]) if abs(uf[k]) >= tol * 0.5 else 0.0)
+        return np.array(out)
+
     def add_strip(self, loop, new_ring):
         """Append a ring of new vertices joined to an ordered boundary loop; returns the new indices."""
         base = len(self.co)
@@ -320,17 +391,24 @@ def to_object(shell, name, body, material, thickness=0.003, smooth=True, collect
     return ob
 
 
-def clear_over(body, outer_obs, inner_obs, gap=0.004, reach=0.04, z_min=None, smooth=6, max_lift=0.012):
+def clear_over(body, outer_obs, inner_obs, gap=0.004, reach=0.04, z_min=None, smooth=6, max_lift=0.012,
+               followers=None):
     """Lift an outer layer (jacket, cardigan, coat) clear of the layer under it (trousers, waistband, belt) in the
-    rest pose, so the two never share a surface. Each inner object's own Solidify thickness is counted. Each vertex
-    moves along its own normal by a lift that is smoothed over its neighbours, so the cloth swells, never folds."""
+    rest pose, so the two never share a surface. Each inner object's own Solidify thickness is counted, and only
+    its visible part (hide_under). Each vertex moves along its own normal by a lift that is smoothed over its
+    neighbours, so the cloth swells, never folds. followers: {outer name: [objects lying on it]} (lapels, a
+    button), moved with the lift of the nearest outer vertex so they stay on the cloth."""
     inner = []
     for ob in inner_obs:
         so = ob.modifiers.get("Thickness")
         thk = so.thickness if so else 0.0
         mw = ob.matrix_world
         me = ob.data
-        tree = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+        hid = hidden_ids(ob)
+        polys = [tuple(p.vertices) for p in me.polygons if not hid.intersection(p.vertices)]
+        if not polys:
+            continue
+        tree = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], polys)
         inner.append((tree, thk))
     moved = 0
     for ob in outer_obs:
@@ -368,6 +446,20 @@ def clear_over(body, outer_obs, inner_obs, gap=0.004, reach=0.04, z_min=None, sm
         for _ in range(smooth):
             avg = np.array([lift[k].mean() if k else 0.0 for k in nb])
             lift = np.maximum(lift, 0.5 * lift + 0.5 * avg)
+        fol = (followers or {}).get(ob.name, [])
+        if fol:
+            kd = KDTree(n)
+            for v in me.vertices:
+                kd.insert(mw @ v.co, v.index)
+            kd.balance()
+            for f in fol:
+                fw, finv = f.matrix_world, f.matrix_world.inverted()
+                for v in f.data.vertices:
+                    w = fw @ v.co
+                    k = kd.find(w)[1]
+                    if lift[k] > 0:
+                        v.co = finv @ (w + Vector(nrm[k]) * float(lift[k]))
+                f.data.update()
         for v in me.vertices:
             if lift[v.index] > 0:
                 w = mw @ v.co + Vector(nrm[v.index]) * float(lift[v.index])
@@ -375,6 +467,73 @@ def clear_over(body, outer_obs, inner_obs, gap=0.004, reach=0.04, z_min=None, sm
                 moved += 1
         me.update()
     return moved
+
+
+HIDDEN = "cast_hidden_under"
+
+
+def hidden_ids(ob):
+    g = ob.vertex_groups.get(HIDDEN)
+    if g is None:
+        return set()
+    return {v.index for v in ob.data.vertices if any(x.group == g.index for x in v.groups)}
+
+
+def hide_under(body, outer_obs, inner_obs, margin=0.015, reach=0.06):
+    """Hide what an outer garment covers: every vertex of an inner layer (a shirt under a jacket, a top under a
+    cardigan, or the body itself) whose outward ray meets the outer garment more than `margin` from any of its
+    edges goes into a vertex group that a Mask modifier, first in the stack, removes. Such parts can never show
+    through the cloth in any pose, so the outer layer can sit close to the body. Near an edge (a neckline, a cuff,
+    a hem, the front opening) the inner layer stays. Returns how many vertices were hidden."""
+    verts, polys, edge_pts = [], [], []
+    for ob in outer_obs:
+        me, mw = ob.data, ob.matrix_world
+        base = len(verts)
+        verts += [mw @ v.co for v in me.vertices]
+        polys += [tuple(base + i for i in p.vertices) for p in me.polygons]
+        count = {}
+        for p in me.polygons:
+            for k in p.edge_keys:
+                count[k] = count.get(k, 0) + 1
+        for (a, b), c in count.items():
+            if c == 1:
+                pa, pb = verts[base + a], verts[base + b]
+                n = max(1, int((pb - pa).length / 0.004))
+                edge_pts += [pa.lerp(pb, t / n) for t in range(n + 1)]
+    tree = BVHTree.FromPolygons(verts, polys)
+    kd = KDTree(len(edge_pts))
+    for i, p in enumerate(edge_pts):
+        kd.insert(p, i)
+    kd.balance()
+    total = 0
+    for ob in inner_obs:
+        if ob is body.obj:
+            pts = [Vector(p) for p in body.co]
+        else:
+            pts = [ob.matrix_world @ v.co for v in ob.data.vertices]
+        ids = []
+        for i, p in enumerate(pts):
+            loc, nrm, _, _ = body.bvh.find_nearest(p, 0.3)
+            if loc is None:
+                continue
+            n = nrm if ob is body.obj else (ob.matrix_world.to_3x3() @ ob.data.vertices[i].normal).normalized()
+            if n.dot(p - loc) < 0 or (ob is not body.obj and n.dot(nrm) < 0):
+                n = -n
+            hit = tree.ray_cast(p - n * 0.001, n, reach)
+            if hit[0] is None:          # cloth drawn in under the skin (a slimmed sleeve): the skin would show
+                hit = tree.ray_cast(p + n * 0.001, -n, 0.03)
+            if hit[0] is not None and kd.find(hit[0])[2] > margin:
+                ids.append(i)
+        if not ids:
+            continue
+        g = ob.vertex_groups.get(HIDDEN) or ob.vertex_groups.new(name=HIDDEN)
+        g.add(ids, 1.0, "REPLACE")
+        if not ob.modifiers.get("Hidden under the outer layer"):
+            m = ob.modifiers.new("Hidden under the outer layer", "MASK")
+            m.vertex_group, m.invert_vertex_group = HIDDEN, True
+            ob.modifiers.move(len(ob.modifiers) - 1, 0)
+        total += len(ids)
+    return total
 
 
 GARMENT_REGIONS = ("torso", "neck", "arm_l", "arm_r", "leg_l", "leg_r")
@@ -452,10 +611,11 @@ def fabric(name, hexstr, rough=0.82, sheen=0.25, weave=0.0025, knit=False):
         b.inputs["Sheen Weight"].default_value = sheen
     tc = nt.nodes.new("ShaderNodeTexCoord")
     if knit:
+        # a fine jersey rib (about 2.5 mm), faint: a coarse or strong rib reads as quilting from a few metres
         wv = nt.nodes.new("ShaderNodeTexWave")
         wv.wave_type, wv.bands_direction = "BANDS", "X"
-        wv.inputs["Scale"].default_value = 160.0
-        wv.inputs["Distortion"].default_value = 0.3
+        wv.inputs["Scale"].default_value = 400.0
+        wv.inputs["Distortion"].default_value = 0.15
         src = wv.outputs["Fac"]
         nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
     else:
@@ -465,7 +625,7 @@ def fabric(name, hexstr, rough=0.82, sheen=0.25, weave=0.0025, knit=False):
         nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
         src = nz.outputs["Fac"]
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.15
+    bp.inputs["Strength"].default_value = 0.06 if knit else 0.15
     bp.inputs["Distance"].default_value = weave
     nt.links.new(src, bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
@@ -646,40 +806,92 @@ def top_loop(shell, near):
     return min(loops, key=lambda lp: np.linalg.norm(shell.co[lp].mean(axis=0) - np.array(near)))
 
 
-def v_cut(shell, body, z_bottom, z_top, w_top, w_bottom=0.0, open_below=None):
-    """Remove the front faces inside a V (|x| < w(z)) between z_bottom and z_top; open_below keeps a straight gap
-    of that half-width below z_bottom (a cardigan)."""
-    keep = []
-    for f in shell.faces:
-        p = shell.co[list(f)].mean(axis=0)
-        x = abs(p[0] - body.mid_x_at(p[2]))
-        front = p[1] < body.spine_y(p[2])
-        if not front:
-            keep.append(True)
-            continue
-        if z_bottom <= p[2] <= z_top + 0.05:
-            w = w_bottom + (w_top - w_bottom) * (p[2] - z_bottom) / max(z_top - z_bottom, 1e-3)
-            keep.append(x > w)
-        elif open_below is not None and p[2] < z_bottom:
-            keep.append(x > open_below)
-        else:
-            keep.append(True)
-    shell.keep_faces(keep)
-    # straighten the cut: put the opening's edge vertices on the V lines (whole faces leave a sawtooth)
-    for v in np.where(shell.boundary)[0]:
-        p = shell.co[v]
-        if p[1] > body.spine_y(p[2]) or p[2] > z_top + 0.05:
-            continue
-        mx = body.mid_x_at(p[2])
-        sgn = 1.0 if p[0] >= mx else -1.0
-        if z_bottom <= p[2]:
-            w = w_bottom + (w_top - w_bottom) * (p[2] - z_bottom) / max(z_top - z_bottom, 1e-3)
-        elif open_below is not None:
-            w = open_below
-        else:
-            continue
-        if abs(abs(p[0] - mx) - w) < 0.03:
-            shell.co[v][0] = mx + sgn * w
+def opening_field(shell, body, z_bottom, z_top, w_top, w_bottom=0.0, open_below=None, cutaway=None):
+    """Signed distance (m, across the body) from the edge of a front opening: negative inside it, positive on the
+    cloth. The opening is a V between z_bottom and z_top (half-width w_bottom..w_top about the chest's centre
+    line); below z_bottom either a straight gap of half-width open_below (a cardigan), or a cutaway that widens
+    in a curve toward the hem (a suit's fronts below the button, `cutaway` = half-width 30 cm down), or nothing."""
+    co = shell.co
+    z = co[:, 2]
+    ax = np.abs(co[:, 0] - body.mid_x_many(z))
+    front = co[:, 1] < body.spine_y_many(z)
+    W = np.full(len(co), np.nan)
+    v = (z >= z_bottom) & (z <= z_top + 0.05)
+    W[v] = w_bottom + (w_top - w_bottom) * (z[v] - z_bottom) / max(z_top - z_bottom, 1e-3)
+    below = z < z_bottom
+    if open_below is not None:
+        W[below] = open_below
+    elif cutaway:
+        W[below] = w_bottom + 0.003 + cutaway * ((z_bottom - z[below]) / 0.3) ** 2.4
+    u = ax - W
+    u[~front | np.isnan(W)] = 1.0
+    return u
+
+
+def v_cut(shell, body, z_bottom, z_top, w_top, w_bottom=0.0, open_below=None, cutaway=None):
+    """Open the front: cut the shell exactly along the opening's edge (opening_field) and drop what is inside."""
+    args = (body, z_bottom, z_top, w_top, w_bottom, open_below, cutaway)
+    shell.cut(opening_field(shell, *args))
+    shell.keep_faces(shell.face_side(opening_field(shell, *args)) >= 0)
+
+
+def slim_sleeves(shell, body, ease, pct=60.0, cuff_extra=0.008):
+    """A jacket sleeve is a tapered tube hung from the shoulder, not a second skin over the deltoid and biceps:
+    every sleeve vertex is drawn in to at most a radius running straight from the upper arm's (pct percentile of
+    the arm's own radii, plus ease) to the wrist's (median plus ease plus cuff_extra), then smoothed. The body and
+    shirt under the sleeve are hidden (hide_under), so what goes inside the skin never shows."""
+    j = body.j
+    own = shell.src >= 0
+    reg = np.full(len(shell.co), "", dtype=object)
+    reg[own] = body.region[shell.src[own]]
+    moved = np.zeros(len(shell.co), bool)
+    for sd in SIDES:
+        a, b, c = (np.array(j[f"{n}_{sd}"]) for n in ("upperarm", "lowerarm", "hand"))
+        L1, L2 = np.linalg.norm(b - a), np.linalg.norm(c - b)
+
+        def param(P):
+            out = []
+            for o, e, L in ((a, b, L1), (b, c, L2)):
+                d = (e - o) / L
+                t = np.clip((P - o) @ d, 0, L)
+                q = o + np.outer(t, d)
+                out.append((t, np.linalg.norm(P - q, axis=1), q))
+            use2 = out[1][1] < out[0][1]
+            t = np.where(use2, L1 + out[1][0], out[0][0])
+            return t, np.where(use2, out[1][1], out[0][1]), np.where(use2[:, None], out[1][2], out[0][2])
+
+        tb, rb, _ = param(body.co[body.region == f"arm_{sd}"])
+        r_up = np.percentile(rb[(tb > 0.15 * L1) & (tb < 0.8 * L1)], pct) + ease
+        r_wr = np.median(rb[tb > L1 + 0.8 * L2]) + ease + cuff_extra
+        sel = np.where(reg == f"arm_{sd}")[0]
+        t, r, q = param(shell.co[sel])
+        R = r_up + (r_wr - r_up) * np.clip((t - 0.15 * L1) / (L1 + L2 - 0.15 * L1), 0, 1)
+        over = r > R
+        k = sel[over]
+        shell.co[k] = q[over] + (shell.co[k] - q[over]) * (R[over] / r[over])[:, None]
+        moved[sel] = True
+        print("SLEEVE", sd, "r_up", round(float(r_up), 4), "r_wrist", round(float(r_wr), 4), "drawn in", int(over.sum()),
+              "of", len(sel))
+    # smooth the sleeves and the shoulder seam round them (the edges stay put)
+    near = moved.copy()
+    for _ in range(3):
+        nb = near.copy()
+        nb[shell.edges[:, 0]] |= near[shell.edges[:, 1]]
+        nb[shell.edges[:, 1]] |= near[shell.edges[:, 0]]
+        near = nb
+    shell.relax(4, 0.35, fixed=~near)
+
+
+def faces_band(shell, keep, lift):
+    """A raised copy of the chosen faces (a boolean per face): a lapel or front band cut along exact lines."""
+    faces = [f for f, k in zip(shell.faces, keep) if k]
+    used = sorted({v for f in faces for v in f})
+    if not used:
+        return None
+    remap = {v: i for i, v in enumerate(used)}
+    s = Shell(shell.co[used], [tuple(remap[v] for v in f) for f in faces], src=shell.src[used])
+    s.co += s.normals() * lift
+    return s
 
 
 def band(shell, body, sel, lift):
@@ -787,22 +999,33 @@ def trousers(body, name, material, ease=0.012, waist_z=None, hem=0.0, straight=0
         straighten_legs(s, body, ease_knee=straight, hem_radius=hem_radius)
         s.relax(4, 0.4)
         s.push_out(body, ease)
-    # the legs end at the ankle joint; let the hems fall over the shoe tops (never below the sole)
+    # the front over the crotch is cloth bridging the thighs, not a cast of the body under it: smooth it flat
+    # (what it draws in under the skin is hidden by hide_under)
+    z = s.co[:, 2]
+    fly = (np.abs(s.co[:, 0] - body.mid_x_many(z)) < 0.075) & (z > body.crotch_z - 0.05) & \
+          (z < body.crotch_z + 0.1) & (s.co[:, 1] < body.spine_y_many(z))
+    s.relax(14, 0.5, fixed=~fly)
+    # the legs end at the ankle joint; let the hems fall over the shoe tops (never below the sole). The new hem is
+    # level: on a bent leg (the shin leaning, the heel up) the cut at the ankle slopes up at the back, and a hem
+    # that only dropped straight down would leave the back of the ankle bare
     floor = float(body.co[:, 2].min())
     for sd in SIDES:
         lp = top_loop(s, j[f"foot_{sd}"])
         pts = s.co[lp]
         c = pts.mean(axis=0)
         drop = max(0.0, min(0.04, pts[:, 2].min() - floor - 0.012))
-        if drop > 0.005:
-            ring = []
-            for p in pts:
-                r = p - c
-                r[2] = 0
-                q = c + r * 1.06
-                q[2] = p[2] - drop
-                ring.append(q)
-            s.add_strip(lp, ring)
+        z_hem = pts[:, 2].min() - drop
+        if pts[:, 2].max() - z_hem > 0.005:
+            cur = lp
+            for f in (0.5, 1.0):
+                ring = []
+                for p in pts:
+                    r = p - c
+                    r[2] = 0
+                    q = c + r * (1 + 0.06 * f)
+                    q[2] = p[2] - (p[2] - max(z_hem, p[2] - 0.09)) * f
+                    ring.append(q)
+                cur = s.add_strip(cur, ring)
     tr = to_object(s, name, body, material, thickness=0.003)
     hem_follows_shin(tr)
     obs = [tr]
@@ -902,45 +1125,105 @@ def tie(body, shirt, name, material):
 
 
 def jacket(body, name, material, ease=0.016, length=0.06, flare=0.06, wrist=0.02, v=(None, 0.075), lapel=0.055,
-           collar=0.035, open_below=None, neck_ease=0.026, seated=False, lapel_material=None):
-    """A suit jacket, blazer, cardigan or coat. length: how far the skirt drops below the crotch (negative: shorter).
-    v: (button height or None for the default, half-width at the neck). open_below: half-gap of an open front."""
+           collar=0.035, open_below=None, neck_ease=0.026, seated=False, lapel_material=None, thickness=0.004,
+           ease_low=None, low_z=None, cutaway=None, front_band=False, lapel_lift=0.0035, lapel_thickness=0.003,
+           button_material=None, sleeves=None):
+    """A suit jacket, blazer, cardigan or coat. length: how far the skirt drops below the crotch (negative: shorter;
+    no skirt at all when it would drop less than a centimetre). v: (button height or None for the default,
+    half-width at the neck). open_below: half-gap of an open front. ease is the cloth's distance from the skin on
+    the chest, back, shoulders and arms; ease_low, if given, applies to the torso at and below low_z (over a
+    trouser waistband), blended in over the 4 cm above it. cutaway: the fronts below the button open in a curve
+    (a suit; see opening_field). front_band: the lapel is a band of constant width all down the front edge (a
+    cardigan's button band). Every edge of the opening and the lapels is cut along an exact line (Shell.cut).
+    button_material: one button just under the V's point. sleeves: a percentile for slim_sleeves (a suit), or
+    None to leave the sleeves on the arm's own shape (a knit)."""
     j = body.j
     ring_z = body.crotch_z + 0.08
+
+    def E(s):
+        if ease_low is None or low_z is None:
+            return ease
+        arm = np.zeros(len(s.co), bool)
+        own = s.src >= 0
+        arm[own] = np.char.startswith(body.region[s.src[own]].astype(str), "arm")
+        t = np.clip((low_z + 0.04 - s.co[:, 2]) / 0.04, 0.0, 1.0) * ~arm
+        return ease + (ease_low - ease) * t
+
     m = masks(body, wrist=wrist, torso_above=ring_z, neck_r=body.neck_radius() + neck_ease)
     s = from_body(body, m)
     keep_components(s, largest=True)
     snap_boundary(s, body, neck_up=None, wrist=wrist, z_bottom=ring_z)
-    fit(s, body, ease, rounds=3, relax_iters=10)
+    fit(s, body, E(s), rounds=3, relax_iters=10)
     drop = (ring_z - body.crotch_z) + length
     if seated:
         drop = min(drop, 0.05)
-    loop = bottom_loop(s, body)
-    skirt(s, body, loop, drop, flare=flare, steps=max(2, int(drop / 0.03)))
-    s.push_out(body, ease)
+    if drop > 0.01:
+        loop = bottom_loop(s, body)
+        skirt(s, body, loop, drop, flare=flare, steps=max(2, int(drop / 0.03)))
+    s.push_out(body, E(s))
     s.relax(4, 0.4)
-    s.push_out(body, ease)
+    s.push_out(body, E(s))
     z_btn = v[0] if v[0] is not None else float(j["spine_02"].z)
     z_neck = float(j["neck_01"].z + 0.03)
-    v_cut(s, body, z_btn, z_neck, v[1], 0.0, open_below=open_below)
+    opening = (body, z_btn, z_neck, v[1], 0.0, open_below, cutaway)
+    v_cut(s, *opening)
     s.relax(2, 0.3)
-    s.push_out(body, ease)
-    obs = []
+    s.push_out(body, E(s))
+    if sleeves is not None:
+        slim_sleeves(s, body, ease, pct=sleeves)
     if collar:
         globals()["collar"](s, body, collar, 0.02, fold=collar * 0.8, min_h=-0.04)
-    obs.append(to_object(s, name, body, material, thickness=0.004))
+    lp = None
     if lapel:
-        def sel(p):
-            if p[1] > body.spine_y(p[2]) or not (z_btn - 0.01 < p[2] < z_neck + 0.02):
-                return False
-            f = (p[2] - z_btn) / max(z_neck - z_btn, 1e-3)
-            w = v[1] * f
-            lw = 0.018 + (lapel - 0.018) * min(1, f * 1.4) * (1 - max(0, f - 0.8) * 2.5)
-            return w < abs(p[0] - body.mid_x_at(p[2])) < w + lw
-        lp = band(s, body, sel, 0.0045)
-        if lp:
-            obs.append(to_object(lp, name + "_lapels", body, lapel_material or material, thickness=0.003))
+        def lw(z):
+            if front_band:
+                return np.full(len(z), float(lapel))
+            f = np.clip((z - z_btn) / max(z_neck - z_btn, 1e-3), 0.0, 1.0)
+            return np.maximum(0.004, lapel * np.minimum(1.0, f * 1.5) ** 0.7 * (1 - np.maximum(0.0, f - 0.8) * 2.5))
+        s.cut(opening_field(s, *opening) - lw(s.co[:, 2]))
+        inside = s.face_side(opening_field(s, *opening) - lw(s.co[:, 2])) < 0
+        if not front_band:          # a suit's lapels end at the button; the fronts below it are plain
+            s.cut(s.co[:, 2] - z_btn)
+            inside = (s.face_side(opening_field(s, *opening) - lw(s.co[:, 2])) < 0) & \
+                     (s.face_side(s.co[:, 2] - z_btn) > 0)
+        lp = faces_band(s, inside, lapel_lift)
+    obs = [to_object(s, name, body, material, thickness=thickness)]
+    if lp:
+        obs.append(to_object(lp, name + "_lapels", body, lapel_material or material, thickness=lapel_thickness))
+    if button_material is not None:
+        z = z_btn - 0.012
+        x = body.mid_x_at(z) - 0.016                  # on the wearer's right front
+        cand = np.where((np.abs(s.co[:, 2] - z) < 0.012) & (s.co[:, 1] < body.spine_y(z)))[0]
+        if len(cand):
+            i = cand[np.argmin(np.abs(s.co[cand, 0] - x))]
+            n = s.normals()[i]
+            if n[1] > 0:
+                n = -n
+            obs.append(button(name + "_button", s.co[i] + n * (thickness + 0.0012), n, 0.0085, 0.0028,
+                              button_material, body))
     return obs
+
+
+def button(name, centre, normal, radius, depth, material, body):
+    """A plain round button (a short bevelled cylinder) facing along normal, skinned to the torso."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=radius, radius2=radius * 0.92,
+                          depth=depth)
+    rot = Vector((0, 0, 1)).rotation_difference(Vector(normal))
+    for v in bm.verts:
+        v.co = rot @ v.co + Vector(centre)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = False
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.data.materials.append(material)
+    bev = ob.modifiers.new("Bevel", "BEVEL")
+    bev.width, bev.segments = depth * 0.35, 2
+    _skin(ob, body, regions=("torso",))
+    return ob
 
 
 def shoes(body, name, material, kind="dress", sole=0.012):

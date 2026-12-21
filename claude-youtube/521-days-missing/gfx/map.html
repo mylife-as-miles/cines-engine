@@ -20,6 +20,17 @@ html,body{margin:0;background:#04060a}canvas{display:block}
 //   utah 01-11 · west 01-12 · oregon_close 01-28 · slide 01-29 · settle 01-30 · huntington 02-14 ·
 //   huntington_close 02-15 · arc_in 02-18 · arc_end 02-19 · arc_out 02-32 · ruler 03-14 · ruler_hold 04-14 ·
 //   signal 05-10 · outline 06-12 · zone 07-16 · arc_redraw 08-04 · verify 08-14 · found 09-05 · swell 09-11 · dates 12-02
+// V2 (design/shotplan_v2.json; V2: "Show Utah and eastern Oregon on a broad map. Omit the street address and any
+// speculative route"): two states and one named point, never a Utah town, a Garden City pin, a ruler, an arc or a line
+// between places:
+//   broad       v2-03-03 (03.01, 4.3 s): Utah and eastern Oregon with Idaho between, the map already drawn; UTAH and
+//               OREGON rise in light capitals; a cold point lands in eastern Oregon as "Huntington" is spoken (0.6 s)
+//               and HUNTINGTON rises beside it, inside Oregon. Push 2 % about the point.
+//   broad_wide  v2-03-04 (03.02, 5.0 s): cut wider, both states whole; pulls back 4 %; Utah's fill brightens a little on
+//               "to Utah" (3.0-3.8 s). The point and the three words stay; nothing joins the two places.
+//   broad_zone  v2-06-11 (06.05, 3.0 s, held through the pause): the broad framing; UTAH and OREGON already there; a
+//               soft cold zone settles over eastern Oregon (0.1-1.2 s), off the town's centre; no point, no name.
+//               Push 2 %.
 // PLAN (all optional): {shot: "01-11"} for mode main; labels: false (draw no words: the plan's words are then the type
 // layer's); d1, d2 (12-02: seconds when MAY 29, 2025 and NOVEMBER 1, 2026 set, as spoken); arc_end: where the plain
 // arc's Utah end sits (02-18, 02-19, 02-32, 08-04): the Garden City pin, the place the narration names, by default;
@@ -392,6 +403,9 @@ const pushAt = (fr, F, t, rate = PUSH) => about(fr, F, Math.exp(rate * t));
 const CLOSE_O = () => [HU()[0] + 0.135 * W / 5.2, HU()[1], 5.2];   // 01-28: the point at x 0.365 W, the counter's half clear
 const SETTLE = () => [GC()[0], GC()[1] + 6, 3.9];        // 01-29 lands here; 01-30 settles from it
 const SLIDE_T = 4.0, CLOSE_T = 3.4;
+// V2's broad map: BROAD holds Utah's north and middle, Idaho and eastern Oregon (all of Oregon's width just fits);
+// WIDE holds Utah and Oregon whole. The words sit inside their states, clear of the bottom band and of each other.
+const BROAD = [10, 150, 1.1], WIDE = [-166, 196, 0.88], UTAH_L = [262, 420], OREGON_L = [-540, 90];
 
 const SCENES = {
   // 01-11 "She disappeared from Utah": Garden City's pin lands in the dark, then the map draws on outward from it in a
@@ -470,11 +484,20 @@ const SCENES = {
     return { cam: [DATEF[0] - 6 * t, DATEF[1], DATEF[2] * Math.exp(PUSH * 0.5 * t)], ruler: { f: 1, g1: 17 },
       pts: [{ at: GC(), kind: 'pin' }, { at: HU(), kind: 'pin' }],
       labels: [['MAY 29, 2025', GC(), 10, 84, d1, 'r', 'date'], ['NOVEMBER 1, 2026', HU(), -24, 106, d2, 'r', 'date']] }; },
+  // ---- V2: the broad map (no Utah town, no pin, no ruler, no line) ----
+  broad: t => ({ cam: pushAt(BROAD, HU(), t, Math.log(1.02) / 4.3), pts: [{ at: HU(), kind: 'cold', land: t - 0.6 }],
+    labels: [['UTAH', UTAH_L, 0, 0, 0.15, 'c'], ['OREGON', OREGON_L, 0, 0, 0.3, 'c'], ['HUNTINGTON', HU(), -30, -24, 0.72, 'r']] }),
+  broad_wide: t => ({ cam: about(WIDE, WIDE, 1.04 * Math.exp(-Math.log(1.04) / 5.0 * t)), utahLift: span(t, 3.0, 3.8),
+    pts: [{ at: HU(), kind: 'cold' }],
+    labels: [['UTAH', UTAH_L, 0, 0, -9, 'c'], ['OREGON', OREGON_L, 0, 0, -9, 'c'], ['HUNTINGTON', HU(), -30, -24, -9, 'r']] }),
+  broad_zone: t => ({ cam: pushAt(BROAD, ZONE_C(), t, Math.log(1.02) / 3.0),
+    zone: { c: ZONE_C(), r: ZONE_R, a: span(t, 0.1, 1.2) },
+    labels: [['UTAH', UTAH_L, 0, 0, -9, 'c'], ['OREGON', OREGON_L, 0, 0, -9, 'c']] }),
 };
 const SHOT = { '01-11': 'utah', '01-12': 'west', '01-28': 'oregon_close', '01-29': 'slide', '01-30': 'settle', '02-14': 'huntington',
   '02-15': 'huntington_close', '02-18': 'arc_in', '02-19': 'arc_end', '02-32': 'arc_out', '03-14': 'ruler', '04-14': 'ruler_hold',
   '05-10': 'signal', '06-12': 'outline', '07-16': 'zone', '08-04': 'arc_redraw', '08-14': 'verify', '09-05': 'found', '09-11': 'swell',
-  '12-02': 'dates' };
+  '12-02': 'dates', 'v2-03-03': 'broad', 'v2-03-04': 'broad_wide', 'v2-06-11': 'broad_zone' };
 window.MODES = Object.keys(SCENES); window.SHOTS = SHOT;
 
 window.draw = (mode, t) => {
@@ -486,6 +509,8 @@ window.draw = (mode, t) => {
   const labels = (S.labels || []).map(L => layoutLabel(ctx, L[0], L[1], L[2], L[3], t, L[4], L[5], L[6])).filter(Boolean);
   const lg = fresh(LYR.getContext('2d'));
   baseMap(ctx, lg, t, { drawOn: S.drawOn ?? null });         // fills onto the frame, lines onto the line layer
+  if (S.utahLift > 0) { ctx.save(); ctx.fillStyle = `rgba(130,155,182,${(0.06 * S.utahLift).toFixed(4)})`;   // V2 03.02 "to Utah"
+    for (const r of STATES.Utah || []) ctx.fill(pathOf(scr(r), true)); ctx.restore(); }
   if (S.orAmber) oregonAmber(lg, S.orAmber);
   if (CAM.tilt) distance(lg, cl(CAM.tilt / 0.92));
   if (S.foot) footRings(lg, S.foot, t);

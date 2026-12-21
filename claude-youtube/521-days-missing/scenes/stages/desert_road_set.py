@@ -7,9 +7,10 @@ straight from y = -1500 to y = 9000. Cross-section by |x|: two 3.6 m lanes with 
 The right-of-way fence (steel T-posts every 5 m, wooden H-braces, four strands of barbed wire) stands at |x| = 20.
 Delineators (white posts, blank reflectors) every 100 m at |x| = 5.6. A wooden pole line with three wires runs
 along the east side at x = 32. Sagebrush and dry bunchgrass are geometry, instanced by geometry nodes, densest
-round the cameras and thinning with distance; beyond them the ground carries a shrub speckle. Three bands of
-hills ring the plain at about 3.5, 9 and 22 km (a flat-topped rim to the north-east, a low saddle where the road
-goes). No sign, no number, no text anywhere.
+round the cameras and thinning with distance (thin inside the fence and on a bladed 4 m strip outside it); beyond
+them the ground carries a shrub speckle. Each sage is a gnarled woody base under 8-20 crumpled foliage clumps with a
+fringe of leaf tufts. Three bands of smooth rolling hills ring the plain at about 3.5, 9 and 22 km (a low saddle
+where the road goes; the old flat-topped rim is switched off, `mesa=None`). No sign, no number, no text anywhere.
 """
 import math
 
@@ -275,79 +276,125 @@ def _tube(V, F, MI, a, b, ra, rb, mi, sides=5):
         MI.append(mi)
 
 
-def sage_mesh(name, rng, H, R):
-    """One sagebrush: twisted grey stems from a single crown, forking to tips on a lumpy dome; silvery leaves in
-    clumps along the upper branches; a few bare dead twigs; a disc of dark litter underneath."""
+_ICO = None
+
+
+def _ico():
+    """The unit icosphere (320 faces) the foliage clumps are cut from: vertices and triangles."""
+    global _ICO
+    if _ICO is None:
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+        V = np.array([v.co[:] for v in bm.verts])
+        F = np.array([[v.index for v in f.verts] for f in bm.faces])
+        bm.free()
+        _ICO = (V, F)
+    return _ICO
+
+
+def _lumpy(rng, dirs, amp):
+    """Smooth random lumps over unit directions: a few random spherical waves."""
+    d = np.zeros(len(dirs))
+    for _ in range(5):
+        k = rng.normal(0, 1, 3)
+        k /= np.linalg.norm(k)
+        f = rng.uniform(1.5, 4.0)
+        d += np.sin(f * (dirs @ k) * math.pi + rng.uniform(0, 2 * math.pi)) / 5.0
+    return 1.0 + amp * d
+
+
+def sage_mesh(name, rng, H, W):
+    """One big sagebrush, H tall and W across: a short gnarled woody base (3-5 bent stems from one crown, shredded
+    grey bark) under 8-20 overlapping foliage clumps (noise-displaced icospheres, 0.15-0.35 m) on a lumpy dome, each
+    clump its own silver grey-green (+/-15 %), darker underneath and inside, with a fringe of small leaf tufts so the
+    silhouette is soft; a few bare dead twigs; a disc of dark litter underneath."""
     V, F, MI, TONE = [], [], [], []
-    tips = []
-    n_main = rng.randint(3, 7)
+    R = W / 2
+    # woody base
+    n_main = rng.randint(3, 6)
     lean0 = rng.uniform(0, 2 * math.pi)
+    tops = []
     for k in range(n_main):
-        ang = lean0 + 2 * math.pi * k / n_main + rng.normal(0, 0.4)
-        base = np.array([rng.normal(0, 0.03), rng.normal(0, 0.03), -0.04])
-        r_off = rng.uniform(0.05, 0.3) * R
-        fork = np.array([r_off * math.cos(ang), r_off * math.sin(ang), H * rng.uniform(0.22, 0.45)])
-        mid = (base + fork) / 2 + rng.normal(0, 0.025, 3)
-        rt = rng.uniform(0.016, 0.028)
-        _tube(V, F, MI, base, mid, rt, rt * 0.85, 0)
-        _tube(V, F, MI, mid, fork, rt * 0.85, rt * 0.7, 0)
-        TONE += [0.0] * 10
-        for b_ in range(rng.randint(2, 5)):
-            a2 = ang + rng.normal(0, 0.75)
-            rr = rng.uniform(0.35, 1.0)
-            tip = np.array([rr * R * math.cos(a2), rr * R * math.sin(a2),
-                            H * math.sqrt(max(0.05, 1 - (rr * 0.92) ** 2)) * rng.uniform(0.8, 1.05)])
-            bm = fork + (tip - fork) * 0.5 + rng.normal(0, 0.03, 3)
-            rb = rt * rng.uniform(0.45, 0.6)
-            _tube(V, F, MI, fork, bm, rb, rb * 0.7, 0, sides=4)
-            _tube(V, F, MI, bm, tip, rb * 0.7, 0.003, 0, sides=4)
-            TONE += [0.0] * 8
-            tips.append((fork, bm, tip))
-    # bare dead twigs poking out of the crown
-    for _ in range(rng.randint(2, 6)):
+        ang = lean0 + 2 * math.pi * k / n_main + rng.normal(0, 0.35)
+        rt = rng.uniform(0.015, 0.03) * (0.7 + 0.3 * H)
+        p = np.array([rng.normal(0, 0.02), rng.normal(0, 0.02), -0.04])
+        reach = rng.uniform(0.25, 0.6) * R
+        zt = H * rng.uniform(0.3, 0.5)
+        segs = 4
+        for i in range(1, segs + 1):
+            t = i / segs
+            q = np.array([reach * t * math.cos(ang), reach * t * math.sin(ang), zt * t ** 0.8]) + rng.normal(0, 0.03, 3) * (0 < i < segs)
+            _tube(V, F, MI, p, q, rt * (1 - 0.15 * (i - 1)), rt * (1 - 0.15 * i), 0, sides=5)
+            TONE += [0.0] * 5
+            p = q
+        tops.append(p)
+        # a fork or two out of each stem
+        for _ in range(rng.randint(1, 3)):
+            a2 = ang + rng.normal(0, 0.8)
+            e = p + np.array([0.3 * R * math.cos(a2), 0.3 * R * math.sin(a2), H * rng.uniform(0.12, 0.3)])
+            _tube(V, F, MI, p, e, rt * 0.45, rt * 0.2, 0, sides=4)
+            TONE += [0.0] * 4
+    for _ in range(rng.randint(2, 5)):
         a2 = rng.uniform(0, 2 * math.pi)
-        s = np.array([0.4 * R * math.cos(a2), 0.4 * R * math.sin(a2), H * 0.45])
-        e = np.array([1.08 * R * math.cos(a2 + 0.2), 1.08 * R * math.sin(a2 + 0.2), H * rng.uniform(0.6, 1.05)])
-        _tube(V, F, MI, s, e, 0.005, 0.0015, 0, sides=3)
+        s0 = np.array([0.35 * R * math.cos(a2), 0.35 * R * math.sin(a2), H * 0.5])
+        e = np.array([1.05 * R * math.cos(a2 + 0.2), 1.05 * R * math.sin(a2 + 0.2), H * rng.uniform(0.75, 1.05)])
+        _tube(V, F, MI, s0, e, 0.005, 0.0015, 0, sides=3)
         TONE += [0.0] * 3
-    # leaf clumps
-    nleaf = 0
-    for fork, bm, tip in tips:
-        for t in np.linspace(0.35, 1.0, rng.randint(3, 7)):
-            if t < 0.5:
-                c = fork + (bm - fork) * (t / 0.5)
-            else:
-                c = bm + (tip - bm) * ((t - 0.5) / 0.5)
-            c = c + rng.normal(0, 0.03, 3)
-            rc = rng.uniform(0.05, 0.11) * (0.7 + 0.5 * t)
-            n = int(rc * rng.uniform(300, 420))
-            tone = rng.uniform(0, 1)
-            for _ in range(n):
-                p = c + rng.normal(0, rc * 0.55, 3) * np.array([1, 1, 0.75])
-                L = rng.uniform(0.018, 0.036)
-                W = rng.uniform(0.005, 0.009)
-                d = rng.normal(0, 1, 3)
-                d[2] = abs(d[2]) * 1.4 + 0.3
-                d /= np.linalg.norm(d)
-                side = np.cross(d, rng.normal(0, 1, 3))
-                side /= (np.linalg.norm(side) + 1e-9)
-                k = len(V)
-                V += [tuple(p - side * W * 0.3), tuple(p + side * W * 0.3), tuple(p + d * L + side * W * 0.5),
-                      tuple(p + d * L - side * W * 0.5)]
-                F.append((k, k + 1, k + 2, k + 3))
-                MI.append(1)
-                TONE.append(min(1.0, max(0.0, tone + rng.normal(0, 0.12))))
-                nleaf += 1
+    # foliage clumps
+    IV, IF = _ico()
+    n_cl = int(np.clip(round(8 + 12 * (W - 0.5) / 0.8 + rng.randint(-1, 2)), 8, 20))
+    for c in range(n_cl):
+        rc = rng.uniform(0.15, 0.35) * min(1.0, 0.55 + 0.45 * W / 1.3) * (0.75 if H < 0.6 else 1.0)
+        th = rng.uniform(0, 2 * math.pi)
+        rr = R - rc * 0.7
+        rho = rr * math.sqrt(rng.uniform(0.0, 1.0))
+        dome = math.sqrt(max(0.0, 1 - (rho / max(R, 1e-3)) ** 2))
+        cz = H - rc * 0.8 - (H * 0.42) * (1 - dome) + rng.normal(0, 0.04)
+        cz = max(cz, rc * 0.9 + H * 0.18)
+        centre = np.array([rho * math.cos(th), rho * math.sin(th), cz])
+        dirs = IV.copy()
+        d = dirs * (_lumpy(rng, dirs, 0.3) * rng.uniform(0.86, 1.12, len(dirs)))[:, None] * rc   # crumpled, not a puff
+        d[:, 2] *= rng.uniform(0.68, 0.85)
+        verts = centre + d
+        k0 = len(V)
+        V += [tuple(v) for v in verts]
+        base = float(np.clip(0.6 + rng.uniform(-0.15, 0.15) * 1.5, 0.3, 0.9))
+        for tri in IF:
+            F.append(tuple(int(k0 + i) for i in tri))
+            MI.append(1)
+            nz = dirs[tri].mean(axis=0)[2]
+            zf = verts[tri][:, 2].mean() / max(H, 1e-3)
+            TONE.append(float(np.clip(base - 0.32 * max(0.0, -nz) - 0.18 * max(0.0, 0.55 - zf), 0.0, 1.0)))
+        # a fringe of small leaf tufts standing out of the clump
+        for _ in range(int(80 + 380 * rc)):
+            u = rng.normal(0, 1, 3)
+            u /= np.linalg.norm(u)
+            if u[2] < -0.4:
+                continue
+            p = centre + u * rc * rng.uniform(0.8, 1.08) * np.array([1, 1, 0.8])
+            L = rng.uniform(0.04, 0.09)
+            Wd = rng.uniform(0.01, 0.02)
+            dvec = u + rng.normal(0, 0.45, 3)
+            dvec[2] = abs(dvec[2]) + 0.2
+            dvec /= np.linalg.norm(dvec)
+            side = np.cross(dvec, rng.normal(0, 1, 3))
+            side /= (np.linalg.norm(side) + 1e-9)
+            k = len(V)
+            V += [tuple(p - side * Wd * 0.25), tuple(p + side * Wd * 0.25), tuple(p + dvec * L + side * Wd * 0.5),
+                  tuple(p + dvec * L - side * Wd * 0.5)]
+            F.append((k, k + 1, k + 2, k + 3))
+            MI.append(1)
+            TONE.append(float(np.clip(base + rng.normal(-0.02, 0.1), 0.0, 1.0)))
     # litter disc
     k = len(V)
     nr = 14
     V.append((0, 0, 0.012))
-    for s in range(nr):
-        a = 2 * math.pi * s / nr
-        rr = R * rng.uniform(0.6, 0.95)
+    for s_ in range(nr):
+        a = 2 * math.pi * s_ / nr
+        rr = R * rng.uniform(0.7, 1.05)
         V.append((rr * math.cos(a), rr * math.sin(a), 0.01))
-    for s in range(nr):
-        F.append((k, k + 1 + s, k + 1 + (s + 1) % nr))
+    for s_ in range(nr):
+        F.append((k, k + 1 + s_, k + 1 + (s_ + 1) % nr))
         MI.append(2)
         TONE.append(0.0)
     me = bpy.data.meshes.new(name)
@@ -425,19 +472,30 @@ def _sample(rng, x0, x1, y0, y1, dmax, dens_fn):
     return x[keep], y[keep]
 
 
+def _sample_grid(rng, x0, x1, y0, y1, dmax, dens_fn):
+    """Poisson-like: a jittered grid at the top density, thinned by the density field (no clumping, no overlaps)."""
+    step = 1.0 / math.sqrt(dmax)
+    gx, gy = np.meshgrid(np.arange(x0, x1, step), np.arange(y0, y1, step))
+    x = gx.ravel() + rng.uniform(-0.32, 0.32, gx.size) * step
+    y = gy.ravel() + rng.uniform(-0.32, 0.32, gy.size) * step
+    keep = rng.uniform(0, dmax, x.size) < dens_fn(x, y)
+    return x[keep], y[keep]
+
+
 def vegetation():
     rng = np.random.RandomState(21)
-    sages = [sage_mesh(f"v{k:03d}_sage", rng, H, R) for k, (H, R) in enumerate(
-        [(0.55, 0.42), (0.75, 0.55), (0.95, 0.68), (0.62, 0.5), (1.1, 0.75), (0.48, 0.38), (0.85, 0.6), (0.7, 0.62)])]
+    sages = [sage_mesh(f"v{k:03d}_sage", rng, H, W) for k, (H, W) in enumerate(
+        [(0.55, 0.75), (0.75, 0.95), (0.95, 1.2), (0.62, 0.85), (1.1, 1.3), (0.42, 0.55), (0.85, 1.05), (0.7, 1.1)])]
     sage_coll = _variants_collection("sage variants", sages)
     tufts = [tuft_mesh(f"v{k:03d}_tuft", rng, h=hh) for k, hh in enumerate(
         [(0.15, 0.3), (0.2, 0.4), (0.25, 0.5), (0.12, 0.25), (0.3, 0.55), (0.18, 0.35)])]
     tuft_coll = _variants_collection("tuft variants", tufts)
 
     def sage_d(x, y):
-        dn, dist = _density(x, y, 0.26, 0.004, 140.0, 1800.0)
+        dn, dist = _density(x, y, 0.34, 0.004, 140.0, 1800.0)
         ax = np.abs(x)
-        row = np.where(ax < 11.5, 0.0, np.where(ax < FENCE_X - 0.6, 0.18, 1.0))   # inside the fence: few, small
+        row = np.where(ax < 11.5, 0.0, np.where(ax < FENCE_X - 0.6, 0.18,        # inside the fence: few, small
+                       np.where(ax < FENCE_X + 4.0, 0.3, 1.0)))                  # a bladed strip along the fence
         patch = np.clip(0.75 + 0.6 * fbm(x, y, 35.0, 2, 41), 0.15, 1.3)
         return dn * row * patch
 
@@ -451,7 +509,8 @@ def vegetation():
     # near box (dense sampling) and a far box (sparser) for each field
     xs, ys = [], []
     for (x0, x1, y0, y1) in ((-260, 260, -380, 1000), (-1800, 1800, -1600, 3200)):
-        x, y = _sample(rng, x0, x1, y0, y1, 0.27, sage_d)
+        fn = _sample_grid if x0 > -300 else _sample
+        x, y = fn(rng, x0, x1, y0, y1, 0.36, sage_d)
         if x0 < -300:
             inner = (np.abs(x) < 260) & (y > -380) & (y < 1000)
             x, y = x[~inner], y[~inner]
@@ -462,7 +521,7 @@ def vegetation():
     z = terrain_z(x, y) - 0.035
     _, dist = _density(x, y, 1, 1, 1, 2)
     big = np.clip((dist - 300.0) / 1200.0, 0.0, 1.0)            # far ones a bit bigger: they read as the mass
-    sc = rng.uniform(0.7, 1.3, n) * (1.0 + 0.35 * big) * np.where(np.abs(x) < FENCE_X, 0.7, 1.0)
+    sc = rng.uniform(0.75, 1.2, n) * (1.0 + 0.35 * big) * np.where(np.abs(x) < FENCE_X, 0.7, 1.0)
     rot = np.column_stack((rng.normal(0, 0.05, n), rng.normal(0, 0.05, n), rng.uniform(0, 2 * math.pi, n)))
     idx = rng.randint(0, len(sages), n)
     OBJ["sage"] = instance_field("sage_field", sage_coll, np.column_stack((x, y, z)), rot, sc, idx)
@@ -701,11 +760,13 @@ def _profile(ang, seed, comps):
     return (p - p.min()) / (p.max() - p.min())
 
 
-def hill_band(name, r0, rc, r1, hmin, hmax, seed, mat, mesa=None, saddle=None, na=900, nr=12):
-    """A ring of hills: rises from below the plain at r0 to a crest at rc, falls back toward r1."""
+def hill_band(name, r0, rc, r1, hmin, hmax, seed, mat, mesa=None, saddle=None, na=1400, nr=30, relief=0.35, rscale=900.0):
+    """A ring of hills: rises from below the plain at r0 to a crest near rc, falls back toward r1. The skyline is a
+    few long, smooth waves (no teeth); the body carries 2D relief (spurs and draws) so the overcast and the low sun
+    shade its slopes."""
     ang = np.linspace(0, 2 * math.pi, na, endpoint=False)
-    prof = _profile(ang, seed, ((2, 1.0), (3, 0.8), (5, 0.55), (8, 0.4), (13, 0.3), (23, 0.18), (41, 0.1), (77, 0.05)))
-    h = hmin + (hmax - hmin) * prof ** 1.3
+    prof = _profile(ang, seed, ((2, 1.0), (3, 0.8), (5, 0.5), (8, 0.28), (13, 0.12)))
+    h = hmin + (hmax - hmin) * prof ** 1.1
     if saddle is not None:
         c, w, depth = saddle
         da = np.angle(np.exp(1j * (ang - c)))
@@ -714,25 +775,24 @@ def hill_band(name, r0, rc, r1, hmin, hmax, seed, mat, mesa=None, saddle=None, n
     if mesa is not None:
         c, w, mh = mesa
         da = np.abs(np.angle(np.exp(1j * (ang - c))))
-        mesa_m = 1 - _smooth((da - w) / 0.035)
-        h = np.maximum(h, mesa_m * mh * (1 + 0.025 * np.sin(ang * 140)))
-    rs = np.linspace(r0, r1, nr)
-    rng = np.random.RandomState(seed + 1)
+        mesa_m = 1 - _smooth((da - w) / 0.06)
+        h = np.maximum(h, mesa_m * mh)
+    rs = np.concatenate([np.linspace(r0, rc, nr // 2, endpoint=False), np.linspace(rc, r1, nr - nr // 2)])
     V = []
     for i, r in enumerate(rs):
         if r <= rc:
             t = (r - r0) / (rc - r0)
-            env_s = _smooth(t) ** 0.8
-            env_m = np.clip(t * 6.0, 0, 1)                      # a mesa: a steep scarp, then the flat top
+            env_s = _smooth(t) ** 0.85
+            env_m = np.clip(t * 5.0, 0, 1)
         else:
             t = (r - rc) / (r1 - rc)
-            env_s = 1 - 0.45 * _smooth(t)
-            env_m = np.full_like(ang, 1 - 0.1 * t)
+            env_s = 1 - 0.5 * _smooth(t)
+            env_m = np.full_like(ang, 1 - 0.12 * t)
         env = env_s * (1 - mesa_m) + env_m * mesa_m
-        jitter = rng.uniform(-0.04, 0.04, na) * (i > 0)
-        z = np.where(i == 0, -6.0, h * env * (1 + jitter))
-        rr = r + rng.uniform(-0.02, 0.02, na) * r * (0 < i < nr - 1)
-        V += list(zip(rr * np.cos(ang), rr * np.sin(ang), z))
+        x, y = r * np.cos(ang), r * np.sin(ang)
+        rel = 1.0 + relief * (fbm(x, y, rscale, 4, seed + 7) + 0.5 * fbm(x, y, rscale * 0.3, 3, seed + 9)) * (1 - 0.6 * mesa_m)
+        z = np.where(i == 0, -6.0, h * env * rel)
+        V += list(zip(x, y, z))
     F = []
     for i in range(nr - 1):
         for j in range(na):
@@ -746,10 +806,11 @@ def hill_band(name, r0, rc, r1, hmin, hmax, seed, mat, mesa=None, saddle=None, n
 def hills():
     # theta from +X anticlockwise: the road heads up +Y (90 degrees)
     n = math.radians
-    hill_band("hills_a", 3200.0, 3900.0, 5200.0, 25.0, 95.0, 31, M["hills near"],
-              mesa=(n(38.0), n(15.0), 150.0), saddle=(n(90.0), n(10.0), 0.75))
-    hill_band("hills_b", 7800.0, 9300.0, 11500.0, 110.0, 340.0, 37, M["hills far"], saddle=(n(92.0), n(7.0), 0.55))
-    hill_band("hills_c", 17000.0, 21500.0, 27000.0, 420.0, 980.0, 41, M["hills far"])
+    hill_band("hills_a", 3000.0, 3900.0, 5400.0, 20.0, 80.0, 31, M["hills near"],
+              mesa=None, saddle=(n(90.0), n(10.0), 0.75), relief=0.4, rscale=700.0)
+    hill_band("hills_b", 7400.0, 9300.0, 11800.0, 90.0, 280.0, 37, M["hills far"], saddle=(n(92.0), n(7.0), 0.55),
+              relief=0.35, rscale=1500.0)
+    hill_band("hills_c", 16500.0, 21500.0, 27000.0, 330.0, 700.0, 41, M["hills far"], relief=0.3, rscale=3000.0)
 
 
 # ---------------------------------------------------------------- all of it

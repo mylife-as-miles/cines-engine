@@ -203,39 +203,65 @@ def fogged(m):
 
 # ---------------------------------------------------------------- the canyon's rock and ground
 def rock(name="limestone"):
-    """Bedded grey limestone on the steep faces; scree, needle litter and moss where the ground lies flatter; dark and
-    wet along the water; black and slick below it."""
+    """Bedded grey limestone on the steep faces: horizontal beds as ledges (a wavering saw-profile Wave texture, so each
+    bed has a lit lip and a shadowed undercut), blocky jointing from Voronoi cells 1-2 m across whose edges are cracks,
+    albedo varied block by block between about 0.07 and 0.15, rough (0.85-0.95). Scree, needle litter and moss where
+    the ground lies flatter; dark and wet along the water; black and slick below it."""
     m, nt, b = _new(name)
     o = _world(nt)
     x, y, z = _xyz(nt, o)
     geo = _n(nt, "ShaderNodeNewGeometry")
     nz = _xyz(nt, geo.outputs["Normal"])[2]
-    base = (0.200, 0.192, 0.180)
-    # bedding: bands along z, wavering
-    warp = _math(nt, "MULTIPLY", _noise(nt, o, 0.02, 3.0, 0.5), 9.0)
-    zb = _math(nt, "ADD", z, warp)
-    cb = _n(nt, "ShaderNodeCombineXYZ")
-    _link(nt, _math(nt, "MULTIPLY", x, 0.012), cb.inputs[0])
-    _link(nt, _math(nt, "MULTIPLY", y, 0.012), cb.inputs[1])
-    _link(nt, _math(nt, "MULTIPLY", zb, 0.55), cb.inputs[2])
-    band = _noise(nt, cb.outputs[0], 1.0, 4.0, 0.55)
-    bandc = _maprange(nt, band, 0.3, 0.7, 0.0, 1.0)
-    col = _mix(nt, bandc, tuple(c * 0.62 for c in base), tuple(c * 1.22 for c in base))
+
+    def wave(scale, dist, detail, dscale, profile="SAW"):
+        n = _n(nt, "ShaderNodeTexWave")
+        n.wave_type = "BANDS"
+        n.bands_direction = "Z"
+        n.wave_profile = profile
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Distortion"].default_value = dist
+        n.inputs["Detail"].default_value = detail
+        n.inputs["Detail Scale"].default_value = dscale
+        _link(nt, o, n.inputs["Vector"])
+        return n.outputs["Fac"]
+    # beds about 2.4 m and 0.7 m thick (Wave bands along z: period 2 pi / (20 scale))
+    bed = wave(0.13, 6.0, 3.0, 0.5)
+    thin = wave(0.45, 3.0, 2.0, 0.8, profile="SIN")
+    # blocky jointing: cells flattened along the bedding
+    jm = _n(nt, "ShaderNodeMapping")
+    jm.inputs["Scale"].default_value = (1.0, 1.0, 2.2)
+    _link(nt, o, jm.inputs["Vector"])
+    vo = _n(nt, "ShaderNodeTexVoronoi")
+    vo.feature = "F1"
+    vo.inputs["Scale"].default_value = 0.65
+    _link(nt, jm.outputs["Vector"], vo.inputs["Vector"])
+    cell = vo.outputs["Distance"]
+    cell_rnd = _xyz(nt, vo.outputs["Color"])[0]
+    ve = _n(nt, "ShaderNodeTexVoronoi")
+    ve.feature = "DISTANCE_TO_EDGE"
+    ve.inputs["Scale"].default_value = 0.65
+    _link(nt, jm.outputs["Vector"], ve.inputs["Vector"])
+    joint = _maprange(nt, ve.outputs["Distance"], 0.0, 0.035, 1.0, 0.0)
+    jmask = _maprange(nt, _noise(nt, o, 0.12, 2.0, 0.5), 0.38, 0.6, 0.0, 1.0)
+    # (fix round 1, preview 2) joints, blocks and ledges belong to the steep faces only: on a smooth middling slope
+    # they read as cracked mud or tiles, so they fade out from about 70 to 45 degrees of slope
+    soft = _maprange(nt, nz, 0.35, 0.70, 0.0, 1.0, smooth=True)
+    keep = _math(nt, "SUBTRACT", 1.0, soft)
+    joint = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", joint, jmask), keep)
+    # albedo: block by block 0.07-0.15, the beds alternating a little, mottled
+    col = _mix(nt, _math(nt, "MULTIPLY", cell_rnd, keep), (0.070, 0.068, 0.066), (0.150, 0.146, 0.140))
+    col = _mix(nt, _math(nt, "MULTIPLY", _maprange(nt, thin, 0.2, 0.8, 0.0, 1.0), 0.35), col, (0.085, 0.083, 0.080))
     mott = _maprange(nt, _noise(nt, o, 0.9, 5.0, 0.6), 0.35, 0.65, 0.0, 1.0)
-    col = _mix(nt, _math(nt, "MULTIPLY", mott, 0.5), col, (0.11, 0.105, 0.10))
+    col = _mix(nt, _math(nt, "MULTIPLY", mott, 0.35), col, (0.075, 0.073, 0.070))
     # streaks of dark water stain running down the faces
     st = _maprange(nt, _noise(nt, o, 1.0, 3.0, 0.6, mapping=(0.6, 0.6, 0.04)), 0.55, 0.72, 0.0, 0.7, smooth=True)
-    col = _mix(nt, st, col, (0.07, 0.068, 0.066))
-    # cracks
-    cmp = _n(nt, "ShaderNodeMapping")
-    cmp.inputs["Scale"].default_value = (1.0, 1.0, 0.35)
-    _link(nt, o, cmp.inputs["Vector"])
-    cr = _voronoi(nt, cmp.outputs["Vector"], 0.5)
-    crack = _maprange(nt, cr, 0.0, 0.02, 1.0, 0.0)
-    crack = _math(nt, "MULTIPLY", crack, _maprange(nt, _noise(nt, o, 0.15, 2.0, 0.5), 0.4, 0.6, 0.0, 1.0))
-    col = _mix(nt, _math(nt, "MULTIPLY", crack, 0.45), col, (0.05, 0.049, 0.047))
+    col = _mix(nt, st, col, (0.055, 0.054, 0.052))
+    # the underside of each bed (the saw's drop) and the joints read darker
+    under = _maprange(nt, bed, 0.0, 0.12, 1.0, 0.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", under, 0.45), col, (0.045, 0.044, 0.043))
+    col = _mix(nt, _math(nt, "MULTIPLY", joint, 0.55), col, (0.035, 0.034, 0.033))
     # flatter ground: litter and moss, desaturated
-    flat = _maprange(nt, nz, 0.62, 0.82, 0.0, 1.0, smooth=True)
+    flat = _maprange(nt, nz, 0.55, 0.80, 0.0, 1.0, smooth=True)
     floor = _mix(nt, _maprange(nt, _noise(nt, o, 0.7, 4.0, 0.6), 0.3, 0.7, 0.0, 1.0),
                  (0.030, 0.031, 0.026), (0.058, 0.057, 0.047))
     col = _mix(nt, flat, col, floor)
@@ -249,14 +275,22 @@ def rock(name="limestone"):
     wet = _maprange(nt, wz, 0.15, 0.9, 1.0, 0.0, smooth=True)
     col = _mix(nt, _math(nt, "MULTIPLY", wet, 0.75), col, (0.030, 0.034, 0.030))
     _link(nt, col, b.inputs["Base Color"])
-    rough = _maprange(nt, _noise(nt, o, 3.0, 3.0, 0.6), 0.3, 0.7, 0.62, 0.92)
-    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", wet, 0.42))
+    rough = _maprange(nt, _noise(nt, o, 3.0, 3.0, 0.6), 0.3, 0.7, 0.85, 0.95)
+    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", wet, 0.5))
     _link(nt, rough, b.inputs["Roughness"])
     b.inputs["Specular IOR Level"].default_value = 0.4
-    h = _math(nt, "ADD", _math(nt, "MULTIPLY", _noise(nt, o, 6.0, 5.0, 0.62), 0.6),
-              _math(nt, "MULTIPLY", crack, -0.4))
-    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", band, 0.5))
-    _bump(nt, b, h, 0.55, 0.06)
+    # relief: ledges from the beds, domed blocks, a broad and a fine noise (0.5-2 m and finer), joints cut in
+    h = _math(nt, "MULTIPLY", bed, 0.55)
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", thin, 0.12))
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", cell, -0.35))
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", joint, -0.25))
+    h = _math(nt, "MULTIPLY", h, _maprange(nt, soft, 0.0, 1.0, 1.0, 0.15))
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", _noise(nt, o, 1.2, 4.0, 0.55), 0.35))
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", _noise(nt, o, 6.0, 4.0, 0.6), 0.08))
+    # flatter ground keeps a gentler relief (litter, not ledges); the bed under the water is smoother still
+    h = _math(nt, "MULTIPLY", h, _maprange(nt, flat, 0.0, 1.0, 1.0, 0.35))
+    h = _math(nt, "MULTIPLY", h, _maprange(nt, wet, 0.0, 1.0, 1.0, 0.4))
+    _bump(nt, b, h, 0.85, 0.30)
     M[name] = fogged(m)
     return m
 
@@ -267,7 +301,7 @@ def boulder(name="boulder"):
     o = _world(nt)
     z = _xyz(nt, o)[2]
     info = _n(nt, "ShaderNodeObjectInfo")
-    base = _mix(nt, info.outputs["Random"], (0.12, 0.118, 0.112), (0.22, 0.212, 0.20))
+    base = _mix(nt, info.outputs["Random"], (0.070, 0.069, 0.066), (0.135, 0.130, 0.124))
     mott = _maprange(nt, _noise(nt, o, 3.0, 5.0, 0.6), 0.3, 0.7, 0.0, 1.0)
     col = _mix(nt, _math(nt, "MULTIPLY", mott, 0.55), base, (0.06, 0.06, 0.058))
     lich = _maprange(nt, _noise(nt, o, 9.0, 3.0, 0.5), 0.62, 0.72, 0.0, 0.5)
@@ -277,8 +311,8 @@ def boulder(name="boulder"):
     _link(nt, col, b.inputs["Base Color"])
     rough = _maprange(nt, _noise(nt, o, 7.0, 3.0, 0.6), 0.3, 0.7, 0.55, 0.85)
     _link(nt, _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", wet, 0.4)), b.inputs["Roughness"])
-    h = _math(nt, "ADD", _noise(nt, o, 14.0, 5.0, 0.62), _math(nt, "MULTIPLY", _noise(nt, o, 3.0, 3.0, 0.5), 0.6))
-    _bump(nt, b, h, 0.5, 0.02)
+    h = _math(nt, "ADD", _noise(nt, o, 14.0, 5.0, 0.62), _math(nt, "MULTIPLY", _noise(nt, o, 3.0, 3.0, 0.5), 1.4))
+    _bump(nt, b, h, 0.65, 0.035)
     M[name] = fogged(m)
     return m
 
@@ -292,15 +326,24 @@ def water(eddy_uv, name="river"):
     b.inputs["Base Color"].default_value = (0.75, 0.82, 0.84, 1)
     b.inputs["Transmission Weight"].default_value = 1.0
     b.inputs["IOR"].default_value = 1.333
-    b.inputs["Roughness"].default_value = 0.035
+    b.inputs["Roughness"].default_value = 0.08
     b.inputs["Specular IOR Level"].default_value = 0.85
     # the river is a closed slab: what goes in is absorbed within a metre, so the water reads black and only its
     # surface (the sky it reflects, the rings) and what lies just under it show
     ab = _n(nt, "ShaderNodeVolumeAbsorption")
     ab.name = "absorb"
-    ab.inputs["Color"].default_value = (0.30, 0.42, 0.42, 1)
+    ab.inputs["Color"].default_value = (0.32, 0.40, 0.46, 1)
     ab.inputs["Density"].default_value = 3.2
-    _link(nt, ab.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
+    # a faint cold scatter in the water (only the close shot turns it on): depth falls off into blue-grey, not black
+    sc = _n(nt, "ShaderNodeVolumeScatter")
+    sc.name = "scatter"
+    sc.inputs["Color"].default_value = (0.55, 0.64, 0.72, 1)
+    sc.inputs["Density"].default_value = 0.0
+    sc.inputs["Anisotropy"].default_value = 0.45
+    vadd = _n(nt, "ShaderNodeAddShader")
+    _link(nt, ab.outputs[0], vadd.inputs[0])
+    _link(nt, sc.outputs[0], vadd.inputs[1])
+    _link(nt, vadd.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
     uv = _uv(nt)
     u, v, _ = _xyz(nt, uv)
     # distance from the ring centre (set per camera: where the phone went in)
@@ -314,15 +357,19 @@ def water(eddy_uv, name="river"):
     dv = _math(nt, "SUBTRACT", v, cv.outputs[0])
     r = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "MULTIPLY", du, du), _math(nt, "MULTIPLY", dv, dv)))
     # the current: long ripples across the flow, short chop, both moving down +s; calmer in the eddy and near banks
+    # (fix round 1) low frequency only: the high octaves of the old ripple tore the mirrored rim into streaks
     mp = _n(nt, "ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (1.0, 0.22, 1.0)
+    mp.inputs["Scale"].default_value = (1.0, 0.4, 1.0)
     _link(nt, uv, mp.inputs["Vector"])
-    flow = _noise(nt, mp.outputs["Vector"], 1.6, 6.0, 0.62)
-    chop = _noise(nt, uv, 7.0, 3.0, 0.55, mapping=(1.0, 0.5, 1.0))
+    flow = _noise(nt, mp.outputs["Vector"], 2.5, 1.5, 0.5)
+    chop = _noise(nt, uv, 5.0, 1.0, 0.5, mapping=(1.0, 0.5, 1.0))
     au = _math(nt, "ABSOLUTE", u)
     bank = _maprange(nt, au, 6.0, 8.6, 1.0, 0.45)
     calm = _maprange(nt, r, 1.2, 4.8, 0.12, 1.0, smooth=True)
-    cur = _math(nt, "MULTIPLY", _math(nt, "ADD", flow, _math(nt, "MULTIPLY", chop, 0.35)),
+    ca = _n(nt, "ShaderNodeValue")
+    ca.name = "chop_amp"
+    ca.outputs[0].default_value = 0.35
+    cur = _math(nt, "MULTIPLY", _math(nt, "ADD", flow, _math(nt, "MULTIPLY", chop, ca.outputs[0])),
                 _math(nt, "MULTIPLY", calm, bank))
     fa = _n(nt, "ShaderNodeValue")
     fa.name = "flow_amp"
@@ -348,15 +395,27 @@ def water(eddy_uv, name="river"):
     e1 = _maprange(nt, inner, 0.0, 0.25, 0.0, 1.0, smooth=True)
     e2 = _maprange(nt, outer, 0.0, 0.18, 0.0, 1.0, smooth=True)
     # the leading rings are the tallest; behind them the train dies away toward the centre
-    lead = _maprange(nt, outer, 0.0, 1.2, 1.0, 0.35)
+    lf = _n(nt, "ShaderNodeValue")
+    lf.name = "ring_lead_f"
+    lf.outputs[0].default_value = 1.0
+    lb = _n(nt, "ShaderNodeValue")
+    lb.name = "ring_lead_b"
+    lb.outputs[0].default_value = 0.35
+    lead_n = _n(nt, "ShaderNodeMapRange")
+    lead_n.inputs["From Min"].default_value, lead_n.inputs["From Max"].default_value = 0.0, 1.2
+    _link(nt, outer, lead_n.inputs["Value"])
+    _link(nt, lf.outputs[0], lead_n.inputs["To Min"])
+    _link(nt, lb.outputs[0], lead_n.inputs["To Max"])
+    lead = lead_n.outputs["Result"]
     env = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", e1, e2), lead)
     # the wave flattens as it spreads: 1/sqrt(r)
     spread = _math(nt, "DIVIDE", 0.55, _math(nt, "SQRT", _math(nt, "ADD", r, 0.3)))
     ring = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", wave, env), _math(nt, "MULTIPLY", spread, amp.outputs[0]))
     # rings are fine-scale, the current is broad: different bump distances
     bn = _n(nt, "ShaderNodeBump")
-    bn.inputs["Strength"].default_value = 1.0
-    bn.inputs["Distance"].default_value = 0.05
+    bn.name = "flow_bump"
+    bn.inputs["Strength"].default_value = 0.1
+    bn.inputs["Distance"].default_value = 0.5
     _link(nt, cur, bn.inputs["Height"])
     rb = _bump(nt, b, ring, 1.0, 0.006, normal=bn.outputs["Normal"])
     rb.name = "ring_bump"
@@ -366,10 +425,11 @@ def water(eddy_uv, name="river"):
 
 
 def sky_card(name="sky_card"):
-    """What the slack water mirrors when the camera looks straight down: the open sky between the canyon rims, a
-    smooth cold sheen brightening toward where the light went, with a slow unevenness. Seen only by glossy and
-    transmission rays (a mirror image, never by the camera or as diffuse light). Object coordinates; the gradient runs
-    from the card point (card_ax, card_ay) (dark end) along (card_dx, card_dy) (1/length scaled), set per camera."""
+    """What the slack water mirrors when the camera looks straight down: the strip of open sky between the canyon
+    rims, its two edges broken by the tree line, dark (the walls) outside it, a slow unevenness inside. Seen only by
+    glossy and transmission rays (a mirror image, never by the camera or as diffuse light). Object coordinates: `par`
+    runs 0 at the near rim to 1 at the far rim along (card_dx, card_dy) from (card_ax, card_ay); (card_px, card_py)
+    runs along the rims (for the tree-line noise). All set per camera."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -377,17 +437,51 @@ def sky_card(name="sky_card"):
     o = _n(nt, "ShaderNodeTexCoord").outputs["Object"]
     x, y, _ = _xyz(nt, o)
     vals = {}
-    for k, v in (("card_ax", 0.0), ("card_ay", -10.0), ("card_dx", 0.0), ("card_dy", 0.05), ("card_strength", 6.0)):
+    for k, v in (("card_ax", 0.0), ("card_ay", -10.0), ("card_dx", 0.0), ("card_dy", 0.05), ("card_px", 0.25),
+                 ("card_py", 0.0), ("card_strength", 6.0), ("card_jag", 0.12), ("card_soft", 0.06),
+                 ("card_lin", 0.0), ("card_floor", 0.2)):
         n = _n(nt, "ShaderNodeValue")
         n.name = k
         n.outputs[0].default_value = v
         vals[k] = n.outputs[0]
-    par = _math(nt, "ADD", _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", x, vals["card_ax"]), vals["card_dx"]),
-                _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", y, vals["card_ay"]), vals["card_dy"]))
-    k = _maprange(nt, par, 0.0, 1.0, 0.10, 1.0)
-    k = _math(nt, "MULTIPLY", k, k)
-    cloud = _maprange(nt, _noise(nt, o, 0.06, 3.0, 0.55), 0.3, 0.7, 0.72, 1.12)
-    k = _math(nt, "ADD", _math(nt, "MULTIPLY", k, cloud), 0.025)
+    rx, ry = _math(nt, "SUBTRACT", x, vals["card_ax"]), _math(nt, "SUBTRACT", y, vals["card_ay"])
+    par = _math(nt, "ADD", _math(nt, "MULTIPLY", rx, vals["card_dx"]), _math(nt, "MULTIPLY", ry, vals["card_dy"]))
+    perp = _math(nt, "ADD", _math(nt, "MULTIPLY", rx, vals["card_px"]), _math(nt, "MULTIPLY", ry, vals["card_py"]))
+
+    def treeline(seed):
+        cb = _n(nt, "ShaderNodeCombineXYZ")
+        _link(nt, perp, cb.inputs[0])
+        cb.inputs[1].default_value = seed
+        n = _noise(nt, cb.outputs[0], 1.0, 5.0, 0.55)
+        return _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", n, 0.5), vals["card_jag"])
+
+    def edge(v, at, rising):
+        mr = _n(nt, "ShaderNodeMapRange")
+        mr.interpolation_type = "SMOOTHSTEP"
+        _link(nt, v, mr.inputs["Value"])
+        _link(nt, _math(nt, "SUBTRACT", at, vals["card_soft"]), mr.inputs["From Min"])
+        _link(nt, _math(nt, "ADD", at, vals["card_soft"]), mr.inputs["From Max"])
+        mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = (0.0, 1.0) if rising else (1.0, 0.0)
+        return mr.outputs["Result"]
+    near = edge(_math(nt, "ADD", par, treeline(3.0)), 0.0, True)
+    far = edge(_math(nt, "ADD", par, treeline(41.0)), 1.0, False)
+    band = _math(nt, "MULTIPLY", near, far)
+    ramp = _maprange(nt, par, 0.0, 1.0, 0.55, 1.0)
+    cloud = _maprange(nt, _noise(nt, o, 0.09, 3.0, 0.55), 0.3, 0.7, 0.75, 1.12)
+    # a finer unevenness (thin cloud, haze) for the ripples to break up
+    fine = _maprange(nt, _noise(nt, o, 0.55, 4.0, 0.6), 0.3, 0.7, 0.84, 1.14)
+    k = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", band, ramp), _math(nt, "MULTIPLY", cloud, fine))
+    # the walls are not quite black in the mirror: a faint gradient toward the near rim, so rings still read there
+    wall = _maprange(nt, par, -0.9, 0.0, 0.0, 1.0)
+    wall = _math(nt, "ADD", 0.025, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", wall, wall), 0.07))
+    k = _math(nt, "ADD", _math(nt, "MULTIPLY", k, 0.93), _math(nt, "MULTIPLY", wall, cloud))
+    # (fix round 1) the water stills' mode, card_lin = 1: no rim and no tree line, one soft gradient from card_floor at
+    # par 0 to 1 at par 1, so the mirror is smooth and every ring crest catches some sky all round the glow
+    g = _maprange(nt, par, 0.0, 1.0, 0.0, 1.0, smooth=True)
+    g = _math(nt, "ADD", vals["card_floor"], _math(nt, "MULTIPLY", g, _math(nt, "SUBTRACT", 1.0, vals["card_floor"])))
+    g = _math(nt, "MULTIPLY", g, cloud)
+    k = _math(nt, "ADD", _math(nt, "MULTIPLY", k, _math(nt, "SUBTRACT", 1.0, vals["card_lin"])),
+              _math(nt, "MULTIPLY", g, vals["card_lin"]))
     em = _n(nt, "ShaderNodeEmission")
     em.inputs["Color"].default_value = (0.34, 0.45, 0.62, 1)
     _link(nt, _math(nt, "MULTIPLY", k, vals["card_strength"]), em.inputs["Strength"])
@@ -403,8 +497,8 @@ def phone_glass(name="phone_screen"):
     m, nt, b = _new(name)
     b.inputs["Base Color"].default_value = (0.004, 0.004, 0.005, 1)
     b.inputs["Roughness"].default_value = 0.06
-    b.inputs["Specular IOR Level"].default_value = 0.6
-    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Specular IOR Level"].default_value = 0.3
+    b.inputs["Coat Weight"].default_value = 0.35
     b.inputs["Coat Roughness"].default_value = 0.03
     b.inputs["Emission Color"].default_value = (1.0, 0.50, 0.14, 1)
     st = _n(nt, "ShaderNodeValue")
@@ -422,15 +516,24 @@ def phone_glass(name="phone_screen"):
 
 
 def underwater_glow(name="glow_water"):
-    """Volume under the slack water round the phone: absorbs to black with depth and scatters the amber light into a
-    halo. Only the phone's light shows in it."""
+    """Volume round the sinking phone that scatters its amber light into a halo: dense at the phone, gone by
+    `halo_r` metres (object coordinates, the box is centred on the phone), and nothing above the water line, so it
+    has no edges. Only the phone's light shows in it."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
+    o = _n(nt, "ShaderNodeTexCoord").outputs["Object"]
+    ln = _n(nt, "ShaderNodeVectorMath", operation="LENGTH")
+    _link(nt, o, ln.inputs[0])
+    fall = _maprange(nt, ln.outputs["Value"], 0.0, 0.45, 1.0, 0.0)
+    fall = _math(nt, "POWER", fall, 2.2)
+    wz = _xyz(nt, _world(nt))[2]
+    below = _maprange(nt, wz, -0.04, -0.005, 1.0, 0.0, smooth=True)
+    dens = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", fall, below), 2.4)
     pv = _n(nt, "ShaderNodeVolumePrincipled")
-    pv.inputs["Density"].default_value = 2.2
-    pv.inputs["Color"].default_value = (0.75, 0.8, 0.78, 1)
+    _link(nt, dens, pv.inputs["Density"])
+    pv.inputs["Color"].default_value = (0.80, 0.80, 0.78, 1)
     pv.inputs["Absorption Color"].default_value = (0.25, 0.32, 0.3, 1)
     pv.inputs["Anisotropy"].default_value = 0.35
     _link(nt, pv.outputs[0], nt.nodes["Material Output"].inputs["Volume"])
@@ -440,28 +543,44 @@ def underwater_glow(name="glow_water"):
 
 # ---------------------------------------------------------------- road
 def asphalt(name="asphalt"):
-    """UV = (t, s) metres. Old chip-seal asphalt: aggregate, crack sealant, worn double centre line, edge lines,
-    polished wheel tracks. Slightly damp at dusk."""
+    """UV = (t, s) metres. Old chip-seal asphalt: aggregate (a fine stone bump), crack sealant, edge cracking, a worn
+    double centre line and edge lines, wheel tracks darker and smoother where tyres have polished and oiled them.
+    Damp at dusk; a wetter streak in the up-canyon lane (`wet_s0`..`wet_s1` along s, `wet_amt`, set per camera) where
+    the tail lamps lie on the road."""
     m, nt, b = _new(name)
     uv = _uv(nt)
     o = _world(nt)
     u, v, _ = _xyz(nt, uv)
     agg = _noise(nt, o, 120.0, 4.0, 0.7)
+    stones = _n(nt, "ShaderNodeTexVoronoi")
+    stones.feature = "F1"
+    stones.inputs["Scale"].default_value = 520.0
+    _link(nt, o, stones.inputs["Vector"])
     base = _mix(nt, _maprange(nt, _noise(nt, o, 1.2, 4.0, 0.6), 0.3, 0.7, 0.0, 1.0), (0.050, 0.050, 0.052),
                 (0.085, 0.084, 0.086))
     col = _mix(nt, _maprange(nt, agg, 0.55, 0.75, 0.0, 0.6), base, (0.16, 0.158, 0.155))
-    # wheel tracks: smoother and a touch lighter, two per lane
+    col = _mix(nt, _maprange(nt, _xyz(nt, stones.outputs["Color"])[0], 0.7, 1.0, 0.0, 0.45), col, (0.14, 0.138, 0.135))
+    # wheel tracks: worn smooth, darker with oil and rubber, two per lane
     def track(c):
-        return _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", u, c)), 0.25, 0.55, 1.0, 0.0, smooth=True)
+        return _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", u, c)), 0.22, 0.55, 1.0, 0.0, smooth=True)
     tr = _math(nt, "MAXIMUM", _math(nt, "MAXIMUM", track(14.15), track(15.95)),
                _math(nt, "MAXIMUM", track(17.95), track(19.75)))
-    col = _mix(nt, _math(nt, "MULTIPLY", tr, 0.35), col, (0.10, 0.10, 0.102))
+    col = _mix(nt, _math(nt, "MULTIPLY", tr, 0.45), col, (0.036, 0.036, 0.037))
     # crack sealant: black wandering lines, longitudinal and transverse
     crk = _voronoi(nt, uv, 0.45)
     seal = _maprange(nt, crk, 0.0, 0.03, 1.0, 0.0)
     sealmask = _maprange(nt, _noise(nt, uv, 0.25, 2.0, 0.5), 0.45, 0.6, 0.0, 1.0)
     seal = _math(nt, "MULTIPLY", seal, sealmask)
     col = _mix(nt, seal, col, (0.022, 0.022, 0.023))
+    # edge cracking: open cracks in the outer half metre of each lane, long along the road
+    em = _n(nt, "ShaderNodeMapping")
+    em.inputs["Scale"].default_value = (2.2, 0.35, 1.0)
+    _link(nt, uv, em.inputs["Vector"])
+    ec = _voronoi(nt, em.outputs["Vector"], 1.0)
+    edge_zone = _math(nt, "MAXIMUM", _maprange(nt, u, 13.3, 14.0, 1.0, 0.0), _maprange(nt, u, 19.9, 20.6, 0.0, 1.0))
+    crack = _math(nt, "MULTIPLY", _maprange(nt, ec, 0.0, 0.02, 1.0, 0.0), edge_zone)
+    crack = _math(nt, "MULTIPLY", crack, _maprange(nt, _noise(nt, uv, 0.6, 2.0, 0.5), 0.42, 0.55, 0.0, 1.0))
+    col = _mix(nt, crack, col, (0.012, 0.012, 0.013))
     # paint: double centre line (desaturated yellow, worn) and the white edge lines
     def line(c, w):
         return _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", u, c)), w * 0.5, w * 0.5 + 0.012, 1.0, 0.0)
@@ -473,13 +592,41 @@ def asphalt(name="asphalt"):
     col = _mix(nt, wht, col, (0.46, 0.46, 0.45))
     _link(nt, col, b.inputs["Base Color"])
     # damp at dusk beside the river: a little sheen, most in the polished wheel tracks
-    rough = _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.36, 0.58)
-    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", tr, 0.14))
-    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", seal, 0.25))
+    rough = _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.38, 0.58)
+    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", tr, 0.12))
+    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", seal, 0.2))
+    # the wet streak behind the vehicle (per camera)
+    vals = {}
+    for k, val in (("wet_s0", 0.0), ("wet_s1", 0.0), ("wet_amt", 0.0)):
+        n = _n(nt, "ShaderNodeValue")
+        n.name = k
+        n.outputs[0].default_value = val
+        vals[k] = n.outputs[0]
+    lane = _math(nt, "MULTIPLY", _maprange(nt, u, 16.9, 17.6, 0.0, 1.0, smooth=True),
+                 _maprange(nt, u, 20.0, 20.6, 1.0, 0.0, smooth=True))
+    ramp_in = _n(nt, "ShaderNodeMapRange")
+    ramp_in.interpolation_type = "SMOOTHSTEP"
+    _link(nt, v, ramp_in.inputs["Value"])
+    _link(nt, vals["wet_s0"], ramp_in.inputs["From Min"])
+    _link(nt, _math(nt, "ADD", vals["wet_s0"], 12.0), ramp_in.inputs["From Max"])
+    ramp_out = _n(nt, "ShaderNodeMapRange")
+    ramp_out.interpolation_type = "SMOOTHSTEP"
+    _link(nt, v, ramp_out.inputs["Value"])
+    _link(nt, _math(nt, "SUBTRACT", vals["wet_s1"], 1.5), ramp_out.inputs["From Min"])
+    _link(nt, vals["wet_s1"], ramp_out.inputs["From Max"])
+    ramp_out.inputs["To Min"].default_value, ramp_out.inputs["To Max"].default_value = 1.0, 0.0
+    patch = _maprange(nt, _noise(nt, uv, 0.8, 2.0, 0.5), 0.35, 0.6, 0.55, 1.0)
+    wet = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", lane, _math(nt, "MULTIPLY", ramp_in.outputs["Result"],
+                                                                  ramp_out.outputs["Result"])), patch)
+    wet = _math(nt, "MULTIPLY", wet, vals["wet_amt"])
+    rough = _math(nt, "ADD", _math(nt, "MULTIPLY", rough, _math(nt, "SUBTRACT", 1.0, wet)), _math(nt, "MULTIPLY", wet, 0.25))
     _link(nt, rough, b.inputs["Roughness"])
-    h = _math(nt, "ADD", agg, _math(nt, "MULTIPLY", seal, -0.6))
+    h = _math(nt, "ADD", _math(nt, "MULTIPLY", agg, 0.5), _math(nt, "MULTIPLY", stones.outputs["Distance"], -0.9))
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", seal, -0.6))
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", crack, -1.5))
     h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", _math(nt, "ADD", yel, wht), 0.4))
-    _bump(nt, b, h, 0.35, 0.004)
+    h = _math(nt, "MULTIPLY", h, _maprange(nt, wet, 0.0, 1.0, 1.0, 0.4))
+    _bump(nt, b, h, 0.4, 0.004)
     M[name] = fogged(m)
     return m
 
@@ -499,20 +646,32 @@ def gravel(name="gravel"):
 
 
 def galvanised(name="galvanised"):
-    """Weathered galvanised steel: spangle, dull patches, road grime low down and along the bottom of the beam."""
+    """Weathered galvanised steel: spangle, dull patches, road grime low down, and streaks running down the face from
+    the splice bolts and the top lip: dirt and a few rust runs (desaturated brown-grey, never red). Roughness about
+    0.4-0.5, so the top crest of the W catches a soft sheen rather than a hard line."""
     m, nt, b = _new(name)
     o = _world(nt)
     z = _xyz(nt, o)[2]
     b.inputs["Metallic"].default_value = 0.85
-    spang = _maprange(nt, _voronoi(nt, o, 55.0, "F1"), 0.0, 1.0, 0.85, 1.05)
+    spang = _maprange(nt, _voronoi(nt, o, 55.0, "F1"), 0.0, 1.0, 0.92, 1.05)
     dull = _maprange(nt, _noise(nt, o, 0.9, 4.0, 0.6), 0.35, 0.7, 0.0, 1.0)
     col = _mix(nt, dull, (0.50, 0.51, 0.52), (0.33, 0.335, 0.34))
     grime = _maprange(nt, _noise(nt, o, 4.0, 4.0, 0.6, mapping=(1.0, 1.0, 6.0)), 0.4, 0.75, 0.0, 0.8)
     low = _maprange(nt, z, 4.6, 5.15, 1.0, 0.25)
     col = _mix(nt, _math(nt, "MULTIPLY", grime, low), col, (0.11, 0.105, 0.10))
+    # streaks: fine along the rail, long in z (they run down the face)
+    streak = _noise(nt, o, 7.0, 3.0, 0.6, mapping=(1.0, 1.0, 0.05))
+    dirt = _maprange(nt, streak, 0.52, 0.68, 0.0, 0.7, smooth=True)
+    col = _mix(nt, dirt, col, (0.16, 0.155, 0.15))
+    rust = _math(nt, "MULTIPLY", _maprange(nt, _noise(nt, o, 2.3, 2.0, 0.5, mapping=(1.0, 1.0, 0.04)), 0.64, 0.74,
+                                           0.0, 0.8, smooth=True),
+                 _maprange(nt, _noise(nt, o, 0.15, 2.0, 0.5), 0.45, 0.6, 0.0, 1.0))
+    col = _mix(nt, rust, col, (0.17, 0.13, 0.10))
     _link(nt, col, b.inputs["Base Color"])
-    rough = _math(nt, "MULTIPLY", _maprange(nt, dull, 0.0, 1.0, 0.32, 0.6), spang)
-    _link(nt, _math(nt, "ADD", rough, _math(nt, "MULTIPLY", grime, 0.25)), b.inputs["Roughness"])
+    rough = _math(nt, "MULTIPLY", _maprange(nt, dull, 0.0, 1.0, 0.40, 0.50), spang)
+    rough = _math(nt, "ADD", rough, _math(nt, "MULTIPLY", _math(nt, "MAXIMUM", grime, dirt), 0.2))
+    _link(nt, _math(nt, "ADD", rough, _math(nt, "MULTIPLY", rust, 0.25)), b.inputs["Roughness"])
+    b.inputs["Metallic"].default_value = 0.85
     _bump(nt, b, _noise(nt, o, 160.0, 2.0, 0.5), 0.08, 0.002)
     M[name] = fogged(m)
     return m
@@ -547,6 +706,14 @@ def foliage(name="conifer"):
     b.inputs["Roughness"].default_value = 0.8
     b.inputs["Specular IOR Level"].default_value = 0.3
     _bump(nt, b, _noise(nt, o, 18.0, 4.0, 0.7), 0.8, 0.05)
+    # needles let a little of the low light through: crowns against the bright end of the canyon take a thin rim
+    tl = _n(nt, "ShaderNodeBsdfTranslucent")
+    tl.inputs["Color"].default_value = (0.045, 0.060, 0.055, 1)
+    mx = _n(nt, "ShaderNodeMixShader")
+    mx.inputs[0].default_value = 0.3
+    _link(nt, b.outputs[0], mx.inputs[1])
+    _link(nt, tl.outputs[0], mx.inputs[2])
+    _link(nt, mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     M[name] = fogged(m)
     return m
 
@@ -593,6 +760,7 @@ def build_all():
     pbr("post_steel", (0.20, 0.20, 0.205), (0.45, 0.7), metal=0.7, nscale=6.0, cvar=0.25)
     pbr("blockout", (0.075, 0.068, 0.06), (0.75, 0.9), nscale=8.0, cvar=0.2, bump=0.3, bscale=40.0)
     pbr("bark", (0.045, 0.036, 0.03), (0.8, 0.95), nscale=5.0, cvar=0.2, bump=0.4, bscale=30.0)
+    pbr("snag", (0.105, 0.100, 0.094), (0.75, 0.92), nscale=5.0, cvar=0.25, bump=0.5, bscale=30.0)
     pbr("delineator", (0.42, 0.43, 0.42), (0.45, 0.6), nscale=5.0, cvar=0.1)
     pbr("reflector", (0.65, 0.66, 0.68), (0.18, 0.25), metal=0.6, cvar=0.02)
     foliage()
@@ -603,10 +771,15 @@ def build_all():
     pbr("tyre", (0.018, 0.018, 0.018), (0.75, 0.9), cvar=0.05, fog=False)
     pbr("plate", (0.16, 0.16, 0.16), (0.5, 0.6), cvar=0.03, fog=False)
     # tail lamps: dull, desaturated, not a red accent (the brief)
-    lamp_lens("tail_lamp", (0.58, 0.40, 0.38), 2.6)
+    lamp_lens("tail_lamp", (0.35, 0.24, 0.22), 3.0)
     lamp_lens("head_lamp", (0.86, 0.90, 1.0), 40.0)
     # the phone: a generic slab, a dark satin frame; its face is black glass, amber only while it still has a signal
-    pbr("phone_body", (0.030, 0.031, 0.034), (0.28, 0.42), metal=0.8, cvar=0.04, fog=False)
+    pbr("phone_body", (0.060, 0.062, 0.066), (0.30, 0.42), metal=0.8, cvar=0.04, fog=False)
+    pbr("phone_button", (0.045, 0.046, 0.05), (0.35, 0.45), metal=0.8, cvar=0.02, fog=False)
+    # the close shot: motes in the water (matte, lit only by the light that reaches them) and a black floor far
+    # below, so rays through the water end in darkness rather than in the sky (no river bed is modelled)
+    pbr("mote", (0.42, 0.45, 0.47), (0.9, 1.0), cvar=0.15, fog=False)
+    pbr("deep_black", (0.004, 0.005, 0.006), (0.95, 1.0), cvar=0.0, fog=False)
     phone_glass()
     underwater_glow()
     sky_card()

@@ -26,7 +26,14 @@
    "age": null,
    "hair": {
     "style": "preset:silk",
-    "color": "#2a1b14"
+    "color": "#2a1b14",
+    "blender": {
+     "_why": "her head is bowed over the phone in sit_floor: a dark cap down to the nape under the cards, so no pale scalp shows between them from behind",
+     "scalp_cap": {
+      "nape": 0.035
+     },
+     "alpha_gamma": 0.7
+    }
    },
    "editor_garments": [
     {
@@ -318,6 +325,11 @@
     "color": "#4a3a2e",
     "groom": {
      "length": 92
+    },
+    "blender": {
+     "_why": "the preset's lighter strands read as grey from behind: one even colour, a softer highlight",
+     "even_colour": true,
+     "specular": 0.3
     }
    },
    "editor_garments": [],

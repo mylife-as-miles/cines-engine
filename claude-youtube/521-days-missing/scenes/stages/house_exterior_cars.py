@@ -101,6 +101,14 @@ def vehicle(name, kind, loc, heading_deg, M, paint="car_dark"):
     # roof skin (paint) a hair over the roof face, and pillars
     roof_len = rx0 - rx1
     parts.append(sk.box(f"{name}_roof", (roof_len + 0.06, rhw * 2 + 0.02, 0.04), ((rx0 + rx1) / 2, 0, rz - 0.005), M[paint], bevel=0.018))
+    if kind == "suv":
+        # roof rails on four low feet: they catch the sky along the roofline
+        for sy in (-1, 1):
+            yy = sy * (rhw - 0.07)
+            parts.append(sk.box(f"{name}_rail{sy}", (roof_len - 0.1, 0.035, 0.03), ((rx0 + rx1) / 2, yy, rz + 0.075),
+                                M["dark_metal"], bevel=0.012))
+            for fx in (rx0 - 0.12, rx1 + 0.12):
+                parts.append(sk.box(f"{name}_railfoot{sy}", (0.1, 0.04, 0.06), (fx, yy, rz + 0.035), M["plastic"], bevel=0.012))
     bpx = (bx0 + bx1) / 2 + 0.15
     for sy in (-1, 1):
         # B pillar, a dark strip between the windows

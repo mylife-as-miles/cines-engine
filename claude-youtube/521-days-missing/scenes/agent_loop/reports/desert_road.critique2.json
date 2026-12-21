@@ -1,0 +1,70 @@
+{
+  "stage": "desert_road",
+  "round": 2,
+  "date": "2026-12-20",
+  "frames_judged": "final_*_graded.png at 1280x720, 64 spp (raw .png beside each checked by measurement); crops enlarged in the reviewer's scratch folder",
+  "measurements": "Graded mean (0-255): night_away 28.9, day_response 89.6, day_side 61.4, stop 67.4, stop_bar 50.6. Warm pixels (v>0.25, hue 330-50, sat>0.08): 0 on all ten files. Clipped pixels (v>0.98): 0 on all. Pure black (v<0.03): at most 1.3 % graded.",
+  "scores": {
+    "composition": 6,
+    "lighting": 5,
+    "materials": 5,
+    "set_dressing": 4,
+    "grounding_scale": 6,
+    "cast": 7,
+    "story_read": 6,
+    "technical": 7
+  },
+  "rule_violations": [],
+  "pro_level": false,
+  "verdict": "A clear step up from round 1, and all the rules now hold: no red or amber pixels, blank plates, generic livery, nobody in frame. stop is now the best frame: the lanes lead to the pair on the right third, the pole line and haze give real depth, the horizon is on the upper third. stop_bar reads as a light bar with spill on the roof. day_response carries its beat. It still would not sit in a fern film. (1) The sagebrush is the main thing that breaks the place. In day_side the near shrubs are lollipop crowns on bare trunks in near-regular rows: it reads as an orchard or olive grove, not high desert. In night_away the pale stems under dark crowns read as snow. (2) night_away is a dead frame on a phone: the lower 42 % is featureless near-black asphalt, the sky is an empty gradient, and the two white points at the vanishing point read as headlights coming toward us just as easily as tail lamps going away, which is the opposite of the beat. (3) The daylight is flat overcast fill with no shaping: the white cars are evenly lit chalk shapes with no reflections or gradient down the sides, weak contact shadows, and dark slots for tail lamps. (4) day_side's fence line, which the beat is about, is one post; the power line cuts across the top of the frame. (5) In stop the patrol car's nose almost touches the dark vehicle's rear, the tar snakes read as pale chalk cracks, and the near verge is a flat sand plane with sparse card-like tufts. (6) stop_bar's windscreen is still a dead black plane inside a thick black border, with no sky and no bar reflected in it.",
+  "fixes": [
+    {
+      "priority": 1,
+      "camera": "day_side, night_away, stop, day_response",
+      "problem": "The sagebrush reads as an orchard. Each near shrub is a round crown on a bare trunk 0.4-0.6 m tall, and the shrubs stand in near-regular rows (day_side, lower two thirds). At night the stems are paler than the crowns and the verges read as snow (night_away, x 0-560 and 760-1280, y 440-500).",
+      "fix": "In the sage generator, start the foliage clumps at z 0.05-0.15 m so no trunk shows. Make each shrub wider than tall (width = 1.2-1.6 x height, height 0.45-1.0 m) and its outline ragged, with 2-4 sub-masses offset sideways by 0.15-0.3 m rather than one dome. Break the rows: rotate the jitter grid by about 17-23 degrees against the road and jitter each point by 0.5 of the cell, add 15-25 % bare-soil gaps (a noise mask, scale 6-10 m, threshold 0.6), and scatter some 0.2-0.4 m juveniles between them. Make the woody stems darker than the leaves: stem albedo 0.06-0.08, with no per-time brightening at night. In day_side keep shrubs out of the first 6 m from the camera, or scale them to 0.5 m there, so they read as low brush and not tree canopies at 85 mm."
+    },
+    {
+      "priority": 1,
+      "camera": "night_away",
+      "problem": "The frame is dead on a phone (graded mean 29). The lower 42 % is undifferentiated black asphalt, only one centre dash is visible, and the two white 2 px points read as an oncoming car's headlights as easily as tail lamps going away.",
+      "fix": "Tell the direction with light: give the far car two forward spot lights (40-80 W each, cone 20-25 deg, cold white (0.85,0.9,1.0), aimed down the road away from the camera) so a soft pool of lit road and verge falls beyond the car, with its dark silhouette cut against it. Keep the two tail lamps small and dim (about 1/3 of their current brightness) so the pool, not the lamps, is the brightest thing. Bring the moon nearly in line with the road ahead (azimuth 5-10 deg off the road axis, elevation 8-12 deg, strength 0.05-0.08) and give the asphalt a roughness of 0.3-0.4 in the wheel tracks, so a faint moon sheen runs down the road toward the camera and the centre dashes and edge lines read as a perspective lead-in. Lower the camera to 0.7-0.9 m and pitch it so the horizon sits near y 470 of 720, which cuts the dead foreground. Add 2-3 roadside reflector posts on the right verge at 30-60 m, each with a small near-white retroreflective face (no emission, roughness 0.2)."
+    },
+    {
+      "priority": 2,
+      "camera": "day_response, day_side, stop",
+      "problem": "Flat overcast with no shaping. The white bodies are evenly lit chalk with no sky/ground split in the paint, the glass is black, contact shadows are weak, and every frame sits in one mid-grey band (day_response graded mean 90 with little range).",
+      "fix": "Keep the overcast but give it direction: a sun behind the clouds at 20-30 deg elevation, from behind-left in day_response and stop, strength 0.6-1.2, angle 10-15 deg, so the cars get a brighter top and back edge and a soft but clear shadow on the road toward the camera. Darken the overcast zenith by 30-40 % against the horizon band. In the paint, check that the coat (0.7, coat roughness 0.05) actually reflects the world: the upper flanks should pick up the pale sky and the lower 30 cm the dark road and sage, with a road-dust gradient (multiply 0.85) on the lower 25 cm of each body. Add an AO or contact darkening patch (a 0.9 x 0.6 x car-length dark blurred plane, alpha 0.5) under each car."
+    },
+    {
+      "priority": 2,
+      "camera": "day_side",
+      "problem": "The beat is the cars passing behind the fence line, but only one fence post reads (x 388) and no wire does. A power line cuts the top edge, and the pole at x 1188 is cut by the frame and draws the eye.",
+      "fix": "Clear a 3 m bladed strip on the camera side of the fence (no sage, pale soil 0.28), put the wire fence 6-10 m in front of the road edge: steel T-posts 1.2 m tall, 0.04 m wide, every 4-5 m, with 4 strands of 3 mm wire sagging 2-4 cm between posts, wire roughness 0.4 so it catches light. Focus on the fence (focus distance = fence distance) with the cars slightly soft at f/2.8, or keep the focus on the cars and let 4-6 posts cross the frame soft. Hide the power-line poles and wires from this camera (visible_camera False), or pan 3-4 deg left so no pole is cut by the edge."
+    },
+    {
+      "priority": 2,
+      "camera": "stop",
+      "problem": "The patrol car's nose almost touches the dark vehicle's rear (gap about 0.5 m at 26 m), which reads as a crash or a parked queue rather than a stop. The tar snakes read as pale chalk cracks (x 600-1000, y 400-450). The near verge (x 0-450, y 380-720) is a flat sand plane with sparse card-like grass tufts.",
+      "fix": "Move the patrol car back so there are 4-6 m between the dark vehicle's rear bumper and its front bumper, and 0.6-0.9 m further toward the lane (the usual offset), keeping it on the gravel. Make the tar snakes darker and glossier than the asphalt: base 0.015-0.02, roughness 0.2-0.3, width 2-4 cm, never lighter than the road. Give the near verge relief and litter: displace the soil plane with noise (scale 0.4-0.8 m, height 3-6 cm), scatter stones 2-8 cm at 20-40 per m2 within 12 m of the camera, add 3-5 low sage (0.3-0.6 m) and denser bunchgrass with curved, varied blades (not straight cards) in the left third, and one reflector post with a blank face 6-10 m from the camera on the near shoulder."
+    },
+    {
+      "priority": 2,
+      "camera": "day_response, stop, day_side",
+      "problem": "The vehicles still read as procedural blocks in the close and mid frames: the sedan's boot reads as a separate box, the tail lamps are flat dark slots that read as holes, the rear valance is a heavy black slab, and the chrome hubcaps look toy-like.",
+      "fix": "Tail lamps: keep the smoked lens (no emission by day) but put a chrome reflector cup and a 2-3 cell inner pattern behind it (metallic 1, roughness 0.15), so the lens shows depth and a highlight. Blend the boot into the C-pillar with a 0.08-0.12 m loft fillet and rake the rear glass to about 60 deg from vertical. Paint the rear bumper in body colour with only a 6-8 cm dark lower diffuser lip. Replace the chrome hubcaps with plain steel wheels, dark grey (0.12, metallic 0.6, roughness 0.45), with 5 lug bolts and a small centre cap."
+    },
+    {
+      "priority": 3,
+      "camera": "stop_bar",
+      "problem": "The windscreen is still a dead black plane inside a black border about 40 px thick. Nothing reflects in it (no sky, no bar), so the glass reads as a painted panel. There are no wiper blades, though the dust implies them.",
+      "fix": "Add a large emissive card (12 x 5 m, strength 0.4-0.7, cold grey) above and behind the camera, set visible_camera False, visible_diffuse False and glossy only, so the raked windscreen carries a soft sky gradient brighter toward its top edge. Let the bar's point lights show in glossy rays again for the windscreen only (or add a thin emissive strip copy of the bar visible only to glossy), so a small reflection of the LED row sits on the glass. Cut the black frit border to 8-12 cm with a dotted fade on its inner edge. Model two parked wiper arms and blades (0.55 and 0.48 m, 0.015 m section, black, roughness 0.5) resting along the cowl."
+    },
+    {
+      "priority": 3,
+      "camera": "day_response",
+      "problem": "The lower 30 % of the frame is a flat, empty asphalt slab and the sky takes about 55 %, so the cars sit in a thin band. The road has no near detail.",
+      "fix": "Lower the camera to 0.9-1.0 m and move it 1.5 m toward the right shoulder so the right edge line and rumble strip run in from the bottom-right corner as a lead-in. Pitch down 1.5-2 deg so the horizon sits near y 400 of 720. Make the asphalt aggregate visible in the first 10 m (voronoi chips scale 300-500, bump 0.25, albedo jitter +/-8 %) with a worn darker wheel track. Add one blank reflector post on the right verge at 12-18 m, in focus."
+    }
+  ]
+}

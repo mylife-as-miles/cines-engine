@@ -1,0 +1,149 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>records</title>
+<style>
+@font-face{font-family:"InterD";src:url("fonts/InterDisplay-Regular.otf");font-weight:400}
+@font-face{font-family:"InterD";src:url("fonts/InterDisplay-SemiBold.otf");font-weight:600}
+html,body{margin:0;background:#05070a}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1275" height="1650"></canvas>
+<script>
+'use strict';
+// THE RECORDS of "521 Days Missing" (V2 shot plan: graphics, "records"; v2-03-01, v2-04-02): the Justice Department's
+// release of 4 November 2026 printed on a letter sheet and laid on the evidence table (kind page: this canvas is the
+// sheet's print as an ALBEDO, paper about 0.98, ink about 0.12, multiplied into the plate's lit sheet through its corner
+// pins by tools/composite.py; the plate's lamp, grade and grain come from there).
+// The text is the release word for word (design/records/doj-opa-2026-11-04.md, a work of the United States government);
+// a passage left out is marked [...] and nothing is reworded. Left out everywhere: the officials' quotes, the sentence
+// on the grooming platforms, and the sentence after the tip. Nothing on the sheet names the girl or her family (the
+// release names neither). No seal, no letterhead, no logo: only the release's own heading and dateline lines.
+// Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; optional window.PLAN; window.setBG
+// (ignored). The canvas is 1275 x 1650 (a letter sheet at 150 dpi); the renderer reads it whole.
+//
+// Modes:
+//   doj_intro  v2-03-01 (03.01): the first sheet: the heading, the dateline lines, the first paragraph, [...], the
+//              charge paragraph. Static (the shot's push is the camera's); nothing is marked.
+//   fbi_aug    v2-04-02 (04.01): the second sheet: the court-documents paragraph, the investigating office, the
+//              presumption of innocence. A pale cold line draws under the sentence "On or about Aug. 20, 2025, FBI
+//              Salt Lake City received information ..." as the narration says "Salt Lake City office": line by line,
+//              10 frames each, from `at` (0.8 s into the shot). Only that sentence is ever marked: never a name, never
+//              an allegation.
+// PLAN (all optional): at (s, fbi_aug's line), soft (1: the text blurred past reading, for a sheet whose text is not
+// yet verified; default 0, the text is verified against the release).
+const W = 1275, H = 1650, FPS = 24;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a));
+const oCubic = u => 1 - Math.pow(1 - u, 3);
+const PL = () => window.PLAN || {};
+const HASH = new URLSearchParams(location.hash.slice(1));
+const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
+const opt = (k, d) => num(PL()[k] !== undefined ? PL()[k] : HASH.get(k), d);
+
+// albedo colours: paper, ink, the cold marker line (pale; it multiplies the sheet's light to a cold grey-blue)
+const PAPER = [250, 249, 246], INK = [30, 33, 38], GREY = [96, 100, 106], MARK = [160, 181, 206];
+const rgb = c => `rgb(${c.join(',')})`;
+const M = { l: 118, r: 118, t: 132 };                 // the sheet's margins (px at 150 dpi)
+const BODY = { w: 400, size: 31, lead: 1.52 }, HEAD = { w: 600, size: 43, lead: 1.24 }, META = { w: 400, size: 25, lead: 1.5 };
+const ELL = '[\u2026]';
+
+// the release text, word for word (design/records/doj-opa-2026-11-04.md); {mark} spans the sentence marked in fbi_aug
+const SHEETS = {
+  doj_intro: [
+    ['head', 'Utah Minor Recovered by Law Enforcement After Oregon Man Allegedly Transported the Victim to Engage in Criminal Sexual Activity'],
+    ['gap', 26],
+    ['meta', 'Wednesday, November 4, 2026'], ['gap', 10], ['meta', 'For Immediate Release'], ['gap', 10], ['meta', 'Office of Public Affairs'],
+    ['gap', 44],
+    ['p', 'An Oregon man is now in federal custody and charged in a criminal complaint with transportation with intent to engage in criminal sexual activity after he allegedly met a Utah minor online in May 2025, drove to Utah to pick up the victim, and then transported the victim to his residence across state lines.  The minor was recovered by law enforcement at the residence on Nov. 1.'],
+    ['gap', 30], ['p', ELL], ['gap', 30],
+    ['p', 'Adam Hunter Harmel, 39, of Huntington, Oregon, was charged in a federal complaint on Nov. 2 in the District of Utah. He had his initial appearance on the complaint on Nov. 4 at the U.S. District Courthouse in Boise, Idaho.'],
+  ],
+  fbi_aug: [
+    ['p', 'According to court documents, beginning in or about May 2025 and continuing until Nov. 1, in the District of Utah and elsewhere, Harmel allegedly transported the minor victim with the intent to engage in sexual activity with the victim. {On or about Aug. 20, 2025, FBI Salt Lake City received information that the minor victim had disappeared in May 2025.} ' + ELL + ' On Nov. 1, the FBI received a tip about the possible location of the minor victim and that the victim met Harmel on a social media application in May 2025. ' + ELL],
+    ['gap', 30],
+    ['p', 'The case is being investigated by the FBI Salt Lake City Field Office in conjunction with the FBI Joint Terrorism Task Force. Valuable assistance was provided by the Oregon State Police.'],
+    ['gap', 30], ['p', ELL], ['gap', 30],
+    ['p', 'A complaint is merely an allegation. All defendants are presumed innocent until proven guilty beyond a reasonable doubt in a court of law.'],
+    ['gap', 44],
+    ['meta', 'Updated November 4, 2026'],
+  ],
+};
+
+// ---- layout: words wrapped ragged right; a mark's span kept as word flags --------------------------------------------
+function setFont(g, st) { g.font = `${st.w} ${st.size}px InterD`; g.letterSpacing = '0px'; }
+function layout(g, sheet) {
+  const maxW = W - M.l - M.r, out = [], marks = []; let y = M.t;
+  for (const [kind, v] of SHEETS[sheet]) {
+    if (kind === 'gap') { y += v; continue; }
+    const st = kind === 'head' ? HEAD : kind === 'meta' ? META : BODY; setFont(g, st);
+    const sp = g.measureText(' ').width;
+    let inMark = false;
+    const words = v.replace(/ {2,}/g, ' \u0000 ').split(' ').filter(w => w !== '').map(w => {
+      if (w === '\u0000') return null;                // the release's double space after a full stop, kept as a wider gap
+      let m = inMark; if (w.startsWith('{')) { m = inMark = true; w = w.slice(1); }
+      if (w.endsWith('}')) { w = w.slice(0, -1); inMark = false; }
+      return { w, m };
+    });
+    let line = [], lw = 0, extra = 0;
+    const flush = () => {
+      if (!line.length) return;
+      const base = y + st.size * 0.8;
+      out.push({ kind, st, y: base, words: line.slice() });
+      y += st.size * st.lead; line = []; lw = 0;
+    };
+    for (const it of words) {
+      if (it === null) { extra = sp * 0.6; continue; }
+      const ww = g.measureText(it.w).width, add = (line.length ? sp + extra : 0) + ww;
+      if (line.length && lw + add > maxW) flush();
+      const x = line.length ? lw + sp + extra : 0;
+      line.push({ ...it, x, ww }); lw = x + ww; extra = 0;
+    }
+    flush();
+  }
+  // the marked sentence, as one run per line (from its first marked word to its last on that line)
+  out.forEach((ln, i) => {
+    const ms = ln.words.filter(w => w.m);
+    if (ms.length) marks.push({ line: i, x0: M.l + ms[0].x, x1: M.l + ms[ms.length - 1].x + ms[ms.length - 1].ww, y: ln.y + ln.st.size * 0.24 });
+  });
+  return { lines: out, marks };
+}
+
+// paper: a faint tooth (about +-1 %), the same every frame (the plate's sheet carries the real paper)
+let PAPERC = null;
+function paper() {
+  if (PAPERC) return PAPERC;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const d = g.createImageData(W, H); let s = 977;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < W * H; i++) { const n = (rnd() - 0.5) * 0.02; for (let ch = 0; ch < 3; ch++) d.data[i * 4 + ch] = Math.round(PAPER[ch] * (1 + n)); d.data[i * 4 + 3] = 255; }
+  g.putImageData(d, 0, 0); return (PAPERC = c);
+}
+
+const LAY = {};
+window.setBG = () => Promise.resolve();
+window.draw = (mode, t) => {
+  const sheet = SHEETS[mode] ? mode : 'doj_intro';
+  const c = document.getElementById('c'), g = c.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
+  g.drawImage(paper(), 0, 0);
+  const L = LAY[sheet] || (LAY[sheet] = layout(g, sheet));
+  // the cold line, drawn first so the ink sits over it: line by line, 10 frames each, from `at`
+  if (sheet === 'fbi_aug') {
+    const at = opt('at', 0.8), fr = 10 / FPS;
+    L.marks.forEach((mk, k) => {
+      const u = oCubic(ramp(t, at + k * fr, at + (k + 1) * fr)); if (u <= 0) return;
+      const x1 = mk.x0 + (mk.x1 - mk.x0) * u;
+      g.fillStyle = rgb(MARK); g.beginPath();
+      g.moveTo(mk.x0 - 2, mk.y - 2.6); g.lineTo(x1 + 2, mk.y - 2.9); g.lineTo(x1 + 2, mk.y + 2.9); g.lineTo(mk.x0 - 2, mk.y + 2.6); g.closePath(); g.fill();
+    });
+  }
+  const soft = opt('soft', 0) > 0;
+  if (soft) g.filter = 'blur(7px)';
+  g.textBaseline = 'alphabetic';
+  for (const ln of L.lines) {
+    setFont(g, ln.st); g.fillStyle = rgb(ln.kind === 'meta' ? GREY : INK);
+    for (const w of ln.words) g.fillText(w.w, M.l + w.x, ln.y);
+  }
+  g.filter = 'none';
+};
+window.MODES = Object.keys(SHEETS);
+Promise.all(['400 31px InterD', '600 43px InterD'].map(f => document.fonts.load(f))).then(() => { window.READY = true; });
+</script></body></html>

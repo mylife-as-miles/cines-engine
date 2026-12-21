@@ -1,12 +1,14 @@
 """Materials and the sky for the desert road (Cycles, Principled BSDF). Patterns run in world space, in metres.
 Node helpers follow house_exterior_mats (copied, not imported), so the two Oregon stages share a hand.
 
-Old two-lane chip seal (aggregate, tar-snake crack sealant, polished wheel paths, a dark oil band down each lane,
-milled centre-line and shoulder rumble strips, a worn dashed centre line in a faded, desaturated yellow and worn
-white edge lines), crushed-rock shoulder, pale high-desert soil with crust and pebbles (and, far off, the speckle of
-the sage the instancing no longer reaches), silvery sagebrush leaves and grey wood, dry bunchgrass, fence steel and
-wire, white delineator posts with blank reflectors, pole wood, the far hills, generic vehicle paint and glass, lamp
-lenses and the light bar's emitters (cold white and blue, never red, never amber).
+Old two-lane chip seal (aggregate chips, newer-seal patches, darker smoother wheel tracks, tar snakes, milled
+rumble strips on the shoulders only, a worn dashed centre line in faded near-neutral paint, 3 m on and 9 m off, and
+worn white edge lines), crushed-rock shoulder, pale high-desert soil with crust and pebbles (and, far off, the speckle
+of the sage the instancing no longer reaches), silvery sagebrush leaves broken into small rosettes and grey wood, dry
+bunchgrass, fence steel and wire, white delineator posts with blank reflectors, pole wood, the far hills, generic
+vehicle paint (clear coat, panel gaps, livery band, dust), glass (wiper-arc dust on the windscreens), dark smoked lamp
+lenses and the light bar's emitters (cold white and blue, never red, never amber). A per-time albedo dial
+(`set_albedo`) drops the soil and road at night so the road is the darkest thing in frame.
 
 Aerial perspective is a shared node group on every outdoor surface (camera distance toward the horizon colour);
 `set_air(time)` sets it per camera. The world (night, or the overcast afternoon) is built at render time by
@@ -77,6 +79,14 @@ def _mix(nt, fac, a, b, blend="MIX"):
         else:
             _link(nt, v, s)
     return [o for o in n.outputs if o.type == "RGBA"][0]
+
+
+def _mixf(nt, fac, a, b):
+    """Float lerp a -> b by fac (a or b may be sockets or numbers)."""
+    if isinstance(b, (int, float)) and isinstance(a, (int, float)):
+        return _math(nt, "ADD", a, _math(nt, "MULTIPLY", fac, b - a))
+    d = _math(nt, "SUBTRACT", b, a)
+    return _math(nt, "ADD", a, _math(nt, "MULTIPLY", fac, d))
 
 
 def _noise(nt, vec, scale, detail=2.0, rough=0.5, mapping=None):
@@ -227,12 +237,34 @@ def emit(name, rgb, strength, sampling="AUTO"):
 
 
 # ---------------------------------------------------------------- road and ground
-CENTRE_YELLOW = (0.33, 0.305, 0.205)   # faded, desaturated: reads as an old line, never as an amber accent
+CENTRE_PAINT = (0.36, 0.357, 0.345)    # faded and near neutral: no yellow anywhere (amber only on the signal)
 EDGE_WHITE = (0.50, 0.505, 0.50)
+ALBEDO = {}                             # material name -> its 'albedo_k' value node (a per-time multiplier)
+
+
+def _albedo(nt, name, col):
+    """Scale a base colour by a per-time value node (the night drops the soil and road so the road is darkest)."""
+    v = _n(nt, "ShaderNodeValue")
+    v.name = "albedo_k"
+    v.outputs[0].default_value = 1.0
+    ALBEDO[name] = v
+    n = _n(nt, "ShaderNodeVectorMath", operation="SCALE")
+    _link(nt, col, n.inputs[0])
+    _link(nt, v.outputs[0], n.inputs["Scale"])
+    return n.outputs[0]
+
+
+def set_albedo(**k):
+    for name, v in k.items():
+        if name in ALBEDO:
+            ALBEDO[name].outputs[0].default_value = v
 
 
 def asphalt(name="asphalt"):
-    """Old two-lane chip seal across the high desert; the road runs along +Y, centred on x = 0."""
+    """Old two-lane chip seal across the high desert; the road runs along +Y, centred on x = 0. Fine aggregate as
+    bump, chips of lighter stone, darker newer-seal patches, darker smoother wheel tracks (flushed binder), glossy
+    tar snakes, a milled rumble strip on each shoulder only, a faded near-neutral dashed centre line (3.05 m on,
+    9.15 off) and worn white edge lines."""
     m, nt, b = _new(name)
     o = _world(nt)
     x, y, z = _xyz(nt, o)
@@ -241,21 +273,23 @@ def asphalt(name="asphalt"):
     cs = _n(nt, "ShaderNodeSeparateColor")
     _link(nt, agg_c, cs.inputs[0])
     agg = cs.outputs[0]
-    base = _mix(nt, _maprange(nt, _noise(nt, o, 0.35, 4.0, 0.6), 0.3, 0.7, 0.0, 1.0), (0.068, 0.068, 0.07),
-                (0.105, 0.104, 0.104))
-    col = _mix(nt, _maprange(nt, agg, 0.55, 1.0, 0.0, 0.75), base, (0.20, 0.198, 0.192))
-    # binder showing between the chips: a dark fine speckle
-    gaps = _maprange(nt, _voronoi(nt, o, 190.0, out="Distance", feature="DISTANCE_TO_EDGE"), 0.0, 0.05, 0.5, 0.0)
-    col = _mix(nt, gaps, col, (0.03, 0.03, 0.032))
-    # polished wheel paths (lighter, smoother) and the dark oil band down the middle of each lane
+    fine = _voronoi(nt, o, 620.0, out="Distance")
+    base = _mix(nt, _maprange(nt, _noise(nt, o, 0.35, 4.0, 0.6), 0.3, 0.7, 0.0, 1.0), (0.058, 0.058, 0.061),
+                (0.088, 0.087, 0.088))
+    col = _mix(nt, _maprange(nt, agg, 0.6, 1.0, 0.0, 0.6), base, (0.155, 0.153, 0.149))
+    gaps = _maprange(nt, _voronoi(nt, o, 190.0, out="Distance", feature="DISTANCE_TO_EDGE"), 0.0, 0.05, 0.45, 0.0)
+    col = _mix(nt, gaps, col, (0.028, 0.028, 0.03))
+    # patches of newer seal: low-frequency, long along the road, darker and a little smoother
+    patch = _maprange(nt, _noise(nt, o, 0.05, 2.0, 0.5, mapping=(1.0, 0.22, 1.0)), 0.58, 0.6, 0.0, 1.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", patch, 0.55), col, (0.045, 0.045, 0.047))
+    # wheel tracks: two per lane, darker and smoother where tyres flush the binder up
     def near(c, w0, w1):
         return _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", ax, c)), w0, w1, 1.0, 0.0, smooth=True)
-    wheel = _math(nt, "MAXIMUM", near(0.95, 0.18, 0.5), near(2.65, 0.18, 0.5))
-    oil = near(1.8, 0.12, 0.45)
-    oil = _math(nt, "MULTIPLY", oil, _maprange(nt, _noise(nt, o, 0.6, 3.0, 0.6, mapping=(3.0, 0.15, 1.0)), 0.3, 0.7, 0.25, 0.75))
-    col = _mix(nt, _math(nt, "MULTIPLY", wheel, 0.4), col, (0.125, 0.124, 0.122))
-    col = _mix(nt, oil, col, (0.035, 0.035, 0.037))
-    # tar snakes: sealed cracks, black and glossy, longitudinal and transverse, in patches
+    wheel = _math(nt, "MAXIMUM", near(0.9, 0.2, 0.5), near(2.75, 0.2, 0.5))
+    wheel = _math(nt, "MULTIPLY", wheel, _maprange(nt, _noise(nt, o, 0.7, 3.0, 0.6, mapping=(2.0, 0.2, 1.0)),
+                                                   0.3, 0.7, 0.55, 1.0))
+    col = _mix(nt, _math(nt, "MULTIPLY", wheel, 0.5), col, (0.036, 0.036, 0.038))
+    # tar snakes: sealed cracks, black and glossy, in patches
     warp = _n(nt, "ShaderNodeVectorMath", operation="ADD")
     _link(nt, o, warp.inputs[0])
     wn = _n(nt, "ShaderNodeTexNoise")
@@ -266,41 +300,39 @@ def asphalt(name="asphalt"):
     _link(nt, wn.outputs["Color"], sc.inputs[0])
     _link(nt, sc.outputs[0], warp.inputs[1])
     crk = _voronoi(nt, warp.outputs[0], 0.32, out="Distance", feature="DISTANCE_TO_EDGE")
-    seal = _maprange(nt, crk, 0.0, 0.018, 1.0, 0.0)
+    seal = _maprange(nt, crk, 0.0, 0.02, 1.0, 0.0)
     seal = _math(nt, "MULTIPLY", seal, _maprange(nt, _noise(nt, o, 0.08, 2.0, 0.5), 0.45, 0.6, 0.0, 1.0))
-    # a longitudinal joint sealed along the centre line, wandering a little
-    joint = _band(nt, _math(nt, "ADD", x, _math(nt, "MULTIPLY", _noise(nt, o, 0.4, 2.0, 0.5), 0.12)), 0.06, 0.035, 0.02)
-    seal = _math(nt, "MAXIMUM", seal, _math(nt, "MULTIPLY", joint, 0.8))
-    col = _mix(nt, seal, col, (0.018, 0.018, 0.019))
-    # milled rumble strips: across the centre line and on each shoulder, a groove every 0.305 m
+    col = _mix(nt, seal, col, (0.016, 0.016, 0.017))
+    # milled rumble strips on each shoulder (none on the centre line: it read as a dark stripe), a groove every 0.305 m
     groove = _maprange(nt, _math(nt, "COSINE", _math(nt, "MULTIPLY", y, 2 * math.pi / 0.305)), -1.0, 1.0, 0.0, 1.0)
-    crum = _band(nt, x, 0.0, 0.2, 0.02)
-    srum = _band(nt, ax, 4.0, 0.15, 0.02)
-    rum = _math(nt, "MAXIMUM", crum, srum)
-    col = _mix(nt, _math(nt, "MULTIPLY", rum, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", 1.0, groove), 0.55)), col,
-               (0.04, 0.04, 0.042))
-    # paint: dashed centre line (3.05 m on, 9.15 off), solid edge lines; worn, the chips showing through
-    wear = _maprange(nt, _noise(nt, o, 1.4, 5.0, 0.7, mapping=(4.0, 0.35, 1.0)), 0.3, 0.62, 0.2, 1.0)
-    wear = _math(nt, "MULTIPLY", wear, _maprange(nt, agg, 0.2, 0.9, 1.0, 0.55))
+    rum = _band(nt, ax, 4.0, 0.15, 0.02)
+    col = _mix(nt, _math(nt, "MULTIPLY", rum, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", 1.0, groove), 0.5)), col,
+               (0.035, 0.035, 0.037))
+    # paint, worn, the chips showing through
+    wear = _maprange(nt, _noise(nt, o, 1.4, 5.0, 0.7, mapping=(4.0, 0.35, 1.0)), 0.3, 0.62, 0.35, 1.0)
+    wear = _math(nt, "MULTIPLY", wear, _maprange(nt, agg, 0.2, 0.9, 1.0, 0.6))
     dash = _maprange(nt, _math(nt, "FRACT", _math(nt, "DIVIDE", _math(nt, "ADD", y, 3.0), 12.2)), 0.245, 0.252, 1.0, 0.0)
-    yel = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _band(nt, x, 0.0, 0.05, 0.008), dash), wear)
+    cen = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _band(nt, x, 0.0, 0.05, 0.008), dash), wear)
     wht = _math(nt, "MULTIPLY", _band(nt, ax, 3.66, 0.055, 0.008), wear)
-    col = _mix(nt, yel, col, CENTRE_YELLOW)
+    col = _mix(nt, cen, col, CENTRE_PAINT)
     col = _mix(nt, wht, col, EDGE_WHITE)
-    # the ravelled outer edge of the paved shoulder
     edge = _maprange(nt, _math(nt, "ADD", ax, _math(nt, "MULTIPLY", _noise(nt, o, 3.0, 4.0, 0.6), 0.12)), 4.08, 4.24,
                      0.0, 1.0)
     col = _mix(nt, _math(nt, "MULTIPLY", edge, 0.55), col, (0.15, 0.145, 0.135))
-    _link(nt, col, b.inputs["Base Color"])
-    rough = _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.62, 0.8)
+    _link(nt, _albedo(nt, name, col), b.inputs["Base Color"])
+    paint = _math(nt, "MAXIMUM", cen, wht)
+    rough = _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.74, 0.88)
     rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", wheel, 0.14))
-    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", seal, 0.32))
-    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", oil, 0.1))
+    rough = _math(nt, "SUBTRACT", rough, _math(nt, "MULTIPLY", patch, 0.06))
+    rough = _mixf(nt, seal, rough, 0.3)
+    rough = _mixf(nt, paint, rough, 0.7)
     _link(nt, rough, b.inputs["Roughness"])
-    h = _math(nt, "ADD", _math(nt, "MULTIPLY", agg, 0.6), _math(nt, "MULTIPLY", seal, 0.25))
+    b.inputs["Specular IOR Level"].default_value = 0.42
+    h = _math(nt, "ADD", _math(nt, "MULTIPLY", agg, 0.5), _math(nt, "MULTIPLY", _maprange(nt, fine, 0.0, 0.5, 0.0, 1.0), 0.5))
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", seal, 0.25))
     h = _math(nt, "SUBTRACT", h, _math(nt, "MULTIPLY", rum, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", 1.0, groove), 2.2)))
-    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", _math(nt, "ADD", yel, wht), 0.35))
-    _bump(nt, b, h, 0.4, 0.004)
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", paint, 0.35))
+    _bump(nt, b, h, 0.2, 0.004)
     M[name] = aired(m)
     return M[name]
 
@@ -317,7 +349,7 @@ def gravel(name="gravel", base=(0.19, 0.182, 0.165)):
     col = _mix(nt, _math(nt, "MULTIPLY", gap, 0.8), col, (0.04, 0.04, 0.038))
     fine = _maprange(nt, _noise(nt, o, 0.7, 3.0, 0.6), 0.45, 0.7, 0.0, 0.55)
     col = _mix(nt, fine, col, (0.16, 0.152, 0.138))
-    _link(nt, col, b.inputs["Base Color"])
+    _link(nt, _albedo(nt, name, col), b.inputs["Base Color"])
     _link(nt, _maprange(nt, _noise(nt, o, 9.0, 2.0, 0.6), 0.3, 0.7, 0.82, 0.95), b.inputs["Roughness"])
     _bump(nt, b, _math(nt, "SUBTRACT", 1.0, gap), 0.8, 0.014)
     M[name] = aired(m)
@@ -343,7 +375,7 @@ def ground(name="ground"):
     dots = _maprange(nt, _voronoi(nt, o, 0.55), 0.0, 0.32, 1.0, 0.0)
     dots = _math(nt, "MULTIPLY", dots, _maprange(nt, _noise(nt, o, 0.05, 3.0, 0.6), 0.3, 0.7, 0.45, 1.0))
     col = _mix(nt, _math(nt, "MULTIPLY", dots, far), col, (0.095, 0.1, 0.088))
-    _link(nt, col, b.inputs["Base Color"])
+    _link(nt, _albedo(nt, name, col), b.inputs["Base Color"])
     _link(nt, _maprange(nt, _noise(nt, o, 3.0, 2.0, 0.6), 0.3, 0.7, 0.88, 0.98), b.inputs["Roughness"])
     h = _math(nt, "ADD", _math(nt, "MULTIPLY", pebm, 0.7), _math(nt, "MULTIPLY", _noise(nt, o, 7.0, 6.0, 0.65), 1.0))
     _bump(nt, b, h, 0.55, 0.012)
@@ -357,28 +389,39 @@ def litter(name="litter"):
     o = _world(nt)
     col = _mix(nt, _maprange(nt, _noise(nt, o, 14.0, 5.0, 0.65), 0.3, 0.7, 0.0, 1.0), (0.05, 0.048, 0.043),
                (0.11, 0.105, 0.095))
-    _link(nt, col, b.inputs["Base Color"])
+    _link(nt, _albedo(nt, name, col), b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.95
     _bump(nt, b, _noise(nt, o, 40.0, 4.0, 0.6), 0.6, 0.006)
     M[name] = aired(m)
     return M[name]
 
 
-def leaves(name, a, c, sheen=0.6):
-    """Silvery sage leaves: per-face tone from the 'tone' attribute, hairy sheen, matt."""
+def leaves(name, a, c, sheen=0.12):
+    """Sage foliage: per-face tone from the 'tone' attribute (each clump +/-15 % round silver grey-green, darker
+    inside and underneath), broken into small leaf rosettes (3 cm voronoi cells with dark gaps between them) and
+    coarser shadowed pockets, both also as bump, so a near clump reads as foliage, not a smooth puff; a fine leaf
+    speckle; a faint hairy sheen; matt."""
     m, nt, b = _new(name)
     at = _n(nt, "ShaderNodeAttribute")
     at.attribute_name = "tone"
-    oi = _n(nt, "ShaderNodeObjectInfo")
-    t = _math(nt, "ADD", _math(nt, "MULTIPLY", at.outputs["Fac"], 0.8), _math(nt, "MULTIPLY", oi.outputs["Random"], 0.35))
-    col = _mix(nt, _math(nt, "MINIMUM", t, 1.0), a, c)
+    o = _world(nt)
+    speck = _maprange(nt, _noise(nt, o, 60.0, 2.0, 0.5), 0.3, 0.7, -0.08, 0.08)
+    t = _math(nt, "ADD", at.outputs["Fac"], speck, clamp=True)
+    col = _mix(nt, t, a, c)
+    edge = _voronoi(nt, o, 30.0, feature="DISTANCE_TO_EDGE")
+    gap = _maprange(nt, edge, 0.0, 0.13, 0.0, 1.0)                       # 0 in the gaps between rosettes
+    pocket = _maprange(nt, _noise(nt, o, 8.0, 3.0, 0.6), 0.36, 0.64, 0.0, 1.0)   # open pockets, deep shade
+    k = _math(nt, "MULTIPLY", _mixf(nt, gap, 0.38, 1.0), _mixf(nt, pocket, 0.55, 1.0))
+    col = _mix(nt, 1.0, col, k, blend="MULTIPLY")
     _link(nt, col, b.inputs["Base Color"])
-    b.inputs["Roughness"].default_value = 0.72
-    b.inputs["Specular IOR Level"].default_value = 0.35
+    h = _math(nt, "ADD", _math(nt, "MULTIPLY", gap, 0.6), _math(nt, "MULTIPLY", pocket, 0.4))
+    _bump(nt, b, h, 0.65, 0.02)
+    b.inputs["Roughness"].default_value = 0.88
+    b.inputs["Specular IOR Level"].default_value = 0.3
     try:
         b.inputs["Sheen Weight"].default_value = sheen
         b.inputs["Sheen Tint"].default_value = (0.85, 0.88, 0.9, 1)
-        b.inputs["Sheen Roughness"].default_value = 0.4
+        b.inputs["Sheen Roughness"].default_value = 0.5
     except KeyError:
         pass
     M[name] = aired(m)
@@ -487,34 +530,106 @@ def hills(name, rgb, rough=0.95):
 
 # ---------------------------------------------------------------- vehicles
 def car_glass(name="car glass"):
-    """Windscreen and windows: dark tinted glass, strong Fresnel reflection of the sky, a black ceramic frit border
-    (from the face's own UV: 0..1 across each pane). Opaque behind: nothing inside reads through."""
+    """Windscreen and windows: near-black tinted glass with a clean Fresnel reflection (roughness 0.02, IOR 1.52), so
+    the sky, the horizon and a lit light bar mirror in it. Opaque behind: nothing inside reads through. On a
+    windscreen whose greenhouse carries the ws_* object properties (see cars.vehicle): a film of grey road dust
+    everywhere except the two arcs the wipers have swept clean."""
     m, nt, b = _new(name)
-    uv = _n(nt, "ShaderNodeUVMap").outputs["UV"]
-    u, v, _ = _xyz(nt, uv)
-    du = _math(nt, "MINIMUM", u, _math(nt, "SUBTRACT", 1.0, u))
-    dv = _math(nt, "MINIMUM", v, _math(nt, "SUBTRACT", 1.0, v))
-    frit = _maprange(nt, _math(nt, "MINIMUM", _math(nt, "MULTIPLY", du, 1.6), dv), 0.035, 0.045, 1.0, 0.0)
-    col = _mix(nt, frit, (0.008, 0.009, 0.011), (0.004, 0.004, 0.0045))
-    _link(nt, col, b.inputs["Base Color"])
-    _link(nt, _mix(nt, frit, (0.035, 0.035, 0.035), (0.35, 0.35, 0.35)), b.inputs["Roughness"])
-    b.inputs["Specular IOR Level"].default_value = 1.0
-    b.inputs["IOR"].default_value = 1.52
-    b.inputs["Coat Weight"].default_value = 0.6
-    b.inputs["Coat Roughness"].default_value = 0.02
-    # a faint film of road dust low on the glass
     o = _world(nt)
+    tc = _n(nt, "ShaderNodeTexCoord")
+
+    def prop(key):
+        a = _n(nt, "ShaderNodeAttribute")
+        a.attribute_type = "OBJECT"
+        a.attribute_name = key
+        return a.outputs["Fac"]
+
+    x0, x1, z0, R = prop("ws_x0"), prop("ws_x1"), prop("ws_z0"), prop("ws_r")
+    X, Y, Z = _xyz(nt, tc.outputs["Object"])
+    _, NY, _ = _xyz(nt, tc.outputs["Normal"])
+    u = _math(nt, "DIVIDE", _math(nt, "SUBTRACT", X, x0), _math(nt, "SUBTRACT", x1, x0))
+    ws = _math(nt, "MULTIPLY", _inside(nt, u, 0.03, 1.2, soft=0.04),
+               _maprange(nt, _math(nt, "ABSOLUTE", NY), 0.42, 0.58, 1.0, 0.0))
+    clean = None
+    for key in ("ws_p1", "ws_p2"):
+        piv = _n(nt, "ShaderNodeCombineXYZ")
+        _link(nt, x1, piv.inputs["X"])
+        _link(nt, prop(key), piv.inputs["Y"])
+        _link(nt, z0, piv.inputs["Z"])
+        dist = _n(nt, "ShaderNodeVectorMath", operation="DISTANCE")
+        _link(nt, tc.outputs["Object"], dist.inputs[0])
+        _link(nt, piv.outputs["Vector"], dist.inputs[1])
+        c = _maprange(nt, _math(nt, "DIVIDE", dist.outputs["Value"], R), 0.95, 1.02, 1.0, 0.0)
+        clean = c if clean is None else _math(nt, "MAXIMUM", clean, c)
+    grain = _maprange(nt, _noise(nt, o, 16.0, 4.0, 0.6), 0.3, 0.7, 0.45, 1.0)
+    dust = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", ws, _math(nt, "SUBTRACT", 1.0, clean)), grain)
+    _link(nt, _mix(nt, _math(nt, "MULTIPLY", dust, 0.55), (0.01, 0.01, 0.012), (0.2, 0.2, 0.205)), b.inputs["Base Color"])
+    # a faint film of road dust: a touch rougher in patches, and matt where the dust lies
+    rough = _maprange(nt, _noise(nt, o, 3.0, 3.0, 0.6), 0.45, 0.75, 0.02, 0.06)
+    _link(nt, _mixf(nt, dust, rough, 0.55), b.inputs["Roughness"])
+    b.inputs["Specular IOR Level"].default_value = 0.5
+    b.inputs["IOR"].default_value = 1.52
     M[name] = m
     return m
 
 
-def paint(name, rgb, rough=(0.16, 0.26), dust=0.25):
-    """Car paint with a clear coat; road dust settles low and along the sills."""
+def _line(nt, d, w=0.0025, soft=0.0015):
+    """1 on a thin line where |d| < w."""
+    return _maprange(nt, _math(nt, "ABSOLUTE", d), w, w + soft, 1.0, 0.0)
+
+
+def _inside(nt, v, lo, hi, soft=0.004):
+    a = _maprange(nt, v, lo - soft, lo, 0.0, 1.0)
+    c = _maprange(nt, v, hi, hi + soft, 1.0, 0.0)
+    return _math(nt, "MULTIPLY", a, c)
+
+
+def paint(name, rgb, rough=(0.3, 0.4), dust=0.25, seams=None, band=None, coat=0.7):
+    """Car paint: base roughness about 0.35 under a clear coat (weight 0.7, roughness 0.05), so the sky and the
+    horizon slide across the panels. In the car's own coordinates (every painted part is modelled at the car's
+    origin): panel gaps as 5 mm dark grooves (`seams`), an optional dark livery band along the sides (`band`), and
+    road dust that settles low and along the sills.
+
+    seams = dict(door=[(x, z0, z1)], side_h=[(z, x0, x1)], top_long=[(|y|, x0, x1)], top_across=[(x, |y| max)],
+                 face=[(z, sign)])          # face: a line across the front (+1) or rear (-1) face at height z
+    band = (z0, z1, x0, x1, rgb)"""
     m, nt, b = _new(name)
     o = _world(nt)
     z = _xyz(nt, o)[2]
-    col = _mix(nt, _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.0, 1.0), tuple(c * 0.96 for c in rgb),
-               tuple(min(1.0, c * 1.04) for c in rgb))
+    tc = _n(nt, "ShaderNodeTexCoord")
+    lx, ly, lz = _xyz(nt, tc.outputs["Object"])
+    nx, ny, nz = _xyz(nt, tc.outputs["Normal"])
+    aly = _math(nt, "ABSOLUTE", ly)
+    side = _maprange(nt, _math(nt, "ABSOLUTE", ny), 0.5, 0.65, 0.0, 1.0)
+    top = _maprange(nt, nz, 0.55, 0.7, 0.0, 1.0)
+    col = _mix(nt, _maprange(nt, _noise(nt, o, 2.0, 3.0, 0.6), 0.3, 0.7, 0.0, 1.0), tuple(c * 0.97 for c in rgb),
+               tuple(min(1.0, c * 1.03) for c in rgb))
+    if band is not None:
+        z0, z1, x0, x1, brgb = band
+        bm = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _inside(nt, lz, z0, z1, 0.003), _inside(nt, lx, x0, x1, 0.003)), side)
+        col = _mix(nt, bm, col, brgb)
+    gap = None
+    seams = seams or {}
+    terms = []
+    for xs, z0, z1 in seams.get("door", []):
+        terms.append(_math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _line(nt, _math(nt, "SUBTRACT", lx, xs)), side),
+                           _inside(nt, lz, z0, z1)))
+    for zs, x0, x1 in seams.get("side_h", []):
+        terms.append(_math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _line(nt, _math(nt, "SUBTRACT", lz, zs)), side),
+                           _inside(nt, lx, x0, x1)))
+    for ys, x0, x1 in seams.get("top_long", []):
+        terms.append(_math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _line(nt, _math(nt, "SUBTRACT", aly, ys)), top),
+                           _inside(nt, lx, x0, x1)))
+    for xs, ymax in seams.get("top_across", []):
+        terms.append(_math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _line(nt, _math(nt, "SUBTRACT", lx, xs)), top),
+                           _maprange(nt, aly, ymax, ymax + 0.01, 1.0, 0.0)))
+    for zs, sg in seams.get("face", []):
+        fm = _maprange(nt, _math(nt, "MULTIPLY", nx, float(sg)), 0.45, 0.6, 0.0, 1.0)
+        terms.append(_math(nt, "MULTIPLY", _line(nt, _math(nt, "SUBTRACT", lz, zs)), fm))
+    for t in terms:
+        gap = t if gap is None else _math(nt, "MAXIMUM", gap, t)
+    if gap is not None:
+        col = _mix(nt, gap, col, tuple(c * 0.12 for c in rgb))
     at = _n(nt, "ShaderNodeAttribute")
     at.attribute_type = "OBJECT"
     at.attribute_name = "ground_z"
@@ -523,10 +638,18 @@ def paint(name, rgb, rough=(0.16, 0.26), dust=0.25):
                     dust, 0.0, smooth=True)
     col = _mix(nt, low, col, (0.19, 0.18, 0.165))
     _link(nt, col, b.inputs["Base Color"])
-    _link(nt, _math(nt, "ADD", _maprange(nt, _noise(nt, o, 5.0, 3.0, 0.6), 0.3, 0.7, rough[0], rough[1]),
-                    _math(nt, "MULTIPLY", low, 0.9)), b.inputs["Roughness"])
-    b.inputs["Coat Weight"].default_value = 1.0
-    _link(nt, _maprange(nt, low, 0.0, 0.3, 0.03, 0.5), b.inputs["Coat Roughness"])
+    r = _math(nt, "ADD", _maprange(nt, _noise(nt, o, 5.0, 3.0, 0.6), 0.3, 0.7, rough[0], rough[1]),
+              _math(nt, "MULTIPLY", low, 0.9))
+    if gap is not None:
+        r = _mixf(nt, gap, r, 0.9)
+    _link(nt, r, b.inputs["Roughness"])
+    b.inputs["Coat Weight"].default_value = coat
+    cr = _maprange(nt, low, 0.0, 0.3, 0.05, 0.5)
+    if gap is not None:
+        cr = _mixf(nt, gap, cr, 0.9)
+        bn = _bump(nt, b, _math(nt, "SUBTRACT", 1.0, gap), 0.6, 0.002)
+        _link(nt, bn.outputs["Normal"], b.inputs["Coat Normal"])
+    _link(nt, cr, b.inputs["Coat Roughness"])
     M[name] = m
     return m
 
@@ -557,15 +680,15 @@ def led(name, rgb, strength):
     m, nt, b = _new(name)
     gen = _n(nt, "ShaderNodeTexCoord").outputs["Generated"]
     gx, gy, gz = _xyz(nt, gen)
-    b.inputs["Base Color"].default_value = (0.5, 0.52, 0.55, 1)
+    b.inputs["Base Color"].default_value = (0.22, 0.23, 0.25, 1)
     b.inputs["Metallic"].default_value = 1.0
-    b.inputs["Roughness"].default_value = 0.25
+    b.inputs["Roughness"].default_value = 0.3
     b.inputs["Emission Color"].default_value = (*rgb, 1)
     # dots: 6 across the module, 2 rows
     du = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", _math(nt, "FRACT", _math(nt, "MULTIPLY", gy, 6.0)), 0.5))
     dv = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", _math(nt, "FRACT", _math(nt, "MULTIPLY", gz, 2.0)), 0.5))
     d = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "MULTIPLY", du, du), _math(nt, "MULTIPLY", dv, dv)))
-    dot = _maprange(nt, d, 0.18, 0.42, 1.0, 0.12, smooth=True)
+    dot = _maprange(nt, d, 0.16, 0.4, 1.0, 0.03, smooth=True)
     sv = _n(nt, "ShaderNodeValue")
     sv.name = "strength"
     sv.outputs[0].default_value = strength
@@ -602,18 +725,20 @@ def clear_lens(name="bar lens"):
 
 # ---------------------------------------------------------------- the sky (the world, rebuilt at render time)
 SKY = {
-    # a clear cold high-desert night: near black overhead, a faint grey-blue band low all round, faint stars,
-    # a little brighter toward the moon (behind the night camera's left shoulder)
-    "night": dict(zenith=(0.0085, 0.0115, 0.022), horizon=(0.045, 0.056, 0.078), band=0.5, stars=1.3,
-                  clouds=0.25, toward=(-0.55, -0.83, 0.0), toward_k=0.5),
-    # 1 November afternoon: a heavy grey stratocumulus deck overhead, lighter toward the horizon where it thins
-    "afternoon": dict(zenith=(0.52, 0.56, 0.62), horizon=(1.55, 1.62, 1.72), band=0.32, stars=0.0,
-                      clouds=1.0, toward=(-0.6, -0.55, 0.0), toward_k=0.35),
+    # a clear cold high-desert night: near black overhead, a faint grey-blue glow low all round (brighter toward the
+    # low moon, ahead and to the left of the night camera), faint stars, a trace of thin cloud
+    "night": dict(zenith=(0.0042, 0.0058, 0.0115), horizon=(0.052, 0.062, 0.084), band=0.2, stars=1.3,
+                  clouds=0.12, toward=(-0.62, 0.78, 0.0), toward_k=0.45),
+    # 1 November, mid-afternoon: a grey overcast, darker overhead, thinner and brighter low down toward the sun
+    # (ahead and to the left of the cars), soft unstretched mottling
+    "afternoon": dict(zenith=(0.30, 0.33, 0.38), horizon=(1.12, 1.18, 1.27), band=0.42, stars=0.0,
+                      clouds=1.0, toward=(-0.6, 0.8, 0.0), toward_k=0.75),
 }
 SKY["stop"] = SKY["afternoon"]
 AIR_BY_TIME = {
-    "night": dict(distance=5200.0, maximum=0.86, colour=(0.04, 0.05, 0.07)),
-    "afternoon": dict(distance=7000.0, maximum=0.9, colour=(1.05, 1.1, 1.18)),
+    # at night the air is darker than the horizon glow, so the far hills cut a silhouette against it
+    "night": dict(distance=4500.0, maximum=0.8, colour=(0.012, 0.0145, 0.021)),
+    "afternoon": dict(distance=8000.0, maximum=0.86, colour=(0.98, 1.03, 1.11)),
 }
 AIR_BY_TIME["stop"] = AIR_BY_TIME["afternoon"]
 
@@ -631,24 +756,37 @@ def build_world(world, time):
     _link(nt, tc.outputs["Generated"], nrm.inputs[0])
     dx, dy, dz = _xyz(nt, nrm.outputs[0])
     hz = _maprange(nt, dz, -0.01, s["band"], 1.0, 0.0, smooth=True)
+    hz = _math(nt, "POWER", hz, 1.6)                     # the glow hugs the horizon
     col = _mix(nt, hz, s["zenith"], s["horizon"])
-    # brighter toward one side (the moon, or the sun's place behind the cloud)
+    # brighter toward one side (the moon, or the sun behind the cloud), mostly low down
     tx, ty, _ = s["toward"]
     dot = _math(nt, "ADD", _math(nt, "MULTIPLY", dx, tx), _math(nt, "MULTIPLY", dy, ty))
-    side = _maprange(nt, dot, -0.2, 1.0, 1.0 - s["toward_k"] * 0.4, 1.0 + s["toward_k"], smooth=True)
-    strength = side
-    # the cloud deck: directions projected onto a plane overhead, so the texture converges to the horizon
-    clamp = _math(nt, "MAXIMUM", dz, 0.035)
-    cc = _n(nt, "ShaderNodeCombineXYZ")
-    _link(nt, _math(nt, "DIVIDE", dx, clamp), cc.inputs[0])
-    _link(nt, _math(nt, "DIVIDE", dy, clamp), cc.inputs[1])
-    deck = cc.outputs[0]
-    big = _noise(nt, deck, 0.18, 3.0, 0.55, mapping=(0.7, 1.4, 1.0))
-    rolls = _noise(nt, deck, 0.9, 7.0, 0.62, mapping=(0.55, 1.6, 1.0))
-    dens = _math(nt, "ADD", _math(nt, "MULTIPLY", big, 0.55), _math(nt, "MULTIPLY", rolls, 0.45))
-    # thick parts dark (undersides), thin parts light; the texture fades out toward the horizon (no aliasing)
-    fade = _maprange(nt, dz, 0.03, 0.16, 0.0, 1.0, smooth=True)
-    shade = _maprange(nt, dens, 0.36, 0.66, 1.0 + 0.32 * s["clouds"], 1.0 - 0.42 * s["clouds"], smooth=True)
+    low = _maprange(nt, dz, 0.0, 0.55, 1.0, 0.25, smooth=True)
+    toward = _maprange(nt, dot, -0.3, 1.0, 0.0, 1.0, smooth=True)
+    strength = _math(nt, "ADD", 1.0 - s["toward_k"] * 0.35,
+                     _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", toward, low), s["toward_k"] * 1.1))
+    # the cloud: two noise layers on the view direction, gently compressed toward the horizon (no streaks)
+    k = _math(nt, "ADD", _math(nt, "MAXIMUM", dz, 0.0), 0.35)
+    q = _n(nt, "ShaderNodeVectorMath", operation="DIVIDE")
+    _link(nt, nrm.outputs[0], q.inputs[0])
+    cq = _n(nt, "ShaderNodeCombineXYZ")
+    for i in range(3):
+        _link(nt, k, cq.inputs[i])
+    _link(nt, cq.outputs[0], q.inputs[1])
+    def cloud(scale):
+        n = _n(nt, "ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = 4.0
+        n.inputs["Roughness"].default_value = 0.55
+        try:
+            n.inputs["Distortion"].default_value = 0.3
+        except KeyError:
+            pass
+        _link(nt, q.outputs[0], n.inputs["Vector"])
+        return n.outputs["Fac"]
+    dens = _math(nt, "ADD", _math(nt, "MULTIPLY", cloud(1.5), 0.6), _math(nt, "MULTIPLY", cloud(6.0), 0.4))
+    fade = _maprange(nt, dz, 0.02, 0.12, 0.0, 1.0, smooth=True)
+    shade = _maprange(nt, dens, 0.38, 0.62, 1.0 + 0.16 * s["clouds"], 1.0 - 0.2 * s["clouds"], smooth=True)
     shade = _math(nt, "ADD", 1.0, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", shade, 1.0), fade))
     strength = _math(nt, "MULTIPLY", strength, shade)
     below = _maprange(nt, dz, -0.06, 0.0, 0.35, 1.0)
@@ -668,7 +806,7 @@ def build_world(world, time):
         bright = _math(nt, "POWER", cs.outputs[0], 7.0)
         st = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", pt, bright), s["stars"])
         st = _math(nt, "MULTIPLY", st, _maprange(nt, dz, 0.04, 0.3, 0.0, 1.0))
-        st = _math(nt, "MULTIPLY", st, _maprange(nt, rolls, 0.4, 0.62, 1.0, 0.3))     # thin cloud dims some
+        st = _math(nt, "MULTIPLY", st, _maprange(nt, dens, 0.4, 0.62, 1.0, 0.4))     # thin cloud dims some
         em = _n(nt, "ShaderNodeBackground")
         em.inputs["Color"].default_value = (0.8, 0.88, 1.0, 1)
         _link(nt, st, em.inputs["Strength"])
@@ -689,7 +827,7 @@ def build_world(world, time):
 # ---------------------------------------------------------------- all of them
 COLD = (0.80, 0.88, 1.0)
 BLUE = (0.06, 0.24, 1.0)
-TAIL = (0.70, 0.32, 0.28)      # dull, desaturated: never a red accent (the shot plan)
+TAIL = (0.92, 0.89, 0.89)      # dull and near neutral: never a red accent (the brief: no red; amber only on the signal)
 
 
 def materials():
@@ -700,9 +838,9 @@ def materials():
     gravel()
     ground()
     litter()
-    leaves("sage leaves", (0.20, 0.215, 0.19), (0.34, 0.355, 0.315))
+    leaves("sage leaves", (0.16, 0.172, 0.145), (0.37, 0.39, 0.33))     # tone 0.6 = (0.29, 0.30, 0.26) before the rosette shading
     bark()
-    blades("dry grass", (0.24, 0.228, 0.19), (0.40, 0.38, 0.32))
+    blades("dry grass", (0.26, 0.25, 0.215), (0.41, 0.39, 0.335))
     pole_wood()
     pole_wood("post wood")
     tpost()
@@ -715,12 +853,9 @@ def materials():
     reflector()
     hills("hills near", (0.13, 0.125, 0.11))
     hills("hills far", (0.11, 0.11, 0.105))
-    # vehicles (no air on these: they are never far enough for it to matter... except at night, where they are tiny)
-    paint("car dark", (0.016, 0.018, 0.022), rough=(0.22, 0.32), dust=0.35)
-    paint("car white", (0.60, 0.61, 0.62), rough=(0.2, 0.3), dust=0.3)
-    paint("car band", (0.018, 0.022, 0.032), rough=(0.25, 0.35), dust=0.3)
+    # vehicles (no air on these); each vehicle's paint is made by desert_road_cars with its own panel gaps
     car_glass()
-    pbr("tyre", (0.022, 0.022, 0.022), rough=(0.7, 0.85), nscale=20.0, bump=0.2, bscale=200.0, air=False)
+    pbr("tyre", (0.03, 0.03, 0.03), rough=(0.55, 0.68), nscale=20.0, bump=0.2, bscale=200.0, air=False)
     pbr("rim", (0.25, 0.26, 0.27), rough=(0.3, 0.45), metal=1.0, nscale=20.0, air=False)
     pbr("steel wheel", (0.05, 0.05, 0.055), rough=(0.35, 0.5), metal=0.6, nscale=20.0, air=False)
     pbr("black trim", (0.016, 0.016, 0.017), rough=(0.45, 0.65), nscale=10.0, air=False)
@@ -728,15 +863,15 @@ def materials():
     pbr("chrome", (0.55, 0.56, 0.58), rough=(0.12, 0.2), metal=1.0, nscale=10.0, air=False)
     pbr("interior", (0.012, 0.012, 0.013), rough=(0.7, 0.9), nscale=6.0, air=False)
     pbr("lens off", (0.06, 0.06, 0.065), rough=(0.05, 0.1), nscale=5.0, spec=0.9, air=False)
-    pbr("tail off", (0.09, 0.03, 0.03), rough=(0.05, 0.1), nscale=5.0, spec=0.9, air=False)
+    pbr("tail off", (0.04, 0.04, 0.045), rough=(0.13, 0.17), nscale=5.0, cvar=0.02, spec=0.6, air=False)   # smoked, no hue
     pbr("plate", (0.34, 0.34, 0.33), rough=(0.4, 0.5), nscale=20.0, air=False)
     pbr("bar housing", (0.02, 0.02, 0.022), rough=(0.3, 0.42), metal=0.5, nscale=10.0, air=False)
-    pbr("module back", (0.03, 0.03, 0.033), rough=(0.3, 0.4), metal=0.6, nscale=10.0, air=False)
+    pbr("module back", (0.012, 0.012, 0.013), rough=(0.45, 0.55), metal=0.2, nscale=10.0, air=False)
     clear_lens()
     lamp_lens("tail lamp", TAIL, 1.5)
     lamp_lens("head lamp", (0.86, 0.90, 1.0), 40.0, ribs=40.0)
-    led("led white", COLD, 30.0)
-    led("led white side", COLD, 30.0)
-    led("led blue a", BLUE, 60.0)
-    led("led blue b", BLUE, 8.0)
+    led("led white", COLD, 5.0)
+    led("led white side", COLD, 5.0)
+    led("led blue a", BLUE, 9.0)
+    led("led blue b", BLUE, 1.0)
     return M

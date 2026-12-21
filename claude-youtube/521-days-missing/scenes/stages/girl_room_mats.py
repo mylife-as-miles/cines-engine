@@ -187,20 +187,23 @@ def pbr(name, rgb, rough=(0.4, 0.55), metal=0.0, nscale=4.0, stretch=(1, 1, 1), 
 
 
 def wall_paint(name, rgb, rough=0.86, grime=0.25):
-    """Matt latex on drywall: a faint orange-peel texture from the roller, broad waviness at the taped seams,
-    a touch of grime into the corners."""
+    """Matt latex on drywall: the roller's stipple (fine, 3 mm, visible at a raking light), broad waviness at the
+    taped seams, a touch of grime into the corners. (20 Dec round 1: the earlier peel bump was too weak to show, and
+    the walls read as clay.)"""
     m, nt, b = _new(name)
     o = _obj(nt)
     broad = _noise(nt, o, 1.4, 3.0, 0.55)
+    stip = _noise(nt, o, 300.0, 4.0, 0.62)
     col = _mix(nt, _maprange(nt, broad, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.95 for c in rgb), tuple(min(1, c * 1.03) for c in rgb))
+    col = _mix(nt, _maprange(nt, stip, 0.35, 0.65, 0.0, 0.06), col, tuple(c * 0.9 for c in rgb))
     if grime:
         col = _mix(nt, _maprange(nt, _ao(nt, 0.25), 0.35, 1.0, grime, 0.0), col, tuple(c * 0.45 for c in rgb))
     _link(nt, col, b.inputs["Base Color"])
-    _link(nt, _maprange(nt, broad, 0.3, 0.7, rough - 0.04, rough + 0.04), b.inputs["Roughness"])
+    r = _maprange(nt, broad, 0.3, 0.7, rough - 0.04, rough + 0.04)
+    _link(nt, _math(nt, "ADD", r, _maprange(nt, stip, 0.3, 0.7, 0.03, -0.03)), b.inputs["Roughness"])
     b.inputs["Specular IOR Level"].default_value = 0.3
-    peel = _noise(nt, o, 180.0, 3.0, 0.6)
-    h = _math(nt, "ADD", _math(nt, "MULTIPLY", broad, 0.4), _math(nt, "MULTIPLY", peel, 0.35))
-    _bump(nt, b, h, 0.05, 0.0015)
+    wave = _bump(nt, b, broad, 0.05, 0.0015)
+    _bump(nt, b, stip, 0.6, 0.0002, extra=wave.outputs["Normal"])
     return _remember(name, m)
 
 
@@ -264,30 +267,43 @@ def oak_floor(name, strip=0.12, light=(0.16, 0.105, 0.065), dark=(0.07, 0.045, 0
     return _remember(name, m)
 
 
-def veneer(name, light=(0.42, 0.34, 0.25), dark=(0.3, 0.23, 0.16), rough=0.38):
-    """Birch veneer under a satin lacquer, grain along local X: fine, low-contrast figure, a soft flame, the
-    lacquer duller where hands rest along the front edge (local -Y)."""
+def veneer(name, light=(0.42, 0.34, 0.25), dark=(0.33, 0.255, 0.18), rough=0.38):
+    """Birch veneer under a satin lacquer, grain along local X: fine growth lines about 3 mm apart (a wave texture
+    bent by a slow noise), a broad soft figure, pores, low contrast, and the lacquer duller where hands rest along
+    the front edge (local -Y). (20 Dec round 1: the earlier figure was one noise stretched 56:1, which read as streaky
+    horizontal banding at the cable's close-up. Round 1 preview: at the cable camera's grazing angle the 3 mm lines
+    foreshortened to under a pixel and the desk read as flat grey plastic, so the lines are 4.5 mm and darker and the
+    figure broader and fuller.)"""
     m, nt, b = _new(name)
     o = _obj(nt)
     x, y, z = _xyz(nt, o)
-    warp = _noise(nt, o, 1.0, 3.0, 0.55, mapping=(1.2, 6.0, 6.0))
+    warp = _noise(nt, o, 1.0, 3.0, 0.55, mapping=(1.0, 4.0, 4.0))
     gv = _n(nt, "ShaderNodeCombineXYZ")
-    _link(nt, x, gv.inputs["X"])
-    _link(nt, _math(nt, "ADD", y, _math(nt, "MULTIPLY", warp, 0.03)), gv.inputs["Y"])
+    _link(nt, _math(nt, "MULTIPLY", x, 0.06), gv.inputs["X"])
+    _link(nt, _math(nt, "ADD", y, _math(nt, "MULTIPLY", warp, 0.035)), gv.inputs["Y"])
     _link(nt, z, gv.inputs["Z"])
-    grain = _noise(nt, gv.outputs[0], 1.0, 5.0, 0.6, mapping=(1.6, 90.0, 90.0))
-    flame = _noise(nt, o, 1.0, 2.0, 0.5, mapping=(14.0, 3.0, 3.0))
-    col = _mix(nt, _maprange(nt, grain, 0.35, 0.65, 0.0, 1.0), light, dark)
-    col = _mix(nt, _maprange(nt, flame, 0.4, 0.6, 0.0, 0.18), col, tuple(c * 1.15 for c in light))
+    wv = _n(nt, "ShaderNodeTexWave", wave_type="BANDS", bands_direction="Y", wave_profile="SIN")
+    wv.inputs["Scale"].default_value = 70.0           # Blender bands: period 0.314 / scale (4.5 mm)
+    wv.inputs["Distortion"].default_value = 1.2
+    wv.inputs["Detail"].default_value = 2.0
+    wv.inputs["Detail Scale"].default_value = 1.5
+    _link(nt, gv.outputs[0], wv.inputs["Vector"])
+    lines = _out(wv, "Fac")
+    figure = _noise(nt, o, 1.0, 3.0, 0.55, mapping=(1.0, 12.0, 12.0))
+    pore = _noise(nt, o, 1.0, 2.0, 0.6, mapping=(150.0, 400.0, 400.0))
+    col = _mix(nt, _maprange(nt, figure, 0.32, 0.68, 0.0, 1.0), light, dark)
+    col = _mix(nt, _maprange(nt, lines, 0.5, 1.0, 0.0, 0.24), col, tuple(c * 0.8 for c in dark))
+    col = _mix(nt, _maprange(nt, pore, 0.62, 0.72, 0.0, 0.18), col, tuple(c * 0.7 for c in dark))
     _link(nt, col, b.inputs["Base Color"])
     handwear = _maprange(nt, y, -0.27, -0.12, 1.0, 0.0)
-    r = _math(nt, "ADD", rough, _math(nt, "MULTIPLY", handwear, 0.12))
-    r = _math(nt, "ADD", r, _maprange(nt, _noise(nt, o, 9.0, 3.0, 0.6), 0.3, 0.7, -0.05, 0.06), clamp=True)
+    r = _maprange(nt, _noise(nt, o, 9.0, 3.0, 0.6), 0.3, 0.7, 0.33, 0.45)
+    r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", handwear, 0.1), clamp=True)
     _link(nt, r, b.inputs["Roughness"])
     b.inputs["Specular IOR Level"].default_value = 0.45
-    b.inputs["Coat Weight"].default_value = 0.15
-    b.inputs["Coat Roughness"].default_value = 0.25
-    _bump(nt, b, grain, 0.04, 0.0004)
+    b.inputs["Coat Weight"].default_value = 0.12
+    b.inputs["Coat Roughness"].default_value = 0.3
+    h = _math(nt, "ADD", _math(nt, "MULTIPLY", lines, 0.3), _math(nt, "MULTIPLY", pore, -0.5))
+    _bump(nt, b, h, 0.25, 0.0002)
     return _remember(name, m)
 
 
@@ -361,9 +377,10 @@ def knit(name, rgb, col_w=0.014, row_h=0.011, uv=False):
     return _remember(name, m)
 
 
-def rug(name, field=(0.2, 0.2, 0.195), border=(0.09, 0.092, 0.095), size=(1.7, 1.15), band=(0.05, 0.09)):
-    """A low-pile wool rug, matt: a pale field with a slow mottle, one plain darker band in from the edge, a dark
-    binding, a dense pile bump and fibre sheen."""
+def rug(name, field=(0.2, 0.2, 0.195), border=(0.09, 0.092, 0.095), size=(1.7, 1.15), band=(0.05, 0.09), lattice=0.2):
+    """A low-pile wool rug, matt: a pale field with a slow mottle and a faint, worn diamond lattice (a few per cent
+    darker, broken by wear), one plain darker band in from the edge, a dark binding, a dense pile bump and fibre
+    sheen. No motif that reads as a picture or a letter."""
     m, nt, b = _new(name)
     o = _obj(nt)
     x, y, _ = _xyz(nt, o)
@@ -374,7 +391,16 @@ def rug(name, field=(0.2, 0.2, 0.195), border=(0.09, 0.092, 0.095), size=(1.7, 1
     binding = _maprange(nt, e, 0.012, 0.009, 0.0, 1.0)
     pile = _noise(nt, o, 900.0, 2.0, 0.6)
     mott = _noise(nt, o, 2.5, 4.0, 0.6)
+    lines = []
+    for sgn in (1.0, -1.0):
+        d = _math(nt, "ADD", x, _math(nt, "MULTIPLY", y, sgn))
+        f = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", _math(nt, "FRACT", _math(nt, "DIVIDE", d, lattice)), 0.5))
+        lines.append(_maprange(nt, f, 0.43, 0.47, 0.0, 1.0))
+    lat = _math(nt, "MAXIMUM", lines[0], lines[1])
+    lat = _math(nt, "MULTIPLY", lat, _band(nt, e, band[1] + 0.03, 9.0, 0.01))
+    wear = _maprange(nt, _noise(nt, o, 6.0, 3.0, 0.6), 0.35, 0.65, 0.3, 1.0)
     col = _mix(nt, _maprange(nt, mott, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.88 for c in field), tuple(c * 1.08 for c in field))
+    col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", lat, wear), 0.22), col, border)
     col = _mix(nt, inband, col, border)
     col = _mix(nt, binding, col, (0.05, 0.05, 0.05))
     col = _mix(nt, _maprange(nt, pile, 0.3, 0.7, 0.0, 0.3), col, tuple(c * 1.25 for c in field))
@@ -383,7 +409,7 @@ def rug(name, field=(0.2, 0.2, 0.195), border=(0.09, 0.092, 0.095), size=(1.7, 1
     b.inputs["Sheen Weight"].default_value = 0.45
     b.inputs["Sheen Roughness"].default_value = 0.5
     b.inputs["Specular IOR Level"].default_value = 0.0
-    _bump(nt, b, pile, 0.3, 0.001)
+    _bump(nt, b, _math(nt, "SUBTRACT", pile, _math(nt, "MULTIPLY", lat, 0.25)), 0.3, 0.001)
     return _remember(name, m)
 
 
@@ -405,45 +431,87 @@ def curtain(name, rgb=(0.3, 0.31, 0.32), trans=0.35):
     return _remember(name, m)
 
 
-def nylon(name, rgb, rough=0.6, grid=0.006, zipper=None):
-    """Backpack polyester: a fine weave with a ripstop grid, a little synthetic sheen, dust low down. `zipper` =
-    (axis, at, gate_axis, lo, hi) paints a zip in object space: dark tape and metal teeth along the plane
-    axis = at, where gate_axis lies in [lo, hi]."""
+def nylon(name, rgb, rough=(0.6, 0.75), pitch=0.0009, strength=0.15):
+    """Backpack cloth, 600D polyester: a coarse basket weave (crossed sines at `pitch` in all three object planes, so
+    it reads on every face), the yarn's irregularity (a wave texture along the warp plus a fine noise at ~600 per
+    metre), a slow tone mottle, a little synthetic sheen, dust low down. Zips, piping and straps are geometry
+    (girl_room_props.backpack)."""
     m, nt, b = _new(name)
     o = _obj(nt)
-    weave = _weave(nt, o, 0.00045)
     x, y, z = _xyz(nt, o)
-    gx = _maprange(nt, _math(nt, "FRACT", _math(nt, "DIVIDE", _math(nt, "ADD", x, y), grid)), 0.0, 0.12, 1.0, 0.0)
-    gz = _maprange(nt, _math(nt, "FRACT", _math(nt, "DIVIDE", z, grid)), 0.0, 0.12, 1.0, 0.0)
-    rip = _math(nt, "MAXIMUM", gx, gz)
+    k = 3.14159 / pitch
+    sx, sy, sz = (_math(nt, "SINE", _math(nt, "MULTIPLY", c, k)) for c in (x, y, z))
+    weave = _math(nt, "ADD", _math(nt, "ADD", _math(nt, "MULTIPLY", sx, sz), _math(nt, "MULTIPLY", sy, sz)),
+                  _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", sx, sy), 0.5))
+    weave = _maprange(nt, weave, -1.5, 1.5, 0.0, 1.0)
+    wv = _n(nt, "ShaderNodeTexWave", wave_type="BANDS", bands_direction="DIAGONAL", wave_profile="SIN")
+    wv.inputs["Scale"].default_value = 90.0
+    wv.inputs["Distortion"].default_value = 3.0
+    wv.inputs["Detail"].default_value = 2.0
+    _link(nt, o, wv.inputs["Vector"])
+    yarn = _out(wv, "Fac")
+    fine = _noise(nt, o, 600.0, 2.0, 0.6)
     mott = _noise(nt, o, 6.0, 3.0, 0.6)
     col = _mix(nt, _maprange(nt, mott, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.88 for c in rgb), tuple(c * 1.1 for c in rgb))
-    col = _mix(nt, _maprange(nt, z, 0.0, 0.06, 0.35, 0.0), col, (0.09, 0.088, 0.085))
-    rgh = _maprange(nt, mott, 0.3, 0.7, rough - 0.06, rough + 0.06)
-    h = _math(nt, "ADD", weave, _math(nt, "MULTIPLY", rip, 0.6))
-    met = None
-    if zipper:
-        axis, at, gate_axis, lo, hi = zipper
-        comp = {"X": x, "Y": y, "Z": z}
-        d = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", comp[axis], at))
-        gate = _band(nt, comp[gate_axis], lo, hi, 0.004)
-        tape = _math(nt, "MULTIPLY", _maprange(nt, d, 0.0075, 0.0055, 0.0, 1.0), gate)
-        teeth = _math(nt, "MULTIPLY", _maprange(nt, d, 0.003, 0.002, 0.0, 1.0), gate)
-        ridge = _maprange(nt, _math(nt, "SINE", _math(nt, "MULTIPLY", _math(nt, "ADD", _math(nt, "ADD", x, y), z), 1600.0)),
-                          -0.3, 0.7, 0.0, 1.0)
-        col = _mix(nt, tape, col, (0.01, 0.01, 0.011))
-        col = _mix(nt, teeth, col, (0.07, 0.07, 0.072))
-        rgh = _mix(nt, teeth, rgh, 0.35, data_type="FLOAT")
-        met = _math(nt, "MULTIPLY", teeth, 0.85)
-        h = _math(nt, "ADD", _math(nt, "SUBTRACT", h, _math(nt, "MULTIPLY", tape, 0.8)),
-                  _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", teeth, ridge), 2.0))
+    col = _mix(nt, _maprange(nt, weave, 0.2, 0.8, 0.0, 0.25), col, tuple(c * 1.3 for c in rgb))
+    col = _mix(nt, _maprange(nt, z, 0.0, 0.06, 0.3, 0.0), col, (0.1, 0.1, 0.098))
     _link(nt, col, b.inputs["Base Color"])
+    rgh = _maprange(nt, mott, 0.3, 0.7, rough[0], rough[1])
+    rgh = _math(nt, "ADD", rgh, _maprange(nt, weave, 0.0, 1.0, 0.03, -0.03))
     _link(nt, rgh, b.inputs["Roughness"])
-    if met is not None:
-        _link(nt, met, b.inputs["Metallic"])
     b.inputs["Specular IOR Level"].default_value = 0.4
-    b.inputs["Sheen Weight"].default_value = 0.2
-    _bump(nt, b, h, 0.12, 0.0004)
+    b.inputs["Sheen Weight"].default_value = 0.25
+    b.inputs["Sheen Roughness"].default_value = 0.45
+    h = _math(nt, "ADD", weave, _math(nt, "ADD", _math(nt, "MULTIPLY", yarn, 0.35), _math(nt, "MULTIPLY", fine, 0.4)))
+    _bump(nt, b, h, strength, 0.0006)
+    return _remember(name, m)
+
+
+def zip_coil(name, rgb=(0.014, 0.014, 0.015)):
+    """A coil zip's teeth: dark nylon, ridged across its length (object space), a little glossier than the cloth."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    x, y, z = _xyz(nt, o)
+    ridge = _maprange(nt, _math(nt, "SINE", _math(nt, "MULTIPLY", _math(nt, "ADD", _math(nt, "ADD", x, y), z), 1500.0)),
+                      -1.0, 1.0, 0.0, 1.0)
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value = 0.4
+    b.inputs["Specular IOR Level"].default_value = 0.5
+    _bump(nt, b, ridge, 0.5, 0.0006)
+    return _remember(name, m)
+
+
+def roof_dark(name, rgb=(0.03, 0.032, 0.036), sky=(0.2, 0.3, 0.46), body=0.035, rim=0.12, ridge_z=3.0, rim_h=0.25):
+    """A neighbour's dark roof and walls seen against the dusk: dark asphalt, holding a value above black from the
+    sky's light on faces that look up (an emission term standing in for the sky dome), and a faint cold rim along
+    the ridge, where the sky behind catches the shingle edges."""
+    m, nt, b = _new(name)
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value = 0.85
+    geo = _n(nt, "ShaderNodeNewGeometry")
+    _, _, nz = _xyz(nt, geo.outputs["Normal"])
+    _, _, pz = _xyz(nt, geo.outputs["Position"])
+    up = _maprange(nt, nz, 0.0, 1.0, 0.25, 1.0)
+    rimf = _maprange(nt, pz, ridge_z - rim_h, ridge_z, 0.0, 1.0)
+    s = _math(nt, "ADD", _math(nt, "MULTIPLY", up, body), _math(nt, "MULTIPLY", _math(nt, "POWER", rimf, 3.0), rim))
+    b.inputs["Emission Color"].default_value = (*sky, 1)
+    _link(nt, s, b.inputs["Emission Strength"])
+    return _remember(name, m)
+
+
+def leaf(name, rgb=(0.03, 0.05, 0.036), rough=0.45):
+    """A succulent's leaf (the shelf's snake plant): waxy, darker banding across the blade, a paler margin."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    x, y, z = _xyz(nt, o)
+    band = _maprange(nt, _math(nt, "SINE", _math(nt, "ADD", _math(nt, "MULTIPLY", z, 140.0),
+                                                 _math(nt, "MULTIPLY", _noise(nt, o, 30.0, 2.0, 0.5), 4.0))), -1.0, 1.0, 0.0, 1.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", band, 0.4), rgb, tuple(c * 0.55 for c in rgb))
+    _link(nt, col, b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Specular IOR Level"].default_value = 0.5
+    b.inputs["Coat Weight"].default_value = 0.2
+    b.inputs["Coat Roughness"].default_value = 0.3
     return _remember(name, m)
 
 

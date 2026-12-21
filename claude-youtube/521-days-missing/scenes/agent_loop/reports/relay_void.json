@@ -1,0 +1,105 @@
+{
+ "stage": "relay_void",
+ "date": "2026-12-20",
+ "status": "finals delivered",
+ "renders_used": 16,
+ "code_changed": [
+  "scenes/stages/relay_void.py",
+  "scenes/stages/relay_void_set.py",
+  "scenes/stages/relay_void_props.py"
+ ],
+ "cameras": [
+  {
+   "name": "line_1000",
+   "beat": "11.03-11.06 the chain, LIT=1000: only the phone's pool lit; the warning has gone nowhere yet",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1000_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1000.png",
+   "variant": "LIT=1000"
+  },
+  {
+   "name": "line_1100",
+   "beat": "11.03-11.06 the chain, LIT=1100: phone to headset, line lit between pools 1 and 2",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1100_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1100.png",
+   "variant": "LIT=1100"
+  },
+  {
+   "name": "line_1110",
+   "beat": "11.03-11.06 the chain, LIT=1110: line runs on to the handset (the parent)",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1110_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1110.png",
+   "variant": "LIT=1110"
+  },
+  {
+   "name": "line_1111",
+   "beat": "11.03-11.06 the chain, LIT=1111: all four pools and the whole line lit",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1111_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1111.png",
+   "variant": "LIT=1111"
+  },
+  {
+   "name": "line_1101",
+   "beat": "11.04 PARENT dims: third pool dark, line broken after it, FBI pool still lit",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1101_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1101.png",
+   "variant": "LIT=1101"
+  },
+  {
+   "name": "headset",
+   "beat": "11.03 'another young person believed the warning' (LIT=1100)",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_headset_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_headset.png",
+   "variant": "LIT=1100"
+  },
+  {
+   "name": "handset",
+   "beat": "11.03 'a parent involved the FBI' (LIT=1110)",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_handset_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_handset.png",
+   "variant": "LIT=1110"
+  },
+  {
+   "name": "laptop",
+   "beat": "11.03 'investigators verified crucial details' (LIT=1111)",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_laptop_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_laptop.png",
+   "variant": "LIT=1111"
+  }
+ ],
+ "sidecars": {
+  "word_positions": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/word_positions.json",
+  "line_words": [
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1000.words.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1100.words.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1110.words.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1111.words.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1101.words.json"
+  ],
+  "line_phone_corners": [
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1000.corners.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1100.corners.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1110.corners.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1111.corners.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_line_1101.corners.json"
+  ],
+  "laptop_corners": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/relay_void/final_laptop.corners.json"
+ },
+ "changes": "New stage relay_void (relay_void.py, relay_void_set.py, relay_void_props.py). Void grammar from the last film: 60 m worn hardboard floor (sheet seams, heel marks, scratches, spike tape, dust; specular fades out past 7-16 m so no horizon line), black space, four 4.6 m overhead spots with soft 0.07 m shadows, hotspots and a 0.030 haze cone each. Pools 1.2 m apart on a receding diagonal: (1) generic slab phone face up with an amber screen and a small amber area light; (2) modelled over-ear headset (oval cups, leatherette torus cushions, cloth, forks, sliders, arched band, Catmull-Rom boom and mic), grounded to the floor; (3) household cordless handset face down (lofted body swelling to the earpiece, battery-cover seam and ringer grille in the shader, antenna stub, nickel contacts) beside its charging base with a floor cord; (4) the 'laptop' prop, open, lid ray-fitted, blank cold screen plus a cold area light. The amber line is a 9 mm half-round emissive bead per segment with end kicks and a thin downward area light along each lit segment (0.6 W/m, light-linked so it never lights the bead) giving a warm band on the floor beside it; unlit segments switch to a near-black bead. Dial LIT (env or per camera): spots full or 4% standby, haze off with its pool, phone/laptop glow with their pools, segment k lit when pools 1..k are lit and some later pool is lit, so 1101 breaks the line after the dark third pool. Cameras: line (35 mm, 0.55 m high, low along the diagonal, f/5.6) rendered at the five masks with identical framing; headset 50 mm f/4 (1100), handset 40 mm f/4 (1110), laptop 40 mm f/5 (1111). frame_metadata writes word_positions.json (pool centre, near rim, word anchor below each pool, max word width, line segment ends) and a .words.json sidecar per line final, plus phone-screen corners for the line finals and laptop-screen corners for the laptop close. Final round after preview 2: deeper amber (1, .42, .08) at lower strength so AgX keeps it amber, point glows replaced by strip area lights, haze 0.018 to 0.030, softer spot shadows, distance-faded floor specular, phone screen 6.0 to 4.5.",
+ "weaknesses": [
+  "The shot-plan grade (hue s=0.55) turns the amber line and phone screen pale beige in the *_graded frames; amber has to come back from a mask in the comp, as the plan says.",
+  "The line's bright core still reads pale cream at the centre of the bead in the raw frames; only its edges and the floor spill are clearly amber.",
+  "The pool rims are not amber; the only amber at each pool is where the line meets it. If the plan means an amber ring on each rim, that is not built.",
+  "The haze beams are still faint at 0.030; they read as soft columns rather than defined shafts.",
+  "A faint lighter band remains in the background of the line wide, where the haze and far sheen meet the dark.",
+  "The objects are true size, so in the line wide they are small (headset about 85 px tall, handset about 25 px long); the close shots carry the detail.",
+  "Word anchors for PARENT and FBI have about 30-40 px of clearance from the line and max widths of about 131 px; set those words small or nudge them in the comp.",
+  "The handset's battery-cover seam and ringer grille are subtle at 1280x720; it reads as a handset mainly from its shape, antenna and base.",
+  "The final-round changes (strip glow, haze, shadow radius, specular fade, amber colour) went into the finals untested because the 16-render budget allowed no third preview round; the finals were checked afterwards and look right.",
+  "The laptop corners file names laptop.mask.png and laptop.glass.png (screen_frame_metadata defaults); this stage does not write those passes."
+ ],
+ "helper_issues": [
+  "At the start of the run the disk was full (0 MB free), so Bash failed for a while; it recovered to about 12 GB free on its own. I deleted no one else's files.",
+  "The shared render lock caused long waits: about 21 minutes before preview 2 and 27 minutes (1617 s) before the finals, with up to eight other shoot.py runs queued.",
+  "No bugs found in noir-kit or shoot.py."
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "_": "gfx/articles.html. Short excerpts of real coverage of the disappearance published before October 2026, quoted exactly from the outlets' pages (read 20 Dec 2026 through the approved page reader). Every name of the girl and her family and the town are replaced by tokens the page draws as a visible soft mask of one generic width per kind ({N} a name, {T} the town); no real letters are drawn under a mask. The photo slot is a masked panel. Nothing here is shown on screen except the card text: the outlet, URL and title words below are for the description and the record only (no masthead, logo, outlet name, byline or label on screen). A URL or title that holds her name is withheld: only the outlet, the date and the title's other words are kept. Left out on purpose: the goodnight message and its endearment, quotes from relatives, the county, bylines, photographs, social handles and search terms.",
+ "sources": {
+  "A": {
+   "outlet": "NBC News (Dateline, Missing in America)",
+   "date": "2025-12-18",
+   "title_words": "Nearly seven months later, Utah mom still hoping her daughter will be found safe",
+   "url": null,
+   "url_withheld": "the URL and the full title hold her name"
+  },
+  "B": {
+   "outlet": "KUTV",
+   "date": "2025-08-08",
+   "title_words": "Sheriff: No confirmed sightings of missing Utah 15-year-old",
+   "url": null,
+   "url_withheld": "the URL and the full title hold her name"
+  },
+  "C": {
+   "outlet": "KUTV",
+   "date": "2025-09-25",
+   "title_words": "Nearly four months since 15-year-old ... seen in northeastern Utah",
+   "url": null,
+   "url_withheld": "the URL and the full title hold her name"
+  },
+  "D": {
+   "outlet": "KUTV",
+   "date": "2026-05-29",
+   "title_words": "Family refuses to give up on search for Utah teen missing for one year",
+   "url": "https://kutv.com/news/utahs-missing/family-refuses-to-give-up-on-search-for-utah-teen-missing-for-one-year"
+  }
+ },
+ "cards": {
+  "A": {
+   "dateline": "DECEMBER 18, 2025",
+   "headline": "Nearly seven months later, Utah mom still hoping her daughter will be found safe: “I will never give up on {N}.”",
+   "photo": true,
+   "paras": [
+    "Nearly seven months have passed since 15-year-old {N} disappeared from her {T}, Utah, home. She was last seen by her family on Thursday, May 29, 2025.",
+    "“That was at {9:44 p.m.} Her phone turned off at 9:52 p.m.” {N} did say that “data was used on her line at 10:37 p.m.”",
+    "It wasn’t until the next morning that {N}’s family realized she was missing."
+   ]
+  },
+  "B": {
+   "dateline": "AUGUST 8, 2025",
+   "headline": "Sheriff: No confirmed sightings of {missing} {Utah} {15-year-old}, {N}",
+   "photo": true,
+   "paras": [
+    "{N}, 15, was last seen in {T}, Utah on May 29, 2025; she has not been seen or heard from since.",
+    "Sheriff Stacey eluded to other possible sightings in Salt Lake City and other areas, but none of the photos or video were of {N}."
+   ]
+  },
+  "C": {
+   "dateline": "SEPTEMBER 25, 2025",
+   "headline": "Nearly four months since 15-year-old {N} seen in northeastern Utah",
+   "photo": false,
+   "paras": [
+    "Where is {N}? The question still lingers with family, friends and law enforcement who've been trying to locate the 15-year-old who left her home on May 29, 2025 in {T}, Utah.",
+    "There's been no contact from {N} with family or friends and no social media activity for roughly 117 days."
+   ]
+  },
+  "D": {
+   "dateline": "MAY 29, 2026",
+   "headline": "Family refuses to give up on search for Utah teen missing for one year",
+   "photo": true,
+   "paras": [
+    "It has been one year since Utah mother {N} has held her daughter.",
+    "16-year-old {N} was last seen on May 29, 2025 in {T}, Utah.",
+    "A few sightings of {N} have been reported to both {N} and the Sheriff's Office, but all have been unfounded."
+   ]
+  }
+ },
+ "marks": "A word in {braces} that is not a token ({9:44 p.m.}, {missing}, {Utah}, {15-year-old}) is drawn as it is and can carry a pale cold mark (minute: 9:44 p.m.; read: 15-year-old, missing, Utah, in the order spoken). Only those words are ever marked: never a mask, never a name."
+}

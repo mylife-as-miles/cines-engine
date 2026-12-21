@@ -1,0 +1,47 @@
+{
+  "stage": "evidence_table",
+  "module": "scenes/stages/evidence_table.py",
+  "helpers": ["scenes/stages/evidence_table_mats.py", "scenes/stages/evidence_table_paper.py"],
+  "people": false,
+  "cameras": [
+    {
+      "name": "page",
+      "beat": "The record page close and nearly square-on under the lamp (72 deg down, 50 mm, f/7.1), filling about 74% of the frame height, the pool falling off from the upper left into dark wood, a plain pen at its right. Shot plan 01-17, 02-10, 02-12, 02-16, 03-02, 03-09, 04-03, 08-03, 09-04, 10-02, 10-07, 10-12 (typeset record composited on page_main).",
+      "graded_path": "out/stages/evidence_table/final_page_graded.png",
+      "raw_path": "out/stages/evidence_table/final_page.png",
+      "corners": "out/stages/evidence_table/final_page.corners.json",
+      "matte": "out/stages/evidence_table/final_page.mask.png"
+    },
+    {
+      "name": "page_foot",
+      "beat": "The lower part of the same page (its last ~14 cm, one corner lifted 3 mm) and the table's worn, rounded front edge rolling into the dark under the table; low from the front right (36 deg, 60 mm, f/8, focus 3 cm above the page foot). Shot plan 02-13 (mark under the place name) and 10-06 (soft, unmarked).",
+      "graded_path": "out/stages/evidence_table/final_page_foot_graded.png",
+      "raw_path": "out/stages/evidence_table/final_page_foot.png",
+      "corners": "out/stages/evidence_table/final_page_foot.corners.json (top_left and top_right lie above the frame by design)",
+      "matte": "out/stages/evidence_table/final_page_foot.mask.png"
+    },
+    {
+      "name": "overhead",
+      "beat": "Straight down on the desk (75 mm from 2.6 m): the lamp reaching in from the top left, page_main in its pool, two handled pages (one paper-clipped, corners lifted) and a closed grey folder falling off to the right, the pen between; the table's front edge and faint floorboards along the bottom 15% for the legal steps to rise over. Shot plan 10-01.",
+      "graded_path": "out/stages/evidence_table/final_overhead_graded.png",
+      "raw_path": "out/stages/evidence_table/final_overhead.png",
+      "corners": "out/stages/evidence_table/final_overhead.corners.json (page_main, page_b, page_c)"
+    }
+  ],
+  "built": "Copied the last film's evidence table into this film and stripped every prop of that film (passport, boarding passes, bags, tote, receipts, photos, envelope, highlighter, mug, laptop, chair, art materials) and its special rigs. Kept: the heavy four-board table with hairline joints and bevels (now with a 6 mm worn round on the front arris via a bevel-weight modifier), the desk-lamp prop with its enamel reflector, bulb, spot cone, rim and arm lights (light-linked to the lamp) and cone haze, the plaster room, the table-only haze. The lamp is re-graded neutral-cold (0.86, 0.92, 1.0); bounce, return and floor light colder still; no amber anywhere. Lamp moved closer (-0.30, -0.03, turn -126) with a 58 deg cone so the pool is an island. New: a flat A4 record page_main (pass index 1, 0.8 mm cockle, one corner lifted 3 mm; clean matt bond), two handled A4 pages, a closed grey-board folder holding four sheets (new closed_folder helper, items dropped onto each other), pen and paper clip; floorboards and a light-linked floor spill so the dark under the edge is not pure black; per-camera staging (groups, lamp level, haze) via a render hook; frame_metadata returns page corners (page, page_foot: page_main; overhead: all three pages) so shoot.py writes final_<cam>.corners.json, and page/page_foot finals also write an antialiased matte of page_main. Helpers cut down to what is used; worn_wood gained a streaks dial (table at 0.15) to stop streaky sheen at grazing angles. Renders: 4 preview builds (11 images) + 1 final build (3 images).",
+  "weaknesses": [
+    "The blank pages still read rather clean and card-like: the 0.8 mm cockle barely shows at 1280 px; they rely on the composited type for life.",
+    "page_foot: the bottom quarter is the table's front face and the deep shadow under the table; graded it is a dark grey band that could read as a slab. The foreground edge is deliberately soft (f/8, focused on the page), and the wood grain at that grazing angle still shows some stretched sheen at the left.",
+    "page_foot frames only the page's lower part, so two of its corners are outside the frame (the comp extrapolates the homography from all four; they are exact).",
+    "overhead: from straight above the lamp is a dark dome with its arm leaving the frame at the top-left corner; no bulb glow is visible (the shade hides it), only the pool and a faint haze under the head. The folder reads only as a faint dark shape at the top right. Page_b/page_c are curled, so their corner files are approximate for a planar pin.",
+    "In the page camera the lamp's meshes are hidden (the lamp is out of frame; its light is unchanged).",
+    "Wood reads dark grey-brown after the grade (the cold lamp plus the grade's desaturation); it is clearly wood but not warm.",
+    "Not checked: the frames enlarged beyond 1280x720, the pen's contact enlarged, a composite of real type on the corners files. No 2560 final_res was set (this stage is not in the shot plan's 2560 list). No depth pass was written (the brief forbids them, although SHOTPLAN.md still asks for one)."
+  ],
+  "helper_issues": [
+    "At the start of this run the root disk had only 9-11 MB free for several minutes (668 MB a moment before); I held all rendering until it recovered to 13 GB. Something else on the machine fills and frees the disk.",
+    "Render-lock waits ran 23 to 40 minutes per build with up to ten other stages queued; the final build waited 2,373 s.",
+    "setkit.render_object_mask makes a temporary folder inside the output folder while it renders; it is removed afterwards, so it only shows if a render is interrupted.",
+    "The EGL_BAD_MATCH line in the render log is harmless (headless Cycles)."
+  ]
+}

@@ -13,9 +13,12 @@
 A ported, smaller copy of the last film's tools/assemble.py (../prize-that-became-a-prison): the same anchor language
 and the same cache, BT.709 and frame-exact rules, without that film's special cases. tools/README.md has the cut's fields.
 
-The voice clock. The narration is audio/vo/scratch/lines.json (one entry per line: chapter, index, text, file,
-duration, pause_after). The cut names its lines ("lines": ["01.01", ...] or {"from": "01.01", "to": "01.04"}); each line
-starts where the one before it ended: its speech, then its pause. "holds": {"01.03": 1.5} adds a silence of 1.5 s after
+The voice clock. The narration is the cut's "voice": a lines file, one entry per line (chapter, index or id, text, file,
+duration, pause_after), the takes beside it (V2: "voice": "audio/vo/scratch/v2/lines.json"). With "timing" as well
+(V2: "audio/vo/timing_v2.json", entries id, dur, pause_after) the clock takes that file's durations and pauses and the
+takes still come from the voice file's folder; a duration that differs from the lines file's is reported. A cut that
+names no voice is timed on V1's audio/vo/scratch/lines.json, as before. The cut names its lines ("lines": ["01.01", ...]
+or {"from": "01.01", "to": "01.04"}); each line starts where the one before it ended: its speech, then its pause. "holds": {"01.03": 1.5} adds a silence of 1.5 s after
 a line's pause (anchor "01.03h"); "head" is silence before the first line. A shot starts at an anchor:
 
     "03.02"          the start of line 03.02
@@ -40,6 +43,10 @@ Any shot carries "layers": story type (page "type": tools/type.html) and graphic
 with its own in and out time; a layer whose offset is under a frame starts at 0; a layer that starts or ends inside a
 shot enters and leaves on its own motion (type) or a short alpha fade (graphics), so nothing pops.
 A shot whose frame, pins or page does not exist yet renders as a plain dark ground with nothing on it (EDL "missing").
+A gfx shot's "needs" ([[file, or another file], ...]) names plates its page draws (split_frame's panels): if any is
+missing the shot is missing too. A rough cut ("slates": true in the cut) shows each missing shot as a flat dark slate
+with its shot id small in the top left corner: a work marker for the editor, never in a finished cut (once every shot
+exists there is nothing to mark).
 Nothing here draws a label, a black frame, a fade to black or a dissolve: every join is a straight cut.
 """
 import argparse
@@ -58,7 +65,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
-LINES = ROOT / "audio/vo/scratch/lines.json"
+LINES = ROOT / "audio/vo/scratch/lines.json"            # V1's narration: the clock of a cut that names no "voice"
 FILM_DIR = ROOT / "out/film"
 SHOTS = FILM_DIR / "shots"
 CUT = ROOT / "design/edit/cut.json"
@@ -120,14 +127,47 @@ def image_size(path):
 
 # ------------------------------------------------------------------------------------------------ the voice clock
 
-def load_lines():
-    d = json.load(open(LINES))
-    L = d.get("lines", d) if isinstance(d, dict) else d
+def voice_paths(cut=None):
+    """The narration files a cut is timed on: (lines file, timing file or None). See the module's docstring."""
+    cut = cut or {}
+    lp = (ROOT / cut["voice"]).resolve() if cut.get("voice") else LINES
+    tp = (ROOT / cut["timing"]).resolve() if cut.get("timing") else None
+    for p in (lp, tp):
+        if p is not None and not p.exists():
+            raise SystemExit(f"no narration file {rel(p)}")
+    return lp, tp
+
+
+def _entries(path):
+    d = json.load(open(path))
+    return d.get("lines", d) if isinstance(d, dict) else d
+
+
+def _line_id(x):
+    return x.get("id") or f"{int(str(x['chapter'])[:2]):02d}.{int(x['index']):02d}"
+
+
+def load_lines(cut=None):
+    """Every narration line: text, speech, pause and its take. A take not named in the lines file is looked for beside
+    it as <chapter>_<index>.wav (01.04 -> 01_04.wav)."""
+    lp, tp = voice_paths(cut)
     out = {}
-    for x in L:
-        lid = x.get("id") or f"{int(str(x['chapter'])[:2]):02d}.{int(x['index']):02d}"
-        out[lid] = {"id": lid, "text": x["text"], "speech": float(x["duration"]), "pause": float(x.get("pause_after", 0.45)),
-                    "file": str((LINES.parent / x["file"]).relative_to(ROOT)) if x.get("file") else None}
+    for x in _entries(lp):
+        lid = _line_id(x)
+        take = lp.parent / (x.get("file") or f"{lid.replace('.', '_')}.wav")
+        out[lid] = {"id": lid, "text": x["text"], "speech": float(x.get("duration", x.get("dur", 0.0))),
+                    "pause": float(x.get("pause_after", 0.45)), "file": rel(take) if take.exists() else None}
+    if tp is not None:                                    # the timing file sets the clock; the takes stay the lines file's
+        for x in _entries(tp):
+            lid = _line_id(x)
+            sp, pa = float(x.get("dur", x.get("duration", 0.0))), float(x.get("pause_after", 0.45))
+            if lid not in out:
+                take = lp.parent / f"{lid.replace('.', '_')}.wav"
+                out[lid] = {"id": lid, "text": x.get("text", ""), "file": rel(take) if take.exists() else None}
+            elif abs(out[lid]["speech"] - sp) > 0.01 or abs(out[lid]["pause"] - pa) > 0.01:
+                print(f"NOTE line {lid}: {rel(tp)} gives {sp:.3f} s + {pa:.2f} s, {rel(lp)} {out[lid]['speech']:.3f} s + "
+                      f"{out[lid]['pause']:.2f} s (the timing file is used)", file=sys.stderr)
+            out[lid].update(speech=sp, pause=pa)
     return out
 
 
@@ -141,12 +181,12 @@ def cut_line_ids(cut, lines):
 
 def build_clock(cut):
     """Every line and hold with its start, speech and end on the film's clock, in order."""
-    lines = load_lines()
+    lines = load_lines(cut)
     holds = cut.get("holds", {})
     t, segs = float(cut.get("head", 0.0)), {}
     for lid in cut_line_ids(cut, lines):
         if lid not in lines:
-            raise SystemExit(f"line {lid} is not in {rel(LINES)}")
+            raise SystemExit(f"line {lid} is not in {rel(voice_paths(cut)[0])}")
         L = dict(lines[lid]); L["start"] = t; L["end"] = t + L["speech"] + L["pause"]
         segs[lid] = L; t = L["end"]
         if lid in holds:
@@ -278,6 +318,10 @@ def resolve_source(s, n, warnings):
         page = ROOT / f"gfx/{s['gfx']}.html"
         if not page.exists():
             return dark(f"no graphic gfx/{s['gfx']}.html")
+        for need in s.get("needs", []):                   # plates the page itself draws (split_frame's panels)
+            alts = [need] if isinstance(need, str) else list(need)
+            if not any((ROOT / f).exists() for f in alts):
+                return dark(f"gfx/{s['gfx']}.html {s.get('mode', 'main')}: no frame {alts[-1]}")
         return {"kind": "gfx", "page": rel(page), "mode": s.get("mode", "main"), "in": s.get("in", 0.0),
                 **({"plan": s["plan"]} if "plan" in s else {}), "seed": s.get("seed", 1), "drift": [16, -6], "zoom": [1.0, 1.02]}
     if kind == "ground":
@@ -361,7 +405,9 @@ def time_cmd(cut, P):
         t0, dur = f[k] / FPS, n / FPS
         src = resolve_source(s, n, warnings)
         if "missing" in src:
-            warnings.append(f"{s['id']}: MISSING {src['missing']} (a plain dark ground)")
+            if cut.get("slates"):                          # a rough cut: the slate carries the shot id (a work marker)
+                src["slate"] = s["id"]
+            warnings.append(f"{s['id']}: MISSING {src['missing']} ({'a dark slate with its id' if cut.get('slates') else 'a plain dark ground'})")
             layers = []
         else:
             layers = resolve_layers(s, segs, t0, dur, warnings)
@@ -377,9 +423,11 @@ def time_cmd(cut, P):
         edl_shots.append(e)
     voice = [{"id": v["id"], "start": round(v["start"], 3), "speech": round(v["speech"], 3), "end": round(v["end"], 3),
               **({"text": v["text"], "file": v["file"]} if "text" in v else {"hold": v["hold"]})} for v in segs.values()]
+    lp, tp = voice_paths(cut)
     edl = {"film": cut.get("film", "521 Days Missing"), "name": P["name"], "cut": rel(CUT), "fps": FPS, "size": [W, H],
            "total_frames": total, "duration": round(total / FPS, 3), "duration_tc": tc(total / FPS),
-           "timing": f"measured narration, {rel(LINES)}", "shots": edl_shots, "voice": voice, "warnings": warnings}
+           "timing": f"measured narration, {rel(tp) + ' (the takes: ' + rel(lp) + ')' if tp else rel(lp)}",
+           "shots": edl_shots, "voice": voice, "warnings": warnings}
     P["edl"].parent.mkdir(parents=True, exist_ok=True)
     P["edl"].write_text(json.dumps(edl, indent=1, ensure_ascii=False) + "\n")
     write_md(edl, P)
@@ -395,7 +443,7 @@ def time_cmd(cut, P):
 def describe(src):
     k = src["kind"]
     if "missing" in src:
-        return f"MISSING ({src['missing']}): dark ground"
+        return f"MISSING ({src['missing']}): {'dark slate with its id' if src.get('slate') else 'dark ground'}"
     if k in ("plate", "screen", "page", "photo"):
         mv = ", ".join(f"{a} {b:+g} %" for a, b in src["move"].items())
         extra = f", {src['tex'].get('gfx') or src['tex'].get('image') or src['tex'].get('pdf')} on its pins" if k in ("screen", "page") else ""
@@ -547,6 +595,18 @@ def ground_frames(src, n):
                              flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).tobytes()
 
 
+def slate_frames(src, n):
+    """A rough cut's stand-in for a missing shot: a flat dark slate, the shot id small in the top left corner (a work
+    marker for the editor; the assembler's only text, and only in a cut that asks for slates)."""
+    import cv2
+    import numpy as np
+    img = np.full((H, W, 3), (12, 13, 16), np.uint8)
+    cv2.putText(img, str(src["slate"]), (44, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.82, (118, 124, 132), 1, cv2.LINE_AA)
+    fr = img.tobytes()
+    for _ in range(n):
+        yield fr
+
+
 def render_page(page, mode, t0, secs, out, hash_=None, plan=None, work=None):
     c = ["node", RENDERER, page, "seq", mode, f"{t0:.4f}", f"{t0 + secs:.4f}", out, "--fps", str(FPS)]
     if hash_:
@@ -609,7 +669,9 @@ def render_shot(e):
     src, n = e["source"], e["frames"]
     try:
         ins = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
-        if src["kind"] in ("plate", "screen", "page"):
+        if src.get("slate"):
+            first = "[0:v]format=rgb24[g];"                 # a rough cut's slate: flat, no grain
+        elif src["kind"] in ("plate", "screen", "page"):
             first = f"[0:v]{grade_filter()}[g];"            # scenes/shoot.py GRADE, its grain fresh every frame, in RGB
         else:
             first = "[0:v]format=rgb24,noise=alls=5:allf=t+u[g];"
@@ -617,7 +679,8 @@ def render_shot(e):
         fc += f"{last}{TO_YUV}[v]"                          # the one named BT.709 conversion, after the layers
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-frames:v", str(n),
                                "-r", str(FPS), *ENC, str(tmp)], stdin=subprocess.PIPE, cwd=ROOT)
-        gen = {"plate": plate_frames, "photo": photo_frames, "ground": ground_frames, "gfx": ground_frames}.get(src["kind"])
+        gen = slate_frames if src.get("slate") else \
+            {"plate": plate_frames, "photo": photo_frames, "ground": ground_frames, "gfx": ground_frames}.get(src["kind"])
         frames = gen(src, n) if gen else composite_frames(src, n, work)
         for fr in frames:
             ff.stdin.write(fr)

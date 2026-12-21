@@ -118,15 +118,27 @@ def road():
 RAIL_S = (-150.0, 215.0)
 
 
+def _w_profile():
+    """The W-beam cross-section (AASHTO-style, 312 mm tall, 83 mm deep, two crests and a valley): (offset toward the
+    road, height about the beam's centre)."""
+    return np.array([(0.000, -0.156), (0.012, -0.150), (0.060, -0.118), (0.078, -0.097), (0.083, -0.084),
+                     (0.083, -0.064), (0.064, -0.040), (0.040, -0.018), (0.031, -0.006), (0.031, 0.006),
+                     (0.040, 0.018), (0.064, 0.040), (0.083, 0.064), (0.083, 0.084), (0.078, 0.097),
+                     (0.060, 0.118), (0.012, 0.150), (0.000, 0.156)])
+
+
+SPACER = dict(across=0.15, along=0.20, tall=0.36)
+
+
 def guardrail():
-    """A W-beam on steel posts with blockouts, along the river side; each end turns down into the ground."""
+    """A W-beam on steel posts along the river side, each post carrying a spacer block (0.15 x 0.20 x 0.36 m) bolted
+    between it and the beam, a post bolt through the beam's valley; each end turns down into the ground."""
     s0, s1 = RAIL_S
     ss = np.arange(s0, s1 + 0.01, 0.25)
-    # W profile (lateral offset toward the road, height about the beam's centre)
-    prof = np.array([(0.0, -0.160), (0.020, -0.150), (0.080, -0.105), (0.083, -0.080), (0.030, -0.012),
-                     (0.030, 0.012), (0.083, 0.080), (0.080, 0.105), (0.020, 0.150), (0.0, 0.160)])
+    prof = _w_profile()
     centre = 4.445 + 0.62
     end = 7.5
+    back = g.RAIL_T - 0.083          # the beam's back (its flanges), toward the river
     V, F = [], []
     for i, s in enumerate(ss):
         drop = 0.0
@@ -135,7 +147,7 @@ def guardrail():
         if s1 - s < end:
             drop = (1 - (s1 - s) / end) ** 1.4 * 0.72
         for (dt, dz) in prof:
-            V.append(g.to_world(s, g.RAIL_T - 0.083 + dt, centre - drop + dz))
+            V.append(g.to_world(s, back + dt, centre - drop + dz))
     n = len(prof)
     for i in range(len(ss) - 1):
         for j in range(n - 1):
@@ -143,29 +155,41 @@ def guardrail():
             F.append((a, b, b + n, a + n))
     ob = _mesh("guardrail", np.array(V), F, mt.M["galvanised"])
     so = ob.modifiers.new("solid", "SOLIDIFY")
-    so.thickness, so.offset = 0.0045, -1.0
+    so.thickness, so.offset = 0.004, -1.0
     ob.modifiers.new("wn", "WEIGHTED_NORMAL")
     OBJ["guardrail"] = ob
-    # posts every 1.905 m (6 ft 3 in): W6 steel posts, a blockout between post and beam
-    bm_p, bm_b = bmesh.new(), bmesh.new()
+    # posts every 1.905 m (6 ft 3 in): W6 steel posts; the spacer fills the gap between the post's road face and the
+    # beam's back exactly, so nothing hangs loose
+    post_w = 0.152
+    post_face = g.POST_T + post_w / 2
+    sp_c = 0.5 * (post_face + back + 0.031)          # spacer centre: from the post face to the beam's valley
+    sp_across = (back + 0.031) - post_face
+    bm_p, bm_b, bm_bolt = bmesh.new(), bmesh.new(), bmesh.new()
     for s in np.arange(s0 + 2.0, s1 - 1.0, 1.905):
         th = g.heading(s)
         rot = Matrix.Rotation(-th, 4, "Z")
-        gz = 4.40
-        p = Vector(g.to_world(s, g.POST_T, 4.395))
-        m = Matrix.Translation(p) @ rot @ Matrix.Diagonal((0.152, 0.102, 1.59, 1))
+        p = Vector(g.to_world(s, g.POST_T, 4.39))
+        m = Matrix.Translation(p) @ rot @ Matrix.Diagonal((post_w, 0.102, 1.58, 1))
         bmesh.ops.create_cube(bm_p, size=1.0, matrix=m)
-        q = Vector(g.to_world(s, (g.POST_T + g.RAIL_T - 0.083) / 2 + 0.01, centre))
-        m = Matrix.Translation(q) @ rot @ Matrix.Diagonal((0.15, 0.19, 0.30, 1))
+        q = Vector(g.to_world(s, sp_c, centre))
+        m = Matrix.Translation(q) @ rot @ Matrix.Diagonal((sp_across, SPACER["along"], SPACER["tall"], 1))
         bmesh.ops.create_cube(bm_b, size=1.0, matrix=m)
-    for name, bm, mat in (("rail_posts", bm_p, mt.M["post_steel"]), ("rail_blocks", bm_b, mt.M["blockout"])):
+        # the post bolt's button head and nut in the valley
+        hb = Vector(g.to_world(s, back + 0.031 + 0.006, centre))
+        m = Matrix.Translation(hb) @ rot @ Matrix.Rotation(math.pi / 2, 4, "Y")
+        bmesh.ops.create_cone(bm_bolt, cap_ends=True, segments=10, radius1=0.016, radius2=0.011, depth=0.012,
+                              matrix=m)
+    for name, bm, mat, bev in (("rail_posts", bm_p, mt.M["post_steel"], 0.008),
+                               ("rail_blocks", bm_b, mt.M["blockout"], 0.010),
+                               ("rail_bolts", bm_bolt, mt.M["post_steel"], 0.0)):
         me = bpy.data.meshes.new(name)
         bm.to_mesh(me)
         bm.free()
         ob = _link(bpy.data.objects.new(name, me))
         ob.data.materials.append(mat)
-        bv = ob.modifiers.new("bevel", "BEVEL")
-        bv.width, bv.segments = 0.008, 3
+        if bev:
+            bv = ob.modifiers.new("bevel", "BEVEL")
+            bv.width, bv.segments = bev, 3
         ob.modifiers.new("wn", "WEIGHTED_NORMAL")
         for p in me.polygons:
             p.use_smooth = True
@@ -221,65 +245,119 @@ def _boulder_mesh(name, rs):
     return me
 
 
+def _bank_rot(s, t, rs, lean=True):
+    """A rotation that beds a stone on the slope at (s, t): yawed at random, tilted with the ground."""
+    eps = 0.4
+    dz = (float(g.height(s, t + eps)) - float(g.height(s, t - eps))) / (2 * eps)
+    slope = math.atan(dz) if lean else 0.0
+    th = g.heading(s)
+    R = Matrix.Rotation(-th, 3, "Z") @ Matrix.Rotation(-slope + rs.uniform(-0.15, 0.15), 3, "Y") @ \
+        Matrix.Rotation(rs.uniform(-0.12, 0.12), 3, "X") @ Matrix.Rotation(rs.uniform(0, 6.283), 3, "Z")
+    return R
+
+
 def boulders():
+    """Rip-rap: a continuous blanket of quarried stone on the road-side embankment (stone against stone, half bedded,
+    bigger stones along the toe in the water); on the far bank talus fans at the foot of the gullies, graded from big
+    blocks at the waterline to small stones up the fan; a few stones in the current. The slack water where the phone
+    went in stays open."""
     rs = np.random.RandomState(5)
     meshes = [_boulder_mesh(f"boulder_mesh_{i}", rs) for i in range(9)]
-    n = 0
-    # rip-rap on the bank below the rail, densest where the cameras look, and a few in and along the river
-    places = []
-    for s in np.arange(-170, 260, 0.85):
-        for row in range(3):
-            t = rs.uniform(8.2, 11.6) if row else rs.uniform(7.4, 8.6)
-            places.append((s + rs.uniform(-0.4, 0.4), t, rs.uniform(0.35, 0.85) * (1.2 if row == 0 else 1.0)))
-    for s in rs.uniform(-170, 260, 150):
-        places.append((s, rs.uniform(-10.5, -6.8), rs.uniform(0.3, 1.2) * rs.choice([0.6, 1.0, 1.0, 1.6])))
-    for s in rs.uniform(-150, 260, 26):
-        places.append((s, rs.uniform(-6.5, 5.0), rs.uniform(0.5, 1.3)))
-    # the far bank's top where the wide stands: rock and scree in its foreground
-    for s in rs.uniform(-1.0, 34.0, 70):
-        places.append((s, rs.uniform(-14.0, -10.2), rs.uniform(0.35, 1.1)))
+    places = []                                   # (s, t, scale, sink fraction, lean with the slope)
+    # the blanket: a jittered lattice up the embankment, densest where the cameras look
+    toe = g.BANK_TOE_T
+    for s in np.arange(-170, 262, 0.72):
+        dense = -20.0 < s < 130.0
+        if not dense and rs.rand() < 0.35:
+            continue
+        rows = np.arange(toe - 0.35, 11.85, 0.62)
+        for k, t in enumerate(rows):
+            tt = t + rs.uniform(-0.22, 0.22)
+            ss = s + rs.uniform(-0.28, 0.28) + (0.36 if k % 2 else 0.0)
+            big = tt < toe + 0.6
+            sc = rs.uniform(0.52, 0.82) if big else rs.uniform(0.34, 0.58)
+            places.append((ss, tt, sc, 0.30, True))
+    # talus fans on the far bank: at gully feet, big blocks at the water, smaller up the fan
+    for c in (-34.0, -8.0, 21.0, 44.0, 71.0, 96.0, 123.0, 150.0):
+        cs = c + rs.uniform(-6, 6)
+        n = rs.randint(28, 52)
+        for k in range(n):
+            up = rs.rand() ** 1.6                       # 0 at the waterline, 1 at the fan's head
+            t = -8.6 - up * rs.uniform(4.0, 9.0)
+            half = 1.0 + 4.5 * (1.0 - up)               # the fan widens toward the water
+            ss = cs + rs.uniform(-half, half)
+            size = (0.75 - 0.6 * up) * rs.uniform(0.6, 1.25)
+            places.append((ss, t, float(np.clip(size, 0.10, 0.85)), 0.38, True))
+    # a few single stones between the fans and along the far waterline
+    for s in rs.uniform(-170, 260, 60):
+        places.append((s, rs.uniform(-9.6, -7.2), rs.uniform(0.2, 0.7), 0.35, True))
+    # stones in the current
+    for s in rs.uniform(-150, 260, 18):
+        places.append((s, rs.uniform(-6.0, 4.0), rs.uniform(0.5, 1.1), 0.45, False))
+    # scree at the wide camera's feet on the far bank top
+    for k in range(34):
+        places.append((rs.uniform(-8.0, 30.0) if k > 6 else rs.uniform(-2.0, 6.0), rs.uniform(-14.5, -10.4),
+                       rs.uniform(0.15, 0.6), 0.35, True))
     es, et = g.EDDY
-    for (s, t, sc) in places:
-        if (s - es) ** 2 + (t - et) ** 2 < 2.6 ** 2 and t < 8.0:
+    n = 0
+    for (s, t, sc, sink, lean) in places:
+        if (s - es) ** 2 + (t - et) ** 2 < 2.4 ** 2 and t < toe - 0.2:
             continue          # the slack water where the rings spread stays open
         z = float(g.height(s, t))
-        if t < 7.6:
+        if t < toe:
             z = max(z, -0.9)
         ob = _link(bpy.data.objects.new(f"rock_{n}", meshes[rs.randint(len(meshes))]))
-        p = g.to_world(s, t, z + sc * 0.08)
+        R = _bank_rot(s, t, rs, lean)
+        p = g.to_world(s, t, z - sc * 0.55 * sink * 2.0 * 0.5)      # bedded by `sink` of its height
         ob.location = tuple(p)
-        ob.scale = (sc, sc, sc)
-        ob.rotation_euler = (rs.uniform(-0.25, 0.25), rs.uniform(-0.25, 0.25), rs.uniform(0, 6.28))
+        ob.rotation_euler = R.to_euler()
+        ob.scale = (sc, sc * rs.uniform(0.85, 1.1), sc)
         n += 1
     print(f"CANYON boulders: {n}", flush=True)
 
 
 # ---------------------------------------------------------------- conifers
 def _tree_mesh(name, rs, h=1.0):
-    """A spruce/fir at unit height: a thin trunk and jagged overlapping tiers, so the silhouette reads as branches."""
+    """A spruce/fir at unit height: a dark inner core and whorls of drooping branch fans of uneven length (some
+    whorls thin, some missing on one side), a narrow spire at the top, so the silhouette reads as branches rather than
+    stacked cones."""
     bm = bmesh.new()
-    tiers = rs.randint(11, 16)
-    R = 0.2
-    top = 1.0
-    for k in range(tiers):
-        f = k / tiers
-        z0 = 0.08 + f * 0.86
-        r = R * (1 - f) ** 0.85 * rs.uniform(0.85, 1.12) + 0.008
-        hgt = (0.86 / tiers) * rs.uniform(1.8, 2.4)
-        pts = 11
-        ring = []
-        rot = rs.uniform(0, 6.28)
-        for i in range(pts * 2):
-            a = rot + i * math.pi / pts
-            rr = r * (1.0 if i % 2 == 0 else rs.uniform(0.35, 0.6))
-            droop = -0.02 * (1 if i % 2 == 0 else 0)
-            ring.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), z0 + droop)))
-        apex = bm.verts.new((rs.uniform(-0.01, 0.01), rs.uniform(-0.01, 0.01), min(top, z0 + hgt)))
-        under = bm.verts.new((0, 0, z0 + hgt * 0.12))
-        for i in range(len(ring)):
-            a, b = ring[i], ring[(i + 1) % len(ring)]
-            bm.faces.new((a, b, apex))
-            bm.faces.new((b, a, under))
+    R = 0.2 * rs.uniform(0.85, 1.15)
+    spire = rs.uniform(0.90, 0.97)
+    # the core: a narrow, slightly irregular cone that gives the crown its mass
+    core_pts = []
+    for k in range(9):
+        a = k * 2 * math.pi / 9
+        rr = R * 0.42 * rs.uniform(0.8, 1.15)
+        core_pts.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), 0.10)))
+    top = bm.verts.new((rs.uniform(-0.006, 0.006), rs.uniform(-0.006, 0.006), spire))
+    for k in range(9):
+        bm.faces.new((core_pts[k], core_pts[(k + 1) % 9], top))
+    whorls = rs.randint(16, 23)
+    lean_side = rs.uniform(0, 6.283)
+    for k in range(whorls):
+        f = k / whorls
+        z0 = 0.09 + f * (spire - 0.12)
+        nb = rs.randint(5, 9)
+        rot = rs.uniform(0, 6.283)
+        thin = rs.rand() < 0.18
+        for j in range(nb):
+            a = rot + j * 2 * math.pi / nb + rs.uniform(-0.25, 0.25)
+            # a lopsided crown: shorter branches on one side, now and then a gap
+            side = 0.82 + 0.18 * math.cos(a - lean_side)
+            if thin and rs.rand() < 0.5:
+                continue
+            L = R * (1 - f) ** 0.92 * rs.uniform(0.6, 1.2) * side + 0.01
+            droop = L * rs.uniform(0.18, 0.40)
+            wdt = rs.uniform(0.22, 0.36)
+            ca, sa = math.cos(a), math.sin(a)
+            base_t = bm.verts.new((0.0, 0.0, z0 + 0.012))
+            base_b = bm.verts.new((0.0, 0.0, z0 - 0.02))
+            tip = bm.verts.new((L * ca, L * sa, z0 - droop))
+            s1 = bm.verts.new((0.6 * L * math.cos(a + wdt), 0.6 * L * math.sin(a + wdt), z0 - 0.45 * droop))
+            s2 = bm.verts.new((0.6 * L * math.cos(a - wdt), 0.6 * L * math.sin(a - wdt), z0 - 0.45 * droop))
+            for face in ((base_t, s1, tip), (base_t, tip, s2), (base_b, tip, s1), (base_b, s2, tip)):
+                bm.faces.new(face)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
@@ -296,16 +374,41 @@ def _tree_mesh(name, rs, h=1.0):
     return me, trunk
 
 
-def _in_view(p, views):
-    """True if world point p stands inside one of the views' horizontal frustum closer than its clear distance."""
+def _snag_mesh(name, rs):
+    """A dead conifer: a bare grey trunk broken off below the top, with a few short stubs of branch."""
+    bm = bmesh.new()
+    hgt = rs.uniform(0.62, 0.86)
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=0.022, radius2=0.007, depth=hgt,
+                          matrix=Matrix.Translation((0, 0, hgt / 2)))
+    for k in range(rs.randint(6, 12)):
+        z = rs.uniform(0.25, hgt - 0.05)
+        L = rs.uniform(0.03, 0.10) * (1.1 - z)
+        a = rs.uniform(0, 6.283)
+        m = Matrix.Translation((0.5 * L * math.cos(a), 0.5 * L * math.sin(a), z - 0.2 * L)) @ \
+            Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(math.radians(70 + rs.uniform(0, 25)), 4, "Y")
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.004, radius2=0.0015, depth=L, matrix=m)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mt.M["snag"])
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def _in_view(p, rad, h, views):
+    """True if a tree at world point p (crown radius rad, height h) would reach into one of the views' frustums
+    nearer than its clear distance, or stands right beside the camera."""
     for (C, A, lens, dmax) in views:
         f = np.asarray(A, float) - C
         f /= np.linalg.norm(f)
         r = np.cross(f, (0.0, 0.0, 1.0))
         r /= np.linalg.norm(r)
         d = np.asarray(p, float) - C
+        if np.hypot(d[0], d[1]) < rad + 4.0:
+            return True
         z = d @ f
-        if 0.0 < z < dmax and abs((d @ r) / z * lens / 36.0) < 0.62:
+        if -rad < z < dmax + rad and abs(d @ r) - rad < max(z, 0.0) * 18.0 / lens * 1.12 + 0.5:
             return True
     return False
 
@@ -315,17 +418,23 @@ def trees(clear_views=(), extra=()):
     frustum nearer than the distance are left out, so a camera on the wooded bank sees past its feet. `extra` adds
     placed trees ((x, y, z), height, radius, variant): a framing silhouette for one camera."""
     rs = np.random.RandomState(3)
-    variants = [_tree_mesh(f"conifer_{i}", rs) for i in range(6)]
+    variants = [_tree_mesh(f"conifer_{i}", rs) for i in range(8)]
+    snags = [_snag_mesh(f"snag_{i}", rs) for i in range(2)]
     slots = g.tree_slots()
     views = [(np.asarray(C, float), A, lens, d) for (C, A, lens, d) in clear_views]
     n = 0
     for i, (s, t, z, h, r, var) in enumerate(slots):
         p = g.to_world(s, t, z)
-        rot = (rs.uniform(-0.03, 0.03), rs.uniform(-0.03, 0.03), rs.uniform(0, 6.28))
-        if views and _in_view(p, views):
+        # lean up to about 5 degrees; height 0.6-1.4 of the slot's, so no two neighbours match
+        lean = np.clip(rs.normal(0.0, 0.035, 2), -0.087, 0.087)
+        rot = (float(lean[0]), float(lean[1]), rs.uniform(0, 6.28))
+        h = h * rs.uniform(0.6, 1.4) ** 0.6
+        snag = rs.rand() < 0.035
+        if views and _in_view(p, r, h, views):
             continue
-        me, tr = variants[var % len(variants)]
-        for mesh, tag in ((me, "c"), (tr, "k")):
+        me, tr = variants[(var + i) % len(variants)]
+        parts = ((snags[i % 2], "k"),) if snag else ((me, "c"), (tr, "k"))
+        for mesh, tag in parts:
             ob = _link(bpy.data.objects.new(f"tree{tag}_{i}", mesh))
             ob.location = tuple(p)
             ob.scale = (5.0 * r, 5.0 * r, h)
@@ -388,6 +497,7 @@ def vehicle():
                  (sx * 0.90, 2.27, 0.34), (sx * 0.91, 2.38, 0.62), (sx * 0.88, 2.18, 0.90),
                  (sx * 0.93, 1.00, 1.00), (sx * 0.94, -0.6, 1.04), (sx * 0.93, 0.0, 0.30)]
     parts.append(_hull("veh_body", body, mt.M["paint"], bevel=0.06))
+    OBJ["veh_body"] = parts[-1]
     cabin = []
     for sx in (-1, 1):
         cabin += [(sx * 0.86, -2.22, 1.03), (sx * 0.86, 1.05, 1.0), (sx * 0.72, -1.98, 1.62), (sx * 0.72, 0.05, 1.64)]
@@ -405,10 +515,11 @@ def vehicle():
     parts.append(_box("veh_bumper", (1.86, 0.12, 0.22), (0, -2.36, 0.42), mt.M["trim"], bevel=0.03))
     parts.append(_box("veh_plate", (0.31, 0.012, 0.155), (0, -2.405, 0.66), mt.M["plate"], bevel=0.004))
     for sx in (-1, 1):
-        parts.append(_box(f"veh_tail_{sx}", (0.42, 0.04, 0.085), (sx * 0.64, -2.37, 0.96), mt.M["tail_lamp"],
+        # (fix round 1) two small lamp lenses 1.3 m apart in dark housings, dull warm grey, not bars
+        parts.append(_box(f"veh_tailhouse_{sx}", (0.31, 0.05, 0.12), (sx * 0.65, -2.33, 0.96), mt.M["trim"],
                           bevel=0.012))
-        parts.append(_box(f"veh_tailwrap_{sx}", (0.04, 0.20, 0.085), (sx * 0.905, -2.25, 0.96), mt.M["tail_lamp"],
-                          bevel=0.012))
+        parts.append(_box(f"veh_tail_{sx}", (0.25, 0.02, 0.08), (sx * 0.65, -2.36, 0.96), mt.M["tail_lamp"],
+                          bevel=0.008))
         parts.append(_box(f"veh_head_{sx}", (0.34, 0.04, 0.09), (sx * 0.64, 2.37, 0.80), mt.M["head_lamp"],
                           bevel=0.012))
         for sy in (-1, 1):
@@ -417,16 +528,18 @@ def vehicle():
             parts.append(w)
             parts.append(_cyl(f"veh_hub_{sx}_{sy}", 0.22, 0.02, (sx * 0.93, sy * 1.42, 0.37), mt.M["trim"], verts=16,
                               rot=(0, math.pi / 2, 0)))
-    # the lamps' light: tail glow on the road behind, headlight beams ahead
-    li = bpy.data.lights.new("tail_glow", "AREA")
-    li.shape, li.size, li.size_y = "RECTANGLE", 1.6, 0.12
-    li.energy, li.color = 3.0, (0.62, 0.48, 0.46)
-    lo = _link(bpy.data.objects.new("tail_glow", li))
-    lo.location, lo.rotation_euler = (0, -2.45, 0.96), (math.radians(-80), 0, 0)
-    parts.append(lo)
+    # the lamps' light: a weak point behind each tail lamp that spills on the wet road; headlight beams ahead
+    for sx in (-1, 1):
+        li = bpy.data.lights.new(f"tail_light_{sx}", "POINT")
+        li.energy, li.color, li.shadow_soft_size = 5.0, (0.78, 0.64, 0.60), 0.04
+        lo = _link(bpy.data.objects.new(f"tail_light_{sx}", li))
+        lo.location = (sx * 0.65, -2.43, 0.96)
+        lo.visible_camera = False
+        parts.append(lo)
     for sx in (-1, 1):
         li = bpy.data.lights.new(f"headlight_{sx}", "SPOT")
         li.energy, li.color = 70000.0, (0.88, 0.92, 1.0)
+        li["base_energy"] = 70000.0
         li.spot_size, li.spot_blend, li.shadow_soft_size = math.radians(42), 0.45, 0.06
         lo = _link(bpy.data.objects.new(f"headlight_{sx}", li))
         # a spot shines along its local -Z: turn it to point along +Y, a little down
@@ -452,15 +565,59 @@ def vehicle():
     return root
 
 
-def place_vehicle(s, lane_t=18.75):
+def place_vehicle(s, lane_t=18.75, yaw_deg=0.0):
+    """On the up-canyon lane at s, following the road; `yaw_deg` turns it further into the bend (to the right)."""
     root = OBJ["vehicle"]
     p = g.to_world(s, lane_t, g.ROAD_Z + 0.06)
     root.location = tuple(p)
-    root.rotation_euler = (0, 0, -g.heading(s))
+    root.rotation_euler = (0, 0, -g.heading(s) - math.radians(yaw_deg))
+
+
+def set_beams(headlights=1.0, haze=1.0):
+    """Scale the headlights and the air round the vehicle that shows their beams."""
+    for ob in OBJ["vehicle"].children:
+        if ob.type == "LIGHT" and "base_energy" in ob.data.keys():
+            ob.data.energy = ob.data["base_energy"] * headlights
+    pv = [n for n in OBJ["beam_haze"].active_material.node_tree.nodes if n.bl_idname == "ShaderNodeVolumePrincipled"][0]
+    pv.inputs["Density"].default_value = 0.012 * haze
+    OBJ["beam_haze"].hide_render = haze <= 0.0 or OBJ["vehicle"].children[0].hide_render
+
+
+def vehicle_clear_of(names, samples=6):
+    """BVH overlap test: does the vehicle's body volume intersect the named objects (the terrain)? Returns a list of
+    the names it touches."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    body = OBJ.get("veh_body")
+    if body is None:
+        return []
+    bt = BVHTree.FromObject(body, dg)
+    hits = []
+    for nm in names:
+        ob = bpy.data.objects.get(nm)
+        if ob is None:
+            continue
+        # the terrain is huge: build its tree only in a box round the vehicle
+        ev = ob.evaluated_get(dg)
+        me = ev.to_mesh()
+        mw = ev.matrix_world
+        c = OBJ["vehicle"].matrix_world.translation
+        verts = [mw @ v.co for v in me.vertices]
+        keep = {i for i, v in enumerate(verts) if (v - c).length < 12.0}
+        polys = [list(p.vertices) for p in me.polygons if all(i in keep for i in p.vertices)]
+        idx = sorted({i for p in polys for i in p})
+        remap = {i: k for k, i in enumerate(idx)}
+        tt = BVHTree.FromPolygons([verts[i] for i in idx], [[remap[i] for i in p] for p in polys])
+        ev.to_mesh_clear()
+        bt2 = BVHTree.FromPolygons([body.matrix_world @ v.co for v in body.data.vertices],
+                                   [list(p.vertices) for p in body.data.polygons])
+        if bt2.overlap(tt):
+            hits.append(nm)
+    return hits
 
 
 # ---------------------------------------------------------------- the phone under the water
-PHONE = dict(w=0.0742, l=0.1522, d=0.0080, r=0.0095, disp_w=0.0682, disp_l=0.1462, disp_r=0.0068)
+PHONE = dict(w=0.0750, l=0.1550, d=0.0080, r=0.0095, disp_w=0.0690, disp_l=0.1490, disp_r=0.0068)
 
 
 def _rounded_rect(w, l, r, seg=8):
@@ -497,7 +654,7 @@ def phone():
     me.materials.append(mt.M["phone_body"])
     me.materials.append(mt.M["phone_bezel"])
     bv = body.modifiers.new("bevel", "BEVEL")
-    bv.width, bv.segments, bv.limit_method = 0.0016, 4, "ANGLE"
+    bv.width, bv.segments, bv.limit_method = 0.0024, 5, "ANGLE"
     bv.angle_limit = math.radians(50)
     body.modifiers.new("wn", "WEIGHTED_NORMAL")
     for p in me.polygons:
@@ -512,7 +669,13 @@ def phone():
     scr = _link(bpy.data.objects.new("screen_phone", me))
     scr.location = (0, 0, P["d"] / 2 + 0.0001)
     me.materials.append(mt.M["phone_screen"])
-    for o in (body, scr):
+    # side buttons (generic: one on the right, two on the left), so the slab reads as a phone
+    btns = []
+    for (sx, y, ln) in ((1, 0.022, 0.020), (-1, 0.030, 0.012), (-1, 0.047, 0.012)):
+        bt = _box(f"phone_btn_{len(btns)}", (0.0016, ln, 0.0030), (sx * (P["w"] / 2 + 0.0005), y, 0.0),
+                  mt.M["phone_button"], bevel=0.0006)
+        btns.append(bt)
+    for o in [body, scr] + btns:
         o.parent = root
     # the display's light into the water: an area the size of the display just in front of it, facing out
     li = bpy.data.lights.new("phone_light", "AREA")
@@ -536,7 +699,7 @@ def water_lights():
     the side so its mirror image falls outside the frame. Both hidden unless a camera turns them on."""
     me = bpy.data.meshes.new("sky_card")
     bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=40.0)
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=200.0)
     bm.to_mesh(me)
     bm.free()
     card = _link(bpy.data.objects.new("sky_card", me))
@@ -552,6 +715,92 @@ def water_lights():
     key = _link(bpy.data.objects.new("water_key", li))
     key.hide_render = True
     OBJ["sky_card"], OBJ["water_key"] = card, key
+
+
+RIM = dict(azimuth=35.0, elevation=30.0, angle=10.0, strength=7.0, colour=(0.60, 0.72, 1.0))
+
+
+def aim_canyon_light(azimuth=None, elevation=None):
+    ob = OBJ["canyon_light"]
+    az = math.radians(RIM["azimuth"] if azimuth is None else azimuth)
+    el = math.radians(RIM["elevation"] if elevation is None else elevation)
+    d = Vector((-math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), -math.sin(el)))
+    ob.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+
+
+def canyon_light():
+    """The last light from the canyon's opening up the road: a broad cold sun (16 degrees across, low over the far
+    end), so ridge tops, tree tips and the rail's top crest take a cool rim while the wall bases fall off into the
+    shadow of the bends. Its strength is set per camera."""
+    li = bpy.data.lights.new("canyon_light", "SUN")
+    li.angle = math.radians(RIM["angle"])
+    li.energy, li.color = RIM["strength"], RIM["colour"]
+    ob = _link(bpy.data.objects.new("canyon_light", li))
+    # it lights surfaces only: in the headlight haze it would light the haze box's straight edges
+    ob.visible_volume_scatter = False
+    OBJ["canyon_light"] = ob
+    aim_canyon_light()
+    return ob
+
+
+def close_extras(centre, cam_loc, rs=None):
+    """For water_close: motes in the water between the camera and the phone (0.5-1.5 mm matte specks), a black floor
+    far below (the depth falls off into the water's own cold haze, no bed), and a cool spot from above whose Voronoi
+    gobo throws a faint caustic net on the phone. All hidden unless the close camera turns them on."""
+    rs = rs or np.random.RandomState(17)
+    c = np.asarray(centre, float)
+    C = np.asarray(cam_loc, float)
+    bm = bmesh.new()
+    n = 0
+    while n < 480:
+        # along the line of sight, from just under the surface to a little below the phone, inside a cone round it
+        k = rs.uniform(0.0, 1.0)
+        depth = rs.uniform(0.004, 0.32)
+        axis = C + (c - C) * (1.0 - 0.08 * k)
+        spread = 0.04 + 0.30 * rs.rand()
+        p = np.array([axis[0], axis[1], 0.0]) + np.array([rs.normal(0, spread), rs.normal(0, spread), -depth])
+        if p[2] > -0.003:
+            continue
+        r = rs.uniform(0.00025, 0.00075)
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r, matrix=Matrix.Translation(Vector(p)))
+        n += 1
+    me = bpy.data.meshes.new("motes")
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mt.M["mote"])
+    motes = _link(bpy.data.objects.new("motes", me))
+    motes.hide_render = True
+    floor = _box("deep_floor", (24.0, 24.0, 0.02), (float(c[0]), float(c[1]), -2.85), mt.M["deep_black"])
+    floor.hide_render = True
+    li = bpy.data.lights.new("caustic_spot", "SPOT")
+    # (preview 2) the spot sits in the water a little under the surface, above the phone: a light above the
+    # surface cannot reach through it (refractive caustics are off), so the first try threw nothing
+    li.energy, li.color = 1.5, (0.70, 0.80, 1.0)
+    li.spot_size, li.spot_blend, li.shadow_soft_size = math.radians(70.0), 0.5, 0.002
+    li.use_nodes = True
+    nt = li.node_tree
+    em = nt.nodes["Emission"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (8.0, 8.0, 8.0)
+    nt.links.new(tc.outputs["Normal"], mp.inputs["Vector"])
+    vo = nt.nodes.new("ShaderNodeTexVoronoi")
+    vo.feature = "DISTANCE_TO_EDGE"
+    vo.inputs["Scale"].default_value = 1.0
+    nt.links.new(mp.outputs["Vector"], vo.inputs["Vector"])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.0, 0.08
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1.0, 0.18
+    nt.links.new(vo.outputs["Distance"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], em.inputs["Strength"])
+    spot = _link(bpy.data.objects.new("caustic_spot", li))
+    spot.visible_camera = spot.visible_glossy = spot.visible_transmission = False
+    spot.visible_volume_scatter = False
+    sp = np.array([c[0] + 0.02, c[1] - 0.015, -0.02])
+    spot.location = tuple(sp)
+    spot.rotation_euler = Vector(tuple(c - sp)).to_track_quat("-Z", "Y").to_euler()
+    spot.hide_render = True
+    OBJ["motes"], OBJ["deep_floor"], OBJ["caustic_spot"] = motes, floor, spot
 
 
 def build(clear_views=(), extra_trees=()):
@@ -570,3 +819,4 @@ def build(clear_views=(), extra_trees=()):
     vehicle()
     phone()
     water_lights()
+    canyon_light()

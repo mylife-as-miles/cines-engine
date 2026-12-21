@@ -1,0 +1,66 @@
+{
+ "stage": "map_table",
+ "date": "2026-12-20",
+ "status": "finals rendered",
+ "renders_used": 13,
+ "code_changed": [
+  "scenes/stages/map_table.py",
+  "scenes/stages/map_table_set.py",
+  "scenes/stages/map_table_mats.py"
+ ],
+ "cameras": [
+  {
+   "name": "string_low",
+   "variant": "cold",
+   "beat": "03-12 HERO, 03-15, 08-10 (plain cold cotton thread)",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_cold_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_cold.png"
+  },
+  {
+   "name": "string_low",
+   "variant": "amber",
+   "beat": "08-13 HERO, 09-12, 09-13, 12-09 (thread with a weak amber core and a faint amber line on the paper)",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_amber_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_amber.png"
+  },
+  {
+   "name": "sheet",
+   "beat": "the whole sheet from above at about 20 degrees, pins and thread, for the map graphic (all four corners in frame and returned)",
+   "graded_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_sheet_graded.png",
+   "raw_path": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_sheet.png"
+  }
+ ],
+ "sidecars": {
+  "corners": [
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_cold.corners.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_amber.corners.json",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_sheet.corners.json"
+  ],
+  "page_masks": [
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_cold.mask.png",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_amber.mask.png",
+   "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_sheet.mask.png"
+  ],
+  "amber_matte": "/home/user/cines-engine/claude-youtube/521-days-missing/out/stages/map_table/final_string_low_amber_matte.png"
+ },
+ "changes": "New stage map_table (scenes/stages/map_table.py, helpers map_table_set.py and map_table_mats.py; evidence_table is not imported). Built: a heavy table of four worn boards with hairline joints, apron and legs (2.4 x 1.3 m) in a dark plaster room with a west window: slatted blind, cold night glow and a weak area light. A grey softboard under the sheet, turned 1.2 degrees off the paper so its margins do not read as a frame. page_map is a blank 1.2 x 0.8 m matt, slightly warm paper (300x200 grid, solidified). It has fold memory (an accordion along its length and a cross fold), sharp crease ridges for raking light, a slow bow, a 9 mm curl at the north-west corner, and is held flat round each pin. Its material has crease hairlines, pin-hole pucker, edge darkening, sheen and translucency. Two steel pins with glossy cold-white round heads sit at sheet fractions (0.62, 0.62) Utah and (0.18, 0.30) Oregon, each leaning 4 degrees toward the other. The thread is a three-ply twisted cotton mesh with fibre bump and 2600 stray fibres, wound 1.75 turns round each shaft, with frayed tails and a straight taut span 5.8 mm above the paper (at least 2.5 mm clear everywhere); it casts a fine shadow. Dressing: a wooden spool of the same thread, two spare pins and a plain pencil on the wood. Faint room haze. One task lamp (base, two arms, conical shade with reflector, LED bulb, spot key). It stands at its own mark per camera, rebuilt by a render hook: for the sheet, tall at the north-east corner with a soft pool; for string_low, low at the south edge, raking the thread from the left at about 13 degrees, so the thread and pin heads are lit, the paper is dim and the foreground and the paper beyond Oregon fall dark. Dial STRING=cold|amber: amber swaps in a cotton with a weak facing-weighted amber emission core (strength 1.2) and switches on a 0.008 W amber line light 1.1 mm under the span, for the faint line on the paper. Cameras string_low_cold and string_low_amber are string_low with the dial pinned, so one call renders both variants with identical framing. Final sidecars: corners.json with the corners (top-left is the map's north-west), in-frame flags, depths, the paper's lift at each corner, pins and span ends in pixels, and a sheet-uv-to-pixel homography checked against Blender's projection (0.001 px). A cryptomatte page_map mask. For amber, a raw amber-only matte for compositing after the grade. The lighting was reworked over three previews: a backlight left the far half of the thread and the Oregon pin unlit, a side light left the thread no brighter than the paper, and the low rake in the finals separates them.",
+ "weaknesses": [
+  "string_low is f/8, not the brief's f/2. At 30 cm, 85 mm at f/2 keeps about 1.5 mm sharp, less than the pin head, and the Oregon pin dissolves completely (tested in preview 2). At f/8 the Utah head and coil are sharp and the Oregon pin is a soft disc about 100 px wide at 1280. If the edit wants it softer still, f/5.6 is the next step.",
+  "The camera is 30 cm behind the Utah pin, 3 cm above the paper, so the near sheet corner is behind the lens. string_low corners.json has only the north-west corner in frame; the others are flagged off-frame (one has negative depth). Use the homography for the map graphic in this shot.",
+  "Corners and homography assume the flat plane. The real paper lifts up to about 3.5 mm on the folds and 9.3 mm at the north-west curl (corner_lift_m), so a flat graphic may slide slightly along the folds in string_low, where the view is very oblique.",
+  "The lamp is at a different mark for each camera (a cheat between cuts), so the light direction on the paper does not match between the sheet and the low shot.",
+  "08-13 HERO asks for a real 48-frame camera move along the string. Only stills were rendered (budget 16); the camera is a static dict, so a move would need a path and 48 frames.",
+  "The whole thread, including the coil round the Utah shaft and its frayed tail, glows in amber and appears in the matte, not only the span between the pins.",
+  "shoot.py's grade pulls the amber toward a pale beige in final_string_low_amber_graded.png, so the signal colour only reads properly if final_string_low_amber_matte.png is laid over after the grade.",
+  "The sheet still reads a little like a bright panel. The pool falls off by about a stop to the west and the lamp's soft edge crosses the east margin, but the paper is the only bright thing in the frame, and the board's dark margin can read as a mount. The pins are only about 4 px wide at 1280 there.",
+  "In string_low the defocused far half of the thread blurs into a widening soft band that can read as a beam of light. The paper's folds are out of focus, so the foreground paper is a smooth dim grey (darker toward the bottom).",
+  "No depth or Z passes, per the AGENT_BRIEF, although SHOTPLAN's stage request asks for Z passes.",
+  "Not checked: no motion or flicker test, since there is no animation; not checked on any other machine or GPU."
+ ],
+ "helper_issues": [
+  "The disk was full when the run started (0 to 10 MB free; command output was lost). It recovered to 11-13 GB once someone else freed space. 121 stale /tmp/platetype-* folders dated 30 Nov hold about 11 GB. They are not mine and I did not delete them.",
+  "Render lock queue waits were long: 17 min (preview 2), 30 min (preview 3) and 61 min (finals). With seven to ten stages queued, a single agent's three-frame preview takes up to an hour.",
+  "SHOTPLAN's map_table stage request says it 'may be built as a dial of evidence_table' and asks for Z passes. This run's task forbids importing evidence_table and the brief forbids depth passes, so I followed the task and the brief.",
+  "shoot.py names multi-camera outputs <out>_<cam>.png and has no per-camera variant suffix. To get final_string_low_cold/amber from one call (one seed, identical framing), the stage defines two cameras with the dial pinned; the plain string_low camera follows the STRING env."
+ ]
+}

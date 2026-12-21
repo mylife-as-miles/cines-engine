@@ -1,5 +1,5 @@
 {
- "_": "gfx/split_frame.html. plates: each panel source by key, a list of candidate files (project-relative, or absolute) tried in order; the first that exists is used. A file whose name holds _graded is used as is; any other gets the film's grade (scenes/shoot.py GRADE) in the page. shots: each mode's defaults (PLAN overrides any field). c: the panel's framing centre as plate fractions, set so the subject sits on the panel's inner third line (right panel: c[0] = subject x + about 0.083 at z 1; left panel: minus); z: extra scale, giving room to put a horizon at 0.4-0.6 with c[1]; swap: the panel cuts to another plate at that second; lit: the panel that stays bright while the other dims; part: when the panels part from the centre (12 frames); pulse: when the gap pulses once (12 frames); push: percent over dur seconds. Framing set from house_exterior's finals (window: glass centre 0.50; high: the lot's centre 0.38) and lake_town's porch preview (house centre 0.45, lake horizon 0.66, brought to 0.61 with z 1.15); the search_desk and basement_room panels stay centred until those stages render.",
+ "_": "gfx/split_frame.html. plates: each panel source by key, a list of candidate files (project-relative, or absolute) tried in order; the first that exists is used. A file whose name holds _graded is used as is; any other gets the film's grade (scenes/shoot.py GRADE) in the page. shots: each mode's defaults (PLAN overrides any field). c: the panel's framing centre as plate fractions, set so the subject sits on the panel's inner third line (right panel: c[0] = subject x + about 0.083 at z 1; left panel: minus); z: extra scale, giving room to put a horizon at 0.4-0.6 with c[1]; swap: the panel cuts to another plate at that second; lit: the panel that stays bright while the other dims; part: when the panels part from the centre (12 frames); pulse: when the gap pulses once (12 frames); push: percent over dur seconds. Framing set from house_exterior's finals (window: glass centre 0.50; high: the lot's centre 0.38) and lake_town's porch preview (house centre 0.45, lake horizon 0.66, brought to 0.61 with z 1.15); the search_desk and basement_room panels stay centred until those stages render. ends (V2 v2-07-11): the two ends of the video call, the other mother from behind at her table (gamer_room parent_call) and the girl from behind (basement_room call), both lit, already apart, no pulse, static; framing centred until those stages render.",
  "plates": {
   "map": [
    "out/stages/search_desk/final_map_graded.png",
@@ -37,6 +37,16 @@
    "out/stages/basement_room/final_window_night_graded.png",
    "out/stages/basement_room/final_window_night.png",
    "frames/raw/basement_room/window_night.png"
+  ],
+  "parent_call": [
+   "out/stages/gamer_room/final_parent_call_graded.png",
+   "out/stages/gamer_room/final_parent_call.png",
+   "frames/raw/gamer_room/parent_call.png"
+  ],
+  "basement_call": [
+   "out/stages/basement_room/final_call_graded.png",
+   "out/stages/basement_room/final_call.png",
+   "frames/raw/basement_room/call.png"
   ]
  },
  "shots": {
@@ -123,6 +133,24 @@
    },
    "part": 0.08,
    "pulse": 2.4
+  },
+  "ends": {
+   "left": {
+    "plate": "parent_call",
+    "c": [
+     0.5,
+     0.5
+    ]
+   },
+   "right": {
+    "plate": "basement_call",
+    "c": [
+     0.5,
+     0.5
+    ]
+   },
+   "push": 0,
+   "dur": 5.3
   }
  }
 }

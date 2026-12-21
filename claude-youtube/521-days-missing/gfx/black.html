@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>black</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE BLACK of "521 Days Missing" (V2 shot plan: graphics, "black"; v2-09-06): the film's one black, at its end. V2's
+// direction: "Cut to black. Hold three seconds. No spoken sign-off." A straight cut in, nothing on it: no grain, no
+// lamp, no text, no fade. Pure #000 every frame, so the encoder's video range brings it to the darkest code value.
+// Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; window.setBG (ignored: black is black).
+// Modes: main (the only one; any mode name draws the same frame).
+const W = 1920, H = 1080;
+window.setBG = () => Promise.resolve();
+window.draw = (mode, t) => {
+  const g = document.getElementById('c').getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none';
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+};
+window.MODES = ['main'];
+window.READY = true;
+</script></body></html>

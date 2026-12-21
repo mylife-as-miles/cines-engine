@@ -16,7 +16,7 @@ ROAD_Z = 4.45            # road surface at its edges (crown adds a few cm)
 RAIL_T = 12.78           # traffic face of the W-beam
 POST_T = 12.50           # post centre (behind the rail, on the river side)
 LANE_T = (13.25, 16.95, 20.65)   # road edge, centre line, road edge
-EDDY = (30.0, 6.35)      # (s, t): where the rings spread, slack water below the bank
+EDDY = (30.0, 5.6)       # (s, t): where the rings spread, slack water a metre out from the rip-rap toe
 
 
 # ---------------------------------------------------------------- the bending centre line
@@ -92,17 +92,21 @@ def fbm(x, y, z=0.0, octaves=5, gain=0.5, lac=2.03):
 
 
 # ---------------------------------------------------------------- the canyon's cross-section
-_PT = np.array([-330, -230, -165, -125, -92, -66, -48, -34, -22, -14, -10.6, -9.1, -8.0, -5, 0, 5, 7.8, 8.9,
-                10.3, 11.6, 12.05, 13.25, 20.65, 21.4, 22.0, 22.7, 23.6, 25.0, 27.5, 31.5, 37.0, 45.0, 57.0, 74.0,
+# the road-side bank (fix round 1): a rip-rap embankment at about 1.27:1 (38 degrees) from the shoulder (t 12.05,
+# z 4.30) down to its toe in the water at t 6.6, so the drop from the road to the river shows from the rail; it was
+# 49 degrees, steeper than the eye line from the road, and could not be seen
+_PT = np.array([-330, -230, -165, -125, -92, -66, -48, -34, -22, -14, -10.6, -9.1, -8.0, -5, 0, 4.6, 6.0, 6.6, 8.0,
+                9.5, 11.0, 11.7, 12.05, 13.25, 20.65, 21.4, 22.0, 22.7, 23.6, 25.0, 27.5, 31.5, 37.0, 45.0, 57.0, 74.0,
                 100.0, 140.0, 200.0, 330.0])
-_PZ = np.array([380, 330, 255, 195, 135, 92, 45, 17, 9.0, 5.0, 2.0, 0.55, -0.35, -0.95, -1.25, -0.95, -0.35, 0.6,
-                2.3, 3.85, 4.30, 4.40, 4.40, 4.22, 4.10, 4.30, 5.2, 9.0, 17.0, 31.0, 50.0, 74.0, 102.0, 138.0,
+_PZ = np.array([380, 330, 255, 195, 135, 92, 45, 17, 9.0, 5.0, 2.0, 0.55, -0.35, -0.95, -1.25, -1.0, -0.42, 0.02, 1.12,
+                2.30, 3.48, 4.03, 4.30, 4.40, 4.40, 4.22, 4.10, 4.30, 5.2, 9.0, 17.0, 31.0, 50.0, 74.0, 102.0, 138.0,
                 178.0, 225.0, 290.0, 380.0])
+BANK_TOE_T = 6.6         # where the rip-rap meets the water
 
 # sample spacing across the canyon: fine where the camera looks closely, coarse far off
 T_SAMPLES = np.unique(np.concatenate([
     np.linspace(-330, -70, 40), np.linspace(-70, -14, 46), np.linspace(-14, -7, 12), np.linspace(-7, 7, 15),
-    np.linspace(7, 12.05, 22), [13.25, 15.0, 17.0, 19.0, 20.65, 21.4, 22.0, 22.7],
+    np.linspace(5.6, 12.05, 30), [13.25, 15.0, 17.0, 19.0, 20.65, 21.4, 22.0, 22.7],
     np.linspace(23.2, 60, 64), np.linspace(60, 330, 34)]))
 
 
@@ -119,8 +123,8 @@ def height(s, t):
     left_push = np.where(t < -14, np.clip((-14 - t) / 10.0, 0, 1) * (4.0 * vnoise(s / 70.0, 1.3)), 0.0)
     z = np.interp(t - push + left_push, _PT, _PZ)
     # noise: none on the road and shoulders, a little on the banks, a lot on the cliffs and slopes
-    amp = np.interp(t, [-330, -60, -16, -10, -8.6, -6.5, 6.5, 8.6, 10, 11.4, 12.0, 22.2, 22.9, 24.5, 32, 330],
-                       [26, 10, 3.2, 1.0, 0.7, 0.2, 0.2, 0.5, 0.45, 0.3, 0.0, 0.0, 0.15, 1.6, 5.0, 26])
+    amp = np.interp(t, [-330, -60, -16, -10, -8.6, -6.5, 5.0, 7.0, 10, 11.4, 12.0, 22.2, 22.9, 24.5, 32, 330],
+                       [26, 10, 3.2, 1.0, 0.7, 0.2, 0.2, 0.35, 0.3, 0.2, 0.0, 0.0, 0.15, 1.6, 5.0, 26])
     n = fbm(s / 38.0, t / 30.0, 0.0, octaves=6)
     # limestone ledges: a terraced component on the steep faces
     ledge = np.floor(z / 7.0 + 0.6 * vnoise(s / 25.0, z / 13.0)) * 7.0

@@ -9,13 +9,17 @@ Then `tools/assemble.py all` renders it. The plan's shape (the design team's):
               "over": "full|screen|page|frame", "see", "move", "words", "hero", "note"}], ...}
 optional top-level "head" (silence before the first line, default 0.6 s), "holds" ({"03.02": 1.5}: a silence after a
 line), "tail", "name" (default "cut"), "lines" ({"from", "to"} or a list; default: every line of the chapters from the
-first shot's to the last shot's, so a chapter's last line is kept even when no shot starts in it).
+first shot's to the last shot's, so a chapter's last line is kept even when no shot starts in it), "voice" (the
+narration's lines file, V2 "audio/vo/scratch/v2/lines.json"; none: V1's audio/vo/scratch/lines.json), "timing" (a
+timing file for the clock; when the plan names a voice but no timing, audio/vo/timing_<name>.json is used if it exists,
+V2's audio/vo/timing_v2.json), "plates" ({"<shot id>": "<stage>/final_<cam>"}: the render each shot uses, by name).
 
 How a plan shot becomes a cut shot:
   at       "<line>@<from>": `from` is a fraction of the line's spoken length (negative: back into the pause before it).
            `to` is not needed: each shot runs to the next one's start. It is kept as "to" for reading.
-  3d       a plate, frames/raw/<stage>/<cam>.png or out/stages/<stage>/final_<cam>.png (with a dial: <cam>_<dial>, when
-           that frame exists). With gfx and over "screen" or "page": the graphic (gfx/<name>.html, or a .png/.pdf path)
+  3d       a plate: the plan's `plates` entry for the shot ("lake_town/final_porch_night" -> out/stages/lake_town/
+           final_porch_night.png, or frames/raw/lake_town/porch_night.png); without one, frames/raw/<stage>/<cam>.png or
+           out/stages/<stage>/final_<cam>.png (with a dial: <cam>_<dial>, when that frame exists). With gfx and over "screen" or "page": the graphic (gfx/<name>.html, or a .png/.pdf path)
            laid on the plate's screen or sheet through its corner pins; over "frame": the graphic over the plate with alpha.
   gfx, map a canvas page gfx/<name>.html (gfx "name" or "name:mode", mode default "main"), full frame; with a stage and
            over "frame", over that plate instead.
@@ -24,11 +28,16 @@ How a plan shot becomes a cut shot:
   type     the dark ground with the words as one large word.
   move     "push in 3%", "pull out 2%", "drift left 2%", "drift right", "tilt up 1%" (combine with commas); default push in 3 %.
   words    story type on the shot: a date or a place (digits or a month) as a super, anything else as one large word; a
-           dict {"mode", ...params} is passed as it is. A chapter's super lands on its `on_shot` ("A / B" sets two lines).
+           dict {"mode", ...params} is passed as it is, except "t0", "hold", "at", "until" and "t1", which are the layer's own
+           (a "card" holds to the cut unless it says "hold": false). A chapter's super lands on its `on_shot` ("A / B"
+           sets two lines).
+  needs    a gfx page that draws plates itself (split_frame) lists them from its data file, so the shot is missing (a
+           dark ground, or a slate) until they exist.
 Hand changes live in design/edit/overrides.json, {"<shot id>": {field: value}}, applied last so a new plan keeps them: a
 value replaces the field, null removes it, "drop": true removes the shot, "add_layers": [...] appends layers.
 Shots whose frame, pins or graphic do not exist yet are listed (stdout and the cut's "missing"); the assembler renders
-them as a plain dark ground with nothing on it.
+them as a plain dark ground with nothing on it, or, with --slates (a rough cut: "slates": true in the cut), as a flat
+dark slate with the shot id small in its top left corner, a work marker.
 """
 import argparse
 import json
@@ -76,7 +85,14 @@ def at_of(s):
 def type_layer(words):
     if isinstance(words, dict):
         d = dict(words)
-        return {"page": "type", "mode": d.pop("mode", "word"), "params": d}
+        L = {"page": "type", "mode": d.pop("mode", "word")}
+        for k in ("t0", "at", "until", "t1", "hold"):      # the layer's own timing, not the page's parameters
+            if k in d:
+                L[k] = d.pop(k)
+        if L["mode"] == "card":                             # the legal card stays to the end of its shot
+            L.setdefault("hold", True)
+        L["params"] = d
+        return L
     w = str(words).strip()
     m = re.fullmatch(r"(?:day\s+)?(\d+)(?:\s+days?)?", w.lower())
     if m:                                                  # a day count: the counter, landing 1.8 s in
@@ -92,7 +108,15 @@ def gfx_ref(g):
     return name, (mode or "main")
 
 
+PLATES = {}                                                 # the plan's "plates": shot id -> "<stage>/final_<cam>"
+
+
 def plate_of(s):
+    named = PLATES.get(s["id"])
+    if named:                                              # the plan names the render: "<stage>/final_<cam>" -> "<stage>/<cam>"
+        stage, _, cam = str(named).strip("/").partition("/")
+        cam = cam[:-4] if cam.endswith(".png") else cam
+        return f"{stage}/{cam[6:] if cam.startswith('final_') else cam}"
     cam = s["cam"]
     if s.get("dial"):
         alt = f"{cam}_{str(s['dial']).lower()}"
@@ -109,6 +133,24 @@ def tex_of(g):
         return {"image": g}
     name, mode = gfx_ref(g)
     return {"gfx": name, "mode": mode if mode != "main" else "screen"}
+
+
+def page_needs(name, mode):
+    """The plates a page draws by itself: split_frame's panels (gfx/data/split_frame.json), each a list of candidates."""
+    if name != "split_frame":
+        return []
+    f = ROOT / "gfx/data/split_frame.json"
+    if not f.exists():
+        return []
+    d = json.load(open(f))
+    shot = d.get("shots", {}).get(mode, {})
+    keys = []
+    for side in ("left", "right"):
+        sd = shot.get(side) or {}
+        for k in (sd.get("plate"), (sd.get("swap") or {}).get("plate")):
+            if k and k not in keys:
+                keys.append(k)
+    return [d["plates"][k] for k in keys if k in d.get("plates", {})]
 
 
 def shot_of(s):
@@ -129,6 +171,9 @@ def shot_of(s):
     elif kind in ("gfx", "map", "doc"):
         name, mode = gfx_ref(s.get("gfx") or s["id"])
         c.update(kind="gfx", gfx=name, mode=mode)
+        needs = page_needs(name, mode)
+        if needs:
+            c["needs"] = needs
     elif kind == "photo":
         c.update(kind="photo", photo=s.get("gfx") or s.get("see") or "")
     elif kind == "type":
@@ -195,8 +240,18 @@ def main():
     ap.add_argument("--plan", default="design/shotplan.json")
     ap.add_argument("--overrides", default="design/edit/overrides.json")
     ap.add_argument("--out", default="design/edit/cut.json")
+    ap.add_argument("--slates", action="store_true", help="a rough cut: every missing shot is a dark slate carrying its id")
     a = ap.parse_args()
     plan = json.load(open(ROOT / a.plan))
+    PLATES.clear(); PLATES.update(plan.get("plates") or {})
+    voice = {}
+    if plan.get("voice"):                                  # the narration this plan is timed on (none: V1's)
+        voice["voice"] = plan["voice"]
+        tm = plan.get("timing") or f"audio/vo/timing_{plan.get('name', 'cut')}.json"
+        if (ROOT / tm).exists():
+            voice["timing"] = tm
+        elif plan.get("timing"):
+            raise SystemExit(f"the plan's timing file {tm} does not exist")
     shots = [shot_of(s) for s in plan["shots"]]
     byid = {s["id"]: s for s in shots}
     if len(byid) != len(shots):
@@ -220,14 +275,14 @@ def main():
         sel = plan["lines"]
         lines = [sel["from"], sel["to"]] if isinstance(sel, dict) else [sel[0], sel[-1]]
     else:
-        all_ids = sorted(A.load_lines())
+        all_ids = sorted(A.load_lines(voice))
         lines = [next(i for i in all_ids if i[:2] == used[0][:2]), [i for i in all_ids if i[:2] == used[-1][:2]][-1]]
         sel = {"from": lines[0], "to": lines[-1]}
     cut = {"film": "521 Days Missing", "name": plan.get("name", "cut"),
            "about": f"Made by tools/make_cut.py from {a.plan}" + (f" and {a.overrides}" if ov else "") + "; do not edit by hand "
                     "(hand changes go in the overrides).",
-           "lines": sel, "head": plan.get("head", 0.6), "holds": plan.get("holds", {}),
-           "tail": plan.get("tail", 0.0), "shots": shots}
+           **voice, "lines": sel, "head": plan.get("head", 0.6), "holds": plan.get("holds", {}),
+           "tail": plan.get("tail", 0.0), **({"slates": True} if a.slates else {}), "shots": shots}
     # each shot's start on the clock must come after the one before it
     segs, _ = A.build_clock(cut)
     prev = -1.0

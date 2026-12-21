@@ -1,0 +1,52 @@
+{
+  "stage": "girl_room",
+  "date": "2026-12-20",
+  "status": "done: final frames for all five cameras at 1280x720, 64 spp (raw and graded). No corners file: no camera frames a screen or page.",
+  "renders_used": 16,
+  "renders_note": "p1 all five cameras (5), p2 wide/backpack/doorway/window (4), finals all five (5), final re-render of wide and doorway after fixes (2).",
+  "code_changed": ["scenes/stages/girl_room.py", "scenes/stages/girl_room_set.py", "scenes/stages/girl_room_props.py"],
+  "cameras": [
+    {"name": "wide", "beat": "02-06, 02-07, 04-12", "final_raw": "out/stages/girl_room/final_wide.png", "final_graded": "out/stages/girl_room/final_wide_graded.png",
+     "reads": "The room from the doorway: made bed, desk with its lamp lit, the chair with the jacket, the closet's bifolds just readable, the window's dusk blue over the far range."},
+    {"name": "cable", "beat": "02-08", "final_raw": "out/stages/girl_room/final_cable.png", "final_graded": "out/stages/girl_room/final_cable_graded.png",
+     "reads": "Close down the desk: the white cable curves in from the back edge to its plug at the centre, nothing at its end, plain books beyond."},
+    {"name": "backpack", "beat": "02-09", "final_raw": "out/stages/girl_room/final_backpack.png", "final_graded": "out/stages/girl_room/final_backpack_graded.png",
+     "reads": "Low beside the bed: the backpack slumped against the chair, lit from the window side, its contact shadow on the rug; the jacket's parted fronts and a sleeve hang above it; the desk legs and a wall outlet behind."},
+    {"name": "doorway", "beat": "02-20", "final_raw": "out/stages/girl_room/final_doorway.png", "final_graded": "out/stages/girl_room/final_doorway_graded.png",
+     "reads": "From the hall: the door half open (60 deg) as a dim panel at the right, the room beyond (lamp, desk, bed, window), and a band of the hall light on the oak floor running in to the bed's foot, its left edge the jamb's shadow.",
+     "measured_raw_luma": {"floor_band": 69, "unlit_floor": 3, "bed_foot": 103, "door_face": 40, "hall_wall": 37}},
+    {"name": "window", "beat": "02-07 (added insert)", "final_raw": "out/stages/girl_room/final_window.png", "final_graded": "out/stages/girl_room/final_window_graded.png",
+     "reads": "The window over the two pillows: shade half down, the lower pane's dusk sky, a neighbour's dark roof at the pane's right."}
+  ],
+  "changes": [
+    "Cameras: backpack, cable, doorway and window re-framed with ray-cast maps of what each part of each frame sees (no render). The old backpack camera saw only the comforter's side; the cable camera now looks straight down the desk; the window insert is tighter.",
+    "Doorway: the camera now stands in front of the hall's ceiling dome (moved to x 2.5, y -1.0). Two spots at the dome's own position, light-linked to the floor (1000 W) and to the bed's foot (300 W), give the wedge on the floor with real jamb and door shadows. The dome and hall fill are dimmed for that camera (0.08, 0.15), so the door's face is no longer a bright slab.",
+    "Window view: the dusk backdrop's ridge is lowered and the neighbour's house moved off the pane's centre (x 10 to 18). Earlier, the pane read black with the room reflected in it.",
+    "Backpack: a small dusk-coloured area light (window_spill, 7 W) is lit only for this camera, so the bag reads.",
+    "Jacket: the cloth simulation, which blew up into spikes, is replaced by a procedural drape from its flat pattern: an open zip with two metal tapes, fronts parting toward the hem, a gathered rib hem with a soft blouse above it, sides rolling back round the chair posts, and deeper folds. The worst edge stretch against the pattern is 1.54x.",
+    "Closet: the bifold rails no longer overlap the stiles. The coincident faces had rendered as black squares at every joint once the wide's fill reached the closet.",
+    "Wide: room_fill is raised (x1.7) so the closet reads, and the hall light is trimmed (x0.6) so the bed's foot is no longer the brightest mass.",
+    "Stage mechanism: CAM_LIGHTS (absolute watts per camera, dark elsewhere) beside TRIMS, plus WEDGE_RECEIVERS light-linking collections built in build()."
+  ],
+  "weaknesses": [
+    "Window insert: the glass reflects the lit hall doorway behind the camera as a pale rectangle in the left half of the lower pane. The neighbour's roof is a large dark trapezoid at the pane's right. No renders were left to fix it. Next run: trim hall_light for the window camera or close the door for it, and move the neighbour to x 16 or more, or lower its roof.",
+    "Jacket: shaped, not simulated. From the low camera it reads as dark hanging cloth with a parted zip and a hem band, but mostly as a silhouette. It has no hood, pockets or seams, and the sleeves are flat strips of the pattern, not tubes.",
+    "Doorway light is a cheat. The floor band and the bed's foot come from two linked spots that light nothing else, and the dome itself is dimmed. The door's hall face is darker than a real dome that close would leave it. The haze does not receive the wedge, so there is no visible shaft.",
+    "Cable close-up: the desk veneer's grain shows as strong horizontal bands.",
+    "Wide: the closet is lifted by a general fill trim, not a motivated source. The foreground bed foot is dark and soft.",
+    "Backpack frame: dark overall (exposure -1.2). The chair seat and the jacket form one dark mass across the upper left third."
+  ],
+  "not_checked": [
+    "No people in this stage (none called for); rendered with --nocast.",
+    "Not rendered at 1920x1080 or above 64 spp. No camera moves. Not compared against the neighbouring stages in a cut.",
+    "The cable, backpack and window finals were rendered before the last three changes (closet rails, the split wedge lights, the doorway and wide trims). By the ray maps and the light setup those changes do not reach these three frames, but they were not re-rendered.",
+    "The jacket's zip tapes were checked only in ray-cast clay images, not in a close render."
+  ],
+  "helper_issues": [
+    "Render lock: each round waited 24 to 60+ minutes in a queue of about ten stage agents behind one flock. A job wrapped in `timeout` is killed while still waiting for the lock.",
+    "Early in the run, free disk on / fell to 9 MB (below the 1 GB stop) because of other jobs, which blocked rendering until it recovered.",
+    "The bpy venv has no PIL; ffmpeg was used for crops and luma checks.",
+    "The earlier run's cloth-simulated jacket exploded into spikes when dropped onto the chair rail; settling a pre-draped sheet snagged on the spindles."
+  ],
+  "previews_kept": ["out/stages/girl_room/p2_backpack(_graded).png", "out/stages/girl_room/p2_doorway(_graded).png", "out/stages/girl_room/p2_window(_graded).png"]
+}

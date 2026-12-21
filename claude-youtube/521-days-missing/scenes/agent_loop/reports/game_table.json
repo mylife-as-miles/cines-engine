@@ -1,0 +1,164 @@
+{
+  "stage": "game_table",
+  "date": "2026-12-21",
+  "status": "fix round 1 done: 8 beauty finals (raw + graded) and 4 mattes at 1280x720, 64 spp; two_positions.json and chain_positions.json rewritten",
+  "renders_used": "2 shoot.py runs this round (1 preview of 9 cameras at 960x540 24 spp, 1 final of 12 cameras) = 21 frames.",
+  "code_changed": true,
+  "files": [
+    "scenes/stages/game_table.py",
+    "scenes/stages/game_table_set.py",
+    "scenes/stages/game_table_mats.py"
+  ],
+  "cameras": [
+    {
+      "name": "ring",
+      "beat": "01-07, 06-01 (+ chapter super), 10-08, 11-01: the ring of ten under the lamp",
+      "graded_path": "out/stages/game_table/final_ring_graded.png",
+      "raw_path": "out/stages/game_table/final_ring.png",
+      "variant": "lamp on, haze on; three-quarter from 21 deg up, 27 mm, lens shift so the cord hangs vertical; ring of 18 cm radius turned so no two pawns overlap, its centre at x~815/1280; the table's far rim reads as a curved edge against the black; cord and socket lit from the side; card stack removed"
+    },
+    {
+      "name": "ring_out",
+      "beat": "04-07: one pawn alone just outside the pool at the edge of the dark, the ring soft behind",
+      "graded_path": "out/stages/game_table/final_ring_out_graded.png",
+      "raw_path": "out/stages/game_table/final_ring_out.png",
+      "variant": "the girl's pawn moved out of slot 6 (slot empty); 50 mm f/2, aim tilted ~3 deg up so the table and its front rim take about the bottom quarter"
+    },
+    {
+      "name": "shadow",
+      "beat": "01-09, 06-02, 11-03: the hidden-role pawn, its shadow falling the wrong way",
+      "graded_path": "out/stages/game_table/final_shadow_graded.png",
+      "raw_path": "out/stages/game_table/final_shadow.png",
+      "variant": "55 mm f/8 from 30 deg up, 26 deg round from the odd pawn's radius: the odd pawn, both neighbours and the pool centre sharp; ten shadows fan outward, the odd one lies toward the pool on its lit side (only the shadow is mirrored)"
+    },
+    {
+      "name": "two",
+      "beat": "06-03, 06-05, 10-09, 11-04: two pawns turned toward each other a little way out of the ring (+ amber thread in the comp)",
+      "graded_path": "out/stages/game_table/final_two_graded.png",
+      "raw_path": "out/stages/game_table/final_two.png",
+      "variant": "slots 6 and 7 empty; the pair 4.7 cm either side of a point outside the ring, each leaning 5 deg toward the other; weak cold kicker and fill on the pair only; no plank joint or scratch within 3 cm of the thread's path; writes two_positions.json"
+    },
+    {
+      "name": "top",
+      "beat": "05-16, 11-02: straight down on the ring, a graphic circle",
+      "graded_path": "out/stages/game_table/final_top_graded.png",
+      "raw_path": "out/stages/game_table/final_top.png",
+      "variant": "lamp mesh hidden from this camera only, no haze; the odd pawn's shadow is the one spoke pointing inward"
+    },
+    {
+      "name": "pair",
+      "beat": "01-08 insert (added camera): two ring neighbours close, their lamp shadows",
+      "graded_path": "out/stages/game_table/final_pair_graded.png",
+      "raw_path": "out/stages/game_table/final_pair.png",
+      "variant": "70 mm f/11 side view along the two neighbours' chord, lit from the side by the lamp with a linked cold kicker and fill; no piece cut by the frame"
+    },
+    {
+      "name": "chain_0",
+      "beat": "06-08, 07-05: the chain unlit (LIT=0); base plate for the LIT comps (01-06, 01-27, 07-06 to 07-08, 10-10)",
+      "graded_path": "out/stages/game_table/final_chain_0_graded.png",
+      "raw_path": "out/stages/game_table/final_chain_0.png",
+      "variant": "pendant off, ring cleared; camera orbited 14 deg so the row recedes left to right; cold high fill, cold edge and a faint cold face light on the pieces only"
+    },
+    {
+      "name": "chain_4",
+      "beat": "07-09, 07-13: all four lit (LIT=4); top plate for the comps",
+      "graded_path": "out/stages/game_table/final_chain_4_graded.png",
+      "raw_path": "out/stages/game_table/final_chain_4.png",
+      "variant": "each piece in its own cold pool with a small amber edge spot behind-left (pawns ~145 deg round from the camera, block raking its left face at 16 deg); same camera, lens and seed as chain_0 and the mattes"
+    },
+    {
+      "name": "chain_matte_1",
+      "beat": "matte for LIT comps: piece 1 (GIRL)",
+      "graded_path": "out/stages/game_table/final_chain_matte_1.png",
+      "raw_path": "out/stages/game_table/final_chain_matte_1.png",
+      "variant": "white on black, not graded (graded copy deleted): piece silhouette and its pool are one white union (pieces cast no shadow in the matte), soft pool edge, everything else 0; numpy-checked: no dark pixel inside any white span"
+    },
+    {
+      "name": "chain_matte_2",
+      "beat": "matte for LIT comps: piece 2 (OTHER PLAYER)",
+      "graded_path": "out/stages/game_table/final_chain_matte_2.png",
+      "raw_path": "out/stages/game_table/final_chain_matte_2.png",
+      "variant": "white on black, not graded (graded copy deleted): piece silhouette and its pool are one white union (pieces cast no shadow in the matte), soft pool edge, everything else 0; numpy-checked: no dark pixel inside any white span"
+    },
+    {
+      "name": "chain_matte_3",
+      "beat": "matte for LIT comps: piece 3 (PARENT)",
+      "graded_path": "out/stages/game_table/final_chain_matte_3.png",
+      "raw_path": "out/stages/game_table/final_chain_matte_3.png",
+      "variant": "white on black, not graded (graded copy deleted): piece silhouette and its pool are one white union (pieces cast no shadow in the matte), soft pool edge, everything else 0; numpy-checked: no dark pixel inside any white span"
+    },
+    {
+      "name": "chain_matte_4",
+      "beat": "matte for LIT comps: piece 4 (FBI)",
+      "graded_path": "out/stages/game_table/final_chain_matte_4.png",
+      "raw_path": "out/stages/game_table/final_chain_matte_4.png",
+      "variant": "white on black, not graded (graded copy deleted): piece silhouette and its pool are one white union (pieces cast no shadow in the matte), soft pool edge, everything else 0; numpy-checked: no dark pixel inside any white span"
+    }
+  ],
+  "positions": {
+    "two": "out/stages/game_table/two_positions.json",
+    "chain": "out/stages/game_table/chain_positions.json",
+    "chain_word_anchors_px_1280x720": {
+      "GIRL": [
+        209.58,
+        484.98
+      ],
+      "OTHER PLAYER": [
+        501.69,
+        462.25
+      ],
+      "PARENT": [
+        773.54,
+        439.67
+      ],
+      "FBI": [
+        1027.29,
+        417.66
+      ]
+    },
+    "two_base_centres_px_1280x720": {
+      "two_girl": [
+        439.09,
+        461.2
+      ],
+      "two_other": [
+        831.89,
+        466.38
+      ]
+    }
+  },
+  "comp_formula": "LIT_k = chain_0 + sum(matte_i for lit i) * (chain_4 - chain_0); checked on the graded frames in display space for 1000, 1100, 1110 and 0001: each reads as intended",
+  "changes": [
+    "[P1] chain_matte_*: set_matte() now stores and swaps every material slot of every mesh (white for the scene, emissive white for piece k, emissive black for the other pieces) and turns off the pieces' shadows in the matte pass, so pool and piece are one union. All four final mattes checked with numpy: 0 dark pixels inside the white spans, base core 254.",
+    "[P2] chain_4 rims: a small spot per piece (6 mm, 26-30 deg cone, 16 deg for the block) behind-left of each piece about 4 cm above its top, aimed at the left silhouette, linked to that piece only; colour deepened to (1.0, 0.38, 0.06). Pawns now carry a 3-5 px warm edge on the left silhouette; the block is turned -20 deg so its left face is a sliver, lit with its top edge; block paint roughness 0.51-0.59 with a 2.2 mm bevel kept.",
+    "[P2] two: plank joints moved (joint_y) so the nearest joint is 3.5 cm from the thread's path; scratches masked within 3 cm of it; each pawn leans 5 deg toward the other (grounded, lowest point -0.15 mm); cold kicker (5 cm area, 6500 K) and fill linked to the pair only, raised so the pair's bodies (graded median ~65) sit near the blurred ring behind (80-107) instead of half of it; two_positions.json rewritten with the lean.",
+    "[P2] shadow: re-aimed 30 deg down at 55 mm f/8, focus between near and far neighbours; whole ring in frame so ten shadows fan outward and the odd one points toward the pool on its lit side.",
+    "[P3] ring: elevation 21 deg with the lens shift kept; ring radius 0.18 and azimuth 216 so no two pawns overlap (projection-checked); ring centre at x~815; table radius 0.46 with a 4 mm bevel and paler, rougher end grain, plus a faint cold sheen light behind the far rim (table only) so the round table ends in a clean edge; cord rgb 0.04 lit by a side strip light on the cord and socket (the first try had its diffuse/glossy visibility off and lit nothing); bulb hangs 4 mm below the mouth, glow 9; card stack removed (every placement was cut by the frame or overlapped a pawn).",
+    "[P3] materials: pawn paint gets roughness 0.5 +- 0.08 (noise 60), lathe-ring bump (wave bands on Z, scale 300, strength 0.2), ~12% paler and rougher wear on the base lip and collar with small chips; wood scratches broken into 2-6 cm wandering runs at half density.",
+    "[P4] pair: changed to a side view (70 mm f/11) lit from the side; nothing cut by the frame. ring_out: aim tilted ~3 deg up so the table takes about the bottom quarter.",
+    "[P4] chain: orbited 14 deg so the row recedes, camera 23 cm above the table; chain_positions.json rewritten; chain_0 brightened (fill 3.0 W, edge 1.9 W, new 1.1 W cold face light on the pieces): graded piece p90 29-47."
+  ],
+  "not_checked": [
+    "No LIT=1/2/3/0001 comp was rebuilt from the new plates and mattes; only the mattes' union and black levels were checked.",
+    "No super, thread or words laid over the plates; positions come from the projection JSONs.",
+    "Not viewed at 1920x1080 or under the edit's moves.",
+    "The table sheen light and cord light were not previewed before the final run (the final shows them working)."
+  ],
+  "weaknesses": [
+    "The chain_4 rims survive the grade as a warm tan edge, not saturated amber: raw edge about (174, 119, 51), graded about (99-140, 81-113, 61-93), chroma 38-54. AgX and the grade's hue s=0.55 cap it; full amber has to come from the comp (the shot plan already composites amber from the mattes after the grade).",
+    "The block's lit side is its whole narrow left face (turned almost edge-on), about 8-10 px wide at 1280, plus its top edge, so it reads as a lit side more than a hairline edge.",
+    "In two the pair is still a little darker than the brightest blurred ring pawn behind it (graded medians ~65 vs 80-107); the 5 deg lean reads only on a close look.",
+    "Lathe rings read as fine regular bands on the nearest pawns (two, pair); at a close look they are a little too even, like a thread.",
+    "shadow shows the whole ring rather than a tight close-up, so the wrong shadow is one small element of the frame; it reads by contrast with ten outward shadows.",
+    "The pendant shade's body is near black; it reads by its left top edge highlight, the lit cord and socket, and the bulb, not by its surface.",
+    "The hidden-role shadow is a shadow-only ghost mesh plus a split lamp, correct only for this lamp position (rebuilt at build).",
+    "No Z or depth pass, as the brief says."
+  ],
+  "helper_issues": [
+    "setkit.render sets max_bounces, the view transform and exposure after a per-camera hook runs, so per-camera overrides of those go through the camera dict's exposure key, not the hook.",
+    "shoot.py grades every frame of a run; a per-camera no-grade flag would stop mattes producing useless _graded copies (deleted by hand again).",
+    "shoot.py imports the stage module only after it gets the render lock, so edits made while a run waits go into that run; useful, but a half-finished edit would break it.",
+    "Render-lock waits this round: 59 min (preview) and 23 min (final); the lock is not first-come-first-served.",
+    "In Blender a light's visible_diffuse / visible_glossy flags switch off what the light illuminates, not just whether it is seen in reflections; easy to mistake for 'hide the light'."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "stage": "desert_road",
+  "date": "2026-12-20",
+  "round": "fix round 1",
+  "status": "done: all five finals rendered at 1280x720, 64 spp, --nocast, and looked at. Warm-pixel measure (graded, v > 0.25, hue 330-50, sat > 0.08) = 0 pixels on every final.",
+  "renders_used": 14,
+  "render_budget": 16,
+  "code_changed": true,
+  "files": [
+    "scenes/stages/desert_road.py",
+    "scenes/stages/desert_road_cars.py",
+    "scenes/stages/desert_road_mats.py",
+    "scenes/stages/desert_road_set.py"
+  ],
+  "cameras": [
+    {"name": "night_away", "variant": "TIME=night",
+     "beat": "ch02 02.08 'The vehicle continued toward Oregon': low on the centre line, two small tail lamps going away at the vanishing point",
+     "raw": "out/stages/desert_road/final_night_away.png", "graded": "out/stages/desert_road/final_night_away_graded.png"},
+    {"name": "day_response", "variant": "TIME=afternoon",
+     "beat": "ch01 01.05 flash-forward / ch08 08.09 'That afternoon, officers went to Huntington, Oregon': the two patrol vehicles from behind, heading for the horizon",
+     "raw": "out/stages/desert_road/final_day_response.png", "graded": "out/stages/desert_road/final_day_response_graded.png"},
+    {"name": "day_side", "variant": "TIME=afternoon",
+     "beat": "ch08 08.09 / ch09 09.01: 85 mm across the sagebrush, the patrol sedan and patrol utility passing behind the fence line",
+     "raw": "out/stages/desert_road/final_day_side.png", "graded": "out/stages/desert_road/final_day_side_graded.png"},
+    {"name": "stop", "variant": "TIME=stop",
+     "beat": "ch09 09.03 the separate traffic stop: the dark vehicle and the patrol car on the gravel shoulder from across the road, small in a wide frame, nobody",
+     "raw": "out/stages/desert_road/final_stop.png", "graded": "out/stages/desert_road/final_stop_graded.png"},
+    {"name": "stop_bar", "variant": "TIME=stop",
+     "beat": "ch09 09.03: close on the lit light bar and the windscreen, doors closed, nobody",
+     "raw": "out/stages/desert_road/final_stop_bar.png", "graded": "out/stages/desert_road/final_stop_bar_graded.png"}
+  ],
+  "fixes_applied": {
+    "P1 rule violations": "Every lamp lens is dark smoked glass by day, not emissive: base (0.04,0.04,0.045), roughness 0.13-0.17. The front side marker is gone (the vehicles were rebuilt). Night tail emission is near-white (0.92,0.89,0.89), saturation about 0.03. Warm-pixel count is 0 on all five finals.",
+    "P1 night_away": "The beam_haze box is deleted. The car is at 450 m with two separate small lamp emitters and two 4 W point lights behind them. Moon at 20 degrees elevation ahead-left, colour (0.7,0.8,1.0). A per-time albedo dial drops the night asphalt and soil to 0.7x so the road is darkest. Centre dashes are near-neutral (value 0.36), 3 m on and 9 m off. The horizon gradient is raised so the hills cut a silhouette. Night exposure -0.35. Glints are off at night.",
+    "P1 sagebrush": "Rebuilt. Each shrub is a gnarled woody base (3-5 bent, forked stems and dead twigs) under 8-20 noise-displaced and per-vertex crumpled icosphere clumps, plus a fringe of leaf tufts and a litter disc. Each clump has its own tone (+/-15%), darker underneath. The leaf shader splits the surface into 3 cm rosettes with dark gaps and shaded pockets, carries them as bump too, and has low sheen. Density is 0.34/m2 near, jittered-grid (Poisson-like) spacing, uniform scale 0.75-1.2, densest near the cameras, thin inside the fence and on a bladed 4 m strip outside it. Bunchgrass tufts are kept.",
+    "P2 vehicles": "Rebuilt from lofted monotone-cubic stations: tumble-home sides, bevelled ends, EXACT-boolean wheel arches with liners and painted flare lips, a lofted greenhouse with black pillars and rubber seals, lathed tyres with sidewall bevels, and ray-cast flush lamps, handles, grille, rub strips and blank plates. Paint: coat 0.7, coat roughness 0.05, base roughness 0.3-0.4, 5 mm shader panel gaps, a dark livery band, low dust. Glass: base (0.01,0.01,0.012), roughness 0.02-0.06, IOR 1.52. Windscreens carry grey dust outside two wiper arcs. day_side shows a patrol sedan and a patrol utility, yawed slightly, 11.5 m apart.",
+    "P2 stop": "Camera on the opposite gravel shoulder at 1.55 m, about 26 m from the pair, 40 mm. The lanes lead to the pair on the right third; horizon on the upper third. The dark slab is gone. The bar has 30 W of point lights plus a 20 W cold area spill.",
+    "P2 sky and hills": "The overcast is two noise layers on the view direction over (dz+0.35), with no stretch at the horizon. Hill bands use a smooth multi-harmonic profile with 2D fbm relief. The hard flat-topped mesa is switched off. In day_side the hills are a thin band, about 12% of frame height.",
+    "P3 stop_bar": "LED faces sit on dark bezels (module back 0.012) with falloff between cells and do not clip after grading. A 20 W cold spill area light is hidden from the camera and from glossy rays. The bar's point lights are hidden from glossy rays, so the hood shows small LED reflections instead of big round blobs. The antenna is off the bar centre; the bar is on the upper third.",
+    "P3 asphalt": "Aggregate chips, newer-seal patches, darker and smoother wheel tracks, tar snakes, and rumble strips on the shoulders only."
+  },
+  "judgement_calls": [
+    "night_away car at 450 m, not 500-900 m: past about 600 m the two lamps (1.5 m apart) merge into one dot at 1280 width. At 450 m they are two separate 2 px points about 7 px apart.",
+    "The day sun (behind the overcast) moved ahead-left, so the day frames are softly back-lit and the sky is brightest toward the horizon the cars drive to.",
+    "The centre line is near-neutral, not Oregon yellow, because of the stage's no-amber rule.",
+    "The night tail lamps are near-white, not red, because of the no-red rule (saturation under 0.05, as the reviewer asked).",
+    "Sage albedo is lower than asked. The 0.30 base colour is kept at tone 0.6, but the rosette and pocket shading brings the mean to about 0.2: at a flat 0.30 the near clumps graded as white cotton balls in day_side.",
+    "No world volume: aerial perspective stays the per-time distance emission mix, for render cost and noise.",
+    "day_side was recomposed: the camera is now 54 m from the road (it was 77 m), f/2.8 so the foreground sage goes soft, and the cars are closer together so both fit the 85 mm frame."
+  ],
+  "weaknesses": [
+    "night_away is very dark (graded mean about 22/255). The lower half is near-black asphalt by design. On a phone the frame may read as black apart from the horizon glow and the two lamps.",
+    "night_away: two near-white lamps at the vanishing point could be read as an oncoming car's headlights. The beam pooling ahead of the car is too far off to tell you which way it faces.",
+    "day_side: the fence posts read only faintly (one or two thin posts cross the lower edge of the cars). The sage between the camera and the fence hides most of them, so 'passing behind fence posts' is weak. A camera a few metres from the wire, or below post-top height, would fix it but would change the frame.",
+    "day_side and stop: the pole-line wires cross the top of the frame. They are real, but they can draw the eye.",
+    "stop_bar: under the dust the windscreen is still mostly a dark plane, because the overcast zenith is dim. No wiper blades are modelled, though the dust implies them.",
+    "stop: the near verge (bare soil with sparse grass tufts) is smooth and a little plain.",
+    "The finals are 1280x720 as the task asked. The shot plan wants 2560x1440 plates for the inserts (day_response, night_away, stop); no final_res was added.",
+    "The vehicles are procedural and generic. At stop_bar distance the hood and front have no fine detail beyond panel gaps, the push bar, the mirror and the spotlight."
+  ],
+  "helper_issues": [
+    "The machine-wide render lock queue was long this run: preview batches waited 2313 s and 3711 s, and the finals waited 4621 s. Fix cycles are slow.",
+    "shoot.py imports the stage only after it gets the lock, so edits made while a render waits go into that render. That is useful, but an edit made after queueing can change a preview you meant as a check of the earlier code."
+  ]
+}

@@ -1,0 +1,3732 @@
+{
+ "film": "521 Days Missing",
+ "name": "v2",
+ "cut": "design/edit/cut_v2.json",
+ "fps": 24,
+ "size": [
+  1920,
+  1080
+ ],
+ "total_frames": 7558,
+ "duration": 314.917,
+ "duration_tc": "5:14.91",
+ "timing": "measured narration, audio/vo/timing_v2.json (the takes: audio/vo/scratch/v2/lines.json)",
+ "shots": [
+  {
+   "id": "v2-01-01",
+   "start": 0.0,
+   "start_tc": "0:00.00",
+   "start_frame": 0,
+   "frames": 126,
+   "duration": 5.25,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/porch_night",
+    "slate": "v2-01-01"
+   },
+   "layers": [],
+   "voice": [
+    "01.01"
+   ],
+   "note": "The film's first image. 521 DAYS rises with the first words (V2's producer note) and holds through 'for 521 days'. It sits over Utah, the place she was missing from, not over the Oregon house, so the number reads as time missing and never as a length of confinement (V2's publication check).",
+   "see": "The family's porch in Utah at night from the front walk: the porch lamp on, cold white; the door shut; nobody. 521 DAYS rises in the dark sky above the roofline as the voice starts.",
+   "line": "01.01"
+  },
+  {
+   "id": "v2-01-02",
+   "start": 5.25,
+   "start_tc": "0:05.25",
+   "start_frame": 126,
+   "frames": 82,
+   "duration": 3.4167,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/game_table/final_pair.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "01.01"
+   ],
+   "note": "The promise ('found help ... playing Among Us') is paid by 8.6 s. No game art: the original table and pawns.",
+   "see": "Two plain pawns face each other across the table's edge in a pool of cold light; one pawn's rim catches the amber of the signal.",
+   "line": "01.01"
+  },
+  {
+   "id": "v2-01-03",
+   "start": 8.6667,
+   "start_tc": "0:08.66",
+   "start_frame": 208,
+   "frames": 86,
+   "duration": 3.5833,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for call_room/wide",
+    "slate": "v2-01-03"
+   },
+   "layers": [],
+   "voice": [
+    "01.02"
+   ],
+   "note": "The date rises on the dark wall.",
+   "see": "The dark federal meeting room: one lit island at an open laptop, three statue agents as rim-lit shapes.",
+   "line": "01.02"
+  },
+  {
+   "id": "v2-01-04",
+   "start": 12.25,
+   "start_tc": "0:12.25",
+   "start_frame": 294,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for call_room/listen",
+    "slate": "v2-01-04"
+   },
+   "layers": [],
+   "voice": [
+    "01.02"
+   ],
+   "note": "No call window and no FBI interface (V2's producer note).",
+   "see": "Closer: two agents leaning in at the laptop, one by the blinds; the laptop's face a plain soft glow.",
+   "line": "01.02"
+  },
+  {
+   "id": "v2-01-05",
+   "start": 14.7917,
+   "start_tc": "0:14.79",
+   "start_frame": 355,
+   "frames": 46,
+   "duration": 1.9167,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/call",
+    "slate": "v2-01-05"
+   },
+   "layers": [],
+   "voice": [
+    "01.02"
+   ],
+   "note": "The survivor from behind only. No screen content, no chat, no interface.",
+   "see": "Her end of the call: a small hooded figure seen from behind, sitting on a concrete floor, the phone propped against a low crate with its back to the camera; its amber glow on the rim of the hood. Nothing of the screen is seen.",
+   "line": "01.02"
+  },
+  {
+   "id": "v2-01-06",
+   "start": 16.7083,
+   "start_tc": "0:16.70",
+   "start_frame": 401,
+   "frames": 63,
+   "duration": 2.625,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for gamer_room/parent_call",
+    "slate": "v2-01-06"
+   },
+   "layers": [],
+   "voice": [
+    "01.02"
+   ],
+   "note": "The other player is never shown.",
+   "see": "The other end: the other player's mother at a kitchen table, from behind, holding a phone up in both hands; the phone hidden by her head; its amber spill on the edge of her hair.",
+   "line": "01.02"
+  },
+  {
+   "id": "v2-01-07",
+   "start": 19.3333,
+   "start_tc": "0:19.33",
+   "start_frame": 464,
+   "frames": 76,
+   "duration": 3.1667,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/game_table/final_two.png",
+    "move": {
+     "push": 3.0
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "01.03"
+   ],
+   "see": "The two pawns at their two places on the long table, far apart in the dark.",
+   "line": "01.03"
+  },
+  {
+   "id": "v2-01-08",
+   "start": 22.5,
+   "start_tc": "0:22.50",
+   "start_frame": 540,
+   "frames": 107,
+   "duration": 4.4583,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_line_1101.png",
+    "move": {
+     "drift": -2.0
+    },
+    "zoom": [
+     1.02408,
+     1.02408
+    ],
+    "c0": [
+     0.50976,
+     0.5
+    ],
+    "c1": [
+     0.49024,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "01.03",
+    "01.04"
+   ],
+   "note": "Holds through 'To follow it, you need to know'. The missing middle link is the question.",
+   "see": "The void: the slab phone, the headset and the laptop lit in their pools, the third pool (the household phone) dark, the amber floor line broken after it.",
+   "line": "01.03"
+  },
+  {
+   "id": "v2-01-09",
+   "start": 26.9583,
+   "start_tc": "0:26.95",
+   "start_frame": 647,
+   "frames": 37,
+   "duration": 1.5417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for relay_void/phones_00",
+    "slate": "v2-01-09"
+   },
+   "layers": [],
+   "voice": [
+    "01.04"
+   ],
+   "note": "Cut on 'her phones'. Locked off so the next shot registers.",
+   "see": "Two phones stand upright side by side, backlit by one column of haze: two black silhouettes with thin cold rims.",
+   "line": "01.04"
+  },
+  {
+   "id": "v2-01-10",
+   "start": 28.5,
+   "start_tc": "0:28.50",
+   "start_frame": 684,
+   "frames": 40,
+   "duration": 1.6667,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for relay_void/phones_01",
+    "slate": "v2-01-10"
+   },
+   "layers": [],
+   "voice": [],
+   "note": "A straight cut between two registered renders inside the pause (V2: 'keep the first dark when the second lights up'). The 1.2 s hold after the line lets it sit. No sound on the light.",
+   "see": "The same frame: the second phone's screen lights amber; the first stays dark.",
+   "line": "01.04"
+  },
+  {
+   "id": "v2-02-01",
+   "start": 30.1667,
+   "start_tc": "0:30.16",
+   "start_frame": 724,
+   "frames": 119,
+   "duration": 4.9583,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/street_night",
+    "slate": "v2-02-01"
+   },
+   "layers": [],
+   "voice": [
+    "02.01"
+   ],
+   "note": "Chapter 2's title block (GOODNIGHT / MAY 29, 2025 / UTAH) rises here. No town is named (V2 names none).",
+   "see": "A quiet residential street in a small Utah town at night, porch lights, mountains as a dark line; no lake, no sign, no house number; the dark sky at top left kept plain for the chapter block.",
+   "line": "02.01"
+  },
+  {
+   "id": "v2-02-02",
+   "start": 35.125,
+   "start_tc": "0:35.12",
+   "start_frame": 843,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/window_night",
+    "slate": "v2-02-02"
+   },
+   "layers": [],
+   "voice": [
+    "02.01"
+   ],
+   "see": "The family house from the street: one upstairs window lit, the porch lamp cold white.",
+   "line": "02.01"
+  },
+  {
+   "id": "v2-02-03",
+   "start": 37.6667,
+   "start_tc": "0:37.66",
+   "start_frame": 904,
+   "frames": 108,
+   "duration": 4.5,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for girl_room/wide_dusk",
+    "slate": "v2-02-03"
+   },
+   "layers": [],
+   "voice": [
+    "02.02"
+   ],
+   "note": "The quote is heard in the narrator's voice only and never typed (typed, it would read as a recreated message). Source note: verify it against Dateline or paraphrase.",
+   "see": "Her room at the end of dusk: the desk lamp on, the bed, the chair with nothing on it; nobody.",
+   "line": "02.02"
+  },
+  {
+   "id": "v2-02-04",
+   "start": 42.1667,
+   "start_tc": "0:42.16",
+   "start_frame": 1012,
+   "frames": 140,
+   "duration": 5.8333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for relay_void/phone_one_on",
+    "slate": "v2-02-04"
+   },
+   "layers": [],
+   "voice": [
+    "02.03",
+    "02.04"
+   ],
+   "note": "9:44 PM rises on 'Nine forty-four'. Holds into 02.04 until 'shut off'.",
+   "see": "The first phone alone in its pool, upright, edge-on to us, its glow amber; nothing on its face can be read.",
+   "line": "02.03"
+  },
+  {
+   "id": "v2-02-05",
+   "start": 48.0,
+   "start_tc": "0:48.00",
+   "start_frame": 1152,
+   "frames": 78,
+   "duration": 3.25,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for relay_void/phone_one_off",
+    "slate": "v2-02-05"
+   },
+   "layers": [],
+   "voice": [
+    "02.04"
+   ],
+   "note": "A straight cut on 'shut off' between registered renders (the light goes out on the cut). 10:37 PM rises on 'ten thirty-seven'.",
+   "see": "The same frame: the phone is dark.",
+   "line": "02.04"
+  },
+  {
+   "id": "v2-02-06",
+   "start": 51.25,
+   "start_tc": "0:51.25",
+   "start_frame": 1230,
+   "frames": 54,
+   "duration": 2.25,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/girl_room/final_cable.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "02.04"
+   ],
+   "note": "'data was used on that line': the line is in use somewhere; the phone is not here. The existing final is used.",
+   "see": "A charging cable on the desk beside two books, its end lying loose; no phone.",
+   "line": "02.04"
+  },
+  {
+   "id": "v2-02-07",
+   "start": 53.5,
+   "start_tc": "0:53.50",
+   "start_frame": 1284,
+   "frames": 101,
+   "duration": 4.2083,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for girl_room/doorway_dawn_packed",
+    "slate": "v2-02-07"
+   },
+   "layers": [],
+   "voice": [
+    "02.05",
+    "02.06"
+   ],
+   "note": "Holds into 02.06 through 'Some of her things were packed'.",
+   "see": "The room from the doorway in cold first light: the bed made, the lamp off, nobody; the closet stands ajar on empty hangers, a drawer half open and half empty.",
+   "line": "02.05"
+  },
+  {
+   "id": "v2-02-08",
+   "start": 57.7083,
+   "start_tc": "0:57.70",
+   "start_frame": 1385,
+   "frames": 44,
+   "duration": 1.8333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for girl_room/console_dawn",
+    "slate": "v2-02-08"
+   },
+   "layers": [],
+   "voice": [
+    "02.06"
+   ],
+   "note": "Xbox is said, never shown.",
+   "see": "The low shelf under the screen: a clean rectangle in the dust where a console stood, its cables loose; no brand.",
+   "line": "02.06"
+  },
+  {
+   "id": "v2-02-09",
+   "start": 59.5417,
+   "start_tc": "0:59.54",
+   "start_frame": 1429,
+   "frames": 64,
+   "duration": 2.6667,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/driveway_dawn_car0",
+    "slate": "v2-02-09"
+   },
+   "layers": [],
+   "voice": [
+    "02.06"
+   ],
+   "note": "Locked off so the next shot registers.",
+   "see": "The family driveway at dawn: a dark jacket lying on the concrete; nobody; the street empty.",
+   "line": "02.06"
+  },
+  {
+   "id": "v2-02-10",
+   "start": 62.2083,
+   "start_tc": "1:02.20",
+   "start_frame": 1493,
+   "frames": 92,
+   "duration": 3.8333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/driveway_dawn_car1",
+    "slate": "v2-02-10"
+   },
+   "layers": [],
+   "voice": [
+    "02.07"
+   ],
+   "note": "A straight cut between registered renders: 'A deputy went straight to the house'.",
+   "see": "The same frame: a plain unmarked sheriff's SUV now at the kerb, its light bar dark, nobody in sight.",
+   "line": "02.07"
+  },
+  {
+   "id": "v2-02-11",
+   "start": 66.0417,
+   "start_tc": "1:06.04",
+   "start_frame": 1585,
+   "frames": 125,
+   "duration": 5.2083,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/drone_dawn",
+    "slate": "v2-02-11"
+   },
+   "layers": [],
+   "voice": [
+    "02.07"
+   ],
+   "see": "High over the town's roofs and the canyon mouth at dawn: a small plain quadcopter crosses the frame, one cold white strobe; the lake out of frame.",
+   "line": "02.07"
+  },
+  {
+   "id": "v2-02-12",
+   "start": 71.25,
+   "start_tc": "1:11.25",
+   "start_frame": 1710,
+   "frames": 73,
+   "duration": 3.0417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for relay_void/phone_one_off",
+    "slate": "v2-02-12"
+   },
+   "layers": [],
+   "voice": [
+    "02.08"
+   ],
+   "see": "The first phone dark in its pool.",
+   "line": "02.08"
+  },
+  {
+   "id": "v2-02-13",
+   "start": 74.2917,
+   "start_tc": "1:14.29",
+   "start_frame": 1783,
+   "frames": 56,
+   "duration": 2.3333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for girl_room/window_dawn",
+    "slate": "v2-02-13"
+   },
+   "layers": [],
+   "voice": [
+    "02.08"
+   ],
+   "note": "Holds through the 1.2 s pause; the chapter ends on the empty room.",
+   "see": "Her window from inside at dawn: the cold light coming in over the empty desk.",
+   "line": "02.08"
+  },
+  {
+   "id": "v2-03-01",
+   "start": 76.625,
+   "start_tc": "1:16.62",
+   "start_frame": 1839,
+   "frames": 94,
+   "duration": 3.9167,
+   "source": {
+    "kind": "page",
+    "image": "out/stages/evidence_table/final_page.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ],
+    "pins": "out/stages/evidence_table/final_page.corners.json",
+    "tex": {
+     "gfx": "records",
+     "mode": "doj_intro",
+     "page": "gfx/records.html"
+    }
+   },
+   "layers": [],
+   "voice": [
+    "03.01"
+   ],
+   "note": "Soft until the page text is verified. Never a mark under the name.",
+   "see": "The Justice Department release typeset on the evidence table under a cold lamp; its first paragraph legible, nothing marked.",
+   "line": "03.01"
+  },
+  {
+   "id": "v2-03-02",
+   "start": 80.5417,
+   "start_tc": "1:20.54",
+   "start_frame": 1933,
+   "frames": 59,
+   "duration": 2.4583,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_road_far_amber0.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "03.01"
+   ],
+   "note": "He is never a figure: the house stands for him.",
+   "see": "The house in Huntington far off down an empty road at night; every window dark.",
+   "line": "03.01"
+  },
+  {
+   "id": "v2-03-03",
+   "start": 83.0,
+   "start_tc": "1:23.00",
+   "start_frame": 1992,
+   "frames": 103,
+   "duration": 4.2917,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/map.html",
+    "mode": "broad",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/map.html",
+     "mode": "broad",
+     "t0": 0.0,
+     "secs": 4.2917,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "03.01"
+   ],
+   "note": "V2: 'Show Utah and eastern Oregon on a broad map.' No Utah town, no street, no route.",
+   "see": "The broad map: Utah and eastern Oregon (Idaho between), thin cold borders, UTAH and OREGON in light capitals; a cold point appears in eastern Oregon with HUNTINGTON beside it.",
+   "line": "03.01"
+  },
+  {
+   "id": "v2-03-04",
+   "start": 87.2917,
+   "start_tc": "1:27.29",
+   "start_frame": 2095,
+   "frames": 119,
+   "duration": 4.9583,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/map.html",
+    "mode": "broad_wide",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/map.html",
+     "mode": "broad_wide",
+     "t0": 0.0,
+     "secs": 4.9583,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "03.02"
+   ],
+   "note": "'Omit ... any speculative route': nothing joins the two places.",
+   "see": "The map pulls back to hold both states whole; Utah's fill brightens slightly on 'to Utah'. No line is drawn.",
+   "line": "03.02"
+  },
+  {
+   "id": "v2-03-05",
+   "start": 92.25,
+   "start_tc": "1:32.25",
+   "start_frame": 2214,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/canyon_river/final_road.png",
+    "move": {
+     "drift": -2.0
+    },
+    "zoom": [
+     1.02408,
+     1.02408
+    ],
+    "c0": [
+     0.50976,
+     0.5
+    ],
+    "c1": [
+     0.49024,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "03.02"
+   ],
+   "see": "A canyon road along a river at night, no vehicle, the water a dark sheen below the guardrail.",
+   "line": "03.02"
+  },
+  {
+   "id": "v2-03-06",
+   "start": 94.7917,
+   "start_tc": "1:34.79",
+   "start_frame": 2275,
+   "frames": 57,
+   "duration": 2.375,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/canyon_river/final_water_close.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "03.02"
+   ],
+   "note": "The first phone, dark: the end of its story.",
+   "see": "Close under the moving surface: a dark phone resting among stones, its screen black.",
+   "line": "03.02"
+  },
+  {
+   "id": "v2-03-07",
+   "start": 97.1667,
+   "start_tc": "1:37.16",
+   "start_frame": 2332,
+   "frames": 68,
+   "duration": 2.8333,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_wide_amber0.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "03.03"
+   ],
+   "see": "The house in Huntington at night, wide: the long low house, the gravel pad, every window dark.",
+   "line": "03.03"
+  },
+  {
+   "id": "v2-03-08",
+   "start": 100.0,
+   "start_tc": "1:40.00",
+   "start_frame": 2400,
+   "frames": 54,
+   "duration": 2.25,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_door_night.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "03.03"
+   ],
+   "see": "The front door, shut, under a dead porch light.",
+   "line": "03.03"
+  },
+  {
+   "id": "v2-03-09",
+   "start": 102.25,
+   "start_tc": "1:42.25",
+   "start_frame": 2454,
+   "frames": 150,
+   "duration": 6.25,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_window_amber0.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "03.04"
+   ],
+   "note": "Hard line. Locked off; nothing changes on the words; room tone only.",
+   "see": "The small basement window at ground level, dark, frost on the sill.",
+   "line": "03.04"
+  },
+  {
+   "id": "v2-03-10",
+   "start": 108.5,
+   "start_tc": "1:48.50",
+   "start_frame": 2604,
+   "frames": 122,
+   "duration": 5.0833,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/wall",
+    "slate": "v2-03-10"
+   },
+   "layers": [],
+   "voice": [
+    "03.04"
+   ],
+   "note": "V2's 'sleeping up against a wall' shown only as an empty place (task rule). Holds through the 1.2 s pause.",
+   "see": "An empty basement corner: a thin blanket on the concrete floor against a bare wall; cold light from the high window; no figure, no other object.",
+   "line": "03.04"
+  },
+  {
+   "id": "v2-04-01",
+   "start": 113.5833,
+   "start_tc": "1:53.58",
+   "start_frame": 2726,
+   "frames": 55,
+   "duration": 2.2917,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/calendar.html",
+    "mode": "aug",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/calendar.html",
+     "mode": "aug",
+     "t0": 0.0,
+     "secs": 2.2917,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "04.01"
+   ],
+   "see": "A plain paper wall-calendar page, AUGUST 2025, the days so far crossed in thin pencil.",
+   "line": "04.01"
+  },
+  {
+   "id": "v2-04-02",
+   "start": 115.875,
+   "start_tc": "1:55.87",
+   "start_frame": 2781,
+   "frames": 101,
+   "duration": 4.2083,
+   "source": {
+    "kind": "page",
+    "image": "out/stages/evidence_table/final_page.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ],
+    "pins": "out/stages/evidence_table/final_page.corners.json",
+    "tex": {
+     "gfx": "records",
+     "mode": "fbi_aug",
+     "page": "gfx/records.html"
+    }
+   },
+   "layers": [],
+   "voice": [
+    "04.01"
+   ],
+   "see": "The release's line about the FBI's Salt Lake City office; a pale cold line draws under it as it is spoken.",
+   "line": "04.01"
+  },
+  {
+   "id": "v2-04-03",
+   "start": 120.0833,
+   "start_tc": "2:00.08",
+   "start_frame": 2882,
+   "frames": 124,
+   "duration": 5.1667,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/calendar.html",
+    "mode": "flip",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/calendar.html",
+     "mode": "flip",
+     "t0": 0.0,
+     "secs": 5.1667,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "04.02"
+   ],
+   "note": "PLAN from 2025-09 to 2025-12.",
+   "see": "The pages turn, September to December 2025, and settle on DECEMBER.",
+   "line": "04.02"
+  },
+  {
+   "id": "v2-04-04",
+   "start": 125.25,
+   "start_tc": "2:05.25",
+   "start_frame": 3006,
+   "frames": 49,
+   "duration": 2.0417,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/calendar.html",
+    "mode": "flip2",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/calendar.html",
+     "mode": "flip2",
+     "t0": 0.0,
+     "secs": 2.0417,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "04.03"
+   ],
+   "note": "PLAN from 2026-01 to 2026-05, quicker per page.",
+   "see": "The pages turn faster, January to May 2026, and land on MAY 2026.",
+   "line": "04.03"
+  },
+  {
+   "id": "v2-04-05",
+   "start": 127.2917,
+   "start_tc": "2:07.29",
+   "start_frame": 3055,
+   "frames": 70,
+   "duration": 2.9167,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/vigil_night",
+    "slate": "v2-04-05"
+   },
+   "layers": [],
+   "voice": [
+    "04.04"
+   ],
+   "note": "The candle flames are not amber (amber is the signal only).",
+   "see": "Night: candles in glass jars and laid flowers along a low wall and on the ground; the flames pale, near white; no people, no photograph, no poster, no name.",
+   "line": "04.04"
+  },
+  {
+   "id": "v2-04-06",
+   "start": 130.2083,
+   "start_tc": "2:10.20",
+   "start_frame": 3125,
+   "frames": 71,
+   "duration": 2.9583,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for girl_room/wide_dusk",
+    "slate": "v2-04-06"
+   },
+   "layers": [],
+   "voice": [
+    "04.04"
+   ],
+   "note": "The same frame as 02.02: a year on, nothing has moved.",
+   "see": "Her room again at dusk, the desk lamp on, exactly as on the night of the text.",
+   "line": "04.04"
+  },
+  {
+   "id": "v2-04-07",
+   "start": 133.1667,
+   "start_tc": "2:13.16",
+   "start_frame": 3196,
+   "frames": 68,
+   "duration": 2.8333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/porch_night",
+    "slate": "v2-04-07"
+   },
+   "layers": [],
+   "voice": [
+    "04.04"
+   ],
+   "note": "A return to the film's first frame, locked off: a year of the light left on.",
+   "see": "The family's porch at night, the first image of the film: the lamp still on, the door shut, nobody.",
+   "line": "04.04"
+  },
+  {
+   "id": "v2-04-08",
+   "start": 136.0,
+   "start_tc": "2:16.00",
+   "start_frame": 3264,
+   "frames": 112,
+   "duration": 4.6667,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "coverage",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "coverage",
+     "t0": 0.0,
+     "secs": 4.6667,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "04.05"
+   ],
+   "note": "Text from real coverage published before October 2026, shown with its real date.",
+   "see": "News coverage of her disappearance as plain typeset article text on the dark ground, several articles overlapping: no masthead, logo or byline; names, photos and the town masked by soft in-place blur.",
+   "line": "04.05"
+  },
+  {
+   "id": "v2-04-09",
+   "start": 140.6667,
+   "start_tc": "2:20.66",
+   "start_frame": 3376,
+   "frames": 106,
+   "duration": 4.4167,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "minute",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "minute",
+     "t0": 0.0,
+     "secs": 4.4167,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "04.05"
+   ],
+   "note": "Holds through the 1.2 s pause.",
+   "see": "Closer on one article: a pale cold line draws under the time, 9:44 p.m., in its text.",
+   "line": "04.05"
+  },
+  {
+   "id": "v2-05-01",
+   "start": 145.0833,
+   "start_tc": "2:25.08",
+   "start_frame": 3482,
+   "frames": 72,
+   "duration": 3.0,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_wide_amber0.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "super",
+     "t0": 0.3,
+     "secs": 2.7,
+     "in": 0.0,
+     "hash": "a=THE%20ARTICLES&pos=tl&out=1.95"
+    }
+   ],
+   "voice": [
+    "05.01"
+   ],
+   "note": "Chapter 3's title (THE ARTICLES) rises here.",
+   "see": "The Huntington house at night, every window dark, the sky above the roof plain.",
+   "line": "05.01"
+  },
+  {
+   "id": "v2-05-02",
+   "start": 148.0833,
+   "start_tc": "2:28.08",
+   "start_frame": 3554,
+   "frames": 49,
+   "duration": 2.0417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for relay_void/phones_00",
+    "slate": "v2-05-02"
+   },
+   "layers": [],
+   "voice": [
+    "05.01"
+   ],
+   "note": "The second phone arrives.",
+   "see": "The two phone silhouettes from the open, both dark.",
+   "line": "05.01"
+  },
+  {
+   "id": "v2-05-03",
+   "start": 150.125,
+   "start_tc": "2:30.12",
+   "start_frame": 3603,
+   "frames": 50,
+   "duration": 2.0833,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/phone_on",
+    "slate": "v2-05-03"
+   },
+   "layers": [],
+   "voice": [
+    "05.02"
+   ],
+   "note": "Glyph only, no words, no brand, no clock.",
+   "see": "A plain slab phone on a blanket on the concrete; its screen shows only a no-service glyph with empty bars.",
+   "line": "05.02"
+  },
+  {
+   "id": "v2-05-04",
+   "start": 152.2083,
+   "start_tc": "2:32.20",
+   "start_frame": 3653,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/phone_on",
+    "slate": "v2-05-04"
+   },
+   "layers": [],
+   "voice": [
+    "05.02"
+   ],
+   "see": "The same phone: the Wi-Fi mark lights amber; the spill warms the blanket.",
+   "line": "05.02"
+  },
+  {
+   "id": "v2-05-05",
+   "start": 154.75,
+   "start_tc": "2:34.75",
+   "start_frame": 3714,
+   "frames": 108,
+   "duration": 4.5,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/phone_status.html",
+    "mode": "paths",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/phone_status.html",
+     "mode": "paths",
+     "t0": 0.0,
+     "secs": 4.5,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "05.03"
+   ],
+   "see": "Wordless: a grey dashed line toward a tower glyph stops short; amber arcs rise off the phone and leave the frame.",
+   "line": "05.03"
+  },
+  {
+   "id": "v2-05-06",
+   "start": 159.25,
+   "start_tc": "2:39.25",
+   "start_frame": 3822,
+   "frames": 78,
+   "duration": 3.25,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/phone_dark",
+    "slate": "v2-05-06"
+   },
+   "layers": [],
+   "voice": [
+    "05.03"
+   ],
+   "see": "The phone on the blanket, its screen black; nobody's hand near it.",
+   "line": "05.03"
+  },
+  {
+   "id": "v2-05-07",
+   "start": 162.5,
+   "start_tc": "2:42.50",
+   "start_frame": 3900,
+   "frames": 65,
+   "duration": 2.7083,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_window_amber1.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "super",
+     "t0": 0.0,
+     "secs": 2.7083,
+     "in": 0.0,
+     "hash": "a=OCTOBER%202026&pos=tl&out=1.958"
+    }
+   ],
+   "voice": [
+    "05.04"
+   ],
+   "note": "She is online. The glow is the connection, not a phone: the game is never tied to the phone on screen (the author's 05.04 wording).",
+   "see": "The Huntington house's basement window at ground level at night, now with a faint amber glow behind the glass.",
+   "line": "05.04"
+  },
+  {
+   "id": "v2-05-08",
+   "start": 165.2083,
+   "start_tc": "2:45.20",
+   "start_frame": 3965,
+   "frames": 101,
+   "duration": 4.2083,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/lobby.html",
+    "mode": "turn",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/lobby.html",
+     "mode": "turn",
+     "t0": 0.0,
+     "secs": 4.2083,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "05.04",
+    "05.05"
+   ],
+   "note": "No real game art. Holds into 05.05 until 'who's secretly'.",
+   "see": "The original plain lobby: ten grey rows of a dot and a blank bar; one dot turns amber.",
+   "line": "05.04"
+  },
+  {
+   "id": "v2-05-09",
+   "start": 169.4167,
+   "start_tc": "2:49.41",
+   "start_frame": 4066,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/game_table/final_shadow.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "05.05"
+   ],
+   "see": "Pawns around the ring; a long wrong shadow falls from one of them.",
+   "line": "05.05"
+  },
+  {
+   "id": "v2-05-10",
+   "start": 171.9583,
+   "start_tc": "2:51.95",
+   "start_frame": 4127,
+   "frames": 71,
+   "duration": 2.9583,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/game_table/final_top.png",
+    "move": {
+     "drift": -2.0
+    },
+    "zoom": [
+     1.02408,
+     1.02408
+    ],
+    "c0": [
+     0.50976,
+     0.5
+    ],
+    "c1": [
+     0.49024,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "05.05"
+   ],
+   "see": "The table from above: the ring of pawns, the gaps between them.",
+   "line": "05.05"
+  },
+  {
+   "id": "v2-05-11",
+   "start": 174.9167,
+   "start_tc": "2:54.91",
+   "start_frame": 4198,
+   "frames": 48,
+   "duration": 2.0,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/game_table/final_pair.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "05.05"
+   ],
+   "see": "Two pawns face each other across the table's edge.",
+   "line": "05.05"
+  },
+  {
+   "id": "v2-05-12",
+   "start": 176.9167,
+   "start_tc": "2:56.91",
+   "start_frame": 4246,
+   "frames": 64,
+   "duration": 2.6667,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/game_table/final_two.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/table_thread.html",
+     "mode": "draw",
+     "t0": 0.0,
+     "secs": 2.4167,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.3
+     ]
+    }
+   ],
+   "voice": [
+    "05.06"
+   ],
+   "see": "The two pawns at their two places; a thin amber thread draws between them in 20 frames.",
+   "line": "05.06"
+  },
+  {
+   "id": "v2-05-13",
+   "start": 179.5833,
+   "start_tc": "2:59.58",
+   "start_frame": 4310,
+   "frames": 99,
+   "duration": 4.125,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/platform_panel.html",
+    "mode": "arrive",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/platform_panel.html",
+     "mode": "arrive",
+     "t0": 0.0,
+     "secs": 4.125,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "05.07"
+   ],
+   "note": "Holds through the 1.2 s pause.",
+   "see": "The blank unbranded panel of another app: an amber line leaves her lobby row and lands on her entry's dot; nothing has been written anywhere.",
+   "line": "05.07"
+  },
+  {
+   "id": "v2-06-01",
+   "start": 183.7083,
+   "start_tc": "3:03.70",
+   "start_frame": 4409,
+   "frames": 134,
+   "duration": 5.5833,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for gamer_room/screen",
+    "slate": "v2-06-01"
+   },
+   "layers": [],
+   "voice": [
+    "06.01"
+   ],
+   "note": "'Local reporting on the federal complaint' carries the attribution. Nothing written.",
+   "see": "A monitor in a dark room (the other family's home, never placed): the blank panel on it, her dot amber.",
+   "line": "06.01"
+  },
+  {
+   "id": "v2-06-02",
+   "start": 189.2917,
+   "start_tc": "3:09.29",
+   "start_frame": 4543,
+   "frames": 49,
+   "duration": 2.0417,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_wide_amber1.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "06.01"
+   ],
+   "see": "The Huntington house at night: now one faint amber glow at the basement window.",
+   "line": "06.01"
+  },
+  {
+   "id": "v2-06-03",
+   "start": 191.3333,
+   "start_tc": "3:11.33",
+   "start_frame": 4592,
+   "frames": 72,
+   "duration": 3.0,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_door_night.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "06.01"
+   ],
+   "see": "The shut front door.",
+   "line": "06.01"
+  },
+  {
+   "id": "v2-06-04",
+   "start": 194.3333,
+   "start_tc": "3:14.33",
+   "start_frame": 4664,
+   "frames": 79,
+   "duration": 3.2917,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for gamer_room/table",
+    "slate": "v2-06-04"
+   },
+   "layers": [],
+   "voice": [
+    "06.02"
+   ],
+   "note": "'with the family': the articles arrive at the household, never with a child. Nothing on the phone is seen.",
+   "see": "The other family's kitchen table at night, nobody at it: a phone lying face down, a thin amber glow escaping at its edges onto the wood.",
+   "line": "06.02"
+  },
+  {
+   "id": "v2-06-05",
+   "start": 197.625,
+   "start_tc": "3:17.62",
+   "start_frame": 4743,
+   "frames": 90,
+   "duration": 3.75,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "read",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "read",
+     "t0": 0.0,
+     "secs": 3.75,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "06.03"
+   ],
+   "see": "One article: pale marks draw under 'fifteen-year-old', 'missing' and 'Utah'; the town masked.",
+   "line": "06.03"
+  },
+  {
+   "id": "v2-06-06",
+   "start": 201.375,
+   "start_tc": "3:21.37",
+   "start_frame": 4833,
+   "frames": 137,
+   "duration": 5.7083,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "date",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "date",
+     "t0": 0.0,
+     "secs": 5.7083,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "06.04"
+   ],
+   "note": "V2: 'Hold for two beats' (the 1.6 s pause plus a 1.0 s hold); 'Let the date on the article give way to October 2026' (the turn starts 0.5 s after the line).",
+   "see": "The same article held: its dateline. In the hold the date sinks and OCTOBER 2026 rises in its place.",
+   "line": "06.04"
+  },
+  {
+   "id": "v2-06-07",
+   "start": 207.0833,
+   "start_tc": "3:27.08",
+   "start_frame": 4970,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for gamer_room/parent",
+    "slate": "v2-06-07"
+   },
+   "layers": [],
+   "voice": [
+    "06.05"
+   ],
+   "see": "The other player's mother standing in a hallway, from behind, a phone to her ear.",
+   "line": "06.05"
+  },
+  {
+   "id": "v2-06-08",
+   "start": 209.625,
+   "start_tc": "3:29.62",
+   "start_frame": 5031,
+   "frames": 52,
+   "duration": 2.1667,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_line_1110.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "06.05"
+   ],
+   "see": "The void: phone, headset and household phone lit, the amber line joining them; the laptop dark.",
+   "line": "06.05"
+  },
+  {
+   "id": "v2-06-09",
+   "start": 211.7917,
+   "start_tc": "3:31.79",
+   "start_frame": 5083,
+   "frames": 38,
+   "duration": 1.5833,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_line_1111.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "06.05"
+   ],
+   "note": "A straight cut between registered renders on 'the FBI'.",
+   "see": "The same frame: the laptop's pool lights; the line runs to all four.",
+   "line": "06.05"
+  },
+  {
+   "id": "v2-06-10",
+   "start": 213.375,
+   "start_tc": "3:33.37",
+   "start_frame": 5121,
+   "frames": 64,
+   "duration": 2.6667,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for call_room/speaker",
+    "slate": "v2-06-10"
+   },
+   "layers": [],
+   "voice": [
+    "06.05"
+   ],
+   "note": "No date super here: the narration says it, and chapter 4's title follows 7 s later.",
+   "see": "Close on the conference speaker in the dark room; its small light turns from cold white to amber.",
+   "line": "06.05"
+  },
+  {
+   "id": "v2-06-11",
+   "start": 216.0417,
+   "start_tc": "3:36.04",
+   "start_frame": 5185,
+   "frames": 71,
+   "duration": 2.9583,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/map.html",
+    "mode": "broad_zone",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/map.html",
+     "mode": "broad_zone",
+     "t0": 0.0,
+     "secs": 2.9583,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "06.05"
+   ],
+   "note": "V2 variant of the zone: no Utah town, no ruler. Holds through the 1.2 s pause.",
+   "see": "The broad map: a soft cold zone settles over eastern Oregon; no pin, no ruler.",
+   "line": "06.05"
+  },
+  {
+   "id": "v2-07-01",
+   "start": 219.0,
+   "start_tc": "3:39.00",
+   "start_frame": 5256,
+   "frames": 132,
+   "duration": 5.5,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for call_room/wide",
+    "slate": "v2-07-01"
+   },
+   "layers": [],
+   "voice": [
+    "07.01"
+   ],
+   "note": "Chapter 4's title (NOVEMBER FIRST) rises here. Holds the whole line.",
+   "see": "The meeting room: three agents in the dark around the lit laptop; the dark wall at top left plain.",
+   "line": "07.01"
+  },
+  {
+   "id": "v2-07-02",
+   "start": 224.5,
+   "start_tc": "3:44.50",
+   "start_frame": 5388,
+   "frames": 56,
+   "duration": 2.3333,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/lobby.html",
+    "mode": "cold",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/lobby.html",
+     "mode": "cold",
+     "t0": 0.0,
+     "secs": 2.3333,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "07.02"
+   ],
+   "see": "The lobby, every row cold: any of them.",
+   "line": "07.02"
+  },
+  {
+   "id": "v2-07-03",
+   "start": 226.8333,
+   "start_tc": "3:46.83",
+   "start_frame": 5444,
+   "frames": 70,
+   "duration": 2.9167,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for gamer_room/parent_call",
+    "slate": "v2-07-03"
+   },
+   "layers": [],
+   "voice": [
+    "07.03"
+   ],
+   "see": "The other mother from behind at the kitchen table, the phone held up.",
+   "line": "07.03"
+  },
+  {
+   "id": "v2-07-04",
+   "start": 229.75,
+   "start_tc": "3:49.75",
+   "start_frame": 5514,
+   "frames": 51,
+   "duration": 2.125,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/call",
+    "slate": "v2-07-04"
+   },
+   "layers": [],
+   "voice": [
+    "07.03"
+   ],
+   "see": "Her end: the small figure from behind, the propped phone's back to us, the amber on her hood.",
+   "line": "07.03"
+  },
+  {
+   "id": "v2-07-05",
+   "start": 231.875,
+   "start_tc": "3:51.87",
+   "start_frame": 5565,
+   "frames": 56,
+   "duration": 2.3333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for call_room/listen",
+    "slate": "v2-07-05"
+   },
+   "layers": [],
+   "voice": [
+    "07.03"
+   ],
+   "note": "No call window, no interface (V2: 'No invented ... FBI interface').",
+   "see": "Agents leaning in at the laptop, one by the blinds; the laptop face a plain soft glow.",
+   "line": "07.03"
+  },
+  {
+   "id": "v2-07-06",
+   "start": 234.2083,
+   "start_tc": "3:54.20",
+   "start_frame": 5621,
+   "frames": 51,
+   "duration": 2.125,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/call_wide",
+    "slate": "v2-07-06"
+   },
+   "layers": [],
+   "voice": [
+    "07.04"
+   ],
+   "see": "Wider on her end: the small figure on the floor, the propped phone, the bare room around her.",
+   "line": "07.04"
+  },
+  {
+   "id": "v2-07-07",
+   "start": 236.3333,
+   "start_tc": "3:56.33",
+   "start_frame": 5672,
+   "frames": 54,
+   "duration": 2.25,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/desert_road/final_night_away.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "07.04"
+   ],
+   "see": "A desert highway at night: a pair of tail-lights far off, going away.",
+   "line": "07.04"
+  },
+  {
+   "id": "v2-07-08",
+   "start": 238.5833,
+   "start_tc": "3:58.58",
+   "start_frame": 5726,
+   "frames": 82,
+   "duration": 3.4167,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_window_amber1.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "07.04"
+   ],
+   "note": "Locked off on 'what had happened to her there'.",
+   "see": "The basement window at ground level with its faint amber glow.",
+   "line": "07.04"
+  },
+  {
+   "id": "v2-07-09",
+   "start": 242.0,
+   "start_tc": "4:02.00",
+   "start_frame": 5808,
+   "frames": 122,
+   "duration": 5.0833,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for call_room/over",
+    "slate": "v2-07-09"
+   },
+   "layers": [],
+   "voice": [
+    "07.05"
+   ],
+   "note": "'According to reporting on the complaint' carries the attribution.",
+   "see": "Over the agents' shoulders to the laptop: its face a soft plain glow, nothing composited.",
+   "line": "07.05"
+  },
+  {
+   "id": "v2-07-10",
+   "start": 247.0833,
+   "start_tc": "4:07.08",
+   "start_frame": 5930,
+   "frames": 69,
+   "duration": 2.875,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/call",
+    "slate": "v2-07-10"
+   },
+   "layers": [],
+   "voice": [
+    "07.06"
+   ],
+   "note": "Hard line. Locked off; no knife, nothing blade-shaped or pen-like anywhere in frame; room tone only.",
+   "see": "Her end of the call again, the phone's back to us; nothing in frame changes.",
+   "line": "07.06"
+  },
+  {
+   "id": "v2-07-11",
+   "start": 249.9583,
+   "start_tc": "4:09.95",
+   "start_frame": 5999,
+   "frames": 128,
+   "duration": 5.3333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "gfx/split_frame.html ends: no frame frames/raw/gamer_room/parent_call.png",
+    "slate": "v2-07-11"
+   },
+   "layers": [],
+   "voice": [
+    "07.07"
+   ],
+   "note": "V2: 'Hold on the two ends of the call. Do not recreate private images.' No pulse, no screen content; holds through the 1.2 s pause.",
+   "see": "The two ends of the call side by side: the other mother from behind at her table, and the girl from behind on the floor; both lit; held.",
+   "line": "07.07"
+  },
+  {
+   "id": "v2-08-01",
+   "start": 255.2917,
+   "start_tc": "4:15.29",
+   "start_frame": 6127,
+   "frames": 48,
+   "duration": 2.0,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/map_table/final_string_low_cold.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "08.01"
+   ],
+   "note": "Locked off so the next shot registers.",
+   "see": "Low across a paper map on a table, no town names printed: a string between two pins, cold.",
+   "line": "08.01"
+  },
+  {
+   "id": "v2-08-02",
+   "start": 257.2917,
+   "start_tc": "4:17.29",
+   "start_frame": 6175,
+   "frames": 40,
+   "duration": 1.6667,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/map_table/final_string_low_amber.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "08.01"
+   ],
+   "note": "A straight cut between registered renders: the information crosses to Oregon.",
+   "see": "The same frame: the string carries the amber.",
+   "line": "08.01"
+  },
+  {
+   "id": "v2-08-03",
+   "start": 258.9583,
+   "start_tc": "4:18.95",
+   "start_frame": 6215,
+   "frames": 93,
+   "duration": 3.875,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/desert_road/final_day_response.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "08.02"
+   ],
+   "see": "Afternoon on the desert highway: patrol vehicles, unmarked and generic, light bars dark, moving fast toward us.",
+   "line": "08.02"
+  },
+  {
+   "id": "v2-08-04",
+   "start": 262.8333,
+   "start_tc": "4:22.83",
+   "start_frame": 6308,
+   "frames": 80,
+   "duration": 3.3333,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_door_afternoon.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "08.03"
+   ],
+   "note": "V2: 'Let the room go quiet.' Held through the 2.0 s pause. The first daylight at the house.",
+   "see": "The same front door by afternoon: standing open on a dim hall; nobody.",
+   "line": "08.03"
+  },
+  {
+   "id": "v2-08-05",
+   "start": 266.1667,
+   "start_tc": "4:26.16",
+   "start_frame": 6388,
+   "frames": 111,
+   "duration": 4.625,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/day_grid.html",
+    "mode": "found",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/day_grid.html",
+     "mode": "found",
+     "t0": 0.0,
+     "secs": 4.625,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "08.04"
+   ],
+   "note": "Elapsed days since 29 May 2025, not a length of confinement.",
+   "see": "521 small cold squares, one per day, grouped by month; the last one fills on 'seventeen now'; 521 beside it.",
+   "line": "08.04"
+  },
+  {
+   "id": "v2-08-06",
+   "start": 270.7917,
+   "start_tc": "4:30.79",
+   "start_frame": 6499,
+   "frames": 93,
+   "duration": 3.875,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_wide_afternoon.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "08.04"
+   ],
+   "note": "Nothing of the custody or the care is staged.",
+   "see": "The house by afternoon, wide, quiet; nobody in sight.",
+   "line": "08.04"
+  },
+  {
+   "id": "v2-08-07",
+   "start": 274.6667,
+   "start_tc": "4:34.66",
+   "start_frame": 6592,
+   "frames": 85,
+   "duration": 3.5417,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/desert_road/final_stop_bar.png",
+    "move": {
+     "push": 3
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [],
+   "voice": [
+    "08.05"
+   ],
+   "note": "Nothing about where he was before the stop is staged (the author's 08.05 wording).",
+   "see": "Close on a patrol vehicle's dark light bar against the late sky.",
+   "line": "08.05"
+  },
+  {
+   "id": "v2-08-08",
+   "start": 278.2083,
+   "start_tc": "4:38.20",
+   "start_frame": 6677,
+   "frames": 95,
+   "duration": 3.9583,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/desert_road/final_stop.png",
+    "move": {
+     "push": 2.0
+    },
+    "zoom": [
+     1.004,
+     1.02408
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "word",
+     "t0": 0.0,
+     "secs": 3.9583,
+     "in": 0.0,
+     "hash": "w=ONTARIO,%20OREGON&pos=c&out=3.208"
+    }
+   ],
+   "voice": [
+    "08.05"
+   ],
+   "note": "The place rises with the shot, as it is spoken. No mileage on screen.",
+   "see": "The traffic stop on a wide road at the edge of a town: a pickup pulled onto the shoulder, a patrol vehicle behind it, nobody visible.",
+   "line": "08.05"
+  },
+  {
+   "id": "v2-08-09",
+   "start": 282.1667,
+   "start_tc": "4:42.16",
+   "start_frame": 6772,
+   "frames": 206,
+   "duration": 8.5833,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/courtroom/final_wide.png",
+    "move": {
+     "push": 3.0
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "card",
+     "t0": 0.3,
+     "secs": 8.2833,
+     "in": 0.0,
+     "hash": "date=NOVEMBER%2010,%202026&text=Indicted%20on%20one%20count:%20transportation%20of%20a%20minor%20with%20intent%20to%20engage%20in%20criminal%20sexual%20activity&pos=cl"
+    }
+   ],
+   "voice": [
+    "08.06"
+   ],
+   "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket.",
+   "see": "A federal courtroom, empty, cold light from tall windows; the legal card rises over its dark wall.",
+   "line": "08.06"
+  },
+  {
+   "id": "v2-09-01",
+   "start": 290.75,
+   "start_tc": "4:50.75",
+   "start_frame": 6978,
+   "frames": 127,
+   "duration": 5.2917,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "return",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "return",
+     "t0": 0.0,
+     "secs": 5.2917,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "09.01"
+   ],
+   "note": "V2: 'Return to the article layout from chapter six.'",
+   "see": "Back to the article layout from chapter 06: the articles cold, every identifying detail masked.",
+   "line": "09.01"
+  },
+  {
+   "id": "v2-09-02",
+   "start": 296.0417,
+   "start_tc": "4:56.04",
+   "start_frame": 7105,
+   "frames": 95,
+   "duration": 3.9583,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "one",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "one",
+     "t0": 0.0,
+     "secs": 3.9583,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "09.02"
+   ],
+   "see": "One article alone.",
+   "line": "09.02"
+  },
+  {
+   "id": "v2-09-03",
+   "start": 300.0,
+   "start_tc": "5:00.00",
+   "start_frame": 7200,
+   "frames": 73,
+   "duration": 3.0417,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "share",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "share",
+     "t0": 0.0,
+     "secs": 3.0417,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "09.02"
+   ],
+   "see": "Cold lines go out from it to many small points across the ground.",
+   "line": "09.02"
+  },
+  {
+   "id": "v2-09-04",
+   "start": 303.0417,
+   "start_tc": "5:03.04",
+   "start_frame": 7273,
+   "frames": 133,
+   "duration": 5.5417,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "reach",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "reach",
+     "t0": 0.0,
+     "secs": 5.5417,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "09.03"
+   ],
+   "note": "'reached the family of a young player'.",
+   "see": "One of the lines turns amber and runs to one point; the others stay cold. The point is a plain cold-white mark for a household, never a person or an avatar.",
+   "line": "09.03"
+  },
+  {
+   "id": "v2-09-05",
+   "start": 308.5833,
+   "start_tc": "5:08.58",
+   "start_frame": 7406,
+   "frames": 80,
+   "duration": 3.3333,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/articles.html",
+    "mode": "sender",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/articles.html",
+     "mode": "sender",
+     "t0": 0.0,
+     "secs": 3.3333,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "09.04"
+   ],
+   "see": "The amber line traced back from that point to its source: her amber dot; the dateline reads OCTOBER 2026.",
+   "line": "09.04"
+  },
+  {
+   "id": "v2-09-06",
+   "start": 311.9167,
+   "start_tc": "5:11.91",
+   "start_frame": 7486,
+   "frames": 72,
+   "duration": 3.0,
+   "source": {
+    "kind": "gfx",
+    "page": "gfx/black.html",
+    "mode": "main",
+    "in": 0.0,
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ]
+   },
+   "layers": [
+    {
+     "page": "gfx/black.html",
+     "mode": "main",
+     "t0": 0.0,
+     "secs": 3.0,
+     "in": 0.0,
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [],
+   "note": "V2's own direction: 'Cut to black. Hold three seconds. No spoken sign-off.' A straight cut, the only black in the film, held 3.0 s to the end.",
+   "see": "Black.",
+   "line": "09.04"
+  }
+ ],
+ "voice": [
+  {
+   "id": "01.01",
+   "start": 1.0,
+   "speech": 7.206,
+   "end": 8.656,
+   "text": "A Utah teenager was missing for 521 days. She found help through someone she met playing Among Us.",
+   "file": "audio/vo/scratch/v2/01_01.wav"
+  },
+  {
+   "id": "01.02",
+   "start": 8.656,
+   "speech": 10.246,
+   "end": 19.352,
+   "text": "On November first, 2026, the FBI listened in on a video call. The missing teenager was talking to the mother of the player she'd met online.",
+   "file": "audio/vo/scratch/v2/01_02.wav"
+  },
+  {
+   "id": "01.03",
+   "start": 19.352,
+   "speech": 4.966,
+   "end": 24.768,
+   "text": "How did a conversation between two kids in a game get all the way to the FBI?",
+   "file": "audio/vo/scratch/v2/01_03.wav"
+  },
+  {
+   "id": "01.04",
+   "start": 24.768,
+   "speech": 2.997,
+   "end": 28.965,
+   "text": "To follow it, you need to know what happened to her phones.",
+   "file": "audio/vo/scratch/v2/01_04.wav"
+  },
+  {
+   "id": "01.04h",
+   "start": 28.965,
+   "speech": 0.0,
+   "end": 30.165,
+   "hold": 1.2
+  },
+  {
+   "id": "02.01",
+   "start": 30.165,
+   "speech": 7.036,
+   "end": 37.651,
+   "text": "On May 29th, 2025, a fifteen-year-old girl in Utah sent her mother a goodnight text.",
+   "file": "audio/vo/scratch/v2/02_01.wav"
+  },
+  {
+   "id": "02.02",
+   "start": 37.651,
+   "speech": 4.057,
+   "end": 42.158,
+   "text": "Her mother later recalled the words. “I love you, Mama. Goodnight.”",
+   "file": "audio/vo/scratch/v2/02_02.wav"
+  },
+  {
+   "id": "02.03",
+   "start": 42.158,
+   "speech": 2.836,
+   "end": 45.444,
+   "text": "She remembered the time, too. Nine forty-four.",
+   "file": "audio/vo/scratch/v2/02_03.wav"
+  },
+  {
+   "id": "02.04",
+   "start": 45.444,
+   "speech": 7.589,
+   "end": 53.483,
+   "text": "Eight minutes later, she said, her daughter's phone shut off. At ten thirty-seven, she said, data was used on that line.",
+   "file": "audio/vo/scratch/v2/02_04.wav"
+  },
+  {
+   "id": "02.05",
+   "start": 53.483,
+   "speech": 1.898,
+   "end": 55.831,
+   "text": "By morning, her daughter was gone.",
+   "file": "audio/vo/scratch/v2/02_05.wav"
+  },
+  {
+   "id": "02.06",
+   "start": 55.831,
+   "speech": 5.916,
+   "end": 62.197,
+   "text": "Some of her things were packed. Her Xbox was missing. Her jacket was lying in the driveway.",
+   "file": "audio/vo/scratch/v2/02_06.wav"
+  },
+  {
+   "id": "02.07",
+   "start": 62.197,
+   "speech": 8.594,
+   "end": 71.241,
+   "text": "A deputy went straight to the house, the sheriff later said. His office alerted other agencies and helped organize searches by drone.",
+   "file": "audio/vo/scratch/v2/02_07.wav"
+  },
+  {
+   "id": "02.08",
+   "start": 71.241,
+   "speech": 4.166,
+   "end": 76.607,
+   "text": "The answer to what happened to her phone would come from the girl herself.",
+   "file": "audio/vo/scratch/v2/02_08.wav"
+  },
+  {
+   "id": "03.01",
+   "start": 76.607,
+   "speech": 10.218,
+   "end": 87.275,
+   "text": "She told investigators she'd met a man online that May. His name was Adam Hunter Harmel. He lived in Huntington, a small town in eastern Oregon.",
+   "file": "audio/vo/scratch/v2/03_01.wav"
+  },
+  {
+   "id": "03.02",
+   "start": 87.275,
+   "speech": 9.442,
+   "end": 97.167,
+   "text": "Federal prosecutors say Harmel drove from Oregon to Utah to pick her up. On the way back, according to her account, he threw her phone into a river.",
+   "file": "audio/vo/scratch/v2/03_02.wav"
+  },
+  {
+   "id": "03.03",
+   "start": 97.167,
+   "speech": 4.628,
+   "end": 102.245,
+   "text": "When they reached the house in Huntington, she said, Harmel told her she couldn't leave.",
+   "file": "audio/vo/scratch/v2/03_03.wav"
+  },
+  {
+   "id": "03.04",
+   "start": 102.245,
+   "speech": 10.144,
+   "end": 113.589,
+   "text": "Prosecutors say Harmel confined her in the basement, beat her and sexually assaulted her. She described sleeping up against a wall, with Harmel beside her.",
+   "file": "audio/vo/scratch/v2/03_04.wav"
+  },
+  {
+   "id": "04.01",
+   "start": 113.589,
+   "speech": 6.063,
+   "end": 120.102,
+   "text": "In August of 2025, the FBI's Salt Lake City office learned of the disappearance.",
+   "file": "audio/vo/scratch/v2/04_01.wav"
+  },
+  {
+   "id": "04.02",
+   "start": 120.102,
+   "speech": 4.709,
+   "end": 125.261,
+   "text": "By December, her details were in national missing persons databases.",
+   "file": "audio/vo/scratch/v2/04_02.wav"
+  },
+  {
+   "id": "04.03",
+   "start": 125.261,
+   "speech": 1.561,
+   "end": 127.272,
+   "text": "Then May came around again.",
+   "file": "audio/vo/scratch/v2/04_03.wav"
+  },
+  {
+   "id": "04.04",
+   "start": 127.272,
+   "speech": 8.267,
+   "end": 135.989,
+   "text": "Back in Utah, people gathered for a vigil. A year had passed since that goodnight text. Every reported sighting had come to nothing.",
+   "file": "audio/vo/scratch/v2/04_04.wav"
+  },
+  {
+   "id": "04.05",
+   "start": 135.989,
+   "speech": 7.915,
+   "end": 145.104,
+   "text": "By then, a stranger could go online and read about that night in detail, right down to the minute she texted her mother goodnight.",
+   "file": "audio/vo/scratch/v2/04_05.wav"
+  },
+  {
+   "id": "05.01",
+   "start": 145.104,
+   "speech": 4.581,
+   "end": 150.135,
+   "text": "At some point, according to prosecutors, Harmel gave her another phone.",
+   "file": "audio/vo/scratch/v2/05_01.wav"
+  },
+  {
+   "id": "05.02",
+   "start": 150.135,
+   "speech": 4.169,
+   "end": 154.754,
+   "text": "It had no cellular service. To get online, she needed Wi-Fi.",
+   "file": "audio/vo/scratch/v2/05_02.wav"
+  },
+  {
+   "id": "05.03",
+   "start": 154.754,
+   "speech": 7.29,
+   "end": 162.494,
+   "text": "Prosecutors say that was one of the ways he controlled who she could reach. We don't know how often she had the phone to herself.",
+   "file": "audio/vo/scratch/v2/05_03.wav"
+  },
+  {
+   "id": "05.04",
+   "start": 162.494,
+   "speech": 4.066,
+   "end": 167.01,
+   "text": "In October 2026, she was online, playing Among Us.",
+   "file": "audio/vo/scratch/v2/05_04.wav"
+  },
+  {
+   "id": "05.05",
+   "start": 167.01,
+   "speech": 9.452,
+   "end": 176.912,
+   "text": "It's a game where a crew tries to figure out who's secretly working against them. To do that, players can talk to each other, even if they've never met.",
+   "file": "audio/vo/scratch/v2/05_05.wav"
+  },
+  {
+   "id": "05.06",
+   "start": 176.912,
+   "speech": 2.235,
+   "end": 179.597,
+   "text": "She met another young player in the game.",
+   "file": "audio/vo/scratch/v2/05_06.wav"
+  },
+  {
+   "id": "05.07",
+   "start": 179.597,
+   "speech": 2.911,
+   "end": 183.708,
+   "text": "Their conversation continued on a different app.",
+   "file": "audio/vo/scratch/v2/05_07.wav"
+  },
+  {
+   "id": "06.01",
+   "start": 183.708,
+   "speech": 10.188,
+   "end": 194.346,
+   "text": "Local reporting on the federal complaint describes what she told the other player there. She was at a man's house in Oregon, and he was holding her against her will.",
+   "file": "audio/vo/scratch/v2/06_01.wav"
+  },
+  {
+   "id": "06.02",
+   "start": 194.346,
+   "speech": 2.837,
+   "end": 197.633,
+   "text": "She also shared some news articles with the family.",
+   "file": "audio/vo/scratch/v2/06_02.wav"
+  },
+  {
+   "id": "06.03",
+   "start": 197.633,
+   "speech": 3.277,
+   "end": 201.36,
+   "text": "They were about a fifteen-year-old who'd gone missing in Utah.",
+   "file": "audio/vo/scratch/v2/06_03.wav"
+  },
+  {
+   "id": "06.04",
+   "start": 201.36,
+   "speech": 3.144,
+   "end": 206.104,
+   "text": "The person sending them was the girl in the stories.",
+   "file": "audio/vo/scratch/v2/06_04.wav"
+  },
+  {
+   "id": "06.04h",
+   "start": 206.104,
+   "speech": 0.0,
+   "end": 207.104,
+   "hold": 1.0
+  },
+  {
+   "id": "06.05",
+   "start": 207.104,
+   "speech": 10.701,
+   "end": 219.005,
+   "text": "The other player's mother got involved. She spoke with the teenager and contacted the FBI. On November first, agents received a tip about where the girl might be.",
+   "file": "audio/vo/scratch/v2/06_05.wav"
+  },
+  {
+   "id": "07.01",
+   "start": 219.005,
+   "speech": 5.032,
+   "end": 224.487,
+   "text": "The articles described a real disappearance. But anyone could have sent those links.",
+   "file": "audio/vo/scratch/v2/07_01.wav"
+  },
+  {
+   "id": "07.02",
+   "start": 224.487,
+   "speech": 1.916,
+   "end": 226.853,
+   "text": "How could they tell who was sending them?",
+   "file": "audio/vo/scratch/v2/07_02.wav"
+  },
+  {
+   "id": "07.03",
+   "start": 226.853,
+   "speech": 6.899,
+   "end": 234.202,
+   "text": "That's where the other player's mother came in again. She got on a video call with the teenager while the FBI listened.",
+   "file": "audio/vo/scratch/v2/07_03.wav"
+  },
+  {
+   "id": "07.04",
+   "start": 234.202,
+   "speech": 7.338,
+   "end": 241.99,
+   "text": "The girl spoke about Harmel. She described the trip from Utah. She told them about the house and what had happened to her there.",
+   "file": "audio/vo/scratch/v2/07_04.wav"
+  },
+  {
+   "id": "07.05",
+   "start": 241.99,
+   "speech": 4.626,
+   "end": 247.066,
+   "text": "According to reporting on the complaint, she also showed them something on camera.",
+   "file": "audio/vo/scratch/v2/07_05.wav"
+  },
+  {
+   "id": "07.06",
+   "start": 247.066,
+   "speech": 2.463,
+   "end": 249.979,
+   "text": "A knife she said Harmel kept under his pillow.",
+   "file": "audio/vo/scratch/v2/07_06.wav"
+  },
+  {
+   "id": "07.07",
+   "start": 249.979,
+   "speech": 4.132,
+   "end": 255.311,
+   "text": "The mother took pictures of the call and shared them with investigators.",
+   "file": "audio/vo/scratch/v2/07_07.wav"
+  },
+  {
+   "id": "08.01",
+   "start": 255.311,
+   "speech": 3.199,
+   "end": 258.96,
+   "text": "The FBI passed information to police in Oregon.",
+   "file": "audio/vo/scratch/v2/08_01.wav"
+  },
+  {
+   "id": "08.02",
+   "start": 258.96,
+   "speech": 3.438,
+   "end": 262.848,
+   "text": "That same day, officers went to the house in Huntington.",
+   "file": "audio/vo/scratch/v2/08_02.wav"
+  },
+  {
+   "id": "08.03",
+   "start": 262.848,
+   "speech": 1.31,
+   "end": 266.158,
+   "text": "They found her alive.",
+   "file": "audio/vo/scratch/v2/08_03.wav"
+  },
+  {
+   "id": "08.04",
+   "start": 266.158,
+   "speech": 8.04,
+   "end": 274.648,
+   "text": "She was seventeen now. Troopers took her into protective custody, Oregon State Police said, and she received medical care.",
+   "file": "audio/vo/scratch/v2/08_04.wav"
+  },
+  {
+   "id": "08.05",
+   "start": 274.648,
+   "speech": 7.08,
+   "end": 282.178,
+   "text": "Police arrested Harmel the same day, during a traffic stop in Ontario, Oregon, about thirty miles away.",
+   "file": "audio/vo/scratch/v2/08_05.wav"
+  },
+  {
+   "id": "08.06",
+   "start": 282.178,
+   "speech": 7.371,
+   "end": 290.749,
+   "text": "Nine days later, a federal grand jury in Utah indicted him. He's presumed innocent unless proven guilty.",
+   "file": "audio/vo/scratch/v2/08_06.wav"
+  },
+  {
+   "id": "09.01",
+   "start": 290.749,
+   "speech": 4.847,
+   "end": 296.046,
+   "text": "For seventeen months, people had been looking for a girl who disappeared from Utah.",
+   "file": "audio/vo/scratch/v2/09_01.wav"
+  },
+  {
+   "id": "09.02",
+   "start": 296.046,
+   "speech": 6.545,
+   "end": 303.041,
+   "text": "Usually, when someone shares a story about a missing child, they're hoping it'll reach somebody who's seen her.",
+   "file": "audio/vo/scratch/v2/09_02.wav"
+  },
+  {
+   "id": "09.03",
+   "start": 303.041,
+   "speech": 5.09,
+   "end": 308.581,
+   "text": "This time, one of those stories reached the family of a young player she'd met in a game.",
+   "file": "audio/vo/scratch/v2/09_03.wav"
+  },
+  {
+   "id": "09.04",
+   "start": 308.581,
+   "speech": 3.139,
+   "end": 314.72,
+   "text": "And the girl they were looking for was the one who sent it.",
+   "file": "audio/vo/scratch/v2/09_04.wav"
+  }
+ ],
+ "warnings": [
+  "v2-01-01: MISSING no frame for lake_town/porch_night (a dark slate with its id)",
+  "v2-01-03: MISSING no frame for call_room/wide (a dark slate with its id)",
+  "v2-01-04: MISSING no frame for call_room/listen (a dark slate with its id)",
+  "v2-01-05: MISSING no frame for basement_room/call (a dark slate with its id)",
+  "v2-01-06: MISSING no frame for gamer_room/parent_call (a dark slate with its id)",
+  "v2-01-09: MISSING no frame for relay_void/phones_00 (a dark slate with its id)",
+  "v2-01-10: MISSING no frame for relay_void/phones_01 (a dark slate with its id)",
+  "v2-02-01: MISSING no frame for lake_town/street_night (a dark slate with its id)",
+  "v2-02-02: MISSING no frame for lake_town/window_night (a dark slate with its id)",
+  "v2-02-03: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
+  "v2-02-04: MISSING no frame for relay_void/phone_one_on (a dark slate with its id)",
+  "v2-02-05: MISSING no frame for relay_void/phone_one_off (a dark slate with its id)",
+  "v2-02-07: MISSING no frame for girl_room/doorway_dawn_packed (a dark slate with its id)",
+  "v2-02-08: MISSING no frame for girl_room/console_dawn (a dark slate with its id)",
+  "v2-02-09: MISSING no frame for lake_town/driveway_dawn_car0 (a dark slate with its id)",
+  "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
+  "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
+  "v2-02-12: MISSING no frame for relay_void/phone_one_off (a dark slate with its id)",
+  "v2-02-13: MISSING no frame for girl_room/window_dawn (a dark slate with its id)",
+  "v2-03-10: MISSING no frame for basement_room/wall (a dark slate with its id)",
+  "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
+  "v2-04-06: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
+  "v2-04-07: MISSING no frame for lake_town/porch_night (a dark slate with its id)",
+  "v2-05-02: MISSING no frame for relay_void/phones_00 (a dark slate with its id)",
+  "v2-05-03: MISSING no frame for basement_room/phone_on (a dark slate with its id)",
+  "v2-05-04: MISSING no frame for basement_room/phone_on (a dark slate with its id)",
+  "v2-05-06: MISSING no frame for basement_room/phone_dark (a dark slate with its id)",
+  "v2-06-01: MISSING no frame for gamer_room/screen (a dark slate with its id)",
+  "v2-06-04: MISSING no frame for gamer_room/table (a dark slate with its id)",
+  "v2-06-07: MISSING no frame for gamer_room/parent (a dark slate with its id)",
+  "v2-06-10: MISSING no frame for call_room/speaker (a dark slate with its id)",
+  "v2-07-01: MISSING no frame for call_room/wide (a dark slate with its id)",
+  "v2-07-03: MISSING no frame for gamer_room/parent_call (a dark slate with its id)",
+  "v2-07-04: MISSING no frame for basement_room/call (a dark slate with its id)",
+  "v2-07-05: MISSING no frame for call_room/listen (a dark slate with its id)",
+  "v2-07-06: MISSING no frame for basement_room/call_wide (a dark slate with its id)",
+  "v2-07-09: MISSING no frame for call_room/over (a dark slate with its id)",
+  "v2-07-10: MISSING no frame for basement_room/call (a dark slate with its id)",
+  "v2-07-11: MISSING gfx/split_frame.html ends: no frame frames/raw/gamer_room/parent_call.png (a dark slate with its id)"
+ ]
+}

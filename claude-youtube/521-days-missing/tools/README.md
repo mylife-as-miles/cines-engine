@@ -41,13 +41,23 @@ rendered by a separate process (`assemble.py _shot <id>`), so a failure names it
 
 ```
 {"film": "521 Days Missing", "name": "cut",                 name: the outputs' names (EDL_<name>, <name>.mp4 ...)
+ "voice": "audio/vo/scratch/v2/lines.json",                   the narration's lines file and takes (none: V1's)
+ "timing": "audio/vo/timing_v2.json",                         optional: the clock's durations and pauses
+ "slates": true,                                              optional: a rough cut (missing shots are id slates)
  "lines": {"from": "01.01", "to": "12.08"},                   or a list of line ids, in order
  "head": 0.6, "holds": {"03.02": 1.5}, "tail": 0.0,           silence before the first line / after a line / at the end
  "shots": [ {shot}, ... ]}
 ```
 
-The voice clock comes from `audio/vo/scratch/lines.json` (each line's `duration` and `pause_after`): a line starts
-where the one before it ended (speech, then pause, then any hold). Re-voicing a line re-times the cut by itself.
+The voice clock comes from the cut's `voice` lines file (each line's `duration` and `pause_after`; a cut with no
+`voice` uses V1's `audio/vo/scratch/lines.json`), or, when the cut names a `timing` file (entries `id`, `dur`,
+`pause_after`), from that file's durations and pauses, the takes still coming from the voice file's folder (a duration
+that differs from the lines file's is reported). A line starts where the one before it ended (speech, then pause, then
+any hold). Re-voicing a line re-times the cut by itself. V2 is timed on `audio/vo/timing_v2.json` and its takes in
+`audio/vo/scratch/v2/`.
+
+A shot whose frame, pins or graphic does not exist renders as a plain dark ground; in a cut with `"slates": true` (a
+rough cut) as a flat dark slate with the shot's id small in its top left corner, a work marker for the editor.
 
 A shot:
 
@@ -64,6 +74,7 @@ A shot:
 | `tex_gain`, `page_gain`, `glow` | A screen's backlight (linear gain on its face), a page's exposure (default 1.6), `{"sigma_px", "gain"}` spill past the face. |
 | `photo`, `grade` | photo: the image path; `grade` archive (default) or none. |
 | `gfx`, `mode`, `in`, `plan` | gfx: `gfx/<gfx>.html` drawn full frame over the dark ground from `in` seconds of its own clock. |
+| `needs` | gfx: the plates a page draws by itself (split_frame), each a path or a list of alternatives; the shot is missing until one of each exists. `make_cut.py` fills it from `gfx/data/split_frame.json`. |
 | `layers` | Story type and graphics over the shot (below). |
 | `note`, `see`, `line`, `hero`, `to` | Carried into the edit list for reading. |
 
@@ -104,12 +115,16 @@ over a plate; fill it for a full-frame or screen page. Look at stills first:
 
 ## make_cut
 
-`$GFX tools/make_cut.py [--plan design/shotplan.json] [--overrides design/edit/overrides.json] [--out design/edit/cut.json]`.
+`$GFX tools/make_cut.py [--plan design/shotplan.json] [--overrides design/edit/overrides.json] [--out design/edit/cut.json] [--slates]`.
+V2: `$GFX tools/make_cut.py --plan design/shotplan_v2.json --out design/edit/cut_v2.json --slates`. The plan's `plates`
+map (`{"v2-03-02": "lake_town/final_porch_night"}`) names each shot's render, and its `voice` (and `timing`, or by
+default `audio/vo/timing_<name>.json` when that exists) is copied into the cut, so the cut is timed on its own narration.
 The plan's shape and how each field maps are in its docstring. The cut's narration runs whole chapters, from the first
 shot's chapter to the last shot's (or the plan's own `"lines"`), so a chapter's last line is never dropped. Hand changes go in `design/edit/overrides.json`, by
 shot id, applied last (a value replaces a field, `null` removes it, `"drop": true` removes the shot, `"add_layers"`
 appends layers), so a new plan does not lose them. The output is the same for the same inputs. Shots whose frame, pins
-or graphic do not exist yet are listed and kept: `assemble.py` renders each as a plain dark ground with nothing on it.
+or graphic do not exist yet are listed and kept: `assemble.py` renders each as a plain dark ground with nothing on it
+(with `--slates`, a dark slate carrying the shot id).
 
 ## What is cached where
 

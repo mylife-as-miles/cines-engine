@@ -1,0 +1,74 @@
+{
+  "stage": "courtroom",
+  "date": "2026-12-20",
+  "status": "done: three finals at 1280x720 / 64 spp, each with its graded frame from shoot.py",
+  "renders_used": 5,
+  "code_changed": true,
+  "files": [
+    "scenes/stages/courtroom.py",
+    "scenes/stages/courtroom_set.py",
+    "scenes/stages/courtroom_mats.py"
+  ],
+  "cameras": [
+    {
+      "name": "wide",
+      "beat": "ch10 10-03 / 10-13 (+ story type), also cut into ch03 03-10 and ch08 08-16: the empty courtroom from the back of the gallery",
+      "variant": "side aisle behind the last row, 26 mm, f/8, exposure -1.0",
+      "final": "out/stages/courtroom/final_wide.png",
+      "graded": "out/stages/courtroom/final_wide_graded.png"
+    },
+    {
+      "name": "bench",
+      "beat": "ch10 10-05 (+ legal step NOV 4 - FIRST APPEARANCE), fallback for 10-04: the judge's bench and empty chair, low",
+      "variant": "from the well's left below the cap, 45 mm, f/4, exposure -1.5",
+      "final": "out/stages/courtroom/final_bench.png",
+      "graded": "out/stages/courtroom/final_bench_graded.png"
+    },
+    {
+      "name": "table",
+      "beat": "ch10 10-11: the empty defence table and chair, the bench soft beyond",
+      "variant": "aisle behind the bar, 50 mm, f/1.8, exposure -1.5",
+      "final": "out/stages/courtroom/final_table.png",
+      "graded": "out/stages/courtroom/final_table_graded.png"
+    }
+  ],
+  "previews_kept": [
+    "out/stages/courtroom/p3_wide_graded.png",
+    "out/stages/courtroom/p3_bench_graded.png",
+    "out/stages/courtroom/p3_table_graded.png"
+  ],
+  "changes": [
+    "Rebuilt from the last film's courtroom (read-only): its dock, three-judge bench, facing counsel desks and the blank emblem field are gone. A single judge's bench on a dais, a witness box, a twelve-seat jury box, two counsel tables facing the bench, a lectern, a closed bar with gates and four rows of gallery pews make it read as a US federal district courtroom. No seal, no flag, no text, no people.",
+    "Re-lit: a low cold November sun (elevation 17, azimuth 20) only through three steel-framed windows on the right wall with roller shades part-lowered, an emission sky beyond, a sky fill behind each window, four recessed cans over the bench (the rest off), a washer on the back wall and thin haze. The window bars' shadows cross the well, the bench fascia and the back wall.",
+    "A fourth window over the gallery (shade fully down, out of frame) lifts the pews and the left wall out of black in the wide.",
+    "Walnut millwork darkened to (0.07, 0.053, 0.04) with a stronger, wider grain (contrast 0.5, 11 mm rings) and a satin coat, so it reads as wood, not pale laminate, through the grade.",
+    "Exposure: base -1.5, wide -1.0; no clipped pixels in any graded final.",
+    "Camera work from blockout checks (projection and sun ray-casts): the lectern moved off the table camera's line to the judge's chair; the table front boards turned to face the bench; the defence folders moved to the table's far end, seen in the wide, out of the table close."
+  ],
+  "weaknesses": [
+    "The chairs (judge, counsel, jury, clerk) are all scaled instances of the one prop-library office chair; the judge's chair, close in the bench camera, is an ordinary high-back office chair rather than a judge's chair.",
+    "The grade desaturates the walnut to a cool grey, so the millwork reads as grey wood rather than brown; the grain shows on the bench fascia and the table top but is faint at distance.",
+    "The downlight cones in the haze over the bench look slightly theatrical in the wide.",
+    "The lectern stands off-centre (right of the aisle) to clear the table camera's line to the judge's chair; a real courtroom would centre it.",
+    "In the wide, the left wall's pilaster makes a dark band over the left 9 % of the frame.",
+    "The upper left of the table close is a large dark area (the back wall in shadow): moody but empty.",
+    "final_bench was rendered before the defence folders moved; the folders are behind that camera, so the frame matches the code."
+  ],
+  "helper_issues": [
+    "At the start of the run the root volume had 9.7 MB free (under the brief's 1 GB stop line), so nothing was rendered until it recovered to 12-13 GB. Nothing of anyone else's was deleted.",
+    "The render lock queue was 10-13 shoot.py jobs deep: preview 3 waited 2316 s and the finals waited 3323 s for the lock against about 90-500 s of rendering.",
+    "No corners file: this stage has no screen or page to composite."
+  ],
+  "render_calls": [
+    "p1 wide,bench,table 960x540/24",
+    "p2 wide,bench,table 960x540/24",
+    "p3 wide,bench,table 960x540/24",
+    "final wide,bench,table 1280x720/64",
+    "final wide,table 1280x720/64 (after moving the defence folders)"
+  ],
+  "measured": {
+    "wide": "graded mean 28.7/255, median 19.3, p99.5 148, 0 clipped px",
+    "bench": "graded mean 38.3, median 30.7, p99.5 126, 0 clipped",
+    "table": "graded mean 36.5, median 26.3, p99.5 144, 0 clipped"
+  }
+}

@@ -1,0 +1,309 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>articles</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"InterD";src:url("fonts/InterDisplay-Regular.otf");font-weight:400}
+html,body{margin:0;background:#05070a}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE ARTICLES of "521 Days Missing" (V2 shot plan: graphics, "articles"): the article layout chapters 2, 3 and 4 come
+// back to. Short excerpts of real coverage of the disappearance, published before October 2026 and quoted exactly
+// (gfx/data/articles.json, which records each excerpt's outlet, date and title words), typeset as plain article cards on
+// the film's dark ground: the date line in tracked capitals, the headline in Archivo sentence case, the body in a plain
+// text face, cold ink. No masthead, logo, outlet name, byline, URL or label of any kind.
+// Masking: every name of the girl and her family and the town is a token in the data ({N}, {T}); the page draws each
+// as a visible soft mask, a blurred cold smudge of one generic width per kind, never real letters under a blur. The
+// photo slot is a masked panel (a blurred cold field with nothing in it). No username, address or search term is set.
+// Amber only on her dot and the one line that reaches the household (share, reach, sender); everything else is cold.
+// Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; optional window.PLAN; window.setBG
+// (ignored). Opaque, full frame, its own fine grain. Every move is drawn here (a full-frame graphic gets no move from
+// the assembler): constant rate in log zoom over the shot's planned length (PLAN.dur overrides it).
+//
+// Modes (V2 shot, line, planned length, move):
+//   coverage  v2-04-08 04.05 4.7 s  drift left 2 %: four articles overlapping, the December 2025 piece in front
+//   minute    v2-04-09 04.05 4.5 s  push 3 %: closer on the front article; a pale cold line draws under 9:44 p.m. as
+//                                   "minute" is spoken (PLAN.at, 0.95 s)
+//   read      v2-06-05 06.03 3.7 s  push 2 %: one article (August 8, 2025) alone; pale marks draw under 15-year-old,
+//                                   missing and Utah as spoken (PLAN.marks [0.5, 1.95, 2.55])
+//   date      v2-06-06 06.04 5.7 s  static: the same article held on its date line; at PLAN.turn (3.64 s, 0.5 s after
+//                                   the line) the date sinks and OCTOBER 2026 rises in its place
+//   return    v2-09-01 09.01 5.3 s  push 2 %: the layout again, the August article in front, every detail masked
+//   one       v2-09-02 09.02 3.9 s  static: that article alone
+//   share     v2-09-03 09.02 3.1 s  pull back 4 %: from a small dot at its edge, cold lines go out to many small points
+//                                   across the ground (from 0.25 s, "hoping")
+//   reach     v2-09-04 09.03 5.5 s  push 2 %: one line turns amber from the dot and runs to one point, a plain cold-white
+//                                   mark for a household, arriving on "family" (PLAN.reach 1.55 s, 0.7 s to run)
+//   sender    v2-09-05 09.04 3.3 s  push 2 %: closer: the amber line traced back from that point to its source, the
+//                                   dot, which lights amber (1.6 s); the date line turns to OCTOBER 2026 (PLAN.turn 1.95 s)
+// Data: data/articles.json (or #data=<file>). The words in {braces} that are not tokens are the only ones ever marked.
+const W = 1920, H = 1080, FPS = 24;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a)), sm = u => (u = cl(u), u * u * (3 - 2 * u));
+const oCubic = u => 1 - Math.pow(1 - cl(u), 3), iQuad = u => cl(u) * cl(u);
+const glide = x => { x = cl(x); return Math.sqrt(x) * x * x * (0.4 - 4 * x / 7 + 2 * x * x / 9) / (0.4 - 4 / 7 + 2 / 9); };
+function bez(x1, y1, x2, y2) { const Bz = (a, b, u) => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
+  return x => { x = cl(x); let lo = 0, hi = 1, u = x; for (let i = 0; i < 24; i++) { if (Bz(x1, x2, u) < x) lo = u; else hi = u; u = (lo + hi) / 2; } return Bz(y1, y2, u); }; }
+const ENTER = bez(.2, .8, .2, 1);
+const PL = () => window.PLAN || {};
+const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
+const GND = [5, 7, 10], INK = [236, 239, 243], COLD = [196, 212, 228], AMBER = [255, 178, 74], CARD = [12, 16, 22];
+const rgba = (c, a) => `rgba(${c.join(',')},${(+a).toFixed(4)})`;
+
+// ---- type ---------------------------------------------------------------------------------------------------------
+const CW = 900, PAD = 52;                             // a card's width and padding (world px at scale 1)
+const ST = {
+  date: { fam: 'Archivo', w: 400, size: 26, track: 0.14 },
+  head: { fam: 'Archivo', w: 500, size: 44, track: 0, lead: 1.2 },
+  body: { fam: 'InterD', w: 400, size: 27, track: 0, lead: 1.5 },
+};
+const MASKW = { N: 3.7, T: 3.9 };                     // a mask's generic width in ems of its line, per kind
+function setF(g, st) { g.font = `${st.w} ${st.size}px ${st.fam}`; g.letterSpacing = `${(st.size * st.track).toFixed(2)}px`; }
+const tw = (g, s, st) => (setF(g, st), g.measureText(s).width - st.size * st.track);
+
+// text -> words; a word is a run of atoms with no space between them (a mask and its "'s" stay together); an atom is
+// text, a mask ({N}, {T}) or a markable word ({9:44 p.m.})
+function words(s) {
+  const out = []; let cur = [];
+  for (const m of s.matchAll(/\{[^}]*\}|\s+|[^\s{]+/g)) {
+    const a = m[0];
+    if (/^\s+$/.test(a)) { if (cur.length) out.push(cur); cur = []; continue; }
+    if (a[0] === '{') { const k = a.slice(1, -1); cur.push(MASKW[k] ? { mask: k } : { text: k, mark: k }); }
+    else cur.push({ text: a });
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+// lays a paragraph into lines no wider than maxW; returns items [{kind, x, y, w, text, mark}] and the new y
+function setPara(g, s, st, x0, y, maxW, items) {
+  const sp = (setF(g, st), g.measureText(' ').width), ws = words(s).map(wd => {
+    let w = 0; const at = wd.map(a => { const aw = a.mask ? MASKW[a.mask] * st.size : tw(g, a.text, st); const r = { ...a, dx: w, w: aw }; w += aw; return r; });
+    return { at, w };
+  });
+  let line = [], lw = 0; const lh = st.size * st.lead;
+  const flush = () => { if (!line.length) return; const base = y + st.size * 0.78;
+    for (const it of line) for (const a of it.atoms) items.push({ ...a, x: x0 + it.x + a.dx, y: base, st });
+    y += lh; line = []; lw = 0; };
+  for (const wd of ws) {
+    const x = line.length ? lw + sp : 0;
+    if (line.length && x + wd.w > maxW) flush();
+    const xx = line.length ? lw + sp : 0; line.push({ atoms: wd.at, x: xx }); lw = xx + wd.w;
+  }
+  flush();
+  return y;
+}
+
+// ---- a card -------------------------------------------------------------------------------------------------------
+// laid out once: {h, items, marks: {word: {x0, x1, y, size}}, dateAt: [x, y]}; drawn from a 2x cache (text, masks,
+// photo panel); the date line is drawn live (it turns), the fill and the marks too
+let DATA = null; const CARDS = {};
+const SCALE = 2;
+function layoutCard(id) {
+  const c = DATA.cards[id], g = document.createElement('canvas').getContext('2d'), items = [];
+  let y = PAD;
+  const dateAt = [PAD, y + ST.date.size * 0.72];
+  y += ST.date.size * 0.72 + 24;
+  y = setPara(g, c.headline, ST.head, PAD, y, CW - 2 * PAD, items);
+  y += 18;
+  let photo = null;
+  if (c.photo) { photo = [PAD, y, CW - 2 * PAD, 210]; y += 210 + 30; }
+  c.paras.forEach((p, i) => { if (i) y += 14; y = setPara(g, p, ST.body, PAD, y, CW - 2 * PAD, items); });
+  const h = y + PAD - 10, marks = {};
+  for (const it of items) if (it.mark) marks[it.mark] = { x0: it.x, x1: it.x + it.w, y: it.y + it.st.size * 0.2, size: it.st.size };
+  return { id, h, items, marks, photo, dateAt, date: c.dateline };
+}
+// a mask: a soft cold smudge where the word was, as if the letters had been blurred away; one generic shape (x-height
+// body, two ascender bumps), the same for every name, so nothing of the word's length or shape survives
+function drawMask(g, x, y, w, st) {
+  const s = st.size, xh = s * 0.52;
+  g.save(); g.filter = `blur(${(s * 0.15).toFixed(1)}px)`;
+  g.fillStyle = rgba(COLD, 0.36); g.beginPath(); g.roundRect(x + s * 0.06, y - xh, w - s * 0.12, xh, xh * 0.3); g.fill();
+  g.fillStyle = rgba(COLD, 0.24); g.beginPath(); g.roundRect(x + s * 0.06, y - s * 0.72, s * 0.32, s * 0.72, s * 0.12); g.fill();
+  g.beginPath(); g.roundRect(x + w * 0.58, y - s * 0.7, s * 0.26, s * 0.7, s * 0.1); g.fill();
+  g.fillStyle = rgba(INK, 0.10); g.fillRect(x + s * 0.2, y - xh * 0.8, w - s * 0.4, xh * 0.55);
+  g.restore();
+}
+// the photo slot: a masked panel, a blurred cold field with nothing in it
+function drawPhoto(g, [x, y, w, h]) {
+  g.save();
+  const gr = g.createLinearGradient(x, y, x, y + h); gr.addColorStop(0, rgba(COLD, 0.13)); gr.addColorStop(1, rgba(COLD, 0.06));
+  g.fillStyle = gr; g.fillRect(x, y, w, h);
+  g.beginPath(); g.rect(x, y, w, h); g.clip(); g.filter = 'blur(26px)';
+  let s = 41; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 7; i++) { g.fillStyle = rgba(COLD, 0.05 + 0.05 * r()); g.beginPath(); g.ellipse(x + w * r(), y + h * r(), w * (0.12 + 0.12 * r()), h * (0.3 + 0.3 * r()), 0, 0, 7); g.fill(); }
+  g.restore();
+  g.strokeStyle = rgba(COLD, 0.10); g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+}
+function cacheCard(L) {
+  const cv = document.createElement('canvas'); cv.width = CW * SCALE; cv.height = Math.ceil(L.h * SCALE);
+  const g = cv.getContext('2d'); g.scale(SCALE, SCALE); g.textBaseline = 'alphabetic';
+  if (L.photo) drawPhoto(g, L.photo);
+  for (const it of L.items) {
+    if (it.mask) { drawMask(g, it.x, it.y, it.w, it.st); continue; }
+    setF(g, it.st); g.fillStyle = rgba(INK, it.st === ST.head ? 0.94 : 0.78); g.fillText(it.text, it.x, it.y);
+  }
+  L.cache = cv; return L;
+}
+const card = id => CARDS[id] || (CARDS[id] = cacheCard(layoutCard(id)));
+
+// ---- the date line (live: it can turn) ------------------------------------------------------------------------------
+// old sinks under its baseline from `turn` (0.3 s); OCTOBER 2026 rises in its place from turn + 0.2 (0.6 s, the long
+// soft entrance of the story type), in ink
+function dateLine(g, L, k, turn, t) {
+  const [x, y] = L.dateAt, st = ST.date, s = st.size; setF(g, st); g.textBaseline = 'alphabetic';
+  const q = turn == null ? 0 : ramp(t, turn, turn + 0.3), p = turn == null ? 0 : ramp(t, turn + 0.2, turn + 0.8);
+  const clipTo = () => { g.beginPath(); g.rect(x - s, y - s * 1.3, CW, s * 1.5); g.clip(); };
+  if (q < 1) { g.save(); clipTo(); g.globalAlpha = cl((1 - q) * 3); g.fillStyle = rgba(COLD, 0.7 * k); g.fillText(L.date, x, y + iQuad(q) * s * 0.96); g.restore(); }
+  if (p > 0) { g.save(); clipTo(); g.globalAlpha = cl(p * 2.2); g.fillStyle = rgba(INK, 0.96 * k); g.fillText('OCTOBER 2026', x, y + (1 - ENTER(p)) * s * 0.96); g.restore(); }
+}
+// a pale cold mark under a marked word, drawn left to right in 10 frames from t0
+function mark(g, L, word, t0, t, k = 1) {
+  const m = L.marks[word]; if (!m) return; const u = oCubic(ramp(t, t0, t0 + 10 / FPS)); if (u <= 0) return;
+  g.fillStyle = rgba(COLD, 0.62 * k); g.fillRect(m.x0, m.y, (m.x1 - m.x0) * u, Math.max(2, m.size * 0.065));
+}
+function drawCard(g, P, t) {
+  const L = card(P.id), k = P.k ?? 1;
+  g.save(); g.translate(P.x, P.y); g.scale(P.s, P.s);
+  g.fillStyle = rgba(CARD, 1); g.fillRect(0, 0, CW, L.h);
+  g.strokeStyle = rgba(COLD, 0.09); g.lineWidth = 1 / P.s; g.strokeRect(0, 0, CW, L.h);
+  g.globalAlpha = k; g.drawImage(L.cache, 0, 0, CW, L.h); g.globalAlpha = 1;
+  dateLine(g, L, k, P.turn ?? null, t);
+  for (const [w, t0] of P.marks || []) mark(g, L, w, t0, t, k);
+  g.restore();
+}
+const world = (P, x, y) => [P.x + x * P.s, P.y + y * P.s];   // a card point in world px
+
+// ---- the network (share, reach, sender) -------------------------------------------------------------------------------
+// the sent article alone at SOLO; its dot at the card's right edge, half way down; points scattered over the ground to
+// the right (seeded, the same every frame), each joined by a plain cold line with a slight bow
+const SOLO = { id: 'B', x: 510, y: 110, s: 1, k: 1 };
+const DOT = () => world(SOLO, CW + 30, card('B').h * 0.5);
+let NET = null;
+function net() {
+  if (NET) return NET;
+  const d = DOT(); let s = 2027; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const pts = [];
+  while (pts.length < 34) {
+    const x = 1620 + 2050 * r(), y = -760 + 2600 * r();
+    if (pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 190)) continue;
+    pts.push([x, y]);
+  }
+  pts.sort((a, b) => Math.hypot(a[0] - d[0], a[1] - d[1]) - Math.hypot(b[0] - d[0], b[1] - d[1]));
+  const target = pts.reduce((b, p) => Math.abs(p[1] - (d[1] - 120)) + Math.abs(p[0] - 2900) * 0.3 < Math.abs(b[1] - (d[1] - 120)) + Math.abs(b[0] - 2900) * 0.3 ? p : b, pts[0]);
+  const lines = pts.map((p, i) => { const mx = (d[0] + p[0]) / 2, my = (d[1] + p[1]) / 2, L = Math.hypot(p[0] - d[0], p[1] - d[1]);
+    const bow = (r() - 0.5) * 0.18 * L, nx = -(p[1] - d[1]) / L, ny = (p[0] - d[0]) / L;
+    return { p, c: [mx + nx * bow, my + ny * bow], t0: 0.25 + 1.6 * (i / pts.length) + 0.12 * r(), target: p === target }; });
+  return (NET = { lines, target, dot: d });
+}
+const qpt = (a, c, b, u) => [(1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]];
+function curve(g, a, c, b, u0, u1) {
+  const n = 48; g.beginPath();
+  for (let i = 0; i <= n; i++) { const p = qpt(a, c, b, mix(u0, u1, i / n)); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+  g.stroke();
+}
+function glow(g, x, y, r, c, a) { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rgba(c, a)); gr.addColorStop(1, rgba(c, 0)); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+// N: {grow (0..1 per line from t0, or 1), coldA, amber: 0..1 along the target line from the dot, back: the travelling
+// head's place (1 at the point .. 0 at the dot) or null, dotAmber 0..1, reached 0..1}
+function drawNet(g, N, t, z) {
+  const { lines, dot } = net(), px = 1 / z;                // keep line widths in screen px
+  g.save(); g.lineCap = 'round';
+  for (const L of lines) {
+    const u = N.grow === 1 ? 1 : glide(ramp(t, L.t0, L.t0 + 0.55)); if (u <= 0) continue;
+    const a = (L.target ? 1 : N.coldA ?? 1);
+    g.strokeStyle = rgba(COLD, 0.42 * a); g.lineWidth = 1.2 * px; curve(g, dot, L.c, L.p, 0, u);
+    const pa = N.grow === 1 ? 1 : ramp(t, L.t0 + 0.45, L.t0 + 0.7); if (pa <= 0) continue;   // the point lands as its line arrives
+    const big = L.target ? 1 + 0.35 * (N.reached || 0) : 1;
+    glow(g, L.p[0], L.p[1], 14 * px * big, INK, 0.10 * pa * a * big);
+    g.fillStyle = rgba(INK, (L.target ? mix(0.8, 1, N.reached || 0) : 0.8) * pa * a); g.beginPath(); g.arc(L.p[0], L.p[1], 4.2 * px * big, 0, 7); g.fill();
+  }
+  // the one line that reaches the household: amber from the dot, a clean 1.6 px line on a 6 px glow
+  const T = lines.find(L => L.target);
+  if (N.amber > 0) {
+    g.save(); g.shadowColor = rgba(AMBER, 0.35); g.shadowBlur = 8 * px;
+    g.strokeStyle = rgba(AMBER, 0.22); g.lineWidth = 6 * px; curve(g, dot, T.c, T.p, 0, N.amber);
+    g.restore(); g.strokeStyle = rgba(AMBER, 0.95); g.lineWidth = 1.6 * px; curve(g, dot, T.c, T.p, 0, N.amber);
+    if (N.amber < 1) { const h = qpt(dot, T.c, T.p, N.amber); glow(g, h[0], h[1], 18 * px, AMBER, 0.5); }
+  }
+  if (N.back != null && N.back > 0) { const h = qpt(dot, T.c, T.p, N.back); glow(g, h[0], h[1], 26 * px, AMBER, 0.55); glow(g, h[0], h[1], 7 * px, AMBER, 0.9); }
+  // the household's point is reached: one soft cold ring outward, once
+  if (N.ring > 0 && N.ring < 1) { const u = oCubic(N.ring); g.strokeStyle = rgba(INK, 0.5 * (1 - u)); g.lineWidth = 1.4 * px;
+    g.beginPath(); g.arc(T.p[0], T.p[1], (10 + 36 * u) * px, 0, 7); g.stroke(); }
+  // her dot: small and cold, then amber
+  const da = N.dotAmber || 0, dc = [0, 1, 2].map(i => Math.round(mix(INK[i], AMBER[i], da)));
+  if (da > 0) glow(g, dot[0], dot[1], 54 * px, AMBER, 0.32 * da);
+  g.fillStyle = rgba(GND, 0.8); g.beginPath(); g.arc(dot[0], dot[1], 8.2 * px, 0, 7); g.fill();
+  g.fillStyle = rgba(dc, N.dotA ?? 1); g.beginPath(); g.arc(dot[0], dot[1], 6 * px, 0, 7); g.fill();
+  g.restore();
+}
+
+// ---- the layouts ----------------------------------------------------------------------------------------------------
+// several articles overlapping: back cards dimmer; the front one whole and bright
+const COVER = [{ id: 'D', x: 90, y: 40, s: 0.78, k: 0.34 }, { id: 'C', x: 1110, y: 70, s: 0.8, k: 0.42 },
+  { id: 'B', x: 1030, y: 470, s: 0.86, k: 0.56 }, { id: 'A', x: 450, y: 170, s: 0.92, k: 1 }];
+const RETURN = [{ id: 'A', x: 120, y: 60, s: 0.8, k: 0.36 }, { id: 'C', x: 1100, y: 40, s: 0.8, k: 0.4 },
+  { id: 'D', x: 1060, y: 520, s: 0.84, k: 0.5 }, { id: 'B', x: 520, y: 200, s: 0.92, k: 1 }];
+const dur = d => num(PL().dur, d);
+const push = (F, z0, pct, t, d) => { const z = z0 * Math.pow(1 + pct / 100, t / dur(d)); return [F[0], F[1], z]; };
+// a framing [cx, cy, z] zoomed by k about the world point F (F keeps its place on screen)
+const about = ([cx, cy, z], F, k) => [F[0] + (cx - F[0]) / k, F[1] + (cy - F[1]) / k, z * k];
+const pushAbout = (fr, F, pct, t, d) => about(fr, F, Math.pow(1 + pct / 100, t / dur(d)));
+const markAt = (P, w) => { const m = card(P.id).marks[w]; return world(P, (m.x0 + m.x1) / 2, m.y); };
+
+const SCENES = {
+  coverage: t => { const d = dur(4.7), u = t / d;
+    return { cam: [960 + 19.2 - 38.4 * u, 540, 1.0], cards: COVER }; },
+  minute: t => { const F = markAt(COVER[3], '9:44 p.m.');
+    return { cam: pushAbout([F[0] + 170, F[1] - 10, 1.7], F, 3, t, 4.5), cards: COVER.map(c => c.id === 'A' ? { ...c, marks: [['9:44 p.m.', num(PL().at, 0.95)]] } : c) }; },
+  read: t => { const m = PL().marks || [0.5, 1.95, 2.55], L = card('B'), F = world(SOLO, CW / 2, L.marks['missing'].y - 40);
+    return { cam: pushAbout([F[0], F[1] + 120, 1.3], F, 2, t, 3.7), cards: [{ ...SOLO, marks: [['15-year-old', m[0]], ['missing', m[1]], ['Utah', m[2]]] }] }; },
+  date: t => { const L = card('B'), F = world(SOLO, L.dateAt[0] + 300, L.dateAt[1] + 80);
+    return { cam: [F[0], F[1], 1.8], cards: [{ ...SOLO, marks: [['15-year-old', -9], ['missing', -9], ['Utah', -9]], turn: num(PL().turn, 3.64) }] }; },
+  return: t => { const B = RETURN[3], c = world(B, CW / 2, card('B').h / 2);
+    return { cam: pushAbout([960, 540, 1.0], c, 2, t, 5.3), cards: RETURN }; },
+  one: t => { const L = card('B'), z = Math.min(1.0, 0.9 * H / L.h), c = world(SOLO, CW / 2, L.h / 2);
+    return { cam: [c[0], c[1], z], cards: [SOLO] }; },
+  share: t => ({ cam: about([1880, 560, 0.5], [1880, 560], Math.pow(1.04, 1 - t / dur(3.1))), cards: [SOLO], net: { grow: null, coldA: 1 } }),
+  reach: t => { const { target } = net(), r0 = num(PL().reach, 1.55), run = 0.7;
+    return { cam: pushAbout([1880, 560, 0.5], target, 2, t, 5.5), cards: [SOLO],
+      net: { grow: 1, coldA: 1 - 0.3 * sm(ramp(t, r0 + run, r0 + run + 0.8)), amber: glide(ramp(t, r0, r0 + run)), ring: ramp(t, r0 + run - 0.05, r0 + run + 1.05), reached: sm(ramp(t, r0 + run - 0.1, r0 + run + 0.3)) } }; },
+  sender: t => { const d = DOT(), turn = num(PL().turn, 1.95), lit = num(PL().lit, 1.6);
+    const back = 1 - glide(ramp(t, 0.2, lit));
+    return { cam: pushAbout([d[0] - 250, d[1] - 120, 1.0], d, 2, t, 3.3), cards: [{ ...SOLO, turn }],
+      net: { grow: 1, coldA: 0.7, amber: 1, reached: 1, back: back > 0.002 ? back : null, dotAmber: sm(ramp(t, lit - 0.1, lit + 0.3)) } }; },
+};
+const SHOT = { 'v2-04-08': 'coverage', 'v2-04-09': 'minute', 'v2-06-05': 'read', 'v2-06-06': 'date', 'v2-09-01': 'return',
+  'v2-09-02': 'one', 'v2-09-03': 'share', 'v2-09-04': 'reach', 'v2-09-05': 'sender' };
+window.MODES = Object.keys(SCENES); window.SHOTS = SHOT;
+
+function ground(g) {
+  g.fillStyle = rgba(GND, 1); g.fillRect(0, 0, W, H);
+  const gr = g.createRadialGradient(W * 0.5, H * 0.46, 80, W * 0.5, H * 0.5, W * 0.7);
+  gr.addColorStop(0, 'rgba(24,31,40,0.62)'); gr.addColorStop(0.55, 'rgba(14,19,25,0.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+function grain(g, t) {                                 // fresh grain each frame (about 1.3 levels), from t alone
+  let s = (7919 + Math.round(t * 24) * 131) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const img = g.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() + r() + r() - 1.5) * 2.6; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+}
+window.setBG = () => Promise.resolve();
+window.draw = (mode, t) => {
+  if (mode === 'main') mode = PL().mode || 'coverage';
+  mode = SHOT[mode] || mode;
+  const S = (SCENES[mode] || SCENES.coverage)(t), g = document.getElementById('c').getContext('2d', { willReadFrequently: true });
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.letterSpacing = '0px';
+  ground(g);
+  const [cx, cy, z] = S.cam;
+  g.setTransform(z, 0, 0, z, W / 2 - z * cx, H / 2 - z * cy);
+  for (const P of S.cards) drawCard(g, P, t);
+  if (S.net) drawNet(g, S.net, t, z);
+  g.setTransform(1, 0, 0, 1, 0, 0); grain(g, t);
+};
+const HASH = new URLSearchParams(location.hash.slice(1));
+const rel = p => p.startsWith('/') ? 'file://' + p : '../' + p;
+fetch(HASH.get('data') ? rel(HASH.get('data')) : 'data/articles.json').then(r => r.json()).then(d => { DATA = d; })
+  .then(() => Promise.all(['400 26px Archivo', '500 44px Archivo', '400 27px InterD'].map(f => document.fonts.load(f))))
+  .then(() => { for (const id of Object.keys(DATA.cards)) card(id); window.READY = true; });
+</script></body></html>
