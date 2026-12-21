@@ -158,7 +158,7 @@
    "dial": {},
    "gfx": null,
    "over": null,
-   "see": "Her end of the call: a small hooded figure seen from behind, sitting on a concrete floor, the phone propped against a low crate with its back to the camera; its amber glow on the rim of the hood. Nothing of the screen is seen.",
+   "see": "Her end of the call: a small figure in a hoodie seen from behind, sitting on a concrete floor, hood down, head bowed over the phone she holds low in both hands, hidden from us by her body; its amber glow on the edges of her hair. Nothing of the screen is seen.",
    "move": "push 2%",
    "words": null,
    "hero": false,
@@ -1352,7 +1352,7 @@
    "dial": {},
    "gfx": null,
    "over": null,
-   "see": "Her end: the small figure from behind, the propped phone's back to us, the amber on her hood.",
+   "see": "Her end: the small figure from behind, bowed over the phone, the amber on the edges of her hair.",
    "move": "push 2%",
    "words": null,
    "hero": false,
@@ -1386,7 +1386,7 @@
    "dial": {},
    "gfx": null,
    "over": null,
-   "see": "Wider on her end: the small figure on the floor, the propped phone, the bare room around her.",
+   "see": "Wider on her end: the small figure on the floor, bowed over the phone, the bare room around her.",
    "move": "push 2%",
    "words": null,
    "hero": false,
@@ -1877,7 +1877,7 @@
    "stage": "basement_room",
    "cam": "phone, call, call_wide, wall",
    "is_new_stage": true,
-   "what": "New stage: the basement of the Huntington house at night. Bare concrete floor and walls, a pipe, one small high window (the same frosted ground-level window as house_exterior.window) letting in cold light; a low wooden crate; a thin grey blanket. Nothing that stages harm: no bed, no restraint, no chain, no lock, nothing blade- or pen-shaped anywhere. Amber only from the phone when it is on. Cameras: phone (05.02, 05.03): a plain slab phone face up on the folded blanket; screen centre at frame point (0.50, 0.56) at the same size as the phone in canyon_river.water_close; dial PHONE=dark|on (on: the screen glowing neutral white for the phone_status composite); same seed; return the screen corners; outputs final_phone_dark, final_phone_on. call (01.02, 07.03, 07.06): the teen statue, pose sit_floor, seen from behind and a little to one side, small in frame (no more than a third of its height), hood up, hands hidden in front of the body, facing the crate with the phone propped on it in portrait, its back to the camera; the phone's amber on the hood's rim and the crate; output final_call. call_wide (07.04): the same set from further back and lower, the bare room around her; output final_call_wide. wall (03.04): the empty corner, the blanket folded flat on the concrete against the bare wall, cold window light, no figure, no phone, nothing amber; output final_wall. The face check (enlarged) on call and call_wide."
+   "what": "New stage: the basement of the Huntington house at night. Bare concrete floor and walls, a pipe, one small high window (the same frosted ground-level window as house_exterior.window) letting in cold light; a low wooden crate; a thin grey blanket. Nothing that stages harm: no bed, no restraint, no chain, no lock, nothing blade- or pen-shaped anywhere. Amber only from the phone when it is on. Cameras: phone (05.02, 05.03): a plain slab phone face up on the folded blanket; screen centre at frame point (0.50, 0.56) at the same size as the phone in canyon_river.water_close; dial PHONE=dark|on (on: the screen glowing neutral white for the phone_status composite); same seed; return the screen corners; outputs final_phone_dark, final_phone_on. call (01.02, 07.03, 07.06): the teen statue, pose sit_floor, seen from behind and a little to one side, small in frame (no more than a third of its height), hood down, hair showing, head bowed over the phone held low in both hands, phone and hands hidden by her body; the phone's amber on the edges of her hair and shoulders, and faint on the crate in front of her; output final_call. call_wide (07.04): the same set from further back and lower, the bare room around her; output final_call_wide. wall (03.04): the empty corner, the blanket folded flat on the concrete against the bare wall, cold window light, no figure, no phone, nothing amber; output final_wall. The face check (enlarged) on call and call_wide."
   },
   {
    "stage": "call_room",
@@ -1933,7 +1933,7 @@
    "figure": "teen",
    "pose": "sit_floor",
    "state": "exists",
-   "what": "From behind, hood up, hands hidden, small in frame (basement_room.call, call_wide). Face check enlarged at both cameras."
+   "what": "From behind, hood down, hair showing, phone low in both hands hidden by her body, small in frame (basement_room.call, call_wide). Face check enlarged at both cameras."
   },
   {
    "figure": "agent_a / agent_b / agent_c",
