@@ -1,0 +1,443 @@
+"""Finish each cast pose on the rig, after the editor's preset (relaxed, sitting or contrapposto), and add the
+plain props the pose rests on: a seat, a table and a closed-looking laptop, a desk, a bed edge, a door frame, and
+the parent's phone parented to her hand bone. Props carry no text, logos or screens with content.
+
+Directions: the characters face -Y; +X is their left. All targets are measured on the body in its bind pose
+(the editor pose at export), then the rig is turned joint to joint (beyond_rig).
+"""
+import math
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Vector
+
+import beyond_rig as br
+import tailor as tl
+
+FWD = Vector((0, -1, 0))
+LEFT = Vector((1, 0, 0))
+UP = Vector((0, 0, 1))
+
+
+# ------------------------------------------------------------------------------------------------ props
+def _mat(name, rgb, rough=0.7, metal=0.0, emit=None):
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    p = m.node_tree.nodes.get("Principled BSDF")
+    p.inputs["Base Color"].default_value = (*rgb, 1)
+    p.inputs["Roughness"].default_value = rough
+    p.inputs["Metallic"].default_value = metal
+    if emit:
+        p.inputs["Emission Color"].default_value = (*emit[0], 1)
+        p.inputs["Emission Strength"].default_value = emit[1]
+    m["cast_kind"] = "prop"
+    return m
+
+
+def prop_box(holder, name, center, size, material, bevel=0.004):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = Vector(center)
+    me.materials.append(material)
+    if bevel:
+        b = ob.modifiers.new("Bevel", "BEVEL")
+        b.width = min(bevel, min(size) * 0.45)
+        b.segments = 2
+    for p in me.polygons:
+        p.use_smooth = False
+    ob.parent = holder
+    ob.matrix_parent_inverse = holder.matrix_world.inverted()
+    ob["cast_prop"] = True
+    return ob
+
+
+def body_points(body_obj):
+    return np.array([p[:] for p in br.eval_points(body_obj)])
+
+
+def seat_height(body_obj, arm, objs):
+    """The underside of the seated figure: the lowest garment or skin point near the pelvis."""
+    pel = br.bone_head(arm, "pelvis")
+    zs = []
+    for o in objs:
+        P = np.array([p[:] for p in br.eval_points(o)])
+        near = (np.abs(P[:, 0] - pel.x) < 0.17) & (np.abs(P[:, 1] - pel.y) < 0.16) & (P[:, 2] < pel.z)
+        if near.any():
+            zs.append(P[near, 2].min())
+    return float(min(zs))
+
+
+def floor_z(body_obj):
+    return float(body_points(body_obj)[:, 2].min())
+
+
+def stool(holder, cid, seat_z, center_xy, width=0.46, depth=0.42, legs_to=None):
+    wood = _mat("prop seat", (0.09, 0.085, 0.08), 0.55)
+    obs = [prop_box(holder, f"prop_{cid}_seat", (center_xy[0], center_xy[1], seat_z - 0.02), (width, depth, 0.04), wood)]
+    if legs_to is not None:
+        h = seat_z - 0.04 - legs_to
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                obs.append(prop_box(holder, f"prop_{cid}_seat_leg{sx}{sy}",
+                                    (center_xy[0] + sx * (width / 2 - 0.03), center_xy[1] + sy * (depth / 2 - 0.03),
+                                     legs_to + h / 2), (0.03, 0.03, h), wood, bevel=0.002))
+    return obs
+
+
+def table(holder, cid, top_z, center_xy, width=1.2, depth=0.7, floor=None, name="table"):
+    wood = _mat("prop table", (0.12, 0.11, 0.1), 0.5)
+    obs = [prop_box(holder, f"prop_{cid}_{name}", (center_xy[0], center_xy[1], top_z - 0.015),
+                    (width, depth, 0.03), wood)]
+    if floor is not None:
+        h = top_z - 0.03 - floor
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                obs.append(prop_box(holder, f"prop_{cid}_{name}_leg{sx}{sy}",
+                                    (center_xy[0] + sx * (width / 2 - 0.04), center_xy[1] + sy * (depth / 2 - 0.04),
+                                     floor + h / 2), (0.04, 0.04, h), wood, bevel=0.003))
+    return obs
+
+
+def laptop(holder, cid, top_z, center_xy):
+    """A plain laptop, open, its screen a dark blank (no interface, no text) facing the sitter."""
+    shell = _mat("prop laptop", (0.06, 0.06, 0.065), 0.35, 0.3)
+    screen = _mat("prop laptop screen", (0.01, 0.012, 0.015), 0.2, emit=((0.35, 0.4, 0.45), 0.15))
+    base = prop_box(holder, f"prop_{cid}_laptop_base", (center_xy[0], center_xy[1], top_z + 0.009), (0.32, 0.22, 0.018), shell, 0.003)
+    lid = prop_box(holder, f"prop_{cid}_laptop_lid", (center_xy[0], center_xy[1] - 0.115, top_z + 0.12), (0.32, 0.008, 0.215), shell, 0.003)
+    lid.rotation_euler = (math.radians(-12), 0, 0)
+    pane = prop_box(holder, f"prop_{cid}_laptop_screen", (center_xy[0], center_xy[1] - 0.109, top_z + 0.122), (0.29, 0.002, 0.18), screen, 0)
+    pane.rotation_euler = (math.radians(-12), 0, 0)
+    return [base, lid, pane]
+
+
+# ------------------------------------------------------------------------------------------------ arm helpers
+def place_arm(arm, side, elbow, forearm_dir, at_height=False):
+    """Upper arm toward an elbow point (kept at its length), forearm along a world direction. at_height: put the
+    elbow exactly at the target's height (a forearm resting on a table), as far out horizontally as needed."""
+    s = br.bone_head(arm, f"upperarm_{side}")
+    a = (br.bone_head(arm, f"lowerarm_{side}") - s).length
+    elbow = Vector(elbow)
+    if at_height:
+        dz = elbow.z - s.z
+        hor = Vector((elbow.x - s.x, elbow.y - s.y, 0))
+        if abs(dz) < a * 0.98 and hor.length > 1e-6:
+            hor = hor.normalized() * math.sqrt(a * a - dz * dz)
+            elbow = Vector((s.x + hor.x, s.y + hor.y, elbow.z))
+    e = s + (elbow - s).normalized() * a
+    br.aim(arm, f"upperarm_{side}", e - s)
+    br.aim(arm, f"lowerarm_{side}", Vector(forearm_dir))
+    return br.bone_head(arm, f"hand_{side}")
+
+
+def palm_to(arm, side, want, steps=3):
+    """Roll the forearm (and a little of the hand) so the palm faces a world direction."""
+    for _ in range(steps):
+        fwd, _, n = br.palm_frame(arm, side)
+        axis = br.limb_dir(arm, f"lowerarm_{side}")
+        a = n - axis * n.dot(axis)
+        b = Vector(want) - axis * Vector(want).dot(axis)
+        if a.length < 1e-6 or b.length < 1e-6:
+            return
+        ang = math.degrees(a.angle(b))
+        if a.cross(b).dot(axis) < 0:
+            ang = -ang
+        br.twist(arm, f"lowerarm_{side}", ang)
+
+
+def hand_dir(arm, side, want):
+    """Bend the wrist so the hand points along a world direction."""
+    br.aim(arm, f"hand_{side}", Vector(want))
+
+
+def head_look(arm, want_fwd, amount=1.0, bones=("neck_01", "neck_02", "head")):
+    """Turn the head (spread over the neck) so the face looks along want_fwd."""
+    share = amount / len(bones)
+    for b in bones:
+        M = (arm.matrix_world @ arm.pose.bones["head"].matrix).to_3x3()
+        cur = -M.col[1]
+        want = Vector(want_fwd).normalized()
+        ang = math.degrees(cur.angle(want)) * share
+        ax = cur.cross(want)
+        if ax.length > 1e-6 and ang > 0.05:
+            br.rot_world(arm, b, ax.normalized(), ang)
+
+
+def lean(arm, deg, bones=("spine_02", "spine_03", "spine_04")):
+    for b in bones:
+        br.rot_world(arm, b, LEFT, deg / len(bones))
+
+
+def ear(arm, side_sign):
+    """World point just outside the ear: side_sign -1 = the character's right."""
+    M = (arm.matrix_world @ arm.pose.bones["head"].matrix).to_3x3()
+    up, fwd = M.col[0].normalized(), -M.col[1].normalized()
+    right = fwd.cross(up)
+    hj = br.bone_head(arm, "head")
+    return hj + up * 0.075 + fwd * 0.005 + right * (-side_sign) * 0.085, up, fwd, right
+
+
+# ------------------------------------------------------------------------------------------------ poses
+def _seated_props(holder, arm, body_obj, cid, garments, with_legs=True):
+    seat_z = seat_height(body_obj, arm, garments + [body_obj])
+    fz = floor_z(body_obj)
+    pel = br.bone_head(arm, "pelvis")
+    return seat_z, fz, stool(holder, cid, seat_z, (pel.x, pel.y + 0.04), legs_to=fz if with_legs else None)
+
+
+def agent_a_seated(holder, arm, body_obj, garments):
+    head_look(arm, Vector((0, -1, -0.45)), 1.0)
+    lean(arm, 14)
+    seat_z, fz, props = _seated_props(holder, arm, body_obj, "agent_a", garments)
+    top = seat_z + 0.29
+    sh = {s: br.bone_head(arm, f"upperarm_{s}") for s in "lr"}
+    for s, sg in (("l", 1), ("r", -1)):
+        elbow = Vector((sh[s].x + sg * 0.05, sh[s].y - 0.16, top + 0.035))
+        place_arm(arm, s, elbow, Vector((-sg * 0.42, -0.9, 0.0)), at_height=True)
+        palm_to(arm, s, Vector((0, 0, -1)))
+        hand_dir(arm, s, Vector((-sg * 0.3, -0.95, -0.12)))
+        br.curl(arm, s, (12, 18, 10), (5, 8, 5))
+    chest = br.bone_head(arm, "spine_04")
+    t_y = chest.y - 0.36
+    props += table(holder, "agent_a", top, (chest.x, t_y - 0.1), 1.3, 0.75, floor=fz)
+    props += laptop(holder, "agent_a", top, (chest.x, t_y - 0.2))
+    return props
+
+
+def deputy_seated(holder, arm, body_obj, garments):
+    head_look(arm, Vector((0, -1, -0.25)), 1.0)
+    lean(arm, 5)
+    seat_z, fz, props = _seated_props(holder, arm, body_obj, "deputy", garments)
+    top = seat_z + 0.29
+    sh = br.bone_head(arm, "upperarm_r")
+    place_arm(arm, "r", Vector((sh.x - 0.06, sh.y - 0.12, top + 0.04)), Vector((0.25, -0.96, 0.0)), at_height=True)
+    palm_to(arm, "r", Vector((0, 0, -1)))
+    hand_dir(arm, "r", Vector((0.2, -0.97, -0.1)))
+    br.curl(arm, "r", (10, 15, 8), (5, 8, 5))
+    # the other hand rests on the thigh
+    kn = br.bone_head(arm, "calf_l")
+    th = br.bone_head(arm, "thigh_l")
+    br.reach(arm, "l", th.lerp(kn, 0.62) + Vector((0.0, 0.0, 0.085)), br.bone_head(arm, "upperarm_l") + Vector((0.3, 0.1, -0.3)))
+    palm_to(arm, "l", Vector((0, 0, -1)))
+    hand_dir(arm, "l", Vector((-0.1, -0.9, -0.4)))
+    br.curl(arm, "l", (15, 20, 12), (5, 8, 5))
+    chest = br.bone_head(arm, "spine_04")
+    props += table(holder, "deputy", top, (chest.x, chest.y - 0.62), 1.4, 0.75, floor=fz, name="desk")
+    return props
+
+
+def agent_b_stand(holder, arm, body_obj, garments):
+    """Arms folded: the left forearm under, the right over, hands on the opposite upper arms."""
+    sp3, sp4 = br.bone_head(arm, "spine_03"), br.bone_head(arm, "spine_04")
+    sh = {s: br.bone_head(arm, f"upperarm_{s}") for s in "lr"}
+    fy = sp4.y - 0.13
+    place_arm(arm, "l", Vector((sh["l"].x + 0.07, sp3.y - 0.05, sp3.z + 0.0)), Vector((-0.93, -0.3, 0.2)))
+    place_arm(arm, "r", Vector((sh["r"].x - 0.07, sp3.y - 0.09, sp3.z + 0.03)), Vector((0.92, -0.28, 0.27)))
+    palm_to(arm, "l", Vector((0, 0.3, -1)))
+    palm_to(arm, "r", Vector((0, 0.6, 0.3)))
+    hand_dir(arm, "l", Vector((-0.6, 0.6, 0.2)))
+    hand_dir(arm, "r", Vector((0.5, 0.75, 0.25)))
+    br.curl(arm, "l", (35, 45, 30), (10, 20, 10))
+    br.curl(arm, "r", (30, 40, 25), (10, 15, 10))
+    head_look(arm, Vector((0, -1, 0.05)), 0.6)
+    return []
+
+
+def agent_c_stand(holder, arm, body_obj, garments):
+    """Right hand in the trouser pocket."""
+    pel = br.bone_head(arm, "pelvis")
+    th = br.bone_head(arm, "thigh_r")
+    # the wrist at the pocket mouth, the hand inside the trousers (hidden by them)
+    target = Vector((th.x - 0.075, th.y - 0.055, pel.z - 0.06))
+    sh = br.bone_head(arm, "upperarm_r")
+    br.reach(arm, "r", target, sh + Vector((-0.25, 0.3, -0.3)))
+    palm_to(arm, "r", Vector((0.8, 0.2, 0)))
+    hand_dir(arm, "r", Vector((0.25, 0.05, -0.97)))
+    br.curl(arm, "r", (20, 25, 15), (10, 10, 5))
+    head_look(arm, Vector((0.25, -1, 0)), 0.7)
+    return []
+
+
+def parent_stand(holder, arm, body_obj, garments):
+    """Phone at the right ear, held in the right hand."""
+    e, up, fwd, right = ear(arm, -1)
+    sh = br.bone_head(arm, "upperarm_r")
+    wrist = e - up * 0.105 + fwd * 0.04 + right * 0.035
+    br.reach(arm, "r", wrist, sh + right * 0.2 + fwd * 0.25 - up * 0.35)
+    palm_to(arm, "r", -right)
+    hand_dir(arm, "r", (up * 0.9 + fwd * 0.25 - right * 0.15))
+    br.curl(arm, "r", (28, 32, 20), (15, 20, 10))
+    # the phone: a plain dark slab in the palm, against the ear, parented to the hand bone
+    hf, across, n = br.palm_frame(arm, "r")
+    w = br.bone_head(arm, "hand_r")
+    c = w + hf * 0.075 + n * 0.016
+    case = _mat("prop phone", (0.025, 0.025, 0.028), 0.35, 0.2)
+    ph = prop_box(holder, "prop_parent_phone", c, (0.072, 0.008, 0.148), case, 0.003)
+    # orient: long side along the hand toward the ear, thin side along the palm normal
+    from mathutils import Matrix
+    zax = (e - c).normalized()
+    yax = n - zax * n.dot(zax)
+    yax.normalize()
+    xax = yax.cross(zax)
+    ph.matrix_world = Matrix.Translation(c) @ Matrix((xax, yax, zax)).transposed().to_4x4()
+    mw = ph.matrix_world.copy()
+    ph.parent = arm
+    ph.parent_type = "BONE"
+    ph.parent_bone = "hand_r"
+    ph.matrix_world = mw
+    head_look(arm, Vector((-0.15, -1, -0.15)), 0.5)
+    return [ph]
+
+
+def mother_stand(holder, arm, body_obj, garments):
+    """Standing still in a doorway: a plain frame round her."""
+    pel = br.bone_head(arm, "pelvis")
+    fz = floor_z(body_obj)
+    paint = _mat("prop door frame", (0.32, 0.31, 0.29), 0.6)
+    y = pel.y + 0.02
+    obs = []
+    for sx in (-1, 1):
+        obs.append(prop_box(holder, f"prop_mother_jamb{sx}", (pel.x + sx * 0.5, y, fz + 1.05), (0.08, 0.14, 2.1), paint))
+    obs.append(prop_box(holder, "prop_mother_header", (pel.x, y, fz + 2.14), (1.08, 0.14, 0.08), paint))
+    return obs
+
+
+def teen_sit_edge(holder, arm, body_obj, garments):
+    seat_z = seat_height(body_obj, arm, garments + [body_obj])
+    fz = floor_z(body_obj)
+    pel = br.bone_head(arm, "pelvis")
+    cloth = _mat("prop bed", (0.2, 0.2, 0.21), 0.9)
+    frame = _mat("prop bed frame", (0.1, 0.095, 0.09), 0.6)
+    kn = br.bone_head(arm, "calf_l")
+    front = kn.y + 0.12
+    depth = 2.0
+    obs = [prop_box(holder, "prop_teen_mattress", (pel.x, front + depth / 2, seat_z - 0.1), (1.4, depth, 0.2), cloth, 0.03),
+           prop_box(holder, "prop_teen_bedbase", (pel.x, front + depth / 2 + 0.03, (seat_z - 0.2 + fz) / 2),
+                    (1.42, depth, seat_z - 0.2 - fz), frame, 0.005)]
+    head_look(arm, Vector((0, -1, -0.35)), 0.8)
+    return obs
+
+
+def _phone(holder, arm, name, centre, face_to, up_hint, parent_bone):
+    """A plain dark slab phone (no screen content) at centre, its screen facing face_to, long side along up_hint,
+    parented to a hand bone so hand and phone stay together."""
+    from mathutils import Matrix
+    case = _mat("prop phone", (0.025, 0.025, 0.028), 0.35, 0.2)
+    ph = prop_box(holder, name, centre, (0.072, 0.008, 0.148), case, 0.003)
+    yax = -(Vector(face_to) - Vector(centre)).normalized()        # the slab's thin axis; -Y face is the screen
+    zax = Vector(up_hint) - yax * Vector(up_hint).dot(yax)
+    zax.normalize()
+    xax = yax.cross(zax)
+    ph.matrix_world = Matrix.Translation(Vector(centre)) @ Matrix((xax, yax, zax)).transposed().to_4x4()
+    mw = ph.matrix_world.copy()
+    ph.parent = arm
+    ph.parent_type = "BONE"
+    ph.parent_bone = parent_bone
+    ph.matrix_world = mw
+    return ph
+
+
+def _both_hands_hold(arm, centre, toward, up_hint, width=0.075, back=0.035):
+    """Both wrists on either side of a held slab at centre: palms facing each other round its edges."""
+    toward = Vector(toward).normalized()
+    side = toward.cross(Vector(up_hint)).normalized()            # character's left when facing the slab
+    for s, sg in (("l", -1), ("r", 1)):
+        sh = br.bone_head(arm, f"upperarm_{s}")
+        wrist = Vector(centre) + side * (sg * -1) * width - Vector(up_hint).normalized() * 0.055 + toward * back
+        br.reach(arm, s, wrist, sh + side * (sg * -1) * 0.35 - Vector((0, 0, 0.45)))
+        hand_dir(arm, s, (Vector(up_hint).normalized() * 0.8 - side * (sg * -1) * 0.5 - toward * 0.2))
+        palm_to(arm, s, side * sg)
+        br.curl(arm, s, (35, 40, 25), (15, 25, 15))
+
+
+def teen_sit_floor(holder, arm, body_obj, garments):
+    """On the floor, knees drawn up, forearms on the knees, a phone held low in both hands, its screen toward
+    her (its back away from a camera behind her is hidden by her body anyway)."""
+    pel = br.bone_head(arm, "pelvis")
+    bottom = seat_height(body_obj, arm, garments + [body_obj])
+    shoes = [g for g in garments if "_shoes" in g.name]
+    lift = 0.0
+    for _ in range(3):
+        for s, sg in (("l", 1), ("r", -1)):
+            th = br.bone_head(arm, f"thigh_{s}")
+            ankle = Vector((th.x + sg * 0.04, pel.y - 0.56, bottom + 0.085 + lift))
+            br.reach_chain(arm, f"thigh_{s}", f"calf_{s}", f"foot_{s}", ankle, th + Vector((sg * 0.1, -0.4, 0.6)))
+            br.aim(arm, f"foot_{s}", Vector((sg * 0.08, -0.85, -0.5)))
+        bpy.context.view_layer.update()
+        if not shoes:
+            break
+        # the soles and the seat of the trousers must meet the same floor
+        sole = min(p.z for o in shoes for p in br.eval_points(o))
+        seat = seat_height(body_obj, arm, [g for g in garments if "_shoes" not in g.name] + [body_obj])
+        if abs(seat - sole) < 0.003:
+            break
+        lift += seat - sole
+    print("SIT_FLOOR lift", round(lift, 4))
+    lean(arm, 8)
+    knees = (br.bone_head(arm, "calf_l") + br.bone_head(arm, "calf_r")) / 2
+    hj = br.bone_head(arm, "head")
+    centre = Vector((pel.x, (knees.y + hj.y) / 2 - 0.02, knees.z + 0.02))
+    up_hint = (hj - centre).normalized()
+    _both_hands_hold(arm, centre, Vector((0, 1, 0)) * 0 + (hj - centre), up_hint)
+    head_look(arm, (centre - hj).normalized(), 0.9)
+    _, _, n = br.palm_frame(arm, "r")
+    hl, hr = br.bone_head(arm, "hand_l"), br.bone_head(arm, "hand_r")
+    c = (hl + hr) / 2 + up_hint * 0.06
+    return [_phone(holder, arm, "prop_teen_phone", c, br.bone_head(arm, "head"), up_hint, "hand_r")]
+
+
+def parent_call_hold(holder, arm, body_obj, garments):
+    """Seated at a kitchen table, elbows on it, a phone held up in both hands in front of her face for a video
+    call (hidden by her head from behind)."""
+    head_look(arm, Vector((0, -1, 0.0)), 1.0)
+    lean(arm, 6)
+    seat_z, fz, props = _seated_props(holder, arm, body_obj, "parent", garments)
+    top = seat_z + 0.29
+    hj = br.bone_head(arm, "head")
+    M = (arm.matrix_world @ arm.pose.bones["head"].matrix).to_3x3()
+    fwd = -M.col[1].normalized()
+    eye = hj + M.col[0].normalized() * 0.07
+    centre = eye + Vector((0, -1, 0)) * 0.32 - Vector((0, 0, 0.025))
+    sh = {s: br.bone_head(arm, f"upperarm_{s}") for s in "lr"}
+    for s, sg in (("l", 1), ("r", -1)):
+        # elbow on the table, forearm rising to a wrist beside the phone's lower half
+        wrist = centre + Vector((sg * 0.06, 0.03, -0.06))
+        elbow = Vector((sh[s].x + sg * 0.02, wrist.y + 0.06, top + 0.035))
+        place_arm(arm, s, elbow, wrist - elbow, at_height=True)
+        e = br.bone_head(arm, f"lowerarm_{s}")
+        br.aim(arm, f"lowerarm_{s}", wrist - e)
+        hand_dir(arm, s, Vector((-sg * 0.35, -0.25, 0.9)))
+        palm_to(arm, s, Vector((-sg * 0.8, -0.5, 0.0)))
+        br.curl(arm, s, (30, 35, 25), (15, 25, 15))
+    hl, hr = br.bone_head(arm, "hand_l"), br.bone_head(arm, "hand_r")
+    ml, mr = br.bone_head(arm, "middle_01_l"), br.bone_head(arm, "middle_01_r")
+    c = (hl + hr + ml + mr) / 4 + Vector((0, 0, 0.045))
+    ph = _phone(holder, arm, "prop_parent_phone", c, eye, Vector((0, 0.15, 1)), "hand_r")
+    # she looks at the call, not past it
+    bpy.context.view_layer.update()
+    M = (arm.matrix_world @ arm.pose.bones["head"].matrix).to_3x3()
+    eye_now = br.bone_head(arm, "head") + M.col[0].normalized() * 0.07
+    head_look(arm, ph.matrix_world.translation - eye_now, 0.85)
+    chest = br.bone_head(arm, "spine_04")
+    props += table(holder, "parent", top, (chest.x, chest.y - 0.55), 1.2, 0.8, floor=fz)
+    return props + [ph]
+
+
+POSES = {("agent_a", "seated"): agent_a_seated, ("deputy", "seated"): deputy_seated,
+         ("agent_b", "stand"): agent_b_stand, ("agent_c", "stand"): agent_c_stand,
+         ("parent", "stand"): parent_stand, ("mother", "stand"): mother_stand,
+         ("teen", "sit_edge"): teen_sit_edge, ("teen", "sit_floor"): teen_sit_floor,
+         ("parent", "call_hold"): parent_call_hold}
+
+
+def apply(cid, pose, holder, arm, body, garments=()):
+    f = POSES.get((cid, pose))
+    if f is None:
+        return []
+    return f(holder, arm, body.obj, list(garments)) or []

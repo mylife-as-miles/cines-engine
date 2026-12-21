@@ -1,0 +1,524 @@
+{
+ "_about": "The cast of 521 Days Missing as Beyond Engine settings (editor) plus the Blender finishing (garments, pose). Generic people only: faces are mixes of the editor's own generic presets with offsets, never a likeness. Colours are sRGB hex for the editor look; the stone look takes its own tones from 'stone'. No Epic data in this file.",
+ "characters": {
+  "teen": {
+   "base": "asian",
+   "controls": {
+    "body.0": 163,
+    "body.28": 1.7,
+    "body.29": -0.7,
+    "body.27": -0.7,
+    "body.21": 33.5,
+    "skin.skinMelanin": 5,
+    "appearance.browColor.r": 38,
+    "appearance.browColor.g": 26,
+    "appearance.browColor.b": 22
+   },
+   "face": {
+    "preset": "iris",
+    "mix": 0.6,
+    "values": {
+     "faceWidth": -6,
+     "chinLength": -8,
+     "noseLength": -10
+    }
+   },
+   "age": null,
+   "hair": {
+    "style": "preset:silk",
+    "color": "#2a1b14"
+   },
+   "editor_garments": [
+    {
+     "preset": "hoodie",
+     "color": "#2f3237"
+    }
+   ],
+   "poses": {
+    "stand": "relaxed",
+    "sit_edge": "sitting",
+    "sit_floor": "sitting"
+   },
+   "blender": {
+    "trousers": {
+     "tone": "#1e2024",
+     "fit": "relaxed"
+    },
+    "shoes": {
+     "tone": "#151617",
+     "kind": "plain"
+    }
+   },
+   "stone": {
+    "top": [
+     0.13,
+     0.135,
+     0.145
+    ],
+    "trousers": [
+     0.075,
+     0.078,
+     0.085
+    ],
+    "shoes": [
+     0.03,
+     0.03,
+     0.033
+    ],
+    "hair": [
+     0.12,
+     0.115,
+     0.11
+    ]
+   },
+   "seen": "behind"
+  },
+  "agent_a": {
+   "base": "asian",
+   "controls": {
+    "body.0": 180,
+    "body.28": -1.85,
+    "body.29": 0.55,
+    "body.27": 0.35,
+    "body.21": 43.5,
+    "skin.skinMelanin": 12,
+    "skin.skinSun": 20,
+    "appearance.browColor.r": 40,
+    "appearance.browColor.g": 33,
+    "appearance.browColor.b": 29
+   },
+   "face": {
+    "preset": "orion",
+    "mix": 0.7,
+    "values": {
+     "noseLength": 8,
+     "eyeSize": -10,
+     "mouthWidth": 4
+    }
+   },
+   "age": 45,
+   "hair": {
+    "style": "men_short",
+    "color": "#2b2420",
+    "length_mm": 32
+   },
+   "editor_garments": [],
+   "poses": {
+    "seated": "sitting"
+   },
+   "blender": {
+    "suit": {
+     "tone": "#2c2e33"
+    },
+    "shirt": {
+     "tone": "#e6e7e6",
+     "tie": "#1b1e25"
+    },
+    "shoes": {
+     "tone": "#121212",
+     "kind": "dress"
+    }
+   },
+   "stone": {
+    "jacket": [
+     0.085,
+     0.088,
+     0.095
+    ],
+    "shirt": [
+     0.3,
+     0.31,
+     0.33
+    ],
+    "tie": [
+     0.05,
+     0.055,
+     0.065
+    ],
+    "shoes": [
+     0.045,
+     0.043,
+     0.042
+    ],
+    "hair": [
+     0.14,
+     0.135,
+     0.13
+    ]
+   },
+   "seen": "profile"
+  },
+  "agent_b": {
+   "base": "asian",
+   "controls": {
+    "body.0": 168,
+    "body.28": 1.55,
+    "body.29": -0.1,
+    "body.27": -0.55,
+    "skin.skinMelanin": 48,
+    "skin.skinOlive": 15,
+    "appearance.browColor.r": 30,
+    "appearance.browColor.g": 24,
+    "appearance.browColor.b": 21
+   },
+   "face": {
+    "preset": "noa",
+    "mix": 0.8,
+    "values": {
+     "cheekbone": 10,
+     "jawWidth": -4
+    }
+   },
+   "age": 34,
+   "hair": {
+    "style": "preset:tail",
+    "color": "#1d1916",
+    "groom": {
+     "length": 85
+    }
+   },
+   "editor_garments": [],
+   "poses": {
+    "stand": "contrapposto"
+   },
+   "blender": {
+    "suit": {
+     "tone": "#1f2534",
+     "womens": true
+    },
+    "shirt": {
+     "tone": "#d8dbe1",
+     "blouse": true
+    },
+    "shoes": {
+     "tone": "#121212",
+     "kind": "dress"
+    }
+   },
+   "stone": {
+    "jacket": [
+     0.075,
+     0.085,
+     0.1
+    ],
+    "shirt": [
+     0.26,
+     0.27,
+     0.29
+    ],
+    "shoes": [
+     0.045,
+     0.043,
+     0.042
+    ],
+    "hair": [
+     0.09,
+     0.085,
+     0.08
+    ]
+   },
+   "seen": "low angle, front three-quarter"
+  },
+  "agent_c": {
+   "base": "asian",
+   "controls": {
+    "body.0": 185,
+    "body.28": -1.9,
+    "body.29": -0.15,
+    "body.27": -0.35,
+    "body.21": 43.0,
+    "skin.skinMelanin": -12,
+    "skin.skinSun": 35,
+    "appearance.browColor.r": 120,
+    "appearance.browColor.g": 118,
+    "appearance.browColor.b": 114
+   },
+   "face": {
+    "preset": "ari",
+    "mix": 0.8,
+    "values": {
+     "faceWidth": -10,
+     "cheekVolume": -15
+    }
+   },
+   "age": 56,
+   "hair": {
+    "style": "men_short",
+    "color": "#8d8c89",
+    "length_mm": 26
+   },
+   "editor_garments": [],
+   "poses": {
+    "stand": "relaxed"
+   },
+   "blender": {
+    "suit": {
+     "tone": "#5a5d63"
+    },
+    "shirt": {
+     "tone": "#cdd3da",
+     "open_collar": true
+    },
+    "shoes": {
+     "tone": "#1a1714",
+     "kind": "dress"
+    }
+   },
+   "stone": {
+    "jacket": [
+     0.115,
+     0.11,
+     0.105
+    ],
+    "shirt": [
+     0.24,
+     0.25,
+     0.27
+    ],
+    "shoes": [
+     0.045,
+     0.043,
+     0.042
+    ],
+    "hair": [
+     0.33,
+     0.33,
+     0.33
+    ]
+   },
+   "seen": "background",
+   "post_age_controls": {
+    "body.27": -1.4,
+    "body.29": 0.1
+   }
+  },
+  "parent": {
+   "base": "asian",
+   "controls": {
+    "body.0": 165,
+    "body.28": 1.35,
+    "body.29": -0.35,
+    "body.27": 0.35,
+    "skin.skinMelanin": 28,
+    "skin.skinWarmth": 10,
+    "appearance.browColor.r": 62,
+    "appearance.browColor.g": 48,
+    "appearance.browColor.b": 38
+   },
+   "face": {
+    "preset": "lena",
+    "mix": 0.8,
+    "values": {
+     "noseWidth": 6
+    }
+   },
+   "age": 44,
+   "hair": {
+    "style": "preset:waves",
+    "color": "#4a3a2e",
+    "groom": {
+     "length": 92
+    }
+   },
+   "editor_garments": [],
+   "poses": {
+    "stand": "relaxed",
+    "call_hold": "sitting"
+   },
+   "blender": {
+    "cardigan": {
+     "tone": "#6b6966"
+    },
+    "top": {
+     "tone": "#c9c7c2"
+    },
+    "trousers": {
+     "tone": "#3a3d44",
+     "fit": "relaxed"
+    },
+    "shoes": {
+     "tone": "#4a4540",
+     "kind": "house"
+    }
+   },
+   "stone": {
+    "cardigan": [
+     0.17,
+     0.165,
+     0.16
+    ],
+    "top": [
+     0.3,
+     0.3,
+     0.31
+    ],
+    "trousers": [
+     0.075,
+     0.078,
+     0.085
+    ],
+    "shoes": [
+     0.08,
+     0.075,
+     0.07
+    ],
+    "hair": [
+     0.17,
+     0.16,
+     0.15
+    ]
+   },
+   "seen": "behind"
+  },
+  "deputy": {
+   "base": "asian",
+   "controls": {
+    "body.0": 178,
+    "body.28": -2.0,
+    "body.29": 0.95,
+    "body.27": 0.45,
+    "body.21": 45.0,
+    "skin.skinMelanin": 62,
+    "appearance.browColor.r": 26,
+    "appearance.browColor.g": 21,
+    "appearance.browColor.b": 19
+   },
+   "face": {
+    "preset": "kai",
+    "mix": 0.8,
+    "values": {
+     "jawWidth": 30,
+     "noseWidth": 12
+    }
+   },
+   "age": 33,
+   "hair": {
+    "style": "men_short",
+    "color": "#1c1917",
+    "length_mm": 12
+   },
+   "editor_garments": [],
+   "poses": {
+    "seated": "sitting"
+   },
+   "blender": {
+    "uniform": {
+     "tone": "#2b3038"
+    },
+    "trousers": {
+     "tone": "#1f2228",
+     "fit": "uniform"
+    },
+    "belt": {
+     "tone": "#101010"
+    },
+    "shoes": {
+     "tone": "#0f0f0f",
+     "kind": "dress"
+    }
+   },
+   "stone": {
+    "shirt": [
+     0.075,
+     0.085,
+     0.1
+    ],
+    "trousers": [
+     0.05,
+     0.055,
+     0.065
+    ],
+    "belt": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "shoes": [
+     0.045,
+     0.043,
+     0.042
+    ],
+    "hair": [
+     0.12,
+     0.115,
+     0.11
+    ]
+   },
+   "seen": "behind"
+  },
+  "mother": {
+   "base": "asian",
+   "controls": {
+    "body.0": 162,
+    "body.28": 1.6,
+    "body.29": -0.5,
+    "body.27": -0.35,
+    "skin.skinMelanin": 15,
+    "skin.skinPheo": 30,
+    "appearance.browColor.r": 45,
+    "appearance.browColor.g": 35,
+    "appearance.browColor.b": 29
+   },
+   "face": {
+    "preset": "mira",
+    "mix": 0.7,
+    "values": {
+     "eyeSize": -6,
+     "chinLength": 6
+    }
+   },
+   "age": 46,
+   "hair": {
+    "style": "preset:tail",
+    "color": "#2f2620",
+    "groom": {
+     "length": 70,
+     "volume": -10
+    }
+   },
+   "editor_garments": [],
+   "poses": {
+    "stand": "relaxed"
+   },
+   "blender": {
+    "coat": {
+     "tone": "#3c3b3a"
+    },
+    "trousers": {
+     "tone": "#2a2c30",
+     "fit": "relaxed"
+    },
+    "shoes": {
+     "tone": "#161616",
+     "kind": "plain"
+    },
+    "top": {
+     "tone": "#34302e"
+    }
+   },
+   "stone": {
+    "coat": [
+     0.12,
+     0.115,
+     0.11
+    ],
+    "trousers": [
+     0.065,
+     0.065,
+     0.07
+    ],
+    "shoes": [
+     0.045,
+     0.043,
+     0.042
+    ],
+    "hair": [
+     0.12,
+     0.11,
+     0.1
+    ]
+   },
+   "seen": "behind"
+  }
+ }
+}
