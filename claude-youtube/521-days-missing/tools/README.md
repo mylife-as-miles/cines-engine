@@ -116,7 +116,8 @@ over a plate; fill it for a full-frame or screen page. Look at stills first:
 ## make_cut
 
 `$GFX tools/make_cut.py [--plan design/shotplan.json] [--overrides design/edit/overrides.json] [--out design/edit/cut.json] [--slates]`.
-V2: `$GFX tools/make_cut.py --plan design/shotplan_v2.json --out design/edit/cut_v2.json --slates`. The plan's `plates`
+V2: `$GFX tools/make_cut.py --plan design/shotplan_v2.json --overrides design/edit/overrides_v2.json --out design/edit/cut_v2.json --slates`
+(the V2 overrides give the calendar shots the PLAN its gfx spec names: the full surface and the months each flip turns through). The plan's `plates`
 map (`{"v2-03-02": "lake_town/final_porch_night"}`) names each shot's render, and its `voice` (and `timing`, or by
 default `audio/vo/timing_<name>.json` when that exists) is copied into the cut, so the cut is timed on its own narration.
 The plan's shape and how each field maps are in its docstring. The cut's narration runs whole chapters, from the first

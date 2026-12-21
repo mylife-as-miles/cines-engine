@@ -1,7 +1,7 @@
 {
  "film": "521 Days Missing",
  "name": "v2",
- "about": "Made by tools/make_cut.py from design/shotplan_v2.json; do not edit by hand (hand changes go in the overrides).",
+ "about": "Made by tools/make_cut.py from design/shotplan_v2.json and design/edit/overrides_v2.json; do not edit by hand (hand changes go in the overrides).",
  "voice": "audio/vo/scratch/v2/lines.json",
  "timing": "audio/vo/timing_v2.json",
  "lines": {
@@ -30,9 +30,7 @@
     {
      "page": "type",
      "mode": "counter",
-     "t0": {
-      "at": "01.01@0.0000"
-     },
+     "at": "01.01@0.0000",
      "params": {
       "to": 521,
       "unit": "DAYS",
@@ -107,7 +105,7 @@
    "move": {
     "push": 2.0
    },
-   "see": "Her end of the call: a small hooded figure seen from behind, sitting on a concrete floor, the phone propped against a low crate with its back to the camera; its amber glow on the rim of the hood. Nothing of the screen is seen.",
+   "see": "Her end of the call: a small figure in a hoodie seen from behind, sitting on a concrete floor, hood down, head bowed over the phone she holds low in both hands, hidden from us by her body; its amber glow on the edges of her hair. Nothing of the screen is seen.",
    "hero": false,
    "note": "The survivor from behind only. No screen content, no chat, no interface."
   },
@@ -247,9 +245,7 @@
     {
      "page": "type",
      "mode": "story",
-     "t0": {
-      "at": "02.03@0.4584"
-     },
+     "at": "02.03@0.4584",
      "params": {
       "w": "9:44 PM",
       "pos": "c"
@@ -274,9 +270,7 @@
     {
      "page": "type",
      "mode": "story",
-     "t0": {
-      "at": "02.04@0.5244"
-     },
+     "at": "02.04@0.5244",
      "params": {
       "w": "10:37 PM",
       "pos": "c"
@@ -543,7 +537,10 @@
    "gfx": "calendar",
    "mode": "aug",
    "see": "A plain paper wall-calendar page, AUGUST 2025, the days so far crossed in thin pencil.",
-   "hero": false
+   "hero": false,
+   "plan": {
+    "surface": "full"
+   }
   },
   {
    "id": "v2-04-02",
@@ -572,7 +569,12 @@
    "mode": "flip",
    "see": "The pages turn, September to December 2025, and settle on DECEMBER.",
    "hero": false,
-   "note": "PLAN from 2025-09 to 2025-12."
+   "note": "PLAN from 2025-09 to 2025-12.",
+   "plan": {
+    "surface": "full",
+    "from": "2025-09",
+    "to": "2025-12"
+   }
   },
   {
    "id": "v2-04-04",
@@ -584,7 +586,14 @@
    "mode": "flip2",
    "see": "The pages turn faster, January to May 2026, and land on MAY 2026.",
    "hero": false,
-   "note": "PLAN from 2026-01 to 2026-05, quicker per page."
+   "note": "PLAN from 2026-01 to 2026-05, quicker per page.",
+   "plan": {
+    "surface": "full",
+    "from": "2026-01",
+    "to": "2026-05",
+    "per": 0.36,
+    "start": 0.25
+   }
   },
   {
    "id": "v2-04-05",
@@ -1068,7 +1077,7 @@
    "move": {
     "push": 2.0
    },
-   "see": "Her end: the small figure from behind, the propped phone's back to us, the amber on her hood.",
+   "see": "Her end: the small figure from behind, bowed over the phone, the amber on the edges of her hair.",
    "hero": false
   },
   {
@@ -1095,7 +1104,7 @@
    "move": {
     "push": 2.0
    },
-   "see": "Wider on her end: the small figure on the floor, the propped phone, the bare room around her.",
+   "see": "Wider on her end: the small figure on the floor, bowed over the phone, the bare room around her.",
    "hero": false
   },
   {
@@ -1315,7 +1324,8 @@
      "params": {
       "date": "NOVEMBER 10, 2026",
       "text": "Indicted on one count: transportation of a minor with intent to engage in criminal sexual activity",
-      "pos": "cl"
+      "pos": "cl",
+      "y": 0.2
      }
     }
    ],
@@ -1394,7 +1404,6 @@
   }
  ],
  "missing": [
-  "v2-01-01: no frame for lake_town/porch_night",
   "v2-01-03: no frame for call_room/wide",
   "v2-01-04: no frame for call_room/listen",
   "v2-01-05: no frame for basement_room/call",
@@ -1416,7 +1425,6 @@
   "v2-03-10: no frame for basement_room/wall",
   "v2-04-05: no frame for lake_town/vigil_night",
   "v2-04-06: no frame for girl_room/wide_dusk",
-  "v2-04-07: no frame for lake_town/porch_night",
   "v2-05-02: no frame for relay_void/phones_00",
   "v2-05-03: no frame for basement_room/phone_on",
   "v2-05-04: no frame for basement_room/phone_on",

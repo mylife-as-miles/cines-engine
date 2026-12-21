@@ -29,7 +29,8 @@ How a plan shot becomes a cut shot:
   move     "push in 3%", "pull out 2%", "drift left 2%", "drift right", "tilt up 1%" (combine with commas); default push in 3 %.
   words    story type on the shot: a date or a place (digits or a month) as a super, anything else as one large word; a
            dict {"mode", ...params} is passed as it is, except "t0", "hold", "at", "until" and "t1", which are the layer's own
-           (a "card" holds to the cut unless it says "hold": false). A chapter's super lands on its `on_shot` ("A / B"
+           ("t0": {"at": anchor} starts it on a narration anchor and "t1": {"at": anchor} ends it on one; a "card" holds
+           to the cut unless it says "hold": false). A chapter's super lands on its `on_shot` ("A / B"
            sets two lines).
   needs    a gfx page that draws plates itself (split_frame) lists them from its data file, so the shot is missing (a
            dark ground, or a slate) until they exist.
@@ -88,7 +89,11 @@ def type_layer(words):
         L = {"page": "type", "mode": d.pop("mode", "word")}
         for k in ("t0", "at", "until", "t1", "hold"):      # the layer's own timing, not the page's parameters
             if k in d:
-                L[k] = d.pop(k)
+                v = d.pop(k)
+                if isinstance(v, dict) and "at" in v:       # "t0": {"at": anchor} starts on a narration anchor,
+                    k = "until" if k in ("t1", "until") else "at"   # "t1": {"at": anchor} ends on one
+                    v = v["at"]
+                L[k] = v
         if L["mode"] == "card":                             # the legal card stays to the end of its shot
             L.setdefault("hold", True)
         L["params"] = d

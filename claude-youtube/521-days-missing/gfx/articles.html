@@ -14,7 +14,7 @@ html,body{margin:0;background:#05070a}canvas{display:block}
 // the film's dark ground: the date line in tracked capitals, the headline in Archivo sentence case, the body in a plain
 // text face, cold ink. No masthead, logo, outlet name, byline, URL or label of any kind.
 // Masking: every name of the girl and her family and the town is a token in the data ({N}, {T}); the page draws each
-// as a visible soft mask, a blurred cold smudge of one generic width per kind, never real letters under a blur. The
+// as a solid redaction bar of one generic width per kind, never real letters under it. The
 // photo slot is a masked panel (a blurred cold field with nothing in it). No username, address or search term is set.
 // Amber only on her dot and the one line that reaches the household (share, reach, sender); everything else is cold.
 // Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; optional window.PLAN; window.setBG
@@ -58,6 +58,7 @@ const ST = {
   head: { fam: 'Archivo', w: 500, size: 44, track: 0, lead: 1.2 },
   body: { fam: 'InterD', w: 400, size: 27, track: 0, lead: 1.5 },
 };
+const MASKC = '#39424e';                                // the redaction bar: flat, colder and paler than the card
 const MASKW = { N: 3.7, T: 3.9 };                     // a mask's generic width in ems of its line, per kind
 function setF(g, st) { g.font = `${st.w} ${st.size}px ${st.fam}`; g.letterSpacing = `${(st.size * st.track).toFixed(2)}px`; }
 const tw = (g, s, st) => (setF(g, st), g.measureText(s).width - st.size * st.track);
@@ -113,16 +114,11 @@ function layoutCard(id) {
   for (const it of items) if (it.mark) marks[it.mark] = { x0: it.x, x1: it.x + it.w, y: it.y + it.st.size * 0.2, size: it.st.size };
   return { id, h, items, marks, photo, dateAt, date: c.dateline };
 }
-// a mask: a soft cold smudge where the word was, as if the letters had been blurred away; one generic shape (x-height
-// body, two ascender bumps), the same for every name, so nothing of the word's length or shape survives
+// a mask: a solid redaction bar where the word was, square-cornered and flat, of one generic width per kind, so nothing
+// of the word's length or shape survives and it cannot be taken for blurred or badly rendered text
 function drawMask(g, x, y, w, st) {
-  const s = st.size, xh = s * 0.52;
-  g.save(); g.filter = `blur(${(s * 0.15).toFixed(1)}px)`;
-  g.fillStyle = rgba(COLD, 0.36); g.beginPath(); g.roundRect(x + s * 0.06, y - xh, w - s * 0.12, xh, xh * 0.3); g.fill();
-  g.fillStyle = rgba(COLD, 0.24); g.beginPath(); g.roundRect(x + s * 0.06, y - s * 0.72, s * 0.32, s * 0.72, s * 0.12); g.fill();
-  g.beginPath(); g.roundRect(x + w * 0.58, y - s * 0.7, s * 0.26, s * 0.7, s * 0.1); g.fill();
-  g.fillStyle = rgba(INK, 0.10); g.fillRect(x + s * 0.2, y - xh * 0.8, w - s * 0.4, xh * 0.55);
-  g.restore();
+  const s = st.size;
+  g.fillStyle = MASKC; g.fillRect(x + s * 0.04, y - s * 0.76, w - s * 0.08, s * 0.94);
 }
 // the photo slot: a masked panel, a blurred cold field with nothing in it
 function drawPhoto(g, [x, y, w, h]) {

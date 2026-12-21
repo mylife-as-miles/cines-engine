@@ -1650,7 +1650,8 @@
     "date": "NOVEMBER 10, 2026",
     "text": "Indicted on one count: transportation of a minor with intent to engage in criminal sexual activity",
     "t0": 0.3,
-    "pos": "cl"
+    "pos": "cl",
+    "y": 0.2
    },
    "hero": true,
    "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket."

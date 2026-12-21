@@ -20,20 +20,38 @@
    "frames": 126,
    "duration": 5.25,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/final_porch_night.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for lake_town/porch_night",
-    "slate": "v2-01-01"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "counter",
+     "t0": 1.0,
+     "secs": 4.25,
+     "in": 0.0,
+     "hash": "to=521&unit=DAYS&enter=rise&pos=c&out=3.5"
+    }
+   ],
    "voice": [
     "01.01"
    ],
@@ -163,7 +181,7 @@
     "01.02"
    ],
    "note": "The survivor from behind only. No screen content, no chat, no interface.",
-   "see": "Her end of the call: a small hooded figure seen from behind, sitting on a concrete floor, the phone propped against a low crate with its back to the camera; its amber glow on the rim of the hood. Nothing of the screen is seen.",
+   "see": "Her end of the call: a small figure in a hoodie seen from behind, sitting on a concrete floor, hood down, head bowed over the phone she holds low in both hands, hidden from us by her body; its amber glow on the edges of her hair. Nothing of the screen is seen.",
    "line": "01.02"
   },
   {
@@ -1106,6 +1124,9 @@
     "page": "gfx/calendar.html",
     "mode": "aug",
     "in": 0.0,
+    "plan": {
+     "surface": "full"
+    },
     "seed": 1,
     "drift": [
      16,
@@ -1123,6 +1144,9 @@
      "t0": 0.0,
      "secs": 2.2917,
      "in": 0.0,
+     "plan": {
+      "surface": "full"
+     },
      "fade": [
       0.0,
       0.0
@@ -1190,6 +1214,11 @@
     "page": "gfx/calendar.html",
     "mode": "flip",
     "in": 0.0,
+    "plan": {
+     "surface": "full",
+     "from": "2025-09",
+     "to": "2025-12"
+    },
     "seed": 1,
     "drift": [
      16,
@@ -1207,6 +1236,11 @@
      "t0": 0.0,
      "secs": 5.1667,
      "in": 0.0,
+     "plan": {
+      "surface": "full",
+      "from": "2025-09",
+      "to": "2025-12"
+     },
      "fade": [
       0.0,
       0.0
@@ -1232,6 +1266,13 @@
     "page": "gfx/calendar.html",
     "mode": "flip2",
     "in": 0.0,
+    "plan": {
+     "surface": "full",
+     "from": "2026-01",
+     "to": "2026-05",
+     "per": 0.36,
+     "start": 0.25
+    },
     "seed": 1,
     "drift": [
      16,
@@ -1249,6 +1290,13 @@
      "t0": 0.0,
      "secs": 2.0417,
      "in": 0.0,
+     "plan": {
+      "surface": "full",
+      "from": "2026-01",
+      "to": "2026-05",
+      "per": 0.36,
+      "start": 0.25
+     },
      "fade": [
       0.0,
       0.0
@@ -1328,18 +1376,27 @@
    "frames": 68,
    "duration": 2.8333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/final_porch_night.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for lake_town/porch_night",
-    "slate": "v2-04-07"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
    },
    "layers": [],
    "voice": [
@@ -2439,7 +2496,7 @@
    "voice": [
     "07.03"
    ],
-   "see": "Her end: the small figure from behind, the propped phone's back to us, the amber on her hood.",
+   "see": "Her end: the small figure from behind, bowed over the phone, the amber on the edges of her hair.",
    "line": "07.03"
   },
   {
@@ -2496,7 +2553,7 @@
    "voice": [
     "07.04"
    ],
-   "see": "Wider on her end: the small figure on the floor, the propped phone, the bare room around her.",
+   "see": "Wider on her end: the small figure on the floor, bowed over the phone, the bare room around her.",
    "line": "07.04"
   },
   {
@@ -3014,7 +3071,7 @@
      "t0": 0.3,
      "secs": 8.2833,
      "in": 0.0,
-     "hash": "date=NOVEMBER%2010,%202026&text=Indicted%20on%20one%20count:%20transportation%20of%20a%20minor%20with%20intent%20to%20engage%20in%20criminal%20sexual%20activity&pos=cl"
+     "hash": "date=NOVEMBER%2010,%202026&text=Indicted%20on%20one%20count:%20transportation%20of%20a%20minor%20with%20intent%20to%20engage%20in%20criminal%20sexual%20activity&pos=cl&y=0.2"
     }
    ],
    "voice": [
@@ -3689,7 +3746,6 @@
   }
  ],
  "warnings": [
-  "v2-01-01: MISSING no frame for lake_town/porch_night (a dark slate with its id)",
   "v2-01-03: MISSING no frame for call_room/wide (a dark slate with its id)",
   "v2-01-04: MISSING no frame for call_room/listen (a dark slate with its id)",
   "v2-01-05: MISSING no frame for basement_room/call (a dark slate with its id)",
@@ -3711,7 +3767,6 @@
   "v2-03-10: MISSING no frame for basement_room/wall (a dark slate with its id)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
   "v2-04-06: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
-  "v2-04-07: MISSING no frame for lake_town/porch_night (a dark slate with its id)",
   "v2-05-02: MISSING no frame for relay_void/phones_00 (a dark slate with its id)",
   "v2-05-03: MISSING no frame for basement_room/phone_on (a dark slate with its id)",
   "v2-05-04: MISSING no frame for basement_room/phone_on (a dark slate with its id)",
