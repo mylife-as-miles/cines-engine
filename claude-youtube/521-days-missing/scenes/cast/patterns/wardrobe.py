@@ -27,13 +27,18 @@ SHOES = {
 }                                                                # the others wear the editor's plain boots (wardrobe.json)
 
 
-def _jacket(w, pads=0.026, room=0.004, over=("trousers",), lay=(), **k):
+def _jacket(w, pads=0.026, room=0.004, over=("trousers",), lay=(), baste=False, **k):
     g = jacket(w, **{"spacing": 0.0125, **k})
     pad = room + w.hollows(w.crotch + 0.05, w.armpit + 0.10) + w.shoulder_pads(pads) + w.neck_wrap()
     h = g.info["half"]
     # buttoned but for the last, whose fronts still hang one over the other
     n = len(g.button_y)
     near = [(("front_l", h, y), ("front_r", h, y), 0.007, 12.0 if i < n - 1 else 5.0) for i, y in enumerate(g.button_y)]
+    if baste:                                                  # a long coat's vent, held shut by a few loose stitches
+        v = np.array(g.pieces["back_l"].edges["vent"])
+        for y in np.linspace(g.info["hem"] + 0.03, v[:, 1].max() - 0.02, 5):
+            x = float(np.interp(-y, *(-v[np.argsort(-v[:, 1])][:, 1], v[np.argsort(-v[:, 1])][:, 0])))
+            near.append((("back_l", x, y), ("back_r", x, y), 0.007, 6.0))
     low = g.info["hem"]                                        # sitting down, the skirt of these fronts is laid on the thigh
     g.guides = [(f"front_{sd}", lambda P: (P[:, 1] < low + 0.022) | ((P[:, 0] > h - 0.012) & (P[:, 1] < low + 0.11))) for sd in lay]
     return dict(pattern=g, pad=pad, near=near, over=list(over))
@@ -89,7 +94,7 @@ CUT = {
                                       neck_stays=True),
     ("mother", "coat"): lambda w: _jacket(w, over=["trousers", "top"], room=0.006, pads=0.009, cloth=MELTON, spacing=0.0145, womens=True,
                                           chest_ease=0.20, waist_ease=0.24, seat_ease=0.25, hem=w.J["calf_l"][2] - 0.02, lapel=0.088, buttons=3,
-                                          vent=0.30, sleeve_ease=0.13, wrist=0.30, collar_off=0.020),
+                                          vent=0.30, baste=True, sleeve_ease=0.13, wrist=0.30, collar_off=0.020),
 }
 
 
@@ -102,9 +107,9 @@ def _finish():
     import finish as f
 
     def suit_shirt(g, x, tie=False, collar=True, **k):
-        a, b = f.finish_shirt(g, **k) if collar else ([], [])
+        a, b = f.finish_shirt(g, **k) if collar else f.finish_top(g)
         j = x["others"]["jacket"]
-        c, d = f.cuffs(j, x["body"], x["joints"], **({} if collar else dict(show=0.006)))
+        c, d = f.cuffs(j, x["body"], x["joints"]) if collar else ([], [])    # a blouse's sleeve ends inside the jacket's
         if tie:
             a = [q for q in a if q["name"] != "placket"]
             a, b = a + f.neck_tie(g, reach=j.info["break_y"] - 0.004), []    # the tie hangs over the shirt's buttons
@@ -113,11 +118,11 @@ def _finish():
     suit = lambda **k: dict(key="jacket", kind="suit", thick=0.0026, smooth=2, set_in=dict(roll=0.0016) if k.get("womens") else {}, details=lambda g, x: f.finish_jacket(g, **k))  # noqa: E731
     trews = dict(key="trousers", kind="suit", thick=0.0018, margin=0.07, details=lambda g, x: f.finish_trousers(g))
     casual = dict(trews, kind="cotton", details=lambda g, x: f.finish_trousers(g, casual=True))
-    tee = dict(key="top", kind="jersey", thick=0.0012, margin=0.045, trim=("stand",))
+    tee = dict(key="top", kind="jersey", thick=0.0012, margin=0.10, neck_fair=0.035, trim=("stand",))
     return {
         ("agent_a", "shirt"): shirt(tie=True), ("agent_a", "trousers"): trews, ("agent_a", "jacket"): suit(),
-        ("agent_b", "shirt"): shirt(collar=False), ("agent_b", "trousers"): trews, ("agent_b", "jacket"): suit(womens=True),
-        ("agent_c", "shirt"): shirt(), ("agent_c", "trousers"): trews, ("agent_c", "jacket"): suit(),
+        ("agent_b", "shirt"): dict(shirt(collar=False), neck_fair=0.040, margin=0.045, cut=0.068), ("agent_b", "trousers"): trews, ("agent_b", "jacket"): dict(suit(womens=True, cuff_buttons=0), set_in=dict(roll=0.0006), soft_heads={}),
+        ("agent_c", "shirt"): shirt(), ("agent_c", "trousers"): trews, ("agent_c", "jacket"): dict(suit(), set_in=dict(roll=0.0028), soft_heads=dict(radius=0.026, rounds=30)),
         ("parent", "trousers"): casual, ("parent", "top"): tee,
         ("parent", "cardigan"): dict(key="cardigan", kind="knit", thick=0.0026, smooth=2, trim=("cuff_l", "cuff_r"), set_in=dict(roll=0.0008, sink=0.0013),
                                      details=lambda g, x: f.finish_cardigan(g)),

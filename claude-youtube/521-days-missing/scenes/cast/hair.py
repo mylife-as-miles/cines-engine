@@ -27,7 +27,11 @@ Needs  bones: head (and neck_01, neck_02, spine_05 for long hair); the bind pose
        files: $HAIR_OUT/<cid>-<editor pose>.strands.bin and scalp_radius.json (default
        /home/user/BeyondEngine/Projects/521-cast/hair), written by hair_editor.cjs in Beyond Engine from the recipes
        in hair/design.py. They are bound to Epic-derived heads and never go into Git.
-       numpy only. 20 to 90 seconds a character.
+       numpy only. About 10 seconds a character for short or tied hair, 30 to 70 for long hair.
+
+In hair/<cid>.json, "poses": {"<pose>": {...}} holds what one pose needs: "sim" overrides the fall (friction, close,
+lift, behind, steps, over_mm, face_mm) and "tuck" keeps the hair of the back of the head on the neck and puts it under
+the garments whose names contain one of "under".
 """
 import glob
 import json
@@ -469,6 +473,11 @@ def tuck_in(head, S, spec, colliders, tuck):
             A = sum(carry(near[h[1]]) * q for h, q in zip(hits, w / w.sum()))
             on = float(smooth(0.03, 0.09, arc[i, j]))
             x[i, j] = (A * on + H * (1 - on))[:3, :3] @ rest[i, j] + (A * on + H * (1 - on))[:3, 3]
+    # fanned out over the shoulders, so it fills the garment's neck opening
+    b = head.arm.pose.bones["spine_05"]
+    across = unit((head.world @ mat(b.matrix) @ np.linalg.inv(mat(b.bone.matrix_local)))[:3, :3] @ head.skull[:3, 0])
+    fan = np.clip(root[:, 0] / 70, -1, 1) * tuck.get("fan_mm", 0) / 1000
+    x = x + (fan[:, None] * smooth(0.04, 0.17, arc))[..., None] * across
     V, T = soup(base) if base else (np.zeros((0, 3)), np.zeros((0, 3), int))
     V, T = np.concatenate([head.posed, V]), np.concatenate([head.tri, T + len(head.posed)])
     lo, hi = x.min((0, 1)) - 0.05, x.max((0, 1)) + 0.05
@@ -505,6 +514,49 @@ def tuck_in(head, S, spec, colliders, tuck):
     print("HAIR tucked", head.cid, "strands", n, "under", [o.name for o in under],
           "reach the collar", round(float((room.min(1) < 1).mean()), 2))
     return x, skin
+
+
+def together(X, root, side, far=0.03):
+    """Hair falls in sheets: a strand that ended up elsewhere than its neighbours (caught on a collar) is left out, and
+    the rest are drawn a little toward each other. Returns the strands and which to keep."""
+    idx, _ = nearest(root, side, root, side, 9)
+    off = np.linalg.norm(X - np.median(X[idx[:, 1:]], 1), axis=2).max(1)
+    keep = off < np.maximum(far, 2.5 * np.median(off))
+    for _ in range(2):
+        w = keep[idx].astype(float)
+        w[:, 0] += 2
+        X = (X[idx] * (w / w.sum(1, keepdims=True))[..., None, None]).sum(1)
+    print("HAIR left out", int((~keep).sum()), "of", len(X), "that did not follow their neighbours")
+    return X, keep
+
+
+def uncross(P, objs, solid, room=0.0025, passes=4):
+    """Strand segments that cut through the cloth itself (a hood's rim is thinner than the field's cells): lifted out."""
+    V, T = soup(objs)
+    if not len(T):
+        return P
+    bvh = BVHTree.FromPolygons([Vector(p) for p in V], T.tolist())
+    todo = np.arange(len(P))
+    for it in range(passes):
+        d, g = solid.sample(P[todo])
+        near = np.argwhere((d[:, :-1] < 0.025) & (np.arange(P.shape[1] - 1) > 2))
+        lift = np.zeros((len(todo), P.shape[1]))
+        for i, j in near:
+            a = Vector(P[todo[i], j])
+            v = Vector(P[todo[i], j + 1]) - a
+            L = v.length
+            if L > 1e-6 and bvh.ray_cast(a, v / L, L)[0] is not None:
+                lift[i, j] = lift[i, j + 1] = room
+        hit = lift.any(1)
+        n = int(hit.sum())
+        if not n:
+            break
+        lift[:, 1:-1] = np.maximum(lift[:, 1:-1], 0.6 * np.maximum(lift[:, :-2], lift[:, 2:]))
+        lift[:, :2] = 0
+        P[todo] += g * lift[..., None]
+        todo = todo[hit]
+    print("HAIR lifted out of the cloth: passes", it + 1, "strands still crossing", n)
+    return P
 
 
 def drape(head, S, spec, colliders, rng, pose):
@@ -821,6 +873,12 @@ def grow(head, spec, pose, colliders, count, rng):
         if tuck.any():
             X[tuck], neck = tuck_in(head, S[tuck], spec, colliders, spec["poses"][pose]["tuck"])
         X, s_root, side_s = X[ok], s_root[ok], side_s[ok]
+        X, keep = together(X, s_root, side_s)
+        X, s_root, side_s = X[keep], s_root[keep], side_s[keep]
+        fr = side_s != TUCKED
+        if colliders and fr.any():                           # over the cloth's edges here, so whole locks go over them
+            X[fr] = uncross(X[fr], colliders, solid, 0.003, 12)
+            X[fr], _ = together(X[fr], s_root[fr], side_s[fr], 9)
         idx, wt = nearest(s_root, side_s, D.on_scalp(p), side_c, 4)
         P = ((X - X[:, :1])[idx] * wt[..., None, None]).sum(1) + world_root[:, None]
         frac = spec.get("edge", {}).get("short", 0.3)
@@ -835,14 +893,18 @@ def grow(head, spec, pose, colliders, count, rng):
         Mi = np.linalg.inv(head.head_to_world())
         M = head.head_to_world()
         ramp = 0.0006 * smooth(0, 0.2, np.linspace(0, 1, P.shape[1]))[None]
+        # hair over a hem or a hood's rim needs more room than one point's: the strand is straight between its points
+        over = {**spec["sim"], **spec.get("poses", {}).get(pose or "", {}).get("sim", {})}.get("over_mm", 1.2) / 1000
         for _ in range(2):
             y, _ = skull.push(apply(Mi, P[:, 1:]), np.broadcast_to(ramp[:, 1:], P[:, 1:].shape[:2]))
             P[:, 1:] = apply(M, y)
             free = side_c != TUCKED
-            y, _ = solid.push(P[free, 1:], np.full((int(free.sum()), P.shape[1] - 1), 0.0012))
+            y, _ = solid.push(P[free, 1:], np.full((int(free.sum()), P.shape[1] - 1), over))
             P[free, 1:] = y
             if neck is not None:
                 P[~free, 1:] = neck.push(P[~free, 1:], np.full((int((~free).sum()), P.shape[1] - 1), 0.0006))[0]
+        if colliders:
+            P[free] = uncross(P[free], colliders, solid, 0.002, 3)
         X = P
     seg = np.linalg.norm(np.diff(X, axis=1), axis=2)
     ok = seg.max(1) < np.maximum(4.5 * np.median(seg, 1), 0.012 if fam == "short" else 0.032)                  # nothing shoots off through the air

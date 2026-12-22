@@ -30,7 +30,6 @@ def trousers(w, spacing=0.0135, top=None, hem=0.080, hem_width=0.215, knee_width
     # the leg runs down its middle line, a little inside the middle of the thigh
     fm = (fh + 0.004 - fx) / 2 + 0.004
     bm = (bh + 0.004 - bx) / 2 + 0.010
-    ys = lambda z: np.array([z])                                          # noqa: E731, F841
     fly_top = 0.006
     side_f = curve((wai * 1.0 + fly_top - 0.002, zt), (fh * 0.985, (zt + zs) / 2 + 0.02), (fh + 0.002, zs), (fm + (fh + fx) / 2 - 0.006, zc - 0.03),
                    (fm + fk / 2, zk), (fm + fhw / 2, hem))

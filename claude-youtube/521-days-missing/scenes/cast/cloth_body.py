@@ -87,7 +87,6 @@ def form(P, T):
     Q = np.array([v.co[:] for v in e.vertices])
     F = np.array([p.vertices[:] for p in e.polygons])
     # keep the largest closed piece (eyeballs and mouth pockets go)
-    from collections import defaultdict
     par = np.arange(len(Q))
 
     def find(a):
@@ -249,7 +248,6 @@ def frames(cid, pose, a):
     props = {}
     for o in bpy.data.objects:
         if o.get("cast_prop") and o.type == "MESH" and "phone" not in o.name and "laptop" not in o.name:
-            dg = bpy.context.evaluated_depsgraph_get()
             c = [o.matrix_world @ Vector(v) for v in o.bound_box]
             lo = [min(p[i] for p in c) for i in range(3)]
             hi = [max(p[i] for p in c) for i in range(3)]

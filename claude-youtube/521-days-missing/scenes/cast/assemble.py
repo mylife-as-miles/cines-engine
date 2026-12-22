@@ -49,6 +49,7 @@ def save(cid, pose):
     """The posed, dressed character as a .blend (rig kept), and as a static GLB with the pose applied (meshes and
     the phone it holds)."""
     path = os.path.join(OUT, f"{cid}-{pose}.blend")
+    bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
     glb = os.path.join(OUT, f"{cid}-{pose}-posed.glb")
     bpy.ops.object.select_all(action="DESELECT")

@@ -128,7 +128,7 @@ def assemble(g, body, faces, gap=0.006, rounds=450, bend=0.12, hold=None, near=(
     together to a distance ((i, j, metres), ...) such as a button through its hole. hold: vertices that stay put.
     puff: metres a round that every point is blown off the body meanwhile, so spare width bellies out, not in.
     droop: metres a round that everything sinks, so skirts hang while they are sewn."""
-    x0, uv, T, own = g["x"], g["uv"], g["tri"], g["owner"]
+    x0, uv, T = g["x"], g["uv"], g["tri"]
     E, H = hinges(T)
     rest = np.linalg.norm(uv[E[:, 0]] - uv[E[:, 1]], axis=1)
     crest = np.linalg.norm(uv[H[:, 0]] - uv[H[:, 1]], axis=1)

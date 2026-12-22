@@ -24,7 +24,7 @@ SAMPLES = int(os.environ.get("SHEET_SAMPLES", "32"))
 
 # The channel's stone finish (claude-youtube/noir-kit/cast.py and prize-that-became-a-prison/scenes/people.py)
 STONE = (0.5, 0.5, 0.51)
-FABRIC_VALUE, FABRIC_SPEC, FABRIC_ROUGH = 0.4, 0.2, 0.85
+FABRIC_SPEC, FABRIC_ROUGH = 0.2, 0.85                        # cloth tones are cast_spec.json's "stone", as they are
 
 # shot: (yaw from the front in degrees, camera height in metres or None for level, what to frame, size, lens)
 # yaw 0 looks at the face, 180 at the back; the character faces -Y and +X is their left.
@@ -227,8 +227,8 @@ def stone_material(name, rgb, rough=0.6):
     return m
 
 
-SMALL = {"button": (0.022, 0.022, 0.024), "hole": (0.004, 0.004, 0.004), "socks": (0.03, 0.03, 0.032),
-         "shirt button": (0.16, 0.165, 0.175), "metal": (0.12, 0.12, 0.125), "belt": (0.02, 0.02, 0.02)}
+SMALL = {"button": (0.035, 0.036, 0.039), "hole": (0.006, 0.006, 0.006), "socks": (0.055, 0.056, 0.060),
+         "shirt button": (0.26, 0.27, 0.29), "metal": (0.20, 0.20, 0.21), "belt": (0.032, 0.032, 0.034)}
 
 
 def stone_look(cid):
@@ -269,7 +269,7 @@ def stone_look(cid):
                 if key not in st:
                     key = "top" if "top" in st else next((k for k in ("jacket", "coat", "cardigan", "shirt")
                                                          if k in st), None)
-                rgb = tuple(c * FABRIC_VALUE for c in st[key]) if key else (0.03, 0.03, 0.03)
+                rgb = tuple(st[key]) if key else (0.03, 0.03, 0.03)
                 set_flat(m, rgb, FABRIC_ROUGH, spec=FABRIC_SPEC)
 
 
@@ -382,6 +382,9 @@ def main():
             _, d = camera(f"sheet_cam_{shot}", yaw, height, centre, radius, size, lens)
         if look != "silhouette":
             lights_for(centre, d, radius)
+        for o in bpy.data.objects:                                   # seen from the side, a door frame would stand before its person
+            if o.get("cast_prop") and cid == "mother":
+                o.hide_render = shot == "side"
         path = os.path.join(out_dir, f"{cid}-{pose}-{look}-{shot}.png")
         bpy.context.scene.render.filepath = path
         if os.environ.get("SHEET_DRY"):          # a check of the set-up without rendering (outside the lock)

@@ -9,6 +9,7 @@ seams and stitch lines are bumps drawn in metres on the cloth itself, so they ke
 import json
 import os
 
+import bmesh
 import bpy
 import numpy as np
 
@@ -210,6 +211,13 @@ def editor_pieces(cid, pose):
         for s in ob.material_slots:
             s.material = s.material.copy()
             s.material.name = f"{cid} {EDITOR_KEY[g]} {s.material.name.split('.')[0]}"
+        if g == "cargo":                                         # plain clothes: without its straps, studs and tapes
+            off = d["cargo_off"]
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if off[v.index]], context="VERTS")
+            bm.to_mesh(ob.data)
+            bm.free()
         out.append(ob)
     for o in [o for o in bpy.data.objects if o not in was and o not in out]:
         bpy.data.objects.remove(o, do_unlink=True)

@@ -240,19 +240,19 @@ def deputy_seated(holder, arm, body_obj, garments):
     head_look(arm, Vector((0, -1, -0.25)), 1.0)
     lean(arm, 5)
     seat_z, fz, props = _seated_props(holder, arm, body_obj, "deputy", garments)
-    top = seat_z + 0.29
+    top = seat_z + 0.335                                          # its hand lies on the desk
     sh = br.bone_head(arm, "upperarm_r")
-    place_arm(arm, "r", Vector((sh.x - 0.06, sh.y - 0.12, top + 0.056)), Vector((0.25, -0.96, 0.0)), at_height=True)
+    place_arm(arm, "r", Vector((sh.x - 0.06, sh.y - 0.12, top + 0.011)), Vector((0.25, -0.96, 0.0)), at_height=True)
     palm_to(arm, "r", Vector((0, 0, -1)))
     hand_dir(arm, "r", Vector((0.2, -0.97, -0.1)))
     br.curl(arm, "r", (10, 15, 8), (5, 8, 5))
-    # the other hand rests on the thigh
+    # the other hand rests on the thigh, above the cloth
     kn = br.bone_head(arm, "calf_l")
     th = br.bone_head(arm, "thigh_l")
-    br.reach(arm, "l", th.lerp(kn, 0.62) + Vector((0.0, 0.0, 0.085)), br.bone_head(arm, "upperarm_l") + Vector((0.3, 0.1, -0.3)))
+    br.reach(arm, "l", th.lerp(kn, 0.60) + Vector((0.0, 0.0, 0.128)), br.bone_head(arm, "upperarm_l") + Vector((0.3, 0.1, -0.3)))
     palm_to(arm, "l", Vector((0, 0, -1)))
-    hand_dir(arm, "l", Vector((-0.1, -0.9, -0.4)))
-    br.curl(arm, "l", (15, 20, 12), (5, 8, 5))
+    hand_dir(arm, "l", (kn - th).normalized() + Vector((-0.12, 0.0, -0.10)))
+    br.curl(arm, "l", (12, 14, 8), (5, 8, 5))
     chest = br.bone_head(arm, "spine_04")
     props += table(holder, "deputy", top, (chest.x, chest.y - 0.62), 1.4, 0.75, floor=fz, name="desk")
     return props
@@ -280,10 +280,10 @@ def agent_c_stand(holder, arm, body_obj, garments):
     jacket out of its way, which the draped jacket cannot follow: the hand came through the cloth.)"""
     wl, sh = br.bone_head(arm, "hand_l"), br.bone_head(arm, "upperarm_r")
     mid = br.bone_head(arm, "pelvis").x
-    br.reach(arm, "r", Vector((2 * mid - wl.x + 0.004, wl.y - 0.050, wl.z + 0.030)), sh + Vector((-0.20, 0.4, -0.3)))
-    palm_to(arm, "r", Vector((1, 0.25, 0)))
-    hand_dir(arm, "r", Vector((0.10, -0.12, -0.98)))
-    br.curl(arm, "r", (18, 24, 14), (8, 10, 6))
+    br.reach(arm, "r", Vector((2 * mid - wl.x - 0.030, wl.y - 0.035, wl.z + 0.020)), sh + Vector((-0.20, 0.4, -0.3)))
+    palm_to(arm, "r", Vector((1, 0.35, 0)))
+    hand_dir(arm, "r", Vector((0.02, -0.10, -0.99)))
+    br.curl(arm, "r", (14, 18, 10), (8, 10, 6))
     head_look(arm, Vector((0.25, -1, 0)), 0.7)
     return []
 
@@ -297,6 +297,8 @@ def parent_stand(holder, arm, body_obj, garments):
     palm_to(arm, "r", -right)
     hand_dir(arm, "r", (up * 0.9 + fwd * 0.25 - right * 0.15))
     br.curl(arm, "r", (28, 32, 20), (15, 20, 10))
+    wl, sl = br.bone_head(arm, "hand_l"), br.bone_head(arm, "upperarm_l")     # the other arm clear of the hip, for its sleeve
+    br.reach(arm, "l", wl + Vector((0.050, -0.010, 0.014)), sl + Vector((0.20, 0.4, -0.3)))
     # the phone: a plain dark slab in the palm, against the ear, parented to the hand bone
     hf, across, n = br.palm_frame(arm, "r")
     w = br.bone_head(arm, "hand_r")

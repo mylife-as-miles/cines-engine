@@ -1,5 +1,6 @@
 """The cast's haircuts as growth recipes: where hair grows on the scalp, which way it is combed, how long it is and
-how high it stands. numpy only, no Epic data: everything here is authored on a plain ellipsoid.
+how high it stands. numpy only and no Epic data in it: everything here is authored on the editor's mean scalp, read
+from $HAIR_OUT/scalp_radius.json (written by "node hair_editor.cjs scalp"; outside Git).
 
     $BPY -I hair/design.py <character> <out.bin>      write the 480 guides + 20000 strands the editor imports
 
@@ -463,6 +464,16 @@ def bun_paths(s, hold, rng, n=11, vary=1.0):
     m = len(hold)
     o = (hold - tie)[:, :2] / s["tie"]["radius"]
     c = tie + np.array(B["offset"], float)
+    if B.get("locks"):                                  # the rope is a few thick locks wound round each other
+        k = int(B["locks"])
+        g = np.floor((np.arctan2(o[:, 1], o[:, 0]) / (2 * np.pi) + 0.5) * k) % k
+        at = 2 * np.pi * (g + 0.5) / k - np.pi
+        size = 0.56 + 0.1 * np.sin(2.4 * g + 0.7)
+        q, r = rng.uniform(0, 2 * np.pi, m), np.sqrt(rng.random(m)) * size
+        o = 0.5 * np.stack([np.cos(at), np.sin(at)], 1) + np.stack([np.cos(q), np.sin(q)], 1) * r[:, None]
+    # every hair strays a little from its lock, a few stray far
+    far = np.where(rng.random(m) < B.get("loose", 0.03), 0.3, 0.05) * vary * rng.uniform(0.5, 1.3, m)
+    f1, f2, p1, p2 = rng.uniform(2, 5, m), rng.uniform(2, 5, m), rng.uniform(0, 6.28, m), rng.uniform(0, 6.28, m)
     t = np.linspace(0, 1, n + 1)[1:]
     out = np.zeros((m, n, 3))
     lag = vary * rng.normal(0, 0.012, m)
@@ -473,6 +484,8 @@ def bun_paths(s, hold, rng, n=11, vary=1.0):
         rope = B["rope"] * (1 - 0.35 * v) * (1 + 0.05 * vary * np.sin(9 * v + o[:, 0] * 3))
         w = 2 * np.pi * B.get("twist", 1.3) * v
         dr, dz = o[:, 0] * np.cos(w) - o[:, 1] * np.sin(w), o[:, 0] * np.sin(w) + o[:, 1] * np.cos(w)
+        dr = dr + far * np.sin(2 * np.pi * f1 * v + p1)
+        dz = dz + far * np.sin(2 * np.pi * f2 * v + p2)
         rad = R + dr * rope
         p = c + np.stack([np.cos(a) * rad * B.get("wide", 1.08), np.sin(a) * rad,
                           -(B["out"][0] + (B["out"][1] - B["out"][0]) * v) - dz * rope * 0.9], 1)

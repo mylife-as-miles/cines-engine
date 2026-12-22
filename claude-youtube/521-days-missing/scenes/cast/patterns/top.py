@@ -150,7 +150,6 @@ def top(w, name="top", spacing=0.013, chest_ease=0.12, waist_ease=0.14, hip_ease
                 hem=line(mir(sb)[-1], sb[-1], n=60), side_l=sb[::-1], armhole_l=arm_b, shoulder_l=line((sh, ySb), (nw, yNb)))
     g.add(Piece("back", back, body(0.0), **cloth))
     SNP, TIP = np.array([half - nw, yNf]), np.array([fsh, ySf])
-    CF = np.array([half, yNf - fd])
     if opening is None:
         nf = nf_at(fd)
         F = lambda P: np.array([2 * half, 0]) + P * [-1, 1]                         # noqa: E731  mirrored across the middle front

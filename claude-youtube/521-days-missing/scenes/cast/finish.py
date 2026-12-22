@@ -327,6 +327,7 @@ def tuck(P, T, over, gap=0.004, rounds=12, k=0.5):
     move = np.zeros_like(P)
     for _ in range(rounds):
         f, n, h, ok = over.closest(P + move, 0.05)
+        ok &= np.linalg.norm(P + move - f - n * h[:, None], axis=1) < 0.004 + 0.4 * np.abs(h)     # under it, not beside its edge
         push = np.where(ok & (h > -gap) & (h < 0.045), h + gap, 0)
         move -= n * push[:, None]
         s = np.zeros_like(P)
@@ -364,6 +365,22 @@ def by_armhole(G, reach=0.05):
         t = np.flatnonzero(G.piece == G.names.index(p))
         q = G.K[t][:, :, :2].mean(1)
         out[t] |= cKDTree(resample(L, max(4, int(length(L) / 0.005)))).query(q)[0] < reach
+    return out
+
+
+def in_opening(G, wide=0.165, neck=0.085):
+    """The part of a shirt that can ever be seen under a buttoned jacket: its middle front, and round the neck."""
+    out = np.zeros(len(G.T), bool)
+    for i, p in enumerate(G.names):
+        t = np.flatnonzero(G.piece == i)
+        q = G.K[t][:, :, :2].mean(1)
+        if p.split("_")[0] not in ("front", "back"):
+            out[t] = not p.startswith("sleeve")                    # its stand and collar
+            continue
+        L = np.array(G.info["cut"][f"{p}:neck"])
+        near = cKDTree(resample(L, max(4, int(length(L) / 0.005)))).query(q)[0] < neck
+        mid = 0.5 * (L[:, 0].min() + L[:, 0].max()) if p == "front" else G.info["half"]
+        out[t] = near | (p.startswith("front") & (np.abs(q[:, 0] - mid) < wide))
     return out
 
 
@@ -409,9 +426,9 @@ def snug(G, under, gap=0.006, reach=0.075, upper=0.45):
     G.N = D.vertex_normals(G.P, G.T)
 
 
-def fair(G, centres, radius, rounds=120, k=0.5):
+def fair(G, centres, radius, rounds=120, k=0.5, keep=False):
     """Press out a crumple too small to be a fold: strong smoothing round some points, fading out over `radius`.
-    Free edges are smoothed along themselves, so a hem or a neck edge stays a clean line."""
+    Free edges are smoothed along themselves, so a hem or a neck edge stays a clean line. keep: smooth without shrinking (a closed neck would climb the neck)."""
     d = cKDTree(np.atleast_2d(centres)).query(G.P)[0]
     w = np.clip(1.6 * (1 - d / radius), 0, 1)
     w = (w * w * (3 - 2 * w))[:, None]
@@ -424,10 +441,10 @@ def fair(G, centres, radius, rounds=120, k=0.5):
     A = A[~free[A[:, 0]] | np.r_[c == 1, c == 1]]
     cnt = np.bincount(A[:, 0], minlength=len(G.P))[:, None]
     P = G.P
-    for _ in range(rounds):
+    for r in range(rounds):
         s = np.zeros_like(P)
         np.add.at(s, A[:, 0], P[A[:, 1]])
-        P = P + k * w * np.where(cnt > 0, s / np.maximum(cnt, 1) - P, 0)
+        P = P + (-1.03 * k if keep and r % 2 else k) * w * np.where(cnt > 0, s / np.maximum(cnt, 1) - P, 0)
     G.P = P
     G.N = D.vertex_normals(P, G.T)
 
@@ -1063,6 +1080,57 @@ def editor_worn(cid, pose):
     return out
 
 
+def finish_top(G, key="shirt", kind="shirt", width=0.014):
+    """A top without an opening or a collar: a narrow band round its neck, meeting at the shoulder seams."""
+    cut = {k: np.array(v) for k, v in G.info["cut"].items()}
+    out = []
+    for piece in ("front", "back"):
+        nk = cut[f"{piece}:neck"]
+        ends = []
+        for q in (nk[0], nk[-1]):
+            e = min((cut[f"{piece}:shoulder_{sd}"] for sd in "lr"), key=lambda L: min(np.linalg.norm(L[[0, -1]] - q, axis=1)))
+            e = e if np.linalg.norm(e[0] - q) < np.linalg.norm(e[-1] - q) else e[::-1]
+            ends.append(walk(e, width) - e[0])
+        out.append(strip(G, f"neck_{piece}", key, kind, piece, nk, width, 0.0007, 0.0016, trim=1.0, stitched=True, step=0.005, ends=ends))
+    return out, []
+
+
+def soft_heads(G, radius=0.030, rounds=50):
+    """An unpadded shoulder: the head of the sleeve runs on from it instead of standing up beside the seam."""
+    P = []
+    for name in G.names:
+        L = G.info["cut"].get(f"{name}:cap" if name.endswith("_top") else f"{name}:armhole") if not name.startswith("sleeve") or name.endswith("_top") else None
+        if L is not None:
+            L = np.array(L)
+            lo, hi = L[:, 1].min(), L[:, 1].max()
+            P.append(G.at(name, L[L[:, 1] > lo + 0.55 * (hi - lo)])[0])
+    fair(G, np.vstack(P), radius, rounds)
+
+
+def plain_jeans(d):
+    """Points of the editor's cargo jeans that are only trimmings: its straps, the studs down its sides and the loose
+    tapes hanging from its pockets. Plain clothes go without."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    P, T = d["cargo_P"].astype(float), d["cargo_T"].astype(int)
+    kind = np.array([str(m).split(".")[0] for m in d["cargo_names"]])[d["cargo_mat"]]
+    _, weld = np.unique(np.round(P * 1e5).astype(np.int64), axis=0, return_inverse=True)
+    W = weld.ravel()[T]
+    n = W.max() + 1
+    _, of = connected_components(coo_matrix((np.ones(2 * len(W)), (np.r_[W[:, 0], W[:, 1]], np.r_[W[:, 1], W[:, 2]])), (n, n)), False)
+    of = of[weld.ravel()]
+    lo, hi = np.full((of.max() + 1, 3), np.inf), np.full((of.max() + 1, 3), -np.inf)
+    np.minimum.at(lo, of, P)
+    np.maximum.at(hi, of, P)
+    size = hi - lo
+    tape = (size[:, 1] < 0.025) & (size[:, 2] > 0.14) & (hi[:, 2] < 0.64)
+    out = np.zeros(len(P), bool)
+    for k, where in (("straps", hi[:, 2] < 0.93), ("hardware", (hi[:, 2] < 0.93) & (np.abs(lo + hi)[:, 0] > 0.04)), ("seams", tape), ("stitches", tape)):
+        v = np.unique(T[kind == k])
+        out[v[where[of[v]]]] = True
+    return out
+
+
 def outfit(cid, pose, names, log=print):
     """Finish and layer one character's draped garments: a list of parts, innermost first, and which skin to hide."""
     import os
@@ -1076,6 +1144,13 @@ def outfit(cid, pose, names, log=print):
     how = {n: FINISH[cid, n] for n in names}
     G = {n: Draped(os.path.join(folder, f"{cid}-{pose}-{n}.npz"), trim=how[n].get("trim", ()), smooth=how[n].get("smooth", 1)) for n in names}
     for n in names:
+        if "soft_heads" in how[n]:
+            soft_heads(G[n], **how[n]["soft_heads"])
+        if "neck_fair" in how[n]:                                # a clean neck line, lying on the skin
+            nk = np.vstack([G[n].at(q, np.array(G[n].info["cut"][f"{q}:neck"]))[0] for q in ("front", "back")])
+            fair(G[n], nk, how[n]["neck_fair"], 160, keep=True)
+            G[n].P = lift_off(G[n].P, G[n].T, Solid(skin, skin_t), 0.003, rounds=8)
+            G[n].N = D.vertex_normals(G[n].P, G[n].T)
         if "set_in" in how[n]:
             sleeve_head(G[n], **how[n]["set_in"])
         if n == "cardigan":                                     # its band runs on over the shoulder seam without a corner
@@ -1100,7 +1175,7 @@ def outfit(cid, pose, names, log=print):
         pr, floor = sh.shoes(w, skin_a, skin_t, skin, **SHOES[cid])
         shoe_parts = {k: q for k in ("shoes", "socks") if (q := [p for p in pr if p["key"] == k])}
         log(f"  shoes: soles at {floor:.3f}")
-    on_feet = [Solid(p["P"], p["T"]) for p in shoe_parts.get("shoes", [])] + ([Solid(*worn["boots"])] if "boots" in worn else [])
+    on_feet = [Solid(p["P"], p["T"]) for p in shoe_parts.get("shoes", [])]
     for n in names:                                                # a trouser leg breaks over the shoe, not into it
         if how[n]["key"] == "trousers":
             for o in on_feet:
@@ -1119,10 +1194,19 @@ def outfit(cid, pose, names, log=print):
         h, g = how[n], G[n]
         drop = np.zeros(len(g.T), bool)
         for o in names[k + 1:]:
+            if n == "shirt" and how[o]["key"] == "trousers" and names[-1] == o:
+                continue                                         # a shirt worn without a jacket: tucked in, kept whole
             drop |= covered(g.P, g.T, solids[o], deep=h.get("margin", 0.025))
+        if n in ("shirt", "top") and any(G[o].info.get("lapel") for o in names[k + 1:]):
+            drop |= ~in_opening(g)
+        elif n == "top" and "cardigan" in names[k + 1:]:           # under an open cardigan: all but the middle of its back
+            i = g.names.index("back")
+            q = g.K[:, :, :2].mean(1)
+            nk = cKDTree(resample(np.array(g.info["cut"]["back:neck"]), 40)).query(q)[0]
+            drop |= (g.piece == i) & (nk > 0.085) & (q[:, 1] > g.info["hem"] + 0.12)
         if names[k + 1:] and not any(q.startswith("sleeve") for q in g.names):
-            drop |= by_armhole(g)                                  # no sleeves of its own: its armholes are never seen
-        cut = min([G[o].info["button_y"][0] - 0.03 for o in names[k + 1:] if G[o].info.get("lapel")], default=None) if n in ("shirt", "top") else None
+            drop |= by_armhole(g, 0.05 if any(G[o].info.get("lapel") for o in names[k + 1:]) else 0.010)    # no sleeves of its own
+        cut = min([G[o].info["button_y"][0] + h.get("cut", -0.03) for o in names[k + 1:] if G[o].info.get("lapel")], default=None) if n in ("shirt", "top") else None
         if cut is not None:                                      # below its top button a jacket is closed over the shirt
             front = np.isin(g.piece, [i for i, q in enumerate(g.names) if q.startswith("front")])
             drop |= front & (g.K[:, :, 1].max(1) < cut)
@@ -1149,14 +1233,21 @@ def outfit(cid, pose, names, log=print):
     over = [solids["trousers"]] if "trousers" in solids else []
     for k in ("hoodie", "cargo", "boots"):                        # outermost first, each inside what covers it
         if k in worn:
+            p = worn[k][0]
             for o in over:
-                worn[k][0] = tuck(worn[k][0], worn[k][1], o, 0.003, rounds=8)
+                p = tuck(p, worn[k][1], o, 0.003, rounds=8)
+            if k == "cargo":                                     # its waist only, and gently: a thigh carries the hoodie's hem
+                z = np.load(os.path.join(folder, f"{cid}-editor.npz"))["cargo_P"][:, 2]
+                v = p - worn[k][0]
+                size = np.linalg.norm(v, axis=1)
+                p = worn[k][0] + v * (np.clip((z - w.crotch - 0.05) / 0.05, 0, 1) * np.minimum(1, 0.010 / np.maximum(size, 1e-9)))[:, None]
+            worn[k][0] = p
             solids[k] = Solid(*worn[k])
-            T_ = worn[k][1]
-            if k == "hoodie":                                    # the jeans go under its body, not up a sleeve beside the hip
-                x0 = np.abs(np.load(os.path.join(folder, f"{cid}-editor.npz"))["hoodie_P"][:, 0])
-                T_ = T_[(x0[T_] < 0.20).all(1)]
-            over.append(Solid(worn[k][0], T_))
+            if k == "hoodie":                                    # what lies under it goes by its sheet: the mesh itself has a lining
+                f = np.load(os.path.join(folder, f"{cid}-{pose}-carried.npz"))
+                over.append(Solid(f["hoodie_sheet"], f["hoodie_sheet_T"]))
+            else:
+                over.append(solids[k])
     for k in shoe_parts:
         q = shoe_parts[k]
         if k == "socks" and "trousers" in solids:
@@ -1191,7 +1282,7 @@ def outfit(cid, pose, names, log=print):
                 hid |= (w.arm[near] > 0.6) & (skin_a[:, 0] * sg > 0) & (((skin - W) @ d_ < t1 - 0.03) | (np.linalg.norm(skin - E, axis=1) < 0.09))
         if how[n]["key"] == "trousers":
             hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < G[n].info["top"] - 0.02)
-    if "socks" in shoe_parts:
+    if "socks" in shoe_parts or "boots" in worn:
         hid |= skin_a[:, 2] < 0.21
     if "cargo" in worn:
         hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < w.waist - 0.06)
@@ -1207,6 +1298,8 @@ def outfit(cid, pose, names, log=print):
             arr[f"{i}_{k}"] = p[k]
     for k, (P, _) in worn.items():
         arr[f"worn_{k}"] = P.astype(np.float32)
+        if k == "cargo":
+            arr["cargo_off"] = plain_jeans(np.load(os.path.join(OUT, "cloth", f"{cid}-editor.npz")))
     np.savez_compressed(path, **arr)
     log(f"  {path}")
     return parts

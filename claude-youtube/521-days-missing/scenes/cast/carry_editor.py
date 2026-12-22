@@ -213,8 +213,20 @@ def finish(cid, pose, names=("cargo", "hoodie")):
     d = np.load(os.path.join(OUT, "cloth", f"{cid}-editor.npz"))
     shift = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["shift"] if pose != "a" else 0
     out = {}
+    sheets = {n: dict(np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-{n}.npz"))) for n in names}
+    if len(sheets) == 2:                                           # the hoodie's body lies over the seat of the jeans
+        from finish import Solid, lift_off
+        h, c = sheets["hoodie"], sheets["cargo"]
+        t = h["tri"][np.isin(h["of"], ["body", "ribbing"]) & (np.abs(h["x0"][h["tri"]][:, :, 0]) < 0.20).all(1)]
+        use, back = np.unique(t, return_inverse=True)
+        x = h["x"].astype(float)
+        y = lift_off(x[use], back.reshape(-1, 3), Solid(c["x"], c["tri"]), 0.0045, rounds=40, deep=0.065)
+        print(f"  hoodie lifted over the jeans by up to {np.linalg.norm(y - x[use], axis=1).max() * 1000:.0f} mm")
+        x[use] = y
+        h["x"] = x.astype(np.float32)
+        out["hoodie_sheet"], out["hoodie_sheet_T"] = h["x"], t.astype(np.int32)
     for name in names:
-        s = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-{name}.npz"))
+        s = sheets[name]
         P0 = d[f"{name}_P"].astype(float) + shift
         T, mat, mn = d[f"{name}_T"], d[f"{name}_mat"], [str(m).split(".")[0] for m in d[f"{name}_names"]]
         near = np.full(len(P0), None, object)
