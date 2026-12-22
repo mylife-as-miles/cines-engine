@@ -74,22 +74,22 @@
        0,
        0,
        1,
-       0.214
+       0.198
       ],
-      "tilt": 0.17,
-      "soft": 0.03,
+      "tilt": 0.22,
+      "soft": 0.016,
       "at": "01.02+0.13",
       "dur": 0.8
      },
      {
       "box": [
        0,
-       0.214,
-       0.27,
+       0.198,
+       0.42,
        1
       ],
-      "tilt": 0.17,
-      "soft": 0.03,
+      "tilt": 0.22,
+      "soft": 0.016,
       "at": "01.02+1.5",
       "dur": 0.6
      }
@@ -1500,12 +1500,11 @@
    "at": "09.01",
    "line": "09.01",
    "to": "09.01@1.093",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "return",
+   "kind": "clip",
    "see": "Back to the article layout from chapter 06: the articles cold, every identifying detail masked.",
    "hero": false,
-   "note": "V2: 'Return to the article layout from chapter six.'"
+   "note": "V2: 'Return to the article layout from chapter six.'",
+   "clip": "out/gfx3/v2-09-01.mp4"
   },
   {
    "id": "v2-09-02",
@@ -1566,13 +1565,11 @@
   }
  ],
  "missing": [
-  "v2-02-01: no frame for lake_town/street_night",
   "v2-02-02: no frame for lake_town/window_night",
   "v2-02-09: no frame for lake_town/driveway_dawn_car0",
   "v2-02-10: no frame for lake_town/driveway_dawn_car1",
   "v2-02-11: no frame for lake_town/drone_dawn",
   "v2-04-05: no frame for lake_town/vigil_night",
-  "v2-05-04: no clip out/gfx3/v2-05-04.mp4",
   "v2-06-11: no clip out/gfx3/v2-06-11.mp4"
  ]
 }

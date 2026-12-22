@@ -111,18 +111,40 @@
      ],
      "slats": 12
     },
-    "depth": "out/stages/call_room/wide.depth.json"
-   },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "super",
-     "t0": 0.0,
-     "secs": 3.5833,
-     "in": 0.0,
-     "hash": "a=NOVEMBER%201,%202026&pos=tl&out=2.833"
+    "depth": "out/stages/call_room/wide.depth.json",
+    "reveal": {
+     "image": "out/stages/call_room/color_wide_word1.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        0.198
+       ],
+       "t0": 0.1193,
+       "wipe": true,
+       "dur": 0.8,
+       "tilt": 0.22,
+       "soft": 0.016
+      },
+      {
+       "box": [
+        0,
+        0.198,
+        0.42,
+        1
+       ],
+       "t0": 1.4893,
+       "wipe": true,
+       "dur": 0.6,
+       "tilt": 0.22,
+       "soft": 0.016
+      }
+     ]
     }
-   ],
+   },
+   "layers": [],
    "voice": [
     "01.02"
    ],
@@ -431,20 +453,49 @@
    "frames": 119,
    "duration": 4.9583,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/color_street_night.png",
+    "move": {
+     "drift": -2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.02408,
+     1.02408
     ],
-    "missing": "no frame for lake_town/street_night",
-    "slate": "v2-02-01"
+    "c0": [
+     0.50976,
+     0.5
+    ],
+    "c1": [
+     0.49024,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": 0.6,
+     "dolly": 4,
+     "mid": 0,
+     "hold": [
+      0.35,
+      0.86
+     ],
+     "wires": 2.5
+    },
+    "depth": "out/stages/lake_town/street_night.depth.json"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "super",
+     "t0": 0.3,
+     "secs": 4.6583,
+     "in": 0.0,
+     "hash": "a=GOODNIGHT&b=MAY%2029,%202025%20/%20UTAH&pos=tl&out=3.908"
+    }
+   ],
    "voice": [
     "02.01"
    ],
@@ -1459,7 +1510,7 @@
    "duration": 2.8333,
    "source": {
     "kind": "plate",
-    "image": "out/stages/lake_town/final_porch_night.png",
+    "image": "out/stages/lake_town/color_porch_night.png",
     "move": {
      "push": 3
     },
@@ -1476,9 +1527,19 @@
      0.5
     ],
     "size": [
-     1280,
-     720
-    ]
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": -2,
+     "dolly": 5,
+     "hold": [
+      0.47,
+      0.76
+     ],
+     "wires": 2.5
+    },
+    "depth": "out/stages/lake_town/porch_night.depth.json"
    },
    "layers": [],
    "voice": [
@@ -1647,18 +1708,11 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-05-04.mp4",
-    "slate": "v2-05-04"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-05-04.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -2477,18 +2531,25 @@
      ],
      "slats": 12
     },
-    "depth": "out/stages/call_room/wide.depth.json"
-   },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "super",
-     "t0": 0.3,
-     "secs": 5.2,
-     "in": 0.0,
-     "hash": "a=NOVEMBER%20FIRST&pos=tl&out=4.45"
+    "depth": "out/stages/call_room/wide.depth.json",
+    "reveal": {
+     "image": "out/stages/call_room/color_wide_word2.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "t0": 0.3,
+       "wipe": true,
+       "dur": 1.0
+      }
+     ]
     }
-   ],
+   },
+   "layers": [],
    "voice": [
     "07.01"
    ],
@@ -3245,33 +3306,13 @@
    "frames": 127,
    "duration": 5.2917,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "return",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-09-01.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "return",
-     "t0": 0.0,
-     "secs": 5.2917,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "09.01"
    ],
@@ -3903,14 +3944,13 @@
  ],
  "warnings": [
   "v2-01-02: no depth for out/stages/game_table/final_pair.png yet (a flat push stands in)",
-  "v2-01-03: no word picture out/stages/call_room/color_wide_word1_graded.png yet (the plain plate stands in)",
   "v2-01-07: no depth for out/stages/game_table/final_two.png yet (a flat push stands in)",
   "v2-01-08: no depth for out/stages/relay_void/final_line_1100.png yet (a flat push stands in)",
   "v2-01-08: no word picture out/stages/relay_void/color_line_1101_graded.png yet (the plain plate stands in)",
   "v2-01-09: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
   "v2-01-10: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
   "v2-01-10: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
-  "v2-02-01: MISSING no frame for lake_town/street_night (a dark slate with its id)",
+  "v2-02-01: no word picture out/stages/lake_town/color_street_night_word_graded.png yet (the plain plate stands in)",
   "v2-02-02: MISSING no frame for lake_town/window_night (a dark slate with its id)",
   "v2-02-04: no depth for out/stages/relay_void/final_phone_one_on.png yet (a flat push stands in)",
   "v2-02-04: no word picture out/stages/relay_void/color_phone_one_on_word_graded.png yet (the plain plate stands in)",
@@ -3927,12 +3967,10 @@
   "v2-03-09: no depth for out/stages/house_exterior/final_window_amber0.png yet (a flat push stands in)",
   "v2-04-02: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
-  "v2-04-07: no depth for out/stages/lake_town/final_porch_night.png yet (a flat push stands in)",
   "v2-05-01: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
   "v2-05-01: no word picture out/stages/house_exterior/color_wide_amber0_word_graded.png yet (the plain plate stands in)",
   "v2-05-02: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
   "v2-05-02: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
-  "v2-05-04: MISSING no clip out/gfx3/v2-05-04.mp4 (a dark slate with its id)",
   "v2-05-07: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
   "v2-05-07: no word picture out/stages/house_exterior/color_window_amber1_word_graded.png yet (the plain plate stands in)",
   "v2-05-09: no depth for out/stages/game_table/final_shadow.png yet (a flat push stands in)",
@@ -3947,7 +3985,6 @@
   "v2-06-09: no depth for out/stages/relay_void/final_line_1110.png yet (a flat push stands in)",
   "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
   "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
-  "v2-07-01: no word picture out/stages/call_room/color_wide_word2_graded.png yet (the plain plate stands in)",
   "v2-07-07: no depth for out/stages/desert_road/final_night_away.png yet (a flat push stands in)",
   "v2-07-08: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
   "v2-08-03: no depth for out/stages/desert_road/final_day_response.png yet (a flat push stands in)",
