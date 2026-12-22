@@ -4,7 +4,10 @@ Voice times inside each shot (word onsets measured in audio/vo/scratch/v2, moved
   05-05  that .92  one 1.40  ways 1.84  controlled 2.36  who 2.84  she 3.18  reach 3.52            (4.50 s)
 """
 import hashlib
+import json
 import math
+import subprocess
+import sys
 import cv2
 import numpy as np
 import moderngl
@@ -758,10 +761,31 @@ class Rooms(Kit):
         return np.frombuffer(g.acc.read(components=4, dtype="f4"), np.float32).reshape(g.h, g.w, 4)[::-1, :, :3].copy()
 
 
+CARRY = """import json, subprocess, sys, numpy as np; sys.path.insert(0, 'tools'); import assemble as A, dolly
+e = {s['id']: s for s in json.loads((A.ROOT / 'design/edit/EDL_v2.json').read_text())['shots']}[sys.argv[1]]; src = e['source']; d = A.ROOT / src['depth']; cam = d.name.removesuffix('.depth.json'); z, meta = dolly.load(d.parent, cam)
+f = dolly.Dolly(A.read_rgb(src['image']), z, meta, src['cam'], back=dolly.back(d.parent, cam, z, src['cam'])).frame(1 + 1 / (e['frames'] - 1)); f = np.ascontiguousarray(f[..., :3]); h, w = f.shape[:2]
+o = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-i', '-', '-vf', A.grade_filter(), '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], input=f.tobytes(), stdout=subprocess.PIPE, check=True).stdout
+np.save(sys.argv[2], np.frombuffer(o, 'u1').reshape(h, w, 3))"""
+
+
+def carry_on(shot):
+    """The frame that would follow the last one of a plate shot, filmed and graded by the edit's own camera (tools/dolly.py, in a process of its own).
+    With it as the first frame the cut lies inside one move; mine takes over a frame later, when everything is already on its way."""
+    P = HERE.parent; e = {s["id"]: s for s in json.loads((P / "design/edit/EDL_v2.json").read_text())["shots"]}[shot]; src = e["source"]; key = hashlib.md5(json.dumps([src, e["frames"]]).encode() + (P / "tools/dolly.py").read_bytes() + (P / src["image"]).read_bytes() + (P / "scenes/shoot.py").read_bytes()).hexdigest()[:10]
+    f = P / f"out/gfx3/geo/bake_after_{shot}_{key}.npy"
+    if not f.exists(): t = f.with_name(f".{f.name}"); subprocess.run([sys.executable, "-c", CARRY, shot, str(t)], cwd=P, check=True); t.rename(f)
+    return np.load(f)
+
+
 def ends(g, dur):
     """The mother .12  took .34  pictures .60  of the call 1.38  and 1.74  shared 2.28  them 2.56  with 2.86  investigators 3.06, then the pause: held."""
     R = Rooms(g, dur)
-    def shot(t, sub): sub = moments(t, sub, (.04, 4), (.34, 16), (.58, 8), (.64, 5), (.96, 16), (1.02, 5), (1.34, 16), (1.42, 5), (1.76, 16), (2.12, 5), (2.45, 12), (2.92, 16), (3.20, 10), (3.5, 6), (9, 4)); return dict(hdr=R.frame(t, sub), finish=dict(glow=.11, vig=.20 * ss(.0, .5, t), exposure=1. + .10 * R.C.flash(t)))
+    def shot(t, sub):
+        if t < .5 / FPS:
+            try: im = carry_on("v2-07-10"); return dict(img=im if im.shape[:2] == (g.h, g.w) else cv2.resize(im, (g.w, g.h), interpolation=cv2.INTER_AREA))
+            except Exception as x: print("the next frame of v2-07-10 cannot be drawn, mine is used:", repr(x)[:200], flush=True)
+        sub = moments(t, sub, (.04, 4), (.34, 16), (.58, 8), (.64, 5), (.96, 16), (1.02, 5), (1.34, 16), (1.42, 5), (1.76, 16), (2.12, 5), (2.45, 12), (2.92, 16), (3.20, 10), (3.5, 6), (9, 4))
+        return dict(hdr=R.frame(t, sub), finish=dict(glow=.11, vig=.20 * ss(.0, .5, t), exposure=1. + .10 * R.C.flash(t)))
     return shot
 
 

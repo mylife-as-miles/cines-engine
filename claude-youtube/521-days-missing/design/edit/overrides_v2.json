@@ -100,9 +100,14 @@
   "plan": null
  },
  "v2-04-01": {
-  "plan": {
-   "surface": "full"
-  }
+  "kind": "clip",
+  "clip": "out/gfx3/v2-04-01.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "THE YEAR: day tiles turn over in the sun, AUGUST 2025 stands on them"
  },
  "v2-04-03": {
   "kind": "clip",
@@ -115,13 +120,14 @@
   "see": "Flying over a year of day tiles: September gold, November red leaves, December 2025 under frost; the words stand on the tiles."
  },
  "v2-04-04": {
-  "plan": {
-   "surface": "full",
-   "from": "2026-01",
-   "to": "2026-05",
-   "per": 0.36,
-   "start": 0.25
-  }
+  "kind": "clip",
+  "clip": "out/gfx3/v2-04-04.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "THE YEAR: MAY 2026 in petals, MAY 2025 in front, one year apart"
  },
  "v2-05-01": {
   "reveal": {
@@ -315,5 +321,25 @@
   "mode": null,
   "move": null,
   "plan": null
+ },
+ "v2-04-09": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-04-09.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "THE PAGE: into one article, down to 9:44 p.m., which stands up from the paper"
+ },
+ "v2-07-11": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-07-11.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "THE LINES: the split screen, the same picture on both sides, then the call room lights up"
  }
 }

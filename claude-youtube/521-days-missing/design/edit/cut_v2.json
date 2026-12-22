@@ -547,14 +547,10 @@
    "at": "04.01",
    "line": "04.01",
    "to": "04.01@0.376",
-   "kind": "gfx",
-   "gfx": "calendar",
-   "mode": "aug",
-   "see": "A plain paper wall-calendar page, AUGUST 2025, the days so far crossed in thin pencil.",
+   "kind": "clip",
+   "see": "THE YEAR: day tiles turn over in the sun, AUGUST 2025 stands on them",
    "hero": false,
-   "plan": {
-    "surface": "full"
-   }
+   "clip": "out/gfx3/v2-04-01.mp4"
   },
   {
    "id": "v2-04-02",
@@ -589,19 +585,11 @@
    "at": "04.03",
    "line": "04.03",
    "to": "04.03@1.288",
-   "kind": "gfx",
-   "gfx": "calendar",
-   "mode": "flip2",
-   "see": "The pages turn faster, January to May 2026, and land on MAY 2026.",
+   "kind": "clip",
+   "see": "THE YEAR: MAY 2026 in petals, MAY 2025 in front, one year apart",
    "hero": false,
    "note": "PLAN from 2026-01 to 2026-05, quicker per page.",
-   "plan": {
-    "surface": "full",
-    "from": "2026-01",
-    "to": "2026-05",
-    "per": 0.36,
-    "start": 0.25
-   }
+   "clip": "out/gfx3/v2-04-04.mp4"
   },
   {
    "id": "v2-04-05",
@@ -662,12 +650,11 @@
    "at": "04.05@0.589",
    "line": "04.05",
    "to": "04.05@1.152",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "minute",
-   "see": "Closer on one article: a pale cold line draws under the time, 9:44 p.m., in its text.",
+   "kind": "clip",
+   "see": "THE PAGE: into one article, down to 9:44 p.m., which stands up from the paper",
    "hero": false,
-   "note": "Holds through the 1.2 s pause."
+   "note": "Holds through the 1.2 s pause.",
+   "clip": "out/gfx3/v2-04-09.mp4"
   },
   {
    "id": "v2-05-01",
@@ -896,15 +883,16 @@
    "kind": "screen",
    "plate": "gamer_room/screen",
    "tex": {
-    "gfx": "platform_panel",
-    "mode": "held"
+    "image": "out/gfx3/v2-06-01_panel.mp4"
    },
    "move": {
     "push": 2.0
    },
-   "see": "A monitor in a dark room (the other family's home, never placed): the blank panel on it, her dot amber.",
+   "see": "The other player's monitor in the dark room: a glass chat panel with plain bubbles, hers orange, never any text.",
    "hero": false,
-   "note": "'Local reporting on the federal complaint' carries the attribution. Nothing written."
+   "note": "'Local reporting on the federal complaint' carries the attribution. Nothing written.",
+   "file": "out/stages/gamer_room/color_screen_blank.png",
+   "tex_gain": 1.8
   },
   {
    "id": "v2-06-02",
@@ -1212,9 +1200,7 @@
    "at": "07.07",
    "line": "07.07",
    "to": "07.07@1.29",
-   "kind": "gfx",
-   "gfx": "split_frame",
-   "mode": "ends",
+   "kind": "clip",
    "needs": [
     [
      "out/stages/gamer_room/final_parent_call_graded.png",
@@ -1227,9 +1213,10 @@
      "frames/raw/basement_room/call.png"
     ]
    ],
-   "see": "The two ends of the call side by side: the other mother from behind at her table, and the girl from behind on the floor; both lit; held.",
+   "see": "THE LINES: the split screen, the same picture on both sides, then the call room lights up",
    "hero": true,
-   "note": "V2: 'Hold on the two ends of the call. Do not recreate private images.' No pulse, no screen content; holds through the 1.2 s pause."
+   "note": "V2: 'Hold on the two ends of the call. Do not recreate private images.' No pulse, no screen content; holds through the 1.2 s pause.",
+   "clip": "out/gfx3/v2-07-11.mp4"
   },
   {
    "id": "v2-08-01",
@@ -1291,12 +1278,11 @@
    "at": "08.04",
    "line": "08.04",
    "to": "08.04@0.575",
-   "kind": "gfx",
-   "gfx": "day_grid",
-   "mode": "found",
+   "kind": "clip",
    "see": "521 small cold squares, one per day, grouped by month; the last one fills on 'seventeen now'; 521 beside it.",
    "hero": false,
-   "note": "Elapsed days since 29 May 2025, not a length of confinement."
+   "note": "Elapsed days since 29 May 2025, not a length of confinement.",
+   "clip": "out/gfx3/v2-08-05.mp4"
   },
   {
    "id": "v2-08-06",
@@ -1480,7 +1466,6 @@
   }
  ],
  "missing": [
-  "v2-01-01: no clip out/gfx3/v2-01-01.mp4",
   "v2-02-01: no frame for lake_town/street_night",
   "v2-02-02: no frame for lake_town/window_night",
   "v2-02-09: no frame for lake_town/driveway_dawn_car0",
@@ -1489,7 +1474,6 @@
   "v2-04-05: no frame for lake_town/vigil_night",
   "v2-05-03: no clip out/gfx3/v2-05-03.mp4",
   "v2-05-04: no clip out/gfx3/v2-05-04.mp4",
-  "v2-06-11: no clip out/gfx3/v2-06-11.mp4",
-  "v2-07-11: gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png"
+  "v2-06-11: no clip out/gfx3/v2-06-11.mp4"
  ]
 }

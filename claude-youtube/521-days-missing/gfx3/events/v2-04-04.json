@@ -1,0 +1,7 @@
+[
+  [0.0, "patter: tiles turn over along the ring and land, already running at the first frame, end 0.55, 183 tiles a second", 0.41, 0.5],
+  [0.554, "MAY 2026 is complete: the 6 swings upright (settled at 0.642)", 0.76, 0.7],
+  [0.575, "the camera brakes hard at the end of its whip round the ring (77 units a second at 0.32, 4 at 0.72)", 0.5, 0.8],
+  [0.62, "single tiles land far away at the upper right, very small: 0.62, 0.67, 0.72, 0.77, 0.82, 0.88, 0.95, 1.02, 1.09, 1.26, 1.36, 1.46, 1.57, 1.67, 1.96", 0.88, 0.1],
+  [0.967, "MAY 2025 is complete on the road below: the last 5 swings upright (settled at 1.050)", 0.84, 0.4]
+]

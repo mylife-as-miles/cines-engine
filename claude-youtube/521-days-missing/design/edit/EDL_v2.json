@@ -20,18 +20,11 @@
    "frames": 126,
    "duration": 5.25,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-01-01.mp4",
-    "slate": "v2-01-01"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-01-01.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -115,7 +108,8 @@
       0.5,
       0.42
      ],
-     "near": 4.5
+     "near": 4.5,
+     "slats": 12
     },
     "depth": "out/stages/call_room/wide.depth.json"
    },
@@ -164,7 +158,18 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 6,
+     "hold": [
+      0.55,
+      0.45
+     ],
+     "near": 4,
+     "slats": 16
+    },
+    "depth": "out/stages/call_room/listen.depth.json"
    },
    "layers": [],
    "voice": [
@@ -249,7 +254,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 3,
+     "dolly": 5,
+     "hold": [
+      0.42,
+      0.45
+     ]
+    },
+    "depth": "out/stages/gamer_room/parent_call.depth.json"
    },
    "layers": [],
    "voice": [
@@ -1233,7 +1247,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -4,
+     "dolly": 8,
+     "hold": [
+      0.47,
+      0.5
+     ]
+    },
+    "depth": "out/stages/basement_room/wall.depth.json"
    },
    "layers": [],
    "voice": [
@@ -1251,43 +1274,17 @@
    "frames": 55,
    "duration": 2.2917,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/calendar.html",
-    "mode": "aug",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-04-01.mp4",
     "in": 0.0,
-    "plan": {
-     "surface": "full"
-    },
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/calendar.html",
-     "mode": "aug",
-     "t0": 0.0,
-     "secs": 2.2917,
-     "in": 0.0,
-     "plan": {
-      "surface": "full"
-     },
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "04.01"
    ],
-   "see": "A plain paper wall-calendar page, AUGUST 2025, the days so far crossed in thin pencil.",
+   "see": "THE YEAR: day tiles turn over in the sun, AUGUST 2025 stands on them",
    "line": "04.01"
   },
   {
@@ -1363,52 +1360,18 @@
    "frames": 49,
    "duration": 2.0417,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/calendar.html",
-    "mode": "flip2",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-04-04.mp4",
     "in": 0.0,
-    "plan": {
-     "surface": "full",
-     "from": "2026-01",
-     "to": "2026-05",
-     "per": 0.36,
-     "start": 0.25
-    },
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/calendar.html",
-     "mode": "flip2",
-     "t0": 0.0,
-     "secs": 2.0417,
-     "in": 0.0,
-     "plan": {
-      "surface": "full",
-      "from": "2026-01",
-      "to": "2026-05",
-      "per": 0.36,
-      "start": 0.25
-     },
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "04.03"
    ],
    "note": "PLAN from 2026-01 to 2026-05, quicker per page.",
-   "see": "The pages turn faster, January to May 2026, and land on MAY 2026.",
+   "see": "THE YEAR: MAY 2026 in petals, MAY 2025 in front, one year apart",
    "line": "04.03"
   },
   {
@@ -1575,38 +1538,18 @@
    "frames": 106,
    "duration": 4.4167,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "minute",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-04-09.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "minute",
-     "t0": 0.0,
-     "secs": 4.4167,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "04.05"
    ],
    "note": "Holds through the 1.2 s pause.",
-   "see": "Closer on one article: a pale cold line draws under the time, 9:44 p.m., in its text.",
+   "see": "THE PAGE: into one article, down to 9:44 p.m., which stands up from the paper",
    "line": "04.05"
   },
   {
@@ -1800,7 +1743,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 5,
+     "dolly": 8,
+     "hold": [
+      0.5,
+      0.57
+     ],
+     "calm": 0.6
+    },
+    "depth": "out/stages/basement_room/phone_dark.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2070,7 +2023,7 @@
    "duration": 5.5833,
    "source": {
     "kind": "screen",
-    "image": "out/stages/gamer_room/color_screen.png",
+    "image": "out/stages/gamer_room/color_screen_blank.png",
     "move": {
      "push": 2.0
     },
@@ -2090,19 +2043,27 @@
      1920,
      1080
     ],
+    "cam": {
+     "arc": 3,
+     "dolly": 5,
+     "hold": [
+      0.28,
+      0.26
+     ]
+    },
+    "depth": "out/stages/gamer_room/screen.depth.json",
     "pins": "out/stages/gamer_room/color_screen.corners.json",
     "tex": {
-     "gfx": "platform_panel",
-     "mode": "held",
-     "page": "gfx/platform_panel.html"
-    }
+     "image": "out/gfx3/v2-06-01_panel.mp4"
+    },
+    "tex_gain": 1.8
    },
    "layers": [],
    "voice": [
     "06.01"
    ],
    "note": "'Local reporting on the federal complaint' carries the attribution. Nothing written.",
-   "see": "A monitor in a dark room (the other family's home, never placed): the blank panel on it, her dot amber.",
+   "see": "The other player's monitor in the dark room: a glass chat panel with plain bubbles, hers orange, never any text.",
    "line": "06.01"
   },
   {
@@ -2207,7 +2168,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 6,
+     "hold": [
+      0.68,
+      0.76
+     ],
+     "calm": 1.75
+    },
+    "depth": "out/stages/gamer_room/table.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2308,7 +2279,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 6,
+     "hold": [
+      0.45,
+      0.4
+     ]
+    },
+    "depth": "out/stages/gamer_room/parent.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2421,6 +2401,15 @@
      1920,
      1080
     ],
+    "cam": {
+     "arc": 5,
+     "dolly": 6,
+     "hold": [
+      0.47,
+      0.63
+     ]
+    },
+    "depth": "out/stages/call_room/speaker_unlit.depth.json",
     "reveal": {
      "image": "out/stages/call_room/color_speaker.png",
      "parts": [
@@ -2510,7 +2499,8 @@
      "hold": [
       0.5,
       0.42
-     ]
+     ],
+     "slats": 12
     },
     "depth": "out/stages/call_room/wide.depth.json"
    },
@@ -2580,7 +2570,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 5,
+     "hold": [
+      0.42,
+      0.45
+     ]
+    },
+    "depth": "out/stages/gamer_room/parent_call.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2663,7 +2662,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 3,
+     "dolly": 6,
+     "hold": [
+      0.55,
+      0.45
+     ],
+     "slats": 16
+    },
+    "depth": "out/stages/call_room/listen.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2822,7 +2831,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 3,
+     "dolly": 5,
+     "hold": [
+      0.47,
+      0.6
+     ]
+    },
+    "depth": "out/stages/call_room/over.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2887,25 +2905,18 @@
    "frames": 128,
    "duration": 5.3333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png",
-    "slate": "v2-07-11"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-07-11.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
     "07.07"
    ],
    "note": "V2: 'Hold on the two ends of the call. Do not recreate private images.' No pulse, no screen content; holds through the 1.2 s pause.",
-   "see": "The two ends of the call side by side: the other mother from behind at her table, and the girl from behind on the floor; both lit; held.",
+   "see": "THE LINES: the split screen, the same picture on both sides, then the call room lights up",
    "line": "07.07"
   },
   {
@@ -3067,33 +3078,13 @@
    "frames": 111,
    "duration": 4.625,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/day_grid.html",
-    "mode": "found",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-08-05.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/day_grid.html",
-     "mode": "found",
-     "t0": 0.0,
-     "secs": 4.625,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "08.04"
    ],
@@ -3936,38 +3927,61 @@
   }
  ],
  "warnings": [
-  "v2-01-01: MISSING no clip out/gfx3/v2-01-01.mp4 (a dark slate with its id)",
+  "v2-01-02: no depth for out/stages/game_table/final_pair.png yet (a flat push stands in)",
   "v2-01-03: no word picture out/stages/call_room/color_wide_word1_graded.png yet (the plain plate stands in)",
-  "v2-01-04: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
-  "v2-01-06: no depth for out/stages/gamer_room/color_parent_call.png yet (a flat push stands in)",
+  "v2-01-07: no depth for out/stages/game_table/final_two.png yet (a flat push stands in)",
+  "v2-01-08: no depth for out/stages/relay_void/final_line_1100.png yet (a flat push stands in)",
   "v2-01-08: no word picture out/stages/relay_void/color_line_1101_graded.png yet (the plain plate stands in)",
+  "v2-01-09: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
+  "v2-01-10: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
   "v2-01-10: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
   "v2-02-01: MISSING no frame for lake_town/street_night (a dark slate with its id)",
   "v2-02-02: MISSING no frame for lake_town/window_night (a dark slate with its id)",
+  "v2-02-04: no depth for out/stages/relay_void/final_phone_one_on.png yet (a flat push stands in)",
   "v2-02-04: no word picture out/stages/relay_void/color_phone_one_on_word_graded.png yet (the plain plate stands in)",
+  "v2-02-05: no depth for out/stages/relay_void/final_phone_one_off.png yet (a flat push stands in)",
   "v2-02-05: no word picture out/stages/relay_void/color_phone_one_off_word_graded.png yet (the plain plate stands in)",
   "v2-02-09: MISSING no frame for lake_town/driveway_dawn_car0 (a dark slate with its id)",
   "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
   "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
-  "v2-03-10: no depth for out/stages/basement_room/color_wall.png yet (a flat push stands in)",
+  "v2-02-12: no depth for out/stages/relay_void/final_phone_one_off.png yet (a flat push stands in)",
+  "v2-03-01: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
+  "v2-03-02: no depth for out/stages/house_exterior/final_road_far_amber0.png yet (a flat push stands in)",
+  "v2-03-07: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
+  "v2-03-08: no depth for out/stages/house_exterior/final_door_night.png yet (a flat push stands in)",
+  "v2-03-09: no depth for out/stages/house_exterior/final_window_amber0.png yet (a flat push stands in)",
+  "v2-04-02: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
+  "v2-04-07: no depth for out/stages/lake_town/final_porch_night.png yet (a flat push stands in)",
+  "v2-05-01: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
   "v2-05-01: no word picture out/stages/house_exterior/color_wide_amber0_word_graded.png yet (the plain plate stands in)",
+  "v2-05-02: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
   "v2-05-02: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
   "v2-05-03: MISSING no clip out/gfx3/v2-05-03.mp4 (a dark slate with its id)",
   "v2-05-04: MISSING no clip out/gfx3/v2-05-04.mp4 (a dark slate with its id)",
+  "v2-05-07: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
   "v2-05-07: no word picture out/stages/house_exterior/color_window_amber1_word_graded.png yet (the plain plate stands in)",
+  "v2-05-09: no depth for out/stages/game_table/final_shadow.png yet (a flat push stands in)",
+  "v2-05-10: no depth for out/stages/game_table/final_top.png yet (a flat push stands in)",
+  "v2-05-11: no depth for out/stages/game_table/final_pair.png yet (a flat push stands in)",
+  "v2-05-12: no depth for out/stages/game_table/final_two.png yet (a flat push stands in)",
   "v2-05-12: no word picture out/stages/game_table/color_two_thread_graded.png yet (the plain plate stands in)",
-  "v2-06-07: no depth for out/stages/gamer_room/color_parent.png yet (a flat push stands in)",
+  "v2-06-02: no depth for out/stages/house_exterior/final_wide_amber1.png yet (a flat push stands in)",
+  "v2-06-03: no depth for out/stages/house_exterior/final_door_night.png yet (a flat push stands in)",
+  "v2-06-08: no depth for out/stages/relay_void/final_line_1100.png yet (a flat push stands in)",
   "v2-06-08: no word picture out/stages/relay_void/color_line_1110_graded.png yet (the plain plate stands in)",
   "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
-  "v2-06-10: no depth for out/stages/call_room/color_speaker_unlit.png yet (a flat push stands in)",
   "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
   "v2-07-01: no word picture out/stages/call_room/color_wide_word2_graded.png yet (the plain plate stands in)",
-  "v2-07-03: no depth for out/stages/gamer_room/color_parent_call.png yet (a flat push stands in)",
-  "v2-07-05: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
-  "v2-07-09: no depth for out/stages/call_room/color_over.png yet (a flat push stands in)",
-  "v2-07-11: MISSING gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png (a dark slate with its id)",
+  "v2-07-07: no depth for out/stages/desert_road/final_night_away.png yet (a flat push stands in)",
+  "v2-07-08: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
+  "v2-08-03: no depth for out/stages/desert_road/final_day_response.png yet (a flat push stands in)",
+  "v2-08-04: no depth for out/stages/house_exterior/final_door_afternoon.png yet (a flat push stands in)",
+  "v2-08-06: no depth for out/stages/house_exterior/final_wide_afternoon.png yet (a flat push stands in)",
+  "v2-08-07: no depth for out/stages/desert_road/final_stop_bar.png yet (a flat push stands in)",
+  "v2-08-08: no depth for out/stages/desert_road/final_stop.png yet (a flat push stands in)",
   "v2-08-08: no word picture out/stages/desert_road/color_stop_word_graded.png yet (the plain plate stands in)",
+  "v2-08-09: no depth for out/stages/courtroom/final_wide.png yet (a flat push stands in)",
   "v2-08-09: no word picture out/stages/courtroom/color_wide_word_graded.png yet (the plain plate stands in)"
  ]
 }

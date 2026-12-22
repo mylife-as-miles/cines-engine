@@ -208,18 +208,22 @@ for n in cams:
         if re.fullmatch(rf"\.?{re.escape(n)}\.back\d*\.(png|json|depth\.exr|depth\.npz)", f): os.remove(os.path.join(OUT, f))
     move = MOVES.get(f"{stage}/{n}")
     if not move: continue
+    gone = [o for o in bpy.data.objects if o.visible_camera and re.search(move["hide"], o.name)] if move.get("hide") else []
+    for o in gone: o.visible_camera = False                                      # "hide": grass before a wall. It still casts its shadows and shows in glass
+    if gone: shapes(os.path.join(OUT, f".{n}.back0.depth.exr"))
     r = subprocess.run([os.environ["GFXPY"], os.path.join(HERE, "..", "tools", "dolly.py"), "strips", OUT, n, json.dumps(move)], capture_output=True, text=True)
     line = next((l for l in r.stdout.splitlines() if l.startswith("STRIPS ")), None)
     if line is None: raise RuntimeError("no strips: " + r.stderr[-600:])
     strips = json.loads(line[7:]); print(f"BACK {stage}/{n}: {strips}", flush=True)
     for i, q in enumerate(strips):
         q["n"], START, t = i, q["start"], time.time()
-        shapes(os.path.join(OUT, f".{n}.back{i}.depth.exr"), q["box"])
+        if not gone: shapes(os.path.join(OUT, f".{n}.back{i}.depth.exr"), q["box"])
         p = os.path.join(OUT, f"{n}.back{i}.png")
         forget(); frame_only(q["box"]); picture(p)
         frame_only(None); forget()
         big = p.replace(".png", ".big.png")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-vf", f"scale={W // 2}:{H // 2}:flags=lanczos,unsharp=5:5:0.35:5:5:0", "-pix_fmt", "rgb24", big], check=True); os.replace(big, p)
         print(f"BACK {stage}/{n} strip {i} from {q['start']} m on, {time.time() - t:.0f} s", flush=True)
+    for o in gone: o.visible_camera = True
     json.dump({"move": move, "strips": strips}, open(os.path.join(OUT, f"{n}.back.json"), "w"), indent=1)
 print(f"DEPTH total {time.time() - t0:.0f} s", flush=True)

@@ -9,7 +9,8 @@
     {"hair": {"streak": [0.7, 1.5], "soft": 2.2}}
   ],
   "call_room/wide": [
-    {"hair": {"dark": 0.95, "streak": [0.6, 1.5], "sheen": 0.03, "light": [1, 0.8, 0.6]}}
+    {"hair": {"dark": 0.95, "streak": [0.6, 1.5], "sheen": 0.03, "light": [1, 0.8, 0.6]}},
+    {"at": [959, 403], "r": [15, 6.5], "rot": 4, "mul": 0.42, "over": 62}
   ],
   "girl_room/cable": [
     {"at": [174, 628], "r": [18, 21], "rot": 0, "heal": [42, 12.5]}

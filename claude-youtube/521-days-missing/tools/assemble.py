@@ -75,6 +75,7 @@ DEFAULT_PY = "/tmp/claude-0/-home-user-cines-engine/73593c7c-6dfc-5879-82bf-9797
 PY = os.environ.get("GFX_PY") or (DEFAULT_PY if os.path.exists(DEFAULT_PY) else sys.executable)
 W, H, FPS = 1920, 1080, 24
 RENDER_VERSION = 2                       # bump to invalidate every cached shot
+DRAFT = os.environ.get("DRAFT") == "1"   # a quick look: the 3D camera at two thirds of the size
 TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 ENC = ["-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-aq-mode", "3", "-pix_fmt", "yuv420p", "-threads", "2", *TAGS]
@@ -218,14 +219,41 @@ def anchor_time(a, segs):
 
 # ------------------------------------------------------------------------------------------------ sources
 
+def stand_in(p):
+    """A cut made while the last pictures are still rendering (PREVIEWS=1 in the environment): for a missing
+    out/stages/<stage>/color_<cam>[_graded].png the newest small colour preview of that camera (c<n>_<cam>.png), enlarged to
+    the frame, in out/preview/standin/<stage>/ with the stage's depth files beside it. A finished picture always comes first."""
+    import re
+    if os.environ.get("PREVIEWS") != "1" or p.exists() or "/out/stages/" not in str(p) or not p.name.startswith("color_"):
+        return p
+    import cv2
+    tail = "_graded.png" if p.name.endswith("_graded.png") else ".png"
+    cam = p.name.removeprefix("color_").removesuffix(tail)
+    for name in (cam, re.sub(r"_(night|dawn)(_car\d)?$", "", cam)):
+        found = sorted(p.parent.glob(f"c[0-9]_{name}{tail}"), key=lambda q: q.stat().st_mtime)
+        if found:
+            break
+    else:
+        return p
+    d = ROOT / "out/preview/standin" / p.parent.name
+    d.mkdir(parents=True, exist_ok=True)
+    q = d / p.name
+    if not q.exists() or q.stat().st_mtime < found[-1].stat().st_mtime:
+        cv2.imwrite(str(q), cv2.resize(cv2.imread(str(found[-1])), (W, H), interpolation=cv2.INTER_LANCZOS4))
+    for f in p.parent.glob(f"{cam}.*"):
+        if f.name.startswith((f"{cam}.depth.", f"{cam}.back")) and not (d / f.name).exists():
+            (d / f.name).symlink_to(f)
+    return q
+
+
 def plate_image(s):
     """The raw frame of a plate shot: "file", out/stages/<stage>/color_<cam>.png (the full-colour render, 22 Dec 2026),
     frames/raw/<stage>/<cam>.png, or the older out/stages/<stage>/final_<cam>.png."""
     if s.get("file"):
-        p = (ROOT / s["file"]).resolve()
+        p = stand_in((ROOT / s["file"]).resolve())
         return p if p.exists() else None
     stage, cam = s["plate"].split("/")
-    for p in (ROOT / f"out/stages/{stage}/color_{cam}.png", ROOT / f"frames/raw/{stage}/{cam}.png", ROOT / f"out/stages/{stage}/final_{cam}.png"):
+    for p in (stand_in(ROOT / f"out/stages/{stage}/color_{cam}.png"), ROOT / f"frames/raw/{stage}/{cam}.png", ROOT / f"out/stages/{stage}/final_{cam}.png"):
         if p.exists():
             return p
     return None
@@ -302,6 +330,8 @@ def reveal_of(s, segs, start, warnings):
     "instead": true drops the shot's flat type as soon as the picture exists."""
     r = s["reveal"]
     f = ROOT / r["file"]
+    if not f.exists():
+        f = stand_in(f.with_name(f.name.replace("_graded.png", ".png")))
     if not f.exists():
         warnings.append(f"{s['id']}: no word picture {r['file']} yet (the plain plate stands in)")
         return None
@@ -568,6 +598,8 @@ def shot_deps(e):
 def shot_hash(e):
     keep = {"source": e["source"], "layers": e["layers"], "frames": e["frames"], "v": RENDER_VERSION,
             "deps": {d: stamp(d) for d in shot_deps(e)}}
+    if DRAFT:
+        keep["draft"] = 1
     if e["source"]["kind"] in ("plate", "screen", "page"):
         keep["grade"] = grade_filter()
     return hashlib.sha1(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
@@ -643,12 +675,18 @@ def cam_frames(src, n):
     cam = d.name.removesuffix(".depth.json")
     bare, rv, two = read_rgb(src["image"]), src.get("reveal"), None
     z, meta = dolly.load(d.parent, cam)
-    behind = dolly.back(d.parent, cam, z)
+    small = (lambda a: a[np.ix_(*[(np.arange(k * 2 // 3) * 1.5 + 0.75).astype(int) for k in a.shape[:2]])]) if DRAFT else (lambda a: a)
+    less = (lambda a: cv2.resize(a, (W * 2 // 3, H * 2 // 3), interpolation=cv2.INTER_AREA)) if DRAFT else (lambda a: a)
+    shown = (lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC)) if DRAFT else (lambda a: a)
+    behind = dolly.back(d.parent, cam, z, src["cam"])
+    behind = behind and (less(behind[0]), small(behind[1]), small(behind[2]))
+    bare, z = less(bare), small(z)
     one = dolly.Dolly(bare, z, meta, src["cam"], back=behind)
     if rv:
-        d2, img = depth_file(ROOT / rv["image"]), read_rgb(rv["image"])
+        d2, img = depth_file(ROOT / rv["image"]), less(read_rgb(rv["image"]))
         if d2:                                                # what is added stands in the set: it has a depth of its own, and hides the plain picture
             z2, meta2 = dolly.load(d2.parent, d2.name.removesuffix(".depth.json"))
+            z2 = small(z2)
             two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=dolly.beyond(z2, bare, z, behind))
         else:
             two = dolly.Dolly(img, z, meta, src["cam"], gl=one.c, first=one, back=behind)
@@ -657,13 +695,13 @@ def cam_frames(src, n):
     for i in range(n):
         t, u = i / FPS, i / max(1, n - 1)
         if not rv or t <= min(a for a, _ in ends):
-            yield one.frame(u).tobytes()
+            yield shown(one.frame(u)).tobytes()
         elif t >= max(b for _, b in ends):
-            yield two.frame(u).tobytes()
+            yield shown(two.frame(u)).tobytes()
         else:
             k = np.broadcast_to(np.asarray(reveal_k(rv, parts, t), np.float32), (270, 480, 1))
             a, b = one.frame(u).astype(np.float32), two.frame(u).astype(np.float32)
-            yield (a + (b - a) * two.map(u, k) + 0.5).clip(0, 255).astype(np.uint8).tobytes()
+            yield shown((a + (b - a) * two.map(u, k) + 0.5).clip(0, 255).astype(np.uint8)).tobytes()
 
 
 def plate_frames(src, n):
@@ -806,7 +844,7 @@ def composite_frames(src, n, work):
         d = ROOT / src["depth"]
         cam = d.name.removesuffix(".depth.json")
         z, meta = dolly.load(d.parent, cam)
-        film = dolly.Dolly(plate, z, meta, src["cam"], back=dolly.back(d.parent, cam, z))
+        film = dolly.Dolly(plate, z, meta, src["cam"], back=dolly.back(d.parent, cam, z, src["cam"]))
         far = dolly.flat(z, pins)
         for i in range(n):
             u = i / max(1, n - 1)
@@ -877,7 +915,7 @@ def render_cmd(cut, P, a):
     edl = json.load(open(P["edl"]))
     only = set(a.only.split(",")) if a.only else None
     todo = [e for e in edl["shots"] if (only is None or e["id"] in only) and (a.force or not is_current(e))]
-    jobs = max(1, min(2, a.jobs))
+    jobs = max(1, min(3, a.jobs))
     print(f"render: {len(todo)} of {len(edl['shots'])} shots ({jobs} at a time)", flush=True)
     t0, failed = time.time(), []
     with cf.ThreadPoolExecutor(jobs) as ex:
