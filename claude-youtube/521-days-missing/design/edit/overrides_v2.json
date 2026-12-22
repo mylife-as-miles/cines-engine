@@ -1,105 +1,9 @@
 {
- "v2-04-01": {
-  "plan": {
-   "surface": "full"
-  }
- },
- "v2-04-03": {
-  "plan": {
-   "surface": "full",
-   "from": "2025-09",
-   "to": "2025-12"
-  }
- },
- "v2-04-04": {
-  "plan": {
-   "surface": "full",
-   "from": "2026-01",
-   "to": "2026-05",
-   "per": 0.36,
-   "start": 0.25
-  }
- },
- "v2-03-05": {
-  "kind": "clip",
-  "clip": "out/film/clips/watershed_river.mp4",
-  "look": "film",
-  "see": "A wide river at sunset seen from the air, pink sky on blue water (from the film Watershed by Leonxlnx, at the author's wish).",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-03-06": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-03-06.mp4",
-  "see": "From inside the river: a plain phone sinks through the last sun with its light still on, touches the stones, and the light goes out.",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-03-03": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-03-03.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-03-04": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-03-04.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-06-11": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-06-11.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
  "v2-01-01": {
   "kind": "clip",
   "clip": "out/gfx3/v2-01-01.mp4",
   "layers": [],
   "see": "521 days pass over Utah's mountains: light and dusk, town lights, leaf, snow and spring while a count climbs across the land, and it stops at 521 DAYS with the state's outline lit. No place in Utah is marked.",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-05-05": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-05-05.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-05-08": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-05-08.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-07-02": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-07-02.mp4",
   "plate": null,
   "gfx": null,
   "mode": null,
@@ -112,6 +16,24 @@
    "at": "01.02@0.0137",
    "dur": 0.9,
    "instead": true
+  }
+ },
+ "v2-01-08": {
+  "plate": "relay_void/line_1100",
+  "reveal": {
+   "file": "out/stages/relay_void/color_line_1101_graded.png",
+   "wipe": false,
+   "at": "01.03@0.8256",
+   "dur": 0.3
+  }
+ },
+ "v2-01-10": {
+  "plate": "relay_void/phones_00",
+  "reveal": {
+   "file": "out/stages/relay_void/color_phones_01_graded.png",
+   "wipe": false,
+   "t0": 0.05,
+   "dur": 0.25
   }
  },
  "v2-02-01": {
@@ -138,98 +60,75 @@
    "instead": true
   }
  },
+ "v2-03-03": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-03-03.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-03-04": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-03-04.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-03-05": {
+  "kind": "clip",
+  "clip": "out/film/clips/watershed_river.mp4",
+  "look": "film",
+  "see": "A wide river at sunset seen from the air, pink sky on blue water (from the film Watershed by Leonxlnx, at the author's wish).",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-03-06": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-03-06.mp4",
+  "see": "From inside the river: a plain phone sinks through the last sun with its light still on, touches the stones, and the light goes out.",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-04-01": {
+  "plan": {
+   "surface": "full"
+  }
+ },
+ "v2-04-03": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-04-03.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "Flying over a year of day tiles: September gold, November red leaves, December 2025 under frost; the words stand on the tiles."
+ },
+ "v2-04-04": {
+  "plan": {
+   "surface": "full",
+   "from": "2026-01",
+   "to": "2026-05",
+   "per": 0.36,
+   "start": 0.25
+  }
+ },
  "v2-05-01": {
   "reveal": {
    "file": "out/stages/house_exterior/color_wide_amber0_word_graded.png",
    "t0": 0.3,
    "dur": 1.0,
    "instead": true
-  }
- },
- "v2-05-07": {
-  "reveal": {
-   "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
-   "at": "05.04@0.0148",
-   "dur": 0.9,
-   "instead": true
-  }
- },
- "v2-05-12": {
-  "reveal": {
-   "file": "out/stages/game_table/color_two_thread_graded.png",
-   "at": "05.06@0.0447",
-   "dur": 1.0,
-   "instead": true
-  }
- },
- "v2-07-01": {
-  "reveal": {
-   "file": "out/stages/call_room/color_wide_word2_graded.png",
-   "t0": 0.3,
-   "dur": 1.0,
-   "instead": true
-  }
- },
- "v2-08-08": {
-  "reveal": {
-   "file": "out/stages/desert_road/color_stop_word_graded.png",
-   "at": "08.05@0.5282",
-   "dur": 0.9,
-   "instead": true
-  }
- },
- "v2-08-09": {
-  "reveal": {
-   "file": "out/stages/courtroom/color_wide_word_graded.png",
-   "t0": 0.2,
-   "dur": 1.1,
-   "instead": true
-  }
- },
- "v2-06-10": {
-  "plate": "call_room/speaker_unlit",
-  "reveal": {
-   "file": "out/stages/call_room/color_speaker_graded.png",
-   "wipe": false,
-   "at": "06.05@0.7513",
-   "dur": 0.3,
-   "instead": true
-  }
- },
- "v2-01-08": {
-  "plate": "relay_void/line_1100",
-  "reveal": {
-   "file": "out/stages/relay_void/color_line_1101_graded.png",
-   "wipe": false,
-   "at": "01.03@0.8256",
-   "dur": 0.3
-  }
- },
- "v2-06-08": {
-  "plate": "relay_void/line_1100",
-  "reveal": {
-   "file": "out/stages/relay_void/color_line_1110_graded.png",
-   "wipe": true,
-   "at": "06.05@0.2467",
-   "dur": 0.9
-  }
- },
- "v2-06-09": {
-  "plate": "relay_void/line_1110",
-  "reveal": {
-   "file": "out/stages/relay_void/color_line_1111_graded.png",
-   "wipe": true,
-   "at": "06.05@0.4514",
-   "dur": 0.7
-  }
- },
- "v2-01-10": {
-  "plate": "relay_void/phones_00",
-  "reveal": {
-   "file": "out/stages/relay_void/color_phones_01_graded.png",
-   "wipe": false,
-   "t0": 0.05,
-   "dur": 0.25
   }
  },
  "v2-05-02": {
@@ -258,5 +157,127 @@
   "mode": null,
   "move": null,
   "plan": null
+ },
+ "v2-05-05": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-05-05.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-05-07": {
+  "reveal": {
+   "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
+   "at": "05.04@0.0148",
+   "dur": 0.9,
+   "instead": true
+  }
+ },
+ "v2-05-08": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-05-08.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-05-12": {
+  "reveal": {
+   "file": "out/stages/game_table/color_two_thread_graded.png",
+   "at": "05.06@0.0447",
+   "dur": 1.0,
+   "instead": true
+  }
+ },
+ "v2-05-13": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-05-13.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-06": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-06-06.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-08": {
+  "plate": "relay_void/line_1100",
+  "reveal": {
+   "file": "out/stages/relay_void/color_line_1110_graded.png",
+   "wipe": true,
+   "at": "06.05@0.2467",
+   "dur": 0.9
+  }
+ },
+ "v2-06-09": {
+  "plate": "relay_void/line_1110",
+  "reveal": {
+   "file": "out/stages/relay_void/color_line_1111_graded.png",
+   "wipe": true,
+   "at": "06.05@0.4514",
+   "dur": 0.7
+  }
+ },
+ "v2-06-10": {
+  "plate": "call_room/speaker_unlit",
+  "reveal": {
+   "file": "out/stages/call_room/color_speaker_graded.png",
+   "wipe": false,
+   "at": "06.05@0.7513",
+   "dur": 0.3,
+   "instead": true
+  }
+ },
+ "v2-06-11": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-06-11.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-07-01": {
+  "reveal": {
+   "file": "out/stages/call_room/color_wide_word2_graded.png",
+   "t0": 0.3,
+   "dur": 1.0,
+   "instead": true
+  }
+ },
+ "v2-07-02": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-07-02.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-08": {
+  "reveal": {
+   "file": "out/stages/desert_road/color_stop_word_graded.png",
+   "at": "08.05@0.5282",
+   "dur": 0.9,
+   "instead": true
+  }
+ },
+ "v2-08-09": {
+  "reveal": {
+   "file": "out/stages/courtroom/color_wide_word_graded.png",
+   "t0": 0.2,
+   "dur": 1.1,
+   "instead": true
+  }
  }
 }

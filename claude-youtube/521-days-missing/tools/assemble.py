@@ -642,7 +642,7 @@ def cam_frames(src, n):
         d = Path(ROOT / depth)
         cam = d.name.removesuffix(".depth.json")
         z, meta = dolly.load(d.parent, cam)
-        return dolly.Dolly(read_rgb(image), z, meta, src["cam"], gl=gl, first=first, back=dolly.back(d.parent, cam))
+        return dolly.Dolly(read_rgb(image), z, meta, src["cam"], gl=gl, first=first, back=dolly.back(d.parent, cam, z))
     one, rv, two = film(src["image"], src["depth"]), src.get("reveal"), None
     if rv:
         two = film(rv["image"], rel(depth_file(ROOT / rv["image"]) or ROOT / src["depth"]), one.c, one)

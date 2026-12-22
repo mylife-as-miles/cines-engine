@@ -612,18 +612,28 @@ def strips(z, meta, move, least=20, margin=40):
     return out
 
 
-def back(stage_dir, cam):
-    """The second renders of a camera (scenes/depth.py --moves), put together: picture, depth, and from where each was started."""
+def back(stage_dir, cam, z):
+    """The second renders of a camera (scenes/depth.py --moves), put together: picture (RGB), depth, and from where each was
+    started. Starting just behind a near thing, such a render also cuts open whatever reaches through that distance: close to
+    the camera one looks under the floor. So a surface in it counts only if the finished picture (z) shows the same surface
+    beside the near thing."""
     import json
     from pathlib import Path
     d = Path(stage_dir); f = d / f"{cam}.back.json"
     if not f.exists(): return None
     bp = bz = bs = None
-    for i, o in enumerate(sorted(json.loads(f.read_text())["strips"], key=lambda o: o["start"])):
-        pic = cv2.imread(str(d / f"{cam}.back{o['n']}.png")); zz = depth(d, f"{cam}.back{o['n']}")
+    for o in sorted(json.loads(f.read_text())["strips"], key=lambda o: o["start"]):
+        pic = cv2.cvtColor(cv2.imread(str(d / f"{cam}.back{o['n']}.png")), cv2.COLOR_BGR2RGB); zz = depth(d, f"{cam}.back{o['n']}")
         if bp is None: bp, bz, bs = np.zeros_like(pic), np.zeros_like(zz), np.zeros_like(zz)
-        x0, y0, x1, y1 = (int(round(v * n)) for v, n in zip(o["box"], (zz.shape[1], zz.shape[0]) * 2))
-        m = np.zeros(zz.shape, bool); m[y0 + 2:y1 - 2, x0 + 2:x1 - 2] = True; m &= (zz > 1.06 * o["start"]) & (bs == 0)      # where two overlap: the one that starts nearer. Right behind the start lies only what was cut open
+        H, K = zz.shape; x0, y0, x1, y1 = (int(round(v * n)) for v, n in zip(o["box"], (K, H, K, H)))
+        e = 10; q = np.s_[y0 + e * (y0 > 0):y1 - e * (y1 < H), x0 + e * (x0 > 0):x1 - e * (x1 < K)]      # scaling and sharpening have touched the border of the part
+        w, W = inv(zz[q]), inv(z[q]); ok = zz[q] > o["start"]; h, k = w.shape
+        joined = lambda a, b: np.abs(a - b) <= .012 * np.maximum(a, b)
+        g = np.zeros((2 * h - 1, 2 * k - 1), np.uint8); g[::2, ::2] = ok                      # samples, and between them the links that hold
+        g[::2, 1::2] = ok[:, 1:] & ok[:, :-1] & joined(w[:, 1:], w[:, :-1]); g[1::2, ::2] = ok[1:] & ok[:-1] & joined(w[1:], w[:-1])
+        n, lab = cv2.connectedComponents(g, connectivity=4); lab = lab[::2, ::2]
+        same = ok & (np.abs(w - W) <= np.maximum(.015 * W, 2e-6)); keep = np.bincount(lab[same], minlength=n) >= 40; keep[0] = False
+        m = np.zeros(zz.shape, bool); m[q] = keep[lab]; m &= bs == 0                          # where two overlap: the one that starts nearer
         bz[m], bs[m] = zz[m], o["start"]
         half = cv2.resize(m.astype(np.uint8), (pic.shape[1], pic.shape[0]), interpolation=cv2.INTER_NEAREST) > 0; bp[half] = pic[half]
     return bp, bz, bs
