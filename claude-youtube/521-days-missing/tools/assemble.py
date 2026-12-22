@@ -280,9 +280,10 @@ def dark(reason):
 
 
 def depth_file(img):
-    """The depth of a picture out/stages/<stage>/color_<cam>.png: <cam>.depth.json (scenes/depth.py) beside it."""
+    """The depth of a picture out/stages/<stage>/color_<cam>.png: <cam>.depth.json (scenes/depth.py) beside it
+    (color_<cam>_blank.png, a screen set back to white for a texture, is the same place)."""
     p = ROOT / img
-    d = p.parent / f"{p.stem.removeprefix('color_').removesuffix('_graded')}.depth.json"
+    d = p.parent / f"{p.stem.removeprefix('color_').removesuffix('_graded').removesuffix('_blank')}.depth.json"
     return d if d.exists() else None
 
 
@@ -321,7 +322,7 @@ def resolve_source(s, n, warnings, segs=None, start=0.0):
         src = {"kind": kind, "image": rel(img), "move": move_of(s), **mv}
         table = camera_table()
         cam = move_of(s).get("cam", table.get(s["id"], table.get(s.get("plate"))))      # "cam": false keeps a shot flat
-        if cam and kind == "plate":
+        if cam:
             if depth_file(img):
                 src["cam"], src["depth"] = cam, rel(depth_file(img))
             else:
@@ -799,6 +800,20 @@ def composite_frames(src, n, work):
         page = C.ImagePage(str(ROOT / T["image"]))
     comp = C.Composite(plate, pins, src["kind"], tex=tex, page=page, marks=src.get("marks", []), soft=src.get("soft", []),
                        fps=FPS, tex_gain=src.get("tex_gain", 1.0), page_gain=src.get("page_gain", 1.6), glow=src.get("glow"))
+    if "cam" in src:                                      # the real camera: the plate through tools/dolly.py, the texture on the same corners
+        import cv2
+        import dolly
+        d = ROOT / src["depth"]
+        cam = d.name.removesuffix(".depth.json")
+        z, meta = dolly.load(d.parent, cam)
+        film = dolly.Dolly(plate, z, meta, src["cam"], back=dolly.back(d.parent, cam, z))
+        far = dolly.flat(z, pins)
+        for i in range(n):
+            u = i / max(1, n - 1)
+            comp.plate_lin = C.srgb_to_lin(film.frame(u).astype(np.float32) / 255.0)
+            comp.H_pp = cv2.getPerspectiveTransform(comp.src_q, np.float32(film.points(u, pins, far))).astype(np.float64)
+            yield comp.frame(i, np.eye(2, 3)).tobytes()
+        return
     for i in range(n):
         yield comp.frame(i, move_affine(src, i, n)).tobytes()
 

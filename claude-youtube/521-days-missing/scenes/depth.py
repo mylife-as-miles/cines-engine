@@ -85,11 +85,40 @@ def volume_only(o):
     return bool(n and n.inputs["Volume"].is_linked and not n.inputs["Surface"].is_linked)
 
 
+def through(nt):
+    """Window glass, a glow or a lamp's cover: partly see-through all over, so one ray a pixel would hit it here and the view
+    behind it there. True: mostly clear, look through it; False: mostly there, solid; None: something else (a leaf cut out by
+    a picture keeps its shape)."""
+    out = next((n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+    if out is None or not out.inputs["Surface"].is_linked or any(n.type in ("TEX_IMAGE", "GROUP") for n in nt.nodes): return None
+
+    def share(sock):                                                             # how much of the light goes straight on
+        if not sock.is_linked: return 0.0
+        n = sock.links[0].from_node
+        if n.type == "BSDF_TRANSPARENT": return 1.0
+        if n.type == "ADD_SHADER": return max(share(n.inputs[0]), share(n.inputs[1]))
+        if n.type == "MIX_SHADER":
+            f = 0.2 if n.inputs[0].is_linked else n.inputs[0].default_value      # a pane's mirror by the angle: little, seen from the front
+            return (1 - f) * share(n.inputs[1]) + f * share(n.inputs[2])
+        return 0.0
+    k = share(out.inputs["Surface"])
+    return None if k == 0 else k > 0.5
+
+
 def plain(m):
     """Only the shape counts: the surface gives plain light, so no lamp, texture or bounce is worked out. Displacement stays;
     cut-out leaves and cards keep their material, or they would turn into solid squares. Returns how to undo it."""
     if m.node_tree is None: return []
     nt = m.node_tree
+    clear = through(nt)
+    if clear is not None:
+        print(f"DEPTH {m.name}: {'looked through' if clear else 'solid'}", flush=True)
+        undo = []
+        for o in [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.inputs["Surface"].is_linked]:
+            was, e = o.inputs["Surface"].links[0].from_socket, nt.nodes.new("ShaderNodeBsdfTransparent" if clear else "ShaderNodeEmission")
+            nt.links.new(e.outputs[0], o.inputs["Surface"])
+            undo.append(lambda was=was, o=o, e=e: (nt.links.new(was, o.inputs["Surface"]), nt.nodes.remove(e)))
+        return undo
     if any(n.type in ("BSDF_TRANSPARENT", "GROUP") for n in nt.nodes) or any(n.type == "BSDF_PRINCIPLED" and (n.inputs["Alpha"].is_linked or n.inputs["Alpha"].default_value < 1) for n in nt.nodes): return []
     undo = []
     for o in [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"]:

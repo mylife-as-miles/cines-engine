@@ -1,9 +1,27 @@
 {
   "call_room/listen": [
     {"at": [386, 176], "r": [10.5, 5.4], "rot": 6, "mul": 0.72},
-    {"at": [437, 178.5], "r": [10.5, 5.4], "rot": 8, "mul": 0.7}
+    {"at": [437, 178.5], "r": [10.5, 5.4], "rot": 8, "mul": 0.7},
+    {"hair": {"dark": 0.95, "streak": [0.5, 1.6], "sheen": 0.045, "light": [1, 0.8, 0.6], "box": [0, 0, 1460, 1080]}},
+    {"hair": {"dark": 0.95, "streak": [0.72, 1.28], "soft": 1.8, "box": [1460, 0, 1920, 1080]}}
+  ],
+  "call_room/over": [
+    {"hair": {"streak": [0.7, 1.5], "soft": 2.2}}
+  ],
+  "call_room/wide": [
+    {"hair": {"dark": 0.95, "streak": [0.6, 1.5], "sheen": 0.03, "light": [1, 0.8, 0.6]}}
   ],
   "girl_room/cable": [
     {"at": [174, 628], "r": [18, 21], "rot": 0, "heal": [42, 12.5]}
+  ],
+  "gamer_room/parent_call": [
+    {"hair": {"dark": 0.62, "tint": [1, 0.88, 0.74], "streak": [0.45, 1.35], "sheen": 0.065, "light": [1, 0.62, 0.3]}}
+  ],
+  "gamer_room/parent": [
+    {"hair": {"dark": 0.5, "tint": [1, 0.84, 0.68], "streak": [0.42, 1.4], "sheen": 0.05, "light": [1, 0.62, 0.3]}}
+  ],
+  "gamer_room/screen": [
+    {"at": [935, 518], "r": [5, 5.5], "rot": 0, "heal": [14, 0]},
+    {"at": [550.5, 675.5], "r": [5.5, 6], "rot": 0, "heal": [15, 0]}
   ]
 }

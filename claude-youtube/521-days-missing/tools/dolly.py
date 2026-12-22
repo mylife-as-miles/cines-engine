@@ -15,6 +15,8 @@ move (all through the held point, so the subject stays where it is in the frame)
     "rise": the same, upward           "dolly": % closer to it (+ : in)          "zoom": % of lens (+ : in)
     "truck": metres sideways without turning          "hold": [x, y] of the frame (0..1), default the centre
     "near": second renders only behind things nearer than this (metres)
+    "melt": outlines that are far out of focus are bent, not cut, while the two sides shift apart less than this many times
+            their blur (default 3; 0: always cut)
     "frame": a base zoom in % that hides the picture's borders (default: just enough)
 """
 import math
@@ -365,11 +367,7 @@ class Dolly:
         big = cv2.resize(rgb, size, interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
 
         # how soft each outline is: the picture's own softness and the lens blur of the thing in front
-        blur = lambda W: np.zeros_like(W)
-        if meta.get("blur") and meta.get("focus_m") and meta.get("fstop"):
-            fl, zf = meta["lens_mm"] / 1000, meta["focus_m"]
-            k = fl * fl / meta["fstop"] / max(zf - fl, 1e-3) / (meta["sensor_mm"] / 1000) * w * SS / 4
-            blur = lambda W: k * np.abs(1 - zf * W)
+        blur = lambda W: s.lens(W, meta)
         for again in (True, False):
             ch, cv = cuts(W, px)
             near, fr = sides(W, ch, cv)
@@ -496,6 +494,40 @@ class Dolly:
             y0, y1, x0, x1 = max(0, y.min() - 20), y.max() + 20, max(0, x.min() - 20), x.max() + 20
             soft = cv2.bilateralFilter(W[y0:y1, x0:x1] * s.px, 15, 5.0, 5.0) / s.px
             W[y0:y1, x0:x1] = np.where(fuzz[y0:y1, x0:x1], soft, W[y0:y1, x0:x1])
+        return s.melt(W, meta, much=float(move.get("melt", 3))).astype(np.float32)
+
+    def lens(s, W, meta):
+        """How far the lens spreads a point at this distance (sigma, samples)."""
+        if not (meta.get("blur") and meta.get("focus_m") and meta.get("fstop")): return np.zeros_like(W)
+        fl, zf = meta["lens_mm"] / 1000, meta["focus_m"]
+        return fl * fl / meta["fstop"] / max(zf - fl, 1e-3) / (meta["sensor_mm"] / 1000) * s.w * SS / 4 * np.abs(1 - zf * W)
+
+    def melt(s, W, meta, least=6.0, much=3.0):
+        """Far out of focus an outline is wider than what the camera uncovers behind it: there the picture is bent, not cut,
+        and no torn corner can show. least: the lens blur (sigma, samples) from which this holds; much: how many times that
+        blur the two surfaces may shift apart."""
+        blur = np.minimum(s.lens(W, meta), 60).astype(np.float32)
+        if not (blur > least).any(): return W
+        disk = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)
+        for _ in range(3):                                       # small steps that are left where several outlines meet go in the next round
+            ch, cv = cuts(W, s.px); near, fr = sides(W, ch, cv)
+            front = cv2.dilate(np.where(near > 0, blur, 0).astype(np.float32), np.ones((3, 3), np.uint8))      # the far sample learns how soft the thing in front of it is
+            seam = (fr > 0) & (front > least) & (fr * s.px * SS < much * front)
+            if not seam.any(): break
+            d, lab, fy, fx = nearest(seam)
+            q = haze(front[fy, fx][lab], 12)                     # how wide, and how far away: both run on smoothly from outline to outline
+            top = np.where(seam, W + fr, 0).astype(np.float32); k = 8; h, w = W.shape
+            small = cv2.dilate(top, np.ones((k, k), np.uint8))[::k, ::k]
+            top = cv2.resize(cv2.dilate(small, disk(max(1, int(3 * front[seam].max() / k)))), (w, h), interpolation=cv2.INTER_LINEAR)
+            own = np.clip((top * 1.25 + 0.45 / s.px - W) / np.maximum(top * .20, 1e-6), 0, 1)      # something that stands further forward keeps its outline
+            t = np.clip(3 - d / np.maximum(q, 1), 0, 1); t = t * t * (3 - 2 * t) * own * own * (3 - 2 * own)
+            y, x = np.nonzero(t); g = 150; box = np.s_[max(0, y.min() - g):y.max() + g, max(0, x.min() - g):x.max() + g]
+            Wb, ob, lq = W[box], own[box] > 0, np.log2(np.clip(q[box], 6, 48) / 6)
+            soft = np.zeros_like(Wb)
+            for i, r in enumerate((6, 12, 24, 48)):              # as wide a bend as the outline is soft: between two of these four
+                f = np.clip(1 - np.abs(lq - i), 0, 1)
+                if f.any(): soft += f * spread(np.where(ob, Wb, 0), ob, float(r))[0]
+            W = W.copy(); W[box] = Wb + (soft - Wb) * t[box]
         return W
 
     def pose(s, u):
@@ -511,6 +543,13 @@ class Dolly:
         T = s.pivot - R.T @ q
         T = T + np.array([m.get("truck", 0) * k, 0, 0])
         return R, T, 1 + m.get("zoom", 0) / 100 * k
+
+    def points(s, u, xy, z):
+        """Where places of the picture (pixels from its top left corner) that lie z metres from the first camera are in the frame at u."""
+        R, T, l = s.pose(u); mid, z = np.array([s.w, s.h]) / 2, np.asarray(z, np.float64)[:, None]
+        P = np.concatenate([(np.asarray(xy, np.float64) - mid) * SS / s.f, np.ones((len(z), 1))], 1) * z
+        Q = (P - T) @ R.T
+        return Q[:, :2] / Q[:, 2:] * s.f * l * s.zoom / SS + mid
 
     def cover(s, W):
         """The base zoom that keeps the picture's own borders out of the frame, for all but their nearest 6 percent."""
@@ -650,6 +689,20 @@ def beyond(z, bare, z0, back=None):
     half = cv2.resize(cv2.dilate(m.astype(np.uint8), np.ones((9, 9), np.uint8)), (bp.shape[1], bp.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
     bp[half] = bare[half]
     return bp, bz, bs
+
+
+def flat(z, quad):
+    """Distances of the four corners of something flat (a screen, a page): its plane, from the depth inside the corners,
+    so that a pen or an edge lying before it does not count. quad: pixels of the picture, in order around."""
+    q = np.asarray(quad, np.float64) * SS; mid = q.mean(0); inner = mid + (q - mid) * .92
+    a, b = [v.ravel() for v in np.meshgrid(np.linspace(0, 1, 60), np.linspace(0, 1, 60))]
+    xy = ((1 - a) * (1 - b))[:, None] * inner[0] + (a * (1 - b))[:, None] * inner[1] + (a * b)[:, None] * inner[2] + ((1 - a) * b)[:, None] * inner[3]
+    x, y = np.clip(xy[:, 0].astype(int), 0, z.shape[1] - 1), np.clip(xy[:, 1].astype(int), 0, z.shape[0] - 1)
+    A, w, ok = np.c_[xy, np.ones(len(xy))], inv(z)[y, x].astype(np.float64), np.ones(len(xy), bool)
+    for _ in range(4):
+        k = np.linalg.lstsq(A[ok], w[ok], rcond=None)[0]; r = np.abs(A @ k - w)
+        ok = r <= max(3 * np.median(r[ok]), 1e-6)
+    return 1 / (np.c_[q, np.ones(4)] @ k)
 
 
 def depth(d, name):
