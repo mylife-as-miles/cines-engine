@@ -51,7 +51,7 @@ in vec2 c;in vec4 i0,i1;uniform mat4 mvp;uniform vec3 right;out vec3 wp;out vec2
 void main(){wp=i0.xyz+right*(c.x*i0.w*.5*i1.y)+vec3(0,0,(c.y*.5+.5)*i0.w);uv=vec2(c.x*.5+.5,.5-c.y*.5);k=i1.x;s=i1.z;gl_Position=mvp*vec4(wp,1.);}
 //@treeF
 in vec3 wp;in vec2 uv;flat in float k,s;out vec4 o;uniform sampler2DArray tree;uniform float seed;
-void main(){float a=texture(tree,vec3(uv,k)).r;if(a<.04+.92*fract(hash(gl_FragCoord.xy)+seed*.61803))discard;
+void main(){float a=texture(tree,vec3(uv,k)).r;float m=fwidth(uv.y)*256.;if(a<mix(.40,.04+.92*fract(hash(gl_FragCoord.xy)+seed*.61803),smoothstep(.7,1.8,m)))discard;
   vec3 c=vec3(.0011,.0014,.0022)*(1.+snowy*2.2*(1.-uv.y));o=vec4(mix(haze(wp),c,clear(wp)),1.);}
 
 //@winV
@@ -64,12 +64,13 @@ uniform sampler2DArray F0,F1,M0,R0;uniform sampler2DArray M1;uniform float T,R,M
 vec2 at(vec2 q,float S){return vec2(q.x/S+.5,.5-q.y/S);}
 vec3 dec(vec3 c){return c*c*top;}
 vec3 look(vec2 q,float l,float d){
-  vec2 qm=q+(q-e.xy)*MID/e.z,qr=q+(q-e.xy)*ROOM/e.z;float t=a.x;
-  vec4 f=textureLod(F0,vec3(at(q,T),t),l);vec2 gq=abs(q)-hw;float o=length(max(gq,0.));f.rgb*=mix(1.,.30*exp(-max(o-.06,0.)*3.2),smoothstep(.01,.07,o));vec4 m=textureLod(M0,vec3(at(qm,T),t),l);vec4 r=textureLod(R0,vec3(at(qr,R),t),max(l-1.1,0.));
-  vec3 nt=dec(textureLod(F1,vec3(at(q,T),t),l).rgb);float mp=textureLod(M1,vec3(at(qm,T),t),max(l-1.,0.)).r;mp=mp*mp*top;
+  vec2 qm=q+(q-e.xy)*MID/e.z,qr=q+(q-e.xy)*ROOM/e.z;float t=mod(a.x,32.),tm=mod(floor(a.x/32.),32.),tr=floor(a.x/1024.);      // front, curtain, room
+  vec4 f=textureLod(F0,vec3(at(q,T),t),l);vec2 gq=abs(q)-hw;float o=length(max(gq,0.));f.rgb*=mix(1.,.30*exp(-max(o-.06,0.)*3.2),smoothstep(.01,.07,o));vec4 m=textureLod(M0,vec3(at(qm,T),tm),l);vec4 r=textureLod(R0,vec3(at(qr,R),tr),max(l-1.1,0.));
+  vec3 nt=dec(textureLod(F1,vec3(at(q,T),t),l).rgb);float mp=textureLod(M1,vec3(at(qm,T),tm),max(l-1.,0.)).r;mp=mp*mp*top;
   float rp=r.a*r.a*top;vec3 warm=dec(f.rgb)+(1.-f.a)*(dec(m.rgb)+(1.-m.a)*dec(r.rgb));
   float cold=(1.-f.a)*(mp+(1.-m.a)*rp);
-  warm*=tn;float y=dot(warm,vec3(.2126,.7152,.0722));warm=mix(vec3(y),warm,.74);warm=mix(warm,signal*(y*1.55+cold*.0),b.x);
+  warm*=tn;float y=dot(warm,vec3(.2126,.7152,.0722));warm=mix(vec3(y),warm,.74);warm=max(warm,warm.r*vec3(1.,.82,.52));      // nobody else has an orange lamp
+  warm=mix(warm,signal*(y*1.55+cold*.0),b.x);
   vec3 ph=mix(phonec,signal*1.5,b.x);
   return warm*a.y+nt*nightc*b.y+cold*ph*a.z;}
 void main(){float d=length(wp-eye),px=d/(lens*res.y*.5);                                 // metres on the wall under one pixel
@@ -86,7 +87,7 @@ void main(){tn=lampof(i0.xy);vec3 n=vec3(sin(i0.w),-cos(i0.w),0.),ct=i0.xyz+n*.2
   u=c;a=i1;b=i2;wp=ct;gl_Position=mvp*vec4(ct+(right*c.x+up*c.y)*r,1.);}
 //@haloF
 in vec3 wp;in vec2 u;flat in vec4 a,b;flat in float w;flat in vec3 tn;out vec4 o;uniform vec3 phonec,signal;uniform float amt;uniform vec3 tint[32];
-void main(){float r=dot(u,u);if(r>1.)discard;float f=(1.-r);f=f*f*(.25+1.6*exp(-r*14.));vec3 c=mix(vec3(1.,.93,.80),tint[int(a.x)],.45)*tn*a.y;c=mix(c,signal*a.y*1.5,b.x)+mix(phonec,signal*1.5,b.x)*a.z;
+void main(){float r=dot(u,u);if(r>1.)discard;float f=(1.-r);f=f*f*(.25+1.6*exp(-r*14.));vec3 c=mix(vec3(1.,.93,.80),tint[int(a.x/1024.)],.45)*tn*a.y;c=max(c,c.r*vec3(1.,.84,.56));c=mix(c,signal*a.y*1.5,b.x)+mix(phonec,signal*1.5,b.x)*a.z;
   float k=clear(wp);o=vec4(c*f*amt*k*(1.-.55*k)*max(w,.12),0.);}
 
 //@poolV
@@ -96,10 +97,12 @@ void main(){vec3 r=vec3(cos(i0.w),sin(i0.w),0.),n=vec3(r.y,-r.x,0.);vec3 g=vec3(
 //@poolF
 in vec3 wp;in vec2 u;flat in vec4 a,b;out vec4 o;uniform vec3 phonec,signal;uniform float amt;uniform vec3 tint[32];
 void main(){float x=abs(u.x),y=u.y*.5+.5,wd=.38+.5*y;float f=(1.-smoothstep(wd*.35,wd,x))*smoothstep(0.,.18,y)*(1.-y)*(1.-y);
-  f*=.55+.9*fbm(wp.xy*1.4);vec3 c=mix(tint[int(a.x)],signal*1.5,b.x)*a.y+mix(phonec,signal,b.x)*a.z*.35;o=vec4(c*f*amt*mix(.10,1.,snowy)*clear(wp),0.);}
+  f*=.55+.9*fbm(wp.xy*1.4);vec3 c=mix(tint[int(a.x/1024.)],signal*1.5,b.x)*a.y+mix(phonec,signal,b.x)*a.z*.35;o=vec4(c*f*amt*mix(.10,1.,snowy)*clear(wp),0.);}
 
 //@plateV
-in vec2 c;uniform mat4 mvp;uniform vec2 half_;uniform vec3 off;out vec3 wp;out vec2 u;void main(){u=vec2(c.x,-c.y)*.5+.5;wp=off+vec3(c.x*half_.x,0.,c.y*half_.y);gl_Position=mvp*vec4(wp,1.);}
+in vec2 c;uniform mat4 mvp;uniform vec2 half_;uniform vec3 off;uniform float warp;out vec3 wp;out vec2 u;void main(){u=vec2(c.x,-c.y)*.5+.5;wp=off+vec3(c.x*half_.x,0.,c.y*half_.y);
+  wp.z+=warp*max(smoothstep(2.15,2.85,abs(wp.x)),smoothstep(-.75,-1.25,wp.z))*mix(-.60,mix(.75,.40,smoothstep(-1.5,1.5,wp.x)),clamp((wp.z+1.3)/2.2,0.,1.));      // from near, the ridge stands higher and the eave lower than from far
+  gl_Position=mvp*vec4(wp,1.);}
 //@plateF
 in vec3 wp;in vec2 u;out vec4 o;uniform sampler2D pic,matte;uniform float edge,turn,lod,gain,show;uniform vec2 hw;uniform vec3 signal;
 void main(){vec3 c=textureLod(pic,u,lod).rgb;vec2 e=min(u,1.-u)*vec2(1.778,1.);float al=textureLod(matte,u,lod).r*show;if(edge>0.)al*=smoothstep(0.,edge,min(e.x,e.y));

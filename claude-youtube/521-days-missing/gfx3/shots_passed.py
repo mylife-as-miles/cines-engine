@@ -6,7 +6,7 @@ from gl import Camera, SIGNAL, Track, cl, io, mixf, ss
 from terrain import Land, place
 
 HUNT = place("huntington")
-FROM = np.array([112., -238.])                                      # it comes in from under the frame, out of northern Utah
+FROM = np.array([180., -350.])                                      # far behind the camera's lower edge: it flies in from under the frame, so no place at that end is marked
 
 
 def make(shot, g, dur):
@@ -17,12 +17,12 @@ def make(shot, g, dur):
     LAND = 2.42                                                     # it stops as "Oregon" is said
 
     def light(t):
-        u = io(cl((t - .10) / (LAND - .10)), 1.9); return FROM + (HUNT - FROM) * u, u
+        u = io(cl((t + .45) / (LAND + .45)), 1.35); return FROM + (HUNT - FROM) * u, u      # already on its way at the first frame
 
     def draw(fbo, t, j):
         d = float(np.exp(logd(t))); cam = Camera(at(t), d, head(t), pitch(t), 38, roll(t)); rel = mixf(3.4, 7., cl((d - 170) / 300)); p, u = light(t)
         rest = ss(LAND - .1, LAND + .25, t); swell = 1 + .55 * np.exp(-((t - LAND - .16) / .16) ** 2)              # one breath as it arrives, then it only glows
         L.draw(fbo, cam, t, j, rel, A=(.09 + .13 * ss(2.2, 2.75, t), 1, 0, .03 * ss(2.2, 3., t)), colA=(.34, .62, 1.0),
-               pin=(p, (2.3 + .5 * rest) * swell * ss(.02, .2, t), max(.5, d * mixf(.0170, .0215, rest))), pin_col=tuple(SIGNAL), haze=mixf(.0022, .0012, cl((d - 80) / 500) ** .6),
+               pin=(p, (2.3 + .5 * rest) * swell, max(.5, d * mixf(.0170, .0215, rest))), pin_col=tuple(SIGNAL), haze=mixf(.0022, .0012, cl((d - 80) / 500) ** .6),
                exposure=.66, space=ss(320, 900, d), night=.96, lamps=.85)
     return lambda t, sub: dict(hdr=g.frame(draw, t, sub, .38), finish=dict(glow=.09))

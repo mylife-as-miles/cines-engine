@@ -42,7 +42,7 @@ CAMERAS = {
     "meet": dict(loc=(0.30, -3.30, 2.02), aim=(0.08, 0.30, 1.22), lens=32, focus="focus", fstop=2.0, beat="05.05a"),
     "suspect": dict(loc=(0.10, -3.10, 1.62), aim=(0.0, 0.3, 1.52), lens=45, focus="focus", fstop=2.0, beat="05.05b"),
     "talk": dict(loc=(-0.10, -3.60, 1.62), aim=(0.10, 0.2, 1.46), lens=40, focus="focus", fstop=2.0, beat="05.05c"),
-    "close": dict(loc=(0.92, -1.42, 1.72), aim=(-0.24, 0.10, 1.74), lens=70, focus="focus", fstop=2.4, beat="05.05d"),
+    "close": dict(loc=(0.92, -1.42, 1.72), aim=(-0.24, 0.10, 1.74), lens=70, focus="focus", fstop=5.0, beat="05.05d"),
     "two": dict(loc=(0.0, -4.40, 1.50), aim=(0.0, 0.0, 1.36), lens=40, focus="focus", fstop=2.8, beat="05.06"),
     "window": dict(loc=(0.0, -7.6, 1.62), aim=(0.0, 0.0, 1.62), lens=36, focus="focus", fstop=4.0, beat="01.03"),
 }
@@ -59,14 +59,14 @@ MIX = {
     "corridor": (dict(l_her=g(SIGNAL, 1.0), door=g(TEAL, 1.0), lamp=g(TEAL, 0.8)), {}),
     "meet": (dict(l_her=g(SIGNAL, 1.45), edge=g(TEAL, 3.2), **{f"l_{k}": g(GOLD, 0.88) for k in "abcdef"}), {}),
     "suspect": (dict(edge=g(TEAL, 2.0), low=g(TEAL, 1.45), **{f"l_{k}": g(GOLD, 1.2) for k in "abc"}), {}),
-    "talk": (dict(l_her=g(SIGNAL, 1.0), edge=g(TEAL, 2.2), **{f"l_{k}": g(GOLD, 0.5) for k in "abc"}), {}),
-    "close": (dict(l_her=g(SIGNAL, 1.0), l_ice=g(ICE, 1.0), edge=g(TEAL, 1.0)), {"alone": dict(l_her=g(SIGNAL, 1.0), edge=g(TEAL, 1.0))}),
+    "talk": (dict(l_her=g(SIGNAL, 1.0), edge=g(TEAL, 5.4), **{f"l_{k}": g(GOLD, 0.8) for k in "abc"}), {}),
+    "close": (dict(l_her=g(SIGNAL, 1.0), l_ice=g(ICE, 1.0), edge=g(TEAL, 2.0)), {"alone": dict(l_her=g(SIGNAL, 1.0), edge=g(TEAL, 2.0))}),
     "two": (dict(l_her=g(SIGNAL, 1.0), l_ice=g(ICE, 1.0), stars=(24, 27, 30), planet=(1.0, 2.3, 3.4), key=(0.40, 0.70, 1.0)), {}),
     "window": (dict(l_her=g(SIGNAL, 1.0), l_ice=g(ICE, 1.0), stars=(24, 27, 30), planet=(1.0, 2.3, 3.4), key=(0.40, 0.70, 1.0)), {}),
 }
 for _s in "abc":
     MIX["meet"][1][_s] = dict(MIX["meet"][0], **{f"l_{_s}": g(GOLD, 4.5)})
-    MIX["talk"][1][_s] = dict(MIX["talk"][0], **{f"l_{_s}": g(GOLD, 2.4)})
+    MIX["talk"][1][_s] = dict(MIX["talk"][0], **{f"l_{_s}": g(GOLD, 4.0)})
 MIX["suspect"][1]["dark"] = {k: v for k, v in MIX["suspect"][0].items() if k != "l_b"}
 M = {}
 
@@ -173,7 +173,7 @@ def set_talk():
 
 def set_close():
     st.floor(M, 40.0)
-    st.figure(M, "her", (0.18, 0.0), (-1.4, 1.2), "stand", 1, lean=4, voxel=0.008, light=3.0)
+    st.figure(M, "her", (0.18, 0.0), (-1.4, 1.2), "stand", 1, lean=4, voxel=0.008, light=2.4, spine=False)      # seen from behind: the plate would cut the flame in two
     st.figure(M, "ice", (-5.05, 5.35), (0.2, 0.0), "stand", 3, lean=4, light=6.0)
     for k in range(5):
         for s in (-1, 1):

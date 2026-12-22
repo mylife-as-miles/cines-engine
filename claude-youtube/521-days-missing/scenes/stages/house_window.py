@@ -26,7 +26,8 @@ import light_layers as LL
 import state_pictures as SP
 
 CAMERAS = {"window_amber1": dict(he.CAMERAS["window_amber1"], exposure=he.EXPOSURE)}
-GLOW, TRACE = 1.0, 1.0
+GLOW, TRACE = 14.0, 8.0                                    # a phone's worth of light, seen through old glass in a dark night
+NIGHT = (0.186, 0.24, 0.336)                                # what the set's lamps leave on the wall: it read as noon at full strength
 SHELF_Z = 0.1
 
 
@@ -99,7 +100,7 @@ def render(out, samples=24, res=(1600, 900), exposure=0.0, world_=0.0, noise_thr
     for o in bpy.data.objects:
         if o.type in ("MESH", "CURVE", "LIGHT") and not o.lightgroup:
             o.lightgroup = "sky"
-    SP.shoot(out, samples * 4, res, exposure, world, {"dark": {"sky": 1.0, "signal": None}}, {"sky": 1.0}, keep="window", clip=(0.03, 30000.0),
+    SP.shoot(out, samples * 4, res, exposure, world, {"dark": {"sky": NIGHT, "signal": None}}, {"sky": NIGHT}, keep="window", clip=(0.03, 30000.0),
              signal={"phone": GLOW, "trace": TRACE}, glow=((6, 0.16), (24, 0.10), (80, 0.05)), cold_bloom=((14, 0.03), (60, 0.02)))
 
 

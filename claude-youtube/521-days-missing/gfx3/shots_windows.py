@@ -22,14 +22,15 @@ KITCHEN = 28; BRICK = (1, )
 
 # ---------------------------------------------------------------- the photographed windows
 def tiles(kind):
-    """Every window at one brightness, as 8 bit square roots: front, front by night, curtain, room (+ the phone's light)."""
-    src = sorted(TILE.glob("w??_*.npz")); pack = TILE / f"pack_{kind}.npz"
+    """Every photographed window at one brightness, as 8 bit square roots: front, front by night, curtain, room (+ the phone's light).
+    idx: which of them stands for each number of the list; the crowd mixes the front of one, the curtain and the room of others."""
+    src = sorted(TILE.glob("w??_*.npz")); pack = TILE / f"layers_{kind}.npz"
     if pack.exists() and all(p.stat().st_mtime < pack.stat().st_mtime for p in src): z = np.load(pack); return {k: z[k] for k in z.files}
     have = [i for i in range(N) if (TILE / f"w{i:02d}_snow.npz").exists() and (TILE / f"w{i:02d}_dry.npz").exists()]
     enc = lambda a: (np.sqrt(np.clip(a / TOP, 0, 1)) * 255 + .5).astype(np.uint8); fit = lambda a, n: a if a.shape[0] == n else cv2.resize(a, (n, n), interpolation=cv2.INTER_CUBIC if a.shape[0] < n else cv2.INTER_AREA)
     o = dict(F0=[], F1=[], M0=[], R0=[], M1=[], tint=[], wall=[], size=[])
-    for i in range(N):
-        j = i if i in have else have[i % len(have)]; s, d = np.load(TILE / f"w{j:02d}_snow.npz"), np.load(TILE / f"w{j:02d}_dry.npz"); w, h = s["size"]; q = s if kind == "snow" else d
+    for j in have:
+        s, d = np.load(TILE / f"w{j:02d}_snow.npz"), np.load(TILE / f"w{j:02d}_dry.npz"); w, h = s["size"]; q = s if kind == "snow" else d
         f, n, m, r = [fit(np.maximum(a.astype(np.float32), 0), k) for a, k in ((q["front"], 1024), (q["night"], 1024), (s["mid"], 1024), (s["room"], 640))]; mp, rp = fit(np.maximum(d["midp"].astype(np.float32), 0), 512), fit(np.maximum(d["roomp"].astype(np.float32), 0), 640)
         c = int(640 * T / R / 2); rs = cv2.resize(r[320 - c:320 + c, 320 - c:320 + c, :3], (1024, 1024)); rq = cv2.resize(rp[320 - c:320 + c, 320 - c:320 + c], (1024, 1024)); mq = cv2.resize(mp, (1024, 1024))
         y, x = int(512 - h / T * 512), int(512 - w / T * 512); box = np.s_[y:1024 - y, x:1024 - x]; op = (m[..., :3] + (1 - m[..., 3:]) * rs)[box]; k = .5 / float((np.minimum(op @ LUM, 12 * np.median(op @ LUM))).mean())
@@ -40,7 +41,7 @@ def tiles(kind):
         o["R0"].append(np.dstack([enc(r[..., :3] * k), enc(rp * kp)])); o["M1"].append(enc(mp * kp)); o["tint"].append(tint)
         a = wl[:, :3].mean(0) / spill; o["wall"].append((.62 + .38 * a / float(a @ LUM)) * lv * .20); o["size"].append((w / 2, h / 2))
     o = {k: np.stack(v) for k, v in o.items()}
-    np.savez(pack, **o)
+    o["idx"] = np.array([have.index(i) if i in have else i % len(have) for i in range(N)]); np.savez(pack, **o)
     return o
 
 
@@ -71,7 +72,7 @@ NEAR, KIT = np.array([-15.5, -62.0]), np.array([19.0, 26.0])         # autumn: t
 AROUND = ((-5.6, 8.5), (5.4, 7.0), (8.3, 14.0), (-9.9, 19.0))         # the windows beside the kitchen
 ZK = float(ground(*KIT)) + 1.42 + 2.75; KW = np.array([*KIT, ZK])
 EB = np.array([-14.2, -75.0, float(ground(-13, -75)) + 13.2])
-def go(t): return glide(t, 5.5, 7.55, 7.7, 8.95)
+def go(t): return glide(t, 4.5, 7.3, 7.5, 9.0)
 def eye_b(t):
     a = EB + np.array([.52 * t + .012 * t * t, .16 * t, .22 * t]) - KW; L = np.linalg.norm(a); g = go(t); h = g * g * (3 - 2 * g); d = a / L * (1 - h) + np.array([.035, -1, .012]) * h; d /= np.linalg.norm(d)
     return KW + d * math.exp(math.log(L) * (1 - g) + math.log(5.5) * g) * (1 - .008 * max(0, t - 8.6)) + np.array([0, 0, 2.2 * math.sin(math.pi * g) ** 2])
@@ -117,7 +118,7 @@ class Town:
             while zg + H + rise > lim and floors > 1: floors -= 1; H -= 2.75
             if zg + H + rise > lim: return False
         s.box(x, y, W, L, zg + H + .25 * rise); r = np.array([math.cos(yaw), math.sin(yaw), 0]); n = np.array([r[1], -r[0], 0]); c = np.array([x, y, zg]); at = lambda u, v, z: c + r * u - n * v + np.array([0, 0, z]); sd = rs.uniform(0, 90)
-        dark = rs.uniform(.7, 1.1) if tile != KITCHEN else .55; col = s.look["wall"][tile] * dark; rc = np.array([.055, .046, .050]) * rs.uniform(.7, 1.3) * np.array([rs.uniform(.9, 1.25), 1, rs.uniform(.85, 1.15)]); h, b = W / 2, -5.0; k = (0, sd, W, H)
+        dark = rs.uniform(.7, 1.1) if tile != KITCHEN else .55; col = s.look["wall"][s.look["idx"][tile]] * dark; rc = np.array([.055, .046, .050]) * rs.uniform(.7, 1.3) * np.array([rs.uniform(.9, 1.25), 1, rs.uniform(.85, 1.15)]); h, b = W / 2, -5.0; k = (0, sd, W, H)
         cols = max(1, int((W - 1.0) / 2.35)); step = 2.35 if cols > 1 else 1; first = h - (cols - 1) * step / 2 + (rs.uniform(-.25, .25) if dx is None else dx)
         if lit is not None: first = lit[0][0] + h; cols = 1
         while lit is not None and first - 2.35 > .85: first -= 2.35
@@ -148,7 +149,7 @@ class Town:
             cells = [(i, j) for j in range(fl) for i in range(cols)]; p = np.array([1 + 2.2 * j for i, j in cells], float); m = min(len(cells), 1 + (rs.uniform() < .7) + (rs.uniform() < .4) + (s.mode == "b" and rs.uniform() < .7) + (cols * fl > 9) * rs.randint(3, 9)); pick = [cells[i] for i in rs.choice(len(cells), m, replace=False, p=p / p.sum())]
             lit = [(first - h + i * step, 1.62 + 2.75 * j) for i, j in pick]
         for i, (u, z) in enumerate(lit):
-            g = gain if gain is not None else math.exp(rs.normal(-1.15, 1.0)); s.W.append((*at(u, 0, z), yaw, tile if i == 0 or W < 11 else 12 + rs.randint(16), min(g * (1 if gain is not None else s.lamps), 2.2), 0, 1 if rs.uniform() < .5 or gain else -1, 0, dark, zg))
+            g = gain if gain is not None else math.exp(rs.normal(-1.15, 1.0)); s.W.append((*at(u, 0, z), yaw, tile if i == 0 else 1 + rs.randint(27), min(g * (1 if gain is not None else s.lamps), 2.2), 0, 1 if rs.uniform() < .5 or gain else -1, 0, dark, zg, gain is not None))
         return True
 
     def fill(s):
@@ -234,17 +235,18 @@ class Night:
         def arr(a, u, aniso=1.0):
             a = a if a.ndim == 4 else a[..., None]; t = c.texture_array((a.shape[2], a.shape[1], a.shape[0]), a.shape[3], np.ascontiguousarray(a).tobytes(), alignment=1); t.repeat_x = t.repeat_y = False; t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.use(u); return t
         s.keep = [arr(look[k], i + 1) for i, k in enumerate(("F0", "F1", "M0", "R0", "M1"))] + [arr(bare_trees(), 6)]
+        for k in ("F0", "F1", "M0", "R0", "M1"): look[k] = look[k][:, :1, :1]          # they are in the textures now
         xs, ys = np.arange(-360, 361, 4.0), np.arange(-260, 441, 4.0); X, Y = np.meshgrid(xs, ys); gx, gy = slope(X, Y); nn = np.stack([-gx, -gy, np.ones_like(gx)], -1); nn /= np.linalg.norm(nn, axis=-1)[..., None]; m = len(xs); i = (np.arange(len(ys) - 1)[:, None] * m + np.arange(m - 1)).ravel(); ix = np.stack([i, i + 1, i + m, i + 1, i + m + 1, i + m], 1).astype(np.int32)
         s.vg = c.vertex_array(s.p["ground"], [(c.buffer(np.concatenate([X[..., None], Y[..., None], ground(X, Y)[..., None], nn], -1).reshape(-1, 6).astype(np.float32).tobytes()), "3f 3f", "pos", "nor")], c.buffer(ix.tobytes()))
         s.vh = c.vertex_array(s.p["house"], [(c.buffer(w.V.tobytes()), "3f 3f 3f 2f 4f 4f", "pos", "nor", "col", "uv", "par", "win")])
         s.cn = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], np.float32).tobytes()); inst = lambda p, data, fmt, *names: c.vertex_array(s.p[p], [(s.cn, "2f", "c"), (data, fmt, *names)])
         s.vt = inst("tree", c.buffer(w.trees.tobytes()), "4f 4f/i", "i0", "i1"); s.nt = len(w.trees)
-        W = w.W; sz = look["size"][W[:, 4].astype(int)]; gx, gy = slope(W[:, 0], W[:, 1]); d = np.stack([gx, gy], 1); s.base = np.concatenate([W[:, :4], W[:, 4:8], W[:, 8:10], sz, d, W[:, 10:11] + .2, np.zeros((len(W), 1))], 1).astype(np.float32); s.buf = c.buffer(reserve=max(1, s.base.nbytes))
+        W = w.W; ix = look["idx"][W[:, 4].astype(int)]; sz = look["size"][ix]; q, mix_ = np.random.RandomState(21).randint(0, len(look["F0"]), (2, len(W))), W[:, 11] < .5; W[:, 4] = ix + 32 * np.where(mix_, q[0], ix) + 1024 * np.where(mix_, q[1], ix); gx, gy = slope(W[:, 0], W[:, 1]); d = np.stack([gx, gy], 1); s.base = np.concatenate([W[:, :4], W[:, 4:8], W[:, 8:10], sz, d, W[:, 10:11] + .2, np.zeros((len(W), 1))], 1).astype(np.float32); s.buf = c.buffer(reserve=max(1, s.base.nbytes))
         s.vw = {k: inst(k, s.buf, "4f 4f 4f 4f/i" if k == "pool" else "4f 4f 4f 4x4/i", "i0", "i1", "i2", *(("i3",) if k == "pool" else ())) for k in ("win", "halo", "pool")}
-        rs = np.random.RandomState(5); s.nf = 2600; s.vf = c.vertex_array(s.p["flake"], [(s.cn, "2f", "c"), (c.buffer(rs.uniform(0, 1, (s.nf, 4)).astype(np.float32).tobytes()), "4f/i", "s")]); s.vp = c.vertex_array(s.p["plate"], [(s.cn, "2f", "c")])
+        rs = np.random.RandomState(5); s.nf = 2600; s.vf = c.vertex_array(s.p["flake"], [(s.cn, "2f", "c"), (c.buffer(rs.uniform(0, 1, (s.nf, 4)).astype(np.float32).tobytes()), "4f/i", "s")]); gy, gx = [v.ravel() for v in np.mgrid[0:28, 0:48]]; i = (gy * 49 + gx)[:, None] + np.array([[0, 1, 49, 1, 50, 49]]); s.vp = c.vertex_array(s.p["plate"], [(c.buffer(np.stack(np.meshgrid(np.linspace(-1, 1, 49), np.linspace(-1, 1, 29)), -1).astype(np.float32).tobytes()), "2f", "c")], c.buffer(i.astype(np.int32).tobytes()))
         for p in s.p.values(): s.put(p, F0=1, F1=2, M0=3, R0=4, M1=5, tree=6, pic=7, matte=8, T=T, R=R, MID=MID, ROOM=ROOM, top=TOP, lens=LENS, res=(g.w, g.h), signal=tuple(map(float, SIGNAL)), phonec=(.44, .76, 1.32), snowy=1.0 if mode == "a" else 0.0)
         for k in ("halo", "pool"):
-            if "tint" in s.p[k]: s.p[k]["tint"].value = [tuple(map(float, v)) for v in np.concatenate([look["tint"], np.ones((3, 3))])[:, :3]]
+            if "tint" in s.p[k]: s.p[k]["tint"].value = [tuple(map(float, v)) for v in np.concatenate([look["tint"], np.ones((32, 3))])[:32, :3]]
         s.seed = 0; s.rnd = np.random.RandomState(9).uniform(0, 1, (len(W), 4))
         s.far_ = np.clip((np.hypot(W[:, 0] - EB[0], W[:, 1] - EB[1]) - 40) / 200, 0, 1)
         q = (0, 0) if mode == "a" else KIT; s.hush = np.where(np.hypot(W[:, 0] - q[0], W[:, 1] - q[1]) < (26 if mode == "a" else 45), .45 if mode == "a" else .3, 1.0)      # beside the window that counts the others stay low
@@ -266,14 +268,14 @@ class Night:
         if s.mode == "a": W[:, 5] *= (1 + 4.2 * ss(25, 220, far(t))) * s.hush; return W
         on = s.on; u = t - on; lit = np.where(u > 0, np.minimum(1, u / .07), 0) * (1 + .25 * np.exp(-np.maximum(u, 0) * 5)); page = .86 + .14 * np.sin(np.floor(np.maximum(u, 0) * (1.2 + 1.6 * r[:, 0]) + r[:, 1] * 7) * 12.9898 + r[:, 2] * 40); done = 1 - np.clip((u - 3.4 - 5 * r[:, 3]) / .15, 0, 1) * (r[:, 0] < .6)
         W[:, 5] = np.minimum(W[:, 5] * .70, .55) * s.hush * (r[:, 2] > .18) * (1 - .55 * (u > 0)); W[:, 6] = lit * page * done * (.50 + .95 * r[:, 1] ** 1.5) * (1 + .9 * s.far_); W[s.first, 6] = lit[s.first] * page[s.first] * .85
-        k = s.kit; v = cl((t - 7.35) / .08) * (.45 + .55 * ss(7.6, 8.66, t)); W[k, 5] = v * .34; W[k, 6] = v * .42; W[k, 8] = 1; return W
+        k = s.kit; v = cl((t - 7.2) / .08) * (.45 + .55 * ss(7.4, 8.66, t)); W[k, 5] = v * .34; W[k, 6] = v * .42; W[k, 8] = 1; return W
 
     def camera(s, t):
         asp = s.g.w / s.g.h
         if s.mode == "a": e = eye_a(t); d = far(t); u = ss(8, 120, d); at, nx, ny = np.array([0, 0, -.043 * (1 - u)]), .135 * u, -.12 * u; foc = -e[1]
         else:
             e = eye_b(t); u = go(t); q = ss(.0, .45, u); a0 = e + np.array([3.6, 30.0, 2.0]); k = KW; f0, f1 = (a0 - e) / np.linalg.norm(a0 - e), (k - e) / np.linalg.norm(k - e); f = f0 * (1 - q) + f1 * q; at, nx, ny = e + f * 10, 0, 0
-            foc = math.exp(math.log(26) * (1 - ss(5.6, 7.4, t)) + math.log(max(np.linalg.norm(k - e), 1)) * ss(5.6, 7.4, t))
+            foc = math.exp(math.log(26) * (1 - ss(4.9, 7.0, t)) + math.log(max(np.linalg.norm(k - e), 1)) * ss(4.9, 7.0, t))
         v = at - e; hd = math.degrees(math.atan2(v[0], v[1])) - math.degrees(math.atan(nx * asp / LENS)); pt = -math.degrees(math.atan2(v[2], math.hypot(v[0], v[1]))) + math.degrees(math.atan(ny / LENS))
         cam = Camera((0, 0, 0), 1, hd, pt, FOV, near=.35, far=1100); cam.eye = e; return cam, foc
 
@@ -294,8 +296,8 @@ class Night:
         c.blend_func = moderngl.ONE, moderngl.ONE; s.put(s.p["halo"], size=1.35, minpx=5.5 * g.h / 1080, amt=.085 + .05 * ss(40, 220, far(t)) if snow else .055); s.vw["halo"].render(moderngl.TRIANGLE_STRIP, vertices=4, instances=m)
         if snow:
             c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA
-            d = far(t); turn = ss(.95, 2.35, t); pl = s.p["plate"]; pm = L * g.h / 2 / d; s.put(pl, turn=turn, gain=1 + 10 * ss(30, 200, d), hw=(.56, .63)); s.p2.use(7); s.m2.use(8); s.put(pl, show=1.0, half_=(960 / 76.5, 540 / 80), off=(1.503, -.07, -.063), edge=0.0, lod=max(0, math.log2(80 * g.h / 1080 / pm))); s.vp.render(moderngl.TRIANGLE_STRIP)
-            if d < 34: s.p1.use(7); s.m1.use(8); s.put(pl, show=1 - ss(20, 33, d), half_=(960 / 303, 540 / 303), off=(0, -.09, -.043), edge=max(1e-4, min(.18, .7 * (d / D0 - 1))), lod=max(0, math.log2(303 * g.h / 1080 / pm))); s.vp.render(moderngl.TRIANGLE_STRIP)
+            d = far(t); turn = ss(.95, 2.35, t); pl = s.p["plate"]; pm = L * g.h / 2 / d; s.put(pl, turn=turn, gain=1 + 10 * ss(30, 200, d), hw=(.56, .63)); s.p2.use(7); s.m2.use(8); s.put(pl, show=1.0, warp=1 - ss(8.0, 19.0, d), half_=(960 / 76.5, 540 / 80), off=(1.503, -.07, -.063), edge=0.0, lod=max(0, math.log2(80 * g.h / 1080 / pm))); s.vp.render(moderngl.TRIANGLES)
+            if d < 34: s.p1.use(7); s.m1.use(8); s.put(pl, show=1 - ss(17, 27, d), warp=0.0, half_=(960 / 303, 540 / 303), off=(0, -.09, -.043), edge=max(1e-4, min(.28, .9 * (d / D0 - 1))), lod=max(0, math.log2(303 * g.h / 1080 / pm))); s.vp.render(moderngl.TRIANGLES)
         if snow:
             c.blend_func = moderngl.ONE, moderngl.ONE; her = np.zeros((1, 16), np.float32); her[0, 4:8] = 0, .5 + 30 * ss(20, 200, far(t)), 0, 1; her[0, 8] = ss(.95, 2.35, t); s.buf.write(her.tobytes()); s.put(s.p["halo"], size=2.0, signal=(1.0, .40, .07), minpx=32 * g.h / 1080, amt=.10); s.vw["halo"].render(moderngl.TRIANGLE_STRIP, vertices=4, instances=1); s.put(s.p["halo"], signal=tuple(map(float, SIGNAL)))
             c.disable(moderngl.DEPTH_TEST); c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; b = (17.0, 26.0, 11.0); s.put(s.p["flake"], box=b, off=(1.1 * t, 6.5 * math.log(far(t) / D0), -1.25 * t), org=tuple(cam.eye), t=t, fcol=(.115, .150, .260)); s.vf.render(moderngl.TRIANGLE_STRIP, vertices=4, instances=s.nf)
@@ -305,5 +307,5 @@ class Night:
 def make(shot, g, dur):
     n = Night(g, "a" if shot == "v2-04-03b" else "b")
     def f(t, sub):
-        k = sub if sub < 4 or sub > 6 else (9 + round(5 * ss(1.0, 1.5, t) * (1 - ss(2.5, 3.0, t))) if n.mode == "a" else 8 + round(5 * ss(5.6, 6.6, t))) if sub == 6 and g.w > 1000 else sub; n.sub, n.seed = k, 0; return dict(hdr=g.frame(n.draw, t, k), finish=dict(grain=.012, exposure=1 + .30 * ss(30, 200, far(t)) if n.mode == "a" else 1.6))
+        k = sub if sub < 4 or sub > 6 else (9 + round(5 * ss(1.0, 1.5, t) * (1 - ss(2.5, 3.0, t))) if n.mode == "a" else 8 + round(5 * ss(5.2, 6.4, t))) if sub == 6 and g.w > 1000 else sub; n.sub, n.seed = k, 0; return dict(hdr=g.frame(n.draw, t, k), finish=dict(grain=.012, exposure=1 + .30 * ss(30, 200, far(t)) if n.mode == "a" else 1.6))
     return f
