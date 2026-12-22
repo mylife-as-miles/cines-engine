@@ -12,8 +12,10 @@ text, and it is not a copy of any real house. No people in this stage, ever (`ca
 
 Two times, two lights of two colours each (design/COLOR_V2.md):
     night      a teal-blue night with stars and thin moonlit cloud; a low moon behind the camera's left shoulder is
-               the key, so the yellow house, the door and the grass keep their pigment; the shade is deep teal; the
-               streetlamp lays a small pale-gold pool on the road; a dark vehicle stands unlit at the end of the drive.
+               the key, so the yellow house, the door and the grass keep their pigment, with a cool edge on the
+               ridge, the wires and the grass tips; the shade is deep teal; the streetlamp lays a pale-gold pool on
+               the road and the verge and touches the house front (its next lamp along the road stands just outside
+               the wide frame and lights the near verge); a dark vehicle stands unlit at the end of the drive.
     afternoon  1 November, the rescue: a deep blue sky with white cloud, a low warm sun from the same side as the
                moon (so the porch shadow of the door frame falls in the same place in both), blue shade, the front
                door standing open on an empty hall with the sun on its boards. The drive is empty, nobody is there.
@@ -29,7 +31,7 @@ so one job renders the film's eight plates, and a camera's states register to th
 
 A bare camera name takes its state from the environment: TIME=night (default) | afternoon, AMBER=1 (default) | 0.
 Two shots carry a word as solid letters standing in the place (house_exterior_word.py): THE ARTICLES in the grass of the
-verge before the wide lens, OCTOBER 2026 on the cap over the basement window. WORD=on (default off) with a bare name,
+verge before the wide lens, OCTOBER 2026 on the ledge over the basement window. WORD=on (default off) with a bare name,
 or the camera names wide_amber0_word and window_amber1_word, stand them there; nothing else changes, so the edit can
 wipe from the plate to its word.
 
@@ -107,12 +109,16 @@ PATROL_A = (-4.8, 2.35, 0.035, 192.0)      # CARS=1 only (not used by the shot p
 PATROL_B = (4.6, -1.6, 0.035, 14.0)
 
 
-SUN_W, SUN_RGB, SUN_ANGLE = 6.6, (1.0, 0.655, 0.335), 0.9           # W/m2, colour, degrees
-MOON_W, MOON_RGB, MOON_ANGLE = 1.30, (0.90, 0.95, 1.0), 1.4
+SUN_W, SUN_RGB, SUN_ANGLE = 6.4, (1.0, 0.705, 0.405), 0.9           # W/m2, colour, degrees
+MOON_W, MOON_RGB, MOON_ANGLE = 2.30, (0.65, 0.81, 1.0), 1.4
+# the valley floor sees the low moon at a graze: more of it and a little paler there, so the ground keeps its colours
+MOON_TRIM = {"road_far": (1.5, (0.80, 0.90, 1.0))}
+# the streetlamp on the house front: less of its gold at the basement window, where the amber is the only warm thing
+LAMP_TRIM = {"window": 0.5}
 SCREEN = 5.0
 # the wide and far cameras see the basement window as a few pixels: its light is raised there so the one orange point
 # reads on a phone (the near cameras see it as built)
-AMBER_TRIM = {"road_far": 6.0, "high": 2.0, "wide": 2.0}
+AMBER_TRIM = {"road_far": 6.0, "high": 2.0, "wide": 6.0}
 
 
 def state_of(name):
@@ -139,18 +145,46 @@ def which_camera():
     return None
 
 
+def face_camera(card, radius):
+    """Turn a halo card (unit disc in XY) to the camera, just in front of its lamp."""
+    cam = bpy.context.scene.camera
+    if cam is None:
+        return
+    at = card.get("at") or tuple(card.location)
+    card["at"] = at
+    d = (cam.location - Vector(at)).normalized()
+    card.location = Vector(at) + d * 0.35
+    card.rotation_mode = "QUATERNION"
+    card.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d)
+    card.scale = (radius, radius, radius)
+
+
 def set_state(shot, time, amber, word=False):
     """Night or afternoon, the window lit or dark, the shot's word standing or not: lights, lamp, door, vehicle, air,
     letters. The sky follows in _pre."""
     day = time == "afternoon"
-    mt.set_time(time)
+    mt.set_time(time, far.FAR_DIST if shot == "road_far" else 900.0)
     for nm, on in (("sun", day), ("moon", not day), ("door_portal", day), ("hall_daylight", day)):
         bpy.data.objects[nm].hide_render = not on
-    for key in ("streetlamp", "streetlamp_spill"):
-        st.OBJ[key].hide_render = day
+    k, rgb = MOON_TRIM.get(shot, (1.0, MOON_RGB))
+    moon = bpy.data.objects["moon"].data
+    moon.energy, moon.color = MOON_W * k, rgb
+    for key, here in (("lamp_east", True), ("lamp_west", shot == "wide" and not day)):      # the west lamp: the wide's own
+        lamp = st.OBJ[key]
+        for o in lamp["parts"]:
+            o.hide_render = not here
+        for o in lamp["lights"]:
+            o.hide_render = day or not here
+            if o.name.endswith("_house"):
+                o.data.energy = o["base_energy"] * LAMP_TRIM.get(shot, 1.0)
+        lamp["halo"].hide_render = day or not here
+        lamp["glass"].active_material = st.M["lens_off" if day else "streetlens"]
+        face_camera(lamp["halo"], 2.4 if shot == "road_far" else 1.15)
     for o in bpy.data.objects:
-        if o.name.startswith("pole_21_lamplens"):
-            o.active_material = st.M["lens_off" if day else "streetlens"]
+        if o.name.startswith("line_") or o.name.startswith("service_drop"):
+            o.data.materials[0] = st.M["line" if day else "line_moon"]
+        elif o.name.startswith("nb_mobile_"):
+            o.hide_render = shot != "road_far"
     st.OBJ["door_hinge"].rotation_euler.z = math.radians(72.0) if day else 0.0
     car = st.OBJ["car"]
     for o in [car] + list(car.children_recursive):

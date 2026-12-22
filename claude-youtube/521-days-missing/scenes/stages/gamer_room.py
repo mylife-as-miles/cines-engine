@@ -26,8 +26,8 @@ Cameras (beat):
 Three small sets share the origin (gamer_room_set.py); a wrapper on setkit.render shows one of them per camera with its
 people, light levels and haze. The parent's two poses are two placements of cast_link: the seated one is
 renamed after it is placed so that the standing one can follow. The kitchen's chair and table are built to the sizes the
-seated clothes were draped against. final_screen.png gets final_screen.corners.json (the monitor's corners; shoot.py
-writes it for names that start with final_, and it holds for any render of that camera).
+seated clothes were draped against. color_screen.png gets color_screen.corners.json (the monitor's corners; shoot.py
+writes it for names that start with final_ or color_, and it holds for any render of that camera).
 """
 import math
 import os
@@ -70,9 +70,9 @@ SPOTS = {"k_mug": {"parent_call": (0.545, -0.47, 150), "table": (0.37, -0.29, 20
          "k_post": {"parent_call": (-0.38, -0.50, 14), "table": (-0.34, -0.38, 24)}}
 # watts per light and camera; a light that is not listed for a camera is off
 WATTS = {
-    "parent_call": {"k_under0": 7.5, "k_under1": 4.6, "k_win": 18.0, "k_side": 38.0, "k_open": 7.5, "k_hair": 3.6, "k_fill": 9.0, "k_amb_face": 2.5, "k_amb_rim": 12.0, "k_amb_cloth": 170.0, "k_amb_pool": 66.0},
+    "parent_call": {"k_under0": 7.5, "k_under1": 4.6, "k_win": 18.0, "k_side": 38.0, "k_open": 7.5, "k_hair": 7.0, "k_thru": 1.3, "k_fill": 9.0, "k_amb_face": 2.5, "k_amb_rim": 12.0, "k_amb_cloth": 170.0, "k_amb_pool": 66.0},
     "table": {"k_under0": 2.6, "k_under1": 1.4, "k_win": 62.0, "k_chair": 24.0, "k_hall": 125.0, "k_hallwall": 14.0, "k_fill": 14.0, "k_leak": 0.085},
-    "parent": {"h_lamp": 48.0, "h_end": 60.0, "h_back": 34.0, "h_fill": 9.0, "h_top": 13.0, "h_rim": 60.0, "h_hair": 5.2, "h_hand": 0.32, "h_pegs": 9.0},
+    "parent": {"h_lamp": 48.0, "h_end": 60.0, "h_back": 34.0, "h_fill": 9.0, "h_top": 13.0, "h_rim": 60.0, "h_hair": 9.0, "h_hand": 0.5, "h_pegs": 9.0},
     "screen": {"d_hall": 260.0, "d_fill": 18.0, "d_chair": 20.0, "d_books": 3.0, "d_up": 2.0, "d_dn": 1.3, "d_glow": 1.8},
 }
 HAZE = {"kitchen": (0.004, (0.80, 0.86, 1.0)), "hall": (0.006, (1.0, 0.86, 0.76)), "den": (0.004, (0.70, 0.62, 1.0))}
@@ -135,7 +135,7 @@ def lights():
     if "stand" in _CAST:
         folk_ = [o for o in _CAST["stand"]["objects"] if o.type != "EMPTY"]
         st.link_light("h_rim", folk_)
-        st.area("h_hair", (0.44, 0.95, 2.20), (0.25, 0.5), 1.0, G, 120, aim=(-0.03, 0.02, 1.52))       # a sheen on the hair
+        st.area("h_hair", (0.44, 0.95, 2.20), (0.25, 0.5), 1.0, G, 120, aim=(-0.03, 0.02, 1.52))       # a sheen on the crown
         st.link_light("h_hair", [o for o in folk_ if "hair" in o.name.lower()])
         # warm light on the back of the raised hand (skin only, a narrow beam along the camera's line): it lay in blue shade and ran into the hair
         st.area("h_hand", (-0.26, 1.05, 1.50), (0.10, 0.10), 1.0, G, 20, aim=(-0.135, -0.05, 1.52))
@@ -185,12 +185,17 @@ def lights():
         for i in (0, 1):
             st.link_light(f"k_amb_rim{i}", [o for o in solid if o not in teal])
             st.link_light(f"k_amb_cloth{i}", teal)
-        # the hall's light from behind on the back of the head, placed as in the hallway shot: the same brown hair in both
+        # her hair has to read the same light brown-blonde as in the hallway. There most of it is the table lamp shining through the
+        # strands (h_lamp takes no shadow from her); here a low gold light in front does the same, for the hair alone, and a weak
+        # one from behind shows the crown
         hair = [o for o in solid if "hair" in o.name.lower()]
         P = [o.matrix_world @ Vector(c) for o in hair for c in o.bound_box]
         hc = Vector([(min(p[k] for p in P) + max(p[k] for p in P)) / 2 for k in range(3)])
         st.area("k_hair", hc + Vector((0.47, 0.93, 0.66)), (0.25, 0.5), 1.0, G, 120, aim=hc)
         st.link_light("k_hair", hair)
+        st.area("k_thru", hc + Vector((0.0, -1.144, -0.242)), (0.3, 0.3), 1.0, G, 120, aim=hc)
+        st.link_light("k_thru", hair)
+        st.no_shadow_from("k_thru", solid)
     table = [o for o in st.ZONES["kitchen"] if o.name.startswith(("k_table", "k_mug", "k_post", "k_salt"))]
     st.link_light("k_amb_pool", table)
     # the face-down phone's leak on the wood: a short strip along each edge, touching only the table

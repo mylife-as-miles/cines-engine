@@ -3,7 +3,7 @@ Did"; also cut into chapters 01, 04, 05 and 10 by the shot plan).
 
 FULL COLOUR (22 Dec 2026): an oiled walnut table, ten pawns in clear lacquer colours (the girl's cobalt blue, the other
 player's sea-green), one pale-gold lamp from above, blue night in every shadow and along one edge. The words "cold" and
-"grey" below are history. The signal's orange is nowhere on this table until the graphics draw it.
+"grey" below are history. The signal's orange is nowhere on this table but in `two_thread`: the line between two players.
 
 An abstract picture of "a game built around hidden information", copied from no real game: a round walnut table
 in the dark under one low industrial pendant (spun steel shade, pale enamel inside, a frosted globe, a
@@ -34,6 +34,8 @@ Cameras (beat):
   two          06-03, 06-05, 10-09, 11-04 (+ table_thread): the girl's and the other player's pawns a little way out
                of the ring (their two slots empty behind them), close together, the table clear between them for the
                amber thread; writes two_positions.json (base positions in frame pixels)
+  two_thread   the same picture as `two` (camera, lights, seed) plus the thread: a glowing filament on the table from the foot
+               of the one pawn to the foot of the other, with the light it throws; the edit wipes from `two` to it
   top          05-16, 11-02: straight down on the ring, a graphic circle (the pendant hidden from this camera only)
   pair         01-08 (added: the shot plan's 'two pawns close, their lamp shadows long' insert, which it meant to
                crop from a 2560 ring plate): two neighbours in the ring, close, from the side
@@ -93,17 +95,18 @@ LAMP_BLEND = 0.72
 # ten pawns in clear lacquer colours, by slot (linear RGB); slot 6 is the girl's pawn (cobalt), slot 7 the other player's
 # (sea-green). No orange: that is the signal's. The yellow leans to lemon so the gold lamp cannot turn it orange.
 TONES = [
-    (0.72, 0.72, 0.055),     # 0 lemon yellow
+    (0.62, 0.74, 0.050),     # 0 lemon yellow: a graded hue of about 55 degrees under the gold lamp, 26 off the signal's
     (0.200, 0.050, 0.500),   # 1 violet
     (0.80, 0.78, 0.72),      # 2 white
     (0.060, 0.330, 0.050),   # 3 leaf green
-    (0.500, 0.010, 0.035),   # 4 red: the hidden role
+    (0.470, 0.007, 0.042),   # 4 crimson: the hidden role (it leans to blue, away from the signal)
     (0.030, 0.440, 0.560),   # 5 turquoise
     (0.015, 0.090, 0.700),   # 6 cobalt blue: the girl
     (0.030, 0.400, 0.215),   # 7 sea-green: the other player
     (0.640, 0.110, 0.300),   # 8 rose
     (0.78, 0.74, 0.64),      # 9 ivory
 ]
+THREAD_RGB = (1.0, 0.30, 0.03)      # the signal's orange, kept for the thread alone
 PARENT_RGB = (0.030, 0.230, 0.260)  # deep teal: the parent's own colour through the film
 SLOT_DEG = [36.0 * i for i in range(N)]
 
@@ -192,19 +195,22 @@ def _cams():
     aim = po - u * SHADOW_AIM_IN + t * SHADOW_AIM_T
     loc = aim + d * SHADOW_D * math.cos(math.radians(SHADOW_EL))
     c["shadow"] = dict(loc=_v(loc, SHADOW_D * math.sin(math.radians(SHADOW_EL)) + 0.02), aim=_v(aim, 0.02),
-                       lens=55, focus="shadow_focus", fstop=8.0, scene="ring", lights=("shadow_light",), exposure=EXPOSURE + 0.25,
-                       edge=(math.degrees(math.atan2(loc.y, loc.x)) + 128.0, 0.62, 0.22, 7.0),
+                       lens=55, focus="shadow_focus", fstop=8.0, scene="ring", lights=("shadow_light",), exposure=EXPOSURE + 0.15,
+                       lamp=dict(watts=17.0, blend=1.0), night=8.0,
+                       edge=(math.degrees(math.atan2(loc.y, loc.x)) + 128.0, 0.62, 0.22, 5.0),
                        beat="01-09, 06-02, 11-03: the one wrong shadow")
     lo = LONER_AT
     c["ring_out"] = dict(loc=_v(lo + polar(0.38, 195.0), 0.05), aim=_v(lo * 0.4, 0.062), lens=50, focus="loner",
                          fstop=2.0, scene="ring", extra=("loner",), hide_slots=(GIRL,),
                          beat="04-07: one pawn alone at the edge of the dark, the ring soft behind")
     c["two"] = dict(loc=_v(PAIR_C + polar(0.50, 240.0), 0.10), aim=_v(PAIR_C * 0.92, 0.022), lens=60,
-                    focus="two_focus", fstop=4.0, scene="ring", extra=("pair",), hide_slots=(GIRL, OTHER),
-                    lights=("two_light",), edge=(140.0, 0.62, 0.24, 8.0), exposure=EXPOSURE + 0.6,
+                    focus="two_focus", fstop=4.0, scene="ring", extra=("pair", "room_back"), hide_slots=(GIRL, OTHER),
+                    lights=("two_light",), edge=(140.0, 0.62, 0.24, 8.0), exposure=EXPOSURE + 0.65,
                     beat="06-03, 06-05, 10-09, 11-04: the two pawns out of the ring (+ amber thread in the comp)")
+    c["two_thread"] = dict(c["two"], extra=c["two"]["extra"] + ("thread",), beat="`two` with the thread lying on the table")
     c["top"] = dict(loc=(0.0, -0.0004, TOP + 0.95), aim=(0.0, 0.0, TOP), lens=40, focus="ring_focus", fstop=8.0,
                     scene="ring", lamp_seen=False, haze=False, edge=(128.0, 0.62, 0.26, 11.0),
+                    lamp=dict(gloss=0.5), exposure=EXPOSURE + 0.25,
                     beat="05-16, 11-02: the ring straight down, a graphic circle")
     im = INSERT_MID
     # pair: from the side, nearly along the two neighbours' chord, so they stand close in frame, lit from the side
@@ -270,6 +276,8 @@ def materials():
                            clear=((PAIR_AT[0].x, PAIR_AT[0].y), (PAIR_AT[1].x, PAIR_AT[1].y), 0.03)),
         leg=mt.dark_matte("table base", (0.045, 0.018, 0.010), 0.5),
         floor=mt.dark_matte("floor", (0.050, 0.070, 0.210), 0.8),
+        wall=mt.night_plaster("room wall"),
+        thread=mt.filament("signal thread", THREAD_RGB, 6.5, 1.4),
         outer=mt.painted_metal("shade paint"),
         inner=mt.enamel("shade enamel"),
         socket=mt.dark_matte("socket bakelite", (0.020, 0.012, 0.010), 0.45),
@@ -426,6 +434,13 @@ def pendant(top_ob):
     b = spot("lamp_spot_table", BULB, LAMP_W, LAMP_RGB, 2 * half, LAMP_BLEND, 0.007)
     b.light_linking.receiver_collection = link_set("the table", [(top_ob, "INCLUDE")])
     b.light_linking.blocker_collection = link_set("not the odd pawn", [(odd, "EXCLUDE")])
+    # its twin for the table's gloss alone, so that a camera can have the lamp's reflection in the oiled top softer than
+    # its light (`lamp=dict(gloss=...)`: the camera straight above looks into it); off otherwise
+    g = spot("lamp_gloss_table", BULB, LAMP_W, LAMP_RGB, 2 * half, LAMP_BLEND, 0.007)
+    g.visible_diffuse = False
+    g.light_linking.receiver_collection = b.light_linking.receiver_collection
+    g.light_linking.blocker_collection = b.light_linking.blocker_collection
+    S["lamp_spots"] = (a, b, g)
     inner = bpy.data.lights.new("lamp_inner", "POINT")
     inner.energy, inner.color, inner.shadow_soft_size = 1.1, LAMP_RGB, 0.012
     io = bpy.data.objects.new("lamp_inner", inner)
@@ -439,6 +454,8 @@ def pendant(top_ob):
     for k in ("visible_camera", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
         setattr(bounce, k, False)
     bounce.light_linking.blocker_collection = no_ghost
+    bounce["energy0"] = bounce.data.energy
+    S["night"] = bounce
     # a faint cold edge from high behind the lamp for the shade's outside, so it reads as a shape against the dark
     shade_rim = sk.area_light("shade_rim", (0.25, 0.32, TOP + 0.62), (0.2, 0.2), 0.35, FILL_RGB, spread_deg=90)
     shade_rim.rotation_euler = (Vector((0.0, 0.0, mouth_z + 0.05)) - shade_rim.location).to_track_quat("-Z", "Y").to_euler()
@@ -452,7 +469,7 @@ def pendant(top_ob):
     edge.visible_volume_scatter = False
     edge.light_linking.blocker_collection = no_ghost
     S["edge"] = edge
-    group("lamp_light", [a, b, io, bounce, shade_rim, edge])
+    group("lamp_light", [a, b, g, io, bounce, shade_rim, edge])
     # the cord: a faint cold strip light from the side and behind it (125 degrees round from the ring camera), on
     # the cord and the socket only, so a thin lit line rises out of the shade into the dark instead of the shade
     # floating. (Its diffuse and glossy ray visibility must stay on: those flags switch off what a light lights.)
@@ -469,6 +486,84 @@ def pendant(top_ob):
     hz.name = "lamp_haze"
     group("haze", hz)
     S["mouth_z"], S["top_z"] = mouth_z, top_z
+
+
+def room_back():
+    """`two` only: the room behind the table, a plaster wall 2.9 m from the lens washed by the night from two sides (deep
+    blue on the girl's side, teal on the other player's), far out of focus. Two lights of its own, on the wall alone."""
+    cam, aim = Vector(CAMERAS["two"]["loc"]), Vector(CAMERAS["two"]["aim"])
+    d = Vector((aim.x - cam.x, aim.y - cam.y, 0.0)).normalized()
+    right = Vector((d.y, -d.x, 0.0))
+    at = Vector((cam.x, cam.y, 0.0)) + d * 2.9
+    me = bpy.data.meshes.new("room_wall")
+    lo, hi = at - right * 2.6, at + right * 2.6
+    me.from_pydata([lo, hi, hi + Vector((0, 0, 2.7)), lo + Vector((0, 0, 2.7))], [], [(0, 1, 2, 3)])
+    wall = bpy.data.objects.new("room_wall", me)
+    bpy.context.scene.collection.objects.link(wall)
+    me.materials.append(M["wall"])
+    lights = []
+    for name, x, z, rgb, watts in (("room_wash_blue", -0.27, 0.80, FILL_RGB, 140.0),
+                                   ("room_wash_teal", 0.66, 0.82, (0.28, 0.86, 1.0), 74.0)):
+        t = at + right * x + Vector((0, 0, z))
+        li = spot(name, t - d * 1.25 + right * math.copysign(0.35, x) + Vector((0, 0, 1.05)), watts, rgb, 66.0, 1.0, 0.10, aim=t)
+        li.visible_camera = li.visible_volume_scatter = False
+        li.light_linking.receiver_collection = link_set(f"{name} on", [(wall, "INCLUDE")])
+        lights.append(li)
+    group("room_back", [wall] + lights)
+
+
+THREAD_D = 0.0020            # the filament's thickness (m)
+THREAD_W = 0.12              # what it gives the table and the two feet, all its small lamps together (W)
+THREAD_LIGHT = (1.0, 0.42, 0.07)     # their colour: a touch yellower than the thread, or its pool on the red walnut turns red
+
+
+def thread_path(n=72):
+    """The thread's centre line: it leaves the girl's foot a little toward the lens, sags in one relaxed curve on the table and
+    comes to the other player's foot at a flatter angle. Both ends run 0.6 mm into the lacquered foot, so they touch it."""
+    a, b = (Vector((p.x, p.y, 0.0)) for p in PAIR_AT)
+    ab = (b - a).normalized()
+    lens = Vector(CAMERAS["two"]["loc"]) - (a + b) / 2
+    near = (Vector((lens.x, lens.y, 0.0)) - ab * lens.xy.dot(ab.xy)).normalized()          # across the pair, toward the lens
+    r = S["pair"][0]["base_r"] - 0.0006
+    u, v = math.radians(62.0), math.radians(44.0)
+    da, db = ab * math.cos(u) + near * math.sin(u), -ab * math.cos(v) + near * math.sin(v)
+    p0, p3 = a + da * r, b + db * r
+    L = (p3 - p0).length
+    p1, p2 = p0 + da * L * 0.47, p3 + db * L * 0.45
+    out = []
+    for i in range(n):
+        t = i / (n - 1)
+        q = p0 * (1 - t) ** 3 + p1 * 3 * t * (1 - t) ** 2 + p2 * 3 * t * t * (1 - t) + p3 * t ** 3
+        out.append(Vector((q.x, q.y, TOP + THREAD_D / 2)))
+    return out
+
+
+def thread():
+    """`two_thread` only: the glowing filament, and a row of small unseen lamps just over it that throw its light on the wood
+    and, as a sheen, on the lower sides of the two pawns."""
+    pts = thread_path()
+    cu = bpy.data.curves.new("signal_thread", "CURVE")
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = "3D", THREAD_D / 2, 6, True
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for q, p in zip(sp.points, pts):
+        q.co = (*p, 1.0)
+    sp.use_smooth = True
+    ob = bpy.data.objects.new("signal_thread", cu)
+    bpy.context.scene.collection.objects.link(ob)
+    cu.materials.append(M["thread"])
+    ob.visible_diffuse = ob.visible_shadow = ob.visible_volume_scatter = False
+    lights, n = [], 13
+    for i in range(n):
+        p = pts[round((0.09 + 0.82 * i / (n - 1)) * (len(pts) - 1))]
+        li = bpy.data.lights.new(f"thread_light_{i}", "POINT")
+        li.energy, li.color, li.shadow_soft_size = THREAD_W / n, THREAD_LIGHT, 0.006
+        lo = bpy.data.objects.new(li.name, li)
+        bpy.context.scene.collection.objects.link(lo)
+        lo.location = (p.x, p.y, TOP + 0.014)
+        lo.visible_camera = lo.visible_glossy = lo.visible_volume_scatter = False      # what mirrors is the thread itself
+        lights.append(lo)
+    group("thread", [ob] + lights)
 
 
 def table_sheen(top_ob):
@@ -496,7 +591,9 @@ def build(cast=True):
     group("table", parts)
     ring()
     pendant(top)
+    room_back()
     table_sheen(top)
+    thread()
     chain()
     install_hook()
 
@@ -562,6 +659,17 @@ def apply_camera(name):
         e.location = polar(dist, az, TOP + height)
         e.rotation_euler = (Vector((0.0, 0.0, TOP + 0.02)) - e.location).to_track_quat("-Z", "Y").to_euler()
         e.data.energy = watts
+        # the lamp: its power, how softly its pool runs out, and how much of its reflection the oiled top keeps
+        lc = cfg.get("lamp", {})
+        a, b, g = S["lamp_spots"]
+        gloss = lc.get("gloss", 1.0)
+        for li in (a, b, g):
+            li.data.energy = lc.get("watts", LAMP_W)
+            li.data.spot_blend = lc.get("blend", LAMP_BLEND)
+        g.data.energy *= gloss
+        g.hide_render = gloss >= 1.0
+        b.visible_glossy = gloss >= 1.0
+        S["night"].data.energy = cfg.get("night", S["night"]["energy0"])
     sc.cycles.seed = 0
     sc.cycles.use_animated_seed = False
     sc.cycles.sample_clamp_indirect = 4.0
@@ -630,8 +738,9 @@ def _write(name, data):
 
 def frame_metadata(name, scene, resolution):
     res = tuple(resolution)
+    bpy.context.view_layer.update()
     cam_loc = scene.camera.matrix_world.translation
-    if name == "two":
+    if name in ("two", "two_thread"):
         a, b = S["pair"]
         pawns = []
         for ob, other, who in ((a, b, "the girl's pawn"), (b, a, "the other player's pawn")):
@@ -651,7 +760,11 @@ def frame_metadata(name, scene, resolution):
         data = {**sk.plate_optics(name, scene, res), "origin": "top-left pixel edge",
                 "note": "frame pixels at the render resolution; scale for 1920x1080. The table between the two "
                         "base edges is clear for the thread.", "pawns": pawns}
-        _write("two_positions.json", data)
+        if name == "two_thread":
+            data["note"] = "frame pixels at the delivered size; thread_px runs along the thread from the left foot to the right one"
+            data["thread_px"] = [_px(scene, res, p) for p in thread_path(25)]
+        else:
+            _write("two_positions.json", data)
         return data
     if name.startswith("chain") and "matte" not in name:
         pieces = []

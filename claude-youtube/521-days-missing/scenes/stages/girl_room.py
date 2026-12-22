@@ -1,4 +1,4 @@
-"""Stage: the girl's bedroom in the family home in Garden City, Utah.
+"""Stage: the girl's bedroom in the family home in a small town in Utah.
 
 A teenager's room, still and cared for: the bed made under the window, a desk with a task lamp in the far corner, a
 floating shelf of blank-spined books and a snake plant, a chest of drawers, a closet with bifold doors, a low stand under
@@ -90,7 +90,7 @@ MIX = {
     # the sun falls square on this wall and on the walnut: at full strength it turned the wood the signal's orange
     "console_dawn": dict(DAWN, window=g(SKYBLUE, 8.0), beam=g((1.72, 0.78, 0.35), 17.0), fill=g(SKYBLUE, 12.0), wash=g(SKYBLUE, 1.6)),
 }
-HAZE = 0.004
+HAZE = 0.0          # 0.004 filled the room in the colour previews: about 1 % of its light, and a third of the render time
 S = {}
 CACHE = {}
 
@@ -239,10 +239,13 @@ def build(cast=True):
         e = bpy.data.objects.new(n, None)
         bpy.context.scene.collection.objects.link(e)
         e.location = p
-    R, H = st.R, st.HALL
-    hz = sk.haze((H["x1"] - H["x0"], R["y1"] - H["y0"], R["h"] - 0.02),
-                 ((H["x0"] + H["x1"]) / 2, (R["y1"] + H["y0"]) / 2, R["h"] / 2), HAZE, colour=(0.96, 0.88, 0.94))
-    hz.name = "room_haze"
+    for n in ("shade_pull", "shade_pull_knob"):                 # mirrored in the pane it was a pale speck in the sky
+        bpy.data.objects[n].visible_glossy = False
+    if HAZE:
+        R, H = st.R, st.HALL
+        hz = sk.haze((H["x1"] - H["x0"], R["y1"] - H["y0"], R["h"] - 0.02),
+                     ((H["x0"] + H["x1"]) / 2, (R["y1"] + H["y0"]) / 2, R["h"] / 2), HAZE, colour=(0.96, 0.88, 0.94))
+        hz.name = "room_haze"
     bed = ("comforter", "throw", "pillow", "bed_frame", "headboard", "mattress")
 
     def lights_only(light, test):

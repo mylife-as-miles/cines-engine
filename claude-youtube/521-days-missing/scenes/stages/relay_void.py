@@ -14,32 +14,39 @@ cases, a sea-green headset, a deep red household phone, a violet-silver laptop. 
 
 No people (`cast` is ignored), no text, no logos. Amber only on the signal.
 
-Light layers (light_layers.py): every light is its own light group, a frame is rendered once and its states are mixed
-from the layers, so the states of a frame register to the pixel, and the amber is laid on in display space, where the
-film's grade leaves it amber. Rendering `phones_00,phones_01` (or any of the line masks) together costs one render.
+Light layers (light_layers.py, relay_void_mix.py): every light is its own light group, a frame is rendered once and its
+states are mixed from the layers, so the states of a frame register to the pixel, and the amber is laid on in display
+space, where the film's grade leaves it amber. With LAYERS_DIR=<dir> the layers of each frame are kept there: the frame's
+other states, in this process or a later one, are developed from them (as long as no file of the stage has changed), and a
+new balance (relay_void_mix.MIX) costs no render. The edit runs from one state to the next inside a shot.
 
 Dials (environment): PHONES=00|01, PHONE1=on|off and LIT=<mask> choose the state of the cameras `phones`, `phone_one` and
 `line`; the cameras named with a state carry their own. LIT is a digit per pool; a dark pool keeps a trace of light, so its
-object is a shape in the dark. Line segment k (pool k to k+1) is lit when pools 1..k are lit and either pool k+1 is lit
-or a later pool is (the signal runs on into a dark pool and stops there):
-    1000  the phone alone                 1100  phone - headset          1110  phone - headset - handset
-    1111  all four joined                 1101  phone - headset - (dark handset); the laptop lit but cut off
+object is a shape in the dark. A segment of the line is lit when every pool up to its far end is:
+    1100  phone - headset, the rest dark          1101  the laptop lights too, the gap before it stays dark
+    1110  phone - headset - handset               1111  all four joined               (1000  the phone alone)
 
-    <bpy python> -I scenes/shoot.py -- relay_void phones_00,phones_01 out/stages/relay_void/final.png --res 1920x1080 --spp 96
+    <bpy python> -I scenes/shoot.py -- relay_void phones_00,phones_01 out/stages/relay_void/color.png --res 1600x900 --spp 24
 
 Cameras (V2 shots):
   phones_00, phones_01          v2-01-09, v2-01-10, v2-05-02: both dark; the second phone lit, the first still dark
   phone_one_on, phone_one_off   v2-02-04, v2-02-05, v2-02-12. A color_ or final_ picture writes .corners.json: the phone's box and the plain
                                 area above it for the story type
-  line_1101, line_1110, line_1111   v2-01-08, v2-06-08, v2-06-09: low and long up the diagonal from behind the phone's
-                                shoulder (line_1000, line_1100 and `line` too)
+  phone_one_on_word, phone_one_off_word   the same two with the time standing on the floor behind the phone, "9:44 PM" and
+                                "10:37 PM", lit by the phone, or by what light is left. The rest of the frame is the plain one's
+  line_1100, line_1101, line_1110, line_1111   v2-01-08, v2-06-08, v2-06-09: low and long up the diagonal from behind the
+                                phone's shoulder (line_1000 and `line` too)
 
-Files: relay_void_set.py (floor, spots, haze, materials), relay_void_props.py (the objects and the line).
+Files: relay_void_set.py (floor, spots, haze, materials), relay_void_props.py (the objects and the line), relay_void_mix.py (the
+balance of the layers, the colour of the dark, developing), words.py (the letters).
 """
-import json
+import glob
 import math
 import os
+import shutil
 import sys
+import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "noir-kit"))
@@ -52,6 +59,8 @@ from mathutils import Vector  # noqa: E402
 import setkit as sk  # noqa: E402
 import relay_void_set as st  # noqa: E402
 import relay_void_props as rp  # noqa: E402
+import relay_void_mix as mx  # noqa: E402
+import words as lettering  # noqa: E402
 import light_layers as ll  # noqa: E402
 
 EXPOSURE = -1.5
@@ -78,7 +87,9 @@ HAZE_TOP = 0.25     # the haze column's radius under the lamp (0.05 drew hard wa
 ROOM_HAZE = 0.0015  # a very thin even haze through the whole space, so the air between the pools is not dead
 # where the line stops short of each object (metres from the pool centre: arriving, leaving)
 ENDS = [(None, 0.105), (0.052, 0.052), (0.125, 0.135), (0.10, None)]
-GLOW_H = 0.016      # the line's spill: a thin area light this far over each strip, facing down (never on the strip)
+# the line's spill: thin area lights over each strip, facing down (never on the strip): (height m, watts per metre). The low
+# one is the hot band beside it, the high one the wash that reaches a hand's breadth over the boards
+GLOW = ((0.016, 2.5), (0.075, 2.6))
 
 # the objects' marks (x, y offset from the pool centre, turn)
 PHONE_AT = (0.0, 0.0, -30.0)       # long axis three-quarter to the line camera, so its face shows as a screen, not a sliver
@@ -95,6 +106,10 @@ LAPTOP_LIGHT = dict(w=40.0, spread=130.0)   # a cold wash on the deck, the floor
 DUO_X = 0.14
 # the phone alone: turned so its face looks away to the right of the lens, 60 deg off it
 SOLO_TURN = 60.0
+# the time beside it: solid letters on the floor behind the phone, the figures to its left, PM to its right, each half turned a
+# little toward it. size: the capitals' height; back: how far behind the phone their inner ends stand; depth, bevel: in capitals
+CLOCK = dict(size=0.0765, back=0.20, gap=0.120, toe=8.0, depth=0.42, bevel=0.022)
+TIMES = dict(on="9:44", off="10:37")
 
 FOCUS = {
     "fx_line": (0.7, 0.0, 0.05),
@@ -107,42 +122,34 @@ FOCUS = {
 LINE = dict(loc=(-1.365, -0.663, 0.34), aim=(2.3, 0.35, -0.1), lens=55, focus="fx_line", fstop=16.0, frame="chain")
 PHONES = dict(loc=(0.0, -1.02, 0.135), aim=(0.0, 0.0, 0.099), lens=50, focus="fx_phones", fstop=5.6, frame="phones")
 PHONE1 = dict(loc=(0.0, -1.23, 0.17), aim=(0.0, 0.0, 0.19), lens=50, focus="fx_phones", fstop=5.6, frame="phone_one")
-MASKS = ("1000", "1100", "1110", "1111", "1101")
+MASKS = ("1000", "1100", "1101", "1110", "1111")
 CAMERAS = {"phones": dict(PHONES, state=None), "phone_one": dict(PHONE1, state=None), "line": dict(LINE, state=None)}
 CAMERAS.update({f"phones_{m}": dict(PHONES, state=m) for m in ("00", "01")})
 CAMERAS.update({f"phone_one_{m}": dict(PHONE1, state=m) for m in ("on", "off")})
+CAMERAS.update({f"phone_one_{m}_word": dict(PHONE1, state=m, word=True) for m in ("on", "off")})
 CAMERAS.update({f"line_{m}": dict(LINE, state=m) for m in MASKS})
 
-# how the layers are mixed (light_layers.develop): gains per light group (a number or r, g, b: the lights are built white and
-# get their colour here), the amber groups under `signal`, and `air`: what the dark itself is, from the top of the frame to its foot
-def g(colour, gain):
-    return tuple(c * gain for c in colour)
-
-
-NIGHT, VIOLET = (0.46, 0.66, 1.70), (0.92, 0.62, 1.70)              # the void's two blues, as light
-POOL = ((1.25, 0.84, 0.98), (0.62, 1.12, 1.16), (1.32, 0.76, 0.92), (0.94, 0.84, 1.46))     # one tint to each object's pool
-MIX = {
-    "chain": dict(on=(1.9, 2.6, 3.4, 3.4), standby=0.16, far=g(NIGHT, 4.0), laptop=g(VIOLET, 1.0), display=15.0, halo=1.1,
-                  strip=(14.0, 16.0, 18.0), spill=(2.4, 4.5, 5.5), air=((0.0135, 0.0065, 0.030), (0.0035, 0.0055, 0.022))),
-    "phones": dict(gains=dict(column=g(VIOLET, 1.5), rim_l=g((1.25, 0.80, 0.95), 1.6), rim_r=g((0.60, 0.85, 1.70), 1.6),
-                              rim_t=g(NIGHT, 1.3), gleam=g(NIGHT, 1.0), face=g((1.0, 0.92, 1.10), 1.6)),
-                   signal=dict(display=6.5, spill=1.6), air=((0.0100, 0.0050, 0.026), (0.0030, 0.0045, 0.020)),
-                   glow=((5, 0.35), (20, 0.22), (70, 0.14), (200, 0.07))),
-    "phone_one": dict(gains=dict(pool=g(VIOLET, 2.0), rim=g((1.20, 0.82, 1.05), 2.4), gleam=g(NIGHT, 1.3), face=g(NIGHT, 0.8)),
-                      signal=dict(display=5.5, spill=1.0), dark_glass=0.6, air=((0.0100, 0.0050, 0.026), (0.0030, 0.0045, 0.020)),
-                      glow=((5, 0.35), (20, 0.22), (70, 0.16), (200, 0.09))),
-}
+# what a frame's layers depend on: a change in any of these files means a new render (relay_void_mix.py is not one of them)
+SOURCES = [os.path.join(HERE, f) for f in ("relay_void.py", "relay_void_set.py", "relay_void_props.py", "words.py", "house_exterior_word.py",
+                                          "word_glyphs.json")]
+SOURCE_MARK = mx.source_mark(SOURCES)           # taken now, with the code that will build the frame
 
 S = {}
 CACHE = {}
 
 
-def seg_lit(mask, k):
-    """Segment k (pool k to k+1): lit when pools 1..k+1 are lit, or when pools 1..k are lit, pool k+1 is dark and a
-    later pool is lit (the signal runs into the dark pool and stops: the break is after it)."""
-    if not all(c == "1" for c in mask[:k + 1]):
-        return False
-    return mask[k + 1] == "1" or "1" in mask[k + 2:]
+def beams(*lamps):
+    """The lamps' twins that light only the haze, so that a pool on the floor and the beam over it are two layers, each with
+    its own colour; the lamps themselves then light only what is solid."""
+    out = []
+    for lamp in lamps:
+        tw = lamp.copy()
+        tw.data, tw.name = lamp.data.copy(), lamp.name + "_beam"
+        bpy.context.scene.collection.objects.link(tw)
+        tw.visible_diffuse = tw.visible_glossy = tw.visible_transmission = tw.visible_camera = False
+        lamp.visible_volume_scatter = False
+        out.append(tw)
+    return out
 
 
 def _p(i, dx=0.0, dy=0.0):
@@ -152,7 +159,7 @@ def _p(i, dx=0.0, dy=0.0):
 # ---------------------------------------------------------------- build: the chain
 
 def pools():
-    S["spots"], S["haze"] = [], []
+    S["spots"], S["beams"], S["haze"] = [], [], []
     for i, (x, y) in enumerate(POOLS):
         lamp = (x, y + SPOT["back"], SPOT["h"])
         aim = (x, y, 0.0)
@@ -161,6 +168,7 @@ def pools():
         main = st.spot(f"spot_{i}", lamp, aim, SPOT["watts"], size, SPOT["blend"], radius=0.07)
         hot = st.hotspot(main, *SPOT["hot"])
         S["spots"].append([main, hot])
+        S["beams"].append(beams(main, hot))
         S["haze"].append(st.haze_cone(f"haze_{i}", lamp, aim, SPOT["pool"] + 0.35, HAZE_TOP, HAZE, drift=0.7))
 
 
@@ -204,21 +212,26 @@ def objects():
 
 
 def line():
-    S["segments"], S["kicks"] = [], []
+    S["segments"], S["kicks"], S["edges"] = [], [], []
     for k in range(3):
         a = POOLS[k][0] + ENDS[k][1]
         b = POOLS[k + 1][0] - ENDS[k + 1][0]
         y = POOLS[k][1]
         seg = rp.line_segment(f"line_{k}", (a, y), (b, y))
         S["segments"].append(seg)
-        # the ends: just past the strip's end, so the object the light reaches takes an amber edge
-        kicks = [st.point(f"line_{k}_kick_a", (a - 0.008, y, 0.014), 0.30, st.AMBER_LIGHT, radius=0.006),
-                 st.point(f"line_{k}_kick_b", (b + 0.008, y, 0.014), 0.30, st.AMBER_LIGHT, radius=0.006)]
+        # the ends: just past the strip's end, so the floor there and the foot of what it reaches take the light
+        kicks = [st.point(f"line_{k}_kick_a", (a - 0.008, y, 0.014), 0.30, st.SIGNAL, radius=0.006),
+                 st.point(f"line_{k}_kick_b", (b + 0.008, y, 0.014), 0.30, st.SIGNAL, radius=0.006)]
         L = b - a - 0.01
-        kicks.append(st.area(f"line_{k}_glow", ((a + b) / 2, y, GLOW_H), ((a + b) / 2, y, 0.0), (L, 0.006), 2.5 * L,
-                             st.AMBER_LIGHT))
+        kicks += [st.area(f"line_{k}_glow{i}", ((a + b) / 2, y, h), ((a + b) / 2, y, 0.0), (L, 0.006), watts * L, st.SIGNAL)
+                  for i, (h, watts) in enumerate(GLOW)]
         seg.visible_shadow = False      # a 4.5 mm strip: its own shadow under the spill light would only cut the band
         S["kicks"].append(kicks)
+        # the edge it gives the object it reaches, and a weaker one the object it leaves: what the lit strip throws on it, as a
+        # low soft light 10 cm before it, on that object alone
+        S["edges"].append([_soft(f"line_{k}_edge{i}", (x, y, 0.035), (ox, y, top), (0.16, 0.05), watts, S["pool_objs"][n], fall=1.5)
+                           for i, (n, x, ox, top, watts) in enumerate(((k + 1, b - 0.10, POOLS[k + 1][0], 0.12, 1.6),
+                                                                        (k, a + 0.10, POOLS[k][0], 0.08, 0.7)))])
     # the spill lights the floor and the objects, never the strip (it is its own light)
     st.link_lights([kk for ks in S["kicks"] for kk in ks], exclude=S["segments"], tag="line_spill")
 
@@ -234,12 +247,12 @@ def backlight():
 
 # ---------------------------------------------------------------- build: the phones
 
-def _soft(name, loc, aim, size, energy, receivers, colour=st.WHITE, spread=180.0, fall=2.0):
+def _soft(name, loc, aim, size, energy, receivers, colour=st.WHITE, spread=180.0, fall=2.0, feather=1.0):
     """A soft source that shapes only `receivers` and is seen in their gloss, never in the haze or by the camera."""
     li = st.area(name, loc, aim, size, energy, colour, spread_deg=spread)
     li.visible_glossy = True
     li.visible_volume_scatter = False
-    st.soften_light(li, fall)
+    st.soften_light(li, fall, feather=feather)
     st.link_lights([li], receivers=receivers, tag=name)
     return li
 
@@ -250,20 +263,27 @@ def two_phones():
     first, _, _ = rp.standing_phone("first", (-DUO_X, 0.0, 0.0), 0.0, lit=False)
     second, disp, spill = rp.standing_phone("second", (DUO_X, 0.0, 0.0), 0.0, colour="case cobalt")
     slabs = _meshes(first) + _meshes(second)
+    spill.data.energy = 20.0
     lamp, aim = (0.0, 1.15, 3.0), (0.0, 0.90, 0.0)
     col = st.spot("duo_column", lamp, aim, 9000.0, 2 * math.degrees(math.atan(0.56 / 3.0)), 1.0, radius=0.05)
     hz = st.haze_cone("duo_haze", lamp, aim, 1.15, 0.6, 0.15, drift=2.2, clear=0.0, vary=0.75)
     air = st.haze_room("duo_air", (0.0, -0.25, 0.4), (3.0, 1.4, 0.9), 0.02)
-    # the rims: a tall strip behind and outside each phone, and one across the back above, seen in the band's round edge
-    rims = [_soft("duo_rim_l", (-0.85, 0.55, 0.34), (0.0, 0.0, 0.08), (0.10, 0.75), 260.0, slabs),
-            _soft("duo_rim_r", (0.85, 0.55, 0.34), (0.0, 0.0, 0.08), (0.10, 0.75), 260.0, slabs),
-            _soft("duo_rim_t", (0.0, 0.55, 0.75), (0.0, 0.0, 0.15), (0.9, 0.08), 170.0, slabs)]
-    floor = [bpy.data.objects["stage_floor"]]
-    gleam = _soft("duo_gleam", (0.0, 1.9, 0.42), (0.0, -0.2, 0.0), (1.3, 0.45), 6.0, floor)
-    face = _soft("duo_face", (-0.95, -2.3, 0.75), (0.0, 0.0, 0.10), (0.9, 1.2), 240.0, slabs)
-    S["phones_set"] = [o for o in slabs] + [spill, col, hz, air, gleam, face] + rims
-    S["phones_groups"] = dict(column=[col], rim_l=rims[:1], rim_r=rims[1:2], rim_t=rims[2:], gleam=[gleam], face=[face], display=[disp], spill=[spill])
-    spill.data.energy = 20.0
+    # the first phone, still dark, catches a little of the second's light on the edge that faces it
+    catch = _soft("duo_catch", (0.06, -0.10, 0.05), (-DUO_X + 0.035, -0.002, 0.07), (0.05, 0.12), 1.2, _meshes(first))
+    # the edges: a tall strip behind and outside each phone and one across the back above, seen in the case's round edge, and a
+    # soft page from the front left on its lip. Each phone has its own set: coral wants a warm light, cobalt a blue one
+    edges, faces = {}, {}
+    for who, objs in (("first", _meshes(first)), ("second", _meshes(second))):
+        edges[who] = [_soft(f"duo_{who}_l", (-0.85, 0.55, 0.34), (0.0, 0.0, 0.08), (0.10, 0.75), 260.0, objs),
+                      _soft(f"duo_{who}_r", (0.85, 0.55, 0.34), (0.0, 0.0, 0.08), (0.10, 0.75), 260.0, objs),
+                      _soft(f"duo_{who}_t", (0.0, 0.55, 0.75), (0.0, 0.0, 0.15), (0.9, 0.08), 170.0, objs)]
+        faces[who] = [_soft(f"duo_{who}_face", (-0.95, -2.3, 0.75), (0.0, 0.0, 0.10), (0.9, 1.2), 240.0, objs)]
+    gleam = _soft("duo_gleam", (0.0, 1.9, 0.42), (0.0, -0.2, 0.0), (1.95, 0.6), 12.0, [bpy.data.objects["stage_floor"]], feather=2.2)
+    beam, veil = beams(col), beams(spill)
+    S["fog"] += [hz, air]
+    S["phones_set"] = slabs + [spill, col, hz, air, gleam, catch] + beam + veil + [o for d in (edges, faces) for v in d.values() for o in v]
+    S["phones_groups"] = dict(column=[col], haze=beam, edge_l=edges["first"], edge_r=edges["second"], face_l=faces["first"],
+                              face_r=faces["second"], gleam=[gleam], display=[disp], spill=[spill], veil=veil, catch=[catch])
 
 
 def one_phone():
@@ -286,12 +306,51 @@ def one_phone():
             _soft("solo_rim_t", (0.05, 0.65, 0.80), (0.0, 0.0, 0.15), (0.5, 0.08), 60.0, slab),
             _soft("solo_band", (band[0] * 1.5, band[1] * 1.5, 0.30), (0.0, 0.0, 0.08), (0.16, 0.9), 40.0, slab)]
     floor = [bpy.data.objects["stage_floor"]]
-    gleam = _soft("solo_gleam", (0.0, 2.2, 0.55), (0.0, -0.2, 0.0), (1.6, 0.5), 8.0, floor)
+    gleam = _soft("solo_gleam", (0.0, 2.2, 0.55), (0.0, -0.2, 0.0), (2.4, 0.68), 16.0, floor, feather=2.2)
     face = _soft("solo_face", (glass[0] * 1.6, glass[1] * 1.6, 0.62), (0.0, 0.0, 0.08), (0.9, 1.0), 10.0, slab, fall=1.0)
-    S["phone_one_set"] = slab + [spill, top, hot, hz, air, gleam, face] + rims
-    S["phone_one_groups"] = dict(pool=[top, hot], rim=rims, gleam=[gleam], face=[face], display=[disp], spill=[spill])
-    S["alone"] = slab
     spill.data.energy = 20.0
+    beam, veil = beams(top, hot), beams(spill)
+    S["fog"] += [hz, air]
+    S["phone_one_set"] = slab + [spill, top, hot, hz, air, gleam, face] + rims + beam + veil
+    S["phone_one_groups"] = dict(pool=[top, hot], haze=beam, rim=rims, gleam=[gleam], face=[face], display=[disp], spill=[spill], veil=veil)
+    S["alone"] = slab
+    clock(spill)
+
+
+def clock(spill):
+    """The two times as solid letters on the floor behind the phone, and the lights that are theirs alone. They stand in the
+    frames named `_word` only. The lights: the lit boards at their feet, a strip along each half (the feet are brightest and
+    the faces fall off upward); the phone's own glow, strongest on the letters next to it; a weak even page from the front, so
+    that every letter reads; and a thin light over their tops from behind."""
+    C, lac = CLOCK, st.lacquer()
+    a, h = math.radians(C["toe"]), C["size"]
+
+    def at(side, along, before):
+        """A floor point of a half: `along` metres out from its inner end, `before` metres in front of its faces."""
+        d = before + C["depth"] * h / 2
+        return (side * (C["gap"] / 2 + along * math.cos(a) - d * math.sin(a)), C["back"] - along * math.sin(a) - d * math.cos(a))
+
+    def half(name, text, side):
+        w = lettering.width(text, h)
+        centre = (side * (C["gap"] / 2 + w / 2 * math.cos(a)), C["back"] - w / 2 * math.sin(a))
+        return lettering.standing(f"clock_{name}", [(text, h, 0.0)], centre, -side * C["toe"], lambda x, y: 0.0, depth=C["depth"],
+                                  bevel=C["bevel"], material=lac, sink=0.005, tilt=0.5)
+    S["clock"] = dict({k: half(k, t, -1) for k, t in TIMES.items()}, pm=half("pm", "PM", 1))
+    letters = [o for ps in S["clock"].values() for o in ps]
+    # the display faces to the front right: straight from it only the outer half of the last letter would be lit
+    st.link_lights([spill], exclude=letters, tag="solo_spill")
+
+    def strip(name, side, length, wide, watts):
+        x, y = at(side, length / 2, 0.004 + wide / 2)
+        li = _soft(name, (x, y, 0.0015), (x, y, 1.0), (length, wide), watts, letters)
+        li.rotation_euler = (math.pi, 0.0, -side * a)
+        return li
+    y = C["back"] - C["depth"] * h / 2
+    S["clock_groups"] = dict(
+        w_foot=[strip("clock_foot_l", -1, 0.34, 0.036, 0.9), strip("clock_foot_r", 1, 0.22, 0.036, 0.6)],
+        w_glow=[_soft("clock_glow", (0.0, y - 0.050, 0.030), (0.0, y, 0.030), (0.07, 0.06), 0.35, letters)],
+        w_face=[_soft("clock_face", (0.0, -0.90, 0.25), (0.0, y, 0.03), (0.9, 0.25), 17.0, letters)],
+        w_rim=[_soft("clock_rim", (0.0, 0.62, 0.42), (0.0, y, 0.05), (1.0, 0.10), 60.0, letters)])
 
 
 # ---------------------------------------------------------------- frames, layers, states
@@ -308,16 +367,23 @@ def which_camera():
     return None
 
 
-def set_frame(frame):
-    """Show one set, hide the others, and put each of its lights in its light group."""
+def set_frame(frame, word=None):
+    """Show one set, hide the others, and put each of its lights in its light group. `word`: the time that stands in the
+    frame ("on", "off" or None)."""
     vl = bpy.context.view_layer
-    for g in list(vl.lightgroups):
-        vl.lightgroups.remove(g)
+    for grp in list(vl.lightgroups):
+        vl.lightgroups.remove(grp)
     for f in ("chain", "phones", "phone_one"):
         for o in S[f"{f}_set"]:
             o.hide_render = f != frame or o.name == "screen_phone"
-    for n, objs in S[f"{frame}_groups"].items():
+    for k, parts in S["clock"].items():
+        lettering.show(parts, word is not None and k in (word, "pm"))
+    for lamps in S["clock_groups"].values():
+        for li in lamps:
+            li.hide_render = word is None
+    for n, objs in {**S[f"{frame}_groups"], **(S["clock_groups"] if word else {})}.items():
         ll.group(n, *objs)
+    vl.update()
 
 
 def apply_camera(name):
@@ -327,9 +393,6 @@ def apply_camera(name):
     cam = sc.camera
     cam.data.clip_start, cam.data.clip_end = 0.02, 200.0
     cam.data.shift_x, cam.data.shift_y = cfg.get("shift", (0.0, 0.0))
-    sc.cycles.sample_clamp_indirect = 3.0
-    sc.cycles.blur_glossy = 0.4
-    sc.cycles.seed = 7
     bpy.context.view_layer.update()
 
 
@@ -339,52 +402,132 @@ def state_of(name):
     return cfg["state"] or env[cfg["frame"]]
 
 
-def mix(name):
-    """The gains and the amber gains of a camera's state."""
-    frame, state = CAMERAS[name]["frame"], state_of(name)
-    m = MIX[frame]
-    if frame != "chain":
-        on = state in ("01", "on")
-        return dict(m["gains"]), (dict(m["signal"]) if on else {})
-    gains = {f"pool{i}": g(POOL[i], m["on"][i] * (1.0 if state[i] == "1" else m["standby"])) for i in range(4)}
-    gains["far"] = m["far"]
-    gains["laptop"] = m["laptop"] if state[3] == "1" else 0.0
-    signal = {}
-    if state[0] == "1":
-        signal.update(display=m["display"], halo=m["halo"])
-    for k in range(3):
-        if seg_lit(state, k):
-            signal.update({f"strip{k}": m["strip"][k], f"spill{k}": m["spill"][k]})
-    return gains, signal
+def _render(out, samples=64, res=(1920, 1080), exposure=EXPOSURE, world=0.0, noise_threshold=0.03):
+    """setkit.render with this stage's sampling (the layers are denoised one by one, by light_layers)."""
+    sc = bpy.context.scene
+    if sc.world is None:
+        sc.world = bpy.data.worlds.new("void")
+    sc.world.use_nodes = True
+    sc.world.node_tree.nodes["Background"].inputs[1].default_value = world
+    cy = sc.cycles
+    cy.device, cy.samples, cy.seed = "CPU", samples, 7
+    cy.use_adaptive_sampling, cy.adaptive_threshold = True, noise_threshold
+    cy.use_denoising = False
+    cy.max_bounces, cy.volume_bounces = 6, 0
+    cy.sample_clamp_indirect, cy.blur_glossy = 3.0, 0.4
+    sc.render.resolution_x, sc.render.resolution_y = res
+    sc.view_settings.view_transform = "AgX"
+    sc.view_settings.exposure = exposure
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.filepath = out
+    t0 = time.time()
+    bpy.ops.render.render(write_still=True)
+    print(f"RENDER {res[0]}x{res[1]} {samples} samples: {time.time() - t0:.1f} s", flush=True)
 
 
-def air(ends, rows):
-    """The colour of the dark, row by row: `ends` = (top, foot), as a column that light_layers.develop adds to the frame."""
-    t = np.linspace(0.0, 1.0, rows, dtype=np.float32)[:, None, None]
-    t = t * t * (3.0 - 2.0 * t)
-    return (1.0 - t) * np.array(ends[0], np.float32) + t * np.array(ends[1], np.float32)
+def distance(res, samples=24):
+    """How far everything the lens sees is, 0..1 over mx.MIST_M: by it relay_void_mix lays the colour of the dark. A quick
+    render of its own with the haze left out, because light scattered in it leaves the pass noisy. None if it fails."""
+    sc, vl = bpy.context.scene, bpy.context.view_layer
+    cy, ms = sc.cycles, sc.world.mist_settings
+    ms.start, ms.depth, ms.falloff = 0.0, mx.MIST_M, "LINEAR"
+    blank = bpy.data.materials.new("no light")          # nothing to shade and nothing to light: only the rays from the lens
+    blank.use_nodes = True
+    nt = blank.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Strength"].default_value = 0.0
+    nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    fog = [o for o in S["fog"] if not o.hide_render]
+    before = sc.compositing_node_group, cy.samples, cy.use_adaptive_sampling, vl.cycles.denoising_store_passes
+    tmp = tempfile.mkdtemp(prefix="mist_", dir=os.environ.get("LAYERS_TMP") or None)
+    tree = bpy.data.node_groups.new("distance", "CompositorNodeTree")
+    t0 = time.time()
+    try:
+        for o in fog:
+            o.hide_render = True
+        vl.material_override, vl.cycles.denoising_store_passes = blank, False
+        cy.samples, cy.use_adaptive_sampling = samples, False
+        tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        rl = tree.nodes.new("CompositorNodeRLayers")
+        rl.scene = sc
+        tree.links.new(rl.outputs["Image"], tree.nodes.new("NodeGroupOutput").inputs["Image"])
+        wr = tree.nodes.new("CompositorNodeOutputFile")
+        wr.format.media_type = "IMAGE"
+        wr.format.file_format, wr.format.color_mode, wr.format.color_depth = "OPEN_EXR", "RGB", "16"
+        wr.file_output_items.clear()
+        wr.directory, wr.file_name = tmp, "m_"
+        tree.links.new(rl.outputs["Mist"], wr.inputs[wr.file_output_items.new("RGBA", "mist").name])
+        sc.compositing_node_group = tree
+        sc.render.filepath = os.path.join(tmp, "plate.png")
+        bpy.ops.render.render(write_still=True)
+        exr = [os.path.join(d, f) for d, _, fs in os.walk(tmp) for f in fs if f.endswith(".exr")]
+        if len(exr) != 1:
+            print(f"RELAY no distance pass ({exr}): the dark is laid by height in the frame instead", flush=True)
+            return None
+        print(f"RELAY distances in {time.time() - t0:.1f} s", flush=True)
+        return np.clip(np.nan_to_num(ll._exr_to_array(exr[0], res), nan=1.0), 0.0, 1.0)[..., :1]
+    finally:
+        for o in fog:
+            o.hide_render = False
+        vl.material_override = None
+        sc.compositing_node_group, cy.samples, cy.use_adaptive_sampling, vl.cycles.denoising_store_passes = before
+        bpy.data.node_groups.remove(tree)
+        bpy.data.materials.remove(blank)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _share(objs, res):
+    """The box round some objects in the frame, as fractions of it."""
+    b = _bbox_px(bpy.context.scene, objs, res)
+    return np.array((b[0] / res[0], b[1] / res[1], b[2] / res[0], b[3] / res[1]), np.float32)
+
+
+def layers_of(frame, word, samples, res, exposure, noise):
+    """A frame's layers: from this process, from LAYERS_DIR, or rendered now (and kept in both)."""
+    key = (frame, word, samples, tuple(res), noise)
+    if key in CACHE:
+        return CACHE[key]
+    stem, path = f"relay_void_{frame}{'_' + word if word else ''}_{res[0]}_", None
+    if os.environ.get("LAYERS_DIR"):
+        path = os.path.join(os.environ["LAYERS_DIR"], stem + mx.signature(SOURCE_MARK, samples, tuple(res), noise) + ".npz")
+        if os.path.exists(path):
+            print(f"RELAY the layers of {os.path.basename(path)}: no render", flush=True)
+            CACHE[key] = mx.kept(path)
+            return CACHE[key]
+    set_frame(frame, word)
+    layers = ll.render_layers(_render, samples, res, exposure=exposure, noise_threshold=noise)
+    far = distance(res)
+    if far is not None:
+        layers["mist"] = far
+    if word:
+        layers["_letters"] = _share(S["clock"][word] + S["clock"]["pm"], res)
+        layers["_phone"] = _share(S["alone"], res)
+    CACHE[key] = mx.half(layers)
+    if path:
+        for old in glob.glob(os.path.join(os.environ["LAYERS_DIR"], stem + "*.npz")):       # of an earlier build: of no use now
+            if len(os.path.basename(old)) == len(os.path.basename(path)):
+                os.remove(old)
+        mx.keep(path, layers)
+    return CACHE[key]
 
 
 def install_hook():
     orig = getattr(sk.render, "_orig", sk.render)
 
-    def render(out, samples=64, res=(1920, 1080), exposure=EXPOSURE, **kw):
+    def render(out, samples=64, res=(1920, 1080), exposure=EXPOSURE, noise_threshold=None, **kw):
         name = which_camera()
-        cfg = CAMERAS[name]
-        key = (cfg["frame"], tuple(cfg["loc"]), tuple(cfg["aim"]), cfg["lens"], samples, tuple(res))
+        cfg, state = CAMERAS[name], state_of(name)
+        noise = (0.015 if res[0] >= 1280 else 0.03) if noise_threshold is None else noise_threshold
         apply_camera(name)
-        if key not in CACHE:
-            CACHE.clear()
-            kw.setdefault("noise_threshold", 0.015 if res[0] >= 1280 else 0.03)
-            CACHE[key] = ll.render_layers(orig, samples, res, exposure=exposure, world=0.0,
-                                          keep=f"relay_void_{cfg['frame']}_{res[0]}", **kw)
-        gains, signal = mix(name)
-        print(f"RELAY {name}: state {state_of(name)}, amber {sorted(signal) or 'none'}", flush=True)
-        look = {k: v for k, v in MIX[cfg["frame"]].items() if k == "glow"}
-        layers = CACHE[key]
-        if "dark_glass" in MIX[cfg["frame"]]:
-            layers = ll.dark_glass(layers, "display", MIX[cfg["frame"]]["dark_glass"])
-        ll.develop(layers, gains, exposure, out, signal, world=air(MIX[cfg["frame"]]["air"], res[1]), **look)
+        for key in [k for k in CACHE if k[0] != cfg["frame"]]:
+            del CACHE[key]
+        layers, word = layers_of(cfg["frame"], None, samples, res, exposure, noise), None
+        if cfg.get("word"):
+            word = state
+            layers = mx.stand(layers, layers_of(cfg["frame"], word, samples, res, exposure, noise))
+        set_frame(cfg["frame"], word)           # the scene as the picture shows it, for frame_metadata
+        mx.develop(layers, cfg["frame"], state, word, out, exposure, mx.horizon(cfg, res))
     render._orig = orig
     sk.render = render
 
@@ -404,18 +547,20 @@ def build(cast=True):
     # haze is seen, never mirrored: the bright beam above the phone washed its glossy display to tan (V1 preview 1)
     for h in S["haze"] + [room]:
         h.visible_glossy = False
+    S["fog"] = S["haze"] + [room]
     S["chain_set"] = [o for o in bpy.data.objects if o not in first and o is not floor]
-    S["spots"][2].append(S["handset_display"])          # the handset's display glows with its pool
-    S["chain_groups"] = dict({f"pool{i}": S["spots"][i] for i in range(4)}, far=[S["far"]], display=[S["display"]],
-                             halo=[S["phone_light"], S["phone_halo"]], laptop=[S["screen_laptop"], S["laptop_light"]],
-                             **{f"strip{k}": [S["segments"][k]] for k in range(3)},
-                             **{f"spill{k}": S["kicks"][k] for k in range(3)})
+    S["chain_groups"] = dict({f"pool{i}": S["spots"][i] for i in range(4)}, **{f"haze{i}": S["beams"][i] for i in range(4)},
+                             far=[S["far"]], display=[S["display"]], halo=[S["phone_light"], S["phone_halo"]],
+                             dial=[S["handset_display"]], laptop=[S["screen_laptop"], S["laptop_light"]],
+                             **{f"strip{k}": [S["segments"][k]] for k in range(3)}, **{f"spill{k}": S["kicks"][k] for k in range(3)},
+                             **{f"edge{k}": S["edges"][k] for k in range(3)})
     two_phones()
     one_phone()
     for n, p in FOCUS.items():
         e = bpy.data.objects.new(n, None)
         bpy.context.scene.collection.objects.link(e)
         e.location = p
+    bpy.context.view_layer.use_pass_mist = True
     install_hook()
 
 
@@ -511,7 +656,11 @@ def clear_area(scene, res):
 
 def frame_metadata(name, scene, resolution):
     if name.startswith("phone_one"):
-        return clear_area(scene, resolution)
+        meta = clear_area(scene, resolution)
+        if CAMERAS[name].get("word"):
+            meta["word"] = TIMES[state_of(name)] + " PM"
+            meta["word_box_px"] = _bbox_px(scene, S["clock"][state_of(name)] + S["clock"]["pm"], resolution)
+        return meta
     if name.startswith("line"):
         w = words(scene, resolution)
         meta = sk.screen_frame_metadata(name, scene, resolution, bpy.data.objects["screen_phone"])

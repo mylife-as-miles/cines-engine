@@ -164,6 +164,27 @@ def emit(name, rgb, strength, sampling="AUTO"):
     return m
 
 
+def halo(name, rgb, strength):
+    """The dusty air round a lamp: a card (radius 1 in its own XY, turned to the camera by the stage) that only adds
+    light, falling off smoothly to nothing at its rim."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    ln = _n(nt, "ShaderNodeVectorMath", operation="LENGTH")
+    _link(nt, _n(nt, "ShaderNodeTexCoord").outputs["Object"], ln.inputs[0])
+    f = _math(nt, "MAXIMUM", _math(nt, "SUBTRACT", 1.0, ln.outputs["Value"]), 0.0)
+    f = _math(nt, "ADD", _math(nt, "MULTIPLY", _math(nt, "POWER", f, 2.6), 0.30), _math(nt, "MULTIPLY", _math(nt, "POWER", f, 14.0), 0.70))
+    em, tr, ad = _n(nt, "ShaderNodeEmission"), _n(nt, "ShaderNodeBsdfTransparent"), _n(nt, "ShaderNodeAddShader")
+    em.inputs["Color"].default_value = (*rgb, 1.0)
+    _link(nt, _math(nt, "MULTIPLY", f, strength), em.inputs["Strength"])
+    _link(nt, em.outputs[0], ad.inputs[0])
+    _link(nt, tr.outputs[0], ad.inputs[1])
+    _link(nt, ad.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    m.cycles.emission_sampling = "NONE"
+    return m
+
+
 def _wn(nt, a, b, c=0.0):
     """White noise of up to three numbers (sockets or floats): one random value per integer cell."""
     cc = _n(nt, "ShaderNodeCombineXYZ")
@@ -624,6 +645,9 @@ def asphalt(name="asphalt"):
     line = _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", ay, 3.0)), 0.05, 0.062, 1.0, 0.0)
     wear = _maprange(nt, _noise(nt, o, 2.5, 4.0, 0.65, mapping=(0.4, 4.0, 4.0)), 0.42, 0.62, 0.0, 1.0)
     col = _mix(nt, _math(nt, "MULTIPLY", line, _math(nt, "MULTIPLY", wear, 0.7)), col, (0.66, 0.62, 0.50))
+    # dirt off the drive, carried out and run along the road in both lanes round its mouth and under the lamp
+    far = _math(nt, "ADD", _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", x, 16.0)), _math(nt, "MULTIPLY", _noise(nt, o, 0.6, 4.0, 0.65, mapping=(0.35, 1.6, 1.0)), 14.0))
+    col = _mix(nt, _maprange(nt, far, 9.0, 23.0, 0.62, 0.0), col, (0.215, 0.150, 0.098))
     crum = _maprange(nt, _math(nt, "ADD", ay, _math(nt, "MULTIPLY", _noise(nt, o, 3.0, 4.0, 0.7), 0.35)), 3.22, 3.42, 0.0, 1.0)
     crum = _math(nt, "MULTIPLY", crum, _maprange(nt, _noise(nt, o, 9.0, 3.0, 0.6), 0.3, 0.55, 0.3, 1.0))
     col = _mix(nt, crum, col, (0.29, 0.165, 0.100))
@@ -869,8 +893,8 @@ def hills_haze(m, fog_rgb, k_top, k_foot, z_foot, z_top):
 
 def haze_group():
     """Aerial perspective without a volume, one node group for every surface: camera rays fade toward the air's colour
-    with distance, f = k (1 - exp(-(d - d0) / dd)). Nothing nearer than d0 (the road_far lens to the house) changes, so
-    the house stands clear of the hazed valley behind it. Light bounces are untouched. set_time() sets the air."""
+    with distance, f = k (1 - exp(-(d - d0) / dd)). Nothing nearer than d0 (for road_far, the lens to the house) changes,
+    so the house stands clear of the hazed valley behind it. Light bounces are untouched. set_time() sets the air."""
     g = bpy.data.node_groups.get("house air")
     if g is not None:
         return g
@@ -879,7 +903,9 @@ def haze_group():
     g.interface.new_socket(name="Surface", in_out="OUTPUT", socket_type="NodeSocketShader")
     gi, go = g.nodes.new("NodeGroupInput"), g.nodes.new("NodeGroupOutput")
     lp = _n(g, "ShaderNodeLightPath")
-    d = _math(g, "MAXIMUM", _math(g, "SUBTRACT", lp.outputs["Ray Length"], 900.0), 0.0)
+    d0 = _n(g, "ShaderNodeValue", name="air_d0")
+    d0.outputs[0].default_value = 900.0
+    d = _math(g, "MAXIMUM", _math(g, "SUBTRACT", lp.outputs["Ray Length"], d0.outputs[0]), 0.0)
     e = _math(g, "EXPONENT", _math(g, "DIVIDE", d, -1600.0))
     k = _n(g, "ShaderNodeValue", name="air_k")
     k.outputs[0].default_value = 0.9
@@ -893,7 +919,7 @@ def haze_group():
     return g
 
 
-NO_HAZE = ("street lens", "far window", "far lamp", "bar white", "bar blue", "basement glass", "phone screen")
+NO_HAZE = ("street lens", "lamp halo", "far window", "far lamp", "bar white", "bar blue", "basement glass", "phone screen")
 
 
 def haze_all():
@@ -923,9 +949,10 @@ AIR = {
 }
 
 
-def set_time(time):
+def set_time(time, air_from=900.0):
     (rgb, k), layers = AIR[time]
     g = haze_group()
+    g.nodes["air_d0"].outputs[0].default_value = air_from
     g.nodes["air_rgb"].inputs["Color"].default_value = (*rgb, 1)
     g.nodes["air_k"].outputs[0].default_value = k
     for i, c in enumerate(layers):
@@ -956,26 +983,26 @@ SKY = {
         dome=((0.115, 0.235, 0.52), (0.2, 0.29, 0.42), (0.16, 0.13, 0.1))),
     # a clear teal-blue night with a low moon behind the camera: thin moonlit cloud, stars, a paler band on the hills
     "night": dict(
-        ramp=[(0, (0.0522, 0.159, 0.2413)), (0.03, (0.0395, 0.1136, 0.2086)), (0.1, (0.0242, 0.0694, 0.1371)), (0.24, (0.014, 0.041, 0.0866)), (0.48, (0.008, 0.0232, 0.0542)), (0.85, (0.0057, 0.0137, 0.0336))],
+        ramp=[(0, (0.078, 0.222, 0.326)), (0.03, (0.057, 0.163, 0.280)), (0.1, (0.036, 0.103, 0.196)), (0.24, (0.0185, 0.054, 0.113)), (0.48, (0.0095, 0.0275, 0.064)), (0.85, (0.0057, 0.0137, 0.0336))],
         sun=MOON_DIR,
-        low=((0.0852, 0.2526, 0.3385), 0.035, 0.25, 0.25),
+        low=((0.140, 0.360, 0.445), 0.040, 0.25, 0.30),
         glow=None,
         milk=((0.0452, 0.1071, 0.2287), (0.45, -0.55, 0.7), 0.22, 0.16),
-        streaks=dict(k=0.42, scale=1.0, lo=0.48, hi=0.78, rgb=(0.1323, 0.3367, 0.5647), seed=(8.2, 4.9, 0), turn=-15, stretch=0.3),
-        heaps=dict(k=0.9, scale=3.4, flat=3.2, lo=0.56, hi=0.68, lit=(0.1787, 0.4817, 0.788), shade=(0.0258, 0.0615, 0.1154), z0=(0.02, 0.08), z1=(0.16, 0.34), seed=(5.5, 2.2, 2.9)),
+        streaks=dict(k=0.50, scale=1.0, lo=0.47, hi=0.76, rgb=(0.200, 0.470, 0.760), seed=(8.2, 4.9, 0), turn=-15, stretch=0.3),
+        heaps=dict(k=0.92, scale=3.4, flat=3.2, lo=0.535, hi=0.66, lit=(0.440, 0.900, 1.280), shade=(0.0258, 0.0615, 0.1154), z0=(0.02, 0.08), z1=(0.16, 0.34), seed=(5.5, 2.2, 2.9)),
         stars=1.2,
-        dome=((0.01, 0.036, 0.082), (0.016, 0.05, 0.085), (0.012, 0.012, 0.012))),
+        dome=((0.014, 0.052, 0.122), (0.022, 0.070, 0.124), (0.014, 0.014, 0.015))),
     # the same night down the 135 mm lens, which sees only the lowest eight degrees of it: the same colours, closed up
     "road_far": dict(
-        ramp=[(0, (0.0619, 0.193, 0.2926)), (0.012, (0.0467, 0.1327, 0.2266)), (0.04, (0.0279, 0.0801, 0.1615)), (0.09, (0.0152, 0.0462, 0.1076)), (0.15, (0.0093, 0.0263, 0.0688)), (0.5, (0.0057, 0.0137, 0.0336))],
+        ramp=[(0, (0.074, 0.215, 0.318)), (0.012, (0.055, 0.153, 0.256)), (0.04, (0.034, 0.096, 0.186)), (0.09, (0.0152, 0.0462, 0.1076)), (0.15, (0.0093, 0.0263, 0.0688)), (0.5, (0.0057, 0.0137, 0.0336))],
         sun=MOON_DIR,
         low=((0.0991, 0.2935, 0.4045), 0.01, 0.25, 0.2),
         glow=None,
         milk=((0.0452, 0.1071, 0.2287), (0.45, -0.55, 0.7), 0.22, 0.16),
         streaks=dict(k=0.0, scale=1.0, lo=0.48, hi=0.78, rgb=(0.1323, 0.3367, 0.5647), seed=(8.2, 4.9, 0), turn=-15, stretch=0.3),
-        heaps=dict(k=0.8, scale=13, flat=3.6, lo=0.55, hi=0.67, lit=(0.1787, 0.4817, 0.788), shade=(0.0258, 0.0615, 0.1154), z0=(0.012, 0.035), z1=(0.085, 0.14), seed=(1.5, 2.2, 2.9)),
+        heaps=dict(k=0.9, scale=13, flat=3.6, lo=0.535, hi=0.655, lit=(0.440, 0.900, 1.280), shade=(0.0258, 0.0615, 0.1154), z0=(0.012, 0.035), z1=(0.085, 0.14), seed=(1.5, 2.2, 2.9)),
         stars=1.2,
-        dome=((0.01, 0.036, 0.082), (0.016, 0.05, 0.085), (0.012, 0.012, 0.012)),
+        dome=((0.014, 0.052, 0.122), (0.022, 0.070, 0.124), (0.014, 0.014, 0.015)),
         stars_from=(0.02, 0.09)),
 }
 
@@ -986,7 +1013,7 @@ def build_world(world, time, camera=None, star_r=0.0007):
 
 # ---------------------------------------------------------------- all of them
 AMBER = (1.0, 0.30, 0.03)            # the signal: the film's one deep orange, only in the AMBER=1 frames
-LAMP = (1.0, 0.74, 0.44)             # the streetlamp: an old lamp's pale gold, never the signal's orange
+LAMP = (1.0, 0.79, 0.52)             # the streetlamps: an old lamp's pale gold, never the signal's orange
 FRONT_WINDOWS = [("x", 0.4, 1.6, 1.6, "front"), ("x", 3.7, 4.9, 1.6, "front"),
                  ("y", 15.0, 16.2, 1.6, "left"), ("y", 16.4, 17.6, 1.6, "right")]
 
@@ -1013,6 +1040,8 @@ def materials():
     M["tpost"] = pbr("t-post steel", (0.075, 0.120, 0.075), rough=(0.45, 0.7), metal=0.4, nscale=20.0, cvar=0.35)
     M["wire"] = pbr("fence wire", (0.46, 0.38, 0.30), rough=(0.18, 0.3), metal=1.0, nscale=30.0)
     M["line"] = pbr("power line", (0.030, 0.034, 0.046), rough=(0.4, 0.5), metal=0.5, nscale=30.0)
+    M["line_moon"] = pbr("power line in the moon", (0.42, 0.50, 0.62), rough=(0.35, 0.45), metal=0.25, nscale=30.0)
+    M["ridge"] = pbr("ridge flashing", (0.47, 0.52, 0.56), rough=(0.38, 0.52), nscale=3.0, cvar=0.18)
     M["insulator"] = pbr("insulator", (0.13, 0.30, 0.31), rough=(0.1, 0.2), nscale=30.0)
     M["galv"] = pbr("galvanised", (0.40, 0.42, 0.43), rough=(0.38, 0.55), metal=1.0, nscale=12.0, cvar=0.2)
     M["dark_metal"] = pbr("dark metal", (0.062, 0.040, 0.030), rough=(0.4, 0.6), metal=0.5, nscale=12.0, cvar=0.35)
@@ -1025,7 +1054,7 @@ def materials():
     # sagebrush is silver green: lighter than the dirt's dark patches, so it never reads as holes in the ground
     M["sage"] = shrub("sage", (0.150, 0.195, 0.125), (0.375, 0.430, 0.315), translucent=0.12)
     M["sage_far"] = shrub("sage far", (0.150, 0.180, 0.110), (0.345, 0.375, 0.250), translucent=0.1, leaf=25.0)
-    M["rabbit_far"] = shrub("rabbitbrush far", (0.30, 0.225, 0.055), (0.66, 0.44, 0.085), translucent=0.1, leaf=25.0)
+    M["rabbit_far"] = shrub("rabbitbrush far", (0.25, 0.200, 0.080), (0.47, 0.350, 0.130), translucent=0.1, leaf=25.0)
     M["juniper"] = shrub("juniper", (0.028, 0.055, 0.026), (0.075, 0.125, 0.055), translucent=0.0, leaf=8.0)
     M["stone"] = stone()
     M["pane"] = pbr("dark pane", (0.008, 0.013, 0.020), rough=(0.04, 0.1), nscale=1.5, cvar=0.2, spec=0.9)
@@ -1050,7 +1079,8 @@ def materials():
     M["bar_blue"] = light_bar("bar blue", (0.08, 0.28, 1.0), 70.0)
     M["bar_housing"] = pbr("bar housing", (0.02, 0.02, 0.022), rough=(0.3, 0.4), nscale=10.0)
     # lamps
-    M["streetlens"] = emit("street lens", LAMP, 90.0, sampling="FRONT")
+    M["streetlens"] = emit("street lens", LAMP, 5.0, sampling="NONE")                       # the light itself is a lamp object
+    M["halo"] = halo("lamp halo", LAMP, 1.1)
     M["porch_globe"] = pbr("porch globe off", (0.52, 0.47, 0.36), rough=(0.15, 0.25), nscale=10.0, spec=0.7)
     # neighbours, lot dressing
     M["mobile"] = ribbed_metal("mobile home skin", (0.30, 0.52, 0.50), pitch=0.1, axis="z", rough=(0.45, 0.6), metal=0.2)

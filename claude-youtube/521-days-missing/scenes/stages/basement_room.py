@@ -19,6 +19,10 @@ Cameras (beat):
               corners in color_phone_*.corners.json
   phone_dark, phone_on, phone_signal   the same camera with the state in its name, so one build renders all; phone_signal is
               phone_on with the light on the wool in the film's orange (the display itself stays white for the compositor)
+  phone_close_dark, phone_close_on, phone_close_signal   05.02: the same phone and wool from near, low and oblique, for the
+              sign that stands up out of the glass (gfx3/shots_phone.py mixes the three pixel by pixel): the phone turned a
+              little, its display 0.40 of the frame's width; the display and its halo are those of phone_on and phone_signal. One
+              camera, seed and set-up for all three (basement_room_close.py); corners in color_phone_close_*.corners.json
   call        01.02, 07.03, 07.06, and the right half of split_frame "ends": she sits on the slab, seen from behind over
               her right shoulder, 0.30 of the frame's height, hood down, head bowed over the phone her body hides. Its
               orange edges her hair, shoulder, sleeve and knee and just reaches the slab and the crate before her. Output color_call
@@ -27,10 +31,11 @@ Cameras (beat):
               moonlight lying across it; no figure, no phone, no crate, nothing orange. Output color_wall
 
     <bpy python> -I scenes/shoot.py -- basement_room phone_dark,phone_on,phone_signal,call,call_wide,wall out/stages/basement_room/color.png --res 1600x900 --spp 24 --noise-threshold 0.03 --deliver 1920x1080
+    python3 tools/room_queue.py add 1 basement_room phone_close_dark,phone_close_on,phone_close_signal out/stages/basement_room/color.png --res 2560x1440 --spp 24 --noise-threshold 0.03
 
 The teen is cast_link's ("teen", "sit_floor"), never re-posed; both cameras that see her are about 150 degrees off her
 front, checked in build(). The moon stands where each frame wants its patch (LIGHT), so call and wall are different hours of
-the night. Geometry: basement_room_set.py; materials: basement_room_mats.py.
+the night. Geometry: basement_room_set.py; materials: basement_room_mats.py; the close camera's own set-up: basement_room_close.py.
 """
 import math
 import os
@@ -45,6 +50,7 @@ from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import setkit as sk  # noqa: E402
+import basement_room_close as cl  # noqa: E402
 import basement_room_mats as mt  # noqa: E402
 import basement_room_set as st  # noqa: E402
 
@@ -90,11 +96,16 @@ def _phone_camera():
 
 _pl, _pa = _phone_camera()
 _phone = dict(loc=tuple(_pl), aim=tuple(_pa), lens=50, focus="screen_phone", fstop=5.6, exposure=-0.6)
+_cl, _ca = cl.camera(st.blanket_world(*st.PHONE_LOCAL, st.DISPLAY_Z))
+_close = dict(loc=_cl, aim=_ca, lens=cl.LENS, focus="screen_phone", fstop=16.0, exposure=-0.6, close=True)
 CAMERAS = {
     "phone": dict(_phone, state=PHONE, beat="05.02, 05.03 at the PHONE dial"),
     "phone_dark": dict(_phone, state="dark", beat="05.03: black glass"),
     "phone_on": dict(_phone, state="on", beat="05.02: lit, no signal yet: a white glow, for gfx/phone_status.html noservice"),
     "phone_signal": dict(_phone, state="signal", beat="05.02: the signal is there: its orange on the wool, for phone_status connected"),
+    "phone_close_dark": dict(_close, state="dark", beat="05.02: black glass, the window in it"),
+    "phone_close_on": dict(_close, state="on", beat="05.02: a white display, a cool light on the wool"),
+    "phone_close_signal": dict(_close, state="signal", beat="05.02: a white display, the film's orange on the wool"),
     "call": dict(loc=behind(210, 4.4, 0.95), aim=(-0.42, -0.2, 0.93), lens=35, focus="focus_teen", fstop=2.8,
                  beat="01.02, 07.03, 07.06, 07.07 (split right)"),
     "call_wide": dict(loc=behind(211, 5.5, 0.45), aim=(-0.55, -0.2, 0.80), lens=27, focus="focus_teen", fstop=4.0, beat="07.04"),
@@ -114,6 +125,8 @@ LIGHT = {
 }
 for _k in ("phone_dark", "phone_on", "phone_signal"):
     LIGHT[_k] = LIGHT["phone"]
+for _k in ("phone_close_dark", "phone_close_on", "phone_close_signal"):
+    LIGHT[_k] = dict(LIGHT["phone"], rake=0.0, edge=0.0, show=("phone",))      # its lamps are basement_room_close's
 SCREEN_ON = 1.5                                  # the lit display's emission: always neutral white (the compositor multiplies it by the status page)
 SPILL = {"on": (0.30, (0.93, 0.97, 1.0)), "signal": (0.85, AMBER)}        # the light it throws on the wool (W, colour)
 G = {}
@@ -290,6 +303,12 @@ def apply_camera(name):
     spill, tint = SPILL.get(cam.get("state"), (0.0, (1.0, 1.0, 1.0)))
     on = spill > 0.0
     mt.M["phone screen"].node_tree.nodes["screen_strength"].outputs[0].default_value = SCREEN_ON if on else 0.0
+    close = cam.get("close", False)
+    if close and not cl.OBJ:
+        cl.build(st.blanket_world(*st.PHONE_LOCAL)[:2], st.OBJ, _light, _linked, GLOW_RGB, RAKE_RGB)
+    cl.show(close)
+    st.OBJ["blanket"].hide_render = close                  # (the close camera has it yarn by yarn)
+    bpy.data.objects["phone"].rotation_euler.z = P_YAW + (math.radians(cl.HEAD) if close else 0.0)
     st.OBJ["phone_light"].data.energy, G["halo"].data.energy = 0.25 * spill, spill
     st.OBJ["phone_light"].data.color = G["halo"].data.color = tint
     for o in G.get("amber", []):

@@ -2,8 +2,8 @@
 and lakes and NO words: no place names, no roads, no route, no figures, no maker's mark.
 
 The rivers, the lakes and the state lines are real (Natural Earth, public domain: gfx/data/map_region.json and
-map_detail.json, already projected to kilometres). They are laid on the sheet so that the two places the film speaks of
-fall exactly under the two pins (a turn and a scale, about 1 : 980 000). The mountains are made up in numpy: broad ranges
+map_detail.json, already projected to kilometres). They are laid on the sheet so that the two ends of what the film tells
+(Salt Lake City, and eastern Oregon) fall exactly under the two pins: a turn and a scale, about 1 : 1 000 000. The mountains are made up in numpy: broad ranges
 where the real ones stand, filled with eroded ridged noise, valleys cut along the rivers, the plain low along the Snake.
 
 fields() returns two float pictures the paper's material reads (map_table_mats.map_paper):
@@ -37,6 +37,12 @@ def _load():
 def _pts(flat):
     a = np.asarray(flat, float).reshape(-1, 2)
     return np.stack([a[:, 0], -a[:, 1]], 1)             # km, x east, y north
+
+
+def _area(p):
+    """A ring's area in square kilometres."""
+    q = np.roll(p, -1, 0)
+    return 0.5 * abs(float(np.sum(p[:, 0] * q[:, 1] - q[:, 0] * p[:, 1])))
 
 
 def _ll(lon, lat):
@@ -173,7 +179,7 @@ def _double(a, ny, nx):
 def fields(sheet_w, sheet_h, pins, nx=3200):
     """pins: {"utah": (lx, ly), "oregon": (lx, ly)} in sheet metres. Returns (A, B), rows from the bottom up."""
     reg, det = _load()
-    P = {k: np.array([reg["places"][v][0], -reg["places"][v][1]]) for k, v in (("utah", "garden_city"), ("oregon", "huntington"))}
+    P = {k: np.array([reg["places"][v][0], -reg["places"][v][1]]) for k, v in (("utah", "salt_lake_city"), ("oregon", "huntington"))}
     a, b = complex(*pins["utah"]), complex(*pins["oregon"])
     A, B = complex(*P["utah"]), complex(*P["oregon"])
     m = (b - a) / (B - A)                                # km -> sheet metres: a turn and a scale
@@ -196,7 +202,10 @@ def fields(sheet_w, sheet_h, pins, nx=3200):
     small = [(_smooth_line(_pts(l)), 0.17) for l in det["rivers"]]
     lines, offs = zip(*(big + small))
     river_h = _segments(np.full((hy, hx), FAR, np.float32), lines, to_px, hm, 10.0, offs)
-    lakes = [_pts(r) for l in reg["lakes"] for r in l["rings"]] + [_pts(l) for l in det["lakes"]]
+    # round the near pin only the one great lake is printed, the lake the string crosses: any smaller water beside the pin
+    # would draw the eye (this sheet shows the way from one place to the other, not the country round it)
+    lakes = [[_pts(r) for r in l["rings"]] for l in reg["lakes"]] + [[_pts(l)] for l in det["lakes"]]
+    lakes = [r for l in lakes if _area(l[0]) > 2000.0 or np.hypot(*(l[0].mean(0) - P["utah"])) > 330.0 for r in l]
     lakes = [np.vstack([r, r[:1]]) for r in lakes]
     # islands are rings inside rings: even-odd over all rings keeps them dry
     wet_h = _inside((hy, hx), lakes, to_px)
@@ -227,6 +236,7 @@ def fields(sheet_w, sheet_h, pins, nx=3200):
     # uplands without a name: low worn hills and benches between the ranges, so no part of the sheet is empty
     hills = np.clip(_fbm(X / 120.0 + 2.0, Y / 120.0 + 8.0, 3, 210) * 1.9 + 0.38, 0, 1)
     el = 0.19 + 0.15 * np.clip((KX + 40.0) / 420.0, -0.6, 1) + 0.12 * rolling
+    el = el + 0.16 * np.clip((-60.0 - KY) / 90.0, 0, 1) * (1.0 - 0.9 * up)     # the high desert of the south: straw and ochre
     el = el + up * (0.20 + 0.72 * rid + 0.26 * (fine - 0.4)) + hills * (0.30 * (rid - 0.35) + 0.20 * (fine - 0.4)) * (1.0 - 0.6 * up)
     # valleys along every river, flats round the lakes
     valley = np.exp(-np.maximum(river, 0) / 3.2)

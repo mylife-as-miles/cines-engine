@@ -404,9 +404,9 @@ class Panes(Kit):
         # panes: centre, yaw, half width, half thickness, half height, corner | bubbles: across, up, half width, colour, appears at
         A, M, B = s.AQUA, s.MINT, s.BLUE; S_ = SIGNAL
         s.panes = [((.42, 12.75, 1.55, .16), (.98, .085, 1.42, .19), [(-.36, 1.04, .44, A, 0), (.42, .66, .36, B, 0), (.36, .24, .46, S_, 2.36), (-.34, -.20, .48, M, 2.92), (.44, -.64, .38, S_, 3.40), (-.44, -1.06, .36, M, 3.86)]),
-                   ((2.55, 12.0, 1.95, -.60), (.60, .070, 1.08, .15), [(-.18, .62, .30, A, 0), (.16, .22, .32, M, 0), (-.20, -.20, .28, B, 0), (.20, -.62, .26, M, 0)]),
+                   ((3.05, 12.6, 1.75, -.60), (.60, .070, 1.08, .15), [(-.18, .62, .30, A, 0), (.16, .22, .32, M, 0), (-.20, -.20, .28, B, 0), (.20, -.62, .26, M, 0)]),
                    ((-1.32, 10.7, 1.20, .55), (.62, .070, 1.12, .15), [(-.20, .68, .30, M, 0), (.18, .26, .34, A, 0), (-.16, -.18, .36, A, 0), (.24, -.62, .26, B, 0)]),
-                   ((1.22, 8.5, 2.05, -.85), (.52, .065, .85, .14), [(-.12, .40, .28, M, 0), (.14, .0, .28, A, 0), (-.14, -.40, .26, B, 0)]),
+                   ((1.86, 8.3, 2.78, -.85), (.52, .065, .85, .14), [(-.12, .40, .28, M, 0), (.14, .0, .28, A, 0), (-.14, -.40, .26, B, 0)]),
                    ((-1.18, 7.2, .95, .80), (.52, .065, .90, .14), [(.10, .42, .28, A, 0), (-.12, .02, .30, M, 0), (.14, -.38, .26, A, 0)])]
 
     def begin(s, cam, t, jit, sub, dst):
@@ -427,7 +427,7 @@ class Panes(Kit):
                 if k < .05: continue
                 h1 = abs(math.sin(u * 91.7 + w * 37.1 + x * 11.3)); lit = (.16 + .55 * max(0., math.sin(t * 1.3 + h1 * 40)) ** 6) if not t0 else (1.25 if col[0] > .9 else .80) + 1.6 * math.exp(-(t - t0) * 5) + .14 * math.sin((t - t0) * 6)
                 p = np.array([x, y, z]) + ax * u * (hs[0] / .98 if hs[0] > .9 else 1.) + n * (.26 + .10 * h1) + (0, 0, w); q.append(((*p, a), (hw * k, .105 * k, .155 * k, .150 * k), (*col, lit), 1.))
-            i = max(s.iY, int(np.searchsorted(s.P[s.iY:, 1], y)) + s.iY); last = s._run(i, last, s.b); bp = np.zeros((6, 4)); bl = np.zeros((6, 4)); m = len(q); bp[:m] = [b[0] for b in q]; bl[:m] = [b[2] for b in q]; s.put(s.slab, nB=m, bP=bp, bL=bl); s._pane((x, y, z, a), hs, (*s.TEALG, 1.0), 0.)
+            i = max(s.iY, int(np.searchsorted(s.P[s.iY:, 1], y)) + s.iY); last = s._run(i, last, s.b); bp = np.zeros((6, 4)); bl = np.zeros((6, 4)); m = len(q); bp[:m] = [b[0] for b in q]; bl[:m] = [b[2] for b in q]; s.put(s.slab, nB=m, bP=bp, bL=bl); s._pane((x, y, z, a), hs, (*s.TEALG, 1.0 if x < 3 else .10 + .90 * ss(1.92, 2.30, t) + .8 * math.exp(-((t - 2.24) / .12) ** 2)), 0.)     # the one on the right lights up on "different", when her line has passed it
             yb = y - .28; i = max(s.iY, int(np.searchsorted(s.P[s.iY:, 1], yb)) + s.iY) if yb > s.SY else s.iY; last = s._run(i, last, s.b)
             if q:
                 s._copy()

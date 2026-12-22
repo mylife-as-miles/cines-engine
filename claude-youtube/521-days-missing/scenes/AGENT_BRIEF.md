@@ -3,7 +3,7 @@
 ## The film
 
 A 14-and-a-half-minute investigative documentary for YouTube, from the author's script (`design/script/SCRIPT.md`,
-`design/script/script.json`): a girl who vanished from Garden City, Utah, at fifteen on 29 May 2025 was found alive in
+`design/script/script.json`): a girl who vanished from a small town in Utah, at fifteen on 29 May 2025 was found alive in
 Huntington, Oregon, 521 days later, after she used a Wi-Fi-only phone to play an online game, told another young player
 she was being held, and that player's parent called the FBI. Settled choices are in `design/DECISIONS.md`: read both
 first. The shot plan, when it exists, is `design/SHOTPLAN.md`.

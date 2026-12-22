@@ -7,13 +7,13 @@ stepping paler behind each other. The near ring opens toward the south-south-wes
 camera looks up. The rings' bases sit under the valley floor.
 
 road_far: the camera crouches on a low bench (2 m above the house's ground, about 3.4 m above the valley floor)
-about 900 m south-south-west of the house, eye 0.75 m above the bench, looking level up the valley with a 135 mm
+about 520 m south-south-west of the house, eye 0.75 m above the bench, looking level up the valley with a 135 mm
 lens (lens shift puts the horizon low, so the sky is two thirds of the frame and the poles stay vertical). The
 house stands on its low rise (house_exterior_set.terrain), straddling the horizon against the hazed foot of the
-near hills, a dark speck a third of the way in. In front of the lens: soft dry bunchgrass along the bottom and one
+near hills, small and pale yellow a third of the way in, the lit streetlamp on its pole beside it. In front of the lens: soft dry bunchgrass along the bottom and one
 old fence line of four wooden posts 3 m apart receding diagonally on the right with two slack wires (all out of
 focus); then the valley floor with irregular sagebrush clumps, two field fences, a gravel track; the county road's
-poles and the one streetlamp near the house; two neighbours of other kinds well off the house's line (a single-
+poles; two neighbours of other kinds well off the house's line (a single-
 wide mobile home far behind on the left, a metal shed on the right); junipers only on the near ridge.
 """
 import math
@@ -30,7 +30,7 @@ M = mt.M
 # ---------------------------------------------------------------- the long-lens view
 HOUSE_REF = (0.5, 12.0)                     # where the camera looks: the front wall, between door and basement window
 FAR_AZ = math.radians(-112.0)               # azimuth from the house to the camera (south-south-west)
-FAR_DIST = 900.0
+FAR_DIST = 520.0                            # 900 m until the colour pass: the house is 1.7 times larger in the frame now
 BENCH_H = 2.0
 EYE = 0.75
 FAR_LENS = 135.0
@@ -212,14 +212,14 @@ def valley(st):
     # sagebrush across the valley floor in and around the view: irregular clumps 0.3-1.2 m, in drifts (noise mask),
     # bare openings between; kept clear of the sightline to the house near the house
     n = 150000
-    s = 150.0 + 1500.0 * rng.uniform(0, 1, n) ** 1.6                    # denser near, where each plant is bigger
+    s = 105.0 + 1300.0 * rng.uniform(0, 1, n) ** 1.6                    # denser near, where each plant is bigger
     a = rng.uniform(A_LO * 1.3, A_HI * 1.3, n)
     t = a * s
     x, y = local_np(s, t)
     patch = veg.smooth(0.35, 0.62, N.fbm(x / 70.0, y / 70.0, 4))
     fine = veg.smooth(0.3, 0.7, N(x / 9.0 + 100.0, y / 9.0))
     keep = rng.uniform(size=n) < (0.1 + 0.7 * patch) * (0.45 + 0.55 * fine) * 0.6
-    keep &= ~((s > 640.0) & (s < 1000.0) & (np.abs(t) < 0.018 * s))      # the house's line stays open
+    keep &= ~((s > FAR_DIST - 260.0) & (s < FAR_DIST + 100.0) & (np.abs(t) < 16.0))      # the house's line stays open
     keep &= np.hypot(x, y - 16.0) > 48.0                                 # the lot's own plants are the set's
     keep &= np.abs(y) > ROAD_CLEAR
     x, y = x[keep], y[keep]
@@ -236,7 +236,7 @@ def valley(st):
     n = 9000
     ca = math.atan2(_V.y, _V.x)
     aa = ca + rng.uniform(-0.2, 0.25, n)
-    dist = rng.uniform(1500.0, 2900.0, n)
+    dist = rng.uniform(FAR_DIST + 600.0, FAR_DIST + 2000.0, n)
     jx, jy = CAM_XY[0] + dist * np.cos(aa), CAM_XY[1] + dist * np.sin(aa)
     jz = hill_height(jx, jy)
     rr = np.hypot(jx, jy)
@@ -250,8 +250,8 @@ def valley(st):
 
     # a gravel track up the valley toward the county road, curving a little, left of the house
     u = np.linspace(0.0, 1.0, 120)
-    s = 150.0 + u * (FAR_DIST - 150.0 - 22.0)
-    t = -14.0 - 38.0 * u * u + 9.0 * np.sin(u * 5.0)
+    s = 110.0 + u * (FAR_DIST - 110.0 - 22.0)
+    t = -9.0 - 30.0 * u * u + 6.0 * np.sin(u * 5.0)
     px, py = local_np(s, t)
     px[-1], py[-1] = px[-2], -4.6
     d = np.gradient(np.stack([px, py], -1), axis=0)
@@ -266,7 +266,7 @@ def valley(st):
     veg.mesh("track", V, [np.stack([2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2], -1)], M["gravel"], smooth=False)
 
     # two field fences crossing the valley (wooden posts every 5 m, three wires)
-    for kf, (s0, s1, t0, t1) in enumerate(((380.0, 430.0, -160.0, 170.0), (640.0, 610.0, -190.0, 150.0))):
+    for kf, (s0, s1, t0, t1) in enumerate(((216.0, 246.0, -100.0, 110.0), (372.0, 352.0, -120.0, 100.0))):
         n = int(math.hypot(s1 - s0, t1 - t0) / 5.0)
         tops = []
         for i in range(n + 1):
@@ -361,7 +361,7 @@ def scrub(st):
         inner = ((x > -45) & (x < 45) & (y > 5.0) & (y < 46.0)) | ((x > -80) & (x < 50) & (y > -32.0) & (y < -4.5))
         m = 0.08 + 0.92 * veg.smooth(0.38, 0.62, N.fbm(x / 25.0, y / 25.0, 4))
         m = m * (r > 30.0) * (r < 230.0) * ~inner * (np.abs(y) > ROAD_CLEAR)
-        for (cx, cy, rad) in ((197.8, 148.0, 8.0), (14.6, 200.4, 12.0), (235.0, 38.0, 9.0)):
+        for (cx, cy, rad) in ((197.8, 148.0, 8.0), (*st.NB_MOBILE, 12.0), (235.0, 38.0, 9.0)):
             m = m * veg.smooth(1.0, 6.0, np.hypot(x - cx, y - cy) - rad)
         return m * 0.9 * st._sight(x, y, 1.5)
     x, y = veg.scatter(rng, (-240.0, 240.0, -220.0, 250.0), 0.075, mask)

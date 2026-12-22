@@ -15,11 +15,9 @@ from mathutils import Matrix, Vector
 M = {}          # materials by short name
 LIGHTS = {}     # lights by name
 
-# the signal's colour itself is laid on after the render (light_layers.AMBER_RAMP); in the render its lights only carry
-# intensity, read from their red channel
-AMBER_LIGHT = (1.0, 0.30, 0.03)  # the colour of the light the signal throws (on the dark floor it stays saturated)
-WHITE = (1.0, 1.0, 1.0)          # every other light is built white; its colour is in relay_void's MIX (22 Dec)
-SCREEN_COLD = (0.58, 0.62, 1.0)  # the laptop's blank page: a blue-violet backlight, not paper
+# every light and every glowing face is built white; its colour is in relay_void_mix (22 Dec). The signal's too: in the render its lights only carry strength,
+# the orange itself is laid on afterwards (light_layers.AMBER_RAMP)
+WHITE = SIGNAL = (1.0, 1.0, 1.0)
 # the objects' pigments (22 Dec, design/COLOR_V2.md): each its own colour on a floor that runs from midnight blue to violet.
 # None is orange: that is the line's and the lit displays'
 CORAL = (0.74, 0.185, 0.165)     # the first phone's case
@@ -240,8 +238,8 @@ def stage_floor():
 
 
 def satin_floor():
-    """The V2 floor: the same painted stage boards, midnight blue that drifts into violet (22 Dec: they were black), buffed to a satin that mirrors what stands on it: slow clouds
-    of wear (roughness 0.2 to 0.42) with old boot scuffs, and dust: a faint film and single bright specks that a low back
+    """The V2 floor: the same painted stage boards, midnight blue that drifts into violet (22 Dec: they were black), buffed to a
+    satin that mirrors what stands on it: slow clouds of wear (roughness 0.2 to 0.42) with old boot scuffs, and dust: a faint film and single bright specks that a low back
     light picks out. Nothing finer: hairline scratches and a sub-millimetre bump were turned into worm-like squiggles by
     the denoiser (final_phones, 22 Dec: cleaned in 2D, see relay_void_clean.py)."""
     m, nt, b = _new("satin floor")
@@ -255,6 +253,14 @@ def satin_floor():
     cloud = _noise(nt, o, 1.9, 5.0, 0.62)
     fine = _noise(nt, o, 14.0, 1.5, 0.5)
     base = _mix(nt, _maprange(nt, cloud, 0.35, 0.7, 0.0, 0.55), base, (0.014, 0.015, 0.075))
+    # damp: here and there the boards are still wet from the mop, a film of water with a soft rim: darker, deeper in colour and
+    # nearly a mirror, so the glow of what is lit runs on in the floor. Round the phones it is wet all over (their place is the
+    # floor's origin): the rim of a patch ran along their feet, and from the low lens it read as the edge of a step
+    flat = _vmath(nt, "MULTIPLY", _n(nt, "ShaderNodeNewGeometry").outputs["Position"], (1.0, 1.0, 0.0))
+    wet = _noise(nt, _vmath(nt, "ADD", o, (5.9, 8.3, 0.0)), 1.7, 3.0, 0.55)
+    wet = _math(nt, "ADD", wet, _maprange(nt, _vmath(nt, "DISTANCE", flat, (0.0, -0.10, 0.0)), 0.16, 0.66, 0.17, 0.0))
+    damp = _maprange(nt, wet, 0.50, 0.60, 0.0, 0.85)
+    base = _mix(nt, _math(nt, "MULTIPLY", damp, 0.5), base, (0.016, 0.016, 0.085))
     # scuffs: short pale rubs along two directions, only in patches
     patch = _maprange(nt, _noise(nt, _vmath(nt, "ADD", o, (4.1, 0.7, 0.0)), 2.3, 2.0, 0.5), 0.48, 0.64, 0.0, 1.0)
     sc = _math(nt, "MAXIMUM", _ridge(nt, o, 9.0, (1.0, 13.0, 1.0), 0.955, 0.995, 3.0),
@@ -270,16 +276,17 @@ def satin_floor():
     cr, cg, _ = _xyz(nt, vor.outputs["Color"])
     size = _math(nt, "MULTIPLY", _maprange(nt, cg, 0.0, 1.0, 0.05, 0.16), _maprange(nt, film, 0.0, 1.0, 0.7, 1.1))
     speck = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", _out(vor, "Distance"), size), _math(nt, "LESS_THAN", cr, 0.16))
+    speck = _math(nt, "MULTIPLY", speck, _math(nt, "LESS_THAN", damp, 0.3))             # no dust stands on water
     base = _mix(nt, _math(nt, "MULTIPLY", speck, 0.85), base, (0.33, 0.35, 0.56))
-    pos = _n(nt, "ShaderNodeNewGeometry").outputs["Position"]
-    far = _vmath(nt, "DISTANCE", _vmath(nt, "MULTIPLY", pos, (1.0, 1.0, 0.0)), (1.8, 0.0, 0.0))
+    far = _vmath(nt, "DISTANCE", flat, (1.8, 0.0, 0.0))
     base = _mix(nt, _maprange(nt, far, 12.0, 30.0, 0.0, 1.0), base, (0.0, 0.0, 0.0))
     nt.links.new(base, b.inputs["Base Color"])
-    r = _maprange(nt, cloud, 0.3, 0.7, 0.24, 0.40)
+    r = _maprange(nt, cloud, 0.3, 0.7, 0.22, 0.38)
     r = _math(nt, "ADD", r, _maprange(nt, fine, 0.3, 0.7, -0.035, 0.035))
     r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", film, 0.10))
     r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", sc, 0.06))
     r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", _math(nt, "MAXIMUM", speck, seam), 0.4), clamp=True)
+    r = _math(nt, "ADD", _math(nt, "MULTIPLY", r, _math(nt, "SUBTRACT", 1.0, damp)), _math(nt, "MULTIPLY", damp, 0.11))
     nt.links.new(r, b.inputs["Roughness"])
     nt.links.new(_maprange(nt, far, 8.0, 18.0, 0.5, 0.0), b.inputs["Specular IOR Level"])
     h = _math(nt, "MULTIPLY", seam, -1.0)
@@ -402,6 +409,23 @@ def silicone(name, rgb):
     b.inputs["Specular IOR Level"].default_value = 0.42
     b.inputs["Sheen Weight"].default_value = 0.20
     b.inputs["Sheen Roughness"].default_value = 0.35
+    M[name] = m
+    return m
+
+
+def lacquer(name="word lacquer"):
+    """The standing letters' paint: a pale satin lacquer, the hand's slow unevenness in its colour and its gloss, a little dust
+    toward the floor. World space, so the letters are one job; broad only (finer marks come out of the denoiser as dashes)."""
+    m, nt, b = _new(name)
+    pos = _n(nt, "ShaderNodeNewGeometry").outputs["Position"]
+    slow = _noise(nt, pos, 17.0, 2.0, 0.5)
+    drift = _noise(nt, _vmath(nt, "ADD", pos, (3.3, 1.2, 0.4)), 41.0, 2.0, 0.55)
+    col = _mix(nt, _maprange(nt, slow, 0.35, 0.65, 0.0, 1.0), (0.72, 0.69, 0.74), (0.60, 0.57, 0.66))
+    col = _mix(nt, _maprange(nt, drift, 0.52, 0.72, 0.0, 0.35), col, (0.50, 0.46, 0.60))
+    foot = _maprange(nt, _xyz(nt, pos)[2], 0.0, 0.012, 0.12, 0.0)
+    nt.links.new(_mix(nt, foot, col, (0.42, 0.40, 0.56)), b.inputs["Base Color"])
+    nt.links.new(_math(nt, "ADD", _maprange(nt, slow, 0.3, 0.7, 0.30, 0.46), _math(nt, "MULTIPLY", foot, 0.5)), b.inputs["Roughness"])
+    b.inputs["Specular IOR Level"].default_value = 0.45
     M[name] = m
     return m
 
@@ -587,10 +611,10 @@ def area(name, loc, aim, size, energy, colour, spread_deg=180.0):
     return ob
 
 
-def soften_light(ob, fall=2.0, top=None):
+def soften_light(ob, fall=2.0, top=None, feather=1.0):
     """Give an area light the falloff of a real soft box: full in its middle, fading to nothing at its edges (so its
     mirror image in glass or a satin floor has no hard border). `top`: the height of its brightest line, 0..1 (default
-    the middle)."""
+    the middle). `feather` over 1.5: the light also ends without a slope, for one that is mirrored in the wet floor."""
     li = ob.data
     li.use_nodes = True
     nt = li.node_tree
@@ -601,6 +625,8 @@ def soften_light(ob, fall=2.0, top=None):
     dv = _math(nt, "DIVIDE", _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", v, c)), max(c, 1.0 - c))
     fu = _math(nt, "SUBTRACT", 1.0, _math(nt, "POWER", du, fall), clamp=True)
     fv = _math(nt, "SUBTRACT", 1.0, _math(nt, "POWER", dv, fall), clamp=True)
+    if feather != 1.0:
+        fu, fv = _math(nt, "POWER", fu, feather), _math(nt, "POWER", fv, feather)
     nt.links.new(_math(nt, "MULTIPLY", _math(nt, "MULTIPLY", fu, fv), 2.0), em.inputs["Strength"])
     return ob
 

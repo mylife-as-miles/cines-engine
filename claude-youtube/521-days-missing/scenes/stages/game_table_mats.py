@@ -286,6 +286,33 @@ def table_wood(name, plank=0.22, radius=0.46, joint_y=-0.031, clear=None):
     return m
 
 
+def filament(name, rgb, core, edge):
+    """A glowing thread: one colour all through, several times brighter along its middle than at its sides. Seen by the
+    camera and in the lacquer; the light it throws on the table comes from its own small lamps (game_table.thread)."""
+    m = glow(name, rgb, core)
+    nt = m.node_tree
+    em = next(n for n in nt.nodes if n.type == "EMISSION")
+    lw = _n(nt, "ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.5
+    k = _math(nt, "POWER", _math(nt, "SUBTRACT", 1.0, _out(lw, "Facing")), 3.0)
+    _link(nt, _maprange(nt, k, 0.0, 1.0, edge, core), em.inputs["Strength"])
+    return m
+
+
+def night_plaster(name):
+    """An old painted wall at night: teal paint in slow clouds, bluer and darker where it is dirty."""
+    m, nt, b = _new(name)
+    g = _n(nt, "ShaderNodeNewGeometry").outputs["Position"]
+    big = _noise(nt, g, 1.1, 4.0, 0.6)
+    small = _noise(nt, g, 6.0, 4.0, 0.6)
+    col = _ramp(nt, big, ((0.28, (0.030, 0.070, 0.105)), (0.50, (0.055, 0.115, 0.130)), (0.74, (0.075, 0.150, 0.145))))
+    col = _mix(nt, _maprange(nt, small, 0.50, 0.75, 0.0, 0.35), col, (0.030, 0.060, 0.085))
+    _link(nt, col, b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.88
+    _spec(b, 0.3)
+    return m
+
+
 def dark_matte(name, rgb, rough=0.75):
     m, nt, b = _new(name)
     o = _obj(nt)

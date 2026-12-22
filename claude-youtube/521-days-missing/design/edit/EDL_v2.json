@@ -87,20 +87,38 @@
    "frames": 86,
    "duration": 3.5833,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/call_room/color_wide.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for call_room/wide",
-    "slate": "v2-01-03"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "super",
+     "t0": 0.0,
+     "secs": 3.5833,
+     "in": 0.0,
+     "hash": "a=NOVEMBER%201,%202026&pos=tl&out=2.833"
+    }
+   ],
    "voice": [
     "01.02"
    ],
@@ -116,18 +134,27 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/call_room/color_listen.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for call_room/listen",
-    "slate": "v2-01-04"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -165,7 +192,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 4,
+     "dolly": 6,
+     "hold": [
+      0.42,
+      0.74
+     ]
+    },
+    "depth": "out/stages/basement_room/call.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2321,18 +2357,43 @@
    "frames": 64,
    "duration": 2.6667,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/call_room/color_speaker_unlit.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for call_room/speaker_unlit",
-    "slate": "v2-06-10"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "reveal": {
+     "image": "out/stages/call_room/color_speaker.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "t0": 1.7687,
+       "wipe": false,
+       "dur": 0.3
+      }
+     ]
+    }
    },
    "layers": [],
    "voice": [
@@ -2379,20 +2440,38 @@
    "frames": 132,
    "duration": 5.5,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/call_room/color_wide.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for call_room/wide",
-    "slate": "v2-07-01"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "super",
+     "t0": 0.3,
+     "secs": 5.2,
+     "in": 0.0,
+     "hash": "a=NOVEMBER%20FIRST&pos=tl&out=4.45"
+    }
+   ],
    "voice": [
     "07.01"
    ],
@@ -2486,7 +2565,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -4,
+     "dolly": 6,
+     "hold": [
+      0.42,
+      0.74
+     ]
+    },
+    "depth": "out/stages/basement_room/call.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2503,18 +2591,27 @@
    "frames": 56,
    "duration": 2.3333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/call_room/color_listen.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for call_room/listen",
-    "slate": "v2-07-05"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2532,18 +2629,36 @@
    "frames": 51,
    "duration": 2.125,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/basement_room/color_call_wide.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for basement_room/call_wide",
-    "slate": "v2-07-06"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": 3.5,
+     "dolly": 6,
+     "hold": [
+      0.42,
+      0.62
+     ]
+    },
+    "depth": "out/stages/basement_room/call_wide.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2635,18 +2750,27 @@
    "frames": 122,
    "duration": 5.0833,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/call_room/color_over.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for call_room/over",
-    "slate": "v2-07-09"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2684,7 +2808,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 3,
+     "dolly": -6,
+     "hold": [
+      0.42,
+      0.74
+     ]
+    },
+    "depth": "out/stages/basement_room/call.depth.json"
    },
    "layers": [],
    "voice": [
@@ -3752,8 +3885,9 @@
  ],
  "warnings": [
   "v2-01-01: MISSING no clip out/gfx3/v2-01-01.mp4 (a dark slate with its id)",
-  "v2-01-03: MISSING no frame for call_room/wide (a dark slate with its id)",
-  "v2-01-04: MISSING no frame for call_room/listen (a dark slate with its id)",
+  "v2-01-03: no depth for out/stages/call_room/color_wide.png yet (a flat push stands in)",
+  "v2-01-03: no word picture out/stages/call_room/color_wide_word1_graded.png yet (the plain plate stands in)",
+  "v2-01-04: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
   "v2-01-08: no word picture out/stages/relay_void/color_line_1101_graded.png yet (the plain plate stands in)",
   "v2-01-10: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
   "v2-02-01: MISSING no frame for lake_town/street_night (a dark slate with its id)",
@@ -3767,6 +3901,7 @@
   "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
   "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
   "v2-02-13: MISSING no frame for girl_room/window_dawn (a dark slate with its id)",
+  "v2-03-10: no depth for out/stages/basement_room/color_wall.png yet (a flat push stands in)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
   "v2-04-06: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
   "v2-05-01: no word picture out/stages/house_exterior/color_wide_amber0_word_graded.png yet (the plain plate stands in)",
@@ -3777,12 +3912,12 @@
   "v2-05-12: no word picture out/stages/game_table/color_two_thread_graded.png yet (the plain plate stands in)",
   "v2-06-08: no word picture out/stages/relay_void/color_line_1110_graded.png yet (the plain plate stands in)",
   "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
-  "v2-06-10: MISSING no frame for call_room/speaker_unlit (a dark slate with its id)",
+  "v2-06-10: no depth for out/stages/call_room/color_speaker_unlit.png yet (a flat push stands in)",
   "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
-  "v2-07-01: MISSING no frame for call_room/wide (a dark slate with its id)",
-  "v2-07-05: MISSING no frame for call_room/listen (a dark slate with its id)",
-  "v2-07-06: MISSING no frame for basement_room/call_wide (a dark slate with its id)",
-  "v2-07-09: MISSING no frame for call_room/over (a dark slate with its id)",
+  "v2-07-01: no depth for out/stages/call_room/color_wide.png yet (a flat push stands in)",
+  "v2-07-01: no word picture out/stages/call_room/color_wide_word2_graded.png yet (the plain plate stands in)",
+  "v2-07-05: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
+  "v2-07-09: no depth for out/stages/call_room/color_over.png yet (a flat push stands in)",
   "v2-07-11: MISSING gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png (a dark slate with its id)",
   "v2-08-08: no word picture out/stages/desert_road/color_stop_word_graded.png yet (the plain plate stands in)",
   "v2-08-09: no word picture out/stages/courtroom/color_wide_word_graded.png yet (the plain plate stands in)"

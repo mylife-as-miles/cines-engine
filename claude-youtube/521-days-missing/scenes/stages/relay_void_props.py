@@ -159,14 +159,14 @@ def phone(loc, turn_deg):
     # the display's light: an area the size of the display just above it, facing up into the beam's haze
     li = bpy.data.lights.new("phone_light", "AREA")
     li.shape, li.size, li.size_y = "RECTANGLE", 2 * hw, 2 * hl
-    li.energy, li.color = 1.0, st.AMBER_LIGHT
+    li.energy, li.color = 1.0, st.SIGNAL
     lo = st._link(bpy.data.objects.new("phone_light", li))
     lo.location, lo.rotation_euler = (0, 0, P["d"] + 0.004), (math.pi, 0, 0)
     lo.visible_camera = lo.visible_glossy = lo.visible_transmission = False
     # the halo: what a lit display throws round itself in a dark room, a soft warm ring on the floor 5-15 cm out
     # (the slab's own edge keeps a thin dark line of contact shadow next to it)
     ha = bpy.data.lights.new("phone_halo", "POINT")
-    ha.energy, ha.color, ha.shadow_soft_size = 1.0, st.AMBER_LIGHT, 0.02
+    ha.energy, ha.color, ha.shadow_soft_size = 1.0, st.SIGNAL, 0.02
     ho = st._link(bpy.data.objects.new("phone_halo", ha))
     ho.location = (0, 0, P["d"] + 0.030)
     ho.visible_camera = ho.visible_glossy = ho.visible_transmission = False
@@ -185,7 +185,7 @@ def standing_phone(name, loc, turn_deg, lit=True, colour="case coral"):
     if lit:
         li = bpy.data.lights.new(f"{name}_spill", "AREA")
         li.shape, li.size, li.size_y = "RECTANGLE", P["w"] - 2 * P["bezel"], P["l"] - 2 * P["bezel"]
-        li.energy, li.color = 1.0, st.AMBER_LIGHT
+        li.energy, li.color = 1.0, st.SIGNAL
         lo = st._link(bpy.data.objects.new(f"{name}_spill", li))
         lo.location, lo.rotation_euler = (0, 0, P["d"] + 0.003), (math.pi, 0, 0)
         lo.visible_camera = lo.visible_glossy = lo.visible_transmission = False
@@ -439,7 +439,7 @@ def handset_body():
 def handset(loc, turn_deg, scale=1.0):
     """The cordless handset standing in its charging base (V2: lying on the floor it was a bar no one could name at phone
     size), its keypad to the base's low front (local -Y): blank keys, a small dark display, an earpiece slit. Returns
-    (holder, the display, which glows faintly with its pool)."""
+    (holder, the display, which glows faintly while its pool is lit: a light layer of its own)."""
     handset_material()
     body = handset_body()
     vs = [v.co.copy() for v in body.data.vertices if abs(v.co.x) < 0.010]
@@ -453,7 +453,7 @@ def handset(loc, turn_deg, scale=1.0):
     bs = glass.node_tree.nodes["Principled BSDF"]
     bs.inputs["Base Color"].default_value = (0.016, 0.050, 0.048, 1)
     bs.inputs["Roughness"].default_value = 0.12
-    bs.inputs["Emission Color"].default_value = (0.40, 1.0, 0.82, 1)
+    bs.inputs["Emission Color"].default_value = (1.0, 1.0, 1.0, 1)
     bs.inputs["Emission Strength"].default_value = 0.45
     parts = [body]
 
@@ -595,7 +595,7 @@ def laptop(loc, turn_deg, glow_strength, scale=1.0):
           flush=True)
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5, matrix=Matrix.Diagonal((w, hh, 1, 1)))
-    scr = st.mesh_obj("screen_laptop", bm, st.screen("laptop screen", st.SCREEN_COLD, glow_strength, w, hh),
+    scr = st.mesh_obj("screen_laptop", bm, st.screen("laptop screen", st.WHITE, glow_strength, w, hh),
                       smooth=False)
     scr.matrix_world = Matrix.Translation(centre) @ rot.to_4x4()
     gasket = st.matte("LCD bezel", (0.014, 0.012, 0.030), 0.83)
@@ -608,7 +608,7 @@ def laptop(loc, turn_deg, glow_strength, scale=1.0):
     chin_proud = max(d for d in chin_depths if d is not None)
     chin = sk.box("plain laptop lid chin", (w + 0.011, chin_height, 0.0004), (0, 0, 0), gasket, bevel=0.00015)
     chin.matrix_world = Matrix.Translation(base + up * chin_y + nrm * (chin_proud + 0.0005)) @ rot.to_4x4()
-    li = sk.area_light("laptop_screen_light", tuple(centre + nrm * 0.02), (w, hh), 9.0, st.SCREEN_COLD, spread_deg=150)
+    li = sk.area_light("laptop_screen_light", tuple(centre + nrm * 0.02), (w, hh), 9.0, st.WHITE, spread_deg=150)
     li.matrix_world = Matrix.Translation(centre + nrm * 0.02) @ (rot @ Matrix.Rotation(math.pi, 3, "X")).to_4x4()
     li.visible_camera = False
     li.visible_glossy = False

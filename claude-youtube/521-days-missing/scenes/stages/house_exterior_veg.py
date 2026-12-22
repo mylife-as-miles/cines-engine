@@ -5,7 +5,7 @@ Python loops), so thousands of plants build in seconds.
                                          out from a tight base, outer blades leaning and drooping more, some of them
                                          stems with a head; per-vertex "h" (0 root .. 1 tip) and "tone" attributes for
                                          the material. Also cheatgrass (low, loose), rabbitbrush (a dome of flower
-                                         heads) and the loose sprigs over a sagebrush, by its arguments
+                                         heads) and loose straw on the ground, by its arguments
     shrubs(name, plants, m, ...)        sagebrush / juniper masses: several jittered, squashed, turned icosphere lumps
                                          per plant, so no two read alike; "tone" and "hh" (height in the plant)
     stones(name, pts, m, ...)           half-buried small stones
@@ -178,9 +178,11 @@ def _ico(sub):
     return tv, tf
 
 
-def shrubs(name, plants, m, seed=1, lumps=(4, 7), sub=1, shape="sage", jitter=0.3):
+def shrubs(name, plants, m, seed=1, lumps=(4, 7), sub=1, shape="sage", jitter=0.3, leaves=None):
     """plants (n, 5): x, y, z, width (m), height (m). sage: lumps in a low irregular mound, flat-ish top, open base;
-    juniper: lumps stacked up a ragged cone. Every lump jittered per vertex, squashed and turned."""
+    juniper: lumps stacked up a ragged cone. Every lump jittered per vertex, squashed and turned. leaves: (material,
+    leaves per m2 of width squared, width factor per plant) covers the lumps, drawn in to a dark core, with small upright
+    leaf sprigs, so a bush near a lens has an edge of leaves and light between them."""
     P = np.asarray(plants, float).reshape(-1, 5)
     if not len(P):
         return None
@@ -218,12 +220,58 @@ def shrubs(name, plants, m, seed=1, lumps=(4, 7), sub=1, shape="sage", jitter=0.
     X = cx[:, None] + lx * cr[:, None] - ly * sr[:, None]
     Y = cy[:, None] + lx * sr[:, None] + ly * cr[:, None]
     Z = np.maximum(cz[:, None] + lz, P[own, 2][:, None] - 0.06)     # flatten anything below the ground
+    if leaves is not None:
+        _leaves(name + "_leaves", P, own, np.stack([cx, cy, cz], 1), np.stack([lr * ex, lr, lr * sq], 1), rot, leaves, seed)
+        X, Y, Z = cx[:, None] + (X - cx[:, None]) * 0.66, cy[:, None] + (Y - cy[:, None]) * 0.66, cz[:, None] + (Z - cz[:, None]) * 0.66
+        Z = np.maximum(Z, P[own, 2][:, None] - 0.06)
     V = np.stack([X, Y, Z], -1).reshape(-1, 3)
     F = (tf[None, :, :] + (np.arange(L) * k)[:, None, None]).reshape(-1, 3)
     ptone = rng.uniform(0, 1, n)
     tone = np.repeat(np.clip(ptone[own] + rng.normal(0, 0.08, L), 0, 1), k)
     hh = np.clip(((Z - P[own, 2][:, None]) / np.maximum(H[:, None], 0.05)).ravel(), 0, 1)
     return mesh(name, V, [F], m, {"tone": tone, "hh": hh})
+
+
+def _leaves(name, P, own, C, R, rot, leaves, seed):
+    """Leaf sprigs over the lumps (centres C, radii R, turned rot) of the plants P: each a narrow blade of two segments
+    standing out from its lump and turning up."""
+    m, density, wide = leaves
+    rng = np.random.RandomState(seed + 500)
+    W = P[own, 3]
+    share = R[:, 0] * R[:, 1] / np.maximum(W * W * 0.075, 1e-6)
+    wide = np.broadcast_to(np.asarray(wide, float), (len(P),))
+    nb = np.maximum(12, density * W * W * share / 9.0 / np.maximum(wide[own], 1.0) ** 1.3).astype(int)
+    o = np.repeat(np.arange(len(own)), nb)
+    n = len(o)
+    d = rng.normal(size=(n, 3))
+    d[:, 2] = np.abs(d[:, 2]) * 0.9 - 0.25
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    q = d * R[o] * rng.uniform(0.50, 0.96, n)[:, None]
+    c, s = np.cos(rot[o]), np.sin(rot[o])
+    b = C[o] + np.stack([q[:, 0] * c - q[:, 1] * s, q[:, 0] * s + q[:, 1] * c, q[:, 2]], 1)
+    out = np.stack([d[:, 0] * c - d[:, 1] * s, d[:, 0] * s + d[:, 1] * c, d[:, 2]], 1)
+    t = out * 0.75 + rng.normal(0, 0.30, (n, 3))
+    t[:, 2] += 0.75
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    sz = np.clip(W[o], 0.45, 1.3)
+    ln = rng.uniform(0.055, 0.135, n) * (0.55 + 0.45 * sz)
+    side = np.cross(t, rng.normal(size=(n, 3)))
+    side /= np.linalg.norm(side, axis=1)[:, None]
+    w = (rng.uniform(0.0035, 0.0065, n) * wide[own][o])[:, None]
+    bend = np.stack([out[:, 0], out[:, 1], np.full(n, 0.25)], 1) * (ln * rng.uniform(-0.05, 0.28, n))[:, None]
+    mid = b + t * (ln * 0.55)[:, None]
+    tip = b + t * ln[:, None] + bend
+    V = np.stack([b - side * w * 0.6, b + side * w * 0.6, mid - side * w, mid + side * w, tip], 1)
+    ok = np.minimum(V[:, :, 2].min(1), tip[:, 2]) > P[own, 2][o] - 0.02
+    V = V[ok].astype(np.float32)
+    n = len(V)
+    i = (np.arange(n) * 5)[:, None]
+    dep = np.linalg.norm(q[ok] / R[o][ok], axis=1)                          # inner leaves are darker and older
+    hb = np.clip((dep - 0.5) / 0.46, 0, 1) * 0.35 + 0.08
+    hv = np.stack([hb, hb, hb + 0.25, hb + 0.25, hb + 0.55], 1).ravel()
+    tone = np.clip(rng.uniform(0.15, 0.85, len(P))[own][o][ok] + rng.normal(0, 0.16, n), 0, 1)
+    mesh(name, V.reshape(-1, 3), [i + np.array([0, 1, 3, 2]), i + np.array([2, 3, 4])], m,
+         {"h": hv.astype(np.float32), "tone": np.repeat(tone.astype(np.float32), 5)})
 
 
 def stones(name, pts, m, seed=1, sub=1):

@@ -8,13 +8,16 @@
 Every camera is its own entry (out/stages/.queue), so the next picture is always the most urgent one: 0 = previews, then the
 rooms by number. `add` returns at once; nobody has to wait in line. `run` stops by itself after --minutes and goes on when it
 is started again; a camera that was cut off is rendered again. Options after the output path go to scenes/shoot.py unchanged;
---env KEY=VALUE (before the priority) sets a stage's dial.
+--env KEY=VALUE (before the priority) sets a stage's dial. `GFXPY=<python with numba> depth PRIO STAGE cam,cam
+--moves design/edit/moves.json` puts scenes/depth.py in the same line.
+A render starts only when 4.2 GB of memory are free; one that the kernel stopped for lack of memory goes back in line.
 """
 import json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 Q = ROOT / "out/stages/.queue"
+WAITS = Path("/tmp/cines_queue_waits")
 
 
 def entries(kind="wait"): return sorted(Q.glob(f"*.{kind}"))
@@ -35,18 +38,35 @@ def add(v):
         print("queued", show(p))
 
 
+def depth(v):
+    p = Q / f"{int(v[0]):02d}_{time.time_ns() // 1000}_{v[1]}_depth.wait"
+    p.write_text(json.dumps(dict(stage=v[1], cam=v[2], out=f"out/stages/{v[1]}/{v[2].split(',')[-1]}.depth.json", opts=v[3:], env={"GFXPY": os.environ.get("GFXPY", "")}, tool="scenes/depth.py"))); print("queued", show(p))
+
+
+def free_gb(): return int(next(l for l in open("/proc/meminfo") if l.startswith("MemAvailable")).split()[1]) / 1e6
+
+
 def run(minutes):
     t0 = time.time(); bpy = os.environ.get("BPY") or sys.exit("BPY is not set")
     try: Path("/proc/self/autogroup").write_text("-6")                          # the finals go before everybody's small tests
+    except OSError: pass
+    try: Path("/proc/self/oom_score_adj").write_text("-500")                    # if memory runs out, a small test goes, not a final
     except OSError: pass
     for p in entries("run"): p.rename(p.with_suffix(".wait")); print("again", show(p.with_suffix(".wait")), flush=True)
     while time.time() - t0 < minutes * 60:
         w = entries()
         if not w: time.sleep(5); continue
         if shutil.disk_usage(ROOT).free < 1.5e9: sys.exit("STOPPED: under 1.5 GB of disk left")
+        t1 = time.time()
+        while free_gb() < 4.2 and time.time() - t1 < 900: WAITS.touch(); time.sleep(3)          # no new test starts meanwhile
+        WAITS.unlink(missing_ok=True)
+        w = entries()
+        if not w: continue
         p = w[0].with_suffix(".run"); w[0].rename(p); d = json.loads(p.read_text()); t = time.time(); log = p.with_suffix(".log")
         with open(log, "w") as f:
-            r = subprocess.run([bpy, "-I", "scenes/shoot.py", "--", d["stage"], d["cam"], d["out"], *d["opts"]], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env={**os.environ, **d["env"]})
+            r = subprocess.run([bpy, "-I", d.get("tool", "scenes/shoot.py"), "--", d["stage"], d["cam"], *([] if d.get("tool") else [d["out"]]), *d["opts"]], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env={**os.environ, **d["env"]})
+        if r.returncode in (-9, 137) and d.get("again", 0) < 3:
+            d["again"] = d.get("again", 0) + 1; p.write_text(json.dumps(d)); p.rename(p.with_suffix(".wait")); print(f"AGAIN {d['stage']}/{d['cam']}: stopped for lack of memory", flush=True); time.sleep(20); continue
         made = ROOT / d["out"]; ok = r.returncode == 0 and made.exists() and made.stat().st_mtime >= t; p.rename(p.with_suffix(".done" if ok else ".fail"))
         text = log.read_text(); got = next((float(l.split("after")[1].split()[0]) for l in text.splitlines() if "lock acquired" in l), 0)
         print(f"{'DONE' if ok else 'FAIL'} {p.stem[:2]} {d['stage']}/{d['cam']} {(time.time() - t - got) / 60:.1f} min {time.strftime('%H:%M')} {d['out']}" + ("" if ok else " | " + " ".join(text.split()[-24:])), flush=True)
@@ -57,6 +77,7 @@ def run(minutes):
 if __name__ == "__main__":
     Q.mkdir(parents=True, exist_ok=True); a = sys.argv[1:] or ["list"]
     if a[0] == "add": add(a[1:])
+    elif a[0] == "depth": depth(a[1:])
     elif a[0] == "run": run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 100)
     elif a[0] == "drop":
         for p in entries():

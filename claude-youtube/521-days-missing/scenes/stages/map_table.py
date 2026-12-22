@@ -10,9 +10,9 @@ table's north-east corner, raking the sheet from there; for string_low, at the t
 the lens, raking the thread from the side. On a cork board (a 1-2 cm margin) in the middle of the table lies a
 matt paper map sheet (page_map, 1.2 x 0.8 m, folded accordion-wise in six 20 cm panels and once across, its
 north-west corner curling up); it is printed with the real relief, rivers, lakes and
-state lines round the two towns (public-domain data), with no names, roads or marks. Two brass map pins with round
-10 mm heads stand in it at the brief's sheet fractions, (0.62, 0.62) for Garden
-City, Utah (lower right) and (0.18, 0.30) for Huntington, Oregon (upper left), each leaning a few degrees toward
+state lines between the two places (public-domain data), with no names, roads or marks. Two brass map pins with round
+10 mm heads stand in it at the brief's sheet fractions, (0.62, 0.62) for Salt Lake
+City, Utah (lower right) and (0.18, 0.30) for eastern Oregon (upper left), each leaning a few degrees toward
 the other. A taut cotton thread 0.92 mm across (three plies, one red) is tied to each shaft with one tight turn and a half
 hitch, its cut ends lying 1-1.5 cm on the paper, and runs straight between them, casting a fine shadow on the
 paper. A spool of the same thread, two spare tacks and a pencil (its butt on the wood, its point resting on the
@@ -150,7 +150,7 @@ def _string_low(back=0.28, off=0.13, height=0.055, at=(0.74, 0.62)):
 
 
 _LOW = _string_low()
-_LOWCAM = dict(loc=_LOW[0], aim=_LOW[1], lens=LOW_LENS, focus="fx_string_low", fstop=6.3, exposure=-1.3)
+_LOWCAM = dict(loc=_LOW[0], aim=_LOW[1], lens=LOW_LENS, focus="fx_string_low", fstop=6.3, exposure=-1.4)
 CAMERAS = {
     "string_low": dict(**_LOWCAM, beat="03-12, 03-15, 08-10 (cold); 08-13, 09-12, 09-13, 12-09 (amber)"),
     # the same camera with the dial pinned, so both variants render in one call with one seed

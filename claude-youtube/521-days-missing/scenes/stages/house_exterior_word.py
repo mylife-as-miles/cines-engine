@@ -152,7 +152,7 @@ GLYPHS = {
 }
 
 
-def paint(name="word paint", rgb=(0.82, 0.755, 0.62), dust=(0.36, 0.205, 0.115), size=1.0):
+def paint(name="word paint", rgb=(0.86, 0.80, 0.68), dust=(0.36, 0.205, 0.115), size=1.0):
     """Old enamel on sheet metal: cream, chalky in drifts, a few rain streaks, chips to rust with a pale halo, dust low."""
     m = bpy.data.materials.get(name)
     if m is not None:

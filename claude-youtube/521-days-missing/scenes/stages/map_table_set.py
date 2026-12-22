@@ -596,7 +596,7 @@ LAMP_MARKS = {
     # in colour: the foreground the flag shades is lit blue by the window (room_bounce, room_rim), so the frame holds
     # the lamp's gold and the night's blue
     "string_low": dict(base=(-0.16, -0.555), head=(-0.06, -0.50, TOP + 0.24), aim=(-0.07, 0.0, TOP), energy=40.0,
-                       cone=78.0, blend=0.6, glow=0.4, rim=60.0, bounce=26.0, soft=0.018,
+                       cone=78.0, blend=0.6, glow=0.4, rim=46.0, bounce=24.0, soft=0.018,
                        flag=dict(drop=0.125, near=0.10, far=0.192, width=0.30, az=64.0)),
 }
 
@@ -703,7 +703,7 @@ def room_rim(power=4.0):
     OBJ["rim"] = li
     # a second lamp somewhere north-east in the room, never seen: a warm stain on the far wall and along the table's
     # far edge, so the dark over the map runs from blue at the window to gold at the right
-    w = sk.area_light("room_glow", (-0.55, 1.35, 0.95), (0.35, 0.35), 5.0, mt.LAMP, spread_deg=150)
+    w = sk.area_light("room_glow", (-0.55, 1.35, 0.95), (0.35, 0.35), 3.2, mt.LAMP, spread_deg=150)
     w.rotation_euler = aim_rot((-0.55, 1.35, 0.95), (-1.35, 1.75, 1.15))
     w.visible_camera = False
     w.visible_transmission = False

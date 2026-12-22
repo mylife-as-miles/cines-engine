@@ -1,11 +1,11 @@
 // A day. One glazed tile with its printed date; it waits blank side up, lifts, turns over and rests. TILEV / TILEF / DEPTHF
-uniform float wave, span, lead, aspan, rise, runAt, runK, lastK, clickK, lastW, turnD; uniform int part, flip; uniform vec3 lampP; const vec3 SIGE=vec3(1.,.25,.016);      // the signal as light: printed through haze and the curve it comes out as SIG
-float comet(float k){ float d=k-runAt; return (d>0.?exp(-d/38.):exp(d/6.))*runK; }        // the light's head, with a tail over the days it has left
+uniform float wave, span, lead, aspan, rise, runAt, runK, lastK, clickK, lastW, turnD, stopK; uniform int part, flip; uniform vec3 lampP; const vec3 SIGE=vec3(1.,.25,.016);      // the signal as light: printed through haze and the curve it comes out as SIG
+float comet(float k){ float d=k-runAt; return (d>0.?exp(-d/38.):exp(d/3.2))*runK; }        // the light's head, with a tail over the days it has left
 #ifdef TILEV
 in vec3 g, gn; in vec3 iC, iA, iT, iU, iCol; in vec4 iD, iM; in float iK;      // k, hash, day of month, column | motif a, motif b, mix, cold
 out vec3 wp, N, lp, ln, TA, TT; flat out vec3 col; flat out vec4 D, M; flat out vec4 S;   // S: flight, click, run, run head
 void main(){
-  float k=iD.x, h=iD.y; vec3 p=g; float x=(iD.w-3.)*1.1; p.y*=1.+(x+g.x)*iK; float wv=k>520.5?lastW:wave;      // the last day may keep its own time
+  float k=iD.x, h=iD.y; vec3 p=g; float x=(iD.w-3.)*1.1; p.y*=1.+(x+g.x)*iK; float wv=k>520.5?lastW:k>stopK?-1e4:wave;      // the last day may keep its own time
  
   float a=sat((wave+lead-k)/aspan), e2=1.-pow(1.-a,3.); float q=sat((wv-k)/span), e=q*q*q*(q*(q*6.-15.)+10.); float s=max(0.,(wv-k-span)/7.);
   vec3 C=iC; vec3 n=gn; float fl=0.;

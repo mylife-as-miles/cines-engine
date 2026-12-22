@@ -68,7 +68,7 @@ void main(){ float s=sin(sC.w), c=cos(sC.w); M=mat3(c,s,0.,-s,c,0.,0.,0.,1.); ve
   if(kindB<.5){ C+=col*.006+col*(rimI*(.10+.25*sat(p.z/sH.z*.5+.5))+pow(rimI,4.)*(.5+1.6*pow(1.-nv,2.)))*sE.w; vec3 bl=vec3(0.); for(int i=0;i<nB;i++){ vec3 m=bP[i].xyz-wp; float m2=dot(m,m); bl+=bL[i].rgb*bL[i].a*exp(-m2*(bL[i].r>.9?9.:2.5))/(m2*16.+.55); } C+=min(bl,vec3(3.))*(.045+.35*rimI); }     // its bubbles shine on it
   else { float dc=length(vec3(p.x/sH.x,p.y/sH.y*.6,p.z/sH.z)*vec3(.8,1.,.75)); float cm=sE.w*(1.75*exp(-dc*dc*6.5)+.42*exp(-dc*dc*1.6)+.05+.34*sat(-p.z/sH.z*.8)); vec3 e=col*cm; float mx=max(e.r,max(e.g,e.b))+1e-4; float el=col.r>.9?1.12:mix(1.05,1.6,sat(col.g)); e*=el*(1.-exp(-mx/el))/mx; C=C*(1.-.60*sat(cm))*(col.r>.9?.45:1.)+e+col*rimI*(.10+.5*sE.w)*(.4+pow(1.-nv,1.5)); C+=mix(col,vec3(1.),.2)*pow(max(0.,dot(-n,normalize(vec3(-.45,-.5,.74)))),4.)*(.35+.9*sE.w); }
   C=mix(C,SIG*min(g3,3.)*.34,sat(g3*.16)*(.35+.65*rimI));
-  vec3 rf=air(R)*vec3(.6,1.5,1.6)+lampsB(R,.02)*1.25+glint(wp+N*.01,R,.012)*1.6; C=C*(1.-F)+rf*(F+.018); if(any(isnan(C))) C=vec3(0.); C=clamp(C,vec3(0.),vec3(30.));
+  vec3 rf=air(R)*vec3(.6,1.5,1.6)+lampsB(R,.02)*1.25+glint(wp+N*.01,R,kindB>.5?.030:.150)*(kindB>.5?1.3:.62); C=C*(1.-F)+rf*(F+.018); if(any(isnan(C))) C=vec3(0.); C=clamp(C,vec3(0.),vec3(30.));
   float z=dot(wp-eye,fwd); float nr=smoothstep(.16,.55,z); C=mix(textureLod(backT,u0,0.).rgb,C,nr); o=vec4(C,apert*(1./focus-1./z)*Hpx); }
 #endif
 
@@ -83,7 +83,7 @@ void main(){ int k=gl_VertexID/6, v=gl_VertexID%6; int e=(v==1||v==2||v==4)?1:0;
 in vec2 ax; in float sl, zz; out vec4 o; uniform float head, rad, tail, power; uniform vec3 fade; // head: how far the light has run
 void main(){ if(sl>head+.02||sl<tail) discard; float x=abs(ax.x), b=ax.y; float r=rad; float w1=sqrt(r*r+b*b*.45), k=r/w1; float body=exp(-pow(x/w1,2.)*1.1)*k; float hal=exp(-x*x/(.0022+b*b))*.13*(.047/sqrt(.0022+b*b));
   float beh=head-sl; float p1=fract((sl-time*5.2)/1.7), p2=fract((-sl-time*3.9)/2.3+.4); float pk=exp(-(1.-p1)*7.)*smoothstep(0.,.32,1.-p1)*1.6+exp(-(1.-p2)*9.)*smoothstep(0.,.32,1.-p2)*1.2; float tip=exp(-beh*beh*70.)*smoothstep(-.02,.02,beh);
-  float I=.72+pk*1.5+tip*3.2; float core=exp(-pow(x/w1,2.)*7.)*k; vec3 c=SIG*(body*min(I,2.6)+hal*(I*.8))+vec3(1.,.50,.16)*core*(pk*.9+tip*2.5+.04); c*=power*smoothstep(tail,tail+.5,sl); float ff=smoothstep(fade.x,fade.y,sl); ff=fade.z>0.?ff:1.-ff; o=vec4(c,smoothstep(.16,.62,c.r))*ff; }
+  float I=.72+pk*1.5+tip*3.2; float core=exp(-pow(x/w1,2.)*7.)*k; vec3 c=SIG*(body*min(I,2.6)+hal*(I*.8))+vec3(1.,.50,.16)*core*(pk*.9+tip*2.5+.04); c*=power*smoothstep(tail,tail+.5,sl); float ff=smoothstep(fade.x,fade.y,sl); ff=fade.z>0.?ff:1.-ff; float kk=clamp(k*1.25,.22,1.); o=vec4(c,smoothstep(.10*kk,.50*kk,c.r))*ff; }   // out of focus it is thinner light, but it still covers what is behind it
 #endif
 
 #ifdef SEAM

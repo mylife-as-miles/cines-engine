@@ -428,6 +428,29 @@ def satin(name, rgb, rough=(0.35, 0.5), metal=0.0, bump=0.0, grime=0.0, spec=0.5
     return m
 
 
+def letter_enamel(name="letter enamel", rgb=(0.80, 0.72, 0.56)):
+    """Cream vitreous enamel on cast bronze: ivory and butter clouds under a clear gloss, a little dust on every upper face,
+    and the enamel rubbed off the letters' chamfered edges in places, down to the bronze."""
+    m, nt, b = _new(name)
+    o, w = _obj(nt), _world(nt)
+    cloud = _maprange(nt, _noise(nt, w, 3.4, 4.0, 0.6), 0.32, 0.70, 0.0, 1.0)
+    col = _mix(nt, cloud, tuple(c * k for c, k in zip(rgb, (0.94, 0.91, 0.84))), tuple(c * k for c, k in zip(rgb, (1.05, 1.06, 1.08))))
+    nx, ny, nz = _xyz(nt, _out(_n(nt, "ShaderNodeTexCoord"), "Normal"))        # the face looks along -Y, the chamfer between
+    f = _math(nt, "ABSOLUTE", ny)
+    edge = _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", f, _math(nt, "SUBTRACT", 1.0, f)), 4.0, clamp=True)
+    rub = _maprange(nt, _noise(nt, w, 9.0, 5.0, 0.7), 0.47, 0.58, 0.0, 1.0)
+    worn = _math(nt, "MULTIPLY", _maprange(nt, edge, 0.30, 0.70, 0.0, 1.0), rub, clamp=True)
+    col = _mix(nt, _maprange(nt, nz, 0.4, 1.0, 0.0, 0.35), col, (0.42, 0.33, 0.21))
+    col = _mix(nt, worn, col, (0.46, 0.27, 0.10))
+    _link(nt, col, b.inputs["Base Color"])
+    _link(nt, _math(nt, "MULTIPLY", worn, 0.8), b.inputs["Metallic"])
+    _link(nt, _maprange(nt, _noise(nt, o, 14.0, 4.0, 0.6), 0.3, 0.7, 0.30, 0.46), b.inputs["Roughness"])
+    b.inputs["Coat Weight"].default_value = 0.25
+    b.inputs["Coat Roughness"].default_value = 0.22
+    b.inputs["Specular IOR Level"].default_value = 0.45
+    return m
+
+
 def dark_metal(name, rgb=(0.36, 0.19, 0.055), rough=(0.20, 0.44)):
     """Old brass: brown where it has tarnished, bright gold where hands and cloths polish it."""
     m, nt, b = _new(name)

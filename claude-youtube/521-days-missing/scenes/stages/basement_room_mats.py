@@ -674,9 +674,10 @@ def build():
     return M
 
 
-def reflection_card(name="glass card", rgb=(0.52, 0.87, 0.95), pane=17.0, base=1.6):
+def reflection_card(name="glass card", rgb=(0.52, 0.87, 0.95), pane=17.0, base=1.6, at=(0.045, -0.085), turn=-17.0, half=(0.095, 0.105)):
     """What the black glass of the phone mirrors (metres, from the card's middle; +x is the frame's left, -y its top): the
-    window's two soft panes across the upper left of the display, over a faint slope of light."""
+    window's two soft panes across the upper left of the display, over a faint slope of light. at, turn, half: where the
+    window's middle lies on the card, how it is turned (degrees), its half sizes."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     M[name] = m
@@ -685,15 +686,15 @@ def reflection_card(name="glass card", rgb=(0.52, 0.87, 0.95), pane=17.0, base=1
         nt.nodes.remove(n)
     mp = _n(nt, "ShaderNodeMapping")
     mp.vector_type = "TEXTURE"
-    mp.inputs["Location"].default_value = (0.045, -0.085, 0.0)
-    mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(-17))
+    mp.inputs["Location"].default_value = (*at, 0.0)
+    mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(turn))
     tc = _n(nt, "ShaderNodeTexCoord")
     _link(nt, tc.outputs["Object"], mp.inputs["Vector"])
     x, y, _ = _xyz(nt, mp.outputs["Vector"])
     ax, ay = _math(nt, "ABSOLUTE", x, 0.0), _math(nt, "ABSOLUTE", y, 0.0)
     soft = 0.016
-    k = _maprange(nt, ax, 0.095, 0.095 + soft, 1.0, 0.0, smooth=True)
-    k = _math(nt, "MULTIPLY", k, _maprange(nt, ay, 0.105, 0.105 + soft, 1.0, 0.0, smooth=True))
+    k = _maprange(nt, ax, half[0], half[0] + soft, 1.0, 0.0, smooth=True)
+    k = _math(nt, "MULTIPLY", k, _maprange(nt, ay, half[1], half[1] + soft, 1.0, 0.0, smooth=True))
     k = _math(nt, "MULTIPLY", k, _maprange(nt, ax, 0.004, 0.004 + soft * 0.7, 0.0, 1.0, smooth=True))
     ox, oy, _ = _xyz(nt, tc.outputs["Object"])
     slope = _maprange(nt, _math(nt, "SUBTRACT", ox, _math(nt, "MULTIPLY", oy, 0.7)), -0.22, 0.26, 0.15, 1.0, smooth=True)

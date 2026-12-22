@@ -32,8 +32,10 @@ Shot kinds (each renders at 1920x1080, 24 fps, every frame converted to BT.709 b
   plate   a Blender frame, out/stages/<stage>/color_<cam>.png, else frames/raw/<stage>/<cam>.png, else out/stages/<stage>/final_<cam>.png (or "file"); always the
           raw frame, graded here with scenes/shoot.py's GRADE and fresh grain on every frame. A slow move at constant
           speed: "move": {"push": 3, "drift": -2, "tilt": 1} in percent over the shot (push > 0 in, < 0 out; drift > 0
-          right; tilt > 0 up); the framing zoom is raised just enough that no edge is ever pulled into frame. No depth
-          warp, no parallax.
+          right; tilt > 0 up); the framing zoom is raised just enough that no edge is ever pulled into frame.
+          A real camera move instead: "move": {"cam": {"arc": 5, "dolly": 8, "hold": [0.4, 0.6]}} films the picture from
+          moving places in its own set, with the set's own depth (tools/dolly.py, scenes/depth.py). While the depth file
+          is missing, "push" (default 3) stands in.
   screen  a plate with a canvas page (or an image) laid on its screen through final_<cam>.corners.json, following the move.
   page    a plate with a page (a PDF page or an image) laid on its sheet, phrase marks under lines ("marks").
   photo   a still with a slow push and the archive's light grade.
@@ -277,6 +279,21 @@ def dark(reason):
     return {"kind": "ground", "seed": 1, "drift": [16, -6], "zoom": [1.0, 1.02], "missing": reason}
 
 
+def depth_file(img):
+    """The depth of a picture out/stages/<stage>/color_<cam>.png: <cam>.depth.json (scenes/depth.py) beside it."""
+    p = ROOT / img
+    d = p.parent / f"{p.stem.removeprefix('color_').removesuffix('_graded')}.depth.json"
+    return d if d.exists() else None
+
+
+def camera_table():
+    """design/edit/moves.json: "stage/camera" -> the real camera move of every shot on that picture (tools/dolly.py), or
+    "shot id" -> that shot's own move. The second renders behind near things (scenes/depth.py --moves) are made for the
+    picture's move: a shot's own one may go the other way or less far, never further."""
+    f = ROOT / "design/edit/moves.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def reveal_of(s, segs, start, warnings):
     """A second render of the same frame with something added (words built in the set, a lamp turned on), shown on the spoken
     word. "reveal": {"file", "at": anchor | "t0": s, "dur", "wipe": false for a plain change of light}; or "parts": a list of
@@ -287,6 +304,8 @@ def reveal_of(s, segs, start, warnings):
     if not f.exists():
         warnings.append(f"{s['id']}: no word picture {r['file']} yet (the plain plate stands in)")
         return None
+    raw = f.with_name(f.name.replace("_graded.png", ".png"))      # both pictures raw: the grade comes once, after the change
+    f = raw if raw.exists() else f
     when = lambda p: anchor_time(p["at"], segs) - start if "at" in p else float(p.get("t0", 0.3))
     return {"image": rel(f), "parts": [{"box": p.get("box", [0, 0, 1, 1]), "t0": round(max(0.0, when(p)), 4), "wipe": p.get("wipe", r.get("wipe", True)),
                                         "dur": float(p.get("dur", r.get("dur", 0.7)))} for p in r.get("parts", [r])]}
@@ -300,6 +319,13 @@ def resolve_source(s, n, warnings, segs=None, start=0.0):
             return dark(f"no frame for {s.get('plate') or s.get('file')}")
         mv = plan_move(move_of(s), n, image_size(img), s.get("c", [0.5, 0.5]), s.get("z", 1.0))
         src = {"kind": kind, "image": rel(img), "move": move_of(s), **mv}
+        table = camera_table()
+        cam = move_of(s).get("cam", table.get(s["id"], table.get(s.get("plate"))))      # "cam": false keeps a shot flat
+        if cam and kind == "plate":
+            if depth_file(img):
+                src["cam"], src["depth"] = cam, rel(depth_file(img))
+            else:
+                warnings.append(f"{s['id']}: no depth for {rel(img)} yet (a flat push stands in)")
         if kind == "plate":
             rv = reveal_of(s, segs, start, warnings) if s.get("reveal") else None
             return {**src, "reveal": rv} if rv else src
@@ -500,7 +526,7 @@ def write_md(edl, P):
 
 def grade_filter():
     src = (ROOT / "scenes/shoot.py").read_text()
-    m = re.search(r'GRADE = \((.*?)\)\s*#', src, re.S)
+    m = re.search(r'^GRADE = \((.*?)\)\s*(?:#.*)?$', src, re.S | re.M)
     return "".join(re.findall(r'"([^"]*)"', m.group(1))).replace("allf=u", "allf=t+u")   # grain fresh on every frame
 
 
@@ -514,9 +540,14 @@ def stamp(p):
 
 def shot_deps(e):
     src, deps = e["source"], set()
-    for k in ("image", "pins", "clip"):
+    for k in ("image", "pins", "clip", "depth"):
         if k in src:
             deps.add(src[k])
+    if "cam" in src:
+        deps.add("tools/dolly.py")
+        for d in {src["depth"], *([rel(depth_file(ROOT / src["reveal"]["image"]))] if "reveal" in src and depth_file(ROOT / src["reveal"]["image"]) else [])}:
+            back = d.removesuffix(".depth.json") + ".back.json"
+            deps.update({d} | ({back} if (ROOT / back).exists() else set()))
     if "reveal" in src:
         deps.add(src["reveal"]["image"])
     if "tex" in src:
@@ -586,9 +617,55 @@ def reveal_masks(rv, h, w):
     return out
 
 
+def reveal_k(rv, parts, t):
+    """How far the second picture is in at time t, for every place of the frame (over 1 where the edge of light passes)."""
+    import numpy as np
+    k = 0.0
+    for m, x, p in parts:
+        u = np.clip((t - p["t0"]) / p["dur"], 0, 1)
+        if p["wipe"]:
+            u = u * (2 - u) if u < 1 else 1.0             # quick in, soft landing
+            q = np.clip((u * 1.36 - x) / 0.36, 0, 1)
+            k = k + m * q * q * (3 - 2 * q) * (1 + 0.8 * np.exp(-(((u * 1.36 - x) - 0.30) / 0.12) ** 2) * (1 - u))
+        else:
+            k = k + m * (u * u * (3 - 2 * u))
+    return k
+
+
+def cam_frames(src, n):
+    """A real camera through the finished picture (tools/dolly.py); a reveal's second picture is filmed by the same camera."""
+    import cv2
+    import numpy as np
+    sys.path.insert(0, str(TOOLS))
+    import dolly
+    def film(image, depth, gl=None, first=None):
+        d = Path(ROOT / depth)
+        cam = d.name.removesuffix(".depth.json")
+        z, meta = dolly.load(d.parent, cam)
+        return dolly.Dolly(read_rgb(image), z, meta, src["cam"], gl=gl, first=first, back=dolly.back(d.parent, cam))
+    one, rv, two = film(src["image"], src["depth"]), src.get("reveal"), None
+    if rv:
+        two = film(rv["image"], rel(depth_file(ROOT / rv["image"]) or ROOT / src["depth"]), one.c, one)
+        parts = reveal_masks(rv, 270, 480)
+        ends = [(p["t0"], p["t0"] + p["dur"]) for _, _, p in parts]
+    for i in range(n):
+        t, u = i / FPS, i / max(1, n - 1)
+        if not rv or t <= min(a for a, _ in ends):
+            yield one.frame(u).tobytes()
+        elif t >= max(b for _, b in ends):
+            yield two.frame(u).tobytes()
+        else:
+            k = np.broadcast_to(np.asarray(reveal_k(rv, parts, t), np.float32), (270, 480, 1))
+            a, b = one.frame(u).astype(np.float32), two.frame(u).astype(np.float32)
+            yield (a + (b - a) * two.map(u, k) + 0.5).clip(0, 255).astype(np.uint8).tobytes()
+
+
 def plate_frames(src, n):
     import cv2
     import numpy as np
+    if "cam" in src:
+        yield from cam_frames(src, n)
+        return
     img, rv = read_rgb(src["image"]), src.get("reveal")
     if rv:
         one, two = img, read_rgb(rv["image"])
@@ -603,16 +680,7 @@ def plate_frames(src, n):
         elif rv and t >= max(b for _, b in ends):
             img = two
         elif rv:                                          # a soft edge of light goes across, left to right, brightest where it passes
-            k = 0.0
-            for m, x, p in parts:
-                u = np.clip((t - p["t0"]) / p["dur"], 0, 1)
-                if p["wipe"]:
-                    u = u * (2 - u) if u < 1 else 1.0         # quick in, soft landing
-                    q = np.clip((u * 1.36 - x) / 0.36, 0, 1)
-                    k = k + m * q * q * (3 - 2 * q) * (1 + 0.8 * np.exp(-(((u * 1.36 - x) - 0.30) / 0.12) ** 2) * (1 - u))
-                else:
-                    k = k + m * (u * u * (3 - 2 * u))
-            img = (one + add * k + 0.5).clip(0, 255).astype(np.uint8)
+            img = (one + add * reveal_k(rv, parts, t) + 0.5).clip(0, 255).astype(np.uint8)
         yield cv2.warpAffine(img, move_affine(src, i, n), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).tobytes()
 
 
