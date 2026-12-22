@@ -1,0 +1,8 @@
+[
+  [0.89, "two bundles of lines are cut at the phone", 0.48, 0.35],
+  [1.37, "two more bundles are cut", 0.48, 0.4],
+  [1.81, "three more bundles are cut", 0.47, 0.5],
+  [2.33, "the big cut: seven bundles go one after the other, the last at 2.63", 0.47, 1.0],
+  [3.49, "the last three bundles are cut, only her line is left (smaller cuts before it: four at 2.81, three at 3.15)", 0.43, 0.7],
+  [3.85, "the phone drops into her line and the line takes its weight, lowest point at 3.94", 0.44, 0.9]
+]

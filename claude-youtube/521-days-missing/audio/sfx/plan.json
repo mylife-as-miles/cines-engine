@@ -7,7 +7,7 @@
   "guidance": 1.0,
   "sample_rate_raw": 44100
  },
- "licence": "Stability AI Community License (free under USD 1M annual revenue); credit in audio/CREDITS.md when that file is written",
+ "licence": "Stability AI Community License (free under USD 1M annual revenue); credit in audio/CREDITS.md",
  "finish": {
   "bed": "48 kHz (soxr), loop-ready (the last 2 s crossfaded equal-power into the head), stereo, normalised to -24 LUFS integrated, true peak at or under -3 dBTP, FLAC 24-bit",
   "shot": "48 kHz, onset trimmed (first 1 ms frame within 40 dB of the peak, cut 3 ms early, 2 ms de-click), tail below -60 dB re peak trimmed, peak -1 dBFS, 0.15 s raised-cosine fade-out, FLAC 24-bit",
@@ -256,5 +256,10 @@
    ],
    "status": "dropped after three takes: every take read as a hit (drum, gunshot, explosion), which this film must never have; no file kept, no door in the courtroom"
   }
- ]
+ ],
+ "earshot": {
+  "about": "Two beds from earshot instead of Stable Audio (audio/CREDITS.md): earshot.make(sound=..., sr=48000, bits=24), then FLAC.",
+  "amb_river_wide": "stream/river",
+  "amb_underwater": "underwater/deep"
+ }
 }

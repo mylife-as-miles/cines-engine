@@ -75,11 +75,39 @@
   {
    "id": "B04",
    "from": "03.01",
-   "to": "03.04-0.3",
+   "to": "v2-03-05",
    "sound": "amb_desert_wind",
    "lufs": -43,
    "xfade": 0.8,
    "why": "the high desert"
+  },
+  {
+   "id": "B04r",
+   "from": "v2-03-05",
+   "to": "v2-03-06",
+   "sound": "amb_river_wide",
+   "lufs": -41,
+   "lp": 3200,
+   "xfade": 0.12,
+   "why": "a wide river at sunset, from the air"
+  },
+  {
+   "id": "B04u",
+   "from": "v2-03-06",
+   "to": "v2-03-06$",
+   "sound": "amb_underwater",
+   "lufs": -36,
+   "xfade": 0.05,
+   "why": "the cut goes under the surface, and so does the ear"
+  },
+  {
+   "id": "B04b",
+   "from": "v2-03-06$",
+   "to": "03.04-0.3",
+   "sound": "amb_desert_wind",
+   "lufs": -43,
+   "xfade": 0.2,
+   "why": "back in the open"
   },
   {
    "id": "B05",
@@ -196,6 +224,11 @@
   "No fake radio, 911, call or video-call audio; no recreated voices; no notification, message or ringtone sounds presented as real (the phone, the game and the call are silent).",
   "No splash for the phone in the river, no door breach, no gavel, no sirens, no impacts or stingers on any reference to abuse.",
   "No game sounds: the game is never made to sound like anything.",
-  "Never two effects within 150 ms; about one effect every three minutes."
- ]
+  "In the graphics: no whoosh, riser, boom, bell or notification; nothing that rings; nothing on a line about abuse (03.04-03.05)."
+ ],
+ "graphics": {
+  "dir": "audio/sfx/gfx",
+  "gain_db": 0,
+  "why": "one small stereo track per moving graphic (audio/foley_v2.json, audio/tools/foley.py): tiles, paper, thread, water, on the frame where they are seen"
+ }
 }
