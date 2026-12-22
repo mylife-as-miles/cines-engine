@@ -166,6 +166,9 @@ async function hairtest(id){
   await s.browser.close()
 }
 
+if(require.main!==module)module.exports={session,person,hair,capture,exportRigged,spec,log}   // clothes_editor.cjs
+else{
 const [mode,...rest]=process.argv.slice(2)
 ;(mode==='hairtest'?hairtest(rest[0]||'agent_a'):build(rest.length?rest:Object.keys(spec)))
   .catch(e=>{console.error(e);process.exit(1)})
+}

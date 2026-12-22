@@ -13,7 +13,6 @@ import numpy as np
 from mathutils import Vector
 
 import beyond_rig as br
-import tailor as tl
 
 FWD = Vector((0, -1, 0))
 LEFT = Vector((1, 0, 0))
@@ -184,6 +183,27 @@ def ear(arm, side_sign):
 
 
 # ------------------------------------------------------------------------------------------------ poses
+def flat_feet(arm, body_obj):
+    """Put both soles flat: the editor's sitting pose stands on its toes. Each foot turns at the ankle until the heel
+    and the ball of the foot are level."""
+    groups = {g.index: g.name for g in body_obj.vertex_groups}
+    for s in "lr":
+        idx = [v.index for v in body_obj.data.vertices if any(groups[g.group] == f"foot_{s}" and g.weight > 0.5 for g in v.groups)]
+        for _ in range(3):
+            P = br.eval_points(body_obj)
+            an, ball = br.bone_head(arm, f"foot_{s}"), br.bone_head(arm, f"ball_{s}")
+            h = Vector((ball.x - an.x, ball.y - an.y, 0))
+            L = h.length
+            h.normalize()
+            U = [((P[i] - an).dot(h), P[i].z) for i in idx]
+            u0, z0 = min((q for q in U if q[0] < 0.0), key=lambda q: q[1])
+            u1, z1 = min((q for q in U if q[0] > 0.6 * L), key=lambda q: q[1])
+            pitch = math.degrees(math.atan2(z0 - z1, u1 - u0))      # + : the heel is up
+            br.rot_world(arm, f"foot_{s}", h.cross(Vector((0, 0, 1))), pitch)
+            if abs(pitch) < 0.4:
+                break
+
+
 def _seated_props(holder, arm, body_obj, cid, garments, with_legs=True):
     seat_z = seat_height(body_obj, arm, garments + [body_obj])
     fz = floor_z(body_obj)
@@ -192,31 +212,37 @@ def _seated_props(holder, arm, body_obj, cid, garments, with_legs=True):
 
 
 def agent_a_seated(holder, arm, body_obj, garments):
+    flat_feet(arm, body_obj)
     head_look(arm, Vector((0, -1, -0.45)), 1.0)
     lean(arm, 14)
     seat_z, fz, props = _seated_props(holder, arm, body_obj, "agent_a", garments)
     top = seat_z + 0.29
     sh = {s: br.bone_head(arm, f"upperarm_{s}") for s in "lr"}
     for s, sg in (("l", 1), ("r", -1)):
-        elbow = Vector((sh[s].x + sg * 0.05, sh[s].y - 0.16, top + 0.035))
-        place_arm(arm, s, elbow, Vector((-sg * 0.42, -0.9, 0.0)), at_height=True)
+        elbow = Vector((sh[s].x + sg * 0.05, sh[s].y - 0.16, top + 0.070))                   # the forearm's own thickness and its sleeve
+        wrist = place_arm(arm, s, elbow, Vector((-sg * 0.42, -0.9, 0.0)), at_height=True)
+        el = br.bone_head(arm, f"lowerarm_{s}")
+        reach = (wrist - el).length
+        drop = (el.z - (top + 0.088)) / reach                      # both wrists at the keyboard's height, fingers on the keys
+        br.aim(arm, f"lowerarm_{s}", Vector((-sg * 0.42, -0.9, 0.0)).normalized() * math.sqrt(1 - drop * drop) - Vector((0, 0, drop)))
         palm_to(arm, s, Vector((0, 0, -1)))
-        hand_dir(arm, s, Vector((-sg * 0.3, -0.95, -0.12)))
+        hand_dir(arm, s, Vector((-sg * 0.3, -0.95, -0.02)))
         br.curl(arm, s, (12, 18, 10), (5, 8, 5))
     chest = br.bone_head(arm, "spine_04")
     t_y = chest.y - 0.36
-    props += table(holder, "agent_a", top, (chest.x, t_y - 0.1), 1.3, 0.75, floor=fz)
+    props += table(holder, "agent_a", top, (chest.x, t_y - 0.165), 1.3, 0.75, floor=fz)
     props += laptop(holder, "agent_a", top, (chest.x, t_y - 0.2))
     return props
 
 
 def deputy_seated(holder, arm, body_obj, garments):
+    flat_feet(arm, body_obj)
     head_look(arm, Vector((0, -1, -0.25)), 1.0)
     lean(arm, 5)
     seat_z, fz, props = _seated_props(holder, arm, body_obj, "deputy", garments)
     top = seat_z + 0.29
     sh = br.bone_head(arm, "upperarm_r")
-    place_arm(arm, "r", Vector((sh.x - 0.06, sh.y - 0.12, top + 0.04)), Vector((0.25, -0.96, 0.0)), at_height=True)
+    place_arm(arm, "r", Vector((sh.x - 0.06, sh.y - 0.12, top + 0.056)), Vector((0.25, -0.96, 0.0)), at_height=True)
     palm_to(arm, "r", Vector((0, 0, -1)))
     hand_dir(arm, "r", Vector((0.2, -0.97, -0.1)))
     br.curl(arm, "r", (10, 15, 8), (5, 8, 5))
@@ -233,33 +259,31 @@ def deputy_seated(holder, arm, body_obj, garments):
 
 
 def agent_b_stand(holder, arm, body_obj, garments):
-    """Arms folded: the left forearm under, the right over, hands on the opposite upper arms."""
-    sp3, sp4 = br.bone_head(arm, "spine_03"), br.bone_head(arm, "spine_04")
+    """Arms folded: the left forearm lies across the waist with its hand under the right elbow; the right forearm
+    lies above and before it, its hand resting on the left upper arm."""
     sh = {s: br.bone_head(arm, f"upperarm_{s}") for s in "lr"}
-    fy = sp4.y - 0.13
-    place_arm(arm, "l", Vector((sh["l"].x + 0.07, sp3.y - 0.05, sp3.z + 0.0)), Vector((-0.93, -0.3, 0.2)))
-    place_arm(arm, "r", Vector((sh["r"].x - 0.07, sp3.y - 0.09, sp3.z + 0.03)), Vector((0.92, -0.28, 0.27)))
-    palm_to(arm, "l", Vector((0, 0.3, -1)))
-    palm_to(arm, "r", Vector((0, 0.6, 0.3)))
-    hand_dir(arm, "l", Vector((-0.6, 0.6, 0.2)))
-    hand_dir(arm, "r", Vector((0.5, 0.75, 0.25)))
-    br.curl(arm, "l", (35, 45, 30), (10, 20, 10))
-    br.curl(arm, "r", (30, 40, 25), (10, 15, 10))
+    z = sh["l"].z - 0.165                                        # forearms' height: the lower one under the bust
+    place_arm(arm, "l", Vector((sh["l"].x + 0.002, -0.128, z - 0.022)), Vector((-0.955, -0.30, 0.0)))
+    place_arm(arm, "r", Vector((sh["r"].x - 0.012, -0.158, z + 0.045)), Vector((0.955, -0.27, 0.19)))
+    palm_to(arm, "l", Vector((0, 0.45, 1)))
+    palm_to(arm, "r", Vector((0, 1, -0.25)))
+    hand_dir(arm, "l", Vector((-0.93, 0.30, 0.10)))
+    hand_dir(arm, "r", Vector((0.90, 0.37, -0.03)))
+    br.curl(arm, "l", (18, 24, 14), (8, 14, 8))
+    br.curl(arm, "r", (12, 16, 10), (6, 12, 8))
     head_look(arm, Vector((0, -1, 0.05)), 0.6)
     return []
 
 
 def agent_c_stand(holder, arm, body_obj, garments):
-    """Right hand in the trouser pocket."""
-    pel = br.bone_head(arm, "pelvis")
-    th = br.bone_head(arm, "thigh_r")
-    # the wrist at the pocket mouth, the hand inside the trousers (hidden by them)
-    target = Vector((th.x - 0.075, th.y - 0.055, pel.z - 0.06))
-    sh = br.bone_head(arm, "upperarm_r")
-    br.reach(arm, "r", target, sh + Vector((-0.25, 0.3, -0.3)))
-    palm_to(arm, "r", Vector((0.8, 0.2, 0)))
-    hand_dir(arm, "r", Vector((0.25, 0.05, -0.97)))
-    br.curl(arm, "r", (20, 25, 15), (10, 10, 5))
+    """Both arms hanging, the right a little bent. (A hand in the trouser pocket has to lift the front of a buttoned
+    jacket out of its way, which the draped jacket cannot follow: the hand came through the cloth.)"""
+    wl, sh = br.bone_head(arm, "hand_l"), br.bone_head(arm, "upperarm_r")
+    mid = br.bone_head(arm, "pelvis").x
+    br.reach(arm, "r", Vector((2 * mid - wl.x + 0.004, wl.y - 0.050, wl.z + 0.030)), sh + Vector((-0.20, 0.4, -0.3)))
+    palm_to(arm, "r", Vector((1, 0.25, 0)))
+    hand_dir(arm, "r", Vector((0.10, -0.12, -0.98)))
+    br.curl(arm, "r", (18, 24, 14), (8, 10, 6))
     head_look(arm, Vector((0.25, -1, 0)), 0.7)
     return []
 
@@ -362,7 +386,7 @@ def teen_sit_floor(holder, arm, body_obj, garments):
     pel = br.bone_head(arm, "pelvis")
     bottom = seat_height(body_obj, arm, garments + [body_obj])
     shoes = [g for g in garments if "_shoes" in g.name]
-    lift = 0.0
+    lift = 0.0 if shoes else 0.030                               # posed bare: room for the boots' soles
     for _ in range(3):
         for s, sg in (("l", 1), ("r", -1)):
             th = br.bone_head(arm, f"thigh_{s}")
@@ -395,6 +419,7 @@ def teen_sit_floor(holder, arm, body_obj, garments):
 def parent_call_hold(holder, arm, body_obj, garments):
     """Seated at a kitchen table, elbows on it, a phone held up in both hands in front of her face for a video
     call (hidden by her head from behind)."""
+    flat_feet(arm, body_obj)
     head_look(arm, Vector((0, -1, 0.0)), 1.0)
     lean(arm, 6)
     seat_z, fz, props = _seated_props(holder, arm, body_obj, "parent", garments)

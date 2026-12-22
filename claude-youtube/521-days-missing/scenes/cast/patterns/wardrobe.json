@@ -1,0 +1,10 @@
+{
+ "_about": "What each cast member wears. 'editor' pieces come from Beyond Engine's own wardrobe (worn in the editor's A pose, exported rigged); 'patterns' pieces are cut in patterns/ and sewn and draped by drape.py. Colours are sRGB hex.",
+ "teen": {"editor": [{"preset": "cargo", "color": "#1e2024"}, {"preset": "hoodie", "color": "#2f3237"}, {"preset": "boots", "color": "#151617"}]},
+ "parent": {"editor": []},
+ "agent_a": {"editor": []},
+ "agent_b": {"editor": []},
+ "agent_c": {"editor": []},
+ "deputy": {"editor": [{"preset": "boots", "color": "#0f0f0f"}]},
+ "mother": {"editor": [{"preset": "boots", "color": "#161616"}]}
+}

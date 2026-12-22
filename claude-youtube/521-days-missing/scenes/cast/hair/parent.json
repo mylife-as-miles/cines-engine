@@ -1,0 +1,18 @@
+{
+ "style": "Dark brown shoulder-length hair with a soft wave, side part, one even colour",
+ "family": "long",
+ "seed": 47,
+ "color": "#4a3a2e",
+ "hairline": [[0, 28.5], [12, 29], [24, 28], [33, 25.5], [41, 20], [48, 16], [56, 11], [64, 6], [69, 0], [72, -8], [74, -9.5], [76, -6], [78, 2], [82, 4], [90, 5.5], [97, 5], [102, 2], [106, -9], [111, -21], [118, -31], [126, -37], [138, -43], [150, -47.5], [165, -50.5], [180, -51.5]],
+ "part": {"front_x": -22, "back_x": -8, "end_z": -38},
+ "whorl": [-6, 101, -46],
+ "length": {"end_front": -205, "end_side": -222, "end_back": -228, "layers": 26, "jitter": 11},
+ "flow": {"part_reach": 45, "back": 0.6},
+ "body": {"low": 3.5, "high": 17, "rise_mm": 20},
+ "groomlab": [{"op": "smooth", "amount": 0.35}, {"op": "gravity", "amount": 0.25}],
+ "wave": {"amplitude": 7.5, "from": 70, "length": 150, "patch": 85},
+ "edge": {"band": [9, 12, 7, 6, 8, 8], "short": 0.6},
+ "clumps": [{"size": 260, "strength": 0.45, "from": 0.3}, {"size": 60, "strength": 0.5, "from": 0.15}, {"size": 10, "strength": 0.65, "from": 0.06, "shape": 0.8}],
+ "frizz": {"mm": 0.6, "loose": 0.03, "loose_gain": 7},
+ "sim": {"face_mm": 55}
+}

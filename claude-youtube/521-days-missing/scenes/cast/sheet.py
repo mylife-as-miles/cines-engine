@@ -78,6 +78,12 @@ SHOTS = {
     },
 }
 
+for (_c, _p), _s in SHOTS.items():                              # the turnaround used to check the clothes
+    if _c == "teen":
+        _s["back"], _s["back34"] = (180, None, "body", FULL, 50), (218, None, "body", FULL, 50)
+    else:
+        _s["side"], _s["back"] = (90, None, "body", FULL, 50), (180, None, "body", FULL, 50)
+
 
 def char_objects(cid):
     return [o for o in bpy.data.objects if o.type in ("MESH", "CURVES") and o.name.startswith(cid + "_")]
@@ -221,13 +227,25 @@ def stone_material(name, rgb, rough=0.6):
     return m
 
 
+SMALL = {"button": (0.022, 0.022, 0.024), "hole": (0.004, 0.004, 0.004), "socks": (0.03, 0.03, 0.032),
+         "shirt button": (0.16, 0.165, 0.175), "metal": (0.12, 0.12, 0.125), "belt": (0.02, 0.02, 0.02)}
+
+
 def stone_look(cid):
     st = SPEC[cid].get("stone", {})
     hair_rgb = tuple(st.get("hair", (0.2, 0.2, 0.21)))
     done = set()
+    strands = [o for o in char_objects(cid) if o.type == "CURVES"]
+    if strands and any(nd.type == "VALUE" or "look" in nd.name.lower() for o in strands for m in o.data.materials if m and m.node_tree
+                       for nd in m.node_tree.nodes):
+        import hair
+        hair.set_look(cid, "stone")                                  # hair.py's own stone finish
+        done |= {m.name for o in char_objects(cid) if "hair" in o.name.lower() for m in o.data.materials if m}
     for o in char_objects(cid):
         n = o.name[len(cid) + 1:].lower()
         if o.type == "CURVES":
+            if any(m and m.name in done for m in o.data.materials):
+                continue
             o.data.materials.clear()
             o.data.materials.append(stone_material(f"{cid} stone hair strands", hair_rgb))
             continue
@@ -243,8 +261,11 @@ def stone_look(cid):
             elif "shoes" in n:
                 set_flat(m, tuple(st.get("shoes", (0.045, 0.043, 0.042))), 0.5, spec=0.3)
             else:
-                key = m.name[len(cid) + 1:] if m.name.startswith(cid + " ") else None
-                key = {"uniform": "shirt", "belt": "belt"}.get(key, key)
+                full = m.name[len(cid) + 1:] if m.name.startswith(cid + " ") else ""
+                if full in SMALL:                                    # buttons, socks, buckles
+                    set_flat(m, SMALL[full], 0.45, spec=0.3)
+                    continue
+                key = full.split(" ")[0]                             # the editor's garments: "trousers seams", "top cord"
                 if key not in st:
                     key = "top" if "top" in st else next((k for k in ("jacket", "coat", "cardigan", "shirt")
                                                          if k in st), None)

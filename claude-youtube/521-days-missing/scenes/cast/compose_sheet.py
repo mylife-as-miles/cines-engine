@@ -1,9 +1,10 @@
 """Lay the sheet.py renders out as cast sheets (system Python with Pillow):
 
-    python3 compose_sheet.py <renders_dir> <out_dir>
+    python3 compose_sheet.py <renders_dir> <out_dir> [<old renders_dir>]
 
 Writes, per look (editor, stone): cast-film-<look>.png (each character at the film's angle) and
-cast-reference-<look>.png (front views; the teen only as a silhouette), plus cast-checks.png (face and hand checks).
+cast-reference-<look>.png (front views; the teen only as a silhouette), plus cast-checks.png (face and hand checks). It also writes cast-turn-<look>.png (side and back views) and,
+given an older set of renders, one old-against-new sheet per character: <cid>-old-new.png, same angles.
 """
 import os
 import sys
@@ -71,6 +72,19 @@ def main():
         sheet(film, os.path.join(out, f"cast-film-{look}.png"), 6, f"521 Days Missing · cast at the film's angles · {look} look")
         sheet(ref, os.path.join(out, f"cast-reference-{look}.png"), 5,
               f"521 Days Missing · front reference (author only) · {look} look")
+        turn = [tile(p(cid, pose, look, s), 480, f"{cid} · {pose} · {s}") for cid, pose in ORDER for s in ("side", "back", "back34")
+                if os.path.exists(p(cid, pose, look, s))]
+        sheet(turn, os.path.join(out, f"cast-turn-{look}.png"), 6, f"521 Days Missing · side and back · {look} look")
+    for cid in dict.fromkeys(c for c, _ in ORDER) if len(sys.argv) > 3 else ():
+        pair = []
+        for _, pose in [q for q in ORDER if q[0] == cid]:
+            for look in ("editor", "stone"):
+                for shot in FILM.get((cid, pose), ["film"])[:1]:
+                    name = f"{cid}-{pose}-{look}-{shot}.png"
+                    if os.path.exists(os.path.join(sys.argv[3], name)) and os.path.exists(os.path.join(src, name)):
+                        pair += [tile(os.path.join(sys.argv[3], name), 640, f"OLD · {pose} · {look}"),
+                                 tile(os.path.join(src, name), 640, f"NEW · {pose} · {look}")]
+        sheet(pair, os.path.join(out, f"{cid}-old-new.png"), 4, f"{cid} · old clothes against new, same angle")
     checks = [tile(p(c, po, "editor", s), 420, f"{c} · {po} · {s}") for c, po, s in CHECKS
               if os.path.exists(p(c, po, "editor", s))]
     sheet(checks, os.path.join(out, "cast-checks.png"), 4, "521 Days Missing · face and hand checks (editor look)")

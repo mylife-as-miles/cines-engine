@@ -1,0 +1,16 @@
+{
+ "style": "Dark hair combed back smooth into a low ponytail, clean natural hairline",
+ "family": "gathered",
+ "seed": 74,
+ "color": "#1d1916",
+ "hairline": [[0, 29], [14, 29.6], [26, 28.5], [36, 25.5], [44, 20.5], [51, 16], [58, 11], [64, 6], [69, -1], [72, -9], [74, -11], [76, -7], [78, 2], [82, 5], [90, 6.5], [97, 6], [102, 2], [106, -8], [111, -20], [118, -30], [126, -37], [138, -43], [150, -47.5], [165, -50], [180, -51]],
+ "part": {"front_x": 30, "back_x": 10, "end_z": -38},
+ "whorl": [3, 101, -46],
+ "tie": {"at": [0, -40, -91], "radius": 12, "kind": "tail"},
+ "tail": {"length": 215, "taper": 0.5, "swell": 0.7, "tip": 0.62, "arc": 8, "out": 20},
+ "body": {"low": 2.4, "pile": 0.035, "rise_mm": 15},
+ "flow": {"back_y": 0.12, "gather_mm": 30, "turn_from": 10, "turn_to": -70, "ear_lift": 1.2},
+ "clumps": [{"size": 110, "strength": 0.45, "from": 0.1}, {"size": 24, "strength": 0.45, "from": 0.08}, {"size": 7, "strength": 0.35, "from": 0.1}],
+ "frizz": {"mm": 0.55, "loose": 0.03, "loose_gain": 6},
+ "edge": {"band": [11, 13, 8, 7, 12, 14], "baby": 0.35}
+}

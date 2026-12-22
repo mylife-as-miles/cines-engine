@@ -1,0 +1,1220 @@
+"""Everything a tailor adds once the shell hangs right: rolled edges and cloth thickness, turned collars and lapels,
+pocket flaps, buttons, ties, belts. Works in numbers only (solver environment, no Blender), on what make_clothes.py
+wrote. Details are drawn on the flat pattern and carried to the draped surface, so they follow its folds.
+
+A finished part is a dict: name, key (colour key of cast_spec.json), P (points), T (triangles), uv (per corner, metres
+on the cloth: its weave is laid by this), seam and edge (per corner, metres to the nearest sewn seam and to the nearest
+free edge, for the stitch lines), kind (which fabric).
+"""
+import json
+
+import numpy as np
+import warp as wp
+from scipy.spatial import cKDTree
+
+import drape as D
+from patterns.cloth import Piece, curve, length, line, mesh, resample
+
+FAR = 1.0
+
+
+def unit(v):
+    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
+
+
+def grid_tris(n, m, closed=False):
+    """Triangles of an n x m grid of points (row major); closed joins the last column to the first."""
+    out = []
+    for i in range(n - 1):
+        for j in range(m if closed else m - 1):
+            a, b = i * m + j, i * m + (j + 1) % m
+            c, d = a + m, b + m
+            out += [(a, b, d), (a, d, c)]
+    return np.array(out)
+
+
+def boundary_loops(T):
+    """Closed walks round every open edge, each edge in its triangle's own direction."""
+    seen = {}
+    for t in T.tolist():
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            seen[(a, b)] = 1
+    nxt = {}
+    for a, b in seen:
+        if (b, a) not in seen:
+            nxt.setdefault(a, []).append(b)
+    loops = []
+    while nxt:
+        s = next(iter(nxt))
+        loop, c = [s], nxt[s].pop()
+        if not nxt[s]:
+            del nxt[s]
+        while c != s and c in nxt:
+            loop.append(c)
+            q = nxt[c].pop()
+            if not nxt[c]:
+                del nxt[c]
+            c = q
+        loops.append(np.array(loop))
+    return loops
+
+
+def loop_subdivide(P, T, corner):
+    """One step of Loop subdivision; per-corner values (T x 3 x k) are split linearly, so pattern seams stay cuts."""
+    n = len(P)
+    E, inv = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0, return_inverse=True)
+    inv = inv.ravel()
+    m = len(T)
+    cnt = np.bincount(inv, minlength=len(E))
+    opp = np.concatenate([T[:, 2], T[:, 0], T[:, 1]])
+    s = np.zeros((len(E), 3))
+    np.add.at(s, inv, P[opp])
+    mid = (P[E[:, 0]] + P[E[:, 1]]) / 2
+    mid = np.where((cnt == 2)[:, None], 0.375 * (P[E[:, 0]] + P[E[:, 1]]) + 0.125 * s, mid)
+    b = cnt == 1
+    val = np.bincount(E.ravel(), minlength=n)
+    nb = np.zeros((n, 3))
+    np.add.at(nb, E[:, 0], P[E[:, 1]])
+    np.add.at(nb, E[:, 1], P[E[:, 0]])
+    beta = np.where(val == 3, 3 / 16, 3 / (8 * np.maximum(val, 1)))
+    Q = P * (1 - val * beta)[:, None] + nb * beta[:, None]
+    be = E[b]
+    bn, bc = np.zeros((n, 3)), np.bincount(be.ravel(), minlength=n)
+    np.add.at(bn, be[:, 0], P[be[:, 1]])
+    np.add.at(bn, be[:, 1], P[be[:, 0]])
+    on = bc > 0
+    Q[on] = np.where((bc[on] == 2)[:, None], 0.75 * P[on] + 0.125 * bn[on], P[on])
+    e01, e12, e20 = n + inv[:m], n + inv[m:2 * m], n + inv[2 * m:]
+    a, b_, c = T.T
+    T2 = np.vstack([np.stack([a, e01, e20], 1), np.stack([e01, b_, e12], 1), np.stack([e20, e12, c], 1), np.stack([e01, e12, e20], 1)])
+    A, B, C = corner[:, 0], corner[:, 1], corner[:, 2]
+    ab, bc_, ca = (A + B) / 2, (B + C) / 2, (C + A) / 2
+    K = np.concatenate([np.stack([A, ab, ca], 1), np.stack([ab, B, bc_], 1), np.stack([ca, bc_, C], 1), np.stack([ab, bc_, ca], 1)])
+    return np.vstack([Q, mid]), T2, K
+
+
+def shell(P, T, corner, thick=0.0022, rows=3, inner=True):
+    """Give a sheet its thickness: the outside stays, a lining lies `thick` inside, and free edges are turned round.
+    P is the outer face, normals outward."""
+    N = D.vertex_normals(P, T)
+    loops = boundary_loops(T)
+    V, F, K = [P], [T], [corner]
+    n = len(P)
+    k = corner.shape[-1]
+    at = np.zeros((n, k))
+    at[T.ravel()] = corner.reshape(-1, k)
+    if inner:
+        V.append(P - N * thick)
+        F.append(T[:, ::-1] + n)
+        K.append(corner[:, ::-1])
+        base = 2 * n
+        for L in loops:
+            q = P[L]
+            t = unit(np.roll(q, -1, 0) - np.roll(q, 1, 0))
+            o = unit(np.cross(t, N[L]))                       # out of the cloth, across its edge
+            m = len(L)
+            ring = [L]
+            for r in range(1, rows + 1):
+                a = np.pi * r / (rows + 1)
+                V.append(P[L] - N[L] * thick * (1 - np.cos(a)) / 2 + o * thick * 0.55 * np.sin(a))
+                ring.append(base + np.arange(m))
+                base += m
+            ring.append(L + n)
+            for u, v in zip(ring[:-1], ring[1:]):
+                i, j = np.arange(m), (np.arange(m) + 1) % m
+                F.append(np.stack([u[i], v[i], v[j]], 1))
+                F.append(np.stack([u[i], v[j], u[j]], 1))
+                c = at[L]
+                K.append(np.stack([c[i], c[i], c[j]], 1))
+                K.append(np.stack([c[i], c[j], c[j]], 1))
+    return np.vstack(V), np.vstack(F), np.concatenate(K)
+
+
+class Draped:
+    """A draped garment, smoothed, with its pattern still attached."""
+
+    def __init__(self, path, smooth=1, ironing=2, trim=()):
+        d = np.load(path)
+        self.d = d
+        self.names = [str(n) for n in d["names"]]
+        self.info = json.loads(str(d["info"]))
+        self.edges = {k: np.array(v, int) for k, v in json.loads(str(d["edges"])).items()}
+        self.lines = {k: np.array(v, int) for k, v in json.loads(str(d["lines"])).items()}
+        P, T, flat, piece = d["x"].astype(float), d["tri"].astype(int), d["flat"].astype(float), d["piece"].astype(int)
+        self.body = d["body"].astype(float) if "body" in d.files else None
+        self.P0, self.T0, self.flat0, self.piece0 = P, T, flat, piece
+        for _ in range(ironing):                                  # the solver leaves its grid's buzz: iron it off
+            P = self.iron(P, T, 0.35)
+        seam, edge = self.margins(T, flat)
+        band = np.isin(piece, [i for i, n in enumerate(self.names) if n in trim]).astype(float)
+        K = np.concatenate([flat, seam[..., None], edge[..., None], np.repeat(np.stack([band, piece], 1)[:, None], 3, 1)], 2)
+        for _ in range(smooth):
+            P, T, K = loop_subdivide(P, T, K)
+        self.P, self.T, self.K, self.piece = P, T, K[..., :5], np.round(K[:, 0, 5]).astype(int)
+        self.N = D.vertex_normals(P, T)
+        self.trees = {}
+
+    @staticmethod
+    def iron(P, T, k):
+        E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
+        cnt = np.zeros(len(P))
+        free = np.zeros(len(P), bool)
+        key = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1)
+        u, c = np.unique(key, axis=0, return_counts=True)
+        free[u[c == 1].ravel()] = True
+        E = np.vstack([u[(c == 2) & ~(free[u[:, 0]] & free[u[:, 1]])], u[c == 1]])
+        out = P
+        for f in (k, -k * 1.04):
+            s = np.zeros_like(P)
+            cnt[:] = 0
+            for a, b in ((0, 1), (1, 0)):
+                ok = ~free[E[:, a]]                                # free edges are ironed along themselves only
+                ok |= free[E[:, a]] & free[E[:, b]]
+                np.add.at(s, E[ok, a], out[E[ok, b]])
+                np.add.at(cnt, E[ok, a], 1)
+            out = out + f * np.where(cnt[:, None] > 0, s / np.maximum(cnt, 1)[:, None] - out, 0)
+        return out
+
+    def margins(self, T, flat):
+        """Per corner: distance in the flat to the nearest sewn seam, and to the nearest free edge, of its piece."""
+        key = {}
+        for i, t in enumerate(T.tolist()):
+            for k, (a, b) in enumerate(((0, 1), (1, 2), (2, 0))):
+                key.setdefault((min(t[a], t[b]), max(t[a], t[b])), []).append((i, a, b))
+        seams, free = {}, {}
+        for v in key.values():
+            if len(v) == 1:
+                i, a, b = v[0]
+                free.setdefault(self.piece0[i], []).append((flat[i, a], flat[i, b]))
+            else:
+                (i, a, b), (j, c, d) = v
+                if self.piece0[i] != self.piece0[j] or np.linalg.norm(flat[i, a] - flat[j, c]) + np.linalg.norm(flat[i, a] - flat[j, d]) \
+                        > 1e-6 + np.linalg.norm(flat[j, c] - flat[j, d]):
+                    for t, p, q in ((i, a, b), (j, c, d)):
+                        seams.setdefault(self.piece0[t], []).append((flat[t, p], flat[t, q]))
+        out = []
+        for S in (seams, free):
+            r = np.full(T.shape, FAR)
+            for p, segs in S.items():
+                m = self.piece0 == p
+                Q = flat[m].reshape(-1, 2)
+                s = np.array(segs)
+                a, e = s[:, 0], s[:, 1] - s[:, 0]
+                best = np.full(len(Q), FAR)
+                for c in range(0, len(Q), 4000):
+                    q = Q[c:c + 4000, None] - a[None]
+                    t = np.clip((q * e).sum(-1) / np.maximum((e * e).sum(-1), 1e-12), 0, 1)
+                    best[c:c + 4000] = np.linalg.norm(q - t[..., None] * e, axis=-1).min(1)
+                r[m] = best.reshape(-1, 3)
+            out.append(r)
+        self.segments = {"seam": seams, "edge": free}
+        return out
+
+    # ------------------------------------------------------------------------------------------ pattern -> surface
+    def at(self, piece, Q, lift=0.0):
+        """World points, normals and tangents (along the pattern's x and y) of flat points on a piece; points off
+        the piece are carried on straight past its edge."""
+        Q = np.atleast_2d(np.asarray(Q, float))
+        if piece not in self.trees:
+            m = np.flatnonzero(self.piece == self.names.index(piece))
+            self.trees[piece] = (m, cKDTree(self.K[m][:, :, :2].mean(1)))
+        m, tree = self.trees[piece]
+        _, cand = tree.query(Q, k=min(24, len(m)))
+        F = self.K[m][:, :, :2]
+        best, bb = np.zeros(len(Q), int), np.full(len(Q), 1e9)
+        W = np.zeros((len(Q), 3))
+        for c in cand.T:
+            f = F[c]
+            e1, e2 = f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]
+            det = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]
+            q = Q - f[:, 0]
+            v = (q[:, 0] * e2[:, 1] - q[:, 1] * e2[:, 0]) / det
+            w = (e1[:, 0] * q[:, 1] - e1[:, 1] * q[:, 0]) / det
+            out = np.maximum(0, -np.minimum(np.minimum(v, w), 1 - v - w)) * np.sqrt(np.abs(det))
+            t = out < bb - 1e-12
+            best[t], bb[t] = c[t], out[t]
+            W[t] = np.stack([1 - v - w, v, w], 1)[t]
+        t = self.T[m[best]]
+        C = np.clip(W, 0, 1)
+        C /= C.sum(1, keepdims=True)
+        N = unit((self.N[t] * C[..., None]).sum(1))
+        f = F[best]
+        e1, e2 = f[:, 1] - f[:, 0], f[:, 2] - f[:, 0]
+        det = (e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])[:, None]
+        p1, p2 = self.P[t[:, 1]] - self.P[t[:, 0]], self.P[t[:, 2]] - self.P[t[:, 0]]
+        U = (p1 * e2[:, 1:2] - p2 * e1[:, 1:2]) / det
+        V = (p2 * e1[:, 0:1] - p1 * e2[:, 0:1]) / det
+        base = (self.P[t] * C[..., None]).sum(1)
+        q0 = (f * C[..., None]).sum(1)
+        X = base + U * (Q - q0)[:, :1] + V * (Q - q0)[:, 1:]
+        return X + N * np.reshape(lift, (-1, 1)), N, unit(U), unit(V)
+
+    def part(self, name, key, kind, drop=None, thick=0.0022, inner=True):
+        """The garment itself with thickness. drop: triangles left out (hidden under another layer)."""
+        T, K = self.T, self.K
+        if drop is not None:
+            T, K = T[~drop], K[~drop]
+        used = np.unique(T)
+        idx = np.zeros(len(self.P), int)
+        idx[used] = np.arange(len(used))
+        P, T, K = shell(self.P[used], idx[T], K, thick, inner=inner)
+        return part(name, key, kind, P, T, K)
+
+
+def part(name, key, kind, P, T, K=None, **more):
+    if K is None:
+        K = np.concatenate([np.zeros((len(T), 3, 2)), np.full((len(T), 3, 2), FAR)], 2)
+    trim = K[..., 4] if K.shape[-1] > 4 else np.zeros(K.shape[:2])
+    return dict(name=name, key=key, kind=kind, P=np.asarray(P, np.float32), T=np.asarray(T, np.int32), trim=trim.astype(np.float32),
+                uv=K[..., :2].astype(np.float32), seam=K[..., 2].astype(np.float32), edge=K[..., 3].astype(np.float32), **more)
+
+
+# ------------------------------------------------------------------------------------------------ keeping layers apart
+class Solid:
+    """Closest-point and ray questions against triangles."""
+
+    def __init__(self, P, T):
+        self.P, self.T = np.asarray(P, float), np.asarray(T, int)
+        self.N = D.vertex_normals(self.P, self.T)
+        self.mesh = wp.Mesh(wp.array(self.P.astype(np.float32), dtype=wp.vec3), wp.array(self.T.ravel().astype(np.int32), dtype=int))
+        self._n = wp.array(self.N.astype(np.float32), dtype=wp.vec3)
+        self._t = wp.array(self.T.astype(np.int32), dtype=int)
+
+    def closest(self, Q, reach=0.2):
+        """Foot points, smooth outward normals there, signed distance along them, and which queries were in reach."""
+        n = len(Q)
+        foot, nor, ok = wp.zeros(n, dtype=wp.vec3), wp.zeros(n, dtype=wp.vec3), wp.zeros(n, dtype=int)
+        wp.launch(_closest, n, inputs=[self.mesh.id, wp.array(np.asarray(Q, np.float32), dtype=wp.vec3), self._t, self._n, reach, foot, nor, ok])
+        f, m = foot.numpy().astype(float), nor.numpy().astype(float)
+        return f, m, ((Q - f) * m).sum(1), ok.numpy() > 0
+
+    def ray(self, O, d, far=0.2):
+        n = len(O)
+        t, s = wp.zeros(n, dtype=float), wp.zeros(n, dtype=float)
+        wp.launch(_ray, n, inputs=[self.mesh.id, wp.array(np.asarray(O, np.float32), dtype=wp.vec3),
+                                   wp.array(np.asarray(d, np.float32), dtype=wp.vec3), far, t, s])
+        return t.numpy(), s.numpy()
+
+
+@wp.kernel
+def _closest(mesh: wp.uint64, x: wp.array(dtype=wp.vec3), t: wp.array2d(dtype=int), n: wp.array(dtype=wp.vec3), reach: float,
+             foot: wp.array(dtype=wp.vec3), nor: wp.array(dtype=wp.vec3), ok: wp.array(dtype=int)):
+    i = wp.tid()
+    q = wp.mesh_query_point_no_sign(mesh, x[i], reach)
+    if q.result:
+        foot[i] = wp.mesh_eval_position(mesh, q.face, q.u, q.v)
+        nor[i] = wp.normalize(n[t[q.face, 0]] * q.u + n[t[q.face, 1]] * q.v + n[t[q.face, 2]] * (1.0 - q.u - q.v))
+        ok[i] = 1
+
+
+@wp.kernel
+def _ray(mesh: wp.uint64, o: wp.array(dtype=wp.vec3), d: wp.array(dtype=wp.vec3), far: float, t: wp.array(dtype=float),
+         s: wp.array(dtype=float)):
+    i = wp.tid()
+    q = wp.mesh_query_ray(mesh, o[i], d[i], far)
+    if q.result:
+        t[i] = q.t
+        s[i] = q.sign
+    else:
+        t[i] = -1.0
+
+
+def tuck(P, T, over, gap=0.004, rounds=12, k=0.5):
+    """Press an inner layer's points under an outer one wherever they come through or crowd it."""
+    P = P.copy()
+    E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
+    cnt = np.bincount(E.ravel(), minlength=len(P))[:, None]
+    move = np.zeros_like(P)
+    for _ in range(rounds):
+        f, n, h, ok = over.closest(P + move, 0.05)
+        push = np.where(ok & (h > -gap) & (h < 0.045), h + gap, 0)
+        move -= n * push[:, None]
+        s = np.zeros_like(P)
+        np.add.at(s, E[:, 0], move[E[:, 1]])
+        np.add.at(s, E[:, 1], move[E[:, 0]])
+        soft = move * (1 - k) + k * s / np.maximum(cnt, 1)
+        near = push > 0
+        move = np.where(near[:, None], move, soft)
+    return P + move
+
+
+def covered(P, T, over, depth=0.10, deep=0.02):
+    """Triangles of an inner layer hidden under an outer one: every corner has cloth close outside it, and so do points
+    `deep` along the surface round it (so what shows at an opening is kept, with a margin)."""
+    N = D.vertex_normals(P, T)
+    t, _ = over.ray(P + N * 0.0005, N, depth)
+    i, _ = over.ray(P - N * 0.0005, -N, 0.018)                     # or it has come out through the cloth over it
+    rim = np.unique(np.concatenate([np.r_[L] for L in boundary_loops(over.T)]))
+    out = (i >= 0) & (cKDTree(over.P[rim]).query(P)[0] > 0.03)     # near an opening it may be lying over the edge
+    hid = (t >= 0) | (i >= 0)
+    tree = cKDTree(P[~hid]) if (~hid).any() else None
+    if tree is not None:
+        hid &= tree.query(P)[0] > deep
+    return hid[T].all(1) | out[T].any(1)
+
+
+def by_armhole(G, reach=0.05):
+    """Triangles of a sleeveless under layer close to its armholes."""
+    out = np.zeros(len(G.T), bool)
+    for k, L in G.info["cut"].items():
+        p, e = k.split(":")
+        if not e.startswith("armhole") or p not in G.names:
+            continue
+        L = np.array(L)
+        t = np.flatnonzero(G.piece == G.names.index(p))
+        q = G.K[t][:, :, :2].mean(1)
+        out[t] |= cKDTree(resample(L, max(4, int(length(L) / 0.005)))).query(q)[0] < reach
+    return out
+
+
+def lift_off(P, T, under, gap=0.003, rounds=12, k=0.5, deep=0.03):
+    """Raise an outer layer's points off what it has sunk into (a trouser leg over a shoe)."""
+    E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
+    cnt = np.bincount(E.ravel(), minlength=len(P))[:, None]
+    move = np.zeros_like(P)
+    for _ in range(rounds):
+        f, n, h, ok = under.closest(P + move, deep + 0.01)
+        push = np.where(ok & (h < gap) & (h > -deep), gap - h, 0)
+        move += n * push[:, None]
+        s = np.zeros_like(P)
+        np.add.at(s, E[:, 0], move[E[:, 1]])
+        np.add.at(s, E[:, 1], move[E[:, 0]])
+        move = np.where((push > 0)[:, None], move, move * (1 - k) + k * s / np.maximum(cnt, 1))
+    return P + move
+
+
+def snug(G, under, gap=0.006, reach=0.075, upper=0.45):
+    """Lay a jacket's neck and the upper part of its roll line on what is worn under them, as pressing and a good fit
+    do; the rest of the front keeps the drape it was given."""
+    L = G.info["lapel"]
+    B0, u = np.array(L["start"]), np.array(L["up"])
+    names = [i for i, q in enumerate(G.names) if q == "stand"]
+    lines = [G.at(f"front_{sd}", B0 + np.outer(np.linspace(upper, 1, 40) * L["gorge"], u))[0] for sd in "lr"]
+    stand = G.P[np.unique(G.T[np.isin(G.piece, names)])]
+    d = cKDTree(np.vstack([stand, *lines])).query(G.P)[0]
+    w = np.clip(1 - d / reach, 0, 1)
+    low = np.vstack([q[:8] for q in lines])                        # fades out down the roll
+    w *= np.clip(cKDTree(low).query(G.P)[0] / 0.05, 0, 1)
+    w = w * w * (3 - 2 * w)
+    E = np.unique(np.sort(np.vstack([G.T[:, [0, 1]], G.T[:, [1, 2]], G.T[:, [2, 0]]]), 1), axis=0)
+    cnt = np.bincount(E.ravel(), minlength=len(G.P))[:, None]
+    f, n, h, ok = under.closest(G.P, 0.09)
+    m = -n * (np.where(ok, np.clip(h - gap, 0, 0.035), 0) * w)[:, None]
+    for _ in range(40):
+        s = np.zeros_like(m)
+        np.add.at(s, E[:, 0], m[E[:, 1]])
+        np.add.at(s, E[:, 1], m[E[:, 0]])
+        m = 0.4 * m + 0.6 * s / np.maximum(cnt, 1)
+    G.P = G.P + m
+    G.N = D.vertex_normals(G.P, G.T)
+
+
+def fair(G, centres, radius, rounds=120, k=0.5):
+    """Press out a crumple too small to be a fold: strong smoothing round some points, fading out over `radius`.
+    Free edges are smoothed along themselves, so a hem or a neck edge stays a clean line."""
+    d = cKDTree(np.atleast_2d(centres)).query(G.P)[0]
+    w = np.clip(1.6 * (1 - d / radius), 0, 1)
+    w = (w * w * (3 - 2 * w))[:, None]
+    key = np.sort(np.vstack([G.T[:, [0, 1]], G.T[:, [1, 2]], G.T[:, [2, 0]]]), 1)
+    E, c = np.unique(key, axis=0, return_counts=True)
+    E, c = E[w[E, 0].max(1) > 0], c[w[E, 0].max(1) > 0]
+    free = np.zeros(len(G.P), bool)
+    free[E[c == 1].ravel()] = True
+    A = np.vstack([E, E[:, ::-1]])
+    A = A[~free[A[:, 0]] | np.r_[c == 1, c == 1]]
+    cnt = np.bincount(A[:, 0], minlength=len(G.P))[:, None]
+    P = G.P
+    for _ in range(rounds):
+        s = np.zeros_like(P)
+        np.add.at(s, A[:, 0], P[A[:, 1]])
+        P = P + k * w * np.where(cnt > 0, s / np.maximum(cnt, 1) - P, 0)
+    G.P = P
+    G.N = D.vertex_normals(P, G.T)
+
+
+def settle(P, pins, rows, over, gap, rounds=60, k=0.45):
+    """Relax a turned collar (a grid of points, rows x columns) into an even curve that clears what it lies on."""
+    n, m = rows
+    G = P.reshape(n, m, 3).copy()
+    hold = np.zeros((n, m), bool)
+    hold.ravel()[pins] = True
+    gap = np.broadcast_to(np.asarray(gap, float), (n, m)).ravel()
+    for _ in range(rounds):
+        S = G.copy()
+        S[1:-1] += k * ((G[:-2] + G[2:]) / 2 - G[1:-1])
+        S[:, 1:-1] += 0.8 * k * ((G[:, :-2] + G[:, 2:]) / 2 - G[:, 1:-1])
+        S[hold] = G[hold]
+        Q = S.reshape(-1, 3)
+        f, nn, h, ok = over.closest(Q, 0.06)
+        push = np.where(ok & (h < gap) & (h > -0.03), gap - h, 0)
+        push[hold.ravel()] = 0
+        G = (Q + nn * push[:, None]).reshape(n, m, 3)
+    return G.reshape(-1, 3)
+
+
+# ------------------------------------------------------------------------------------------------ turned-over cloth
+def flat_piece(outline, h, lines=None):
+    """Mesh a flat outline (list of (n x 2) polylines, end to start) at spacing h."""
+    p = Piece("detail", {f"e{i}": e for i, e in enumerate(outline)}, None, lines)
+    x, t, _, _ = mesh(p, h, rounds=12)
+    return x, t
+
+
+def edge_margin(x, t):
+    """Per corner distance in the flat to the outline."""
+    seg = np.array([(a, b) for L in boundary_loops(t) for a, b in zip(L, np.roll(L, -1))])
+    a, e = x[seg[:, 0]], x[seg[:, 1]] - x[seg[:, 0]]
+    q = x[:, None] - a[None]
+    s = np.clip((q * e).sum(-1) / np.maximum((e * e).sum(-1), 1e-12), 0, 1)
+    return np.linalg.norm(q - s[..., None] * e, axis=-1).min(1)[t]
+
+
+def sheet(name, key, kind, x2, t, P, thick, stitched=True, offset=(0, 0), trim=0.0):
+    """A detail: flat points x2 with triangles t carried to P, given thickness."""
+    n = np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]])
+    del n
+    K = np.concatenate([x2[t] + np.asarray(offset), np.full((*t.shape, 1), FAR), (edge_margin(x2, t) if stitched else np.full(t.shape, FAR))[..., None], np.full((*t.shape, 1), float(trim))], 2)
+    V, F, K = shell(P, t, K, thick)
+    return part(name, key, kind, V, F, K)
+
+
+def facing(P, t, N):
+    """Turn a detail's triangles to face along N (per point)."""
+    n = np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]])
+    return t if (n * N[t].mean(1)).sum() > 0 else t[:, ::-1]
+
+
+def turned(d, r_fold, lay):
+    """Path of cloth turned over an edge: for a distance d along it from the fold, how far in from the edge it has got
+    (negative: standing out past it) and how high above the cloth below. r_fold: radius of the roll; lay: the height
+    it comes down to."""
+    phi = np.minimum(d / r_fold, np.pi)
+    inn = np.where(d < np.pi * r_fold, -r_fold * np.sin(phi), d - np.pi * r_fold)
+    up = r_fold * (1 - np.cos(phi))
+    far = np.maximum(d - np.pi * r_fold, 0)
+    up = np.where(d > np.pi * r_fold, lay + (2 * r_fold - lay) * np.exp(-far / 0.022), up)
+    return inn, up
+
+
+def lapels(G, key, kind="suit", h=0.005, notch=0.50, thick=0.0028, roll=0.0034):
+    """The jacket's lapels: cut past the roll line, turned back flat over the chest."""
+    L = G.info["lapel"]
+    B0, u, n = (np.array(L[k]) for k in ("start", "up", "out"))
+    top, W = L["gorge"], L["width"]
+    q = lambda s, d: B0 + s[:, None] * u + d[:, None] * n                      # noqa: E731
+    corner = np.array([top - 0.016, notch * W])
+    tip = np.array([top - 0.030, W])
+    out = []
+    for sd in "lr":
+        outer = curve((0.004, 0.0), (0.16 * top, 0.42 * W), (0.50 * top, 0.86 * W), tip - [0.03, 0.0005], tip, start=(1, 0.75), end=(1, 0.10))
+        x, t = flat_piece([outer, line(tip, corner), line(corner, (top, 0)), line((top, 0), (0.004, 0))], h)
+        s, d = x[:, 0], x[:, 1]
+        # softer roll toward the button, pressed flat at the chest
+        r = roll + 0.0030 * np.clip(1 - s / (0.55 * top), 0, 1)
+        inn, up = turned(d, r, 0.0042)
+        P, N, _, _ = G.at(f"front_{sd}", q(s, -inn), up)
+        for _ in range(5):                                        # one even roll, whatever the cloth's mesh does there
+            P = Draped.iron(P, t, 0.55)
+        t = facing(P, t, N)
+        out.append(sheet(f"lapel_{sd}", key, kind, x, t, P, thick, offset=(0.3, 0)))
+    return out
+
+
+
+
+def inward(P, poly):
+    """Unit normals along an open polyline P of an outline, pointing into the piece poly surrounds."""
+    t = unit(np.gradient(P, axis=0))
+    n = np.stack([-t[:, 1], t[:, 0]], 1)
+    m = len(P) // 2
+    c = poly.mean(0)
+    return n if n[m] @ (c - P[m]) > 0 else -n
+
+
+def walk(P, s):
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    return np.stack([np.interp(s, L, P[:, k]) for k in range(P.shape[1])], -1)
+
+
+def neck_run(G, sd):
+    """The neck edge from the middle back to the front end on one side: [(piece, polyline, inward normals)]."""
+    cut = {k: np.array(v) for k, v in G.info["cut"].items()}
+    whole = lambda p: np.vstack([v for k, v in cut.items() if k.split(":")[0] == p])  # noqa: E731
+    out = []
+    for piece, edges in ((f"back_{sd}" if f"back_{sd}" in G.names else "back", ["neck"]), (f"front_{sd}", ["neck", "gorge_in"])):
+        P = [cut[f"{piece}:{e}"] for e in edges if f"{piece}:{e}" in cut]
+        if piece == "back":                                     # one piece: keep this side's half
+            N = P[0]
+            N = N if sd == "l" else N * [-1, 1]
+            N = N[N[:, 0] >= -1e-6]
+            N = N[np.argsort(N[:, 0])] * ([1, 1] if sd == "l" else [-1, 1])
+            line_ = N
+        elif piece.startswith("back"):
+            line_ = P[0][::-1]                                  # drawn shoulder to middle
+        else:                                                   # drawn from the front to the shoulder; gorge_in before it
+            line_ = np.vstack([P[0][::-1], P[1][::-1][1:]]) if len(P) > 1 else P[0][::-1]
+        out.append((piece, line_, inward(line_, whole(piece))))
+    return out
+
+
+def turned_collar(G, name, key, kind, back_drop, side_drop, leaf, end=None, step=0.0055, rows=13, thick=0.0026, roll=0.0032, lay=0.0042,
+                  smooth=60, seam=True):
+    """A collar's fall, turned over the stand all round the neck.
+
+    back_drop, side_drop: how far it reaches past the neck seam at the middle back and at the shoulder.
+    leaf(sd): the point of its leaf on the front piece, in the flat. end(sd): for a jacket, the flat path its front end
+    follows from the roll to the leaf's point (gorge seam, then the notch); None for a straight end."""
+    st = G.info["stand"]
+    L, lb, rl = st["length"], st["back"], np.array(st["roll"])
+    m = int(round(2 * L / step)) | 1
+    A = np.linspace(-L, L, m)
+    fr = np.linspace(0, 1, rows)
+    over = Solid(G.P, G.T)
+    grid, flat = np.zeros((rows, m, 3)), np.zeros((rows, m, 2))
+    for sd, sg in (("l", 1), ("r", -1)):
+        run = neck_run(G, sd)
+        lens = [length(q[1]) for q in run]
+        tip = np.asarray(leaf(sd), float)
+        SN = run[1][1][0]
+        s_drop = SN + run[1][2][0] * side_drop
+        cols = np.flatnonzero(A * sg >= -1e-9)
+        for j in cols:
+            a = abs(A[j])
+            ry = np.interp(a, rl[:, 0], rl[:, 1])
+            if a <= lb:
+                pc, line_, nn = run[0]
+                t = a / lb
+                P1 = walk(line_, t * lens[0])
+                n1 = unit(np.array([np.interp(t, np.linspace(0, 1, len(nn)), nn[:, k]) for k in (0, 1)]))
+                e = back_drop + (side_drop - back_drop) * t ** 2
+                P2 = P1 + n1 * e
+            else:
+                pc, line_, nn = run[1]
+                t = (a - lb) / (L - lb)
+                P1 = walk(line_, t * lens[1])
+                bow = 4 * t * (1 - t) * 0.004
+                P2 = s_drop * (1 - t) + tip * t
+                nb = unit(np.array([-(tip - s_drop)[1], (tip - s_drop)[0]]))
+                P2 = P2 + nb * bow * (1 if nb @ run[1][2][0] > 0 else -1)
+            e = np.linalg.norm(P2 - P1)
+            D_ = ry + e + np.pi * roll * 0.5
+            d = fr * D_
+            inn, up = turned(d, roll, lay)
+            inn = inn * (ry + e) / max(inn[-1], 1e-9) if inn[-1] > 0 else inn
+            on = inn <= ry
+            X = np.zeros((rows, 3))
+            X[on] = G.at("stand", np.stack([np.full(on.sum(), sg * a), ry - inn[on]], 1), up[on])[0]
+            if (~on).any():
+                X[~on] = G.at(pc, P1 + (P2 - P1) / max(e, 1e-9) * (inn[~on] - ry)[:, None], up[~on])[0]
+            grid[:, j] = X
+            flat[:, j] = np.stack([np.full(rows, sg * a), -d], 1)
+        if end is not None:
+            path = np.asarray(end(sd), float)
+            d = fr * (length(path) + np.pi * roll * 0.5)
+            inn, up = turned(d, roll, lay)
+            inn = inn * length(path) / inn[-1]
+            Q = walk(path, np.maximum(inn, 0)) + np.minimum(inn, 0)[:, None] * unit(path[1] - path[0])
+            X = G.at(f"front_{sd}", Q, up)[0]
+            j1 = cols[-1] if sg > 0 else cols[0]
+            delta = X - grid[:, j1]
+            for j in cols:
+                t = (abs(A[j]) - lb) / (L - lb)
+                w = np.clip(1 - (1 - t) / 0.55, 0, 1)
+                grid[:, j] += delta * (w * w * (3 - 2 * w))
+    pins = np.zeros((rows, m), bool)
+    pins[0] = True
+    if end is not None:
+        pins[:, [0, -1]] = True
+    _, up = turned(fr * 0.045, roll, lay)
+    gap = np.minimum(np.where(fr * 0.045 < np.pi * roll, 0.0, up), lay)[:, None]
+    P = settle(grid.reshape(-1, 3), np.flatnonzero(pins.ravel()), (rows, m), over, gap, rounds=smooth)
+    t = grid_tris(rows, m)
+    f, n, _, ok = over.closest(P, 0.1)
+    mid = (rows - 2) * m + m // 2                                   # judge the facing low on the middle back
+    fn = np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]])
+    c = np.linalg.norm(P[t].mean(1) - P[mid], axis=1).argmin()
+    if fn[c] @ n[mid] < 0:
+        t = t[:, ::-1]
+    x2 = flat.reshape(-1, 2)
+    return sheet(name, key, kind, x2, t, P, thick, offset=(0.9, 0))
+
+
+def jacket_collar(G, key, kind="suit", notch=0.50, leaf_up=0.012, leaf_out=0.026, **k):
+    """The collar that meets the lapels in a notch."""
+    L = G.info["lapel"]
+    B0, u, n = (np.array(L[q]) for q in ("start", "up", "out"))
+    top, W = L["gorge"], L["width"]
+    q = lambda s, d: B0 + s * u - d * n                                       # noqa: E731  folded back over the chest
+    corner = q(top - 0.016, notch * W)
+    tip = q(top - 0.016 + leaf_up, notch * W + leaf_out)
+    return turned_collar(G, "collar", key, kind, 0.016, 0.022, lambda sd: tip, end=lambda sd: np.vstack([line(q(top, 0), corner), line(corner, tip)[1:]]), **k)
+
+
+def shirt_collar(G, key, kind="shirt", point=(0.040, 0.056), back_drop=0.011, side_drop=0.014, **k):
+    """A shirt collar's fall. point: how far its leaf reaches out from the middle front and down from the neck seam."""
+    h, y = G.info["cf_neck"]
+    return turned_collar(G, "collar", key, kind, back_drop, side_drop, lambda sd: (h - point[0], y - point[1]), thick=0.0016,
+                         roll=0.0022, lay=0.0028, **k)
+
+
+# ------------------------------------------------------------------------------------------------ small parts
+def patch(G, name, key, kind, piece, outline, lift, thick, h=0.006, clear=None, stitched=True, flip=False):
+    """A flat shape laid on a piece (pocket flap, welt, patch pocket), standing `lift` off it."""
+    x, t = flat_piece(outline, h)
+    up = lift(x) if callable(lift) else np.full(len(x), lift)
+    P, N, _, _ = G.at(piece, x, up)
+    del clear, flip
+    return sheet(name, key, kind, x, facing(P, t, N), P, thick, stitched=stitched, offset=(0.6, 0))
+
+
+def rounded(x0, x1, y0, y1, r, skew=0.0, top=True):
+    """Outline of a rectangle with rounded lower corners (upper ones too if not top)."""
+    a = np.linspace(0, np.pi / 2, 9)
+    q = lambda P: np.stack([P[:, 0], P[:, 1] + skew * (P[:, 0] - x0)], 1)       # noqa: E731
+    low_r = np.stack([x1 - r + r * np.sin(a), y0 + r - r * np.cos(a)], 1)
+    low_l = np.stack([x0 + r - r * np.sin(a), y0 + r - r * np.cos(a)], 1)[::-1]
+    pts = [q(low_l[-1:]).repeat(1, 0)]
+    del pts
+    if top:
+        return [q(line(low_l[-1], low_r[0])), q(low_r), q(line(low_r[-1], (x1, y1))), q(line((x1, y1), (x0, y1))), q(line((x0, y1), low_l[0])), q(low_l)]
+    up_r = np.stack([x1 - r + r * np.cos(a), y1 - r + r * np.sin(a)], 1)
+    up_l = np.stack([x0 + r - r * np.sin(a), y1 - r + r * np.cos(a)], 1)
+    return [q(line(low_l[-1], low_r[0])), q(low_r), q(line(low_r[-1], up_r[0])), q(up_r), q(line(up_r[-1], up_l[0])), q(up_l), q(line(up_l[-1], low_l[0])), q(low_l)]
+
+
+def lathe(profile, n=28):
+    """Turn (radius, height) points round the z axis."""
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    p = np.asarray(profile, float)
+    P = np.stack([np.outer(p[:, 0], np.cos(a)), np.outer(p[:, 0], np.sin(a)), np.repeat(p[:, 1:], n, 1)], -1).reshape(-1, 3)
+    return P, grid_tris(len(p), n, closed=True)
+
+
+def button(P, N, U, r=0.010, thick=0.0032, name="button", key="button"):
+    """A four-hole button lying on a surface point, with a sunk middle and a rolled rim."""
+    prof = [(1e-5, 0.62), (0.52, 0.62), (0.62, 0.74), (0.74, 1.0), (0.90, 0.98), (1.0, 0.62), (0.98, 0.25), (0.86, 0.0), (0.4, -0.05)]
+    V, F = lathe([(a * r, b * thick) for a, b in prof])
+    F = F[:, ::-1]
+    N, U = unit(N), unit(U - (U @ unit(N)) * unit(N))
+    R = np.stack([U, np.cross(N, U), N], 1)
+    out = [part(name, key, "button", P + V @ R.T, F)]
+    c, s = r * 0.20, r * 0.085
+    for x, y in ((c, c), (-c, c), (c, -c), (-c, -c)):
+        H, G_ = lathe([(1e-5, 0.70 * thick), (s, 0.70 * thick), (s, 0.4 * thick)], 8)
+        out.append(part(name + "_hole", "hole", "button", P + (H + [x, y, 0]) @ R.T, G_[:, ::-1]))
+    return out
+
+
+def tube(C, rad, n=10, ends=True):
+    """A round cord along points C."""
+    T = unit(np.gradient(C, axis=0))
+    u = np.cross(T, [0.13, 0.2, 0.97])
+    u = unit(u)
+    v = np.cross(T, u)
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    P = (C[:, None] + rad * (np.cos(a)[None, :, None] * u[:, None] + np.sin(a)[None, :, None] * v[:, None])).reshape(-1, 3)
+    F = grid_tris(len(C), n, closed=True)
+    if ends:
+        k = len(P)
+        P = np.vstack([P, C[:1], C[-1:]])
+        F = np.vstack([F, [(k, (j + 1) % n, j) for j in range(n)], [(k + 1, k - n + j, k - n + (j + 1) % n) for j in range(n)]])
+    return P, F
+
+
+def stack(name, key, kind, pieces):
+    P, T, n = [], [], 0
+    for p, t in pieces:
+        P.append(p)
+        T.append(t + n)
+        n += len(p)
+    return part(name, key, kind, np.vstack(P), np.vstack(T))
+
+
+def merge(parts, name):
+    """Several parts of one fabric as one object."""
+    n, P, T = 0, [], []
+    for p in parts:
+        P.append(p["P"])
+        T.append(p["T"] + n)
+        n += len(p["P"])
+    return dict(name=name, key=parts[0]["key"], kind=parts[0]["kind"], P=np.vstack(P), T=np.vstack(T),
+                **{k: np.concatenate([p[k] for p in parts]) for k in ("uv", "seam", "edge", "trim")})
+
+
+# ------------------------------------------------------------------------------------------------ what each garment gets
+def side_edge(G, piece, y):
+    """x of a front piece's side seam at height y (flat)."""
+    e = np.array(G.info["cut"][f"{piece}:side"])
+    o = np.argsort(e[:, 1])
+    return float(np.interp(y, e[o, 1], e[o, 0]))
+
+
+def sleeve_head(G, roll=0.0042, sink=0.0016):
+    """A set-in sleeve: a little wadding rolls the sleeve's head up beside its seam, and the seam itself sinks."""
+    cut = {k: np.array(v) for k, v in G.info["cut"].items()}
+    move, best = np.zeros(len(G.P)), np.full(len(G.P), FAR)
+    for name in G.names:
+        e = f"{name}:cap" if name.startswith("sleeve") else f"{name}:armhole"
+        if e not in cut:
+            continue
+        L = cut[e]
+        t = np.flatnonzero(G.piece == G.names.index(name))
+        v, first = np.unique(G.T[t].ravel(), return_index=True)
+        q = G.K[t][:, :, :2].reshape(-1, 2)[first]
+        a, d = L[:-1], np.diff(L, axis=0)
+        w = q[:, None] - a[None]
+        s = np.clip((w * d).sum(-1) / np.maximum((d * d).sum(-1), 1e-12), 0, 1)
+        r = np.linalg.norm(w - s[..., None] * d, axis=-1).min(1)
+        lo, hi = L[:, 1].min(), L[:, 1].max()
+        up = np.clip((q[:, 1] - lo - 0.45 * (hi - lo)) / (0.35 * (hi - lo)), 0, 1)   # fullest over the shoulder point
+        groove = -sink * np.exp(-(r / 0.0035) ** 2) * (0.35 + 0.65 * up)
+        if name.endswith("_top"):
+            m = groove + roll * up * np.exp(-((r - 0.0115) / 0.0075) ** 2)
+        elif name.startswith("sleeve"):
+            m = groove * 0.5
+        else:
+            m = groove
+        k = r < best[v]
+        move[v[k]], best[v[k]] = m[k], r[k]
+    G.P = G.P + G.N * move[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+
+
+def finish_jacket(G, key="jacket", womens=False, coat=False, cuff_buttons=3):
+    i = G.info
+    out = lapels(G, key, notch=0.50 if not coat else 0.46)
+    out.append(jacket_collar(G, key))
+    h, yw = i["half"], i["waist"]
+    btn = []
+    over = "r" if womens else "l"
+    for y in i.get("button_y", [i["break_y"] - 0.018, i["break_y"] - 0.123]):
+        P, N, U, _ = G.at(f"front_{over}", (h, y), 0.0014)
+        btn += button(P[0], N[0], U[0], 0.0105 if not coat else 0.0125)
+    yp = yw - (0.085 if not coat else 0.10)
+    for sd in "lr":
+        x0 = side_edge(G, f"front_{sd}", yp) + 0.010
+        w = min(0.142, h - 0.055 - x0)
+        out.append(patch(G, f"flap_{sd}", key, "suit", f"front_{sd}", rounded(x0, x0 + w, yp - 0.052, yp, 0.011, skew=-0.05), lambda x: 0.0016 + 0.0024 * np.clip((yp - 0.002 - x[:, 1]) / 0.012, 0, 1), 0.0022))
+        out.append(patch(G, f"jet_{sd}", key, "suit", f"front_{sd}", rounded(x0 - 0.002, x0 + w + 0.002, yp - 0.0035, yp + 0.0045, 0.001, skew=-0.05),
+                         lambda x: 0.0046 - 0.0030 * np.clip((x[:, 1] + 0.05 * (x[:, 0] - x0) - yp + 0.0035) / 0.008, 0, 1), 0.0016, h=0.004, stitched=False))
+    if not womens and not coat:
+        yb = i["chest_line"] + 0.012
+        x0 = side_edge(G, "front_l", i["chest_line"] - 0.02) + 0.040
+        out.append(patch(G, "welt", key, "suit", "front_l", rounded(x0, x0 + 0.098, yb - 0.011, yb + 0.012, 0.002, skew=0.16), 0.0024, 0.0018, h=0.005))
+    for sd in "lr":                                               # buttons at the back seam of the cuff
+        n = f"sleeve_{sd}_under"
+        e, bk = np.array(i["cut"][f"{n}:hem"]), np.array(i["cut"][f"{n}:back"])
+        lo = e[-1] if np.linalg.norm(e[-1] - bk[0]) < 1e-3 else e[0]
+        up = unit(walk(bk if np.linalg.norm(bk[0] - lo) < 1e-3 else bk[::-1], 0.08) - lo)
+        inw = np.array([1.0, 0.0])
+        for k in range(cuff_buttons):
+            P, N, U, _ = G.at(n, lo + up * (0.034 + 0.0165 * k) + inw * 0.012, 0.0008)
+            btn += button(P[0], N[0], U[0], 0.0075, 0.0028)
+    return out, btn
+
+
+def finish_trousers(G, key="trousers", belt=None, casual=False):
+    """Belt loops, fly and pocket mouths; belt: key of a belt's colour."""
+    i = G.info
+    out, btn = [], []
+    L, b = i["band_length"], i["band"]
+    for s in (0.10, 0.30, 0.5, 0.70, 0.90):
+        x = L * s
+        o = rounded(x - 0.0055, x + 0.0055, -0.004, b + 0.003, 0.001)
+        out.append(patch(G, f"loop_{int(s * 100)}", key, "suit", "band", o, lambda q: 0.0030 + (0.0035 if belt else 0.0012) * np.sin(np.pi * np.clip(q[:, 1] / b, 0, 1)), 0.0014, h=0.005))
+    P, N, U, _ = G.at("band", (0.012, b / 2), 0.0016)
+    if belt:
+        s = np.linspace(-0.004, L + 0.004, 160)
+        m = 7
+        v = np.linspace(-0.5, 0.5, m) * 0.030 + b / 2
+        X = np.array([[u, w] for w in v for u in s])
+        W = X.copy()
+        W[:, 0] = np.clip(W[:, 0], 0.001, L - 0.001)
+        Q, Nn, _, _ = G.at("band", W, 0.0036)
+        t = facing(Q, grid_tris(m, len(s)), Nn)
+        out_b = sheet("belt", belt, "leather", X, t, Q, 0.0030)
+        c, n, u = P[0] + N[0] * 0.006, N[0], U[0]
+        vv = np.cross(n, u)
+        a = np.linspace(0, 2 * np.pi, 41)
+        sq = lambda t, p=5: np.sign(t) * np.abs(t) ** (2 / p)                 # noqa: E731
+        ring = c + np.outer(0.020 * sq(np.cos(a)), u) + np.outer(0.019 * sq(np.sin(a)), vv)
+        out.append(out_b)
+        bk = [tube(ring, 0.0021, 8, ends=False), tube(np.linspace(c - vv * 0.0185, c + vv * 0.0185, 6), 0.0017, 8), tube(np.linspace(c + n * 0.001, c + n * 0.001 + u * 0.021, 6), 0.0014, 8)]
+        out.append(stack("buckle", "metal", "metal", bk))
+    else:
+        btn += button(P[0], N[0], U[0], 0.0085)
+    return out, btn
+
+
+def strip(G, name, key, kind, piece, path, width, lift, thick, flip=False, step=0.006, rows=5, trim=0.0, stitched=True, ends=(None, None)):
+    """A band of cloth laid along a flat path on a piece, reaching `width` to its inner side. ends: the directions of
+    the seams it runs into, so that it meets the next piece's band edge to edge."""
+    P = resample(path, max(4, int(length(path) / step)))
+    whole = np.vstack([np.array(v) for k, v in G.info["cut"].items() if k.split(":")[0] == piece])
+    n = inward(P, whole) * (-1 if flip else 1)
+    for _ in range(6):
+        n[1:-1] = unit(n[:-2] + n[2:] + 2 * n[1:-1])
+    s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    for e, near in zip(ends, (s_, s_[-1] - s_)):
+        if e is not None:
+            k = np.clip(1 - near / 0.035, 0, 1)[:, None]
+            sq = 1 / max(abs(float(unit(np.asarray(e, float)) @ n[int(np.argmin(near))])), 0.5)     # as wide, measured across
+            n = n * (1 - k) + unit(np.asarray(e, float)) * sq * k
+    v = np.linspace(0, 1, rows) * width
+    Q = (P[None] + n[None] * v[:, None, None]).reshape(-1, 2)
+    X, N, _, _ = G.at(piece, Q, lift)
+    t = facing(X, grid_tris(rows, len(P)), N)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    x2 = np.stack([np.repeat(v, len(P)), np.tile(L, rows)], 1)
+    return sheet(name, key, kind, x2, t, X, thick, trim=trim, stitched=stitched, offset=(0.5, 0))
+
+
+def finish_cardigan(G, key="cardigan", width=0.032, buttons=5):
+    """One ribbed band all the way round: hem, rounded corner, front edge and neck, meeting at the seams; buttons on
+    the wearer's left."""
+    i = G.info
+    cut = {k: np.array(v) for k, v in i["cut"].items()}
+
+    def chain(*L):
+        out = list(L[0])
+        if min(np.linalg.norm(L[0][0] - q) for q in L[1][[0, -1]]) < min(np.linalg.norm(L[0][-1] - q) for q in L[1][[0, -1]]):
+            out = out[::-1]
+        for q in L[1:]:
+            q = q[::-1] if np.linalg.norm(q[-1] - out[-1]) < np.linalg.norm(q[0] - out[-1]) else q
+            out += list(q[1:])
+        return np.array(out)
+
+    def away(line_, end):
+        """Along a seam, leaving the corner `end`."""
+        q = line_ if np.linalg.norm(line_[0] - end) < np.linalg.norm(line_[-1] - end) else line_[::-1]
+        return walk(q, width) - q[0]
+    out, btn = [], []
+    band = lambda name, piece, path, e: out.append(strip(G, name, key, "knit", piece, path, width, 0.0014, 0.0034, trim=1.0, stitched=False, rows=7,  # noqa: E731
+                                                         ends=(away(cut[f"{piece}:{e[0]}"], path[0]), away(cut[f"{piece}:{e[1]}"], path[-1]))))
+    for sd in "lr":
+        p = f"front_{sd}"
+        band(f"band_{sd}", p, chain(cut[f"{p}:hem"], cut[f"{p}:edge"], cut[f"{p}:neck"]), ("side", "shoulder"))
+        if sd == "l":
+            e = cut[f"{p}:edge"]
+            e = e if e[0][1] < e[-1][1] else e[::-1]
+            y = np.linspace(e[0][1] + 0.085, e[-1][1] - 0.005, buttons)
+            x = np.interp(y, e[:, 1], e[:, 0]) - width / 2
+            P, N, U, _ = G.at(p, np.stack([x, y], 1), 0.0030)
+            for k in range(buttons):
+                btn += button(P[k], N[k], U[k], 0.0088, 0.003)
+    nk, hm = cut["back:neck"], cut["back:hem"]
+    side_ = lambda q: "l" if q[0] > 0 else "r"                    # noqa: E731
+    band("band_neck", "back", nk, [f"shoulder_{side_(q)}" for q in (nk[0], nk[-1])])
+    band("band_hem", "back", hm, [f"side_{side_(q)}" for q in (hm[0], hm[-1])])
+    return out, btn
+
+
+def finish_shirt(G, key="shirt", womens=False, pockets=False):
+    i = G.info
+    out, btn = [], []
+    if i["opening"]:
+        h, y0, y1 = i["half"], i["hem"] + 0.004, i["cf_neck"][1] - 0.004
+        out.append(patch(G, "placket", key, "shirt", "front_l", [line((h - 0.016, y0), (h + 0.0165, y0)), line((h + 0.0165, y0), (h + 0.0165, y1)),
+                                                                line((h + 0.0165, y1), (h - 0.016, y1)), line((h - 0.016, y1), (h - 0.016, y0))], 0.0011, 0.0009, h=0.0075))
+    if pockets:
+        yc = i["chest_line"] + 0.035
+        for sd in "lr":
+            x0 = side_edge(G, f"front_{sd}", i["chest_line"] - 0.01) + 0.050
+            x1 = min(x0 + 0.115, i["half"] - 0.035)
+            out.append(patch(G, f"pocket_{sd}", key, "shirt", f"front_{sd}", rounded(x0, x1, yc - 0.135, yc, 0.012), 0.0013, 0.0010, h=0.008))
+            out.append(patch(G, f"pocketflap_{sd}", key, "shirt", f"front_{sd}", rounded(x0 - 0.002, x1 + 0.002, yc - 0.040, yc + 0.012, 0.010),
+                             lambda q: 0.0028 + 0.001 * np.clip((yc - q[:, 1]) / 0.04, 0, 1), 0.0012, h=0.007))
+            P, N, U, _ = G.at(f"front_{sd}", ((x0 + x1) / 2, yc - 0.028), 0.0042)
+            btn += button(P[0], N[0], U[0], 0.0055, 0.0022, key="button")
+    if i.get("stand") and i["opening"]:
+        out.append(shirt_collar(G, key))
+    for y in i.get("button_y", []):
+        P, N, U, _ = G.at("front_l", (i["half"], y), 0.0018)
+        btn += button(P[0], N[0], U[0], 0.0055, 0.0022, key="shirt button" if not pockets else "button")
+    return out, btn
+
+
+def neck_tie(G, key="tie", top_drop=0.010, reach=None, w0=0.031, w1=0.084):
+    """A four-in-hand knot in the collar's opening and the blade below it: gathered under the knot with a dimple that
+    runs out a hand's breadth down, standing off the chest where it leaves the knot, then lying on the shirt front."""
+    i = G.info
+    h, yn = i["cf_neck"]
+    y1 = i["hem"] if reach is None else reach
+    y0 = yn - top_drop
+    m, n = 25, int((y0 - y1) / 0.0055)
+    v = np.linspace(0, 1, n)
+    along = v * (y0 - y1)                                          # metres down from the knot
+    wid = w0 + (w1 - w0) * (1 - np.exp(-along / 0.16)) / (1 - np.exp(-(y0 - y1) / 0.16)) * (0.72 + 0.28 * v)
+    u = np.linspace(-0.5, 0.5, m)
+    X = np.stack([h + np.outer(wid, u), np.repeat((y0 - along)[:, None], m, 1)], -1).reshape(-1, 2)
+    base, N, _, _ = G.at("front_l", np.stack([np.full(n, h), y0 - along], 1), 0.0)
+    for _ in range(60):                                            # one stiff ribbon: it bridges the shirt's hollows
+        base[1:-1] = (base[:-2] + base[2:] + 2 * base[1:-1]) / 4
+        N[1:-1] = unit(N[:-2] + N[2:] + 2 * N[1:-1])
+    T = unit(np.gradient(base, axis=0))
+    S = unit(np.cross(N, T))
+    S = S if S[n // 2, 0] > 0 else -S
+    g1 = np.exp(-(along / 0.055) ** 1.5)[:, None]                   # gathered by the knot
+    dimple = np.exp(-(along / 0.080) ** 2)[:, None]
+    crown = 0.0040 * (1 - (2 * u[None]) ** 2) + 0.0080 * g1 * (1 - (2 * u[None]) ** 4)
+    dent = 0.0125 * dimple * np.exp(-((u[None] + 0.02) / 0.115) ** 2)
+    swell = 0.0105 * np.exp(-((along - 0.020) / 0.060) ** 2)[:, None] + 0.0030 * np.sin(np.pi * np.clip(along / 0.30, 0, 1))[:, None]
+    drift = 0.0035 * np.sin(2.1 * along / max(along[-1], 1e-6))[:, None] # hung by hand, not by a ruler
+    P = (base[:, None] + S[:, None] * (u[None, :] * wid[:, None] + drift)[..., None] + N[:, None] * (0.0045 + crown - dent + swell)[..., None]).reshape(-1, 3)
+    P = settle(P, np.arange(3 * m), (n, m), Solid(G.P, G.T), 0.0040, rounds=6, k=0.12)
+    P = lift_off(P, grid_tris(n, m), Solid(G.P, G.T), 0.0040, rounds=24, k=0.3)
+    t = facing(P, grid_tris(n, m), np.repeat(N, m, 0))
+    blade = sheet("tie_blade", key, "silk", X, t, P, 0.0034)
+    # the knot: a tapered roll, fuller on one side, with the last wrap's edge crossing it and the dimple entering below
+    down = unit(T[2] if T[2][2] < 0 else -T[2])
+    out = unit(N[0] - (N[0] @ down) * down)
+    side = S[0] - (S[0] @ down) * down - (S[0] @ out) * out
+    side = unit(side)
+    top = base[0] + out * 0.0135 + down * 0.003
+    nn, rows = 72, 40
+    a = np.linspace(0, 2 * np.pi, nn, endpoint=False)
+    q = np.linspace(0, 1, rows)
+    r = -0.021 + 0.040 * q
+    end = np.sqrt(np.clip(1 - (2 * np.clip(q, 0.0, 1.0) - 1) ** 10, 0.02, 1))  # rounded off above and below
+    ww = (0.0245 - 0.0085 * q - 0.0010 * np.sin(np.pi * q)) * end
+    dd = (0.0088 + 0.0030 * np.sin(np.pi * np.clip(q * 0.85 + 0.10, 0, 1))) * end
+    sq = lambda c, p=2.5: np.sign(c) * np.abs(c) ** (2 / p)                 # noqa: E731
+    cs, sn = sq(np.cos(a)), sq(np.sin(a))
+    lat = ww[:, None] * cs[None] * (1 + 0.06 * np.sin(a)[None])
+    dep = dd[:, None] * sn[None]
+    front = np.clip(np.sin(a), 0, 1)[None]
+    x01 = np.cos(a)[None]
+    wrap = q[:, None] - (0.62 - 0.30 * (x01 + 0.2))                         # the wrap's edge, slanting over the front
+    dep += front * (0.0016 * np.tanh(-wrap / 0.035) - 0.0012 * np.exp(-(wrap / 0.030) ** 2))
+    dep -= front * 0.0052 * np.exp(-((1 - q[:, None]) / 0.26) ** 2) * np.exp(-((x01 + 0.03) / 0.27) ** 2)   # the dimple
+    for k_, o_ in ((0.42, 0.55), (-0.5, 0.35)):                             # pulls in the silk
+        dep -= front * 0.0007 * np.exp(-((x01 - k_ - 0.35 * (q[:, None] - o_)) / 0.07) ** 2)
+    K = (top + down * r[:, None, None] + side * lat[..., None] + out * dep[..., None]).reshape(-1, 3)
+    F = grid_tris(rows, nn, closed=True)
+    e = np.vstack([K, K[:nn].mean(0), K[-nn:].mean(0)])
+    c0, c1 = len(K), len(K) + 1
+    F = np.vstack([F, [(c0, (j + 1) % nn, j) for j in range(nn)], [(c1, c0 - nn + j, c0 - nn + (j + 1) % nn) for j in range(nn)]])
+    fn = np.cross(e[F[:, 1]] - e[F[:, 0]], e[F[:, 2]] - e[F[:, 0]])
+    if (fn[:rows * nn] * (e[F].mean(1) - e.mean(0))[:rows * nn]).sum() < 0:
+        F = F[:, ::-1]
+    uvk = np.stack([np.r_[np.tile(np.linspace(0, 0.09, nn), rows), 0, 0], np.r_[np.repeat(r, nn) * 0.8, 0, 0]], 1)
+    uvk = uvk @ np.array([[0.8, 0.6], [-0.6, 0.8]])                         # the wrap runs across the blade's grain
+    KK = np.concatenate([uvk[F], np.full((len(F), 3, 2), FAR)], 2)
+    return [blade, part("tie_knot", key, "silk", e, F, KK)]
+
+
+def cuffs(G, body, joints, key="shirt", show=0.013, back=0.05, slack=0.006):
+    """The shirt's cuffs, coming out of the jacket sleeves."""
+    out, btn = [], []
+    for sd in "lr":
+        hem = np.unique(np.concatenate([v for k, v in G.edges.items() if k.startswith(f"sleeve_{sd}") and k.endswith(":hem")]))
+        H = G.P0[hem]
+        E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
+        d = unit(W - E)
+        end = H.mean(0)
+        end = end - d * ((end - W) @ d) + d * ((end - W) @ d)
+        u = unit(np.cross(d, [0, 0, 1.0]))
+        v = np.cross(d, u)
+        t1 = np.percentile((H - W) @ d, 75) + show
+        t0 = t1 - back
+        a = np.linspace(0, 2 * np.pi, 49)[:-1]
+        n = np.stack([np.cos(a), np.sin(a)], 1)
+        q = body - W
+        s = ((q @ d) > min(t0, -0.05)) & ((q @ d) < min(t1, 0.004)) & (np.linalg.norm(q - np.outer(q @ d, d), axis=1) < 0.06)
+        Q = np.stack([q[s] @ u, q[s] @ v], 1)
+        c = (Q.min(0) + Q.max(0)) / 2
+        sup = np.array([((Q - c) @ m).max() for m in n]) + slack
+        ft = np.fft.rfft(sup)
+        ft[4:] = 0
+        sup = np.fft.irfft(ft, len(a))
+        der = (np.roll(sup, -1) - np.roll(sup, 1)) / (2 * (a[1] - a[0]))
+        R = c + sup[:, None] * n + der[:, None] * np.stack([-np.sin(a), np.cos(a)], 1)
+        rows = np.linspace(t0, t1, 10)
+        P = np.vstack([W + d * t + R[:, :1] * u + R[:, 1:] * v for t in rows])
+        T = grid_tris(len(rows), len(a), closed=True)
+        ax = np.repeat(np.array([W + d * t for t in rows]) + (c[0] * u + c[1] * v), len(a), 0)
+        T = facing(P, T, unit(P - ax))
+        P = tuck(P, T, Solid(G.P, G.T), 0.0035, rounds=10)
+        x2 = np.stack([np.tile(np.linspace(0, 0.2, len(a)), len(rows)), np.repeat(rows, len(a))], 1)
+        out.append(sheet(f"cuff_{sd}", key, "shirt", x2, T, P, 0.0018))
+    return out, btn
+
+
+# ------------------------------------------------------------------------------------------------ one outfit
+def press_under(G, over, gap):
+    G.P = tuck(G.P, G.T, over, gap)
+    G.N = D.vertex_normals(G.P, G.T)
+
+
+def editor_worn(cid, pose):
+    """The editor's own pieces this character wears, as posed by carry_editor.py (cloth) or the rig (boots): {name: (P, T)}."""
+    import os
+
+    from patterns.wearer import OUT
+    here = os.path.dirname(os.path.abspath(__file__))
+    want = [g["preset"] for g in json.load(open(os.path.join(here, "patterns", "wardrobe.json")))[cid]["editor"]]
+    if not want:
+        return {}
+    d = np.load(os.path.join(OUT, "cloth", f"{cid}-editor.npz"))
+    out = {}
+    for n in want:
+        f = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-{'boots' if n == 'boots' else 'carried'}.npz"))
+        out[n] = [f["P" if n == "boots" else n].astype(float), d[f"{n}_T"].astype(int)]
+    return out
+
+
+def outfit(cid, pose, names, log=print):
+    """Finish and layer one character's draped garments: a list of parts, innermost first, and which skin to hide."""
+    import os
+
+    from patterns.wearer import OUT
+    from patterns.wardrobe import FINISH
+    folder = os.path.join(OUT, "cloth")
+    d = np.load(os.path.join(folder, f"{cid}-{pose}.npz")) if pose != "a" else np.load(os.path.join(folder, f"{cid}-a.npz"))
+    joints = json.loads(str(d["joints"]))
+    skin, skin_t = d["skin"].astype(float), np.load(os.path.join(folder, f"{cid}-a.npz"))["skin_faces"].astype(int)
+    how = {n: FINISH[cid, n] for n in names}
+    G = {n: Draped(os.path.join(folder, f"{cid}-{pose}-{n}.npz"), trim=how[n].get("trim", ()), smooth=how[n].get("smooth", 1)) for n in names}
+    for n in names:
+        if "set_in" in how[n]:
+            sleeve_head(G[n], **how[n]["set_in"])
+        if n == "cardigan":                                     # its band runs on over the shoulder seam without a corner
+            nk = np.array(G[n].info["cut"]["back:neck"])
+            fair(G[n], G[n].at("back", nk[[0, -1]])[0], 0.055, 90)
+        if G[n].info.get("lapel"):
+            L = G[n].info["lapel"]
+            top_ = np.array(L["start"]) + np.array(L["up"]) * L["gorge"]
+            fair(G[n], np.vstack([G[n].at(f"front_{sd}", top_)[0] for sd in "lr"]), 0.075, 140)
+            u = [o for o in ("shirt", "top") if o in names]
+            ps, ts = [skin] + [G[o].P for o in u], [skin_t] + [G[o].T for o in u]
+            off = np.cumsum([0] + [len(q) for q in ps])
+            snug(G[n], Solid(np.vstack(ps), np.vstack([t + o for t, o in zip(ts, off)])))
+    import shoes as sh
+    from patterns.wardrobe import SHOES
+    from patterns.wearer import Wearer
+    w = Wearer(cid)
+    skin_a = np.load(os.path.join(folder, f"{cid}-a.npz"))["skin"].astype(float)
+    worn = editor_worn(cid, pose)
+    shoe_parts = {}
+    if cid in SHOES:
+        pr, floor = sh.shoes(w, skin_a, skin_t, skin, **SHOES[cid])
+        shoe_parts = {k: q for k in ("shoes", "socks") if (q := [p for p in pr if p["key"] == k])}
+        log(f"  shoes: soles at {floor:.3f}")
+    on_feet = [Solid(p["P"], p["T"]) for p in shoe_parts.get("shoes", [])] + ([Solid(*worn["boots"])] if "boots" in worn else [])
+    for n in names:                                                # a trouser leg breaks over the shoe, not into it
+        if how[n]["key"] == "trousers":
+            for o in on_feet:
+                G[n].P = lift_off(G[n].P, G[n].T, o, how[n].get("thick", 0.002) + 0.0025)
+            G[n].N = D.vertex_normals(G[n].P, G[n].T)
+    solids, parts = {}, []
+    for k in range(len(names) - 1, -1, -1):                        # outermost first: what lies under gives way
+        n = names[k]
+        for o in names[k + 1:][::-1]:
+            over_ = solids[o]
+            if how[n]["key"] == "trousers":                      # not up into a sleeve that hangs beside the hip
+                over_ = Solid(G[o].P, G[o].T[~np.isin(G[o].piece, [i for i, q in enumerate(G[o].names) if q.startswith(("sleeve", "cuff"))])])
+            press_under(G[n], over_, how[o].get("thick", 0.0025) + how[n].get("under", 0.002))
+        solids[n] = Solid(G[n].P, G[n].T)
+    for k, n in enumerate(names):
+        h, g = how[n], G[n]
+        drop = np.zeros(len(g.T), bool)
+        for o in names[k + 1:]:
+            drop |= covered(g.P, g.T, solids[o], deep=h.get("margin", 0.025))
+        if names[k + 1:] and not any(q.startswith("sleeve") for q in g.names):
+            drop |= by_armhole(g)                                  # no sleeves of its own: its armholes are never seen
+        cut = min([G[o].info["button_y"][0] - 0.03 for o in names[k + 1:] if G[o].info.get("lapel")], default=None) if n in ("shirt", "top") else None
+        if cut is not None:                                      # below its top button a jacket is closed over the shirt
+            front = np.isin(g.piece, [i for i, q in enumerate(g.names) if q.startswith("front")])
+            drop |= front & (g.K[:, :, 1].max(1) < cut)
+        shell_ = g.part(n, h["key"], h["kind"], drop=drop if drop.any() else None, thick=h.get("thick", 0.0025))
+        extra, buttons = h["details"](g, dict(body=d["frames"][-1].astype(float) if "frames" in d.files else d["form"].astype(float), joints=joints, others=G)) if "details" in h else ([], [])
+        same = [p for p in extra if p["key"] == h["key"] and p["kind"] == h["kind"]]
+        rest = [p for p in extra if not (p["key"] == h["key"] and p["kind"] == h["kind"])]
+        if cut is not None:
+            for p in extra:
+                if p["name"] in ("placket", "tie_blade"):
+                    keep = p["uv"][..., 1].min(1) > cut - 0.004
+                    for a in ("T", "uv", "seam", "edge", "trim"):
+                        p[a] = p[a][keep]
+        if n != names[-1] and same:                              # details of a covered layer give way as well
+            for p in same + rest:
+                for o in names[k + 1:]:
+                    p["P"] = tuck(p["P"].astype(float), p["T"], solids[o], 0.003, rounds=6).astype(np.float32)
+        parts.append(merge([shell_] + same, n))
+        parts += [dict(p, name=f"{n}_{p['name']}") for p in rest]
+        if buttons:
+            for key in dict.fromkeys(b["key"] for b in buttons):
+                parts.append(merge([b for b in buttons if b["key"] == key], f"{n}_{key.replace(' ', '_')}s"))
+        log(f"  {n}: {int(drop.sum())} of {len(drop)} triangles hidden under other layers, {len(extra)} details, {len(buttons)} button parts")
+    over = [solids["trousers"]] if "trousers" in solids else []
+    for k in ("hoodie", "cargo", "boots"):                        # outermost first, each inside what covers it
+        if k in worn:
+            for o in over:
+                worn[k][0] = tuck(worn[k][0], worn[k][1], o, 0.003, rounds=8)
+            solids[k] = Solid(*worn[k])
+            T_ = worn[k][1]
+            if k == "hoodie":                                    # the jeans go under its body, not up a sleeve beside the hip
+                x0 = np.abs(np.load(os.path.join(folder, f"{cid}-editor.npz"))["hoodie_P"][:, 0])
+                T_ = T_[(x0[T_] < 0.20).all(1)]
+            over.append(Solid(worn[k][0], T_))
+    for k in shoe_parts:
+        q = shoe_parts[k]
+        if k == "socks" and "trousers" in solids:
+            for p in q:
+                p["P"] = tuck(p["P"].astype(float), p["T"], solids["trousers"], 0.004).astype(np.float32)
+        parts.append(merge(q, k))
+        solids[k] = Solid(parts[-1]["P"], parts[-1]["T"])
+    # skin under cloth is hidden, except a margin inside every opening
+    N = D.vertex_normals(skin, skin_t)
+    hid = np.zeros(len(skin), bool)
+    for s in solids.values():
+        t, _ = s.ray(skin - N * 0.014, N, 0.10)
+        hid |= t >= 0
+    hid &= cKDTree(skin[~hid]).query(skin)[0] > 0.032
+    hand = np.zeros(len(skin), bool)
+    for sd, sg in (("l", 1), ("r", -1)):
+        E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
+        hand |= ((skin - W) @ unit(W - E) > -0.03) & (np.linalg.norm(skin - W, axis=1) < 0.25) & (skin_a[:, 0] * sg > 0.25)
+    for s in solids.values():                                      # where the body has come out through the cloth
+        t, _ = s.ray(skin + N * 0.0005, -N, 0.012)
+        rim = np.unique(np.concatenate([np.r_[L] for L in boundary_loops(s.T)] or [np.arange(0)]).astype(int))
+        out_ = (t >= 0) & ~hand & ((cKDTree(s.P[rim]).query(skin)[0] > 0.045) if len(rim) else True)
+        hid[np.unique(skin_t[out_[skin_t].any(1)])] = True
+    near = cKDTree(w.P).query(skin_a)[1]                           # inside a sleeve or a leg there is no skin to see at all
+    for n in names:
+        for sd, sg in (("l", 1), ("r", -1)):
+            hem = [v for k, v in G[n].edges.items() if k.startswith(f"sleeve_{sd}") and k.endswith(":hem")] + [v for k, v in G[n].edges.items() if k.startswith(f"cuff_{sd}")]
+            if hem:
+                E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
+                d_ = unit(W - E)
+                t1 = np.percentile((G[n].P0[np.unique(np.concatenate(hem))] - W) @ d_, 10)
+                hid |= (w.arm[near] > 0.6) & (skin_a[:, 0] * sg > 0) & (((skin - W) @ d_ < t1 - 0.03) | (np.linalg.norm(skin - E, axis=1) < 0.09))
+        if how[n]["key"] == "trousers":
+            hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < G[n].info["top"] - 0.02)
+    if "socks" in shoe_parts:
+        hid |= skin_a[:, 2] < 0.21
+    if "cargo" in worn:
+        hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < w.waist - 0.06)
+    if cid in SHOES:                                               # the foot is inside its shoe whatever the rays say
+        for sd, (Q, foot, an) in sh.flat_feet(w, skin_a, skin_t).items():
+            low = Q[:, 2] - Q[foot, 2].min()
+            hid |= foot & ((low < 0.045) | ((Q[:, 1] < an[1] - 0.075) & (low < 0.09)))
+    log(f"  skin: {int(hid.sum())} of {len(hid)} points hidden")
+    path = os.path.join(folder, f"{cid}-{pose}-parts.npz")
+    arr = {"hidden": hid, "skin": skin.astype(np.float32), "skin_T": skin_t.astype(np.int32), "index": json.dumps([{k: p[k] for k in ("name", "key", "kind")} for p in parts])}
+    for i, p in enumerate(parts):
+        for k in ("P", "T", "uv", "seam", "edge", "trim"):
+            arr[f"{i}_{k}"] = p[k]
+    for k, (P, _) in worn.items():
+        arr[f"worn_{k}"] = P.astype(np.float32)
+    np.savez_compressed(path, **arr)
+    log(f"  {path}")
+    return parts
+
+
+if __name__ == "__main__":
+    import sys
+
+    from patterns.wardrobe import WEARS
+    cid, pose, *names = sys.argv[1:]
+    outfit(cid, pose, names or WEARS.get(cid, []))
