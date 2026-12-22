@@ -829,43 +829,45 @@
    "move": {
     "push": 3.0
    },
-   "see": "The other phone on the blanket, low, the cellar dark behind it; it lights up.",
-   "hero": false,
-   "reveal": {
-    "file": "out/stages/basement_room/color_phone_low_lit.png",
-    "wipe": false,
-    "at": "05.01+3.94",
-    "dur": 0.35
-   }
+   "see": "The other phone on the blanket, seen from low down, dark.",
+   "hero": false
   },
   {
    "id": "v2-05-03",
    "at": "05.02",
    "line": "05.02",
    "to": "05.02@0.499",
-   "kind": "clip",
-   "tex": {
-    "gfx": "phone_status",
-    "mode": "noservice"
+   "kind": "plate",
+   "plate": "tower/night",
+   "move": {
+    "push": 3.0
    },
-   "see": "THE PHONE: the bars of a signal stand on the dark glass and go out one after the other",
+   "see": "The cell tower at night; its lamp stays dark: no service.",
    "hero": false,
-   "note": "Glyph only, no words, no brand, no clock.",
-   "clip": "out/gfx3/v2-05-03.mp4"
+   "z": 1.62,
+   "c": [
+    0.56,
+    0.31
+   ]
   },
   {
    "id": "v2-05-04",
    "at": "05.02@0.499",
    "line": "05.02",
    "to": "05.02@1.108",
-   "kind": "clip",
-   "tex": {
-    "gfx": "phone_status",
-    "mode": "connected"
+   "kind": "plate",
+   "plate": "basement_room/phone_low",
+   "move": {
+    "push": 3.0
    },
-   "see": "THE PHONE: one point of light, and her signal goes out from it across the blanket",
+   "see": "The other phone from low down: it lights up in her orange. Wi-Fi.",
    "hero": false,
-   "clip": "out/gfx3/v2-05-04.mp4"
+   "reveal": {
+    "file": "out/stages/basement_room/color_phone_low_lit.png",
+    "wipe": false,
+    "at": "05.02+3.46",
+    "dur": 0.3
+   }
   },
   {
    "id": "v2-05-05",
@@ -1782,7 +1784,6 @@
   "v2-01-02: no frame for basement_room/play_night",
   "v2-01-03: no frame for call_room/wide",
   "v2-01-05: no frame for basement_room/call_lit",
-  "v2-01-07: no frame for lantern/window",
   "v2-01-08: no frame for call_room/blinds",
   "v2-02-03: no frame for girl_room/wide_night",
   "v2-02-06: no frame for tower/night",
@@ -1796,6 +1797,8 @@
   "v2-04-04: no frame for lake_town/year_may",
   "v2-04-06: no frame for girl_room/wide_night_off",
   "v2-05-02: no frame for basement_room/phone_low",
+  "v2-05-03: no frame for tower/night",
+  "v2-05-04: no frame for basement_room/phone_low",
   "v2-05-07: no frame for basement_room/play_night",
   "v2-05-11: no frame for lantern/close",
   "v2-05-13: no frame for basement_room/play_night",

@@ -285,33 +285,20 @@
   "plan": null,
   "see": "THE PAGE: into one article, down to 9:44 p.m., which stands up from the paper"
  },
- "v2-05-02": {
+ "v2-05-03": {
+  "z": 1.62,
+  "c": [
+   0.56,
+   0.31
+  ]
+ },
+ "v2-05-04": {
   "reveal": {
    "file": "out/stages/basement_room/color_phone_low_lit.png",
    "wipe": false,
-   "at": "05.01+3.94",
-   "dur": 0.35
+   "at": "05.02+3.46",
+   "dur": 0.3
   }
- },
- "v2-05-03": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-05-03.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null,
-  "see": "THE PHONE: the bars of a signal stand on the dark glass and go out one after the other"
- },
- "v2-05-04": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-05-04.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null,
-  "see": "THE PHONE: one point of light, and her signal goes out from it across the blanket"
  },
  "v2-05-05": {
   "play": [

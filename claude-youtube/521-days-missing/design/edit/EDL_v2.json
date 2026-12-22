@@ -321,18 +321,27 @@
    "frames": 76,
    "duration": 3.1667,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lantern/color_window.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for lantern/window",
-    "slate": "v2-01-07"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2161,7 +2170,7 @@
    "voice": [
     "05.01"
    ],
-   "see": "The other phone on the blanket, low, the cellar dark behind it; it lights up.",
+   "see": "The other phone on the blanket, seen from low down, dark.",
    "line": "05.01"
   },
   {
@@ -2172,38 +2181,24 @@
    "frames": 50,
    "duration": 2.0833,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-05-03.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none",
-    "tone": {
-     "ev": -0.5,
-     "out": -1.8,
-     "pools": [
-      {
-       "xy": [
-        0.5,
-        0.5
-       ],
-       "r": [
-        0.3,
-        0.42
-       ],
-       "soft": 1.3
-      }
-     ],
-     "sat": 0.45,
-     "keep": 1.0,
-     "gamma": 1.1
-    }
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for tower/night",
+    "slate": "v2-05-03"
    },
    "layers": [],
    "voice": [
     "05.02"
    ],
-   "note": "Glyph only, no words, no brand, no clock.",
-   "see": "THE PHONE: the bars of a signal stand on the dark glass and go out one after the other",
+   "see": "The cell tower at night; its lamp stays dark: no service.",
    "line": "05.02"
   },
   {
@@ -2214,38 +2209,24 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-05-04.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none",
-    "tone": {
-     "ev": -0.8,
-     "out": -1.8,
-     "pools": [
-      {
-       "xy": [
-        0.5,
-        0.5
-       ],
-       "r": [
-        0.28,
-        0.4
-       ],
-       "soft": 1.3
-      }
-     ],
-     "sat": 0.45,
-     "keep": 0.95,
-     "sig": -0.3,
-     "gamma": 1.15
-    }
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/phone_low",
+    "slate": "v2-05-04"
    },
    "layers": [],
    "voice": [
     "05.02"
    ],
-   "see": "THE PHONE: one point of light, and her signal goes out from it across the blanket",
+   "see": "The other phone from low down: it lights up in her orange. Wi-Fi.",
    "line": "05.02"
   },
   {
@@ -2868,7 +2849,7 @@
    "duration": 3.2917,
    "source": {
     "kind": "plate",
-    "image": "out/stages/gamer_room/color_table.png",
+    "image": "out/stages/gamer_room/color_table_dark.png",
     "move": {
      "push": 2.0
     },
@@ -2888,6 +2869,18 @@
      1920,
      1080
     ],
+    "play": {
+     "keys": [
+      [
+       0.4927,
+       "out/stages/gamer_room/color_table_dark.png"
+      ],
+      [
+       0.7627,
+       "out/stages/gamer_room/color_table.png"
+      ]
+     ]
+    },
     "cam": {
      "arc": -3,
      "dolly": 6,
@@ -2980,7 +2973,27 @@
     "clip": "out/gfx3/v2-06-06.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.7,
+     "out": -1.5,
+     "pools": [
+      {
+       "xy": [
+        0.42,
+        0.42
+       ],
+       "r": [
+        0.5,
+        0.34
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.32,
+     "keep": 1.0,
+     "gamma": 1.08
+    }
    },
    "layers": [],
    "voice": [
@@ -4130,7 +4143,7 @@
    "duration": 2.875,
    "source": {
     "kind": "plate",
-    "image": "out/stages/gamer_room/color_table.png",
+    "image": "out/stages/gamer_room/color_table_dark.png",
     "move": {
      "push": 3.0
     },
@@ -4150,6 +4163,18 @@
      1920,
      1080
     ],
+    "play": {
+     "keys": [
+      [
+       0.35,
+       "out/stages/gamer_room/color_table_dark.png"
+      ],
+      [
+       0.65,
+       "out/stages/gamer_room/color_table.png"
+      ]
+     ]
+    },
     "cam": {
      "arc": -3,
      "dolly": 6,
@@ -4701,7 +4726,7 @@
   "v2-01-02b: no depth for out/stages/lantern/color_two.png yet (a flat push stands in)",
   "v2-01-03: MISSING no frame for call_room/wide (a dark slate with its id)",
   "v2-01-05: MISSING no frame for basement_room/call_lit (a dark slate with its id)",
-  "v2-01-07: MISSING no frame for lantern/window (a dark slate with its id)",
+  "v2-01-07: no depth for out/stages/lantern/color_window.png yet (a flat push stands in)",
   "v2-01-08: MISSING no frame for call_room/blinds (a dark slate with its id)",
   "v2-02-03: MISSING no frame for girl_room/wide_night (a dark slate with its id)",
   "v2-02-06: 2 light state(s) not there yet (out/stages/tower/color_night.png): the plain plate stands in",
@@ -4715,7 +4740,7 @@
   "v2-03-07: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
   "v2-03-08: MISSING no frame for house_exterior/door_lock (a dark slate with its id)",
   "v2-03-09: MISSING no frame for house_exterior/window_amber1_dark (a dark slate with its id)",
-  "v2-04-01: 12 light state(s) not there yet (out/stages/lake_town/color_year_aug_s00.png): the plain plate stands in",
+  "v2-04-01: 8 light state(s) not there yet (out/stages/lake_town/color_year_aug_s04.png): the plain plate stands in",
   "v2-04-01: MISSING no frame for lake_town/year_aug (a dark slate with its id)",
   "v2-04-02: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-04-03b: MISSING no clip out/gfx3/v2-04-03b.mp4 (a dark slate with its id)",
@@ -4724,6 +4749,8 @@
   "v2-04-06: MISSING no frame for girl_room/wide_night_off (a dark slate with its id)",
   "v2-05-01: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
   "v2-05-02: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
+  "v2-05-03: MISSING no frame for tower/night (a dark slate with its id)",
+  "v2-05-04: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
   "v2-05-05: 2 light state(s) not there yet (out/stages/house_exterior/color_window_amber1.png): the plain plate stands in",
   "v2-05-05: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
   "v2-05-07: 4 light state(s) not there yet (out/stages/basement_room/color_play_night.png): the plain plate stands in",
@@ -4739,7 +4766,6 @@
   "v2-05-13: MISSING no frame for basement_room/play_night (a dark slate with its id)",
   "v2-06-02: no depth for out/stages/house_exterior/final_wide_amber1.png yet (a flat push stands in)",
   "v2-06-03: MISSING no frame for house_exterior/door_lock (a dark slate with its id)",
-  "v2-06-04: 1 light state(s) not there yet (out/stages/gamer_room/color_table_dark.png): the plain plate stands in",
   "v2-06-08: MISSING no frame for gamer_room/ear (a dark slate with its id)",
   "v2-07-01: MISSING no frame for call_room/wide (a dark slate with its id)",
   "v2-07-02: MISSING no frame for lantern/close_alone (a dark slate with its id)",
@@ -4760,7 +4786,6 @@
   "v2-08-08: MISSING no frame for desert_road/late_stop (a dark slate with its id)",
   "v2-08-09: no depth for out/stages/courtroom/final_wide.png yet (a flat push stands in)",
   "v2-09-02: MISSING no clip out/gfx3/v2-09-02.mp4 (a dark slate with its id)",
-  "v2-09-04: 1 light state(s) not there yet (out/stages/gamer_room/color_table_dark.png): the plain plate stands in",
   "v2-09-05: MISSING no clip out/gfx3/v2-09-05.mp4 (a dark slate with its id)"
  ]
 }

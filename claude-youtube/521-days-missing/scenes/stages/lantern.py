@@ -62,7 +62,7 @@ MIX = {
     "talk": (dict(l_her=g(SIGNAL, 1.0), edge=g(TEAL, 5.4), **{f"l_{k}": g(GOLD, 0.8) for k in "abc"}), {}),
     "close": (dict(l_her=g(SIGNAL, 1.0), l_ice=g(ICE, 1.0), edge=g(TEAL, 2.0)), {"alone": dict(l_her=g(SIGNAL, 1.0), edge=g(TEAL, 2.0))}),
     "two": (dict(l_her=g(SIGNAL, 1.0), l_ice=g(ICE, 1.0), stars=(24, 27, 30), planet=(1.0, 2.3, 3.4), key=(0.40, 0.70, 1.0)), {}),
-    "window": (dict(l_her=g(SIGNAL, 1.0), l_ice=g(ICE, 1.0), stars=(24, 27, 30), planet=(1.0, 2.3, 3.4), key=(0.40, 0.70, 1.0)), {}),
+    "window": (dict(l_her=g(SIGNAL, 1.3), l_ice=g(ICE, 1.3), stars=(17, 19, 21), planet=(1.15, 2.65, 3.9), key=(0.84, 1.47, 2.1)), {}),
 }
 for _s in "abc":
     MIX["meet"][1][_s] = dict(MIX["meet"][0], **{f"l_{_s}": g(GOLD, 4.5)})
@@ -207,7 +207,7 @@ def set_window(face=False):
         st.figure(M, "ice", (0.62, 0.06), (0.30, 9.0), "stand", 3, lean=3, light=3.0)
     lamp("key", "AREA", (0.4, 7.6, 2.6), (0, 0, 1.2), 760.0, shape="RECTANGLE", size=4.2, size_y=0.6)
     focus((0.0, 0.0, 1.6))
-    haze(0.006, (15, 10.6, 4.4), (0, -3.8, 2.2))
+    haze(0.006, (15, 10.5, 4.4), (0, -3.85, 2.2))                               # it ends 10 cm before the wall: on the same plane the wall would not be seen
 
 
 SETS = {"corridor": set_corridor, "meet": set_meet, "suspect": set_suspect, "talk": set_talk, "close": set_close, "two": lambda: set_window(True), "window": set_window}

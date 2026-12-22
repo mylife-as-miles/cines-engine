@@ -201,13 +201,18 @@ def unprint(img, w, h):
 
 
 def close_up(pic, light, house):
-    """Her window from near: the sky above the roof is left out, and towards its edges it gets the brightness of the house picture around it."""
+    """Her window from near: the sky above the roof is left out, and towards its edges it gets the brightness and the colour of the house picture around it
+    (which the shader bends while the camera is near: the same bend is undone here to find the right place in it)."""
     h, w = light.shape[:2]; g = cv2.GaussianBlur(pic.astype(np.float32), (0, 0), 3)[:420, :, 1]; up = g > g[:6].mean(0) + 7; line = np.where(up.any(0), up.argmax(0), 400).astype(np.float32)
     line = np.array([np.median(line[max(0, i - 12):i + 13]) for i in range(len(line))]); Y = np.arange(1080)[:, None]; mt = np.clip((Y - line[None] + 1) / 7, 0, 1).astype(np.float32)
-    v, u = np.mgrid[0:h, 0:w].astype(np.float32); X = (u + .5) / w * 2 - 1; Z = 1 - (v + .5) / h * 2; mx = ((X * 960 / 303 - 1.503) / (960 / 76.5) + 1) / 2 * w - .5; my = (1 - (Z * 540 / 303 - .043 + .063) / (540 / 80)) / 2 * h - .5
-    far_ = cv2.remap(house, mx, my, cv2.INTER_LINEAR); m = cv2.resize(mt, (w, h)); q = h / 18; snow = lambda a: m * (a[..., 2] > 2.2 * a[..., 0]); bl = lambda a: cv2.GaussianBlur((a @ LUM) * snow(a), (0, 0), q) / np.maximum(cv2.GaussianBlur(snow(a).astype(np.float32), (0, 0), q), .02)
-    k = np.clip((bl(far_) + 2e-4) / (bl(light) + 2e-4), .7, 1.5)[..., None]; e = np.minimum(np.minimum(X + 1, 1 - X) * w / h / 2, np.minimum(Z + 1, 1 - Z) / 2)[..., None]; e = np.clip(e / .36, 0, 1); e = 1 - e * e * (3 - 2 * e)
-    return light * (1 + (k - 1) * e), (mt * 255).astype(np.uint8)
+    v, u = np.mgrid[0:h, 0:w].astype(np.float32); X = (u + .5) / w * 2 - 1; Z = 1 - (v + .5) / h * 2; xw, zw = X * 960 / 303, Z * 540 / 303 - .043; z = zw; step = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
+    for _ in range(30): z = z * .5 + (zw - np.maximum(step(2.15, 2.85, np.abs(xw)), 1 - step(-1.25, -.75, z)) * (-.60 + (1.35 - .35 * step(-1.5, 1.5, xw)) * np.clip((z + 1.3) / 2.2, 0, 1))) * .5
+    mx, my = ((xw - 1.503) / (960 / 76.5) + 1) / 2 * w - .5, (1 - (z + .063) / (540 / 80)) / 2 * h - .5
+    far_ = cv2.remap(house.astype(np.float32), mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR); m = cv2.resize(mt, (w, h)); snow = lambda a: m * (a[..., 2] > 2.2 * a[..., 0]); both = (snow(far_) * snow(light)).astype(np.float32)
+    rim = np.minimum(np.minimum(X + 1, 1 - X) * w / h / 2, np.minimum(Z + 1, 1 - Z) / 2)[..., None]; near = light.astype(np.float32)
+    for q, reach in ((h / 18, .36), (h / 54, .14)):                      # first the large differences, then the small ones close to the rim
+        bl = lambda a: (cv2.GaussianBlur(a * both[..., None], (0, 0), q) + 1e-6) / (cv2.GaussianBlur(both, (0, 0), q) + 1e-3)[..., None]; near = near * (1 + (np.clip((bl(far_) + 2e-4) / (bl(near) + 2e-4), .6, 1.8) - 1) * (1 - step(0, reach, rim)))
+    return near, (mt * 255).astype(np.uint8)
 
 
 def passing_on(town, look_from, rs):
@@ -265,7 +270,7 @@ class Night:
 
     def state(s, t):                                               # what burns in every window now
         W = s.base.copy(); r = s.rnd
-        if s.mode == "a": W[:, 5] *= (1 + 4.2 * ss(25, 220, far(t))) * s.hush; return W
+        if s.mode == "a": W[:, 5] *= (1 + 5.6 * ss(25, 220, far(t))) * s.hush; return W
         on = s.on; u = t - on; lit = np.where(u > 0, np.minimum(1, u / .07), 0) * (1 + .25 * np.exp(-np.maximum(u, 0) * 5)); page = .86 + .14 * np.sin(np.floor(np.maximum(u, 0) * (1.2 + 1.6 * r[:, 0]) + r[:, 1] * 7) * 12.9898 + r[:, 2] * 40); done = 1 - np.clip((u - 3.4 - 5 * r[:, 3]) / .15, 0, 1) * (r[:, 0] < .6)
         W[:, 5] = np.minimum(W[:, 5] * .70, .55) * s.hush * (r[:, 2] > .18) * (1 - .55 * (u > 0)); W[:, 6] = lit * page * done * (.50 + .95 * r[:, 1] ** 1.5) * (1 + .9 * s.far_); W[s.first, 6] = lit[s.first] * page[s.first] * .85
         k = s.kit; v = cl((t - 7.2) / .08) * (.45 + .55 * ss(7.4, 8.66, t)); W[k, 5] = v * .34; W[k, 6] = v * .42; W[k, 8] = 1; return W
@@ -299,7 +304,7 @@ class Night:
             d = far(t); turn = ss(.95, 2.35, t); pl = s.p["plate"]; pm = L * g.h / 2 / d; s.put(pl, turn=turn, gain=1 + 10 * ss(30, 200, d), hw=(.56, .63)); s.p2.use(7); s.m2.use(8); s.put(pl, show=1.0, warp=1 - ss(8.0, 19.0, d), half_=(960 / 76.5, 540 / 80), off=(1.503, -.07, -.063), edge=0.0, lod=max(0, math.log2(80 * g.h / 1080 / pm))); s.vp.render(moderngl.TRIANGLES)
             if d < 34: s.p1.use(7); s.m1.use(8); s.put(pl, show=1 - ss(17, 27, d), warp=0.0, half_=(960 / 303, 540 / 303), off=(0, -.09, -.043), edge=max(1e-4, min(.28, .9 * (d / D0 - 1))), lod=max(0, math.log2(303 * g.h / 1080 / pm))); s.vp.render(moderngl.TRIANGLES)
         if snow:
-            c.blend_func = moderngl.ONE, moderngl.ONE; her = np.zeros((1, 16), np.float32); her[0, 4:8] = 0, .5 + 30 * ss(20, 200, far(t)), 0, 1; her[0, 8] = ss(.95, 2.35, t); s.buf.write(her.tobytes()); s.put(s.p["halo"], size=2.0, signal=(1.0, .40, .07), minpx=32 * g.h / 1080, amt=.10); s.vw["halo"].render(moderngl.TRIANGLE_STRIP, vertices=4, instances=1); s.put(s.p["halo"], signal=tuple(map(float, SIGNAL)))
+            c.blend_func = moderngl.ONE, moderngl.ONE; her = np.zeros((1, 16), np.float32); her[0, 4:8] = 0, .5 + 36 * ss(20, 200, far(t)), 0, 1; her[0, 8] = ss(.95, 2.35, t); s.buf.write(her.tobytes()); s.put(s.p["halo"], size=2.0, signal=(1.0, .40, .07), minpx=32 * g.h / 1080, amt=.10); s.vw["halo"].render(moderngl.TRIANGLE_STRIP, vertices=4, instances=1); s.put(s.p["halo"], signal=tuple(map(float, SIGNAL)))
             c.disable(moderngl.DEPTH_TEST); c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; b = (17.0, 26.0, 11.0); s.put(s.p["flake"], box=b, off=(1.1 * t, 6.5 * math.log(far(t) / D0), -1.25 * t), org=tuple(cam.eye), t=t, fcol=(.115, .150, .260)); s.vf.render(moderngl.TRIANGLE_STRIP, vertices=4, instances=s.nf)
         fbo.depth_mask = True; c.disable(moderngl.BLEND)
 
@@ -307,5 +312,5 @@ class Night:
 def make(shot, g, dur):
     n = Night(g, "a" if shot == "v2-04-03b" else "b")
     def f(t, sub):
-        k = sub if sub < 4 or sub > 6 else (9 + round(5 * ss(1.0, 1.5, t) * (1 - ss(2.5, 3.0, t))) if n.mode == "a" else 8 + round(5 * ss(5.2, 6.4, t))) if sub == 6 and g.w > 1000 else sub; n.sub, n.seed = k, 0; return dict(hdr=g.frame(n.draw, t, k), finish=dict(grain=.012, exposure=1 + .30 * ss(30, 200, far(t)) if n.mode == "a" else 1.6))
+        k = sub if sub < 4 or sub > 6 else (9 + round(5 * ss(1.0, 1.5, t) * (1 - ss(2.5, 3.0, t))) if n.mode == "a" else 8 + round(5 * ss(5.2, 6.4, t))) if sub == 6 and g.w > 1000 else sub; n.sub, n.seed = k, 0; return dict(hdr=g.frame(n.draw, t, k), finish=dict(grain=.012, exposure=1 + .42 * ss(30, 200, far(t)) if n.mode == "a" else 1.6))
     return f
