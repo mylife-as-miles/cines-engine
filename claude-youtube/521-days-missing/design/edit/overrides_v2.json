@@ -13,9 +13,33 @@
  "v2-01-03": {
   "reveal": {
    "file": "out/stages/call_room/color_wide_word1_graded.png",
-   "at": "01.02@0.0137",
-   "dur": 0.9,
-   "instead": true
+   "instead": true,
+   "parts": [
+    {
+     "box": [
+      0,
+      0,
+      1,
+      0.214
+     ],
+     "tilt": 0.17,
+     "soft": 0.03,
+     "at": "01.02+0.13",
+     "dur": 0.8
+    },
+    {
+     "box": [
+      0,
+      0.214,
+      0.27,
+      1
+     ],
+     "tilt": 0.17,
+     "soft": 0.03,
+     "at": "01.02+1.5",
+     "dur": 0.6
+    }
+   ]
   }
  },
  "v2-01-08": {
@@ -58,6 +82,41 @@
    "at": "02.04@0.5218",
    "dur": 0.45,
    "instead": true
+  }
+ },
+ "v2-02-11": {
+  "flyer": {
+   "on": "out/stages/lake_town/color_drone_only.png",
+   "off": "out/stages/lake_town/color_drone_only_dark.png",
+   "blink": {
+    "every": 1.25,
+    "first": 0.5,
+    "len": 0.08,
+    "fade": 0.06
+   },
+   "path": [
+    [
+     0,
+     190,
+     95,
+     1.16,
+     3
+    ],
+    [
+     0.55,
+     -70,
+     -10,
+     0.92,
+     -1.5
+    ],
+    [
+     1,
+     -230,
+     -95,
+     0.74,
+     -4
+    ]
+   ]
   }
  },
  "v2-03-03": {
@@ -129,6 +188,26 @@
   "plan": null,
   "see": "THE YEAR: MAY 2026 in petals, MAY 2025 in front, one year apart"
  },
+ "v2-04-08": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-04-08.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "THE HEADLINES: a storm of pages about her settles into a corridor; one steps forward, the names under black bars"
+ },
+ "v2-04-09": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-04-09.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "THE PAGE: into one article, down to 9:44 p.m., which stands up from the paper"
+ },
  "v2-05-01": {
   "reveal": {
    "file": "out/stages/house_exterior/color_wide_amber0_word_graded.png",
@@ -153,7 +232,8 @@
   "gfx": null,
   "mode": null,
   "move": null,
-  "plan": null
+  "plan": null,
+  "see": "THE PHONE: the bars of a signal stand on the dark glass and go out one after the other"
  },
  "v2-05-04": {
   "kind": "clip",
@@ -162,7 +242,8 @@
   "gfx": null,
   "mode": null,
   "move": null,
-  "plan": null
+  "plan": null,
+  "see": "THE PHONE: one point of light, and her signal goes out from it across the blanket"
  },
  "v2-05-05": {
   "kind": "clip",
@@ -176,9 +257,29 @@
  "v2-05-07": {
   "reveal": {
    "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
-   "at": "05.04@0.0148",
-   "dur": 0.9,
-   "instead": true
+   "instead": true,
+   "parts": [
+    {
+     "box": [
+      0,
+      0,
+      0.62,
+      1
+     ],
+     "at": "05.04+0.05",
+     "dur": 0.75
+    },
+    {
+     "box": [
+      0.62,
+      0,
+      1,
+      1
+     ],
+     "at": "05.04+0.8",
+     "dur": 0.5
+    }
+   ]
   }
  },
  "v2-05-08": {
@@ -206,6 +307,14 @@
   "mode": null,
   "move": null,
   "plan": null
+ },
+ "v2-06-01": {
+  "file": "out/stages/gamer_room/color_screen_blank.png",
+  "tex": {
+   "image": "out/gfx3/v2-06-01_panel.mp4"
+  },
+  "tex_gain": 1.8,
+  "see": "The other player's monitor in the dark room: a glass chat panel with plain bubbles, hers orange, never any text."
  },
  "v2-06-06": {
   "kind": "clip",
@@ -270,6 +379,25 @@
   "move": null,
   "plan": null
  },
+ "v2-07-11": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-07-11.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "see": "THE LINES: the split screen, the same picture on both sides, then the call room lights up"
+ },
+ "v2-08-05": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-08-05.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
  "v2-08-08": {
   "reveal": {
    "file": "out/stages/desert_road/color_stop_word_graded.png",
@@ -300,46 +428,33 @@
  "v2-08-09": {
   "reveal": {
    "file": "out/stages/courtroom/color_wide_word_graded.png",
-   "t0": 0.2,
-   "dur": 1.1,
-   "instead": true
+   "instead": true,
+   "parts": [
+    {
+     "box": [
+      0,
+      0,
+      1,
+      0.182
+     ],
+     "tilt": 0.115,
+     "soft": 0.012,
+     "at": "08.06+0.05",
+     "dur": 1.0
+    },
+    {
+     "box": [
+      0,
+      0.182,
+      1,
+      1
+     ],
+     "tilt": 0.115,
+     "soft": 0.012,
+     "at": "08.06+3.2",
+     "dur": 0.9
+    }
+   ]
   }
- },
- "v2-06-01": {
-  "file": "out/stages/gamer_room/color_screen_blank.png",
-  "tex": {
-   "image": "out/gfx3/v2-06-01_panel.mp4"
-  },
-  "tex_gain": 1.8,
-  "see": "The other player's monitor in the dark room: a glass chat panel with plain bubbles, hers orange, never any text."
- },
- "v2-08-05": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-08-05.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-04-09": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-04-09.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null,
-  "see": "THE PAGE: into one article, down to 9:44 p.m., which stands up from the paper"
- },
- "v2-07-11": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-07-11.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null,
-  "see": "THE LINES: the split screen, the same picture on both sides, then the call room lights up"
  }
 }

@@ -44,6 +44,8 @@
  "relay_void/phone_one_off": {"arc": -3.5, "dolly": 9, "hold": [0.5, 0.62], "depth": 1.22, "wall": 4.5, "mirror": 1.2, "plain": true},
  "v2-01-03": {"arc": -1.5, "dolly": 3, "mid": 0, "hold": [0.12, 0.2], "slats": 12},
  "v2-02-01": {"arc": 0.6, "dolly": 4, "mid": 0, "hold": [0.35, 0.86], "wires": 2.5},
+ "v2-02-09": {"hold": [0.56, 0.85], "depth": 3.15, "arc": -1.219, "dolly": 6.5, "mid": 0.0, "frame": 8.73},
+ "v2-02-10": {"hold": [0.56, 0.85], "depth": 3.15, "arc": -1.761, "dolly": 9.39, "mid": -0.7033, "frame": 8.73},
  "v2-04-02": {"arc": -3, "dolly": 5, "hold": [0.5, 0.5]},
  "v2-04-06": {"arc": -3, "dolly": 5, "hold": [0.34, 0.55]},
  "v2-05-01": {"arc": -0.4, "dolly": 3, "mid": 0, "hold": [0.4, 0.87], "wires": 4},

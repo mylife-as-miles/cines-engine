@@ -55,6 +55,7 @@ import argparse
 import concurrent.futures as cf
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -326,7 +327,8 @@ def camera_table():
 def reveal_of(s, segs, start, warnings):
     """A second render of the same frame with something added (words built in the set, a lamp turned on), shown on the spoken
     word. "reveal": {"file", "at": anchor | "t0": s, "dur", "wipe": false for a plain change of light}; or "parts": a list of
-    {"box": [x0, y0, x1, y1] of the frame, "at" | "t0", "dur"}, so one picture brings its words one by one.
+    {"box": [x0, y0, x1, y1] of the frame, "at" | "t0", "dur", "tilt": how much lower its rows lie at the right border,
+    "soft": width of its edge}, so one picture brings its words one by one.
     "instead": true drops the shot's flat type as soon as the picture exists."""
     r = s["reveal"]
     f = ROOT / r["file"]
@@ -339,7 +341,7 @@ def reveal_of(s, segs, start, warnings):
     f = raw if raw.exists() else f
     when = lambda p: anchor_time(p["at"], segs) - start if "at" in p else float(p.get("t0", 0.3))
     return {"image": rel(f), "parts": [{"box": p.get("box", [0, 0, 1, 1]), "t0": round(max(0.0, when(p)), 4), "wipe": p.get("wipe", r.get("wipe", True)),
-                                        "dur": float(p.get("dur", r.get("dur", 0.7)))} for p in r.get("parts", [r])]}
+                                        "dur": float(p.get("dur", r.get("dur", 0.7))), **{k: p[k] for k in ("tilt", "soft") if k in p}} for p in r.get("parts", [r])]}
 
 
 def resolve_source(s, n, warnings, segs=None, start=0.0):
@@ -358,6 +360,11 @@ def resolve_source(s, n, warnings, segs=None, start=0.0):
             else:
                 warnings.append(f"{s['id']}: no depth for {rel(img)} yet (a flat push stands in)")
         if kind == "plate":
+            if s.get("flyer"):
+                if all((ROOT / s["flyer"][k]).exists() for k in ("on", "off")):
+                    src["flyer"] = s["flyer"]
+                else:
+                    warnings.append(f"{s['id']}: {s['flyer']['on']} is not there yet (the picture stands in without it)")
             rv = reveal_of(s, segs, start, warnings) if s.get("reveal") else None
             return {**src, "reveal": rv} if rv else src
         pf = pins_file(s, img)
@@ -581,6 +588,8 @@ def shot_deps(e):
             deps.update({d} | ({back} if (ROOT / back).exists() else set()))
     if "reveal" in src:
         deps.add(src["reveal"]["image"])
+    if "flyer" in src:
+        deps.update(src["flyer"][k] for k in ("on", "off"))
     if "tex" in src:
         for k in ("page", "image", "pdf"):
             if k in src["tex"]:
@@ -641,8 +650,9 @@ def reveal_masks(rv, h, w):
     out, rest = [], np.ones((h, w, 1), np.float32)
     for p in rv["parts"]:
         x0, y0, x1, y1 = p["box"]
-        side = lambda d, open_: np.float32(1) if open_ else ss(d / 0.02 + 0.5)
-        m = side(xx - x0, x0 <= 0) * side(x1 - xx, x1 >= 1) * side(yy - y0, y0 <= 0) * side(y1 - yy, y1 >= 1) * np.ones((h, w, 1), np.float32)
+        side = lambda d, open_: np.float32(1) if open_ else ss(d / p.get("soft", 0.02) + 0.5)
+        row = yy - p.get("tilt", 0) * xx                  # a line of letters on a wall that runs away from the camera
+        m = side(xx - x0, x0 <= 0) * side(x1 - xx, x1 >= 1) * side(row - y0, y0 <= 0) * side(y1 - row, y1 >= 1) * np.ones((h, w, 1), np.float32)
         m = np.minimum(m, rest)
         rest = rest - m
         out.append([m, np.clip((xx - x0) / max(1e-6, x1 - x0), 0, 1), p])
@@ -705,12 +715,48 @@ def cam_frames(src, n):
             yield shown((a + (b - a) * two.map(u, k) + 0.5).clip(0, 255).astype(np.uint8)).tobytes()
 
 
-def plate_frames(src, n):
+def flyer_frames(src, n, frames):
+    """Something that flies through the picture (a drone): its own render on nothing (straight alpha, not graded), laid over
+    every frame on a path of its own. "on"/"off": with and without its light; "blink": seconds {every, first, len, fade};
+    "path": [[u, dx, dy, size, roll], ...] from where it was rendered (pixels of the finished frame, degrees)."""
     import cv2
     import numpy as np
-    if "cam" in src:
-        yield from cam_frames(src, n)
-        return
+    from scipy.interpolate import PchipInterpolator
+    f, b = src["flyer"], src["flyer"]["blink"]
+    def load(name):
+        a = cv2.imread(str(ROOT / f[name]), cv2.IMREAD_UNCHANGED).astype(np.float32)[..., [2, 1, 0, 3]] / 255
+        a[..., :3] *= a[..., 3:]
+        return a if a.shape[1] == W else cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA)
+    on, off = load("on"), load("off")
+    ys, xs = np.where(np.maximum(on[..., 3], off[..., 3]) > 0.002)
+    x0, y0, x1, y1 = max(0, xs.min() - 3), max(0, ys.min() - 3), min(W, xs.max() + 4), min(H, ys.max() + 4)
+    on, off, c = on[y0:y1, x0:x1], off[y0:y1, x0:x1], ((x0 + x1) / 2, (y0 + y1) / 2)
+    path = np.float64(f["path"])
+    at = PchipInterpolator(path[:, 0], path[:, 1:]) if len(path) > 1 else lambda u: path[0, 1:]
+    for i, raw in enumerate(frames):
+        t = i / FPS
+        dx, dy, size, roll = at(i / max(1, n - 1))
+        dx += 1.6 * math.sin(2 * math.pi * 0.31 * t + 1.0)       # it hangs in the air, not on a rail
+        dy += 2.4 * math.sin(2 * math.pi * 0.47 * t) + 0.9 * math.sin(2 * math.pi * 1.13 * t + 0.6)
+        roll += 0.5 * math.sin(2 * math.pi * 0.31 * t + 2.2)
+        s = (t - b["first"]) % b["every"] if t >= b["first"] else 1e9
+        k = 1.0 if s < b["len"] else math.exp(-(s - b["len"]) / b["fade"])
+        img = off + (on - off) * k if k > 0.004 else off
+        M = cv2.getRotationMatrix2D((c[0] - x0, c[1] - y0), -roll, size) + np.float64([[0, 0, x0 + dx], [0, 0, y0 + dy]])
+        small = size < 0.98                                       # drawn smaller: averaged first, so the thin arms do not flicker
+        lay = cv2.warpAffine(cv2.GaussianBlur(img, (0, 0), 0.42 * math.sqrt(1 / size ** 2 - 1)) if small else img, M, (W, H), flags=cv2.INTER_LINEAR)
+        under = np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(np.float32)
+        yield (under * (1 - lay[..., 3:]) + lay[..., :3] * 255 + 0.5).clip(0, 255).astype(np.uint8).tobytes()
+
+
+def plate_frames(src, n):
+    frames = cam_frames(src, n) if "cam" in src else flat_frames(src, n)
+    yield from (flyer_frames(src, n, frames) if "flyer" in src else frames)
+
+
+def flat_frames(src, n):
+    import cv2
+    import numpy as np
     img, rv = read_rgb(src["image"]), src.get("reveal")
     if rv:
         one, two = img, read_rgb(rv["image"])

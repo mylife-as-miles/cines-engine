@@ -67,9 +67,33 @@
    "note": "The date rises on the dark wall.",
    "reveal": {
     "file": "out/stages/call_room/color_wide_word1_graded.png",
-    "at": "01.02@0.0137",
-    "dur": 0.9,
-    "instead": true
+    "instead": true,
+    "parts": [
+     {
+      "box": [
+       0,
+       0,
+       1,
+       0.214
+      ],
+      "tilt": 0.17,
+      "soft": 0.03,
+      "at": "01.02+0.13",
+      "dur": 0.8
+     },
+     {
+      "box": [
+       0,
+       0.214,
+       0.27,
+       1
+      ],
+      "tilt": 0.17,
+      "soft": 0.03,
+      "at": "01.02+1.5",
+      "dur": 0.6
+     }
+    ]
    }
   },
   {
@@ -383,7 +407,40 @@
     "drift": -3.0
    },
    "see": "High over the town's roofs and the canyon mouth at dawn: a small plain quadcopter crosses the frame, one cold white strobe; the lake out of frame.",
-   "hero": false
+   "hero": false,
+   "flyer": {
+    "on": "out/stages/lake_town/color_drone_only.png",
+    "off": "out/stages/lake_town/color_drone_only_dark.png",
+    "blink": {
+     "every": 1.25,
+     "first": 0.5,
+     "len": 0.08,
+     "fade": 0.06
+    },
+    "path": [
+     [
+      0,
+      190,
+      95,
+      1.16,
+      3
+     ],
+     [
+      0.55,
+      -70,
+      -10,
+      0.92,
+      -1.5
+     ],
+     [
+      1,
+      -230,
+      -95,
+      0.74,
+      -4
+     ]
+    ]
+   }
   },
   {
    "id": "v2-02-12",
@@ -638,12 +695,11 @@
    "at": "04.05",
    "line": "04.05",
    "to": "04.05@0.589",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "coverage",
-   "see": "News coverage of her disappearance as plain typeset article text on the dark ground, several articles overlapping: no masthead, logo or byline; names, photos and the town masked by soft in-place blur.",
+   "kind": "clip",
+   "see": "THE HEADLINES: a storm of pages about her settles into a corridor; one steps forward, the names under black bars",
    "hero": false,
-   "note": "Text written for the film from what real coverage said before October 2026, with the real dates; no sentence is copied (the author, 22 Dec 2026)."
+   "note": "Text written for the film from what real coverage said before October 2026, with the real dates; no sentence is copied (the author, 22 Dec 2026).",
+   "clip": "out/gfx3/v2-04-08.mp4"
   },
   {
    "id": "v2-04-09",
@@ -717,7 +773,7 @@
     "gfx": "phone_status",
     "mode": "noservice"
    },
-   "see": "A plain slab phone on a blanket on the concrete; its screen shows only a no-service glyph with empty bars.",
+   "see": "THE PHONE: the bars of a signal stand on the dark glass and go out one after the other",
    "hero": false,
    "note": "Glyph only, no words, no brand, no clock.",
    "clip": "out/gfx3/v2-05-03.mp4"
@@ -732,7 +788,7 @@
     "gfx": "phone_status",
     "mode": "connected"
    },
-   "see": "The same phone: the Wi-Fi mark lights amber; the spill warms the blanket.",
+   "see": "THE PHONE: one point of light, and her signal goes out from it across the blanket",
    "hero": false,
    "clip": "out/gfx3/v2-05-04.mp4"
   },
@@ -784,9 +840,29 @@
    "note": "She is online. The glow is the connection, not a phone: the game is never tied to the phone on screen (the author's 05.04 wording).",
    "reveal": {
     "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
-    "at": "05.04@0.0148",
-    "dur": 0.9,
-    "instead": true
+    "instead": true,
+    "parts": [
+     {
+      "box": [
+       0,
+       0,
+       0.62,
+       1
+      ],
+      "at": "05.04+0.05",
+      "dur": 0.75
+     },
+     {
+      "box": [
+       0.62,
+       0,
+       1,
+       1
+      ],
+      "at": "05.04+0.8",
+      "dur": 0.5
+     }
+    ]
    }
   },
   {
@@ -1390,9 +1466,33 @@
    "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket.",
    "reveal": {
     "file": "out/stages/courtroom/color_wide_word_graded.png",
-    "t0": 0.2,
-    "dur": 1.1,
-    "instead": true
+    "instead": true,
+    "parts": [
+     {
+      "box": [
+       0,
+       0,
+       1,
+       0.182
+      ],
+      "tilt": 0.115,
+      "soft": 0.012,
+      "at": "08.06+0.05",
+      "dur": 1.0
+     },
+     {
+      "box": [
+       0,
+       0.182,
+       1,
+       1
+      ],
+      "tilt": 0.115,
+      "soft": 0.012,
+      "at": "08.06+3.2",
+      "dur": 0.9
+     }
+    ]
    }
   },
   {
@@ -1472,7 +1572,6 @@
   "v2-02-10: no frame for lake_town/driveway_dawn_car1",
   "v2-02-11: no frame for lake_town/drone_dawn",
   "v2-04-05: no frame for lake_town/vigil_night",
-  "v2-05-03: no clip out/gfx3/v2-05-03.mp4",
   "v2-05-04: no clip out/gfx3/v2-05-04.mp4",
   "v2-06-11: no clip out/gfx3/v2-06-11.mp4"
  ]

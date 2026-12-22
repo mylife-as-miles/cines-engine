@@ -102,13 +102,13 @@
      1080
     ],
     "cam": {
-     "arc": 3.5,
-     "dolly": 7,
+     "arc": -1.5,
+     "dolly": 3,
+     "mid": 0,
      "hold": [
-      0.5,
-      0.42
+      0.12,
+      0.2
      ],
-     "near": 4.5,
      "slats": 12
     },
     "depth": "out/stages/call_room/wide.depth.json"
@@ -1496,38 +1496,18 @@
    "frames": 112,
    "duration": 4.6667,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "coverage",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-04-08.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "coverage",
-     "t0": 0.0,
-     "secs": 4.6667,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "04.05"
    ],
    "note": "Text written for the film from what real coverage said before October 2026, with the real dates; no sentence is copied (the author, 22 Dec 2026).",
-   "see": "News coverage of her disappearance as plain typeset article text on the dark ground, several articles overlapping: no masthead, logo or byline; names, photos and the town masked by soft in-place blur.",
+   "see": "THE HEADLINES: a storm of pages about her settles into a corridor; one steps forward, the names under black bars",
    "line": "04.05"
   },
   {
@@ -1645,25 +1625,18 @@
    "frames": 50,
    "duration": 2.0833,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-05-03.mp4",
-    "slate": "v2-05-03"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-05-03.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
     "05.02"
    ],
    "note": "Glyph only, no words, no brand, no clock.",
-   "see": "A plain slab phone on a blanket on the concrete; its screen shows only a no-service glyph with empty bars.",
+   "see": "THE PHONE: the bars of a signal stand on the dark glass and go out one after the other",
    "line": "05.02"
   },
   {
@@ -1691,7 +1664,7 @@
    "voice": [
     "05.02"
    ],
-   "see": "The same phone: the Wi-Fi mark lights amber; the spill warms the blanket.",
+   "see": "THE PHONE: one point of light, and her signal goes out from it across the blanket",
    "line": "05.02"
   },
   {
@@ -2407,7 +2380,8 @@
      "hold": [
       0.47,
       0.63
-     ]
+     ],
+     "wall": 1.5
     },
     "depth": "out/stages/call_room/speaker_unlit.depth.json",
     "reveal": {
@@ -2494,11 +2468,12 @@
      1080
     ],
     "cam": {
-     "arc": -3.5,
-     "dolly": 7,
+     "arc": -1.5,
+     "dolly": 3,
+     "mid": 0,
      "hold": [
-      0.5,
-      0.42
+      0.12,
+      0.2
      ],
      "slats": 12
     },
@@ -3957,7 +3932,6 @@
   "v2-05-01: no word picture out/stages/house_exterior/color_wide_amber0_word_graded.png yet (the plain plate stands in)",
   "v2-05-02: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
   "v2-05-02: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
-  "v2-05-03: MISSING no clip out/gfx3/v2-05-03.mp4 (a dark slate with its id)",
   "v2-05-04: MISSING no clip out/gfx3/v2-05-04.mp4 (a dark slate with its id)",
   "v2-05-07: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
   "v2-05-07: no word picture out/stages/house_exterior/color_window_amber1_word_graded.png yet (the plain plate stands in)",
@@ -3970,6 +3944,7 @@
   "v2-06-03: no depth for out/stages/house_exterior/final_door_night.png yet (a flat push stands in)",
   "v2-06-08: no depth for out/stages/relay_void/final_line_1100.png yet (a flat push stands in)",
   "v2-06-08: no word picture out/stages/relay_void/color_line_1110_graded.png yet (the plain plate stands in)",
+  "v2-06-09: no depth for out/stages/relay_void/final_line_1110.png yet (a flat push stands in)",
   "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
   "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
   "v2-07-01: no word picture out/stages/call_room/color_wide_word2_graded.png yet (the plain plate stands in)",
