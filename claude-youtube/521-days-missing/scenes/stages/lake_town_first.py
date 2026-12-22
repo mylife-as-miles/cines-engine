@@ -209,7 +209,11 @@ def film(render, path, *args, asked="", exposure=-0.4, **kw):
     car = "car1" if "_car1" in asked else "car0"
     here = os.path.dirname(os.path.abspath(__file__))
     src = [os.path.join(here, f"lake_town{n}.py") for n in ("", "_first", "_year", "_geo", "_mats", "_set", "_house", "_cars", "_yard", "_jacket")]
-    layers = ll.plate(f"lake_town_driveway_{car}_{args[1][0]}", src, lambda: ll.render_layers(render, *args, exposure=exposure, **kw), args, car)
+
+    def shot():
+        return ll.render_layers(render, *args, exposure=exposure, **kw)
+    # without LAYERS_DIR every call renders: depth.py asks for the same picture from more than one place
+    layers = ll.plate(f"lake_town_driveway_{car}_{args[1][0]}", src, shot, args, car) if os.environ.get("LAYERS_DIR") else shot()
     gains = {n: 1.0 if n == "base" else float(asked.endswith(n[6:])) for n in layers}
     ll.develop(layers, gains, exposure, path, cold_bloom=((10, 0.05), (45, 0.04)))
 

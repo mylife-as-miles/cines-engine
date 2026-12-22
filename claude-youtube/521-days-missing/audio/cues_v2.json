@@ -1,6 +1,6 @@
 {
  "film": "521 Days Missing",
- "about": "The V2 script's sound (design/script/v2, design/SHOTPLAN_V2.md 'Sound the picture needs'). Same language and levels as cues.json. One air for each stretch of story, not one per shot: the picture changes place every three seconds and a room that flips with it would be heard as cutting. No call, message, game, siren, drone or door sounds.",
+ "about": "The V2 script's sound (design/script/v2, design/SHOTPLAN_V2.md 'Sound the picture needs'). Same language and levels as cues.json. One air for each stretch of story, not one per shot. The places that the film comes to for the first time have their own quiet air (22 Dec 2026): her house in August, under snow and at the first light of May; the car at night; the freighter of the crew; the hospital room. No call, message, siren, drone or door sounds, and nothing from the real game.",
  "mix": {
   "narration_lufs": -18.0,
   "score_gain_db": 8.5,
@@ -17,7 +17,8 @@
   "tp_max_wav": -2.0,
   "tp_max_aac": -1.5,
   "end_fade_s": 0.0,
-  "note": "The last film's accepted v3.7 settings (tools/v3_7/make_cut_v3_7.py, cut_v3_7.json sound.v35): the score raised 8.5 dB and ducked 16.5 dB under the voice, 0.8 s down and 1.2 s up, so it sits about 8 dB lower under a line than between lines and moves slowly; beds 3 dB under the voice; no digital silence anywhere (the author's no_digital). The film ends on the last note's own decay, so no end fade."
+  "note": "The last film's accepted v3.7 settings (tools/v3_7/make_cut_v3_7.py, cut_v3_7.json sound.v35): the score raised 8.5 dB and ducked 16.5 dB under the voice, 0.8 s down and 1.2 s up, so it sits about 8 dB lower under a line than between lines and moves slowly; beds 3 dB under the voice; no digital silence anywhere (the author's no_digital). The film ends on the last note's own decay, so no end fade.",
+  "note_v2": "22 Dec 2026: measured on the film that the author gave as the model: music 2 to 3 dB under or over the voice in the pauses, about 15 dB under it between words."
  },
  "bed_mode": "script",
  "stage_beds": {
@@ -48,11 +49,29 @@
   {
    "id": "B01",
    "from": "start",
-   "to": "02.01",
+   "to": "v2-01-07",
    "sound": "amb_meeting_room",
    "lufs": -44,
    "xfade": 0.8,
    "why": "the call: the agents' room from the first frame"
+  },
+  {
+   "id": "B01h",
+   "from": "v2-01-07",
+   "to": "v2-01-08",
+   "sound": "amb_hull",
+   "lufs": -46,
+   "xfade": 0.35,
+   "why": "the question about the game, on the freighter"
+  },
+  {
+   "id": "B01b",
+   "from": "v2-01-08",
+   "to": "02.01",
+   "sound": "amb_meeting_room",
+   "lufs": -44,
+   "xfade": 0.35,
+   "why": "the call again"
   },
   {
    "id": "B02",
@@ -66,11 +85,29 @@
   {
    "id": "B03",
    "from": "02.05",
-   "to": "03.01",
+   "to": "v2-02-12",
    "sound": "amb_lake_dusk",
    "lufs": -43,
    "xfade": 0.8,
    "why": "first light over the lake town"
+  },
+  {
+   "id": "B03c",
+   "from": "v2-02-12",
+   "to": "v2-02-13",
+   "sound": "amb_car_night",
+   "lufs": -43,
+   "xfade": 0.3,
+   "why": "the back seat of a car at night"
+  },
+  {
+   "id": "B03d",
+   "from": "v2-02-13",
+   "to": "03.01",
+   "sound": "amb_lake_dusk",
+   "lufs": -44,
+   "xfade": 0.5,
+   "why": "her window at first light"
   },
   {
    "id": "B04",
@@ -119,22 +156,49 @@
    "why": "the allegations: room tone only"
   },
   {
-   "id": "B06",
+   "id": "B06a",
    "from": "04.01",
-   "to": "04.04",
-   "sound": "amb_office_night",
-   "lufs": -45,
-   "xfade": 0.8,
-   "why": "the first articles"
+   "to": "v2-04-03",
+   "sound": "amb_crickets",
+   "lufs": -43,
+   "xfade": 0.6,
+   "why": "August: crickets round the house"
+  },
+  {
+   "id": "B06b",
+   "from": "v2-04-03",
+   "to": "v2-04-04",
+   "sound": "amb_snow_night",
+   "lufs": -46,
+   "xfade": 0.5,
+   "why": "December: snow has closed over every sound"
+  },
+  {
+   "id": "B06c",
+   "from": "v2-04-04",
+   "to": "v2-04-05",
+   "sound": "amb_dawn_birds",
+   "lufs": -43,
+   "xfade": 0.5,
+   "why": "May: the first birds"
+  },
+  {
+   "id": "B06d",
+   "from": "v2-04-05",
+   "to": "v2-04-06",
+   "sound": "amb_lake_dusk",
+   "lufs": -43,
+   "xfade": 0.5,
+   "why": "the vigil: night air"
   },
   {
    "id": "B07",
-   "from": "04.04",
+   "from": "v2-04-06",
    "to": "05.01",
    "sound": "amb_house_night",
    "lufs": -46,
    "xfade": 0.8,
-   "why": "the vigil and the coverage: a little night air"
+   "why": "her room, and a stranger reading"
   },
   {
    "id": "B08",
@@ -146,8 +210,35 @@
    "why": "the phone in the basement"
   },
   {
-   "id": "B09",
+   "id": "B08b",
    "from": "05.04",
+   "to": "v2-05-08",
+   "sound": "amb_basement_hum",
+   "lufs": -44,
+   "xfade": 0.3,
+   "why": "the basement: she is online"
+  },
+  {
+   "id": "B09h",
+   "from": "v2-05-08",
+   "to": "v2-05-13",
+   "sound": "amb_hull",
+   "lufs": -43,
+   "xfade": 0.3,
+   "why": "the crew of the freighter"
+  },
+  {
+   "id": "B09c",
+   "from": "v2-05-13",
+   "to": "06.01",
+   "sound": "amb_basement_hum",
+   "lufs": -44,
+   "xfade": 0.3,
+   "why": "back in the basement"
+  },
+  {
+   "id": "B09",
+   "from": "06.01",
    "to": "06.05",
    "sound": "amb_bedroom_fan",
    "lufs": -45,
@@ -157,38 +248,56 @@
   {
    "id": "B10",
    "from": "06.05",
-   "to": "07.01",
+   "to": "v2-07-02",
    "sound": "amb_meeting_room",
    "lufs": -44,
    "xfade": 0.8,
    "why": "the tip reaches the FBI"
   },
   {
-   "id": "B11",
-   "from": "07.01",
+   "id": "B11h",
+   "from": "v2-07-02",
    "to": "07.03",
-   "sound": "amb_basement_hum",
+   "sound": "amb_hull",
    "lufs": -45,
-   "xfade": 0.8,
-   "why": "her side"
+   "xfade": 0.35,
+   "why": "who is it? one of the crew, alone"
   },
   {
    "id": "B12",
    "from": "07.03",
-   "to": "08.01",
+   "to": "v2-08-03",
    "sound": "amb_meeting_room",
    "lufs": -44,
-   "xfade": 0.8,
+   "xfade": 0.5,
    "why": "the call: the same room as the opening"
   },
   {
    "id": "B13",
-   "from": "08.01",
-   "to": "08.06",
+   "from": "v2-08-03",
+   "to": "v2-08-06",
    "sound": "amb_desert_wind",
    "lufs": -42,
    "xfade": 0.8,
-   "why": "Oregon, that day"
+   "why": "Oregon, that evening"
+  },
+  {
+   "id": "B13h",
+   "from": "v2-08-06",
+   "to": "v2-08-07",
+   "sound": "amb_hospital_night",
+   "lufs": -45,
+   "xfade": 0.4,
+   "why": "the hospital room"
+  },
+  {
+   "id": "B13b",
+   "from": "v2-08-07",
+   "to": "08.06",
+   "sound": "amb_desert_wind",
+   "lufs": -42,
+   "xfade": 0.5,
+   "why": "the traffic stop"
   },
   {
    "id": "B14",
@@ -223,7 +332,7 @@
  "never": [
   "No fake radio, 911, call or video-call audio; no recreated voices; no notification, message or ringtone sounds presented as real (the phone, the game and the call are silent).",
   "No splash for the phone in the river, no door breach, no gavel, no sirens, no impacts or stingers on any reference to abuse.",
-  "No game sounds: the game is never made to sound like anything.",
+  "No sound of the real game, and nothing that could be taken for it: when it is named or shown, it is silent.",
   "In the graphics: no whoosh, riser, boom, bell or notification; nothing that rings; nothing on a line about abuse (03.04-03.05)."
  ],
  "graphics": {

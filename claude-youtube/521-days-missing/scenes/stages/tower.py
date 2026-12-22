@@ -586,7 +586,7 @@ def develop(layers, on, path, exposure=EXPOSURE):
     d = ll.view(lin, exposure)
     if on:
         s = sum(layers[n].mean(axis=2) * k for n, k in SIGNAL.items()) * 2.0 ** exposure
-        d = ll.lay(d, s + ll.bloom(np.minimum(s, 3.0), HALO))
+        d = ll.lay_signal(d, s + ll.bloom(np.minimum(s, 3.0), HALO))
     ll.write_png(path, d)
     lum = (np.clip(d, 0, 1) * 255.0) @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     print(f"TOWER developed {os.path.basename(path)}: raw luma mean {lum.mean():.1f}, p90 {np.percentile(lum, 90):.0f}, p99 {np.percentile(lum, 99):.0f}", flush=True)

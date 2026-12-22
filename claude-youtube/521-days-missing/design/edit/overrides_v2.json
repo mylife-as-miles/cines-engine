@@ -43,52 +43,12 @@
    ]
   }
  },
- "v2-01-03": {
-  "reveal": {
-   "file": "out/stages/call_room/color_wide_word1_graded.png",
-   "instead": true,
-   "parts": [
-    {
-     "box": [
-      0,
-      0,
-      1,
-      0.198
-     ],
-     "tilt": 0.22,
-     "soft": 0.016,
-     "at": "01.02+0.13",
-     "dur": 0.8
-    },
-    {
-     "box": [
-      0,
-      0.198,
-      0.42,
-      1
-     ],
-     "tilt": 0.22,
-     "soft": 0.016,
-     "at": "01.02+1.5",
-     "dur": 0.6
-    }
-   ]
-  }
- },
  "v2-01-10": {
   "reveal": {
    "file": "out/stages/basement_room/color_phone_lit.png",
    "wipe": false,
    "t0": 0.25,
    "dur": 0.35
-  }
- },
- "v2-02-01": {
-  "reveal": {
-   "file": "out/stages/lake_town/color_street_night_word_graded.png",
-   "at": "02.01@0.0199",
-   "dur": 1.0,
-   "instead": true
   }
  },
  "v2-02-04": {
@@ -267,7 +227,7 @@
  "v2-04-01": {
   "play": {
    "files": "out/stages/lake_town/color_year_aug_s%02d.png",
-   "n": 14,
+   "n": 12,
    "t0": 0.05,
    "t1": 2.05
   }
@@ -324,14 +284,6 @@
   "move": null,
   "plan": null,
   "see": "THE PAGE: into one article, down to 9:44 p.m., which stands up from the paper"
- },
- "v2-05-01": {
-  "reveal": {
-   "file": "out/stages/house_exterior/color_wide_amber0_word_graded.png",
-   "t0": 0.3,
-   "dur": 1.0,
-   "instead": true
-  }
  },
  "v2-05-02": {
   "reveal": {
@@ -609,14 +561,6 @@
   "move": null,
   "plan": null
  },
- "v2-07-01": {
-  "reveal": {
-   "file": "out/stages/call_room/color_wide_word2_graded.png",
-   "t0": 0.3,
-   "dur": 1.0,
-   "instead": true
-  }
- },
  "v2-07-11": {
   "kind": "clip",
   "clip": "out/gfx3/v2-07-11.mp4",
@@ -626,6 +570,41 @@
   "move": null,
   "plan": null,
   "see": "THE LINES: the split screen, the same picture on both sides, then the call room lights up"
+ },
+ "v2-08-01": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-08-01.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-02": {
+  "drop": true
+ },
+ "v2-08-03": {
+  "play": {
+   "base": "out/stages/desert_road/color_late_response.png",
+   "pulse": [
+    {
+     "file": "out/stages/desert_road/color_late_response_red.png",
+     "every": 1.5,
+     "first": 0.15,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
+    },
+    {
+     "file": "out/stages/desert_road/color_late_response_blue.png",
+     "every": 1.5,
+     "first": 0.9,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
+    }
+   ]
+  }
  },
  "v2-08-05": {
   "play": {
@@ -652,10 +631,10 @@
  },
  "v2-08-07": {
   "play": {
-   "base": "out/stages/desert_road/color_stop_bar.png",
+   "base": "out/stages/desert_road/color_late_bar.png",
    "pulse": [
     {
-     "file": "out/stages/desert_road/color_stop_bar_red.png",
+     "file": "out/stages/desert_road/color_late_bar_red.png",
      "every": 1.5,
      "first": 0.35,
      "up": 0.12,
@@ -663,7 +642,7 @@
      "down": 0.42
     },
     {
-     "file": "out/stages/desert_road/color_stop_bar_blue.png",
+     "file": "out/stages/desert_road/color_late_bar_blue.png",
      "every": 1.5,
      "first": 1.1,
      "up": 0.12,
@@ -675,10 +654,10 @@
  },
  "v2-08-08": {
   "play": {
-   "base": "out/stages/desert_road/color_stop.png",
+   "base": "out/stages/desert_road/color_late_stop.png",
    "pulse": [
     {
-     "file": "out/stages/desert_road/color_stop_red.png",
+     "file": "out/stages/desert_road/color_late_stop_red.png",
      "every": 1.5,
      "first": 0.1,
      "up": 0.12,
@@ -686,44 +665,12 @@
      "down": 0.42
     },
     {
-     "file": "out/stages/desert_road/color_stop_blue.png",
+     "file": "out/stages/desert_road/color_late_stop_blue.png",
      "every": 1.5,
      "first": 0.85,
      "up": 0.12,
      "len": 0.12,
      "down": 0.42
-    }
-   ]
-  }
- },
- "v2-08-09": {
-  "reveal": {
-   "file": "out/stages/courtroom/color_wide_word_graded.png",
-   "instead": true,
-   "parts": [
-    {
-     "box": [
-      0,
-      0,
-      1,
-      0.182
-     ],
-     "tilt": 0.115,
-     "soft": 0.012,
-     "at": "08.06+0.05",
-     "dur": 1.0
-    },
-    {
-     "box": [
-      0,
-      0.182,
-      1,
-      1
-     ],
-     "tilt": 0.115,
-     "soft": 0.012,
-     "at": "08.06+3.2",
-     "dur": 0.9
     }
    ]
   }

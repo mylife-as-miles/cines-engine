@@ -7,7 +7,7 @@ fluidsynth on MuseScore_General (free samples: MIT, parts CC0 and public domain;
 The author's music rules: a piece plays straight through, with no rests, stops or fades aimed at picture; the pieces
 change only at the film's one major turn. The mix (audio/tools/mix.py) carries the music down under the voice.
 
-one   79 bars at 72 bpm, 0:00 to 4:23. C minor. The motif is C E-flat G F: reaching out, not quite arriving. It moves
+one   79 bars at 71 bpm, 0:00 to 4:27. C minor. The motif is C E-flat G F: reaching out, not quite arriving. It moves
       through seven stretches (still, piano, cello, dark, moving, suspended, bright) and comes back to the cello with
       the pulse, then opens onto E-flat major as the narrator says she was found.
 two   12 bars, A-flat major, then one last A-flat chord with a high C, left to ring. It starts under 08.04 and its last
@@ -190,7 +190,7 @@ MOTIF = [(0, 1.5, "C4"), (1.5, 0.5, "Eb4"), (2, 2, "G4", 3), (4, 3.5, "F4", -4)]
 
 
 def piece_one():
-    bars, end = 79, 263.0
+    bars, end = 79, 267.29
     bar = end / bars
     beat = bar / 4
     T = lambda b: b * bar

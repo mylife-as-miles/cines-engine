@@ -3,6 +3,7 @@
 
     <python with numpy, scipy> audio/tools/foley.py [shot id ...]      audio/foley_v2.json -> audio/sfx/gfx/<shot id>.flac
     <python with numpy, scipy> audio/tools/foley.py palette OUT.wav    every sound once, a second apart, to listen to
+    <python with numpy, scipy> audio/tools/foley.py hull               the freighter's room tone -> audio/sfx/amb_hull.flac
     <earshot's python>         audio/tools/foley.py takes              the real ones (paper, pencil, water, a cup set down)
 
 Tile, tap, thread, pencil and stone are made here. "take" sounds are earshot's (github.com/Leonxlnx/earshot, MIT): learned from
@@ -11,7 +12,8 @@ public-domain recordings and rendered in code, so the same name and number is th
 One stereo track per moving graphic, as long as the graphic, laid at its first frame by audio/tools/mix.py. The rules are
 the ones the good motion films keep (Cinetic, sound-design.md): few, close, dry and quiet; the attack sits on the frame where
 the thing is SEEN to happen; a sound is what the thing on screen is made of; it is gone in a fifth of a second; nothing rings,
-nothing sweeps, no bells, no trailer hits. The game, the call and the phone's screen stay silent.
+nothing sweeps, no bells, no trailer hits. The real game, the call and the phone's screen stay silent; the film's own freighter
+(scenes/stages/lantern.py) has a low hull tone (`hull`, a bed) and dry lamps (`lamp`, `out`).
 
 audio/foley_v2.json: {"shots": {id: [[seconds in the shot, sound, {options}], ...]}}. Options: "db" peak before the master
 (the voice peaks near -4), "x" place on screen 0..1, "size" and "soft" of a tile or a tap, "len" of a line, a rotor or a take,
@@ -98,6 +100,38 @@ def rotor(r, size=1.0, soft=.5, length=5.0):
     e = np.minimum(1, t / .12) * np.minimum(1, (length - t) / .35); return norm(x * e) * db(-7 * u), 0
 
 
+def relay(r, size=1.0, soft=.5):
+    """A small switch: two contacts that meet, four milliseconds apart, and the little box they sit in."""
+    n = int(.12 * SR); x = norm(burst(n, 1300, 6200 - 3000 * soft, .0016, r)); i = int(r.uniform(.0035, .0050) * SR); x[i:] += .7 * x[:-i].copy()
+    return norm(x + .5 * ring(n, [(420 / size, .012, 1), (760 / size, .007, .6), (190 / size, .018, .5)], r)), 0
+
+
+def lamp(r, size=1.0, soft=.5, length=.6):
+    """A ship's lamp burns up: the filament's own hum swells behind thick glass and sinks again; a dry contact at its start."""
+    n = int((length + .35) * SR); t = np.arange(n) / SR; e = np.minimum(1, t / .07) * np.where(t < length, 1, np.exp(-(t - length) / .09)) * (.82 + .18 * np.sin(2 * np.pi * 7.3 * t + r.uniform(0, 6)))
+    x = sum(a * np.sin(2 * np.pi * f / size * t + r.uniform(0, 6.28)) for f, a in ((100, .5), (200, 1), (300, .42), (400, .5), (600, .22), (800, .12))) * e + .25 * norm(band(r.standard_normal(n), 300, 1400)) * e
+    y, _ = relay(r, size, .9); x = norm(x); x[: len(y)] += .55 * y
+    return norm(x), 0
+
+
+def out(r, size=1.0, soft=.5):
+    """The lamp goes out: the hum breaks off, the wire ticks once in the cooling glass."""
+    n = int(.62 * SR); t = np.arange(n) / SR; x = sum(a * np.sin(2 * np.pi * f / size * t) for f, a in ((100, .5), (200, 1), (400, .4))) * np.exp(-t / .035)
+    y, _ = relay(r, size, .6); x = .5 * norm(x); x[: len(y)] += y; i = int(.34 * SR); k = ring(n - i, [(2350, .012, 1), (3720, .007, .5)], r); x[i:] += .10 * norm(k)
+    return norm(x), 0
+
+
+def hull(seconds=24.0, seed=521):
+    """Room tone of the freighter: the engines far down in the steel, slow air in a duct. Made to loop."""
+    r = np.random.default_rng(seed); f = int(3 * SR); n = int(seconds * SR) + f; t = np.arange(n) / SR; ch = []
+    slow = lambda hz: np.interp(t, np.arange(0, t[-1] + 2 / hz, 1 / hz), r.standard_normal(len(np.arange(0, t[-1] + 2 / hz, 1 / hz))))
+    core = sum(a * np.sin(2 * np.pi * h * t + .8 * slow(.4) + r.uniform(0, 6)) * (1 + .25 * slow(.5)) for h, a in ((47, 1), (94, .55), (141, .30), (188, .16)))
+    for _ in range(2):
+        w = r.standard_normal(n); x = .8 * norm(core) + 1.0 * norm(band(w, 45, 210)) + .16 * norm(band(w, 350, 1500)) * (1 + .3 * slow(.3)); a = np.linspace(0, 1, f)
+        x[:f] = x[:f] * np.sqrt(a) + x[-f:] * np.sqrt(1 - a); ch.append(x[:-f])
+    return norm(np.stack(ch, 1)) * .5
+
+
 def take(name, start=0.0, length=None):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(TAKES, name.replace("/", "_").replace(" ", "_") + ".wav"), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)[int(start * SR):]
@@ -106,7 +140,7 @@ def take(name, start=0.0, length=None):
     return x / np.abs(x).max()
 
 
-MADE = dict(tile=tile, tap=tap, thread=thread, pencil=pencil, stone=stone, rotor=rotor)
+MADE = dict(tile=tile, tap=tap, thread=thread, pencil=pencil, stone=stone, rotor=rotor, relay=relay, lamp=lamp, out=out)
 
 
 def place(buf, x, t, x_on, g):
@@ -128,7 +162,7 @@ def track(shot, events, dur):
                 q += r.gamma(6, 1 / 6) / (r0 + (r1 - r0) * u)
         elif "/" in kind: place(buf, dark(take(kind, o.get("from", 0), o.get("len"))), t - (o.get("hit", 0) - o.get("from", 0)), x_on, g)
         else:
-            y, hit = MADE[kind](r, o.get("size", 1.0), o.get("soft", .5), **({"length": o["len"]} if kind in ("pencil", "rotor") else {})); place(buf, dark(y), t - hit / SR, x_on, g)
+            y, hit = MADE[kind](r, o.get("size", 1.0), o.get("soft", .5), **({"length": o["len"]} if kind in ("pencil", "rotor", "lamp") else {})); place(buf, dark(y), t - hit / SR, x_on, g)
     return buf
 
 
@@ -146,8 +180,10 @@ if __name__ == "__main__":
                 if "/" in kind: n, k = kind.split(); want[n] = max(want.get(n, 1), int(k))
         os.makedirs(TAKES, exist_ok=True)
         for n, k in want.items(): make.make(sound=n, out=os.path.join(TAKES, n.replace("/", "_") + ".wav"), n=max(2, k), sr=SR, bits=24); print(n, k)
+    elif sys.argv[1:2] == ["hull"]:
+        write(os.path.join(ROOT, "audio/sfx/amb_hull.flac"), hull()); print("audio/sfx/amb_hull.flac")
     elif sys.argv[1:2] == ["palette"]:
-        r = np.random.default_rng(7); L = [("tile", tile(r)[0]), ("tile soft", tile(r, 1.2, .8)[0]), ("tap", tap(r)[0]), ("tap hard", tap(r, .8, .2)[0]), ("thread", thread(r)[0]), ("pencil", pencil(r, length=.5)[0]), ("stone", stone(r)[0])]
+        r = np.random.default_rng(7); L = [("tile", tile(r)[0]), ("tile soft", tile(r, 1.2, .8)[0]), ("tap", tap(r)[0]), ("tap hard", tap(r, .8, .2)[0]), ("thread", thread(r)[0]), ("pencil", pencil(r, length=.5)[0]), ("relay", relay(r)[0]), ("lamp", lamp(r, length=.5)[0]), ("out", out(r)[0]), ("stone", stone(r)[0])]
         buf = np.zeros((SR * (len(L) + 1), 2))
         for i, (n, x) in enumerate(L):
             place(buf, x, .2 + i, .5, db(-6)); w = SR // 200; e = np.sqrt((x[: len(x) // w * w].reshape(-1, w) ** 2).mean(1)); k = (np.where(e > db(-30) * e.max())[0][-1] + 1) * w / SR; F = np.abs(np.fft.rfft(x)) ** 2; f = np.fft.rfftfreq(len(x), 1 / SR)

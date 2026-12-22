@@ -255,6 +255,81 @@
     }
    ],
    "status": "dropped after three takes: every take read as a hit (drum, gunshot, explosion), which this film must never have; no file kept, no door in the courtroom"
+  },
+  {
+   "id": "amb_crickets",
+   "kind": "bed",
+   "dur": 22,
+   "seed": 7101,
+   "stage": "lake_town year_aug",
+   "prompt": "steady crickets chirping in the grass on a warm still summer evening in a quiet suburban street, soft, distant",
+   "check": "crickets chirping on a summer evening",
+   "alts": [
+    "rain",
+    "people talking",
+    "an alarm"
+   ],
+   "steady": 0.5
+  },
+  {
+   "id": "amb_snow_night",
+   "kind": "bed",
+   "dur": 22,
+   "seed": 7201,
+   "stage": "lake_town year_dec",
+   "prompt": "the hush of a snowy night outdoors, soft snow falling, a very light cold wind, almost silent, muffled",
+   "check": "quiet cold wind on a snowy night",
+   "alts": [
+    "heavy rain",
+    "traffic",
+    "music"
+   ],
+   "steady": 0.4
+  },
+  {
+   "id": "amb_dawn_birds",
+   "kind": "bed",
+   "dur": 22,
+   "seed": 7301,
+   "stage": "lake_town year_may",
+   "prompt": "a few small songbirds singing softly far off at first light in a quiet garden in spring, still morning air",
+   "check": "small birds singing at dawn",
+   "alts": [
+    "crickets",
+    "a crowd",
+    "seagulls"
+   ],
+   "steady": 0.7
+  },
+  {
+   "id": "amb_car_night",
+   "kind": "bed",
+   "dur": 22,
+   "seed": 7401,
+   "stage": "night_seat",
+   "prompt": "inside a car driving steadily at night on a smooth highway, low muffled road rumble, no engine revving, no music",
+   "check": "the inside of a car driving on a highway",
+   "alts": [
+    "an aircraft cabin",
+    "rain",
+    "a washing machine"
+   ],
+   "steady": 0.4
+  },
+  {
+   "id": "amb_hospital_night",
+   "kind": "bed",
+   "dur": 22,
+   "seed": 7501,
+   "stage": "safe_room",
+   "prompt": "the very quiet room tone of a hospital room at night, a soft ventilation hush, still, no beeping",
+   "check": "quiet ventilation in a hospital room",
+   "alts": [
+    "a heart monitor beeping",
+    "people talking",
+    "rain"
+   ],
+   "steady": 0.3
   }
  ],
  "earshot": {

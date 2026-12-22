@@ -11,7 +11,13 @@
  "head": 1.0,
  "holds": {
   "01.04": 1.2,
-  "06.04": 1.0
+  "06.04": 1.0,
+  "02.02": 0.708333,
+  "02.05": 1.083333,
+  "03.03": 0.583333,
+  "04.04": 0.708333,
+  "07.02": 0.5,
+  "07.06": 0.708333
  },
  "tail": 0.2,
  "slates": true,
@@ -107,37 +113,7 @@
    ],
    "see": "The dark federal meeting room: one lit island at an open laptop, three statue agents as rim-lit shapes.",
    "hero": false,
-   "note": "The date rises on the dark wall.",
-   "reveal": {
-    "file": "out/stages/call_room/color_wide_word1_graded.png",
-    "instead": true,
-    "parts": [
-     {
-      "box": [
-       0,
-       0,
-       1,
-       0.198
-      ],
-      "tilt": 0.22,
-      "soft": 0.016,
-      "at": "01.02+0.13",
-      "dur": 0.8
-     },
-     {
-      "box": [
-       0,
-       0.198,
-       0.42,
-       1
-      ],
-      "tilt": 0.22,
-      "soft": 0.016,
-      "at": "01.02+1.5",
-      "dur": 0.6
-     }
-    ]
-   }
+   "note": "The date rises on the dark wall."
   },
   {
    "id": "v2-01-04",
@@ -260,13 +236,7 @@
       "pos": "tl"
      }
     }
-   ],
-   "reveal": {
-    "file": "out/stages/lake_town/color_street_night_word_graded.png",
-    "at": "02.01@0.0199",
-    "dur": 1.0,
-    "instead": true
-   }
+   ]
   },
   {
    "id": "v2-02-02",
@@ -543,7 +513,7 @@
    "line": "03.01",
    "to": "03.01@0.384",
    "kind": "page",
-   "plate": "evidence_table/page_near_head",
+   "plate": "evidence_table/page",
    "tex": {
     "gfx": "records",
     "mode": "doj_intro"
@@ -682,7 +652,7 @@
    "note": "Same camera as v2-04-07.",
    "play": {
     "files": "out/stages/lake_town/color_year_aug_s%02d.png",
-    "n": 14,
+    "n": 12,
     "t0": 0.05,
     "t1": 2.05
    }
@@ -693,7 +663,7 @@
    "line": "04.01",
    "to": "04.01@1.074",
    "kind": "page",
-   "plate": "evidence_table/page_near_para",
+   "plate": "evidence_table/page",
    "tex": {
     "gfx": "records",
     "mode": "fbi_aug"
@@ -847,13 +817,7 @@
       "pos": "tl"
      }
     }
-   ],
-   "reveal": {
-    "file": "out/stages/house_exterior/color_wide_amber0_word_graded.png",
-    "t0": 0.3,
-    "dur": 1.0,
-    "instead": true
-   }
+   ]
   },
   {
    "id": "v2-05-02",
@@ -1398,13 +1362,7 @@
       "pos": "tl"
      }
     }
-   ],
-   "reveal": {
-    "file": "out/stages/call_room/color_wide_word2_graded.png",
-    "t0": 0.3,
-    "dur": 1.0,
-    "instead": true
-   }
+   ]
   },
   {
    "id": "v2-07-02",
@@ -1554,29 +1512,12 @@
    "id": "v2-08-01",
    "at": "08.01",
    "line": "08.01",
-   "to": "08.01@0.625",
-   "kind": "plate",
-   "plate": "map_table/string_low_cold",
-   "move": {
-    "push": 3
-   },
-   "see": "Low across a paper map on a table, no town names printed: a string between two pins, cold.",
-   "hero": true,
-   "note": "Locked off so the next shot registers."
-  },
-  {
-   "id": "v2-08-02",
-   "at": "08.01@0.625",
-   "line": "08.01",
    "to": "08.01@1.141",
-   "kind": "plate",
-   "plate": "map_table/string_low_amber",
-   "move": {
-    "push": 3
-   },
-   "see": "The same frame: the string carries the amber.",
-   "hero": false,
-   "note": "A straight cut between registered renders: the information crosses to Oregon."
+   "kind": "clip",
+   "see": "Night over the country between the two states: one orange light crosses it and comes to rest at a small town.",
+   "hero": true,
+   "note": "The message travels, not a road: no route is drawn.",
+   "clip": "out/gfx3/v2-08-01.mp4"
   },
   {
    "id": "v2-08-03",
@@ -1584,12 +1525,33 @@
    "line": "08.02",
    "to": "08.02@1.131",
    "kind": "plate",
-   "plate": "desert_road/day_response",
+   "plate": "desert_road/late_response",
    "move": {
-    "push": 2.0
+    "push": 4.0
    },
-   "see": "Afternoon on the desert highway: patrol vehicles, unmarked and generic, light bars dark, moving fast toward us.",
-   "hero": false
+   "see": "Deep dusk on the desert highway: two patrol cars from behind on their way, their lights turning.",
+   "hero": false,
+   "play": {
+    "base": "out/stages/desert_road/color_late_response.png",
+    "pulse": [
+     {
+      "file": "out/stages/desert_road/color_late_response_red.png",
+      "every": 1.5,
+      "first": 0.15,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
+     },
+     {
+      "file": "out/stages/desert_road/color_late_response_blue.png",
+      "every": 1.5,
+      "first": 0.9,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
+     }
+    ]
+   }
   },
   {
    "id": "v2-08-04",
@@ -1658,18 +1620,17 @@
    "line": "08.05",
    "to": "08.05@0.5",
    "kind": "plate",
-   "plate": "desert_road/stop_bar",
+   "plate": "desert_road/late_bar",
    "move": {
-    "push": 3
+    "push": 3.0
    },
-   "see": "Close on a patrol vehicle's dark light bar against the late sky.",
+   "see": "The light bar of a patrol car, close, against the last light of the evening.",
    "hero": false,
-   "note": "Nothing about where he was before the stop is staged (the author's 08.05 wording).",
    "play": {
-    "base": "out/stages/desert_road/color_stop_bar.png",
+    "base": "out/stages/desert_road/color_late_bar.png",
     "pulse": [
      {
-      "file": "out/stages/desert_road/color_stop_bar_red.png",
+      "file": "out/stages/desert_road/color_late_bar_red.png",
       "every": 1.5,
       "first": 0.35,
       "up": 0.12,
@@ -1677,7 +1638,7 @@
       "down": 0.42
      },
      {
-      "file": "out/stages/desert_road/color_stop_bar_blue.png",
+      "file": "out/stages/desert_road/color_late_bar_blue.png",
       "every": 1.5,
       "first": 1.1,
       "up": 0.12,
@@ -1693,18 +1654,17 @@
    "line": "08.05",
    "to": "08.05@1.064",
    "kind": "plate",
-   "plate": "desert_road/stop",
+   "plate": "desert_road/late_stop",
    "move": {
     "push": 2.0
    },
-   "see": "The traffic stop on a wide road at the edge of a town: a pickup pulled onto the shoulder, a patrol vehicle behind it, nobody visible.",
+   "see": "The traffic stop at dusk: a dark car on the shoulder, the patrol car behind it, nobody to be seen.",
    "hero": false,
-   "note": "The place rises with the shot, as it is spoken. No mileage on screen.",
    "play": {
-    "base": "out/stages/desert_road/color_stop.png",
+    "base": "out/stages/desert_road/color_late_stop.png",
     "pulse": [
      {
-      "file": "out/stages/desert_road/color_stop_red.png",
+      "file": "out/stages/desert_road/color_late_stop_red.png",
       "every": 1.5,
       "first": 0.1,
       "up": 0.12,
@@ -1712,7 +1672,7 @@
       "down": 0.42
      },
      {
-      "file": "out/stages/desert_road/color_stop_blue.png",
+      "file": "out/stages/desert_road/color_late_stop_blue.png",
       "every": 1.5,
       "first": 0.85,
       "up": 0.12,
@@ -1748,37 +1708,7 @@
    ],
    "see": "A federal courtroom, empty, cold light from tall windows; the legal card rises over its dark wall.",
    "hero": true,
-   "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket.",
-   "reveal": {
-    "file": "out/stages/courtroom/color_wide_word_graded.png",
-    "instead": true,
-    "parts": [
-     {
-      "box": [
-       0,
-       0,
-       1,
-       0.182
-      ],
-      "tilt": 0.115,
-      "soft": 0.012,
-      "at": "08.06+0.05",
-      "dur": 1.0
-     },
-     {
-      "box": [
-       0,
-       0.182,
-       1,
-       1
-      ],
-      "tilt": 0.115,
-      "soft": 0.012,
-      "at": "08.06+3.2",
-      "dur": 0.9
-     }
-    ]
-   }
+   "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket."
   },
   {
    "id": "v2-09-01",
@@ -1857,18 +1787,14 @@
   "v2-02-03: no frame for girl_room/wide_night",
   "v2-02-06: no frame for tower/night",
   "v2-02-09: no frame for lake_town/driveway_dawn_car0",
-  "v2-03-01: no frame for evidence_table/page_near_head",
   "v2-03-08: no frame for house_exterior/door_lock",
   "v2-04-01: no frame for lake_town/year_aug",
-  "v2-04-02: no frame for evidence_table/page_near_para",
   "v2-04-03b: no clip out/gfx3/v2-04-03b.mp4",
   "v2-04-04: no frame for lake_town/year_may",
   "v2-04-06: no frame for girl_room/wide_night_off",
   "v2-05-02: no frame for basement_room/phone_low",
   "v2-05-07: no frame for basement_room/play_night",
-  "v2-05-08: no frame for lantern/corridor",
   "v2-05-08b: no frame for lantern/meet",
-  "v2-05-09: no frame for lantern/suspect",
   "v2-05-10: no frame for lantern/talk",
   "v2-05-11: no frame for lantern/close",
   "v2-05-12: no frame for lantern/two",
@@ -1877,8 +1803,12 @@
   "v2-06-08: no frame for gamer_room/ear",
   "v2-07-02: no frame for lantern/close_alone",
   "v2-07-04: no frame for basement_room/call_lit",
+  "v2-08-01: no clip out/gfx3/v2-08-01.mp4",
+  "v2-08-03: no frame for desert_road/late_response",
   "v2-08-05: no frame for desert_road/patrol_dusk",
   "v2-08-06: no frame for safe_room/night",
+  "v2-08-07: no frame for desert_road/late_bar",
+  "v2-08-08: no frame for desert_road/late_stop",
   "v2-09-02: no clip out/gfx3/v2-09-02.mp4",
   "v2-09-05: no clip out/gfx3/v2-09-05.mp4"
  ]

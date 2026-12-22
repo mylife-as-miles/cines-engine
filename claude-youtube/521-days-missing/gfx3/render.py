@@ -19,6 +19,7 @@ MODULES.update({k: "shots_year" for k in ("v2-04-01", "v2-04-03", "v2-04-04", "v
 MODULES.update({k: "shots_phone" for k in ("v2-05-03", "v2-05-04")})
 MODULES.update({k: "shots_page" for k in ("v2-04-08", "v2-04-09", "v2-06-05", "v2-06-06", "v2-09-01", "v2-09-02", "v2-09-03", "v2-09-04", "v2-09-05")})
 MODULES.update({k: "shots_windows" for k in ("v2-04-03b", "v2-09-02")})      # the hillside of lit windows (after shots_page: it took v2-09-02 over)
+MODULES["v2-08-01"] = "shots_passed"                       # the message crosses the dark country to Oregon
 MODULES["v2-06-01p"] = "shots_monitor"                     # the picture on the monitor in v2-06-01, as long as that shot
 
 

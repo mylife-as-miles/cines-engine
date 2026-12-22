@@ -9,7 +9,13 @@
  "head": 1.0,
  "holds": {
   "01.04": 1.2,
-  "06.04": 1.0
+  "06.04": 1.0,
+  "02.02": 0.708333,
+  "02.05": 1.083333,
+  "03.03": 0.583333,
+  "04.04": 0.708333,
+  "07.02": 0.5,
+  "07.06": 0.708333
  },
  "tail": 0.2,
  "chapters": [
@@ -539,7 +545,7 @@
    "to": 0.3836,
    "kind": "doc",
    "stage": "evidence_table",
-   "cam": "page_near_head",
+   "cam": "page",
    "dial": {},
    "gfx": "records:doj_intro",
    "over": "page",
@@ -737,7 +743,7 @@
    "to": 1.0742,
    "kind": "doc",
    "stage": "evidence_table",
-   "cam": "page_near_para",
+   "cam": "page",
    "dial": {},
    "gfx": "records:fbi_aug",
    "over": "page",
@@ -1530,20 +1536,20 @@
    "id": "v2-08-01",
    "line": "08.01",
    "from": 0.0,
-   "to": 0.6252,
-   "kind": "3d",
+   "to": 1.1407,
+   "kind": "gfx",
    "stage": "map_table",
    "cam": "string_low",
    "dial": {
     "STRING": "cold"
    },
-   "gfx": null,
+   "gfx": "passed",
    "over": null,
-   "see": "Low across a paper map on a table, no town names printed: a string between two pins, cold.",
+   "see": "Night over the country between the two states: one orange light crosses it and comes to rest at a small town.",
    "move": "static",
    "words": null,
    "hero": true,
-   "note": "Locked off so the next shot registers."
+   "note": "The message travels, not a road: no route is drawn."
   },
   {
    "id": "v2-08-02",
@@ -1571,14 +1577,14 @@
    "to": 1.1309,
    "kind": "3d",
    "stage": "desert_road",
-   "cam": "day_response",
+   "cam": "late_response",
    "dial": {
     "TIME": "afternoon"
    },
    "gfx": null,
    "over": null,
-   "see": "Afternoon on the desert highway: patrol vehicles, unmarked and generic, light bars dark, moving fast toward us.",
-   "move": "push 2%",
+   "see": "Deep dusk on the desert highway: two patrol cars from behind on their way, their lights turning.",
+   "move": "push 4%",
    "words": null,
    "hero": false,
    "note": null
@@ -1645,17 +1651,17 @@
    "to": 0.5,
    "kind": "3d",
    "stage": "desert_road",
-   "cam": "stop_bar",
+   "cam": "late_bar",
    "dial": {
     "TIME": "stop"
    },
    "gfx": null,
    "over": null,
-   "see": "Close on a patrol vehicle's dark light bar against the late sky.",
-   "move": "static",
+   "see": "The light bar of a patrol car, close, against the last light of the evening.",
+   "move": "push 3%",
    "words": null,
    "hero": false,
-   "note": "Nothing about where he was before the stop is staged (the author's 08.05 wording)."
+   "note": null
   },
   {
    "id": "v2-08-08",
@@ -1664,17 +1670,17 @@
    "to": 1.0636,
    "kind": "3d",
    "stage": "desert_road",
-   "cam": "stop",
+   "cam": "late_stop",
    "dial": {
     "TIME": "stop"
    },
    "gfx": null,
    "over": null,
-   "see": "The traffic stop on a wide road at the edge of a town: a pickup pulled onto the shoulder, a patrol vehicle behind it, nobody visible.",
+   "see": "The traffic stop at dusk: a dark car on the shoulder, the patrol car behind it, nobody to be seen.",
    "move": "push 2%",
    "words": null,
    "hero": false,
-   "note": "The place rises with the shot, as it is spoken. No mileage on screen."
+   "note": null
   },
   {
    "id": "v2-08-09",
@@ -1827,7 +1833,7 @@
   "v2-02-11": "lake_town/final_drone_dawn",
   "v2-02-12": "night_seat/final_seat",
   "v2-02-13": "girl_room/final_window_dawn",
-  "v2-03-01": "evidence_table/final_page_near_head",
+  "v2-03-01": "evidence_table/final_page",
   "v2-03-02": "house_exterior/final_road_far_amber0",
   "v2-03-05": "canyon_river/final_road",
   "v2-03-06": "canyon_river/final_water_close",
@@ -1835,7 +1841,7 @@
   "v2-03-08": "house_exterior/final_door_lock",
   "v2-03-09": "house_exterior/final_window_amber0",
   "v2-03-10": "basement_room/final_wall",
-  "v2-04-02": "evidence_table/final_page_near_para",
+  "v2-04-02": "evidence_table/final_page",
   "v2-04-05": "lake_town/final_vigil_night",
   "v2-04-06": "girl_room/final_wide_night_off",
   "v2-04-07": "lake_town/final_porch_night",
@@ -1868,11 +1874,11 @@
   "v2-07-10": "basement_room/final_call",
   "v2-08-01": "map_table/final_string_low_cold",
   "v2-08-02": "map_table/final_string_low_amber",
-  "v2-08-03": "desert_road/final_day_response",
+  "v2-08-03": "desert_road/final_late_response",
   "v2-08-04": "house_exterior/final_door_afternoon",
   "v2-08-06": "safe_room/final_night",
-  "v2-08-07": "desert_road/final_stop_bar",
-  "v2-08-08": "desert_road/final_stop",
+  "v2-08-07": "desert_road/final_late_bar",
+  "v2-08-08": "desert_road/final_late_stop",
   "v2-08-09": "courtroom/final_wide",
   "v2-05-05": "house_exterior/final_window_amber1",
   "v2-05-08": "lantern/final_corridor",

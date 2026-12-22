@@ -5,8 +5,8 @@ and windows, peach-rose dawn with violet mountains; the film's signal orange is 
 
 Dials (environment):
   TIME=night (default) | dawn     each camera has its own time (below); TIME must match for a final
-  CAR=0 (default) | 1             driveway only: 1 stands a plain dark unmarked SUV at the side street's kerb, frame left
-                                  (the camera names driveway_dawn_car0 and driveway_dawn_car1 say it themselves)
+  CAR=0 (default) | 1             driveway only: 1 stands the patrol car at the side street's kerb, frame left (the camera
+                                  names driveway_dawn_car0 and driveway_dawn_car1 say it themselves)
 
 Cameras (V2 beats):
   porch     night. The film's first frame: the family house from the lawn beside its front walk, the lantern by the shut
@@ -16,8 +16,13 @@ Cameras (V2 beats):
             plain sky top left for the three-line chapter block (v2-02-01)
   window    night. The house from across the street on a longer lens: the one upstairs window lit, its curtains still,
             the porch lamp below (v2-02-02)
-  driveway  dawn. The drive running up to the shut garage door, the jacket on the concrete in the lower third, the porch
-            at the right edge; CAR=0|1 register to the pixel (v2-02-09, v2-02-10)
+  driveway  before sunrise (its own light, whatever TIME says; lake_town_first.py). The drive running up to the shut garage
+            door, the jacket on the wet concrete in the lower third, the porch at the right edge; driveway_dawn_car0 with the
+            street empty, driveway_dawn_car1 with a plain patrol car, driveway_dawn_car1_red and _blue the same picture with
+            one half of its bar lit: all match to the pixel (v2-02-09, v2-02-10). LAYERS_DIR=<dir>: one render for the three
+  year_dec, year_dec_window, year_aug, year_may  the porch camera in December snow, late August and late May, and the lit window
+            in December (lake_town_year.py, lake_town_light.py; v2-04-01, v2-04-04). One season for each run. year_aug and
+            year_may are one render each and leave a row of pictures of a moving light: <out>_s00.png, _s01.png ...
   vigil     night. Candles in plain jars and flowers on and along a low brick wall (v2-04-05)
   drone     dawn. High over the roofs toward the canyon mouth, the river running down through the town with the sky in it,
             a small off-white quadcopter hovering in front (v2-02-11)
@@ -31,7 +36,7 @@ Cameras (V2 beats):
             from the plain picture to this one.
 
     TIME=night <bpy python> -I scenes/shoot.py -- lake_town porch_night,street_night out/stages/lake_town/color.png --res 1600x900 --spp 24 --noise-threshold 0.03 --deliver 1920x1080
-    TIME=dawn CAR=1 <bpy python> -I scenes/shoot.py -- lake_town driveway_dawn out/stages/lake_town/color_driveway_dawn_car1.png ...
+    LAYERS_DIR=<dir> <bpy python> -I scenes/shoot.py -- lake_town driveway_dawn_car1,driveway_dawn_car1_red,driveway_dawn_car1_blue out/stages/lake_town/color.png ...
 
 Files: lake_town_geo.py (mesh tools), lake_town_mats.py (materials, sky, haze), lake_town_house.py (the family house),
 lake_town_set.py (the home lot, streets, neighbours, range), lake_town_yard.py (the jacket), lake_town_vigil.py,
