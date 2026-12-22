@@ -874,18 +874,11 @@
    "frames": 103,
    "duration": 4.2917,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-03-03.mp4",
-    "slate": "v2-03-03"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-03-03.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -1636,33 +1629,13 @@
    "frames": 108,
    "duration": 4.5,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/phone_status.html",
-    "mode": "paths",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-05-05.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/phone_status.html",
-     "mode": "paths",
-     "t0": 0.0,
-     "secs": 4.5,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "05.03"
    ],
@@ -1752,33 +1725,13 @@
    "frames": 101,
    "duration": 4.2083,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/lobby.html",
-    "mode": "turn",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-05-08.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/lobby.html",
-     "mode": "turn",
-     "t0": 0.0,
-     "secs": 4.2083,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "05.04",
     "05.05"
@@ -3793,7 +3746,6 @@
   "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
   "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
   "v2-02-13: MISSING no frame for girl_room/window_dawn (a dark slate with its id)",
-  "v2-03-03: MISSING no clip out/gfx3/v2-03-03.mp4 (a dark slate with its id)",
   "v2-03-04: MISSING no clip out/gfx3/v2-03-04.mp4 (a dark slate with its id)",
   "v2-03-10: MISSING no frame for basement_room/wall (a dark slate with its id)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",

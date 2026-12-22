@@ -78,5 +78,23 @@
   "mode": null,
   "move": null,
   "plan": null
+ },
+ "v2-05-05": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-05-05.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-05-08": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-05-08.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  }
 }

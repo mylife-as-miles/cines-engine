@@ -718,11 +718,10 @@
    "at": "05.03",
    "line": "05.03",
    "to": "05.03@0.615",
-   "kind": "gfx",
-   "gfx": "phone_status",
-   "mode": "paths",
+   "kind": "clip",
    "see": "Wordless: a grey dashed line toward a tower glyph stops short; amber arcs rise off the phone and leave the frame.",
-   "hero": false
+   "hero": false,
+   "clip": "out/gfx3/v2-05-05.mp4"
   },
   {
    "id": "v2-05-06",
@@ -766,12 +765,11 @@
    "at": "05.04@0.664",
    "line": "05.04",
    "to": "05.04@1.701",
-   "kind": "gfx",
-   "gfx": "lobby",
-   "mode": "turn",
+   "kind": "clip",
    "see": "The original plain lobby: ten grey rows of a dot and a blank bar; one dot turns amber.",
    "hero": false,
-   "note": "No real game art. Holds into 05.05 until 'who's secretly'."
+   "note": "No real game art. Holds into 05.05 until 'who's secretly'.",
+   "clip": "out/gfx3/v2-05-08.mp4"
   },
   {
    "id": "v2-05-09",
@@ -1394,7 +1392,6 @@
   "v2-02-10: no frame for lake_town/driveway_dawn_car1",
   "v2-02-11: no frame for lake_town/drone_dawn",
   "v2-02-13: no frame for girl_room/window_dawn",
-  "v2-03-03: no clip out/gfx3/v2-03-03.mp4",
   "v2-03-04: no clip out/gfx3/v2-03-04.mp4",
   "v2-03-10: no frame for basement_room/wall",
   "v2-04-05: no frame for lake_town/vigil_night",
