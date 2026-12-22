@@ -64,7 +64,13 @@
    ],
    "see": "The dark federal meeting room: one lit island at an open laptop, three statue agents as rim-lit shapes.",
    "hero": false,
-   "note": "The date rises on the dark wall."
+   "note": "The date rises on the dark wall.",
+   "reveal": {
+    "file": "out/stages/call_room/color_wide_word1_graded.png",
+    "at": "01.02@0.0137",
+    "dur": 0.9,
+    "instead": true
+   }
   },
   {
    "id": "v2-01-04",
@@ -127,13 +133,19 @@
    "line": "01.03",
    "to": "01.03@1.53",
    "kind": "plate",
-   "plate": "relay_void/line_1101",
+   "plate": "relay_void/line_1100",
    "move": {
     "drift": -2.0
    },
    "see": "The void: the slab phone, the headset and the laptop lit in their pools, the third pool (the household phone) dark, the amber floor line broken after it.",
    "hero": false,
-   "note": "Holds through 'To follow it, you need to know'. The missing middle link is the question."
+   "note": "Holds through 'To follow it, you need to know'. The missing middle link is the question.",
+   "reveal": {
+    "file": "out/stages/relay_void/color_line_1101_graded.png",
+    "wipe": false,
+    "at": "01.03@0.8256",
+    "dur": 0.3
+   }
   },
   {
    "id": "v2-01-09",
@@ -155,13 +167,19 @@
    "line": "01.04",
    "to": "01.04@1.801",
    "kind": "plate",
-   "plate": "relay_void/phones_01",
+   "plate": "relay_void/phones_00",
    "move": {
     "push": 3
    },
    "see": "The same frame: the second phone's screen lights amber; the first stays dark.",
    "hero": true,
-   "note": "A straight cut between two registered renders inside the pause (V2: 'keep the first dark when the second lights up'). The 1.2 s hold after the line lets it sit. No sound on the light."
+   "note": "A straight cut between two registered renders inside the pause (V2: 'keep the first dark when the second lights up'). The 1.2 s hold after the line lets it sit. No sound on the light.",
+   "reveal": {
+    "file": "out/stages/relay_void/color_phones_01_graded.png",
+    "wipe": false,
+    "t0": 0.05,
+    "dur": 0.25
+   }
   },
   {
    "id": "v2-02-01",
@@ -187,7 +205,13 @@
       "pos": "tl"
      }
     }
-   ]
+   ],
+   "reveal": {
+    "file": "out/stages/lake_town/color_street_night_word_graded.png",
+    "at": "02.01@0.0199",
+    "dur": 1.0,
+    "instead": true
+   }
   },
   {
    "id": "v2-02-02",
@@ -239,7 +263,13 @@
    ],
    "see": "The first phone alone in its pool, upright, edge-on to us, its glow amber; nothing on its face can be read.",
    "hero": false,
-   "note": "9:44 PM rises on 'Nine forty-four'. Holds into 02.04 until 'shut off'."
+   "note": "9:44 PM rises on 'Nine forty-four'. Holds into 02.04 until 'shut off'.",
+   "reveal": {
+    "file": "out/stages/relay_void/color_phone_one_on_word_graded.png",
+    "at": "02.03@0.4513",
+    "dur": 0.45,
+    "instead": true
+   }
   },
   {
    "id": "v2-02-05",
@@ -264,7 +294,13 @@
    ],
    "see": "The same frame: the phone is dark.",
    "hero": false,
-   "note": "A straight cut on 'shut off' between registered renders (the light goes out on the cut). 10:37 PM rises on 'ten thirty-seven'."
+   "note": "A straight cut on 'shut off' between registered renders (the light goes out on the cut). 10:37 PM rises on 'ten thirty-seven'.",
+   "reveal": {
+    "file": "out/stages/relay_void/color_phone_one_off_word_graded.png",
+    "at": "02.04@0.5218",
+    "dur": 0.45,
+    "instead": true
+   }
   },
   {
    "id": "v2-02-06",
@@ -662,7 +698,13 @@
       "pos": "tl"
      }
     }
-   ]
+   ],
+   "reveal": {
+    "file": "out/stages/house_exterior/color_wide_amber0_word_graded.png",
+    "t0": 0.3,
+    "dur": 1.0,
+    "instead": true
+   }
   },
   {
    "id": "v2-05-02",
@@ -676,42 +718,42 @@
    },
    "see": "The two phone silhouettes from the open, both dark.",
    "hero": false,
-   "note": "The second phone arrives."
+   "note": "The second phone arrives.",
+   "reveal": {
+    "file": "out/stages/relay_void/color_phones_01_graded.png",
+    "wipe": false,
+    "at": "05.01@0.7859",
+    "dur": 0.3
+   }
   },
   {
    "id": "v2-05-03",
    "at": "05.02",
    "line": "05.02",
    "to": "05.02@0.499",
-   "kind": "screen",
-   "plate": "basement_room/phone_on",
+   "kind": "clip",
    "tex": {
     "gfx": "phone_status",
     "mode": "noservice"
    },
-   "move": {
-    "push": 2.0
-   },
    "see": "A plain slab phone on a blanket on the concrete; its screen shows only a no-service glyph with empty bars.",
    "hero": false,
-   "note": "Glyph only, no words, no brand, no clock."
+   "note": "Glyph only, no words, no brand, no clock.",
+   "clip": "out/gfx3/v2-05-03.mp4"
   },
   {
    "id": "v2-05-04",
    "at": "05.02@0.499",
    "line": "05.02",
    "to": "05.02@1.108",
-   "kind": "screen",
-   "plate": "basement_room/phone_on",
+   "kind": "clip",
    "tex": {
     "gfx": "phone_status",
     "mode": "connected"
    },
-   "move": {
-    "push": 2.0
-   },
    "see": "The same phone: the Wi-Fi mark lights amber; the spill warms the blanket.",
-   "hero": false
+   "hero": false,
+   "clip": "out/gfx3/v2-05-04.mp4"
   },
   {
    "id": "v2-05-05",
@@ -758,7 +800,13 @@
    ],
    "see": "The Huntington house's basement window at ground level at night, now with a faint amber glow behind the glass.",
    "hero": false,
-   "note": "She is online. The glow is the connection, not a phone: the game is never tied to the phone on screen (the author's 05.04 wording)."
+   "note": "She is online. The glow is the connection, not a phone: the game is never tied to the phone on screen (the author's 05.04 wording).",
+   "reveal": {
+    "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
+    "at": "05.04@0.0148",
+    "dur": 0.9,
+    "instead": true
+   }
   },
   {
    "id": "v2-05-08",
@@ -827,7 +875,13 @@
     }
    ],
    "see": "The two pawns at their two places; a thin amber thread draws between them in 20 frames.",
-   "hero": false
+   "hero": false,
+   "reveal": {
+    "file": "out/stages/game_table/color_two_thread_graded.png",
+    "at": "05.06@0.0447",
+    "dur": 1.0,
+    "instead": true
+   }
   },
   {
    "id": "v2-05-13",
@@ -941,12 +995,18 @@
    "line": "06.05",
    "to": "06.05@0.437",
    "kind": "plate",
-   "plate": "relay_void/line_1110",
+   "plate": "relay_void/line_1100",
    "move": {
     "push": 3
    },
    "see": "The void: phone, headset and household phone lit, the amber line joining them; the laptop dark.",
-   "hero": false
+   "hero": false,
+   "reveal": {
+    "file": "out/stages/relay_void/color_line_1110_graded.png",
+    "wipe": true,
+    "at": "06.05@0.2467",
+    "dur": 0.9
+   }
   },
   {
    "id": "v2-06-09",
@@ -954,13 +1014,19 @@
    "line": "06.05",
    "to": "06.05@0.587",
    "kind": "plate",
-   "plate": "relay_void/line_1111",
+   "plate": "relay_void/line_1110",
    "move": {
     "push": 3
    },
    "see": "The same frame: the laptop's pool lights; the line runs to all four.",
    "hero": false,
-   "note": "A straight cut between registered renders on 'the FBI'."
+   "note": "A straight cut between registered renders on 'the FBI'.",
+   "reveal": {
+    "file": "out/stages/relay_void/color_line_1111_graded.png",
+    "wipe": true,
+    "at": "06.05@0.4514",
+    "dur": 0.7
+   }
   },
   {
    "id": "v2-06-10",
@@ -968,7 +1034,7 @@
    "line": "06.05",
    "to": "06.05@0.834",
    "kind": "plate",
-   "plate": "call_room/speaker",
+   "plate": "call_room/speaker_unlit",
    "move": {
     "push": 2.0
    },
@@ -980,7 +1046,14 @@
    ],
    "see": "Close on the conference speaker in the dark room; its small light turns from cold white to amber.",
    "hero": false,
-   "note": "No date super here: the narration says it, and chapter 4's title follows 7 s later."
+   "note": "No date super here: the narration says it, and chapter 4's title follows 7 s later.",
+   "reveal": {
+    "file": "out/stages/call_room/color_speaker_graded.png",
+    "wipe": false,
+    "at": "06.05@0.7513",
+    "dur": 0.3,
+    "instead": true
+   }
   },
   {
    "id": "v2-06-11",
@@ -1016,7 +1089,13 @@
       "pos": "tl"
      }
     }
-   ]
+   ],
+   "reveal": {
+    "file": "out/stages/call_room/color_wide_word2_graded.png",
+    "t0": 0.3,
+    "dur": 1.0,
+    "instead": true
+   }
   },
   {
    "id": "v2-07-02",
@@ -1277,7 +1356,13 @@
    ],
    "see": "The traffic stop on a wide road at the edge of a town: a pickup pulled onto the shoulder, a patrol vehicle behind it, nobody visible.",
    "hero": false,
-   "note": "The place rises with the shot, as it is spoken. No mileage on screen."
+   "note": "The place rises with the shot, as it is spoken. No mileage on screen.",
+   "reveal": {
+    "file": "out/stages/desert_road/color_stop_word_graded.png",
+    "at": "08.05@0.5282",
+    "dur": 0.9,
+    "instead": true
+   }
   },
   {
    "id": "v2-08-09",
@@ -1305,7 +1390,13 @@
    ],
    "see": "A federal courtroom, empty, cold light from tall windows; the legal card rises over its dark wall.",
    "hero": true,
-   "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket."
+   "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket.",
+   "reveal": {
+    "file": "out/stages/courtroom/color_wide_word_graded.png",
+    "t0": 0.2,
+    "dur": 1.1,
+    "instead": true
+   }
   },
   {
    "id": "v2-09-01",
@@ -1390,12 +1481,11 @@
   "v2-02-10: no frame for lake_town/driveway_dawn_car1",
   "v2-02-11: no frame for lake_town/drone_dawn",
   "v2-02-13: no frame for girl_room/window_dawn",
-  "v2-03-10: no frame for basement_room/wall",
   "v2-04-05: no frame for lake_town/vigil_night",
   "v2-04-06: no frame for girl_room/wide_dusk",
-  "v2-05-03: no frame for basement_room/phone_on",
-  "v2-05-04: no frame for basement_room/phone_on",
-  "v2-06-10: no frame for call_room/speaker",
+  "v2-05-03: no clip out/gfx3/v2-05-03.mp4",
+  "v2-05-04: no clip out/gfx3/v2-05-04.mp4",
+  "v2-06-10: no frame for call_room/speaker_unlit",
   "v2-06-11: no clip out/gfx3/v2-06-11.mp4",
   "v2-07-01: no frame for call_room/wide",
   "v2-07-05: no frame for call_room/listen",

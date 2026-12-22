@@ -280,7 +280,8 @@ def dark(reason):
 def reveal_of(s, segs, start, warnings):
     """A second render of the same frame with something added (words built in the set, a lamp turned on), shown on the spoken
     word. "reveal": {"file", "at": anchor | "t0": s, "dur", "wipe": false for a plain change of light}; or "parts": a list of
-    {"box": [x0, y0, x1, y1] of the frame, "at" | "t0", "dur"}, so one picture brings its words one by one."""
+    {"box": [x0, y0, x1, y1] of the frame, "at" | "t0", "dur"}, so one picture brings its words one by one.
+    "instead": true drops the shot's flat type as soon as the picture exists."""
     r = s["reveal"]
     f = ROOT / r["file"]
     if not f.exists():
@@ -433,7 +434,8 @@ def time_cmd(cut, P):
             warnings.append(f"{s['id']}: MISSING {src['missing']} ({'a dark slate with its id' if cut.get('slates') else 'a plain dark ground'})")
             layers = []
         else:
-            layers = resolve_layers(s, segs, t0, dur, warnings)
+            built = "reveal" in src and s["reveal"].get("instead")      # the words stand in the set: no flat type over them
+            layers = [] if built else resolve_layers(s, segs, t0, dur, warnings)
             if src["kind"] == "gfx":                       # the page itself is the shot's first layer, full length
                 layers.insert(0, {"page": src["page"], "mode": src["mode"], "t0": 0.0, "secs": round(dur, 4), "in": src["in"],
                                   **({"plan": src["plan"]} if "plan" in src else {}), "fade": [0.0, 0.0]})

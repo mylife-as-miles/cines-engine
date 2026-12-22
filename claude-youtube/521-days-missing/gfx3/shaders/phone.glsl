@@ -37,7 +37,8 @@ void main(){
   float r=max(0.,rbox(b.xy,hs,.02)), far=length(b.xy);
   float ink=smoothstep(.0,-.0006,sc);
   // the wool: its own light first, then the display's, white or orange, in rings that roll out from the phone's edge
-  vec3 w=max(W-D,0.), z=max(S-D,0.); float cool=onK, sg=sigK*exp(-r*r/(reach*reach)); vec3 more=vec3(0.);
+  vec3 w=max(W-D,0.)*vec3(.60,1.,1.75), z=max(S-D,0.);          // the display was rendered white; the bars are blue
+  float cool=onK, sg=sigK*exp(-r*r/(reach*reach)); vec3 more=vec3(0.);
   for(int i=0;i<8;i++){ if(ring[i].z<=0.)continue; float u=(r-ring[i].x)/ring[i].y; float e=ring[i].z*(u<0.?exp(-u*u*.55):exp(-u*u*5.)); float a=ring[i].w; cool+=e*(1.-a)*.8; sg+=e*a*.9; more+=e*mix(COOL*.55,SIG*1.5,a); }
   C=D*amb+w*cool+z*sg*1.05+D*more*gain*smoothstep(.0,.05,r);
   // the glass: the window's reflection stays, light stands on it and is mirrored in it

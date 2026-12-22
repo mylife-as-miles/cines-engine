@@ -37,7 +37,7 @@ def encode(dst, frames, w, h):
 
 
 if __name__ == "__main__":
-    try: open("/proc/self/autogroup", "w").write("10")       # the rooms render first: where the kernel groups jobs by session, `nice` alone does nothing between them
+    try: open("/proc/self/autogroup", "w").write("3")       # the rooms render first: where the kernel groups jobs by session, `nice` alone does nothing between them
     except OSError: pass
     ap = argparse.ArgumentParser(); ap.add_argument("shot"); ap.add_argument("--still"); ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--sub", type=int, default=6); ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int)

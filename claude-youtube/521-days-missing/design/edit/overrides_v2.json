@@ -105,5 +105,158 @@
   "mode": null,
   "move": null,
   "plan": null
+ },
+ "v2-01-03": {
+  "reveal": {
+   "file": "out/stages/call_room/color_wide_word1_graded.png",
+   "at": "01.02@0.0137",
+   "dur": 0.9,
+   "instead": true
+  }
+ },
+ "v2-02-01": {
+  "reveal": {
+   "file": "out/stages/lake_town/color_street_night_word_graded.png",
+   "at": "02.01@0.0199",
+   "dur": 1.0,
+   "instead": true
+  }
+ },
+ "v2-02-04": {
+  "reveal": {
+   "file": "out/stages/relay_void/color_phone_one_on_word_graded.png",
+   "at": "02.03@0.4513",
+   "dur": 0.45,
+   "instead": true
+  }
+ },
+ "v2-02-05": {
+  "reveal": {
+   "file": "out/stages/relay_void/color_phone_one_off_word_graded.png",
+   "at": "02.04@0.5218",
+   "dur": 0.45,
+   "instead": true
+  }
+ },
+ "v2-05-01": {
+  "reveal": {
+   "file": "out/stages/house_exterior/color_wide_amber0_word_graded.png",
+   "t0": 0.3,
+   "dur": 1.0,
+   "instead": true
+  }
+ },
+ "v2-05-07": {
+  "reveal": {
+   "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
+   "at": "05.04@0.0148",
+   "dur": 0.9,
+   "instead": true
+  }
+ },
+ "v2-05-12": {
+  "reveal": {
+   "file": "out/stages/game_table/color_two_thread_graded.png",
+   "at": "05.06@0.0447",
+   "dur": 1.0,
+   "instead": true
+  }
+ },
+ "v2-07-01": {
+  "reveal": {
+   "file": "out/stages/call_room/color_wide_word2_graded.png",
+   "t0": 0.3,
+   "dur": 1.0,
+   "instead": true
+  }
+ },
+ "v2-08-08": {
+  "reveal": {
+   "file": "out/stages/desert_road/color_stop_word_graded.png",
+   "at": "08.05@0.5282",
+   "dur": 0.9,
+   "instead": true
+  }
+ },
+ "v2-08-09": {
+  "reveal": {
+   "file": "out/stages/courtroom/color_wide_word_graded.png",
+   "t0": 0.2,
+   "dur": 1.1,
+   "instead": true
+  }
+ },
+ "v2-06-10": {
+  "plate": "call_room/speaker_unlit",
+  "reveal": {
+   "file": "out/stages/call_room/color_speaker_graded.png",
+   "wipe": false,
+   "at": "06.05@0.7513",
+   "dur": 0.3,
+   "instead": true
+  }
+ },
+ "v2-01-08": {
+  "plate": "relay_void/line_1100",
+  "reveal": {
+   "file": "out/stages/relay_void/color_line_1101_graded.png",
+   "wipe": false,
+   "at": "01.03@0.8256",
+   "dur": 0.3
+  }
+ },
+ "v2-06-08": {
+  "plate": "relay_void/line_1100",
+  "reveal": {
+   "file": "out/stages/relay_void/color_line_1110_graded.png",
+   "wipe": true,
+   "at": "06.05@0.2467",
+   "dur": 0.9
+  }
+ },
+ "v2-06-09": {
+  "plate": "relay_void/line_1110",
+  "reveal": {
+   "file": "out/stages/relay_void/color_line_1111_graded.png",
+   "wipe": true,
+   "at": "06.05@0.4514",
+   "dur": 0.7
+  }
+ },
+ "v2-01-10": {
+  "plate": "relay_void/phones_00",
+  "reveal": {
+   "file": "out/stages/relay_void/color_phones_01_graded.png",
+   "wipe": false,
+   "t0": 0.05,
+   "dur": 0.25
+  }
+ },
+ "v2-05-02": {
+  "plate": "relay_void/phones_00",
+  "reveal": {
+   "file": "out/stages/relay_void/color_phones_01_graded.png",
+   "wipe": false,
+   "at": "05.01@0.7859",
+   "dur": 0.3
+  }
+ },
+ "v2-05-03": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-05-03.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-05-04": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-05-04.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  }
 }

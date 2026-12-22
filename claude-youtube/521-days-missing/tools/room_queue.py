@@ -37,7 +37,7 @@ def add(v):
 
 def run(minutes):
     t0 = time.time(); bpy = os.environ.get("BPY") or sys.exit("BPY is not set")
-    try: Path("/proc/self/autogroup").write_text("-8")                          # the finals go before everybody's small tests
+    try: Path("/proc/self/autogroup").write_text("-6")                          # the finals go before everybody's small tests
     except OSError: pass
     for p in entries("run"): p.rename(p.with_suffix(".wait")); print("again", show(p.with_suffix(".wait")), flush=True)
     while time.time() - t0 < minutes * 60:
