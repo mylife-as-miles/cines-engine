@@ -1862,7 +1862,8 @@
       0.62
      ],
      "near": 12,
-     "wires": 4
+     "wires": 4,
+     "frame": 15.4
     },
     "depth": "out/stages/house_exterior/wide_amber0.depth.json",
     "tone": {
@@ -2729,7 +2730,8 @@
       0.62
      ],
      "near": 12,
-     "wires": 4
+     "wires": 4,
+     "frame": 15.4
     },
     "depth": "out/stages/house_exterior/wide_amber0.depth.json",
     "tone": {
@@ -2795,18 +2797,27 @@
    "frames": 49,
    "duration": 2.0417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/basement_room/color_phone_low.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for basement_room/phone_low",
-    "slate": "v2-05-02"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2851,18 +2862,43 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/basement_room/color_phone_low.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for basement_room/phone_low",
-    "slate": "v2-05-04"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "reveal": {
+     "image": "out/stages/basement_room/color_phone_low_lit.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "t0": 1.3867,
+       "wipe": false,
+       "dur": 0.3
+      }
+     ]
+    }
    },
    "layers": [],
    "voice": [
@@ -3127,6 +3163,17 @@
      1920,
      1080
     ],
+    "cam": {
+     "dolly": 12,
+     "arc": 0.8,
+     "hold": [
+      0.44,
+      0.62
+     ],
+     "depth": 4.2,
+     "near": 6.0
+    },
+    "depth": "out/stages/lantern/corridor.depth.json",
     "tone": {
      "ev": 0.3
     }
@@ -3197,6 +3244,17 @@
       }
      ]
     },
+    "cam": {
+     "arc": 3,
+     "dolly": 5,
+     "hold": [
+      0.52,
+      0.42
+     ],
+     "depth": 3.9,
+     "near": 6.0
+    },
+    "depth": "out/stages/lantern/meet.depth.json",
     "tone": {
      "ev": 0.2,
      "gamma": 1.12
@@ -3507,16 +3565,7 @@
        "out/stages/basement_room/color_play_night_s_signal.png"
       ]
      ]
-    },
-    "cam": {
-     "arc": 2.5,
-     "dolly": 5,
-     "hold": [
-      0.5,
-      0.5
-     ]
-    },
-    "depth": "out/stages/basement_room/play_night.depth.json"
+    }
    },
    "layers": [],
    "voice": [
@@ -5120,7 +5169,13 @@
     "clip": "out/gfx3/v2-09-02.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": 1.0,
+     "gamma": 1.1,
+     "sat": 1.05,
+     "sig": -1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -5731,11 +5786,7 @@
   }
  ],
  "warnings": [
-  "v2-05-02: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
   "v2-05-03: MISSING no frame for tower/head (a dark slate with its id)",
-  "v2-05-04: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
-  "v2-05-08: no depth for out/stages/lantern/color_corridor.png yet (a flat push stands in)",
-  "v2-05-08b: no depth for out/stages/lantern/color_meet.png yet (a flat push stands in)",
   "v2-05-09: no depth for out/stages/lantern/color_suspect.png yet (a flat push stands in)",
   "v2-05-10: no depth for out/stages/lantern/color_talk.png yet (a flat push stands in)",
   "v2-05-11: no depth for out/stages/lantern/color_close_alone.png yet (a flat push stands in)",

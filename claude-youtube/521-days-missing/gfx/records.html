@@ -42,7 +42,7 @@ const opt = (k, d) => num(PL()[k] !== undefined ? PL()[k] : HASH.get(k), d);
 const PAPER = [250, 249, 246], INK = [30, 33, 38], GREY = [96, 100, 106], MARK = [160, 181, 206];
 const rgb = c => `rgb(${c.join(',')})`;
 const M = { l: 118, r: 118, t: 132 };                 // the sheet's margins (px at 150 dpi)
-const BODY = { w: 400, size: 31, lead: 1.52 }, HEAD = { w: 600, size: 43, lead: 1.24 }, META = { w: 400, size: 25, lead: 1.5 };
+const BODY = { w: 400, size: 39, lead: 1.5 }, HEAD = { w: 600, size: 52, lead: 1.22 }, META = { w: 400, size: 29, lead: 1.5 };
 const ELL = '[\u2026]';
 
 // the release text, word for word (design/records/doj-opa-2026-11-04.md); {mark} spans the sentence marked in fbi_aug

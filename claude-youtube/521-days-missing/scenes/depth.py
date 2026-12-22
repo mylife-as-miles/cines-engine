@@ -172,7 +172,7 @@ def pieces(cam):
     out = []
     for o in bpy.data.objects:
         if o.type != "MESH" or o.hide_render or not o.visible_camera or not o.active_material or o.active_material.name.split(".")[0] not in WHOLE: continue
-        p = [see(sc, cam, o.matrix_world @ v.co) for v in o.data.vertices[::5]]
+        p = [see(sc, cam, o.matrix_world @ v.co) for v in list(o.data.vertices)[::5]]
         x, y, z = [[q[i] for q in p] for i in range(3)]; w = (max(x) - min(x)) * .09                    # the bars stand a little outside the glass
         if min(z) > 0.1 and max(x) + w > 0 and min(x) - w < 1: out.append([round(v, 5) for v in (min(x) - w, 1 - max(y), max(x) + w, 1 - min(y), (min(z) + max(z)) / 2)])
     return out

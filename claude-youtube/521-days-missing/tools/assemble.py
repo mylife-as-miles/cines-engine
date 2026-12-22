@@ -759,9 +759,11 @@ def cam_frames(src, n):
         d2, img = depth_file(ROOT / rv["image"]), less(read_rgb(rv["image"]))
         if d2:                                                # what is added stands in the set: it has a depth of its own, and hides the plain picture
             z2, meta2 = dolly.load(d2.parent, d2.name.removesuffix(".depth.json"))
+            own = dolly.back(d2.parent, d2.name.removesuffix(".depth.json"), z2, src["cam"])            # second renders in the light of the second picture
             z2 = small(z2)
-            lent = dolly.beyond(z2, bare, z, behind)
-            two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=match(img, z2, lent) if (lent[2] > 0).any() else match(img, z, behind))   # nothing stands in front of the plain picture: nothing to lend
+            lent = dolly.beyond(z2, bare, z, behind) if not own else None
+            two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=match(img, z2, (less(own[0]), small(own[1]), small(own[2]))) if own
+                              else match(img, z2, lent) if (lent[2] > 0).any() else match(img, z, behind))   # nothing stands in front of the plain picture: nothing to lend
         else:
             two = dolly.Dolly(img, z, meta, src["cam"], gl=one.c, first=one, back=match(img, z, behind))
         parts = reveal_masks(rv, 270, 480)
@@ -861,14 +863,20 @@ def lit_frames(src, n):
         shown = (lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC)) if DRAFT else shown
         behind = dolly.back(d.parent, cam, z, src["cam"])
         behind = behind and (less(behind[0]), small(behind[1]), small(behind[2]))
-        z = small(z)
+        whole, z = z, small(z)
+
+        def seen(f):                                          # a light state with second renders of its own shows them in its own light
+            q = depth_file(ROOT / f)
+            c = q and q.name.removesuffix(".depth.json")
+            b = dolly.back(q.parent, c, whole, src["cam"]) if q and c != cam and (q.parent / f"{c}.back.json").exists() else None
+            return (less(b[0]), small(b[1]), small(b[2])) if b else behind
     for i, w in enumerate(shares):
         for f in w:
             if f in have:
                 continue
             if "cam" in src:
                 pic = less(read_rgb(f))
-                have[f] = dolly.Dolly(pic, z, meta, src["cam"], gl=one and one.c, first=one, back=match(pic, z, behind))
+                have[f] = dolly.Dolly(pic, z, meta, src["cam"], gl=one and one.c, first=one, back=match(pic, z, seen(f)))
                 if one is None:
                     one = have[f]
                     one.c.gc_mode = "auto"                # a state that is over gives its memory back
