@@ -474,18 +474,27 @@
    "frames": 108,
    "duration": 4.5,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_wide_dusk.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for girl_room/wide_dusk",
-    "slate": "v2-02-03"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -599,7 +608,7 @@
    "duration": 2.25,
    "source": {
     "kind": "plate",
-    "image": "out/stages/girl_room/final_cable.png",
+    "image": "out/stages/girl_room/color_cable.png",
     "move": {
      "push": 2.0
     },
@@ -616,8 +625,8 @@
      0.5
     ],
     "size": [
-     1280,
-     720
+     1920,
+     1080
     ]
    },
    "layers": [],
@@ -636,18 +645,27 @@
    "frames": 101,
    "duration": 4.2083,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_doorway_dawn_packed.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for girl_room/doorway_dawn_packed",
-    "slate": "v2-02-07"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -666,18 +684,27 @@
    "frames": 44,
    "duration": 1.8333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_console_dawn.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for girl_room/console_dawn",
-    "slate": "v2-02-08"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -818,18 +845,27 @@
    "frames": 56,
    "duration": 2.3333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_window_dawn.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for girl_room/window_dawn",
-    "slate": "v2-02-13"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -1363,18 +1399,27 @@
    "frames": 71,
    "duration": 2.9583,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_wide_dusk.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for girl_room/wide_dusk",
-    "slate": "v2-04-06"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -3836,33 +3881,37 @@
   "v2-01-01: MISSING no clip out/gfx3/v2-01-01.mp4 (a dark slate with its id)",
   "v2-01-03: no word picture out/stages/call_room/color_wide_word1_graded.png yet (the plain plate stands in)",
   "v2-01-04: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
+  "v2-01-06: no depth for out/stages/gamer_room/final_parent_call.png yet (a flat push stands in)",
   "v2-01-08: no word picture out/stages/relay_void/color_line_1101_graded.png yet (the plain plate stands in)",
   "v2-01-10: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
   "v2-02-01: MISSING no frame for lake_town/street_night (a dark slate with its id)",
   "v2-02-02: MISSING no frame for lake_town/window_night (a dark slate with its id)",
-  "v2-02-03: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
+  "v2-02-03: no depth for out/stages/girl_room/color_wide_dusk.png yet (a flat push stands in)",
   "v2-02-04: no word picture out/stages/relay_void/color_phone_one_on_word_graded.png yet (the plain plate stands in)",
   "v2-02-05: no word picture out/stages/relay_void/color_phone_one_off_word_graded.png yet (the plain plate stands in)",
-  "v2-02-07: MISSING no frame for girl_room/doorway_dawn_packed (a dark slate with its id)",
-  "v2-02-08: MISSING no frame for girl_room/console_dawn (a dark slate with its id)",
+  "v2-02-06: no depth for out/stages/girl_room/color_cable.png yet (a flat push stands in)",
+  "v2-02-07: no depth for out/stages/girl_room/color_doorway_dawn_packed.png yet (a flat push stands in)",
+  "v2-02-08: no depth for out/stages/girl_room/color_console_dawn.png yet (a flat push stands in)",
   "v2-02-09: MISSING no frame for lake_town/driveway_dawn_car0 (a dark slate with its id)",
   "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
   "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
-  "v2-02-13: MISSING no frame for girl_room/window_dawn (a dark slate with its id)",
+  "v2-02-13: no depth for out/stages/girl_room/color_window_dawn.png yet (a flat push stands in)",
   "v2-03-10: no depth for out/stages/basement_room/color_wall.png yet (a flat push stands in)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
-  "v2-04-06: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
+  "v2-04-06: no depth for out/stages/girl_room/color_wide_dusk.png yet (a flat push stands in)",
   "v2-05-01: no word picture out/stages/house_exterior/color_wide_amber0_word_graded.png yet (the plain plate stands in)",
   "v2-05-02: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
   "v2-05-03: MISSING no clip out/gfx3/v2-05-03.mp4 (a dark slate with its id)",
   "v2-05-04: MISSING no clip out/gfx3/v2-05-04.mp4 (a dark slate with its id)",
   "v2-05-07: no word picture out/stages/house_exterior/color_window_amber1_word_graded.png yet (the plain plate stands in)",
   "v2-05-12: no word picture out/stages/game_table/color_two_thread_graded.png yet (the plain plate stands in)",
+  "v2-06-07: no depth for out/stages/gamer_room/final_parent.png yet (a flat push stands in)",
   "v2-06-08: no word picture out/stages/relay_void/color_line_1110_graded.png yet (the plain plate stands in)",
   "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
   "v2-06-10: no depth for out/stages/call_room/color_speaker_unlit.png yet (a flat push stands in)",
   "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
   "v2-07-01: no word picture out/stages/call_room/color_wide_word2_graded.png yet (the plain plate stands in)",
+  "v2-07-03: no depth for out/stages/gamer_room/final_parent_call.png yet (a flat push stands in)",
   "v2-07-05: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
   "v2-07-09: no depth for out/stages/call_room/color_over.png yet (a flat push stands in)",
   "v2-07-11: MISSING gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png (a dark slate with its id)",

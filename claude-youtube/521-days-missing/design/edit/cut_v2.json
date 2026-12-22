@@ -1351,9 +1351,28 @@
    "note": "The place rises with the shot, as it is spoken. No mileage on screen.",
    "reveal": {
     "file": "out/stages/desert_road/color_stop_word_graded.png",
-    "at": "08.05@0.5282",
-    "dur": 0.9,
-    "instead": true
+    "dur": 0.6,
+    "instead": true,
+    "parts": [
+     {
+      "box": [
+       0,
+       0,
+       0.567,
+       1
+      ],
+      "at": "08.05+3.72"
+     },
+     {
+      "box": [
+       0.567,
+       0,
+       1,
+       1
+      ],
+      "at": "08.05+4.64"
+     }
+    ]
    }
   },
   {
@@ -1464,15 +1483,10 @@
   "v2-01-01: no clip out/gfx3/v2-01-01.mp4",
   "v2-02-01: no frame for lake_town/street_night",
   "v2-02-02: no frame for lake_town/window_night",
-  "v2-02-03: no frame for girl_room/wide_dusk",
-  "v2-02-07: no frame for girl_room/doorway_dawn_packed",
-  "v2-02-08: no frame for girl_room/console_dawn",
   "v2-02-09: no frame for lake_town/driveway_dawn_car0",
   "v2-02-10: no frame for lake_town/driveway_dawn_car1",
   "v2-02-11: no frame for lake_town/drone_dawn",
-  "v2-02-13: no frame for girl_room/window_dawn",
   "v2-04-05: no frame for lake_town/vigil_night",
-  "v2-04-06: no frame for girl_room/wide_dusk",
   "v2-05-03: no clip out/gfx3/v2-05-03.mp4",
   "v2-05-04: no clip out/gfx3/v2-05-04.mp4",
   "v2-06-11: no clip out/gfx3/v2-06-11.mp4",

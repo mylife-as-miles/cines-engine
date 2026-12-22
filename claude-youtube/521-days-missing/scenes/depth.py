@@ -58,6 +58,25 @@ print(f"DEPTH {stage} built in {time.time() - t0:.0f} s", flush=True)
 sc, layer = bpy.context.scene, bpy.context.view_layer
 
 
+class View:
+    """The same module or operator group, with one thing of our own in it."""
+    def __init__(self, inner, **own): self.__dict__.update(own, _inner=inner)
+    def __getattr__(self, k): return getattr(self._inner, k)
+
+
+def press(*args, **kw):
+    """The render call itself: desert_road, gamer_room and girl_room call it directly and never come past setkit.render."""
+    if START: sc.camera.data.clip_start = START
+    if TODO is None: return bpy.ops.render.render(*args, **kw)
+    TODO()
+    raise Done
+
+
+view = View(bpy, ops=View(bpy.ops, render=View(bpy.ops.render, render=press)))
+for m in list(sys.modules.values()):
+    if getattr(m, "bpy", None) is bpy and (m is sk or (getattr(m, "__file__", None) or "").startswith(os.path.join(HERE, "stages"))): m.bpy = view
+
+
 def volume_only(o):
     m = o.active_material
     if o.type != "MESH" or m is None or m.node_tree is None:
@@ -144,6 +163,7 @@ for n in cams:
         TODO = lambda: shape(path, W, H, box)
         try: picture(path + ".png")
         except Done: pass
+        else: raise RuntimeError("this stage made its picture without a render call: no depth")
         finally: TODO = None
 
     START = None

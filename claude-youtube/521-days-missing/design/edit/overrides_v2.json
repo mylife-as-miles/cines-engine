@@ -267,9 +267,28 @@
  "v2-08-08": {
   "reveal": {
    "file": "out/stages/desert_road/color_stop_word_graded.png",
-   "at": "08.05@0.5282",
-   "dur": 0.9,
-   "instead": true
+   "dur": 0.6,
+   "instead": true,
+   "parts": [
+    {
+     "box": [
+      0,
+      0,
+      0.567,
+      1
+     ],
+     "at": "08.05+3.72"
+    },
+    {
+     "box": [
+      0.567,
+      0,
+      1,
+      1
+     ],
+     "at": "08.05+4.64"
+    }
+   ]
   }
  },
  "v2-08-09": {

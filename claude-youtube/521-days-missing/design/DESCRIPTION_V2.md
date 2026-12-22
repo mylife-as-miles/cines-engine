@@ -34,7 +34,7 @@ Local reporting on the federal complaint, and public statements by the family an
 HOW IT WAS MADE
 The rooms, the streets and the people are computer-made. Nobody in them is a picture of a real person. The articles on screen are written for this film from what was really published.
 Land heights: Terrain Tiles, Mapzen. Rivers and borders: Natural Earth.
-Music: written for this film, played with MuseScore_General. Typeface: Archivo.
+Music: written for this film, played with MuseScore_General. Sounds: made for this film with Stable Audio and earshot. Typeface: Archivo.
 
 False Floor, by Osita Miles
 ```
@@ -48,6 +48,7 @@ False Floor, by Osita Miles
 | Open the help links | A wrong number is worse than none | The numbers were confirmed on the organisations' own pages by search on 22 December 2026 |
 | No link that carries the girl's name or her home town | The FBI field office's own release and most news addresses do; none of them is linked here | Done |
 | YouTube's question about altered or synthetic content | The scenes and the narrator's voice are computer-made and the story is real, so answer yes | The author's, at upload |
+| The narrator's voice | It is computer-made (Kokoro). The draft above says so only for the rooms and people; add a line if you want it said there too | The author's decision |
 | Comments | Names of children will be posted; hold comments for review and block the names | The author's, at upload |
 
 Nothing here is on screen: the film carries no labels and no source credits.
