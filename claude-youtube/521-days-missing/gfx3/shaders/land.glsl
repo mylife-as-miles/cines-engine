@@ -74,7 +74,7 @@ void main(){
   vec3 C=A*(blue*mix(.55,1.,ao)+warm*lit*mix(.7,1.,ao)); 
   if(lampK>0.){ float q=texture(lamps,wu).r*wk, g=.35+1.3*nz(p*.9)*nz(p*.37+.2)*2.; C+=lampK*(vec3(1.7,1.02,.42)*q*q*g*4.+vec3(1.,.55,.20)*q*.35); }
   // water: sky in it, sun on it
-  if(w>.01){ vec2 q=p*.9+time*.05; vec3 n=normalize(vec3((nz(q)-.5)*.06,(nz(q+.37)-.5)*.06,1.)); vec3 R=reflect(-V,n);
+  if(w>.01){ A=mix(A,l*vec3(.42,1.05,1.55)+vec3(.004,.016,.03),.55); vec2 q=p*.9+time*.05; vec3 n=normalize(vec3((nz(q)-.5)*.06,(nz(q+.37)-.5)*.06,1.)); vec3 R=reflect(-V,n);
     float F=.03+.97*pow(1.-max(0.,dot(V,n)),5.); vec3 wcOl=A*mix(vec3(.5,.62,.8)+.9*vec3(1.2,1.,.75)*sun.z*sh,vec3(.10,.16,.34),night);
     vec3 W=mix(wcOl,sky(vec3(R.xy,abs(R.z))),F*.8)+mix(vec3(3.2,2.1,1.1),vec3(.5,.7,1.2),night)*pow(max(0.,dot(R,sun)),90.)*sh; C=mix(C,W,w);}
   // the raised state: its cut side shows layers of earth, lit from the seam below

@@ -44,16 +44,15 @@ def make(shot, g, dur):
             return (lambda im: standard(im, cam, (*HUNT, h), "HUNTINGTON", a, out((t - 2.9) / .5))) if a > 0 else None
         return dict(hdr=g.frame(draw, t, sub, .38), over=pinned(t), finish=dict(glow=.09))
     def drove(t, sub):
-        """Prosecutors say he drove from Oregon to Utah. A light leaves Oregon and Utah answers it. No road is drawn."""
+        """Prosecutors say he drove from Oregon to Utah. Oregon dims behind us and Utah lights up ahead. The route is not known, so no line joins the two."""
         at = Track((0, (-150., 5., 0)), (1.9, (40., -120., 0)), (3.5, (215., -360., 0)), (dur, (232., -402., 0)))
         logd = Track((0, np.log(330.)), (1.9, np.log(560.)), (3.5, np.log(960.)), (dur, np.log(1090.)))
         head = Track((0, -66.), (1.9, -46.), (3.5, -20.), (dur, -13.)); pitch = Track((0, 24.), (1.9, 33.), (3.5, 45.), (dur, 47.)); roll = Track((0, 6.), (1.9, -3.), (3.5, 0.), (dur, 0.))
-        a, b, c = HUNT, np.array([-20., -20.]), np.array([120., -205.]); u = np.linspace(0, 1, 17)[:, None]; path = (1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * c
         def draw(fbo, t, j):
-            d = float(np.exp(logd(t))); cam = Camera(at(t), d, head(t), pitch(t), 40, roll(t)); rel = mixf(5., 15., cl((d - 250) / 700)); hd = io((t - .25) / 2.35, 1.7); hit = ss(2.45, 2.75, t)
-            L.draw(fbo, cam, t, j, rel, A=(.9 * (1 - .65 * ss(1.6, 3., t)), 1, 9 * (1 - ss(.3, 2.2, t)), .10 * (1 - ss(.5, 2.4, t))), B=(1.05 * hit, io((t - 2.5) / 1.3, 2), 34 * io((t - 2.7) / 1.3, 2.4), .20 * ss(2.8, 3.6, t)),
+            d = float(np.exp(logd(t))); cam = Camera(at(t), d, head(t), pitch(t), 40, roll(t)); rel = mixf(5., 15., cl((d - 250) / 700)); hit = ss(2.45, 2.75, t)
+            L.draw(fbo, cam, t, j, rel, A=(.9 * (1 - .65 * ss(1.6, 3., t)), 1, 0, .10 * (1 - ss(.5, 2.4, t))), B=(1.05 * hit, io((t - 2.5) / 1.3, 2), 34 * io((t - 2.7) / 1.3, 2.4), .20 * ss(2.8, 3.6, t)),
                    words=[dict(n=1, at=UT + (0, 6), half=150, turn=-4, a=ss(3.1, 3.35, t), **{"in": io((t - 3.05) / .6, 2)})],
-                   trace=path, trace_k=(hd, max(1.0, d * .0024), 1.0 * (1 - ss(2.7, 3.6, t))), haze=.0011, cloud=.9 * ss(300, 520, d), zc=(26., 66.), exposure=.60, hole=(*(at(t)[:2] + (30, 10)), 300. + d * .12, 0), space=ss(500, 1000, d))
+                   haze=.0011, cloud=.9 * ss(300, 520, d), zc=(26., 42.), exposure=.60, hole=(*(at(t)[:2] + (30, 10)), 300. + d * .12, 0), space=ss(500, 1000, d))
         return dict(hdr=g.frame(draw, t, sub, .38), finish=dict(glow=.09))
 
     def tip(t, sub):
@@ -64,7 +63,7 @@ def make(shot, g, dur):
         def draw(fbo, t, j):
             d = float(np.exp(logd(t))); cam = Camera(at(t), d, head(t), pitch(t), 38, roll(t)); rel = mixf(6., 15., cl((d - 300) / 900)); u = out((t - .25) / 1.7, 2.4); beat = .5 + .5 * np.cos(max(0, t - 1.5) * 4.6)
             L.draw(fbo, cam, t, j, rel, A=(.75 * ss(.05, .3, t), 1, 0, .05), colA=(.20, .55, 1.0), words=[dict(n=0, at=OR + (-30, -40), half=190, turn=2, a=.9 * ss(.1, .4, t) * (1 - ss(1.2, 1.7, t)))],
-                   pin=(zc, 0, 1), ring=(mixf(520., 88., u), mixf(26., 4.2, u), .75 * ss(.15, .5, t), .42 * ss(1.0, 1.9, t) * (.75 + .25 * beat)), haze=.0010, cloud=.85 * ss(420, 800, d), zc=(26., 66.), exposure=.80,
+                   pin=(zc, 0, 1), ring=(mixf(520., 88., u), mixf(26., 4.2, u), .75 * ss(.15, .5, t), .42 * ss(1.0, 1.9, t) * (.75 + .25 * beat)), haze=.0010, cloud=.85 * ss(420, 800, d), zc=(26., 42.), exposure=.80,
                    hole=(*zc, 330., 0), space=ss(300, 900, d), night=1.0)
         return dict(hdr=g.frame(draw, t, sub, .38), finish=dict(glow=.13))
     return {"v2-03-03": broad, "v2-03-04": drove, "v2-06-11": tip}[shot]
@@ -87,7 +86,7 @@ def make_open(shot, g, dur):
         ph = u * SW + .06; el = np.sin(2 * np.pi * (ph + .10)); settle = ss(LAND - .55, LAND + .15, t); el = mixf(el, .30, settle)
         az = np.radians(mixf(95 + 170 * ((ph + .10) % .5) * 2, 248., settle)); e = np.radians(mixf(9, 38, max(0, el))); sun = np.array([np.sin(az) * np.cos(e), np.cos(az) * np.cos(e), np.sin(e)])
         nt = 1 - ss(-.28, .30, el); sn = S(D); L.say(0, str(int(round(D)))); hit = ss(4.0, 4.1, t); bump = np.exp(-max(0, t - LAND) * 7) * (t >= LAND)
-        L.draw(fbo, cam, t * mixf(26, 1, settle), j, rel, season=(*sn, 0), sun=sun, sh_k=.85 * settle, night=.80 * nt, lamps=1.25 * nt ** 1.5 + .35 * settle, haze=.0011, cloud=.8 * ss(330, 620, d), zc=(26., 66.), exposure=.60 + .22 * nt,
+        L.draw(fbo, cam, t * mixf(26, 1, settle), j, rel, season=(*sn, 0), sun=sun, sh_k=.85 * settle, night=.80 * nt, lamps=1.25 * nt ** 1.5 + .35 * settle, haze=.0011, cloud=.8 * ss(330, 620, d), zc=(26., 42.), exposure=.60 + .22 * nt,
                B=(1.15 * ss(LAND - .1, LAND + .5, t), io((t - LAND + .1) / 1.1, 2), 12 * io((t - LAND) / 1.2, 2), 0), colB=(1.0, .50, .62), hole=(150., -330., 330., 0.), space=ss(420, 900, d),
                words=[dict(n=0, at=C0 + (62, 0), half=mixf(100, 205, ss(.2, LAND, t)) * (.62 if D < 99.5 and D >= 9.5 else .34 if D < 9.5 else 1) * (1 + .05 * bump), turn=-3, a=ss(.25, .45, t)),
                       dict(n=1, at=C0 + (66, -150), half=140, turn=-3, a=hit, **{"in": io((t - 4.0) / .4, 2)})])

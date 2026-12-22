@@ -11,8 +11,8 @@ in vec2 uv; out vec4 o;
 void main(){ vec2 q=uv*2.-1.; vec3 d=normalize(fwd*lens+rt*q.x*aspect+upv*q.y); vec3 c=sky(vec3(d.xy,abs(d.z))); float dn=smoothstep(.02,-.12,d.z); c=mix(c,vec3(.012,.022,.075),space*max(dn,smoothstep(.0,.5,d.z)*.8)); o=vec4(c*exposure,1.); }
 #endif
 #ifdef CLOUDV
-in vec2 g; out vec3 pos; flat out float lay; uniform float z0, z1; uniform int layers;
-void main(){ float k=(float(gl_InstanceID)+.5)/float(layers); lay=eye.z>mix(z0,z1,.5)?k:1.-k; vec2 p=focus+g*size; pos=vec3(p,mix(z0,z1,lay)); float d=length(p-focus); gl_Position=cam*vec4(p,pos.z-d*d*curv,1.); }
+in vec2 g; out vec3 pos; flat out float lay; uniform float z0, z1, slip; uniform int layers;   // slip: each moment moves the whole stack by part of one step, so the sheets melt together
+void main(){ float k=(float(gl_InstanceID)+.5)/float(layers); lay=eye.z>mix(z0,z1,.5)?k:1.-k; vec2 p=focus+g*size; pos=vec3(p,mix(z0,z1,lay+slip/float(layers))); float d=length(p-focus); gl_Position=cam*vec4(p,pos.z-d*d*curv,1.); }
 #endif
 #ifdef BAKE
 in vec2 uv; out vec4 o; uniform float lay0;

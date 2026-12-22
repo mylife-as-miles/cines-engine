@@ -190,5 +190,5 @@ class Land:
         s.vland.render(moderngl.TRIANGLES)
         if cloud > 0:
             q = s.cldp; s.bind(q, {"noiseT": s.T["noiseT"], "cloudT": s.cloudT}); q["cam"].write(M); c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; fbo.depth_mask = False
-            s.put(q, focus=fo, z0=zc[0], z1=zc[1], layers=s.CL, size=1500.0, hole=hole or (0, 0, 0, 0), **com); s.vcld.render(moderngl.TRIANGLES, instances=s.CL)
+            s.put(q, focus=fo, z0=zc[0], z1=zc[1], layers=s.CL, slip=(jit[0] * g.w / 2), size=1500.0, hole=hole or (0, 0, 0, 0), **com); s.vcld.render(moderngl.TRIANGLES, instances=s.CL)
             c.disable(moderngl.BLEND); fbo.depth_mask = True
