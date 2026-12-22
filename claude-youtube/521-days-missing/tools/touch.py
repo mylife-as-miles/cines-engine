@@ -10,6 +10,10 @@ of the same cable over a kink), matched in brightness to what is around it.
 render makes of strands its locks and its shine back, from <camera>.hair.png (scenes/hair_layer.py): all of the hair times `dark` and
 `tint`, each lock between the two `streak` factors, and `sheen` of a lamp of colour `light`. "box": [x0, y0, x1, y1] (pixels) for one
 head of several, "soft": pixels of blur on the layer for a head that is out of focus.
+{"haze": 0.6, "box": [x0, y0, x1, y1], "gain": 1.3} takes a share of the smooth veil away that a lamp's haze lays over a figure (estimated for
+each row from the darkest parts of the box) and gives the rest its brightness back.
+{"ring": 90, "over": 5}: within that many pixels of a figure, whatever differs from the second render without the figure (single hairs, a soft
+edge) is replaced by it, so that nothing of the figure stays on the wall when the camera moves (tools/dolly.py). The outline itself ("from" 2.5 pixels) is left as it is. Needs the depth passes.
 The untouched render is kept as .<camera>.untouched.png and is always the starting point, so the
 tool can be run again; a picture rendered anew afterwards is taken as the new starting point. Then the film's grade.
 """
@@ -33,6 +37,24 @@ for name in sys.argv[1:] or plan:
             m, tone, shine = a[..., 2:3], a[..., 1:2] / np.maximum(a[..., 2:3], .02), a[..., :1]; lo, hi = np.percentile(tone[m > .9], [3, 97]); s0, s1 = o.get("streak", [.5, 1.4])
             lin = (im / 255) ** 2.2; k = np.clip((tone - lo) / (hi - lo), 0, 1); rgb = lambda c: np.float32(c)[::-1]
             lin = lin * (1 - m + m * o.get("dark", 1) * (s0 + (s1 - s0) * k) * rgb(o.get("tint", [1, 1, 1]))) + shine * o.get("sheen", 0) * rgb(o.get("light", [1, .8, .5]))
+            im = np.clip(lin, 0, 1) ** (1 / 2.2) * 255; continue
+        if "ring" in t:                                             # loose hair that the depth does not know would stay behind when the camera moves
+            sys.path.insert(0, str(ROOT / "tools")); import dolly as D
+            z = D.depth(pic.parent, cam); got = D.back(pic.parent, cam, z)
+            if got is None: print("no second render yet:", name); continue
+            bp, bz, bs = got; W, wb = D.inv(z), D.inv(bz); fig = (bs > 0) & (W * bs > 1); fit = lambda a: cv2.resize(a.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+            same = fit((bz > 0) & ~fig & (np.abs(W - wb) < .012 * np.maximum(W, wb))); b = cv2.cvtColor(bp, cv2.COLOR_RGB2BGR).astype(np.float32)
+            d = cv2.distanceTransform((~fit(fig)).astype(np.uint8), cv2.DIST_L2, 5); g = (same & (d > 16)).astype(np.float32)
+            off = cv2.GaussianBlur((im - b) * g[..., None], (0, 0), 20) / np.maximum(cv2.GaussianBlur(g, (0, 0), 20), .02)[..., None]; b += np.clip(off, -20, 20)
+            e = cv2.dilate(np.abs(cv2.GaussianBlur(im - b, (0, 0), .8)).max(2), np.ones((5, 5), np.uint8)); lim = t.get("over", 5)
+            k = cv2.GaussianBlur((same & (d < t["ring"]) & (e > lim)).astype(np.float32), (0, 0), 1.2) * same * np.clip((d - t.get("from", 2.5)) / 2.5, 0, 1)
+            print("ring", name, int((k > .5).sum()), "pixels"); im += k[..., None] * (b - im); continue
+        if "haze" in t:                                             # a lamp's haze that lies on a figure like a veil: its smooth part is taken away
+            x0, y0, x1, y1 = t["box"]; f = t.get("soft", 12); lin = (im / 255) ** 2.2; row = np.zeros((h, 3), np.float32); r = t.get("win", 60)
+            for q in range(y0, y1): row[q] = np.percentile(lin[max(0, q - r):q + r, x0:x1].reshape(-1, 3)[::7], 4, axis=0)
+            row[:y0], row[y1:] = row[y0], row[y1 - 1]; row = cv2.GaussianBlur(row.reshape(h, 1, 3), (1, 2 * int(r * 1.4) + 1), sigmaX=.1, sigmaY=r * .7).reshape(h, 3)
+            k = np.clip(np.minimum(np.minimum(xx - x0, x1 - xx), np.minimum(yy - y0, y1 - yy)) / f + 1, 0, 1)[..., None]
+            lin = lin * (1 - k) + k * np.maximum(lin - t["haze"] * row[:, None], 0) * np.float32(np.broadcast_to(t.get("gain", 1), 3))[::-1]
             im = np.clip(lin, 0, 1) ** (1 / 2.2) * 255; continue
         (cx, cy), (rx, ry), a = t["at"], t["r"], np.radians(t.get("rot", 0)); dx, dy = xx - cx, yy - cy
         d = np.hypot((dx * np.cos(a) + dy * np.sin(a)) / rx, (dy * np.cos(a) - dx * np.sin(a)) / ry)

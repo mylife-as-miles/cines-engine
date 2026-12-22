@@ -1,4 +1,7 @@
 {
+ "call_room/blinds": [
+  {"haze": 0.75, "box": [1352, 125, 1642, 1000], "gain": 1.32}
+ ],
   "call_room/over": [
     {"hair": {"streak": [0.7, 1.5], "soft": 2.2}}
   ],
@@ -6,7 +9,8 @@
     {"at": [174, 628], "r": [18, 21], "rot": 0, "heal": [42, 12.5]}
   ],
   "gamer_room/parent_call": [
-    {"hair": {"dark": 0.62, "tint": [1, 0.88, 0.74], "streak": [0.45, 1.35], "sheen": 0.065, "light": [1, 0.62, 0.3]}}
+    {"hair": {"dark": 0.62, "tint": [1, 0.88, 0.74], "streak": [0.45, 1.35], "sheen": 0.065, "light": [1, 0.62, 0.3]}},
+    {"ring": 90, "over": 5}
   ],
   "gamer_room/parent": [
     {"hair": {"dark": 0.5, "tint": [1, 0.84, 0.68], "streak": [0.42, 1.4], "sheen": 0.05, "light": [1, 0.62, 0.3]}}
