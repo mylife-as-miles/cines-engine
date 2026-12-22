@@ -2,8 +2,8 @@
  "basement_room/call":       {"arc": 4, "dolly": 6, "hold": [0.42, 0.74]},
  "basement_room/call_wide":  {"arc": 3.5, "dolly": 6, "hold": [0.42, 0.62]},
  "basement_room/wall":       {"arc": -4, "dolly": 8, "hold": [0.47, 0.5]},
- "call_room/wide":           {"arc": 3.5, "dolly": 7, "hold": [0.5, 0.42]},
- "call_room/listen":         {"arc": -3, "dolly": 6, "hold": [0.55, 0.45]},
+ "call_room/wide":           {"arc": 3.5, "dolly": 7, "hold": [0.5, 0.42], "near": 4.5},
+ "call_room/listen":         {"arc": -3, "dolly": 6, "hold": [0.55, 0.45], "near": 4},
  "call_room/over":           {"arc": 3, "dolly": 5, "hold": [0.47, 0.6]},
  "call_room/speaker_unlit":  {"arc": 5, "dolly": 6, "hold": [0.47, 0.63]},
 

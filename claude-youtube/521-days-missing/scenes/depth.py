@@ -19,7 +19,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (os.path.join(HERE, "..", "..", "noir-kit"), HERE, os.path.join(HERE, "stages")):
     sys.path.insert(0, p)
-try: open("/proc/self/autogroup", "w").write("-2"); open("/proc/self/oom_score_adj", "w").write("800")      # after the finals; first to go if memory runs out
+try: open("/proc/self/oom_score_adj", "w").write("800")                       # first to go if memory runs out
 except OSError: pass
 import bpy  # noqa: E402
 
@@ -99,13 +99,24 @@ def shape(path, W, H, border=None):
     r.resolution_x, r.resolution_y, r.resolution_percentage, r.filepath = W, H, 100, path
     s = r.image_settings; s.media_type = "MULTI_LAYER_IMAGE"; s.file_format = "OPEN_EXR_MULTILAYER"; s.color_depth = "32"; s.exr_codec = "ZIP"
     frame_only(border)
+    groups = [g.name for g in layer.lightgroups]                                 # one picture for each of them, at this size, is gigabytes
+    for g in groups: layer.lightgroups.remove(layer.lightgroups[g])
     t = time.time(); bpy.ops.render.render(write_still=True); print(f"DEPTH {os.path.basename(path)} {W}x{H} {time.time() - t:.1f} s", flush=True)
     frame_only(None)
+    for g in groups: layer.lightgroups.add(name=g)
     for k, v in im: setattr(s, k, v)
     for o, k, v in keep: setattr(o, k, v)
     for o in haze: o.visible_camera = True
     for l, e in lamps: l.energy = e
     for f in undo: f()
+
+
+def forget():
+    """A stage that mixes its picture from light layers keeps the last ones; another camera start needs new ones."""
+    for m in list(sys.modules.values()):
+        if (getattr(m, "__file__", None) or "").startswith(os.path.join(HERE, "stages")):
+            if isinstance(getattr(m, "CACHE", None), dict): m.CACHE.clear()
+            if isinstance(getattr(m, "S", None), dict): m.S.pop("layers", None)
 
 
 def frame_only(b):
@@ -124,7 +135,7 @@ for n in cams:
     cam["stage_camera"] = n
     optics = sk.plate_optics(n, sc, (W, H))
     optics["blur"] = bool(cam.data.dof.use_dof)
-    picture = lambda p: sk.render(p, int(opt("--spp", 24)), tuple(int(v) for v in opt("--final", "1600x900").split("x")), exposure=c.get("exposure", getattr(mod, "EXPOSURE", -2.0)),
+    picture = lambda p: sk.render(p, int(opt("--spp", 16)), tuple(int(v) for v in opt("--final", "1440x810").split("x")), exposure=c.get("exposure", getattr(mod, "EXPOSURE", -2.0)),
                                   noise_threshold=float(c.get("noise_threshold", getattr(mod, "NOISE_THRESHOLD", None)) or 0.03))
 
     def shapes(path, box=None):
@@ -150,8 +161,8 @@ for n in cams:
         q["n"], START, t = i, q["start"], time.time()
         shapes(os.path.join(OUT, f".{n}.back{i}.depth.exr"), q["box"])
         p = os.path.join(OUT, f"{n}.back{i}.png")
-        frame_only(q["box"]); picture(p)
-        frame_only(None)
+        forget(); frame_only(q["box"]); picture(p)
+        frame_only(None); forget()
         big = p.replace(".png", ".big.png")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-vf", f"scale={W // 2}:{H // 2}:flags=lanczos,unsharp=5:5:0.35:5:5:0", "-pix_fmt", "rgb24", big], check=True); os.replace(big, p)
         print(f"BACK {stage}/{n} strip {i} from {q['start']} m on, {time.time() - t:.0f} s", flush=True)

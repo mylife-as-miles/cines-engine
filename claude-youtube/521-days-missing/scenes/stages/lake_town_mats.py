@@ -253,9 +253,9 @@ SKYS = {
     # a clear night with the moon up: violet-blue overhead, bluer and lighter low down, so roofs stand dark on it
     "night": dict(zenith=(0.020, 0.0175, 0.080), mid=(0.042, 0.043, 0.170), horizon=(0.092, 0.106, 0.290), top=0.80, glow_az=-62.0,
                   glow=(0.045, 0.045, 0.100), glow_w=80.0, glow_h=0.45, cloud=(0.085, 0.085, 0.215), cloud_k=0.35, fill=(0.034, 0.044, 0.095)),
-    # first light: blue-violet overhead, then mauve, then rose and peach low down, all the way round, warmest in the east
-    "dawn": dict(zenith=(0.120, 0.200, 0.520), mid=(0.420, 0.240, 0.500), horizon=(1.100, 0.360, 0.330), top=0.62, glow_az=88.0,
-                 glow=(0.300, 0.200, 0.020), glow_w=120.0, glow_h=0.35, cloud=(1.350, 0.480, 0.340), cloud_k=0.65, fill=(0.120, 0.180, 0.330)),
+    # first sun: peach low down all the way round, then rose, then a clear pale blue; what it gives to the shade is blue
+    "dawn": dict(zenith=(0.115, 0.310, 1.100), mid=(0.250, 0.550, 1.400), horizon=(2.700, 1.000, 0.390), top=0.33, glow_az=125.0,
+                 glow=(0.600, 0.350, 0.060), glow_w=120.0, glow_h=0.35, cloud=(3.200, 1.150, 0.560), cloud_k=0.70, fill=(0.220, 0.280, 0.450), diffuse=0.10),
 }
 
 
@@ -349,6 +349,12 @@ def build_world(world, time):
             f = _math(nt, "MULTIPLY", f, _n(nt, "ShaderNodeLightPath").outputs["Is Camera Ray"])
             sky_ = _mix(nt, f, sky_, _mix(nt, cs.outputs[1], (0.55, 0.68, 1.0), (1.0, 0.86, 0.72)))
         sky = sky_
+    if "diffuse" in SKYS[time]:                                    # bounced light sees little of the painted sky itself
+        k = _mixf(nt, _n(nt, "ShaderNodeLightPath").outputs["Is Diffuse Ray"], 1.0, SKYS[time]["diffuse"])
+        dm = _n(nt, "ShaderNodeVectorMath", operation="SCALE")
+        _link(nt, sky, dm.inputs[0])
+        _link(nt, k, dm.inputs["Scale"])
+        sky = dm.outputs[0]
     # what the sky gives to the shade: a blue fill on top of what is seen, for bounced light only
     lift = _n(nt, "ShaderNodeMix", data_type="RGBA", blend_type="ADD")
     _link(nt, _n(nt, "ShaderNodeLightPath").outputs["Is Diffuse Ray"], [i for i in lift.inputs if i.name == "Factor" and i.type == "VALUE"][0])
@@ -362,7 +368,7 @@ def build_world(world, time):
 # ---------------------------------------------------------------- aerial haze toward the sky colour
 # k: the most it may cover; dd: the even haze's length (m); rho, H: the ground layer's density (1/m) and height (m)
 HAZE = {"night": dict(k=0.74, d0=18.0, dd=6500.0, rho=1 / 420.0, H=9.0, tint=(0.62, 0.64, 0.86)),
-        "dawn": dict(k=0.90, d0=25.0, dd=7000.0, rho=1 / 900.0, H=38.0, tint=(0.60, 0.66, 1.02))}
+        "dawn": dict(k=0.90, d0=60.0, dd=9000.0, rho=1 / 1500.0, H=38.0, tint=(0.20, 0.46, 1.30))}
 
 
 def haze_wrap(m, time):

@@ -21,13 +21,16 @@ Cameras (V2 beats):
   drone     dawn. High over the roofs toward the canyon mouth, the river running down through the town with the sky in it,
             a small grey quadcopter crossing (v2-02-11)
   Aliases for naming finals: porch_night, street_night, window_night, driveway_dawn, vigil_night, drone_dawn.
+  street_night_word  the street camera with the chapter's title standing on the wet road as solid letters: GOODNIGHT, and
+            small before it MAY 29, 2025 and UTAH (lake_town_words.py). Nothing else changes, so the edit can wipe
+            from the plain picture to this one.
 
     TIME=night <bpy python> -I scenes/shoot.py -- lake_town porch_night,street_night out/stages/lake_town/color.png --res 1600x900 --spp 24 --noise-threshold 0.03 --deliver 1920x1080
     TIME=dawn CAR=1 <bpy python> -I scenes/shoot.py -- lake_town driveway_dawn out/stages/lake_town/color_driveway_dawn_car1.png ...
 
 Files: lake_town_geo.py (mesh tools), lake_town_mats.py (materials, sky, haze), lake_town_house.py (the family house),
 lake_town_set.py (the home lot, streets, neighbours, range), lake_town_yard.py (the jacket), lake_town_vigil.py,
-lake_town_aerial.py (the town from the air, the quadcopter), lake_town_cars.py. Only the sets that the asked cameras
+lake_town_aerial.py (the town from the air, the quadcopter), lake_town_cars.py, lake_town_words.py. Only the sets that the asked cameras
 see are built (shoot.py's camera argument), each in its own collection, shown per camera. A wrapper on setkit.render
 sets each camera's lens shift and light trims; a render_pre handler builds the sky. Seed fixed: CAR pairs register.
 """
@@ -74,12 +77,12 @@ CAMERAS = {
     "porch": _cam((9.95, -13.4, 1.05), -17.5, 25, shift_y=0.185, exposure=-0.20, time="night", beat="v2-01-01, v2-04-07"),
     "street": _cam((46.0, -18.6, 0.85), 286.0, 33, shift_y=0.125, exposure=-0.15, time="night", beat="v2-02-01"),
     "window": _cam((14.0, -19.5, 1.35), -27.5, 52, pitch=5.5, shift_y=0.055, focus_m=23.0, exposure=-0.30, time="night", beat="v2-02-02"),
-    "driveway": _cam((-1.6, -13.6, 1.38), -13.0, 24, shift_y=-0.11, exposure=-0.60, time="dawn", beat="v2-02-09, v2-02-10"),
+    "driveway": _cam((-1.6, -13.6, 1.38), -13.0, 24, shift_y=-0.11, exposure=-0.40, time="dawn", beat="v2-02-09, v2-02-10"),
     "vigil": dict(vigil.CAMERA, exposure=-0.75, time="night", beat="v2-04-05"),
-    "drone": dict(aerial.CAMERA, exposure=-0.60, time="dawn", beat="v2-02-11"),
+    "drone": dict(aerial.CAMERA, exposure=-0.45, time="dawn", beat="v2-02-11"),
 }
 for _n, _a in (("porch", "porch_night"), ("street", "street_night"), ("window", "window_night"),
-               ("driveway", "driveway_dawn"), ("vigil", "vigil_night"), ("drone", "drone_dawn")):
+               ("driveway", "driveway_dawn"), ("vigil", "vigil_night"), ("drone", "drone_dawn"), ("street", "street_night_word")):
     CAMERAS[_a] = CAMERAS[_n]
 
 # what each camera sees (collections), and its light trims (multipliers on the built powers)
@@ -97,17 +100,20 @@ TRIM = {
 }
 _BASE = {k: k for k in SHOW}
 _BASE.update({"porch_night": "porch", "street_night": "street", "window_night": "window", "driveway_dawn": "driveway",
-              "vigil_night": "vigil", "drone_dawn": "drone"})
+              "vigil_night": "vigil", "drone_dawn": "drone", "street_night_word": "street"})
+
+
+def asked():
+    """The camera names on shoot.py's command line ([] if that cannot be read)."""
+    try:
+        return sys.argv[sys.argv.index("--") + 2].split(",")
+    except (ValueError, IndexError):
+        return []
 
 
 def wanted():
-    """The cameras asked for on shoot.py's command line (all of them if that cannot be read)."""
-    try:
-        names = sys.argv[sys.argv.index("--") + 2].split(",")
-    except (ValueError, IndexError):
-        return set(SHOW)
-    got = {_BASE[n] for n in names if n in _BASE}
-    return got or set(SHOW)
+    """The cameras asked for, by their first names (all of them if the command line cannot be read)."""
+    return {_BASE[n] for n in asked() if n in _BASE} or set(SHOW)
 
 
 def which_camera():
@@ -139,9 +145,14 @@ def apply_camera(name):
     show = set(SHOW.get(name, ()))
     if CAR == "0":
         show.discard("suv")
+    if cam is not None and str(cam.get("stage_camera", "")).endswith("_word"):
+        show.add("word")
     for c in bpy.context.scene.collection.children:
         if c.name in ALL:
             c.hide_render = c.name not in show
+    sun = bpy.data.objects.get("first_light")
+    if sun is not None:
+        sun.rotation_euler = sun_rot(*SUN_AT.get(name, SUN["at"]))
     trim = TRIM.get(name, {})
     for li in g.LIGHTS:
         li["ob"].data.energy = li["power"] * trim.get(li["group"], 1.0)
@@ -163,7 +174,7 @@ def apply_camera(name):
     print(f"LAKE_TOWN camera {name} ({TIME}, CAR={CAR}): shows {sorted(show)}", flush=True)
 
 
-ALL = set().union(*SHOW.values())
+ALL = set().union(*SHOW.values()) | {"word"}
 
 
 def _pre(scene, *_):
@@ -186,16 +197,25 @@ def install_hook():
     sk.render = render
 
 
+# the first sun: azimuth and height in degrees, watts per square metre; the view from the air has its own, from the side
+SUN = dict(at=(137.0, 13.0), power=6.5, size=1.8)
+SUN_AT = {"drone": (188.0, 13.0)}
+
+
+def sun_rot(az, alt):
+    """The rotation of a sun lamp that shines from azimuth az (from north, clockwise) and height alt."""
+    return (math.radians(90.0 - alt), 0.0, math.radians(180.0 - az))
+
+
 def sky_lights():
-    """The moon, high in the south-west, behind the camera's left shoulder at the house (night); the first light, a wide
-    soft source low in the east (dawn)."""
+    """The moon, high in the south-west, behind the camera's left shoulder at the house (night); the first sun, low in the
+    south-east, raking the fronts and the ground (dawn)."""
     with g.into("sky_lights"):
         if TIME == "night":
             g.light("moon", "SUN", (0, 0, 60), 1.9, mt.MOON, "moon",
                     rot=(math.radians(52.0), 0.0, math.radians(-58.0)), size=0.6)
         else:
-            g.light("first_light", "SUN", (0, 0, 60), 4.2, mt.SUNRISE, "moon",
-                    rot=(math.radians(74.0), 0.0, math.radians(118.0)), size=1.6)
+            g.light("first_light", "SUN", (0, 0, 60), SUN["power"], mt.SUNRISE, "moon", rot=sun_rot(*SUN["at"]), size=SUN["size"])
 
 
 def build(cast=True):
@@ -225,6 +245,9 @@ def build(cast=True):
         st.build_poles()
         if "street" in want:
             st.parked(cars)
+        if any(n.endswith("_word") for n in asked()):
+            import lake_town_words
+            lake_town_words.build()
     if home or "drone" in want:
         with g.into("range"):
             st.build_range(erode=True)

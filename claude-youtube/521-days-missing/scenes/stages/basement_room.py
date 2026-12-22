@@ -307,6 +307,7 @@ def apply_camera(name):
     if close and not cl.OBJ:
         cl.build(st.blanket_world(*st.PHONE_LOCAL)[:2], st.OBJ, _light, _linked, GLOW_RGB, RAKE_RGB)
     cl.show(close)
+    mt.M["phone screen"].node_tree.nodes["corner_cut"].outputs[0].default_value = float(close)
     st.OBJ["blanket"].hide_render = close                  # (the close camera has it yarn by yarn)
     bpy.data.objects["phone"].rotation_euler.z = P_YAW + (math.radians(cl.HEAD) if close else 0.0)
     st.OBJ["phone_light"].data.energy, G["halo"].data.energy = 0.25 * spill, spill

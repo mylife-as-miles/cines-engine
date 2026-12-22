@@ -48,8 +48,6 @@ def free_gb(): return int(next(l for l in open("/proc/meminfo") if l.startswith(
 
 def run(minutes):
     t0 = time.time(); bpy = os.environ.get("BPY") or sys.exit("BPY is not set")
-    try: Path("/proc/self/autogroup").write_text("-6")                          # the finals go before everybody's small tests
-    except OSError: pass
     try: Path("/proc/self/oom_score_adj").write_text("-500")                    # if memory runs out, a small test goes, not a final
     except OSError: pass
     for p in entries("run"): p.rename(p.with_suffix(".wait")); print("again", show(p.with_suffix(".wait")), flush=True)
@@ -63,6 +61,8 @@ def run(minutes):
         w = entries()
         if not w: continue
         p = w[0].with_suffix(".run"); w[0].rename(p); d = json.loads(p.read_text()); t = time.time(); log = p.with_suffix(".log")
+        try: Path("/proc/self/autogroup").write_text("-3" if d.get("tool") else "-7")      # the pictures go before everybody's small tests; set anew each time, a job may have changed it for the whole line
+        except OSError: pass
         with open(log, "w") as f:
             r = subprocess.run([bpy, "-I", d.get("tool", "scenes/shoot.py"), "--", d["stage"], d["cam"], *([] if d.get("tool") else [d["out"]]), *d["opts"]], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env={**os.environ, **d["env"]})
         if r.returncode in (-9, 137) and d.get("again", 0) < 3:

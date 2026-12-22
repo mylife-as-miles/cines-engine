@@ -314,7 +314,8 @@ def _flush(name, size, bvhs, origin, direction, m, bevel=0.01, sink=0.5):
         return None
     p, nrm = hit
     nrm = nrm.normalized()
-    rot = Vector((1, 0, 0)).rotation_difference(nrm).to_euler()
+    y = Vector((0, 0, 1)).cross(nrm).normalized()                  # its long side stays level, whichever way the surface faces
+    rot = Matrix((nrm, y, nrm.cross(y))).transposed().to_euler()
     ob = _box(name, size, tuple(p + nrm * size[0] * (0.5 - sink)), m, bevel=bevel)
     ob.rotation_euler = rot
     return ob

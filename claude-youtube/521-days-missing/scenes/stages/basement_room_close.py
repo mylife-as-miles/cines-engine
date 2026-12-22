@@ -5,8 +5,8 @@ rendered, so no other frame changes. It is laid out in the picture's own floor p
 metres away from us, both from the middle of the display (the camera looks along the world's -Y: a = -X, b = -Y).
 
 The wool is the wool of basement_room_mats (same dye, pitch, twill and stripe), but here every yarn is modelled: 2.1 mm warp
-and weft going over two and under two, each with its own thickness, dye and twist, and loose fibres on top. The blanket's
-far edge is one fold; its other edges lie outside the frame."""
+and weft going over two and under two, each with its own path, thickness, dye and twist, and loose fibres on top. The
+blanket's far edge is one fold; its other edges lie outside the frame."""
 import math
 
 import numpy as np
@@ -20,7 +20,7 @@ END = 0.237                                        # from the display's centre t
 EDGE, TURN_R = 0.214, 0.0150                       # the far fold: how far away, its radius
 DISPLAY_Z, WOOL_Z = 0.0935, 0.0863                 # the glass (basement_room_set.DISPLAY_Z); the top of the yarns under the phone
 DISPLAY, BODY = (0.0690, 0.1490), (0.0750, 0.1550)
-RISE, ROUND = 0.19 * PITCH, 0.33 * PITCH           # a yarn's way up and down over the others; its own roundness
+RISE, ROUND = 0.17 * PITCH, 0.36 * PITCH           # a yarn's way up and down over the others; its own roundness
 OBJ = {}
 
 
@@ -65,6 +65,17 @@ def to_weave(a, b):
     return a * math.cos(h) + b * math.sin(h), -a * math.sin(h) + b * math.cos(h)
 
 
+def in_view(P, margin=0.03):
+    """Which plan points the camera sees."""
+    eye = np.array(camera((0.0, 0.0, DISPLAY_Z)))
+    eye = eye * (-1.0, -1.0, 1.0)                                          # back to the plan
+    f = (eye[1] - eye[0]) / np.linalg.norm(eye[1] - eye[0])
+    r = np.cross(f, (0.0, 0.0, 1.0)) / math.cos(math.asin(-f[2]))
+    q = P - eye[0]
+    d = q @ f
+    return (np.abs(q @ r / d * LENS / 36.0) < 0.5 + margin) & (np.abs(q @ np.cross(r, f) / d * LENS / 20.25) < 0.5 + margin)
+
+
 def to_plan(u, v):
     h = math.radians(HEAD + SQUARE)
     return u * math.cos(h) - v * math.sin(h), u * math.sin(h) + v * math.cos(h)
@@ -87,16 +98,23 @@ def _table(k, seed, lo, hi):
 
 def yarns(u, v):
     """The weave at (u, v): height below its highest point, whether the warp lies on top, the yarn's number, the place on it
-    (across: -0.5 to 0.5, along: in yarn widths)."""
+    (across: -0.5 to 0.5, along: in yarn widths). A yarn wanders, is thicker here and thinner there, swells where it lies on
+    top of the others and narrows where it dives."""
+    def sines(k, x, seed, a, b, slow=(0.55, 1.05), fast=(1.6, 2.4)):
+        return a * np.sin(x * _table(k, seed, *slow) + _table(k, seed + 1, 0, 6.28)) + b * np.sin(x * _table(k, seed + 2, *fast) + _table(k, seed + 3, 0, 6.28))
+
+    def way(x):                                                           # over two, under two
+        x = np.clip(1.25 * np.cos(0.5 * math.pi * x), -1.0, 1.0)
+        return x * (1.5 - 0.5 * x * x)
+
+    def body(f, k, x, up, seed):
+        half = _table(k, seed, 0.53, 0.60) * (1.0 + sines(k, x, seed + 70, 0.060, 0.035, (0.8, 1.5), (2.4, 3.6))) * (0.87 + 0.1755 * np.clip(0.5 + 0.5 * up, 0, 1))
+        return RISE * up + ROUND * np.sqrt(np.maximum(1 - (f / half) ** 2, 0.0)) * _table(k, seed + 2, 0.88, 1.08)
     s, t = u / PITCH, v / PITCH
+    s, t = s + sines(np.floor(s), t, 50, 0.050, 0.025), t + sines(np.floor(t), s, 60, 0.050, 0.025)
     i, j = np.floor(s), np.floor(t)
     fu, fv = s - i - 0.5, t - j - 0.5
-
-    def way(x):                                                           # over two, under two, flat on both
-        x = np.clip(1.7 * np.cos(0.5 * math.pi * x), -1.0, 1.0)
-        return RISE * x * (1.5 - 0.5 * x * x)
-    body = lambda f, k, a, b: ROUND * np.sqrt(np.maximum(1 - (f / _table(k, a, 0.53, 0.61)) ** 2, 0.0)) * _table(k, b, 0.90, 1.08)          # noqa: E731
-    zw, zf = way(t - 1.0 + i) + body(fu, i, 1, 3), way(s - 3.0 + j) + body(fv, j, 2, 4)
+    zw, zf = body(fu, i, t, way(t - 1.0 + i), 1), body(fv, j, s, way(s - 3.0 + j), 2)
     k = 0.15 * PITCH                                                      # felted: they run into each other a little
     d = np.clip(0.5 + 0.5 * (zw - zf) / k, 0.0, 1.0)
     z = zf + (zw - zf) * d + k * d * (1 - d)
@@ -180,12 +198,12 @@ def cloth(g, at):
     return _link(bpy.data.objects.new("wool_close", me))
 
 
-def fibres(g, at, per_mm2=1.35, seed=5):
-    """The nap: loose fibres lying on the yarns, most of them flat; none under the phone."""
+def fibres(g, at, per_mm2=1.2, seed=5):
+    """The nap: loose fibres lying on the yarns, most of them flat; none under the phone or outside the frame."""
     import bpy
     P, N, r = g["P"], g["N"], np.random.RandomState(seed)
     f = g["F"][r.randint(0, len(g["F"]), int(len(g["F"]) * (PITCH / STEPS * 1000) ** 2 * per_mm2)), 0]
-    f = f[(phone_distance(P[f, 0], P[f, 1]) > 0.0006) & (N[f, 2] > -0.2)]
+    f = f[(phone_distance(P[f, 0], P[f, 1]) > 0.0006) & (N[f, 2] > -0.2) & in_view(P[f])]
     root, nn, n = P[f] - N[f] * 0.00005, N[f], len(f)
     t = r.normal(size=(n, 3))
     t -= (t * nn).sum(1, keepdims=True) * nn
@@ -211,16 +229,22 @@ def wool(name="wool close", rgb=(0.500, 0.262, 0.058)):
     (u, end, red), (_top, hgt, dye), (across, along, nr) = att("cloth"), att("yarn"), att("place")
     uv = mt._comb(nt, mt._add(nt, u, 0.90), end, 0.0)
     c = lambda s: tuple(x * s for x in rgb)                                                             # noqa: E731
-    # the fibres of one yarn, drawn out along it at the angle of its twist
-    tw = mt._noise(nt, mt._comb(nt, mt._add(nt, across, mt._mul(nt, along, 0.30)), mt._mul(nt, along, 0.24), nr), 4.2, 4.0, 0.66)
-    nap = mt._noise(nt, uv, 900.0, 5.0, 0.75)
-    fleck = mt._noise(nt, uv, 1500.0, 2.0, 0.6, mapping=(1.0, 0.22, 1.0))
-    col = mt._mix(nt, dye, c(0.80), c(1.16))
-    col = mt._mix(nt, mt._maprange(nt, hgt, 0.58, 0.86, 0.60, 0.0), col, c(0.42))
-    col = mt._mix(nt, mt._maprange(nt, tw, 0.28, 0.47, 0.46, 0.0), col, c(0.50))
-    col = mt._mix(nt, mt._maprange(nt, tw, 0.50, 0.72, 0.0, 0.50), col, c(1.45))
-    col = mt._mix(nt, mt._maprange(nt, nap, 0.35, 0.68, 0.0, 0.32), col, c(1.42))
-    col = mt._mix(nt, mt._maprange(nt, fleck, 0.62, 0.72, 0.0, 0.45), col, c(0.34))
+    # round the yarn (-0.5 to 0.5): its two plies lie along it as a slow screw, its fibres at the same slant, drawn out long
+    turn = mt._mul(nt, mt._math(nt, "ARCSINE", mt._math(nt, "MINIMUM", mt._math(nt, "MAXIMUM", mt._mul(nt, across, 1.75), -0.98), 0.98)), 1 / math.pi)
+    loose = mt._mul(nt, mt._noise(nt, mt._comb(nt, mt._mul(nt, along, 0.5), nr, 0.0), 1.0, 1.0), 0.35)
+    ply = mt._add(nt, mt._add(nt, mt._mul(nt, along, 1 / 2.7), mt._mul(nt, nr, 3.1)), mt._math(nt, "SUBTRACT", loose, turn))
+    ply = mt._mul(nt, mt._math(nt, "ABSOLUTE", mt._math(nt, "SUBTRACT", mt._math(nt, "FRACT", mt._mul(nt, ply, 2.0)), 0.5)), 2.0)
+    ply = mt._mul(nt, mt._maprange(nt, ply, 0.40, 1.0, 0.0, 1.0, smooth=True), mt._maprange(nt, mt._noise(nt, mt._comb(nt, mt._mul(nt, along, 0.4), mt._add(nt, nr, 2.0), 0.0), 1.0, 1.0), 0.2, 0.8, 0.55, 1.09))
+    slant = mt._add(nt, mt._mul(nt, turn, 1.6), mt._mul(nt, along, 0.36))
+    strand = mt._noise(nt, mt._comb(nt, slant, mt._mul(nt, along, 0.20), nr), 6.0, 3.0, 0.62)
+    hair = mt._noise(nt, mt._comb(nt, mt._add(nt, slant, mt._mul(nt, mt._math(nt, "SINE", mt._add(nt, mt._mul(nt, along, 1.7), nr)), 0.10)), mt._mul(nt, along, 0.13), mt._add(nt, nr, 4.0)), 13.0, 2.0, 0.70)
+    col = mt._mix(nt, dye, c(0.82), c(1.18))
+    col = mt._mix(nt, mt._maprange(nt, hgt, 0.50, 0.84, 0.62, 0.0), col, c(0.40))
+    col = mt._mix(nt, mt._mul(nt, ply, 0.30), col, c(0.45))
+    col = mt._mix(nt, mt._maprange(nt, strand, 0.30, 0.50, 0.45, 0.0), col, c(0.52))
+    col = mt._mix(nt, mt._maprange(nt, strand, 0.52, 0.70, 0.0, 0.42), col, c(1.42))
+    col = mt._mix(nt, mt._maprange(nt, hair, 0.36, 0.50, 0.55, 0.0), col, c(0.42))
+    col = mt._mix(nt, mt._maprange(nt, hair, 0.53, 0.66, 0.0, 0.50), col, c(1.60))
     col = mt._mix(nt, mt._maprange(nt, mt._noise(nt, uv, 5.0, 5.0, 0.6), 0.35, 0.7, 0.0, 0.32), col, c(0.62))
     col = mt._mix(nt, mt._maprange(nt, mt._noise(nt, uv, 2.6, 5.0, 0.6, offset=(3.0, 1.0, 0.0)), 0.48, 0.70, 0.0, 0.40), col, (0.560, 0.370, 0.140))
     col = mt._mix(nt, red, col, mt._mix(nt, 1.0, col, tuple(q / w for q, w in zip(mt.RED, rgb)), blend="MULTIPLY"))
@@ -230,7 +254,7 @@ def wool(name="wool close", rgb=(0.500, 0.262, 0.058)):
     b.inputs["Sheen Weight"].default_value = 0.30
     b.inputs["Sheen Roughness"].default_value = 0.55
     mt._link(nt, mt._mix(nt, red, (0.95, 0.74, 0.40), (0.85, 0.36, 0.28)), b.inputs["Sheen Tint"])
-    mt._bump(nt, b, nap, 0.50, 0.00042, normal=mt._bump(nt, None, tw, 0.75, 0.00040))
+    mt._bump(nt, b, mt._add(nt, strand, mt._math(nt, "SUBTRACT", mt._mul(nt, hair, 0.55), mt._mul(nt, ply, 0.28))), 1.0, 0.00020)
     mt.cheap_bounce(m, (0.380, 0.192, 0.045))
     return m
 
@@ -272,7 +296,7 @@ def build(at, set_objects, light, linked, glow_rgb, key_rgb):
     e = _place(light("close_edge", "AREA", (0, 0, 0), glow_rgb, shape="RECTANGLE", size=0.80, size_y=0.10), at, (-0.25, -0.40, 0.95), (0.0, 0.0, 0.09))
     linked(e, "receiver", "close band", band)
     s.visible_glossy = False
-    OBJ["lamps"] = {"key": (k, 170.0), "slab": (s, 6.0), "edge": (e, 0.8)}
+    OBJ["lamps"] = {"key": (k, 180.0), "slab": (s, 6.0), "edge": (e, 0.8)}
     # what the black glass mirrors: the window's two panes, on a card across the mirrored line of sight, short of the wall
     d = math.radians(DOWN)
     me = bpy.data.meshes.new("close_card")

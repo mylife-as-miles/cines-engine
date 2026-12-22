@@ -1,14 +1,17 @@
-"""lake_town from the air at first light: the town's blocks running west to the foot of the range and the canyon mouth, and
-a small plain grey quadcopter crossing between the camera and the roofs with one small cold strobe lit. The river comes
-out of the canyon and runs down a green strip through the town, the dawn sky lying in it. No readable person, sign, number or mark anywhere; the quadcopter is generic (no maker, no logo).
+"""lake_town from the air at first sun: close behind and just above a small plain grey quadcopter with one white strobe lit,
+flying toward the canyon mouth; under it, softer and far down, the town's blocks between big old trees, and the river that
+comes out of the canyon and runs down a green strip with the dawn sky in it. No readable person, sign, number or mark
+anywhere; the quadcopter is generic (no maker, no logo) and the town is invented: no street plan or landmark of a real place.
 
-Everything repeated is an instance: nine house designs, five trees, four cars. Lots, drives, fences, sheds, a school and a
-park break the grid the way a real small town does.
+Everything repeated is an instance: nine house designs (painted and roofed by chance from two weighted palettes), five
+trees, four cars. Lots, drives, fences, sheds, a school and parks break the grid, and bend() lays the whole of it on
+slow curves, so the streets follow the ground the way a real small town's do.
 """
 import math
 
 import bpy
 import numpy as np
+from mathutils import Vector
 
 import setkit as sk
 import lake_town_geo as g
@@ -17,15 +20,15 @@ import lake_town_set as st
 from lake_town_geo import Buf
 
 M = mt.M
-EYE = (141.0, -34.0, 58.0)
-AZ, PITCH, LENS = 273.0, -6.5, 28
+EYE = (141.0, -34.0, 70.0)
+AZ, PITCH, LENS = 270.0, -8.4, 24
 _a, _p = math.radians(AZ), math.radians(PITCH)
 FWD = np.array((math.sin(_a) * math.cos(_p), math.cos(_a) * math.cos(_p), math.sin(_p)))
 RIGHT = np.array((math.cos(_a), -math.sin(_a), 0.0))
 UP = np.cross(RIGHT, FWD)
-CAMERA = dict(loc=EYE, aim=tuple(np.array(EYE) + FWD * 50), lens=LENS, focus=None, fstop=8.0, clip_end=30000.0, shift_y=0.0)
-
-DRONE = dict(px=(590, 455), dist=4.4, heading=205.0, bank=7.0, pitch=-9.0)
+# the quadcopter: where its middle stands in a 1920 x 1080 frame, how far from the lens (m), where it flies, how it leans
+DRONE = dict(px=(1150, 690), dist=1.75, heading=257.0, bank=-6.0, pitch=-11.0)
+CAMERA = dict(loc=EYE, aim=tuple(np.array(EYE) + FWD * 50), lens=LENS, focus=None, focus_m=DRONE["dist"], fstop=3.2, clip_end=30000.0, shift_y=0.0)
 I0, I1, J0, J1 = -7, 1, -7, 7
 ROW = -2                                  # the row of blocks the river has to itself
 BRIDGES = (-1, -4)                        # the streets that cross it
@@ -36,7 +39,95 @@ def seen(x, y, pad=40.0):
     dx, dy = x - EYE[0], y - EYE[1]
     f = dx * FWD[0] + dy * FWD[1]
     r = dx * RIGHT[0] + dy * RIGHT[1]
-    return f > -20 and abs(r) < f * 0.68 + pad
+    return f > -20 and abs(r) < f * 0.80 + pad
+
+
+# ---------------------------------------------------------------- the town's paints and roofs, dealt by chance
+WALLS = (("#EDE6D8", 26), ("#D9CFBC", 12), ("#C3BCAE", 12), ("#CDB592", 11), ("#A9B39A", 11), ("#AFC0CC", 10), ("#E3D6B4", 7), ("#8FA0A8", 5),
+         ("#7C8B93", 2), ("#B98A6C", 2), ("#9C5B4C", 1), ("#D8B870", 1))
+ROOFS = (("#5C5750", 20), ("#4B5058", 18), ("#6E6156", 16), ("#7D7466", 12), ("#5A4A42", 12), ("#64706C", 7), ("#8A8478", 7), ("#7B5648", 5), ("#3E444C", 3))
+
+
+def _deal(nt, table, k, o):
+    """A colour from a weighted table by the object's own chance (k, o: a different draw for walls and for roofs)."""
+    r = mt._math(nt, "FRACT", mt._math(nt, "ADD", mt._math(nt, "MULTIPLY", mt._obj_random(nt), k), o))
+    n = mt._n(nt, "ShaderNodeValToRGB")
+    ra = n.color_ramp
+    ra.interpolation = "CONSTANT"
+    tot, at = float(sum(w for _, w in table)), 0.0
+    for i, (h, w) in enumerate(table):
+        e = ra.elements[i] if i < 2 else ra.elements.new(at / tot)
+        e.position, e.color = at / tot, (*mt.lin(h), 1.0)
+        at += w
+    mt._link(nt, r, n.inputs["Fac"])
+    return n.outputs["Color"]
+
+
+def wall_paint(name, k, o):
+    m, nt, b = mt._new(name)
+    w = mt._world(nt)
+    z = mt._xyz(nt, w)[2]
+    c = _deal(nt, WALLS, k, o)
+    c = mt._mix(nt, mt._maprange(nt, mt._noise(nt, w, 0.6, 5.0, 0.65), 0.35, 0.7, 0.0, 0.30), c, mt._mix(nt, 1.0, c, (0.62, 0.60, 0.58), blend="MULTIPLY"))
+    c = mt._mix(nt, mt._math(nt, "MULTIPLY", mt._lines(nt, z, 0.20, 0.012), 0.45), c, mt._mix(nt, 1.0, c, (0.35, 0.34, 0.36), blend="MULTIPLY"))
+    mt._link(nt, c, b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.75
+    return m
+
+
+def roof_shingle(name, k, o):
+    m, nt, b = mt._new(name)
+    tc = mt._n(nt, "ShaderNodeTexCoord").outputs["Object"]
+    x, y, z = mt._xyz(nt, tc)
+    cc = mt._n(nt, "ShaderNodeCombineXYZ")
+    mt._link(nt, mt._math(nt, "ADD", x, y), cc.inputs[0])
+    mt._link(nt, mt._math(nt, "MULTIPLY", z, 1.9), cc.inputs[1])
+    br = mt._n(nt, "ShaderNodeTexBrick")
+    br.offset = 0.5
+    for s, v in (("Scale", 1.0), ("Mortar Size", 0.010), ("Brick Width", 0.34), ("Row Height", 0.15)):
+        br.inputs[s].default_value = v
+    br.inputs["Color1"].default_value, br.inputs["Color2"].default_value, br.inputs["Mortar"].default_value = (0.72, 0.72, 0.74, 1), (1.18, 1.16, 1.12, 1), (0.36, 0.36, 0.38, 1)
+    mt._link(nt, cc.outputs[0], br.inputs["Vector"])
+    c = mt._mix(nt, 1.0, _deal(nt, ROOFS, k, o), br.outputs["Color"], blend="MULTIPLY")
+    old = mt._maprange(nt, mt._noise(nt, mt._world(nt), 0.45, 5.0, 0.65), 0.45, 0.72, 0.0, 0.45)
+    c = mt._mix(nt, old, c, mt._mix(nt, 1.0, c, (0.60, 0.62, 0.62), blend="MULTIPLY"))
+    mt._link(nt, c, b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.78
+    mt._bump(nt, b, br.outputs["Fac"], 0.5, 0.006)
+    return m
+
+
+# ---------------------------------------------------------------- the town laid on slow curves
+def warp(x, y):
+    """Where a point of the straight plan really lies. Nothing moves west of the last blocks (the canyon is where it is)."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    k = st.smooth((x + 770.0) / 220.0)
+    dy = 23.0 * np.sin((x - 128.0) / 143.0) + 5.0 * np.sin((x - 60.0) / 58.0)
+    dx = 13.0 * np.sin((y + 17.2) / 96.0) + 4.0 * np.sin((y - x * 0.4) / 61.0)
+    return x + dx * k, y + dy * k
+
+
+def bend(col):
+    """Move everything in the collection from the straight plan to its place: ground meshes point by point, instances whole."""
+    n = 0
+    for ob in list(col.objects):
+        if ob.parent is not None or ob.name.startswith("quad"):
+            continue
+        me = ob.data if ob.type == "MESH" else None
+        if me is not None and ob.location.length < 1e-6:
+            co = np.empty(len(me.vertices) * 3, np.float32)
+            me.vertices.foreach_get("co", co)
+            co = co.reshape(-1, 3)
+            co[:, 0], co[:, 1] = warp(co[:, 0], co[:, 1])
+            me.vertices.foreach_set("co", co.ravel())
+            me.update()
+        else:
+            x, y = ob.location.x, ob.location.y
+            a, b = warp(x, y), warp(x + 1.0, y)
+            ob.location.x, ob.location.y = float(a[0]), float(a[1])
+            ob.rotation_euler.z += math.atan2(float(b[1] - a[1]), float(b[0] - a[0]))
+        n += 1
+    return n
 
 
 def river_y(x):
@@ -91,71 +182,120 @@ def river():
     g.grid("river_land", -836.0, 220.0, -200.0, 10.0, 1.6, ground, M["bank"])
 
 
+def _loft(S, n=36, e=0.60):
+    """A closed smooth body through sections (x, half width, top, bottom): superellipses."""
+    V = []
+    for x, w, t, b in S:
+        for j in range(n):
+            c, s = math.cos(2 * math.pi * j / n), math.sin(2 * math.pi * j / n)
+            mid = (t + b) / 2
+            V.append((x, w * math.copysign(abs(c) ** e, c), mid + (t - b) / 2 * math.copysign(abs(s) ** e, s)))
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(S) - 1) for j in range(n)]
+    return V, F + [tuple(range(n))[::-1], tuple(range((len(S) - 1) * n, len(S) * n))]
+
+
+def _limb(p0, p1, a, b, sag=0.0, n=18, k=9):
+    """An arm: an oval tube from p0 to p1; a, b: (half width, half height) at its ends."""
+    p0, p1 = np.array(p0, float), np.array(p1, float)
+    t = p1 - p0
+    t /= np.linalg.norm(t)
+    s = np.cross(t, (0, 0, 1.0))
+    s /= np.linalg.norm(s)
+    u = np.cross(s, t)
+    V = []
+    for i in range(k):
+        f = i / (k - 1)
+        q = p0 + (p1 - p0) * f + np.array((0, 0, sag * math.sin(math.pi * f)))
+        w, h = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+        V += [q + s * w * math.cos(2 * math.pi * j / n) + u * h * math.sin(2 * math.pi * j / n) for j in range(n)]
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k - 1) for j in range(n)]
+    return V, F + [tuple(range(n))[::-1], tuple(range((k - 1) * n, k * n))]
+
+
 def quadcopter():
-    """A small camera drone: a smooth shell, four folding arms with motors, blurred propellers, legs, a gimbal and its lens.
-    Built facing +x, 0.36 m from motor to motor across."""
+    """A small plain camera drone, built facing +x with y to its left, 0.33 m from motor to motor across: a smooth grey
+    shell with a battery deck, four folding arms with their hinges and motors, propellers caught turning, legs, a gimbal
+    under the nose, a clip-on white strobe on its back."""
     e = bpy.data.objects.new("quad", None)
     g.put(e)
     parts = []
-    # shell: a lofted pebble
-    n, k = 28, 18
-    V = []
-    for i in range(k + 1):
-        t = i / k
-        x = -0.105 + 0.215 * t
-        q = math.sin(math.pi * min(1, max(0, t)) ** 0.85) ** 0.42 if 0 < t < 1 else 0.02
-        w, h = 0.046 * q, 0.029 * q * (1.0 - 0.18 * t)
-        for j in range(n):
-            a = 2 * math.pi * j / n
-            c, s = math.cos(a), math.sin(a)
-            sx = math.copysign(abs(c) ** 0.62, c)
-            sz = math.copysign(abs(s) ** 0.62, s)
-            V.append((x, w * sx, 0.004 + h * sz * (1.0 if s > 0 else 0.78)))
-    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k) for j in range(n)]
-    parts.append(g.obj("quad_shell", g.fast_mesh("quad_shell", V, F, M["shell"], tone=np.full(len(V), 0.5), smooth=True)))
+
+    def body(name, S, m, **kw):
+        q = Buf(9)
+        q.add(*_loft(S, **kw), 0, 0.5)
+        parts.append(q.obj(name, m, smooth=True, angle=50))
+    body("quad_shell", ((-0.1080, 0.026, 0.014, -0.006), (-0.1065, 0.036, 0.021, -0.014), (-0.101, 0.041, 0.025, -0.019), (-0.080, 0.0445, 0.0275, -0.0235), (-0.040, 0.0460, 0.0285, -0.0255),
+                        (0.000, 0.0460, 0.0285, -0.0255), (0.040, 0.0440, 0.0270, -0.0245), (0.075, 0.0390, 0.0230, -0.0215), (0.098, 0.0310, 0.0165, -0.0150), (0.108, 0.0220, 0.0095, -0.0080), (0.1105, 0.012, 0.005, -0.004)), M["shell"])
+    # the battery: a deck let into its back, a fine dark gap round it, its button and four small dead lamps
+    body("quad_gap", ((-0.1095, 0.0300, 0.0290, 0.004), (0.0165, 0.0300, 0.0290, 0.012)), M["shell_dark"], e=0.32)
+    body("quad_deck", ((-0.1125, 0.0245, 0.0290, 0.0085), (-0.1110, 0.0275, 0.0318, 0.006), (-0.104, 0.0285, 0.0336, 0.006), (0.006, 0.0285, 0.0336, 0.012), (0.0135, 0.0275, 0.0318, 0.014), (0.0150, 0.0245, 0.0290, 0.016)), M["shell"], e=0.34)
     b, d = Buf(1), Buf(2)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            r0 = np.array((sx * 0.060, sy * 0.034, 0.004))
-            r1 = np.array((sx * 0.125 + (0.012 if sx > 0 else 0), sy * 0.165, 0.018 if sx < 0 else 0.004))
-            b.cyl(r0, r0 + (r1 - r0) * 0.5, 0.0135, 0.0105, n=16)
-            b.cyl(r0 + (r1 - r0) * 0.5, r1, 0.0105, 0.0090, n=16)
-            d.cyl(r1 + (0, 0, -0.012), r1 + (0, 0, 0.022), 0.0150, 0.0145, n=24)
-            d.cyl(r1 + (0, 0, 0.022), r1 + (0, 0, 0.030), 0.0060, 0.0045, n=16)
-            b.cyl(r1 + (0, 0, -0.010), r1 + np.array((sx * 0.004, sy * 0.004, -0.062)), 0.0070, 0.0050, n=12)
-            pv = [(0.0, 0.0, 0.0)]
-            m = 72
-            pr = bpy.data.meshes.new("prop")
-            ring = [(0.112 * math.cos(2 * math.pi * i / m), 0.112 * math.sin(2 * math.pi * i / m), 0.0) for i in range(m)]
-            pr.from_pydata(pv + ring, [], [(0, 1 + i, 1 + (i + 1) % m) for i in range(m)])
-            pr.materials.append(M["prop"])
-            o = g.obj(f"quad_prop{sx}{sy}", pr)
-            o.location = r1 + (0, 0, 0.027)
-            o.rotation_euler = (0.02 * sy, 0.02 * sx, sx * 0.7 + sy * 0.4)
-            o.visible_shadow = False
-            parts.append(o)
-    parts.append(b.obj("quad_arms", M["shell"], smooth=True))
-    # battery hatch line, side vents, the forward sensors, the gimbal
-    d.box((-0.090, -0.026, 0.030), (0.010, 0.026, 0.0335))
+    b.cyl((-0.066, 0.0, 0.0330), (-0.066, 0.0, 0.0346), 0.0068, 0.0062, n=28)
+    d.cyl((-0.066, 0.0, 0.0330), (-0.066, 0.0, 0.0341), 0.0080, 0.0078, n=28)
+    for i in range(4):
+        d.cyl((-0.052 + 0.0052 * i, 0.0, 0.0332), (-0.052 + 0.0052 * i, 0.0, 0.0339), 0.0012, n=10)
     for sy in (-1, 1):
-        for i in range(4):
-            d.box((-0.030 + i * 0.012, sy * 0.0445 - 0.002, 0.000), (-0.024 + i * 0.012, sy * 0.0445 + 0.002, 0.014))
-        d.cyl((0.098, sy * 0.020, 0.012), (0.112, sy * 0.021, 0.012), 0.0062, n=20)
+        d.box((-0.1132, sy * 0.0150 - 0.0055, 0.016), (-0.1105, sy * 0.0150 + 0.0055, 0.022))                 # the latches
+        d.cyl((-0.1085, sy * 0.0165, -0.004), (-0.1055, sy * 0.0165, -0.004), 0.0062, n=22)                    # the rear eyes
+        for i in range(5):                                                                                      # cooling slots
+            d.box((0.026 + i * 0.0060, sy * 0.0150 - 0.0090, 0.0262 - i * 0.0004), (0.0285 + i * 0.0060, sy * 0.0150 + 0.0090, 0.0284 - i * 0.0006))
+        for i in range(6):
+            d.box((-0.040 + i * 0.010, sy * 0.0452 - 0.0018, -0.0060), (-0.0345 + i * 0.010, sy * 0.0452 + 0.0018, 0.0070))
+        d.cyl((0.100, sy * 0.0185, 0.004), (0.1115, sy * 0.0190, 0.004), 0.0060, n=20)
     d.cyl((0.072, 0.0, -0.022), (0.072, 0.0, -0.040), 0.016, 0.012, n=20)
     d.box((0.060, -0.026, -0.060), (0.080, -0.020, -0.030))
-    parts.append(d.obj("quad_dark", M["shell_dark"], bevel=0.0012))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            r0 = np.array((sx * 0.066, sy * 0.036, 0.012 if sx > 0 else 0.000))
+            r1 = np.array((0.137 if sx > 0 else -0.125, sy * 0.165, 0.016 if sx > 0 else 0.004))
+            V, F = _limb(r0, r1, (0.0120, 0.0100), (0.0088, 0.0072), 0.004)
+            b.add(V, F, 0, 0.5)
+            d.cyl(r0 + (0, 0, -0.0125), r0 + (0, 0, 0.0128), 0.0128, n=26)                                     # the hinge
+            b.cyl(r0 + (0, 0, 0.0128), r0 + (0, 0, 0.0142), 0.0095, 0.0088, n=26)
+            b.cyl(r1 + (0, 0, -0.0125), r1 + (0, 0, 0.0040), 0.0158, 0.0165, n=30)                             # the motor's seat
+            d.cyl(r1 + (0, 0, 0.0040), r1 + (0, 0, 0.0052), 0.0150, n=30)
+            d.cyl(r1 + (0, 0, 0.0052), r1 + (0, 0, 0.0200), 0.0156, 0.0152, m=1, n=30)                         # its bell, slotted
+            for q in range(9):
+                an = 2 * math.pi * q / 9
+                c_, s_ = math.cos(an), math.sin(an)
+                p = r1 + np.array((c_ * 0.0154, s_ * 0.0154, 0.0165))
+                d.beam(p - np.array((-s_, c_, 0)) * 0.0028, p + np.array((-s_, c_, 0)) * 0.0028, 0.0022, 0.0050)
+            d.cyl(r1 + (0, 0, 0.0200), r1 + (0, 0, 0.0214), 0.0130, 0.0118, m=1, n=30)
+            d.cyl(r1 + (0, 0, 0.0214), r1 + (0, 0, 0.0290), 0.0052, 0.0046, n=18)
+            blade = 0.7 * sx + 0.4 * sy
+            b_ = np.array((math.cos(blade), math.sin(blade), 0)) * 0.0160
+            d.beam(r1 + (0, 0, 0.0262) - b_, r1 + (0, 0, 0.0262) + b_, 0.0092, 0.0034)                         # the propeller's hub
+            low = r1 + np.array((sx * 0.004, sy * 0.004, -0.058 if sx > 0 else -0.030))
+            V, F = _limb(r1 + (0, 0, -0.010), low, (0.0070, 0.0062), (0.0046, 0.0042), n=14, k=4)
+            b.add(V, F, 0, 0.5)
+            m = 96
+            ring = [(0.114 * math.cos(2 * math.pi * i / m), 0.114 * math.sin(2 * math.pi * i / m), 0.0) for i in range(m)]
+            pr = bpy.data.meshes.new("prop")
+            pr.from_pydata([(0.0, 0.0, 0.0)] + ring, [], [(0, 1 + i, 1 + (i + 1) % m) for i in range(m)])
+            pr.materials.append(M["prop"])
+            o = g.obj(f"quad_prop{sx}{sy}", pr)
+            o.location = r1 + (0, 0, 0.0265)
+            o.rotation_euler = (0.025 * sy, 0.025 * sx, blade)
+            o.visible_shadow = False
+            parts.append(o)
+    parts.append(b.obj("quad_arms", M["shell"], bevel=0.0006, smooth=True, angle=40))
+    parts.append(d.obj("quad_dark", [M["shell_dark"], M["bell"]], bevel=0.0005, smooth=True, angle=40))
     c = Buf(3)
     c.box((0.058, -0.019, -0.068), (0.098, 0.019, -0.036), tone=0.5)
     parts.append(c.obj("quad_camera", M["shell"], bevel=0.007, segs=4))
     c = Buf(4)
     c.cyl((0.096, 0.0, -0.052), (0.106, 0.0, -0.052), 0.0125, n=28)
     parts.append(c.obj("quad_lens", M["glass"], bevel=0.002, smooth=True))
-    # the strobe: under the tail
-    s = sk.sphere("quad_strobe", 0.0055, (-0.103, 0.0, -0.002), M["strobe"], segs=20)
+    # the strobe: a small clip-on beacon on the back of the deck
+    at = np.array((-0.092, 0.0, 0.0336))
+    c = Buf(5)
+    c.cyl(at, at + (0, 0, 0.0045), 0.0125, 0.0118, n=30)
+    parts.append(c.obj("quad_beacon", M["shell_dark"], bevel=0.0008, smooth=True, angle=40))
+    s = sk.sphere("quad_strobe", 0.0088, tuple(at + (0, 0, 0.0062)), M["strobe"], segs=28)
     s.visible_shadow = False
     parts.append(s)
-    parts.append(g.light("quad_strobe_light", "POINT", (-0.125, 0.0, 0.002), 0.35, (0.86, 0.93, 1.0), "strobe", size=0.006))
-    parts.append(g.halo("quad_strobe_halo", (-0.106, 0.0, -0.002), 0.055, M["halo_strobe"]))
+    parts.append(g.light("quad_strobe_light", "POINT", tuple(at + (0, 0, 0.020)), 0.16, (0.90, 0.95, 1.0), "strobe", size=0.008))
+    parts.append(g.halo("quad_strobe_halo", tuple(at + (0, 0, 0.0062)), 0.075, M["halo_strobe"]))
     for p in parts:
         p.parent = e
     f = LENS / 36 * 1920
@@ -180,31 +320,91 @@ def lot_plates(L):
     return g.obj("lots", g.fast_mesh("lots", V, F, M["lawn_far"], tone=T))
 
 
+def _paints():
+    """Materials only this view uses."""
+    M["a_wall"] = wall_paint("aerial walls", 1.0, 0.0)
+    M["a_roof"] = roof_shingle("aerial roofs", 7.31, 0.37)
+    M["a_flat"] = mt.pbr("gravel roof", mt.lin("#A9A59C"), rough=(0.85, 0.95), nscale=0.35, cvar=0.16, bump=0.4, bscale=6.0)
+    M["a_tan"] = mt.pbr("tan block", mt.lin("#B7A488"), rough=(0.7, 0.9), nscale=0.6, cvar=0.12)
+    M["a_metal"] = mt.pbr("old metal roof", mt.lin("#8E9896"), rough=(0.38, 0.6), metal=0.35, nscale=0.4, cvar=0.18)
+    M["a_barn"] = mt.pbr("barn boards", mt.lin("#7C4A3E"), rough=(0.75, 0.9), nscale=1.2, cvar=0.25)
+    M["bell"] = mt.pbr("motor bell", (0.20, 0.205, 0.215), rough=(0.24, 0.36), metal=1.0, nscale=60.0, cvar=0.05)
+
+
+SPECIAL = {(-2, 1): "school", (-4, 0): "park", (-3, -4): "park", (-3, -1): "shops", (-4, 3): "works", (-6, 1): "pasture",
+           (-7, -1): "pasture", (-7, 3): "pasture", (-6, -5): "pasture", (-7, -6): "pasture", (-5, 6): "pasture", (-7, 6): "pasture"}
+
+
+def _flat(b, x0, x1, y0, y1, h, wall=0, roof=1, vents=4, rs=None):
+    """A low building with a flat gravelled roof behind a parapet, a few plain boxes on it."""
+    b.box((x0, y0, -0.1), (x1, y1, h), wall, tone=0.5)
+    for A, B in (((x0 - 0.15, y0 - 0.15), (x1 + 0.15, y0 + 0.2)), ((x0 - 0.15, y1 - 0.2), (x1 + 0.15, y1 + 0.15)), ((x0 - 0.15, y0), (x0 + 0.2, y1)), ((x1 - 0.2, y0), (x1 + 0.15, y1))):
+        b.box((A[0], A[1], h - 0.05), (B[0], B[1], h + 0.6), wall, tone=0.5)
+    b.box((x0 + 0.2, y0 + 0.2, h), (x1 - 0.2, y1 - 0.2, h + 0.10), roof, tone=0.6)
+    for _ in range(vents):
+        u, v = rs.uniform(x0 + 1.5, x1 - 3.5), rs.uniform(y0 + 1.5, y1 - 3)
+        b.box((u, v, h), (u + rs.uniform(0.9, 2.4), v + rs.uniform(0.9, 1.9), h + rs.uniform(0.8, 1.5)), 2)
+
+
+def _gabled(b, x0, x1, y0, y1, h, sl, wall=0, roof=1, ov=0.5):
+    """A long building under a low gable, its ridge along x."""
+    m, half = (y0 + y1) / 2, (y1 - y0) / 2
+    b.box((x0, y0, -0.1), (x1, y1, h), wall, tone=0.5)
+    zr = h + half * sl
+    b.add([(x0, y0, h), (x0, y1, h), (x0, m, zr), (x1, y0, h), (x1, y1, h), (x1, m, zr)], [(0, 2, 1), (3, 4, 5)], wall, 0.5)
+    for sg in (-1, 1):
+        lo, z = m + sg * (half + ov), h - ov * sl + 0.05
+        P = [(x0 - ov, lo, z), (x1 + ov, lo, z), (x1 + ov, m, zr + 0.05), (x0 - ov, m, zr + 0.05)]
+        b.add(P + [(p, q, w + 0.14) for p, q, w in P], g._BOX_F, roof, 0.5)
+
+
+def _rigid(ob):
+    """Buildings are carried whole by bend(): their origin goes to their middle."""
+    me = ob.data
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    c = (co.min(0) + co.max(0)) / 2
+    co[:, :2] -= c[:2]
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+    ob.location = (float(c[0]), float(c[1]), 0.0)
+    return ob
+
+
 def build(cars):
     rs = np.random.RandomState(2026)
+    _paints()
     with g.into("aerial"):
-        st.build_streets(I0, I1, J0, J1, river=ROW, bridges=BRIDGES)
+        st.build_streets(I0, I1, J0, J1, river=ROW, bridges=BRIDGES, far_step=8.0)
         river()
-        # the valley floor past the blocks
-        Q = ((-1000, 900, -6500, -199.5), (-1000, 900, 9.5, 6500), (219.5, 900, -199.5, 9.5), (-1000, -835.5, -199.5, 9.5))
-        g.obj("valley", g.fast_mesh("valley", [p for a, b, c, d in Q for p in ((a, c, -0.172), (b, c, -0.172), (b, d, -0.172), (a, d, -0.172))],
-                                    [tuple(4 * k + i for i in range(4)) for k in range(4)], M["field"]))
+        # the valley floor past the blocks (its edges cut fine where they meet the town, so that bend() keeps them shut)
+        for k, (a, b, c, d) in enumerate(((-1000, 900, -6500, -199.5), (-1000, 900, 9.5, 6500), (219.5, 900, -199.5, 9.5), (-1000, -835.5, -199.5, 9.5))):
+            xs = np.unique(np.r_[a, np.arange(-840.0, 460.0, 8.0)[(np.arange(-840.0, 460.0, 8.0) > a) & (np.arange(-840.0, 460.0, 8.0) < b)], b])
+            ys = np.unique(np.r_[c, np.arange(-600.0, 640.0, 8.0)[(np.arange(-600.0, 640.0, 8.0) > c) & (np.arange(-600.0, 640.0, 8.0) < d)], d])
+            X, Y = np.meshgrid(xs, ys)
+            n = len(xs)
+            q = (np.arange(len(ys) - 1)[:, None] * n + np.arange(n - 1)[None]).ravel()
+            g.obj(f"valley{k}", g.fast_mesh(f"valley{k}", np.stack([X.ravel(), Y.ravel(), np.full(X.size, -0.172)], 1), np.stack([q, q + 1, q + n + 1, q + n], 1), M["field"]))
         # the two bridges: a concrete deck on two piers, plain parapets
         b = Buf(75)
         for i in BRIDGES:
             x, ya, yb = st.SX + i * st.BX, st.SY + ROW * st.BY + st.HW - 1, st.SY + (ROW + 1) * st.BY - st.HW + 1
             yr = float(river_y(x))
-            b.box((x - st.HW - 1.9, yr - 24, -0.75), (x + st.HW + 1.9, yr + 24, -0.17))
-            for sx in (-1, 1):
-                b.box((x + sx * (st.HW + 1.7) - 0.14, yr - 24, -0.2), (x + sx * (st.HW + 1.7) + 0.14, yr + 24, 0.92))
-                b.box((x + sx * (st.HW + 0.75) - 0.75, ya, -0.17), (x + sx * (st.HW + 0.75) + 0.75, yb, -0.02))
+            for y0, y1 in zip(np.linspace(yr - 24, yr + 24, 7)[:-1], np.linspace(yr - 24, yr + 24, 7)[1:]):
+                b.box((x - st.HW - 1.9, y0, -0.75), (x + st.HW + 1.9, y1, -0.17), tone=0.5)
+                for sx in (-1, 1):
+                    b.box((x + sx * (st.HW + 1.7) - 0.14, y0, -0.2), (x + sx * (st.HW + 1.7) + 0.14, y1, 0.92), tone=0.5)
+            for y0, y1 in zip(np.linspace(ya, yb, 9)[:-1], np.linspace(ya, yb, 9)[1:]):
+                for sx in (-1, 1):
+                    b.box((x + sx * (st.HW + 0.75) - 0.75, y0, -0.17), (x + sx * (st.HW + 0.75) + 0.75, y1, -0.02), tone=0.5)
             for q in (-7.5, 7.5):
-                b.box((x - st.HW - 1.2, yr + q - 0.5, -4.0), (x + st.HW + 1.2, yr + q + 0.5, -0.7))
-        b.obj("bridges", M["kerb"], bevel=0.03)
+                b.box((x - st.HW - 1.2, yr + q - 0.5, -4.0), (x + st.HW + 1.2, yr + q + 0.5, -0.7), tone=0.5)
+        b.obj("bridges", M["kerb"])
         D = {k: st.cottage(k) for k in range(9)}
+        for d in D.values():                                       # painted and roofed by chance, house by house
+            d["mesh"].materials[0], d["mesh"].materials[2] = M["a_wall"], M["a_roof"]
         T, S = st.tree_kit()
-        pool = []
-        old = g.GROUP[0]
         kinds = (("sedan", "car_paint_c"), ("suv", "car_paint_b"), ("hatch", "car_paint_d"), ("sedan", "car_paint_d"), ("suv", "car_paint_a"))
     hold = {}
     for k, (kind, paint) in enumerate(kinds):                      # the cars live in collections of their own, instanced
@@ -215,164 +415,217 @@ def build(cars):
         hold[k] = c
     with g.into("aerial"):
         pave, fence, shed, lots = Buf(71), Buf(72), Buf(73), []
-        n_h = n_t = n_c = 0
+        N = dict(h=0, t=0, c=0)
+
+        def near(x, y, r):
+            return math.hypot(x - EYE[0], y - EYE[1]) < r
 
         def car(x, y, hd):
-            nonlocal n_c
-            e = bpy.data.objects.new(f"acar_i{n_c}", None)
+            e = bpy.data.objects.new(f"acar_i{N['c']}", None)
             e.instance_type, e.instance_collection = "COLLECTION", hold[rs.randint(len(hold))]
             g.put(e)
             e.location, e.rotation_euler = (x, y, -0.02), (0, 0, math.radians(hd))
-            n_c += 1
+            N["c"] += 1
 
-        def tree(x, y, big=1.0, conifer=0.24):
-            nonlocal n_t
-            if not seen(x, y, 25):
+        def tree(x, y, big=1.0, conifer=0.18, poplar=0.03):
+            if not seen(x, y, 45):
                 return
-            s = big * rs.uniform(0.62, 1.18)
-            if rs.uniform() < conifer:
-                st.plant(f"at{n_t}", S[rs.randint(2)], x, y, s, rs.uniform(0, 6.28))
+            s, u, r = big * (rs.uniform(1.25, 1.65) if rs.uniform() < 0.12 else rs.uniform(0.60, 1.18)), rs.uniform(), rs.uniform(0, 6.28)
+            if u < conifer:
+                st.plant(f"at{N['t']}", S[rs.randint(2)], x, y, s * 0.92, r)
+            elif u < conifer + poplar:                             # a tall narrow poplar
+                st.plant(f"at{N['t']}", T[rs.randint(3)], x, y, (s * 0.42, s * 0.42, s * 1.75), r)
             else:
-                st.plant(f"at{n_t}", T[rs.randint(3)], x, y, s, rs.uniform(0, 6.28))
-            n_t += 1
+                k = rs.uniform(0.86, 1.18)
+                st.plant(f"at{N['t']}", T[rs.randint(3)], x, y, (s * k, s * k, s * rs.uniform(0.86, 1.10)), r)
+            N["t"] += 1
+
+        def lawn(F, a0, a1, b0, b1, t):
+            P = F.pts([(a0, b0, 0), (a1, b1, 0)])
+            lots.append((*sorted((P[0, 0], P[1, 0])), *sorted((P[0, 1], P[1, 1])), t))
+
+        def lot(ox, oy, ux, uy, w, deep):
+            """A lot with its house: (ox, oy) the middle of its kerb, u along the kerb, w wide, `deep` to the back fence."""
+            F = g.Frame((ox, oy, 0), (ux, uy, 0), (-uy, ux, 0))
+            mid = F(0, deep / 2, 0)
+            if not seen(mid[0], mid[1], 50):
+                return
+            lawn(F, -w / 2 + 0.06, w / 2 - 0.06, 3.05, deep, float(np.clip(rs.beta(2.0, 1.6), 0, 1)))
+            lawn(F, -w / 2 + 0.06, w / 2 - 0.06, 0.2, 1.5, rs.uniform())
+            fits = [k for k, d in D.items() if d["w"] + d["gw"] < w - 1.6]
+            old = rs.uniform() < 0.05 or not fits
+            sb = rs.uniform(8.6, 15.5)
+            for _ in range(rs.randint(1, 4)):                      # the back yard's trees
+                p = F(rs.uniform(-w / 2 + 1, w / 2 - 1), deep - rs.uniform(1.0, max(1.5, deep - sb - 12.0)), 0)
+                tree(p[0], p[1], 1.05, 0.24)
+            if old:                                                # an empty lot, gone to trees
+                for _ in range(3):
+                    p = F(rs.uniform(-w / 2 + 1, w / 2 - 1), rs.uniform(6, deep - 4), 0)
+                    tree(p[0], p[1], 1.0, 0.2)
+                return
+            d = D[fits[rs.randint(len(fits))]]
+            mir = -1 if rs.uniform() < 0.5 else 1
+            slack = max(0.0, (w - 1.6 - d["w"] - d["gw"]) / 2)
+            off = -(d["side"] * d["gw"] / 2) * mir + rs.uniform(-slack, slack) * 0.7
+            p = F(off, sb, 0)
+            g.instance(f"ah{N['h']}", d["mesh"], (p[0], p[1], 0.0), rot_z=math.atan2(uy, ux) + rs.normal(0, 0.012), scale=(mir, 1, rs.uniform(0.94, 1.10)))
+            N["h"] += 1
+            # the drive to the kerb, with its car; the front walk
+            if d["side"]:
+                a, c = (d["x1"] + 0.7, d["x1"] + d["gw"] - 0.7) if d["side"] > 0 else (d["x0"] - d["gw"] + 0.7, d["x0"] - 0.7)
+            else:
+                a, c = d["x1"] + 0.6, d["x1"] + 3.4
+            a, c = sorted((off + a * mir, off + c * mir))
+            if d["side"] or (c < w / 2 and a > -w / 2):
+                far = sb + (0.8 if d["side"] else 7.5)
+                for z in range(6):
+                    pave.box((a, far * z / 6 + 0.012, -0.05), (c, far * (z + 1) / 6 - 0.012, 0.022), 0, F)
+                for q in range(2 if c - a > 4 else 1):
+                    if rs.uniform() < 0.42 and near(mid[0], mid[1], 560):
+                        p = F(a + (c - a) * ((0.27, 0.73)[q] if c - a > 4 else 0.5) + rs.normal(0, 0.1), far - rs.uniform(3.2, 5.0), 0)
+                        car(p[0], p[1], math.degrees(math.atan2(uy, ux)) + 90 + rs.normal(0, 1.4) + (180 if rs.uniform() < 0.5 else 0))
+            lx = off + (d["lamp"][0] - 0.78) * mir
+            for z in range(5):
+                y0, y1 = 1.6 + (sb - 4.0) * z / 5, 1.6 + (sb - 4.0) * (z + 1) / 5
+                pave.box((lx - 0.55, y0 + 0.012, -0.05), (lx + 0.55, y1 - 0.012, 0.020), 0, F)
+            # the back yard: a fence, a shed, a patio
+            by = sb + d["d"]
+            if rs.uniform() < 0.72:
+                for s in (-1, 1):
+                    fence.box((s * (w / 2 - 0.06) - 0.03, by - 1.5, 0), (s * (w / 2 - 0.06) + 0.03, deep, 1.75), 0, F)
+                fence.box((-w / 2 + 0.06, deep - 0.03, 0), (w / 2 - 0.06, deep + 0.03, 1.75), 0, F)
+            if rs.uniform() < 0.5 and deep - by > 6:
+                sw, u0, v0 = rs.uniform(2.4, 4.6), rs.uniform(-w / 2 + 1, w / 2 - 5.6), deep - rs.uniform(4.0, 5.5)
+                shed.box((u0, v0, 0), (u0 + sw, v0 + 2.6, 2.1), 0, F)
+                for s in (-1, 1):
+                    P = [(u0 - 0.15, v0 + 1.3 + s * 1.5, 2.02), (u0 + sw + 0.15, v0 + 1.3 + s * 1.5, 2.02), (u0 + sw + 0.15, v0 + 1.3, 2.85), (u0 - 0.15, v0 + 1.3, 2.85)]
+                    shed.add(F.pts(P + [(u, v, z + 0.07) for u, v, z in P]), g._BOX_F, 1)
+                for u in (u0, u0 + sw):
+                    shed.add(F.pts([(u, v0, 2.1), (u, v0 + 2.6, 2.1), (u, v0 + 1.3, 2.8)]), [(0, 1, 2)], 0)
+            pave.box((off - 2.2, by, -0.03), (off + 1.8, by + 3.0, 0.024), 0, F)
+            if rs.uniform() < 0.5:                                 # a tree in the front yard
+                s = rs.choice([-1, 1])
+                p = F(s * rs.uniform(w * 0.22, w * 0.46), rs.uniform(4.6, 7.4), 0)
+                tree(p[0], p[1], 0.85, 0.30)
+
+        def avenue(bx0, bx1, by0, by1, keep=0.62):
+            """Old trees along the four kerbs, in the strip between kerb and walk."""
+            for x0, y0, x1, y1 in ((bx0, by0 + 0.8, bx1, by0 + 0.8), (bx0, by1 - 0.8, bx1, by1 - 0.8), (bx0 + 0.8, by0, bx0 + 0.8, by1), (bx1 - 0.8, by0, bx1 - 0.8, by1)):
+                L = math.hypot(x1 - x0, y1 - y0)
+                k = keep * rs.uniform(0.55, 1.15)
+                s = rs.uniform(7, 11)
+                while s < L - 6:
+                    if rs.uniform() < k:
+                        tree(x0 + (x1 - x0) * s / L, y0 + (y1 - y0) * s / L, 1.08, 0.02, 0.02)
+                    s += rs.uniform(8.0, 13.0)
 
         for i in range(I0, I1 + 1):
             for j in range(J0, J1 + 1):
                 bx0, bx1 = st.SX + st.HW + i * st.BX, st.SX + (i + 1) * st.BX - st.HW
                 by0, by1 = st.SY + st.HW + j * st.BY, st.SY + (j + 1) * st.BY - st.HW
                 if j == ROW:                                       # the river's strip: trees along both banks, open lawns
-                    for _ in range(30):
+                    for _ in range(54):
                         x, sg = rs.uniform(bx0 - 4, bx1 + 4), rs.choice([-1, 1])
-                        y = float(river_y(x)) + sg * (R_HALF + 7.0 + rs.exponential(7.0))
+                        y = float(river_y(x)) + sg * (R_HALF + 6.0 + rs.exponential(8.0))
                         if by0 + 1 < y < by1 - 1:
-                            tree(x, y, 0.80, 0.12)
+                            tree(x, y, 0.95, 0.08, 0.05)
                     continue
-                if not any(seen(a, b, 30) for a in (bx0, bx1) for b in (by0, by1)):
+                if not any(seen(a, b, 45) for a in (bx0, bx1) for b in (by0, by1)):
                     continue
-                if (i, j) == (-2, 1):                              # a school: long low wings, a yard, a car park
+                kind = SPECIAL.get((i, j))
+                W, H = bx1 - bx0, by1 - by0
+                avenue(bx0, bx1, by0, by1, 0.30 if kind in ("pasture", "works", "shops") else 0.62)
+                if kind == "school":                               # long low wings, a yard, a car park
                     b = Buf(91)
-                    b.box((bx0 + 10, by0 + 14, 0), (bx0 + 74, by0 + 28, 4.6), 0, tone=0.5)
-                    b.box((bx0 + 12, by0 + 28, 0), (bx0 + 28, by0 + 58, 4.2), 0, tone=0.5)
-                    b.box((bx0 + 40, by0 + 28, 0), (bx0 + 66, by0 + 50, 7.4), 0, tone=0.5)
-                    for q in ((10, 14, 74, 28, 4.6), (12, 28, 28, 58, 4.2), (40, 28, 66, 50, 7.4)):
-                        b.box((bx0 + q[0] - 0.2, by0 + q[1] - 0.2, q[4]), (bx0 + q[2] + 0.2, by0 + q[1] + 0.2, q[4] + 0.5), 0)
-                        b.box((bx0 + q[0] - 0.2, by0 + q[3] - 0.2, q[4]), (bx0 + q[2] + 0.2, by0 + q[3] + 0.2, q[4] + 0.5), 0)
-                        b.box((bx0 + q[0] - 0.2, by0 + q[1], q[4]), (bx0 + q[0] + 0.2, by0 + q[3], q[4] + 0.5), 0)
-                        b.box((bx0 + q[2] - 0.2, by0 + q[1], q[4]), (bx0 + q[2] + 0.2, by0 + q[3], q[4] + 0.5), 0)
-                        b.box((bx0 + q[0] + 0.2, by0 + q[1] + 0.2, q[4]), (bx0 + q[2] - 0.2, by0 + q[3] - 0.2, q[4] + 0.12), 1, tone=0.6)
-                        for _ in range(5):
-                            ux, uy = rs.uniform(q[0] + 2, q[2] - 4), rs.uniform(q[1] + 2, q[3] - 3)
-                            b.box((bx0 + ux, by0 + uy, q[4]), (bx0 + ux + rs.uniform(1, 2.6), by0 + uy + rs.uniform(1, 2), q[4] + rs.uniform(0.9, 1.6)), 2)
+                    for a in ((10, 74, 14, 28, 4.6), (12, 28, 28, 58, 4.2), (40, 66, 28, 50, 7.4)):
+                        _flat(b, bx0 + a[0], bx0 + a[1], by0 + a[2], by0 + a[3], a[4], vents=5, rs=rs)
                     for x in np.arange(12.5, 72, 3.2):
                         b.box((bx0 + x, by0 + 13.95, 1.0), (bx0 + x + 2.2, by0 + 14.02, 3.2), 3, tone=0.5)
-                    b.obj("school", [M["nbrick"], M["nroof3"], M["galv"], M["glass"]])
-                    g.obj("school_lot", g.fast_mesh("school_lot", [(bx0 + 76, by0 + 4, 0.014), (bx1 - 3, by0 + 4, 0.014), (bx1 - 3, by1 - 6, 0.014), (bx0 + 76, by1 - 6, 0.014)], [(0, 1, 2, 3)],
-                                                       M["asphalt_far"], uv=[(0, 0), (18, 0), (18, 60), (0, 60)]))
+                    _rigid(b.obj("school", [M["a_tan"], M["a_flat"], M["galv"], M["glass"]]))
+                    _rigid(g.obj("school_lot", g.fast_mesh("school_lot", [(bx0 + 76, by0 + 4, 0.014), (bx1 - 3, by0 + 4, 0.014), (bx1 - 3, by1 - 6, 0.014), (bx0 + 76, by1 - 6, 0.014)], [(0, 1, 2, 3)],
+                                                               M["asphalt_far"], uv=[(0, 0), (18, 0), (18, 60), (0, 60)])))
                     lots.append((bx0 + 3.2, bx0 + 75, by0 + 3.2, by1 - 3.2, 0.9))
-                    for _ in range(16):
-                        tree(rs.uniform(bx0 + 4, bx0 + 74), rs.choice([by0 + 5.5, by1 - 6]) + rs.normal(0, 1.2), 1.0)
+                    for _ in range(20):
+                        tree(rs.uniform(bx0 + 4, bx0 + 74), rs.choice([by0 + 6.5, by1 - 6]) + rs.normal(0, 1.4), 1.0)
                     for q in range(6):
-                        car(bx0 + 80 + (q % 2) * 7, by0 + 12 + q * 6.1, 90 * (q % 2) * 2 + 0)
+                        car(bx0 + 80 + (q % 2) * 7, by0 + 12 + q * 6.1, 180 * (q % 2))
                     continue
-                if (i, j) in ((-4, 0), (-3, -4)):                  # a park
+                if kind == "shops":                                # two short rows of plain low buildings, a car park between
+                    b = Buf(93)
+                    for y0, y1 in ((by0 + 3.4, by0 + 21.0), (by1 - 22.0, by1 - 3.4)):
+                        x = bx0 + 4.0
+                        while x < bx1 - 16:
+                            w = rs.uniform(9, 19)
+                            _flat(b, x, min(x + w, bx1 - 4), y0 + rs.uniform(0, 1.0), y1 - rs.uniform(0, 3.0), rs.uniform(4.2, 8.2), wall=int(rs.choice([0, 0, 4, 5])), vents=2, rs=rs)
+                            x += w + (0.05 if rs.uniform() < 0.7 else rs.uniform(3, 7))
+                    _rigid(b.obj("shops", [M["a_tan"], M["a_flat"], M["galv"], M["glass"], M["ntrim"], M["nbrick"]]))
+                    lots.append((bx0 + 3.2, bx1 - 3.2, by0 + 3.2, by1 - 3.2, 0.3))
+                    _rigid(g.obj("shops_lot", g.fast_mesh("shops_lot", [(bx0 + 4, by0 + 23, 0.016), (bx1 - 4, by0 + 23, 0.016), (bx1 - 4, by1 - 24, 0.016), (bx0 + 4, by1 - 24, 0.016)], [(0, 1, 2, 3)],
+                                                              M["asphalt_far"], uv=[(0, 0), (80, 0), (80, 24), (0, 24)])))
+                    for q in range(9):
+                        car(bx0 + 12 + q * 8.6 + rs.normal(0, 0.3), (by0 + by1) / 2 + rs.choice([-6.5, 5.5]), 90 * rs.choice([-1, 1]) + rs.normal(0, 2))
+                    continue
+                if kind == "works":                                # long sheds under low metal roofs, a gravel yard
+                    b = Buf(94)
+                    _gabled(b, bx0 + 8, bx0 + 60, by0 + 8, by0 + 28, 5.4, 0.22)
+                    _gabled(b, bx0 + 30, bx0 + 84, by1 - 26, by1 - 9, 4.8, 0.24, wall=2)
+                    _rigid(b.obj("works", [M["ntrim"], M["a_metal"], M["a_tan"]]))
+                    lots.append((bx0 + 3.2, bx1 - 3.2, by0 + 3.2, by1 - 3.2, 0.12))
+                    for q in range(5):
+                        car(bx0 + 66 + (q % 3) * 6, by0 + 12 + q * 4.2, rs.uniform(0, 360))
+                    continue
+                if kind == "park":
                     lots.append((bx0 + 3.2, bx1 - 3.2, by0 + 3.2, by1 - 3.2, 0.97))
-                    for _ in range(34):
-                        tree(rs.uniform(bx0 + 5, bx1 - 5), rs.uniform(by0 + 5, by1 - 5), 1.1, 0.35)
+                    for _ in range(44):
+                        tree(rs.uniform(bx0 + 5, bx1 - 5), rs.uniform(by0 + 5, by1 - 5), 1.15, 0.30)
                     continue
-                nl = 5
-                w = (bx1 - bx0 - 6) / nl
-                for row in (0, 1):
-                    for q in range(nl):
-                        cx = bx0 + 3 + w * (q + 0.5) + rs.normal(0, 0.5)
-                        if not seen(cx, (by0 + by1) / 2, 45):
-                            continue
-                        y_ = by0 + rs.uniform(11.5, 15.0) if row == 0 else by1 - rs.uniform(11.5, 15.0)
-                        t = float(np.clip(rs.beta(2.0, 1.6), 0, 1))
-                        xa, xb = bx0 + 3 + w * q + 0.06, bx0 + 3 + w * (q + 1) - 0.06
-                        ym = (by0 + by1) / 2
-                        lots.append((xa, xb, by0 + 3.05, ym, t) if row == 0 else (xa, xb, ym, by1 - 3.05, t))
-                        lots.append((xa, xb, by0 + 0.2, by0 + 1.5, rs.uniform()) if row == 0 else (xa, xb, by1 - 1.5, by1 - 0.2, rs.uniform()))
-                        if rs.uniform() < 0.03:
-                            continue                               # an empty lot
-                        k = rs.randint(9)
-                        d = D[k]
-                        if d["w"] + d["gw"] > w - 0.8:
-                            k = (4, 6, 1, 3, 8)[rs.randint(5)]
-                            d = D[k]
-                        mir = -1 if rs.uniform() < 0.5 else 1
-                        rot = 0.0 if row == 0 else math.pi
-                        off = -(d["side"] * d["gw"] / 2) * mir * (1 if row == 0 else -1)
-                        ob = g.instance(f"ah{n_h}", d["mesh"], (cx + off, y_, 0.0), rot_z=rot, scale=(mir, 1, rs.uniform(0.96, 1.06)))
-                        n_h += 1
-                        sg = 1 if row == 0 else -1
-
-                        def W(px, py):
-                            return cx + off + px * mir * sg, y_ + py * sg
-                        # drive to the kerb, front walk
-                        kerb = by0 if row == 0 else by1
-                        if d["side"]:
-                            a, b = (d["x1"] + 0.7, d["x1"] + d["gw"] - 0.7) if d["side"] > 0 else (d["x0"] - d["gw"] + 0.7, d["x0"] - 0.7)
-                        else:
-                            a, b = d["x1"] + 0.6, d["x1"] + 3.4
-                        pa, pb = W(a, 0.8), W(b, 0.8)
-                        x_a, x_b = sorted((pa[0], pb[0]))
-                        if d["side"] or x_b < xb:
-                            y_far = pa[1] + (0 if d["side"] else 7.0 * sg)
-                            m = 6
-                            for z in range(m):
-                                ya, yb = y_far + (kerb - y_far) * z / m, y_far + (kerb - y_far) * (z + 1) / m
-                                pave.box((x_a, min(ya, yb) + 0.012, -0.05), (x_b, max(ya, yb) - 0.012, 0.022))
-                            if rs.uniform() < 0.55 and seen((x_a + x_b) / 2, y_far, 0) and math.hypot(cx - EYE[0], y_ - EYE[1]) < 520:
-                                car((x_a + x_b) / 2 + rs.normal(0, 0.15) + (0.7 if x_b - x_a > 4 else 0), y_far - sg * rs.uniform(3.2, 4.4), 90 + rs.normal(0, 1.2) + (180 if rs.uniform() < 0.5 else 0))
-                        lx = W(d["lamp"][0] - 0.78, 0)[0]
-                        for z in range(5):
-                            ya, yb = y_ - 2.4 * sg + (kerb + 1.6 * sg - y_ + 2.4 * sg) * z / 5, y_ - 2.4 * sg + (kerb + 1.6 * sg - y_ + 2.4 * sg) * (z + 1) / 5
-                            pave.box((lx - 0.55, min(ya, yb) + 0.012, -0.05), (lx + 0.55, max(ya, yb) - 0.012, 0.020))
-                        # back yard: a fence, a shed, a patio
-                        if rs.uniform() < 0.8:
-                            yb0 = y_ + (d["d"] - 1.5) * sg
-                            for xf in (xa, xb):
-                                fence.box((xf - 0.03, min(yb0, ym), 0), (xf + 0.03, max(yb0, ym), 1.75))
-                            fence.box((xa, ym - 0.03, 0), (xb, ym + 0.03, 1.75))
-                        if rs.uniform() < 0.55:
-                            sx_, sy_ = rs.uniform(xa + 2, xb - 4), ym - sg * rs.uniform(2.8, 4.0)
-                            sw, sd = rs.uniform(2.2, 3.4), 2.4
-                            shed.box((sx_, sy_ - sd / 2, 0), (sx_ + sw, sy_ + sd / 2, 2.1), 0)
-                            for q_ in (-1, 1):
-                                P = [(sx_ - 0.15, sy_ + q_ * (sd / 2 + 0.18), 2.02), (sx_ + sw + 0.15, sy_ + q_ * (sd / 2 + 0.18), 2.02), (sx_ + sw + 0.15, sy_, 2.85), (sx_ - 0.15, sy_, 2.85)]
-                                shed.add(P + [(u, v, z + 0.07) for u, v, z in P], g._BOX_F, 1)
-                            shed.add([(sx_, sy_ - sd / 2, 2.1), (sx_, sy_ + sd / 2, 2.1), (sx_, sy_, 2.8)], [(0, 1, 2)], 0)
-                            shed.add([(sx_ + sw, sy_ - sd / 2, 2.1), (sx_ + sw, sy_ + sd / 2, 2.1), (sx_ + sw, sy_, 2.8)], [(0, 1, 2)], 0)
-                        yb0 = y_ + (d["d"] + 1.6) * sg
-                        pave.box((cx - 2.2, yb0 - 1.6, -0.03), (cx + 1.8, yb0 + 1.6, 0.024))
-                        # trees: strip, front yard, back yard
-                        if rs.uniform() < 0.62:
-                            tree(xa + rs.uniform(2, w - 2), (by0 + 0.8) if row == 0 else (by1 - 0.8), 0.95, 0.04)
-                        if rs.uniform() < 0.35:
-                            tree(xa + rs.uniform(1.5, w - 1.5), kerb + sg * rs.uniform(5, 7.5), 0.85, 0.45)
-                        for _ in range(rs.randint(1, 4)):
-                            tree(xa + rs.uniform(1.0, w - 1.0), ym - sg * rs.uniform(1.0, 9.0), 1.05, 0.28)
-                # the odd car at the kerb
-                for _ in range(rs.randint(1, 4)):
+                if kind == "pasture":                              # open grass at the town's edge, one barn, a line of poplars
+                    lots.append((bx0 + 3.2, bx1 - 3.2, by0 + 3.2, by1 - 3.2, rs.uniform(0.2, 0.9)))
+                    b, x, y = Buf(95 + i), bx0 + rs.uniform(12, 60), by0 + rs.uniform(14, 40)
+                    _gabled(b, x, x + 17, y, y + 10, 4.6, 0.55)
+                    _rigid(b.obj(f"barn{i}_{j}", [M["a_barn"], M["a_metal"]]))
+                    for q in range(9):
+                        tree(bx1 - 6 + rs.normal(0, 0.4), by0 + 8 + q * 6.4, 1.0, 0.0, 0.85)
+                    for _ in range(10):
+                        tree(rs.uniform(bx0 + 5, bx1 - 5), rs.uniform(by0 + 5, by1 - 5), 1.1, 0.2)
+                    continue
+                if rs.uniform() < 0.34:                            # houses at both ends face the side streets
+                    e = 29.0
+                    n = rs.randint(3, 5)
+                    for q in range(n):
+                        y = by0 + 3 + (H - 6) * (q + 0.5) / n
+                        lot(bx0, y, 0, -1, (H - 6) / n, e)
+                        lot(bx1, y, 0, 1, (H - 6) / n, e)
+                    for sg in (0, 1):
+                        for q in range(2):
+                            lot(bx0 + e + (W - 2 * e) * (q + 0.5) / 2, by1 if sg else by0, -1 if sg else 1, 0, (W - 2 * e) / 2, H / 2)
+                else:
+                    for sg in (0, 1):
+                        cut = np.cumsum(np.r_[0.0, rs.uniform(0.8, 1.25, rs.choice([4, 5, 5, 6]))])
+                        cut = bx0 + 3 + (W - 6) * cut / cut[-1]
+                        for a, c in zip(cut[:-1], cut[1:]):
+                            lot((a + c) / 2, by1 if sg else by0, -1 if sg else 1, 0, c - a, H / 2)
+                for _ in range(rs.randint(1, 5)):                  # the odd car at the kerb
                     x, y = rs.uniform(bx0 + 8, bx1 - 8), by0 - 1.25
-                    if seen(x, y, 0) and math.hypot(x - EYE[0], y - EYE[1]) < 420:
+                    if seen(x, y, 0) and near(x, y, 460):
                         car(x, y, 180 + rs.normal(0, 0.8))
         # beyond the last blocks: windbreaks and scattered trees up to the foot of the range
-        for _ in range(520):
+        for _ in range(230):
             x, y = rs.uniform(-980, st.SX + I0 * st.BX - 6), rs.uniform(-760, 700)
-            if abs(y - float(river_y(x))) < 26:
-                continue
-            tree(x, y, 1.15, 0.4)
+            for _ in range(rs.randint(1, 8)):
+                a, c = x + rs.normal(0, 13), y + rs.normal(0, 13)
+                if abs(c - float(river_y(a))) > 26:
+                    tree(a, c, 1.1, 0.3)
         pave.obj("aerial_paving", M["kerb"])
         fence.obj("aerial_fences", M["fence"])
-        shed.obj("aerial_sheds", [M["fence"], M["nroof0"]])
+        shed.obj("aerial_sheds", [M["fence"], M["a_metal"]])
         lot_plates(lots)
-        # the street lamps still on: small cold points at the crossings
-        b, lm = Buf(74), []
+        # the street lamps still on: small points at the crossings
+        b = Buf(74)
         for i in range(I0, I1 + 2):
             for j in range(J0, J1 + 2):
                 x, y = st.SX + i * st.BX + 5.6, st.SY + j * st.BY + 5.6
-                if not seen(x, y, 5) or math.hypot(x - EYE[0], y - EYE[1]) < 60:
+                if not seen(x, y, 5) or near(x, y, 60):
                     continue
                 b.cyl((x, y, 0), (x, y, 7.4), 0.09, 0.06, n=8)
                 b.beam((x, y, 7.4), (x - 1.3, y - 1.3, 7.8), 0.07, 0.07)
@@ -380,5 +633,7 @@ def build(cars):
                 s = sk.sphere(f"alamp{i}_{j}", 0.17, (x - 1.45, y - 1.45, 7.66), M["town_light"], segs=10)
                 s.visible_shadow = s.visible_diffuse = False
         b.obj("aerial_lamps", M["galv"])
+    n = bend(bpy.data.collections["aerial"])
+    with g.into("aerial"):
         quadcopter()
-    print(f"LAKE_TOWN aerial: {n_h} houses, {n_t} trees, {n_c} cars", flush=True)
+    print(f"LAKE_TOWN aerial: {N['h']} houses, {N['t']} trees, {N['c']} cars, {n} things laid on the curves", flush=True)

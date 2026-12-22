@@ -113,8 +113,8 @@ def loop(name, x0, x1, y0, y1, rows, m, step=0.7, zfun=None):
     return g.obj(name, g.fast_mesh(name, V, F, m, tone=np.full(len(V), 0.4), smooth=False))
 
 
-def plate(name, x0, x1, y0, y1, z, m):
-    P = rrect(x0, x1, y0, y1, RK, 40.0)
+def plate(name, x0, x1, y0, y1, z, m, step=40.0):
+    P = rrect(x0, x1, y0, y1, RK, step)
     return g.obj(name, g.fast_mesh(name, np.column_stack([P, np.full(len(P), z)]), [tuple(range(len(P)))], m, uv=P))
 
 
@@ -183,7 +183,8 @@ def build_near(lawn_reach=22.0):
         dr.add(P, g._BOX_F)
     dr.obj("home_drive", M["drive"], bevel=0.008)
     # ---------------- soil, beds, edging
-    g.grid("home_lot", x0 + 1.45, 19.2, -10.2, 9.0, 0.3, lambda X, Y: gz(X, Y) - 0.012, M["soil"])
+    for nm, a, b, c in (("w", x0 + 1.45, -6.2, -10.2), ("e", -0.7, 19.2, -10.2), ("n", -6.2, -0.7, 0.92)):      # none under the drive
+        g.grid(f"home_lot_{nm}", a, b, c, 9.0, 0.3, lambda X, Y: gz(X, Y) - 0.012, M["soil"])
     bed = Buf(53)
     for a, b in ((-0.15, 4.16), (6.86, 10.62)):
         g.grid(f"bed{a}", a, b, -3.62, -2.78, 0.12,
@@ -279,7 +280,7 @@ def blades(name, P, rs, hgt=(0.034, 0.088), blade=0.0032, m=None):
 
 
 # ---------------------------------------------------------------- streets and blocks
-def build_streets(i0, i1, j0, j1, river=None, bridges=()):
+def build_streets(i0, i1, j0, j1, river=None, bridges=(), far_step=40.0):
     """Blocks i (east) and j (north), 0,0 the home block: kerbs, gutters, walks, ground; the streets between them."""
     for i in range(i0, i1 + 1):
         for j in range(j0, j1 + 1):
@@ -292,7 +293,7 @@ def build_streets(i0, i1, j0, j1, river=None, bridges=()):
             zf = kerb_z if (i, j) == (0, 0) else None
             loop(f"kerb{i}_{j}", x0, x1, y0, y1, ((-0.45, -0.150), (-0.012, -0.150), (0.0, -0.140), (0.012, -0.012), (0.030, 0.0), (0.150, 0.004), (0.155, -0.05)),
                  M["kerb"], step=st, zfun=zf)
-            plate(f"block{i}_{j}", x0 + 0.13, x1 - 0.13, y0 + 0.13, y1 - 0.13, -0.004 if near else -0.002, M["soil"] if near else M["field"])
+            plate(f"block{i}_{j}", x0 + 0.13, x1 - 0.13, y0 + 0.13, y1 - 0.13, -0.004 if near else -0.002, M["soil"] if near else M["field"], far_step)
             if (i, j) != (0, 0):
                 # the walk round the block, one strip back from the kerb
                 loop(f"walk{i}_{j}", x0, x1, y0, y1, ((1.55, 0.0), (1.56, 0.012), (2.95, 0.012), (2.96, 0.0)), M["kerb"], step=1.5 if near else 8.0)
@@ -302,14 +303,14 @@ def build_streets(i0, i1, j0, j1, river=None, bridges=()):
     for j in range(j0, j1 + 2):
         y = SY + j * BY
         near = j in (0, 1)
-        xs = np.arange(xw, xe + 0.1, 3.0 if near else 40.0)
+        xs = np.arange(xw, xe + 0.1, 3.0 if near else far_step)
         g.ribbon(f"street_ew{j}", [(float(a), y) for a in xs], v, lambda a, b: -0.148, M["asphalt"] if near else M["asphalt_far"], crown=0.075, hw=HW)
     for i in range(i0, i1 + 2):
         x = SX + i * BX
         near = i in (0,)
         parts = [(ys_, yn)] if river is None or i in bridges else [(ys_, SY + river * BY + HW), (SY + (river + 1) * BY - HW, yn)]
         for q, (ya, yb) in enumerate(parts):
-            ys = np.append(np.arange(ya, yb - 1.0, 3.0 if near else 40.0), yb)
+            ys = np.append(np.arange(ya, yb - 1.0, 3.0 if near else far_step), yb)
             g.ribbon(f"street_ns{i}_{q}", [(x, float(b)) for b in ys], v, lambda a, b: -0.151, M["asphalt"] if near else M["asphalt_far"], crown=0.075, hw=HW)
 
 

@@ -14,6 +14,7 @@ move (all through the held point, so the subject stays where it is in the frame)
     "arc": degrees the camera circles the held point from first to last frame (+ : to the right)
     "rise": the same, upward           "dolly": % closer to it (+ : in)          "zoom": % of lens (+ : in)
     "truck": metres sideways without turning          "hold": [x, y] of the frame (0..1), default the centre
+    "near": second renders only behind things nearer than this (metres)
     "frame": a base zoom in % that hides the picture's borders (default: just enough)
 """
 import math
@@ -598,7 +599,7 @@ def strips(z, meta, move, least=20, margin=40):
     wh, _, ok, _ = hidden(W, np.zeros(W.shape + (3,), np.float32), d, lab, fy, fx, fr, gx, gy, 12, 1.3 * SS * px, 0.45 / px)
     y, x = np.nonzero(ok)
     zn, zf = 1 / W[y, x], 1 / wh[y, x]
-    left, out = np.ones(len(y), bool), []
+    left, out = zn < move.get("near", 1e9), []                           # "near": only behind what stands nearer than this (metres)
     grid = np.exp(np.linspace(np.log(max(.05, zn.min())), np.log(zn.max() * 1.6), 160)) if len(y) else []
     while left.sum() > .0015 * W.size and len(out) < 3:                  # the distance that lies between front and back for most of what is left
         n = [int((left & (zn * 1.03 < c) & (c < zf * .97)).sum()) for c in grid]

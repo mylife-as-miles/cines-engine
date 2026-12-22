@@ -627,7 +627,8 @@ def phone_body(name="phone body"):
 
 def phone_face(name, disp=None):
     """Black glass. With `disp` (display half sizes and corner radius) it carries a panel behind it: the node
-    `screen_strength` lights it an even neutral white inside rounded corners (0 leaves black glass)."""
+    `screen_strength` lights it an even neutral white inside rounded corners (0 leaves black glass), and `corner_cut` = 1
+    takes away the sheet's square corners, which from low down stand out over the phone's round ones."""
     m, nt, b = _new(name)
     o = _obj(nt)
     b.inputs["Base Color"].default_value = (0.0045, 0.0048, 0.0055, 1)
@@ -646,6 +647,10 @@ def phone_face(name, disp=None):
         s.outputs[0].default_value = 0.0
         b.inputs["Emission Color"].default_value = (1.0, 1.0, 1.0, 1.0)
         _link(nt, _math(nt, "MULTIPLY", inside, s.outputs[0]), b.inputs["Emission Strength"])
+        cut = _n(nt, "ShaderNodeValue")
+        cut.name = "corner_cut"
+        cut.outputs[0].default_value = 0.0
+        _link(nt, _inv(nt, _math(nt, "MULTIPLY", _inv(nt, inside), cut.outputs[0])), b.inputs["Alpha"])
         m.cycles.emission_sampling = "NONE"                      # the light above the glass does the lighting
     return m
 
