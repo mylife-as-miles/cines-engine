@@ -1,5 +1,9 @@
 """The courtroom set for '521 Days Missing' (Ch 10 'What the Court Record Says'): a generic US federal district
-courtroom on a weekday, empty, its overhead lights mostly off, cold low November sun coming through tall windows.
+courtroom on a weekday, empty, its overhead lights mostly off, warm late sun coming through tall windows.
+
+IN COLOUR since 22 Dec 2026: mahogany panelling, honey-oak millwork, cream plaster, burgundy carpet, green leather,
+brass rail, sconces and green-shaded desk lamps; the sun is gold, the sky's light in every shade is blue, dust hangs in
+the shafts. Where the notes below still say smoked oak, dark walnut, cool or cold, they are history.
 
 Rebuilt from the last film's courtroom_set.py (read-only there): its helpers, boards, pews, bar, doors and bench are
 kept; its dock, its three-judge bench, its facing counsel desks and the blank emblem field (all of which read as a
@@ -34,7 +38,7 @@ import math
 
 import bpy
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import props
 import setkit as sk
@@ -84,19 +88,22 @@ SHADE = (0.18, 0.1, 0.06)   # how far each roller shade is lowered (fraction of 
                             # throws the pane behind the judge's chair)
 MULLION = 0.07              # the steel glazing bars: thick enough that the 3 x 4 grid prints across the room
 
-COOL = (0.84, 0.91, 1.0)    # the downlights' cool white
-DAY = (0.78, 0.86, 1.0)     # sky light
-SUN_RGB = (0.83, 0.9, 1.0)  # a low November sun, graded cold
-WALNUT = (0.072, 0.053, 0.039)    # the millwork (bench, tables, rail, benches): a desaturated walnut (0.15 and 0.1 read
-                                  # as pale laminate under the sun, the cans and the grade)
-PANEL = (0.045, 0.037, 0.03)      # the panelling (back and side walls): smoked oak, darker than the millwork so the
-                                  # bench, the bar and the tables stand off the wall
+GOLD = (1.0, 0.80, 0.54)    # every lamp in the room: pale gold (never the signal's orange)
+DAY = (0.34, 0.56, 1.0)     # sky light: blue, in every shade
+SUN_RGB = (1.0, 0.72, 0.42) # the late sun, low and warm
+BOUNCE = (1.0, 0.68, 0.42)  # what the sun sends back up off the oak and the carpet
+WALNUT = (0.330, 0.158, 0.056)    # the millwork (bench, tables, rails, public benches): honey oak
+PANEL = (0.150, 0.038, 0.016)     # the panelling (back and side walls, the bar's and boxes' insets): polished mahogany,
+                                  # darker and redder than the millwork, so the bench and the rails stand off the wall
+                                  # and pale text can lie on it
+CREAM = (0.70, 0.59, 0.41)        # the painted walls
 
-SUN = dict(strength=55.0, elev=12.0, azim=28.0, angle=0.4)   # azim: degrees the beam turns from -X toward +Y; a
+SUN = dict(strength=48.0, elev=12.0, azim=28.0, angle=0.4)   # azim: degrees the beam turns from -X toward +Y; a
                             # small disc (0.4 deg) so the window bars print; low enough that window 2's top panes land
                             # above the bench cap on the boarding behind the judge's chair
-WIN_FILL = 110.0            # sky fill behind each window (W): 40 left the gallery and the left wall black
-SKY = (3.5, 2.0)            # the sky seen through the glass: at the horizon, and high up
+WIN_FILL = 260.0            # sky fill behind each window (W)
+# the sky seen through the glass, from the horizon up: straw, rose, blue
+SKY = ((0.0, (2.90, 2.05, 1.15)), (0.22, (2.60, 1.75, 1.20)), (0.48, (1.35, 1.45, 1.75)), (1.0, (0.36, 0.72, 1.70)))
 SKY_X = 46.0                # the sky plane, far out; bare trees and a low roofline stand in front of it
 CAN_W = 1600.0              # a lit downlight (spot, W)
 # the walnut's figure: soft streaks 2-5 cm across, stretched 20:1 along each board, soft wandering latewood lines,
@@ -104,7 +111,7 @@ CAN_W = 1600.0              # a lit downlight (spot, W)
 WOOD = dict(contrast=0.6, rough=(0.28, 0.46), coat=0.38, tone_var=0.15, figure=0.035, stretch=20.0)
 TOP_ROUGH = (0.30, 0.50)    # the table and desk tops: worn satin driven by the grain, faint lacquer scratches
 TOP = dict(WOOD, rough=TOP_ROUGH, kick=0.0, grain_rough=True, scratch=1.0)
-OAK = dict(contrast=0.5, rough=(0.4, 0.55), coat=0.15, tone_var=0.15, figure=0.03, stretch=20.0)
+OAK = dict(contrast=0.62, rough=(0.30, 0.48), coat=0.30, tone_var=0.15, figure=0.03, stretch=20.0)
 
 M = {}
 LIGHTS = {}
@@ -117,43 +124,46 @@ def materials():
     if M:
         return M
     M.update(
-        wal=mt.veneer("walnut", WALNUT, "Z", **WOOD),
-        wal_h=mt.veneer("walnut along", WALNUT, "X", **WOOD),
-        wal_y=mt.veneer("walnut across", WALNUT, "Y", **WOOD),
-        top=mt.veneer("walnut top", tuple(c * 1.08 for c in WALNUT), "X", **TOP),
-        top_y=mt.veneer("walnut top across", tuple(c * 1.08 for c in WALNUT), "Y", **TOP),
-        oak=mt.veneer("smoked oak", PANEL, "Z", **OAK),
-        oak_h=mt.veneer("smoked oak along", PANEL, "X", **OAK),
-        oak_y=mt.veneer("smoked oak across", PANEL, "Y", **OAK),
-        backing=mt.satin("reveal black", (0.012, 0.011, 0.01), rough=(0.6, 0.75)),
-        plinth=mt.satin("plinth", (0.02, 0.019, 0.018), rough=(0.45, 0.6), grime=0.3),
-        wall=mt.plaster("wall plaster", (0.12, 0.125, 0.13)),
-        jamb=mt.plaster("jamb plaster", (0.2, 0.205, 0.21), grime=0.12, bump=0.03),
-        ceil=mt.plaster("ceiling plaster", (0.2, 0.205, 0.21), grime=0.15, bump=0.03),
-        carpet=mt.carpet("well carpet", (0.045, 0.05, 0.058)),
-        runner=mt.carpet("aisle runner", (0.024, 0.026, 0.032), tile=0.6),
-        dais_carpet=mt.carpet("dais carpet", (0.033, 0.036, 0.046)),
-        grille=mt.satin("grille", (0.2, 0.205, 0.21), rough=(0.4, 0.55), metal=0.3),
-        speaker=mt.satin("speaker", (0.05, 0.05, 0.052), rough=(0.5, 0.65)),
+        wal=mt.veneer("honey oak", WALNUT, "Z", **WOOD),
+        wal_h=mt.veneer("honey oak along", WALNUT, "X", **WOOD),
+        wal_y=mt.veneer("honey oak across", WALNUT, "Y", **WOOD),
+        top=mt.veneer("honey oak top", tuple(c * 1.08 for c in WALNUT), "X", **TOP),
+        top_y=mt.veneer("honey oak top across", tuple(c * 1.08 for c in WALNUT), "Y", **TOP),
+        oak=mt.veneer("mahogany", PANEL, "Z", **OAK),
+        oak_h=mt.veneer("mahogany along", PANEL, "X", **OAK),
+        oak_y=mt.veneer("mahogany across", PANEL, "Y", **OAK),
+        backing=mt.satin("reveal black", (0.018, 0.008, 0.005), rough=(0.6, 0.75)),
+        plinth=mt.satin("plinth", (0.045, 0.016, 0.009), rough=(0.45, 0.6), grime=0.3),
+        wall=mt.plaster("wall plaster", CREAM),
+        jamb=mt.plaster("jamb plaster", (0.76, 0.66, 0.48), grime=0.12, bump=0.03),
+        ceil=mt.plaster("ceiling plaster", (0.72, 0.62, 0.45), grime=0.15, bump=0.03),
+        carpet=mt.carpet("well carpet", (0.205, 0.016, 0.028)),
+        runner=mt.carpet("aisle runner", (0.105, 0.008, 0.022), tile=0.6),
+        dais_carpet=mt.carpet("dais carpet", (0.150, 0.012, 0.026)),
+        grille=mt.dark_metal("grille"),
+        speaker=mt.satin("speaker", (0.085, 0.040, 0.022), rough=(0.5, 0.65)),
         laptop=mt.satin("laptop shell", (0.09, 0.092, 0.095), rough=(0.32, 0.45), metal=0.7),
         tumbler=mt.clear_glass("clear glass", 1.5, 0.02),
         water=mt.clear_glass("water", 1.33, 0.0),
-        leather=mt.leather("chair leather", (0.05, 0.05, 0.052), 0.55),
+        leather=mt.leather("chair leather"),
         screen=mt.screen_off("screen off"),
         kit=mt.satin("kit plastic", (0.022, 0.022, 0.024), rough=(0.4, 0.55), spec=0.4),
-        silhouette=mt.matte("outside silhouette"),
-        card=mt.satin("folder card", (0.05, 0.055, 0.065), rough=(0.7, 0.85), spec=0.25),
+        silhouette=mt.matte("outside brick", (0.05, 0.02, 0.015), air=(0.30, 0.135, 0.120)),
+        branch=mt.matte("outside branches", (0.03, 0.02, 0.015), air=(0.135, 0.070, 0.062)),
+        card=mt.satin("folder card", (0.030, 0.075, 0.230), rough=(0.7, 0.85), spec=0.25),
         bronze=mt.dark_metal("bronze"),
-        frame=mt.satin("window frame", (0.03, 0.032, 0.035), rough=(0.3, 0.45), metal=0.6),
-        sill=mt.blank_panel("stone sill", (0.16, 0.16, 0.158)),
-        trim=mt.satin("downlight trim", (0.3, 0.305, 0.31), rough=(0.35, 0.45), metal=0.4),
+        frame=mt.satin("window frame", (0.060, 0.034, 0.020), rough=(0.3, 0.45), metal=0.6),
+        sill=mt.blank_panel("stone sill", (0.52, 0.42, 0.28)),
+        trim=mt.dark_metal("downlight trim"),
         bezel=mt.satin("bezel", (0.012, 0.012, 0.013), rough=(0.4, 0.55)),
-        lens_off=mt.satin("downlight lens off", (0.05, 0.052, 0.055), rough=(0.25, 0.35)),
+        lens_off=mt.satin("downlight lens off", (0.16, 0.12, 0.07), rough=(0.25, 0.35)),
         dome=mt.glass("dome glass", (0.25, 0.26, 0.28)),
-        white=mt.satin("white plastic", (0.45, 0.45, 0.44), rough=(0.4, 0.5)),
+        white=mt.satin("white plastic", (0.62, 0.55, 0.42), rough=(0.4, 0.5)),
         pane=mt.glass("window glass", (0.9, 0.93, 0.95), refl=0.06, vary=0.14),
         shade=mt.shade("roller shade"),
-        paper=mt.blank_panel("blank pad", (0.36, 0.355, 0.345)),
+        paper=mt.blank_panel("blank pad", (0.76, 0.64, 0.40)),
+        green_glass=mt.lamp_glass("green lamp glass", (0.05, 0.62, 0.17), 1.7),
+        globe=mt.glow("lamp globe", GOLD, 5.5),
     )
     return M
 
@@ -190,7 +200,7 @@ def mesh_obj(name, bm, m, smooth=False):
     return ob
 
 
-def area(name, loc, size, energy, colour=COOL, spread=180, rot=(0, 0, 0), camera=False):
+def area(name, loc, size, energy, colour=GOLD, spread=180, rot=(0, 0, 0), camera=False):
     li = sk.area_light(name, loc, size, energy, colour, spread_deg=spread, rot=rot)
     li.visible_camera = camera
     LIGHTS[name] = li
@@ -292,7 +302,7 @@ def shell():
     window("win_g", *WIN_G)
     # the sky the windows look onto: one tall plane far outside the right wall, brightest at the horizon, seen only by
     # the camera and in reflections (it lights nothing and casts no shadow: the sun and the sky fills do the lighting)
-    sky = box("sky", (0.01, 220.0, 70.0), (SKY_X, 60.0, 30.0), mt.sky("sky", DAY, SKY[0], SKY[1], 2.0, 16.0))
+    sky = box("sky", (0.01, 220.0, 70.0), (SKY_X, 60.0, 30.0), mt.sky("sky", SKY, 1.0, 15.0))
     outside_only(sky)
     outside()
     ceiling()
@@ -342,8 +352,9 @@ def outside():
     outside_only(span("out_roof", 30.0, 44.0, 4.0, 90.0, -1.0, 3.6, m))
     outside_only(span("out_cornice", 29.6, 44.0, 4.0, 90.0, 3.6, 3.95, m))
     outside_only(span("out_parapet", 30.2, 44.0, 4.0, 90.0, 3.95, 4.25, m))
-    tree("out_tree0", (18.0, 10.5, 0.0), 13.0, 3, m)
-    tree("out_tree1", (21.0, 21.0, 0.0), 11.5, 11, m)
+    b = materials()["branch"]
+    tree("out_tree0", (18.0, 10.5, 0.0), 13.0, 3, b)
+    tree("out_tree1", (21.0, 21.0, 0.0), 11.5, 11, b)
 
 
 def sun():
@@ -434,10 +445,10 @@ def ceiling():
             level = lit.get((x, y), 0.0)
             downlight(f"can_{x:+.1f}_{y:+.1f}", x, y, level)
     # a linear wall-washer in the soffit over the bench wall: grazes the panelling behind the judge, falling off down
-    slot = box("washer_slot", (5.4, 0.05, 0.012), (0, Y1 - BULK_W + 0.16, BULK - 0.004), mt.glow("washer lens", COOL, 1.0))
+    slot = box("washer_slot", (5.4, 0.05, 0.012), (0, Y1 - BULK_W + 0.16, BULK - 0.004), mt.glow("washer lens", GOLD, 1.0))
     CEILING.append(slot)
     src = (0, Y1 - BULK_W + 0.16, BULK - 0.03)
-    area("washer", src, (5.2, 0.04), 26.0, COOL, spread=100, rot=aim_rot(src, (0, Y1 + 0.5, BULK - 2.6)))
+    area("washer", src, (5.2, 0.04), 26.0, GOLD, spread=100, rot=aim_rot(src, (0, Y1 + 0.5, BULK - 2.6)))
 
 
 def downlight(name, x, y, level, size_deg=56, blend=0.65):
@@ -446,13 +457,13 @@ def downlight(name, x, y, level, size_deg=56, blend=0.65):
     m = materials()
     ring = sk.cyl(f"{name}_trim", 0.095, 0.02, (x, y, H - 0.01), m["trim"], verts=48)
     if level > 0:
-        lens_m = mt.glow(f"{name} lens", COOL, 18.0 * level)
+        lens_m = mt.glow(f"{name} lens", GOLD, 18.0 * level)
     else:
         lens_m = m["lens_off"]
     lens = sk.cyl(f"{name}_lens", 0.072, 0.01, (x, y, H - 0.017), lens_m, verts=48)
     CEILING.extend([ring, lens])
     if level > 0:
-        li = spot(name, (x, y, H - 0.04), (x * 0.9, y + 0.5, 0.0), CAN_W * level, COOL, size_deg, blend, radius=0.06)
+        li = spot(name, (x, y, H - 0.04), (x * 0.9, y + 0.5, 0.0), CAN_W * level, GOLD, size_deg, blend, radius=0.06)
         LENS[name] = lens_m
         return li
     return None
@@ -666,8 +677,8 @@ def witness_box(chair_src, mic_src):
     p = 0.07
     for k, (x, y) in enumerate(((x0 + p / 2, y0 + p / 2), (x1 - p / 2, y0 + p / 2), (x0 + p / 2, y1 - p / 2))):
         box(f"wit_post{k}", (p, p, 1.06), (x, y, z + 0.53), m["wal"], bevel=0.007)
-    frame_panel("wit_front", x0 + p, x1 - p, y0 + p / 2, z, z + 1.05, "x", m["wal"], m["wal_h"], cap=0.16, cap_off=0.03)
-    frame_panel("wit_side", y0 + p, y1 - p, x0 + p / 2, z, z + 1.05, "y", m["wal"], m["wal_y"], cap=0.1)
+    frame_panel("wit_front", x0 + p, x1 - p, y0 + p / 2, z, z + 1.05, "x", m["oak"], m["wal_h"], cap=0.16, cap_off=0.03)
+    frame_panel("wit_side", y0 + p, y1 - p, x0 + p / 2, z, z + 1.05, "y", m["oak"], m["wal_y"], cap=0.1)
     ch = instance(chair_src, "witness_chair", (x0 + 0.55, y0 + 0.55, z), 180 + 32)
     ch.scale = tuple(v * 0.72 for v in ch.scale)
     instance(mic_src, "witness_mic", (x0 + 0.32, y0 + 0.08, z + 1.05), 90 + 40)
@@ -685,7 +696,7 @@ def jury_box(chair_src):
     p = 0.08
     for k, y in enumerate((ya + p / 2, yb - p / 2)):
         box(f"jury_post{k}", (p, p, 1.08), (xf + p / 2, y, 0.54), m["wal"], bevel=0.007)
-    frame_panel("jury_front", ya + p, yb - p, xf + 0.02, 0.0, 1.05, "y", m["wal"], m["wal_y"], cap=0.14, cap_off=0.03)
+    frame_panel("jury_front", ya + p, yb - p, xf + 0.02, 0.0, 1.05, "y", m["oak"], m["wal_y"], cap=0.14, cap_off=0.03)
     for k, y in enumerate((ya + 0.02, yb - 0.02)):
         frame_panel(f"jury_end{k}", xf + p, xw, y, 0.0, 1.05, "x", m["wal"], m["wal_h"])
     k = 0
@@ -852,7 +863,13 @@ def bar():
                 bevel=0.008)
         for k, (xa, xb) in enumerate(zip(xs, xs[1:])):
             a0, a1 = sorted((s * (xa + p / 2), s * (xb - p / 2)))
-            frame_panel(f"bar_run{s:+d}{k}", a0, a1, BAR_Y, z0, z1, "x", m["wal"], m["wal_h"])
+            frame_panel(f"bar_run{s:+d}{k}", a0, a1, BAR_Y, z0, z1, "x", m["oak"], m["wal_h"])
+        # a brass rail over the bar's cap, on a short bracket at each post
+        rail = sk.cyl(f"bar_brass{s:+d}", 0.013, xs[-1] - xs[0], (s * (xs[0] + xs[-1]) / 2, BAR_Y, z1 + 0.125), m["bronze"],
+                      rot=(0, math.pi / 2, 0), verts=24)
+        for k, x in enumerate(xs):
+            sk.cyl(f"bar_bracket{s:+d}{k}", 0.008, 0.075, (s * x, BAR_Y, z1 + 0.09), m["bronze"], verts=16)
+            sk.sphere(f"bar_ball{s:+d}{k}", 0.021, (s * x, BAR_Y, z1 + 0.125), m["bronze"], segs=24)
         # the gate leaf on this side of the aisle, closed (a hair open on the right)
         g0, g1 = sorted((s * 0.012, s * (0.8 - 0.008)))
         leaf = []
@@ -862,7 +879,7 @@ def bar():
             leaf.append(span(f"bar_gate{s:+d}_frame{k}", x0, x1, BAR_Y - 0.022, BAR_Y + 0.022, zz0, zz1, m["wal"],
                              bevel=0.005))
         leaf.append(span(f"bar_gate{s:+d}_panel", g0 + 0.06, g1 - 0.06, BAR_Y - 0.012, BAR_Y + 0.012, 0.15, z1 - 0.14,
-                         m["wal"], bevel=0.003))
+                         m["oak"], bevel=0.003))
         hx = s * (0.8 - 0.012)
         pivot = bpy.data.objects.new(f"bar_gate{s:+d}_hinge", None)
         bpy.context.scene.collection.objects.link(pivot)
@@ -941,8 +958,8 @@ PEW_TONE = (1.0, 0.95, 0.9, 0.85)   # per row, front to back: the rows nearest t
 def gallery():
     """The public benches: two blocks of two either side of the centre aisle, four rows deep, empty."""
     for r, tone in enumerate(PEW_TONE):
-        M[f"pew_end{r}"] = mt.veneer(f"walnut row{r}", tuple(c * tone for c in WALNUT), "Z", **WOOD)
-        M[f"pew_slat{r}"] = mt.veneer(f"walnut along row{r}", tuple(c * tone for c in WALNUT), "X", **WOOD)
+        M[f"pew_end{r}"] = mt.veneer(f"honey oak row{r}", tuple(c * tone for c in WALNUT), "Z", **WOOD)
+        M[f"pew_slat{r}"] = mt.veneer(f"honey oak along row{r}", tuple(c * tone for c in WALNUT), "X", **WOOD)
     k = 0
     for r, y in enumerate(ROWS):
         for c, x in enumerate(PEW_X):
@@ -953,20 +970,105 @@ def gallery():
 
 
 # ---------------------------------------------------------------- fills
-RIM_GALLERY = 50.0      # W: the cool glint along the pew rails and seat noses in the wide
-LEFT_BOUNCE = 15.0      # W: the sky's bounce on the left wall's panelling (it was a black band in the wide)
+RIM_GALLERY = 170.0     # W: the blue glint along the pew rails and seat noses in the wide
+LEFT_BOUNCE = 26.0      # W: the sky's bounce on the left wall (it was a black band in the wide)
 RIM_CHAIR = 15.0        # W: behind the pulled-out defence chair, so its backrest outline reads in the table close
+SUN_BOUNCE = 70.0       # W: the sun's patches sent back up from the floor and the oak: warm on the ceiling and walls
+GALLERY_BACK = 60.0     # W: the same off the cream rear wall, on the backs of the public benches
 
 
 def fills():
-    """Three weak, cool fills the windows would give the room by bounce, each placed for one job. Invisible to the
-    camera; the stage turns each one off for the cameras it does not serve."""
+    """What the windows and the sun give the room by bounce, each fill placed for one job: blue from the sky, warm from the
+    sun's patches. Invisible to the camera; the stage turns each one off for the cameras it does not serve."""
     src = (5.45, -5.4, 2.4)
     area("rim_gallery", src, (0.6, 3.0), RIM_GALLERY, DAY, spread=120, rot=aim_rot(src, (-4.0, -5.9, 0.7)))
     src = (-4.2, -3.6, 2.9)
     area("left_bounce", src, (1.0, 3.0), LEFT_BOUNCE, DAY, spread=150, rot=aim_rot(src, (-XW, -3.6, 1.9)))
     src = (-1.62, -0.72, 1.18)
     area("rim_chair", src, (0.3, 1.0), RIM_CHAIR, DAY, spread=110, rot=aim_rot(src, (-1.15, -1.6, 0.85)))
+    src = (-0.6, 1.6, 1.35)
+    area("sun_bounce", src, (5.0, 4.0), SUN_BOUNCE, BOUNCE, spread=170, rot=aim_rot(src, (-0.2, 1.7, 9.0)))
+    src = (0.6, -8.2, 2.9)
+    area("gallery_back", src, (7.0, 1.6), GALLERY_BACK, (1.0, 0.80, 0.58), spread=150, rot=aim_rot(src, (0.6, -4.6, 0.6)))
+    for n in ("rim_gallery", "left_bounce", "rim_chair", "sun_bounce", "gallery_back"):
+        LIGHTS[n].visible_glossy = n == "rim_gallery"
+        LIGHTS[n].visible_volume_scatter = False
+
+
+# ---------------------------------------------------------------- brass lamps and the dust in the sun
+def bench_lamp(name, loc, turn_deg, watts=5.0):
+    """A brass desk lamp with a green glass shade: a round foot, a column, a long half-round shade glowing from inside."""
+    m = materials()
+    x, y, z = loc
+    t = math.radians(turn_deg)
+    prof = [(0.0, 0.0), (0.082, 0.0), (0.085, 0.006), (0.078, 0.014), (0.040, 0.022), (0.016, 0.040), (0.0, 0.044)]
+    lathe(f"{name}_foot", prof, loc, m["bronze"])
+    sk.cyl(f"{name}_column", 0.009, 0.30, (x, y, z + 0.18), m["bronze"], verts=20)
+    bm = bmesh.new()
+    rows = []
+    L, W, Hh = 0.27, 0.15, 0.085
+    for i in range(33):
+        u = -1 + i / 16
+        k = 0.12 + 0.88 * max(0.0, 1 - abs(u) ** 5) ** 0.42
+        rows.append([bm.verts.new((u * L / 2, W / 2 * math.sin(v), Hh * math.cos(v) * k)) for v in
+                     (math.radians(-88 + 11 * j) for j in range(17))])
+    for a, b in zip(rows, rows[1:]):
+        for j in range(16):
+            bm.faces.new((a[j], b[j], b[j + 1], a[j + 1]))
+    sh = mesh_obj(f"{name}_shade", bm, m["green_glass"], smooth=True)
+    sh.location, sh.rotation_euler = (x, y, z + 0.315), (math.radians(-6), 0, t)
+    so = sh.modifiers.new("shell", "SOLIDIFY")
+    so.thickness = 0.003
+    sk.sphere(f"{name}_knob", 0.012, (x, y, z + 0.315 + Hh + 0.008), m["bronze"], segs=20)
+    li = bpy.data.lights.new(f"{name}_light", "POINT")
+    li.energy, li.color, li.shadow_soft_size = watts, GOLD, 0.02
+    ob = bpy.data.objects.new(f"{name}_light", li)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = (x, y, z + 0.325)
+    ob.visible_camera = False
+    LIGHTS[f"{name}_light"] = ob
+    return sh
+
+
+def sconce(name, loc, normal, watts=9.0):
+    """A brass wall lamp: a back plate, a short arm, a cup and a round opal globe burning pale gold."""
+    m = materials()
+    p, n = Vector(loc), Vector(normal)
+    q = n.to_track_quat("Z", "Y").to_euler()
+    sk.cyl(f"{name}_plate", 0.058, 0.014, tuple(p + n * 0.007), m["bronze"], rot=q, verts=40)
+    sk.cyl(f"{name}_arm", 0.010, 0.15, tuple(p + n * 0.08), m["bronze"], rot=q, verts=20)
+    c = p + n * 0.155
+    lathe(f"{name}_cup", [(0.0, -0.012), (0.018, -0.012), (0.045, 0.030), (0.041, 0.030), (0.0, 0.004)], tuple(c), m["bronze"])
+    g = sk.sphere(f"{name}_globe", 0.078, tuple(c + Vector((0, 0, 0.092))), m["globe"], segs=40)
+    g.visible_shadow = False
+    li = bpy.data.lights.new(f"{name}_light", "POINT")
+    li.energy, li.color, li.shadow_soft_size = watts, GOLD, 0.078
+    ob = bpy.data.objects.new(f"{name}_light", li)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = c + Vector((0, 0, 0.092))
+    ob.visible_camera = False
+    LIGHTS[f"{name}_light"] = ob
+    return g
+
+
+def brass_lamps():
+    bench_lamp("bench_lamp", (2.24, BENCH_Y + 0.15, CAP_Z), -4.0)
+    bench_lamp("clerk_lamp", (CLERK[0] - 0.02, CLERK[1] - 0.18, TABLE_Z), 6.0, 3.0)
+    sconce("sconce_back", (5.02, Y1 - 0.045, 2.55), (0.0, -1.0, 0.0))
+    sconce("sconce_pier", (XW - 0.075, 2.75, 2.95), (-1.0, 0.0, 0.0))
+
+
+def dust(count=1500, seed=5):
+    """Dust hanging in the room: motes of 2-4 mm in one mesh; only those in the sun's shafts light up."""
+    import random
+    rnd = random.Random(seed)
+    bm = bmesh.new()
+    for _ in range(count):
+        p = Vector((rnd.uniform(-5.4, 5.6), rnd.uniform(-3.4, 7.0), rnd.uniform(0.7, 4.4)))
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=rnd.choice((0.0012, 0.0014, 0.0017, 0.0022)), matrix=Matrix.Translation(p))
+    ob = mesh_obj("dust", bm, mt.satin("dust", (0.80, 0.70, 0.52), rough=(0.8, 0.9)), smooth=True)
+    ob.visible_shadow = ob.visible_diffuse = ob.visible_glossy = False
+    return ob
 
 
 # ---------------------------------------------------------------- dressing

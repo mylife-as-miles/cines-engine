@@ -1,7 +1,7 @@
 """relay_void's four objects and the line, at real sizes, built in Python (the laptop is the kit's prop):
 
-- phone():   a generic slab phone face up (the canyon phone's proportions: 74 x 152 x 8 mm), its display the flat
-             rectangle `screen_phone`, an amber area light just above it that breathes into the beam's haze.
+- slab():    the generic slab phone (74 x 152 x 8 mm) itself; phone(): it lying face up with its amber light and halo;
+             standing_phone(): it upright on its short edge (the `phones` and `phone_one` cameras).
 - headset(): an over-ear headset standing on its cushions as if just set down: oval shells, leatherette cushions round
              speaker cloth, steel sliders, forks round the cups, a padded arched band, a boom mic on the left cup.
 - handset(): a household cordless handset lying face down (its back up: battery-cover seam, a round ringer grille, a
@@ -75,16 +75,29 @@ def circle(r, seg=12):
 
 # ---------------------------------------------------------------- the phone
 
-PHONE = dict(w=0.0742, l=0.1522, d=0.0080, r=0.0095, disp_w=0.064, disp_l=0.136, disp_off=0.003)
+PHONE = dict(w=0.0742, l=0.1522, d=0.0082, r=0.0115, bezel=0.0036, disp_r=0.0082, hole=0.0019)
 
 
-def phone(loc, turn_deg):
-    """The slab phone face up on the floor: a satin metal band round its edge, black cover glass on its face with a
-    real bezel (5 mm at the sides and top, 11 mm chin), the display a flat rectangle set 3 mm toward the top end.
-    Returns (holder, screen, light, halo)."""
+def _flat(name, pts, z, m, uv=None):
+    """A flat face from 2D points at height z (its UVs over the box `uv` = (w, h) centred on the origin)."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(x, y, z) for (x, y) in pts], [], [tuple(range(len(pts)))])
+    if uv:
+        lay = me.uv_layers.new(name="UVMap")
+        for lo in me.loops:
+            x, y = pts[lo.vertex_index]
+            lay.data[lo.index].uv = (x / uv[0] + 0.5, y / uv[1] + 0.5)
+    me.materials.append(m)
+    return st._link(bpy.data.objects.new(name, me))
+
+
+def slab(name, screen_material):
+    """The film's generic slab phone, face up at the origin (long axis Y, face +Z): a satin metal band with a real
+    rounded edge, black cover glass, a display with rounded corners inside an even 3.6 mm bezel, a small camera hole at
+    its top, an ear slit in the bezel. No buttons, no logo, no maker's shape. Returns (parts, display)."""
     P = PHONE
     bm = bmesh.new()
-    ring = rounded_rect(P["w"], P["l"], P["r"], seg=8)
+    ring = rounded_rect(P["w"], P["l"], P["r"], seg=12)
     bot = [bm.verts.new((x, y, 0.0)) for (x, y) in ring]
     top = [bm.verts.new((x, y, P["d"])) for (x, y) in ring]
     bm.faces.new(bot[::-1])
@@ -94,37 +107,94 @@ def phone(loc, turn_deg):
     for i in range(n):
         f = bm.faces.new((bot[i], bot[(i + 1) % n], top[(i + 1) % n], top[i]))
         f.material_index = 2
-    body = st.mesh_obj("phone_body", bm, [M["phone frame"], M["phone glass"], M["phone rim"]])
+    body = st.mesh_obj(f"{name}_body", bm, [M["phone frame"], M["phone glass"], M["phone rim"]])
     bv = body.modifiers.new("bevel", "BEVEL")
-    bv.width, bv.segments, bv.limit_method = 0.0016, 4, "ANGLE"
+    bv.width, bv.segments, bv.limit_method = 0.0020, 5, "ANGLE"
     bv.angle_limit = math.radians(50)
+    bv.material = 2                          # the rounded edge is the band's metal, so it takes the rim light
     body.modifiers.new("wn", "WEIGHTED_NORMAL")
-    # the display: a flat rectangle 0.1 mm proud of the glass (the corners the graphics need)
-    me = bpy.data.meshes.new("screen_phone")
-    hw, hl = P["disp_w"] / 2, P["disp_l"] / 2
-    me.from_pydata([(-hw, -hl, 0), (hw, -hl, 0), (hw, hl, 0), (-hw, hl, 0)], [], [(0, 1, 2, 3)])
-    lay = me.uv_layers.new(name="UVMap")
-    for k, uv in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
-        lay.data[k].uv = uv
-    scr = st._link(bpy.data.objects.new("screen_phone", me))
-    scr.location = (0, P["disp_off"], P["d"] + 0.0001)
-    me.materials.append(M["phone_screen"])
+    dw, dl = P["w"] - 2 * P["bezel"], P["l"] - 2 * P["bezel"]
+    disp = _flat(f"{name}_display", rounded_rect(dw, dl, P["disp_r"], seg=10), P["d"] + 0.0001, screen_material, (dw, dl))
+    hole = _flat(f"{name}_hole", [(x, y + dl / 2 - 0.0062) for (x, y) in circle(P["hole"], 28)], P["d"] + 0.00022,
+                 M["phone glass"])
+    slit = _flat(f"{name}_ear", [(x, y + P["l"] / 2 - 0.0019) for (x, y) in rounded_rect(0.011, 0.0008, 0.0004, 3)],
+                 P["d"] + 0.00012, M["handset grille"])
+    return [body, disp, hole, slit], disp
+
+
+CASE = dict(out=0.0019, under=0.0013, lip=0.0009, over=0.0011)   # how far the case stands out, under and over the slab, and
+                                                               # how far its lip laps onto the glass
+
+
+def case(name, m):
+    """The soft case on a slab: a shell 1.9 mm thick round its sides and back, a rounded lip that stands 0.9 mm over the glass
+    and laps 1.1 mm onto its bezel, so each phone carries its colour from the front, the side and the back. Plain: no
+    lettering, no buttons, no camera cut-out (its back is never seen)."""
+    P, C = PHONE, CASE
+    o, u, d = C["out"], C["under"], P["d"]
+    prof = [(o - 0.0012, -u), (o - 0.0004, -u + 0.0003), (o, -u + 0.0012), (o, d - 0.0004), (o - 0.0003, d + 0.0004), (o - 0.0009, d + C["lip"]),
+            (-C["over"] + 0.0007, d + C["lip"]), (-C["over"] + 0.0001, d + 0.0005), (-C["over"], d + 0.00005)]
+    bm = bmesh.new()
+    rings = [[bm.verts.new((x, y, z)) for (x, y) in rounded_rect(P["w"] + 2 * e, P["l"] + 2 * e, P["r"] + e, seg=14)] for (e, z) in prof]
+    n = len(rings[0])
+    for r0, r1 in zip(rings, rings[1:]):
+        for i in range(n):
+            bm.faces.new((r0[i], r0[(i + 1) % n], r1[(i + 1) % n], r1[i]))
+    bm.faces.new(rings[0][::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    ob = st.mesh_obj(f"{name}_case", bm, m)
+    ob.modifiers.new("wn", "WEIGHTED_NORMAL")
+    return ob
+
+
+def phone(loc, turn_deg):
+    """The slab phone in its coral case, face up on the floor. Returns (holder, display, light, halo): the display is `screen_phone`'s
+    glowing face; the hidden rectangle `screen_phone` (never rendered) keeps the corners for the graphics."""
+    P = PHONE
+    parts, disp = slab("phone", M["phone_screen"])
+    hw, hl = P["w"] / 2 - P["bezel"], P["l"] / 2 - P["bezel"]
+    mark = _flat("screen_phone", [(-hw, -hl), (hw, -hl), (hw, hl), (-hw, hl)], 0.0, M["phone_screen"])
+    mark.location = (0, 0, P["d"] + 0.0001)
+    mark.hide_render = True
     # the display's light: an area the size of the display just above it, facing up into the beam's haze
     li = bpy.data.lights.new("phone_light", "AREA")
-    li.shape, li.size, li.size_y = "RECTANGLE", P["disp_w"], P["disp_l"]
+    li.shape, li.size, li.size_y = "RECTANGLE", 2 * hw, 2 * hl
     li.energy, li.color = 1.0, st.AMBER_LIGHT
     lo = st._link(bpy.data.objects.new("phone_light", li))
-    lo.location, lo.rotation_euler = (0, P["disp_off"], P["d"] + 0.004), (math.pi, 0, 0)
+    lo.location, lo.rotation_euler = (0, 0, P["d"] + 0.004), (math.pi, 0, 0)
     lo.visible_camera = lo.visible_glossy = lo.visible_transmission = False
     # the halo: what a lit display throws round itself in a dark room, a soft warm ring on the floor 5-15 cm out
     # (the slab's own edge keeps a thin dark line of contact shadow next to it)
     ha = bpy.data.lights.new("phone_halo", "POINT")
     ha.energy, ha.color, ha.shadow_soft_size = 1.0, st.AMBER_LIGHT, 0.02
     ho = st._link(bpy.data.objects.new("phone_halo", ha))
-    ho.location = (0, P["disp_off"], P["d"] + 0.030)
+    ho.location = (0, 0, P["d"] + 0.030)
     ho.visible_camera = ho.visible_glossy = ho.visible_transmission = False
-    h = _holder("phone", loc, turn_deg, [body, scr, lo, ho])
-    return h, scr, lo, ho
+    h = _holder("phone", (loc[0], loc[1], loc[2] + CASE["under"]), turn_deg, parts + [case("phone", M["case coral"]), mark, lo, ho])
+    return h, disp, lo, ho
+
+
+def standing_phone(name, loc, turn_deg, lit=True, colour="case coral"):
+    """The slab standing upright on its short edge: its face looks along -Y at turn 0, turned by `turn_deg` about Z.
+    With `lit`, its display is the glowing one and an area light the size of the display stands 3 mm in front of it for
+    what it throws (the floor, the haze). Returns (holder, display, light or None)."""
+    P = PHONE
+    parts, disp = slab(name, M["phone_screen"] if lit else M["phone glass"])
+    parts.append(case(name, M[colour]))
+    lo = None
+    if lit:
+        li = bpy.data.lights.new(f"{name}_spill", "AREA")
+        li.shape, li.size, li.size_y = "RECTANGLE", P["w"] - 2 * P["bezel"], P["l"] - 2 * P["bezel"]
+        li.energy, li.color = 1.0, st.AMBER_LIGHT
+        lo = st._link(bpy.data.objects.new(f"{name}_spill", li))
+        lo.location, lo.rotation_euler = (0, 0, P["d"] + 0.003), (math.pi, 0, 0)
+        lo.visible_camera = lo.visible_glossy = lo.visible_transmission = False
+        parts.append(lo)
+    h = _holder(name, (loc[0], loc[1], P["l"] / 2 + CASE["out"] - 0.0002), 0.0, parts)
+    for p in parts:                          # centred on its thickness, so it stands on its own mark
+        p.location.z -= P["d"] / 2
+    h.rotation_euler = (math.pi / 2, 0.0, math.radians(turn_deg))
+    return h, disp, lo
 
 
 # ---------------------------------------------------------------- the headset
@@ -259,7 +329,7 @@ HS = dict(L=0.155, w_top=0.026, w_bot=0.022, t=0.027, bend=6.0)    # half-widths
 
 
 def handset_material():
-    """The handset's back: graphite satin plastic with a battery-cover seam (a fine groove round a rounded rectangle),
+    """The handset's back: deep red satin plastic with a battery-cover seam (a fine groove round a rounded rectangle),
     the cover a touch rougher and more worn, a round ringer grille of small holes near the top end, thumb-worn gloss in
     the middle of the back. Object space, so it follows the handset wherever it lies."""
     m, nt, b = st._new("handset back")
@@ -291,19 +361,19 @@ def handset_material():
     n = st._noise(nt, o, 90.0, 4.0, 0.6)
     sc = st._maprange(nt, st._noise(nt, o, 300.0, 3.0, 0.7, stretch=(1.0, 6.0, 1.0)), 0.6, 0.72, 0.0, 1.0)
     wear = st._maprange(nt, st._noise(nt, o, 30.0, 3.0, 0.6), 0.45, 0.7, 0.0, 1.0)
-    rgb = (0.034, 0.035, 0.037)
-    col = st._mix(nt, st._math(nt, "MULTIPLY", sc, 0.5), rgb, (0.055, 0.056, 0.058))
-    col = st._mix(nt, st._math(nt, "MULTIPLY", inside, 0.6), col, (0.050, 0.051, 0.054))   # the cover a shade paler, worn
+    rgb = st.DEEP_RED
+    col = st._mix(nt, st._math(nt, "MULTIPLY", sc, 0.5), rgb, (0.56, 0.060, 0.062))
+    col = st._mix(nt, st._math(nt, "MULTIPLY", inside, 0.6), col, (0.52, 0.034, 0.040))   # the cover a shade paler, worn
     dust = st._math(nt, "MULTIPLY", st._maprange(nt, up, 0.6, 0.95, 0.0, 1.0),
                     st._maprange(nt, st._noise(nt, o, 45.0, 4.0, 0.6), 0.4, 0.72, 0.0, 0.45))
-    col = st._mix(nt, dust, col, (0.10, 0.10, 0.098))
-    col = st._mix(nt, st._math(nt, "MAXIMUM", seam, grille), col, (0.004, 0.004, 0.0045))
+    col = st._mix(nt, dust, col, (0.42, 0.120, 0.150))
+    col = st._mix(nt, st._math(nt, "MAXIMUM", seam, grille), col, (0.030, 0.003, 0.008))
     # two shells: round the side, where the normal turns down, a fine parting groove, and below it the keypad shell,
     # darker and glossier than the back (a device, not a moulded bar)
     part = st._maprange(nt, st._math(nt, "ABSOLUTE", st._math(nt, "ADD", up, 0.10)), 0.0, 0.045, 1.0, 0.0)
     front = st._maprange(nt, up, -0.16, -0.08, 1.0, 0.0)
-    col = st._mix(nt, st._math(nt, "MULTIPLY", front, 0.85), col, (0.019, 0.020, 0.022))
-    col = st._mix(nt, part, col, (0.003, 0.003, 0.0035))
+    col = st._mix(nt, st._math(nt, "MULTIPLY", front, 0.85), col, (0.300, 0.012, 0.022))
+    col = st._mix(nt, part, col, (0.024, 0.002, 0.006))
     nt.links.new(col, b.inputs["Base Color"])
     r = st._math(nt, "ADD", 0.42, st._maprange(nt, n, 0.3, 0.7, -0.05, 0.05))
     r = st._math(nt, "ADD", r, st._math(nt, "MULTIPLY", inside, 0.08))
@@ -366,21 +436,48 @@ def handset_body():
     return ob
 
 
-def handset(loc, turn_deg):
+def handset(loc, turn_deg, scale=1.0):
+    """The cordless handset standing in its charging base (V2: lying on the floor it was a bar no one could name at phone
+    size), its keypad to the base's low front (local -Y): blank keys, a small dark display, an earpiece slit. Returns
+    (holder, the display, which glows faintly with its pool)."""
     handset_material()
     body = handset_body()
-    half = HS["L"] / 2
-    # two charge contacts on the bottom end
-    pads = []
-    for sx in (-0.008, 0.008):
-        p = sk.box(f"handset_contact_{sx > 0}", (0.0045, 0.0012, 0.0055), (sx, -half + 0.0018, 0.012),
-                   M["contact nickel"], bevel=0.0004)
-        pads.append(p)
-    return _holder("handset", loc, turn_deg, [body] + pads)
+    vs = [v.co.copy() for v in body.data.vertices if abs(v.co.x) < 0.010]
+
+    def face(y):                                    # the keypad side's height under y, and its slope
+        z = [min(v.z for v in vs if abs(v.y - yy) < 0.004) for yy in (y - 0.004, y + 0.004)]
+        return (z[0] + z[1]) / 2, math.atan2(z[1] - z[0], 0.008)
+    keycap = st.plastic("handset keys", (0.72, 0.62, 0.50), 0.5, spec=0.35, scuff=0.03, dust=0.05)
+    glass = bpy.data.materials.new("handset display")
+    glass.use_nodes = True
+    bs = glass.node_tree.nodes["Principled BSDF"]
+    bs.inputs["Base Color"].default_value = (0.016, 0.050, 0.048, 1)
+    bs.inputs["Roughness"].default_value = 0.12
+    bs.inputs["Emission Color"].default_value = (0.40, 1.0, 0.82, 1)
+    bs.inputs["Emission Strength"].default_value = 0.45
+    parts = [body]
+
+    def on_face(name, x, y, w, l, t, m, bevel):
+        z, tilt = face(y)
+        parts.append(sk.box(name, (w, l, t), (x, y, z - t / 2 + 0.0006), m, bevel=bevel, rot=(tilt, 0, 0)))
+        return parts[-1]
+    for r in range(4):
+        for c in range(3):
+            on_face(f"handset_key{r}{c}", (c - 1) * 0.0125, -0.056 + r * 0.0115, 0.0095, 0.0075, 0.0022, keycap, 0.0008)
+    for c in (-1, 1):
+        on_face(f"handset_func{c}", c * 0.0115, -0.008, 0.0120, 0.0062, 0.0022, keycap, 0.0008)
+    disp = on_face("handset_display", 0.0, 0.020, 0.0340, 0.0260, 0.0016, glass, 0.0004)
+    on_face("handset_ear", 0.0, 0.058, 0.0170, 0.0028, 0.0012, M["handset grille"], 0.0005)
+    h = _holder("handset", (0, 0, 0), 0.0, parts)
+    stand = (Matrix.Rotation(math.radians(-13.0), 4, "X") @ Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X")
+             @ Matrix.Translation((0.0, HS["L"] / 2, -HS["t"] / 2)))
+    h.matrix_world = (Matrix.Translation(loc) @ Matrix.Rotation(math.radians(turn_deg), 4, "Z") @ Matrix.Scale(scale, 4)
+                      @ Matrix.Translation((0.0, -0.014, 0.030)) @ stand)
+    return h, disp
 
 
-def charging_base(loc, turn_deg, cord_to):
-    """The empty charging base: a wedge with a sloped cradle (front low, back high), a dark well with two contact
+def charging_base(loc, turn_deg, cord_to, scale=1.0):
+    """The charging base: a wedge with a sloped cradle (front low, back high), a dark well with two contact
     pins, rubber feet; its power cord runs from the back across the floor into the dark (`cord_to`, world)."""
     W = 0.104
     prof = [(-0.058, 0.0), (0.056, 0.0), (0.056, 0.050), (0.030, 0.058), (-0.058, 0.030)]
@@ -408,6 +505,7 @@ def charging_base(loc, turn_deg, cord_to):
                    rot=(slope, 0, 0))
         pins.append(p)
     h = _holder("charging_base", loc, turn_deg, [shell, well] + pins)
+    h.scale = (scale,) * 3
     # the cord: from the back face to the floor and away in a slack curve
     bpy.context.view_layer.update()
     mw = h.matrix_world
@@ -429,7 +527,23 @@ def charging_base(loc, turn_deg, cord_to):
 
 # ---------------------------------------------------------------- the laptop (the last film's fit, copied)
 
-def laptop(loc, turn_deg, glow_strength):
+def violet_silver(nt, bs):
+    """The prop's own scanned shading kept as light and dark, its colour replaced: anodised aluminium in a pale violet."""
+    base = bs.inputs["Base Color"]
+    lo, hi = tuple(c * 0.62 for c in st.VIOLET_SILVER), tuple(min(1.0, c * 1.18) for c in st.VIOLET_SILVER)
+    if base.is_linked:
+        bw = nt.nodes.new("ShaderNodeRGBToBW")
+        nt.links.new(base.links[0].from_socket, bw.inputs[0])
+        nt.links.new(st._mix(nt, st._maprange(nt, bw.outputs[0], 0.02, 0.35, 0.0, 1.0), lo, hi), base)
+    else:
+        base.default_value = (*st.VIOLET_SILVER, 1.0)
+    metal = bs.inputs["Metallic"]
+    for ln in list(metal.links):
+        nt.links.remove(ln)
+    metal.default_value = 0.45
+
+
+def laptop(loc, turn_deg, glow_strength, scale=1.0):
     """The laptop prop open, the screen switched on to a blank page: a glowing panel inset in the lid's bezel and a
     weak area light in front of it. In the prop's frame the screen looks along -X; turned by `turn_deg`, it faces
     (-cos t, -sin t). Copied from prize-that-became-a-prison/scenes/stages/evidence_table.py (laptop)."""
@@ -484,7 +598,7 @@ def laptop(loc, turn_deg, glow_strength):
     scr = st.mesh_obj("screen_laptop", bm, st.screen("laptop screen", st.SCREEN_COLD, glow_strength, w, hh),
                       smooth=False)
     scr.matrix_world = Matrix.Translation(centre) @ rot.to_4x4()
-    gasket = st.matte("LCD bezel", (0.011, 0.012, 0.013), 0.83)
+    gasket = st.matte("LCD bezel", (0.014, 0.012, 0.030), 0.83)
     gasket.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.14
     liner = sk.box("LCD inner bezel", (w + 0.011, hh + 0.010, 0.0003), (0, 0, 0), gasket)
     liner.matrix_world = Matrix.Translation(centre - nrm * 0.00032) @ rot.to_4x4()
@@ -502,11 +616,11 @@ def laptop(loc, turn_deg, glow_strength):
     fx = bpy.data.objects.new("fx_laptop_screen", None)
     bpy.context.scene.collection.objects.link(fx)
     fx.matrix_world = Matrix.Translation(centre)
-    surround = st.plastic("keyboard surround", (0.019, 0.021, 0.023), 0.65, spec=0.24, dust=0.4)
+    surround = st.plastic("keyboard surround", tuple(c * 0.80 for c in st.VIOLET_SILVER), 0.48, spec=0.35, dust=0.2)
     # the top case runs to 4 mm short of the prop's front edge (x = -0.175, its palm rest 21-23 mm up), so no pale
     # strip of the generated shell shows in front of it (round 1: a misfitted lip with a step at the front corner)
     deck = sk.box("laptop key well", (0.228, 0.310, 0.0068), (-0.057, 0, 0.0236), surround, bevel=0.0022)
-    pad_finish = st.plastic("graphite trackpad", (0.016, 0.017, 0.019), 0.79, spec=0.15, scuff=0.02)
+    pad_finish = st.plastic("laptop trackpad", tuple(c * 0.92 for c in st.VIOLET_SILVER), 0.60, spec=0.15, scuff=0.02)
     pad = sk.box("flush laptop trackpad", (0.053, 0.094, 0.0006), (-0.114, 0, 0.027), pad_finish, bevel=0.00025)
     deck_back = 0.057
     lid_foot = xs(zbot) - 0.002
@@ -522,15 +636,14 @@ def laptop(loc, turn_deg, glow_strength):
             span = unit * pitch
             st.add_box(bm, (0.017, span - 0.0023, 0.0023), (0.035 - row * 0.022, y0 + span / 2, 0.0285))
             y0 += span
-    keys = st.bevelled(st.mesh_obj("laptop blank keys", bm, st.plastic("blank laptop caps", (0.023, 0.025, 0.027), 0.77,
+    keys = st.bevelled(st.mesh_obj("laptop blank keys", bm, st.plastic("blank laptop caps", (0.055, 0.042, 0.125), 0.77,
                                                                        spec=0.18, scuff=0.05, dust=0.3)), 0.0008, 2)
-    place = Matrix.Translation(loc) @ Matrix.Rotation(math.radians(turn_deg), 4, "Z")
+    place = Matrix.Translation(loc) @ Matrix.Rotation(math.radians(turn_deg), 4, "Z") @ Matrix.Scale(scale, 4)
     bpy.context.view_layer.update()
     parts = [scr, li, fx, deck, pad, keys, liner, hinge, chin]
     for o in parts:
         o.matrix_world = place @ o.matrix_world
-    h.location = loc
-    h.rotation_euler = (0, 0, math.radians(turn_deg))
+    h.matrix_world = place @ h.matrix_world
     for o in props.meshes(h):
         for slot in o.material_slots:
             mm = slot.material
@@ -541,12 +654,14 @@ def laptop(loc, turn_deg, glow_strength):
                                                                         0.35)
                     if "Coat Weight" in bs.inputs:
                         bs.inputs["Coat Weight"].default_value = 0.0
+                    violet_silver(mm.node_tree, bs)
     return h, scr, li, parts
 
 
 # ---------------------------------------------------------------- the line
 
-BEAD_W, BEAD_H = 0.011, 0.0045    # 14 x 7.5 mm read as a dowel in the close shots; 9 mm was 2-3 px in the line wide
+BEAD_W, BEAD_H = 0.0065, 0.0045   # V2: slim, so the core reads as a filament of light and its spill as the band (11 mm
+                                  # flat read as tape on the floor)
 
 
 def line_segment(name, a, b):
@@ -568,7 +683,7 @@ def line_segment(name, a, b):
     ts = sorted(set([k / 24 for k in range(25)] + [e * BEAD_W / L for e in (0.1, 0.25, 0.45, 0.7, 1.0)]
                     + [1 - e * BEAD_W / L for e in (0.1, 0.25, 0.45, 0.7, 1.0)]))
     path = [a + d * t for t in ts]
-    ob = sweep(name, path, prof, tuple(side), M["line dark"])
+    ob = sweep(name, path, prof, tuple(side), M["line"])
     me = ob.data
     r = BEAD_W / 2
     tip = []

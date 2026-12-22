@@ -77,6 +77,7 @@ def vehicle(name, kind, loc, heading_deg, M, paint="car_dark"):
     for i, ax in enumerate(axles):
         cut = sk.cyl(f"{name}_arch{i}", r + 0.07, s["hw"] * 2 + 0.4, (ax, 0, r + 0.02), M["plastic"], rot=(math.pi / 2, 0, 0), verts=32)
         cut.hide_render = True
+        cut["cutter"] = True
         cut.display_type = "WIRE"
         bo = body.modifiers.new(f"arch{i}", "BOOLEAN")
         bo.operation, bo.object, bo.solver = "DIFFERENCE", cut, "EXACT"

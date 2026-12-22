@@ -64,9 +64,9 @@ UTE = dict(
     plate_r=0.80, grille_z=0.84, intake_z=0.60, handle_z=1.04, handles=(0.70, -0.66),
 )
 SPEC = {
-    "patrol": dict(SEDAN, paint=(0.66, 0.665, 0.67), band=(0.50, 0.74, -1.30, 1.0), dust=0.3),
-    "patrol_suv": dict(UTE, paint=(0.66, 0.665, 0.67), band=(0.60, 0.86, -1.50, 0.98), dust=0.3),
-    "suv": dict(UTE, paint=(0.03, 0.035, 0.04), band=None, dust=0.35),
+    "patrol": dict(SEDAN, paint=(0.78, 0.71, 0.56), band=None, dust=0.55),
+    "patrol_suv": dict(UTE, paint=(0.022, 0.060, 0.135), band=None, dust=0.5),
+    "suv": dict(UTE, paint=(0.020, 0.064, 0.050), band=None, dust=0.55),
 }
 for _k, _s in SPEC.items():
     _s["hw"] = max(_s["st"]["hw"])
@@ -486,7 +486,7 @@ def vehicle(name, kind):
     for o in head:
         sy = 1 if o.location.y > 0 else -1
         li = bpy.data.lights.new(f"{name}_beam{sy}", "SPOT")
-        li.energy, li.color = 0.0, (0.88, 0.92, 1.0)
+        li.energy, li.color = 0.0, (1.0, 0.90, 0.72)
         li.spot_size, li.spot_blend, li.shadow_soft_size = math.radians(48), 0.55, 0.06
         lo = _link(bpy.data.objects.new(f"{name}_beam{sy}", li))
         lo.location, lo.rotation_euler = (o.location.x + 0.06, o.location.y, o.location.z), (0, math.radians(-86.0), 0)
@@ -549,10 +549,9 @@ BAR_SEGS = (-0.57, -0.38, -0.19, 0.0, 0.19, 0.38, 0.57)
 
 
 def light_bar(name, bx, z0):
-    """Roof light bar: feet clamped to the roof, a black extrusion, LED modules in a front and a rear row behind a
-    clear lens, dark bezels between the cells. A still shows one moment of the flash: the blues on one side hot, the
-    other side between flashes. A soft cold spill light under its front edge lights the roof, the windscreen top
-    and the hood."""
+    """Roof light bar: feet clamped to the roof, a black extrusion, LED modules in a front and a rear row behind the
+    lens (red over the driver's end, blue over the other, clear between), dark bezels between the cells. The film shows
+    it unlit; set_lamps can light it."""
     parts = []
     for sy in (-1, 1):
         parts.append(_box(f"{name}_barfoot{sy}", (0.12, 0.06, 0.05), (bx, sy * 0.6, z0 + 0.01), M["bar housing"], bevel=0.01))
@@ -562,7 +561,7 @@ def light_bar(name, bx, z0):
     for row, dx in (("front", 0.075), ("rear", -0.075)):
         for k, y in enumerate(BAR_SEGS):
             kindc = "white" if abs(y) < 0.2 else "blue"
-            mname = ("led blue a" if y > 0 else "led blue b") if kindc == "blue" else "led white"
+            mname = ("led red" if y > 0 else "led blue") if kindc == "blue" else "led white"        # +y: the driver's side
             sgn = 1 if dx > 0 else -1
             parts.append(_box(f"{name}_mod_{row}{k}_back", (0.05, 0.186, 0.052), (bx + dx - sgn * 0.02, y, z0 + 0.114),
                               M["module back"], bevel=0.004))
@@ -574,7 +573,7 @@ def light_bar(name, bx, z0):
     lens = _box(f"{name}_barlens", (0.31, 1.30, 0.075), (bx, 0, z0 + 0.118), M["bar lens"], bevel=0.03)
     parts.append(lens)
     lights = {}
-    for key, y, col in (("bar_blue_a", 0.47, mt.BLUE), ("bar_blue_b", -0.47, mt.BLUE), ("bar_white", 0.0, mt.COLD)):
+    for key, y, col in (("bar_red", 0.47, mt.RED), ("bar_blue", -0.47, mt.BLUE), ("bar_white", 0.0, mt.COLD)):
         li = bpy.data.lights.new(f"{name}_{key}", "POINT")
         li.energy, li.color, li.shadow_soft_size = 0.0, col, 0.06
         lo = _link(bpy.data.objects.new(f"{name}_{key}", li))
@@ -636,7 +635,7 @@ def place(holder, x, y, heading_deg, ground):
 
 def set_lamps(holder, head=0.0, tail=0.0, beam=0.0, tailglow=0.0, bar=None):
     """head/tail: lens emission strengths (0 = off: dark smoked lenses); beam: each headlight spot's energy (W);
-    tailglow: each point light behind a tail lamp (W); bar (patrol): dict(blue_a, blue_b, white, side, lights, spill)
+    tailglow: each point light behind a tail lamp (W); bar (patrol): dict(red, blue, white, side, lights, spill)
     or None = off."""
     reg = REG[holder.name]
     for o in reg["head"]:
@@ -649,18 +648,18 @@ def set_lamps(holder, head=0.0, tail=0.0, beam=0.0, tailglow=0.0, bar=None):
     for o in lights.get("tailglow", []):
         o.data.energy = tailglow
     if holder["kind"].startswith("patrol"):
-        b = dict(blue_a=0.0, blue_b=0.0, white=0.0, side=0.0, lights=0.0, spill=0.0)
+        b = dict(red=0.0, blue=0.0, white=0.0, side=0.0, lights=0.0, spill=0.0)
         b.update(bar or {})
         prefix = holder.name + "_mod_"
         for o in _children(holder):
             if o.name.startswith(prefix) and not o.name.endswith("_back"):
                 mname = o.active_material.name.split(" @")[0]
-                key = {"led blue a": "blue_a", "led blue b": "blue_b", "led white": "white"}[mname]
+                key = {"led red": "red", "led blue": "blue", "led white": "white"}[mname]
                 o.active_material = _led(mname, holder.name, b[key])
             if o.name.startswith(holder.name + "_alley"):
                 o.active_material = _led("led white side", holder.name, b["side"])
-        tot = max(b["blue_a"] + b["blue_b"] + b["white"], 1e-6)
-        for key, lk in (("blue_a", "bar_blue_a"), ("blue_b", "bar_blue_b"), ("white", "bar_white")):
+        tot = max(b["red"] + b["blue"] + b["white"], 1e-6)
+        for key, lk in (("red", "bar_red"), ("blue", "bar_blue"), ("white", "bar_white")):
             lights[lk].data.energy = b["lights"] * b[key] / tot
         lights["bar_spill"].data.energy = b["spill"]
 

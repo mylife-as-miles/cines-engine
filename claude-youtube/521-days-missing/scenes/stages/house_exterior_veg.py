@@ -2,8 +2,10 @@
 Python loops), so thousands of plants build in seconds.
 
     bunchgrass(name, centres, m, ...)   dry high-desert bunchgrass: clumps of 30-80 curved, tapering blades that fan
-                                         out from a tight base, outer blades leaning and drooping more; per-vertex
-                                         "h" (0 root .. 1 tip) and "tone" attributes for the material
+                                         out from a tight base, outer blades leaning and drooping more, some of them
+                                         stems with a head; per-vertex "h" (0 root .. 1 tip) and "tone" attributes for
+                                         the material. Also cheatgrass (low, loose), rabbitbrush (a dome of flower
+                                         heads) and the loose sprigs over a sagebrush, by its arguments
     shrubs(name, plants, m, ...)        sagebrush / juniper masses: several jittered, squashed, turned icosphere lumps
                                          per plant, so no two read alike; "tone" and "hh" (height in the plant)
     stones(name, pts, m, ...)           half-buried small stones
@@ -100,14 +102,19 @@ _ROWS = np.array([0.0, 0.3, 0.55, 0.78, 1.0])
 _WID = np.array([1.0, 0.92, 0.75, 0.45])
 
 
-def bunchgrass(name, C, m, scale=(0.5, 1.5), blades=(30, 80), height=(0.2, 0.6), seed=1, lean=1.0, tone=(0.0, 1.0)):
-    """C (n, 3) clump base points (x, y, z). Returns one mesh with every blade of every clump."""
+def bunchgrass(name, C, m, scale=(0.5, 1.5), blades=(30, 80), height=(0.2, 0.6), seed=1, lean=1.0, tone=(0.0, 1.0),
+               heads=0.10, spread=1.0, size=None):
+    """C (n, 3) clump base points (x, y, z). Returns one mesh with every blade of every clump. `heads`: the share of
+    blades that are taller stems carrying a seed or flower head; `spread`: the base's width; `size`: a scale per clump
+    in place of a random one."""
     C = np.asarray(C, float).reshape(-1, 3)
     if not len(C):
         return None
     rng = np.random.RandomState(seed)
     n = len(C)
     k = rng.uniform(scale[0], scale[1], n)
+    if size is not None:
+        k = np.asarray(size, float)
     nb = rng.randint(blades[0], blades[1] + 1, n)
     nb = np.maximum(4, (nb * np.clip(k, 0.4, 1.2)).astype(int))
     ctone = rng.uniform(tone[0], tone[1], n)
@@ -115,8 +122,8 @@ def bunchgrass(name, C, m, scale=(0.5, 1.5), blades=(30, 80), height=(0.2, 0.6),
     N = len(own)
     kk = k[own]
     ra = rng.uniform(0, 2 * math.pi, N)
-    rmax = 0.07 * kk
-    rr = np.minimum(np.abs(rng.normal(0, 0.032, N)) * kk, rmax)
+    rmax = 0.07 * kk * spread
+    rr = np.minimum(np.abs(rng.normal(0, 0.032, N)) * kk * spread, rmax)
     out = rr / rmax
     bx = C[own, 0] + rr * np.cos(ra)
     by = C[own, 1] + rr * np.sin(ra)
@@ -126,6 +133,10 @@ def bunchgrass(name, C, m, scale=(0.5, 1.5), blades=(30, 80), height=(0.2, 0.6),
     th0 = (rng.uniform(0.03, 0.25, N) + 0.55 * out ** 1.3) * lean
     bend = rng.uniform(0.25, 1.3, N) * (0.35 + out) * lean
     w = rng.uniform(0.0022, 0.004, N) * (0.75 + 0.25 * kk)
+    head = np.random.RandomState(seed + 900).uniform(size=N) < heads
+    h = np.where(head, h * 1.28, h)
+    bend = np.where(head, bend * 0.7, bend)
+    wid = np.where(head[:, None], np.array([0.62, 0.55, 0.60, 2.3]), _WID)      # a stem that opens into a head
     # integrate the blade's centreline (angle from vertical grows along it), midpoint rule per segment
     P = np.zeros((N, 5, 2))
     for j in range(4):
@@ -141,7 +152,7 @@ def bunchgrass(name, C, m, scale=(0.5, 1.5), blades=(30, 80), height=(0.2, 0.6),
         cx = bx + dx * P[:, j, 0]
         cy = by + dy * P[:, j, 0]
         cz = bz + P[:, j, 1]
-        ww = w * _WID[j]
+        ww = w * wid[:, j]
         V[:, 2 * j, 0], V[:, 2 * j, 1], V[:, 2 * j, 2] = cx - px * ww, cy - py * ww, cz
         V[:, 2 * j + 1, 0], V[:, 2 * j + 1, 1], V[:, 2 * j + 1, 2] = cx + px * ww, cy + py * ww, cz
     V[:, 8, 0], V[:, 8, 1], V[:, 8, 2] = bx + dx * P[:, 4, 0], by + dy * P[:, 4, 0], bz + P[:, 4, 1]

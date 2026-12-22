@@ -15,16 +15,18 @@ from mathutils import Matrix, Vector
 M = {}          # materials by short name
 LIGHTS = {}     # lights by name
 
-AMBER = (1.0, 0.21, 0.0)         # the signal: the phone's display and the line (the film's one colour). Deep and
-                                 # kept at a modest strength: AgX and the grade (hue s=0.55) bleach a bright emitter to
-                                 # cream (round 1: (1, .42, .08) x 4.5-7 graded tan, 194,170,150). Measured through
-                                 # AgX + the grade (no vignette): (1, .21, 0) at 1.2-2.0 grades R-B 79-84, S 0.53-0.61,
-                                 # hue about 30 deg; (1, .30, .02) peaked at R-B 73, S 0.59 at 1.0. The compositor glow
-                                 # adds about 0.6-0.8 x its own value back onto an emitter, so the set strengths sit
-                                 # below these (relay_void.SCREEN_ON, LINE_STRENGTH)
+# the signal's colour itself is laid on after the render (light_layers.AMBER_RAMP); in the render its lights only carry
+# intensity, read from their red channel
 AMBER_LIGHT = (1.0, 0.30, 0.03)  # the colour of the light the signal throws (on the dark floor it stays saturated)
-COLD = (0.86, 0.92, 1.0)         # the top spots: cold white-blue
-SCREEN_COLD = (0.62, 0.78, 1.0)  # the laptop's blank page: a cold backlight, not paper
+WHITE = (1.0, 1.0, 1.0)          # every other light is built white; its colour is in relay_void's MIX (22 Dec)
+SCREEN_COLD = (0.58, 0.62, 1.0)  # the laptop's blank page: a blue-violet backlight, not paper
+# the objects' pigments (22 Dec, design/COLOR_V2.md): each its own colour on a floor that runs from midnight blue to violet.
+# None is orange: that is the line's and the lit displays'
+CORAL = (0.74, 0.185, 0.165)     # the first phone's case
+COBALT = (0.030, 0.105, 0.560)   # the second phone's
+SEA_GREEN = (0.045, 0.400, 0.290)
+DEEP_RED = (0.440, 0.020, 0.030)
+VIOLET_SILVER = (0.430, 0.360, 0.640)
 
 
 # ---------------------------------------------------------------- node helpers
@@ -237,6 +239,56 @@ def stage_floor():
     return m
 
 
+def satin_floor():
+    """The V2 floor: the same painted stage boards, midnight blue that drifts into violet (22 Dec: they were black), buffed to a satin that mirrors what stands on it: slow clouds
+    of wear (roughness 0.2 to 0.42) with old boot scuffs, and dust: a faint film and single bright specks that a low back
+    light picks out. Nothing finer: hairline scratches and a sub-millimetre bump were turned into worm-like squiggles by
+    the denoiser (final_phones, 22 Dec: cleaned in 2D, see relay_void_clean.py)."""
+    m, nt, b = _new("satin floor")
+    o = _obj(nt)
+    br = _brick(nt, _vmath(nt, "ADD", o, (-0.83, 0.47, 0.0)), 2.44, 1.22, 0.0016, offset=0.5, c1=(1.03, 1.03, 1.03),
+                c2=(0.94, 0.94, 0.95), cm=(0.25, 0.25, 0.25))
+    br.inputs["Mortar Smooth"].default_value = 0.1
+    seam = _out(br, "Fac")
+    hue = _maprange(nt, _noise(nt, _vmath(nt, "ADD", o, (7.3, 2.1, 0.0)), 0.8, 2.0, 0.5), 0.36, 0.64, 0.0, 1.0)
+    base = _mix(nt, 1.0, _mix(nt, hue, (0.018, 0.036, 0.150), (0.070, 0.030, 0.160)), _out(br, "Color"), "MULTIPLY")
+    cloud = _noise(nt, o, 1.9, 5.0, 0.62)
+    fine = _noise(nt, o, 14.0, 1.5, 0.5)
+    base = _mix(nt, _maprange(nt, cloud, 0.35, 0.7, 0.0, 0.55), base, (0.014, 0.015, 0.075))
+    # scuffs: short pale rubs along two directions, only in patches
+    patch = _maprange(nt, _noise(nt, _vmath(nt, "ADD", o, (4.1, 0.7, 0.0)), 2.3, 2.0, 0.5), 0.48, 0.64, 0.0, 1.0)
+    sc = _math(nt, "MAXIMUM", _ridge(nt, o, 9.0, (1.0, 13.0, 1.0), 0.955, 0.995, 3.0),
+               _ridge(nt, _vmath(nt, "ADD", o, (2.7, 5.3, 0.0)), 9.0, (13.0, 1.3, 1.0), 0.955, 0.995, 3.0))
+    sc = _math(nt, "MULTIPLY", sc, patch)
+    base = _mix(nt, _math(nt, "MULTIPLY", sc, 0.22), base, (0.100, 0.110, 0.260))
+    # dust: a film where nobody has walked, and single specks (0.3 to 1 mm), denser where the film is
+    film = _maprange(nt, _noise(nt, o, 3.1, 4.0, 0.6), 0.45, 0.75, 0.0, 1.0)
+    base = _mix(nt, _math(nt, "MULTIPLY", film, 0.22), base, (0.105, 0.110, 0.250))
+    vor = _n(nt, "ShaderNodeTexVoronoi", feature="F1")
+    vor.inputs["Scale"].default_value = 210.0
+    nt.links.new(o, vor.inputs["Vector"])
+    cr, cg, _ = _xyz(nt, vor.outputs["Color"])
+    size = _math(nt, "MULTIPLY", _maprange(nt, cg, 0.0, 1.0, 0.05, 0.16), _maprange(nt, film, 0.0, 1.0, 0.7, 1.1))
+    speck = _math(nt, "MULTIPLY", _math(nt, "LESS_THAN", _out(vor, "Distance"), size), _math(nt, "LESS_THAN", cr, 0.16))
+    base = _mix(nt, _math(nt, "MULTIPLY", speck, 0.85), base, (0.33, 0.35, 0.56))
+    pos = _n(nt, "ShaderNodeNewGeometry").outputs["Position"]
+    far = _vmath(nt, "DISTANCE", _vmath(nt, "MULTIPLY", pos, (1.0, 1.0, 0.0)), (1.8, 0.0, 0.0))
+    base = _mix(nt, _maprange(nt, far, 12.0, 30.0, 0.0, 1.0), base, (0.0, 0.0, 0.0))
+    nt.links.new(base, b.inputs["Base Color"])
+    r = _maprange(nt, cloud, 0.3, 0.7, 0.24, 0.40)
+    r = _math(nt, "ADD", r, _maprange(nt, fine, 0.3, 0.7, -0.035, 0.035))
+    r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", film, 0.10))
+    r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", sc, 0.06))
+    r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", _math(nt, "MAXIMUM", speck, seam), 0.4), clamp=True)
+    nt.links.new(r, b.inputs["Roughness"])
+    nt.links.new(_maprange(nt, far, 8.0, 18.0, 0.5, 0.0), b.inputs["Specular IOR Level"])
+    h = _math(nt, "MULTIPLY", seam, -1.0)
+    h = _math(nt, "ADD", h, _math(nt, "MULTIPLY", cloud, 0.6))
+    _bump(nt, b, h, 0.30, 0.0012)
+    M["satin floor"] = m
+    return m
+
+
 def plastic(name, rgb, rough=0.45, spec=0.5, scuff=0.15, dust=0.0):
     """Moulded plastic: a fine roughness variation, sparse pale scuffs along one direction, an optional film of dust
     settling on what faces up (a slightly paler, rougher top)."""
@@ -245,14 +297,14 @@ def plastic(name, rgb, rough=0.45, spec=0.5, scuff=0.15, dust=0.0):
     n = _noise(nt, o, 90.0, 4.0, 0.6)
     sc = _maprange(nt, _noise(nt, o, 300.0, 3.0, 0.7, stretch=(1.0, 6.0, 1.0)), 0.6, 0.72, 0.0, 1.0)
     r = _math(nt, "ADD", _maprange(nt, n, 0.3, 0.7, -0.06, 0.06), _math(nt, "MULTIPLY", sc, scuff))
-    col = _mix(nt, _math(nt, "MULTIPLY", sc, 0.5), rgb, tuple(min(1.0, c * 1.3 + 0.01) for c in rgb))
+    col = _mix(nt, _math(nt, "MULTIPLY", sc, 0.5), rgb, tuple(min(1.0, c * 1.25 + 0.012) for c in rgb))
     if dust:
         geo = _n(nt, "ShaderNodeNewGeometry")
         up = _xyz(nt, geo.outputs["Normal"])[2]
         film = _math(nt, "MULTIPLY", _maprange(nt, up, 0.4, 0.95, 0.0, 1.0),
                      _maprange(nt, _noise(nt, o, 40.0, 4.0, 0.6), 0.35, 0.7, 0.3, 1.0))
         film = _math(nt, "MULTIPLY", film, dust)
-        col = _mix(nt, film, col, (0.11, 0.11, 0.108))
+        col = _mix(nt, film, col, tuple(0.55 * c + 0.45 * d for c, d in zip(rgb, (0.17, 0.17, 0.24))))
         r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", film, 0.35))
     nt.links.new(_math(nt, "ADD", r, rough, clamp=True), b.inputs["Roughness"])
     nt.links.new(col, b.inputs["Base Color"])
@@ -323,41 +375,62 @@ def matte(name, rgb, rough=0.8):
 
 
 def phone_cover_glass(name="phone glass"):
-    """The phone's face outside the display: black cover glass with a few fine wipe marks (the bezel). Round 1 gave
+    """The phone's face outside the display: black cover glass, a slow unevenness in its polish (fine
+    wipe marks came out of the denoiser as short dashes). Round 1 gave
     the whole face the display's emissive material and no UVs, so the slab glowed edge to edge like a tan card."""
     m, nt, b = _new(name)
     o = _obj(nt)
-    wipe = _maprange(nt, _noise(nt, o, 120.0, 3.0, 0.6, stretch=(1.0, 8.0, 1.0)), 0.55, 0.75, 0.0, 1.0)
-    nt.links.new(_math(nt, "ADD", 0.07, _math(nt, "MULTIPLY", wipe, 0.12)), b.inputs["Roughness"])
-    b.inputs["Base Color"].default_value = (0.003, 0.003, 0.0035, 1)
+    slow = _maprange(nt, _noise(nt, o, 14.0, 1.0, 0.5), 0.3, 0.7, 0.08, 0.12)
+    nt.links.new(slow, b.inputs["Roughness"])
+    b.inputs["Base Color"].default_value = (0.0025, 0.0028, 0.0060, 1)
     b.inputs["Specular IOR Level"].default_value = 0.55
     M[name] = m
     return m
 
 
+def silicone(name, rgb):
+    """A phone's soft case: matt silicone in one strong colour, the hand's slow polish on it, a little pocket grime and a
+    faint bleaching where it rubs. All of its texture is broad: finer marks come out of the denoiser as dashes."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    slow = _noise(nt, o, 16.0, 2.0, 0.5)
+    grime = _noise(nt, _vmath(nt, "ADD", o, (1.7, 0.4, 0.9)), 34.0, 2.5, 0.6)
+    col = _mix(nt, _maprange(nt, slow, 0.35, 0.65, 0.0, 1.0), tuple(c * 0.90 for c in rgb), tuple(min(1.0, c * 1.08 + 0.006) for c in rgb))
+    col = _mix(nt, _maprange(nt, grime, 0.55, 0.75, 0.0, 0.30), col, tuple(c * 0.55 for c in rgb))
+    nt.links.new(col, b.inputs["Base Color"])
+    nt.links.new(_maprange(nt, slow, 0.3, 0.7, 0.46, 0.62), b.inputs["Roughness"])
+    b.inputs["Specular IOR Level"].default_value = 0.42
+    b.inputs["Sheen Weight"].default_value = 0.20
+    b.inputs["Sheen Roughness"].default_value = 0.35
+    M[name] = m
+    return m
+
+
 def phone_rim(name="phone rim"):
-    """The slab's thin metal band: satin graphite aluminium (metallic 0.8, roughness 0.35), so its edge reads."""
-    m = satin_metal(name, (0.20, 0.20, 0.21), rough=0.35, brush=(1.0, 1.0, 20.0))
+    """The slab's thin metal band: satin aluminium, a violet-blue anodise (metallic 0.8, roughness 0.35)."""
+    m = satin_metal(name, (0.20, 0.19, 0.34), rough=0.35, brush=(1.0, 1.0, 20.0))
     m.node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.8
     return m
 
 
 def phone_glass(name="phone_screen"):
-    """The phone's display: black glass over an amber panel; the node `screen_strength` lights it (0 = dark glass).
-    A display is brighter in its middle than at its edge."""
+    """The phone's display: black glass over an amber panel, lit with no picture on it: brightest a little above its
+    middle, falling to 30 % in the corners, as a plain glowing page does. The emission is a light layer of its own
+    (strength 1 here; relay_void's develop sets how bright it is, or 0 for a dark phone)."""
     m, nt, b = _new(name)
-    b.inputs["Base Color"].default_value = (0.004, 0.004, 0.005, 1)
-    b.inputs["Roughness"].default_value = 0.22      # a matte film: at the line camera's grazing angle a mirror face
-    b.inputs["Specular IOR Level"].default_value = 0.2  # took the cold pool and beam over the amber (preview 1)
-    b.inputs["Emission Color"].default_value = (*AMBER, 1)
-    st = _n(nt, "ShaderNodeValue")
-    st.name = "screen_strength"
-    st.outputs[0].default_value = 0.0
-    gen = _xyz(nt, _n(nt, "ShaderNodeTexCoord").outputs["UV"])
-    cx = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", gen[0], 0.5))
-    cy = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", gen[1], 0.5))
-    fall = _maprange(nt, _math(nt, "MAXIMUM", cx, cy), 0.25, 0.5, 1.0, 0.72)
-    nt.links.new(_math(nt, "MULTIPLY", st.outputs[0], fall), b.inputs["Emission Strength"])
+    b.inputs["Base Color"].default_value = (0.0025, 0.0028, 0.0060, 1)
+    b.inputs["Roughness"].default_value = 0.09
+    b.inputs["Specular IOR Level"].default_value = 0.5
+    b.inputs["Emission Color"].default_value = (1.0, 1.0, 1.0, 1)      # read as intensity (light_layers.lay_signal)
+    u, v, _ = _xyz(nt, _n(nt, "ShaderNodeTexCoord").outputs["UV"])
+    dx = _math(nt, "DIVIDE", _math(nt, "SUBTRACT", u, 0.5), 0.62)
+    dy = _math(nt, "DIVIDE", _math(nt, "SUBTRACT", v, 0.56), 0.66)
+    d = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "MULTIPLY", dx, dx), _math(nt, "MULTIPLY", dy, dy)))
+    mr = _n(nt, "ShaderNodeMapRange", interpolation_type="SMOOTHSTEP")
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.0, 1.0
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1.0, 0.30
+    nt.links.new(d, mr.inputs["Value"])
+    nt.links.new(_out(mr, "Result"), b.inputs["Emission Strength"])
     m.cycles.emission_sampling = "FRONT"
     M[name] = m
     return m
@@ -392,57 +465,43 @@ def screen(name, rgb, strength, w, h):
     return m
 
 
-LINE_STRENGTH = 0.95    # the lit strip's crown. Round 1's 7 graded a pale tan dowel: through AgX and the grade a
-                        # brighter emitter only goes whiter, so the line is kept where it stays orange. With the glow
-                        # added back it shows about 1.5 (preview 2's 1.8 showed about 3, graded S 0.28, tan), so it
-                        # reads as light by its colour, its spill, its haze and the glow rather than by brightness
-
-
-def bead(name, lit):
-    """The line: a flat silicone LED-neon strip lying on the floor. Lit, its diffuser glows amber (a little hotter
-    along its crown and at its two rounded tips, the `tip` attribute); dark, it is a dull smoky diffuser that only
-    catches the spots."""
+def bead(name="line"):
+    """The line: a slim silicone LED-neon strip lying on the floor, its diffuser smoky and dark when it is off. Its
+    emission (strength 1, hotter along the crown and at the two rounded tips, the `tip` attribute) is a light layer of
+    its own per segment, so relay_void's develop lights or darkens each link."""
     m, nt, b = _new(name)
-    # dark under the spots either way (a pale diffuse read as a wooden dowel in preview 1): lit, the emission is it
-    b.inputs["Base Color"].default_value = (0.010, 0.0095, 0.009, 1) if not lit else (0.006, 0.003, 0.0015, 1)
-    b.inputs["Roughness"].default_value = 0.38 if not lit else 0.6
-    b.inputs["Specular IOR Level"].default_value = 0.4 if not lit else 0.05   # no cold sheen from the spots on it
-    if lit:
-        b.inputs["Emission Color"].default_value = (*AMBER, 1)
-        geo = _n(nt, "ShaderNodeNewGeometry")
-        up = _xyz(nt, geo.outputs["Normal"])[2]
-        st = _n(nt, "ShaderNodeValue")
-        st.name = "line_strength"
-        st.outputs[0].default_value = LINE_STRENGTH
-        tip = _n(nt, "ShaderNodeAttribute", attribute_name="tip")
-        boost = _math(nt, "ADD", 1.0, _math(nt, "MULTIPLY", _out(tip, "Fac"), 0.35))
-        nt.links.new(_math(nt, "MULTIPLY", _math(nt, "MULTIPLY", _maprange(nt, up, 0.0, 1.0, 0.6, 1.0), boost),
-                           st.outputs[0]), b.inputs["Emission Strength"])
-        m.cycles.emission_sampling = "AUTO"
+    b.inputs["Base Color"].default_value = (0.012, 0.0115, 0.011, 1)
+    b.inputs["Roughness"].default_value = 0.42
+    b.inputs["Specular IOR Level"].default_value = 0.35
+    b.inputs["Emission Color"].default_value = (1.0, 1.0, 1.0, 1)
+    up = _xyz(nt, _n(nt, "ShaderNodeNewGeometry").outputs["Normal"])[2]
+    tip = _n(nt, "ShaderNodeAttribute", attribute_name="tip")
+    boost = _math(nt, "ADD", 1.0, _math(nt, "MULTIPLY", _out(tip, "Fac"), 0.35))
+    nt.links.new(_math(nt, "MULTIPLY", _maprange(nt, up, 0.0, 1.0, 0.55, 1.0), boost), b.inputs["Emission Strength"])
+    m.cycles.emission_sampling = "NONE"        # what it throws on the floor is its own spill light
     M[name] = m
     return m
 
 
 def materials():
     M.clear()
-    stage_floor()
+    satin_floor()
     phone_glass()
     phone_cover_glass()
-    bead("line lit", True)
-    bead("line dark", False)
-    plastic("phone frame", (0.03, 0.031, 0.034), rough=0.32, spec=0.5, scuff=0.08)
+    bead()
+    plastic("phone frame", (0.030, 0.032, 0.070), rough=0.32, spec=0.5, scuff=0.08)
     phone_rim()
-    plastic("headset shell", (0.024, 0.025, 0.027), rough=0.42, spec=0.45, scuff=0.12, dust=0.5)
-    plastic("headset band", (0.02, 0.021, 0.023), rough=0.5, spec=0.4, scuff=0.15, dust=0.4)
-    plastic("boom rubber", (0.014, 0.014, 0.015), rough=0.7, spec=0.25, scuff=0.04)
-    leatherette("cushion leatherette")
-    mesh_fabric("speaker cloth")
-    satin_metal("slider steel", (0.42, 0.43, 0.45), rough=0.3, brush=(1.0, 1.0, 30.0))
-    plastic("handset shell", (0.034, 0.035, 0.037), rough=0.4, spec=0.45, scuff=0.18, dust=0.6)
-    plastic("handset cover", (0.03, 0.031, 0.033), rough=0.5, spec=0.4, scuff=0.12, dust=0.6)
-    plastic("handset grille", (0.008, 0.008, 0.009), rough=0.6, spec=0.3, scuff=0.0)
-    satin_metal("contact nickel", (0.5, 0.5, 0.5), rough=0.28)
-    plastic("base shell", (0.032, 0.033, 0.035), rough=0.45, spec=0.4, scuff=0.12, dust=0.7)
+    silicone("case coral", CORAL)
+    silicone("case cobalt", COBALT)
+    plastic("headset shell", SEA_GREEN, rough=0.40, spec=0.45, scuff=0.12, dust=0.30)
+    plastic("headset band", (0.028, 0.285, 0.215), rough=0.48, spec=0.4, scuff=0.15, dust=0.25)
+    plastic("boom rubber", (0.016, 0.022, 0.070), rough=0.7, spec=0.25, scuff=0.04)
+    leatherette("cushion leatherette", (0.040, 0.044, 0.130))
+    mesh_fabric("speaker cloth", (0.020, 0.090, 0.085))
+    satin_metal("slider steel", (0.62, 0.66, 0.86), rough=0.3, brush=(1.0, 1.0, 30.0))
+    plastic("handset grille", (0.010, 0.008, 0.018), rough=0.6, spec=0.3, scuff=0.0)
+    satin_metal("contact nickel", (0.86, 0.70, 0.44), rough=0.28)
+    plastic("base shell", tuple(c * 0.72 for c in DEEP_RED), rough=0.42, spec=0.42, scuff=0.12, dust=0.35)
     return M
 
 
@@ -462,11 +521,11 @@ def floor():
     bm.to_mesh(me)
     bm.free()
     ob = _link(bpy.data.objects.new("stage_floor", me))
-    me.materials.append(M["floor"])
+    me.materials.append(M["satin floor"])
     return ob
 
 
-def spot(name, loc, aim, energy, size_deg, blend, radius=0.035, colour=COLD):
+def spot(name, loc, aim, energy, size_deg, blend, radius=0.035, colour=WHITE):
     """A hard top spotlight: a small source (crisp shadows), a defined pool edge."""
     li = bpy.data.lights.new(name, "SPOT")
     li.energy, li.color = energy, colour
@@ -528,6 +587,24 @@ def area(name, loc, aim, size, energy, colour, spread_deg=180.0):
     return ob
 
 
+def soften_light(ob, fall=2.0, top=None):
+    """Give an area light the falloff of a real soft box: full in its middle, fading to nothing at its edges (so its
+    mirror image in glass or a satin floor has no hard border). `top`: the height of its brightest line, 0..1 (default
+    the middle)."""
+    li = ob.data
+    li.use_nodes = True
+    nt = li.node_tree
+    em = next(n for n in nt.nodes if n.type == "EMISSION")
+    u, v, _ = _xyz(nt, _n(nt, "ShaderNodeNewGeometry").outputs["Parametric"])
+    c = 0.5 if top is None else top
+    du = _math(nt, "MULTIPLY", _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", u, 0.5)), 2.0)
+    dv = _math(nt, "DIVIDE", _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", v, c)), max(c, 1.0 - c))
+    fu = _math(nt, "SUBTRACT", 1.0, _math(nt, "POWER", du, fall), clamp=True)
+    fv = _math(nt, "SUBTRACT", 1.0, _math(nt, "POWER", dv, fall), clamp=True)
+    nt.links.new(_math(nt, "MULTIPLY", _math(nt, "MULTIPLY", fu, fv), 2.0), em.inputs["Strength"])
+    return ob
+
+
 def point(name, loc, energy, colour, radius=0.01):
     li = bpy.data.lights.new(name, "POINT")
     li.energy, li.color, li.shadow_soft_size = energy, colour, radius
@@ -539,7 +616,7 @@ def point(name, loc, energy, colour, radius=0.01):
     return ob
 
 
-def haze_material(name, density, colour=(0.86, 0.89, 0.93), drift=0.0, aniso=0.0, shape=None):
+def haze_material(name, density, colour=(0.92, 0.90, 1.0), drift=0.0, aniso=0.0, shape=None, vary=0.45):
     """Stage haze. `drift` > 0 lets the density wander (0.55-1.45 x) in slow soft clouds, as real haze hangs. `shape`
     = (L, r_floor, r_top[, t_floor, t_clear]) for a frustum built along its local Z (centred, -L/2 at the floor end):
     the density thins with height (1.0 at the floor to 0.3 at the lamp) and feathers out over the outer 45 % of the
@@ -557,7 +634,7 @@ def haze_material(name, density, colour=(0.86, 0.89, 0.93), drift=0.0, aniso=0.0
     o = _obj(nt) if (drift or shape) else None
     if drift:
         n = _noise(nt, o, drift, 3.0, 0.55, stretch=(1.0, 1.0, 0.45))
-        dens = _math(nt, "MULTIPLY", _maprange(nt, n, 0.3, 0.7, 0.55, 1.45), density)
+        dens = _math(nt, "MULTIPLY", _maprange(nt, n, 0.3, 0.7, 1.0 - vary, 1.0 + vary), density)
     if shape:
         L, r0, r1 = shape[:3]
         x, y, z = _xyz(nt, o)
@@ -578,7 +655,7 @@ def haze_material(name, density, colour=(0.86, 0.89, 0.93), drift=0.0, aniso=0.0
     return m
 
 
-def haze_cone(name, lamp, aim, r_floor, r_top, density, drift=0.7, floor_z=-0.25, aniso=0.0, clear=0.35):
+def haze_cone(name, lamp, aim, r_floor, r_top, density, drift=0.7, floor_z=-0.25, aniso=0.0, clear=0.35, vary=0.45):
     """Haze only around a spot's cone: a frustum from below the floor up to just under the lamp, `r_floor` wide at the
     floor and `r_top` under the lamp, thinning upward and feathered at its rim, so the dark round the pools stays
     black and the column has no wall."""
@@ -600,7 +677,7 @@ def haze_cone(name, lamp, aim, r_floor, r_top, density, drift=0.7, floor_z=-0.25
     t_floor = (0.0 - floor_z) / ax.z / L          # where the stage floor cuts the column, as a fraction of L
     t_clear = t_floor + clear / ax.z / L
     me.materials.append(haze_material(name, density, drift=drift, aniso=aniso,
-                                      shape=(L, r_floor, r_top, t_floor, t_clear)))
+                                      shape=(L, r_floor, r_top, t_floor, t_clear), vary=vary))
     ob.visible_shadow = False
     return ob
 

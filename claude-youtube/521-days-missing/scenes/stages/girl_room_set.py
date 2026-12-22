@@ -4,7 +4,7 @@ at z = 0.
 Room   x 0 .. 3.5, y 0 .. 3.6, ceiling 2.44 (8 ft). Drywall in a pale grey, white satin trim, oak-look strip floor.
        Door in the near (-Y) wall at its right end (x 2.38 .. 3.2), hinged on the right, swinging into the room.
        A single-hung window centred in the far (+Y) wall over the bed, a fabric roller shade a third of the way down,
-       the end of dusk outside (a far range under a cold blue sky, a neighbour's dark roofline).
+       the end of dusk outside (hills and a tree line under the sky, out of focus).
        The bed (full size, a channel-tufted upholstered headboard) against the far wall under the window, a small
        nightstand right of it; the desk in the far-left corner with its task lamp; a painted chair pulled out from it;
        bifold closet doors on the left wall; a low-pile rug between the bed and the desk.
@@ -31,14 +31,14 @@ WALL_T = 0.14
 DOOR = dict(x0=2.38, x1=3.2, h=2.03)          # jamb faces of the bedroom door
 PIVOT = (3.198, -0.002)                       # its hinge axis (room-side face, right jamb)
 WIN = dict(cx=2.25, w=1.1, z0=1.1, z1=2.1)    # far-wall window opening
-SHADE_Z = 1.74                                # the roller shade's bottom bar
+SHADE_Z = 1.95                                # the roller shade's bottom bar (22 Dec: up from 1.74, more sky)
 BED = dict(x0=1.525, x1=2.975, y0=1.55, y1=3.495)   # frame footprint (head at +Y)
 MATTRESS = dict(x0=1.565, x1=2.935, y0=1.57, y1=3.49, z0=0.36, z1=0.6)
 HEADBOARD = dict(x0=1.5, x1=3.0, y0=3.5, y1=3.575, z1=0.98)
 STAND = dict(x0=3.06, x1=3.46, y0=3.17, y1=3.56, h=0.56)
 DESK = dict(x0=0.12, x1=1.22, y0=3.03, y1=3.585, top=0.76)
 CHAIR = (0.74, 2.6, 7.0)                      # seat centre x, y and turn (deg); the chair faces +Y (the desk)
-RUG = dict(cx=0.93, cy=2.2, sx=1.2, sy=1.62, t=0.009)   # 20 Dec round 1: 7 cm right, clear of the hamper
+RUG = dict(cx=1.02, cy=2.2, sx=1.1, sy=1.62, t=0.009)   # V2: clear of the dresser
 CLOSET = dict(y0=0.42, y1=1.98, h=2.03)       # bifold doors on the left wall
 LAMP_BASE = (0.36, 3.43)
 LAMP_HEAD = Vector((0.6, 3.3, 1.16))          # centre of the shade's mouth plane, roughly
@@ -46,10 +46,9 @@ LAMP_AIM = Vector((0.92, 3.22, DESK["top"]))  # where the lamp points: the pool'
                                               # phone's place, so the plug and the empty spot sit inside the pool)
 PHONE_SPOT = (1.06, 3.2)                      # the empty place where a phone would lie (nothing is there)
 HALL_LIGHT = (2.5, -1.0)                      # the hall's ceiling dome, behind the doorway camera (20 Dec)
-COOL = (0.9, 0.94, 1.0)                       # the lamp and the hall light: cold white LEDs (never warm)
+WHITE = (1.0, 1.0, 1.0)                       # every light is built white; its colour is in the stage's MIX (22 Dec)
 SHELF = dict(x0=0.2, x1=1.0, y0=3.4, y1=3.6, z=1.45, t=0.032)   # the floating shelf over the desk (top at z)
 ROD = dict(x0=1.22, x1=3.28, y=3.505, z=2.245)                  # the curtain rod over the window
-DUSK = (0.5, 0.64, 1.0)
 
 
 # ---------------------------------------------------------------- primitives
@@ -212,12 +211,6 @@ def materials():
     mt.plastic("vinyl", (0.58, 0.58, 0.57), rough=0.4)
     mt.curtain("shade", (0.42, 0.43, 0.44), trans=0.45)
     mt.curtain("curtain", (0.36, 0.38, 0.41), trans=0.4)
-    # the far range low (its crest 0.5 m below to 2 m above the yard at 34 m), so the lower pane, seen from the
-    # room's eye lines, holds the horizon's pale blue above a dark ridge rather than the ridge alone
-    mt.dusk("dusk", strength=1.0, ridge_base=-0.5, ridge_amp=2.5)
-    mt.pbr("night_ground", (0.02, 0.022, 0.025), rough=(0.85, 0.95), cvar=0.2)
-    mt.roof_dark("neighbour", ridge_z=3.0)
-    mt.roof_dark("pole_wood", rgb=(0.025, 0.024, 0.024), body=0.012, rim=0.0)
     mt.fabric("upholstery", (0.15, 0.155, 0.16), rough=0.9, pitch=0.0011, bump=0.18, sheen=0.4)
     mt.fabric("mattress", (0.5, 0.5, 0.49), rough=0.85)
     mt.quilt("comforter", (0.5, 0.515, 0.53))
@@ -230,8 +223,8 @@ def materials():
     mt.pbr("bed_foot", (0.03, 0.025, 0.02), rough=(0.4, 0.55))
     mt.powder("lamp_body", (0.03, 0.031, 0.033))
     mt.pbr("lamp_inner", (0.7, 0.7, 0.69), rough=(0.5, 0.6), spec=0.3)
-    mt.glow("lamp_bulb", COOL, 9.0)       # round 1: was 18, the shade's mouth clipped while its pool stayed weak
-    mt.frosted("hall_dome", COOL, 9.0)
+    mt.glow("lamp_bulb", WHITE, 9.0)       # round 1: was 18, the shade's mouth clipped while its pool stayed weak
+    mt.frosted("hall_dome", WHITE, 9.0)
     mt.pbr("room_dome", (0.62, 0.62, 0.62), rough=(0.25, 0.35), spec=0.5)
     mt.pbr("cord_dark", (0.02, 0.02, 0.021), rough=(0.45, 0.55))
     mt.contact("contact_soft", 1.0, alpha=0.5)
@@ -274,7 +267,8 @@ def shell():
              [(DOOR["x0"] - 0.02, DOOR["x1"] + 0.02, 0.0, DOOR["h"] + 0.02)], w)
     wall_run("wall_far", "x", R["x0"] - t, R["x1"] + t, R["y1"], R["y1"] + t, h,
              [(WIN["cx"] - WIN["w"] / 2, WIN["cx"] + WIN["w"] / 2, WIN["z0"], WIN["z1"])], w)
-    wall_run("wall_left", "y", R["y0"], R["y1"], R["x0"] - t, R["x0"], h, [], w)
+    wall_run("wall_left", "y", R["y0"], R["y1"], R["x0"] - t, R["x0"], h,
+             [(CLOSET["y0"] - 0.02, CLOSET["y1"] + 0.02, 0.0, CLOSET["h"] + 0.02)], w)      # the closet is a real recess (V2)
     wall_run("wall_right", "y", R["y0"], R["y1"], R["x1"], R["x1"] + t, h, [], w)
     # the hall
     wall_run("hall_back", "x", HALL["x0"] - t, HALL["x1"] + t, HALL["y0"] - t, HALL["y0"], h, [], w)
@@ -446,8 +440,9 @@ def window():
 
 
 def outside():
-    """The end of dusk beyond the far wall: a far range under a cold blue sky (an emitting backdrop), the dark yard,
-    a neighbour's dark roofline. Nothing lit, nothing warm."""
+    """What lies beyond the far wall: one emitting backdrop, 34 m out, painted by girl_room_v2.view (sky, two ranges of
+    hills, a tree line, open ground, all soft). No house, no fence, no light, nothing that says where this is. (To 22 Dec a
+    fence and a neighbour's gable stood here: the fence filled the bottom of the pane with a hard black band.)"""
     yb = R["y1"] + WALL_T
     me = bpy.data.meshes.new("dusk_backdrop")
     me.from_pydata([(-40, yb + 34, -6), (45, yb + 34, -6), (45, yb + 34, 40), (-40, yb + 34, 40)], [], [(0, 1, 2, 3)])
@@ -455,43 +450,6 @@ def outside():
     bpy.context.scene.collection.objects.link(sky)
     sky.data.materials.append(M["dusk"])
     sky.visible_shadow = False
-    span("yard", (-30, 35), (yb, yb + 33.9), (-0.5, -0.4), M["night_ground"])
-    # the neighbour's house across the side yard, well off to the right: a low dark gable that shows only at the
-    # window's right edge from the room's eye lines (20 Dec: square behind the window it filled the pane and read
-    # black; round 1: at x 10-18 with a 3.9 m ridge it was a pure-black trapezoid that read as a hole in the window
-    # insert, so it moves to x 15-22, its ridge drops to 3.0 m, and its material holds a value above black with a
-    # faint sky rim along the ridge)
-    x0, x1, y0, y1 = 15.0, 22.0, yb + 19.0, yb + 26.0
-    span("neighbour_wall", (x0, x1), (y0, y1), (-0.4, 1.9), M["neighbour"])
-    ridge = bmesh.new()
-    v = [ridge.verts.new(c) for c in ((x0 - 0.4, y0 - 0.4, 1.9), (x1 + 0.4, y0 - 0.4, 1.9), (x1 + 0.4, (y0 + y1) / 2, 3.0),
-                                      (x0 - 0.4, (y0 + y1) / 2, 3.0), (x0 - 0.4, y1 + 0.4, 1.9), (x1 + 0.4, y1 + 0.4, 1.9))]
-    ridge.faces.new((v[0], v[1], v[2], v[3]))
-    ridge.faces.new((v[3], v[2], v[5], v[4]))
-    ridge.faces.new((v[0], v[3], v[4]))
-    ridge.faces.new((v[1], v[5], v[2]))
-    link_bm("neighbour_roof", ridge, M["neighbour"])
-    # a fence line along the yard
-    span("fence", (-6, 12), (yb + 7.5, yb + 7.6), (-0.4, 1.4), M["neighbour"])
-    # a wooden utility pole in the side yard, off the window's centre, with its crossarm and three slack lines
-    # (depth in the pane; season-neutral, where a bare tree would contradict late May)
-    px, py, base = 8.5, yb + 12.5, -0.45
-    cyl("pole", 0.13, 9.2, (px, py, base + 4.6), M["pole_wood"], verts=20, r2=0.1)
-    span("pole_arm", (px - 1.1, px + 1.1), (py - 0.06, py + 0.06), (base + 8.55, base + 8.67), M["pole_wood"])
-    for i, ax in enumerate((-0.95, 0.0, 0.95)):
-        za = base + 8.72 if ax else base + 9.15
-        cyl(f"pole_insulator{i}", 0.035, 0.12, (px + ax, py, za - 0.05), M["pole_wood"], verts=12)
-        pts = []
-        for k in range(13):
-            t = k / 12
-            xx = -26.0 + (px + ax + 26.0) * t
-            pts.append((xx, py - 3.0 * (1 - t), za - 1.6 * 4 * t * (1 - t)))
-        pts2 = []
-        for k in range(13):
-            t = k / 12
-            pts2.append((px + ax + (40.0 - px - ax) * t, py + 4.0 * t, za - 1.3 * 4 * t * (1 - t)))
-        tube(f"pole_line{i}a", pts, 0.012, M["pole_wood"], res=2)
-        tube(f"pole_line{i}b", pts2, 0.012, M["pole_wood"], res=2)
     return sky
 
 
@@ -611,32 +569,6 @@ def chair():
     return h, parts
 
 
-def closet():
-    """Two pairs of bifold doors on the left wall, closed, with a casing round the opening."""
-    tm = M["trim"]
-    dm = M["door"]
-    y0, y1, hh = CLOSET["y0"], CLOSET["y1"], CLOSET["h"]
-    cw, ct = 0.073, 0.016
-    span("closet_casL", (0.0, ct), (y0 - cw, y0), (0.0, hh + cw), tm, bevel=0.004)
-    span("closet_casR", (0.0, ct), (y1, y1 + cw), (0.0, hh + cw), tm, bevel=0.004)
-    span("closet_casT", (0.0, ct), (y0 - cw, y1 + cw), (hh, hh + cw), tm, bevel=0.004)
-    pw = (y1 - y0) / 4
-    for i in range(4):
-        ya, yb = y0 + i * pw + 0.002, y0 + (i + 1) * pw - 0.002
-        span(f"closet_panel{i}", (0.004, 0.032), (ya, yb), (0.012, hh - 0.004), dm, bevel=0.003)
-        st = 0.075
-        # the rails run between the stiles (20 Dec: run under them, the coincident faces rendered as black squares
-        # at every joint once the wide's fill reached the closet)
-        for nm, (za, zb) in (("top", (hh - 0.004 - st, hh - 0.004)), ("mid", (0.95, 1.08)), ("bot", (0.012, 0.012 + 0.15))):
-            span(f"closet_p{i}_{nm}", (0.032, 0.036), (ya + st, yb - st), (za, zb), dm, bevel=0.002)
-        for s, yy in (("a", ya), ("b", yb - st)):
-            span(f"closet_p{i}_st{s}", (0.032, 0.036), (yy, yy + st), (0.012, hh - 0.004), dm, bevel=0.002)
-    for i, yy in enumerate((y0 + pw * 2 - 0.035, y0 + pw * 2 + 0.035)):
-        k = lathe(f"closet_knob{i}", [(0.0, 0.0), (0.008, 0.0), (0.007, 0.012), (0.012, 0.02), (0.012, 0.026), (0.0, 0.028)],
-                  (0.036, yy, 1.0), M["nickel"], segs=24)
-        k.rotation_euler = (0, math.radians(90), 0)
-
-
 def rug():
     r = RUG
     span("rug", (r["cx"] - r["sx"] / 2, r["cx"] + r["sx"] / 2), (r["cy"] - r["sy"] / 2, r["cy"] + r["sy"] / 2), (0.0, r["t"]),
@@ -649,7 +581,7 @@ def rug():
 # ---------------------------------------------------------------- lamp
 def lamp():
     """A two-arm task lamp in dark powder-coated steel on a weighted round base, its conical shade aimed down into
-    a pool on the desk; a cold-white LED bulb in the shade, a spot along the shade's axis (the shade's mouth cuts
+    a pool on the desk; a bulb in the shade (pale gold, by MIX), a spot along the shade's axis (the shade's mouth cuts
     the pool's edge), a faint glow point, and its cord down behind the desk."""
     bx, by = LAMP_BASE
     top = DESK["top"]
@@ -691,12 +623,12 @@ def lamp():
     src = head_j + axis * 0.062
     # round 1: the energy cut from the bulb goes into the spot (14 W at 120 deg before), a tighter cone with a harder
     # edge, so the pool is an island with the cable and the phone's place inside it
-    spot("lamp_spot", tuple(src), tuple(src + axis), 30.0, COOL, 55.0, 0.15, 0.02)
+    spot("lamp_spot", tuple(src), tuple(src + axis), 30.0, WHITE, 55.0, 0.15, 0.02)
     # the lit desk's bounce: a small weak panel just over the pool facing up (and a little to the wall), so the wall
     # behind the desk and the lamp's arm get a gradient up from the desk, not a blob
-    area("lamp_bounce", (LAMP_AIM.x, LAMP_AIM.y + 0.06, DESK["top"] + 0.012), (0.15, 0.15), 2.5, (0.86, 0.88, 0.9), spread=160,
+    area("lamp_bounce", (LAMP_AIM.x, LAMP_AIM.y + 0.06, DESK["top"] + 0.012), (0.15, 0.15), 2.5, (1.0, 0.84, 0.62), spread=160,
          aim=(LAMP_AIM.x, LAMP_AIM.y + 0.6, DESK["top"] + 1.0))
-    point("lamp_glow", tuple(head_j + axis * 0.035), 0.15, COOL, 0.01)
+    point("lamp_glow", tuple(head_j + axis * 0.035), 0.15, WHITE, 0.01)
     # the cord: from the base's back, over the desk's back edge and down behind it
     tube("lamp_cord", [(bx - 0.01, by + 0.068, top + 0.004), (bx - 0.02, by + 0.11, top + 0.004),
                        (bx - 0.03, DESK["y1"] - 0.004, top + 0.002), (bx - 0.035, DESK["y1"] + 0.006, top - 0.03),
@@ -712,14 +644,14 @@ def fixtures():
     dome = lathe("hall_dome", [(0.0, -0.075), (0.05, -0.072), (0.1, -0.06), (0.135, -0.035), (0.15, -0.01), (0.15, 0.0),
                                (0.0, 0.0)], (hx, hy, h - 0.012), M["hall_dome"], segs=48)
     dome.visible_shadow = False
-    area("hall_light", (hx, hy, h - 0.1), (0.22, 0.22), 55.0, COOL)
+    area("hall_light", (hx, hy, h - 0.1), (0.22, 0.22), 55.0, WHITE)
     # the same dome's light on the bedroom floor through the half-open door: spots from the dome's own place, so
     # their edges are the jamb's and the door's shadows, aimed from the threshold to the bed's foot (not the hall
     # floor, whose bounce lit the door's face); the stage links one to the floor and one to the bed's foot and lights
     # them for the doorway camera, where the dome itself lit the door's face into a slab brighter than the room (and
     # the dark oak needs more than the white bed to read)
     for nm in ("hall_wedge", "hall_wedge_bed"):
-        spot(nm, (hx, hy, h - 0.1), (2.42, 0.96, 0.0), 0.0, COOL, 40.0, 0.25, 0.08)
+        spot(nm, (hx, hy, h - 0.1), (2.42, 0.96, 0.0), 0.0, WHITE, 40.0, 0.25, 0.08)
     span("room_canopy", (1.67, 1.83), (1.72, 1.88), (h - 0.012, h), M["trim"], bevel=0.003)
     lathe("room_dome", [(0.0, -0.06), (0.06, -0.057), (0.1, -0.045), (0.125, -0.02), (0.13, 0.0), (0.0, 0.0)],
           (1.75, 1.8, h - 0.012), M["room_dome"], segs=48)
@@ -732,13 +664,13 @@ def lights():
     yo = R["y1"] + WALL_T + 0.35
     # round 1: 32 -> 55 W, aimed lower and to the left, so a soft cold pool lies across the comforter and the floor
     # beside the bed (the room was lifted by the ceiling fill before)
-    area("dusk_window", (cx, yo, (WIN["z0"] + WIN["z1"]) / 2 + 0.25), (WIN["w"] + 0.1, WIN["z1"] - WIN["z0"] + 0.1), 55.0, DUSK,
+    area("dusk_window", (cx, yo, (WIN["z0"] + WIN["z1"]) / 2 + 0.25), (WIN["w"] + 0.1, WIN["z1"] - WIN["z0"] + 0.1), 55.0, WHITE,
          spread=140, aim=(cx - 0.55, 1.75, 0.2))
-    area("room_fill", (1.75, 1.8, R["h"] - 0.05), (2.4, 2.4), 3.0, (0.62, 0.72, 1.0))
-    area("hall_fill", (2.0, -0.7, R["h"] - 0.05), (3.0, 0.8), 1.5, COOL)
+    area("room_fill", (1.75, 1.8, R["h"] - 0.05), (2.4, 2.4), 3.0, WHITE)
+    area("hall_fill", (2.0, -0.7, R["h"] - 0.05), (3.0, 0.8), 1.5, WHITE)
     # the dusk from the window's left half that reaches the floor between the bed and the desk (the backpack's
     # corner): built dark, lit per camera by the stage (CAM_LIGHTS), since from the doorway it would only lift the bed
-    area("window_spill", (1.7, 3.2, 1.2), (0.45, 0.4), 0.0, DUSK, spread=70, aim=(1.04, 2.6, 0.42))
+    area("window_spill", (1.7, 3.2, 1.2), (0.45, 0.4), 0.0, WHITE, spread=70, aim=(1.04, 2.6, 0.42))
 
 
 # ---------------------------------------------------------------- shelf and curtains (round 1)

@@ -21,6 +21,7 @@ from mathutils import Matrix, Vector
 
 import setkit as sk
 import desert_road_mats as mt
+import house_exterior_word as word
 
 M = mt.M
 OBJ = {}
@@ -409,7 +410,7 @@ def sage_mesh(name, rng, H, W):
     return bpy.data.objects.new(name, me)
 
 
-def tuft_mesh(name, rng, per=(14, 30), h=(0.15, 0.5), spread=0.06, lean=0.7):
+def tuft_mesh(name, rng, per=(26, 52), h=(0.15, 0.5), spread=0.06, lean=0.7):
     """A dry bunchgrass tuft: tapered, curved blades from one crown (house_exterior's blades, one tuft)."""
     V, F, tone, root = [], [], [], []
     n = rng.randint(per[0], per[1] + 1)
@@ -451,8 +452,74 @@ def tuft_mesh(name, rng, per=(14, 30), h=(0.15, 0.5), spread=0.06, lean=0.7):
     return bpy.data.objects.new(name, me)
 
 
+def rabbit_mesh(name, rng, H, W, stems):
+    """A rabbitbrush in late-autumn flower: a rounded dome of thin green-gold stems from one crown, each ending in a
+    ragged flat head of old-gold flowers."""
+    V, F, tone, root, head = [], [], [], [], []
+    t0 = rng.uniform(0.3, 0.7)
+
+    def face(f, t, r, hd):
+        F.append(f)
+        tone.append(min(1.0, max(0.0, t)))
+        root.append(r)
+        head.append(hd)
+    for _ in range(stems):
+        a = rng.uniform(0, 2 * math.pi)
+        u = math.sqrt(rng.uniform(0, 1))
+        r1 = 0.5 * W * u * rng.uniform(0.85, 1.12)
+        z1 = H * (0.52 + 0.48 * math.sqrt(max(0.0, 1.0 - u * u))) * rng.uniform(0.82, 1.08)
+        lx, ly = math.cos(a), math.sin(a)
+        r0 = 0.10 * W * u
+        b = rng.uniform(0, 2 * math.pi)
+        wx, wy = math.cos(b), math.sin(b)
+        w = rng.uniform(0.0025, 0.0045)
+        tv = t0 + rng.normal(0, 0.2)
+        k = len(V)
+        for s in (0.0, 0.5, 1.0):
+            r = r0 + (r1 - r0) * s ** 1.25
+            z = z1 * s - 0.02 * (s == 0)
+            V.append((r * lx - wx * w, r * ly - wy * w, z))
+            V.append((r * lx + wx * w, r * ly + wy * w, z))
+        face((k, k + 1, k + 3, k + 2), tv, 1.0, 0.0)
+        face((k + 2, k + 3, k + 5, k + 4), tv, 0.25, 0.0)
+        hs = rng.uniform(0.014, 0.030)
+        for q in range(3):                                        # the head: three small leaves of flower at odd angles
+            n = rng.normal(0, 1, 3) + np.array([0.6 * lx, 0.6 * ly, 0.9])
+            n /= np.linalg.norm(n)
+            e1 = np.cross(n, rng.normal(0, 1, 3))
+            e1 /= np.linalg.norm(e1) + 1e-9
+            e2 = np.cross(n, e1)
+            c = np.array([r1 * lx, r1 * ly, z1]) + rng.normal(0, 0.010, 3)
+            k = len(V)
+            V.extend(tuple(c + hs * p) for p in (e1, 0.8 * e2, -e1, -0.8 * e2))
+            face((k, k + 1, k + 2, k + 3), rng.uniform(0, 1), 0.0, 1.0)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(V, [], F)
+    me.update()
+    for key, vals in (("tone", tone), ("root", root), ("head", head)):
+        at = me.attributes.new(key, "FLOAT", "FACE")
+        at.data.foreach_set("value", np.asarray(vals, np.float32))
+    me.materials.append(M["rabbitbrush"])
+    return bpy.data.objects.new(name, me)
+
+
 # where the cameras live: the field is densest round these stretches of road, and thins with distance from them
 FOCI = [(-60.0, -200.0, 760.0, 1.0)]          # (x, y0, y1, weight): a segment of interest along the road
+
+
+# the word that stands at the stop (house_exterior_word): capitals' height (m), the middle (x, y), the turn from +X
+WORD_ONTARIO = ("ONTARIO, OREGON", 0.47, (-3.2, 507.0), -12.0)
+STOP_EYE = (-5.3, 496.0)
+
+
+def _clear_of_word(x, y):
+    """False for plants between the stop's lens and the place of its word (in every plate, with the word or without)."""
+    text, size, (cx, cy), yaw = WORD_ONTARIO
+    half, a = word.layout(text)[1] * size / 2 + 0.3, math.radians(yaw)
+    ends = [math.atan2(cx + s * half * math.cos(a) - STOP_EYE[0], cy + s * half * math.sin(a) - STOP_EYE[1]) for s in (-1, 1)]
+    dx, dy = np.asarray(x) - STOP_EYE[0], np.asarray(y) - STOP_EYE[1]
+    ang = np.arctan2(dx, dy)
+    return ~((ang > ends[0]) & (ang < ends[1]) & (dy > 0.0) & (dy < cy - STOP_EYE[1] + 1.2))
 
 
 def _density(x, y, near, far, r0, r1):
@@ -489,6 +556,9 @@ def vegetation():
     sage_coll = _variants_collection("sage variants", sages)
     tufts = [tuft_mesh(f"v{k:03d}_tuft", rng, h=hh) for k, hh in enumerate(
         [(0.15, 0.3), (0.2, 0.4), (0.25, 0.5), (0.12, 0.25), (0.3, 0.55), (0.18, 0.35)])]
+    # and low loose cheatgrass, wider than it is tall, that fills between the bunches
+    tufts += [tuft_mesh(f"v{k:03d}_tuft", rng, per=(40, 70), h=hh, spread=sp, lean=1.3) for k, hh, sp in
+              ((6, (0.08, 0.16), 0.20), (7, (0.10, 0.20), 0.26), (8, (0.07, 0.14), 0.16))]
     tuft_coll = _variants_collection("tuft variants", tufts)
 
     def sage_d(x, y):
@@ -500,7 +570,7 @@ def vegetation():
         return dn * row * patch
 
     def tuft_d(x, y):
-        dn, dist = _density(x, y, 0.9, 0.0, 70.0, 500.0)
+        dn, dist = _density(x, y, 1.45, 0.0, 70.0, 500.0)
         ax = np.abs(x)
         row = np.where(ax < 5.9, 0.0, np.where(ax < 6.6, 0.5, np.where(ax < FENCE_X + 1.5, 1.35, 0.55)))
         patch = np.clip(0.7 + 0.7 * fbm(x, y, 20.0, 2, 43), 0.05, 1.4)
@@ -527,7 +597,29 @@ def vegetation():
     OBJ["sage"] = instance_field("sage_field", sage_coll, np.column_stack((x, y, z)), rot, sc, idx)
     print(f"ROAD sage instances {n}", flush=True)
 
-    x, y = _sample(rng, -240, 240, -300, 900, 1.3, tuft_d)
+    # rabbitbrush: along the ditch and the fence, where the road's water runs, and scattered in drifts beyond
+    gold = [rabbit_mesh(f"v{k:03d}_rabbit", rng, H, W, n) for k, (H, W, n) in enumerate(
+        [(0.62, 0.80, 330), (0.80, 1.05, 460), (0.48, 0.62, 240), (0.70, 0.95, 380)])]
+    gold_coll = _variants_collection("rabbitbrush variants", gold)
+
+    def rabbit_d(x, y):
+        dn, dist = _density(x, y, 1.0, 0.012, 160.0, 1500.0)
+        ax = np.abs(x)
+        row = np.where(ax < 7.2, 0.0, np.where(ax < 12.0, 0.085, np.where(ax < FENCE_X + 3.0, 0.11, 0.060)))
+        patch = np.clip(0.35 + 1.5 * fbm(x, y, 26.0, 2, 47), 0.0, 1.5)
+        return dn * row * patch
+    x, y = _sample(rng, -420, 420, -380, 1500, 0.17, rabbit_d)
+    keep = _clear_of_word(x, y)
+    x, y = x[keep], y[keep]
+    n = len(x)
+    rot = np.column_stack((rng.normal(0, 0.06, n), rng.normal(0, 0.06, n), rng.uniform(0, 2 * math.pi, n)))
+    OBJ["rabbit"] = instance_field("rabbit_field", gold_coll, np.column_stack((x, y, terrain_z(x, y) - 0.02)), rot,
+                                   rng.uniform(0.7, 1.3, n), rng.randint(0, len(gold), n))
+    print(f"ROAD rabbitbrush instances {n}", flush=True)
+
+    x, y = _sample(rng, -240, 240, -300, 900, 2.0, tuft_d)
+    keep = _clear_of_word(x, y)
+    x, y = x[keep], y[keep]
     n = len(x)
     z = terrain_z(x, y) - 0.01
     rot = np.column_stack((rng.normal(0, 0.08, n), rng.normal(0, 0.08, n), rng.uniform(0, 2 * math.pi, n)))

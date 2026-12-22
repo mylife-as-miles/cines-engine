@@ -392,18 +392,18 @@ class Panes(Kit):
         T = lambda: c.texture((w, h), 4, dtype="f2"); s.bT, s.kT = T(), T(); s.b, s.k = c.framebuffer([s.bT]), c.framebuffer([s.kT])
         for t in (s.bT, s.kT): t.repeat_x = t.repeat_y = False
         q = np.array([[x, y, z] for z in (-1, 1) for y in (-1, 1) for x in (-1, 1)], "f4"); I = np.array([0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 1, 5, 0, 5, 4, 2, 6, 7, 2, 7, 3, 0, 4, 6, 0, 6, 2, 1, 3, 7, 1, 7, 5], "u4"); s.vs = c.vertex_array(s.slab, [(c.buffer(q.tobytes()), "3f", "g")], c.buffer(I.tobytes()))
-        # the far canyon, back to front
-        n = 120; y = np.sort(rng.uniform(15.5, 74, n))[::-1]; side = np.where(np.arange(n) % 2 == 0, -1., 1.); x = side * (3.0 + rng.gamma(2.0, 1.7, n) + .05 * (y - 15)); z = rng.uniform(-4.2, 7.0, n); hh = rng.uniform(.8, 1.7, n); ww = hh * rng.uniform(.50, .78, n)
-        s.nc = n; s.cb = s.buf(np.stack([np.stack([x, y, z, -side * rng.uniform(.25, .85, n)], -1), np.stack([ww, hh, rng.random(n), rng.random(n)], -1)], 1).astype("f4"), 4)
+        # the far canyon, back to front: a few plates of soft glass and loose, empty bubbles. Nothing in it may look like a page or a line of text
+        A_ = []
+        for k in range(20): y = 17 + 52 * (k / 19) ** 1.25 + rng.uniform(-1, 1); sd = -1. if k % 2 else 1.; hh = rng.uniform(1.3, 2.5) * (1 + y * .012); A_.append((sd * (3.4 + rng.gamma(2., 1.5) + .06 * (y - 15)), y, rng.uniform(-3.6, 6.2), -sd * rng.uniform(.2, .8), hh * rng.uniform(.6, .85), hh, rng.uniform(.02, .98), rng.random()))
+        for k in range(44): y = 15 + 55 * (k / 43) ** 1.3 + rng.uniform(-1, 1); sd = -1. if (k * 7) % 3 == 0 else (1. if (k * 7) % 3 == 1 else rng.choice((-1., 1.))); h = rng.uniform(.20, .46) * (1 + y * .014); A_.append((sd * (1.5 + rng.gamma(2., 1.6) + .05 * (y - 15)), y, rng.uniform(-4., 6.6), 0., h * rng.uniform(1.15, 1.75), h, 2 + rng.uniform(.02, .98), rng.random()))
+        A_ = np.array(sorted(A_, key=lambda q: -q[1]), "f4"); s.nc = len(A_); s.cb = s.buf(A_.reshape(-1, 2, 4), 4)
         # the line: between the two heads, then away from hers, through the tear, in and out of the panes, into one bubble
         a = spline([(0, -2.6, 1.10), (.16, -1.3, 1.78), (.12, .5, 1.98), (.02, 1.9, 1.55), (0, 2.6, 1.10)], 110); b = spline([(0, 2.6, 1.10), (.14, 3.5, 1.62), (.30, 4.9, 1.74), (.12, 6.4, 1.28), (-.62, 8.0, 1.10), (-.52, 9.2, 1.72), (.18, 10.2, 2.12), (.86, 11.3, 2.02), (.86, 12.10, 1.86), (.72, 12.42, 1.80)], 260)
         P = np.vstack([a, b[1:]]); L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); s.P, s.L = P, L; s.np = len(P); s.tb = s.buf(np.c_[P, L].astype("f4"), 5); s.s1 = L[len(a) - 1]; s.sY = float(np.interp(s.SY, P[len(a):, 1], L[len(a):])); s.s2 = L[-1]; s.iY = int(np.searchsorted(L, s.sY))
         k = np.linspace(s.sY - .8, L[-1], 26); s.kP = np.stack([np.interp(k, L, P[:, j]) for j in range(3)], -1); s.kL = k
         # panes: centre, yaw, half width, half thickness, half height, corner | bubbles: across, up, half width, colour, appears at
         A, M, B = s.AQUA, s.MINT, s.BLUE; S_ = SIGNAL
-        s.panes = [((-1.9, 16.4, 2.1, .30), (.85, .07, 1.45, .17), [(-.30, .95, .36, A, 0), (.28, .50, .40, M, 0), (-.22, .02, .46, A, 0), (.34, -.46, .32, B, 0), (-.34, -.92, .34, A, 0)]),
-                   ((4.6, 15.8, .9, -.42), (.85, .07, 1.40, .17), [(-.30, .90, .36, B, 0), (.24, .44, .44, M, 0), (.36, -.04, .32, M, 0), (-.26, -.50, .42, A, 0)]),
-                   ((.42, 12.75, 1.55, .16), (.98, .085, 1.42, .19), [(-.36, 1.04, .44, A, 0), (.42, .66, .36, B, 0), (.36, .24, .46, S_, 2.36), (-.34, -.20, .48, M, 2.92), (.44, -.64, .38, S_, 3.40), (-.44, -1.06, .36, M, 3.86)]),
+        s.panes = [((.42, 12.75, 1.55, .16), (.98, .085, 1.42, .19), [(-.36, 1.04, .44, A, 0), (.42, .66, .36, B, 0), (.36, .24, .46, S_, 2.36), (-.34, -.20, .48, M, 2.92), (.44, -.64, .38, S_, 3.40), (-.44, -1.06, .36, M, 3.86)]),
                    ((2.55, 12.0, 1.95, -.60), (.60, .070, 1.08, .15), [(-.18, .62, .30, A, 0), (.16, .22, .32, M, 0), (-.20, -.20, .28, B, 0), (.20, -.62, .26, M, 0)]),
                    ((-1.32, 10.7, 1.20, .55), (.62, .070, 1.12, .15), [(-.20, .68, .30, M, 0), (.18, .26, .34, A, 0), (-.16, -.18, .36, A, 0), (.24, -.62, .26, B, 0)]),
                    ((1.22, 8.5, 2.05, -.85), (.52, .065, .85, .14), [(-.12, .40, .28, M, 0), (.14, .0, .28, A, 0), (-.14, -.40, .26, B, 0)]),
@@ -432,7 +432,7 @@ class Panes(Kit):
             if q:
                 s._copy()
                 for b in q: s._pane(*b, copy=False)
-        s._run(s.iY, last, s.b)
+        s._run(s.iY - 8, last, s.b)
         if past: dst.use(); c.disable(moderngl.BLEND | moderngl.DEPTH_TEST); s.bT.use(3); s.copy["src"] = 3; s.copy["gainC"] = 1.; s.V[s.copy].render(moderngl.TRIANGLES, 3); return True
         return False
 
@@ -457,7 +457,7 @@ class Panes(Kit):
     def _run(s, i, j, fb):
         """Her line from point i to point j."""
         if j > i:
-            c = s.c; fb.use(); c.disable(moderngl.DEPTH_TEST); c.enable(moderngl.BLEND); c.blend_func = moderngl.ZERO, moderngl.ONE_MINUS_SRC_ALPHA; s.V[s.thr].render(moderngl.TRIANGLES, (j - i) * 6, first=i * 6)  # first it covers what is behind, so the orange stays deep over the teal
+            c = s.c; s.thr["fade"] = s.sY - .36, s.sY - .02, 1.; fb.use(); c.disable(moderngl.DEPTH_TEST); c.enable(moderngl.BLEND); c.blend_func = moderngl.ZERO, moderngl.ONE_MINUS_SRC_ALPHA; s.V[s.thr].render(moderngl.TRIANGLES, (j - i) * 6, first=i * 6)  # first it covers what is behind, so the orange stays deep over the teal
             c.blend_func = moderngl.ONE, moderngl.ONE, moderngl.ZERO, moderngl.ONE; c.blend_equation = moderngl.MAX, moderngl.FUNC_ADD; s.V[s.thr].render(moderngl.TRIANGLES, (j - i) * 6, first=i * 6); c.blend_equation = moderngl.FUNC_ADD; c.disable(moderngl.BLEND)
         return min(i, j)
 
@@ -466,7 +466,7 @@ class Panes(Kit):
         c = s.c; s.put(s.tear, mir=float(mir), Hpx=float(H), jit=(0, 0) if mir else s.jit); s.bT.use(3); s.nt.use(0); c.enable(moderngl.DEPTH_TEST | moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA, moderngl.ZERO, moderngl.ONE_MINUS_SRC_ALPHA; s.V[s.tear].render(moderngl.TRIANGLES, 3); c.disable(moderngl.BLEND)
 
     def line(s, mir, H, near):
-        c = s.c; s.put(s.thr, mir=float(mir), Hpx=float(H), focus=s.v["fa"], apert=s.v["aa"], jit=(0, 0) if mir else s.jit); s.thr["cam"].write(s.M0 if mir else s.M); c.enable(moderngl.DEPTH_TEST | moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE, moderngl.ZERO, moderngl.ONE; c.blend_equation = moderngl.MAX, moderngl.FUNC_ADD; s.V[s.thr].render(moderngl.TRIANGLES, s.iY * 6); c.blend_equation = moderngl.FUNC_ADD; c.disable(moderngl.BLEND)
+        c = s.c; s.thr["fade"] = s.sY - .36, s.sY - .02, -1.; s.put(s.thr, mir=float(mir), Hpx=float(H), focus=s.v["fa"], apert=s.v["aa"], jit=(0, 0) if mir else s.jit); s.thr["cam"].write(s.M0 if mir else s.M); c.enable(moderngl.DEPTH_TEST | moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE, moderngl.ZERO, moderngl.ONE; c.blend_equation = moderngl.MAX, moderngl.FUNC_ADD; s.V[s.thr].render(moderngl.TRIANGLES, s.iY * 6); c.blend_equation = moderngl.FUNC_ADD; c.disable(moderngl.BLEND)
 
 
 def crossing(g, dur):
@@ -493,7 +493,7 @@ def crossing(g, dur):
 # ------------------------------------------------------------------------------------------------------------------ 07-02
 def backs(g, dur):
     """How 0  could .18  they tell .56  who .84  was 1.04  sending 1.18  them 1.46. Go round them as you like: each one turns its dark back to you."""
-    R = Ring(g, cold=1.); V, T, B, I = (.30, .05, 1.0), (.0, .50, .66), (.03, .16, 1.0), (.38, .05, 1.0); R.COL = np.array([V, T, B, V, T, I, V, T, B, T]); hop = lambda *a: a
+    R = Ring(g, cold=1.); V, T, B, I = (.32, .06, 1.0), (.0, .60, .74), (.03, .20, 1.0), (.40, .06, 1.0); R.COL = np.array([V, T, B, V, T, I, V, T, B, T]); hop = lambda *a: a
     talk = [hop(-.10, 2, 7, .34, .6), hop(.12, 7, 3, .32, .7), hop(.40, 3, 9, .32, .7), hop(.62, 9, 5, .30, .6), hop(.86, 6, 1, .30, .75), hop(.95, 8, 4, .30, .6)]
     # sending: every one of them at once, all to the same place, and none shows its face
     talk += [hop(1.82, 2, 6, .34, .62)] + [hop(1.18 + .022 * k, i, (i + 5) % 10, .36, .80) for k, i in enumerate((4, 7, 2, 9, 1, 6, 3, 8, 5, 0))]
@@ -513,7 +513,7 @@ def backs(g, dur):
         for i in range(10):
             lag = .035 + .05 * ((i * 7) % 10) / 10; d = ey(max(0., t - lag))[:2] - R.base[i][:2]; u = away[i] = io((t - .62 - .05 * ((i * 3) % 10)) / .42, 2.4); yaw[i] = math.atan2(d[0], d[1]) + math.radians((98 + 14 * ((i * 7) % 5) / 4) * (1 if (i * 3) % 10 % 2 else -1)) * (1 - u) * (1 - .1 * math.sin(t * 2 + i))
         return dict(glow=np.minimum(gl * (.42 + .58 * away), 1.6), talk=talk, turn=yaw, dark=1., hits=hits, kind=np.full(10, 2.))
-    def shot(t, sub): sub = moments(t, sub, (.80, 5), (1.45, 8), (9, 5)); return dict(hdr=R.frame(view, state, t, sub), finish=dict(glow=.11, exposure=1.25))
+    def shot(t, sub): sub = moments(t, sub, (.80, 5), (1.45, 8), (9, 5)); return dict(hdr=R.frame(view, state, t, sub), finish=dict(glow=.12, exposure=mixf(1.95, 1.75, ss(1.2, 1.7, t))))
     return shot
 
 

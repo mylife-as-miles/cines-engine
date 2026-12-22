@@ -1,5 +1,5 @@
-"""Generic parked cars for lake_town: no make, no badge, no text, blank plates, lamps off. Seen at dusk and night as
-dark shapes in a row, so they are built for silhouette and the sky's slide across clear-coated paint: a lofted lower
+"""Generic parked cars for lake_town: no make, no badge, no text, blank plates, lamps off. Seen at night and dawn as
+dark shapes at a kerb, so they are built for silhouette and the sky's slide across clear-coated paint: a lofted lower
 body with tucked rockers, tumblehome and a crowned hood, wheel arches cut by booleans with liners, a smooth
 greenhouse split by material into glass, pillars and roof, tyres with rounded shoulders and rims, mirrors, handles,
 smoked lamp lenses and blank plates laid on the body by ray casts.
@@ -17,6 +17,7 @@ from mathutils.bvhtree import BVHTree
 
 import setkit as sk
 import lake_town_mats as mt
+import lake_town_geo as g_
 
 M = mt.M
 REG = {}
@@ -341,6 +342,36 @@ def _tyre(name, r, w, loc, m):
     return ob
 
 
+def _wheel(name, r, loc, side, turn=0.0):
+    """A plain five-spoke alloy: a stepped rim, tapered double spokes, a dark drum behind, a blank cap, five nuts."""
+    b = g_.Buf()
+    R = r * 0.655
+    n = 48
+    prof = ((R, -0.045), (R, 0.010), (R - 0.010, 0.016), (R - 0.022, 0.012), (R - 0.030, -0.010), (R - 0.034, -0.045))
+    V, F = [], []
+    for a, d in prof:
+        V += [(a * math.cos(2 * math.pi * k / n), d, a * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    for i in range(len(prof) - 1):
+        F += [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for k in range(n)]
+    b.add(V, F, 0, 0.5)
+    b.cyl((0, -0.055, 0), (0, -0.050, 0), R - 0.004, m=1, n=40)
+    for k in range(5):
+        a = turn + 2 * math.pi * k / 5
+        for off in (-0.10, 0.10):
+            c, s_ = math.cos(a + off), math.sin(a + off)
+            c2, s2 = math.cos(a + off * 0.72), math.sin(a + off * 0.72)
+            p0, p1 = np.array((0.045 * c, 0.0, 0.045 * s_)), np.array(((R - 0.020) * c2, 0.002, (R - 0.020) * s2))
+            b.beam(p0, p1, 0.030, 0.026, 0, 0.5, up=(0, 1, 0))
+        an = a + math.pi / 5
+        b.cyl((0.050 * math.cos(an), 0.004, 0.050 * math.sin(an)), (0.050 * math.cos(an), 0.012, 0.050 * math.sin(an)), 0.009, m=1, n=8)
+    b.cyl((0, -0.03, 0), (0, 0.010, 0), 0.070, 0.066, 0, n=28)
+    b.cyl((0, 0.010, 0), (0, 0.015, 0), 0.032, 0.029, 1, n=24)
+    ob = b.obj(name, [M["rim"], M["black_trim"]], bevel=0.003, smooth=True)
+    ob.location = loc
+    ob.rotation_euler = (0, 0, 0 if side > 0 else math.pi)
+    return ob
+
+
 def _tube(name, pts, r, m):
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", r, 3
@@ -419,12 +450,7 @@ def vehicle(name, kind, paint):
     for ax in axles:
         for sy in (-1, 1):
             parts.append(_tyre(f"{name}_tyre", r, s["tw"], (ax, sy * yw, r), M["tyre"]))
-            parts.append(_cyl(f"{name}_rim", r * 0.64, 0.03, (ax, sy * (yw + s["tw"] / 2 - 0.035), r), M["rim"],
-                              rot=(math.pi / 2, 0, 0), verts=36, bevel=0.008))
-            parts.append(_cyl(f"{name}_dish", r * 0.5, 0.03, (ax, sy * (yw + s["tw"] / 2 - 0.03), r), M["black_trim"],
-                              rot=(math.pi / 2, 0, 0), verts=32))
-            parts.append(_cyl(f"{name}_cap", r * 0.24, 0.035, (ax, sy * (yw + s["tw"] / 2 - 0.022), r), M["rim"],
-                              rot=(math.pi / 2, 0, 0), verts=24, bevel=0.006))
+            parts.append(_wheel(f"{name}_wheel", r, (ax, sy * (yw + s["tw"] / 2 - 0.03), r), sy, turn=0.3 * ax + 0.2 * sy))
     hd, tl = s["head"], s["tail"]
     for sy in (-1, 1):
         o = _flush(f"{name}_head{sy}", (0.05, hd["w"], hd["h"]), [bvh_b], (L2 + 1.0, sy * hd["y"], hd["z"]), (-1, 0, 0),
@@ -481,23 +507,3 @@ def place(holder, x, y, heading_deg, ground):
     holder.rotation_mode = "XYZ"
     holder.rotation_euler = (roll, -pitch, h)
     holder.location = (x, y, zc)
-
-
-def build(ground):
-    """The parked cars: a row nosed in at the motel's lot on the north side of main street, three parallel-parked
-    on the north shoulder past it, one at the cafe on the south side. All dark, lamps off. ground(x, y) gives the surface height (lots sit 3 cm proud)."""
-    REG.clear()
-    rows = [("car_m1", "sedan", "car_paint_a", -411.0, 21.6, 90.0),
-            ("car_m2", "suv", "car_paint_b", -404.2, 21.9, 91.5),
-            ("car_m3", "hatch", "car_paint_d", -392.5, 21.5, 88.5),
-            ("car_m4", "sedan", "car_paint_c", -376.0, 21.8, 90.5),
-            ("car_s1", "suv", "car_paint_d", -393.5, 8.45, 180.6),
-            ("car_s2", "sedan", "car_paint_b", -384.6, 8.5, 179.2),
-            ("car_s3", "hatch", "car_paint_c", -363.0, 8.4, 180.3),
-            ("car_cafe", "suv", "car_paint_c", -400.5, -8.5, 0.4)]
-    out = []
-    for nm, kind, paint, x, y, hd in rows:
-        h = vehicle(nm, kind, M[paint])
-        place(h, x, y, hd, ground)
-        out.append(h)
-    return out

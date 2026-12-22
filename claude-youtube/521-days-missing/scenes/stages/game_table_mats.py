@@ -1,4 +1,4 @@
-"""Materials for the game table (Cycles, Principled BSDF): the dark round table, the painted turned-wood pawns,
+"""Materials for the game table (Cycles, Principled BSDF): the round walnut table, the pawns in clear painted colours,
 the dark block, the pendant lamp, the blank face-down cards, the haze and the matte-pass white.
 
 Node helpers are copied from this film's evidence_table_mats.py (read, not imported, so that stage can change).
@@ -103,6 +103,25 @@ def _obj(nt):
     return _n(nt, "ShaderNodeTexCoord").outputs["Object"]
 
 
+def _ramp(nt, src, stops):
+    """A pigment ramp: stops = ((position, linear rgb), ...)."""
+    n = _n(nt, "ShaderNodeValToRGB")
+    n.color_ramp.interpolation = "EASE"
+    e = n.color_ramp.elements
+    stops = sorted(stops)
+    for el, (pos, rgb) in ((e[0], stops[0]), (e[1], stops[-1])):
+        el.position, el.color = pos, (*rgb, 1.0)
+    for pos, rgb in stops[1:-1]:
+        e.new(pos).color = (*rgb, 1.0)
+    _link(nt, src, n.inputs["Fac"])
+    return n.outputs["Color"]
+
+
+# oiled walnut, linear: chocolate heartwood, red-brown, warm brown, honey sapwood
+WALNUT = ((0.0, (0.030, 0.011, 0.006)), (0.36, (0.088, 0.034, 0.015)), (0.68, (0.175, 0.080, 0.036)),
+          (1.0, (0.310, 0.165, 0.080)))
+
+
 def _xyz(nt, vec):
     s = _n(nt, "ShaderNodeSeparateXYZ")
     _link(nt, vec, s.inputs["Vector"])
@@ -145,12 +164,11 @@ def _spec(b, level):
 # ---------------------------------------------------------------- the table
 
 def table_wood(name, plank=0.22, radius=0.46, joint_y=-0.031, clear=None):
-    """A dark stained hardwood top glued from boards running along X: grain and pores along X, each board a
-    slightly different tone, hairline joints (one at y = joint_y, then every `plank`), a satin finish worn paler and
+    """An oiled walnut top glued from boards running along X: flat-sawn arches, grain and pores along X, each board its own
+    value and warmth, hairline joints (one at y = joint_y, then every `plank`), a satin finish worn paler and
     rougher in a band near the edge where arms rest, a few short fine scratches, and the end grain of the rounded
     rim a little paler and rougher than the top. `clear` = ((x0, y0), (x1, y1), r): no scratch within r of that
-    segment (where the graphics draw a thread). Dark enough that the lamp's pool reads as light on wood, never a
-    lightbox."""
+    segment (where the graphics draw a thread). The colour is in the wood (WALNUT, clouds, boards), not in the light."""
     m, nt, b = _new(name)
     o = _obj(nt)
     x, y, z = _xyz(nt, o)
@@ -184,15 +202,30 @@ def table_wood(name, plank=0.22, radius=0.46, joint_y=-0.031, clear=None):
     rings = _out(wave, "Fac")
     pores = _noise(nt, ov, 40.0, 2.0, 0.6, mapping=(0.08, 6.0, 6.0))
     pore = _maprange(nt, pores, 0.58, 0.72, 0.0, 1.0)
-    # the figure leads; the bands only break it up a little, so no regular stripes read across the top
+    # flat-sawn figure: growth rings round a pith that lies below each board, off its middle, so every board shows its own
+    # long arches (tight at the edges, open in the middle) and no regular stripes run across the top
+    yc = _math(nt, "ADD", _math(nt, "SUBTRACT", _math(nt, "MULTIPLY", _math(nt, "ADD", idx, 0.5), plank), 7.0 * plank - joint_y),
+               _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", board, 0.5), plank * 0.7))
+    dy = _math(nt, "SUBTRACT", y, yc)
+    dz = _math(nt, "ADD", z, _math(nt, "ADD", 0.13, _math(nt, "MULTIPLY", board, 0.16)))
+    rad = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "MULTIPLY", dy, dy), _math(nt, "MULTIPLY", dz, dz)))
+    warp = _noise(nt, ov, 1.0, 3.0, 0.55, mapping=(0.9, 6.0, 6.0))
+    rad = _math(nt, "ADD", rad, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", warp, 0.5), 0.055))
+    rad = _math(nt, "ADD", rad, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", _noise(nt, ov, 1.0, 2.0, 0.5, mapping=(5.0, 38.0, 38.0)), 0.5), 0.005))
+    t = _math(nt, "FRACT", _math(nt, "MULTIPLY", rad, 120.0))
+    late = _math(nt, "MULTIPLY", _maprange(nt, t, 0.35, 0.88, 0.0, 1.0), _maprange(nt, t, 1.0, 0.9, 0.0, 1.0))
     fine = _noise(nt, ov, 11.0, 5.0, 0.6, mapping=(0.25, 14.0, 14.0))
-    tone = _math(nt, "ADD", _math(nt, "MULTIPLY", figure, 0.6), _math(nt, "ADD", _math(nt, "MULTIPLY", rings, 0.16),
-                                                                       _math(nt, "MULTIPLY", fine, 0.24)))
-    dark, light = (0.017, 0.0145, 0.0125), (0.046, 0.039, 0.033)
-    col = _mix(nt, _maprange(nt, tone, 0.32, 0.68, 0.0, 1.0), dark, light)
-    col = _mix(nt, _maprange(nt, board, 0.0, 1.0, 0.0, 0.22), col, (0.03, 0.026, 0.023))
-    col = _mix(nt, _math(nt, "MULTIPLY", pore, 0.55), col, (0.008, 0.007, 0.006))
-    col = _mix(nt, _math(nt, "MULTIPLY", joint, 0.9), col, (0.004, 0.0035, 0.003))
+    tone = _math(nt, "ADD", _math(nt, "MULTIPLY", figure, 0.52), _math(nt, "ADD", _math(nt, "MULTIPLY", rings, 0.08),
+                                                                       _math(nt, "MULTIPLY", fine, 0.40)))
+    # the pigment: oiled walnut in four tones, from near-black chocolate heart to honey sapwood, darker in the latewood
+    col = _ramp(nt, _maprange(nt, tone, 0.30, 0.70, 0.0, 1.0), WALNUT)
+    col = _mix(nt, _math(nt, "MULTIPLY", late, 0.62), col, _mix(nt, 1.0, col, (0.34, 0.27, 0.24), "MULTIPLY"))
+    # slow violet-brown and golden clouds a hand or two across, and each board its own value and warmth
+    cloud = _noise(nt, ov, 1.0, 3.0, 0.55, mapping=(3.0, 8.0, 8.0), offset=(2.1, 0.4, 0.0))
+    col = _mix(nt, 1.0, col, _ramp(nt, cloud, ((0.30, (0.80, 0.70, 0.86)), (0.52, (1.0, 1.0, 1.0)), (0.72, (1.22, 1.12, 0.88)))), "MULTIPLY")
+    col = _mix(nt, 1.0, col, _ramp(nt, board, ((0.0, (0.74, 0.70, 0.72)), (0.5, (1.0, 1.0, 1.0)), (1.0, (1.26, 1.16, 1.02)))), "MULTIPLY")
+    col = _mix(nt, _math(nt, "MULTIPLY", pore, 0.55), col, (0.020, 0.008, 0.004))
+    col = _mix(nt, _math(nt, "MULTIPLY", joint, 0.9), col, (0.008, 0.003, 0.002))
     # wear: a band near the rim where the finish has gone dull and greyish, broken up by noise
     rr = _n(nt, "ShaderNodeVectorMath", operation="LENGTH")
     flat = _n(nt, "ShaderNodeCombineXYZ")
@@ -204,7 +237,7 @@ def table_wood(name, plank=0.22, radius=0.46, joint_y=-0.031, clear=None):
                  _maprange(nt, r, radius - 0.01, radius - 0.03, 0.0, 1.0))
     patch = _maprange(nt, _noise(nt, o, 7.0, 3.0, 0.6), 0.42, 0.62, 0.0, 1.0)
     wear = _math(nt, "MULTIPLY", band, patch)
-    col = _mix(nt, _math(nt, "MULTIPLY", wear, 0.45), col, (0.06, 0.056, 0.052))
+    col = _mix(nt, _math(nt, "MULTIPLY", wear, 0.45), col, (0.21, 0.125, 0.068))
     # fine scratches in two directions, slightly paler (half the old density), none along the thread's path
     scr = _math(nt, "ADD", _scratches(nt, o, 0.35, 0.25), _scratches(nt, o, -0.9, 0.2))
     if clear is not None:
@@ -225,13 +258,13 @@ def table_wood(name, plank=0.22, radius=0.46, joint_y=-0.031, clear=None):
         _link(nt, here.outputs["Vector"], seg.inputs[0])
         _link(nt, near.outputs["Vector"], seg.inputs[1])
         scr = _math(nt, "MULTIPLY", scr, _maprange(nt, _out(seg, "Value"), cr * 0.6, cr, 0.0, 1.0))
-    col = _mix(nt, _math(nt, "MULTIPLY", scr, 0.35), col, (0.07, 0.066, 0.062))
+    col = _mix(nt, _math(nt, "MULTIPLY", scr, 0.35), col, (0.30, 0.19, 0.11))
     # the rim: end grain on the rounded edge and the side, paler and duller than the oiled top
     geo = _n(nt, "ShaderNodeNewGeometry")
     side = _maprange(nt, _math(nt, "ABSOLUTE", _xyz(nt, geo.outputs["Normal"])[2]), 0.92, 0.55, 0.0, 1.0)
     endg = _noise(nt, o, 160.0, 3.0, 0.6, mapping=(1.0, 1.0, 4.0))
     col = _mix(nt, _math(nt, "MULTIPLY", side, 0.7), col,
-                _mix(nt, _maprange(nt, endg, 0.35, 0.65, 0.0, 1.0), (0.05, 0.043, 0.037), (0.075, 0.066, 0.058)))
+                _mix(nt, _maprange(nt, endg, 0.35, 0.65, 0.0, 1.0), (0.10, 0.045, 0.020), (0.22, 0.115, 0.055)))
     _link(nt, col, b.inputs["Base Color"])
     # finish: satin, rougher in the pores, the joints, the worn band and along scratches; never a mirror
     rough = _math(nt, "ADD", 0.47, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", figure, 0.5), 0.10))
@@ -245,7 +278,11 @@ def table_wood(name, plank=0.22, radius=0.46, joint_y=-0.031, clear=None):
     height = _math(nt, "SUBTRACT", _math(nt, "MULTIPLY", figure, 0.25), _math(nt, "ADD", _math(nt, "MULTIPLY", pore, 0.6),
                                                                          _math(nt, "MULTIPLY", joint, 1.0)))
     height = _math(nt, "SUBTRACT", height, _math(nt, "MULTIPLY", scr, 0.3))
+    height = _math(nt, "SUBTRACT", height, _math(nt, "MULTIPLY", late, 0.12))
     _bump(nt, b, height, 0.22, 0.0006)
+    # an oiled, hand-rubbed top: a thin film over the wood that takes the lamp as gold and the night as blue
+    b.inputs["Coat Weight"].default_value = 0.22
+    b.inputs["Coat Roughness"].default_value = 0.34
     return m
 
 
@@ -262,8 +299,9 @@ def dark_matte(name, rgb, rough=0.75):
 
 # ---------------------------------------------------------------- pawns and the block
 
-def pawn_paint(name, rgb, seed=0.0, rough=0.5, scale=1.0):
-    """Matte paint on a turned wooden pawn: a faint mottle in the tone, the lathe's fine rings (about 1 mm apart)
+def pawn_paint(name, rgb, seed=0.0, rough=0.40, scale=1.0):
+    """Coloured lacquer on a turned wooden pawn: real pigment that pools deeper in places and has faded in others, a faint
+    mottle in the tone, the lathe's fine rings (about 1 mm apart)
     in the bump, roughness that wanders +-0.08, and the paint worn about 10% paler and duller on the two edges
     that get handled and pushed: the base lip and the collar under the head (the profile's own z bands, scaled
     with the piece), broken up so it reads as wear, not a stripe."""
@@ -275,18 +313,21 @@ def pawn_paint(name, rgb, seed=0.0, rough=0.5, scale=1.0):
     broad = _noise(nt, o, 45.0, 2.0, 0.5, offset=(seed * 1.3, 0.0, seed))
     var = _noise(nt, o, 60.0, 3.0, 0.55, offset=(seed * 0.4, seed, 0.0))
     base = tuple(rgb)
-    col = _mix(nt, _maprange(nt, broad, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.88 for c in base), tuple(c * 1.1 for c in base))
+    grey = sum(base) / 3.0
+    deep = tuple(c * 0.70 for c in base)                                        # where the lacquer pooled
+    faded = tuple(min(0.92, c * 1.10 + 0.035 * grey) for c in base)             # where hands and sun thinned it
+    col = _ramp(nt, broad, ((0.30, deep), (0.50, base), (0.72, faded)))
     col = _mix(nt, _math(nt, "MULTIPLY", _maprange(nt, mott, 0.4, 0.7, 0.0, 1.0), 0.3), col,
-               tuple(c * 0.8 for c in base))
+               tuple(c * 0.74 for c in base))
     # handled edges: the base lip (z 0.3-4.2 mm) and the collar ridge (z 29.8-33.4 mm)
     lip = _math(nt, "MULTIPLY", _maprange(nt, zs, 0.0002, 0.0008, 0.0, 1.0), _maprange(nt, zs, 0.0046, 0.0036, 0.0, 1.0))
     collar = _math(nt, "MULTIPLY", _maprange(nt, zs, 0.0294, 0.0302, 0.0, 1.0), _maprange(nt, zs, 0.0336, 0.0328, 0.0, 1.0))
     brk = _maprange(nt, _noise(nt, o, 340.0, 3.0, 0.6, offset=(seed * 2.1, 0.0, 0.0)), 0.40, 0.58, 0.0, 1.0)
     edge = _math(nt, "MULTIPLY", _math(nt, "MAXIMUM", lip, collar), _math(nt, "ADD", 0.45, _math(nt, "MULTIPLY", brk, 0.55)))
-    col = _mix(nt, edge, col, tuple(min(1.0, c * 1.12 + 0.006) for c in base))
+    col = _mix(nt, _math(nt, "MULTIPLY", edge, 0.8), col, tuple(min(0.95, c * 1.12 + 0.02) for c in base))
     # a few deeper chips on the lip, pale bare wood
     chip = _maprange(nt, _noise(nt, o, 520.0, 2.0, 0.6, offset=(seed * 2.1, 0.0, 0.0)), 0.66, 0.72, 0.0, 1.0)
-    col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", lip, chip), 0.7), col, (0.26, 0.245, 0.22))
+    col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", lip, chip), 0.8), col, (0.46, 0.31, 0.17))
     _link(nt, col, b.inputs["Base Color"])
     r = _maprange(nt, var, 0.25, 0.75, rough - 0.08, rough + 0.08)
     r = _math(nt, "ADD", r, _math(nt, "MULTIPLY", edge, 0.09))
@@ -299,11 +340,13 @@ def pawn_paint(name, rgb, seed=0.0, rough=0.5, scale=1.0):
     wave.inputs["Detail"].default_value = 1.0
     _link(nt, o, wave.inputs["Vector"])
     height = _math(nt, "ADD", _math(nt, "MULTIPLY", _out(wave, "Fac"), 0.5), _math(nt, "MULTIPLY", mott, 0.35))
-    _bump(nt, b, height, 0.20, 0.00012)
+    _bump(nt, b, height, 0.16, 0.00010)
+    b.inputs["Coat Weight"].default_value = 0.30
+    b.inputs["Coat Roughness"].default_value = 0.16
     return m
 
 
-def block_paint(name, rgb=(0.030, 0.032, 0.036)):
+def block_paint(name, rgb=(0.022, 0.034, 0.085)):
     """The plain dark block: dense dark-painted wood, satin, edges rubbed slightly paler (pointiness)."""
     m, nt, b = _new(name)
     o = _obj(nt)
@@ -323,7 +366,7 @@ def block_paint(name, rgb=(0.030, 0.032, 0.036)):
 
 # ---------------------------------------------------------------- the lamp
 
-def painted_metal(name, rgb=(0.028, 0.03, 0.033), rough=0.42):
+def painted_metal(name, rgb=(0.010, 0.075, 0.045), rough=0.36):
     m, nt, b = _new(name)
     o = _obj(nt)
     n = _noise(nt, o, 90.0, 3.0, 0.6)
@@ -335,7 +378,7 @@ def painted_metal(name, rgb=(0.028, 0.03, 0.033), rough=0.42):
     return m
 
 
-def enamel(name, rgb=(0.62, 0.63, 0.62), rough=0.32):
+def enamel(name, rgb=(0.74, 0.68, 0.55), rough=0.32):
     m, nt, b = _new(name)
     o = _obj(nt)
     n = _noise(nt, o, 70.0, 3.0, 0.6)
@@ -345,7 +388,7 @@ def enamel(name, rgb=(0.62, 0.63, 0.62), rough=0.32):
     return m
 
 
-def fabric_cord(name, rgb=(0.040, 0.040, 0.042)):
+def fabric_cord(name, rgb=(0.16, 0.020, 0.022)):
     m, nt, b = _new(name)
     o = _obj(nt)
     x, y, z = _xyz(nt, o)
@@ -378,7 +421,7 @@ def glow(name, rgb, strength):
 
 # ---------------------------------------------------------------- cards
 
-def card_stack(name, back=(0.038, 0.043, 0.052), edge=(0.46, 0.455, 0.44)):
+def card_stack(name, back=(0.030, 0.075, 0.26), edge=(0.62, 0.55, 0.42)):
     """Face-down plain cards: the top is a plain dark back (no print, no pattern, no text), the sides show the
     layered paper edges; matt and slightly warm-grey paper, slightly dirtied."""
     m, nt, b = _new(name)

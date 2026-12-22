@@ -1,11 +1,13 @@
 """Stage: the courtroom (Ch 10 'What the Court Record Says'; the wide is also cut into Ch 03 and Ch 08). An initial
 appearance in US federal court, told by an empty room: a generic federal district courtroom on a weekday, nobody in
-it, the overhead lights off but for the cans over the bench, a low cold November sun (12 degrees up) through tall
+it, the overhead lights off but for the cans over the bench, a warm late sun (12 degrees up) through tall
 steel-framed windows on the right wall printing their 3 x 4 grid across the well, the defence table, the bench fascia
-and the boarding behind the judge's empty chair. Bare trees and a low roofline stand outside against a pale sky.
+and the boarding behind the judge's empty chair. Bare trees and a low roofline stand outside against an evening sky.
 
 No people in this stage, ever (`cast` is ignored). No seal, no flag, no emblem field, no name, no number, no text:
-the bench wall is plain boarding. Nothing here is amber (the film's amber belongs to the signal only).
+the bench wall is plain boarding. In colour since 22 Dec 2026
+(courtroom_set.py): mahogany, honey oak, cream, burgundy, green leather, brass; gold sun, blue shade. Nothing here wears
+the signal's orange.
 
 Rebuilt from the last film's courtroom stage (read-only there): its dock, three-judge bench, facing counsel desks and
 blank emblem field are gone; the single judge's bench, witness box, jury box, counsel tables facing the bench, the
@@ -20,7 +22,7 @@ Cameras (beat):
          well's left: the cap running away to the right, the chair on the right third, its back inside a pane of sun
          on the boarding (the window's mullion and transom shadows round it), a carafe and the microphone beside it
   table  ch10 (10-11): the empty defence table (microphone, a closed blank folder and a pen, a glass of water) in
-         the window grid, the pulled-out chair's back edge at the frame's left with a cool rim, the bench soft beyond
+         the window grid, the pulled-out chair's back edge at the frame's left with a blue rim, the bench soft beyond
 
     <bpy python> -I scenes/shoot.py -- courtroom wide,bench,table out/stages/courtroom/final.png --res 1280x720 --spp 64
 
@@ -42,8 +44,8 @@ import setkit as sk  # noqa: E402
 import courtroom_set as st  # noqa: E402
 
 EXPOSURE = -1.5
-HAZE = 0.003        # below HAZE_SPLIT: enough for the sun's shafts to show through the room
-HAZE_HIGH = 0.0021  # above it (the ceiling zone, where only the cans' cones cross): thinner, so the back wall and the
+HAZE = 0.0055       # below HAZE_SPLIT: enough for the sun's shafts to show through the room
+HAZE_HIGH = 0.0030  # above it (the ceiling zone, where only the cans' cones cross): thinner, so the back wall and the
 HAZE_SPLIT = 3.5    # ceiling stay clean of blotchy volume grain
 WIDE_FINAL_SPP = 112   # the wide's final takes more samples (its haze and dark back wall mottle at 64)
 
@@ -58,7 +60,9 @@ CAMERAS = {
     # toward the bench (not square on): the pew ends recede along the aisle in the lower right, the left wall runs
     # away on the left, the closed bar, the well with the counsel tables in the sun's bars, the bench at the far end,
     # the windows on the right (the near window is out of frame, not cut by its edge)
-    "wide": dict(loc=(-5.2, -6.9, 1.15), aim=(1.8, 4.6, 1.5), lens=30, focus="fx_well", fstop=8.0, beat="ch10",
+    # (this is the framing of the film's frame, final_wide.png; a nearer trial of 21 Dec, loc (-5.2, -6.9, 1.15), aim
+    # (1.8, 4.6, 1.5), lens 30, was never rendered: it hides the carpet and puts the bench under the legal card)
+    "wide": dict(loc=(-5.5, -8.1, 1.4), aim=(0.6, 4.6, 1.45), lens=26, focus="fx_well", fstop=8.0, beat="ch10",
                  exposure=-1.0),
     # the judge's bench and the empty chair, low: from the well's left, below the cap, looking up across the centre
     # section; the tall chair rises over the cap with the sun on it, the plain boarding behind
@@ -71,8 +75,8 @@ CAMERAS = {
 # per-camera light trims (multipliers on named lights; a downlight's lens dims with its light)
 TRIMS = {
     "wide": {"rim_chair": 0.0},
-    "bench": {"rim_chair": 0.0, "rim_gallery": 0.0, "left_bounce": 0.0},
-    "table": {"rim_gallery": 0.0, "left_bounce": 0.0},
+    "bench": {"rim_chair": 0.0, "rim_gallery": 0.0, "left_bounce": 0.0, "gallery_back": 0.0},
+    "table": {"rim_gallery": 0.0, "left_bounce": 0.0, "gallery_back": 0.0},
 }
 HAZE_TRIM = {"bench": 0.7, "table": 0.8}
 
@@ -128,7 +132,8 @@ def apply_camera(name):
 def _render_pre(scene, *_):
     """setkit.render sets its own adaptive threshold after the camera hook: tighten it here, at render start, so the
     dark walls get their samples (less denoiser mottle)."""
-    scene.cycles.adaptive_threshold = min(scene.cycles.adaptive_threshold, 0.015)
+    if scene.cycles.samples >= 64:                    # a 24-sample frame keeps the threshold it was asked for
+        scene.cycles.adaptive_threshold = min(scene.cycles.adaptive_threshold, 0.015)
     if _STATE.get("camera") == "wide" and scene.render.resolution_x >= 1280 and scene.cycles.samples >= 64:
         scene.cycles.samples = max(scene.cycles.samples, WIDE_FINAL_SPP)
     scene.cycles.sample_clamp_indirect = 8.0
@@ -173,12 +178,15 @@ def build(cast=True):
     st.gallery()
     st.dressing(chair)
     st.fills()
+    st.brass_lamps()
+    st.dust()
     for n, p in FOCUS.items():
         e = bpy.data.objects.new(n, None)
         bpy.context.scene.collection.objects.link(e)
         e.location = p
-    sk.haze((2 * st.XW - 0.05, st.Y1 - st.Y0 - 0.05, HAZE_SPLIT - 0.03), (0, (st.Y0 + st.Y1) / 2, HAZE_SPLIT / 2), HAZE)
+    sk.haze((2 * st.XW - 0.05, st.Y1 - st.Y0 - 0.05, HAZE_SPLIT - 0.03), (0, (st.Y0 + st.Y1) / 2, HAZE_SPLIT / 2), HAZE,
+            colour=(0.96, 0.93, 0.90))
     hi = sk.haze((2 * st.XW - 0.05, st.Y1 - st.Y0 - 0.05, st.H - HAZE_SPLIT - 0.05),
-                 (0, (st.Y0 + st.Y1) / 2, (HAZE_SPLIT + st.H) / 2), HAZE_HIGH)
+                 (0, (st.Y0 + st.Y1) / 2, (HAZE_SPLIT + st.H) / 2), HAZE_HIGH, colour=(0.96, 0.93, 0.90))
     hi.name = "haze_high"
     install_hook()

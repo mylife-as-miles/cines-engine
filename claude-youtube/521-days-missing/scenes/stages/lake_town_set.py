@@ -1,960 +1,798 @@
-"""The lake_town set: Garden City, Utah, on the west shore of Bear Lake (generic: no real building, sign or address).
+"""The lake_town neighbourhood: a few quiet residential blocks of a small Utah town under the range (generic: no real
+street, house, sign or number; no lake in any frame).
 
-World axes: x east (toward and across the lake), y north, z up; the lake surface is z = 0. The west shore runs north
-and south at x = xs(y) (gently curving). Along it, 30 m inland, the two-lane shore road; the main street comes down
-the bench from the west at y = 0 and meets it at a T; a residential cross street runs north-south at x = -300.
+World: x east, y north, z up, metres; the walks and lawns stand at about z = 0, the streets 0.15 lower. The family house
+(lake_town_house.py) faces south on the corner lot of the home block. The front street runs west along y = -17.2 toward
+the canyon; a side street crosses it at x = -13.9. Blocks repeat every 105 m by 78 m out to the foot of the range.
 
-Built here: the near ground (one height function, a fine mesh round the town), the far ring of land (the east-shore
-range across the water, the low hills at the lake's ends, the Bear River Range behind the town), the lake, the roads
-with their lines, power poles and lines, cobra-head street lamps, the commercial strip (motel, store, cafe, shops,
-cabins, all signs blank), sage and dry grass, trees, the beach with its dock and rocks, a few cold lights on the far
-shore. The family house is lake_town_house.py; the parked cars lake_town_cars.py.
+build_near()  the home lot: drive, walks, lawn, beds, fence, kerbs, the streets beside it
+build_town(reach)  the neighbours' houses, trees, poles and lamps on the blocks around, and the streets between
+build_range()  the range and the canyon mouth, west of town (a height field worn by running water)
 """
 import math
-import random
 
-import bpy
-import bmesh
+import bpy  # noqa: F401
 import numpy as np
-from mathutils import Matrix, Vector
 
 import setkit as sk
+import lake_town_geo as g
 import lake_town_mats as mt
+from lake_town_geo import Buf, Frame
 
 M = mt.M
-LIGHTS = []        # dict(name, ob, power, group)
-OBJ = {}
-HALOS = []
 
-ROAD_S = -30.0     # the shore road's centre line, metres from the waterline (negative: inland)
-NEAR = (-760.0, 30.0, -650.0, 650.0)     # the fine near-ground rectangle (x0, x1, y0, y1)
-
-
-# ---------------------------------------------------------------- the ground function
-def xs(y):
-    """The west shore's waterline (x) at y."""
-    return 2.0e-5 * np.asarray(y, float) ** 2
+BX, BY = 105.0, 78.0                     # block pitch
+SX, SY = -13.9, -17.2                    # street centre lines (one of each)
+HW = 4.0                                 # half width of a street, kerb to kerb
+RK = 4.5                                 # kerb radius at the corners
+WALK_P = ((9.35, -10.2), (9.25, -7.4), (5.5, -7.3), (5.5, -3.74))
+WALK_W = 1.28
 
 
-def bank_w(y):
-    """The bench's front slope is drawn out where the main street climbs it (at y = 0)."""
-    return 10.0 + 50.0 * np.exp(-(np.asarray(y, float) / 40.0) ** 2)
-
-
-def _smooth(t):
+# ---------------------------------------------------------------- the ground
+def smooth(t):
     t = np.clip(t, 0.0, 1.0)
     return t * t * (3 - 2 * t)
 
 
-def h_base(x, y):
-    """Ground height without noise: lake floor, beach, bank, the road's level bench, then the town's bench rising
-    west (concave, steeper inland)."""
-    x = np.asarray(x, float)
-    y = np.asarray(y, float)
-    x, y = np.broadcast_arrays(x, y)
-    s = x - xs(y)
-    d = -s - 35.6
-    inland = 3.0 + 2.4 * _smooth(d / bank_w(y)) + 0.012 * np.maximum(d, 0) + 8.0e-5 * np.maximum(d, 0) ** 2
-    h = np.where(s >= 0, -np.minimum(2.5, 0.06 * s),
-        np.where(s > -19.0, 1.4 * (np.maximum(-s, 0.0) / 19.0) ** 1.3,
-        np.where(s > -24.4, 1.4 + (-s - 19.0) / 5.4 * 1.6,
-        np.where(s >= -35.6, 3.0, inland))))
-    return h
+def gz(x, y):
+    """Lawn height on the home lot: level at the front walk, 0.10 up at the house, slightly uneven."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    k = smooth((y + 10.2) / 6.0)
+    n = 0.018 * np.sin(x * 0.9 + 1.0) * np.sin(y * 1.1 + 0.4) + 0.012 * np.sin(x * 2.1 - y * 1.7)
+    return 0.004 + 0.096 * k + n * smooth((y + 10.3) / 0.8)
 
 
-def noise_mask(x, y):
-    """Where the ground may be lumpy: not on the beach, the roads, the lots or the house's yard."""
-    x = np.asarray(x, float)
-    y = np.asarray(y, float)
-    s = x - xs(y)
-    m = _smooth((-s - 40.0) / 20.0)
-    m = m * _smooth((np.abs(y) - 13.0) / 14.0 + (x > -34) * 5.0)                  # main street
-    m = m * _smooth((np.abs(x + 300.0) - 8.0) / 10.0)                              # cross street
-    lot = ((x > -310) & (x < -245) & (y > 118) & (y < 182))
-    m = np.where(lot, 0.0, m)
-    strip = ((x > -440) & (x < -40) & (np.abs(y) < 48))
-    m = np.where(strip, m * 0.25, m)
-    return m
+def bez(P, t):
+    P = np.asarray(P, float)
+    t = np.asarray(t, float)[..., None]
+    return (1 - t) ** 3 * P[0] + 3 * (1 - t) ** 2 * t * P[1] + 3 * (1 - t) * t * t * P[2] + t ** 3 * P[3]
 
 
-def h_noise(x, y):
-    x = np.asarray(x, float)
-    y = np.asarray(y, float)
-    return (0.45 * np.sin(x / 23.0 + 0.7) * np.sin(y / 31.0 + 1.1) + 0.25 * np.sin((x * 0.6 + y) / 13.7)
-            + 0.12 * np.sin((x - y * 0.4) / 7.3 + 2.0) + 0.9 * np.sin(x / 61.0 + 2.3) * np.cos(y / 83.0))
+_WALK = bez(WALK_P, np.linspace(0, 1, 90))
 
 
-def h_near(x, y):
-    return h_base(x, y) + h_noise(x, y) * noise_mask(x, y)
+def walk_dist(x, y):
+    return np.min(np.hypot(_WALK[:, 0] - x, _WALK[:, 1] - y))
 
 
-def ground_z(x, y):
-    return float(h_near(x, y))
-
-
-def flat_z(x, y):
-    return float(h_base(x, y))
-
-
-# ---------------------------------------------------------------- the far ring of land
-def xe(y):
-    return 12500.0 - 1.5e-5 * np.asarray(y, float) ** 2
-
-
-def _smax(terms, k):
-    t = np.stack(terms)
-    mx = t.max(0)
-    return mx + k * np.log(np.exp((t - mx) / k).sum(0))
-
-
-def h_far(x, y):
-    x = np.asarray(x, float)
-    y = np.asarray(y, float)
-    tw = xs(y) - x
-    te = x - xe(y)
-    tn = y - 14000.0
-    ts = -17000.0 - y
-    d = _smax([tw, te, tn, ts], 450.0)
-    T = np.stack([tw, te, tn, ts])
-    w = np.exp((T - T.max(0)) / 450.0)
-    w = w / w.sum(0)
-    # the east range: long and low, its crest drifting up and down along its length, cut by draws
-    Hy = (820.0 + 150.0 * np.sin(y / 4100.0 + 0.6) + 85.0 * np.sin(y / 1700.0 + 2.1) + 45.0 * np.sin(y / 640.0 + 0.3)
-          + 18.0 * np.sin(y / 233.0))
-    dd = np.maximum(d, 0.0)
-    draws = 1.0 - 0.12 * np.maximum(0.0, np.sin(y / 380.0 + 1.3)) ** 6 * _smooth((dd - 600.0) / 1500.0)
-    east = 14.0 * _smooth(dd / 140.0) + Hy * _smooth((dd - 120.0) / 3900.0) ** 0.8 * draws
-    north = 12.0 * _smooth(dd / 140.0) + (360.0 + 60.0 * np.sin(x / 1900.0 + 1.0) + 20.0 * np.sin(x / 520.0)) * _smooth((dd - 200.0) / 3500.0) ** 0.8
-    south = 12.0 * _smooth(dd / 140.0) + (420.0 + 70.0 * np.sin(x / 2300.0 + 0.4)) * _smooth((dd - 200.0) / 3800.0) ** 0.8
-    west = np.where(dd < 1500.0, 3.0 + 2.4 + 0.012 * dd + 8.0e-5 * dd ** 2,
-                    5.4 + 18.0 + 180.0 + (dd - 1500.0) * 0.22)
-    west = np.minimum(west, 2300.0)
-    h = w[0] * west + w[1] * east + w[2] * north + w[3] * south
-    h = h + (8.0 * np.sin(x / 97.0) * np.sin(y / 133.0) + 14.0 * np.sin((x + y) / 410.0)) * _smooth(dd / 600.0)
-    h = np.where(d < 0, np.maximum(-30.0, 0.05 * d), h)
-    # the near rectangle is drawn by the fine mesh: sink this one below it there
-    x0, x1, y0, y1 = NEAR
-    inside = (x > x0 + 2) & (x < x1 - 2) & (y > y0 + 2) & (y < y1 - 2)
-    h = np.where(inside, h_near(x, y) - 25.0, h)
-    return h
-
-
-# ---------------------------------------------------------------- mesh helpers
-def _link(ob):
-    bpy.context.scene.collection.objects.link(ob)
-    return ob
-
-
-def mesh_obj(name, verts, faces, mats, smooth=False, mat_index=None, uvs=None):
-    me = bpy.data.meshes.new(name)
-    me.from_pydata([tuple(map(float, v)) for v in verts], [], [tuple(int(i) for i in f) for f in faces])
-    for m in (mats if isinstance(mats, (list, tuple)) else [mats]):
-        me.materials.append(m)
-    if mat_index is not None:
-        me.polygons.foreach_set("material_index", np.asarray(mat_index, np.int32))
-    if uvs is not None:
-        uvl = me.uv_layers.new(name="UVMap")
-        loops_v = np.zeros(len(me.loops), np.int32)
-        me.loops.foreach_get("vertex_index", loops_v)
-        uv = np.asarray(uvs, np.float32)[loops_v]
-        uvl.data.foreach_set("uv", uv.ravel())
-    if smooth:
-        me.shade_smooth()
-    me.update()
-    return _link(bpy.data.objects.new(name, me))
-
-
-def grid_faces(nx, ny):
-    i = np.arange(nx - 1)
-    j = np.arange(ny - 1)
-    I, J = np.meshgrid(i, j, indexing="xy")
-    a = (J * nx + I).ravel()
-    return np.stack([a, a + 1, a + nx + 1, a + nx], 1)
-
-
-def bx(name, x0, x1, y0, y1, z0, z1, m, bevel=0.0, segs=3):
-    ob = sk.box(name, (x1 - x0, y1 - y0, z1 - z0), ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), m)
-    if bevel:
-        bv = ob.modifiers.new("bevel", "BEVEL")
-        bv.width, bv.segments = bevel, segs
-        bv.limit_method = "ANGLE"
-        ob.modifiers.new("wn", "WEIGHTED_NORMAL")
-        for p in ob.data.polygons:
-            p.use_smooth = True
-    return ob
-
-
-def tube(name, p0, p1, r, m, verts=12, r2=None):
-    p0, p1 = Vector(p0), Vector(p1)
-    d = p1 - p0
-    ob = sk.cyl(name, r, d.length, (p0 + p1) / 2, m, verts=verts, r2=r2)
-    ob.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
-    return ob
-
-
-def bevel(ob, w, segs=3, angle=35):
-    bv = ob.modifiers.new("bevel", "BEVEL")
-    bv.width, bv.segments, bv.limit_method = w, segs, "ANGLE"
-    bv.angle_limit = math.radians(angle)
-    return ob
-
-
-def wire(name, pts, r, m):
-    cu = bpy.data.curves.new(name, "CURVE")
-    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", r, 2
-    sp = cu.splines.new("POLY")
-    sp.points.add(len(pts) - 1)
-    for p, co in zip(sp.points, pts):
-        p.co = (*co, 1.0)
-    ob = _link(bpy.data.objects.new(name, cu))
-    ob.data.materials.append(m)
-    return ob
-
-
-def span(a, b, sag, n=18):
-    a, b = np.array(a, float), np.array(b, float)
-    pts = []
-    for i in range(n + 1):
-        t = i / n
-        p = a + (b - a) * t
-        p[2] -= sag * 4 * t * (1 - t)
-        pts.append(tuple(p))
-    return pts
-
-
-def ribbon(name, centre, v_edges, zfun, m, crown=0.0, hw=None):
-    """A strip along a centre line (list of (x, y)) across v in v_edges (metres, left of travel positive); UV is
-    (u along, v across) in metres. z = zfun(x, y) plus an optional crown."""
-    C = np.array(centre, float)
-    T = np.gradient(C, axis=0)
-    T /= np.linalg.norm(T, axis=1)[:, None]
-    Nl = np.stack([-T[:, 1], T[:, 0]], 1)
-    seg = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
-    V, UV = [], []
-    for k, c in enumerate(C):
-        for v in v_edges:
-            p = c + Nl[k] * v
-            z = zfun(p[0], p[1])
-            if crown and hw:
-                z += crown * max(0.0, 1.0 - (v / hw) ** 2)
-            V.append((p[0], p[1], z))
-            UV.append((seg[k], v))
-    nv = len(v_edges)
-    F = []
-    for k in range(len(C) - 1):
-        for j in range(nv - 1):
-            a = k * nv + j
-            F.append((a, a + nv, a + nv + 1, a + 1))
-    return mesh_obj(name, V, F, m, uvs=UV)
-
-
-def light(name, kind, loc, power, colour, group, rot=(0, 0, 0), size=0.1, spot=None, blend=0.5, camera=False):
-    li = bpy.data.lights.new(name, kind)
-    li.energy, li.color = power, colour
-    if kind == "SPOT":
-        li.spot_size, li.spot_blend = math.radians(spot or 120), blend
-        li.shadow_soft_size = size
-    elif kind == "AREA":
-        li.shape, li.size, li.size_y = "RECTANGLE", size[0], size[1]
-    else:
-        li.shadow_soft_size = size
-    ob = _link(bpy.data.objects.new(name, li))
-    ob.location, ob.rotation_euler = loc, rot
-    ob.visible_camera = camera
-    LIGHTS.append(dict(name=name, ob=ob, power=power, group=group))
-    return ob
-
-
-def halo(name, loc, r, m=None):
-    ob = sk.sphere(name, r, loc, m or M["halo"], segs=24)
-    for a in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "visible_shadow"):
-        setattr(ob, a, False)
-    HALOS.append(ob)
-    return ob
-
-
-# ---------------------------------------------------------------- ground, lake, far land
-def build_ground():
-    x0, x1, y0, y1 = NEAR
-    xsamp = np.unique(np.r_[np.arange(x0, -480, 6.0), np.arange(-480, -80, 3.0), np.arange(-80, x1 + 0.01, 1.0)])
-    ysamp = np.unique(np.r_[np.arange(y0, -250, 6.0), np.arange(-250, 250, 2.5), np.arange(250, y1 + 0.01, 6.0)])
-    X, Y = np.meshgrid(xsamp, ysamp, indexing="xy")
-    Z = h_near(X, Y)
-    s = X - xs(Y)
-    # the road benches sit 4 cm under the road meshes
-    Z = np.where((s >= -35.7) & (s <= -24.3), Z - 0.04, Z)
-    mainst = (np.abs(Y) < 9.8) & (X < -33.9)
-    Z = np.where(mainst, Z - 0.04, Z)
-    cross = (np.abs(X + 300.0) < 5.9)
-    Z = np.where(cross, Z - 0.04, Z)
-    V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
-    F = grid_faces(len(xsamp), len(ysamp))
-    fc = V[F].mean(1)
-    sc = fc[:, 0] - xs(fc[:, 1])
-    lawn = (fc[:, 0] > -296) & (fc[:, 0] < -262) & (fc[:, 1] > 128) & (fc[:, 1] < 172)
-    idx = np.where(sc > -19.6, 1, np.where(lawn, 2, 0))
-    ob = mesh_obj("ground_near", V, F, [M["ground"], M["sand"], M["lawn"]], smooth=True, mat_index=idx)
-    OBJ["ground"] = ob
-    return ob
-
-
-def build_far():
-    cx, cy = -300.0, 0.0
-    radii = 520.0 * 1.024 ** np.arange(0, 200)
-    radii = radii[radii < 70000.0]
-    ang = np.radians(np.arange(0.0, 360.0, 0.8))
-    R, A = np.meshgrid(radii, ang, indexing="xy")
-    X = cx + R * np.sin(A)
-    Y = cy + R * np.cos(A)
-    Z = h_far(X, Y)
-    nr, na = len(radii), len(ang)
-    V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
-    F = []
-    for j in range(na):
-        jn = (j + 1) % na
-        for i in range(nr - 1):
-            a, b = j * nr + i, j * nr + i + 1
-            c, d = jn * nr + i + 1, jn * nr + i
-            F.append((a, b, c, d))
-    ob = mesh_obj("ground_far", V, F, M["hills"], smooth=True)
-    OBJ["far"] = ob
-    return ob
-
-
-def build_lake():
-    ob = mesh_obj("lake", [(-60000, -60000, 0), (60000, -60000, 0), (60000, 60000, 0), (-60000, 60000, 0)],
-                  [(0, 1, 2, 3)], M["water"])
-    OBJ["lake"] = ob
-    return ob
-
-
-# ---------------------------------------------------------------- roads
-def shore_line(y0, y1, step=6.0, s=ROAD_S):
-    ys_ = np.arange(y0, y1 + 0.01, step)
-    return [(float(xs(y)) + s, float(y)) for y in ys_]
-
-
-def build_roads():
-    flat = lambda x, y: flat_z(x, y)
-    # the shore road, travelling north: v positive is west (inland)
-    def road_z(x, y):
-        return 3.0
-    for k, (ya, yb) in enumerate(((-650.0, 650.0),)):
-        ribbon("shore_road", shore_line(ya, yb), np.linspace(-4.0, 4.0, 9), lambda x, y: road_z(x, y), M["asphalt_shore"],
-               crown=0.07, hw=4.0)
-    # shoulders: the lake side the whole way; the inland side broken where the main street comes in
-    ribbon("shore_shoulder_lake", shore_line(-650, 650), (-5.6, -4.0), lambda x, y: 2.99, M["gravel"])
-    ribbon("shore_shoulder_in_s", shore_line(-650, -9.6, 4.0), (4.0, 5.6), lambda x, y: 2.99, M["gravel"])
-    ribbon("shore_shoulder_in_n", shore_line(9.6, 650, 4.0), (4.0, 5.6), lambda x, y: 2.99, M["gravel"])
-    # the main street, travelling west from the T (v positive is south)
-    xs_main = np.r_[np.arange(-34.0, -60.0, -1.0), np.arange(-60.0, -760.01, -4.0)]
-    cl = [(float(x), 0.0) for x in xs_main]
-    ribbon("main_street", cl, np.linspace(-7.0, 7.0, 15), flat, M["asphalt_main"], crown=0.09, hw=7.0)
-    ribbon("main_shoulder_n", cl, (-9.6, -7.0), lambda x, y: flat_z(x, y) - 0.01, M["gravel"])
-    ribbon("main_shoulder_s", cl, (7.0, 9.6), lambda x, y: flat_z(x, y) - 0.01, M["gravel"])
-    # the cross street (north-south at x = -300), in two halves either side of the main street
-    for nm, ya, yb in (("cross_n", 9.7, 640.0), ("cross_s", -640.0, -9.7)):
-        cl = [(-300.0, float(y)) for y in np.arange(ya, yb + 0.01, 3.0)]
-        ribbon(nm, cl, np.linspace(-4.5, 4.5, 7), flat, M["asphalt_side"], crown=0.06, hw=4.5)
-        ribbon(nm + "_sh_w", cl, (4.5, 5.8), lambda x, y: flat_z(x, y) - 0.01, M["gravel"])
-        ribbon(nm + "_sh_e", cl, (-5.8, -4.5), lambda x, y: flat_z(x, y) - 0.01, M["gravel"])
-
-
-def lot(name, x0, x1, y0, y1, m, step=2.0, lift=0.03):
-    xsamp = np.arange(x0, x1 + 0.01, step)
-    ysamp = np.arange(y0, y1 + 0.01, step)
-    X, Y = np.meshgrid(xsamp, ysamp, indexing="xy")
-    Z = h_near(X, Y) + lift
-    V = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)
-    UV = np.stack([X.ravel(), Y.ravel()], 1)
-    return mesh_obj(name, V, grid_faces(len(xsamp), len(ysamp)), m, uvs=UV)
-
-
-# ---------------------------------------------------------------- poles, lines and lamps
-def wood_pole(name, x, y, height=10.6, cross_dir=(0.0, 1.0), arm=None):
-    """A creosoted distribution pole with a crossarm and three insulators; returns the wire points."""
-    z0 = ground_z(x, y) - 0.6
-    top = z0 + 0.6 + height
-    tube(f"{name}_pole", (x, y, z0), (x, y, top), 0.15, M["pole"], verts=14, r2=0.115)
-    cd = Vector((*cross_dir, 0)).normalized()
-    ca = top - 0.45
-    p0 = Vector((x, y, ca)) - cd * 1.2
-    p1 = Vector((x, y, ca)) + cd * 1.2
-    arm_ob = tube(f"{name}_xarm", p0, p1, 0.055, M["pole"], verts=6)
-    arm_ob.rotation_euler.rotate_axis("Z", math.radians(45))
-    pts = []
-    for k, t in enumerate((-1.05, 0.0, 1.05)):
-        c = Vector((x, y, ca)) + cd * t + (Vector((0, 0, 0)) if t else Vector((0, 0, 0)))
-        if t == 0.0:
-            c = Vector((x, y, top + 0.05))
-            sk.cyl(f"{name}_ins{k}", 0.045, 0.16, (c.x, c.y, c.z + 0.02), M["insulator"], verts=10)
-            pts.append(tuple(c + Vector((0, 0, 0.12))))
-        else:
-            sk.cyl(f"{name}_ins{k}", 0.045, 0.16, (c.x, c.y, c.z + 0.13), M["insulator"], verts=10)
-            pts.append(tuple(c + Vector((0, 0, 0.22))))
-    # a lower neutral/telecom line
-    pts.append((x, y, top - 2.0))
-    sk.cyl(f"{name}_bolt", 0.04, 0.06, (x, y, top - 2.0), M["dark_metal"], verts=8)
-    if arm is not None:
-        cobra(f"{name}_lamp", Vector((x, y, top - 2.6)), arm)
-    return pts
-
-
-def cobra(name, base, aim_xy, reach=2.5, power=2200.0, group="street"):
-    """A cobra-head LED street lamp on a rising arm: dark housing, a flat cold lens underneath, a spot light down."""
-    d = Vector((*aim_xy, 0)).normalized()
-    p1 = base + d * reach + Vector((0, 0, 0.35))
-    tube(f"{name}_arm", base, p1, 0.035, M["galv"], verts=10)
-    tube(f"{name}_arm2", base + Vector((0, 0, -0.45)), base + d * 1.1 + Vector((0, 0, 0.12)), 0.022, M["galv"], verts=8)
-    head = sk.box(f"{name}_head", (0.72, 0.3, 0.14), (0, 0, 0), M["lamp_body"])
-    head.location = p1 + d * 0.3 + Vector((0, 0, 0.0))
-    head.rotation_euler = (0, 0, math.atan2(d.y, d.x))
-    bevel(head, 0.05, 3, 30)
-    lens = sk.box(f"{name}_lens", (0.46, 0.22, 0.012), (0, 0, 0), M["lens"])
-    lens.location = head.location + d * 0.06 + Vector((0, 0, -0.073))
-    lens.rotation_euler = head.rotation_euler
-    # a cobra head throws its light wide along and across the street (to about 75 degrees off the nadir)
-    light(f"{name}_spot", "SPOT", lens.location + Vector((0, 0, -0.03)), power, mt.COLD, group, rot=(0, 0, 0),
-          size=0.14, spot=150, blend=0.6)
-    halo(f"{name}_halo", lens.location + Vector((0, 0, -0.06)), 0.55)
-    return lens
-
-
-def lamp_standard(name, x, y, height=8.0, aim_xy=(-1.0, 0.0), power=2400.0, group="street"):
-    z0 = ground_z(x, y) - 0.3
-    bx(f"{name}_base", x - 0.22, x + 0.22, y - 0.22, y + 0.22, z0, z0 + 0.65, M["concrete"], bevel=0.03)
-    tube(f"{name}_pole", (x, y, z0 + 0.6), (x, y, z0 + 0.3 + height), 0.09, M["galv"], verts=14, r2=0.06)
-    return cobra(f"{name}", Vector((x, y, z0 + 0.3 + height - 0.4)), aim_xy, reach=1.6, power=power, group=group)
-
-
-def line_run(name, poles, sags=(0.55, 0.55, 0.55, 0.75), r=0.009):
-    for k in range(len(poles) - 1):
-        for w in range(len(poles[k])):
-            wire(f"{name}_{k}_{w}", span(poles[k][w], poles[k + 1][w], sags[w], n=20), r, M["wire"])
-
-
-def build_poles():
-    # main street: poles on the south side, each with a lamp over the street
-    pts = []
-    for k, x in enumerate([-492.0, -446.0, -400.0, -354.0, -308.0, -262.0, -216.0, -170.0, -124.0, -78.0, -42.0]):
-        lamp = (0.0, 1.0) if x > -470 else None
-        pts.append(wood_pole(f"mpole{k}", x, -11.2, height=10.4 + 0.3 * math.sin(k * 1.7), cross_dir=(1.0, 0.0), arm=lamp))
-    line_run("mline", pts)
-    # service drops to a few buildings on the north side
-    for k, (xa, ya, za) in enumerate(((-392.0, 34.0, 4.6), (-283.0, 17.0, 5.6), (-238.0, 23.0, 6.0))):
-        z = ground_z(xa, ya) + za
-        src = min(pts, key=lambda p: abs(p[3][0] - xa))
-        wire(f"drop{k}", span(src[3], (xa, ya, z), 0.35, 14), 0.007, M["wire"])
-    # the shore road's line runs inland, out of the lake view
-    spts = []
-    for k, y in enumerate(np.arange(-640.0, 641.0, 48.0)):
-        x = float(xs(y)) - 49.0
-        if abs(y) < 14:
-            continue
-        spts.append(wood_pole(f"spole{k}", x, float(y), height=10.2, cross_dir=(1.0, 0.0)))
-    line_run("sline", spts)
-    # the cross street: poles on its west side, with lamps at a few
-    cpts = []
-    cys = np.arange(-130.0, 420.0, 45.0)
-    cys[6] = 150.0          # the lamp across the street from the family house's walk
-    for k, y in enumerate(cys):
-        lamp = (1.0, 0.0) if k in (2, 4, 6, 8) else None
-        cpts.append(wood_pole(f"cpole{k}", -307.0, float(y), height=10.0, cross_dir=(0.0, 1.0), arm=lamp))
-    line_run("cline", cpts)
-    # the T junction's lamps, on the lake side of the shore road
-    for k, y in enumerate((-13.0, 13.0)):
-        lamp_standard(f"tlamp{k}", float(xs(y)) - 24.6, y, height=8.4, aim_xy=(-1.0, 0.0), power=2600.0)
-    # further along the shore road, north and south, the road's lamps receding
-    for k, y in enumerate((-170.0, -330.0, 160.0, 320.0, 480.0)):
-        lamp_standard(f"slamp{k}", float(xs(y)) - 24.6, y, height=8.4, aim_xy=(-1.0, 0.0), power=2400.0)
-
-
-# ---------------------------------------------------------------- buildings
-def gable(name, x0, x1, y0, y1, z_eave, rise, ridge="x", over=0.45, thick=0.14, m=None, trim=None):
-    """A gable roof (two slabs with thickness and overhangs) over the rectangle; ridge along x or y."""
-    m = m or M["roof_dark_x"]
-    if ridge == "x":
-        a0, a1, b0, b1 = x0 - over * 0.7, x1 + over * 0.7, y0 - over, y1 + over
-        mid = (y0 + y1) / 2
-        half = (y1 - y0) / 2 + over
-        run = (y1 - y0) / 2
-    else:
-        a0, a1, b0, b1 = y0 - over * 0.7, y1 + over * 0.7, x0 - over, x1 + over
-        mid = (x0 + x1) / 2
-        half = (x1 - x0) / 2 + over
-        run = (x1 - x0) / 2
-    slope = rise / run
-    z_low = z_eave - over * slope
-    V, F = [], []
-
-    def P(a, b, z):
-        return (a, b, z) if ridge == "x" else (b, a, z)
-    for side in (-1, 1):
-        lo = mid + side * half
-        base = len(V)
-        for a in (a0, a1):
-            V += [P(a, lo, z_low), P(a, mid, z_eave + rise), P(a, mid, z_eave + rise + thick), P(a, lo, z_low + thick)]
-        F += [(base + 0, base + 4, base + 5, base + 1), (base + 3, base + 2, base + 6, base + 7),
-              (base + 0, base + 3, base + 7, base + 4), (base + 0, base + 1, base + 2, base + 3),
-              (base + 4, base + 7, base + 6, base + 5)]
-    ob = mesh_obj(name, V, F, m)
-    bevel(ob, 0.02, 2, 30)
-    if trim is not None:
-        # fascia along both eaves, a ridge cap
-        for side in (-1, 1):
-            lo = mid + side * half
-            if ridge == "x":
-                bx(f"{name}_fascia{side}", a0, a1, lo - 0.03, lo + 0.03, z_low - 0.16, z_low + thick, trim, bevel=0.01)
-            else:
-                bx(f"{name}_fascia{side}", lo - 0.03, lo + 0.03, a0, a1, z_low - 0.16, z_low + thick, trim, bevel=0.01)
-        if ridge == "x":
-            bx(f"{name}_ridge", a0, a1, mid - 0.12, mid + 0.12, z_eave + rise + thick - 0.04, z_eave + rise + thick + 0.05, m, bevel=0.02)
-        else:
-            bx(f"{name}_ridge", mid - 0.12, mid + 0.12, a0, a1, z_eave + rise + thick - 0.04, z_eave + rise + thick + 0.05, m, bevel=0.02)
-    # gable end walls (triangles) are part of the body: fill them
-    return ob
-
-
-def gable_ends(name, x0, x1, y0, y1, z_eave, rise, ridge, m):
-    """The attic as a closed triangular prism over the wall block (its two ends are the gable walls)."""
-    if ridge == "x":
-        mid = (y0 + y1) / 2
-        V = [(x0, y0, z_eave), (x0, y1, z_eave), (x0, mid, z_eave + rise),
-             (x1, y0, z_eave), (x1, y1, z_eave), (x1, mid, z_eave + rise)]
-    else:
-        mid = (x0 + x1) / 2
-        V = [(x0, y0, z_eave), (x1, y0, z_eave), (mid, y0, z_eave + rise),
-             (x0, y1, z_eave), (x1, y1, z_eave), (mid, y1, z_eave + rise)]
-    F = [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)]
-    return mesh_obj(name, V, F, m)
-
-
-def opening(name, face, u, z0, w, h, kind="dark", depth=0.06, trim=None, mullion=True):
-    """A window or door laid on a wall face. face = (axis, coord, outward sign, along-axis): e.g. ("y", 16.0, -1)
-    is a wall facing -y at y = 16 whose along-coordinate is x. kind: dark | lit | dim | door | shop."""
-    axis, c, sgn = face
-    trim = trim or M["trim"]
-
-    def B(nm, a0, a1, zz0, zz1, n0, n1, m, bv=0.0):
-        if axis == "y":
-            return bx(nm, a0, a1, c + sgn * n0, c + sgn * n1, zz0, zz1, m, bevel=bv) if sgn > 0 else \
-                bx(nm, a0, a1, c + sgn * n1, c + sgn * n0, zz0, zz1, m, bevel=bv)
-        return bx(nm, c + sgn * n0, c + sgn * n1, a0, a1, zz0, zz1, m, bevel=bv) if sgn > 0 else \
-            bx(nm, c + sgn * n1, c + sgn * n0, a0, a1, zz0, zz1, m, bevel=bv)
-    a0, a1 = u - w / 2, u + w / 2
-    pane = {"dark": M["glass"], "lit": M["room"], "dim": M["room_dim"], "door": M["door"], "shop": M["glass_shop"],
-            "sign": M["sign_lit"]}[kind]
-    B(f"{name}_pane", a0, a1, z0, z0 + h, -0.01, depth * 0.4, pane)
-    t = 0.09
-    B(f"{name}_head", a0 - t, a1 + t, z0 + h, z0 + h + t, -0.01, depth, trim, 0.008)
-    B(f"{name}_sill", a0 - t - 0.03, a1 + t + 0.03, z0 - 0.05, z0, -0.01, depth + 0.04, trim, 0.008)
-    B(f"{name}_jl", a0 - t, a0, z0, z0 + h, -0.01, depth, trim, 0.006)
-    B(f"{name}_jr", a1, a1 + t, z0, z0 + h, -0.01, depth, trim, 0.006)
-    if mullion and kind in ("dark", "lit", "dim"):
-        B(f"{name}_rail", a0, a1, z0 + h * 0.5 - 0.02, z0 + h * 0.5 + 0.02, -0.01, depth * 0.6, trim, 0.004)
-    if kind == "lit" or kind == "dim":
-        # the room's light falls out of the window onto what is in front of it
-        out = 0.5
-        if axis == "y":
-            loc = (u, c + sgn * out, z0 + h * 0.5)
-            rot = (math.radians(-90 * sgn), 0, 0)
-        else:
-            loc = (c + sgn * out, u, z0 + h * 0.5)
-            rot = (0, math.radians(90 * sgn), 0)
-        light(f"{name}_spill", "AREA", loc, 9.0 if kind == "lit" else 2.5, mt.ROOM, "window", rot=rot, size=(w, h))
-
-
-def box_building(name, x0, x1, y0, y1, h, wall, roof="gable_x", rise=1.6, roof_m=None, trim=None, z=None, plinth=0.6):
-    """Walls as one bevelled block from below grade to the eave; a roof (gable along x or y, or flat with a parapet)."""
-    z = flat_z((x0 + x1) / 2, (y0 + y1) / 2) if z is None else z
-    trim = trim or M["trim"]
-    bx(f"{name}_walls", x0, x1, y0, y1, z - plinth, z + h, wall, bevel=0.02)
-    bx(f"{name}_found", x0 - 0.04, x1 + 0.04, y0 - 0.04, y1 + 0.04, z - plinth, z + 0.25, M["foundation"], bevel=0.015)
-    if roof in ("gable_x", "gable_y"):
-        ridge = roof[-1]
-        gable_ends(f"{name}_gables", x0, x1, y0, y1, z + h, rise, ridge, wall)
-        gable(f"{name}_roof", x0, x1, y0, y1, z + h, rise, ridge=ridge, m=roof_m, trim=trim)
-    elif roof == "flat":
-        bx(f"{name}_parapet", x0 - 0.05, x1 + 0.05, y0 - 0.05, y1 + 0.05, z + h, z + h + 0.12, M["dark_metal"], bevel=0.01)
-    return z
-
-
-def gravel_pad(name, x0, x1, y0, y1):
-    return lot(name, x0, x1, y0, y1, M["gravel"], step=2.0, lift=0.03)
-
-
-def build_town():
-    rnd = random.Random(7)
-    # ---- north side of the main street (facing south, toward the street: faces at y = y0)
-    # N1 motel: a long low block, doors and windows in a row under a covered walk, the lot in front
-    z = box_building("motel", -428.0, -372.0, 28.0, 38.0, 3.0, M["siding_grey"], roof="gable_x", rise=1.0,
-                     roof_m=M["roof_dark_x"])
-    gravel_pad("motel_lot", -430.0, -370.0, 9.8, 27.9)
-    bx("motel_walk", -428.0, -372.0, 26.2, 28.0, z - 0.3, z + 0.12, M["concrete"], bevel=0.02)
-    bx("motel_canopy", -428.4, -371.6, 26.0, 28.0, z + 2.7, z + 2.9, M["dark_metal"], bevel=0.02)
-    for k, x in enumerate(np.arange(-425.0, -373.0, 4.6)):
-        tube(f"motel_post{k}", (x + 2.3, 26.25, z + 0.1), (x + 2.3, 26.25, z + 2.7), 0.05, M["galv"], verts=8)
-        opening(f"motel_door{k}", ("y", 28.0, -1), x + 0.6, z + 0.12, 0.9, 2.05, kind="door", trim=M["trim_dark"])
-        opening(f"motel_win{k}", ("y", 28.0, -1), x + 2.2, z + 0.95, 1.3, 1.05,
-                kind="dim" if k in (3, 8) else "dark", trim=M["trim_dark"])
-        if k in (1, 4, 6, 9):
-            # small cold lamp over the door
-            lp = (x + 0.6, 27.9, z + 2.35)
-            sk.box(f"motel_lampbox{k}", (0.16, 0.08, 0.16), lp, M["lamp_body"])
-            sk.box(f"motel_lamplens{k}", (0.12, 0.012, 0.12), (lp[0], lp[1] - 0.045, lp[2]), M["town_light"])
-            light(f"motel_lamp{k}", "POINT", (lp[0], lp[1] - 0.25, lp[2] - 0.05), 35.0, mt.COLD, "motel", size=0.05)
-    # its pole sign at the road: a blank lit box on two steel posts
-    gz = ground_z(-398.0, 11.6)
-    for k, dx in enumerate((-1.3, 1.3)):
-        tube(f"msign_post{k}", (-398.0 + dx, 11.6, gz - 0.5), (-398.0 + dx, 11.6, gz + 6.0), 0.11, M["galv"], verts=12)
-    bx("msign_box", -399.9, -396.1, 11.2, 12.0, gz + 4.6, gz + 6.6, M["lamp_body"], bevel=0.04)
-    bx("msign_face_s", -399.7, -396.3, 11.18, 11.2, gz + 4.75, gz + 6.45, M["sign_lit"])
-    bx("msign_face_n", -399.7, -396.3, 12.0, 12.02, gz + 4.75, gz + 6.45, M["sign_lit"])
-    light("msign_glow_s", "AREA", (-398.0, 10.7, gz + 5.6), 70.0, mt.COLD, "sign", rot=(math.radians(90), 0, 0), size=(3.4, 1.6))
-    # N3 a little drive-in stand with a flat canopy toward the road
-    z = box_building("stand", -352.0, -344.0, 16.0, 22.0, 3.0, M["batten_pale"], roof="flat")
-    bx("stand_canopy", -353.0, -343.0, 11.5, 16.2, z + 2.9, z + 3.12, M["dark_metal"], bevel=0.02)
-    for k, (cx, cy) in enumerate(((-352.7, 11.8), (-343.3, 11.8))):
-        tube(f"stand_post{k}", (cx, cy, z - 0.2), (cx, cy, z + 2.9), 0.06, M["galv"], verts=8)
-    opening("stand_win", ("y", 16.0, -1), -348.0, z + 1.0, 3.6, 1.3, kind="shop", trim=M["trim_dark"], mullion=False)
-    gravel_pad("stand_lot", -358.0, -338.0, 9.8, 15.9)
-    # N4 a general store with a false front and a porch roof across it
-    z = box_building("store", -286.0, -270.0, 15.0, 33.0, 4.2, M["batten_pale"], roof="gable_y", rise=1.4, roof_m=M["roof_y"])
-    bx("store_front", -286.3, -269.7, 14.7, 15.0, z - 0.6, z + 6.4, M["batten_pale"], bevel=0.02)
-    bx("store_cornice", -286.6, -269.4, 14.5, 15.05, z + 6.25, z + 6.55, M["trim"], bevel=0.02)
-    bx("store_sign", -284.0, -272.0, 14.55, 14.7, z + 4.7, z + 5.9, M["sign_face"], bevel=0.01)
-    bx("store_porchroof", -286.3, -269.7, 12.4, 14.7, z + 3.05, z + 3.2, M["roof_dark_y"], bevel=0.02)
-    for k, x in enumerate((-285.9, -281.0, -275.0, -270.1)):
-        bx(f"store_post{k}", x - 0.07, x + 0.07, 12.45, 12.59, z, z + 3.05, M["trim"], bevel=0.01)
-    bx("store_deck", -286.3, -269.7, 12.3, 14.8, z - 0.4, z + 0.16, M["porch_floor"], bevel=0.015)
-    opening("store_win_a", ("y", 14.7, -1), -282.5, z + 0.7, 3.0, 1.9, kind="shop", trim=M["trim"], mullion=False)
-    opening("store_win_b", ("y", 14.7, -1), -273.5, z + 0.7, 3.0, 1.9, kind="dim", trim=M["trim"], mullion=False)
-    opening("store_door", ("y", 14.7, -1), -278.0, z + 0.16, 1.1, 2.2, kind="door")
-    gravel_pad("store_lot", -292.0, -264.0, 9.8, 12.2)
-    # N5 a two-storey lodge, gable along the street, one window lit upstairs
-    z = box_building("lodge", -250.0, -226.0, 22.0, 34.0, 6.0, M["batten"], roof="gable_x", rise=3.2, roof_m=M["roof_x"])
-    for k, x in enumerate(np.arange(-247.0, -228.0, 3.8)):
-        opening(f"lodge_up{k}", ("y", 22.0, -1), x, z + 3.7, 1.0, 1.3, kind="lit" if k == 2 else "dark", trim=M["trim_dark"])
-        if k not in (2, 3):
-            opening(f"lodge_dn{k}", ("y", 22.0, -1), x, z + 0.9, 1.0, 1.4, kind="dark", trim=M["trim_dark"])
-    opening("lodge_door", ("y", 22.0, -1), -236.6, z + 0.1, 1.8, 2.3, kind="door", mullion=False)
-    bx("lodge_sign", -241.0, -233.0, 21.85, 22.0, z + 2.6, z + 3.25, M["sign_face"], bevel=0.01)
-    gravel_pad("lodge_lot", -254.0, -222.0, 9.8, 21.9)
-    # N6 two cabins
-    for k, x in enumerate((-188.0, -170.0)):
-        z = box_building(f"cabin{k}", x, x + 7.0, 20.0 + 3 * k, 27.0 + 3 * k, 2.8, M["siding_dark"], roof="gable_y", rise=2.2,
-                         roof_m=M["roof_y"])
-        opening(f"cabin{k}_win", ("y", 20.0 + 3 * k, -1), x + 2.0, z + 0.9, 1.0, 1.1, kind="dim" if k == 1 else "dark", trim=M["trim_dark"])
-        opening(f"cabin{k}_door", ("y", 20.0 + 3 * k, -1), x + 4.8, z + 0.05, 0.9, 2.0, kind="door")
-    # N7 a rental shop of painted block with a lit blank wall sign
-    z = box_building("rental", -120.0, -100.0, 16.0, 30.0, 4.0, M["block"], roof="flat")
-    bx("rental_sign", -116.0, -104.0, 15.85, 16.0, z + 2.9, z + 3.7, M["sign_lit"])
-    light("rental_sign_glow", "AREA", (-110.0, 15.3, z + 3.3), 40.0, mt.COLD, "sign", rot=(math.radians(90), 0, 0), size=(12.0, 0.8))
-    opening("rental_win", ("y", 16.0, -1), -113.0, z + 0.7, 4.0, 1.7, kind="shop", mullion=False, trim=M["dark_metal"])
-    opening("rental_door", ("y", 16.0, -1), -106.0, z + 0.05, 1.8, 2.3, kind="door", mullion=False, trim=M["dark_metal"])
-    gravel_pad("rental_lot", -124.0, -96.0, 9.8, 15.9)
-    # N8 a small house set back
-    z = box_building("nhouse", -80.0, -66.0, 22.0, 32.0, 2.9, M["siding_grey"], roof="gable_x", rise=2.0, roof_m=M["roof_dark_x"])
-    opening("nhouse_win", ("y", 22.0, -1), -76.0, z + 0.9, 1.2, 1.2, kind="dark")
-    opening("nhouse_win2", ("y", 22.0, -1), -70.0, z + 0.9, 1.2, 1.2, kind="dim")
-    # ---- south side of the main street (facing north: faces at y = y1)
-    z = box_building("cafe", -412.0, -392.0, -30.0, -16.0, 3.6, M["stucco"], roof="gable_x", rise=1.5, roof_m=M["roof_x"])
-    bx("cafe_awning", -411.0, -393.0, -16.0, -14.0, z + 2.55, z + 2.7, M["dark_metal"], bevel=0.02)
-    opening("cafe_win_a", ("y", -16.0, 1), -407.0, z + 0.8, 3.0, 1.5, kind="dim", mullion=False)
-    opening("cafe_win_b", ("y", -16.0, 1), -397.0, z + 0.8, 3.0, 1.5, kind="lit", mullion=False)
-    opening("cafe_door", ("y", -16.0, 1), -402.0, z + 0.05, 1.0, 2.1, kind="door")
-    bx("cafe_sign", -406.0, -398.0, -15.9, -15.75, z + 2.85, z + 3.45, M["sign_lit"])
-    gravel_pad("cafe_lot", -414.0, -390.0, -13.9, -9.8)
-    z = box_building("shops", -356.0, -318.0, -27.0, -15.0, 4.2, M["block"], roof="flat")
-    for k, x in enumerate((-350.0, -337.0, -324.0)):
-        opening(f"shops_win{k}", ("y", -15.0, 1), x, z + 0.6, 5.0, 2.2, kind="dim" if k == 1 else "shop", mullion=False,
-                trim=M["dark_metal"])
-        opening(f"shops_door{k}", ("y", -15.0, 1), x + 3.6, z + 0.05, 1.0, 2.2, kind="door", mullion=False, trim=M["dark_metal"])
-        bx(f"shops_sign{k}", x - 3.0, x + 3.0, -14.9, -14.75, z + 3.1, z + 3.85, M["sign_face"], bevel=0.01)
-    lot("shops_lot", -358.0, -316.0, -14.9, -9.8, M["asphalt_lot"], step=2.0, lift=0.025)
-    z = box_building("aframe", -232.0, -222.0, -30.0, -18.0, 0.8, M["batten"], roof="gable_y", rise=6.0, roof_m=M["roof_y"])
-    opening("aframe_win", ("y", -18.0, 1), -227.0, z + 2.6, 2.4, 1.8, kind="dark", mullion=False)
-    opening("aframe_door", ("y", -18.0, 1), -227.0, z + 0.05, 1.0, 2.1, kind="door")
-    z = box_building("shouse", -172.0, -158.0, -32.0, -20.0, 2.9, M["siding_grey"], roof="gable_x", rise=2.0, roof_m=M["roof_dark_x"])
-    opening("shouse_win", ("y", -20.0, 1), -168.0, z + 0.9, 1.2, 1.2, kind="dark")
-    opening("shouse_win2", ("y", -20.0, 1), -162.0, z + 0.9, 1.2, 1.2, kind="dark")
-    z = box_building("garage", -112.0, -92.0, -30.0, -16.0, 4.6, M["siding_dark"], roof="gable_y", rise=1.4, roof_m=M["roof_dark_y"])
-    opening("garage_door", ("y", -16.0, 1), -102.0, z + 0.05, 4.0, 3.2, kind="door", mullion=False)
-    z = box_building("shouse2", -72.0, -58.0, -34.0, -22.0, 2.8, M["batten"], roof="gable_x", rise=2.0, roof_m=M["roof_dark_x"])
-    opening("shouse2_win", ("y", -22.0, 1), -65.0, z + 0.9, 1.2, 1.2, kind="dim")
-    # ---- on the beach north of the T: a boat-rental shack with a blank lit sign
-    x0 = float(xs(30.0)) - 15.0
-    z = box_building("shack", x0, x0 + 7.0, 24.0, 32.0, 2.8, M["batten"], roof="gable_y", rise=1.4, roof_m=M["roof_dark_y"],
-                     z=flat_z(x0 + 3.5, 28.0))
-    bx("shack_sign", x0 - 0.15, x0, 25.5, 30.5, z + 1.9, z + 2.5, M["sign_lit"])
-    light("shack_sign_glow", "AREA", (x0 - 0.7, 28.0, z + 2.2), 20.0, mt.COLD, "sign", rot=(0, math.radians(-90), 0), size=(0.6, 5.0))
-    opening("shack_win", ("x", x0, -1), 26.5, z + 0.9, 1.0, 1.0, kind="dark")
-    # ---- houses up the bench behind the strip, dark with a lit window here and there (skyline and scale)
-    for k, (x, y, w, d, lit) in enumerate(((-470, 70, 10, 9, "dim"), (-430, -70, 9, 11, "dark"), (-520, 40, 11, 9, "dark"),
-                                           (-360, 75, 10, 10, "dark"), (-210, 80, 9, 9, "lit"), (-150, -70, 10, 9, "dark"),
-                                           (-90, 75, 9, 9, "dim"), (-60, -80, 10, 9, "dark"), (-560, -60, 10, 10, "dim"),
-                                           (-250, -85, 10, 10, "dark"))):
-        z = box_building(f"bhouse{k}", x, x + w, y, y + d, 2.8, M["siding_grey"] if k % 2 else M["batten"], roof="gable_x" if k % 3 else "gable_y",
-                         rise=2.2, roof_m=M["roof_dark_x"] if k % 3 else M["roof_dark_y"])
-        face = ("y", y, -1) if y > 0 else ("y", y + d, 1)
-        opening(f"bhouse{k}_win", face, x + w * 0.35, z + 0.9, 1.2, 1.2, kind=lit)
-        opening(f"bhouse{k}_win2", face, x + w * 0.72, z + 0.9, 1.2, 1.2, kind="dark")
-
-
-# ---------------------------------------------------------------- vegetation and dressing
-def _blob(name, r, m, seed, squash=0.75, segs=14):
-    """A lumpy rounded mass (sage, a tree's crown): an ico-sphere pushed in and out by a few low harmonics."""
-    rs = np.random.RandomState(seed)
-    me = bpy.data.meshes.new(name)
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
-    ph = rs.uniform(0, 6.28, 6)
-    for v in bm.verts:
-        p = v.co.normalized()
-        k = (1.0 + 0.16 * math.sin(3 * p.x + ph[0]) * math.cos(2 * p.y + ph[1]) + 0.1 * math.sin(5 * p.z + ph[2])
-             + 0.07 * math.sin(7 * p.x + 5 * p.y + ph[3]) + 0.05 * math.sin(11 * p.y + 9 * p.z + ph[4]))
-        v.co = Vector((p.x * r * k, p.y * r * k, p.z * r * k * squash))
-    bm.to_mesh(me)
-    bm.free()
-    me.materials.append(m)
-    me.shade_smooth()
-    return bpy.data.objects.new(name, me)
-
-
-def scatter(name, src_list, pts, scale_rng=(0.7, 1.3), seed=1, sink=0.15):
-    rs = np.random.RandomState(seed)
-    for k, (x, y) in enumerate(pts):
-        src = src_list[k % len(src_list)]
-        ob = bpy.data.objects.new(f"{name}{k}", src.data)
-        _link(ob)
-        s = rs.uniform(*scale_rng)
-        ob.scale = (s, s * rs.uniform(0.85, 1.15), s * rs.uniform(0.8, 1.1))
-        ob.rotation_euler = (0, 0, rs.uniform(0, 6.28))
-        ob.location = (x, y, ground_z(x, y) - sink * s)
-
-
-def _free(x, y):
-    """True where a shrub may stand: off the roads, lots, beach, buildings and the house's yard and lake view."""
-    s = x - float(xs(y))
-    if s > -38.0:
+def on_lawn(x, y):
+    """True where the home lot grows grass (not on the drive, walk, beds or paving)."""
+    if x < -8.42 or x > 87.0 or y < -13.04 or y > 40:
         return False
-    if abs(y) < 50 and -440 < x < -30:
+    e = 0.016 * math.sin(x * 9.0 + y * 7.0)
+    if y < -11.60 + e:                                        # the planting strip
+        return not (-7.35 < x < 0.45)
+    if y < -10.20 - e:
         return False
-    if abs(x + 300.0) < 10.0:
+    if -6.26 - e < x < -0.64 + e and y < 1.0:
         return False
-    if -312 < x < -240 and 112 < y < 190:
+    if walk_dist(x, y) < WALK_W / 2 + e:
         return False
-    if -250 < x < -40 and 118 < y < 200:
-        # the porch camera's view down to the lake: only low scrub, thinner
-        return random.random() < 0.25
+    if y > -3.62 and -0.55 < x < 10.95:
+        return False
+    if -6.8 < x < 10.6 and y > -2.9:
+        return False
     return True
 
 
-def tufts(name, centre, radius, count, seed, height=(0.25, 0.6), blade_w=0.012, per=14):
-    """Dry bunchgrass tufts as thin blades (one mesh), with per-blade tone and a dark root."""
-    rs = np.random.RandomState(seed)
-    V, F, tone, root = [], [], [], []
-    cx, cy = centre
-    for t in range(count):
-        a = rs.uniform(0, 6.28)
-        r = radius * math.sqrt(rs.uniform(0, 1))
-        tx, ty = cx + r * math.cos(a), cy + r * math.sin(a)
-        tz = ground_z(tx, ty) - 0.02
-        tv = rs.uniform(0, 1)
-        for b in range(per):
-            ang = rs.uniform(0, 6.28)
-            lean = rs.uniform(0.15, 0.75)
-            hgt = rs.uniform(*height)
-            dx, dy = math.cos(ang), math.sin(ang)
-            px, py = -dy * blade_w, dx * blade_w
-            bx0, by0 = tx + rs.normal(0, 0.03), ty + rs.normal(0, 0.03)
-            mid = (bx0 + dx * lean * hgt * 0.4, by0 + dy * lean * hgt * 0.4, tz + hgt * 0.6)
-            tip = (bx0 + dx * lean * hgt, by0 + dy * lean * hgt, tz + hgt * (1 - lean * 0.35))
-            k = len(V)
-            V += [(bx0 - px, by0 - py, tz), (bx0 + px, by0 + py, tz), (mid[0] + px * 0.6, mid[1] + py * 0.6, mid[2]),
-                  (mid[0] - px * 0.6, mid[1] - py * 0.6, mid[2]), tip]
-            F += [(k, k + 1, k + 2, k + 3), (k + 3, k + 2, k + 4)]
-            tv_b = min(1.0, max(0.0, tv + rs.normal(0, 0.15)))
-            tone += [tv_b] * 5
-            root += [1.0, 1.0, 0.4, 0.4, 0.0]
-    ob = mesh_obj(name, V, F, M["grass"])
-    for nm, vals in (("tone", tone), ("root", root)):
-        at = ob.data.attributes.new(nm, "FLOAT", "POINT")
-        at.data.foreach_set("value", np.asarray(vals, np.float32))
-    return ob
+def rrect(x0, x1, y0, y1, r, step=0.7):
+    """A rounded rectangle as a closed list of points, counter-clockwise from its south side."""
+    P = []
+    for (cx, cy, a0) in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)):
+        arc = [(cx + r * math.cos(math.radians(a0 + 90 * t)), cy + r * math.sin(math.radians(a0 + 90 * t))) for t in np.linspace(0, 1, 10)]
+        if P:
+            q, p = np.array(P[-1]), np.array(arc[0])
+            n = max(1, int(np.linalg.norm(p - q) / step))
+            P += [tuple(q + (p - q) * k / n) for k in range(1, n)]
+        P += arc
+    q, p = np.array(P[-1]), np.array(P[0])
+    n = max(1, int(np.linalg.norm(p - q) / step))
+    P += [tuple(q + (p - q) * k / n) for k in range(1, n)]
+    return np.array(P)
 
 
-def spruce(name, x, y, height, seed, m=None):
-    """A blue spruce: a narrow dark spire of drooping, ragged tiers (star-shaped skirts of uneven branch tips, some
-    tiers fuller than others), a slight lean, never a clean cone."""
-    rs = np.random.RandomState(seed)
-    m = m or M["spruce"]
-    z0 = ground_z(x, y) - 0.1
-    lean = rs.uniform(-0.015, 0.015, 2)
-    tube(f"{name}_trunk", (x, y, z0), (x + lean[0] * height * 0.3, y + lean[1] * height * 0.3, z0 + height * 0.3),
-         0.16 * height / 10, M["bark"], verts=8)
-    V, F = [], []
-    tiers = int(14 + height * 1.4)
-    for t in range(tiers):
-        f = t / tiers
-        zt = z0 + height * (0.08 + 0.92 * f)
-        cx, cy = x + lean[0] * (zt - z0), y + lean[1] * (zt - z0)
-        rad = (height * 0.27 * (1 - f) ** 1.1 + 0.12) * rs.uniform(0.82, 1.15)
-        n = 26
-        base = len(V)
-        V.append((cx, cy, zt + height * 0.05))
-        ph = rs.uniform(0, 6.28)
-        for i in range(n):
-            a = i / n * 6.28 + ph + rs.uniform(-0.08, 0.08)
-            tipk = 0.55 + 0.5 * (i % 2) * rs.uniform(0.7, 1.3) + 0.25 * math.sin(3 * a + ph)
-            rr = rad * max(0.35, tipk) * rs.uniform(0.85, 1.12)
-            V.append((cx + rr * math.cos(a), cy + rr * math.sin(a), zt - rad * 0.42 * rs.uniform(0.7, 1.3)))
-        for i in range(n):
-            F.append((base, base + 1 + i, base + 1 + (i + 1) % n))
-    ob = mesh_obj(f"{name}_crown", V, F, m, smooth=True)
-    sol = ob.modifiers.new("solid", "SOLIDIFY")
-    sol.thickness = 0.08
-    return ob
+def loop(name, x0, x1, y0, y1, rows, m, step=0.7, zfun=None):
+    """A band round a block: rows [(inset, z), ...] of the same rounded rectangle, joined."""
+    base = rrect(x0, x1, y0, y1, RK, step)
+    t = np.roll(base, -1, 0) - np.roll(base, 1, 0)
+    t /= np.linalg.norm(t, axis=1)[:, None]
+    nrm = np.stack([-t[:, 1], t[:, 0]], 1)                       # into the block
+    V = []
+    for ins, z in rows:
+        p = base + nrm * ins
+        zz = np.full(len(p), z) if zfun is None else np.array([zfun(a[0], a[1], z) for a in p])
+        V.append(np.column_stack([p, zz]))
+    k = len(base)
+    V = np.concatenate(V)
+    F = []
+    for r in range(len(rows) - 1):
+        for i in range(k):
+            j = (i + 1) % k
+            F.append((r * k + i, r * k + j, (r + 1) * k + j, (r + 1) * k + i))
+    return g.obj(name, g.fast_mesh(name, V, F, m, tone=np.full(len(V), 0.4), smooth=False))
 
 
-def _leafy(name, m, seed):
-    """A clump of leaves: a sphere whose surface is broken at two scales (lobes and ragged leaf-clusters), so its
-    outline against the sky is torn, never a clean circle."""
-    rs = np.random.RandomState(seed)
-    me = bpy.data.meshes.new(name)
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
-    ph = rs.uniform(0, 6.28, 8)
-    for v in bm.verts:
-        p = v.co.normalized()
-        lobes = (0.2 * math.sin(3 * p.x + ph[0]) * math.cos(3 * p.y + ph[1]) + 0.14 * math.sin(4 * p.z + 2 * p.x + ph[2])
-                 + 0.1 * math.sin(7 * p.y + 5 * p.z + ph[3]))
-        rag = 0.16 * rs.uniform(-1.0, 1.0) + 0.08 * math.sin(13 * p.x + 11 * p.z + ph[4])
-        k = max(0.45, 1.0 + lobes + rag)
-        v.co = Vector((p.x * k, p.y * k, p.z * k * 0.85))
-    bm.to_mesh(me)
-    bm.free()
-    me.materials.append(m)
-    return bpy.data.objects.new(name, me)
+def plate(name, x0, x1, y0, y1, z, m):
+    P = rrect(x0, x1, y0, y1, RK, 40.0)
+    return g.obj(name, g.fast_mesh(name, np.column_stack([P, np.full(len(P), z)]), [tuple(range(len(P)))], m, uv=P))
 
 
-def broadleaf(name, x, y, height, seed, m=None):
-    """A cottonwood in leaf: a trunk forking into limbs, a canopy of many small lumps (an uneven, broken edge
-    against the sky, gaps where the sky shows through), the lumps sharing a few meshes."""
-    rs = np.random.RandomState(seed)
-    m = m or M["leaves"]
-    z0 = ground_z(x, y) - 0.2
-    zt = z0 + height * 0.42
-    tube(f"{name}_trunk", (x, y, z0), (x, y, zt), 0.028 * height, M["bark"], verts=10, r2=0.02 * height)
-    cw = height * 0.36           # canopy half width
-    cz = z0 + height * 0.66      # canopy centre height
-    for k in range(4):
-        a = rs.uniform(0, 6.28)
-        tip = (x + math.cos(a) * cw * 0.6, y + math.sin(a) * cw * 0.6, cz + rs.uniform(-0.1, 0.25) * height)
-        tube(f"{name}_limb{k}", (x, y, zt - 0.3), tip, 0.012 * height, M["bark"], verts=8, r2=0.005 * height)
-    srcs = [_leafy(f"{name}_lump_src{k}", m, seed * 10 + k) for k in range(3)]
-    n = 56
+def kerb_z(x, y, z):
+    """The kerb dips where the drive meets the street."""
+    if y < -12.0 and z > -0.13:
+        k = float(smooth((abs(x + 3.45) - 3.25) / 0.7))
+        return -0.115 + (z + 0.115) * k if z > -0.115 else z
+    return z
+
+
+def walk_slabs(buf, x0, x1, y0, y1, along="x", step=1.52, z=0.012):
+    a0, a1 = (x0, x1) if along == "x" else (y0, y1)
+    n = max(1, int(round((a1 - a0) / step)))
+    for i in range(n):
+        a, b = a0 + (a1 - a0) * i / n + 0.005, a0 + (a1 - a0) * (i + 1) / n - 0.005
+        t = buf.rs.normal(0, 0.0022, 2)
+        A, B = ((a, y0, -0.12), (b, y1, z + t[0])) if along == "x" else ((x0, a, -0.12), (x1, b, z + t[0]))
+        buf.box(A, B, twist=(t[1] * 0.6, t[0] * 0.6, 0))
+
+
+def build_near(lawn_reach=22.0):
+    """The home block's paving, lawn and dressing (the parts that the porch and driveway cameras stand among)."""
+    x0, x1, y0, y1 = SX + HW, SX + BX - HW, SY + HW, SY + BY - HW
+    sl = Buf(51)
+    walk_slabs(sl, -6.95 + 0.0, 0.05, -11.6, -10.2, step=1.75, z=0.012)
+    walk_slabs(sl, 0.05, x1 - 1.6, -11.6, -10.2, z=0.012)
+    walk_slabs(sl, x0 + 1.45, -6.95, -11.6, -10.2, z=0.012)
+    walk_slabs(sl, x0 + 0.155, x0 + 1.45, -11.6, 40.0, along="y", z=0.012)
+    # the front walk: slabs along a curve
+    t = np.linspace(0, 1, 400)
+    C = bez(WALK_P, t)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
+    n = int(round(s[-1] / 1.05))
+
+    def at(d):
+        p = np.array([np.interp(d, s, C[:, 0]), np.interp(d, s, C[:, 1])])
+        q = np.array([np.interp(d + 0.02, s, C[:, 0]), np.interp(d + 0.02, s, C[:, 1])]) - np.array([np.interp(d - 0.02, s, C[:, 0]), np.interp(d - 0.02, s, C[:, 1])])
+        q /= np.linalg.norm(q)
+        return p, np.array([q[1], -q[0]])
+    for i in range(n):
+        d0, d1 = s[-1] * i / n + 0.006, s[-1] * (i + 1) / n - 0.006
+        top, ring = [], []
+        for d in np.linspace(d0, d1, 6):
+            p, nr = at(d)
+            ring.append((p - nr * WALK_W / 2, p + nr * WALK_W / 2))
+        poly = [r[0] for r in ring] + [r[1] for r in ring[::-1]]
+        lift = 0.022 + sl.rs.normal(0, 0.0025)
+        V = [(p[0], p[1], float(gz(ring[2][0][0] * 0 + p[0], p[1])) * 0 + 0.004 + 0.096 * float(smooth((p[1] + 10.2) / 6.0)) + lift) for p in poly]
+        k = len(V)
+        V += [(a, b, c - 0.12) for a, b, c in V]
+        sl.add(V, [tuple(range(k))[::-1], tuple(range(k, 2 * k))] + [(j, (j + 1) % k, k + (j + 1) % k, k + j) for j in range(k)])
+    sl.obj("home_walks", M["walk"], bevel=0.007)
+    # the drive: two lanes of slabs from the garage to the walk, then the apron to the gutter
+    dr = Buf(52)
+    ys = np.linspace(0.92, -10.2, 5)
+    for i in range(4):
+        for a, b in ((-6.2, -3.46), (-3.44, -0.7)):
+            za, zb = 0.118 + (0.014 - 0.118) * i / 4, 0.118 + (0.014 - 0.118) * (i + 1) / 4
+            j = dr.rs.normal(0, 0.0028)
+            hi, lo = ys[i] - 0.006, ys[i + 1] + 0.006
+            P = [(a, lo, zb - 0.14), (b, lo, zb - 0.14), (b, hi, za - 0.14), (a, hi, za - 0.14), (a, lo, zb + j), (b, lo, zb + j), (b, hi, za + j), (a, hi, za + j)]
+            dr.add(P, g._BOX_F)
+    for a, b, a2, b2 in ((-6.45, -3.46, -7.25, -3.46), (-3.44, -0.45, -3.44, 0.35)):
+        P = [(a2, -13.22, -0.30), (b2, -13.22, -0.30), (b, -11.61, -0.12), (a, -11.61, -0.12), (a2, -13.22, -0.118), (b2, -13.22, -0.118), (b, -11.61, 0.012), (a, -11.61, 0.012)]
+        dr.add(P, g._BOX_F)
+    dr.obj("home_drive", M["drive"], bevel=0.008)
+    # ---------------- soil, beds, edging
+    g.grid("home_lot", x0 + 1.45, 19.2, -10.2, 9.0, 0.3, lambda X, Y: gz(X, Y) - 0.012, M["soil"])
+    bed = Buf(53)
+    for a, b in ((-0.15, 4.16), (6.86, 10.62)):
+        g.grid(f"bed{a}", a, b, -3.62, -2.78, 0.12,
+               lambda X, Y: 0.115 + 0.025 * np.sin(X * 5.0) * np.sin(Y * 7.0) + 0.03 * np.sin(np.pi * (Y + 3.62) / 0.84), M["mulch"])
+        x = a
+        while x < b - 0.05:                                   # a soldier course of bricks along its edge
+            bed.box((x, -3.72, 0.0), (x + 0.092, -3.62, 0.152 + bed.rs.normal(0, 0.004)), twist=(bed.rs.normal(0, 0.03), 0, bed.rs.normal(0, 0.04)))
+            x += 0.104
+    bed.obj("bed_edging", M["brick"], bevel=0.005)
+    # ---------------- shrubs and perennials in the beds
+    big = [g.shrub_mesh(f"shrub{k}", 0.42, 0.62, M["leaf_shrub"], 20 + k, n=3000, leaf=0.042, lumps=6) for k in range(2)]
+    hyd = [g.shrub_mesh(f"bloom{k}", 0.44, 0.58, M["leaf_shrub"], 30 + k, n=1500, leaf=0.085, lumps=6, bloom=(M[("bloom_blue", "bloom_white")[k]], 19, 0.085)) for k in range(2)]
+    for k, (x, y, me, s) in enumerate(((0.32, -3.16, big[0], 1.0), (1.22, -3.22, hyd[0], 0.95), (2.10, -3.18, big[1], 0.86), (2.98, -3.24, hyd[1], 0.90), (3.72, -3.22, big[0], 0.72),
+                                       (7.22, -3.24, big[1], 0.70), (8.02, -3.20, hyd[0], 0.92), (8.92, -3.18, big[0], 0.95), (9.78, -3.22, hyd[1], 0.98), (10.45, -3.16, big[1], 0.80))):
+        g.instance(f"bed_plant{k}", me, (x, y, 0.12), rot_z=k * 2.1, scale=s)
+    for k, (x, y, s) in enumerate(((-7.35, -0.4, 1.25), (-7.45, 1.3, 1.45), (-7.4, 3.1, 1.3), (11.5, -0.5, 1.3), (11.6, 1.2, 1.5))):
+        g.instance(f"side_plant{k}", big[k % 2], (x, y, 0.08), rot_z=k * 1.7, scale=s)
+    # ---------------- the lawn: whole patches where there is only grass, single blades along every edge
+    size = 0.7
+    pats = [g.grass_mesh(f"lawn_patch{k}", 70 + k, size, 2300, (0.034, 0.088), M["blade"]) for k in range(5)]
+    rs = np.random.RandomState(9)
+    EV, k = [], 0
+    for x in np.arange(-8.4, 19.0, size):
+        for y in np.concatenate([np.arange(-13.04, -11.6, 0.72), np.arange(-10.2, 5.0, size)]):
+            cx, cy = x + size / 2, y + size / 2
+            if y > -3 and not (x > 10.6 or x < -6.6):
+                continue
+            c = [on_lawn(x + a * size, y + b * size) for a in (0, 0.25, 0.5, 0.75, 1) for b in (0, 0.25, 0.5, 0.75, 1)]
+            if not any(c):
+                continue
+            if all(c):
+                q = rs.randint(4)
+                ob = g.put(bpy.data.objects.new(f"lawn{k}", pats[rs.randint(5)]))
+                ob.rotation_euler = (0, 0, q * math.pi / 2)
+                off = np.array([(-0.5, -0.5), (0.5, -0.5), (0.5, 0.5), (-0.5, 0.5)][q]) * size
+                ob.location = (cx + off[0], cy + off[1], float(gz(cx, cy)) - 0.012 if y > -10.3 else 0.0)
+                ob.scale = (1, 1, rs.uniform(0.85, 1.2))
+                k += 1
+            else:
+                p = np.column_stack([rs.uniform(x, x + size, 2300), rs.uniform(y, y + size, 2300)])
+                EV.append(p[[on_lawn(a, b) for a, b in p]])
+    P = np.concatenate(EV)
+    blades("lawn_edges", P, rs)
+    print(f"LAKE_TOWN lawn: {k} patches, {len(P)} edge blades", flush=True)
+    # clover heads and a few blown leaves
+    lit = []
+    for _ in range(420):
+        x, y = rs.uniform(-8, 14), rs.uniform(-12.9, -3.9)
+        z = float(gz(x, y)) + 0.055 if on_lawn(x, y) else (0.03 + float(0.096 * smooth((y + 10.2) / 6.0)))
+        if -6.4 < x < -0.5 and rs.uniform() < 0.6:
+            continue
+        lit.append((x, y, z))
+    lit = np.array(lit)
+    D = g._unit(np.column_stack([rs.normal(0, 1, len(lit)), rs.normal(0, 1, len(lit)), rs.uniform(0.0, 0.25, len(lit))]))
+    g.obj("blown_leaves", g.leaves_obj("blown_leaves", lit, D, rs.uniform(0.045, 0.085, len(lit)), M["blade_dry"], 12, droop=0.05))
+    # ---------------- a board fence from the house's east side
+    fn = Buf(54)
+    x = 10.75
+    while x < 19.1:
+        h = 1.78 + fn.rs.normal(0, 0.008)
+        fn.box((x, 3.2, 0.10), (x + 0.138, 3.222, h), twist=(0, fn.rs.normal(0, 0.004), 0))
+        x += 0.145
+    for z in (0.45, 1.45):
+        fn.box((10.75, 3.222, z), (19.1, 3.26, z + 0.09))
+    y = 3.2
+    while y > -9.0 and False:
+        y -= 0.145
+    x = 10.8
+    while x < 19.2:
+        fn.box((x, 3.222, 0.0), (x + 0.09, 3.312, 1.86))
+        x += 2.4
+    fn.obj("yard_fence", M["fence"], bevel=0.003)
+
+
+def blades(name, P, rs, hgt=(0.034, 0.088), blade=0.0032, m=None):
+    n = len(P)
+    a = rs.uniform(0, 6.283, n)
+    h = rs.uniform(*hgt, n)
+    ln = rs.uniform(0.08, 0.6, n) * h
+    dx, dy = np.cos(a), np.sin(a)
+    px, py = -dy * blade, dx * blade
+    x, y = P[:, 0], P[:, 1]
+    z = np.where(y > -10.3, gz(x, y) - 0.012, 0.0)
+    V = np.stack([np.stack([x - px, y - py, z], 1), np.stack([x + px, y + py, z], 1),
+                  np.stack([x + dx * ln * 0.35 + px * 0.85, y + dy * ln * 0.35 + py * 0.85, z + h * 0.6], 1), np.stack([x + dx * ln * 0.35 - px * 0.85, y + dy * ln * 0.35 - py * 0.85, z + h * 0.6], 1),
+                  np.stack([x + dx * ln + px * 0.15, y + dy * ln + py * 0.15, z + h], 1), np.stack([x + dx * ln - px * 0.15, y + dy * ln - py * 0.15, z + h], 1)], 1).reshape(-1, 3)
+    b = np.arange(n)[:, None] * 6
+    F = np.concatenate([b + np.array([[0, 1, 2, 3]]), b + np.array([[3, 2, 4, 5]])])
+    me = g.fast_mesh(name, V, F, m or M["blade"], tone=np.repeat(rs.uniform(0, 1, n), 6))
+    at = me.attributes.new("root", "FLOAT", "POINT")
+    at.data.foreach_set("value", np.tile(np.array([1, 1, 0.35, 0.35, 0, 0], np.float32), n))
+    return g.obj(name, me)
+
+
+# ---------------------------------------------------------------- streets and blocks
+def build_streets(i0, i1, j0, j1, river=None, bridges=()):
+    """Blocks i (east) and j (north), 0,0 the home block: kerbs, gutters, walks, ground; the streets between them."""
+    for i in range(i0, i1 + 1):
+        for j in range(j0, j1 + 1):
+            if j == river:
+                continue
+            x0, x1 = SX + HW + i * BX, SX + (i + 1) * BX - HW
+            y0, y1 = SY + HW + j * BY, SY + (j + 1) * BY - HW
+            near = (i, j) in ((0, 0), (0, -1), (-1, 0), (-1, -1))
+            st = 0.35 if (i, j) == (0, 0) else (0.8 if near else 6.0)
+            zf = kerb_z if (i, j) == (0, 0) else None
+            loop(f"kerb{i}_{j}", x0, x1, y0, y1, ((-0.45, -0.150), (-0.012, -0.150), (0.0, -0.140), (0.012, -0.012), (0.030, 0.0), (0.150, 0.004), (0.155, -0.05)),
+                 M["kerb"], step=st, zfun=zf)
+            plate(f"block{i}_{j}", x0 + 0.13, x1 - 0.13, y0 + 0.13, y1 - 0.13, -0.004 if near else -0.002, M["soil"] if near else M["field"])
+            if (i, j) != (0, 0):
+                # the walk round the block, one strip back from the kerb
+                loop(f"walk{i}_{j}", x0, x1, y0, y1, ((1.55, 0.0), (1.56, 0.012), (2.95, 0.012), (2.96, 0.0)), M["kerb"], step=1.5 if near else 8.0)
+    xw, xe = SX + i0 * BX - 4, SX + (i1 + 1) * BX + 4
+    ys_, yn = SY + j0 * BY - 4, SY + (j1 + 1) * BY + 4
+    v = np.linspace(-HW + 0.44, HW - 0.44, 9)
+    for j in range(j0, j1 + 2):
+        y = SY + j * BY
+        near = j in (0, 1)
+        xs = np.arange(xw, xe + 0.1, 3.0 if near else 40.0)
+        g.ribbon(f"street_ew{j}", [(float(a), y) for a in xs], v, lambda a, b: -0.148, M["asphalt"] if near else M["asphalt_far"], crown=0.075, hw=HW)
+    for i in range(i0, i1 + 2):
+        x = SX + i * BX
+        near = i in (0,)
+        parts = [(ys_, yn)] if river is None or i in bridges else [(ys_, SY + river * BY + HW), (SY + (river + 1) * BY - HW, yn)]
+        for q, (ya, yb) in enumerate(parts):
+            ys = np.append(np.arange(ya, yb - 1.0, 3.0 if near else 40.0), yb)
+            g.ribbon(f"street_ns{i}_{q}", [(x, float(b)) for b in ys], v, lambda a, b: -0.151, M["asphalt"] if near else M["asphalt_far"], crown=0.075, hw=HW)
+
+
+# ---------------------------------------------------------------- the neighbours' houses
+NM = ("nsiding", "ntrim", "nroof", "glass", "ndoor", "foundation", "window_dim", "gdoor", "floor", "nbrick")
+
+
+def cottage(seed, detail=True, dim=False):
+    """A generic house facing -y, its front wall on y = 0, centred on x = 0. -> dict(mesh, lamp, size)"""
+    rs = np.random.RandomState(1000 + seed)
+    b = Buf(seed)
+    kind = seed % 5
+    w = [11.0, 9.4, 12.5, 10.2, 8.8][kind]
+    d = [8.2, 9.0, 8.0, 9.5, 10.5][kind]
+    hgt = [2.85, 5.45, 2.8, 3.3, 2.9][kind]
+    sl = [0.50, 0.55, 0.42, 0.72, 0.78][kind]
+    ridge = ["x", "x", "x", "x", "y"][kind]
+    F0 = 0.42
+    ze = F0 + hgt
+    x0, x1 = -w / 2, w / 2
+    b.box((x0, 0.0, 0.3), (x1, d, ze), 0, tone=0.5)
+    b.box((x0 - 0.03, -0.03, -0.2), (x1 + 0.03, d + 0.03, F0 - 0.05), 5, tone=0.5)
+
+    def gable(x0, x1, y0, y1, ze, sl, ridge, ov=0.42, th=0.15):
+        """gable walls and two roof slabs; returns the ridge height"""
+        if ridge == "x":
+            mid, half = (y0 + y1) / 2, (y1 - y0) / 2
+            zr = ze + half * sl
+            b.add([(x0, y0, ze), (x0, y1, ze), (x0, mid, zr), (x1, y0, ze), (x1, y1, ze), (x1, mid, zr)], [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3)], 0, 0.5)
+            for sg in (-1, 1):
+                lo = mid + sg * (half + ov)
+                z = ze - ov * sl + 0.05
+                P = [(x0 - ov * 0.8, lo, z), (x1 + ov * 0.8, lo, z), (x1 + ov * 0.8, mid, zr + 0.05), (x0 - ov * 0.8, mid, zr + 0.05)]
+                b.add(P + [(a, c, e + th) for a, c, e in P], g._BOX_F, 2, 0.5)
+                b.box((x0 - ov * 0.8, lo - 0.02, z - 0.10), (x1 + ov * 0.8, lo + 0.02, z + th - 0.01), 1)
+            for xe in (x0 - ov * 0.8, x1 + ov * 0.8):
+                for sg in (-1, 1):
+                    b.beam((xe, mid + sg * (half + ov), ze - ov * sl + 0.06), (xe, mid, zr + 0.06), 0.045, 0.22, 1)
+        else:
+            mid, half = (x0 + x1) / 2, (x1 - x0) / 2
+            zr = ze + half * sl
+            b.add([(x0, y0, ze), (x1, y0, ze), (mid, y0, zr), (x0, y1, ze), (x1, y1, ze), (mid, y1, zr)], [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1)], 0, 0.5)
+            for sg in (-1, 1):
+                lo = mid + sg * (half + ov)
+                z = ze - ov * sl + 0.05
+                P = [(lo, y0 - ov * 0.8, z), (lo, y1 + ov * 0.8, z), (mid, y1 + ov * 0.8, zr + 0.05), (mid, y0 - ov * 0.8, zr + 0.05)]
+                b.add(P + [(a, c, e + th) for a, c, e in P], g._BOX_F, 2, 0.5)
+                b.box((lo - 0.02, y0 - ov * 0.8, z - 0.10), (lo + 0.02, y1 + ov * 0.8, z + th - 0.01), 1)
+            for ye in (y0 - ov * 0.8, y1 + ov * 0.8):
+                for sg in (-1, 1):
+                    b.beam((mid + sg * (half + ov), ye, ze - ov * sl + 0.06), (mid, ye, zr + 0.06), 0.045, 0.22, 1)
+        return zr
+
+    def win(fr, u, z, ww, hh, lit=False):
+        b.box((u - ww / 2, -0.03, z), (u + ww / 2, 0.006, z + hh), 6 if lit else 3, fr, 0.5)
+        for A, B in (((u - ww / 2 - 0.10, 0, z - 0.02), (u - ww / 2, 0.045, z + hh)), ((u + ww / 2, 0, z - 0.02), (u + ww / 2 + 0.10, 0.045, z + hh)),
+                     ((u - ww / 2 - 0.13, 0, z + hh), (u + ww / 2 + 0.13, 0.06, z + hh + 0.13)), ((u - ww / 2 - 0.13, 0, z - 0.08), (u + ww / 2 + 0.13, 0.09, z - 0.02)),
+                     ((u - ww / 2, 0, z + hh * 0.5 - 0.025), (u + ww / 2, 0.022, z + hh * 0.5 + 0.025))):
+            b.box(A, B, 1, fr)
+        if ww > 1.2:
+            b.box((u - 0.04, 0, z), (u + 0.04, 0.03, z + hh), 1, fr)
+    FR = Frame((0, 0, 0), (1, 0, 0), (0, -1, 0))
+    zr = gable(x0, x1, 0.0, d, ze, sl, ridge)
+    # door, porch
+    dx = x0 + w * [0.34, 0.5, 0.62, 0.3, 0.5][kind]
+    b.box((dx - 0.46, -0.03, F0), (dx + 0.46, 0.012, F0 + 2.05), 4, FR, 0.5)
+    for A, B in (((dx - 0.58, 0, F0), (dx - 0.46, 0.05, F0 + 2.05)), ((dx + 0.46, 0, F0), (dx + 0.58, 0.05, F0 + 2.05)), ((dx - 0.62, 0, F0 + 2.05), (dx + 0.62, 0.06, F0 + 2.2))):
+        b.box(A, B, 1, FR)
+    full = kind in (1, 3)
+    pa, pb = (x0, x1) if full else (dx - 1.5, dx + 1.5)
+    pd = 2.1 if full else 1.6
+    b.box((pa, -pd, F0 - 0.16), (pb, 0, F0 - 0.02), 8, tone=0.5)
+    b.box((pa, -pd - 0.02, F0 - 0.30), (pb, -pd + 0.02, F0 - 0.05), 1)
+    b.box((pa + 0.1, -pd + 0.1, -0.1), (pb - 0.1, 0, F0 - 0.16), 5)
+    n = 4 if full else 2
     for k in range(n):
-        # points in a squashed, lopsided ellipsoid, denser toward the middle
-        while True:
-            p = rs.uniform(-1, 1, 3)
-            if (p ** 2).sum() < 1.0:
-                break
-        r = height * rs.uniform(0.055, 0.105) * (1.15 - 0.45 * float(np.sqrt((p ** 2).sum())))
-        ob = bpy.data.objects.new(f"{name}_lump{k}", srcs[k % 3].data)
-        _link(ob)
-        ob.scale = (r, r * rs.uniform(0.8, 1.2), r * rs.uniform(0.75, 1.0))
-        ob.rotation_euler = (0, 0, rs.uniform(0, 6.28))
-        ob.location = (x + p[0] * cw, y + p[1] * cw, cz + p[2] * height * 0.24)
+        x = pa + 0.1 + (pb - pa - 0.2) * k / (n - 1)
+        b.box((x - 0.075, -pd + 0.03, F0), (x + 0.075, -pd + 0.18, F0 + 2.32), 1)
+    b.box((pa, -pd + 0.02, F0 + 2.32), (pb, -pd + 0.19, F0 + 2.54), 1)
+    zt = min(ze + 0.15, F0 + 3.0) if hgt < 4 else F0 + 3.05
+    P = [(pa - 0.25, -pd - 0.3, F0 + 2.50), (pb + 0.25, -pd - 0.3, F0 + 2.50), (pb + 0.25, 0.1, zt), (pa - 0.25, 0.1, zt)]
+    b.add(P + [(p, q, z + 0.13) for p, q, z in P], g._BOX_F, 2, 0.5)
+    b.box((pa - 0.25, -pd - 0.33, F0 + 2.44), (pb + 0.25, -pd - 0.29, F0 + 2.64), 1)
+    for k in range(3):
+        b.box((dx - 0.75, -pd - 0.3 * (k + 1), -0.1), (dx + 0.75, -pd - 0.3 * k, F0 - 0.02 - 0.13 * (k + 1)), 5)
+    # windows
+    lit = rs.randint(3) if dim else -1
+    for k, u in enumerate((x0 + w * 0.13, x0 + w * 0.8, x0 + w * 0.66 if kind != 2 else x0 + w * 0.36)):
+        if abs(u - dx) > 1.25:
+            win(FR, u, F0 + 0.85, 1.5 if k == 1 else 0.95, 1.35, lit == k)
+    if kind == 1:
+        for k, u in enumerate((x0 + w * 0.16, x0 + w * 0.5, x0 + w * 0.84)):
+            win(FR, u, F0 + 3.65, 0.95, 1.25, lit == 2 and k == 0)
+    if kind == 4:
+        win(FR, 0.0, F0 + 3.4, 1.0, 1.2)
+    if kind == 3:                                             # a shed dormer
+        zb = ze + 1.2 * sl
+        b.box((-1.7, 1.2, zb - 0.3), (1.7, 4.4, zb + 1.35), 0, tone=0.5)
+        P = [(-2.0, 0.85, zb + 1.30), (2.0, 0.85, zb + 1.30), (2.0, d / 2, zr + 0.1), (-2.0, d / 2, zr + 0.1)]
+        b.add(P + [(p, q, z + 0.12) for p, q, z in P], g._BOX_F, 2, 0.5)
+        f2 = Frame((0, 1.2, 0), (1, 0, 0), (0, -1, 0))
+        win(f2, -0.8, zb + 0.15, 0.8, 0.95)
+        win(f2, 0.8, zb + 0.15, 0.8, 0.95)
+    for xw, sx in ((x1, 1), (x0, -1)):
+        fr = Frame((xw, 0, 0), (0, 1, 0), (sx, 0, 0))
+        for u in (d * 0.28, d * 0.7):
+            win(fr, u, F0 + 0.9, 0.9, 1.25)
+        for ye in (0.0, d):
+            b.box((xw - 0.06 if sx < 0 else xw - 0.06, ye - 0.035, 0.3), (xw + 0.06, ye + 0.035, ze), 1)
+    # a chimney or vents
+    cx = x0 + w * 0.76
+    if kind != 2:
+        b.box((cx - 0.32, d * 0.62, ze), (cx + 0.32, d * 0.62 + 0.62, zr + 0.85), 9, tone=0.5)
+        b.box((cx - 0.38, d * 0.62 - 0.06, zr + 0.85), (cx + 0.38, d * 0.62 + 0.68, zr + 0.95), 5)
+    b.cyl((x0 + w * 0.3, d * 0.6, ze + 0.3), (x0 + w * 0.3, d * 0.6, zr + 0.35), 0.05, m=5, n=8)
+    # a garage on one side
+    side = [1, -1, 1, 0, -1][kind]
+    gw = 0.0
+    if side:
+        gw = 5.9 if kind != 1 else 4.0
+        a, c = (x1, x1 + gw) if side > 0 else (x0 - gw, x0)
+        b.box((a, 0.8, -0.1), (c, 7.2, 2.75), 0, tone=0.5)
+        gable(a, c, 0.8, 7.2, 2.75, 0.45, "y" if kind != 0 else "x")
+        f2 = Frame((0, 0.8, 0), (1, 0, 0), (0, -1, 0))
+        b.box((a + 0.5, -0.03, 0.02), (c - 0.5, 0.015, 2.2), 7, f2, 0.5)
+        for r in range(1, 4):
+            b.box((a + 0.5, 0.0, 0.55 * r - 0.012), (c - 0.5, 0.020, 0.55 * r + 0.012), 5, f2)
+        for A, B in (((a + 0.38, 0, 0), (a + 0.5, 0.05, 2.2)), ((c - 0.5, 0, 0), (c - 0.38, 0.05, 2.2)), ((a + 0.34, 0, 2.2), (c - 0.34, 0.06, 2.36))):
+            b.box(A, B, 1, f2)
+    ob = b.obj(f"cottage{seed}", [M[f"{n_}{seed % 4}"] if n_ in ("nsiding", "nroof") else M[f"ndoor{seed % 3}"] if n_ == "ndoor" else M[n_] for n_ in NM])
+    me = ob.data
+    bpy.data.objects.remove(ob)
+    return dict(mesh=me, lamp=(dx + 0.78, -0.16, F0 + 1.75), side=side, gw=gw, w=w, d=d, x0=x0, x1=x1)
 
 
-def build_dressing():
-    rnd = random.Random(11)
-    random.seed(5)
-    # sagebrush across the open bench
-    srcs = [_blob(f"sage_src{k}", 0.55, M["sage"], 40 + k, squash=0.62) for k in range(4)]
+def lamp_spot(name, p, rot, power, near=True):
+    """A neighbour's porch lamp: a small cold globe; near ones light their porch, far ones only show."""
+    c, s = math.cos(rot), math.sin(rot)
+
+    def W(q):
+        return (p[0] + q[0] * c - q[1] * s, p[1] + q[0] * s + q[1] * c, q[2])
+    return W
+
+
+# ---------------------------------------------------------------- poles, lamps, wires
+def pole(name, x, y, h, m=None):
+    b = Buf()
+    b.cyl((x, y, -0.6), (x, y, h), 0.145, 0.105, n=14)
+    b.beam((x - 1.15, y, h - 0.42), (x + 1.15, y, h - 0.42), 0.09, 0.11)
+    b.beam((x - 0.55, y + 0.06, h - 0.45), (x, y + 0.06, h - 0.95), 0.03, 0.03)
+    b.beam((x + 0.55, y + 0.06, h - 0.45), (x, y + 0.06, h - 0.95), 0.03, 0.03)
+    b.obj(name, M["pole"], smooth=True)
     pts = []
-    while len(pts) < 900:
-        x = rnd.uniform(-740.0, -36.0)
-        y = rnd.uniform(-640.0, 640.0)
-        if _free(x, y):
-            pts.append((x, y))
-    scatter("sage", srcs, pts, (0.6, 1.5), seed=3)
-    # the lake camera's foreground bank: denser sage and dry grass, close
-    near = []
-    while len(near) < 60:
-        x = rnd.uniform(-62.0, -40.0)
-        y = rnd.uniform(-95.0, -30.0)
-        if x - float(xs(y)) < -40.5:
-            near.append((x, y))
-    scatter("sage_near", srcs, near, (0.5, 1.1), seed=4)
-    tufts("grass_bank", (-50.5, -62.0), 9.0, 120, 21)
-    tufts("grass_bank2", (-47.5, -48.0), 6.0, 60, 22)
-    tufts("grass_house", (-262.0, 132.0), 14.0, 80, 23, height=(0.3, 0.7))
-    # trees in the town: cottonwoods behind the strip, spruces by houses
-    for k, (x, y, h) in enumerate(((-455, 52, 15), (-438, 48, 12), (-300, 46, 16), (-262, 44, 13), (-205, 50, 14),
-                                   (-140, 45, 12), (-395, -46, 14), (-330, -44, 15), (-200, -45, 13), (-120, -48, 16),
-                                   (-58, 46, 11), (-520, 90, 15), (-480, -95, 14))):
-        broadleaf(f"tree{k}", x, y, h, 30 + k)
-    for k, (x, y, h) in enumerate(((-292.0, 165.0, 11.0), (-262.0, 182.0, 9.0), (-320.0, 120.0, 12.0), (-318.0, 175.0, 10.0),
-                                   (-160.0, -55.0, 9.0), (-470.0, 26.0, 10.0), (-230.0, 40.0, 9.5))):
-        spruce(f"spruce{k}", x, y, h, 60 + k)
-    # the beach: rocks along the bank and a few on the sand, a short wooden dock, posts along the beach pull-out
-    rsrc = [_blob(f"rock_src{k}", 0.45, M["rock"], 80 + k, squash=0.55) for k in range(3)]
-    rocks = []
-    for k in range(70):
-        y = rnd.uniform(-160.0, 120.0)
-        s = rnd.uniform(-24.0, -19.5) if k < 55 else rnd.uniform(-15.0, -1.0)
-        rocks.append((float(xs(y)) + s, y))
-    scatter("rock", rsrc, rocks, (0.5, 1.6), seed=8, sink=0.25)
-    dock(-30.0)
-    for k, y in enumerate(np.arange(-56.0, -6.0, 2.6)):
-        x = float(xs(y)) - 21.6
-        bx(f"post{k}", x - 0.09, x + 0.09, y - 0.09, y + 0.09, ground_z(x, y) - 0.4, ground_z(x, y) + 0.75, M["dock"], bevel=0.02)
-    gz = 2.0
-    lot("pullout", float(xs(-30)) - 24.4, float(xs(-30)) - 21.8, -58.0, -4.0, M["gravel"], step=1.0, lift=0.03)
+    for dx in (-1.05, 0.0, 1.05):
+        z = h - 0.36 if dx else h
+        g.tube(f"{name}_ins{dx}", (x + dx, y, z), (x + dx, y, z + 0.17), 0.045, M["insulator"], verts=10, r2=0.03)
+        pts.append((x + dx, y, z + 0.18))
+    pts.append((x, y - 0.14, h - 2.0))
+    return pts
 
 
-def dock(y):
-    """A short wooden dock: a deck on pairs of posts out from the beach into the shallows."""
-    x0 = float(xs(y)) - 4.0
-    x1 = float(xs(y)) + 34.0
-    z = 0.95
-    bx("dock_deck", x0, x1, y - 1.1, y + 1.1, z, z + 0.08, M["dock"], bevel=0.015)
-    for k, x in enumerate(np.arange(x0 + 1.0, x1, 3.0)):
-        for sy in (-1, 1):
-            bx(f"dock_post{k}_{sy}", x - 0.1, x + 0.1, y + sy * 1.0 - 0.1, y + sy * 1.0 + 0.1, -2.0, z + 0.05, M["dock"], bevel=0.02)
-    for sy in (-1, 1):
-        bx(f"dock_stringer{sy}", x0, x1, y + sy * 1.0 - 0.05, y + sy * 1.0 + 0.05, z - 0.25, z, M["dock"], bevel=0.01)
-    # deck boards as gaps: a few dark lines across, via thin boxes slightly proud
-    OBJ["dock"] = (x0, x1, y)
+def street_lamp(name, x, y, aim, h=7.6, power=2900.0):
+    """A plain galvanised standard with a flat LED head over the street."""
+    b = Buf()
+    b.cyl((x, y, -0.2), (x, y, 0.35), 0.13, 0.12, n=18)
+    b.cyl((x, y, 0.3), (x, y, h - 0.5), 0.078, 0.052, n=16)
+    b.obj(f"{name}_mast", M["galv"], smooth=True)
+    d = np.array((*aim, 0.0))
+    d /= np.linalg.norm(d)
+    top = np.array((x, y, h - 0.55))
+    arm = [top + d * 1.55 * t + np.array((0, 0, 0.62 * math.sin(t * math.pi / 2))) for t in np.linspace(0, 1, 12)]
+    g.curve(f"{name}_arm", arm, 0.032, M["galv"])
+    e = arm[-1]
+    ang = math.atan2(d[1], d[0])
+    head = sk.box(f"{name}_head", (0.62, 0.26, 0.085), tuple(e + d * 0.25), M["lamp_body"], bevel=0.03, rot=(0, 0, ang))
+    lens = sk.box(f"{name}_lens", (0.42, 0.19, 0.012), tuple(e + d * 0.29 - np.array((0, 0, 0.046))), M["lens"], rot=(0, 0, ang))
+    p = tuple(e + d * 0.29 - np.array((0, 0, 0.09)))
+    g.light(f"{name}_light", "SPOT", p, power, mt.STREET, "street", size=0.12, spot=152, blend=0.55, falloff=14.0)
+    g.halo(f"{name}_halo", p, 0.62, M["halo"])
+    return p
 
 
-def build_far_lights():
-    """A few cold lights at the east shore's beaches across the lake, a few on the north shore: points only, kept
-    out of the water's reflection (at 12 km a dot over a reflected streak reads as a glyph, not a light)."""
-    for k, y in enumerate((1450.0, 1600.0, 3300.0, 3720.0, 6800.0, 8600.0, 8750.0, -1800.0)):
-        x = float(xe(y)) + 90.0
-        z = float(h_far(x, y)) + 3.0
-        ob = sk.sphere(f"far_light{k}", 3.5, (x, y, max(z, 3.0)), M["far_light"], segs=8)
-        ob.visible_shadow = False
-        ob.visible_glossy = False
-    for k, x in enumerate((3600.0, 5200.0, 5350.0)):
-        y = 14000.0 + 120.0
-        ob = sk.sphere(f"north_light{k}", 3.5, (x, y, float(h_far(x, y)) + 3.0), M["far_light"], segs=8)
-        ob.visible_shadow = False
-        ob.visible_glossy = False
+# ---------------------------------------------------------------- trees
+def tree_kit(kind="all"):
+    """Meshes shared by every tree in town."""
+    T = []
+    for k, (h, sp, kids, tw) in enumerate(((9.0, 0.40, (10, 8, 7), 46), (11.5, 0.36, (12, 8, 7), 46), (7.0, 0.44, (9, 7, 7), 44))):
+        T.append((h,) + g.tree_meshes(f"tree{k}", 300 + k, height=h, spread=sp, trunk=0.019 * h, m_wood=M["bark"], m_leaf=M["leaf"], leaf=0.125, per_twig=tw, kids=kids))
+    S = []
+    for k, h in enumerate((9.0, 12.5)):
+        S.append((h,) + g.spruce_mesh(f"spruce{k}", 400 + k, h, M["bark"], M["needle"]))
+    return T, S
 
 
-def build():
-    LIGHTS.clear()
-    OBJ.clear()
-    HALOS.clear()
-    build_ground()
-    build_far()
-    build_lake()
-    build_roads()
-    build_poles()
-    build_town()
-    build_dressing()
-    build_far_lights()
+def plant(name, t, x, y, s=1.0, r=0.0, z=0.0):
+    g.instance(f"{name}_w", t[1], (x, y, z - 0.05), rot_z=r, scale=s)
+    g.instance(f"{name}_l", t[2], (x, y, z - 0.05), rot_z=r, scale=s)
+
+
+# ---------------------------------------------------------------- the range
+def _perlin(X, Y, seed):
+    """Gradient noise and its derivatives (value, d/dx, d/dy)."""
+    rs = np.random.RandomState(seed)
+    ang = rs.uniform(0, 2 * math.pi, 65536).astype(np.float32)
+    xi, yi = np.floor(X).astype(np.int64), np.floor(Y).astype(np.int64)
+    fx, fy = (X - xi).astype(np.float32), (Y - yi).astype(np.float32)
+
+    def h(a, b):
+        q = ang[((a * 73856093) ^ (b * 19349663) ^ (seed * 83492791)) & 65535]
+        return np.cos(q), np.sin(q)
+    u, v = fx * fx * fx * (fx * (fx * 6 - 15) + 10), fy * fy * fy * (fy * (fy * 6 - 15) + 10)
+    du, dv = 30 * fx * fx * (fx * (fx - 2) + 1), 30 * fy * fy * (fy * (fy - 2) + 1)
+    ga, gb, gc, gd = h(xi, yi), h(xi + 1, yi), h(xi, yi + 1), h(xi + 1, yi + 1)
+    va, vb = ga[0] * fx + ga[1] * fy, gb[0] * (fx - 1) + gb[1] * fy
+    vc, vd = gc[0] * fx + gc[1] * (fy - 1), gd[0] * (fx - 1) + gd[1] * (fy - 1)
+    k = va - vb - vc + vd
+    n = va + u * (vb - va) + v * (vc - va) + u * v * k
+    dx = ga[0] + u * (gb[0] - ga[0]) + v * (gc[0] - ga[0]) + u * v * (ga[0] - gb[0] - gc[0] + gd[0]) + du * (vb - va + v * k)
+    dy = ga[1] + u * (gb[1] - ga[1]) + v * (gc[1] - ga[1]) + u * v * (ga[1] - gb[1] - gc[1] + gd[1]) + dv * (vc - va + u * k)
+    return n, dx, dy
+
+
+def canyon_y(x):
+    """The canyon's centre line: it leaves the town straight and winds as it climbs west."""
+    t = np.maximum(-np.asarray(x, float) - 900.0, 0.0)
+    return -30.0 + 190.0 * np.sin(t / 620.0) * smooth(t / 700.0) + 110.0 * np.sin(t / 270.0 + 1.0) * smooth(t / 1200.0)
+
+
+def range_height(X, Y):
+    t = np.maximum(-X - 900.0 - 130.0 * np.sin(Y / 610.0 + 0.6) - 70.0 * np.sin(Y / 230.0), 0.0)
+    env = 1080.0 * smooth(t / 5200.0) ** 0.80 + 0.030 * t
+    env = env * (1.0 + 0.16 * np.sin(Y / 1500.0 + 0.8) + 0.09 * np.sin(Y / 720.0 + 2.0))
+    # ridged noise damped by its own slope: crests, worn flanks, spurs running down to the valley
+    h, dxs, dys, amp, frq = np.zeros_like(X), np.zeros_like(X), np.zeros_like(X), 1.0, 1 / 2100.0
+    wx, _, _ = _perlin(X / 2600.0, Y / 2600.0, 11)
+    wy, _, _ = _perlin(X / 2600.0 + 40, Y / 2600.0 + 9, 12)
+    U, W = X * 0.72 + 380.0 * wx, Y + 380.0 * wy            # stretched along x: the spurs run out toward the town
+    for o in range(8):
+        n, dx, dy = _perlin(U * frq + 17.3 * o, W * frq - 5.1 * o, 20 + o)
+        q = np.sqrt(n * n + 0.05 ** 2)
+        r = 1.0 - 2.0 * q
+        dxs, dys = dxs - 2.0 * n / q * dx * amp, dys - 2.0 * n / q * dy * amp
+        h += amp * r / (1.0 + 0.22 * (dxs * dxs + dys * dys))
+        amp *= 0.46
+        frq *= 2.03
+    h = (h - h.min()) / (h.max() - h.min())
+    body = env * (0.50 + 0.80 * h) + 70.0 * (h - 0.4) * smooth(t / 300.0)
+    # the canyon: a floor climbing gently, steep sides that open at the mouth
+    d = np.abs(Y - canyon_y(X))
+    floor = 0.030 * t + 2.0 + 620.0 * smooth((t - 3600.0) / 3600.0)      # the head of the canyon closes the view
+    wide = 46.0 + 150.0 * np.exp(-t / 420.0)
+    n2, _, _ = _perlin(X / 310.0, Y / 310.0, 40)
+    side = floor + np.maximum(d - wide, 0.0) * (0.60 + 0.22 * n2) + 26.0 * np.maximum(n2, 0) * smooth((d - wide) / 200.0)
+    k = 38.0
+    m = np.minimum(body, side)
+    body = m - k * np.log(np.exp(-(body - m) / k) + np.exp(-(side - m) / k)) + k * math.log(2.0) * np.exp(-np.abs(body - side) / k)
+    return np.where(t > 0, np.maximum(body, 0.0) * smooth(t / 160.0), 0.0)
+
+
+def wear(H, cell, drops=90000, rounds=9, steps=64, seed=3):
+    """Rain: many drops at once run downhill, cut where they speed up and drop their load where they slow."""
+    rs = np.random.RandomState(seed)
+    ny, nx = H.shape
+    H = H.astype(np.float64) / cell
+    size = nx * ny
+    for r in range(rounds):
+        px, py = rs.uniform(1, nx - 3, drops), rs.uniform(1, ny - 3, drops)
+        dx, dy, vel, water, sed = np.zeros(drops), np.zeros(drops), np.ones(drops), np.ones(drops), np.zeros(drops)
+        for s in range(steps):
+            ix, iy = px.astype(int), py.astype(int)
+            fx, fy = px - ix, py - iy
+            i0 = iy * nx + ix
+            hf = H.ravel()
+            a, b, c, d = hf[i0], hf[i0 + 1], hf[i0 + nx], hf[i0 + nx + 1]
+            gx = (b - a) * (1 - fy) + (d - c) * fy
+            gy = (c - a) * (1 - fx) + (d - b) * fx
+            h0 = a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + c * (1 - fx) * fy + d * fx * fy
+            dx, dy = dx * 0.35 - gx * 0.65, dy * 0.35 - gy * 0.65
+            l = np.hypot(dx, dy) + 1e-9
+            dx, dy = dx / l, dy / l
+            qx, qy = np.clip(px + dx, 1, nx - 3), np.clip(py + dy, 1, ny - 3)
+            jx, jy = qx.astype(int), qy.astype(int)
+            ex, ey = qx - jx, qy - jy
+            j0 = jy * nx + jx
+            h1 = hf[j0] * (1 - ex) * (1 - ey) + hf[j0 + 1] * ex * (1 - ey) + hf[j0 + nx] * (1 - ex) * ey + hf[j0 + nx + 1] * ex * ey
+            dh = h1 - h0
+            cap = np.maximum(-dh, 0.004) * vel * water * 5.0
+            dep = np.where(dh > 0, np.minimum(dh, sed), np.where(sed > cap, (sed - cap) * 0.25, -np.minimum((cap - sed) * 0.28, np.maximum(-dh, 0) * 0.9)))
+            sed = sed - dep
+            dep = dep * 0.12
+            dH = np.zeros(size)
+            for w, off in (((1 - fx) * (1 - fy), 0), (fx * (1 - fy), 1), ((1 - fx) * fy, nx), (fx * fy, nx + 1)):
+                dH += np.bincount(i0 + off, weights=dep * w, minlength=size)[:size]
+            H += np.clip(dH, -0.012, 0.010).reshape(ny, nx)
+            vel = np.sqrt(np.maximum(vel * vel - dh * 4.0, 0.0)).clip(0, 6)
+            water *= 0.985
+            px, py = qx, qy
+    return H * cell
+
+
+def slump(H, cell, limit=0.92, n=60):
+    """Scree: where a slope is steeper than `limit` the upper cell gives to the lower one."""
+    for _ in range(n):
+        D = np.zeros_like(H)
+        for ax in (0, 1):
+            d = np.diff(H, axis=ax)
+            m = np.sign(d) * np.maximum(np.abs(d) - limit * cell, 0.0) * 0.22
+            lo = [slice(None)] * 2
+            hi = [slice(None)] * 2
+            lo[ax], hi[ax] = slice(0, -1), slice(1, None)
+            D[tuple(lo)] += m
+            D[tuple(hi)] -= m
+        H = H + D
+    return H
+
+
+def _blur(H, k):
+    for ax in (0, 1):
+        c = np.cumsum(np.pad(H, [(k + 1, k) if a == ax else (0, 0) for a in (0, 1)], mode="edge"), axis=ax)
+        n = H.shape[ax]
+        a = np.take(c, np.arange(2 * k + 1, 2 * k + 1 + n), axis=ax)
+        b = np.take(c, np.arange(0, n), axis=ax)
+        H = (a - b) / (2 * k + 1)
+    return H
+
+
+def _worn(X, Y, cell, erode):
+    H = range_height(X, Y)
+    if erode:
+        H = slump(wear(slump(H, cell), cell), cell, 1.0, 20)
+    return np.maximum(H, 0.0)
+
+
+def _cached(key, funcs, make):
+    """Keep a slow height field beside the stage's renders (out/ is not in git); rebuilt when its code changes."""
+    import hashlib
+    import inspect
+    import os
+    h = hashlib.sha1((key + "".join(inspect.getsource(f) for f in funcs)).encode()).hexdigest()[:12]
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "out", "stages", "lake_town")
+    p = os.path.join(d, f"cache_range_{h}.npz")
+    if os.path.exists(p):
+        return np.load(p)["H"].astype(np.float64)
+    H = make()
+    os.makedirs(d, exist_ok=True)
+    np.savez_compressed(p, H=H.astype(np.float32))
+    return H
+
+
+def build_range(cell=15.0, y_half=4800.0, x_far=-8900.0, erode=True):
+    xs = np.arange(-820.0, x_far, -cell)
+    ys = np.arange(-y_half, y_half, cell)
+    X, Y = np.meshgrid(xs, ys)
+    H = _cached(f"range {cell} {y_half} {x_far} {erode}", (range_height, canyon_y, _perlin, wear, slump), lambda: _worn(X, Y, cell, erode))
+    B = _blur(_blur(H, 5), 5)
+    hol = np.clip((B - H) / 16.0, -1.5, 1.5) * smooth(B / 40.0)
+    fade = smooth((-X - 830.0) / 160.0)
+    H = 0.82 * H * fade - 0.35 * (1 - fade)
+    nx = len(xs)
+    I, J = np.meshgrid(np.arange(nx - 1), np.arange(len(ys) - 1))
+    a = (J * nx + I).ravel()
+    F = np.stack([a, a + nx, a + nx + 1, a + 1], 1)
+    V = np.stack([X.ravel(), Y.ravel(), H.ravel()], 1)
+    me = g.fast_mesh("range", V, F, M["range"], smooth=True)
+    at = me.attributes.new("hollow", "FLOAT", "POINT")
+    at.data.foreach_set("value", hol.ravel().astype(np.float32))
+    print(f"LAKE_TOWN range: {len(V)} points, top {H.max():.0f} m", flush=True)
+    return g.obj("range", me)
+
+
+# ---------------------------------------------------------------- the blocks around
+def near_z(x, y):
+    """The ground of a block's lawn (flat), used for everything that stands on it."""
+    return 0.0
+
+
+HOMES = [   # x, y of the front wall's middle, turn (0 faces south, pi north), design, porch lamp on (night street)
+    (27.6, 0.4, 0, 1, 1), (47.0, -0.6, 0, 3, 1), (66.0, 0.2, 0, 4, 0), (82.0, 0.0, 0, 6, 1),
+    (3.0, -35.2, 1, 2, 0), (23.5, -34.4, 1, 0, 1), (43.0, -35.0, 1, 8, 0), (61.5, -34.6, 1, 4, 1), (79.5, -35.0, 1, 6, 0),
+    (2.5, 46.0, 1, 5, 0), (23.0, 45.0, 1, 3, 0), (43.0, 46.0, 1, 7, 0), (62.0, 45.5, 1, 1, 0),
+    (-30.5, 0.2, 0, 3, 1), (-49.5, -0.4, 0, 0, 1), (-68.5, 0.3, 0, 6, 0), (-86.5, 0.0, 0, 4, 1), (-103.5, 0.2, 0, 8, 1),
+    (-30.0, -34.8, 1, 5, 1), (-49.0, -35.2, 1, 1, 0), (-68.0, -34.6, 1, 7, 1), (-87.0, -35.0, 1, 3, 1), (-104.0, -35.0, 1, 4, 0),
+    (-31.0, 45.5, 1, 2, 0), (-50.0, 46.0, 1, 0, 0), (-69.0, 45.0, 1, 8, 0), (-88.0, 46.0, 1, 5, 0)]
+HOMES += [(x - BX, y, r, (k * 3 + 1) % 9, (k * 5) % 3 != 0) for k, (x, y, r) in enumerate(
+    [(-30.0, 0.2, 0), (-50.0, -0.4, 0), (-69.0, 0.3, 0), (-88.0, 0.0, 0), (-30.0, -34.8, 1), (-50.0, -35.2, 1), (-69.0, -34.6, 1), (-88.0, -35.0, 1),
+     (-135.0, 0.2, 0), (-157.0, -0.4, 0), (-180.0, 0.3, 0), (-135.0, -34.8, 1), (-157.0, -35.2, 1), (-180.0, -34.6, 1)])]
+
+
+def build_homes(designs, kit):
+    """The neighbours, their drives, porch lamps (their own collection), street trees and yard trees."""
+    T, S = kit
+    rs = np.random.RandomState(77)
+    pave = Buf(61)
+    for k, (x, y, r, seed, on) in enumerate(HOMES):
+        D = designs[seed]
+        rot = math.pi if r else 0.0
+        with g.into("homes"):
+            ob = g.instance(f"home{k}", D["mesh"], (x, y, 0.02), rot_z=rot)
+        c, s = math.cos(rot), math.sin(rot)
+
+        def W(p):
+            return (x + p[0] * c - p[1] * s, y + p[0] * s + p[1] * c, p[2] + 0.02)
+        # the drive or a front walk down to the pavement
+        far = 10.3 if not r else 11.2
+        if D["side"]:
+            a, b = (D["x1"] + 0.6, D["x1"] + D["gw"] - 0.6) if D["side"] > 0 else (D["x0"] - D["gw"] + 0.6, D["x0"] - 0.6)
+            n = 5
+            for i in range(n):
+                y0, y1 = 0.7 - (0.7 + far + 2.9) * i / n, 0.7 - (0.7 + far + 2.9) * (i + 1) / n
+                P = [W((q[0], q[1], q[2])) for q in ((a, y1 + 0.01, -0.1), (b, y1 + 0.01, -0.1), (b, y0 - 0.01, -0.1), (a, y0 - 0.01, -0.1),
+                                                     (a, y1 + 0.01, 0.0), (b, y1 + 0.01, 0.0), (b, y0 - 0.01, 0.0), (a, y0 - 0.01, 0.0))]
+                pave.add(P, g._BOX_F)
+        lx = D["lamp"][0] - 0.78
+        for i in range(8):
+            y0, y1 = -2.6 - (far - 2.6) * i / 8, -2.6 - (far - 2.6) * (i + 1) / 8
+            P = [W(q) for q in ((lx - 0.55, y1 + 0.01, -0.1), (lx + 0.55, y1 + 0.01, -0.1), (lx + 0.55, y0 - 0.01, -0.1), (lx - 0.55, y0 - 0.01, -0.1),
+                                (lx - 0.55, y1 + 0.01, 0.0), (lx + 0.55, y1 + 0.01, 0.0), (lx + 0.55, y0 - 0.01, 0.0), (lx - 0.55, y0 - 0.01, 0.0))]
+            pave.add(P, g._BOX_F)
+        if on:
+            with g.into("home_lamps"):
+                p = W(D["lamp"])
+                gl = sk.sphere(f"home_lamp{k}", 0.075, p, M["porch_glass"], segs=16)
+                gl.visible_shadow = False
+                q = W((D["lamp"][0], D["lamp"][1] - 0.12, D["lamp"][2]))
+                d = math.hypot(p[0] - 46, p[1] + 18)
+                if d < 175:
+                    g.light(f"home_light{k}", "POINT", q, 78.0, mt.PORCH, "homes", size=0.06, falloff=1.2)
+                g.halo(f"home_halo{k}", q, 0.45, M["halo_porch"])
+    with g.into("homes"):
+        pave.obj("home_paving", M["kerb"])
+    # trees: along the planting strips, and in the yards
+    with g.into("trees"):
+        k = 0
+        for x, y, t, sc in ((21.0, -12.4, 0, 0.9), (37.5, -12.3, 1, 0.78), (56.5, -12.45, 2, 1.05), (74.0, -12.4, 0, 0.95),
+                            (13.0, -22.1, 2, 0.95), (-6.5, -22.0, 0, 0.85), (71.0, -22.0, 0, 0.8),
+                            (-24.0, -12.4, 0, 0.92), (-41.0, -12.3, 2, 1.1), (-58.0, -12.4, 1, 0.8), (-77.0, -12.4, 0, 1.0), (-96.0, -12.4, 2, 1.1),
+                            (-27.0, -22.0, 2, 1.0), (-46.0, -22.0, 0, 0.9), (-66.0, -22.1, 1, 0.75), (-85.0, -22.0, 2, 1.05),
+                            (-130.0, -12.4, 0, 1.0), (-150.0, -12.4, 1, 0.9), (-175.0, -12.4, 2, 1.1), (-140.0, -22.0, 1, 0.85), (-165.0, -22.0, 0, 1.0),
+                            (-21.8, 12.0, 1, 0.75), (-21.9, 30.0, 0, 0.9), (-5.9 - 3.4, 26.0, 2, 1.0)):
+            plant(f"tree{k}", T[t], x, y, sc, rs.uniform(0, 6.28))
+            k += 1
+        for x, y, t, sc in ((16.6, 9.5, 1, 0.92), (21.5, 17.0, 0, 1.15), (6.0, 24.0, 1, 1.05), (-3.0, 27.0, 0, 1.1), (33.0, 16.0, 2, 1.3), (52.0, 15.0, 1, 1.0),
+                            (72.0, 14.0, 0, 1.1), (12.0, 33.0, 2, 1.2), (30.0, 30.0, 0, 1.2), (49.0, 31.0, 1, 1.0), (-40.0, 14.0, 1, 1.0), (-59.0, 13.0, 0, 1.2),
+                            (-78.0, 15.0, 2, 1.4), (-95.0, 13.0, 1, 1.1), (-25.0, 17.0, 2, 1.3), (-36.0, 28.0, 0, 1.2), (-60.0, 30.0, 1, 1.1), (-14.0 - 12, 38.0, 2, 1.2),
+                            (13.0, -48.0, 1, 1.1), (33.0, -47.0, 0, 1.2), (52.0, -49.0, 2, 1.4), (-10.0 - 14, -47.0, 0, 1.2), (-40.0, -48.0, 1, 1.1), (-60.0, -47.0, 2, 1.4), (-80.0, -49.0, 0, 1.2)):
+            plant(f"tree{k}", T[t], x, y, sc, rs.uniform(0, 6.28))
+            k += 1
+        for x, y, t, sc in ((-9.6, 13.5, 0, 0.95), (-26.5, 9.0, 1, 0.9), (37.0, 6.0, 1, 0.82), (57.0, 9.0, 0, 1.05), (92.0, 5.0, 1, 1.0), (-58.5, 5.0, 1, 1.0), (-96.0, 3.0, 0, 1.0),
+                            (-78.0, -41.0, 1, 1.05), (-39.0, -40.0, 0, 1.0), (33.5, -39.0, 0, 1.0), (-128.0, 6.0, 1, 1.1), (-170.0, 5.0, 0, 1.2), (-150.0, -42.0, 1, 1.1)):
+            plant(f"spruce{k}", S[t], x, y, sc, rs.uniform(0, 6.28))
+            k += 1
+
+
+def build_poles():
+    """Wooden poles along the south strip with their wires, one lamp standard at the corner and more down the street."""
+    with g.into("poles"):
+        prev = None
+        for k, x in enumerate((-24.5, -62.0, -101.0, -142.0, -183.0)):
+            pts = pole(f"pole{k}", x, -21.95, 9.4)
+            rot = [(x, -21.95 + (p[0] - x), p[2]) for p in pts]          # the arms stand across the street line
+            for ob in list(bpy.data.objects):
+                if ob.name.startswith(f"pole{k}") and "wire" not in ob.name and not ob.get("turned"):
+                    ob["turned"] = True
+                    me = ob.data
+                    for v in me.vertices:
+                        a, b = v.co.x - x, v.co.y + 21.95
+                        v.co.x, v.co.y = x - b, -21.95 + a
+            if prev is not None:
+                for q, (a, b) in enumerate(zip(prev, rot)):
+                    g.curve(f"wire{k}_{q}", g.span(a, b, 0.75 if q < 3 else 1.0), 0.009 if q < 3 else 0.016, M["wire"], res=1)
+            prev = rot
+    with g.into("lamps"):
+        for k, (x, y, d, h) in enumerate(((-9.05, -12.3, (-0.55, -0.83), 7.4), (12.6, -12.35, (0, -1), 7.4), (-60.0 - 6, -12.35, (0, -1), 7.4),
+                                          (-109.5 - 9, -22.0, (0, 1), 7.4), (-160.0, -12.35, (0, -1), 7.4))):
+            street_lamp(f"slamp{k}", x, y, d, h)
+
+
+def parked(cars):
+    """Cars at the kerbs of the front street and in drives, dark, lamps off (positions on the parking side)."""
+    with g.into("parked"):
+        for nm, kind, paint, x, y, hd, z in (("pk1", "sedan", "car_paint_a", 24.6, -14.55, 180.6, -0.12), ("pk2", "hatch", "car_paint_d", -4.5, -14.5, 179.4, -0.12),
+                                             ("pk3", "suv", "car_paint_c", -24.8, -14.6, 180.4, -0.12), ("pk4", "sedan", "car_paint_b", -44.0, -14.5, 180.0, -0.12),
+                                             ("pk5", "hatch", "car_paint_c", -33.0, -19.9, 0.3, -0.12), ("pk6", "sedan", "car_paint_d", -73.0, -14.6, 180.0, -0.12),
+                                             ("pk7", "suv", "car_paint_a", 12.0, -19.9, -0.4, -0.12)):
+            h = cars.vehicle(nm, kind, M[paint])
+            cars.place(h, x, y, hd, lambda a, b, zz=z: zz)

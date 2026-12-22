@@ -14,6 +14,7 @@ from mathutils import Matrix, Vector
 
 import setkit as sk
 import map_table_mats as mt
+import map_table_print as mp
 
 TOP = 0.76                          # table top surface
 TL, TW, TT = 2.4, 1.3, 0.045        # table length (x), depth (y), top thickness
@@ -30,8 +31,10 @@ PINS = {"utah": (0.62, 0.62), "oregon": (0.18, 0.30)}   # sheet fractions (u fro
 PIN_LEAN = 4.0                      # degrees: each pin leans toward the other, pulled by the string
 SHAFT_R, HEAD_R, HEAD_H = 0.00035, 0.005, 0.0155         # pin shaft radius, head radius (a 10 mm round-head map
                                                          # tack), head centre above paper
-PAPER_RGB = (0.66, 0.64, 0.60)      # matt, slightly warm, darker than the thread so the thread's lit top reads
-STRING_RGB = (0.90, 0.89, 0.86)
+PAPER_RGB = (0.78, 0.71, 0.56)      # cream map paper gone a little yellow; most of it is under ink
+STRING_RGB = (0.90, 0.86, 0.76)     # two plies of undyed cotton ...
+STRING_RED = (0.56, 0.018, 0.022)   # ... and one dyed red
+GLOW = 2.1                          # the span's emission: low enough that AgX keeps it deep orange, not peach
 STRING_H = 0.006                    # the taut span's axis above the paper
 STRING_PITCH = 0.0026               # 3-ply twist length
 PLY_OFF, PLY_R = 0.00022, 0.00024   # ply centre offset and ply radius: a thread 0.92 mm across
@@ -106,23 +109,24 @@ def materials():
     holes = [frac_to_sheet(*uv) for uv in PINS.values()]
     M.update(
         wood=mt.worn_wood("table wood", TW / 4, -TW / 2, rings=((0.86, 0.36, 0.041), (-0.88, -0.44, 0.039)),
-                          front_y=-TW / 2, light=(0.12, 0.076, 0.045), dark=(0.042, 0.026, 0.015), ring_contrast=0.6),
-        leg=mt.worn_wood("table leg wood", 0.08, -0.04, rough=0.55),
-        floor=mt.matte("floor", (0.018, 0.017, 0.016), 0.75),
+                          front_y=-TW / 2, light=(0.235, 0.110, 0.048), dark=(0.066, 0.026, 0.011), ring_contrast=0.6),
+        leg=mt.worn_wood("table leg wood", 0.08, -0.04, rough=0.55, light=(0.16, 0.070, 0.030), dark=(0.05, 0.020, 0.009)),
+        floor=mt.matte("floor", (0.075, 0.034, 0.018), 0.65),
         wall=mt.plaster("wall plaster"),
-        frame=mt.enamel("window frame paint", (0.05, 0.05, 0.052), 0.5),
-        slat=mt.matte("blind slats", (0.30, 0.30, 0.29), 0.6),
+        frame=mt.enamel("window frame paint", (0.30, 0.26, 0.19), 0.5),
+        slat=mt.matte("blind slats", (0.42, 0.30, 0.16), 0.6),
         night=mt.glow("night outside", mt.NIGHT, 0.32),
-        paper=mt.map_paper("map paper", SHEET_W, SHEET_H, FOLDS_X, FOLDS_Y, holes, rgb=PAPER_RGB),
+        paper=mt.map_paper("map paper", SHEET_W, SHEET_H, FOLDS_X, FOLDS_Y, holes, rgb=PAPER_RGB,
+                           prints=[mp.image(f"map print {k}", a) for k, a in zip("AB", mp.fields(SHEET_W, SHEET_H, {k: frac_to_sheet(*uv) for k, uv in PINS.items()}))]),
         board=mt.pinboard("pinboard"),
-        steel=mt.steel("pin steel"),
-        head=mt.pin_head("pin head"),
+        steel=mt.brass("pin brass shaft", rough=0.2),
+        head=mt.brass("pin brass head"),
         spool=mt.pale_wood("spool wood"),
-        lamp_out=mt.enamel("lamp enamel", (0.028, 0.03, 0.033), 0.36),
-        lamp_in=mt.enamel("lamp reflector", (0.62, 0.62, 0.60), 0.28),
-        lamp_metal=mt.steel("lamp joints", (0.4, 0.41, 0.42), 0.3),
-        bulb=mt.glow("lamp bulb", mt.COLD, 30.0),
-        pencil=mt.lacquer("pencil lacquer", (0.035, 0.037, 0.04)),
+        lamp_out=mt.enamel("lamp enamel", (0.012, 0.085, 0.050), 0.32),
+        lamp_in=mt.enamel("lamp reflector", (0.74, 0.68, 0.55), 0.28),
+        lamp_metal=mt.brass("lamp joints"),
+        bulb=mt.glow("lamp bulb", mt.LAMP, 30.0),
+        pencil=mt.lacquer("pencil lacquer", (0.42, 0.016, 0.022)),
         pencil_wood=mt.pale_wood("pencil wood", (0.42, 0.32, 0.21), 0.7),
         graphite=mt.steel("graphite", (0.06, 0.06, 0.065), 0.45),
         flag=mt.matte("black flag", (0.01, 0.01, 0.01), 0.9),
@@ -443,10 +447,11 @@ def arc_lengths(pts):
     return out
 
 
-def ply_mesh(name, pts, m, seed=1, fray=(True, True), ring=8, span_s=None, m_span=None):
+def ply_mesh(name, pts, m, seed=1, fray=(True, True), ring=8, span_s=None, m_span=None, m_red=None, m_red_span=None):
     """Three twisted plies along a polyline (parallel-transport frames), each a tube with UVs (u: metres along the
     thread, v: round the ply) for the fibre texture; the plies open out and thin at a cut end. With span_s=(s0, s1)
-    (metres along the thread) the faces of that stretch take a second material slot, m_span (the dial's)."""
+    (metres along the thread) the faces of that stretch take a second material slot, m_span (the dial's). With m_red one
+    ply of the three is dyed (slots 2 and 3: its ends and its span)."""
     pts = _resample(pts, 0.00022)
     n = len(pts)
     tang = [(pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized() for i in range(n)]
@@ -482,15 +487,18 @@ def ply_mesh(name, pts, m, seed=1, fray=(True, True), ring=8, span_s=None, m_spa
             for j in range(ring):
                 j2 = (j + 1) % ring
                 f = bm.faces.new((rings[i][j], rings[i][j2], rings[i + 1][j2], rings[i + 1][j]))
-                f.material_index = idx
+                f.material_index = idx + (2 if k == 0 and m_red is not None else 0)
                 for loop, (uu, vv) in zip(f.loops, ((s_acc[i], j / ring), (s_acc[i], (j + 1) / ring),
                                                     (s_acc[i + 1], (j + 1) / ring), (s_acc[i + 1], j / ring))):
                     loop[uvl].uv = (uu, vv)
         for cap in (rings[0], rings[-1][::-1]):
-            bm.faces.new(cap)
+            bm.faces.new(cap).material_index = 2 if k == 0 and m_red is not None else 0
     ob = mesh_obj(name, bm, m)
-    if span_s is not None:
-        ob.data.materials.append(m_span)
+    if span_s is not None or m_red is not None:
+        ob.data.materials.append(m_span or m)
+    if m_red is not None:
+        ob.data.materials.append(m_red)
+        ob.data.materials.append(m_red_span or m_red)
     return ob
 
 
@@ -522,25 +530,28 @@ def fuzz(name, pts, m, count, seed=7):
 
 
 def string(state):
-    """The thread between the pins. state 'cold': plain off-white cotton. 'amber': the taut span alone (never the
-    turns, hitches or tails) takes an emissive core of the film's AMBER, and a thin amber line light just under the
-    span draws a faint warm line on the paper beneath it (the thread's own glow, sampled cheaply)."""
+    """The thread between the pins. state 'cold': red-and-white twist (one dyed ply of three), unlit. 'amber': the taut
+    span alone (never the turns, hitches or tails) glows the film's reserved orange, and a thin line light just under
+    the span lays that glow on the paper beneath it (the thread's own light, sampled cheaply)."""
     pts, (i0, i1), (a, b) = string_path()
     sl = arc_lengths(pts)
     span_s = (sl[i0], sl[i1])
     M["string_cold"] = mt.cotton("cotton string cold", rgb=STRING_RGB)
-    M["string_amber"] = mt.cotton("cotton string amber", rgb=STRING_RGB, glow=5.0, span=span_s)
-    M["fuzz_amber"] = mt.cotton("cotton fuzz amber", rgb=STRING_RGB, glow=1.6)
+    M["string_amber"] = mt.cotton("cotton string amber", rgb=STRING_RGB, glow=GLOW, span=span_s)
+    M["red_cold"] = mt.cotton("cotton string red", rgb=STRING_RED)
+    M["red_amber"] = mt.cotton("cotton string red amber", rgb=STRING_RED, glow=GLOW * 0.62, span=span_s)
+    M["fuzz_amber"] = mt.cotton("cotton fuzz amber", rgb=STRING_RGB, glow=GLOW * 0.4)
     M["fuzz_cold"] = M["string_cold"]
     M["string"] = M["string_" + state]
-    thread = ply_mesh("map_string", pts, M["string_cold"], fray=(True, True), span_s=span_s, m_span=M["string"])
+    thread = ply_mesh("map_string", pts, M["string_cold"], fray=(True, True), span_s=span_s, m_span=M["string"],
+                      m_red=M["red_cold"], m_red_span=M["red_" + state])
     fz_span = fuzz("map_string_fuzz", pts[i0:i1 + 1], M["fuzz_" + state], 1500)
     fz_ends = [fuzz("map_string_fuzz_utah", pts[:i0 + 1], M["string_cold"], 70, seed=11),
                fuzz("map_string_fuzz_oregon", pts[i1:], M["string_cold"], 60, seed=13)]
     mid = (a + b) / 2
     ln = (b - a).length
-    li = sk.area_light("string_line_light", tuple(mid - Vector((0, 0, THREAD_R + 0.0004))), (ln * 0.97, 0.0009), 0.005,
-                       mt.AMBER, spread_deg=40)
+    li = sk.area_light("string_line_light", tuple(mid - Vector((0, 0, THREAD_R + 0.0004))), (ln * 0.97, 0.0009), 0.030,
+                       mt.AMBER, spread_deg=120)
     li.rotation_euler = (0.0, 0.0, math.atan2((b - a).y, (b - a).x))
     li.visible_camera = False
     li.visible_glossy = False
@@ -557,6 +568,7 @@ def set_string(state):
     cold and an amber frame of one camera register to the pixel)."""
     M["string"] = M["string_" + state]
     OBJ["string"].data.materials[1] = M["string"]
+    OBJ["string"].data.materials[3] = M["red_" + state]
     fz = OBJ["fuzz"]
     fz.data.materials.clear()
     fz.data.materials.append(M["fuzz_" + state])
@@ -581,8 +593,10 @@ LAMP_MARKS = {
     # black flag below the shade's lip (a horizontal card, out of frame) cuts the light steeper than about 33
     # degrees, so the paper within about 39 cm of the lamp (the foreground nearest the lens) falls off into shadow
     # while the pins and the thread stay lit; the window-side wash (rim) is up for this set-up
-    "string_low": dict(base=(-0.16, -0.555), head=(-0.06, -0.50, TOP + 0.24), aim=(-0.07, 0.0, TOP), energy=30.0,
-                       cone=70.0, blend=0.5, glow=0.4, rim=25.0, soft=0.008,
+    # in colour: the foreground the flag shades is lit blue by the window (room_bounce, room_rim), so the frame holds
+    # the lamp's gold and the night's blue
+    "string_low": dict(base=(-0.16, -0.555), head=(-0.06, -0.50, TOP + 0.24), aim=(-0.07, 0.0, TOP), energy=40.0,
+                       cone=78.0, blend=0.6, glow=0.4, rim=60.0, bounce=26.0, soft=0.018,
                        flag=dict(drop=0.125, near=0.10, far=0.192, width=0.30, az=64.0)),
 }
 
@@ -632,14 +646,14 @@ def lamp(mark="sheet"):
     bulb.visible_diffuse = False
     obs.append(bulb)
     li = bpy.data.lights.new("lamp_spot", "SPOT")
-    li.energy, li.color = mk["energy"], mt.COLD
+    li.energy, li.color = mk["energy"], mt.LAMP
     li.spot_size, li.spot_blend = math.radians(mk["cone"]), mk["blend"]
     li.shadow_soft_size = mk.get("soft", 0.016)          # a smaller bulb gives the flag a harder cut
     spot = bpy.data.objects.new("lamp_spot", li)
     bpy.context.scene.collection.objects.link(spot)
     spot.matrix_world = Matrix.Translation(bulb_at + axis * 0.004) @ axis.to_track_quat("-Z", "Y").to_matrix().to_4x4()
     pl = bpy.data.lights.new("lamp_glow", "POINT")
-    pl.energy, pl.color, pl.shadow_soft_size = mk.get("glow", 0.6), mt.COLD, 0.01
+    pl.energy, pl.color, pl.shadow_soft_size = mk.get("glow", 0.6), mt.LAMP, 0.01
     gl = bpy.data.objects.new("lamp_glow", pl)
     bpy.context.scene.collection.objects.link(gl)
     gl.location = bulb_at + axis * 0.01
@@ -655,15 +669,17 @@ def lamp(mark="sheet"):
         obs.append(card)
     if OBJ.get("rim") is not None:
         OBJ["rim"].data.energy = mk.get("rim", 4.0)
+    if OBJ.get("bounce") is not None:
+        OBJ["bounce"].data.energy = mk.get("bounce", 9.0)
     OBJ.update(lamp=obs, lamp_spot=spot, lamp_glow=gl, lamp_bulb=bulb, lamp_all=obs + [spot, gl], lamp_mark=mark)
     bpy.context.view_layer.update()
     return obs
 
 
-def room_bounce(power=5.0):
-    """The lamp's light coming back off a dark ceiling: a broad, weak panel high over the table that only diffuse
-    rays see, so the table beyond the pool and the walls stay deep but readable shadow."""
-    li = sk.area_light("room_bounce", (0.1, 0.1, TOP + 1.7), (2.6, 1.8), power, (0.84, 0.9, 1.0), spread_deg=170)
+def room_bounce(power=9.0):
+    """The night in the room: a broad, weak, blue panel high over the table that only diffuse rays see, so the table
+    beyond the pool and the walls stay deep but readable blue shade."""
+    li = sk.area_light("room_bounce", (0.1, 0.1, TOP + 1.7), (2.6, 1.8), power, mt.NIGHT, spread_deg=170)
     li.visible_camera = False
     li.visible_glossy = False
     li.visible_transmission = False
@@ -673,18 +689,26 @@ def room_bounce(power=5.0):
 
 
 def room_rim(power=4.0):
-    """The window's cold light inside the room: a soft panel just inside the west window, turned toward the north
+    """The window's blue light inside the room: a soft panel just inside the west window, turned toward the north
     wall and the table's far edge, so the room string_low sees beyond the paper (the far wall, the table's edge
     and the floor) grades to a deep but readable cold grey instead of black, falling off away from the window. Its
     power is set per camera by the lamp mark (strong for string_low, a whisper for the sheet). Not seen by the
     camera."""
     W = WINDOW
     at = (W["x"] + 0.15, (W["y0"] + W["y1"]) / 2 + 0.05, W["z0"] + 0.45)
-    li = sk.area_light("room_rim", at, (0.9, 0.9), power, (0.6, 0.7, 0.9), spread_deg=160)
+    li = sk.area_light("room_rim", at, (0.9, 0.9), power, mt.NIGHT, spread_deg=160)
     li.rotation_euler = aim_rot(at, (-0.95, 1.55, 0.85))
     li.visible_camera = False
     li.visible_transmission = False
     OBJ["rim"] = li
+    # a second lamp somewhere north-east in the room, never seen: a warm stain on the far wall and along the table's
+    # far edge, so the dark over the map runs from blue at the window to gold at the right
+    w = sk.area_light("room_glow", (-0.55, 1.35, 0.95), (0.35, 0.35), 5.0, mt.LAMP, spread_deg=150)
+    w.rotation_euler = aim_rot((-0.55, 1.35, 0.95), (-1.35, 1.75, 1.15))
+    w.visible_camera = False
+    w.visible_transmission = False
+    w.visible_volume_scatter = False
+    OBJ["room_glow"] = w
     return li
 
 
@@ -698,7 +722,7 @@ def spool(x, y, turn):
         f = sk.cyl("spool_flange", 0.024, 0.005, (x, y, TOP + z), m["spool"], verts=48)
         bevelled(f, 0.0012, 2, 30)
         obs.append(f)
-    wound = sk.cyl("spool_wound", 0.0195, 0.04, (x, y, TOP + 0.025), mt.wound("wound string"), verts=64)
+    wound = sk.cyl("spool_wound", 0.0195, 0.04, (x, y, TOP + 0.025), mt.wound("wound string", (0.80, 0.42, 0.36)), verts=64)
     obs.append(wound)
     hole = sk.cyl("spool_hole", 0.0042, 0.0505, (x, y, TOP + 0.025), mt.matte("spool hole", (0.01, 0.009, 0.008), 0.9))
     obs.append(hole)
@@ -711,7 +735,7 @@ def spool(x, y, turn):
     p3 = Vector((x, y, TOP + rz)) + d * 0.075 + side * 0.022
     pts = _bezier(p0, p0 + d * 0.01 - Vector((0, 0, 0.02)), p3 - d * 0.03 - side * 0.02, p3, 120)
     pts = [Vector((p.x, p.y, max(p.z, TOP + rz))) for p in pts]
-    obs.append(ply_mesh("spool_end", pts, M["string_cold"], seed=3, fray=(False, True)))   # never the signal
+    obs.append(ply_mesh("spool_end", pts, M["string_cold"], seed=3, fray=(False, True), m_red=M["red_cold"]))   # never the signal
     return obs
 
 
@@ -780,7 +804,7 @@ def _pencil_tilt(turn=196.0, L=0.148, af=0.0036):
 
 
 def haze(density=0.006):
-    hz = sk.haze((4.3, 3.5, 2.3), (-0.05, -0.2, 1.16), density, colour=(0.86, 0.9, 0.95))
+    hz = sk.haze((4.3, 3.5, 2.3), (-0.05, -0.2, 1.16), density, colour=(0.80, 0.86, 1.0))
     hz.name = "room_air"
     hz.visible_shadow = False
     OBJ["haze"] = hz

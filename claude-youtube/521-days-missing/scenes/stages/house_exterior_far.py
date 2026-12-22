@@ -1,7 +1,7 @@
 """The valley round the house: three ridge layers of low bare hills, and what the long lens (road_far) looks across.
 
 Hills: three separate rings of ridges round the lot, their crests about 2, 6 and 12-15 km from the road_far lens,
-each with its own skyline and its own aerial haze (camera rays mix toward the night fog colour: the near ridge
+each with its own skyline and its own aerial haze (camera rays mix toward that layer's air colour: the near ridge
 0.3 at the crest to 0.6 at its foot, the middle 0.55-0.78, the far 0.78-0.9), so a long lens sees three layers
 stepping paler behind each other. The near ring opens toward the south-south-west: that is the valley the road_far
 camera looks up. The rings' bases sit under the valley floor.
@@ -125,12 +125,9 @@ def _shape(k, r, j):
     return c * sh
 
 
-HAZE_RGB = {"night": (0.1, 0.115, 0.145), "afternoon": (1.55, 1.6, 1.66)}   # the sky just above the hills
-
-
-def hills_layers(time="night"):
-    rgb_fog = HAZE_RGB[time]
-    base_rgb = (0.035, 0.035, 0.034) if time == "night" else (0.16, 0.155, 0.145)
+def hills_layers():
+    """The three rings. Each carries its own share of air; mt.set_time() gives each layer's air its colour (violet near,
+    blue and paler behind)."""
     N = veg.Noise2(77)
     obs = []
     for k, (r0, rc, r1, hmin, hmax, back, seed, opens, k_top, k_foot) in enumerate(LAYERS):
@@ -149,8 +146,8 @@ def hills_layers(time="night"):
         a = i * NA + j
         b = i * NA + (j + 1) % NA
         quads = np.stack([a, b, b + NA, a + NA], -1).reshape(-1, 4)
-        m = mt.hills(f"hills {k}", base_rgb)
-        mt.hills_haze(m, rgb_fog, k_top, k_foot, BASE + 0.05 * hmax, BASE + 0.9 * hmax)
+        m = mt.hills(f"hills {k}", mt.HILL)
+        mt.hills_haze(m, (0.0, 0.0, 0.0), k_top, k_foot, BASE + 0.05 * hmax, BASE + 0.9 * hmax)
         M[f"hills{k}"] = m
         obs.append(veg.mesh(f"hills_{k}", V, [quads], m))
     return obs
@@ -230,7 +227,9 @@ def valley(st):
     w = np.clip(rng.lognormal(math.log(0.5), 0.35, m), 0.3, 1.2)
     h = w * rng.uniform(0.55, 0.85, m)
     z = st.ground_z(x, y)
-    veg.shrubs("sage_valley", np.column_stack([x, y, z, w, h]), M["sage_far"], seed=5, lumps=(3, 5), sub=1)
+    gold = (N.fbm(x / 40.0 + 60.0, y / 40.0, 3) > 0.56) & (rng.uniform(size=m) < 0.65)      # rabbitbrush, in drifts
+    for nm, sel, mm, sd in (("sage_valley", ~gold, "sage_far", 5), ("rabbit_valley", gold, "rabbit_far", 15)):
+        veg.shrubs(nm, np.column_stack([x, y, z, w, h])[sel], M[mm], seed=sd, lumps=(3, 5), sub=1)
     print(f"HOUSE far: {m} valley sage", flush=True)
 
     # junipers: only on the near ridge, in and around the view, thicker in the draws (noise)
@@ -368,10 +367,12 @@ def scrub(st):
     x, y = veg.scatter(rng, (-240.0, 240.0, -220.0, 250.0), 0.075, mask)
     n = len(x)
     w = np.clip(rng.lognormal(math.log(0.5), 0.36, n), 0.3, 1.2)
-    veg.shrubs("scrub_lot", np.column_stack([x, y, st.ground_z(x, y), w, w * rng.uniform(0.6, 0.95, n)]), M["sage_far"],
-               seed=8, lumps=(3, 6), sub=1)
+    P = np.column_stack([x, y, st.ground_z(x, y), w, w * rng.uniform(0.6, 0.95, n)])
+    gold = (N.fbm(x / 18.0 + 60.0, y / 18.0, 3) > 0.55) & (rng.uniform(size=n) < 0.7)
+    veg.shrubs("scrub_lot", P[~gold], M["sage_far"], seed=8, lumps=(3, 6), sub=1)
+    veg.shrubs("scrub_rabbit", P[gold], M["rabbit_far"], seed=18, lumps=(4, 7), sub=1)
     # bunchgrass between them, nearer the lot only (the high camera)
-    gx, gy = veg.scatter(rng, (-90.0, 90.0, -70.0, 110.0), 0.6,
+    gx, gy = veg.scatter(rng, (-90.0, 90.0, -70.0, 110.0), 0.9,
                          lambda x, y: mask(x, y) * veg.smooth(110.0, 50.0, np.hypot(x, y - 16.0)))
     veg.bunchgrass("grass_scrub", np.column_stack([gx, gy, st.ground_z(gx, gy) - 0.01]), M["grass"], blades=(25, 50),
                    seed=19)

@@ -2,44 +2,47 @@
 Oregon"; Ch 08 last line 08.09 "That afternoon, officers went to Huntington, Oregon"; Ch 09 The Rescue, 09.03 the
 separate traffic stop).
 
-A dead-straight two-lane highway across the high desert of eastern Oregon: worn chip seal (aggregate, newer-seal
-patches, dark wheel tracks, tar snakes) with a faded near-neutral dashed centre line and white edge lines, gravel
-shoulders, white delineator posts with blank reflectors, a barbed-wire right-of-way fence on steel T-posts, a wooden
-pole line, sagebrush and dry bunchgrass to the far rims, three hazed bands of hills, a huge sky. Vehicles are generic
-(no make, no badge, no insignia, blank plates): a dark utility vehicle, a marked patrol sedan and a marked patrol
-utility whose light bars burn cold white and blue (never red). Tail, brake and marker lenses are dark smoked glass by
-day; lit at night they are near neutral. No amber and no red anywhere in this stage, no text, no people (`cast` is
-ignored).
+A dead-straight two-lane highway across the high desert of eastern Oregon: blue-black worn chip seal (aggregate,
+newer-seal patches, dark wheel tracks, tar snakes) with a yellow centre line and cream edge lines, red-brown gravel
+shoulders, delineator posts with blank reflectors, a barbed-wire right-of-way fence on green steel T-posts, a wooden
+pole line, ochre soil under silver-green sagebrush, gold bunchgrass and rabbitbrush in old-gold flower to the far
+rims, three bands of red-brown hills going violet with distance, a huge sky. Vehicles are generic (no make, no badge,
+no insignia, no livery, blank plates): a bottle-green utility vehicle, a cream patrol sedan and a deep-blue patrol
+utility. Their light bars are dark: red lenses over the driver's end, blue over the other, unlit. No signal orange in
+this stage, no text, no people (`cast` is ignored).
 
 Dial (environment): TIME = night | afternoon | stop. Unset, each camera renders in its own time (below). Set, every
 camera renders at that time (for registered pairs: the camera, lens and seed stay fixed; only the light and the
 vehicles change).
-  night      clear, a low cold moon ahead-left; one dark vehicle 450 m ahead going away: two small dull tail lamps
-             with a faint pool on the road behind them, its headlights lighting the road beyond it
-             ('the vehicle continued toward Oregon')
-  afternoon  a thin grey overcast with the low sun behind it ahead-left; two patrol vehicles (a sedan and a utility,
-             their bars in opposite flash phases) driving toward the horizon
+  night      a blue night, stars, a low moon ahead-left raking the road, violet hills; one dark vehicle well ahead going
+             away: a pair of red tail lamps with their glow running back along the road, its headlights on the road
+             beyond it ('the vehicle continued toward Oregon')
+  afternoon  a low warm sun over the left verge and blue shade, the sky blue into gold; two patrol vehicles (a sedan
+             and a utility) driving toward the horizon
   stop       the same afternoon elsewhere on the road: the dark vehicle pulled onto the gravel shoulder, a patrol sedan
-             stopped behind it (offset toward the road, the usual stop position), light bar lit and spilling on its
-             roof, doors closed, nobody
+             stopped behind it (offset toward the road, the usual stop position), doors closed, nobody
+
+The stop carries a word as solid letters standing across the shoulder and the near lane (house_exterior_word.py):
+ONTARIO, OREGON. WORD=on (default off) with the camera stop, or the camera name stop_word, stands it there; nothing
+else changes, so the edit can wipe from the plate to its word.
 
 Cameras (beat):
-  night_away    ch02 02.08 (TIME=night): low on the centre line, 50 mm; the tail lamps small in the dark at the
-                vanishing point, the far hills a silhouette against the horizon glow
+  night_away    ch02 02.08 (TIME=night): low on the centre line, 50 mm; the red tail lamps near the vanishing
+                point, the far hills violet against the horizon
   day_response  ch01 01.05 flash-forward, ch08 08.09 (TIME=afternoon): low behind the two patrol vehicles heading for
                 the horizon, back-lit; the shot plan crops the rear car's light bar from this plate (01-21)
   day_side      ch08-09 (TIME=afternoon): 85 mm at f/2.8 from 54 m out in the sagebrush; the two vehicles (sedan
                 leading, utility behind) pass behind the T-posts of the near fence 32 m off, the sage tops soft across
                 their wheels, the hills a thin band above them
   stop          ch09 09.03 (TIME=stop): from the opposite gravel shoulder, 40 mm at eye height; the lanes lead to the
-                pair on the right third, horizon on the upper third (room in the sky for the ONTARIO, OREGON super)
+                pair on the right third, horizon on the upper third
   stop_bar      ch09 09.03 (TIME=stop): close on the patrol car's light bar (upper third) and its windscreen; nobody
 
     <bpy python> -I scenes/shoot.py -- desert_road <cam|a,b|all> out.png [--res 1280x720 --spp 64]
 
 Files: desert_road_set.py (terrain, road, fence, delineators, pole line, hills, sage and grass by geometry nodes),
 desert_road_cars.py (the vehicles, lamps and light bar), desert_road_mats.py (materials, the aerial perspective,
-the night and overcast skies, the per-time albedo dial). A wrapper on setkit.render sets each camera's time,
+the per-time dials), house_exterior_sky.py (the sky). A wrapper on setkit.render sets each camera's time,
 vehicles, lamps, air, sky, sun or moon, soil and road albedo, lens shift and a light glare on the lamps before it
 renders.
 """
@@ -58,14 +61,15 @@ import setkit as sk  # noqa: E402
 import desert_road_mats as mt  # noqa: E402
 import desert_road_set as st  # noqa: E402
 import desert_road_cars as cars  # noqa: E402
+import house_exterior_word as word  # noqa: E402
 
 TIMES = ("night", "afternoon", "stop")
 _ENV_TIME = os.environ.get("TIME", "").strip().lower() or None
 if _ENV_TIME is not None and _ENV_TIME not in TIMES:
     raise ValueError(f"desert_road: TIME must be one of {TIMES}, not {_ENV_TIME!r}")
 
-EXPOSURE = -1.0
-EXPOSURE_BY_TIME = {"night": -0.35, "afternoon": -1.35, "stop": -1.35}
+EXPOSURE = 0.0                  # every light, sky and pigment is set for an exposure of 0
+EXPOSURE_BY_TIME = {"night": 0.0, "afternoon": 0.0, "stop": 0.0}
 
 
 def _gz(x, y):
@@ -73,7 +77,7 @@ def _gz(x, y):
 
 
 # vehicle placements (x, y, heading degrees); the road runs up +Y, the right lane is centred on x = 1.85
-NIGHT_CAR = (1.85, 450.0, 90.0)
+NIGHT_CAR = (1.85, 175.0, 90.0)
 PATROL_RESPONSE = ((1.82, 26.0, 90.4), (1.95, 76.0, 89.6))
 PATROL_SIDE = ((1.85, 323.0, 90.3), (1.9, 311.5, 89.7))
 STOP_PATROL = (4.42, 520.0, 93.5)
@@ -95,6 +99,9 @@ CAMERAS = {
     "stop_bar": dict(loc=(2.3, 526.6, 1.95), aim=(4.4, 519.75, 1.62), lens=85, shift_y=-0.112, focus="patrol_s_barlens",
                      fstop=2.8, clip_end=40000.0, time="stop", beat="ch09 09.03", exposure=EXPOSURE_BY_TIME["stop"]),
 }
+
+WORD = os.environ.get("WORD", "off").strip().lower() in ("on", "1")
+CAMERAS["stop_word"] = dict(CAMERAS["stop"])          # the same plate with its word standing on the road
 
 V = {}           # the vehicles: night_car, patrol_a, patrol_b, patrol_s, suv_s
 OBJ = {}
@@ -118,10 +125,8 @@ def effective_time(name):
     return _ENV_TIME or CAMERAS.get(name, {}).get("time", "night")
 
 
-BAR_LIT = dict(blue_a=9.0, blue_b=1.0, white=5.0, side=0.0, lights=10.0, spill=8.0)
-BAR_LIT_B = dict(blue_a=1.0, blue_b=9.0, white=5.0, side=0.0, lights=10.0, spill=8.0)      # the other flash phase
-BAR_STOP = dict(blue_a=9.0, blue_b=1.2, white=5.0, side=0.0, lights=30.0, spill=20.0)
-ALBEDO_BY_TIME = {"night": dict(asphalt=0.7, ground=0.7, gravel=0.75, litter=0.8),
+BAR_DARK = None                 # the film never lights a bar; cars.set_lamps takes dict(red, blue, white, ...) to light one
+ALBEDO_BY_TIME = {"night": dict(asphalt=1.0, ground=1.0, gravel=1.0, litter=1.0),
                   "afternoon": dict(asphalt=1.0, ground=1.0, gravel=1.0, litter=1.0)}
 ALBEDO_BY_TIME["stop"] = ALBEDO_BY_TIME["afternoon"]
 
@@ -136,29 +141,38 @@ def set_vehicles(name, t):
         car = V["night_car"]
         cars.show(car, True)
         cars.place(car, x, y, hd, st.terrain_z)
-        cars.set_lamps(car, head=30.0, tail=22.0, beam=40000.0, tailglow=4.0)
+        cars.set_lamps(car, head=30.0, tail=7.0, beam=60000.0, tailglow=260.0)
         st.set_glints(None, 0.0)          # glints ahead would cluster at the vanishing point beside the lamps
     elif t == "afternoon":
         placing = PATROL_SIDE if (own and name == "day_side") else PATROL_RESPONSE
-        for key, (x, y, hd), bar in zip(("patrol_a", "patrol_b"), placing, (BAR_LIT, BAR_LIT_B)):
+        for key, (x, y, hd) in zip(("patrol_a", "patrol_b"), placing):
             h = V[key]
             cars.show(h, True)
             cars.place(h, x, y, hd, st.terrain_z)
-            cars.set_lamps(h, head=6.0, tail=0.0, beam=0.0, tailglow=0.0, bar=bar)
+            cars.set_lamps(h, head=6.0, tail=0.0, beam=0.0, tailglow=0.0, bar=BAR_DARK)
     elif t == "stop":
         for key, (x, y, hd) in (("patrol_s", STOP_PATROL), ("suv_s", STOP_SUV)):
             h = V[key]
             cars.show(h, True)
             cars.place(h, x, y, hd, st.terrain_z)
-        cars.set_lamps(V["patrol_s"], head=6.0, tail=0.0, beam=0.0, tailglow=0.0, bar=BAR_STOP)
+        cars.set_lamps(V["patrol_s"], head=0.0, tail=0.0, beam=0.0, tailglow=0.0, bar=BAR_DARK)
         cars.set_lamps(V["suv_s"], head=0.0, tail=0.0, beam=0.0, tailglow=0.0)
 
 
-def set_light(t):
+# the close plate of the light bar looks back along the road: its sun stands a little further round, on the car's front
+SUN_BY_CAMERA = {"stop_bar": (-0.74, 0.67)}
+
+
+def set_light(t, name=None):
     moon, sun = OBJ["moon"], OBJ["sun"]
     moon.hide_render = t != "night"
     sun.hide_render = t == "night"
+    d = mt.STOP_SUN_DIR if t == "stop" else mt.SUN_DIR
+    if name in SUN_BY_CAMERA:
+        d = mt._toward(*SUN_BY_CAMERA[name], 16.0)
+    sun.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(d))
     mt.set_albedo(**ALBEDO_BY_TIME[t])
+    mt.M["_sheen"].outputs[0].default_value = 0.30 if t == "night" else 0.0
 
 
 def apply_camera(name):
@@ -166,8 +180,9 @@ def apply_camera(name):
     cfg = CAMERAS.get(name, {})
     sc = bpy.context.scene
     set_vehicles(name, t)
-    set_light(t)
+    set_light(t, name)
     mt.set_air(**mt.AIR_BY_TIME[t])
+    word.show(OBJ["word"], name == "stop_word" or (WORD and name == "stop"))
     cam = sc.camera
     if cam is not None:
         cam.data.clip_start = 0.05
@@ -194,10 +209,10 @@ def _glare(sc, t):
         gl = tree.nodes["glare"]
         gl.inputs["Type"].default_value = "Fog Glow"
         gl.inputs["Quality"].default_value = "High"
-        gl.inputs["Threshold"].default_value = 1.6 if t == "night" else 9.0
-        gl.inputs["Strength"].default_value = 0.5 if t == "night" else 0.3
+        gl.inputs["Threshold"].default_value = 0.9 if t == "night" else 14.0
+        gl.inputs["Strength"].default_value = 0.9 if t == "night" else 0.2
         gl.inputs["Size"].default_value = 0.35 if t == "night" else 0.5
-        gl.inputs["Saturation"].default_value = 0.85
+        gl.inputs["Saturation"].default_value = 1.0
         sc.compositing_node_group = tree
         sc.render.use_compositing = True
     except Exception as e:  # never let a glare problem stop a render
@@ -212,7 +227,8 @@ def render(out, samples=64, res=(1920, 1080), exposure=-0.2, world=0.0, noise_th
         exposure = EXPOSURE_BY_TIME[t]
     sc = bpy.context.scene
     w = bpy.data.worlds.new(f"sky {t}")
-    mt.build_world(w, t)
+    lens = sc.camera.data.lens if sc.camera else 40.0
+    mt.build_world(w, t, star_r=1.7 * 36.0 / lens / 1920.0)
     sc.world = w
     w.cycles_visibility.scatter = False
     sc.render.engine = "CYCLES"
@@ -251,15 +267,13 @@ def render(out, samples=64, res=(1920, 1080), exposure=-0.2, world=0.0, noise_th
 
 
 # ---------------------------------------------------------------- lights that belong to the place
-def _sun(name, toward, elev_deg, energy, colour, angle_deg):
+def _sun(name, d, energy, colour, angle_deg):
     li = bpy.data.lights.new(name, "SUN")
     li.energy, li.color, li.angle = energy, colour, math.radians(angle_deg)
     ob = bpy.data.objects.new(name, li)
     bpy.context.scene.collection.objects.link(ob)
-    e = math.radians(elev_deg)
-    d = Vector((toward[0] * math.cos(e), toward[1] * math.cos(e), math.sin(e))).normalized()
     ob.rotation_mode = "QUATERNION"
-    ob.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d)
+    ob.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(d))
     ob.visible_camera = False
     return ob
 
@@ -275,10 +289,10 @@ def build(cast=True):
     V["patrol_b"] = cars.vehicle("patrol_b", "patrol_suv")
     V["patrol_s"] = cars.vehicle("patrol_s", "patrol")
     V["suv_s"] = cars.vehicle("suv_s", "suv")
-    # a low cold moon ahead and to the left of the night camera; the afternoon sun low in the same quarter behind a
-    # thin overcast (the cars drive toward it), soft but directional so the frames have shape
-    OBJ["moon"] = _sun("moon", (-0.62, 0.78), 20.0, 0.85, (0.7, 0.8, 1.0), 0.6)
-    OBJ["sun"] = _sun("overcast sun", (-0.6, 0.8), 16.0, 1.5, (0.95, 0.97, 1.0), 12.0)
+    OBJ["word"] = word.build("word_ontario", *st.WORD_ONTARIO, lambda x, y: max(
+        float(st.terrain_z(x, y)), float(st.road_z(x)) if abs(x) <= st.ROAD_HW else -9.0), seed=3)
+    OBJ["moon"] = _sun("moon", mt.MOON_DIR, 1.75, (0.80, 0.89, 1.0), 1.2)
+    OBJ["sun"] = _sun("sun", mt.SUN_DIR, 6.8, (1.0, 0.635, 0.315), 0.9)
     # the default state, for anything that renders without the wrapper
     set_vehicles(None, _ENV_TIME or "night")
     set_light(_ENV_TIME or "night")

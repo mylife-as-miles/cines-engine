@@ -26,7 +26,7 @@ vec3 sky(vec3 d,float full){
   vec3 w=d; d.xy=mat2(.77,.64,-.64,.77)*d.xy; vec3 q=d*vec3(.13,.13,.16)+vec3(.13,.37,.71); float a=veil(q.xz+q.y*.8), b=veil(q.yx*1.2-q.z*.9+.3), f=veil(q.zx*1.9+.6+.10*vec2(a,b));
   vec3 ax=normalize(vec3(.52,-.16,.84)); float bd=dot(d,ax)-.10+.42*(a-.5); float band=exp(-bd*bd*13.), side=smoothstep(-.55,.75,dot(d,normalize(vec3(.92,.10,-.22)))+.7*(b-.5));
   vec3 vio=mix(vec3(.115,.010,.400),vec3(.075,.018,.42),cold), tea=mix(vec3(.000,.085,.140),vec3(.000,.120,.20),cold), ros=mix(vec3(.95,.020,.46),vec3(.22,.05,.95),cold);
-  float cl=smoothstep(.40,.82,a); vec3 c=vec3(.0003,.0004,.0026)+mix(vio,tea,side)*cl*sqrt(cl)*.70; float rv=smoothstep(.40,.74,f); vec3 mid=mix(vec3(.085,.030,.80),vec3(.05,.06,.75),cold); float sd=smoothstep(.40,.95,side)*2.; vec3 rc=sd<1.?mix(ros,mid,sd):mix(mid,tea*2.1,sd-1.); c+=band*(rc*(.02+.85*rv*rv)+vio*.26*(1.-.85*side));
+  float cl=smoothstep(.40,.82,a); vec3 c=vec3(.0003,.0004,.0026)*(1.-.62*cold)+mix(vio,tea,side)*cl*sqrt(cl)*(.70+.42*cold); float rv=smoothstep(.40,.74,f); vec3 mid=mix(vec3(.085,.030,.80),vec3(.05,.06,.75),cold); float sd=smoothstep(.40,.95,side)*2.; vec3 rc=sd<1.?mix(ros,mid,sd):mix(mid,tea*2.1,sd-1.); c+=band*(rc*(.02+.85*rv*rv)+vio*.26*(1.-.85*side));
   c*=1.-.65*smoothstep(.50,.78,veil(q.yz*2.1+.17)); 
   return c*.85; }
 vec3 env(vec3 d,float lod){ return textureLod(envT,vec2(atan(d.x,d.y)/(2.*PI)+.5,acos(clamp(d.z,-1.,1.))/PI),lod).rgb; }
@@ -115,8 +115,8 @@ void main(){ vec3 E=eye; if(mir>.5) E.z=-E.z; vec3 o0=E-pA[id].xyz; vec3 d=norma
   if(kind==1){ // hers: clear plum glass with one small light in it
     vec3 sg=vec3(1.,.30,.03); float dh=core(p,q,vec3(0.,0.,.36),along); float k=gl; float pw=t*2./(lens*Hpx); float hl=k*(1.55*exp(-dh*dh*170.)+.62*exp(-dh*dh*22.)); hl=1.9*(1.-exp(-hl/1.9)); C=C*(1.-.80*sat(hl))+vec3(1.,.27,.018)*hl+vec3(1.,.55,.22)*k*7.*exp(-dh*dh/(pw*pw*5.+.00002)); }
   if(kind==2){ // the far half of the glass is black: nothing passes it
-    float qs=dot(q.xy,bk); float dq=smoothstep(-.02,.02,qs)*pK[id].y; vec3 lit=mix(C,mix(body*1.25+back*tr*.12,body*(.22+.95*exp(-dc*dc*16.)+.55*pow(1.-nv,2.))*vec3(.9,.8,1.)+back*tr*.35+trace(wp+n*.004,reflect(T,vec3(bk,0.)),id,.03)*tr*.55,cold),dq); vec3 ob=(vec3(.0015,.0018,.006)+vec3(.006,.008,.03)*(.5+.5*n.z))*(1.-.93*cold); C=mix(lit,ob,dark); float sm=exp(-pow(side/.010,2.))*pK[id].y; C+=col*sm*.9; float rl=pow(1.-nv,2.6)*(.35+.65*smoothstep(-.4,.7,dot(n.xy,-normalize(d.xy+1e-5))*-1.+.3)); C+=col*dark*rl*gl*1.3; float wr=pow(1.-nv,3.6)*(.45+.75*sat(1.-p.z*.9)); C+=cold*deep*dark*wr*gl*2.6; }
-  if(kind!=1){ float cm=max(C.r,max(C.g,C.b))+1e-4, lc=lm*1.05; C*=lc*(1.-exp(-cm/lc))/cm; }
+    float qs=dot(q.xy,bk); float dq=smoothstep(-.02,.02,qs)*pK[id].y; vec3 lit=mix(C,mix(body*1.25+back*tr*.12,body*(.26+1.45*exp(-dc*dc*16.)+.75*pow(1.-nv,2.))*vec3(.95,.9,1.)+back*tr*.35+trace(wp+n*.004,reflect(T,vec3(bk,0.)),id,.03)*tr*.55,cold),dq); vec3 ob=(vec3(.0015,.0018,.006)+vec3(.006,.008,.03)*(.5+.5*n.z))*(1.-.93*cold); C=mix(lit,ob,dark); float sm=exp(-pow(side/.010,2.))*pK[id].y; C+=col*sm*.9; float rl=pow(1.-nv,2.6)*(.35+.65*smoothstep(-.4,.7,dot(n.xy,-normalize(d.xy+1e-5))*-1.+.3)); C+=col*dark*rl*gl*1.3; float wr=pow(1.-nv,3.6)*(.45+.75*sat(1.-p.z*.9)); C+=cold*mix(deep,vec3(dot(deep,vec3(.4,.3,.3))),.10)*dark*wr*gl*3.5; }
+  if(kind!=1){ float cm=max(C.r,max(C.g,C.b))+1e-4, lc=lm*mix(1.05,.56+.34*sat(col.g*1.6),cold); C*=lc*(1.-exp(-cm/lc))/cm; }
   vec3 K=vec3(0.); for(int i=0;i<6;i++){ if(dC[i].r+dC[i].g+dC[i].b<.002) continue; vec3 L=dP[i].xyz-wp; float d2=dot(L,L); L/=sqrt(d2); vec3 H=normalize(L+V); K+=dC[i]/(d2+.03)*(pow(max(0.,dot(n,H)),260.)*1.6+(1.-dark)*col*max(0.,.35+.65*dot(n,L))*.09); }
   C=C*(1.-F)+refl*F*(1.+.35*dark)*mix(vec3(1.),vec3(.45,.8,1.35),cold*dark)+K; 
   // clear coat: the window seen once more, soft and wide, for the lacquer look

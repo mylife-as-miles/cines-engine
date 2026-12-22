@@ -1,15 +1,19 @@
 """Stage: the game table (Ch 06 "The Stranger in Among Us", Ch 07 "The Person Who Listened", Ch 11 "What the Game
 Did"; also cut into chapters 01, 04, 05 and 10 by the shot plan).
 
-An abstract picture of "a game built around hidden information", copied from no real game: a round dark wooden
-table in black space under one low industrial pendant (spun steel shade, pale enamel inside, a frosted globe, a
-fabric cord rising into the dark), and ten plain turned pawns (a sphere on a tapered body, 5 cm tall, matte paint in
-ten quiet desaturated tones) standing in a ring in the lamp's pool. A squared deck of plain face-down cards and two
-dealt cards wait at the edge of the light (nothing printed on them). One pawn (the teal-grey one, slot 4) is the
+FULL COLOUR (22 Dec 2026): an oiled walnut table, ten pawns in clear lacquer colours (the girl's cobalt blue, the other
+player's sea-green), one pale-gold lamp from above, blue night in every shadow and along one edge. The words "cold" and
+"grey" below are history. The signal's orange is nowhere on this table until the graphics draw it.
+
+An abstract picture of "a game built around hidden information", copied from no real game: a round walnut table
+in the dark under one low industrial pendant (spun steel shade, pale enamel inside, a frosted globe, a
+fabric cord rising into the dark), and ten plain turned pawns (a sphere on a tapered body, 5 cm tall, lacquered in
+ten clear colours) standing in a ring in the lamp's pool. A squared deck of plain face-down cards and two
+dealt cards wait at the edge of the light (nothing printed on them). One pawn (the red one, slot 4) is the
 same as the others, but its shadow falls the other way, toward the centre: the hidden role. No people, ever.
 
 The chain (the people who passed the warning on) is the same table with the ring cleared and the pendant off: four
-pieces in a line left to right, well apart (the girl: a small sage pawn; the other player: a small stone pawn; the
+pieces in a line left to right, well apart (the girl: a small cobalt pawn; the other player: a small sea-green pawn; the
 parent: a taller pawn; the FBI: a plain dark block), each with its own small cold pool from above and an AMBER rim
 from behind (the film's signal colour, here and nowhere else in this stage). The table in front of each piece is
 left clear for the word the graphics write under it.
@@ -22,7 +26,7 @@ Dial (environment):
 Cameras (beat):
   ring         01-07, 06-01 (+ chapter super), 10-08, 11-01: three-quarter view of the ring of ten in the pool,
                the pendant whole in frame, black space on the left for the super
-  ring_out     04-07 'she reportedly believed the police were no longer looking': one pawn (the girl's sage pawn,
+  ring_out     04-07 'she reportedly believed the police were no longer looking': one pawn (the girl's cobalt pawn,
                out of its slot) alone just outside the pool at the edge of the dark, the ring soft in the light
                behind; low, 50 mm f/2, three-quarter, never square-on
   shadow       01-09, 06-02, 11-03: close on the hidden-role pawn, its shadow falling toward the centre while its
@@ -76,30 +80,31 @@ H_BULB = 0.27                     # bulb centre above the table top
 BULB = Vector((0.0, 0.0, TOP + H_BULB))
 POOL_R = 0.46                     # where the pendant's cone is cut off on the table: at the table's rim, so the
 #                                   soft falloff runs out exactly at the edge and the rim reads against the black
-LAMP_RGB = (0.86, 0.92, 1.0)      # cold white: no lamp is ever amber
-FILL_RGB = (0.80, 0.87, 0.97)
-AMBER = (1.0, 0.50, 0.13)         # the signal: the chain's rims only (the film's amber)
-RIM_RGB = (1.0, 0.38, 0.06)       # the rim light's own colour: deeper than AMBER, because AgX and the grade's
-#                                   s=0.55 pull a lit edge back toward tan (at (1, 0.43, 0.09) the graded edge read
-#                                   as beige, chroma ~40); still orange, never red
-KICK_RGB = (0.80, 0.87, 1.0)      # about 6500 K: the cold kickers and fills (never warm)
-LAMP_W = 30.0                     # the pendant's spot (W)
+LAMP_RGB = (1.0, 0.80, 0.54)       # the pendant: pale gold (never the signal's orange)
+FILL_RGB = (0.26, 0.44, 1.0)      # the night the room stands in: blue, in every shadow
+BOUNCE_RGB = (1.0, 0.84, 0.64)    # the lamp's light coming back off the walnut onto the shaded faces
+SIGNAL = (1.0, 0.30, 0.03)        # the film's reserved orange: the chain's rims only (and the thread the graphics draw)
+RIM_RGB = SIGNAL
+KICK_RGB = (0.24, 0.46, 1.0)      # the blue edge
+LAMP_W = 10.0                     # the pendant's spot (W): a third of the grey set's 30, now that the walnut and the
+#                                   lacquer send the light back
 LAMP_BLEND = 0.72
 
-# ten quiet desaturated tones, by slot (linear RGB); slot 6 is the girl's pawn, slot 7 the other player's
+# ten pawns in clear lacquer colours, by slot (linear RGB); slot 6 is the girl's pawn (cobalt), slot 7 the other player's
+# (sea-green). No orange: that is the signal's. The yellow leans to lemon so the gold lamp cannot turn it orange.
 TONES = [
-    (0.105, 0.125, 0.155),   # 0 slate blue
-    (0.100, 0.106, 0.080),   # 1 moss
-    (0.205, 0.198, 0.182),   # 2 putty
-    (0.058, 0.062, 0.068),   # 3 charcoal
-    (0.088, 0.128, 0.130),   # 4 teal grey: the hidden role
-    (0.128, 0.108, 0.125),   # 5 dusty plum
-    (0.115, 0.135, 0.112),   # 6 sage: the girl
-    (0.165, 0.158, 0.146),   # 7 stone: the other player
-    (0.150, 0.126, 0.128),   # 8 rose grey
-    (0.285, 0.282, 0.268),   # 9 bone
+    (0.72, 0.72, 0.055),     # 0 lemon yellow
+    (0.200, 0.050, 0.500),   # 1 violet
+    (0.80, 0.78, 0.72),      # 2 white
+    (0.060, 0.330, 0.050),   # 3 leaf green
+    (0.500, 0.010, 0.035),   # 4 red: the hidden role
+    (0.030, 0.440, 0.560),   # 5 turquoise
+    (0.015, 0.090, 0.700),   # 6 cobalt blue: the girl
+    (0.030, 0.400, 0.215),   # 7 sea-green: the other player
+    (0.640, 0.110, 0.300),   # 8 rose
+    (0.78, 0.74, 0.64),      # 9 ivory
 ]
-PARENT_RGB = (0.128, 0.134, 0.142)  # pewter
+PARENT_RGB = (0.030, 0.230, 0.260)  # deep teal: the parent's own colour through the film
 SLOT_DEG = [36.0 * i for i in range(N)]
 
 
@@ -187,7 +192,8 @@ def _cams():
     aim = po - u * SHADOW_AIM_IN + t * SHADOW_AIM_T
     loc = aim + d * SHADOW_D * math.cos(math.radians(SHADOW_EL))
     c["shadow"] = dict(loc=_v(loc, SHADOW_D * math.sin(math.radians(SHADOW_EL)) + 0.02), aim=_v(aim, 0.02),
-                       lens=55, focus="shadow_focus", fstop=8.0, scene="ring",
+                       lens=55, focus="shadow_focus", fstop=8.0, scene="ring", lights=("shadow_light",), exposure=EXPOSURE + 0.25,
+                       edge=(math.degrees(math.atan2(loc.y, loc.x)) + 128.0, 0.62, 0.22, 7.0),
                        beat="01-09, 06-02, 11-03: the one wrong shadow")
     lo = LONER_AT
     c["ring_out"] = dict(loc=_v(lo + polar(0.38, 195.0), 0.05), aim=_v(lo * 0.4, 0.062), lens=50, focus="loner",
@@ -195,16 +201,17 @@ def _cams():
                          beat="04-07: one pawn alone at the edge of the dark, the ring soft behind")
     c["two"] = dict(loc=_v(PAIR_C + polar(0.50, 240.0), 0.10), aim=_v(PAIR_C * 0.92, 0.022), lens=60,
                     focus="two_focus", fstop=4.0, scene="ring", extra=("pair",), hide_slots=(GIRL, OTHER),
-                    lights=("two_light",),
+                    lights=("two_light",), edge=(140.0, 0.62, 0.24, 8.0), exposure=EXPOSURE + 0.6,
                     beat="06-03, 06-05, 10-09, 11-04: the two pawns out of the ring (+ amber thread in the comp)")
     c["top"] = dict(loc=(0.0, -0.0004, TOP + 0.95), aim=(0.0, 0.0, TOP), lens=40, focus="ring_focus", fstop=8.0,
-                    scene="ring", lamp_seen=False, haze=False,
+                    scene="ring", lamp_seen=False, haze=False, edge=(128.0, 0.62, 0.26, 11.0),
                     beat="05-16, 11-02: the ring straight down, a graphic circle")
     im = INSERT_MID
     # pair: from the side, nearly along the two neighbours' chord, so they stand close in frame, lit from the side
     # by the lamp off to the right, their shadows running long to the left across the table
     c["pair"] = dict(loc=_v(im + polar(PAIR_D, PAIR_CAM_AZ), PAIR_H), aim=_v(im, 0.021), lens=70,
                      focus="pair_focus", fstop=11.0, scene="ring", lights=("pair_light",),
+                     paint={0: 6, 1: 7, 6: 0, 7: 1}, edge=(-28.0, 0.66, 0.20, 9.0),
                      beat="01-08 insert: two pawns close, their lamp shadows")
     chain = dict(loc=(round(CHAIN_CAM.x, 5), round(CHAIN_CAM.y, 5), TOP + 0.23),
                  aim=(CHAIN_AIM_X, CHAIN_Y, TOP + 0.017), lens=52, focus="chain_focus", fstop=4.0, scene="chain")
@@ -261,13 +268,13 @@ def materials():
     M.update(
         wood=mt.table_wood("table wood", radius=st.R_TABLE, joint_y=JOINT_Y,
                            clear=((PAIR_AT[0].x, PAIR_AT[0].y), (PAIR_AT[1].x, PAIR_AT[1].y), 0.03)),
-        leg=mt.dark_matte("table base", (0.012, 0.011, 0.010), 0.6),
-        floor=mt.dark_matte("floor", (0.012, 0.012, 0.013), 0.8),
+        leg=mt.dark_matte("table base", (0.045, 0.018, 0.010), 0.5),
+        floor=mt.dark_matte("floor", (0.050, 0.070, 0.210), 0.8),
         outer=mt.painted_metal("shade paint"),
         inner=mt.enamel("shade enamel"),
-        socket=mt.dark_matte("socket bakelite", (0.012, 0.012, 0.013), 0.45),
+        socket=mt.dark_matte("socket bakelite", (0.020, 0.012, 0.010), 0.45),
         cord=mt.fabric_cord("cord"),
-        bulb=mt.glow("bulb", (0.90, 0.95, 1.0), 9.0),
+        bulb=mt.glow("bulb", (1.0, 0.80, 0.52), 9.0),
         cards=mt.card_stack("cards"),
         block=mt.block_paint("block paint"),
         parent=mt.pawn_paint("pawn pewter", PARENT_RGB, 11.0, scale=1.36),
@@ -305,10 +312,13 @@ def ring():
                     empty("chain_focus", (0.0, CHAIN_Y, TOP + 0.022))])
     group("cards", st.cards(M["cards"], CARDS_AT, CARDS_TURN))
     # two and pair: the lamp is behind these subjects (the cameras look in toward it), so each pair gets a weak
-    # cold kicker from behind, above and to one side, and a faint fill from its camera's side, on those pawns only:
-    # their tops and edges then carry more light than the blurred, frontally lit ring behind them
-    group("two_light", subject_lights("two", PAIR_C, CAMERAS["two"]["loc"], pair, kick_w=2.4, fill_w=2.6))
-    group("pair_light", subject_lights("pair", INSERT_MID, CAMERAS["pair"]["loc"], [pawns[i] for i in INSERT]))
+    # blue kicker from behind, above and to one side, and a soft warm return off the lit walnut from its camera's side,
+    # on those pawns only: their colour then reads on the shaded faces too
+    group("two_light", subject_lights("two", PAIR_C, CAMERAS["two"]["loc"], pair, kick_w=2.2, fill_w=2.0))
+    group("pair_light", subject_lights("pair", INSERT_MID, CAMERAS["pair"]["loc"], [pawns[i] for i in INSERT],
+                                       kick_w=1.6, fill_w=0.8))
+    # shadow: the near pawns stand between the lens and the lamp: the same return off the wood opens their near faces
+    group("shadow_light", subject_lights("shadow", po, CAMERAS["shadow"]["loc"], pawns, kick_w=0.0, fill_w=1.6))
 
 
 def subject_lights(name, centre, cam_loc, receivers, kick_w=1.8, fill_w=0.8):
@@ -322,7 +332,7 @@ def subject_lights(name, centre, cam_loc, receivers, kick_w=1.8, fill_w=0.8):
     kick = sk.area_light(f"{name}_kicker", kick_at, (0.05, 0.05), kick_w, KICK_RGB, spread_deg=120)
     kick.rotation_euler = (c + Vector((0, 0, 0.03)) - kick_at).to_track_quat("-Z", "Y").to_euler()
     fill_at = c + toward * 0.34 + Vector((0, 0, 0.30))
-    fill = sk.area_light(f"{name}_fill", fill_at, (0.25, 0.25), fill_w, KICK_RGB, spread_deg=150)
+    fill = sk.area_light(f"{name}_fill", fill_at, (0.25, 0.25), fill_w, BOUNCE_RGB, spread_deg=150)
     fill.rotation_euler = (c + Vector((0, 0, 0.025)) - fill_at).to_track_quat("-Z", "Y").to_euler()
     for li in (kick, fill):
         li.visible_camera = False
@@ -423,9 +433,9 @@ def pendant(top_ob):
     io.location = BULB
     io.light_linking.receiver_collection = link_set("shade inside", [(meshes[1], "INCLUDE"), (meshes[3], "INCLUDE")])
     io.light_linking.blocker_collection = no_ghost
-    # the lamp's light back off a dark ceiling far above: broad, weak, cold, unseen; keeps the pawns' shadow sides,
-    # the shade and the table beyond the pool deep but readable
-    bounce = sk.area_light("room_bounce", (0.0, 0.0, TOP + 1.45), (1.8, 1.8), 2.6, FILL_RGB, spread_deg=160)
+    # the night round the table: broad, weak, blue, unseen, from above; it fills every shadow of the lamp with blue and keeps
+    # the pawns' shadow sides, the shade and the table beyond the pool deep but readable
+    bounce = sk.area_light("room_bounce", (0.0, 0.0, TOP + 1.45), (1.8, 1.8), 11.0, FILL_RGB, spread_deg=160)
     for k in ("visible_camera", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
         setattr(bounce, k, False)
     bounce.light_linking.blocker_collection = no_ghost
@@ -434,7 +444,15 @@ def pendant(top_ob):
     shade_rim.rotation_euler = (Vector((0.0, 0.0, mouth_z + 0.05)) - shade_rim.location).to_track_quat("-Z", "Y").to_euler()
     shade_rim.visible_camera = False
     shade_rim.light_linking.receiver_collection = link_set("shade outside", [(meshes[0], "INCLUDE"), (meshes[4], "INCLUDE")])
-    group("lamp_light", [a, b, io, bounce, shade_rim])
+    # the blue edge: a tall window's worth of night low at one side of the table, set per camera (its `edge`: azimuth,
+    # distance, height above the top, watts), so each pawn carries a blue rim against its lamp-lit side and the oiled
+    # walnut beyond the pool shines blue
+    edge = sk.area_light("blue_edge", (0.0, 0.7, TOP + 0.25), (0.50, 0.22), 8.0, KICK_RGB, spread_deg=130)
+    edge.visible_camera = False
+    edge.visible_volume_scatter = False
+    edge.light_linking.blocker_collection = no_ghost
+    S["edge"] = edge
+    group("lamp_light", [a, b, io, bounce, shade_rim, edge])
     # the cord: a faint cold strip light from the side and behind it (125 degrees round from the ring camera), on
     # the cord and the socket only, so a thin lit line rises out of the shade into the dark instead of the shade
     # floating. (Its diffuse and glossy ray visibility must stay on: those flags switch off what a light lights.)
@@ -447,7 +465,7 @@ def pendant(top_ob):
         setattr(cl, k, False)
     cl.light_linking.receiver_collection = link_set("cord", [(meshes[4], "INCLUDE"), (meshes[2], "INCLUDE")])
     group("cord_light", cl)
-    hz = sk.haze((1.0, 1.0, 0.56), (0.0, 0.0, TOP + 0.26), 0.028, colour=(0.86, 0.9, 0.95))
+    hz = sk.haze((1.0, 1.0, 0.56), (0.0, 0.0, TOP + 0.26), 0.028, colour=(0.80, 0.86, 1.0))
     hz.name = "lamp_haze"
     group("haze", hz)
     S["mouth_z"], S["top_z"] = mouth_z, top_z
@@ -535,6 +553,15 @@ def apply_camera(name):
         for o in G["chain_fill"]:
             o.hide_render = bool(matte)
     set_matte(matte)
+    if ring_scene:
+        paint = cfg.get("paint", {})        # `pair` stands for the two players: its two slots wear their colours
+        for i, p in enumerate(S["pawns"]):
+            p.data.materials[0] = M[f"pawn{paint.get(i, i)}"]
+        az, dist, height, watts = cfg.get("edge", (130.0, 0.64, 0.24, 8.0))
+        e = S["edge"]
+        e.location = polar(dist, az, TOP + height)
+        e.rotation_euler = (Vector((0.0, 0.0, TOP + 0.02)) - e.location).to_track_quat("-Z", "Y").to_euler()
+        e.data.energy = watts
     sc.cycles.seed = 0
     sc.cycles.use_animated_seed = False
     sc.cycles.sample_clamp_indirect = 4.0

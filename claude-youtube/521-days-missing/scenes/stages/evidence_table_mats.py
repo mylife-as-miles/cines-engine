@@ -490,3 +490,96 @@ def matte(name, rgb, rough=0.8):
     _link(nt, _mix(nt, _maprange(nt, n, 0.3, 0.7, 0.0, 0.3), rgb, tuple(c * 0.7 for c in rgb)), b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = rough
     return m
+
+
+def _ramp(nt, src, stops):
+    """A pigment ramp: stops = ((position, linear rgb), ...)."""
+    n = _n(nt, "ShaderNodeValToRGB")
+    e = n.color_ramp.elements
+    stops = sorted(stops)
+    for el, (pos, rgb) in ((e[0], stops[0]), (e[1], stops[-1])):
+        el.position, el.color = pos, (*rgb, 1.0)
+    for pos, rgb in stops[1:-1]:
+        e.new(pos).color = (*rgb, 1.0)
+    _link(nt, src, n.inputs["Fac"])
+    return n.outputs["Color"]
+
+
+def blotter(name):
+    """Bottle-green blotting paper: soft and quite matt, faded toward the light in clouds, darker where hands lay, a felted
+    tooth, a few pale rubs and one old damp ring."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    x, y, _ = _xyz(nt, o)
+    slow = _noise(nt, o, 7.0, 4.0, 0.6)
+    col = _ramp(nt, slow, ((0.28, (0.010, 0.082, 0.036)), (0.50, (0.018, 0.135, 0.058)), (0.72, (0.046, 0.205, 0.082))))
+    fib = _noise(nt, o, 1.0, 3.0, 0.65, mapping=(260.0, 520.0, 260.0))
+    col = _mix(nt, 1.0, col, _combine(nt, _maprange(nt, fib, 0.3, 0.7, 0.80, 1.20)), "MULTIPLY")
+    rub = _math(nt, "MULTIPLY", _maprange(nt, _noise(nt, o, 1.0, 4.0, 0.7, mapping=(14.0, 90.0, 14.0), rot=(0.0, 0.0, 0.6)), 0.60, 0.74, 0.0, 1.0),
+                _maprange(nt, _noise(nt, o, 5.0, 2.0, 0.5, offset=(3.0, 1.0, 0.0)), 0.48, 0.62, 0.0, 1.0))
+    col = _mix(nt, _math(nt, "MULTIPLY", rub, 0.38), col, (0.115, 0.260, 0.115))
+    d = _math(nt, "SQRT", _math(nt, "ADD", _math(nt, "POWER", _math(nt, "SUBTRACT", x, 0.172), 2.0), _math(nt, "POWER", _math(nt, "SUBTRACT", y, 0.112), 2.0)))
+    ring = _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", d, 0.031)), 0.0006, 0.0030, 0.5, 0.0)
+    ring = _math(nt, "MULTIPLY", ring, _maprange(nt, _noise(nt, o, 26.0, 3.0, 0.6), 0.36, 0.58, 0.1, 1.0))
+    col = _mix(nt, ring, col, (0.006, 0.042, 0.020))
+    _link(nt, col, b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.95
+    b.inputs["Specular IOR Level"].default_value = 0.2
+    b.inputs["Sheen Weight"].default_value = 0.25
+    b.inputs["Sheen Tint"].default_value = (0.25, 0.60, 0.32, 1.0)
+    _bump(nt, b, _math(nt, "ADD", fib, _noise(nt, o, 900.0, 4.0, 0.65)), 0.22, 0.0002)
+    return m
+
+
+def leather(name, rgb=(0.135, 0.018, 0.016)):
+    """Oxblood hide: a pebbled grain, dry and paler where it has been rubbed, dark in the creases, a waxed sheen."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    v = _n(nt, "ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE")
+    v.inputs["Scale"].default_value = 620.0
+    _link(nt, o, v.inputs["Vector"])
+    cell = _maprange(nt, _out(v, "Distance"), 0.0, 0.16, 0.0, 1.0)
+    slow = _noise(nt, o, 16.0, 4.0, 0.6)
+    col = _ramp(nt, slow, ((0.30, tuple(c * 0.55 for c in rgb)), (0.52, rgb), (0.72, (rgb[0] * 1.9, rgb[1] * 2.8, rgb[2] * 2.0))))
+    col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", 1.0, cell), 0.6), col, (0.026, 0.005, 0.005))
+    edge = _maprange(nt, _ao(nt, 0.002, inside=True), 0.6, 1.0, 0.7, 0.0)
+    col = _mix(nt, edge, col, (0.30, 0.105, 0.055))
+    _link(nt, col, b.inputs["Base Color"])
+    _link(nt, _maprange(nt, slow, 0.3, 0.7, 0.36, 0.60), b.inputs["Roughness"])
+    _bump(nt, b, cell, 0.35, 0.00025)
+    return m
+
+
+def brass(name, rgb=(0.86, 0.58, 0.20), rough=0.24):
+    """Old turned brass: bright where hands polish it, brown and duller between, specks of tarnish."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    tarnish = _maprange(nt, _noise(nt, o, 45.0, 5.0, 0.65), 0.42, 0.70, 0.0, 1.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", tarnish, 0.65), rgb, (0.40, 0.215, 0.060))
+    speck = _maprange(nt, _noise(nt, o, 420.0, 3.0, 0.6), 0.62, 0.74, 0.0, 0.55)
+    col = _mix(nt, speck, col, (0.18, 0.085, 0.025))
+    _link(nt, col, b.inputs["Base Color"])
+    b.inputs["Metallic"].default_value = 0.92
+    _link(nt, _maprange(nt, tarnish, 0.0, 1.0, rough - 0.05, rough + 0.20), b.inputs["Roughness"])
+    _bump(nt, b, _noise(nt, o, 700.0, 3.0, 0.5), 0.05, 0.0001)
+    return m
+
+
+def lamp_glass(name, length):
+    """Green cased glass with a bulb behind it: a glossy skin, and light coming through that is brightest and yellowest
+    over the bulb, deep green toward the ends, uneven where the glass is thicker."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    x, y, z = _xyz(nt, o)
+    thick = _noise(nt, o, 24.0, 3.0, 0.55)
+    b.inputs["Base Color"].default_value = (0.006, 0.105, 0.042, 1.0)
+    b.inputs["Roughness"].default_value = 0.12
+    b.inputs["Coat Weight"].default_value = 0.6
+    b.inputs["Coat Roughness"].default_value = 0.05
+    u = _math(nt, "DIVIDE", _math(nt, "ABSOLUTE", x), length / 2)
+    t = _math(nt, "ADD", u, _maprange(nt, thick, 0.3, 0.7, -0.10, 0.10))
+    _link(nt, _ramp(nt, t, ((0.0, (0.34, 0.78, 0.16)), (0.30, (0.085, 0.60, 0.13)), (0.75, (0.012, 0.36, 0.105)), (1.0, (0.006, 0.20, 0.075)))),
+          b.inputs["Emission Color"])
+    _link(nt, _maprange(nt, t, 0.0, 1.0, 1.35, 0.34), b.inputs["Emission Strength"])
+    m.cycles.emission_sampling = "NONE"
+    return m

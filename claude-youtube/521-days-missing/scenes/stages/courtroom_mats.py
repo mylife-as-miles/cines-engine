@@ -137,6 +137,19 @@ def _ao(nt, distance=0.35):
     return n.outputs["AO"]
 
 
+def _ramp(nt, src, stops):
+    """A pigment ramp: stops = ((position, linear rgb), ...)."""
+    n = _n(nt, "ShaderNodeValToRGB")
+    e = n.color_ramp.elements
+    stops = sorted(stops)
+    for el, (pos, rgb) in ((e[0], stops[0]), (e[1], stops[-1])):
+        el.position, el.color = pos, (*rgb, 1.0)
+    for pos, rgb in stops[1:-1]:
+        e.new(pos).color = (*rgb, 1.0)
+    _link(nt, src, n.inputs["Fac"])
+    return n.outputs["Color"]
+
+
 def _rand(nt):
     return _n(nt, "ShaderNodeObjectInfo").outputs["Random"]
 
@@ -237,6 +250,9 @@ def veneer(name, base=(0.46, 0.37, 0.26), axis="Z", contrast=0.6, rough=(0.45, 0
     _link(nt, _maprange(nt, r2, 0.0, 1.0, 0.5 - hue_var, 0.5 + hue_var), hs.inputs["Hue"])
     _link(nt, col, hs.inputs["Color"])
     col = hs.outputs["Color"]
+    # patina: slow clouds a metre across, red-brown and darker where polish has gathered, golden where the sun has faded it
+    patina = _noise(nt, _world(nt), 0.9, 4.0, 0.6)
+    col = _mix(nt, 1.0, col, _ramp(nt, patina, ((0.28, (0.62, 0.50, 0.50)), (0.50, (1.0, 1.0, 1.0)), (0.74, (1.24, 1.26, 1.18)))), "MULTIPLY")
     if grime:
         col = _mix(nt, _maprange(nt, _ao(nt, 0.25), 0.25, 1.0, grime, 0.0), col, tuple(c * 0.35 for c in base))
     band = None
@@ -271,15 +287,19 @@ def veneer(name, base=(0.46, 0.37, 0.26), axis="Z", contrast=0.6, rough=(0.45, 0
 
 
 def plaster(name, rgb=(0.2, 0.205, 0.21), rough=(0.78, 0.92), grime=0.3, bump=0.06):
-    """Painted plaster: broad trowel and paint variation, a fine stipple bump, darker into the corners."""
+    """Painted plaster: broad trowel and paint variation from old cream to a dirtier ochre, faint tea-brown stains, a fine
+    stipple bump, darker and browner into the corners."""
     m, nt, b = _new(name)
     o = _world(nt)
     big = _noise(nt, o, 0.35, 4.0, 0.55)
     mid = _noise(nt, o, 2.2, 5.0, 0.6)
-    col = _mix(nt, _maprange(nt, big, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.92 for c in rgb), tuple(min(1, c * 1.06) for c in rgb))
-    col = _mix(nt, _maprange(nt, mid, 0.45, 0.75, 0.0, 0.35), col, tuple(c * 0.85 for c in rgb))
+    col = _mix(nt, _maprange(nt, big, 0.3, 0.7, 0.0, 1.0), (rgb[0] * 0.86, rgb[1] * 0.80, rgb[2] * 0.70),
+               tuple(min(1, c * 1.06) for c in rgb))
+    col = _mix(nt, _maprange(nt, mid, 0.45, 0.75, 0.0, 0.40), col, (rgb[0] * 0.84, rgb[1] * 0.78, rgb[2] * 0.68))
+    stain = _noise(nt, o, 0.8, 6.0, 0.7)
+    col = _mix(nt, _maprange(nt, stain, 0.62, 0.72, 0.0, 0.22), col, (rgb[0] * 0.66, rgb[1] * 0.52, rgb[2] * 0.38))
     if grime:
-        col = _mix(nt, _maprange(nt, _ao(nt, 0.5), 0.3, 1.0, grime, 0.0), col, tuple(c * 0.4 for c in rgb))
+        col = _mix(nt, _maprange(nt, _ao(nt, 0.5), 0.3, 1.0, grime, 0.0), col, (rgb[0] * 0.46, rgb[1] * 0.34, rgb[2] * 0.24))
     _link(nt, col, b.inputs["Base Color"])
     _link(nt, _maprange(nt, mid, 0.3, 0.7, rough[0], rough[1]), b.inputs["Roughness"])
     b.inputs["Specular IOR Level"].default_value = 0.35
@@ -359,7 +379,7 @@ def carpet(name, base=(0.04, 0.045, 0.055), tile=0.5, rough=0.95):
     fleck = _noise(nt, o, 260.0, 2.0, 0.7)
     v = _math(nt, "MULTIPLY", tone, _maprange(nt, loops, 0.3, 0.7, 0.85, 1.12))
     v = _math(nt, "MULTIPLY", v, _maprange(nt, fleck, 0.3, 0.7, 0.9, 1.1))
-    v = _math(nt, "MULTIPLY", v, _maprange(nt, _noise(nt, o, 0.7, 3.0, 0.5), 0.3, 0.7, 0.82, 1.08))
+    v = _math(nt, "MULTIPLY", v, _maprange(nt, _noise(nt, o, 0.7, 4.0, 0.6), 0.3, 0.7, 0.66, 1.22))      # traffic and fading
     gry = _n(nt, "ShaderNodeCombineColor")
     for c in ("Red", "Green", "Blue"):
         _link(nt, v, gry.inputs[c])
@@ -369,21 +389,21 @@ def carpet(name, base=(0.04, 0.045, 0.055), tile=0.5, rough=0.95):
     _link(nt, _maprange(nt, chk, 0.0, 1.0, rough, min(1.0, rough + 0.04)), b.inputs["Roughness"])
     b.inputs["Sheen Weight"].default_value = 0.12
     b.inputs["Sheen Roughness"].default_value = 0.6
-    b.inputs["Sheen Tint"].default_value = (0.35, 0.38, 0.42, 1.0)
+    b.inputs["Sheen Tint"].default_value = (min(1.0, base[0] * 3.2), base[1] * 5.0, base[2] * 5.0, 1.0)
     b.inputs["Specular IOR Level"].default_value = 0.12
     _bump(nt, b, _math(nt, "ADD", loops, _math(nt, "MULTIPLY", fleck, 0.5)), 0.3, 0.002)
     return m
 
 
-def leather(name, rgb=(0.05, 0.05, 0.052), rough=0.55):
-    """Dark upholstery leather: a fine pebbled grain, a slow sheen variation, a little lighter where it is worn."""
+def leather(name, rgb=(0.018, 0.095, 0.042), rough=0.50):
+    """Bottle-green upholstery leather: a fine pebbled grain, a slow sheen variation, yellower and paler where it is worn."""
     m, nt, b = _new(name)
     o = _obj(nt)
     grain = _n(nt, "ShaderNodeTexVoronoi")
     grain.inputs["Scale"].default_value = 900.0
     _link(nt, o, grain.inputs["Vector"])
     wear = _maprange(nt, _noise(nt, o, 3.0, 4.0, 0.6), 0.5, 0.75, 0.0, 1.0)
-    col = _mix(nt, wear, tuple(c * 0.92 for c in rgb), tuple(min(1, c * 1.3) for c in rgb))
+    col = _mix(nt, wear, tuple(c * 0.80 for c in rgb), (rgb[0] * 2.4, rgb[1] * 1.55, rgb[2] * 1.45))
     _link(nt, col, b.inputs["Base Color"])
     _link(nt, _maprange(nt, wear, 0.0, 1.0, rough, rough - 0.12), b.inputs["Roughness"])
     b.inputs["Specular IOR Level"].default_value = 0.45
@@ -408,13 +428,13 @@ def satin(name, rgb, rough=(0.35, 0.5), metal=0.0, bump=0.0, grime=0.0, spec=0.5
     return m
 
 
-def dark_metal(name, rgb=(0.05, 0.045, 0.04), rough=(0.32, 0.5)):
-    """Satin bronze-black hardware: a dark oxidised finish polished a little where hands touch."""
+def dark_metal(name, rgb=(0.36, 0.19, 0.055), rough=(0.20, 0.44)):
+    """Old brass: brown where it has tarnished, bright gold where hands and cloths polish it."""
     m, nt, b = _new(name)
     o = _obj(nt)
     b.inputs["Metallic"].default_value = 0.9
-    wear = _maprange(nt, _noise(nt, o, 30.0, 4.0, 0.6), 0.55, 0.75, 0.0, 1.0)
-    _link(nt, _mix(nt, wear, rgb, (0.2, 0.16, 0.11)), b.inputs["Base Color"])
+    wear = _maprange(nt, _noise(nt, o, 30.0, 4.0, 0.6), 0.34, 0.60, 0.0, 1.0)
+    _link(nt, _mix(nt, wear, rgb, (0.84, 0.56, 0.20)), b.inputs["Base Color"])
     _link(nt, _maprange(nt, wear, 0.0, 1.0, rough[1], rough[0]), b.inputs["Roughness"])
     return m
 
@@ -473,12 +493,19 @@ def clear_glass(name, ior=1.5, rough=0.02):
     return m
 
 
-def matte(name, rgb=(0.012, 0.012, 0.013), rough=0.9):
-    """A plain matt surface with no variation (things far outside the windows, seen only as dark shapes)."""
+def matte(name, rgb=(0.012, 0.012, 0.013), rough=0.9, air=None):
+    """A plain matt surface with no variation (things far outside the windows). `air`: the evening light on it, as an
+    emission (nothing out there is lit by the room's lights)."""
     m, nt, b = _new(name)
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = rough
     b.inputs["Specular IOR Level"].default_value = 0.1
+    if air is not None:
+        n = _noise(nt, _world(nt), 0.5, 4.0, 0.6)
+        _link(nt, _mix(nt, _maprange(nt, n, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.7 for c in air), tuple(c * 1.3 for c in air)),
+              b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 1.0
+        m.cycles.emission_sampling = "NONE"
     return m
 
 
@@ -538,25 +565,28 @@ def opal(name, rgb, strength, off_rgb=(0.3, 0.31, 0.32)):
     return m
 
 
-def sky(name, rgb, low, high, z0=0.0, z1=30.0):
-    """The sky beyond the windows: brightest at the horizon (`low` at world height z0) falling to `high` at z1, a slow
-    faint cloud; emission only."""
+def sky(name, stops, z0=0.0, z1=30.0):
+    """The evening sky beyond the windows: a gradient by world height (stops = ((0..1 between z0 and z1, linear rgb), ...)),
+    warm at the horizon and blue above, with long soft clouds; emission only."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     em = _n(nt, "ShaderNodeEmission")
-    em.inputs["Color"].default_value = (*rgb, 1)
     wz = _xyz(nt, _world(nt))[2]
-    cloud = _maprange(nt, _noise(nt, _world(nt), 0.06, 4.0, 0.55), 0.3, 0.7, 0.9, 1.06)
-    s = _math(nt, "MULTIPLY", _maprange(nt, wz, z0, z1, low, high), cloud)
-    _link(nt, s, em.inputs["Strength"])
+    drift = _noise(nt, _world(nt), 1.0, 4.0, 0.55, mapping=(0.05, 0.05, 0.16))
+    t = _math(nt, "ADD", _maprange(nt, wz, z0, z1, 0.0, 1.0), _maprange(nt, drift, 0.3, 0.7, -0.10, 0.10))
+    cloud = _noise(nt, _world(nt), 1.0, 5.0, 0.6, mapping=(0.04, 0.04, 0.30))
+    col = _ramp(nt, t, stops)
+    col = _mix(nt, _maprange(nt, cloud, 0.50, 0.70, 0.0, 0.42), col, (2.3, 1.55, 1.10))
+    _link(nt, col, em.inputs["Color"])
+    em.inputs["Strength"].default_value = 1.0
     _link(nt, em.outputs[0], nt.nodes["Material Output"].inputs[0])
     m.cycles.emission_sampling = "NONE"
     return m
 
 
-def shade(name, rgb=(0.32, 0.33, 0.34), glow=0.35):
+def shade(name, rgb=(0.62, 0.48, 0.28), glow=0.62):
     """A translucent roller shade with daylight behind it: matt woven fabric that glows faintly (the light through
     it), a fine weave bump, a slow mottle."""
     m, nt, b = _new(name)
@@ -566,10 +596,25 @@ def shade(name, rgb=(0.32, 0.33, 0.34), glow=0.35):
     _link(nt, col, b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.92
     b.inputs["Specular IOR Level"].default_value = 0.15
-    b.inputs["Emission Color"].default_value = (0.8, 0.86, 0.95, 1)
+    b.inputs["Emission Color"].default_value = (1.0, 0.70, 0.38, 1)
     _link(nt, _maprange(nt, _noise(nt, o, 1.2, 3.0, 0.5), 0.3, 0.7, glow * 0.85, glow * 1.1), b.inputs["Emission Strength"])
     warp = _noise(nt, o, 1.0, 1.0, 0.5, mapping=(500.0, 30.0, 30.0))
     weft = _noise(nt, o, 1.0, 1.0, 0.5, mapping=(30.0, 30.0, 500.0))
     _bump(nt, b, _math(nt, "ADD", warp, weft), 0.08, 0.0004)
+    m.cycles.emission_sampling = "NONE"
+    return m
+
+
+def lamp_glass(name, rgb, strength):
+    """A lamp's green glass shade lit from inside: a glossy skin over light that is yellower and stronger in the middle."""
+    m, nt, b = _new(name)
+    g = _n(nt, "ShaderNodeTexCoord").outputs["Generated"]
+    u = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", _xyz(nt, g)[0], 0.5))
+    b.inputs["Base Color"].default_value = (0.006, 0.105, 0.042, 1.0)
+    b.inputs["Roughness"].default_value = 0.12
+    b.inputs["Coat Weight"].default_value = 0.5
+    _link(nt, _ramp(nt, u, ((0.0, (rgb[0] * 6.0, rgb[1] * 1.25, rgb[2] * 1.1)), (0.22, rgb), (0.5, tuple(c * 0.45 for c in rgb)))),
+          b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = strength
     m.cycles.emission_sampling = "NONE"
     return m

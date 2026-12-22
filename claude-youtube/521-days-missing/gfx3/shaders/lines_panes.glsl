@@ -31,18 +31,18 @@ void main(){ vec2 q=uv*2.-1.; vec3 d=normalize(fwd*lens+rt*(q.x+jit.x)*aspect+up
 #ifdef CARDV
 layout(std430,binding=4) readonly buffer Cd{vec4 cd[];};      // 2 per card: centre, yaw | half width, half height, seed, hue
 out vec2 lp; flat out vec4 K; out float dist; out vec3 wp;
-void main(){ int i=gl_InstanceID, c=gl_VertexID%6; vec2 k=vec2((c==1||c==2||c==4)?1.:-1.,(c==2||c==4||c==5)?1.:-1.); vec4 A=cd[i*2]; K=cd[i*2+1]; lp=k*(K.xy+.35); float s=sin(A.w), co=cos(A.w); vec3 p=A.xyz+vec3(co,s,0.)*lp.x+vec3(0.,0.,1.)*lp.y; p.z+=.12*sin(time*.7+K.z*30.);
+void main(){ int i=gl_InstanceID, c=gl_VertexID%6; vec2 k=vec2((c==1||c==2||c==4)?1.:-1.,(c==2||c==4||c==5)?1.:-1.); vec4 A=cd[i*2]; K=cd[i*2+1]; lp=k*(K.xy+.45+.02*max(0.,dot(A.xyz-eye,fwd))); float s=sin(A.w), co=cos(A.w); vec3 p=A.xyz+vec3(co,s,0.)*lp.x+vec3(0.,0.,1.)*lp.y; p.z+=.12*sin(time*.7+K.z*30.);
   wp=p; dist=dot(p-eye,fwd); gl_Position=dist<.3?vec4(2.,2.,2.,1.):cam*vec4(p,1.); }
 #endif
 #ifdef CARDF
-in vec2 lp; flat in vec4 K; in float dist; in vec3 wp; out vec4 o;
+in vec2 lp; flat in vec4 K; in float dist; in vec3 wp; out vec4 o;      // K.z over 1: a bubble; under 1: a plate of glass. Both far out of focus: no line, no outline, nothing to read
 float rr(vec2 p,vec2 b,float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
-void main(){ float px=dist/(lens*Hpx*.5); float w=px*.8; float d=rr(lp,K.xy,.16); vec3 hue=K.w<.55?vec3(.02,.80,.78):K.w<.80?vec3(.03,.34,1.):vec3(.36,.12,1.);
-  float in_=smoothstep(w,-w,d); float el=.016; float ed=el/sqrt(el*el+w*w)*exp(-pow(d+.012,2.)/(el*el+w*w)); vec3 c=hue*(.012+.050*sat(.5+lp.y/K.y*.5))*in_+mix(hue,vec3(.5,1.,1.),.25)*ed*.75+hue*.07*exp(-max(d,0.)*7.)*step(0.,d);
-  // empty bubbles, left and right, one lighting up now and then
-  float rh=.36, y=(lp.y+K.y-.10)/rh; float r=floor(y); if(r>=0.&&r<floor((2.*K.y-.2)/rh)){ float h1=hash(vec2(r+3.,K.z*91.)), h2=hash(vec2(r+17.,K.z*37.)); if(h1>.12){ float bw=(.24+.38*h2)*K.x, sd=fract(h1*13.7)>.5?1.:-1.; vec2 bc=vec2(sd*(K.x-.12-bw),(r+.5)*rh-K.y+.10); float b=rr(lp-bc,vec2(bw,.115),.11); float bi=smoothstep(w,-w,b); float ph=fract(time*.23+h2*7.+K.z*5.); float on=.22+1.3*exp(-ph*4.5)*step(.45,h1); vec3 bh=mix(hue,sd>0.?vec3(.01,.9,.62):vec3(.02,.45,1.),.6);
-        c=mix(c,bh*on*1.5*(.40+.60*sat(.5-(lp.y-bc.y)*4.)),bi*.92)+bh*on*.22*exp(-max(b,0.)*9.); c+=vec3(.35,.9,1.)*exp(-pow((b+.014)/(.010+w),2.))*.28*on/(1.+w*40.); } }
-  float wv=time<hit?0.:exp(-pow((wp.y-13.-(time-hit)*30.)/7.,2.))*exp(-(time-hit)*.9); c=c*(1.+3.2*wv)+hue*ed*wv*2.5; float fog=exp(-max(0.,dist-4.)*.050*(1.-.45*wv)); c*=fog; float a=in_*.55*fog; float nr=smoothstep(.6,2.2,dist); o=vec4(c*nr*1.15,a*nr); }
+void main(){ bool bub=K.z>1.; float sd=fract(K.z); vec3 hue=K.w<.42?vec3(.01,.78,.80):K.w<.66?vec3(.02,.36,1.):K.w<.86?vec3(.01,.86,.50):vec3(.30,.10,1.); vec3 c; float a;
+  float wv=time<hit?0.:exp(-pow((wp.y-13.-(time-hit)*30.)/7.,2.))*exp(-(time-hit)*.9);
+  if(bub){ float w=(.10+.006*dist)*(.7+.6*sd), d=rr(lp,K.xy,min(K.x,K.y)); float in_=smoothstep(w,-w,d), e=length(lp/K.xy); float ph=fract(time*.21+sd*7.); float on=.34+.9*exp(-ph*4.)*smoothstep(0.,.06,ph)+1.9*wv;
+    c=hue*on*(in_*(.30+.55*exp(-e*e*1.6))+.34*exp(-d*d/(w*w*1.2)))+mix(hue,vec3(1.),.35)*on*.30*in_*exp(-dot(lp-K.xy*vec2(-.25,.42),lp-K.xy*vec2(-.25,.42))/(K.y*K.y*.16)); a=in_*.35; }
+  else { float w=.20+.012*dist, d=rr(lp,K.xy,.42); float in_=smoothstep(w,-w,d); float sh=sat(.5+.5*(lp.y/K.y*.8+lp.x/K.x*.5)); float bd=exp(-pow((lp.x/K.x*.8-lp.y/K.y*.5-.7+1.4*sd)/.34,2.)); c=hue*in_*(.020+.070*sh*sh+.055*bd)*(1.+3.*wv)+hue*.05*exp(-d*d/(w*w*2.))*(1.+4.*wv); a=in_*.50; }
+  float fog=exp(-max(0.,dist-6.)*.040*(1.-.45*wv)); float nr=smoothstep(.8,3.,dist); o=vec4(c*fog*nr*1.15,a*fog*nr); }
 #endif
 
 #ifdef SLABV
@@ -80,10 +80,10 @@ void main(){ int k=gl_VertexID/6, v=gl_VertexID%6; int e=(v==1||v==2||v==4)?1:0;
   float px=lens*Hpx*.5/z; vec3 r9=r-dE-cross(dW,r); vec2 dv=(vec2(dot(r9,rt),dot(r9,upv))/max(.1,dot(r9,fwd))-vec2(dot(r,rt),dot(r,upv))/z)*lens*Hpx*.5; float st9=mir>.5?0.:abs(dot(dv,vec2(-dr.y,dr.x)))*.75; float coc=length(vec2(apert*abs(1./focus-1./z)*Hpx,st9)), hw=.11*px; float W=sqrt(hw*hw+coc*coc)+1.; ax=vec2(sd*W/px,coc/px); vec4 g=cam*vec4(p,1.); g.xy+=vec2(-dr.y,dr.x)*sd*W*2./Hpx*vec2(1./aspect,1.)*g.w; gl_Position=g; }
 #endif
 #ifdef THRF
-in vec2 ax; in float sl, zz; out vec4 o; uniform float head, rad, tail, y0, y1, power; // head: how far the light has run
+in vec2 ax; in float sl, zz; out vec4 o; uniform float head, rad, tail, power; uniform vec3 fade; // head: how far the light has run
 void main(){ if(sl>head+.02||sl<tail) discard; float x=abs(ax.x), b=ax.y; float r=rad; float w1=sqrt(r*r+b*b*.45), k=r/w1; float body=exp(-pow(x/w1,2.)*1.1)*k; float hal=exp(-x*x/(.0022+b*b))*.13*(.047/sqrt(.0022+b*b));
   float beh=head-sl; float p1=fract((sl-time*5.2)/1.7), p2=fract((-sl-time*3.9)/2.3+.4); float pk=exp(-(1.-p1)*7.)*smoothstep(0.,.32,1.-p1)*1.6+exp(-(1.-p2)*9.)*smoothstep(0.,.32,1.-p2)*1.2; float tip=exp(-beh*beh*70.)*smoothstep(-.02,.02,beh);
-  float I=.72+pk*1.5+tip*3.2; float core=exp(-pow(x/w1,2.)*7.)*k; vec3 c=SIG*(body*min(I,2.6)+hal*(I*.8))+vec3(1.,.50,.16)*core*(pk*.9+tip*2.5+.04); c*=power*smoothstep(tail,tail+.5,sl); o=vec4(c,smoothstep(.16,.62,c.r)); }
+  float I=.72+pk*1.5+tip*3.2; float core=exp(-pow(x/w1,2.)*7.)*k; vec3 c=SIG*(body*min(I,2.6)+hal*(I*.8))+vec3(1.,.50,.16)*core*(pk*.9+tip*2.5+.04); c*=power*smoothstep(tail,tail+.5,sl); float ff=smoothstep(fade.x,fade.y,sl); ff=fade.z>0.?ff:1.-ff; o=vec4(c,smoothstep(.16,.62,c.r))*ff; }
 #endif
 
 #ifdef SEAM

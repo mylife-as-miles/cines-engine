@@ -1,26 +1,30 @@
 """Stage: the map table (Ch 03 03.05-03.06, Ch 08 08.04-08.06, Ch 09 09.06-09.07, Ch 12 12.05: the distance between
 Utah and Oregon as a physical thing).
 
-A dark, worn wooden table in a dark room, lit by one cold-white task lamp. The lamp stands at its own mark for each
+IN COLOUR since 22 Dec 2026: a printed relief map (map_table_print.py) on cream paper, a dark walnut table, brass pins,
+a red-and-white string, teal walls, one pale-gold lamp, blue night. Where "cold" stands below it means the plain string.
+
+A dark, worn walnut table in a dark room, lit by one pale-gold task lamp. The lamp stands at its own mark for each
 camera (a cheat between cuts, as on any table-top shoot; map_table_set.LAMP_MARKS): for the sheet, low at the
 table's north-east corner, raking the sheet from there; for string_low, at the table's south edge to the left of
 the lens, raking the thread from the side. On a cork board (a 1-2 cm margin) in the middle of the table lies a
-blank, matt paper map sheet (page_map, 1.2 x 0.8 m, folded accordion-wise in six 20 cm panels and once across, its
-north-west corner curling up); the map graphic is composited onto it later, so nothing is printed on it. Two steel
-map tacks with round 10 mm cold-white heads stand in it at the brief's sheet fractions, (0.62, 0.62) for Garden
+matt paper map sheet (page_map, 1.2 x 0.8 m, folded accordion-wise in six 20 cm panels and once across, its
+north-west corner curling up); it is printed with the real relief, rivers, lakes and
+state lines round the two towns (public-domain data), with no names, roads or marks. Two brass map pins with round
+10 mm heads stand in it at the brief's sheet fractions, (0.62, 0.62) for Garden
 City, Utah (lower right) and (0.18, 0.30) for Huntington, Oregon (upper left), each leaning a few degrees toward
-the other. A taut cotton thread 0.92 mm across (three plies) is tied to each shaft with one tight turn and a half
+the other. A taut cotton thread 0.92 mm across (three plies, one red) is tied to each shaft with one tight turn and a half
 hitch, its cut ends lying 1-1.5 cm on the paper, and runs straight between them, casting a fine shadow on the
 paper. A spool of the same thread, two spare tacks and a pencil (its butt on the wood, its point resting on the
 paper's margin) lie east of the sheet in the lamp's spill. In the west wall a window with a slatted blind and the
 cold night behind it (out of string_low's frame); a weak cold light in the room's far corner keeps the far walls
-and the table's far edge a readable dark grey. No people, no words, no marks anywhere. `cast` is ignored.
+and the table's far edge a readable dark blue-green, with a warm lamp glow on the far wall. No people, no words, no marks anywhere. `cast` is ignored.
 
 Dial (environment):
   STRING=cold (default) | amber
-      cold: plain off-white cotton.
+      cold: red-and-white twisted cotton.
       amber: the taut span alone (not the turns, hitches or cut ends) takes an emissive core of the film's AMBER
-      (1.0, 0.5, 0.14), and a thin amber line light just under the span draws a faint warm line on the paper beneath
+      (1.0, 0.30, 0.03: the signal's reserved orange), and a thin amber line light just under the span draws a faint warm line on the paper beneath
       it. Nothing else changes, so a cold and an amber frame of one camera register to the pixel (same camera, lens,
       seed).
 
@@ -50,12 +54,12 @@ Cameras (beat):
         out/stages/map_table/final.png --res 1280x720 --spp 64 --nocast
     (writes final_string_low_cold.png, final_string_low_amber.png and final_sheet.png)
 
-Every final frame (final_*.png) writes beside it:
+Every final frame (final_*.png, color_*.png) writes beside it, at the delivered size:
   final_<x>.corners.json  page_map's corners (top-left = the map's north-west), the pins and the span's ends in
                           pixels, and a homography from sheet coordinates (u right, v down, 0..1) to pixels (good where
                           the corners themselves are out of frame or behind the low camera);
   final_<x>.mask.png      page_map's visible coverage (pins, thread and fibres cut out of it), raw;
-  final_<x>_matte.png     STRING=amber only: the amber alone on black, recoloured to the film's amber in display
+  final_<x>_matte.png     STRING=amber, final_* only (color_* needs none: the full-colour grade keeps the orange): the amber alone on black, recoloured to the film's amber in display
                           space ((255, 160, 40) x its intensity), for the edit to composite after the grade.
 For STRING=amber the final's _graded.png already has that matte laid over it after shoot.py's grade (which on its
 own turns amber toward beige): map_table_amber.composite, run from frame_metadata. The raw frame is untouched.
@@ -65,6 +69,7 @@ the grade).
 """
 import math
 import os
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -189,7 +194,7 @@ def _settings():
 def _matte(orig, path, samples, res, **kw):
     """The amber alone on black: only the thread's glow and its line light; every other light, the haze and the
     window's night off (the geometry stays, so the pins and the paper occlude and receive as in the frame)."""
-    off = [st.OBJ[k] for k in ("lamp_spot", "lamp_glow", "bounce", "rim", "window_light", "haze", "night", "lamp_bulb")]
+    off = [st.OBJ[k] for k in ("lamp_spot", "lamp_glow", "bounce", "rim", "room_glow", "window_light", "haze", "night", "lamp_bulb")]
     was = [o.hide_render for o in off]
     try:
         for o in off:
@@ -219,17 +224,20 @@ def install_hook():
         _settings()
         LAST.clear()
         stem = os.path.splitext(os.path.basename(path))[0]
-        final = stem == "final" or stem.startswith("final_") or os.environ.get("MAPTABLE_EXTRAS") == "1"
+        final = stem in ("final", "color") or stem.startswith(("final_", "color_")) or os.environ.get("MAPTABLE_EXTRAS") == "1"
+        # the amber matte belongs to the old cold grade; in full colour the string's own orange comes through the grade
+        matte = state == "amber" and not stem.startswith("color")
         print(f"MAPTABLE camera {name}: lamp mark {mark}, STRING={state}, final extras {final}", flush=True)
         if final:
             try:
                 sk.render_object_mask(orig, path, st.OBJ["page_map"], samples, res, **kw)
-                LAST["mask"] = os.path.basename(os.path.splitext(path)[0] + ".mask.png")
+                LAST["mask_path"] = os.path.splitext(path)[0] + ".mask.png"
+                LAST["mask"] = os.path.basename(LAST["mask_path"])
             except Exception as exc:                                     # the frame matters more than the mask
                 print(f"MAPTABLE warning: page_map mask failed ({exc!r})", flush=True)
                 if not os.path.exists(path):
                     orig(path, samples, res, **kw)
-            if state == "amber":
+            if matte:
                 mp = os.path.join(os.path.dirname(path), f"{stem}_matte.png")
                 _matte(orig, mp, samples, res, **kw)
                 try:
@@ -246,6 +254,15 @@ def install_hook():
 
 
 # ---------------------------------------------------------------- corners for the graphics
+
+def fit_mask(path, size):
+    """shoot.py --deliver enlarges the picture after the render: bring the mask written beside it to the same size with
+    the same filter (Lanczos, unsharpened), so that the two still lie on each other."""
+    tmp = path + ".tmp.png"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf",
+                    f"scale={size[0]}:{size[1]}:flags=lanczos,format=gray", tmp], check=True)
+    os.replace(tmp, path)
+
 
 def _px(scene, p, res):
     q = world_to_camera_view(scene, scene.camera, Vector(p))
@@ -310,6 +327,7 @@ def frame_metadata(name, scene, resolution):
                      "stands off that plane by up to 3.5 mm along its folds and 9 mm at the curled north-west corner "
                      "(corner_lift_m); composite before the grade, multiplied into the paper's shading.")}
     if LAST.get("mask"):
+        fit_mask(LAST["mask_path"], resolution)
         out["mask"] = LAST["mask"]
     if LAST.get("matte"):
         out["amber_matte"] = LAST["matte"]

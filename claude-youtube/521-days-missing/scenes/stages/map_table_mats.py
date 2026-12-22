@@ -1,6 +1,7 @@
-"""Materials for the map table (Cycles, Principled BSDF): the worn dark table wood, the matt map paper with its fold
-creases and pin holes, the grey pinboard under it, steel, the pins' cold-white heads, cotton string (cold, or with a
-weak amber core: the film's signal), the lamp's enamel and glows, the room's plaster and the blinds.
+"""Materials for the map table (Cycles, Principled BSDF): the worn dark walnut table, the matt map paper printed with a
+relief map (map_table_print.py) and its fold creases and pin holes, the cork board under it, steel, the brass pins, the
+red-and-white cotton string (or, on the dial, its span glowing the film's signal orange), the lamp's enamel and glows,
+the room's painted plaster and the blinds.
 
 Every material works in object space (metres), so a part keeps its pattern wherever it is put. The node helpers and
 the wood and paper recipes are adapted from the last film's evidence_table_mats.py (copied, not imported, so this
@@ -8,9 +9,23 @@ stage stands alone).
 """
 import bpy  # noqa: F401  (first: bmesh and mathutils only exist once bpy is loaded)
 
-AMBER = (1.0, 0.50, 0.14)          # the film's one colour (as relay_void_set.AMBER): the signal, nothing else
-COLD = (0.86, 0.92, 1.0)           # the lamp: a neutral, slightly cold white LED (as evidence_table.COLD)
-NIGHT = (0.52, 0.64, 0.86)         # the window: cold night outside
+AMBER = (1.0, 0.30, 0.03)          # the film's reserved deep orange: the signal, nothing else
+LAMP = (1.0, 0.83, 0.60)           # the lamp: pale gold, not so yellow that it eats the map's blues
+NIGHT = (0.24, 0.44, 1.0)          # the window: blue night outside, and every shade in the room
+
+
+def _ramp(nt, src, stops, ease=False):
+    """A pigment ramp: stops = ((position, linear rgb), ...)."""
+    n = _n(nt, "ShaderNodeValToRGB")
+    n.color_ramp.interpolation = "EASE" if ease else "LINEAR"
+    e = n.color_ramp.elements
+    stops = sorted(stops)
+    for el, (pos, rgb) in ((e[0], stops[0]), (e[1], stops[-1])):
+        el.position, el.color = pos, (*rgb, 1.0)
+    for pos, rgb in stops[1:-1]:
+        e.new(pos).color = (*rgb, 1.0)
+    _link(nt, src, n.inputs["Fac"])
+    return n.outputs["Color"]
 
 
 # ---------------------------------------------------------------- node helpers
@@ -199,13 +214,13 @@ def worn_wood(name, plank_w, y0, light=(0.085, 0.052, 0.03), dark=(0.032, 0.019,
         wear = _math(nt, "MAXIMUM", _math(nt, "MULTIPLY", wear, 0.35),
                      _math(nt, "MULTIPLY", _maprange(nt, y, front_y, front_y + 0.22, 1.0, 0.0),
                            _maprange(nt, wear_n, 0.38, 0.6, 0.0, 1.0)))
-    col = _mix(nt, _math(nt, "MULTIPLY", wear, 0.45), col, _mix(nt, 1.0, col, (1.45, 1.35, 1.3), "MULTIPLY"))
+    col = _mix(nt, _math(nt, "MULTIPLY", wear, 0.45), col, _mix(nt, 1.0, col, (1.60, 1.38, 1.15), "MULTIPLY"))
     s1 = _scratches(nt, o, 0.35, 0.6)
     s2 = _scratches(nt, o, -0.9, 0.45, scale=(1.0, 320.0, 1.0))
     s3 = _scratches(nt, o, 1.45, 0.25, scale=(2.0, 180.0, 1.0))
     scr = _math(nt, "MAXIMUM", _math(nt, "MAXIMUM", s1, s2), s3)
     scr = _math(nt, "MULTIPLY", scr, scratches)
-    col = _mix(nt, _math(nt, "MULTIPLY", scr, 0.55), col, (0.15, 0.11, 0.075))
+    col = _mix(nt, _math(nt, "MULTIPLY", scr, 0.55), col, (0.24, 0.145, 0.080))
     edge = _maprange(nt, _ao(nt, 0.004, inside=True), 0.6, 1.0, 1.0, 0.0)
     col = _mix(nt, _math(nt, "MULTIPLY", edge, 0.6), col, (0.13, 0.09, 0.06))
     grime = _maprange(nt, _ao(nt, 0.012), 0.3, 1.0, 0.85, 0.0)
@@ -280,11 +295,68 @@ def _translucent(nt, b, fac, rgb):
     return mx
 
 
-def map_paper(name, w, h, folds_x=(), folds_y=(), holes=(), rgb=(0.80, 0.78, 0.73), rough=0.9):
+INK_SHADE = ((0.0, (0.20, 0.15, 0.27)), (0.30, (0.56, 0.49, 0.56)), (0.50, (1.0, 1.0, 1.0)), (0.75, (1.24, 1.21, 1.10)),
+             (1.0, (1.42, 1.36, 1.18)))        # printed hillshade: violet-brown shadow, warm light
+
+
+def _printed(nt, x, y, w, h, prints, paper, edge_mm):
+    """The relief map in ink: height tints, hillshade, woodland, contours, state lines, rivers, lakes; a paper margin with
+    a double neat line. prints = the two float pictures of map_table_print.fields. No words."""
+    import map_table_print as mp
+    uv = _n(nt, "ShaderNodeCombineXYZ")
+    _link(nt, _math(nt, "ADD", _math(nt, "DIVIDE", x, w), 0.5), uv.inputs["X"])
+    _link(nt, _math(nt, "ADD", _math(nt, "DIVIDE", y, h), 0.5), uv.inputs["Y"])
+    chan = []
+    for im in prints:
+        t = _n(nt, "ShaderNodeTexImage", interpolation="Cubic", extension="EXTEND")
+        t.image = im
+        _link(nt, uv.outputs[0], t.inputs["Vector"])
+        s = _n(nt, "ShaderNodeSeparateColor")
+        _link(nt, t.outputs["Color"], s.inputs["Color"])
+        chan.append((s.outputs[0], s.outputs[1], s.outputs[2], t.outputs["Alpha"]))
+    (el, hs, river, lake), (border, steep, wood, _) = chan
+    o = _obj(nt)
+    # the plates drift a little and the ink lies unevenly
+    dens = _noise(nt, o, 1.0, 4.0, 0.6, mapping=(9.0, 9.0, 9.0), offset=(4.0, 1.0, 0.0))
+    grain = _noise(nt, o, 3800.0, 2.0, 0.6)
+    col = _ramp(nt, el, mp.RAMP)
+    trees = _math(nt, "MULTIPLY", _maprange(nt, wood, 0.50, 0.66, 0.0, 1.0, smooth=True), _maprange(nt, el, 0.42, 0.62, 1.0, 0.15))
+    stipple = _maprange(nt, _noise(nt, o, 1500.0, 3.0, 0.7), 0.40, 0.60, 0.35, 1.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", trees, stipple), 0.62), col, (0.050, 0.170, 0.070))
+    col = _mix(nt, 1.0, col, _ramp(nt, hs, INK_SHADE), "MULTIPLY")
+    # contours: |distance to the next level| in mm from the height and its steepness, every fifth one heavier
+    for step, wid, dark in ((40.0, 0.085, 0.42), (8.0, 0.13, 0.50)):
+        f = _math(nt, "FRACT", _math(nt, "MULTIPLY", el, step))
+        f = _math(nt, "MINIMUM", f, _math(nt, "SUBTRACT", 1.0, f))
+        d = _math(nt, "DIVIDE", f, _math(nt, "MAXIMUM", _math(nt, "MULTIPLY", steep, step), 0.02))
+        col = _mix(nt, _maprange(nt, d, wid * 0.35, wid, dark, 0.0), col, _mix(nt, 1.0, col, (0.42, 0.24, 0.16), "MULTIPLY"))
+    # state lines: a rose band and a thin broken line
+    col = _mix(nt, _maprange(nt, border, 0.5, 1.7, 0.42, 0.0, smooth=True), col, _mix(nt, 1.0, col, (1.10, 0.42, 0.72), "MULTIPLY"))
+    dash = _maprange(nt, _noise(nt, o, 210.0, 0.0, 0.5), 0.46, 0.49, 0.0, 1.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", _maprange(nt, border, 0.09, 0.15, 0.85, 0.0), dash), col, (0.115, 0.030, 0.095))
+    # water: blue lines that swell downstream, lakes from pale shallows to deep, a dark shore and faint water lines
+    col = _mix(nt, _maprange(nt, river, 0.0, 0.10, 0.96, 0.0), col, (0.022, 0.175, 0.560))
+    deep = _math(nt, "MULTIPLY", lake, -1.0)
+    wcol = _ramp(nt, _maprange(nt, deep, 0.0, 9.0, 0.0, 1.0),
+                 ((0.0, (0.150, 0.480, 0.780)), (0.18, (0.075, 0.340, 0.740)), (0.55, (0.030, 0.200, 0.620)), (1.0, (0.018, 0.120, 0.480))))
+    lines = _math(nt, "ABSOLUTE", _math(nt, "SINE", _math(nt, "DIVIDE", 4.2, _math(nt, "ADD", _math(nt, "MULTIPLY", deep, 0.32), 0.30))))
+    wcol = _mix(nt, _maprange(nt, lines, 0.0, 0.22, 0.30, 0.0), wcol, (0.020, 0.110, 0.420))
+    col = _mix(nt, _maprange(nt, deep, -0.03, 0.05, 0.0, 1.0), col, wcol)
+    col = _mix(nt, _maprange(nt, _math(nt, "ABSOLUTE", deep), 0.09, 0.17, 0.85, 0.0), col, (0.012, 0.070, 0.300))
+    # ink on this paper: grain, uneven density, a sun-faded side; then the unprinted margin and its neat lines
+    col = _mix(nt, 1.0, col, _combine(nt, _maprange(nt, grain, 0.3, 0.7, 0.88, 1.12)), "MULTIPLY")
+    col = _mix(nt, _maprange(nt, dens, 0.35, 0.72, 0.02, 0.20), col, tuple(c * 0.92 for c in paper))
+    neat = _math(nt, "MAXIMUM", _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", edge_mm, 15.0)), 0.18, 0.26, 1.0, 0.0),
+                 _maprange(nt, _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", edge_mm, 12.6)), 0.45, 0.55, 1.0, 0.0))
+    col = _mix(nt, _maprange(nt, edge_mm, 14.95, 15.05, 1.0, 0.0), col, paper)
+    return _mix(nt, _math(nt, "MULTIPLY", neat, 0.88), col, (0.075, 0.045, 0.035))
+
+
+def map_paper(name, w, h, folds_x=(), folds_y=(), holes=(), rgb=(0.80, 0.78, 0.73), rough=0.9, prints=None):
     """The map sheet: matt uncoated paper, slightly warm (the grade cools it to neutral). Felted fibre tooth and a
     finer grain (bump), a slow +-3 % tone drift and faint mottling, handling smudges, the last few millimetres of
-    the edge a little darker, fold creases as fine sharp lines (a hairline ridge in the bump and a faint pale line
-    where the fibres have opened), and a small pucker round each pin hole. Object space is the sheet's own plane
+    the edge a little darker, the relief map printed on it (prints), fold creases as fine sharp lines (a hairline ridge in the bump and a faint pale line
+    where the ink has cracked off and the fibres have opened), and a small pucker round each pin hole. Object space is the sheet's own plane
     (x across, y up the map, origin at the centre), so `folds_x` / `folds_y` / `holes` are sheet coordinates."""
     m, nt, b = _new(name)
     o = _obj(nt)
@@ -300,6 +372,9 @@ def map_paper(name, w, h, folds_x=(), folds_y=(), holes=(), rgb=(0.80, 0.78, 0.7
     ex = _math(nt, "SUBTRACT", w / 2, _math(nt, "ABSOLUTE", x))
     ey = _math(nt, "SUBTRACT", h / 2, _math(nt, "ABSOLUTE", y))
     e = _math(nt, "MINIMUM", ex, ey)
+    if prints:
+        ink = _printed(nt, x, y, w, h, prints, rgb, _math(nt, "MULTIPLY", e, 1000.0))
+        col = _mix(nt, 1.0, ink, _mix(nt, 1.0, col, tuple(1.0 / c for c in rgb), "MULTIPLY"), "MULTIPLY")   # the paper shows through
     jag = _maprange(nt, _noise(nt, o, 80.0, 3.0, 0.6), 0.3, 0.7, 0.0, 0.003)
     col = _mix(nt, _maprange(nt, _math(nt, "SUBTRACT", e, jag), 0.0, 0.007, 0.28, 0.0), col, tuple(c * 0.78 for c in rgb))
     # fold creases: |distance to the fold line| -> a hairline (0.35 mm) and a softer 3 mm shoulder
@@ -315,7 +390,8 @@ def map_paper(name, w, h, folds_x=(), folds_y=(), holes=(), rgb=(0.80, 0.78, 0.7
             crease = one if crease is None else _math(nt, "MAXIMUM", crease, one)
     if crease is not None:
         wear = _maprange(nt, _noise(nt, o, 25.0, 3.0, 0.6, offset=(1.1, 2.2, 0.0)), 0.3, 0.7, 0.4, 1.0)
-        col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", crease, wear), 0.12), col, tuple(min(1.0, c * 1.12) for c in rgb))
+        col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", crease, wear), 0.62 if prints else 0.12), col,
+                   tuple(min(1.0, c * 1.12) for c in rgb))
     # pin holes: a 0.5 mm dark hole edge and a 4 mm pucker (bump only)
     pucker = None
     for (hx, hy) in holes:
@@ -326,7 +402,7 @@ def map_paper(name, w, h, folds_x=(), folds_y=(), holes=(), rgb=(0.80, 0.78, 0.7
     _link(nt, col, b.inputs["Base Color"])
     _link(nt, _math(nt, "ADD", rough, _maprange(nt, mott, 0.3, 0.7, -0.04, 0.04), clamp=True), b.inputs["Roughness"])
     b.inputs["Specular IOR Level"].default_value = 0.3
-    b.inputs["Sheen Weight"].default_value = 0.14
+    b.inputs["Sheen Weight"].default_value = 0.06 if prints else 0.14
     b.inputs["Sheen Roughness"].default_value = 0.6
     b.inputs["Subsurface Weight"].default_value = 0.05
     b.inputs["Subsurface Radius"].default_value = (0.0015, 0.0012, 0.0009)
@@ -397,6 +473,23 @@ def steel(name, rgb=(0.62, 0.63, 0.65), rough=0.2):
     return m
 
 
+def brass(name, rgb=(0.86, 0.58, 0.20), rough=0.24):
+    """Turned brass, handled for years: bright where fingers polish it, browner and duller in between, fine lathe rings."""
+    m, nt, b = _new(name)
+    o = _obj(nt)
+    _, _, z = _xyz(nt, o)
+    tarnish = _maprange(nt, _noise(nt, o, 260.0, 4.0, 0.65), 0.42, 0.68, 0.0, 1.0)
+    col = _mix(nt, _math(nt, "MULTIPLY", tarnish, 0.62), rgb, (0.40, 0.215, 0.060))
+    speck = _maprange(nt, _noise(nt, o, 1500.0, 3.0, 0.6), 0.62, 0.74, 0.0, 0.5)
+    col = _mix(nt, speck, col, (0.20, 0.10, 0.03))
+    _link(nt, col, b.inputs["Base Color"])
+    b.inputs["Metallic"].default_value = 0.92
+    _link(nt, _math(nt, "ADD", _maprange(nt, tarnish, 0.0, 1.0, rough - 0.05, rough + 0.20), 0.0), b.inputs["Roughness"])
+    lathe = _math(nt, "SINE", _math(nt, "MULTIPLY", z, 26000.0))
+    _bump(nt, b, _math(nt, "ADD", _math(nt, "MULTIPLY", lathe, 0.3), _noise(nt, o, 2500.0, 2.0, 0.5)), 0.05, 0.00004)
+    return m
+
+
 def pin_head(name, rgb=(0.84, 0.86, 0.88)):
     """The round cold-white head: moulded plastic, glossy with a faint orange-peel, a little light through it."""
     m, nt, b = _new(name)
@@ -457,7 +550,7 @@ def cotton(name, rgb=(0.74, 0.73, 0.70), glow=0.0, glow_rgb=AMBER, span=None, fa
         b.inputs["Emission Color"].default_value = (*glow_rgb, 1)
         _link(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", core, mask), glow), b.inputs["Emission Strength"])
         # where it glows, the cotton itself takes a little of its own colour and lets less of the cold key back
-        warm = _mix(nt, 1.0, col, (0.78, 0.62, 0.48), "MULTIPLY")
+        warm = _mix(nt, 1.0, col, (0.85, 0.34, 0.07), "MULTIPLY")
         col = _mix(nt, mask, col, warm)
         b.inputs["Subsurface Weight"].default_value = 0.35
     _link(nt, col, b.inputs["Base Color"])
@@ -491,13 +584,14 @@ def glow(name, rgb, strength):
     return m
 
 
-def plaster(name, rgb=(0.05, 0.048, 0.046)):
-    """Old painted plaster: matt emulsion, a slow uneven tone (dirtier toward the floor) and a trowelled tooth."""
+def plaster(name, rgb=(0.045, 0.150, 0.185)):
+    """Old painted plaster, deep teal: matt emulsion, patched and faded in slow clouds, dirtier toward the floor, a
+    trowelled tooth."""
     m, nt, b = _new(name)
     o = _obj(nt)
     _, _, z = _xyz(nt, o)
     slow = _noise(nt, o, 1.2, 4.0, 0.6)
-    col = _mix(nt, _maprange(nt, slow, 0.3, 0.7, 0.0, 1.0), tuple(c * 1.15 for c in rgb), tuple(c * 0.8 for c in rgb))
+    col = _ramp(nt, slow, ((0.30, tuple(c * 0.62 for c in rgb)), (0.52, rgb), (0.72, (rgb[0] * 2.3, rgb[1] * 1.35, rgb[2] * 1.05))), True)
     col = _mix(nt, _maprange(nt, z, 0.0, 0.9, 0.5, 0.0), col, tuple(c * 0.6 for c in rgb))
     _link(nt, col, b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.9

@@ -2,11 +2,12 @@
 Department's releases and the court steps).
 
 The channel's record desk, brought over from the last film (prize-that-became-a-prison/scenes/stages/
-evidence_table.py) with every one of that film's props taken off it: a dark, worn wooden table in a dark room, lit
-only by one adjustable desk lamp whose light is a neutral, slightly cold white (no warm bulb: this film's only warm
-colour is the signal, and nothing on this table is the signal). On the table lie plain A4 pages, a closed folder of
-grey board, a pen and a paper clip. Every paper face is blank: the typeset text of a public record is composited onto
-`page_main` later, with a pale mark drawn under a phrase as the narrator says it. No people.
+evidence_table.py) with every one of that film's props taken off it. IN COLOUR since 22 Dec 2026: an oiled walnut table, a
+pale-gold desk lamp, the blue evening of a window off to the right in every shade, cream A4 pages, a blue-green
+folder, a red lacquer pen with brass trims; for the page camera a green blotter in oxblood leather and a brass lamp with
+a green glass shade at the frame's top-left corner (evidence_table_desk.py). Nothing on this table wears the signal's
+orange. Every paper face is blank: the typeset text of a public record is composited onto `page_main` later, with a
+pale mark drawn under a phrase as the narrator says it. No people.
 
     <bpy python> -I scenes/shoot.py -- evidence_table <cam> out.png --nocast
 
@@ -22,7 +23,7 @@ Cameras (each a beat of the shot plan):
                 at the right, the front edge and the dark floor along
                 the bottom (where the legal steps rise). Returns the corners of all three pages.
 
-A final_<cam>.png also writes final_<cam>.corners.json (top-left pixel origin; corner order top_left, top_right,
+A final_<cam>.png or color_<cam>.png also writes (the same names, at the delivered size) final_<cam>.corners.json (top-left pixel origin; corner order top_left, top_right,
 bottom_right, bottom_left of each sheet as the record reads, i.e. the sheet's own +y is the top of the record) and,
 for page and page_foot, final_<cam>.mask.png (an antialiased matte of page_main alone). No environment dials.
 
@@ -40,6 +41,7 @@ pencil, folder, mug) and the overhead re-framed with the lamp's head entering fr
 """
 import math
 import os
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,12 +57,14 @@ import props  # noqa: E402
 import setkit as sk  # noqa: E402
 import evidence_table_mats as mt  # noqa: E402
 import evidence_table_paper as pp  # noqa: E402
+import evidence_table_desk as dk  # noqa: E402
 
 TOP = pp.TOP                       # table top height
 TL, TW, TT = 2.2, 1.05, 0.045      # table length (x), depth (y), top thickness
 EXPOSURE = -1.4
-COLD = (0.86, 0.92, 1.0)           # the lamp: a neutral, slightly cold white (an LED bulb, not a warm filament)
-BOUNCE_RGB = (0.82, 0.88, 1.0)     # what comes back off the dark ceiling and walls: colder still
+LAMP_RGB = (1.0, 0.83, 0.60)       # the lamp: pale gold (never the signal's orange)
+NIGHT_RGB = (0.27, 0.47, 1.0)      # the blue evening the room stands in: every shade, and the window off to the right
+WOOD_RGB = (1.0, 0.72, 0.48)       # the lamp's light coming back off the wood and the wall behind it
 
 # The desk lamp (desk-lamp.glb at 0.55 m, turn 0, base centred on the origin): its shade looks along +Y and down. A
 # ray probe of the shade's cavity puts the bulb about here and the reflector's axis 47 degrees below horizontal
@@ -87,25 +91,28 @@ def _orbit(aim, dist, elev_deg, yaw_deg):
                                                              math.sin(e))))
 
 
-_PAGE_AIM = (0.062, -0.279, TOP)
+_PAGE_AIM = (0.038, -0.279, TOP)
 _FOOT_AIM = (0.035, -0.432, TOP - 0.004)
 _FOOT_LOOK = (0.035, -0.432, TOP + 0.024)     # aimed ~3 degrees higher than the orbit's centre
 CAMERAS = {
-    # the record close: 72 degrees down, swung 1.5 degrees right so the page lies ~5 degrees off square, its centre
-    # ~45% from the left, filling ~75% of the height; the lamp's light falling off from its upper left; the pen in
-    # the right third; a stack's corner soft at the top right
-    "page": dict(loc=_orbit(_PAGE_AIM, 0.94, 72.0, 1.5), aim=_PAGE_AIM, lens=50, focus="fx_page", fstop=7.1,
-                 hide=("layout", "foot"), haze=0.0, cone=False, level=1.45, hide_lamp=True, exposure=-1.4),
+    # the record close: 72 degrees down, swung 3 degrees left, filling ~75% of the height; the lamp's light falling off
+    # from its upper left; the pen in the right third.
+    # DO NOT MOVE: this is the camera that made final_page.corners.json and final_page.mask.png, which place the typeset
+    # record in the film. (On 21 Dec it had been swung to aim x 0.062, yaw +1.5 without re-rendering those, so the code
+    # and the film's corners no longer agreed; put back on 22 Dec.)
+    "page": dict(loc=_orbit(_PAGE_AIM, 0.94, 72.0, -3.0), aim=_PAGE_AIM, lens=50, focus="fx_page", fstop=7.1,
+                 hide=("layout", "foot"), haze=0.0, cone=False, level=1.70, hide_lamp=True, exposure=-1.4,
+                 bounce=9.0, table_return=5.0, window=9.0),
     # the foot of the page and the desk's front edge: low from the front right, the last lines of the page across
     # the middle, the worn front edge low in the lower-left (front face and dark under it at most the bottom 15%),
     # a pencil soft in the foreground
     "page_foot": dict(loc=_orbit(_FOOT_AIM, 0.56, 36.0, 8.0), aim=_FOOT_LOOK, lens=60, focus="fx_page_foot",
-                      fstop=11.0, hide=("layout", "pen", "pagecam"), haze=0.0, cone=False, level=1.6, exposure=-1.2,
+                      fstop=11.0, hide=("layout", "pen", "pagecam", "desk"), haze=0.0, cone=False, level=1.6, exposure=-1.2,
                       lamp=(-0.42, 0.02, -130.0), spot=(66.0, 0.82)),
     # straight down, long lens, high: a flat graphic plan of the desk, the lamp's head entering from the top-left
     # corner (its base out of frame), its glow in the air under the shade
     "overhead": dict(loc=(0.16, -0.28, TOP + 2.6), aim=(0.16, -0.2795, TOP), lens=75, focus="fx_page", fstop=8.0,
-                     hide=("pagecam", "foot"), haze=0.006, cone=True, cone_density=0.09, lamp=(-0.43, 0.07, -126.7),
+                     hide=("pagecam", "foot", "desk"), haze=0.006, cone=True, cone_density=0.09, lamp=(-0.43, 0.07, -126.7),
                      spot=(64.0, 0.82), level=1.7, rim=6.0, arris=1.0, dressing=3.0, exposure=-1.35),
 }
 
@@ -123,43 +130,43 @@ def materials():
     if M:
         return M
     M.update(
-        # the same worn boards as the last film, a little less red so the cold lamp leaves them a dark neutral brown
+        # the same worn boards as the last film, oiled walnut
         # the figure stretched along the boards (long arches, not short ellipses) at half the ring contrast, each
         # board its own tone, a slow roughness drift, micro pores and scratches for grazing views, no streaks
-        wood=mt.worn_wood("table wood", TW / 4, -TW / 2, light=(0.10, 0.063, 0.038), dark=(0.038, 0.023, 0.014),
-                          rough=0.58, rings=((0.585, -0.33, 0.041), (-0.62, 0.30, 0.04)), front_y=-TW / 2,
+        wood=mt.worn_wood("table wood", TW / 4, -TW / 2, light=(0.240, 0.112, 0.048), dark=(0.066, 0.025, 0.010),
+                          rough=0.52, rings=((0.585, -0.33, 0.041), (-0.62, 0.30, 0.04)), front_y=-TW / 2,
                           scratches=0.35, streaks=0.0, ring_contrast=0.45, pore_contrast=0.2, stretch=2.2,
                           board_tint=0.14, rough_drift=0.11, fine=0.02, ring_freq=150.0, pore_len=110.0,
                           ring_wobble=0.02),
-        leg=mt.worn_wood("table leg wood", 0.08, -0.04, light=(0.065, 0.04, 0.024), dark=(0.026, 0.016, 0.01),
+        leg=mt.worn_wood("table leg wood", 0.08, -0.04, light=(0.15, 0.068, 0.029), dark=(0.046, 0.018, 0.008),
                          rough=0.55),
-        floor=mt.worn_wood("floorboards", 0.14, -4.0, light=(0.05, 0.04, 0.032), dark=(0.022, 0.017, 0.013),
+        floor=mt.worn_wood("floorboards", 0.14, -4.0, light=(0.115, 0.055, 0.026), dark=(0.040, 0.018, 0.009),
                            rough=0.7, scratches=0.4, ring_contrast=0.3, stretch=2.2, pore_len=110.0, board_tint=0.08,
                            ring_wobble=0.012),
-        wall=mt.plaster("wall plaster", (0.045, 0.046, 0.048)),
+        wall=mt.plaster("wall plaster", (0.040, 0.105, 0.115)),
         # the record: matt bond, barely warm, no smudges (the typeset text sits on it): a coarser tooth, a slow
         # +-4 % drift (albedo 0.76-0.82) and an old tri-fold (ridge at +h/6, valley at -h/6)
-        record=mt.paper("record paper", (0.80, 0.79, 0.75), 0.88, fibre=0.045, smudge=0.0, translucency=0.10,
+        record=mt.paper("record paper", (0.87, 0.80, 0.66), 0.88, fibre=0.045, smudge=0.0, translucency=0.10,
                         tooth=0.022, drift=0.04, creases=((A4[1] / 6, 1), (-A4[1] / 6, -1))),
         # the other pages: a little greyer, handled, the edges toned
-        paper=mt.paper("handled paper", (0.72, 0.71, 0.67), 0.87, 0.05, 0.035, translucency=0.12,
+        paper=mt.paper("handled paper", (0.78, 0.70, 0.54), 0.87, 0.05, 0.035, translucency=0.12,
                        edge_tone=A4, tooth=0.02, drift=0.04),
-        stack=mt.paper("stack paper", (0.74, 0.73, 0.69), 0.87, 0.05, 0.02, translucency=0.10, edge_tone=A4,
+        stack=mt.paper("stack paper", (0.80, 0.72, 0.56), 0.87, 0.05, 0.02, translucency=0.10, edge_tone=A4,
                        tooth=0.02, drift=0.035),
-        # grey pressboard, the fold and the edges rubbed paler
-        board=mt.board("folder board", (0.25, 0.255, 0.26), 0.86, size=(0.24, 0.315), spine="x-"),
-        box=mt.board("box board", (0.17, 0.175, 0.18), 0.82),
-        pen=mt.plastic("pen plastic", (0.012, 0.012, 0.014), 0.42, 0.45),
-        chrome=mt.satin_metal("pen metal", (0.62, 0.62, 0.62), 0.3),
+        # blue-green pressboard, the fold and the edges rubbed paler
+        board=mt.board("folder board", (0.055, 0.150, 0.170), 0.86, size=(0.24, 0.315), spine="x-"),
+        box=mt.board("box board", (0.22, 0.13, 0.06), 0.82),
+        pen=mt.plastic("pen lacquer", (0.190, 0.010, 0.016), 0.24, 0.5, 0.10),
+        chrome=mt.brass("pen brass", rough=0.2),
         clip=mt.satin_metal("clip wire", (0.6, 0.61, 0.62), 0.24),
         binder=mt.plastic("binder clip enamel", (0.008, 0.008, 0.009), 0.3, 0.5, 0.08),
-        pencil=mt.plastic("pencil lacquer", (0.03, 0.033, 0.036), 0.38, 0.5, 0.06),
-        pencil_wood=mt.matte("pencil wood", (0.32, 0.29, 0.25), 0.75),
+        pencil=mt.plastic("pencil lacquer", (0.62, 0.42, 0.035), 0.38, 0.5, 0.06),
+        pencil_wood=mt.matte("pencil wood", (0.50, 0.33, 0.18), 0.75),
         graphite=mt.satin_metal("pencil lead", (0.07, 0.07, 0.075), 0.42),
-        glaze=mt.plastic("mug glaze", (0.22, 0.225, 0.235), 0.6, 0.5, 0.04),
-        clay=mt.matte("mug foot clay", (0.2, 0.2, 0.205), 0.9),
-        enamel=mt.plastic("lamp reflector enamel", (0.7, 0.7, 0.7), 0.36, 0.5, 0.05),
-        bulb=mt.glow("lamp bulb", (0.86, 0.92, 1.0), 12.0),
+        glaze=mt.plastic("mug glaze", (0.050, 0.110, 0.300), 0.6, 0.5, 0.04),
+        clay=mt.matte("mug foot clay", (0.40, 0.22, 0.13), 0.9),
+        enamel=mt.plastic("lamp reflector enamel", (0.76, 0.70, 0.56), 0.36, 0.5, 0.05),
+        bulb=mt.glow("lamp bulb", LAMP_RGB, 12.0),
     )
     return M
 
@@ -301,7 +308,7 @@ def lamp():
     bulb.visible_volume_scatter = False
     parts.append(bulb)
     li = bpy.data.lights.new("lamp_spot", "SPOT")
-    li.energy, li.color = 46.0, COLD
+    li.energy, li.color = 46.0, LAMP_RGB
     li.spot_size, li.spot_blend = math.radians(SPOT[0]), SPOT[1]
     li.shadow_soft_size = 0.04
     spot = bpy.data.objects.new("lamp_spot", li)
@@ -309,7 +316,7 @@ def lamp():
     spot.matrix_world = Matrix.Translation(BULB) @ AXIS.to_track_quat("-Z", "Y").to_matrix().to_4x4()
     parts.append(spot)
     pl = bpy.data.lights.new("lamp_glow", "POINT")
-    pl.energy, pl.color, pl.shadow_soft_size = 0.26, COLD, 0.012
+    pl.energy, pl.color, pl.shadow_soft_size = 0.26, LAMP_RGB, 0.012
     glow = bpy.data.objects.new("lamp_glow", pl)
     bpy.context.scene.collection.objects.link(glow)
     glow.location = BULB - AXIS * 0.004
@@ -321,7 +328,7 @@ def lamp():
     # a small cold rim from behind and above the head that only the lamp itself sees (light linking): the shade's
     # outer edge and the arm get a thin highlight against the dark, and from above the shade reads as a shape
     rim_at = Vector((0.0, BULB.y - 0.13, BULB.z + 0.18))
-    rim = sk.area_light("lamp_rim", tuple(rim_at), (0.10, 0.10), 0.8, BOUNCE_RGB, spread_deg=120)
+    rim = sk.area_light("lamp_rim", tuple(rim_at), (0.10, 0.10), 0.8, NIGHT_RGB, spread_deg=120)
     aim = (BULB + Vector((0.0, -0.04, 0.02))) - rim_at
     rim.matrix_world = Matrix.Translation(rim_at) @ aim.to_track_quat("-Z", "Y").to_matrix().to_4x4()
     rim.visible_camera = False
@@ -329,7 +336,7 @@ def lamp():
     rim.light_linking.receiver_collection = recv
     parts.append(rim)
     arm_at = Vector((-0.24, -0.18, 0.43))
-    arm = sk.area_light("lamp arm edge", tuple(arm_at), (0.12, 0.34), 2.4, COLD)
+    arm = sk.area_light("lamp arm edge", tuple(arm_at), (0.12, 0.34), 2.4, LAMP_RGB)
     arm.rotation_euler = (Vector((0, -0.03, 0.21)) - arm_at).to_track_quat("-Z", "Y").to_euler()
     arm.visible_volume_scatter = False
     arm.light_linking.receiver_collection = recv
@@ -460,7 +467,7 @@ def room_bounce(power=3.0):
     """The lamp's own light coming back off a dark ceiling: a broad, very weak cold panel high over the table that
     only diffuse rays see. Without it the table beyond the pool and the lamp's top vanish into a void; with it they
     are deep but readable shadow."""
-    li = sk.area_light("room_bounce", (0.0, 0.05, TOP + 1.6), (2.4, 1.6), power, BOUNCE_RGB, spread_deg=170)
+    li = sk.area_light("room_bounce", (0.0, 0.05, TOP + 1.6), (2.4, 1.6), power, NIGHT_RGB, spread_deg=170)
     li.visible_camera = False
     li.visible_glossy = False
     li.visible_transmission = False
@@ -474,7 +481,7 @@ def floor_spill(power=30.0):
     the floor in front of the table, off to the lamp's side, that only the floor sees (light linking). It falls off
     from left to right (about 0.3 to 0.05 across the overhead's bottom band). Without it the floor under the edge
     renders pure black; with it the dark below the edge still reads as a room."""
-    li = sk.area_light("floor spill", (-1.05, -0.95, 1.25), (0.9, 0.8), power, BOUNCE_RGB, spread_deg=120)
+    li = sk.area_light("floor spill", (-1.05, -0.95, 1.25), (0.9, 0.8), power, NIGHT_RGB, spread_deg=120)
     li.rotation_euler = (Vector((-0.3, -0.75, 0.0)) - Vector(li.location)).to_track_quat("-Z", "Y").to_euler()
     recv = bpy.data.collections.new("floor receivers")
     recv.objects.link(bpy.data.objects["floor"])
@@ -490,7 +497,7 @@ def front_arris(power=0.0):
     faces away from it), so from above the front edge reads as a thin lit edge over the floor, not a slab. Off
     unless a camera asks for it."""
     at = Vector((0.15, -0.95, TOP - 0.06))
-    li = sk.area_light("front arris", tuple(at), (2.2, 0.04), power, BOUNCE_RGB)
+    li = sk.area_light("front arris", tuple(at), (2.2, 0.04), power, NIGHT_RGB)
     li.rotation_euler = (Vector((0.15, -TW / 2, TOP - 0.012)) - at).to_track_quat("-Z", "Y").to_euler()
     recv = bpy.data.collections.new("arris receivers")
     recv.objects.link(bpy.data.objects["table_top"])
@@ -507,7 +514,7 @@ def dressing_fill(power=0.0):
     clipped stack and the handled pages), so those things read as shapes in the shadow without the wood around them
     lifting (the island stays an island). Off unless a camera asks for it."""
     at = Vector((0.85, 0.15, TOP + 1.1))
-    li = sk.area_light("dressing fill", tuple(at), (1.0, 0.9), power, BOUNCE_RGB, spread_deg=140)
+    li = sk.area_light("dressing fill", tuple(at), (1.0, 0.9), power, NIGHT_RGB, spread_deg=140)
     li.rotation_euler = (Vector((0.55, -0.2, TOP)) - at).to_track_quat("-Z", "Y").to_euler()
     recv = bpy.data.collections.new("dressing receivers")
     for ob in G.get("layout", []):
@@ -522,7 +529,7 @@ def dressing_fill(power=0.0):
 def table_return(power=3.0):
     """Low, broad spill on the boards only (light linking), so the grain outside the pool opens a little without
     lifting the papers: the island stays an island."""
-    edge = sk.area_light("table edge return", (0.54, 0.0, TOP + 0.85), (1.4, 0.85), power, BOUNCE_RGB)
+    edge = sk.area_light("table edge return", (0.54, 0.0, TOP + 0.85), (1.4, 0.85), power, WOOD_RGB)
     recv = bpy.data.collections.new("table surface receivers")
     for ob in bpy.context.scene.objects:
         if ob.type == "MESH" and ob.data.materials and ob.data.materials[0] in (M["wood"], M["leg"]):
@@ -534,7 +541,27 @@ def table_return(power=3.0):
     return edge
 
 
+def window_light(power=0.0):
+    """The evening outside a tall window off to the right: a soft blue panel low over the desk's right-hand side. It
+    colours the shade side of everything and lays a blue sheen on the oiled walnut. Off unless a camera asks for it."""
+    at = Vector((1.25, -0.10, TOP + 0.62))
+    li = sk.area_light("blue window", tuple(at), (0.5, 0.9), power, NIGHT_RGB, spread_deg=140)
+    li.rotation_euler = (Vector((0.18, -0.28, TOP)) - at).to_track_quat("-Z", "Y").to_euler()
+    li.visible_camera = li.visible_volume_scatter = False
+    _STATE["window"] = li
+    return li
+
+
 # ---------------------------------------------------------------- cameras
+
+def fit_mask(path, size):
+    """shoot.py --deliver enlarges the picture after the render: bring the mask written beside it to the same size with
+    the same filter (Lanczos, unsharpened), so that the two still lie on each other."""
+    tmp = path + ".tmp.png"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf",
+                    f"scale={size[0]}:{size[1]}:flags=lanczos,format=gray", tmp], check=True)
+    os.replace(tmp, path)
+
 
 def frame_metadata(name, scene, resolution):
     """Corner pixels (top-left origin) of each record sheet the camera frames, with their depths and whether each
@@ -560,8 +587,11 @@ def frame_metadata(name, scene, resolution):
             inside[label] = p.z > 0 and 0 <= p.x <= 1 and 0 <= p.y <= 1
         pages.append({"sheet": sheet_name, "corners": corners, "depth_m": depths, "in_frame": inside})
     if len(pages) == 1:
+        mask = _STATE.pop("mask", None)
+        if mask:
+            fit_mask(mask, resolution)
         return {**meta, "sheet": pages[0]["sheet"], "corners": pages[0]["corners"], "depth_m": pages[0]["depth_m"],
-                "in_frame": pages[0]["in_frame"], "matte": f"final_{name}.mask.png", "pages": pages}
+                "in_frame": pages[0]["in_frame"], "matte": os.path.basename(mask or f"final_{name}.mask.png"), "pages": pages}
     return {**meta, "pages": pages}
 
 
@@ -617,6 +647,7 @@ def apply_camera(name):
     _STATE["cone_density"].inputs["To Max"].default_value = cfg.get("cone_density", 0.05)
     _STATE["arris"].data.energy = 9.0 * cfg.get("arris", 0.0)
     _STATE["dressing"].data.energy = cfg.get("dressing", 0.0)
+    _STATE["window"].data.energy = cfg.get("window", 0.0)
     _STATE["floor spill"].data.energy = cfg.get("floor", 30.0)
     _STATE["bounce"].data.energy = cfg.get("bounce", 3.0)
     _STATE["table return"].data.energy = cfg.get("table_return", 3.0)
@@ -640,7 +671,8 @@ def install_hook():
     def render(*args, **kw):
         name = which_camera()
         apply_camera(name)
-        if name in ("page", "page_foot") and os.path.basename(args[0]).startswith("final"):
+        if name in ("page", "page_foot") and os.path.basename(args[0]).startswith(("final", "color")):
+            _STATE["mask"] = os.path.splitext(args[0])[0] + ".mask.png"
             return sk.render_object_mask(orig, args[0], 1, *args[1:], **kw)
         return orig(*args, **kw)
     render._orig = orig
@@ -667,4 +699,9 @@ def build(cast=True):
     floor_spill()
     front_arris()
     dressing_fill()
+    window_light()
+    # the page camera's desk in colour: the blotter under the record, the brass and green-glass lamp at its left
+    group("desk", dk.blotter())
+    green = group("desk", dk.lamp(LAMP_RGB))
+    dk.no_shadow_from(bpy.data.objects["lamp_spot"], green)
     install_hook()

@@ -377,7 +377,8 @@ def knit(name, rgb, col_w=0.014, row_h=0.011, uv=False):
     return _remember(name, m)
 
 
-def rug(name, field=(0.2, 0.2, 0.195), border=(0.09, 0.092, 0.095), size=(1.7, 1.15), band=(0.05, 0.09), lattice=0.2):
+def rug(name, field=(0.2, 0.2, 0.195), border=(0.09, 0.092, 0.095), size=(1.7, 1.15), band=(0.05, 0.09), lattice=0.2,
+        lines=0.22, edge=(0.05, 0.05, 0.05)):
     """A low-pile wool rug, matt: a pale field with a slow mottle and a faint, worn diamond lattice (a few per cent
     darker, broken by wear), one plain darker band in from the edge, a dark binding, a dense pile bump and fibre
     sheen. No motif that reads as a picture or a letter."""
@@ -391,18 +392,18 @@ def rug(name, field=(0.2, 0.2, 0.195), border=(0.09, 0.092, 0.095), size=(1.7, 1
     binding = _maprange(nt, e, 0.012, 0.009, 0.0, 1.0)
     pile = _noise(nt, o, 900.0, 2.0, 0.6)
     mott = _noise(nt, o, 2.5, 4.0, 0.6)
-    lines = []
+    pair = []
     for sgn in (1.0, -1.0):
         d = _math(nt, "ADD", x, _math(nt, "MULTIPLY", y, sgn))
         f = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", _math(nt, "FRACT", _math(nt, "DIVIDE", d, lattice)), 0.5))
-        lines.append(_maprange(nt, f, 0.43, 0.47, 0.0, 1.0))
-    lat = _math(nt, "MAXIMUM", lines[0], lines[1])
+        pair.append(_maprange(nt, f, 0.43, 0.47, 0.0, 1.0))
+    lat = _math(nt, "MAXIMUM", pair[0], pair[1])
     lat = _math(nt, "MULTIPLY", lat, _band(nt, e, band[1] + 0.03, 9.0, 0.01))
     wear = _maprange(nt, _noise(nt, o, 6.0, 3.0, 0.6), 0.35, 0.65, 0.3, 1.0)
     col = _mix(nt, _maprange(nt, mott, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.88 for c in field), tuple(c * 1.08 for c in field))
-    col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", lat, wear), 0.22), col, border)
+    col = _mix(nt, _math(nt, "MULTIPLY", _math(nt, "MULTIPLY", lat, wear), lines), col, border)
     col = _mix(nt, inband, col, border)
-    col = _mix(nt, binding, col, (0.05, 0.05, 0.05))
+    col = _mix(nt, binding, col, edge)
     col = _mix(nt, _maprange(nt, pile, 0.3, 0.7, 0.0, 0.3), col, tuple(c * 1.25 for c in field))
     _link(nt, col, b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.94

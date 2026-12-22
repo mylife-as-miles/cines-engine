@@ -31,6 +31,7 @@ import setkit as sk
 import house_exterior_mats as mt
 import house_exterior_cars as cars
 import house_exterior_veg as veg
+import house_exterior_word as word
 
 M = mt.M
 OBJ = {}
@@ -48,6 +49,7 @@ DOOR = (-2.45, -1.55, FOUND, FOUND + 2.03)        # x0, x1, z0, z1
 WINDOWS = [(0.4, 1.6, FOUND + 0.85, FOUND + 2.05), (3.7, 4.9, FOUND + 0.85, FOUND + 2.05)]
 SIDE_WINDOWS = [("L", 15.0, 16.2), ("R", 16.4, 17.6)]
 BWIN = (2.6, 3.4, 0.12, 0.48)                     # the basement window in the foundation's front face
+CAP_Z = 0.505                                     # top of the steel drip cap over it
 BGLASS_Y = HY0 + 0.1                              # glass plane: 0.14 m back from the foundation face (11.96)
 STOOP = (-3.25, -0.75, 10.75, HY0)                # x0, x1, y0, y1
 CAR = (9.2, 15.6)
@@ -56,9 +58,12 @@ STREETLAMP_X = 21.0
 POLES_X = (-26.0, STREETLAMP_X, 66.0)
 POLE_Y = 5.4
 ROAD_HW, SHOULDER = 3.4, 1.5
+# the words that stand here (house_exterior_word): capitals' height (m), the middle (x, y), the turn from +X (degrees)
+WORD_ARTICLES = ("THE ARTICLES", 0.54, (-16.2, -7.3), -40.0)      # in the grass of the south verge, before the wide lens
+WORD_OCTOBER = ("OCTOBER 2026", 0.105, (3.0, 11.912), 0.0)        # on the steel cap over the basement window
+WIDE_EYE, WIDE_AIM = (-20.5, -12.2, 1.1), (1.9, 7.75)
 FENCE_N, FENCE_S = 6.6, -10.6                    # the south field fence stands back from the road
 DROP = 1.4                                        # the lot's rise above the valley floor
-TIME = "night"
 NZ = veg.Noise2(5)
 GRID = {}
 
@@ -507,6 +512,7 @@ def basement():
     OBJ["bwin_glass"] = glass
     bx("bwin_sill_out", x0 - 0.04, x1 + 0.04, HY0 - 0.08, HY0 - 0.02, z0 - 0.03, z0, M["concrete"], bevel=0.008)
     bx("bwin_flash", x0 - 0.05, x1 + 0.05, HY0 - 0.095, HY0 - 0.075, z0 - 0.035, z0 - 0.02, M["galv"], bevel=0.002)
+    bx("bwin_cap", x0 - 0.28, x1 + 0.28, HY0 - 0.105, HY0 - 0.03, CAP_Z - 0.012, CAP_Z, M["dark_metal"], bevel=0.002)
     # basement: walls, floor, joists, one pipe (matt, so no highlight floats in the glass)
     bxa, bxb, bya, byb, bza = 0.8, 5.8, HY0 + 0.22, 17.0, -1.6
     bx("base_floor", bxa, bxb, bya, byb, bza - 0.05, bza, M["base_dark"])
@@ -539,14 +545,14 @@ def basement():
     # inside the glass, aimed out and down, so the sill and the nearest grass pick up a little amber
     li = bpy.data.lights.new("amber_glow", "AREA")
     li.shape, li.size, li.size_y = "RECTANGLE", 0.07, 0.15
-    li.energy, li.color = 0.7, mt.AMBER
+    li.energy, li.color = 5.0, mt.AMBER
     lo = _link(bpy.data.objects.new("amber_glow", li))
     lo.location = (px, py - 0.03, pz + 0.08)
     _aim(lo, (0.05, -1.0, 0.25))
     lo.visible_camera = lo.visible_glossy = lo.visible_transmission = False
     l2 = bpy.data.lights.new("amber_spill", "AREA")
     l2.shape, l2.size, l2.size_y = "RECTANGLE", 0.3, 0.05
-    l2.energy, l2.color = 0.25, mt.AMBER
+    l2.energy, l2.color = 1.1, mt.AMBER
     lo2 = _link(bpy.data.objects.new("amber_spill", l2))
     lo2.location = ((x0 + x1) / 2, y + 0.04, z1 - 0.07)
     _aim(lo2, (0.0, -1.0, -0.75))
@@ -613,7 +619,7 @@ def pole(name, x, y, lamp=False):
     if lamp:
         sk.cyl(f"{name}_xfmr", 0.25, 0.75, (x, y - 0.36, z0 + h - 2.0), M["galv"], verts=20)
         sk.cyl(f"{name}_xfmr_lid", 0.27, 0.05, (x, y - 0.36, z0 + h - 1.6), M["galv"], verts=20)
-        # the streetlamp: an arm over the road and a cobra head with a lit cold lens; a 70 degree pool straight
+        # the streetlamp: an arm over the road and a cobra head with an old pale-gold lamp; a 70 degree pool straight
         # down that fades to dark at 6-8 m, and a softer spill thrown toward the house
         z = z0 + h - 3.0
         tube(f"{name}_lamparm", (x, y - 0.12, z), (x, y - 2.3, z + 0.35), 0.035, M["galv"])
@@ -623,14 +629,14 @@ def pole(name, x, y, lamp=False):
         lens = sk.box(f"{name}_lamplens", (0.24, 0.44, 0.012), (x, y - 2.65, z + 0.285), M["streetlens"], bevel=0.004)
         lens.rotation_euler = (math.radians(-6), 0, 0)
         sp = bpy.data.lights.new("streetlamp", "SPOT")
-        sp.energy, sp.color = 3800.0, mt.COLD
+        sp.energy, sp.color = 5200.0, mt.LAMP
         sp.spot_size, sp.spot_blend, sp.shadow_soft_size = math.radians(72), 0.75, 0.15
         so = _link(bpy.data.objects.new("streetlamp", sp))
         so.location = (x, y - 2.65, z + 0.24)
         _aim(so, (0.0, -0.05, -1.0))
         OBJ["streetlamp"] = so
         sp2 = bpy.data.lights.new("streetlamp_spill", "SPOT")
-        sp2.energy, sp2.color = 2600.0, mt.COLD
+        sp2.energy, sp2.color = 700.0, mt.LAMP
         sp2.spot_size, sp2.spot_blend, sp2.shadow_soft_size = math.radians(58), 1.0, 0.2
         so2 = _link(bpy.data.objects.new("streetlamp_spill", sp2))
         so2.location = (x, y - 2.65, z + 0.24)
@@ -715,7 +721,7 @@ def mobile_home(name, x, y, heading):
     for k, u in enumerate((-7.5, -3.2, 2.5, 6.8)):
         for sy in (-1, 1):
             P.append(bx(f"{name}_win", u - 0.5, u + 0.5, sy * W / 2 - 0.02, sy * W / 2 + 0.02, 2.0, 2.85, M["pane"]))
-    P.append(bx(f"{name}_door", -0.4, 0.45, -W / 2 - 0.03, -W / 2 + 0.01, 1.05, 3.05, M["door"]))
+    P.append(bx(f"{name}_door", -0.4, 0.45, -W / 2 - 0.03, -W / 2 + 0.01, 1.05, 3.05, M["door_far"]))
     P.append(bx(f"{name}_step", -0.6, 0.65, -W / 2 - 1.0, -W / 2 - 0.05, 0.0, 0.95, M["concrete_far"], bevel=0.02))
     _parent(P, h)
     return h
@@ -756,7 +762,7 @@ def hip_house(name, x, y, heading, w=11.0, d=8.5):
     for u in (-3.4, 2.6):
         P.append(bx(f"{name}_pane", u - 0.6, u + 0.6, -d / 2 - 0.03, -d / 2 + 0.01, 1.35, 2.35, M["pane"]))
         P.append(bx(f"{name}_sill", u - 0.7, u + 0.7, -d / 2 - 0.07, -d / 2 + 0.01, 1.28, 1.35, M["trim"]))
-    P.append(bx(f"{name}_door", -1.0, -0.1, -d / 2 - 0.03, -d / 2 + 0.01, 0.55, 2.6, M["door"]))
+    P.append(bx(f"{name}_door", -1.0, -0.1, -d / 2 - 0.03, -d / 2 + 0.01, 0.55, 2.6, M["door_far"]))
     P.append(bx(f"{name}_garage", 3.6, 5.2, -d / 2 - 0.03, -d / 2 + 0.01, 0.4, 2.5, M["trim"]))
     _parent(P, h)
     return h
@@ -788,6 +794,29 @@ def _excl(x, y):
 
 def _z(x, y):
     return ground_z(x, y) - 0.01
+
+
+def _below_word(x, y, k, height, pad=0.05):
+    """Clump scales k limited so that nothing between the wide lens and the place of its word rises above the foot of
+    the letters (the grass gets shorter toward them), in every plate, with the word or without."""
+    text, size, (cx, cy), yaw = WORD_ARTICLES
+    f = np.array([WIDE_AIM[0] - WIDE_EYE[0], WIDE_AIM[1] - WIDE_EYE[1]])
+    f /= np.linalg.norm(f)
+    r = np.array([f[1], -f[0]])
+
+    def cam(px, py):
+        return (px - WIDE_EYE[0]) * f[0] + (py - WIDE_EYE[1]) * f[1], (px - WIDE_EYE[0]) * r[0] + (py - WIDE_EYE[1]) * r[1]
+    half = word.layout(text)[1] * size / 2
+    a = math.radians(yaw)
+    (d0, t0), (d1, t1) = (cam(cx + s * half * math.cos(a), cy + s * half * math.sin(a)) for s in (-1.0, 1.0))
+    d, t = cam(np.asarray(x, float), np.asarray(y, float))
+    u = t / np.maximum(d, 0.05)
+    # the depth of the word's line along each ray t = u d
+    m = (d1 - d0) / (t1 - t0)
+    dw = (d0 - m * t0) / np.maximum(1.0 - m * u, 1e-3)
+    inside = (d > 0.0) & (u > t0 / d0 - pad) & (u < t1 / d1 + pad) & (d < dw + 0.12)
+    room = np.maximum(WIDE_EYE[2] * (1.0 - d / dw) + 0.015, 0.0) / (height * 1.47)
+    return np.where(inside, np.minimum(k, room), k)
 
 
 def _sight(x, y, lat, d1=180.0):
@@ -824,7 +853,7 @@ def vegetation():
     gx, gy = veg.scatter(rng, (-45.0, 45.0, ROAD_HW + SHOULDER, 46.0), 2.2, lot_mask)
     winbox = (BWIN[0] - 0.9, BWIN[1] + 1.0, HY0 - 1.6, HY0)
     keep = _rect_dist(gx, gy, *winbox) > 0.0
-    veg.bunchgrass("grass_lot", pts(gx[keep], gy[keep]), M["grass"], seed=2)
+    veg.bunchgrass("grass_lot", pts(gx[keep], gy[keep]), M["grass"], blades=(45, 100), seed=2)
 
     wide_cam = (-20.5, -12.2)
 
@@ -833,11 +862,42 @@ def vegetation():
         cam = veg.smooth(0.6, 2.0, np.hypot(x - wide_cam[0], y - wide_cam[1]))
         return _excl(x, y) * (0.12 + 0.88 * clump(x, y)) * fence_boost(x, y) * near * cam * 0.6 * _sight(x, y, 0.9)
     sx, sy = veg.scatter(rng, (-80.0, 50.0, -32.0, -ROAD_HW - SHOULDER), 2.2, south_mask)
-    veg.bunchgrass("grass_south", pts(sx, sy), M["grass"], seed=6)
+    k = _below_word(sx, sy, rng.uniform(0.5, 1.5, len(sx)), 0.6)
+    veg.bunchgrass("grass_south", pts(sx, sy)[k > 0.3], M["grass"], blades=(45, 100), size=k[k > 0.3], seed=6)
     # the wide's foreground: a few big clumps right in front of the lens (left and right of the house's line)
     fx = -19.0 + rng.uniform(-4.5, 4.5, 30)
     fy = rng.uniform(-11.7, -9.2, 30)
-    veg.bunchgrass("grass_fg", pts(fx, fy), M["grass"], scale=(1.1, 1.7), blades=(50, 90), height=(0.3, 0.62), seed=9)
+    k = _below_word(fx, fy, rng.uniform(1.0, 1.6, 30), 0.85, pad=0.16)
+    veg.bunchgrass("grass_fg", pts(fx, fy)[k > 0.3], M["grass"], blades=(80, 150), height=(0.26, 0.60), heads=0.22, size=k[k > 0.3], seed=9)
+
+    # cheatgrass: a low loose rust-red and straw carpet between the bunches, in drifts, thickest along the fences, the
+    # road's edge and near the wide lens
+    def cheat_mask(x, y):
+        drift = veg.smooth(0.40, 0.60, N.fbm(x / 9.0 + 40.0, y / 9.0 - 12.0, 4))
+        verge = veg.smooth(3.0, 0.4, np.abs(np.abs(y) - ROAD_HW - SHOULDER - 0.6))
+        return _excl(x, y) * np.clip(0.06 + 0.94 * drift + 0.5 * verge, 0.0, 1.0) * _sight(x, y, 0.5)
+    qx, qy = veg.scatter(rng, (-42.0, 40.0, ROAD_HW + SHOULDER, 34.0), 4.5, cheat_mask)
+    keep = _rect_dist(qx, qy, BWIN[0] - 0.5, BWIN[1] + 0.6, HY0 - 2.6, HY0) > 0.0
+    veg.bunchgrass("cheat_lot", pts(qx[keep], qy[keep]), M["cheat"], scale=(0.5, 1.1), blades=(9, 20), height=(0.08, 0.22),
+                   heads=0.5, spread=3.0, lean=1.4, seed=31)
+    qx, qy = veg.scatter(rng, (-34.0, 22.0, -13.5, -ROAD_HW - SHOULDER), 16.0,
+                         lambda x, y: cheat_mask(x, y) * veg.smooth(46.0, 6.0, np.hypot(x - wide_cam[0], y - wide_cam[1]))
+                         * veg.smooth(0.7, 1.4, np.hypot(x - wide_cam[0], y - wide_cam[1])))
+    k = _below_word(qx, qy, rng.uniform(0.5, 1.2, len(qx)), 0.24)
+    veg.bunchgrass("cheat_south", pts(qx, qy)[k > 0.08], M["cheat"], blades=(12, 26), height=(0.08, 0.24),
+                   heads=0.5, spread=3.0, lean=1.4, size=k[k > 0.08], seed=32)
+
+    # rabbitbrush: rounded domes of old-gold flower heads, along the verges, the fences and here and there in the lot
+    def rabbit_mask(x, y):
+        edge = np.maximum(veg.smooth(2.2, 0.4, np.abs(np.abs(y) - ROAD_HW - SHOULDER - 1.4)), veg.smooth(1.4, 0.3, np.abs(y - FENCE_N)))
+        near = veg.smooth(2.6, 4.0, np.hypot(x - wide_cam[0], y - wide_cam[1]))
+        return _excl(x, y) * (0.10 + 0.5 * edge) * veg.smooth(0.42, 0.62, N.fbm(x / 7.0 - 25.0, y / 7.0, 3)) * _sight(x, y, 1.6) * near
+    qx, qy = veg.scatter(rng, (-45.0, 45.0, -14.0, 40.0), 0.9, rabbit_mask)
+    keep = (_rect_dist(qx, qy, *winbox) > 1.2) & (_rect_dist(qx, qy, HX0, HX1, HY0, HY1) > 1.0) & (np.abs(qx - CAR[0]) > 2.4) \
+        & (_below_word(qx, qy, np.full(len(qx), 1.45), 0.52) > 1.4)
+    qx, qy = qx[keep], qy[keep]
+    veg.bunchgrass("rabbit_lot", pts(qx, qy), M["rabbit"], scale=(0.75, 1.45), blades=(150, 230), height=(0.30, 0.52), heads=0.62,
+                   spread=1.6, lean=1.15, seed=33)
     # along the front foundation, kept clear of the basement window's view; a few low clumps beside it
     ex = rng.uniform(HX0 + 0.1, HX1 - 0.1, 70)
     ey = HY0 - 0.06 - np.abs(rng.normal(0, 0.35, 70))
@@ -847,10 +907,10 @@ def vegetation():
     wx = np.array([2.35, 2.62, 3.05, 3.42, 3.7, 2.8, 3.3])
     wy = HY0 - np.array([0.12, 0.3, 0.2, 0.35, 0.15, 0.55, 0.7])
     veg.bunchgrass("grass_window", pts(wx, wy), M["grass_dark"], scale=(0.55, 0.85), blades=(30, 50), height=(0.18, 0.38), seed=5)
-    # the window camera's own foreground (very soft): two clumps left, one right, near the lens
-    cx = np.array([3.05, 3.3, 3.95])
-    cy = np.array([10.35, 10.0, 10.55])
-    veg.bunchgrass("grass_window_fg", pts(cx, cy), M["grass"], scale=(0.8, 1.0), blades=(40, 60), height=(0.3, 0.5), seed=12)
+    # the window camera's own foreground (very soft): two low clumps, one tall on the right edge
+    cx = np.array([3.05, 3.3, 4.12])
+    cy = np.array([10.35, 10.0, 10.62])
+    veg.bunchgrass("grass_window_fg", pts(cx, cy), M["grass"], size=np.array([0.42, 0.40, 1.0]), blades=(40, 60), height=(0.28, 0.48), seed=12)
     # sparse grass down the crown of the drive, between the ruts
     dy = np.linspace(DRIVE[2] + 0.6, CAR[1] - 2.8, 18) + rng.uniform(-0.2, 0.2, 18)
     dx = CAR[0] + rng.normal(0, 0.12, 18)
@@ -863,7 +923,7 @@ def vegetation():
     keep = (_rect_dist(ax_, ay_, *winbox) > 0.5) & (_rect_dist(ax_, ay_, HX0, HX1, HY0, HY1) > 1.2)
     ax_, ay_ = ax_[keep], ay_[keep]
     n = len(ax_)
-    wsz = rng.uniform(0.35, 1.2, n)
+    wsz = asz = rng.uniform(0.35, 1.2, n)
     veg.shrubs("sage_lot", np.column_stack([ax_, ay_, _z(ax_, ay_), wsz, wsz * rng.uniform(0.7, 1.0, n)]), M["sage"], seed=3, sub=2,
                lumps=(7, 11), jitter=0.4)
     bx_, by_ = veg.scatter(rng, (-75.0, 45.0, -30.0, -6.2), 0.2, lambda x, y: sage_mask(x, y) * veg.smooth(9.0, 14.0, np.hypot(x - wide_cam[0], y - wide_cam[1])))
@@ -871,6 +931,19 @@ def vegetation():
     wsz = rng.uniform(0.35, 1.2, n)
     veg.shrubs("sage_south", np.column_stack([bx_, by_, _z(bx_, by_), wsz, wsz * rng.uniform(0.7, 1.0, n)]), M["sage"], seed=7, sub=2,
                lumps=(7, 11), jitter=0.4)
+    # loose silver sprigs over the sagebrush near the cameras, so a bush has an edge of leaves, not a smooth lump
+    for nm, px, py, psz, sd in (("lot", ax_, ay_, asz, 35), ("south", bx_, by_, wsz, 36)):
+        near = np.minimum(np.hypot(px - wide_cam[0], py - wide_cam[1]), np.hypot(px - 9.0, py - 3.6)) < 34.0
+        px, py, psz = px[near], py[near], psz[near]
+        if not len(px):
+            continue
+        rep = np.repeat(np.arange(len(px)), 9)
+        a = rng.uniform(0, 2 * math.pi, len(rep))
+        r = psz[rep] * 0.40 * np.sqrt(rng.uniform(0, 1, len(rep)))
+        sxx, syy = px[rep] + r * np.cos(a), py[rep] + r * np.sin(a)
+        szz = _z(sxx, syy) + psz[rep] * rng.uniform(0.22, 0.50, len(rep))
+        veg.bunchgrass(f"sprigs_{nm}", np.column_stack([sxx, syy, szz]), M["sprig"], blades=(26, 44), height=(0.16, 0.34),
+                       heads=0.55, spread=1.8, lean=1.5, size=psz[rep] * rng.uniform(0.8, 1.2, len(rep)), seed=sd)
     # small stones: along both shoulders and a few in the lot
     st = []
     for sgn in (-1, 1):
@@ -883,11 +956,10 @@ def vegetation():
     veg.stones("stones", np.concatenate(st), M["stone"], seed=21)
 
 
-def build(time="night"):
-    global TIME
-    TIME = time
+def build():
+    """The whole set, for every time of day: mt.set_time() and house_exterior.set_state() switch it."""
     OBJ.clear()
-    mt.materials(time)
+    mt.materials()
     ground()
     road()
     drive_and_path()
@@ -896,14 +968,17 @@ def build(time="night"):
     car()
     fence("fence_north_a", -14.0, -1.0, FENCE_N, spacing=3.0, seed=1)
     fence("fence_north_b", 11.6, 30.0, FENCE_N, spacing=3.0, seed=2)
-    fence("fence_south", -45.0, 40.0, FENCE_S, spacing=3.1, seed=3)
+    fence("fence_south", -45.0, 40.0, FENCE_S, spacing=3.1, seed=3, gaps=((-20.5, -19.9),))      # an open gateway by the lens
     lines()
     mailbox()
     propane_and_bits()
     town()
     import house_exterior_far as far
-    OBJ["hills"] = far.hills_layers(time)
+    OBJ["hills"] = far.hills_layers()
+    OBJ["word"] = {"wide": word.build("word_articles", *WORD_ARTICLES, gzf, seed=5),
+                   "window": word.build("word_october", *WORD_OCTOBER, lambda x, y: CAP_Z, seed=8, sink=0.0, tilt=0.6,
+                                        material=word.paint("word paint small", size=0.105))}
     far.valley(__import__(__name__))
     vegetation()
-    mt.haze_all(time)
-    print(f"HOUSE set ({time}): {len(bpy.data.objects)} objects", flush=True)
+    mt.haze_all()
+    print(f"HOUSE set: {len(bpy.data.objects)} objects", flush=True)

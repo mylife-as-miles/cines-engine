@@ -13,8 +13,11 @@ ROOT = Path(__file__).resolve().parent.parent
 MODULES = {"v2-01-01": "shots_map", "v2-03-03": "shots_map", "v2-03-04": "shots_map", "v2-06-11": "shots_map", "v2-03-06": "shots_water"}
 MODULES.update({k: "shots_lines" for k in ("v2-05-05", "v2-05-08", "v2-05-13", "v2-07-02", "v2-07-11")})
 MODULES.update({k: "shots_year" for k in ("v2-04-01", "v2-04-03", "v2-04-04", "v2-08-05")})
+MODULES.update({k: "shots_page" for k in ("v2-04-08", "v2-04-09", "v2-06-05", "v2-06-06", "v2-09-01", "v2-09-02", "v2-09-03", "v2-09-04", "v2-09-05")})
 
 if __name__ == "__main__":
+    try: open("/proc/self/autogroup", "w").write("10")       # the rooms render first: where the kernel groups jobs by session, `nice` alone does nothing between them
+    except OSError: pass
     ap = argparse.ArgumentParser(); ap.add_argument("shot"); ap.add_argument("--still"); ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--sub", type=int, default=6); ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int)
     ap.add_argument("--out"); a = ap.parse_args(); w, h = map(int, a.size.split("x"))
