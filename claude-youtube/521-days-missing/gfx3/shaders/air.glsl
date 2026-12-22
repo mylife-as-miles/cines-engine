@@ -30,5 +30,5 @@ void main(){ float dist=length(eye-pos); vec2 u=vec2(pos.x,-pos.y)*.0013+time*ve
   vec3 C=mix(mix(vec3(.34,.42,.80),vec3(2.9,2.05,1.45),c.g)+vec3(1.6,.7,.3)*fw*(1.-c.r*.6),mix(vec3(.05,.06,.20),vec3(.26,.34,.72),c.g),night);
   float path=min(dist,60./max(.02,-V.z)); float f=1.-exp(-pow(path*haze,1.5)); C=mix(C,sky(normalize(vec3(V.xy,.035))),f*.9);
   float near=smoothstep(3.,45.,dist), far=smoothstep(1.,.6,length(pos.xy-focus)/size); float h=hole.z>0.?smoothstep(hole.z,hole.z*1.9,length((pos.xy-hole.xy)*vec2(1.,1.25))):1.;
-  o=vec4(C*exposure,1.)*(1.-pow(1.-c.r*.72,14./float(layers)))*near*far*h*cloudK; }
+  o=vec4(C*exposure,1.)*(1.-pow(1.-c.r*.72,14./float(layers)))*near*far*h*cloudK*smoothstep(.10,.34,abs(V.z)); }
 #endif

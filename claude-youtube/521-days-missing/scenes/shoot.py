@@ -1,6 +1,7 @@
 """Render one camera of one stage. Only one render runs on this machine at a time (4 cores): others wait their turn.
 
     <bpy python> -I scenes/shoot.py -- <stage> <cam> <out.png> [--res 960x540] [--spp 24] [--nocast] [--nograde] [--noise-threshold 0.03]
+                                          [--deliver 1920x1080]
 
 A stage is `scenes/stages/<stage>.py` with:
 
@@ -9,7 +10,8 @@ A stage is `scenes/stages/<stage>.py` with:
     def build(cast=True): ...     # builds the whole set, props and (if cast) the people into the reset scene
 
 Writes out.png (raw) and, unless --nograde, out_graded.png (the film's grade: desaturated, blue shadows, vignette,
-grain). Pass a comma-separated camera list or all to render a batch in one build. A final_<camera>.png
+grain). --deliver enlarges the picture (Lanczos, a little sharpening) before the grade, so the grain stays fine: a final at
+1600x900 delivered at 1920x1080 costs a third less than a full-size one. Pass a comma-separated camera list or all to render a batch in one build. A final_<camera>.png or color_<camera>.png
 uses the camera's final_res if larger and includes corner-pin metadata when the stage provides it.
 """
 import fcntl
@@ -75,13 +77,19 @@ for n in names:
     path = out if len(names) == 1 else out.replace(".png", f"_{n}.png")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     stem = os.path.splitext(os.path.basename(path))[0]
-    final = stem == "final" or stem.startswith("final_")
+    final = stem in ("final", "color") or stem.startswith(("final_", "color_"))
     render_res = res
     if final and c.get("final_res", res)[0] > res[0]:
         render_res = c["final_res"]
     threshold = opt("--noise-threshold", c.get("noise_threshold", getattr(mod, "NOISE_THRESHOLD", None)))
     sampling = {} if threshold is None else {"noise_threshold": float(threshold)}
     sk.render(path, spp, render_res, exposure=c.get("exposure", getattr(mod, "EXPOSURE", -2.0)), **sampling)
+    if "--deliver" in a:
+        dw, dh = (int(v) for v in opt("--deliver", "1920x1080").split("x"))
+        big = path.replace(".png", ".big.png")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf", f"scale={dw}:{dh}:flags=lanczos,unsharp=5:5:0.35:5:5:0", big], check=True)
+        os.replace(big, path)
+        render_res = (dw, dh)
     if "--nograde" not in a:
         g = path.replace(".png", "_graded.png")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf", GRADE, g], check=True)

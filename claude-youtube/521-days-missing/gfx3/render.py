@@ -10,7 +10,9 @@ import cv2
 from gl import FPS, GL, finish
 
 ROOT = Path(__file__).resolve().parent.parent
-MODULES = {"v2-03-03": "shots_map", "v2-03-04": "shots_map", "v2-06-11": "shots_map", "v2-03-06": "shots_water"}
+MODULES = {"v2-01-01": "shots_map", "v2-03-03": "shots_map", "v2-03-04": "shots_map", "v2-06-11": "shots_map", "v2-03-06": "shots_water"}
+MODULES.update({k: "shots_lines" for k in ("v2-05-05", "v2-05-08", "v2-05-13", "v2-07-02", "v2-07-11")})
+MODULES.update({k: "shots_year" for k in ("v2-04-01", "v2-04-03", "v2-04-04", "v2-08-05")})
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("shot"); ap.add_argument("--still"); ap.add_argument("--size", default="1920x1080")

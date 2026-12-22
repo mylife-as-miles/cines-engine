@@ -20,43 +20,25 @@
    "frames": 126,
    "duration": 5.25,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/lake_town/final_porch_night.png",
-    "move": {
-     "push": 3.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.03412
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no clip out/gfx3/v2-01-01.mp4",
+    "slate": "v2-01-01"
    },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "counter",
-     "t0": 1.0,
-     "secs": 4.25,
-     "in": 0.0,
-     "hash": "to=521&unit=DAYS&enter=rise&pos=c&out=3.5"
-    }
-   ],
+   "layers": [],
    "voice": [
     "01.01"
    ],
    "note": "The film's first image. 521 DAYS rises with the first words (V2's producer note) and holds through 'for 521 days'. It sits over Utah, the place she was missing from, not over the Oregon house, so the number reads as time missing and never as a length of confinement (V2's publication check).",
-   "see": "The family's porch in Utah at night from the front walk: the porch lamp on, cold white; the door shut; nobody. 521 DAYS rises in the dark sky above the roofline as the voice starts.",
+   "see": "521 days pass over Utah's mountains: light and dusk, town lights, leaf, snow and spring while a count climbs across the land, and it stops at 521 DAYS with the state's outline lit. No place in Utah is marked.",
    "line": "01.01"
   },
   {
@@ -3798,6 +3780,7 @@
   }
  ],
  "warnings": [
+  "v2-01-01: MISSING no clip out/gfx3/v2-01-01.mp4 (a dark slate with its id)",
   "v2-01-03: MISSING no frame for call_room/wide (a dark slate with its id)",
   "v2-01-04: MISSING no frame for call_room/listen (a dark slate with its id)",
   "v2-01-05: MISSING no frame for basement_room/call (a dark slate with its id)",

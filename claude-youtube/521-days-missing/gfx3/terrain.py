@@ -57,8 +57,8 @@ def cached(name, make):
 class Land:
     WORDS = [("OREGON", 640, 112, .16), ("UTAH", 640, 112, .16), ("HUNTINGTON", 600, 108, .12)]
 
-    def __init__(s, g, sun_az=248.0, sun_el=17.0, reliefs=(3.0, 15.0)):
-        s.g = g; c = g.c; a, e = math.radians(sun_az), math.radians(sun_el)
+    def __init__(s, g, sun_az=248.0, sun_el=17.0, reliefs=(3.0, 15.0), words=None):
+        s.g = g; s.words = [tuple(w) for w in (words or s.WORDS)]; c = g.c; a, e = math.radians(sun_az), math.radians(sun_el)
         s.sun = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
         L = lambda n: np.load(GEO / n)
         s.T = {}
@@ -68,7 +68,7 @@ class Land:
         s.T["noiseT"] = g.tex(s._noise(), repeat=True)
         q = cached("borders", lambda: np.concatenate(s._borders(), -1)); b, p = q[..., :3], q[..., 3:]; s.T["bord"] = g.tex(b, "f2", mip=False); s.T["bordP"] = g.tex(p, "f2", mip=False)
         s.T["bordP"].filter = (moderngl.NEAREST, moderngl.NEAREST)
-        at, s.boxes = atlas(s.WORDS); s.T["word"] = g.tex(at, aniso=16.0)
+        at, s.boxes = atlas(s.words); s.T["word"] = g.tex(at, aniso=16.0); s.T["lamps"] = g.tex(cached("lamps", s._lamps))
         src = (HERE / "shaders/land.glsl").read_text().replace("WORDASP", f"{AH / AW:.6f}"); air = (HERE / "shaders/air.glsl").read_text()
         df = lambda src, d: src.replace("#version 450", f"#version 450\n#define {d}", 1)
         quad = g.prog
@@ -130,12 +130,30 @@ class Land:
         D.append(cv2.distanceTransform(ed, cv2.DIST_L2, 5) * km / 64)
         return np.stack(D, -1).astype(np.float16), np.stack(P, -1).astype(np.float16)
 
+    @staticmethod
+    def _lamps():
+        """Where people live, as light: Natural Earth's populated places, each a soft uneven glow (no roads, no names)."""
+        from geo_bake import LCC
+        d = json.loads((ROOT / "gfx/data/map_continent.json").read_text()); q = d["proj"]; a, b = LCC(q["lon0"], q["lat0"], q["lat1"], q["lat2"], q["R_km"]), LCC()
+        x0, y0, x1, y1 = SHEETS["wide"]["box"]; km = .6; w, h = int((x1 - x0) / km), int((y1 - y0) / km); o = np.zeros((h, w), np.float32); rs = np.random.RandomState(3)
+        for p in d["points"]:
+            x, y = b.fwd(*a.inv(float(p[0]), float(p[1]))); x, y = (x - x0) / km, (y - y0) / km
+            if not (4 < x < w - 4 and 4 < y < h - 4): continue
+            r = 3.5 + 9 * rs.rand() ** 3
+            for _ in range(26): o[int(np.clip(y + rs.normal(0, r), 0, h - 1)), int(np.clip(x + rs.normal(0, r), 0, w - 1))] += rs.exponential(1.0)
+        o = cv2.GaussianBlur(o, (0, 0), 1.3) * 3 + cv2.GaussianBlur(o, (0, 0), 5) * 9; return (np.clip(o, 0, 1) * 255).astype(np.uint8)
+
     def height(s, p):
         """Height above the sea in km at a map point (near sheet where it reaches)."""
         for k in ("near", "wide"):
             x0, y0, x1, y1 = SHEETS[k]["box"]; km = SHEETS[k]["km"]; x, y = (p[0] - x0) / km, (-p[1] - y0) / km
             if 0 <= x < (x1 - x0) / km and 0 <= y < (y1 - y0) / km: return float(np.load(GEO / f"{k}_h.npy", mmap_mode="r")[int(y), int(x)])
         return 0.0
+
+    def say(s, i, txt):
+        """Change word i (the counter). Only its own row of the atlas is drawn again."""
+        if s.words[i][0] == txt: return
+        s.words[i] = (txt, *s.words[i][1:]); at, bx = atlas(s.words); s.boxes[i] = bx[i]; row = AH // max(2, len(s.words)); s.T["word"].write(np.ascontiguousarray(at[i * row:(i + 1) * row]).tobytes(), viewport=(0, i * row, AW, row)); s.T["word"].build_mipmaps()
 
     def bind(s, p, tex):
         for i, (k, t) in enumerate(tex.items()):
@@ -151,7 +169,7 @@ class Land:
         s.g.c.disable(moderngl.DEPTH_TEST); s.vsh.render(moderngl.TRIANGLES, 3); return np.frombuffer(f.read(components=1, alignment=1), np.uint8).reshape(size[1], size[0])
 
     def draw(s, fbo, cam, t, jit, relief, A=(0, 1, 0, 0), B=(0, 1, 0, 0), colA=(.25, .95, 1.0), colB=(1.0, .42, .62), words=(), pin=None, pin_col=(1, .95, .85),
-             ring=None, ring_col=SIGNAL, trace=None, trace_k=(0, 1, 0), trace_col=(1.0, .9, .7), haze=.0006, cloud=0.0, zc=(16.0, 34.0), exposure=.5, hole=None, airh=60.0, space=0.0, night=0.0):
+             ring=None, ring_col=SIGNAL, trace=None, trace_k=(0, 1, 0), trace_col=(1.0, .9, .7), haze=.0006, cloud=0.0, zc=(16.0, 34.0), exposure=.5, hole=None, airh=60.0, space=0.0, night=0.0, season=(0, 0, 0, 0), sun=None, sh_k=1.0, lamps=0.0):
         g = s.g; c = g.c; asp = g.w / g.h; M = cam.mat(asp, jit).T.astype("f4").tobytes(); fbo.use(); fbo.clear(0, 0, 0, 1, depth=1.0)
         com = dict(space=space, night=night, eye=cam.eye, sun=s.sun, haze=haze, exposure=exposure, time=t, cloudK=cloud, curv=1 / 12742 * (1 + relief * .10))
         c.disable(moderngl.DEPTH_TEST); s.put(s.skyp, fwd=cam.f, rt=cam.r, upv=cam.u, lens=cam.lens, aspect=asp, **com); s.vsk.render(moderngl.TRIANGLES, 3)
@@ -165,7 +183,7 @@ class Land:
         tr = np.zeros((16, 4)); tr[:] = 0
         if trace is not None: q = np.asarray(trace); tr = np.concatenate([q[:-1], q[1:]], -1)
         p["trace"] = [tuple(x) for x in tr.tolist()]
-        s.put(p, focus=fo, span=(span, 1650.0), metricK=1 / 550, relief=relief, wbox=s.box["wide"], nbox=s.box["near"], fbox=s.box["far"], airH=airh, cloudH=sum(zc) / 2,
+        s.put(p, season=season, sunL=s.sun if sun is None else sun, shK=sh_k, lampK=lamps); s.put(p, focus=fo, span=(span, 1650.0), metricK=1 / 550, relief=relief, wbox=s.box["wide"], nbox=s.box["near"], fbox=s.box["far"], airH=airh, cloudH=sum(zc) / 2,
               shMix=cl((relief - s.reliefs[0]) / (s.reliefs[1] - s.reliefs[0])), stA=A, stB=B, colA=colA, colB=colB,
               pin=(*(pin[0] if pin else (0, 0)), pin[1] if pin else 0, pin[2] if pin else 1), pinCol=pin_col, ring=ring or (1, 1, 0, 0), ringCol=ring_col,
               traceK=(*trace_k, 0), traceCol=trace_col, **com)

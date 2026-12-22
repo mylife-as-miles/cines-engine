@@ -29,7 +29,7 @@ A shot without "at" shares the time between its anchored neighbours (by its weig
 starts; cut points are whole frames. The film ends at the last line's pause (or its hold), plus "tail" seconds.
 
 Shot kinds (each renders at 1920x1080, 24 fps, every frame converted to BT.709 by a named matrix):
-  plate   a Blender frame, frames/raw/<stage>/<cam>.png, else out/stages/<stage>/final_<cam>.png (or "file"); always the
+  plate   a Blender frame, out/stages/<stage>/color_<cam>.png, else frames/raw/<stage>/<cam>.png, else out/stages/<stage>/final_<cam>.png (or "file"); always the
           raw frame, graded here with scenes/shoot.py's GRADE and fresh grain on every frame. A slow move at constant
           speed: "move": {"push": 3, "drift": -2, "tilt": 1} in percent over the shot (push > 0 in, < 0 out; drift > 0
           right; tilt > 0 up); the framing zoom is raised just enough that no edge is ever pulled into frame. No depth
@@ -217,12 +217,13 @@ def anchor_time(a, segs):
 # ------------------------------------------------------------------------------------------------ sources
 
 def plate_image(s):
-    """The raw frame of a plate shot: "file", frames/raw/<stage>/<cam>.png, or out/stages/<stage>/final_<cam>.png."""
+    """The raw frame of a plate shot: "file", out/stages/<stage>/color_<cam>.png (the full-colour render, 22 Dec 2026),
+    frames/raw/<stage>/<cam>.png, or the older out/stages/<stage>/final_<cam>.png."""
     if s.get("file"):
         p = (ROOT / s["file"]).resolve()
         return p if p.exists() else None
     stage, cam = s["plate"].split("/")
-    for p in (ROOT / f"frames/raw/{stage}/{cam}.png", ROOT / f"out/stages/{stage}/final_{cam}.png"):
+    for p in (ROOT / f"out/stages/{stage}/color_{cam}.png", ROOT / f"frames/raw/{stage}/{cam}.png", ROOT / f"out/stages/{stage}/final_{cam}.png"):
         if p.exists():
             return p
     return None
@@ -238,9 +239,10 @@ def pins_file(s, img):
             return p
     if "plate" in s:                       # a raw frame published apart from its final: the pins beside the final
         stage, cam = s["plate"].split("/")
-        p = ROOT / f"out/stages/{stage}/final_{cam}.corners.json"
-        if p.exists():
-            return p
+        for name in ("color", "final"):
+            p = ROOT / f"out/stages/{stage}/{name}_{cam}.corners.json"
+            if p.exists():
+                return p
     return None
 
 
@@ -284,6 +286,11 @@ def resolve_source(s, n, warnings):
         mv = plan_move(move_of(s), n, image_size(img), s.get("c", [0.5, 0.5]), s.get("z", 1.0))
         src = {"kind": kind, "image": rel(img), "move": move_of(s), **mv}
         if kind == "plate":
+            if s.get("reveal"):                           # the same frame with one thing added (a word built in the set)
+                f = ROOT / s["reveal"]["file"]
+                if not f.exists():
+                    return dark(f"no frame {rel(f)}")
+                src["reveal"] = {"image": rel(f), "t0": float(s["reveal"].get("t0", 0.3)), "dur": float(s["reveal"].get("dur", 0.7))}
             return src
         pf = pins_file(s, img)
         if pf is None:
@@ -498,6 +505,8 @@ def shot_deps(e):
     for k in ("image", "pins", "clip"):
         if k in src:
             deps.add(src[k])
+    if "reveal" in src:
+        deps.add(src["reveal"]["image"])
     if "tex" in src:
         for k in ("page", "image", "pdf"):
             if k in src["tex"]:
@@ -550,8 +559,16 @@ def read_rgb(path):
 
 def plate_frames(src, n):
     import cv2
-    img = read_rgb(src["image"])
+    import numpy as np
+    img, rv = read_rgb(src["image"]), src.get("reveal")
+    two = read_rgb(rv["image"]).astype(np.float32) if rv else None
+    one, x = (img.astype(np.float32), np.linspace(0, 1, img.shape[1], dtype=np.float32)[None, :, None]) if rv else (None, None)
     for i in range(n):
+        if rv:                                            # a soft edge of light goes across, left to right
+            u = (i / FPS - rv["t0"]) / rv["dur"]
+            k = np.clip((u * 1.36 - x) / 0.36, 0, 1)
+            k = k * k * (3 - 2 * k)
+            img = (one + (two - one) * k + 0.5).clip(0, 255).astype(np.uint8)
         yield cv2.warpAffine(img, move_affine(src, i, n), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).tobytes()
 
 

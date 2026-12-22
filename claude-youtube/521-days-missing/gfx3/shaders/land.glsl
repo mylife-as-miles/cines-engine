@@ -5,7 +5,7 @@ uniform vec4 wbox, nbox, fbox;                         // west, north, width, he
 uniform sampler2D wh, wc, ww, wg, nh, nc, nw, ng, fh, fc, fw, fg, sh0, sh1, nsh, noiseT, bord, bordP;
 uniform float shMix, cloudK, cloudH, exposure;
 uniform vec4 stA, stB;                           // per state: line glow, drawn 0-1, lift (km), fill   (A = Oregon, B = Utah)
-uniform vec3 colA, colB; uniform float night;
+uniform vec3 colA, colB; uniform float night, shK, lampK; uniform vec4 season; uniform vec3 sunL; uniform sampler2D lamps;   // season = snow, spring, autumn, -
 float sat(float v){return clamp(v,0.,1.);}
 vec2 wuv(vec2 p){return vec2(p.x-wbox.x,wbox.y-p.y)/wbox.zw;}
 vec2 nuv(vec2 p){return vec2(p.x-nbox.x,nbox.y-p.y)/nbox.zw;}
@@ -63,11 +63,16 @@ void main(){
   vec3 A=c.rgb*c.rgb; float ao=c.a*1.25;
   float l=dot(A,vec3(.3,.6,.1)); A=max(vec3(0.),mix(vec3(l),A,1.28)); A=mix(A,l*vec3(.62,.80,1.45),.62*night);
   float dt=nz(p*.021)-.5, fine=dist<260.?smoothstep(260.,40.,dist)*(.6*nz(p*.33)+.4*nz(p*1.1)-.5):0.; A*=1.+.3*dt+1.1*fine;
+  // the seasons: fresh green, turning leaf, snow that starts on the heights and comes down
+  if(season.x+season.y+season.z>.001){ float veg=sat((A.g-max(A.r*.80,A.b))*9.), hh=(pos.z-up)/max(relief,.01), nn=fbm(p*.018)-.5, n2=nz(p*.31)-.5;
+    A=mix(A,vec3(.10,.20,.035)*(.55+2.2*l+.35*nn),season.y*sat(1.-hh*.34+nn)*.78); A=mix(A,mix(vec3(.42,.12,.03),vec3(.50,.27,.05),sat(.5+2.2*nn))*(.5+2.4*l),season.z*(.35+.5*veg)*sat(1.15-hh*.30));
+    float cov=smoothstep(-.12,.16,hh*.30+.9*nn+.25*n2-1.+season.x*1.75-.5*(1.-N.z)); A=mix(A,vec3(.50,.60,.80)*(.90+.25*n2+.25*nn),cov*step(.002,season.x)); }
   // cloud shade on the ground
   vec2 cs=(p+sun.xy/sun.z*cloudH)*.0026+time*vec2(.0021,.0008); float cd=cloudK>0.?texture(cloudT,vec3(cs*.5,4.)).r*cloudK:0.;
-  float nl=max(0.,dot(N,sun)); float lit=nl*sh*(1.-.75*cd);
+  float nl=max(0.,dot(N,sunL)); sh=mix(1.,sh,shK); float lit=nl*sh*(1.-.75*cd);
   vec3 warm=mix(vec3(3.75,2.95,1.95),vec3(.34,.56,1.25),night), blue=mix(vec3(.24,.36,.92),vec3(.075,.10,.30),night)*(.55+.45*N.z);
   vec3 C=A*(blue*mix(.55,1.,ao)+warm*lit*mix(.7,1.,ao)); 
+  if(lampK>0.){ float q=texture(lamps,wu).r*wk, g=.35+1.3*nz(p*.9)*nz(p*.37+.2)*2.; C+=lampK*(vec3(1.7,1.02,.42)*q*q*g*4.+vec3(1.,.55,.20)*q*.35); }
   // water: sky in it, sun on it
   if(w>.01){ vec2 q=p*.9+time*.05; vec3 n=normalize(vec3((nz(q)-.5)*.06,(nz(q+.37)-.5)*.06,1.)); vec3 R=reflect(-V,n);
     float F=.03+.97*pow(1.-max(0.,dot(V,n)),5.); vec3 wcOl=A*mix(vec3(.5,.62,.8)+.9*vec3(1.2,1.,.75)*sun.z*sh,vec3(.10,.16,.34),night);
@@ -88,7 +93,7 @@ void main(){
   C=mix(C,C*(.55+1.0*colA)+colA*.05,stA.w*step(0.,dA)); C=mix(C,C*(.55+1.0*colB)+colB*.05,stB.w*step(0.,dB));
   // names float level above the peaks, so their edges stay clean, and drop a soft shadow on the land
   for(int i=0;i<3;i++) if(wordK[i].x>0.){ float zw=relief*2.3; vec2 pw=(pos+V*((zw-pos.z)/max(V.z,.05))).xy, ps=p+sun.xy/length(sun.xy)*(2.+.02*wordAt[i].z);
-    float t=wordInk(i,pw,0.), sd=wordInk(i,ps+vec2(0.,-.01*wordAt[i].z),2.5); C*=1.-.55*sd;
+    float t=wordInk(i,pw,0.), sd=wordInk(i,ps+vec2(0.,-.01*wordAt[i].z),2.5); C*=1.-.62*sd;
     C=mix(C,mix(vec3(2.6,2.45,2.2),vec3(1.05,1.12,1.45),night)*(.90+.10*nz(pw*.013)),t); }
   if(pin.z>0.){ float d=length(p-pin.xy); C+=pinCol*pin.z*(2.6*exp(-d/(pin.w*.35))+.7*exp(-d/(pin.w*1.6))); }
   if(ring.z>0.){ float d=length(p-pin.xy); float e=exp(-pow((d-ring.x)/ring.y,2.)); C+=ringCol*ring.z*(.9*e+ring.w*.5*smoothstep(ring.x,ring.x*.2,d)*smoothstep(0.,ring.x,d)); C=mix(C,ringCol*1.75,sat(e*e*ring.z*1.2)); }

@@ -21,27 +21,12 @@
    "at": "01.01@-0.139",
    "line": "01.01",
    "to": "01.01@0.588",
-   "kind": "plate",
-   "plate": "lake_town/porch_night",
-   "move": {
-    "push": 3.0
-   },
-   "layers": [
-    {
-     "page": "type",
-     "mode": "counter",
-     "at": "01.01@0.0000",
-     "params": {
-      "to": 521,
-      "unit": "DAYS",
-      "enter": "rise",
-      "pos": "c"
-     }
-    }
-   ],
-   "see": "The family's porch in Utah at night from the front walk: the porch lamp on, cold white; the door shut; nobody. 521 DAYS rises in the dark sky above the roofline as the voice starts.",
+   "kind": "clip",
+   "layers": [],
+   "see": "521 days pass over Utah's mountains: light and dusk, town lights, leaf, snow and spring while a count climbs across the land, and it stops at 521 DAYS with the state's outline lit. No place in Utah is marked.",
    "hero": true,
-   "note": "The film's first image. 521 DAYS rises with the first words (V2's producer note) and holds through 'for 521 days'. It sits over Utah, the place she was missing from, not over the Oregon house, so the number reads as time missing and never as a length of confinement (V2's publication check)."
+   "note": "The film's first image. 521 DAYS rises with the first words (V2's producer note) and holds through 'for 521 days'. It sits over Utah, the place she was missing from, not over the Oregon house, so the number reads as time missing and never as a length of confinement (V2's publication check).",
+   "clip": "out/gfx3/v2-01-01.mp4"
   },
   {
    "id": "v2-01-02",
@@ -1396,6 +1381,7 @@
   }
  ],
  "missing": [
+  "v2-01-01: no clip out/gfx3/v2-01-01.mp4",
   "v2-01-03: no frame for call_room/wide",
   "v2-01-04: no frame for call_room/listen",
   "v2-01-05: no frame for basement_room/call",

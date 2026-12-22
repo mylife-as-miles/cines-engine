@@ -1,7 +1,7 @@
 """The map shots. 03-03: down out of the cloud onto Oregon, to a small town on its eastern edge. 03-04: Oregon to Utah over
 the real country between them, no road and no route drawn. 06-11: the tip, an area and not a place."""
 import numpy as np
-from gl import Camera, SIGNAL, Track, cl, io, mixf, out, ss
+from gl import FPS, Camera, SIGNAL, Track, cl, io, mixf, out, ss
 from terrain import Land, face, place, tracked
 import skia
 
@@ -24,6 +24,7 @@ def standard(im, cam, p, text, a, b, rise=.17):
 
 
 def make(shot, g, dur):
+    if shot == "v2-01-01": return make_open(shot, g, dur)
     L = Land(g)
 
     def broad(t, sub):
@@ -67,3 +68,27 @@ def make(shot, g, dur):
                    hole=(*zc, 330., 0), space=ss(300, 900, d), night=1.0)
         return dict(hdr=g.frame(draw, t, sub, .38), finish=dict(glow=.13))
     return {"v2-03-03": broad, "v2-03-04": drove, "v2-06-11": tip}[shot]
+
+
+def make_open(shot, g, dur):
+    """v2-01-01, "A Utah teenager was missing for 521 days": the days go by over Utah. Sun, dusk, town lights, leaf, snow and
+    spring pass over real mountains while the count climbs, and it stops on a summer-gold evening in the second year."""
+    L = Land(g, words=[("1", 760, 112, .02), ("DAYS", 640, 118, .30)])
+    LAND, C0 = 3.12, np.array([150., -330.])                             # the count stops as "days" is spoken
+    def day(t): u = cl((t - .30) / (LAND - .30)); return 1 + 520 * (u ** 1.35 * (1 - u) + (1 - (1 - u) ** 2.6) * u)
+    # year phase from 29 May 2025: spring green, gold, leaf, snow, spring, gold, leaf
+    S = Track((0, (0., .75, 0.)), (70, (0., .25, 0.)), (125, (0., 0., .75)), (175, (.45, 0., .5)), (235, (.98, 0., 0.)), (290, (.80, 0., 0.)), (330, (.25, .7, 0.)), (365, (0., .85, 0.)), (440, (0., .2, .05)), (521, (.06, 0., .62)))
+    at = Track((0, (175., -250., 0)), (1.5, (170., -320., 0)), (LAND, (160., -400., 0)), (dur, (158., -412., 0)))
+    logd = Track((0, np.log(300.)), (1.5, np.log(520.)), (LAND, np.log(800.)), (dur, np.log(850.)))
+    head = Track((0, -58.), (1.5, -36.), (LAND, -11.), (dur, -5.)); pitch = Track((0, 17.), (1.5, 27.), (LAND, 44.), (dur, 47.)); roll = Track((0, 5.), (1.5, -3.), (LAND, 0.), (dur, 0.))
+    SW = 7.0                                                                # how many times the light crosses the land
+    def draw(fbo, t, j):
+        d = float(np.exp(logd(t))); cam = Camera(at(t), d, head(t), pitch(t), 40, roll(t)); rel = mixf(5.5, 13., cl((d - 250) / 650)); D = day(round(t * FPS) / FPS); u = (day(t) - 1) / 520
+        ph = u * SW + .06; el = np.sin(2 * np.pi * (ph + .10)); settle = ss(LAND - .55, LAND + .15, t); el = mixf(el, .30, settle)
+        az = np.radians(mixf(95 + 170 * ((ph + .10) % .5) * 2, 248., settle)); e = np.radians(mixf(9, 38, max(0, el))); sun = np.array([np.sin(az) * np.cos(e), np.cos(az) * np.cos(e), np.sin(e)])
+        nt = 1 - ss(-.28, .30, el); sn = S(D); L.say(0, str(int(round(D)))); hit = ss(4.0, 4.1, t); bump = np.exp(-max(0, t - LAND) * 7) * (t >= LAND)
+        L.draw(fbo, cam, t * mixf(26, 1, settle), j, rel, season=(*sn, 0), sun=sun, sh_k=.85 * settle, night=.80 * nt, lamps=1.25 * nt ** 1.5 + .35 * settle, haze=.0011, cloud=.8 * ss(330, 620, d), zc=(26., 66.), exposure=.60 + .22 * nt,
+               B=(1.15 * ss(LAND - .1, LAND + .5, t), io((t - LAND + .1) / 1.1, 2), 12 * io((t - LAND) / 1.2, 2), 0), colB=(1.0, .50, .62), hole=(150., -330., 330., 0.), space=ss(420, 900, d),
+               words=[dict(n=0, at=C0 + (62, 0), half=mixf(100, 205, ss(.2, LAND, t)) * (.62 if D < 99.5 and D >= 9.5 else .34 if D < 9.5 else 1) * (1 + .05 * bump), turn=-3, a=ss(.25, .45, t)),
+                      dict(n=1, at=C0 + (66, -150), half=140, turn=-3, a=hit, **{"in": io((t - 4.0) / .4, 2)})])
+    return lambda t, sub: dict(hdr=g.frame(draw, t, sub, .38), finish=dict(glow=.10))
