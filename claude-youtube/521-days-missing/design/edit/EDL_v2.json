@@ -469,17 +469,7 @@
     "size": [
      1920,
      1080
-    ],
-    "cam": {
-     "arc": -1.5,
-     "dolly": 8,
-     "hold": [
-      0.5,
-      0.55
-     ],
-     "depth": 7.4
-    },
-    "depth": "out/stages/lantern/window.depth.json"
+    ]
    },
    "layers": [],
    "voice": [
@@ -788,18 +778,36 @@
    "frames": 125,
    "duration": 5.2083,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_wide_night.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for girl_room/wide_night",
-    "slate": "v2-02-03"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": 2.5,
+     "dolly": 5,
+     "hold": [
+      0.36,
+      0.4
+     ]
+    },
+    "depth": "out/stages/girl_room/wide_night.depth.json"
    },
    "layers": [],
    "voice": [
@@ -1686,18 +1694,35 @@
    "frames": 119,
    "duration": 4.9583,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-03-04.mp4",
-    "slate": "v2-03-04"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-03-04.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
+    "tone": {
+     "ev": -0.25,
+     "out": -1.4,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.36,
+        0.44
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.62,
+     "tint": [
+      0.86,
+      1.0,
+      1.12
+     ],
+     "gamma": 1.15
+    }
    },
    "layers": [],
    "voice": [
@@ -1914,6 +1939,15 @@
      1920,
      1080
     ],
+    "cam": {
+     "arc": 2.5,
+     "dolly": 5,
+     "hold": [
+      0.5,
+      0.5
+     ]
+    },
+    "depth": "out/stages/house_exterior/door_lock.depth.json",
     "tone": {
      "ev": 1.6,
      "out": -0.6,
@@ -1949,18 +1983,57 @@
    "frames": 150,
    "duration": 6.25,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/house_exterior/color_window_amber1_dark.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for house_exterior/window_amber1_dark",
-    "slate": "v2-03-09"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 6,
+     "hold": [
+      0.53,
+      0.65
+     ],
+     "hide": "^(grass|cheat|rabbit|straw)"
+    },
+    "depth": "out/stages/house_exterior/window_amber1_dark.depth.json",
+    "tone": {
+     "ev": 1.0,
+     "out": -0.4,
+     "pools": [
+      {
+       "xy": [
+        0.52,
+        0.6
+       ],
+       "r": [
+        0.55,
+        0.7
+       ],
+       "soft": 1.4,
+       "ev": 0.35
+      }
+     ],
+     "gamma": 1.05,
+     "sig": -0.75
+    }
    },
    "layers": [],
    "voice": [
@@ -2430,18 +2503,36 @@
    "frames": 71,
    "duration": 2.9583,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_wide_night_off.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for girl_room/wide_night_off",
-    "slate": "v2-04-06"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 5,
+     "hold": [
+      0.34,
+      0.55
+     ]
+    },
+    "depth": "out/stages/girl_room/wide_night_off.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2789,7 +2880,7 @@
    "duration": 4.5,
    "source": {
     "kind": "plate",
-    "image": "out/stages/house_exterior/final_window_amber1.png",
+    "image": "out/stages/house_exterior/color_window_amber1.png",
     "move": {
      "push": 3.0
     },
@@ -2806,9 +2897,51 @@
      0.5
     ],
     "size": [
-     1280,
-     720
-    ]
+     1920,
+     1080
+    ],
+    "play": {
+     "keys": [
+      [
+       2.304,
+       "out/stages/house_exterior/color_window_amber1.png"
+      ],
+      [
+       2.504,
+       "out/stages/house_exterior/color_window_amber1_dark.png"
+      ]
+     ]
+    },
+    "cam": {
+     "arc": 4,
+     "dolly": 7,
+     "hold": [
+      0.53,
+      0.65
+     ],
+     "hide": "^(grass|cheat|rabbit|straw)"
+    },
+    "depth": "out/stages/house_exterior/window_amber1.depth.json",
+    "tone": {
+     "ev": 1.0,
+     "out": -0.4,
+     "pools": [
+      {
+       "xy": [
+        0.52,
+        0.6
+       ],
+       "r": [
+        0.55,
+        0.7
+       ],
+       "soft": 1.4,
+       "ev": 0.35
+      }
+     ],
+     "gamma": 1.05,
+     "sig": -0.75
+    }
    },
    "layers": [],
    "voice": [
@@ -3567,6 +3700,15 @@
      1920,
      1080
     ],
+    "cam": {
+     "arc": 2.5,
+     "dolly": 5,
+     "hold": [
+      0.5,
+      0.5
+     ]
+    },
+    "depth": "out/stages/house_exterior/door_lock.depth.json",
     "tone": {
      "ev": 1.6,
      "out": -0.6,
@@ -3682,18 +3824,17 @@
    "frames": 90,
    "duration": 3.75,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-06-05.mp4",
-    "slate": "v2-06-05"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-06-05.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
+    "tone": {
+     "ev": -0.35,
+     "sat": 0.8,
+     "keep": 1.0,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -3710,18 +3851,32 @@
    "frames": 137,
    "duration": 5.7083,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-06-06.mp4",
-    "slate": "v2-06-06"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-06-06.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
+    "tone": {
+     "ev": -0.3,
+     "out": -1.1,
+     "pools": [
+      {
+       "xy": [
+        0.4,
+        0.5
+       ],
+       "r": [
+        0.5,
+        0.45
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.85,
+     "keep": 1.0,
+     "gamma": 1.15,
+     "sig": 0.4
+    }
    },
    "layers": [],
    "voice": [
@@ -4354,7 +4509,7 @@
    "duration": 3.4167,
    "source": {
     "kind": "plate",
-    "image": "out/stages/house_exterior/final_window_amber1.png",
+    "image": "out/stages/house_exterior/color_window_amber1.png",
     "move": {
      "push": 3
     },
@@ -4371,9 +4526,38 @@
      0.5
     ],
     "size": [
-     1280,
-     720
-    ]
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": -4,
+     "dolly": 7,
+     "hold": [
+      0.53,
+      0.65
+     ]
+    },
+    "depth": "out/stages/house_exterior/window_amber1.depth.json",
+    "tone": {
+     "ev": 1.0,
+     "out": -0.4,
+     "pools": [
+      {
+       "xy": [
+        0.52,
+        0.6
+       ],
+       "r": [
+        0.55,
+        0.7
+       ],
+       "soft": 1.4,
+       "ev": 0.35
+      }
+     ],
+     "gamma": 1.05,
+     "sig": -0.75
+    }
    },
    "layers": [],
    "voice": [
@@ -4572,18 +4756,36 @@
    "frames": 88,
    "duration": 3.6667,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-08-01.mp4",
-    "slate": "v2-08-01"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-08-01.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
+    "tone": {
+     "ev": -0.25,
+     "out": -1.4,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.36,
+        0.44
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.62,
+     "tint": [
+      0.86,
+      1.0,
+      1.12
+     ],
+     "gamma": 1.15,
+     "keep": 1.0
+    }
    },
    "layers": [],
    "voice": [
@@ -4914,18 +5116,11 @@
    "frames": 232,
    "duration": 9.6667,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-09-02.mp4",
-    "slate": "v2-09-02"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-09-02.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -5003,18 +5198,31 @@
    "frames": 80,
    "duration": 3.3333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-09-05.mp4",
-    "slate": "v2-09-05"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-09-05.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
+    "tone": {
+     "ev": -0.12,
+     "out": -0.95,
+     "pools": [
+      {
+       "xy": [
+        0.42,
+        0.5
+       ],
+       "r": [
+        0.48,
+        0.44
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.95,
+     "keep": 1.0,
+     "gamma": 1.06
+    }
    },
    "layers": [],
    "voice": [
@@ -5523,32 +5731,19 @@
   }
  ],
  "warnings": [
-  "v2-02-03: MISSING no frame for girl_room/wide_night (a dark slate with its id)",
-  "v2-02-04: no depth for out/stages/night_table/color_clock_944.png yet (a flat push stands in)",
-  "v2-03-04: MISSING no clip out/gfx3/v2-03-04.mp4 (a dark slate with its id)",
-  "v2-03-08: no depth for out/stages/house_exterior/color_door_lock.png yet (a flat push stands in)",
-  "v2-03-09: MISSING no frame for house_exterior/window_amber1_dark (a dark slate with its id)",
-  "v2-04-06: MISSING no frame for girl_room/wide_night_off (a dark slate with its id)",
   "v2-05-02: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
   "v2-05-03: MISSING no frame for tower/head (a dark slate with its id)",
   "v2-05-04: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
-  "v2-05-05: 2 light state(s) not there yet (out/stages/house_exterior/color_window_amber1.png): the plain plate stands in",
-  "v2-05-05: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
   "v2-05-08: no depth for out/stages/lantern/color_corridor.png yet (a flat push stands in)",
   "v2-05-08b: no depth for out/stages/lantern/color_meet.png yet (a flat push stands in)",
   "v2-05-09: no depth for out/stages/lantern/color_suspect.png yet (a flat push stands in)",
   "v2-05-10: no depth for out/stages/lantern/color_talk.png yet (a flat push stands in)",
   "v2-05-11: no depth for out/stages/lantern/color_close_alone.png yet (a flat push stands in)",
   "v2-06-02: no depth for out/stages/house_exterior/final_wide_amber1.png yet (a flat push stands in)",
-  "v2-06-03: no depth for out/stages/house_exterior/color_door_lock.png yet (a flat push stands in)",
-  "v2-06-05: MISSING no clip out/gfx3/v2-06-05.mp4 (a dark slate with its id)",
-  "v2-06-06: MISSING no clip out/gfx3/v2-06-06.mp4 (a dark slate with its id)",
   "v2-06-08: MISSING no frame for gamer_room/ear (a dark slate with its id)",
   "v2-07-02: no depth for out/stages/lantern/color_close_alone.png yet (a flat push stands in)",
   "v2-07-05: MISSING no frame for call_room/listen (a dark slate with its id)",
   "v2-07-07: no depth for out/stages/desert_road/final_night_away.png yet (a flat push stands in)",
-  "v2-07-08: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
-  "v2-08-01: MISSING no clip out/gfx3/v2-08-01.mp4 (a dark slate with its id)",
   "v2-08-03: 3 light state(s) not there yet (out/stages/desert_road/color_late_response.png): the plain plate stands in",
   "v2-08-03: MISSING no frame for desert_road/late_response (a dark slate with its id)",
   "v2-08-04: no depth for out/stages/house_exterior/final_door_afternoon.png yet (a flat push stands in)",
@@ -5559,8 +5754,6 @@
   "v2-08-07: MISSING no frame for desert_road/late_bar (a dark slate with its id)",
   "v2-08-08: 3 light state(s) not there yet (out/stages/desert_road/color_late_stop.png): the plain plate stands in",
   "v2-08-08: MISSING no frame for desert_road/late_stop (a dark slate with its id)",
-  "v2-08-09: no depth for out/stages/courtroom/final_wide.png yet (a flat push stands in)",
-  "v2-09-02: MISSING no clip out/gfx3/v2-09-02.mp4 (a dark slate with its id)",
-  "v2-09-05: MISSING no clip out/gfx3/v2-09-05.mp4 (a dark slate with its id)"
+  "v2-08-09: no depth for out/stages/courtroom/final_wide.png yet (a flat push stands in)"
  ]
 }

@@ -183,6 +183,7 @@ def forget():
     for m in list(sys.modules.values()):
         if (getattr(m, "__file__", None) or "").startswith(os.path.join(HERE, "stages")):
             if isinstance(getattr(m, "CACHE", None), dict): m.CACHE.clear()
+            if isinstance(getattr(m, "PLATES", None), dict): m.PLATES.clear()                # light_layers.plate()
             if isinstance(getattr(m, "S", None), dict): m.S.pop("layers", None)
 
 

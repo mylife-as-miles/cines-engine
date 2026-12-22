@@ -50,10 +50,28 @@ def whole(pic, bz):
     return np.clip(c + .5, 0, 255).astype(np.uint8)
 
 
+def closed(pic, bz, bs, z):
+    """A second render starts behind the near things, and where that plane passes through a wall or a chest it cuts them open: one looks
+    into their black inside. Such a place, and empty black space behind a haze, counts as not rendered: tools/dolly.py then draws the
+    surface beside it on. Only what the finished picture does not show there is touched."""
+    h, w = pic.shape[:2]; n = bz.shape[0] // h; W, wb = inv(z), inv(bz)
+    cell = lambda q: q[:h * n, :w * n].reshape(h, n, w, n)
+    there = cell(bz > 0).any((1, 3)); same = cell((bz > 0) & (np.abs(wb - W) <= np.maximum(.015 * W, 2e-6))).any((1, 3))
+    k = ((pic.max(2) <= 7) & there & ~same).astype(np.uint8); k = cv2.morphologyEx(k, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    c, lab, st, _ = cv2.connectedComponentsWithStats(k, connectivity=8); big = st[:, cv2.CC_STAT_AREA] >= 150 * (w / 1920) ** 2; big[0] = False
+    k = big[lab]
+    if not k.any(): return pic, bz, bs
+    k = (cv2.dilate(k.astype(np.uint8), np.ones((13, 13), np.uint8)) > 0) & (pic.max(2) <= 40) & ~same | k            # its rim, where light leaks in
+    m = np.zeros(bz.shape, bool); m[:h * n, :w * n] = np.repeat(np.repeat(k, n, 0), n, 1); pic, bz, bs = pic.copy(), bz.copy(), bs.copy()
+    pic[k] = 0; bz[m] = 0; bs[m] = 0
+    return pic, bz, bs
+
+
 def match(rgb, z, back, say=None):
     """back = (picture, depth, start) as dolly.back() gives it -> the same with the light of rgb; None stays None"""
-    if back is None: return None
-    back = (whole(back[0], back[1]),) + tuple(back[1:])
+    if back is None or back[0] is None: return None            # a move that uncovers nothing has no second renders
+    back = closed(whole(back[0], back[1]), back[1], back[2], z)
+    if not (back[1] > 0).any(): return None
     pic, bz, bs = back; h, w = rgb.shape[:2]; n = z.shape[0] // h; W, wb = inv(z), inv(bz)
     same = (bz > 0) & (np.abs(wb - W) <= np.maximum(.015 * W, 2e-6))
     ok = same[:h * n, :w * n].reshape(h, n, w, n).all((1, 3)).astype(np.uint8); ok = cv2.erode(ok, np.ones((7, 7), np.uint8))
