@@ -36,6 +36,9 @@ Shot kinds (each renders at 1920x1080, 24 fps, every frame converted to BT.709 b
           A real camera move instead: "move": {"cam": {"arc": 5, "dolly": 8, "hold": [0.4, 0.6]}} films the picture from
           moving places in its own set, with the set's own depth (tools/dolly.py, scenes/depth.py). While the depth file
           is missing, "push" (default 3) stands in.
+          Light that changes in the shot: "play" (a list of pictures of the same frame with a time each, a numbered row of
+          them, or one picture and the lamps that pulse in it: play_of below). Air that moves in it: "air" (falling snow,
+          dust, petals: tools/air.py). "shake": {"px": 3, "hz": 5}, a camera that rides in a car.
   screen  a plate with a canvas page (or an image) laid on its screen through final_<cam>.corners.json, following the move.
   page    a plate with a page (a PDF page or an image) laid on its sheet, phrase marks under lines ("marks").
   photo   a still with a slow push and the archive's light grade.
@@ -71,6 +74,7 @@ TOOLS = ROOT / "tools"
 LINES = ROOT / "audio/vo/scratch/lines.json"            # V1's narration: the clock of a cut that names no "voice"
 FILM_DIR = ROOT / "out/film"
 SHOTS = FILM_DIR / "shots"
+TONES = ROOT / "design/edit/tones.json"      # shot id -> its one light (tools/tone.py)
 CUT = ROOT / "design/edit/cut.json"
 DEFAULT_PY = "/tmp/claude-0/-home-user-cines-engine/73593c7c-6dfc-5879-82bf-97979958b8ab/scratchpad/gfxenv/bin/python"
 PY = os.environ.get("GFX_PY") or (DEFAULT_PY if os.path.exists(DEFAULT_PY) else sys.executable)
@@ -344,19 +348,68 @@ def reveal_of(s, segs, start, warnings):
                                         "dur": float(p.get("dur", r.get("dur", 0.7))), **{k: p[k] for k in ("tilt", "soft") if k in p}} for p in r.get("parts", [r])]}
 
 
+def play_of(s, segs, start):
+    """Pictures of one frame whose light differs, mixed over the shot. "play" is one of
+      [{"file", "at": anchor | "t0": seconds}, ...]            each picture stands at its time, between two of them they mix
+      {"files": "out/..._s%02d.png", "n": 14, "t0": 0, "t1": 2.2, "loop": 1.2}     a numbered row, evenly spaced; "loop": it runs again
+      {"base": file, "pulse": [{"file", "every": 1.1, "first": 0.2, "up": .08, "len": .1, "down": .3}, ...]}    lamps that turn
+    Returns (what is needed for drawing, the files that are missing)."""
+    p = s["play"]
+    when = lambda q: anchor_time(q["at"], segs) - start if "at" in q else float(q.get("t0", 0.0))
+    if isinstance(p, dict) and "base" in p:
+        out = {"base": p["base"], "pulse": [{**{k: float(q[k]) for k in ("every", "first", "up", "len", "down", "gain") if k in q}, "image": q["file"]} for q in p["pulse"]]}
+        files = [p["base"], *[q["image"] for q in out["pulse"]]]
+    else:
+        if isinstance(p, dict):
+            t0, t1, m = float(p.get("t0", 0.0)), float(p["t1"]), int(p["n"])
+            keys = [[round(t0 + (t1 - t0) * i / max(1, m - 1), 4), p["files"] % i] for i in range(m)]
+            out = {"keys": keys, **({"loop": float(p["loop"])} if p.get("loop") else {})}
+        else:
+            out = {"keys": sorted([round(when(q), 4), q["file"]] for q in p)}
+        files = [f for _, f in out["keys"]]
+    return out, [f for f in dict.fromkeys(files) if not (ROOT / f).exists()]
+
+
 def resolve_source(s, n, warnings, segs=None, start=0.0):
+    """What a shot shows, with its one light from design/edit/tones.json (tools/tone.py) where it has an entry."""
+    src = source_of(s, n, warnings, segs, start)
+    light = json.load(open(TONES)).get(s["id"]) if TONES.exists() else None
+    if light and "missing" not in src and "slate" not in src:
+        src["tone"] = light
+    return src
+
+
+def source_of(s, n, warnings, segs=None, start=0.0):
     kind = s.get("kind", "plate")
     if kind in ("plate", "screen", "page"):
-        img = plate_image(s)
+        play = None
+        if s.get("play") and kind == "plate":                 # the pictures stand in place of the plate; its name still finds the depth and the move
+            play, gone = play_of(s, segs, start)
+            if gone:
+                warnings.append(f"{s['id']}: {len(gone)} light state(s) not there yet ({gone[0]}): the plain plate stands in")
+                play = None
+        img = ROOT / (play.get("base") or play["keys"][0][1]) if play else plate_image(s)
         if img is None:
             return dark(f"no frame for {s.get('plate') or s.get('file')}")
         mv = plan_move(move_of(s), n, image_size(img), s.get("c", [0.5, 0.5]), s.get("z", 1.0))
         src = {"kind": kind, "image": rel(img), "move": move_of(s), **mv}
         table = camera_table()
         cam = move_of(s).get("cam", table.get(s["id"], table.get(s.get("plate"))))      # "cam": false keeps a shot flat
+        far = depth_file(img)
+        if play and "/" in s.get("plate", ""):
+            named = ROOT / f"out/stages/{s['plate']}.depth.json"
+            far = named if named.exists() else far
+        if play:
+            src["play"] = play
+        if s.get("shake"):
+            src["shake"] = s["shake"]
+        if s.get("air"):
+            src["air"] = s["air"]
+            if far:
+                src["air_depth"] = rel(far)
         if cam:
-            if depth_file(img):
-                src["cam"], src["depth"] = cam, rel(depth_file(img))
+            if far:
+                src["cam"], src["depth"] = cam, rel(far)
             else:
                 warnings.append(f"{s['id']}: no depth for {rel(img)} yet (a flat push stands in)")
         if kind == "plate":
@@ -590,6 +643,10 @@ def shot_deps(e):
         deps.add(src["reveal"]["image"])
     if "flyer" in src:
         deps.update(src["flyer"][k] for k in ("on", "off"))
+    if "play" in src:
+        deps.update([src["play"]["base"], *[q["image"] for q in src["play"]["pulse"]]] if "base" in src["play"] else [f for _, f in src["play"]["keys"]])
+    if "air" in src:
+        deps.update({"tools/air.py"} | ({src["air_depth"]} if "air_depth" in src else set()))
     if "tex" in src:
         for k in ("page", "image", "pdf"):
             if k in src["tex"]:
@@ -632,6 +689,11 @@ def move_affine(src, i, n):
     s = max(W / pw, H / ph) * z
     cx = src["c0"][0] + (src["c1"][0] - src["c0"][0]) * u
     cy = src["c0"][1] + (src["c1"][1] - src["c0"][1]) * u
+    if "shake" in src:                                    # the camera rides in a car: small, uneven, never the same twice
+        k, t = src["shake"], i / FPS
+        a = lambda f, p: math.sin(6.2832 * f * t + p)
+        cx += k.get("px", 3) / W * (0.5 * a(k.get("hz", 5) * 0.37, 1.0) + 0.3 * a(k.get("hz", 5) * 0.83, 2.1) + 0.2 * a(k.get("hz", 5) * 1.71, 0.4))
+        cy += k.get("px", 3) / W * 1.5 * (0.45 * a(k.get("hz", 5) * 0.53, 0.2) + 0.35 * a(k.get("hz", 5) * 1.0, 1.3) + 0.2 * a(k.get("hz", 5) * 1.93, 3.0))
     hx, hy = W / (2 * s), H / (2 * s)                     # a safety net only: plan_move keeps the path inside
     x = min(max(cx * pw, hx), pw - hx); y = min(max(cy * ph, hy), ph - hy)
     return np.float64([[s, 0, W / 2 - s * x], [0, s, H / 2 - s * y]])
@@ -749,9 +811,87 @@ def flyer_frames(src, n, frames):
         yield (under * (1 - lay[..., 3:]) + lay[..., :3] * 255 + 0.5).clip(0, 255).astype(np.uint8).tobytes()
 
 
+def play_shares(p, t):
+    """The light at time t: {picture: share}; the shares add up to 1."""
+    ss = lambda x: (lambda k: k * k * (3 - 2 * k))(min(1.0, max(0.0, x)))
+    if "base" in p:
+        out = {}
+        for q in p["pulse"]:
+            s = (t - q.get("first", 0.0)) % q["every"] if t >= q.get("first", 0.0) else 1e9
+            up, hold, down = q.get("up", 0.08), q.get("len", 0.1), q.get("down", 0.3)
+            k = q.get("gain", 1.0) * (ss(s / up) if s < up else 1.0 if s < up + hold else 1 - ss((s - up - hold) / down))
+            if k > 0.004:
+                out[q["image"]] = out.get(q["image"], 0.0) + k
+        rest = 1 - sum(out.values())
+        return {p["base"]: rest, **out} if abs(rest) > 0.004 else out
+    keys = p["keys"]
+    if p.get("loop"):
+        t = t % p["loop"]
+    if t <= keys[0][0]:
+        return {keys[0][1]: 1.0}
+    for (a, f), (b, g) in zip(keys, keys[1:]):
+        if t < b:
+            k = (t - a) / max(1e-6, b - a)
+            return {f: 1.0} if f == g or k < 0.004 else {f: 1 - k, g: k} if k < 0.996 else {g: 1.0}
+    return {keys[-1][1]: 1.0}
+
+
+def lit_frames(src, n):
+    """A place whose light changes while it is filmed (an evening that goes by, a lamp switched off, a beacon): pictures of the same
+    frame, each filmed by the shot's own camera, mixed as light adds up (linear, not as the picture's numbers)."""
+    import cv2
+    import numpy as np
+    shares = [play_shares(src["play"], i / FPS) for i in range(n)]
+    last = {}
+    for i, w in enumerate(shares):
+        last.update({f: i for f in w})
+    lin = np.float32([(x / 255) ** 2.2 for x in range(256)])
+    back = (np.linspace(0, 1, 4097) ** (1 / 2.2) * 255 + 0.5).astype(np.uint8)
+    have, one, shown = {}, None, (lambda a: a)
+    if "cam" in src:
+        sys.path.insert(0, str(TOOLS))
+        import dolly
+        d = Path(ROOT / src["depth"])
+        cam = d.name.removesuffix(".depth.json")
+        z, meta = dolly.load(d.parent, cam)
+        small = (lambda a: a[np.ix_(*[(np.arange(k * 2 // 3) * 1.5 + 0.75).astype(int) for k in a.shape[:2]])]) if DRAFT else (lambda a: a)
+        less = (lambda a: cv2.resize(a, (W * 2 // 3, H * 2 // 3), interpolation=cv2.INTER_AREA)) if DRAFT else (lambda a: a)
+        shown = (lambda a: cv2.resize(a, (W, H), interpolation=cv2.INTER_CUBIC)) if DRAFT else shown
+        behind = dolly.back(d.parent, cam, z, src["cam"])
+        behind = behind and (less(behind[0]), small(behind[1]), small(behind[2]))
+        z = small(z)
+    for i, w in enumerate(shares):
+        for f in w:
+            if f in have:
+                continue
+            if "cam" in src:
+                have[f] = dolly.Dolly(less(read_rgb(f)), z, meta, src["cam"], gl=one and one.c, first=one, back=behind)
+                if one is None:
+                    one = have[f]
+                    one.c.gc_mode = "auto"                # a state that is over gives its memory back
+            else:
+                have[f] = read_rgb(f)
+        u = i / max(1, n - 1)
+        take = (lambda f: shown(have[f].frame(u))) if "cam" in src else \
+            (lambda f: cv2.warpAffine(have[f], move_affine(src, i, n), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE))
+        if len(w) == 1:
+            yield take(next(iter(w))).tobytes()
+        else:
+            acc = sum(k * lin[take(f)] for f, k in w.items())
+            yield back[(np.clip(acc, 0, 1) * 4096 + 0.5).astype(np.int32)].tobytes()
+        for f in [f for f in have if last[f] <= i]:
+            del have[f]
+
+
 def plate_frames(src, n):
-    frames = cam_frames(src, n) if "cam" in src else flat_frames(src, n)
-    yield from (flyer_frames(src, n, frames) if "flyer" in src else frames)
+    frames = lit_frames(src, n) if "play" in src else cam_frames(src, n) if "cam" in src else flat_frames(src, n)
+    if "flyer" in src:
+        frames = flyer_frames(src, n, frames)
+    if "air" in src:
+        sys.path.insert(0, str(TOOLS))
+        import air
+        frames = air.frames({**src, "depth": src.get("air_depth")}, n, frames, W, H, ROOT)
+    yield from frames
 
 
 def flat_frames(src, n):
@@ -944,6 +1084,10 @@ def render_shot(e):
         gen = slate_frames if src.get("slate") else \
             {"plate": plate_frames, "photo": photo_frames, "ground": ground_frames, "gfx": ground_frames, "clip": clip_frames}.get(src["kind"])
         frames = gen(src, n) if gen else composite_frames(src, n, work)
+        if "tone" in src:                                 # one light for the whole picture, before the film grade
+            sys.path.insert(0, str(TOOLS))
+            import tone
+            frames = tone.frames(src["tone"], n, frames, W, H, FPS, ROOT / src["clip"] if "clip" in src else None, src.get("in", 0.0))
         for fr in frames:
             ff.stdin.write(fr)
         ff.stdin.close()

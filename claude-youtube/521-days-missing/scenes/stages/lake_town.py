@@ -82,12 +82,20 @@ CAMERAS = {
     "porch": _cam((9.95, -13.4, 1.05), -17.5, 25, shift_y=0.185, exposure=-0.20, time="night", beat="v2-01-01, v2-04-07"),
     "street": _cam((46.0, -18.6, 0.85), 286.0, 33, shift_y=0.125, exposure=-0.15, time="night", beat="v2-02-01"),
     "window": _cam((14.0, -19.5, 1.35), -27.5, 52, pitch=5.5, shift_y=0.055, focus_m=23.0, exposure=-0.30, time="night", beat="v2-02-02"),
-    "driveway": _cam((-1.6, -13.6, 1.38), -13.0, 24, shift_y=-0.11, exposure=-0.40, time="dawn", beat="v2-02-09, v2-02-10"),
+    "driveway": _cam((-1.6, -13.6, 1.38), -13.0, 24, shift_y=-0.11, exposure=-0.40, time="first", beat="v2-02-09, v2-02-10"),
     "vigil": dict(vigil.CAMERA, exposure=-0.75, time="night", beat="v2-04-05"),
     "drone": dict(aerial.CAMERA, exposure=-0.45, time="dawn", beat="v2-02-11"),
 }
+# her house in three seasons (lake_town_year.py): the porch camera to the pixel, and her window alone; the name carries the season
+CAMERAS.update({
+    "year_dec_window": _cam((9.0, -14.0, 3.50), -18.43, 97, pitch=6.10, shift_y=0.0, focus_m=15.9, fstop=2.8, exposure=-0.20, time="dec", beat="v2-04-03"),
+    "year_dec": dict(CAMERAS["porch"], time="dec", beat="v2-04-03"),
+    "year_aug": dict(CAMERAS["porch"], time="aug", beat="v2-04-01"),
+    "year_may": dict(CAMERAS["porch"], time="may", beat="v2-04-04"),
+})
 ALIAS = {"porch_night": "porch", "street_night": "street", "window_night": "window", "driveway_dawn": "driveway", "vigil_night": "vigil",
          "drone_dawn": "drone", "street_night_word": "street", "driveway_dawn_car0": "driveway", "driveway_dawn_car1": "driveway",
+         "driveway_dawn_car1_red": "driveway", "driveway_dawn_car1_blue": "driveway",
          "drone_only": "drone", "drone_only_dark": "drone"}
 for _a, _n in ALIAS.items():
     CAMERAS[_a] = CAMERAS[_n]
@@ -100,10 +108,16 @@ SHOW = {
     "driveway": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "driveway", "suv"),
     "vigil": ("vigil", "sky_lights"),
     "drone": ("aerial", "quad", "range", "sky_lights"),
+    "year_dec_window": ("house", "snow", "sky_lights"),
+    "year_dec": ("house", "snow", "near", "streets", "homes", "trees", "sky_lights"),
+    "year_aug": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "year"),
+    "year_may": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "year"),
 }
+YEAR = {n for n in SHOW if n.startswith("year_")} | {"driveway"}      # cameras with a light of their own, whatever TIME says
 TRIM = {
-    "porch": dict(room=0.0), "street": dict(room=1.0, porch=0.8), "window": dict(room=1.0, front=0.0), "driveway": dict(room=0.0, front=0.0, porch=0.35),
+    "porch": dict(room=0.0), "street": dict(room=1.0, porch=0.8), "window": dict(room=1.0, front=0.0), "driveway": dict(room=0.0, front=0.0, porch=1.0),
     "vigil": {}, "drone": {},
+    "year_dec_window": dict(room=0.0, front=0.0, porch=0.0), "year_dec": dict(room=0.0, front=0.0), "year_aug": dict(room=0.0, front=0.0), "year_may": dict(room=0.0, front=0.0),
 }
 _BASE = {k: k for k in SHOW}
 _BASE.update(ALIAS)
@@ -119,12 +133,12 @@ def asked():
 
 def wanted():
     """The cameras asked for, by their first names (all of them if the command line cannot be read)."""
-    return {_BASE[n] for n in asked() if n in _BASE} or set(SHOW)
+    return {_BASE[n] for n in asked() if n in _BASE} or set(SHOW) - YEAR
 
 
 def car_in(name):
-    """Is the SUV there? A camera name ending in _car0 or _car1 says so itself, any other goes by the CAR dial."""
-    return name.endswith("_car1") if name.endswith(("_car0", "_car1")) else CAR == "1"
+    """Is the patrol car there? A camera name with _car0 or _car1 in it says so itself, any other goes by the CAR dial."""
+    return "_car1" in name if "_car" in name else CAR == "1"
 
 
 def which_camera():
@@ -172,9 +186,12 @@ def apply_camera(name):
         parts_of_drone(asked_for)
         if asked_for == "drone_only_dark":
             trim["strobe"] = 0.0
+    if name == "driveway":
+        import lake_town_first
+        trim.update(lake_town_first.beacons(asked_for))
     for li in g.LIGHTS:
         li["ob"].data.energy = li["power"] * trim.get(li["group"], 1.0)
-    if cfg.get("time") != TIME:
+    if cfg.get("time") != TIME and name not in YEAR:
         print(f"LAKE_TOWN note: camera {name} is planned for TIME={cfg.get('time')}, this run is TIME={TIME}", flush=True)
     sc.cycles.seed = 0
     sc.cycles.use_animated_seed = False
@@ -213,11 +230,21 @@ def parts_of_drone(asked_for):
 
 
 ALL = set().union(*SHOW.values()) | {"word"}
+SEASON = []                       # [name] once lake_town_year has built the set
 
 
 def _pre(scene, *_):
     if scene.world is not None and not scene.world.get("lake_sky"):
-        mt.build_world(scene.world, TIME)
+        if SEASON and SEASON[0] in ("aug", "may"):
+            import lake_town_light
+            lake_town_light.world(scene.world, SEASON[0])
+        elif SEASON:
+            import lake_town_year
+            lake_town_year.world(scene.world, SEASON[0])
+            if SEASON[0] == "first":
+                scene.world.lightgroup = "base"
+        else:
+            mt.build_world(scene.world, TIME)
         scene.world["lake_sky"] = True
 
 
@@ -230,6 +257,12 @@ def install_hook():
 
     def render(*args, **kw):
         apply_camera(which_camera())
+        if SEASON and SEASON[0] in ("aug", "may"):                  # one render, many states of the light
+            import lake_town_light
+            return lake_town_light.film(SEASON[0], orig, *args, **kw)
+        if SEASON and SEASON[0] == "first":                         # one render, the bar's two halves laid on top
+            import lake_town_first
+            return lake_town_first.film(orig, *args, asked=str(bpy.context.scene.camera.get("stage_camera", "")), **kw)
         return orig(*args, **kw)
     render._orig = orig
     sk.render = render
@@ -261,6 +294,22 @@ def build(cast=True):
     want = wanted()
     g.LIGHTS.clear()
     g.HALOS.clear()
+    SEASON.clear()
+    if want & YEAR:
+        import lake_town_year
+        seasons = {CAMERAS[n]["time"] for n in want}
+        if want - YEAR or len(seasons) > 1:
+            raise ValueError(f"lake_town: one season at a time, not {sorted(want)}")
+        SEASON[:] = seasons
+        if SEASON[0] == "first":
+            import lake_town_first
+            lake_town_first.build(sorted(want), sys.modules[__name__], cars, yard, any(car_in(n) for n in asked() or [""]))
+        elif SEASON[0] in ("aug", "may"):
+            import lake_town_light
+            lake_town_light.build(SEASON[0], sorted(want), sys.modules[__name__])
+        else:
+            lake_town_year.build(SEASON[0], sorted(want), sys.modules[__name__])
+        return
     mt.materials(TIME)
     sky_lights()
     home = want & {"porch", "street", "window", "driveway"}

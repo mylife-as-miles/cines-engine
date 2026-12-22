@@ -51,7 +51,9 @@ from mathutils import Vector  # noqa: E402
 
 import setkit as sk  # noqa: E402
 import basement_room_close as cl  # noqa: E402
+import basement_room_low as lo  # noqa: E402
 import basement_room_mats as mt  # noqa: E402
+import basement_room_night as ni  # noqa: E402
 import basement_room_set as st  # noqa: E402
 
 PHONE = os.environ.get("PHONE", "dark").strip().lower()
@@ -65,6 +67,7 @@ RAKE_RGB = (0.84, 0.93, 0.86)      # the phone frame's key: the same light off t
 AMBER = (1.0, 0.30, 0.03)          # the film's reserved orange (design/COLOR_V2.md): the phone's, and nothing else's here
 # the same orange as it must fall on her so that it still looks orange there: plum takes the green out of it, denim the red
 AMBER_ON = {"hair": (1.0, 0.36, 0.045), "hoodie": (1.0, 0.85, 0.12), "denim": (1.0, 0.20, 0.012)}
+ROOM_RGB, WOOL_RGB = (0.52, 0.86, 0.84), (0.78, 0.90, 0.90)
 BACK_RGB = (0.90, 0.92, 1.0)       # the room's own light on her back: near white, so her clothes keep their colours
 
 # ---------------------------------------------------------------- cameras
@@ -106,11 +109,20 @@ CAMERAS = {
     "phone_close_dark": dict(_close, state="dark", beat="05.02: black glass, the window in it"),
     "phone_close_on": dict(_close, state="on", beat="05.02: a white display, a cool light on the wool"),
     "phone_close_signal": dict(_close, state="signal", beat="05.02: a white display, the film's orange on the wool"),
+    "phone_low": dict(lo.camera(), state="dark", beat="05.02: the other phone, dark, from low beside the blanket"),
+    "phone_low_lit": dict(lo.camera(), state="lit", beat="05.02: the same picture, its screen lit in the signal's orange"),
     "call": dict(loc=behind(210, 4.4, 0.95), aim=(-0.42, -0.2, 0.93), lens=35, focus="focus_teen", fstop=2.8,
                  beat="01.02, 07.03, 07.06, 07.07 (split right)"),
+    "call_lit": dict(loc=behind(210, 4.4, 0.95), aim=(-0.42, -0.2, 0.93), lens=35, focus="focus_teen", fstop=2.8, light_only=True,
+                     beat="01.05: the finished call, the phone in her hands lit (to be rendered without --deliver)"),
+    "play_night": dict(loc=behind(208, 2.62, 0.56), aim=(-0.225, 0.073, 0.62), lens=32, focus="focus_teen", fstop=2.4, exposure=ni.PLAY_EXPOSURE, night="none",
+                       beat="01.02: the trace of night from the window alone"),
     "call_wide": dict(loc=behind(211, 5.5, 0.45), aim=(-0.55, -0.2, 0.80), lens=27, focus="focus_teen", fstop=4.0, beat="07.04"),
     "wall": dict(loc=(-0.35, 1.0, 0.85), aim=(-2.55, -1.45, 0.92), lens=22.5, focus="focus_wall", fstop=5.6, beat="03.04"),
 }
+
+for _k in ni.COLOR:
+    CAMERAS[f"play_night_s_{_k}"] = dict(CAMERAS["play_night"], night=_k, beat=f"01.02: the same, and the phone's light in {_k}")
 
 # per camera: the moon's way through the window (azimuth the light travels, from +Y toward +X; elevation), its strength;
 # lift: how far the opening the moon comes through is raised at its top, so the pool on the slab has some depth; the
@@ -127,6 +139,14 @@ for _k in ("phone_dark", "phone_on", "phone_signal"):
     LIGHT[_k] = LIGHT["phone"]
 for _k in ("phone_close_dark", "phone_close_on", "phone_close_signal"):
     LIGHT[_k] = dict(LIGHT["phone"], rake=0.0, edge=0.0, show=("phone",))      # its lamps are basement_room_close's
+for _k in ("phone_low", "phone_low_lit"):          # looking away from the window; the rest of its lamps are basement_room_low's
+    LIGHT[_k] = dict(moon=(10.0, 35.0), sun=14.0, lift=0.10, glow=60.0, spill=0.0, room=14.0, haze=0.0125, air=170.0, edge=1.5, show=("crate", "column", "phone"))
+LIGHT["call_lit"] = dict(moon=(30.0, 38.0), sun=0.0, glow=0.0, spill=0.0, haze=0.0, pane=0.0, show=("crate", "teen"), amber=1.0)
+LIGHT["play_night"] = dict(moon=(30.0, 38.0), sun=0.0, glow=30.0, spill=10.0, spill_x=0.75, rim=60.0, back=9.0, room=5.0, wool=6.0, haze=0.0, pane=0.16, tone=ni.NIGHT,
+                           show=("crate", "teen"))
+for _k in ni.COLOR:
+    LIGHT[f"play_night_s_{_k}"] = LIGHT["play_night"]
+LOW_SCREEN = (0.35, 0.30)                        # there the lit display as a lamp, and its halo (W), white: laid on in the signal's orange
 SCREEN_ON = 1.5                                  # the lit display's emission: always neutral white (the compositor multiplies it by the status page)
 SPILL = {"on": (0.30, (0.93, 0.97, 1.0)), "signal": (0.85, AMBER)}        # the light it throws on the wool (W, colour)
 G = {}
@@ -193,12 +213,12 @@ def lights():
         q["share"] = share
         G["rim"].append(q)
     # what the window's light becomes after it has been round the room: one wide weak source high behind the camera
-    m = _light("room_bounce", "AREA", (0.3, 3.4, 2.25), (0.52, 0.86, 0.84), shape="RECTANGLE", size=4.2, size_y=3.0)
+    m = _light("room_bounce", "AREA", (0.3, 3.4, 2.25), ROOM_RGB, shape="RECTANGLE", size=4.2, size_y=3.0)
     _aim(m, (-0.10, -0.80, -0.60))
     m.visible_glossy = m.visible_volume_scatter = False
     G["room"] = m
     # the window on the blanket alone, where it lies under the sill out of the moon: enough to see its two colours
-    w = _light("window_on_wool", "POINT", (xm + 0.15, st.WY + 0.55, 1.9), (0.78, 0.90, 0.90), shadow_soft_size=0.22)
+    w = _light("window_on_wool", "POINT", (xm + 0.15, st.WY + 0.55, 1.9), WOOL_RGB, shadow_soft_size=0.22)
     w.visible_glossy = w.visible_volume_scatter = False
     _linked(w, "receiver", "wool only", [st.OBJ["blanket"]])
     G["wool"] = w
@@ -259,7 +279,7 @@ def teen():
         q["watts"] = watts
         _linked(q, "receiver", q.name + " on", on[k])
         G["amber"].append(q)
-    G["teen"] = who.objects
+    G["teen"], G["who"] = who.objects, who
     for q in G["rim"]:
         _linked(q, "receiver", q.name + " on her", who.objects)
     for coll in G["stop"]:
@@ -289,6 +309,9 @@ def apply_camera(name):
     G["wool"].data.energy = L.get("wool", 0.0)
     G["glow"].data.energy = L["glow"]
     G["rake"].data.energy = L.get("rake", 0.0)
+    tone = L.get("tone")                                    # without a moon the window is a deeper blue
+    for o, rgb in ((G["glow"], GLOW_RGB), (G["spill"], GLOW_RGB), (G["room"], ROOM_RGB), (G["wool"], WOOL_RGB), *((q, BACK_RGB if q.name == "room_fill" else GLOW_RGB) for q in G["rim"])):
+        o.data.color = tone or rgb
     for o in G["rim"]:
         o.data.energy = (L.get("back", 0.0) if o.name == "room_fill" else o["share"] * L.get("rim", 0.0)) if G.get("teen") else 0.0
     st.OBJ["gobo_top"].location.z = st.OBJ["gobo_top"].get("z0", st.OBJ["gobo_top"].location.z) + L.get("lift", 0.0)
@@ -303,19 +326,31 @@ def apply_camera(name):
     spill, tint = SPILL.get(cam.get("state"), (0.0, (1.0, 1.0, 1.0)))
     on = spill > 0.0
     mt.M["phone screen"].node_tree.nodes["screen_strength"].outputs[0].default_value = SCREEN_ON if on else 0.0
-    close = cam.get("close", False)
+    close, low = cam.get("close", False), cam.get("low", False)
+    if low and not lo.OBJ:
+        lo.build(_light, _linked, _aim)
     if close and not cl.OBJ:
         cl.build(st.blanket_world(*st.PHONE_LOCAL)[:2], st.OBJ, _light, _linked, GLOW_RGB, RAKE_RGB)
     cl.show(close)
     mt.M["phone screen"].node_tree.nodes["corner_cut"].outputs[0].default_value = float(close)
-    st.OBJ["blanket"].hide_render = close                  # (the close camera has it yarn by yarn)
+    st.OBJ["blanket"].hide_render = close or low           # (the close camera has it yarn by yarn)
     bpy.data.objects["phone"].rotation_euler.z = P_YAW + (math.radians(cl.HEAD) if close else 0.0)
-    st.OBJ["phone_light"].data.energy, G["halo"].data.energy = 0.25 * spill, spill
+    lo.show(low)
+    st.OBJ["phone_light"].data.energy, G["halo"].data.energy = LOW_SCREEN if low else (0.25 * spill, spill)
     st.OBJ["phone_light"].data.color = G["halo"].data.color = tint
     for o in G.get("amber", []):
         o.data.energy = o["watts"] * L.get("amber", 0.0) if "teen" in show else 0.0
     for o in [G["moon"], G["air"], G["glow"], G["spill"], G["room"], G["rake"], G["edge"], G["wool"], *G["rim"], G["halo"], st.OBJ["phone_light"], *G.get("amber", [])]:
         o.hide_render = o.data.energy <= 0.0
+    if low:
+        on = lambda *k: [o for o in (G[n] for n in k) if not o.hide_render]                                    # noqa: E731
+        lo.groups(dict(shaft=on("moon", "air"), key=on("edge"), room=[*on("glow", "room"), st.OBJ["glass"]]), G["halo"], st.OBJ["phone_light"])
+    night, only = cam.get("night"), cam.get("light_only", False)
+    if night and not ni.G:
+        ni.build(G["who"], st.WY, _light, _linked, _aim)
+    ni.show(bool(night))
+    if night:
+        ni.play_groups(G["glow"], [o for o in (G["spill"], G["room"], G["wool"], *G["rim"]) if not o.hide_render], st.OBJ["glass"])
     sc = bpy.context.scene
     sc.cycles.seed, sc.cycles.use_animated_seed = 7, False
     sc.cycles.sample_clamp_indirect = 4.0
@@ -345,7 +380,14 @@ def install_hook():
     orig = getattr(sk.render, "_orig", sk.render)
 
     def render(*args, **kw):
-        apply_camera(which_camera())
+        name = which_camera()
+        apply_camera(name)
+        if CAMERAS.get(name, {}).get("low"):                       # (one render in light layers for its two states)
+            return lo.render(CAMERAS[name]["state"], *args, **kw)
+        if CAMERAS.get(name, {}).get("night"):
+            return ni.play(CAMERAS[name]["night"], *args, **kw)
+        if CAMERAS.get(name, {}).get("light_only"):
+            return ni.call_lit(G["amber"], os.path.join(HERE, "..", "..", "out", "stages", "basement_room", "color_call.png"), *args, **kw)
         return orig(*args, **kw)
     render._orig = orig
     sk.render = render
@@ -357,7 +399,7 @@ def build(cast=True):
     lights()
     if cast:
         teen()
-    for nm, at in (("focus_teen", (0.06, 0.02, 0.60)), ("focus_wall", (-2.45, -0.95, 0.10))):
+    for nm, at in (("focus_teen", (0.06, 0.02, 0.60)), ("focus_wall", (-2.45, -0.95, 0.10)), ("focus_low", lo.focus_at())):
         e = bpy.data.objects.new(nm, None)
         bpy.context.scene.collection.objects.link(e)
         e.location = at

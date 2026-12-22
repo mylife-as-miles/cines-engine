@@ -44,6 +44,7 @@ import setkit as sk  # noqa: E402
 import cast_link  # noqa: E402
 import gamer_room_set as st  # noqa: E402
 import gamer_room_props as pr  # noqa: E402
+import gamer_room_ear as er  # noqa: E402
 
 EXPOSURE = -1.2
 # the furniture the seated figure was draped against: (min, max) of the table's top and of the seat, metres
@@ -62,6 +63,8 @@ CAMERAS = {
                   beat="v2-06-04", who=None),
     "parent": dict(zone="hall", loc=(-0.34, 2.95, 1.42), aim=(-0.20, 0.0, 1.17), lens=47, focus="fx_stand", fstop=2.8,
                    beat="v2-06-07", who="stand"),
+    "ear": dict(zone="hall", also=("ear",), loc=(0.00, -0.355, 1.60), aim=(-0.125, -1.30, 1.545), lens=85, focus="fx_ear", fstop=3.2,
+                beat="v2-06-08", who="stand"),
     "screen": dict(zone="den", loc=(0.05, -3.45, 0.96), aim=(0.135, 0.80, 0.765), lens=78, focus="fx_screen", fstop=5.6,
                    beat="v2-06-01", who=None),
 }
@@ -73,6 +76,7 @@ WATTS = {
     "parent_call": {"k_under0": 7.5, "k_under1": 4.6, "k_win": 18.0, "k_side": 38.0, "k_open": 7.5, "k_hair": 7.0, "k_thru": 1.3, "k_fill": 9.0, "k_amb_face": 2.5, "k_amb_rim": 12.0, "k_amb_cloth": 170.0, "k_amb_pool": 66.0},
     "table": {"k_under0": 2.6, "k_under1": 1.4, "k_win": 62.0, "k_chair": 24.0, "k_hall": 125.0, "k_hallwall": 14.0, "k_fill": 14.0, "k_leak": 0.085},
     "parent": {"h_lamp": 48.0, "h_end": 60.0, "h_back": 34.0, "h_fill": 9.0, "h_top": 13.0, "h_rim": 60.0, "h_hair": 9.0, "h_hand": 0.5, "h_pegs": 9.0},
+    "ear": {"e_key": 16.0, "e_win": 45.0, "e_shade": 4.0, "e_lamp": 8.0},
     "screen": {"d_hall": 260.0, "d_fill": 18.0, "d_chair": 20.0, "d_books": 3.0, "d_up": 2.0, "d_dn": 1.3, "d_glow": 1.8},
 }
 HAZE = {"kitchen": (0.004, (0.80, 0.86, 1.0)), "hall": (0.006, (1.0, 0.86, 0.76)), "den": (0.004, (0.70, 0.62, 1.0))}

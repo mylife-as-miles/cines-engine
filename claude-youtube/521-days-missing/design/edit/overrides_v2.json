@@ -10,6 +10,39 @@
   "move": null,
   "plan": null
  },
+ "v2-01-02": {
+  "play": {
+   "base": "out/stages/basement_room/color_play_night.png",
+   "pulse": [
+    {
+     "file": "out/stages/basement_room/color_play_night_s_teal.png",
+     "every": 1.9,
+     "first": -1.0,
+     "up": 0.18,
+     "len": 0.75,
+     "down": 0.45
+    },
+    {
+     "file": "out/stages/basement_room/color_play_night_s_violet.png",
+     "every": 2.3,
+     "first": -0.35,
+     "up": 0.15,
+     "len": 0.5,
+     "down": 0.5,
+     "gain": 0.9
+    },
+    {
+     "file": "out/stages/basement_room/color_play_night_s_red.png",
+     "every": 3.1,
+     "first": 0.55,
+     "up": 0.07,
+     "len": 0.28,
+     "down": 0.35,
+     "gain": 0.8
+    }
+   ]
+  }
+ },
  "v2-01-03": {
   "reveal": {
    "file": "out/stages/call_room/color_wide_word1_graded.png",
@@ -42,22 +75,12 @@
    ]
   }
  },
- "v2-01-08": {
-  "plate": "relay_void/line_1100",
-  "reveal": {
-   "file": "out/stages/relay_void/color_line_1101_graded.png",
-   "wipe": false,
-   "at": "01.03@0.8256",
-   "dur": 0.3
-  }
- },
  "v2-01-10": {
-  "plate": "relay_void/phones_00",
   "reveal": {
-   "file": "out/stages/relay_void/color_phones_01_graded.png",
+   "file": "out/stages/basement_room/color_phone_lit.png",
    "wipe": false,
-   "t0": 0.05,
-   "dur": 0.25
+   "t0": 0.25,
+   "dur": 0.35
   }
  },
  "v2-02-01": {
@@ -69,19 +92,89 @@
   }
  },
  "v2-02-04": {
-  "reveal": {
-   "file": "out/stages/relay_void/color_phone_one_on_word_graded.png",
-   "at": "02.03@0.4513",
-   "dur": 0.45,
-   "instead": true
-  }
+  "play": [
+   {
+    "at": "02.03",
+    "file": "out/stages/night_table/color_clock_944.png"
+   },
+   {
+    "at": "02.03+1.30",
+    "file": "out/stages/night_table/color_clock_944.png"
+   },
+   {
+    "at": "02.03+1.55",
+    "file": "out/stages/night_table/color_clock_944_signal.png"
+   },
+   {
+    "at": "02.04+0.50",
+    "file": "out/stages/night_table/color_clock_944_signal.png"
+   },
+   {
+    "at": "02.04+0.54",
+    "file": "out/stages/night_table/color_clock_952_signal.png"
+   },
+   {
+    "at": "02.04+2.58",
+    "file": "out/stages/night_table/color_clock_952_signal.png"
+   },
+   {
+    "at": "02.04+2.85",
+    "file": "out/stages/night_table/color_clock_952.png"
+   },
+   {
+    "at": "02.04+3.92",
+    "file": "out/stages/night_table/color_clock_952.png"
+   },
+   {
+    "at": "02.04+4.04",
+    "file": "out/stages/night_table/color_clock_1037.png"
+   }
+  ]
  },
  "v2-02-05": {
-  "reveal": {
-   "file": "out/stages/relay_void/color_phone_one_off_word_graded.png",
-   "at": "02.04@0.5218",
-   "dur": 0.45,
-   "instead": true
+  "drop": true
+ },
+ "v2-02-06": {
+  "play": [
+   {
+    "at": "02.04+5.80",
+    "file": "out/stages/tower/color_night.png"
+   },
+   {
+    "at": "02.04+5.92",
+    "file": "out/stages/tower/color_night_on.png"
+   },
+   {
+    "at": "02.04+6.85",
+    "file": "out/stages/tower/color_night_on.png"
+   },
+   {
+    "at": "02.04+7.4",
+    "file": "out/stages/tower/color_night.png"
+   }
+  ]
+ },
+ "v2-02-10": {
+  "play": {
+   "base": "out/stages/lake_town/color_driveway_dawn_car1.png",
+   "pulse": [
+    {
+     "file": "out/stages/lake_town/color_driveway_dawn_car1_red.png",
+     "every": 1.3,
+     "first": 0.1,
+     "up": 0.1,
+     "len": 0.12,
+     "down": 0.38
+    },
+    {
+     "file": "out/stages/lake_town/color_driveway_dawn_car1_blue.png",
+     "every": 1.3,
+     "first": 0.75,
+     "up": 0.1,
+     "len": 0.12,
+     "down": 0.38
+    }
+   ]
   }
  },
  "v2-02-11": {
@@ -117,6 +210,19 @@
      -4
     ]
    ]
+  }
+ },
+ "v2-02-12": {
+  "play": {
+   "files": "out/stages/night_seat/color_seat_s%02d.png",
+   "n": 12,
+   "t0": 0.0,
+   "t1": 1.15,
+   "loop": 1.25
+  },
+  "shake": {
+   "px": 2.6,
+   "hz": 5
   }
  },
  "v2-03-03": {
@@ -159,34 +265,45 @@
   "plan": null
  },
  "v2-04-01": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-04-01.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null,
-  "see": "THE YEAR: day tiles turn over in the sun, AUGUST 2025 stands on them"
+  "play": {
+   "files": "out/stages/lake_town/color_year_aug_s%02d.png",
+   "n": 14,
+   "t0": 0.05,
+   "t1": 2.05
+  }
  },
  "v2-04-03": {
+  "air": {
+   "kind": "snow",
+   "lamps": [
+    {
+     "xy": [
+      0.44,
+      0.72
+     ],
+     "z": 13,
+     "gain": 1.5,
+     "reach": 3.2
+    }
+   ]
+  }
+ },
+ "v2-04-03b": {
   "kind": "clip",
-  "clip": "out/gfx3/v2-04-03.mp4",
+  "clip": "out/gfx3/v2-04-03b.mp4",
   "plate": null,
   "gfx": null,
   "mode": null,
   "move": null,
-  "plan": null,
-  "see": "Flying over a year of day tiles: September gold, November red leaves, December 2025 under frost; the words stand on the tiles."
+  "plan": null
  },
  "v2-04-04": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-04-04.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null,
-  "see": "THE YEAR: MAY 2026 in petals, MAY 2025 in front, one year apart"
+  "play": {
+   "files": "out/stages/lake_town/color_year_may_s%02d.png",
+   "n": 10,
+   "t0": 0.1,
+   "t1": 1.8
+  }
  },
  "v2-04-08": {
   "kind": "clip",
@@ -217,12 +334,11 @@
   }
  },
  "v2-05-02": {
-  "plate": "relay_void/phones_00",
   "reveal": {
-   "file": "out/stages/relay_void/color_phones_01_graded.png",
+   "file": "out/stages/basement_room/color_phone_low_lit.png",
    "wipe": false,
-   "at": "05.01@0.7859",
-   "dur": 0.3
+   "at": "05.01+3.94",
+   "dur": 0.35
   }
  },
  "v2-05-03": {
@@ -246,67 +362,187 @@
   "see": "THE PHONE: one point of light, and her signal goes out from it across the blanket"
  },
  "v2-05-05": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-05-05.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
+  "play": [
+   {
+    "at": "05.03+2.30",
+    "file": "out/stages/house_exterior/color_window_amber1.png"
+   },
+   {
+    "at": "05.03+2.50",
+    "file": "out/stages/house_exterior/color_window_amber1_dark.png"
+   }
+  ]
  },
  "v2-05-07": {
-  "reveal": {
-   "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
-   "instead": true,
-   "parts": [
+  "play": {
+   "base": "out/stages/basement_room/color_play_night.png",
+   "pulse": [
     {
-     "box": [
-      0,
-      0,
-      0.62,
-      1
-     ],
-     "at": "05.04+0.05",
-     "dur": 0.75
+     "file": "out/stages/basement_room/color_play_night_s_teal.png",
+     "every": 1.9,
+     "first": -0.5,
+     "up": 0.18,
+     "len": 0.75,
+     "down": 0.45
     },
     {
-     "box": [
-      0.62,
-      0,
-      1,
-      1
-     ],
-     "at": "05.04+0.8",
-     "dur": 0.5
+     "file": "out/stages/basement_room/color_play_night_s_violet.png",
+     "every": 2.3,
+     "first": 0.15000000000000002,
+     "up": 0.15,
+     "len": 0.5,
+     "down": 0.5,
+     "gain": 0.9
+    },
+    {
+     "file": "out/stages/basement_room/color_play_night_s_red.png",
+     "every": 3.1,
+     "first": 1.05,
+     "up": 0.07,
+     "len": 0.28,
+     "down": 0.35,
+     "gain": 0.8
     }
    ]
   }
  },
- "v2-05-08": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-05-08.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-05-12": {
-  "reveal": {
-   "file": "out/stages/game_table/color_two_thread_graded.png",
-   "at": "05.06@0.0447",
-   "dur": 1.0,
-   "instead": true
+ "v2-05-08b": {
+  "play": {
+   "base": "out/stages/lantern/color_meet.png",
+   "pulse": [
+    {
+     "file": "out/stages/lantern/color_meet_a.png",
+     "every": 60,
+     "first": 0.2,
+     "up": 0.1,
+     "len": 0.32,
+     "down": 0.3
+    },
+    {
+     "file": "out/stages/lantern/color_meet_c.png",
+     "every": 60,
+     "first": 0.78,
+     "up": 0.1,
+     "len": 0.3,
+     "down": 0.3
+    },
+    {
+     "file": "out/stages/lantern/color_meet_b.png",
+     "every": 60,
+     "first": 1.36,
+     "up": 0.1,
+     "len": 0.4,
+     "down": 0.3
+    }
+   ]
   }
  },
+ "v2-05-09": {
+  "play": [
+   {
+    "at": "05.05+2.80",
+    "file": "out/stages/lantern/color_suspect.png"
+   },
+   {
+    "at": "05.05+2.92",
+    "file": "out/stages/lantern/color_suspect_dark.png"
+   },
+   {
+    "at": "05.05+3.00",
+    "file": "out/stages/lantern/color_suspect_dark.png"
+   },
+   {
+    "at": "05.05+3.05",
+    "file": "out/stages/lantern/color_suspect.png"
+   },
+   {
+    "at": "05.05+3.16",
+    "file": "out/stages/lantern/color_suspect.png"
+   },
+   {
+    "at": "05.05+3.26",
+    "file": "out/stages/lantern/color_suspect_dark.png"
+   }
+  ]
+ },
+ "v2-05-10": {
+  "play": {
+   "base": "out/stages/lantern/color_talk.png",
+   "pulse": [
+    {
+     "file": "out/stages/lantern/color_talk_a.png",
+     "every": 60,
+     "first": 0.35,
+     "up": 0.1,
+     "len": 0.4,
+     "down": 0.3
+    },
+    {
+     "file": "out/stages/lantern/color_talk_b.png",
+     "every": 60,
+     "first": 1.05,
+     "up": 0.1,
+     "len": 0.36,
+     "down": 0.3
+    },
+    {
+     "file": "out/stages/lantern/color_talk_c.png",
+     "every": 60,
+     "first": 1.72,
+     "up": 0.1,
+     "len": 0.45,
+     "down": 0.3
+    }
+   ]
+  }
+ },
+ "v2-05-11": {
+  "play": [
+   {
+    "t0": 0.35,
+    "file": "out/stages/lantern/color_close_alone.png"
+   },
+   {
+    "t0": 0.95,
+    "file": "out/stages/lantern/color_close.png"
+   }
+  ]
+ },
  "v2-05-13": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-05-13.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
+  "play": [
+   {
+    "t0": 0.0,
+    "file": "out/stages/basement_room/color_play_night_s_teal.png"
+   },
+   {
+    "t0": 0.55,
+    "file": "out/stages/basement_room/color_play_night_s_violet.png"
+   },
+   {
+    "t0": 0.8,
+    "file": "out/stages/basement_room/color_play_night_s_violet.png"
+   },
+   {
+    "t0": 1.05,
+    "file": "out/stages/basement_room/color_play_night_s_teal.png"
+   },
+   {
+    "t0": 1.3,
+    "file": "out/stages/basement_room/color_play_night_s_red.png"
+   },
+   {
+    "at": "05.07+1.45",
+    "file": "out/stages/basement_room/color_play_night.png"
+   },
+   {
+    "at": "05.07+1.78",
+    "file": "out/stages/basement_room/color_play_night.png"
+   },
+   {
+    "at": "05.07+2.10",
+    "file": "out/stages/basement_room/color_play_night_s_signal.png"
+   }
+  ]
  },
  "v2-06-01": {
   "file": "out/stages/gamer_room/color_screen_blank.png",
@@ -315,6 +551,27 @@
   },
   "tex_gain": 1.8,
   "see": "The other player's monitor in the dark room: a glass chat panel with plain bubbles, hers orange, never any text."
+ },
+ "v2-06-04": {
+  "play": [
+   {
+    "at": "06.02+0.48",
+    "file": "out/stages/gamer_room/color_table_dark.png"
+   },
+   {
+    "at": "06.02+0.75",
+    "file": "out/stages/gamer_room/color_table.png"
+   }
+  ]
+ },
+ "v2-06-05": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-06-05.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  },
  "v2-06-06": {
   "kind": "clip",
@@ -325,22 +582,12 @@
   "move": null,
   "plan": null
  },
- "v2-06-08": {
-  "plate": "relay_void/line_1100",
-  "reveal": {
-   "file": "out/stages/relay_void/color_line_1110_graded.png",
-   "wipe": true,
-   "at": "06.05@0.2467",
-   "dur": 0.9
-  }
- },
  "v2-06-09": {
-  "plate": "relay_void/line_1110",
   "reveal": {
-   "file": "out/stages/relay_void/color_line_1111_graded.png",
-   "wipe": true,
-   "at": "06.05@0.4514",
-   "dur": 0.7
+   "file": "out/stages/call_room/color_desk_phone_lit.png",
+   "wipe": false,
+   "at": "06.05+4.95",
+   "dur": 0.1
   }
  },
  "v2-06-10": {
@@ -370,15 +617,6 @@
    "instead": true
   }
  },
- "v2-07-02": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-07-02.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
  "v2-07-11": {
   "kind": "clip",
   "clip": "out/gfx3/v2-07-11.mp4",
@@ -390,37 +628,70 @@
   "see": "THE LINES: the split screen, the same picture on both sides, then the call room lights up"
  },
  "v2-08-05": {
-  "kind": "clip",
-  "clip": "out/gfx3/v2-08-05.mp4",
-  "plate": null,
-  "gfx": null,
-  "mode": null,
-  "move": null,
-  "plan": null
- },
- "v2-08-08": {
-  "reveal": {
-   "file": "out/stages/desert_road/color_stop_word_graded.png",
-   "dur": 0.6,
-   "instead": true,
-   "parts": [
+  "play": {
+   "base": "out/stages/desert_road/color_patrol_dusk.png",
+   "pulse": [
     {
-     "box": [
-      0,
-      0,
-      0.567,
-      1
-     ],
-     "at": "08.05+3.72"
+     "file": "out/stages/desert_road/color_patrol_dusk_red.png",
+     "every": 1.5,
+     "first": 0.2,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
     },
     {
-     "box": [
-      0.567,
-      0,
-      1,
-      1
-     ],
-     "at": "08.05+4.64"
+     "file": "out/stages/desert_road/color_patrol_dusk_blue.png",
+     "every": 1.5,
+     "first": 0.95,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
+    }
+   ]
+  }
+ },
+ "v2-08-07": {
+  "play": {
+   "base": "out/stages/desert_road/color_stop_bar.png",
+   "pulse": [
+    {
+     "file": "out/stages/desert_road/color_stop_bar_red.png",
+     "every": 1.5,
+     "first": 0.35,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
+    },
+    {
+     "file": "out/stages/desert_road/color_stop_bar_blue.png",
+     "every": 1.5,
+     "first": 1.1,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
+    }
+   ]
+  }
+ },
+ "v2-08-08": {
+  "play": {
+   "base": "out/stages/desert_road/color_stop.png",
+   "pulse": [
+    {
+     "file": "out/stages/desert_road/color_stop_red.png",
+     "every": 1.5,
+     "first": 0.1,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
+    },
+    {
+     "file": "out/stages/desert_road/color_stop_blue.png",
+     "every": 1.5,
+     "first": 0.85,
+     "up": 0.12,
+     "len": 0.12,
+     "down": 0.42
     }
    ]
   }
@@ -460,6 +731,39 @@
  "v2-09-01": {
   "kind": "clip",
   "clip": "out/gfx3/v2-09-01.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-09-02": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-09-02.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-09-03": {
+  "drop": true
+ },
+ "v2-09-04": {
+  "play": [
+   {
+    "t0": 0.35,
+    "file": "out/stages/gamer_room/color_table_dark.png"
+   },
+   {
+    "t0": 0.65,
+    "file": "out/stages/gamer_room/color_table.png"
+   }
+  ]
+ },
+ "v2-09-05": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-09-05.mp4",
   "plate": null,
   "gfx": null,
   "mode": null,

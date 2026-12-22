@@ -28,21 +28,22 @@ def make(shot, g, dur):
     L = Land(g)
 
     def broad(t, sub):
-        at = Track((0, (-330., 40., 0)), (1.3, (-330., 60., 0)), (2.9, (*HUNT, 1.5)), (dur, (HUNT[0] + 1, HUNT[1] + 1.5, 2.2)))
-        logd = Track((0, np.log(1500.)), (1.2, np.log(930.)), (2.9, np.log(128.)), (dur, np.log(74.)))
-        head = Track((0, -26.), (1.3, -10.), (2.9, 20.), (dur, 50.)); pitch = Track((0, 74.), (1.2, 62.), (2.9, 40.), (dur, 33.)); roll = Track((0, -7.), (1.4, 5.), (2.9, 1.), (dur, 0.))
+        """His town first: a few lamps in dark country. The camera climbs until the whole state lies below, and each name stands when it is said."""
+        at = Track((0, (HUNT[0] + 1, HUNT[1] + 1.5, 2.2)), (1.1, (*HUNT, 1.8)), (2.9, (-330., 58., 0)), (dur, (-331., 48., 0)))
+        logd = Track((0, np.log(150.)), (1.1, np.log(188.)), (2.9, np.log(800.)), (dur, np.log(885.)))
+        head = Track((0, 46.), (1.1, 33.), (2.9, -3.), (dur, -8.)); pitch = Track((0, 35.), (1.1, 39.), (2.9, 58.), (dur, 61.)); roll = Track((0, 0.), (1.1, 1.), (2.9, 4.), (dur, 2.))
         def view(t):
             d = float(np.exp(logd(t))); return Camera(at(t), d, head(t), pitch(t), 38, roll(t)), d, mixf(3.2, 15., cl((d - 90) / 900) ** .8)
         def draw(fbo, t, j):
             cam, d, rel = view(t)
-            L.draw(fbo, cam, t, j, rel, A=(1.0 * ss(.15, .5, t) * (1 - .92 * ss(1.9, 2.7, t)), io((t - .15) / 1.25, 2), 14 * out((t - .55) / .9) * (1 - ss(1.75, 2.6, t)), .16 * ss(.8, 1.4, t) * (1 - ss(1.8, 2.5, t))),
-                   words=[dict(n=0, at=OR + (0, -10), half=205, turn=2, a=ss(.7, .95, t) * (1 - ss(1.95, 2.45, t)), **{"in": io((t - .7) / .6, 2)})],
-                   pin=(HUNT, 1.3 * ss(2.3, 2.8, t), max(.35, d * .008)), haze=mixf(.0024, .0011, cl((d - 80) / 700) ** .6), cloud=ss(140, 330, d), zc=(26., 66.), exposure=.60,
-                   hole=(-400., 60., 330., 0.), space=ss(300, 900, d))
-        def pinned(t):
-            a = out((t - 2.75) / .45); cam, d, rel = view(t); h = L.height(HUNT) * rel
-            return (lambda im: standard(im, cam, (*HUNT, h), "HUNTINGTON", a, out((t - 2.9) / .5))) if a > 0 else None
-        return dict(hdr=g.frame(draw, t, sub, .38), over=pinned(t), finish=dict(glow=.09))
+            L.draw(fbo, cam, t, j, rel, A=(.46 * ss(1.3, 1.9, t), io((t - 1.4) / 1.5, 2), 5 * out((t - 1.9) / 1.2), .04 * ss(2.2, 3., t)), colA=(.34, .62, 1.0),
+                   words=[dict(n=0, at=OR + (0, -10), half=205, turn=2, a=.9 * ss(2.62, 2.85, t), **{"in": io((t - 2.6) / .65, 2)})],
+                   pin=(HUNT, .9, max(.35, d * .005)), pin_col=(1., .74, .44), haze=mixf(.0022, .0011, cl((d - 80) / 700) ** .6), cloud=.8 * ss(300, 620, d), zc=(26., 58.), exposure=.66,
+                   hole=(-400., 60., 330., 0.), space=ss(300, 900, d), night=.92, lamps=1.15)
+        def named(t):
+            a = out((t - .42) / .4) * (1 - ss(1.75, 2.2, t)); cam, d, rel = view(t); h = L.height(HUNT) * rel
+            return (lambda im: standard(im, cam, (*HUNT, h), "HUNTINGTON", a, out((t - .5) / .4) * (1 - ss(1.7, 2.1, t)))) if a > .004 else None
+        return dict(hdr=g.frame(draw, t, sub, .38), over=named(t), finish=dict(glow=.07))
     def drove(t, sub):
         """Prosecutors say he drove from Oregon to Utah. Oregon dims behind us and Utah lights up ahead. The route is not known, so no line joins the two."""
         at = Track((0, (-150., 5., 0)), (1.9, (40., -120., 0)), (3.5, (215., -360., 0)), (dur, (232., -402., 0)))
@@ -50,9 +51,10 @@ def make(shot, g, dur):
         head = Track((0, -66.), (1.9, -46.), (3.5, -20.), (dur, -13.)); pitch = Track((0, 24.), (1.9, 33.), (3.5, 45.), (dur, 47.)); roll = Track((0, 6.), (1.9, -3.), (3.5, 0.), (dur, 0.))
         def draw(fbo, t, j):
             d = float(np.exp(logd(t))); cam = Camera(at(t), d, head(t), pitch(t), 40, roll(t)); rel = mixf(5., 15., cl((d - 250) / 700)); hit = ss(2.45, 2.75, t)
-            L.draw(fbo, cam, t, j, rel, A=(.9 * (1 - .65 * ss(1.6, 3., t)), 1, 0, .10 * (1 - ss(.5, 2.4, t))), B=(1.05 * hit, io((t - 2.5) / 1.3, 2), 34 * io((t - 2.7) / 1.3, 2.4), .20 * ss(2.8, 3.6, t)),
+            L.draw(fbo, cam, t, j, rel, A=(.46 * (1 - .65 * ss(1.6, 3., t)), 1, 0, .04 * (1 - ss(.5, 2.4, t))), B=(.62 * hit, io((t - 2.5) / 1.3, 2), 14 * io((t - 2.7) / 1.3, 2.4), .08 * ss(2.8, 3.6, t)),
                    words=[dict(n=1, at=UT + (0, 6), half=150, turn=-4, a=ss(3.1, 3.35, t), **{"in": io((t - 3.05) / .6, 2)})],
-                   haze=.0011, cloud=.9 * ss(300, 520, d), zc=(26., 42.), exposure=.60, hole=(*(at(t)[:2] + (30, 10)), 300. + d * .12, 0), space=ss(500, 1000, d))
+                   haze=.0011, cloud=.8 * ss(300, 520, d), zc=(26., 42.), exposure=.66, hole=(*(at(t)[:2] + (30, 10)), 300. + d * .12, 0), space=ss(500, 1000, d), night=.92, lamps=1.15,
+                   colA=(.34, .62, 1.0), colB=(1.0, .82, .64))
         return dict(hdr=g.frame(draw, t, sub, .38), finish=dict(glow=.09))
 
     def tip(t, sub):

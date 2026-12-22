@@ -24,7 +24,32 @@
     "clip": "out/gfx3/v2-01-01.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.9,
+     "out": -1.8,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.48
+       ],
+       "r": [
+        0.32,
+        0.4
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.4,
+     "tint": [
+      0.78,
+      0.94,
+      1.28
+     ],
+     "gamma": 1.2,
+     "steady": 0.75
+    }
    },
    "layers": [],
    "voice": [
@@ -39,37 +64,55 @@
    "start": 5.25,
    "start_tc": "0:05.25",
    "start_frame": 126,
-   "frames": 82,
-   "duration": 3.4167,
+   "frames": 50,
+   "duration": 2.0833,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/game_table/final_pair.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for basement_room/play_night",
+    "slate": "v2-01-02"
    },
    "layers": [],
    "voice": [
     "01.01"
    ],
-   "note": "The promise ('found help ... playing Among Us') is paid by 8.6 s. No game art: the original table and pawns.",
-   "see": "Two plain pawns face each other across the table's edge in a pool of cold light; one pawn's rim catches the amber of the signal.",
+   "see": "Night in the cellar: she sits with her back to us, the light of a game we do not see runs over the wall, her hood and the floor.",
+   "line": "01.01"
+  },
+  {
+   "id": "v2-01-02b",
+   "start": 7.3333,
+   "start_tc": "0:07.33",
+   "start_frame": 176,
+   "frames": 32,
+   "duration": 1.3333,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lantern/two",
+    "slate": "v2-01-02b"
+   },
+   "layers": [],
+   "voice": [
+    "01.01"
+   ],
+   "see": "The game: two of a night freighter's crew face to face before a window full of night, one lamp orange, one ice blue.",
    "line": "01.01"
   },
   {
@@ -161,13 +204,13 @@
    "duration": 2.5417,
    "source": {
     "kind": "plate",
-    "image": "out/stages/call_room/color_listen.png",
+    "image": "out/stages/call_room/color_over.png",
     "move": {
-     "push": 2.0
+     "push": 3.0
     },
     "zoom": [
      1.004,
-     1.02408
+     1.03412
     ],
     "c0": [
      0.5,
@@ -182,23 +225,20 @@
      1080
     ],
     "cam": {
-     "arc": -3,
-     "dolly": 6,
+     "arc": 3,
+     "dolly": 5,
      "hold": [
-      0.55,
-      0.45
-     ],
-     "near": 4,
-     "slats": 16
+      0.47,
+      0.6
+     ]
     },
-    "depth": "out/stages/call_room/listen.depth.json"
+    "depth": "out/stages/call_room/over.depth.json"
    },
    "layers": [],
    "voice": [
     "01.02"
    ],
-   "note": "No call window and no FBI interface (V2's producer note).",
-   "see": "Closer: two agents leaning in at the laptop, one by the blinds; the laptop's face a plain soft glow.",
+   "see": "Over the agent's shoulder: a blank screen glowing in her orange. The call.",
    "line": "01.02"
   },
   {
@@ -209,43 +249,24 @@
    "frames": 46,
    "duration": 1.9167,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/basement_room/color_call.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": 4,
-     "dolly": 6,
-     "hold": [
-      0.42,
-      0.74
-     ]
-    },
-    "depth": "out/stages/basement_room/call.depth.json"
+    "missing": "no frame for basement_room/call_lit",
+    "slate": "v2-01-05"
    },
    "layers": [],
    "voice": [
     "01.02"
    ],
-   "note": "The survivor from behind only. No screen content, no chat, no interface.",
-   "see": "Her end of the call: a small figure in a hoodie seen from behind, sitting on a concrete floor, hood down, head bowed over the phone she holds low in both hands, hidden from us by her body; its amber glow on the edges of her hair. Nothing of the screen is seen.",
+   "see": "The girl in the cellar from behind, an orange edge of light at her hands: the call.",
    "line": "01.02"
   },
   {
@@ -259,18 +280,18 @@
     "kind": "plate",
     "image": "out/stages/gamer_room/color_parent_call.png",
     "move": {
-     "drift": -2.0
+     "push": 3.0
     },
     "zoom": [
-     1.02408,
-     1.02408
+     1.004,
+     1.03412
     ],
     "c0": [
-     0.50976,
+     0.5,
      0.5
     ],
     "c1": [
-     0.49024,
+     0.5,
      0.5
     ],
     "size": [
@@ -291,8 +312,7 @@
    "voice": [
     "01.02"
    ],
-   "note": "The other player is never shown.",
-   "see": "The other end: the other player's mother at a kitchen table, from behind, holding a phone up in both hands; the phone hidden by her head; its amber spill on the edge of her hair.",
+   "see": "The other player's mother at the kitchen table from behind, the phone leaning beside her glows orange.",
    "line": "01.02"
   },
   {
@@ -303,33 +323,24 @@
    "frames": 76,
    "duration": 3.1667,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/game_table/final_two.png",
-    "move": {
-     "push": 3.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.03412
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for lantern/window",
+    "slate": "v2-01-07"
    },
    "layers": [],
    "voice": [
     "01.03"
    ],
-   "see": "The two pawns at their two places on the long table, far apart in the dark.",
+   "see": "The two lamps from behind, small, before the great window and the edge of a world.",
    "line": "01.03"
   },
   {
@@ -340,35 +351,25 @@
    "frames": 107,
    "duration": 4.4583,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/relay_void/final_line_1100.png",
-    "move": {
-     "drift": -2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.02408,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.50976,
-     0.5
-    ],
-    "c1": [
-     0.49024,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for call_room/blinds",
+    "slate": "v2-01-08"
    },
    "layers": [],
    "voice": [
     "01.03",
     "01.04"
    ],
-   "note": "Holds through 'To follow it, you need to know'. The missing middle link is the question.",
-   "see": "The void: the slab phone, the headset and the laptop lit in their pools, the third pool (the household phone) dark, the amber floor line broken after it.",
+   "see": "From the dark corridor through the blinds: the agents at the table in lamp light.",
    "line": "01.03"
   },
   {
@@ -380,13 +381,13 @@
    "duration": 1.5417,
    "source": {
     "kind": "plate",
-    "image": "out/stages/relay_void/final_phones_00.png",
+    "image": "out/stages/girl_room/color_phone_quilt.png",
     "move": {
-     "push": 3
+     "push": 2.0
     },
     "zoom": [
      1.004,
-     1.03412
+     1.02408
     ],
     "c0": [
      0.5,
@@ -405,8 +406,7 @@
    "voice": [
     "01.04"
    ],
-   "note": "Cut on 'her phones'. Locked off so the next shot registers.",
-   "see": "Two phones stand upright side by side, backlit by one column of haze: two black silhouettes with thin cold rims.",
+   "see": "Her phone on her own quilt, seen from above.",
    "line": "01.04"
   },
   {
@@ -418,13 +418,13 @@
    "duration": 1.6667,
    "source": {
     "kind": "plate",
-    "image": "out/stages/relay_void/final_phones_00.png",
+    "image": "out/stages/basement_room/color_phone_dark.png",
     "move": {
-     "push": 3
+     "push": 2.0
     },
     "zoom": [
      1.004,
-     1.03412
+     1.02408
     ],
     "c0": [
      0.5,
@@ -437,12 +437,37 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 5,
+     "dolly": 8,
+     "hold": [
+      0.5,
+      0.57
+     ],
+     "calm": 0.6
+    },
+    "depth": "out/stages/basement_room/phone_dark.depth.json",
+    "reveal": {
+     "image": "out/stages/basement_room/color_phone_lit.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "t0": 0.25,
+       "wipe": false,
+       "dur": 0.35
+      }
+     ]
+    }
    },
    "layers": [],
    "voice": [],
-   "note": "A straight cut between two registered renders inside the pause (V2: 'keep the first dark when the second lights up'). The 1.2 s hold after the line lets it sit. No sound on the light.",
-   "see": "The same frame: the second phone's screen lights amber; the first stays dark.",
+   "see": "The other phone on the rough blanket lights up.",
    "line": "01.04"
   },
   {
@@ -484,18 +509,44 @@
      ],
      "wires": 2.5
     },
-    "depth": "out/stages/lake_town/street_night.depth.json"
-   },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "super",
-     "t0": 0.3,
-     "secs": 4.6583,
-     "in": 0.0,
-     "hash": "a=GOODNIGHT&b=MAY%2029,%202025%20/%20UTAH&pos=tl&out=3.908"
+    "depth": "out/stages/lake_town/street_night.depth.json",
+    "reveal": {
+     "image": "out/stages/lake_town/color_street_night_word.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "t0": 0.1383,
+       "wipe": true,
+       "dur": 1.0
+      }
+     ]
+    },
+    "tone": {
+     "ev": -0.3,
+     "out": -1.5,
+     "pools": [
+      {
+       "xy": [
+        0.42,
+        0.62
+       ],
+       "r": [
+        0.34,
+        0.36
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.75,
+     "gamma": 1.1
     }
-   ],
+   },
+   "layers": [],
    "voice": [
     "02.01"
    ],
@@ -511,18 +562,56 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/color_window_night.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for lake_town/window_night",
-    "slate": "v2-02-02"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": 1.5,
+     "dolly": 6,
+     "hold": [
+      0.535,
+      0.42
+     ],
+     "wires": 2.5
+    },
+    "depth": "out/stages/lake_town/window_night.depth.json",
+    "tone": {
+     "ev": -0.3,
+     "out": -1.9,
+     "pools": [
+      {
+       "xy": [
+        0.535,
+        0.42
+       ],
+       "r": [
+        0.24,
+        0.34
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.75,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -539,44 +628,24 @@
    "frames": 108,
    "duration": 4.5,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/girl_room/color_wide_dusk.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": 3.5,
-     "dolly": 7,
-     "hold": [
-      0.34,
-      0.55
-     ],
-     "near": 3.6
-    },
-    "depth": "out/stages/girl_room/wide_dusk.depth.json"
+    "missing": "no frame for girl_room/wide_night",
+    "slate": "v2-02-03"
    },
    "layers": [],
    "voice": [
     "02.02"
    ],
-   "note": "The quote is heard in the narrator's voice only and never typed (typed, it would read as a recreated message). Source note: verify it against Dateline or paraphrase.",
-   "see": "Her room at the end of dusk: the desk lamp on, the bed, the chair with nothing on it; nobody.",
+   "see": "Her room at night: the desk lamp is on, nobody is there.",
    "line": "02.02"
   },
   {
@@ -584,17 +653,17 @@
    "start": 42.1667,
    "start_tc": "0:42.16",
    "start_frame": 1012,
-   "frames": 140,
-   "duration": 5.8333,
+   "frames": 218,
+   "duration": 9.0833,
    "source": {
     "kind": "plate",
-    "image": "out/stages/relay_void/final_phone_one_on.png",
+    "image": "out/stages/night_table/color_clock_944.png",
     "move": {
-     "push": 2.0
+     "push": 5.0
     },
     "zoom": [
      1.004,
-     1.02408
+     1.0542
     ],
     "c0": [
      0.5,
@@ -607,72 +676,55 @@
     "size": [
      1920,
      1080
-    ]
-   },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "story",
-     "t0": 1.2914,
-     "secs": 4.542,
-     "in": 0.0,
-     "hash": "w=9:44%20PM&pos=c&out=3.792"
+    ],
+    "play": {
+     "keys": [
+      [
+       -0.0087,
+       "out/stages/night_table/color_clock_944.png"
+      ],
+      [
+       1.2913,
+       "out/stages/night_table/color_clock_944.png"
+      ],
+      [
+       1.5413,
+       "out/stages/night_table/color_clock_944_signal.png"
+      ],
+      [
+       3.7773,
+       "out/stages/night_table/color_clock_944_signal.png"
+      ],
+      [
+       3.8173,
+       "out/stages/night_table/color_clock_952_signal.png"
+      ],
+      [
+       5.8573,
+       "out/stages/night_table/color_clock_952_signal.png"
+      ],
+      [
+       6.1273,
+       "out/stages/night_table/color_clock_952.png"
+      ],
+      [
+       7.1973,
+       "out/stages/night_table/color_clock_952.png"
+      ],
+      [
+       7.3173,
+       "out/stages/night_table/color_clock_1037.png"
+      ]
+     ]
     }
-   ],
+   },
+   "layers": [],
    "voice": [
     "02.03",
     "02.04"
    ],
-   "note": "9:44 PM rises on 'Nine forty-four'. Holds into 02.04 until 'shut off'.",
-   "see": "The first phone alone in its pool, upright, edge-on to us, its glow amber; nothing on its face can be read.",
+   "see": "The clock on her mother's night table: 9:44, and her orange leaks out from under the phone; 9:52, it goes out; the lamp goes off; 10:37.",
    "line": "02.03"
-  },
-  {
-   "id": "v2-02-05",
-   "start": 48.0,
-   "start_tc": "0:48.00",
-   "start_frame": 1152,
-   "frames": 78,
-   "duration": 3.25,
-   "source": {
-    "kind": "plate",
-    "image": "out/stages/relay_void/final_phone_one_off.png",
-    "move": {
-     "push": 2.0
-    },
-    "zoom": [
-     1.004,
-     1.02408
-    ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ]
-   },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "story",
-     "t0": 1.4237,
-     "secs": 1.8263,
-     "in": 0.0,
-     "hash": "w=10:37%20PM&pos=c&out=1.076"
-    }
-   ],
-   "voice": [
-    "02.04"
-   ],
-   "note": "A straight cut on 'shut off' between registered renders (the light goes out on the cut). 10:37 PM rises on 'ten thirty-seven'.",
-   "see": "The same frame: the phone is dark.",
-   "line": "02.04"
   },
   {
    "id": "v2-02-06",
@@ -682,44 +734,24 @@
    "frames": 54,
    "duration": 2.25,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/girl_room/color_cable.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": 2,
-     "dolly": 4,
-     "hold": [
-      0.25,
-      0.6
-     ],
-     "melt": 12
-    },
-    "depth": "out/stages/girl_room/cable.depth.json"
+    "missing": "no frame for tower/night",
+    "slate": "v2-02-06"
    },
    "layers": [],
    "voice": [
     "02.04"
    ],
-   "note": "'data was used on that line': the line is in use somewhere; the phone is not here. The existing final is used.",
-   "see": "A charging cable on the desk beside two books, its end lying loose; no phone.",
+   "see": "A cell tower at night; its lamp lights once in her orange: data on that line.",
    "line": "02.04"
   },
   {
@@ -760,7 +792,31 @@
      ],
      "near": 3.5
     },
-    "depth": "out/stages/girl_room/doorway_dawn_packed.depth.json"
+    "depth": "out/stages/girl_room/doorway_dawn_packed.depth.json",
+    "tone": {
+     "ev": -0.65,
+     "out": -1.8,
+     "pools": [
+      {
+       "xy": [
+        0.4,
+        0.42
+       ],
+       "r": [
+        0.26,
+        0.38
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.55,
+     "tint": [
+      0.86,
+      0.98,
+      1.16
+     ],
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -808,7 +864,31 @@
       0.68
      ]
     },
-    "depth": "out/stages/girl_room/console_dawn.depth.json"
+    "depth": "out/stages/girl_room/console_dawn.depth.json",
+    "tone": {
+     "ev": -0.6,
+     "out": -1.8,
+     "pools": [
+      {
+       "xy": [
+        0.52,
+        0.62
+       ],
+       "r": [
+        0.3,
+        0.36
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.55,
+     "tint": [
+      0.88,
+      0.98,
+      1.14
+     ],
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -855,25 +935,46 @@
    "frames": 92,
    "duration": 3.8333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/color_driveway_dawn_car1.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for lake_town/driveway_dawn_car1",
-    "slate": "v2-02-10"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "hold": [
+      0.56,
+      0.85
+     ],
+     "depth": 3.15,
+     "arc": -1.761,
+     "dolly": 9.39,
+     "mid": -0.7033,
+     "frame": 8.73
+    },
+    "depth": "out/stages/lake_town/driveway_dawn_car1.depth.json"
    },
    "layers": [],
    "voice": [
     "02.07"
    ],
    "note": "A straight cut between registered renders: 'A deputy went straight to the house'.",
-   "see": "The same frame: a plain unmarked sheriff's SUV now at the kerb, its light bar dark, nobody in sight.",
+   "see": "The sheriff's car has stopped at the house, its light turns slowly over the road and the garage.",
    "line": "02.07"
   },
   {
@@ -884,18 +985,90 @@
    "frames": 125,
    "duration": 5.2083,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/color_drone_dawn.png",
+    "move": {
+     "drift": -3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.03412,
+     1.03412
     ],
-    "missing": "no frame for lake_town/drone_dawn",
-    "slate": "v2-02-11"
+    "c0": [
+     0.51451,
+     0.5
+    ],
+    "c1": [
+     0.48549,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "truck": 12,
+     "dolly": 4,
+     "hold": [
+      0.5,
+      0.42
+     ],
+     "depth": 600,
+     "calm": 90
+    },
+    "depth": "out/stages/lake_town/drone_dawn.depth.json",
+    "flyer": {
+     "on": "out/stages/lake_town/color_drone_only.png",
+     "off": "out/stages/lake_town/color_drone_only_dark.png",
+     "blink": {
+      "every": 1.25,
+      "first": 0.5,
+      "len": 0.08,
+      "fade": 0.06
+     },
+     "path": [
+      [
+       0,
+       190,
+       95,
+       1.16,
+       3
+      ],
+      [
+       0.55,
+       -70,
+       -10,
+       0.92,
+       -1.5
+      ],
+      [
+       1,
+       -230,
+       -95,
+       0.74,
+       -4
+      ]
+     ]
+    },
+    "tone": {
+     "ev": -0.3,
+     "out": -1.2,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.45
+       ],
+       "r": [
+        0.36,
+        0.36
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.7,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -913,7 +1086,7 @@
    "duration": 3.0417,
    "source": {
     "kind": "plate",
-    "image": "out/stages/relay_void/final_phone_one_off.png",
+    "image": "out/stages/night_seat/color_seat_s00.png",
     "move": {
      "push": 3.0
     },
@@ -932,13 +1105,70 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "play": {
+     "keys": [
+      [
+       0.0,
+       "out/stages/night_seat/color_seat_s00.png"
+      ],
+      [
+       0.1045,
+       "out/stages/night_seat/color_seat_s01.png"
+      ],
+      [
+       0.2091,
+       "out/stages/night_seat/color_seat_s02.png"
+      ],
+      [
+       0.3136,
+       "out/stages/night_seat/color_seat_s03.png"
+      ],
+      [
+       0.4182,
+       "out/stages/night_seat/color_seat_s04.png"
+      ],
+      [
+       0.5227,
+       "out/stages/night_seat/color_seat_s05.png"
+      ],
+      [
+       0.6273,
+       "out/stages/night_seat/color_seat_s06.png"
+      ],
+      [
+       0.7318,
+       "out/stages/night_seat/color_seat_s07.png"
+      ],
+      [
+       0.8364,
+       "out/stages/night_seat/color_seat_s08.png"
+      ],
+      [
+       0.9409,
+       "out/stages/night_seat/color_seat_s09.png"
+      ],
+      [
+       1.0455,
+       "out/stages/night_seat/color_seat_s10.png"
+      ],
+      [
+       1.15,
+       "out/stages/night_seat/color_seat_s11.png"
+      ]
+     ],
+     "loop": 1.25
+    },
+    "shake": {
+     "px": 2.6,
+     "hz": 5
+    }
    },
    "layers": [],
    "voice": [
     "02.08"
    ],
-   "see": "The first phone dark in its pool.",
+   "see": "A phone on the seat of a car at night; road lamps pass over it.",
    "line": "02.08"
   },
   {
@@ -979,7 +1209,31 @@
      ],
      "near": 3.6
     },
-    "depth": "out/stages/girl_room/window_dawn.depth.json"
+    "depth": "out/stages/girl_room/window_dawn.depth.json",
+    "tone": {
+     "ev": -0.65,
+     "out": -1.7,
+     "pools": [
+      {
+       "xy": [
+        0.72,
+        0.4
+       ],
+       "r": [
+        0.3,
+        0.46
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.52,
+     "tint": [
+      0.86,
+      0.98,
+      1.18
+     ],
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -997,33 +1251,18 @@
    "frames": 94,
    "duration": 3.9167,
    "source": {
-    "kind": "page",
-    "image": "out/stages/evidence_table/final_page.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ],
-    "pins": "out/stages/evidence_table/final_page.corners.json",
-    "tex": {
-     "gfx": "records",
-     "mode": "doj_intro",
-     "page": "gfx/records.html"
-    }
+    "missing": "no frame for evidence_table/page_near_head",
+    "slate": "v2-03-01"
    },
    "layers": [],
    "voice": [
@@ -1083,14 +1322,38 @@
     "clip": "out/gfx3/v2-03-03.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.25,
+     "out": -1.4,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.36,
+        0.44
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.62,
+     "tint": [
+      0.86,
+      1.0,
+      1.12
+     ],
+     "gamma": 1.15
+    }
    },
    "layers": [],
    "voice": [
     "03.01"
    ],
    "note": "V2: 'Show Utah and eastern Oregon on a broad map.' No Utah town, no street, no route.",
-   "see": "The broad map: Utah and eastern Oregon (Idaho between), thin cold borders, UTAH and OREGON in light capitals; a cold point appears in eastern Oregon with HUNTINGTON beside it.",
+   "see": "From the lamps of a small town the camera rises until all of Oregon lies below it: HUNTINGTON, then OREGON, as the voice says them.",
    "line": "03.01"
   },
   {
@@ -1105,7 +1368,31 @@
     "clip": "out/gfx3/v2-03-04.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.25,
+     "out": -1.4,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.36,
+        0.44
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.62,
+     "tint": [
+      0.86,
+      1.0,
+      1.12
+     ],
+     "gamma": 1.15
+    }
    },
    "layers": [],
    "voice": [
@@ -1127,7 +1414,31 @@
     "clip": "out/film/clips/watershed_river.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "film"
+    "look": "film",
+    "tone": {
+     "ev": -0.8,
+     "out": -1.0,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.36,
+        0.5
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.45,
+     "tint": [
+      0.82,
+      0.97,
+      1.2
+     ],
+     "gamma": 1.15
+    }
    },
    "layers": [],
    "voice": [
@@ -1148,7 +1459,33 @@
     "clip": "out/gfx3/v2-03-06.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.5,
+     "out": -2.0,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.55
+       ],
+       "r": [
+        0.24,
+        0.36
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.45,
+     "keep": 0.95,
+     "sig": -0.9,
+     "tint": [
+      0.92,
+      1.0,
+      0.98
+     ],
+     "gamma": 1.15
+    }
    },
    "layers": [],
    "voice": [
@@ -1203,33 +1540,24 @@
    "frames": 54,
    "duration": 2.25,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/house_exterior/final_door_night.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for house_exterior/door_lock",
+    "slate": "v2-03-08"
    },
    "layers": [],
    "voice": [
     "03.03"
    ],
-   "see": "The front door, shut, under a dead porch light.",
+   "see": "The lock and the handle of the red door in the dark.",
    "line": "03.03"
   },
   {
@@ -1325,17 +1653,25 @@
    "frames": 55,
    "duration": 2.2917,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-04-01.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/year_aug",
+    "slate": "v2-04-01"
    },
    "layers": [],
    "voice": [
     "04.01"
    ],
-   "see": "THE YEAR: day tiles turn over in the sun, AUGUST 2025 stands on them",
+   "note": "Same camera as v2-04-07.",
+   "see": "Her house on a hot August evening: the shadows creep over the boards, the light goes, the porch lamp comes on.",
    "line": "04.01"
   },
   {
@@ -1343,95 +1679,8 @@
    "start": 115.875,
    "start_tc": "1:55.87",
    "start_frame": 2781,
-   "frames": 101,
-   "duration": 4.2083,
-   "source": {
-    "kind": "page",
-    "image": "out/stages/evidence_table/final_page.png",
-    "move": {
-     "push": 2.0
-    },
-    "zoom": [
-     1.004,
-     1.02408
-    ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ],
-    "pins": "out/stages/evidence_table/final_page.corners.json",
-    "tex": {
-     "gfx": "records",
-     "mode": "fbi_aug",
-     "page": "gfx/records.html"
-    }
-   },
-   "layers": [],
-   "voice": [
-    "04.01"
-   ],
-   "see": "The release's line about the FBI's Salt Lake City office; a pale cold line draws under it as it is spoken.",
-   "line": "04.01"
-  },
-  {
-   "id": "v2-04-03",
-   "start": 120.0833,
-   "start_tc": "2:00.08",
-   "start_frame": 2882,
-   "frames": 124,
-   "duration": 5.1667,
-   "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-04-03.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
-   },
-   "layers": [],
-   "voice": [
-    "04.02"
-   ],
-   "note": "PLAN from 2025-09 to 2025-12.",
-   "see": "Flying over a year of day tiles: September gold, November red leaves, December 2025 under frost; the words stand on the tiles.",
-   "line": "04.02"
-  },
-  {
-   "id": "v2-04-04",
-   "start": 125.25,
-   "start_tc": "2:05.25",
-   "start_frame": 3006,
-   "frames": 49,
-   "duration": 2.0417,
-   "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-04-04.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
-   },
-   "layers": [],
-   "voice": [
-    "04.03"
-   ],
-   "note": "PLAN from 2026-01 to 2026-05, quicker per page.",
-   "see": "THE YEAR: MAY 2026 in petals, MAY 2025 in front, one year apart",
-   "line": "04.03"
-  },
-  {
-   "id": "v2-04-05",
-   "start": 127.2917,
-   "start_tc": "2:07.29",
-   "start_frame": 3055,
-   "frames": 70,
-   "duration": 2.9167,
+   "frames": 83,
+   "duration": 3.4583,
    "source": {
     "kind": "ground",
     "seed": 1,
@@ -1443,33 +1692,143 @@
      1.0,
      1.02
     ],
-    "missing": "no frame for lake_town/vigil_night",
-    "slate": "v2-04-05"
+    "missing": "no frame for evidence_table/page_near_para",
+    "slate": "v2-04-02"
    },
    "layers": [],
    "voice": [
-    "04.04"
+    "04.01"
    ],
-   "note": "The candle flames are not amber (amber is the signal only).",
-   "see": "Night: candles in glass jars and laid flowers along a low wall and on the ground; the flames pale, near white; no people, no photograph, no poster, no name.",
-   "line": "04.04"
+   "see": "The release's line about the FBI's Salt Lake City office; a pale cold line draws under it as it is spoken.",
+   "line": "04.01"
   },
   {
-   "id": "v2-04-06",
-   "start": 130.2083,
-   "start_tc": "2:10.20",
-   "start_frame": 3125,
-   "frames": 71,
-   "duration": 2.9583,
+   "id": "v2-04-03",
+   "start": 119.3333,
+   "start_tc": "1:59.33",
+   "start_frame": 2864,
+   "frames": 46,
+   "duration": 1.9167,
    "source": {
     "kind": "plate",
-    "image": "out/stages/girl_room/color_wide_dusk.png",
+    "image": "out/stages/lake_town/color_year_dec.png",
     "move": {
-     "push": 2.0
+     "push": 3.0
     },
     "zoom": [
      1.004,
-     1.02408
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "air": {
+     "kind": "snow",
+     "lamps": [
+      {
+       "xy": [
+        0.44,
+        0.72
+       ],
+       "z": 13,
+       "gain": 1.5,
+       "reach": 3.2
+      }
+     ]
+    }
+   },
+   "layers": [],
+   "voice": [
+    "04.01",
+    "04.02"
+   ],
+   "note": "The place through the year, same camera as v2-04-07 (design/REAL_PLACES.md).",
+   "see": "Her house under snow at night: the porch lamp on, nobody's steps on the path.",
+   "line": "04.01"
+  },
+  {
+   "id": "v2-04-03b",
+   "start": 121.25,
+   "start_tc": "2:01.25",
+   "start_frame": 2910,
+   "frames": 96,
+   "duration": 4.0,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no clip out/gfx3/v2-04-03b.mp4",
+    "slate": "v2-04-03b"
+   },
+   "layers": [],
+   "voice": [
+    "04.02"
+   ],
+   "note": "One window for every person in the databases.",
+   "see": "Her window alone in the dark and the snow; the camera goes back until thousands of other lit windows stand around it.",
+   "line": "04.02"
+  },
+  {
+   "id": "v2-04-04",
+   "start": 125.25,
+   "start_tc": "2:05.25",
+   "start_frame": 3006,
+   "frames": 49,
+   "duration": 2.0417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lake_town/year_may",
+    "slate": "v2-04-04"
+   },
+   "layers": [],
+   "voice": [
+    "04.03"
+   ],
+   "note": "Same camera as v2-04-07.",
+   "see": "The same house at first light in May, blossom on the tree; the first sun reaches her window.",
+   "line": "04.03"
+  },
+  {
+   "id": "v2-04-05",
+   "start": 127.2917,
+   "start_tc": "2:07.29",
+   "start_frame": 3055,
+   "frames": 70,
+   "duration": 2.9167,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/lake_town/color_vigil_night.png",
+    "move": {
+     "push": 3.0
+    },
+    "zoom": [
+     1.004,
+     1.03412
     ],
     "c0": [
      0.5,
@@ -1484,21 +1843,51 @@
      1080
     ],
     "cam": {
-     "arc": -3,
+     "arc": 3.5,
      "dolly": 5,
      "hold": [
-      0.34,
-      0.55
-     ]
+      0.5,
+      0.62
+     ],
+     "near": 3,
+     "wall": 14,
+     "calm": 5.6
     },
-    "depth": "out/stages/girl_room/wide_dusk.depth.json"
+    "depth": "out/stages/lake_town/vigil_night.depth.json"
    },
    "layers": [],
    "voice": [
     "04.04"
    ],
-   "note": "The same frame as 02.02: a year on, nothing has moved.",
-   "see": "Her room again at dusk, the desk lamp on, exactly as on the night of the text.",
+   "see": "The vigil: candles in the dark before the lake.",
+   "line": "04.04"
+  },
+  {
+   "id": "v2-04-06",
+   "start": 130.2083,
+   "start_tc": "2:10.20",
+   "start_frame": 3125,
+   "frames": 71,
+   "duration": 2.9583,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for girl_room/wide_night_off",
+    "slate": "v2-04-06"
+   },
+   "layers": [],
+   "voice": [
+    "04.04"
+   ],
+   "see": "Her room a year later: moonlight, the lamp is off.",
    "line": "04.04"
   },
   {
@@ -1539,7 +1928,26 @@
      ],
      "wires": 2.5
     },
-    "depth": "out/stages/lake_town/porch_night.depth.json"
+    "depth": "out/stages/lake_town/porch_night.depth.json",
+    "tone": {
+     "ev": -0.3,
+     "out": -1.6,
+     "pools": [
+      {
+       "xy": [
+        0.45,
+        0.7
+       ],
+       "r": [
+        0.24,
+        0.3
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.75,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -1561,7 +1969,27 @@
     "clip": "out/gfx3/v2-04-08.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.7,
+     "out": -1.4,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.34,
+        0.42
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.3,
+     "keep": 1.0,
+     "gamma": 1.15
+    }
    },
    "layers": [],
    "voice": [
@@ -1583,7 +2011,27 @@
     "clip": "out/gfx3/v2-04-09.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.5,
+     "out": -2.0,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.3,
+        0.4
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.45,
+     "keep": 1.0,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -1648,34 +2096,24 @@
    "frames": 49,
    "duration": 2.0417,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/relay_void/final_phones_00.png",
-    "move": {
-     "push": 3
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.03412
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ]
+    "missing": "no frame for basement_room/phone_low",
+    "slate": "v2-05-02"
    },
    "layers": [],
    "voice": [
     "05.01"
    ],
-   "note": "The second phone arrives.",
-   "see": "The two phone silhouettes from the open, both dark.",
+   "see": "The other phone on the blanket, low, the cellar dark behind it; it lights up.",
    "line": "05.01"
   },
   {
@@ -1690,7 +2128,27 @@
     "clip": "out/gfx3/v2-05-03.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.5,
+     "out": -1.8,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.3,
+        0.42
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.45,
+     "keep": 1.0,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -1712,7 +2170,28 @@
     "clip": "out/gfx3/v2-05-04.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.8,
+     "out": -1.8,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.28,
+        0.4
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.45,
+     "keep": 0.95,
+     "sig": -0.3,
+     "gamma": 1.15
+    }
    },
    "layers": [],
    "voice": [
@@ -1729,17 +2208,33 @@
    "frames": 108,
    "duration": 4.5,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-05-05.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "plate",
+    "image": "out/stages/house_exterior/final_window_amber1.png",
+    "move": {
+     "push": 3.0
+    },
+    "zoom": [
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1280,
+     720
+    ]
    },
    "layers": [],
    "voice": [
     "05.03"
    ],
-   "see": "Wordless: a grey dashed line toward a tower glyph stops short; amber arcs rise off the phone and leave the frame.",
+   "see": "The low window of the cellar, orange behind it; the light goes out.",
    "line": "05.03"
   },
   {
@@ -1797,43 +2292,24 @@
    "frames": 65,
    "duration": 2.7083,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/house_exterior/final_window_amber1.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for basement_room/play_night",
+    "slate": "v2-05-07"
    },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "super",
-     "t0": 0.0,
-     "secs": 2.7083,
-     "in": 0.0,
-     "hash": "a=OCTOBER%202026&pos=tl&out=1.958"
-    }
-   ],
+   "layers": [],
    "voice": [
     "05.04"
    ],
-   "note": "She is online. The glow is the connection, not a phone: the game is never tied to the phone on screen (the author's 05.04 wording).",
-   "see": "The Huntington house's basement window at ground level at night, now with a faint amber glow behind the glass.",
+   "see": "Night in the cellar: she sits with her back to us, the light of the game runs over the wall.",
    "line": "05.04"
   },
   {
@@ -1841,22 +2317,56 @@
    "start": 165.2083,
    "start_tc": "2:45.20",
    "start_frame": 3965,
-   "frames": 101,
-   "duration": 4.2083,
+   "frames": 51,
+   "duration": 2.125,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-05-08.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lantern/corridor",
+    "slate": "v2-05-08"
    },
    "layers": [],
    "voice": [
     "05.04",
     "05.05"
    ],
-   "note": "No real game art. Holds into 05.05 until 'who's secretly'.",
-   "see": "The original plain lobby: ten grey rows of a dot and a blank bar; one dot turns amber.",
+   "see": "The same back in the game: the orange lamp, alone in a long dark passage.",
+   "line": "05.04"
+  },
+  {
+   "id": "v2-05-08b",
+   "start": 167.3333,
+   "start_tc": "2:47.33",
+   "start_frame": 4016,
+   "frames": 50,
+   "duration": 2.0833,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lantern/meet",
+    "slate": "v2-05-08b"
+   },
+   "layers": [],
+   "voice": [
+    "05.05"
+   ],
+   "see": "The crew round the plotting table; one lamp after the other burns up.",
    "line": "05.04"
   },
   {
@@ -1867,33 +2377,24 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/game_table/final_shadow.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for lantern/suspect",
+    "slate": "v2-05-09"
    },
    "layers": [],
    "voice": [
     "05.05"
    ],
-   "see": "Pawns around the ring; a long wrong shadow falls from one of them.",
+   "see": "Three of them in a row; the lamp in the middle goes dark.",
    "line": "05.05"
   },
   {
@@ -1904,33 +2405,24 @@
    "frames": 71,
    "duration": 2.9583,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/game_table/final_top.png",
-    "move": {
-     "drift": -2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.02408,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.50976,
-     0.5
-    ],
-    "c1": [
-     0.49024,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for lantern/talk",
+    "slate": "v2-05-10"
    },
    "layers": [],
    "voice": [
     "05.05"
    ],
-   "see": "The table from above: the ring of pawns, the gaps between them.",
+   "see": "Three lamps in the dark, seen past the orange one: one after the other burns up as it speaks.",
    "line": "05.05"
   },
   {
@@ -1941,33 +2433,24 @@
    "frames": 48,
    "duration": 2.0,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/game_table/final_pair.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for lantern/close",
+    "slate": "v2-05-11"
    },
    "layers": [],
    "voice": [
     "05.05"
    ],
-   "see": "Two pawns face each other across the table's edge.",
+   "see": "Her lamp, close; far behind it in the dark another one comes on, blue.",
    "line": "05.05"
   },
   {
@@ -1978,45 +2461,24 @@
    "frames": 64,
    "duration": 2.6667,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/game_table/final_two.png",
-    "move": {
-     "push": 3
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.03412
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for lantern/two",
+    "slate": "v2-05-12"
    },
-   "layers": [
-    {
-     "page": "gfx/table_thread.html",
-     "mode": "draw",
-     "t0": 0.0,
-     "secs": 2.4167,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.3
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "05.06"
    ],
-   "see": "The two pawns at their two places; a thin amber thread draws between them in 20 frames.",
+   "see": "The two face to face before the window.",
    "line": "05.06"
   },
   {
@@ -2027,18 +2489,24 @@
    "frames": 99,
    "duration": 4.125,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-05-13.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/play_night",
+    "slate": "v2-05-13"
    },
    "layers": [],
    "voice": [
     "05.07"
    ],
-   "note": "Holds through the 1.2 s pause.",
-   "see": "The blank unbranded panel of another app: an amber line leaves her lobby row and lands on her entry's dot; nothing has been written anywhere.",
+   "see": "The same cellar: the game's colours go out, and her orange takes their place.",
    "line": "05.07"
   },
   {
@@ -2083,7 +2551,27 @@
     "tex": {
      "image": "out/gfx3/v2-06-01_panel.mp4"
     },
-    "tex_gain": 1.8
+    "tex_gain": 1.8,
+    "tone": {
+     "ev": -0.5,
+     "out": -2.6,
+     "pools": [
+      {
+       "xy": [
+        0.33,
+        0.32
+       ],
+       "r": [
+        0.32,
+        0.38
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.4,
+     "keep": 1.0,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -2138,33 +2626,24 @@
    "frames": 72,
    "duration": 3.0,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/house_exterior/final_door_night.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for house_exterior/door_lock",
+    "slate": "v2-06-03"
    },
    "layers": [],
    "voice": [
     "06.01"
    ],
-   "see": "The shut front door.",
+   "see": "The lock of the red door, closer.",
    "line": "06.01"
   },
   {
@@ -2205,7 +2684,27 @@
      ],
      "calm": 1.75
     },
-    "depth": "out/stages/gamer_room/table.depth.json"
+    "depth": "out/stages/gamer_room/table.depth.json",
+    "tone": {
+     "ev": -0.2,
+     "out": -2.2,
+     "pools": [
+      {
+       "xy": [
+        0.66,
+        0.78
+       ],
+       "r": [
+        0.34,
+        0.4
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.75,
+     "keep": 1.0,
+     "gamma": 1.05
+    }
    },
    "layers": [],
    "voice": [
@@ -2223,33 +2722,33 @@
    "frames": 90,
    "duration": 3.75,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "read",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-06-05.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
-   },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "read",
-     "t0": 0.0,
-     "secs": 3.75,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
+    "step": 1,
+    "look": "none",
+    "tone": {
+     "ev": -0.6,
+     "out": -2.0,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.45
+       ],
+       "r": [
+        0.3,
+        0.38
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.3,
+     "keep": 1.0,
+     "gamma": 1.1
     }
-   ],
+   },
+   "layers": [],
    "voice": [
     "06.03"
    ],
@@ -2315,7 +2814,26 @@
       0.4
      ]
     },
-    "depth": "out/stages/gamer_room/parent.depth.json"
+    "depth": "out/stages/gamer_room/parent.depth.json",
+    "tone": {
+     "ev": -0.2,
+     "out": -2.4,
+     "pools": [
+      {
+       "xy": [
+        0.53,
+        0.4
+       ],
+       "r": [
+        0.27,
+        0.4
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.8,
+     "gamma": 1.08
+    }
    },
    "layers": [],
    "voice": [
@@ -2332,33 +2850,24 @@
    "frames": 52,
    "duration": 2.1667,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/relay_void/final_line_1100.png",
-    "move": {
-     "push": 3
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.03412
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for gamer_room/ear",
+    "slate": "v2-06-08"
    },
    "layers": [],
    "voice": [
     "06.05"
    ],
-   "see": "The void: phone, headset and household phone lit, the amber line joining them; the laptop dark.",
+   "see": "The other player's mother, close from behind, the phone at her ear.",
    "line": "06.05"
   },
   {
@@ -2370,13 +2879,13 @@
    "duration": 1.5833,
    "source": {
     "kind": "plate",
-    "image": "out/stages/relay_void/final_line_1110.png",
+    "image": "out/stages/call_room/color_desk_phone.png",
     "move": {
-     "push": 3
+     "push": 2.0
     },
     "zoom": [
      1.004,
-     1.03412
+     1.02408
     ],
     "c0": [
      0.5,
@@ -2387,16 +2896,31 @@
      0.5
     ],
     "size": [
-     1280,
-     720
-    ]
+     1920,
+     1080
+    ],
+    "reveal": {
+     "image": "out/stages/call_room/color_desk_phone_lit.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "t0": 0.2623,
+       "wipe": false,
+       "dur": 0.1
+      }
+     ]
+    }
    },
    "layers": [],
    "voice": [
     "06.05"
    ],
-   "note": "A straight cut between registered renders on 'the FBI'.",
-   "see": "The same frame: the laptop's pool lights; the line runs to all four.",
+   "see": "An old desk telephone; its line lamp lights.",
    "line": "06.05"
   },
   {
@@ -2471,18 +2995,32 @@
    "frames": 71,
    "duration": 2.9583,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/gfx3/v2-06-11.mp4",
-    "slate": "v2-06-11"
+    "kind": "clip",
+    "clip": "out/gfx3/v2-06-11.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
+    "tone": {
+     "ev": -0.35,
+     "out": -1.7,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.32,
+        0.4
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.45,
+     "keep": 1.0,
+     "sig": -0.4,
+     "gamma": 1.12
+    }
    },
    "layers": [],
    "voice": [
@@ -2565,17 +3103,24 @@
    "frames": 56,
    "duration": 2.3333,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-07-02.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for lantern/close_alone",
+    "slate": "v2-07-02"
    },
    "layers": [],
    "voice": [
     "07.02"
    ],
-   "see": "The lobby, every row cold: any of them.",
+   "see": "One lamp in the dark, and nobody to be seen behind it.",
    "line": "07.02"
   },
   {
@@ -2632,42 +3177,24 @@
    "frames": 51,
    "duration": 2.125,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/basement_room/color_call.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": -4,
-     "dolly": 6,
-     "hold": [
-      0.42,
-      0.74
-     ]
-    },
-    "depth": "out/stages/basement_room/call.depth.json"
+    "missing": "no frame for basement_room/call_lit",
+    "slate": "v2-07-04"
    },
    "layers": [],
    "voice": [
     "07.03"
    ],
-   "see": "Her end: the small figure from behind, bowed over the phone, the amber on the edges of her hair.",
+   "see": "The girl from behind, the orange light of the call at her hands.",
    "line": "07.03"
   },
   {
@@ -2945,7 +3472,28 @@
     "clip": "out/gfx3/v2-07-11.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.3,
+     "out": -1.6,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.52
+       ],
+       "r": [
+        0.38,
+        0.4
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.36,
+     "keep": 1.0,
+     "sig": -0.3,
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -3114,18 +3662,24 @@
    "frames": 111,
    "duration": 4.625,
    "source": {
-    "kind": "clip",
-    "clip": "out/gfx3/v2-08-05.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for desert_road/patrol_dusk",
+    "slate": "v2-08-05"
    },
    "layers": [],
    "voice": [
     "08.04"
    ],
-   "note": "Elapsed days since 29 May 2025, not a length of confinement.",
-   "see": "521 small cold squares, one per day, grouped by month; the last one fills on 'seventeen now'; 521 beside it.",
+   "see": "The patrol car at dusk from behind: a warm window, a shape under a blanket.",
    "line": "08.04"
   },
   {
@@ -3136,34 +3690,24 @@
    "frames": 93,
    "duration": 3.875,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/house_exterior/final_wide_afternoon.png",
-    "move": {
-     "push": 2.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.02408
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "missing": "no frame for safe_room/night",
+    "slate": "v2-08-06"
    },
    "layers": [],
    "voice": [
     "08.04"
    ],
-   "note": "Nothing of the custody or the care is staged.",
-   "see": "The house by afternoon, wide, quiet; nobody in sight.",
+   "see": "A hospital room at night: one warm lamp, a soft shadow on the curtain.",
    "line": "08.04"
   },
   {
@@ -3234,16 +3778,7 @@
      720
     ]
    },
-   "layers": [
-    {
-     "page": "tools/type.html",
-     "mode": "word",
-     "t0": 0.0,
-     "secs": 3.9583,
-     "in": 0.0,
-     "hash": "w=ONTARIO,%20OREGON&pos=c&out=3.208"
-    }
-   ],
+   "layers": [],
    "voice": [
     "08.05"
    ],
@@ -3310,7 +3845,27 @@
     "clip": "out/gfx3/v2-09-01.mp4",
     "in": 0.0,
     "step": 1,
-    "look": "none"
+    "look": "none",
+    "tone": {
+     "ev": -0.6,
+     "out": -1.4,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.5
+       ],
+       "r": [
+        0.34,
+        0.42
+       ],
+       "soft": 1.3
+      }
+     ],
+     "sat": 0.3,
+     "keep": 1.0,
+     "gamma": 1.12
+    }
    },
    "layers": [],
    "voice": [
@@ -3325,13 +3880,10 @@
    "start": 296.0417,
    "start_tc": "4:56.04",
    "start_frame": 7105,
-   "frames": 95,
-   "duration": 3.9583,
+   "frames": 232,
+   "duration": 9.6667,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "one",
-    "in": 0.0,
+    "kind": "ground",
     "seed": 1,
     "drift": [
      16,
@@ -3340,108 +3892,64 @@
     "zoom": [
      1.0,
      1.02
-    ]
-   },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "one",
-     "t0": 0.0,
-     "secs": 3.9583,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
-   "voice": [
-    "09.02"
-   ],
-   "see": "One article alone.",
-   "line": "09.02"
-  },
-  {
-   "id": "v2-09-03",
-   "start": 300.0,
-   "start_tc": "5:00.00",
-   "start_frame": 7200,
-   "frames": 73,
-   "duration": 3.0417,
-   "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "share",
-    "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
     ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "missing": "no clip out/gfx3/v2-09-02.mp4",
+    "slate": "v2-09-02"
    },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "share",
-     "t0": 0.0,
-     "secs": 3.0417,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
-    "09.02"
+    "09.02",
+    "09.03"
    ],
-   "see": "Cold lines go out from it to many small points across the ground.",
+   "note": "One take through 'reached the family'.",
+   "see": "The night full of lit windows; a cold light goes from window to window, people passing a story on; far away one lights up in orange.",
    "line": "09.02"
   },
   {
    "id": "v2-09-04",
-   "start": 303.0417,
-   "start_tc": "5:03.04",
-   "start_frame": 7273,
-   "frames": 133,
-   "duration": 5.5417,
+   "start": 305.7083,
+   "start_tc": "5:05.70",
+   "start_frame": 7337,
+   "frames": 69,
+   "duration": 2.875,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "reach",
-    "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/gamer_room/color_table.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
-    ]
+     1.004,
+     1.03412
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 6,
+     "hold": [
+      0.68,
+      0.76
+     ],
+     "calm": 1.75
+    },
+    "depth": "out/stages/gamer_room/table.depth.json"
    },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "reach",
-     "t0": 0.0,
-     "secs": 5.5417,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "09.03"
    ],
-   "note": "'reached the family of a young player'.",
-   "see": "One of the lines turns amber and runs to one point; the others stay cold. The point is a plain cold-white mark for a household, never a person or an avatar.",
+   "see": "The phone on the other family's table, glowing.",
    "line": "09.03"
   },
   {
@@ -3452,10 +3960,7 @@
    "frames": 80,
    "duration": 3.3333,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "sender",
-    "in": 0.0,
+    "kind": "ground",
     "seed": 1,
     "drift": [
      16,
@@ -3464,21 +3969,11 @@
     "zoom": [
      1.0,
      1.02
-    ]
+    ],
+    "missing": "no clip out/gfx3/v2-09-05.mp4",
+    "slate": "v2-09-05"
    },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "sender",
-     "t0": 0.0,
-     "secs": 3.3333,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "09.04"
    ],
@@ -3943,57 +4438,69 @@
   }
  ],
  "warnings": [
-  "v2-01-02: no depth for out/stages/game_table/final_pair.png yet (a flat push stands in)",
-  "v2-01-07: no depth for out/stages/game_table/final_two.png yet (a flat push stands in)",
-  "v2-01-08: no depth for out/stages/relay_void/final_line_1100.png yet (a flat push stands in)",
-  "v2-01-08: no word picture out/stages/relay_void/color_line_1101_graded.png yet (the plain plate stands in)",
-  "v2-01-09: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
-  "v2-01-10: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
-  "v2-01-10: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
-  "v2-02-01: no word picture out/stages/lake_town/color_street_night_word_graded.png yet (the plain plate stands in)",
-  "v2-02-02: MISSING no frame for lake_town/window_night (a dark slate with its id)",
-  "v2-02-04: no depth for out/stages/relay_void/final_phone_one_on.png yet (a flat push stands in)",
-  "v2-02-04: no word picture out/stages/relay_void/color_phone_one_on_word_graded.png yet (the plain plate stands in)",
-  "v2-02-05: no depth for out/stages/relay_void/final_phone_one_off.png yet (a flat push stands in)",
-  "v2-02-05: no word picture out/stages/relay_void/color_phone_one_off_word_graded.png yet (the plain plate stands in)",
+  "v2-01-02: 4 light state(s) not there yet (out/stages/basement_room/color_play_night.png): the plain plate stands in",
+  "v2-01-02: MISSING no frame for basement_room/play_night (a dark slate with its id)",
+  "v2-01-02b: MISSING no frame for lantern/two (a dark slate with its id)",
+  "v2-01-05: MISSING no frame for basement_room/call_lit (a dark slate with its id)",
+  "v2-01-07: MISSING no frame for lantern/window (a dark slate with its id)",
+  "v2-01-08: MISSING no frame for call_room/blinds (a dark slate with its id)",
+  "v2-02-03: MISSING no frame for girl_room/wide_night (a dark slate with its id)",
+  "v2-02-06: 2 light state(s) not there yet (out/stages/tower/color_night.png): the plain plate stands in",
+  "v2-02-06: MISSING no frame for tower/night (a dark slate with its id)",
   "v2-02-09: MISSING no frame for lake_town/driveway_dawn_car0 (a dark slate with its id)",
-  "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
-  "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
-  "v2-02-12: no depth for out/stages/relay_void/final_phone_one_off.png yet (a flat push stands in)",
-  "v2-03-01: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
+  "v2-02-10: 2 light state(s) not there yet (out/stages/lake_town/color_driveway_dawn_car1_red.png): the plain plate stands in",
+  "v2-03-01: MISSING no frame for evidence_table/page_near_head (a dark slate with its id)",
   "v2-03-02: no depth for out/stages/house_exterior/final_road_far_amber0.png yet (a flat push stands in)",
   "v2-03-07: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
-  "v2-03-08: no depth for out/stages/house_exterior/final_door_night.png yet (a flat push stands in)",
+  "v2-03-08: MISSING no frame for house_exterior/door_lock (a dark slate with its id)",
   "v2-03-09: no depth for out/stages/house_exterior/final_window_amber0.png yet (a flat push stands in)",
-  "v2-04-02: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
-  "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
+  "v2-04-01: 14 light state(s) not there yet (out/stages/lake_town/color_year_aug_s00.png): the plain plate stands in",
+  "v2-04-01: MISSING no frame for lake_town/year_aug (a dark slate with its id)",
+  "v2-04-02: MISSING no frame for evidence_table/page_near_para (a dark slate with its id)",
+  "v2-04-03b: MISSING no clip out/gfx3/v2-04-03b.mp4 (a dark slate with its id)",
+  "v2-04-04: 10 light state(s) not there yet (out/stages/lake_town/color_year_may_s00.png): the plain plate stands in",
+  "v2-04-04: MISSING no frame for lake_town/year_may (a dark slate with its id)",
+  "v2-04-06: MISSING no frame for girl_room/wide_night_off (a dark slate with its id)",
   "v2-05-01: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
   "v2-05-01: no word picture out/stages/house_exterior/color_wide_amber0_word_graded.png yet (the plain plate stands in)",
-  "v2-05-02: no depth for out/stages/relay_void/final_phones_00.png yet (a flat push stands in)",
-  "v2-05-02: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
-  "v2-05-07: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
-  "v2-05-07: no word picture out/stages/house_exterior/color_window_amber1_word_graded.png yet (the plain plate stands in)",
-  "v2-05-09: no depth for out/stages/game_table/final_shadow.png yet (a flat push stands in)",
-  "v2-05-10: no depth for out/stages/game_table/final_top.png yet (a flat push stands in)",
-  "v2-05-11: no depth for out/stages/game_table/final_pair.png yet (a flat push stands in)",
-  "v2-05-12: no depth for out/stages/game_table/final_two.png yet (a flat push stands in)",
-  "v2-05-12: no word picture out/stages/game_table/color_two_thread_graded.png yet (the plain plate stands in)",
+  "v2-05-02: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
+  "v2-05-05: 2 light state(s) not there yet (out/stages/house_exterior/color_window_amber1.png): the plain plate stands in",
+  "v2-05-05: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
+  "v2-05-07: 4 light state(s) not there yet (out/stages/basement_room/color_play_night.png): the plain plate stands in",
+  "v2-05-07: MISSING no frame for basement_room/play_night (a dark slate with its id)",
+  "v2-05-08: MISSING no frame for lantern/corridor (a dark slate with its id)",
+  "v2-05-08b: 4 light state(s) not there yet (out/stages/lantern/color_meet.png): the plain plate stands in",
+  "v2-05-08b: MISSING no frame for lantern/meet (a dark slate with its id)",
+  "v2-05-09: 2 light state(s) not there yet (out/stages/lantern/color_suspect.png): the plain plate stands in",
+  "v2-05-09: MISSING no frame for lantern/suspect (a dark slate with its id)",
+  "v2-05-10: 4 light state(s) not there yet (out/stages/lantern/color_talk.png): the plain plate stands in",
+  "v2-05-10: MISSING no frame for lantern/talk (a dark slate with its id)",
+  "v2-05-11: 2 light state(s) not there yet (out/stages/lantern/color_close_alone.png): the plain plate stands in",
+  "v2-05-11: MISSING no frame for lantern/close (a dark slate with its id)",
+  "v2-05-12: MISSING no frame for lantern/two (a dark slate with its id)",
+  "v2-05-13: 5 light state(s) not there yet (out/stages/basement_room/color_play_night_s_teal.png): the plain plate stands in",
+  "v2-05-13: MISSING no frame for basement_room/play_night (a dark slate with its id)",
   "v2-06-02: no depth for out/stages/house_exterior/final_wide_amber1.png yet (a flat push stands in)",
-  "v2-06-03: no depth for out/stages/house_exterior/final_door_night.png yet (a flat push stands in)",
-  "v2-06-08: no depth for out/stages/relay_void/final_line_1100.png yet (a flat push stands in)",
-  "v2-06-08: no word picture out/stages/relay_void/color_line_1110_graded.png yet (the plain plate stands in)",
-  "v2-06-09: no depth for out/stages/relay_void/final_line_1110.png yet (a flat push stands in)",
-  "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
-  "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
+  "v2-06-03: MISSING no frame for house_exterior/door_lock (a dark slate with its id)",
+  "v2-06-04: 1 light state(s) not there yet (out/stages/gamer_room/color_table_dark.png): the plain plate stands in",
+  "v2-06-08: MISSING no frame for gamer_room/ear (a dark slate with its id)",
+  "v2-07-02: MISSING no frame for lantern/close_alone (a dark slate with its id)",
+  "v2-07-04: MISSING no frame for basement_room/call_lit (a dark slate with its id)",
   "v2-07-07: no depth for out/stages/desert_road/final_night_away.png yet (a flat push stands in)",
   "v2-07-08: no depth for out/stages/house_exterior/final_window_amber1.png yet (a flat push stands in)",
   "v2-08-03: no depth for out/stages/desert_road/final_day_response.png yet (a flat push stands in)",
   "v2-08-04: no depth for out/stages/house_exterior/final_door_afternoon.png yet (a flat push stands in)",
-  "v2-08-06: no depth for out/stages/house_exterior/final_wide_afternoon.png yet (a flat push stands in)",
+  "v2-08-05: 3 light state(s) not there yet (out/stages/desert_road/color_patrol_dusk.png): the plain plate stands in",
+  "v2-08-05: MISSING no frame for desert_road/patrol_dusk (a dark slate with its id)",
+  "v2-08-06: MISSING no frame for safe_room/night (a dark slate with its id)",
+  "v2-08-07: 3 light state(s) not there yet (out/stages/desert_road/color_stop_bar.png): the plain plate stands in",
   "v2-08-07: no depth for out/stages/desert_road/final_stop_bar.png yet (a flat push stands in)",
+  "v2-08-08: 3 light state(s) not there yet (out/stages/desert_road/color_stop.png): the plain plate stands in",
   "v2-08-08: no depth for out/stages/desert_road/final_stop.png yet (a flat push stands in)",
-  "v2-08-08: no word picture out/stages/desert_road/color_stop_word_graded.png yet (the plain plate stands in)",
   "v2-08-09: no depth for out/stages/courtroom/final_wide.png yet (a flat push stands in)",
-  "v2-08-09: no word picture out/stages/courtroom/color_wide_word_graded.png yet (the plain plate stands in)"
+  "v2-08-09: no word picture out/stages/courtroom/color_wide_word_graded.png yet (the plain plate stands in)",
+  "v2-09-02: MISSING no clip out/gfx3/v2-09-02.mp4 (a dark slate with its id)",
+  "v2-09-04: 1 light state(s) not there yet (out/stages/gamer_room/color_table_dark.png): the plain plate stands in",
+  "v2-09-05: MISSING no clip out/gfx3/v2-09-05.mp4 (a dark slate with its id)"
  ]
 }

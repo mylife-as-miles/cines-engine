@@ -16,6 +16,8 @@ Every light must be in a group: what is in none is not in the picture (render_la
 Dial: LAYERS_DIR=<dir> keeps the layers of each render as <stage>_<camera>.npz there, and `redevelop` in a scratch script
 can mix them again with no render. Without it nothing but the PNG is written.
 """
+import glob
+import hashlib
 import os
 import shutil
 import subprocess
@@ -30,6 +32,9 @@ import numpy as np
 # over one, so the ramp keeps some blue where it kept none before): graded, 0.62 is about (226, 84, 5) and 0.93 (255, 137, 16)
 AMBER_RAMP = ((0.0, (0.0, 0.0, 0.0)), (0.12, (0.130, 0.046, 0.010)), (0.35, (0.420, 0.168, 0.030)), (0.62, (0.780, 0.355, 0.065)),
               (0.82, (0.970, 0.465, 0.095)), (0.93, (1.0, 0.535, 0.140)), (1.0, (1.0, 0.640, 0.240)))
+
+
+PLATES = {}
 
 
 def group(name, *objs):
@@ -127,6 +132,36 @@ def render_layers(render, *args, denoise=True, keep=None, **kw):
         os.makedirs(where, exist_ok=True)
         np.savez(os.path.join(where, keep + ".npz"), **{n: a.astype(np.float16) for n, a in layers.items()})
     return layers
+
+
+def plate(stem, sources, render, *what):
+    """The layers of one view that several states share: from this process, from LAYERS_DIR if the same files with the same numbers
+    (`what`) were rendered before (each state runs as a process of its own), or from `render()` now, kept for the next state."""
+    h = hashlib.sha1(repr(what).encode())
+    for f in sources:
+        with open(f, "rb") as s:
+            h.update(s.read())
+    mark = f"{stem}_{h.hexdigest()[:10]}"
+    if mark in PLATES:
+        return PLATES[mark]
+    PLATES.clear()
+    where = os.environ.get("LAYERS_DIR")
+    path = os.path.join(where, mark + ".npz") if where else None
+    if path and os.path.exists(path):
+        print(f"LAYERS of {mark}: kept, no render", flush=True)
+        with np.load(path) as z:
+            PLATES[mark] = {n: z[n].astype(np.float32) for n in z.files}
+        return PLATES[mark]
+    layers = {n: np.minimum(a, 6.0e4).astype(np.float16) for n, a in render().items()}
+    if path:
+        os.makedirs(where, exist_ok=True)
+        for old in glob.glob(os.path.join(where, stem + "_??????????.npz")):               # of an earlier build: of no use now
+            os.remove(old)
+        with open(path + ".part", "wb") as f:
+            np.savez_compressed(f, **layers)
+        os.replace(path + ".part", path)
+    PLATES[mark] = {n: a.astype(np.float32) for n, a in layers.items()}
+    return PLATES[mark]
 
 
 # ---------------------------------------------------------------- developing

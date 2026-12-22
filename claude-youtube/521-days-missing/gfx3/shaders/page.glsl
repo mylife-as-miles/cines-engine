@@ -5,6 +5,7 @@
 // each point's motion on screen over the shutter (pixels) for its blur.
 // The same sheet can also be: a small lit screen showing part of a card (scr), one word lifted off the paper (flt),
 // a word whose letters open onto the land (win), or a page folding along a crease (fold).
+// A page that has been used: an old fold opened out (crs), a worn corner (wear); a lamp near it (lamp, lampD).
 uniform mat4 cam, model, camP, camN, modelP, modelN; uniform vec3 eye, camF; uniform vec2 size, scrn;
 uniform vec4 reg;                                                       // the mesh covers this card rect (x0, y0, x1, y1)
 uniform vec4 curl;                                                      // bow across, curl up at the foot, ripple height, ripple length
@@ -13,9 +14,12 @@ uniform float covS, sdS, hOn, hRelief, relief; uniform vec4 hbox;       // the c
 uniform vec4 fold;                                                      // crease at card x, folded by (rad)
 uniform vec4 flt;                                                       // a lifted word: height (card px), tilt (rad), its baseline y, on
 uniform vec4 peel;                                                      // it peels off from its left: x0, x1, progress 0-1, softness (card px)
+uniform vec4 crs;                                                       // an old fold opened out: a point on the crease (card px), its angle (rad), how high the paper stands beside it
+uniform vec4 wear;                                                      // a worn corner: which (0 top left, 1 top right, 2 bottom right, 3 bottom left), radius, lift (card px), grime
 float sat(float v){return clamp(v,0.,1.);}
 float peelF(vec4 q, float x){return q.w<=0.?1.:sat((q.z*(q.y-q.x+q.w)-(x-q.x))/q.w);}
 vec2 huv(vec2 p){return (p-hbox.xy)/hbox.zw;}
+vec2 cornerP(float k){return k<.5?vec2(0.):k<1.5?vec2(size.x,0.):k<2.5?size:vec2(0.,size.y);}
 float inkH(float sd){return smoothstep(-.42,.42,sd);}                   // printed ink: a body with a soft shoulder
 vec3 bend(vec2 p){
   vec2 u=p/size-.5;
@@ -23,6 +27,8 @@ vec3 bend(vec2 p){
   return vec3(p.x,-p.y,z);}
 vec3 place(vec2 p){                                                     // the surface: curl, a lifted word's tilt, the fold
   vec3 s=bend(p);
+  if(crs.w!=0.){float d=abs(dot(p-crs.xy,vec2(-sin(crs.z),cos(crs.z)))); s.z+=crs.w*(1.-exp(-d/220.))+.16*crs.w*(1.-exp(-d/7.));}   // a valley: the halves rise a little from the crease
+  if(wear.y>0.){float d=length(p-cornerP(wear.x)); s.z+=wear.z*pow(sat(1.-d/(wear.y*7.)),2.);}                              // the worn corner lifts
   if(flt.w>0.){float f=peelF(peel,p.x), v=flt.z-p.y, a=flt.y*f; s=vec3(p.x,-(flt.z-v*cos(a)),s.z+.05+flt.x*f+v*sin(a));}
   if(fold.y!=0.&&p.x>fold.x){float dx=s.x-fold.x, z=s.z; s.x=fold.x+dx*cos(fold.y)-z*sin(fold.y); s.z=dx*sin(fold.y)+z*cos(fold.y);}
   return s;}
@@ -43,6 +49,8 @@ uniform vec4 photo; uniform vec4 bars[8]; uniform int nbars;            // the p
 uniform vec4 hero, heat;                                                // her bar; heat: front 0-1, inner light, light on the paper, contour
 uniform vec4 line[16]; uniform int nline; uniform vec3 lineK;           // her line (card x, y); head (segments), strength, half width
 uniform vec3 keyD, keyC, fillD, fillC, amb, keyS; uniform vec4 pool, poolF; // key and fill (world); key in the sheet's space; where each falls (x, y, r, floor)
+uniform vec4 lamp, lampD;                                               // the key as a lamp: its place (world) and strength (w: the distance squared at which it is keyC; 0 = no lamp); its shade: where it points, the cosine where its light ends
+uniform vec4 print;                                                     // the photo printed dull: the print's cold grey, how much of the colour is left (1 = all)
 uniform vec4 glowR; uniform float glowK; uniform vec3 glowA, glowB, glowC;  // light through the paper from behind: rect, strength; lamp gold, rose, blue-violet
 uniform vec2 glowL;                                                     // where the gold begins (card x) and how far the colours run
 uniform float dim, emK, seed, paperK, shK, inkK; uniform vec3 paperC, sig;
@@ -61,11 +69,17 @@ vec3 hot(float k){return mix(vec3(1.,.075,.010),sig,smoothstep(.15,.85,k));}   /
 vec3 photoCol(vec2 u){                                                  // a masked photograph: soft coloured light and nothing in it
   float a=vnoise(u*vec2(2.3,1.6)+seed*1.3), b=vnoise(u*vec2(1.7,2.9)-seed*.7+3.1), c=vnoise(u*3.3+7.7+seed);
   vec3 rose=vec3(.80,.22,.50), teal=vec3(.03,.40,.46), gold=vec3(.92,.70,.26), vio=vec3(.28,.16,.66);
-  vec3 col=mix(mix(teal,vio,a),mix(rose,gold,b),smoothstep(.25,.75,c));
-  return col*(.50+.50*smoothstep(.1,.9,a*b*2.));}
+  vec3 col=mix(mix(teal,vio,a),mix(rose,gold,b),smoothstep(.25,.75,c))*(.50+.50*smoothstep(.1,.9,a*b*2.));
+  vec3 dull=print.rgb*(.16+.78*dot(col,vec3(.30,.55,.15)))*(.94+.12*c);  // a dull print: the same light and shade in one cold grey
+  return mix(dull,col,print.w);}
 void main(){
   if(hole.z>0.&&all(greaterThan(cp,hole.xy))&&all(lessThan(cp,hole.xy+hole.zw))) discard;
   vec2 uv=cp/size; float m=max(length(fwidth(cp))*.7071,1e-4), aa=.6*m;        // card px per screen px
+  float grime=0.;                                                       // a used page: the worn corner is rounded and frayed, the edges are grey with handling
+  if(wear.y>0.){vec2 c0=cornerP(wear.x), dr=sign(size*.5-c0), cc=c0+dr*wear.y, q=(cp-c0)*dr;
+    if(q.x<wear.y&&q.y<wear.y){float fr=(vnoise(cp*.45+seed)-.5)*2.4+(vnoise(cp*1.9)-.5)*1.0; if(length(cp-cc)>wear.y+fr) discard;}
+    float e=min(min(cp.x,size.x-cp.x),min(cp.y,size.y-cp.y));
+    grime=wear.w*(.75*exp(-e/11.)+.9*exp(-length(cp-c0)/(wear.y*3.5)))*(.55+.45*vnoise(cp/13.+seed));}
   // a screen: rounded glass in a dark bezel
   bool bez=false;
   if(scr.w>0.){vec2 c=(reg.xy+reg.zw)*.5, h=(reg.zw-reg.xy)*.5; float rr=min(h.x,h.y)*.16; vec2 d=abs(cp-c)-h+rr; if(length(max(d,0.))>rr) discard;
@@ -93,7 +107,7 @@ void main(){
   if(flt.w>0.) bar=0.;
   // paper: fibre at two scales, a slow mottle; the photo slot
   float f1=texture(fib,cp/38.).r, f2=texture(fib,cp/170.+.37).g, mot=vnoise(cp/90.);
-  vec3 paper=paperC*(.90+.10*f1+.06*f2+.05*mot);
+  vec3 paper=paperC*(.90+.10*f1+.06*f2+.05*mot); paper=mix(paper,paper*vec3(.80,.75,.66),sat(grime));
   float ph=0.; vec3 phc=vec3(0);
   if(photo.z>0.){ph=smoothstep(aa,-aa,boxD(cp,vec4(photo.xy,photo.xy+photo.zw))); vec2 pu=(cp-photo.xy)/photo.w;
     phc=photoCol(pu*.9); float dots=.5+.5*cos(6.2832*(pu.x+pu.y)*photo.w/3.4)*cos(6.2832*(pu.x-pu.y)*photo.w/3.4);
@@ -120,10 +134,12 @@ void main(){
     float f=peelF(liftP[i],x), Z=k.x*f+(k.z-y)*sin(k.y*f), soft=.35+.09*Z;
     shade=min(shade,1.-.78*smoothstep(-soft,soft,sdC(vec2(x,y)))*sat(k.x*f/1.2));}
   float pk=mix(pool.w,1.,exp(-dot(cp-pool.xy,cp-pool.xy)/(pool.z*pool.z))), pf=mix(poolF.w,1.,exp(-dot(cp-poolF.xy,cp-poolF.xy)/(poolF.z*poolF.z)));
-  float kd=max(dot(N,keyD),0.)*shade*pk, fd=max(dot(N,fillD),0.)*pf;
+  vec3 kD=keyD; float la=1.;
+  if(lamp.w>0.){vec3 Lv=lamp.xyz-wp; float dl=length(Lv); kD=Lv/dl; la=lamp.w/(dl*dl)*smoothstep(lampD.w,lampD.w+.12,dot(-kD,lampD.xyz));}
+  float kd=max(dot(N,kD),0.)*shade*pk*la, fd=max(dot(N,fillD),0.)*pf;
   float gloss=mix(mix(.05,.55,ink*inkK),.10,bar), hard=mix(12.,70.,max(ink,bar));      // the bars are matte black: they never take a colour
   if(bez){gloss=.7; hard=90.;} else if(scr.w>0.){gloss=.25; hard=140.;}
-  vec3 c=A*(keyC*kd+fillC*fd+amb)+keyC*pow(max(dot(N,normalize(keyD+V)),0.),hard)*gloss*shade*pk
+  vec3 c=A*(keyC*kd+fillC*fd+amb)+keyC*pow(max(dot(N,normalize(kD+V)),0.),hard)*gloss*shade*pk*la
         +fillC*pow(max(dot(N,normalize(fillD+V)),0.),hard*.6)*gloss*.4*pf;
   vec3 em=vec3(0);
   // a screen's own light: the card it shows, in light; its ink and bars stay dark

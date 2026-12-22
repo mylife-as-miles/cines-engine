@@ -230,8 +230,9 @@ def card_pt(M, p, z=0.0):
 
 
 LIGHT = dict(keyD=(-.84, -.26, .42), keyC=(2.15, 1.50, .92), fillD=(.88, .32, .44), fillC=(.34, .40, 1.05), amb=(.035, .035, .06),
-             paperC=(.80, .735, .615), pool=(450, 400, 1e6, 1.0), poolF=(450, 400, 1e6, 1.0))
+             paperC=(.80, .735, .615), pool=(450, 400, 1e6, 1.0), poolF=(450, 400, 1e6, 1.0), lamp=(0, 0, 0, 0), lampD=(0, 0, -1, -2))
 NO = (0, 0, 0, 0)
+PRINT = (.78, .86, .97, 0.0)                     # the masked photo as a dull print in one cold grey: her signal is the only strong colour
 
 
 class Page:
@@ -245,7 +246,7 @@ class Page:
         for t in (s.ct, s.vt): t.filter = (moderngl.NEAREST, moderngl.NEAREST); t.repeat_x = t.repeat_y = False
         s.scene = c.framebuffer([s.ct, s.vt], c.depth_renderbuffer((g.w, g.h)))
         s.fib = g.tex(fibre(), "f1", mip=True, repeat=True); s.none = g.tex(np.zeros((2, 2, 1), np.float16), "f2", mip=False)
-        s.grids = {n: grid(c, s.prog, n, n) for n in (6, 24, 128)}; s.cards, s.close, s.N = {}, {}, None
+        s.grids = {n: grid(c, s.prog, n, n) for n in (6, 24, 128)}; s.cards, s.close, s.N, s.T = {}, {}, None, None
 
     def card(s, cid):
         if cid not in s.cards:
@@ -277,6 +278,16 @@ class Page:
             for k, n in (("CAP", 9), ("THR", 7)): N[k + "b"] = None
             pts = people(); N["dens"] = g.tex(density(pts), "f2", mip=False); N["dbox"] = DBOX
         return s.N
+
+    # ---- the table at night: wood, dust in the lamp's light, the air in its beam (shaders/page_table.glsl) --------------------
+    def desk(s):
+        if s.T is None:
+            g = s.g; c = g.c; src = (SH / "page_table.glsl").read_text(); d = lambda k: src.replace("#version 450", "#version 450\n#define " + k, 1)
+            T = s.T = dict(table=g.prog(d("TABLE_VERT"), d("TABLE_FRAG")), dust=g.prog(d("DUST_VERT"), d("DUST_FRAG")), haze=g.prog(QUAD, d("HAZE")))
+            T["vt"] = grid(c, T["table"], 8, 8); T["vh"] = g.quad(T["haze"]); T["db"] = None
+            T["ht"] = c.texture((g.w, g.h), 4, dtype="f4"); T["ht"].filter = (moderngl.NEAREST, moderngl.NEAREST); T["ht"].repeat_x = T["ht"].repeat_y = False
+            T["hf"] = c.framebuffer([T["ht"]])
+        return s.T
 
     def dyn(s, k, data, fmt, names):
         """A vertex array over a buffer rewritten each moment."""
@@ -311,6 +322,13 @@ class Page:
                 glowC=gd.get("glowC", (1.0, .62, .32)), glowK=gd.get("glowK", 0.0), fogC=gd.get("fogC", (.0085, .0085, .026)), fogK=gd.get("fogK", 1 / 15000), amb=gd.get("amb", (.004, .004, .010)),
                 lamp=gd.get("lamp", NO), lampC=gd.get("lampC", (1, .6, .25)), seed=3.0)
             N["vg"].render(moderngl.TRIANGLES)
+        tb = S.get("table")
+        if tb:
+            T = s.desk(); p = T["table"]; cd = list(tb.get("cards", []))[:4]
+            put(p, **com, box=tb["box"], tz=tb["z"], lamp=lt["lamp"], lampD=lt["lampD"], keyC=lt["keyC"], fillD=fd, fillC=lt["fillC"], amb=lt["amb"],
+                poolW=tb.get("poolW", (0, 0, 1e6, 1.0)), cards=arr([q[:4] for q in cd], 4), cardsR=arr([q[4:] for q in cd], 4), ncards=len(cd),
+                grainA=tb.get("grainA", 0.0), wseed=tb.get("seed", 1.0))
+            T["vt"].render(moderngl.TRIANGLES)
         kp = {sh.get("key", i): sh for i, sh in enumerate(Sp["sheets"])}; kn = {sh.get("key", i): sh for i, sh in enumerate(Sn["sheets"])}
         order = sorted(range(len(S["sheets"])), key=lambda i: np.linalg.norm(card_pt(S["sheets"][i].get("M", flat()), (450, 300)) - cam.eye))
         for i in order:
@@ -324,8 +342,21 @@ class Page:
             if nt.get("caps") is not None and len(nt["caps"]):
                 put(N["CAP"], **com); s.dyn("CAP", nt["caps"], "3f 3f 3f", ("p", "a", "col")).render(moderngl.TRIANGLES, vertices=len(nt["caps"]))
             c.disable(moderngl.BLEND); s.scene.depth_mask = True; s.scene.color_mask = ((True,) * 4, (True,) * 4)
+        if S.get("dust") is not None and len(S["dust"]):                    # motes: soft discs added to the light, behind whatever stands in front of them
+            T = s.desk(); c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE; s.scene.color_mask = ((True, True, True, False), (False,) * 4)
+            s.scene.depth_mask = False; data = np.ascontiguousarray(S["dust"], "f4")
+            if T["db"] is None or T["db"].size < data.nbytes:
+                T["db"] = c.buffer(reserve=max(data.nbytes, 1 << 18) * 2); T["dv"] = c.vertex_array(T["dust"], [(T["db"], "3f 2f 1f 3f", "p", "k", "r", "col")])
+            T["db"].write(data.tobytes()); put(T["dust"], scrn=(g.w, g.h)); T["dv"].render(moderngl.TRIANGLES, vertices=len(data))
+            c.disable(moderngl.BLEND); s.scene.depth_mask = True; s.scene.color_mask = ((True,) * 4, (True,) * 4)
+        src = s.ct
+        if S.get("haze"):                                                   # the lamp's light in the air, up to the first surface
+            T = s.desk(); c.disable(moderngl.DEPTH_TEST); T["hf"].use(); s.ct.use(0); hz = S["haze"]
+            put(T["haze"], sc=0, fwd=cam.f, rt=cam.r, upv=cam.u, eyeH=cam.eye, lens=cam.lens, aspect=asp, hazeK=hz[0], hazeC=hz[1], lamp=lt["lamp"], lampD=lt["lampD"],
+                hseed=(j[0] * 917.3 + j[1] * 311.9) % 97.0)
+            T["vh"].render(moderngl.TRIANGLES, 3); src = T["ht"]
         # the lens: focus, and each point's motion over the shutter
-        fbo.use(); c.disable(moderngl.DEPTH_TEST); s.ct.use(0); s.vt.use(1); s.dof["sc"] = 0; s.dof["vt"] = 1
+        fbo.use(); c.disable(moderngl.DEPTH_TEST); src.use(0); s.vt.use(1); s.dof["sc"] = 0; s.dof["vt"] = 1
         fdist, K = S.get("dof", (cam.dist, 0.0)); k = g.h / 1080
         put(s.dof, px=(1 / g.w, 1 / g.h), fd=fdist, K=K * k, maxR=S.get("maxR", 40.0) * k, rot=(j[0] * g.w * 3.7 + j[1] * g.h * 5.3) * 2.4 + 1.0,
             velK=S.get("velK", 1.0))
@@ -346,7 +377,7 @@ class Page:
             paperK=sh.get("paperK", .35), shK=sh.get("shK", 0.0), inkK=sh.get("inkK", 1.0), paperC=lt["paperC"], sig=SIGNAL,
             fold=sh.get("fold", NO), flt=sh.get("flt", NO), scr=sh.get("scr", NO), crop=sh.get("crop", NO), win=sh.get("win", NO), rim=sh.get("rim", NO),
             lift=arr([q[0] for q in lift], 3), liftK=arr([q[1] for q in lift], 3), liftP=arr([q[2] if len(q) > 2 else NO for q in lift], 3), nlift=len(lift),
-            peel=sh.get("peel", NO))
+            peel=sh.get("peel", NO), lamp=lt["lamp"], lampD=lt["lampD"], print=sh.get("print", PRINT), crs=sh.get("crs", NO), wear=sh.get("wear", NO))
         pa = cu["patch"] if cu else None; deep = pa and sh.get("hRelief", 0) > 0
         put(p, reg=reg, hRelief=0.0, hole=(pa if deep else NO))
         s.grids[sh.get("grid") or s.lod(cam, asp, M, reg)].render(moderngl.TRIANGLES)
@@ -695,11 +726,16 @@ def bar_turn(P, shot, dur):
     yl = 203.0                                                         # her line runs in the gap under the headline
     line = [(hero[2] - 2, hy + 10), (hero[2] + 10, yl - 2), (hero[2] + 26, yl), (1400, yl)]
     Ll = np.linalg.norm(np.diff(np.asarray(line), axis=0), axis=1).sum()
-    logd = Track((0, math.log(905.)), (1.55, math.log(868.)), (3.6, math.log(826.)), (dur, math.log(790.)))   # a slow push that never stops
-    at = Track((0, (448., -128., 0)), (dur, (418., -142., 0)))
+    logd = Track((0, math.log(905.)), (1.55, math.log(883.)), (3.4, math.log(876.)), (dur, math.log(872.5)))  # a slow push that eases into a hold and never stops
+    at = Track((0, (448., -128., 0)), (3.0, (436., -135.4, 0)), (dur, (434., -142., 0)))                        # "15" and "Utah" keep about 40 px to the frame's edges
     MD, MC = stand(-260, 760, -40, 14, 84, 1.0), stand(420, 1000, -430, -18, 80, 1.0)   # both name bars in frame, upper left and upper right
     CC, CD = P.card("C"), P.card("D")
-    view = lambda t: Camera(at(t), math.exp(logd(t)), 7.0, 45.0, 30.0, -2.5)
+    # it opens travelling: at the cut the camera is already swinging round her bar and down onto the page, at full speed for .7 s,
+    # then easing into the reading place by 2.3 s ("stories"); from there the page is calm enough to read
+    def left(t, a=.70, b=2.30):
+        x = cl(t, 0, a) + max(0.0, min(t, b) - a) - max(0.0, min(t, b) - a) ** 2 / (2 * (b - a)); return 1 - x / (a + (b - a) / 2)
+    # mostly a push and a swing, so "15" and "Utah" come to their 40 px margins from inside the frame and never touch its edges
+    view = lambda t: Camera(at(t) + np.array((140., 30., 0.)) * left(t), math.exp(logd(t) + .55 * left(t)), 7.0 + 24.0 * left(t), 45.0 - 9.0 * left(t), 30.0, -2.5 + 3.0 * left(t))
     head_r = lambda t: cl((t - (stories - .02)) / .62)
     # the moment her line leaves the frame, from the line itself
     tl = stories
@@ -712,19 +748,21 @@ def bar_turn(P, shot, dur):
 
     def scene(t):
         cam = view(t)
-        u = (t - girl + .04)                                            # from the onset of "girl"
+        u = (t - girl + .04)                                            # from the onset of "girl": it lands on the word
         r = head_r(t); head = Ll * r ** 1.45                            # leaves the bar gathering speed and runs off the frame
-        sheet = dict(key="B", card="B", M=flat(), heat=heat_of(u, breathe=t), line=line,
+        sheet = dict(key="B", card="B", M=flat(), heat=heat_of(u, .36, .42, .62, breathe=t), line=line,
                      lineK=(path_at(line, head), 1.0 if r > 0 else 0.0, 1.25), curl=(.035, .02, .4, 300.), relief=.22, seed=1.0)
         hc, hd_ = (np.array(heat_of(t - x, .55, .60, .75)) * (1, 1, .30, .45) for x in (tC, tD))
         back = [dict(key="D", card="D", M=MD, dim=.30, curl=(.05, .06, 0, 400), seed=3.0, hero=CD["name"], heat=hd_, emK=.80),
                 dict(key="C", card="C", M=MC, dim=.22, curl=(.04, .05, 0, 400), seed=5.0, hero=CC["name"], heat=hc, emK=.80)]
         dk = 1 - .50 * sheet["heat"][2]                                  # the room gives way to her light
+        lp = left(t * 1.05) ** .8                                       # the light runs a little ahead of the camera
         return dict(cam=cam, sheets=[*back, sheet], dof=(depth(cam, (hx, -hy, 0)), 17.0),
-                    light=dict(pool=(170, 120, 640, .16), poolF=(1010, 330, 470, .05), keyC=tuple(np.array((2.0, 1.62, 1.05)) * .95 * dk), fillC=tuple(np.array((.30, .40, 1.30)) * .75 * dk)))
+                    light=dict(pool=(170 + 1000 * lp, 120 - 90 * lp, 640 - 160 * lp, .16), poolF=(1010, 330, 470, .05),         # the key's pool sweeps in over the paper with the camera
+                               keyC=tuple(np.array((2.0, 1.62, 1.05)) * .95 * dk), fillC=tuple(np.array((.30, .40, 1.30)) * .75 * dk)))
 
     def f(t, sub):
-        fast = max(ss(girl - .1, girl + .1, t) * (1 - ss(stories + .7, stories + 1.0, t)), 0.0)
+        fast = max(ss(girl - .1, girl + .1, t) * (1 - ss(stories + .7, stories + 1.0, t)), 1 - ss(.8, 1.8, t))   # the travel and her line move fast
         return {"hdr": shoot(P, scene, t, sub, fast * .5), "finish": dict(exposure=1.0, glow=.07, vig=.26, grain=.010)}
     return f
 
@@ -1006,8 +1044,80 @@ def ride_back(P, shot, dur):
     return f
 
 
+# ---- v2-09-05: the page on a table at night; her bar turns to an ember ---------------------------------------------------
+# A real place, not a stage: page B lies on a dark wooden table, folded once and opened out, one corner worn. One weak lamp
+# stands off the left edge of the frame, its light rakes across the paper and dies on the wood; dust drifts in it. A slow
+# push, close, on the headline. On "the one who sent it" her bar, black until then, turns to the signal's deep orange like
+# an ember, spills a little light on the paper and holds to the last frame; 3 s of black follow on a straight cut.
+TABLE = dict(box=(-7000., -7000., 7000., 7000.), z=-.9, grainA=math.radians(-8.), seed=4.0, cards=[(450., -290.5, 450., 290.5, 0., 6.)],
+             poolW=(1000., -150., 650., .25))
+
+
+def desk_light(k=1.0):
+    """One weak lamp off the page's left side, pale gold, its shade aimed across the paper; a little cold light from a window."""
+    lamp = np.array([-560., 300., 440.]); aim = np.array([230., -190., 0.]); d = aim - lamp; d /= np.linalg.norm(d)
+    return dict(lamp=(*lamp, 800. ** 2), lampD=(*d, math.cos(math.radians(34.))), keyD=tuple(-d), keyC=tuple(np.array((1.0, .80, .57)) * 1.5 * k),
+                fillD=(.62, .30, .72), fillC=(.020, .028, .060), amb=(.003, .003, .005), pool=(450, 300, 1e6, 1.0), poolF=(1000, 150, 650, .25))
+
+
+def motes(n=180, seed=12):
+    """Dust in the room's air: where each mote is at t=0, its drift on a slow draught, its wander, size and turning glint."""
+    rng = np.random.default_rng(seed)
+    return dict(base=np.stack([rng.uniform(-1000, 820, n), rng.uniform(-720, 560, n), 18 + 680 * rng.uniform(0, 1, n) ** 1.35], 1),
+                vel=np.stack([rng.normal(8, 4, n), rng.normal(-3, 3, n), rng.normal(3, 2.5, n)], 1), ph=rng.uniform(0, 6.283, (n, 3)),
+                w=rng.uniform(.25, .7, (n, 3)), amp=rng.uniform(3, 11, (n, 3)), size=rng.lognormal(0, .45, n), tw=rng.uniform(1.2, 3.5, n), tp=rng.uniform(0, 6.283, n))
+
+
+def dust_at(D, t, cam, lt, g, focus, K, gain=1.0, maxR=40.0):
+    """The motes at t as soft discs on screen (6 vertices each: ndc x, y, z, corner, radius px, light), lit by the lamp,
+    brighter towards it (they scatter forwards), each already the size the lens makes it."""
+    P = D["base"] + D["vel"] * t + D["amp"] * np.sin(D["w"] * t + D["ph"]); lp = np.asarray(lt["lamp"][:3], float)
+    L = lp - P; dl = np.linalg.norm(L, axis=1); Ld = L / dl[:, None]; ld = np.asarray(lt["lampD"][:3], float); c0 = lt["lampD"][3]
+    u = np.clip((np.sum(-Ld * ld, 1) - c0) / .12, 0, 1); la = lt["lamp"][3] / dl ** 2 * u * u * (3 - 2 * u)
+    V = cam.eye - P; Vd = V / np.linalg.norm(V, axis=1)[:, None]; gg = .6; cs = np.sum(-Ld * Vd, 1)
+    phase = (1 - gg * gg) / (1 + gg * gg - 2 * gg * cs) ** 1.5                     # Henyey-Greenstein, 1 = as much as an even scatter
+    b = la * phase * D["size"] ** 2 * (.70 + .30 * np.sin(D["tw"] * t + D["tp"])) * .055 * gain
+    q = np.c_[P, np.ones(len(P))] @ cam.mat(g.w / g.h).T; ok = q[:, 3] > cam.near; nd = q[:, :3] / np.where(ok, q[:, 3], 1.0)[:, None]
+    z = (P - cam.eye) @ cam.f; k = g.h / 1080; coc = np.minimum(K * np.abs(1 - focus / np.maximum(z, 1.0)), maxR) * k
+    r = np.maximum(np.maximum(.75, 1.1 * k * np.sqrt(D["size"])), coc); pk = b * (1.1 * k) ** 2 / r ** 2
+    keep = ok & (pk > 2e-4) & (np.abs(nd[:, 0]) < 1.05) & (np.abs(nd[:, 1]) < 1.05)
+    if not keep.any(): return np.zeros((0, 9), np.float32)
+    nd, r, col = nd[keep], r[keep], pk[keep, None] * np.asarray(lt["keyC"], float)[None]
+    cn = np.array([(-1, -1), (1, -1), (1, 1), (-1, -1), (1, 1), (-1, 1)], np.float32)
+    v = np.zeros((len(nd), 6, 9), np.float32); v[:, :, :3] = nd[:, None]; v[:, :, 3:5] = cn[None]; v[:, :, 5] = r[:, None]; v[:, :, 6:] = col[:, None]
+    return v.reshape(-1, 9)
+
+
+def table_end(P, shot, dur):
+    C = P.card("B"); hero = C["hero"]; hx, hy = (hero[0] + hero[2]) / 2, (hero[1] + hero[3]) / 2
+    the_ = word(shot, "09.04", "the")                                     # "... was the one who sent it."
+    logd = Track((0, math.log(TABLE_D[0])), (dur, math.log(TABLE_D[1])))  # an even, very slow push
+    at = Track((0, TABLE_AT[0]), (dur, TABLE_AT[1]))
+    view = lambda t: Camera(at(t), math.exp(logd(t)), 2.0 + .4 * t / dur, 50.0, 28.0, -1.0)
+    D = motes(); lt = desk_light()
+
+    def scene(t):
+        cam = view(t); u = t - the_ + .03
+        h = heat_of(u, .50, .58, .95, breathe=t); heat = (h[0], h[1] * .50, h[2] * .30, h[3] * .25)   # an ember, quieter than the night's
+        sheet = dict(key="B", card="B", M=flat(), heat=heat, curl=(.02, .015, .25, 340.), relief=.22, seed=1.0, paperK=.42,
+                     crs=(0., 318., 0., 5.0), wear=(0., 17., 4.5, .65))
+        fz = depth(cam, (hx, -hy, 0)); K = 10.0
+        dust = dust_at(D, t, cam, lt, P.g, fz, K); P._dust = len(dust) // 6
+        return dict(cam=cam, sheets=[sheet], table=TABLE, dust=dust, haze=(HAZE_K, (1.0, .84, .64)),
+                    dof=(fz, K), bg=((.0012, .0012, .002), (.0015, .0016, .003), (.002, .002, .003)), light=lt)
+
+    def f(t, sub):
+        return {"hdr": shoot(P, scene, t, sub, 0.0), "finish": dict(exposure=1.0, glow=.09, vig=.30, grain=.011)}
+    return f
+
+
+HAZE_K = 1.0e-5
+TABLE_D = (1115., 1060.)                                                  # the push: distance at the first and last frame
+TABLE_AT = ((424., -140., 0.), (421., -142., 0.))
+
+
 SHOTS = {"v2-04-08": storm, "v2-04-09": minute_dive, "v2-06-05": lift_words, "v2-06-06": bar_turn, "v2-09-01": date_walk,
-         "v2-09-02": page_lights, "v2-09-03": threads_fan, "v2-09-04": ride_out, "v2-09-05": ride_back}
+         "v2-09-02": page_lights, "v2-09-03": threads_fan, "v2-09-04": ride_out, "v2-09-05": table_end}
 _P = {}
 
 

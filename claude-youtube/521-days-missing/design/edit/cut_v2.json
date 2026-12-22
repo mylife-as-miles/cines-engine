@@ -32,15 +32,58 @@
    "id": "v2-01-02",
    "at": "01.01@0.588",
    "line": "01.01",
+   "to": "01.01@0.878",
+   "kind": "plate",
+   "plate": "basement_room/play_night",
+   "move": {
+    "push": 3.0
+   },
+   "see": "Night in the cellar: she sits with her back to us, the light of a game we do not see runs over the wall, her hood and the floor.",
+   "hero": false,
+   "play": {
+    "base": "out/stages/basement_room/color_play_night.png",
+    "pulse": [
+     {
+      "file": "out/stages/basement_room/color_play_night_s_teal.png",
+      "every": 1.9,
+      "first": -1.0,
+      "up": 0.18,
+      "len": 0.75,
+      "down": 0.45
+     },
+     {
+      "file": "out/stages/basement_room/color_play_night_s_violet.png",
+      "every": 2.3,
+      "first": -0.35,
+      "up": 0.15,
+      "len": 0.5,
+      "down": 0.5,
+      "gain": 0.9
+     },
+     {
+      "file": "out/stages/basement_room/color_play_night_s_red.png",
+      "every": 3.1,
+      "first": 0.55,
+      "up": 0.07,
+      "len": 0.28,
+      "down": 0.35,
+      "gain": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "v2-01-02b",
+   "at": "01.01@0.878",
+   "line": "01.01",
    "to": "01.01@1.062",
    "kind": "plate",
-   "plate": "game_table/pair",
+   "plate": "lantern/two",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Two plain pawns face each other across the table's edge in a pool of cold light; one pawn's rim catches the amber of the signal.",
-   "hero": false,
-   "note": "The promise ('found help ... playing Among Us') is paid by 8.6 s. No game art: the original table and pawns."
+   "see": "The game: two of a night freighter's crew face to face before a window full of night, one lamp orange, one ice blue.",
+   "hero": false
   },
   {
    "id": "v2-01-03",
@@ -102,13 +145,12 @@
    "line": "01.02",
    "to": "01.02@0.599",
    "kind": "plate",
-   "plate": "call_room/listen",
+   "plate": "call_room/over",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Closer: two agents leaning in at the laptop, one by the blinds; the laptop's face a plain soft glow.",
-   "hero": false,
-   "note": "No call window and no FBI interface (V2's producer note)."
+   "see": "Over the agent's shoulder: a blank screen glowing in her orange. The call.",
+   "hero": false
   },
   {
    "id": "v2-01-05",
@@ -116,13 +158,12 @@
    "line": "01.02",
    "to": "01.02@0.787",
    "kind": "plate",
-   "plate": "basement_room/call",
+   "plate": "basement_room/call_lit",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Her end of the call: a small figure in a hoodie seen from behind, sitting on a concrete floor, hood down, head bowed over the phone she holds low in both hands, hidden from us by her body; its amber glow on the edges of her hair. Nothing of the screen is seen.",
-   "hero": false,
-   "note": "The survivor from behind only. No screen content, no chat, no interface."
+   "see": "The girl in the cellar from behind, an orange edge of light at her hands: the call.",
+   "hero": false
   },
   {
    "id": "v2-01-06",
@@ -132,11 +173,10 @@
    "kind": "plate",
    "plate": "gamer_room/parent_call",
    "move": {
-    "drift": -2.0
+    "push": 3.0
    },
-   "see": "The other end: the other player's mother at a kitchen table, from behind, holding a phone up in both hands; the phone hidden by her head; its amber spill on the edge of her hair.",
-   "hero": false,
-   "note": "The other player is never shown."
+   "see": "The other player's mother at the kitchen table from behind, the phone leaning beside her glows orange.",
+   "hero": false
   },
   {
    "id": "v2-01-07",
@@ -144,11 +184,11 @@
    "line": "01.03",
    "to": "01.03@0.636",
    "kind": "plate",
-   "plate": "game_table/two",
+   "plate": "lantern/window",
    "move": {
     "push": 3.0
    },
-   "see": "The two pawns at their two places on the long table, far apart in the dark.",
+   "see": "The two lamps from behind, small, before the great window and the edge of a world.",
    "hero": false
   },
   {
@@ -157,19 +197,12 @@
    "line": "01.03",
    "to": "01.03@1.53",
    "kind": "plate",
-   "plate": "relay_void/line_1100",
+   "plate": "call_room/blinds",
    "move": {
-    "drift": -2.0
+    "push": 2.0
    },
-   "see": "The void: the slab phone, the headset and the laptop lit in their pools, the third pool (the household phone) dark, the amber floor line broken after it.",
-   "hero": false,
-   "note": "Holds through 'To follow it, you need to know'. The missing middle link is the question.",
-   "reveal": {
-    "file": "out/stages/relay_void/color_line_1101_graded.png",
-    "wipe": false,
-    "at": "01.03@0.8256",
-    "dur": 0.3
-   }
+   "see": "From the dark corridor through the blinds: the agents at the table in lamp light.",
+   "hero": false
   },
   {
    "id": "v2-01-09",
@@ -177,13 +210,12 @@
    "line": "01.04",
    "to": "01.04@1.25",
    "kind": "plate",
-   "plate": "relay_void/phones_00",
+   "plate": "girl_room/phone_quilt",
    "move": {
-    "push": 3
+    "push": 2.0
    },
-   "see": "Two phones stand upright side by side, backlit by one column of haze: two black silhouettes with thin cold rims.",
-   "hero": true,
-   "note": "Cut on 'her phones'. Locked off so the next shot registers."
+   "see": "Her phone on her own quilt, seen from above.",
+   "hero": true
   },
   {
    "id": "v2-01-10",
@@ -191,18 +223,17 @@
    "line": "01.04",
    "to": "01.04@1.801",
    "kind": "plate",
-   "plate": "relay_void/phones_00",
+   "plate": "basement_room/phone_dark",
    "move": {
-    "push": 3
+    "push": 2.0
    },
-   "see": "The same frame: the second phone's screen lights amber; the first stays dark.",
+   "see": "The other phone on the rough blanket lights up.",
    "hero": true,
-   "note": "A straight cut between two registered renders inside the pause (V2: 'keep the first dark when the second lights up'). The 1.2 s hold after the line lets it sit. No sound on the light.",
    "reveal": {
-    "file": "out/stages/relay_void/color_phones_01_graded.png",
+    "file": "out/stages/basement_room/color_phone_lit.png",
     "wipe": false,
-    "t0": 0.05,
-    "dur": 0.25
+    "t0": 0.25,
+    "dur": 0.35
    }
   },
   {
@@ -256,13 +287,12 @@
    "line": "02.02",
    "to": "02.02@1.111",
    "kind": "plate",
-   "plate": "girl_room/wide_dusk",
+   "plate": "girl_room/wide_night",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Her room at the end of dusk: the desk lamp on, the bed, the chair with nothing on it; nobody.",
-   "hero": false,
-   "note": "The quote is heard in the narrator's voice only and never typed (typed, it would read as a recreated message). Source note: verify it against Dateline or paraphrase."
+   "see": "Her room at night: the desk lamp is on, nobody is there.",
+   "hero": false
   },
   {
    "id": "v2-02-04",
@@ -270,61 +300,50 @@
    "line": "02.03",
    "to": "02.03@2.061",
    "kind": "plate",
-   "plate": "relay_void/phone_one_on",
+   "plate": "night_table/clock",
    "move": {
-    "push": 2.0
+    "push": 5.0
    },
-   "layers": [
-    {
-     "page": "type",
-     "mode": "story",
-     "at": "02.03@0.4584",
-     "params": {
-      "w": "9:44 PM",
-      "pos": "c"
-     }
-    }
-   ],
-   "see": "The first phone alone in its pool, upright, edge-on to us, its glow amber; nothing on its face can be read.",
+   "see": "The clock on her mother's night table: 9:44, and her orange leaks out from under the phone; 9:52, it goes out; the lamp goes off; 10:37.",
    "hero": false,
-   "note": "9:44 PM rises on 'Nine forty-four'. Holds into 02.04 until 'shut off'.",
-   "reveal": {
-    "file": "out/stages/relay_void/color_phone_one_on_word_graded.png",
-    "at": "02.03@0.4513",
-    "dur": 0.45,
-    "instead": true
-   }
-  },
-  {
-   "id": "v2-02-05",
-   "at": "02.04@0.337",
-   "line": "02.04",
-   "to": "02.04@0.767",
-   "kind": "plate",
-   "plate": "relay_void/phone_one_off",
-   "move": {
-    "push": 2.0
-   },
-   "layers": [
+   "play": [
     {
-     "page": "type",
-     "mode": "story",
-     "at": "02.04@0.5244",
-     "params": {
-      "w": "10:37 PM",
-      "pos": "c"
-     }
+     "at": "02.03",
+     "file": "out/stages/night_table/color_clock_944.png"
+    },
+    {
+     "at": "02.03+1.30",
+     "file": "out/stages/night_table/color_clock_944.png"
+    },
+    {
+     "at": "02.03+1.55",
+     "file": "out/stages/night_table/color_clock_944_signal.png"
+    },
+    {
+     "at": "02.04+0.50",
+     "file": "out/stages/night_table/color_clock_944_signal.png"
+    },
+    {
+     "at": "02.04+0.54",
+     "file": "out/stages/night_table/color_clock_952_signal.png"
+    },
+    {
+     "at": "02.04+2.58",
+     "file": "out/stages/night_table/color_clock_952_signal.png"
+    },
+    {
+     "at": "02.04+2.85",
+     "file": "out/stages/night_table/color_clock_952.png"
+    },
+    {
+     "at": "02.04+3.92",
+     "file": "out/stages/night_table/color_clock_952.png"
+    },
+    {
+     "at": "02.04+4.04",
+     "file": "out/stages/night_table/color_clock_1037.png"
     }
-   ],
-   "see": "The same frame: the phone is dark.",
-   "hero": false,
-   "note": "A straight cut on 'shut off' between registered renders (the light goes out on the cut). 10:37 PM rises on 'ten thirty-seven'.",
-   "reveal": {
-    "file": "out/stages/relay_void/color_phone_one_off_word_graded.png",
-    "at": "02.04@0.5218",
-    "dur": 0.45,
-    "instead": true
-   }
+   ]
   },
   {
    "id": "v2-02-06",
@@ -332,13 +351,30 @@
    "line": "02.04",
    "to": "02.04@1.059",
    "kind": "plate",
-   "plate": "girl_room/cable",
+   "plate": "tower/night",
    "move": {
     "push": 2.0
    },
-   "see": "A charging cable on the desk beside two books, its end lying loose; no phone.",
+   "see": "A cell tower at night; its lamp lights once in her orange: data on that line.",
    "hero": false,
-   "note": "'data was used on that line': the line is in use somewhere; the phone is not here. The existing final is used."
+   "play": [
+    {
+     "at": "02.04+5.80",
+     "file": "out/stages/tower/color_night.png"
+    },
+    {
+     "at": "02.04+5.92",
+     "file": "out/stages/tower/color_night_on.png"
+    },
+    {
+     "at": "02.04+6.85",
+     "file": "out/stages/tower/color_night_on.png"
+    },
+    {
+     "at": "02.04+7.4",
+     "file": "out/stages/tower/color_night.png"
+    }
+   ]
   },
   {
    "id": "v2-02-07",
@@ -392,9 +428,30 @@
    "move": {
     "push": 3
    },
-   "see": "The same frame: a plain unmarked sheriff's SUV now at the kerb, its light bar dark, nobody in sight.",
+   "see": "The sheriff's car has stopped at the house, its light turns slowly over the road and the garage.",
    "hero": false,
-   "note": "A straight cut between registered renders: 'A deputy went straight to the house'."
+   "note": "A straight cut between registered renders: 'A deputy went straight to the house'.",
+   "play": {
+    "base": "out/stages/lake_town/color_driveway_dawn_car1.png",
+    "pulse": [
+     {
+      "file": "out/stages/lake_town/color_driveway_dawn_car1_red.png",
+      "every": 1.3,
+      "first": 0.1,
+      "up": 0.1,
+      "len": 0.12,
+      "down": 0.38
+     },
+     {
+      "file": "out/stages/lake_town/color_driveway_dawn_car1_blue.png",
+      "every": 1.3,
+      "first": 0.75,
+      "up": 0.1,
+      "len": 0.12,
+      "down": 0.38
+     }
+    ]
+   }
   },
   {
    "id": "v2-02-11",
@@ -448,12 +505,23 @@
    "line": "02.08",
    "to": "02.08@0.73",
    "kind": "plate",
-   "plate": "relay_void/phone_one_off",
+   "plate": "night_seat/seat",
    "move": {
     "push": 3.0
    },
-   "see": "The first phone dark in its pool.",
-   "hero": false
+   "see": "A phone on the seat of a car at night; road lamps pass over it.",
+   "hero": false,
+   "play": {
+    "files": "out/stages/night_seat/color_seat_s%02d.png",
+    "n": 12,
+    "t0": 0.0,
+    "t1": 1.15,
+    "loop": 1.25
+   },
+   "shake": {
+    "px": 2.6,
+    "hz": 5
+   }
   },
   {
    "id": "v2-02-13",
@@ -475,7 +543,7 @@
    "line": "03.01",
    "to": "03.01@0.384",
    "kind": "page",
-   "plate": "evidence_table/page",
+   "plate": "evidence_table/page_near_head",
    "tex": {
     "gfx": "records",
     "mode": "doj_intro"
@@ -507,7 +575,7 @@
    "line": "03.01",
    "to": "03.01@1.044",
    "kind": "clip",
-   "see": "The broad map: Utah and eastern Oregon (Idaho between), thin cold borders, UTAH and OREGON in light capitals; a cold point appears in eastern Oregon with HUNTINGTON beside it.",
+   "see": "From the lamps of a small town the camera rises until all of Oregon lies below it: HUNTINGTON, then OREGON, as the voice says them.",
    "hero": false,
    "note": "V2: 'Show Utah and eastern Oregon on a broad map.' No Utah town, no street, no route.",
    "clip": "out/gfx3/v2-03-03.mp4"
@@ -564,11 +632,11 @@
    "line": "03.03",
    "to": "03.03@1.097",
    "kind": "plate",
-   "plate": "house_exterior/door_night",
+   "plate": "house_exterior/door_lock",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "The front door, shut, under a dead porch light.",
+   "see": "The lock and the handle of the red door in the dark.",
    "hero": false
   },
   {
@@ -604,10 +672,20 @@
    "at": "04.01",
    "line": "04.01",
    "to": "04.01@0.376",
-   "kind": "clip",
-   "see": "THE YEAR: day tiles turn over in the sun, AUGUST 2025 stands on them",
+   "kind": "plate",
+   "plate": "lake_town/year_aug",
+   "move": {
+    "push": 3
+   },
+   "see": "Her house on a hot August evening: the shadows creep over the boards, the light goes, the porch lamp comes on.",
    "hero": false,
-   "clip": "out/gfx3/v2-04-01.mp4"
+   "note": "Same camera as v2-04-07.",
+   "play": {
+    "files": "out/stages/lake_town/color_year_aug_s%02d.png",
+    "n": 14,
+    "t0": 0.05,
+    "t1": 2.05
+   }
   },
   {
    "id": "v2-04-02",
@@ -615,7 +693,7 @@
    "line": "04.01",
    "to": "04.01@1.074",
    "kind": "page",
-   "plate": "evidence_table/page",
+   "plate": "evidence_table/page_near_para",
    "tex": {
     "gfx": "records",
     "mode": "fbi_aug"
@@ -628,25 +706,61 @@
   },
   {
    "id": "v2-04-03",
-   "at": "04.02",
+   "at": "04.01@0.95",
+   "line": "04.01",
+   "kind": "plate",
+   "plate": "lake_town/year_dec",
+   "move": {
+    "push": 3.0
+   },
+   "see": "Her house under snow at night: the porch lamp on, nobody's steps on the path.",
+   "hero": false,
+   "note": "The place through the year, same camera as v2-04-07 (design/REAL_PLACES.md).",
+   "air": {
+    "kind": "snow",
+    "lamps": [
+     {
+      "xy": [
+       0.44,
+       0.72
+      ],
+      "z": 13,
+      "gain": 1.5,
+      "reach": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "v2-04-03b",
+   "at": "04.02@0.242",
    "line": "04.02",
    "to": "04.02@1.096",
    "kind": "clip",
-   "see": "Flying over a year of day tiles: September gold, November red leaves, December 2025 under frost; the words stand on the tiles.",
+   "see": "Her window alone in the dark and the snow; the camera goes back until thousands of other lit windows stand around it.",
    "hero": false,
-   "note": "PLAN from 2025-09 to 2025-12.",
-   "clip": "out/gfx3/v2-04-03.mp4"
+   "note": "One window for every person in the databases.",
+   "clip": "out/gfx3/v2-04-03b.mp4"
   },
   {
    "id": "v2-04-04",
    "at": "04.03",
    "line": "04.03",
    "to": "04.03@1.288",
-   "kind": "clip",
-   "see": "THE YEAR: MAY 2026 in petals, MAY 2025 in front, one year apart",
+   "kind": "plate",
+   "plate": "lake_town/year_may",
+   "move": {
+    "push": 3
+   },
+   "see": "The same house at first light in May, blossom on the tree; the first sun reaches her window.",
    "hero": false,
-   "note": "PLAN from 2026-01 to 2026-05, quicker per page.",
-   "clip": "out/gfx3/v2-04-04.mp4"
+   "note": "Same camera as v2-04-07.",
+   "play": {
+    "files": "out/stages/lake_town/color_year_may_s%02d.png",
+    "n": 10,
+    "t0": 0.1,
+    "t1": 1.8
+   }
   },
   {
    "id": "v2-04-05",
@@ -656,11 +770,10 @@
    "kind": "plate",
    "plate": "lake_town/vigil_night",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Night: candles in glass jars and laid flowers along a low wall and on the ground; the flames pale, near white; no people, no photograph, no poster, no name.",
-   "hero": false,
-   "note": "The candle flames are not amber (amber is the signal only)."
+   "see": "The vigil: candles in the dark before the lake.",
+   "hero": false
   },
   {
    "id": "v2-04-06",
@@ -668,13 +781,12 @@
    "line": "04.04",
    "to": "04.04@0.714",
    "kind": "plate",
-   "plate": "girl_room/wide_dusk",
+   "plate": "girl_room/wide_night_off",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Her room again at dusk, the desk lamp on, exactly as on the night of the text.",
-   "hero": false,
-   "note": "The same frame as 02.02: a year on, nothing has moved."
+   "see": "Her room a year later: moonlight, the lamp is off.",
+   "hero": false
   },
   {
    "id": "v2-04-07",
@@ -749,18 +861,17 @@
    "line": "05.01",
    "to": "05.01@1.098",
    "kind": "plate",
-   "plate": "relay_void/phones_00",
+   "plate": "basement_room/phone_low",
    "move": {
-    "push": 3
+    "push": 3.0
    },
-   "see": "The two phone silhouettes from the open, both dark.",
+   "see": "The other phone on the blanket, low, the cellar dark behind it; it lights up.",
    "hero": false,
-   "note": "The second phone arrives.",
    "reveal": {
-    "file": "out/stages/relay_void/color_phones_01_graded.png",
+    "file": "out/stages/basement_room/color_phone_low_lit.png",
     "wipe": false,
-    "at": "05.01@0.7859",
-    "dur": 0.3
+    "at": "05.01+3.94",
+    "dur": 0.35
    }
   },
   {
@@ -797,10 +908,23 @@
    "at": "05.03",
    "line": "05.03",
    "to": "05.03@0.615",
-   "kind": "clip",
-   "see": "Wordless: a grey dashed line toward a tower glyph stops short; amber arcs rise off the phone and leave the frame.",
+   "kind": "plate",
+   "plate": "house_exterior/window_amber1",
+   "move": {
+    "push": 3.0
+   },
+   "see": "The low window of the cellar, orange behind it; the light goes out.",
    "hero": false,
-   "clip": "out/gfx3/v2-05-05.mp4"
+   "play": [
+    {
+     "at": "05.03+2.30",
+     "file": "out/stages/house_exterior/color_window_amber1.png"
+    },
+    {
+     "at": "05.03+2.50",
+     "file": "out/stages/house_exterior/color_window_amber1_dark.png"
+    }
+   ]
   },
   {
    "id": "v2-05-06",
@@ -821,46 +945,40 @@
    "line": "05.04",
    "to": "05.04@0.664",
    "kind": "plate",
-   "plate": "house_exterior/window_amber1",
+   "plate": "basement_room/play_night",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "layers": [
-    {
-     "page": "type",
-     "mode": "super",
-     "params": {
-      "a": "OCTOBER 2026",
-      "pos": "tl"
-     }
-    }
-   ],
-   "see": "The Huntington house's basement window at ground level at night, now with a faint amber glow behind the glass.",
+   "see": "Night in the cellar: she sits with her back to us, the light of the game runs over the wall.",
    "hero": false,
-   "note": "She is online. The glow is the connection, not a phone: the game is never tied to the phone on screen (the author's 05.04 wording).",
-   "reveal": {
-    "file": "out/stages/house_exterior/color_window_amber1_word_graded.png",
-    "instead": true,
-    "parts": [
+   "play": {
+    "base": "out/stages/basement_room/color_play_night.png",
+    "pulse": [
      {
-      "box": [
-       0,
-       0,
-       0.62,
-       1
-      ],
-      "at": "05.04+0.05",
-      "dur": 0.75
+      "file": "out/stages/basement_room/color_play_night_s_teal.png",
+      "every": 1.9,
+      "first": -0.5,
+      "up": 0.18,
+      "len": 0.75,
+      "down": 0.45
      },
      {
-      "box": [
-       0.62,
-       0,
-       1,
-       1
-      ],
-      "at": "05.04+0.8",
-      "dur": 0.5
+      "file": "out/stages/basement_room/color_play_night_s_violet.png",
+      "every": 2.3,
+      "first": 0.15000000000000002,
+      "up": 0.15,
+      "len": 0.5,
+      "down": 0.5,
+      "gain": 0.9
+     },
+     {
+      "file": "out/stages/basement_room/color_play_night_s_red.png",
+      "every": 3.1,
+      "first": 1.05,
+      "up": 0.07,
+      "len": 0.28,
+      "down": 0.35,
+      "gain": 0.8
      }
     ]
    }
@@ -869,12 +987,56 @@
    "id": "v2-05-08",
    "at": "05.04@0.664",
    "line": "05.04",
+   "to": "05.04@1.192",
+   "kind": "plate",
+   "plate": "lantern/corridor",
+   "move": {
+    "push": 4.0
+   },
+   "see": "The same back in the game: the orange lamp, alone in a long dark passage.",
+   "hero": false
+  },
+  {
+   "id": "v2-05-08b",
+   "at": "05.04@1.192",
+   "line": "05.04",
    "to": "05.04@1.701",
-   "kind": "clip",
-   "see": "The original plain lobby: ten grey rows of a dot and a blank bar; one dot turns amber.",
+   "kind": "plate",
+   "plate": "lantern/meet",
+   "move": {
+    "push": 3.0
+   },
+   "see": "The crew round the plotting table; one lamp after the other burns up.",
    "hero": false,
-   "note": "No real game art. Holds into 05.05 until 'who's secretly'.",
-   "clip": "out/gfx3/v2-05-08.mp4"
+   "play": {
+    "base": "out/stages/lantern/color_meet.png",
+    "pulse": [
+     {
+      "file": "out/stages/lantern/color_meet_a.png",
+      "every": 60,
+      "first": 0.2,
+      "up": 0.1,
+      "len": 0.32,
+      "down": 0.3
+     },
+     {
+      "file": "out/stages/lantern/color_meet_c.png",
+      "every": 60,
+      "first": 0.78,
+      "up": 0.1,
+      "len": 0.3,
+      "down": 0.3
+     },
+     {
+      "file": "out/stages/lantern/color_meet_b.png",
+      "every": 60,
+      "first": 1.36,
+      "up": 0.1,
+      "len": 0.4,
+      "down": 0.3
+     }
+    ]
+   }
   },
   {
    "id": "v2-05-09",
@@ -882,12 +1044,38 @@
    "line": "05.05",
    "to": "05.05@0.525",
    "kind": "plate",
-   "plate": "game_table/shadow",
+   "plate": "lantern/suspect",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Pawns around the ring; a long wrong shadow falls from one of them.",
-   "hero": false
+   "see": "Three of them in a row; the lamp in the middle goes dark.",
+   "hero": false,
+   "play": [
+    {
+     "at": "05.05+2.80",
+     "file": "out/stages/lantern/color_suspect.png"
+    },
+    {
+     "at": "05.05+2.92",
+     "file": "out/stages/lantern/color_suspect_dark.png"
+    },
+    {
+     "at": "05.05+3.00",
+     "file": "out/stages/lantern/color_suspect_dark.png"
+    },
+    {
+     "at": "05.05+3.05",
+     "file": "out/stages/lantern/color_suspect.png"
+    },
+    {
+     "at": "05.05+3.16",
+     "file": "out/stages/lantern/color_suspect.png"
+    },
+    {
+     "at": "05.05+3.26",
+     "file": "out/stages/lantern/color_suspect_dark.png"
+    }
+   ]
   },
   {
    "id": "v2-05-10",
@@ -895,12 +1083,41 @@
    "line": "05.05",
    "to": "05.05@0.836",
    "kind": "plate",
-   "plate": "game_table/top",
+   "plate": "lantern/talk",
    "move": {
-    "drift": -2.0
+    "push": 3.0
    },
-   "see": "The table from above: the ring of pawns, the gaps between them.",
-   "hero": false
+   "see": "Three lamps in the dark, seen past the orange one: one after the other burns up as it speaks.",
+   "hero": false,
+   "play": {
+    "base": "out/stages/lantern/color_talk.png",
+    "pulse": [
+     {
+      "file": "out/stages/lantern/color_talk_a.png",
+      "every": 60,
+      "first": 0.35,
+      "up": 0.1,
+      "len": 0.4,
+      "down": 0.3
+     },
+     {
+      "file": "out/stages/lantern/color_talk_b.png",
+      "every": 60,
+      "first": 1.05,
+      "up": 0.1,
+      "len": 0.36,
+      "down": 0.3
+     },
+     {
+      "file": "out/stages/lantern/color_talk_c.png",
+      "every": 60,
+      "first": 1.72,
+      "up": 0.1,
+      "len": 0.45,
+      "down": 0.3
+     }
+    ]
+   }
   },
   {
    "id": "v2-05-11",
@@ -908,12 +1125,22 @@
    "line": "05.05",
    "to": "05.05@1.048",
    "kind": "plate",
-   "plate": "game_table/pair",
+   "plate": "lantern/close",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Two pawns face each other across the table's edge.",
-   "hero": false
+   "see": "Her lamp, close; far behind it in the dark another one comes on, blue.",
+   "hero": false,
+   "play": [
+    {
+     "t0": 0.35,
+     "file": "out/stages/lantern/color_close_alone.png"
+    },
+    {
+     "t0": 0.95,
+     "file": "out/stages/lantern/color_close.png"
+    }
+   ]
   },
   {
    "id": "v2-05-12",
@@ -921,35 +1148,59 @@
    "line": "05.06",
    "to": "05.06@1.201",
    "kind": "plate",
-   "plate": "game_table/two",
+   "plate": "lantern/two",
    "move": {
-    "push": 3
+    "push": 4.0
    },
-   "layers": [
-    {
-     "page": "table_thread",
-     "mode": "draw"
-    }
-   ],
-   "see": "The two pawns at their two places; a thin amber thread draws between them in 20 frames.",
-   "hero": false,
-   "reveal": {
-    "file": "out/stages/game_table/color_two_thread_graded.png",
-    "at": "05.06@0.0447",
-    "dur": 1.0,
-    "instead": true
-   }
+   "see": "The two face to face before the window.",
+   "hero": false
   },
   {
    "id": "v2-05-13",
    "at": "05.07",
    "line": "05.07",
    "to": "05.07@1.412",
-   "kind": "clip",
-   "see": "The blank unbranded panel of another app: an amber line leaves her lobby row and lands on her entry's dot; nothing has been written anywhere.",
+   "kind": "plate",
+   "plate": "basement_room/play_night",
+   "move": {
+    "push": 3.0
+   },
+   "see": "The same cellar: the game's colours go out, and her orange takes their place.",
    "hero": false,
-   "note": "Holds through the 1.2 s pause.",
-   "clip": "out/gfx3/v2-05-13.mp4"
+   "play": [
+    {
+     "t0": 0.0,
+     "file": "out/stages/basement_room/color_play_night_s_teal.png"
+    },
+    {
+     "t0": 0.55,
+     "file": "out/stages/basement_room/color_play_night_s_violet.png"
+    },
+    {
+     "t0": 0.8,
+     "file": "out/stages/basement_room/color_play_night_s_violet.png"
+    },
+    {
+     "t0": 1.05,
+     "file": "out/stages/basement_room/color_play_night_s_teal.png"
+    },
+    {
+     "t0": 1.3,
+     "file": "out/stages/basement_room/color_play_night_s_red.png"
+    },
+    {
+     "at": "05.07+1.45",
+     "file": "out/stages/basement_room/color_play_night.png"
+    },
+    {
+     "at": "05.07+1.78",
+     "file": "out/stages/basement_room/color_play_night.png"
+    },
+    {
+     "at": "05.07+2.10",
+     "file": "out/stages/basement_room/color_play_night_s_signal.png"
+    }
+   ]
   },
   {
    "id": "v2-06-01",
@@ -989,11 +1240,11 @@
    "line": "06.01",
    "to": "06.01@1.044",
    "kind": "plate",
-   "plate": "house_exterior/door_night",
+   "plate": "house_exterior/door_lock",
    "move": {
-    "push": 2.0
+    "push": 4.0
    },
-   "see": "The shut front door.",
+   "see": "The lock of the red door, closer.",
    "hero": false
   },
   {
@@ -1008,18 +1259,27 @@
    },
    "see": "The other family's kitchen table at night, nobody at it: a phone lying face down, a thin amber glow escaping at its edges onto the wood.",
    "hero": false,
-   "note": "'with the family': the articles arrive at the household, never with a child. Nothing on the phone is seen."
+   "note": "'with the family': the articles arrive at the household, never with a child. Nothing on the phone is seen.",
+   "play": [
+    {
+     "at": "06.02+0.48",
+     "file": "out/stages/gamer_room/color_table_dark.png"
+    },
+    {
+     "at": "06.02+0.75",
+     "file": "out/stages/gamer_room/color_table.png"
+    }
+   ]
   },
   {
    "id": "v2-06-05",
    "at": "06.03",
    "line": "06.03",
    "to": "06.03@1.137",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "read",
+   "kind": "clip",
    "see": "One article: pale marks draw under 'fifteen-year-old', 'missing' and 'Utah'; the town masked.",
-   "hero": false
+   "hero": false,
+   "clip": "out/gfx3/v2-06-05.mp4"
   },
   {
    "id": "v2-06-06",
@@ -1051,18 +1311,12 @@
    "line": "06.05",
    "to": "06.05@0.437",
    "kind": "plate",
-   "plate": "relay_void/line_1100",
+   "plate": "gamer_room/ear",
    "move": {
-    "push": 3
+    "push": 3.0
    },
-   "see": "The void: phone, headset and household phone lit, the amber line joining them; the laptop dark.",
-   "hero": false,
-   "reveal": {
-    "file": "out/stages/relay_void/color_line_1110_graded.png",
-    "wipe": true,
-    "at": "06.05@0.2467",
-    "dur": 0.9
-   }
+   "see": "The other player's mother, close from behind, the phone at her ear.",
+   "hero": false
   },
   {
    "id": "v2-06-09",
@@ -1070,18 +1324,17 @@
    "line": "06.05",
    "to": "06.05@0.587",
    "kind": "plate",
-   "plate": "relay_void/line_1110",
+   "plate": "call_room/desk_phone",
    "move": {
-    "push": 3
+    "push": 2.0
    },
-   "see": "The same frame: the laptop's pool lights; the line runs to all four.",
+   "see": "An old desk telephone; its line lamp lights.",
    "hero": false,
-   "note": "A straight cut between registered renders on 'the FBI'.",
    "reveal": {
-    "file": "out/stages/relay_void/color_line_1111_graded.png",
-    "wipe": true,
-    "at": "06.05@0.4514",
-    "dur": 0.7
+    "file": "out/stages/call_room/color_desk_phone_lit.png",
+    "wipe": false,
+    "at": "06.05+4.95",
+    "dur": 0.1
    }
   },
   {
@@ -1158,10 +1411,13 @@
    "at": "07.02",
    "line": "07.02",
    "to": "07.02@1.235",
-   "kind": "clip",
-   "see": "The lobby, every row cold: any of them.",
-   "hero": false,
-   "clip": "out/gfx3/v2-07-02.mp4"
+   "kind": "plate",
+   "plate": "lantern/close_alone",
+   "move": {
+    "push": 3.0
+   },
+   "see": "One lamp in the dark, and nobody to be seen behind it.",
+   "hero": false
   },
   {
    "id": "v2-07-03",
@@ -1182,11 +1438,11 @@
    "line": "07.03",
    "to": "07.03@0.725",
    "kind": "plate",
-   "plate": "basement_room/call",
+   "plate": "basement_room/call_lit",
    "move": {
-    "push": 2.0
+    "push": 3.0
    },
-   "see": "Her end: the small figure from behind, bowed over the phone, the amber on the edges of her hair.",
+   "see": "The girl from behind, the orange light of the call at her hands.",
    "hero": false
   },
   {
@@ -1354,11 +1610,34 @@
    "at": "08.04",
    "line": "08.04",
    "to": "08.04@0.575",
-   "kind": "clip",
-   "see": "521 small cold squares, one per day, grouped by month; the last one fills on 'seventeen now'; 521 beside it.",
+   "kind": "plate",
+   "plate": "desert_road/patrol_dusk",
+   "move": {
+    "push": 3.0
+   },
+   "see": "The patrol car at dusk from behind: a warm window, a shape under a blanket.",
    "hero": false,
-   "note": "Elapsed days since 29 May 2025, not a length of confinement.",
-   "clip": "out/gfx3/v2-08-05.mp4"
+   "play": {
+    "base": "out/stages/desert_road/color_patrol_dusk.png",
+    "pulse": [
+     {
+      "file": "out/stages/desert_road/color_patrol_dusk_red.png",
+      "every": 1.5,
+      "first": 0.2,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
+     },
+     {
+      "file": "out/stages/desert_road/color_patrol_dusk_blue.png",
+      "every": 1.5,
+      "first": 0.95,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
+     }
+    ]
+   }
   },
   {
    "id": "v2-08-06",
@@ -1366,13 +1645,12 @@
    "line": "08.04",
    "to": "08.04@1.056",
    "kind": "plate",
-   "plate": "house_exterior/wide_afternoon",
+   "plate": "safe_room/night",
    "move": {
     "push": 2.0
    },
-   "see": "The house by afternoon, wide, quiet; nobody in sight.",
-   "hero": false,
-   "note": "Nothing of the custody or the care is staged."
+   "see": "A hospital room at night: one warm lamp, a soft shadow on the curtain.",
+   "hero": false
   },
   {
    "id": "v2-08-07",
@@ -1386,7 +1664,28 @@
    },
    "see": "Close on a patrol vehicle's dark light bar against the late sky.",
    "hero": false,
-   "note": "Nothing about where he was before the stop is staged (the author's 08.05 wording)."
+   "note": "Nothing about where he was before the stop is staged (the author's 08.05 wording).",
+   "play": {
+    "base": "out/stages/desert_road/color_stop_bar.png",
+    "pulse": [
+     {
+      "file": "out/stages/desert_road/color_stop_bar_red.png",
+      "every": 1.5,
+      "first": 0.35,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
+     },
+     {
+      "file": "out/stages/desert_road/color_stop_bar_blue.png",
+      "every": 1.5,
+      "first": 1.1,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
+     }
+    ]
+   }
   },
   {
    "id": "v2-08-08",
@@ -1398,41 +1697,27 @@
    "move": {
     "push": 2.0
    },
-   "layers": [
-    {
-     "page": "type",
-     "mode": "word",
-     "params": {
-      "w": "ONTARIO, OREGON",
-      "pos": "c"
-     }
-    }
-   ],
    "see": "The traffic stop on a wide road at the edge of a town: a pickup pulled onto the shoulder, a patrol vehicle behind it, nobody visible.",
    "hero": false,
    "note": "The place rises with the shot, as it is spoken. No mileage on screen.",
-   "reveal": {
-    "file": "out/stages/desert_road/color_stop_word_graded.png",
-    "dur": 0.6,
-    "instead": true,
-    "parts": [
+   "play": {
+    "base": "out/stages/desert_road/color_stop.png",
+    "pulse": [
      {
-      "box": [
-       0,
-       0,
-       0.567,
-       1
-      ],
-      "at": "08.05+3.72"
+      "file": "out/stages/desert_road/color_stop_red.png",
+      "every": 1.5,
+      "first": 0.1,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
      },
      {
-      "box": [
-       0.567,
-       0,
-       1,
-       1
-      ],
-      "at": "08.05+4.64"
+      "file": "out/stages/desert_road/color_stop_blue.png",
+      "every": 1.5,
+      "first": 0.85,
+      "up": 0.12,
+      "len": 0.12,
+      "down": 0.42
      }
     ]
    }
@@ -1511,45 +1796,44 @@
    "at": "09.02",
    "line": "09.02",
    "to": "09.02@0.602",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "one",
-   "see": "One article alone.",
-   "hero": false
-  },
-  {
-   "id": "v2-09-03",
-   "at": "09.02@0.602",
-   "line": "09.02",
-   "to": "09.02@1.069",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "share",
-   "see": "Cold lines go out from it to many small points across the ground.",
-   "hero": false
+   "kind": "clip",
+   "see": "The night full of lit windows; a cold light goes from window to window, people passing a story on; far away one lights up in orange.",
+   "hero": false,
+   "note": "One take through 'reached the family'.",
+   "clip": "out/gfx3/v2-09-02.mp4"
   },
   {
    "id": "v2-09-04",
-   "at": "09.03",
+   "at": "09.03@0.523",
    "line": "09.03",
    "to": "09.03@1.088",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "reach",
-   "see": "One of the lines turns amber and runs to one point; the others stay cold. The point is a plain cold-white mark for a household, never a person or an avatar.",
+   "kind": "plate",
+   "plate": "gamer_room/table",
+   "move": {
+    "push": 3.0
+   },
+   "see": "The phone on the other family's table, glowing.",
    "hero": false,
-   "note": "'reached the family of a young player'."
+   "play": [
+    {
+     "t0": 0.35,
+     "file": "out/stages/gamer_room/color_table_dark.png"
+    },
+    {
+     "t0": 0.65,
+     "file": "out/stages/gamer_room/color_table.png"
+    }
+   ]
   },
   {
    "id": "v2-09-05",
    "at": "09.04",
    "line": "09.04",
    "to": "09.04@1.064",
-   "kind": "gfx",
-   "gfx": "articles",
-   "mode": "sender",
+   "kind": "clip",
    "see": "The amber line traced back from that point to its source: her amber dot; the dateline reads OCTOBER 2026.",
-   "hero": true
+   "hero": true,
+   "clip": "out/gfx3/v2-09-05.mp4"
   },
   {
    "id": "v2-09-06",
@@ -1565,11 +1849,37 @@
   }
  ],
  "missing": [
-  "v2-02-02: no frame for lake_town/window_night",
+  "v2-01-02: no frame for basement_room/play_night",
+  "v2-01-02b: no frame for lantern/two",
+  "v2-01-05: no frame for basement_room/call_lit",
+  "v2-01-07: no frame for lantern/window",
+  "v2-01-08: no frame for call_room/blinds",
+  "v2-02-03: no frame for girl_room/wide_night",
+  "v2-02-06: no frame for tower/night",
   "v2-02-09: no frame for lake_town/driveway_dawn_car0",
-  "v2-02-10: no frame for lake_town/driveway_dawn_car1",
-  "v2-02-11: no frame for lake_town/drone_dawn",
-  "v2-04-05: no frame for lake_town/vigil_night",
-  "v2-06-11: no clip out/gfx3/v2-06-11.mp4"
+  "v2-03-01: no frame for evidence_table/page_near_head",
+  "v2-03-08: no frame for house_exterior/door_lock",
+  "v2-04-01: no frame for lake_town/year_aug",
+  "v2-04-02: no frame for evidence_table/page_near_para",
+  "v2-04-03b: no clip out/gfx3/v2-04-03b.mp4",
+  "v2-04-04: no frame for lake_town/year_may",
+  "v2-04-06: no frame for girl_room/wide_night_off",
+  "v2-05-02: no frame for basement_room/phone_low",
+  "v2-05-07: no frame for basement_room/play_night",
+  "v2-05-08: no frame for lantern/corridor",
+  "v2-05-08b: no frame for lantern/meet",
+  "v2-05-09: no frame for lantern/suspect",
+  "v2-05-10: no frame for lantern/talk",
+  "v2-05-11: no frame for lantern/close",
+  "v2-05-12: no frame for lantern/two",
+  "v2-05-13: no frame for basement_room/play_night",
+  "v2-06-03: no frame for house_exterior/door_lock",
+  "v2-06-08: no frame for gamer_room/ear",
+  "v2-07-02: no frame for lantern/close_alone",
+  "v2-07-04: no frame for basement_room/call_lit",
+  "v2-08-05: no frame for desert_road/patrol_dusk",
+  "v2-08-06: no frame for safe_room/night",
+  "v2-09-02: no clip out/gfx3/v2-09-02.mp4",
+  "v2-09-05: no clip out/gfx3/v2-09-05.mp4"
  ]
 }
