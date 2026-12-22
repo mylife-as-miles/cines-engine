@@ -117,7 +117,7 @@ class Town:
             while zg + H + rise > lim and floors > 1: floors -= 1; H -= 2.75
             if zg + H + rise > lim: return False
         s.box(x, y, W, L, zg + H + .25 * rise); r = np.array([math.cos(yaw), math.sin(yaw), 0]); n = np.array([r[1], -r[0], 0]); c = np.array([x, y, zg]); at = lambda u, v, z: c + r * u - n * v + np.array([0, 0, z]); sd = rs.uniform(0, 90)
-        col = s.look["wall"][tile] * rs.uniform(.7, 1.1) if col is None else col; rc = np.array([.055, .046, .050]) * rs.uniform(.7, 1.3) * np.array([rs.uniform(.9, 1.25), 1, rs.uniform(.85, 1.15)]); h, b = W / 2, -5.0; k = (0, sd, W, H)
+        dark = rs.uniform(.7, 1.1) if tile != KITCHEN else .55; col = s.look["wall"][tile] * dark; rc = np.array([.055, .046, .050]) * rs.uniform(.7, 1.3) * np.array([rs.uniform(.9, 1.25), 1, rs.uniform(.85, 1.15)]); h, b = W / 2, -5.0; k = (0, sd, W, H)
         cols = max(1, int((W - 1.0) / 2.35)); step = 2.35 if cols > 1 else 1; first = h - (cols - 1) * step / 2 + (rs.uniform(-.25, .25) if dx is None else dx)
         if lit is not None: first = lit[0][0] + h; cols = 1
         while lit is not None and first - 2.35 > .85: first -= 2.35
@@ -148,7 +148,7 @@ class Town:
             cells = [(i, j) for j in range(fl) for i in range(cols)]; p = np.array([1 + 2.2 * j for i, j in cells], float); m = min(len(cells), 1 + (rs.uniform() < .7) + (rs.uniform() < .4) + (s.mode == "b" and rs.uniform() < .7) + (cols * fl > 9) * rs.randint(3, 9)); pick = [cells[i] for i in rs.choice(len(cells), m, replace=False, p=p / p.sum())]
             lit = [(first - h + i * step, 1.62 + 2.75 * j) for i, j in pick]
         for i, (u, z) in enumerate(lit):
-            g = gain if gain is not None else math.exp(rs.normal(-1.15, 1.0)); s.W.append((*at(u, 0, z), yaw, tile if i == 0 or W < 11 else 12 + rs.randint(16), min(g * (1 if gain is not None else s.lamps), 2.2), 0, 1 if rs.uniform() < .5 or gain else -1, 0, 1, zg))
+            g = gain if gain is not None else math.exp(rs.normal(-1.15, 1.0)); s.W.append((*at(u, 0, z), yaw, tile if i == 0 or W < 11 else 12 + rs.randint(16), min(g * (1 if gain is not None else s.lamps), 2.2), 0, 1 if rs.uniform() < .5 or gain else -1, 0, dark, zg))
         return True
 
     def fill(s):
@@ -218,10 +218,11 @@ def passing_on(town, look_from, rs):
     while line:
         line.sort(); t, i = line.pop(0)
         for _ in range(3 if i == a else rs.choice([1, 2, 3, 4], p=[.22, .38, .28, .12])):
-            u = t + (rs.uniform(.45, 1.05) if t < 3 else rs.uniform(.23, .88) if t < 5 else rs.uniform(.4, 1.5)); v = see[int(np.argmin(np.abs(T0 - u)))] & (on > 90)
+            u = t + (rs.uniform(.45, 1.05) if t < 3 else rs.uniform(.25, .90) if t < 3.8 else rs.uniform(.40, 1.45) if t < 5 else rs.uniform(.6, 2.0)); v = see[int(np.argmin(np.abs(T0 - u)))] & (on > 90)
             if u > 8.6 or not v.any(): continue
             c = np.nonzero(v)[0]; d = np.linalg.norm(P[c] - P[i], axis=1); w = np.exp(-d / (rs.choice([10, 24, 80], p=[.55, .33, .12]) if i != a else 22)) + 1e-9; j = int(c[rs.choice(len(c), p=w / w.sum())]); on[j] = u; line.append((u, j))
     for k, (dx, dy) in enumerate(AROUND): on[near(KIT + (dx, dy))] = 4.9 + .55 * k
+    for i in np.nonzero((np.linalg.norm(P[:, :2] - KIT, axis=1) < 24) & (on > 90))[0]: on[i] = rs.uniform(4.4, 6.8) if i != kit else 99
     print("cold windows at 2, 3, 4, 5, 6, 7 s:", [int((on < t).sum()) for t in (2, 3, 4, 5, 6, 7)], flush=True); return on, a, kit
 
 
@@ -246,7 +247,7 @@ class Night:
             if "tint" in s.p[k]: s.p[k]["tint"].value = [tuple(map(float, v)) for v in np.concatenate([look["tint"], np.ones((3, 3))])[:, :3]]
         s.seed = 0; s.rnd = np.random.RandomState(9).uniform(0, 1, (len(W), 4))
         s.far_ = np.clip((np.hypot(W[:, 0] - EB[0], W[:, 1] - EB[1]) - 40) / 200, 0, 1)
-        s.hush = np.where(np.hypot(W[:, 0], W[:, 1]) < 26, .45, 1.0)          # beside her window the others stay low
+        q = (0, 0) if mode == "a" else KIT; s.hush = np.where(np.hypot(W[:, 0] - q[0], W[:, 1] - q[1]) < (26 if mode == "a" else 45), .45 if mode == "a" else .3, 1.0)      # beside the window that counts the others stay low
         if mode == "a":
             rd = lambda n: cv2.imread(str(TOWN / n))[..., ::-1]; f = lambda a, wd: g.tex(a.astype(np.float32), "f4"); h2 = unprint(rd("color_year_dec_graded.png"), g.w, g.h); s.p2 = f(h2, 0); near, m1 = close_up(rd("color_year_dec_window_graded.png"), unprint(rd("color_year_dec_window_graded.png"), g.w, g.h), h2); s.p1 = f(near, 0)
             mt = np.zeros((1080, 1920), np.uint8); cv2.fillPoly(mt, [np.array([(132, 1012), (132, 790), (84, 778), (152, 710), (306, 610), (476, 652), (640, 500), (708, 490), (830, 404), (968, 464), (1304, 430), (1304, 368), (1362, 364), (1364, 424), (1464, 417), (1490, 598), (1526, 612), (1524, 640), (1458, 652), (1456, 930), (1506, 980), (1500, 1012)], np.int32)], 255, cv2.LINE_AA)
@@ -264,8 +265,8 @@ class Night:
         W = s.base.copy(); r = s.rnd
         if s.mode == "a": W[:, 5] *= (1 + 4.2 * ss(25, 220, far(t))) * s.hush; return W
         on = s.on; u = t - on; lit = np.where(u > 0, np.minimum(1, u / .07), 0) * (1 + .25 * np.exp(-np.maximum(u, 0) * 5)); page = .86 + .14 * np.sin(np.floor(np.maximum(u, 0) * (1.2 + 1.6 * r[:, 0]) + r[:, 1] * 7) * 12.9898 + r[:, 2] * 40); done = 1 - np.clip((u - 3.4 - 5 * r[:, 3]) / .15, 0, 1) * (r[:, 0] < .6)
-        W[:, 5] = np.minimum(W[:, 5] * .70, .55) * (r[:, 2] > .18) * (1 - .55 * (u > 0)); W[:, 6] = lit * page * done * (.50 + .95 * r[:, 1] ** 1.5) * (1 + .9 * s.far_); W[s.first, 6] = lit[s.first] * page[s.first] * .85
-        k = s.kit; v = cl((t - 7.35) / .08) * (.45 + .55 * ss(7.6, 8.66, t)); W[k, 5] = 0; W[k, 6] = v * 1.15; W[k, 8] = 1; return W
+        W[:, 5] = np.minimum(W[:, 5] * .70, .55) * s.hush * (r[:, 2] > .18) * (1 - .55 * (u > 0)); W[:, 6] = lit * page * done * (.50 + .95 * r[:, 1] ** 1.5) * (1 + .9 * s.far_); W[s.first, 6] = lit[s.first] * page[s.first] * .85
+        k = s.kit; v = cl((t - 7.35) / .08) * (.45 + .55 * ss(7.6, 8.66, t)); W[k, 5] = v * .34; W[k, 6] = v * .42; W[k, 8] = 1; return W
 
     def camera(s, t):
         asp = s.g.w / s.g.h

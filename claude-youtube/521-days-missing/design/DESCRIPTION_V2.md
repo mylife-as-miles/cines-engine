@@ -14,8 +14,8 @@ The man charged in this case is presumed innocent unless proven guilty.
 CHAPTERS
 0:00 The call
 0:30 Goodnight
-2:25 The articles
-3:39 November first
+2:28 The articles
+3:42 November first
 
 THE FBI IS STILL ASKING FOR INFORMATION
 If you or your child had contact with Adam Hunter Harmel, the FBI in Salt Lake City wants to hear from you:

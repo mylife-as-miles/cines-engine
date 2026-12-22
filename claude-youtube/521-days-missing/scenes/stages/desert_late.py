@@ -44,8 +44,8 @@ DUSK = dict(
     stars=0.35, stars_from=(0.16, 0.45),
     dome=((0.044, 0.080, 0.190), (0.120, 0.095, 0.165), (0.014, 0.012, 0.014)))
 # the gains of the groups, by camera: the sky, the cars' own lamps, each half of the light bar
-GAIN = {"late_response": dict(sky=1.0, lamps=1.0, red=1.0, blue=1.0), "late_stop": dict(sky=1.0, lamps=1.0, red=1.0, blue=1.0),
-        "late_bar": dict(sky=1.0, lamps=1.0, red=1.0, blue=1.0)}
+GAIN = {"late_response": dict(sky=1.0, lamps=1.0, red=1.0, blue=1.0), "late_stop": dict(sky=1.0, lamps=1.0, red=1.5, blue=1.5),
+        "late_bar": dict(sky=1.15, lamps=1.0, red=0.7, blue=0.34)}
 BLOOM = ((5, 0.05), (22, 0.05), (90, 0.045), (260, 0.02))
 
 
@@ -59,7 +59,7 @@ def _child(o, h):
 def beacons(h):
     """Each half of the bar throws a wide soft beam behind the car and one to its side, and its lens lights what is near."""
     at = {k: cars.REG[h.name]["lights"][f"bar_{k}"].location.copy() for k in ("red", "blue")}
-    for g, rgb, sy, w, near in (("red", RED, 1, 430.0, 46.0), ("blue", BLUE, -1, 2300.0, 190.0)):
+    for g, rgb, sy, w, near in (("red", RED, 1, 2000.0, 150.0), ("blue", BLUE, -1, 12000.0, 800.0)):
         x, z = at[g].x - 0.2, at[g].z
         for k, (loc, d, cone, f) in enumerate((((x - 0.12, sy * 0.40, z), (-1.0, sy * 0.60, -0.13), 150.0, 1.0), ((x, sy * 0.74, z), (-0.05, sy, -0.12), 140.0, 0.75),
                                                ((x + 0.12, sy * 0.40, z), (1.0, sy * 0.35, -0.10), 140.0, 0.8))):
@@ -91,8 +91,8 @@ def apply(name):
         cars.show(h, True)
         cars.place(h, x, y, hd, road.st.terrain_z)
         going = name == "late_response"
-        on = dict(head=26.0, tail=5.0, beam=26000.0, tailglow=70.0) if going else dict(head=0.0 if key == "suv_s" else 14.0, tail=3.0, beam=0.0 if key == "suv_s" else 9000.0, tailglow=30.0)
-        cars.set_lamps(h, bar=dict(red=9.0, blue=9.0) if key.startswith("patrol") else None, **on)
+        on = dict(head=26.0, tail=0.75, beam=26000.0, tailglow=22.0) if going else dict(head=0.0 if key == "suv_s" else 14.0, tail=0.6, beam=0.0 if key == "suv_s" else 9000.0, tailglow=10.0)
+        cars.set_lamps(h, bar=dict(red=4.0, blue=8.0) if key.startswith("patrol") else None, **on)
         for o in cars._children(h):
             m = o.active_material.name if getattr(o, "active_material", None) else ""
             if m.startswith("led red"):

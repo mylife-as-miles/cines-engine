@@ -3,12 +3,12 @@
  "about": "The V2 script's sound (design/script/v2, design/SHOTPLAN_V2.md 'Sound the picture needs'). Same language and levels as cues.json. One air for each stretch of story, not one per shot. The places that the film comes to for the first time have their own quiet air (22 Dec 2026): her house in August, under snow and at the first light of May; the car at night; the freighter of the crew; the hospital room. No call, message, siren, drone or door sounds, and nothing from the real game.",
  "mix": {
   "narration_lufs": -18.0,
-  "score_gain_db": 8.5,
-  "duck_db": 16.5,
-  "duck_down_s": 0.8,
-  "duck_up_s": 1.2,
+  "score_gain_db": 4.5,
+  "duck_db": 9.0,
+  "duck_down_s": 0.35,
+  "duck_up_s": 0.5,
   "lookahead_s": 0.25,
-  "merge_gap_s": 0.8,
+  "merge_gap_s": 0.6,
   "bed_duck_db": 3.0,
   "bed_xfade_s": 0.4,
   "loop_xfade_s": 2.0,
@@ -17,8 +17,8 @@
   "tp_max_wav": -2.0,
   "tp_max_aac": -1.5,
   "end_fade_s": 0.0,
-  "note": "The last film's accepted v3.7 settings (tools/v3_7/make_cut_v3_7.py, cut_v3_7.json sound.v35): the score raised 8.5 dB and ducked 16.5 dB under the voice, 0.8 s down and 1.2 s up, so it sits about 8 dB lower under a line than between lines and moves slowly; beds 3 dB under the voice; no digital silence anywhere (the author's no_digital). The film ends on the last note's own decay, so no end fade.",
-  "note_v2": "22 Dec 2026: measured on the film that the author gave as the model: music 2 to 3 dB under or over the voice in the pauses, about 15 dB under it between words."
+  "note": "The last film's accepted levels were the start (score +8.5 dB, ducked 16.5 dB, 0.8 s down, 1.2 s up); from 22 Dec 2026 the music is heard in the pauses, see note_v2. Beds 3 dB under the voice; no digital silence anywhere. The film ends on the last note's own decay, so no end fade.",
+  "note_v2": "22 Dec 2026: measured on the film that the author gave as the model: music 2 to 3 dB under or over the voice in the pauses, about 15 dB under it between words. Here: about 6 dB under the voice in a pause of 0.6 s or more, about 15 dB under it while someone speaks; shorter pauses do not move it."
  },
  "bed_mode": "script",
  "stage_beds": {

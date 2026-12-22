@@ -74,11 +74,11 @@ other. Text, dates, facts and masks come only from `gfx/data/articles.json`. Nam
   often she had the phone to herself."**: a plain phone at the centre of dozens of bright coloured fibres, each running
   off to someone (a distant coloured light). Bundle by bundle they go dark and slacken, until one thin thread is left,
   flickering. No hands, no figure.
-- **v2-05-08 (4.2 s), "In October 2026, she was online, playing Among Us. It's a game where a crew tries to figure out
-  who's secretly working against them. To do that, players can talk to each other, even if they've never met."**: a ring
-  of glossy coloured tokens (plain rounded pawns: not the game's characters, shapes or art) floating in a violet-teal
-  starfield; talk is light jumping between them; one token turns and its back is dark; one carries the signal colour as a
-  small light inside it.
+- **v2-05-08 to v2-05-12, "In October 2026, she was online, playing Among Us. It's a game where a crew tries to figure
+  out who's secretly working against them. To do that, players can talk to each other, even if they've never met."**: no
+  graphic any more. The film's own game world tells it: a night freighter and its crew, a caged ship's lamp where each
+  head would be (`scenes/stages/lantern.py`, REAL_PLACES.md). The real game is only ever shown from the author's own
+  screen recording.
 - **v2-05-13 (4.1 s), "Their conversation continued on a different app."**: a seam opens in the violet world
   (Cinetic `fx.split`) and the orange thread passes through into a teal one made of glass panels and rounded bubbles with
   no words in them.

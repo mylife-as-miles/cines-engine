@@ -269,7 +269,7 @@ def build():
     """Over the finished room. Returns (the night's own things, what they stand in for, the far lights)."""
     materials()
     bed = cover()
-    things = [bed, throw(bed), *pillows(bed), *jumper(), dust()]
+    things = [bed, *pillows(bed), *jumper(), dust()]          # without `throw`: gathered this tightly its knit stood up in spikes
     far = far_lights()
     gone = [o for o in bpy.data.objects if o.name in HIDDEN or o.name.startswith("fairy")]
     return things + far, gone, far

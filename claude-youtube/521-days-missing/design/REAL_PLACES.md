@@ -23,7 +23,7 @@ instead and what changes here.
 ## Rules for every picture made from now on
 
 - No object standing upright on a shining floor, no void, no backlit "hero" product, no floating things.
-- No standing letters in the new pictures. (The dates that already stand on walls and roads stay.)
+- No standing letters anywhere: chapter names and dates are small, quiet type in a dark part of the picture.
 - One practical light source in the frame or just outside it, a second cooler light from a window or the sky.
 - A phone is a thing somebody used: it lies on something, a little askew, with smudges and a scratched frame. No brand, no
   icons, no text on its screen. Her signal stays the only deep orange (linear 1.0, 0.30, 0.03).
@@ -48,6 +48,9 @@ instead and what changes here.
 | v2-01-02, 05-07, 05-13 | the game on a blank screen, the chat bubble | the cellar at night from behind: the light of a game we do not see runs over the wall; at the end her orange takes its place |
 | v2-01-02b, 01-07, 05-08 to 05-12, 07-02 | stone board pieces | the film's own game world: a night freighter, its crew with ship's lamps for heads (scenes/stages/lantern.py, design/DECISIONS.md "The game") |
 | v2-05-05 | a Wi-Fi sign on a phone | the low window of the cellar, orange behind it; the light goes out |
+| v2-08-01, 08-02 | a printed map with a thread between two pins | one flight at night over the dark country: a single orange light crosses it and comes to rest at a small town; the other towns are faint gold (no road, no route, no words) |
+| v2-08-03, 08-07, 08-08 | patrol cars and a traffic stop in bright afternoon | the same road after sunset on 1 November: a last red line, the cars' own lamps, red and blue light turning over the car and the asphalt (scenes/stages/desert_late.py) |
+| v2-01-03, 02-01, 05-01, 07-01, 08-09 | big solid letters standing on the road, in the grass and on the walls | the plain picture, and the small quiet type that the author approved on the last film (tools/type.html) |
 
 ## Serious (the author, 22 Dec 2026: "Notice it's serious...")
 
