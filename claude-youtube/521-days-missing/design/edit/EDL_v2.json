@@ -274,33 +274,25 @@
     "kind": "plate",
     "image": "out/stages/call_room/color_over.png",
     "move": {
-     "push": 3.0
+     "push": 4.5,
+     "drift": 1.2
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.01605,
+     1.06177
     ],
     "c0": [
-     0.5,
+     0.49409,
      0.5
     ],
     "c1": [
-     0.5,
+     0.50591,
      0.5
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": 3,
-     "dolly": 5,
-     "hold": [
-      0.47,
-      0.6
-     ]
-    },
-    "depth": "out/stages/call_room/over.depth.json",
     "tone": {
      "ev": -0.1,
      "out": -1.45,
@@ -2800,19 +2792,20 @@
     "kind": "plate",
     "image": "out/stages/basement_room/color_phone_low.png",
     "move": {
-     "push": 3.0
+     "push": 4,
+     "drift": 1.0
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.01404,
+     1.0546
     ],
     "c0": [
-     0.5,
-     0.5
+     0.49507,
+     0.50692
     ],
     "c1": [
-     0.5,
-     0.5
+     0.50493,
+     0.50692
     ],
     "size": [
      1920,
@@ -2834,18 +2827,27 @@
    "frames": 50,
    "duration": 2.0833,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/tower/color_head.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for tower/head",
-    "slate": "v2-05-03"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2865,19 +2867,19 @@
     "kind": "plate",
     "image": "out/stages/basement_room/color_phone_low.png",
     "move": {
-     "push": 3.0
+     "push": 5.5
     },
     "zoom": [
      1.004,
-     1.03412
+     1.05922
     ],
     "c0": [
-     0.5,
-     0.5
+     0.49801,
+     0.50199
     ],
     "c1": [
-     0.5,
-     0.5
+     0.49801,
+     0.50199
     ],
     "size": [
      1920,
@@ -3197,19 +3199,19 @@
     "kind": "plate",
     "image": "out/stages/lantern/color_meet.png",
     "move": {
-     "push": 3.0
+     "push": 5
     },
     "zoom": [
      1.004,
-     1.03412
+     1.0542
     ],
     "c0": [
-     0.5,
-     0.5
+     0.50199,
+     0.49801
     ],
     "c1": [
-     0.5,
-     0.5
+     0.50199,
+     0.49801
     ],
     "size": [
      1920,
@@ -3244,17 +3246,6 @@
       }
      ]
     },
-    "cam": {
-     "arc": 3,
-     "dolly": 5,
-     "hold": [
-      0.52,
-      0.42
-     ],
-     "depth": 3.9,
-     "near": 6.0
-    },
-    "depth": "out/stages/lantern/meet.depth.json",
     "tone": {
      "ev": 0.2,
      "gamma": 1.12
@@ -3278,18 +3269,19 @@
     "kind": "plate",
     "image": "out/stages/lantern/color_suspect.png",
     "move": {
-     "push": 3.0
+     "push": 5,
+     "drift": -1.5
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.01906,
+     1.07001
     ],
     "c0": [
-     0.5,
+     0.50736,
      0.5
     ],
     "c1": [
-     0.5,
+     0.49264,
      0.5
     ],
     "size": [
@@ -3346,19 +3338,20 @@
     "kind": "plate",
     "image": "out/stages/lantern/color_talk.png",
     "move": {
-     "push": 3.0
+     "push": 4.5,
+     "drift": 1.5
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.01906,
+     1.06492
     ],
     "c0": [
-     0.5,
-     0.5
+     0.50264,
+     0.49065
     ],
     "c1": [
-     0.5,
-     0.5
+     0.51736,
+     0.49065
     ],
     "size": [
      1920,
@@ -3412,19 +3405,20 @@
     "kind": "plate",
     "image": "out/stages/lantern/color_close_alone.png",
     "move": {
-     "push": 3.0
+     "push": 5,
+     "drift": 1.5
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.01906,
+     1.07001
     ],
     "c0": [
-     0.5,
-     0.5
+     0.50935,
+     0.49065
     ],
     "c1": [
-     0.5,
-     0.5
+     0.52407,
+     0.49065
     ],
     "size": [
      1920,
@@ -3655,7 +3649,7 @@
    "duration": 2.0417,
    "source": {
     "kind": "plate",
-    "image": "out/stages/house_exterior/final_wide_amber1.png",
+    "image": "out/stages/house_exterior/color_wide_amber1.png",
     "move": {
      "push": 2.0
     },
@@ -3672,9 +3666,21 @@
      0.5
     ],
     "size": [
-     1280,
-     720
+     1920,
+     1080
     ],
+    "cam": {
+     "arc": 0.5,
+     "dolly": 2.5,
+     "hold": [
+      0.42,
+      0.62
+     ],
+     "near": 12,
+     "wires": 4,
+     "frame": 15.4
+    },
+    "depth": "out/stages/house_exterior/wide_amber1.depth.json",
     "tone": {
      "ev": -0.55,
      "out": -0.8,
@@ -4275,19 +4281,20 @@
     "kind": "plate",
     "image": "out/stages/lantern/color_close_alone.png",
     "move": {
-     "push": 3.0
+     "push": 4.5,
+     "drift": 1.5
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.01906,
+     1.06492
     ],
     "c0": [
-     0.5,
-     0.5
+     0.50935,
+     0.49065
     ],
     "c1": [
-     0.5,
-     0.5
+     0.52407,
+     0.49065
     ],
     "size": [
      1920,
@@ -4627,33 +4634,25 @@
     "kind": "plate",
     "image": "out/stages/call_room/color_over.png",
     "move": {
-     "push": 2.0
+     "push": 6,
+     "drift": -1.0
     },
     "zoom": [
-     1.004,
-     1.02408
+     1.01404,
+     1.07488
     ],
     "c0": [
-     0.5,
+     0.49308,
      0.5
     ],
     "c1": [
-     0.5,
+     0.48322,
      0.5
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": 3,
-     "dolly": 5,
-     "hold": [
-      0.47,
-      0.6
-     ]
-    },
-    "depth": "out/stages/call_room/over.depth.json",
     "tone": {
      "ev": -0.1,
      "out": -1.45,
@@ -5786,13 +5785,7 @@
   }
  ],
  "warnings": [
-  "v2-05-03: MISSING no frame for tower/head (a dark slate with its id)",
-  "v2-05-09: no depth for out/stages/lantern/color_suspect.png yet (a flat push stands in)",
-  "v2-05-10: no depth for out/stages/lantern/color_talk.png yet (a flat push stands in)",
-  "v2-05-11: no depth for out/stages/lantern/color_close_alone.png yet (a flat push stands in)",
-  "v2-06-02: no depth for out/stages/house_exterior/final_wide_amber1.png yet (a flat push stands in)",
   "v2-06-08: MISSING no frame for gamer_room/ear (a dark slate with its id)",
-  "v2-07-02: no depth for out/stages/lantern/color_close_alone.png yet (a flat push stands in)",
   "v2-07-05: MISSING no frame for call_room/listen (a dark slate with its id)",
   "v2-07-07: no depth for out/stages/desert_road/final_night_away.png yet (a flat push stands in)",
   "v2-08-03: 3 light state(s) not there yet (out/stages/desert_road/color_late_response.png): the plain plate stands in",

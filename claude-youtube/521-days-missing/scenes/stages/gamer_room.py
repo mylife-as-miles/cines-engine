@@ -146,6 +146,7 @@ def lights():
         st.link_light("h_hand", [o for o in folk_ if "body" in o.name.lower()])
         for n in ("h_lamp", "h_top"):            # the parent's shadow on the wall read as a second person in the hall
             st.no_shadow_from(n, folk_)
+    er.lights()
     # the lamp's light come back off the opposite wall, on the pegs only
     st.area("h_pegs", (0.40, 0.75, 1.55), (0.3, 0.9), 1.0, (1.0, 0.80, 0.56), 120, aim=(st.HAL["x0"], 0.42, 0.95))
     st.link_light("h_pegs", [o for o in st.ZONES["hall"] if o.name.startswith(("h_jacket", "h_scarf", "h_bag", "h_peg", "h_rail")) and o.type in ("MESH", "CURVE")])
@@ -240,10 +241,15 @@ def apply_camera(name):
         sc.camera.data.clip_start, sc.camera.data.clip_end = 0.03, 60.0
     for z, obs in st.ZONES.items():
         for o in obs:
-            _show(o, z == cfg["zone"])
+            _show(o, z == cfg["zone"] or z in cfg.get("also", ()))
     for key, c in _CAST.items():
         for o in c["objects"]:
             o.hide_render = cfg["who"] != key
+    er.apply(name == "ear")                             # the standing parent's close grip, place and hair, for that camera only
+    if name == "ear" and er._S:
+        for o in er._S["props"]:                        # the wide picture's phone
+            o.hide_render = True
+        bpy.data.objects["fx_ear"].location = er.grip()
     for o in st.ZONES["kitchen"]:                      # things that are on the table in one shot only
         if o.name.startswith("k_phone"):
             _show(o, name == "table")
@@ -379,6 +385,7 @@ def build(cast=True):
         pr.hall_things()
         bpy.data.objects["h_lamp_shade"].visible_shadow = False
         sk.haze((1.28, 6.6, 2.4), (-0.15, 0.05, 1.2), HAZE["hall"][0], colour=HAZE["hall"][1]).name = "h_haze"
+    er.build(_CAST["stand"]["objects"] if "stand" in _CAST else [])
     with st.zone("den"):
         st.den_shell()
         st.desk()
@@ -391,7 +398,7 @@ def build(cast=True):
             b = st.span(f"d_gobo{i}", xs, (-2.91, -2.90), (0.0, 2.43), st.M["plastic_black"])
             b.visible_camera = b.visible_glossy = False
         sk.haze((3.4, 4.7, 2.4), (0.0, -1.3, 1.2), HAZE["den"][0], colour=HAZE["den"][1]).name = "d_haze"
-    for n, p in {"fx_hair": (0.12, 0.02, 1.0), "fx_phone": (PHONE_DOWN[0], PHONE_DOWN[1], TABLE[1][2] + 0.01), "fx_stand": (-0.05, 0.10, 1.4)}.items():
+    for n, p in {"fx_hair": (0.12, 0.02, 1.0), "fx_phone": (PHONE_DOWN[0], PHONE_DOWN[1], TABLE[1][2] + 0.01), "fx_stand": (-0.05, 0.10, 1.4), "fx_ear": (-0.10, -1.26, 1.55)}.items():
         e = bpy.data.objects.new(n, None)
         bpy.context.scene.collection.objects.link(e)
         e.location = p

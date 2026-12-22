@@ -123,10 +123,15 @@
    "kind": "plate",
    "plate": "call_room/over",
    "move": {
-    "push": 3.0
+    "push": 4.5,
+    "drift": 1.2
    },
    "see": "Over the agent's shoulder: a blank screen glowing in her orange. The call.",
-   "hero": false
+   "hero": false,
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-01-05",
@@ -827,10 +832,15 @@
    "kind": "plate",
    "plate": "basement_room/phone_low",
    "move": {
-    "push": 3.0
+    "push": 4,
+    "drift": 1.0
    },
    "see": "The other phone on the blanket, seen from low down, dark.",
-   "hero": false
+   "hero": false,
+   "c": [
+    0.5,
+    0.6
+   ]
   },
   {
    "id": "v2-05-03",
@@ -853,7 +863,7 @@
    "kind": "plate",
    "plate": "basement_room/phone_low",
    "move": {
-    "push": 3.0
+    "push": 5.5
    },
    "see": "The other phone from low down: it lights up in her orange. Wi-Fi.",
    "hero": false,
@@ -862,7 +872,11 @@
     "wipe": false,
     "at": "05.02+3.46",
     "dur": 0.3
-   }
+   },
+   "c": [
+    0.45,
+    0.62
+   ]
   },
   {
    "id": "v2-05-05",
@@ -965,7 +979,7 @@
    "kind": "plate",
    "plate": "lantern/meet",
    "move": {
-    "push": 3.0
+    "push": 5
    },
    "see": "The crew round the plotting table; one lamp after the other burns up.",
    "hero": false,
@@ -997,7 +1011,11 @@
       "down": 0.3
      }
     ]
-   }
+   },
+   "c": [
+    0.52,
+    0.45
+   ]
   },
   {
    "id": "v2-05-09",
@@ -1007,7 +1025,8 @@
    "kind": "plate",
    "plate": "lantern/suspect",
    "move": {
-    "push": 3.0
+    "push": 5,
+    "drift": -1.5
    },
    "see": "Three of them in a row; the lamp in the middle goes dark.",
    "hero": false,
@@ -1036,6 +1055,10 @@
      "at": "05.05+3.26",
      "file": "out/stages/lantern/color_suspect_dark.png"
     }
+   ],
+   "c": [
+    0.5,
+    0.5
    ]
   },
   {
@@ -1046,7 +1069,8 @@
    "kind": "plate",
    "plate": "lantern/talk",
    "move": {
-    "push": 3.0
+    "push": 4.5,
+    "drift": 1.5
    },
    "see": "Three lamps in the dark, seen past the orange one: one after the other burns up as it speaks.",
    "hero": false,
@@ -1078,7 +1102,11 @@
       "down": 0.3
      }
     ]
-   }
+   },
+   "c": [
+    0.51,
+    0.47
+   ]
   },
   {
    "id": "v2-05-11",
@@ -1088,7 +1116,8 @@
    "kind": "plate",
    "plate": "lantern/close",
    "move": {
-    "push": 3.0
+    "push": 5,
+    "drift": 1.5
    },
    "see": "Her lamp, close; far behind it in the dark another one comes on, blue.",
    "hero": false,
@@ -1101,6 +1130,10 @@
      "t0": 0.95,
      "file": "out/stages/lantern/color_close.png"
     }
+   ],
+   "c": [
+    0.65,
+    0.45
    ]
   },
   {
@@ -1274,10 +1307,15 @@
    "kind": "plate",
    "plate": "gamer_room/ear",
    "move": {
-    "push": 3.0
+    "push": 4.5,
+    "drift": 1.2
    },
    "see": "The other player's mother, close from behind, the phone at her ear.",
-   "hero": false
+   "hero": false,
+   "c": [
+    0.5,
+    0.45
+   ]
   },
   {
    "id": "v2-06-09",
@@ -1369,10 +1407,15 @@
    "kind": "plate",
    "plate": "lantern/close_alone",
    "move": {
-    "push": 3.0
+    "push": 4.5,
+    "drift": 1.5
    },
    "see": "One lamp in the dark, and nobody to be seen behind it.",
-   "hero": false
+   "hero": false,
+   "c": [
+    0.65,
+    0.45
+   ]
   },
   {
    "id": "v2-07-03",
@@ -1408,11 +1451,16 @@
    "kind": "plate",
    "plate": "call_room/listen",
    "move": {
-    "push": 2.0
+    "push": 4.5,
+    "drift": -1.2
    },
    "see": "Agents leaning in at the laptop, one by the blinds; the laptop face a plain soft glow.",
    "hero": false,
-   "note": "No call window, no interface (V2: 'No invented ... FBI interface')."
+   "note": "No call window, no interface (V2: 'No invented ... FBI interface').",
+   "c": [
+    0.55,
+    0.45
+   ]
   },
   {
    "id": "v2-07-06",
@@ -1462,11 +1510,16 @@
    "kind": "plate",
    "plate": "call_room/over",
    "move": {
-    "push": 2.0
+    "push": 6,
+    "drift": -1.0
    },
    "see": "Over the agents' shoulders to the laptop: its face a soft plain glow, nothing composited.",
    "hero": false,
-   "note": "'According to reporting on the complaint' carries the attribution."
+   "note": "'According to reporting on the complaint' carries the attribution.",
+   "c": [
+    0.45,
+    0.5
+   ]
   },
   {
    "id": "v2-07-10",
@@ -1619,7 +1672,8 @@
    "kind": "plate",
    "plate": "desert_road/late_bar",
    "move": {
-    "push": 3.0
+    "push": 5,
+    "drift": -1.5
    },
    "see": "The light bar of a patrol car, close, against the last light of the evening.",
    "hero": false,
@@ -1643,7 +1697,11 @@
       "down": 0.42
      }
     ]
-   }
+   },
+   "c": [
+    0.5,
+    0.45
+   ]
   },
   {
    "id": "v2-08-08",
@@ -1776,7 +1834,6 @@
   }
  ],
  "missing": [
-  "v2-05-03: no frame for tower/head",
   "v2-06-08: no frame for gamer_room/ear",
   "v2-07-05: no frame for call_room/listen",
   "v2-08-03: no frame for desert_road/late_response",
