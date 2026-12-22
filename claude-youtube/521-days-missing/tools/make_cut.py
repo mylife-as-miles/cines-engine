@@ -223,12 +223,12 @@ def apply_overrides(shots, ov):
     return out, sorted(set(ov) - used)
 
 
-def missing_of(c):
+def missing_of(c, segs):
     """What the assembler would render as a dark ground, and why."""
     miss = []
     for s in c["shots"]:
         try:
-            src = A.resolve_source(s, 48, [])
+            src = A.resolve_source(s, 48, [], segs, A.anchor_time(s["at"], segs))
         except Exception as ex:                  # noqa: BLE001
             miss.append(f"{s['id']}: {ex}"); continue
         if "missing" in src:
@@ -296,7 +296,7 @@ def main():
         if t <= prev:
             print(f"WARNING {s['id']}: starts at {t:.2f} s, not after the shot before it ({prev:.2f} s)")
         prev = t
-    cut["missing"] = missing_of(cut)
+    cut["missing"] = missing_of(cut, segs)
     if unmatched:
         cut["overrides_unmatched"] = unmatched
     out = ROOT / a.out

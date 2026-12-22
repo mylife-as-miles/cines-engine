@@ -601,10 +601,10 @@ def strips(z, meta, move, least=20, margin=40):
     zn, zf = 1 / W[y, x], 1 / wh[y, x]
     left, out = zn < move.get("near", 1e9), []                           # "near": only behind what stands nearer than this (metres)
     grid = np.exp(np.linspace(np.log(max(.05, zn.min())), np.log(zn.max() * 1.6), 160)) if len(y) else []
-    while left.sum() > .0015 * W.size and len(out) < 3:                  # the distance that lies between front and back for most of what is left
+    while left.sum() > .003 * W.size and len(out) < 2:                     # the distance that lies between front and back for most of what is left
         n = [int((left & (zn * 1.03 < c) & (c < zf * .97)).sum()) for c in grid]
         i = int(np.argmax(n))
-        if n[i] < .0015 * W.size: break
+        if n[i] < .003 * W.size: break
         same = np.nonzero(np.array(n) > .97 * n[i])[0]; same = same[np.abs(same - i) < 12]; c = float(grid[same[len(same) // 2]])
         k = left & (zn * 1.03 < c) & (c < zf * .97)
         x0, x1 = np.percentile(x[k], (.2, 99.8)); y0, y1 = np.percentile(y[k], (.2, 99.8)); g = margin * SS; H, K = W.shape
@@ -637,6 +637,18 @@ def back(stage_dir, cam, z):
         m = np.zeros(zz.shape, bool); m[q] = keep[lab]; m &= bs == 0                          # where two overlap: the one that starts nearer
         bz[m], bs[m] = zz[m], o["start"]
         half = cv2.resize(m.astype(np.uint8), (pic.shape[1], pic.shape[0]), interpolation=cv2.INTER_NEAREST) > 0; bp[half] = pic[half]
+    return bp, bz, bs
+
+
+def beyond(z, bare, z0, back=None):
+    """A picture with something added that stands in the set (letters on the road, a thread): what it hides is the same picture
+    without it. bare, z0, back: that picture, its depth and its own second renders. Returned in the form of back()."""
+    w, w0 = inv(z), inv(z0); m = w > np.maximum(w0 * 1.015, w0 + 2e-6)
+    bp, bz, bs = [a.copy() for a in back] if back is not None else (np.zeros_like(bare), np.zeros_like(z0), np.zeros_like(z0))
+    m &= bs == 0
+    bz[m], bs[m] = z0[m], 1 / np.sqrt(w[m] * np.maximum(w0[m], 1e-6))
+    half = cv2.resize(cv2.dilate(m.astype(np.uint8), np.ones((9, 9), np.uint8)), (bp.shape[1], bp.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+    bp[half] = bare[half]
     return bp, bz, bs
 
 

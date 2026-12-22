@@ -107,7 +107,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 3.5,
+     "dolly": 7,
+     "hold": [
+      0.5,
+      0.42
+     ],
+     "near": 4.5
+    },
+    "depth": "out/stages/call_room/wide.depth.json"
    },
    "layers": [
     {
@@ -1246,48 +1256,18 @@
    "frames": 124,
    "duration": 5.1667,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/calendar.html",
-    "mode": "flip",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-04-03.mp4",
     "in": 0.0,
-    "plan": {
-     "surface": "full",
-     "from": "2025-09",
-     "to": "2025-12"
-    },
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/calendar.html",
-     "mode": "flip",
-     "t0": 0.0,
-     "secs": 5.1667,
-     "in": 0.0,
-     "plan": {
-      "surface": "full",
-      "from": "2025-09",
-      "to": "2025-12"
-     },
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "04.02"
    ],
    "note": "PLAN from 2025-09 to 2025-12.",
-   "see": "The pages turn, September to December 2025, and settle on DECEMBER.",
+   "see": "Flying over a year of day tiles: September gold, November red leaves, December 2025 under frost; the words stand on the tiles.",
    "line": "04.02"
   },
   {
@@ -1964,33 +1944,13 @@
    "frames": 99,
    "duration": 4.125,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/platform_panel.html",
-    "mode": "arrive",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-05-13.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/platform_panel.html",
-     "mode": "arrive",
-     "t0": 0.0,
-     "secs": 4.125,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "05.07"
    ],
@@ -2203,33 +2163,13 @@
    "frames": 137,
    "duration": 5.7083,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/articles.html",
-    "mode": "date",
+    "kind": "clip",
+    "clip": "out/gfx3/v2-06-06.mp4",
     "in": 0.0,
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ]
+    "step": 1,
+    "look": "none"
    },
-   "layers": [
-    {
-     "page": "gfx/articles.html",
-     "mode": "date",
-     "t0": 0.0,
-     "secs": 5.7083,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "06.04"
    ],
@@ -2460,7 +2400,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3.5,
+     "dolly": 7,
+     "hold": [
+      0.5,
+      0.42
+     ]
+    },
+    "depth": "out/stages/call_room/wide.depth.json"
    },
    "layers": [
     {
@@ -3885,7 +3834,6 @@
  ],
  "warnings": [
   "v2-01-01: MISSING no clip out/gfx3/v2-01-01.mp4 (a dark slate with its id)",
-  "v2-01-03: no depth for out/stages/call_room/color_wide.png yet (a flat push stands in)",
   "v2-01-03: no word picture out/stages/call_room/color_wide_word1_graded.png yet (the plain plate stands in)",
   "v2-01-04: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
   "v2-01-08: no word picture out/stages/relay_void/color_line_1101_graded.png yet (the plain plate stands in)",
@@ -3914,7 +3862,6 @@
   "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
   "v2-06-10: no depth for out/stages/call_room/color_speaker_unlit.png yet (a flat push stands in)",
   "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
-  "v2-07-01: no depth for out/stages/call_room/color_wide.png yet (a flat push stands in)",
   "v2-07-01: no word picture out/stages/call_room/color_wide_word2_graded.png yet (the plain plate stands in)",
   "v2-07-05: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
   "v2-07-09: no depth for out/stages/call_room/color_over.png yet (a flat push stands in)",

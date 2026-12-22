@@ -7,6 +7,7 @@ Builds the stage exactly as scenes/shoot.py does and writes, per camera, into DI
     <cam>.back0.png, .<cam>.back0.depth.exr, <cam>.back.json   only with --moves {"stage/cam": {move}}: where the move uncovers wide
         strips behind near things, that part of the picture once more, with a camera that starts just behind them (same light, same
         shadows), and its depth. GFXPY is the Python that runs tools/dolly.py.
+    --reuse: a depth that is there already is kept, only the second renders are made (the set must not have changed since).
 """
 import importlib
 import json
@@ -146,9 +147,11 @@ for n in cams:
         finally: TODO = None
 
     START = None
-    shapes(os.path.join(OUT, f".{n}.depth.exr"))
-    m = cam.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world
-    json.dump({"stage": stage, "camera": n, **optics, "matrix_world": [list(r) for r in m]}, open(os.path.join(OUT, f"{n}.depth.json"), "w"), indent=1)
+    if "--reuse" in a and os.path.exists(os.path.join(OUT, f"{n}.depth.json")): print(f"DEPTH {stage}/{n} kept", flush=True)
+    else:
+        shapes(os.path.join(OUT, f".{n}.depth.exr"))
+        m = cam.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world
+        json.dump({"stage": stage, "camera": n, **optics, "matrix_world": [list(r) for r in m]}, open(os.path.join(OUT, f"{n}.depth.json"), "w"), indent=1)
     for f in os.listdir(OUT):
         if re.fullmatch(rf"\.?{re.escape(n)}\.back\d*\.(png|json|depth\.exr|depth\.npz)", f): os.remove(os.path.join(OUT, f))
     move = MOVES.get(f"{stage}/{n}")

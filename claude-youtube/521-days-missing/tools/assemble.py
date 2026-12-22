@@ -74,10 +74,10 @@ CUT = ROOT / "design/edit/cut.json"
 DEFAULT_PY = "/tmp/claude-0/-home-user-cines-engine/73593c7c-6dfc-5879-82bf-97979958b8ab/scratchpad/gfxenv/bin/python"
 PY = os.environ.get("GFX_PY") or (DEFAULT_PY if os.path.exists(DEFAULT_PY) else sys.executable)
 W, H, FPS = 1920, 1080, 24
-RENDER_VERSION = 1                       # bump to invalidate every cached shot
+RENDER_VERSION = 2                       # bump to invalidate every cached shot
 TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
-ENC = ["-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-threads", "2", *TAGS]
+ENC = ["-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-aq-mode", "3", "-pix_fmt", "yuv420p", "-threads", "2", *TAGS]
 TYPE_PAGE = "tools/type.html"
 RENDERER = "tools/page_render.js"
 
@@ -638,14 +638,19 @@ def cam_frames(src, n):
     import numpy as np
     sys.path.insert(0, str(TOOLS))
     import dolly
-    def film(image, depth, gl=None, first=None):
-        d = Path(ROOT / depth)
-        cam = d.name.removesuffix(".depth.json")
-        z, meta = dolly.load(d.parent, cam)
-        return dolly.Dolly(read_rgb(image), z, meta, src["cam"], gl=gl, first=first, back=dolly.back(d.parent, cam, z))
-    one, rv, two = film(src["image"], src["depth"]), src.get("reveal"), None
+    d = Path(ROOT / src["depth"])
+    cam = d.name.removesuffix(".depth.json")
+    bare, rv, two = read_rgb(src["image"]), src.get("reveal"), None
+    z, meta = dolly.load(d.parent, cam)
+    behind = dolly.back(d.parent, cam, z)
+    one = dolly.Dolly(bare, z, meta, src["cam"], back=behind)
     if rv:
-        two = film(rv["image"], rel(depth_file(ROOT / rv["image"]) or ROOT / src["depth"]), one.c, one)
+        d2, img = depth_file(ROOT / rv["image"]), read_rgb(rv["image"])
+        if d2:                                                # what is added stands in the set: it has a depth of its own, and hides the plain picture
+            z2, meta2 = dolly.load(d2.parent, d2.name.removesuffix(".depth.json"))
+            two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=dolly.beyond(z2, bare, z, behind))
+        else:
+            two = dolly.Dolly(img, z, meta, src["cam"], gl=one.c, first=one, back=behind)
         parts = reveal_masks(rv, 270, 480)
         ends = [(p["t0"], p["t0"] + p["dur"]) for _, _, p in parts]
     for i in range(n):
@@ -920,10 +925,10 @@ def join_cmd(cut, P, a, review=False):
         vo = narration(edl, P)
         aud = ["-i", vo]
     vf ="scale=1280:720:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709,setsar=1,format=yuv420p" if review else "setsar=1,format=yuv420p"
-    q = ["-crf", "21", "-maxrate", "5M", "-preset", "veryfast"] if review else ["-crf", "18", "-maxrate", "14M", "-preset", "medium"]
+    q = ["-crf", "21", "-maxrate", "5M", "-preset", "veryfast"] if review else ["-crf", "16", "-maxrate", "24M", "-preset", "medium"]
     amap = ["-map", "0:v", "-map", "1:a", *acodec] if aud else ["-an"]
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *aud, "-vf", vf, *amap, "-fps_mode", "passthrough",
-         "-frames:v", str(edl["total_frames"]), "-c:v", "libx264", "-profile:v", "high", *q, "-bufsize", "20M", "-pix_fmt", "yuv420p",
+         "-frames:v", str(edl["total_frames"]), "-c:v", "libx264", "-profile:v", "high", *q, "-aq-mode", "3", "-bufsize", "40M", "-pix_fmt", "yuv420p",
          "-threads", "2", *TAGS, "-shortest", "-movflags", "+faststart", tmp])
     got = probe_frames(tmp)
     lst.unlink(missing_ok=True)
