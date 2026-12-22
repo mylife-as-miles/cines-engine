@@ -50,22 +50,20 @@ other. Text, dates, facts and masks come only from `gfx/data/articles.json`. Nam
 - **v2-04-09 (4.42 s), "right down to the minute she texted her mother goodnight."**: one continuous dive from the whole
   sheet into the line that says 9:44 p.m., until the letters are the height of the frame and the ink is a landscape;
   rack focus along the line; the dusk colours of her room (rose to violet) glow up through the paper behind the time.
-- **v2-06-05 (3.75 s), "They were about a fifteen-year-old who'd gone missing in Utah."**: card B; each spoken phrase
-  (15-year-old, missing, Utah) lifts off the paper as it is said, with a real shadow. In the last 12 frames the word Utah
-  opens: the coloured land is seen through its letters.
-- **v2-06-06 (5.71 s), "The person sending them was the girl in the stories."**: the film's turn. The headline's black
-  name bar is held. On "the girl in the stories" the bar heats from inside to the signal orange, lights the paper around
-  it, and the line runs from it to the edge of frame. The bar *is* her. Nothing else moves while that happens.
+- **v2-06-05 (3.75 s), "They were about a fifteen-year-old who'd gone missing in Utah."** (changed on 22 December: the
+  letters no longer lift off or open on a landscape, that was an advert): the page lies on a dark desk in cold window light;
+  a small lamp in somebody's hand clicks on and finds each phrase as it is said. Nothing leaves the paper.
+- **v2-06-06 (5.71 s), "The person sending them was the girl in the stories."** (changed on 22 December): the film's turn. The
+  camera draws slowly back from the headline's black name bar. On "the girl in the stories" the bar turns to an ember in the
+  signal's orange; after it the bars on the two other articles beside it. The bar *is* her. Nothing else moves.
 - **v2-09-01 (5.29 s), "For seventeen months, people had been looking for a girl who disappeared from Utah."**: back in
   the canyon, dates passing, each page's bar black.
-- **v2-09-02, 09-03 (3.96 s, 3.04 s), "Usually, when someone shares a story about a missing child, they're hoping it'll
-  reach somebody who's seen her."**: one page folds light out of itself into thousands of points: people, as lights over
-  dark country at night (a generic spread, not a real map of where anyone lives). Threads fan out, coloured, and most
-  fade.
-- **v2-09-04 (5.54 s), "This time, one of those stories reached the family of a young player she'd met in a game."**: one
-  thread is orange. Ride it, close, through the crowd of lights to one warm window-gold light.
-- **v2-09-05 (3.33 s), "And the girl they were looking for was the one who sent it."**: the same thread ridden back the
-  other way, fast, to the page it came from, and to the bar, glowing. Hold.
+- **v2-09-02 (9.67 s), "Usually, when someone shares a story ... This time, one of those stories reached the family of a young
+  player she'd met in a game."** (changed on 22 December, it takes the place of 09-03 too): the hillside of lit windows from
+  v2-04-03b, now in autumn; the cold light of a phone goes from window to window; one dark house lights up orange.
+- **v2-09-04 (2.88 s)**: the other player's table, the phone lighting up (a room, not a graphic).
+- **v2-09-05 (3.33 s), "And the girl they were looking for was the one who sent it."** (changed on 22 December): the same article a
+  year later, folded, one corner worn, on the desk at night. Her bar turns to an ember and holds; then black.
 - **v2-09-06**: three seconds of black, as planned.
 
 ## The lines between people

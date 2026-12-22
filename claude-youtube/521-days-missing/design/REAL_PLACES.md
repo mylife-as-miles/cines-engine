@@ -41,7 +41,9 @@ instead and what changes here.
 | v2-01-09, 01-10 | two phones upright on a purple floor | her phone on her own quilt; the other phone on the rough blanket, lighting up |
 | v2-02-04, 02-05 | phone upright beside 9:44 PM and 10:37 PM | the clock on her mother's night table: 9:44, 9:52, 10:37 |
 | v2-02-12 | phone upright alone | a phone on a car seat at night, road lamps passing over it |
-| v2-05-02 | two phones upright | the phone on the blanket |
+| v2-05-02 to 05-04 | two phones upright, then glassy signal signs over a phone | the phone on the rough blanket in the dark; the dark head of a cell tower before moonlit cloud ("no cellular service"); the phone again, its light comes on ("Wi-Fi") |
+| v2-06-05 | the printed words lift off the page, the letters of Utah open on a landscape | the article lies on a dark desk; a small lamp clicks on and finds each word as it is said; nothing leaves the paper |
+| v2-06-06 | a bright page in a canyon of pages, a glowing line running out of it | three articles on the same desk; her name's black bar turns to an ember, then the bars on the other two |
 | v2-06-08, 06-09 | relay line | the other player's mother with the phone at her ear, close; the desk telephone in the FBI room |
 | v2-08-05 | 521 on calendar tiles | the patrol car at dusk, its light turning over the grass, one soft shape on the back seat under a blanket |
 | v2-08-06 | the house by day | a quiet hospital room at night, a soft shadow on the curtain |

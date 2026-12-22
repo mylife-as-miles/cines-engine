@@ -838,17 +838,12 @@
    "line": "05.02",
    "to": "05.02@0.499",
    "kind": "plate",
-   "plate": "tower/night",
+   "plate": "tower/head",
    "move": {
     "push": 3.0
    },
-   "see": "The cell tower at night; its lamp stays dark: no service.",
-   "hero": false,
-   "z": 1.62,
-   "c": [
-    0.56,
-    0.31
-   ]
+   "see": "The head of the cell tower before moonlit cloud; its lamp stays dark: no service.",
+   "hero": false
   },
   {
    "id": "v2-05-04",
@@ -1787,7 +1782,6 @@
   "v2-01-08: no frame for call_room/blinds",
   "v2-02-03: no frame for girl_room/wide_night",
   "v2-02-06: no frame for tower/night",
-  "v2-02-09: no frame for lake_town/driveway_dawn_car0",
   "v2-03-03: no clip out/gfx3/v2-03-03.mp4",
   "v2-03-04: no clip out/gfx3/v2-03-04.mp4",
   "v2-03-08: no frame for house_exterior/door_lock",
@@ -1795,15 +1789,15 @@
   "v2-04-03b: no clip out/gfx3/v2-04-03b.mp4",
   "v2-04-06: no frame for girl_room/wide_night_off",
   "v2-05-02: no frame for basement_room/phone_low",
-  "v2-05-03: no frame for tower/night",
+  "v2-05-03: no frame for tower/head",
   "v2-05-04: no frame for basement_room/phone_low",
   "v2-05-07: no frame for basement_room/play_night",
-  "v2-05-11: no frame for lantern/close",
   "v2-05-13: no frame for basement_room/play_night",
   "v2-06-03: no frame for house_exterior/door_lock",
+  "v2-06-05: no clip out/gfx3/v2-06-05.mp4",
+  "v2-06-06: no clip out/gfx3/v2-06-06.mp4",
   "v2-06-08: no frame for gamer_room/ear",
   "v2-07-01: no frame for call_room/wide",
-  "v2-07-02: no frame for lantern/close_alone",
   "v2-07-04: no frame for basement_room/call_lit",
   "v2-07-05: no frame for call_room/listen",
   "v2-08-01: no clip out/gfx3/v2-08-01.mp4",

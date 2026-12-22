@@ -1,6 +1,6 @@
 # 521 Days Missing: the video description (draft for V2)
 
-Paste the block below into YouTube. The chapter times are the V2 cut's (5:14.9); check them again if the cut changes.
+Paste the block below into YouTube. The chapter times are the V2 cut's (5:19.2, checked on 22 December 2026); check them again if the cut changes.
 
 ```
 How Among Us Helped Find a Missing Teenager
@@ -33,6 +33,7 @@ Local reporting on the federal complaint, and public statements by the family an
 
 HOW IT WAS MADE
 The rooms, the streets and the people are computer-made. Nobody in them is a picture of a real person. The articles on screen are written for this film from what was really published.
+Among Us belongs to its makers, who have nothing to do with this film. The ship and its crew in the lines about the game are this film's own invention; no picture or sound of the real game is used.
 Land heights: Terrain Tiles, Mapzen. Rivers and borders: Natural Earth.
 Music: written for this film, played with MuseScore_General. Sounds: made for this film with Stable Audio and earshot. Typeface: Archivo.
 

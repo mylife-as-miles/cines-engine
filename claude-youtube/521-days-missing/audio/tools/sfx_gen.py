@@ -155,6 +155,28 @@ def steady(x, k):
     return x * (10 ** (g / 20))[:, None]
 
 
+def between(x, lo, hi, guard=0.10, xf=0.35, seed=5):
+    """A take with a sound in the band lo..hi Hz that nobody asked for (a monitor that beeps): only the stretches between
+    are used, each at the same level, forwards and backwards, joined softly into one even air of about the same length."""
+    from scipy.signal import butter, sosfiltfilt
+    b = sosfiltfilt(butter(4, [lo, hi], "band", fs=SR, output="sos"), x.mean(1)); w = int(0.02 * SR); n = len(b) // w
+    e = 20 * np.log10(np.sqrt((b[:n * w].reshape(n, w) ** 2).mean(1)) + 1e-9); on = e > np.percentile(e, 25) + 8
+    g = int(guard / 0.02); on = np.convolve(on, np.ones(2 * g + 1), "same") > 0; parts, i = [], 0
+    while i < n:
+        if on[i]: i += 1; continue
+        j = i
+        while j < n and not on[j]: j += 1
+        if (j - i) * 0.02 > 3 * xf: parts.append(x[i * w:j * w])
+        i = j
+    if len(parts) < 3: return x
+    rms = [np.sqrt((p ** 2).mean()) for p in parts]; m = np.median(rms); parts = [p * (m / r) for p, r in zip(parts, rms)]
+    parts += [p[::-1] for p in parts]; order = np.random.default_rng(seed).permutation(len(parts)); k = int(xf * SR); up = np.sin(np.linspace(0, np.pi / 2, k))[:, None]; out = parts[order[0]].copy()
+    for q in order[1:]:
+        p = parts[q]; out = np.concatenate([out[:-k], out[-k:] * up[::-1] + p[:k] * up, p[k:]])
+        if len(out) >= len(x): break
+    return out
+
+
 def finish(ids):
     rep = {}
     for s in plan(ids):
@@ -170,7 +192,7 @@ def finish(ids):
         if s["kind"] == "shot":
             y = finish_shot(x)
         else:
-            y, _ = finish_bed(x, s["id"])
+            y, _ = finish_bed(between(x, *s["between"]) if "between" in s else x, s["id"])
             if "steady" in s:
                 y = steady(y, s["steady"])
             i, tp = lufs_tp(y)
