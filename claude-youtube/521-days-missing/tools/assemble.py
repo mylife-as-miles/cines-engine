@@ -277,7 +277,21 @@ def dark(reason):
     return {"kind": "ground", "seed": 1, "drift": [16, -6], "zoom": [1.0, 1.02], "missing": reason}
 
 
-def resolve_source(s, n, warnings):
+def reveal_of(s, segs, start, warnings):
+    """A second render of the same frame with something added (words built in the set, a lamp turned on), shown on the spoken
+    word. "reveal": {"file", "at": anchor | "t0": s, "dur", "wipe": false for a plain change of light}; or "parts": a list of
+    {"box": [x0, y0, x1, y1] of the frame, "at" | "t0", "dur"}, so one picture brings its words one by one."""
+    r = s["reveal"]
+    f = ROOT / r["file"]
+    if not f.exists():
+        warnings.append(f"{s['id']}: no word picture {r['file']} yet (the plain plate stands in)")
+        return None
+    when = lambda p: anchor_time(p["at"], segs) - start if "at" in p else float(p.get("t0", 0.3))
+    return {"image": rel(f), "parts": [{"box": p.get("box", [0, 0, 1, 1]), "t0": round(max(0.0, when(p)), 4), "wipe": p.get("wipe", r.get("wipe", True)),
+                                        "dur": float(p.get("dur", r.get("dur", 0.7)))} for p in r.get("parts", [r])]}
+
+
+def resolve_source(s, n, warnings, segs=None, start=0.0):
     kind = s.get("kind", "plate")
     if kind in ("plate", "screen", "page"):
         img = plate_image(s)
@@ -286,12 +300,8 @@ def resolve_source(s, n, warnings):
         mv = plan_move(move_of(s), n, image_size(img), s.get("c", [0.5, 0.5]), s.get("z", 1.0))
         src = {"kind": kind, "image": rel(img), "move": move_of(s), **mv}
         if kind == "plate":
-            if s.get("reveal"):                           # the same frame with one thing added (a word built in the set)
-                f = ROOT / s["reveal"]["file"]
-                if not f.exists():
-                    return dark(f"no frame {rel(f)}")
-                src["reveal"] = {"image": rel(f), "t0": float(s["reveal"].get("t0", 0.3)), "dur": float(s["reveal"].get("dur", 0.7))}
-            return src
+            rv = reveal_of(s, segs, start, warnings) if s.get("reveal") else None
+            return {**src, "reveal": rv} if rv else src
         pf = pins_file(s, img)
         if pf is None:
             return dark(f"no corner pins beside {rel(img)}")
@@ -416,7 +426,7 @@ def time_cmd(cut, P):
         if n < 12:
             warnings.append(f"{s['id']}: only {n} frames")
         t0, dur = f[k] / FPS, n / FPS
-        src = resolve_source(s, n, warnings)
+        src = resolve_source(s, n, warnings, segs, t0)
         if "missing" in src:
             if cut.get("slates"):                          # a rough cut: the slate carries the shot id (a work marker)
                 src["slate"] = s["id"]
@@ -557,18 +567,50 @@ def read_rgb(path):
     return cv2.cvtColor(cv2.imread(str(ROOT / path), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
 
 
+def reveal_masks(rv, h, w):
+    """For each part: where it belongs (soft box) and how far along its own width every column lies."""
+    import numpy as np
+    ss = lambda a: (lambda k: k * k * (3 - 2 * k))(np.clip(a, 0, 1))
+    xx, yy = np.linspace(0, 1, w, dtype=np.float32)[None, :, None], np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+    out, rest = [], np.ones((h, w, 1), np.float32)
+    for p in rv["parts"]:
+        x0, y0, x1, y1 = p["box"]
+        side = lambda d, open_: np.float32(1) if open_ else ss(d / 0.02 + 0.5)
+        m = side(xx - x0, x0 <= 0) * side(x1 - xx, x1 >= 1) * side(yy - y0, y0 <= 0) * side(y1 - yy, y1 >= 1) * np.ones((h, w, 1), np.float32)
+        m = np.minimum(m, rest)
+        rest = rest - m
+        out.append([m, np.clip((xx - x0) / max(1e-6, x1 - x0), 0, 1), p])
+    out[0][0] = out[0][0] + rest                          # what no box claims comes with the first part
+    return out
+
+
 def plate_frames(src, n):
     import cv2
     import numpy as np
     img, rv = read_rgb(src["image"]), src.get("reveal")
-    two = read_rgb(rv["image"]).astype(np.float32) if rv else None
-    one, x = (img.astype(np.float32), np.linspace(0, 1, img.shape[1], dtype=np.float32)[None, :, None]) if rv else (None, None)
+    if rv:
+        one, two = img, read_rgb(rv["image"])
+        if one.shape != two.shape:
+            two = cv2.resize(two, one.shape[1::-1], interpolation=cv2.INTER_AREA)
+        add, parts = two.astype(np.float32) - one, reveal_masks(rv, *one.shape[:2])
+        ends = [(p["t0"], p["t0"] + p["dur"]) for _, _, p in parts]
     for i in range(n):
-        if rv:                                            # a soft edge of light goes across, left to right
-            u = (i / FPS - rv["t0"]) / rv["dur"]
-            k = np.clip((u * 1.36 - x) / 0.36, 0, 1)
-            k = k * k * (3 - 2 * k)
-            img = (one + (two - one) * k + 0.5).clip(0, 255).astype(np.uint8)
+        t = i / FPS
+        if rv and t <= min(a for a, _ in ends):
+            img = one
+        elif rv and t >= max(b for _, b in ends):
+            img = two
+        elif rv:                                          # a soft edge of light goes across, left to right, brightest where it passes
+            k = 0.0
+            for m, x, p in parts:
+                u = np.clip((t - p["t0"]) / p["dur"], 0, 1)
+                if p["wipe"]:
+                    u = u * (2 - u) if u < 1 else 1.0         # quick in, soft landing
+                    q = np.clip((u * 1.36 - x) / 0.36, 0, 1)
+                    k = k + m * q * q * (3 - 2 * q) * (1 + 0.8 * np.exp(-(((u * 1.36 - x) - 0.30) / 0.12) ** 2) * (1 - u))
+                else:
+                    k = k + m * (u * u * (3 - 2 * u))
+            img = (one + add * k + 0.5).clip(0, 255).astype(np.uint8)
         yield cv2.warpAffine(img, move_affine(src, i, n), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).tobytes()
 
 

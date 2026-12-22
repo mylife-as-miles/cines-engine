@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODULES = {"v2-01-01": "shots_map", "v2-03-03": "shots_map", "v2-03-04": "shots_map", "v2-06-11": "shots_map", "v2-03-06": "shots_water"}
 MODULES.update({k: "shots_lines" for k in ("v2-05-05", "v2-05-08", "v2-05-13", "v2-07-02", "v2-07-11")})
 MODULES.update({k: "shots_year" for k in ("v2-04-01", "v2-04-03", "v2-04-04", "v2-08-05")})
+MODULES.update({k: "shots_phone" for k in ("v2-05-03", "v2-05-04")})
 MODULES.update({k: "shots_page" for k in ("v2-04-08", "v2-04-09", "v2-06-05", "v2-06-06", "v2-09-01", "v2-09-02", "v2-09-03", "v2-09-04", "v2-09-05")})
 
 
@@ -45,7 +46,7 @@ if __name__ == "__main__":
     t0 = time.time(); g = GL(w, h); shot = __import__(MODULES[a.shot]).make(a.shot, g, n / FPS); sig = signature(a.shot); print(f"ready {time.time() - t0:.1f}s", flush=True)
     def one(f):
         r = shot(f / FPS, a.sub)
-        im = finish(r["hdr"], f, **r.get("finish", {}))
+        im = r["img"] if "img" in r else finish(r["hdr"], f, **r.get("finish", {}))       # "img": made from graded pictures, already finished
         return r["over"](im) if r.get("over") else im
     o = ROOT / "out/gfx3"; o.mkdir(parents=True, exist_ok=True)
     if a.still:
