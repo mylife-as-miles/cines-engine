@@ -615,19 +615,17 @@ def minute_dive(P, shot, dur):
     back = [dict(key="C", card="C", M=stand(-420, 420, -60, 12, 86), dim=.35, curl=(.05, .06, 0, 400), seed=4.0),
             dict(key="D", card="D", M=stand(560, 640, -120, -20, 82), dim=.30, curl=(.04, .05, 0, 400), seed=6.0),
             dict(key="B", card="B", M=stand(1150, 80, -40, -64, 84), dim=.25, curl=(.04, .05, 0, 400), seed=7.0)]
-    rack = end + .05
-
     curl = (.02, .015, 0.0, 300.)
     on = lambda x, y: np.array((x, -y, bend((x, y), C["size"], curl)))
-    nine, pm = on(x0 + 7, y0 - 9), on(x0 + w - 18, y0 - 9)
+    nine = on(x0 + 7, y0 - 9)
 
     def view(t):
         p = at(t); p[2] = bend((p[0], -p[1]), C["size"], curl); return Camera(p, math.exp(logd(t)), head(t), pitch(t), fov(t), roll(t))
 
     def scene(t):
         cam = view(t); d = cam.dist
-        # focus: on the line while diving, on the 9 as it arrives, then along the line to p.m.
-        fz = mixf(depth(cam, nine), depth(cam, pm), io(cl((t - rack) / (11 / FPS)), 2)) if t > good - .5 else depth(cam, cam.at)
+        # focus: on the line while diving, on the 9 as it arrives, and there it stays: the minute is what one reads
+        fz = depth(cam, nine) if t > good - .5 else depth(cam, cam.at)
         K = mixf(3.0, 22.0, ss(math.log(300), math.log(40), math.log(d)))
         g = ss(texted - .15, good + .7, t)
         rk = ss(math.log(150), math.log(40), math.log(d))

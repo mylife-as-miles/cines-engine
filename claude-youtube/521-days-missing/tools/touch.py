@@ -14,6 +14,8 @@ head of several, "soft": pixels of blur on the layer for a head that is out of f
 each row from the darkest parts of the box) and gives the rest its brightness back.
 {"ring": 90, "over": 5}: within that many pixels of a figure, whatever differs from the second render without the figure (single hairs, a soft
 edge) is replaced by it, so that nothing of the figure stays on the wall when the camera moves (tools/dolly.py). The outline itself ("from" 2.5 pixels) is left as it is. Needs the depth passes.
+{"line": [x0, y0, x1, y1], "half": [w0, w1], "heal": [dx, dy], "core": 1.5, "mul": 0.4}: a band along a line (a joint in the concrete that came out as a black bar with
+a white edge) is filled from beside it and drawn anew as a thin soft line of `core` pixels to each side, `mul` times as bright.
 The untouched render is kept as .<camera>.untouched.png and is always the starting point, so the
 tool can be run again; a picture rendered anew afterwards is taken as the new starting point. Then the film's grade.
 """
@@ -56,6 +58,11 @@ for name in sys.argv[1:] or plan:
             k = np.clip(np.minimum(np.minimum(xx - x0, x1 - xx), np.minimum(yy - y0, y1 - yy)) / f + 1, 0, 1)[..., None]
             lin = lin * (1 - k) + k * np.maximum(lin - t["haze"] * row[:, None], 0) * np.float32(np.broadcast_to(t.get("gain", 1), 3))[::-1]
             im = np.clip(lin, 0, 1) ** (1 / 2.2) * 255; continue
+        if "line" in t:
+            x0, y0, x1, y1 = t["line"]; L = np.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L
+            u, v = (xx - x0) * ux + (yy - y0) * uy, np.abs((yy - y0) * ux - (xx - x0) * uy); hw = np.interp(u, [0, L], t["half"]).astype(np.float32); on = np.clip(np.minimum(u, L - u) + .5, 0, 1)
+            src = cv2.warpAffine(im, np.float32([[1, 0, -t["heal"][0]], [0, 1, -t["heal"][1]]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            k = (np.clip(hw + .5 - v, 0, 1) * on)[..., None]; im = im + k * (src - im); c = (np.clip(t.get("core", 1.5) + .8 - v, 0, 1) * on)[..., None]; im = im * (1 - c * (1 - t.get("mul", .4))); continue
         (cx, cy), (rx, ry), a = t["at"], t["r"], np.radians(t.get("rot", 0)); dx, dy = xx - cx, yy - cy
         d = np.hypot((dx * np.cos(a) + dy * np.sin(a)) / rx, (dy * np.cos(a) - dx * np.sin(a)) / ry)
         k = np.clip((1.25 - d) / .5, 0, 1); k = k * k * (3 - 2 * k)

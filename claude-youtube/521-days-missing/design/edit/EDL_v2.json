@@ -1543,7 +1543,44 @@
      "wires": 2,
      "melt": 14
     },
-    "depth": "out/stages/house_exterior/road_far_amber0.depth.json"
+    "depth": "out/stages/house_exterior/road_far_amber0.depth.json",
+    "tone": {
+     "ev": -0.55,
+     "out": -0.75,
+     "pools": [
+      {
+       "xy": [
+        0.42,
+        0.84
+       ],
+       "r": [
+        0.5,
+        0.22
+       ],
+       "soft": 1.5
+      },
+      {
+       "xy": [
+        0.49,
+        0.8
+       ],
+       "r": [
+        0.08,
+        0.11
+       ],
+       "soft": 1.5,
+       "ev": 1.0
+      }
+     ],
+     "sat": 0.86,
+     "keep": 1.0,
+     "tint": [
+      0.95,
+      0.98,
+      1.05
+     ],
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -1760,7 +1797,44 @@
      "near": 12,
      "wires": 4
     },
-    "depth": "out/stages/house_exterior/wide_amber0.depth.json"
+    "depth": "out/stages/house_exterior/wide_amber0.depth.json",
+    "tone": {
+     "ev": -0.55,
+     "out": -0.8,
+     "pools": [
+      {
+       "xy": [
+        0.6,
+        0.72
+       ],
+       "r": [
+        0.5,
+        0.26
+       ],
+       "soft": 1.5
+      },
+      {
+       "xy": [
+        0.77,
+        0.56
+       ],
+       "r": [
+        0.13,
+        0.17
+       ],
+       "soft": 1.5,
+       "ev": 0.9
+      }
+     ],
+     "sat": 0.86,
+     "keep": 1.0,
+     "tint": [
+      0.95,
+      0.98,
+      1.05
+     ],
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -1777,18 +1851,46 @@
    "frames": 68,
    "duration": 2.8333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/house_exterior/color_door_lock.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for house_exterior/door_lock",
-    "slate": "v2-03-08"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "tone": {
+     "ev": 1.6,
+     "out": -0.6,
+     "pools": [
+      {
+       "xy": [
+        0.42,
+        0.45
+       ],
+       "r": [
+        0.34,
+        0.62
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.9,
+     "gamma": 0.8
+    }
    },
    "layers": [],
    "voice": [
@@ -2487,7 +2589,44 @@
      "near": 12,
      "wires": 4
     },
-    "depth": "out/stages/house_exterior/wide_amber0.depth.json"
+    "depth": "out/stages/house_exterior/wide_amber0.depth.json",
+    "tone": {
+     "ev": -0.55,
+     "out": -0.8,
+     "pools": [
+      {
+       "xy": [
+        0.6,
+        0.72
+       ],
+       "r": [
+        0.5,
+        0.26
+       ],
+       "soft": 1.5
+      },
+      {
+       "xy": [
+        0.77,
+        0.56
+       ],
+       "r": [
+        0.13,
+        0.17
+       ],
+       "soft": 1.5,
+       "ev": 0.9
+      }
+     ],
+     "sat": 0.86,
+     "keep": 1.0,
+     "tint": [
+      0.95,
+      0.98,
+      1.05
+     ],
+     "gamma": 1.1
+    }
    },
    "layers": [
     {
@@ -3298,7 +3437,44 @@
     "size": [
      1280,
      720
-    ]
+    ],
+    "tone": {
+     "ev": -0.55,
+     "out": -0.8,
+     "pools": [
+      {
+       "xy": [
+        0.6,
+        0.72
+       ],
+       "r": [
+        0.5,
+        0.26
+       ],
+       "soft": 1.5
+      },
+      {
+       "xy": [
+        0.77,
+        0.56
+       ],
+       "r": [
+        0.13,
+        0.17
+       ],
+       "soft": 1.5,
+       "ev": 0.9
+      }
+     ],
+     "sat": 0.86,
+     "keep": 1.0,
+     "tint": [
+      0.95,
+      0.98,
+      1.05
+     ],
+     "gamma": 1.1
+    }
    },
    "layers": [],
    "voice": [
@@ -3315,18 +3491,46 @@
    "frames": 72,
    "duration": 3.0,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/house_exterior/color_door_lock.png",
+    "move": {
+     "push": 4.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.04416
     ],
-    "missing": "no frame for house_exterior/door_lock",
-    "slate": "v2-06-03"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "tone": {
+     "ev": 1.6,
+     "out": -0.6,
+     "pools": [
+      {
+       "xy": [
+        0.42,
+        0.45
+       ],
+       "r": [
+        0.34,
+        0.62
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.9,
+     "gamma": 0.8
+    }
    },
    "layers": [],
    "voice": [
@@ -5270,7 +5474,7 @@
   "v2-02-06: MISSING no frame for tower/night (a dark slate with its id)",
   "v2-03-01: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-03-04: MISSING no clip out/gfx3/v2-03-04.mp4 (a dark slate with its id)",
-  "v2-03-08: MISSING no frame for house_exterior/door_lock (a dark slate with its id)",
+  "v2-03-08: no depth for out/stages/house_exterior/color_door_lock.png yet (a flat push stands in)",
   "v2-03-09: MISSING no frame for house_exterior/window_amber1_dark (a dark slate with its id)",
   "v2-04-02: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-04-06: MISSING no frame for girl_room/wide_night_off (a dark slate with its id)",
@@ -5285,7 +5489,7 @@
   "v2-05-10: no depth for out/stages/lantern/color_talk.png yet (a flat push stands in)",
   "v2-05-11: no depth for out/stages/lantern/color_close_alone.png yet (a flat push stands in)",
   "v2-06-02: no depth for out/stages/house_exterior/final_wide_amber1.png yet (a flat push stands in)",
-  "v2-06-03: MISSING no frame for house_exterior/door_lock (a dark slate with its id)",
+  "v2-06-03: no depth for out/stages/house_exterior/color_door_lock.png yet (a flat push stands in)",
   "v2-06-05: MISSING no clip out/gfx3/v2-06-05.mp4 (a dark slate with its id)",
   "v2-06-06: MISSING no clip out/gfx3/v2-06-06.mp4 (a dark slate with its id)",
   "v2-06-08: MISSING no frame for gamer_room/ear (a dark slate with its id)",

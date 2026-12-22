@@ -163,6 +163,21 @@ def shape(path, W, H, border=None):
     for f in undo: f()
 
 
+WHOLE = ("lamp glass",)                                            # a glass in a cage: tools/one_piece.py lets glass, bars and hoops move as one
+
+
+def pieces(cam):
+    """Where each of them stands in the picture: [x0, y0, x1, y1] (0..1 from the top left) and its middle distance."""
+    from bpy_extras.object_utils import world_to_camera_view as see
+    out = []
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.hide_render or not o.visible_camera or not o.active_material or o.active_material.name.split(".")[0] not in WHOLE: continue
+        p = [see(sc, cam, o.matrix_world @ v.co) for v in o.data.vertices[::5]]
+        x, y, z = [[q[i] for q in p] for i in range(3)]; w = (max(x) - min(x)) * .09                    # the bars stand a little outside the glass
+        if min(z) > 0.1 and max(x) + w > 0 and min(x) - w < 1: out.append([round(v, 5) for v in (min(x) - w, 1 - max(y), max(x) + w, 1 - min(y), (min(z) + max(z)) / 2)])
+    return out
+
+
 def forget():
     """A stage that mixes its picture from light layers keeps the last ones; another camera start needs new ones."""
     for m in list(sys.modules.values()):
@@ -203,6 +218,7 @@ for n in cams:
     else:
         shapes(os.path.join(OUT, f".{n}.depth.exr"))
         m = cam.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world
+        whole = pieces(cam); optics.update(pieces=whole) if whole else None
         json.dump({"stage": stage, "camera": n, **optics, "matrix_world": [list(r) for r in m]}, open(os.path.join(OUT, f"{n}.depth.json"), "w"), indent=1)
     for f in os.listdir(OUT):
         if re.fullmatch(rf"\.?{re.escape(n)}\.back\d*\.(png|json|depth\.exr|depth\.npz)", f): os.remove(os.path.join(OUT, f))
