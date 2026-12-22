@@ -15,9 +15,9 @@ void main(){
   if(dd>0.){ float s=max(0.,-bb-sqrt(dd)), e=-bb+sqrt(dd); vec3 lo=R*(ro-ph), ld=R*rd; for(int i=0;i<48;i++){ float d=box(lo+ld*s); if(d<.00012){ if(s<t){ t=s; hit=3; } break; } s+=d; if(s>e) break; } }
   vec3 p=ro+rd*t;
   if(hit==0){ C=F*1.0; }
-  if(hit==1){ vec2 g; vec3 c; waves(p.xy,11,g,c); vec3 n=normalize(vec3(g*1.25,-1.)); float ci=-dot(rd,n), k=1.-1.777*(1.-ci*ci);
+  if(hit==1){ vec2 g; vec3 c; waves(p.xy,t<2.5?17:t<4.5?13:10,g,c); vec3 n=normalize(vec3(g*1.2,-1.)); float ci=-dot(rd,n), k=1.-1.777*(1.-ci*ci);
     vec3 r=reflect(rd,n), un=fog(normalize(r))*1.15; float dn=(ro.z)/max(.05,-r.z); un=mix(un,vec3(.05,.17,.14)*(.6+.9*caustic(p+r*min(1.2/max(.1,-r.z),3.),6,false)),.35*exp(-dn*.4));
-    if(k>0.){ vec3 q=1.333*rd+(1.333*ci-sqrt(k))*n; float fr=pow(1.-sqrt(k),5.); C=mix(sky(normalize(q)),un,.03+.97*fr); } else C=un;
+    if(k>0.){ vec3 q=1.333*rd+(1.333*ci-sqrt(k))*n; float fr=pow(1.-sqrt(k),5.); C=mix(un,mix(sky(normalize(q)),un,.03+.97*fr),smoothstep(0.,.10,k)); } else C=un;
     C+=vec3(1.2,.9,.45)*.05*max(0.,1.2-abs(c.x+c.y)*.12); }
   if(hit==2){ vec4 m=bed(p.xy); float e=.0011+.0008*t; vec3 n=normalize(vec3(bz(p.xy-vec2(e,0))-bz(p.xy+vec2(e,0)),bz(p.xy-vec2(0,e))-bz(p.xy+vec2(0,e)),2.*e));
     float sh=1.; for(int i=1;i<9;i++){ float s=.004*float(i*i)*.35+.003; vec3 q=p+L*s; sh=min(sh,sat(1.+(q.z-bz(q.xy))/s*7.)); }

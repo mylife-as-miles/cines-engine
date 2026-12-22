@@ -22,8 +22,8 @@ float caustic(vec3 p,int n,bool fine){ float d=max(H-p.z,.02); vec2 q=p.xy+L.xy/
   if(fine){ waves(q+g*k*.8,n,g,c); }
   float J=(1.-k*c.x)*(1.-k*c.y)-k*k*c.z*c.z; return fine?.78/(sqrt(J*J+.05)+.10):.62/(abs(J)+.16); }
 vec3 sky(vec3 d){ float z=max(d.z,0.), f=sat(dot(normalize(d.xy+1e-4),normalize(L.xy))*.5+.5);
-  vec3 c=mix(mix(vec3(2.3,.66,.62),vec3(4.4,1.75,.50),f*f*f),vec3(.62,.60,1.55),smoothstep(.10,.95,z));
-  c=mix(c,vec3(3.0,.95,.95),.75*smoothstep(.45,.7,fbm(d.xy/(z+.18)*1.4+3.)));
+  vec3 c=mix(mix(vec3(1.55,.80,.62),vec3(4.2,1.85,.62),f*f*f),vec3(.30,.62,1.30),smoothstep(.08,.80,z));
+  c=mix(c,vec3(2.5,1.30,.82),.55*smoothstep(.45,.7,fbm(d.xy/(z+.18)*1.4+3.)));
   return c+vec3(16.,9.,3.6)*pow(sat(dot(d,normalize(vec3(L.xy,.42)))),220.); }
 const vec3 EXT=vec3(1.05,.34,.40);
 vec3 fog(vec3 rd){ float s=pow(sat(dot(rd,L)*.5+.5),3.); return mix(vec3(.002,.060,.098),vec3(.050,.31,.215),s)+vec3(.05,.085,.03)*sat(rd.z); }
