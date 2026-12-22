@@ -240,6 +240,8 @@ def main():
     ap.add_argument("--lines", help="FROM-TO: mix only these lines, on the clock built from lines.json")
     ap.add_argument("--out", default=os.path.join(ROOT, "out/audio/mix.wav"))
     ap.add_argument("--m4a", help="also encode AAC here, and hold its true peak at or under tp_max_aac")
+    ap.add_argument("--cues", default=CUES, help="the sound data (audio/cues_v2.json for the V2 script)")
+    ap.add_argument("--place", default=PLACE, help="the score's placements (audio/score/placements_v2.json for V2)")
     ap.add_argument("--voice", help="a folder of narration takes <ch>_<nn>.wav (another narrator drops in here)")
     ap.add_argument("--beds", choices=["script", "picture"], help="beds from cues.json spans (script) or the shots' stages")
     ap.add_argument("--stems", action="store_true", help="also write the narration and everything else (FLAC, at the master gain)")
@@ -247,8 +249,8 @@ def main():
     ap.add_argument("--keep-wav", action="store_true", help="keep the WAV when an m4a is written (disk is tight)")
     a = ap.parse_args()
 
-    cues = json.load(open(CUES))
-    place = json.load(open(PLACE)) if os.path.exists(PLACE) else {"cues": [], "stopdowns": []}
+    cues = json.load(open(a.cues))
+    place = json.load(open(a.place)) if os.path.exists(a.place) else {"cues": [], "stopdowns": []}
     MX = dict(DEFAULT_MIX, **cues.get("mix", {}))
     if not a.lines and os.path.exists(a.edl):
         edl = json.load(open(a.edl))

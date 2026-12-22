@@ -121,3 +121,21 @@ the author's explicit go, and this machine has no Gemini key yet. The package, r
 
 Also needed: a Gemini key on this machine (an environment secret for `generativelanguage.googleapis.com`), and about
 30 minutes of checking and placing. Nothing is spent until the author says go.
+
+---
+
+# V2 score (22 December 2026)
+
+The V2 script has its own score: `audio/tools/score_v2.py` writes two pieces as notes and plays them with fluidsynth on
+MuseScore_General (recorded piano, cello, strings, harp; MIT, parts CC0 and public domain; Debian packages `fluidsynth`
+and `musescore-general-soundfont`). Free, no drums, no synth pads. `audio/score/placements_v2.json` places them;
+`audio/cues_v2.json` holds the rooms and the one effect.
+
+- **One** (C minor, 72 bpm, 0:00 to 4:23) plays straight through the whole story and lands on E-flat under "They found
+  her alive". It never stops or fades to picture.
+- **Two** (A-flat major, 4:26 to the end) is the film's only change of music, at its one major turn. The last chord
+  falls as the picture goes to black and rings out.
+- Mix: `audio/tools/mix.py --edl design/edit/EDL_v2.json --cues audio/cues_v2.json --place
+  audio/score/placements_v2.json --out out/audio/mix_v2.wav --m4a out/audio/mix_v2.m4a`. Measured: -14.2 LUFS, true
+  peak -1.9 dBTP, no digital silence; music 20.6 dB under the voice, 6.9 dB higher between lines. A speech recogniser
+  heard every line of the finished mix correctly (the only differences were numbers written as digits).

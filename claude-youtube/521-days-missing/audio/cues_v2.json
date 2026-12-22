@@ -1,0 +1,201 @@
+{
+ "film": "521 Days Missing",
+ "about": "The V2 script's sound (design/script/v2, design/SHOTPLAN_V2.md 'Sound the picture needs'). Same language and levels as cues.json. One air for each stretch of story, not one per shot: the picture changes place every three seconds and a room that flips with it would be heard as cutting. No call, message, game, siren, drone or door sounds.",
+ "mix": {
+  "narration_lufs": -18.0,
+  "score_gain_db": 8.5,
+  "duck_db": 16.5,
+  "duck_down_s": 0.8,
+  "duck_up_s": 1.2,
+  "lookahead_s": 0.25,
+  "merge_gap_s": 0.8,
+  "bed_duck_db": 3.0,
+  "bed_xfade_s": 0.4,
+  "loop_xfade_s": 2.0,
+  "air_floor_lufs": -60.0,
+  "lufs": -14.0,
+  "tp_max_wav": -2.0,
+  "tp_max_aac": -1.5,
+  "end_fade_s": 0.0,
+  "note": "The last film's accepted v3.7 settings (tools/v3_7/make_cut_v3_7.py, cut_v3_7.json sound.v35): the score raised 8.5 dB and ducked 16.5 dB under the voice, 0.8 s down and 1.2 s up, so it sits about 8 dB lower under a line than between lines and moves slowly; beds 3 dB under the voice; no digital silence anywhere (the author's no_digital). The film ends on the last note's own decay, so no end fade."
+ },
+ "bed_mode": "script",
+ "stage_beds": {
+  "call_room": "amb_meeting_room",
+  "lake_town": "amb_lake_dusk",
+  "canyon_river": "amb_canyon_river",
+  "girl_room": "amb_house_night",
+  "basement_room": "amb_basement_hum",
+  "gamer_room": "amb_bedroom_fan",
+  "search_desk": "amb_office_night",
+  "desert_road": "amb_desert_wind",
+  "house_exterior": "amb_desert_wind",
+  "courtroom": "amb_courtroom",
+  "game_table": null
+ },
+ "stage_bed_lufs": {
+  "amb_meeting_room": -44,
+  "amb_lake_dusk": -40,
+  "amb_canyon_river": -38,
+  "amb_house_night": -46,
+  "amb_basement_hum": -44,
+  "amb_bedroom_fan": -44,
+  "amb_office_night": -45,
+  "amb_desert_wind": -42,
+  "amb_courtroom": -45
+ },
+ "beds": [
+  {
+   "id": "B01",
+   "from": "start",
+   "to": "02.01",
+   "sound": "amb_meeting_room",
+   "lufs": -44,
+   "xfade": 0.8,
+   "why": "the call: the agents' room from the first frame"
+  },
+  {
+   "id": "B02",
+   "from": "02.01",
+   "to": "02.05",
+   "sound": "amb_house_night",
+   "lufs": -46,
+   "xfade": 0.8,
+   "why": "the Utah house at night"
+  },
+  {
+   "id": "B03",
+   "from": "02.05",
+   "to": "03.01",
+   "sound": "amb_lake_dusk",
+   "lufs": -43,
+   "xfade": 0.8,
+   "why": "first light over the lake town"
+  },
+  {
+   "id": "B04",
+   "from": "03.01",
+   "to": "03.04-0.3",
+   "sound": "amb_desert_wind",
+   "lufs": -43,
+   "xfade": 0.8,
+   "why": "the high desert"
+  },
+  {
+   "id": "B05",
+   "from": "03.04-0.3",
+   "to": "04.01",
+   "sound": "amb_basement_hum",
+   "lufs": -45,
+   "xfade": 0.8,
+   "why": "the allegations: room tone only"
+  },
+  {
+   "id": "B06",
+   "from": "04.01",
+   "to": "04.04",
+   "sound": "amb_office_night",
+   "lufs": -45,
+   "xfade": 0.8,
+   "why": "the first articles"
+  },
+  {
+   "id": "B07",
+   "from": "04.04",
+   "to": "05.01",
+   "sound": "amb_house_night",
+   "lufs": -46,
+   "xfade": 0.8,
+   "why": "the vigil and the coverage: a little night air"
+  },
+  {
+   "id": "B08",
+   "from": "05.01",
+   "to": "05.04",
+   "sound": "amb_basement_hum",
+   "lufs": -44,
+   "xfade": 0.8,
+   "why": "the phone in the basement"
+  },
+  {
+   "id": "B09",
+   "from": "05.04",
+   "to": "06.05",
+   "sound": "amb_bedroom_fan",
+   "lufs": -45,
+   "xfade": 0.8,
+   "why": "the other family's house"
+  },
+  {
+   "id": "B10",
+   "from": "06.05",
+   "to": "07.01",
+   "sound": "amb_meeting_room",
+   "lufs": -44,
+   "xfade": 0.8,
+   "why": "the tip reaches the FBI"
+  },
+  {
+   "id": "B11",
+   "from": "07.01",
+   "to": "07.03",
+   "sound": "amb_basement_hum",
+   "lufs": -45,
+   "xfade": 0.8,
+   "why": "her side"
+  },
+  {
+   "id": "B12",
+   "from": "07.03",
+   "to": "08.01",
+   "sound": "amb_meeting_room",
+   "lufs": -44,
+   "xfade": 0.8,
+   "why": "the call: the same room as the opening"
+  },
+  {
+   "id": "B13",
+   "from": "08.01",
+   "to": "08.06",
+   "sound": "amb_desert_wind",
+   "lufs": -42,
+   "xfade": 0.8,
+   "why": "Oregon, that day"
+  },
+  {
+   "id": "B14",
+   "from": "08.06",
+   "to": "09.01",
+   "sound": "amb_courtroom",
+   "lufs": -45,
+   "xfade": 0.8,
+   "why": "the court"
+  },
+  {
+   "id": "B15",
+   "from": "09.01",
+   "to": "09.04$+0.3",
+   "sound": "amb_lake_dusk",
+   "lufs": -43,
+   "xfade": 0.6,
+   "why": "back to the lake town; it goes with the picture, and the last note is left alone"
+  }
+ ],
+ "effects": [
+  {
+   "id": "E08",
+   "chapter": "08",
+   "sound": "sfx_gravel_arrive",
+   "at": "08.02@0.15",
+   "peak_db": -30,
+   "why": "officers arriving at the house: tyres on gravel, far off; not a raid"
+  }
+ ],
+ "silences": [],
+ "never": [
+  "No fake radio, 911, call or video-call audio; no recreated voices; no notification, message or ringtone sounds presented as real (the phone, the game and the call are silent).",
+  "No splash for the phone in the river, no door breach, no gavel, no sirens, no impacts or stingers on any reference to abuse.",
+  "No game sounds: the game is never made to sound like anything.",
+  "Never two effects within 150 ms; about one effect every three minutes."
+ ]
+}
