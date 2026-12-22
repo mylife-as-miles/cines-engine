@@ -155,6 +155,26 @@ def hand_dir(arm, side, want):
     br.aim(arm, f"hand_{side}", Vector(want))
 
 
+def hang_hand(arm, side, more=0.0):
+    """A hand hanging with nothing to do: from the editor's nearly straight, fanned fingers, each one a little more
+    bent than the one before it from the first to the last, lying close together, the thumb resting beside them."""
+    bend = {"index": (1, 5, 4), "middle": (6, 9, 5), "ring": (9, 12, 6), "pinky": (9, 14, 7)}
+    close = {"index": 7.0, "middle": 5.0, "ring": -1.5, "pinky": -6.5}
+    for f, deg in bend.items():
+        _, across, normal = br.palm_frame(arm, side)
+        n = f"{f}_01_{side}"
+        fwd = br.limb_dir(arm, n)
+        toward = fwd.cross(across)                             # turns the finger toward the last finger's side
+        br.rot_world(arm, n, toward.normalized(), close[f])
+        for i, d in enumerate(deg, 1):
+            n = f"{f}_0{i}_{side}"
+            br.rot_world(arm, n, br.limb_dir(arm, n).cross(br.palm_frame(arm, side)[2]).normalized(), d + more)
+    fwd = br.palm_frame(arm, side)[0]
+    for i, d in enumerate((20, 10, 2), 1):                      # the thumb falls in beside the first finger
+        n = f"thumb_0{i}_{side}"
+        br.rot_world(arm, n, br.limb_dir(arm, n).cross(fwd).normalized(), d)
+
+
 def head_look(arm, want_fwd, amount=1.0, bones=("neck_01", "neck_02", "head")):
     """Turn the head (spread over the neck) so the face looks along want_fwd."""
     share = amount / len(bones)
@@ -202,6 +222,51 @@ def flat_feet(arm, body_obj):
             br.rot_world(arm, f"foot_{s}", h.cross(Vector((0, 0, 1))), pitch)
             if abs(pitch) < 0.4:
                 break
+
+
+SEAT_PRESS = 0.034                                             # how far a seat sinks into itself on a hard floor
+BOOT_SOLE = 0.0315                                             # the editor's lace-up boots, under the bare foot
+
+
+def floor_under(P, pelvis):
+    """Height of the floor for somebody sitting on it: a little above the lowest point of the round seat, which the
+    floor presses flat (press_seat)."""
+    near = np.hypot(P[:, 0] - pelvis[0], P[:, 1] - pelvis[1]) < 0.2
+    return float(P[near, 2].min()) + SEAT_PRESS
+
+
+def press_seat(P, pelvis, floor, gap=0.004, reach=0.30):
+    """A seat on the floor: what would go through it lies flat on it (gap: the cloth between), and the flesh beside it
+    swells out a little."""
+    P = np.array(P, float)
+    h, v = P[:, 2] - floor - gap, P[:, :2] - np.array([pelvis[0], pelvis[1]])
+    r = np.maximum(np.linalg.norm(v, axis=1), 1e-6)
+    near = np.clip((reach - r) / 0.06, 0, 1)
+    out = 0.011 * near * np.clip(r / 0.06, 0, 1) * np.exp(-(np.maximum(h, 0) / 0.035) ** 2)
+    P[:, :2] += v / r[:, None] * out[:, None]
+    soft = 0.006                                               # no hard rim where the flat begins
+    P[:, 2] += near * (soft * np.logaddexp(0, h / soft) - h) * (h < 6 * soft)
+    return P
+
+
+UPRIGHT = {"foot": Vector((0.9995, 0.032, 0.0)), "ball": Vector((-0.032, 0.9995, 0.0))}    # each bone's own up on a standing left foot
+
+
+def stand_foot(arm, body_obj, side, out_deg=0.0):
+    """Set a foot flat with its toes straight, turned outward by out_deg; returns the ankle's height over the sole."""
+    sg = 1 if side == "l" else -1
+    for b in ("foot", "ball"):
+        n = f"{b}_{side}"
+        up = ((arm.matrix_world @ arm.pose.bones[n].matrix).to_3x3() @ (UPRIGHT[b] * sg)).normalized()
+        z = Vector((0, 0, 1))
+        if up.angle(z) > 1e-4:
+            br.rot_world(arm, n, up.cross(z).normalized(), math.degrees(up.angle(z)))
+    if out_deg:
+        br.rot_world(arm, f"foot_{side}", Vector((0, 0, 1)), sg * out_deg)
+    g = {v.index for v in body_obj.vertex_groups if v.name in (f"foot_{side}", f"ball_{side}")}
+    P = br.eval_points(body_obj)
+    sole = min(P[v.index].z for v in body_obj.data.vertices if any(q.group in g and q.weight > 0.5 for q in v.groups))
+    return br.bone_head(arm, f"foot_{side}").z - sole
 
 
 def _seated_props(holder, arm, body_obj, cid, garments, with_legs=True):
@@ -283,7 +348,12 @@ def agent_c_stand(holder, arm, body_obj, garments):
     br.reach(arm, "r", Vector((2 * mid - wl.x - 0.030, wl.y - 0.035, wl.z + 0.020)), sh + Vector((-0.20, 0.4, -0.3)))
     palm_to(arm, "r", Vector((1, 0.35, 0)))
     hand_dir(arm, "r", Vector((0.02, -0.10, -0.99)))
-    br.curl(arm, "r", (14, 18, 10), (8, 10, 6))
+    hand_dir(arm, "l", Vector((0.19, -0.10, -0.97)))
+    inward = Vector((-1, -0.22, 0))
+    fwd, _, n = br.palm_frame(arm, "l")                         # the palm toward the thigh; the forearm stays as it was draped
+    br.rot_world(arm, "hand_l", fwd, math.degrees(math.atan2(n.cross(inward).dot(fwd), n.dot(inward))))
+    hang_hand(arm, "r", 2.0)
+    hang_hand(arm, "l")
     head_look(arm, Vector((0.25, -1, 0)), 0.7)
     return []
 
@@ -383,29 +453,19 @@ def _both_hands_hold(arm, centre, toward, up_hint, width=0.075, back=0.035):
 
 
 def teen_sit_floor(holder, arm, body_obj, garments):
-    """On the floor, knees drawn up, forearms on the knees, a phone held low in both hands, its screen toward
-    her (its back away from a camera behind her is hidden by her body anyway)."""
+    """On the floor, knees drawn up, both boots flat on it, forearms on the knees, a phone held low in both hands, its
+    screen toward her (its back away from a camera behind her is hidden by her body anyway)."""
     pel = br.bone_head(arm, "pelvis")
-    bottom = seat_height(body_obj, arm, garments + [body_obj])
-    shoes = [g for g in garments if "_shoes" in g.name]
-    lift = 0.0 if shoes else 0.030                               # posed bare: room for the boots' soles
-    for _ in range(3):
+    lean(arm, 8)
+    high = {"l": 0.075, "r": 0.075}
+    for _ in range(3):                                         # the thighs' fold moves the lowest point of the seat a little
+        floor = floor_under(body_points(body_obj), pel)
         for s, sg in (("l", 1), ("r", -1)):
             th = br.bone_head(arm, f"thigh_{s}")
-            ankle = Vector((th.x + sg * 0.04, pel.y - 0.56, bottom + 0.085 + lift))
+            ankle = Vector((th.x + sg * 0.04, pel.y - 0.56, floor + high[s] + BOOT_SOLE))
             br.reach_chain(arm, f"thigh_{s}", f"calf_{s}", f"foot_{s}", ankle, th + Vector((sg * 0.1, -0.4, 0.6)))
-            br.aim(arm, f"foot_{s}", Vector((sg * 0.08, -0.85, -0.5)))
-        bpy.context.view_layer.update()
-        if not shoes:
-            break
-        # the soles and the seat of the trousers must meet the same floor
-        sole = min(p.z for o in shoes for p in br.eval_points(o))
-        seat = seat_height(body_obj, arm, [g for g in garments if "_shoes" not in g.name] + [body_obj])
-        if abs(seat - sole) < 0.003:
-            break
-        lift += seat - sole
-    print("SIT_FLOOR lift", round(lift, 4))
-    lean(arm, 8)
+            high[s] = stand_foot(arm, body_obj, s)
+    print("SIT_FLOOR floor", round(floor, 4), "after", round(floor_under(body_points(body_obj), pel), 4))
     knees = (br.bone_head(arm, "calf_l") + br.bone_head(arm, "calf_r")) / 2
     hj = br.bone_head(arm, "head")
     centre = Vector((pel.x, (knees.y + hj.y) / 2 - 0.02, knees.z + 0.02))

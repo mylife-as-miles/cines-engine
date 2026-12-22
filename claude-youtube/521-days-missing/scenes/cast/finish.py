@@ -1020,8 +1020,9 @@ def neck_tie(G, key="tie", top_drop=0.010, reach=None, w0=0.031, w1=0.084):
     return [blade, part("tie_knot", key, "silk", e, F, KK)]
 
 
-def cuffs(G, body, joints, key="shirt", show=0.013, back=0.05, slack=0.006):
-    """The shirt's cuffs, coming out of the jacket sleeves."""
+def cuffs(G, body, joints, key="shirt", show=0.013, back=0.05, slack=0.006, past=0.004):
+    """The shirt's cuffs, coming out of the jacket sleeves. past: how far beyond the wrist joint they are cut to clear the
+    hand (a hanging hand lies in line with its sleeve; a bent one must not count)."""
     out, btn = [], []
     for sd in "lr":
         hem = np.unique(np.concatenate([v for k, v in G.edges.items() if k.startswith(f"sleeve_{sd}") and k.endswith(":hem")]))
@@ -1037,7 +1038,7 @@ def cuffs(G, body, joints, key="shirt", show=0.013, back=0.05, slack=0.006):
         a = np.linspace(0, 2 * np.pi, 49)[:-1]
         n = np.stack([np.cos(a), np.sin(a)], 1)
         q = body - W
-        s = ((q @ d) > min(t0, -0.05)) & ((q @ d) < min(t1, 0.004)) & (np.linalg.norm(q - np.outer(q @ d, d), axis=1) < 0.06)
+        s = ((q @ d) > min(t0, -0.05)) & ((q @ d) < min(t1, past)) & (np.linalg.norm(q - np.outer(q @ d, d), axis=1) < 0.06)
         Q = np.stack([q[s] @ u, q[s] @ v], 1)
         c = (Q.min(0) + Q.max(0)) / 2
         sup = np.array([((Q - c) @ m).max() for m in n]) + slack
@@ -1077,6 +1078,11 @@ def editor_worn(cid, pose):
     for n in want:
         f = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-{'boots' if n == 'boots' else 'carried'}.npz"))
         out[n] = [f["P" if n == "boots" else n].astype(float), d[f"{n}_T"].astype(int)]
+    if "floor" in pose:                                            # sat on: nothing goes through the floor, layers keep their order
+        z = json.loads(str(np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["props"]))["floor"][1][2]
+        for n in out:
+            if n != "boots":
+                out[n][0][:, 2] = z + 0.0012 * np.logaddexp(0, (out[n][0][:, 2] - z) / 0.0012)
     return out
 
 
@@ -1108,8 +1114,9 @@ def soft_heads(G, radius=0.030, rounds=50):
 
 
 def plain_jeans(d):
-    """Points of the editor's cargo jeans that are only trimmings: its straps, the studs down its sides and the loose
-    tapes hanging from its pockets. Plain clothes go without."""
+    """Points of the editor's cargo jeans that are only trimmings: the pouches on its legs with their flaps and
+    stitching, its straps, the studs down its sides and the loose tapes. Plain clothes go without: the leg under them is
+    one whole piece of cloth."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     P, T = d["cargo_P"].astype(float), d["cargo_T"].astype(int)
@@ -1128,7 +1135,17 @@ def plain_jeans(d):
     for k, where in (("straps", hi[:, 2] < 0.93), ("hardware", (hi[:, 2] < 0.93) & (np.abs(lo + hi)[:, 0] > 0.04)), ("seams", tape), ("stitches", tape)):
         v = np.unique(T[kind == k])
         out[v[where[of[v]]]] = True
-    return out
+    pouch = (hi[:, 2] < 0.70) & (np.abs(lo + hi)[:, 0] > 0.30)
+    v = np.unique(T[kind == "pockets"])
+    v = v[pouch[of[v]]]
+    out[v] = True
+    near = cKDTree(P[v]).query(P)[0] < 0.012
+    for k in ("seams", "stitches", "hardware"):                    # what is sewn to the pouches
+        q = np.unique(T[kind == k])
+        share = np.bincount(of[q], near[q], of.max() + 1) / np.maximum(np.bincount(of[q], minlength=of.max() + 1), 1)
+        out[q[(share > 0.8)[of[q]] & (hi[of[q], 2] < 0.72)]] = True
+    loose = cKDTree(P[np.unique(T[kind == "whole"])]).query(P)[0]    # and what hung on them, clear of the leg
+    return out | ((np.bincount(of, loose) / np.bincount(of))[of] > 0.018)
 
 
 def outfit(cid, pose, names, log=print):
@@ -1241,6 +1258,9 @@ def outfit(cid, pose, names, log=print):
                 v = p - worn[k][0]
                 size = np.linalg.norm(v, axis=1)
                 p = worn[k][0] + v * (np.clip((z - w.crotch - 0.05) / 0.05, 0, 1) * np.minimum(1, 0.010 / np.maximum(size, 1e-9)))[:, None]
+            if k == "boots" and "floor" in pose:                  # their soles stay flat on the floor
+                z0 = worn[k][0][:, 2]
+                p[:, 2] += (z0 - p[:, 2]) * np.clip((z0.min() + 0.06 - z0) / 0.03, 0, 1)
             worn[k][0] = p
             solids[k] = Solid(*worn[k])
             if k == "hoodie":                                    # what lies under it goes by its sheet: the mesh itself has a lining
@@ -1285,7 +1305,7 @@ def outfit(cid, pose, names, log=print):
     if "socks" in shoe_parts or "boots" in worn:
         hid |= skin_a[:, 2] < 0.21
     if "cargo" in worn:
-        hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < w.waist - 0.06)
+        hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < (w.armpit - 0.03 if "hoodie" in worn else w.waist - 0.06))
     if cid in SHOES:                                               # the foot is inside its shoe whatever the rays say
         for sd, (Q, foot, an) in sh.flat_feet(w, skin_a, skin_t).items():
             low = Q[:, 2] - Q[foot, 2].min()

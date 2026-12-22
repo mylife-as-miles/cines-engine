@@ -106,10 +106,10 @@ def _finish():
     """How each garment is finished: colour key, fabric, thickness, and the function that adds its details."""
     import finish as f
 
-    def suit_shirt(g, x, tie=False, collar=True, **k):
+    def suit_shirt(g, x, tie=False, collar=True, past=0.004, **k):
         a, b = f.finish_shirt(g, **k) if collar else f.finish_top(g)
         j = x["others"]["jacket"]
-        c, d = f.cuffs(j, x["body"], x["joints"]) if collar else ([], [])    # a blouse's sleeve ends inside the jacket's
+        c, d = f.cuffs(j, x["body"], x["joints"], past=past) if collar else ([], [])    # a blouse's sleeve ends inside the jacket's
         if tie:
             a = [q for q in a if q["name"] != "placket"]
             a, b = a + f.neck_tie(g, reach=j.info["break_y"] - 0.004), []    # the tie hangs over the shirt's buttons
@@ -122,7 +122,7 @@ def _finish():
     return {
         ("agent_a", "shirt"): shirt(tie=True), ("agent_a", "trousers"): trews, ("agent_a", "jacket"): suit(),
         ("agent_b", "shirt"): dict(shirt(collar=False), neck_fair=0.040, margin=0.045, cut=0.068), ("agent_b", "trousers"): trews, ("agent_b", "jacket"): dict(suit(womens=True, cuff_buttons=0), set_in=dict(roll=0.0006), soft_heads={}),
-        ("agent_c", "shirt"): shirt(), ("agent_c", "trousers"): trews, ("agent_c", "jacket"): dict(suit(), set_in=dict(roll=0.0028), soft_heads=dict(radius=0.026, rounds=30)),
+        ("agent_c", "shirt"): shirt(past=0.016), ("agent_c", "trousers"): trews, ("agent_c", "jacket"): dict(suit(), set_in=dict(roll=0.0028), soft_heads=dict(radius=0.026, rounds=30)),
         ("parent", "trousers"): casual, ("parent", "top"): tee,
         ("parent", "cardigan"): dict(key="cardigan", kind="knit", thick=0.0026, smooth=2, trim=("cuff_l", "cuff_r"), set_in=dict(roll=0.0008, sink=0.0013),
                                      details=lambda g, x: f.finish_cardigan(g)),

@@ -252,10 +252,14 @@ def frames(cid, pose, a):
             lo = [min(p[i] for p in c) for i in range(3)]
             hi = [max(p[i] for p in c) for i in range(3)]
             props[o.name] = (lo, hi)
-    if "floor" in pose:                                          # sitting on it: the floor is where the seat rests
+    if "floor" in pose:                                          # sitting on it: the seat is pressed flat against it
         pel = J["pelvis"]
-        near = np.hypot(final[:, 0] - pel[0], final[:, 1] - pel[1]) < 0.2
-        z = float(final[near, 2].min())
+        z = poses.floor_under(final, pel)
+        final = poses.press_seat(final, pel, z)
+        for k in range(FRAMES + 1):
+            t = k / FRAMES
+            on = np.clip((t - 0.6) / 0.4, 0, 1)
+            seq[k] = seq[k] + on * (poses.press_seat(seq[k], pel, z) - seq[k])
         props["floor"] = ([-1.2, -1.6, z - 0.06], [1.2, 1.0, z])
     path = os.path.join(OUT, "cloth", f"{cid}-{pose}.npz")
     np.savez_compressed(path, frames=np.array(seq, np.float32), shift=np.array(shift), joints=json.dumps(J),

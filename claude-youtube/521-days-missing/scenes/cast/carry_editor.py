@@ -30,6 +30,9 @@ CLOTH = {
 }
 
 
+GRIP = 0.86
+
+
 def flat(P, T):
     """Each triangle laid flat on its own, its second axis along the garment's length."""
     e1, e2 = P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]
@@ -160,6 +163,9 @@ def run(cid, pose, names=("cargo", "hoodie"), log=print):
         _, foot, _ = Body(w.P.astype(np.float32), w.F).closest(c.astype(np.float32), 0.5)
         T, _ = D.orient(T, P, c - foot)
         rest = flat(P, T)
+        if name == "hoodie":                                       # its bottom rib grips: knitted narrower than the body of it
+            low = (of == "ribbing") & (np.abs(P[T][:, :, 0]) < 0.24).all(1) & (P[T][:, :, 2].max(1) < w.waist + 0.02)
+            rest[low, :, 0] *= GRIP
         cl = {k: np.array([CLOTH[name][o][k] for o in of], float) for k in ("weight", "warp", "weft", "shear", "bend", "stretch")}
         per = {}
         for k in ("bend", "stretch"):
@@ -169,8 +175,8 @@ def run(cid, pose, names=("cargo", "hoodie"), log=print):
                 np.add.at(n, T[:, q], 1)
             per[k] = s / np.maximum(n, 1)
         pad = np.full(len(w.P), 0.0015) + (w.hollows(w.crotch + 0.02, w.waist, 0.02) + w.shoe_pads(0.02) if name == "cargo" else w.hollows(w.waist, w.armpit + 0.08, 0.02))
-        if name != names[0]:
-            pad = np.maximum(pad, layer(w, cid, pose, last, [names[0]]))
+        if name == "hoodie":
+            pad = np.maximum(pad, layer(w, cid, pose, last, ["cargo"]))
         B, F, shift = moving(w, cid, pose, pad)
         x = P + shift
         # start clear of the padded body
@@ -186,10 +192,86 @@ def run(cid, pose, names=("cargo", "hoodie"), log=print):
         first = None if still is None else still[:1]
         C.run([B[0]], 40, targets=first, label=f"{name} settles")
         C.run(B, 540, targets=still, label=f"{name} into {pose}")
-        y = C.run([B[-1]], 300, targets=None if still is None else still[-1:], label=f"{name} rests", quiet=2.0)
+        y = C.run([B[-1]], 420, targets=None if still is None else still[-1:], label=f"{name} rests", quiet=2.0)
+        if name == "hoodie" and "floor" in pose:
+            y = gathered(y, P, T, rest, low, np.intersect1d(T[low], T[of == "body"]), B[-1], F, dict(cl, **per, damping=1.0), pins, tacks, log)
         log(f"  {name}: {len(D.crossings(y, T))} edges crossing at the end")
         np.savez_compressed(os.path.join(OUT, "cloth", f"{cid}-{pose}-{name}.npz"), x=y.astype(np.float32), tri=T.astype(np.int32),
                             x0=(P + shift).astype(np.float32), of=of, body=B[-1][:len(w.P)].astype(np.float32))
+
+
+def gathered(x, P, T, rest, low, seam, body, F, cloth, pins, tacks, log=print, reach=0.012):
+    """Sitting with the knees drawn up, the front of the bottom rib is caught in the lap and its back is left standing
+    off the hips. Do what the wearer would: take the back of the rib (seam: the points it is sewn on at), pull it down
+    onto the hips, its own depth below the seam, and let go."""
+    from body import Body
+    B = Body(body.astype(np.float32), F)
+
+    def against(q):
+        h, foot, _ = B.closest(q.astype(np.float32), 0.3)
+        v = (q - foot) * np.sign(h)[:, None]
+        return np.abs(h), foot + v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-9) * 0.006
+    h, _ = against(x[seam])
+    far = (h > reach) & (x[seam, 1] > 0.0)
+    log(f"  hoodie rib: {int(far.sum())} of {len(seam)} seam points stand off the hips, by up to {h[far].max() * 1000 if far.any() else 0:.0f} mm")
+    if not far.any():
+        return x
+    top = x[seam].copy()
+    top[far] = against(x[seam][far] - np.array([0, 0, 1.0]) * (0.18 * h[far])[:, None])[1]
+    near = cKDTree(P[seam]).query(P[seam], k=5)[1]
+    for _ in range(3):                                             # an even line, not one point at a time
+        top[far] = (0.5 * top + 0.5 * top[near].mean(1))[far]
+    rib = np.setdiff1d(np.unique(T[low]), np.r_[seam, pins])
+    k = cKDTree(P[seam][:, :2]).query(P[rib][:, :2], k=3)[1]
+    use = far[k].all(1)
+    rib, k = rib[use], k[use]
+    under = top[k].mean(1)
+    under[:, 2] -= np.maximum(P[seam][k, 2].mean(1) - P[rib, 2], 0)
+    take, goal = np.r_[seam[far], rib], np.vstack([top[far], against(under)[1]])
+    C = D.Cloth(x, T, rest, body, F, cloth, pins=np.r_[pins, take], tacks=tacks or None, log=log)
+    a = np.linspace(0, 1, 13)[:, None, None]
+    path = np.concatenate([np.repeat(x[pins][None], 13, 0), x[take] + a * (goal - x[take])], 1)
+    C.run([body] * 13, 150, targets=path, label="hoodie rib drawn in")
+    y = C.run([body], 90, targets=path[-1:], label="hoodie rib held")
+    C = D.Cloth(y, T, rest, body, F, cloth, pins=pins, tacks=tacks or None, log=log)
+    return C.run([body], 90, targets=x[pins][None], label="hoodie rib let go", quiet=2.0)
+
+
+def softened(x, T, still, turn=48.0, rounds=6, most=0.030, log=print):
+    """Heavy fleece does not hold a sharp point: where the sheet turns by more than `turn` degrees over one edge, it is
+    smoothed until it no longer does."""
+    H = D.hinges(T)[1]
+    E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
+    n = np.bincount(E.ravel(), minlength=len(x)).astype(float)
+    keep = np.zeros(len(x), bool)
+    keep[still] = True
+    y = x.copy()
+
+    def sharp():
+        a, b, c, d = y[H[:, 2]], y[H[:, 3]], y[H[:, 0]], y[H[:, 1]]
+        n1, n2 = np.cross(b - a, c - a), np.cross(d - a, b - a)
+        cos = (n1 * n2).sum(1) / np.maximum(np.linalg.norm(n1, axis=1) * np.linalg.norm(n2, axis=1), 1e-18)
+        return cos < np.cos(np.radians(turn))
+    first = int(sharp().sum())
+    for _ in range(rounds):
+        w = np.zeros(len(x))
+        w[np.unique(H[sharp()])] = 1.0
+        for _ in range(3):                                         # and a little way round it
+            m = w.copy()
+            np.maximum.at(m, E[:, 0], w[E[:, 1]] * 0.75)
+            np.maximum.at(m, E[:, 1], w[E[:, 0]] * 0.75)
+            w = m
+        w[keep] = 0
+        for _ in range(8):
+            s = np.zeros_like(y)
+            np.add.at(s, E[:, 0], y[E[:, 1]])
+            np.add.at(s, E[:, 1], y[E[:, 0]])
+            y += (0.5 * w)[:, None] * (s / n[:, None] - y)
+    v = y - x
+    size = np.linalg.norm(v, axis=1, keepdims=True)
+    y = x + v * np.minimum(1, most / np.maximum(size, 1e-9))
+    log(f"  sharp edges {first} -> {int(sharp().sum())}, moved by up to {np.linalg.norm(y - x, axis=1).max() * 1000:.0f} mm")
+    return y
 
 
 RIDES = {"body": "body", "sleeves": "sleeves", "hood": "hood", "ribbing": "ribbing"}
@@ -220,6 +302,11 @@ def finish(cid, pose, names=("cargo", "hoodie")):
         t = h["tri"][np.isin(h["of"], ["body", "ribbing"]) & (np.abs(h["x0"][h["tri"]][:, :, 0]) < 0.20).all(1)]
         use, back = np.unique(t, return_inverse=True)
         x = h["x"].astype(float)
+        if "floor" in pose:
+            still = np.unique(h["tri"][(h["of"] == "hood") | ((h["of"] == "ribbing") & (np.abs(h["x0"][h["tri"]][:, :, 0]) > 0.30).any(1))])
+            x = softened(x, h["tri"].astype(int), still)       # the hood keeps its folds, the cuffs their grip
+            f = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))
+            x = lift_off(x, h["tri"].astype(int), Solid(f["frames"][-1], Wearer(cid).F), 0.004, rounds=12)
         y = lift_off(x[use], back.reshape(-1, 3), Solid(c["x"], c["tri"]), 0.0045, rounds=40, deep=0.065)
         print(f"  hoodie lifted over the jeans by up to {np.linalg.norm(y - x[use], axis=1).max() * 1000:.0f} mm")
         x[use] = y

@@ -45,6 +45,35 @@ def props_to_floor(z=0.0):
             v.co = Wi @ Vector((p.x, p.y, hi + (p.z - hi) * (hi - z) / (hi - lo)))
 
 
+def press_body(arm, body):
+    """Sitting on the floor: the skin of the seat pressed flat, as the clothes were draped on it (cloth_body.frames).
+    Kept as a shape key, so the rig still moves the body."""
+    import numpy as np
+
+    import poses
+    from cloth_body import bone_worlds, raw_mesh
+    P = np.array([p[:] for p in br.eval_points(body)])
+    pel = br.bone_head(arm, "pelvis")
+    d = poses.press_seat(P, pel, poses.floor_under(P, pel)) - P
+    rows = np.flatnonzero(np.linalg.norm(d, axis=1) > 1e-5)
+    _, _, names, W = raw_mesh(body)
+    now, _ = bone_worlds(arm)
+    A = np.zeros((len(P), 3, 3))
+    for i, n in enumerate(names):
+        if n in now:
+            A += W[:, i, None, None] * np.array(now[n] @ (arm.matrix_world @ arm.data.bones[n].matrix_local).inverted())[:3, :3]
+    v = np.linalg.solve(A[rows], d[rows][..., None])[..., 0] @ np.linalg.inv(np.array(body.matrix_world.to_3x3())).T
+    if body.data.shape_keys is None:
+        body.shape_key_add(name="Basis", from_mix=False)
+    k = body.shape_key_add(name="seat on the floor", from_mix=False)
+    for r, q in zip(rows.tolist(), v.tolist()):
+        k.data[r].co = k.data[r].co + Vector(q)
+    k.value = 1.0
+    bpy.context.view_layer.update()
+    Q = np.array([p[:] for p in br.eval_points(body)])
+    print("SEAT pressed", len(rows), "points by up to", round(float(np.linalg.norm(d, axis=1).max()) * 1000, 1), "mm; off by", round(float(np.abs(Q - P - d).max()) * 1000, 2), "mm")
+
+
 def save(cid, pose):
     """The posed, dressed character as a .blend (rig kept), and as a static GLB with the pose applied (meshes and
     the phone it holds)."""
@@ -70,6 +99,8 @@ def main():
     holder, arm, body = load(cid, pose)
     poses.apply(cid, pose, holder, arm, type("Body", (), {"obj": body}), [])
     bpy.context.view_layer.update()
+    if "floor" in pose:
+        press_body(arm, body)
     clothes = dress.dress(cid, pose, holder, body)               # draped on exactly this pose, in world space
     br.ground(holder, clothes + ([body] if not any("shoes" in o.name for o in clothes) else []))
     props_to_floor()

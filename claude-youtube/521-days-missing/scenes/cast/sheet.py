@@ -173,10 +173,7 @@ def studio(silhouette=False):
     cy.use_adaptive_sampling = True
     cy.max_bounces = 6
     cy.transparent_max_bounces = 48
-    try:
-        cy.use_denoising = bool(bpy.app.build_options.openimagedenoise)
-    except Exception:
-        cy.use_denoising = False
+    cy.use_denoising, cy.denoiser, cy.denoising_input_passes = True, "OPENIMAGEDENOISE", "RGB_ALBEDO_NORMAL"
     sc.render.threads_mode = "FIXED"
     sc.render.threads = 4
     sc.render.film_transparent = False
