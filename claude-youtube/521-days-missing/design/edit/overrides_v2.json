@@ -96,5 +96,14 @@
   "mode": null,
   "move": null,
   "plan": null
+ },
+ "v2-07-02": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-07-02.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  }
 }

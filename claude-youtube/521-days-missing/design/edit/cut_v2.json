@@ -1023,11 +1023,10 @@
    "at": "07.02",
    "line": "07.02",
    "to": "07.02@1.235",
-   "kind": "gfx",
-   "gfx": "lobby",
-   "mode": "cold",
+   "kind": "clip",
    "see": "The lobby, every row cold: any of them.",
-   "hero": false
+   "hero": false,
+   "clip": "out/gfx3/v2-07-02.mp4"
   },
   {
    "id": "v2-07-03",
@@ -1382,7 +1381,6 @@
   "v2-01-01: no clip out/gfx3/v2-01-01.mp4",
   "v2-01-03: no frame for call_room/wide",
   "v2-01-04: no frame for call_room/listen",
-  "v2-01-05: no frame for basement_room/call",
   "v2-02-01: no frame for lake_town/street_night",
   "v2-02-02: no frame for lake_town/window_night",
   "v2-02-03: no frame for girl_room/wide_dusk",
@@ -1392,21 +1390,17 @@
   "v2-02-10: no frame for lake_town/driveway_dawn_car1",
   "v2-02-11: no frame for lake_town/drone_dawn",
   "v2-02-13: no frame for girl_room/window_dawn",
-  "v2-03-04: no clip out/gfx3/v2-03-04.mp4",
   "v2-03-10: no frame for basement_room/wall",
   "v2-04-05: no frame for lake_town/vigil_night",
   "v2-04-06: no frame for girl_room/wide_dusk",
   "v2-05-03: no frame for basement_room/phone_on",
   "v2-05-04: no frame for basement_room/phone_on",
-  "v2-05-06: no frame for basement_room/phone_dark",
   "v2-06-10: no frame for call_room/speaker",
   "v2-06-11: no clip out/gfx3/v2-06-11.mp4",
   "v2-07-01: no frame for call_room/wide",
-  "v2-07-04: no frame for basement_room/call",
   "v2-07-05: no frame for call_room/listen",
   "v2-07-06: no frame for basement_room/call_wide",
   "v2-07-09: no frame for call_room/over",
-  "v2-07-10: no frame for basement_room/call",
   "v2-07-11: gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png"
  ]
 }
