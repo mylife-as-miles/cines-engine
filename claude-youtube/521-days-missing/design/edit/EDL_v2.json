@@ -174,7 +174,11 @@
      ],
      "depth": 4.1
     },
-    "depth": "out/stages/lantern/two.depth.json"
+    "depth": "out/stages/lantern/two.depth.json",
+    "tone": {
+     "ev": 0.45,
+     "gamma": 0.8
+    }
    },
    "layers": [],
    "voice": [
@@ -890,18 +894,47 @@
    "frames": 54,
    "duration": 2.25,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/tower/color_night.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for tower/night",
-    "slate": "v2-02-06"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "play": {
+     "keys": [
+      [
+       -0.006,
+       "out/stages/tower/color_night.png"
+      ],
+      [
+       0.114,
+       "out/stages/tower/color_night_on.png"
+      ],
+      [
+       1.044,
+       "out/stages/tower/color_night_on.png"
+      ],
+      [
+       1.594,
+       "out/stages/tower/color_night.png"
+      ]
+     ]
+    }
    },
    "layers": [],
    "voice": [
@@ -1450,7 +1483,7 @@
    "duration": 3.9167,
    "source": {
     "kind": "page",
-    "image": "out/stages/evidence_table/final_page.png",
+    "image": "out/stages/evidence_table/color_page.png",
     "move": {
      "push": 2.0
     },
@@ -1467,10 +1500,19 @@
      0.5
     ],
     "size": [
-     1280,
-     720
+     1920,
+     1080
     ],
-    "pins": "out/stages/evidence_table/final_page.corners.json",
+    "cam": {
+     "arc": 3,
+     "dolly": 5,
+     "hold": [
+      0.5,
+      0.5
+     ]
+    },
+    "depth": "out/stages/evidence_table/page.depth.json",
+    "pins": "out/stages/evidence_table/color_page.corners.json",
     "tex": {
      "gfx": "records",
      "mode": "doj_intro",
@@ -2074,7 +2116,7 @@
    "duration": 3.4583,
    "source": {
     "kind": "page",
-    "image": "out/stages/evidence_table/final_page.png",
+    "image": "out/stages/evidence_table/color_page.png",
     "move": {
      "push": 2.0
     },
@@ -2091,10 +2133,19 @@
      0.5
     ],
     "size": [
-     1280,
-     720
+     1920,
+     1080
     ],
-    "pins": "out/stages/evidence_table/final_page.corners.json",
+    "cam": {
+     "arc": -3,
+     "dolly": 5,
+     "hold": [
+      0.5,
+      0.5
+     ]
+    },
+    "depth": "out/stages/evidence_table/page.depth.json",
+    "pins": "out/stages/evidence_table/color_page.corners.json",
     "tex": {
      "gfx": "records",
      "mode": "fbi_aug",
@@ -3246,7 +3297,11 @@
      ],
      "depth": 4.1
     },
-    "depth": "out/stages/lantern/two.depth.json"
+    "depth": "out/stages/lantern/two.depth.json",
+    "tone": {
+     "ev": 0.45,
+     "gamma": 0.8
+    }
    },
    "layers": [],
    "voice": [
@@ -5470,13 +5525,9 @@
  "warnings": [
   "v2-02-03: MISSING no frame for girl_room/wide_night (a dark slate with its id)",
   "v2-02-04: no depth for out/stages/night_table/color_clock_944.png yet (a flat push stands in)",
-  "v2-02-06: 2 light state(s) not there yet (out/stages/tower/color_night.png): the plain plate stands in",
-  "v2-02-06: MISSING no frame for tower/night (a dark slate with its id)",
-  "v2-03-01: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-03-04: MISSING no clip out/gfx3/v2-03-04.mp4 (a dark slate with its id)",
   "v2-03-08: no depth for out/stages/house_exterior/color_door_lock.png yet (a flat push stands in)",
   "v2-03-09: MISSING no frame for house_exterior/window_amber1_dark (a dark slate with its id)",
-  "v2-04-02: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-04-06: MISSING no frame for girl_room/wide_night_off (a dark slate with its id)",
   "v2-05-02: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
   "v2-05-03: MISSING no frame for tower/head (a dark slate with its id)",

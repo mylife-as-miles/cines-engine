@@ -41,9 +41,10 @@ if __name__ == "__main__":
         for g in d.glob(f"{cam}.back*.depth.npz") if back else []:
             m = d / f".{g.name[:-10]}.one_piece"
             if m.exists() and m.stat().st_mtime >= g.stat().st_mtime: continue
-            w = np.load(g)["w"]; far = w < 1 / back; w[far] = 1 / (2 * back); tmp = d / f".{g.name[:-10]}.tmp.npz"; np.savez_compressed(tmp, w=w); tmp.replace(g); m.touch()
+            w = np.load(g)["w"]; far = (w > 1e-6) & (w < 1 / back);              # 0: nothing was rendered there, that stays
+            w[far] = 1 / (2 * back); tmp = d / f".{g.name[:-10]}.tmp.npz"; np.savez_compressed(tmp, w=w); tmp.replace(g); m.touch()
         if not (b or back) or (mark.exists() and mark.stat().st_mtime >= f.stat().st_mtime): continue
         w = np.load(f)["w"]; t = w.dtype; v = w.astype(np.float32)
         for q in b: v = one_piece(v, q)
-        if back: v[v < 1 / back] = 1 / (2 * back)
+        if back: v[(v > 1e-6) & (v < 1 / back)] = 1 / (2 * back)
         tmp = d / f".{cam}.tmp.npz"; np.savez_compressed(tmp, w=v.astype(t)); tmp.replace(f); mark.touch(); print("one piece each:", name, len(b), "lamps,", int((np.abs(v - w) > 1e-4).sum()), "samples")
