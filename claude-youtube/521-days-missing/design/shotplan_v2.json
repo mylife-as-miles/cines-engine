@@ -844,7 +844,7 @@
    "move": "drift left 2%",
    "words": null,
    "hero": false,
-   "note": "Text from real coverage published before October 2026, shown with its real date."
+   "note": "Text written for the film from what real coverage said before October 2026, with the real dates; no sentence is copied (the author, 22 Dec 2026)."
   },
   {
    "id": "v2-04-09",
@@ -1988,7 +1988,7 @@
   },
   {
    "name": "articles",
-   "spec": "NEW page gfx/articles.html: the article layout that chapters 2, 3 and 4 return to. Typeset article text built from real published coverage of the disappearance (published before October 2026, its real date shown), set as clean article pages on the film's dark ground: headline in Archivo sentence case, body in a plain text face, cold ink. No masthead, no logo, no byline, no URL. Every name, photo, username and search term masked by a soft in-place blur (no bars); the photo slot an empty cold panel; the town masked; 'Utah', the age and 9:44 p.m. legible. Several articles overlap so it reads as coverage like this, not one outlet. Amber only on her dot and the line that reaches the family. Modes: coverage (04.05, several articles, slow drift), minute (04.05, a pale cold line under 9:44 p.m.), read (06.03, pale marks under the age, 'missing', 'Utah'), date (06.04, the dateline held; PLAN.turn 0.5 s after the line ends: the date sinks and OCTOBER 2026 rises in its place), return (09.01, the layout again, cold), one (09.02, one article alone), share (09.02, cold lines out to many small points), reach (09.03, one line turns amber to one plain point that stands for a household, never a person), sender (09.04, the amber line traced back to her amber dot; the dateline reads OCTOBER 2026). The description credits the coverage; nothing on screen does.",
+   "spec": "NEW page gfx/articles.html: the article layout that chapters 2, 3 and 4 return to. Article text written for the film: each card says in new words what one real article published before October 2026 said, with its real date (the author, 22 Dec 2026: no real headline or sentence on screen), set as clean article pages on the film's dark ground: headline in Archivo sentence case, body in a plain text face, cold ink. No masthead, no logo, no byline, no URL. Every name, photo, username and search term masked by a soft in-place blur (no bars); the photo slot an empty cold panel; the town masked; 'Utah', the age and 9:44 p.m. legible. Several articles overlap so it reads as coverage like this, not one outlet. Amber only on her dot and the line that reaches the family. Modes: coverage (04.05, several articles, slow drift), minute (04.05, a pale cold line under 9:44 p.m.), read (06.03, pale marks under the age, 'missing', 'Utah'), date (06.04, the dateline held; PLAN.turn 0.5 s after the line ends: the date sinks and OCTOBER 2026 rises in its place), return (09.01, the layout again, cold), one (09.02, one article alone), share (09.02, cold lines out to many small points), reach (09.03, one line turns amber to one plain point that stands for a household, never a person), sender (09.04, the amber line traced back to her amber dot; the dateline reads OCTOBER 2026). The description credits the coverage; nothing on screen does.",
    "used_by": [
     "v2-04-08",
     "v2-04-09",
