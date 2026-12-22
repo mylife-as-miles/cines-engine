@@ -1111,12 +1111,87 @@ def table_end(P, shot, dur):
     return f
 
 
+# ---- v2-06-05: the words, by one small light; v2-06-06: the bars on every page -----------------------------------------------
+# The same table, a year earlier: the page is new, two of the other articles lie beside it. Somebody reads with a small light in the
+# hand: it reaches each phrase as it is said (15-year-old, missing, Utah), and the rest of the page stays in the dark. Nothing
+# leaves the paper. Then the camera draws back from her bar: on "the girl in the stories" it turns to an ember, and after it
+# the bars on the other pages, one after the other.
+def lying(x, y, turn, size, z=0.0):
+    """A sheet on the table with its centre at (x, y), turned by `turn` degrees."""
+    return pose(rot((0, 0, 1), math.radians(turn)), (x, y, z), size)
+
+
+def on_table(M, size, high=5.0):
+    """The same sheet for the table's shader (its shadow): centre, half size, turn, how high its edges stand."""
+    c = card_pt(M, (size[0] / 2, size[1] / 2)); return (c[0], c[1], size[0] / 2, size[1] / 2, math.atan2(M[1, 0], M[0, 0]), high)
+
+
+def hand_light(p, k=1.0, off=(-300., 215., 250.), half=21.0):
+    """A small light held over the page, aimed at p."""
+    p = np.array([p[0], p[1], 0.]); lamp = p + np.array(off); d = p - lamp; r = np.linalg.norm(d); d /= r
+    return dict(lamp=(*lamp, r * r), lampD=(*d, math.cos(math.radians(half))), keyD=tuple(-d), keyC=tuple(np.array((1.0, .83, .63)) * 3.6 * k),
+                fillD=(.62, .30, .72), fillC=(.030, .042, .085), amb=(.003, .003, .005), pool=(450, 300, 1e6, 1.0), poolF=(450, 100, 900, .35))
+
+
+def read_words(P, shot, dur):
+    C = P.card("B"); L = P.L; its = {i["mark"]: i for i in C["items"] if i.get("mark")}
+    names = ("15-year-old", "missing", "Utah"); R = {k: word_rect(its[k], L) for k in names}; cx = {k: (R[k][0] + R[k][2]) / 2 for k in names}
+    y = -(R["Utah"][1] + R["Utah"][3]) / 2
+    a, b, c = word(shot, "06.03", "15"), word(shot, "06.03", "missing"), word(shot, "06.03", "utah")
+    # the light goes ahead of the voice and waits on the word; it never stops quite still in the hand
+    lx = Track((0, cx["15-year-old"] - 210.), (a - .02, cx["15-year-old"] - 26.), (a + .75, cx["15-year-old"] + 22.), (b - .34, cx["15-year-old"] + 60.), (b + .02, cx["missing"] - 6.), (b + .28, cx["missing"] + 8.),
+               (c - .02, cx["Utah"] - 8.), (dur, cx["Utah"] + 10.))
+    ly = Track((0, y + 58.), (a, y + 4.), (b - .2, y + 9.), (b + .1, y), (c, y + 2.), (dur, y - 3.))
+    hand = lambda t: (2.6 * math.sin(2.1 * t + .4) + 1.4 * math.sin(4.7 * t), 2.2 * math.sin(1.7 * t + 1.9) + 1.1 * math.sin(5.3 * t + .7))
+    ax = Track((0, cx["15-year-old"] + 24.), (a + .3, cx["15-year-old"] + 58.), (c + .3, cx["Utah"] - 66.), (dur, cx["Utah"] - 44.))       # one slow ride along the line
+    view = lambda t: Camera((ax(t), y + 16., 0.), mixf(500., 455., t / dur), mixf(15., 9., t / dur), 41.0, 32.0, -2.0)
+    D = motes(260, 21)
+
+    def scene(t):
+        cam = view(t); h = hand(t); p = (lx(t) + h[0], ly(t) + h[1]); lt = hand_light(p, ss(.06, .20, t))
+        fz = depth(cam, (p[0], y, 0)); K = 11.0; dust = dust_at(D, t, cam, lt, P.g, fz, K, .8); P._dust = len(dust) // 6
+        sheet = dict(key="B", card="B", M=flat(), curl=(.02, .015, .25, 340.), relief=.26, seed=1.0, paperK=.42)
+        return dict(cam=cam, sheets=[sheet], table=TABLE, dust=dust, haze=(HAZE_K, (1.0, .86, .68)), dof=(fz, K), bg=((.0012, .0012, .002), (.0015, .0016, .003), (.002, .002, .003)), light=lt)
+
+    def f(t, sub):
+        v = abs(lx(t + .04) - lx(t - .04)) / .08
+        return {"hdr": shoot(P, scene, t, sub, cl(v / 900.)), "finish": dict(exposure=1.0, glow=.09, vig=.30, grain=.011)}
+    return f
+
+
+def bars_on_table(P, shot, dur):
+    B, A, C = P.card("B"), P.card("A"), P.card("C"); hero = B["hero"]; hx, hy = (hero[0] + hero[2]) / 2, (hero[1] + hero[3]) / 2
+    girl, stories = word(shot, "06.04", "girl"), word(shot, "06.04", "stories")
+    # C above her page, A to its right, wood between them; the three bars stand in a triangle in the last picture
+    MC, MA = lying(345., 262., 4.0, C["size"], -.4), lying(1432., -118., -5.0, A["size"], -.5)
+    tb = dict(TABLE, cards=[on_table(flat(), B["size"], 6.), on_table(MC, C["size"]), on_table(MA, A["size"])])
+    e = lambda t: ss(.2, dur + .9, t)                                      # one even move back, still going at the last frame
+    view = lambda t: Camera((mixf(hx + 40., 700., e(t)), mixf(-hy - 6., 62., e(t)), 0.), math.exp(mixf(math.log(690.), math.log(1720.), e(t))), mixf(6., 1.0, e(t)), mixf(46., 56., e(t)), 30.0, mixf(-2., -.5, e(t)))
+    D = motes(220, 33); lamp = np.array([-660., -40., 700.]); aim = np.array([500., -20., 0.]); d = (aim - lamp) / np.linalg.norm(aim - lamp)
+    lt = dict(lamp=(*lamp, 1130. ** 2), lampD=(*d, math.cos(math.radians(36.))), keyD=tuple(-d), keyC=tuple(np.array((1.0, .80, .57)) * 1.55),
+              fillD=(.62, .30, .72), fillC=(.026, .036, .078), amb=(.003, .003, .005), pool=(450, 300, 1e6, 1.0), poolF=(450, 0, 1200, .4))
+    ember = lambda h, k=1.0: (h[0], h[1] * .46 * k, h[2] * .34 * k, h[3] * .25)
+    tC, tA = stories + .42, stories + .86
+
+    def scene(t):
+        cam = view(t)
+        def page(key, card, M, t0, k, **kw):
+            c = P.card(card); return dict(key=key, card=card, M=M, hero=c["hero"] or c["name"], heat=ember(heat_of(t - t0, .50, .58, .95, breathe=t), k), curl=(.02, .015, .25, 340.), relief=.22, paperK=.42, **kw)
+        sheets = [page("B", "B", flat(), girl - .03, 1.0, seed=1.0), page("C", "C", MC, tC, .9, seed=3.0), page("A", "A", MA, tA, .9, seed=5.0)]
+        fz = depth(cam, (hx, -hy, 0)); K = 9.0; dust = dust_at(D, t, cam, lt, P.g, fz, K); P._dust = len(dust) // 6
+        return dict(cam=cam, sheets=sheets, table=tb, dust=dust, haze=(HAZE_K, (1.0, .84, .64)), dof=(fz, K), bg=((.0012, .0012, .002), (.0015, .0016, .003), (.002, .002, .003)), light=lt)
+
+    def f(t, sub):
+        return {"hdr": shoot(P, scene, t, sub, 0.0), "finish": dict(exposure=1.0, glow=.09, vig=.30, grain=.011)}
+    return f
+
+
 HAZE_K = 1.0e-5
 TABLE_D = (1115., 1060.)                                                  # the push: distance at the first and last frame
 TABLE_AT = ((424., -140., 0.), (421., -142., 0.))
 
 
-SHOTS = {"v2-04-08": storm, "v2-04-09": minute_dive, "v2-06-05": lift_words, "v2-06-06": bar_turn, "v2-09-01": date_walk,
+SHOTS = {"v2-04-08": storm, "v2-04-09": minute_dive, "v2-06-05": read_words, "v2-06-06": bars_on_table, "v2-09-01": date_walk,
          "v2-09-02": page_lights, "v2-09-03": threads_fan, "v2-09-04": ride_out, "v2-09-05": table_end}
 _P = {}
 

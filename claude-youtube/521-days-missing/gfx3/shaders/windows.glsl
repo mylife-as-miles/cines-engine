@@ -86,8 +86,8 @@ in vec2 c;in vec4 i0,i1,i2;uniform mat4 mvp;uniform vec3 right,up;uniform float 
 void main(){tn=lampof(i0.xy);vec3 n=vec3(sin(i0.w),-cos(i0.w),0.),ct=i0.xyz+n*.25;float d=length(ct-eye),r=max(size,minpx*d/(lens*res.y*.5));w=(size*size)/(r*r);
   u=c;a=i1;b=i2;wp=ct;gl_Position=mvp*vec4(ct+(right*c.x+up*c.y)*r,1.);}
 //@haloF
-in vec3 wp;in vec2 u;flat in vec4 a,b;flat in float w;flat in vec3 tn;out vec4 o;uniform vec3 phonec,signal;uniform float amt;uniform vec3 tint[32];
-void main(){float r=dot(u,u);if(r>1.)discard;float f=(1.-r);f=f*f*(.25+1.6*exp(-r*14.));vec3 c=mix(vec3(1.,.93,.80),tint[int(a.x/1024.)],.45)*tn*a.y;c=max(c,c.r*vec3(1.,.84,.56));c=mix(c,signal*a.y*1.5,b.x)+mix(phonec,signal*1.5,b.x)*a.z;
+in vec3 wp;in vec2 u;flat in vec4 a,b;flat in float w;flat in vec3 tn;out vec4 o;uniform float core;uniform vec3 phonec,signal;uniform float amt;uniform vec3 tint[32];
+void main(){float r=dot(u,u);if(r>1.)discard;float f=(1.-r);f=f*f*(.25+core*exp(-r*14.));vec3 c=mix(vec3(1.,.93,.80),tint[int(a.x/1024.)],.45)*tn*a.y;c=max(c,c.r*vec3(1.,.84,.56));c=mix(c,signal*a.y*1.5,b.x)+mix(phonec,signal*1.5,b.x)*a.z;
   float k=clear(wp);o=vec4(c*f*amt*k*(1.-.55*k)*max(w,.12),0.);}
 
 //@poolV
@@ -106,8 +106,8 @@ in vec2 c;uniform mat4 mvp;uniform vec2 half_;uniform vec3 off;uniform float war
 //@plateF
 in vec3 wp;in vec2 u;out vec4 o;uniform sampler2D pic,matte;uniform float edge,turn,lod,gain,show;uniform vec2 hw;uniform vec3 signal;
 void main(){vec3 c=textureLod(pic,u,lod).rgb;vec2 e=min(u,1.-u)*vec2(1.778,1.);float al=textureLod(matte,u,lod).r*show;if(edge>0.)al*=smoothstep(0.,edge,min(e.x,e.y));
-  vec2 g=abs(wp.xz)-hw;float q=max(g.x,g.y);float y=dot(c,vec3(.2126,.7152,.0722)),k=(1.-smoothstep(0.,.10,q));
-  c=mix(c,signal*y*2.3,turn*k*smoothstep(.0,.10,c.r-c.b*.7));c*=mix(amb*mix(1.,.28,turn*smoothstep(.0,.03,c.r-c.b*.8)),gain,k);
+  vec2 g=abs(wp.xz)-hw;float q=max(g.x,g.y);float y=dot(c,vec3(.2126,.7152,.0722)),k=(1.-smoothstep(0.,.10,q));k*=mix(1.,smoothstep(.0,.03,c.r-c.b*.7),turn);
+  c=mix(c,signal*y*2.3,turn*k*smoothstep(.0,.10,c.r-c.b*.7));c*=mix(amb*mix(1.,.28,turn*smoothstep(.0,.03,c.r-c.b*.8)),gain,k);c*=mix(1.,min(1.,.88/max(clear(wp),.3)/(c.r+.2)),turn*k);      // the orange must stay orange: never so bright that it turns pale
   o=vec4(mix(haze(wp),c,clear(wp))*al,al);}
 
 //@flakeV

@@ -1657,18 +1657,79 @@
    "frames": 55,
    "duration": 2.2917,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/color_year_aug_s00.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for lake_town/year_aug",
-    "slate": "v2-04-01"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "play": {
+     "keys": [
+      [
+       0.05,
+       "out/stages/lake_town/color_year_aug_s00.png"
+      ],
+      [
+       0.2318,
+       "out/stages/lake_town/color_year_aug_s01.png"
+      ],
+      [
+       0.4136,
+       "out/stages/lake_town/color_year_aug_s02.png"
+      ],
+      [
+       0.5955,
+       "out/stages/lake_town/color_year_aug_s03.png"
+      ],
+      [
+       0.7773,
+       "out/stages/lake_town/color_year_aug_s04.png"
+      ],
+      [
+       0.9591,
+       "out/stages/lake_town/color_year_aug_s05.png"
+      ],
+      [
+       1.1409,
+       "out/stages/lake_town/color_year_aug_s06.png"
+      ],
+      [
+       1.3227,
+       "out/stages/lake_town/color_year_aug_s07.png"
+      ],
+      [
+       1.5045,
+       "out/stages/lake_town/color_year_aug_s08.png"
+      ],
+      [
+       1.6864,
+       "out/stages/lake_town/color_year_aug_s09.png"
+      ],
+      [
+       1.8682,
+       "out/stages/lake_town/color_year_aug_s10.png"
+      ],
+      [
+       2.05,
+       "out/stages/lake_town/color_year_aug_s11.png"
+      ]
+     ]
+    }
    },
    "layers": [],
    "voice": [
@@ -1849,18 +1910,71 @@
    "frames": 49,
    "duration": 2.0417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/lake_town/color_year_may_s00.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for lake_town/year_may",
-    "slate": "v2-04-04"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "play": {
+     "keys": [
+      [
+       0.1,
+       "out/stages/lake_town/color_year_may_s00.png"
+      ],
+      [
+       0.2889,
+       "out/stages/lake_town/color_year_may_s01.png"
+      ],
+      [
+       0.4778,
+       "out/stages/lake_town/color_year_may_s02.png"
+      ],
+      [
+       0.6667,
+       "out/stages/lake_town/color_year_may_s03.png"
+      ],
+      [
+       0.8556,
+       "out/stages/lake_town/color_year_may_s04.png"
+      ],
+      [
+       1.0444,
+       "out/stages/lake_town/color_year_may_s05.png"
+      ],
+      [
+       1.2333,
+       "out/stages/lake_town/color_year_may_s06.png"
+      ],
+      [
+       1.4222,
+       "out/stages/lake_town/color_year_may_s07.png"
+      ],
+      [
+       1.6111,
+       "out/stages/lake_town/color_year_may_s08.png"
+      ],
+      [
+       1.8,
+       "out/stages/lake_town/color_year_may_s09.png"
+      ]
+     ]
+    }
    },
    "layers": [],
    "voice": [
@@ -4729,6 +4843,7 @@
   "v2-01-07: no depth for out/stages/lantern/color_window.png yet (a flat push stands in)",
   "v2-01-08: MISSING no frame for call_room/blinds (a dark slate with its id)",
   "v2-02-03: MISSING no frame for girl_room/wide_night (a dark slate with its id)",
+  "v2-02-04: no depth for out/stages/night_table/color_clock_944.png yet (a flat push stands in)",
   "v2-02-06: 2 light state(s) not there yet (out/stages/tower/color_night.png): the plain plate stands in",
   "v2-02-06: MISSING no frame for tower/night (a dark slate with its id)",
   "v2-02-09: MISSING no frame for lake_town/driveway_dawn_car0 (a dark slate with its id)",
@@ -4740,12 +4855,8 @@
   "v2-03-07: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
   "v2-03-08: MISSING no frame for house_exterior/door_lock (a dark slate with its id)",
   "v2-03-09: MISSING no frame for house_exterior/window_amber1_dark (a dark slate with its id)",
-  "v2-04-01: 8 light state(s) not there yet (out/stages/lake_town/color_year_aug_s04.png): the plain plate stands in",
-  "v2-04-01: MISSING no frame for lake_town/year_aug (a dark slate with its id)",
   "v2-04-02: no depth for out/stages/evidence_table/final_page.png yet (a flat push stands in)",
   "v2-04-03b: MISSING no clip out/gfx3/v2-04-03b.mp4 (a dark slate with its id)",
-  "v2-04-04: 10 light state(s) not there yet (out/stages/lake_town/color_year_may_s00.png): the plain plate stands in",
-  "v2-04-04: MISSING no frame for lake_town/year_may (a dark slate with its id)",
   "v2-04-06: MISSING no frame for girl_room/wide_night_off (a dark slate with its id)",
   "v2-05-01: no depth for out/stages/house_exterior/final_wide_amber0.png yet (a flat push stands in)",
   "v2-05-02: MISSING no frame for basement_room/phone_low (a dark slate with its id)",
