@@ -35,9 +35,25 @@ def fitted(P, B, ok, size):
     return more(A / N), more(O / N)
 
 
+def whole(pic, bz):
+    """dolly.back() takes over a pixel when its first sample holds. Where thin grass cuts the ground into crumbs, other samples of a
+    pixel hold and the pixel stayed black: small black dots around every blade. Such pixels, and a rim around all that holds, get the
+    colour beside them."""
+    h, w = pic.shape[:2]; n = bz.shape[0] // h; a = (bz > 0)[:h * n, :w * n].reshape(h, n, w, n).any((1, 3)).astype(np.uint8)
+    has = pic.max(2) > 0; need = (cv2.dilate(a, np.ones((9, 9), np.uint8)) > 0) & ~has
+    if not need.any(): return pic
+    c, v = pic.astype(np.float32), has.astype(np.float32)
+    for _ in range(9):
+        k = need & (v == 0)
+        if not k.any(): break
+        q = cv2.blur(v, (3, 3)); d = cv2.blur(c * v[..., None], (3, 3)); k &= q > 0; c[k] = d[k] / q[k][:, None]; v[k] = 1
+    return np.clip(c + .5, 0, 255).astype(np.uint8)
+
+
 def match(rgb, z, back, say=None):
     """back = (picture, depth, start) as dolly.back() gives it -> the same with the light of rgb; None stays None"""
     if back is None: return None
+    back = (whole(back[0], back[1]),) + tuple(back[1:])
     pic, bz, bs = back; h, w = rgb.shape[:2]; n = z.shape[0] // h; W, wb = inv(z), inv(bz)
     same = (bz > 0) & (np.abs(wb - W) <= np.maximum(.015 * W, 2e-6))
     ok = same[:h * n, :w * n].reshape(h, n, w, n).all((1, 3)).astype(np.uint8); ok = cv2.erode(ok, np.ones((7, 7), np.uint8))
@@ -51,7 +67,7 @@ def match(rgb, z, back, say=None):
     if far < 14: return back                                   # small differences tools/dolly.py evens out by itself
     A, O = fitted(lin(rgb), lin(pic), ok, w / 1920); out = np.clip(enc(A * lin(pic) + O) + .5, 0, 255).astype(np.uint8)
     if say is not None: say["left"] = float(np.abs(a[ok] - out[ok]).mean()); say["before"] = float(np.abs(a[ok] - b[ok]).mean())
-    return np.where((bz > 0)[:h * n:n, :w * n:n, None], out, pic).astype(np.uint8), bz, bs
+    return np.where(pic.max(2, keepdims=True) > 0, out, pic).astype(np.uint8), bz, bs
 
 
 if __name__ == "__main__":

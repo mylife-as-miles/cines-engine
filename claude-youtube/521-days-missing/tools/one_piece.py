@@ -5,6 +5,7 @@
 The depth picture knows every bar of a cage and every slit between bar and glass. A slit shows the view behind, a bar stands a finger
 before the glass, so in a moving shot the slits tore open and the bars broke into dashes. scenes/depth.py writes down where such lamps
 stand ("pieces" in <camera>.depth.json); there the slits are closed and the bars are laid onto the glass. Done once per depth picture.
+"backdrop": metres in the same file: all that is farther away is one far picture (a planet before the stars: its rim does not fray).
 """
 import json, sys
 from pathlib import Path
@@ -36,8 +37,13 @@ if __name__ == "__main__":
     for name in sys.argv[1:]:
         stage, cam = name.split("/"); d = ROOT / "out/stages" / stage; f, j, mark = d / f"{cam}.depth.npz", d / f"{cam}.depth.json", d / f".{cam}.one_piece"
         if not f.exists() or not j.exists(): continue
-        b = json.loads(j.read_text()).get("pieces")
-        if not b or (mark.exists() and mark.stat().st_mtime >= f.stat().st_mtime): continue
+        o = json.loads(j.read_text()); b, back = o.get("pieces") or [], o.get("backdrop")
+        for g in d.glob(f"{cam}.back*.depth.npz") if back else []:
+            m = d / f".{g.name[:-10]}.one_piece"
+            if m.exists() and m.stat().st_mtime >= g.stat().st_mtime: continue
+            w = np.load(g)["w"]; far = w < 1 / back; w[far] = 1 / (2 * back); tmp = d / f".{g.name[:-10]}.tmp.npz"; np.savez_compressed(tmp, w=w); tmp.replace(g); m.touch()
+        if not (b or back) or (mark.exists() and mark.stat().st_mtime >= f.stat().st_mtime): continue
         w = np.load(f)["w"]; t = w.dtype; v = w.astype(np.float32)
         for q in b: v = one_piece(v, q)
+        if back: v[v < 1 / back] = 1 / (2 * back)
         tmp = d / f".{cam}.tmp.npz"; np.savez_compressed(tmp, w=v.astype(t)); tmp.replace(f); mark.touch(); print("one piece each:", name, len(b), "lamps,", int((np.abs(v - w) > 1e-4).sum()), "samples")
