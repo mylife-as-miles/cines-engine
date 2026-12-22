@@ -1776,10 +1776,8 @@
   }
  ],
  "missing": [
-  "v2-01-03: no frame for call_room/wide",
   "v2-02-03: no frame for girl_room/wide_night",
   "v2-02-06: no frame for tower/night",
-  "v2-03-03: no clip out/gfx3/v2-03-03.mp4",
   "v2-03-04: no clip out/gfx3/v2-03-04.mp4",
   "v2-03-08: no frame for house_exterior/door_lock",
   "v2-03-09: no frame for house_exterior/window_amber1_dark",
@@ -1791,7 +1789,6 @@
   "v2-06-05: no clip out/gfx3/v2-06-05.mp4",
   "v2-06-06: no clip out/gfx3/v2-06-06.mp4",
   "v2-06-08: no frame for gamer_room/ear",
-  "v2-07-01: no frame for call_room/wide",
   "v2-07-05: no frame for call_room/listen",
   "v2-08-01: no clip out/gfx3/v2-08-01.mp4",
   "v2-08-03: no frame for desert_road/late_response",

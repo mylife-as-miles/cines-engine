@@ -105,7 +105,7 @@ def through(nt):
     return None if k == 0 else k > 0.5
 
 
-SOLID = ("flame", "jar glass", "bar lens")          # small and clear, but they move with the candle or the car, not with the view behind
+SOLID = ("flame", "jar glass", "bar lens", "lamp glass")          # small and clear, but they move with the candle, the car or the lamp, not with the view behind
 
 
 def plain(m):

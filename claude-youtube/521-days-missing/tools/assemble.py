@@ -743,6 +743,7 @@ def cam_frames(src, n):
     import numpy as np
     sys.path.insert(0, str(TOOLS))
     import dolly
+    from match_back import match                              # what the move uncovers has the light of the picture it is seen in
     d = Path(ROOT / src["depth"])
     cam = d.name.removesuffix(".depth.json")
     bare, rv, two = read_rgb(src["image"]), src.get("reveal"), None
@@ -753,16 +754,16 @@ def cam_frames(src, n):
     behind = dolly.back(d.parent, cam, z, src["cam"])
     behind = behind and (less(behind[0]), small(behind[1]), small(behind[2]))
     bare, z = less(bare), small(z)
-    one = dolly.Dolly(bare, z, meta, src["cam"], back=behind)
+    one = dolly.Dolly(bare, z, meta, src["cam"], back=match(bare, z, behind))
     if rv:
         d2, img = depth_file(ROOT / rv["image"]), less(read_rgb(rv["image"]))
         if d2:                                                # what is added stands in the set: it has a depth of its own, and hides the plain picture
             z2, meta2 = dolly.load(d2.parent, d2.name.removesuffix(".depth.json"))
             z2 = small(z2)
             lent = dolly.beyond(z2, bare, z, behind)
-            two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=lent if (lent[2] > 0).any() else behind)   # nothing stands in front of the plain picture: nothing to lend
+            two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=match(img, z2, lent) if (lent[2] > 0).any() else match(img, z, behind))   # nothing stands in front of the plain picture: nothing to lend
         else:
-            two = dolly.Dolly(img, z, meta, src["cam"], gl=one.c, first=one, back=behind)
+            two = dolly.Dolly(img, z, meta, src["cam"], gl=one.c, first=one, back=match(img, z, behind))
         parts = reveal_masks(rv, 270, 480)
         ends = [(p["t0"], p["t0"] + p["dur"]) for _, _, p in parts]
     for i in range(n):
@@ -851,6 +852,7 @@ def lit_frames(src, n):
     if "cam" in src:
         sys.path.insert(0, str(TOOLS))
         import dolly
+        from match_back import match
         d = Path(ROOT / src["depth"])
         cam = d.name.removesuffix(".depth.json")
         z, meta = dolly.load(d.parent, cam)
@@ -865,7 +867,8 @@ def lit_frames(src, n):
             if f in have:
                 continue
             if "cam" in src:
-                have[f] = dolly.Dolly(less(read_rgb(f)), z, meta, src["cam"], gl=one and one.c, first=one, back=behind)
+                pic = less(read_rgb(f))
+                have[f] = dolly.Dolly(pic, z, meta, src["cam"], gl=one and one.c, first=one, back=match(pic, z, behind))
                 if one is None:
                     one = have[f]
                     one.c.gc_mode = "auto"                # a state that is over gives its memory back
