@@ -78,7 +78,7 @@ RENDER_VERSION = 2                       # bump to invalidate every cached shot
 DRAFT = os.environ.get("DRAFT") == "1"   # a quick look: the 3D camera at two thirds of the size
 TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
-ENC = ["-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-aq-mode", "3", "-pix_fmt", "yuv420p", "-threads", "2", *TAGS]
+ENC = ["-c:v", "libx264", "-crf", "18" if DRAFT else "12", "-preset", "veryfast", "-aq-mode", "3", "-pix_fmt", "yuv420p", "-threads", "2", *TAGS]
 TYPE_PAGE = "tools/type.html"
 RENDERER = "tools/page_render.js"
 
@@ -527,7 +527,7 @@ def describe(src):
     if "missing" in src:
         return f"MISSING ({src['missing']}): {'dark slate with its id' if src.get('slate') else 'dark ground'}"
     if k in ("plate", "screen", "page", "photo"):
-        mv = ", ".join(f"{a} {b:+g} %" for a, b in src["move"].items())
+        mv = ", ".join(f"{a} {b:+g} %" for a, b in src["move"].items() if not isinstance(b, (dict, bool)))
         extra = f", {src['tex'].get('gfx') or src['tex'].get('image') or src['tex'].get('pdf')} on its pins" if k in ("screen", "page") else ""
         return f"{k} `{src['image']}`, {mv}, framed {src['zoom'][0]:.3f}-{src['zoom'][1]:.3f}x{extra}"
     if k == "clip":
@@ -687,7 +687,8 @@ def cam_frames(src, n):
         if d2:                                                # what is added stands in the set: it has a depth of its own, and hides the plain picture
             z2, meta2 = dolly.load(d2.parent, d2.name.removesuffix(".depth.json"))
             z2 = small(z2)
-            two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=dolly.beyond(z2, bare, z, behind))
+            lent = dolly.beyond(z2, bare, z, behind)
+            two = dolly.Dolly(img, z2, meta2, src["cam"], gl=one.c, first=one, back=lent if (lent[2] > 0).any() else behind)   # nothing stands in front of the plain picture: nothing to lend
         else:
             two = dolly.Dolly(img, z, meta, src["cam"], gl=one.c, first=one, back=behind)
         parts = reveal_masks(rv, 270, 480)
@@ -982,7 +983,7 @@ def join_cmd(cut, P, a, review=False):
     amap = ["-map", "0:v", "-map", "1:a", *acodec] if aud else ["-an"]
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *aud, "-vf", vf, *amap, "-fps_mode", "passthrough",
          "-frames:v", str(edl["total_frames"]), "-c:v", "libx264", "-profile:v", "high", *q, "-aq-mode", "3", "-bufsize", "40M", "-pix_fmt", "yuv420p",
-         "-threads", "2", *TAGS, "-shortest", "-movflags", "+faststart", tmp])
+         "-threads", "2", *TAGS, "-t", f"{edl['total_frames'] / FPS:.6f}", "-movflags", "+faststart", tmp])
     got = probe_frames(tmp)
     lst.unlink(missing_ok=True)
     if got != edl["total_frames"]:

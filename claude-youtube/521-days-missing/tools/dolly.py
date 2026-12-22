@@ -551,7 +551,7 @@ class Dolly:
             c = cuts(np.where(ok > 0, wh, 0), px)
             sets.append((f"back{i}", cells(wh, ok > 0, *c, px)))
         sets += [("base", cells(W, ~inn, ch, cv, px)), ("edge", singles(W, inn, full, Ch, Cv)), ("over", singles(wo, out, out, ~full, ~full))]
-        reach = max([float(l[3][l[2] > 0].max()) for l in layers] or [0])
+        reach = max([float(l[3][l[2] > 0].max()) for l in layers if (l[2] > 0).any()] or [0])
         s.info = dict(tiles={n: len(a) for n, a in sets}, reach=reach / SS, px=round(px, 1), pivot=round(s.zp, 3), soft=round(most, 1))
         s.c = gl or moderngl.create_standalone_context(backend="egl")
         far_m = 4.0 / max(1e-6, float(np.percentile(W[W > 2e-6], 0.1))) if (W > 2e-6).any() else 1000.0

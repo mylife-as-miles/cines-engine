@@ -6,6 +6,7 @@ and windows, peach-rose dawn with violet mountains; the film's signal orange is 
 Dials (environment):
   TIME=night (default) | dawn     each camera has its own time (below); TIME must match for a final
   CAR=0 (default) | 1             driveway only: 1 stands a plain dark unmarked SUV at the side street's kerb, frame left
+                                  (the camera names driveway_dawn_car0 and driveway_dawn_car1 say it themselves)
 
 Cameras (V2 beats):
   porch     night. The film's first frame: the family house from the lawn beside its front walk, the lantern by the shut
@@ -19,8 +20,12 @@ Cameras (V2 beats):
             at the right edge; CAR=0|1 register to the pixel (v2-02-09, v2-02-10)
   vigil     night. Candles in plain jars and flowers on and along a low brick wall (v2-04-05)
   drone     dawn. High over the roofs toward the canyon mouth, the river running down through the town with the sky in it,
-            a small grey quadcopter crossing (v2-02-11)
-  Aliases for naming finals: porch_night, street_night, window_night, driveway_dawn, vigil_night, drone_dawn.
+            a small off-white quadcopter hovering in front (v2-02-11)
+  Aliases for naming finals: porch_night, street_night, window_night, driveway_dawn (_car0, _car1), vigil_night.
+  drone_dawn, drone_only, drone_only_dark  the drone camera in parts, so that the town can slide past behind the drone: the
+            town without the quadcopter; the quadcopter alone on a clear film (RGBA, straight alpha; the town still lights
+            it), rendered in its part of the frame only; the same with the strobe off. For the last two: --res 1920x1080
+            --nograde and no --deliver, which would drop the alpha.
   street_night_word  the street camera with the chapter's title standing on the wet road as solid letters: GOODNIGHT, and
             small before it MAY 29, 2025 and UTAH (lake_town_words.py). Nothing else changes, so the edit can wipe
             from the plain picture to this one.
@@ -81,8 +86,10 @@ CAMERAS = {
     "vigil": dict(vigil.CAMERA, exposure=-0.75, time="night", beat="v2-04-05"),
     "drone": dict(aerial.CAMERA, exposure=-0.45, time="dawn", beat="v2-02-11"),
 }
-for _n, _a in (("porch", "porch_night"), ("street", "street_night"), ("window", "window_night"),
-               ("driveway", "driveway_dawn"), ("vigil", "vigil_night"), ("drone", "drone_dawn"), ("street", "street_night_word")):
+ALIAS = {"porch_night": "porch", "street_night": "street", "window_night": "window", "driveway_dawn": "driveway", "vigil_night": "vigil",
+         "drone_dawn": "drone", "street_night_word": "street", "driveway_dawn_car0": "driveway", "driveway_dawn_car1": "driveway",
+         "drone_only": "drone", "drone_only_dark": "drone"}
+for _a, _n in ALIAS.items():
     CAMERAS[_a] = CAMERAS[_n]
 
 # what each camera sees (collections), and its light trims (multipliers on the built powers)
@@ -92,15 +99,14 @@ SHOW = {
     "window": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "window_fg"),
     "driveway": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "driveway", "suv"),
     "vigil": ("vigil", "sky_lights"),
-    "drone": ("aerial", "range", "sky_lights"),
+    "drone": ("aerial", "quad", "range", "sky_lights"),
 }
 TRIM = {
     "porch": dict(room=0.0), "street": dict(room=1.0, porch=0.8), "window": dict(room=1.0, front=0.0), "driveway": dict(room=0.0, front=0.0, porch=0.35),
     "vigil": {}, "drone": {},
 }
 _BASE = {k: k for k in SHOW}
-_BASE.update({"porch_night": "porch", "street_night": "street", "window_night": "window", "driveway_dawn": "driveway",
-              "vigil_night": "vigil", "drone_dawn": "drone", "street_night_word": "street"})
+_BASE.update(ALIAS)
 
 
 def asked():
@@ -114,6 +120,11 @@ def asked():
 def wanted():
     """The cameras asked for, by their first names (all of them if the command line cannot be read)."""
     return {_BASE[n] for n in asked() if n in _BASE} or set(SHOW)
+
+
+def car_in(name):
+    """Is the SUV there? A camera name ending in _car0 or _car1 says so itself, any other goes by the CAR dial."""
+    return name.endswith("_car1") if name.endswith(("_car0", "_car1")) else CAR == "1"
 
 
 def which_camera():
@@ -142,18 +153,25 @@ def apply_camera(name):
             cam.data.dof.focus_distance = cfg["focus_m"]
             cam.data.dof.aperture_fstop = cfg["fstop"]
             cam.data.dof.aperture_blades = 0
+    asked_for = str(cam.get("stage_camera", "")) if cam is not None else ""
     show = set(SHOW.get(name, ()))
-    if CAR == "0":
+    if not car_in(asked_for):
         show.discard("suv")
-    if cam is not None and str(cam.get("stage_camera", "")).endswith("_word"):
+    if asked_for.endswith("_word"):
         show.add("word")
+    if asked_for == "drone_dawn":                                  # the town alone
+        show.discard("quad")
     for c in bpy.context.scene.collection.children:
         if c.name in ALL:
             c.hide_render = c.name not in show
     sun = bpy.data.objects.get("first_light")
     if sun is not None:
         sun.rotation_euler = sun_rot(*SUN_AT.get(name, SUN["at"]))
-    trim = TRIM.get(name, {})
+    trim = dict(TRIM.get(name, {}))
+    if name == "drone":
+        parts_of_drone(asked_for)
+        if asked_for == "drone_only_dark":
+            trim["strobe"] = 0.0
     for li in g.LIGHTS:
         li["ob"].data.energy = li["power"] * trim.get(li["group"], 1.0)
     if cfg.get("time") != TIME:
@@ -171,7 +189,27 @@ def apply_camera(name):
             setattr(sc.cycles, k, v)
         except (AttributeError, TypeError):
             pass
-    print(f"LAKE_TOWN camera {name} ({TIME}, CAR={CAR}): shows {sorted(show)}", flush=True)
+    print(f"LAKE_TOWN camera {asked_for or name} ({TIME}, CAR={int(car_in(asked_for))}): shows {sorted(show)}", flush=True)
+
+
+def parts_of_drone(asked_for):
+    """drone_only, drone_only_dark: the quadcopter alone on a clear film, in its part of the frame; the town lights it and
+    shows in its lens, but the camera does not see it. Any other drone camera: as built."""
+    alone = asked_for.startswith("drone_only")
+    r = bpy.context.scene.render
+    lays = bpy.context.view_layer.layer_collection.children
+    for n in ("aerial", "range"):
+        if n in lays:
+            lays[n].indirect_only = alone
+    aerial.strobe(asked_for != "drone_only_dark")
+    r.film_transparent = alone
+    if alone:
+        r.image_settings.color_mode = "RGBA"
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = aerial.drone_box()
+        r.use_border, r.use_crop_to_border = True, False
+    elif bpy.context.scene.get("lake_border"):
+        r.use_border = False
+    bpy.context.scene["lake_border"] = alone
 
 
 ALL = set().union(*SHOW.values()) | {"word"}
@@ -252,13 +290,15 @@ def build(cast=True):
         with g.into("range"):
             st.build_range(erode=True)
     if "driveway" in want:
-        yard.build(cars, CAR == "1")
+        yard.build(cars, any(car_in(n) for n in asked() or [""]))
     if "window" in want:
         yard.window_branch(kit)
     if "vigil" in want:
         vigil.build()
     if "drone" in want:
         aerial.build(cars)
+        if TIME == "dawn":
+            aerial.leave_out(bpy.data.objects["first_light"])
     mt.haze_all(TIME)
     install_hook()
     print(f"LAKE_TOWN stage built for {sorted(want)}: TIME={TIME}, CAR={CAR}, {len(g.LIGHTS)} lights, {len(bpy.data.objects)} objects", flush=True)
