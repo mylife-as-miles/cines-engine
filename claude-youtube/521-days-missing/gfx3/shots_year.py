@@ -274,7 +274,7 @@ class Year:
         ok = (np.abs(q[:, 0]) < w + kx * reach) & (np.abs(q[:, 1]) < w + ky * reach) & (q[:, 3] > -reach) & (s.inst[:, 15] < wave + lead); v = s.inst[ok]; v = v[np.argsort(q[ok, 3])]; s.ib.write(v.tobytes()) if len(v) else None; return len(v)
 
     def draw(s, fbo, cam, t, jit, i, wave, look, sun, signs=(), lead=56., span=26., aspan=30., rise=1.5, click=1.0, run=(0, 0, 0), foc=None, ext=15.0, haze=.006, mist=.05, exposure=.62, ice=0.0, snow=0.0, fill=1.0, soft=.9, ridge=1.0, stars=0.0,
-             flakes=None, mirror=1, glow=None, glowC=None, band=.20, turn=1., stop=1e6, lastW=-1e4, flip=0, lamp=None, cloud=.62, calm=1.0, wsh=1.0, body=(.030, .040, .16), gloss=.10, deep=(.030, .022, .105), light=1.0):
+             flakes=None, mirror=1, glow=None, glowC=None, band=.20, turn=1., stop=1e6, lastW=-1e4, flip=0, lamp=None, cloud=.62, calm=1.0, wsh=1.0, body=(.030, .040, .16), gloss=.10, deep=(.030, .022, .105), light=1.0, quiet=0.0, still=()):
         """look: 15 numbers (zenith, middle, horizon, horizon under the sun, sun). sun: heading (degrees from +x, ccw), height."""
         g, c, asp = s.g, s.g.c, s.g.w / s.g.h; a, e = math.radians(sun[0] + (halton(i + 1, 5) - .5) * soft), math.radians(sun[1] + (halton(i + 1, 7) - .5) * soft); sv = np.array([math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)])
         foc = cam.at if foc is None else foc; r = unit(np.cross(-sv, Z)); u = np.cross(r, -sv); L = np.eye(4); L[0, :3], L[1, :3], L[2, :3] = r / ext, u / ext, -sv / (ext * 2.6); L[:3, 3] = -L[:3, :3] @ foc
@@ -309,8 +309,12 @@ class Year:
                 if d["p"] > 0: word(d, MB, False)
             return MB
         def back(f, rt, up): q = s.p["sky"]; s.put(q, fwd=f, rt=rt, upv=up, lens=cam.lens, aspect=asp, stars=stars); c.depth_func = "<="; s.v["sky"].render(moderngl.TRIANGLES, 3); c.depth_func = "<"
+        def zone(P): q = np.c_[P, np.ones(len(P))] @ cam.mat(asp).T; n = q[:, :2] / np.maximum(q[:, 3:], .05); return [*(n.min(0) - .012), *(n.max(0) + .012)], q[:, 3].max()
+        zs = [zone(np.array([d["o"] + d["x"] * x * d["s"] * s.words[d["w"]]["w"] + d["u"] * z * d["s"] for x in (-.5, .5) for z in (0, 1)])) for d in signs if d["p"] > 0] + [zone(np.asarray(q)) for q in still]
+        zs = (zs + [([9., 9., -9., -9.], 0.)] * 3)[:3]
         def flying(MB, eye, full):
             if not flakes: return
+            s.p["flake"]["quiet"] = float(quiet); s.p["flake"]["qz"].write(np.array([z[0] for z in zs], "f4").tobytes()); s.p["flake"]["qw"].write(np.array([z[1] for z in zs], "f4").tobytes())
             p = s.p["flake"]; p["cam"].write(MB); F = {**dict(kinds=(0, 0, 0, 0), box=(26., 26., 13.), ctr=cam.eye + cam.f * 9, wind=(1.2, .5, -.5), size=.15, amount=.0, softC=(1., 1., 1.), leafA=(.42, .006, .050), leafB=(.74, .66, .035), leafC=(.150, .050, .022), petA=(.95, .38, .55), petB=(.98, .70, .80), chaffC=(.85, .60, .18), n=5000), **flakes}
             nn = F.pop("n"); s.put(p, camR=cam.r, camU=cam.u, **F); fl = 1.0
             if max(F["kinds"]) > 0: p["soft"] = 0; s.v["leaf"].render(moderngl.TRIANGLES, instances=nn if full else nn // 2)
@@ -359,9 +363,9 @@ def make(shot, g, dur):
             def draw(fbo, t, j):
                 r = row(t); eye = road(r, lat(t), hgt(t))[0]; tg = road(ROW, mixf(.3, -.10, ss(0, .9, t)), mixf(1.5, .92, ss(.05, .7, t)))[0]; cam = Eye(eye, tg, fov(t), mixf(4., -1., ss(0, 1.4, t)), near=.06)
                 d = Y.sign("AUGUST 2025", ROW, 3.9, 6.9, rlat=-.3); d.update(p=cl((t - .16) / .36), split=7., p2=cl((t - .36) / .32), emis=.75, face=(1., .93, .80), side=(.46, .04, .14))
-                Y.draw(fbo, cam, t, j, i[0], wave(t), look, (mixf(44., 68., cl(t / dur)), 24.), [d], glow=(100., 9.), span=SPAN, turn=-1., stop=94.5, aspan=34., lead=230., rise=.62, light=1.15, body=(.010, .075, .19), cloud=.50, foc=road(r + 3.2)[0], ext=11., soft=1.1, haze=.0032, mist=.035, mirror=1 if t0 < .8 else 2,
+                Y.draw(fbo, cam, t, j, i[0], wave(t), look, (mixf(44., 68., cl(t / dur)), 24.), [d], glow=(100., 9.), span=SPAN, turn=-1., stop=94.5, aspan=34., lead=230., rise=.62, light=1.15, body=(.010, .075, .19), cloud=.50, foc=road(r + 3.2)[0], ext=11., soft=1.1, haze=.0032, mist=.035, mirror=1 if t0 < .8 else 2, quiet=ss(dur - 1.15, dur - .65, t),
                        flakes=dict(kinds=(0, 0, .30, 0), amount=.42, ssize=.045, softC=(1.7, 1.15, .5), wind=(.5, .3, .10))); i[0] += 1
-            return dict(hdr=g.frame(draw, t, moments(sub, 14 if t < .45 else 8 if t < .75 else 4)), finish=dict(glow=.10))
+            return dict(hdr=g.frame(draw, t, moments(sub, 14 if t < .12 else 18 if t < .48 else 8 if t < .75 else 4)), finish=dict(glow=.10))
         curtain.Y = Y; return curtain
     if shot == "v2-04-04":
         # the orbit: round the outside of the ring through ice, blossom and green, to where this May stands straight above the last one
@@ -376,9 +380,9 @@ def make(shot, g, dur):
                 q = road(ang(t))[0] * (1, 1, 0); e = unit(q); eye = e * (R + out_(t)) + Z * zz(t); c = road(ang(t) + lead_(t))[0]; tg = unit(c * (1, 1, 0)) * (R + 1.) + Z * mixf(c[2] + .6, 6.3, ss(.40, .95, t)); cam = Eye(eye, tg, mixf(54, 46, ss(.2, .8, t)), mixf(-9, 0, ss(.1, .75, t)), near=.3)
                 pk = .50 * ss(-.05, .20, t) * (1 - .84 * ss(.34, .70, t)); fresh = ss(.05, .60, t)
                 a = stand("MAY 2026", 52.1, 10.2, 0); a.update(p=cl((t - .26) / .32), split=4., p2=cl((t - .38) / .26), emis=.62, face=(1., .95, .84), side=(.62, .10, .28)); b = stand("MAY 2025", 1.9, 7.4, 0); b.update(p=cl((t - .72) / .28), split=4., p2=cl((t - .80) / .25), emis=.10, face=(.62, .66, .80), side=(.10, .12, .34))
-                Y.draw(fbo, cam, t, j, i[0], wave(t), mixf(sky_at(clock(t)), spring, fresh), (mixf(-62., -20., fresh), 36.), [a, b], span=SPAN, fill=mixf(1.1, 1.45, fresh), light=1.12, cloud=.40, calm=.8, wsh=.45, body=mixf(np.array([.030, .040, .16]), np.array([.006, .085, .19]), fresh), rise=mixf(3.0, 1.4, ss(.3, .7, t)), foc=np.append((e * R)[:2], 5.), ext=mixf(16., 13., ss(.3, .7, t)), haze=.0022, mist=.02, ice=0., mirror=1 if t0 < .8 else 2, soft=1.0,
+                Y.draw(fbo, cam, t, j, i[0], wave(t), mixf(sky_at(clock(t)), spring, fresh), (mixf(-62., -20., fresh), 36.), [a, b], span=SPAN, fill=mixf(1.1, 1.45, fresh), light=1.12, cloud=.40, calm=.8, wsh=.45, body=mixf(np.array([.030, .040, .16]), np.array([.006, .085, .19]), fresh), rise=mixf(3.0, 1.4, ss(.3, .7, t)), foc=np.append((e * R)[:2], 5.), ext=mixf(16., 13., ss(.3, .7, t)), haze=.0022, mist=.02, ice=0., mirror=1 if t0 < .8 else 2, soft=1.0, quiet=ss(dur - 1.15, dur - .65, t),
                        flakes=dict(kinds=(0, pk, pk, 0), size=.17, amount=.10, ssize=.05, box=(30., 30., 15.), wind=(1.6, .7, -.35), ctr=eye + cam.f * 11)); i[0] += 1
-            return dict(hdr=g.frame(draw, t, moments(sub, 18 if t < .5 else 10 if t < .8 else 4)), finish=dict(glow=.08))
+            return dict(hdr=g.frame(draw, t, moments(sub, 18 if t < .57 else 10 if t < .8 else 4)), finish=dict(glow=.08))
         orbit.Y = Y; return orbit
     if shot == "v2-08-05":
         # the coil opens: the ring of the year is seen whole for a moment, then runs out into one road, back to day one, as we come down to the last day
@@ -397,8 +401,9 @@ def make(shot, g, dur):
                 sg = dict(w="521", o=L(68., -16.5, .05), x=right, u=Z, n=-back, s=18.6, p=cl((t - 2.35) / .75), face=(1., .90, .73), side=(.05, .09, .26), emis=1.0, shade=0.)
                 last = ss(1.98, 2.30, t); run = (524. - 538. * (math.exp(3.6 * cl((t - 2.26) / 1.02)) - 1) / (math.exp(3.6) - 1), ss(2.20, 2.30, t), last)      # an even pace for the eye: slow over the near tiles, faster and faster towards the horizon
                 C, A, T, U, _ = path.at(F, [PIV]); lamp = C[0] - A[0] * 3 * WP + U[0] * .5
+                r = Y.inst[np.argmin(np.abs(Y.inst[:, 15] - 521))]; one = [r[:3] + r[3:6] * x + r[6:9] * y + U[0] * TH / 2 for x in (-.5, .5) for y in (-1, 1)]      # the last day itself, its 1 must stay clear too
                 Y.draw(fbo, cam, t, j, i[0], wave(t), mixf(gold, dusk, d), (mixf(hd - 38., hd + 148., ss(1.0, 1.9, t)) if False else hd + 128., mixf(30., 38., d)), [sg], span=SPAN, rise=1.7, run=run, lastW=521. + 21. * cl((t - 1.45) / .62), flip=1, lamp=lamp, glow=(hd - 7., mixf(9., -2.5, d)), glowC=mixf(np.array([4.6, 2.9, 1.4]), np.array([.50, .31, .17]), d), band=mixf(.20, .115, d), cloud=mixf(.62, .020, d), wsh=mixf(1., .22, d), calm=mixf(1., .30, d),
-                       foc=L(mixf(0., 9., ss(1.6, 2.3, t)), mixf(15., 5., ss(1.6, 2.3, t)), 6.), ext=mixf(26., 16., ss(1.7, 2.4, t)), haze=.0014, mist=.012, snow=.42, fill=mixf(1.1, 1.7, d), soft=2.0, gloss=.06, body=(.010, .045, .13), exposure=.78, mirror=1 if t0 < 3.1 else 2,
+                       foc=L(mixf(0., 9., ss(1.6, 2.3, t)), mixf(15., 5., ss(1.6, 2.3, t)), 6.), ext=mixf(26., 16., ss(1.7, 2.4, t)), haze=.0014, mist=.012, snow=.42, fill=mixf(1.1, 1.7, d), soft=2.0, gloss=.06, body=(.010, .045, .13), exposure=.78, mirror=1 if t0 < 3.1 else 2, quiet=ss(dur - 1.15, dur - .65, t), still=[one],
                        flakes=dict(amount=.12, ssize=.04, n=3000, softC=(1.4, 1.1, .8))); i[0] += 1
-            return dict(hdr=g.frame(draw, t, moments(sub, 12 if t < 1.0 else 14 if t < 2.45 else 6 if t < 3.3 else 4)), finish=dict(glow=.10))
+            return dict(hdr=g.frame(draw, t, moments(sub, 8 if t < .5 else 16 if t < .8 else 12 if t < 1.0 else 20 if t < 1.48 else 12 if t < 1.56 else 20 if t < 1.96 else 12 if t < 2.95 else 6 if t < 3.2 else 4)), finish=dict(glow=.10))
         whole.Y = Y; return whole

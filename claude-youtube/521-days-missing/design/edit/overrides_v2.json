@@ -298,5 +298,22 @@
    "dur": 1.1,
    "instead": true
   }
+ },
+ "v2-06-01": {
+  "file": "out/stages/gamer_room/color_screen_blank.png",
+  "tex": {
+   "image": "out/gfx3/v2-06-01_panel.mp4"
+  },
+  "tex_gain": 1.8,
+  "see": "The other player's monitor in the dark room: a glass chat panel with plain bubbles, hers orange, never any text."
+ },
+ "v2-08-05": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-08-05.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  }
 }

@@ -230,7 +230,7 @@
    "duration": 2.625,
    "source": {
     "kind": "plate",
-    "image": "out/stages/gamer_room/final_parent_call.png",
+    "image": "out/stages/gamer_room/color_parent_call.png",
     "move": {
      "drift": -2.0
     },
@@ -494,7 +494,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 3.5,
+     "dolly": 7,
+     "hold": [
+      0.34,
+      0.55
+     ],
+     "near": 3.6
+    },
+    "depth": "out/stages/girl_room/wide_dusk.depth.json"
    },
    "layers": [],
    "voice": [
@@ -627,7 +637,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 2,
+     "dolly": 4,
+     "hold": [
+      0.25,
+      0.6
+     ],
+     "melt": 12
+    },
+    "depth": "out/stages/girl_room/cable.depth.json"
    },
    "layers": [],
    "voice": [
@@ -665,7 +685,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3.5,
+     "dolly": 6,
+     "hold": [
+      0.55,
+      0.6
+     ],
+     "near": 3.5
+    },
+    "depth": "out/stages/girl_room/doorway_dawn_packed.depth.json"
    },
    "layers": [],
    "voice": [
@@ -704,7 +734,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": 3.5,
+     "dolly": 6,
+     "hold": [
+      0.45,
+      0.68
+     ]
+    },
+    "depth": "out/stages/girl_room/console_dawn.depth.json"
    },
    "layers": [],
    "voice": [
@@ -865,7 +904,17 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 6,
+     "hold": [
+      0.6,
+      0.55
+     ],
+     "near": 3.6
+    },
+    "depth": "out/stages/girl_room/window_dawn.depth.json"
    },
    "layers": [],
    "voice": [
@@ -1419,7 +1468,16 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "cam": {
+     "arc": -3,
+     "dolly": 5,
+     "hold": [
+      0.34,
+      0.55
+     ]
+    },
+    "depth": "out/stages/girl_room/wide_dusk.depth.json"
    },
    "layers": [],
    "voice": [
@@ -2012,7 +2070,7 @@
    "duration": 5.5833,
    "source": {
     "kind": "screen",
-    "image": "out/stages/gamer_room/final_screen.png",
+    "image": "out/stages/gamer_room/color_screen.png",
     "move": {
      "push": 2.0
     },
@@ -2032,7 +2090,7 @@
      1920,
      1080
     ],
-    "pins": "out/stages/gamer_room/final_screen.corners.json",
+    "pins": "out/stages/gamer_room/color_screen.corners.json",
     "tex": {
      "gfx": "platform_panel",
      "mode": "held",
@@ -2130,7 +2188,7 @@
    "duration": 3.2917,
    "source": {
     "kind": "plate",
-    "image": "out/stages/gamer_room/final_table.png",
+    "image": "out/stages/gamer_room/color_table.png",
     "move": {
      "push": 2.0
     },
@@ -2231,7 +2289,7 @@
    "duration": 2.5417,
    "source": {
     "kind": "plate",
-    "image": "out/stages/gamer_room/final_parent.png",
+    "image": "out/stages/gamer_room/color_parent.png",
     "move": {
      "push": 2.0
     },
@@ -2503,7 +2561,7 @@
    "duration": 2.9167,
    "source": {
     "kind": "plate",
-    "image": "out/stages/gamer_room/final_parent_call.png",
+    "image": "out/stages/gamer_room/color_parent_call.png",
     "move": {
      "push": 2.0
     },
@@ -3881,37 +3939,31 @@
   "v2-01-01: MISSING no clip out/gfx3/v2-01-01.mp4 (a dark slate with its id)",
   "v2-01-03: no word picture out/stages/call_room/color_wide_word1_graded.png yet (the plain plate stands in)",
   "v2-01-04: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
-  "v2-01-06: no depth for out/stages/gamer_room/final_parent_call.png yet (a flat push stands in)",
+  "v2-01-06: no depth for out/stages/gamer_room/color_parent_call.png yet (a flat push stands in)",
   "v2-01-08: no word picture out/stages/relay_void/color_line_1101_graded.png yet (the plain plate stands in)",
   "v2-01-10: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
   "v2-02-01: MISSING no frame for lake_town/street_night (a dark slate with its id)",
   "v2-02-02: MISSING no frame for lake_town/window_night (a dark slate with its id)",
-  "v2-02-03: no depth for out/stages/girl_room/color_wide_dusk.png yet (a flat push stands in)",
   "v2-02-04: no word picture out/stages/relay_void/color_phone_one_on_word_graded.png yet (the plain plate stands in)",
   "v2-02-05: no word picture out/stages/relay_void/color_phone_one_off_word_graded.png yet (the plain plate stands in)",
-  "v2-02-06: no depth for out/stages/girl_room/color_cable.png yet (a flat push stands in)",
-  "v2-02-07: no depth for out/stages/girl_room/color_doorway_dawn_packed.png yet (a flat push stands in)",
-  "v2-02-08: no depth for out/stages/girl_room/color_console_dawn.png yet (a flat push stands in)",
   "v2-02-09: MISSING no frame for lake_town/driveway_dawn_car0 (a dark slate with its id)",
   "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
   "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
-  "v2-02-13: no depth for out/stages/girl_room/color_window_dawn.png yet (a flat push stands in)",
   "v2-03-10: no depth for out/stages/basement_room/color_wall.png yet (a flat push stands in)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
-  "v2-04-06: no depth for out/stages/girl_room/color_wide_dusk.png yet (a flat push stands in)",
   "v2-05-01: no word picture out/stages/house_exterior/color_wide_amber0_word_graded.png yet (the plain plate stands in)",
   "v2-05-02: no word picture out/stages/relay_void/color_phones_01_graded.png yet (the plain plate stands in)",
   "v2-05-03: MISSING no clip out/gfx3/v2-05-03.mp4 (a dark slate with its id)",
   "v2-05-04: MISSING no clip out/gfx3/v2-05-04.mp4 (a dark slate with its id)",
   "v2-05-07: no word picture out/stages/house_exterior/color_window_amber1_word_graded.png yet (the plain plate stands in)",
   "v2-05-12: no word picture out/stages/game_table/color_two_thread_graded.png yet (the plain plate stands in)",
-  "v2-06-07: no depth for out/stages/gamer_room/final_parent.png yet (a flat push stands in)",
+  "v2-06-07: no depth for out/stages/gamer_room/color_parent.png yet (a flat push stands in)",
   "v2-06-08: no word picture out/stages/relay_void/color_line_1110_graded.png yet (the plain plate stands in)",
   "v2-06-09: no word picture out/stages/relay_void/color_line_1111_graded.png yet (the plain plate stands in)",
   "v2-06-10: no depth for out/stages/call_room/color_speaker_unlit.png yet (a flat push stands in)",
   "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
   "v2-07-01: no word picture out/stages/call_room/color_wide_word2_graded.png yet (the plain plate stands in)",
-  "v2-07-03: no depth for out/stages/gamer_room/final_parent_call.png yet (a flat push stands in)",
+  "v2-07-03: no depth for out/stages/gamer_room/color_parent_call.png yet (a flat push stands in)",
   "v2-07-05: no depth for out/stages/call_room/color_listen.png yet (a flat push stands in)",
   "v2-07-09: no depth for out/stages/call_room/color_over.png yet (a flat push stands in)",
   "v2-07-11: MISSING gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png (a dark slate with its id)",

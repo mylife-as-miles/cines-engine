@@ -97,7 +97,7 @@ void main(){ vec2 q=uv*2.-1.; vec3 d=normalize(fwd*lens+rt*(q.x+jit.x)*aspect+up
   vec3 hot=vec3(.35,2.6,2.5), tl=vec3(.01,.62,.70); vec4 C; float sm=mir>.5?0.:length(dE)*length(p2.xz-eye.xz)/max(.15,sY-eye.y)*.9; float hw=.018+sm, hk=sqrt(.018/hw);
   if(d1>0.){ float I=exp(-d1/(.010+w))*2.0+exp(-d1/.060)*.70+exp(-d1/.42)*.15; float ra=textureLod(noiseT,vec2(p.z*.09,atan(p.z-sZ,p.x-sX)*.5),2.).r; C=vec4((hot*exp(-d1/(.012+w))*1.6+tl*I*(.55+.9*ra))*heat,0.); }
   else if(d2>0.){ float k=sat(-d1/(-d1+d2+1e-4)); float mv=smoothstep(sm*1.5+.001,0.,d2); float st=textureLod(noiseT,vec2(p.z*.9,k*.10+.3),1.).r, s2=textureLod(noiseT,vec2(p.z*.12,k*.05+.7),1.).r; C=vec4(mix(hot*1.1,vec3(.004,.16,.26),sqrt(k))*(.10+1.5*st*st*s2+.9*exp(-k*14.))*heat+vec3(.20,.02,.55)*(1.-k)*.5+hot*mv*.75*hk*heat*exp(-d2/hw),1.); }
-  else { float e=exp(d2/.16); vec2 dir=vec2(sign(p2.x-mid(p2.z)),0.); vec3 b=mir>.5?vec3(.004,.24,.28):textureLod(backT,clamp(uv+dir*e*.030,.001,.999),0.).rgb; C=vec4(b*(1.+.5*e)+tl*e*.35*heat+hot*exp(d2/hw)*.8*hk*heat,1.); }
+  else { float e=exp(d2/.16); float mm=p2.x-mid(p2.z); vec2 dir=vec2(mm/(abs(mm)-d2+1e-4),0.); vec3 b=mir>.5?vec3(.004,.24,.28):textureLod(backT,clamp(uv+dir*e*.030,.001,.999),0.).rgb; C=vec4(b*(1.+.5*e)+tl*e*.35*heat+hot*exp(d2/hw)*.8*hk*heat,1.); }
   float z=t*dot(d,fwd); gl_FragDepth=clamp(.5+.5*((nf.y+nf.x)/(nf.y-nf.x)-2.*nf.y*nf.x/((nf.y-nf.x)*z)),0.,1.); o=C; }
 #endif
 #ifdef COPY

@@ -105,12 +105,15 @@ def through(nt):
     return None if k == 0 else k > 0.5
 
 
+SOLID = ("flame", "jar glass", "bar lens")          # small and clear, but they move with the candle or the car, not with the view behind
+
+
 def plain(m):
     """Only the shape counts: the surface gives plain light, so no lamp, texture or bounce is worked out. Displacement stays;
     cut-out leaves and cards keep their material, or they would turn into solid squares. Returns how to undo it."""
     if m.node_tree is None: return []
     nt = m.node_tree
-    clear = through(nt)
+    clear = False if m.name.split(".")[0] in SOLID else through(nt)
     if clear is not None:
         print(f"DEPTH {m.name}: {'looked through' if clear else 'solid'}", flush=True)
         undo = []

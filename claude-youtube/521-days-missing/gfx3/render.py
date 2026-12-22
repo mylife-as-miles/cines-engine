@@ -18,6 +18,7 @@ MODULES.update({k: "shots_lines" for k in ("v2-05-05", "v2-05-08", "v2-05-13", "
 MODULES.update({k: "shots_year" for k in ("v2-04-01", "v2-04-03", "v2-04-04", "v2-08-05")})
 MODULES.update({k: "shots_phone" for k in ("v2-05-03", "v2-05-04")})
 MODULES.update({k: "shots_page" for k in ("v2-04-08", "v2-04-09", "v2-06-05", "v2-06-06", "v2-09-01", "v2-09-02", "v2-09-03", "v2-09-04", "v2-09-05")})
+MODULES["v2-06-01p"] = "shots_monitor"                     # the picture on the monitor in v2-06-01, as long as that shot
 
 
 def signature(shot):
@@ -37,12 +38,12 @@ def encode(dst, frames, w, h):
 
 
 if __name__ == "__main__":
-    try: open("/proc/self/autogroup", "w").write("3")       # the rooms render first: where the kernel groups jobs by session, `nice` alone does nothing between them
-    except OSError: pass
     ap = argparse.ArgumentParser(); ap.add_argument("shot"); ap.add_argument("--still"); ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--sub", type=int, default=6); ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int)
     ap.add_argument("--out"); a = ap.parse_args(); w, h = map(int, a.size.split("x"))
-    e = {s["id"]: s for s in json.loads((ROOT / "design/edit/EDL_v2.json").read_text())["shots"]}[a.shot]; n = e["frames"]
+    try: open("/proc/self/autogroup", "w").write("0" if MODULES[a.shot] == "shots_page" else "3")     # the rooms render first (where the kernel groups jobs by session, `nice` alone
+    except OSError: pass                                                                              # does nothing between them); the page shots have the longest line, so they come next
+    e = {s["id"]: s for s in json.loads((ROOT / "design/edit/EDL_v2.json").read_text())["shots"]}[a.shot.rstrip("p")]; n = e["frames"]
     t0 = time.time(); g = GL(w, h); shot = __import__(MODULES[a.shot]).make(a.shot, g, n / FPS); sig = signature(a.shot); print(f"ready {time.time() - t0:.1f}s", flush=True)
     def one(f):
         r = shot(f / FPS, a.sub)

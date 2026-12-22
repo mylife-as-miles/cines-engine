@@ -1,6 +1,6 @@
 // A day. One glazed tile with its printed date; it waits blank side up, lifts, turns over and rests. TILEV / TILEF / DEPTHF
 uniform float wave, span, lead, aspan, rise, runAt, runK, lastK, clickK, lastW, turnD, stopK; uniform int part, flip; uniform vec3 lampP; const vec3 SIGE=vec3(1.,.25,.016);      // the signal as light: printed through haze and the curve it comes out as SIG
-float comet(float k){ float d=k-runAt; return (d>0.?exp(-d/38.):exp(d/3.2))*runK; }        // the light's head, with a tail over the days it has left
+float comet(float k){ float d=k-runAt; return (d>0.?exp(-d/(4.2+.28*max(524.-runAt,0.))):exp(d/3.2))*runK; }        // the light's head, with a tail over the days it has left
 #ifdef TILEV
 in vec3 g, gn; in vec3 iC, iA, iT, iU, iCol; in vec4 iD, iM; in float iK;      // k, hash, day of month, column | motif a, motif b, mix, cold
 out vec3 wp, N, lp, ln, TA, TT; flat out vec3 col; flat out vec4 D, M; flat out vec4 S;   // S: flight, click, run, run head

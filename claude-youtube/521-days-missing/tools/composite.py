@@ -238,16 +238,19 @@ class Composite:
             alb = srgb_to_lin(self.tex.get(k)).astype(np.float32)
         else:
             alb = self.page_albedo(k / self.fps, scale)
+        edge = dict(borderMode=cv2.BORDER_REPLICATE) if self.kind == "screen" else dict(borderValue=(1, 1, 1))
         if scale < 0.8:                               # pre-scale near the output scale so the warp does not alias
             f = max(scale * 1.25, 0.05)
             small = cv2.resize(alb, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
-            alb_w = cv2.warpPerspective(small, Ht @ np.diag([1 / f, 1 / f, 1.0]), (W, H), flags=cv2.INTER_LINEAR, borderValue=(1, 1, 1))
+            alb_w = cv2.warpPerspective(small, Ht @ np.diag([1 / f, 1 / f, 1.0]), (W, H), flags=cv2.INTER_LINEAR, **edge)
         else:
-            alb_w = cv2.warpPerspective(alb, Ht, (W, H), flags=cv2.INTER_LINEAR, borderValue=(1, 1, 1))
+            alb_w = cv2.warpPerspective(alb, Ht, (W, H), flags=cv2.INTER_LINEAR, **edge)
         alb_w = cv2.GaussianBlur(alb_w, (0, 0), self.blur)
         q = cv2.perspectiveTransform(self.src_q[None].astype(np.float64), Ht)[0]
         pm = np.zeros((H, W), np.uint8)
         cv2.fillConvexPoly(pm, np.int32(np.round(np.clip(q, -1e5, 1e5) * 16)), 255, lineType=cv2.LINE_AA, shift=4)
+        if self.kind == "screen":                     # the blank display's own light must not stand as a line round the picture
+            pm = cv2.dilate(pm, np.ones((5, 5), np.uint8))
         pm = cv2.GaussianBlur(pm.astype(np.float32) / 255.0, (0, 0), 0.8)
         lit = base * (1 + (alb_w - 1) * pm[..., None])
         if self.gain != 1.0:                          # the screen's backlight or the page's own exposure, a hue-keeping shoulder

@@ -23,11 +23,13 @@ void main(){ vec3 v=wp-eye; float dist=length(v); vec3 V=-v/dist; vec2 p=wp.xy; 
   o=vec4(mix(C,air(vec3(0.),wp)*exposure,0.),1.); if(dist>180.){ o.rgb=mix(o.rgb,skyB(normalize(vec3(v.xy,.01)))*exposure,.72*smoothstep(180.,2200.,dist)); } o=safe(o); }
 #endif
 #ifdef FLAKEV
-in vec2 g; out vec3 wp, N; out vec2 st; flat out float kind, hh; uniform vec4 kinds; uniform vec3 box, ctr, wind; uniform float size, amount; uniform int soft; uniform vec3 camR, camU;
+in vec2 g; out vec3 wp, N; out vec2 st; flat out float kind, hh; uniform vec4 kinds; uniform vec3 box, ctr, wind; uniform float size, amount, quiet; uniform int soft; uniform vec3 camR, camU; uniform vec4 qz[3]; uniform float qw[3];
 void main(){ float i=float(gl_InstanceID); vec3 h=vec3(hash(i),hash(i+.31),hash(i+.67)); float w=hash(i+.13); hh=hash(i+.47);
   vec3 c=h*box+wind*(.6+.8*w)*time+vec3(sin(time*1.7+h.x*40.),cos(time*1.4+h.y*40.),.6*sin(time*2.1+h.z*40.))*.22; c=ctr+mod(c-ctr+box*.5,box)-box*.5;
   // kinds: cumulative shares of leaf, petal, chaff, (rest: none)
   kind=w<kinds.x?0.:w<kinds.y?1.:w<kinds.z?2.:3.; float on=(soft==1?step(w,amount):step(w,kinds.z)); float d=length(c-eye); float s=size*(.55+.9*hh)*on*smoothstep(1.1,2.2,d)*smoothstep(box.x*.52,box.x*.40,length(c.xy-ctr.xy));
+  if(quiet>0.&&s>1e-4){ vec4 q=cam*vec4(c,1.), u=cam*vec4(c+camU*s*1.3,1.); if(q.w>.05&&u.w>.05){ vec2 p=q.xy/q.w; float r=length(u.xy/u.w-p);      // near the end of a hold nothing flies between the lens and the letters
+    for(int j=0;j<3;j++) if(q.w<qw[j]){ vec2 e=max(qz[j].xy-p,p-qz[j].zw); s*=1.-quiet*(1.-smoothstep(0.,.07,max(e.x,e.y)-r)); } } }
   if(soft==1){ s*=.55; wp=c+(camR*g.x+camU*g.y)*s; N=-normalize(c-eye); st=g; }
   else { float y=g.y, wd=kind<.5?pow(max(0.,sin(PI*(y*.5+.5))),.8)*.52:kind<1.5?pow(max(0.,sin(PI*(y*.42+.55))),.6)*.62:.13; vec3 l=vec3(g.x*wd,y,(g.x*g.x*.35-y*y*.45)*(kind<1.5?.8:.2)); vec3 n=normalize(vec3(-g.x*.6,y*.8,1.));
     float a=time*(2.+4.*h.x)+h.y*20., b=time*(1.5+3.*h.z)+h.x*20.; mat2 A=mat2(cos(a),sin(a),-sin(a),cos(a)), B=mat2(cos(b),sin(b),-sin(b),cos(b)); l.xz=A*l.xz; l.xy=B*l.xy; n.xz=A*n.xz; n.xy=B*n.xy; wp=c+l*s; N=n; st=g; }

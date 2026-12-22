@@ -14,9 +14,14 @@ move (all through the held point, so the subject stays where it is in the frame)
     "arc": degrees the camera circles the held point from first to last frame (+ : to the right)
     "rise": the same, upward           "dolly": % closer to it (+ : in)          "zoom": % of lens (+ : in)
     "truck": metres sideways without turning          "hold": [x, y] of the frame (0..1), default the centre
+    "mid": where in the move the picture itself stands, 0..1 (default .5; 0: the camera starts there and only goes on from it)
     "near": second renders only behind things nearer than this (metres)
     "melt": outlines that are far out of focus are bent, not cut, while the two sides shift apart less than this many times
             their blur (default 3; 0: always cut)
+    "wires": things before the sky that are thinner than this (pixels) stay with it: power lines, twigs, tips of grass
+    "wall": nothing counts as further away than this (metres): a plain dark backdrop then moves with the last thing before it
+    "calm": beyond this distance (metres) everything is one soft surface without cuts: an out-of-focus background full of small
+            things (spindles, leaves) that need not shift against each other
     "frame": a base zoom in % that hides the picture's borders (default: just enough)
 """
 import math
@@ -211,6 +216,29 @@ def glue(W, px, slim=60):
     return np.where(slot, W[fy[lab], fx[lab]], W).astype(np.float32)
 
 
+def wires(W, px, slim):
+    """What stands before the sky and is thinner than `slim` pixels goes with the sky: a power line is narrower than a sample
+    can show, so taken apart it breaks into beads, and nobody sees that it does not shift."""
+    void = W * px < 1.5
+    if not void.any() or void.all(): return W
+    n = max(3, int(slim * SS) | 1); solid = (~void).astype(np.uint8)
+    thick = cv2.morphologyEx(solid, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n)))
+    thin = (solid > 0) & (cv2.dilate(thick, np.ones((3, 3), np.uint8)) == 0)
+    return np.where(thin, np.float32(np.median(W[void])), W)
+
+
+def mane(W, cov):
+    """The loose strands at the edge of hair: a ray hits one of them here and there and the wall between them. Wherever hair shows
+    at all, the place belongs to the head. cov: how much of each sample is hair (scenes/hair_layer.py). Returns the new 1/depth
+    and where the wall is seen between strands."""
+    solid = cov > .5
+    if not solid.any(): return W, np.zeros_like(solid)
+    _, lab, fy, fx = nearest(solid); top = cv2.dilate(W, np.ones((7, 7), np.uint8))[fy, fx][lab]
+    past = (cov > .04) & (W * 1.05 < top)                     # the ray went past the strands to something clearly further away
+    if not past.any(): return W, past
+    return np.where(past, top, W).astype(np.float32), (cv2.dilate(past.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0) & (cov > .04)
+
+
 def settle(c, ok, d):
     """The continued background grows a little softer the further it lies behind the object: no specks where mirror images meet."""
     o, m = c.copy(), ok.astype(np.float32)
@@ -284,25 +312,25 @@ def singles(W, take, O, Ch, Cv):
 VERT = """#version 450
 layout(location=0) in vec3 cell; layout(location=1) in vec4 w4;
 uniform vec2 size; uniform float f, f1; uniform vec3 T; uniform mat3 R; uniform float far;
-out vec2 at; flat out vec4 box; out float near_;
+out vec3 P; flat out vec4 box; out float near_;
 void main(){
-  vec2 k=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);
+  vec2 at, k=vec2(gl_VertexID&1,(gl_VertexID>>1)&1);
   float w=k.y<.5?(k.x<.5?w4.x:w4.y):(k.x<.5?w4.z:w4.w);
   vec2 e=(k-.5)*(.10/cell.z); float gx=mix(w4.y-w4.x,w4.w-w4.z,k.y), gy=mix(w4.z-w4.x,w4.w-w4.y,k.x);
   w=max(1e-6,w+gx*e.x+gy*e.y);                                                       // tiles overlap by a hair: no pin holes
   at=cell.xy+(k+e)*cell.z; box=vec4(cell.xy,cell.xy+cell.z);
   if(cell.x<=0.&&k.x<.5) at.x-=EDGE; if(cell.y<=0.&&k.y<.5) at.y-=EDGE;            // the picture's borders are stretched out
   if(cell.x+cell.z>=size.x&&k.x>.5) at.x+=EDGE; if(cell.y+cell.z>=size.y&&k.y>.5) at.y+=EDGE;
-  vec3 P=vec3((at-size*.5)/f,1.)/w;                                                 // right, down, forward from the first camera
+  P=vec3((at-size*.5)/f,1.)/w;                                                      // right, down, forward from the first camera
   vec3 Q=R*(P-T);
   near_=1./Q.z;
   gl_Position=vec4(Q.x*2.*f1/size.x,-Q.y*2.*f1/size.y,Q.z*(1.-2.*NEAR/(far+NEAR))-NEAR,Q.z);
 }"""
 FRAG = """#version 450
-in vec2 at; flat in vec4 box; in float near_; uniform sampler2D pic; uniform vec2 size; uniform int kind;
+in vec3 P; flat in vec4 box; in float near_; uniform sampler2D pic; uniform vec2 size; uniform float f; uniform int kind;
 layout(location=0) out vec4 o; layout(location=1) out float w;
 void main(){
-  w=near_;
+  w=near_; vec2 at=P.xy/P.z*f+size*.5;                                                // the sample of the picture that shows this place
   if(kind==2){o=vec4(texture(pic,clamp(at,vec2(.5),size-.5)/size).rgb,1.);return;}    // a map laid over the picture
   bool one=box.z-box.x<1.5;                                                           // a tile of one sample carries only its own colour
   vec2 p=clamp(one?box.xy+.5:clamp(at,box.xy,box.zw),vec2(.5),size-.5);
@@ -382,6 +410,9 @@ class Dolly:
             if again:                                          # pin holes seen through hair and weave belong to what surrounds them
                 m = band & (fo > .7)
                 W = np.where(m, wf, W)
+        rim = s.rim is not None and s.rim.any()
+        if rim:                                                # loose strands fade out as they thin out: they need no outline of their own
+            fi = np.where(s.rim, 1 - np.clip(1.6 * s.cov, 0, 1), fi); fo = np.where(s.rim[fy, fx][lab], 0, fo); band = band | s.rim
 
         # clean colours on either side, then what lies hidden: one layer for narrow gaps, one for wider, one for the widest
         tol = 0.9 / px                                         # nearer than this in 1/depth: the same surface
@@ -401,6 +432,8 @@ class Dolly:
             for l in layers: l[2][(ok > 0) & ((d <= l[3]) | (d <= l[4] + 2) & beside)] = 0      # beside the outline of something further back, that is what appears
             wh = np.where(ok > 0, spread(wh, ok, 2.5)[0], 0).astype(np.float32)
             layers.append([wh, settle(chid, ok, d), ok, d, wide])
+        if rim:                                                # through loose strands one sees the wall, not more hair
+            for l in layers: l[2][s.rim & (l[0] * 1.05 > W)] = 0
         behind = None
         if back is not None:
             bp, bz, bs = back
@@ -421,11 +454,12 @@ class Dolly:
         under, some = np.zeros_like(col), np.zeros(W.shape, bool)
         for wh, chid, ok, d, _ in layers:                       # the nearest layer that holds is what shows through
             m = (ok > 0) & ~some; under[m] = chid[m]; some |= m
-        inn = band & (fi > .02) & some
+        inn = band & (fi > .02) & (some | s.rim if rim else some)
         a = 1 - fi[inn]
         F = (big[inn] - (1 - a)[:, None] * under[inn]) / np.maximum(a, .35)[:, None]
         lim = 26 + 60 * a[:, None]
         base[inn] = col[inn] + np.clip(F - col[inn], -lim, lim); alpha[inn] = a
+        if rim: base[inn & s.rim] = big[inn & s.rim]
         out = band & (fo > .02)
         Ff, n1 = spread(col, (near > 0) | (inn & (done > 0)), 2.0)
         far_, _ = spread(col, near > 0, max(6.0, 1.2 * most))
@@ -442,6 +476,7 @@ class Dolly:
         for i, (wh, chid, ok, d, _) in enumerate(layers):
             lap = (d <= 3) & (ok == 0) & (d > 0) | (d == 0) & (ok == 0) & (gap > 0)
             if i == behind: lap = (cv2.dilate(ok, np.ones((7, 7), np.uint8)) > 0) & (ok == 0)
+            if rim: lap &= ~s.rim                              # behind loose strands it would be seen
             wh[lap] = W[lap] * 0.9995; chid[lap] = base[lap]; ok[lap] = 1     # it starts a little before the outline, a hair behind what is seen
             c = cuts(np.where(ok > 0, wh, 0), px)
             sets.append((f"back{i}", cells(wh, ok > 0, *c, px)))
@@ -471,12 +506,21 @@ class Dolly:
         s.f = meta["lens_mm"] / meta["sensor_mm"] * s.w * SS   # focal length in samples
         s.move = move
         W = inv(z)
+        if move.get("wall"): W = np.maximum(W, np.float32(1 / move["wall"]))
         hx, hy = move.get("hold", [0.5, 0.5])
         yy, xx = int(np.clip(hy, 0, 1) * (s.h * SS - 1)), int(np.clip(hx, 0, 1) * (s.w * SS - 1))
         s.zp = float(move.get("depth") or 1 / np.median(W[max(0, yy - 8):yy + 9, max(0, xx - 8):xx + 9]))
         s.pivot = np.array([(xx + .5 - s.w * SS / 2) / s.f, (yy + .5 - s.h * SS / 2) / s.f, 1.0]) * s.zp
         if first: s.zp, s.pivot = first.zp, first.pivot
         s.px = float(s.f / SS * max(max(np.linalg.norm(s.pose(u)[1]) for u in (0.0, 1.0)), 1e-6))     # pixels a point at 1 m shifts, at most
+        s.rim = s.cov = None
+        if meta.get("hair"):
+            cov = cv2.imread(meta["hair"], cv2.IMREAD_UNCHANGED)[:, :, 2].astype(np.float32); s.cov = np.clip(cv2.resize(cov / 62000, W.shape[::-1], interpolation=cv2.INTER_LINEAR), 0, 1)
+            W, s.rim = mane(W, s.cov)
+        if move.get("wires"): W = wires(W, s.px, move["wires"])
+        if move.get("calm"):
+            m = (W < 1 / move["calm"]) & (W * s.px > 1.5)
+            if m.any(): W = np.where(m, np.minimum(spread(W, m, 50.0)[0], 1 / move["calm"]), W).astype(np.float32)
         t = np.abs(s.pose(1.0)[1]); t = t + t[2] * np.array([.12, .07, 0])                  # which way things shift: sideways, up and down, or both
         s.lean = (3, 1) if t[0] > 2 * t[1] and t[0] > .35 * t[2] else (1, 3) if t[1] > 2 * t[0] and t[1] > .35 * t[2] else (1, 1)
         shut = cv2.morphologyEx(W, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
@@ -511,7 +555,7 @@ class Dolly:
         disk = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1,) * 2)
         for _ in range(3):                                       # small steps that are left where several outlines meet go in the next round
             ch, cv = cuts(W, s.px); near, fr = sides(W, ch, cv)
-            front = cv2.dilate(np.where(near > 0, blur, 0).astype(np.float32), np.ones((3, 3), np.uint8))      # the far sample learns how soft the thing in front of it is
+            front = np.where(fr > 0, np.minimum(s.lens(W + fr, meta), 60), 0).astype(np.float32)      # the far sample learns how soft the thing in front of it is
             seam = (fr > 0) & (front > least) & (fr * s.px * SS < much * front)
             if not seam.any(): break
             d, lab, fy, fx = nearest(seam)
@@ -521,7 +565,9 @@ class Dolly:
             top = cv2.resize(cv2.dilate(small, disk(max(1, int(3 * front[seam].max() / k)))), (w, h), interpolation=cv2.INTER_LINEAR)
             own = np.clip((top * 1.25 + 0.45 / s.px - W) / np.maximum(top * .20, 1e-6), 0, 1)      # something that stands further forward keeps its outline
             t = np.clip(3 - d / np.maximum(q, 1), 0, 1); t = t * t * (3 - 2 * t) * own * own * (3 - 2 * own)
-            y, x = np.nonzero(t); g = 150; box = np.s_[max(0, y.min() - g):y.max() + g, max(0, x.min() - g):x.max() + g]
+            y, x = np.nonzero(t)
+            if not len(y): break
+            g = 150; box = np.s_[max(0, y.min() - g):y.max() + g, max(0, x.min() - g):x.max() + g]
             Wb, ob, lq = W[box], own[box] > 0, np.log2(np.clip(q[box], 6, 48) / 6)
             soft = np.zeros_like(Wb)
             for i, r in enumerate((6, 12, 24, 48)):              # as wide a bend as the outline is soft: between two of these four
@@ -532,7 +578,7 @@ class Dolly:
 
     def pose(s, u):
         """Rotation (first camera -> second), place of the second camera, lens factor at u."""
-        m, k = s.move, u - 0.5
+        m = s.move; k = u - m.get("mid", 0.5)
         a, b = math.radians(m.get("arc", 0) * k), math.radians(m.get("rise", 0) * k)
         d = s.zp * (1 - m.get("dolly", 0) / 100 * k)
         ca, sa, cb, sb = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
@@ -726,6 +772,7 @@ def load(stage_dir, cam):
     from pathlib import Path
     d = Path(stage_dir)
     meta = json.load(open(d / f"{cam}.depth.json"))
+    if (d / f"{cam}.hair.png").exists(): meta["hair"] = str(d / f"{cam}.hair.png")
     return depth(d, cam), meta
 
 
