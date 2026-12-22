@@ -324,6 +324,12 @@ def resolve_source(s, n, warnings):
                 return dark(f"gfx/{s['gfx']}.html {s.get('mode', 'main')}: no frame {alts[-1]}")
         return {"kind": "gfx", "page": rel(page), "mode": s.get("mode", "main"), "in": s.get("in", 0.0),
                 **({"plan": s["plan"]} if "plan" in s else {}), "seed": s.get("seed", 1), "drift": [16, -6], "zoom": [1.0, 1.02]}
+    if kind == "clip":                                   # moving pictures made elsewhere: gfx3 renders, licensed film
+        f = ROOT / s["clip"]
+        if not f.exists():
+            return dark(f"no clip {s['clip']}")
+        return {"kind": "clip", "clip": rel(f), "in": float(s.get("in", 0.0)), "step": int(s.get("step", 1)),
+                "look": s.get("look", "none")}
     if kind == "ground":
         return {"kind": "ground", "seed": s.get("seed", 1), "drift": s.get("drift", [24, -10]), "zoom": s.get("zoom", [1.0, 1.03])}
     raise SystemExit(f"{s['id']}: unknown kind {kind}")
@@ -448,6 +454,8 @@ def describe(src):
         mv = ", ".join(f"{a} {b:+g} %" for a, b in src["move"].items())
         extra = f", {src['tex'].get('gfx') or src['tex'].get('image') or src['tex'].get('pdf')} on its pins" if k in ("screen", "page") else ""
         return f"{k} `{src['image']}`, {mv}, framed {src['zoom'][0]:.3f}-{src['zoom'][1]:.3f}x{extra}"
+    if k == "clip":
+        return f"clip `{src['clip']}` from {src['in']:.2f} s"
     if k == "gfx":
         return f"gfx `{src['page']}` mode {src['mode']}"
     return "the dark ground"
@@ -487,7 +495,7 @@ def stamp(p):
 
 def shot_deps(e):
     src, deps = e["source"], set()
-    for k in ("image", "pins"):
+    for k in ("image", "pins", "clip"):
         if k in src:
             deps.add(src[k])
     if "tex" in src:
@@ -595,6 +603,24 @@ def ground_frames(src, n):
                              flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).tobytes()
 
 
+def clip_frames(src, n):
+    """A moving picture from a file, frame for frame. `step` source frames make one film frame (a 60 fps film at step 2
+    plays even and a little slowed, with the two source moments averaged into one natural shutter)."""
+    import numpy as np
+    k = src["step"]
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{src['in']:.4f}", "-i", str(ROOT / src["clip"]), "-frames:v", str(n * k), "-vf",
+                          f"scale={W}:{H}:flags=lanczos:in_color_matrix=bt709,format=rgb24", "-fps_mode", "passthrough", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    size, last = W * H * 3, None
+    for _ in range(n):
+        got = [b for b in (p.stdout.read(size) for _ in range(k)) if len(b) == size]
+        if got:
+            last = got[0] if len(got) == 1 else (np.mean([np.frombuffer(b, np.uint8) for b in got], 0) + .5).astype(np.uint8).tobytes()
+        if last is None:
+            raise RuntimeError(f"no picture in {src['clip']}")
+        yield last
+    p.stdout.close(); p.wait()
+
+
 def slate_frames(src, n):
     """A rough cut's stand-in for a missing shot: a flat dark slate, the shot id small in the top left corner (a work
     marker for the editor; the assembler's only text, and only in a cut that asks for slates)."""
@@ -673,6 +699,8 @@ def render_shot(e):
             first = "[0:v]format=rgb24[g];"                 # a rough cut's slate: flat, no grain
         elif src["kind"] in ("plate", "screen", "page"):
             first = f"[0:v]{grade_filter()}[g];"            # scenes/shoot.py GRADE, its grain fresh every frame, in RGB
+        elif src["kind"] == "clip":
+            first = {"none": "[0:v]format=rgb24[g];", "film": "[0:v]eq=saturation=0.94:gamma=0.97,format=rgb24,vignette=angle=PI/6.5,noise=alls=4:allf=t+u[g];"}[src["look"]]
         else:
             first = "[0:v]format=rgb24,noise=alls=5:allf=t+u[g];"
         fc, last, ins = overlay_chain(e["layers"], first, "[g]", ins, work)
@@ -680,7 +708,7 @@ def render_shot(e):
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[v]", "-frames:v", str(n),
                                "-r", str(FPS), *ENC, str(tmp)], stdin=subprocess.PIPE, cwd=ROOT)
         gen = slate_frames if src.get("slate") else \
-            {"plate": plate_frames, "photo": photo_frames, "ground": ground_frames, "gfx": ground_frames}.get(src["kind"])
+            {"plate": plate_frames, "photo": photo_frames, "ground": ground_frames, "gfx": ground_frames, "clip": clip_frames}.get(src["kind"])
         frames = gen(src, n) if gen else composite_frames(src, n, work)
         for fr in frames:
             ff.stdin.write(fr)

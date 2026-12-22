@@ -1,3 +1,25 @@
+# FULL COLOUR (22 Dec 2026): read this first, it overrides everything below that says cold, grey, stone or desaturated
+
+The author wants real colour in the places and the people. Read `design/COLOR_V2.md` (the rules, the people, a palette
+for every place) before touching a stage.
+
+- The shared parts are done: `scenes/shoot.py` GRADE is a full-colour print, and `cast_link.place()` defaults to
+  `look="color"` (real skin, eyes, hair, and each person's own coloured clothes). Do not edit those files.
+- Your work is the paint and the lights of your stage. Give every large surface a real pigment with variation inside it,
+  give every frame one warm light and one blue shade with a source you can see or name, and change the bounce colours
+  and haze tint too. Do not try to get colour from stronger light on grey paint: it does not work, it was tested.
+- Reserved: the signal's deep orange, linear (1.0, 0.30, 0.03). Lamps, candles and lit windows are pale gold, about
+  (1.0, 0.74, 0.44), so the two never look alike.
+- Keep the framing, geometry and every fix you already have, unless your message says otherwise.
+- Never flat or toy-like: colour with wear, dirt, fading, grain and roughness variation, the way ROMA paints plaster.
+- Luma on a phone (graded, 8-bit): night 35-60 mean, day 75-120 mean, p90 >= 80, p99 130-225.
+- Previews 960x540 at 24 spp. Finals 1920x1080 at `--spp 48 --noise-threshold 0.02`, named `color_<camera>.png`. One
+  Blender job per agent in the queue at a time; the machine is shared by everyone.
+- Look at your own previews before asking for anything: would a stranger call this frame colourful and real? Compare
+  with `/home/user/leonxlnx/roma/docs/shots.jpg`. If a frame still reads as grey, it is not finished.
+- All standing rules hold: she is seen only from behind; no brands, text, labels, badges; hands and phone grips checked
+  at the cut's framing.
+
 # Set builders' brief, V2 (22 December 2026)
 
 Read `scenes/AGENT_BRIEF.md` first: its hard rules, conventions and lessons still hold. This page wins where they differ.

@@ -28,8 +28,13 @@ import bpy  # noqa: E402
 
 import setkit as sk  # noqa: E402
 
-GRADE = ("curves=r='0/0.02 0.5/0.46 1/0.95':g='0/0.03 0.5/0.5 1/0.97':b='0/0.06 0.5/0.56 1/1',"
-         "hue=s=0.55,format=rgb24,vignette=angle=PI/4.4,noise=alls=6:allf=u")  # A fixed: vignette in RGB (author, 27 Nov 2026)
+# Full colour (the author, 22 Dec 2026; the reference is Leonxlnx/roma's print): the hue stays in the surface and the
+# light, warm highlights, slate-blue shade, a soft shoulder, saturation over one. The old cold print is COLD_GRADE.
+GRADE = ("curves=r='0/0.010 0.25/0.232 0.5/0.518 0.78/0.822 1/0.995':g='0/0.014 0.25/0.236 0.5/0.505 0.78/0.795 1/0.980':"
+         "b='0/0.032 0.25/0.250 0.5/0.492 0.78/0.755 1/0.945',"
+         "eq=saturation=1.16,format=rgb24,vignette=angle=PI/5.6,noise=alls=4:allf=u")
+COLD_GRADE = ("curves=r='0/0.02 0.5/0.46 1/0.95':g='0/0.03 0.5/0.5 1/0.97':b='0/0.06 0.5/0.56 1/1',"
+              "hue=s=0.55,format=rgb24,vignette=angle=PI/4.4,noise=alls=6:allf=u")  # A fixed: vignette in RGB (author, 27 Nov 2026)
 LOCK = "/tmp/cines_render.lock"
 
 a = sys.argv[sys.argv.index("--") + 1:]

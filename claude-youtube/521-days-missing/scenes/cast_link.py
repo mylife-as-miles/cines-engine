@@ -71,7 +71,7 @@ def _sheet():
     return sheet
 
 
-def place(cid, pose, loc=(0, 0, 0), turn_deg=0.0, furniture=False, look="stone"):
+def place(cid, pose, loc=(0, 0, 0), turn_deg=0.0, furniture=False, look="color"):
     path = os.path.join(OUT, f"{cid}-{pose}.blend")
     if not os.path.exists(path):
         raise FileNotFoundError(f"{path}: build it with scenes/cast/assemble.py")
@@ -104,6 +104,8 @@ def place(cid, pose, loc=(0, 0, 0), turn_deg=0.0, furniture=False, look="stone")
     who.root = root
     if look == "stone":
         _sheet().stone_look(cid)
+    elif look == "color":
+        _sheet().color_look(cid)
     for o in who.objects:
         if o.get("cast_prop") and "phone" in o.name:
             m = bpy.data.materials.new(f"{cid} phone")

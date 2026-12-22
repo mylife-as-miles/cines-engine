@@ -1,5 +1,71 @@
 {
- "v2-04-01": {"plan": {"surface": "full"}},
- "v2-04-03": {"plan": {"surface": "full", "from": "2025-09", "to": "2025-12"}},
- "v2-04-04": {"plan": {"surface": "full", "from": "2026-01", "to": "2026-05", "per": 0.36, "start": 0.25}}
+ "v2-04-01": {
+  "plan": {
+   "surface": "full"
+  }
+ },
+ "v2-04-03": {
+  "plan": {
+   "surface": "full",
+   "from": "2025-09",
+   "to": "2025-12"
+  }
+ },
+ "v2-04-04": {
+  "plan": {
+   "surface": "full",
+   "from": "2026-01",
+   "to": "2026-05",
+   "per": 0.36,
+   "start": 0.25
+  }
+ },
+ "v2-03-05": {
+  "kind": "clip",
+  "clip": "out/film/clips/watershed_river.mp4",
+  "look": "film",
+  "see": "A wide river at sunset seen from the air, pink sky on blue water (from the film Watershed by Leonxlnx, at the author's wish).",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-03-06": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-03-06.mp4",
+  "see": "From inside the river: a plain phone sinks through the last sun with its light still on, touches the stones, and the light goes out.",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-03-03": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-03-03.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-03-04": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-03-04.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-11": {
+  "kind": "clip",
+  "clip": "out/gfx3/v2-06-11.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ }
 }

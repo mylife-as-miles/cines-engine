@@ -270,6 +270,50 @@ def stone_look(cid):
                 set_flat(m, rgb, FABRIC_ROUGH, spec=FABRIC_SPEC)
 
 
+def _lin(h):
+    c = [int(h.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c)
+
+
+def color_look(cid):
+    """Full colour (the author, 22 Dec 2026): real skin, eyes, hair and brows as Beyond Engine built them, and every
+    garment in cast_spec.json's "color". The weave, seams and stitching stay: only the yarn's colour changes."""
+    pal = {k: v for k, v in SPEC[cid].get("color", {}).items() if not k.startswith("_")}
+    import hair
+    hair.set_look(cid, "editor")
+    done = set()
+    for o in char_objects(cid):
+        n = o.name[len(cid) + 1:].lower()
+        if o.type == "CURVES" or any(w in n for w in ("hair", "brow", "lashes", "body", "eye", "teeth")):
+            continue
+        for slot in o.material_slots:
+            m = slot.material
+            if not m or m.name in done or not m.name.startswith(cid + " "):
+                continue
+            done.add(m.name)
+            key, _, part = m.name[len(cid) + 1:].partition(" ")
+            if m.name[len(cid) + 1:] in SMALL and key not in pal:
+                continue                                             # buttons, holes, buckles keep their own
+            if key not in pal or part in ("hardware", "button"):
+                continue
+            rgb = _lin(pal[key])
+            k = {"cord": 1.5, "cords": 0.9, "stitching": 1.25, "stitches": 1.6, "thread": 0.8, "seams": 0.8, "rubber": 1.0}.get(part, 1.0)
+            rgb = tuple(min(0.9, c * k) for c in rgb)
+            b = principled(m)
+            if b is None:
+                continue
+            src = b.inputs["Base Color"].links[0].from_node if b.inputs["Base Color"].links else None
+            if src is not None and src.type == "HUE_SAT" and not src.inputs["Color"].links:
+                src.inputs["Color"].default_value = (*rgb, 1)        # our cloth: the fleck in the yarn stays
+            else:                                                    # the editor's garments
+                for l in list(b.inputs["Base Color"].links):
+                    m.node_tree.links.remove(l)
+                b.inputs["Base Color"].default_value = (*rgb, 1)
+            if "Sheen Tint" in b.inputs and not b.inputs["Sheen Tint"].links:
+                b.inputs["Sheen Tint"].default_value = (*(0.5 + 0.5 * c for c in rgb), 1)
+    return sorted(done)
+
+
 def silhouette_look():
     """Every surface flat black, hair cards and lashes keeping their alpha: a cut-out shape on white."""
     for m in bpy.data.materials:

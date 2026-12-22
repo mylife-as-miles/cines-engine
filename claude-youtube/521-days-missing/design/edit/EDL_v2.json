@@ -192,18 +192,27 @@
    "frames": 63,
    "duration": 2.625,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/gamer_room/final_parent_call.png",
+    "move": {
+     "drift": -2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.02408,
+     1.02408
     ],
-    "missing": "no frame for gamer_room/parent_call",
-    "slate": "v2-01-06"
+    "c0": [
+     0.50976,
+     0.5
+    ],
+    "c1": [
+     0.49024,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -297,18 +306,27 @@
    "frames": 37,
    "duration": 1.5417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_phones_00.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for relay_void/phones_00",
-    "slate": "v2-01-09"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -326,18 +344,27 @@
    "frames": 40,
    "duration": 1.6667,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_phones_01.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for relay_void/phones_01",
-    "slate": "v2-01-10"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [],
@@ -439,20 +466,38 @@
    "frames": 140,
    "duration": 5.8333,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_phone_one_on.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for relay_void/phone_one_on",
-    "slate": "v2-02-04"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "story",
+     "t0": 1.2914,
+     "secs": 4.542,
+     "in": 0.0,
+     "hash": "w=9:44%20PM&pos=c&out=3.792"
+    }
+   ],
    "voice": [
     "02.03",
     "02.04"
@@ -469,20 +514,38 @@
    "frames": 78,
    "duration": 3.25,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_phone_one_off.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for relay_void/phone_one_off",
-    "slate": "v2-02-05"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "story",
+     "t0": 1.4237,
+     "secs": 1.8263,
+     "in": 0.0,
+     "hash": "w=10:37%20PM&pos=c&out=1.076"
+    }
+   ],
    "voice": [
     "02.04"
    ],
@@ -681,18 +744,27 @@
    "frames": 73,
    "duration": 3.0417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_phone_one_off.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for relay_void/phone_one_off",
-    "slate": "v2-02-12"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -820,10 +892,7 @@
    "frames": 103,
    "duration": 4.2917,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/map.html",
-    "mode": "broad",
-    "in": 0.0,
+    "kind": "ground",
     "seed": 1,
     "drift": [
      16,
@@ -832,21 +901,11 @@
     "zoom": [
      1.0,
      1.02
-    ]
+    ],
+    "missing": "no clip out/gfx3/v2-03-03.mp4",
+    "slate": "v2-03-03"
    },
-   "layers": [
-    {
-     "page": "gfx/map.html",
-     "mode": "broad",
-     "t0": 0.0,
-     "secs": 4.2917,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "03.01"
    ],
@@ -862,10 +921,7 @@
    "frames": 119,
    "duration": 4.9583,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/map.html",
-    "mode": "broad_wide",
-    "in": 0.0,
+    "kind": "ground",
     "seed": 1,
     "drift": [
      16,
@@ -874,21 +930,11 @@
     "zoom": [
      1.0,
      1.02
-    ]
+    ],
+    "missing": "no clip out/gfx3/v2-03-04.mp4",
+    "slate": "v2-03-04"
    },
-   "layers": [
-    {
-     "page": "gfx/map.html",
-     "mode": "broad_wide",
-     "t0": 0.0,
-     "secs": 4.9583,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "03.02"
    ],
@@ -904,33 +950,17 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/canyon_river/final_road.png",
-    "move": {
-     "drift": -2.0
-    },
-    "zoom": [
-     1.02408,
-     1.02408
-    ],
-    "c0": [
-     0.50976,
-     0.5
-    ],
-    "c1": [
-     0.49024,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "kind": "clip",
+    "clip": "out/film/clips/watershed_river.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "film"
    },
    "layers": [],
    "voice": [
     "03.02"
    ],
-   "see": "A canyon road along a river at night, no vehicle, the water a dark sheen below the guardrail.",
+   "see": "A wide river at sunset seen from the air, pink sky on blue water (from the film Watershed by Leonxlnx, at the author's wish).",
    "line": "03.02"
   },
   {
@@ -941,34 +971,18 @@
    "frames": 57,
    "duration": 2.375,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/canyon_river/final_water_close.png",
-    "move": {
-     "push": 2.0
-    },
-    "zoom": [
-     1.004,
-     1.02408
-    ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1280,
-     720
-    ]
+    "kind": "clip",
+    "clip": "out/gfx3/v2-03-06.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
     "03.02"
    ],
    "note": "The first phone, dark: the end of its story.",
-   "see": "Close under the moving surface: a dark phone resting among stones, its screen black.",
+   "see": "From inside the river: a plain phone sinks through the last sun with its light still on, touches the stones, and the light goes out.",
    "line": "03.02"
   },
   {
@@ -1444,7 +1458,7 @@
    "voice": [
     "04.05"
    ],
-   "note": "Text from real coverage published before October 2026, shown with its real date.",
+   "note": "Text written for the film from what real coverage said before October 2026, with the real dates; no sentence is copied (the author, 22 Dec 2026).",
    "see": "News coverage of her disappearance as plain typeset article text on the dark ground, several articles overlapping: no masthead, logo or byline; names, photos and the town masked by soft in-place blur.",
    "line": "04.05"
   },
@@ -1545,18 +1559,27 @@
    "frames": 49,
    "duration": 2.0417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/relay_void/final_phones_00.png",
+    "move": {
+     "push": 3
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for relay_void/phones_00",
-    "slate": "v2-05-02"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -1992,18 +2015,33 @@
    "frames": 134,
    "duration": 5.5833,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "screen",
+    "image": "out/stages/gamer_room/final_screen.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for gamer_room/screen",
-    "slate": "v2-06-01"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "pins": "out/stages/gamer_room/final_screen.corners.json",
+    "tex": {
+     "gfx": "platform_panel",
+     "mode": "held",
+     "page": "gfx/platform_panel.html"
+    }
    },
    "layers": [],
    "voice": [
@@ -2095,18 +2133,27 @@
    "frames": 79,
    "duration": 3.2917,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/gamer_room/final_table.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for gamer_room/table",
-    "slate": "v2-06-04"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2207,18 +2254,27 @@
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/gamer_room/final_parent.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for gamer_room/parent",
-    "slate": "v2-06-07"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2339,10 +2395,7 @@
    "frames": 71,
    "duration": 2.9583,
    "source": {
-    "kind": "gfx",
-    "page": "gfx/map.html",
-    "mode": "broad_zone",
-    "in": 0.0,
+    "kind": "ground",
     "seed": 1,
     "drift": [
      16,
@@ -2351,21 +2404,11 @@
     "zoom": [
      1.0,
      1.02
-    ]
+    ],
+    "missing": "no clip out/gfx3/v2-06-11.mp4",
+    "slate": "v2-06-11"
    },
-   "layers": [
-    {
-     "page": "gfx/map.html",
-     "mode": "broad_zone",
-     "t0": 0.0,
-     "secs": 2.9583,
-     "in": 0.0,
-     "fade": [
-      0.0,
-      0.0
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "06.05"
    ],
@@ -2451,18 +2494,27 @@
    "frames": 70,
    "duration": 2.9167,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/gamer_room/final_parent_call.png",
+    "move": {
+     "push": 2.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.02408
     ],
-    "missing": "no frame for gamer_room/parent_call",
-    "slate": "v2-07-03"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -2707,7 +2759,7 @@
      1.0,
      1.02
     ],
-    "missing": "gfx/split_frame.html ends: no frame frames/raw/gamer_room/parent_call.png",
+    "missing": "gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png",
     "slate": "v2-07-11"
    },
    "layers": [],
@@ -3749,39 +3801,31 @@
   "v2-01-03: MISSING no frame for call_room/wide (a dark slate with its id)",
   "v2-01-04: MISSING no frame for call_room/listen (a dark slate with its id)",
   "v2-01-05: MISSING no frame for basement_room/call (a dark slate with its id)",
-  "v2-01-06: MISSING no frame for gamer_room/parent_call (a dark slate with its id)",
-  "v2-01-09: MISSING no frame for relay_void/phones_00 (a dark slate with its id)",
-  "v2-01-10: MISSING no frame for relay_void/phones_01 (a dark slate with its id)",
   "v2-02-01: MISSING no frame for lake_town/street_night (a dark slate with its id)",
   "v2-02-02: MISSING no frame for lake_town/window_night (a dark slate with its id)",
   "v2-02-03: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
-  "v2-02-04: MISSING no frame for relay_void/phone_one_on (a dark slate with its id)",
-  "v2-02-05: MISSING no frame for relay_void/phone_one_off (a dark slate with its id)",
   "v2-02-07: MISSING no frame for girl_room/doorway_dawn_packed (a dark slate with its id)",
   "v2-02-08: MISSING no frame for girl_room/console_dawn (a dark slate with its id)",
   "v2-02-09: MISSING no frame for lake_town/driveway_dawn_car0 (a dark slate with its id)",
   "v2-02-10: MISSING no frame for lake_town/driveway_dawn_car1 (a dark slate with its id)",
   "v2-02-11: MISSING no frame for lake_town/drone_dawn (a dark slate with its id)",
-  "v2-02-12: MISSING no frame for relay_void/phone_one_off (a dark slate with its id)",
   "v2-02-13: MISSING no frame for girl_room/window_dawn (a dark slate with its id)",
+  "v2-03-03: MISSING no clip out/gfx3/v2-03-03.mp4 (a dark slate with its id)",
+  "v2-03-04: MISSING no clip out/gfx3/v2-03-04.mp4 (a dark slate with its id)",
   "v2-03-10: MISSING no frame for basement_room/wall (a dark slate with its id)",
   "v2-04-05: MISSING no frame for lake_town/vigil_night (a dark slate with its id)",
   "v2-04-06: MISSING no frame for girl_room/wide_dusk (a dark slate with its id)",
-  "v2-05-02: MISSING no frame for relay_void/phones_00 (a dark slate with its id)",
   "v2-05-03: MISSING no frame for basement_room/phone_on (a dark slate with its id)",
   "v2-05-04: MISSING no frame for basement_room/phone_on (a dark slate with its id)",
   "v2-05-06: MISSING no frame for basement_room/phone_dark (a dark slate with its id)",
-  "v2-06-01: MISSING no frame for gamer_room/screen (a dark slate with its id)",
-  "v2-06-04: MISSING no frame for gamer_room/table (a dark slate with its id)",
-  "v2-06-07: MISSING no frame for gamer_room/parent (a dark slate with its id)",
   "v2-06-10: MISSING no frame for call_room/speaker (a dark slate with its id)",
+  "v2-06-11: MISSING no clip out/gfx3/v2-06-11.mp4 (a dark slate with its id)",
   "v2-07-01: MISSING no frame for call_room/wide (a dark slate with its id)",
-  "v2-07-03: MISSING no frame for gamer_room/parent_call (a dark slate with its id)",
   "v2-07-04: MISSING no frame for basement_room/call (a dark slate with its id)",
   "v2-07-05: MISSING no frame for call_room/listen (a dark slate with its id)",
   "v2-07-06: MISSING no frame for basement_room/call_wide (a dark slate with its id)",
   "v2-07-09: MISSING no frame for call_room/over (a dark slate with its id)",
   "v2-07-10: MISSING no frame for basement_room/call (a dark slate with its id)",
-  "v2-07-11: MISSING gfx/split_frame.html ends: no frame frames/raw/gamer_room/parent_call.png (a dark slate with its id)"
+  "v2-07-11: MISSING gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png (a dark slate with its id)"
  ]
 }

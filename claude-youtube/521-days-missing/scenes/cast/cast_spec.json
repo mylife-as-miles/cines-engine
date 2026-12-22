@@ -57,6 +57,7 @@
     }
    },
    "stone": {"top": [0.15, 0.158, 0.172], "trousers": [0.085, 0.09, 0.1], "shoes": [0.045, 0.045, 0.048], "hair": [0.12, 0.115, 0.11]},
+   "color": {"top": "#7d3f63", "trousers": "#33507e", "shoes": "#d9d3c7", "_why": "invented: plum hoodie, blue denim, pale shoes. Not a record of what anyone wore."},
    "seen": "behind"
   },
   "agent_a": {
@@ -106,6 +107,7 @@
     }
    },
    "stone": {"jacket": [0.125, 0.133, 0.148], "shirt": [0.325, 0.338, 0.36], "tie": [0.052, 0.058, 0.07], "shoes": [0.045, 0.045, 0.047], "hair": [0.14, 0.135, 0.13]},
+   "color": {"jacket": "#22386b", "trousers": "#22386b", "shirt": "#c9d8ee", "tie": "#a02f38", "shoes": "#5a3421", "socks": "#1c2440"},
    "seen": "profile"
   },
   "agent_b": {
@@ -156,6 +158,7 @@
     }
    },
    "stone": {"jacket": [0.105, 0.117, 0.14], "shirt": [0.31, 0.325, 0.35], "shoes": [0.045, 0.045, 0.047], "hair": [0.09, 0.085, 0.08]},
+   "color": {"jacket": "#742b40", "trousers": "#2a2f45", "shirt": "#efe0c6", "shoes": "#2a1c1a", "socks": "#23263a"},
    "seen": "low angle, front three-quarter"
   },
   "agent_c": {
@@ -204,6 +207,7 @@
     }
    },
    "stone": {"jacket": [0.185, 0.19, 0.202], "shirt": [0.34, 0.352, 0.374], "shoes": [0.045, 0.045, 0.047], "hair": [0.33, 0.33, 0.33]},
+   "color": {"jacket": "#8a6a40", "trousers": "#3b4358", "shirt": "#a8c6e6", "shoes": "#4b2d1d", "socks": "#2b2f3d"},
    "seen": "background",
    "post_age_controls": {
     "body.27": -1.4,
@@ -265,6 +269,7 @@
     }
    },
    "stone": {"cardigan": [0.235, 0.238, 0.245], "top": [0.345, 0.35, 0.362], "trousers": [0.112, 0.118, 0.13], "shoes": [0.08, 0.08, 0.083], "hair": [0.17, 0.16, 0.15]},
+   "color": {"cardigan": "#1f7480", "top": "#f0dfc4", "trousers": "#3a5688", "shoes": "#c08a5a", "socks": "#e6d9c4"},
    "seen": "behind"
   },
   "deputy": {
@@ -315,6 +320,7 @@
     }
    },
    "stone": {"shirt": [0.115, 0.124, 0.142], "trousers": [0.085, 0.09, 0.102], "belt": [0.032, 0.032, 0.034], "shoes": [0.045, 0.045, 0.047], "hair": [0.12, 0.115, 0.11]},
+   "color": {"shirt": "#b79a68", "trousers": "#4a3b28", "shoes": "#241a14", "belt": "#241a14"},
    "seen": "behind"
   },
   "mother": {
@@ -368,6 +374,7 @@
     }
    },
    "stone": {"coat": [0.155, 0.158, 0.167], "trousers": [0.098, 0.102, 0.112], "shoes": [0.045, 0.045, 0.047], "top": [0.235, 0.238, 0.245], "hair": [0.12, 0.11, 0.1]},
+   "color": {"coat": "#b0502f", "trousers": "#33466a", "top": "#e9d7b8", "shoes": "#3a241a"},
    "seen": "behind"
   }
  }

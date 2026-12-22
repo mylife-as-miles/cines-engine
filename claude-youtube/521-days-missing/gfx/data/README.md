@@ -44,3 +44,12 @@ words (a URL or title that holds a name is withheld). Names of the girl and her 
 draws as solid bars; nothing on screen names an outlet. The file's own note says what was left out.
 
 Other files in this folder belong to other graphics and are described by their own pages.
+
+## The land (gfx3)
+
+`gfx3/geo_bake.py fetch` downloads elevation tiles (Terrarium format) from the open data set **Terrain Tiles on AWS**
+(`s3.amazonaws.com/elevation-tiles-prod`, made by Mapzen, now looked after by the Linux Foundation; sources for this
+region are USGS 3DEP and SRTM, both public domain; the set asks for credit: "Terrain Tiles, Mapzen"). `bake` resamples
+them to the same projection as the maps above and gives the land its colours, which are ours, by height, slope and
+region: they are not satellite pictures. Everything it writes goes to `out/gfx3/geo/`, outside git. Put the credit in
+the video's description, not on screen.

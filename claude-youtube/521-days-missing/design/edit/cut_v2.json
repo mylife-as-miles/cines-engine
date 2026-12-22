@@ -428,51 +428,44 @@
    "at": "03.01@0.624",
    "line": "03.01",
    "to": "03.01@1.044",
-   "kind": "gfx",
-   "gfx": "map",
-   "mode": "broad",
+   "kind": "clip",
    "see": "The broad map: Utah and eastern Oregon (Idaho between), thin cold borders, UTAH and OREGON in light capitals; a cold point appears in eastern Oregon with HUNTINGTON beside it.",
    "hero": false,
-   "note": "V2: 'Show Utah and eastern Oregon on a broad map.' No Utah town, no street, no route."
+   "note": "V2: 'Show Utah and eastern Oregon on a broad map.' No Utah town, no street, no route.",
+   "clip": "out/gfx3/v2-03-03.mp4"
   },
   {
    "id": "v2-03-04",
    "at": "03.02",
    "line": "03.02",
    "to": "03.02@0.525",
-   "kind": "gfx",
-   "gfx": "map",
-   "mode": "broad_wide",
+   "kind": "clip",
    "see": "The map pulls back to hold both states whole; Utah's fill brightens slightly on 'to Utah'. No line is drawn.",
    "hero": false,
-   "note": "'Omit ... any speculative route': nothing joins the two places."
+   "note": "'Omit ... any speculative route': nothing joins the two places.",
+   "clip": "out/gfx3/v2-03-04.mp4"
   },
   {
    "id": "v2-03-05",
    "at": "03.02@0.525",
    "line": "03.02",
    "to": "03.02@0.794",
-   "kind": "plate",
-   "plate": "canyon_river/road",
-   "move": {
-    "drift": -2.0
-   },
-   "see": "A canyon road along a river at night, no vehicle, the water a dark sheen below the guardrail.",
-   "hero": false
+   "kind": "clip",
+   "see": "A wide river at sunset seen from the air, pink sky on blue water (from the film Watershed by Leonxlnx, at the author's wish).",
+   "hero": false,
+   "clip": "out/film/clips/watershed_river.mp4",
+   "look": "film"
   },
   {
    "id": "v2-03-06",
    "at": "03.02@0.794",
    "line": "03.02",
    "to": "03.02@1.048",
-   "kind": "plate",
-   "plate": "canyon_river/water_close",
-   "move": {
-    "push": 2.0
-   },
-   "see": "Close under the moving surface: a dark phone resting among stones, its screen black.",
+   "kind": "clip",
+   "see": "From inside the river: a plain phone sinks through the last sun with its light still on, touches the stones, and the light goes out.",
    "hero": true,
-   "note": "The first phone, dark: the end of its story."
+   "note": "The first phone, dark: the end of its story.",
+   "clip": "out/gfx3/v2-03-06.mp4"
   },
   {
    "id": "v2-03-07",
@@ -1011,12 +1004,11 @@
    "at": "06.05@0.834",
    "line": "06.05",
    "to": "06.05@1.112",
-   "kind": "gfx",
-   "gfx": "map",
-   "mode": "broad_zone",
+   "kind": "clip",
    "see": "The broad map: a soft cold zone settles over eastern Oregon; no pin, no ruler.",
    "hero": false,
-   "note": "V2 variant of the zone: no Utah town, no ruler. Holds through the 1.2 s pause."
+   "note": "V2 variant of the zone: no Utah town, no ruler. Holds through the 1.2 s pause.",
+   "clip": "out/gfx3/v2-06-11.mp4"
   },
   {
    "id": "v2-07-01",
@@ -1407,39 +1399,31 @@
   "v2-01-03: no frame for call_room/wide",
   "v2-01-04: no frame for call_room/listen",
   "v2-01-05: no frame for basement_room/call",
-  "v2-01-06: no frame for gamer_room/parent_call",
-  "v2-01-09: no frame for relay_void/phones_00",
-  "v2-01-10: no frame for relay_void/phones_01",
   "v2-02-01: no frame for lake_town/street_night",
   "v2-02-02: no frame for lake_town/window_night",
   "v2-02-03: no frame for girl_room/wide_dusk",
-  "v2-02-04: no frame for relay_void/phone_one_on",
-  "v2-02-05: no frame for relay_void/phone_one_off",
   "v2-02-07: no frame for girl_room/doorway_dawn_packed",
   "v2-02-08: no frame for girl_room/console_dawn",
   "v2-02-09: no frame for lake_town/driveway_dawn_car0",
   "v2-02-10: no frame for lake_town/driveway_dawn_car1",
   "v2-02-11: no frame for lake_town/drone_dawn",
-  "v2-02-12: no frame for relay_void/phone_one_off",
   "v2-02-13: no frame for girl_room/window_dawn",
+  "v2-03-03: no clip out/gfx3/v2-03-03.mp4",
+  "v2-03-04: no clip out/gfx3/v2-03-04.mp4",
   "v2-03-10: no frame for basement_room/wall",
   "v2-04-05: no frame for lake_town/vigil_night",
   "v2-04-06: no frame for girl_room/wide_dusk",
-  "v2-05-02: no frame for relay_void/phones_00",
   "v2-05-03: no frame for basement_room/phone_on",
   "v2-05-04: no frame for basement_room/phone_on",
   "v2-05-06: no frame for basement_room/phone_dark",
-  "v2-06-01: no frame for gamer_room/screen",
-  "v2-06-04: no frame for gamer_room/table",
-  "v2-06-07: no frame for gamer_room/parent",
   "v2-06-10: no frame for call_room/speaker",
+  "v2-06-11: no clip out/gfx3/v2-06-11.mp4",
   "v2-07-01: no frame for call_room/wide",
-  "v2-07-03: no frame for gamer_room/parent_call",
   "v2-07-04: no frame for basement_room/call",
   "v2-07-05: no frame for call_room/listen",
   "v2-07-06: no frame for basement_room/call_wide",
   "v2-07-09: no frame for call_room/over",
   "v2-07-10: no frame for basement_room/call",
-  "v2-07-11: gfx/split_frame.html ends: no frame frames/raw/gamer_room/parent_call.png"
+  "v2-07-11: gfx/split_frame.html ends: no frame frames/raw/basement_room/call.png"
  ]
 }

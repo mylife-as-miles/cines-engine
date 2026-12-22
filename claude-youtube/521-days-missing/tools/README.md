@@ -65,7 +65,8 @@ A shot:
 | --- | --- |
 | `id` | Unique; the cached file is `out/film/shots/<id>.mp4`. |
 | `at` | Where it starts: `"03.02"` (the line's start), `"03.02@0.45"` (45 % through its speech; negative goes back into the pause before it), `"03.02$"` (the end of its speech), `"03.02h"` (a hold), any of them `+1.2` or `-0.3` seconds. The first shot starts at 0. A shot without `at` shares the time between its neighbours by its weight `w`. A shot ends where the next starts; cuts land on whole frames. |
-| `kind` | `plate` (default), `screen`, `page`, `photo`, `gfx`, `ground`. |
+| `kind` | `plate` (default), `screen`, `page`, `photo`, `gfx`, `ground`, `clip`. |
+| `clip` | a moving picture from a file, frame for frame (`gfx3/render.py` writes them to `out/gfx3/`). `in` seconds to start at, `step` source frames per film frame (averaged), `look`: `none` (default) or `film` (a light grade, vignette and grain, for footage made elsewhere). |
 | `plate` | `"<stage>/<cam>"`: `frames/raw/<stage>/<cam>.png`, else `out/stages/<stage>/final_<cam>.png` (always the raw frame; the grade is applied here). `file` names any image instead (the proof's stand-ins). |
 | `move` | `{"push": 3, "drift": -2, "tilt": 1}`, percent over the shot: push > 0 in, < 0 out (log space, constant speed); drift > 0 right; tilt > 0 up. Default `{"push": 3}`. The framing zoom is raised just enough that no edge is pulled into frame (both ends of the path clamped; the path between them stays inside). `c` [x, y] moves the framing's centre (plate fractions), `z` a tighter base framing. No depth warp, no parallax. |
 | `tex` | screen / page: `{"gfx": "<name>", "mode": "screen", "in": 0, "plan": {...}}` (a canvas page rendered for the shot), `{"image": path}` or `{"pdf": path, "n": 1, "dpi": 300}`. |
