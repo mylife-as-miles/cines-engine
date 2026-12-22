@@ -382,7 +382,7 @@ def make(shot, g, dur):
                 a = stand("MAY 2026", 52.1, 10.2, 0); a.update(p=cl((t - .26) / .32), split=4., p2=cl((t - .38) / .26), emis=.62, face=(1., .95, .84), side=(.62, .10, .28)); b = stand("MAY 2025", 1.9, 7.4, 0); b.update(p=cl((t - .72) / .28), split=4., p2=cl((t - .80) / .25), emis=.10, face=(.62, .66, .80), side=(.10, .12, .34))
                 Y.draw(fbo, cam, t, j, i[0], wave(t), mixf(sky_at(clock(t)), spring, fresh), (mixf(-62., -20., fresh), 36.), [a, b], span=SPAN, fill=mixf(1.1, 1.45, fresh), light=1.12, cloud=.40, calm=.8, wsh=.45, body=mixf(np.array([.030, .040, .16]), np.array([.006, .085, .19]), fresh), rise=mixf(3.0, 1.4, ss(.3, .7, t)), foc=np.append((e * R)[:2], 5.), ext=mixf(16., 13., ss(.3, .7, t)), haze=.0022, mist=.02, ice=0., mirror=1 if t0 < .8 else 2, soft=1.0, quiet=ss(dur - 1.15, dur - .65, t),
                        flakes=dict(kinds=(0, pk, pk, 0), size=.17, amount=.10, ssize=.05, box=(30., 30., 15.), wind=(1.6, .7, -.35), ctr=eye + cam.f * 11)); i[0] += 1
-            return dict(hdr=g.frame(draw, t, moments(sub, 18 if t < .57 else 10 if t < .8 else 4)), finish=dict(glow=.08))
+            return dict(hdr=g.frame(draw, t, moments(sub, 48 if t < .33 else 18 if t < .57 else 10 if t < .8 else 4)), finish=dict(glow=.08))
         orbit.Y = Y; return orbit
     if shot == "v2-08-05":
         # the coil opens: the ring of the year is seen whole for a moment, then runs out into one road, back to day one, as we come down to the last day

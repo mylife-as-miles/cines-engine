@@ -67,8 +67,9 @@ def run(minutes):
             r = subprocess.run([bpy, "-I", d.get("tool", "scenes/shoot.py"), "--", d["stage"], d["cam"], *([] if d.get("tool") else [d["out"]]), *d["opts"]], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, env={**os.environ, **d["env"]})
         if r.returncode in (-9, 137) and d.get("again", 0) < 3:
             d["again"] = d.get("again", 0) + 1; p.write_text(json.dumps(d)); p.rename(p.with_suffix(".wait")); print(f"AGAIN {d['stage']}/{d['cam']}: stopped for lack of memory", flush=True); time.sleep(20); continue
-        made = ROOT / d["out"]; ok = r.returncode == 0 and made.exists() and made.stat().st_mtime >= t; p.rename(p.with_suffix(".done" if ok else ".fail"))
-        text = log.read_text(); got = next((float(l.split("after")[1].split()[0]) for l in text.splitlines() if "lock acquired" in l), 0)
+        text = log.read_text(); made = ROOT / d["out"]                      # a depth pass may keep its first file and only add second renders
+        ok = r.returncode == 0 and made.exists() and (made.stat().st_mtime >= t or "DEPTH total" in text); p.rename(p.with_suffix(".done" if ok else ".fail"))
+        got = next((float(l.split("after")[1].split()[0]) for l in text.splitlines() if "lock acquired" in l), 0)
         print(f"{'DONE' if ok else 'FAIL'} {p.stem[:2]} {d['stage']}/{d['cam']} {(time.time() - t - got) / 60:.1f} min {time.strftime('%H:%M')} {d['out']}" + ("" if ok else " | " + " ".join(text.split()[-24:])), flush=True)
         if not any(json.loads(x.read_text())["stage"] == d["stage"] and x.stem[:2] == p.stem[:2] for x in entries()): print(f"SET {p.stem[:2]} {d['stage']} has nothing left in line", flush=True)
     print(f"TIME: {len(entries())} still waiting, start me again", flush=True)

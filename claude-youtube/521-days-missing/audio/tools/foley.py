@@ -14,7 +14,7 @@ the thing is SEEN to happen; a sound is what the thing on screen is made of; it 
 nothing sweeps, no bells, no trailer hits. The game, the call and the phone's screen stay silent.
 
 audio/foley_v2.json: {"shots": {id: [[seconds in the shot, sound, {options}], ...]}}. Options: "db" peak before the master
-(the voice peaks near -4), "x" place on screen 0..1, "size" and "soft" of a tile or a tap, "len" of a line or a take,
+(the voice peaks near -4), "x" place on screen 0..1, "size" and "soft" of a tile or a tap, "len" of a line, a rotor or a take,
 "to"/"rate"/"rate_to" for a patter of tiles, "take" one of earshot's sounds with its number ("paper/page 2") and "from" where
 it starts, "hit" the second in the take that lands on the frame, "lp" darkens anything.
 """
@@ -87,6 +87,17 @@ def stone(r, size=1.0, soft=.5):
     return norm(y), 0
 
 
+def rotor(r, size=1.0, soft=.5, length=5.0):
+    """A small drone in the open air, flying off: four propellers that never quite agree, less and less of the top with the distance."""
+    n = int(length * SR); t = np.arange(n) / SR; x = np.zeros(n); u = t / length; slow = lambda hz: norm(np.interp(t, np.arange(0, length + 2, 1 / hz), r.standard_normal(len(np.arange(0, length + 2, 1 / hz)))))
+    for f in (171, 176.5, 183, 188):
+        ph = 2 * np.pi * np.cumsum(f / size * (1 + .010 * slow(1.6) + .004 * slow(5) - .012 * u)) / SR + r.uniform(0, 6.28)          # blades past the ear, their speed trimmed all the time
+        x += sum(np.sin(k * ph + r.uniform(0, 6.28)) * a for k, a in ((1, 1), (2, .72), (3, .46), (4, .30), (5, .20), (6, .15), (8, .09))) * (1 + .22 * slow(3))
+        x += .55 * norm(band(r.standard_normal(n), 900, 5200)) * (.45 + .55 * (.5 + .5 * np.sin(ph)) ** 3)                           # the air they chop
+    near, far = band(x, 120, 5200 - 2600 * soft), band(x, 140, 1500); x = near * (1 - u) + 1.25 * far * u
+    e = np.minimum(1, t / .12) * np.minimum(1, (length - t) / .35); return norm(x * e) * db(-7 * u), 0
+
+
 def take(name, start=0.0, length=None):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(TAKES, name.replace("/", "_").replace(" ", "_") + ".wav"), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)[int(start * SR):]
@@ -95,7 +106,7 @@ def take(name, start=0.0, length=None):
     return x / np.abs(x).max()
 
 
-MADE = dict(tile=tile, tap=tap, thread=thread, pencil=pencil, stone=stone)
+MADE = dict(tile=tile, tap=tap, thread=thread, pencil=pencil, stone=stone, rotor=rotor)
 
 
 def place(buf, x, t, x_on, g):
@@ -117,7 +128,7 @@ def track(shot, events, dur):
                 q += r.gamma(6, 1 / 6) / (r0 + (r1 - r0) * u)
         elif "/" in kind: place(buf, dark(take(kind, o.get("from", 0), o.get("len"))), t - (o.get("hit", 0) - o.get("from", 0)), x_on, g)
         else:
-            y, hit = MADE[kind](r, o.get("size", 1.0), o.get("soft", .5), **({"length": o["len"]} if kind == "pencil" else {})); place(buf, dark(y), t - hit / SR, x_on, g)
+            y, hit = MADE[kind](r, o.get("size", 1.0), o.get("soft", .5), **({"length": o["len"]} if kind in ("pencil", "rotor") else {})); place(buf, dark(y), t - hit / SR, x_on, g)
     return buf
 
 

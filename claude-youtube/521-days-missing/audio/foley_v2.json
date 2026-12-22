@@ -2,6 +2,7 @@
  "about": "What the moving graphics sound like: [seconds in the shot, sound, options]. Times are the graphics' own (gfx3/events, gfx3/shots_*.py). Few, close, dry, quiet; the game, the call and every phone screen stay silent, and nothing sounds on a line about abuse. Rules and options: audio/tools/foley.py. db is the peak before the master, where the voice peaks near -4.",
  "shots": {
   "v2-01-01": [[3.12, "tap", {"db": -26, "soft": 0.7, "size": 1.15}]],
+  "v2-02-11": [[0.0, "rotor", {"db": -31, "len": 5.2, "x": 0.72, "soft": 0.5}]],
   "v2-03-03": [[2.90, "tap", {"db": -27, "soft": 0.4, "size": 0.62}]],
   "v2-03-04": [[2.60, "tap", {"db": -25, "soft": 0.85, "size": 1.3}]],
   "v2-03-06": [[0.00, "water/plop 2", {"db": -26, "hit": 0.145, "from": 0.0, "lp": 1500}],
