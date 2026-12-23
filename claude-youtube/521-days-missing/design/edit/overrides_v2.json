@@ -951,56 +951,41 @@
   ]
  },
  "v2-08-06b": {
-  "z": 1.08,
+  "z": 1.12,
   "move": {
-   "push": 8,
+   "push": 5,
    "drift": 0.8
   },
   "c": [
    0.47,
    0.42
   ],
-  "play": {
-   "base": "out/stages/lantern/color_two.png",
-   "pulse": [
-    {
-     "file": "out/stages/lantern/color_two_b.png",
-     "every": 60,
-     "first": 0.0,
-     "up": 0.4,
-     "len": 0.66,
-     "down": 0.45,
-     "gain": 0.6
-    },
-    {
-     "file": "out/stages/lantern/color_two_b.png",
-     "every": 60,
-     "first": 1.45,
-     "up": 0.4,
-     "len": 0.65,
-     "down": 0.45,
-     "gain": 0.6
-    },
-    {
-     "file": "out/stages/lantern/color_two_b.png",
-     "every": 60,
-     "first": 2.94,
-     "up": 0.4,
-     "len": 1.23,
-     "down": 0.5,
-     "gain": 0.6
-    },
-    {
-     "file": "out/stages/lantern/color_two_b.png",
-     "every": 60,
-     "first": 5.1,
-     "up": 0.4,
-     "len": 1.67,
-     "down": 0.8,
-     "gain": 0.6
-    }
-   ]
-  }
+  "play": [
+   {
+    "t0": 0.0,
+    "file": "out/stages/lantern/color_two_her0.png"
+   },
+   {
+    "t0": 1.2,
+    "file": "out/stages/lantern/color_two_her1.png"
+   },
+   {
+    "t0": 2.5,
+    "file": "out/stages/lantern/color_two_her2.png"
+   },
+   {
+    "t0": 3.9,
+    "file": "out/stages/lantern/color_two_her3.png"
+   },
+   {
+    "t0": 5.6,
+    "file": "out/stages/lantern/color_two.png"
+   },
+   {
+    "t0": 10.2,
+    "file": "out/stages/lantern/color_two_her4.png"
+   }
+  ]
  },
  "v2-02-07": {
   "move": {
@@ -1128,6 +1113,16 @@
   "c": [
    0.5005,
    0.4945
+  ]
+ },
+ "v2-08-09": {
+  "move": {
+   "push": 7,
+   "drift": 1.0
+  },
+  "c": [
+   0.5,
+   0.5
   ]
  }
 }

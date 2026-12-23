@@ -1371,18 +1371,11 @@
    "frames": 62,
    "duration": 2.5833,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/footage/v2-02-11b.mp4",
-    "slate": "v2-02-11b"
+    "kind": "clip",
+    "clip": "out/footage/v2-02-11b.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -3457,18 +3450,11 @@
    "frames": 51,
    "duration": 2.125,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/footage/v2-05-08.mp4",
-    "slate": "v2-05-08"
+    "kind": "clip",
+    "clip": "out/footage/v2-05-08.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -4309,8 +4295,8 @@
      1080
     ],
     "tone": {
-     "ev": -0.2,
-     "out": -2.4,
+     "ev": 0.2,
+     "out": -1.9,
      "pools": [
       {
        "xy": [
@@ -4319,13 +4305,13 @@
        ],
        "r": [
         0.27,
-        0.4
+        0.42
        ],
-       "soft": 1.3
+       "soft": 1.5
       }
      ],
-     "sat": 0.8,
-     "gamma": 1.08
+     "sat": 0.78,
+     "gamma": 1.12
     }
    },
    "layers": [],
@@ -4364,7 +4350,31 @@
     "size": [
      1920,
      1080
-    ]
+    ],
+    "tone": {
+     "ev": 0.1,
+     "out": -0.35,
+     "pools": [
+      {
+       "xy": [
+        0.56,
+        0.6
+       ],
+       "r": [
+        0.34,
+        0.5
+       ],
+       "soft": 1.5
+      }
+     ],
+     "sat": 0.7,
+     "tint": [
+      1.05,
+      1.0,
+      0.92
+     ],
+     "gamma": 1.05
+    }
    },
    "layers": [],
    "voice": [
@@ -4403,18 +4413,11 @@
    "frames": 82,
    "duration": 3.4167,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/footage/v2-06-07c.mp4",
-    "slate": "v2-06-07c"
+    "kind": "clip",
+    "clip": "out/footage/v2-06-07c.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -4432,18 +4435,11 @@
    "frames": 76,
    "duration": 3.1667,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
-    "zoom": [
-     1.0,
-     1.02
-    ],
-    "missing": "no clip out/footage/v2-06-08.mp4",
-    "slate": "v2-06-08"
+    "kind": "clip",
+    "clip": "out/footage/v2-06-08.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
    },
    "layers": [],
    "voice": [
@@ -5445,6 +5441,26 @@
        "out/stages/gamer_room/color_table.png"
       ]
      ]
+    },
+    "tone": {
+     "ev": 0.15,
+     "out": -1.2,
+     "pools": [
+      {
+       "xy": [
+        0.68,
+        0.66
+       ],
+       "r": [
+        0.32,
+        0.42
+       ],
+       "soft": 1.6
+      }
+     ],
+     "keep": 1.0,
+     "sat": 0.66,
+     "gamma": 1.22
     }
    },
    "layers": [],
@@ -5752,66 +5768,53 @@
    "duration": 8.0,
    "source": {
     "kind": "plate",
-    "image": "out/stages/lantern/color_two.png",
+    "image": "out/stages/lantern/color_two_her0.png",
     "move": {
-     "push": 8,
+     "push": 5,
      "drift": 0.8
     },
     "zoom": [
-     1.08,
-     1.1664
+     1.12,
+     1.176
     ],
     "c0": [
-     0.4663,
-     0.46296
+     0.46643,
+     0.44643
     ],
     "c1": [
-     0.4737,
-     0.46296
+     0.47357,
+     0.44643
     ],
     "size": [
      1920,
      1080
     ],
     "play": {
-     "base": "out/stages/lantern/color_two.png",
-     "pulse": [
-      {
-       "every": 60.0,
-       "first": 0.0,
-       "up": 0.4,
-       "len": 0.66,
-       "down": 0.45,
-       "gain": 0.6,
-       "image": "out/stages/lantern/color_two_b.png"
-      },
-      {
-       "every": 60.0,
-       "first": 1.45,
-       "up": 0.4,
-       "len": 0.65,
-       "down": 0.45,
-       "gain": 0.6,
-       "image": "out/stages/lantern/color_two_b.png"
-      },
-      {
-       "every": 60.0,
-       "first": 2.94,
-       "up": 0.4,
-       "len": 1.23,
-       "down": 0.5,
-       "gain": 0.6,
-       "image": "out/stages/lantern/color_two_b.png"
-      },
-      {
-       "every": 60.0,
-       "first": 5.1,
-       "up": 0.4,
-       "len": 1.67,
-       "down": 0.8,
-       "gain": 0.6,
-       "image": "out/stages/lantern/color_two_b.png"
-      }
+     "keys": [
+      [
+       0.0,
+       "out/stages/lantern/color_two_her0.png"
+      ],
+      [
+       1.2,
+       "out/stages/lantern/color_two_her1.png"
+      ],
+      [
+       2.5,
+       "out/stages/lantern/color_two_her2.png"
+      ],
+      [
+       3.9,
+       "out/stages/lantern/color_two_her3.png"
+      ],
+      [
+       5.6,
+       "out/stages/lantern/color_two.png"
+      ],
+      [
+       10.2,
+       "out/stages/lantern/color_two_her4.png"
+      ]
      ]
     },
     "tone": {
@@ -5839,7 +5842,7 @@
      ],
      "sat": 0.92,
      "keep": 1.0,
-     "sig": -0.3
+     "sig": -0.45
     }
    },
    "layers": [],
@@ -5917,36 +5920,25 @@
     "kind": "plate",
     "image": "out/stages/courtroom/color_wide.png",
     "move": {
-     "push": 3.0
+     "push": 7,
+     "drift": 1.0
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.01404,
+     1.08502
     ],
     "c0": [
-     0.5,
+     0.49507,
      0.5
     ],
     "c1": [
-     0.5,
+     0.50493,
      0.5
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": 2,
-     "dolly": 5,
-     "hold": [
-      0.42,
-      0.62
-     ],
-     "depth": 13,
-     "near": 8,
-     "wall": 14.5
-    },
-    "depth": "out/stages/courtroom/wide.depth.json",
     "tone": {
      "ev": 0.3,
      "out": -0.5,
@@ -6539,7 +6531,7 @@
    "speech": 5.25,
    "end": 227.312,
    "text": "After she told me how she was on the news, I immediately went to my mom and told her everything.",
-   "file": null
+   "file": "audio/vo/scratch/v2/06_04r.wav"
   },
   {
    "id": "06.05",
@@ -6649,7 +6641,7 @@
    "speech": 5.5,
    "end": 296.043,
    "text": "And she told me that she was going to give me a call once he was out of the home. And she did just that.",
-   "file": null
+   "file": "audio/vo/scratch/v2/08_01r.wav"
   },
   {
    "id": "08.02",
@@ -6741,12 +6733,8 @@
   }
  ],
  "warnings": [
-  "v2-02-11b: MISSING no clip out/footage/v2-02-11b.mp4 (a dark slate with its id)",
   "v2-02-11d: MISSING no clip out/footage/v2-02-11d.mp4 (a dark slate with its id)",
   "v2-03-02b: MISSING no clip out/footage/v2-03-02b.mp4 (a dark slate with its id)",
-  "v2-05-08: MISSING no clip out/footage/v2-05-08.mp4 (a dark slate with its id)",
-  "v2-06-07c: MISSING no clip out/footage/v2-06-07c.mp4 (a dark slate with its id)",
-  "v2-06-08: MISSING no clip out/footage/v2-06-08.mp4 (a dark slate with its id)",
   "v2-08-03: MISSING no clip out/footage/v2-08-03.mp4 (a dark slate with its id)",
   "v2-08-03b: MISSING no clip out/footage/v2-08-03b.mp4 (a dark slate with its id)",
   "v2-08-07: 3 light state(s) not there yet (out/stages/desert_road/color_late_bar.png): the plain plate stands in",

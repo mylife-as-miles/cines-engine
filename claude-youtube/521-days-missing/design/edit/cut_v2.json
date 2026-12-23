@@ -1905,58 +1905,43 @@
    "kind": "plate",
    "plate": "lantern/two",
    "move": {
-    "push": 8,
+    "push": 5,
     "drift": 0.8
    },
    "see": "The orange lamp and the blue one, side by side.",
    "hero": false,
    "note": "The other player's own voice, without his face or name.",
-   "z": 1.08,
+   "z": 1.12,
    "c": [
     0.47,
     0.42
    ],
-   "play": {
-    "base": "out/stages/lantern/color_two.png",
-    "pulse": [
-     {
-      "file": "out/stages/lantern/color_two_b.png",
-      "every": 60,
-      "first": 0.0,
-      "up": 0.4,
-      "len": 0.66,
-      "down": 0.45,
-      "gain": 0.6
-     },
-     {
-      "file": "out/stages/lantern/color_two_b.png",
-      "every": 60,
-      "first": 1.45,
-      "up": 0.4,
-      "len": 0.65,
-      "down": 0.45,
-      "gain": 0.6
-     },
-     {
-      "file": "out/stages/lantern/color_two_b.png",
-      "every": 60,
-      "first": 2.94,
-      "up": 0.4,
-      "len": 1.23,
-      "down": 0.5,
-      "gain": 0.6
-     },
-     {
-      "file": "out/stages/lantern/color_two_b.png",
-      "every": 60,
-      "first": 5.1,
-      "up": 0.4,
-      "len": 1.67,
-      "down": 0.8,
-      "gain": 0.6
-     }
-    ]
-   }
+   "play": [
+    {
+     "t0": 0.0,
+     "file": "out/stages/lantern/color_two_her0.png"
+    },
+    {
+     "t0": 1.2,
+     "file": "out/stages/lantern/color_two_her1.png"
+    },
+    {
+     "t0": 2.5,
+     "file": "out/stages/lantern/color_two_her2.png"
+    },
+    {
+     "t0": 3.9,
+     "file": "out/stages/lantern/color_two_her3.png"
+    },
+    {
+     "t0": 5.6,
+     "file": "out/stages/lantern/color_two.png"
+    },
+    {
+     "t0": 10.2,
+     "file": "out/stages/lantern/color_two_her4.png"
+    }
+   ]
   },
   {
    "id": "v2-08-07",
@@ -2039,7 +2024,8 @@
    "kind": "plate",
    "plate": "courtroom/wide",
    "move": {
-    "push": 3.0
+    "push": 7,
+    "drift": 1.0
    },
    "layers": [
     {
@@ -2057,7 +2043,11 @@
    ],
    "see": "A federal courtroom, empty, cold light from tall windows; the legal card rises over its dark wall.",
    "hero": true,
-   "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket."
+   "note": "V2: the date and exact charge on screen alongside the spoken legal line; one shot so the card is never cut under. Holds through the 1.2 s pause. Verify the wording against the docket.",
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-09-01",
@@ -2128,12 +2118,8 @@
   }
  ],
  "missing": [
-  "v2-02-11b: no clip out/footage/v2-02-11b.mp4",
   "v2-02-11d: no clip out/footage/v2-02-11d.mp4",
   "v2-03-02b: no clip out/footage/v2-03-02b.mp4",
-  "v2-05-08: no clip out/footage/v2-05-08.mp4",
-  "v2-06-07c: no clip out/footage/v2-06-07c.mp4",
-  "v2-06-08: no clip out/footage/v2-06-08.mp4",
   "v2-08-03: no clip out/footage/v2-08-03.mp4",
   "v2-08-03b: no clip out/footage/v2-08-03b.mp4",
   "v2-08-07: no frame for desert_road/late_bar",

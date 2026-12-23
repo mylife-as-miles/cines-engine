@@ -108,12 +108,12 @@ def db2(g):
     return 10 ** (g / 20)
 
 
-def edges(x, a=0.012):
-    n = min(len(x) // 2, int(a * SR))
-    if n > 0:
-        r = np.linspace(0, 1, n, dtype=np.float32)
-        x[:n] *= r[:, None] if x.ndim > 1 else r
-        x[-n:] *= r[::-1, None] if x.ndim > 1 else r[::-1]
+def edges(x, a=0.012, out=None):
+    for d, tail in ((a, False), (a if out is None else out, True)):
+        n = min(len(x) // 2, int(d * SR))
+        if n > 0:
+            r = np.linspace(1, 0, n, dtype=np.float32) if tail else np.linspace(0, 1, n, dtype=np.float32)
+            x[-n if tail else 0: None if tail else n] *= r[:, None] if x.ndim > 1 else r
     return x
 
 
@@ -299,7 +299,8 @@ def main():
             spk[int(v["start"] * SR):min(N, int((v["start"] + v["speech"]) * SR))] = True
             prev_end = v["start"] + v["speech"]
             continue
-        x = edges(ff_read(f, af="highpass=f=70")) * db2(cues.get("voice_gain_db", {}).get(v["id"], 0.0))
+        # a real person's sentence (id with "r") is cut out of running speech: its room goes out over 45 ms instead of stopping
+        x = edges(ff_read(f, af="highpass=f=70"), out=0.045 if v["id"].endswith("r") else None) * db2(cues.get("voice_gain_db", {}).get(v["id"], 0.0))
         t = max(v["start"], prev_end + 0.2) if prev_end > v["start"] else v["start"]
         if t - v["start"] > 0.02:
             drift.append((v["id"], round(t - v["start"], 2)))

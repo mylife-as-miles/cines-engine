@@ -248,8 +248,8 @@ class Reach(Kit):
 
 
 def moments(t, sub, *keys):
-    """Moments for this frame: keys = (until, count). Stills and tests keep the number they ask for."""
-    return sub if sub != 6 else next((n for u, n in keys if t < u), keys[-1][1])
+    """Moments for this frame: keys = (until, count), for --sub 6; 4 and 5 take less of it, never under 4. Stills and tests keep the number they ask for."""
+    return sub if sub < 4 or sub > 6 else max(4, round(next((n for u, n in keys if t < u), keys[-1][1]) * sub / 6))
 
 
 def reach(g, dur):
