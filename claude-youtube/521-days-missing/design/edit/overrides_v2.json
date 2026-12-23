@@ -135,6 +135,15 @@
      "down": 0.38
     }
    ]
+  },
+  "z": 1.32,
+  "c": [
+   0.385,
+   0.405
+  ],
+  "move": {
+   "push": 4,
+   "drift": 1.0
   }
  },
  "v2-02-11": {
@@ -801,6 +810,153 @@
   "c": [
    0.45,
    0.5
+  ]
+ },
+ "v2-01-03": {
+  "move": {
+   "push": 5,
+   "drift": 1.2
+  },
+  "c": [
+   0.5,
+   0.47
+  ]
+ },
+ "v2-07-01": {
+  "z": 1.05,
+  "move": {
+   "push": 6,
+   "drift": -1.2
+  },
+  "c": [
+   0.47,
+   0.48
+  ]
+ },
+ "v2-03-02": {
+  "move": {
+   "push": 4.5,
+   "drift": -0.8
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
+ },
+ "v2-04-05": {
+  "move": {
+   "push": 4.5,
+   "drift": 1.2
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
+ },
+ "v2-04-06": {
+  "move": {
+   "push": 5,
+   "drift": -1.0
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
+ },
+ "v2-04-07": {
+  "move": {
+   "push": 5,
+   "drift": 0.8
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
+ },
+ "v2-02-11b": {
+  "kind": "clip",
+  "clip": "out/footage/v2-02-11b.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-02-11d": {
+  "kind": "clip",
+  "clip": "out/footage/v2-02-11d.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-07b": {
+  "kind": "clip",
+  "clip": "out/footage/v2-06-07b.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-07c": {
+  "kind": "clip",
+  "clip": "out/footage/v2-06-07c.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-03b": {
+  "kind": "clip",
+  "clip": "out/footage/v2-08-03b.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-05-08": {
+  "kind": "clip",
+  "clip": "out/footage/v2-05-08.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-02-11c": {
+  "z": 1.37,
+  "move": {
+   "push": 4.5,
+   "drift": -1.0
+  },
+  "c": [
+   0.64,
+   0.36
+  ]
+ },
+ "v2-02-11e": {
+  "move": {
+   "push": 7,
+   "drift": -1.2
+  },
+  "c": [
+   0.5,
+   0.45
+  ]
+ },
+ "v2-08-06b": {
+  "z": 1.12,
+  "move": {
+   "push": 5,
+   "drift": 0.8
+  },
+  "c": [
+   0.47,
+   0.42
   ]
  }
 }

@@ -88,6 +88,15 @@
   "text": "A deputy went straight to the house, the sheriff later said. His office alerted other agencies and helped organize searches by drone."
  },
  {
+  "id": "02.07r",
+  "t0": 0,
+  "dur": 15.791667,
+  "pause_after": 0.625,
+  "words": 43,
+  "text": "She knows I won't stop till I find her. I haven't given up on her yet. I raised her by myself, through the good, the bad, the ugly. I really do think she was coerced into this. Someone manipulated her into doing this.",
+  "real": true
+ },
+ {
   "id": "02.08",
   "t0": 69.041,
   "dur": 4.166,
@@ -258,10 +267,27 @@
  {
   "id": "06.05",
   "t0": 203.904,
-  "dur": 10.701,
+  "dur": 2.26,
+  "pause_after": 0.25,
+  "words": 6,
+  "text": "The other player's mother got involved."
+ },
+ {
+  "id": "06.05r",
+  "t0": 0,
+  "dur": 8.833333,
+  "pause_after": 0.583333,
+  "words": 38,
+  "text": "She told me that she was being held against her will right now with a man that was older than her and he was hurting her. And that sentence absolutely grabbed me in every way as a mother.",
+  "real": true
+ },
+ {
+  "id": "06.05t",
+  "t0": 203.904,
+  "dur": 8.441,
   "pause_after": 1.2,
-  "words": 28,
-  "text": "The other player's mother got involved. She spoke with the teenager and contacted the FBI. On November first, agents received a tip about where the girl might be."
+  "words": 22,
+  "text": "She spoke with the teenager and contacted the FBI. On November first, agents received a tip about where the girl might be."
  },
  {
   "id": "07.01",
@@ -336,6 +362,15 @@
   "text": "That same day, officers went to the house in Huntington."
  },
  {
+  "id": "08.02r",
+  "t0": 0,
+  "dur": 5.958333,
+  "pause_after": 0.583333,
+  "words": 26,
+  "text": "I told her to face those basement stairs and run up them and down that hallway and grab that front door because that was her freedom.",
+  "real": true
+ },
+ {
   "id": "08.03",
   "t0": 259.649,
   "dur": 1.31,
@@ -350,6 +385,15 @@
   "pause_after": 0.45,
   "words": 19,
   "text": "She was seventeen now. Troopers took her into protective custody, Oregon State Police said, and she received medical care."
+ },
+ {
+  "id": "08.04r",
+  "t0": 0,
+  "dur": 3.666667,
+  "pause_after": 0.625,
+  "words": 16,
+  "text": "I'm so happy that she was able to trust me and put her faith into me.",
+  "real": true
  },
  {
   "id": "08.05",

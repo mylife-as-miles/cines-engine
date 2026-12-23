@@ -103,6 +103,11 @@ CAMERAS = {
     "page": dict(loc=_orbit(_PAGE_AIM, 0.94, 72.0, -3.0), aim=_PAGE_AIM, lens=50, focus="fx_page", fstop=7.1,
                  hide=("layout", "foot"), haze=0.0, cone=False, level=1.70, hide_lamp=True, exposure=-1.4,
                  bounce=9.0, table_return=5.0, window=9.0),
+    # two photographs the FBI published, as prints on the bare blotter, a little closer, the same lamp and light as "page".
+    # The files stay outside Git (archive/media/photos/); the pictures themselves are never changed
+    "photos": dict(loc=_orbit((0.036, -0.2645, TOP), 0.372, 72.0, 3.0), aim=(0.036, -0.2645, TOP), lens=50, focus="fx_photos", fstop=8.0,
+                   hide=("layout", "foot", "record", "pen"), haze=0.0, cone=False, level=1.70, hide_lamp=True, exposure=-1.4,
+                   bounce=9.0, table_return=5.0, window=9.0),
     # the foot of the page and the desk's front edge: low from the front right, the last lines of the page across
     # the middle, the worn front edge low in the lower-left (front face and dark under it at most the bottom 15%),
     # a pencil soft in the foreground
@@ -454,6 +459,34 @@ def layout():
     return page
 
 
+def prints():
+    """The two photographs, each on its own print: white border, a touch of curl, the surface of ordinary photo paper."""
+    d = os.path.join(HERE, "..", "..", "archive", "media", "photos")
+    under, pp.SUPPORT[:] = list(pp.SUPPORT), []
+    for k, (name, w, h, x, y, turn, lift) in enumerate((("harmel_1", 0.0915, 0.1064, -0.0155, -0.2625, 2.2, (0.0004, 0.0, 0.0016, 0.0002)),
+                                                        ("harmel_2", 0.0915, 0.1127, 0.0870, -0.2660, -2.8, (0.0, 0.0014, 0.0003, 0.0008)))):
+        path = os.path.join(d, name + "_print.png")
+        if not os.path.exists(path):
+            continue
+        m = bpy.data.materials.new(name + " print")
+        m.use_nodes = True
+        nt = m.node_tree
+        b = nt.nodes["Principled BSDF"]
+        co, mp, im = (nt.nodes.new(f"ShaderNode{n}") for n in ("TexCoord", "Mapping", "TexImage"))
+        mp.inputs["Scale"].default_value = (1 / w, 1 / h, 1)
+        mp.inputs["Location"].default_value = (0.5, 0.5, 0)
+        im.image, im.extension, im.interpolation = bpy.data.images.load(path), "EXTEND", "Cubic"
+        nt.links.new(co.outputs["Object"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], im.inputs["Vector"])
+        nt.links.new(im.outputs["Color"], b.inputs["Base Color"])
+        b.inputs["Roughness"].default_value = 0.34
+        b.inputs["Specular IOR Level"].default_value = 0.38
+        group("prints", pp.sheet(name, m, w, h, x, y, turn, step=0.004, stiff=0, gap=0.0004,
+                                 shape=pp.sheet_shape(w, h, 41 + k, corners=lift, wave=0.0, bow=0.0004)))
+    pp.SUPPORT[:] = under
+    empty("fx_photos", (0.036, -0.265, TOP + 0.003))
+
+
 def empty(name, loc):
     e = bpy.data.objects.new(name, None)
     bpy.context.scene.collection.objects.link(e)
@@ -629,7 +662,7 @@ def _in_frame_report(name):
 
 def apply_camera(name):
     cfg = CAMERAS.get(name, {})
-    hidden = set(cfg.get("hide", ()))
+    hidden = set(cfg.get("hide", ())) | (set() if name == "photos" else {"prints"})
     for gname, obs in G.items():
         for o in obs:
             o.hide_render = gname in hidden
@@ -702,6 +735,7 @@ def build(cast=True):
     window_light()
     # the page camera's desk in colour: the blotter under the record, the brass and green-glass lamp at its left
     group("desk", dk.blotter())
+    prints()
     green = group("desk", dk.lamp(LAMP_RGB))
     dk.no_shadow_from(bpy.data.objects["lamp_spot"], green)
     install_hook()

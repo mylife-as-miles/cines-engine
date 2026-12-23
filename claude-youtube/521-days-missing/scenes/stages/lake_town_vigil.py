@@ -1,6 +1,6 @@
 """lake_town's vigil: a low brick wall beside a town pavement at night, two dozen candles in plain glass jars on its cap and
-on the ground, flowers in pink, magenta, yellow, purple and white laid along its foot. No people, no photograph, no poster, no card, no writing. The
-flames are pale gold (never the signal's orange); behind the wall a dark planted slope, trees, two lamps far off.
+on the ground, flowers in pink, magenta, yellow, purple and white laid along its foot. Behind the wall stand the people who came, seen from the knees
+to the shoulders: the frame's upper edge keeps every face out. No photograph, no poster, no card, no writing. The flames are pale gold (never the signal's orange); behind the wall a dark planted slope, trees, two lamps far off.
 
 World here is its own: x along the wall, y into the park, z up; only this camera shows it.
 """
@@ -19,7 +19,7 @@ WT = 0.505                 # top of the bricks
 CT = 0.572                 # top of the cap
 WD = 0.33                  # the wall's depth
 
-CAMERA = dict(loc=(-1.62, -1.72, 0.80), aim=(0.62, 0.0, 0.40), lens=36, focus=None, focus_m=2.05, fstop=2.5, clip_end=30000.0, shift_y=0.0)
+CAMERA = dict(loc=(-1.62, -1.72, 0.80), aim=(0.62, 0.0, 0.60), lens=36, focus=None, focus_m=2.05, fstop=2.5, clip_end=30000.0, shift_y=0.0)
 
 rs = np.random.RandomState(521 % 97)
 
@@ -269,7 +269,7 @@ def candle(k, x, y, z, jar, s, fill, lean=0.0):
     pr = [(max(1e-4, w * math.sin(math.pi * min(1, q ** 0.62)) ** 0.9 * (1.0 - 0.25 * q)), q * h) for q in t]
     fl = g.lathe(f"flame{k}", pr, (x + 0.001, y, zf + 0.0055), M["flame"], n=16)
     fl.rotation_euler = (lean + r.normal(0, 0.03), r.normal(0, 0.05), 0)
-    for a in ("visible_shadow", "visible_diffuse"):
+    for a in ("visible_shadow", "visible_diffuse", "visible_glossy"):   # glossy: the jar's far side drew a second flame
         setattr(fl, a, False)
     p = (x + 0.001, y, zf + 0.0055 + h * 0.5)
     g.light(f"candle{k}", "POINT", p, 1.15 * r.uniform(0.85, 1.15), mt.FLAME, "candles", size=0.006, falloff=0.45)
@@ -285,6 +285,62 @@ CANDLES = [   # x, y, on the wall (1) or the ground (0), jar, size, wax height
     (-0.74, -0.60, 0, 0, 1.05, 0.056), (-0.33, -0.44, 0, 2, 1.0, 0.030), (-0.20, -0.62, 0, 1, 1.05, 0.062), (0.02, -0.50, 0, 0, 0.95, 0.040), (0.20, -0.68, 0, 0, 1.10, 0.070),
     (0.34, -0.46, 0, 1, 0.95, 0.036), (0.60, -0.60, 0, 2, 1.0, 0.036), (0.80, -0.42, 0, 0, 1.0, 0.060), (1.04, -0.56, 0, 1, 1.0, 0.048), (1.38, -0.44, 0, 0, 1.0, 0.036), (1.66, -0.58, 0, 2, 1.05, 0.034),
     (2.10, -0.46, 0, 0, 1.0, 0.055), (2.62, -0.52, 0, 1, 1.0, 0.045), (3.40, -0.48, 0, 0, 1.0, 0.050), (0.98, -0.86, 0, 0, 0.92, 0.030)]
+
+
+# ---------------------------------------------------------------- the people
+NAVY, COAL, OLIVE, WINE, SAND, PINE, DENIM, GREY = ((0.020, 0.032, 0.085), (0.034, 0.034, 0.040), (0.060, 0.064, 0.026), (0.130, 0.020, 0.038), (0.300, 0.185, 0.090),
+                                                    (0.018, 0.075, 0.055), (0.050, 0.100, 0.230), (0.150, 0.150, 0.165))
+PEOPLE = [   # who, x, y, turn (0 faces the wall), mirrored, coat, trousers, shirt. The tall ones stand far off: the frame's edge cuts all of them at the shoulders
+    ("mother", 0.02, 0.92, 14, 0, PINE, COAL, GREY), ("agent_c", 0.80, 0.96, -10, 0, NAVY, COAL, GREY), ("agent_b", 1.52, 0.92, 12, 0, WINE, NAVY, SAND),
+    ("agent_c", 2.26, 1.00, 16, 1, OLIVE, DENIM, SAND), ("agent_b", 2.92, 0.90, -8, 1, GREY, COAL, NAVY), ("agent_c", 3.72, 1.05, -14, 0, SAND, NAVY, GREY),
+    ("mother", 0.42, 1.72, -12, 1, WINE, DENIM, SAND), ("agent_c", 1.18, 1.80, 9, 1, COAL, NAVY, DENIM), ("agent_c", 1.98, 1.86, -6, 0, PINE, COAL, SAND), ("agent_c", 3.05, 1.90, 5, 1, NAVY, OLIVE, GREY)]
+SKIP = ("hair", "brow", "lash", "eye", "teeth")
+
+
+def people(zg):
+    """Neighbours at the wall. Each figure's meshes are read once and shared; every one of the people has cloth of its own colours."""
+    import os
+    import sys
+    from mathutils import Matrix
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    import cast_link
+    sheet, kit = cast_link._sheet(), {}
+    for cid in sorted({q[0] for q in PEOPLE}):
+        who = cast_link.place(cid, "stand")
+        dg = bpy.context.evaluated_depsgraph_get()
+        parts = []
+        for o in who.objects:
+            n = o.name[len(cid) + 1:].lower()
+            if o.type == "MESH" and not any(w in n for w in SKIP):
+                me = o.data if not o.modifiers else bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+                parts.append((n, me, o.matrix_world.copy(), [s.material for s in o.material_slots]))
+        for o in list(who.objects):
+            bpy.data.objects.remove(o, do_unlink=True)
+        kit[cid] = parts
+    for k, (cid, x, y, turn, mirrored, coat, trousers, shirt) in enumerate(PEOPLE):
+        root = Matrix.Translation((x, y, zg(x, y))) @ Matrix.Rotation(math.radians(turn), 4, "Z") @ Matrix.Diagonal((-1.0 if mirrored else 1.0, 1.0, 1.0, 1.0))
+        own = {}
+        for n, me, mw, mats in kit[cid]:
+            ob = g.obj(f"neighbour{k}_{n}", me)
+            ob.matrix_world = root @ mw
+            for i, m in enumerate(mats):
+                rgb = next((c for w, c in (("jacket", coat), ("coat", coat), ("trousers", trousers), ("shirt", shirt), ("top", shirt)) if m and m.name[len(cid) + 1:].startswith(w)), None)
+                if rgb is None:
+                    continue
+                if m.name not in own:
+                    own[m.name] = c = m.copy()
+                    b = sheet.principled(c)
+                    ln = b.inputs["Base Color"].links
+                    if ln and ln[0].from_node.type == "HUE_SAT" and not ln[0].from_node.inputs["Color"].links:
+                        ln[0].from_node.inputs["Color"].default_value = (*rgb, 1)
+                    else:
+                        for q in list(ln):
+                            c.node_tree.links.remove(q)
+                        b.inputs["Base Color"].default_value = (*rgb, 1)
+                    if not b.inputs["Sheen Tint"].links:
+                        b.inputs["Sheen Tint"].default_value = (*(0.5 + 0.5 * v for v in rgb), 1)
+                ob.material_slots[i].link = "OBJECT"
+                ob.material_slots[i].material = own[m.name]
 
 
 def ground(x, y):
@@ -326,7 +382,9 @@ def build():
         g.grass_field("vgrass", pats, 0.7, [(-3.0, 9.6, WD + 0.05, 4.95)], lambda x, y: 0.345 + 0.035 * max(y - 0.4, 0) + 0.03 * math.sin(x * 1.7) * math.sin(y * 1.3), seed=4)
         big = [g.shrub_mesh(f"vshrub{k}", 0.5, 0.75, M["leaf_shrub"], 120 + k, n=3600, leaf=0.044, lumps=7) for k in range(2)]
         for k, (x, y, s) in enumerate(((0.9, 1.75, 1.0), (2.1, 2.1, 1.2), (3.3, 1.7, 1.0), (4.4, 2.2, 1.3), (5.9, 1.9, 1.15), (7.4, 2.4, 1.3), (-0.5, 2.4, 1.1), (9.4, 2.3, 1.3), (11.5, 2.6, 1.4))):
+            y += 2.7                                                # behind the people
             g.instance(f"vshrub_i{k}", big[k % 2], (x, y, 0.36 + 0.035 * y), rot_z=k * 1.9, scale=s)
+        people(lambda x, y: 0.35 + 0.035 * max(y - 0.4, 0) + 0.03 * math.sin(x * 1.7) * math.sin(y * 1.3))
         import lake_town_set as st
         T, S = st.tree_kit()
         for k, (x, y, t, s) in enumerate(((9.5, 8.0, 0, 0.8), (16.0, 6.0, 2, 1.0), (14.0, 14.0, 1, 0.9), (22.0, 11.0, 0, 1.0), (28.0, 16.0, 2, 1.2), (6.0, 15.0, 2, 1.0), (32.0, 7.0, 1, 1.0))):

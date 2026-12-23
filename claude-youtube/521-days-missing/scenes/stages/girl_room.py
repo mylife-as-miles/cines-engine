@@ -21,8 +21,8 @@ Cameras (V2 shots):
   phone_quilt          v2-01-09: her phone on her quilt at night, from straight above (girl_room_quilt.py, a small set of its own)
   wide_night           v2-02-03: the view of wide_dusk late in the evening: the desk lamp the only warm light, the rest sunk in blue,
                        nothing tidied (girl_room_night.py). It takes the place of wide_dusk, which was too pretty
-  wide_night_off       v2-04-06: the same picture a year on: the lamp dark, the moon through the window, dust on the desk. One render
-                       with wide_night (LAYERS_DIR), so the two match to the pixel
+  wide_night_off       v2-04-06: the same view a year on: the lamp dark, the moon through the window, dust on the desk; the bed made,
+                       the drawers shut, her backpack and headphones gone
 
     <bpy python> -I scenes/shoot.py -- girl_room <cam|a,b|all> out.png [--res 960x540 --spp 24]
 
@@ -70,8 +70,8 @@ CAMERAS = {
     "phone_quilt": dict(loc=(30.0, -0.39, 1.0), aim=(30.0, 0.0, 0.0), lens=50, focus="quilt_screen_phone", fstop=5.6, door=0.0, time="quilt",
                         packed=False),
 }
-for _n in ("wide_night", "wide_night_off"):
-    CAMERAS[_n] = dict(CAMERAS["wide_dusk"], time="night", plate="wide_night")
+CAMERAS["wide_night"] = dict(CAMERAS["wide_dusk"], time="night")
+CAMERAS["wide_night_off"] = dict(CAMERAS["wide_dusk"], time="night", packed=True)      # a year on: as she left it, the bed made
 # the low sun through the window, per dawn camera: where it falls (the source stands on the line from there through a point
 # in the open window, 5 m out), and the point it passes. BEDSUN is the same sun seen by the bed alone, let in steeper, so its
 # window-shaped patch lies across the cover as well as the wall
@@ -79,6 +79,7 @@ BEAM = {"doorway_dawn_packed": ((0.00, 2.42, 1.12), (2.25, 3.67, 1.62)),
         "window_dawn": ((0.90, 3.20, 0.76), (2.30, 3.67, 1.45)),
         "console_dawn": ((1.20, 0.22, 0.43), (2.25, 3.67, 1.45)),
         "wide_night": ((0.86, 3.20, 0.76), (2.30, 3.67, 1.45))}                    # by night: the moon, across the desk
+BEAM["wide_night_off"] = BEAM["wide_night"]
 BEDSUN = ((1.85, 2.72, 0.64), (2.35, 3.67, 1.52))
 BEDMOON = ((2.12, 2.42, 0.64), (2.32, 3.67, 1.50))
 # the view slides down for a camera that looks from higher up, so its pane shows hills and sky and not only the ground
@@ -172,14 +173,17 @@ def apply_camera(name):
     st.set_door(cfg["door"])
     v2.set_closet(packed)
     v2.set_drawer(packed)
-    if night:                                                   # pushed to, not shut
-        bpy.data.objects["dresser_drawer1"].location.x = 0.045
+    later = night and packed                                    # a year on: put in order, and nobody has slept here
+    if night:                                                   # pushed to, not shut; a year on: shut
+        bpy.data.objects["dresser_drawer1"].location.x = 0.0 if later else 0.045
+    if later:
+        v2.set_closet(False)
     for o in S["taken"]:
         o.hide_render = packed
     for o in S["night"]:
-        o.hide_render = not night
+        o.hide_render = not night or (later and o not in S["far"] and o.name != "night_dust")
     for o in S["by_day"]:
-        o.hide_render = night
+        o.hide_render = night and (not later or o.name.startswith("fairy"))
     ch = bpy.data.objects["chair"]
     ch.location = (0.80, 3.05, 0.0) if packed else (st.CHAIR[0], st.CHAIR[1], st.RUG["t"])
     ch.rotation_euler.z = math.radians(-3.0 if packed else st.CHAIR[2])
@@ -236,9 +240,9 @@ def install_hook():
 
     def render(out, samples=64, res=(1920, 1080), exposure=EXPOSURE, world=0.0, noise_threshold=None):
         name = which_camera()
-        view = CAMERAS[name].get("plate", name)                 # wide_night and wide_night_off are one render
+        view = CAMERAS[name].get("plate", name)
         apply_camera(view)
-        if view in ("wide_night", "phone_quilt"):
+        if view in ("wide_night", "wide_night_off", "phone_quilt"):
             layers = ll.plate(f"girl_room_{view}_{res[0]}", SOURCES, lambda: ll.render_layers(_render, samples, res, exposure, world, noise_threshold), samples, tuple(res), noise_threshold)
             ll.develop(gq.pool(layers) if view == "phone_quilt" else layers, MIX[name], exposure, out)
             return

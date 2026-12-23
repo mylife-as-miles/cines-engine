@@ -99,7 +99,8 @@
    "kind": "plate",
    "plate": "call_room/wide",
    "move": {
-    "push": 3.0
+    "push": 5,
+    "drift": 1.2
    },
    "layers": [
     {
@@ -113,7 +114,11 @@
    ],
    "see": "The dark federal meeting room: one lit island at an open laptop, three statue agents as rim-lit shapes.",
    "hero": false,
-   "note": "The date rises on the dark wall."
+   "note": "The date rises on the dark wall.",
+   "c": [
+    0.5,
+    0.47
+   ]
   },
   {
    "id": "v2-01-04",
@@ -401,7 +406,8 @@
    "kind": "plate",
    "plate": "lake_town/driveway_dawn_car1",
    "move": {
-    "push": 3
+    "push": 4,
+    "drift": 1.0
    },
    "see": "The sheriff's car has stopped at the house, its light turns slowly over the road and the garage.",
    "hero": false,
@@ -426,7 +432,12 @@
       "down": 0.38
      }
     ]
-   }
+   },
+   "z": 1.32,
+   "c": [
+    0.385,
+    0.405
+   ]
   },
   {
    "id": "v2-02-11",
@@ -473,6 +484,67 @@
      ]
     ]
    }
+  },
+  {
+   "id": "v2-02-11b",
+   "at": "02.07r",
+   "line": "02.07r",
+   "to": "02.07r@0.158",
+   "kind": "clip",
+   "see": "Real footage: leaves and a trunk behind the girl's mother as she speaks, her hair at the edge, never her face.",
+   "hero": false,
+   "note": "The author's clip (23 Dec 2026). Her face and the girl's photos in it stay out.",
+   "clip": "out/footage/v2-02-11b.mp4"
+  },
+  {
+   "id": "v2-02-11c",
+   "at": "02.07r@0.158",
+   "line": "02.07r",
+   "to": "02.07r@0.38",
+   "kind": "plate",
+   "plate": "girl_room/wide_dusk",
+   "move": {
+    "push": 4.5,
+    "drift": -1.0
+   },
+   "see": "The girl's room at dusk, her desk lamp still on.",
+   "hero": false,
+   "note": "Her mother's voice goes on over it.",
+   "z": 1.37,
+   "c": [
+    0.64,
+    0.36
+   ]
+  },
+  {
+   "id": "v2-02-11d",
+   "at": "02.07r@0.38",
+   "line": "02.07r",
+   "to": "02.07r@0.625",
+   "kind": "clip",
+   "see": "Real footage: the tree again, light through the leaves.",
+   "hero": false,
+   "note": "As before.",
+   "clip": "out/footage/v2-02-11d.mp4"
+  },
+  {
+   "id": "v2-02-11e",
+   "at": "02.07r@0.625",
+   "line": "02.07r",
+   "to": "02.07r@1.04",
+   "kind": "plate",
+   "plate": "girl_room/cable",
+   "move": {
+    "push": 7,
+    "drift": -1.2
+   },
+   "see": "A charging cable on the desk, nothing on its end.",
+   "hero": false,
+   "note": "'Someone manipulated her into doing this.'",
+   "c": [
+    0.5,
+    0.45
+   ]
   },
   {
    "id": "v2-02-12",
@@ -536,13 +608,18 @@
    "line": "03.01",
    "to": "03.01@0.624",
    "kind": "plate",
-   "plate": "house_exterior/road_far_amber0",
+   "plate": "evidence_table/photos",
    "move": {
-    "push": 2.0
+    "push": 4.5,
+    "drift": -0.8
    },
-   "see": "The house in Huntington far off down an empty road at night; every window dark.",
+   "see": "Two photographs of the man she named, prints on the same desk under the same lamp.",
    "hero": false,
-   "note": "He is never a figure: the house stands for him."
+   "note": "The author supplied the photographs (22 Dec 2026). The faces are never changed, marked or lit for effect; the files stay outside Git.",
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-03-03",
@@ -745,10 +822,15 @@
    "kind": "plate",
    "plate": "lake_town/vigil_night",
    "move": {
-    "push": 3.0
+    "push": 4.5,
+    "drift": 1.2
    },
    "see": "The vigil: candles in the dark before the lake.",
-   "hero": false
+   "hero": false,
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-04-06",
@@ -758,10 +840,15 @@
    "kind": "plate",
    "plate": "girl_room/wide_night_off",
    "move": {
-    "push": 3.0
+    "push": 5,
+    "drift": -1.0
    },
    "see": "Her room a year later: moonlight, the lamp is off.",
-   "hero": false
+   "hero": false,
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-04-07",
@@ -769,13 +856,18 @@
    "line": "04.04",
    "to": "04.04@1.054",
    "kind": "plate",
-   "plate": "lake_town/porch_night",
+   "plate": "lake_town/porch_near",
    "move": {
-    "push": 3
+    "push": 5,
+    "drift": 0.8
    },
-   "see": "The family's porch at night, the first image of the film: the lamp still on, the door shut, nobody.",
+   "see": "The porch lamp beside the green door, still lit a year on, seen from the path.",
    "hero": false,
-   "note": "A return to the film's first frame, locked off: a year of the light left on."
+   "note": "A return to the film's first frame, locked off: a year of the light left on.",
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-04-08",
@@ -963,13 +1055,10 @@
    "at": "05.04@0.664",
    "line": "05.04",
    "to": "05.04@1.192",
-   "kind": "plate",
-   "plate": "lantern/corridor",
-   "move": {
-    "push": 4.0
-   },
+   "kind": "clip",
    "see": "The same back in the game: the orange lamp, alone in a long dark passage.",
-   "hero": false
+   "hero": false,
+   "clip": "out/footage/v2-05-08.mp4"
   },
   {
    "id": "v2-05-08b",
@@ -1290,7 +1379,7 @@
    "id": "v2-06-07",
    "at": "06.05",
    "line": "06.05",
-   "to": "06.05@0.235",
+   "to": "06.05@1.111",
    "kind": "plate",
    "plate": "gamer_room/parent",
    "move": {
@@ -1300,10 +1389,32 @@
    "hero": false
   },
   {
+   "id": "v2-06-07b",
+   "at": "06.05r",
+   "line": "06.05r",
+   "to": "06.05r@0.594",
+   "kind": "clip",
+   "see": "Real footage: the other player's mother in her kitchen, telling it. Her son is out of the frame.",
+   "hero": false,
+   "note": "NBC News report, sent by the author. She spoke on national television; her son is 16 and is not shown.",
+   "clip": "out/footage/v2-06-07b.mp4"
+  },
+  {
+   "id": "v2-06-07c",
+   "at": "06.05r@0.594",
+   "line": "06.05r",
+   "to": "06.05r@0.981",
+   "kind": "clip",
+   "see": "Real footage: her face, close, as she says what that sentence did to her.",
+   "hero": false,
+   "note": "As before.",
+   "clip": "out/footage/v2-06-07c.mp4"
+  },
+  {
    "id": "v2-06-08",
-   "at": "06.05@0.235",
-   "line": "06.05",
-   "to": "06.05@0.437",
+   "at": "06.05t@-0.089",
+   "line": "06.05t",
+   "to": "06.05t@0.287",
    "kind": "plate",
    "plate": "gamer_room/ear",
    "move": {
@@ -1319,9 +1430,9 @@
   },
   {
    "id": "v2-06-09",
-   "at": "06.05@0.437",
-   "line": "06.05",
-   "to": "06.05@0.587",
+   "at": "06.05t@0.287",
+   "line": "06.05t",
+   "to": "06.05t@0.476",
    "kind": "plate",
    "plate": "call_room/desk_phone",
    "move": {
@@ -1338,9 +1449,9 @@
   },
   {
    "id": "v2-06-10",
-   "at": "06.05@0.587",
-   "line": "06.05",
-   "to": "06.05@0.834",
+   "at": "06.05t@0.476",
+   "line": "06.05t",
+   "to": "06.05t@0.789",
    "kind": "plate",
    "plate": "call_room/speaker_unlit",
    "move": {
@@ -1365,9 +1476,9 @@
   },
   {
    "id": "v2-06-11",
-   "at": "06.05@0.834",
-   "line": "06.05",
-   "to": "06.05@1.112",
+   "at": "06.05t@0.789",
+   "line": "06.05t",
+   "to": "06.05t@1.142",
    "kind": "clip",
    "see": "The broad map: a soft cold zone settles over eastern Oregon; no pin, no ruler.",
    "hero": false,
@@ -1382,7 +1493,8 @@
    "kind": "plate",
    "plate": "call_room/wide",
    "move": {
-    "push": 2.0
+    "push": 6,
+    "drift": -1.2
    },
    "see": "The meeting room: three agents in the dark around the lit laptop; the dark wall at top left plain.",
    "hero": false,
@@ -1397,6 +1509,11 @@
       "pos": "tl"
      }
     }
+   ],
+   "z": 1.05,
+   "c": [
+    0.47,
+    0.48
    ]
   },
   {
@@ -1604,8 +1721,19 @@
    }
   },
   {
+   "id": "v2-08-03b",
+   "at": "08.02r",
+   "line": "08.02r",
+   "to": "08.02r@0.699",
+   "kind": "clip",
+   "see": "Real footage: the other player's mother telling how she led the girl to the front door.",
+   "hero": false,
+   "note": "NBC News report. The picture leaves her for our own front door on the words 'that front door'.",
+   "clip": "out/footage/v2-08-03b.mp4"
+  },
+  {
    "id": "v2-08-04",
-   "at": "08.03",
+   "at": "08.03@-1.813",
    "line": "08.03",
    "to": "08.03@2.527",
    "kind": "plate",
@@ -1663,6 +1791,26 @@
    },
    "see": "A hospital room at night: one warm lamp, a soft shadow on the curtain.",
    "hero": false
+  },
+  {
+   "id": "v2-08-06b",
+   "at": "08.04r",
+   "line": "08.04r",
+   "to": "08.04r@1.17",
+   "kind": "plate",
+   "plate": "lantern/two",
+   "move": {
+    "push": 5,
+    "drift": 0.8
+   },
+   "see": "The orange lamp and the blue one, side by side.",
+   "hero": false,
+   "note": "The other player's own voice, without his face or name.",
+   "z": 1.12,
+   "c": [
+    0.47,
+    0.42
+   ]
   },
   {
    "id": "v2-08-07",
@@ -1834,11 +1982,13 @@
   }
  ],
  "missing": [
-  "v2-06-08: no frame for gamer_room/ear",
-  "v2-07-05: no frame for call_room/listen",
+  "v2-02-11b: no clip out/footage/v2-02-11b.mp4",
+  "v2-02-11d: no clip out/footage/v2-02-11d.mp4",
+  "v2-05-08: no clip out/footage/v2-05-08.mp4",
+  "v2-06-07b: no clip out/footage/v2-06-07b.mp4",
+  "v2-06-07c: no clip out/footage/v2-06-07c.mp4",
   "v2-08-03: no frame for desert_road/late_response",
-  "v2-08-05: no frame for desert_road/patrol_dusk",
-  "v2-08-06: no frame for safe_room/night",
+  "v2-08-03b: no clip out/footage/v2-08-03b.mp4",
   "v2-08-07: no frame for desert_road/late_bar",
   "v2-08-08: no frame for desert_road/late_stop"
  ]

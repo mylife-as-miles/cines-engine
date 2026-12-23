@@ -26,6 +26,7 @@ Cameras (V2 beats):
   vigil     night. Candles in plain jars and flowers on and along a low brick wall (v2-04-05)
   drone     dawn. High over the roofs toward the canyon mouth, the river running down through the town with the sky in it,
             a small off-white quadcopter hovering in front (v2-02-11)
+  porch_near  night. The door and its lamp from the path, close (v2-04-07)
   Aliases for naming finals: porch_night, street_night, window_night, driveway_dawn (_car0, _car1), vigil_night.
   drone_dawn, drone_only, drone_only_dark  the drone camera in parts, so that the town can slide past behind the drone: the
             town without the quadcopter; the quadcopter alone on a clear film (RGBA, straight alpha; the town still lights
@@ -84,7 +85,9 @@ def _cam(loc, az, lens, **kw):
 
 
 CAMERAS = {
-    "porch": _cam((9.95, -13.4, 1.05), -17.5, 25, shift_y=0.185, exposure=-0.20, time="night", beat="v2-01-01, v2-04-07"),
+    "porch": _cam((9.95, -13.4, 1.05), -17.5, 25, shift_y=0.185, exposure=-0.20, time="night", beat="v2-01-01"),
+    # from the path, the door between the two middle piers: the lamp still lit a year on
+    "porch_near": _cam((5.9, -8.2, 1.25), -6.26, 45, shift_y=0.045, exposure=-0.20, time="night", beat="v2-04-07"),
     "street": _cam((46.0, -18.6, 0.85), 286.0, 33, shift_y=0.125, exposure=-0.15, time="night", beat="v2-02-01"),
     "window": _cam((14.0, -19.5, 1.35), -27.5, 52, pitch=5.5, shift_y=0.055, focus_m=23.0, exposure=-0.30, time="night", beat="v2-02-02"),
     "driveway": _cam((-1.6, -13.6, 1.38), -13.0, 24, shift_y=-0.11, exposure=-0.40, time="first", beat="v2-02-09, v2-02-10"),
@@ -108,6 +111,7 @@ for _a, _n in ALIAS.items():
 # what each camera sees (collections), and its light trims (multipliers on the built powers)
 SHOW = {
     "porch": ("house", "near", "streets", "homes", "trees", "poles", "range", "sky_lights"),
+    "porch_near": ("house", "near", "streets", "homes", "trees", "poles", "range", "sky_lights"),
     "street": ("house", "near", "streets", "homes", "home_lamps", "trees", "poles", "lamps", "parked", "range", "sky_lights"),
     "window": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "window_fg"),
     "driveway": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "driveway", "suv"),
@@ -120,7 +124,7 @@ SHOW = {
 }
 YEAR = {n for n in SHOW if n.startswith("year_")} | {"driveway"}      # cameras with a light of their own, whatever TIME says
 TRIM = {
-    "porch": dict(room=0.0), "street": dict(room=1.0, porch=0.8), "window": dict(room=1.0, front=0.0), "driveway": dict(room=0.0, front=0.0, porch=1.0),
+    "porch": dict(room=0.0), "porch_near": dict(room=0.0), "street": dict(room=1.0, porch=0.8), "window": dict(room=1.0, front=0.0), "driveway": dict(room=0.0, front=0.0, porch=1.0),
     "vigil": {}, "drone": {},
     "year_dec_window": dict(room=0.0, front=0.0, porch=0.0), "year_dec": dict(room=0.0, front=0.0), "year_aug": dict(room=0.0, front=0.0), "year_may": dict(room=0.0, front=0.0),
 }
@@ -317,7 +321,7 @@ def build(cast=True):
         return
     mt.materials(TIME)
     sky_lights()
-    home = want & {"porch", "street", "window", "driveway"}
+    home = want & {"porch", "porch_near", "street", "window", "driveway"}
     if home:
         house.build()
         with g.into("near"):

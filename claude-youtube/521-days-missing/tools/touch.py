@@ -16,6 +16,10 @@ each row from the darkest parts of the box) and gives the rest its brightness ba
 edge) is replaced by it, so that nothing of the figure stays on the wall when the camera moves (tools/dolly.py). The outline itself ("from" 2.5 pixels) is left as it is. Needs the depth passes.
 {"line": [x0, y0, x1, y1], "half": [w0, w1], "heal": [dx, dy], "core": 1.5, "mul": 0.4}: a band along a line (a joint in the concrete that came out as a black bar with
 a white edge) is filled from beside it and drawn anew as a thin soft line of `core` pixels to each side, `mul` times as bright.
+{"at": [x, y], "r": [rx, ry], "fill": true}: the oval is filled smoothly from its own rim (a smudge on glass, a stray thing on a plain wall).
+{"at": [x, y], "r": [rx, ry], "cap": [x, y], "keep": 0.08}: what is brighter in the oval than the place `cap` is brought down to that colour (skin that shines through hair).
+{"lamp": [[[x, y], ...], ...], "r": [40, 190], "dim": [0.66, 0.56, 0.4], "glow": 0.5}: a lantern whose panes show the burnt-out wall behind them: the wall
+around it is taken down where it is burnt out, the panes (corners given) are filled with lamplight and a small bloom lies over it.
 The untouched render is kept as .<camera>.untouched.png and is always the starting point, so the
 tool can be run again; a picture rendered anew afterwards is taken as the new starting point. Then the film's grade.
 """
@@ -63,10 +67,26 @@ for name in sys.argv[1:] or plan:
             u, v = (xx - x0) * ux + (yy - y0) * uy, np.abs((yy - y0) * ux - (xx - x0) * uy); hw = np.interp(u, [0, L], t["half"]).astype(np.float32); on = np.clip(np.minimum(u, L - u) + .5, 0, 1)
             src = cv2.warpAffine(im, np.float32([[1, 0, -t["heal"][0]], [0, 1, -t["heal"][1]]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             k = (np.clip(hw + .5 - v, 0, 1) * on)[..., None]; im = im + k * (src - im); c = (np.clip(t.get("core", 1.5) + .8 - v, 0, 1) * on)[..., None]; im = im * (1 - c * (1 - t.get("mul", .4))); continue
+        if "lamp" in t:
+            P = [np.float32(q) for q in t["lamp"]]; cx, cy = np.concatenate(P).mean(0); r0, r1 = t.get("r", [40, 190]); k = np.clip((r1 - np.hypot(xx - cx, yy - cy)) / (r1 - r0), 0, 1)
+            k = k * k * (3 - 2 * k) * np.clip((y - 120) / 90, 0, 1); lin = (im / 255) ** 2.2; m = np.zeros((h, w), np.uint8)
+            lin *= 1 - k[..., None] * (1 - np.float32(t.get("dim", [.66, .56, .4]))[::-1])
+            for q in P: cv2.fillPoly(m, [np.round(q * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+            m = m[..., None].astype(np.float32) / 255; tall = np.ptp(np.concatenate(P)[:, 1]); hot = np.exp(-((xx - cx) ** 2 + (yy - cy - .08 * tall) ** 2) / (2 * (.36 * tall) ** 2))[..., None]
+            lin = lin * (1 - m) + m * (np.float32([1, .86, .58]) * (1 - hot) + np.float32([1, .985, .92]) * hot)[..., ::-1]
+            for s, g in ((.32, .5), (1.1, .5), (3.2, .35)): lin = lin + t.get("glow", .5) * g * cv2.GaussianBlur(m, (0, 0), s * tall)[..., None] * np.float32([1, .8, .5])[::-1]
+            im = np.clip(lin, 0, 1) ** (1 / 2.2) * 255; continue
         (cx, cy), (rx, ry), a = t["at"], t["r"], np.radians(t.get("rot", 0)); dx, dy = xx - cx, yy - cy
         d = np.hypot((dx * np.cos(a) + dy * np.sin(a)) / rx, (dy * np.cos(a) - dx * np.sin(a)) / ry)
         k = np.clip((1.25 - d) / .5, 0, 1); k = k * k * (3 - 2 * k)
         if "over" in t: k = k * np.clip((y - t["over"]) / 30, 0, 1)
+        if "cap" in t:
+            sx, sy = t["cap"]; s = im[sy - 5:sy + 6, sx - 5:sx + 6].mean((0, 1)); im -= k[..., None] * (1 - t.get("keep", .08)) * np.maximum(im - 1.15 * s, 0); continue
+        if "fill" in t:
+            x0, x1, y0, y1 = int(cx - 1.5 * max(rx, ry)), int(cx + 1.5 * max(rx, ry)) + 1, int(cy - 1.5 * max(rx, ry)), int(cy + 1.5 * max(rx, ry)) + 1; hole = (d[y0:y1, x0:x1] < 1.02)
+            q = cv2.GaussianBlur(cv2.inpaint(np.clip(im[y0:y1, x0:x1], 0, 255).astype(np.uint8), hole.astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(np.float32), (0, 0), 1.5); keep_ = q.copy()
+            for _ in range(900): q = np.where(hole[..., None], cv2.blur(q, (3, 3)), keep_)
+            im[y0:y1, x0:x1] += np.clip((1.06 - d[y0:y1, x0:x1]) / .12, 0, 1)[..., None] * (q - im[y0:y1, x0:x1]); continue
         if "heal" in t:
             clean = cv2.warpAffine(im, np.float32([[1, 0, -t["heal"][0]], [0, 1, -t["heal"][1]]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
             rim = ((d > .85) & (d < 1.25))[..., None]; clean *= (im * rim).sum((0, 1)) / np.maximum((clean * rim).sum((0, 1)), 1)
