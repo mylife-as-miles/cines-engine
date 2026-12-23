@@ -1287,7 +1287,7 @@
    "duration": 1.8333,
    "source": {
     "kind": "plate",
-    "image": "out/stages/girl_room/color_console_dawn.png",
+    "image": "out/stages/girl_room/color_console_dawn_dust.png",
     "move": {
      "push": 3
     },
@@ -1315,7 +1315,7 @@
       0.68
      ]
     },
-    "depth": "out/stages/girl_room/console_dawn.depth.json",
+    "depth": "out/stages/girl_room/console_dawn_dust.depth.json",
     "tone": {
      "ev": -0.1,
      "out": -0.45,
@@ -2862,7 +2862,7 @@
       }
      ],
      "sat": 0.72,
-     "gamma": 1.6,
+     "gamma": 1.42,
      "keep": 0.7,
      "tint": [
       1.04,
@@ -3467,20 +3467,21 @@
    "duration": 2.7083,
    "source": {
     "kind": "plate",
-    "image": "out/stages/basement_room/color_play_night.png",
+    "image": "out/stages/basement_room/color_play_night_s_teal.png",
     "move": {
-     "push": 3.0
+     "push": 5.0,
+     "drift": 1.0
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.02,
+     1.071
     ],
     "c0": [
-     0.5,
+     0.4951,
      0.5
     ],
     "c1": [
-     0.5,
+     0.5049,
      0.5
     ],
     "size": [
@@ -3488,59 +3489,35 @@
      1080
     ],
     "play": {
-     "base": "out/stages/basement_room/color_play_night.png",
-     "pulse": [
-      {
-       "every": 1.9,
-       "first": -0.5,
-       "up": 0.18,
-       "len": 0.75,
-       "down": 0.45,
-       "image": "out/stages/basement_room/color_play_night_s_teal.png"
-      },
-      {
-       "every": 2.3,
-       "first": 0.15000000000000002,
-       "up": 0.15,
-       "len": 0.5,
-       "down": 0.5,
-       "gain": 0.9,
-       "image": "out/stages/basement_room/color_play_night_s_violet.png"
-      },
-      {
-       "every": 3.1,
-       "first": 1.05,
-       "up": 0.07,
-       "len": 0.28,
-       "down": 0.35,
-       "gain": 0.8,
-       "image": "out/stages/basement_room/color_play_night_s_red.png"
-      }
+     "keys": [
+      [
+       0.0,
+       "out/stages/basement_room/color_play_night_s_teal.png"
+      ],
+      [
+       1.2,
+       "out/stages/basement_room/color_play_night_s_teal.png"
+      ],
+      [
+       1.8,
+       "out/stages/basement_room/color_play_night_s_violet.png"
+      ]
      ]
     },
-    "cam": {
-     "arc": 2.5,
-     "dolly": 5,
-     "hold": [
-      0.5,
-      0.5
-     ]
-    },
-    "depth": "out/stages/basement_room/play_night.depth.json",
     "tone": {
-     "ev": 1.55,
-     "out": 0.3,
+     "ev": 1.6,
+     "out": -0.75,
      "pools": [
       {
        "xy": [
-        0.45,
-        0.62
+        0.46,
+        0.8
        ],
        "r": [
-        0.28,
-        0.42
+        0.36,
+        0.26
        ],
-       "soft": 1.7
+       "soft": 1.6
       },
       {
        "xy": [
@@ -3555,9 +3532,9 @@
        "ev": 0.0
       }
      ],
-     "sat": 0.86,
+     "sat": 0.8,
      "keep": 1.0,
-     "gamma": 1.12
+     "gamma": 1.08
     }
    },
    "layers": [],
@@ -5038,41 +5015,14 @@
    "frames": 54,
    "duration": 2.25,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/desert_road/color_night_away.png",
-    "move": {
-     "push": 3
-    },
-    "zoom": [
-     1.004,
-     1.03412
-    ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "dolly": 17,
-     "mid": 0.1,
-     "hold": [
-      0.515,
-      0.62
-     ],
-     "depth": 12,
-     "wires": 2
-    },
-    "depth": "out/stages/desert_road/night_away.depth.json",
+    "kind": "clip",
+    "clip": "out/stages/desert_road/night_away_drive.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
     "tone": {
-     "ev": 0.5,
-     "out": -0.45,
+     "ev": 0.46,
+     "out": -0.8,
      "pools": [
       {
        "xy": [
@@ -5084,7 +5034,7 @@
         0.15
        ],
        "soft": 1.8,
-       "ev": 0.95
+       "ev": 0.98
       },
       {
        "xy": [
@@ -5099,20 +5049,20 @@
        "ev": 2.0
       }
      ],
-     "sat": 0.72,
+     "sat": 0.88,
      "tint": [
-      0.88,
-      1.06,
-      1.0
+      0.83,
+      1.07,
+      1.05
      ],
-     "gamma": 1.22
+     "gamma": 1.32
     }
    },
    "layers": [],
    "voice": [
     "07.04"
    ],
-   "see": "A desert highway at night: a pair of tail-lights far off, going away.",
+   "see": "A desert highway at night, seen from a car: the road runs towards us, a pair of tail-lights far off keeps its distance.",
    "line": "07.04"
   },
   {
@@ -5726,18 +5676,71 @@
    "frames": 93,
    "duration": 3.875,
    "source": {
-    "kind": "clip",
-    "clip": "out/footage/v2-08-03.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "plate",
+    "image": "out/stages/house_exterior/color_approach_afternoon.png",
+    "move": {
+     "push": 5,
+     "drift": -1.2
+    },
+    "zoom": [
+     1.01605,
+     1.06685
+    ],
+    "c0": [
+     0.50591,
+     0.5
+    ],
+    "c1": [
+     0.49409,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "tone": {
+     "ev": -0.2,
+     "out": 0.1,
+     "pools": [
+      {
+       "xy": [
+        0.6,
+        0.55
+       ],
+       "r": [
+        0.45,
+        0.4
+       ],
+       "soft": 1.5
+      },
+      {
+       "xy": [
+        0.35,
+        0.08
+       ],
+       "r": [
+        1.1,
+        0.3
+       ],
+       "soft": 1.5,
+       "ev": -0.65
+      }
+     ],
+     "sat": 0.74,
+     "tint": [
+      1.04,
+      1.0,
+      0.95
+     ],
+     "gamma": 1.14
+    }
    },
    "layers": [],
    "voice": [
     "08.02"
    ],
-   "note": "KUTV, 10 Nov 2026. The station's banner is cropped away. (Our own picture of two patrol cars in afternoon light, desert_late/late_response, is set up but not rendered.)",
-   "see": "Real footage: the main street of Huntington in the afternoon, bare hills behind it. Not the house.",
+   "note": "No crop of KUTV's picture of the real main street (10 Nov 2026) is free of a stranger's home or shop that would be taken for the house, so it is not used.",
+   "see": "Our own house in the low sun of the afternoon, dry grass in front, no car and nobody.",
    "line": "08.02"
   },
   {
@@ -5824,8 +5827,8 @@
     },
     "depth": "out/stages/house_exterior/door_afternoon.depth.json",
     "tone": {
-     "ev": 0.0,
-     "out": 0.6,
+     "ev": -0.18,
+     "out": 0.2,
      "pools": [
       {
        "xy": [
@@ -5839,7 +5842,8 @@
        "soft": 1.4
       }
      ],
-     "sat": 0.95
+     "sat": 0.83,
+     "gamma": 1.12
     }
    },
    "layers": [],
@@ -6413,8 +6417,8 @@
     "step": 1,
     "look": "none",
     "tone": {
-     "ev": -0.6,
-     "out": -1.4,
+     "ev": -0.45,
+     "out": -0.75,
      "pools": [
       {
        "xy": [
@@ -6422,15 +6426,20 @@
         0.5
        ],
        "r": [
-        0.34,
-        0.42
+        0.36,
+        0.44
        ],
-       "soft": 1.3
+       "soft": 1.4
       }
      ],
-     "sat": 0.3,
-     "keep": 1.0,
-     "gamma": 1.12
+     "sat": 0.86,
+     "keep": 0.0,
+     "tint": [
+      0.73,
+      0.98,
+      1.72
+     ],
+     "gamma": 1.06
     }
    },
    "layers": [],

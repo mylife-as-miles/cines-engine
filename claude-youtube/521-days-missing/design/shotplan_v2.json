@@ -1759,17 +1759,19 @@
    "line": "08.02",
    "from": 0.0,
    "to": 1.1309,
-   "kind": "gfx",
-   "stage": null,
-   "cam": null,
-   "dial": {},
+   "kind": "3d",
+   "stage": "house_exterior",
+   "cam": "approach",
+   "dial": {
+    "TIME": "afternoon"
+   },
    "gfx": null,
    "over": null,
-   "see": "Real footage: the main street of Huntington in the afternoon, bare hills behind it. Not the house.",
+   "see": "Our own house in the low sun of the afternoon, dry grass in front, no car and nobody.",
    "move": "static",
    "words": null,
    "hero": false,
-   "note": "KUTV, 10 Nov 2026. The station's banner is cropped away. (Our own picture of two patrol cars in afternoon light, desert_late/late_response, is set up but not rendered.)"
+   "note": "No crop of KUTV's picture of the real main street (10 Nov 2026) is free of a stranger's home or shop that would be taken for the house, so it is not used."
   },
   {
    "id": "v2-08-03b",
@@ -2122,7 +2124,8 @@
   "v2-02-11e": "girl_room/final_cable",
   "v2-08-06b": "lantern/final_two",
   "v2-06-07a": "gamer_room/final_ear",
-  "v2-08-01c": "gamer_room/final_table"
+  "v2-08-01c": "gamer_room/final_table",
+  "v2-08-03": "house_exterior/final_approach_afternoon"
  },
  "stage_requests": [
   {

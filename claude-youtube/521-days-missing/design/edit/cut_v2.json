@@ -384,7 +384,8 @@
    },
    "see": "The low shelf under the screen: a clean rectangle in the dust where a console stood, its cables loose; no brand.",
    "hero": false,
-   "note": "Xbox is said, never shown."
+   "note": "Xbox is said, never shown.",
+   "file": "out/stages/girl_room/color_console_dawn_dust.png"
   },
   {
    "id": "v2-02-09",
@@ -1028,41 +1029,30 @@
    "kind": "plate",
    "plate": "basement_room/play_night",
    "move": {
-    "push": 3.0
+    "push": 5.0,
+    "drift": 1.0
    },
    "see": "Night in the cellar: she sits with her back to us, the light of the game runs over the wall.",
    "hero": false,
-   "play": {
-    "base": "out/stages/basement_room/color_play_night.png",
-    "pulse": [
-     {
-      "file": "out/stages/basement_room/color_play_night_s_teal.png",
-      "every": 1.9,
-      "first": -0.5,
-      "up": 0.18,
-      "len": 0.75,
-      "down": 0.45
-     },
-     {
-      "file": "out/stages/basement_room/color_play_night_s_violet.png",
-      "every": 2.3,
-      "first": 0.15000000000000002,
-      "up": 0.15,
-      "len": 0.5,
-      "down": 0.5,
-      "gain": 0.9
-     },
-     {
-      "file": "out/stages/basement_room/color_play_night_s_red.png",
-      "every": 3.1,
-      "first": 1.05,
-      "up": 0.07,
-      "len": 0.28,
-      "down": 0.35,
-      "gain": 0.8
-     }
-    ]
-   }
+   "play": [
+    {
+     "t0": 0.0,
+     "file": "out/stages/basement_room/color_play_night_s_teal.png"
+    },
+    {
+     "t0": 1.2,
+     "file": "out/stages/basement_room/color_play_night_s_teal.png"
+    },
+    {
+     "t0": 1.8,
+     "file": "out/stages/basement_room/color_play_night_s_violet.png"
+    }
+   ],
+   "c": [
+    0.5,
+    0.5
+   ],
+   "z": 1.02
   },
   {
    "id": "v2-05-08",
@@ -1648,13 +1638,10 @@
    "at": "07.04@0.289",
    "line": "07.04",
    "to": "07.04@0.597",
-   "kind": "plate",
-   "plate": "desert_road/night_away",
-   "move": {
-    "push": 3
-   },
-   "see": "A desert highway at night: a pair of tail-lights far off, going away.",
-   "hero": false
+   "kind": "clip",
+   "see": "A desert highway at night, seen from a car: the road runs towards us, a pair of tail-lights far off keeps its distance.",
+   "hero": false,
+   "clip": "out/stages/desert_road/night_away_drive.mp4"
   },
   {
    "id": "v2-07-08",
@@ -1790,11 +1777,19 @@
    "at": "08.02",
    "line": "08.02",
    "to": "08.02@1.131",
-   "kind": "clip",
-   "see": "Real footage: the main street of Huntington in the afternoon, bare hills behind it. Not the house.",
+   "kind": "plate",
+   "plate": "house_exterior/approach_afternoon",
+   "move": {
+    "push": 5,
+    "drift": -1.2
+   },
+   "see": "Our own house in the low sun of the afternoon, dry grass in front, no car and nobody.",
    "hero": false,
-   "note": "KUTV, 10 Nov 2026. The station's banner is cropped away. (Our own picture of two patrol cars in afternoon light, desert_late/late_response, is set up but not rendered.)",
-   "clip": "out/footage/v2-08-03.mp4"
+   "note": "No crop of KUTV's picture of the real main street (10 Nov 2026) is free of a stranger's home or shop that would be taken for the house, so it is not used.",
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-08-03b",

@@ -34,6 +34,7 @@ What stands before the glass stays in front; the second render without the grass
 folds left, a faint edge of light from the side (dx, dy, how much, how wide in px).
 {"calm": [[[x, y], ...], ...], "keep": 0.2, "fine": 0.16, "wide": 14}: streaks and dirt inside these outlines go down to `keep`; joints, handles and lamps, stronger than `fine`, stay.
 {"tail": [[[x, y] * 4], ...], "light": [0.25, 0.012, 0.008], "halo": 0.05}: tail lamps that are switched on, with a small halo.
+"on": [x, y] with an oval: only on the thing at this point (told by its depth, "within" 0.15), not on what is behind it.
 The untouched render is kept as .<camera>.untouched.png and is always the starting point, so the
 tool can be run again; a picture rendered anew afterwards is taken as the new starting point. Then the film's grade.
 """
@@ -163,6 +164,9 @@ for name in sys.argv[1:] or plan:
         d = np.hypot((dx * np.cos(a) + dy * np.sin(a)) / rx, (dy * np.cos(a) - dx * np.sin(a)) / ry)
         k = np.clip((1.25 - d) / .5, 0, 1); k = k * k * (3 - 2 * k)
         if "over" in t: k = k * np.clip((y - t["over"]) / 30, 0, 1)
+        if "on" in t:                                               # only on the thing at this point, told by its depth
+            z = cv2.resize(np.load(pic.with_name(f"{cam}.depth.npz"))["w"].astype(np.float32), (w, h), interpolation=cv2.INTER_NEAREST); z0 = z[int(t["on"][1]), int(t["on"][0])]
+            k = k * cv2.GaussianBlur((np.abs(z - z0) < t.get("within", .15) * z0).astype(np.float32), (0, 0), .8)
         if "cap" in t:
             sx, sy = t["cap"]; s = im[sy - 5:sy + 6, sx - 5:sx + 6].mean((0, 1)); im -= k[..., None] * (1 - t.get("keep", .08)) * np.maximum(im - 1.15 * s, 0); continue
         if "fill" in t:
