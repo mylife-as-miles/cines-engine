@@ -21,13 +21,14 @@ html,body{margin:0;background:#05070a}canvas{display:block}
 //
 // Modes:
 //   doj_intro  v2-03-01 (03.01): the first sheet: the heading, the dateline lines, the first paragraph, [...], the
-//              charge paragraph. Static (the shot's push is the camera's); nothing is marked.
+//              charge paragraph. The same cold line draws under "he allegedly met a Utah minor online in May 2025," as the
+//              narration says "she'd met a man online that May" (from 1.45 s): the release's own words, its "allegedly" with
+//              them; never the name.
 //   fbi_aug    v2-04-02 (04.01): the second sheet: the court-documents paragraph, the investigating office, the
 //              presumption of innocence. A pale cold line draws under the sentence "On or about Aug. 20, 2025, FBI
 //              Salt Lake City received information ..." as the narration says "Salt Lake City office": line by line,
-//              10 frames each, from `at` (0.8 s into the shot). Only that sentence is ever marked: never a name, never
-//              an allegation.
-// PLAN (all optional): at (s, fbi_aug's line), soft (1: the text blurred past reading, for a sheet whose text is not
+//              10 frames each, from `at` (0.8 s into the shot). Never a name is marked.
+// PLAN (all optional): at (s, the line's start), soft (1: the text blurred past reading, for a sheet whose text is not
 // yet verified; default 0, the text is verified against the release).
 const W = 1275, H = 1650, FPS = 24;
 const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
@@ -39,7 +40,7 @@ const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v
 const opt = (k, d) => num(PL()[k] !== undefined ? PL()[k] : HASH.get(k), d);
 
 // albedo colours: paper, ink, the cold marker line (pale; it multiplies the sheet's light to a cold grey-blue)
-const PAPER = [250, 249, 246], INK = [30, 33, 38], GREY = [96, 100, 106], MARK = [160, 181, 206];
+const PAPER = [250, 249, 246], INK = [30, 33, 38], GREY = [96, 100, 106], MARK = [118, 146, 182];
 const rgb = c => `rgb(${c.join(',')})`;
 const M = { l: 118, r: 118, t: 132 };                 // the sheet's margins (px at 150 dpi)
 const BODY = { w: 400, size: 39, lead: 1.5 }, HEAD = { w: 600, size: 52, lead: 1.22 }, META = { w: 400, size: 29, lead: 1.5 };
@@ -52,7 +53,7 @@ const SHEETS = {
     ['gap', 26],
     ['meta', 'Wednesday, November 4, 2026'], ['gap', 10], ['meta', 'For Immediate Release'], ['gap', 10], ['meta', 'Office of Public Affairs'],
     ['gap', 44],
-    ['p', 'An Oregon man is now in federal custody and charged in a criminal complaint with transportation with intent to engage in criminal sexual activity after he allegedly met a Utah minor online in May 2025, drove to Utah to pick up the victim, and then transported the victim to his residence across state lines.  The minor was recovered by law enforcement at the residence on Nov. 1.'],
+    ['p', 'An Oregon man is now in federal custody and charged in a criminal complaint with transportation with intent to engage in criminal sexual activity after {he allegedly met a Utah minor online in May 2025,} drove to Utah to pick up the victim, and then transported the victim to his residence across state lines.  The minor was recovered by law enforcement at the residence on Nov. 1.'],
     ['gap', 30], ['p', ELL], ['gap', 30],
     ['p', 'Adam Hunter Harmel, 39, of Huntington, Oregon, was charged in a federal complaint on Nov. 2 in the District of Utah. He had his initial appearance on the complaint on Nov. 4 at the U.S. District Courthouse in Boise, Idaho.'],
   ],
@@ -126,13 +127,13 @@ window.draw = (mode, t) => {
   g.drawImage(paper(), 0, 0);
   const L = LAY[sheet] || (LAY[sheet] = layout(g, sheet));
   // the cold line, drawn first so the ink sits over it: line by line, 10 frames each, from `at`
-  if (sheet === 'fbi_aug') {
-    const at = opt('at', 0.8), fr = 10 / FPS;
+  {
+    const at = opt('at', sheet === 'fbi_aug' ? 0.8 : 1.45), fr = 10 / FPS;
     L.marks.forEach((mk, k) => {
       const u = oCubic(ramp(t, at + k * fr, at + (k + 1) * fr)); if (u <= 0) return;
       const x1 = mk.x0 + (mk.x1 - mk.x0) * u;
       g.fillStyle = rgb(MARK); g.beginPath();
-      g.moveTo(mk.x0 - 2, mk.y - 2.6); g.lineTo(x1 + 2, mk.y - 2.9); g.lineTo(x1 + 2, mk.y + 2.9); g.lineTo(mk.x0 - 2, mk.y + 2.6); g.closePath(); g.fill();
+      g.moveTo(mk.x0 - 2, mk.y - 3.4); g.lineTo(x1 + 2, mk.y - 3.8); g.lineTo(x1 + 2, mk.y + 3.8); g.lineTo(mk.x0 - 2, mk.y + 3.4); g.closePath(); g.fill();
     });
   }
   const soft = opt('soft', 0) > 0;

@@ -20,6 +20,9 @@ A shot (design/edit/footage.json, "shots"):
                       on screen in the middle of that frame: nothing is blended or slowed, so lips stay with the voice
   "frames"            film frames
   "each"              true: every source frame once, one for each film frame (30 pictures a second then run at 0.8 of their speed)
+  "between"           [first, last] source frame, in place of "start": for a phone video that repeats its pictures (stop and go).
+                      Only the pictures that differ are taken, in even steps, and the film frames between two of them are made
+                      from both by their motion. For leaves and bark only: never with a person in the crop
   "crop"              [[x, y, width], [x, y, width]] at the first and the last frame, 16:9; between them an even move with
                       soft ends, sub-pixel
   "steady"            {"region": [x0, y0, x1, y1], "but": [...], "keep": 0.2, "smooth": 0.6}: a hand-held picture is held on
@@ -32,6 +35,8 @@ A shot (design/edit/footage.json, "shots"):
                       the compression blocks go; the reach in film pixels
   "still"             {"area": [[x, y], ...], "of": 5, "soft": 0.008}: in this part of the frame (shares of it; a tree trunk, never
                       a person) the middle value of so many neighbouring frames, so that a loose hair flying past is gone
+  "soften"            [{"area": [[x, y], ...], "by": 20, "soft": 0.008}]: this part of the frame (a maker's name, never a person)
+                      is blurred by so many film pixels, until it cannot be read
   "grade"             a name from "grades" or an entry of its own; {"like": name, ...} changes single values
 A grade works on the light itself (linear):
   "ev", "out"         stops over the frame, and outside the pools on top of it
@@ -281,6 +286,25 @@ def clean(j, box, Y, U, V, amount):
     return acc, cv2.GaussianBlur(au / tc, (0, 0), 0.7), cv2.GaussianBlur(av / tc, (0, 0), 0.7)
 
 
+def motion(a, b):
+    """How the film-size picture a goes to b, in film pixels (found at half size)."""
+    p, q = (np.clip(cv2.GaussianBlur(cv2.resize(x, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.2), 0, 255).astype(np.uint8) for x in (a, b))
+    d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    d.setUseSpatialPropagation(True)
+    return cv2.resize(cv2.GaussianBlur(d.calc(p, q, None), (0, 0), 2.0), (W, H), interpolation=cv2.INTER_LINEAR) * 2
+
+
+def between(a, b, u, ab, ba):
+    """The picture at the share u of the way from a to b: both real pictures are led along their motion to that moment and
+    laid together; where they do not agree (a leaf that turned away), the nearer one counts."""
+    gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    fa, fb = -(1 - u) * u * ab + u * u * ba, (1 - u) ** 2 * ab - u * (1 - u) * ba
+    a, b = ([cv2.remap(x, gx + f[..., 0].astype(np.float32), gy + f[..., 1].astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) for x in p] for p, f in ((a, fa), (b, fb)))
+    off = np.clip((cv2.GaussianBlur(np.abs(a[0] - b[0]), (0, 0), 3.0) - 5) / 15, 0, 1)
+    v = (u + (min(1.0, max(0.0, (u - 0.5) / 0.4 + 0.5)) - u) * off).astype(np.float32)
+    return tuple(p + (q - p) * v for p, q in zip(a, b))
+
+
 def _taps(n=2048):
     t = np.zeros((n + 1, 6), np.float32)
     for p in range(n + 1):
@@ -513,30 +537,66 @@ def finish(s, k, planes):
 
 def pictures(s, only=None):
     """The finished frames, one after another (or only the named ones)."""
-    frames = source_frames(s)
-    first, Y, U, V = read(s, frames[0] - 2, frames[-1] + 2)
-    ms, room = fence(s, frames, steady(s, first, Y, frames))
-    bs = np.array([corners(m) for m in ms])
+    pair, on, at = s.get("between"), [], None
+    if pair:                                                            # a stuttering source: only the pictures that differ, in even steps
+        if pair[0] < s["within"][0] or pair[1] > s["within"][1]:
+            raise SystemExit(f"{s['id']}: needs source frames {pair}, may only read {s['within']}")
+        first, Y, U, V = read(s, *pair)
+        new = [0] + [j for j in range(1, len(Y)) if np.abs(Y[j, ::4, ::4].astype(np.int16) - Y[j - 1, ::4, ::4]).mean() > 3]
+        print(f"{s['id']}: {len(new)} of {len(Y)} source pictures differ: {[first + j for j in new]}", flush=True)
+        first, Y, U, V = 0, Y[new], U[new], V[new]
+        at = np.linspace(0, len(new) - 1, s["frames"])
+        frames = [min(int(t), len(new) - 2) for t in at]
+        hold = steady({**s, "file": f"{s['file']} {pair}"}, 0, Y, range(len(new)))
+        on, more = fence(s, [i + 1 for i in frames], hold)
+    else:
+        frames = source_frames(s)
+        first, Y, U, V = read(s, frames[0] - 2, frames[-1] + 2)
+        hold, more = steady(s, first, Y, frames), 1e9
+    ms, room = fence(s, frames, hold)
+    room = np.minimum(room, more)
+    bs = np.array([corners(m) for m in ms + on])
     m, (SW, SH) = 24, s["size"]                                         # the part of the source that is worked on, on even pixels
     box = (max(0, int(bs[:, 0].min() - m)) // 2 * 2, max(0, int(bs[:, 1].min() - m)) // 2 * 2,
            min(SW, int(bs[:, 2].max() + m) // 2 * 2), min(SH, int(bs[:, 3].max() + m) // 2 * 2))
-    print(f"{s['id']}: source frames {frames[0]}-{frames[-1]} ({frames[0] / s['fps'] + s['begins']:.3f}-{(frames[-1] + 1) / s['fps'] + s['begins']:.3f} s), window {bs[0].round(1).tolist()} -> {bs[-1].round(1).tolist()}, "
+    lo, hi = pair or (frames[0], frames[-1])
+    print(f"{s['id']}: source frames {lo}-{hi} ({lo / s['fps'] + s['begins']:.3f}-{(hi + 1) / s['fps'] + s['begins']:.3f} s), window {bs[0].round(1).tolist()} -> {bs[-1].round(1).tolist()}, "
           f"room to the fence {room.round(1).tolist()}", flush=True)
-    last, near, still = [None], {}, s.get("still")
+    done, flows, near, still = {}, {}, {}, s.get("still")
+
+    def sized(i, M):
+        if i not in done:
+            for o in [o for o in done if not i - 1 <= o <= i]:
+                del done[o]
+            done[i] = clean(i - first, box, Y, U, V, float(s.get("clean", 0.8)))
+        return enlarge(*done[i], M, box, float(s.get("crisp", 0.4)), float(s.get("glide", 0.0)))
 
     def large(k):
-        if last[0] is None or last[0][0] != frames[k]:
-            last[0] = (frames[k], clean(frames[k] - first, box, Y, U, V, float(s.get("clean", 0.8))))
-        return enlarge(*last[0][1], ms[k], box, float(s.get("crisp", 0.4)), float(s.get("glide", 0.0)))
+        a = sized(frames[k], ms[k])
+        if not pair or at[k] - frames[k] < 0.02:
+            return a
+        b = sized(frames[k] + 1, on[k])
+        if flows.get("of") != frames[k]:                                # the two ways of one pair serve all film frames between them
+            flows.update(of=frames[k], ab=motion(a[0], b[0]), ba=motion(b[0], a[0]))
+        return between(a, b, at[k] - frames[k], flows["ab"], flows["ba"])
+
+    def place(o):
+        m = np.zeros((H, W), np.uint8)
+        cv2.fillPoly(m, [np.round(np.array(o["area"], float) * (W, H)).astype(np.int32)], 255)
+        m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), float(o.get("soft", 0.008)) * W)
+        ys, xs = np.where(m > 0.004); p = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        return p, m[p]
 
     if still:
-        n = int(still.get("of", 5)); m = np.zeros((H, W), np.uint8)
-        cv2.fillPoly(m, [np.round(np.array(still["area"], float) * (W, H)).astype(np.int32)], 255)
-        m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), float(still.get("soft", 0.008)) * W)
-        ys, xs = np.where(m > 0.004); part = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; m = m[part]
+        n = int(still.get("of", 5)); part, m = place(still)
+    blind = [(*place(o), float(o["by"])) for o in s.get("soften", [])]
     for k in range(s["frames"]) if only is None else only:
         if not still:
-            yield finish(s, k, large(k)); continue
+            now = large(k)
+            for p, w, by in blind:                                      # what must not be read
+                for x in now:
+                    x[p] += w * (cv2.GaussianBlur(x, (0, 0), by)[p] - x[p])
+            yield finish(s, k, now); continue
         a = max(0, min(s["frames"] - n, k - n // 2))
         near = {j: near[j] if j in near else large(j) for j in range(a, a + n)}
         now = [p.copy() for p in near[k]]

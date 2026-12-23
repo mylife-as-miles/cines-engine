@@ -176,10 +176,10 @@ class Land:
         c.enable(moderngl.DEPTH_TEST); p = s.land; s.bind(p, {**s.T, **s.S, "cloudT": s.cloudT}); p["cam"].write(M)
         # the mesh is dense under the look-at point and reaches past the sheet's edge
         fo = cam.at[:2]; span = min(620.0, cam.dist * .62)
-        i = [k for k in range(len(words))]; W = [(0, 0, 1, 0)] * 3; Bx = [(0, 0, .1, .1)] * 3; K = [(0.0, 0.0)] * 3
+        i = [k for k in range(len(words))]; W = [(0, 0, 1, 0)] * 3; Bx = [(0, 0, .1, .1)] * 3; K = [(0.0, 0.0)] * 3; tall = [1.0] * 3
         for k in i:
-            w = words[k]; W[k] = (*w["at"], w["half"], math.radians(w.get("turn", 0))); Bx[k] = s.boxes[w["n"]]; K[k] = (w["a"], w.get("in", 1.0))
-        p["wordAt"], p["wordBox"], p["wordK"] = W, Bx, K
+            w = words[k]; W[k] = (*w["at"], w["half"], math.radians(w.get("turn", 0))); Bx[k] = s.boxes[w["n"]]; K[k] = (w["a"], w.get("in", 1.0)); tall[k] = w.get("tall", 1.0)      # tall: letters drawn out, for a flat view
+        p["wordAt"], p["wordBox"], p["wordK"], p["wordT"] = W, Bx, K, tuple(tall)
         tr = np.zeros((16, 4)); tr[:] = 0
         if trace is not None: q = np.asarray(trace); tr = np.concatenate([q[:-1], q[1:]], -1)
         p["trace"] = [tuple(x) for x in tr.tolist()]

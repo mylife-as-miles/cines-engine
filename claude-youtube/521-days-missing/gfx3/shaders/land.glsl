@@ -41,13 +41,13 @@ void main(){
 #endif
 #ifdef FRAG
 in vec3 pos; in float up; out vec4 o;
-uniform sampler2DArray cloudT; uniform sampler2D word; uniform vec4 wordAt[3]; uniform vec4 wordBox[3]; uniform vec2 wordK[3];   // centre, half size, angle | atlas box | strength, reveal
+uniform sampler2DArray cloudT; uniform sampler2D word; uniform vec4 wordAt[3]; uniform vec4 wordBox[3]; uniform vec2 wordK[3]; uniform vec3 wordT;   // centre, half size, angle | atlas box | strength, reveal
 uniform vec4 pin; uniform vec4 ring; uniform vec3 pinCol, ringCol;                     // x, y, strength, size | radius, width, strength, fill
 uniform vec4 trace[16]; uniform vec4 traceK; uniform vec3 traceCol;                     // a curve as segments; head 0-1, width, glow, -
 float nz(vec2 p){return texture(noiseT,p).r;}
 float fbm(vec2 p){return .52*nz(p)+.26*nz(p*2.03+.3)+.14*nz(p*4.1+.7)+.08*nz(p*8.3+.1);}
 float wordInk(int i,vec2 q,float lod){ vec2 d=q-wordAt[i].xy; float a=wordAt[i].w, s=sin(a), k=cos(a); d=vec2(k*d.x+s*d.y,-s*d.x+k*d.y);
-  vec2 hs=vec2(wordAt[i].z,wordAt[i].z*wordBox[i].w/wordBox[i].z*WORDASP); vec2 u=d/hs*.5+.5; if(u.x<=0.||u.x>=1.||u.y<=0.||u.y>=1.) return 0.;
+  vec2 hs=vec2(wordAt[i].z,wordAt[i].z*wordBox[i].w/wordBox[i].z*WORDASP*wordT[i]); vec2 u=d/hs*.5+.5; if(u.x<=0.||u.x>=1.||u.y<=0.||u.y>=1.) return 0.;
   vec2 v=wordBox[i].xy+vec2(u.x,1.-u.y)*wordBox[i].zw; float t=lod>0.?textureLod(word,v,lod).r:texture(word,v).r; return t*wordK[i].x*smoothstep(0.,.06,wordK[i].y*1.06-u.x); }
 vec3 sky(vec3 d){ float s=max(0.,dot(d,sun)), az=.5+.5*dot(normalize(d.xy+1e-5),normalize(sun.xy)); float z=max(d.z,0.);
   vec3 c=mix(mix(vec3(.50,.52,.86),vec3(1.25,.66,.36),az*az),vec3(.24,.42,.88),smoothstep(-.02,.17,z)); c=mix(c,vec3(.035,.12,.42),smoothstep(.1,.55,z));
@@ -59,6 +59,7 @@ void main(){
   if(wk>0.){c=texture(wc,wu); w=texture(ww,wu).r; gr=texture(wg,wu).rg; sh=mix(texture(sh0,wu).r,texture(sh1,wu).r,shMix);}
   if(wk<1.){vec4 c2=texture(fc,fu); vec2 g2=texture(fg,fu).rg; float w2=texture(fw,fu).r; if(wk<=0.){c=c2;gr=g2;w=w2;sh=1.;}else{c=mix(c2,c,wk);gr=mix(g2,gr,wk);w=mix(w2,w,wk);sh=mix(1.,sh,wk);}}
   if(nk>0.){vec2 nu=nuv(p); c=mix(c,texture(nc,nu),nk); w=mix(w,texture(nw,nu).r,nk); gr=mix(gr,texture(ng,nu).rg,nk); sh=mix(sh,texture(nsh,nu).r,nk);}
+  c.rgb=mix(c.rgb,vec3(.829,.399,.488),night*smoothstep(.02,.5,w)*smoothstep(95.,70.,length(p-vec2(150.,-245.))));      // by night the Great Salt Lake is one even sheet, without its deep part's blot
   vec3 N=normalize(vec3(-gr*relief,1.));
   vec3 A=c.rgb*c.rgb; float ao=c.a*1.25;
   float l=dot(A,vec3(.3,.6,.1)); A=max(vec3(0.),mix(vec3(l),A,1.28)); A=mix(A,l*vec3(.62,.80,1.45),.62*night);

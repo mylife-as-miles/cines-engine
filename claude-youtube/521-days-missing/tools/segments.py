@@ -4,7 +4,7 @@ Every shot in out/film/shots is encoded once with the finishing curve and the fi
 then those pieces put behind each other without encoding them again, with the finished mix. All cuts in the film are straight, so
 every shot may begin with its own key picture.
 
-    python tools/segments.py fill                 encodes what is new or changed (one at a time), says what is not filmed yet
+    python tools/segments.py fill [--jobs 2]      encodes what is new or changed, says what is not filmed yet
     python tools/segments.py join OUT.mp4 --audio out/audio/mix_v2.m4a [--from T0 --to T1]
 """
 import argparse
@@ -14,6 +14,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -45,34 +46,33 @@ def done(shot):
     return f.exists() and s.exists() and A.is_current(shot) and s.read_text() == stamp(shot)
 
 
-def fill(ids=None):
+def encode(shot):
+    f, s = paths(shot)
+    mark, tmp = stamp(shot), f.with_suffix(".tmp.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", A.SHOTS / f"{shot['id']}.mp4", "-an", "-vf", finish_lut.FILTER, "-fps_mode", "passthrough",
+                    "-frames:v", str(shot["frames"]), *map(str, ENC), "-video_track_timescale", "24000", tmp], check=True, cwd=ROOT)
+    n = A.probe_frames(tmp)
+    if n != shot["frames"]:
+        print(f"{shot['id']}: {n} frames, the edit list has {shot['frames']}")
+        tmp.unlink()
+        return False
+    s.unlink(missing_ok=True)
+    tmp.rename(f)
+    s.write_text(mark)
+    return True
+
+
+def fill(ids=None, jobs=1):
     SEGS.mkdir(parents=True, exist_ok=True)
     lock = open(SEGS / ".lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
-    missing, made = [], 0
-    for shot in json.load(open(EDL))["shots"]:
-        if ids and shot["id"] not in ids:
-            continue
-        if not A.is_current(shot):
-            missing.append(shot["id"])
-            continue
-        if done(shot):
-            continue
-        f, s = paths(shot)
-        mark, tmp = stamp(shot), f.with_suffix(".tmp.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", A.SHOTS / f"{shot['id']}.mp4", "-an", "-vf", finish_lut.FILTER, "-fps_mode", "passthrough",
-                        "-frames:v", str(shot["frames"]), *map(str, ENC), "-video_track_timescale", "24000", tmp], check=True, cwd=ROOT)
-        n = A.probe_frames(tmp)
-        if n != shot["frames"]:
-            print(f"{shot['id']}: {n} frames, the edit list has {shot['frames']}")
-            tmp.unlink()
-            missing.append(shot["id"])
-            continue
-        s.unlink(missing_ok=True)
-        tmp.rename(f)
-        s.write_text(mark)
-        made += 1
-    print(f"{made} new pieces; not ready: {' '.join(missing) or 'none'}", flush=True)
+    shots = [s for s in json.load(open(EDL))["shots"] if not ids or s["id"] in ids]
+    missing = [s["id"] for s in shots if not A.is_current(s)]
+    todo = [s for s in shots if s["id"] not in missing and not done(s)]
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        good = list(pool.map(encode, todo))
+    missing += [s["id"] for s, ok in zip(todo, good) if not ok]
+    print(f"{sum(good)} new pieces; not ready: {' '.join(missing) or 'none'}", flush=True)
     return missing
 
 
@@ -121,9 +121,10 @@ if __name__ == "__main__":
     p.add_argument("--audio", default="out/audio/mix_v2.m4a")
     p.add_argument("--from", dest="t0", type=float)
     p.add_argument("--to", dest="t1", type=float)
+    p.add_argument("--jobs", type=int, default=1)
     a = p.parse_args()
     os.chdir(ROOT)
     if a.what == "fill":
-        fill(a.args)
+        fill(a.args, a.jobs)
     else:
         join(a.args[0], a.audio, a.t0, a.t1)

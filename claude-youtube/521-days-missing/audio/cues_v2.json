@@ -85,21 +85,11 @@
   {
    "id": "B03",
    "from": "02.05",
-   "to": "v2-02-11b",
+   "to": "v2-02-11c",
    "sound": "amb_lake_dusk",
    "lufs": -43,
    "xfade": 0.8,
    "why": "first light over the lake town"
-  },
-  {
-   "id": "B03t",
-   "from": "v2-02-11b",
-   "to": "v2-02-11c",
-   "sound": "amb_tree_wind",
-   "lufs": -46,
-   "lp": 4500,
-   "xfade": 0.5,
-   "why": "her mother, filmed in front of a tree: a light wind in the leaves"
   },
   {
    "id": "B03i",
@@ -108,7 +98,7 @@
    "sound": "amb_house_night",
    "lufs": -46,
    "xfade": 0.5,
-   "why": "the girl's room at dusk, while her mother's voice goes on"
+   "why": "the girl's room at dusk, where her mother's voice begins"
   },
   {
    "id": "B03w",
@@ -118,7 +108,7 @@
    "lufs": -51,
    "lp": 900,
    "xfade": 0.5,
-   "why": "the same wind from outside the window, so that the voice keeps its place"
+   "why": "a light wind outside the window: the air of her mother's recording"
   },
   {
    "id": "B03u",
@@ -152,20 +142,11 @@
   {
    "id": "B03c",
    "from": "v2-02-12",
-   "to": "v2-02-13",
+   "to": "03.01",
    "sound": "amb_car_night",
    "lufs": -43,
    "xfade": 0.3,
    "why": "the back seat of a car at night"
-  },
-  {
-   "id": "B03d",
-   "from": "v2-02-13",
-   "to": "03.01",
-   "sound": "amb_lake_dusk",
-   "lufs": -44,
-   "xfade": 0.5,
-   "why": "her window at first light"
   },
   {
    "id": "B04d",

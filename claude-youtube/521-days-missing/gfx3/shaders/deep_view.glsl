@@ -32,7 +32,7 @@ void main(){
     float fr=.045+.95*pow(1.-sat(-dot(rd,N)),5.), ca=caustic(p,8,true), nl=sat(dot(N,L)); vec3 sun=vec3(3.3,2.35,1.20)*exp(-EXT*(H-p.z)*.4); bool side=abs(n.z)<.8;
     // her phone's soft case, the coral red one from the quilt and the car seat: the sides, the back and a lip round the glass; wet and dull
     float cs=cased*(front?smoothstep(-.00025,.00025,length(max(abs(q.xy)-B.xy+.0098,0.))-.0078):1.);
-    vec3 body=mix(side?vec3(.34,.40,.48):vec3(.030,.040,.055),vec3(.62,.105,.085),cs); C=body*(sun*ca*nl+vec3(.12,.32,.36)*(.6+.4*N.z))+env*mix(side?.45:fr,.05+.4*fr,cs)+sun*ca*pow(sat(dot(N,normalize(L-rd))),90.)*.7*(1.-.8*cs);
+    vec3 body=mix(side?vec3(.34,.40,.48):vec3(.030,.040,.055),vec3(1.,.130,.105),cs); C=body*(sun*ca*nl+vec3(.12,.32,.36)*(.6+.4*N.z))+env*mix(side?.45:fr,.05+.4*fr,cs)+sun*ca*pow(sat(dot(N,normalize(L-rd))),90.)*.7*(1.-.8*cs);
     if(dead>0.){                                                          // its light is out: a closed piece of black glass. No stones and no ripples show on it, only
       // the brighter water above lies on its far corner, wide and weak, and a thin line of that light runs round the rim
       float w=dot(r,L)+.050*(vn3(vec3(r.xy*vec2(11.,6.),T*.8))-.5), up=smoothstep(.825,.905,w); vec3 day=vec3(.50,.62,.52)*exp(-EXT*(H-p.z)*.35);

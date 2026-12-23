@@ -5,7 +5,8 @@ from gl import FPS, Camera, SIGNAL, Track, cl, io, mixf, out, ss
 from terrain import Land, face, place, tracked
 import skia
 
-HUNT = place("huntington"); UT = np.array([252.0, -455.0]); OR = np.array([-470.0, 62.0])
+HUNT = place("huntington"); UT = np.array([252.0, -455.0]); OR = np.array([-470.0, 62.0]); BEHIND = np.array([-339.0, 38.0]); NAME = dict(half=168, turn=62, tall=2.4); NAME_ENDS = 2.55
+# BEHIND, NAME: Oregon's name as it lies behind us on the way, read from the south-east, its letters drawn out like the ones on a road
 
 
 def standard(im, cam, p, text, a, b, rise=.17):
@@ -23,17 +24,32 @@ def standard(im, cam, p, text, a, b, rise=.17):
     return rgba[..., :3]
 
 
+def broad_view(dur):
+    """The way of the camera in 03-03: (camera, distance, relief) for a moment."""
+    at = Track((0, (HUNT[0] + 1, HUNT[1] + 1.5, 2.2)), (1.1, (*HUNT, 1.8)), (2.9, (-330., 58., 0)), (dur, (-331., 48., 0)))
+    logd = Track((0, np.log(150.)), (1.1, np.log(188.)), (2.9, np.log(800.)), (dur, np.log(885.)))
+    head = Track((0, 46.), (1.1, 33.), (2.9, -3.), (dur, -8.)); pitch = Track((0, 35.), (1.1, 39.), (2.9, 58.), (dur, 61.)); roll = Track((0, 0.), (1.1, 1.), (2.9, 4.), (dur, 2.))
+    def view(t):
+        d = float(np.exp(logd(t))); return Camera(at(t), d, head(t), pitch(t), 38, roll(t)), d, mixf(3.2, 15., cl((d - 90) / 900) ** .8)
+    return view
+
+
+def drove_view(dur):
+    """The way of the camera in 03-04: the point it looks at, and (distance, camera, relief) for a moment."""
+    at = Track((0, (-150., 5., 0)), (1.9, (40., -120., 0)), (3.5, (215., -360., 0)), (dur, (232., -402., 0)))
+    logd = Track((0, np.log(330.)), (1.9, np.log(560.)), (3.5, np.log(960.)), (dur, np.log(1090.)))
+    head = Track((0, -66.), (1.9, -46.), (3.5, -20.), (dur, -13.)); pitch = Track((0, 24.), (1.9, 33.), (3.5, 45.), (dur, 47.)); roll = Track((0, 6.), (1.9, -3.), (3.5, 0.), (dur, 0.))
+    def eye(t): d = float(np.exp(logd(t))); return d, Camera(at(t), d, head(t), pitch(t), 40, roll(t)), mixf(5., 15., cl((d - 250) / 700))
+    return at, eye
+
+
 def make(shot, g, dur):
     if shot == "v2-01-01": return make_open(shot, g, dur)
     L = Land(g)
 
     def broad(t, sub):
         """His town first: a few lamps in dark country. The camera climbs until the whole state lies below, and each name stands when it is said."""
-        at = Track((0, (HUNT[0] + 1, HUNT[1] + 1.5, 2.2)), (1.1, (*HUNT, 1.8)), (2.9, (-330., 58., 0)), (dur, (-331., 48., 0)))
-        logd = Track((0, np.log(150.)), (1.1, np.log(188.)), (2.9, np.log(800.)), (dur, np.log(885.)))
-        head = Track((0, 46.), (1.1, 33.), (2.9, -3.), (dur, -8.)); pitch = Track((0, 35.), (1.1, 39.), (2.9, 58.), (dur, 61.)); roll = Track((0, 0.), (1.1, 1.), (2.9, 4.), (dur, 2.))
-        def view(t):
-            d = float(np.exp(logd(t))); return Camera(at(t), d, head(t), pitch(t), 38, roll(t)), d, mixf(3.2, 15., cl((d - 90) / 900) ** .8)
+        view = broad_view(dur)
         def draw(fbo, t, j):
             cam, d, rel = view(t)
             L.draw(fbo, cam, t, j, rel, A=(.46 * ss(1.3, 1.9, t), io((t - 1.4) / 1.5, 2), 5 * out((t - 1.9) / 1.2), .04 * ss(2.2, 3., t)), colA=(.34, .62, 1.0),
@@ -46,13 +62,11 @@ def make(shot, g, dur):
         return dict(hdr=g.frame(draw, t, sub, .38), over=named(t), finish=dict(glow=.07))
     def drove(t, sub):
         """Prosecutors say he drove from Oregon to Utah. Oregon dims behind us and Utah lights up ahead. The route is not known, so no line joins the two."""
-        at = Track((0, (-150., 5., 0)), (1.9, (40., -120., 0)), (3.5, (215., -360., 0)), (dur, (232., -402., 0)))
-        logd = Track((0, np.log(330.)), (1.9, np.log(560.)), (3.5, np.log(960.)), (dur, np.log(1090.)))
-        head = Track((0, -66.), (1.9, -46.), (3.5, -20.), (dur, -13.)); pitch = Track((0, 24.), (1.9, 33.), (3.5, 45.), (dur, 47.)); roll = Track((0, 6.), (1.9, -3.), (3.5, 0.), (dur, 0.))
+        at, eye = drove_view(dur)
         def draw(fbo, t, j):
-            d = float(np.exp(logd(t))); cam = Camera(at(t), d, head(t), pitch(t), 40, roll(t)); rel = mixf(5., 15., cl((d - 250) / 700)); hit = ss(2.45, 2.75, t)
+            d, cam, rel = eye(t); hit = ss(2.45, 2.75, t)
             L.draw(fbo, cam, t, j, rel, A=(.46 * (1 - .65 * ss(1.6, 3., t)), 1, 0, .04 * (1 - ss(.5, 2.4, t))), B=(.62 * hit, io((t - 2.5) / 1.3, 2), 14 * io((t - 2.7) / 1.3, 2.4), .08 * ss(2.8, 3.6, t)),
-                   words=[dict(n=1, at=UT + (0, 6), half=150, turn=-4, a=ss(3.1, 3.35, t), **{"in": io((t - 3.05) / .6, 2)})],
+                   words=[dict(n=1, at=UT + (0, 6), half=150, turn=-4, a=ss(3.1, 3.35, t), **{"in": io((t - 3.05) / .6, 2)})] if t > NAME_ENDS else [dict(n=0, at=BEHIND, a=.95 * (1 - ss(NAME_ENDS - .42, NAME_ENDS, t)), **NAME)],
                    haze=.0011, cloud=.8 * ss(300, 520, d), zc=(26., 42.), exposure=.66, hole=(*(at(t)[:2] + (30, 10)), 300. + d * .12, 0), space=ss(500, 1000, d), night=.92, lamps=1.15,
                    colA=(.34, .62, 1.0), colB=(1.0, .82, .64))
         return dict(hdr=g.frame(draw, t, sub, .38), finish=dict(glow=.09))

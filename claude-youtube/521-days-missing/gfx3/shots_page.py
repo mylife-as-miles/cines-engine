@@ -68,7 +68,24 @@ def layout():
     if not f.exists() or f.stat().st_mtime < max(p.stat().st_mtime for p in src):
         env = dict(os.environ, NODE_PATH=subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip())
         subprocess.run(["node", str(HERE / "page_layout.js"), str(f)], check=True, env=env)
-    return json.loads(f.read_text())
+    return respace(json.loads(f.read_text()))
+
+
+def respace(L):
+    """The browser measures a word with its kerning, the ink here is drawn without it and comes out wider, so a long word ran into
+    its space (after f and g most of all). Each word of a headline takes the width it is drawn with, each space the plain one."""
+    F = fonts()["head"]; sp = F.measureText(" ")
+    for c in L["cards"].values():
+        rows = {}
+        for it in c["items"]:
+            if it["st"] == "head": rows.setdefault(round(it["y"]), []).append(it)
+        for row in rows.values():
+            x = end = None
+            for it in sorted(row, key=lambda i: i["x"]):
+                x0 = it["x"]; it["x"] = x0 if x is None else x + (sp if x0 - end > 1.5 else 0); end = x0 + it["w"]
+                if "text" in it: it["w"] = F.measureText(it["text"])
+                x = it["x"] + it["w"]
+    return L
 
 
 def fonts():

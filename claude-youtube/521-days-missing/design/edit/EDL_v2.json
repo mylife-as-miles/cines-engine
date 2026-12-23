@@ -68,20 +68,21 @@
    "duration": 2.0833,
    "source": {
     "kind": "plate",
-    "image": "out/stages/basement_room/color_play_night.png",
+    "image": "out/stages/basement_room/color_play_night_s_teal.png",
     "move": {
-     "push": 3.0
+     "push": 5.0,
+     "drift": 1.0
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.02,
+     1.071
     ],
     "c0": [
-     0.5,
+     0.4951,
      0.5
     ],
     "c1": [
-     0.5,
+     0.5049,
      0.5
     ],
     "size": [
@@ -89,59 +90,35 @@
      1080
     ],
     "play": {
-     "base": "out/stages/basement_room/color_play_night.png",
-     "pulse": [
-      {
-       "every": 1.9,
-       "first": -1.0,
-       "up": 0.18,
-       "len": 0.75,
-       "down": 0.45,
-       "image": "out/stages/basement_room/color_play_night_s_teal.png"
-      },
-      {
-       "every": 2.3,
-       "first": -0.35,
-       "up": 0.15,
-       "len": 0.5,
-       "down": 0.5,
-       "gain": 0.9,
-       "image": "out/stages/basement_room/color_play_night_s_violet.png"
-      },
-      {
-       "every": 3.1,
-       "first": 0.55,
-       "up": 0.07,
-       "len": 0.28,
-       "down": 0.35,
-       "gain": 0.8,
-       "image": "out/stages/basement_room/color_play_night_s_red.png"
-      }
+     "keys": [
+      [
+       0.0,
+       "out/stages/basement_room/color_play_night_s_teal.png"
+      ],
+      [
+       0.95,
+       "out/stages/basement_room/color_play_night_s_teal.png"
+      ],
+      [
+       1.45,
+       "out/stages/basement_room/color_play_night_s_violet.png"
+      ]
      ]
     },
-    "cam": {
-     "arc": 2.5,
-     "dolly": 5,
-     "hold": [
-      0.5,
-      0.5
-     ]
-    },
-    "depth": "out/stages/basement_room/play_night.depth.json",
     "tone": {
-     "ev": 1.55,
-     "out": 0.3,
+     "ev": 1.6,
+     "out": -0.75,
      "pools": [
       {
        "xy": [
-        0.45,
-        0.62
+        0.46,
+        0.8
        ],
        "r": [
-        0.28,
-        0.42
+        0.36,
+        0.26
        ],
-       "soft": 1.7
+       "soft": 1.6
       },
       {
        "xy": [
@@ -156,9 +133,9 @@
        "ev": 0.0
       }
      ],
-     "sat": 0.86,
+     "sat": 0.8,
      "keep": 1.0,
-     "gamma": 1.12
+     "gamma": 1.08
     }
    },
    "layers": [],
@@ -294,7 +271,7 @@
    "duration": 2.5417,
    "source": {
     "kind": "plate",
-    "image": "out/stages/call_room/color_over.png",
+    "image": "out/stages/call_room/line/over_00.png",
     "move": {
      "push": 4.5,
      "drift": 1.2
@@ -315,6 +292,203 @@
      1920,
      1080
     ],
+    "play": {
+     "keys": [
+      [
+       0.0,
+       "out/stages/call_room/line/over_00.png"
+      ],
+      [
+       0.0417,
+       "out/stages/call_room/line/over_01.png"
+      ],
+      [
+       0.0833,
+       "out/stages/call_room/line/over_02.png"
+      ],
+      [
+       0.125,
+       "out/stages/call_room/line/over_03.png"
+      ],
+      [
+       0.1667,
+       "out/stages/call_room/line/over_04.png"
+      ],
+      [
+       0.2083,
+       "out/stages/call_room/line/over_05.png"
+      ],
+      [
+       0.25,
+       "out/stages/call_room/line/over_06.png"
+      ],
+      [
+       0.2917,
+       "out/stages/call_room/line/over_07.png"
+      ],
+      [
+       0.3333,
+       "out/stages/call_room/line/over_08.png"
+      ],
+      [
+       0.375,
+       "out/stages/call_room/line/over_09.png"
+      ],
+      [
+       0.4167,
+       "out/stages/call_room/line/over_10.png"
+      ],
+      [
+       0.4583,
+       "out/stages/call_room/line/over_11.png"
+      ],
+      [
+       0.5,
+       "out/stages/call_room/line/over_12.png"
+      ],
+      [
+       0.5417,
+       "out/stages/call_room/line/over_13.png"
+      ],
+      [
+       0.5833,
+       "out/stages/call_room/line/over_14.png"
+      ],
+      [
+       0.625,
+       "out/stages/call_room/line/over_15.png"
+      ],
+      [
+       0.6667,
+       "out/stages/call_room/line/over_16.png"
+      ],
+      [
+       0.7083,
+       "out/stages/call_room/line/over_17.png"
+      ],
+      [
+       0.75,
+       "out/stages/call_room/line/over_18.png"
+      ],
+      [
+       0.7917,
+       "out/stages/call_room/line/over_19.png"
+      ],
+      [
+       0.8333,
+       "out/stages/call_room/line/over_20.png"
+      ],
+      [
+       0.875,
+       "out/stages/call_room/line/over_21.png"
+      ],
+      [
+       0.9167,
+       "out/stages/call_room/line/over_22.png"
+      ],
+      [
+       0.9583,
+       "out/stages/call_room/line/over_23.png"
+      ],
+      [
+       1.0,
+       "out/stages/call_room/line/over_24.png"
+      ],
+      [
+       1.0417,
+       "out/stages/call_room/line/over_25.png"
+      ],
+      [
+       1.0833,
+       "out/stages/call_room/line/over_26.png"
+      ],
+      [
+       1.125,
+       "out/stages/call_room/line/over_27.png"
+      ],
+      [
+       1.1667,
+       "out/stages/call_room/line/over_28.png"
+      ],
+      [
+       1.2083,
+       "out/stages/call_room/line/over_29.png"
+      ],
+      [
+       1.25,
+       "out/stages/call_room/line/over_30.png"
+      ],
+      [
+       1.2917,
+       "out/stages/call_room/line/over_31.png"
+      ],
+      [
+       1.3333,
+       "out/stages/call_room/line/over_32.png"
+      ],
+      [
+       1.375,
+       "out/stages/call_room/line/over_33.png"
+      ],
+      [
+       1.4167,
+       "out/stages/call_room/line/over_34.png"
+      ],
+      [
+       1.4583,
+       "out/stages/call_room/line/over_35.png"
+      ],
+      [
+       1.5,
+       "out/stages/call_room/line/over_36.png"
+      ],
+      [
+       1.5417,
+       "out/stages/call_room/line/over_37.png"
+      ],
+      [
+       1.5833,
+       "out/stages/call_room/line/over_38.png"
+      ],
+      [
+       1.625,
+       "out/stages/call_room/line/over_39.png"
+      ],
+      [
+       1.6667,
+       "out/stages/call_room/line/over_40.png"
+      ],
+      [
+       1.7083,
+       "out/stages/call_room/line/over_41.png"
+      ],
+      [
+       1.75,
+       "out/stages/call_room/line/over_42.png"
+      ],
+      [
+       1.7917,
+       "out/stages/call_room/line/over_43.png"
+      ],
+      [
+       1.8333,
+       "out/stages/call_room/line/over_44.png"
+      ],
+      [
+       1.875,
+       "out/stages/call_room/line/over_45.png"
+      ],
+      [
+       1.9167,
+       "out/stages/call_room/line/over_46.png"
+      ],
+      [
+       1.9583,
+       "out/stages/call_room/line/over_47.png"
+      ]
+     ],
+     "loop": 2.0
+    },
     "tone": {
      "ev": -0.1,
      "out": -1.45,
@@ -1001,6 +1175,24 @@
        "out/stages/tower/color_night.png"
       ]
      ]
+    },
+    "tone": {
+     "ev": 0.1,
+     "out": 0.7,
+     "pools": [
+      {
+       "xy": [
+        0.55,
+        0.45
+       ],
+       "r": [
+        0.42,
+        0.42
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 1.0
     }
    },
    "layers": [],
@@ -1019,7 +1211,7 @@
    "duration": 5.2917,
    "source": {
     "kind": "plate",
-    "image": "out/stages/girl_room/color_doorway_dawn_packed.png",
+    "image": "out/stages/girl_room/color_doorway_dawn_packed_day.png",
     "move": {
      "push": 5,
      "drift": -0.8
@@ -1041,28 +1233,40 @@
      1080
     ],
     "tone": {
-     "ev": -0.65,
-     "out": -1.8,
+     "ev": -0.15,
+     "out": -0.45,
      "pools": [
       {
        "xy": [
-        0.4,
-        0.42
+        0.42,
+        0.5
        ],
        "r": [
-        0.26,
-        0.38
+        0.4,
+        0.44
        ],
-       "soft": 1.4
+       "soft": 1.5
+      },
+      {
+       "xy": [
+        0.865,
+        0.17
+       ],
+       "r": [
+        0.15,
+        0.2
+       ],
+       "soft": 0.8,
+       "ev": 0.0
       }
      ],
-     "sat": 0.55,
+     "sat": 0.82,
      "tint": [
-      0.86,
-      0.98,
-      1.16
+      0.97,
+      1.0,
+      1.03
      ],
-     "gamma": 1.1
+     "gamma": 1.04
     }
    },
    "layers": [],
@@ -1113,28 +1317,28 @@
     },
     "depth": "out/stages/girl_room/console_dawn.depth.json",
     "tone": {
-     "ev": -0.6,
-     "out": -1.8,
+     "ev": -0.1,
+     "out": -0.45,
      "pools": [
       {
        "xy": [
         0.52,
-        0.62
+        0.6
        ],
        "r": [
-        0.3,
-        0.36
+        0.42,
+        0.44
        ],
-       "soft": 1.4
+       "soft": 1.5
       }
      ],
-     "sat": 0.55,
+     "sat": 0.84,
      "tint": [
-      0.88,
-      0.98,
-      1.14
+      0.97,
+      1.0,
+      1.04
      ],
-     "gamma": 1.1
+     "gamma": 1.04
     }
    },
    "layers": [],
@@ -1185,7 +1389,25 @@
      "mid": 0.0,
      "frame": 8.73
     },
-    "depth": "out/stages/lake_town/driveway_dawn_car0.depth.json"
+    "depth": "out/stages/lake_town/driveway_dawn_car0.depth.json",
+    "tone": {
+     "ev": 0.1,
+     "out": 0.85,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.52
+       ],
+       "r": [
+        0.42,
+        0.42
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 1.18
+    }
    },
    "layers": [],
    "voice": [
@@ -1206,20 +1428,20 @@
     "kind": "plate",
     "image": "out/stages/lake_town/color_driveway_dawn_car1.png",
     "move": {
-     "push": 4,
-     "drift": 1.0
+     "push": 5.5,
+     "drift": -3.0
     },
     "zoom": [
-     1.32,
-     1.3728
+     1.08,
+     1.1394
     ],
     "c0": [
-     0.38121,
-     0.397
+     0.48819,
+     0.5025
     ],
     "c1": [
-     0.38879,
-     0.397
+     0.46041,
+     0.5025
     ],
     "size": [
      1920,
@@ -1248,10 +1470,25 @@
     },
     "tone": {
      "ev": 0.35,
+     "out": 0.95,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.52
+       ],
+       "r": [
+        0.42,
+        0.42
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 1.2,
      "tint": [
-      1.04,
+      1.03,
       1.0,
-      0.96
+      0.97
      ]
     }
    },
@@ -1337,8 +1574,8 @@
      ]
     },
     "tone": {
-     "ev": -0.3,
-     "out": -1.2,
+     "ev": 0.0,
+     "out": 0.0,
      "pools": [
       {
        "xy": [
@@ -1346,14 +1583,14 @@
         0.45
        ],
        "r": [
-        0.36,
-        0.36
+        0.42,
+        0.42
        ],
        "soft": 1.4
       }
      ],
-     "sat": 0.7,
-     "gamma": 1.1
+     "sat": 1.02,
+     "gamma": 1.04
     }
    },
    "layers": [],
@@ -1364,51 +1601,29 @@
    "line": "02.07"
   },
   {
-   "id": "v2-02-11b",
+   "id": "v2-02-11c",
    "start": 73.0417,
    "start_tc": "1:13.04",
    "start_frame": 1753,
-   "frames": 62,
-   "duration": 2.5833,
-   "source": {
-    "kind": "clip",
-    "clip": "out/footage/v2-02-11b.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
-   },
-   "layers": [],
-   "voice": [
-    "02.07r"
-   ],
-   "note": "The author's clip (23 Dec 2026). Her face and the girl's photos in it stay out.",
-   "see": "Real footage: leaves and a trunk behind the girl's mother as she speaks, her hair at the edge, never her face.",
-   "line": "02.07r"
-  },
-  {
-   "id": "v2-02-11c",
-   "start": 75.625,
-   "start_tc": "1:15.62",
-   "start_frame": 1815,
-   "frames": 54,
-   "duration": 2.25,
+   "frames": 116,
+   "duration": 4.8333,
    "source": {
     "kind": "plate",
     "image": "out/stages/girl_room/color_wide_dusk.png",
     "move": {
-     "push": 4.5,
-     "drift": -1.0
+     "push": 6.5,
+     "drift": -1.4
     },
     "zoom": [
      1.37,
-     1.43165
+     1.45905
     ],
     "c0": [
      0.63504,
      0.36496
     ],
     "c1": [
-     0.62774,
+     0.62482,
      0.36496
     ],
     "size": [
@@ -1564,8 +1779,8 @@
    "start": 84.4167,
    "start_tc": "1:24.41",
    "start_frame": 2026,
-   "frames": 73,
-   "duration": 3.0417,
+   "frames": 129,
+   "duration": 5.375,
    "source": {
     "kind": "plate",
     "image": "out/stages/night_seat/color_seat_s00.png",
@@ -1654,78 +1869,6 @@
    "line": "02.08"
   },
   {
-   "id": "v2-02-13",
-   "start": 87.4583,
-   "start_tc": "1:27.45",
-   "start_frame": 2099,
-   "frames": 56,
-   "duration": 2.3333,
-   "source": {
-    "kind": "plate",
-    "image": "out/stages/girl_room/color_window_dawn.png",
-    "move": {
-     "push": 2.0
-    },
-    "zoom": [
-     1.004,
-     1.02408
-    ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": -3,
-     "dolly": 6,
-     "hold": [
-      0.6,
-      0.55
-     ],
-     "near": 3.6
-    },
-    "depth": "out/stages/girl_room/window_dawn.depth.json",
-    "tone": {
-     "ev": -0.65,
-     "out": -1.7,
-     "pools": [
-      {
-       "xy": [
-        0.72,
-        0.4
-       ],
-       "r": [
-        0.3,
-        0.46
-       ],
-       "soft": 1.4
-      }
-     ],
-     "sat": 0.52,
-     "tint": [
-      0.86,
-      0.98,
-      1.18
-     ],
-     "gamma": 1.1
-    }
-   },
-   "layers": [],
-   "voice": [
-    "02.08"
-   ],
-   "note": "Holds through the 1.2 s pause; the chapter ends on the empty room.",
-   "see": "Her window from inside at dawn: the cold light coming in over the empty desk.",
-   "line": "02.08"
-  },
-  {
    "id": "v2-03-01",
    "start": 89.7917,
    "start_tc": "1:29.79",
@@ -1736,33 +1879,24 @@
     "kind": "page",
     "image": "out/stages/evidence_table/color_page.png",
     "move": {
-     "push": 2.0
+     "push": 3.5
     },
     "zoom": [
-     1.004,
-     1.02408
+     1.55,
+     1.60425
     ],
     "c0": [
-     0.5,
-     0.5
+     0.48,
+     0.42
     ],
     "c1": [
-     0.5,
-     0.5
+     0.48,
+     0.42
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": 3,
-     "dolly": 5,
-     "hold": [
-      0.5,
-      0.5
-     ]
-    },
-    "depth": "out/stages/evidence_table/page.depth.json",
     "pins": "out/stages/evidence_table/color_page.corners.json",
     "tex": {
      "gfx": "records",
@@ -1770,23 +1904,23 @@
      "page": "gfx/records.html"
     },
     "tone": {
-     "ev": -0.5,
-     "out": -1.9,
+     "ev": -0.4,
+     "out": -1.6,
      "pools": [
       {
        "xy": [
-        0.48,
-        0.34
+        0.5,
+        0.42
        ],
        "r": [
-        0.3,
-        0.26
+        0.42,
+        0.42
        ],
        "soft": 1.5
       }
      ],
-     "sat": 0.75,
-     "gamma": 1.4
+     "sat": 0.8,
+     "gamma": 1.35
     }
    },
    "layers": [],
@@ -1974,57 +2108,57 @@
    "start": 105.4167,
    "start_tc": "1:45.41",
    "start_frame": 2530,
-   "frames": 61,
-   "duration": 2.5417,
+   "frames": 69,
+   "duration": 2.875,
    "source": {
     "kind": "clip",
-    "clip": "out/film/clips/watershed_river.mp4",
+    "clip": "out/film/clips/watershed_river_dry.mp4",
     "in": 0.0,
     "step": 1,
     "look": "film",
     "tone": {
-     "ev": -0.8,
-     "out": -1.0,
+     "ev": -0.7,
+     "out": -0.6,
      "pools": [
       {
        "xy": [
-        0.5,
-        0.5
+        0.56,
+        0.45
        ],
        "r": [
-        0.36,
-        0.5
+        0.5,
+        0.55
        ],
-       "soft": 1.3
+       "soft": 1.4
       }
      ],
-     "sat": 0.45,
+     "sat": 0.8,
      "tint": [
-      0.82,
-      0.97,
-      1.2
+      0.96,
+      0.99,
+      1.05
      ],
-     "gamma": 1.15
+     "gamma": 1.1
     }
    },
    "layers": [],
    "voice": [
     "03.02"
    ],
-   "see": "A wide river at sunset seen from the air, pink sky on blue water (from the film Watershed by Leonxlnx, at the author's wish).",
+   "see": "A wide river at sunset seen from the air, pink sky on blue water, the hills dry (from the film Watershed by Leonxlnx, at the author's wish).",
    "line": "03.02"
   },
   {
    "id": "v2-03-06",
-   "start": 107.9583,
-   "start_tc": "1:47.95",
-   "start_frame": 2591,
-   "frames": 57,
-   "duration": 2.375,
+   "start": 108.2917,
+   "start_tc": "1:48.29",
+   "start_frame": 2599,
+   "frames": 49,
+   "duration": 2.0417,
    "source": {
     "kind": "clip",
     "clip": "out/gfx3/v2-03-06.mp4",
-    "in": 0.0,
+    "in": 0.33333,
     "step": 1,
     "look": "none",
     "tone": {
@@ -2073,36 +2207,25 @@
     "kind": "plate",
     "image": "out/stages/house_exterior/color_wide_amber0.png",
     "move": {
-     "push": 2.0
+     "push": 4.5,
+     "drift": -0.8
     },
     "zoom": [
-     1.004,
-     1.02408
+     1.12,
+     1.1704
     ],
     "c0": [
-     0.5,
-     0.5
+     0.50357,
+     0.505
     ],
     "c1": [
-     0.5,
-     0.5
+     0.49643,
+     0.505
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": 0.5,
-     "dolly": 2.5,
-     "hold": [
-      0.42,
-      0.62
-     ],
-     "near": 12,
-     "wires": 4,
-     "frame": 15.4
-    },
-    "depth": "out/stages/house_exterior/wide_amber0.depth.json",
     "tone": {
      "ev": -0.55,
      "out": -0.8,
@@ -2408,6 +2531,24 @@
        "out/stages/lake_town/color_year_aug_s11.png"
       ]
      ]
+    },
+    "tone": {
+     "ev": 0.0,
+     "out": 0.7,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.52
+       ],
+       "r": [
+        0.42,
+        0.42
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 1.18
     }
    },
    "layers": [],
@@ -2429,33 +2570,24 @@
     "kind": "page",
     "image": "out/stages/evidence_table/color_page.png",
     "move": {
-     "push": 2.0
+     "push": 3.5
     },
     "zoom": [
-     1.004,
-     1.02408
+     1.55,
+     1.60425
     ],
     "c0": [
-     0.5,
-     0.5
+     0.48,
+     0.42
     ],
     "c1": [
-     0.5,
-     0.5
+     0.48,
+     0.42
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": -3,
-     "dolly": 5,
-     "hold": [
-      0.5,
-      0.5
-     ]
-    },
-    "depth": "out/stages/evidence_table/page.depth.json",
     "pins": "out/stages/evidence_table/color_page.corners.json",
     "tex": {
      "gfx": "records",
@@ -2463,23 +2595,23 @@
      "page": "gfx/records.html"
     },
     "tone": {
-     "ev": -0.5,
-     "out": -1.9,
+     "ev": -0.4,
+     "out": -1.6,
      "pools": [
       {
        "xy": [
-        0.48,
-        0.5
+        0.5,
+        0.46
        ],
        "r": [
-        0.3,
-        0.26
+        0.42,
+        0.42
        ],
        "soft": 1.5
       }
      ],
-     "sat": 0.75,
-     "gamma": 1.4
+     "sat": 0.8,
+     "gamma": 1.35
     }
    },
    "layers": [],
@@ -2533,8 +2665,8 @@
      ]
     },
     "tone": {
-     "ev": -0.05,
-     "out": -0.6,
+     "ev": 0.1,
+     "out": 0.1,
      "pools": [
       {
        "xy": [
@@ -2548,8 +2680,8 @@
        "soft": 1.4
       }
      ],
-     "sat": 0.78,
-     "gamma": 1.05
+     "sat": 0.98,
+     "gamma": 1.03
     }
    },
    "layers": [],
@@ -2655,6 +2787,24 @@
        "out/stages/lake_town/color_year_may_s09.png"
       ]
      ]
+    },
+    "tone": {
+     "ev": 0.2,
+     "out": 0.8,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.52
+       ],
+       "r": [
+        0.42,
+        0.42
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 1.12
     }
    },
    "layers": [],
@@ -2674,7 +2824,7 @@
    "duration": 2.9167,
    "source": {
     "kind": "plate",
-    "image": "out/stages/lake_town/color_vigil_night.png",
+    "image": "out/stages/lake_town/color_vigil_night_still.png",
     "move": {
      "push": 4.5,
      "drift": 1.2
@@ -2759,8 +2909,8 @@
      1080
     ],
     "tone": {
-     "ev": 0.15,
-     "out": -0.75,
+     "ev": 0.3,
+     "out": -0.1,
      "pools": [
       {
        "xy": [
@@ -2768,8 +2918,8 @@
         0.62
        ],
        "r": [
-        0.36,
-        0.44
+        0.38,
+        0.46
        ],
        "soft": 1.4
       },
@@ -2783,17 +2933,17 @@
         0.24
        ],
        "soft": 1.5,
-       "ev": 0.1
+       "ev": 0.25
       }
      ],
-     "sat": 0.56,
+     "sat": 0.68,
      "keep": 1.0,
      "tint": [
-      0.975,
-      0.97,
-      1.045
+      0.985,
+      0.98,
+      1.02
      ],
-     "gamma": 1.14
+     "gamma": 1.1
     }
    },
    "layers": [],
@@ -2834,23 +2984,23 @@
      1080
     ],
     "tone": {
-     "ev": -0.4,
-     "out": -1.35,
+     "ev": -0.1,
+     "out": -0.35,
      "pools": [
       {
        "xy": [
         0.43,
-        0.4
+        0.42
        ],
        "r": [
-        0.22,
-        0.4
+        0.3,
+        0.48
        ],
        "soft": 1.6
       }
      ],
-     "sat": 0.82,
-     "gamma": 1.17
+     "sat": 0.98,
+     "gamma": 1.1
     }
    },
    "layers": [],
@@ -2956,36 +3106,25 @@
     "kind": "plate",
     "image": "out/stages/house_exterior/color_wide_amber0.png",
     "move": {
-     "push": 2.0
+     "push": 4.5,
+     "drift": -0.8
     },
     "zoom": [
-     1.004,
-     1.02408
+     1.12,
+     1.1704
     ],
     "c0": [
-     0.5,
-     0.5
+     0.50357,
+     0.505
     ],
     "c1": [
-     0.5,
-     0.5
+     0.49643,
+     0.505
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": 0.5,
-     "dolly": 2.5,
-     "hold": [
-      0.42,
-      0.62
-     ],
-     "near": 12,
-     "wires": 4,
-     "frame": 15.4
-    },
-    "depth": "out/stages/house_exterior/wide_amber0.depth.json",
     "tone": {
      "ev": -0.55,
      "out": -0.8,
@@ -3127,19 +3266,19 @@
     "kind": "plate",
     "image": "out/stages/basement_room/color_phone_low.png",
     "move": {
-     "push": 5.5
+     "push": 7
     },
     "zoom": [
-     1.004,
-     1.05922
+     1.5,
+     1.605
     ],
     "c0": [
-     0.49801,
-     0.50199
+     0.44,
+     0.6
     ],
     "c1": [
-     0.49801,
-     0.50199
+     0.44,
+     0.6
     ],
     "size": [
      1920,
@@ -3946,36 +4085,25 @@
     "kind": "plate",
     "image": "out/stages/house_exterior/color_wide_amber1.png",
     "move": {
-     "push": 2.0
+     "push": 4.5,
+     "drift": -0.8
     },
     "zoom": [
-     1.004,
-     1.02408
+     1.12,
+     1.1704
     ],
     "c0": [
-     0.5,
-     0.5
+     0.50357,
+     0.505
     ],
     "c1": [
-     0.5,
-     0.5
+     0.49643,
+     0.505
     ],
     "size": [
      1920,
      1080
     ],
-    "cam": {
-     "arc": 0.5,
-     "dolly": 2.5,
-     "hold": [
-      0.42,
-      0.62
-     ],
-     "near": 12,
-     "wires": 4,
-     "frame": 15.4
-    },
-    "depth": "out/stages/house_exterior/wide_amber1.depth.json",
     "tone": {
      "ev": -0.55,
      "out": -0.8,
@@ -4863,26 +4991,26 @@
    "start": 262.25,
    "start_tc": "4:22.25",
    "start_frame": 6294,
-   "frames": 56,
-   "duration": 2.3333,
+   "frames": 107,
+   "duration": 4.4583,
    "source": {
     "kind": "plate",
     "image": "out/stages/call_room/color_listen.png",
     "move": {
-     "push": 4.5,
-     "drift": -1.2
+     "push": 7.5,
+     "drift": -1.8
     },
     "zoom": [
-     1.01605,
-     1.06177
+     1.02207,
+     1.09873
     ],
     "c0": [
-     0.5079,
-     0.4921
+     0.5108,
+     0.4892
     ],
     "c1": [
-     0.49609,
-     0.4921
+     0.49319,
+     0.4892
     ],
     "size": [
      1920,
@@ -4895,94 +5023,12 @@
    },
    "layers": [],
    "voice": [
-    "07.03"
+    "07.03",
+    "07.04"
    ],
    "note": "No call window, no interface (V2: 'No invented ... FBI interface').",
    "see": "Agents leaning in at the laptop, one by the blinds; the laptop face a plain soft glow.",
    "line": "07.03"
-  },
-  {
-   "id": "v2-07-06",
-   "start": 264.5833,
-   "start_tc": "4:24.58",
-   "start_frame": 6350,
-   "frames": 51,
-   "duration": 2.125,
-   "source": {
-    "kind": "plate",
-    "image": "out/stages/basement_room/color_call_wide.png",
-    "move": {
-     "push": 5,
-     "drift": 1.3
-    },
-    "zoom": [
-     1.01705,
-     1.0679
-    ],
-    "c0": [
-     0.49411,
-     0.4945
-    ],
-    "c1": [
-     0.50689,
-     0.4945
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "tone": {
-     "ev": 0.85,
-     "out": -0.75,
-     "pools": [
-      {
-       "xy": [
-        0.46,
-        0.68
-       ],
-       "r": [
-        0.24,
-        0.26
-       ],
-       "soft": 1.7,
-       "ev": 0.25
-      },
-      {
-       "xy": [
-        0.537,
-        0.257
-       ],
-       "r": [
-        0.135,
-        0.1
-       ],
-       "soft": 1.3,
-       "ev": -2.2,
-       "to": {
-        "xy": [
-         0.525,
-         0.243
-        ]
-       }
-      }
-     ],
-     "sat": 0.75,
-     "keep": 1.0,
-     "sig": 0.0,
-     "tint": [
-      0.72,
-      0.86,
-      1.36
-     ],
-     "gamma": 1.36
-    }
-   },
-   "layers": [],
-   "voice": [
-    "07.04"
-   ],
-   "see": "Wider on her end: the small figure on the floor, bowed over the phone, the bare room around her.",
-   "line": "07.04"
   },
   {
    "id": "v2-07-07",
@@ -5145,7 +5191,7 @@
    "duration": 5.0833,
    "source": {
     "kind": "plate",
-    "image": "out/stages/call_room/color_over.png",
+    "image": "out/stages/call_room/line/over_00.png",
     "move": {
      "push": 6,
      "drift": -1.0
@@ -5166,6 +5212,203 @@
      1920,
      1080
     ],
+    "play": {
+     "keys": [
+      [
+       0.0,
+       "out/stages/call_room/line/over_00.png"
+      ],
+      [
+       0.0417,
+       "out/stages/call_room/line/over_01.png"
+      ],
+      [
+       0.0833,
+       "out/stages/call_room/line/over_02.png"
+      ],
+      [
+       0.125,
+       "out/stages/call_room/line/over_03.png"
+      ],
+      [
+       0.1667,
+       "out/stages/call_room/line/over_04.png"
+      ],
+      [
+       0.2083,
+       "out/stages/call_room/line/over_05.png"
+      ],
+      [
+       0.25,
+       "out/stages/call_room/line/over_06.png"
+      ],
+      [
+       0.2917,
+       "out/stages/call_room/line/over_07.png"
+      ],
+      [
+       0.3333,
+       "out/stages/call_room/line/over_08.png"
+      ],
+      [
+       0.375,
+       "out/stages/call_room/line/over_09.png"
+      ],
+      [
+       0.4167,
+       "out/stages/call_room/line/over_10.png"
+      ],
+      [
+       0.4583,
+       "out/stages/call_room/line/over_11.png"
+      ],
+      [
+       0.5,
+       "out/stages/call_room/line/over_12.png"
+      ],
+      [
+       0.5417,
+       "out/stages/call_room/line/over_13.png"
+      ],
+      [
+       0.5833,
+       "out/stages/call_room/line/over_14.png"
+      ],
+      [
+       0.625,
+       "out/stages/call_room/line/over_15.png"
+      ],
+      [
+       0.6667,
+       "out/stages/call_room/line/over_16.png"
+      ],
+      [
+       0.7083,
+       "out/stages/call_room/line/over_17.png"
+      ],
+      [
+       0.75,
+       "out/stages/call_room/line/over_18.png"
+      ],
+      [
+       0.7917,
+       "out/stages/call_room/line/over_19.png"
+      ],
+      [
+       0.8333,
+       "out/stages/call_room/line/over_20.png"
+      ],
+      [
+       0.875,
+       "out/stages/call_room/line/over_21.png"
+      ],
+      [
+       0.9167,
+       "out/stages/call_room/line/over_22.png"
+      ],
+      [
+       0.9583,
+       "out/stages/call_room/line/over_23.png"
+      ],
+      [
+       1.0,
+       "out/stages/call_room/line/over_24.png"
+      ],
+      [
+       1.0417,
+       "out/stages/call_room/line/over_25.png"
+      ],
+      [
+       1.0833,
+       "out/stages/call_room/line/over_26.png"
+      ],
+      [
+       1.125,
+       "out/stages/call_room/line/over_27.png"
+      ],
+      [
+       1.1667,
+       "out/stages/call_room/line/over_28.png"
+      ],
+      [
+       1.2083,
+       "out/stages/call_room/line/over_29.png"
+      ],
+      [
+       1.25,
+       "out/stages/call_room/line/over_30.png"
+      ],
+      [
+       1.2917,
+       "out/stages/call_room/line/over_31.png"
+      ],
+      [
+       1.3333,
+       "out/stages/call_room/line/over_32.png"
+      ],
+      [
+       1.375,
+       "out/stages/call_room/line/over_33.png"
+      ],
+      [
+       1.4167,
+       "out/stages/call_room/line/over_34.png"
+      ],
+      [
+       1.4583,
+       "out/stages/call_room/line/over_35.png"
+      ],
+      [
+       1.5,
+       "out/stages/call_room/line/over_36.png"
+      ],
+      [
+       1.5417,
+       "out/stages/call_room/line/over_37.png"
+      ],
+      [
+       1.5833,
+       "out/stages/call_room/line/over_38.png"
+      ],
+      [
+       1.625,
+       "out/stages/call_room/line/over_39.png"
+      ],
+      [
+       1.6667,
+       "out/stages/call_room/line/over_40.png"
+      ],
+      [
+       1.7083,
+       "out/stages/call_room/line/over_41.png"
+      ],
+      [
+       1.75,
+       "out/stages/call_room/line/over_42.png"
+      ],
+      [
+       1.7917,
+       "out/stages/call_room/line/over_43.png"
+      ],
+      [
+       1.8333,
+       "out/stages/call_room/line/over_44.png"
+      ],
+      [
+       1.875,
+       "out/stages/call_room/line/over_45.png"
+      ],
+      [
+       1.9167,
+       "out/stages/call_room/line/over_46.png"
+      ],
+      [
+       1.9583,
+       "out/stages/call_room/line/over_47.png"
+      ]
+     ],
+     "loop": 2.0
+    },
     "tone": {
      "ev": -0.1,
      "out": -1.45,
@@ -5579,7 +5822,25 @@
      ],
      "depth": 6
     },
-    "depth": "out/stages/house_exterior/door_afternoon.depth.json"
+    "depth": "out/stages/house_exterior/door_afternoon.depth.json",
+    "tone": {
+     "ev": 0.0,
+     "out": 0.6,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.55
+       ],
+       "r": [
+        0.42,
+        0.42
+       ],
+       "soft": 1.4
+      }
+     ],
+     "sat": 0.95
+    }
    },
    "layers": [],
    "voice": [
@@ -5695,51 +5956,62 @@
    "duration": 3.875,
    "source": {
     "kind": "plate",
-    "image": "out/stages/safe_room/color_night.png",
+    "image": "out/stages/safe_room/color_night_care.png",
     "move": {
      "push": 4.5,
      "drift": 0.8
     },
     "zoom": [
-     1.01203,
-     1.05757
+     1.72,
+     1.7974
     ],
     "c0": [
-     0.49605,
-     0.5
+     0.60967,
+     0.49
     ],
     "c1": [
-     0.50395,
-     0.5
+     0.61433,
+     0.49
     ],
     "size": [
      1920,
      1080
     ],
     "tone": {
-     "ev": 0.15,
-     "out": -0.3,
+     "ev": 0.75,
+     "out": 0.6,
      "pools": [
       {
        "xy": [
-        0.62,
-        0.52
-       ],
-       "r": [
-        0.34,
+        0.45,
         0.5
        ],
-       "soft": 1.6,
-       "ev": 0.1
+       "r": [
+        0.55,
+        0.55
+       ],
+       "soft": 1.6
+      },
+      {
+       "xy": [
+        0.51,
+        0.46
+       ],
+       "r": [
+        0.24,
+        0.28
+       ],
+       "soft": 1.8,
+       "ev": -0.25
       }
      ],
      "sat": 0.8,
      "tint": [
-      0.98,
-      1.0,
-      1.08
+      1.03,
+      0.99,
+      0.985
      ],
-     "gamma": 0.88
+     "gamma": 0.78
     }
    },
    "layers": [],
@@ -5942,18 +6214,86 @@
    "frames": 95,
    "duration": 3.9583,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/desert_road/color_late_stop_dark.png",
+    "move": {
+     "push": 5,
+     "drift": 1.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.01404,
+     1.06474
     ],
-    "missing": "no frame for desert_road/late_stop",
-    "slate": "v2-08-08"
+    "c0": [
+     0.49507,
+     0.5
+    ],
+    "c1": [
+     0.50493,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "play": {
+     "base": "out/stages/desert_road/color_late_stop_dark.png",
+     "pulse": [
+      {
+       "every": 1.5,
+       "first": 0.1,
+       "up": 0.12,
+       "len": 0.12,
+       "down": 0.42,
+       "image": "out/stages/desert_road/color_late_stop_dark_red.png"
+      },
+      {
+       "every": 1.5,
+       "first": 0.85,
+       "up": 0.12,
+       "len": 0.12,
+       "down": 0.42,
+       "image": "out/stages/desert_road/color_late_stop_dark_blue.png"
+      }
+     ]
+    },
+    "tone": {
+     "ev": 0.7,
+     "out": 0.25,
+     "pools": [
+      {
+       "xy": [
+        0.5,
+        0.3
+       ],
+       "r": [
+        1.1,
+        0.075
+       ],
+       "soft": 1.5,
+       "ev": 0.65
+      },
+      {
+       "xy": [
+        0.79,
+        0.4
+       ],
+       "r": [
+        0.1,
+        0.085
+       ],
+       "soft": 1.4,
+       "ev": 0.75
+      }
+     ],
+     "sat": 0.86,
+     "tint": [
+      0.98,
+      1.0,
+      1.03
+     ],
+     "gamma": 1.0
+    }
    },
    "layers": [],
    "voice": [
@@ -6785,8 +7125,5 @@
    "file": "audio/vo/scratch/v2/09_04.wav"
   }
  ],
- "warnings": [
-  "v2-08-08: 3 light state(s) not there yet (out/stages/desert_road/color_late_stop.png): the plain plate stands in",
-  "v2-08-08: MISSING no frame for desert_road/late_stop (a dark slate with its id)"
- ]
+ "warnings": []
 }
