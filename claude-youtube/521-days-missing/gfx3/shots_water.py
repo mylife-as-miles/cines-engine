@@ -53,6 +53,7 @@ def make(shot, g, dur):
     def draw(fbo, t, j):
         cam = Camera(at(t), dist(t), head(t), pitch(t), 41, roll(t), near=.02, far=9.); asp = g.w / g.h; M = cam.mat(asp, j); p, R = phone(t); k[0] += 1
         flick = 1 - .5 * ss(TL, TL + .03, t) + .35 * ss(TL + .08, TL + .11, t); lit = max(0., flick * (1 - ss(TL + .16, TL + .42, t)) - .25 * (abs(t - .9) < .03))
+        put(pv, "dead", ss(TL + .16, TL + .42, t)); put(pv, "thin", .94 * ss(TL + .16, TL + .60, t)); put(pv, "deep", ss(TL + .22, dur + .06, t))      # its light is out: black glass, the silt thins, the dark closes in
         for pr in (pv, pd):
             put(pr, "T", t); put(pr, "cam", tuple(M.T.astype("f4").flatten())); put(pr, "eye", tuple(cam.eye))
         put(pv, "inv", tuple(np.linalg.inv(M).T.astype("f4").flatten())); put(pv, "ph", tuple(p)); put(pv, "rot", tuple(R.T.astype("f4").flatten())); put(pv, "lit", (1, .3, .03, lit))
@@ -63,4 +64,7 @@ def make(shot, g, dur):
         A[NB:, :3] = m0 + mv * t; A[NB:, 3] = mr; A[NB:, 4:] = np.stack([np.ones(NM), np.full(NM, .8), np.full(NM, 2.2), np.zeros(NM)], 1); buf.write(A.tobytes())
         put(pd, "right", tuple(cam.r)); put(pd, "up", tuple(cam.u)); put(pd, "px", 2 / (cam.lens * g.h)); put(pd, "foc", float(np.linalg.norm(p - cam.eye)))
         c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; fbo.depth_mask = False; vd.render(moderngl.TRIANGLE_STRIP, 4, instances=NB + NM); fbo.depth_mask = True; c.disable(moderngl.BLEND)
-    return lambda t, sub: dict(hdr=g.frame(draw, t, sub, .4), finish=dict(exposure=1.12, glow=.13))
+    def f(t, sub):
+        k[0] = round(t * FPS) * sub                                        # the noise's own count: the same in a part of the shot as in the whole of it
+        return dict(hdr=g.frame(draw, t, sub, .4), finish=dict(exposure=1.12, glow=.13))
+    return f

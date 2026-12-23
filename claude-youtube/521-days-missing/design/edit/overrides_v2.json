@@ -139,7 +139,7 @@
   "z": 1.32,
   "c": [
    0.385,
-   0.405
+   0.397
   ],
   "move": {
    "push": 4,
@@ -201,7 +201,8 @@
   "gfx": null,
   "mode": null,
   "move": null,
-  "plan": null
+  "plan": null,
+  "in": 2.25
  },
  "v2-03-04": {
   "kind": "clip",
@@ -565,7 +566,7 @@
   "reveal": {
    "file": "out/stages/call_room/color_desk_phone_lit.png",
    "wipe": false,
-   "at": "06.05+4.95",
+   "at": "06.05t+2.69",
    "dur": 0.1
   }
  },
@@ -574,7 +575,7 @@
   "reveal": {
    "file": "out/stages/call_room/color_speaker_graded.png",
    "wipe": false,
-   "at": "06.05@0.7513",
+   "at": "06.05t+5.78",
    "dur": 0.3,
    "instead": true
   }
@@ -611,27 +612,13 @@
   "drop": true
  },
  "v2-08-03": {
-  "play": {
-   "base": "out/stages/desert_road/color_late_response.png",
-   "pulse": [
-    {
-     "file": "out/stages/desert_road/color_late_response_red.png",
-     "every": 1.5,
-     "first": 0.15,
-     "up": 0.12,
-     "len": 0.12,
-     "down": 0.42
-    },
-    {
-     "file": "out/stages/desert_road/color_late_response_blue.png",
-     "every": 1.5,
-     "first": 0.9,
-     "up": 0.12,
-     "len": 0.12,
-     "down": 0.42
-    }
-   ]
-  }
+  "kind": "clip",
+  "clip": "out/footage/v2-08-03.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  },
  "v2-08-05": {
   "play": {
@@ -654,7 +641,15 @@
      "down": 0.42
     }
    ]
-  }
+  },
+  "move": {
+   "push": 5,
+   "drift": 1.0
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
  },
  "v2-08-07": {
   "play": {
@@ -773,14 +768,13 @@
   ]
  },
  "v2-06-08": {
-  "move": {
-   "push": 4.5,
-   "drift": 1.2
-  },
-  "c": [
-   0.5,
-   0.45
-  ]
+  "kind": "clip",
+  "clip": "out/footage/v2-06-08.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  },
  "v2-07-05": {
   "move": {
@@ -826,10 +820,10 @@
   "z": 1.05,
   "move": {
    "push": 6,
-   "drift": -1.2
+   "drift": -0.4
   },
   "c": [
-   0.47,
+   0.488,
    0.48
   ]
  },
@@ -957,6 +951,104 @@
   "c": [
    0.47,
    0.42
+  ]
+ },
+ "v2-02-07": {
+  "move": {
+   "push": 5,
+   "drift": -0.8
+  },
+  "c": [
+   0.48,
+   0.5
+  ]
+ },
+ "v2-08-06": {
+  "move": {
+   "push": 4.5,
+   "drift": 0.8
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
+ },
+ "v2-06-07": {
+  "move": {
+   "push": 5,
+   "drift": -0.8
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
+ },
+ "v2-06-03": {
+  "move": {
+   "push": 4.5,
+   "drift": 0.8
+  },
+  "c": [
+   0.5,
+   0.5
+  ]
+ },
+ "v2-03-02b": {
+  "kind": "clip",
+  "clip": "out/footage/v2-03-02b.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-06b": {
+  "kind": "clip",
+  "clip": "out/footage/v2-06-06b.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-01b": {
+  "kind": "clip",
+  "clip": "out/footage/v2-08-01b.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-03c": {
+  "kind": "clip",
+  "clip": "out/footage/v2-08-03c.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-07a": {
+  "move": {
+   "push": 4.5,
+   "drift": 1.2
+  },
+  "c": [
+   0.5,
+   0.45
+  ]
+ },
+ "v2-08-01c": {
+  "play": [
+   {
+    "at": "08.01r+4.1",
+    "file": "out/stages/gamer_room/color_table_dark.png"
+   },
+   {
+    "at": "08.01r+4.28",
+    "file": "out/stages/gamer_room/color_table.png"
+   }
   ]
  }
 }

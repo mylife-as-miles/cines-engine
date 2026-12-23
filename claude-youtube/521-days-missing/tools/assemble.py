@@ -1179,7 +1179,8 @@ def join_cmd(cut, P, a, review=False):
     elif not a.silent:
         vo = narration(edl, P)
         aud = ["-i", vo]
-    vf ="scale=1280:720:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt709,setsar=1,format=yuv420p" if review else "setsar=1,format=yuv420p"
+    import finish_lut                                      # the finishing curve (design/edit/finish.cube): lifts only what is already bright
+    vf = finish_lut.FILTER_REVIEW if review else finish_lut.FILTER
     q = ["-crf", "21", "-maxrate", "5M", "-preset", "veryfast"] if review else ["-crf", "16", "-maxrate", "24M", "-preset", "medium"]
     amap = ["-map", "0:v", "-map", "1:a", *acodec] if aud else ["-an"]
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *aud, "-vf", vf, *amap, "-fps_mode", "passthrough",

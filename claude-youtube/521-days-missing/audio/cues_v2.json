@@ -1,6 +1,6 @@
 {
  "film": "521 Days Missing",
- "about": "The V2 script's sound (design/script/v2, design/SHOTPLAN_V2.md 'Sound the picture needs'). Same language and levels as cues.json. One air for each stretch of story, not one per shot. The places that the film comes to for the first time have their own quiet air (22 Dec 2026): her house in August, under snow and at the first light of May; the car at night; the freighter of the crew; the hospital room. No call, message, siren, drone or door sounds, and nothing from the real game.",
+ "about": "The V2 script's sound (design/script/v2, design/SHOTPLAN_V2.md 'Sound the picture needs'). Same language and levels as cues.json. One air for each stretch of story, not one per shot. The places that the film comes to for the first time have their own quiet air (22 Dec 2026): her house in August, under snow and at the first light of May; the car at night; the freighter of the crew; the hospital room. With the real people's voices (23 Dec 2026) came four places of their own: the tree behind the girl's mother, the kitchen of the other player's mother, the laptop, the two lamps. Their recordings bring their own room, so the air under them is almost nothing, and no effect is ever laid on them. No call, message, siren or door sounds, and nothing from the real game.",
  "mix": {
   "narration_lufs": -18.0,
   "score_gain_db": 4.5,
@@ -8,7 +8,7 @@
   "duck_down_s": 0.35,
   "duck_up_s": 0.5,
   "lookahead_s": 0.25,
-  "merge_gap_s": 0.6,
+  "merge_gap_s": 0.65,
   "bed_duck_db": 3.0,
   "bed_xfade_s": 0.4,
   "loop_xfade_s": 2.0,
@@ -18,7 +18,7 @@
   "tp_max_aac": -1.5,
   "end_fade_s": 0.0,
   "note": "The last film's accepted levels were the start (score +8.5 dB, ducked 16.5 dB, 0.8 s down, 1.2 s up); from 22 Dec 2026 the music is heard in the pauses, see note_v2. Beds 3 dB under the voice; no digital silence anywhere. The film ends on the last note's own decay, so no end fade.",
-  "note_v2": "22 Dec 2026: measured on the film that the author gave as the model: music 2 to 3 dB under or over the voice in the pauses, about 15 dB under it between words. Here: about 6 dB under the voice in a pause of 0.6 s or more, about 15 dB under it while someone speaks; shorter pauses do not move it."
+  "note_v2": "22 Dec 2026: measured on the film that the author gave as the model: music 2 to 3 dB under or over the voice in the pauses, about 15 dB under it between words. Here: about 6 dB under the voice in a pause of 0.6 s or more, about 15 dB under it while someone speaks; shorter pauses do not move it. 23 Dec 2026: 0.65 s, so that the 0.6 s between a real voice and the narrator stays one breath too."
  },
  "bed_mode": "script",
  "stage_beds": {
@@ -85,11 +85,67 @@
   {
    "id": "B03",
    "from": "02.05",
-   "to": "v2-02-12",
+   "to": "v2-02-11b",
    "sound": "amb_lake_dusk",
    "lufs": -43,
    "xfade": 0.8,
    "why": "first light over the lake town"
+  },
+  {
+   "id": "B03t",
+   "from": "v2-02-11b",
+   "to": "v2-02-11c",
+   "sound": "amb_tree_wind",
+   "lufs": -44,
+   "xfade": 0.5,
+   "why": "her mother, filmed in front of a tree: a light wind in the leaves"
+  },
+  {
+   "id": "B03i",
+   "from": "v2-02-11c",
+   "to": "v2-02-11d",
+   "sound": "amb_house_night",
+   "lufs": -46,
+   "xfade": 0.5,
+   "why": "the girl's room at dusk, while her mother's voice goes on"
+  },
+  {
+   "id": "B03w",
+   "from": "v2-02-11c",
+   "to": "v2-02-11d",
+   "sound": "amb_tree_wind",
+   "lufs": -50,
+   "lp": 900,
+   "xfade": 0.5,
+   "why": "the same wind from outside the window, so that the voice keeps its place"
+  },
+  {
+   "id": "B03u",
+   "from": "v2-02-11d",
+   "to": "v2-02-11e",
+   "sound": "amb_tree_wind",
+   "lufs": -44,
+   "xfade": 0.5,
+   "why": "the tree again"
+  },
+  {
+   "id": "B03j",
+   "from": "v2-02-11e",
+   "to": "v2-02-12",
+   "sound": "amb_house_night",
+   "lufs": -46,
+   "xfade": 0.5,
+   "why": "the cable on her desk"
+  },
+  {
+   "id": "B03x",
+   "from": "v2-02-11e",
+   "to": "v2-02-12",
+   "sound": "amb_tree_wind",
+   "lufs": -50,
+   "lp": 900,
+   "xfade": 0.5,
+   "why": "the wind outside, as before"
   },
   {
    "id": "B03c",
@@ -110,13 +166,22 @@
    "why": "her window at first light"
   },
   {
-   "id": "B04",
+   "id": "B04d",
    "from": "03.01",
+   "to": "v2-03-03",
+   "sound": "amb_office_night",
+   "lufs": -45,
+   "xfade": 0.5,
+   "why": "the evidence desk: the release, then the two photographs on the same desk, in one air"
+  },
+  {
+   "id": "B04",
+   "from": "v2-03-03",
    "to": "v2-03-05",
    "sound": "amb_desert_wind",
    "lufs": -43,
-   "xfade": 0.8,
-   "why": "the high desert"
+   "xfade": 0.5,
+   "why": "over the high desert at night"
   },
   {
    "id": "B04r",
@@ -212,15 +277,15 @@
   {
    "id": "B08b",
    "from": "05.04",
-   "to": "v2-05-08",
+   "to": "v2-05-08b",
    "sound": "amb_basement_hum",
    "lufs": -44,
    "xfade": 0.3,
-   "why": "the basement: she is online"
+   "why": "the basement: she is online; the laptop too (real footage, in the same air)"
   },
   {
    "id": "B09h",
-   "from": "v2-05-08",
+   "from": "v2-05-08b",
    "to": "v2-05-13",
    "sound": "amb_hull",
    "lufs": -43,
@@ -239,19 +304,37 @@
   {
    "id": "B09",
    "from": "06.01",
-   "to": "06.05",
+   "to": "v2-06-07b",
    "sound": "amb_bedroom_fan",
    "lufs": -45,
    "xfade": 0.8,
    "why": "the other family's house"
   },
   {
+   "id": "B09k",
+   "from": "v2-06-07b",
+   "to": "v2-06-08",
+   "sound": "amb_kitchen_day",
+   "lufs": -50,
+   "xfade": 0.5,
+   "why": "the other player's mother in her own kitchen, by day: her recording brings its room, so almost nothing"
+  },
+  {
+   "id": "B09b",
+   "from": "v2-06-08",
+   "to": "v2-06-09",
+   "sound": "amb_bedroom_fan",
+   "lufs": -45,
+   "xfade": 0.5,
+   "why": "the phone at her ear, in the film's own house again"
+  },
+  {
    "id": "B10",
-   "from": "06.05",
+   "from": "v2-06-09",
    "to": "v2-07-02",
    "sound": "amb_meeting_room",
    "lufs": -44,
-   "xfade": 0.8,
+   "xfade": 0.4,
    "why": "the tip reaches the FBI"
   },
   {
@@ -275,20 +358,47 @@
   {
    "id": "B13",
    "from": "v2-08-03",
+   "to": "v2-08-03b",
+   "sound": "amb_desert_wind",
+   "lufs": -42,
+   "xfade": 0.5,
+   "why": "Oregon, that evening: the road"
+  },
+  {
+   "id": "B13k",
+   "from": "v2-08-03b",
+   "to": "v2-08-04",
+   "sound": "amb_kitchen_day",
+   "lufs": -50,
+   "xfade": 0.5,
+   "why": "the same mother in her kitchen"
+  },
+  {
+   "id": "B13d",
+   "from": "v2-08-04",
    "to": "v2-08-06",
    "sound": "amb_desert_wind",
    "lufs": -42,
-   "xfade": 0.8,
-   "why": "Oregon, that evening"
+   "xfade": 0.6,
+   "why": "the open front door, still under her last words, and the drive away"
   },
   {
    "id": "B13h",
    "from": "v2-08-06",
-   "to": "v2-08-07",
+   "to": "v2-08-06b",
    "sound": "amb_hospital_night",
    "lufs": -45,
    "xfade": 0.4,
    "why": "the hospital room"
+  },
+  {
+   "id": "B13l",
+   "from": "v2-08-06b",
+   "to": "v2-08-07",
+   "sound": "amb_hull",
+   "lufs": -47,
+   "xfade": 0.5,
+   "why": "the two lamps side by side, under the other player's own voice: the freighter, very low"
   },
   {
    "id": "B13b",
@@ -322,10 +432,13 @@
   {
    "id": "E08",
    "chapter": "08",
-   "sound": "sfx_gravel_arrive",
-   "at": "08.02@0.15",
+   "sound": "sfx_car_pass",
+   "at": "v2-08-03",
+   "from": 2.3,
+   "to": "v2-08-03b",
+   "out_s": 0.8,
    "peak_db": -30,
-   "why": "officers arriving at the house: tyres on gravel, far off; not a raid"
+   "why": "two patrol cars, already past us, on their way along the highway: low tyres and an engine going away, over before the mother speaks; no siren, not a raid"
   }
  ],
  "silences": [],

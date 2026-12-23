@@ -6,7 +6,7 @@
 A whole shot is rendered in pieces of 12 frames, kept in out/gfx3/.parts. If the job is stopped, run the same command again: it goes on after
 the last whole piece. Pieces are thrown away as soon as the shot's own code or shaders have changed.
 """
-import argparse, hashlib, json, shutil, subprocess, sys, time
+import argparse, hashlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cv2
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("shot"); ap.add_argument("--still"); ap.add_argument("--size", default="1920x1080")
     ap.add_argument("--sub", type=int, default=6); ap.add_argument("--from", dest="a", type=int, default=0); ap.add_argument("--to", dest="b", type=int)
     ap.add_argument("--out"); a = ap.parse_args(); w, h = map(int, a.size.split("x"))
-    try: open("/proc/self/autogroup", "w").write("0" if MODULES[a.shot] in ("shots_page", "shots_night") else "3")     # the rooms render first (where the kernel groups jobs by session, `nice` alone
+    try: open("/proc/self/autogroup", "w").write(os.environ.get("GFX_AG") or ("0" if MODULES[a.shot] in ("shots_page", "shots_night") else "3"))     # the rooms render first (where the kernel groups jobs by session, `nice` alone
     except OSError: pass                                                                              # does nothing between them); the page shots have the longest line, so they come next
     e = {s["id"]: s for s in json.loads((ROOT / "design/edit/EDL_v2.json").read_text())["shots"]}[a.shot.rstrip("p")]; n = e["frames"]
     t0 = time.time(); g = GL(w, h); shot = __import__(MODULES[a.shot]).make(a.shot, g, n / FPS); sig = signature(a.shot); print(f"ready {time.time() - t0:.1f}s", flush=True)

@@ -4,8 +4,8 @@ each name and the town a solid black bar. A warm key rakes from one side and vio
 
     v2-04-08  the storm: sheets and small lit screens wheel past the lens and settle into a canyon of pages; card A swings
               out of the storm to the front and is read.
-    v2-04-09  the minute: one dive from the whole sheet into the line that says 9:44 p.m., until the letters stand the
-              height of the frame and the ink is a landscape; the focus runs along the line; dusk comes up through the
+    v2-04-09  the minute: one take with the storm (its first frame is the storm's next): the camera goes down the page that
+              stood in front and dives into the line that says 9:44 p.m., until the letters stand the height of the frame and the ink is a landscape; the focus runs along the line; dusk comes up through the
               paper behind the time (lamp gold, rose, blue-violet).
     v2-06-05  the words: on card B each spoken phrase (15-year-old, missing, Utah) lifts off the paper with a real shadow;
               in the last 12 frames the letters of Utah open and the land is seen through them.
@@ -538,12 +538,15 @@ def canyon(seed=2, n=9, y0=-1500., step=820., wall=760., order=None):
     return S, scr
 
 
-def storm(P, shot, dur):
+def storm_world(P, shot, dur):
+    """The storm as a function of time: scene(t), and when its page is read."""
     stranger, online, read, detail = (word(shot, "04.05", k) for k in ("stranger", "online", "read", "detail"))
     slots, scr = canyon(); rng = np.random.default_rng(8); zc = 120.
     ey = Track((0, -3900.), (1.2, -2300.), (read, -1250.), (dur, -1060.))            # the camera flies in, brakes, then pushes
     roll = Track((0, -16.), (1.0, -7.), (read, 1.5), (dur, 0.)); fov = Track((0, 50.), (read, 40.), (dur, 38.))
-    eye = lambda t: np.array([0., ey(t), zc + 40 * math.sin(t * 1.1)])
+    # on "in detail" it begins to go down the page and a little faster towards it; v2-04-09 takes this move over at the speed it has here
+    down = lambda t: 160. * cl((t - 3.2) / (dur - 3.2), 0, 1e9) ** 2.2; on_ = lambda t: 110. * cl((t - 3.4) / (dur - 3.4), 0, 1e9) ** 2.5
+    eye = lambda t: np.array([0., ey(t) + on_(t), zc + 40 * math.sin(t * 1.1) - down(t)])
     # every sheet's own flight: an onset, a fastest moment, an arrival; it wheels about the camera's axis on the way
     F = []
     for sl in slots:
@@ -590,15 +593,38 @@ def storm(P, shot, dur):
         for sh in sheets[:-1]: sh["dim"] *= dk
         return dict(cam=cam, sheets=sheets, dof=(fz, K), bg=((.004, .004, .012), (.016, .012, .045), (.06, .03, .06)),
                     light=dict(keyD=(-.45, -.55, .70), keyC=(2.0, 1.55, 1.0), fillD=(.85, -.20, .45), fillC=(.32, .38, 1.25), amb=(.03, .03, .055)))
+    return scene, read
+
+
+STORM_FINISH = dict(exposure=1.0, glow=.15, vig=.28, grain=.010)
+
+
+def storm(P, shot, dur):
+    scene, read = storm_world(P, shot, dur)
 
     def f(t, sub):
         fast = 1 - ss(read - .2, read + .6, t)
-        return {"hdr": shoot(P, scene, t, sub, fast), "finish": dict(exposure=1.0, glow=.15, vig=.28, grain=.010)}
+        return {"hdr": shoot(P, scene, t, sub, fast), "finish": STORM_FINISH}
     return f
 
 
 # ---- v2-04-09: the minute -----------------------------------------------------------------------------------------------
-def minute_dive(P, shot, dur):
+class Moved:
+    """A camera given in a sheet's own space, standing where that sheet (model M, no scale) stands in the world."""
+    def __init__(s, c, M):
+        R = M[:3, :3]; s.f, s.r, s.u = R @ c.f, R @ c.r, R @ c.u; s.at, s.eye = R @ c.at + M[:3, 3], R @ c.eye + M[:3, 3]
+        s.dist, s.lens, s.near, s.far = c.dist, c.lens, c.near, c.far
+    mat = Camera.mat
+
+
+def joined(t0, v0, slope, *keys):
+    """A Track that leaves its first key at a given speed (v0 per s) and goes through its second at another (slope): one move handed over to the next."""
+    T = Track((0, t0), *keys); T.m[0], T.m[1] = np.atleast_1d(v0), np.atleast_1d(slope); return T
+
+
+def minute_dive(P, shot, dur, before="v2-04-08"):
+    """One take with the storm before it: the first frame is the storm's next one (its world, its camera, its speed, its light). On "right
+    down to the minute" the camera goes down the page that stood in front and into the line that says 9:44 p.m.; the canyon goes dark behind."""
     C = P.card("A"); it = next(i for i in C["items"] if i.get("mark") == "9:44 p.m."); x0, y0, w = it["x"], it["y"], it["w"]
     box = (x0 - 36, y0 - 36, 290, 52); patch = (x0 - 4, y0 - 23.5, w + 8, 33.0)
     sd = bake_close(P.L, "A", box, 32); S = 32
@@ -607,38 +633,51 @@ def minute_dive(P, shot, dur):
     xm = float(xs[gap].mean()) if gap.any() else x0 + w * .55
     cu = P.closeup("A", box, 32, patch, steps=((patch[0], xm, .11), (xm, patch[0] + patch[2], .17)))
     minute, texted, good, end = (word(shot, "04.05", k) for k in ("minute", "texted", "goodnight", "end"))
-    at = Track((0, (450., -430., 0)), (minute, (205., -642., 0)), (good, (x0 + 30, -(y0 - 10), 0)), (dur, (x0 + 29, -(y0 - 10), 0)))
-    logd = Track((0, math.log(1450.)), (minute, math.log(330.)), (good, math.log(42.)), (dur, math.log(40.5)))
-    fov = Track((0, 30.), (minute, 36.), (good, 58.), (dur, 60.))                    # the lens widens as it dives
-    head = Track((0, -10.), (minute, 2.), (good, 38.), (dur, 39.)); pitch = Track((0, 62.), (minute, 50.), (good, 34.), (dur, 33.))
-    roll = Track((0, -6.), (minute, -2.), (good, 14.), (dur, 15.))
-    back = [dict(key="C", card="C", M=stand(-420, 420, -60, 12, 86), dim=.35, curl=(.05, .06, 0, 400), seed=4.0),
-            dict(key="D", card="D", M=stand(560, 640, -120, -20, 82), dim=.30, curl=(.04, .05, 0, 400), seed=6.0),
-            dict(key="B", card="B", M=stand(1150, 80, -40, -64, 84), dim=.25, curl=(.04, .05, 0, 400), seed=7.0)]
-    curl = (.02, .015, 0.0, 300.)
-    on = lambda x, y: np.array((x, -y, bend((x, y), C["size"], curl)))
-    nine = on(x0 + 7, y0 - 9)
+    T0 = EDL[before]["frames"] / FPS; world, _ = storm_world(P, before, T0); size = C["size"]
+    curl0, curl1 = (.03, .035, .4, 420.), (.02, .015, 0.0, 420.)                      # the page as the storm has it, and as it lies under the lens
+    curl = lambda t: tuple(mixf(a, b, ss(.1, 1.2, t)) for a, b in zip(curl0, curl1))
+
+    def taken(t):
+        """The storm's camera seen from its page: where its axis meets the paper, log distance, heading, pitch, roll."""
+        W = world(t); cam = W["cam"]; M = W["sheets"][-1]["M"]; R = M[:3, :3]; eye, f, r = R.T @ (cam.eye - M[:3, 3]), R.T @ cam.f, R.T @ cam.r
+        k = -eye[2] / f[2]
+        for _ in range(6): q = eye + f * k; k = (bend((q[0], -q[1]), size, curl0) - eye[2]) / f[2]
+        a = math.atan2(-r[1], r[0]); return np.array([*(eye + f * k)[:2], math.log(k), math.degrees(a), math.degrees(math.atan2(-f[2], f[0] * math.sin(a) + f[1] * math.cos(a)))])
+    z = taken(T0); v = (z - taken(T0 - .02)) / .02
+    # five moves in one, each (at the minute, its speed there, on the 9, at the end); from "minute" on this is the dive as it always was
+    run = lambda z0, v0, m, sp, g, e: joined(z0, v0, sp, (minute, m), (good, g), (dur, e))
+    at = run(z[:2], v[:2], (205., -642.), (-90.8, -18.2), (x0 + 30, -(y0 - 10)), (x0 + 29, -(y0 - 10)))
+    logd = run(z[2], v[2], math.log(330.), -1.387, math.log(42.), math.log(40.5))
+    head = run(z[3], v[3], 2., 16., 38., 39.); pitch = run(z[4], v[4], 50., -10.9, 34., 33.); roll = run(0., 0., -2., 5.9, 14., 15.)
+    fov = run(38., 0., 36., 8.6, 58., 60.)                                             # the lens widens as it dives
+    LK, LF = np.array((-.80, -.30, -.42)), np.array((.88, -.44, .32))                  # key and fill of the close view, in the world (the page stands: its face looks to -y)
+    unit = lambda q: np.asarray(q, float) / np.linalg.norm(q)
 
     def view(t):
-        p = at(t); p[2] = bend((p[0], -p[1]), C["size"], curl); return Camera(p, math.exp(logd(t)), head(t), pitch(t), fov(t), roll(t))
+        p = np.append(at(t), 0.); p[2] = bend((p[0], -p[1]), size, curl(t)); return Camera(p, math.exp(logd(t)), head(t), pitch(t), fov(t), roll(t))
 
     def scene(t):
-        cam = view(t); d = cam.dist
+        W = world(T0 + t); M = W["sheets"][-1]["M"]; loc = view(t); cam = Moved(loc, M); d = cam.dist; cam.near, cam.far = min(6., d * .02), 30000.
+        on = lambda x, y: M[:3, :3] @ np.array((x, -y, bend((x, y), size, curl(t)))) + M[:3, 3]
         # focus: on the line while diving, on the 9 as it arrives, and there it stays: the minute is what one reads
-        fz = depth(cam, nine) if t > good - .5 else depth(cam, cam.at)
-        K = mixf(3.0, 22.0, ss(math.log(300), math.log(40), math.log(d)))
-        g = ss(texted - .15, good + .7, t)
-        rk = ss(math.log(150), math.log(40), math.log(d))
-        sheet = dict(key="A", card="A", M=flat(), close=cu, hRelief=.62 * rk, relief=mixf(.18, .62, rk), shK=1.0, curl=curl, glowR=(x0 - 120, y0 - 75, w + 230, 130), glowL=(x0 - 30, w + 60),
-                     glowK=1.55 * g, glowA=(1.0, .80, .40), glowB=(.88, .44, .52), glowC=(.30, .20, .95), seed=2.0, paperK=mixf(.35, .16, rk))
-        return dict(cam=cam, sheets=[*back, sheet], dof=(fz, K),
-                    light=dict(keyD=(-.80, -.42, .30), keyC=tuple(np.array((2.0, 1.62, 1.05)) * .95 * (1 - .84 * g)), pool=(x0 + 40, y0 - 10, 900, .45),
-                               fillC=tuple(np.array((.30, .40, 1.30)) * .7 * (1 - .6 * g)), poolF=(900, 300, 600, .15)))
+        fz = depth(cam, on(x0 + 7, y0 - 9)) if t > good - .5 else depth(cam, cam.at)
+        u = ss(0, .9, t); K = mixf(mixf(15., 3., ss(0, .5, t)), 22.0, ss(math.log(300), math.log(40), math.log(d)))
+        g = ss(texted - .15, good + .7, t); rk = ss(math.log(150), math.log(40), math.log(d))
+        page = {**W["sheets"][-1], "close": cu, "hRelief": .62 * rk, "relief": mixf(.18, .62, rk), "shK": 1.0, "curl": curl(t), "glowR": (x0 - 120, y0 - 75, w + 230, 130), "glowL": (x0 - 30, w + 60),
+                "glowK": 1.55 * g, "glowA": (1.0, .80, .40), "glowB": (.88, .44, .52), "glowC": (.30, .20, .95), "paperK": mixf(.35, .16, rk), "rim": NO}
+        away = 1 - ss(.25, 1.15, t); rest = [{**sh, "dim": sh.get("dim", 1.0) * away, "emK": away} for sh in W["sheets"][:-1]] if away > .004 else []
+        L0 = W["light"]; mx = lambda a, b: tuple(mixf(np.asarray(a, float), np.asarray(b, float), u))
+        return dict(cam=cam, sheets=[*rest, page], dof=(fz, K), bg=tuple(mx(a, b) for a, b in zip(W["bg"], ((.004, .005, .012), (.010, .012, .034), (.012, .014, .036)))),
+                    light=dict(keyD=tuple(unit(mixf(unit(L0["keyD"]), unit(LK), u))), keyC=mx(L0["keyC"], np.array((2.0, 1.62, 1.05)) * .95 * (1 - .84 * g)), pool=(x0 + 40, y0 - 10, 900, mixf(1., .45, u)),
+                               fillD=tuple(unit(mixf(unit(L0["fillD"]), unit(LF), u))), fillC=mx(L0["fillC"], np.array((.30, .40, 1.30)) * .7 * (1 - .6 * g)), poolF=(900, 300, 600, mixf(1., .15, u)),
+                               amb=mx(L0["amb"], LIGHT["amb"])))
+    last = dict(exposure=1.10, glow=.14, vig=.56, grain=.010)                          # set for the storm's tone in the edit: both shots have the same one there
 
     def f(t, sub):
-        fast = 1 - ss(good - .3, good + .2, t)
-        return {"hdr": shoot(P, scene, t, sub, fast, shutter=0.0), "finish": dict(exposure=.92, glow=.14, vig=.24, grain=.010)}
-    return f
+        fast = 1 - ss(good - .3, good + .2, t); u = ss(0, .9, t); a = shoot(P, scene, t, sub, fast, shutter=0.0)
+        L = (a @ np.array([.2126, .7152, .0722], np.float32))[..., None]; a = np.maximum(L + (a - L) * (1 + .6 * u * np.clip((L - .015) / .10, 0, 1)), 0)  # that tone takes most of the colour: some is given back on the paper
+        return {"hdr": a.astype(np.float32), "finish": {k: mixf(STORM_FINISH[k], last[k], u) for k in last}}
+    f.scene, f.view, f.curl = scene, view, curl; return f
 
 
 # ---- v2-06-05: the words lift off ----------------------------------------------------------------------------------

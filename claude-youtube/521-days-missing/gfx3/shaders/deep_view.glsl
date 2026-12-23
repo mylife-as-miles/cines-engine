@@ -1,4 +1,4 @@
-in vec2 uv; layout(location=0) out vec4 o; uniform mat4 cam, inv; uniform vec3 eye, ph; uniform mat3 rot; uniform vec4 lit; uniform sampler2D bedN, bedF, noise; uniform float spanN, spanF, seed, tl; uniform vec2 midN, land;
+in vec2 uv; layout(location=0) out vec4 o; uniform mat4 cam, inv; uniform vec3 eye, ph; uniform mat3 rot; uniform vec4 lit; uniform sampler2D bedN, bedF, noise; uniform float spanN, spanF, seed, tl, dead, thin, deep; uniform vec2 midN, land;
 const vec3 B=vec3(.0374,.0758,.0039);                                  // half sizes of a plain slab phone
 vec4 bed(vec2 p){ vec2 q=(p-midN)/spanN+.5; float e=min(min(q.x,1.-q.x),min(q.y,1.-q.y)); vec4 f=textureLod(bedF,p/spanF+.5,0.); return e<0.?f:mix(f,textureLod(bedN,q,0.),smoothstep(0.,.06,e)); }
 float bz(vec2 p){ return bed(p).a; }
@@ -24,19 +24,25 @@ void main(){
     { vec3 q=R*(p+n*.002-ph), d=R*L; float s=.004, k=1.; for(int i=0;i<14;i++){ float x=box(q+d*s); k=min(k,18.*x/s); s+=clamp(x,.006,.09); if(s>.7||k<.01) break; } sh*=sat(k); }
     float occ=1.-.55*exp(-max(0.,length(p-ph)-.02)*24.);
     vec3 A=m.rgb*1.25; float ca=pow(caustic(p,7,true),1.25)*1.05, nl=sat(dot(n,L)); vec3 sun=vec3(4.7,2.95,1.22)*exp(-EXT*(H-p.z)/L.z*.42);
+    if(deep>0.) sun*=1.-deep*(.16+.30*exp(-dot(p.xy-ph.xy,p.xy-ph.xy)/.045));          // the day goes from round the phone as it lies dark
     C=A*(sun*ca*nl*sh+vec3(.075,.215,.26)*(.45+.55*n.z)*occ+vec3(.10,.09,.05)*sat(-dot(n,rd))*.5)+A*vec3(1.,.30,.03)*glowAt(p,n)*11.;
     vec3 hv=normalize(L-rd); C+=sun*ca*sh*pow(sat(dot(n,hv)),60.)*.16; }
   if(hit==3){ vec3 q=R*(p-ph), e=vec3(.0003,0,0), n=normalize(vec3(box(q+e.xyy)-box(q-e.xyy),box(q+e.yxy)-box(q-e.yxy),box(q+e.yyx)-box(q-e.yyx))); vec3 N=rot*n; bool front=q.z>B.z-.0012; vec2 s=abs(q.xy)-(B.xy-.0034);
     float ed=length(max(s+.006,0.))-.006; float scr=front?smoothstep(.0005,-.0005,ed):0.; vec3 r=reflect(rd,N); vec3 env; if(r.z>0.){ vec2 g; vec3 c; vec3 sp=p+r*((H-p.z)/max(r.z,.05)); waves(sp.xy,8,g,c); vec3 m=normalize(vec3(g,-1.)); float ci=-dot(r,m), k=1.-1.777*(1.-ci*ci); env=k>0.?sky(normalize(1.333*r+(1.333*ci-sqrt(k))*m)):fog(r)*1.3; env*=exp(-EXT*(H-p.z)*.5); } else env=vec3(.10,.16,.12);
     float fr=.045+.95*pow(1.-sat(-dot(rd,N)),5.), ca=caustic(p,8,true), nl=sat(dot(N,L)); vec3 sun=vec3(3.3,2.35,1.20)*exp(-EXT*(H-p.z)*.4); bool side=abs(n.z)<.8;
     vec3 body=side?vec3(.34,.40,.48):vec3(.030,.040,.055); C=body*(sun*ca*nl+vec3(.12,.32,.36)*(.6+.4*N.z))+env*(side?.45:fr)+sun*ca*pow(sat(dot(N,normalize(L-rd))),90.)*.7;
+    if(dead>0.){                                                          // its light is out: a closed piece of black glass. No stones and no ripples show on it, only
+      // the brighter water above lies on its far corner, wide and weak, and a thin line of that light runs round the rim
+      float w=dot(r,L)+.050*(vn3(vec3(r.xy*vec2(11.,6.),T*.8))-.5), up=smoothstep(.825,.905,w); vec3 day=vec3(.50,.62,.52)*exp(-EXT*(H-p.z)*.35);
+      float round=smoothstep(.9992,.95,abs(n.z)); vec3 G=vec3(.0008,.0013,.0016)+day*fr*(.03+2.3*up*up*(1.-.55*deep))+day*round*(.16+.42*sat(dot(N,L)))*(1.-.25*deep);
+      vec3 M=body*(sun*mix(ca,.5,.35)*nl*(1.-.3*deep)+vec3(.12,.30,.33)*(.42+.3*N.z))+day*.035; C=mix(C,side?M:G,dead); }
     float gl=.62+.38*smoothstep(.09,-.05,length(q.xy-vec2(0,.015))); C=mix(C,C*(1.-.7*lit.a)+vec3(1.,.19,.008)*lit.a*1.75*gl,scr); }
   // the water between: absorption, the sun's shafts, the phone's own light, the silt it lifts
   vec3 tr=vec3(1.), S=vec3(0.); const int N=20; float far=min(t,4.6), ds=far/float(N); vec3 e=EXT*.58;
   float ph0=.34+1.5*pow(sat(dot(rd,L)),5.); float age=max(0.,T-tl);
   for(int i=0;i<N;i++){ float s=(float(i)+jit)*ds; vec3 q=ro+rd*s; float ca=caustic(q,6,false); vec3 v=q-ph; float r2=dot(v,v)+.0022;
     vec3 j=F*(.34+.10*ca)*e*2.0+vec3(1.30,.95,.38)*exp(-EXT*(H-q.z)*.55)*max(0.,ca-.42)*ph0*.30+vec3(1.,.30,.03)*lit.a*.0042/r2*(.3+.7*sat(dot(rot[2],v)/sqrt(r2)));
-    float den=0.; if(age>0.&&age<4.){ vec3 w=q-vec3(land,.05); float rr=.05+.20*(1.-exp(-age*2.6)); float l=length(w*vec3(1.,1.,1.5)); if(l<rr*1.6){ float nn=vn3(w*26.+vec3(0,0,-age*1.6))*.6+vn3(w*61.+3.)*.4; den=5.5*smoothstep(rr*1.5,rr*.4,l+(nn-.5)*rr*1.3)*exp(-age*.8)*smoothstep(0.,.12,age); } }
+    float den=0.; if(age>0.&&age<4.){ vec3 w=q-vec3(land,.05); float rr=.05+.20*(1.-exp(-age*2.6)); float l=length(w*vec3(1.,1.,1.5)); if(l<rr*1.6){ float nn=vn3(w*26.+vec3(0,0,-age*1.6))*.6+vn3(w*61.+3.)*.4; den=5.5*smoothstep(rr*1.5,rr*.4,l+(nn-.5)*rr*1.3)*exp(-age*.8)*smoothstep(0.,.12,age)*(1.-thin*(hit==3?1.:.72)); } }
     j+=den*vec3(.50,.34,.14)*(.22+.55*ca)*exp(-EXT*(H-q.z)*.4); vec3 x=e+den; S+=tr*j*ds; tr*=exp(-x*ds); }
   tr*=exp(-e*max(0.,t-far)); C=C*tr+S+F*.42*(1.-tr);
   if(!(dot(C,vec3(1.))<1e4)) C=F;

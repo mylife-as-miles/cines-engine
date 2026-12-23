@@ -54,7 +54,7 @@ independent second source. KUTV and IdahoNews are one outlet (Sinclair).
 | Id | Outlet, title | Date | Loaded |
 | --- | --- | --- | --- |
 | V8 | NBC News, Dateline "Missing in America": "Nearly seven months later, Utah mom still hoping her daughter will be found safe" (the rest of the title, a quotation, names her; link withheld). Original interview with her mother and with Rich County Sheriff Dale Stacey. A November 2026 update sits at the top. | 18 Dec 2025 | yes |
-| V9 | KVNU (Cache Valley Media), "Oregon man charged with kidnapping, sexual abuse of missing Garden City teenager", https://kvnutalk.com/oregon-man-charged-with-kidnapping-sexual-abuse-of-missing-garden-city-teenager/ | about 4-5 Nov 2026 (no date in the text; "appeared in federal court Wednesday") | yes |
+| V9 | KVNU (Cache Valley Media), "Oregon man charged with kidnapping, sexual abuse of missing [...] teenager" (title shortened and link withheld: both carry her home town) | about 4-5 Nov 2026 (no date in the text; "appeared in federal court Wednesday") | yes |
 | V10 | Elkhorn Media Group, "Suspected Huntington kidnapper investigated in separate child sexual abuse case", https://elkhornmediagroup.com/suspected-huntington-kidnapper-investigated-in-separate-child-sexual-abuse-case/ | 3 Dec 2026 | yes (names private people in a separate case; keep them out) |
 | V11 | KUTV, "Family refuses to give up on search for Utah teen missing for one year", https://kutv.com/news/utahs-missing/family-refuses-to-give-up-on-search-for-utah-teen-missing-for-one-year | 29 May 2026 (updated 1 Jun) | yes |
 | V12 | KUTV, "Nearly four months since 15-year-old ... seen in northeastern Utah" (link withheld: it names her) | 25 Sep 2025 | yes |
@@ -186,11 +186,18 @@ Optional only (accurate as written): 01.02 "watched" for "listened in"; 03.01 "w
    the narrator's voice, as V2 does. Never show it as a text bubble or a phone screen: that would be an invented
    reproduction of a private message (`DECISIONS.md`). (c) V2 leaves out her mother's reply, a family endearment.
    Keep it out.
-2. **Her mother's other public claims were disputed; the goodnight details were not.** In Dateline the sheriff answered her
-   criticisms of the search point by point, his office later issued a statement against "misinformation" about
-   the search (V14), and `FACTCHECK.md` notes a KUTV report on search warrants that questions some of her claims. Nothing read
-   disputes the text, the times, the jacket or the Xbox. The V2 attribution ("she said", "her mother later recalled")
-   is the right protection.
+2. **Her mother's other public claims were disputed, and the goodnight texts were questioned too (corrected 23 December
+   2026).** In Dateline the sheriff answered her criticisms of the search point by point, his office later issued a
+   statement against "misinformation" about the search (V14), and a KUTV report of 29 October 2026 on unsealed search
+   warrants questions some of her claims. The same report says police had not been able to find the messages she said
+   she exchanged with her daughter. Her mother then sent the station messages stamped in the 9 p.m. hour of 29 May 2025
+   in which both wrote "I love you" and "good night". So the text rests on her mother's account and on what she showed
+   the station, not on a police finding. The minutes (9:44, 9:52, 10:37) rest on her mother alone; the sheriff's own
+   notice of 1 June 2025 gives 10:52 p.m. as the time the girl was last seen, so never show 9:52 as an official time.
+   Nothing read disputes the jacket or the Xbox. The V2 attribution ("she said", "her mother later recalled") is the
+   right protection. Only 02.01 states the text without it; 02.02 follows at once with "Her mother later recalled the
+   words". If the author wants it in 02.01 as well: "On May 29th, 2025, a fifteen-year-old girl in Utah sent her mother
+   a goodnight text, her mother says."
 3. **Identification risk in the committed script.** The V2 script's source map (a tracked file in a public
    repository, `DECISIONS.md`) gives the Solve the Case case number. That page shows her name, photographs and **the
    map coordinates of the family home**. Take the number out of the source map, and never show that page or its map.
@@ -202,7 +209,9 @@ Optional only (accurate as written): 01.02 "watched" for "listened in"; 03.01 "w
    page and let the narration say "articles", not "this article".
 5. **The other family.** Public reports name them, their state and the other player's age, and describe how the
    other player's mother found the house (property records and listing photos). V2 adds none of that. Keep it so, and do not use any interview
-   footage of them.
+   footage of them. (Overtaken on 23 December 2026: the author sent a news report in which mother and son speak and asked
+   for real voices. She is heard and seen, he is heard only; neither is named or placed. See `DECISIONS.md` and the last
+   section here.)
 6. **The house and Harmel's household.** A police statement gave the house's block, and Elkhorn places it near the
    town's school. Never show the real street or house. The detention memorandum accuses an unnamed family member of
    knowing and warning him, and the complaint quotes a housemate ("INDIVIDUAL-4"). They are uncharged and unnamed.
@@ -217,6 +226,10 @@ Optional only (accurate as written): 01.02 "watched" for "listened in"; 03.01 "w
 9. **The FBI's early role.** The sheriff told Dateline (Dec 2025) that the FBI had twice said the case did not fit
    what it needed to get involved. The FBI's own release says it was "actively investigating this case for more than a
    year". 04.01 ("learned of") is accurate. Do not imply the FBI was searching from August 2025.
+   (Added 23 December 2026: on 8 August 2025 the sheriff told KUTV that the FBI "has been contacted, so far they've
+   declined getting involved in this case". The complaint has the FBI in Salt Lake City receiving its report from the
+   family about 20 August. So "learned of" is close but not exact. If the author wants it exact: "In August of 2025, the
+   FBI's Salt Lake City office received a report about the disappearance.")
 10. **07.01-07.03 framing.** The question "How could they tell who was sending them?" is the narration's own. On the
     record, her name matched in the chat (para. 10), and the call produced corroborating evidence (paras. 14o, 16).
     In the parent's account, she had already confirmed the house with photos before the call, and the call was set up
@@ -224,6 +237,7 @@ Optional only (accurate as written): 01.02 "watched" for "listened in"; 03.01 "w
 11. **Her own part in the rescue (08.03).** Police-based reports say she "managed to escape" (KVNU), and the parent
     says the girl ran out to a waiting trooper during the call. V2 says "They found her alive", which is true. If you
     want her agency here, as V2's brief does, attribute it, for example "Reports say she managed to get out herself."
+    (From 23 December 2026 the other player's mother tells it in her own words, 08.02r. No new line is needed.)
 12. **Keep the uncharged allegations out.** The detention memorandum alleges other victims, the production of child
     sexual abuse material and plans to abduct and kill. The complaint describes the girl's own images and self-harm.
     The Justice Department frames the case as nihilistic violent extremism. V2 uses none of it. That is right for a
@@ -231,6 +245,26 @@ Optional only (accurate as written): 01.02 "watched" for "listened in"; 03.01 "w
 13. **"Seventeen months" and "521 days".** These are elapsed time (as the producer notes say). The detention
     memorandum's "kept her for over seventeen months" is an allegation. 09.01 uses seventeen months for the search,
     which is safe.
+
+## Added 23 December 2026: the real voices and the news footage
+
+The clips and the photographs came from the author. Each line is quoted from the clip itself (transcript made on this
+machine) and holds whole sentences in the order they were spoken.
+
+| Line | What | Checked against | Result |
+| --- | --- | --- | --- |
+| 02.07r | The girl's mother: she will not stop, she thinks her daughter "was coerced into this" and that someone "manipulated her" | It is her opinion and sounds like one ("I really do think"). The station and the date of the interview are not confirmed; by its title and subject it may be KUTV, early June 2025 | Fine as her own words |
+| 03.01 | Two photographs of the accused | Published by the FBI with its appeal for information (KUTV, 4 December 2026) | Fine; unaltered, unmarked |
+| 05.04 | The real game's start screen in the NBC report | The report itself; the player's name is blanked out there | Fine |
+| 06.05r | The other player's mother: "She told me that she was being held against her will right now..." | Complaint para. 11c has the girl writing the same to the other player. In KOAA's printed version her last sentence goes on; NBC ends it at "as a mother"; the meaning is the same | Fine |
+| 06.05t | "She spoke with the teenager and contacted the FBI." | Complaint paras. 9 and 10, KSL, KUTV (4 November). In her fuller accounts (KOAA, KUTV 11 November) she reached the girl's mother first and an FBI agent then called her | Supported; no change needed |
+| 08.02r | The other player's mother: "I told her to face those basement stairs..." | Her own account in KOAA, KUTV and NBC: she was on a video call with the girl while officers were at the house. No court paper read here says it or denies it. The reporter's word "raid" is not used | Fine as her own words |
+| 08.04r | The other player: "I'm so happy that she was able to trust me..." | The voice is his: about 150 Hz, his mother's in the same report about 210 Hz | Fine |
+
+Not in the film: how the house was found. By the mother's own account (KSL, KUTV, KOAA) the girl did not know the
+address; the mother searched property records, sent her photographs of houses, and the girl recognised one. A line for
+it waits for the author: "The girl didn't know the address. So the mother says she searched property records, found
+photos of houses, and sent them to her. The girl recognized one."
 
 ## What could not be reached
 

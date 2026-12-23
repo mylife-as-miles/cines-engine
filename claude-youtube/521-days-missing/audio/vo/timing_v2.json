@@ -90,10 +90,10 @@
  {
   "id": "02.07r",
   "t0": 0,
-  "dur": 15.791667,
+  "dur": 10.75,
   "pause_after": 0.625,
-  "words": 43,
-  "text": "She knows I won't stop till I find her. I haven't given up on her yet. I raised her by myself, through the good, the bad, the ugly. I really do think she was coerced into this. Someone manipulated her into doing this.",
+  "words": 31,
+  "text": "She knows I won't stop till I find her. I haven't given up on her yet. I really do think she was coerced into this. Someone manipulated her into doing this.",
   "real": true
  },
  {
@@ -265,6 +265,15 @@
   "text": "The person sending them was the girl in the stories."
  },
  {
+  "id": "06.04r",
+  "t0": 0,
+  "dur": 5.25,
+  "pause_after": 0.5,
+  "words": 20,
+  "text": "After she told me how she was on the news, I immediately went to my mom and told her everything.",
+  "real": true
+ },
+ {
   "id": "06.05",
   "t0": 203.904,
   "dur": 2.26,
@@ -354,6 +363,15 @@
   "text": "The FBI passed information to police in Oregon."
  },
  {
+  "id": "08.01r",
+  "t0": 0,
+  "dur": 5.5,
+  "pause_after": 0.5,
+  "words": 25,
+  "text": "And she told me that she was going to give me a call once he was out of the home. And she did just that.",
+  "real": true
+ },
+ {
   "id": "08.02",
   "t0": 255.761,
   "dur": 3.438,
@@ -364,10 +382,10 @@
  {
   "id": "08.02r",
   "t0": 0,
-  "dur": 5.958333,
+  "dur": 7.916667,
   "pause_after": 0.583333,
-  "words": 26,
-  "text": "I told her to face those basement stairs and run up them and down that hallway and grab that front door because that was her freedom.",
+  "words": 35,
+  "text": "I was on the video chat with her when I told her to face those basement stairs and run up them and down that hallway and grab that front door because that was her freedom.",
   "real": true
  },
  {
@@ -389,10 +407,10 @@
  {
   "id": "08.04r",
   "t0": 0,
-  "dur": 3.666667,
+  "dur": 7.375,
   "pause_after": 0.625,
-  "words": 16,
-  "text": "I'm so happy that she was able to trust me and put her faith into me.",
+  "words": 23,
+  "text": "I am so proud of how brave she was to trust me and my mom to get her out of that horrible situation.",
   "real": true
  },
  {

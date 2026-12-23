@@ -20,16 +20,20 @@ wholly outside is skipped. A sound that answers the picture hangs on the shot in
 
 What goes in (all levels pre-master, the narration at -18 LUFS; the master then moves everything together):
 - Narration: each line's take at its start (high-passed at 70 Hz, 12 ms edges), the stem set to -18 LUFS. A take
-  longer than its slot waits for the one before it (0.2 s), and the drift is reported.
+  longer than its slot waits for the one before it (0.2 s), and the drift is reported. The real people's voices are lines
+  like the narrator's ("02.07r"): in the same stem, the music ducked under them in the same way. "voice_gain_db" in the
+  cues ({"02.07r": 0.6}) moves one line against the others.
 - Beds (audio/cues.json "beds"): one room per stretch, anchored on lines, looped from a seeded offset (the file's
   end already crossfades into its head), crossfaded at each change, each at its LUFS; ducked 3 dB under the voice.
   --beds picture instead takes each shot's room from its stage (cues.json "stage_beds"), cut with the picture.
-- Effects (cues.json "effects"): each at its anchor, peak-normalised quietly (peak_db), not ducked.
+- Effects (cues.json "effects"): each at its anchor, peak-normalised quietly (peak_db), not ducked; "from" starts it so
+  many seconds into its file, "until" loops it to an anchor, "to" fades it out by one ("out_s", 0.4 s).
 - Graphics (cues.json "graphics": {"dir", "gain_db", "shots": {id: dB}}): one small stereo track per moving graphic,
   <dir>/<shot id>.flac (audio/tools/foley.py makes them from gfx3/events), laid at the shot's first frame at the level
   it was made with plus the gain. It may ring a little past the cut.
 - Score (audio/score/placements.json "cues"): each cue a file from an offset, placed at an anchor until another (or
-  for "len" s), looped with a 2 s crossfade if the span outruns the file, set to its LUFS, entering from nothing
+  for "len" s), looped with a 2 s crossfade if the span outruns the file, set to its LUFS, or moved by a
+  fixed "gain_db" (then a piece that has grown by some bars keeps the level of all its others), entering from nothing
   (fade_in, squared), out by its fade_out (or its own decay), with optional gain automation ("auto": [[anchor, dB]]).
   The whole score is raised score_gain_db and ducked duck_db under the voice with slow moves (0.8 s down, 1.2 s up,
   0.25 s look-ahead, lines closer than 0.8 s merged): well down while anyone speaks, a little up between lines,
@@ -152,7 +156,8 @@ def build_clock(lines_sel, clock_cfg):
 
 
 class Clock:
-    PAT = re.compile(r"(\d\d\.\d\dh?|[a-z]\d+-\d\d-\d\d[a-z]?)(?:@(-?[0-9.]+)|(\$))?((?:[+-][0-9.]+)*)$")
+    # a line ("03.02"), a real voice or the second half of a split line ("02.07r", "06.05t"), a hold ("03.02h"), a shot
+    PAT = re.compile(r"(\d\d\.\d\d[a-z]{0,2}|[a-z]\d+-\d\d-\d\d[a-z]?)(?:@(-?[0-9.]+)|(\$))?((?:[+-][0-9.]+)*)$")
 
     def __init__(self, voice, total, shots=()):
         self.seg = {v["id"]: v for v in voice}
@@ -174,9 +179,10 @@ class Clock:
         if "-" in sid and sid not in self.shots:
             raise ValueError(f"no shot {sid} in this cut")
         if sid not in self.seg and sid not in self.shots:
-            base = sid.rstrip("h")
+            if self.order and self.order[0] <= sid <= self.order[-1]:
+                raise ValueError(f"no line {sid} in this cut")          # a line that is gone must not send its sound to the end
             first = self.order[0] if self.order else "99.99"
-            return (0.0, "before") if base < first.rstrip("h") else (self.total, "after")
+            return (0.0, "before") if sid[:5] < first[:5] else (self.total, "after")
         v = self.seg.get(sid) or self.shots[sid]
         t = v["start"]
         span = v["speech"] if v["speech"] else v["end"] - v["start"]
@@ -287,7 +293,7 @@ def main():
             continue
         ch, k = v["id"].split(".")
         f = os.path.join(a.voice, f"{ch}_{k}.wav") if a.voice else os.path.join(ROOT, v["file"])
-        x = edges(ff_read(f, af="highpass=f=70"))
+        x = edges(ff_read(f, af="highpass=f=70")) * db2(cues.get("voice_gain_db", {}).get(v["id"], 0.0))
         t = max(v["start"], prev_end + 0.2) if prev_end > v["start"] else v["start"]
         if t - v["start"] > 0.02:
             drift.append((v["id"], round(t - v["start"], 2)))
@@ -369,13 +375,23 @@ def main():
         if not os.path.exists(f):
             rep["warnings"].append(f"no effect {c['sound']}")
             continue
-        x = ff_read(f)
+        x = ff_read(f, float(c.get("from", 0.0)))
+        if c.get("from"):                       # taken up in the middle of its sound: eased in, or it would knock
+            k = min(len(x), int(0.25 * SR))
+            x[:k] *= np.sin(np.linspace(0, np.pi / 2, k, dtype=np.float32)) ** 2
         x *= db2(c.get("peak_db", -24.0)) / (float(np.abs(x).max()) or 1.0)
         if c.get("until"):                      # a sound that runs (the clock): looped whole to its end, soft edges
             sp = span(c["at"], c["until"])
             if not sp:
                 continue
             x = edges(np.resize(x, int((sp[1] - sp[0]) * SR)).astype(np.float32), 0.3)
+        if c.get("to"):                         # a sound that must be gone by an anchor: faded out over "out_s" before it
+            sp = span(c["at"], c["to"])
+            if not sp:
+                continue
+            x = x[: int((sp[1] - sp[0]) * SR)].copy()
+            k = min(len(x), int(c.get("out_s", 0.4) * SR))
+            x[-k:] *= np.cos(np.linspace(0, np.pi / 2, k, dtype=np.float32)) ** 2
         pan = np.pi / 4 * (1 + float(c.get("pan", 0.0)))              # -1 left, 0 middle, 1 right, equal power
         put(fx, edges(x, 0.004)[:, None] * np.float32([np.cos(pan), np.sin(pan)]) * 2 ** .5, t0)
         rep["placements"].append({"effect": c["id"], "sound": c["sound"], "at": round(t0, 2), "peak_db": c.get("peak_db", -24.0)})
@@ -391,11 +407,11 @@ def main():
         f = os.path.join(ROOT, q["file"])
         need = int((t1 - t0) * SR)
         x = ff_read(f, q.get("from", 0.0), None, ch=2)
-        xi, _, _ = measure(x)                  # the file's own loudness, so a short span keeps the cue's level
+        xi = measure(x)[0] if "gain_db" not in q else 0.0        # the file's own loudness, so a short span keeps the cue's level
         if q.get("loop") and len(x) < need:
             x = loop_to(x, need, int(MX["loop_xfade_s"] * SR))
         x = x[:need].copy()
-        x *= db2(q.get("lufs", -36.0) - xi)
+        x *= db2(q["gain_db"] if "gain_db" in q else q.get("lufs", -36.0) - xi)
         n = len(x)
         fi, fo = int(q.get("fade_in", 3.0) * SR), int(q.get("fade_out", 2.0) * SR)
         if fi:
@@ -409,7 +425,8 @@ def main():
             tt = np.arange(n) / SR
             x *= db2(np.interp(tt, [p for p, _ in pts], [g for _, g in pts]).astype(np.float32))[:, None]
         put(score, x, t0)
-        rep["placements"].append({"score": q["id"], "file": q["file"], "at": round(t0, 2), "to": round(t1, 2), "lufs": q.get("lufs", -36.0)})
+        rep["placements"].append({"score": q["id"], "file": q["file"], "at": round(t0, 2), "to": round(t1, 2),
+                                  **({"gain_db": q["gain_db"]} if "gain_db" in q else {"lufs": q.get("lufs", -36.0)})})
 
     # 5. ducks, stop-downs, silences
     score *= db2(MX["score_gain_db"])
