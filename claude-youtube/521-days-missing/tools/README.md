@@ -147,3 +147,16 @@ BT.601 step sneaks in. Plates, screens and pages take `scenes/shoot.py`'s GRADE 
 frame; photos take the archive's light grade; the ground and full-frame graphics take only a fine grain.
 
 Nothing in these tools draws a label, a black frame, a fade to black or a dissolve.
+
+## Added for the V2 cut (December 2026)
+
+| Tool | What it does |
+| --- | --- |
+| `segments.py` | Encodes every filmed shot once with the finishing curve and joins the film from those pieces, so one changed shot does not mean encoding all of them again. |
+| `finish_lut.py` | The finishing curve of the whole film (`design/edit/finish.cube`). |
+| `tone.py` | One light for a finished picture (`design/edit/tones.json`). |
+| `touch.py` | Small touch-ups on a finished room picture (`design/edit/touch.json`). |
+| `footage.py` | Real news footage, cut, cropped and graded (`design/edit/footage.json`). The clips themselves stay outside the project. |
+| `voice_line.py` | The thin line that moves with a voice on the laptop in the call room. |
+| `drive.py` | The night road runs under the car (v2-07-07). |
+| `retouch/` | Five one-time retouches, each on a copy of a finished picture: `morning.py` (02-07), `paint.py dust` (02-08), `paint.py vigil` then `vig2.py` (04-05), `care.py` (08-06), `van.py` (08-08). They read from and write to `out/retouch/`. |
