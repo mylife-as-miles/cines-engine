@@ -129,13 +129,19 @@ Also needed: a Gemini key on this machine (an environment secret for `generative
 The V2 script has its own score: `audio/tools/score_v2.py` writes two pieces as notes and plays them with fluidsynth on
 MuseScore_General (recorded piano, cello, strings, harp; MIT, parts CC0 and public domain; Debian packages `fluidsynth`
 and `musescore-general-soundfont`). Free, no drums, no synth pads. `audio/score/placements_v2.json` places them;
-`audio/cues_v2.json` holds the rooms and the one effect.
+`audio/cues_v2.json` holds the rooms; there are no effects.
 
-- **One** (C minor, 72 bpm, 0:00 to 4:23) plays straight through the whole story and lands on E-flat under "They found
-  her alive". It never stops or fades to picture.
-- **Two** (A-flat major, 4:26 to the end) is the film's only change of music, at its one major turn. The last chord
-  falls as the picture goes to black and rings out.
+- **One** (C minor, 70.8 bpm, 91 bars, 0:00 to 5:09) plays straight through the whole story and lands on E-flat under
+  "They found her alive". It never stops or fades to picture. In the four bars before the landing the pulse thins out.
+- **Two** (A-flat major, 14 bars, 5:12 to the end) is the film's only change of music, at its one major turn. The last
+  chord falls as the picture goes to black and rings out.
+- **Under the six real voices** (23 December): three bars with a slow, low cello under the girl's mother; five bars with a
+  falling bass, no eighths and no piano melody under the player and his mother; one bar under his last sentence.
+- **No effect** from the mother's first sentence of the rescue to "They found her alive". The rooms are quiet airs only.
 - Mix: `audio/tools/mix.py --edl design/edit/EDL_v2.json --cues audio/cues_v2.json --place
-  audio/score/placements_v2.json --out out/audio/mix_v2.wav --m4a out/audio/mix_v2.m4a`. Measured: -14.2 LUFS, true
-  peak -1.9 dBTP, no digital silence; music 20.6 dB under the voice, 6.9 dB higher between lines. A speech recogniser
-  heard every line of the finished mix correctly (the only differences were numbers written as digits).
+  audio/score/placements_v2.json --out out/audio/mix_v2.wav --m4a out/audio/mix_v2.m4a --stems`. After any change of
+  timing run `audio/tools/score_v2.py` first (about 4 minutes), then the mix (about 3).
+- Measured for the cut of 6:08.5: -14.2 LUFS, true peak -2.0 dB (wav) and -1.8 dB (AAC), loudness range 2.8; the voice at
+  -16.4 LUFS (median); music and rooms 14.5 dB below the words (11.0 to 19.5), 8.1 dB below in long pauses. The real
+  voices sit within 0.4 dB of the narrator around them. A speech recogniser checked 16 lines of the finished mix,
+  among them all six real voices: two words were misheard, none was covered.

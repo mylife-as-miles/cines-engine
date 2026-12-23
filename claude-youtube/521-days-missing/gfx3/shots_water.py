@@ -8,6 +8,9 @@ from gl import FPS, HERE, QUAD, Camera, Track, cl, io, mixf, out, ss
 SH = HERE / "shaders"
 
 
+CASED = 1.0                                                                # her phone in its coral red case, as on the quilt and on the car seat (0: bare, with a grey rim)
+
+
 def rotm(ax, ay, az):
     cx, sx, cy, sy, cz, sz = math.cos(ax), math.sin(ax), math.cos(ay), math.sin(ay), math.cos(az), math.sin(az)
     return (np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]))
@@ -49,11 +52,11 @@ def make(shot, g, dur):
     m0 = rs.uniform((-1.2, -.75, .06), (1.2, 2.2, 1.46), (NM, 3)); mr = np.exp(rs.normal(math.log(.0007), .4, NM)); mv = rs.normal(0, .016, (NM, 3)) + (.03, 0, -.004)
     at = Track((0, (.02, .0, 1.12)), (.75, (.02, .0, .74)), (TL, (.035, .0, .15)), (dur, (.035, .01, .085)))
     dist = Track((0, .86), (1.0, .80), (TL, .66), (dur, .56)); pitch = Track((0, -31.), (.75, -10.), (TL, 21.), (dur, 27.)); head = Track((0, -12.), (dur, 9.)); roll = Track((0, 5.), (1.2, -2.), (dur, 0.))
-    k = [0]
+    k = [0]; view = lambda t: Camera(at(t), dist(t), head(t), pitch(t), 41, roll(t), near=.02, far=9.)
     def draw(fbo, t, j):
-        cam = Camera(at(t), dist(t), head(t), pitch(t), 41, roll(t), near=.02, far=9.); asp = g.w / g.h; M = cam.mat(asp, j); p, R = phone(t); k[0] += 1
+        cam = view(t); asp = g.w / g.h; M = cam.mat(asp, j); p, R = phone(t); k[0] += 1
         flick = 1 - .5 * ss(TL, TL + .03, t) + .35 * ss(TL + .08, TL + .11, t); lit = max(0., flick * (1 - ss(TL + .16, TL + .42, t)) - .25 * (abs(t - .9) < .03))
-        put(pv, "dead", ss(TL + .16, TL + .42, t)); put(pv, "thin", .94 * ss(TL + .16, TL + .60, t)); put(pv, "deep", ss(TL + .22, dur + .06, t))      # its light is out: black glass, the silt thins, the dark closes in
+        put(pv, "cased", CASED); put(pv, "dead", ss(TL + .16, TL + .42, t)); put(pv, "thin", .94 * ss(TL + .16, TL + .60, t)); put(pv, "deep", ss(TL + .22, dur + .06, t))      # its light is out: black glass, the silt thins, the dark closes in
         for pr in (pv, pd):
             put(pr, "T", t); put(pr, "cam", tuple(M.T.astype("f4").flatten())); put(pr, "eye", tuple(cam.eye))
         put(pv, "inv", tuple(np.linalg.inv(M).T.astype("f4").flatten())); put(pv, "ph", tuple(p)); put(pv, "rot", tuple(R.T.astype("f4").flatten())); put(pv, "lit", (1, .3, .03, lit))
@@ -67,4 +70,4 @@ def make(shot, g, dur):
     def f(t, sub):
         k[0] = round(t * FPS) * sub                                        # the noise's own count: the same in a part of the shot as in the whole of it
         return dict(hdr=g.frame(draw, t, sub, .4), finish=dict(exposure=1.12, glow=.13))
-    return f
+    f.phone, f.view = phone, view; return f

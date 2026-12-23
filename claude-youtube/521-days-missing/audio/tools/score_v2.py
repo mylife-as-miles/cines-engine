@@ -27,7 +27,7 @@ one   79 bars as first written, 91 with the real voices in (23 Dec 2026), 71 bpm
         cello goes down with it and then up C, E-flat, G, B-flat: the motif again, and this time it does not step back;
       - his mother before the landing (08.01r, 08.02r): the pulse thins out bar by bar, the bass climbs F, G, A-flat,
         B-flat, the cello comes down to meet it on E-flat, and the strings alone carry the last bar.
-      While a real person speaks (a line whose id ends in "r") the added bars have no eighths and no melody of the piano.
+      While a real person speaks (marked "real" in the takes' list, or an id with "r") the added bars have no eighths and no melody of the piano.
 two   12 bars as first written, 14 now, A-flat major, then one last A-flat chord with a high C, left to ring. It starts
       under 08.04; the last chord falls with the last word, just before the picture goes to black. The first new bar stands
       under the player's voice (08.04r): A-flat over E-flat, the one step that was missing in the bass (A-flat, G, F, E-flat,
@@ -236,12 +236,20 @@ MORE = {  # what those bars are, in order; any number of them leads on into the 
 }
 
 
+class Lines(dict):
+    """{line: (start, end)}, and in .real the lines that real people speak."""
+    real = frozenset()
+
+
 def clock(path, later=None):
     """Where each line starts and ends in the edit list. later: {line: seconds}, all that follows this line comes so much later."""
-    ck = {x["id"]: (x["start"], x["start"] + x["speech"]) for x in json.load(open(path))["voice"]}
+    from mix import real_voices
+    voice = json.load(open(path))["voice"]
+    ck = Lines({x["id"]: (x["start"], x["start"] + x["speech"]) for x in voice})
     for ln, d in (later or {}).items():
         t0 = ck[ln][0]
-        ck = {k: (a + d, b + d) if a > t0 else (a, b) for k, (a, b) in ck.items()}
+        ck = Lines({k: (a + d, b + d) if a > t0 else (a, b) for k, (a, b) in ck.items()})
+    ck.real = real_voices(voice)
     return ck
 
 
@@ -267,7 +275,7 @@ class Form:
         self.n = {f[0]: at[i + 1] - at[i] for i, f in enumerate(FORM)}
         self.more = {f[0]: self.n[f[0]] - f[3] for f in FORM}
         self.ins = {f[0]: at[i] + f[4] for i, f in enumerate(FORM)}      # the first of the added bars
-        self.real = [v for k, v in ck.items() if k.endswith("r") and k[:2].isdigit()]      # where a real person speaks
+        self.real = [v for k, v in ck.items() if k in ck.real]                 # where a real person speaks
         self.off = [(f[0], f[1], round(at[i] * bar - (ck[f[1]][0] if f[1] else 0), 2)) for i, f in enumerate(FORM)]
 
     def new(self, b):

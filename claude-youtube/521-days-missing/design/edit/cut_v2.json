@@ -1990,7 +1990,8 @@
    "kind": "plate",
    "plate": "desert_road/late_stop",
    "move": {
-    "push": 2.0
+    "push": 5,
+    "drift": 1.0
    },
    "see": "The traffic stop at dusk: a dark car on the shoulder, the patrol car behind it, nobody to be seen.",
    "hero": false,
@@ -2014,7 +2015,11 @@
       "down": 0.42
      }
     ]
-   }
+   },
+   "c": [
+    0.5,
+    0.5
+   ]
   },
   {
    "id": "v2-08-09",
@@ -2118,11 +2123,6 @@
   }
  ],
  "missing": [
-  "v2-02-11d: no clip out/footage/v2-02-11d.mp4",
-  "v2-03-02b: no clip out/footage/v2-03-02b.mp4",
-  "v2-08-03: no clip out/footage/v2-08-03.mp4",
-  "v2-08-03b: no clip out/footage/v2-08-03b.mp4",
-  "v2-08-07: no frame for desert_road/late_bar",
   "v2-08-08: no frame for desert_road/late_stop"
  ]
 }

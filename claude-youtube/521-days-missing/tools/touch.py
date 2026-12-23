@@ -20,6 +20,7 @@ a white edge) is filled from beside it and drawn anew as a thin soft line of `co
 {"at": [x, y], "r": [rx, ry], "cap": [x, y], "keep": 0.08}: what is brighter in the oval than the place `cap` is brought down to that colour (skin that shines through hair).
 {"lamp": [[[x, y], ...], ...], "r": [40, 190], "dim": [0.66, 0.56, 0.4], "glow": 0.5}: a lantern whose panes show the burnt-out wall behind them: the wall
 around it is taken down where it is burnt out, the panes (corners given) are filled with lamplight and a small bloom lies over it.
+{"hue": [120, 203], "box": [x0, y0, x1, y1], "mul": [0.45, 0.8, 1.22]}: what lies between these two hues (degrees) in the box, a sleeve, takes another colour.
 The untouched render is kept as .<camera>.untouched.png and is always the starting point, so the
 tool can be run again; a picture rendered anew afterwards is taken as the new starting point. Then the film's grade.
 """
@@ -36,6 +37,10 @@ for name in sys.argv[1:] or plan:
     if not (mark.exists() and keep.exists() and mark.stat().st_mtime >= pic.stat().st_mtime): keep.write_bytes(pic.read_bytes())
     im = cv2.imread(str(keep)).astype(np.float32); h, w = im.shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); y = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
     for t in plan[name]:
+        if "hue" in t:                                              # cloth of one colour takes another
+            q = cv2.cvtColor((im / 255).astype(np.float32), cv2.COLOR_BGR2HSV); a, b = t["hue"]; x0, y0, x1, y1 = t["box"]
+            k = np.clip((q[..., 0] - a) / 14, 0, 1) * np.clip((b - q[..., 0]) / 8, 0, 1) * np.clip((q[..., 1] - .12) / .12, 0, 1) * ((xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1))
+            k = cv2.GaussianBlur(k.astype(np.float32), (0, 0), 1.5)[..., None]; im = im * (1 - k) + np.clip(im * np.float32(t["mul"])[::-1], 0, 255) * k; continue
         if "hair" in t:
             o = t["hair"]; a = cv2.imread(str(pic.with_name(f"{cam}.hair.png")), cv2.IMREAD_UNCHANGED).astype(np.float32) / 65535; assert a.shape[:2] == (h, w), a.shape
             if "soft" in o: a = cv2.GaussianBlur(a, (0, 0), o["soft"])

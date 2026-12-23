@@ -30,11 +30,13 @@ A shot (design/edit/footage.json, "shots"):
   "crisp"             what the enlargement gets back in fine contrast (0.4 is light)
   "glide"             for leaves and bark (not for people): smooths along the edges, never across them, so that the steps of
                       the compression blocks go; the reach in film pixels
+  "still"             {"area": [[x, y], ...], "of": 5, "soft": 0.008}: in this part of the frame (shares of it; a tree trunk, never
+                      a person) the middle value of so many neighbouring frames, so that a loose hair flying past is gone
   "grade"             a name from "grades" or an entry of its own; {"like": name, ...} changes single values
 A grade works on the light itself (linear):
   "ev", "out"         stops over the frame, and outside the pools on top of it
   "pools"             [{"xy", "r", "soft", "to": {"xy", "r"}}] in shares of the frame, as in tools/tone.py
-  "shades"            [{"xy", "r", "soft", "ev"}] soft windows that go down by their own stops (a bright corner, a sign)
+  "shades"            [{"xy", "r", "soft", "ev", "to"}] soft windows that go down by their own stops (a bright corner, a sign)
   "sat", "out_sat"    colour left, in the pools and outside
   "hues"              [{"at": degrees, "width", "sat", "ev", "where": "out"}] calms one family of colours
   "curve"             [[in, out] ...] the luma curve on the display scale: its top is the white of the picture
@@ -520,11 +522,27 @@ def pictures(s, only=None):
            min(SW, int(bs[:, 2].max() + m) // 2 * 2), min(SH, int(bs[:, 3].max() + m) // 2 * 2))
     print(f"{s['id']}: source frames {frames[0]}-{frames[-1]} ({frames[0] / s['fps'] + s['begins']:.3f}-{(frames[-1] + 1) / s['fps'] + s['begins']:.3f} s), window {bs[0].round(1).tolist()} -> {bs[-1].round(1).tolist()}, "
           f"room to the fence {room.round(1).tolist()}", flush=True)
-    last = None
+    last, near, still = [None], {}, s.get("still")
+
+    def large(k):
+        if last[0] is None or last[0][0] != frames[k]:
+            last[0] = (frames[k], clean(frames[k] - first, box, Y, U, V, float(s.get("clean", 0.8))))
+        return enlarge(*last[0][1], ms[k], box, float(s.get("crisp", 0.4)), float(s.get("glide", 0.0)))
+
+    if still:
+        n = int(still.get("of", 5)); m = np.zeros((H, W), np.uint8)
+        cv2.fillPoly(m, [np.round(np.array(still["area"], float) * (W, H)).astype(np.int32)], 255)
+        m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), float(still.get("soft", 0.008)) * W)
+        ys, xs = np.where(m > 0.004); part = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; m = m[part]
     for k in range(s["frames"]) if only is None else only:
-        if last is None or last[0] != frames[k]:
-            last = (frames[k], clean(frames[k] - first, box, Y, U, V, float(s.get("clean", 0.8))))
-        yield finish(s, k, enlarge(*last[1], ms[k], box, float(s.get("crisp", 0.4)), float(s.get("glide", 0.0))))
+        if not still:
+            yield finish(s, k, large(k)); continue
+        a = max(0, min(s["frames"] - n, k - n // 2))
+        near = {j: near[j] if j in near else large(j) for j in range(a, a + n)}
+        now = [p.copy() for p in near[k]]
+        for i, p in enumerate(now):
+            p[part] += m * (np.median([near[j][i][part] for j in near], axis=0) - p[part])
+        yield finish(s, k, now)
 
 
 def make(s):

@@ -1,4 +1,4 @@
-in vec2 uv; layout(location=0) out vec4 o; uniform mat4 cam, inv; uniform vec3 eye, ph; uniform mat3 rot; uniform vec4 lit; uniform sampler2D bedN, bedF, noise; uniform float spanN, spanF, seed, tl, dead, thin, deep; uniform vec2 midN, land;
+in vec2 uv; layout(location=0) out vec4 o; uniform mat4 cam, inv; uniform vec3 eye, ph; uniform mat3 rot; uniform vec4 lit; uniform sampler2D bedN, bedF, noise; uniform float spanN, spanF, seed, tl, dead, thin, deep, cased; uniform vec2 midN, land;
 const vec3 B=vec3(.0374,.0758,.0039);                                  // half sizes of a plain slab phone
 vec4 bed(vec2 p){ vec2 q=(p-midN)/spanN+.5; float e=min(min(q.x,1.-q.x),min(q.y,1.-q.y)); vec4 f=textureLod(bedF,p/spanF+.5,0.); return e<0.?f:mix(f,textureLod(bedN,q,0.),smoothstep(0.,.06,e)); }
 float bz(vec2 p){ return bed(p).a; }
@@ -30,12 +30,14 @@ void main(){
   if(hit==3){ vec3 q=R*(p-ph), e=vec3(.0003,0,0), n=normalize(vec3(box(q+e.xyy)-box(q-e.xyy),box(q+e.yxy)-box(q-e.yxy),box(q+e.yyx)-box(q-e.yyx))); vec3 N=rot*n; bool front=q.z>B.z-.0012; vec2 s=abs(q.xy)-(B.xy-.0034);
     float ed=length(max(s+.006,0.))-.006; float scr=front?smoothstep(.0005,-.0005,ed):0.; vec3 r=reflect(rd,N); vec3 env; if(r.z>0.){ vec2 g; vec3 c; vec3 sp=p+r*((H-p.z)/max(r.z,.05)); waves(sp.xy,8,g,c); vec3 m=normalize(vec3(g,-1.)); float ci=-dot(r,m), k=1.-1.777*(1.-ci*ci); env=k>0.?sky(normalize(1.333*r+(1.333*ci-sqrt(k))*m)):fog(r)*1.3; env*=exp(-EXT*(H-p.z)*.5); } else env=vec3(.10,.16,.12);
     float fr=.045+.95*pow(1.-sat(-dot(rd,N)),5.), ca=caustic(p,8,true), nl=sat(dot(N,L)); vec3 sun=vec3(3.3,2.35,1.20)*exp(-EXT*(H-p.z)*.4); bool side=abs(n.z)<.8;
-    vec3 body=side?vec3(.34,.40,.48):vec3(.030,.040,.055); C=body*(sun*ca*nl+vec3(.12,.32,.36)*(.6+.4*N.z))+env*(side?.45:fr)+sun*ca*pow(sat(dot(N,normalize(L-rd))),90.)*.7;
+    // her phone's soft case, the coral red one from the quilt and the car seat: the sides, the back and a lip round the glass; wet and dull
+    float cs=cased*(front?smoothstep(-.00025,.00025,length(max(abs(q.xy)-B.xy+.0098,0.))-.0078):1.);
+    vec3 body=mix(side?vec3(.34,.40,.48):vec3(.030,.040,.055),vec3(.62,.105,.085),cs); C=body*(sun*ca*nl+vec3(.12,.32,.36)*(.6+.4*N.z))+env*mix(side?.45:fr,.05+.4*fr,cs)+sun*ca*pow(sat(dot(N,normalize(L-rd))),90.)*.7*(1.-.8*cs);
     if(dead>0.){                                                          // its light is out: a closed piece of black glass. No stones and no ripples show on it, only
       // the brighter water above lies on its far corner, wide and weak, and a thin line of that light runs round the rim
       float w=dot(r,L)+.050*(vn3(vec3(r.xy*vec2(11.,6.),T*.8))-.5), up=smoothstep(.825,.905,w); vec3 day=vec3(.50,.62,.52)*exp(-EXT*(H-p.z)*.35);
       float round=smoothstep(.9992,.95,abs(n.z)); vec3 G=vec3(.0008,.0013,.0016)+day*fr*(.03+2.3*up*up*(1.-.55*deep))+day*round*(.16+.42*sat(dot(N,L)))*(1.-.25*deep);
-      vec3 M=body*(sun*mix(ca,.5,.35)*nl*(1.-.3*deep)+vec3(.12,.30,.33)*(.42+.3*N.z))+day*.035; C=mix(C,side?M:G,dead); }
+      vec3 M=body*(sun*mix(ca,.5,.35)*nl*(1.-.3*deep)+vec3(.12,.30,.33)*(.42+.3*N.z))+day*.035*(1.-.6*cs); C=mix(C,mix(side?M:G,M,cs),dead); }
     float gl=.62+.38*smoothstep(.09,-.05,length(q.xy-vec2(0,.015))); C=mix(C,C*(1.-.7*lit.a)+vec3(1.,.19,.008)*lit.a*1.75*gl,scr); }
   // the water between: absorption, the sun's shafts, the phone's own light, the silt it lifts
   vec3 tr=vec3(1.), S=vec3(0.); const int N=20; float far=min(t,4.6), ds=far/float(N); vec3 e=EXT*.58;

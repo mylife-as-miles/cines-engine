@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SEGS = ROOT / "out/film/segs"
 EDL = ROOT / "design/edit/EDL_v2.json"
 # the same for every piece: only pieces with the same head can stand behind each other without a new encoding
-ENC = ["-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "medium", "-crf", "17", "-maxrate", "20M", "-bufsize", "40M", "-aq-mode", "3",
+ENC = ["-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "veryfast", "-crf", "17", "-maxrate", "16M", "-bufsize", "32M", "-aq-mode", "3",
        "-g", "48", "-keyint_min", "1", "-flags", "+cgop", "-pix_fmt", "yuv420p", "-threads", "2", *A.TAGS]
 
 

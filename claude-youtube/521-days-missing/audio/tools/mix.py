@@ -35,7 +35,8 @@ What goes in (all levels pre-master, the narration at -18 LUFS; the master then 
 - Score (audio/score/placements.json "cues"): each cue a file from an offset, placed at an anchor until another (or
   for "len" s), looped with a 2 s crossfade if the span outruns the file, set to its LUFS, or moved by a
   fixed "gain_db" (then a piece that has grown by some bars keeps the level of all its others), entering from nothing
-  (fade_in, squared), out by its fade_out (or its own decay), with optional gain automation ("auto": [[anchor, dB]]).
+  (fade_in, squared), out by its fade_out (or its own decay), with optional gain automation ("auto": [[anchor, dB]]; an
+  anchor with "?" in front counts only if its line is in the cut).
   The whole score is raised score_gain_db and ducked duck_db under the voice with slow moves (0.8 s down, 1.2 s up,
   0.25 s look-ahead, lines closer than 0.8 s merged): well down while anyone speaks, a little up between lines,
   never pumping.
@@ -108,6 +109,28 @@ def db2(g):
     return 10 ** (g / 20)
 
 
+def still(x, times=8.0):
+    """A room is steady. A single tick in it (a crackle in the water's air, a knock in the car) gives way to the sound 40 ms beside
+    it, so that a bed may begin anywhere in its file. A tick: its sharpest bend is "times" the file's usual one per 0.1 s."""
+    shape, x, b, f = x.shape, x.reshape(len(x), -1).copy(), SR // 10, int(0.003 * SR)
+    for _ in range(3):
+        h = np.abs(np.diff(np.vstack([x, x[:2]]), 2, axis=0)).max(1)
+        k = len(h) // b
+        m = h[:k * b].reshape(k, b).max(1)
+        hits = np.where(m > times * np.median(m))[0]
+        for i in hits:
+            j = i * b + int(h[i * b:(i + 1) * b].argmax())
+            p, q = max(0, j - int(0.005 * SR)), min(len(x), j + int(0.016 * SR))
+            d = -int(0.04 * SR) if p > int(0.04 * SR) else int(0.04 * SR)
+            w = np.ones(q - p, np.float32)
+            w[:f] = np.sin(np.linspace(0, np.pi / 2, f)) ** 2
+            w[-f:] = w[:f][::-1]
+            x[p:q] = x[p:q] * (1 - w)[:, None] + x[p + d:q + d] * w[:, None]
+        if not len(hits):
+            break
+    return x.reshape(shape)
+
+
 def edges(x, a=0.012, out=None):
     for d, tail in ((a, False), (a if out is None else out, True)):
         n = min(len(x) // 2, int(d * SR))
@@ -157,8 +180,8 @@ def build_clock(lines_sel, clock_cfg):
 
 
 class Clock:
-    # a line ("03.02"), a real voice or the second half of a split line ("02.07r", "06.05t"), a hold ("03.02h"), a shot
-    PAT = re.compile(r"(\d\d\.\d\d[a-z]{0,2}|[a-z]\d+-\d\d-\d\d[a-z]?)(?:@(-?[0-9.]+)|(\$))?((?:[+-][0-9.]+)*)$")
+    # a line ("03.02"), a real voice or a part of a split line ("02.07r", "06.05t", "06.05t1"), a hold ("03.02h"), a shot
+    PAT = re.compile(r"(\d\d\.\d\d(?:[a-z]{1,2}\d?)?|[a-z]\d+-\d\d-\d\d[a-z]?)(?:@(-?[0-9.]+)|(\$))?((?:[+-][0-9.]+)*)$")
 
     def __init__(self, voice, total, shots=()):
         self.seg = {v["id"]: v for v in voice}
@@ -177,6 +200,8 @@ class Clock:
             raise ValueError(f"bad anchor {a}")
         sid = m.group(1)
         extra = sum(float(d) for d in re.findall(r"[+-][0-9.]+", m.group(4) or ""))
+        if sid not in self.seg and "-" not in sid:                      # a line that was split later on ("06.05t" -> "06.05t1"): its first part
+            sid = next((k for k in self.order if k.startswith(sid) and k[len(sid):].isdigit()), sid)
         if "-" in sid and sid not in self.shots:
             raise ValueError(f"no shot {sid} in this cut")
         if sid not in self.seg and sid not in self.shots:
@@ -192,6 +217,14 @@ class Clock:
         elif m.group(3):
             t += span
         return t + extra, "in"
+
+
+def real_voices(voice, folder="audio/vo/scratch/v2"):
+    """The ids of the sentences that real people speak: marked "real" in the edit list or in the takes' own list, or ending in "r"."""
+    f = os.path.join(ROOT, folder, "lines.json")
+    L = json.load(open(f)) if os.path.exists(f) else []
+    marked = {x.get("id") or os.path.splitext(x["file"])[0].replace("_", ".") for x in (L if isinstance(L, list) else []) if x.get("real")}
+    return {v["id"] for v in voice if v.get("real") or v["id"] in marked or v["id"].endswith("r")}
 
 
 # ------------------------------------------------------------------------------------------------ envelopes
@@ -287,7 +320,7 @@ def main():
         return t0, min(t1, clock["duration"])
 
     # 1. narration
-    voice = np.zeros(N, np.float32)
+    voice, real = np.zeros(N, np.float32), real_voices(clock["voice"])
     prev_end, drift, spk = 0.0, [], np.zeros(N, bool)
     for v in clock["voice"]:
         if "text" not in v:
@@ -299,8 +332,8 @@ def main():
             spk[int(v["start"] * SR):min(N, int((v["start"] + v["speech"]) * SR))] = True
             prev_end = v["start"] + v["speech"]
             continue
-        # a real person's sentence (id with "r") is cut out of running speech: its room goes out over 45 ms instead of stopping
-        x = edges(ff_read(f, af="highpass=f=70"), out=0.045 if v["id"].endswith("r") else None) * db2(cues.get("voice_gain_db", {}).get(v["id"], 0.0))
+        # a real person's sentence is cut out of running speech: its room goes out over 45 ms instead of stopping
+        x = edges(ff_read(f, af="highpass=f=70"), out=0.045 if v["id"] in real else None) * db2(cues.get("voice_gain_db", {}).get(v["id"], 0.0))
         t = max(v["start"], prev_end + 0.2) if prev_end > v["start"] else v["start"]
         if t - v["start"] > 0.02:
             drift.append((v["id"], round(t - v["start"], 2)))
@@ -348,7 +381,7 @@ def main():
                 continue
             x = ff_read(f, af=f"lowpass=f={s['lp']}:poles=2,lowpass=f={s['lp']}:poles=2" if s.get("lp") else None)
             xi, _, _ = measure(x)
-            cache[key] = (x, xi)
+            cache[key] = (still(x), xi)
         if cache[key] is None:
             continue
         src, xi = cache[key]
@@ -430,7 +463,7 @@ def main():
         else:
             x = edges(x, 0.02)
         if q.get("auto"):
-            pts = [(clk.t(an)[0] - t0, g) for an, g in q["auto"]]
+            pts = [(clk.t(an.lstrip("?"))[0] - t0, g) for an, g in q["auto"] if an[0] != "?" or an[1:].split("+")[0] in clk.seg]
             tt = np.arange(n) / SR
             x *= db2(np.interp(tt, [p for p, _ in pts], [g for _, g in pts]).astype(np.float32))[:, None]
         put(score, x, t0)
