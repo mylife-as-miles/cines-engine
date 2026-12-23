@@ -76,8 +76,7 @@ FILM_DIR = ROOT / "out/film"
 SHOTS = FILM_DIR / "shots"
 TONES = ROOT / "design/edit/tones.json"      # shot id -> its one light (tools/tone.py)
 CUT = ROOT / "design/edit/cut.json"
-DEFAULT_PY = "/tmp/claude-0/-home-user-cines-engine/73593c7c-6dfc-5879-82bf-97979958b8ab/scratchpad/gfxenv/bin/python"
-PY = os.environ.get("GFX_PY") or (DEFAULT_PY if os.path.exists(DEFAULT_PY) else sys.executable)
+PY = os.environ.get("GFX_PY") or sys.executable          # a Python with requirements/gfx.txt
 W, H, FPS = 1920, 1080, 24
 RENDER_VERSION = 2                       # bump to invalidate every cached shot
 DRAFT = os.environ.get("DRAFT") == "1"   # a quick look: the 3D camera at two thirds of the size

@@ -1,0 +1,4 @@
+# Listening back to takes and the mix with a speech recogniser.
+faster-whisper==1.2.1
+onnxruntime==1.29.0
+numpy==2.5.3

@@ -1,0 +1,9 @@
+# Debian/Ubuntu packages: apt-get install -y $(grep -v "^#" apt.txt)
+ffmpeg
+fluidsynth
+musescore-general-soundfont
+tesseract-ocr
+poppler-utils
+libegl1
+libegl-mesa0
+libgl1-mesa-dri

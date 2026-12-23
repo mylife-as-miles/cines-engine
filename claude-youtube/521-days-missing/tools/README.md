@@ -1,8 +1,8 @@
 # The edit tools
 
 Run everything from the project folder (`claude-youtube/521-days-missing`) with the graphics Python, which has numpy and
-OpenCV (`GFX=/tmp/claude-0/-home-user-cines-engine/73593c7c-6dfc-5879-82bf-97979958b8ab/scratchpad/gfxenv/bin/python`;
-set `GFX_PY` to use another). Node and Playwright are preinstalled; the tools find Playwright through `npm root -g`.
+OpenCV (`requirements/gfx.txt`;
+call it `GFX` below, and set `GFX_PY` if `assemble.py` should use a different one from the one that runs it). Node and Playwright are preinstalled; the tools find Playwright through `npm root -g`.
 
 | File | What it does |
 | --- | --- |
@@ -12,6 +12,11 @@ set `GFX_PY` to use another). Node and Playwright are preinstalled; the tools fi
 | `type.html` | Story typography (supers, a large word, the day counter), ported from the last film's `gfx/type.html`. |
 | `page_render.js` | Renders any canvas page (`type.html` or `gfx/<name>.html`) to an alpha layer (`.mov`, QuickTime RLE) or a still. |
 | `parse_script.py` | (not part of the edit) the script parser. |
+| `segments.py`, `smaller.py` | The finished film shot by shot, joined with the mix; a smaller copy. |
+| `footage.py`, `photo_clips.py`, `house_photos.py` | Real news footage, the real photographs on our desk, pages on our screens. |
+| `voice_cards.py` | The real people's words and the wave of their voice over the picture (`gfx/voice.html`). |
+| `dolly.py`, `air.py`, `tone.py`, `title_valley.py` | Camera moves through stills, moving air, one light per shot, the title's picture. |
+| `build/` | The order of work and the glue: see `../HOW_IT_WAS_MADE.md`. |
 
 ## Commands
 
