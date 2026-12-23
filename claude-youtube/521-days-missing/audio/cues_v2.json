@@ -67,11 +67,20 @@
   {
    "id": "B01b",
    "from": "v2-01-08",
-   "to": "02.01",
+   "to": "v2-01-11",
    "sound": "amb_meeting_room",
    "lufs": -44,
    "xfade": 0.35,
    "why": "the call again"
+  },
+  {
+   "id": "B01t",
+   "from": "v2-01-11",
+   "to": "02.01",
+   "sound": "amb_lake_dusk",
+   "lufs": -44,
+   "xfade": 0.6,
+   "why": "the title: evening air over the valley"
   },
   {
    "id": "B02",
@@ -300,7 +309,7 @@
    "sound": "amb_house_night",
    "lufs": -50,
    "xfade": 0.5,
-   "why": "the other player's mother in her own kitchen and at her laptop, by day: her recording brings its room, so almost nothing"
+   "why": "the other player's mother, her own rooms by day, and what she tells: her recordings bring their rooms, so almost nothing"
   },
   {
    "id": "B10",
@@ -359,11 +368,29 @@
   {
    "id": "B13d",
    "from": "v2-08-04",
-   "to": "v2-08-06",
+   "to": "v2-08-04u",
    "sound": "amb_desert_wind",
    "lufs": -42,
    "xfade": 0.6,
    "why": "the open front door, already under her last words, then the drive away"
+  },
+  {
+   "id": "B13m",
+   "from": "v2-08-04u",
+   "to": "v2-08-05",
+   "sound": "amb_house_night",
+   "lufs": -50,
+   "xfade": 0.5,
+   "why": "the notice, and the other player's mother: her recording brings its room, so almost nothing"
+  },
+  {
+   "id": "B13e",
+   "from": "v2-08-05",
+   "to": "v2-08-06",
+   "sound": "amb_desert_wind",
+   "lufs": -42,
+   "xfade": 0.6,
+   "why": "the drive away"
   },
   {
    "id": "B13h",
@@ -377,11 +404,20 @@
   {
    "id": "B13l",
    "from": "v2-08-06b",
-   "to": "v2-08-07",
+   "to": "v2-08-06p",
    "sound": "amb_hull",
    "lufs": -48,
    "xfade": 0.5,
    "why": "the two lamps side by side, under the other player's own voice: the freighter, very low"
+  },
+  {
+   "id": "B13p",
+   "from": "v2-08-06p",
+   "to": "v2-08-07",
+   "sound": "amb_office_night",
+   "lufs": -46,
+   "xfade": 0.5,
+   "why": "the folder on the desk"
   },
   {
    "id": "B13b",
@@ -404,11 +440,20 @@
   {
    "id": "B15",
    "from": "09.01",
-   "to": "09.04$+0.3",
+   "to": "v2-09-05w",
    "sound": "amb_lake_dusk",
    "lufs": -43,
    "xfade": 0.6,
    "why": "back to the lake town; it goes with the picture, and the last note is left alone"
+  },
+  {
+   "id": "B16",
+   "from": "v2-09-05w",
+   "to": "v2-09-06",
+   "sound": "amb_dawn_birds",
+   "lufs": -45,
+   "xfade": 0.25,
+   "why": "morning outside her window; it stops with the picture"
   }
  ],
  "effects": [],

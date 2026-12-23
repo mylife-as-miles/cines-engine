@@ -194,7 +194,7 @@
   "mode": null,
   "move": null,
   "plan": null,
-  "in": 2.25
+  "in": 2.2
  },
  "v2-03-04": {
   "kind": "clip",
@@ -381,40 +381,13 @@
   ]
  },
  "v2-05-09": {
-  "play": [
-   {
-    "at": "05.05+2.80",
-    "file": "out/stages/lantern/color_suspect.png"
-   },
-   {
-    "at": "05.05+2.92",
-    "file": "out/stages/lantern/color_suspect_dark.png"
-   },
-   {
-    "at": "05.05+3.00",
-    "file": "out/stages/lantern/color_suspect_dark.png"
-   },
-   {
-    "at": "05.05+3.05",
-    "file": "out/stages/lantern/color_suspect.png"
-   },
-   {
-    "at": "05.05+3.16",
-    "file": "out/stages/lantern/color_suspect.png"
-   },
-   {
-    "at": "05.05+3.26",
-    "file": "out/stages/lantern/color_suspect_dark.png"
-   }
-  ],
-  "move": {
-   "push": 5,
-   "drift": -1.5
-  },
-  "c": [
-   0.5,
-   0.5
-  ]
+  "kind": "clip",
+  "clip": "out/screens/v2-05-09g.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  },
  "v2-05-10": {
   "play": {
@@ -547,33 +520,16 @@
   "gfx": null,
   "mode": null,
   "move": null,
-  "plan": null
+  "plan": null,
+  "in": 2.0
  },
  "v2-06-09": {
   "reveal": {
    "file": "out/stages/call_room/color_desk_phone_lit.png",
    "wipe": false,
-   "at": "06.05t+2.69",
+   "at": "06.05w+0.55",
    "dur": 0.1
   }
- },
- "v2-06-10": {
-  "plate": "call_room/speaker_unlit",
-  "reveal": {
-   "file": "out/stages/call_room/color_speaker_graded.png",
-   "wipe": false,
-   "at": "06.05t+5.78",
-   "dur": 0.3,
-   "instead": true
-  },
-  "move": {
-   "push": 4.5,
-   "drift": 0.8
-  },
-  "c": [
-   0.496,
-   0.504
-  ]
  },
  "v2-06-11": {
   "kind": "clip",
@@ -582,7 +538,8 @@
   "gfx": null,
   "mode": null,
   "move": null,
-  "plan": null
+  "plan": null,
+  "in": 0.0
  },
  "v2-07-11": {
   "kind": "clip",
@@ -780,16 +737,6 @@
   "move": null,
   "plan": null
  },
- "v2-07-05": {
-  "move": {
-   "push": 7.5,
-   "drift": -1.8
-  },
-  "c": [
-   0.55,
-   0.45
-  ]
- },
  "v2-01-04": {
   "move": {
    "push": 4.5,
@@ -846,14 +793,13 @@
   ]
  },
  "v2-03-02": {
-  "move": {
-   "push": 4.5,
-   "drift": -0.8
-  },
-  "c": [
-   0.5,
-   0.5
-  ]
+  "kind": "clip",
+  "clip": "out/photos/v2-03-02.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  },
  "v2-04-05": {
   "move": {
@@ -916,7 +862,7 @@
  },
  "v2-06-07c": {
   "kind": "clip",
-  "clip": "out/footage/v2-06-07c.mp4",
+  "clip": "out/footage/v2-06-07c_hold.mp4",
   "plate": null,
   "gfx": null,
   "mode": null,
@@ -934,7 +880,7 @@
  },
  "v2-05-08": {
   "kind": "clip",
-  "clip": "out/footage/v2-05-08.mp4",
+  "clip": "out/footage/v2-05-08k.mp4",
   "plate": null,
   "gfx": null,
   "mode": null,
@@ -1110,17 +1056,6 @@
    0.522
   ]
  },
- "v2-07-04": {
-  "z": 1.05,
-  "move": {
-   "push": 5,
-   "drift": -2.8
-  },
-  "c": [
-   0.504,
-   0.4775
-  ]
- },
  "v2-07-06": {
   "drop": true
  },
@@ -1202,5 +1137,151 @@
   "move": null,
   "plan": null,
   "see": "A desert highway at night, seen from a car: the road runs towards us, a pair of tail-lights far off keeps its distance."
+ },
+ "v2-01-02c": {
+  "kind": "clip",
+  "clip": "out/footage/v2-01-02c.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-01-11": {
+  "kind": "clip",
+  "clip": "out/title/valley.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "add_layers": [
+   {
+    "page": "type",
+    "mode": "title",
+    "t0": 0.0,
+    "hold": true,
+    "params": {
+     "w": "521 DAYS MISSING",
+     "size": 152,
+     "land": 1.35,
+     "last": 3.39,
+     "y": 0.215,
+     "matte": 0,
+     "drift": 0.02
+    }
+   }
+  ]
+ },
+ "v2-02-03": {
+  "hero": true
+ },
+ "v2-06-08f": {
+  "kind": "clip",
+  "clip": "out/footage/v2-06-08f.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-08g": {
+  "z": 1.3,
+  "c": [
+   0.5,
+   0.56
+  ]
+ },
+ "v2-06-10h": {
+  "kind": "clip",
+  "clip": "out/footage/v2-06-10h.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-10m": {
+  "kind": "clip",
+  "clip": "out/footage/v2-06-10m.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-06-10s": {
+  "z": 1.3,
+  "c": [
+   0.5,
+   0.56
+  ]
+ },
+ "v2-07-03": {
+  "kind": "clip",
+  "clip": "out/footage/v2-07-03s.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null,
+  "hero": true
+ },
+ "v2-07-05p": {
+  "kind": "clip",
+  "clip": "out/photos/v2-07-05p.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-04u": {
+  "kind": "clip",
+  "clip": "out/screens/v2-08-04u.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-04m": {
+  "kind": "clip",
+  "clip": "out/footage/v2-08-04m.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-06p": {
+  "kind": "clip",
+  "clip": "out/photos/v2-08-06p.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-08-09d": {
+  "kind": "clip",
+  "clip": "out/footage/v2-08-09d.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
+ },
+ "v2-09-04r": {
+  "file": "out/stages/basement_room/color_share_signal.png"
+ },
+ "v2-09-04m": {
+  "kind": "clip",
+  "clip": "out/footage/v2-09-03b.mp4",
+  "plate": null,
+  "gfx": null,
+  "mode": null,
+  "move": null,
+  "plan": null
  }
 }

@@ -4,6 +4,35 @@ The plan for the author's V2 recording script (50 lines), in the four on-screen 
 
 **State on 23 December 2026.** The film now has 103 shots in 6:08.5, with real footage and real voices in it (`design/DECISIONS.md`, the rows of 23 December). The tables below are still the plan of 20 December (92 shots, 5:14.9): its times, and most of its pictures. Many pictures have changed since: full colour, the night freighter in the place of the game, the graphics in 3D. Every shot as it is now stands in `design/shotplan_v2.json`, its time and file in `design/edit/EDL_v2.md`. Brought up to date here on 23 December: shot 03-02, and the shots with real footage or a real voice. **A time in brackets in a table, and a time marked "film" in the list of words, is from the film of 23 December;** every other time is the old plan's.
 
+**Second version, later on 23 December 2026.** 116 shots in 6:56.2. It has a title after the hook, the girl as our own figure from behind, his photographs held longer, ten real voices with their words and a sound wave, and more news pictures. New or changed against the first version:
+
+| Shot | Line | Time | Sec | What is seen | Note |
+| --- | --- | --- | --- | --- | --- |
+| v2-01-02c | 01.01r | 0:08.7 | 3.3 | Real footage: the player carries his open laptop, the real game on it; his own voice over it. | KOAA, Nov 2026; his voice from KUTV. He is 16: heard, never shown or named. |
+| v2-01-11 | 01.04 | 0:33.9 | 6.8 | The title. A valley at nightfall from the air: the lights of a town come on, and one orange light goes out: 521 DAYS MISSING. | Two whole bars of the music; the light goes out on the second. |
+| v2-02-01b | 02.01 | 0:43.6 | 4.6 | She sits on her bed in her own room, her back to us, the phone lit in her hands. | Our own figure. Never her face, her name or a photograph of her. |
+| v2-02-03 | 02.02 | 0:48.2 | 5.2 | The same evening from her door: she is on the bed, her back to us; the phone goes dark. | The next morning's picture (v2-02-07) is this frame without her. |
+| v2-03-02 | 03.01 | 1:44.0 | 5.0 | The lamp comes on over one photograph of him, then the second: two photographs of one man, held in silence after his name. | The author supplied the photographs (22 Dec 2026). The faces are never changed, marked or lit for effect; the files stay outside Git. |
+| v2-05-08 | 05.04 | 3:12.7 | 2.1 | Real footage: the real game on a phone in two hands. | KSL report, Nov 2026 (shown by KKTV). |
+| v2-05-09 | 05.05 | 3:16.9 | 2.5 | The real game's vote on the player's own screen in his dark room. | The game's picture is from KOAA's report, Nov 2026; the room is ours. |
+| v2-06-06s | 06.04 | 3:48.6 | 2.2 | Over her shoulder in the cellar: her hands, the phone, the pale light of the page. | Our own figure, from behind. |
+| v2-06-08f | 06.05t | 4:14.3 | 2.0 | Real footage: the sign of an FBI office. | KSL report, Nov 2026. |
+| v2-06-08g | 06.05vr | 4:16.2 | 3.8 | The cellar from the back of the room: she sits on the floor against the bed, small, the phone in her hands. | Our own figure, from behind. |
+| v2-06-10h | 06.05vr | 4:20.0 | 5.6 | Real footage: hands typing at night. | KSL report, Nov 2026. |
+| v2-06-10m | 06.05vr | 4:25.6 | 3.5 | Real footage: the other player's mother tells how she looked for the house. | KSL report, Nov 2026, in sync. The real house and its address are never shown. |
+| v2-06-10s | 06.05vr | 4:29.1 | 4.1 | The girl from behind, the phone's orange light on her. | 'That's where I'm at.' |
+| v2-07-03 | 07.03 | 4:47.6 | 7.3 | Three pictures side by side: his mother at her laptop (real), the girl from behind, the agents who listen. | No call window, no interface. |
+| v2-07-05p | 07.04 | 4:54.9 | 2.1 | One of his photographs among the papers on the agents' desk, late. | As before: the face is not changed. |
+| v2-08-04u | 08.03 | 5:41.1 | 2.5 | The FBI's own public notice, 'Case update', on the agents' laptop; only its picture. | From KOAA's report, Nov 2026. The text beside it names places and is left out. |
+| v2-08-04m | 08.03r | 5:43.6 | 6.5 | Real footage: the other player's mother on what it meant. | KUTV, Nov 2026, in sync. |
+| v2-08-06p | 08.05 | 6:07.2 | 2.4 | His photograph under a paper clip in an open folder. | As before. |
+| v2-08-09d | 08.06 | 6:14.7 | 2.5 | Real footage: the court paper with the two names of the case. | KSL report, Nov 2026. No mark on his name. |
+| v2-09-04r | 09.03r | 6:41.0 | 2.5 | Her hands and the phone again, from behind. | '... a little girl reaching out a hand asking for help' |
+| v2-09-04m | 09.03r | 6:43.5 | 2.9 | Real footage: the other player's mother, silent. | KUTV, Nov 2026: a listening moment of the same interview. |
+| v2-09-05w | 09.04 | 6:49.7 | 3.5 | Morning. She stands at a window with her back to us. | No reunion, no place, no words. |
+
+Taken out: v2-02-02, v2-06-10, v2-07-04, v2-07-05. Every shot with its time stands in `design/edit/EDL_v2.md`.
+
 **Counts (20 December).** 92 shots in 5:14.9 (average 3.4 s a shot). The cold open runs to 0:30.2; the promise ('She found help through someone she met playing Among Us') lands from 0:05.2. 54 distinct 3D frames (18 already rendered as finals); 16 graphics entries. Shot ids are `v2-<section>-<n>` so they never collide with V1's in `out/film/shots/`.
 
 **Timing.** From the narration's real durations in `audio/vo/scratch/v2/lines.json` (the same figures as `audio/vo/timing_v2.json`): 50 of 50 lines measured. Cuts land on words: word starts come from a speech-to-text alignment of each take (analysis only), and a cut sits 0.04 s before its word. 1.0 s of room tone before the first word; holds after 01.04 (1.2 s, the second phone lights) and 06.04 (1.0 s, V2's two beats and the date change); a 0.2 s tail so the black runs exactly 3.0 s.
@@ -20,7 +49,7 @@ The plan for the author's V2 recording script (50 lines), in the four on-screen 
 
 ## Rules every frame keeps
 
-- **The survivor** is only ever a small figure from behind (basement_room.call and call_wide, split_frame:ends). Never her face, name or photograph; no invented chat or screenshot; no staged abuse. 03.04's confinement and 'sleeping up against a wall' are an empty window and an empty corner.
+- **The survivor** is only ever our own figure from behind (her own room, the cellar, a window in daylight). Never her face, name or photograph; no invented chat or screenshot; no staged abuse. 03.04's confinement and 'sleeping up against a wall' are an empty window and an empty corner.
 - **Other people, in our own pictures.** The other player is never shown. His mother is seen only from behind (gamer_room.parent, parent_call); the girl's mother is not shown. The accused is never a figure: his house, a shut door and a road stand for him. His name appears only as document text in the release (03.01), never marked.
 - **Other people, in real material (from 23 December 2026).** The accused's two FBI photographs lie on the desk in 03-02, unaltered and unmarked. The girl's mother is heard, never shown (02-11c to 02-11e). The other player's mother is heard and shown, because she spoke on national television (06-07b, 06-07c, 06-08, 08-01b, 08-03b, 08-03c); she is not named. The other player is 16: he is heard (06.04r, 08.04r), his face is never shown, he is never named; in 05-08 and 06-06b only his hand and his sweater are in the picture. The town of Huntington is seen in its road sign (03-02b), never the real house. In our own pictures the other player's mother has dark brown hair since 23 December, as she has in the news footage.
 - **No labels, tags, citations or credits** on screen. Story type only: dates, places, times, the day count, document text, the legal card and the three chapter titles. The narration carries the attribution ('Local reporting on the federal complaint', 'According to reporting on the complaint').

@@ -145,3 +145,9 @@ and `musescore-general-soundfont`). Free, no drums, no synth pads. `audio/score/
   -16.4 LUFS (median); music and rooms 14.5 dB below the words (11.0 to 19.5), 8.1 dB below in long pauses. The real
   voices sit within 0.4 dB of the narrator around them. A speech recogniser checked 16 lines of the finished mix,
   among them all six real voices: two words were misheard, none was covered.
+
+## Second version of the film (6:56.2, 23 December 2026)
+
+- The first piece now has 100 bars and the second 17. `piano` begins with the title, 6.78 s before line 02.01, so the title stands on its first two bars; the music is up by 5 dB there because nobody speaks.
+- The second piece begins under his mother's "It was the most amazing feeling" (08.03r) instead of line 08.04, and has a 17th bar, one bar of the accompaniment alone, under her voice.
+- The mix measures -14.1 LUFS, true peak -1.8 dB; the music lies 16.7 dB under the voice.

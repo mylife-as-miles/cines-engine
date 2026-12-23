@@ -7,9 +7,9 @@
   1920,
   1080
  ],
- "total_frames": 8844,
- "duration": 368.5,
- "duration_tc": "6:08.50",
+ "total_frames": 9989,
+ "duration": 416.208,
+ "duration_tc": "6:56.20",
  "timing": "measured narration, audio/vo/timing_v2.json (the takes: audio/vo/scratch/v2/lines.json)",
  "shots": [
   {
@@ -197,10 +197,116 @@
    "line": "01.01"
   },
   {
-   "id": "v2-01-03",
+   "id": "v2-01-02c",
    "start": 8.6667,
    "start_tc": "0:08.66",
    "start_frame": 208,
+   "frames": 80,
+   "duration": 3.3333,
+   "source": {
+    "kind": "clip",
+    "clip": "out/footage/v2-01-02c.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
+   },
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 3.3333,
+     "in": 1.0107,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 700,
+      "veil": 0.8,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "And",
+          1.04
+         ],
+         [
+          "then",
+          1.39
+         ],
+         [
+          "she",
+          1.59
+         ],
+         [
+          "told",
+          1.89
+         ],
+         [
+          "me",
+          2.25
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "how",
+          2.51
+         ],
+         [
+          "she",
+          2.77
+         ],
+         [
+          "was",
+          2.95
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "on",
+          3.2
+         ],
+         [
+          "the",
+          3.27
+         ],
+         [
+          "news.",
+          3.39
+         ]
+        ]
+       ]
+      ],
+      "env": "AGssptw48+882yvufghijjpsqiogWabcdcdY175673332xhPFBWYKm7+//+vTMKMSltvvxwxtccgWj4873uifmkljey1mju0zvurr113xmhedkqmieox2yogaYRSrvy1ppstbKDA",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "01.01r"
+   ],
+   "note": "KOAA, Nov 2026; his voice from KUTV. He is 16: heard, never shown or named.",
+   "see": "Real footage: the player carries his open laptop, the real game on it; his own voice over it.",
+   "line": "01.01r"
+  },
+  {
+   "id": "v2-01-03",
+   "start": 12.0,
+   "start_tc": "0:12.00",
+   "start_frame": 288,
    "frames": 86,
    "duration": 3.5833,
    "source": {
@@ -264,9 +370,9 @@
   },
   {
    "id": "v2-01-04",
-   "start": 12.25,
-   "start_tc": "0:12.25",
-   "start_frame": 294,
+   "start": 15.5833,
+   "start_tc": "0:15.58",
+   "start_frame": 374,
    "frames": 61,
    "duration": 2.5417,
    "source": {
@@ -519,9 +625,9 @@
   },
   {
    "id": "v2-01-05",
-   "start": 14.7917,
-   "start_tc": "0:14.79",
-   "start_frame": 355,
+   "start": 18.125,
+   "start_tc": "0:18.12",
+   "start_frame": 435,
    "frames": 46,
    "duration": 1.9167,
    "source": {
@@ -610,9 +716,9 @@
   },
   {
    "id": "v2-01-06",
-   "start": 16.7083,
-   "start_tc": "0:16.70",
-   "start_frame": 401,
+   "start": 20.0417,
+   "start_tc": "0:20.04",
+   "start_frame": 481,
    "frames": 63,
    "duration": 2.625,
    "source": {
@@ -676,9 +782,9 @@
   },
   {
    "id": "v2-01-07",
-   "start": 19.3333,
-   "start_tc": "0:19.33",
-   "start_frame": 464,
+   "start": 22.6667,
+   "start_tc": "0:22.66",
+   "start_frame": 544,
    "frames": 76,
    "duration": 3.1667,
    "source": {
@@ -713,9 +819,9 @@
   },
   {
    "id": "v2-01-08",
-   "start": 22.5,
-   "start_tc": "0:22.50",
-   "start_frame": 540,
+   "start": 25.8333,
+   "start_tc": "0:25.83",
+   "start_frame": 620,
    "frames": 107,
    "duration": 4.4583,
    "source": {
@@ -751,9 +857,9 @@
   },
   {
    "id": "v2-01-09",
-   "start": 26.9583,
-   "start_tc": "0:26.95",
-   "start_frame": 647,
+   "start": 30.2917,
+   "start_tc": "0:30.29",
+   "start_frame": 727,
    "frames": 37,
    "duration": 1.5417,
    "source": {
@@ -788,11 +894,11 @@
   },
   {
    "id": "v2-01-10",
-   "start": 28.5,
-   "start_tc": "0:28.50",
-   "start_frame": 684,
-   "frames": 40,
-   "duration": 1.6667,
+   "start": 31.8333,
+   "start_tc": "0:31.83",
+   "start_frame": 764,
+   "frames": 49,
+   "duration": 2.0417,
    "source": {
     "kind": "plate",
     "image": "out/stages/basement_room/color_phone_dark.png",
@@ -848,12 +954,41 @@
    "line": "01.04"
   },
   {
+   "id": "v2-01-11",
+   "start": 33.875,
+   "start_tc": "0:33.87",
+   "start_frame": 813,
+   "frames": 163,
+   "duration": 6.7917,
+   "source": {
+    "kind": "clip",
+    "clip": "out/title/valley.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
+   },
+   "layers": [
+    {
+     "page": "tools/type.html",
+     "mode": "title",
+     "t0": 0.0,
+     "secs": 6.7917,
+     "in": 0.0,
+     "hash": "w=521%20DAYS%20MISSING&size=152&land=1.35&last=3.39&y=0.215&matte=0&drift=0.02"
+    }
+   ],
+   "voice": [],
+   "note": "Two whole bars of the music; the light goes out on the second.",
+   "see": "The title. A valley at nightfall from the air: the lights of a town come on, and one orange light goes out: 521 DAYS MISSING.",
+   "line": "01.04"
+  },
+  {
    "id": "v2-02-01",
-   "start": 30.1667,
-   "start_tc": "0:30.16",
-   "start_frame": 724,
-   "frames": 119,
-   "duration": 4.9583,
+   "start": 40.6667,
+   "start_tc": "0:40.66",
+   "start_frame": 976,
+   "frames": 70,
+   "duration": 2.9167,
    "source": {
     "kind": "plate",
     "image": "out/stages/lake_town/color_street_night.png",
@@ -925,9 +1060,9 @@
      "page": "tools/type.html",
      "mode": "super",
      "t0": 0.3,
-     "secs": 4.6583,
+     "secs": 2.6167,
      "in": 0.0,
-     "hash": "a=GOODNIGHT&b=MAY%2029,%202025%20/%20UTAH&pos=tl&out=3.908"
+     "hash": "a=GOODNIGHT&b=MAY%2029,%202025%20/%20UTAH&pos=tl&out=1.867"
     }
    ],
    "voice": [
@@ -938,124 +1073,70 @@
    "line": "02.01"
   },
   {
-   "id": "v2-02-02",
-   "start": 35.125,
-   "start_tc": "0:35.12",
-   "start_frame": 843,
-   "frames": 61,
-   "duration": 2.5417,
+   "id": "v2-02-01b",
+   "start": 43.5833,
+   "start_tc": "0:43.58",
+   "start_frame": 1046,
+   "frames": 110,
+   "duration": 4.5833,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/lake_town/color_window_night.png",
-    "move": {
-     "push": 3.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.03412
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": 1.5,
-     "dolly": 6,
-     "hold": [
-      0.535,
-      0.42
-     ],
-     "wires": 2.5
-    },
-    "depth": "out/stages/lake_town/window_night.depth.json",
-    "tone": {
-     "ev": -0.3,
-     "out": -1.9,
-     "pools": [
-      {
-       "xy": [
-        0.535,
-        0.42
-       ],
-       "r": [
-        0.24,
-        0.34
-       ],
-       "soft": 1.4
-      }
-     ],
-     "sat": 0.75,
-     "gamma": 1.1
-    }
+    "missing": "no frame for girl_room/goodnight",
+    "slate": "v2-02-01b"
    },
    "layers": [],
    "voice": [
     "02.01"
    ],
-   "see": "The family house from the street: one upstairs window lit, the porch lamp cold white.",
+   "note": "Our own figure. Never her face, her name or a photograph of her.",
+   "see": "She sits on her bed in her own room, her back to us, the phone lit in her hands.",
    "line": "02.01"
   },
   {
    "id": "v2-02-03",
-   "start": 37.6667,
-   "start_tc": "0:37.66",
-   "start_frame": 904,
+   "start": 48.1667,
+   "start_tc": "0:48.16",
+   "start_frame": 1156,
    "frames": 125,
    "duration": 5.2083,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/girl_room/color_wide_night.png",
-    "move": {
-     "push": 3.0
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.004,
-     1.03412
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": 2.5,
-     "dolly": 5,
-     "hold": [
-      0.36,
-      0.4
-     ]
-    },
-    "depth": "out/stages/girl_room/wide_night.depth.json"
+    "missing": "no frame for girl_room/doorway_night",
+    "slate": "v2-02-03"
    },
    "layers": [],
    "voice": [
     "02.02"
    ],
-   "see": "Her room at night: the desk lamp is on, nobody is there.",
+   "note": "The next morning's picture (v2-02-07) is this frame without her.",
+   "see": "The same evening from her door: she is on the bed, her back to us; the phone goes dark.",
    "line": "02.02"
   },
   {
    "id": "v2-02-04",
-   "start": 42.875,
-   "start_tc": "0:42.87",
-   "start_frame": 1029,
-   "frames": 218,
-   "duration": 9.0833,
+   "start": 53.375,
+   "start_tc": "0:53.37",
+   "start_frame": 1281,
+   "frames": 219,
+   "duration": 9.125,
    "source": {
     "kind": "plate",
     "image": "out/stages/night_table/color_clock_944.png",
@@ -1081,39 +1162,39 @@
     "play": {
      "keys": [
       [
-       -0.0087,
+       -0.0003,
        "out/stages/night_table/color_clock_944.png"
       ],
       [
-       1.2913,
+       1.2997,
        "out/stages/night_table/color_clock_944.png"
       ],
       [
-       1.5413,
+       1.5497,
        "out/stages/night_table/color_clock_944_signal.png"
       ],
       [
-       3.7773,
+       3.7857,
        "out/stages/night_table/color_clock_944_signal.png"
       ],
       [
-       3.8173,
+       3.8257,
        "out/stages/night_table/color_clock_952_signal.png"
       ],
       [
-       5.8573,
+       5.8657,
        "out/stages/night_table/color_clock_952_signal.png"
       ],
       [
-       6.1273,
+       6.1357,
        "out/stages/night_table/color_clock_952.png"
       ],
       [
-       7.1973,
+       7.2057,
        "out/stages/night_table/color_clock_952.png"
       ],
       [
-       7.3173,
+       7.3257,
        "out/stages/night_table/color_clock_1037.png"
       ]
      ]
@@ -1129,11 +1210,11 @@
   },
   {
    "id": "v2-02-06",
-   "start": 51.9583,
-   "start_tc": "0:51.95",
-   "start_frame": 1247,
-   "frames": 54,
-   "duration": 2.25,
+   "start": 62.5,
+   "start_tc": "1:02.50",
+   "start_frame": 1500,
+   "frames": 53,
+   "duration": 2.2083,
    "source": {
     "kind": "plate",
     "image": "out/stages/tower/color_night.png",
@@ -1159,19 +1240,19 @@
     "play": {
      "keys": [
       [
-       -0.006,
+       -0.0393,
        "out/stages/tower/color_night.png"
       ],
       [
-       0.114,
+       0.0807,
        "out/stages/tower/color_night_on.png"
       ],
       [
-       1.044,
+       1.0107,
        "out/stages/tower/color_night_on.png"
       ],
       [
-       1.594,
+       1.5607,
        "out/stages/tower/color_night.png"
       ]
      ]
@@ -1204,9 +1285,9 @@
   },
   {
    "id": "v2-02-07",
-   "start": 54.2083,
-   "start_tc": "0:54.20",
-   "start_frame": 1301,
+   "start": 64.7083,
+   "start_tc": "1:04.70",
+   "start_frame": 1553,
    "frames": 127,
    "duration": 5.2917,
    "source": {
@@ -1280,9 +1361,9 @@
   },
   {
    "id": "v2-02-08",
-   "start": 59.5,
-   "start_tc": "0:59.50",
-   "start_frame": 1428,
+   "start": 70.0,
+   "start_tc": "1:10.00",
+   "start_frame": 1680,
    "frames": 44,
    "duration": 1.8333,
    "source": {
@@ -1351,9 +1432,9 @@
   },
   {
    "id": "v2-02-09",
-   "start": 61.3333,
-   "start_tc": "1:01.33",
-   "start_frame": 1472,
+   "start": 71.8333,
+   "start_tc": "1:11.83",
+   "start_frame": 1724,
    "frames": 64,
    "duration": 2.6667,
    "source": {
@@ -1419,9 +1500,9 @@
   },
   {
    "id": "v2-02-10",
-   "start": 64.0,
-   "start_tc": "1:04.00",
-   "start_frame": 1536,
+   "start": 74.5,
+   "start_tc": "1:14.50",
+   "start_frame": 1788,
    "frames": 92,
    "duration": 3.8333,
    "source": {
@@ -1502,9 +1583,9 @@
   },
   {
    "id": "v2-02-11",
-   "start": 67.8333,
-   "start_tc": "1:07.83",
-   "start_frame": 1628,
+   "start": 78.3333,
+   "start_tc": "1:18.33",
+   "start_frame": 1880,
    "frames": 125,
    "duration": 5.2083,
    "source": {
@@ -1602,9 +1683,9 @@
   },
   {
    "id": "v2-02-11c",
-   "start": 73.0417,
-   "start_tc": "1:13.04",
-   "start_frame": 1753,
+   "start": 83.5417,
+   "start_tc": "1:23.54",
+   "start_frame": 2005,
    "frames": 116,
    "duration": 4.8333,
    "source": {
@@ -1680,7 +1761,159 @@
      "gamma": 1.25
     }
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 4.8333,
+     "in": 1.0007,
+     "plan": {
+      "side": "right",
+      "x": 1060,
+      "maxw": 720,
+      "veil": 0.7,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "She",
+          1.05
+         ],
+         [
+          "knows",
+          1.23
+         ],
+         [
+          "I",
+          1.43
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "won't",
+          1.65
+         ],
+         [
+          "stop",
+          1.86
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "till",
+          2.21
+         ],
+         [
+          "I",
+          2.39
+         ],
+         [
+          "find",
+          2.58
+         ],
+         [
+          "her.",
+          2.77
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "I",
+          3.6
+         ],
+         [
+          "haven't",
+          3.75
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "given",
+          4.06
+         ],
+         [
+          "up",
+          4.23
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "on",
+          4.51
+         ],
+         [
+          "her",
+          4.69
+         ],
+         [
+          "yet.",
+          4.85
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "I",
+          5.85
+         ],
+         [
+          "really",
+          6.01
+         ],
+         [
+          "do",
+          6.34
+         ],
+         [
+          "think",
+          6.7
+         ],
+         [
+          "she",
+          6.9
+         ],
+         [
+          "was",
+          7.17
+         ]
+        ]
+       ]
+      ],
+      "env": "ABBBDBk02z02241x0zwzpYUf+4ztzwTTazwmccUNIMKOIAAgy/1vnAAAAAEGHxzos06zphhLAAAAkrqsspfeigpvrrtz43qbPAAAAAAAAAAAAAAAAAAAAAAAAAAAApqjoqttstxuxtYl50kSWUcu3//pVOs91zrsupntoNAAPzz41yinuusqxyzsnkmwxrwuuuvuphXbNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABktpi",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "02.07r"
    ],
@@ -1690,9 +1923,9 @@
   },
   {
    "id": "v2-02-11d",
-   "start": 77.875,
-   "start_tc": "1:17.87",
-   "start_frame": 1869,
+   "start": 88.375,
+   "start_tc": "1:28.37",
+   "start_frame": 2121,
    "frames": 70,
    "duration": 2.9167,
    "source": {
@@ -1702,7 +1935,139 @@
     "step": 1,
     "look": "none"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 2.9167,
+     "in": 5.834,
+     "plan": {
+      "side": "right",
+      "x": 1060,
+      "maxw": 720,
+      "veil": 1.0,
+      "lines": [
+       [
+        1,
+        1,
+        [
+         [
+          "I",
+          3.6
+         ],
+         [
+          "haven't",
+          3.75
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "given",
+          4.06
+         ],
+         [
+          "up",
+          4.23
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "on",
+          4.51
+         ],
+         [
+          "her",
+          4.69
+         ],
+         [
+          "yet.",
+          4.85
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "I",
+          5.85
+         ],
+         [
+          "really",
+          6.01
+         ],
+         [
+          "do",
+          6.34
+         ],
+         [
+          "think",
+          6.7
+         ],
+         [
+          "she",
+          6.9
+         ],
+         [
+          "was",
+          7.17
+         ]
+        ]
+       ],
+       [
+        2,
+        1,
+        [
+         [
+          "coerced",
+          7.74
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "into",
+          8.09
+         ],
+         [
+          "this.",
+          8.32
+         ]
+        ]
+       ],
+       [
+        3,
+        0,
+        [
+         [
+          "Someone",
+          9.01
+         ]
+        ]
+       ]
+      ],
+      "env": "91zrsupntoNAAPzz41yinuusqxyzsnkmwxrwuuuvuphXbNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABktpizqhjjnv4+5610wnsuhSEBt11123320wSAAAAk2z1wzxsjVKXKFFGHo2241vmo3/4vjQEDHEGAAAAAAAAAAAADAe//73y0ykdJAAEFBABz+8w53jDAAf4+mPnsimkmomVBBEFJGCEBBEA",
+      "e0": 203
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "02.07r"
    ],
@@ -1712,9 +2077,9 @@
   },
   {
    "id": "v2-02-11e",
-   "start": 80.7917,
-   "start_tc": "1:20.79",
-   "start_frame": 1939,
+   "start": 91.2917,
+   "start_tc": "1:31.29",
+   "start_frame": 2191,
    "frames": 87,
    "duration": 3.625,
    "source": {
@@ -1766,7 +2131,125 @@
      "gamma": 1.5
     }
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 3.625,
+     "in": 8.7507,
+     "plan": {
+      "side": "right",
+      "x": 1060,
+      "maxw": 720,
+      "veil": 0.6,
+      "lines": [
+       [
+        2,
+        0,
+        [
+         [
+          "I",
+          5.85
+         ],
+         [
+          "really",
+          6.01
+         ],
+         [
+          "do",
+          6.34
+         ],
+         [
+          "think",
+          6.7
+         ],
+         [
+          "she",
+          6.9
+         ],
+         [
+          "was",
+          7.17
+         ]
+        ]
+       ],
+       [
+        2,
+        1,
+        [
+         [
+          "coerced",
+          7.74
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "into",
+          8.09
+         ],
+         [
+          "this.",
+          8.32
+         ]
+        ]
+       ],
+       [
+        3,
+        0,
+        [
+         [
+          "Someone",
+          9.01
+         ]
+        ]
+       ],
+       [
+        3,
+        1,
+        [
+         [
+          "manipulated",
+          9.7
+         ]
+        ]
+       ],
+       [
+        3,
+        0,
+        [
+         [
+          "her",
+          10.53
+         ],
+         [
+          "into",
+          10.69
+         ],
+         [
+          "doing",
+          11.01
+         ],
+         [
+          "this.",
+          11.23
+         ]
+        ]
+       ]
+      ],
+      "env": "vmo3/4vjQEDHEGAAAAAAAAAAAADAe//73y0ykdJAAEFBABz+8w53jDAAf4+mPnsimkmomVBBEFJGCEBBEAAAAAAAADEADA177sz10zy5678xrqollmmnhZNAAAHg06+01yw03wseAABjuqqsrv42os1ZQr493sTIHHCo8650jeehjojcmkUAAApcbaolkgakpx3353xytopprukaHCFCECCAAAAAA",
+      "e0": 343
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "02.07r"
    ],
@@ -1776,9 +2259,9 @@
   },
   {
    "id": "v2-02-12",
-   "start": 84.4167,
-   "start_tc": "1:24.41",
-   "start_frame": 2026,
+   "start": 94.9167,
+   "start_tc": "1:34.91",
+   "start_frame": 2278,
    "frames": 129,
    "duration": 5.375,
    "source": {
@@ -1870,11 +2353,11 @@
   },
   {
    "id": "v2-03-01",
-   "start": 89.7917,
-   "start_tc": "1:29.79",
-   "start_frame": 2155,
-   "frames": 94,
-   "duration": 3.9167,
+   "start": 100.2917,
+   "start_tc": "1:40.29",
+   "start_frame": 2407,
+   "frames": 89,
+   "duration": 3.7083,
    "source": {
     "kind": "page",
     "image": "out/stages/evidence_table/color_page.png",
@@ -1933,69 +2416,40 @@
   },
   {
    "id": "v2-03-02",
-   "start": 93.7083,
-   "start_tc": "1:33.70",
-   "start_frame": 2249,
-   "frames": 59,
-   "duration": 2.4583,
+   "start": 104.0,
+   "start_tc": "1:44.00",
+   "start_frame": 2496,
+   "frames": 120,
+   "duration": 5.0,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/evidence_table/color_photos.png",
-    "move": {
-     "push": 4.5,
-     "drift": -0.8
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.01203,
-     1.05757
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.50395,
-     0.5
-    ],
-    "c1": [
-     0.49605,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "tone": {
-     "ev": -0.35,
-     "out": -1.5,
-     "pools": [
-      {
-       "xy": [
-        0.5,
-        0.48
-       ],
-       "r": [
-        0.34,
-        0.4
-       ],
-       "soft": 1.5
-      }
-     ],
-     "sat": 0.8,
-     "gamma": 1.2
-    }
+    "missing": "no clip out/photos/v2-03-02.mp4",
+    "slate": "v2-03-02"
    },
    "layers": [],
    "voice": [
     "03.01"
    ],
    "note": "The author supplied the photographs (22 Dec 2026). The faces are never changed, marked or lit for effect; the files stay outside Git.",
-   "see": "Two photographs of the man she named, prints on the same desk under the same lamp.",
+   "see": "The lamp comes on over one photograph of him, then the second: two photographs of one man, held in silence after his name.",
    "line": "03.01"
   },
   {
    "id": "v2-03-02b",
-   "start": 96.1667,
-   "start_tc": "1:36.16",
-   "start_frame": 2308,
-   "frames": 54,
-   "duration": 2.25,
+   "start": 109.0,
+   "start_tc": "1:49.00",
+   "start_frame": 2616,
+   "frames": 53,
+   "duration": 2.2083,
    "source": {
     "kind": "clip",
     "clip": "out/footage/v2-03-02b.mp4",
@@ -2005,23 +2459,23 @@
    },
    "layers": [],
    "voice": [
-    "03.01"
+    "03.01t"
    ],
    "note": "KUTV, 10 Nov 2026. The station's banner is cropped away; never the house.",
    "see": "Real footage: the road sign at the edge of the town, yellow trees behind it.",
-   "line": "03.01"
+   "line": "03.01t"
   },
   {
    "id": "v2-03-03",
-   "start": 98.4167,
-   "start_tc": "1:38.41",
-   "start_frame": 2362,
-   "frames": 49,
-   "duration": 2.0417,
+   "start": 111.2083,
+   "start_tc": "1:51.20",
+   "start_frame": 2669,
+   "frames": 55,
+   "duration": 2.2917,
    "source": {
     "kind": "clip",
     "clip": "out/gfx3/v2-03-03.mp4",
-    "in": 2.25,
+    "in": 2.2,
     "step": 1,
     "look": "none",
     "tone": {
@@ -2051,17 +2505,17 @@
    },
    "layers": [],
    "voice": [
-    "03.01"
+    "03.01t"
    ],
    "note": "V2: 'Show Utah and eastern Oregon on a broad map.' No Utah town, no street, no route.",
    "see": "The map rises over Oregon: its border lights up, then its name, as the voice says it.",
-   "line": "03.01"
+   "line": "03.01t"
   },
   {
    "id": "v2-03-04",
-   "start": 100.4583,
-   "start_tc": "1:40.45",
-   "start_frame": 2411,
+   "start": 113.5,
+   "start_tc": "1:53.50",
+   "start_frame": 2724,
    "frames": 119,
    "duration": 4.9583,
    "source": {
@@ -2105,9 +2559,9 @@
   },
   {
    "id": "v2-03-05",
-   "start": 105.4167,
-   "start_tc": "1:45.41",
-   "start_frame": 2530,
+   "start": 118.4583,
+   "start_tc": "1:58.45",
+   "start_frame": 2843,
    "frames": 69,
    "duration": 2.875,
    "source": {
@@ -2150,9 +2604,9 @@
   },
   {
    "id": "v2-03-06",
-   "start": 108.2917,
-   "start_tc": "1:48.29",
-   "start_frame": 2599,
+   "start": 121.3333,
+   "start_tc": "2:01.33",
+   "start_frame": 2912,
    "frames": 49,
    "duration": 2.0417,
    "source": {
@@ -2198,9 +2652,9 @@
   },
   {
    "id": "v2-03-07",
-   "start": 110.3333,
-   "start_tc": "1:50.33",
-   "start_frame": 2648,
+   "start": 123.375,
+   "start_tc": "2:03.37",
+   "start_frame": 2961,
    "frames": 68,
    "duration": 2.8333,
    "source": {
@@ -2273,9 +2727,9 @@
   },
   {
    "id": "v2-03-08",
-   "start": 113.1667,
-   "start_tc": "1:53.16",
-   "start_frame": 2716,
+   "start": 126.2083,
+   "start_tc": "2:06.20",
+   "start_frame": 3029,
    "frames": 68,
    "duration": 2.8333,
    "source": {
@@ -2338,9 +2792,9 @@
   },
   {
    "id": "v2-03-09",
-   "start": 116.0,
-   "start_tc": "1:56.00",
-   "start_frame": 2784,
+   "start": 129.0417,
+   "start_tc": "2:09.04",
+   "start_frame": 3097,
    "frames": 150,
    "duration": 6.25,
    "source": {
@@ -2406,9 +2860,9 @@
   },
   {
    "id": "v2-03-10",
-   "start": 122.25,
-   "start_tc": "2:02.25",
-   "start_frame": 2934,
+   "start": 135.2917,
+   "start_tc": "2:15.29",
+   "start_frame": 3247,
    "frames": 122,
    "duration": 5.0833,
    "source": {
@@ -2453,9 +2907,9 @@
   },
   {
    "id": "v2-04-01",
-   "start": 127.3333,
-   "start_tc": "2:07.33",
-   "start_frame": 3056,
+   "start": 140.375,
+   "start_tc": "2:20.37",
+   "start_frame": 3369,
    "frames": 55,
    "duration": 2.2917,
    "source": {
@@ -2561,9 +3015,9 @@
   },
   {
    "id": "v2-04-02",
-   "start": 129.625,
-   "start_tc": "2:09.62",
-   "start_frame": 3111,
+   "start": 142.6667,
+   "start_tc": "2:22.66",
+   "start_frame": 3424,
    "frames": 83,
    "duration": 3.4583,
    "source": {
@@ -2623,9 +3077,9 @@
   },
   {
    "id": "v2-04-03",
-   "start": 133.0833,
-   "start_tc": "2:13.08",
-   "start_frame": 3194,
+   "start": 146.125,
+   "start_tc": "2:26.12",
+   "start_frame": 3507,
    "frames": 46,
    "duration": 1.9167,
    "source": {
@@ -2695,9 +3149,9 @@
   },
   {
    "id": "v2-04-03b",
-   "start": 135.0,
-   "start_tc": "2:15.00",
-   "start_frame": 3240,
+   "start": 148.0417,
+   "start_tc": "2:28.04",
+   "start_frame": 3553,
    "frames": 96,
    "duration": 4.0,
    "source": {
@@ -2717,9 +3171,9 @@
   },
   {
    "id": "v2-04-04",
-   "start": 139.0,
-   "start_tc": "2:19.00",
-   "start_frame": 3336,
+   "start": 152.0417,
+   "start_tc": "2:32.04",
+   "start_frame": 3649,
    "frames": 49,
    "duration": 2.0417,
    "source": {
@@ -2817,9 +3271,9 @@
   },
   {
    "id": "v2-04-05",
-   "start": 141.0417,
-   "start_tc": "2:21.04",
-   "start_frame": 3385,
+   "start": 154.0833,
+   "start_tc": "2:34.08",
+   "start_frame": 3698,
    "frames": 70,
    "duration": 2.9167,
    "source": {
@@ -2880,9 +3334,9 @@
   },
   {
    "id": "v2-04-06",
-   "start": 143.9583,
-   "start_tc": "2:23.95",
-   "start_frame": 3455,
+   "start": 157.0,
+   "start_tc": "2:37.00",
+   "start_frame": 3768,
    "frames": 71,
    "duration": 2.9583,
    "source": {
@@ -2955,9 +3409,9 @@
   },
   {
    "id": "v2-04-07",
-   "start": 146.9167,
-   "start_tc": "2:26.91",
-   "start_frame": 3526,
+   "start": 159.9583,
+   "start_tc": "2:39.95",
+   "start_frame": 3839,
    "frames": 85,
    "duration": 3.5417,
    "source": {
@@ -3013,9 +3467,9 @@
   },
   {
    "id": "v2-04-08",
-   "start": 150.4583,
-   "start_tc": "2:30.45",
-   "start_frame": 3611,
+   "start": 163.5,
+   "start_tc": "2:43.50",
+   "start_frame": 3924,
    "frames": 112,
    "duration": 4.6667,
    "source": {
@@ -3055,11 +3509,11 @@
   },
   {
    "id": "v2-04-09",
-   "start": 155.125,
-   "start_tc": "2:35.12",
-   "start_frame": 3723,
-   "frames": 106,
-   "duration": 4.4167,
+   "start": 168.1667,
+   "start_tc": "2:48.16",
+   "start_frame": 4036,
+   "frames": 107,
+   "duration": 4.4583,
    "source": {
     "kind": "clip",
     "clip": "out/gfx3/v2-04-09.mp4",
@@ -3097,11 +3551,11 @@
   },
   {
    "id": "v2-05-01",
-   "start": 159.5417,
-   "start_tc": "2:39.54",
-   "start_frame": 3829,
-   "frames": 72,
-   "duration": 3.0,
+   "start": 172.625,
+   "start_tc": "2:52.62",
+   "start_frame": 4143,
+   "frames": 71,
+   "duration": 2.9583,
    "source": {
     "kind": "plate",
     "image": "out/stages/house_exterior/color_wide_amber0.png",
@@ -3168,9 +3622,9 @@
      "page": "tools/type.html",
      "mode": "super",
      "t0": 0.3,
-     "secs": 2.7,
+     "secs": 2.6583,
      "in": 0.0,
-     "hash": "a=THE%20ARTICLES&pos=tl&out=1.95"
+     "hash": "a=THE%20ARTICLES&pos=tl&out=1.908"
     }
    ],
    "voice": [
@@ -3182,9 +3636,9 @@
   },
   {
    "id": "v2-05-02",
-   "start": 162.5417,
-   "start_tc": "2:42.54",
-   "start_frame": 3901,
+   "start": 175.5833,
+   "start_tc": "2:55.58",
+   "start_frame": 4214,
    "frames": 49,
    "duration": 2.0417,
    "source": {
@@ -3220,9 +3674,9 @@
   },
   {
    "id": "v2-05-03",
-   "start": 164.5833,
-   "start_tc": "2:44.58",
-   "start_frame": 3950,
+   "start": 177.625,
+   "start_tc": "2:57.62",
+   "start_frame": 4263,
    "frames": 50,
    "duration": 2.0833,
    "source": {
@@ -3257,9 +3711,9 @@
   },
   {
    "id": "v2-05-04",
-   "start": 166.6667,
-   "start_tc": "2:46.66",
-   "start_frame": 4000,
+   "start": 179.7083,
+   "start_tc": "2:59.70",
+   "start_frame": 4313,
    "frames": 61,
    "duration": 2.5417,
    "source": {
@@ -3294,7 +3748,7 @@
         1,
         1
        ],
-       "t0": 1.3867,
+       "t0": 1.3885,
        "wipe": false,
        "dur": 0.3
       }
@@ -3310,9 +3764,9 @@
   },
   {
    "id": "v2-05-05",
-   "start": 169.2083,
-   "start_tc": "2:49.20",
-   "start_frame": 4061,
+   "start": 182.25,
+   "start_tc": "3:02.25",
+   "start_frame": 4374,
    "frames": 108,
    "duration": 4.5,
    "source": {
@@ -3340,11 +3794,11 @@
     "play": {
      "keys": [
       [
-       2.304,
+       2.3058,
        "out/stages/house_exterior/color_window_amber1.png"
       ],
       [
-       2.504,
+       2.5058,
        "out/stages/house_exterior/color_window_amber1_dark.png"
       ]
      ]
@@ -3389,9 +3843,9 @@
   },
   {
    "id": "v2-05-06",
-   "start": 173.7083,
-   "start_tc": "2:53.70",
-   "start_frame": 4169,
+   "start": 186.75,
+   "start_tc": "3:06.75",
+   "start_frame": 4482,
    "frames": 78,
    "duration": 3.25,
    "source": {
@@ -3460,9 +3914,9 @@
   },
   {
    "id": "v2-05-07",
-   "start": 176.9583,
-   "start_tc": "2:56.95",
-   "start_frame": 4247,
+   "start": 190.0,
+   "start_tc": "3:10.00",
+   "start_frame": 4560,
    "frames": 65,
    "duration": 2.7083,
    "source": {
@@ -3546,14 +4000,14 @@
   },
   {
    "id": "v2-05-08",
-   "start": 179.6667,
-   "start_tc": "2:59.66",
-   "start_frame": 4312,
+   "start": 192.7083,
+   "start_tc": "3:12.70",
+   "start_frame": 4625,
    "frames": 51,
    "duration": 2.125,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-05-08.mp4",
+    "clip": "out/footage/v2-05-08k.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -3563,15 +4017,15 @@
     "05.04",
     "05.05"
    ],
-   "note": "KOAA, Nov 2026. He is 16: heard in the film, never shown or named.",
-   "see": "Real footage: the game's start screen on the player's own laptop, his hand beside it. No face, no player name.",
+   "note": "KSL report, Nov 2026 (shown by KKTV).",
+   "see": "Real footage: the real game on a phone in two hands.",
    "line": "05.04"
   },
   {
    "id": "v2-05-08b",
-   "start": 181.7917,
-   "start_tc": "3:01.79",
-   "start_frame": 4363,
+   "start": 194.8333,
+   "start_tc": "3:14.83",
+   "start_frame": 4676,
    "frames": 50,
    "duration": 2.0833,
    "source": {
@@ -3639,78 +4093,38 @@
   },
   {
    "id": "v2-05-09",
-   "start": 183.875,
-   "start_tc": "3:03.87",
-   "start_frame": 4413,
+   "start": 196.9167,
+   "start_tc": "3:16.91",
+   "start_frame": 4726,
    "frames": 61,
    "duration": 2.5417,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/lantern/color_suspect.png",
-    "move": {
-     "push": 5,
-     "drift": -1.5
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.01906,
-     1.07001
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.50736,
-     0.5
-    ],
-    "c1": [
-     0.49264,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "play": {
-     "keys": [
-      [
-       0.3933,
-       "out/stages/lantern/color_suspect.png"
-      ],
-      [
-       0.5133,
-       "out/stages/lantern/color_suspect_dark.png"
-      ],
-      [
-       0.5933,
-       "out/stages/lantern/color_suspect_dark.png"
-      ],
-      [
-       0.6433,
-       "out/stages/lantern/color_suspect.png"
-      ],
-      [
-       0.7533,
-       "out/stages/lantern/color_suspect.png"
-      ],
-      [
-       0.8533,
-       "out/stages/lantern/color_suspect_dark.png"
-      ]
-     ]
-    },
-    "tone": {
-     "ev": 0.1
-    }
+    "missing": "no clip out/screens/v2-05-09g.mp4",
+    "slate": "v2-05-09"
    },
    "layers": [],
    "voice": [
     "05.05"
    ],
-   "see": "Three of them in a row; the lamp in the middle goes dark.",
+   "note": "The game's picture is from KOAA's report, Nov 2026; the room is ours.",
+   "see": "The real game's vote on the player's own screen in his dark room.",
    "line": "05.05"
   },
   {
    "id": "v2-05-10",
-   "start": 186.4167,
-   "start_tc": "3:06.41",
-   "start_frame": 4474,
+   "start": 199.4583,
+   "start_tc": "3:19.45",
+   "start_frame": 4787,
    "frames": 71,
    "duration": 2.9583,
    "source": {
@@ -3775,9 +4189,9 @@
   },
   {
    "id": "v2-05-11",
-   "start": 189.375,
-   "start_tc": "3:09.37",
-   "start_frame": 4545,
+   "start": 202.4167,
+   "start_tc": "3:22.41",
+   "start_frame": 4858,
    "frames": 48,
    "duration": 2.0,
    "source": {
@@ -3825,9 +4239,9 @@
   },
   {
    "id": "v2-05-12",
-   "start": 191.375,
-   "start_tc": "3:11.37",
-   "start_frame": 4593,
+   "start": 204.4167,
+   "start_tc": "3:24.41",
+   "start_frame": 4906,
    "frames": 64,
    "duration": 2.6667,
    "source": {
@@ -3876,9 +4290,9 @@
   },
   {
    "id": "v2-05-13",
-   "start": 194.0417,
-   "start_tc": "3:14.04",
-   "start_frame": 4657,
+   "start": 207.0833,
+   "start_tc": "3:27.08",
+   "start_frame": 4970,
    "frames": 99,
    "duration": 4.125,
    "source": {
@@ -3926,15 +4340,15 @@
        "out/stages/basement_room/color_play_night_s_red.png"
       ],
       [
-       1.4637,
+       1.4655,
        "out/stages/basement_room/color_play_night.png"
       ],
       [
-       1.7937,
+       1.7955,
        "out/stages/basement_room/color_play_night.png"
       ],
       [
-       2.1137,
+       2.1155,
        "out/stages/basement_room/color_play_night_s_signal.png"
       ]
      ]
@@ -3981,11 +4395,11 @@
   },
   {
    "id": "v2-06-01",
-   "start": 198.1667,
-   "start_tc": "3:18.16",
-   "start_frame": 4756,
-   "frames": 134,
-   "duration": 5.5833,
+   "start": 211.2083,
+   "start_tc": "3:31.20",
+   "start_frame": 5069,
+   "frames": 135,
+   "duration": 5.625,
    "source": {
     "kind": "screen",
     "image": "out/stages/gamer_room/color_screen_blank.png",
@@ -4053,11 +4467,11 @@
   },
   {
    "id": "v2-06-02",
-   "start": 203.75,
-   "start_tc": "3:23.75",
-   "start_frame": 4890,
-   "frames": 49,
-   "duration": 2.0417,
+   "start": 216.8333,
+   "start_tc": "3:36.83",
+   "start_frame": 5204,
+   "frames": 48,
+   "duration": 2.0,
    "source": {
     "kind": "plate",
     "image": "out/stages/house_exterior/color_wide_amber1.png",
@@ -4128,9 +4542,9 @@
   },
   {
    "id": "v2-06-03",
-   "start": 205.7917,
-   "start_tc": "3:25.79",
-   "start_frame": 4939,
+   "start": 218.8333,
+   "start_tc": "3:38.83",
+   "start_frame": 5252,
    "frames": 72,
    "duration": 3.0,
    "source": {
@@ -4185,9 +4599,9 @@
   },
   {
    "id": "v2-06-04",
-   "start": 208.7917,
-   "start_tc": "3:28.79",
-   "start_frame": 5011,
+   "start": 221.8333,
+   "start_tc": "3:41.83",
+   "start_frame": 5324,
    "frames": 79,
    "duration": 3.2917,
    "source": {
@@ -4215,11 +4629,11 @@
     "play": {
      "keys": [
       [
-       0.4927,
+       0.4945,
        "out/stages/gamer_room/color_table_dark.png"
       ],
       [
-       0.7627,
+       0.7645,
        "out/stages/gamer_room/color_table.png"
       ]
      ]
@@ -4265,11 +4679,11 @@
   },
   {
    "id": "v2-06-05",
-   "start": 212.0833,
-   "start_tc": "3:32.08",
-   "start_frame": 5090,
-   "frames": 90,
-   "duration": 3.75,
+   "start": 225.125,
+   "start_tc": "3:45.12",
+   "start_frame": 5403,
+   "frames": 84,
+   "duration": 3.5,
    "source": {
     "kind": "clip",
     "clip": "out/gfx3/v2-06-05.mp4",
@@ -4291,16 +4705,45 @@
    "line": "06.03"
   },
   {
+   "id": "v2-06-06s",
+   "start": 228.625,
+   "start_tc": "3:48.62",
+   "start_frame": 5487,
+   "frames": 54,
+   "duration": 2.25,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/share",
+    "slate": "v2-06-06s"
+   },
+   "layers": [],
+   "voice": [
+    "06.04"
+   ],
+   "note": "Our own figure, from behind.",
+   "see": "Over her shoulder in the cellar: her hands, the phone, the pale light of the page.",
+   "line": "06.04"
+  },
+  {
    "id": "v2-06-06",
-   "start": 215.8333,
-   "start_tc": "3:35.83",
-   "start_frame": 5180,
-   "frames": 137,
-   "duration": 5.7083,
+   "start": 230.875,
+   "start_tc": "3:50.87",
+   "start_frame": 5541,
+   "frames": 90,
+   "duration": 3.75,
    "source": {
     "kind": "clip",
     "clip": "out/gfx3/v2-06-06.mp4",
-    "in": 0.0,
+    "in": 2.0,
     "step": 1,
     "look": "none",
     "tone": {
@@ -4335,11 +4778,11 @@
   },
   {
    "id": "v2-06-06b",
-   "start": 221.5417,
-   "start_tc": "3:41.54",
-   "start_frame": 5317,
-   "frames": 57,
-   "duration": 2.375,
+   "start": 234.625,
+   "start_tc": "3:54.62",
+   "start_frame": 5631,
+   "frames": 56,
+   "duration": 2.3333,
    "source": {
     "kind": "clip",
     "clip": "out/footage/v2-06-06b.mp4",
@@ -4347,7 +4790,105 @@
     "step": 1,
     "look": "none"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 2.3333,
+     "in": 1.019,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 760,
+      "veil": 0.8,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "After",
+          1.02
+         ],
+         [
+          "she",
+          1.4
+         ],
+         [
+          "told",
+          1.65
+         ],
+         [
+          "me",
+          1.83
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "how",
+          2.03
+         ],
+         [
+          "she",
+          2.27
+         ],
+         [
+          "was",
+          2.49
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "on",
+          2.63
+         ],
+         [
+          "the",
+          2.77
+         ],
+         [
+          "news,",
+          2.89
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "I",
+          3.37
+         ],
+         [
+          "immediately",
+          3.65
+         ],
+         [
+          "went",
+          4.28
+         ]
+        ]
+       ]
+      ],
+      "env": "Edm14+2qPMLAATx863slXZbWw53oQAAZGm03245hROQmvvutuzz44601zwgTQMJRVbTp74xkuwmZVf570vjpnvymtopxxtruwturnhhWZVXXYFDAAHW283",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "06.04r"
    ],
@@ -4357,11 +4898,11 @@
   },
   {
    "id": "v2-06-07",
-   "start": 223.9167,
-   "start_tc": "3:43.91",
-   "start_frame": 5374,
-   "frames": 81,
-   "duration": 3.375,
+   "start": 236.9583,
+   "start_tc": "3:56.95",
+   "start_frame": 5687,
+   "frames": 82,
+   "duration": 3.4167,
    "source": {
     "kind": "plate",
     "image": "out/stages/gamer_room/color_parent.png",
@@ -4405,7 +4946,145 @@
      "gamma": 1.12
     }
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 3.4167,
+     "in": 3.3523,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 760,
+      "veil": 0.8,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "After",
+          1.02
+         ],
+         [
+          "she",
+          1.4
+         ],
+         [
+          "told",
+          1.65
+         ],
+         [
+          "me",
+          1.83
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "how",
+          2.03
+         ],
+         [
+          "she",
+          2.27
+         ],
+         [
+          "was",
+          2.49
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "on",
+          2.63
+         ],
+         [
+          "the",
+          2.77
+         ],
+         [
+          "news,",
+          2.89
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "I",
+          3.37
+         ],
+         [
+          "immediately",
+          3.65
+         ],
+         [
+          "went",
+          4.28
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "to",
+          4.58
+         ],
+         [
+          "my",
+          4.69
+         ],
+         [
+          "mom",
+          4.83
+         ],
+         [
+          "and",
+          5.16
+         ],
+         [
+          "told",
+          5.45
+         ],
+         [
+          "her",
+          5.67
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "everything.",
+          5.81
+         ]
+        ]
+       ]
+      ],
+      "env": "245hROQmvvutuzz44601zwgTQMJRVbTp74xkuwmZVf570vjpnvymtopxxtruwturnhhWZVXXYFDAAHW283qhcox043wpklcNDAGevywtkXWhjqonoiRm132wlibtyyvokrwzoeUCfUAPVu///0YbclsqhkmjgljYUaaTHKWfemnoppgcbbTNQX4/62xVbyzywx7wtuYLMgiaSTERPmmjiYHA",
+      "e0": 84
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "06.04r"
    ],
@@ -4414,11 +5093,11 @@
   },
   {
    "id": "v2-06-07a",
-   "start": 227.2917,
-   "start_tc": "3:47.29",
-   "start_frame": 5455,
-   "frames": 61,
-   "duration": 2.5417,
+   "start": 240.375,
+   "start_tc": "4:00.37",
+   "start_frame": 5769,
+   "frames": 60,
+   "duration": 2.5,
    "source": {
     "kind": "plate",
     "image": "out/stages/gamer_room/color_ear.png",
@@ -4494,9 +5173,9 @@
   },
   {
    "id": "v2-06-07b",
-   "start": 229.8333,
-   "start_tc": "3:49.83",
-   "start_frame": 5516,
+   "start": 242.875,
+   "start_tc": "4:02.87",
+   "start_frame": 5829,
    "frames": 126,
    "duration": 5.25,
    "source": {
@@ -4506,7 +5185,199 @@
     "step": 1,
     "look": "none"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 5.25,
+     "in": 1.009,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 700,
+      "veil": 0.7,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "She",
+          1.02
+         ],
+         [
+          "told",
+          1.19
+         ],
+         [
+          "me",
+          1.33
+         ],
+         [
+          "that",
+          1.45
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "she",
+          1.55
+         ],
+         [
+          "was",
+          1.73
+         ],
+         [
+          "being",
+          1.89
+         ],
+         [
+          "held",
+          2.03
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "against",
+          2.23
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "her",
+          2.56
+         ],
+         [
+          "will",
+          2.69
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "right",
+          2.85
+         ],
+         [
+          "now",
+          3.05
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "with",
+          3.69
+         ],
+         [
+          "a",
+          3.89
+         ],
+         [
+          "man",
+          4.09
+         ],
+         [
+          "that",
+          4.41
+         ],
+         [
+          "was",
+          4.56
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "older",
+          4.71
+         ],
+         [
+          "than",
+          4.99
+         ],
+         [
+          "her",
+          5.21
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "and",
+          5.41
+         ],
+         [
+          "he",
+          5.51
+         ],
+         [
+          "was",
+          5.61
+         ],
+         [
+          "hurting",
+          5.75
+         ],
+         [
+          "her.",
+          5.97
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "And",
+          6.39
+         ],
+         [
+          "that",
+          6.61
+         ],
+         [
+          "sentence",
+          6.79
+         ]
+        ]
+       ]
+      ],
+      "env": "CxzsY44ULoZJu+4cis00ed/tNNbqtriQb14+7wkZPC5995sqvslooz973pMz4rSk3zlbUCScXaat71xwr037832zvom02zoXXTDBVmwrlkknqsv00uvhcbTJABAAAAAAAivy355zcFAAv560wvnfjoprxzxy100yzwyuloqt2wWKc2xhQYltxx58+/7OHM96vkrZo5pjniZYXm2212zuotrms0ysz/weYUaSKCX//wN74sjndWUZjiTXIHAAAAAAAA",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "06.05r"
    ],
@@ -4516,21 +5387,186 @@
   },
   {
    "id": "v2-06-07c",
-   "start": 235.0833,
-   "start_tc": "3:55.08",
-   "start_frame": 5642,
-   "frames": 82,
-   "duration": 3.4167,
+   "start": 248.125,
+   "start_tc": "4:08.12",
+   "start_frame": 5955,
+   "frames": 110,
+   "duration": 4.5833,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-06-07c.mp4",
+    "clip": "out/footage/v2-06-07c_hold.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 4.137,
+     "in": 6.259,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 700,
+      "veil": 0.7,
+      "lines": [
+       [
+        1,
+        0,
+        [
+         [
+          "with",
+          3.69
+         ],
+         [
+          "a",
+          3.89
+         ],
+         [
+          "man",
+          4.09
+         ],
+         [
+          "that",
+          4.41
+         ],
+         [
+          "was",
+          4.56
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "older",
+          4.71
+         ],
+         [
+          "than",
+          4.99
+         ],
+         [
+          "her",
+          5.21
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "and",
+          5.41
+         ],
+         [
+          "he",
+          5.51
+         ],
+         [
+          "was",
+          5.61
+         ],
+         [
+          "hurting",
+          5.75
+         ],
+         [
+          "her.",
+          5.97
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "And",
+          6.39
+         ],
+         [
+          "that",
+          6.61
+         ],
+         [
+          "sentence",
+          6.79
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "absolutely",
+          7.16
+         ],
+         [
+          "grabbed",
+          7.86
+         ],
+         [
+          "me",
+          8.17
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "in",
+          8.61
+         ],
+         [
+          "every",
+          8.75
+         ],
+         [
+          "way",
+          8.97
+         ]
+        ]
+       ],
+       [
+        2,
+        1,
+        [
+         [
+          "as",
+          9.21
+         ],
+         [
+          "a",
+          9.39
+         ],
+         [
+          "mother.",
+          9.51
+         ]
+        ]
+       ]
+      ],
+      "env": "hQYltxx58+/7OHM96vkrZo5pjniZYXm2212zuotrms0ysz/weYUaSKCX//wN74sjndWUZjiTXIHAAAAAAAAA13x40yztchk362lKGECMLLMi53ko3xpcMADVHDAt/71wvtTMMPbWXOw3yv03tYmgo36zfTABAn5/+32zQQHFNPluvuvuuvvuqePAAAAAAARtzru2313oRNt010uqks153yustrttvy40pYVu5klmp3y0ykNKkzwtsrrqU",
+      "e0": 223
+     },
+     "fade": [
+      0.0,
+      0.3
+     ]
+    }
+   ],
    "voice": [
-    "06.05r"
+    "06.05r",
+    "06.05t"
    ],
    "note": "As before.",
    "see": "Real footage: her face, close, as she says what that sentence did to her.",
@@ -4538,11 +5574,11 @@
   },
   {
    "id": "v2-06-08",
-   "start": 238.5,
-   "start_tc": "3:58.50",
-   "start_frame": 5724,
-   "frames": 76,
-   "duration": 3.1667,
+   "start": 252.7083,
+   "start_tc": "4:12.70",
+   "start_frame": 6065,
+   "frames": 38,
+   "duration": 1.5833,
    "source": {
     "kind": "clip",
     "clip": "out/footage/v2-06-08.mp4",
@@ -4552,7 +5588,6 @@
    },
    "layers": [],
    "voice": [
-    "06.05r",
     "06.05t"
    ],
    "note": "KOAA, Nov 2026.",
@@ -4560,12 +5595,593 @@
    "line": "06.05t"
   },
   {
+   "id": "v2-06-08f",
+   "start": 254.2917,
+   "start_tc": "4:14.29",
+   "start_frame": 6103,
+   "frames": 47,
+   "duration": 1.9583,
+   "source": {
+    "kind": "clip",
+    "clip": "out/footage/v2-06-08f.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
+   },
+   "layers": [],
+   "voice": [
+    "06.05t"
+   ],
+   "note": "KSL report, Nov 2026.",
+   "see": "Real footage: the sign of an FBI office.",
+   "line": "06.05t"
+  },
+  {
+   "id": "v2-06-08g",
+   "start": 256.25,
+   "start_tc": "4:16.25",
+   "start_frame": 6150,
+   "frames": 91,
+   "duration": 3.7917,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/basement_room/color_call_wide.png",
+    "move": {
+     "push": 3.0
+    },
+    "zoom": [
+     1.3,
+     1.339
+    ],
+    "c0": [
+     0.5,
+     0.56
+    ],
+    "c1": [
+     0.5,
+     0.56
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": 3.5,
+     "dolly": 6,
+     "hold": [
+      0.42,
+      0.62
+     ]
+    },
+    "depth": "out/stages/basement_room/call_wide.depth.json"
+   },
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 3.7917,
+     "in": 0.998,
+     "plan": {
+      "side": "right",
+      "x": 1150,
+      "maxw": 660,
+      "veil": 0.7,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "She",
+          1.02
+         ],
+         [
+          "only",
+          1.45
+         ],
+         [
+          "knew",
+          1.63
+         ],
+         [
+          "the",
+          1.89
+         ],
+         [
+          "county",
+          2.07
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "that",
+          2.39
+         ],
+         [
+          "she",
+          2.6
+         ],
+         [
+          "was",
+          2.81
+         ],
+         [
+          "in",
+          2.95
+         ],
+         [
+          "and",
+          3.17
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "the",
+          3.31
+         ],
+         [
+          "city",
+          3.41
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "that",
+          3.63
+         ],
+         [
+          "she",
+          3.78
+         ],
+         [
+          "was",
+          3.97
+         ],
+         [
+          "in.",
+          4.15
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "So",
+          4.86
+         ],
+         [
+          "I",
+          4.97
+         ],
+         [
+          "started",
+          5.17
+         ],
+         [
+          "sending",
+          5.41
+         ],
+         [
+          "her",
+          5.67
+         ]
+        ]
+       ]
+      ],
+      "env": "J9732rXGAAAISgghhan15//+/72yuqqyywxvyxwuwtTJq70WAAAUeekfr02zytmrv00z0vUY25mUHXrjecQmx4wz97tTRq0zvyzwwusxxxrusmogWXaXRTSQ//6tz01uSZrsZkghbgTr1212uaIAAAAMim2543230whgUAAAAAAAAAAAAAAAAAAAAJS",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "06.05vr"
+   ],
+   "note": "Our own figure, from behind.",
+   "see": "The cellar from the back of the room: she sits on the floor against the bed, small, the phone in her hands.",
+   "line": "06.05vr"
+  },
+  {
+   "id": "v2-06-10h",
+   "start": 260.0417,
+   "start_tc": "4:20.04",
+   "start_frame": 6241,
+   "frames": 134,
+   "duration": 5.5833,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no clip out/footage/v2-06-10h.mp4",
+    "slate": "v2-06-10h"
+   },
+   "layers": [],
+   "voice": [
+    "06.05vr"
+   ],
+   "note": "KSL report, Nov 2026.",
+   "see": "Real footage: hands typing at night.",
+   "line": "06.05vr"
+  },
+  {
+   "id": "v2-06-10m",
+   "start": 265.625,
+   "start_tc": "4:25.62",
+   "start_frame": 6375,
+   "frames": 83,
+   "duration": 3.4583,
+   "source": {
+    "kind": "clip",
+    "clip": "out/footage/v2-06-10m.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
+   },
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 3.4583,
+     "in": 10.373,
+     "plan": {
+      "side": "right",
+      "x": 1150,
+      "maxw": 660,
+      "veil": 0.8,
+      "lines": [
+       [
+        2,
+        0,
+        [
+         [
+          "so",
+          8.96
+         ],
+         [
+          "that",
+          9.24
+         ],
+         [
+          "I",
+          9.48
+         ],
+         [
+          "could",
+          9.79
+         ],
+         [
+          "be",
+          9.94
+         ],
+         [
+          "sure",
+          10.05
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "that",
+          10.29
+         ],
+         [
+          "she",
+          10.52
+         ],
+         [
+          "knew",
+          10.79
+         ],
+         [
+          "where",
+          10.97
+         ]
+        ]
+       ],
+       [
+        2,
+        0,
+        [
+         [
+          "she",
+          11.09
+         ],
+         [
+          "was",
+          11.29
+         ],
+         [
+          "at",
+          11.41
+         ],
+         [
+          "for",
+          11.64
+         ],
+         [
+          "sure.",
+          11.76
+         ]
+        ]
+       ],
+       [
+        3,
+        0,
+        [
+         [
+          "And",
+          12.71
+         ],
+         [
+          "once",
+          12.97
+         ],
+         [
+          "she",
+          13.15
+         ],
+         [
+          "saw",
+          13.41
+         ]
+        ]
+       ],
+       [
+        3,
+        1,
+        [
+         [
+          "the",
+          13.77
+         ],
+         [
+          "second",
+          14.07
+         ],
+         [
+          "house",
+          14.27
+         ]
+        ]
+       ]
+      ],
+      "env": "AAAAAAABCFGFFFCBAAAAAAOSSQo97Wm++sQBFPpw10579/pBAcJlZPGAZrt1zhhefZVdz14570bLHDu7zgXPgghceiZJqxz0qvwy11zvsqv0zvlXddaeeOywlp41iQk860sedTPCCEFErpjXgddceS3+/60fhcMOKDAAAAAAAAAAAAAAAAAAAAAAAAAAAKUswz0322yt0wwz541nPAijeiigfOvz04shibcXcWQx68+6562351NIm12d",
+      "e0": 421
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "06.05vr"
+   ],
+   "note": "KSL report, Nov 2026, in sync. The real house and its address are never shown.",
+   "see": "Real footage: the other player's mother tells how she looked for the house.",
+   "line": "06.05vr"
+  },
+  {
+   "id": "v2-06-10s",
+   "start": 269.0833,
+   "start_tc": "4:29.08",
+   "start_frame": 6458,
+   "frames": 98,
+   "duration": 4.0833,
+   "source": {
+    "kind": "plate",
+    "image": "out/stages/basement_room/color_call_lit.png",
+    "move": {
+     "push": 3.0
+    },
+    "zoom": [
+     1.3,
+     1.339
+    ],
+    "c0": [
+     0.5,
+     0.56
+    ],
+    "c1": [
+     0.5,
+     0.56
+    ],
+    "size": [
+     1920,
+     1080
+    ],
+    "cam": {
+     "arc": 4,
+     "dolly": 6,
+     "hold": [
+      0.42,
+      0.74
+     ]
+    },
+    "depth": "out/stages/basement_room/call_lit.depth.json"
+   },
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 4.0833,
+     "in": 13.8313,
+     "plan": {
+      "side": "right",
+      "x": 1150,
+      "maxw": 660,
+      "veil": 0.7,
+      "lines": [
+       [
+        3,
+        0,
+        [
+         [
+          "And",
+          12.71
+         ],
+         [
+          "once",
+          12.97
+         ],
+         [
+          "she",
+          13.15
+         ],
+         [
+          "saw",
+          13.41
+         ]
+        ]
+       ],
+       [
+        3,
+        1,
+        [
+         [
+          "the",
+          13.77
+         ],
+         [
+          "second",
+          14.07
+         ],
+         [
+          "house",
+          14.27
+         ]
+        ]
+       ],
+       [
+        3,
+        0,
+        [
+         [
+          "that",
+          14.65
+         ],
+         [
+          "I",
+          14.75
+         ],
+         [
+          "sent",
+          14.82
+         ],
+         [
+          "her,",
+          15.04
+         ]
+        ]
+       ],
+       [
+        4,
+        0,
+        [
+         [
+          "she",
+          15.29
+         ],
+         [
+          "said",
+          15.53
+         ],
+         [
+          "yes,",
+          15.81
+         ]
+        ]
+       ],
+       [
+        4,
+        1,
+        [
+         [
+          "that's",
+          16.13
+         ],
+         [
+          "it.",
+          16.49
+         ]
+        ]
+       ],
+       [
+        4,
+        0,
+        [
+         [
+          "That's",
+          16.84
+         ],
+         [
+          "where",
+          16.96
+         ],
+         [
+          "I'm",
+          17.11
+         ],
+         [
+          "at.",
+          17.35
+         ]
+        ]
+       ]
+      ],
+      "env": "AAAAAAAAAAAAAAAAAAAAAAAKUswz0322yt0wwz541nPAijeiigfOvz04shibcXcWQx68+6562351NIm12dUNMIKo//9bAAOrslaikklpqpqspeZZOAABy6k21ywlbaTVRUk6+/rcbdXaoppsrgUmhifhjZq53ldYTUPOPf8/96Tcfdfv7720ztfZVSJAAm+65zcAAAHPPNa1y1574vqbBAAOuwyyXCAGYMAAAtzzy111zyutmlfVROVjsssvxskiefzxWAA",
+      "e0": 587
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "06.05vr"
+   ],
+   "note": "'That's where I'm at.'",
+   "see": "The girl from behind, the phone's orange light on her.",
+   "line": "06.05vr"
+  },
+  {
    "id": "v2-06-09",
-   "start": 241.6667,
-   "start_tc": "4:01.66",
-   "start_frame": 5800,
-   "frames": 38,
-   "duration": 1.5833,
+   "start": 273.1667,
+   "start_tc": "4:33.16",
+   "start_frame": 6556,
+   "frames": 66,
+   "duration": 2.75,
    "source": {
     "kind": "plate",
     "image": "out/stages/call_room/color_desk_phone.png",
@@ -4598,7 +6214,7 @@
         1,
         1
        ],
-       "t0": 0.2623,
+       "t0": 0.8432,
        "wipe": false,
        "dur": 0.1
       }
@@ -4607,73 +6223,18 @@
    },
    "layers": [],
    "voice": [
-    "06.05t"
+    "06.05w"
    ],
    "see": "An old desk telephone; its line lamp lights.",
-   "line": "06.05t"
-  },
-  {
-   "id": "v2-06-10",
-   "start": 243.25,
-   "start_tc": "4:03.25",
-   "start_frame": 5838,
-   "frames": 64,
-   "duration": 2.6667,
-   "source": {
-    "kind": "plate",
-    "image": "out/stages/call_room/color_speaker_unlit.png",
-    "move": {
-     "push": 4.5,
-     "drift": 0.8
-    },
-    "zoom": [
-     1.01203,
-     1.05757
-    ],
-    "c0": [
-     0.49406,
-     0.504
-    ],
-    "c1": [
-     0.50196,
-     0.504
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "reveal": {
-     "image": "out/stages/call_room/color_speaker.png",
-     "parts": [
-      {
-       "box": [
-        0,
-        0,
-        1,
-        1
-       ],
-       "t0": 1.769,
-       "wipe": false,
-       "dur": 0.3
-      }
-     ]
-    }
-   },
-   "layers": [],
-   "voice": [
-    "06.05t"
-   ],
-   "note": "No date super here: the narration says it, and chapter 4's title follows 7 s later.",
-   "see": "Close on the conference speaker in the dark room; its small light turns from cold white to amber.",
-   "line": "06.05t"
+   "line": "06.05w"
   },
   {
    "id": "v2-06-11",
-   "start": 245.9167,
-   "start_tc": "4:05.91",
-   "start_frame": 5902,
-   "frames": 71,
-   "duration": 2.9583,
+   "start": 275.9167,
+   "start_tc": "4:35.91",
+   "start_frame": 6622,
+   "frames": 80,
+   "duration": 3.3333,
    "source": {
     "kind": "clip",
     "clip": "out/gfx3/v2-06-11.mp4",
@@ -4704,19 +6265,19 @@
    },
    "layers": [],
    "voice": [
-    "06.05t"
+    "06.05w"
    ],
    "note": "V2 variant of the zone: no Utah town, no ruler. Holds through the 1.2 s pause.",
    "see": "The broad map: a soft cold zone settles over eastern Oregon; no pin, no ruler.",
-   "line": "06.05t"
+   "line": "06.05w"
   },
   {
    "id": "v2-07-01",
-   "start": 248.875,
-   "start_tc": "4:08.87",
-   "start_frame": 5973,
-   "frames": 132,
-   "duration": 5.5,
+   "start": 279.25,
+   "start_tc": "4:39.25",
+   "start_frame": 6702,
+   "frames": 131,
+   "duration": 5.4583,
    "source": {
     "kind": "plate",
     "image": "out/stages/call_room/color_wide.png",
@@ -4764,9 +6325,9 @@
      "page": "tools/type.html",
      "mode": "super",
      "t0": 0.3,
-     "secs": 5.2,
+     "secs": 5.1583,
      "in": 0.0,
-     "hash": "a=NOVEMBER%20FIRST&pos=tl&out=4.45"
+     "hash": "a=NOVEMBER%20FIRST&pos=tl&out=4.408"
     }
    ],
    "voice": [
@@ -4778,11 +6339,11 @@
   },
   {
    "id": "v2-07-02",
-   "start": 254.375,
-   "start_tc": "4:14.37",
-   "start_frame": 6105,
-   "frames": 68,
-   "duration": 2.8333,
+   "start": 284.7083,
+   "start_tc": "4:44.70",
+   "start_frame": 6833,
+   "frames": 69,
+   "duration": 2.875,
    "source": {
     "kind": "plate",
     "image": "out/stages/lantern/color_close_alone.png",
@@ -4816,42 +6377,17 @@
   },
   {
    "id": "v2-07-03",
-   "start": 257.2083,
-   "start_tc": "4:17.20",
-   "start_frame": 6173,
-   "frames": 70,
-   "duration": 2.9167,
+   "start": 287.5833,
+   "start_tc": "4:47.58",
+   "start_frame": 6902,
+   "frames": 176,
+   "duration": 7.3333,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/gamer_room/color_parent_call.png",
-    "move": {
-     "push": 2.0
-    },
-    "zoom": [
-     1.004,
-     1.02408
-    ],
-    "c0": [
-     0.5,
-     0.5
-    ],
-    "c1": [
-     0.5,
-     0.5
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "cam": {
-     "arc": -3,
-     "dolly": 5,
-     "hold": [
-      0.42,
-      0.45
-     ]
-    },
-    "depth": "out/stages/gamer_room/parent_call.depth.json",
+    "kind": "clip",
+    "clip": "out/footage/v2-07-03s.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none",
     "tone": {
      "ev": 0.65,
      "out": -1.3,
@@ -4877,143 +6413,46 @@
    "voice": [
     "07.03"
    ],
-   "see": "The other mother from behind at the kitchen table, the phone held up.",
+   "note": "No call window, no interface.",
+   "see": "Three pictures side by side: his mother at her laptop (real), the girl from behind, the agents who listen.",
    "line": "07.03"
   },
   {
-   "id": "v2-07-04",
-   "start": 260.125,
-   "start_tc": "4:20.12",
-   "start_frame": 6243,
+   "id": "v2-07-05p",
+   "start": 294.9167,
+   "start_tc": "4:54.91",
+   "start_frame": 7078,
    "frames": 51,
    "duration": 2.125,
    "source": {
-    "kind": "plate",
-    "image": "out/stages/basement_room/color_call_lit.png",
-    "move": {
-     "push": 5,
-     "drift": -2.8
-    },
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
     "zoom": [
-     1.05,
-     1.1025
+     1.0,
+     1.02
     ],
-    "c0": [
-     0.51733,
-     0.4775
-    ],
-    "c1": [
-     0.49067,
-     0.4775
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "tone": {
-     "ev": 0.75,
-     "out": -0.7,
-     "pools": [
-      {
-       "xy": [
-        0.47,
-        0.8
-       ],
-       "r": [
-        0.24,
-        0.28
-       ],
-       "soft": 1.7,
-       "ev": 0.2
-      },
-      {
-       "xy": [
-        0.543,
-        0.157
-       ],
-       "r": [
-        0.18,
-        0.135
-       ],
-       "soft": 1.3,
-       "ev": -2.3,
-       "to": {
-        "xy": [
-         0.576,
-         0.134
-        ]
-       }
-      }
-     ],
-     "sat": 0.75,
-     "keep": 1.0,
-     "sig": 0.0,
-     "tint": [
-      0.72,
-      0.86,
-      1.36
-     ],
-     "gamma": 1.36
-    }
+    "missing": "no clip out/photos/v2-07-05p.mp4",
+    "slate": "v2-07-05p"
    },
    "layers": [],
    "voice": [
-    "07.03"
-   ],
-   "see": "The girl from behind, the orange light of the call at her hands.",
-   "line": "07.03"
-  },
-  {
-   "id": "v2-07-05",
-   "start": 262.25,
-   "start_tc": "4:22.25",
-   "start_frame": 6294,
-   "frames": 107,
-   "duration": 4.4583,
-   "source": {
-    "kind": "plate",
-    "image": "out/stages/call_room/color_listen.png",
-    "move": {
-     "push": 7.5,
-     "drift": -1.8
-    },
-    "zoom": [
-     1.02207,
-     1.09873
-    ],
-    "c0": [
-     0.5108,
-     0.4892
-    ],
-    "c1": [
-     0.49319,
-     0.4892
-    ],
-    "size": [
-     1920,
-     1080
-    ],
-    "tone": {
-     "ev": 0.2,
-     "gamma": 1.06
-    }
-   },
-   "layers": [],
-   "voice": [
-    "07.03",
     "07.04"
    ],
-   "note": "No call window, no interface (V2: 'No invented ... FBI interface').",
-   "see": "Agents leaning in at the laptop, one by the blinds; the laptop face a plain soft glow.",
-   "line": "07.03"
+   "note": "As before: the face is not changed.",
+   "see": "One of his photographs among the papers on the agents' desk, late.",
+   "line": "07.04"
   },
   {
    "id": "v2-07-07",
-   "start": 266.7083,
-   "start_tc": "4:26.70",
-   "start_frame": 6401,
-   "frames": 54,
-   "duration": 2.25,
+   "start": 297.0417,
+   "start_tc": "4:57.04",
+   "start_frame": 7129,
+   "frames": 55,
+   "duration": 2.2917,
    "source": {
     "kind": "clip",
     "clip": "out/stages/desert_road/night_away_drive.mp4",
@@ -5067,11 +6506,11 @@
   },
   {
    "id": "v2-07-08",
-   "start": 268.9583,
-   "start_tc": "4:28.95",
-   "start_frame": 6455,
-   "frames": 82,
-   "duration": 3.4167,
+   "start": 299.3333,
+   "start_tc": "4:59.33",
+   "start_frame": 7184,
+   "frames": 81,
+   "duration": 3.375,
    "source": {
     "kind": "plate",
     "image": "out/stages/house_exterior/color_window_amber1.png",
@@ -5134,9 +6573,9 @@
   },
   {
    "id": "v2-07-09",
-   "start": 272.375,
-   "start_tc": "4:32.37",
-   "start_frame": 6537,
+   "start": 302.7083,
+   "start_tc": "5:02.70",
+   "start_frame": 7265,
    "frames": 122,
    "duration": 5.0833,
    "source": {
@@ -5390,11 +6829,11 @@
   },
   {
    "id": "v2-07-10",
-   "start": 277.4583,
-   "start_tc": "4:37.45",
-   "start_frame": 6659,
-   "frames": 86,
-   "duration": 3.5833,
+   "start": 307.7917,
+   "start_tc": "5:07.79",
+   "start_frame": 7387,
+   "frames": 87,
+   "duration": 3.625,
    "source": {
     "kind": "plate",
     "image": "out/stages/basement_room/color_call.png",
@@ -5482,9 +6921,9 @@
   },
   {
    "id": "v2-07-11",
-   "start": 281.0417,
-   "start_tc": "4:41.04",
-   "start_frame": 6745,
+   "start": 311.4167,
+   "start_tc": "5:11.41",
+   "start_frame": 7474,
    "frames": 128,
    "duration": 5.3333,
    "source": {
@@ -5530,9 +6969,9 @@
   },
   {
    "id": "v2-08-01",
-   "start": 286.375,
-   "start_tc": "4:46.37",
-   "start_frame": 6873,
+   "start": 316.75,
+   "start_tc": "5:16.75",
+   "start_frame": 7602,
    "frames": 88,
    "duration": 3.6667,
    "source": {
@@ -5577,9 +7016,9 @@
   },
   {
    "id": "v2-08-01b",
-   "start": 290.0417,
-   "start_tc": "4:50.04",
-   "start_frame": 6961,
+   "start": 320.4167,
+   "start_tc": "5:20.41",
+   "start_frame": 7690,
    "frames": 96,
    "duration": 4.0,
    "source": {
@@ -5589,7 +7028,157 @@
     "step": 1,
     "look": "none"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 4.0,
+     "in": 1.0097,
+     "plan": {
+      "side": "right",
+      "x": 1130,
+      "maxw": 650,
+      "veil": 0.7,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "And",
+          1.04
+         ],
+         [
+          "she",
+          1.39
+         ],
+         [
+          "told",
+          1.6
+         ],
+         [
+          "me",
+          1.77
+         ],
+         [
+          "that",
+          1.93
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "she",
+          2.03
+         ],
+         [
+          "was",
+          2.21
+         ],
+         [
+          "going",
+          2.26
+         ],
+         [
+          "to",
+          2.52
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "give",
+          2.61
+         ],
+         [
+          "me",
+          2.75
+         ],
+         [
+          "a",
+          2.91
+         ],
+         [
+          "call",
+          3.0
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "once",
+          3.31
+         ],
+         [
+          "he",
+          3.64
+         ],
+         [
+          "was",
+          3.77
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "out",
+          3.87
+         ],
+         [
+          "of",
+          4.02
+         ],
+         [
+          "the",
+          4.19
+         ],
+         [
+          "home.",
+          4.31
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "And",
+          5.23
+         ],
+         [
+          "she",
+          5.56
+         ],
+         [
+          "did",
+          5.8
+         ]
+        ]
+       ]
+      ],
+      "env": "BCz1stvtupfhhjijlgXlkfhcLviAUbGBn076zTNqxwy0v3/zJakddaElqpwpaNAAiwwrpqspSsnJAEr5/5dScvzzwwwseBAAFBAeuvy02212232xuhUXorjieeNCONFAizykqyuYMT2xwxtnhgy1nOGBGmnjUOHECOxxz22zyzz1wuriJAAAAAAAAAAAAAAAAAAAAA",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "08.01r"
    ],
@@ -5599,9 +7188,9 @@
   },
   {
    "id": "v2-08-01c",
-   "start": 294.0417,
-   "start_tc": "4:54.04",
-   "start_frame": 7057,
+   "start": 324.4167,
+   "start_tc": "5:24.41",
+   "start_frame": 7786,
    "frames": 48,
    "duration": 2.0,
    "source": {
@@ -5630,11 +7219,11 @@
     "play": {
      "keys": [
       [
-       0.1017,
+       0.09,
        "out/stages/gamer_room/color_table_dark.png"
       ],
       [
-       0.2817,
+       0.27,
        "out/stages/gamer_room/color_table.png"
       ]
      ]
@@ -5660,7 +7249,63 @@
      "gamma": 1.22
     }
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 2.0,
+     "in": 5.0097,
+     "plan": {
+      "side": "right",
+      "x": 1040,
+      "maxw": 650,
+      "veil": 0.4,
+      "ya": 288,
+      "wy": 372,
+      "lines": [
+       [
+        1,
+        0,
+        [
+         [
+          "And",
+          5.23
+         ],
+         [
+          "she",
+          5.56
+         ],
+         [
+          "did",
+          5.8
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "just",
+          5.97
+         ],
+         [
+          "that.",
+          6.25
+         ]
+        ]
+       ]
+      ],
+      "env": "XorjieeNCONFAizykqyuYMT2xwxtnhgy1nOGBGmnjUOHECOxxz22zyzz1wuriJAAAAAAAAAAAAAAAAAAAAAAAAAAUhsx1zzz0yyz0sxibimbZcusncMX///2ZWNIcYu5+5wXMIKIBAAx210w1tZOH",
+      "e0": 163
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "08.01r"
    ],
@@ -5670,9 +7315,9 @@
   },
   {
    "id": "v2-08-03",
-   "start": 296.0417,
-   "start_tc": "4:56.04",
-   "start_frame": 7105,
+   "start": 326.4167,
+   "start_tc": "5:26.41",
+   "start_frame": 7834,
    "frames": 93,
    "duration": 3.875,
    "source": {
@@ -5745,9 +7390,9 @@
   },
   {
    "id": "v2-08-03b",
-   "start": 299.9167,
-   "start_tc": "4:59.91",
-   "start_frame": 7198,
+   "start": 330.2917,
+   "start_tc": "5:30.29",
+   "start_frame": 7927,
    "frames": 43,
    "duration": 1.7917,
    "source": {
@@ -5757,7 +7402,89 @@
     "step": 1,
     "look": "none"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 1.7917,
+     "in": 0.9967,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 640,
+      "veil": 0.6,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "I",
+          1.02
+         ],
+         [
+          "was",
+          1.19
+         ],
+         [
+          "on",
+          1.44
+         ],
+         [
+          "the",
+          1.67
+         ],
+         [
+          "video",
+          1.83
+         ],
+         [
+          "chat",
+          2.11
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "with",
+          2.31
+         ],
+         [
+          "her",
+          2.49
+         ],
+         [
+          "when",
+          2.67
+         ],
+         [
+          "I",
+          2.87
+         ],
+         [
+          "told",
+          3.03
+         ],
+         [
+          "her",
+          3.19
+         ]
+        ]
+       ]
+      ],
+      "env": "AXe3r242vspwxqbPIcMAAJx731+9yskkljlmmcSTr5sXox1y12zfGYsZDv6+/tqaShqkTAAEIV69531wtqkghpwsjpq",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "08.02r"
    ],
@@ -5767,9 +7494,9 @@
   },
   {
    "id": "v2-08-03c",
-   "start": 301.7083,
-   "start_tc": "5:01.70",
-   "start_frame": 7241,
+   "start": 332.0833,
+   "start_tc": "5:32.08",
+   "start_frame": 7970,
    "frames": 104,
    "duration": 4.3333,
    "source": {
@@ -5779,7 +7506,197 @@
     "step": 1,
     "look": "none"
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 4.3333,
+     "in": 2.7883,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 640,
+      "veil": 0.7,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "I",
+          1.02
+         ],
+         [
+          "was",
+          1.19
+         ],
+         [
+          "on",
+          1.44
+         ],
+         [
+          "the",
+          1.67
+         ],
+         [
+          "video",
+          1.83
+         ],
+         [
+          "chat",
+          2.11
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "with",
+          2.31
+         ],
+         [
+          "her",
+          2.49
+         ],
+         [
+          "when",
+          2.67
+         ],
+         [
+          "I",
+          2.87
+         ],
+         [
+          "told",
+          3.03
+         ],
+         [
+          "her",
+          3.19
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "to",
+          3.36
+         ],
+         [
+          "face",
+          3.51
+         ],
+         [
+          "those",
+          3.79
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "basement",
+          4.09
+         ],
+         [
+          "stairs",
+          4.47
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "and",
+          4.91
+         ],
+         [
+          "run",
+          5.05
+         ],
+         [
+          "up",
+          5.17
+         ],
+         [
+          "them",
+          5.43
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "and",
+          5.97
+         ],
+         [
+          "down",
+          6.09
+         ],
+         [
+          "that",
+          6.27
+         ],
+         [
+          "hallway",
+          6.4
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "and",
+          6.73
+         ],
+         [
+          "grab",
+          6.95
+         ],
+         [
+          "that",
+          7.15
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "front",
+          7.36
+         ],
+         [
+          "door",
+          7.49
+         ]
+        ]
+       ]
+      ],
+      "env": "spwxqbPIcMAAJx731+9yskkljlmmcSTr5sXox1y12zfGYsZDv6+/tqaShqkTAAEIV69531wtqkghpwsjpqqnnkSAicDD06qRRZdy+4xbcymLAAAOvuwukSNMKDAAF674yyxqjbQGAAhz121ypUOOIFsxunePOFQUYGdc522xqplqpvqdQOKu2jqonq31zslbYc1/nHBAAAAB47wlbSellKGFLHJHGEBBAAAAADr02wni19q3uutnoq156ucRNGX27+54qWlqrokijhkkZEAa0624yeGAAAw64r",
+      "e0": 57
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "08.02r"
    ],
@@ -5789,11 +7706,11 @@
   },
   {
    "id": "v2-08-04",
-   "start": 306.0417,
-   "start_tc": "5:06.04",
-   "start_frame": 7345,
-   "frames": 137,
-   "duration": 5.7083,
+   "start": 336.4167,
+   "start_tc": "5:36.41",
+   "start_frame": 8074,
+   "frames": 112,
+   "duration": 4.6667,
    "source": {
     "kind": "plate",
     "image": "out/stages/house_exterior/color_door_afternoon.png",
@@ -5846,7 +7763,151 @@
      "gamma": 1.12
     }
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 2.2783,
+     "in": 7.1217,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 640,
+      "veil": 1.0,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "basement",
+          4.09
+         ],
+         [
+          "stairs",
+          4.47
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "and",
+          4.91
+         ],
+         [
+          "run",
+          5.05
+         ],
+         [
+          "up",
+          5.17
+         ],
+         [
+          "them",
+          5.43
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "and",
+          5.97
+         ],
+         [
+          "down",
+          6.09
+         ],
+         [
+          "that",
+          6.27
+         ],
+         [
+          "hallway",
+          6.4
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "and",
+          6.73
+         ],
+         [
+          "grab",
+          6.95
+         ],
+         [
+          "that",
+          7.15
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "front",
+          7.36
+         ],
+         [
+          "door",
+          7.49
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "because",
+          7.73
+         ],
+         [
+          "that",
+          7.99
+         ],
+         [
+          "was",
+          8.11
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "her",
+          8.29
+         ],
+         [
+          "freedom.",
+          8.45
+         ]
+        ]
+       ]
+      ],
+      "env": "bSellKGFLHJHGEBBAAAAADr02wni19q3uutnoq156ucRNGX27+54qWlqrokijhkkZEAa0624yeGAAAw64reJCAAAm2ucPUdSZb212xviYOWvgEFDt4zjXFA8/ujbcmvxiXUMOl0saFBBEDLH//8520UggabfQPUNCAA",
+      "e0": 265
+     },
+     "fade": [
+      0.0,
+      0.3
+     ]
+    }
+   ],
    "voice": [
     "08.02r",
     "08.03"
@@ -5856,12 +7917,205 @@
    "line": "08.03"
   },
   {
+   "id": "v2-08-04u",
+   "start": 341.0833,
+   "start_tc": "5:41.08",
+   "start_frame": 8186,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no clip out/screens/v2-08-04u.mp4",
+    "slate": "v2-08-04u"
+   },
+   "layers": [],
+   "voice": [
+    "08.03r"
+   ],
+   "note": "From KOAA's report, Nov 2026. The text beside it names places and is left out.",
+   "see": "The FBI's own public notice, 'Case update', on the agents' laptop; only its picture.",
+   "line": "08.03"
+  },
+  {
+   "id": "v2-08-04m",
+   "start": 343.625,
+   "start_tc": "5:43.62",
+   "start_frame": 8247,
+   "frames": 157,
+   "duration": 6.5417,
+   "source": {
+    "kind": "clip",
+    "clip": "out/footage/v2-08-04m.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
+   },
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 6.5417,
+     "in": 1.12,
+     "plan": {
+      "side": "right",
+      "x": 1120,
+      "maxw": 680,
+      "veil": 0.8,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "It",
+          1.08
+         ],
+         [
+          "was",
+          1.22
+         ],
+         [
+          "the",
+          1.53
+         ],
+         [
+          "most",
+          1.86
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "amazing",
+          2.23
+         ],
+         [
+          "feeling",
+          3.01
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "to",
+          3.17
+         ],
+         [
+          "know",
+          3.57
+         ],
+         [
+          "that",
+          3.87
+         ],
+         [
+          "she",
+          4.44
+         ],
+         [
+          "was",
+          4.75
+         ],
+         [
+          "okay",
+          5.02
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "and",
+          5.68
+         ],
+         [
+          "that",
+          5.85
+         ],
+         [
+          "she",
+          6.01
+         ],
+         [
+          "had",
+          6.23
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "a",
+          6.35
+         ],
+         [
+          "second",
+          6.49
+         ],
+         [
+          "chance",
+          6.84
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "at",
+          7.05
+         ],
+         [
+          "life.",
+          7.24
+         ]
+        ]
+       ]
+      ],
+      "env": "AAAIr48/xgQCHOin3/+//0tlgbUTVYUUUVPCAAAAA28u222yyxtszwjbWTVASc1ynsuuuuututsvwyywjUTitrkoqeDHDAAAhyvux320zzvutachaLAAcLDNmhjihlnppoknqp0zvwpXKLxxpokeYWJAAAAAAAAAAAAAAMZjcgegemeN288wl4+3vjXPFJ25491kEAKPLPLsrio6//xonnwubPKEAAAAEfqyouuttqnkjVFAPfdhkkJsx153wsa03zdPJNNNLLi+0oNAAG0xhBAAggjdOyvsqqmiECRRO8eZYy++yieebXmsheOHIHIA",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "08.03r"
+   ],
+   "note": "KUTV, Nov 2026, in sync.",
+   "see": "Real footage: the other player's mother on what it meant.",
+   "line": "08.03r"
+  },
+  {
    "id": "v2-08-05",
-   "start": 311.75,
-   "start_tc": "5:11.75",
-   "start_frame": 7482,
-   "frames": 111,
-   "duration": 4.625,
+   "start": 350.1667,
+   "start_tc": "5:50.16",
+   "start_frame": 8404,
+   "frames": 123,
+   "duration": 5.125,
    "source": {
     "kind": "plate",
     "image": "out/stages/desert_road/color_patrol_dusk.png",
@@ -5944,7 +8198,83 @@
      "gamma": 1.15
     }
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 0.4843,
+     "in": 7.6617,
+     "plan": {
+      "side": "right",
+      "x": 1120,
+      "maxw": 680,
+      "veil": 0.7,
+      "lines": [
+       [
+        1,
+        0,
+        [
+         [
+          "and",
+          5.68
+         ],
+         [
+          "that",
+          5.85
+         ],
+         [
+          "she",
+          6.01
+         ],
+         [
+          "had",
+          6.23
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "a",
+          6.35
+         ],
+         [
+          "second",
+          6.49
+         ],
+         [
+          "chance",
+          6.84
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "at",
+          7.05
+         ],
+         [
+          "life.",
+          7.24
+         ]
+        ]
+       ]
+      ],
+      "env": "dhkkJsx153wsa03zdPJNNNLLi+0oNAAG0xhBAAggjdOyvsqqmiECRRO8eZYy++yieebXmsheOHIHIA",
+      "e0": 290
+     },
+     "fade": [
+      0.0,
+      0.3
+     ]
+    }
+   ],
    "voice": [
     "08.04"
    ],
@@ -5953,9 +8283,9 @@
   },
   {
    "id": "v2-08-06",
-   "start": 316.375,
-   "start_tc": "5:16.37",
-   "start_frame": 7593,
+   "start": 355.2917,
+   "start_tc": "5:55.29",
+   "start_frame": 8527,
    "frames": 93,
    "duration": 3.875,
    "source": {
@@ -6027,9 +8357,9 @@
   },
   {
    "id": "v2-08-06b",
-   "start": 320.25,
-   "start_tc": "5:20.25",
-   "start_frame": 7686,
+   "start": 359.1667,
+   "start_tc": "5:59.16",
+   "start_frame": 8620,
    "frames": 192,
    "duration": 8.0,
    "source": {
@@ -6111,7 +8441,157 @@
      "sig": -0.45
     }
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 7.5243,
+     "in": 1.0057,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 900,
+      "veil": 0.7,
+      "ya": 792,
+      "keep": 3,
+      "vy": [
+       450,
+       640
+      ],
+      "lines": [
+       [
+        0,
+        1,
+        [
+         [
+          "I",
+          1.02
+         ],
+         [
+          "am",
+          1.21
+         ],
+         [
+          "so",
+          1.35
+         ],
+         [
+          "proud",
+          1.87
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "of",
+          2.5
+         ],
+         [
+          "how",
+          2.63
+         ],
+         [
+          "brave",
+          2.9
+         ],
+         [
+          "she",
+          3.13
+         ],
+         [
+          "was",
+          3.37
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "to",
+          3.99
+         ],
+         [
+          "trust",
+          4.5
+         ],
+         [
+          "me",
+          4.82
+         ],
+         [
+          "and",
+          5.11
+         ],
+         [
+          "my",
+          5.31
+         ],
+         [
+          "mom",
+          5.47
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "to",
+          6.15
+         ],
+         [
+          "get",
+          6.28
+         ],
+         [
+          "her",
+          6.38
+         ],
+         [
+          "out",
+          6.55
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "of",
+          6.7
+         ],
+         [
+          "that",
+          6.87
+         ],
+         [
+          "horrible",
+          6.99
+         ],
+         [
+          "situation.",
+          7.5
+         ]
+        ]
+       ]
+      ],
+      "env": "Dp156742zzskjppmhYbefgcZXWYP88/9+44zhdCAADAAEF0995yy0ssjgXTUUrMAAAAAAAAA3+ndOJZeiP5602nqeLAOl6++5xzznaLOXaafWe42vsppqhWVRaiehunbqpjOAAAAAAAAAAAQpiRXZh274/+72mogYROHAAAAKaehVj+/4oiurfdHAGSqw01120zz1ymemtuwzxwzynpssztxwwvusrmjgddhldXCAAAAAAAAAAAAAAAPgx/yqiv/68ijx130ohiz4632yjluuoiibOuyz47dfaWUQOOORHB8//661142ugVEWwskghhlijg1pYAbidb5yrrjaWYflZenhfeRvjbVcM",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.3
+     ]
+    }
+   ],
    "voice": [
     "08.04r"
    ],
@@ -6120,12 +8600,41 @@
    "line": "08.04r"
   },
   {
+   "id": "v2-08-06p",
+   "start": 367.1667,
+   "start_tc": "6:07.16",
+   "start_frame": 8812,
+   "frames": 57,
+   "duration": 2.375,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no clip out/photos/v2-08-06p.mp4",
+    "slate": "v2-08-06p"
+   },
+   "layers": [],
+   "voice": [
+    "08.05"
+   ],
+   "note": "As before.",
+   "see": "His photograph under a paper clip in an open folder.",
+   "line": "08.05"
+  },
+  {
    "id": "v2-08-07",
-   "start": 328.25,
-   "start_tc": "5:28.25",
-   "start_frame": 7878,
-   "frames": 85,
-   "duration": 3.5417,
+   "start": 369.5417,
+   "start_tc": "6:09.54",
+   "start_frame": 8869,
+   "frames": 52,
+   "duration": 2.1667,
    "source": {
     "kind": "plate",
     "image": "out/stages/desert_road/color_late_bar.png",
@@ -6212,11 +8721,11 @@
   },
   {
    "id": "v2-08-08",
-   "start": 331.7917,
-   "start_tc": "5:31.79",
-   "start_frame": 7963,
-   "frames": 95,
-   "duration": 3.9583,
+   "start": 371.7083,
+   "start_tc": "6:11.70",
+   "start_frame": 8921,
+   "frames": 72,
+   "duration": 3.0,
    "source": {
     "kind": "plate",
     "image": "out/stages/desert_road/color_late_stop_dark.png",
@@ -6307,12 +8816,34 @@
    "line": "08.05"
   },
   {
+   "id": "v2-08-09d",
+   "start": 374.7083,
+   "start_tc": "6:14.70",
+   "start_frame": 8993,
+   "frames": 61,
+   "duration": 2.5417,
+   "source": {
+    "kind": "clip",
+    "clip": "out/footage/v2-08-09d.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
+   },
+   "layers": [],
+   "voice": [
+    "08.06"
+   ],
+   "note": "KSL report, Nov 2026. No mark on his name.",
+   "see": "Real footage: the court paper with the two names of the case.",
+   "line": "08.06"
+  },
+  {
    "id": "v2-08-09",
-   "start": 335.75,
-   "start_tc": "5:35.75",
-   "start_frame": 8058,
-   "frames": 206,
-   "duration": 8.5833,
+   "start": 377.25,
+   "start_tc": "6:17.25",
+   "start_frame": 9054,
+   "frames": 144,
+   "duration": 6.0,
    "source": {
     "kind": "plate",
     "image": "out/stages/courtroom/color_wide.png",
@@ -6391,7 +8922,7 @@
      "page": "tools/type.html",
      "mode": "card",
      "t0": 0.3,
-     "secs": 8.2833,
+     "secs": 5.7,
      "in": 0.0,
      "hash": "date=NOVEMBER%2010,%202026&text=Indicted%20on%20one%20count:%20transportation%20of%20a%20minor%20with%20intent%20to%20engage%20in%20criminal%20sexual%20activity&pos=cl&y=0.2"
     }
@@ -6405,9 +8936,9 @@
   },
   {
    "id": "v2-09-01",
-   "start": 344.3333,
-   "start_tc": "5:44.33",
-   "start_frame": 8264,
+   "start": 383.25,
+   "start_tc": "6:23.25",
+   "start_frame": 9198,
    "frames": 127,
    "duration": 5.2917,
    "source": {
@@ -6452,9 +8983,9 @@
   },
   {
    "id": "v2-09-02",
-   "start": 349.625,
-   "start_tc": "5:49.62",
-   "start_frame": 8391,
+   "start": 388.5417,
+   "start_tc": "6:28.54",
+   "start_frame": 9325,
    "frames": 232,
    "duration": 9.6667,
    "source": {
@@ -6481,11 +9012,11 @@
   },
   {
    "id": "v2-09-04",
-   "start": 359.2917,
-   "start_tc": "5:59.29",
-   "start_frame": 8623,
-   "frames": 69,
-   "duration": 2.875,
+   "start": 398.2083,
+   "start_tc": "6:38.20",
+   "start_frame": 9557,
+   "frames": 67,
+   "duration": 2.7917,
    "source": {
     "kind": "plate",
     "image": "out/stages/gamer_room/color_table_dark.png",
@@ -6539,10 +9070,197 @@
    "line": "09.03"
   },
   {
+   "id": "v2-09-04r",
+   "start": 401.0,
+   "start_tc": "6:41.00",
+   "start_frame": 9624,
+   "frames": 59,
+   "duration": 2.4583,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for basement_room/share",
+    "slate": "v2-09-04r"
+   },
+   "layers": [],
+   "voice": [
+    "09.03r"
+   ],
+   "note": "'... a little girl reaching out a hand asking for help'",
+   "see": "Her hands and the phone again, from behind.",
+   "line": "09.03r"
+  },
+  {
+   "id": "v2-09-04m",
+   "start": 403.4583,
+   "start_tc": "6:43.45",
+   "start_frame": 9683,
+   "frames": 70,
+   "duration": 2.9167,
+   "source": {
+    "kind": "clip",
+    "clip": "out/footage/v2-09-03b.mp4",
+    "in": 0.0,
+    "step": 1,
+    "look": "none"
+   },
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 2.9167,
+     "in": 3.4143,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 720,
+      "veil": 0.8,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "a",
+          1.69
+         ],
+         [
+          "little",
+          1.83
+         ],
+         [
+          "girl",
+          2.06
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "reaching",
+          2.19
+         ],
+         [
+          "out",
+          2.47
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "a",
+          2.66
+         ],
+         [
+          "hand",
+          2.83
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "asking",
+          2.97
+         ],
+         [
+          "for",
+          3.21
+         ],
+         [
+          "help",
+          3.47
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "and",
+          3.67
+         ],
+         [
+          "I",
+          3.79
+         ],
+         [
+          "couldn't",
+          3.88
+         ],
+         [
+          "turn",
+          4.67
+         ]
+        ]
+       ],
+       [
+        1,
+        1,
+        [
+         [
+          "my",
+          4.83
+         ],
+         [
+          "back",
+          5.04
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "on",
+          5.3
+         ],
+         [
+          "that.",
+          5.45
+         ]
+        ]
+       ]
+      ],
+      "env": "42vh0xnRFAAAo1422112vOc2tpkPAIleYqoopqqqjd1vgebituuspmjk+750pgdSQAAQxxxmHADbohbco3///9eHBD8omnnwpGAKMRK78tbPCNVgpy1751342vmXGAAAAAAAAAAAAhfOr/+500z0522jUJr74yvstwhOAAAu6tleccdckjvrjmkmZbEDCEDDA",
+      "e0": 87
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "voice": [
+    "09.03r"
+   ],
+   "note": "KUTV, Nov 2026: a listening moment of the same interview.",
+   "see": "Real footage: the other player's mother, silent.",
+   "line": "09.03r"
+  },
+  {
    "id": "v2-09-05",
-   "start": 362.1667,
-   "start_tc": "6:02.16",
-   "start_frame": 8692,
+   "start": 406.375,
+   "start_tc": "6:46.37",
+   "start_frame": 9753,
    "frames": 80,
    "duration": 3.3333,
    "source": {
@@ -6580,10 +9298,37 @@
    "line": "09.04"
   },
   {
+   "id": "v2-09-05w",
+   "start": 409.7083,
+   "start_tc": "6:49.70",
+   "start_frame": 9833,
+   "frames": 84,
+   "duration": 3.5,
+   "source": {
+    "kind": "ground",
+    "seed": 1,
+    "drift": [
+     16,
+     -6
+    ],
+    "zoom": [
+     1.0,
+     1.02
+    ],
+    "missing": "no frame for safe_room/window",
+    "slate": "v2-09-05w"
+   },
+   "layers": [],
+   "voice": [],
+   "note": "No reunion, no place, no words.",
+   "see": "Morning. She stands at a window with her back to us.",
+   "line": "09.04"
+  },
+  {
    "id": "v2-09-06",
-   "start": 365.5,
-   "start_tc": "6:05.50",
-   "start_frame": 8772,
+   "start": 413.2083,
+   "start_tc": "6:53.20",
+   "start_frame": 9917,
    "frames": 72,
    "duration": 3.0,
    "source": {
@@ -6630,509 +9375,569 @@
    "file": "audio/vo/scratch/v2/01_01.wav"
   },
   {
-   "id": "01.02",
+   "id": "01.01r",
    "start": 8.656,
+   "speech": 2.833,
+   "end": 11.989,
+   "text": "And then she told me how she was on the news.",
+   "file": "audio/vo/scratch/v2/01_01r.wav"
+  },
+  {
+   "id": "01.02",
+   "start": 11.989,
    "speech": 10.246,
-   "end": 19.352,
+   "end": 22.685,
    "text": "On November first, 2026, the FBI listened in on a video call. The missing teenager was talking to the mother of the player she'd met online.",
    "file": "audio/vo/scratch/v2/01_02.wav"
   },
   {
    "id": "01.03",
-   "start": 19.352,
+   "start": 22.685,
    "speech": 4.966,
-   "end": 24.768,
+   "end": 28.101,
    "text": "How did a conversation between two kids in a game get all the way to the FBI?",
    "file": "audio/vo/scratch/v2/01_03.wav"
   },
   {
    "id": "01.04",
-   "start": 24.768,
+   "start": 28.101,
    "speech": 2.997,
-   "end": 28.965,
+   "end": 32.298,
    "text": "To follow it, you need to know what happened to her phones.",
    "file": "audio/vo/scratch/v2/01_04.wav"
   },
   {
    "id": "01.04h",
-   "start": 28.965,
+   "start": 32.298,
    "speech": 0.0,
-   "end": 30.165,
-   "hold": 1.2
+   "end": 40.673,
+   "hold": 8.375
   },
   {
    "id": "02.01",
-   "start": 30.165,
+   "start": 40.673,
    "speech": 7.036,
-   "end": 37.651,
+   "end": 48.159,
    "text": "On May 29th, 2025, a fifteen-year-old girl in Utah sent her mother a goodnight text.",
    "file": "audio/vo/scratch/v2/02_01.wav"
   },
   {
    "id": "02.02",
-   "start": 37.651,
+   "start": 48.159,
    "speech": 4.057,
-   "end": 42.158,
+   "end": 52.666,
    "text": "Her mother later recalled the words. “I love you, Mama. Goodnight.”",
    "file": "audio/vo/scratch/v2/02_02.wav"
   },
   {
    "id": "02.02h",
-   "start": 42.158,
+   "start": 52.666,
    "speech": 0.0,
-   "end": 42.866,
+   "end": 53.375,
    "hold": 0.708333
   },
   {
    "id": "02.03",
-   "start": 42.866,
+   "start": 53.375,
    "speech": 2.836,
-   "end": 46.152,
+   "end": 56.661,
    "text": "She remembered the time, too. Nine forty-four.",
    "file": "audio/vo/scratch/v2/02_03.wav"
   },
   {
    "id": "02.04",
-   "start": 46.152,
+   "start": 56.661,
    "speech": 7.589,
-   "end": 54.191,
+   "end": 64.7,
    "text": "Eight minutes later, she said, her daughter's phone shut off. At ten thirty-seven, she said, data was used on that line.",
    "file": "audio/vo/scratch/v2/02_04.wav"
   },
   {
    "id": "02.05",
-   "start": 54.191,
+   "start": 64.7,
    "speech": 1.898,
-   "end": 56.539,
+   "end": 67.048,
    "text": "By morning, her daughter was gone.",
    "file": "audio/vo/scratch/v2/02_05.wav"
   },
   {
    "id": "02.05h",
-   "start": 56.539,
+   "start": 67.048,
    "speech": 0.0,
-   "end": 57.623,
+   "end": 68.131,
    "hold": 1.083333
   },
   {
    "id": "02.06",
-   "start": 57.623,
+   "start": 68.131,
    "speech": 5.916,
-   "end": 63.989,
+   "end": 74.497,
    "text": "Some of her things were packed. Her Xbox was missing. Her jacket was lying in the driveway.",
    "file": "audio/vo/scratch/v2/02_06.wav"
   },
   {
    "id": "02.07",
-   "start": 63.989,
+   "start": 74.497,
    "speech": 8.594,
-   "end": 73.033,
+   "end": 83.541,
    "text": "A deputy went straight to the house, the sheriff later said. His office alerted other agencies and helped organize searches by drone.",
    "file": "audio/vo/scratch/v2/02_07.wav"
   },
   {
    "id": "02.07r",
-   "start": 73.033,
+   "start": 83.541,
    "speech": 10.75,
-   "end": 84.408,
+   "end": 94.916,
    "text": "She knows I won't stop till I find her. I haven't given up on her yet. I really do think she was coerced into this. Someone manipulated her into doing this.",
    "file": "audio/vo/scratch/v2/02_07r.wav"
   },
   {
    "id": "02.08",
-   "start": 84.408,
+   "start": 94.916,
    "speech": 4.166,
-   "end": 89.774,
+   "end": 100.282,
    "text": "The answer to what happened to her phone would come from the girl herself.",
    "file": "audio/vo/scratch/v2/02_08.wav"
   },
   {
    "id": "03.01",
-   "start": 89.774,
-   "speech": 10.218,
-   "end": 100.442,
-   "text": "She told investigators she'd met a man online that May. His name was Adam Hunter Harmel. He lived in Huntington, a small town in eastern Oregon.",
-   "file": "audio/vo/scratch/v2/03_01.wav"
+   "start": 100.282,
+   "speech": 6.0,
+   "end": 109.002,
+   "text": "She told investigators she'd met a man online that May. His name was Adam Hunter Harmel.",
+   "file": "audio/vo/scratch/v2/03_01a.wav"
+  },
+  {
+   "id": "03.01t",
+   "start": 109.002,
+   "speech": 4.034,
+   "end": 113.485,
+   "text": "He lived in Huntington, a small town in eastern Oregon.",
+   "file": "audio/vo/scratch/v2/03_01t.wav"
   },
   {
    "id": "03.02",
-   "start": 100.442,
+   "start": 113.485,
    "speech": 9.442,
-   "end": 110.334,
+   "end": 123.377,
    "text": "Federal prosecutors say Harmel drove from Oregon to Utah to pick her up. On the way back, according to her account, he threw her phone into a river.",
    "file": "audio/vo/scratch/v2/03_02.wav"
   },
   {
    "id": "03.03",
-   "start": 110.334,
+   "start": 123.377,
    "speech": 4.628,
-   "end": 115.412,
+   "end": 128.455,
    "text": "When they reached the house in Huntington, she said, Harmel told her she couldn't leave.",
    "file": "audio/vo/scratch/v2/03_03.wav"
   },
   {
    "id": "03.03h",
-   "start": 115.412,
+   "start": 128.455,
    "speech": 0.0,
-   "end": 115.995,
+   "end": 129.038,
    "hold": 0.583333
   },
   {
    "id": "03.04",
-   "start": 115.995,
+   "start": 129.038,
    "speech": 10.144,
-   "end": 127.339,
+   "end": 140.382,
    "text": "Prosecutors say Harmel confined her in the basement, beat her and sexually assaulted her. She described sleeping up against a wall, with Harmel beside her.",
    "file": "audio/vo/scratch/v2/03_04.wav"
   },
   {
    "id": "04.01",
-   "start": 127.339,
+   "start": 140.382,
    "speech": 6.063,
-   "end": 133.852,
+   "end": 146.895,
    "text": "In August of 2025, the FBI's Salt Lake City office learned of the disappearance.",
    "file": "audio/vo/scratch/v2/04_01.wav"
   },
   {
    "id": "04.02",
-   "start": 133.852,
+   "start": 146.895,
    "speech": 4.709,
-   "end": 139.011,
+   "end": 152.054,
    "text": "By December, her details were in national missing persons databases.",
    "file": "audio/vo/scratch/v2/04_02.wav"
   },
   {
    "id": "04.03",
-   "start": 139.011,
+   "start": 152.054,
    "speech": 1.561,
-   "end": 141.022,
+   "end": 154.065,
    "text": "Then May came around again.",
    "file": "audio/vo/scratch/v2/04_03.wav"
   },
   {
    "id": "04.04",
-   "start": 141.022,
+   "start": 154.065,
    "speech": 8.267,
-   "end": 149.739,
+   "end": 162.782,
    "text": "Back in Utah, people gathered for a vigil. A year had passed since that goodnight text. Every reported sighting had come to nothing.",
    "file": "audio/vo/scratch/v2/04_04.wav"
   },
   {
    "id": "04.04h",
-   "start": 149.739,
+   "start": 162.782,
    "speech": 0.0,
-   "end": 150.447,
+   "end": 163.491,
    "hold": 0.708333
   },
   {
    "id": "04.05",
-   "start": 150.447,
+   "start": 163.491,
    "speech": 7.915,
-   "end": 159.562,
+   "end": 172.606,
    "text": "By then, a stranger could go online and read about that night in detail, right down to the minute she texted her mother goodnight.",
    "file": "audio/vo/scratch/v2/04_05.wav"
   },
   {
    "id": "05.01",
-   "start": 159.562,
+   "start": 172.606,
    "speech": 4.581,
-   "end": 164.593,
+   "end": 177.637,
    "text": "At some point, according to prosecutors, Harmel gave her another phone.",
    "file": "audio/vo/scratch/v2/05_01.wav"
   },
   {
    "id": "05.02",
-   "start": 164.593,
+   "start": 177.637,
    "speech": 4.169,
-   "end": 169.212,
+   "end": 182.256,
    "text": "It had no cellular service. To get online, she needed Wi-Fi.",
    "file": "audio/vo/scratch/v2/05_02.wav"
   },
   {
    "id": "05.03",
-   "start": 169.212,
+   "start": 182.256,
    "speech": 7.29,
-   "end": 176.952,
+   "end": 189.996,
    "text": "Prosecutors say that was one of the ways he controlled who she could reach. We don't know how often she had the phone to herself.",
    "file": "audio/vo/scratch/v2/05_03.wav"
   },
   {
    "id": "05.04",
-   "start": 176.952,
+   "start": 189.996,
    "speech": 4.066,
-   "end": 181.468,
+   "end": 194.512,
    "text": "In October 2026, she was online, playing Among Us.",
    "file": "audio/vo/scratch/v2/05_04.wav"
   },
   {
    "id": "05.05",
-   "start": 181.468,
+   "start": 194.512,
    "speech": 9.452,
-   "end": 191.37,
+   "end": 204.414,
    "text": "It's a game where a crew tries to figure out who's secretly working against them. To do that, players can talk to each other, even if they've never met.",
    "file": "audio/vo/scratch/v2/05_05.wav"
   },
   {
    "id": "05.06",
-   "start": 191.37,
+   "start": 204.414,
    "speech": 2.235,
-   "end": 194.055,
+   "end": 207.099,
    "text": "She met another young player in the game.",
    "file": "audio/vo/scratch/v2/05_06.wav"
   },
   {
    "id": "05.07",
-   "start": 194.055,
+   "start": 207.099,
    "speech": 2.911,
-   "end": 198.166,
+   "end": 211.21,
    "text": "Their conversation continued on a different app.",
    "file": "audio/vo/scratch/v2/05_07.wav"
   },
   {
    "id": "06.01",
-   "start": 198.166,
+   "start": 211.21,
    "speech": 10.188,
-   "end": 208.804,
+   "end": 221.848,
    "text": "Local reporting on the federal complaint describes what she told the other player there. She was at a man's house in Oregon, and he was holding her against her will.",
    "file": "audio/vo/scratch/v2/06_01.wav"
   },
   {
    "id": "06.02",
-   "start": 208.804,
+   "start": 221.848,
    "speech": 2.837,
-   "end": 212.091,
+   "end": 225.135,
    "text": "She also shared some news articles with the family.",
    "file": "audio/vo/scratch/v2/06_02.wav"
   },
   {
    "id": "06.03",
-   "start": 212.091,
+   "start": 225.135,
    "speech": 3.277,
-   "end": 215.818,
+   "end": 228.862,
    "text": "They were about a fifteen-year-old who'd gone missing in Utah.",
    "file": "audio/vo/scratch/v2/06_03.wav"
   },
   {
    "id": "06.04",
-   "start": 215.818,
+   "start": 228.862,
    "speech": 3.144,
-   "end": 220.562,
+   "end": 233.606,
    "text": "The person sending them was the girl in the stories.",
    "file": "audio/vo/scratch/v2/06_04.wav"
   },
   {
    "id": "06.04h",
-   "start": 220.562,
+   "start": 233.606,
    "speech": 0.0,
-   "end": 221.562,
+   "end": 234.606,
    "hold": 1.0
   },
   {
    "id": "06.04r",
-   "start": 221.562,
+   "start": 234.606,
    "speech": 5.25,
-   "end": 227.312,
+   "end": 240.356,
    "text": "After she told me how she was on the news, I immediately went to my mom and told her everything.",
    "file": "audio/vo/scratch/v2/06_04r.wav"
   },
   {
    "id": "06.05",
-   "start": 227.312,
+   "start": 240.356,
    "speech": 2.26,
-   "end": 229.822,
+   "end": 242.866,
    "text": "The other player's mother got involved.",
    "file": "audio/vo/scratch/v2/06_05.wav"
   },
   {
    "id": "06.05r",
-   "start": 229.822,
+   "start": 242.866,
    "speech": 8.833,
-   "end": 239.239,
+   "end": 252.282,
    "text": "She told me that she was being held against her will right now with a man that was older than her and he was hurting her. And that sentence absolutely grabbed me in every way as a mother.",
    "file": "audio/vo/scratch/v2/06_05r.wav"
   },
   {
    "id": "06.05t",
-   "start": 239.239,
-   "speech": 8.441,
-   "end": 248.88,
-   "text": "She spoke with the teenager and contacted the FBI. On November first, agents received a tip about where the girl might be.",
-   "file": "audio/vo/scratch/v2/06_05t.wav"
+   "start": 252.282,
+   "speech": 3.469,
+   "end": 256.252,
+   "text": "She spoke with the teenager and contacted the FBI.",
+   "file": "audio/vo/scratch/v2/06_05t1.wav"
+  },
+  {
+   "id": "06.05vr",
+   "start": 256.252,
+   "speech": 16.708,
+   "end": 273.46,
+   "text": "She only knew the county that she was in and the city that she was in. So I started sending her photos of the pictures of the homes off of Zillow so that I could be sure that she knew where she was at for sure. And once she saw the second house that I sent her, she said yes, that's it. That's where I'm at.",
+   "file": "audio/vo/scratch/v2/06_05vr.wav"
+  },
+  {
+   "id": "06.05w",
+   "start": 273.46,
+   "speech": 4.583,
+   "end": 279.243,
+   "text": "On November first, agents received a tip about where the girl might be.",
+   "file": "audio/vo/scratch/v2/06_05w.wav"
   },
   {
    "id": "07.01",
-   "start": 248.88,
+   "start": 279.243,
    "speech": 5.032,
-   "end": 254.362,
+   "end": 284.725,
    "text": "The articles described a real disappearance. But anyone could have sent those links.",
    "file": "audio/vo/scratch/v2/07_01.wav"
   },
   {
    "id": "07.02",
-   "start": 254.362,
+   "start": 284.725,
    "speech": 1.916,
-   "end": 256.728,
+   "end": 287.091,
    "text": "How could they tell who was sending them?",
    "file": "audio/vo/scratch/v2/07_02.wav"
   },
   {
    "id": "07.02h",
-   "start": 256.728,
+   "start": 287.091,
    "speech": 0.0,
-   "end": 257.228,
+   "end": 287.591,
    "hold": 0.5
   },
   {
    "id": "07.03",
-   "start": 257.228,
+   "start": 287.591,
    "speech": 6.899,
-   "end": 264.577,
+   "end": 294.94,
    "text": "That's where the other player's mother came in again. She got on a video call with the teenager while the FBI listened.",
    "file": "audio/vo/scratch/v2/07_03.wav"
   },
   {
    "id": "07.04",
-   "start": 264.577,
+   "start": 294.94,
    "speech": 7.338,
-   "end": 272.365,
+   "end": 302.728,
    "text": "The girl spoke about Harmel. She described the trip from Utah. She told them about the house and what had happened to her there.",
    "file": "audio/vo/scratch/v2/07_04.wav"
   },
   {
    "id": "07.05",
-   "start": 272.365,
+   "start": 302.728,
    "speech": 4.626,
-   "end": 277.441,
+   "end": 307.804,
    "text": "According to reporting on the complaint, she also showed them something on camera.",
    "file": "audio/vo/scratch/v2/07_05.wav"
   },
   {
    "id": "07.06",
-   "start": 277.441,
+   "start": 307.804,
    "speech": 2.463,
-   "end": 280.354,
+   "end": 310.717,
    "text": "A knife she said Harmel kept under his pillow.",
    "file": "audio/vo/scratch/v2/07_06.wav"
   },
   {
    "id": "07.06h",
-   "start": 280.354,
+   "start": 310.717,
    "speech": 0.0,
-   "end": 281.062,
+   "end": 311.426,
    "hold": 0.708333
   },
   {
    "id": "07.07",
-   "start": 281.062,
+   "start": 311.426,
    "speech": 4.132,
-   "end": 286.394,
+   "end": 316.758,
    "text": "The mother took pictures of the call and shared them with investigators.",
    "file": "audio/vo/scratch/v2/07_07.wav"
   },
   {
    "id": "08.01",
-   "start": 286.394,
+   "start": 316.758,
    "speech": 3.199,
-   "end": 290.043,
+   "end": 320.407,
    "text": "The FBI passed information to police in Oregon.",
    "file": "audio/vo/scratch/v2/08_01.wav"
   },
   {
    "id": "08.01r",
-   "start": 290.043,
+   "start": 320.407,
    "speech": 5.5,
-   "end": 296.043,
+   "end": 326.407,
    "text": "And she told me that she was going to give me a call once he was out of the home. And she did just that.",
    "file": "audio/vo/scratch/v2/08_01r.wav"
   },
   {
    "id": "08.02",
-   "start": 296.043,
+   "start": 326.407,
    "speech": 3.438,
-   "end": 299.931,
+   "end": 330.295,
    "text": "That same day, officers went to the house in Huntington.",
    "file": "audio/vo/scratch/v2/08_02.wav"
   },
   {
    "id": "08.02r",
-   "start": 299.931,
+   "start": 330.295,
    "speech": 7.917,
-   "end": 308.431,
+   "end": 338.795,
    "text": "I was on the video chat with her when I told her to face those basement stairs and run up them and down that hallway and grab that front door because that was her freedom.",
    "file": "audio/vo/scratch/v2/08_02r.wav"
   },
   {
    "id": "08.03",
-   "start": 308.431,
+   "start": 338.795,
    "speech": 1.31,
-   "end": 311.741,
+   "end": 343.505,
    "text": "They found her alive.",
    "file": "audio/vo/scratch/v2/08_03.wav"
   },
   {
+   "id": "08.03r",
+   "start": 343.505,
+   "speech": 6.667,
+   "end": 350.671,
+   "text": "It was the most amazing feeling to know that she was okay and that she had a second chance at life.",
+   "file": "audio/vo/scratch/v2/08_03r.wav"
+  },
+  {
    "id": "08.04",
-   "start": 311.741,
+   "start": 350.671,
    "speech": 8.04,
-   "end": 320.231,
+   "end": 359.161,
    "text": "She was seventeen now. Troopers took her into protective custody, Oregon State Police said, and she received medical care.",
    "file": "audio/vo/scratch/v2/08_04.wav"
   },
   {
    "id": "08.04r",
-   "start": 320.231,
+   "start": 359.161,
    "speech": 7.375,
-   "end": 328.231,
+   "end": 367.161,
    "text": "I am so proud of how brave she was to trust me and my mom to get her out of that horrible situation.",
    "file": "audio/vo/scratch/v2/08_04r.wav"
   },
   {
    "id": "08.05",
-   "start": 328.231,
+   "start": 367.161,
    "speech": 7.08,
-   "end": 335.761,
+   "end": 374.691,
    "text": "Police arrested Harmel the same day, during a traffic stop in Ontario, Oregon, about thirty miles away.",
    "file": "audio/vo/scratch/v2/08_05.wav"
   },
   {
    "id": "08.06",
-   "start": 335.761,
+   "start": 374.691,
    "speech": 7.371,
-   "end": 344.332,
+   "end": 383.262,
    "text": "Nine days later, a federal grand jury in Utah indicted him. He's presumed innocent unless proven guilty.",
    "file": "audio/vo/scratch/v2/08_06.wav"
   },
   {
    "id": "09.01",
-   "start": 344.332,
+   "start": 383.262,
    "speech": 4.847,
-   "end": 349.629,
+   "end": 388.559,
    "text": "For seventeen months, people had been looking for a girl who disappeared from Utah.",
    "file": "audio/vo/scratch/v2/09_01.wav"
   },
   {
    "id": "09.02",
-   "start": 349.629,
+   "start": 388.559,
    "speech": 6.545,
-   "end": 356.624,
+   "end": 395.554,
    "text": "Usually, when someone shares a story about a missing child, they're hoping it'll reach somebody who's seen her.",
    "file": "audio/vo/scratch/v2/09_02.wav"
   },
   {
    "id": "09.03",
-   "start": 356.624,
+   "start": 395.554,
    "speech": 5.09,
-   "end": 362.164,
+   "end": 401.044,
    "text": "This time, one of those stories reached the family of a young player she'd met in a game.",
    "file": "audio/vo/scratch/v2/09_03.wav"
   },
   {
+   "id": "09.03r",
+   "start": 401.044,
+   "speech": 4.833,
+   "end": 406.378,
+   "text": "I just saw a little girl reaching out a hand asking for help and I couldn't turn my back on that.",
+   "file": "audio/vo/scratch/v2/09_03r.wav"
+  },
+  {
    "id": "09.04",
-   "start": 362.164,
+   "start": 406.378,
    "speech": 3.139,
-   "end": 368.303,
+   "end": 416.017,
    "text": "And the girl they were looking for was the one who sent it.",
    "file": "audio/vo/scratch/v2/09_04.wav"
   }
  ],
- "warnings": []
+ "warnings": [
+  "v2-02-01b: MISSING no frame for girl_room/goodnight (a dark slate with its id)",
+  "v2-02-03: MISSING no frame for girl_room/doorway_night (a dark slate with its id)",
+  "v2-03-02: MISSING no clip out/photos/v2-03-02.mp4 (a dark slate with its id)",
+  "v2-05-09: MISSING no clip out/screens/v2-05-09g.mp4 (a dark slate with its id)",
+  "v2-06-06s: MISSING no frame for basement_room/share (a dark slate with its id)",
+  "v2-06-10h: MISSING no clip out/footage/v2-06-10h.mp4 (a dark slate with its id)",
+  "v2-07-05p: MISSING no clip out/photos/v2-07-05p.mp4 (a dark slate with its id)",
+  "v2-08-04u: MISSING no clip out/screens/v2-08-04u.mp4 (a dark slate with its id)",
+  "v2-08-06p: MISSING no clip out/photos/v2-08-06p.mp4 (a dark slate with its id)",
+  "v2-09-04r: MISSING no frame for basement_room/share (a dark slate with its id)",
+  "v2-09-05w: MISSING no frame for safe_room/window (a dark slate with its id)"
+ ]
 }

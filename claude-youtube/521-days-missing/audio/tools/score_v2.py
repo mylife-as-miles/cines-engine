@@ -15,7 +15,7 @@ Both pieces fit themselves to the edit list: after a change of timing run this a
 says which line each stretch of piece one belongs to. The bars between two such lines are counted at about 71 bpm; a stretch
 that needs more than the piece was first written with takes them from its own MORE (written music, not a repeat of what was
 there); then the tempo moves by a hair so that the landing falls 0.15 s into "They found her alive" (08.03). Piece two runs
-from 08.04 to the last word of 09.04 in the same way. Every instrument has a fixed gain (GAIN), so more bars never change
+from 08.03r (his mother: "the most amazing feeling") to the last word of 09.04 in the same way. Every instrument has a fixed gain (GAIN), so more bars never change
 the balance or the level of the bars that were there before.
 
 one   79 bars as first written, 91 with the real voices in (23 Dec 2026), 71 bpm. C minor. The motif is C E-flat G F:
@@ -216,7 +216,7 @@ LANDING = ("08.03", 0.15)      # the first piece lands this far into this line
 FORM = [  # stretch, the line it belongs to, seconds from that line to its first bar, its bars as first written, and at which
           # of them (counted from 0) more bars come in when the story needs them
     ("still",     None,     0.00,  8, 6),
-    ("piano",     "02.01", -3.10,  8, 6),
+    ("piano",     "02.01", -6.78,  8, 6),   # with the film's title: its two bars are this stretch's first two
     ("cello",     "02.05", -0.06,  7, 6),
     ("dark",      "03.01", -0.58, 11, 6),
     ("moving",    "04.01", -0.92,  9, 8),
@@ -554,7 +554,9 @@ CH2 = {
 }
 TWO = "Ab EbG Fm DbM AbC Bbm Es Ab EbG Fm Db E7".split()
 BAR2 = 3.8                                                   # seconds, 63 bpm
-MORE2 = [(3, "AbE"), (7, "E7"), (10, "AbE"), (11, "Es")]     # the 13th, 14th, 15th, 16th bar: before which bar of the first version
+SECOND = "08.03r"                                            # the line the second piece begins under
+MORE2 = [(3, "AbE"), (7, "E7"), (10, "AbE"), (11, "Es"), (0, "Ab")]     # the 13th to 17th bar: before which bar of the first version; the
+                                                             # 17th is one bar of the accompaniment alone, under a real voice
 MEL2 = {  # the piano's melody and the cello's, bar by bar of the first version; "3+" is the bar that comes in before bar 3
     "pf": {0: [(2, 2, "C5", 2)], 1: [(0, 1.5, "Bb4"), (1.5, .5, "C5"), (2, 2, "Eb5", 4)], 2: [(0, 3.5, "C5", -2)],
            3: [(0, 1.5, "Ab4"), (1.5, .5, "C5"), (2, 2, "F5", 4)], 4: [(0, 3.5, "Eb5")], 5: [(0, 1.5, "Db5"), (1.5, .5, "C5"), (2, 2, "Ab4")],
@@ -667,7 +669,7 @@ def main():
     a = ap.parse_args()
     ck = clock(a.edl, {k: float(v) for k, v in (x.split("=") for x in a.later)})
     F = Form(ck, {k: int(v) for k, v in (x.split("=") for x in a.bars)})
-    end2 = ck["09.04"][1] - (ck["08.04"][0] - 0.04)
+    end2 = ck["09.04"][1] - (ck[SECOND][0] - 0.04)
     data = {"edl": os.path.relpath(a.edl, syn.ROOT), "one": {"bars": F.bars, "bar_s": round(F.bar, 5), "bpm": round(240 / F.bar, 2), "landing_s": round(F.end, 3),
             "stretches": {n: {"first_bar": F.start[n], "bars": F.n[n], "added": F.more[n], "from_s": round(F.start[n] * F.bar, 2), "line": ln, "after_line_s": off} for n, ln, off in F.off}}}
     for name in ("one", "two"):

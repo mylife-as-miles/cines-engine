@@ -29,7 +29,7 @@ html,body{margin:0;background:transparent}canvas{display:block}
 //            lines (the cut's chapter supers arrive as a=TITLE&b=PLACE / DATE). Each line's role is read from its text
 //            (roles=title,place,date,legal overrides, in line order): a date (MAY 29, 2025 / AUGUST 2025 / 2025) is
 //            one weight throughout: the key weight when it is the super's only line (01.01), the date weight (360)
-//            over lines under it, the small lines' capitals under a title; a place (a comma: GARDEN CITY, UTAH) is
+//            over lines under it, the small lines' capitals under a title; a place (a comma: HUNTINGTON, OREGON) is
 //            regular capitals tracked 0.11 em; a legal step (NOV 2 — COMPLAINT FILED) sets the date in the key weight,
 //            a hairline for the dash (drawn once the line has landed), the act in capitals; anything else as the main
 //            line is a title (weight 540, tracking +0.01 em), wrapped in two balanced lines when it is long, never with
@@ -73,6 +73,7 @@ html,body{margin:0;background:transparent}canvas{display:block}
 //            counter's beats (never on 0 or 1).
 //   title    the title lockup: w=521 DAYS MISSING [keys=<key-weight words, comma list; default the numbers and the
 //            last word>] [size=150] [land=<s the key words land, on the music's peak; 0.8>] [drift=0.014] [y=0.5]
+//            [last=<s: the last word lands here instead of with the others, on its own beat of the music>]
 //            [matte=0.85] [mrgb=21,27,36]: over the map, a soft field of the map's ground colour under the lockup
 //            (its box and 1.3 times around it, feathered), so lines and fills inside it fall to about a sixth and
 //            no border runs through a letter; it comes in with the key words and leaves with them. matte=0 drops it.
@@ -385,7 +386,7 @@ const MODES = {
   counter: (ctx, t) => COUNTER(ctx, t, {}),
 
   title: (ctx, t) => {
-    const ws = g('w', '521 DAYS MISSING').trim().split(/\s+/), land = gn('land', 0.8);
+    const ws = g('w', '521 DAYS MISSING').trim().split(/\s+/), land = gn('land', 0.8), last = gn('last', NaN);
     const keys = has('keys') ? g('keys', '').split(',').map(s => s.trim().toUpperCase()) : ws.filter((w, i) => /^\d+$/.test(w) || i === ws.length - 1);
     let size = gn('size', 150);
     const sts = ws.map(w => keys.includes(w.toUpperCase()) ? KEY : RUN);
@@ -401,7 +402,7 @@ const MODES = {
     ws.forEach((w, i) => {
       font(o, sts[i], size); const q = qOf(t, n - 1 - i, n);
       if (q > 0) sink(o, w, x, base, size, q);
-      else if (sts[i] === KEY) { const e = land + kk++ * 0.16; slam(o, w, x, base, size, ramp(t, e - 0.3, e), 1.07, 14); }
+      else if (sts[i] === KEY) { const e = last === last && i === ws.length - 1 ? last : land + kk++ * 0.16; slam(o, w, x, base, size, ramp(t, e - 0.3, e), 1.07, 14); }
       else rise(o, w, x, base, size, ramp(t, land - 0.12 + i * 0.04, land + 0.6 + i * 0.04));
       x += wid(o, w, sts[i], size) + s1;
     });

@@ -54,7 +54,8 @@ import girl_room_quilt as gq  # noqa: E402
 import light_layers as ll  # noqa: E402
 
 EXPOSURE = -1.5
-FOCUS = {"fx_wide": (1.05, 2.75, 0.8), "fx_door": (0.95, 2.75, 0.6), "fx_window": (1.7, 3.5, 1.1), "fx_console": (1.2, 0.24, 0.43)}
+FOCUS = {"fx_wide": (1.05, 2.75, 0.8), "fx_door": (0.95, 2.75, 0.6), "fx_window": (1.7, 3.5, 1.1), "fx_console": (1.2, 0.24, 0.43),
+         "fx_her": (2.14, 2.30, 1.05)}
 CAMERAS = {
     "wide_dusk": dict(loc=(2.6, 0.75, 1.25), aim=(1.27, 3.47, 0.92), lens=26, focus="fx_wide", fstop=5.6, door=84.0,
                       time="dusk", packed=False),
@@ -72,6 +73,12 @@ CAMERAS = {
 }
 CAMERAS["wide_night"] = dict(CAMERAS["wide_dusk"], time="night")
 CAMERAS["wide_night_off"] = dict(CAMERAS["wide_dusk"], time="night", packed=True)      # a year on: as she left it, the bed made
+# she is in the room (girl_room_her.py), always from behind. The evening of the last text: from the door's own opening, close behind her, and
+# doorway_night: the frame of doorway_dawn_packed as the mother would have seen it the evening before. _off: the same render, her phone dark
+CAMERAS["goodnight"] = dict(loc=(2.52, -0.02, 1.56), aim=(2.01, 2.24, 0.99), lens=35, focus="fx_her", fstop=3.2, door=88.0, time="night", packed=False, her=True)
+CAMERAS["goodnight_off"] = dict(CAMERAS["goodnight"], plate="goodnight")
+CAMERAS["doorway_night"] = dict(CAMERAS["doorway_dawn_packed"], time="night", packed=False, her=True, chair_in=True)
+CAMERAS["doorway_night_off"] = dict(CAMERAS["doorway_night"], plate="doorway_night")
 # the low sun through the window, per dawn camera: where it falls (the source stands on the line from there through a point
 # in the open window, 5 m out), and the point it passes. BEDSUN is the same sun seen by the bed alone, let in steeper, so its
 # window-shaped patch lies across the cover as well as the wall
@@ -79,11 +86,11 @@ BEAM = {"doorway_dawn_packed": ((0.00, 2.42, 1.12), (2.25, 3.67, 1.62)),
         "window_dawn": ((0.90, 3.20, 0.76), (2.30, 3.67, 1.45)),
         "console_dawn": ((1.20, 0.22, 0.43), (2.25, 3.67, 1.45)),
         "wide_night": ((0.86, 3.20, 0.76), (2.30, 3.67, 1.45))}                    # by night: the moon, across the desk
-BEAM["wide_night_off"] = BEAM["wide_night"]
+BEAM["wide_night_off"] = BEAM["goodnight"] = BEAM["doorway_night"] = BEAM["wide_night"]
 BEDSUN = ((1.85, 2.72, 0.64), (2.35, 3.67, 1.52))
 BEDMOON = ((2.12, 2.42, 0.64), (2.32, 3.67, 1.50))
 # the view slides down for a camera that looks from higher up, so its pane shows hills and sky and not only the ground
-VIEW_Z = {"doorway_dawn_packed": -2.4}
+VIEW_Z = {"doorway_dawn_packed": -2.4, "doorway_night": -2.4}
 # light layer -> gain (a number or r, g, b). window: the sky's light through the opening; sky: the view outside and its
 # reflections; beam: the low sun; fill: the bounce of the room; lamp; hall; spill: the window's light on the near things;
 # wash: the window's light on the left wall and the chest
@@ -109,9 +116,17 @@ MIX = {
     "phone_quilt": dict(q_lamp=g((1.22, 0.94, 0.62), 6.6), q_window=g((0.10, 0.38, 1.15), 0.8), q_room=g((0.15, 0.38, 1.25), 0.4),
                         q_mouth=g((1.20, 0.88, 0.53), 20.0), q_pane=(2.0, 5.0, 12.0)),
     "wide_night": dict(window=g(NIGHT, 1.3), sky=1.6, far=g((1.25, 0.90, 0.50), 1.0), beam=g(MOON, 3.0), fill=g(NIGHT, 1.6), wash=g(NIGHT, 0.5), lamp=g(GOLD, 4.6)),
+    "goodnight": dict(window=g(NIGHT, 1.9), sky=1.9, far=g((1.25, 0.90, 0.50), 1.0), beam=g(MOON, 6.0), fill=g((0.30, 0.42, 0.90), 3.2), wash=g(NIGHT, 0.7), lamp=g(GOLD, 14.0),
+                      hall=g(GOLD, 0.30), her=g(GOLD, 2.7), phone=0.0),
+    "doorway_night": dict(window=g(NIGHT, 1.9), sky=1.9, far=g((1.25, 0.90, 0.50), 1.0), beam=g(MOON, 6.0), fill=g((0.30, 0.42, 0.90), 3.2), wash=g(NIGHT, 0.8), lamp=g(GOLD, 14.0),
+                          hall=g(GOLD, 0.30), her=g(GOLD, 2.7), phone=0.0),
     "wide_night_off": dict(window=g(NIGHT, 2.6), sky=2.2, far=g((1.25, 0.90, 0.50), 1.0), beam=g(MOON, 14.0), fill=g(NIGHT, 2.8), wash=g(NIGHT, 0.9), lamp=0.0),
 }
+for _k in ("goodnight", "doorway_night"):
+    MIX[_k + "_off"] = MIX[_k]
+SIGNAL = {"goodnight": {"phone": 6.0}, "doorway_night": {"phone": 6.0}}        # her phone's light, laid on in the film's orange
 SOURCES = [os.path.join(HERE, f"girl_room{n}.py") for n in ("", "_set", "_mats", "_props", "_v2", "_color", "_quilt", "_night")]
+HERS = {n for n, c in CAMERAS.items() if c.get("her")}
 HAZE = 0.0          # 0.004 filled the room in the colour previews: about 1 % of its light, and a third of the render time
 S = {}
 CACHE = {}
@@ -184,9 +199,11 @@ def apply_camera(name):
         o.hide_render = not night or (later and o not in S["far"] and o.name != "night_dust")
     for o in S["by_day"]:
         o.hide_render = night and (not later or o.name.startswith("fairy"))
-    ch = bpy.data.objects["chair"]
-    ch.location = (0.80, 3.05, 0.0) if packed else (st.CHAIR[0], st.CHAIR[1], st.RUG["t"])
-    ch.rotation_euler.z = math.radians(-3.0 if packed else st.CHAIR[2])
+    ch, tucked = bpy.data.objects["chair"], packed or cfg.get("chair_in", False)
+    ch.location = (0.80, 3.05, 0.0) if tucked else (st.CHAIR[0], st.CHAIR[1], st.RUG["t"])
+    ch.rotation_euler.z = math.radians(-3.0 if tucked else st.CHAIR[2])
+    if S["her"]:
+        with_her(cfg, name)
     view = bpy.data.objects["dusk_backdrop"]
     view.data.materials[0] = st.M["night" if night else "dawn" if dawn else "dusk"]
     view.location.z = VIEW_Z.get(name, 0.0)
@@ -202,7 +219,31 @@ def apply_camera(name):
                   hall=[L["hall_light"], L["hall_fill"], bpy.data.objects["hall_dome"]], spill=[L["window_spill"]])
     if night:
         layers["far"] = S["far"]
+    if cfg.get("her"):
+        layers.update(S["her_layers"])
     light_layers(name, layers)
+
+
+def with_her(cfg, name):
+    """Her, her quilt and her phone's light, for her cameras alone; her jacket goes with the chair, and the chest is shut."""
+    here = cfg.get("her", False)
+    for o in S["her"]:
+        o.hide_render = not here or bool(o.get("never"))
+    for o in (o for obs in S["her_layers"].values() for o in obs):
+        o.hide_render = not here
+    if not here:
+        return
+    bpy.data.objects["night_cover"].hide_render = True
+    if cfg.get("chair_in"):
+        bpy.data.objects["dresser_drawer1"].location.x = 0.0
+    bpy.context.view_layer.update()
+    ch = bpy.data.objects["chair"]
+    for o in S["night"]:
+        if o.name.startswith(("night_jumper", "night_sleeve")):
+            o.matrix_world = ch.matrix_world @ S["chair_was"].inverted() @ S["jacket"][o.name]
+    dz = VIEW_Z.get(name, 0.0)                                  # the far lights stand at the foot of the hills, wherever those are slid
+    for o, z in S["far_z"]:
+        o.location.z = z + dz
 
 
 def _render(out, samples=64, res=(1920, 1080), exposure=EXPOSURE, world=0.0, noise_threshold=None):
@@ -242,6 +283,11 @@ def install_hook():
         name = which_camera()
         view = CAMERAS[name].get("plate", name)
         apply_camera(view)
+        if view in HERS:
+            layers = ll.plate(f"girl_room_{view}_{res[0]}", [*SOURCES, os.path.join(HERE, "girl_room_her.py")], lambda: ll.render_layers(_render, samples, res, exposure, world, noise_threshold), samples,
+                              tuple(res), noise_threshold)
+            ll.develop(layers, MIX[name], exposure, out, signal=SIGNAL.get(name))
+            return
         if view in ("wide_night", "wide_night_off", "phone_quilt"):
             layers = ll.plate(f"girl_room_{view}_{res[0]}", SOURCES, lambda: ll.render_layers(_render, samples, res, exposure, world, noise_threshold), samples, tuple(res), noise_threshold)
             ll.develop(gq.pool(layers) if view == "phone_quilt" else layers, MIX[name], exposure, out)
@@ -263,7 +309,7 @@ def build(cast=True):
     S.clear()
     CACHE.clear()
     want = asked()
-    S.update(quilt=[], quilt_layers={}, room=[], night=[], by_day=[], far=[])
+    S.update(quilt=[], quilt_layers={}, room=[], night=[], by_day=[], far=[], her=[], her_layers={})
     if "phone_quilt" in want:
         optics, S["quilt_layers"] = gq.build()
         CAMERAS["phone_quilt"].update(optics)
@@ -337,7 +383,7 @@ def build(cast=True):
     lights_only("wash", lambda n: not n.startswith(("shade", "curtain", "win_", "sill")))
     lights_only("bedsun", lambda n: n.startswith(bed))
     lights_only("beam", lambda n: not n.startswith(bed))
-    if want & {"wide_night", "wide_night_off"}:
+    if want & ({"wide_night", "wide_night_off"} | HERS):
         import girl_room_night as gn
         S["night"], S["by_day"], S["far"] = gn.build()
         own = ("night_cover", "night_throw", "night_pillow")
@@ -348,15 +394,42 @@ def build(cast=True):
         for light in ("lamp_spot", "lamp_bounce", "lamp_glow", "room_fill", "wash"):          # the dust shows in the moon's light alone
             if st.LIGHTS[light].light_linking.receiver_collection is None:
                 lights_only(light, lambda n: n != "night_dust")
+        if want & HERS:
+            her(want & HERS)
     S["room"] = [o for o in bpy.data.objects if o not in set(S["quilt"])]
     install_hook()
     print(f"GIRLROOM build: set {t1 - t0:.1f} s, cloth {t2 - t1:.1f} s, cast ignored ({cast})", flush=True)
+
+
+def her(asked_for):
+    """She is built for one view at a time: how she is turned belongs to the camera."""
+    import girl_room_her as gh
+    views = {CAMERAS[n].get("plate", n) for n in asked_for}
+    view = "goodnight" if "goodnight" in views else "doorway_night"
+    if len(views) > 1:
+        print("GIRLROOM two views of her asked for at once: she sits as for goodnight", flush=True)
+    S["her"], S["her_layers"] = gh.build(view, CAMERAS, S["night"])
+    bpy.context.view_layer.update()
+    S["chair_was"] = bpy.data.objects["chair"].matrix_world.copy()
+    S["jacket"] = {o.name: o.matrix_world.copy() for o in S["night"]}
+    S["far_z"] = [(o, o.location.z) for o in S["far"]]
+    quilt = gh.G["quilt"]
+    for light in ("bedsun", "wash", "lamp_spot", "lamp_bounce", "lamp_glow", "room_fill"):       # what lit the quilt lights this one, and her
+        rc = st.LIGHTS[light].light_linking.receiver_collection
+        for o in S["her"] if light != "wash" else [quilt]:
+            if rc is not None and o.type in ("MESH", "CURVES") and o.name not in rc.objects:
+                rc.objects.link(o)
+    bpy.data.objects["fx_her"].location = gh.G["who"].root.matrix_world.translation + Vector((0.0, 0.0, 0.45))
 
 
 def frame_metadata(name, scene, resolution):
     """Where the edit's camera holds: the phone's display for phone_quilt, the desk lamp's pool for the night pictures."""
     if name == "phone_quilt":
         return {**sk.screen_frame_metadata(name, scene, resolution, bpy.data.objects["quilt_screen_phone"]), "state": "dark"}
+    if name in HERS:
+        import girl_room_her as gh
+        p = world_to_camera_view(scene, scene.camera, gh.G["screen"])
+        return {**sk.plate_optics(name, scene, resolution), "hold_px": [round(p.x * resolution[0], 1), round((1 - p.y) * resolution[1], 1)], "hold_m": round(p.z, 3)}
     if CAMERAS[name]["time"] == "night":
         p = world_to_camera_view(scene, scene.camera, Vector((0.92, 3.22, st.DESK["top"])))
         return {**sk.plate_optics(name, scene, resolution), "hold_px": [round(p.x * resolution[0], 1), round((1 - p.y) * resolution[1], 1)], "hold_m": round(p.z, 3)}

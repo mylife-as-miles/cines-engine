@@ -10,7 +10,7 @@
  },
  "head": 1.0,
  "holds": {
-  "01.04": 1.2,
+  "01.04": 8.375,
   "06.04": 1.0,
   "02.02": 0.708333,
   "02.05": 1.083333,
@@ -79,6 +79,20 @@
    },
    "see": "The game: two of a night freighter's crew face to face before a window full of night, one lamp orange, one ice blue.",
    "hero": false
+  },
+  {
+   "id": "v2-01-02c",
+   "at": "01.01r",
+   "line": "01.01r",
+   "to": "01.01r@1.177",
+   "kind": "clip",
+   "see": "Real footage: the player carries his open laptop, the real game on it; his own voice over it.",
+   "hero": false,
+   "note": "KOAA, Nov 2026; his voice from KUTV. He is 16: heard, never shown or named.",
+   "clip": "out/footage/v2-01-02c.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":1.0107,"plan":{"side":"left","x":140,"maxw":700,"veil":0.8,"lines":[[0,0,[["And",1.04],["then",1.39],["she",1.59],["told",1.89],["me",2.25]]],[0,0,[["how",2.51],["she",2.77],["was",2.95]]],[0,1,[["on",3.2],["the",3.27],["news.",3.39]]]],"env":"AGssptw48+882yvufghijjpsqiogWabcdcdY175673332xhPFBWYKm7+//+vTMKMSltvvxwxtccgWj4873uifmkljey1mju0zvurr113xmhedkqmieox2yogaYRSrvy1ppstbKDA","e0":48}}
+   ]
   },
   {
    "id": "v2-01-03",
@@ -177,7 +191,7 @@
    "id": "v2-01-08",
    "at": "01.03@0.636",
    "line": "01.03",
-   "to": "01.03@1.53",
+   "to": "01.03@1.091",
    "kind": "plate",
    "plate": "call_room/blinds",
    "move": {
@@ -203,7 +217,7 @@
    "id": "v2-01-10",
    "at": "01.04@1.25",
    "line": "01.04",
-   "to": "01.04@1.801",
+   "to": "01.04@1.933",
    "kind": "plate",
    "plate": "basement_room/phone_dark",
    "move": {
@@ -219,10 +233,38 @@
    }
   },
   {
+   "id": "v2-01-11",
+   "at": "01.04@1.933",
+   "line": "01.04",
+   "to": "01.04@4.195",
+   "kind": "clip",
+   "see": "The title. A valley at nightfall from the air: the lights of a town come on, and one orange light goes out: 521 DAYS MISSING.",
+   "hero": true,
+   "note": "Two whole bars of the music; the light goes out on the second.",
+   "clip": "out/title/valley.mp4",
+   "layers": [
+    {
+     "page": "type",
+     "mode": "title",
+     "t0": 0.0,
+     "hold": true,
+     "params": {
+      "w": "521 DAYS MISSING",
+      "size": 152,
+      "land": 1.35,
+      "last": 3.39,
+      "y": 0.215,
+      "matte": 0,
+      "drift": 0.02
+     }
+    }
+   ]
+  },
+  {
    "id": "v2-02-01",
    "at": "02.01",
    "line": "02.01",
-   "to": "02.01@0.705",
+   "to": "02.01@0.416",
    "kind": "plate",
    "plate": "lake_town/street_night",
    "move": {
@@ -245,36 +287,38 @@
    ]
   },
   {
-   "id": "v2-02-02",
-   "at": "02.01@0.705",
+   "id": "v2-02-01b",
+   "at": "02.01@0.416",
    "line": "02.01",
    "to": "02.01@1.064",
    "kind": "plate",
-   "plate": "lake_town/window_night",
+   "plate": "girl_room/goodnight",
    "move": {
     "push": 3.0
    },
-   "see": "The family house from the street: one upstairs window lit, the porch lamp cold white.",
-   "hero": false
+   "see": "She sits on her bed in her own room, her back to us, the phone lit in her hands.",
+   "hero": true,
+   "note": "Our own figure. Never her face, her name or a photograph of her."
   },
   {
    "id": "v2-02-03",
    "at": "02.02",
    "line": "02.02",
-   "to": "02.02@1.111",
+   "to": "02.02@1.286",
    "kind": "plate",
-   "plate": "girl_room/wide_night",
+   "plate": "girl_room/doorway_night",
    "move": {
     "push": 3.0
    },
-   "see": "Her room at night: the desk lamp is on, nobody is there.",
-   "hero": false
+   "see": "The same evening from her door: she is on the bed, her back to us; the phone goes dark.",
+   "hero": true,
+   "note": "The next morning's picture (v2-02-07) is this frame without her."
   },
   {
    "id": "v2-02-04",
    "at": "02.03",
    "line": "02.03",
-   "to": "02.03@2.061",
+   "to": "02.03@1.159",
    "kind": "plate",
    "plate": "night_table/clock",
    "move": {
@@ -356,7 +400,7 @@
    "id": "v2-02-07",
    "at": "02.05",
    "line": "02.05",
-   "to": "02.05@2.217",
+   "to": "02.05@1.808",
    "kind": "plate",
    "plate": "girl_room/doorway_dawn_packed",
    "move": {
@@ -506,6 +550,9 @@
    "c": [
     0.64,
     0.36
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":1.0007,"plan":{"side":"right","x":1060,"maxw":720,"veil":0.7,"lines":[[0,0,[["She",1.05],["knows",1.23],["I",1.43]]],[0,1,[["won't",1.65],["stop",1.86]]],[0,0,[["till",2.21],["I",2.39],["find",2.58],["her.",2.77]]],[1,1,[["I",3.6],["haven't",3.75]]],[1,1,[["given",4.06],["up",4.23]]],[1,0,[["on",4.51],["her",4.69],["yet.",4.85]]],[2,0,[["I",5.85],["really",6.01],["do",6.34],["think",6.7],["she",6.9],["was",7.17]]]],"env":"ABBBDBk02z02241x0zwzpYUf+4ztzwTTazwmccUNIMKOIAAgy/1vnAAAAAEGHxzos06zphhLAAAAkrqsspfeigpvrrtz43qbPAAAAAAAAAAAAAAAAAAAAAAAAAAAApqjoqttstxuxtYl50kSWUcu3//pVOs91zrsupntoNAAPzz41yinuusqxyzsnkmwxrwuuuvuphXbNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABktpi","e0":48}}
    ]
   },
   {
@@ -517,7 +564,10 @@
    "see": "Real footage: the tree again, light through the leaves.",
    "hero": false,
    "note": "As before.",
-   "clip": "out/footage/v2-02-11d.mp4"
+   "clip": "out/footage/v2-02-11d.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":5.834,"plan":{"side":"right","x":1060,"maxw":720,"veil":1.0,"lines":[[1,1,[["I",3.6],["haven't",3.75]]],[1,1,[["given",4.06],["up",4.23]]],[1,0,[["on",4.51],["her",4.69],["yet.",4.85]]],[2,0,[["I",5.85],["really",6.01],["do",6.34],["think",6.7],["she",6.9],["was",7.17]]],[2,1,[["coerced",7.74]]],[2,0,[["into",8.09],["this.",8.32]]],[3,0,[["Someone",9.01]]]],"env":"91zrsupntoNAAPzz41yinuusqxyzsnkmwxrwuuuvuphXbNAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABktpizqhjjnv4+5610wnsuhSEBt11123320wSAAAAk2z1wzxsjVKXKFFGHo2241vmo3/4vjQEDHEGAAAAAAAAAAAADAe//73y0ykdJAAEFBABz+8w53jDAAf4+mPnsimkmomVBBEFJGCEBBEA","e0":203}}
+   ]
   },
   {
    "id": "v2-02-11e",
@@ -536,6 +586,9 @@
    "c": [
     0.5,
     0.45
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":8.7507,"plan":{"side":"right","x":1060,"maxw":720,"veil":0.6,"lines":[[2,0,[["I",5.85],["really",6.01],["do",6.34],["think",6.7],["she",6.9],["was",7.17]]],[2,1,[["coerced",7.74]]],[2,0,[["into",8.09],["this.",8.32]]],[3,0,[["Someone",9.01]]],[3,1,[["manipulated",9.7]]],[3,0,[["her",10.53],["into",10.69],["doing",11.01],["this.",11.23]]]],"env":"vmo3/4vjQEDHEGAAAAAAAAAAAADAe//73y0ykdJAAEFBABz+8w53jDAAf4+mPnsimkmomVBBEFJGCEBBEAAAAAAAADEADA177sz10zy5678xrqollmmnhZNAAAHg06+01yw03wseAABjuqqsrv42os1ZQr493sTIHHCo8650jeehjojcmkUAAApcbaolkgakpx3353xytopprukaHCFCECCAAAAAA","e0":343}}
    ]
   },
   {
@@ -566,7 +619,7 @@
    "id": "v2-03-01",
    "at": "03.01",
    "line": "03.01",
-   "to": "03.01@0.384",
+   "to": "03.01@0.623",
    "kind": "page",
    "plate": "evidence_table/page",
    "tex": {
@@ -587,28 +640,20 @@
   },
   {
    "id": "v2-03-02",
-   "at": "03.01@0.384",
+   "at": "03.01@0.623",
    "line": "03.01",
-   "to": "03.01@0.624",
-   "kind": "plate",
-   "plate": "evidence_table/photos",
-   "move": {
-    "push": 4.5,
-    "drift": -0.8
-   },
-   "see": "Two photographs of the man she named, prints on the same desk under the same lamp.",
+   "to": "03.01@1.453",
+   "kind": "clip",
+   "see": "The lamp comes on over one photograph of him, then the second: two photographs of one man, held in silence after his name.",
    "hero": false,
    "note": "The author supplied the photographs (22 Dec 2026). The faces are never changed, marked or lit for effect; the files stay outside Git.",
-   "c": [
-    0.5,
-    0.5
-   ]
+   "clip": "out/photos/v2-03-02.mp4"
   },
   {
    "id": "v2-03-02b",
-   "at": "03.01@0.624",
-   "line": "03.01",
-   "to": "03.01@0.845",
+   "at": "03.01t@-0.005",
+   "line": "03.01t",
+   "to": "03.01t@0.55",
    "kind": "clip",
    "see": "Real footage: the road sign at the edge of the town, yellow trees behind it.",
    "hero": false,
@@ -617,15 +662,15 @@
   },
   {
    "id": "v2-03-03",
-   "at": "03.01@0.845",
-   "line": "03.01",
-   "to": "03.01@1.044",
+   "at": "03.01t@0.55",
+   "line": "03.01t",
+   "to": "03.01t@1.112",
    "kind": "clip",
    "see": "The map rises over Oregon: its border lights up, then its name, as the voice says it.",
    "hero": false,
    "note": "V2: 'Show Utah and eastern Oregon on a broad map.' No Utah town, no street, no route.",
    "clip": "out/gfx3/v2-03-03.mp4",
-   "in": 2.25
+   "in": 2.2
   },
   {
    "id": "v2-03-04",
@@ -684,7 +729,7 @@
    "id": "v2-03-08",
    "at": "03.03@0.614",
    "line": "03.03",
-   "to": "03.03@1.097",
+   "to": "03.03@1.223",
    "kind": "plate",
    "plate": "house_exterior/door_lock",
    "move": {
@@ -745,7 +790,7 @@
    "id": "v2-04-02",
    "at": "04.01@0.376",
    "line": "04.01",
-   "to": "04.01@1.074",
+   "to": "04.01@0.95",
    "kind": "page",
    "plate": "evidence_table/page",
    "tex": {
@@ -767,6 +812,7 @@
    "id": "v2-04-03",
    "at": "04.01@0.95",
    "line": "04.01",
+   "to": "04.01@1.074",
    "kind": "plate",
    "plate": "lake_town/year_dec",
    "move": {
@@ -862,7 +908,7 @@
    "id": "v2-04-07",
    "at": "04.04@0.714",
    "line": "04.04",
-   "to": "04.04@1.054",
+   "to": "04.04@1.14",
    "kind": "plate",
    "plate": "lake_town/porch_near",
    "move": {
@@ -1060,16 +1106,16 @@
    "line": "05.04",
    "to": "05.04@1.192",
    "kind": "clip",
-   "see": "Real footage: the game's start screen on the player's own laptop, his hand beside it. No face, no player name.",
+   "see": "Real footage: the real game on a phone in two hands.",
    "hero": false,
-   "note": "KOAA, Nov 2026. He is 16: heard in the film, never shown or named.",
-   "clip": "out/footage/v2-05-08.mp4"
+   "note": "KSL report, Nov 2026 (shown by KKTV).",
+   "clip": "out/footage/v2-05-08k.mp4"
   },
   {
    "id": "v2-05-08b",
    "at": "05.04@1.192",
    "line": "05.04",
-   "to": "05.04@1.701",
+   "to": "05.04@1.111",
    "kind": "plate",
    "plate": "lantern/meet",
    "move": {
@@ -1116,44 +1162,11 @@
    "at": "05.05@0.254",
    "line": "05.05",
    "to": "05.05@0.525",
-   "kind": "plate",
-   "plate": "lantern/suspect",
-   "move": {
-    "push": 5,
-    "drift": -1.5
-   },
-   "see": "Three of them in a row; the lamp in the middle goes dark.",
+   "kind": "clip",
+   "see": "The real game's vote on the player's own screen in his dark room.",
    "hero": false,
-   "play": [
-    {
-     "at": "05.05+2.80",
-     "file": "out/stages/lantern/color_suspect.png"
-    },
-    {
-     "at": "05.05+2.92",
-     "file": "out/stages/lantern/color_suspect_dark.png"
-    },
-    {
-     "at": "05.05+3.00",
-     "file": "out/stages/lantern/color_suspect_dark.png"
-    },
-    {
-     "at": "05.05+3.05",
-     "file": "out/stages/lantern/color_suspect.png"
-    },
-    {
-     "at": "05.05+3.16",
-     "file": "out/stages/lantern/color_suspect.png"
-    },
-    {
-     "at": "05.05+3.26",
-     "file": "out/stages/lantern/color_suspect_dark.png"
-    }
-   ],
-   "c": [
-    0.5,
-    0.5
-   ]
+   "note": "The game's picture is from KOAA's report, Nov 2026; the room is ours.",
+   "clip": "out/screens/v2-05-09g.mp4"
   },
   {
    "id": "v2-05-10",
@@ -1381,15 +1394,30 @@
    "clip": "out/gfx3/v2-06-05.mp4"
   },
   {
+   "id": "v2-06-06s",
+   "at": "06.04@-0.08",
+   "line": "06.04",
+   "to": "06.04@0.636",
+   "kind": "plate",
+   "plate": "basement_room/share",
+   "move": {
+    "push": 3.0
+   },
+   "see": "Over her shoulder in the cellar: her hands, the phone, the pale light of the page.",
+   "hero": true,
+   "note": "Our own figure, from behind."
+  },
+  {
    "id": "v2-06-06",
-   "at": "06.04",
+   "at": "06.04@0.636",
    "line": "06.04",
    "to": "06.04@1.827",
    "kind": "clip",
    "see": "The same article held: its dateline. In the hold the date sinks and OCTOBER 2026 rises in its place.",
    "hero": true,
    "note": "V2: 'Hold for two beats' (the 1.6 s pause plus a 1.0 s hold); 'Let the date on the article give way to October 2026' (the turn starts 0.5 s after the line).",
-   "clip": "out/gfx3/v2-06-06.mp4"
+   "clip": "out/gfx3/v2-06-06.mp4",
+   "in": 2.0
   },
   {
    "id": "v2-06-06b",
@@ -1400,7 +1428,10 @@
    "see": "Real footage: the player with the laptop, the game on its screen. His face is out of the frame.",
    "hero": false,
    "note": "KOAA, Nov 2026. His voice from KUTV, 11 Nov 2026.",
-   "clip": "out/footage/v2-06-06b.mp4"
+   "clip": "out/footage/v2-06-06b.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":1.019,"plan":{"side":"left","x":140,"maxw":760,"veil":0.8,"lines":[[0,0,[["After",1.02],["she",1.4],["told",1.65],["me",1.83]]],[0,0,[["how",2.03],["she",2.27],["was",2.49]]],[0,1,[["on",2.63],["the",2.77],["news,",2.89]]],[1,0,[["I",3.37],["immediately",3.65],["went",4.28]]]],"env":"Edm14+2qPMLAATx863slXZbWw53oQAAZGm03245hROQmvvutuzz44601zwgTQMJRVbTp74xkuwmZVf570vjpnvymtopxxtruwturnhhWZVXXYFDAAHW283","e0":48}}
+   ]
   },
   {
    "id": "v2-06-07",
@@ -1418,6 +1449,9 @@
    "c": [
     0.5,
     0.5
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":3.3523,"plan":{"side":"left","x":140,"maxw":760,"veil":0.8,"lines":[[0,0,[["After",1.02],["she",1.4],["told",1.65],["me",1.83]]],[0,0,[["how",2.03],["she",2.27],["was",2.49]]],[0,1,[["on",2.63],["the",2.77],["news,",2.89]]],[1,0,[["I",3.37],["immediately",3.65],["went",4.28]]],[1,0,[["to",4.58],["my",4.69],["mom",4.83],["and",5.16],["told",5.45],["her",5.67]]],[1,1,[["everything.",5.81]]]],"env":"245hROQmvvutuzz44601zwgTQMJRVbTp74xkuwmZVf570vjpnvymtopxxtruwturnhhWZVXXYFDAAHW283qhcox043wpklcNDAGevywtkXWhjqonoiRm132wlibtyyvokrwzoeUCfUAPVu///0YbclsqhkmjgljYUaaTHKWfemnoppgcbbTNQX4/62xVbyzywx7wtuYLMgiaSTERPmmjiYHA","e0":84}}
    ]
   },
   {
@@ -1447,24 +1481,30 @@
    "see": "Real footage: the other player's mother in her kitchen, telling it. Her son is out of the frame.",
    "hero": false,
    "note": "NBC News report, sent by the author. She spoke on national television; her son is 16 and is not shown.",
-   "clip": "out/footage/v2-06-07b.mp4"
+   "clip": "out/footage/v2-06-07b.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":1.009,"plan":{"side":"left","x":140,"maxw":700,"veil":0.7,"lines":[[0,0,[["She",1.02],["told",1.19],["me",1.33],["that",1.45]]],[0,0,[["she",1.55],["was",1.73],["being",1.89],["held",2.03]]],[0,1,[["against",2.23]]],[0,1,[["her",2.56],["will",2.69]]],[0,0,[["right",2.85],["now",3.05]]],[1,0,[["with",3.69],["a",3.89],["man",4.09],["that",4.41],["was",4.56]]],[1,0,[["older",4.71],["than",4.99],["her",5.21]]],[1,0,[["and",5.41],["he",5.51],["was",5.61],["hurting",5.75],["her.",5.97]]],[2,0,[["And",6.39],["that",6.61],["sentence",6.79]]]],"env":"CxzsY44ULoZJu+4cis00ed/tNNbqtriQb14+7wkZPC5995sqvslooz973pMz4rSk3zlbUCScXaat71xwr037832zvom02zoXXTDBVmwrlkknqsv00uvhcbTJABAAAAAAAivy355zcFAAv560wvnfjoprxzxy100yzwyuloqt2wWKc2xhQYltxx58+/7OHM96vkrZo5pjniZYXm2212zuotrms0ysz/weYUaSKCX//wN74sjndWUZjiTXIHAAAAAAAA","e0":48}}
+   ]
   },
   {
    "id": "v2-06-07c",
    "at": "06.05r@0.594",
    "line": "06.05r",
-   "to": "06.05r@0.981",
+   "to": "06.05r@1.066",
    "kind": "clip",
    "see": "Real footage: her face, close, as she says what that sentence did to her.",
    "hero": false,
    "note": "As before.",
-   "clip": "out/footage/v2-06-07c.mp4"
+   "clip": "out/footage/v2-06-07c_hold.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"t1":4.137,"in":6.259,"plan":{"side":"left","x":140,"maxw":700,"veil":0.7,"lines":[[1,0,[["with",3.69],["a",3.89],["man",4.09],["that",4.41],["was",4.56]]],[1,0,[["older",4.71],["than",4.99],["her",5.21]]],[1,0,[["and",5.41],["he",5.51],["was",5.61],["hurting",5.75],["her.",5.97]]],[2,0,[["And",6.39],["that",6.61],["sentence",6.79]]],[2,0,[["absolutely",7.16],["grabbed",7.86],["me",8.17]]],[2,0,[["in",8.61],["every",8.75],["way",8.97]]],[2,1,[["as",9.21],["a",9.39],["mother.",9.51]]]],"env":"hQYltxx58+/7OHM96vkrZo5pjniZYXm2212zuotrms0ysz/weYUaSKCX//wN74sjndWUZjiTXIHAAAAAAAAA13x40yztchk362lKGECMLLMi53ko3xpcMADVHDAt/71wvtTMMPbWXOw3yv03tYmgo36zfTABAn5/+32zQQHFNPluvuvuuvvuqePAAAAAAARtzru2313oRNt010uqks153yustrttvy40pYVu5klmp3y0ykNKkzwtsrrqU","e0":223}}
+   ]
   },
   {
    "id": "v2-06-08",
-   "at": "06.05t@-0.089",
+   "at": "06.05t@0.121",
    "line": "06.05t",
-   "to": "06.05t@0.287",
+   "to": "06.05t@0.582",
    "kind": "clip",
    "see": "Real footage: the other player's mother at her laptop, from the side.",
    "hero": false,
@@ -1472,10 +1512,93 @@
    "clip": "out/footage/v2-06-08.mp4"
   },
   {
-   "id": "v2-06-09",
-   "at": "06.05t@0.287",
+   "id": "v2-06-08f",
+   "at": "06.05t@0.582",
    "line": "06.05t",
-   "to": "06.05t@0.476",
+   "to": "06.05t@1.144",
+   "kind": "clip",
+   "see": "Real footage: the sign of an FBI office.",
+   "hero": false,
+   "note": "KSL report, Nov 2026.",
+   "clip": "out/footage/v2-06-08f.mp4"
+  },
+  {
+   "id": "v2-06-08g",
+   "at": "06.05vr@-0.001",
+   "line": "06.05vr",
+   "to": "06.05vr@0.227",
+   "kind": "plate",
+   "plate": "basement_room/call_wide",
+   "move": {
+    "push": 3.0
+   },
+   "see": "The cellar from the back of the room: she sits on the floor against the bed, small, the phone in her hands.",
+   "hero": false,
+   "note": "Our own figure, from behind.",
+   "z": 1.3,
+   "c": [
+    0.5,
+    0.56
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":0.998,"plan":{"side":"right","x":1150,"maxw":660,"veil":0.7,"lines":[[0,0,[["She",1.02],["only",1.45],["knew",1.63],["the",1.89],["county",2.07]]],[0,0,[["that",2.39],["she",2.6],["was",2.81],["in",2.95],["and",3.17]]],[0,1,[["the",3.31],["city",3.41]]],[0,0,[["that",3.63],["she",3.78],["was",3.97],["in.",4.15]]],[1,0,[["So",4.86],["I",4.97],["started",5.17],["sending",5.41],["her",5.67]]]],"env":"J9732rXGAAAISgghhan15//+/72yuqqyywxvyxwuwtTJq70WAAAUeekfr02zytmrv00z0vUY25mUHXrjecQmx4wz97tTRq0zvyzwwusxxxrusmogWXaXRTSQ//6tz01uSZrsZkghbgTr1212uaIAAAAMim2543230whgUAAAAAAAAAAAAAAAAAAAAJS","e0":48}}
+   ]
+  },
+  {
+   "id": "v2-06-10h",
+   "at": "06.05vr@0.227",
+   "line": "06.05vr",
+   "to": "06.05vr@0.561",
+   "kind": "clip",
+   "see": "Real footage: hands typing at night.",
+   "hero": false,
+   "note": "KSL report, Nov 2026.",
+   "clip": "out/footage/v2-06-10h.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":4.7897,"plan":{"side":"right","x":1150,"maxw":660,"veil":0.8,"lines":[[0,0,[["She",1.02],["only",1.45],["knew",1.63],["the",1.89],["county",2.07]]],[0,0,[["that",2.39],["she",2.6],["was",2.81],["in",2.95],["and",3.17]]],[0,1,[["the",3.31],["city",3.41]]],[0,0,[["that",3.63],["she",3.78],["was",3.97],["in.",4.15]]],[1,0,[["So",4.86],["I",4.97],["started",5.17],["sending",5.41],["her",5.67]]],[1,1,[["photos",6.25]]],[1,0,[["of",6.39],["the",6.83],["pictures",6.97],["of",7.43],["the",7.57],["homes",7.69]]],[1,0,[["off",8.07],["of",8.17],["Zillow",8.37]]],[2,0,[["so",8.96],["that",9.24],["I",9.48],["could",9.79],["be",9.94],["sure",10.05]]],[2,0,[["that",10.29],["she",10.52],["knew",10.79],["where",10.97]]]],"env":"xrusmogWXaXRTSQ//6tz01uSZrsZkghbgTr1212uaIAAAAMim2543230whgUAAAAAAAAAAAAAAAAAAAAJSz145+/xYWVYVDcl78/fi5sPAANTXRL07vvxxx40tvrXOJGOrwzzxutvywxcMHFECCr98630yk233y1141mULLqrpLCAAK3tGAAAEPWxfAABXqfieLz102zvfdl76lOGFp93hZXSbotw0786x41tcYy42zeDBYmjcXcVRQUt684zz577ylfjhdpZlaGAAAAAAABCFGFFFCBAAAAAAOSSQo97Wm++sQBFPpw10579/pBAcJlZPGAZrt1zhhefZVdz14570bLHDu7zg","e0":153}}
+   ]
+  },
+  {
+   "id": "v2-06-10m",
+   "at": "06.05vr@0.561",
+   "line": "06.05vr",
+   "to": "06.05vr@0.768",
+   "kind": "clip",
+   "see": "Real footage: the other player's mother tells how she looked for the house.",
+   "hero": false,
+   "note": "KSL report, Nov 2026, in sync. The real house and its address are never shown.",
+   "clip": "out/footage/v2-06-10m.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":10.373,"plan":{"side":"right","x":1150,"maxw":660,"veil":0.8,"lines":[[2,0,[["so",8.96],["that",9.24],["I",9.48],["could",9.79],["be",9.94],["sure",10.05]]],[2,0,[["that",10.29],["she",10.52],["knew",10.79],["where",10.97]]],[2,0,[["she",11.09],["was",11.29],["at",11.41],["for",11.64],["sure.",11.76]]],[3,0,[["And",12.71],["once",12.97],["she",13.15],["saw",13.41]]],[3,1,[["the",13.77],["second",14.07],["house",14.27]]]],"env":"AAAAAAABCFGFFFCBAAAAAAOSSQo97Wm++sQBFPpw10579/pBAcJlZPGAZrt1zhhefZVdz14570bLHDu7zgXPgghceiZJqxz0qvwy11zvsqv0zvlXddaeeOywlp41iQk860sedTPCCEFErpjXgddceS3+/60fhcMOKDAAAAAAAAAAAAAAAAAAAAAAAAAAAKUswz0322yt0wwz541nPAijeiigfOvz04shibcXcWQx68+6562351NIm12d","e0":421}}
+   ]
+  },
+  {
+   "id": "v2-06-10s",
+   "at": "06.05vr@0.768",
+   "line": "06.05vr",
+   "to": "06.05vr@1.03",
+   "kind": "plate",
+   "plate": "basement_room/call_lit",
+   "move": {
+    "push": 3.0
+   },
+   "see": "The girl from behind, the phone's orange light on her.",
+   "hero": false,
+   "note": "'That's where I'm at.'",
+   "z": 1.3,
+   "c": [
+    0.5,
+    0.56
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":13.8313,"plan":{"side":"right","x":1150,"maxw":660,"veil":0.7,"lines":[[3,0,[["And",12.71],["once",12.97],["she",13.15],["saw",13.41]]],[3,1,[["the",13.77],["second",14.07],["house",14.27]]],[3,0,[["that",14.65],["I",14.75],["sent",14.82],["her,",15.04]]],[4,0,[["she",15.29],["said",15.53],["yes,",15.81]]],[4,1,[["that's",16.13],["it.",16.49]]],[4,0,[["That's",16.84],["where",16.96],["I'm",17.11],["at.",17.35]]]],"env":"AAAAAAAAAAAAAAAAAAAAAAAKUswz0322yt0wwz541nPAijeiigfOvz04shibcXcWQx68+6562351NIm12dUNMIKo//9bAAOrslaikklpqpqspeZZOAABy6k21ywlbaTVRUk6+/rcbdXaoppsrgUmhifhjZq53ldYTUPOPf8/96Tcfdfv7720ztfZVSJAAm+65zcAAAHPPNa1y1574vqbBAAOuwyyXCAGYMAAAtzzy111zyutmlfVROVjsssvxskiefzxWAA","e0":587}}
+   ]
+  },
+  {
+   "id": "v2-06-09",
+   "at": "06.05w@-0.065",
+   "line": "06.05w",
+   "to": "06.05w@0.535",
    "kind": "plate",
    "plate": "call_room/desk_phone",
    "move": {
@@ -1486,52 +1609,21 @@
    "reveal": {
     "file": "out/stages/call_room/color_desk_phone_lit.png",
     "wipe": false,
-    "at": "06.05t+2.69",
+    "at": "06.05w+0.55",
     "dur": 0.1
    }
   },
   {
-   "id": "v2-06-10",
-   "at": "06.05t@0.476",
-   "line": "06.05t",
-   "to": "06.05t@0.789",
-   "kind": "plate",
-   "plate": "call_room/speaker_unlit",
-   "move": {
-    "push": 4.5,
-    "drift": 0.8
-   },
-   "layers": [
-    {
-     "page": "speaker_light",
-     "mode": "turn"
-    }
-   ],
-   "see": "Close on the conference speaker in the dark room; its small light turns from cold white to amber.",
-   "hero": false,
-   "note": "No date super here: the narration says it, and chapter 4's title follows 7 s later.",
-   "reveal": {
-    "file": "out/stages/call_room/color_speaker_graded.png",
-    "wipe": false,
-    "at": "06.05t+5.78",
-    "dur": 0.3,
-    "instead": true
-   },
-   "c": [
-    0.496,
-    0.504
-   ]
-  },
-  {
    "id": "v2-06-11",
-   "at": "06.05t@0.789",
-   "line": "06.05t",
-   "to": "06.05t@1.142",
+   "at": "06.05w@0.535",
+   "line": "06.05w",
+   "to": "06.05w@1.262",
    "kind": "clip",
    "see": "The broad map: a soft cold zone settles over eastern Oregon; no pin, no ruler.",
    "hero": false,
    "note": "V2 variant of the zone: no Utah town, no ruler. Holds through the 1.2 s pause.",
-   "clip": "out/gfx3/v2-06-11.mp4"
+   "clip": "out/gfx3/v2-06-11.mp4",
+   "in": 0.0
   },
   {
    "id": "v2-07-01",
@@ -1568,7 +1660,7 @@
    "id": "v2-07-02",
    "at": "07.02",
    "line": "07.02",
-   "to": "07.02@1.235",
+   "to": "07.02@1.496",
    "kind": "plate",
    "plate": "lantern/close_alone",
    "move": {
@@ -1586,52 +1678,23 @@
    "id": "v2-07-03",
    "at": "07.03",
    "line": "07.03",
-   "to": "07.03@0.417",
-   "kind": "plate",
-   "plate": "gamer_room/parent_call",
-   "move": {
-    "push": 2.0
-   },
-   "see": "The other mother from behind at the kitchen table, the phone held up.",
-   "hero": false
-  },
-  {
-   "id": "v2-07-04",
-   "at": "07.03@0.417",
-   "line": "07.03",
-   "to": "07.03@0.725",
-   "kind": "plate",
-   "plate": "basement_room/call_lit",
-   "move": {
-    "push": 5,
-    "drift": -2.8
-   },
-   "see": "The girl from behind, the orange light of the call at her hands.",
-   "hero": false,
-   "z": 1.05,
-   "c": [
-    0.504,
-    0.4775
-   ]
-  },
-  {
-   "id": "v2-07-05",
-   "at": "07.03@0.725",
-   "line": "07.03",
    "to": "07.03@1.065",
-   "kind": "plate",
-   "plate": "call_room/listen",
-   "move": {
-    "push": 7.5,
-    "drift": -1.8
-   },
-   "see": "Agents leaning in at the laptop, one by the blinds; the laptop face a plain soft glow.",
+   "kind": "clip",
+   "see": "Three pictures side by side: his mother at her laptop (real), the girl from behind, the agents who listen.",
+   "hero": true,
+   "note": "No call window, no interface.",
+   "clip": "out/footage/v2-07-03s.mp4"
+  },
+  {
+   "id": "v2-07-05p",
+   "at": "07.04@-0.003",
+   "line": "07.04",
+   "to": "07.04@0",
+   "kind": "clip",
+   "see": "One of his photographs among the papers on the agents' desk, late.",
    "hero": false,
-   "note": "No call window, no interface (V2: 'No invented ... FBI interface').",
-   "c": [
-    0.55,
-    0.45
-   ]
+   "note": "As before: the face is not changed.",
+   "clip": "out/photos/v2-07-05p.mp4"
   },
   {
    "id": "v2-07-07",
@@ -1687,7 +1750,7 @@
    "id": "v2-07-10",
    "at": "07.06",
    "line": "07.06",
-   "to": "07.06@1.183",
+   "to": "07.06@1.47",
    "kind": "plate",
    "plate": "basement_room/call",
    "move": {
@@ -1740,7 +1803,10 @@
    "see": "Real footage: the other player's mother tells what the two of them had agreed.",
    "hero": false,
    "note": "KUTV, 11 Nov 2026. Cropped to her alone.",
-   "clip": "out/footage/v2-08-01b.mp4"
+   "clip": "out/footage/v2-08-01b.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":1.0097,"plan":{"side":"right","x":1130,"maxw":650,"veil":0.7,"lines":[[0,0,[["And",1.04],["she",1.39],["told",1.6],["me",1.77],["that",1.93]]],[0,0,[["she",2.03],["was",2.21],["going",2.26],["to",2.52]]],[0,1,[["give",2.61],["me",2.75],["a",2.91],["call",3.0]]],[0,0,[["once",3.31],["he",3.64],["was",3.77]]],[0,0,[["out",3.87],["of",4.02],["the",4.19],["home.",4.31]]],[1,0,[["And",5.23],["she",5.56],["did",5.8]]]],"env":"BCz1stvtupfhhjijlgXlkfhcLviAUbGBn076zTNqxwy0v3/zJakddaElqpwpaNAAiwwrpqspSsnJAEr5/5dScvzzwwwseBAAFBAeuvy02212232xuhUXorjieeNCONFAizykqyuYMT2xwxtnhgy1nOGBGmnjUOHECOxxz22zyzz1wuriJAAAAAAAAAAAAAAAAAAAAA","e0":48}}
+   ]
   },
   {
    "id": "v2-08-01c",
@@ -1770,6 +1836,9 @@
    "c": [
     0.522,
     0.522
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":5.0097,"plan":{"side":"right","x":1040,"maxw":650,"veil":0.4,"ya":288,"wy":372,"lines":[[1,0,[["And",5.23],["she",5.56],["did",5.8]]],[1,1,[["just",5.97],["that.",6.25]]]],"env":"XorjieeNCONFAizykqyuYMT2xwxtnhgy1nOGBGmnjUOHECOxxz22zyzz1wuriJAAAAAAAAAAAAAAAAAAAAAAAAAAUhsx1zzz0yyz0sxibimbZcusncMX///2ZWNIcYu5+5wXMIKIBAAx210w1tZOH","e0":163}}
    ]
   },
   {
@@ -1800,24 +1869,30 @@
    "see": "Real footage: the other player's mother at her laptop, from the front.",
    "hero": false,
    "note": "KOAA, Nov 2026.",
-   "clip": "out/footage/v2-08-03b.mp4"
+   "clip": "out/footage/v2-08-03b.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":0.9967,"plan":{"side":"left","x":140,"maxw":640,"veil":0.6,"lines":[[0,0,[["I",1.02],["was",1.19],["on",1.44],["the",1.67],["video",1.83],["chat",2.11]]],[0,0,[["with",2.31],["her",2.49],["when",2.67],["I",2.87],["told",3.03],["her",3.19]]]],"env":"AXe3r242vspwxqbPIcMAAJx731+9yskkljlmmcSTr5sXox1y12zfGYsZDv6+/tqaShqkTAAEIV69531wtqkghpwsjpq","e0":48}}
+   ]
   },
   {
    "id": "v2-08-03c",
    "at": "08.02r@0.226",
    "line": "08.02r",
-   "to": "08.02r@0.774",
+   "to": "08.02r@1.074",
    "kind": "clip",
    "see": "Real footage: she tells how she led the girl to the front door.",
    "hero": false,
    "note": "NBC News report. The picture leaves her for our own front door on the words 'that front door'.",
-   "clip": "out/footage/v2-08-03c.mp4"
+   "clip": "out/footage/v2-08-03c.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":2.7883,"plan":{"side":"left","x":140,"maxw":640,"veil":0.7,"lines":[[0,0,[["I",1.02],["was",1.19],["on",1.44],["the",1.67],["video",1.83],["chat",2.11]]],[0,0,[["with",2.31],["her",2.49],["when",2.67],["I",2.87],["told",3.03],["her",3.19]]],[0,0,[["to",3.36],["face",3.51],["those",3.79]]],[0,0,[["basement",4.09],["stairs",4.47]]],[0,0,[["and",4.91],["run",5.05],["up",5.17],["them",5.43]]],[0,0,[["and",5.97],["down",6.09],["that",6.27],["hallway",6.4]]],[0,0,[["and",6.73],["grab",6.95],["that",7.15]]],[0,1,[["front",7.36],["door",7.49]]]],"env":"spwxqbPIcMAAJx731+9yskkljlmmcSTr5sXox1y12zfGYsZDv6+/tqaShqkTAAEIV69531wtqkghpwsjpqqnnkSAicDD06qRRZdy+4xbcymLAAAOvuwukSNMKDAAF674yyxqjbQGAAhz121ypUOOIFsxunePOFQUYGdc522xqplqpvqdQOKu2jqonq31zslbYc1/nHBAAAAB47wlbSellKGFLHJHGEBBAAAAADr02wni19q3uutnoq156ucRNGX27+54qWlqrokijhkkZEAa0624yeGAAAw64r","e0":57}}
+   ]
   },
   {
    "id": "v2-08-04",
    "at": "08.03@-1.813",
    "line": "08.03",
-   "to": "08.03@2.527",
+   "to": "08.03@1.756",
    "kind": "plate",
    "plate": "house_exterior/door_afternoon",
    "move": {
@@ -1825,11 +1900,39 @@
    },
    "see": "The same front door by afternoon: standing open on a dim hall; nobody.",
    "hero": true,
-   "note": "V2: 'Let the room go quiet.' Held through the 2.0 s pause. The first daylight at the house."
+   "note": "V2: 'Let the room go quiet.' Held through the 2.0 s pause. The first daylight at the house.",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"t1":2.2783,"in":7.1217,"plan":{"side":"left","x":140,"maxw":640,"veil":1.0,"lines":[[0,0,[["basement",4.09],["stairs",4.47]]],[0,0,[["and",4.91],["run",5.05],["up",5.17],["them",5.43]]],[0,0,[["and",5.97],["down",6.09],["that",6.27],["hallway",6.4]]],[0,0,[["and",6.73],["grab",6.95],["that",7.15]]],[0,1,[["front",7.36],["door",7.49]]],[0,0,[["because",7.73],["that",7.99],["was",8.11]]],[0,1,[["her",8.29],["freedom.",8.45]]]],"env":"bSellKGFLHJHGEBBAAAAADr02wni19q3uutnoq156ucRNGX27+54qWlqrokijhkkZEAa0624yeGAAAw64reJCAAAm2ucPUdSZb212xviYOWvgEFDt4zjXFA8/ujbcmvxiXUMOl0saFBBEDLH//8520UggabfQPUNCAA","e0":265}}
+   ]
+  },
+  {
+   "id": "v2-08-04u",
+   "at": "08.03@1.756",
+   "line": "08.03",
+   "to": "08.03@3.595",
+   "kind": "clip",
+   "see": "The FBI's own public notice, 'Case update', on the agents' laptop; only its picture.",
+   "hero": false,
+   "note": "From KOAA's report, Nov 2026. The text beside it names places and is left out.",
+   "clip": "out/screens/v2-08-04u.mp4"
+  },
+  {
+   "id": "v2-08-04m",
+   "at": "08.03r@0.019",
+   "line": "08.03r",
+   "to": "08.03r@1.075",
+   "kind": "clip",
+   "see": "Real footage: the other player's mother on what it meant.",
+   "hero": false,
+   "note": "KUTV, Nov 2026, in sync.",
+   "clip": "out/footage/v2-08-04m.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":1.12,"plan":{"side":"right","x":1120,"maxw":680,"veil":0.8,"lines":[[0,0,[["It",1.08],["was",1.22],["the",1.53],["most",1.86]]],[0,1,[["amazing",2.23],["feeling",3.01]]],[0,0,[["to",3.17],["know",3.57],["that",3.87],["she",4.44],["was",4.75],["okay",5.02]]],[1,0,[["and",5.68],["that",5.85],["she",6.01],["had",6.23]]],[1,1,[["a",6.35],["second",6.49],["chance",6.84]]],[1,0,[["at",7.05],["life.",7.24]]]],"env":"AAAIr48/xgQCHOin3/+//0tlgbUTVYUUUVPCAAAAA28u222yyxtszwjbWTVASc1ynsuuuuututsvwyywjUTitrkoqeDHDAAAhyvux320zzvutachaLAAcLDNmhjihlnppoknqp0zvwpXKLxxpokeYWJAAAAAAAAAAAAAAMZjcgegemeN288wl4+3vjXPFJ25491kEAKPLPLsrio6//xonnwubPKEAAAAEfqyouuttqnkjVFAPfdhkkJsx153wsa03zdPJNNNLLi+0oNAAG0xhBAAggjdOyvsqqmiECRRO8eZYy++yieebXmsheOHIHIA","e0":48}}
+   ]
   },
   {
    "id": "v2-08-05",
-   "at": "08.04",
+   "at": "08.04@-0.062",
    "line": "08.04",
    "to": "08.04@0.575",
    "kind": "plate",
@@ -1864,6 +1967,9 @@
    "c": [
     0.5,
     0.5
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"t1":0.4843,"in":7.6617,"plan":{"side":"right","x":1120,"maxw":680,"veil":0.7,"lines":[[1,0,[["and",5.68],["that",5.85],["she",6.01],["had",6.23]]],[1,1,[["a",6.35],["second",6.49],["chance",6.84]]],[1,0,[["at",7.05],["life.",7.24]]]],"env":"dhkkJsx153wsa03zdPJNNNLLi+0oNAAG0xhBAAggjdOyvsqqmiECRRO8eZYy++yieebXmsheOHIHIA","e0":290}}
    ]
   },
   {
@@ -1930,13 +2036,27 @@
      "t0": 10.2,
      "file": "out/stages/lantern/color_two_her4.png"
     }
+   ],
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"t1":7.5243,"in":1.0057,"plan":{"side":"left","x":140,"maxw":900,"veil":0.7,"ya":792,"keep":3,"vy":[450,640],"lines":[[0,1,[["I",1.02],["am",1.21],["so",1.35],["proud",1.87]]],[0,0,[["of",2.5],["how",2.63],["brave",2.9],["she",3.13],["was",3.37]]],[0,0,[["to",3.99],["trust",4.5],["me",4.82],["and",5.11],["my",5.31],["mom",5.47]]],[0,0,[["to",6.15],["get",6.28],["her",6.38],["out",6.55]]],[0,0,[["of",6.7],["that",6.87],["horrible",6.99],["situation.",7.5]]]],"env":"Dp156742zzskjppmhYbefgcZXWYP88/9+44zhdCAADAAEF0995yy0ssjgXTUUrMAAAAAAAAA3+ndOJZeiP5602nqeLAOl6++5xzznaLOXaafWe42vsppqhWVRaiehunbqpjOAAAAAAAAAAAQpiRXZh274/+72mogYROHAAAAKaehVj+/4oiurfdHAGSqw01120zz1ymemtuwzxwzynpssztxwwvusrmjgddhldXCAAAAAAAAAAAAAAAPgx/yqiv/68ijx130ohiz4632yjluuoiibOuyz47dfaWUQOOORHB8//661142ugVEWwskghhlijg1pYAbidb5yrrjaWYflZenhfeRvjbVcM","e0":48}}
    ]
   },
   {
-   "id": "v2-08-07",
+   "id": "v2-08-06p",
    "at": "08.05",
    "line": "08.05",
-   "to": "08.05@0.5",
+   "to": "08.05@0.339",
+   "kind": "clip",
+   "see": "His photograph under a paper clip in an open folder.",
+   "hero": false,
+   "note": "As before.",
+   "clip": "out/photos/v2-08-06p.mp4"
+  },
+  {
+   "id": "v2-08-07",
+   "at": "08.05@0.339",
+   "line": "08.05",
+   "to": "08.05@0.643",
    "kind": "plate",
    "plate": "desert_road/late_bar",
    "move": {
@@ -1973,7 +2093,7 @@
   },
   {
    "id": "v2-08-08",
-   "at": "08.05@0.5",
+   "at": "08.05@0.643",
    "line": "08.05",
    "to": "08.05@1.064",
    "kind": "plate",
@@ -2011,8 +2131,19 @@
    ]
   },
   {
-   "id": "v2-08-09",
+   "id": "v2-08-09d",
    "at": "08.06",
+   "line": "08.06",
+   "to": "08.06@0.346",
+   "kind": "clip",
+   "see": "Real footage: the court paper with the two names of the case.",
+   "hero": false,
+   "note": "KSL report, Nov 2026. No mark on his name.",
+   "clip": "out/footage/v2-08-09d.mp4"
+  },
+  {
+   "id": "v2-08-09",
+   "at": "08.06@0.346",
    "line": "08.06",
    "to": "08.06@1.163",
    "kind": "plate",
@@ -2069,7 +2200,7 @@
    "id": "v2-09-04",
    "at": "09.03@0.523",
    "line": "09.03",
-   "to": "09.03@1.088",
+   "to": "09.03@1.079",
    "kind": "plate",
    "plate": "gamer_room/table",
    "move": {
@@ -2089,6 +2220,38 @@
    ]
   },
   {
+   "id": "v2-09-04r",
+   "at": "09.03r@-0.01",
+   "line": "09.03r",
+   "to": "09.03r@0.5",
+   "kind": "plate",
+   "plate": "basement_room/share",
+   "move": {
+    "push": 3.0
+   },
+   "see": "Her hands and the phone again, from behind.",
+   "hero": false,
+   "note": "'... a little girl reaching out a hand asking for help'",
+   "file": "out/stages/basement_room/color_share_signal.png",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":0.956,"plan":{"side":"left","x":140,"maxw":720,"veil":0.7,"lines":[[0,0,[["I",1.03],["just",1.22],["saw",1.34]]],[0,0,[["a",1.69],["little",1.83],["girl",2.06]]],[0,1,[["reaching",2.19],["out",2.47]]],[0,0,[["a",2.66],["hand",2.83]]],[0,0,[["asking",2.97],["for",3.21],["help",3.47]]],[1,0,[["and",3.67],["I",3.79],["couldn't",3.88],["turn",4.67]]]],"env":"JXk58z46qOOkavzufXTYWRQPa61zzzyvuv2321142vh0xnRFAAAo1422112vOc2tpkPAIleYqoopqqqjd1vgebituuspmjk+750pgdSQAAQxxxmHADbohbco3","e0":48}}
+   ]
+  },
+  {
+   "id": "v2-09-04m",
+   "at": "09.03r@0.5",
+   "line": "09.03r",
+   "to": "09.03r@1.103",
+   "kind": "clip",
+   "see": "Real footage: the other player's mother, silent.",
+   "hero": false,
+   "note": "KUTV, Nov 2026: a listening moment of the same interview.",
+   "clip": "out/footage/v2-09-03b.mp4",
+   "layers": [
+    {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":3.4143,"plan":{"side":"left","x":140,"maxw":720,"veil":0.8,"lines":[[0,0,[["a",1.69],["little",1.83],["girl",2.06]]],[0,1,[["reaching",2.19],["out",2.47]]],[0,0,[["a",2.66],["hand",2.83]]],[0,0,[["asking",2.97],["for",3.21],["help",3.47]]],[1,0,[["and",3.67],["I",3.79],["couldn't",3.88],["turn",4.67]]],[1,1,[["my",4.83],["back",5.04]]],[1,0,[["on",5.3],["that.",5.45]]]],"env":"42vh0xnRFAAAo1422112vOc2tpkPAIleYqoopqqqjd1vgebituuspmjk+750pgdSQAAQxxxmHADbohbco3///9eHBD8omnnwpGAKMRK78tbPCNVgpy1751342vmXGAAAAAAAAAAAAhfOr/+500z0522jUJr74yvstwhOAAAu6tleccdckjvrjmkmZbEDCEDDA","e0":87}}
+   ]
+  },
+  {
    "id": "v2-09-05",
    "at": "09.04",
    "line": "09.04",
@@ -2099,8 +2262,22 @@
    "clip": "out/gfx3/v2-09-05.mp4"
   },
   {
-   "id": "v2-09-06",
+   "id": "v2-09-05w",
    "at": "09.04@1.064",
+   "line": "09.04",
+   "to": "09.04@2.179",
+   "kind": "plate",
+   "plate": "safe_room/window",
+   "move": {
+    "push": 3.0
+   },
+   "see": "Morning. She stands at a window with her back to us.",
+   "hero": true,
+   "note": "No reunion, no place, no words."
+  },
+  {
+   "id": "v2-09-06",
+   "at": "09.04@2.179",
    "line": "09.04",
    "to": "09.04@2.019",
    "kind": "gfx",
@@ -2111,5 +2288,17 @@
    "note": "V2's own direction: 'Cut to black. Hold three seconds. No spoken sign-off.' A straight cut, the only black in the film, held 3.0 s to the end."
   }
  ],
- "missing": []
+ "missing": [
+  "v2-02-01b: no frame for girl_room/goodnight",
+  "v2-02-03: no frame for girl_room/doorway_night",
+  "v2-03-02: no clip out/photos/v2-03-02.mp4",
+  "v2-05-09: no clip out/screens/v2-05-09g.mp4",
+  "v2-06-06s: no frame for basement_room/share",
+  "v2-06-10h: no clip out/footage/v2-06-10h.mp4",
+  "v2-07-05p: no clip out/photos/v2-07-05p.mp4",
+  "v2-08-04u: no clip out/screens/v2-08-04u.mp4",
+  "v2-08-06p: no clip out/photos/v2-08-06p.mp4",
+  "v2-09-04r: no frame for basement_room/share",
+  "v2-09-05w: no frame for safe_room/window"
+ ]
 }

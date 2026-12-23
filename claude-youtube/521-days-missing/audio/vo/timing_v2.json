@@ -8,6 +8,15 @@
   "text": "A Utah teenager was missing for 521 days. She found help through someone she met playing Among Us."
  },
  {
+  "id": "01.01r",
+  "t0": 0.0,
+  "dur": 2.833333,
+  "pause_after": 0.5,
+  "words": 11,
+  "text": "And then she told me how she was on the news.",
+  "real": true
+ },
+ {
   "id": "01.02",
   "t0": 7.656,
   "dur": 10.246,
@@ -107,10 +116,18 @@
  {
   "id": "03.01",
   "t0": 74.406,
-  "dur": 10.218,
+  "dur": 5.999667,
+  "pause_after": 2.72,
+  "words": 16,
+  "text": "She told investigators she'd met a man online that May. His name was Adam Hunter Harmel."
+ },
+ {
+  "id": "03.01t",
+  "t0": 74.406,
+  "dur": 4.0335,
   "pause_after": 0.45,
-  "words": 26,
-  "text": "She told investigators she'd met a man online that May. His name was Adam Hunter Harmel. He lived in Huntington, a small town in eastern Oregon."
+  "words": 10,
+  "text": "He lived in Huntington, a small town in eastern Oregon."
  },
  {
   "id": "03.02",
@@ -293,10 +310,27 @@
  {
   "id": "06.05t",
   "t0": 203.904,
-  "dur": 8.441,
+  "dur": 3.469042,
+  "pause_after": 0.5,
+  "words": 9,
+  "text": "She spoke with the teenager and contacted the FBI."
+ },
+ {
+  "id": "06.05vr",
+  "t0": 203.904,
+  "dur": 16.708333,
+  "pause_after": 0.5,
+  "words": 66,
+  "text": "She only knew the county that she was in and the city that she was in. So I started sending her photos of the pictures of the homes off of Zillow so that I could be sure that she knew where she was at for sure. And once she saw the second house that I sent her, she said yes, that's it. That's where I'm at.",
+  "real": true
+ },
+ {
+  "id": "06.05w",
+  "t0": 203.904,
+  "dur": 4.5835,
   "pause_after": 1.2,
-  "words": 22,
-  "text": "She spoke with the teenager and contacted the FBI. On November first, agents received a tip about where the girl might be."
+  "words": 13,
+  "text": "On November first, agents received a tip about where the girl might be."
  },
  {
   "id": "07.01",
@@ -392,9 +426,18 @@
   "id": "08.03",
   "t0": 259.649,
   "dur": 1.31,
-  "pause_after": 2.0,
+  "pause_after": 3.4,
   "words": 4,
   "text": "They found her alive."
+ },
+ {
+  "id": "08.03r",
+  "t0": 259.649,
+  "dur": 6.666667,
+  "pause_after": 0.5,
+  "words": 21,
+  "text": "It was the most amazing feeling to know that she was okay and that she had a second chance at life.",
+  "real": true
  },
  {
   "id": "08.04",
@@ -449,15 +492,24 @@
   "id": "09.03",
   "t0": 299.841,
   "dur": 5.09,
-  "pause_after": 0.45,
+  "pause_after": 0.4,
   "words": 18,
   "text": "This time, one of those stories reached the family of a young player she'd met in a game."
+ },
+ {
+  "id": "09.03r",
+  "t0": 299.841,
+  "dur": 4.833333,
+  "pause_after": 0.5,
+  "words": 21,
+  "text": "I just saw a little girl reaching out a hand asking for help and I couldn't turn my back on that.",
+  "real": true
  },
  {
   "id": "09.04",
   "t0": 305.381,
   "dur": 3.139,
-  "pause_after": 3.0,
+  "pause_after": 6.5,
   "words": 13,
   "text": "And the girl they were looking for was the one who sent it."
  }

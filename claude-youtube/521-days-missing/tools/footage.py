@@ -20,15 +20,19 @@ A shot (design/edit/footage.json, "shots"):
                       on screen in the middle of that frame: nothing is blended or slowed, so lips stay with the voice
   "frames"            film frames
   "each"              true: every source frame once, one for each film frame (30 pictures a second then run at 0.8 of their speed)
+  "hold"              the last so many film frames keep the last picture of the source while the crop and the grain go on
+                      (a frozen frame the narrator may begin over: choose one with open eyes)
   "between"           [first, last] source frame, in place of "start": for a phone video that repeats its pictures (stop and go).
                       Only the pictures that differ are taken, in even steps, and the film frames between two of them are made
                       from both by their motion. For leaves and bark only: never with a person in the crop
   "crop"              [[x, y, width], [x, y, width]] at the first and the last frame, 16:9; between them an even move with
-                      soft ends, sub-pixel
+                      soft ends, sub-pixel. "turn": the crop is turned by so many degrees about its own middle (a sheet of
+                      paper that lies aslant, so that a line above it stays outside)
   "steady"            {"region": [x0, y0, x1, y1], "but": [...], "keep": 0.2, "smooth": 0.6}: a hand-held picture is held on
                       what stands in the region; "keep" is the share of its slow sway that stays, "size": 0 leaves its size
                       alone. "crop" then counts in the pixels of the shot's middle frame. "plane": [[x, y], ...] in place of
                       "region" holds a flat thing (a screen) by its corners in the middle frame, also when it turns away
+  "fields"            true: the source is interlaced (comb lines on what moves); its half pictures are taken apart when read
   "clean"             0 to 1, the clean-up of compression noise (motion-compensated over five frames, then a light local one)
   "crisp"             what the enlargement gets back in fine contrast (0.4 is light)
   "glide"             for leaves and bark (not for people): smooths along the edges, never across them, so that the steps of
@@ -36,7 +40,8 @@ A shot (design/edit/footage.json, "shots"):
   "still"             {"area": [[x, y], ...], "of": 5, "soft": 0.008}: in this part of the frame (shares of it; a tree trunk, never
                       a person) the middle value of so many neighbouring frames, so that a loose hair flying past is gone
   "soften"            [{"area": [[x, y], ...], "by": 20, "soft": 0.008}]: this part of the frame (a maker's name, never a person)
-                      is blurred by so many film pixels, until it cannot be read
+                      is blurred by so many film pixels, until it cannot be read. For a place that moves (a player's name in a
+                      filmed game): "follow": [[source frame, x, y], ...], "size": [w, h], "turn": degrees, in source pixels
   "grade"             a name from "grades" or an entry of its own; {"like": name, ...} changes single values
 A grade works on the light itself (linear):
   "ev", "out"         stops over the frame, and outside the pools on top of it
@@ -88,9 +93,11 @@ def source_file(s):
 
 def source_frames(s):
     """The source frame of every film frame: the one on screen in the middle of it."""
-    f = [int(math.floor((s["start"] - s["begins"] + (k + 0.5) / FPS) * s["fps"] + 1e-6)) for k in range(s["frames"])]
+    n = s["frames"] - s.get("hold", 0)
+    f = [int(math.floor((s["start"] - s["begins"] + (k + 0.5) / FPS) * s["fps"] + 1e-6)) for k in range(n)]
     if s.get("each"):
-        f = [round((s["start"] - s["begins"]) * s["fps"]) + k for k in range(s["frames"])]
+        f = [round((s["start"] - s["begins"]) * s["fps"]) + k for k in range(n)]
+    f += f[-1:] * (s["frames"] - n)
     a, b = s["within"]
     if f[0] < a or f[-1] > b:
         raise SystemExit(f"{s['id']}: needs source frames {f[0]}-{f[-1]}, may only read {a}-{b}")
@@ -108,7 +115,13 @@ def window(s, k):
     w = w0 * (w1 / w0) ** e
     q = (w - w0) / (w1 - w0) if abs(w1 - w0) > 1e-9 else e              # the corner goes with the width: one straight move
     m = w / W
-    return np.array([[m, 0, x0 + (x1 - x0) * q], [0, m, y0 + (y1 - y0) * q], [0, 0, 1.0]])
+    M = np.array([[m, 0, x0 + (x1 - x0) * q], [0, m, y0 + (y1 - y0) * q], [0, 0, 1.0]])
+    if s.get("turn"):
+        a, c = math.radians(s["turn"]), M @ np.array([W / 2, H / 2, 1.0])
+        R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.0]])
+        R[:2, 2] = c[:2] - R[:2, :2] @ c[:2]
+        M = R @ M
+    return M
 
 
 # ------------------------------------------------------------------------------------------------ reading
@@ -118,7 +131,7 @@ def read(s, a, b):
     a, b = max(a, s["within"][0]), min(b, s["within"][1])
     n, (SW, SH) = b - a + 1, s["size"]
     raw = subprocess.run(["ffmpeg", "-v", "error", *(["-ss", f"{(a - 0.5) / s['fps'] + s['begins']:.6f}"] if a else []), "-i", str(source_file(s)), "-frames:v", str(n),
-                          "-an", "-fps_mode", "passthrough", "-pix_fmt", "yuv420p", "-f", "rawvideo", "-"], capture_output=True).stdout
+                          *(["-vf", "bwdif=mode=send_frame:parity=auto:deint=all"] if s.get("fields") else []), "-an", "-fps_mode", "passthrough", "-pix_fmt", "yuv420p", "-f", "rawvideo", "-"], capture_output=True).stdout
     v = np.frombuffer(raw, np.uint8).reshape(n, SW * SH * 3 // 2)
     c = v[:, SW * SH:].reshape(n, 2, SH // 2, SW // 2)
     return a, v[:, :SW * SH].reshape(n, SH, SW), c[:, 0], c[:, 1]
@@ -589,11 +602,25 @@ def pictures(s, only=None):
 
     if still:
         n = int(still.get("of", 5)); part, m = place(still)
-    blind = [(*place(o), float(o["by"])) for o in s.get("soften", [])]
+    blind = [(*place(o), float(o["by"])) for o in s.get("soften", []) if "area" in o]
+
+    def moving(k):
+        """The softened places that go with something in the source, as they stand on film frame k."""
+        res = []
+        for o in s.get("soften", []):
+            if "follow" in o:
+                f, x, y = np.array(o["follow"], float).T
+                a, (w, h) = math.radians(o.get("turn", 0)), o["size"]
+                c, d = np.array([w / 2 * math.cos(a), w / 2 * math.sin(a)]), np.array([-h / 2 * math.sin(a), h / 2 * math.cos(a)])
+                m = np.array([np.interp(frames[k], f, x), np.interp(frames[k], f, y)])
+                q = np.linalg.inv(ms[k]) @ np.array([[*(m + i * c + j * d), 1.0] for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]).T
+                if q[0].max() > 0 and q[0].min() < W and q[1].max() > 0 and q[1].min() < H:
+                    res.append((*place({**o, "area": (q[:2].T / (W, H)).tolist()}), float(o["by"])))
+        return res
     for k in range(s["frames"]) if only is None else only:
         if not still:
             now = large(k)
-            for p, w, by in blind:                                      # what must not be read
+            for p, w, by in blind + moving(k):                                    # what must not be read
                 for x in now:
                     x[p] += w * (cv2.GaussianBlur(x, (0, 0), by)[p] - x[p])
             yield finish(s, k, now); continue

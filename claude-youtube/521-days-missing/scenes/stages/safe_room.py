@@ -8,6 +8,8 @@ of the chair in front hangs a hooded jacket. The rest is dark. No drip, no monit
 
 Camera (beat):
   night   08.06: from the doorway, its jamb dark and soft at the picture's right edge. Output color_night
+  window  the film's last picture: the morning, a tall window, she stands before it with her back to us. A set of its own, built when
+          it alone is asked for (safe_room_window.py). Output color_window
 
     <bpy python> -I scenes/shoot.py -- safe_room night out/stages/safe_room/color_night.png --res 1600x900 --spp 24 --noise-threshold 0.03 --deliver 1920x1080
 
@@ -35,6 +37,7 @@ import light_layers as ll  # noqa: E402
 import room_layers as rl  # noqa: E402
 import safe_room_mats as mt  # noqa: E402
 import safe_room_set as st  # noqa: E402
+import safe_room_window as sw  # noqa: E402
 
 EXPOSURE = 0.0
 GOLD = (1.0, 0.74, 0.44)            # the lamp
@@ -44,6 +47,7 @@ SEAT, TURN = (0.24, -0.42, st.BED[4] - 0.022), 178.0          # where she sits, 
 EYE = (1.46, -5.75, 1.22)
 CAMERAS = {
     "night": dict(loc=EYE, aim=(0.42, 0.0, 1.16), lens=33, focus="focus_curtain", fstop=2.4, exposure=EXPOSURE, beat="08.06"),
+    "window": sw.CAMERA,
 }
 MIX = {"lamp": 1.0, "shade": 1.0, "window": 1.0, "sky": 1.0, "room": 1.0}
 CODE = rl.mark(HERE, ("safe_room.py", "safe_room_set.py", "safe_room_mats.py", "safe_room_jacket.py", "room_layers.py"))
@@ -149,7 +153,20 @@ def render(out, samples, res, exposure, noise_threshold=0.03):
     return d
 
 
+def asked():
+    """The cameras on the command line of shoot.py and depth.py."""
+    try:
+        return set(sys.argv[sys.argv.index("--") + 2].split(","))
+    except (ValueError, IndexError):
+        return set()
+
+
 def build(cast=True):
+    if "window" in asked():
+        if asked() != {"window"}:
+            raise ValueError("safe_room: window has a set of its own; ask for it alone")
+        sw.build(cast)
+        return
     st.build()
     lights()
     jamb()

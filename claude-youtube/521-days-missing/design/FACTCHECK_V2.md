@@ -65,7 +65,7 @@ independent second source. KUTV and IdahoNews are one outlet (Sinclair).
 | V17 | Wikipedia: "Huntington, Oregon", "Ontario, Oregon", "Among Us" | read 20 Dec 2026 | yes |
 | F20 | Malwarebytes, "Missing teen rescued after finding help through Among Us chat" | 26 Nov 2026 | from `FACTCHECK.md` (re-read in its saved text) |
 | S4, S5, S6, F1, F5, F6, F7, F10, F11, F14, F16, F25 | KPTV, Fox News, The Guardian, KUTV, KOAA, KSL (see `FACTCHECK.md`) | Nov-Dec 2026 | from `FACTCHECK.md` (re-read in their saved texts) |
-| F3a | AP, https://apnews.com/article/4cf3cc077b1fe48090f1afe581f8ff8b | 4 Nov 2026 | **failed**: reader 403 "AbuseAlleviationError" (anonymous access to apnews.com blocked). Tried once. |
+| F3a | AP, 4 Nov 2026, read on 23 Dec 2026 in NBC News' copy: https://www.nbcnews.com/news/us-news/utah-girl-missing-17-months-found-home-oregon-man-faces-federal-charge-rcna607406 (apnews.com itself refuses automated reading) | 4 Nov 2026 | yes | Nothing in it contradicts the narration: found on 1 November on a tip in a home in Huntington; Harmel, 39, stopped in traffic about 30 miles away; met on social media and driven from Utah to Oregon, by the FBI agent's account in court records. AP does not name her. |
 | F28 | People, "Oregon man arrested after missing Utah teen found a year later" | - | **failed**: reader 451, "excluded from Jina Reader at the request of its owner, People Inc." Not worked around. |
 | F15a | East Idaho News, "FBI seeking potential victims of Oregon man who allegedly targeted minor girls" | 5 Dec 2026 | **failed**: Cloudflare bot check ("Just a moment...") |
 

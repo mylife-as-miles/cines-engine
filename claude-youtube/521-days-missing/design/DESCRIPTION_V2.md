@@ -1,6 +1,6 @@
 # 521 Days Missing: the video description (draft for V2)
 
-Paste the block below into YouTube. The chapter times are the V2 cut's (6:08.5, checked on 23 December 2026 against `design/edit/EDL_v2.json`); check them again if the cut changes.
+Paste the block below into YouTube. The chapter times are the V2 cut's (6:56.2, second version, checked on 23 December 2026 against `design/edit/EDL_v2.json`); check them again if the cut changes.
 
 ```
 How Among Us Helped Find a Missing Teenager
@@ -13,9 +13,9 @@ The man charged in this case is presumed innocent unless proven guilty.
 
 CHAPTERS
 0:00 The call
-0:30 Goodnight
-2:39 The articles
-4:08 November first
+0:40 Goodnight
+2:52 The articles
+4:39 November first
 
 THE FBI IS STILL ASKING FOR INFORMATION
 If you or your child had contact with Adam Hunter Harmel, the FBI in Salt Lake City wants to hear from you:
@@ -30,13 +30,13 @@ SOURCES
 U.S. Department of Justice, November 4, 2026: https://www.justice.gov/opa/pr/utah-minor-recovered-law-enforcement-after-oregon-man-allegedly-transported-victim-engage
 United States v. Harmel, District of Utah, indictment of November 10, 2026: https://www.courtlistener.com/docket/75097286/united-states-v-harmel/
 The two photographs of Adam Hunter Harmel: FBI, published with its appeal for information, December 2026.
-News excerpts: NBC News, November 2026; KOAA News5, November 16, 2026; KUTV 2News with pictures by KBOI, November 10 and 11, 2026; an early television interview with the girl's mother, 2025.
-The other player's mother and her son told their story to KOAA, NBC News and KUTV. The FBI has neither confirmed nor denied that they are the family in the court papers.
+News excerpts: NBC News, November 2026; KOAA News5, November 16, 2026; KUTV 2News with pictures by KBOI, November 10 and 11, 2026; KSL, as shown by KKTV, November 18, 2026; an early television interview with the girl's mother, 2025.
+The other player's mother and her son told their story to KOAA, NBC News, KUTV and KSL. The FBI has neither confirmed nor denied that they are the family in the court papers.
 Local reporting on the federal complaint, and public statements by the family and the sheriff's office.
 
 HOW IT WAS MADE
 The rooms, the streets and the people in them are computer-made; none of those people is a picture of a real person. Real are the two FBI photographs, the short news excerpts, and the voices of the girl's mother, the other player and his mother. No real person's voice is imitated. The articles on screen are written for this film from what was really published.
-Among Us belongs to its makers, who have nothing to do with this film. The real game is seen for a few seconds, on the other player's laptop in the news footage; the ship and its crew in the lines about the game are this film's own invention.
+Among Us belongs to its makers, who have nothing to do with this film. The real game is seen for a few seconds, only as it appears in the news footage; the ship and its crew in the lines about the game are this film's own invention.
 Land heights: Terrain Tiles, Mapzen. Rivers and borders: Natural Earth.
 Music: written for this film, played with MuseScore_General. Sounds: made for this film with Stable Audio and earshot. Typeface: Archivo.
 

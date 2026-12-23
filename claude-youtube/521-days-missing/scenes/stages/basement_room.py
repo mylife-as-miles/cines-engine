@@ -55,6 +55,7 @@ import basement_room_low as lo  # noqa: E402
 import basement_room_mats as mt  # noqa: E402
 import basement_room_night as ni  # noqa: E402
 import basement_room_set as st  # noqa: E402
+import basement_room_share as sh  # noqa: E402
 
 PHONE = os.environ.get("PHONE", "dark").strip().lower()
 if PHONE not in ("dark", "on", "signal"):
@@ -121,6 +122,8 @@ CAMERAS = {
     "wall": dict(loc=(-0.35, 1.0, 0.85), aim=(-2.55, -1.45, 0.92), lens=22.5, focus="focus_wall", fstop=5.6, beat="03.04"),
 }
 
+for _k in ("on", "off"):                             # basement_room_share.py: over her shoulder, the page in her hand
+    CAMERAS["share" if _k == "on" else "share_off"] = dict(sh.camera(TURN), share=_k, beat="06.04: the page, " + ("lit" if _k == "on" else "dark"))
 for _k in ni.COLOR:
     CAMERAS[f"play_night_s_{_k}"] = dict(CAMERAS["play_night"], night=_k, beat=f"01.02: the same, and the phone's light in {_k}")
 
@@ -146,6 +149,7 @@ LIGHT["play_night"] = dict(moon=(30.0, 38.0), sun=0.0, glow=30.0, spill=10.0, sp
                            show=("crate", "teen"))
 for _k in ni.COLOR:
     LIGHT[f"play_night_s_{_k}"] = LIGHT["play_night"]
+LIGHT["share"] = LIGHT["share_off"] = LIGHT["play_night"]
 LOW_SCREEN = (0.35, 0.30)                        # there the lit display as a lamp, and its halo (W), white: laid on in the signal's orange
 SCREEN_ON = 1.5                                  # the lit display's emission: always neutral white (the compositor multiplies it by the status page)
 SPILL = {"on": (0.30, (0.93, 0.97, 1.0)), "signal": (0.85, AMBER)}        # the light it throws on the wool (W, colour)
@@ -351,6 +355,9 @@ def apply_camera(name):
     ni.show(bool(night))
     if night:
         ni.play_groups(G["glow"], [o for o in (G["spill"], G["room"], G["wool"], *G["rim"]) if not o.hide_render], st.OBJ["glass"])
+    if cam.get("share") and not sh.G:
+        sh.build(G["who"], TURN, _light, _linked, _aim)
+    sh.show(bool(cam.get("share")))
     sc = bpy.context.scene
     sc.cycles.seed, sc.cycles.use_animated_seed = 7, False
     sc.cycles.sample_clamp_indirect = 4.0
@@ -360,7 +367,7 @@ def apply_camera(name):
             setattr(sc.cycles, k, v)
         except (AttributeError, TypeError):
             pass
-    if "teen" in show and G.get("teen"):
+    if "teen" in show and G.get("teen") and not cam.get("share"):
         figure_box(name)
 
 
@@ -384,6 +391,8 @@ def install_hook():
         apply_camera(name)
         if CAMERAS.get(name, {}).get("low"):                       # (one render in light layers for its two states)
             return lo.render(CAMERAS[name]["state"], *args, **kw)
+        if CAMERAS.get(name, {}).get("share"):
+            return sh.render(CAMERAS[name]["share"], G["glow"], [o for o in (G["spill"], G["room"], G["wool"], *G["rim"]) if not o.hide_render], st.OBJ["glass"], *args, **kw)
         if CAMERAS.get(name, {}).get("night"):
             return ni.play(CAMERAS[name]["night"], *args, **kw)
         if CAMERAS.get(name, {}).get("light_only"):
@@ -399,7 +408,7 @@ def build(cast=True):
     lights()
     if cast:
         teen()
-    for nm, at in (("focus_teen", (0.06, 0.02, 0.60)), ("focus_wall", (-2.45, -0.95, 0.10)), ("focus_low", lo.focus_at())):
+    for nm, at in (("focus_teen", (0.06, 0.02, 0.60)), ("focus_wall", (-2.45, -0.95, 0.10)), ("focus_low", lo.focus_at()), ("focus_page", sh.world(TURN, sh.PHONE))):
         e = bpy.data.objects.new(nm, None)
         bpy.context.scene.collection.objects.link(e)
         e.location = at
