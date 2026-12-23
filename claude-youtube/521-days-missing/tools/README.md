@@ -83,7 +83,7 @@ A shot:
 A layer:
 
 ```
-{"page": "type", "mode": "super", "params": {"a": "MAY 29, 2025", "b": "GARDEN CITY, UTAH", "pos": "tl"},
+{"page": "type", "mode": "super", "params": {"a": "MAY 29, 2025", "b": "UTAH", "pos": "tl"},
  "at": "02.01@0.1" | "t0": 0.3,  "until": "02.01$" | "t1": 4.0,  "hold": false}
 {"page": "<gfx name>", "mode": "link", "plan": {...}, "in": 0.0, "at": ..., "until": ...}
 ```
