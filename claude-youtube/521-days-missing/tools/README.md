@@ -153,6 +153,7 @@ Nothing in these tools draws a label, a black frame, a fade to black or a dissol
 | Tool | What it does |
 | --- | --- |
 | `segments.py` | Encodes every filmed shot once with the finishing curve and joins the film from those pieces, so one changed shot does not mean encoding all of them again. |
+| `smaller.py` | The finished film again with fewer bits, for the app's upload limit of 400 MiB. |
 | `finish_lut.py` | The finishing curve of the whole film (`design/edit/finish.cube`). |
 | `tone.py` | One light for a finished picture (`design/edit/tones.json`). |
 | `touch.py` | Small touch-ups on a finished room picture (`design/edit/touch.json`). |
