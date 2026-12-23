@@ -30,7 +30,8 @@ What goes in (all levels pre-master, the narration at -18 LUFS; the master then 
   many seconds into its file, "until" loops it to an anchor, "to" fades it out by one ("out_s", 0.4 s).
 - Graphics (cues.json "graphics": {"dir", "gain_db", "shots": {id: dB}}): one small stereo track per moving graphic,
   <dir>/<shot id>.flac (audio/tools/foley.py makes them from gfx3/events), laid at the shot's first frame at the level
-  it was made with plus the gain. It may ring a little past the cut.
+  it was made with plus the gain. It may ring a little past the cut. A shot that starts later in its clip ("in") starts
+  its track there too.
 - Score (audio/score/placements.json "cues"): each cue a file from an offset, placed at an anchor until another (or
   for "len" s), looped with a 2 s crossfade if the span outruns the file, set to its LUFS, or moved by a
   fixed "gain_db" (then a piece that has grown by some bars keeps the level of all its others), entering from nothing
@@ -292,7 +293,12 @@ def main():
         if "text" not in v:
             continue
         ch, k = v["id"].split(".")
-        f = os.path.join(a.voice, f"{ch}_{k}.wav") if a.voice else os.path.join(ROOT, v["file"])
+        f = os.path.join(a.voice, f"{ch}_{k}.wav") if a.voice else os.path.join(ROOT, v.get("file") or f"audio/vo/scratch/v2/{ch}_{k}.wav")
+        if not os.path.exists(f):               # a take that is still being cut: its place stays silent, the music ducks as if it were there
+            rep["warnings"].append(f"NO VOICE for {v['id']} ({v['speech']:.2f} s from {v['start']:.2f}): silent, ducked")
+            spk[int(v["start"] * SR):min(N, int((v["start"] + v["speech"]) * SR))] = True
+            prev_end = v["start"] + v["speech"]
+            continue
         x = edges(ff_read(f, af="highpass=f=70")) * db2(cues.get("voice_gain_db", {}).get(v["id"], 0.0))
         t = max(v["start"], prev_end + 0.2) if prev_end > v["start"] else v["start"]
         if t - v["start"] > 0.02:
@@ -364,7 +370,9 @@ def main():
         f = os.path.join(ROOT, gx["dir"], s["id"] + ".flac")
         if os.path.exists(f):
             g = gx.get("gain_db", 0.0) + gx.get("shots", {}).get(s["id"], 0.0)
-            put(fx, ff_read(f, ch=2) * db2(g), s["start"])
+            i = float(s.get("source", {}).get("in") or 0.0)          # the track is as long as the whole graphic: a shot that shows only
+            x = ff_read(f, ch=2)[int(i * SR): int((i + s["duration"] + 0.35) * SR)]      # a part of it hears only that part
+            put(fx, edges(x, 0.004) * db2(g), s["start"])
             rep["placements"].append({"graphic": s["id"], "at": round(s["start"], 2), "gain_db": g})
     for c in cues.get("effects", []):
         t0, w = clk.t(c["at"])

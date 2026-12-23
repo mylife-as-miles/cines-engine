@@ -1,0 +1,111 @@
+{
+ "edl": "design/edit/EDL_v2.json",
+ "one": {
+  "bars": 91,
+  "bar_s": 3.391,
+  "bpm": 70.78,
+  "landing_s": 308.581,
+  "stretches": {
+   "still": {
+    "first_bar": 0,
+    "bars": 8,
+    "added": 0,
+    "from_s": 0.0,
+    "line": null,
+    "after_line_s": 0.0
+   },
+   "piano": {
+    "first_bar": 8,
+    "bars": 8,
+    "added": 0,
+    "from_s": 27.13,
+    "line": "02.01",
+    "after_line_s": -3.04
+   },
+   "cello": {
+    "first_bar": 16,
+    "bars": 10,
+    "added": 3,
+    "from_s": 54.26,
+    "line": "02.05",
+    "after_line_s": 0.06
+   },
+   "dark": {
+    "first_bar": 26,
+    "bars": 11,
+    "added": 0,
+    "from_s": 88.17,
+    "line": "03.01",
+    "after_line_s": -1.61
+   },
+   "moving": {
+    "first_bar": 37,
+    "bars": 9,
+    "added": 0,
+    "from_s": 125.47,
+    "line": "04.01",
+    "after_line_s": -1.87
+   },
+   "suspended": {
+    "first_bar": 46,
+    "bars": 12,
+    "added": 0,
+    "from_s": 155.99,
+    "line": "05.01",
+    "after_line_s": -3.58
+   },
+   "bright": {
+    "first_bar": 58,
+    "bars": 16,
+    "added": 5,
+    "from_s": 196.68,
+    "line": "06.01",
+    "after_line_s": -1.49
+   },
+   "return": {
+    "first_bar": 74,
+    "bars": 17,
+    "added": 4,
+    "from_s": 250.93,
+    "line": "07.01",
+    "after_line_s": 2.05
+   }
+  },
+  "file": "audio/score/v2_one.flac",
+  "seconds": 317.58,
+  "lufs": -21.7,
+  "peak_db": -4.22,
+  "gains": {
+   "pf": 17.7,
+   "vc": 7.7,
+   "cb": 9.7,
+   "low": 12.1,
+   "vla": 16.7,
+   "vln": 5.9,
+   "pz": 8.4,
+   "hp": 10.3
+  }
+ },
+ "two": {
+  "bars": 14,
+  "bar_s": 3.82871,
+  "bpm": 62.68,
+  "last_chord_s": 53.602,
+  "added": [
+   3,
+   8
+  ],
+  "file": "audio/score/v2_two.flac",
+  "seconds": 62.6,
+  "lufs": -21.3,
+  "peak_db": -6.22,
+  "gains": {
+   "pf": 17.1,
+   "vc": 6.9,
+   "cb": 8.1,
+   "low": 12.0,
+   "vla": 16.1,
+   "vln": 5.7
+  }
+ }
+}

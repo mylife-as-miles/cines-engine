@@ -105,16 +105,17 @@ void main(){ J=ign(gl_FragCoord.xy); vec2 q=uv*2.-1.; vec3 d=normalize(fwd*lens+
 #ifdef LINEV
 layout(std430,binding=5) readonly buffer Th{vec4 th[];};      // position, arc length
 layout(std430,binding=6) readonly buffer Tm{vec4 tm[];};      // and where the same place is one moment later
-uniform int NP, first; uniform float rad, nsub; uniform vec4 inr; out vec2 ax; out float sl, fst; out vec3 wp;
-void main(){ int k=gl_VertexID/6, v=gl_VertexID%6, e=(v==1||v==2||v==4)?1:0; float sd=(v==0||v==1||v==3)?-1.:1.; int i=k+e; vec3 p=th[first+i].xyz, a=th[first+max(i-1,0)].xyz, b=th[first+min(i+1,NP-1)].xyz; sl=th[first+i].w; wp=p; vec3 r=p-eye; float z=dot(r,fwd), z2=dot(th[first+k+1-e].xyz-eye,fwd); if(z<.12||z2<.12){ gl_Position=vec4(2.,2.,2.,1.); return; }
+uniform int NP, first; uniform float rad, nsub; uniform vec4 inr; out vec2 ax; out float sl, fst, le; out vec3 wp;
+void main(){ int k=gl_VertexID/6, v=gl_VertexID%6, e=(v==1||v==2||v==4)?1:0; float sd=(v==0||v==1||v==3)?-1.:1.; int i=k+e; vec3 p=th[first+i].xyz, a=th[first+max(i-1,0)].xyz, b=th[first+min(i+1,NP-1)].xyz; sl=th[first+i].w; le=th[first+NP-1].w-sl; wp=p; vec3 r=p-eye; float z=dot(r,fwd), z2=dot(th[first+k+1-e].xyz-eye,fwd); if(z<.12||z2<.12){ gl_Position=vec4(2.,2.,2.,1.); return; }
   vec3 ra=a-eye, rb=b-eye; float za=max(.08,dot(ra,fwd)), zb=max(.08,dot(rb,fwd)); vec2 dr=vec2(dot(rb,rt),dot(rb,upv))/zb-vec2(dot(ra,rt),dot(ra,upv))/za; dr=length(dr)>1e-7?normalize(dr):vec2(1.,0.);
   float px=lens*Hpx*.5/z; vec3 r9=r+tm[first+i].xyz-p-dE-cross(dW,r); vec2 dv=(vec2(dot(r9,rt),dot(r9,upv))/max(.1,dot(r9,fwd))-vec2(dot(r,rt),dot(r,upv))/z)*lens*Hpx*.5; fst=abs(dot(dv,vec2(-dr.y,dr.x)))*nsub/Hpx; float st9=abs(dot(dv,vec2(-dr.y,dr.x)))*1.1, coc=length(vec2(apert*abs(1./focus-1./z)*Hpx,st9)), hw=.11*px, W=sqrt(hw*hw+coc*coc)+1.; ax=vec2(sd*W/px,coc/px); vec4 g=cam*vec4(p,1.); g.xy+=vec2(-dr.y,dr.x)*sd*W*2./Hpx*vec2(1./aspect,1.)*g.w; vec4 g2=cam*vec4(p-fwd*(sl<inr.x||sl>inr.z?.045:.008),1.); g.z=g2.z/g2.w*g.w; gl_Position=g; }     // a little nearer than it is, so what it lies on does not cut it in half: in a room more than outside
 #endif
 #ifdef LINEF
-in vec2 ax; in float sl, fst; in vec3 wp; out vec4 o; uniform float head, tail, rad, power, tipI; uniform vec4 inr; uniform vec2 surge;   // inr: up to where it is inside which room, from where inside which
+in vec2 ax; in float sl, fst, le; in vec3 wp; out vec4 o; uniform float head, tail, rad, power, tipI; uniform vec4 inr; uniform vec2 surge;   // inr: up to where it is inside which room, from where inside which
 void main(){ if(sl>head+.02||sl<tail) discard; int rm=sl<inr.x?int(inr.y):sl>inr.z?int(inr.w):-1;
   for(int i=0;i<3;i++){ if(pnC[i].w<.5){ if(rm==i) discard; continue; } vec3 q=wp-pnC[i].xyz, E=eye-pnC[i].xyz; float n=dot(q,pnN[i]), ne=dot(E,pnN[i]); if(n<.004){ if(rm==i&&n<-.03) discard; continue; } vec3 m=mix(E,q,ne/(ne-n)); bool in_=abs(dot(m,pnX[i]))<pnS[i].x&&abs(m.z)<pnS[i].y; if(in_!=(rm==i)) discard; }    // a room is only there through its own glass
   float x=abs(ax.x), b=ax.y, w1=sqrt(rad*rad+b*b*.45), k=rad/w1, body=exp(-pow(x/w1,2.)*1.1)*k, hal=exp(-x*x/(.0018+b*b))*.13*(.042/sqrt(.0018+b*b)), beh=head-sl, tip=exp(-beh*beh*60.)*smoothstep(-.02,.02,beh)*tipI, run=surge.y*exp(-pow((sl-surge.x)/.34,2.));
+  if(rm==2){ hal*=smoothstep(0.,.16,le); body*=smoothstep(0.,.02,le); }     // it goes into the telephone: its glow does not end like cut off
   float I=.92+.10*sin(sl*2.3-time*2.)+tip*3.+run*1.7, core=exp(-pow(x/w1,2.)*mix(1.2,7.,smoothstep(.35,.95,k)))*k; vec3 c=SIG*(body*min(I,2.7)+hal*I*.85)+vec3(1.,.50,.16)*core*(tip*2.4+run*1.0+.05); c*=power*mix(1.,smoothstep(.0,.50,beh),smoothstep(.006,.024,fst)); float kk=clamp(k*1.25,.22,1.); o=vec4(c,smoothstep(.10*kk,.50*kk,c.r)); }
 #endif
 

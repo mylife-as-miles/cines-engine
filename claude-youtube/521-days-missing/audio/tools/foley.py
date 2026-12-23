@@ -4,6 +4,7 @@
     <python with numpy, scipy> audio/tools/foley.py [shot id ...]      audio/foley_v2.json -> audio/sfx/gfx/<shot id>.flac
     <python with numpy, scipy> audio/tools/foley.py palette OUT.wav    every sound once, a second apart, to listen to
     <python with numpy, scipy> audio/tools/foley.py hull               the freighter's room tone -> audio/sfx/amb_hull.flac
+    <python with numpy, scipy> audio/tools/foley.py leaves             a light wind in one tree -> audio/sfx/amb_tree_wind.flac
     <earshot's python>         audio/tools/foley.py takes              the real ones (paper, pencil, water, a cup set down)
 
 Tile, tap, thread, pencil and stone are made here. "take" sounds are earshot's (github.com/Leonxlnx/earshot, MIT): learned from
@@ -132,6 +133,21 @@ def hull(seconds=24.0, seed=521):
     return norm(np.stack(ch, 1)) * .5
 
 
+def leaves(seconds=22.0, seed=760):
+    """A light wind in the leaves of one tree, by day: soft air below, many small dry leaves above it, their number and their
+    level going up and down with the wind. Made to loop."""
+    r = np.random.default_rng(seed); f = int(3 * SR); n = int(seconds * SR) + f; t = np.arange(n) / SR; ch = []
+    slow = lambda hz: np.interp(t, np.arange(0, t[-1] + 2 / hz, 1 / hz), r.standard_normal(len(np.arange(0, t[-1] + 2 / hz, 1 / hz))))
+    wind = np.clip(.5 + .22 * band(slow(.35), hi=.6) / .55 + .10 * slow(1.1), .15, 1)                  # one wind for both sides
+    fall = np.exp(-np.arange(int(.03 * SR)) / SR / .0045)
+    for _ in range(2):
+        w = r.standard_normal(n); hits = (r.random(n) < (60 + 420 * wind ** 2) / SR) * r.lognormal(0, .7, n)       # each a leaf that touches another
+        grain = band(w * sg.fftconvolve(hits, fall)[:n], 1500, 6200); hush = band(r.standard_normal(n), 700, 4200) * (.35 + .65 * wind) * (1 + .18 * slow(6))
+        x = 1.0 * grain / grain.std() * (.5 + .5 * wind) + 1.1 * hush / hush.std() * .8 + .55 * norm(band(w, 120, 520)) * 3 * (.6 + .4 * wind); a = np.linspace(0, 1, f)
+        x[:f] = x[:f] * np.sqrt(a) + x[-f:] * np.sqrt(1 - a); ch.append(x[:-f])
+    return norm(np.stack(ch, 1)) * .5
+
+
 def take(name, start=0.0, length=None):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(TAKES, name.replace("/", "_").replace(" ", "_") + ".wav"), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float)[int(start * SR):]
@@ -182,6 +198,8 @@ if __name__ == "__main__":
         for n, k in want.items(): make.make(sound=n, out=os.path.join(TAKES, n.replace("/", "_") + ".wav"), n=max(2, k), sr=SR, bits=24); print(n, k)
     elif sys.argv[1:2] == ["hull"]:
         write(os.path.join(ROOT, "audio/sfx/amb_hull.flac"), hull()); print("audio/sfx/amb_hull.flac")
+    elif sys.argv[1:2] == ["leaves"]:
+        write(os.path.join(ROOT, "audio/sfx/amb_tree_wind.flac"), leaves()); print("audio/sfx/amb_tree_wind.flac")
     elif sys.argv[1:2] == ["palette"]:
         r = np.random.default_rng(7); L = [("tile", tile(r)[0]), ("tile soft", tile(r, 1.2, .8)[0]), ("tap", tap(r)[0]), ("tap hard", tap(r, .8, .2)[0]), ("thread", thread(r)[0]), ("pencil", pencil(r, length=.5)[0]), ("relay", relay(r)[0]), ("lamp", lamp(r, length=.5)[0]), ("out", out(r)[0]), ("stone", stone(r)[0])]
         buf = np.zeros((SR * (len(L) + 1), 2))
@@ -193,4 +211,4 @@ if __name__ == "__main__":
         plan = json.load(open(PLAN)); edl = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "design/edit/EDL_v2.json")))["shots"]}
         for shot, ev in plan["shots"].items():
             if sys.argv[1:] and shot not in sys.argv[1:]: continue
-            x = track(shot, ev, edl[shot]["duration"]); write(os.path.join(OUT, shot + ".flac"), x); print(f"{shot} {len(ev)} sounds, {edl[shot]['duration']:.2f} s, peak {20 * np.log10(np.abs(x).max() + 1e-9):.1f} dB")
+            x = track(shot, ev, edl[shot]["duration"] + float(edl[shot].get("source", {}).get("in") or 0)); write(os.path.join(OUT, shot + ".flac"), x); print(f"{shot} {len(ev)} sounds, {edl[shot]['duration']:.2f} s, peak {20 * np.log10(np.abs(x).max() + 1e-9):.1f} dB")

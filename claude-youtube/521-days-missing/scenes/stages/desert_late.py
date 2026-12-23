@@ -4,7 +4,8 @@ The same road, cars, cameras and lens positions as desert_road.py (their depth p
 patrol_dusk.py: a last red line on the horizon, a cold wide sky, the cars' own lamps on the asphalt, and the light bars
 turning low and slow. Nobody is to be seen. No signal orange, no words.
 
-    late_response   desert_road's day_response: two patrol cars on their way, from behind
+    late_response   desert_road's day_response: two patrol cars on their way, from behind. This one is not evening: it has the low
+                    afternoon sun of the open door (house_exterior, door_afternoon), all of it in the DAY_ numbers below
     late_stop       desert_road's stop: the dark vehicle on the shoulder, the patrol car behind it
     late_bar        desert_road's stop_bar: the light bar, close
 
@@ -48,6 +49,45 @@ GAIN = {"late_response": dict(sky=1.0, lamps=1.0, red=1.0, blue=1.0), "late_stop
         "late_bar": dict(sky=1.15, lamps=1.0, red=0.7, blue=0.34)}
 BLOOM = ((5, 0.05), (22, 0.05), (90, 0.045), (260, 0.02))
 
+# late_response alone plays before the sun is down: they are on their way in the same low sun that stands on the open door of the house
+# a few seconds later (house_exterior's door_afternoon). Every number of that light is here; the two evening cameras never read them.
+DAY = "late_response"
+DAY_SUN = mt._toward(-0.92, -0.39, 11.5)                 # over the left verge and a little behind the lens, as at the door
+DAY_LIGHT = dict(energy=14.0, color=(1.0, 0.750, 0.480), angle=1.1)
+DAY_SKY = dict(
+    ramp=[(0, (1.20, 0.96, 0.72)), (0.015, (1.00, 0.87, 0.76)), (0.04, (0.66, 0.70, 0.80)), (0.08, (0.35, 0.48, 0.70)), (0.14, (0.170, 0.290, 0.520)),
+          (0.24, (0.082, 0.155, 0.335)), (0.5, (0.036, 0.076, 0.190)), (0.9, (0.025, 0.054, 0.135))],
+    sun=DAY_SUN,
+    low=((2.10, 1.42, 0.82), 0.024, 0.42, 0.50),
+    glow=None,
+    streaks=dict(k=0.29, scale=1.0, lo=0.50, hi=0.80, rgb=(1.50, 1.33, 1.17), rgb_sun=(1.84, 1.50, 1.13), seed=(7.3, 6.2, 0), turn=-20, stretch=0.18),
+    dome=((0.096, 0.158, 0.285), (0.200, 0.207, 0.232), (0.130, 0.088, 0.054)))
+DAY_AIR = dict(distance=15000.0, maximum=0.74, colour=(0.450, 0.425, 0.440))
+DAY_ALBEDO = dict(asphalt=1.6, ground=1.0, gravel=1.0, litter=1.0)
+DAY_LAMPS = dict(head=6.0, tail=0.85, beam=0.0, tailglow=0.0)
+DAY_BAR = dict(red=20.0, blue=24.0)                      # by day only the diodes themselves are seen,
+DAY_BEAM, DAY_SCATTER = 0.0, 0.30                        # not their light on the land; a little of it in the lens
+DAY_GAIN = dict(sun=1.0, sky=1.0, lamps=1.0, red=1.0, blue=1.0)
+DAY_BLOOM = ((4, 0.030), (16, 0.020), (70, 0.015))
+# pigments of the place in this light: worn road yellow, seed heads on the rabbitbrush (it has gone over by November), paler straw
+DAY_PIGMENT = (("asphalt", mt.CENTRE_PAINT, (0.60, 0.46, 0.18)),
+               ("asphalt", (0.040, 0.049, 0.068), (0.049, 0.051, 0.057)),
+               ("asphalt", (0.070, 0.083, 0.108), (0.086, 0.088, 0.094)),
+               ("asphalt", (0.026, 0.033, 0.050), (0.035, 0.037, 0.043)),
+               ("asphalt", (0.022, 0.028, 0.041), (0.030, 0.032, 0.036)),
+               ("hills near", tuple(c * 0.65 for c in (0.330, 0.140, 0.075)), (0.205, 0.130, 0.080)),
+               ("hills near", tuple(c * 1.25 for c in (0.330, 0.140, 0.075)), (0.410, 0.270, 0.165)),
+               ("hills far", tuple(c * 0.65 for c in (0.300, 0.140, 0.095)), (0.195, 0.130, 0.090)),
+               ("hills far", tuple(c * 1.25 for c in (0.300, 0.140, 0.095)), (0.380, 0.260, 0.175)),
+               ("rabbitbrush", (0.80 * 0.72, 0.475 * 0.72, 0.040 * 0.72), (0.46, 0.34, 0.16)),
+               ("rabbitbrush", (0.80 * 1.2, 0.475 * 1.2, 0.040 * 1.2), (0.74, 0.57, 0.29)),
+               ("sage leaves", (0.135, 0.180, 0.105), (0.115, 0.138, 0.080)),
+               ("sage leaves", (0.425, 0.490, 0.345), (0.345, 0.370, 0.250)),
+               ("bar lens", (0.62, 0.016, 0.012), (0.200, 0.008, 0.006)),                # an unlit half is dark plastic: the lit one tells
+               ("bar lens", (0.012, 0.060, 0.60), (0.006, 0.026, 0.210)),
+               ("dry grass", (0.46, 0.205, 0.075), (0.42, 0.250, 0.115)),
+               ("dry grass", (0.70, 0.455, 0.140), (0.68, 0.500, 0.230)))
+
 
 def _child(o, h):
     bpy.context.scene.collection.objects.link(o)
@@ -66,6 +106,7 @@ def beacons(h):
             li = bpy.data.lights.new(f"{h.name}_beam_{g}{k}", "SPOT")
             li.energy, li.color, li.spot_size, li.spot_blend, li.shadow_soft_size = w * f, rgb, math.radians(cone), 1.0, 0.05
             o = _child(bpy.data.objects.new(li.name, li), h)
+            o["night_w"], o["day_k"] = w * f, DAY_BEAM
             o.location = loc
             o.rotation_mode = "QUATERNION"
             o.rotation_quaternion = Vector(d).to_track_quat("-Z", "Y")
@@ -73,8 +114,37 @@ def beacons(h):
         li = bpy.data.lights.new(f"{h.name}_scatter_{g}", "POINT")
         li.energy, li.color, li.shadow_soft_size = near, rgb, 0.09
         o = _child(bpy.data.objects.new(li.name, li), h)
+        o["night_w"], o["day_k"] = near, DAY_SCATTER
         o.location = (x, sy * 0.42, z + 0.075)
         LL.group(g, o)
+
+
+def pigments(day):
+    """The road's yellow, the seed heads and the grass: their afternoon colours, or the set's own again."""
+    for name, own, light in DAY_PIGMENT:
+        old, new = (own, light) if day else (light, own)
+        for n in mt.M[name].node_tree.nodes:
+            for i in n.inputs:
+                if i.type == "RGBA" and not i.is_linked and max(abs(a - min(1.0, b)) for a, b in zip(i.default_value, old)) < 1e-4:
+                    i.default_value = (*(min(1.0, c) for c in new), 1.0)
+
+
+def daylight(day):
+    """The low sun, the air and the pigments of the afternoon, and the light bars small in it; or none of that."""
+    sun, after = road.OBJ["sun"], bpy.data.objects["afterglow"]
+    sun.hide_render, after.hide_render = not day, day
+    pigments(day)
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and "night_w" in o:
+            o.data.energy = o["night_w"] * ((0.0 if o.parent.hide_render else o["day_k"]) if day else 1.0)
+    if day:
+        for k, v in dict(DAY_LIGHT, angle=math.radians(DAY_LIGHT["angle"])).items():
+            setattr(sun.data, k, v)
+        sun.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(Vector(DAY_SUN))
+        LL.group("sun", sun)
+        mt.set_air(**DAY_AIR)
+        mt.set_albedo(**DAY_ALBEDO)
+        mt.M["_sheen"].outputs[0].default_value = 0.0
 
 
 def apply(name):
@@ -92,7 +162,10 @@ def apply(name):
         cars.place(h, x, y, hd, road.st.terrain_z)
         going = name == "late_response"
         on = dict(head=26.0, tail=0.75, beam=26000.0, tailglow=22.0) if going else dict(head=0.0 if key == "suv_s" else 14.0, tail=0.6, beam=0.0 if key == "suv_s" else 9000.0, tailglow=10.0)
-        cars.set_lamps(h, bar=dict(red=4.0, blue=8.0) if key.startswith("patrol") else None, **on)
+        if name == DAY:
+            cars.set_lamps(h, bar=DAY_BAR, **DAY_LAMPS)
+        else:
+            cars.set_lamps(h, bar=dict(red=4.0, blue=8.0) if key.startswith("patrol") else None, **on)
         for o in cars._children(h):
             m = o.active_material.name if getattr(o, "active_material", None) else ""
             if m.startswith("led red"):
@@ -106,6 +179,7 @@ def apply(name):
     mt.set_air(distance=5200.0, maximum=0.86, colour=(0.052, 0.034, 0.070))
     mt.set_albedo(**road.ALBEDO_BY_TIME["night"])
     mt.M["_sheen"].outputs[0].default_value = 0.22
+    daylight(name == DAY)
     cam = bpy.context.scene.camera
     cam.data.shift_y = CAMERAS[name].get("shift_y", 0.0)
     LL.group("sky")
@@ -124,16 +198,16 @@ def which():
 
 def world(w):
     lens = bpy.context.scene.camera.data.lens
-    sky.build_world(w, DUSK, 1.6 * 36.0 / lens / 1920.0)
+    sky.build_world(w, DAY_SKY if which() == DAY else DUSK, 1.6 * 36.0 / lens / 1920.0)
 
 
 def render(out, samples=24, res=(1600, 900), exposure=0.0, world_=0.0, noise_threshold=0.03, **_):
     name = which()
     apply(name)
-    g = GAIN[name]
-    base = {"sky": g["sky"], "lamps": g["lamps"]}
+    g = DAY_GAIN if name == DAY else GAIN[name]
+    base = {k: g[k] for k in ("sky", "lamps", "sun") if k in g}
     SP.shoot(out, samples * 3, res, exposure, world, {"red": dict(base, red=g["red"]), "blue": dict(base, blue=g["blue"])}, base, keep=name,
-             clip=(0.05, 40000.0), cold_bloom=BLOOM)
+             clip=(0.05, 40000.0), cold_bloom=DAY_BLOOM if name == DAY else BLOOM)
 
 
 def build(cast=True):

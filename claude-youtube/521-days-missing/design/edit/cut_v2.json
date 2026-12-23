@@ -1505,7 +1505,8 @@
    "kind": "plate",
    "plate": "call_room/speaker_unlit",
    "move": {
-    "push": 2.0
+    "push": 4.5,
+    "drift": 0.8
    },
    "layers": [
     {
@@ -1522,7 +1523,11 @@
     "at": "06.05t+5.78",
     "dur": 0.3,
     "instead": true
-   }
+   },
+   "c": [
+    0.496,
+    0.504
+   ]
   },
   {
    "id": "v2-06-11",
@@ -1605,10 +1610,16 @@
    "kind": "plate",
    "plate": "basement_room/call_lit",
    "move": {
-    "push": 3.0
+    "push": 5,
+    "drift": -2.8
    },
    "see": "The girl from behind, the orange light of the call at her hands.",
-   "hero": false
+   "hero": false,
+   "z": 1.05,
+   "c": [
+    0.504,
+    0.4775
+   ]
   },
   {
    "id": "v2-07-05",
@@ -1637,10 +1648,15 @@
    "kind": "plate",
    "plate": "basement_room/call_wide",
    "move": {
-    "push": 2.0
+    "push": 5,
+    "drift": 1.3
    },
    "see": "Wider on her end: the small figure on the floor, bowed over the phone, the bare room around her.",
-   "hero": false
+   "hero": false,
+   "c": [
+    0.5005,
+    0.4945
+   ]
   },
   {
    "id": "v2-07-07",
@@ -1755,7 +1771,8 @@
    "kind": "plate",
    "plate": "gamer_room/table",
    "move": {
-    "push": 2.0
+    "push": 5,
+    "drift": -0.6
    },
    "see": "The phone on the other family's table lights up.",
    "hero": false,
@@ -1769,6 +1786,11 @@
      "at": "08.01r+4.28",
      "file": "out/stages/gamer_room/color_table.png"
     }
+   ],
+   "z": 1.06,
+   "c": [
+    0.522,
+    0.522
    ]
   },
   {
@@ -1883,17 +1905,58 @@
    "kind": "plate",
    "plate": "lantern/two",
    "move": {
-    "push": 5,
+    "push": 8,
     "drift": 0.8
    },
    "see": "The orange lamp and the blue one, side by side.",
    "hero": false,
    "note": "The other player's own voice, without his face or name.",
-   "z": 1.12,
+   "z": 1.08,
    "c": [
     0.47,
     0.42
-   ]
+   ],
+   "play": {
+    "base": "out/stages/lantern/color_two.png",
+    "pulse": [
+     {
+      "file": "out/stages/lantern/color_two_b.png",
+      "every": 60,
+      "first": 0.0,
+      "up": 0.4,
+      "len": 0.66,
+      "down": 0.45,
+      "gain": 0.6
+     },
+     {
+      "file": "out/stages/lantern/color_two_b.png",
+      "every": 60,
+      "first": 1.45,
+      "up": 0.4,
+      "len": 0.65,
+      "down": 0.45,
+      "gain": 0.6
+     },
+     {
+      "file": "out/stages/lantern/color_two_b.png",
+      "every": 60,
+      "first": 2.94,
+      "up": 0.4,
+      "len": 1.23,
+      "down": 0.5,
+      "gain": 0.6
+     },
+     {
+      "file": "out/stages/lantern/color_two_b.png",
+      "every": 60,
+      "first": 5.1,
+      "up": 0.4,
+      "len": 1.67,
+      "down": 0.8,
+      "gain": 0.6
+     }
+    ]
+   }
   },
   {
    "id": "v2-08-07",
@@ -2069,14 +2132,10 @@
   "v2-02-11d: no clip out/footage/v2-02-11d.mp4",
   "v2-03-02b: no clip out/footage/v2-03-02b.mp4",
   "v2-05-08: no clip out/footage/v2-05-08.mp4",
-  "v2-06-06b: no clip out/footage/v2-06-06b.mp4",
-  "v2-06-07b: no clip out/footage/v2-06-07b.mp4",
   "v2-06-07c: no clip out/footage/v2-06-07c.mp4",
   "v2-06-08: no clip out/footage/v2-06-08.mp4",
-  "v2-08-01b: no clip out/footage/v2-08-01b.mp4",
   "v2-08-03: no clip out/footage/v2-08-03.mp4",
   "v2-08-03b: no clip out/footage/v2-08-03b.mp4",
-  "v2-08-03c: no clip out/footage/v2-08-03c.mp4",
   "v2-08-07: no frame for desert_road/late_bar",
   "v2-08-08: no frame for desert_road/late_stop"
  ]

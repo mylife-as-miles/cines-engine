@@ -407,10 +407,11 @@ def light_maps(g, u):
 
 
 _G22 = (np.linspace(0, 1.25, 5121) ** 2.2).astype(np.float32)          # display -> light, up to 125 %
+_G45 = (np.linspace(0, 1, 8193) ** (2 / 2.2)).astype(np.float32)       # the root of light -> display
 
 
 @njit(parallel=True, fastmath=True, cache=True)
-def _grade(y, u, v, pool, dark, vig, g22, curve, lut, ev, out_ev, sat, out_sat, hues, shade, light, psat, res):
+def _grade(y, u, v, pool, gain, vig, g22, g45, curve, lut, sat, out_sat, hues, shade, light, psat, fine, noise, res):
     n = curve.shape[0] - 1
     for j in prange(y.shape[0]):
         for i in range(y.shape[1]):
@@ -419,7 +420,7 @@ def _grade(y, u, v, pool, dark, vig, g22, curve, lut, ev, out_ev, sat, out_sat, 
             r, g, b = l + 1.5748 * cr, l - 0.1873 * cb - 0.4681 * cr, l + 1.8556 * cb
             mx, mn = max(r, max(g, b)), min(r, min(g, b))
             m = pool[j, i]
-            s, stops = out_sat + (sat - out_sat) * m, ev + out_ev * (1.0 - m) + dark[j, i]
+            s, stops, f = out_sat + (sat - out_sat) * m, 0.0, gain[j, i]
             c = mx - mn
             if c > 0.01 and mx > 0.02:                                  # the families of colour that are to be calmer
                 if mx == r:
@@ -439,12 +440,13 @@ def _grade(y, u, v, pool, dark, vig, g22, curve, lut, ev, out_ev, sat, out_sat, 
                         k *= 1.0 - m
                     s *= 1.0 + (hues[q, 2] - 1.0) * k
                     stops += hues[q, 3] * k
-            f = 2.0 ** stops
+            if stops != 0.0:
+                f *= 2.0 ** stops
             r = g22[int(min(1.25, max(0.0, r)) * 4096.0)] * f
             g = g22[int(min(1.25, max(0.0, g)) * 4096.0)] * f
             b = g22[int(min(1.25, max(0.0, b)) * 4096.0)] * f
             L = 0.2126 * r + 0.7152 * g + 0.0722 * b
-            d = L ** (1 / 2.2)
+            d = g45[int(np.sqrt(min(1.0, L)) * 8192.0)] if L < 1.0 else L ** (1 / 2.2)
             t = min(1.0, d) * n
             a = int(t)
             if a >= n:
@@ -461,13 +463,15 @@ def _grade(y, u, v, pool, dark, vig, g22, curve, lut, ev, out_ev, sat, out_sat, 
             r *= shade[0] + (light[0] - shade[0]) * w
             g *= shade[1] + (light[1] - shade[1]) * w
             b *= shade[2] + (light[2] - shade[2]) * w
-            r, g, b = max(0.0, r) ** (1 / 2.2), max(0.0, g) ** (1 / 2.2), max(0.0, b) ** (1 / 2.2)
-            r, g, b = lut[0, int(min(1.0, r) * 4096.0)], lut[1, int(min(1.0, g) * 4096.0)], lut[2, int(min(1.0, b) * 4096.0)]
+            r = g45[int(np.sqrt(min(1.0, max(0.0, r))) * 8192.0)]
+            g = g45[int(np.sqrt(min(1.0, max(0.0, g))) * 8192.0)]
+            b = g45[int(np.sqrt(min(1.0, max(0.0, b))) * 8192.0)]
+            r, g, b = lut[0, int(r * 4096.0)], lut[1, int(g * 4096.0)], lut[2, int(b * 4096.0)]
             L = 0.299 * r + 0.587 * g + 0.114 * b
-            q2 = vig[j, i]
-            res[j, i, 0] = (L + (r - L) * psat) * q2
-            res[j, i, 1] = (L + (g - L) * psat) * q2
-            res[j, i, 2] = (L + (b - L) * psat) * q2
+            q2, e = vig[j, i] * 255.0, fine[j, i]
+            res[j, i, 0] = np.uint16(min(255.0, max(0.0, (L + (r - L) * psat) * q2 + e + noise[j, i, 0])) * 257.0 + 0.5)
+            res[j, i, 1] = np.uint16(min(255.0, max(0.0, (L + (g - L) * psat) * q2 + e + noise[j, i, 1])) * 257.0 + 0.5)
+            res[j, i, 2] = np.uint16(min(255.0, max(0.0, (L + (b - L) * psat) * q2 + e + noise[j, i, 2])) * 257.0 + 0.5)
 
 
 _FIX = {}
@@ -486,22 +490,21 @@ def finish(s, k, planes):
         fine = cv2.GaussianBlur(rs.randn(1500, 2500).astype(np.float32), (0, 0), 0.75)
         _FIX.clear()
         _FIX.update(id=s["id"], p=p, vig=(1 + (vig - 1) * float(g.get("vignette", 1.0))).astype(np.float32),
-                    curve=PchipInterpolator(x, y)(np.linspace(0, 1, 2049)).clip(0, 1).astype(np.float32), fine=fine / fine.std(),
+                    curve=PchipInterpolator(x, y)(np.linspace(0, 1, 2049)).clip(0, 1).astype(np.float32),
+                    fine=(fine / fine.std() * float(g.get("fine", 0.0))).astype(np.float32),
+                    noise=(rs.rand(1300, 2300, 3).astype(np.float32) - 0.5) * np.float32(p["noise"] * float(g.get("grain", 1.0))),
                     hues=np.array([[h["at"], h["width"], h.get("sat", 1.0), h.get("ev", 0.0), 1.0 if h.get("where") == "out" else 0.0] for h in g.get("hues", [])] or
                                   [[0, 1, 1, 0, 0]], np.float32))
     F = _FIX
-    u = ease(k / max(1, s["frames"] - 1))
-    if "maps" not in F or any("to" in p for p in g.get("pools", []) + g.get("shades", [])):
-        F["maps"] = light_maps(g, u)
-    res = np.empty((H, W, 3), np.float32)
-    sat = float(g.get("sat", 1.0))
-    _grade(*planes, *F["maps"], F["vig"], _G22, F["curve"], F["p"]["lut"], float(g.get("ev", 0.0)), float(g.get("out", 0.0)), sat, float(g.get("out_sat", sat)), F["hues"],
-           np.float32(g.get("shade", [1, 1, 1])), np.float32(g.get("light", [1, 1, 1])), F["p"]["sat"], res)
-    rs = np.random.RandomState(1000 + k)
-    a, b = rs.randint(0, 1500 - H), rs.randint(0, 2500 - W)
-    luma = F["fine"][a:a + H, b:b + W, None] * float(g.get("fine", 0.0))
-    res = res * 255.0 + luma + (rs.rand(H, W, 3).astype(np.float32) - 0.5) * F["p"]["noise"] * float(g.get("grain", 1.0))
-    return (np.clip(res, 0, 255) * 257.0 + 0.5).astype(np.uint16)
+    if "pool" not in F or any("to" in p for p in g.get("pools", []) + g.get("shades", [])):
+        F["pool"], dark = light_maps(g, ease(k / max(1, s["frames"] - 1)))
+        F["gain"] = np.exp2(float(g.get("ev", 0.0)) + float(g.get("out", 0.0)) * (1 - F["pool"]) + dark).astype(np.float32)
+    rs = np.random.RandomState(1000 + k)                                # every frame its own piece of the grain
+    a, b, c, d = rs.randint(0, 1500 - H), rs.randint(0, 2500 - W), rs.randint(0, 1300 - H), rs.randint(0, 2300 - W)
+    sat, res = float(g.get("sat", 1.0)), np.empty((H, W, 3), np.uint16)
+    _grade(*planes, F["pool"], F["gain"], F["vig"], _G22, _G45, F["curve"], F["p"]["lut"], sat, float(g.get("out_sat", sat)), F["hues"], np.float32(g.get("shade", [1, 1, 1])),
+           np.float32(g.get("light", [1, 1, 1])), F["p"]["sat"], np.ascontiguousarray(F["fine"][a:a + H, b:b + W]), np.ascontiguousarray(F["noise"][c:c + H, d:d + W]), res)
+    return res
 
 
 # ------------------------------------------------------------------------------------------------ the commands
@@ -529,7 +532,7 @@ def make(s):
     out, tmp = OUT / f"{s['id']}.mp4", OUT / f".{s['id']}.part.mp4"
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb48le", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an",
                           "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p", "-r", str(FPS), "-c:v", "libx264",
-                          "-crf", "12", "-preset", "medium", "-aq-mode", "3", "-threads", os.environ.get("NUMBA_NUM_THREADS", "2"), *TAGS, "-movflags", "+faststart", str(tmp)], stdin=subprocess.PIPE)
+                          "-crf", "12", "-preset", "veryfast", "-aq-mode", "3", "-threads", os.environ.get("NUMBA_NUM_THREADS", "2"), *TAGS, "-movflags", "+faststart", str(tmp)], stdin=subprocess.PIPE)
     for img in pictures(s):
         p.stdin.write(img.tobytes())
     p.stdin.close()

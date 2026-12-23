@@ -237,7 +237,7 @@ Optional only (accurate as written): 01.02 "watched" for "listened in"; 03.01 "w
 11. **Her own part in the rescue (08.03).** Police-based reports say she "managed to escape" (KVNU), and the parent
     says the girl ran out to a waiting trooper during the call. V2 says "They found her alive", which is true. If you
     want her agency here, as V2's brief does, attribute it, for example "Reports say she managed to get out herself."
-    (From 23 December 2026 the other player's mother tells it in her own words, 08.02r. No new line is needed.)
+    (From 23 December 2026 the other player's mother tells it in her own words, 08.01r and 08.02r. No new line is needed.)
 12. **Keep the uncharged allegations out.** The detention memorandum alleges other victims, the production of child
     sexual abuse material and plans to abduct and kill. The complaint describes the girl's own images and self-harm.
     The Justice Department frames the case as nihilistic violent extremism. V2 uses none of it. That is right for a
@@ -248,23 +248,36 @@ Optional only (accurate as written): 01.02 "watched" for "listened in"; 03.01 "w
 
 ## Added 23 December 2026: the real voices and the news footage
 
-The clips and the photographs came from the author. Each line is quoted from the clip itself (transcript made on this
+The clips and the photographs came from the author, who later opened two stations' own reports as well (KOAA, 16 November
+2026; KUTV, 4, 10 and 11 November 2026). Each line is quoted from the clip itself (transcript made on this
 machine) and holds whole sentences in the order they were spoken.
 
 | Line | What | Checked against | Result |
 | --- | --- | --- | --- |
 | 02.07r | The girl's mother: she will not stop, she thinks her daughter "was coerced into this" and that someone "manipulated her" | It is her opinion and sounds like one ("I really do think"). The station and the date of the interview are not confirmed; by its title and subject it may be KUTV, early June 2025 | Fine as her own words |
 | 03.01 | Two photographs of the accused | Published by the FBI with its appeal for information (KUTV, 4 December 2026) | Fine; unaltered, unmarked |
-| 05.04 | The real game's start screen in the NBC report | The report itself; the player's name is blanked out there | Fine |
+| 03.01 | The road sign "Entering Huntington" in KUTV's report of 10 November (picture: KBOI) | The report itself. The station's banner in the same picture names the girl's home town: it lies outside the crop (looked at in full size) | Fine |
+| 05.04, 06.04r | The real game's start screen on the other player's laptop, in KOAA's report | The report itself, in full size: x's stand in the place of the player's name, and his face is outside the picture | Fine |
+| 06.04r | The other player: "After she told me how she was on the news, I immediately went to my mom..." (KUTV, 11 November) | KOAA and KSL tell the same. Complaint paras. 10 to 12: her name matched, she sent articles about herself, parent and child reported it together | Fine |
 | 06.05r | The other player's mother: "She told me that she was being held against her will right now..." | Complaint para. 11c has the girl writing the same to the other player. In KOAA's printed version her last sentence goes on; NBC ends it at "as a mother"; the meaning is the same | Fine |
 | 06.05t | "She spoke with the teenager and contacted the FBI." | Complaint paras. 9 and 10, KSL, KUTV (4 November). In her fuller accounts (KOAA, KUTV 11 November) she reached the girl's mother first and an FBI agent then called her | Supported; no change needed |
-| 08.02r | The other player's mother: "I told her to face those basement stairs..." | Her own account in KOAA, KUTV and NBC: she was on a video call with the girl while officers were at the house. No court paper read here says it or denies it. The reporter's word "raid" is not used | Fine as her own words |
-| 08.04r | The other player: "I'm so happy that she was able to trust me..." | The voice is his: about 150 Hz, his mother's in the same report about 210 Hz | Fine |
+| 08.01r | The other player's mother: the girl promised to call "once he was out of the home. And she did just that." (KUTV, 11 November) | Her own account. It fits the record: he was not at home when the girl was found (KUTV, 12 November), a relative warned him that officers had come (V3), and he was arrested in Ontario (08.05) | Fine as her own words |
+| 08.02r | The other player's mother: "I was on the video chat with her when I told her to face those basement stairs..." (KOAA; the picture partly from NBC) | Her own account in KOAA, KUTV and NBC: she was on a video call with the girl while officers were at the house. No court paper read here says it or denies it. The NBC reporter's word "raid" is not used | Fine as her own words |
+| 08.04r | The other player: "I am so proud of how brave she was to trust me and my mom..." (KOAA) | It is about the girl and says nothing of the accused | Fine |
+| 06.05r to 08.02r | That the woman heard and seen is the parent in the complaint ("INDIVIDUAL-2") | KOAA, KUTV, NBC News and KSL say so. KOAA and KUTV saw her messages with the girl, and KOAA set up a photograph from the complaint again in her home. KOAA adds that the FBI "cannot confirm or deny" it | Careful: the video description says so |
 
-Not in the film: how the house was found. By the mother's own account (KSL, KUTV, KOAA) the girl did not know the
-address; the mother searched property records, sent her photographs of houses, and the girl recognised one. A line for
-it waits for the author: "The girl didn't know the address. So the mother says she searched property records, found
-photos of houses, and sent them to her. The girl recognized one."
+Not used from the two longer reports, because it would weaken or confuse the narration: the other player's words on how he
+met the girl (true, complaint para. 11a, but unexplained they sound like blame); his mother's words that she had no idea who
+the girl was (the first contact, while in the film the family has just been sent the articles); that she had already spoken
+to her by video (it answers 07.02 before it is asked); that the girl's mother was told first and an FBI agent then called
+(06.05t follows the complaint). The studio's words state the captivity as a fact; he has not been tried.
+
+Not in the film: how the house was found. By the mother's own account (KSL, KUTV, KOAA) the girl knew the town but not the
+address; the mother searched property records, sent her photographs of houses, and the girl recognised one. A line for it
+waits for the author (asked on 23 December): "The mother says the girl knew the name of the town, but not the address. So
+she looked online and showed her photos of houses." It is right. The mother's own words would follow it (KUTV): "She said,
+'That's where I'm at. Please help me.' And I said, 'I've got you. If you trust me, I trust you, and I'll make sure you get
+out of there safe.'"
 
 ## What could not be reached
 

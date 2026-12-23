@@ -407,9 +407,9 @@ def subs(sub, fast):
     return max(2, int(round(sub * mixf(4, 8, cl(fast)) / 6)))
 
 
-def shoot(P, scene, t, sub, fast=0.0, shutter=.5):
-    """The frame at t: `subs` moments over the shutter, each blurred along its own share of the motion."""
-    n = subs(sub, fast); h = (.25 / n if shutter > 0 else .25) / FPS
+def shoot(P, scene, t, sub, fast=0.0, shutter=.5, n=None):
+    """The frame at t: `subs` moments (or n) over the shutter, each blurred along its own share of the motion."""
+    n = n or subs(sub, fast); h = (.25 / n if shutter > 0 else .25) / FPS
     def draw(fbo, tt, j):
         S = scene(tt); S["_p"], S["_n"] = scene(tt - h), scene(tt + h); P.render(fbo, S, j)
     return P.g.frame(draw, t, n, shutter)
@@ -849,7 +849,8 @@ def date_walk(P, shot, dur):
 
     def f(t, sub):
         v = abs(ycam(t + .02) - ycam(t - .02)) / .04; fast = cl(v / 2400)
-        return {"hdr": shoot(P, scene, t, sub, fast), "finish": dict(exposure=1.0, glow=.14, vig=.28, grain=.010)}
+        n = math.ceil(v * 2.03 / FPS * .5 / 10 * sub / 6)                  # between two pages the headlines fly by: a moment for every 10 pixels, so they smear and do not stand there several times
+        return {"hdr": shoot(P, scene, t, sub, fast, n=max(n, subs(sub, fast))), "finish": dict(exposure=1.0, glow=.14, vig=.28, grain=.010)}
     return f
 
 

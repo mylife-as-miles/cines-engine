@@ -5,6 +5,7 @@ fluidsynth on MuseScore_General (free samples: MIT, parts CC0 and public domain;
     <python with numpy> audio/tools/score_v2.py [--only one|two]      -> audio/score/v2_one.flac, v2_two.flac
     <python with numpy> audio/tools/score_v2.py --plan [--json FILE]  the bars against the story and the harmony check; no sound
     --edl FILE         the edit list to fit (design/edit/EDL_v2.json)
+    --later 06.05t=16  as if everything after that line came 16 s later (to look at a change before the edit list has it)
     --bars bright=+2   that stretch gets so many bars more than the count gives it (almost never needed)
 
 The author's music rules: a piece plays straight through, with no rests, stops or fades aimed at picture; the pieces
@@ -17,19 +18,21 @@ there); then the tempo moves by a hair so that the landing falls 0.15 s into "Th
 from 08.04 to the last word of 09.04 in the same way. Every instrument has a fixed gain (GAIN), so more bars never change
 the balance or the level of the bars that were there before.
 
-one   79 bars as first written, 87 with the real voices in (23 Dec 2026), 71 bpm. C minor. The motif is C E-flat G F:
+one   79 bars as first written, 91 with the real voices in (23 Dec 2026), 71 bpm. C minor. The motif is C E-flat G F:
       reaching out, not quite arriving. Eight stretches: still, piano, cello, dark, moving, suspended, bright; then the
       cello comes back with the pulse and it opens onto E-flat major as the narrator says she was found. The new bars:
       - the girl's mother (02.07r): the motif four times slower, one long low cello note to a bar over A-flat, A-flat/C,
         F minor, G sus; the piano gives up its eighths for a low octave and one answering note;
-      - the other player's mother (06.05r): the bass walks down C, B-flat, A-flat; the cello goes down with it and then up
-        C, E-flat, G, B-flat: the motif again, and this time it does not step back;
-      - the same mother before the landing (08.02r): the bass climbs F, G, A-flat, B-flat while the cello comes down to
-        meet it on E-flat; the pulse thins out, the strings carry the last two bars.
-two   12 bars as first written, 13 now, A-flat major, then one last A-flat chord with a high C, left to ring. It starts
-      under 08.04; the last chord falls with the last word, just before the picture goes to black. The new bar comes as the
-      player stops speaking (08.04r): A-flat over E-flat, the one step that was missing in the bass (A-flat, G, F, E-flat,
-      D-flat, C, B-flat), and the piano leans over the bar line instead of beginning again.
+      - the player and his mother (06.04r, 06.05r): the bass walks down C, B-flat, A-flat, G, F and arrives on E-flat; the
+        cello goes down with it and then up C, E-flat, G, B-flat: the motif again, and this time it does not step back;
+      - his mother before the landing (08.01r, 08.02r): the pulse thins out bar by bar, the bass climbs F, G, A-flat,
+        B-flat, the cello comes down to meet it on E-flat, and the strings alone carry the last bar.
+      While a real person speaks (a line whose id ends in "r") the added bars have no eighths and no melody of the piano.
+two   12 bars as first written, 14 now, A-flat major, then one last A-flat chord with a high C, left to ring. It starts
+      under 08.04; the last chord falls with the last word, just before the picture goes to black. The first new bar stands
+      under the player's voice (08.04r): A-flat over E-flat, the one step that was missing in the bass (A-flat, G, F, E-flat,
+      D-flat, C, B-flat), and the piano leans over the bar line instead of beginning again. The second lets the suspended
+      bar before the cello's high line resolve first.
 """
 import argparse
 import json
@@ -60,7 +63,8 @@ INST = {  # bank, program, pan (-1..1), wet, loudness in the piece as first writ
     "hp":   (0, 46, -0.36, 0.45, -33.0, 80, 7500),
 }
 # dB that bring each instrument to that loudness in the piece as first written (79 and 12 bars, 22 Dec 2026); None: measure
-GAIN = {"one": None, "two": None}
+GAIN = {"one": {"pf": 17.7, "vc": 7.7, "cb": 9.7, "low": 12.1, "vla": 16.7, "vln": 5.9, "pz": 8.4, "hp": 10.3},
+        "two": {"pf": 17.1, "vc": 6.9, "cb": 8.1, "low": 12.0, "vla": 16.1, "vln": 5.7}}
 
 
 def P(name):
@@ -227,15 +231,18 @@ MORE = {  # what those bars are, in order; any number of them leads on into the 
     "dark":      "Db Db Ab Ab",
     "moving":    "Ab AbC Fm Fm9",
     "suspended": "Fm9 Fm9 EbG EbG",
-    "bright":    "Cm CmB Ab EbG Fm9 Ab",
-    "return":    "EbG Ab AbC Fm9",
+    "bright":    {4: "Cm CmB Ab Bbs", 10: "Cm CmB Ab EbG Fm9 Ab Bbs Cm AbC Fm9"},     # any other number: the first so many of the last list
+    "return":    {1: "EbG", 2: "EbG Ab", 3: "Cm EbG Ab", 4: "Cm Fm9 EbG Ab", 5: "Cm AbC Fm9 EbG Ab", 6: "Cm AbC Db Fm9 EbG Ab"},
 }
 
 
-def clock(path):
-    """Where each line starts and ends in the edit list."""
-    v = json.load(open(path))["voice"]
-    return {x["id"]: (x["start"], x["start"] + x["speech"]) for x in v}
+def clock(path, later=None):
+    """Where each line starts and ends in the edit list. later: {line: seconds}, all that follows this line comes so much later."""
+    ck = {x["id"]: (x["start"], x["start"] + x["speech"]) for x in json.load(open(path))["voice"]}
+    for ln, d in (later or {}).items():
+        t0 = ck[ln][0]
+        ck = {k: (a + d, b + d) if a > t0 else (a, b) for k, (a, b) in ck.items()}
+    return ck
 
 
 class Form:
@@ -260,6 +267,7 @@ class Form:
         self.n = {f[0]: at[i + 1] - at[i] for i, f in enumerate(FORM)}
         self.more = {f[0]: self.n[f[0]] - f[3] for f in FORM}
         self.ins = {f[0]: at[i] + f[4] for i, f in enumerate(FORM)}      # the first of the added bars
+        self.real = [v for k, v in ck.items() if k.endswith("r") and k[:2].isdigit()]      # where a real person speaks
         self.off = [(f[0], f[1], round(at[i] * bar - (ck[f[1]][0] if f[1] else 0), 2)) for i, f in enumerate(FORM)]
 
     def new(self, b):
@@ -270,11 +278,16 @@ class Form:
         x = b - self.old[i]
         return self.at[i] + x + (self.more[FORM[i][0]] if x >= FORM[i][4] else 0)
 
+    def spoken(self, b):
+        """How much of a bar lies under a real person's voice (0..1)."""
+        a, z = b * self.bar, (b + 1) * self.bar
+        return sum(max(0.0, min(z, v[1]) - max(a, v[0])) for v in self.real) / self.bar
+
     def chords(self, name, written):
         """The stretch's chords with the added bars in their place: [(bar, chord)], and the added ones alone."""
         w, k, i = written.split(), self.more[name], self.ins[name] - self.start[name]
         m = MORE[name]
-        m = m.get(k, m[max(m)]) if isinstance(m, dict) else m
+        m = m.get(k, m[max(m)]) if isinstance(m, dict) else m           # (more than the longest list: it goes round)
         m = m.split()
         add = [m[j % len(m)] for j in range(k)]
         return w[:i] + add + w[i:], [(self.ins[name] + j, c) for j, c in enumerate(add)]
@@ -300,7 +313,7 @@ CH = {  # chord: right-hand notes, bass, string voicing
     "Db":  (["Ab3", "Db4", "F4", "Ab4"], "Db2", ["Db3", "Ab3", "F4"]),
 }
 VP = {"Cm": ("Eb4", "G4"), "CmB": ("Eb4", "G4"), "Ab": ("Eb4", "C5"), "AbC": ("Eb4", "C5"), "EbG": ("Eb4", "Bb4"),       # two violins
-      "Eb": ("G4", "Bb4"), "Bb": ("F4", "Bb4"), "Bbs": ("F4", "Bb4"), "Fm": ("F4", "C5"), "Fm9": ("Eb4", "C5"), "FmE": ("Eb4", "C5")}
+      "Db": ("F4", "Ab4"), "Eb": ("G4", "Bb4"), "Bb": ("F4", "Bb4"), "Bbs": ("F4", "Bb4"), "Fm": ("F4", "C5"), "Fm9": ("Eb4", "C5"), "FmE": ("Eb4", "C5")}
 
 
 def piece_one(F):
@@ -325,6 +338,8 @@ def piece_one(F):
     pf, vc, cb, low, vla, vln, pz, hp = (q[k] for k in ("pf", "vc", "cb", "low", "vla", "vln", "pz", "hp"))
     kc, kb, kr = F.more["cello"], F.more["bright"], F.more["return"]
     c0, b0_, r0 = F.ins["cello"], F.ins["bright"], F.ins["return"]              # the first added bar of each
+    calm = {bb: F.spoken(bb) > 0.3 for v in new.values() for bb, _ in v}        # added bars in which a real person speaks...
+    calm.update({bb: True for bb in calm if calm.get(bb - 1) and calm.get(bb + 1)})   # ...and a single bar between two such bars
 
     # the basses and low strings hold the harmony all the way through, so the music never stops
     b = 0
@@ -342,7 +357,8 @@ def piece_one(F):
     cb.curve([(0, .30), (O(8), .45), (O(23), .55), (O(29), .5), (O(34), .5), (O(43), .35), (O(55), .5), (O(66), .55), (O(75), .7), (O(79), .5)])
     low.curve([(0, .10), (O(2), .38), (O(8), .42), (O(16), .5), (O(23), .62), (O(27), .66), (O(30), .5), (O(34), .46), (O(43), .34),
                (O(55), .5), (O(66), .55), (O(72), .72), (O(76), .8), (O(79), .55)] + ([(T(r0 + kr), .74)] if kr else []))
-    vla.curve([(0, .1), (O(16), .12), (O(18), .4), (O(23), .34), (O(29), .25), (O(34), .35), (O(43), .42), (O(55), .5), (O(66), .5), (O(75), .75), (O(79), .5)])
+    vla.curve([(0, .1), (O(16), .12), (O(18), .4), (O(23), .34), (O(29), .25), (O(34), .35), (O(43), .42), (O(55), .5), (O(66), .5), (O(75), .75), (O(79), .5)]
+              + ([(T(r0 + kr), .66)] if kr else []))
 
     # still
     for t, d, n, v in [(0.35, 7, "C3", 44), (0.35, 7, "G3", 38)]:
@@ -421,7 +437,7 @@ def piece_one(F):
     for bb, c in new["suspended"]:
         held(vln, T(bb), bar + 0.4, ["G5", {"Fm9": "C5", "EbG": "Bb4"}[c]], 52)
     vln.curve([(0, .0), (O(43) - .1, .0), (O(45), .40), (O(49), .5), (O(53), .52), (O(55), .42), (O(60), .5), (O(66), .4), (O(72), .62), (O(76), .8), (O(79), .55)]
-              + ([(T(b0_), .42), (T(b0_ + min(kb, 3)) - beat, .36), (T(b0_ + min(kb, 3) + 1), .47)] if kb else []) + ([(T(r0 + kr), .70)] if kr else []))
+              + ([(T(b0_), .42), (T(b0_ + kb) - beat, .36), (T(b0_ + kb + 1), .47)] if kb else []) + ([(T(r0 + kr), .70)] if kr else []))
     for bb in range(F.start["suspended"], F.start["bright"]):
         R, bass, V = CH[prog[bb]]
         n = [P(x) for x in R]
@@ -443,37 +459,39 @@ def piece_one(F):
         held(vln, O(55 + 2 * i), 2 * bar + .3 if i < 5 else bar + .3, ns, 50)
     line(vc, O(62), beat, [(0, 4, "Ab3")], 64)
     line(vc, O(63), beat, [(0, 3, "G3", 2), (3, 1, "Bb3"), (4, 4, "Bb3", 2), (8, 4, "D4", 3)], 64)
-    # the other player's mother: three calm bars, the piano only touches the chord; if more is needed after her the eighths come back
+    # the player and his mother: while they speak the piano only touches the chord; bars added under the narrator keep the eighths
     for j, (bb, c) in enumerate(new["bright"]):
         R, bass, V = CH[c]
-        if j < 3:
+        if calm[bb]:
             pf.note(T(bb) + RNG.normal(0, .008), bar * 1.1, P(bass), 47)
             pf.note(T(bb) + 1 * beat + RNG.normal(0, .01), 2.2 * beat, R[0], 38)
             pf.note(T(bb) + 3 * beat + RNG.normal(0, .01), 1.6 * beat, R[1], 39)
         else:
             chords(bb, 47, 8, (0, 1, 2, 3, 2, 3, 1, 2))
         held(vln, T(bb), bar + .3, VP[c], 48)
-        line(vc, T(bb), beat, [[(0, 4, "G3")], [(0, 4, "Eb3")], [(0, 2, "C3"), (2, 2, "Eb3", 1)], [(0, 3, "G3", 1), (3, 1, "Bb3")], [(0, 4, "Ab3")],
-                               [(0, 3, "C4", 2), (3, 1, "Ab3")]][j % 6], 63)
+        down = [[(0, 4, "G3")], [(0, 4, "Eb3")], [(0, 2, "C3"), (2, 2, "Eb3", 1)], [(0, 3, "G3", 1), (3, 1, "Bb3")], [(0, 4, "Ab3")],
+                [(0, 3, "C4", 2), (3, 1, "Bb3")], [(0, 2, "F3"), (2, 2, "Bb3", 1)], [(0, 4, "C4", 1)], [(0, 3, "Ab3"), (3, 1, "Eb3")], [(0, 2, "F3"), (2, 2, "Ab3")]]
+        line(vc, T(bb), beat, [(0, 4, "D4", 1)] if kb == 4 and j == 3 else down[j % 10], 63)
 
     # the return
     for i in range(12):
         bb = F.new(66 + i)
         plucks(bb, 60 + 12 * i / 12)
         chords(bb, 48 + 8 * i / 12, 8)
+    thin = False
     for j, (bb, c) in enumerate(new["return"]):
-        left = kr - j                                   # how many of the added bars are still to come, this one too
-        if left > 2:
-            plucks(bb, 70)
-            chords(bb, 54, 8)
-        elif left == 2:                                 # the pulse thins out before the voice...
-            plucks(bb, 64, [(0, 0, 4), (2, 0, -3), (3, 1, 0)])
-            chords(bb, 51, 8)
-        else:                                           # ...and under it only its first and third beat are left
+        thin = thin or calm[bb] or kr - j <= 2          # once the piano has gone down to quarters it stays there
+        if not thin:
+            plucks(bb, 66)
+            chords(bb, 52, 8)
+        elif kr - j > 2:                                # the pulse thins out, bar by bar...
+            plucks(bb, 62, [(0, 0, 4), (2, 0, -3), (3, 1, 0)])
+            chords(bb, 47, 4, (0, 1, 2, 1))
+        else:                                           # ...until only its first and third beat are left
             plucks(bb, 57, [(0, 0, 2), (2, 0, -3)])
             chords(bb, 45, 4, (0, 1, 2, 1))
         held(vln, T(bb), bar + .3, VP[c], 54)
-        vc.note(T(bb) + RNG.normal(0, .012), bar * 1.04, {"EbG": "Bb3", "Ab": "Ab3", "AbC": "Eb3", "Fm9": "C3"}[c], 71)
+        vc.note(T(bb) + RNG.normal(0, .012), bar * 1.04, {"Cm": "G3", "AbC": "Eb3", "Db": "F3", "Fm9": "Ab3", "EbG": "Bb3", "Ab": "Ab3"}[c], 70 - j)
     if kr:
         octave(F.new(78), 42)
     for i, ns in enumerate([("Eb4", "G4"), ("Eb4", "C5"), ("Eb4", "Bb4"), ("F4", "C5"), ("Eb4", "C5"), ("Eb4", "C5"), ("F4", "Bb4")]):
@@ -499,7 +517,7 @@ def piece_one(F):
     vc.curve([(0, .3), (O(16), .45), (O(17), .66), (O(20), .72), (O(22.5), .4), (O(24), .45), (O(29), .4), (O(38), .4), (O(39.5), .6),
               (O(42), .5), (O(62), .4), (O(64), .62), (O(66), .55), (O(68), .7), (O(72), .8), (O(75), .84), (O(78.5), .6), (O(80), .4)]
              + ([(T(c0), .52), (T(c0 + .6 * kc), .60), (O(22), .54)] if kc else [])
-             + ([(T(b0_), .46), (T(b0_ + min(kb, 3) - 1), .42), (T(b0_ + min(kb, 3)), .52)] if kb else [])
+             + ([(T(b0_), .46), (T(b0_ + min(kb - 1, 2)) + .1, .42), (T(b0_ + kb), .52)] if kb else [])
              + ([(T(r0 + kr), .64)] if kr else []))
 
     # the landing: E-flat, open and quiet, left to ring
@@ -635,10 +653,11 @@ def main():
     ap.add_argument("--edl", default=EDL)
     ap.add_argument("--plan", action="store_true", help="print the form and the harmony check, make no sound")
     ap.add_argument("--json", help="with --plan: the form as data")
+    ap.add_argument("--later", action="append", default=[], help="LINE=SECONDS: as if all after that line came so much later")
     ap.add_argument("--bars", action="append", default=[], help="stretch=+N: bars on top of the count")
     ap.add_argument("--out", default=syn.OUT)
     a = ap.parse_args()
-    ck = clock(a.edl)
+    ck = clock(a.edl, {k: float(v) for k, v in (x.split("=") for x in a.later)})
     F = Form(ck, {k: int(v) for k, v in (x.split("=") for x in a.bars)})
     end2 = ck["09.04"][1] - (ck["08.04"][0] - 0.04)
     data = {"edl": os.path.relpath(a.edl, syn.ROOT), "one": {"bars": F.bars, "bar_s": round(F.bar, 5), "bpm": round(240 / F.bar, 2), "landing_s": round(F.end, 3),

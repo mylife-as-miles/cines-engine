@@ -794,15 +794,30 @@ def carry_on(shot):
     return np.load(f)
 
 
+def like_before(shot, before):
+    """The edit gives every shot its own tone (design/edit/tones.json). Where mine goes on inside the move of the one before, its first frames are
+    handed over so that after their own tone they look like that shot after its tone; k says how much of that (1 on the cut, 0 when we are away from it)."""
+    sys.path.insert(0, str(HERE.parent / "tools")); import tone
+    T = tone.table(); A, B = T.get(before), T.get(shot)
+    if not A or not B: return lambda im, k: im
+    A = {a: b for a, b in A.items() if a != "fade"}; B = {a: b for a, b in B.items() if a != "fade"}; lin = lambda a: (np.maximum(a, .7) / 255) ** 2.2
+    def to(im, k):
+        want = lin(tone.apply(im, A, 1.).astype(np.float32)); z = im.astype(np.float32)
+        for _ in range(7): z = 255 * np.clip(lin(z) * (want / lin(tone.apply(np.round(z).astype(np.uint8), B).astype(np.float32))) ** .85, 0, 1) ** (1 / 2.2)
+        return np.clip(im + (z - im) * k + .5, 0, 255).astype(np.uint8)
+    return to
+
+
 def ends(g, dur):
     """The mother .12  took .34  pictures .60  of the call 1.38  and 1.74  shared 2.28  them 2.56  with 2.86  investigators 3.06, then the pause: held."""
-    R = Rooms(g, dur)
+    R = Rooms(g, dur); first = like_before("v2-07-11", "v2-07-10")
     def shot(t, sub):
+        k = 1 - ss(.0, .40, t); over = (lambda im: first(im, k)) if k > 0 else None
         if t < .5 / FPS:
-            try: im = carry_on("v2-07-10"); return dict(img=im if im.shape[:2] == (g.h, g.w) else cv2.resize(im, (g.w, g.h), interpolation=cv2.INTER_AREA))
+            try: im = carry_on("v2-07-10"); return dict(img=im if im.shape[:2] == (g.h, g.w) else cv2.resize(im, (g.w, g.h), interpolation=cv2.INTER_AREA), over=over)
             except Exception as x: print("the next frame of v2-07-10 cannot be drawn, mine is used:", repr(x)[:200], flush=True)
         sub = moments(t, sub, (.04, 4), (.34, 16), (.58, 8), (.64, 5), (.96, 16), (1.02, 5), (1.34, 16), (1.42, 5), (1.76, 16), (2.12, 5), (2.45, 12), (2.92, 16), (3.20, 10), (3.5, 6), (9, 4))
-        return dict(hdr=R.frame(t, sub), finish=dict(glow=.11, vig=.20 * ss(.0, .5, t), exposure=1. + .10 * R.C.flash(t)))
+        return dict(hdr=R.frame(t, sub), finish=dict(glow=.11, vig=.20 * ss(.0, .5, t), exposure=1. + .10 * R.C.flash(t)), over=over)
     return shot
 
 

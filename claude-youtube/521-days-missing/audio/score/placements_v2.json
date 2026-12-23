@@ -1,6 +1,6 @@
 {
  "film": "521 Days Missing",
- "about": "The V2 score (audio/tools/score_v2.py): two pieces, each played straight through. No stop-downs. The one change is the film's one major turn, 'They found her alive' (08.03): the first piece lands there on E-flat and rings out, and the second begins under 08.04. Its last chord falls as the picture goes to black.",
+ "about": "The V2 score (audio/tools/score_v2.py): two pieces, each played straight through. No stop-downs. The one change is the film's one major turn, 'They found her alive' (08.03): the first piece lands there on E-flat and rings out, and the second begins under 08.04. Its last chord falls as the picture goes to black. Both pieces fit themselves to the edit list (run score_v2.py again after a change of timing); the fixed gains keep the level that the author heard on 22 Dec 2026 (-28.5 and -26.0 LUFS over the pieces as first written), however many bars they have.",
  "cues": [
   {
    "id": "V2_one",
@@ -8,7 +8,7 @@
    "file": "audio/score/v2_one.flac",
    "at": "start",
    "to": "08.04+5.5",
-   "lufs": -28.5,
+   "gain_db": -6.8,
    "fade_in": 0.0,
    "fade_out": 1.5,
    "auto": [
@@ -69,7 +69,7 @@
    "file": "audio/score/v2_two.flac",
    "at": "08.04-0.04",
    "to": "end",
-   "lufs": -26.0,
+   "gain_db": -4.8,
    "fade_in": 0,
    "fade_out": 0.6,
    "why": "in A-flat: safe, quiet, not a triumph",

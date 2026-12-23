@@ -329,40 +329,7 @@
     "people talking",
     "rain"
    ],
-   "between": [
-    1950,
-    2150
-   ],
-   "steady": 0.3
-  },
-  {
-   "id": "amb_tree_wind",
-   "kind": "bed",
-   "dur": 22,
-   "seed": 7601,
-   "stage": "real footage: the tree behind the girl's mother (v2-02-11b, d)",
-   "prompt": "a light steady wind moving through the leaves of one big tree in a quiet back yard in daytime, soft leaves rustling, gentle, no birds, no people",
-   "check": "leaves of a tree rustling in a light wind",
-   "alts": [
-    "rain",
-    "waves on a beach",
-    "a crowd clapping"
-   ],
-   "steady": 0.5
-  },
-  {
-   "id": "amb_kitchen_day",
-   "kind": "bed",
-   "dur": 22,
-   "seed": 7701,
-   "stage": "real footage: the other family's kitchen by day (v2-06-07b, c, v2-08-03b)",
-   "prompt": "the quiet room tone of a family kitchen in daytime, a refrigerator humming softly close by, very faint air from an open window, still, nobody talking",
-   "check": "a refrigerator humming in a quiet kitchen",
-   "alts": [
-    "people talking",
-    "rain",
-    "a car engine"
-   ],
+   "between": [1950, 2150],
    "steady": 0.3
   }
  ],
