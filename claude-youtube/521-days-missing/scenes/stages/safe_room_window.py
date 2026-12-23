@@ -1,16 +1,19 @@
-"""safe_room, camera window: the morning after, the film's last picture. The same house by day: a tall window in the painted wall, its curtains
-drawn aside, the first sun on the floor, an open sky over far dry hills. She stands before it with her back to us, in plain clean clothes.
-Nobody else, no name, no letters, no place anybody could know; the one bright picture at the end.
+"""safe_room, camera window: the morning after, the film's last picture, and the answer to girl_room's goodnight: the same girl on a bed before a
+window, her back to us. There it was night and a phone lit her; here it is day, the bed is clean and white, her
+hands are empty, and the light comes from outside: the first sun over the linen, a curtain and the floor, an open sky over far dry hills. Nobody
+else, no name, no letters, no place anybody could know; the one bright picture at the end.
 
-The figure is cast_link's ("teen", "stand"), never re-posed, seen from straight behind (checked in build()); no pane gives her back. A small set of
-its own, built only when this camera is asked for. Every light is in its own light group, balanced in MIX without another render."""
+The bed is the night picture's (safe_room_set.bed), and she sits in it where her shadow sat. The figure is cast_link's ("teen", "sit_floor"),
+never re-posed, seen from behind (checked in build()); no pane gives her back. A small set of its own, built only when this camera is asked for.
+Every light is in its own light group, balanced in MIX without another render."""
 import math
 import os
 
 import bpy  # first
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
+import girl_room_her as gh
 import girl_room_v2 as v2
 import light_layers as ll
 import room_layers as rl
@@ -20,15 +23,17 @@ import setkit as sk
 from basement_room_set import bx, tube
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CODE = rl.mark(HERE, ("safe_room_window.py", "safe_room_mats.py", "room_layers.py", "girl_room_v2.py"))
+CODE = rl.mark(HERE, ("safe_room_window.py", "safe_room_set.py", "safe_room_mats.py", "room_layers.py", "girl_room_v2.py"))
 X0, X1, Y0, TOP = -3.6, 2.7, -8.0, 3.05                            # inner faces; the window's wall stands at y = 0
 WIN = (-0.95, 1.15, 0.34, 2.66)
-HER, TURN = (-0.04, -0.98, 0.0), 181.0
+BED_AT = (-0.40, -1.50)                                            # how far the night picture's bed is moved
+HER, TURN = (0.40 + BED_AT[0], -0.42 + BED_AT[1], st.BED[4] - 0.022), 206.0
 CLOTHES = {"top": "#dfe3e4", "trousers": "#8c93a3", "shoes": "#efece4"}
-SUN = (32.0, 21.0)                                                 # its light travels this far to the right of straight at us, and falls this steeply
-EXPOSURE = -0.35
-CAMERA = dict(loc=(-1.10, -5.90, 1.32), aim=(0.55, 0.0, 0.80), lens=30, focus="focus_window", fstop=5.6, exposure=EXPOSURE, beat="the last picture: the morning")
-MIX = {"sun": (6.2, 3.75, 1.75), "sky": (1.00, 1.25, 1.70), "view": 1.25, "room": (0.95, 0.90, 0.95)}
+SUN = (14.0, 20.0)                                                 # its light travels this far to the right of straight at us, and falls this steeply
+EXPOSURE = 0.0
+CAMERA = dict(loc=(-0.12, -4.75, 1.16), aim=(0.42, 0.0, 1.29), lens=32, focus="focus_window", fstop=5.6,
+              exposure=EXPOSURE, beat="the last picture: the morning")
+MIX = {"sun": (13.0, 8.0, 4.0), "sky": (2.2, 2.4, 2.85), "view": 1.5, "room": (7.6, 6.9, 6.6)}
 G = {}
 
 
@@ -129,6 +134,17 @@ def lights():
     G["room"] = _light("room", "AREA", (-0.6, -6.4, 2.9), 26.0, (0.05, 0.62, -0.78), shape="RECTANGLE", size=4.6, size_y=2.6)
 
 
+def bed():
+    """The night picture's bed, its head under the window."""
+    had = set(bpy.data.objects)
+    st.bed()
+    bpy.context.view_layer.update()                                # (without it the places of things just made are not known yet)
+    for o in [o for o in bpy.data.objects if o not in had]:
+        o.hide_render = o.name.startswith("guard")                 # no rail by day
+        if o.parent is None:
+            o.matrix_world = Matrix.Translation((*BED_AT, 0.0)) @ o.matrix_world
+
+
 def her():
     import cast_link
     sheet = cast_link._sheet()
@@ -136,16 +152,18 @@ def her():
     keep = spec["color"]
     spec["color"] = dict(keep, **CLOTHES)
     try:
-        who = cast_link.place("teen", "stand", loc=HER, turn_deg=TURN)
+        who = cast_link.place("teen", "sit_floor", loc=HER, turn_deg=TURN)
     finally:
         spec["color"] = keep
     for o in who.objects:
         o.visible_glossy = False
-        if any(w in o.name.lower() for w in ("teeth", "eye", "lash", "brow")):
-            o.hide_render = True                                   # (nothing of a face is even loaded)
+        if o in who.phones or any(w in o.name.lower() for w in ("teeth", "eye", "lash", "brow")):
+            o.hide_render = True                                   # (nothing of a face is even loaded; her hands are empty)
     off = cast_link.check_teen(who, CAMERA["loc"])
-    if off < 150:
+    if off < 140:
         raise ValueError(f"the camera is only {off:.0f} degrees off her front")
+    gh.apart(who, [G["room"]])
+    gh.shade(who)
     print(f"SAFE the morning: the camera {off:.0f} degrees off her front", flush=True)
     G["who"] = who
 
@@ -174,7 +192,8 @@ def build(cast=True):
     lights()
     e = bpy.data.objects.new("focus_window", None)
     bpy.context.scene.collection.objects.link(e)
-    e.location = (HER[0], HER[1], 1.2)
+    e.location = (HER[0], HER[1], HER[2] + 0.45)
+    bed()
     if cast:
         her()
     sk.render = render

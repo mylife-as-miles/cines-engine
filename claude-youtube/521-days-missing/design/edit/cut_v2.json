@@ -1109,7 +1109,8 @@
    "see": "Real footage: the real game on a phone in two hands.",
    "hero": false,
    "note": "KSL report, Nov 2026 (shown by KKTV).",
-   "clip": "out/footage/v2-05-08k.mp4"
+   "clip": "out/footage/v2-05-08k.mp4",
+   "in": 0.375
   },
   {
    "id": "v2-05-08b",
@@ -1552,7 +1553,7 @@
    "kind": "clip",
    "see": "Real footage: hands typing at night.",
    "hero": false,
-   "note": "KSL report, Nov 2026.",
+   "note": "KSL's own picture in this place of its report; it does not say whose hands they are.",
    "clip": "out/footage/v2-06-10h.mp4",
    "layers": [
     {"page":"voice","mode":"card","t0":0.0,"hold":true,"in":4.7897,"plan":{"side":"right","x":1150,"maxw":660,"veil":0.8,"lines":[[0,0,[["She",1.02],["only",1.45],["knew",1.63],["the",1.89],["county",2.07]]],[0,0,[["that",2.39],["she",2.6],["was",2.81],["in",2.95],["and",3.17]]],[0,1,[["the",3.31],["city",3.41]]],[0,0,[["that",3.63],["she",3.78],["was",3.97],["in.",4.15]]],[1,0,[["So",4.86],["I",4.97],["started",5.17],["sending",5.41],["her",5.67]]],[1,1,[["photos",6.25]]],[1,0,[["of",6.39],["the",6.83],["pictures",6.97],["of",7.43],["the",7.57],["homes",7.69]]],[1,0,[["off",8.07],["of",8.17],["Zillow",8.37]]],[2,0,[["so",8.96],["that",9.24],["I",9.48],["could",9.79],["be",9.94],["sure",10.05]]],[2,0,[["that",10.29],["she",10.52],["knew",10.79],["where",10.97]]]],"env":"xrusmogWXaXRTSQ//6tz01uSZrsZkghbgTr1212uaIAAAAMim2543230whgUAAAAAAAAAAAAAAAAAAAAJSz145+/xYWVYVDcl78/fi5sPAANTXRL07vvxxx40tvrXOJGOrwzzxutvywxcMHFECCr98630yk233y1141mULLqrpLCAAK3tGAAAEPWxfAABXqfieLz102zvfdl76lOGFp93hZXSbotw0786x41tcYy42zeDBYmjcXcVRQUt684zz577ylfjhdpZlaGAAAAAAABCFGFFFCBAAAAAAOSSQo97Wm++sQBFPpw10579/pBAcJlZPGAZrt1zhhefZVdz14570bLHDu7zg","e0":153}}
@@ -2291,13 +2292,7 @@
  "missing": [
   "v2-02-01b: no frame for girl_room/goodnight",
   "v2-02-03: no frame for girl_room/doorway_night",
-  "v2-03-02: no clip out/photos/v2-03-02.mp4",
-  "v2-05-09: no clip out/screens/v2-05-09g.mp4",
   "v2-06-06s: no frame for basement_room/share",
-  "v2-06-10h: no clip out/footage/v2-06-10h.mp4",
-  "v2-07-05p: no clip out/photos/v2-07-05p.mp4",
-  "v2-08-04u: no clip out/screens/v2-08-04u.mp4",
-  "v2-08-06p: no clip out/photos/v2-08-06p.mp4",
   "v2-09-04r: no frame for basement_room/share",
   "v2-09-05w: no frame for safe_room/window"
  ]

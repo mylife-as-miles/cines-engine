@@ -885,7 +885,8 @@
   "gfx": null,
   "mode": null,
   "move": null,
-  "plan": null
+  "plan": null,
+  "in": 0.375
  },
  "v2-02-11c": {
   "z": 1.37,

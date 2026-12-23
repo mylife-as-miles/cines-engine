@@ -12,6 +12,7 @@ import bpy  # first
 import numpy as np
 from mathutils import Matrix, Vector
 
+import girl_room_her as gh
 import light_layers as ll
 import room_layers as rl
 
@@ -22,7 +23,8 @@ PHONE, FACE = Vector((0.005, -0.305, 0.478)), Vector((-0.06, 0.74, 0.67))
 EYE, AIM, LENS, FSTOP = Vector((-0.155, 0.330, 0.985)), Vector((0.012, -0.262, 0.497)), 50, 3.2
 EXPOSURE = -0.5
 PAPER = (0.90, 0.965, 1.0)                                         # the page's light: a cool paper white
-MIX = {"frame": 0.55, "night": 3.0, "pane": (0.40, 0.95, 2.2), "page": 0.80, "spill": tuple(3.0 * c for c in PAPER), "edge": tuple(1.6 * c for c in PAPER)}
+MIX = {"frame": 0.55, "night": 3.0, "pane": (0.40, 0.95, 2.2), "page": 1.05, "spill": tuple(3.0 * c for c in PAPER), "edge": tuple(1.6 * c for c in PAPER)}
+IN_ORANGE = {k: tuple(g * c for c in (1.0, 0.26, 0.022)) for k, g in (("page", 0.75), ("spill", 5.0), ("edge", 3.4))}         # the signal: her page still, its light the film's
 G = {}
 
 
@@ -147,6 +149,8 @@ def build(who, turn, light, linked, aim):
         G["edge"].append(q)
     for q in [*G["spill"], *G["edge"]]:
         q.visible_glossy = q.visible_volume_scatter = False
+    gh.apart(who, [G["page"], a])                                  # straight before her hair, it drew pale limbs into it: `edge` lights it instead
+    G["skin"] = hands_only(who, turn)
     faceless(who, world(turn, EYE))
 
 
@@ -174,9 +178,46 @@ def faceless(who, eye):
     print(f"BASEMENT share: {seen} of about 200 points of her face can be seen", flush=True)
 
 
+def hands_only(who, turn):
+    """Of her skin only the hands take light in this picture: everything above them is given a black that throws nothing back, so that what
+    shows between two locks of hair is dark, not a face or a neck. Returns (the body, its face list as it was, and as it is here)."""
+    b = next(o for o in who.objects if "body" in o.name.lower())
+    masks = [m for m in b.modifiers if m.type == "MASK"]
+    for m in masks:
+        m.show_viewport = False
+    bpy.context.view_layer.update()
+    e = b.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    p = np.empty(len(e.data.vertices) * 3, np.float32)
+    e.data.attributes["position"].data.foreach_get("vector", p)
+    for m in masks:
+        m.show_viewport = True
+    if len(e.data.vertices) != len(b.data.vertices):
+        raise ValueError("share: her body's points do not match its mesh")
+    m = np.array(Matrix.Rotation(math.radians(-turn), 4, "Z") @ e.matrix_world)
+    p = p.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+    hand = (p[:, 2] < 0.515) & (p[:, 1] < -0.03) & (np.abs(p[:, 0] - 0.06) < 0.24)
+    n = len(b.data.polygons)
+    start, was = np.empty(n, np.int32), np.empty(n, np.int32)
+    b.data.polygons.foreach_get("loop_start", start)
+    b.data.polygons.foreach_get("material_index", was)
+    v = np.empty(len(b.data.loops), np.int32)
+    b.data.loops.foreach_get("vertex_index", v)
+    black = bpy.data.materials.new("share no light")
+    black.use_nodes = True
+    k = black.node_tree.nodes["Principled BSDF"].inputs
+    k["Base Color"].default_value, k["Roughness"].default_value, k["Specular IOR Level"].default_value = (0, 0, 0, 1), 1.0, 0.0
+    b.data.materials.append(black)
+    now = np.where(hand[v[start]], was, len(b.data.materials) - 1).astype(np.int32)
+    print(f"BASEMENT share: {int((now == was).sum())} of {n} faces of her skin take light (her hands)", flush=True)
+    return b, was, now
+
+
 def show(on):
     if not G:
         return
+    b, was, now = G["skin"]
+    b.data.polygons.foreach_set("material_index", now if on else was)
+    b.data.update()
     G["phone"].matrix_world = G["now"] if on else G["was"]
     G["page"].hide_render = not on
     for q in [*G["spill"], *G["edge"]]:
@@ -187,7 +228,7 @@ def show(on):
 def render(state, frame, night, pane, out, samples, res, exposure, noise_threshold=0.03):
     rl.groups(dict(frame=[frame], night=night, pane=[pane], page=[G["page"]], spill=G["spill"], edge=G["edge"]))
     lay = rl.layers("share", CODE, samples, res, exposure, noise_threshold, bounces=8)
-    gains = dict(MIX) if state == "on" else {k: MIX[k] for k in ("frame", "night", "pane")}
+    gains = {**MIX, **({} if state == "on" else IN_ORANGE if state == "signal" else dict.fromkeys(("page", "spill", "edge"), 0.0))}
     d = ll.view(rl.mix(lay, gains, air=((12, 0.05), (45, 0.05), (150, 0.05))), exposure)
     ll.write_png(out, d)
     rl.report(out, d, f" (page {state})")

@@ -75,7 +75,7 @@ CAMERAS["wide_night"] = dict(CAMERAS["wide_dusk"], time="night")
 CAMERAS["wide_night_off"] = dict(CAMERAS["wide_dusk"], time="night", packed=True)      # a year on: as she left it, the bed made
 # she is in the room (girl_room_her.py), always from behind. The evening of the last text: from the door's own opening, close behind her, and
 # doorway_night: the frame of doorway_dawn_packed as the mother would have seen it the evening before. _off: the same render, her phone dark
-CAMERAS["goodnight"] = dict(loc=(2.52, -0.02, 1.56), aim=(2.01, 2.24, 0.99), lens=35, focus="fx_her", fstop=3.2, door=88.0, time="night", packed=False, her=True)
+CAMERAS["goodnight"] = dict(loc=(2.50, -0.02, 1.42), aim=(1.97, 2.24, 0.98), lens=35, focus="fx_her", fstop=3.2, door=88.0, time="night", packed=False, her=True)
 CAMERAS["goodnight_off"] = dict(CAMERAS["goodnight"], plate="goodnight")
 CAMERAS["doorway_night"] = dict(CAMERAS["doorway_dawn_packed"], time="night", packed=False, her=True, chair_in=True)
 CAMERAS["doorway_night_off"] = dict(CAMERAS["doorway_night"], plate="doorway_night")
@@ -124,7 +124,7 @@ MIX = {
 }
 for _k in ("goodnight", "doorway_night"):
     MIX[_k + "_off"] = MIX[_k]
-SIGNAL = {"goodnight": {"phone": 6.0}, "doorway_night": {"phone": 6.0}}        # her phone's light, laid on in the film's orange
+SIGNAL = {"goodnight": {"phone": 9.0}, "doorway_night": {"phone": 9.0}}        # her phone's light, laid on in the film's orange
 SOURCES = [os.path.join(HERE, f"girl_room{n}.py") for n in ("", "_set", "_mats", "_props", "_v2", "_color", "_quilt", "_night")]
 HERS = {n for n, c in CAMERAS.items() if c.get("her")}
 HAZE = 0.0          # 0.004 filled the room in the colour previews: about 1 % of its light, and a third of the render time
@@ -236,6 +236,9 @@ def with_her(cfg, name):
     bpy.data.objects["night_cover"].hide_render = True
     if cfg.get("chair_in"):
         bpy.data.objects["dresser_drawer1"].location.x = 0.0
+        for o in S["by_day"]:                                      # the next morning's picture of this frame has the string of lights
+            if o.name.startswith("fairy"):
+                o.hide_render = False
     bpy.context.view_layer.update()
     ch = bpy.data.objects["chair"]
     for o in S["night"]:
@@ -419,7 +422,9 @@ def her(asked_for):
         for o in S["her"] if light != "wash" else [quilt]:
             if rc is not None and o.type in ("MESH", "CURVES") and o.name not in rc.objects:
                 rc.objects.link(o)
-    bpy.data.objects["fx_her"].location = gh.G["who"].root.matrix_world.translation + Vector((0.0, 0.0, 0.45))
+    gh.apart(gh.G["who"], [st.LIGHTS[n] for n in ("dusk_window", "bedsun", "beam", "wash", "room_fill", "lamp_spot", "lamp_bounce", "lamp_glow")])
+    gh.shade(gh.G["who"])
+    bpy.data.objects["fx_her"].location = gh.G["at"] + Vector((0.0, 0.0, 0.45))
 
 
 def frame_metadata(name, scene, resolution):

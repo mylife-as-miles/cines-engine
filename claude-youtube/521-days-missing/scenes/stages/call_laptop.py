@@ -19,7 +19,7 @@ import setkit as sk  # noqa: E402
 import call_room as cr  # noqa: E402
 
 EXPOSURE = cr.EXPOSURE
-CAMERAS = {"laptop": dict(cr.CAMERAS["over"], lens=74, aim=(-0.030, -0.72, 0.885), fstop=3.5, beat="v2-08-04")}
+CAMERAS = {"laptop": dict(cr.CAMERAS["over"], lens=84, aim=(-0.062, -0.72, 0.888), fstop=3.5, beat="v2-08-04")}
 
 
 def build(cast=True):

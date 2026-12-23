@@ -1,6 +1,6 @@
 """Moving shots of the FBI's two photographs on our desk, and of real news pictures on our screens, each from ONE render.
 
-The renders (light layers, kept outside Git) come from scenes/stages/evidence_photos.py, gamer_screen.py and call_room.py; this
+The renders (light layers, kept outside Git) come from scenes/stages/evidence_photos.py, gamer_screen.py and call_laptop.py; this
 program moves a camera over them, changes the light, lays the news picture into the screen, develops every frame through the film's
 own tone curve (scenes/agx_table.py) and print (scenes/shoot.py GRADE, fresh grain), and writes a finished 1920x1080, 24 fps clip.
 
@@ -254,8 +254,8 @@ def p1(a, curve):
     n = a.frames or 120
     # aim x, aim y, width, elevation, yaw, roll
     mid = (c1 + c2) / 2
-    keys = {0: (c1[0] - 0.011, c1[1] + 0.0006, 0.246, 74.0, -4.5, 0.0), 58: (c1[0] - 0.007, c1[1] + 0.0012, 0.222, 76.0, -2.5, 0.0),
-            89: (c2[0] + 0.002, c2[1] + 0.0008, 0.226, 76.0, 2.5, 0.0), 117: (mid[0], mid[1] - 0.0005, 0.314, 79.0, 0.5, 0.0),
+    keys = {0: (c1[0] - 0.011, c1[1] + 0.0006, 0.246, 74.0, -2.8, 0.0), 58: (c1[0] - 0.007, c1[1] + 0.0012, 0.222, 76.0, -1.2, 0.0),
+            89: (c2[0] - 0.0195, c2[1] + 0.0008, 0.222, 76.0, 0.8, 0.0), 117: (mid[0], mid[1] - 0.0005, 0.314, 79.0, 0.5, 0.0),
             max(150, n): (mid[0], mid[1] - 0.0005, 0.320, 79.5, 0.3, 0.0)}
     way = path(keys, n, 2.6)
     both = np.concatenate([L["lamp"], L["room"]], axis=2)
@@ -276,7 +276,7 @@ def p1(a, curve):
         clip.add(curve(s[..., :3] * np.float32(lamp * P1_LAMP) + s[..., 3:] * np.array(P1_ROOM, np.float32), note["exposure"]))
 
 
-P1_LAMP, P1_ROOM = 1.0, (0.50, 0.42, 0.34)             # the night: weak, and less blue than the set's own, so that no face goes blue
+P1_LAMP, P1_ROOM = 0.90, (0.50, 0.42, 0.34)             # the night: weak, and less blue than the set's own, so that no face goes blue
 
 
 def p3(a, curve):
@@ -303,8 +303,8 @@ def p4(a, curve):
     z = note["top"] + 0.0020
     plate = plate_map(note, z)
     n = a.frames or 78
-    lin = L["lamp"] * np.float32(1.0) + L["room"] * np.float32(1.0)
-    way = path({-30: (pr[0, 3] - 0.018, pr[1, 3] - 0.002, 0.292, 73.5, -1.5), n + 30: (pr[0, 3] - 0.009, pr[1, 3] + 0.001, 0.240, 76.5, 1.0)}, n, 2.0)
+    lin = L["lamp"] * np.float32(0.62) + L["room"] * np.float32(1.0)
+    way = path({-30: (pr[0, 3] - 0.018, pr[1, 3] - 0.004, 0.286, 73.5, -1.5), n + 30: (pr[0, 3] - 0.010, pr[1, 3] - 0.001, 0.224, 76.5, 1.0)}, n, 2.0)
     linear = lambda f: way(-30 + (n + 60) * _even((f + 30) / (n + 60)))                          # noqa: E731
     for f in frames(n):
         x = linear(f)
@@ -399,7 +399,7 @@ def s2(a, curve):
     h, w = L["lap_face"].shape[:2]
     pins = np.array(note["pins"]) * [w, h]
     pic = news(a.news, [114.0], (0.1594, 0.0, 0.6226, 1.0))[0]
-    page = np.full((900, 1440, 3), (0.055, 0.057, 0.065), np.float32)
+    page = np.full((900, 1440, 3), (0.095, 0.100, 0.115), np.float32)
     ph, pw = pic.shape[:2]
     k = 900 / ph
     big = cv2.resize(pic, (int(pw * k), 900), interpolation=cv2.INTER_CUBIC)
@@ -418,11 +418,11 @@ def s2(a, curve):
         lin = r[..., :3]
         lin = lin * np.float32(0.91) + soft_glow(lin, ((14, 0.05), (60, 0.04)))
         q = np.linalg.inv(m) @ np.concatenate([pins, np.ones((4, 1))], axis=1).T
-        clip.add(on_screen(curve(lin, note["exposure"]), page, (q[:2] / q[2]).T, r[..., 3] / top, gain=0.96))
+        clip.add(on_screen(curve(lin, note["exposure"] + 0.3), page, (q[:2] / q[2]).T, r[..., 3] / top, gain=0.96))
 
 
-S2_MIX = dict(street=0.8, street_people=0.05, window=2.2, down=1.1, pend=1.0, hall=7.5, slash=1.0, key=1.0, rim=1.7, room=6.3)
-S2_SCREEN = (0.20, 0.27, 0.42)
+S2_MIX = dict(street=1.8, street_people=0.05, window=5.0, down=0.85, pend=1.0, hall=6.5, slash=1.0, key=1.0, rim=1.7, room=5.0)
+S2_SCREEN = (0.34, 0.42, 0.60)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

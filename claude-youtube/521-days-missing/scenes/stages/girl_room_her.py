@@ -21,11 +21,11 @@ import girl_room_set as st
 from girl_room_quilt import _s, fractal, noise
 
 # where she sits (x, y; the height is the quilt's), and how she is turned (180: square to the window)
-PLACE = {"goodnight": dict(at=(2.14, 2.30), turn=160.0), "doorway_night": dict(at=(2.14, 2.30), turn=172.0)}
+# Turned this far to the desk she shows the side her hair falls on: from her other shoulder she looks short-haired.
+PLACE = {"goodnight": dict(at=(2.14, 2.30), turn=214.0), "doorway_night": dict(at=(2.14, 2.30), turn=214.0)}
 SINK = 0.040                                                       # how far the bed gives under her
-# the phone, a thing of its own, a hand's breadth further out than her pose has it: from behind, its lit face shows past her shoulder and her
-# fingers have its lower end. In her own frame (she faces -Y): the middle of its display, the way it faces
-PHONE = {"goodnight": ((0.000, -0.315, 0.497), (-0.08, 0.76, 0.64))}
+# a view whose phone is not where her pose has it (none now): the middle of its display and the way it faces, in her own frame (she faces -Y)
+PHONE = {}
 # the same clothes as in the cellar in other colours (the yarn's; seventeen months lie between the two)
 CLOTHES = {"top": "#e6cb94", "trousers": "#6d4a80", "shoes": "#e6ddcd"}
 G = {}
@@ -41,6 +41,7 @@ def place(view, z):
     try:
         p = PLACE[view]
         who = cast_link.place("teen", "sit_floor", loc=(*p["at"], z), turn_deg=p["turn"])
+        G["at"] = Vector((*p["at"], z))                            # (her file's own root is not at her feet)
     finally:
         spec["color"] = keep
     G["held"] = who.screen_world()[0]                              # where the pose holds it: her hands
@@ -61,7 +62,7 @@ def take_out(who, turn, at, face):
     n, f = (r @ Vector(face)).normalized(), r @ Vector((0.0, -1.0, 0.0))
     up = (f - n * f.dot(n)).normalized()
     m = Matrix((up.cross(n).normalized(), n, up)).transposed().to_4x4()
-    m.translation = who.root.matrix_world.translation + r @ Vector(at) - n * (min(ph.dimensions) / 2)
+    m.translation = G["at"] + r @ Vector(at) - n * (min(ph.dimensions) / 2)
     mid, size = sum((Vector(v) for v in ph.bound_box), Vector()) / 8, ph.matrix_world.to_scale()
     ph.matrix_world = m @ Matrix.Diagonal((*size, 1.0)) @ Matrix.Translation(-mid)
     bpy.context.view_layer.update()
@@ -135,7 +136,7 @@ def nest(who, src):
         high = np.where(high < 0, near, high)
     high = np.where(high < 0, 0.60, high)
     f = who.front()
-    at = who.root.matrix_world.translation
+    at = G["at"]
     hers = points([o for o in who.objects if o.type == "MESH" and any(k in o.name for k in ("trousers", "hoodie", "shoes"))])
     ahead = (hers[:, 0] - at.x) * f.x + (hers[:, 1] - at.y) * f.y
     # under her: down to her underside, and the bed gives round it
@@ -187,6 +188,45 @@ def _lamp(name, kind, loc, watts, on=None, aim=None, **kw):
             c.objects.link(o)
         ob.light_linking.receiver_collection = c
     return ob
+
+
+def shade(who):
+    """Her head, neck and body in the colour of her hair, without a shine; only her hands and forearms keep their skin. What shows between two
+    locks of hair is then more hair, not a cheek or a neck."""
+    b = next(o for o in who.objects if "body" in o.name.lower())
+    arm = np.array([any(k in g.name for k in ("lowerarm", "hand", "pinky", "ring", "middle", "index", "thumb", "wrist")) for g in b.vertex_groups])
+    n = len(b.data.vertices)
+    keep = np.zeros(n, bool)
+    for v in b.data.vertices:
+        if v.groups:
+            keep[v.index] = sum(g.weight for g in v.groups if arm[g.group]) > 0.5
+    start, loops = np.empty(len(b.data.polygons), np.int32), np.empty(len(b.data.loops), np.int32)
+    b.data.polygons.foreach_get("loop_start", start)
+    b.data.loops.foreach_get("vertex_index", loops)
+    was = np.empty(len(start), np.int32)
+    b.data.polygons.foreach_get("material_index", was)
+    m = bpy.data.materials.new("more hair")
+    m.use_nodes = True
+    k = m.node_tree.nodes["Principled BSDF"].inputs
+    k["Base Color"].default_value, k["Roughness"].default_value, k["Specular IOR Level"].default_value = (0.018, 0.010, 0.007, 1.0), 1.0, 0.0
+    b.data.materials.append(m)
+    b.data.polygons.foreach_set("material_index", np.where(keep[loops[start]], was, len(b.data.materials) - 1).astype(np.int32))
+    b.data.update()
+    print(f"HER {int(keep.sum())} of {n} points of her skin are hands and forearms, the rest is as dark as her hair", flush=True)
+
+
+def apart(who, lamps):
+    """These lamps pass her hair by. It lies over the hood like over a shelf: light from in front and above draws a pale band across it there,
+    and the long hair then reads as a short cut over a collar. `her` and `phone` light it instead."""
+    for la in lamps:
+        c = la.light_linking.receiver_collection
+        if c is None:
+            c = bpy.data.collections.new(la.name + " but her hair")
+            la.light_linking.receiver_collection = c
+        for o in (o for o in who.objects if o.type == "CURVES" or "scalp" in o.name):
+            if o.name not in c.objects:
+                c.objects.link(o)
+            c.collection_objects[list(c.objects).index(o)].light_linking.link_state = "EXCLUDE"
 
 
 def lights(who, quilt, pillows):

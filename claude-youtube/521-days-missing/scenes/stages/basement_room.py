@@ -122,8 +122,8 @@ CAMERAS = {
     "wall": dict(loc=(-0.35, 1.0, 0.85), aim=(-2.55, -1.45, 0.92), lens=22.5, focus="focus_wall", fstop=5.6, beat="03.04"),
 }
 
-for _k in ("on", "off"):                             # basement_room_share.py: over her shoulder, the page in her hand
-    CAMERAS["share" if _k == "on" else "share_off"] = dict(sh.camera(TURN), share=_k, beat="06.04: the page, " + ("lit" if _k == "on" else "dark"))
+for _k, _w in (("on", "lit"), ("off", "dark"), ("signal", "in the film's orange (09.03)")):    # basement_room_share.py: over her shoulder, the page in her hand
+    CAMERAS["share" if _k == "on" else "share_" + _k] = dict(sh.camera(TURN), share=_k, beat="06.04: the page, " + _w)
 for _k in ni.COLOR:
     CAMERAS[f"play_night_s_{_k}"] = dict(CAMERAS["play_night"], night=_k, beat=f"01.02: the same, and the phone's light in {_k}")
 
@@ -149,7 +149,7 @@ LIGHT["play_night"] = dict(moon=(30.0, 38.0), sun=0.0, glow=30.0, spill=10.0, sp
                            show=("crate", "teen"))
 for _k in ni.COLOR:
     LIGHT[f"play_night_s_{_k}"] = LIGHT["play_night"]
-LIGHT["share"] = LIGHT["share_off"] = LIGHT["play_night"]
+LIGHT["share"] = LIGHT["share_off"] = LIGHT["share_signal"] = LIGHT["play_night"]
 LOW_SCREEN = (0.35, 0.30)                        # there the lit display as a lamp, and its halo (W), white: laid on in the signal's orange
 SCREEN_ON = 1.5                                  # the lit display's emission: always neutral white (the compositor multiplies it by the status page)
 SPILL = {"on": (0.30, (0.93, 0.97, 1.0)), "signal": (0.85, AMBER)}        # the light it throws on the wool (W, colour)
