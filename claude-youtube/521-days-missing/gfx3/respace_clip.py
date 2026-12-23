@@ -5,6 +5,8 @@ import copy, json, subprocess, sys; from pathlib import Path; from types import 
 import cv2, numpy as np
 import layers as Y, shots_page as SP
 W, H = 1920, 1080; LIT = ("v2-06-05",)
+# in the storm and in the dive only the page in front has words one reads; there they take their places while it is still swinging in
+FRONT = {"v2-04-08": lambda n: Y.ss(SP.word("v2-04-08", "04.05", "read") - .42, SP.word("v2-04-08", "04.05", "read") - .06, n / 24), "v2-04-09": lambda n: 1.}
 
 
 def stage(shot):
@@ -13,7 +15,7 @@ def stage(shot):
     def card(cid):
         c = old["cards"][cid]; r = [SP.mask_rect(i, old) for i in c["items"] if i.get("mask") == "N"]; h = [SP.mask_rect(i, old) for i in c["items"] if i.get("mask") == "N" and i["st"] == "head"]
         return dict(size=(old["CW"], c["h"]), hero=h[0] if h else None, name=r[0], items=c["items"], photo=c["photo"] or (0, 0, 0, 0), bars=r, date=c["date"], dateAt=c["dateAt"])
-    f = SP.SHOTS[shot](SimpleNamespace(card=card, L=old, g=SimpleNamespace(w=W, h=H)), shot, dur); scene = next(c.cell_contents for c in f.__closure__ if getattr(c.cell_contents, "__name__", "") == "scene"); return scene, old, new, d["frames"]
+    f = SP.SHOTS[shot](SimpleNamespace(card=card, L=old, g=SimpleNamespace(w=W, h=H), closeup=lambda *a, **k: None), shot, dur); scene = next(c.cell_contents for c in f.__closure__ if getattr(c.cell_contents, "__name__", "") == "scene"); return scene, old, new, d["frames"]
 
 
 def lines(old, new, cid):
@@ -33,10 +35,11 @@ def light(im, k):
     k = int(k) | 1; b = cv2.morphologyEx(im, cv2.MORPH_CLOSE, np.ones((k, 1), np.uint8), borderType=cv2.BORDER_REPLICATE); return cv2.GaussianBlur(b.astype(np.float32) + 1.5, (0, 0), 5)
 
 
-def slide(im, S, old, new, lit=False):
+def slide(im, S, old, new, lit=False, front=None):
     out = im.copy(); cam = S["cam"]; m = cam.mat(W / H)
-    for sh in S["sheets"]:
-        cid = sh["card"]; M = np.asarray(sh["M"], float); R = lines(old, new, cid); y0, y1 = R[0][0] - 42, R[-1][0] + 24; x1 = max(r[1][-1] for r in R) + 4; x1 = min(x1, old["CW"] - 2)
+    if front is not None and front <= 0: return out
+    for sh in S["sheets"] if front is None else S["sheets"][-1:]:
+        cid = sh["card"]; M = np.asarray(sh["M"], float); R = [(y, k, d * (1. if front is None else front)) for y, k, d in lines(old, new, cid)]; y0, y1 = R[0][0] - 42, R[-1][0] + 24; x1 = max(r[1][-1] for r in R) + 4; x1 = min(x1, old["CW"] - 2)
         q = np.array([(0., y0), (x1, y0), (x1, y1), (0., y1)], np.float32); X = np.c_[q[:, 0], -q[:, 1], np.zeros(4), np.ones(4)] @ M.T @ m.T
         if (X[:, 3] < 1).any(): continue
         p = np.c_[(X[:, 0] / X[:, 3] * .5 + .5) * W, (.5 - X[:, 1] / X[:, 3] * .5) * H].astype(np.float32); a, b = np.floor(p.min(0)).astype(int), np.ceil(p.max(0)).astype(int); a, b = np.maximum(a, 0), np.minimum(b, (W, H))
@@ -62,8 +65,8 @@ if __name__ == "__main__":
         i = sys.argv.index("--still"); want = [int(v) for v in sys.argv[i + 1].split(",")]; o = []
         for n, im in Y.frames(src):
             if n not in want: continue
-            S = scene(n / 24); q = slide(im, S, old, new, shot in LIT); b = im.copy()
-            for sh in S["sheets"]:                                        # where the old words are expected, to see that camera and page are met
+            S = scene(n / 24); q = slide(im, S, old, new, shot in LIT, FRONT[shot](n) if shot in FRONT else None); b = im.copy()
+            for sh in S["sheets"] if shot not in FRONT else S["sheets"][-1:]:      # where the old words are expected, to see that camera and page are met
                 for it in old["cards"][sh["card"]]["items"]:
                     if it["st"] != "head": continue
                     c = np.array([(it["x"], it["y"] + 2), (it["x"] + it["w"], it["y"] + 2)]); X = np.c_[c[:, 0], -c[:, 1], np.zeros(2), np.ones(2)] @ np.asarray(sh["M"], float).T @ S["cam"].mat(W / H).T
@@ -72,5 +75,5 @@ if __name__ == "__main__":
         cv2.imwrite(sys.argv[i + 2], np.vstack(o)[..., ::-1], [1, 92]); sys.exit()
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "24", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "11", "-preset", "fast",
                            "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", sys.argv[3]], stdin=subprocess.PIPE)
-    for n, im in Y.frames(src): ff.stdin.write(slide(im, scene(n / 24), old, new, shot in LIT).tobytes())
+    for n, im in Y.frames(src): ff.stdin.write(slide(im, scene(n / 24), old, new, shot in LIT, FRONT[shot](n) if shot in FRONT else None).tobytes())
     ff.stdin.close(); sys.exit(ff.wait())
