@@ -326,6 +326,9 @@
     },
     "v2-06-07c": {
      "veil": 0.7
+    },
+    "v2-06-08": {
+     "off": true
     }
    },
    "set": {
@@ -1104,13 +1107,13 @@
      "veil": 0.7
     },
     "v2-06-10h": {
-     "veil": 0.8
-    },
-    "v2-06-10m": {
-     "veil": 0.8
+     "veil": 0.6
     },
     "v2-06-10s": {
      "veil": 0.7
+    },
+    "v2-06-10n": {
+     "veil": 0.5
     }
    },
    "words": [
@@ -1459,7 +1462,10 @@
      "veil": 0.8
     },
     "v2-08-05": {
-     "veil": 0.7
+     "off": true
+    },
+    "v2-08-04": {
+     "off": true
     }
    },
    "words": [
@@ -1575,7 +1581,7 @@
    "x": 140,
    "maxw": 720,
    "pages": [
-    "I just saw / a little girl / *reaching out* / a hand / asking for help",
+    "I just saw / a little girl / *reaching* / *out a hand* / asking for help",
     "and I couldn't turn / *my back* / on that."
    ],
    "shots": {

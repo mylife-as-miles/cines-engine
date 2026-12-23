@@ -44,7 +44,8 @@
    "poses": {
     "stand": "relaxed",
     "sit_edge": "sitting",
-    "sit_floor": "sitting"
+    "sit_floor": "sitting",
+    "sit_bed": "relaxed"
    },
    "blender": {
     "trousers": {

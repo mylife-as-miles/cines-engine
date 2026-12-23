@@ -23,8 +23,8 @@ PHONE, FACE = Vector((0.005, -0.305, 0.478)), Vector((-0.06, 0.74, 0.67))
 EYE, AIM, LENS, FSTOP = Vector((-0.155, 0.330, 0.985)), Vector((0.012, -0.262, 0.497)), 50, 3.2
 EXPOSURE = -0.5
 PAPER = (0.90, 0.965, 1.0)                                         # the page's light: a cool paper white
-MIX = {"frame": 0.55, "night": 3.0, "pane": (0.40, 0.95, 2.2), "page": 1.05, "spill": tuple(3.0 * c for c in PAPER), "edge": tuple(1.6 * c for c in PAPER)}
-IN_ORANGE = {k: tuple(g * c for c in (1.0, 0.26, 0.022)) for k, g in (("page", 0.75), ("spill", 5.0), ("edge", 3.4))}         # the signal: her page still, its light the film's
+MIX = {"frame": 0.55, "night": 3.0, "pane": (0.40, 0.95, 2.2), "page": 1.05, "spill": tuple(3.0 * c for c in PAPER), "edge": tuple(2.4 * c for c in PAPER)}
+IN_ORANGE = {k: tuple(g * c for c in (1.0, 0.215, 0.017)) for k, g in (("page", 0.72), ("spill", 5.0), ("edge", 4.5))}         # the signal: her page still, its light the film's
 G = {}
 
 

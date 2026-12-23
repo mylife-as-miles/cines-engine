@@ -1,14 +1,15 @@
 """girl_room with her in it, for the lines that speak of her: goodnight and doorway_night, each with a state _off (the same render, her phone
-dark). The evening she writes to her mother: she sits on her bed in the quilt, her back to us, the phone in both hands.
+dark). The evening she writes to her mother: she sits on the edge of her bed, on the quilt, her back to us, the phone in both hands over her lap.
 
-The figure is cast_link's ("teen", "sit_floor"), never re-posed, seen from behind only (checked in build()). No ray that a pane or a lamp's
+The figure is cast_link's ("teen", "sit_bed"), never re-posed, seen from behind only (checked in build()). (Until 23 Dec she was the cellar's
+("teen", "sit_floor") set on the bed: knees drawn up, head deep over a phone between them. On a bed, from behind, that read as a broken figure.) No ray that a pane or a lamp's
 paint throws back finds her, so the night window shows no face. Nothing here is a record of what anyone wore or where anyone sat.
 
 girl_room builds this over its own night (girl_room_night.py) when one of the four cameras is asked for, and shows it for them alone:
 
-  the quilt   night_cover once more, pressed down where she sits, pushed up into folds round her, heaped over her feet
+  the quilt   night_cover once more, pressed down where she sits and under her thighs at the bed's edge, pushed up into folds round her
   her lamp    what the desk lamp throws on her, the quilt and the pillows (its cone ends on the desk)
-  her phone   its light in a light group of its own: over her hands and knees, the edge of her hair and sleeves, the quilt before her
+  her phone   its light in a light group of its own: over her hands and lap, the edge of her hair and sleeves, the quilt beside her
 """
 import math
 
@@ -20,9 +21,10 @@ import girl_room_night as gn
 import girl_room_set as st
 from girl_room_quilt import _s, fractal, noise
 
-# where she sits (x, y; the height is the quilt's), and how she is turned (180: square to the window)
-# Turned this far to the desk she shows the side her hair falls on: from her other shoulder she looks short-haired.
-PLACE = {"goodnight": dict(at=(2.14, 2.30), turn=214.0), "doorway_night": dict(at=(2.14, 2.30), turn=214.0)}
+# where she sits: on the bed's left edge (the desk's side), her feet down before it; how far along the bed, and how she is turned (270: square
+# to the desk wall; a little less, and both cameras at the door stay well behind her)
+PLACE = {"goodnight": dict(y=2.15, turn=238.0), "doorway_night": dict(y=2.15, turn=238.0)}
+EDGE = st.MATTRESS["x0"] - 0.012                                   # the quilt's face on that side: the front of her seat ends here
 SINK = 0.040                                                       # how far the bed gives under her
 # a view whose phone is not where her pose has it (none now): the middle of its display and the way it faces, in her own frame (she faces -Y)
 PHONE = {}
@@ -32,7 +34,8 @@ G = {}
 
 
 # ---------------------------------------------------------------- her
-def place(view, z):
+def place(view, top):
+    """`top`: the quilt's height where she sits."""
     import cast_link
     sheet = cast_link._sheet()
     spec = sheet.SPEC["teen"]
@@ -40,8 +43,17 @@ def place(view, z):
     spec["color"] = dict(keep, **CLOTHES)
     try:
         p = PLACE[view]
-        who = cast_link.place("teen", "sit_floor", loc=(*p["at"], z), turn_deg=p["turn"])
-        G["at"] = Vector((*p["at"], z))                            # (her file's own root is not at her feet)
+        who = cast_link.place("teen", "sit_bed", loc=(0.0, 0.0, 0.0), turn_deg=p["turn"])
+        lo, hi = who.furniture["prop_teen_seat"]                   # the seat her clothes were draped on, in her own frame (she faces -Y)
+        f = who.front()
+        seat = top - SINK
+        move = Matrix.Translation((EDGE + f.x * lo[1], p["y"], seat - hi[2]))      # its front edge on the bed's, its top on the quilt
+        for o in who.objects:
+            if o.parent is None:
+                o.matrix_world = move @ o.matrix_world
+        bpy.context.view_layer.update()
+        G["at"] = Vector((EDGE + f.x * lo[1], p["y"], seat))       # under her, at the height she sits at
+        print(f"HER seat {hi[2]:.3f} m over her soles, its front {-lo[1]:.3f} m before her; she sits at {tuple(round(v, 3) for v in G['at'])}, her soles {seat - hi[2]:.3f} m over the floor", flush=True)
     finally:
         spec["color"] = keep
     G["held"] = who.screen_world()[0]                              # where the pose holds it: her hands
@@ -49,8 +61,8 @@ def place(view, z):
         take_out(who, p["turn"], *PHONE[view])
     for o in who.objects:
         o.visible_glossy = False                                   # no pane, no paint, no glass gives her back
-        if any(w in o.name.lower() for w in ("teeth", "eye", "lash", "brow", "shoes")):
-            o.hide_render = True                                   # (nothing of a face is even loaded; her feet are in the quilt)
+        if any(w in o.name.lower() for w in ("teeth", "eye", "lash", "brow")):
+            o.hide_render = True                                   # (nothing of a face is even loaded)
             o["never"] = True
     return who
 
@@ -123,7 +135,8 @@ def _at(a, x, y):
 
 
 def nest(who, src):
-    """The quilt with her in it: a copy of `src` pressed down under her, drawn into folds about her and heaped over her feet."""
+    """The quilt with her on it: a copy of `src` pressed down under her seat and thighs, drawn into folds about her. (Her shins and feet hang before
+    the bed: they press nothing, and nothing is heaped over them.)"""
     ob = gn._plain(src, "her_cover", None, levels=1)
     p = gn._points(ob)
     m = np.array(ob.matrix_world)
@@ -140,12 +153,12 @@ def nest(who, src):
     hers = points([o for o in who.objects if o.type == "MESH" and any(k in o.name for k in ("trousers", "hoodie", "shoes"))])
     ahead = (hers[:, 0] - at.x) * f.x + (hers[:, 1] - at.y) * f.y
     # under her: down to her underside, and the bed gives round it
-    under = _bin(hers, np.minimum, 9.0)
+    under = _bin(hers[hers[:, 2] > at.z - 0.05], np.minimum, 9.0)
     under = -_reach(-under, 0.015, lambda a, d: a, -9.0)
     deep = np.clip(high - (under - 0.004), 0.0, 0.12)
     deep = np.maximum(deep, _reach(deep, 0.16, lambda a, d: a * math.exp(-(d / 0.075) ** 2), 0.0))
     # over her feet: a heap that takes their shape and dies away round them
-    foot = hers[(ahead > 0.40) & (hers[:, 2] - at.z < 0.155)]
+    foot = hers[:0]
     over = _bin(foot, np.maximum, -1.0)
     heap = _reach(over, 0.17, lambda a, d: np.where(a > 0, a + 0.014 - 0.75 * max(0.0, d - 0.02) - 1.4 * max(0.0, d - 0.09), -1.0), -1.0)
     flat = high - deep
@@ -268,7 +281,8 @@ def lights(who, quilt, pillows):
     glow = [face, _lamp("her_phone", "AREA", c + n * 0.004, 2.2, aim=n, shape="RECTANGLE", size=w, size_y=l)]
     # where the same light leaves her: past her knees on the quilt, along her sleeves, her hair and her knee. None of these lights her
     # skin: a lit ear or cheek would be the one feature in the picture
-    for nm, on, ahead, side, high, watts, soft in (("quilt", cloth, 0.40, 0.02, 0.02, 9.0, 0.06), ("quilt_side", cloth, 0.12, 0.40, 0.05, 5.0, 0.06), ("knees", legs, 0.16, 0.0, 0.14, 7.0, 0.05),
+    # (on the bed's edge the quilt lies beside and behind her: a little of the light reaches it by her hip, none of it the pillows)
+    for nm, on, ahead, side, high, watts, soft in (("quilt_side", cloth, 0.05, 0.25, -0.12, 0.9, 0.05), ("knees", legs, 0.16, 0.0, 0.14, 7.0, 0.05),
                                                    ("chest", top, 0.12, 0.0, 0.08, 6.0, 0.05), ("sleeve", top, 0.12, 0.44, 0.10, 11.0, 0.05), ("sleeve_far", top, 0.24, -0.42, 0.10, 8.0, 0.05),
                                                    ("hair", hair, 0.30, 0.27, 0.24, 14.0, 0.07), ("hair_far", hair, 0.30, -0.27, 0.22, 10.0, 0.07)):
         glow.append(_lamp("her_glow_" + nm, "POINT", h + f * ahead + right * side + up * high, watts, on=on, shadow_soft_size=soft))
@@ -281,10 +295,10 @@ def build(view, cameras, night):
     import cast_link
     src = bpy.data.objects["night_cover"]
     q = points([src])
-    x, y = PLACE[view]["at"]
+    x, y = EDGE + 0.22, PLACE[view]["y"]
     near = (np.hypot(q[:, 0] - x, q[:, 1] - y) < 0.15) & (q[:, 2] > 0.55)
-    z = float(np.median(q[near, 2])) - SINK
-    who = place(view, z)
+    who = place(view, float(np.median(q[near, 2])))
+    x, y, z = G["at"]
     off = cast_link.check_teen(who, cameras[view]["loc"])
     if off < 130:
         raise ValueError(f"the camera is only {off:.0f} degrees off her front")

@@ -1,10 +1,10 @@
-"""safe_room, camera window: the morning after, the film's last picture, and the answer to girl_room's goodnight: the same girl on a bed before a
-window, her back to us. There it was night and a phone lit her; here it is day, the bed is clean and white, her
+"""safe_room, camera window: the morning after, the film's last picture, and the answer to girl_room's goodnight: the same girl before a
+window, her back to us. There it was night, she sat and a phone lit her; here it is day, she has got up from a clean white bed and stands at the glass, her
 hands are empty, and the light comes from outside: the first sun over the linen, a curtain and the floor, an open sky over far dry hills. Nobody
 else, no name, no letters, no place anybody could know; the one bright picture at the end.
 
-The bed is the night picture's (safe_room_set.bed), and she sits in it where her shadow sat. The figure is cast_link's ("teen", "sit_floor"),
-never re-posed, seen from behind (checked in build()); no pane gives her back. A small set of its own, built only when this camera is asked for.
+The bed is the night picture's (safe_room_set.bed), with the hollow where she sat. The figure is cast_link's ("teen", "stand"),
+never re-posed, seen from behind (checked in build()); no pane gives her back. (Until 23 Dec she sat on the bed in the cellar's pose.) A small set of its own, built only when this camera is asked for.
 Every light is in its own light group, balanced in MIX without another render."""
 import math
 import os
@@ -27,7 +27,7 @@ CODE = rl.mark(HERE, ("safe_room_window.py", "safe_room_set.py", "safe_room_mats
 X0, X1, Y0, TOP = -3.6, 2.7, -8.0, 3.05                            # inner faces; the window's wall stands at y = 0
 WIN = (-0.95, 1.15, 0.34, 2.66)
 BED_AT = (-0.40, -1.50)                                            # how far the night picture's bed is moved
-HER, TURN = (0.40 + BED_AT[0], -0.42 + BED_AT[1], st.BED[4] - 0.022), 206.0
+HER, TURN = (0.82, -0.58, 0.0), 174.0                              # beside the bed's head, an arm's length from the glass
 CLOTHES = {"top": "#dfe3e4", "trousers": "#8c93a3", "shoes": "#efece4"}
 SUN = (14.0, 20.0)                                                 # its light travels this far to the right of straight at us, and falls this steeply
 EXPOSURE = 0.0
@@ -75,7 +75,7 @@ def window():
     p, y, f = mt.M["window paint"], 0.17, 0.058
     a, b = x0 + (x1 - x0) / 3, x0 + 2 * (x1 - x0) / 3
     for nm, u, v, lo, hi in (("b", x0, x1, z0, z0 + f), ("t", x0, x1, z1 - f, z1), ("l", x0, x0 + f, z0, z1), ("r", x1 - f, x1, z0, z1),
-                             ("m1", a - 0.026, a + 0.026, z0, z1), ("m2", b - 0.026, b + 0.026, z0, z1)):
+                             ("m1", a - 0.026, a + 0.026, z0 + 0.05, z1 - 0.05), ("m2", b - 0.026, b + 0.026, z0 + 0.05, z1 - 0.05)):
         bx(f"win_{nm}", u, v, y - 0.032, y + 0.032, lo, hi, p, bevel=0.006)
     bx("win_fan", x0 + f, x1 - f, y - 0.026, y + 0.026, z1 - 0.56, z1 - 0.512, p, bevel=0.005)
     bx("sill", x0 - 0.05, x1 + 0.05, -0.085, 0.15, z0 - 0.036, z0, p, bevel=0.008)
@@ -142,7 +142,20 @@ def bed():
     for o in [o for o in bpy.data.objects if o not in had]:
         o.hide_render = o.name.startswith("guard")                 # no rail by day
         if o.parent is None:
-            o.matrix_world = Matrix.Translation((*BED_AT, 0.0)) @ o.matrix_world
+            o.matrix_world = Matrix.Translation((*BED_AT, -0.06 if o.name.startswith("mattress") else 0.0)) @ o.matrix_world    # (it came through the sheet's hollow)
+
+
+def matte_hair(who):
+    """Her hair without its gloss, in this picture only. Against the window the strands' shine picks up the glare of the white hood they lie
+    on and draws a white band across the nape, so the long hair reads as a short cut over a bow (checked 23 Dec 2026: with the same strands
+    matte it is one fall of dark hair from her head to her shoulder blades). The strands themselves are the ones every other picture has."""
+    m = bpy.data.materials.new("morning hair")
+    m.use_nodes = True
+    k = m.node_tree.nodes["Principled BSDF"].inputs
+    k["Base Color"].default_value, k["Roughness"].default_value, k["Specular IOR Level"].default_value = (0.022, 0.013, 0.009, 1.0), 1.0, 0.0
+    for o in (o for o in who.objects if o.type == "CURVES" or "scalp" in o.name):
+        o.data.materials.clear()
+        o.data.materials.append(m)
 
 
 def her():
@@ -152,7 +165,7 @@ def her():
     keep = spec["color"]
     spec["color"] = dict(keep, **CLOTHES)
     try:
-        who = cast_link.place("teen", "sit_floor", loc=HER, turn_deg=TURN)
+        who = cast_link.place("teen", "stand", loc=HER, turn_deg=TURN)
     finally:
         spec["color"] = keep
     for o in who.objects:
@@ -162,8 +175,10 @@ def her():
     off = cast_link.check_teen(who, CAMERA["loc"])
     if off < 140:
         raise ValueError(f"the camera is only {off:.0f} degrees off her front")
-    gh.apart(who, [G["room"]])
+    # She stands against the light: the lamps pass her hair by, and it is seen by what the room throws back.
+    gh.apart(who, [G["room"], G["sun"], G["sky"], G["view"]])
     gh.shade(who)
+    matte_hair(who)
     print(f"SAFE the morning: the camera {off:.0f} degrees off her front", flush=True)
     G["who"] = who
 
@@ -192,7 +207,7 @@ def build(cast=True):
     lights()
     e = bpy.data.objects.new("focus_window", None)
     bpy.context.scene.collection.objects.link(e)
-    e.location = (HER[0], HER[1], HER[2] + 0.45)
+    e.location = (HER[0], HER[1], HER[2] + 1.25)
     bed()
     if cast:
         her()

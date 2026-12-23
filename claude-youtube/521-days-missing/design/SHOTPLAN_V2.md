@@ -4,7 +4,7 @@ The plan for the author's V2 recording script (50 lines), in the four on-screen 
 
 **State on 23 December 2026.** The film now has 103 shots in 6:08.5, with real footage and real voices in it (`design/DECISIONS.md`, the rows of 23 December). The tables below are still the plan of 20 December (92 shots, 5:14.9): its times, and most of its pictures. Many pictures have changed since: full colour, the night freighter in the place of the game, the graphics in 3D. Every shot as it is now stands in `design/shotplan_v2.json`, its time and file in `design/edit/EDL_v2.md`. Brought up to date here on 23 December: shot 03-02, and the shots with real footage or a real voice. **A time in brackets in a table, and a time marked "film" in the list of words, is from the film of 23 December;** every other time is the old plan's.
 
-**Second version, later on 23 December 2026.** 116 shots in 6:56.2. It has a title after the hook, the girl as our own figure from behind, his photographs held longer, ten real voices with their words and a sound wave, and more news pictures. New or changed against the first version:
+**Second version, later on 23 December 2026.** 115 shots in 6:56.2. It has a title after the hook, the girl as our own figure from behind, his photographs held longer, ten real voices with their words and a sound wave, and more news pictures. New or changed against the first version:
 
 | Shot | Line | Time | Sec | What is seen | Note |
 | --- | --- | --- | --- | --- | --- |
@@ -12,18 +12,21 @@ The plan for the author's V2 recording script (50 lines), in the four on-screen 
 | v2-01-11 | 01.04 | 0:33.9 | 6.8 | The title. A valley at nightfall from the air: the lights of a town come on, and one orange light goes out: 521 DAYS MISSING. | Two whole bars of the music; the light goes out on the second. |
 | v2-02-01b | 02.01 | 0:43.6 | 4.6 | She sits on her bed in her own room, her back to us, the phone lit in her hands. | Our own figure. Never her face, her name or a photograph of her. |
 | v2-02-03 | 02.02 | 0:48.2 | 5.2 | The same evening from her door: she is on the bed, her back to us; the phone goes dark. | The next morning's picture (v2-02-07) is this frame without her. |
+| v2-02-11d | 02.07r | 1:28.4 | 2.9 | The girl on her bed that evening, from behind, the phone dark. | Under her mother's own words. |
 | v2-03-02 | 03.01 | 1:44.0 | 5.0 | The lamp comes on over one photograph of him, then the second: two photographs of one man, held in silence after his name. | The author supplied the photographs (22 Dec 2026). The faces are never changed, marked or lit for effect; the files stay outside Git. |
+| v2-05-05 | 05.03 | 3:02.2 | 4.5 | The whole cellar by day: she sits far away in it, small, her back to us. | 'who she could reach' |
 | v2-05-08 | 05.04 | 3:12.7 | 2.1 | Real footage: the real game on a phone in two hands. | KSL report, Nov 2026 (shown by KKTV). |
 | v2-05-09 | 05.05 | 3:16.9 | 2.5 | The real game's vote on the player's own screen in his dark room. | The game's picture is from KOAA's report, Nov 2026; the room is ours. |
 | v2-06-06s | 06.04 | 3:48.6 | 2.2 | Over her shoulder in the cellar: her hands, the phone, the pale light of the page. | Our own figure, from behind. |
 | v2-06-08f | 06.05t | 4:14.3 | 2.0 | Real footage: the sign of an FBI office. | KSL report, Nov 2026. |
 | v2-06-08g | 06.05vr | 4:16.2 | 3.8 | The cellar from the back of the room: she sits on the floor against the bed, small, the phone in her hands. | Our own figure, from behind. |
-| v2-06-10h | 06.05vr | 4:20.0 | 5.6 | Real footage: hands typing at night. | KSL report, Nov 2026. |
-| v2-06-10m | 06.05vr | 4:25.6 | 3.5 | Real footage: the other player's mother tells how she looked for the house. | KSL report, Nov 2026, in sync. The real house and its address are never shown. |
-| v2-06-10s | 06.05vr | 4:29.1 | 4.1 | The girl from behind, the phone's orange light on her. | 'That's where I'm at.' |
+| v2-06-10h | 06.05vr | 4:20.0 | 5.6 | A laptop on a table at night: the photograph of a house appears, the first one she sends. | Our own houses, no site, no window, no names (tools/house_photos.py). |
+| v2-06-10n | 06.05vr | 4:25.6 | 4.8 | Close on the page: the first house goes, the second comes and is the right one. | It is the house of v2-08-03, seen here for the first time by day. |
+| v2-06-10s | 06.05vr | 4:30.5 | 2.7 | The girl from behind, the phone's orange light on her. | 'That's where I'm at.' |
+| v2-07-02 | 07.02 | 4:44.7 | 2.9 | Over her shoulder in the dark: the phone comes on in her hands, orange. | 'who was sending them': the answer is seen before it is known. |
 | v2-07-03 | 07.03 | 4:47.6 | 7.3 | Three pictures side by side: his mother at her laptop (real), the girl from behind, the agents who listen. | No call window, no interface. |
 | v2-07-05p | 07.04 | 4:54.9 | 2.1 | One of his photographs among the papers on the agents' desk, late. | As before: the face is not changed. |
-| v2-08-04u | 08.03 | 5:41.1 | 2.5 | The FBI's own public notice, 'Case update', on the agents' laptop; only its picture. | From KOAA's report, Nov 2026. The text beside it names places and is left out. |
+| v2-07-08 | 07.04 | 4:59.3 | 3.4 | The house far down its road at nightfall. | 'She told them about the house' |
 | v2-08-04m | 08.03r | 5:43.6 | 6.5 | Real footage: the other player's mother on what it meant. | KUTV, Nov 2026, in sync. |
 | v2-08-06p | 08.05 | 6:07.2 | 2.4 | His photograph under a paper clip in an open folder. | As before. |
 | v2-08-09d | 08.06 | 6:14.7 | 2.5 | Real footage: the court paper with the two names of the case. | KSL report, Nov 2026. No mark on his name. |

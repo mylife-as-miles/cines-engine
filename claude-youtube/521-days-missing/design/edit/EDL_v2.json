@@ -205,7 +205,7 @@
    "duration": 3.3333,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-01-02c.mp4",
+    "clip": "out/footage/r/v2-01-02c.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -1080,18 +1080,27 @@
    "frames": 110,
    "duration": 4.5833,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_goodnight.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for girl_room/goodnight",
-    "slate": "v2-02-01b"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -1109,18 +1118,27 @@
    "frames": 125,
    "duration": 5.2083,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_doorway_night.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for girl_room/doorway_night",
-    "slate": "v2-02-03"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -1929,11 +1947,27 @@
    "frames": 70,
    "duration": 2.9167,
    "source": {
-    "kind": "clip",
-    "clip": "out/footage/v2-02-11d.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
+    "kind": "plate",
+    "image": "out/stages/girl_room/color_goodnight_off.png",
+    "move": {
+     "push": 5
+    },
+    "zoom": [
+     1.34,
+     1.407
+    ],
+    "c0": [
+     0.62,
+     0.47
+    ],
+    "c1": [
+     0.62,
+     0.47
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [
     {
@@ -2071,8 +2105,8 @@
    "voice": [
     "02.07r"
    ],
-   "note": "As before.",
-   "see": "Real footage: the tree again, light through the leaves.",
+   "note": "Under her mother's own words.",
+   "see": "The girl on her bed that evening, from behind, the phone dark.",
    "line": "02.07r"
   },
   {
@@ -2813,19 +2847,19 @@
     "kind": "plate",
     "image": "out/stages/house_exterior/color_window_amber1_dark.png",
     "move": {
-     "push": 3
+     "push": 8
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.16,
+     1.2528
     ],
     "c0": [
-     0.5,
-     0.5
+     0.51,
+     0.56
     ],
     "c1": [
-     0.5,
-     0.5
+     0.51,
+     0.56
     ],
     "size": [
      1920,
@@ -3487,7 +3521,7 @@
    "source": {
     "kind": "clip",
     "clip": "out/gfx3/v2-04-08.mp4",
-    "in": 0.0,
+    "in": 0.17,
     "step": 1,
     "look": "none",
     "tone": {
@@ -3783,74 +3817,42 @@
    "duration": 4.5,
    "source": {
     "kind": "plate",
-    "image": "out/stages/house_exterior/color_window_amber1.png",
+    "image": "out/stages/basement_room/color_call_wide.png",
     "move": {
-     "push": 3.0
+     "push": 6
     },
     "zoom": [
-     1.004,
-     1.03412
+     1.04,
+     1.1024
     ],
     "c0": [
      0.5,
-     0.5
+     0.51923
     ],
     "c1": [
      0.5,
-     0.5
+     0.51923
     ],
     "size": [
      1920,
      1080
     ],
-    "play": {
-     "keys": [
-      [
-       2.3058,
-       "out/stages/house_exterior/color_window_amber1.png"
-      ],
-      [
-       2.5058,
-       "out/stages/house_exterior/color_window_amber1_dark.png"
-      ]
+    "cam": {
+     "arc": 3.5,
+     "dolly": 6,
+     "hold": [
+      0.42,
+      0.62
      ]
     },
-    "cam": {
-     "arc": 4,
-     "dolly": 7,
-     "hold": [
-      0.53,
-      0.65
-     ],
-     "hide": "^(grass|cheat|rabbit|straw)"
-    },
-    "depth": "out/stages/house_exterior/window_amber1.depth.json",
-    "tone": {
-     "ev": 1.0,
-     "out": -0.4,
-     "pools": [
-      {
-       "xy": [
-        0.52,
-        0.6
-       ],
-       "r": [
-        0.55,
-        0.7
-       ],
-       "soft": 1.4,
-       "ev": 0.35
-      }
-     ],
-     "gamma": 1.05,
-     "sig": -0.75
-    }
+    "depth": "out/stages/basement_room/call_wide.depth.json"
    },
    "layers": [],
    "voice": [
     "05.03"
    ],
-   "see": "The low window of the cellar, orange behind it; the light goes out.",
+   "note": "'who she could reach'",
+   "see": "The whole cellar by day: she sits far away in it, small, her back to us.",
    "line": "05.03"
   },
   {
@@ -4019,8 +4021,8 @@
    "duration": 2.125,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-05-08k.mp4",
-    "in": 0.375,
+    "clip": "out/footage/r/v2-05-08.mp4",
+    "in": 0.0,
     "step": 1,
     "look": "none"
    },
@@ -4112,7 +4114,7 @@
    "duration": 2.5417,
    "source": {
     "kind": "clip",
-    "clip": "out/screens/v2-05-09g.mp4",
+    "clip": "out/screens/v2-05-09r.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none",
@@ -4332,20 +4334,8 @@
        "out/stages/basement_room/color_play_night_s_teal.png"
       ],
       [
-       0.55,
-       "out/stages/basement_room/color_play_night_s_violet.png"
-      ],
-      [
-       0.8,
-       "out/stages/basement_room/color_play_night_s_violet.png"
-      ],
-      [
        1.05,
        "out/stages/basement_room/color_play_night_s_teal.png"
-      ],
-      [
-       1.3,
-       "out/stages/basement_room/color_play_night_s_red.png"
       ],
       [
        1.4655,
@@ -4720,18 +4710,27 @@
    "frames": 54,
    "duration": 2.25,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/basement_room/color_share.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for basement_room/share",
-    "slate": "v2-06-06s"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [
@@ -4793,7 +4792,7 @@
    "duration": 2.3333,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-06-06b.mp4",
+    "clip": "out/footage/r/v2-06-06b.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -5398,8 +5397,8 @@
    "start": 248.125,
    "start_tc": "4:08.12",
    "start_frame": 5955,
-   "frames": 110,
-   "duration": 4.5833,
+   "frames": 88,
+   "duration": 3.6667,
    "source": {
     "kind": "clip",
     "clip": "out/footage/v2-06-07c_hold.mp4",
@@ -5412,7 +5411,7 @@
      "page": "gfx/voice.html",
      "mode": "card",
      "t0": 0.0,
-     "secs": 4.137,
+     "secs": 3.6667,
      "in": 6.259,
      "plan": {
       "side": "left",
@@ -5568,13 +5567,12 @@
      },
      "fade": [
       0.0,
-      0.3
+      0.0
      ]
     }
    ],
    "voice": [
-    "06.05r",
-    "06.05t"
+    "06.05r"
    ],
    "note": "As before.",
    "see": "Real footage: her face, close, as she says what that sentence did to her.",
@@ -5582,11 +5580,11 @@
   },
   {
    "id": "v2-06-08",
-   "start": 252.7083,
-   "start_tc": "4:12.70",
-   "start_frame": 6065,
-   "frames": 38,
-   "duration": 1.5833,
+   "start": 251.7917,
+   "start_tc": "4:11.79",
+   "start_frame": 6043,
+   "frames": 60,
+   "duration": 2.5,
    "source": {
     "kind": "clip",
     "clip": "out/footage/v2-06-08.mp4",
@@ -5600,7 +5598,7 @@
    ],
    "note": "KOAA, Nov 2026.",
    "see": "Real footage: the other player's mother at her laptop, from the side.",
-   "line": "06.05t"
+   "line": "06.05r"
   },
   {
    "id": "v2-06-08f",
@@ -5816,7 +5814,7 @@
    "duration": 5.5833,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-06-10h.mp4",
+    "clip": "out/screens/v2-06-10h.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -5832,7 +5830,7 @@
       "side": "right",
       "x": 1150,
       "maxw": 660,
-      "veil": 0.8,
+      "veil": 0.6,
       "lines": [
        [
         0,
@@ -6071,20 +6069,20 @@
    "voice": [
     "06.05vr"
    ],
-   "note": "KSL's own picture in this place of its report; it does not say whose hands they are.",
-   "see": "Real footage: hands typing at night.",
+   "note": "Our own houses, no site, no window, no names (tools/house_photos.py).",
+   "see": "A laptop on a table at night: the photograph of a house appears, the first one she sends.",
    "line": "06.05vr"
   },
   {
-   "id": "v2-06-10m",
+   "id": "v2-06-10n",
    "start": 265.625,
    "start_tc": "4:25.62",
    "start_frame": 6375,
-   "frames": 83,
-   "duration": 3.4583,
+   "frames": 116,
+   "duration": 4.8333,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-06-10m.mp4",
+    "clip": "out/screens/v2-06-10n.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -6094,13 +6092,13 @@
      "page": "gfx/voice.html",
      "mode": "card",
      "t0": 0.0,
-     "secs": 3.4583,
+     "secs": 4.8333,
      "in": 10.373,
      "plan": {
       "side": "right",
       "x": 1150,
       "maxw": 660,
-      "veil": 0.8,
+      "veil": 0.5,
       "lines": [
        [
         2,
@@ -6219,9 +6217,49 @@
           14.27
          ]
         ]
+       ],
+       [
+        3,
+        0,
+        [
+         [
+          "that",
+          14.65
+         ],
+         [
+          "I",
+          14.75
+         ],
+         [
+          "sent",
+          14.82
+         ],
+         [
+          "her,",
+          15.04
+         ]
+        ]
+       ],
+       [
+        4,
+        0,
+        [
+         [
+          "she",
+          15.29
+         ],
+         [
+          "said",
+          15.53
+         ],
+         [
+          "yes,",
+          15.81
+         ]
+        ]
        ]
       ],
-      "env": "AAAAAAABCFGFFFCBAAAAAAOSSQo97Wm++sQBFPpw10579/pBAcJlZPGAZrt1zhhefZVdz14570bLHDu7zgXPgghceiZJqxz0qvwy11zvsqv0zvlXddaeeOywlp41iQk860sedTPCCEFErpjXgddceS3+/60fhcMOKDAAAAAAAAAAAAAAAAAAAAAAAAAAAKUswz0322yt0wwz541nPAijeiigfOvz04shibcXcWQx68+6562351NIm12d",
+      "env": "AAAAAAABCFGFFFCBAAAAAAOSSQo97Wm++sQBFPpw10579/pBAcJlZPGAZrt1zhhefZVdz14570bLHDu7zgXPgghceiZJqxz0qvwy11zvsqv0zvlXddaeeOywlp41iQk860sedTPCCEFErpjXgddceS3+/60fhcMOKDAAAAAAAAAAAAAAAAAAAAAAAAAAAKUswz0322yt0wwz541nPAijeiigfOvz04shibcXcWQx68+6562351NIm12dUNMIKo//9bAAOrslaikklpqpqspeZZOAABy6k21ywlbaTVRUk6+/rcbdXaoppsrgUm",
       "e0": 421
      },
      "fade": [
@@ -6233,17 +6271,17 @@
    "voice": [
     "06.05vr"
    ],
-   "note": "KSL report, Nov 2026, in sync. The real house and its address are never shown.",
-   "see": "Real footage: the other player's mother tells how she looked for the house.",
+   "note": "It is the house of v2-08-03, seen here for the first time by day.",
+   "see": "Close on the page: the first house goes, the second comes and is the right one.",
    "line": "06.05vr"
   },
   {
    "id": "v2-06-10s",
-   "start": 269.0833,
-   "start_tc": "4:29.08",
-   "start_frame": 6458,
-   "frames": 98,
-   "duration": 4.0833,
+   "start": 270.4583,
+   "start_tc": "4:30.45",
+   "start_frame": 6491,
+   "frames": 65,
+   "duration": 2.7083,
    "source": {
     "kind": "plate",
     "image": "out/stages/basement_room/color_call_lit.png",
@@ -6281,8 +6319,8 @@
      "page": "gfx/voice.html",
      "mode": "card",
      "t0": 0.0,
-     "secs": 4.0833,
-     "in": 13.8313,
+     "secs": 2.7083,
+     "in": 15.2063,
      "plan": {
       "side": "right",
       "x": 1150,
@@ -6406,8 +6444,8 @@
         ]
        ]
       ],
-      "env": "AAAAAAAAAAAAAAAAAAAAAAAKUswz0322yt0wwz541nPAijeiigfOvz04shibcXcWQx68+6562351NIm12dUNMIKo//9bAAOrslaikklpqpqspeZZOAABy6k21ywlbaTVRUk6+/rcbdXaoppsrgUmhifhjZq53ldYTUPOPf8/96Tcfdfv7720ztfZVSJAAm+65zcAAAHPPNa1y1574vqbBAAOuwyyXCAGYMAAAtzzy111zyutmlfVROVjsssvxskiefzxWAA",
-      "e0": 587
+      "env": "68+6562351NIm12dUNMIKo//9bAAOrslaikklpqpqspeZZOAABy6k21ywlbaTVRUk6+/rcbdXaoppsrgUmhifhjZq53ldYTUPOPf8/96Tcfdfv7720ztfZVSJAAm+65zcAAAHPPNa1y1574vqbBAAOuwyyXCAGYMAAAtzzy111zyutmlfVROVjsssvxskiefzxWAA",
+      "e0": 653
      },
      "fade": [
       0.0,
@@ -6593,33 +6631,49 @@
    "duration": 2.875,
    "source": {
     "kind": "plate",
-    "image": "out/stages/lantern/color_close_alone.png",
+    "image": "out/stages/basement_room/color_share_off.png",
     "move": {
-     "push": 4.5,
-     "drift": 1.5
+     "push": 5
     },
     "zoom": [
-     1.01906,
-     1.06492
+     1.06,
+     1.113
     ],
     "c0": [
-     0.50935,
-     0.49065
+     0.5283,
+     0.5
     ],
     "c1": [
-     0.52407,
-     0.49065
+     0.5283,
+     0.5
     ],
     "size": [
      1920,
      1080
-    ]
+    ],
+    "reveal": {
+     "image": "out/stages/basement_room/color_share_signal.png",
+     "parts": [
+      {
+       "box": [
+        0,
+        0,
+        1,
+        1
+       ],
+       "t0": 0.367,
+       "wipe": false,
+       "dur": 0.35
+      }
+     ]
+    }
    },
    "layers": [],
    "voice": [
     "07.02"
    ],
-   "see": "One lamp in the dark, and nobody to be seen behind it.",
+   "note": "'who was sending them': the answer is seen before it is known.",
+   "see": "Over her shoulder in the dark: the phone comes on in her hands, orange.",
    "line": "07.02"
   },
   {
@@ -6673,7 +6727,7 @@
    "duration": 2.125,
    "source": {
     "kind": "clip",
-    "clip": "out/photos/v2-07-05p.mp4",
+    "clip": "out/photos/r/v2-07-05p.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -6695,7 +6749,7 @@
    "duration": 2.2917,
    "source": {
     "kind": "clip",
-    "clip": "out/stages/desert_road/night_away_drive.mp4",
+    "clip": "out/stages/desert_road/night_away_slow.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none",
@@ -6753,62 +6807,44 @@
    "duration": 3.375,
    "source": {
     "kind": "plate",
-    "image": "out/stages/house_exterior/color_window_amber1.png",
+    "image": "out/stages/house_exterior/color_road_far_amber0.png",
     "move": {
-     "push": 3
+     "push": 7
     },
     "zoom": [
      1.004,
-     1.03412
+     1.07428
     ],
     "c0": [
      0.5,
-     0.5
+     0.50199
     ],
     "c1": [
      0.5,
-     0.5
+     0.50199
     ],
     "size": [
      1920,
      1080
     ],
     "cam": {
-     "arc": -4,
-     "dolly": 7,
+     "truck": 0.035,
+     "zoom": 5,
      "hold": [
-      0.53,
-      0.65
-     ]
-    },
-    "depth": "out/stages/house_exterior/window_amber1.depth.json",
-    "tone": {
-     "ev": 1.0,
-     "out": -0.4,
-     "pools": [
-      {
-       "xy": [
-        0.52,
-        0.6
-       ],
-       "r": [
-        0.55,
-        0.7
-       ],
-       "soft": 1.4,
-       "ev": 0.35
-      }
+      0.33,
+      0.84
      ],
-     "gamma": 1.05,
-     "sig": -0.75
-    }
+     "wires": 2,
+     "melt": 14
+    },
+    "depth": "out/stages/house_exterior/road_far_amber0.depth.json"
    },
    "layers": [],
    "voice": [
     "07.04"
    ],
-   "note": "Locked off on 'what had happened to her there'.",
-   "see": "The basement window at ground level with its faint amber glow.",
+   "note": "'She told them about the house'",
+   "see": "The house far down its road at nightfall.",
    "line": "07.04"
   },
   {
@@ -7949,8 +7985,8 @@
    "start": 336.4167,
    "start_tc": "5:36.41",
    "start_frame": 8074,
-   "frames": 112,
-   "duration": 4.6667,
+   "frames": 173,
+   "duration": 7.2083,
    "source": {
     "kind": "plate",
     "image": "out/stages/house_exterior/color_door_afternoon.png",
@@ -8150,32 +8186,11 @@
    ],
    "voice": [
     "08.02r",
-    "08.03"
+    "08.03",
+    "08.03r"
    ],
    "note": "V2: 'Let the room go quiet.' Held through the 2.0 s pause. The first daylight at the house.",
    "see": "The same front door by afternoon: standing open on a dim hall; nobody.",
-   "line": "08.03"
-  },
-  {
-   "id": "v2-08-04u",
-   "start": 341.0833,
-   "start_tc": "5:41.08",
-   "start_frame": 8186,
-   "frames": 61,
-   "duration": 2.5417,
-   "source": {
-    "kind": "clip",
-    "clip": "out/screens/v2-08-04u.mp4",
-    "in": 0.0,
-    "step": 1,
-    "look": "none"
-   },
-   "layers": [],
-   "voice": [
-    "08.03r"
-   ],
-   "note": "From KOAA's report, Nov 2026. The text beside it names places and is left out.",
-   "see": "The FBI's own public notice, 'Case update', on the agents' laptop; only its picture.",
    "line": "08.03"
   },
   {
@@ -8431,83 +8446,7 @@
      "gamma": 1.15
     }
    },
-   "layers": [
-    {
-     "page": "gfx/voice.html",
-     "mode": "card",
-     "t0": 0.0,
-     "secs": 0.4843,
-     "in": 7.6617,
-     "plan": {
-      "side": "right",
-      "x": 1120,
-      "maxw": 680,
-      "veil": 0.7,
-      "lines": [
-       [
-        1,
-        0,
-        [
-         [
-          "and",
-          5.68
-         ],
-         [
-          "that",
-          5.85
-         ],
-         [
-          "she",
-          6.01
-         ],
-         [
-          "had",
-          6.23
-         ]
-        ]
-       ],
-       [
-        1,
-        1,
-        [
-         [
-          "a",
-          6.35
-         ],
-         [
-          "second",
-          6.49
-         ],
-         [
-          "chance",
-          6.84
-         ]
-        ]
-       ],
-       [
-        1,
-        0,
-        [
-         [
-          "at",
-          7.05
-         ],
-         [
-          "life.",
-          7.24
-         ]
-        ]
-       ]
-      ],
-      "env": "dhkkJsx153wsa03zdPJNNNLLi+0oNAAG0xhBAAggjdOyvsqqmiECRRO8eZYy++yieebXmsheOHIHIA",
-      "e0": 290
-     },
-     "fade": [
-      0.0,
-      0.3
-     ]
-    }
-   ],
+   "layers": [],
    "voice": [
     "08.04"
    ],
@@ -8841,7 +8780,7 @@
    "duration": 2.375,
    "source": {
     "kind": "clip",
-    "clip": "out/photos/v2-08-06p.mp4",
+    "clip": "out/photos/r/v2-08-06p.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -9050,7 +8989,7 @@
    "duration": 2.5417,
    "source": {
     "kind": "clip",
-    "clip": "out/footage/v2-08-09d.mp4",
+    "clip": "out/footage/r/v2-08-09d.mp4",
     "in": 0.0,
     "step": 1,
     "look": "none"
@@ -9303,20 +9242,155 @@
    "frames": 59,
    "duration": 2.4583,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/basement_room/color_share_signal.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for basement_room/share",
-    "slate": "v2-09-04r"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
-   "layers": [],
+   "layers": [
+    {
+     "page": "gfx/voice.html",
+     "mode": "card",
+     "t0": 0.0,
+     "secs": 2.4583,
+     "in": 0.956,
+     "plan": {
+      "side": "left",
+      "x": 140,
+      "maxw": 720,
+      "veil": 0.7,
+      "lines": [
+       [
+        0,
+        0,
+        [
+         [
+          "I",
+          1.03
+         ],
+         [
+          "just",
+          1.22
+         ],
+         [
+          "saw",
+          1.34
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "a",
+          1.69
+         ],
+         [
+          "little",
+          1.83
+         ],
+         [
+          "girl",
+          2.06
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "reaching",
+          2.19
+         ]
+        ]
+       ],
+       [
+        0,
+        1,
+        [
+         [
+          "out",
+          2.47
+         ],
+         [
+          "a",
+          2.66
+         ],
+         [
+          "hand",
+          2.83
+         ]
+        ]
+       ],
+       [
+        0,
+        0,
+        [
+         [
+          "asking",
+          2.97
+         ],
+         [
+          "for",
+          3.21
+         ],
+         [
+          "help",
+          3.47
+         ]
+        ]
+       ],
+       [
+        1,
+        0,
+        [
+         [
+          "and",
+          3.67
+         ],
+         [
+          "I",
+          3.79
+         ],
+         [
+          "couldn't",
+          3.88
+         ],
+         [
+          "turn",
+          4.67
+         ]
+        ]
+       ]
+      ],
+      "env": "JXk58z46qOOkavzufXTYWRQPa61zzzyvuv2321142vh0xnRFAAAo1422112vOc2tpkPAIleYqoopqqqjd1vgebituuspmjk+750pgdSQAAQxxxmHADbohbco3",
+      "e0": 48
+     },
+     "fade": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
    "voice": [
     "09.03r"
    ],
@@ -9376,17 +9450,17 @@
          [
           "reaching",
           2.19
-         ],
-         [
-          "out",
-          2.47
          ]
         ]
        ],
        [
         0,
-        0,
+        1,
         [
+         [
+          "out",
+          2.47
+         ],
          [
           "a",
           2.66
@@ -9531,18 +9605,27 @@
    "frames": 84,
    "duration": 3.5,
    "source": {
-    "kind": "ground",
-    "seed": 1,
-    "drift": [
-     16,
-     -6
-    ],
+    "kind": "plate",
+    "image": "out/stages/safe_room/color_window.png",
+    "move": {
+     "push": 3.0
+    },
     "zoom": [
-     1.0,
-     1.02
+     1.004,
+     1.03412
     ],
-    "missing": "no frame for safe_room/window",
-    "slate": "v2-09-05w"
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ],
+    "size": [
+     1920,
+     1080
+    ]
    },
    "layers": [],
    "voice": [],
@@ -10153,11 +10236,5 @@
    "file": "audio/vo/scratch/v2/09_04.wav"
   }
  ],
- "warnings": [
-  "v2-02-01b: MISSING no frame for girl_room/goodnight (a dark slate with its id)",
-  "v2-02-03: MISSING no frame for girl_room/doorway_night (a dark slate with its id)",
-  "v2-06-06s: MISSING no frame for basement_room/share (a dark slate with its id)",
-  "v2-09-04r: MISSING no frame for basement_room/share (a dark slate with its id)",
-  "v2-09-05w: MISSING no frame for safe_room/window (a dark slate with its id)"
- ]
+ "warnings": []
 }

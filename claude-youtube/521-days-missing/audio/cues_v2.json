@@ -368,7 +368,7 @@
   {
    "id": "B13d",
    "from": "v2-08-04",
-   "to": "v2-08-04u",
+   "to": "v2-08-04m",
    "sound": "amb_desert_wind",
    "lufs": -42,
    "xfade": 0.6,
@@ -376,12 +376,12 @@
   },
   {
    "id": "B13m",
-   "from": "v2-08-04u",
+   "from": "v2-08-04m",
    "to": "v2-08-05",
    "sound": "amb_house_night",
    "lufs": -50,
    "xfade": 0.5,
-   "why": "the notice, and the other player's mother: her recording brings its room, so almost nothing"
+   "why": "the other player's mother: her recording brings its room, so almost nothing"
   },
   {
    "id": "B13e",

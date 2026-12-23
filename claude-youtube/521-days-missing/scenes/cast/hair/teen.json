@@ -14,5 +14,5 @@
  "clumps": [{"size": 260, "strength": 0.45, "from": 0.3}, {"size": 60, "strength": 0.5, "from": 0.15}, {"size": 10, "strength": 0.65, "from": 0.06, "shape": 0.8}],
  "frizz": {"mm": 0.45, "loose": 0.05, "loose_gain": 9},
  "sim": {},
- "poses": {"sit_floor": {"tuck": {"from": [60, 150], "below": 88, "uneven": 8, "under": ["hoodie", "hood"], "mixed": 20, "over": [15, 40], "fan_mm": 50}, "sim": {"friction_body": 0.3, "friction": 0.3, "close": 0.022, "behind": -0.1, "lift": 0.14, "steps": [90, 90, 180]}}, "stand": {"sim": {"over_mm": 3}}}
+ "poses": {"sit_floor": {"tuck": {"from": [60, 150], "below": 88, "uneven": 8, "under": ["hoodie", "hood"], "mixed": 20, "over": [15, 40], "fan_mm": 50}, "sim": {"friction_body": 0.3, "friction": 0.3, "close": 0.022, "behind": -0.1, "lift": 0.14, "steps": [90, 90, 180]}}, "stand": {"sim": {"over_mm": 3}}, "sit_bed": {"sim": {"over_mm": 3}}}
 }

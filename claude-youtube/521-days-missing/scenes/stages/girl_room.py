@@ -75,7 +75,7 @@ CAMERAS["wide_night"] = dict(CAMERAS["wide_dusk"], time="night")
 CAMERAS["wide_night_off"] = dict(CAMERAS["wide_dusk"], time="night", packed=True)      # a year on: as she left it, the bed made
 # she is in the room (girl_room_her.py), always from behind. The evening of the last text: from the door's own opening, close behind her, and
 # doorway_night: the frame of doorway_dawn_packed as the mother would have seen it the evening before. _off: the same render, her phone dark
-CAMERAS["goodnight"] = dict(loc=(2.50, -0.02, 1.42), aim=(1.97, 2.24, 0.98), lens=35, focus="fx_her", fstop=3.2, door=88.0, time="night", packed=False, her=True)
+CAMERAS["goodnight"] = dict(loc=(2.87, -0.02, 1.42), aim=(1.74, 2.20, 1.00), lens=35, focus="fx_her", fstop=3.2, door=88.0, time="night", packed=False, her=True)
 CAMERAS["goodnight_off"] = dict(CAMERAS["goodnight"], plate="goodnight")
 CAMERAS["doorway_night"] = dict(CAMERAS["doorway_dawn_packed"], time="night", packed=False, her=True, chair_in=True)
 CAMERAS["doorway_night_off"] = dict(CAMERAS["doorway_night"], plate="doorway_night")
@@ -226,6 +226,9 @@ def apply_camera(name):
 
 def with_her(cfg, name):
     """Her, her quilt and her phone's light, for her cameras alone; her jacket goes with the chair, and the chest is shut."""
+    m = bpy.data.objects["mattress"]                               # pressed down under her, the quilt went through it: it lies lower for her
+    m["lies"] = m.get("lies", m.location.z)
+    m.location.z = m["lies"] - (0.13 if cfg.get("her") else 0.0)
     here = cfg.get("her", False)
     for o in S["her"]:
         o.hide_render = not here or bool(o.get("never"))

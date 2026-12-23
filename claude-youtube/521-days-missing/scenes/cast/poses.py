@@ -404,6 +404,26 @@ def mother_stand(holder, arm, body_obj, garments):
     return obs
 
 
+def teen_stand(holder, arm, body_obj, garments):
+    """Standing at a window, looking out, her hands empty. The editor's standing figure holds its feet apart and its arms off its sides like a
+    tailor's dummy: here her feet stand under her hips, the left one a little ahead, and her arms hang straight down, close by her, the hands
+    turned to her thighs and the fingers loose. Her back and head stay as they were made, so the figure stays even (23 Dec 2026)."""
+    for s, sg, ahead, out in (("l", 1, -0.028, 9.0), ("r", -1, 0.010, 6.0)):
+        th, kn, an = (br.bone_head(arm, f"{b}_{s}") for b in ("thigh", "calf", "foot"))
+        br.reach_chain(arm, f"thigh_{s}", f"calf_{s}", f"foot_{s}", Vector((th.x - sg * 0.006, an.y + ahead, an.z)), kn + Vector((0, -0.5, 0)))
+        stand_foot(arm, body_obj, s, out_deg=out)
+    for s, sg, ahead in (("l", 1, -0.050), ("r", -1, -0.034)):
+        sh, el, wr = (br.bone_head(arm, f"{b}_{s}") for b in ("upperarm", "lowerarm", "hand"))
+        span = 0.993 * ((el - sh).length + (wr - el).length)       # all but straight: the elbow keeps a little give
+        side = sg * 0.020
+        down = math.sqrt(span * span - side * side - ahead * ahead)
+        br.reach(arm, s, sh + Vector((side, ahead, -down)), sh + Vector((0.0, 0.45, -0.2)))
+        hand_dir(arm, s, Vector((-sg * 0.04, -0.14, -1.0)))
+        palm_to(arm, s, Vector((-sg, 0.0, 0.0)))
+        br.curl(arm, s, (24, 30, 22), (10, 16, 10))
+    return []
+
+
 def teen_sit_edge(holder, arm, body_obj, garments):
     seat_z = seat_height(body_obj, arm, garments + [body_obj])
     fz = floor_z(body_obj)
@@ -478,6 +498,45 @@ def teen_sit_floor(holder, arm, body_obj, garments):
     return [_phone(holder, arm, "prop_teen_phone", c, br.bone_head(arm, "head"), up_hint, "hand_r")]
 
 
+def teen_sit_bed(holder, arm, body_obj, garments):
+    """On the edge of a bed, at ease, made from the standing figure so that nothing in it leans to one side: the pelvis
+    rolled back a little as on a soft seat, the back gently rounded, thighs level, shins down, both soles flat, the
+    upper arms by her sides, a phone in both hands over her lap, her head a little bowed to it. Made for a camera
+    behind her: her hair lies down her back, over the hood."""
+    br.rot_world(arm, "pelvis", LEFT, -9)
+    for b, d in (("spine_01", 5), ("spine_02", 5), ("spine_03", 5), ("spine_04", 4), ("spine_05", 3)):
+        br.rot_world(arm, b, LEFT, d)
+    for s, sg in (("l", 1), ("r", -1)):
+        th = br.bone_head(arm, f"thigh_{s}")
+        a = (br.bone_head(arm, f"calf_{s}") - th).length
+        b = (br.bone_head(arm, f"foot_{s}") - br.bone_head(arm, f"calf_{s}")).length
+        knee = th + Vector((sg * 0.07, -1.0, -0.06)).normalized() * a
+        ankle = knee + Vector((sg * 0.015, 0.06, -1.0)).normalized() * b
+        br.reach_chain(arm, f"thigh_{s}", f"calf_{s}", f"foot_{s}", ankle, knee + Vector((0, -0.4, 0.4)))
+        stand_foot(arm, body_obj, s, out_deg=5)
+    sh = {s: br.bone_head(arm, f"upperarm_{s}") for s in "lr"}
+    hip = (br.bone_head(arm, "thigh_l") + br.bone_head(arm, "thigh_r")) / 2
+    knees = (br.bone_head(arm, "calf_l") + br.bone_head(arm, "calf_r")) / 2
+    centre = Vector((hip.x, hip.y + (knees.y - hip.y) * 0.42, hip.z + 0.175))       # the phone's middle, over her lap
+    up_hint = Vector((0, -0.62, 0.78)).normalized()              # its long side, tipped back toward her
+    for s, sg in (("l", 1), ("r", -1)):
+        wrist = centre + Vector((sg * 0.050, 0.035, -0.085))
+        br.reach(arm, s, wrist, sh[s] + Vector((sg * 0.22, 0.22, -0.30)))
+        hand_dir(arm, s, up_hint * 0.8 + Vector((-sg * 0.45, -0.25, 0)))
+        palm_to(arm, s, Vector((-sg, 0.15, 0.2)))
+        br.curl(arm, s, (32, 38, 24), (14, 22, 14))
+    for b, d in (("neck_01", 6), ("neck_02", 6), ("head", 9)):
+        br.rot_world(arm, b, LEFT, d)
+    hj = br.bone_head(arm, "head")
+    seat_z = seat_height(body_obj, arm, [body_obj])
+    pel, kn = br.bone_head(arm, "pelvis"), br.bone_head(arm, "calf_l")
+    hl, hr = br.bone_head(arm, "hand_l"), br.bone_head(arm, "hand_r")
+    c = (hl + hr) / 2 + up_hint * 0.068
+    front, depth = kn.y + 0.12, 0.9
+    return [prop_box(holder, "prop_teen_seat", (pel.x, front + depth / 2, seat_z - 0.10), (1.3, depth, 0.20), _mat("prop bed", (0.2, 0.2, 0.21), 0.9), 0.02),
+            _phone(holder, arm, "prop_teen_phone", c, hj + Vector((0, -0.09, 0.02)), up_hint, "hand_r")]
+
+
 def parent_call_hold(holder, arm, body_obj, garments):
     """Seated at a kitchen table, elbows on it, a phone held up in both hands in front of her face for a video
     call (hidden by her head from behind)."""
@@ -519,7 +578,7 @@ def parent_call_hold(holder, arm, body_obj, garments):
 POSES = {("agent_a", "seated"): agent_a_seated, ("deputy", "seated"): deputy_seated,
          ("agent_b", "stand"): agent_b_stand, ("agent_c", "stand"): agent_c_stand,
          ("parent", "stand"): parent_stand, ("mother", "stand"): mother_stand,
-         ("teen", "sit_edge"): teen_sit_edge, ("teen", "sit_floor"): teen_sit_floor,
+         ("teen", "stand"): teen_stand, ("teen", "sit_edge"): teen_sit_edge, ("teen", "sit_floor"): teen_sit_floor, ("teen", "sit_bed"): teen_sit_bed,
          ("parent", "call_hold"): parent_call_hold}
 
 
