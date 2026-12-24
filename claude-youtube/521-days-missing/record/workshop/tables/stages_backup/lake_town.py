@@ -1,0 +1,245 @@
+"""Stage: a few quiet residential blocks of a small Utah town under the range, by night and at first light. Generic: no
+real street, house or business, no lake, no sign, number, name or plate to read. No people in this stage, ever (`cast`
+is ignored), no photograph, no poster, no writing. Every lamp is cold white, the candle flames are near white, the dawn
+is pale and cold: nothing here is amber (amber is the film's signal only).
+
+Dials (environment):
+  TIME=night (default) | dawn     each camera has its own time (below); TIME must match for a final
+  CAR=0 (default) | 1             driveway only: 1 stands a plain dark unmarked SUV at the side street's kerb, frame left
+
+Cameras (V2 beats):
+  porch     night. The film's first frame: the family house from the lawn beside its front walk, the lantern by the shut
+            door the only lamp on, nobody; plain sky over the ridge, lighter than the roof, for the 521 DAYS counter
+            (centred, about y 80..450 of 1080, x 960 +- 350) (v2-01-01, v2-04-07)
+  street    night. Low on the wet front street looking west to the range: porch lamps, one street lamp, parked cars;
+            plain sky top left for the three-line chapter block (v2-02-01)
+  window    night. The house from across the street on a longer lens: the one upstairs window lit, its curtains still,
+            the porch lamp below (v2-02-02)
+  driveway  dawn. The drive running up to the shut garage door, the jacket on the concrete in the lower third, the porch
+            at the right edge; CAR=0|1 register to the pixel (v2-02-09, v2-02-10)
+  vigil     night. Candles in plain jars and pale flowers on and along a low brick wall (v2-04-05)
+  drone     dawn. High over the roofs toward the canyon mouth, a small grey quadcopter crossing (v2-02-11)
+  Aliases for naming finals: porch_night, street_night, window_night, driveway_dawn, vigil_night, drone_dawn.
+
+    TIME=night <bpy python> -I scenes/shoot.py -- lake_town porch out/stages/lake_town/final_porch_night.png --res 1920x1080 --spp 96
+    TIME=dawn CAR=1 <bpy python> -I scenes/shoot.py -- lake_town driveway out/stages/lake_town/final_driveway_dawn_car1.png ...
+
+Files: lake_town_geo.py (mesh tools), lake_town_mats.py (materials, sky, haze), lake_town_house.py (the family house),
+lake_town_set.py (the home lot, streets, neighbours, range), lake_town_yard.py (the jacket), lake_town_vigil.py,
+lake_town_aerial.py (the town from the air, the quadcopter), lake_town_cars.py. Only the sets that the asked cameras
+see are built (shoot.py's camera argument), each in its own collection, shown per camera. A wrapper on setkit.render
+sets each camera's lens shift and light trims; a render_pre handler builds the sky. Seed fixed: CAR pairs register.
+"""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "noir-kit"))
+sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, HERE)
+import bpy  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+import setkit as sk  # noqa: E402
+import lake_town_geo as g  # noqa: E402
+import lake_town_mats as mt  # noqa: E402
+import lake_town_set as st  # noqa: E402
+import lake_town_house as house  # noqa: E402
+import lake_town_cars as cars  # noqa: E402
+import lake_town_yard as yard  # noqa: E402
+import lake_town_vigil as vigil  # noqa: E402
+import lake_town_aerial as aerial  # noqa: E402
+
+TIME = os.environ.get("TIME", "night").strip().lower()
+CAR = os.environ.get("CAR", "0").strip()
+if TIME not in ("night", "dawn"):
+    raise ValueError(f"lake_town: TIME must be night or dawn, not {TIME!r}")
+if CAR not in ("0", "1"):
+    raise ValueError(f"lake_town: CAR must be 0 or 1, not {CAR!r}")
+
+EXPOSURE = {"night": -1.15, "dawn": -1.55}[TIME]
+
+
+def _cam(loc, az, lens, **kw):
+    """A level camera: azimuth in degrees from north (y), clockwise; the horizon is placed by shift_y."""
+    a = math.radians(az)
+    pitch = kw.pop("pitch", 0.0)
+    aim = (loc[0] + 50 * math.sin(a), loc[1] + 50 * math.cos(a), loc[2] + 50 * math.tan(math.radians(pitch)))
+    return dict(loc=loc, aim=aim, lens=lens, focus=None, fstop=kw.pop("fstop", 2.8), clip_end=30000.0, **kw)
+
+
+CAMERAS = {
+    "porch": _cam((9.95, -13.4, 1.05), -17.5, 25, shift_y=0.185, exposure=-0.40, time="night", beat="v2-01-01, v2-04-07"),
+    "street": _cam((46.0, -18.6, 0.85), 286.0, 33, shift_y=0.125, exposure=-0.35, time="night", beat="v2-02-01"),
+    "window": _cam((14.0, -19.5, 1.35), -27.5, 52, pitch=5.5, shift_y=0.055, focus_m=23.0, exposure=-0.60, time="night", beat="v2-02-02"),
+    "driveway": _cam((-1.6, -13.6, 1.38), -13.0, 24, shift_y=-0.11, time="dawn", beat="v2-02-09, v2-02-10"),
+    "vigil": dict(vigil.CAMERA, time="night", beat="v2-04-05"),
+    "drone": dict(aerial.CAMERA, time="dawn", beat="v2-02-11"),
+}
+for _n, _a in (("porch", "porch_night"), ("street", "street_night"), ("window", "window_night"),
+               ("driveway", "driveway_dawn"), ("vigil", "vigil_night"), ("drone", "drone_dawn")):
+    CAMERAS[_a] = CAMERAS[_n]
+
+# what each camera sees (collections), and its light trims (multipliers on the built powers)
+SHOW = {
+    "porch": ("house", "near", "streets", "homes", "trees", "poles", "range", "sky_lights"),
+    "street": ("house", "near", "streets", "homes", "home_lamps", "trees", "poles", "lamps", "parked", "range", "sky_lights"),
+    "window": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "window_fg"),
+    "driveway": ("house", "near", "streets", "homes", "trees", "range", "sky_lights", "driveway", "suv"),
+    "vigil": ("vigil", "sky_lights"),
+    "drone": ("aerial", "range", "sky_lights"),
+}
+TRIM = {
+    "porch": dict(room=0.0), "street": dict(room=1.0, porch=0.8), "window": dict(room=1.0, front=0.0), "driveway": dict(room=0.0, front=0.0, porch=0.35),
+    "vigil": {}, "drone": {},
+}
+_BASE = {k: k for k in SHOW}
+_BASE.update({"porch_night": "porch", "street_night": "street", "window_night": "window", "driveway_dawn": "driveway",
+              "vigil_night": "vigil", "drone_dawn": "drone"})
+
+
+def wanted():
+    """The cameras asked for on shoot.py's command line (all of them if that cannot be read)."""
+    try:
+        names = sys.argv[sys.argv.index("--") + 2].split(",")
+    except (ValueError, IndexError):
+        return set(SHOW)
+    got = {_BASE[n] for n in names if n in _BASE}
+    return got or set(SHOW)
+
+
+def which_camera():
+    cam = bpy.context.scene.camera
+    if cam is None:
+        return None
+    n = cam.get("stage_camera")
+    if n in _BASE:
+        return _BASE[n]
+    for n in SHOW:
+        if (cam.location - Vector(CAMERAS[n]["loc"])).length < 1e-3:
+            return n
+    return None
+
+
+def apply_camera(name):
+    cfg = CAMERAS.get(name, {})
+    sc = bpy.context.scene
+    cam = sc.camera
+    if cam is not None:
+        cam.data.clip_start, cam.data.clip_end = 0.03, 30000.0
+        cam.data.shift_y = cfg.get("shift_y", 0.0)
+        if cfg.get("focus_m"):
+            cam.data.dof.use_dof = True
+            cam.data.dof.focus_object = None
+            cam.data.dof.focus_distance = cfg["focus_m"]
+            cam.data.dof.aperture_fstop = cfg["fstop"]
+            cam.data.dof.aperture_blades = 0
+    show = set(SHOW.get(name, ()))
+    if CAR == "0":
+        show.discard("suv")
+    for c in bpy.context.scene.collection.children:
+        if c.name in ALL:
+            c.hide_render = c.name not in show
+    trim = TRIM.get(name, {})
+    for li in g.LIGHTS:
+        li["ob"].data.energy = li["power"] * trim.get(li["group"], 1.0)
+    if cfg.get("time") != TIME:
+        print(f"LAKE_TOWN note: camera {name} is planned for TIME={cfg.get('time')}, this run is TIME={TIME}", flush=True)
+    sc.cycles.seed = 0
+    sc.cycles.use_animated_seed = False
+    sc.cycles.sample_clamp_indirect = 3.0
+    sc.cycles.blur_glossy = 0.5
+    sc.cycles.caustics_reflective = False
+    sc.cycles.caustics_refractive = False
+    sc.cycles.transparent_max_bounces = 24
+    for k, v in (("denoising_prefilter", "ACCURATE"), ("denoising_quality", "HIGH"),
+                 ("denoising_input_passes", "RGB_ALBEDO_NORMAL")):
+        try:
+            setattr(sc.cycles, k, v)
+        except (AttributeError, TypeError):
+            pass
+    print(f"LAKE_TOWN camera {name} ({TIME}, CAR={CAR}): shows {sorted(show)}", flush=True)
+
+
+ALL = set().union(*SHOW.values())
+
+
+def _pre(scene, *_):
+    scene.cycles.adaptive_threshold = 0.015
+    if scene.world is not None and not scene.world.get("lake_sky"):
+        mt.build_world(scene.world, TIME)
+        scene.world["lake_sky"] = True
+
+
+def install_hook():
+    hs = bpy.app.handlers.render_pre
+    for h in [h for h in hs if getattr(h, "__name__", "") == "_pre"]:
+        hs.remove(h)
+    hs.append(_pre)
+    orig = getattr(sk.render, "_orig", sk.render)
+
+    def render(*args, **kw):
+        apply_camera(which_camera())
+        return orig(*args, **kw)
+    render._orig = orig
+    sk.render = render
+
+
+def sky_lights():
+    """The moon, high in the south-west, behind the camera's left shoulder at the house (night); the first light, a wide
+    soft source low in the east (dawn)."""
+    with g.into("sky_lights"):
+        if TIME == "night":
+            g.light("moon", "SUN", (0, 0, 60), 1.9, mt.MOON, "moon",
+                    rot=(math.radians(52.0), 0.0, math.radians(-58.0)), size=0.6)
+        else:
+            g.light("first_light", "SUN", (0, 0, 60), 4.2, mt.SUNRISE, "moon",
+                    rot=(math.radians(74.0), 0.0, math.radians(118.0)), size=1.6)
+
+
+def build(cast=True):
+    """`cast` is ignored: this stage has no people."""
+    want = wanted()
+    g.LIGHTS.clear()
+    g.HALOS.clear()
+    mt.materials(TIME)
+    sky_lights()
+    home = want & {"porch", "street", "window", "driveway"}
+    if home:
+        house.build()
+        with g.into("near"):
+            st.build_near()
+        with g.into("streets"):
+            st.build_streets(-4 if "street" in want else -2, 0, -1, 0)
+            # the valley floor past the blocks, out to the foot of the range
+            g.obj("valley", g.fast_mesh("valley", [(-1000, -5000, -0.172), (900, -5000, -0.172), (900, 5000, -0.172), (-1000, 5000, -0.172)],
+                                        [(0, 1, 2, 3)], mt.M["field"]))
+        designs = {k: None for k in range(9)}
+        with g.into("homes"):
+            for k in designs:
+                designs[k] = st.cottage(k, dim=TIME == "night")
+        with g.into("trees"):
+            kit = st.tree_kit()
+        st.build_homes(designs, kit)
+        st.build_poles()
+        if "street" in want:
+            st.parked(cars)
+    if home or "drone" in want:
+        with g.into("range"):
+            st.build_range(erode=True)
+    if "driveway" in want:
+        yard.build(cars, CAR == "1")
+    if "window" in want:
+        yard.window_branch(kit)
+    if "vigil" in want:
+        vigil.build()
+    if "drone" in want:
+        aerial.build(cars)
+    mt.haze_all(TIME)
+    install_hook()
+    print(f"LAKE_TOWN stage built for {sorted(want)}: TIME={TIME}, CAR={CAR}, {len(g.LIGHTS)} lights, {len(bpy.data.objects)} objects", flush=True)
+
+
+def frame_metadata(cam, scene, res):
+    return None

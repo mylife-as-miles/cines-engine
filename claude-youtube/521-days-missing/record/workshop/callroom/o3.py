@@ -1,0 +1,1 @@
+C.update(scale=1,s=.41,q=.775,space=.25,y0=-.955,z0=2.47,gap=.16,depth=.16,hall_shadow=False,shadow=.70,shl=dict(at=(-0.9,2.1,2.7),w=.4,h=.3),key=dict(P=900,at=(1.025,-0.74,1.648),w=.95,h=.10,col=(1.0,.76,.50)))

@@ -1,0 +1,70 @@
+# Mistakes, and the rule that came out of each
+
+Both films, November and December 2026. Written by Claude about its own work and the helpers it ran. Read it before a
+new production; add to it after one.
+
+## Telling the author the truth
+
+| What happened | Rule now |
+| --- | --- |
+| Clothes on the first figures did not fit, and Claude kept patching instead of saying early that the method could not work | When a method is not working after two tries, say so, say why, and offer another |
+| "3D" camera moves were faked by warping flat stills, which stretched faces, and this was not said plainly at first | Name a shortcut as a shortcut before the author finds it |
+| GPU cost estimates were confusing | One quote, one unit, before the work: what it buys and the most it can cost |
+| The author had to keep asking whether things were done, and where the full video was | Report without being asked: what is done, what is left, when; send finished parts early |
+| Music was delivered as a file the author could not open | Deliver formats that play on a phone |
+
+## Doing what was asked
+
+| What happened | Rule now |
+| --- | --- |
+| Most shots fell back to still pictures to save credits, when moving 3D was the reason for using Blender | Do not trade away the point of the job to save money; put the choice to the author |
+| Photographs the author supplied went unused, and later real material was used without imagination | Go through everything sent and say what each piece is doing in the cut |
+| Chess-like stone figures stood in for the idea of the game in the story | Make an original design that carries the same idea, and ask early for the author's own recording of a real game |
+| The second film lacked things the first had: a title after the hook, sound wave and captions on real voices | Before delivering, compare the cut against the previous film's habits |
+
+## Picture
+
+| What happened | Rule now |
+| --- | --- |
+| Garments built for other bodies, with no cloth solver | Clothes made for the body, or sewing patterns and a solver |
+| Clothes made by pushing the body's skin outward | Never. Real garments |
+| A test character rendered bald because hair was switched off | Every character is shown with hair, eyebrows and lashes |
+| A wrist left floating beside a ledge; bowed arms and splayed fingers in a last picture | Look at hands and arms enlarged, at the film's own framing |
+| A hand insert with no forearm looked stuck on | An insert needs a believable body and reason; check it at the cut's zoom |
+| A pose made for the floor, used on a bed, looked deformed | Make each pose for the furniture it sits on |
+| A figure's pose was checked on an unclothed body | No character is ever rendered undressed: check poses from joint numbers or on the dressed figure |
+| A glow in a window read as a house fire; an arrest van glowed like a toy | A fresh reviewer looks at every shot; small lights and pale paint get measured |
+| A real private house stood where the narration says "the house" | A real building must never appear to be a place it may not be |
+| Glossy, clean, floating graphics read as an advertisement | Real places, one visible light, a slow camera, small quiet type |
+| Thumbnails made from preview frames looked bad | Thumbnails get their own high-resolution pictures |
+
+## Pace and sound
+
+| What happened | Rule now |
+| --- | --- |
+| Shots averaged 3.4 seconds under slow narration and felt rushed | Hold about 4 to 5 seconds; give chapters a breath |
+| Title music came in before the title card and ended before it did | Time the music to the card |
+| Chapter breaks dropped the sound so far that they seemed like holes | A pause keeps room sound and music up |
+| A voice sped up by stretching no longer sounded like itself | Shorten pauses or use the voice model's speed setting |
+| An equalisation step recovered earlier was missing from a new cut script | Carry the whole sound chain into each new script and compare by ear |
+| Narrator takes are not identical from run to run, and a re-record overwrote split pieces | Keep approved takes; record into new names |
+
+## The work itself
+
+| What happened | Rule now |
+| --- | --- |
+| A restart stopped every helper mid-job | Commit source as it is written; make stages resumable |
+| Working scripts lived only in the temporary folder until the author asked for everything | Scripts that build the film go in the production's folder from the start |
+| Scripts pointed at temporary folders by default | Defaults are repository paths or settings |
+| A rebuilt figure did not appear because light layers were cached | Delete caches after changing a model |
+| The disk filled during final encodes | Delete segments and encoder logs; they can be made again |
+| The start time of a borrowed footage excerpt was never written down | Record every excerpt's source and in-point as it is cut |
+| The YouTube and reference sites could not be reached at first | Check network access at the start and ask for files |
+
+## Protecting people
+
+| Rule | Why it is written down |
+| --- | --- |
+| News clips are checked frame by frame | Station reports carry names and faces the film must not show |
+| The privacy check runs on every text file before every commit, and covers places, coordinates, map pins, file names and news links, not only the person's name | A name is not the only thing that identifies someone, and this repository is public |
+| A figure that stands for a protected person is always dressed, seen from behind, and checked that way in every working picture | The rule covers test renders and contact sheets, not only the film |

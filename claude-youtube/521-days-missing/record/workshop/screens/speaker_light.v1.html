@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>speaker light</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE SPEAKERPHONE'S LIGHT of "521 Days Missing" (shot plan: graphics, "speaker_light"): a small recolour layer over
+// call_room.speaker. The plate's small light is cold white; this layer turns it AMBER (the tip has landed) with the
+// glow it throws on the speaker's grille. Transparent everywhere else; no beep, no ring, no word, no pulse: one quiet
+// change of colour, then steady.
+// Contract (tools/README.md): window.draw(mode, t) draws from t alone; window.READY; optional window.PLAN; setBG(url)
+// for previews only (draws a plate under the layer; the cut never calls it).
+//
+// States (a shot id works as the mode; "main" and "screen" read PLAN.shot, else PLAN.state):
+//   turn   cold (nothing drawn) until PLAN.turn (0.8 s), then amber over 0.5 s, held                       07-03
+//   amber  amber from the first frame, steady                                                             11-17
+//   cold   nothing (the plate's own cold light)
+// PLAN: where the light is, in the plate's pixels scaled to 1920 x 1080 (the frame before any move):
+//   at [x, y] (the light's centre), r (its radius, px), grille {c: [x, y], rx, ry, rot (degrees)} (the grille's ellipse
+//   in the frame; the glow is clipped to it), spill (the glow's reach on the grille, px; 1.7 rx by default: the far
+//   end of the grille stays cold). The call_room stage should return these with its screen pins (the light's centre
+//   and radius, the grille's ellipse); until it does, the defaults below are a stand-in and the layer must not be used.
+// A layer does not follow the plate's move in the assembler, so the layer follows it here: push (%), secs (the shot's
+// (frames - 1) / 24), z0 (the assembler's base zoom, 1.004 for a 16:9 plate with no drift). With them the light lands
+// on the same pixel in every frame of a pushed shot; without push the layer is fixed (a locked-off shot).
+// pass: "amber" draws the same (it is all amber) on black.
+const AMB = a => `rgba(255,176,72,${a})`, HOT = a => `rgba(255,212,150,${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), ramp = (t, a, b) => cl((t - a) / (b - a)), span = (t, a, b) => sm(ramp(t, a, b));
+const P = () => window.PLAN || {};
+const W = 1920, H = 1080;
+
+const SHOTS = { '07-03': { state: 'turn' }, '11-17': { state: 'amber' } };
+const DEF = { at: [1130, 640], r: 6, grille: { c: [930, 604], rx: 165, ry: 50, rot: -2 } };
+function config(mode) {
+  const p = P(), key = (mode === 'screen' || mode === 'main') ? (p.shot || p.state || 'amber') : mode;
+  const c = Object.assign({ state: key }, DEF, SHOTS[key] || {}, p);
+  if (p.state && (mode === 'screen' || mode === 'main')) c.state = p.state;
+  if (!['turn', 'amber', 'cold'].includes(c.state)) c.state = 'amber';
+  return c;
+}
+// the assembler's move for a 16:9 plate (tools/assemble.py plan_move, move_affine): zoom in log space about the centre
+function zoomAt(c, t) {
+  if (!c.push) return 1;
+  const z0 = c.z0 ?? 1.004, z1 = z0 * (1 + c.push / 100), u = cl(t / (c.secs || 4));
+  return z0 * Math.pow(z1 / z0, u);
+}
+
+let off = null;                                      // the grille glow's own canvas
+function offCtx() {
+  if (!off) { off = document.createElement('canvas'); off.width = W; off.height = H; }
+  const o = off.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); return o;
+}
+let bgImg = null;
+window.setBG = url => new Promise(r => { if (!url) { bgImg = null; return r(); } const i = new Image(); i.onload = () => { bgImg = i; r(); }; i.src = url; });
+window.draw = (mode, t) => {
+  const c = config(mode), ctx = document.getElementById('c').getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.filter = 'none';
+  const z = zoomAt(c, t), M = ([x, y]) => [W / 2 + z * (x - W / 2), H / 2 + z * (y - H / 2)];
+  if (c.pass === 'amber') { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  else if (bgImg) {                                  // previews only: the plate under the layer, with the same move
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.drawImage(bgImg, -W / 2, -H / 2, W, H); ctx.restore();
+  }
+  const a = c.state === 'amber' ? 1 : c.state === 'turn' ? span(t, c.turn ?? 0.8, (c.turn ?? 0.8) + 0.5) : 0;
+  if (a <= 0) return;
+  const [x, y] = M(c.at), R = c.r * z, G = c.grille, [gx, gy] = M(G.c);
+  // the glow on the grille: from the light, falling off fast across the grille, clipped to the grille's ellipse on a
+  // second canvas and laid on through a blur, so its edge is soft (a light on a grille has no outline of its own)
+  const o = offCtx();
+  o.save(); o.beginPath(); o.ellipse(gx, gy, G.rx * z, G.ry * z, (G.rot || 0) * Math.PI / 180, 0, 7); o.clip();
+  const sp = (c.spill ?? 1.7 * G.rx) * z, g = o.createRadialGradient(x, y, 0, x, y, sp);
+  g.addColorStop(0, AMB(0.26 * a)); g.addColorStop(0.3, AMB(0.11 * a)); g.addColorStop(0.65, AMB(0.035 * a)); g.addColorStop(1, AMB(0));
+  o.fillStyle = g; o.fillRect(x - sp, y - sp, 2 * sp, 2 * sp); o.restore();
+  ctx.filter = `blur(${(7 * z).toFixed(2)}px)`; ctx.drawImage(off, 0, 0); ctx.filter = 'none';
+  // the halo in the air around the light, then its core (hot at the centre, amber at the rim) over the cold one
+  const hr = 11 * R, h = ctx.createRadialGradient(x, y, 0, x, y, hr);
+  h.addColorStop(0, AMB(0.4 * a)); h.addColorStop(0.28, AMB(0.13 * a)); h.addColorStop(1, AMB(0));
+  ctx.fillStyle = h; ctx.beginPath(); ctx.arc(x, y, hr, 0, 7); ctx.fill();
+  const cr = 1.8 * R, k = ctx.createRadialGradient(x, y, 0, x, y, cr);
+  k.addColorStop(0, HOT(a)); k.addColorStop(0.42, HOT(a)); k.addColorStop(0.72, AMB(a)); k.addColorStop(1, AMB(0));
+  ctx.fillStyle = k; ctx.beginPath(); ctx.arc(x, y, cr, 0, 7); ctx.fill();
+};
+window.READY = true;
+</script></body></html>

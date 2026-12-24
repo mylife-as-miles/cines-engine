@@ -1,0 +1,265 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>calendar</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+html,body{margin:0;background:#05070a}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE CALENDAR of "521 Days Missing" (shot plan: graphics, "calendar"): plain paper wall-calendar months, May 2025 to
+// November 2026, with their real weekdays (weeks start on Sunday; 1 November 2026 is a Sunday), past days crossed in thin
+// pencil, dates ringed in a cold ballpoint. Nothing amber, nothing red, no day number the narration does not say.
+// Contract (tools/README.md): window.draw(mode, t) draws from t alone; window.READY; optional window.PLAN.
+//
+// Two surfaces (PLAN.surface):
+//   page   the sheet's print as an ALBEDO filling the whole canvas (paper about 0.94, ink about 0.13, pencil about 0.45),
+//          for search_desk.calendar through its corner pins (cut kind "page", tex {"gfx": "calendar", "mode": ...}); the
+//          plate's lamp lights it. The canvas takes the sheet's shape: PLAN.aspect = page_calendar's width / height
+//          (default 0.813); its height is 1440 px.
+//   full   the sheet(s) lit on the film's dark ground, opaque 1920 x 1080, for a full-frame shot. Nothing sits in the
+//          bottom-right timestamp corner.
+// Modes (each a shot; "screen" reads PLAN.state with surface page, "main" reads PLAN.state with surface full):
+//   aug    04-02  AUGUST 2025; days crossed through PLAN.through (20), and PLAN.add (3) more crosses drawn one by one
+//                 from PLAN.t0 (0.6 s) every PLAN.every (0.9 s): days passing, never a day named.     default surface page
+//   flip   04-11 / 04-13  pages flip upward from PLAN.from to PLAN.to ("2025-09".."2026-03"; flip2 = "2026-04".."2026-10"),
+//                 one every PLAN.per s (0.7; flip2 0.62) from PLAN.start (0.35); each page crossed through; the last page
+//                 (where it stops) crossed through PLAN.last days (flip: all, flip2: 0, a clean October: no day named).
+//   nov1   07-14  NOVEMBER 2026, the 1st ringed at PLAN.ring (0.6 s).                                     default surface page
+//   nov24  10-14  NOVEMBER 2026, the 1st already ringed; the 2nd ringed at PLAN.r2 (0.5 s), the 4th at PLAN.r4 (1.5 s).
+//   span   12-03  MAY 2025 and NOVEMBER 2026 side by side; the 29th ringed at PLAN.d1 (0.45 s, "May 29, 2025"), the 1st
+//                 at PLAN.d2 (1.9 s, "November 1, 2026"). No crosses.                                     default surface full
+// The month and year printed on the sheet are the shot's words (AUGUST 2025, ...): lay no type layer for them.
+const W = 1920, H = 1080;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a));
+const sm = u => (u = cl(u), u * u * (3 - 2 * u));
+const ioCubic = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const ioSine = u => 0.5 - 0.5 * Math.cos(Math.PI * cl(u));
+const PL = () => window.PLAN || {};
+const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1);
+  t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const MONTHS = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+const DOW = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const monthInfo = (y, m) => ({ first: new Date(Date.UTC(y, m, 1)).getUTCDay(), days: new Date(Date.UTC(y, m + 1, 0)).getUTCDate() });
+const parseYM = s => { const [y, m] = String(s).split('-').map(Number); return { y, m: m - 1 }; };
+const addM = (ym, k) => { const i = ym.y * 12 + ym.m + k; return { y: Math.floor(i / 12), m: i % 12 }; };
+const mDiff = (a, b) => (b.y * 12 + b.m) - (a.y * 12 + a.m);
+
+// ---- colours (albedo for the page surface; the full surface multiplies its light over the same albedo) --------------
+const PAPER = [240, 238, 233], INK = [30, 33, 38], RULE = [168, 168, 166], GRAPH = [92, 95, 100], PEN = [44, 56, 78];
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+// ---- the sheet's layout, in sheet px (w x h) ------------------------------------------------------------------------
+function layout(w, h) {
+  const mx = 0.065 * w, gx0 = mx, gx1 = w - mx, gy0 = 0.215 * h, gy1 = 0.955 * h;
+  return { w, h, mx, gx0, gx1, gy0, gy1, cw: (gx1 - gx0) / 7, rh: (gy1 - gy0) / 6,
+    title: 0.083 * w, tBase: 0.112 * h, rule: 0.142 * h, head: 0.066 * w, hBase: 0.192 * h, numS: 0.066 * w };
+}
+function cellOf(L, info, d) { const k = info.first + d - 1, c = k % 7, r = Math.floor(k / 7);
+  return { x: L.gx0 + c * L.cw, y: L.gy0 + r * L.rh, w: L.cw, h: L.rh }; }
+function font(g, wt, size, track = 0) { g.font = `${wt} ${size.toFixed(2)}px Archivo`; g.letterSpacing = `${(size * track).toFixed(2)}px`; }
+// the day number's box (left, baseline, width, cap height) inside its cell
+function numBox(g, L, cell, d) { font(g, 520, L.numS); const s = String(d), tw = g.measureText(s).width;
+  const x = cell.x + 0.14 * L.cw, base = cell.y + 0.17 * L.rh + 0.70 * L.numS; return { x, base, w: tw, cap: 0.70 * L.numS }; }
+
+// paper: a faint mottle and fibre, the same every frame
+const PAPERS = {};
+function paperTex(w, h) {
+  const key = w + 'x' + h; if (PAPERS[key]) return PAPERS[key];
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  const sw = 48, sh = Math.round(48 * h / w), s = document.createElement('canvas'); s.width = sw; s.height = sh;
+  const sg = s.getContext('2d'), sd = sg.createImageData(sw, sh), r1 = rng(11);
+  for (let i = 0; i < sw * sh; i++) { const v = 255 - Math.round(r1() * 9); sd.data[i * 4] = v; sd.data[i * 4 + 1] = v; sd.data[i * 4 + 2] = v; sd.data[i * 4 + 3] = 255; }
+  sg.putImageData(sd, 0, 0);
+  g.fillStyle = rgb(PAPER); g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = 'multiply'; g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h), r2 = rng(23);
+  for (let i = 0; i < w * h; i++) { const n = (r2() - 0.5) * 7; d.data[i * 4] += n; d.data[i * 4 + 1] += n; d.data[i * 4 + 2] += n; }
+  g.globalCompositeOperation = 'source-over'; g.putImageData(d, 0, 0);
+  return (PAPERS[key] = c);
+}
+
+// a pencil cross over a cell: two strokes, each a little irregular, drawn on by u in [0, 2]
+function crossPath(L, cell, d) {
+  const r = rng(1000 + d * 7), j = () => (r() - 0.5) * 0.06;
+  const ix = 0.17, iy = 0.16, x0 = cell.x, y0 = cell.y, cw = cell.w, ch = cell.h;
+  const P = (fx, fy) => [x0 + (fx + j()) * cw, y0 + (fy + j()) * ch];
+  return [[P(ix, iy), P(0.5, 0.5), P(1 - ix, 1 - iy)], [P(1 - ix, iy), P(0.5, 0.5), P(ix, 1 - iy)]].map(s => {
+    const b = (r() - 0.5) * 0.05;                      // a slight bow, as a hand draws it
+    return [s[0], [s[1][0] + b * cw, s[1][1] - b * ch], s[2]]; });
+}
+function quadPts(p, n = 24) { const o = []; for (let i = 0; i <= n; i++) { const u = i / n, a = (1 - u) * (1 - u), b = 2 * u * (1 - u), c = u * u;
+  o.push([a * p[0][0] + b * p[1][0] + c * p[2][0], a * p[0][1] + b * p[1][1] + c * p[2][1]]); } return o; }
+function strokePart(g, pts, u) {
+  if (u <= 0) return; let L = 0; const seg = [];
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); L += l; }
+  let left = L * cl(u); g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length && left > 0; i++) { const l = seg[i - 1], f = Math.min(1, left / l);
+    g.lineTo(mix(pts[i - 1][0], pts[i][0], f), mix(pts[i - 1][1], pts[i][1], f)); left -= l; }
+  g.stroke();
+}
+function drawCross(g, L, cell, d, u) {          // u: 0..2 (first stroke 0..1, second 1..2)
+  const s = crossPath(L, cell, d), lw = Math.max(1.3, 0.0029 * L.w);
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let k = 0; k < 2; k++) { const v = cl(u - k); if (v <= 0) continue; const pts = quadPts(s[k]);
+    g.strokeStyle = rgb(GRAPH, 0.10); g.lineWidth = lw * 2.4; strokePart(g, pts, v);      // graphite's soft edge
+    g.strokeStyle = rgb(GRAPH, 0.72); g.lineWidth = lw; strokePart(g, pts, v); }
+  g.restore();
+}
+// a ring round a day's number: one loop and a little more, drawn by u in [0, 1]
+function drawRing(g, L, cell, d, u) {
+  if (u <= 0) return; const b = numBox(g, L, cell, d), r = rng(500 + d * 13);
+  const rx = Math.max(b.w / 2 + 0.30 * L.numS, 0.56 * L.numS), ry = 0.58 * L.numS;
+  const cx = Math.min(Math.max(b.x + b.w / 2, cell.x + rx * 1.1 + 3), cell.x + cell.w - rx * 1.1 - 3), cy = b.base - b.cap / 2;
+  const a0 = -2.25 + (r() - 0.5) * 0.3, sweep = 2 * Math.PI + 0.55, tilt = -0.12 + (r() - 0.5) * 0.08, n = 72, pts = [];
+  for (let i = 0; i <= n; i++) { const f = i / n, a = a0 + sweep * f, k = 0.94 + 0.10 * f + 0.025 * Math.sin(3 * a + r() * 0.2);
+    const x = Math.cos(a) * rx * k, y = Math.sin(a) * ry * k;
+    pts.push([cx + x * Math.cos(tilt) - y * Math.sin(tilt), cy + x * Math.sin(tilt) + y * Math.cos(tilt)]); }
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = rgb(PEN, 0.92); g.lineWidth = Math.max(2, 0.0068 * L.w); strokePart(g, pts, ioSine(u));
+  g.restore();
+}
+
+// one month's print, cached: paper, title, weekdays, grid, numbers and the crosses through day `thru`
+const SHEETS = {};
+function sheet(w, h, y, m, thru) {
+  const key = [w, h, y, m, thru].join('|'); if (SHEETS[key]) return SHEETS[key];
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), L = layout(w, h), info = monthInfo(y, m);
+  g.drawImage(paperTex(w, h), 0, 0);
+  // title: the month in light tracked capitals, the year heavy (the supers' date system)
+  g.fillStyle = rgb(INK); g.textBaseline = 'alphabetic';
+  font(g, 340, L.title, 0.15); const mon = MONTHS[m]; g.fillText(mon, L.mx, L.tBase);
+  const mw = g.measureText(mon).width; font(g, 720, L.title, 0.02); g.fillText(String(y), L.mx + mw + 0.32 * L.title, L.tBase);
+  g.fillStyle = rgb(RULE); g.fillRect(L.gx0, L.rule, L.gx1 - L.gx0, Math.max(1.2, 0.0022 * w));
+  // weekdays
+  font(g, 430, L.head, 0.04); g.fillStyle = rgb(INK, 0.62); g.textAlign = 'center';
+  DOW.forEach((s, i) => g.fillText(s, L.gx0 + (i + 0.5) * L.cw, L.hBase)); g.textAlign = 'left';
+  // the grid: six weeks, hairlines
+  g.strokeStyle = rgb(RULE); g.lineWidth = Math.max(1, 0.0019 * w); g.beginPath();
+  for (let r = 0; r <= 6; r++) { const yy = Math.round(L.gy0 + r * L.rh) + 0.5; g.moveTo(L.gx0, yy); g.lineTo(L.gx1, yy); }
+  for (let k = 0; k <= 7; k++) { const xx = Math.round(L.gx0 + k * L.cw) + 0.5; g.moveTo(xx, L.gy0); g.lineTo(xx, L.gy1); }
+  g.stroke();
+  // the cells outside the month, a shade darker
+  g.fillStyle = rgb([0, 0, 0], 0.035);
+  for (let k = 0; k < 42; k++) { if (k >= info.first && k < info.first + info.days) continue;
+    const cc = k % 7, rr = Math.floor(k / 7); g.fillRect(L.gx0 + cc * L.cw + 1, L.gy0 + rr * L.rh + 1, L.cw - 2, L.rh - 2); }
+  // numbers
+  g.fillStyle = rgb(INK); font(g, 520, L.numS, 0);
+  for (let d = 1; d <= info.days; d++) { const cell = cellOf(L, info, d), b = numBox(g, L, cell, d); font(g, 520, L.numS, 0); g.fillText(String(d), b.x, b.base); }
+  for (let d = 1; d <= Math.min(thru, info.days); d++) drawCross(g, L, cellOf(L, info, d), d, 2);
+  return (SHEETS[key] = c);
+}
+
+// ---- a sheet in place, with what is drawn on it now -----------------------------------------------------------------
+// spec: {y, m, thru, crosses: [{d, t0}], rings: [{d, t0}] (t0 <= -1: already there)}
+const CROSS_T = 0.42, RING_T = 0.62;
+function sheetNow(w, h, spec, t) {
+  const base = sheet(w, h, spec.y, spec.m, spec.thru || 0);
+  const dyn = (spec.crosses || []).length || (spec.rings || []).length;
+  if (!dyn) return base;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), L = layout(w, h), info = monthInfo(spec.y, spec.m);
+  g.drawImage(base, 0, 0);
+  for (const x of spec.crosses || []) drawCross(g, L, cellOf(L, info, x.d), x.d, 2 * ramp(t, x.t0, x.t0 + CROSS_T));
+  for (const x of spec.rings || []) drawRing(g, L, cellOf(L, info, x.d), x.d, x.t0 <= -1 ? 1 : ramp(t, x.t0, x.t0 + RING_T));
+  return c;
+}
+
+// ---- the flip: the top page lifts about its top edge and goes over, revealing the next ----------------------------
+// pages: [spec...]; k = index of the page on top; u = the current flip's progress (0..1) or 0 between flips
+function drawStack(g, x, y, w, h, pages, k, u, t, lit) {
+  const under = pages[Math.min(k + 1, pages.length - 1)], top = pages[k];
+  if (u <= 0 || k >= pages.length - 1) { g.drawImage(sheetNow(w, h, top, t), x, y, w, h); return; }
+  const th = ioCubic(u) * Math.PI / 2, ch = Math.cos(th);   // th: 0 flat on the wall .. pi/2 edge-on at the top
+  g.drawImage(sheetNow(w, h, under, t), x, y, w, h);
+  // the lifted page's shadow on the next, strongest just under its lower edge
+  const ey = y + h * ch, sd = Math.sin(th);
+  if (ch > 0.002) {
+    const gr = g.createLinearGradient(0, ey, 0, ey + h * 0.10 * (0.4 + sd));
+    gr.addColorStop(0, `rgba(0,0,0,${0.34 * sd})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(x, ey, w, h * 0.10 * (0.4 + sd));
+    g.fillStyle = `rgba(0,0,0,${0.10 * sd})`; g.fillRect(x, y, w, ey - y);
+    // the page itself, foreshortened, turning away from the light
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    g.drawImage(sheetNow(w, h, top, t), x, y, w, h * ch);
+    g.fillStyle = `rgba(0,0,0,${0.42 * Math.pow(sd, 1.4)})`; g.fillRect(x, y, w, h * ch);
+    g.fillStyle = `rgba(255,255,255,${0.12 * Math.sin(2 * th)})`; g.fillRect(x, ey - 2, w, 2);   // its lit lower edge
+    g.restore();
+  }
+}
+
+// ---- the modes ------------------------------------------------------------------------------------------------------
+function stateOf(mode, t) {
+  const P = PL();
+  if (mode === 'aug') {
+    const thru = num(P.through, 20), add = num(P.add, 3), t0 = num(P.t0, 0.6), every = num(P.every, 0.9), cr = [];
+    for (let i = 0; i < add; i++) cr.push({ d: thru + 1 + i, t0: t0 + i * every });
+    return { pages: [{ y: 2025, m: 7, thru, crosses: cr }], k: 0, u: 0 };
+  }
+  if (mode === 'flip' || mode === 'flip2') {
+    const two = mode === 'flip2', a = parseYM(P.from || (two ? '2026-04' : '2025-09')), b = parseYM(P.to || (two ? '2026-10' : '2026-03'));
+    const n = mDiff(a, b) + 1, last = P.last === undefined ? (two ? 0 : 'all') : P.last, pages = [];
+    for (let i = 0; i < n; i++) { const ym = addM(a, i), info = monthInfo(ym.y, ym.m);
+      pages.push({ y: ym.y, m: ym.m, thru: i < n - 1 || last === 'all' ? info.days : num(last, 0) }); }
+    const per = num(P.per, two ? 0.62 : 0.7), start = num(P.start, 0.35), dur = Math.min(0.38, per * 0.6);
+    const f = Math.max(0, Math.min(n - 1, Math.floor((t - start) / per) + 1));   // flips begun
+    if (t < start) return { pages, k: 0, u: 0 };
+    const k = f - 1, u = ramp(t, start + k * per, start + k * per + dur);
+    return u >= 1 ? { pages, k: k + 1, u: 0 } : { pages, k, u };
+  }
+  if (mode === 'nov1') return { pages: [{ y: 2026, m: 10, thru: 0, rings: [{ d: 1, t0: num(P.ring, 0.6) }] }], k: 0, u: 0 };
+  if (mode === 'nov24') return { pages: [{ y: 2026, m: 10, thru: 0, rings: [{ d: 1, t0: -1 }, { d: 2, t0: num(P.r2, 0.5) }, { d: 4, t0: num(P.r4, 1.5) }] }], k: 0, u: 0 };
+  if (mode === 'span') return { span: true, pages: [{ y: 2025, m: 4, thru: 0, rings: [{ d: 29, t0: num(P.d1, 0.45) }] },
+                                                   { y: 2026, m: 10, thru: 0, rings: [{ d: 1, t0: num(P.d2, 1.9) }] }] };
+  throw new Error('calendar: unknown mode ' + mode);
+}
+
+// the full surface's ground and light
+function ground(g) {
+  g.fillStyle = '#05070a'; g.fillRect(0, 0, W, H);
+  const gr = g.createRadialGradient(W * 0.5, H * 0.47, 0, W * 0.5, H * 0.47, 980);
+  gr.addColorStop(0, 'rgba(26,33,42,0.70)'); gr.addColorStop(0.55, 'rgba(15,20,26,0.38)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+function lightOver(g, x, y, w, h, lx, ly) {          // a cold-neutral lamp pool over a sheet (multiply)
+  g.save(); g.globalCompositeOperation = 'multiply';
+  const gr = g.createRadialGradient(lx, ly, 0, lx, ly, Math.hypot(w, h) * 0.82);
+  gr.addColorStop(0, 'rgb(214,214,212)'); gr.addColorStop(0.45, 'rgb(170,172,175)'); gr.addColorStop(1, 'rgb(64,68,75)');
+  g.fillStyle = gr; g.fillRect(x, y, w, h); g.restore();
+}
+function shadowUnder(g, x, y, w, h) {
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.75)'; g.shadowBlur = 46; g.shadowOffsetY = 16; g.fillStyle = '#0b0d10';
+  g.fillRect(x + 6, y + 6, w - 12, h - 12); g.restore();
+}
+
+const SW = 700, SH = 860;                         // a full-surface sheet
+window.draw = (mode, t) => {
+  const cv = document.getElementById('c'), P = PL();
+  let surface = P.surface;
+  if (mode === 'screen' || mode === 'main') { surface = surface || (mode === 'screen' ? 'page' : 'full'); mode = P.state || (mode === 'screen' ? 'aug' : 'span'); }
+  const st = stateOf(mode, t);
+  surface = surface || (st.span ? 'full' : 'page');
+  if (surface === 'page') {
+    if (st.span) throw new Error('calendar: span is a full-frame state');
+    const hh = 1440, ww = Math.round(hh * num(P.aspect, 0.813));
+    if (cv.width !== ww || cv.height !== hh) { cv.width = ww; cv.height = hh; }
+    const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ww, hh);
+    drawStack(g, 0, 0, ww, hh, st.pages, st.k, st.u, t);
+    return;
+  }
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); ground(g);
+  if (st.span) {
+    const gap = 120, x0 = (W - 2 * SW - gap) / 2, y0 = 92;
+    st.pages.forEach((p, i) => { const x = x0 + i * (SW + gap); shadowUnder(g, x, y0, SW, SH);
+      g.drawImage(sheetNow(SW, SH, p, t), x, y0, SW, SH); lightOver(g, x, y0, SW, SH, x + SW * (i ? 0.30 : 0.70), y0 + SH * 0.34); });
+  } else {
+    const x = (W - SW) / 2, y0 = 92; shadowUnder(g, x, y0, SW, SH);
+    drawStack(g, x, y0, SW, SH, st.pages, st.k, st.u, t); lightOver(g, x, y0, SW, SH, x + SW * 0.42, y0 + SH * 0.28);
+  }
+};
+Promise.all(['340 60px Archivo', '430 46px Archivo', '520 46px Archivo', '720 60px Archivo'].map(f => document.fonts.load(f)))
+  .then(() => { window.READY = true; });
+</script></body></html>

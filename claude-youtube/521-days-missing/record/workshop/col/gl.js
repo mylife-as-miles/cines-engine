@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1920,height:1080}});
+const r=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=1920;c.height=1080;const g=c.getContext('webgl2');if(!g)return 'no webgl2';const e=g.getExtension('WEBGL_debug_renderer_info');
+const mk=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x};
+const P=g.createProgram();g.attachShader(P,mk(g.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`));g.attachShader(P,mk(g.FRAGMENT_SHADER,`#version 300 es
+precision highp float;out vec4 o;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<8;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+void main(){vec2 u=gl_FragCoord.xy/1080.;float s=0.;for(int i=0;i<24;i++)s+=fb(u*4.+float(i)*.1+t);o=vec4(vec3(s/24.),1);}`));g.linkProgram(P);g.useProgram(P);
+const px=new Uint8Array(4);const t0=performance.now();for(let i=0;i<3;i++){g.uniform1f(g.getUniformLocation(P,'t'),i);g.drawArrays(g.TRIANGLES,0,3);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);}return [e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'?',(performance.now()-t0)/3,g.getParameter(g.MAX_TEXTURE_SIZE)]});console.log(r);await b.close()})()

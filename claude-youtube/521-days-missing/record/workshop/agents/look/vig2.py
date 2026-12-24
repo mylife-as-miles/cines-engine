@@ -1,0 +1,12 @@
+"""04-05: the people become silhouettes against the evening sky, the ribbon that hung in the air is gone; candles, flowers, wall and sky stay"""
+import cv2, numpy as np
+Q = "$WORK/agents/look/t/"; H, W = 1080, 1920; f = 1.5
+c = np.load(Q + "v_noribbon.npy"); a = (c.astype(np.float32) / 255) ** 2.2; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); blur = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
+k = np.zeros((H, W), np.uint8); cv2.fillPoly(k, [np.int32(np.float32([(0, 0), (912, 0), (920, 30), (919, 90), (914, 150), (916, 180), (908, 196), (905, 332), (840, 336), (700, 347), (555, 362), (470, 374), (380, 384), (140, 402), (0, 412)]) * f * 16)], 255, cv2.LINE_AA, 4); m = blur(k.astype(np.float32) / 255, 1.6)
+L = a @ np.float32([.0722, .7152, .2126]); r, g, b = a[..., 2], a[..., 1], a[..., 0]
+fl = ((r > g * 1.75) & (r > b * 1.05) & (yy > 246 * f) & (xx > 495 * f) & (xx < 602 * f)).astype(np.uint8); fl = cv2.morphologyEx(fl, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)); fl = cv2.morphologyEx(fl, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+boxes = [(240, 330, 292, 404), (300, 340, 356, 394), (412, 318, 460, 388), (508, 326, 542, 376), (588, 332, 626, 372), (638, 328, 680, 364), (752, 308, 782, 356), (788, 306, 812, 350), (900, 306, 926, 342)]; ca = np.zeros((H, W), np.float32)
+for x0, y0, x1, y1 in boxes: ca = np.maximum(ca, np.clip(1 - np.maximum(np.abs(xx - (x0 + x1) * f / 2) / ((x1 - x0) * f / 2), np.abs(yy - (y0 + y1) * f / 2) / ((y1 - y0) * f / 2)), 0, 1) * 5)
+keep = np.clip(np.maximum(blur(fl.astype(np.float32), 1.5), blur(np.clip(ca, 0, 1), 3)), 0, 1)
+q = np.interp(yy[:, 0], [0, 190 * f, 270 * f, 400 * f], [.50, .58, .74, .92]).astype(np.float32)[:, None]; w = m * (1 - keep); skin = ((r > g * 1.45) & (g > b * 1.02) & (L > .10) & (yy < 215 * f) & (xx < 920 * f)).astype(np.uint8); skin = cv2.morphologyEx(skin, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); skin = np.clip(blur(cv2.dilate(skin, np.ones((9, 9), np.uint8)).astype(np.float32), 2.5), 0, 1) * m; print('skin px', int((skin > .5).sum())); gray = L[..., None] * np.float32([1.12, 1.0, .92]); x = a * (1 - .5 * w[..., None]) + gray * .5 * w[..., None]; x = x * (1 - w + w * q)[..., None] * (1 - .62 * skin)[..., None]
+im = (np.clip(x, 0, 1) ** (1 / 2.2) * 255 + .5 + (np.random.default_rng(3).random((H, W, 1)) - .5) * .9).clip(0, 255).astype(np.uint8); cv2.imwrite("out/stages/lake_town/color_vigil_night_still.png", im, [cv2.IMWRITE_PNG_COMPRESSION, 4]); cv2.imwrite(Q + "v3.jpg", cv2.resize(im, (1280, 720), interpolation=cv2.INTER_AREA), [1, 92])

@@ -2,7 +2,7 @@
 
 Videos made the Claude Film way (in code, with our own voices, score and mix), shaped for YouTube: the first seconds earn the click's promise, the edit is tighter than a festival cut, text survives a phone screen, and the thumbnail is designed with the video, not after it. Cuts of an existing film stay with the film (`claude-film/autopilot/cuts/`); this studio is for videos made for YouTube first, and the platform rules here apply to both.
 
-Contents: 1 Formats · 2 A YouTube cut of a film · 3 Long-form made for YouTube · 4 Shorts · 5 Captions · 6 Thumbnails · 7 Packaging · 8 Delivery specs · 9 Ideas, packaging and growth (Paddy Galloway's system)
+Contents: 1 Formats · 2 A YouTube cut of a film · 3 Long-form made for YouTube · 4 Shorts · 5 Captions · 6 Thumbnails · 7 Packaging · 8 Delivery specs · 9 Ideas, packaging and growth (Paddy Galloway's system) · 10 Documentaries from real stories
 
 ## 1. Formats
 
@@ -236,3 +236,21 @@ already gives the outcome ("Now She's Serving Life"), so the two cell thumbnails
 moment before [1:31:52, 1:12:47]; only "IS THIS YOURS?" at the inspection table is click-to-unpause. The full stop splits
 the title in two, where his model is one sentence with a twist. Worth testing: a one-sentence title that keeps the
 outcome open, with the inspection-table thumbnail leading the Test & Compare.
+
+## 10. Documentaries from real stories (two productions)
+
+The full method is in `claude-youtube/false-floor/HOW_WE_MAKE_VIDEOS.md`, the lessons in `MISTAKES.md` beside it.
+The short form:
+
+- **Order:** brief and decisions table, fact-check, narrator takes (they set the clock), catalogue of real material,
+  judged treatments and one shot plan, look boards, build with builder and critic helpers, cut from the timed
+  narration, sound, a reviewer who sees only frames, delivery, packaging.
+- **The author approves** wordings, voice, look and characters before anything long or paid is made.
+- **Picture:** shots of about 4 to 5 s; something moves in every shot; real places with one visible light; no on-screen
+  labels or source credits; straight and match cuts, no black.
+- **Sound:** about -14 LUFS; never stretch a voice to speed it; real voices whole, captioned, with a sound wave; one
+  piece of music, entering softly.
+- **Protected people** are never named or shown, in the film or in any committed file. Run a privacy check that covers
+  places, coordinates, links and file names before every commit of a public repository.
+- **Real people** are never altered in photographs or video; an accused is never drawn or acted.
+

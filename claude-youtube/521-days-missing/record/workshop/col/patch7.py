@@ -1,0 +1,17 @@
+import re
+def sub(s, a, b, n=1):
+    assert a in s, a[:90]; return s.replace(a, b, n)
+p='gfx3/shaders/air.glsl'; s=open(p).read()
+s=sub(s,'*near*far*h*cloudK; }','*near*far*h*cloudK*smoothstep(.10,.34,abs(V.z)); }'); open(p,'w').write(s)
+p='gfx3/shaders/land.glsl'; s=open(p).read()
+s=sub(s,'hh=pos.z/max(relief,.01)','hh=(pos.z-up)/max(relief,.01)')
+s=sub(s,'A=mix(A,vec3(.80,.86,.97)*(.92+.16*n2),cov*step(.002,season.x)); }','A=mix(A,vec3(.50,.60,.80)*(.90+.25*n2+.25*nn),cov*step(.002,season.x)); }')
+s=sub(s,'C*=1.-.55*sd;','C*=1.-.62*sd;')
+open(p,'w').write(s)
+p='gfx3/shots_map.py'; s=open(p).read()
+s=sub(s,'LAND, C0 = 3.02,','LAND, C0 = 3.12,'); s=sub(s,'D = day(t); u = (D - 1) / 520','D = day(round(t * FPS) / FPS); u = (day(t) - 1) / 520')
+s=sub(s,'mixf(10, 52, max(0, el))','mixf(9, 38, max(0, el))'); s=sub(s,'(440, (0., .2, .05)), (521, (.10, 0., .85))','(440, (0., .2, .05)), (521, (.06, 0., .62))')
+s=sub(s,'mixf(96, 176, ss(.2, LAND, t))','mixf(100, 205, ss(.2, LAND, t))'); s=sub(s,'hit = ss(LAND - .04, LAND + .06, t)','hit = ss(4.0, 4.1, t)'); s=sub(s,'io((t - LAND + .04) / .45, 2)','io((t - 4.0) / .4, 2)')
+s=sub(s,'at=C0 + (66, -128), half=118','at=C0 + (66, -150), half=140'); s=sub(s,'(LAND, np.log(830.)), (dur, np.log(900.))','(LAND, np.log(800.)), (dur, np.log(850.))')
+s=sub(s,'from gl import Camera,','from gl import FPS, Camera,')
+open(p,'w').write(s); print('ok')

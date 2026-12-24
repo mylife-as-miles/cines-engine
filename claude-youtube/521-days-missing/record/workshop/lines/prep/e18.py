@@ -1,0 +1,7 @@
+import sys; sys.path.insert(0,'$WORK/lines/prep'); from ed import edit
+edit('shots_lines.py',[
+ ("stand=[(.02, .12), (.545, -.428)],","stand=[(.02, .12), (.545, -.428)], level=322,"),
+ ("hole = cv2.dilate((np.max(F, 0) > 20).astype(np.uint8), np.ones((9, 9), np.uint8)); return np.concatenate([cv2.inpaint(A, hole, 9, cv2.INPAINT_TELEA)]","hole = cv2.dilate((np.max(F, 0) > 20).astype(np.uint8), np.ones((9, 9), np.uint8)); B = cv2.inpaint(A, hole, 9, cv2.INPAINT_TELEA)\n    if \"level\" in r:                                                                             # below this row things run level across the picture: the table goes on behind whoever sits at it\n        C = A.astype(np.float32); y0 = r[\"level\"]\n        for y in range(y0, 540):\n            e = np.flatnonzero(np.diff(np.r_[0, hole[y], 0].astype(int)))\n            for a, b in zip(e[::2], e[1::2]): u = np.linspace(0, 1, b - a)[:, None]; C[y, a:b] = C[y, max(0, a - 9):a].mean(0) * (1 - u) + C[y, b:b + 9].mean(0) * u\n        w = np.clip((np.arange(540) - y0) / 22, 0, 1)[:, None, None] * hole[..., None]; B = np.round(B * (1 - w) + cv2.GaussianBlur(C, (0, 0), 1.) * w).astype(np.uint8)\n    return np.concatenate([B]"),
+])
+s='$WORK/lines/work/gfx3/shots_lines.py'; a=open(s).read()
+x='hashlib.md5(f.read_bytes() + repr(r[\'outline\']).encode())'; assert a.count(x)==1; a=a.replace(x,"hashlib.md5(f.read_bytes() + repr((r['outline'], r.get('level'))).encode())"); open(s,'w').write(a)

@@ -1,0 +1,204 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>call window</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1600" height="1000"></canvas>
+<script>
+'use strict';
+// THE CALL WINDOW of "521 Days Missing" (shot plan: graphics, "call_window"). An unbranded dark rounded window on the
+// call room's laptop: two tiles of undifferentiated soft blurred shapes (out-of-focus room light: bands and patches,
+// never a figure, a hood, a head or anything that stands for the girl) and the film's signal, an AMBER waveform driven
+// by smooth noise, never by a voice: low and steady, with no rise or flattening on any word (it is stationary: the same
+// amplitude at every moment, so nothing in the picture changes on the hard lines 01.04 and 08.03). No words, no names,
+// no product, no buttons that say anything; the window has no title and no controls but three blank dim discs.
+// Contract (tools/README.md): window.draw(mode, t) draws from t alone; window.READY; optional window.PLAN.
+//
+// Modes (a shot id works as the mode; "screen" and "main" read PLAN.shot, else PLAN.state):
+//   live     the window, tiles blurred, the amber waveform moving            01-02 01-05 01-18 01-19 08-02 08-06 08-08
+//   waiting  empty tiles, a flat cold line: not yet confirmed                07-17
+//   golive   waiting, then live at PLAN.live (0.7 s): the shapes come up in the tiles and the line warms to amber and
+//            rises to its steady amplitude over 1.2 s                         07-18
+//   wave     full frame: the waveform alone, amber on near-black, with its own push (4 % over 1.4 s)    01-04
+// Devices: the screen modes draw the laptop's face at 16:10 (1600 x 1000, opaque); PLAN.size [w, h] sets the face's
+// own aspect from the stage's pins (the layout scales with the width and centres in the height). PLAN.device "full"
+// draws any state full frame (1920 x 1080, opaque, over the film's dark ground, with fine grain).
+// PLAN (all optional): shot, state, size, device, live (s), amp (the waveform's amplitude, 1), push (%), secs (the
+// push's length, s), pass: "amber" (only the amber, on black: a mask or an add layer for laying the signal back after
+// the grade, which desaturates whatever it is composited under).
+// Palette (shared with the map and the other screens): ink 238,240,242 · cold 196,212,228 · amber 255,176,72.
+const AMB = a => `rgba(255,176,72,${a})`, COLD = a => `rgba(196,212,228,${a})`, INK = a => `rgba(238,240,242,${a})`;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const sm = u => (u = cl(u), u * u * (3 - 2 * u)), ramp = (t, a, b) => cl((t - a) / (b - a)), span = (t, a, b) => sm(ramp(t, a, b));
+const P = () => window.PLAN || {};
+// gradient noise in one dimension, from a sine hash: smooth, stationary, deterministic; about [-1, 1]
+const hash1 = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453123; return x - Math.floor(x); };
+function noise1(x) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+  return 2 * mix((hash1(i) * 2 - 1) * f, (hash1(i + 1) * 2 - 1) * (f - 1), u); }
+
+const SHOTS = { '01-02': { state: 'live' }, '01-04': { state: 'wave', push: 4, secs: 1.4 }, '01-05': { state: 'live' },
+  '01-18': { state: 'live' }, '01-19': { state: 'live' }, '07-17': { state: 'waiting' }, '07-18': { state: 'golive' },
+  '08-02': { state: 'live' }, '08-06': { state: 'live' }, '08-08': { state: 'live' } };
+function config(mode) {
+  const p = P(), key = (mode === 'screen' || mode === 'main') ? (p.shot || p.state || (mode === 'main' ? 'wave' : 'live')) : mode;
+  const c = Object.assign({ state: key }, SHOTS[key] || {}, p);
+  if (p.state && (mode === 'screen' || mode === 'main')) c.state = p.state;
+  if (!['live', 'waiting', 'golive', 'wave'].includes(c.state)) c.state = 'live';
+  c.device = c.device || (c.state === 'wave' ? 'full' : 'laptop');
+  return c;
+}
+
+// ---- the waveform -------------------------------------------------------------------------------------------------
+// Displacement along the trace (u in [0, 1]) at time t: a carrier of about seven cycles that travels slowly along
+// the line, its amplitude held between 0.62 and 1 and its phase bent by smooth noise, plus a little fine noise. The
+// modulation is narrow on purpose: the line never bursts, never flattens, and its statistics do not change with t, so
+// it is as busy at 30 s as at 3 s and nothing in it can be read as speech.
+function waveY(u, t, s) {
+  const m = 0.81 + 0.19 * noise1(u * 2.3 + t * 0.37 + s * 3.1);
+  const ph = 1.3 * noise1(u * 3.1 - t * 0.29 + 7 + s) + 0.6 * noise1(u * 6.7 + t * 0.53 + 13 + s * 2.2);
+  const car = Math.sin(Math.PI * 2 * (u * 7.0 - t * 0.31) + ph + s);
+  return 0.82 * m * car + 0.18 * noise1(u * 15.0 + t * 1.2 + 29 + s * 1.3);
+}
+const taper = u => Math.pow(Math.sin(Math.PI * cl(u)), 0.65);
+// the trace from x0 to x1 about the centre line y, amplitude A; k in [0, 1] warms it from the flat cold line (0) to the
+// live amber trace (1); lw the line's width; ao: the amber pass (no cold parts)
+function trace(ctx, x0, x1, y, A, lw, t, k, ao) {
+  const N = 360, pts = (amp, s) => { const p = new Path2D();
+    for (let i = 0; i <= N; i++) { const u = i / N, yy = y - amp * taper(u) * waveY(u, t, s); i ? p.lineTo(mix(x0, x1, u), yy) : p.moveTo(x0, yy); }
+    return p; };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (!ao) {                                                   // the axis: a cold hairline with end ticks (exact, quiet)
+    ctx.strokeStyle = COLD(0.07); ctx.lineWidth = Math.max(1, lw * 0.3);
+    ctx.beginPath(); ctx.moveTo(x0 - lw * 6, y); ctx.lineTo(x1 + lw * 6, y);
+    for (const x of [x0 - lw * 6, x1 + lw * 6]) { ctx.moveTo(x, y - lw * 2.2); ctx.lineTo(x, y + lw * 2.2); }
+    ctx.stroke();
+  }
+  if (k < 1 && !ao) {                                          // the flat cold line, fading as the trace warms
+    ctx.strokeStyle = COLD(0.5 * (1 - k)); ctx.lineWidth = lw * 0.7;
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+  }
+  if (k > 0) {
+    const amp = A * sm(k);
+    ctx.strokeStyle = AMB(0.36 * k); ctx.lineWidth = lw * 0.45;                    // a second, quieter trace
+    ctx.stroke(pts(amp * 0.55, 3.1));
+    ctx.shadowColor = AMB(0.75 * k); ctx.shadowBlur = lw * 4;                     // the main trace and its glow
+    ctx.strokeStyle = AMB(0.97 * k); ctx.lineWidth = lw; ctx.stroke(pts(amp, 0));
+    ctx.shadowBlur = 0;
+  }
+  ctx.restore();
+}
+
+// ---- the tiles ----------------------------------------------------------------------------------------------------
+// Each tile is a defocused room: painted small (128 x 72) as a few soft bands and patches of cold grey light, then
+// scaled up smoothly and blurred, so nothing in it has an edge. The shapes are placed so that none reads as a figure:
+// no blob centred over a darker mass, nothing round in the upper middle. They drift a few per cent over many seconds.
+const TW = 128, TH = 72, TILE = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; return c; });
+function paintTile(i, t, k) {
+  const c = TILE[i], g = c.getContext('2d'), n = s => noise1(t * 0.06 + s);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
+  g.fillStyle = i ? 'rgb(22,27,33)' : 'rgb(25,30,36)'; g.fillRect(0, 0, TW, TH);
+  if (k <= 0) return c;
+  g.globalAlpha = k;
+  const band = (x, w, a) => { const gr = g.createLinearGradient((x - w) * TW, 0, (x + w) * TW, 0);
+    gr.addColorStop(0, 'rgba(160,174,190,0)'); gr.addColorStop(0.5, `rgba(160,174,190,${a})`); gr.addColorStop(1, 'rgba(160,174,190,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, TW, TH * 0.9); };
+  const hband = (y, h, a) => { const gr = g.createLinearGradient(0, (y - h) * TH, 0, (y + h) * TH);
+    gr.addColorStop(0, 'rgba(140,154,170,0)'); gr.addColorStop(0.5, `rgba(140,154,170,${a})`); gr.addColorStop(1, 'rgba(140,154,170,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, TW, TH); };
+  const patch = (x, y, r, rgb, a) => { const gr = g.createRadialGradient(x * TW, y * TH, 0, x * TW, y * TH, r * TW);
+    gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, TW, TH); };
+  if (i === 0) {          // a tall soft window-light at the left third; a dim floor patch low right; a faint corner
+    band(0.17 + 0.02 * n(1), 0.085, 0.46);
+    patch(0.76 + 0.03 * n(2), 0.84 + 0.02 * n(3), 0.30, '122,134,148', 0.38);
+    patch(0.95, 0.04, 0.34, '92,102,114', 0.22);
+    const d = g.createLinearGradient(0, TH, TW * 0.6, 0); d.addColorStop(0, 'rgba(6,8,10,0.35)'); d.addColorStop(1, 'rgba(6,8,10,0)');
+    g.fillStyle = d; g.fillRect(0, 0, TW, TH);
+  } else {                // a broad band of light across the top; a pale patch low left; a dim patch at the right edge
+    hband(0.24 + 0.02 * n(4), 0.11, 0.36);
+    patch(0.14 + 0.02 * n(5), 0.86, 0.34, '130,142,156', 0.34);
+    patch(0.97, 0.62 + 0.03 * n(6), 0.26, '80,90,102', 0.24);
+  }
+  return c;
+}
+function tile(ctx, i, x, y, w, h, r, t, k) {
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip();
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.filter = `blur(${Math.round(w / 90)}px)`;
+  ctx.drawImage(paintTile(i, t, k), x - w * 0.04, y - h * 0.04, w * 1.08, h * 1.08);
+  ctx.filter = 'none';
+  const v = ctx.createRadialGradient(x + w / 2, y + h / 2, h * 0.3, x + w / 2, y + h / 2, w * 0.62);   // the lens's falloff
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.38)'); ctx.fillStyle = v; ctx.fillRect(x, y, w, h);
+  ctx.restore();
+  ctx.strokeStyle = COLD(0.06); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(x + 0.75, y + 0.75, w - 1.5, h - 1.5, r); ctx.stroke();
+}
+
+// ---- the window ---------------------------------------------------------------------------------------------------
+// Laid out in a 1600 x 1000 face; drawn at scale sc about (ox, oy). live: the tiles' shapes (0..1); warm: the trace.
+function callWindow(ctx, t, sc, ox, oy, live, warm, amp, ao) {
+  ctx.save(); ctx.translate(ox, oy); ctx.scale(sc, sc);
+  const X = 70, Y = 56, WW = 1460, WH = 888;
+  if (!ao) {
+    ctx.fillStyle = 'rgb(16,19,24)'; ctx.beginPath(); ctx.roundRect(X, Y, WW, WH, 22); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(X, Y, WW, WH, 22); ctx.clip();
+    ctx.fillStyle = 'rgb(21,25,31)'; ctx.fillRect(X, Y, WW, 48);                                  // a blank title band
+    ctx.fillStyle = COLD(0.05); ctx.fillRect(X, Y + 48, WW, 1.5);
+    ctx.restore();
+    ctx.strokeStyle = COLD(0.08); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(X + 0.75, Y + 0.75, WW - 1.5, WH - 1.5, 22); ctx.stroke();
+    const tw = 678, th = 381, ty = 140;
+    tile(ctx, 0, 110, ty, tw, th, 14, t, live);
+    tile(ctx, 1, 812, ty, tw, th, 14, t, live);
+    for (const dx of [-76, 0, 76]) {                                                             // three blank dim discs
+      ctx.fillStyle = COLD(0.07); ctx.beginPath(); ctx.arc(800 + dx, 884, 19, 0, 7); ctx.fill();
+      ctx.strokeStyle = COLD(0.1); ctx.lineWidth = 1.5; ctx.stroke(); }
+  }
+  trace(ctx, 190, 1410, 704, 44 * amp, 4.5, t, warm, ao);
+  ctx.restore();
+}
+
+// ---- full-frame ground, grain, the push ---------------------------------------------------------------------------
+const GND = [5, 7, 10];
+function ground(ctx, W, H) {
+  ctx.fillStyle = `rgb(${GND})`; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.48, 80, W * 0.5, H * 0.5, W * 0.7);
+  g.addColorStop(0, 'rgba(24,31,40,0.55)'); g.addColorStop(0.55, 'rgba(14,19,25,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function grain(ctx, W, H, t) {                         // fresh grain each frame (about 1.3 levels), from t alone
+  let s = (9173 + Math.round(t * 24) * 131) >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() + r() + r() - 1.5) * 2.6; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+// a constant-rate push in log zoom (it never stops, so a cut can land anywhere): push % over secs
+const pushK = (c, t) => c.push ? Math.exp(Math.log(1 + c.push / 100) * t / (c.secs || 4)) : 1;
+
+const DEV = { laptop: [1600, 1000], full: [1920, 1080] };
+window.draw = (mode, t) => {
+  const c = config(mode), cv = document.getElementById('c');
+  const [W, H] = c.device === 'full' ? DEV.full : (c.size || DEV.laptop);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext('2d'), ao = c.pass === 'amber', amp = c.amp ?? 1;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.shadowBlur = 0;
+  let live = 1, warm = 1;
+  if (c.state === 'waiting') { live = 0; warm = 0; }
+  if (c.state === 'golive') { const L = c.live ?? 0.7; live = span(t, L, L + 1.2); warm = span(t, L, L + 1.2); }
+  if (c.device === 'full') {
+    if (ao) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); } else ground(ctx, W, H);
+    const k = pushK(c, t);
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-W / 2, -H / 2);
+    if (c.state === 'wave') trace(ctx, W * 0.17, W * 0.83, H * 0.5, 66 * amp, 4.2, t, 1, ao);
+    else callWindow(ctx, t, 1.0, (W - 1600) / 2, (H - 1000) / 2, live, warm, amp, ao);
+    ctx.restore();
+    if (!ao) grain(ctx, W, H, t);
+    return;
+  }
+  // the laptop's face: the desktop behind the window, a cold near-black with a breath of light at its centre
+  if (ao) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  else {
+    ctx.fillStyle = 'rgb(8,10,13)'; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.5, W * 0.65);
+    g.addColorStop(0, 'rgba(40,50,62,0.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  const sc = W / 1600;
+  callWindow(ctx, t, sc, 0, (H - 1000 * sc) / 2, live, warm, amp, ao);
+};
+window.READY = true;
+</script></body></html>

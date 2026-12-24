@@ -1,0 +1,3 @@
+import sys; sys.path.insert(0,'$WORK/lines/prep'); from ed import edit
+edit('shaders/lines_rooms.glsl',[("float ign(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031+mom*.0713); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z)-.5; }","float ign(vec2 p){ return fract(52.9829189*fract(dot(floor(p)+5.588238*mom,vec2(.06711056,.00583715))))-.5; }")])
+edit('shots_lines.py',[("(.04, 4), (.34, 12), (.58, 8), (.64, 5), (.96, 9), (1.02, 5), (1.34, 9), (1.42, 5), (1.76, 9), (2.12, 5), (2.45, 9), (2.92, 11), (3.20, 9), (3.5, 6), (9, 4)","(.04, 4), (.34, 16), (.58, 8), (.64, 5), (.96, 16), (1.02, 5), (1.34, 16), (1.42, 5), (1.76, 16), (2.12, 5), (2.45, 12), (2.92, 16), (3.20, 10), (3.5, 6), (9, 4)")])

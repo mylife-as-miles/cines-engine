@@ -1,0 +1,16 @@
+import sys,re,json
+s=open(sys.argv[1],encoding='utf-8').read()
+m=re.search(r'var ytInitialPlayerResponse = (\{.*?\});(?:var meta|</script>)',s)
+if not m:
+    print("no player response"); sys.exit()
+d=json.loads(m.group(1))
+vd=d.get('videoDetails',{})
+mf=d.get('microformat',{}).get('playerMicroformatRenderer',{})
+print("TITLE:",vd.get('title'))
+print("CHANNEL:",vd.get('author'),vd.get('channelId'))
+print("LEN:",vd.get('lengthSeconds'),"VIEWS:",vd.get('viewCount'))
+print("PUBLISH:",mf.get('publishDate'),"UPLOAD:",mf.get('uploadDate'))
+print("PLAYABLE:",d.get('playabilityStatus',{}).get('status'))
+tr=d.get('captions',{}).get('playerCaptionsTracklistRenderer',{}).get('captionTracks',[])
+for t in tr: print("CAP:",t.get('languageCode'),t.get('kind',''),t.get('baseUrl')[:300])
+print("DESC:",vd.get('shortDescription'))

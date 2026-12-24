@@ -1,0 +1,150 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>table thread</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// THE THREAD of "521 Days Missing" (shot plan: graphics, "table_thread"): a thin amber thread lying on the table of
+// game_table.two between the two pawns, drawn from one base to the other in 20 frames, with a faint amber line of light
+// on the table under it. A chance connection: the only amber in the frame. Transparent layer over the plate, after the
+// grade. Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY; optional window.PLAN; window.setBG.
+//
+// Where the pawns are: out/stages/game_table/two_positions.json when the stage has written it (the two base positions in
+// frame pixels; any plain shape: [[x,y],[x,y]], {"pawns"|"positions"|"bases"|"points": [...]}, {"a": [x,y], "b": [x,y]},
+// [{"base_px": [x,y]}, ...], with "resolution"/"res"/"size" [w,h] or the data file's plate_size), else the stand-ins in
+// gfx/data/table_thread.json (fractions of the plate). A missing file is never fetched. PLAN.pawns overrides (fractions,
+// or plate px with PLAN.res). The thread runs from the first pawn (left) to the second.
+// Following the plate's move: as chain_words.html, PLAN.follow {"size": [pw, ph], "zoom": [z0, z1], "c0", "c1",
+// "frames": n, "at": s} from the shot's edit-list source move, or {"push": 3, "frames": n} for a plain push, so the
+// thread stays on the table under the push.
+//
+// Modes ("main" reads PLAN.state):
+//   draw   06-05 (PLAN.at 0.7 s), 11-04 (PLAN.at 0.3 s): the thread draws in 20 frames from PLAN.at, a soft bright head
+//          leading it; the light under it follows the head and settles
+//   on     10-09: the thread lies there from the first frame
+// PLAN (all optional): state, at, frames (20), pawns, res, r (inset from each base centre, fraction of plate width),
+// bow (sag toward the camera, fraction of the length, 0.018), width (core px at 1920, 1.7), follow.
+const W = 1920, H = 1080, FPS = 24;
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a));
+const sm = u => (u = cl(u), u * u * (3 - 2 * u));
+const ioCubic = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const PL = () => window.PLAN || {};
+const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
+const AMB = '255,176,72', AMB_HOT = '255,214,150';
+
+// ---- data ------------------------------------------------------------------------------------------------------------
+const HASH = new URLSearchParams(location.hash.slice(1));
+const rel = p => p.startsWith('/') ? 'file://' + p : '../' + p;
+let DATA = null, STAGE = null;
+const LISTS = {};                                     // file:// directory listings: a missing file is never fetched
+async function listing(u) {
+  if (!(u in LISTS)) LISTS[u] = fetch(u).then(r => r.text()).then(s => new Set([...s.matchAll(/addRow\("((?:[^"\\]|\\.)*)"/g)]
+    .map(m => { try { return JSON.parse('"' + m[1] + '"'); } catch (e) { return m[1]; } }))).catch(() => new Set());
+  return LISTS[u];
+}
+async function exists(p) {
+  const parts = p.split('/').filter(Boolean); let base = p.startsWith('/') ? 'file:///' : '../';
+  for (const part of parts) { if (!(await listing(base)).has(part)) return false; base += part + '/'; }
+  return true;
+}
+const isXY = v => Array.isArray(v) && v.length >= 2 && isFinite(+v[0]) && isFinite(+v[1]) && typeof v[0] !== 'object';
+function xyOf(p) {
+  if (isXY(p)) return [+p[0], +p[1]];
+  if (p && typeof p === 'object') {
+    for (const k of ['base_px', 'base', 'px', 'pos', 'position', 'xy']) if (isXY(p[k])) return [+p[k][0], +p[k][1]];
+    if (isFinite(+p.x) && isFinite(+p.y)) return [+p.x, +p.y];
+  }
+  return null;
+}
+function pawnsOf(j) {                                 // two base points and a resolution from a stage file of any plain shape
+  const res = j && (j.resolution || j.res || j.size || j.frame) || null;
+  let a = Array.isArray(j) ? j : null;
+  if (!a && j && typeof j === 'object') for (const k of ['pawns', 'positions', 'bases', 'points', 'pawn_bases', 'two'])
+    if (Array.isArray(j[k])) { a = j[k]; break; }
+  if (!a && j && typeof j === 'object') {             // keyed points, those named for a base first
+    const ks = Object.keys(j).filter(k => !/^(resolution|res|size|frame|camera)$/i.test(k) && xyOf(j[k]));
+    ks.sort((p, q) => (/base/i.test(q) ? 1 : 0) - (/base/i.test(p) ? 1 : 0)); a = ks.map(k => j[k]);
+  }
+  if (!Array.isArray(a)) return null;
+  const pts = a.map(xyOf).filter(Boolean).slice(0, 2);
+  if (pts.length < 2) return null;
+  pts.sort((p, q) => p[0] - q[0]);
+  return { pts, res: isXY(res) ? res : null };
+}
+async function init() {
+  DATA = await fetch(HASH.get('data') ? rel(HASH.get('data')) : 'data/table_thread.json').then(r => r.json());
+  for (const f of DATA.stage_files || []) {
+    if (STAGE || !(await exists(f))) continue;
+    try { const p = pawnsOf(await fetch(rel(f)).then(r => r.json())); if (p) STAGE = Object.assign(p, { file: f }); } catch (e) { /* not ours */ }
+  }
+}
+
+// ---- the plate's move (tools/assemble.py plan_move / move_affine) ---------------------------------------------------
+function affine(t) {
+  const F = PL().follow;
+  if (!F) return { s: W / DATA.plate_size[0], tx: 0, ty: 0, pw: DATA.plate_size[0], ph: DATA.plate_size[1] };
+  const [pw, ph] = F.size || (STAGE && STAGE.res) || DATA.plate_size, n = F.frames || 1, i = Math.round((t + (F.at || 0)) * FPS), u = cl(i / Math.max(1, n - 1));
+  // {push, frames}: a push-only move as tools/assemble.py plan_move plans it (centre fixed, zoom from just over 1)
+  const zb = Math.max(1, (W / pw) / Math.max(W / pw, H / ph) * 1.004, (H / ph) / Math.max(W / pw, H / ph) * 1.004);
+  const [z0, z1] = F.zoom || (F.push !== undefined ? (F.push >= 0 ? [zb, zb * (1 + F.push / 100)] : [zb * (1 - F.push / 100), zb]) : [1, 1]);
+  const z = z0 * Math.pow(z1 / z0, u), s = Math.max(W / pw, H / ph) * z;
+  const c0 = F.c0 || [0.5, 0.5], c1 = F.c1 || c0, cx = mix(c0[0], c1[0], u), cy = mix(c0[1], c1[1], u);
+  const hx = W / (2 * s), hy = H / (2 * s), x = Math.min(Math.max(cx * pw, hx), pw - hx), y = Math.min(Math.max(cy * ph, hy), ph - hy);
+  return { s, tx: W / 2 - s * x, ty: H / 2 - s * y, pw, ph };
+}
+function pawnFracs() {
+  const P = PL();
+  if (P.pawns) { const r = P.res; return P.pawns.map(p => r ? [p[0] / r[0], p[1] / r[1]] : p); }
+  if (STAGE) { const r = STAGE.res || DATA.plate_size, frac = STAGE.pts.every(p => p[0] <= 1.001 && p[1] <= 1.001);
+    return STAGE.pts.map(p => frac ? p : [p[0] / r[0], p[1] / r[1]]); }
+  return DATA.pawns;
+}
+
+// the thread's curve: a quadratic from base to base, inset by the base radius, sagging toward the camera
+function curve(A) {
+  const P = PL(), f = pawnFracs(), [a, b] = f.map(p => [A.s * p[0] * A.pw + A.tx, A.s * p[1] * A.ph + A.ty]);
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+  const r = num(P.r, DATA.r) * A.s * A.pw, p0 = [a[0] + ux * r, a[1] + uy * r], p2 = [b[0] - ux * r, b[1] - uy * r];
+  let nx = -uy, ny = ux; if (ny < 0) { nx = -nx; ny = -ny; }   // the normal that points down the screen (toward camera)
+  const bow = num(P.bow, 0.018) * L, m = [(p0[0] + p2[0]) / 2 + nx * bow * 2, (p0[1] + p2[1]) / 2 + ny * bow * 2];
+  return { p0, m, p2, scale: A.s * A.pw / W };
+}
+const qpt = (c, u) => [mix(mix(c.p0[0], c.m[0], u), mix(c.m[0], c.p2[0], u), u), mix(mix(c.p0[1], c.m[1], u), mix(c.m[1], c.p2[1], u), u)];
+function path(g, c, u0, u1, n = 48) {
+  g.beginPath(); for (let i = 0; i <= n; i++) { const p = qpt(c, mix(u0, u1, i / n)); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }
+}
+
+window.setBG = u => new Promise(r => { const im = new Image(); im.onload = () => { window.__BG = im; r(); }; im.onerror = () => r(); im.src = u; });
+
+window.draw = (mode, t) => {
+  const g = document.getElementById('c').getContext('2d'), P = PL();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  if (mode === 'main') mode = P.state || 'on';
+  let u, head;                                        // u: how much of the thread is drawn; head: the leading glow (0..1)
+  if (mode === 'on') { u = 1; head = 0; }
+  else if (mode === 'draw') { const at = num(P.at, 0.7), d = num(P.frames, 20) / FPS;
+    u = ioCubic(ramp(t, at, at + d)); head = u > 0 ? (1 - sm(ramp(t, at + d - 0.08, at + d + 0.35))) : 0; }
+  else throw new Error('table_thread: unknown mode ' + mode);
+  if (u <= 0) return;
+  const c = curve(affine(t)), k = c.scale, w = num(P.width, 1.7) * k, settle = mode === 'on' ? 1 : sm(ramp(u, 0.6, 1));
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  // the light on the table: a soft wide band just below the thread, brighter where the head has been
+  g.save(); g.translate(0, 3 * k); path(g, c, 0, u);
+  g.strokeStyle = `rgba(${AMB},${(0.12 + 0.08 * settle).toFixed(3)})`; g.lineWidth = 30 * k; g.filter = `blur(${(10 * k).toFixed(1)}px)`; g.stroke();
+  g.strokeStyle = `rgba(${AMB},${(0.16 + 0.08 * settle).toFixed(3)})`; g.lineWidth = 9 * k; g.filter = `blur(${(3.5 * k).toFixed(1)}px)`; g.stroke();
+  g.restore();
+  // the thread: a glow and a thin core
+  path(g, c, 0, u); g.filter = 'none';
+  g.strokeStyle = `rgba(${AMB},0.35)`; g.lineWidth = w * 3.2; g.shadowColor = `rgba(${AMB},0.8)`; g.shadowBlur = 10 * k; g.stroke();
+  g.shadowBlur = 0; g.strokeStyle = `rgba(${AMB},0.95)`; g.lineWidth = w; g.stroke();
+  g.strokeStyle = `rgba(${AMB_HOT},0.55)`; g.lineWidth = Math.max(0.6, w * 0.45); g.stroke();
+  // the head
+  if (head > 0.01) {
+    const p = qpt(c, u), R = 22 * k, gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], R);
+    gr.addColorStop(0, `rgba(${AMB_HOT},${(0.75 * head).toFixed(3)})`); gr.addColorStop(0.25, `rgba(${AMB},${(0.35 * head).toFixed(3)})`);
+    gr.addColorStop(1, `rgba(${AMB},0)`); g.fillStyle = gr; g.beginPath(); g.arc(p[0], p[1], R, 0, 7); g.fill();
+  }
+};
+init().then(() => { window.READY = true; });
+</script></body></html>

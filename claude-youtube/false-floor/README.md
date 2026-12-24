@@ -5,6 +5,13 @@ False Floor is Osita Miles's YouTube channel of documentaries made with Claude. 
 is how to start the next one. The newest film is the better starting point:
 [how it was made](../521-days-missing/HOW_IT_WAS_MADE.md).
 
+| Read | For |
+| --- | --- |
+| this page | the brief to paste, what to send, the channel's rules |
+| [HOW_WE_MAKE_VIDEOS.md](HOW_WE_MAKE_VIDEOS.md) | the whole method: stages, helpers, craft numbers, tools, how the author likes to work |
+| [MISTAKES.md](MISTAKES.md) | what went wrong on both films and the rule from each |
+| `record/` in each film's folder | the working record: helpers' reports, one-off scripts, workflows |
+
 ## 1. Start a session
 
 1. Open a Claude Code session on this repository (`mylife-as-miles/cines-engine`).
@@ -14,7 +21,8 @@ is how to start the next one. The newest film is the better starting point:
 
 ```text
 New False Floor episode. First check out the branch ccr-1ecbd2a4-3qp65v and read
-claude-youtube/false-floor/README.md and claude-youtube/521-days-missing/HOW_IT_WAS_MADE.md.
+claude-youtube/false-floor/README.md, HOW_WE_MAKE_VIDEOS.md and MISTAKES.md beside it,
+and claude-youtube/521-days-missing/HOW_IT_WAS_MADE.md.
 Working title: <title>. My script is attached. Length I want: <minutes>.
 Real material I am sending: <clips, photos, audio, links>.
 Put it in claude-youtube/<slug>/ on its own branch made from the one above.

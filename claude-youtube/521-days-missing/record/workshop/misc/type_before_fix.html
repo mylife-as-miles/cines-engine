@@ -1,0 +1,568 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>story type</title>
+<style>
+@font-face{font-family:"Archivo";src:url("../gfx/fonts/archivo/Archivo%5Bwdth,wght%5D.ttf") format("truetype");font-weight:100 900}
+@font-face{font-family:"PlexMono";src:url("../gfx/fonts/ibmplexmono/IBMPlexMono-Medium.ttf");font-weight:500}
+@font-face{font-family:"CormLT";src:url("../gfx/fonts/cormorant-lt-300-normal.woff2");font-weight:300}
+@font-face{font-family:"CormLT";src:url("../gfx/fonts/cormorant-lt-400-normal.woff2");font-weight:400}
+@font-face{font-family:"CormLT";src:url("../gfx/fonts/cormorant-lt-500-normal.woff2");font-weight:500}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// Story typography for 521 Days Missing: the supers, the story words, the day counter and the legal steps.
+// The house text system the author approved on the last film (Archivo; light running words against heavy key words;
+// light tracked capitals for places), in one colour: cold ink. Amber belongs to the signal graphics, never to type.
+// Motion: words rise out of a mask under their baseline on a long soft ease; key words land from a slight scale and
+// blur; leaving, they sink back under it. Every frame is a pure function of t (deterministic).
+// Contract (tools/page_render.js, tools/assemble.py): window.draw(mode, t), window.READY, window.setBG(url) for
+// previews; parameters come in the URL hash. Every mode takes out=<s> (its exit starts there and is over 0.5 s later)
+// and clk=<s> (the page clock at the layer's first frame, when a layer is rendered from a later point of its own clock
+// with the cut's "in"; out is counted from the layer's start, so the page adds clk to it). look=B (the cinema serif the
+// author rejected on the last film) is kept only so old cuts still render.
+//
+//   super    supers: a place, a date, a chapter title, or a chapter block of two or three lines.
+//            a=<main line> [b=<line under>] [c=<another>] [pre=<line over>]; a line of b or c may hold " / " for more
+//            lines (the cut's chapter supers arrive as a=TITLE&b=PLACE / DATE). Each line's role is read from its text
+//            (roles=title,place,date,legal overrides, in line order): a date (MAY 29, 2025 / AUGUST 2025 / 2025) sets
+//            its year heavy and the rest light; a place (a comma: [home town], UTAH) is light tracked capitals; a legal
+//            step (NOV 2 — COMPLAINT FILED) sets the date heavy, a hairline for the dash, the act in light capitals;
+//            anything else as the main line is a title, heavy, wrapped in two balanced lines when it is long. A title
+//            with lines under it is a chapter block (a short hairline under the title; rule=0 drops it). A bare day
+//            count as the main line (a=521&b=DAYS MISSING) is drawn by the counter.
+//            [pos=tl|tr|bl|br|tc|bc|c|cl|cr] [x=..] [y=..] (fractions of the frame or px: the block's left and top)
+//            [size=<main line px>] [sub=<px of the smaller lines, >= 48>] [fit=<largest width / frame width>]
+//            [shade=1] (a soft dark ellipse under it for a bright plate; up to 2 for a deeper ellipse) [bt=<s>: the lines under the main line wait
+//            this long more, so a place can rise as it is spoken] [bat=<s>: or start at this time of the layer's
+//            clock (a voice anchor in the cut: {"at": "02.01@0.55"})] [align=l|r|c: the lines' alignment inside the
+//            block, so a block set top right (pos=tr) can stay left-set]. The block is in by 0.95 s (22 frames).
+//            Sizes: title 72, date 76, place 56 (main line), 48 under it; a long title wraps in two balanced lines.
+//   legal    the legal steps, rising over the plate's dark edge: a=NOV 2 — COMPLAINT FILED [prev=<the step before,
+//            dimmed above it, rising first>] [at=<s the step starts rising; 0.15, or 0.45 after a prev>] [size=58] [pos=bl] [x] [y] [shade=1].
+//   counter  the day counter: to=521 [unit=DAYS MISSING, unit= for the number alone] [size=210] [nw=<numeral
+//            weight, 720>] [pos=c] [x] [y] [shade=1] and its beats, all on one clock so a counter that runs over
+//            several shots is one function of t (render each shot with in=<its offset> and clk=<the same>):
+//            enter=rise   the digits rise in at t0 (0.15); the unit after them
+//            enter=roll   the drum spins up from blank (from land - run) and lands on `to` at land (1.2; run 0.9)
+//            enter=spin   the drum spins up from blank at t0 and never lands (03.06: rolling up from blank)
+//            enter=on     present from the first frame (a shot that continues the counter)
+//            down=<s>     the number starts to roll down (01.07, 'earlier'), spinning backwards
+//            empty=<s>    the spinning digits have emptied by then, while still fast, so no value is ever shown;
+//                         the unit sinks after them
+//            ugo=<s>      the unit sinks away early (when the title lockup will say DAYS MISSING in the same frame)
+//            lift=<s>     the unit's last word (MISSING) lifts away; the rest glides to the block's axis
+//            uin=on       the unit is present from the first frame (the counter's quick cuts: 7, 30, 365)
+//            A spinning digit is a vertical streak of digits, never a readable value: a column only slows where its
+//            true digit rises into place, so the counter shows no number but its beats (never 0 or 1).
+//   title    the title lockup: w=521 DAYS MISSING [keys=<heavy words, comma list; default the numbers and the last
+//            word>] [size=150] [land=<s the key words land, on the music's peak; 0.8>] [drift=0.014] [y=0.5]
+//   story    the film's other story words, centred: w=NOVEMBER 7, 2026 | FOUND SAFE [keys=<heavy words>] [size=104]
+//            [track=0.14 for light capitals] [t0=0.2] [pos=c] [x] [y] [shade=1]. A date sets its year heavy and the
+//            month and day light; other words are light tracked capitals unless named in keys. Letters rise slowly.
+//   word     (kept from the port) one large quiet word: w=<WORD> [size=150] [wt=200] [track=0.12] [pos] [ink] [shade]
+// Supers keep to y 70-900 (YouTube's bottom band starts near 860); the smallest line is 48 px (capitals 33 px tall).
+// No labels, no credits, no glow, no amber, no fade to black.
+const W = 1920, H = 1080, FPS = 24;
+const P = new URLSearchParams(location.hash.slice(1));
+const has = k => P.has(k) && P.get(k) !== '';
+const g = (k, d) => has(k) ? P.get(k) : d;
+const gn = (k, d) => has(k) && isFinite(+P.get(k)) ? +P.get(k) : d;
+const LOOK = g('look', 'sys'), B = LOOK === 'B';
+const INK = a => `rgba(236,239,243,${a})`;
+
+// ---------- math ----------
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => b <= a ? (t >= b ? 1 : 0) : cl((t - a) / (b - a));
+const oQuint = u => 1 - Math.pow(1 - u, 5);
+const oCubic = u => 1 - Math.pow(1 - u, 3);
+const iQuad = u => u * u;
+const ioCubic = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const sm = u => (u = cl(u), u * u * (3 - 2 * u));
+function bez(x1, y1, x2, y2) {         // cubic-bezier(x1,y1,x2,y2) as y(x), by bisection
+  const Bz = (a, b, u) => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
+  return x => { x = cl(x); let lo = 0, hi = 1, u = x; for (let i = 0; i < 24; i++) { if (Bz(x1, x2, u) < x) lo = u; else hi = u; u = (lo + hi) / 2; } return Bz(y1, y2, u); };
+}
+const ENTER = bez(.2, .8, .2, 1);      // the entrance: quick to start, a long soft landing, no overshoot
+
+// ---------- type ----------
+const SANS = 'Archivo', SERIF = 'CormLT';
+const KEY = B ? { fam: SERIF, w: 400, track: 0.02 } : { fam: SANS, w: gn('kw', 740), track: -0.004, ws: 0.07 };
+const RUN = B ? { fam: SERIF, w: 300, track: 0.04 } : { fam: SANS, w: 300, track: 0 };
+const CAPS = B ? { fam: SERIF, w: 400, track: 0.16 } : { fam: SANS, w: 330, track: 0.14 };
+const CAPSK = B ? { fam: SERIF, w: 500, track: 0.16 } : { fam: SANS, w: 620, track: 0.14 };   // a year in a tracked line
+const CAP = B ? 0.63 : 0.69;           // capital height / size (Archivo, measured)
+function font(ctx, st, size) { ctx.font = `${st.w} ${size.toFixed(2)}px ${st.fam}`; ctx.letterSpacing = `${(size * st.track).toFixed(2)}px`; ctx.wordSpacing = `${(size * (st.ws || 0)).toFixed(2)}px`; }
+function wid(ctx, text, st, size) { font(ctx, st, size); return ctx.measureText(text).width - size * st.track; }
+const MARGIN = 140, LOW = 822, TOP = 132;
+function inkL(ctx, text, st, size) { font(ctx, st, size); return ctx.measureText(text.charAt(0)).actualBoundingBoxLeft; }   // the origin's offset that puts the first glyph's ink on the left edge
+
+// a word rising out of a mask that sits under its baseline, low enough for a comma's tail
+function rise(ctx, text, x, y, size, p, mb = 0.2) {
+  if (p <= 0) return;
+  if (p >= 1) { ctx.fillText(text, x, y); return; }
+  const e = ENTER(p), w = ctx.measureText(text).width, yy = y + (1 - e) * size * (0.76 + mb);
+  halo(ctx, text, x, yy, e * e);
+  ctx.save(); ctx.beginPath(); ctx.rect(x - size * .5, y - size * 1.3, w + size, size * (1.3 + mb)); ctx.clip();
+  ctx.globalAlpha *= cl(p * 2.2); ctx.shadowColor = 'rgba(0,0,0,0)';
+  ctx.fillText(text, x, yy);
+  ctx.restore();
+}
+// leaving: it sinks back under the same mask, accelerating
+function sink(ctx, text, x, y, size, q, mb = 0.2) {
+  if (q >= 1) return;
+  if (q <= 0) { ctx.fillText(text, x, y); return; }
+  const w = ctx.measureText(text).width, yy = y + iQuad(q) * size * (0.76 + mb);
+  halo(ctx, text, x, yy, (1 - q) * (1 - q));
+  ctx.save(); ctx.beginPath(); ctx.rect(x - size * .5, y - size * 1.3, w + size, size * (1.3 + mb)); ctx.clip();
+  ctx.globalAlpha *= cl((1 - q) * 3); ctx.shadowColor = 'rgba(0,0,0,0)';
+  ctx.fillText(text, x, yy);
+  ctx.restore();
+}
+// with shade=1, a masked word's halo is drawn on its own, unclipped (the glyph off the canvas, only its shadow on it),
+// so the mask never cuts the halo into a hard edge; it grows in with the word
+let SHA = 0;
+function halo(ctx, text, x, y, k) {
+  if (SHA <= 0 || k <= 0.01) return;
+  ctx.save(); ctx.shadowColor = `rgba(3,5,8,${(SHA * k).toFixed(3)})`; ctx.shadowOffsetX = 4000;
+  ctx.fillText(text, x - 4000, y); ctx.restore();
+}
+// a key word landing: from a slight scale and blur to sharp, about its own centre
+function slam(ctx, text, x, y, size, p, s0 = 1.06, b0 = 12) {
+  if (p <= 0) return;
+  if (p >= 1) { ctx.fillText(text, x, y); return; }
+  const e = oQuint(p), w = ctx.measureText(text).width, s = lerp(s0, 1, e), b = (1 - e) * b0, cy = y - size * CAP / 2;
+  ctx.save(); ctx.globalAlpha *= cl(p * 3);
+  if (b > .3) ctx.filter = `blur(${b.toFixed(1)}px)`;
+  ctx.translate(x + w / 2, cy); ctx.scale(s, s); ctx.fillText(text, -w / 2, y - cy);
+  ctx.restore();
+}
+// shade=1, for a bright plate: a faint wide ellipse, and a soft dark halo hugging each glyph (the text drawn after
+// this carries it), so the plate darkens only where the letters are rather than in a visible smudge
+function shade(ctx, cx, cy, rx, ry, a, blur = 26) {
+  if (a <= 0.002) return;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(rx / 330, ry / 330);
+  const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 330), e = a * 0.4 * Math.min(2, Math.max(0.5, gn('shade', 1)));   // shade=1.6: a deeper ellipse for a very bright plate
+  gr.addColorStop(0, `rgba(3,5,8,${e})`); gr.addColorStop(0.55, `rgba(3,5,8,${e * 0.62})`); gr.addColorStop(1, 'rgba(3,5,8,0)');
+  ctx.fillStyle = gr; ctx.fillRect(-330, -330, 660, 660); ctx.restore();
+  SHA = Math.min(0.6, a * 1.35);
+  ctx.shadowColor = `rgba(3,5,8,${SHA.toFixed(3)})`; ctx.shadowBlur = blur; ctx.shadowOffsetY = 2;
+}
+
+// The exit: items leave in order k (0 first) from OUT, each over 0.3 s, the stagger held so the last one is gone by
+// OUT + 0.5 s whatever n is. OUT is counted on the layer's own clock (out + clk).
+const OUT = has('out') ? gn('out', 0) + gn('clk', 0) : 0;
+const qOf = (t, k, n) => { if (OUT <= 0) return 0; const st = n > 1 ? Math.min(0.05, 0.2 / (n - 1)) : 0;
+  return ramp(t, OUT + k * st, OUT + k * st + 0.3); };
+const envOf = t => sm(t / 0.5) * (OUT > 0 ? 1 - sm((t - OUT) / 0.4) : 1);
+
+// A block's anchor from pos (and x, y overrides): the block's left and top, and how its lines align
+function place(pos, wBlock, hBlock) {
+  const left = pos.endsWith('l'), right = pos.endsWith('r');
+  const top = pos.startsWith('t'), bottom = pos.startsWith('b');
+  let x = left ? MARGIN : right ? W - MARGIN - wBlock : (W - wBlock) / 2;
+  let y = top ? TOP : bottom ? LOW - hBlock : (H - hBlock) / 2;
+  if (has('x')) { const v = gn('x', 0); x = v <= 1 ? v * W : v; }
+  if (has('y')) { const v = gn('y', 0); y = v <= 1 ? v * H : v; }
+  // align=l|r|c sets how the lines align inside the block wherever it sits (a block in the top right, left-set)
+  const al = g('align', '');
+  return { x, y, align: /^[lrc]$/.test(al) ? al : left ? 'l' : right ? 'r' : 'c' };
+}
+
+// ---------- reading a line ----------
+const MON = '(?:JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUNE?|JULY?|AUG(?:UST)?|SEPT?(?:EMBER)?|OCT(?:OBER)?|NOV(?:EMBER)?|DEC(?:EMBER)?)';
+const RX_DATE = new RegExp(`^(?:${MON}\\.?\\s+)?(?:\\d{1,2},?\\s+)?(?:19|20)\\d\\d$`, 'i');
+const RX_LEGAL = new RegExp(`^(${MON}\\.?\\s+\\d{1,2})\\s*[\\u2014\\u2013-]+\\s*(.+)$`, 'i');
+const isYear = s => /^(19|20)\d\d$/.test(s);
+function roleOf(s, main) {
+  if (RX_LEGAL.test(s)) return 'legal';
+  if (RX_DATE.test(s)) return 'date';
+  if (/^\d+$/.test(s)) return 'count';
+  if (/,\s/.test(s)) return 'place';
+  return main ? 'title' : 'place';
+}
+// a line -> its pieces: [{text, st, dx, key}] and hairlines [{dx, len}], its width; size in px
+function pieces(ctx, text, role, size, small) {
+  const out = [], rules = [];
+  let x = 0;
+  const add = (txt, st, key) => { out.push({ text: txt, st, dx: x, key }); x += wid(ctx, txt, st, size); };
+  if (role === 'title') add(text, KEY, true);
+  else if (role === 'place') add(text, CAPS, false);
+  else if (role === 'date') {
+    const ws = text.split(/\s+/), lt = small ? CAPS : RUN, hv = small ? CAPSK : KEY;
+    const sp = small ? wid(ctx, 'M', CAPS, size) * 0.52 + size * CAPS.track : (font(ctx, RUN, size), ctx.measureText(' ').width * 1.05);
+    ws.forEach((w, i) => { if (i) x += sp; add(w, isYear(w) ? hv : lt, isYear(w)); });
+  } else if (role === 'legal') {
+    const m = text.match(RX_LEGAL), d = m ? m[1] : text, act = m ? m[2] : '';
+    add(d, small ? CAPSK : KEY, true);
+    const gap = size * 0.42, len = size * 0.9;
+    x += gap; rules.push({ dx: x, len }); x += len + gap;
+    if (act) add(act, CAPS, false);
+  } else add(text, CAPS, false);
+  return { segs: out, rules, w: x };
+}
+// a long title in two balanced lines
+function wrapTitle(ctx, text, size, maxW) {
+  if (wid(ctx, text, KEY, size) <= maxW) return [text];
+  const ws = text.split(' '); let best = null;
+  for (let i = 1; i < ws.length; i++) {
+    const a = ws.slice(0, i).join(' '), b = ws.slice(i).join(' ');
+    if (/^[\u2014\u2013-]/.test(b)) continue;                  // never start a line with a dash
+    const m = Math.max(wid(ctx, a, KEY, size), wid(ctx, b, KEY, size));
+    if (!best || m < best.m) best = { m, a, b };
+  }
+  return best ? [best.a, best.b] : [text];
+}
+
+// ---------- drawing a laid-out block ----------
+// rows: [{segs, rules, w, y (baseline, block-relative), size, t0, ink, letters}]; each row enters from its t0 (letters
+// one by one for a title, words one by one otherwise) and leaves bottom row first.
+function drawRows(ctx, t, rows, L, wBlock, opt = {}) {
+  const n = rows.length;
+  rows.forEach((r, i) => {
+    const x0 = L.x + (L.align === 'l' ? 0 : L.align === 'r' ? wBlock - r.w : (wBlock - r.w) / 2) + (L.align === 'l' ? r.ink0 : 0);
+    const y = L.y + r.y, q = qOf(t, n - 1 - i, n), dur = r.dur || opt.dur || 0.6;
+    ctx.fillStyle = INK(r.ink == null ? 1 : r.ink);
+    let k = 0;
+    r.segs.forEach(sg => {
+      font(ctx, sg.st, r.size);
+      const x = x0 + sg.dx;
+      if (q > 0) { sink(ctx, sg.text, x, y, r.size, q); return; }
+      if (r.letters) {
+        const nl = sg.text.replace(/ /g, '').length, st = Math.min(0.022, 0.26 / Math.max(1, nl - 1));
+        for (let j = 0, m = 0; j < sg.text.length; j++) {
+          if (sg.text[j] === ' ') continue;
+          const lx = x + ctx.measureText(sg.text.slice(0, j)).width, a0 = r.t0 + m++ * st;
+          rise(ctx, sg.text[j], lx, y, r.size, ramp(t, a0, a0 + dur));
+        }
+      } else {
+        const a0 = r.t0 + k++ * 0.07;
+        if (sg.key && opt.slam) slam(ctx, sg.text, x, y, r.size, ramp(t, a0, a0 + 0.42));
+        else rise(ctx, sg.text, x, y, r.size, ramp(t, a0, a0 + dur));
+      }
+    });
+    // hairlines (a legal step's dash, a chapter's rule): drawn out left to right, retracted when leaving
+    r.rules.forEach(rl => {
+      const u = ENTER(ramp(t, r.t0 + 0.12, r.t0 + 0.12 + 0.55)) * (1 - ioCubic(q * 1.4)), len = rl.len * u;
+      if (len < 0.5) return;
+      ctx.save(); ctx.fillStyle = INK(0.62 * (r.ink == null ? 1 : r.ink));
+      ctx.fillRect(x0 + rl.dx, y + (rl.dy == null ? -r.size * CAP * 0.5 : rl.dy) - 0.9, len, 1.8); ctx.restore();
+    });
+  });
+}
+
+const MODES = {
+  super: (ctx, t) => {
+    const a = g('a', '').trim(), pre = g('pre', '').trim();
+    const subs = [g('b', ''), g('c', '')].join(' / ').split(' / ').map(s => s.trim()).filter(Boolean);
+    if (/^\d+$/.test(a)) return COUNTER(ctx, t, { to: +a, unit: subs.join(' ') || 'DAYS MISSING' });   // a day count set as a super
+    const given = g('roles', '').split(',').map(s => s.trim());
+    const lines = [];
+    if (pre) lines.push({ text: pre, main: false });
+    lines.push({ text: a, main: true });
+    subs.forEach(s => lines.push({ text: s, main: false }));
+    lines.forEach((l, i) => { l.role = given[i] || roleOf(l.text, l.main); });
+    const main = lines.find(l => l.main);
+    const sMain = gn('size', { title: 72, date: 76, place: 56, legal: 58 }[main.role] || 64);
+    const sSub = Math.max(48, gn('sub', 48));
+    const chapter = main.role === 'title' && lines.length > 1 && gn('rule', 1) > 0;
+    // rows, top to bottom, with baselines measured from the block's top
+    const rows = []; let y = 0, prev = null;
+    const push = (text, role, size, small, gap) => {
+      const pc = pieces(ctx, text, role, size, small), capH = size * CAP;
+      y = prev == null ? capH : y + gap(capH);
+      rows.push({ ...pc, y, size, role, letters: role === 'title', ink0: inkL(ctx, text, pc.segs[0] ? pc.segs[0].st : CAPS, size) });
+      prev = rows[rows.length - 1];
+    };
+    lines.forEach(l => {
+      if (l.main) {
+        let size = sMain;
+        if (l.role !== 'title') { const fit = gn('fit', 0.6), w0 = pieces(ctx, l.text, l.role, size, false).w; size *= Math.min(1, fit * W / Math.max(1, w0)); }
+        const parts = l.role === 'title' ? wrapTitle(ctx, l.text, size, gn('wrap', 0.5) * W) : [l.text];
+        parts.forEach((p, j) => push(p, l.role, size, false, capH => j ? size * 1.14 : capH + 26));
+      } else {
+        const afterMain = prev && prev.size !== sSub;
+        push(l.text, l.role, sSub, true, capH => afterMain ? (chapter ? 62 : 36) + capH : capH + 30);
+      }
+    });
+    // the chapter rule sits in the gap under the title
+    if (chapter) {
+      const iLast = rows.findIndex((r, i) => r.role === 'title' && !(rows[i + 1] && rows[i + 1].role === 'title'));
+      rows[iLast].rules.push({ dx: 0, len: 64, dy: 30 });
+    }
+    const wBlock = Math.max(...rows.map(r => r.w)), hBlock = y;
+    const L = place(g('pos', 'tl'), wBlock, hBlock);
+    if (has('shade')) shade(ctx, L.x + wBlock / 2, L.y + hBlock / 2, wBlock * 0.8 + 140, hBlock * 0.9 + 100, 0.45 * envOf(t));
+    ctx.textBaseline = 'alphabetic';
+    // entrance: the main line's rows 0.12 s apart; the smaller lines under it follow once a title is half in (its
+    // letters rise one by one), 0.1 s apart; the whole block is in by about 23 frames
+    const bt = gn('bt', 0), iMain = rows.findIndex(r => r.size !== sSub);
+    rows.forEach((r, i) => {
+      const pr = rows[i - 1], sub = i > iMain && r.size === sSub, first = sub && pr.size !== sSub;
+      r.t0 = !i ? 0.02 : pr.t0 + (!sub ? 0.12 : first ? (pr.role === 'title' ? 0.28 : 0.12) + bt : 0.1);
+      if (first && has('bat')) r.t0 = Math.max(pr.t0 + 0.12, gn('bat', 0));     // bat: when the lines under start, as spoken
+      if (sub) r.dur = 0.55;
+    });
+    drawRows(ctx, t, rows, L, wBlock, { dur: 0.6 });
+  },
+
+  legal: (ctx, t) => {
+    const a = g('a', 'NOV 2 \u2014 COMPLAINT FILED').trim(), prv = g('prev', '').trim(), size = gn('size', 58), at = gn('at', prv ? 0.45 : 0.15);
+    const rows = []; let y = size * CAP;
+    if (prv) { rows.push({ ...pieces(ctx, prv, 'legal', size, false), y, size, ink: 0.46, t0: 0.0 }); y += size * 1.55; }
+    rows.push({ ...pieces(ctx, a, 'legal', size, false), y, size, t0: at });
+    rows.forEach(r => { r.ink0 = inkL(ctx, r.segs[0].text, r.segs[0].st, size); });
+    const wBlock = Math.max(...rows.map(r => r.w)), L = place(g('pos', 'bl'), wBlock, y);
+    if (has('shade')) shade(ctx, L.x + wBlock / 2, L.y + y / 2, wBlock * 0.8 + 140, y * 0.9 + 100, 0.45 * envOf(t));
+    ctx.textBaseline = 'alphabetic';
+    drawRows(ctx, t, rows, L, wBlock, { dur: 0.8 });
+  },
+
+  counter: (ctx, t) => COUNTER(ctx, t, {}),
+
+  title: (ctx, t) => {
+    const ws = g('w', '521 DAYS MISSING').trim().split(/\s+/), land = gn('land', 0.8);
+    const keys = has('keys') ? g('keys', '').split(',').map(s => s.trim().toUpperCase()) : ws.filter((w, i) => /^\d+$/.test(w) || i === ws.length - 1);
+    let size = gn('size', 150);
+    const sts = ws.map(w => keys.includes(w.toUpperCase()) ? KEY : RUN);
+    const sp = () => (font(ctx, RUN, size), ctx.measureText(' ').width * 1.02);
+    let tot = ws.reduce((s, w, i) => s + wid(ctx, w, sts[i], size), 0) + sp() * (ws.length - 1);
+    if (tot > W - 2 * MARGIN) { size *= (W - 2 * MARGIN) / tot; tot = W - 2 * MARGIN; }
+    const yc = gn('y', 0.5) * H, base = yc + size * CAP / 2, x0 = (W - tot) / 2 + (font(ctx, sts[0], size), ctx.measureText(ws[0][0]).actualBoundingBoxLeft);
+    const F = TITLEF; if (F.width !== W) { F.width = W; F.height = H; }
+    const o = F.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.textBaseline = 'alphabetic'; o.fillStyle = INK(1); o.globalAlpha = 1; o.filter = 'none';
+    let x = x0; const s1 = sp(), n = ws.length;
+    // the key words land on `land` (the music's peak), one after another; the light word rises between them
+    let kk = 0;
+    ws.forEach((w, i) => {
+      font(o, sts[i], size); const q = qOf(t, n - 1 - i, n);
+      if (q > 0) sink(o, w, x, base, size, q);
+      else if (sts[i] === KEY) { const e = land + kk++ * 0.16; slam(o, w, x, base, size, ramp(t, e - 0.3, e), 1.07, 14); }
+      else rise(o, w, x, base, size, ramp(t, land - 0.12 + i * 0.04, land + 0.6 + i * 0.04));
+      x += wid(o, w, sts[i], size) + s1;
+    });
+    // after landing, the lockup grows very slowly as one image, so it never ticks a pixel
+    const d = 1 + gn('drift', 0.014) * sm((t - land) / 6);
+    ctx.save(); ctx.translate(W / 2, base - size * CAP / 2); ctx.scale(d, d); ctx.translate(-W / 2, -(base - size * CAP / 2)); ctx.drawImage(F, 0, 0); ctx.restore();
+  },
+
+  story: (ctx, t) => {
+    const text = g('w', 'FOUND SAFE').trim(), size = gn('size', 104), t0 = gn('t0', 0.2), date = RX_DATE.test(text);
+    const keys = has('keys') ? g('keys', '').split(',').map(s => s.trim().toUpperCase()) : [];
+    const LIGHT = { fam: B ? SERIF : SANS, w: B ? 300 : gn('lw', 300), track: gn('track', 0.14) };
+    const ws = text.split(/\s+/), sts = ws.map(w => date ? (isYear(w) ? KEY : RUN) : keys.includes(w.toUpperCase()) ? { ...KEY, track: 0.02 } : LIGHT);
+    const spOf = st => (font(ctx, st, size), ctx.measureText(' ').width * (st === LIGHT ? 1.6 : 1.05));
+    const sp = spOf(date ? RUN : LIGHT);
+    const tot = ws.reduce((s, w, i) => s + wid(ctx, w, sts[i], size) + (i < ws.length - 1 ? sp * (/,$/.test(w) && sts[i + 1] === KEY ? 1.4 : 1) : 0), 0);
+    const L = place(g('pos', 'c'), tot, size * CAP);
+    if (has('shade')) shade(ctx, L.x + tot / 2, L.y + size * CAP / 2, tot * 0.7 + 160, size * 1.3 + 80, 0.4 * envOf(t));
+    ctx.textBaseline = 'alphabetic'; ctx.fillStyle = INK(gn('ink', 1));
+    const y = L.y + size * CAP, n = ws.length;
+    let x = L.x + (L.align === 'l' ? inkL(ctx, ws[0], sts[0], size) : 0), m = 0;
+    // letter by letter, slowly (0.85 s each, 0.05 s apart), leaving word by word from the right
+    ws.forEach((w, i) => {
+      font(ctx, sts[i], size); const q = qOf(t, n - 1 - i, n);
+      if (q > 0) sink(ctx, w, x, y, size, q);
+      else for (let j = 0; j < w.length; j++) {
+        const a0 = t0 + m++ * 0.05;
+        rise(ctx, w[j], x + ctx.measureText(w.slice(0, j)).width, y, size, ramp(t, a0, a0 + 0.85));
+      }
+      m += 2; x += wid(ctx, w, sts[i], size) + sp * (/,$/.test(w) && sts[i + 1] === KEY ? 1.4 : 1);   // a comma before the heavy year needs more air
+    });
+  },
+
+  word: (ctx, t) => {
+    const w = g('w', 'WORD'), pos = g('pos', 'c');
+    const st = { fam: B ? SERIF : SANS, w: gn('wt', B ? 300 : 200), track: gn('track', 0.12) };
+    let size = gn('size', 150), ww = wid(ctx, w, st, size);
+    if (ww > W - 2 * MARGIN) { size *= (W - 2 * MARGIN) / ww; ww = wid(ctx, w, st, size); }
+    const L = place(pos, ww, size * CAP);
+    if (has('shade')) shade(ctx, L.x + ww / 2, L.y + size * CAP / 2, ww * 0.7 + 160, size * 1.2 + 80, 0.4 * envOf(t));
+    ctx.textBaseline = 'alphabetic'; ctx.fillStyle = INK(gn('ink', 0.94)); font(ctx, st, size);
+    const x0 = L.x + (L.align === 'l' ? inkL(ctx, w, st, size) : 0), y = L.y + size * CAP;
+    font(ctx, st, size);
+    for (let i = 0; i < w.length; i++) {
+      if (w[i] === ' ') continue;
+      const x = x0 + ctx.measureText(w.slice(0, i)).width, t0 = 0.05 + i * 0.045;
+      if (qOf(t, w.length - 1 - i, w.length) > 0) sink(ctx, w[i], x, y, size, qOf(t, w.length - 1 - i, w.length));
+      else rise(ctx, w[i], x, y, size, ramp(t, t0, t0 + 0.6));
+    }
+  },
+};
+MODES.supers = MODES.super; MODES.legal_steps = MODES.legal;
+// story_type: the plan's name for the title lockup and the story words (a day count with words after it is the lockup)
+MODES.story_type = (ctx, t) => (/^\d+\s+\S/.test(g('w', '').trim()) ? MODES.title : MODES.story)(ctx, t);
+const TITLEF = document.createElement('canvas');
+
+// ---------- the day counter ----------
+// A digit column is a drum. Spinning, it is a vertical streak: each digit smeared over its own travel in a frame
+// and more (a trail 1.7 frames long), faded toward the window's top and bottom. The drums turn at 8-11 digits a second,
+// under half a digit a frame, so at 24 fps the eye reads them turning the right way (faster, they would strobe and seem
+// to stand still), and a smear about as tall as a figure leaves no digit readable. The streak only appears and disappears at speed (it
+// fades in and out); a column slows down only where its true digit rises into place from under the window, alone.
+const VMAX = [10.6, 9.7, 8.9, 8.3];                 // digits a second, ones column first (columns do not lock)
+const SK = gn('sk', 0.74);                          // the streak's strength: a ghost of the drum, under the true digits' ink
+const STREAKF = document.createElement('canvas');
+// one column's streak, drawn into the offscreen layer o (composited once per frame through a feathered window)
+function streak(o, cx, cw, y, size, phase, vis, speed) {
+  if (vis <= 0.004) return;
+  const pitch = size * 0.98, n = 32, travel = 1.7 * speed / FPS * pitch;   // a trail longer than the frame's travel
+  const k0 = Math.floor(phase) - 1;
+  for (let k = k0; k <= k0 + 3; k++) {
+    const s = String(((k % 10) + 10) % 10), wd = o.measureText(s).width, base = (k - phase) * pitch;
+    for (let i = 0; i < n; i++) {
+      const dy = base + (i / (n - 1) - 0.5) * travel;
+      if (Math.abs(dy) > pitch * 1.05) continue;
+      o.globalAlpha = vis * 1.15 * SK / n;
+      o.fillText(s, cx + (cw - wd) / 2, y + dy);
+    }
+  }
+}
+// the streak layer onto the frame: a window from the figures' top to just under the baseline, feathered at both ends
+// so a spinning column has no edge, softened by a pixel and a half
+function streakComposite(ctx, o, x0, x1, y, size) {
+  const top = y - size * 0.98, bot = y + size * 0.12;   // stops short of the unit line
+  o.globalAlpha = 1; o.globalCompositeOperation = 'destination-in';
+  const gr = o.createLinearGradient(0, top, 0, bot);
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.3, 'rgba(0,0,0,1)'); gr.addColorStop(0.74, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  o.fillStyle = gr; o.fillRect(0, 0, W, H);
+  o.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.globalAlpha = 1; ctx.filter = `blur(${(size / 140).toFixed(2)}px)`; ctx.drawImage(STREAKF, 0, 0); ctx.restore();
+}
+// the true digit, moving by `off` px (down positive) with a blur along its motion of `blurPx`, drawn into the digit
+// layer d (composited through a soft edge just under the baseline: a digit rises out of the dark, not out of a slot)
+function digitAt(d, s, cx, cw, y, size, off, blurPx, a) {
+  if (a <= 0.004) return;
+  const wd = d.measureText(s).width, n = blurPx > 1 ? Math.min(28, Math.ceil(blurPx / 1.2)) : 1;
+  for (let i = 0; i < n; i++) {
+    d.globalAlpha = n > 1 ? Math.min(1, a * 1.6 / n) : a;
+    d.fillText(s, cx + (cw - wd) / 2, y + off + (n > 1 ? (i / (n - 1) - 0.5) * blurPx : 0));
+  }
+}
+const DIGF = document.createElement('canvas');
+function digitComposite(ctx, y, size) {
+  const d = DIGF.getContext('2d');
+  d.globalAlpha = 1; d.globalCompositeOperation = 'destination-in';
+  const gr = d.createLinearGradient(0, y + size * 0.015, 0, y + size * 0.2);
+  gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  d.fillStyle = gr; d.fillRect(0, 0, W, H);
+  d.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.drawImage(DIGF, 0, 0); ctx.restore();
+}
+function COUNTER(ctx, t, over) {
+  const to = over.to != null ? over.to : Math.round(gn('to', 521));
+  const unit = over.unit != null ? over.unit : g('unit', P.has('unit') ? '' : 'DAYS MISSING');
+  const size = gn('size', 210), sU = Math.max(48, Math.round(size * 0.23)), pos = g('pos', 'c');
+  const enter = g('enter', has('land') ? 'roll' : 'rise');
+  const t0 = gn('t0', enter === 'spin' ? 0.1 : 0.15), land = gn('land', 1.2), run = gn('run', 0.9);
+  const down = gn('down', Infinity), empty = gn('empty', Infinity), lift = gn('lift', Infinity);
+  const NUM = { fam: B ? SERIF : SANS, w: gn('nw', 720), track: 0 };
+  const digits = String(to).split(''), nc = digits.length;
+  font(ctx, NUM, size);
+  const cw = Math.max(...'0123456789'.split('').map(d => ctx.measureText(d).width)), gap = size * gn('tr', 0.0);
+  const numW = nc * cw + (nc - 1) * gap;
+  const uw = unit ? unit.split(' ') : [];
+  const wU = unit ? wid(ctx, unit, CAPS, sU) : 0, gU = size * 0.22;
+  const hBlock = size * 0.70 + (unit ? gU + sU * CAP : 0);
+  const L = place(pos, Math.max(numW, wU), hBlock);
+  const wB = Math.max(numW, wU);
+  if (has('shade')) shade(ctx, L.x + wB / 2, L.y + hBlock / 2, wB * 0.75 + 160, hBlock + 90, 0.42 * envOf(t), 36);
+  ctx.textBaseline = 'alphabetic';
+  // the number's cells; a left-set counter starts its first digit's ink on the margin
+  font(ctx, NUM, size);
+  const d0w = ctx.measureText(digits[0]).width, d0l = ctx.measureText(digits[0]).actualBoundingBoxLeft;
+  const nx = L.align === 'l' ? L.x - (cw - d0w) / 2 + d0l : L.align === 'r' ? L.x + wB - numW : L.x + (wB - numW) / 2;
+  const y = L.y + size * 0.70, pitch = size * 0.98;
+  const qN = qOf(t, 1, 2);
+  const F = STREAKF; if (F.width !== W) { F.width = W; F.height = H; }
+  const o = F.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.globalCompositeOperation = 'source-over';
+  // the streak is many faint copies: in a grey with equal channels, so 8-bit rounding cannot tint it
+  font(o, NUM, size); o.fillStyle = 'rgb(236,236,236)'; o.textBaseline = 'alphabetic';
+  if (DIGF.width !== W) { DIGF.width = W; DIGF.height = H; }
+  const dg = DIGF.getContext('2d'); dg.setTransform(1, 0, 0, 1, 0, 0); dg.clearRect(0, 0, W, H); dg.globalCompositeOperation = 'source-over';
+  font(dg, NUM, size); dg.fillStyle = 'rgba(238,238,238,0.96)'; dg.textBaseline = 'alphabetic';
+  let streaks = false;
+  digits.forEach((d, i) => {
+    const j = nc - 1 - i;                         // column from the right: 0 is the ones
+    const cx = nx + i * (cw + gap), v = VMAX[j % 4];
+    font(ctx, NUM, size); ctx.fillStyle = INK(0.96);
+    let a = 0, off = 0, blur = 0, vis = 0, ph = 0;
+    // 1. the entrance
+    if (enter === 'on') a = 1;
+    else if (enter === 'rise') {
+      const p = ramp(t, t0 + i * 0.07, t0 + i * 0.07 + 0.75), e = ENTER(p);
+      a = cl(p * 2.2); off = (1 - e) * size * 0.9;
+    } else if (enter === 'roll' || enter === 'spin') {
+      const s0 = (enter === 'spin' ? t0 : land - run) + j * 0.06;          // the ones start first
+      vis = sm(ramp(t, s0, s0 + 0.32));
+      ph = (t - s0) * v + j * 3.7;
+      if (enter === 'roll') {                                               // the hundreds settle first, the ones on `land`
+        const sd = Math.min(0.5, run * 0.75), LJ = land - j * Math.min(0.07, run * 0.1), p = ramp(t, LJ - sd, LJ), e = ENTER(p);
+        vis *= 1 - sm(ramp(t, LJ - sd, LJ - sd * 0.25));
+        a = cl(p * 2.4); off = (1 - e) * pitch * 0.95;
+        blur = Math.abs((ENTER(ramp(t + 1 / FPS, LJ - sd, LJ)) - e) * pitch * 0.95);
+      }
+    }
+    // 2. the roll down: the true number drops away and the drum spins backwards
+    if (t >= down) {
+      const Dj = down + j * 0.07, u = ramp(t, Dj, Dj + 0.5);
+      off += pitch * 1.25 * u * u; blur = Math.max(blur, pitch * 1.25 * 2 * u / (0.5 * FPS) * 1.2);
+      a *= 1 - sm(ramp(u, 0.35, 0.9));
+      vis = Math.max(vis, sm(ramp(t, Dj + 0.12, Dj + 0.45)));
+      ph = -(t - Dj) * v + j * 3.7 + 0.5;
+    }
+    // 3. emptying: the streaks fade while still at speed, the left column first
+    if (empty < Infinity) { const Ej = empty - (nc - 1 - i) * 0.12; vis *= 1 - sm(ramp(t, Ej - 0.5, Ej)); if (t >= Ej) a = 0; }
+    // 4. leaving (out): whatever is showing sinks under the window, the ones first
+    if (qN > 0) { const q = ramp(qN, j * 0.08, 1); off += iQuad(q) * size * 0.9; a *= cl((1 - q) * 3); vis *= 1 - q; }
+    ctx.globalAlpha = 1;
+    if (vis > 0.004) { streak(o, cx, cw, y, size, ph, vis, v); streaks = true; }
+    digitAt(dg, d, cx, cw, y, size, off, blur, a);
+  });
+  if (streaks) streakComposite(ctx, o, nx, nx + numW, y, size);
+  digitComposite(ctx, y, size);
+  // the unit: rises after the number; its last word lifts away at `lift`; it sinks after an empty
+  if (!unit) return;
+  const uin = g('uin', '') === 'on' || enter === 'on';
+  const tU = enter === 'rise' ? t0 + 0.42 : enter === 'roll' ? land - run + 0.1 : t0 + 0.15;
+  const yU = y + gU + sU * CAP;
+  const xU0 = L.align === 'l' ? L.x + inkL(ctx, unit, CAPS, sU) : L.align === 'r' ? L.x + wB - wU : L.x + (wB - wU) / 2;
+  font(ctx, CAPS, sU); ctx.fillStyle = INK(0.86); ctx.globalAlpha = 1;
+  const qU = Math.max(qOf(t, 0, 2), empty < Infinity ? ramp(t, empty + 0.1, empty + 0.4) : 0, has('ugo') ? ramp(t, gn('ugo', 0), gn('ugo', 0) + 0.4) : 0);
+  const pU = uin ? 1 : ramp(t, tU, tU + 0.7);
+  // the words that stay glide to the block's axis once the last word has lifted
+  const lw = uw.length > 1 ? uw[uw.length - 1] : null, keep = lw ? uw.slice(0, -1).join(' ') : unit;
+  const nL = lw ? lw.length : 0, liftEnd = lift + Math.max(0, nL - 1) * 0.035 + 0.8;
+  const wKeep = wid(ctx, keep, CAPS, sU), gone = t >= liftEnd;
+  const glide = ioCubic(ramp(t, lift + 0.5, lift + 1.4));
+  const xKeep = L.align === 'c' ? lerp(xU0, L.x + (wB - wKeep) / 2, glide) : L.align === 'r' ? lerp(xU0, L.x + wB - wKeep, glide) : xU0;
+  font(ctx, CAPS, sU);
+  if (qU > 0) sink(ctx, lw && t >= lift ? keep : unit, lw && t >= lift ? xKeep : xU0, yU, sU, qU);
+  else if (!lw || t < lift) rise(ctx, unit, xU0, yU, sU, pU);
+  else {
+    ctx.fillText(keep, xKeep, yU);
+    if (!gone) {                                     // MISSING lifts off letter by letter: a short rise, softening away
+      const xl = xU0 + ctx.measureText(keep + ' ').width;
+      for (let k = 0; k < nL; k++) {
+        const u = ramp(t, lift + k * 0.035, lift + k * 0.035 + 0.8), e = oCubic(u);
+        if (u >= 1) continue;
+        ctx.save(); ctx.globalAlpha = 1 - sm(ramp(u, 0.05, 0.85));
+        if (e > 0.03) ctx.filter = `blur(${(e * 3.5).toFixed(1)}px)`;
+        ctx.fillText(lw[k], xl + ctx.measureText(lw.slice(0, k)).width, yU - e * sU * 0.7); ctx.restore();
+      }
+    }
+  }
+}
+
+let bgImg = null;
+window.setBG = url => new Promise(r => { if (!url) { bgImg = null; return r(); } const i = new Image(); i.onload = () => { bgImg = i; r(); }; i.src = url; });
+window.draw = (mode, t) => {
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.letterSpacing = '0px'; ctx.wordSpacing = '0px'; SHA = 0;
+  if (bgImg) ctx.drawImage(bgImg, 0, 0, W, H);
+  ctx.save(); (MODES[mode] || MODES.super)(ctx, t); ctx.restore();
+};
+Promise.all(['200 64px Archivo', '300 64px Archivo', '330 64px Archivo', '640 64px Archivo', '760 64px Archivo', '800 64px Archivo',
+  '300 64px CormLT', '400 64px CormLT', '500 32px PlexMono'].map(f => document.fonts.load(f))).then(() => { window.READY = true; });
+</script></body></html>
