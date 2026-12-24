@@ -33,6 +33,34 @@ The director's cut stays untouched; the YouTube cut is a second edit list beside
 - Narration and on-screen text say different things: text names, numbers and labels; the voice tells. Titles add; captions repeat.
 - End: the end screen needs a clean, quiet background for its last 5–20 s; keep important picture and captions out of that area.
 
+### Lessons in progress: a second making-of in the same engine (*How I Made One More Christmas*)
+
+> **In progress.** These come from `claude-youtube/making-of-one-more-christmas/`, on branch `ccr-a1ca9fd6-0m96vq`, which the author has not yet signed off. The full account is in its `design/LESSONS.md`, and the rebuild steps are in its README. At sign-off, move each lesson into its section and delete this box.
+
+**How it was made (5:24, 16:9, Gemini TTS voice Leda)**
+1. **Copy the earlier explainer's engine and read it first.** "Like the last one" means its README, DECISIONS, review and standards. The author had to point to it.
+2. **Fact sheet, then script as data.** `research/` cites a file or commit for every fact. `design/script_src.py` writes the script and `script.json`, with `air` (pauses for the film's own sound) and `cut` (clauses cut from the reading).
+3. **A stand-in clock** (`tools/scratch_clock.py`, the earlier explainer's 2.48 words a second) lets the style frames and sequences be built before the paid voice. Whisper word times replace it later.
+4. **Four agents build the chapters in parallel** from one team note (`design/ENGINE_NOTES.md`). Every shot is anchored to a spoken word. The real clips are laid into the drawn screens after the render (`tools/inserts.py`).
+5. **A bed written in code** from the film's own instruments, silent under the film's clips. Mix to −14 LUFS; earshot on every stem and on the MP4.
+6. **A picture-alone review** against the 10-item rubric, then the fixes, then the author.
+7. **Captions:** an `.srt` and `.vtt` from the word times (`tools/make_captions.py`), and a burned version (`tools/burn_captions.py`):
+   - Inter Bold 50 px, white, a soft dark outline, no box;
+   - placed by a hand table checked on three frames of every caption.
+
+**Rules it taught**
+- **Fact-check the script before paying for the voice.** Two untrue clauses were found after voicing. They were cut in the reading's pauses with 8 ms crossfades, and no new take was needed.
+- **Place every pause and cut on a word boundary from the word times.** A 2 s pause first landed inside "Later".
+- **Show a shortfall exactly.** A blurred "4K" frame made the upscale look worse than it is. Draw it the same, only bigger.
+- **Check a reviewer's timing claims against the word times.** Reviewers judge time from loudness, so two "early" labels were in fact on their words.
+- **Measure every line of on-screen text, screenshots included.** A logline page came out at 41 px and was set again as live text at 58 px.
+- **Burned captions are placed by eye, never by a heuristic.** An edge-density test sent 14 captions to the top, onto labels. A table set by looking moved 21 of 74 captions, as top, low, fixed points or one-line splits, and the check sheets still caught two misses.
+- **Tool traps:**
+  - `frame.js SEQ w:word` searches the whole narration, so use times relative to the sequence;
+  - `contact_sheet.py` takes its times separated by spaces;
+  - use absolute paths in Bash.
+- **Send each deliverable when it is made.** A replaced container takes `out/` and `source/` with it.
+
 ## 4. Shorts and vertical versions
 
 - **Re-lay out, never crop**: same timeline and soundtrack, one composition per aspect. In code, re-render each scene with a vertical layout or camera; for footage, the Reframe model or `crop` with a keyed `x`. Never letterbox a 16:9 into a Short.

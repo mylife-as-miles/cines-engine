@@ -181,3 +181,35 @@ Grade before the finish, in the order of `color.md`: management path (generated 
 - **Camera words in a fixed order**: size, framing, camera level (ground, knee, hip, shoulder, eye), lens in mm, movement, light, composition. "Push in, the camera travels; no zoom." A camera-height arc can carry a film's idea.
 - **A private reference archive** (Cinekive, MIT; search by intention tags) helps planning. Frames from other films are never attached to a generation.
 
+## 12. Lessons in progress: *One More Christmas* (a deadline entry made in CapCut)
+
+> **In progress.** These come from `ai-film/one-more-christmas/`, on branch `ccr-a1ca9fd6-0m96vq`, which the author has not yet signed off. The author asked for them to be recorded now. The full account is in that folder's `design/LESSONS.md`. At sign-off, move each lesson into its section above and delete this box.
+
+**How it was made, in under three hours** (the author's bible and 30 s 3D trailer, then 90 s of new 2D cel animation)
+1. **Intake.** The bible goes in `design/DECISIONS.md`. The trailer is studied frame by frame (`design/TRAILER.md`). The contest rules are read from their own page (`design/COMPETITION.md`). The run sheet works back from the deadline (`design/CAPCUT_RUN.md`).
+2. **Reference sheets in waves.** Twelve sheets, each checked against its own list of traps before the next wave uses it. Free fixes are made by hand (a pasted line-up, a painted-out scale bar). Video models get clean copies with no marks (`refs/clean/`). Then the author ruled: no more image generations.
+3. **One package per 45 s beat** in the author's auteur template: nine references, a mode line, a cut list whose times add up to 45 s, negatives, and a take log.
+4. **The author generates in CapCut Video Studio** (Seedance 2.5 4K). A 45 s beat comes back as two clips of 21–24 s.
+5. **Log every take:** what it got right, what it got wrong, a verdict.
+6. **Edit with ffmpeg recipes** (`tools/edit_beat1.sh`, `recut_beat1.sh`, `edit_beat2.sh`):
+   - a hard cut at each join, with a 10 ms fade-in on the sound;
+   - `selectivecolor` to pull a drifted colour back to the bible's hex;
+   - push-ins with the CapCut mark laid back over them;
+   - `tpad` holds;
+   - loudness measured to −16 LUFS.
+7. **A score written in code** (numpy, seeded): a celesta theme, a pizzicato chase and a string pad. Write it while the clips are being made, timed to the planned cuts. Move it to the real cuts when they land, about 5 LU under the clips' own sound. Rebuild it on the new clock after any recut; never cut it.
+8. **Three agents in parallel on the cut:** picture alone, sound, entry text. Fresh agents, 8 minutes each. Then the fixes, then the author.
+
+**Rules it taught**
+- **The author's numbers stand.** Claude split the author's 45 s into 26 s + 19 s because one CapCut generation could not reach 45 s, and listed it as "a choice of mine". The author corrected it: "follow my 45-second line." Meet a length with more clips; never shrink it. After changing a number, search the folder for the old one.
+- **The last image decides what the film says.** The first cut ended with him walking to the open gate, which read as an escape. The picture review failed it, and the recut holds on him facing us.
+- **Plan the free fixes before the clips land.** The clips drifted:
+  - a full-size officer;
+  - the red glow turned pink;
+  - the officer in front of the gate.
+  Only the colour was fixable for free. A sheet's fault carries into the film: C02 scowled in every drawing, and the officers scowl in the film.
+- **When a final sheet disagrees with the prompt, change the words.** E03 drew four steps, so "five broad steps" became "broad stone steps".
+- **Read the account and the balance before and after every paid wave.** The connector's account changed mid-session; the waves were held until the author said whose it was.
+- **Write any rule a route breaks at the top of its package.** HappyWan footage could not be a valid CapCut entry, and the package said so.
+- **An upscale is an upscale.** CapCut gave 1920×1080; the 4K files are lanczos upscales and are named as such.
+- **Plan the submission first.** The entry needed a public post, the tags and a public CapCut project link. The link was still private in the last minutes.

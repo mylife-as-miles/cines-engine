@@ -62,12 +62,13 @@ captions burned in (the same words and times as the .srt; the sound copied untou
   `tools/inserts.py` lays the video in after the render, so the drawn picture stays deterministic.
 - **The sound:** the narration; a bed written in code (`tools/score_bed.py`); the series' effects library; the film's own
   sound under its clips (`audio/CREDITS.md`).
+- **What went wrong and what it taught:** `design/LESSONS.md`.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `design/` | DECISIONS, the script (`script_src.py`, `SCRIPT.md`), `ENGINE_NOTES.md`, the style frames (`style/`) |
+| `design/` | DECISIONS, LESSONS (what went wrong and what it taught), the script (`script_src.py`, `SCRIPT.md`), `ENGINE_NOTES.md`, the first picture review, the style frames (`style/`) |
 | `research/` | The fact sheet every line of the script comes from |
 | `kit/`, `src/`, `film/` | The series kits and engine; `film/seq/` this video's eleven sequences; `film/seq_examples/` the earlier explainer's, kept as examples |
 | `audio/` | Script and word times (`vo/`), effects (`sfx/`), the sound map, the score plan, CREDITS |

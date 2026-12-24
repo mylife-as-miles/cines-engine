@@ -41,6 +41,7 @@ A job can span studios: a game trailer for YouTube is Claude Game for the pictur
 - **Upscalers rewrite text.** Upscale the clean picture, then add graphics. If a texted video was upscaled, repair it with the mask recipe in `motion-graphics.md` §9.
 - **Fix the cause, cut nothing silently.** A YouTube cut rebuilds the soundtrack on its new clock rather than chopping the mix; a re-voiced line gets three takes ranked before one is chosen.
 - **Honesty.** Sources on every claim; "illustrative" where it is; a notice card for simulated or AI visuals; YouTube's synthetic-content disclosure for realistic generated footage; no real person's likeness or voice without consent; no recreation of someone else's film, game or characters.
+- **The author's numbers stand.** A length, a count, an aspect or a deadline the author sets is kept. When a tool cannot meet it, meet it another way (two 22 s clips make a 45 s beat), or ask. Never shrink it and call it "a choice of mine" (*One More Christmas*, `ai-film.md` §12).
 - **Speed when the author is under deadline, quality otherwise.** Under a hard deadline, ship the best version that fits (a stills trailer beat no trailer) and say plainly what a fuller version would take. When the deadline lifts, do it properly.
 
 ## Review before the author sees it
