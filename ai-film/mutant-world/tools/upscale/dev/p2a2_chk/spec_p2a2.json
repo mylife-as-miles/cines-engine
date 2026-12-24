@@ -1,0 +1,54 @@
+[
+ {
+  "name": "face1",
+  "label": "1.0 s - man face through hand",
+  "src": "/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/dcc3df06-413734.mp4",
+  "model": "/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/p2a2_chk/../P2A2_1080.mp4",
+  "frame": 24,
+  "box": [
+   1150,
+   200,
+   1770,
+   620
+  ]
+ },
+ {
+  "name": "face2",
+  "label": "23.8 s - man face + shoe",
+  "src": "/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/dcc3df06-413734.mp4",
+  "model": "/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/p2a2_chk/../P2A2_1080.mp4",
+  "frame": 571,
+  "box": [
+   560,
+   140,
+   1180,
+   560
+  ]
+ },
+ {
+  "name": "girl",
+  "label": "38.0 s - girl face",
+  "src": "/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/dcc3df06-413734.mp4",
+  "model": "/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/p2a2_chk/../P2A2_1080.mp4",
+  "frame": 912,
+  "box": [
+   640,
+   500,
+   1260,
+   920
+  ]
+ },
+ {
+  "name": "wide",
+  "label": "43.0 s - wide, small figure",
+  "src": "/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/dcc3df06-413734.mp4",
+  "model": "/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/p2a2_chk/../P2A2_1080.mp4",
+  "frame": 1032,
+  "box": [
+   700,
+   330,
+   1320,
+   750
+  ]
+ }
+]

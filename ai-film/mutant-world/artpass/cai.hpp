@@ -1,0 +1,51 @@
+#pragma once
+#include <bits/stdc++.h>
+using namespace std;
+extern "C"{
+typedef struct _cairo cairo_t;
+typedef struct _cairo_surface cairo_surface_t;
+typedef struct _cairo_pattern cairo_pattern_t;
+typedef int cairo_format_t;
+enum { CAIRO_FORMAT_ARGB32=0,CAIRO_FORMAT_RGB24=1,CAIRO_FORMAT_A8=2,CAIRO_LINE_CAP_BUTT=0,CAIRO_LINE_CAP_ROUND=1,CAIRO_LINE_CAP_SQUARE=2,CAIRO_LINE_JOIN_MITER=0,CAIRO_LINE_JOIN_ROUND=1,CAIRO_LINE_JOIN_BEVEL=2,CAIRO_FILL_RULE_WINDING=0,CAIRO_FILL_RULE_EVEN_ODD=1,CAIRO_OPERATOR_CLEAR=0,CAIRO_OPERATOR_SOURCE=1,CAIRO_OPERATOR_OVER=2,CAIRO_OPERATOR_DEST_OUT=9,CAIRO_ANTIALIAS_NONE=1,CAIRO_ANTIALIAS_BEST=6};
+cairo_surface_t *cairo_image_surface_create_for_data(unsigned char*,int,int,int,int);
+cairo_surface_t *cairo_image_surface_create(int,int,int);
+unsigned char* cairo_image_surface_get_data(cairo_surface_t*);
+void cairo_surface_destroy(cairo_surface_t*);
+void cairo_surface_flush(cairo_surface_t*);
+void cairo_surface_mark_dirty(cairo_surface_t*);
+cairo_t *cairo_create(cairo_surface_t*);
+void cairo_destroy(cairo_t*);
+void cairo_translate(cairo_t*,double,double);
+void cairo_scale(cairo_t*,double,double);
+void cairo_rotate(cairo_t*,double);
+void cairo_set_source_rgb(cairo_t*,double,double,double);
+void cairo_set_source_rgba(cairo_t*,double,double,double,double);
+void cairo_set_source_surface(cairo_t*,cairo_surface_t*,double,double);
+void cairo_set_line_width(cairo_t*,double);
+void cairo_set_miter_limit(cairo_t*,double);
+void cairo_set_line_cap(cairo_t*,int);
+void cairo_set_line_join(cairo_t*,int);
+void cairo_set_operator(cairo_t*,int);
+void cairo_set_fill_rule(cairo_t*,int);
+void cairo_set_antialias(cairo_t*,int);
+void cairo_move_to(cairo_t*,double,double);
+void cairo_line_to(cairo_t*,double,double);
+void cairo_rel_line_to(cairo_t*,double,double);
+void cairo_curve_to(cairo_t*,double,double,double,double,double,double);
+void cairo_arc(cairo_t*,double,double,double,double,double);
+void cairo_arc_negative(cairo_t*,double,double,double,double,double);
+void cairo_rectangle(cairo_t*,double,double,double,double);
+void cairo_close_path(cairo_t*);
+void cairo_new_path(cairo_t*);
+void cairo_new_sub_path(cairo_t*);
+void cairo_save(cairo_t*);
+void cairo_restore(cairo_t*);
+void cairo_fill(cairo_t*);
+void cairo_fill_preserve(cairo_t*);
+void cairo_clip(cairo_t*);
+void cairo_reset_clip(cairo_t*);
+void cairo_stroke(cairo_t*);
+void cairo_stroke_preserve(cairo_t*);
+void cairo_paint(cairo_t*);
+void cairo_paint_with_alpha(cairo_t*,double);
+}

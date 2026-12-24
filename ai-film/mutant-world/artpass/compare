@@ -1,0 +1,3 @@
+#!/bin/bash
+set -eo pipefail
+./selections < work/seq | ffmpeg -nostdin -v error -y -filter_threads 2 -f rawvideo -framerate 8 -s 2560x720 -pix_fmt yuv420p -i - -vf 'scale=1792:504:flags=lanczos,pad=1920:1080:64:248:color=0x14131D,drawbox=x=951:y=248:w=18:h=504:color=0x14131D:t=fill,drawbox=x=64:y=962:w=1792:h=4:color=0x4C465A:t=fill,ass=work/panels.ass,fps=24' "$@"

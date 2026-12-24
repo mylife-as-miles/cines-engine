@@ -1,0 +1,21 @@
+import pathlib, sys
+root = pathlib.Path(sys.argv[1])
+NOTES = {
+ "R01_cael_identity.md": "12 December, `nano_banana_3` 2k, job f5c45c1b, from the old face (job aaadeaa3) and image 14 (the author's go). Face held: the same man. Short of it: the armour reads as medieval plate, with riveted pauldrons and tassets, not one seamless sculpted shell; the crimson mantle pools at his feet but has no long train; the light is a flat blue dusk, not a warm low sun raking from the side.",
+ "R02_liora_identity.md": "12 December, `nano_banana_3` 2k, job 2985b8cd, from the old face (0b60b27c) and image 8 (the author's go). Face held. A cracked pale ceramic breast-piece over a sandstone robe, a long deep-green stole, the satchel, a warm low sun from the left. Short of it: the mask at her back is not visible. Good enough to use.",
+ "R04_captain_and_standard_bearer.md": "12 December, `nano_banana_3` 2k, job 1f7d4c2b, from the old faces (job 733c0b1d) and image 14 (the author's go). Faces held: the same captain and standard-bearer. Short of it: the armour reads as medieval plate; the soldier wears a knight's close helm; his rifle is a modern bolt-action with a bayonet, which the prompt ruled out; the robes read as greatcoats; the light is blue-hour dusk, not a warm low sun. Used for R12 anyway, as approved; from above the uniform is only black blocks.",
+ "R05_solforiz_and_the_crown.md": "12 December, `nano_banana_3` 2k, job 495e8c9c, from image 8 (the author's go). Strong: symmetric on the axis, carved terraces, paired green banners, the Crown a dark ring with cylinders and steam, the sun disc low at the left. Short of it: a little rendered; the gate walls read like an adobe fort.",
+ "R06_forecourt_stair_arch.md": "12 December, `nano_banana_3` 2k, job 79f43fbe, from image 8 (the author's go). Strong: the block arch with its round opening, centred; the stair through it; the bronze lantern hanging in the opening; the green flag bound to the left leg; sheer canyon walls; dawn light. Short of it: the buildings at the top of the stair have battlements, despite the negative.",
+ "R07_the_first_ship.md": "12 December, `nano_banana_3` 2k, job 8fbc0fd8, from image 8 (the author's go). Striking: an upside-down stepped temple of stone blocks with silver hoops and a lens in its keel, the gate towers small below, the sun disc at the left. Short of it: the hoops bend into heart shapes; it is lit rather than a dark monolith; a little rendered. Used for R11.",
+ "R10_solforiz_soldiers.md": "12 December, `nano_banana_3` 2k, job c5dc3ba2, from image 8 (the author's go). Pass: pale ceramic masks with a slit, hoods, long green stoles, a streaming green banner, a flame lance with its flame, a cloth-wrapped rifle, curved blades, sandals, a low sun from the left. Short of it: a little costume-like. Used for R12.",
+ "R11_the_fleet.md": "12 December, `nano_banana_3` 2k, job 2c7d41e6, from R07 (job 8fbc0fd8) and image 8 (the author's go). The first ship centred and nearest, the fleet mirrored left and right, the two kinds of hull reading apart, the army in ranks below, the broken gate towers small at the centre with smoke, the sun low at the left. Short of it: the ships hang in an even pattern in a clear sky, with no layers of haze, so it reads flat and a little like a render; the silver hulls are ribbed capsules that look modern rather than ancient; the hoops on the first ship bend into heart shapes again; the army is near, not tiny.",
+ "R12_the_war_from_above.md": "12 December, `nano_banana_3` 2k, job 146d475c, from R10 (job c5dc3ba2), R04 (job 1f7d4c2b), image 7 and image 8 (the author's go). Strong: nearly straight down; Aethelgard in dark square blocks along a diagonal, Solforiz a pale flood with green banners, the fronts meeting at the centre in flame and dust, white smoke along the front, five glowing arcs bursting over the blocks, long shadows all falling the same way. No red. Short of it: the heavy guns at the lower left are wheeled field cannons, more nineteenth century than ancient-and-future; the lane between the armies is mostly closed already.",
+}
+for name, note in NOTES.items():
+    p = root / "prompts/refs" / name
+    t = p.read_text()
+    old = "- New look, first pass:"
+    assert t.count(old) == 1, name
+    t = t.replace(old, "- New look, first pass, " + note)
+    p.write_text(t)
+print("ok", len(NOTES))

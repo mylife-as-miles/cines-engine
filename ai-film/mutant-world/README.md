@@ -2,6 +2,8 @@
 
 *Mutant World*, by Osita Miles: a 2D hand-drawn anime project made on Kling 4.5 Preview. Its first test is the scene FOOTHOLD · KNOCK TWICE, part 1 of 3, "The body moves first", 1 min 30 s in two 45 s takes. On a ruined field at sunset, Gaku, a mutant heavyweight, beats Lucy to death beside a shelter hatch and walks away. Something in her spine stands her back up.
 
+**Read first:** `design/HOW_WE_MAKE_IT.md` (the whole process, step by step, with the file for each step) and `design/LESSONS.md` (every mistake made on this film, and the rule it left).
+
 ## State (20 December 2026)
 
 - **Take A (0:00–0:45) is made.** The author made and sent it. My check of it is in `prompts/FH1_take_A.md`: every cut landed at its time, and both lines are spoken.
@@ -116,6 +118,17 @@ ffmpeg -i Foothold_Knock_Twice.mp4 -i MW_2m14_sound_with_score_v3.wav -map 0:v:0
 | `tools/upscale/` | The free CPU upscale (Real-ESRGAN animevideov3; the weights are not committed). Rejected by the author on 20 December and no longer used |
 | `audio/` | The part 1 soundtrack: cue sheet, prompts and seeds, build script, credits |
 | `audio/score/score_cues.py` | The score: Crybaby's bars 53–66, then D.V.M.N. from bar 1, each straight through on the 2:14, and the mix under the film's sound |
+| `design/HOW_WE_MAKE_IT.md` | How the film is made, from prompt to master v3, and how to rebuild it |
+| `design/LESSONS.md` | The mistakes made on this film, and the rule each one left |
+| `design/shade_pass/` | The shade pass's shared agent brief, the blind reviews, and every agent's briefs and reports (recovered from the session log) |
+| `design/artpass_flagged_ranges.json` | The art pass's 22 flagged ranges, as reviewed |
+| `artpass/` | The author's FOOTHOLD / Knock Twice art pass: its C++ drawing project, timing order and frame log, from the author's Drive (its own README says how to rebuild it) |
+| `prompts/payloads/`, `prompts/archive/` | The JSON the part 1 prompts were built from; a first draft of take B |
+| `edit/`, `edit/timing/` | The subtitles (`.srt`) and the timing sheets of the 2:14, part 1, A2's test and the rejected upscaled build |
+| `tools/framefix/fix_grip/` | Master v2's grip fix: pulling the frames, crops, the splice and its check |
+| `tools/shade/smear/`, `tools/shade/scan/`, `tools/shade/lookdev/` | The smear map, the first blur scan, and the three looks that failed review (see `lookdev/README.md`) |
+| `tools/checks/` | Intake and sound checks: Whisper on the lines, the joined film's sound, A2's analysis |
+| `tools/upscale/dev/` | The comparisons made of the rejected upscale |
 | `design/DECISIONS.md` | The author's decisions, in their words |
 | `design/SHOTS.md` | The takes and their state |
 

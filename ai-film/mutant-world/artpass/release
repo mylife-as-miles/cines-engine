@@ -1,0 +1,3 @@
+#!/bin/bash
+set -e
+ffmpeg -y -v warning -filter_threads 3 -f rawvideo -r 24 -s 1280x720 -pix_fmt yuv420p -i work/out.yuv -i upload/414109.mp4 -map 0:v -map 1:a:0 -map_metadata -1 -vf 'zscale=w=1920:h=1080:f=spline36' -c:v libx264 -threads 7 -preset fast -crf 14.5 -tune animation -profile:v high -level:v 4.1 -pix_fmt yuv420p -g 48 -c:a copy -movflags +faststart -metadata title="FOOTHOLD   /   Knock Twice" -metadata comment="Cel cleanup and effects, 24 fps. 720p source and working render, 1080p presentation." -progress work/encode.log out/Foothold_Knock_Twice.mp4

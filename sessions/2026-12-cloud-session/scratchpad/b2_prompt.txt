@@ -1,0 +1,184 @@
+# AUTEUR VIDEO PROMPT
+
+## CROWNFALL: KING OF KINGS — BEAT 2 · THE FALL AND THE FLEET
+
+References: @Image 1 — Beat 1's last frame: CAEL'S HELD HAND · @Image 2 — character: CAEL · @Image 3 — character: LIORA · @Image 4 — character: THE BOY · @Image 5 — characters: THE CAPTAIN AND THE STANDARD-BEARER · @Image 6 — environment: SOLFORIZ AND THE CROWN · @Image 7 — environment: THE FORECOURT, THE GREAT STAIR AND THE ARCH · @Image 8 — THE FIRST SHIP · @Audio 1 — CAEL's voice
+
+Reference-to-video · 45 s · 8 shots (shot 1 in two angles), hard cuts · 21:9
+
+---
+
+## SCENE INTENT
+
+A 45-second sequence from a war epic. A king's bare hand holds a city's last shutter open for a second salvo, and the signal keeper that hand saved minutes ago sees it. The city falls. At sunrise a foreign fleet shelters the survivors from him; he forces his hand shut and orders the banners raised. One hand has saved, destroyed and chosen war.
+
+---
+
+## GLOBAL LOCKS
+
+**Character identity** — CAEL exactly as @Image 2: about forty-five, broad, heavy-shouldered, weathered pale olive skin, short dark hair greying and caked with dust, a short dark beard, deep-set grey eyes. LIORA exactly as @Image 3: about twenty, slight, warm brown skin, black hair pulled back hard, dust on her face. THE BOY exactly as @Image 4: about six, a round-filter respirator a size too big. THE CAPTAIN exactly as @Image 5: about fifty, square, upright, clean-shaven, grey hair cropped. THE STANDARD-BEARER exactly as @Image 5: about eighteen, young and thin.
+**Wardrobe override** — none: exactly as the references. Cael: dented blackened plate, a charcoal wool cloak, no crown or emblem; his RIGHT forearm bandaged in grey linen, the blood soaked through near-black, never red. Liora: a plated respirator hood pushed back onto her shoulders, a long ash-grey and umber coat, a leather satchel. The boy: a dusty umber tunic; he holds her coat. The captain: the same black plate, in better order. The standard-bearer: lighter black armour.
+
+**Location / environment continuity** — SOLFORIZ exactly as @Image 6: a capital climbing a mountain terrace on terrace in sand and ash-grey stone to THE CROWN (a ring of iron pressureworks towers and armoured shutters) on a great retaining wall. THE FORECOURT exactly as @Image 7: broken paving, abandoned cannon and dust at the foot of a wide, cracked great stair; where they meet, the stone ARCH of the signal station, its storm lantern inside. The fallen gate and its two broken towers stand behind the forecourt, toward the sunrise.
+
+**Props and temporal state** — THE LANTERN: bottle-green glass burning signal green, lit only at the start of shot 3; in shot 6 smashed, green shards at Liora's feet, unlit; she holds its round mirror. THE BANNER: bound tight in black cord round a pole half again his height, near-black; torn open in shot 8, blood red. THE FIRST SHIP exactly as @Image 8: lifting envelopes over an armoured, re-plated iron body hung with silver, weapon housings along the hull; whole in frame only in shot 8.
+
+---
+
+## MOVIE COLOR
+
+Cold, dusty, patient. Shots 1–3, pre-dawn: slate #2B3640, ash #8E887D, charcoal #141414; furnace amber #E08A3A only in gun-flash and the fire at the shutter. Shots 4–8: the first sun, low gold #ECD29A, through ochre dust #B59A6A; skin natural. Each accent belongs to one thing: signal green, the lantern; ward violet #7C4DF0, only light falling from the ship's keel; silver #B9BEC3, the ships' plates; blood red #8E1B1B, only the opened banners in shot 8; amber once more, as points in the opened weapon housings. Everything else desaturated.
+
+**Influences, each with its purpose** — modern epics of scale: a person in frame to measure the vast thing, the wide held. War seen from the ground: aftermath over impact. Grammar, never imitation.
+
+**Camera package** — a large-format digital cinema look with spherical primes · 21:9 · 24 fps · 180-degree shutter · fine grain · deep focus · no flare or bloom; highlights clip cleanly · eye level of whoever the shot belongs to, never in the air · locked off except shot 1's one look-driven move. Light only from things we can see: gun-flash, fire, sun, the ward. Haze in every exterior. Shadows charcoal, never black; hands never go dark.
+
+---
+
+## VOICE DNA (immutable)
+
+CAEL (as @Audio 1): about forty-five; a low baritone, rough with dust and smoke; quiet, slow, each word weighed; breathing too hard between words; plain English, no regional drawl; never shouts, never performs.
+THE STANDARD-BEARER: about eighteen; a thin, hoarse young tenor; "We've won." half to himself, hoping; "Vael-bryna!" torn out at full voice, cracking at the top.
+
+---
+
+## AUDIO DESIGN
+
+No music. The hum of the king's hold, like pressure in the ears; the city's deep four-beat pulse stumbling to nothing; a collapse felt more than heard; silence and hissing pipes; then engines that bury every other sound.
+
+---
+
+## FIRST-FRAME ANCHOR
+
+A hard cut away from @Image 1, the previous sequence's last frame: frame 0 is Liora's face on the stair, not @Image 1, in the same light. @Image 1's composition returns in shot 7.
+
+---
+
+## SHOT-BY-SHOT BREAKDOWN
+
+### SHOT 1 — HER LOOK
+**[TIME]** 0.0–5.0 s
+**[CAM]** 0.0–2.0 s: close, 50 mm, her eye level, locked. Hard cut at 2.0 s to her point of view: 135 mm, flat, held on the king, then from 3.5 s one slow pan and tilt up the terraces, driven by her look, settling on the stalled shutter at 5.0 s.
+**[BLOCK]** Liora on the lower flight of the stair, off-centre and low, the boy at her coat, civilians passing behind. Her view: across the forecourt, Cael small and black in the gatehouse breach against the gun-flash, right arm raised, hand open; then the Crown's stalled shutter, the air at its edge warping.
+**[ACT]** She stops on the step and looks at him. His hand does not move. She knows what that hand does. Her view rises to the shutter.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** The hum; muffled guns; four strikes on a far rail.
+**[STATE OUT]** The stalled shutter centred, a dark slit high on the Crown.
+
+### SHOT 2 — THE SECOND SALVO
+**[TIME]** 5.0–10.0 s
+**[CAM]** Wide, 35 mm, eye level from the forecourt, locked; a soldier's helmet small at the lower edge for scale.
+**[BLOCK]** The Crown, every opening shuttered but the stalled one.
+**[ACT]** The salvo goes into the slit: flashes inside (5.0–6.0 s). The hand has let go: the shutter drops shut (6.5 s). Fire shows round its edges (7.0–8.5 s), then comes through (8.5–10.0 s).
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** Deep impacts; the hum cuts off; the pulse: three beats, two, none.
+**[STATE OUT]** Fire through the Crown's shutters.
+
+### SHOT 3 — THE FALL
+**[TIME]** 10.0–18.0 s
+**[CAM]** Held wide, 24 mm, eye level from the forecourt, locked off throughout; the Crown and upper city fill the upper two-thirds; the arch at lower left, its lantern burning green.
+**[BLOCK]** Liora small at lower left on the last flight, driving the last civilians into the arch.
+**[ACT]** A tower of the Crown leans (10.0–11.0 s) and falls across the great retaining wall (11.0–12.0 s); the wall gives. A terrace barely moves, its houses leaning together (12.0–15.0 s); then the whole upper city comes down (15.0–18.0 s). Dust rises faster than the buildings fall and swallows the skyline. Liora gets the last of them into the arch; the dust rolls down the stair, and the lantern's green light goes out (17.0 s).
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** A long, deep collapse; the roar of dust.
+**[STATE OUT]** Grey dust filling the frame; no light left.
+
+### SHOT 4 — THE SILENCE
+**[TIME]** 18.0–24.0 s
+**[CAM]** Hard cut. Wide, 24 mm, eye level, locked; horizon on the lower third, two-thirds sky.
+**[BLOCK]** Sunrise from behind the camera. Where the upper city stood: sky and ochre dust above the stumps of the lower terraces. The army of Aethelgard small among abandoned cannon, scattered, facing the ruins; one man sits against a gun. The standard-bearer at the right edge, the bound banner on his shoulder.
+**[ACT]** Nobody moves. He lifts the bound banner (19.0–20.0 s). No one answers or turns, not Cael (21.0–23.0 s). He lowers the pole (23.0–24.0 s).
+**[DIALOGUE] / V.O.** STANDARD-BEARER: "We've won." (20.0–21.0 s) — half to himself, unanswered.
+**[SFX]** Silence; air hissing from broken pipes.
+**[STATE OUT]** The pole lowered; the army still in gold dust.
+
+### SHOT 5 — THE SHIP
+**[TIME]** 24.0–29.0 s
+**[CAM]** Medium-wide, 35 mm, eye level among the soldiers, looking back at the fallen gate and the sunrise; locked.
+**[BLOCK]** Soldiers in silhouette in the foreground; the two broken gate towers frame the low sun.
+**[ACT]** A vast shadow slides across the men; heads lift; the captain turns to the sky (24.0–25.5 s). Out of the sunrise, above the gate towers: lights, a dark mass, a keel; an armoured iron hull hung with silver, larger than the towers, its envelopes running out of the top of frame. It keeps coming (25.5–29.0 s). Never whole in frame.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** A slow, heavy pulse; then the engines.
+**[STATE OUT]** The keel across the top of frame, the men small below.
+
+### SHOT 6 — THE WARD
+**[TIME]** 29.0–35.0 s
+**[CAM]** Medium, 35 mm, Liora's standing eye level under the arch, locked.
+**[BLOCK]** Under the cracked arch: Liora left of centre, the boy at her coat, a dozen dust-grey survivors behind. At her feet the smashed lantern, green shards; in her hand its round mirror. Above, the dark belly of the first ship; bars of sun move through gaps in its rigging.
+**[ACT]** The arch cracks; its stones begin to drop (29.0–30.0 s). A bar of sun crosses her; she throws four even flashes of the mirror up at the ship's belly (30.0–32.0 s). A bell note: violet light falls straight down from the keel through the arch (32.0 s). The falling stones stop in mid-air above their heads and stay, dust drifting past; the survivors stand lit violet (32.5–35.0 s). The boy looks up.
+**[DIALOGUE] / V.O.** (no dialogue)
+**[SFX]** The engines; one bell note.
+**[STATE OUT]** Stones held above them; everyone lit violet; the boy's face turned up.
+
+### SHOT 7 — THE CLOSED HAND
+**[TIME]** 35.0–38.0 s
+**[CAM]** Hard cut to exactly @Image 1's framing: 40 mm, 1.0 m behind his right hand, square to it, at its height, level; deep focus.
+**[BLOCK]** The back of Cael's open RIGHT hand centred, fingers to frame top, thumb to frame left, 65% of frame height, the bandaged wrist below, black with blood. Beyond, sharp: his army in the ruins, the undersides of ships cut by the top of frame. The low sun behind him lights the back of his hand.
+**[ACT]** The hand shakes (35.0–36.0 s). He forces it closed, the fingers folding against the shaking into a fist (36.0–37.0 s). The fist holds, shaking.
+**[DIALOGUE] / V.O.** CAEL (off, just before the lens; only his hand seen): "Raise the banners." (36.8–38.0 s) — low, as @Audio 1, an order he makes himself give.
+**[SFX]** The engines; his breath.
+**[STATE OUT]** The fist; the army and the ships beyond.
+
+### SHOT 8 — THE BANNERS
+**[TIME]** 38.0–45.0 s
+**[CAM]** Wide, 24 mm, eye level behind the army, horizon low, locked.
+**[BLOCK]** The army across the lower third, backs to us; Cael small at the centre of the front rank, the captain half a step behind; the standard-bearer at the right. Beyond, the ruined capital; above it the fleet fills the sky: the first ship whole for the first time, two more behind, then a formation. A thin violet column still falls from its keel onto the far arch.
+**[ACT]** The standard-bearer tears the cord off (38.0–38.8 s); his banner opens alone, blood red (39.0 s). Banner after banner opens along the ragged line (40.0–41.0 s); not every man, not the captain; Cael does not turn. Weapon housings open along the nearest hull, amber points inside (41.0–42.0 s). The whole wide holds still from 41.0 s to the end: army, ruins, fleet.
+**[DIALOGUE] / V.O.** STANDARD-BEARER (High Drakonic): "Vael-bryna!" (39.2–40.0 s) — full voice, cracking; say vael BRY-na, vael one syllable, the y a central vowel, never "ee"; the men nearest take it up, ragged.
+**[SFX]** The cry, many voices; cloth snapping open; the engines.
+**[STATE OUT]** The army under red banners, the ruins, the fleet filling the sky.
+
+---
+
+## PERFORMANCE ARC
+
+LIORA: stopped, understanding without a word → running → raising the mirror, steady. CAEL: holding, shaking → silent among his men → the hand forced shut, the order given quietly, no relief. THE STANDARD-BEARER: wanting it to be worth it → silence → his banner torn open, answered.
+
+---
+
+## THEMATIC / SYMBOLIC / STRUCTURAL LOGIC
+
+The hand that saved her and held the shutter is, in @Image 1's frame, forced closed. The city's green shelter light goes out; strangers' violet replaces it.
+
+---
+
+## PHYSICS LOCKS
+
+Tower and terraces fall slowly, as enormous things do, at real speed; dust rises faster and higher than they fall and rolls along the ground; no fireball, no debris at the lens. Held stones simply stop: no glow, only a faint warp of air at their edges, dust falling past. The ward is light, not a wall: no dome, bubble, shield or edged beam. The ship moves slowly. Banner cloth is heavy and opens in the wind.
+
+---
+
+## AUDIO LOCKS
+
+Speech only in the exact words: "We've won.", "Raise the banners.", "Vael-bryna!" and its ragged repeat. Cael's voice is @Audio 1's. No music, choir or whoosh. Every sound has a source in the world.
+
+---
+
+## CONTINUITY LOCKS
+
+**[POSITIVE]**
+- Faces, armour and coats identical to @Image 2–@Image 5 in every shot; the bandage on Cael's RIGHT forearm, its blood near-black; the boy's oversized respirator; the forecourt, stair and arch as @Image 7; the Crown as @Image 6 until it falls; the ship as @Image 8; pre-dawn slate to 18.0 s, sunrise gold after; shot 7 in @Image 1's composition.
+
+**[NEGATIVE]**
+- No red before shot 8; no green but the lantern; no violet but the ward's light; no gold light before shot 4; no crown on Cael; no glow, halo, sparks or energy effects; no aerial view; no handheld shake; no fireball; no letters, symbols, emblems or numbers on banners, hulls, armour or stone.
+
+---
+
+## GENERATION PRIORITY ORDER
+
+1. Eight shots, hard cuts, at these times; frame 0 is Liora
+2. The same five people; the bandage on Cael's right arm
+3. The fall caused and held wide; no fireball
+4. The ward as light; the stones held
+5. Shot 7 in @Image 1's composition, the hand forced closed
+6. Colour only where written
+7. People measure scale; the ship whole only in shot 8
+8. Audio: hum, silence, engines, the three lines
+
+---
+
+## FINAL STATE
+
+The city is gone and strangers have sheltered its children from him, yet he chooses war: the audience carries out the dread of a man who cannot stop, and the silence of what his hand has done.
+
+Use hard cuts only between shots, no morphing or dissolves. Keep every character identical in every shot. No subtitles, no captions, no on-screen text, no readable words, no letters or symbols on props, banners or hulls, no logos, no watermarks. No music.

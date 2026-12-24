@@ -1,0 +1,210 @@
+{
+  "title": "FOOTHOLD · KNOCK TWICE · 1 OF 3 · THE BODY MOVES FIRST · TAKE B OF 2 (0:45–1:30)",
+  "format": "10 cuts. 45 seconds, 16:9, 24 fps. 2D hand-drawn cel animation, no dialogue. Text to video: there is no start image; draw the first drawing as written in opening_layout. Opens on the same moment the previous take ended: Lucy dead in the mud, total silence. No prologue, no title card.",
+  "scene_intent": "The thing growing out of Lucy's spine blasts up out of the mud, grows four legs and lifts her dead body in the wrong order, then strikes the man who killed her before she knows it exists. Only when he looks back do her eyes turn black. The audience must feel body horror first and a new threat second: it is her, and it is not.",
+  "global_locks": {
+    "style": "2D hand-drawn cel animation only: thin tapered ink lines, flat fills, one cel-shade shadow tone and one highlight tone per colour, eyes drawn as sharp wedges, painted backgrounds of a ruined field and city. Acting on twos, fast action on ones. Not 3D, not CG, not photoreal, not live action.",
+    "identities": {
+      "LUCY": {
+        "name": "LUCY, 28, biracial African American woman. Lean and athletic, long limbs, about average height.",
+        "face": "Deep brown skin. Oval face, high cheekbones, strong jaw, wedge-shaped eyes with dark brown irises, straight dark brows, full lips. Her wounds, drawn the same in every drawing: a split through the LEFT eyebrow, a purple bruise on the RIGHT cheekbone, blood running from the nose over the upper lip.",
+        "hair_and_dress": "Short black corkscrew curls, one ivory curl falling over the forehead. A vermilion track jacket with two ivory stripes down each sleeve, zipped to the chest. Navy trousers. White high-top sneakers. Bloodied white wraps on both hands.",
+        "hands": "Her RIGHT ring finger is broken and bent sideways in every drawing where her right hand shows. She grips, pushes and taps only with her LEFT hand; the right hand only gives way."
+      },
+      "GAKU": {
+        "name": "GAKU, 38. A huge heavyweight, twice Lucy's bulk and a head and a half taller.",
+        "face": "Tan skin. Bald, clean-shaven. A broad square head on a thick neck, heavy brows over small deep-set eyes, a broad flat nose, a wide thin mouth. His expression stays bored.",
+        "hair_and_dress": "Shirtless, barrel chest and heavy belly over hard muscle. Indigo trousers tied at the waist with a yellow cord. Barefoot in every drawing.",
+        "powers": "He switches mutant powers mid-strike and regenerates. He shows no power except where a cut says so."
+      },
+      "THE THING": {
+        "name": "What grows out of Lucy's back, between the shoulder blades.",
+        "design": "Four slick cords, glossy black like wet oil, thick as her forearm at the root, that bend into long jointed legs, each longer than Gaku is tall, tapering to hooked tips. Black tissue of the same oil spreads from their root up her spine to the back of her neck. Thin lavender highlight tones on the black, never a glow. The same design in every drawing."
+      }
+    },
+    "background": "An open field of crushed silver grass and dark mud. Dead adult defenders lie scattered in the grass; the few wounded barely move and only crawl. A red steel shelter hatch, square and flat, lies flush with the mud where Lucy fell; it stays shut. Fixed screen geography in every layout: a snapped viaduct and, beyond it, dense city towers and an elevated tram line are always at screen LEFT; the low sun is always at screen RIGHT, a hand above the horizon. Gaku is the only person standing on his own feet.",
+    "props_and_state": "Lucy starts as the previous take left her: folded face down beside the red hatch, mud on her, a wet vermilion stab stain below her RIGHT ribs, her eyes brown. From cut 03 the four black legs carry her and her own feet never touch the ground again. From cut 08 her eyes are solid black with fine black veins across her cheeks. The steel shard lies in the mud. Gaku is walking away towards the viaduct at upper left until he is hit; from cut 06 the viaduct's rail is torn where he went through it."
+  },
+  "colour_key": {
+    "palette": "Clear 4:30 pm. Deep blue sky fading to apricot towards the sun. Peach-orange light, cream edges, periwinkle and lavender in the fabric shadows. Silver-grey grass, near-black mud. The hatch a flat red. Blood a wet vermilion that never dries. A rose bounce from below keeps Lucy's deep brown skin rich, never grey.",
+    "light": "One light: the low sun at screen RIGHT. A cream rim tone on the right edge of every figure, shadow tones falling to screen left. From the first drawing the lower third of the sun is behind the band of smoke from the city; by the end half the sun is behind it. The light stays peach-orange, a touch softer. The flashes are effect drawings, not light.",
+    "layout_and_timing": "TWOS: acting held for two frames per drawing. ONES: fast action redrawn every frame. Before every strike, two tight anticipation poses, then explosive spacing. SMEARS: a body part goes wildly off model for one or two passing drawings only, then snaps back on model at contact. STRETCH: a smear pulled long along the arc. MULTIPLE: three overlapping positions of one limb in one drawing. DRYBRUSH: a jagged wedge of opaque colour. HITSTOP, only at the hits marked HIT: the drawing holds on the contact for an instant, the next drawing flashes to flat silhouettes in the same pose, then colour snaps back and the whole drawing shakes twice, smaller the second time, and holds still; hair, cloth and mud keep moving a beat behind. When a layout travels, the whole painted background is redrawn by hand on ones, near grass racing past and the far city shifting slowly; never a flat picture sliding.",
+    "grammar": "Japanese action animation's hand-drawn impact work: held anticipation, smears and hit frames, then stillness. Violence shown in plain staging and held drawings, not in gore."
+  },
+  "voice_dna": {
+    "LUCY": "Japanese. Rough low alto, worn raw from the fight; a breath comes before every word; her voice cracks thin at the end of a line.",
+    "GAKU": "Japanese. A bored conversational bass, unhurried, no effort in it, as if remarking on the weather; he never raises it."
+  },
+  "audio_design": "No background music. Immersive environmental sound design only. The take opens in total silence. At 1.25 a deep sub-bass drop breaks it and the earth bursts: a wet roar, clods landing one by one, fine spray hissing down, pebbles skipping through puddles. Then the wind across the flattened grass from screen right comes back, with the far city hum at screen left. Close and wet: the cords tearing out, stitches popping, hooked feet tapping the mud, joints creaking. The hit is a dry crack, then a deep bass thump, then steel: a rail buckling, bolts pinging, metal tearing into one long metal scream. After it, near silence: wind, drips of oil, her one breath.",
+  "opening_layout": "The first drawing: Lucy's back fills the frame from above, folded face down in the dark mud, the vermilion jacket with its two ivory sleeve stripes, the black corkscrew curls and the ivory curl at the top edge, the corner of the red hatch at the upper right. The mud around her back is dimpled inward. Small pebbles lie in the mud around her. Silent and still.",
+  "timeline": [
+    {
+      "seconds": [
+        0.0,
+        1.25
+      ],
+      "cut": "01 · THE SNAP",
+      "layout": "Held, as opening_layout.",
+      "staging": "Lucy face down; nothing else in frame.",
+      "acting": "0.40: the pebbles in the mud snap inward to her spine all at once. 0.75: FLASH: the next drawing is acid yellow on pitch black, her body a black silhouette, four hooked yellow strokes radiating from her back, foreshadowing the legs; held until 1.25.",
+      "sfx": "0.40 a sharp tick of pebbles. 0.75 the flash in silence.",
+      "state_out": "The yellow-on-black flash drawing."
+    },
+    {
+      "seconds": [
+        1.25,
+        7.5
+      ],
+      "cut": "02 · THE MUD BLAST",
+      "layout": "Colour returns on a large layout of the field, the horizon line low: Lucy's spot in the lower right, the sun at right, the viaduct and city at left, Gaku small far off at upper left. Then the layout rises up through the hollow centre of the blast as a full background animation, the mud walls redrawn on ones racing past.",
+      "staging": "The blast centred on Lucy's back. Far off at screen left, Gaku keeps walking towards the viaduct and does not turn.",
+      "acting": "1.25: the earth blasts upward in a hollow crown of black mud around her. 1.50 to 5.50: heavy sheets of mud stretch into ropes, then into droplets; big clods tumble on low arcs; fine spray hangs in the air; pebbles skip through puddles; water curls over itself in clear rims; the grass flattens in a ring travelling outward. On ones. 5.50 to 7.50: the mud rains back down in separate wet impacts.",
+      "sfx": "1.25 a deep sub-bass drop and a wet roar. Clods landing one by one, spray hissing, pebbles skipping.",
+      "state_out": "Falling mud thinning out; at the centre a crater, and Lucy face down in it."
+    },
+    {
+      "seconds": [
+        7.5,
+        14.5
+      ],
+      "cut": "03 · FOUR FEET",
+      "layout": "Cut to Lucy in the crater from the side, her whole body across the frame, the horizon line at the middle. From 11.00 the layout turns half round beneath her as a full background animation, her hanging white sneaker staying at the centre of the turn.",
+      "staging": "Lucy face down; the legs grow from between her shoulder blades.",
+      "acting": "Her body on twos, the cords on ones. 7.50: the stitches of her jacket pop along the spine. 8.00 to 9.50: four slick black cords tear out of her back and bend into jointed legs. 9.60, 10.10, 10.60, 11.10: each leg tests the mud with its hooked tip, one by one. 11.00 to 14.50: the legs push down and lift her; as the layout turns beneath her the legs' feet pass in front of one another, the red hatch narrows to a thin red line, the viaduct passes behind. One joint trembles. Her arms hang slack; her own feet dangle.",
+      "sfx": "7.50 small sharp pops of thread. 8.00 a wet tearing. 9.60 to 11.10 four taps in mud. A wet joint creak.",
+      "state_out": "Lucy hanging face down beneath four bent black legs, a body's height above the crater, arms and feet dangling."
+    },
+    {
+      "seconds": [
+        14.5,
+        20.5
+      ],
+      "cut": "04 · THE WRONG ORDER",
+      "layout": "Cut to a large layout, held still, the horizon line low: Lucy and the legs as one dark silhouette against the apricot sky near the sun at right. Gaku small at far left by the viaduct, still walking away.",
+      "staging": "The legs stand over the crater with Lucy hanging between them.",
+      "acting": "On twos. 14.50 to 16.00: the legs straighten. 16.00: her hips rise first; 16.60: her shoulders follow; her head still hangs. 16.80 to 18.00: black tissue crawls up her spine and splints her neck. 18.20, 18.90, 19.70: her chin lifts in three uneven jerks. Her white sneakers stay clear of the mud. 20.00: one strained breath lifts her shoulders.",
+      "sfx": "Wet creaks of the tissue. 20.00 her one strained breath.",
+      "state_out": "Lucy upright in the air between the four legs, head up, facing away from Gaku, her shoes off the ground."
+    },
+    {
+      "seconds": [
+        20.5,
+        23.75
+      ],
+      "cut": "05 · TURN",
+      "layout": "Cut to a layout behind Lucy, three-quarter: her back and the legs fill the right half; Gaku small at the left, near the viaduct, his back to us.",
+      "staging": "She turns until she faces screen left, towards him.",
+      "acting": "20.50 to 21.40: the legs turn her towards Gaku. 21.50: the two rear legs brace in the mud. 22.00 to 22.80: the front pair coil back in a held anticipation pose, on twos. 22.80 to 23.50: on ones, the front pair whip out across the field, stretching long towards him. 23.50: one STRETCH drawing pulls the tips into hooks, and a black DRYBRUSH crescent sweeps across the whole frame.",
+      "sfx": "21.50 two hooked feet biting into mud. 22.80 a tearing rush of air.",
+      "state_out": "The black crescent across the frame."
+    },
+    {
+      "seconds": [
+        23.75,
+        27.5
+      ],
+      "cut": "06 · THE HIT",
+      "layout": "Cut to Gaku from behind, from the waist up, in the left half of the frame, the viaduct's steel rail just beyond him.",
+      "staging": "The two hooked tips come in from screen right.",
+      "acting": "23.75 HIT: both hooked tips strike his back; hitstop; the next drawing flashes to white silhouettes on black, a white cross-shaped flare at his spine, charcoal wedges fanning out. 24.10: colour snaps back as his ribs bow forward. 24.40 to 27.50: the legs carry him on through the viaduct's rail: the rail buckles, bolts pop out, the metal tears.",
+      "sfx": "23.75 a dry crack. 24.10 a deep bass thump. 24.40 steel buckling, bolts pinging, metal tearing, a long metal scream.",
+      "state_out": "Gaku through the torn rail, his feet touching down in the mud below the viaduct."
+    },
+    {
+      "seconds": [
+        27.5,
+        30.0
+      ],
+      "cut": "07 · HE LOOKS BACK",
+      "layout": "Cut to Gaku in full figure in the left half of the frame, at the foot of the viaduct, the torn rail above him, the field opening behind him to the right.",
+      "staging": "He faces screen left, away from Lucy, then looks back.",
+      "acting": "27.50 to 28.80: his bare feet trench two furrows in the mud as he stops himself. 28.90 and 29.20: his bowed ribs knock back into shape, healed. 29.40: he looks back over his RIGHT shoulder towards screen right. His brows rise a fraction: for the first time he is not bored.",
+      "sfx": "Mud ploughing under his feet. 28.90, 29.20 two dull pops of bone.",
+      "state_out": "Gaku looking back over his right shoulder, brows raised."
+    },
+    {
+      "seconds": [
+        30.0,
+        34.5
+      ],
+      "cut": "08 · WHAT DID HE SEE",
+      "layout": "Cut to Lucy's face filling the frame, three-quarter, facing screen left, the sky behind her.",
+      "staging": "Lucy alone.",
+      "acting": "30.00 to 31.50: on ones, black floods her pupils, then her irises, then the whites, until both eyes are solid black. 31.50 to 32.50: fine black veins fork across her cheeks. 32.50 to 33.50: on twos her bloody lower lip trembles. 33.50 to 34.50: she holds perfectly still for one full second. No glow.",
+      "sfx": "Near silence: the wind, one drip of oil.",
+      "state_out": "Lucy's face still, eyes solid black, veins on her cheeks, the split brow, bruise and nosebleed as before."
+    },
+    {
+      "seconds": [
+        34.5,
+        39.5
+      ],
+      "cut": "09 · THE BROOD",
+      "layout": "Cut to the hooked tip of a front leg against the sky at the centre of the frame. From 36.00 the layout travels back away from it, the background redrawn on ones, through dozens of floating black oil orbs, until Lucy on her four legs fits the right half of the frame.",
+      "staging": "The orbs hang in the air around Lucy; Gaku is out of frame at left.",
+      "acting": "On ones. 34.50 to 36.00: a bead of black oil grows on the tip, stretches on a thread and pinches free. 36.00 to 37.50: dozens of floating oil orbs appear around her as the layout travels back, sagging drops with thin lavender reflections. 37.80: one orb flattens into a cleaver blade. 38.60: another draws out into a long spear. Nothing fires yet.",
+      "sfx": "Thin wet stretching sounds, drips, the soft touch of orb against orb.",
+      "state_out": "Lucy on her four legs at right, the orbs around her, a cleaver and a half-formed spear among them."
+    },
+    {
+      "seconds": [
+        39.5,
+        45.0
+      ],
+      "cut": "10 · THE POINT OF THE SPEAR",
+      "layout": "Cut to the closing layout, held still: the horizon line low, a quarter up from the bottom; unbroken blue sky fills the space between the two figures.",
+      "staging": "Lucy at screen RIGHT, suspended above the mud on her four black legs, facing left, solid black eyes, her broken right hand hanging in view, her white sneakers clear of the mud. Gaku at screen LEFT in full figure below the torn viaduct, now facing right, towards her. A half-formed oil spear hangs in the air between them, pointing left at him.",
+      "acting": "39.50 to 41.00: everything settles and holds. 41.00 to 45.00: only the oil moves, creeping on twos; one droplet stretches slowly from the underside of the spear. The take ends sharp on this drawing at 45.00, in full colour.",
+      "sfx": "The wind, a slow wet creak of oil, the droplet stretching.",
+      "state_out": "The same layout: the two of them facing each other across the blue sky, the spear between them, the droplet still stretching."
+    }
+  ],
+  "performance_arc": {
+    "LUCY": "A dead body moved by something else: limp, hanging, lifted in the wrong order. When the thing strikes she is still not there; only when her eyes turn black does a person look out of her again, and the lip that trembles is hers.",
+    "GAKU": "Bored and walking away, he does not even turn at the blast. Hit and healed, he looks back, and for the first time he is not bored."
+  },
+  "structural_logic": "The body moves first: legs, hips, shoulders, head, and last of all her eyes. The previous take ended on something moving under her jacket; this take ends on the two of them facing each other across open sky, before anything is fired.",
+  "animation_locks": [
+    "On model in every drawing: Lucy's and Gaku's faces, builds and colours never drift.",
+    "Smears last one or two drawings, then snap back on model at the contact.",
+    "Hitstop only at the hits marked HIT.",
+    "Mouths move only on the spoken words, in sync.",
+    "Bodies have weight: mud gives under every step and fall; cloth, curls and mud lag behind the body.",
+    "Painted backgrounds are redrawn by hand when a layout travels; nothing slides as a flat picture.",
+    "No CG, no motion blur, no blending or transparent trails, no lens effects, no glow, no hatching on normal drawings."
+  ],
+  "audio_locks": [
+    "No dialogue: nobody speaks. Breaths and grunts are sounds, not syllables.",
+    "No background music.",
+    "No narrator, no sound without a source on screen or off it."
+  ],
+  "continuity_locks": {
+    "positive": [
+      "Lucy's broken RIGHT ring finger bent sideways whenever her right hand shows.",
+      "Her split left brow, right-cheek bruise, nosebleed, mud and the stab stain below her right ribs in every drawing of her.",
+      "Gaku barefoot and shirtless in every drawing, indigo trousers with the yellow cord.",
+      "The viaduct and city always at screen LEFT, the sun always at screen RIGHT.",
+      "The four legs keep one design and stay rooted between her shoulder blades.",
+      "Lucy's eyes brown until cut 08, solid black from then on."
+    ],
+    "negative": [
+      "No look out at the viewer.",
+      "No text, captions, subtitles, letters, logos or watermarks.",
+      "No cuts except those in the timeline. No fades or dissolves.",
+      "No 3D, CG, photoreal or live-action rendering.",
+      "No identity drift, no costume change, no second person standing.",
+      "No extra hands or fingers, no extra legs on the thing.",
+      "No portals, no glow on the eyes or the oil, nothing fired or thrown.",
+      "Lucy's own feet never touch the ground after cut 03. Gaku does not fall or die. The hatch does not open."
+    ]
+  },
+  "generation_priority_order": [
+    "1. The 2D hand-drawn style, and Lucy, Gaku and the thing on model",
+    "2. The field's geography: viaduct left, sun right",
+    "3. Acting and timing: the order of the rising, the coil and the hit, the holds",
+    "4. Layout and staging",
+    "5. Colour key",
+    "6. Sound"
+  ],
+  "final_state": "Dread with a pulse in it: she has come back as something that frightens even him, and the next thing that moves will be the spear."
+}

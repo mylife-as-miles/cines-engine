@@ -1,0 +1,70 @@
+SISYPHUS_v1.mp4: 0:00.00-1:30.13 (90.1 s). Loudness -16.0 LUFS integrated, true peak -2.0 dBTP, LRA 6.7 LU; loudest 0:12.50-0:15.50 (-12.4 LUFS short-term). 1 stop-down(s)/gap(s): 0:55.30 0.5 s drop. Quiet lead-in 1.6 s (drop) and tail 1.4 s (drop). No steady beat grid (pulse clarity 0.03 < 0.15). 5 section(s): 0:00.00-0:43.10 also: snort (AST); 0:43.10-0:55.88 also: gasp, snort, wheeze (AST); 0:55.88-1:06.06 amb: crackling fire; 1:06.06-1:20.72 also: sigh, walk, footsteps (AST); 1:20.72-1:30.13 unclear (no confident music / ambience / voice tag). 418 events (4.6/s); 20 tagged (6 voice, 5 whoosh, 3 foley, 2 riser, 2 hit, 1 ui, 1 step; tags are hints). Strongest accents over a running bed: 0:06.69 +35 dB, 0:32.15 +33 dB, 0:27.08 +33 dB. Sync to 51 cuts: 39% have an onset within 1 frame (chance 36%), 61% within 100 ms, median |offset| 47 ms; 8% land on a strong accent (>= 11 dB over the bed) within 1 frame (chance 8%); 3 met by a whoosh / riser peak; 4 only by a level peak (soft whoosh / swell?); 13 without a hit: 0:33.04, 0:35.67, 0:35.79, 0:35.92, 0:36.04, 0:36.79.
+
+SECTIONS
+  0:00.00-0:43.10  also: snort (AST)  -15 LUFS  [AST music 0.01, speech 0.02]
+  0:43.10-0:55.88  also: gasp, snort, wheeze (AST)  -15 LUFS  [AST music 0.00, speech 0.03]
+  0:55.88-1:06.06  amb: crackling fire  -17 LUFS
+  1:06.06-1:20.72  also: sigh, walk, footsteps (AST)  -19 LUFS  [AST music 0.00, speech 0.03]
+  1:20.72-1:30.13  unclear (no confident music / ambience / voice tag)  -16 LUFS
+
+TRANSCRIPT   time  kind   what (CLAP tag / runner-up)                     peak  over bed  length  centroid  | sync
+== 0:00.00-0:43.10  also: snort (AST)  (+177 untagged onsets, 4.1/s)
+ 0:00.00  GAP    drop 1.60 s (-59 LUFS) = lead-in
+ 0:05.08  RISER? uplifter sweep / breath                          -8.9 dBFS +10.3 dB  2000 ms  2.0 kHz  | cut +85 ms near
+ 0:06.69  -      high swell                                       -2.7 dBFS +35.1 dB   340 ms  6.0 kHz  | strong accent (summary)
+ 0:12.00  UI?    toggle switch click / swoosh passing by          -7.2 dBFS  +8.3 dB   113 ms   749 Hz  | cut +85 ms near
+ 0:20.17  FOLEY? paper rustling / footsteps on grass              -7.6 dBFS  +7.9 dB   746 ms  3.9 kHz  | cut +3 ms OK
+ 0:26.88  VOICE  breath / fast air whoosh                         -2.8 dBFS +17.1 dB   341 ms  1.1 kHz  | cut +47 ms near
+ 0:27.08  -      high swell                                       -3.2 dBFS +32.9 dB   110 ms  2.5 kHz  | strong accent (summary)
+ 0:32.15  -      high swell                                       -2.2 dBFS +33.0 dB   350 ms  6.3 kHz  | strong accent (summary)
+ 0:33.04  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 0:34.61  VOICE? breath / fast air whoosh                         -7.9 dBFS  +8.8 dB  1000 ms   271 Hz  | cut +152 ms swell; cut -57 ms near; cut -182 ms swell
+ 0:34.96  -      high onset                                      -10.7 dBFS  +2.8 dB   368 ms  2.3 kHz  | cut +40 ms OK
+ 0:35.11  VOICE  breath / swoosh passing by                      -10.7 dBFS +21.3 dB   200 ms  2.5 kHz  [AST Gasp 0.63]  | cut +68 ms near; cut -57 ms near; cut -182 ms swell
+ 0:35.43  -      high onset                                       -2.5 dBFS +11.7 dB   429 ms  1.6 kHz  | cut +13 ms OK
+ 0:35.54  CUT     no onset; level peak -62 ms, rising 23 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 0:35.67  CUT     no onset within 100 ms (strong sound at -237 ms)  <- NO HIT
+ 0:35.79  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 0:35.92  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 0:36.04  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 0:36.17  CUT     no onset; level peak +33 ms, rising 19 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 0:36.36  WHOOSH? whip pan whoosh transition                       -2.1 dBFS  +7.7 dB     9 ms   321 Hz  | cut +72 ms near; cut -53 ms near
+ 0:36.56  -      low onset                                        -7.6 dBFS  +5.5 dB    51 ms   473 Hz  | cut +21 ms OK
+ 0:36.65  VOICE? breath / swoosh passing by                       -7.1 dBFS +10.4 dB   750 ms  2.7 kHz  | cut -15 ms OK
+ 0:36.79  CUT     no onset within 100 ms (strong sound at -140 ms)  <- NO HIT
+ 0:37.00  VOICE? breath / fast air whoosh                         -2.1 dBFS +11.5 dB   401 ms  1.6 kHz  | cut +84 ms near; cut -41 ms OK
+ 0:37.17  CUT     no onset; level peak -97 ms, rising 24 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 0:37.29  -      low onset                                        -2.1 dBFS  +2.3 dB    10 ms  1.5 kHz  | cut -3 ms OK
+ 0:37.40  -      low onset                                       -14.4 dBFS  +0.0 dB     9 ms   990 Hz  | cut -22 ms OK
+ 0:37.52  VOICE? breath / swoosh passing by                       -8.8 dBFS  +2.6 dB  2000 ms  2.6 kHz
+ 0:37.70  -      low onset                                        -9.4 dBFS  +2.2 dB     8 ms  3.3 kHz  | cut +38 ms OK; cut -87 ms near
+ 0:37.92  CUT     no onset within 100 ms (strong sound at +179 ms)  <- NO HIT
+== 0:43.10-0:55.88  also: gasp, snort, wheeze (AST)  (+40 untagged onsets, 3.1/s)
+ 0:45.08  CUT     no onset; level peak -143 ms, rising 18 dB (a soft whoosh / swell, or just the bed?)  <- CHECK
+ 0:45.21  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 0:52.77  WHOOSH whip pan whoosh transition                       -4.5 dBFS +29.0 dB   410 ms  1.3 kHz
+ 0:55.30  GAP    drop 0.45 s (-36 LUFS)
+== 0:55.88-1:06.06  amb: crackling fire  (+42 untagged onsets, 4.1/s)
+ 0:56.42  CUT     no onset within 100 ms (strong sound at +192 ms)  <- NO HIT
+ 0:56.54  FOLEY? wooden block hit / footsteps on wood             -2.1 dBFS  +5.2 dB    10 ms   981 Hz  | cut -4 ms OK
+ 0:56.67  -      full onset                                       -2.1 dBFS  +8.9 dB    47 ms   643 Hz  | cut +8 ms OK
+ 0:56.78  FOLEY? bubble pop                                       -9.8 dBFS  +9.6 dB     8 ms   916 Hz  | cut -14 ms OK
+ 0:56.90  -      high onset                                      -15.5 dBFS  +1.5 dB    12 ms  1.0 kHz  | cut -17 ms OK
+ 0:56.96  -      high onset                                      -17.1 dBFS  +1.2 dB   133 ms   897 Hz  | cut -80 ms near
+ 0:57.14  -      low onset                                       -16.9 dBFS  +2.0 dB  2000 ms   763 Hz  | cut -29 ms OK
+ 0:57.22  WHOOSH? swoosh passing by / breath                      -16.9 dBFS  +2.2 dB  2000 ms   548 Hz
+ 0:57.46  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 0:57.71  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 0:58.70  HIT?   heavy thud / footsteps on wood                   -9.3 dBFS +10.7 dB  2000 ms   340 Hz  | cut -9 ms OK
+ 0:58.96  CUT     no onset within 100 ms (strong sound at +135 ms)  <- NO HIT
+ 0:59.09  HIT    heavy thud / bubble pop                          -2.1 dBFS +19.0 dB  2000 ms    95 Hz  | cut +10 ms OK
+ 1:04.09  RISER? uplifter sweep / breath                         -13.4 dBFS  +2.2 dB    12 ms  1.8 kHz  | cut +9 ms OK
+== 1:06.06-1:20.72  also: sigh, walk, footsteps (AST)  (+62 untagged onsets, 4.2/s)
+ 1:10.10  STEP?  footsteps on grass / leaves rustling             -4.0 dBFS  +9.6 dB   465 ms   924 Hz  | cut -29 ms OK
+ 1:18.09  WHOOSH? whip pan whoosh transition / paper rustling      -7.4 dBFS  +4.7 dB   133 ms   952 Hz  | cut +5 ms OK
+== 1:20.72-1:30.13  unclear (no confident music / ambience / voice tag)  (+64 untagged onsets, 6.8/s)
+ 1:23.05  WHOOSH fast air whoosh                                  -2.1 dBFS +17.2 dB   142 ms  1.9 kHz  | cut -36 ms OK
+ 1:28.12  CUT     no onset or level peak within 250 ms  <- NO HIT
+ 1:28.70  GAP    drop 1.43 s (-51 LUFS) = tail
+
+NOTES  times, levels, loudness and sync offsets are measurements. Event kinds / tags are CLAP guesses: '?' = the event is less than 12 dB over its bed, so its excerpt is mostly bed and the tag a weak hint (right kind about 1 in 4 on the tuning mixes, 1 in 2 for exposed events; often wrong on music and voice). Where AST ran, its speech overrides the kind with VOICE. Section genres marked ? are weak. 'over bed' = how far the event rises over the level just before it; 'silent' = that bed was below -60 (after a gap the rise means nothing). Full data: --json.

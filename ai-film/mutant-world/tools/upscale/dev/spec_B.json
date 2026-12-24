@@ -1,0 +1,7 @@
+[
+ {"name":"lucy","label":"B 30.3 s - Lucy's face","src":"/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/03d11457-413271.mp4","model":"/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/B_1080.mp4","frame":727,"box":[600,230,1220,650]},
+ {"name":"gaku","label":"B 27.5 s - Gaku's back, line work","src":"/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/03d11457-413271.mp4","model":"/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/B_1080.mp4","frame":660,"box":[600,330,1220,750]},
+ {"name":"sky","label":"B 1.0 s - painted sky","src":"/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/03d11457-413271.mp4","model":"/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/B_1080.mp4","frame":24,"box":[1000,180,1620,600]},
+ {"name":"grass","label":"B 1.0 s - grass","src":"/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/03d11457-413271.mp4","model":"/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/B_1080.mp4","frame":24,"box":[700,660,1320,1080]},
+ {"name":"legs","label":"B 13.0 s - black oily legs","src":"/root/.claude/uploads/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/03d11457-413271.mp4","model":"/tmp/claude-0/-home-user-cines-engine/7b4ce7dc-5a75-55b7-bc06-62a57fcd6546/scratchpad/mw_up/B_1080.mp4","frame":312,"box":[680,140,1300,560]}
+]

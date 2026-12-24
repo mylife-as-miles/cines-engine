@@ -1,0 +1,50 @@
+{
+ "E01": {
+  "file": "ENV_korvenia.md",
+  "sha256": "fb134db646b05eafc78a0e582da09ba67e3002b0e2fa3fce0de646d31db637e0",
+  "chars": 11358,
+  "bytes": 11365,
+  "lines": 357,
+  "nonascii": [
+   "é",
+   "—"
+  ],
+  "odd": []
+ },
+ "E02": {
+  "file": "ENV_solforiz.md",
+  "sha256": "cc5942d148150f962357506b5ab62caeb874860e7c0a5afd0479f584af761da1",
+  "chars": 11565,
+  "bytes": 11572,
+  "lines": 359,
+  "nonascii": [
+   "é",
+   "—"
+  ],
+  "odd": []
+ },
+ "E03": {
+  "file": "ENV_aethelgard.md",
+  "sha256": "2d3f37f48b3eec73a9b08f6a1e1207a7792f9196ad6ad93fc96241a26167f3aa",
+  "chars": 11440,
+  "bytes": 11447,
+  "lines": 361,
+  "nonascii": [
+   "é",
+   "—"
+  ],
+  "odd": []
+ },
+ "E04": {
+  "file": "ENV_kwind15.md",
+  "sha256": "07d4da2240aa4c2b27c294646ddef9611b631c4bc30d1d5ccd6a77f1e3bf48c0",
+  "chars": 10973,
+  "bytes": 10980,
+  "lines": 357,
+  "nonascii": [
+   "é",
+   "—"
+  ],
+  "odd": []
+ }
+}
