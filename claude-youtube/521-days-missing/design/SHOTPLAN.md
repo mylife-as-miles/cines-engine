@@ -43,7 +43,7 @@ The one plan the builders and the editor work from. Written 3 December 2026 by t
 | 0:15.0–0:16.3 | 01-08 (01.02) | game_table.ring: Insert from the same plate: two pawns close, matte, their lamp shadows long. |  |
 | 0:16.3–0:17.6 | 01-09 (01.02) | game_table.shadow: Cut on 'Among Us': the one pawn whose shadow falls the wrong way; music out for one beat. |  |
 | 0:17.6–0:19.5 | 01-10 (01.03) | basement_room.phone (PHONE=on): 'The girl is seventeen.': her phone on a blanket, its blank screen glowing amber. No figure. |  |
-| 0:19.5–0:22.0 | 01-11 (01.03) | map: Utah, Idaho and Oregon draw on in cold light; a cold-white pin at Garden City. | UTAH · GARDEN CITY |
+| 0:19.5–0:22.0 | 01-11 (01.03) | map: Utah, Idaho and Oregon draw on in cold light; a cold-white pin at [home town]. | UTAH · [home town] |
 | 0:22.0–0:24.5 | 01-12 (01.03) | map: The map travels west across Idaho; a small amber point waits in eastern Oregon (1 November: the signal is live). | OREGON |
 | 0:24.5–0:27.1 | 01-13 (01.03) | house_exterior.high (TIME=night, AMBER=1): The lot isolated in the dark, one amber point at ground level. |  |
 | 0:27.1–0:29.6 | 01-14 (01.03) | house_exterior.window (TIME=night, AMBER=1): Low on the basement window: faint amber behind dusty glass, grass blades in front; held still. |  |
@@ -62,7 +62,7 @@ The one plan the builders and the editor work from. Written 3 December 2026 by t
 | 0:55.6–1:00.2 | 01-27 (01.06) | game_table.chain (LIT=0001) + chain_words: The four pieces again, only the FBI block lit; the four words write under them as they are spoken; the middle stays dark. | GIRL · OTHER PLAYER · PARENT · FBI |
 | 1:00.2–1:03.6 | 01-28 (01.07) | map+counter: Close on the amber point in eastern Oregon, the counter beside it; on 'earlier' its digits begin to roll. | 521 / DAYS MISSING |
 | 1:03.6–1:07.6 | 01-29 (01.07) | map+counter+story_type: No voice: the counter rolls down while the map slides east from Oregon to Utah; the amber point goes out behind us; the title lands on the music's peak. | 521 DAYS MISSING |
-| 1:07.6–1:11.6 | 01-30 (01.07) | map+counter: The map settles on Garden City; the digits empty out before they reach any value (never 0 or 1). |  |
+| 1:07.6–1:11.6 | 01-30 (01.07) | map+counter: The map settles on [home town]; the digits empty out before they reach any value (never 0 or 1). |  |
 
 Why a viewer stays: a date and a live call within 3 s; 521 on screen by 10 s; a game and a wrong shadow at 16 s; four images in 14 s (a stranger's hallway, a listener, a court page, the call); a flash-forward to a closed door the film will open; then the two questions laid out as a chain whose end is lit and whose middle is dark, and 8 s with no voice while the counter rolls the clock back and the map slides from Oregon to Utah.
 
@@ -84,7 +84,7 @@ Why a viewer stays: a date and a live call within 3 s; 521 on screen by 10 s; a 
 | 01-08 | 01.02 | 1.3 | 3d | `game_table.ring` | Insert from the same plate: two pawns close, matte, their lamp shadows long. *Crop of the 2560x1440 render.* | static |  |
 | 01-09 | 01.02 | 1.4 | 3d | `game_table.shadow` | Cut on 'Among Us': the one pawn whose shadow falls the wrong way; music out for one beat. | static |  |
 | 01-10 | 01.03 | 1.9 | 3d | `basement_room.phone (PHONE=on)` | 'The girl is seventeen.': her phone on a blanket, its blank screen glowing amber. No figure. | push 3% |  |
-| 01-11 | 01.03 | 2.5 | map | `map` | Utah, Idaho and Oregon draw on in cold light; a cold-white pin at Garden City. | drift left 3% | UTAH · GARDEN CITY |
+| 01-11 | 01.03 | 2.5 | map | `map` | Utah, Idaho and Oregon draw on in cold light; a cold-white pin at [home town]. | drift left 3% | UTAH · [home town] |
 | 01-12 | 01.03 | 2.5 | map | `map` | The map travels west across Idaho; a small amber point waits in eastern Oregon (1 November: the signal is live). | drift left 4% | OREGON |
 | 01-13 | 01.03 | 2.6 | 3d | `house_exterior.high (TIME=night, AMBER=1)` | The lot isolated in the dark, one amber point at ground level. | tilt down 3% |  |
 | 01-14 | 01.03 | 2.4 | 3d | `house_exterior.window (TIME=night, AMBER=1)` | Low on the basement window: faint amber behind dusty glass, grass blades in front; held still. *Never pushed toward the window.* | static |  |
@@ -103,16 +103,16 @@ Why a viewer stays: a date and a live call within 3 s; 521 on screen by 10 s; a 
 | 01-27 | 01.06 | 4.6 | 3d | `game_table.chain (LIT=0001) + chain_words` | The four pieces again, only the FBI block lit; the four words write under them as they are spoken; the middle stays dark. | push 2% | GIRL · OTHER PLAYER · PARENT · FBI |
 | 01-28 | 01.07 | 3.4 | map | `map+counter` | Close on the amber point in eastern Oregon, the counter beside it; on 'earlier' its digits begin to roll. | push 2% | 521 / DAYS MISSING |
 | 01-29 | 01.07 | 4.0 | map | `map+counter+story_type` | No voice: the counter rolls down while the map slides east from Oregon to Utah; the amber point goes out behind us; the title lands on the music's peak. | drift right 5% | 521 DAYS MISSING |
-| 01-30 | 01.07 | 4.0 | map | `map+counter` | The map settles on Garden City; the digits empty out before they reach any value (never 0 or 1). | push 1% |  |
+| 01-30 | 01.07 | 4.0 | map | `map+counter` | The map settles on [home town]; the digits empty out before they reach any value (never 0 or 1). | push 1% |  |
 
 ### 02 THE DAY SHE DISAPPEARED
 
-*1:11.6–2:37.0, 33 shots.* Opening: 02-01 `supers`. Super: **THE DAY SHE DISAPPEARED / GARDEN CITY, UTAH / MAY 29, 2025**.
+*1:11.6–2:37.0, 33 shots.* Opening: 02-01 `supers`. Super: **THE DAY SHE DISAPPEARED / [home town], UTAH / MAY 29, 2025**.
 
 | Shot | Line | Sec | Kind | Source | What we see | Move | Words on screen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 02-01 | 02.01 | 3.4 | photo | `supers` | EST. Licensed photograph C02: Bear Lake at Garden City, the pale lake band, the range, the town along one road; graded cold. *Fallback: lake_town.lake (dusk). Licence checked first; no people, nothing legible.* | push 3% | THE DAY SHE DISAPPEARED |
-| 02-02 | 02.01 | 4.0 | 3d | `lake_town.lake (TIME=dusk) + supers` | Across the water to the long mountains, a strip of shore road in front, clean sky. *The super arrives as the narrator says it.* | drift right 3% | GARDEN CITY, UTAH / MAY 29, 2025 |
+| 02-01 | 02.01 | 3.4 | photo | `supers` | EST. Licensed photograph C02: [home lake] at [home town], the pale lake band, the range, the town along one road; graded cold. *Fallback: lake_town.lake (dusk). Licence checked first; no people, nothing legible.* | push 3% | THE DAY SHE DISAPPEARED |
+| 02-02 | 02.01 | 4.0 | 3d | `lake_town.lake (TIME=dusk) + supers` | Across the water to the long mountains, a strip of shore road in front, clean sky. *The super arrives as the narrator says it.* | drift right 3% | [home town], UTAH / MAY 29, 2025 |
 | 02-03 | 02.02 | 2.3 | 3d | `lake_town.street (TIME=dusk)` | Low down the empty main street toward the lake, lamps receding, signs blank. *02.02 has no source in the fact-check: every picture under it is ordinary and asserts nothing.* | push 3% |  |
 | 02-04 | 02.02 | 2.4 | 3d | `lake_town.porch (TIME=dusk)` | A family house: the porch light on (cold white), the steps empty. *No claim about how long the light stayed on.* | push 2% |  |
 | 02-05 | 02.02 | 1.4 | 3d | `lake_town.porch (TIME=dusk)` | Insert from the same plate: the porch lamp, cold white, still. *Crop of the 2560x1440 render.* | static |  |
@@ -128,7 +128,7 @@ Why a viewer stays: a date and a live call within 3 s; 521 on screen by 10 s; a 
 | 02-15 | 02.03 | 2.8 | map | `map` | Close on the Oregon point alone in the dark of the map. | push 3% |  |
 | 02-16 | 02.04 | 2.6 | doc | `evidence_table.page + records` | The page; the only mark is under the record's own attribution ('alleges'), never under the conduct. *If that word is not in the verified text, the page stays unmarked.* | push 2% | release text |
 | 02-17 **HERO** | 02.04 | 2.6 | 3d | `house_exterior.road_far (TIME=night, AMBER=0)` | 'Traveling to Oregon': from far down the valley, the house a dark speck in dry hills under a huge sky. | push 2% |  |
-| 02-18 | 02.04 | 3.0 | map | `map` | A thin cold arc draws from the Oregon point to an unnamed point in northern Utah: a plain arc, not a road; no town named. *No route and no pickup town: the complaint is reported to say Perry, the narration says Garden City.* | push 3% |  |
+| 02-18 | 02.04 | 3.0 | map | `map` | A thin cold arc draws from the Oregon point to an unnamed point in northern Utah: a plain arc, not a road; no town named. *No route and no pickup town: the complaint is reported to say Perry, the narration says [home town].* | push 3% |  |
 | 02-19 | 02.04 | 2.6 | map | `map` | Close on the arc's Utah end: a plain point, unnamed. | static |  |
 | 02-20 | 02.05 | 3.2 | 3d | `girl_room.doorway` | From the hall, her door half open, a line of hall light on the floor. | static |  |
 | 02-21 | 02.05 | 3.0 | 3d | `lake_town.porch (TIME=night)` | The porch light on at night, the steps empty. | push 2% |  |
@@ -164,7 +164,7 @@ Why a viewer stays: a date and a live call within 3 s; 521 on screen by 10 s; a 
 | 03-11 | 03.04 | 4.0 | 3d | `search_desk.deputy` | 'The danger investigators believed she was facing': the deputy from behind at the lamp, the board beyond. | drift left 2% |  |
 | 03-12 **HERO** | 03.05 | 4.0 | 3d | `map_table.string_low (STRING=cold)` | Low along a paper map: a taut cold string from the Utah pin running away into blur toward Oregon. | drift right 4% |  |
 | 03-13 | 03.05 | 3.8 | gfx | `search_desk.map + search_pins` | 'A missing-person report': the board, pins and thread only in Utah, its west side bare. | push 2% |  |
-| 03-14 | 03.05 | 4.2 | map | `map` | 'A place nobody could locate': a straight cold ruler joins Garden City to Huntington. *No mileage on screen, ever.* | static |  |
+| 03-14 | 03.05 | 4.2 | map | `map` | 'A place nobody could locate': a straight cold ruler joins [home town] to Huntington. *No mileage on screen, ever.* | static |  |
 | 03-15 | 03.06 | 3.9 | type | `map_table.string_low (STRING=cold) + counter` | The counter rises over the cold string, its digits rolling up from blank. | push 2% |  |
 | 03-16 | 03.07 | 0.8 | type | `basement_room.window (TIME=night, PHONE=off) + counter` | 'A week.': the high window from inside, night. | static | 7 |
 | 03-17 | 03.07 | 0.8 | type | `lake_town.porch (TIME=night) + counter` | 'A month.': the porch light in Utah. | static | 30 |
@@ -173,11 +173,11 @@ Why a viewer stays: a date and a live call within 3 s; 521 on screen by 10 s; a 
 
 ### 04 THE SEARCH DID NOT STOP
 
-*3:43.3–4:48.9, 15 shots.* Opening: 04-01 `search_desk.wide + supers`. Super: **THE SEARCH DID NOT STOP / RICH COUNTY, UTAH / AUGUST 2025**.
+*3:43.3–4:48.9, 15 shots.* Opening: 04-01 `search_desk.wide + supers`. Super: **THE SEARCH DID NOT STOP / [home county], UTAH / AUGUST 2025**.
 
 | Shot | Line | Sec | Kind | Source | What we see | Move | Words on screen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 04-01 | 04.01 | 4.5 | 3d | `search_desk.wide + supers` | EST. A small county office at night: the desk an island under its lamp, the map board behind, the deputy working. | push 3% | THE SEARCH DID NOT STOP / RICH COUNTY, UTAH / AUGUST 2025 |
+| 04-01 | 04.01 | 4.5 | 3d | `search_desk.wide + supers` | EST. A small county office at night: the desk an island under its lamp, the map board behind, the deputy working. | push 3% | THE SEARCH DID NOT STOP / [home county], UTAH / AUGUST 2025 |
 | 04-02 | 04.01 | 3.6 | gfx | `search_desk.calendar + calendar` | The wall calendar's August 2025 page, past days crossed in thin pencil. | push 2% | AUGUST 2025 |
 | 04-03 | 04.01 | 4.2 | doc | `evidence_table.page + records` | The FBI statement typeset from verified text; a mark under its words about leads from across the country and abroad. | push 2% | statement text |
 | 04-04 | 04.01 | 4.0 | map | `map_continent` | The map widens to the continent: cold points arrive across the United States and lines run off its edges. | pull back 6% |  |
@@ -361,11 +361,11 @@ Why a viewer stays: a date and a live call within 3 s; 521 on screen by 10 s; a 
 
 ### 12 DAY 521
 
-*12:43.8–13:51.0, 13 shots.* Opening: 12-01 `lake_town.lake (TIME=night) + supers+counter`. Super: **DAY 521 / GARDEN CITY, UTAH**.
+*12:43.8–13:51.0, 13 shots.* Opening: 12-01 `lake_town.lake (TIME=night) + supers+counter`. Super: **DAY 521 / [home town], UTAH**.
 
 | Shot | Line | Sec | Kind | Source | What we see | Move | Words on screen |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 12-01 | 12.01 | 5.5 | type | `lake_town.lake (TIME=night) + supers+counter` | EST. The lake at night, the far range a line; the number rises alone as it is spoken. | push 2% | DAY 521 / GARDEN CITY, UTAH → 521 |
+| 12-01 | 12.01 | 5.5 | type | `lake_town.lake (TIME=night) + supers+counter` | EST. The lake at night, the far range a line; the number rises alone as it is spoken. | push 2% | DAY 521 / [home town], UTAH → 521 |
 | 12-02 | 12.02 | 3.8 | map | `map` | Both places on the map; each date sets under its place as spoken; the ruler between them, cold. | drift left 3% | MAY 29, 2025 · NOVEMBER 1, 2026 |
 | 12-03 | 12.02 | 3.9 | gfx | `calendar` | Two calendar pages side by side: MAY 2025 with the 29th ringed, NOVEMBER 2026 with the 1st ringed. | static | MAY 2025 · NOVEMBER 2026 |
 | 12-04 | 12.03 | 5.5 | gfx | `day_grid` | 'A short number on a screen': 521 small squares, one per day, by month: the whole stretch at once. | pull back 8% |  |
@@ -429,7 +429,7 @@ Composited, not rendered: game_table.chain LIT=1, 2, 3 and the FBI-only state 00
 | game_table | two | no | Keep the table clear between the two pawns for the composited amber thread; return the two pawns' base positions. |
 | gamer_room | chair | no | Dial CHAIR=desk|door: the empty chair pulled in at the desk, or turned toward the open door; identical framing for the 06.08-06.09 match. The desk camera uses CHAIR=door. |
 | lake_town | lake, dawn_lake | no | The lake framing at TIME=night and TIME=dawn registered to the pixel (the last cut of the film is a match cut from night to dawn). Dawn pale gold behind the mountains, cool at the edges, no flare. |
-| map_table | string_low | yes | New, small stage (may be built as a dial of evidence_table, sharing its dark wood and lamp): a matt paper map sheet page_map about 1.2 x 0.8 m (the map graphic's print version is composited on it), two steel map pins with round cold-white heads at the map's Garden City and Huntington, a taut thin cotton string between them casting a fine shadow. Dial STRING=cold|amber (amber: a weak emissive core and a faint amber line on the paper). Camera string_low: 85 mm, f/2, 3 cm above the paper at the Utah pin, looking along the string to the Oregon pin in blur. Hero: a 48-frame move along the string at STRING=amber. |
+| map_table | string_low | yes | New, small stage (may be built as a dial of evidence_table, sharing its dark wood and lamp): a matt paper map sheet page_map about 1.2 x 0.8 m (the map graphic's print version is composited on it), two steel map pins with round cold-white heads at the map's [home town] and Huntington, a taut thin cotton string between them casting a fine shadow. Dial STRING=cold|amber (amber: a weak emissive core and a faint amber line on the paper). Camera string_low: 85 mm, f/2, 3 cm above the paper at the Utah pin, looking along the string to the Oregon pin in blur. Hero: a 48-frame move along the string at STRING=amber. |
 | relay_void | line, headset, handset, laptop | yes | New stage for chapter 11 only, the last film's void grammar: black space, a dark floor, four objects at real size in four overhead pools along a receding diagonal about 1.2 m apart: the generic slab phone (screen amber), a headset, a household phone lying face down, an open laptop (prop) with a blank cold glow. A thin line of amber light on the floor joins the lit pools. Dial LIT as a four-digit mask: 1000, 1100, 1110, 1111, 1101 (third pool dark, the line broken after it). Cameras: line (low along the diagonal, clear floor under each pool for a word; return the word positions), headset, handset, laptop (one close each). No door frame, no people; low angles, haze, wear, never square-on (the 'toy' note). |
 | evidence_table | page, page_foot, overhead | yes | New to this film: copy the last film's evidence_table into this film's stages, remove its props (passport, passes, bags, tickets), re-grade its lamp neutral-cold, leave the pages blank for the typeset records, and return the page corners. Framing never includes a name, initials or a victim designation once the records are composited. |
 
@@ -438,7 +438,7 @@ Composited, not rendered: game_table.chain LIT=1, 2, 3 and the FBI-only state 00
 - **supers** (16 uses): Chapter titles, places and dates in Archivo (not the rejected serif), cold white, rising 22 frames, set on the dark plain part of an establishing shot, never on black; two or three short lines; held 3-4 s.
 - **story_type** (3 uses): The film's few story words in the supers' type: the title lockup 521 DAYS MISSING (01.07), NOVEMBER 7, 2026 (10.04) and FOUND SAFE (end). Cold white, never amber; FOUND SAFE rises and holds 6 s with no swell.
 - **counter** (12 uses): The day count: large rolling digits with DAYS MISSING beneath, cold white. Values only at its beats: 521 (cold open), rolling down and emptying before any value in the title (never 0 or 1), rolling up from blank (03.06), 7 / 30 / 365 (03.07), 521 (07.07), stopping (09.06), MISSING lifting away (09.07), 521 alone (12.01). DAY n counts 29 May 2025 as day 0. No other day numbers.
-- **map** (20 uses): One fixed projection of Utah, Idaho and Oregon from Natural Earth, near-black ground, thin cold borders, cold-white pins. Shows only what the narration has said: Garden City (01.03), Huntington as a cold point (02.03), plain arcs with no road or pickup town, a straight cold ruler with no mileage, a soft zone over eastern Oregon (07.07) tightening to a point (08.06). Amber only on the live signal: the point in Oregon (cold open, 05.05), the Oregon outline at 06.05 with a line that rises out of the map plane (never toward a place), the ruler from 08.06; the Huntington point turns cold white at 09.02. Borders never light. draw(t) with pans and pull-backs.
+- **map** (20 uses): One fixed projection of Utah, Idaho and Oregon from Natural Earth, near-black ground, thin cold borders, cold-white pins. Shows only what the narration has said: [home town] (01.03), Huntington as a cold point (02.03), plain arcs with no road or pickup town, a straight cold ruler with no mileage, a soft zone over eastern Oregon (07.07) tightening to a point (08.06). Amber only on the live signal: the point in Oregon (cold open, 05.05), the Oregon outline at 06.05 with a line that rises out of the map plane (never toward a place), the ruler from 08.06; the Huntington point turns cold white at 09.02. Borders never light. draw(t) with pans and pull-backs.
 - **map_continent** (3 uses): North America at night in the same style: cold points arriving from across the country and lines running off its edges (04.01); many faint cold points as the wider online world, then one path among them lit amber (11.05).
 - **calendar** (6 uses): Plain paper wall-calendar months May 2025 to November 2026 with correct weekdays, past days crossed in thin pencil; composited on search_desk.calendar or full frame. States: AUGUST 2025; flips SEP 2025-MAR 2026 and APR-OCT 2026 (about 0.7 s a page); NOVEMBER 2026 with the 1st ringed; the 2nd and 4th ringed; the May/November two-page span with the 29th and the 1st ringed.
 - **day_grid** (2 uses): 521 small cold squares on dark ground, one per day, grouped by month; pulled back to show the whole stretch (12.03); the last square fills in 12 frames (12.04).
@@ -506,7 +506,7 @@ Composited, not rendered: game_table.chain LIT=1, 2, 3 and the FBI-only state 00
 - **Figure moved** to 05.07 (T3); 05.06 is the closed door and the far house.
 - **Patrol cars off the house** (T1's fallback): the cars appear only on the desert road; the rescue is the open door by day.
 - **Ending**: no porch light switching off (safety ruling over the retention graft); the event is the night-to-dawn match on the lake.
-- **Cut**: every mileage figure, the 490 and 504 day numbers, the route out of Garden City, the border-lighting map at 10.01, the Boise map point, three map returns, the calendar riffle over the map board, the girl's dawn bedroom, the game table in the last 30 s, the timeline event on the knife line, the serif supers.
+- **Cut**: every mileage figure, the 490 and 504 day numbers, the route out of [home town], the border-lighting map at 10.01, the Boise map point, three map returns, the calendar riffle over the map board, the girl's dawn bedroom, the game table in the last 30 s, the timeline event on the knife line, the serif supers.
 
 ## What is still open
 
@@ -516,9 +516,9 @@ Composited, not rendered: game_table.chain LIT=1, 2, 3 and the FBI-only state 00
 4. The viral shorthand 'she asked for help in Among Us' is never typed: the lobby folds into one row and breaks into the four chain words. Is that enough, or does the author want SHE ASKED FOR HELP (without the game's name) set as type?
 5. The ending: one judge proposed the porch light switching off at dawn; the safety judge ruled it an invented family fact that stages a homecoming. This plan ends on a night-to-dawn match cut over the lake and FOUND SAFE, with the porch light never changing. Agreed?
 6. 10.04 and 10.05 are out of date: an indictment is reported for 10 November (one source says 11), he was ordered detained, and the case moved to the District of Utah. The pictures assert nothing either way; does the narration change?
-7. 02.01 says Garden City; the complaint is reported to put the pickup in Perry, Utah. The map names no pickup town and draws no route. Does the author want Perry anywhere, or the line changed?
+7. 02.01 says [home town]; the complaint is reported to put the pickup in Perry, Utah. The map names no pickup town and draws no route. Does the author want Perry anywhere, or the line changed?
 8. 09.03 'arrested separately' conflicts with outlets carrying the FBI statement as 'found with her'. If the release confirms the conflict, desert_road.stop comes out and the line's picture becomes the timeline.
 9. 02.02 (the mother's interviews) and 09.02 (protective custody and medical care) have no source; 08.09's 'that afternoon' has none either. The pictures under them assert nothing, but the lines may need the author's word.
 10. No official record page has been read yet, so every doc shot renders soft and unmarked until its text is verified; the online-spaces warning may be the FBI's wording, not the Justice Department's.
-11. Photographs C02 (Bear Lake), C12/C14 (Huntington) and C19 (Boise courthouse) are unviewed and unlicensed; each has a 3D fallback, and the Huntington photo must not show any house.
+11. Photographs C02 ([home lake]), C12/C14 (Huntington) and C19 (Boise courthouse) are unviewed and unlicensed; each has a 3D fallback, and the Huntington photo must not show any house.
 12. Chapter titles on screen: DECISIONS lists story typography as dates, places, the day count, the chain words and document text. Are chapter titles allowed as supers, as on the last film?

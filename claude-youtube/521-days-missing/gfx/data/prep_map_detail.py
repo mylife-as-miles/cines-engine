@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import prep_map_data as M  # noqa: E402  (read-only use: its projection and line helpers)
 
-BOX = (-121.5, -110.0, 40.6, 46.2)          # the close shots: eastern Oregon to Bear Lake
+BOX = (-121.5, -110.0, 40.6, 46.2)          # the close shots: eastern Oregon to home lake
 
 
 def load_any(raw, stem):

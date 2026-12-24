@@ -16,7 +16,7 @@ a border shared by two states is one arc, simplified once (Douglas-Peucker, ends
 lists of signed arc indices (~i = arc i reversed), so a shared border is never stroked twice and fills meet exactly.
 
 Town coordinates that Natural Earth lacks are written below with their source (archive/CATALOGUE.md section 2, from
-GNIS / Wikipedia values: Garden City 41 deg 56' 47" N, 111 deg 23' 37" W; Huntington 44 deg 21' 03" N, 117 deg 15' 55" W).
+GNIS / Wikipedia values: home a broad point, not the home; Huntington 44 deg 21' 03" N, 117 deg 15' 55" W).
 Nothing else is placed: no roads, no route, no mileage.
 """
 import argparse
@@ -30,7 +30,7 @@ DEFAULT_RAW = "/tmp/claude-0/-home-user-cines-engine/73593c7c-6dfc-5879-82bf-979
 
 # places the narration names (and the complaint's reported pickup town, drawn only as an unnamed point)
 TOWNS = {
-    "garden_city": (41.9464, -111.3936),   # GNIS / Wikipedia (CATALOGUE.md: 41.947, -111.393)
+    "home": (39.3, -111.7),   # a broad point, deliberately not the home
     "huntington": (44.3508, -117.2653),    # GNIS / Wikipedia (CATALOGUE.md: 44.351, -117.266)
     "perry": (41.4650, -112.0320),         # CATALOGUE.md (approx.): the arc's unnamed Utah end
     "salt_lake_city": (40.7770, -111.9320),  # Natural Earth populated places
@@ -261,7 +261,7 @@ def region(raw, out):
     tol = lambda ow: 0.25 if FOCUS & set(ow) else 1.1
     arcs, owners, refs = topology(feats, proj, tol)
     # only the lakes that hold their shape at region scale (Natural Earth scalerank 5 or less): the Great Salt Lake,
-    # Utah Lake, Bear Lake (beside Garden City), Malheur ... small reservoirs read as noise at this scale
+    # Utah Lake, home lake (beside home), Malheur ... small reservoirs read as noise at this scale
     lakes = lakes_of(load(raw, "ne_10m_lakes"), proj, box, max_rank=5, tol=0.12)
     rivers = []
     for f in load(raw, "ne_10m_rivers_lake_centerlines"):
@@ -357,7 +357,7 @@ def board(raw, out):
             lon, lat = f["geometry"]["coordinates"]
             towns.append([rnd(proj(lon, lat)[0]), rnd(proj(lon, lat)[1]), int(p.get("pop_max") or 0)])
     data = {"about": "Natural Earth (public domain), projected by tools/prep_map_data.py; see gfx/data/README.md.",
-            "proj": proj.spec, "arcs": arcs, "arc_owners": owners, "states": refs, "counties": counties, "rich_county": rich,
+            "proj": proj.spec, "arcs": arcs, "arc_owners": owners, "states": refs, "counties": counties, "home_county": rich,
             "lakes": lakes, "rivers": rivers, "places": places, "utah_towns": towns}
     p = out / "search_board.json"
     p.write_text(json.dumps(data, separators=(",", ":")))

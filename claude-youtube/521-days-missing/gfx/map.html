@@ -33,11 +33,11 @@ html,body{margin:0;background:#04060a}canvas{display:block}
 //               Push 2 %.
 // PLAN (all optional): {shot: "01-11"} for mode main; labels: false (draw no words: the plan's words are then the type
 // layer's); d1, d2 (12-02: seconds when MAY 29, 2025 and NOVEMBER 1, 2026 set, as spoken); arc_end: where the plain
-// arc's Utah end sits (02-18, 02-19, 02-32, 08-04): the Garden City pin, the place the narration names, by default;
+// arc's Utah end sits (02-18, 02-19, 02-32, 08-04): the home pin, the place the narration names, by default;
 // "perry" only if the author answers the shot plan's open question 7 that way (the reported pickup place: off by default,
 // because a line ending there draws an alleged act as fact).
 // Story words drawn here (the shot plan's `words` for these shots; the editor should not lay them again as type):
-// UTAH, GARDEN CITY (01-11), OREGON (01-12), HUNTINGTON, OREGON (02-14, 08-14), the two dates (12-02). Place names are
+// UTAH, home (01-11), OREGON (01-12), HUNTINGTON, OREGON (02-14, 08-14), the two dates (12-02). Place names are
 // Archivo light tracked capitals, a date sets its year heavy (the supers' system); cap height 33 px or more.
 // The counter (01-28..01-30) and the title (01-29) are type layers: these modes keep the right half (counter, pos cr)
 // and the centre (the title) clear.
@@ -83,9 +83,9 @@ function build(d) {
 // the close-range hydrography (gfx/data/map_detail.json): tributaries and small reservoirs, felt only in the close shots
 function buildDetail(d) { DET = { rivers: d.rivers.map(l => chaikin(pairs(l))), lakes: d.lakes.map(r => ringOf(pairs(r))) }; }
 const detailK = () => span(CAM.z, 2.6, 4.2);
-// Natural Earth's 10 m Bear Lake is coarse: its west shore at Garden City's latitude lies about 1 km west of the town's
+// Natural Earth's 10 m home lake is coarse: its west shore at home's latitude lies about 1 km west of the town's
 // GNIS point, which would put the pin in the water at close range. The pin is drawn 2 km west, on the drawn shore.
-const K = n => n === 'garden_city' ? [D.places[n][0] - 2, D.places[n][1]] : D.places[n];
+const K = n => n === 'home' ? [D.places[n][0] - 2, D.places[n][1]] : D.places[n];
 
 // ---- camera -----------------------------------------------------------------------------------------------------
 // CAM: the map point (cx, cy) in km sits at the screen pivot (px, py); z px per km; tilt (radians) leans the map plane
@@ -143,7 +143,7 @@ function ground(ctx) {
 }
 
 // The base map. drawOn: seconds since the map began to draw (01-11), or null (all drawn). It draws on as a cold light
-// front spreading out from Garden City (Utah first, then Idaho, Oregon last): everything inside the front is drawn,
+// front spreading out from home (Utah first, then Idaho, Oregon last): everything inside the front is drawn,
 // and the state lines inside a narrow band at the front burn a little brighter as it passes.
 const FRONT = on => 2300 * glide(ramp(on, 0.22, 1.95));
 // The map is drawn in two passes: the fills (graticule, land, lake water) straight onto the frame, and every line
@@ -182,7 +182,7 @@ const fresh = g => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperatio
 function baseMap(ctx, lg, t, o = {}) {
   const on = o.drawOn;
   if (on == null) { ctx.save(); fillLayers(ctx); ctx.restore(); lg.save(); lineLayers(lg); lg.restore(); return; }
-  const [gx, gy] = proj(...K('garden_city')), r = FRONT(on), soft = 220;
+  const [gx, gy] = proj(...K('home')), r = FRONT(on), soft = 220;
   if (r <= 1) return;
   // everything inside the front, its edge soft (drawn off screen, then masked by a radial ramp): fills, then lines
   const g = OFF.getContext('2d');
@@ -201,7 +201,7 @@ function baseMap(ctx, lg, t, o = {}) {
     lg.drawImage(OFF, 0, 0); }
 }
 
-// Points (screen px sizes). kind: pin (Garden City: a dot and a ring), cold (a plain cold point), amber (the live
+// Points (screen px sizes). kind: pin (home: a dot and a ring), cold (a plain cold point), amber (the live
 // signal: a glow and a slow pulse). warm (0-1) blends a cold point to amber; land: seconds since it appeared.
 function point(ctx, at, o, t) {
   const [x, y, s0] = proj(at[0], at[1]); const s = Math.min(1.6, Math.max(0.6, s0 || 1));
@@ -226,13 +226,13 @@ function point(ctx, at, o, t) {
   ctx.restore();
 }
 
-// The ruler: one straight cold line from Garden City to Huntington with two square end caps; no graduations, no figure.
-// It starts and stops at the points' edges (g0 at Garden City's ring, g1 at Huntington: 10 px off a dot, 17 off a
+// The ruler: one straight cold line from home to Huntington with two square end caps; no graduations, no figure.
+// It starts and stops at the points' edges (g0 at home's ring, g1 at Huntington: 10 px off a dot, 17 off a
 // ringed pin). f: drawn from Utah to Oregon; amber: the share lit amber from the Oregon end (one clean 1.5 px line, a
 // 6 px glow); hide: the share hidden at the Oregon end, with an eased fade of `fade` px before it (07.07's zone: nobody
 // can put the line's end on a point).
 function ruler(ctx, R, t) {
-  const A = proj(...K('garden_city')), B = proj(...K('huntington'));
+  const A = proj(...K('home')), B = proj(...K('huntington'));
   const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = uy, ny = -ux;
   const g0 = R.g0 ?? 17, g1 = R.g1 ?? 10, s0 = g0, s1 = L - g1, end = mix(s0, s1, cl(R.f ?? 1)), am = cl(R.amber || 0);
   const at = s => [A[0] + ux * s, A[1] + uy * s];
@@ -273,7 +273,7 @@ function arcPts() {
 function arc(ctx, R) {
   if (!(R.f > 0)) return;
   let sp = scr(arcPts()); if (R.dir < 0) sp = sp.slice().reverse();
-  const g0 = R.dir < 0 ? 17 : 10, g1 = R.dir < 0 ? 10 : 17;   // Garden City's pin has its ring (14 px), Huntington a dot
+  const g0 = R.dir < 0 ? 17 : 10, g1 = R.dir < 0 ? 10 : 17;   // home's pin has its ring (14 px), Huntington a dot
   const trim = (pts, g) => { while (pts.length > 2 && Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) < g) { g -= Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]); pts.shift(); }
     const d = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), u = Math.min(0.99, g / Math.max(1e-6, d));
     pts[0] = [mix(pts[0][0], pts[1][0], u), mix(pts[0][1], pts[1][1], u)]; return pts; };
@@ -288,7 +288,7 @@ function arc(ctx, R) {
 // 08.06 tightens it onto Huntington (r -> 0, its light gathering as it closes).
 const ZONE_C = () => { const h = K('huntington'); return [h[0] - 58, h[1] + 24]; };
 const ZONE_R = 157;
-const ZONEF = [0, 38, 1.75];                           // 07-16, 08-14: the whole zone and the Garden City pin in frame
+const ZONEF = [0, 38, 1.75];                           // 07-16, 08-14: the whole zone and the home pin in frame
 function zone(ctx, Z, t) {
   if (Z.a <= 0) return;
   const c = proj(Z.c[0], Z.c[1]), R = Z.r * CAM.z * (1 + 0.02 * Math.sin(t * 1.3));
@@ -389,13 +389,13 @@ function grain(ctx, t) {                               // fresh grain each frame
 }
 
 // ---- the shots -----------------------------------------------------------------------------------------------------
-// TWO: the framing that holds both places (Garden City lower right, Huntington upper left, the ruler on the diagonal).
+// TWO: the framing that holds both places (home lower right, Huntington upper left, the ruler on the diagonal).
 const TWO = [18, 80, 1.9];
-const GC = () => K('garden_city'), HU = () => K('huntington');
-// the arc's Utah end: the Garden City pin (the narration's place). PLAN arc_end "perry" moves it to an unnamed point at
+const GC = () => K('home'), HU = () => K('huntington');
+// the arc's Utah end: the home pin (the narration's place). PLAN arc_end "perry" moves it to an unnamed point at
 // the complaint's reported pickup place; that is the author's call (open question 7), never the default.
 const PERRY = () => P().arc_end === 'perry';
-const PE = () => K(PERRY() ? 'perry' : 'garden_city');
+const PE = () => K(PERRY() ? 'perry' : 'home');
 const PEK = () => PERRY() ? 'cold' : 'pin';             // the home end is drawn as the home pin, as everywhere else
 const ARCF = [10, 60, 1.9];
 const DATEF = [-40, 84, 1.75];                         // 12-02: TWO pulled in, both dates well clear of the edges                           // the arc's framing: both of its ends
@@ -408,11 +408,11 @@ const SLIDE_T = 4.0, CLOSE_T = 3.4;
 const BROAD = [10, 150, 1.1], WIDE = [-166, 196, 0.88], UTAH_L = [262, 420], OREGON_L = [-540, 90];
 
 const SCENES = {
-  // 01-11 "She disappeared from Utah": Garden City's pin lands in the dark, then the map draws on outward from it in a
-  // cold light front (Utah, then Idaho, Oregon last); GARDEN CITY, then UTAH.
+  // 01-11 "She disappeared from Utah": home's pin lands in the dark, then the map draws on outward from it in a
+  // cold light front (Utah, then Idaho, Oregon last); home, then UTAH.
   utah: t => { const fr = [80 - 15 * t, 210, 1.5 * Math.exp(PUSH * t)];
     return { cam: fr, drawOn: t, pts: [{ at: GC(), kind: 'pin', land: t - 0.12 }],
-      labels: [['GARDEN CITY', GC(), -30, -26, 0.6, 'r'], ['UTAH', [330, 362], 0, 0, 1.25, 'c']] }; },
+      labels: [['home', GC(), -30, -26, 0.6, 'r'], ['UTAH', [330, 362], 0, 0, 1.25, 'c']] }; },
   // 01-12 "a house in Oregon": the map travels west across Idaho; a small amber point waits in eastern Oregon.
   west: t => { const fr = moveTo([40, 170, 1.45], [-262, 40, 1.56], glide(ramp(t, 0.1, 2.35)));
     return { cam: [fr[0], fr[1], fr[2] * Math.exp(PUSH * t)],
@@ -425,7 +425,7 @@ const SCENES = {
   slide: t => { const a = pushAt(CLOSE_O(), HU(), CLOSE_T, Math.log(1.02) / CLOSE_T);
     const fr = hop(a, SETTLE(), ramp(t, 0.25, 3.75), 0.55);
     return { cam: fr, pts: [{ at: HU(), kind: 'amber', a: 1 - span(t, 0.7, 1.7), pulse: 1 }] }; },
-  // 01-30 settles on Garden City; the pin lands; the counter empties out (type layer)
+  // 01-30 settles on home; the pin lands; the counter empties out (type layer)
   settle: t => ({ cam: pushAt(SETTLE(), GC(), t, Math.log(1.01) / 4), pts: [{ at: GC(), kind: 'pin', land: t - 0.35 }] }),
   // 02-14 a second, cold point in eastern Oregon: both ends on one map; HUNTINGTON, OREGON. Pulls back 4 %.
   huntington: t => ({ cam: about(TWO, [18, 80], 1.04 * Math.exp(-Math.log(1.04) / 3 * t)),
@@ -437,13 +437,13 @@ const SCENES = {
   // (with PLAN arc_end "perry" the Utah end is a plain unnamed point that lands as the arc reaches it)
   arc_in: t => ({ cam: pushAt(ARCF, ARCF, t, Math.log(1.03) / 3), arc: { f: glide(ramp(t, 0.25, 2.15)), dir: 1 },
     pts: [{ at: HU(), kind: 'cold' }, { at: PE(), kind: PEK(), land: PERRY() ? t - 2.1 : 99 }] }),
-  // 02-19 close on the arc's Utah end, unnamed (Garden City's pin, already named at 01.03); static
+  // 02-19 close on the arc's Utah end, unnamed (home's pin, already named at 01.03); static
   arc_end: t => ({ cam: [PE()[0] - 30, PE()[1] - 12, 5.6], arc: { f: 1, dir: 1 }, pts: [{ at: PE(), kind: PEK() }, { at: HU(), kind: 'cold' }] }),
   // 02-32 the arc runs on west across Idaho into Oregon; the map pulls back until both ends sit in frame, far apart
   arc_out: t => { const fr = moveTo([PE()[0] - 40, PE()[1] - 18, 4.4], [ARCF[0], ARCF[1], ARCF[2] * 0.97], glide(ramp(t, 0.05, 2.6)));
     return { cam: [fr[0], fr[1], fr[2] * Math.exp(-PUSH * 0.4 * t)], arc: { f: glide(ramp(t, 0.15, 2.3)), dir: -1 },
       pts: [{ at: PE(), kind: PEK() }, { at: HU(), kind: 'cold', a: span(t, 1.6, 2.2) }] }; },
-  // 03-14 'a place nobody could locate': a straight cold ruler joins Garden City to Huntington; no figure; static
+  // 03-14 'a place nobody could locate': a straight cold ruler joins home to Huntington; no figure; static
   ruler: t => ({ cam: TWO, ruler: { f: glide(ramp(t, 0.45, 2.1)) }, pts: [{ at: GC(), kind: 'pin' }, { at: HU(), kind: 'cold' }] }),
   // 04-14 the same ruler: nothing has moved in seventeen months; nothing moves
   ruler_hold: t => ({ cam: TWO, ruler: { f: 1 }, pts: [{ at: GC(), kind: 'pin' }, { at: HU(), kind: 'cold' }] }),

@@ -12,7 +12,7 @@
    "chapter": "02",
    "title": "THE DAY SHE DISAPPEARED",
    "super": {
-    "text": "THE DAY SHE DISAPPEARED / GARDEN CITY, UTAH / MAY 29, 2025",
+    "text": "THE DAY SHE DISAPPEARED / home, UTAH / MAY 29, 2025",
     "on_shot": "02-01"
    }
   },
@@ -28,7 +28,7 @@
    "chapter": "04",
    "title": "THE SEARCH DID NOT STOP",
    "super": {
-    "text": "THE SEARCH DID NOT STOP / RICH COUNTY, UTAH / AUGUST 2025",
+    "text": "THE SEARCH DID NOT STOP / home county, UTAH / AUGUST 2025",
     "on_shot": "04-01"
    }
   },
@@ -92,7 +92,7 @@
    "chapter": "12",
    "title": "DAY 521",
    "super": {
-    "text": "DAY 521 / GARDEN CITY, UTAH",
+    "text": "DAY 521 / home, UTAH",
     "on_shot": "12-01"
    }
   }
@@ -283,9 +283,9 @@
    "dial": {},
    "gfx": "map",
    "over": "full",
-   "see": "Utah, Idaho and Oregon draw on in cold light; a cold-white pin at Garden City.",
+   "see": "Utah, Idaho and Oregon draw on in cold light; a cold-white pin at home.",
    "move": "drift left 3%",
-   "words": "UTAH · GARDEN CITY",
+   "words": "UTAH · home",
    "hero": false,
    "note": null
   },
@@ -622,7 +622,7 @@
    "dial": {},
    "gfx": "map+counter",
    "over": "full",
-   "see": "The map settles on Garden City; the digits empty out before they reach any value (never 0 or 1).",
+   "see": "The map settles on home; the digits empty out before they reach any value (never 0 or 1).",
    "move": "push 1%",
    "words": null,
    "hero": false,
@@ -639,7 +639,7 @@
    "dial": {},
    "gfx": "supers",
    "over": "frame",
-   "see": "EST. Licensed photograph C02: Bear Lake at Garden City, the pale lake band, the range, the town along one road; graded cold.",
+   "see": "EST. Licensed photograph C02: home lake at home, the pale lake band, the range, the town along one road; graded cold.",
    "move": "push 3%",
    "words": "THE DAY SHE DISAPPEARED",
    "hero": false,
@@ -660,7 +660,7 @@
    "over": "frame",
    "see": "Across the water to the long mountains, a strip of shore road in front, clean sky.",
    "move": "drift right 3%",
-   "words": "GARDEN CITY, UTAH / MAY 29, 2025",
+   "words": "home, UTAH / MAY 29, 2025",
    "hero": false,
    "note": "The super arrives as the narrator says it."
   },
@@ -945,7 +945,7 @@
    "move": "push 3%",
    "words": null,
    "hero": false,
-   "note": "No route and no pickup town: the complaint is reported to say Perry, the narration says Garden City."
+   "note": "No route and no pickup town: the complaint is reported to say Perry, the narration says home."
   },
   {
    "id": "02-19",
@@ -1465,7 +1465,7 @@
    "dial": {},
    "gfx": "map",
    "over": "full",
-   "see": "'A place nobody could locate': a straight cold ruler joins Garden City to Huntington.",
+   "see": "'A place nobody could locate': a straight cold ruler joins home to Huntington.",
    "move": "static",
    "words": null,
    "hero": false,
@@ -1579,7 +1579,7 @@
    "over": "frame",
    "see": "EST. A small county office at night: the desk an island under its lamp, the map board behind, the deputy working.",
    "move": "push 3%",
-   "words": "THE SEARCH DID NOT STOP / RICH COUNTY, UTAH / AUGUST 2025",
+   "words": "THE SEARCH DID NOT STOP / home county, UTAH / AUGUST 2025",
    "hero": false,
    "note": null
   },
@@ -3927,7 +3927,7 @@
    "over": "frame",
    "see": "EST. The lake at night, the far range a line; the number rises alone as it is spoken.",
    "move": "push 2%",
-   "words": "DAY 521 / GARDEN CITY, UTAH → 521",
+   "words": "DAY 521 / home, UTAH → 521",
    "hero": false,
    "note": null
   },
@@ -4251,7 +4251,7 @@
    "stage": "map_table",
    "cam": "string_low",
    "is_new_stage": true,
-   "what": "New, small stage (may be built as a dial of evidence_table, sharing its dark wood and lamp): a matt paper map sheet page_map about 1.2 x 0.8 m (the map graphic's print version is composited on it), two steel map pins with round cold-white heads at the map's Garden City and Huntington, a taut thin cotton string between them casting a fine shadow. Dial STRING=cold|amber (amber: a weak emissive core and a faint amber line on the paper). Camera string_low: 85 mm, f/2, 3 cm above the paper at the Utah pin, looking along the string to the Oregon pin in blur. Hero: a 48-frame move along the string at STRING=amber."
+   "what": "New, small stage (may be built as a dial of evidence_table, sharing its dark wood and lamp): a matt paper map sheet page_map about 1.2 x 0.8 m (the map graphic's print version is composited on it), two steel map pins with round cold-white heads at the map's home and Huntington, a taut thin cotton string between them casting a fine shadow. Dial STRING=cold|amber (amber: a weak emissive core and a faint amber line on the paper). Camera string_low: 85 mm, f/2, 3 cm above the paper at the Utah pin, looking along the string to the Oregon pin in blur. Hero: a 48-frame move along the string at STRING=amber."
   },
   {
    "stage": "relay_void",
@@ -4318,7 +4318,7 @@
   },
   {
    "name": "map",
-   "spec": "One fixed projection of Utah, Idaho and Oregon from Natural Earth, near-black ground, thin cold borders, cold-white pins. Shows only what the narration has said: Garden City (01.03), Huntington as a cold point (02.03), plain arcs with no road or pickup town, a straight cold ruler with no mileage, a soft zone over eastern Oregon (07.07) tightening to a point (08.06). Amber only on the live signal: the point in Oregon (cold open, 05.05), the Oregon outline at 06.05 with a line that rises out of the map plane (never toward a place), the ruler from 08.06; the Huntington point turns cold white at 09.02. Borders never light. draw(t) with pans and pull-backs.",
+   "spec": "One fixed projection of Utah, Idaho and Oregon from Natural Earth, near-black ground, thin cold borders, cold-white pins. Shows only what the narration has said: home (01.03), Huntington as a cold point (02.03), plain arcs with no road or pickup town, a straight cold ruler with no mileage, a soft zone over eastern Oregon (07.07) tightening to a point (08.06). Amber only on the live signal: the point in Oregon (cold open, 05.05), the Oregon outline at 06.05 with a line that rises out of the map plane (never toward a place), the ruler from 08.06; the Huntington point turns cold white at 09.02. Borders never light. draw(t) with pans and pull-backs.",
    "used_by": [
     "01-11",
     "01-12",

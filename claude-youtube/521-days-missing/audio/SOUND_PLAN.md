@@ -67,7 +67,7 @@ Levels are pre-master LUFS with the narration at -18 (a bed at -44 sits 26 dB un
 | Ch | Lines | Working time | Bed | LUFS | Stage | Why |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | 01.01-1.0 to 02.01 | 0:00.0-1:03.1 | `amb_meeting_room` | -44 | call_room | "Muted room tone": the field office's room on the night of the call. |
-| 02 | 02.01 to 02.02 | 1:03.1-1:07.4 | `amb_lake_dusk` | -40 | lake_town | 29 May 2025, Garden City: the lake shore at dusk. |
+| 02 | 02.01 to 02.02 | 1:03.1-1:07.4 | `amb_lake_dusk` | -40 | lake_town | 29 May 2025, [home town]: the lake shore at dusk. |
 | 02 | 02.02 to 02.06 | 1:07.4-2:04.1 | `amb_house_night` | -46 | girl_room | A phone that goes silent, belongings left behind: the family house, near silence. |
 | 02 | 02.06 to 02.08 | 2:04.1-2:16.9 | `amb_canyon_river` | -38 | canyon_river | Logan Canyon: the river; it carries on through the half beat after "gone". |
 | 02-03 | 02.08 to 03.02@0.4 | 2:16.9-2:35.8 | `amb_desert_wind` | -43 | desert_road, house_exterior | The vehicle continued toward Oregon; the house in the high desert. |

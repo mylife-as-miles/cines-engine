@@ -41,7 +41,7 @@ syntax.
 | allege | `əlˈɛʤ` (the -dge is swallowed in 02_04) | `əlˈɛdʒ` (same sound, affricate spelled d + ʒ) | 02_04, 02_06 |
 
 These names were already right from the phonemes, so they have no hint: Harmel `hˈɑɹmᵊl` (HAR-mul), Huntington
-`hˈʌntɪŋtᵊn`, Ontario `ɔntˈɛɹiO` (on-TAIR-ee-oh), Logan Canyon `lˈOɡən kˈænjən`, Garden City `ɡˈɑɹdən sˈɪTi`,
+`hˈʌntɪŋtᵊn`, Ontario `ɔntˈɛɹiO` (on-TAIR-ee-oh), Logan Canyon `lˈOɡən kˈænjən`, [home town] `ɡˈɑɹdən sˈɪTi`,
 Among Us `əmˈʌŋ ˌʌs`, FBI `ˌɛfbˌiˈI`, Utah `jˈutˌɔ` and Idaho `ˈIdəhˌO`.
 
 ## Round-trip check (`tools/asr_check.py`, faster-whisper small.en, run on all 91 lines on disk)

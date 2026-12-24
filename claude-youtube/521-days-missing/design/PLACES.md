@@ -11,10 +11,10 @@ Standing rules that shape every set: no legible signs or plates, no real house o
 accused's home, no brands. Real places give terrain, light and colour; buildings stay generic. The film's grade is cold
 blue-grey; only the signal is amber.
 
-## Garden City and Bear Lake, Utah (where she was reported missing)
+## [home town] and [home lake], Utah (where she was reported missing)
 
-References: C01, C02, C03, C04, C05; Bear Lake outline in `ne_10m_lakes_UT-ID-OR.geojson`.
-- A small resort town (a few hundred year-round residents) on the **west shore of Bear Lake**, at about 5,900 ft, where
+References: C01, C02, C03, C04, C05; [home lake] outline in `ne_10m_lakes_UT-ID-OR.geojson`.
+- A small resort town (a few hundred year-round residents) on the **west shore of [home lake]**, at about 5,900 ft, where
   US-89 comes down out of Logan Canyon and meets the lakeshore road (SR-30).
 - The lake is long north-south (about 20 miles by 8) and famous for its **milky turquoise water** (fine limestone silt);
   in the cold grade it reads as a pale, slightly luminous grey-cyan band, lighter than the land.
@@ -35,7 +35,7 @@ References: C01, C02, C03, C04, C05; Bear Lake outline in `ne_10m_lakes_UT-ID-OR
 
 References: C06-C11 (the NARA Scenic Byway photographs are the safest to use as stills, if their PD tag is confirmed).
 - A **narrow limestone canyon** about 40 miles long, carrying US-89 (the Logan Canyon Scenic Byway) from Logan up to
-  Bear Lake Summit (about 7,800 ft) and down to Garden City.
+  [home lake] Summit (about 7,800 ft) and down to [home town].
 - Walls are **grey to buff limestone and dolomite**, in cliffs, ledges and broken talus, sometimes with caves (the Wind
   Caves); the canyon floor is often only the river and the road.
 - The **Logan River** is fast, clear and cold, over rounded grey cobbles, with small dams and reservoirs in the lower
@@ -52,7 +52,7 @@ References: C06-C11 (the NARA Scenic Byway photographs are the safest to use as 
 
 ## Perry, Utah (where he allegedly picked her up)
 
-References: none found yet on Commons in this search; Perry is about 47 miles south-west of Garden City.
+References: none found yet on Commons in this search; Perry is about 47 miles south-west of [home town].
 - A small town on the **I-15 / US-89 corridor** just south of Brigham City, at the foot of the Wellsville Mountains
   (the north end of the Wasatch Front), with the flat valley of the Bear River and the Great Salt Lake marshes to the west.
 - Orchards (the "Fruit Way" stands along US-89), farm fields, newer subdivisions with two-storey houses and wide

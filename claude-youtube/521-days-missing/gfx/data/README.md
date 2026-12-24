@@ -6,8 +6,8 @@
 |---|---|---|
 | `map_region.json` | `gfx/map.html` | Utah, Idaho, Oregon and their neighbours (state rings as shared arcs), lakes, rivers, a graticule, and the few places the narration names |
 | `map_continent.json` | `gfx/map_continent.html` | North America: countries, state and province lines, the large lakes, a graticule, and Natural Earth's populated places as plain points |
-| `map_detail.json` | `gfx/map.html` (close shots, zoom 3 and in) | close-range hydrography the region file leaves out: Natural Earth's 10 m North American river supplement and small lakes and reservoirs, eastern Oregon to Bear Lake; built by `prep_map_detail.py` |
-| `search_board.json` | `gfx/search_pins.html` | northern Utah and its neighbours for the searchers' wall map: states, counties (Rich County apart), lakes, rivers, Garden City |
+| `map_detail.json` | `gfx/map.html` (close shots, zoom 3 and in) | close-range hydrography the region file leaves out: Natural Earth's 10 m North American river supplement and small lakes and reservoirs, eastern Oregon to [home lake]; built by `prep_map_detail.py` |
+| `search_board.json` | `gfx/search_pins.html` | northern Utah and its neighbours for the searchers' wall map: states, counties ([home county] apart), lakes, rivers, [home town] |
 
 **Source and licence.** Natural Earth vector data, version 5.2.0-pre GeoJSON from
 https://github.com/nvkelso/natural-earth-vector (`geojson/<name>.geojson`). Natural Earth is in the public domain: no
@@ -17,8 +17,8 @@ permission or credit is needed (naturalearthdata.com, "Terms of use"; also noted
 `ne_50m_admin_1_states_provinces_lines`. No roads layer is used.
 
 **Town coordinates** Natural Earth lacks come from GNIS / Wikipedia values recorded in `archive/CATALOGUE.md` section 2
-(Garden City 41°56'47"N 111°23'37"W; Huntington 44°21'03"N 117°15'55"W). `map_region.json` also holds a point at Perry,
-Utah (from the catalogue, approximate). `map.html` does not use it by default: the plain arc ends on the Garden City pin.
+([home town] 41°56'47"N 111°23'37"W; Huntington 44°21'03"N 117°15'55"W). `map_region.json` also holds a point at Perry,
+Utah (from the catalogue, approximate). `map.html` does not use it by default: the plain arc ends on the [home town] pin.
 It is drawn, as an unnamed cold point, only when a shot's plan sets `PLAN.arc_end: "perry"`, which waits on the shot
 plan's open question 7 (the author's). Nothing
 else is placed: no roads, no route, no mileage.

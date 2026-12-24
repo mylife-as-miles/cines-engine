@@ -14,12 +14,12 @@
 // The pins are matte, cold (flat white and pale steel heads, no shine), the thread a 1 px cold grey cotton. The paper
 // prints at about 80 % white, so the plate's lamp, not the page, sets its brightness. Every map pin stands inside Utah, east of the
 // Great Salt Lake desert: the board's west side (Utah's west desert and Nevada) stays bare, Oregon is not on the sheet,
-// and no thread leaves the board westward or north-westward. No pin is put at any town but Garden City (the narration's
+// and no thread leaves the board westward or north-westward. No pin is put at any town but home (the narration's
 // place, the hub where the threads start); the others are unnamed search points scattered through northern Utah.
 // Contract (tools/README.md): window.draw(mode, t) from t alone; window.READY. Opaque; no grain (the plate has it).
 //
 // Modes (a shot id works as the mode; mode "main" reads PLAN.shot):
-//   early   02-33  'where was she?': the first days, a handful of pins around Garden City, Bear Lake and the valley.
+//   early   02-33  'where was she?': the first days, a handful of pins around home, home lake and the valley.
 //   report  03-13  'a missing-person report': a few more pins, still all near home; the west side bare.
 //   cold    01-23  the cold open's look at the search: the board as the summer left it, every pin in Utah.
 //   arrive  04-05  'leads from across the United States': from the summer's board, pins arrive one after another,
@@ -50,7 +50,7 @@ function build(d) {
     for (const r of refs) { const a = r >= 0 ? ARCS[r] : ARCS[~r].slice().reverse(); for (let i = out.length ? 1 : 0; i < a.length; i++) out.push(a[i]); }
     return out; });
   UTAH = STATES.Utah;
-  COUNTIES = d.counties.map(pairs); RICH = d.rich_county.map(pairs);
+  COUNTIES = d.counties.map(pairs); RICH = d.home_county.map(pairs);
   LAKES = d.lakes.map(l => l.rings.map(pairs)); RIVERS = d.rivers.flatMap(r => r.lines.map(pairs));
   makePins();
 }
@@ -65,10 +65,10 @@ const inLake = pt => LAKES.some(rs => inside(pt, rs));
 const nearLake = pt => [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6], [4, 4], [-4, 4], [4, -4], [-4, -4]].some(([dx, dy]) => inLake([pt[0] + dx, pt[1] + dy]));
 
 // ---- the pins ---------------------------------------------------------------------------------------------------
-// Search points: clusters around home (Garden City and Bear Lake), the valley to its west, then the Wasatch Front and
+// Search points: clusters around home (home and home lake), the valley to its west, then the Wasatch Front and
 // the mountains east of it, later wider. km in the board projection; each cluster: centre, spread (km), how many, when.
 const CLUSTERS = [
-  { c: [25, -100], s: 13, n: 5, ord: 0 },    // Garden City, Bear Lake's shores, Rich County
+  { c: [25, -100], s: 13, n: 5, ord: 0 },    // home, home lake's shores, home county
   { c: [-8, -82], s: 12, n: 4, ord: 1 },     // the valley over the range to the west
   { c: [12, -55], s: 22, n: 4, ord: 2 },     // the mountains between
   { c: [-22, -22], s: 14, n: 5, ord: 3 },    // the Wasatch Front
@@ -82,7 +82,7 @@ const CLUSTERS = [
 const WEST_LIMIT = -150;                     // no pin west of this (km): the west desert stays bare
 let PINS = [];                               // {x, y (px), parent, tone, ord, edge}
 function makePins() {
-  const gc = D.places.garden_city; PINS = [{ x: gc[0] - 2, y: gc[1],     // 2 km west: on Natural Earth's coarse shore (map.html)
+  const gc = D.places.home; PINS = [{ x: gc[0] - 2, y: gc[1],     // 2 km west: on Natural Earth's coarse shore (map.html)
     ord: -1, tone: 0, parent: -1, home: true }];
   let k = 0;
   for (const C of CLUSTERS) for (let i = 0, tries = 0; i < C.n && tries < 400; tries++) {
@@ -93,7 +93,7 @@ function makePins() {
     PINS.push({ x: p[0], y: p[1], ord: C.ord + hash(k, 9) * 0.9, tone: hash(k, 11) < 0.3 ? 1 : 0 }); i++; }
   // arrival order: home first, then outward in cluster order
   PINS.sort((a, b) => a.ord - b.ord);
-  // each pin is threaded to Garden City or to the nearest pin already up (a tree that spreads from home)
+  // each pin is threaded to home or to the nearest pin already up (a tree that spreads from home)
   PINS.forEach((p, i) => { if (!i) return; const near = PINS.slice(0, i).reduce((b, q, j) => Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(PINS[b].x - p.x, PINS[b].y - p.y) ? j : b, 0);
     p.parent = i < 4 || (hash(i, 21) < 0.2 && Math.hypot(p.x - PINS[0].x, p.y - PINS[0].y) < 70) ? 0 : near; });
   // leads that run off the sheet: from the outermost pin in that direction (among the pins up by then) out over the

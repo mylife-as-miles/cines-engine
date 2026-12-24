@@ -10,7 +10,7 @@
 // its own grain, its own moves (a full-frame graphic gets no move from the assembler).
 //
 // Modes (a shot id works as the mode; mode "main" reads PLAN.shot):
-//   leads 04-04  'leads from across the United States and even from other countries': the Garden City pin (Rich County)
+//   leads 04-04  'leads from across the United States and even from other countries': the home pin (home county)
 //                in the dark; twenty cold points arrive one after another across the country (at least 320 km apart),
 //                each sending a thin line in to Utah that arrives at 0.35 and settles to 0.12, its head a plain 2 px
 //                point; the lines stop at the pin's ring, so nothing piles up on it; later four lines come in from
@@ -64,9 +64,9 @@ function build(d) {
   for (const a of hubs) for (const b of hubs.filter(b => b !== a).sort((p, q) => d2([a.x, a.y], [p.x, p.y]) - d2([a.x, a.y], [q.x, q.y])).slice(0, 2)) {
     const k = a.i < b.i ? `h${a.i}-${b.i}` : `h${b.i}-${a.i}`; if (!seen.has(k)) { seen.add(k); HUBL.push([a, b]); } }
   // 04-04's leads: places across the lower 48, spread apart; none in Utah, Idaho, Oregon or Washington (a line from
-  // there would cross Oregon), none in the timestamp corner, none within 350 km of Garden City
+  // there would cross Oregon), none in the timestamp corner, none within 350 km of home
   // (and none in the dark corner at either end of the pull-back: 600 px clear of the bottom-right corner)
-  const gc = d.places.garden_city, clear = p => [pull(LEADF, 0.06, 4.0, 0), LEADF].every(f => { setCam(f); const [x, y] = proj(p.x, p.y);
+  const gc = d.places.home, clear = p => [pull(LEADF, 0.06, 4.0, 0), LEADF].every(f => { setCam(f); const [x, y] = proj(p.x, p.y);
     return Math.hypot(W - x, H - y) > 600 && y < H - 40 && x > 30 && x < W - 30 && y > 30; });
   const cand = PTS.filter(p => p.c === 'USA' && !['Utah', 'Idaho', 'Oregon', 'Washington', 'Alaska', 'Hawaii'].includes(p.s)
     && d2([p.x, p.y], gc) > 350 ** 2 && clear(p)).sort((a, b) => b.pop - a.pop);
@@ -139,7 +139,7 @@ function travel(ctx, sp, f, settle, rgb = COLD_RGB, w = 1) {
 // trim a screen polyline's end by g px (a lead stops at the pin's ring)
 function trimEnd(sp, g) { sp = sp.slice(); while (sp.length > 2) { const a = sp[sp.length - 2], b = sp[sp.length - 1], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (d > g) { const u = g / d; sp[sp.length - 1] = [mix(b[0], a[0], u), mix(b[1], a[1], u)]; return sp; } g -= d; sp.pop(); } return sp; }
-function pin(ctx, x, y, land) {                        // Garden City, as on the map: a dot and a ring
+function pin(ctx, x, y, land) {                        // home, as on the map: a dot and a ring
   const e = oExpo(cl(land / 0.35)); ctx.save(); ctx.globalAlpha = cl(land / 0.12);
   ctx.fillStyle = `rgba(${GND},0.75)`; ctx.beginPath(); ctx.arc(x, y, 5 * e + 2.2, 0, 7); ctx.fill();
   ctx.fillStyle = INK(1); ctx.beginPath(); ctx.arc(x, y, 5 * e, 0, 7); ctx.fill();
@@ -170,7 +170,7 @@ const ABROAD = [165, 100, 14, 296];
 function leads(ctx, t) {
   setCam(pull(LEADF, 0.06, 4.0, t));
   land(ctx, { coast: 1, states: 0.07, border: 1 });
-  const g = proj(...D.places.garden_city), RING = 16;
+  const g = proj(...D.places.home), RING = 16;
   ctx.save(); ctx.lineCap = 'round';
   ABROAD.forEach((deg, k) => { const t0 = 1.5 + 0.42 * k, r = 4200 * CAM.z, a = deg * Math.PI / 180;
     const s = [g[0] + r * Math.cos(a), g[1] + r * Math.sin(a)];

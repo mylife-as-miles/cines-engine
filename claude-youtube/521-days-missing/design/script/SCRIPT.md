@@ -35,7 +35,7 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 - `02.07` Just like that, the connection her family might have used to reach her was gone.
 - `02.08` The vehicle continued toward Oregon. And for the people searching in Utah, there was no clear answer to the simplest question: where was she?
 
-**Visual direction (script):** Date card: MAY 29, 2025. Map: Garden City, Utah to Perry, Utah. Use an empty street and an abstract phone screen. Avoid representing any unknown original messages as screenshots.
+**Visual direction (script):** Date card: MAY 29, 2025. Map: [home town], Utah to Perry, Utah. Use an empty street and an abstract phone screen. Avoid representing any unknown original messages as screenshots.
 
 **Audio / cutting (script):** Sparse ticking texture; no thriller jump scare. Hold half a beat after “Then she was gone.”
 
@@ -64,7 +64,7 @@ where they differ from the author's standing rules (`design/DECISIONS.md`), the 
 
 *ACT II — ISOLATION · est. 03:52-05:03 · 156 words*
 
-- `04.01` In August 2025, the FBI's Salt Lake City office received information about the missing teenager. The agency later said its team and the Rich County Sheriff's Office pursued leads from across the United States and even from other countries.
+- `04.01` In August 2025, the FBI's Salt Lake City office received information about the missing teenager. The agency later said its team and the [home county] Sheriff's Office pursued leads from across the United States and even from other countries.
 - `04.02` That matters because of something the girl would eventually say to the person she met online: she reportedly believed the police were no longer looking for her.
 - `04.03` Imagine the gap between those two realities.
 - `04.04` On one side, investigators and family members are still trying to find a missing child.
