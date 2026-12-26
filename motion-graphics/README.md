@@ -1,7 +1,17 @@
 # Motion Graphics
 
-Product launches, ads and explainers: supers, captions, route and progress bars, data cards, product titles, end cards and disclaimers, designed in code (canvas pages rendered frame by frame, with alpha) and composited over footage or previs with ffmpeg, then voiced, scored and mixed.
+Product launches, ads, explainers and kinetic type. The pictures are made with [Cinetic Studio 3.1](https://github.com/Leonxlnx/cinetic) (Leon Lin, MIT; a copy ships with the skill): words that arrive as the voice says them, video playing inside a word, type along a path, lines that rewrite themselves. cines-engine adds the voice, the score and the mix, checked claims and disclaimers, legible captions, and clean layers composited over footage or previs.
 
-Each job gets its own folder: `motion-graphics/<slug>/` with a `README.md`, `design/DECISIONS.md` (wording, claims and disclaimers the client approved), `gfx/` (the graphics pages), `tools/`, `audio/` and an ignored `out/`. Client footage and logos are not committed unless the client allows it; keep a note of where they live instead.
+Each job gets its own folder, started with:
 
-How to make one: `.claude/skills/cines-engine/references/motion-graphics.md`.
+```sh
+python3 .claude/skills/cines-engine/scripts/new_production.py motion-graphics <slug> "<Title>"
+C=.claude/skills/cines-engine/scripts/cinetic/cinetic
+$C setup                                            # once per machine
+$C run motion-graphics/<slug>/film/film.py sheet    # look
+$C run motion-graphics/<slug>/film/film.py movie    # render and mix into out/
+```
+
+`design/plan.json` holds every word, time, colour and sound; `film/film.py` draws; `design/DECISIONS.md` and `design/COPY.md` keep the look and the wording, claims and disclaimers the client approved; `audio/`, `tools/` and an ignored `out/` complete it. Client footage and logos are not committed unless the client allows it; keep a note of where they live instead.
+
+How to make one: `.claude/skills/cines-engine/references/cinetic.md`, then `motion-graphics.md` beside it. A finished example: `.claude/skills/cines-engine/assets/cinetic/teaser.py`.

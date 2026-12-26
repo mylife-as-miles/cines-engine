@@ -7,7 +7,7 @@ Films, trailers and videos made with Claude, by Osita Miles. Every production li
 | **Claude Film** | `claude-film/` | Short films animated entirely in code (HTML canvas, a JS film engine, frame capture), with voiced narration, a score and a full sound mix: *One Too Many*, *Autopilot*. |
 | **Claude Game** | `claude-game/` | Trailers, openings, credits, skies and in-engine films for games made with Claude: the Crownfall intro, prologue, arena skies and credits, and the House Ealdholt opening shot inside the game's own village. |
 | **Claude YouTube** | `claude-youtube/` | Videos made for YouTube in the Claude Film way: long-form cuts, Shorts and vertical reframes, chapters, captions, thumbnails. |
-| **Motion Graphics** | `motion-graphics/` | Product launches, ads and explainers: graphics layers (supers, captions, data cards, end cards) designed in code and composited over footage. |
+| **Motion Graphics** | `motion-graphics/` | Product launches, ads, explainers and kinetic type, drawn in code with [Cinetic Studio](https://github.com/Leonxlnx/cinetic): words that move with the voice, video inside a word, type along a path; supers, captions, data cards and end cards over footage. |
 | **AI Film** | `ai-film/` | Films made with video generation models (Seedance and others): the whole workflow, from treatment and shot list to prompts, generations, selects, edit and sound. |
 | **Claude Blender** | `claude-blender/` | Animation made by Claude driving Blender (Python scenes, cameras, lights, renders). |
 

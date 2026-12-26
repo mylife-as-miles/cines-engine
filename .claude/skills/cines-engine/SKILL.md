@@ -1,6 +1,6 @@
 ---
 name: cines-engine
-description: Production handbook for the cines-engine studios — films, trailers and videos made with Claude. Use it for any video job in this repo or for Osita Miles, even if "skill" or "cines-engine" is never said — an animated short made in code (Claude Film, like One Too Many or Autopilot); a trailer, opening, credits or in-engine film for a game made with Claude (Claude Game, like Crownfall or House Ealdholt); a YouTube video, Short, cut, thumbnail or captions (Claude YouTube), including anything for the author's channel Beyond the Ordinary (narrated POV cartoon explainers with the teal-hoodie hero and the recurring family cast); a product launch, ad or explainer with supers, captions, data cards or disclaimers (Motion Graphics, like FloWell); a film made with Seedance, Kling or other video models, with reference sheets, auteur video prompts and shot lists (AI Film); or animation made by driving Blender with Python (Claude Blender). Also for online reference research, the shared sound work (voice-over, score, Stable Audio, earshot, mixing to LUFS) and fixing, re-cutting, upscaling or re-titling a finished video.
+description: Production handbook for the cines-engine studios — films, trailers and videos made with Claude. Use it for any video job in this repo or for Osita Miles, even if "skill" or "cines-engine" is never said. Motion Graphics, powered by Cinetic Studio: use it whenever the author says "cinetic", "cinectic" or "motion graphics", or wants kinetic type, animated text, video inside a word, text on a path, words synced to a voice-over, a product launch, ad, promo or explainer with supers, captions, data cards or disclaimers. Also an animated short made in code (Claude Film, like One Too Many); a trailer, opening, credits or in-engine film for a game (Claude Game, like Crownfall); a YouTube video, Short, thumbnail or captions (Claude YouTube), including the author's channel Beyond the Ordinary (narrated POV cartoon explainers with the teal-hoodie hero); a film made with Seedance, Kling or other video models, with reference sheets, prompts and shot lists (AI Film); animation made by driving Blender with Python (Claude Blender). Also reference research, sound work (voice-over, score, Stable Audio, earshot, mixing to LUFS) and fixing, re-cutting, upscaling or re-titling a finished video.
 ---
 
 # cines-engine studios
@@ -15,11 +15,13 @@ Six studios, one way of working. Every production is a folder `<studio>/<slug>/`
 | Trailer, opening, prologue, credits, skies or in-engine film for a game made with Claude | `claude-game/` | `references/claude-game.md` |
 | A video for YouTube: long-form, Short, a YouTube cut, chapters, captions, thumbnails, post copy | `claude-youtube/` | `references/claude-youtube.md` |
 | Anything for **Beyond the Ordinary**, the author's channel: narrated POV explainers in the flat cartoon style, with "you" as the teal-hoodie hero and the series' recurring cast | `claude-youtube/<slug>/` | `references/beyond-the-ordinary.md` first (the channel's look, cast and recipe), then `references/claude-youtube.md` |
-| Product launch, ad, explainer: graphics layers over footage or previs, VO, score | `motion-graphics/` | `references/motion-graphics.md` |
+| **"Cinetic", "motion graphics", kinetic type**, product launch, ad, promo, explainer: type and graphics that move with the voice, alone or over footage | `motion-graphics/` | `references/cinetic.md` first (the engine and how to drive it), then `references/motion-graphics.md` (claims, legibility, compositing, delivery) |
 | Film made with video generation models (Seedance, MAGI-2, Kling, …; live action or 2D cel): treatment → references → approval package → takes → free fixes → edit | `ai-film/` | `references/ai-film.md`, then the closest case file: `ai-film-weight-of-heaven.md` (live-action epic), `ai-film-twelve.md` (a challenge film, mixed models, score in code), `ai-film-d-word.md` (2D cel from video takes) |
 | Animation made by Claude driving Blender (bpy scenes, cameras, lights, renders) | `claude-blender/` | `references/claude-blender.md` |
 
 Always also read `references/sound.md` when the job has any audio (it almost always does), and `references/environment.md` before the first render in a session (headless browser, GPU-less WebGL, memory, disk and size limits). `references/research.md` is how to look things up (built-in web search first, then Agent Reach for YouTube, Reddit, GitHub, X and clean page reading) without leaking private details, and how to study films: StillsLab galleries, the FrameThrower connector (film, animation and commercials libraries) and the composition lists. `references/external.md` summarises the outside skill libraries this handbook learned from, with pointers for deeper techniques (three.js graphics, Blender, cinematic camera language, motion design).
+
+Cinetic serves every studio: a title in a Claude Film, a YouTube hook, a trailer's credits or an end card on an AI Film is drawn with it too (`references/cinetic.md` §6), inside that production's own folder. If the author says "use cinetic" about any job, use it there.
 
 A job can span studios: a game trailer for YouTube is Claude Game for the picture and Claude YouTube for the packaging; a product video with AI shots is AI Film for the shots and Motion Graphics for the graphics. File it under the studio of its main deliverable.
 
@@ -58,11 +60,14 @@ For anything the author will judge (looks, a cut, a thumbnail set), get an indep
 | --- | --- |
 | `scripts/new_production.py <studio> <slug> "<Title>"` | Start a production folder with README, DECISIONS, the studio's folders and `.gitignore`. |
 | `scripts/contact_sheet.py video out.jpg [times] [--crop] [--scale]` | Look at a render: evenly spaced or chosen frames, or one crop at full size. |
+| `scripts/cinetic/cinetic setup|run|words|<tool>` | The motion-graphics engine: Cinetic Studio 3.1 with the studio's bridge (`import cines`): type on the voice's words, video inside type, ducked mix, alpha layers, four-core render. |
+| `assets/cinetic/` | The starter film and plan that `new_production.py motion-graphics` copies, and `teaser.py`, a finished worked example. |
+| `vendor/cinetic-studio/` | Cinetic Studio 3.1.0, unchanged (MIT): its tools and direction guides. |
 | `scripts/canvas_render.js page.html stills|seq …` | Render a graphics page frame by frame (stills to review, `.mov` with alpha or opaque `.mp4`). |
 | `assets/gfx_template.html` + `assets/plan_example.json` | Supers, route bar, captions, product title, end card and notice card, all driven by one JSON plan. |
 | `assets/ai-film/` | The author's AI Film templates: environment reference, character sheet, prop reference, auteur video prompt, and its 2D cel-animation version. |
 | `scripts/blender/camrig/` | Blender camera rigs from a `shots.json` (vendored from anyshot, MIT): framing sheets, lens charts, previews, finals. |
-| `references/*.md` | One per studio, plus `beyond-the-ordinary.md` (the author's YouTube channel), the AI film case files (`ai-film-weight-of-heaven.md`, `ai-film-twelve.md`, `ai-film-d-word.md`), `sound.md`, `environment.md`, `research.md`, `external.md`. |
+| `references/*.md` | One per studio, plus `cinetic.md` (the motion-graphics engine), `beyond-the-ordinary.md` (the author's YouTube channel), the AI film case files (`ai-film-weight-of-heaven.md`, `ai-film-twelve.md`, `ai-film-d-word.md`), `sound.md`, `environment.md`, `research.md`, `external.md`. |
 | `THIRD_PARTY.md` | Licences of the outside work this skill adapts. |
 
 ## Keys, privacy and private assets

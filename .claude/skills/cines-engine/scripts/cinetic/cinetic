@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Cinetic Studio inside cines-engine, behind one command. Run it from the repo root or from a production's folder.
+#
+#   cinetic setup                        install what Cinetic needs (once per container), then prove that it draws and encodes
+#   cinetic run film/film.py ...         run a film script; `import cines` and all of Cinetic's modules resolve
+#   cinetic words take.wav words.json [--script "approved text" | --script script.txt]
+#                                        time every spoken word of a voice-over, locally and free
+#   cinetic <tool> ...                   one of Cinetic's own tools: fx_preview graphic_study launch_study lettering canvas_movie
+#                                        sound rhythm listen tempo review study
+#   cinetic update <tag>                 replace the vendored copy with another Cinetic release
+#
+# CINETIC_VENV moves the Python environment (default ~/.cache/cines-engine/cinetic).
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+vendor="$(cd "$here/../../vendor" && pwd)"
+tools="$vendor/cinetic-studio/scripts"
+venv="${CINETIC_VENV:-$HOME/.cache/cines-engine/cinetic}"
+py="$venv/bin/python"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$here:$tools${PYTHONPATH:+:$PYTHONPATH}"
+
+ready() { [ -x "$py" ] && "$py" -c 'import skia, uharfbuzz, cv2, scipy, numpy' 2>/dev/null; }
+need() { ready || { echo "Cinetic is not set up in this container. Run: $here/cinetic setup" >&2; exit 1; }; }
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  setup)
+    # skia-python links against EGL even for CPU drawing, and the cloud image has no libEGL.
+    if ! ldconfig -p | grep -q 'libEGL\.so\.1'; then
+      apt-get install -y libegl1 >/dev/null 2>&1 || { apt-get update >/dev/null; apt-get install -y libegl1 >/dev/null; }
+    fi
+    [ -x "$py" ] || python3 -m venv "$venv"
+    # Python's Playwright must be the version whose Chromium is already on the machine.
+    pw="$(node -p "require('playwright/package.json').version" 2>/dev/null || true)"
+    "$py" -m pip install -q --disable-pip-version-check numpy scipy skia-python uharfbuzz opencv-python-headless "playwright${pw:+==$pw}"
+    need
+    tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+    "$py" "$here/check.py" "$tmp"
+    ;;
+  run)    need; exec "$py" "$@" ;;
+  words)  need
+    "$py" -c 'import faster_whisper' 2>/dev/null || "$py" -m pip install -q --disable-pip-version-check faster-whisper
+    exec "$py" "$here/words.py" "$@" ;;
+  update)
+    tag="${1:?give a release tag, e.g. v3.2.0}"
+    tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+    (cd / && git clone -q --depth 1 --branch "$tag" https://github.com/Leonxlnx/cinetic "$tmp/cinetic")
+    [ -f "$tmp/cinetic/skills/cinetic-studio/SKILL.md" ] || { echo "$tag has no skills/cinetic-studio" >&2; exit 1; }
+    rm -rf "$vendor/cinetic-studio"; cp -r "$tmp/cinetic/skills/cinetic-studio" "$vendor/cinetic-studio"
+    echo "vendor/cinetic-studio is now $tag ($(git -C "$tmp/cinetic" rev-parse --short HEAD)). Update vendor/README.md, then:"
+    echo "  $here/cinetic setup   and re-render assets/cinetic/teaser.py"
+    git -C "$vendor" --no-pager diff --stat -- cinetic-studio | tail -20
+    ;;
+  help|-h|--help) sed -n '2,14p' "$here/cinetic" | sed 's/^# \{0,1\}//' ;;
+  *)
+    [ -f "$tools/$cmd.py" ] || { echo "No Cinetic tool called '$cmd'. Try: cinetic help" >&2; exit 1; }
+    need; exec "$py" "$tools/$cmd.py" "$@" ;;
+esac
