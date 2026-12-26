@@ -86,7 +86,7 @@ Inserting a card: build the base as `concat` of footage segments and card clips 
 
 ## 8. Legibility
 
-At 1920×1080, as finally delivered (phones included): captions at least 48–50 px on a 0.7-opacity box, two balanced rows at most, bottom centre, 40 px above the edge; supers 40 px (secondary 34 px) in chips; data labels no smaller than 26 px; small print 25–27 px held long enough to read twice. Keep text inside the title-safe area (5 % in from each edge). When elements can collide (a long super and a route bar on the same frame), wrap the super to a maximum width rather than shrinking anything. Check every card that has small print against the caption that plays over it: a bigger caption box can cover a disclaimer line (move the card's text up).
+At 1920×1080, as finally delivered (phones included; for 1080×1920 the safe zones and sizes are in `claude-youtube.md` §4 and `cinetic.md` §11): captions at least 48–50 px on a 0.7-opacity box, two balanced rows at most, bottom centre, 40 px above the edge; supers 40 px (secondary 34 px) in chips; data labels no smaller than 26 px; small print 25–27 px held long enough to read twice. Keep text inside the title-safe area (5 % in from each edge). When elements can collide (a long super and a route bar on the same frame), wrap the super to a maximum width rather than shrinking anything. Check every card that has small print against the caption that plays over it: a bigger caption box can cover a disclaimer line (move the card's text up).
 
 ## 9. Upscaling, and repairing text an upscaler damaged
 

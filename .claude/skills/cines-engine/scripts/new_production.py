@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Start a new production folder in the right studio, with the files every production here keeps.
 
-    python3 .claude/skills/cines-engine/scripts/new_production.py <studio> <slug> "<Title>"
+    python3 .claude/skills/cines-engine/scripts/new_production.py <studio> <slug> "<Title>" [--vertical]
 
 studio: claude-film | claude-game | claude-youtube | motion-graphics | ai-film | claude-blender
 Run from the repo root. Creates <studio>/<slug>/ with README.md, design/DECISIONS.md, the studio's own folders
-(motion-graphics also gets a working Cinetic film: design/plan.json and film/film.py), and an .gitignore that keeps
-renders and generated audio out of git. Never overwrites an existing folder.
+and an .gitignore that keeps renders and generated audio out of git. Never overwrites an existing folder.
+motion-graphics also gets a working Cinetic film, design/plan.json and film/film.py, at 1080x1920 with --vertical.
+In any other studio `scripts/cinetic/cinetic new <folder>` adds the same film where it is needed.
 """
 import os, sys, datetime
 
@@ -24,16 +25,15 @@ EXTRA = {
                                      'cost, and every take with its verdict. Keep failed takes in the log: they teach the next prompt.\n'},
     'claude-blender': {'design/SHOTS.md': '# {title}: shots\n\n| # | Shot | Length | Camera | Scene script | Notes |\n| --- | --- | --- | --- | --- | --- |\n'},
     'motion-graphics': {'design/COPY.md': '# {title}: approved copy\n\nEvery on-screen word, claim, number and disclaimer, as the client approved it, '
-                                          'with its source. Graphics read their text from here or from the plan, never retyped.\n',
-                        'design/plan.json': 'assets/cinetic/plan.json', 'film/film.py': 'assets/cinetic/film.py'},
+                                          'with its source. Graphics read their text from here or from the plan, never retyped.\n'},
 }
-SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def main():
-    if len(sys.argv) != 4 or sys.argv[1] not in STUDIOS:
+    args = [a for a in sys.argv[1:] if a != '--vertical']
+    if len(args) != 3 or args[0] not in STUDIOS:
         print(__doc__); sys.exit(1)
-    studio, slug, title = sys.argv[1:]
+    studio, slug, title = args
     root = os.path.join(studio, slug)
     if os.path.exists(root):
         sys.exit(f'{root} already exists; not touching it.')
@@ -49,10 +49,16 @@ def main():
         '.gitignore': 'out/\naudio/gen/*.wav\n*.log\n',
     }
     for k, v in EXTRA.get(studio, {}).items():
-        files[k] = open(os.path.join(SKILL, v)).read() if v.startswith('assets/') else v.format(title=title)
+        files[k] = v.format(title=title)
     for k, v in files.items():
         with open(os.path.join(root, k), 'w') as f:
             f.write(v)
+    if studio == 'motion-graphics':
+        sys.dont_write_bytecode = True
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cinetic'))
+        import starter
+        starter.write(root, vertical='--vertical' in sys.argv)
+        files.update({'design/plan.json': '', 'film/film.py': ''})
     for d in STUDIOS[studio]:
         if not os.listdir(os.path.join(root, d)):
             open(os.path.join(root, d, '.gitkeep'), 'w').close()

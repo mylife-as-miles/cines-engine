@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[5]
 EP = ROOT / "claude-youtube/your-mum-discovers-whatsapp"
 VOICE, TAKE = EP / "audio/vo/voice.flac", EP / "out/teaser_take.mp4"
 FPS, SECONDS, SCREEN = 60, 17.6, (0, 0, 1920, 1080)
-FACE = "/usr/share/fonts/opentype/inter/InterDisplay-Medium.otf"
-HEAVY = "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf"  # kinetic.title refuses bold; lettering.shape takes any weight
+NUNITO = Path(__file__).resolve().parents[1] / "fonts/nunito"  # the channel's typeface
+FACE, HEAVY = str(NUNITO / "Nunito-ExtraBold.ttf"), str(NUNITO / "Nunito-Black.ttf")
 CREAM, INK, TEAL, ORANGE, RED = 0xFFFFF4DF, 0xFF201B22, 0xFF1F6F78, 0xFFFFB14A, 0xFFD8433F
 
 
@@ -41,13 +41,18 @@ def circle(x, y, r):
     return sk.Path().addCircle(x, y, r)
 
 
+def title(text, size, y=540):
+    """One centered line. kinetic.title would do for a medium sans; it refuses a weight like this one, cines.stack does not."""
+    return cines.stack(FACE, [text], size=size, center=(960, y))[0]
+
+
 def center(path):
     b = path.computeTightBounds(); return b.centerX(), b.centerY()
 
 
 # ---- every time comes from the voice -------------------------------------------------------------------------------------------
 
-voice = cines.Voice(EP / "audio/vo/words.json", fps=FPS)
+voice = cines.Voice(EP / "audio/vo/words.json", fps=FPS, audio=VOICE)
 A1 = voice.on(["Your mum", "has", "just", "discovered", "WhatsApp."])
 B0 = ["Your", "phone", "will", "never", "be", "the", "same", "again."]
 B1 = voice.on(B0)
@@ -64,16 +69,16 @@ OUT = voice.on(["you."], after=E4)[0] + 42
 # ---- type, shaped once ---------------------------------------------------------------------------------------------------------
 
 mum = lt.shape(HEAVY, "mum", tracking=-.035).place(610, 960, 500, align=.5, center_ink=True)
-your = kt.title(FACE, "Your", size=104, center=(.5, .185))
-disc = kt.Phrase(kt.title(FACE, "has just discovered WhatsApp.", size=92, center=(.5, .835)), ["has", "just", "discovered", "WhatsApp."])
+your = title("Your", 104, 200)
+disc = kt.Phrase(title("has just discovered WhatsApp.", 92, 902), ["has", "just", "discovered", "WhatsApp."])
 
 RING = (960, 935)
-ring_line = lt.shape(FACE, " ".join(B0), tracking=-.01).place(92, 960, 540, align=.5)  # longer than a straight line may be: it rides a curve
+ring_line = lt.shape(FACE, " ".join(B0)).place(92, 960, 540, align=.5)  # longer than a straight line may be: it rides a curve
 ringing = g.TypeOnPath(ring_line, groups=B0)
 load = rhythm.pressure(rhythm.decode(str(VOICE), rate=48000, stereo=True)[:48000 * 8], (120, 3000), floor_db=-46, top_db=-22)
 theta = np.linspace(-math.pi * .98, -math.pi * .02, 361)
 
-four_line = kt.title(FACE, " ".join(C0), size=112)
+four_line = title(" ".join(C0), 112)
 four = kt.Phrase(four_line, C0)
 o = four_line.select("o", 1)
 outer, inner = sorted(g.outlines(o.path, resolve=True), key=lambda p: -p.computeTightBounds().width())
@@ -83,8 +88,8 @@ becomes_o = g.Morph(circle(OX, OY, R), outer, "extrema")
 hole = o.opening()
 FULL = hole.cover(1920 + 16, 1080 + 16)
 
-stops = kt.title(FACE, "the one that stops your heart", size=100)
-gets = kt.title(FACE, "the one at the end that gets you", size=100)
+stops = title("the one that stops your heart", 100)
+gets = title("the one at the end that gets you", 100)
 parts = kt.Phrase(stops, ["the one that", "stops", "your", "heart"])
 rewrite = g.Rewrite(stops, gets, keep=["the one", "that"])
 heart = stops.select("heart").anchor()
@@ -100,8 +105,8 @@ calm = g.Wipe((1920, 1080), (240 * np.linspace(0, 1, 41) ** 1.6).tolist(), rever
 you = gets.select("o", 1)  # the second o: "you"
 YX, YY = center(max(g.outlines(you.path, resolve=True), key=lambda p: p.computeTightBounds().width()))
 YR = you.path.computeTightBounds().width() / 2
-name = kt.title(FACE, "Your Mum Discovers WhatsApp", size=96, center=(.5, .765))
-show = lt.caption(FACE, "Beyond the Ordinary", size=50, y=.868)
+name = title("Your Mum Discovers WhatsApp", 96, 826)
+show = title("Beyond the Ordinary", 50, 937)
 
 
 def ring(t, r):
@@ -217,7 +222,7 @@ def shot_d(c, f, t, src):
         c.restore()
 
 
-chip = kt.Phrase(lt.caption(FACE, " ".join(D0), size=56, y=.87), D0)
+chip = kt.Phrase(title(" ".join(D0), 56, 940), D0)
 
 
 def shot_e(c, f, t, src):
@@ -312,7 +317,7 @@ def film():
 
 def sound(picture, out):
     sfx = EP / "audio/sfx"
-    bed = cines.under_voice(VOICE, EP / "audio/score/T1.mp3", SECONDS, voice_stop=voice.end("that gets you.", after=E4) / FPS + .25, music_db=-5)
+    bed = cines.under_voice(VOICE, EP / "audio/score/T1.mp3", SECONDS, voice_stop=voice.end("that gets you.", after=E4) / FPS + .3, music_db=-5)
 
     def cue(file, frame, db, action, **k):
         y = st._decode(str(sfx / file), 0, 4)

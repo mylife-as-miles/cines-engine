@@ -2,6 +2,7 @@
 # Cinetic Studio inside cines-engine, behind one command. Run it from the repo root or from a production's folder.
 #
 #   cinetic setup                        install what Cinetic needs (once per container), then prove that it draws and encodes
+#   cinetic new <folder> [--vertical]    put the starter film (design/plan.json, film/film.py) in a folder of any studio
 #   cinetic run film/film.py ...         run a film script; `import cines` and all of Cinetic's modules resolve
 #   cinetic words take.wav words.json [--script "approved text" | --script script.txt]
 #                                        time every spoken word of a voice-over, locally and free
@@ -36,6 +37,7 @@ case "$cmd" in
     tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
     "$py" "$here/check.py" "$tmp"
     ;;
+  new)    exec python3 "$here/starter.py" "$@" ;;
   run)    need; exec "$py" "$@" ;;
   words)  need
     "$py" -c 'import faster_whisper' 2>/dev/null || "$py" -m pip install -q --disable-pip-version-check faster-whisper

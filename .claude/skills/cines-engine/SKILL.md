@@ -58,10 +58,11 @@ For anything the author will judge (looks, a cut, a thumbnail set), get an indep
 
 | Path | Use |
 | --- | --- |
-| `scripts/new_production.py <studio> <slug> "<Title>"` | Start a production folder with README, DECISIONS, the studio's folders and `.gitignore`. |
+| `scripts/new_production.py <studio> <slug> "<Title>" [--vertical]` | Start a production folder with README, DECISIONS, the studio's folders and `.gitignore`. |
 | `scripts/contact_sheet.py video out.jpg [times] [--crop] [--scale]` | Look at a render: evenly spaced or chosen frames, or one crop at full size. |
-| `scripts/cinetic/cinetic setup|run|words|<tool>` | The motion-graphics engine: Cinetic Studio 3.1 with the studio's bridge (`import cines`): type on the voice's words, video inside type, ducked mix, alpha layers, four-core render. |
+| `scripts/cinetic/cinetic setup|new|run|words|<tool>` | The motion-graphics engine: Cinetic Studio 3.1 with the studio's bridge (`import cines`): type on the voice's words, video inside type, ducked mix, alpha layers, four-core render. |
 | `assets/cinetic/` | The starter film and plan that `new_production.py motion-graphics` copies, and `teaser.py`, a finished worked example. |
+| `assets/fonts/nunito/` | The typeface of Beyond the Ordinary as font files (OFL). |
 | `vendor/cinetic-studio/` | Cinetic Studio 3.1.0, unchanged (MIT): its tools and direction guides. |
 | `scripts/canvas_render.js page.html stills|seq …` | Render a graphics page frame by frame (stills to review, `.mov` with alpha or opaque `.mp4`). |
 | `assets/gfx_template.html` + `assets/plan_example.json` | Supers, route bar, captions, product title, end card and notice card, all driven by one JSON plan. |
