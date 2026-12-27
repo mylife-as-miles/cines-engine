@@ -11,6 +11,12 @@ Read before the first render of a session. The cloud container is a 4-core machi
 - Determinism: draw from `t` only; for pages that animate on their own, an init script can replace `requestAnimationFrame`, `performance.now` and `Date.now` with a virtual clock that advances one frame per capture.
 - Screenshots a person will see: `deviceScaleFactor: 2`; ones only you look at: 1.
 
+## Cinetic (Skia on the CPU)
+
+- `scripts/cinetic/cinetic setup` once per container: a Python environment in `~/.cache/cines-engine/cinetic` with Skia, HarfBuzz, OpenCV and Playwright, plus `libEGL`, then a self-test. It takes seconds and needs no browser download or GPU.
+- 1080p60 with four-sample motion blur renders at about 30 frames a second on four cores (17.6 s of film in 41 s, sound included).
+- Python's Playwright must be the version whose Chromium is installed (setup reads it from Node's); a newer one looks for a browser that is not there.
+
 ## Encoding
 
 - Delivery: H.264 High, `-pix_fmt yuv420p`, CRF 14–18 (`-preset slow` for masters), BT.709 tagged (`-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`), AAC 256 k 48 kHz, `-movflags +faststart`.

@@ -1,6 +1,15 @@
-# Motion Graphics: product launches, ads, explainers
+# Motion Graphics: product launches, ads, explainers, kinetic type
 
-Graphics layers designed in code and composited over footage, previs or AI shots, then voiced, scored and mixed. The method comes from the FloWell ad (oil-field flow assurance, 84 s, 2026): the client's Blender previs and storyboard, a new ElevenLabs voice, previs-style supers, a route bar, data cards, an end card and a disclaimer, a Lyria score, delivered subtitled and clean.
+**This studio runs on Cinetic Studio 3.1.** Read `cinetic.md` first: it is how the pictures are made (type on the voice, video inside words, type on paths, rewrites, transitions, the render and the mix). This page is what the studio adds and Cinetic does not know: claims and disclaimers, legibility over footage, frame-exact compositing, repairing upscaled text, delivery.
+
+| The job | Made with |
+| --- | --- |
+| A film that is all graphics: launch, brand film, kinetic type, explainer, teaser | A Cinetic film script (`film/film.py`, scaffolded) |
+| Moving titles, supers and kinetic lines over footage, previs or AI shots | The same draw functions as an alpha layer (`cines.layer`, `cinetic.md` §6), composited by §5 |
+| Standing furniture over a long cut: route bar, captions, data cards, notice cards | `assets/gfx_template.html` + `scripts/canvas_render.js` (§4), or redrawn in Cinetic when it has to move |
+| An existing Remotion project, or a job that is mostly drawn product interface | Cinetic's Remotion kit (`cinetic.md` §10) |
+
+The compositing half of this page comes from the FloWell ad (oil-field flow assurance, 84 s, 2026): the client's Blender previs and storyboard, a new ElevenLabs voice, previs-style supers, a route bar, data cards, an end card and a disclaimer, a Lyria score, delivered subtitled and clean.
 
 Contents: 1 Inputs · 2 The plan · 3 Voice first · 4 Graphics pages · 5 Compositing · 6 Music and mix · 7 Claims and disclaimers · 8 Legibility · 9 Upscaling and the text repair · 10 Delivery · 11 Design rules
 
@@ -10,7 +19,7 @@ The footage or previs (with its frame rate and exact length), the storyboard, th
 
 ## 2. The plan: one source of truth
 
-Every timing and every word lives in one JSON plan (`design/plan.json`), read by the graphics pages (`--plan`) and the mix script, so a change of copy or timing is made once:
+Every timing and every word lives in one JSON plan (`design/plan.json`), so a change of copy or timing is made once. The scaffold's plan drives the Cinetic film (`fps`, `seconds`, `look`, `voice`, `music`, `cues`, `lines`; its keys are described at the top of `film/film.py`). A job with standing furniture adds the keys that the graphics pages and the mix script read (`--plan`; the full set is `assets/plan_example.json`):
 
 ```json
 { "fps": 24, "total": 84.375,
@@ -27,14 +36,14 @@ Approved copy (claims, numbers, disclaimers) is also kept verbatim in `design/CO
 
 1. Write the script to the picture's beats; read it aloud against the cut for length.
 2. Voice it per line (ElevenLabs, `sound.md`; audition two or three voices with the client's brief, keep the one chosen in `DECISIONS.md`). Generate two or three takes of hard lines and rank them (earshot, or by ear).
-3. Measure each take's speech span (RMS above 10 % of peak, 10 ms frames) and place it on the timeline; captions take their in and out from the speech, not from the line's slot.
-4. Graphics enter and leave around the voice: a super lands with the noun it names, a number lands as it is said.
+3. Time every word of the chosen takes: `cinetic words take.wav words.json --script script.txt` (local, free; it also reports where the voice left the script). ElevenLabs' with-timestamps JSON works as it is. Captions take their in and out from the speech, not from the line's slot.
+4. Graphics enter and leave around the voice, from `cines.Voice(...).on([...])` and never from typed numbers: a super lands with the noun it names, a number lands as it is said.
 
 If the original has a voice to replace, separate it first (Demucs `htdemucs`, two stems) and keep the accompaniment as an effects bed.
 
-## 4. Graphics pages
+## 4. Graphics pages, for the standing furniture
 
-Copy `assets/gfx_template.html` into `gfx/`, set the palette and typefaces from the brand, and add modes as needed. Each mode draws one frame at time `t` on a transparent 1920×1080 canvas (`window.draw(mode, t)`), all text from `PLAN`. Render with `scripts/canvas_render.js`:
+Supers, route bar, captions, product title, end card and notice card that must simply be right and legible for minutes at a time are already drawn in one template. Copy `assets/gfx_template.html` into `gfx/`, set the palette and typefaces from the brand, and add modes as needed. Each mode draws one frame at time `t` on a transparent 1920×1080 canvas (`window.draw(mode, t)`), all text from `PLAN`. Render with `scripts/canvas_render.js`:
 
 ```sh
 S=.claude/skills/cines-engine/scripts
@@ -65,7 +74,7 @@ Inserting a card: build the base as `concat` of footage segments and card clips 
 
 - Score: one Lyria 3.5 piece shaped to the edit (a low problem, a lift where the product enters, the peak on the proof, thinning before the end card, a resolve), about 89 s per piece (`sound.md`). Or Stable Audio for beds and stingers.
 - Keep the original's effects bed 9 dB down where it carries real effects (whooshes, gurgles, keys) and fade it out where the score takes over.
-- Duck the music under the voice only where they compete: target music 12 dB under the voice's one-second level, at most 10 dB of ducking, 60 ms attack, 450 ms release, measured at 1 ms control rate (a numpy loop; see `sound.md`).
+- Duck the music under the voice only where they compete: target music 12 dB under the voice's one-second level, at most 10 dB of ducking, 60 ms attack, 450 ms release, measured at 1 ms control rate (`cines.under_voice` does exactly this; see `sound.md`).
 - Loudness: −14 LUFS integrated for web and social, −16 for presentations played in rooms, true peak −1 dBTP (`loudnorm` two-pass).
 
 ## 7. Claims and disclaimers
@@ -77,7 +86,7 @@ Inserting a card: build the base as `concat` of footage segments and card clips 
 
 ## 8. Legibility
 
-At 1920×1080, as finally delivered (phones included): captions at least 48–50 px on a 0.7-opacity box, two balanced rows at most, bottom centre, 40 px above the edge; supers 40 px (secondary 34 px) in chips; data labels no smaller than 26 px; small print 25–27 px held long enough to read twice. Keep text inside the title-safe area (5 % in from each edge). When elements can collide (a long super and a route bar on the same frame), wrap the super to a maximum width rather than shrinking anything. Check every card that has small print against the caption that plays over it: a bigger caption box can cover a disclaimer line (move the card's text up).
+At 1920×1080, as finally delivered (phones included; for 1080×1920 the safe zones and sizes are in `claude-youtube.md` §4 and `cinetic.md` §11): captions at least 48–50 px on a 0.7-opacity box, two balanced rows at most, bottom centre, 40 px above the edge; supers 40 px (secondary 34 px) in chips; data labels no smaller than 26 px; small print 25–27 px held long enough to read twice. Keep text inside the title-safe area (5 % in from each edge). When elements can collide (a long super and a route bar on the same frame), wrap the super to a maximum width rather than shrinking anything. Check every card that has small print against the caption that plays over it: a bigger caption box can cover a disclaimer line (move the card's text up).
 
 ## 9. Upscaling, and repairing text an upscaler damaged
 
@@ -94,10 +103,12 @@ Deliver `_subtitled.mp4` and `_clean.mp4` (plus `.srt` if wanted), H.264 High, y
 
 ## 11. Design rules
 
-- **Motion**: entrances ease out (`cubic-bezier(.2,.8,.2,1)` or cubic out), moves ease in-out (`cubic-bezier(.65,0,.35,1)`), exits ease in and run faster than entrances; no elastic or bounce unless the brand is playful; never scale from zero; no overshoot on type. Durations: micro 120–200 ms, state changes 180–260 ms, small transitions 220–320 ms, a section entering 400–800 ms, hero sequences 800–1600 ms with beats inside; stagger 40–90 ms between list items, 0.2–0.3 s between a primary and a secondary element. Elements arrive 0.05–0.15 s before the word that names them.
+Cinetic's guides say how to invent and time a movement; these are the studio's limits around it. Where they differ, the table in `cinetic.md` §8 decides.
+
+- **Motion**: entrances ease out (`cubic-bezier(.2,.8,.2,1)` or cubic out), moves ease in-out (`cubic-bezier(.65,0,.35,1)`), exits ease in and run faster than entrances; no elastic or bounce unless the brand is playful; never scale from zero; no overshoot on type that is being read (a ball, a stamp or a playful brand may bounce). Durations: micro 120–200 ms, state changes 180–260 ms, small transitions 220–320 ms, a section entering 400–800 ms, hero sequences 800–1600 ms with beats inside; stagger 40–90 ms between list items, 0.2–0.3 s between a primary and a secondary element. Elements arrive 0.05–0.15 s before the word that names them.
 - **Timing of a scene or a whole short piece**: the first 0.3 s is already a composed picture; the main beat lands by about 40 % of the length, a second beat by about 70 %, a composed poster by about 85 %, held with visible life to the end — never a frozen last second and a half, never a slideshow of states (connect beats with one continuous move).
 - **What separates good from very good** (MengTo's "7 → 8" list): a dead ending is the biggest fault; then a timid final frame, words too small, a slideshow of states, no stated point, stock imagery (particle globes, nebulas, orbiting icons), slow openings, clipping and collisions, late copy swaps.
-- **Type**: one sans for words, one mono (tracked, uppercase, accent colour) for labels and headers; big white numbers for proof; a highlight ring is a 1.5 px outline with 4–6 px of even clearance, never a band.
+- **Type** (when the brand sets nothing): one sans for words, one mono (tracked, uppercase, accent colour) for labels and headers; big white numbers for proof; a highlight ring is a 1.5 px outline with 4–6 px of even clearance, never a band.
 - **Colour**: one accent, used for bars, the current stop and key numbers; boxes dark and translucent so footage reads through. Keep the look as a block of variables (ground, ink, accent, type, radius, motion style) so a second look differs in composition, not only colour.
 - **The removal test**: name each element, say its job, remove it in your head; if the message survives, delete it. Never invent customers, metrics, testimonials or product screens; real words in any interface you draw.
 - **Restraint**: one idea per card, one focal point at a time; the footage is the hero.

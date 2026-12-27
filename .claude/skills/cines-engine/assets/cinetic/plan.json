@@ -1,0 +1,20 @@
+{
+  "frame": [1920, 1080],
+  "fps": 60,
+  "seconds": 6,
+  "look": {
+    "face": "/usr/share/fonts/opentype/inter/InterDisplay-Medium.otf",
+    "size": 104,
+    "ground": "#14171C",
+    "ink": "#F5F1E8",
+    "accent": "#FFB14A"
+  },
+  "voice": null,
+  "music": null,
+  "footage": {},
+  "cues": [],
+  "lines": {
+    "first": {"rows": [["This is where", "your first line", "lands."]], "at": [0.3, 0.9, 1.5]},
+    "end": {"rows": [["Now replace it."]], "at": [3.4]}
+  }
+}

@@ -42,7 +42,7 @@
 - **Colour and type:**
   - flat fills with one shadow tone per material;
   - a warm orange palette with teal accents;
-  - Nunito for all text.
+  - Nunito for all text (`assets/fonts/nunito/` for Cinetic and other tools that need the font file; the episodes carry it inside their kits).
 - **Figures:** big round heads with dot-and-curve faces. They're posable rigs, so poses, walks, blinks and lip movement are numbers.
 - **Places:** a lived-in world: the family living room, the office, the bedroom at night, a street, a kiosk or a little shop, a church hall, a party hall.
 - **Graphics:** screens and cards (phones, update windows, tracking cards, stage meters, bills) that read on a phone.
