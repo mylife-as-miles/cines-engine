@@ -2,6 +2,8 @@
 
 The production method of *One Too Many*, *Autopilot* and *Long Distance*, written from their files so the next film can start where they ended. Read §7 first if you are starting a film; read §1–6 for how and why. Sound has its own shared reference (`sound.md`); this file keeps the film-specific parts.
 
+Before building a scene, use [the pencil storyboard workflow](storyboards.md) to check where the audience looks and which beat earns a cut. Keep the same shot IDs in the film clock. Two drawings of one gesture still share one shot interval.
+
 Contents: 1 Phases and documents · 2 Engine · 3 Tools · 4 Sound in the films · 5 Subtitles, titles, thumbnails, cuts, player · 6 QA and lessons · 7 Start a new film · 8 Craft from outside
 
 How *One Too Many* (`claude-film/one-too-many/`, 14:54, 12 sequences, 249 dialogue lines) *Autopilot* (`claude-film/autopilot/`, 11:27 director's cut + 10:26 YouTube cut, 12 sequences, 52 lines) and *Long Distance* (`claude-film/long-distance/`, 8:37, 11 sequences, 27 lines; §6 has what it added) were made entirely in code: HTML/Canvas 2D style frames, a deterministic JS film engine, Playwright frame capture piped to ffmpeg, generated or recorded sound, TTS voice-over, a Lyria score, an offline mix, a one-page web player, cuts and thumbnails. All paths are from the repo root (`/home/user/cines-engine`). Commands run from the film folder (`cd claude-film/<film>`). "(inferred)" marks things not stated in the files.

@@ -1,0 +1,39 @@
+{
+  "title": "NIGHT WATCH",
+  "fps": 24,
+  "frames": 288,
+  "shots": [
+    {
+      "id": "01", "in": 0, "out": 48,
+      "action": "The lighthouse stands dark above the breakers.",
+      "lens": "24 mm", "framing": "Extreme wide", "camera": "Locked",
+      "sound": "Gale and surf."
+    },
+    {
+      "id": "02", "in": 48, "out": 144,
+      "action": "The keeper looks out to sea. Lightning reveals a boat heeling in the trough.",
+      "lens": "50 mm", "framing": "Profile to view through glass", "camera": "Pan right",
+      "sound": "A distant horn. Thunder follows the flash.",
+      "dialogue": [["KEEPER", "There you are."]]
+    },
+    {
+      "id": "03", "in": 144, "out": 168,
+      "action": "His hand reaches for the light switch.",
+      "lens": "65 mm", "framing": "Insert", "camera": "Locked",
+      "sound": "Sleeve brushes the wall."
+    },
+    {
+      "id": "04", "in": 168, "out": 216,
+      "action": "His fingers close around the knob. He pulls the lever down.",
+      "lens": "85 mm", "framing": "Tight insert", "camera": "Locked",
+      "sound": "Relay clicks.",
+      "dialogue": [["KEEPER", "Come on."]]
+    },
+    {
+      "id": "05", "in": 216, "out": 288,
+      "action": "The beam catches the boat.",
+      "lens": "24 mm", "framing": "Extreme wide", "camera": "Match 01",
+      "sound": "The horn answers."
+    }
+  ]
+}

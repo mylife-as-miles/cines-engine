@@ -1,0 +1,13 @@
+[
+  {
+    "name": "First light",
+    "panels": [
+      {"shot": "01", "beat": "Dark lantern on the left. Leave open water on the right."},
+      {"shot": "02", "beat": "Profile, eyes right. A window bar frames the look.", "arrows": [[478, 160, 638, 190]]},
+      {"shot": "02", "beat": "Carry the bar to the left. The flash silhouettes the listing boat."},
+      {"shot": "03", "beat": "Open fingers just short of the knob.", "arrows": [[315, 46, 457, 60]]},
+      {"shot": "04", "beat": "Knuckles overlap the knob below the pivot.", "arrows": [[684, 100, 684, 295]]},
+      {"shot": "05", "beat": "Return to the opening composition. The cone of light now connects tower and hull."}
+    ]
+  }
+]

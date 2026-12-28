@@ -5,6 +5,7 @@ This skill adapts ideas from the projects below (summarised and rewritten in thi
 - `scripts/blender/camrig/` — from **anyshot** (https://github.com/apekshik/anyshot), Copyright (c) 2026 Apekshik Panigrahi, MIT. Full licence in `scripts/blender/camrig/LICENSE`; changes listed in `scripts/blender/camrig/NOTICE.md`.
 - `vendor/cinetic-studio/` — **Cinetic Studio 3.1.0** (https://github.com/Leonxlnx/cinetic), Copyright (c) 2026 Leonxlnx, MIT, unchanged. Full licence in `vendor/cinetic-studio/LICENSE.txt`. The bridge in `scripts/cinetic/` and the films in `assets/cinetic/` are this repo's own.
 - `assets/fonts/nunito/` — **Nunito** ExtraBold and Black, Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1, in `assets/fonts/nunito/OFL.txt`; files from the npm package `@expo-google-fonts/nunito` 0.4.2, unchanged.
+- `assets/fonts/caveat/` — **Caveat** Bold, Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat). Unchanged TrueType font for storyboard lettering, distributed under the SIL Open Font License 1.1 in `assets/fonts/caveat/OFL.txt`.
 
 Projects whose techniques are summarised (no code copied), all under the MIT licence:
 

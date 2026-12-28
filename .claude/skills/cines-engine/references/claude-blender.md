@@ -2,6 +2,8 @@
 
 Claude writes Python that builds the scene, the characters' motion, the cameras and the lights, renders headless, grades in ffmpeg, then cuts, scores and mixes like every other production. The rule that makes it work: **everything is a script; the `.blend` is a build output.** A scene can be rebuilt from `scenes/*.py` at any time, so every fix is a code change and every render is reproducible.
 
+For [traditional pencil storyboards](storyboards.md), stage the poses and eyelines before building the set. Carry the approved screen direction, camera height, framing and lens into the Blender camera plan. The board shot table and the camera rig use different input formats.
+
 Contents: 1 Setup · 2 Workflow · 3 Scene brief and dials · 4 Building scenes · 5 Animation · 6 Cameras (camrig) · 7 Lighting and atmosphere · 8 Rendering on CPU · 9 Grade · 10 Review · 11 Gotchas · 12 Layout
 
 ## 1. Setup in this container

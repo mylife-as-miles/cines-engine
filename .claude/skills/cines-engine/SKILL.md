@@ -1,6 +1,6 @@
 ---
 name: cines-engine
-description: Production handbook for the cines-engine studios — films, trailers and videos made with Claude. Use it for any video job in this repo or for Osita Miles, even if "skill" or "cines-engine" is never said. Motion Graphics, powered by Cinetic Studio: use it whenever the author says "cinetic", "cinectic" or "motion graphics", or wants kinetic type, animated text, video inside a word, text on a path, words synced to a voice-over, a product launch, ad, promo or explainer with supers, captions, data cards or disclaimers. Also an animated short made in code (Claude Film, like One Too Many); a trailer, opening, credits or in-engine film for a game (Claude Game, like Crownfall); a YouTube video, Short, thumbnail or captions (Claude YouTube), including the author's channel Beyond the Ordinary (narrated POV cartoon explainers with the teal-hoodie hero); a film made with Seedance, Kling or other video models, with reference sheets, prompts and shot lists (AI Film); animation made by driving Blender with Python (Claude Blender). Also reference research, sound work (voice-over, score, Stable Audio, earshot, mixing to LUFS) and fixing, re-cutting, upscaling or re-titling a finished video.
+description: Production handbook for the cines-engine studios. Use for any video job here or for Osita Miles, including storyboards, story boards, traditional pencil boards, shot lists and previs. Use Motion Graphics (Cinetic Studio) for "cinetic", "cinectic", motion graphics, kinetic type, animated text, video in a word, text on a path, words synced to voice-over, product launches, ads, promos, explainers, supers, captions, data cards or disclaimers. Also Claude Film (animated shorts in code like One Too Many), Claude Game (trailers, openings, credits, in-engine films like Crownfall), Claude YouTube (videos, Shorts, thumbnails, captions and Beyond the Ordinary narrated POV cartoon explainers with the teal-hoodie hero), AI Film (Seedance, Kling, other video models, reference sheets, prompts) and Claude Blender (Python animation). Covers research, voice-over, score, Stable Audio, earshot, LUFS, fixes, recuts, upscaling and re-titling.
 ---
 
 # cines-engine studios
@@ -19,6 +19,8 @@ Six studios, one way of working. Every production is a folder `<studio>/<slug>/`
 | Film made with video generation models (Seedance, MAGI-2, Kling, …; live action or 2D cel): treatment → references → approval package → takes → free fixes → edit | `ai-film/` | `references/ai-film.md`, then the closest case file: `ai-film-weight-of-heaven.md` (live-action epic), `ai-film-twelve.md` (a challenge film, mixed models, score in code), `ai-film-d-word.md` (2D cel from video takes) |
 | Animation made by Claude driving Blender (bpy scenes, cameras, lights, renders) | `claude-blender/` | `references/claude-blender.md` |
 
+**Storyboards belong to all six studios.** For a storyboard, read [Traditional pencil storyboards](references/storyboards.md) first, then the relevant studio reference. Unless the author gives another look, draw original pencil panels directly, with no ImageGen. Keep the approved script, shot order and clock. Use six pictures per full sheet, small IDs, selective arrows and handwritten-style dialogue. Keep every original line and all detailed notes in the shot table. A request for boards ends at the boards.
+
 Always also read `references/sound.md` when the job has any audio (it almost always does), and `references/environment.md` before the first render in a session (headless browser, GPU-less WebGL, memory, disk and size limits). `references/research.md` is how to look things up (built-in web search first, then Agent Reach for YouTube, Reddit, GitHub, X and clean page reading) without leaking private details, and how to study films: StillsLab galleries, the FrameThrower connector (film, animation and commercials libraries) and the composition lists. `references/external.md` summarises the outside skill libraries this handbook learned from, with pointers for deeper techniques (three.js graphics, Blender, cinematic camera language, motion design).
 
 Cinetic serves every studio: a title in a Claude Film, a YouTube hook, a trailer's credits or an end card on an AI Film is drawn with it too (`references/cinetic.md` §6), inside that production's own folder. If the author says "use cinetic" about any job, use it there.
@@ -29,7 +31,7 @@ A job can span studios: a game trailer for YouTube is Claude Game for the pictur
 
 1. **Brief and decisions first.** Restate the brief in a few lines: what, for whom, length, aspect, deliverables, deadline. Ask only what you cannot reasonably decide. Record every choice the author settles in `design/DECISIONS.md` (a two-column table: Decision | Choice, with the reason) — it is the memory of the production, and later sessions will read it before changing anything.
 2. **Start the branch and the folder.** Every production lives on its own branch, named after its slug, from `main` (`git checkout -b <slug> origin/main`), and stays there until the author signs it off. Then `python3 .claude/skills/cines-engine/scripts/new_production.py <studio> <slug> "<Title>"` (README, DECISIONS, the studio's folders, an `.gitignore` for `out/` and generated audio).
-3. **Look before building.** Draw style frames, keyframes, a board or test stills and let the author choose between two or three looks before any long render. Cheap pictures settle taste; long renders do not.
+3. **Look before building.** Draw style frames, keyframes, a board or test stills and let the author choose between two or three looks before any long render. Cheap pictures settle taste; long renders do not. When the look is settled, go straight to the first sequence. Check it without dialogue before drawing the rest (`references/storyboards.md`).
 4. **Build in code, deterministically.** Every frame should be reproducible from source: time is a parameter, not the wall clock; random numbers are seeded; assets have paths in the repo or a documented location.
 5. **Look at your work.** Before sending anything, look at it: `scripts/contact_sheet.py` on the render (whole film, and crops of the smallest text at full size), listen to the mix's hardest moments, check frame count and duration with `ffprobe`. Report what you checked; never claim a full watch you did not do.
 6. **Sound is half the film.** Voice, score, effects, room tone, mix and loudness — `references/sound.md`.
@@ -38,6 +40,7 @@ A job can span studios: a game trailer for YouTube is Claude Game for the pictur
 
 ## Principles the productions taught
 
+- **Count the cuts and the drawings separately.** When a movement needs a beginning and an end, draw both under one shot ID. The three-minute pencil board used 72 panels for 56 shots and kept all 4,320 frames at 24 fps.
 - **The author's taste decides; offer real alternatives.** Three looks drawn as the same three moments (Autopilot's `frames/BOARD_looks.jpg`) beat a description of three looks. When the author picks, write it down and keep to it.
 - **Restraint carries emotion.** Autopilot never shows the inside of the car at the end; a line that names the film's idea right after the human consequence was cut. Prefer what the audience discovers to what it is told.
 - **Text is part of the picture.** Subtitles name their speaker ("Emily: …"); captions stay legible on a phone (`motion-graphics.md` §8); a bigger caption can cover a disclaimer — check every card.
@@ -59,6 +62,9 @@ For anything the author will judge (looks, a cut, a thumbnail set), get an indep
 | Path | Use |
 | --- | --- |
 | `scripts/new_production.py <studio> <slug> "<Title>" [--vertical]` | Start a production folder with README, DECISIONS, the studio's folders and `.gitignore`. |
+| [Traditional pencil storyboards](references/storyboards.md) and [the Night Watch example](examples/pencil/) | Break a locked script into drawings, stage the action and check continuity. |
+| `scripts/storyboard_pen.py` and `scripts/storyboard.py` | Draw original paths or supply clean pencil PNGs. Check coverage and timing. Export a six-up PDF, sheets, panels and the shot CSV. |
+| `assets/fonts/caveat/` | Caveat Bold for handwritten-style lettering (OFL). |
 | `scripts/contact_sheet.py video out.jpg [times] [--crop] [--scale]` | Look at a render: evenly spaced or chosen frames, or one crop at full size. |
 | `scripts/cinetic/cinetic setup|new|run|words|<tool>` | The motion-graphics engine: Cinetic Studio 3.1 with the studio's bridge (`import cines`): type on the voice's words, video inside type, ducked mix, alpha layers, four-core render. |
 | `assets/cinetic/` | The starter film and plan that `new_production.py motion-graphics` copies, and `teaser.py`, a finished worked example. |
