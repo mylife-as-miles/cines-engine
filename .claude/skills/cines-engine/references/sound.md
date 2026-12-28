@@ -4,6 +4,8 @@ Every studio's soundtrack is built the same way: name every sound on the film's 
 
 Contents: 1 Tool setup · 2 Plan sounds on the clock · 3 Effects: Stable Audio · 4 earshot · 5 Other sources · 6 Voice · 7 Score · 8 Mix and loudness · 9 QA · 10 Credits and licences · 11 Lessons · 12 Score and sound made in code · 13 Sound for AI films
 
+For [pencil animatics](animatics.md), keep the cue sheet, source takes and stems. Test absolute silence after AAC encoding.
+
 ## 1. Tool setup (a fresh container has none of this)
 
 Keep tools outside the repo, at these paths (the films' tools default to them; env vars override):

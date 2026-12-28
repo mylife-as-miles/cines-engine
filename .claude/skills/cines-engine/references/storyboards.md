@@ -99,6 +99,8 @@ If you drew on paper or a tablet, supply clean 2:1 grayscale PNGs named `01.png`
 - Dialogue defaults to the last panel of its shot. Use `"lines": 1` to put the next whole cue on an earlier drawing. The exporter never rewrites the words. If lines compete with the picture, distribute whole cues across existing beats or use `--picture-only`. This removes dialogue from the sheets and keeps it all in `shots.csv`. For another script or alphabet, pass a local TrueType font with the right glyphs via `--font`.
 - For a scripted blackout set `"kind": "black"` on the shot. It keeps its duration and needs no drawing. For `"kind": "title"`, supply the exact plate or draw it with `p.path` and `p.text`. Both skip paper texture.
 
+For a timed film from these panels, continue with [Pencil animatics](animatics.md). Keep the original shot clock and clean artwork.
+
 ## 6. Review and deliver
 
 Render into a fresh output directory for every revision. For a production with its own artist, run from the repository root with `P` set to the production folder.
