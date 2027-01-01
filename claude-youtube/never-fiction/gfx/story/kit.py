@@ -98,7 +98,7 @@ def say(c, line, x, y, t, times, col=PAPER, align=0.0, rise=.22, gone=None, keyc
     """A line whose words come as they are spoken: times = one start per word (or one number for all, 45 ms apart). gone: when it leaves."""
     x -= line.w * align; n = len(line.words); times = times if isinstance(times, (list, tuple)) else [times + .045 * i for i in range(n)]
     for i, (p, a, b) in enumerate(line.words):
-        u = out(times[i] - .07, .34, t); v = 1 - (into(gone + .02 * i, .22, t) if gone is not None else 0)
+        u = out(times[i] - .07, .34, t); v = 1 - (into(gone + min(.012 * i, .05), .17, t) if gone is not None else 0)
         if u <= 0 or v <= 0: continue
         q = skia.Path(p); dy = (1 - u) * line.size * rise - (1 - v) * line.size * .18; q.offset(x, y + dy); al = min(1, u * 1.5) * v; bl = (1 - u) * line.size * .05 + (1 - v) * line.size * .05
         if shade: c.drawPath(q, ink((0, 0, 0), al * shade, line.size * .16))

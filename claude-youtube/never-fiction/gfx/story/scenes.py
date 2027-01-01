@@ -24,6 +24,7 @@ def talk(c, t, pages, x, y, align=0.0, lead=1.18):
     """Pages of spoken words. A page: (lines, times, gone). A line: (text, 'r' running | 'k' key | size, colour). Times: one for every word of the page, in order.
     The lines of a page stand where they will end from the start: nothing jumps when the next word comes."""
     for lines, times, gone in pages:
+        if gone < 900: gone = max(times[-1] + .28, gone - .21)          # the old words are gone when the next one is said
         if t < times[0] - .1 or t > gone + .45: continue
         L = []
         for text, how, *col in lines:
@@ -116,15 +117,15 @@ def maria(c, t):
 @scene(17.2)
 def attacked(c, t):
     """2.25, 2.26  The same minute from two cameras: two cards in one space, and the camera goes between them."""
-    a = 40.98; near_, wide_ = at(footage(BODY, a, 57.95, (608, 650, 0, 418)), min(t, 13.6)), at(footage(BODY, a, 57.95, (542, 340, 0, 2)), t); v = vo("2.25", BODY, a, 57.95)
+    a = 40.98; near_, wide_ = at(footage(BODY, a, 57.95, (608, 650, 0, 418)), min(max(t, .42), 13.6)), at(footage(BODY, a, 57.95, (542, 340, 0, 2)), max(t, .42)); v = vo("2.25", BODY, a, 57.95)
     k = keys(t, (0, (960, 540, 1.0, -4)), (5.6, (1000, 540, 1.05, -1)), (6.9, (1010, 500, 1.02, 3)), (11.0, (980, 540, 1.04, 4)), (13.4, (960, 540, 1.04, 1)), (17.2, (1000, 540, 1.09, 3))); cam = Cam(k[0], k[1], 0, k[2], k[3], .8, focus=0, lens=.0)
     ground(c, cam, "night", [(near_, 430, 560, 1100, .85), (wide_, 1420, 300, 900, .5)], t); A, B = Card(800, 855, (430, 560, 0), (0, 9, 0)), Card(860, 540, (1400, 300, 60), (0, -8, 0))
     g = smooth(13.3, 14.4, t); A2, B2 = Card(800, 855, (mix(430, 330, g), 560, mix(0, 190, g)), (0, 9, 0)), Card(860, 540, (mix(1400, 1180, g), mix(300, 350, g), mix(60, -240, g)), (0, mix(-8, -3, g), 0))
-    th = spline([(-400, 960, 60), A.spot(.6, .98), (1000, 930, -30), (1500, 920, -10), (2500, 900, 40)]); thread(c, cam, carry(th, v, t, 62, 2300, 26, .30, 1, .05), floor=40, col=turned(t, (8.25, 8.85), (15.98, 17.2)))
+    th = spline([(-400, 960, 60), A.spot(.6, .98), (1000, 930, -30), (1500, 920, -10), (2500, 900, 40)]); thread(c, cam, carry(th, v, t, 48, 2300, 26, .30, 1, .05), floor=40, col=turned(t, (8.25, 8.85), (15.98, 17.2)))
     A2.put(c, cam, picture(image(near_), 800, 855, dim=.35 * g)); B2.put(c, cam, picture(image(wide_), 860, 540, dim=.42 * (1 - g) * smooth(8.6, 9.4, t)))
     p = [([("What's gone on?", 104)], [.45, .66, .84], 1.72), ([("Have you been", "r"), ("attacked?", 120)], [1.8, 1.9, 2.05, 2.24], 2.74), ([("Have you been somewhere", "r"), ("to meet someone", "r"), ("and something's gone on", "r"), ("and then you've ended up injured?", "r")], [2.8, 2.9, 3.0, 3.16, 3.7, 4.0, 4.25, 4.5, 4.75, 5.1, 5.38, 5.5, 5.95, 6.1, 6.3, 6.5, 6.8], 7.9),
          ([("No.", 150, COLD)], [8.32], 8.84), ([("Because I'll be honest with you,", "r"), ("your story doesn't", 92), ("quite check out.", 92, GOLD)], [8.95, 9.5, 10.0, 10.1, 10.34, 10.52, 10.7, 10.88, 11.1, 11.4, 11.68, 12.1], 13.7)]
-    talk(c, t, p, 960, 650); talk(c, t, [([("So where did it actually happen?", "r")], [14.35, 14.6, 14.78, 14.95, 15.1, 15.45], 9e9), ([("I said I don't know.", 104, COLD)], [16.05, 16.2, 16.32, 16.45, 16.7], 9e9)][:1], 960, 742)
+    talk(c, t, p, 960, 622); talk(c, t, [([("So where did it actually happen?", "r")], [14.35, 14.6, 14.78, 14.95, 15.1, 15.45], 9e9), ([("I said I don't know.", 104, COLD)], [16.05, 16.2, 16.32, 16.45, 16.7], 9e9)][:1], 960, 742)
     if t > 15.9: talk(c, t, [([("I said I don't know.", 104, COLD)], [16.05, 16.2, 16.32, 16.45, 16.7], 9e9)], 960, 812)
 
 
