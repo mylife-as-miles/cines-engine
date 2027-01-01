@@ -1,0 +1,14 @@
+out/
+audio/gen/
+audio/vo/scratch/
+audio/score/*.flac
+audio/sfx/**/*.flac
+archive/media/
+*.log
+__pycache__/
+*.blend
+*.blend1
+*.glb
+*.wav
+*.mp3
+*.mp4
