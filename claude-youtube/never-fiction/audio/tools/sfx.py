@@ -34,11 +34,14 @@ def plan(ids, source=None):
     return [s for s in json.load(open(PLAN, encoding="utf8"))["sounds"] if (not ids or s["id"] in ids) and source in (None, s["source"])]
 
 
-def raw_path(s):
+def raw_path(s, kind=None):
+    """Where the raw sound of a plan entry lies. An entry that has both a Stable Audio prompt and a maker ("make") uses the take if
+    it is there, unless it says "use": "made"."""
+    take, own = os.path.join(RAW, f"{s['id']}_{s.get('seed')}.wav"), os.path.join(RAW, f"{s['id']}_made.wav")
     if s["source"] == "sa":
-        return os.path.join(RAW, f"{s['id']}_{s['seed']}.wav")
+        return own if kind == "made" or ("make" in s and kind != "sa" and (s.get("use") == "made" or not os.path.exists(take))) else take
     if s["source"] == "made":
-        return os.path.join(RAW, f"{s['id']}_made.wav")
+        return own
     name, k = s["take"].split()
     hits = sorted(glob.glob(os.path.join(TAKES, name.replace("/", "_") + "_*.wav")))
     return hits[int(k) - 1] if len(hits) >= int(k) else os.path.join(TAKES, name.replace("/", "_") + ".wav")
@@ -48,7 +51,7 @@ def gen(ids):
     os.makedirs(RAW, exist_ok=True)
     done = 0
     for s in plan(ids, "sa"):
-        out = raw_path(s)
+        out = raw_path(s, "sa")
         if os.path.exists(out) and os.path.getsize(out) > 1000:
             continue
         tmp, t0 = out + ".part.wav", time.time()
@@ -82,11 +85,13 @@ def made(ids):
     import engine as E
     import made as D
     import numpy as np
-    for s in plan(ids, "made"):
+    for s in plan(ids):
+        if "make" not in s:
+            continue
         r = np.random.default_rng([1601, *s["id"].encode()])
         fn = getattr(D, s["make"])
         x = fn(r, takes=TAKES) if s["make"] == "cutlery_far" else fn(r)
-        E.write(raw_path(s), D.norm(x) * 0.5)
+        E.write(raw_path(s, "made"), D.norm(x) * 0.5)
         print(f"{s['id']}: {len(x) / E.SR:.2f} s", flush=True)
 
 
@@ -120,6 +125,7 @@ def finish(ids):
             print(f"{s['id']}: nothing made yet")
             continue
         x = E.read(src, "aresample=48000:resampler=soxr").astype(np.float64)
+        x -= x.mean(0)
         if np.abs(x).max() < 10 ** (-70 / 20):
             print(f"{s['id']}: almost silent, not used")
             continue
@@ -129,12 +135,12 @@ def finish(ids):
                 if f:
                     x = sg.sosfiltfilt(sg.butter(2, f, kind, fs=E.SR, output="sos"), x, axis=0)
         if s["kind"] == "bed":
-            if s["source"] == "sa":                                       # a take often swells in; then the end is laid over the beginning
+            if not src.endswith("_made.wav"):                             # a take often swells in; then the end is laid over the beginning
                 x = x[int(0.3 * E.SR):]
                 k = int(SEAM * E.SR)
                 u = np.linspace(0, np.pi / 2, k)[:, None]
                 x = np.concatenate([x[:k] * np.sin(u) + x[-k:] * np.cos(u), x[k:-k]])
-            if "steady" in s:
+            if "steady" in s and not src.endswith("_made.wav"):
                 x = steady(x, s["steady"])
             x = x * 10 ** ((BED_LUFS - E.lufs(x)[0]) / 20)
             x *= min(1.0, 10 ** ((-3.0 - E.true_peak(x)) / 20))
@@ -154,7 +160,7 @@ def finish(ids):
         E.write(os.path.join(OUT, s["id"] + ".flac"), x)
         mom = E.lufs(x)[1]
         pk = int(np.argmax(np.abs(x).max(1)))
-        rep[s["id"]] = dict(kind=s["kind"], seconds=round(len(x) / E.SR, 2), lufs=round(E.lufs(x)[0], 1), loudest=round(float(mom.max()), 1),
+        rep[s["id"]] = dict(kind=s["kind"], made_of=os.path.basename(src), seconds=round(len(x) / E.SR, 2), lufs=round(E.lufs(x)[0], 1), loudest=round(float(mom.max()), 1),
                             quietest=round(float(mom.min()), 1), true_peak=round(float(E.true_peak(x)), 1), **({} if s["kind"] == "bed" else {"peak_at": round(pk / E.SR, 3)}))
         print(s["id"], rep[s["id"]], flush=True)
     json.dump(dict(sorted(rep.items())), open(log, "w"), indent=1)

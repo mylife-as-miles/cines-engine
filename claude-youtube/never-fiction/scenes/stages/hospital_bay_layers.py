@@ -92,6 +92,58 @@ def _array(path, res):
 LAST = {}                                                                           # depth of the last render, metres from the camera's plane
 
 
+def clean_depth(size=(1920, 1080)):
+    """The set's own depth for a camera that will move through the picture: one ray through the middle of every pixel, without the lens
+    blur (which makes the picture's own depth a coin toss at every soft edge); what one can see through counts as solid."""
+    sc, vl = bpy.context.scene, bpy.context.view_layer
+    cy, r, cam = sc.cycles, sc.render, sc.camera.data
+    names, before, t0 = groups(), sc.compositing_node_group, time.time()
+    was = [(o, k, getattr(o, k)) for o, ks in (
+        (cy, ("samples", "use_adaptive_sampling", "max_bounces", "diffuse_bounces", "glossy_bounces", "transmission_bounces", "volume_bounces", "pixel_filter_type", "filter_width")),
+        (r, ("resolution_x", "resolution_y", "filepath", "use_compositing")), (cam.dof, ("use_dof",)), (vl, ("use_pass_z", "material_override")), (vl.cycles, ("denoising_store_passes",))) for k in ks]
+    flat = bpy.data.materials.new("depth only")
+    flat.use_nodes = True
+    nt = flat.node_tree
+    nt.nodes.clear()
+    nt.links.new(nt.nodes.new("ShaderNodeEmission").outputs[0], nt.nodes.new("ShaderNodeOutputMaterial").inputs["Surface"])
+    flat.cycles.emission_sampling = "NONE"
+    tmp = tempfile.mkdtemp(prefix="depth_", dir=TMP if os.path.isdir(TMP) else None)
+    tree = bpy.data.node_groups.new("clean depth", "CompositorNodeTree")
+    try:
+        for n in names:
+            vl.lightgroups.remove(vl.lightgroups[n])
+        vl.material_override, cam.dof.use_dof = flat, False
+        vl.use_pass_z, vl.cycles.denoising_store_passes = True, False
+        cy.samples, cy.use_adaptive_sampling = 1, False
+        cy.max_bounces = cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = cy.volume_bounces = 0
+        cy.pixel_filter_type, cy.filter_width = "BOX", 0.01
+        r.resolution_x, r.resolution_y, r.use_compositing, r.filepath = size[0], size[1], True, os.path.join(tmp, "plate.png")
+        tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        rl, out, wr = (tree.nodes.new(q) for q in ("CompositorNodeRLayers", "NodeGroupOutput", "CompositorNodeOutputFile"))
+        rl.scene = sc
+        tree.links.new(rl.outputs["Image"], out.inputs["Image"])
+        wr.format.media_type, wr.format.file_format = "IMAGE", "OPEN_EXR"
+        wr.format.color_mode, wr.format.color_depth, wr.format.exr_codec = "RGB", "32", "ZIP"
+        wr.file_output_items.clear()
+        wr.directory, wr.file_name = tmp, "z_"
+        item = wr.file_output_items.new("FLOAT", "depth")
+        tree.links.new({q.name: q for q in rl.outputs}["Depth"], wr.inputs[item.name])
+        sc.compositing_node_group = tree
+        bpy.ops.render.render(write_still=True)
+        z = _array(next(os.path.join(d, f) for d, _, fs in os.walk(tmp) for f in fs if f.endswith(".exr")), size)[..., 0]
+    finally:
+        sc.compositing_node_group = before
+        bpy.data.node_groups.remove(tree)
+        shutil.rmtree(tmp, ignore_errors=True)
+        for n in names:
+            vl.lightgroups.add(name=n)
+        for o, k, v in was:
+            setattr(o, k, v)
+        bpy.data.materials.remove(flat)
+    print(f"DEPTH pass {time.time() - t0:.0f} s", flush=True)
+    return z
+
+
 def write_depth(path, size=(1920, 1080)):
     """The format every place of this film uses (drive_night was first)."""
     d = LAST["depth"]
@@ -312,6 +364,11 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
             layers = render_layers(samples, res, c.get("skip", ()), noise=None if c.get("even") else noise_threshold, **cy)
             if final or os.environ.get("LAYERS"):
                 keep(npz, layers)
+                if final:
+                    try:
+                        LAST["depth"] = clean_depth()
+                    except Exception as e:                                          # the picture is worth more than its depth
+                        print("DEPTH stays the picture's own, with its lens blur:", repr(e), flush=True)
                 write_depth(out)
                 write_camera(out)
         only = [s for s in os.environ.get("ONLY", "").split(",") if s]

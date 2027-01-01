@@ -404,7 +404,7 @@
    "who": [
     "student"
    ],
-   "see": "A corridor of plain doors. He is far down it, from behind, and the lamps wake one by one as he walks.",
+   "see": "A dark corridor of plain doors, nobody in it. The lamps wake one after another, away from us, as if someone were passing under them. The last one finds him far down, still, his back to us, at his door.",
    "move": "still, the lamps move"
   },
   {
@@ -713,8 +713,8 @@
     "nurse",
     "student"
    ],
-   "see": "A nurse from behind draws the curtain. Past her, his back is a quarter of the picture.",
-   "move": "the curtain moves"
+   "see": "A nurse from behind, her hand still on the curtain she has just drawn. The cloth swings and settles. Past her, his back is a quarter of the picture.",
+   "move": "the curtain settles"
   },
   {
    "id": "2.27b",

@@ -8,7 +8,7 @@ import numpy as np
 from .jacket import jacket
 from .top import JERSEY, KNIT, RIB, top
 from .trousers import COTTON, trousers
-from .wrapcoat import wrap_coat
+from .wrapcoat import MELTON, wrap_coat
 
 DENIM = dict(weight=380, warp=86, weft=82, shear=56, bend=11, stretch=1.3)
 FLANNEL = dict(weight=300, warp=78, weft=74, shear=50, bend=7.5, stretch=1.4)       # soft grey wool trousers
@@ -57,7 +57,8 @@ def _wrap(w, over=(), room=0.007, pads=0.007, tie=0.115, baste=True, **k):
         for y in np.linspace(i["hem"] + 0.03, v[:, 1].max() - 0.02, 5):
             x = float(np.interp(y, v[:, 1], v[:, 0]))
             near.append((("back_l", x, y), ("back_r", x, y), 0.007, 5.0))
-    out = dict(pattern=g, pad=pad, near=near, over=list(over))
+    soft = lambda n, q: n.startswith("sleeve") | ((q[:, 1] > zb - 0.045) & n.startswith(("back", "side")))      # noqa: E731
+    out = dict(pattern=g, pad=pad, near=near, over=list(over), fine=dict(at=0.7, where=soft, bend=0.5))
     if "belt" in i:
         L0 = i["belt"]["length"]
         half_at = lambda e, y: float(np.interp(-y, -np.asarray(e)[:, 1], np.asarray(e)[:, 0]))  # noqa: E731
@@ -119,7 +120,7 @@ CUT = {
     ("maria", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=LAMBSWOOL, chest_ease=0.14, waist_ease=0.16,
                                      hip_ease=0.06, hem=w.crotch + 0.075, stand=0.022, stand_fit=0.90, stand_cloth=RIB, front_low=0.006,
                                      neck_stays=True, shoulder=0.020, arm_drop=0.020, arm_ease=0.10, wrist=0.235, cuff=(0.185, 0.065)),
-    ("maria", "coat"): lambda w: _wrap(w, over=["trousers", "top"], tie=0.135, belt_width=0.052, belt_slack=0.050, hem=0.200, sleeve_end=0.048),
+    ("maria", "coat"): lambda w: _wrap(w, over=["trousers", "top"], tie=0.135, belt_width=0.052, belt_slack=0.050, hem=0.200, sleeve_end=0.060, bicep=0.470, cloth=dict(MELTON, bend=13)),
     ("partner", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLEECE, hem=0.020, hem_width=0.170, knee_width=0.215, seat_ease=0.13),
     ("partner", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=KNIT, chest_ease=0.15, waist_ease=0.20, hip_ease=0.05, hem=w.crotch + 0.045,
                                        stand=0.024, stand_fit=0.90, stand_cloth=RIB, front_low=0.006, neck_stays=True, shoulder=0.018, arm_drop=0.022, arm_ease=0.11,

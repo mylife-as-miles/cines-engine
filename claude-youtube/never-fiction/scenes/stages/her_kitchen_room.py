@@ -253,7 +253,7 @@ def materials():
     M.update({
         "emulsion": emulsion("primrose emulsion", (0.560, 0.450, 0.245)), "emulsion top": emulsion("ceiling emulsion", (0.560, 0.520, 0.420), 3.0, False),
         "laminate": laminate("teal laminate", (0.060, 0.165, 0.160)), "worktop": worktop(), "wall tile": wall_tile(), "vinyl": vinyl(),
-        "upvc": plastic("window plastic", (0.640, 0.630, 0.570), 0.34, 0.75), "fridge": plastic("fridge enamel", (0.610, 0.590, 0.510), 0.26, 0.7, 0.9), "cooker": plastic("cooker enamel", (0.600, 0.585, 0.520), 0.20, 0.8),
+        "upvc": plastic("window plastic", (0.640, 0.630, 0.570), 0.34, 0.75), "fridge": plastic("fridge enamel", (0.610, 0.590, 0.510), 0.26, 0.7, 0.9), "cooker": plastic("cooker enamel", (0.120, 0.135, 0.125), 0.22, 0.8),
         "black plastic": plastic("black plastic", (0.014, 0.014, 0.016), 0.34, 0.3), "black glass": plastic("oven glass", (0.006, 0.006, 0.008), 0.06, 0.2),
         "sink": ware.metal("sink steel", (0.500, 0.505, 0.500), 0.26, (0.300, 0.290, 0.270), 0.5), "chrome": ware.metal("chrome", (0.620, 0.620, 0.620), 0.09, (0.350, 0.340, 0.320), 0.25, False),
         "kitchen pane": wet_pane(), "brick": brick(), "road": tarmac(), "pavement": rr.iron("wet pavement", (0.075, 0.078, 0.082), 0.42), "slate": rr.iron("wet slate", (0.030, 0.034, 0.042), 0.38),
@@ -379,7 +379,7 @@ def units():
 
 
 def cooker(xf, y0, y1, z):
-    """A white freestanding cooker, four gas rings, an oven with a dark glass door and a tea towel over its bar."""
+    """A dark grey freestanding cooker, four gas rings, an oven with a glass door and a tea towel over its bar."""
     k.span("cooker", (xf + 0.012, X1 - 0.01), (y0 + 0.004, y1 - 0.004), (0.02, z - 0.012), M["cooker"], 0.005)
     k.span("cooker_top", (xf + 0.004, X1 - 0.01), (y0 + 0.002, y1 - 0.002), (z - 0.012, z + 0.006), M["cooker"], 0.006)
     k.span("oven_door", (xf - 0.016, xf + 0.012), (y0 + 0.012, y1 - 0.012), (0.20, 0.700), M["cooker"], 0.006)

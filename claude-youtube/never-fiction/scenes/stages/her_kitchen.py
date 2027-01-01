@@ -25,14 +25,14 @@ from romania_table_kit import GOLD, SNOW
 
 BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 _cx, _cy, _cz, _cr = things.CLOCK
-_phone = dict(loc=(-1.150, -0.830, 0.905), aim=(-0.600, 0.420, 0.775), lens=27, focus="phone_mark", fstop=2.8, state="night", final_res=BIG)
+_phone = dict(loc=(-1.330, -0.950, 0.915), aim=(-0.440, -0.002, 0.711), lens=27, focus="phone_mark", fstop=2.8, state="night near", final_res=BIG)
 CAMERAS = {
     # night
     "phone": _phone,
     "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
-    "phone_him": dict(_phone, state="night sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
+    "phone_him": dict(_phone, state="night near sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
     "phone_lights": dict(_phone, gains={"phone": 1.0}),
-    "place": dict(loc=(-0.400, -0.760, 1.240), aim=(-1.035, -0.075, 0.775), lens=45, focus="cover_mark", fstop=3.5, state="night", final_res=BIG),
+    "place": dict(loc=(-0.370, -0.700, 1.240), aim=(-1.000, -0.010, 0.795), lens=46, focus="cover_mark", fstop=3.5, state="night place", final_res=BIG),
     "clock": dict(loc=(_cx + 1.55, _cy + 0.21, _cz - 0.195), aim=(_cx, _cy, _cz - 0.020), lens=85, focus="clock_mark", fstop=5.6, state="night", final_res=BIG),
     "ceiling": dict(loc=(0.55, -1.35, 1.05), aim=(-0.85, 0.45, 2.05), lens=24, focus=None, fstop=8.0, state="night", frame=60, final_res=BIG),
     "maria_reaches": dict(loc=(-0.25, -1.85, 1.55), aim=(-1.00, -0.45, 0.92), lens=32, focus="phone_mark", fstop=3.2, state="night reach", hide=("k_wall_near",),

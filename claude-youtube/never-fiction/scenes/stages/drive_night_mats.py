@@ -767,8 +767,8 @@ def _plate(name):
     up = z.ramp(0.7045, 0.8155, 0, 1, False)
     side = y.abs().ramp(0.17, 0.262)
     run = T.noise(T.stretch(P, (1.0, 46.0, 2.6)), 1.0, 4, 0.62)
-    film = (0.84 + (T.noise(P, 11, 5, 0.62) - 0.5) * 0.75 + up.ramp(0.0, 0.55, 0.16, 0.0) + side * 0.10 - run.ramp(0.50, 0.72) * 0.26).clamp()
-    c = T.mix(film, lin("#A48D46"), T.mix(T.noise(P, 60, 3, 0.6).ramp(0.3, 0.7), (0.020, 0.0195, 0.0180), (0.041, 0.038, 0.034)))
+    film = (0.88 + (T.noise(P, 11, 5, 0.62) - 0.5) * 0.60 + up.ramp(0.0, 0.55, 0.14, 0.0) + side * 0.10 - run.ramp(0.50, 0.72) * 0.20).clamp()
+    c = T.mix(film, lin("#8F8A72"), T.mix(T.noise(P, 60, 3, 0.6).ramp(0.3, 0.7), (0.020, 0.0195, 0.0180), (0.041, 0.038, 0.034)))
     c = T.times(c, up.ramp(0.45, 1.0, 1.0, 0.30) * side.ramp(0, 1, 1.0, 0.72))
     T.set(color=c, rough=0.62, spec=0.22)
     return T.m

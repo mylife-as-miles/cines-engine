@@ -6,7 +6,9 @@ Used by sfx.py ("source": "made" in sfx/plan.json). Each function takes a random
                about 500 Hz. It is no programme and imitates none.
   tubes, tube_on   fluorescent tubes on British mains (100 Hz), humming, and one waking up
   phone_wood   a phone that vibrates on a wooden table: the motor, the case that chatters, the table that answers. No ringtone.
-  candle, cutlery_far, phone_down, screen_off, pin, slips, folder
+  candle, cutlery_far, phone_down, screen_off, pin, slips, folder, shutter (the metal door of the locker, to the picture's own times)
+  room_*       the sound of every place when nothing happens in it. A room tone is air, pipes and mains, so it is made from
+               shaped noise that moves a little, plus the few things the place has: a fridge, lamps, a far road, leaves, a stove.
 Nothing here sweeps, booms or rings on.
 """
 import glob
@@ -284,7 +286,7 @@ def pin(r):
     return small_room(pair(x), r, 0.22, -15, 3000)
 
 
-def slips(r, seconds=6.6, count=177):
+def slips(r, seconds=6.6, count=174):
     """One slip of paper for every headline, until the table is covered."""
     x = np.zeros((int((seconds + 0.4) * SR), 2))
     when = np.sort(r.beta(1.7, 1.9, count)) * seconds
@@ -313,9 +315,9 @@ def folder(r):
 def candle(r, seconds=26.0):
     """A flame in a room where nobody moves: a soft low flutter, now and then a tiny spit."""
     n = int(seconds * SR)
-    gust = np.clip(0.35 + 0.45 * slow(r, n, 0.6), 0.08, 1.4)
-    wave = 0.6 + 0.4 * np.sin(2 * np.pi * np.cumsum(8.5 + 2.2 * slow(r, n, 1.2)) / SR)
-    y = np.stack([unit(band(r.standard_normal(n), 45, 240)) + 0.10 * unit(band(r.standard_normal(n), 400, 2200)) for _ in range(2)], 1)
+    gust = np.clip(0.75 + 0.20 * slow(r, n, 0.5), 0.45, 1.2)
+    wave = 0.75 + 0.25 * np.sin(2 * np.pi * np.cumsum(8.5 + 2.2 * slow(r, n, 1.2)) / SR)
+    y = np.stack([unit(band(r.standard_normal(n), 90, 320)) + 0.16 * unit(band(r.standard_normal(n), 400, 2400)) for _ in range(2)], 1)
     y *= (gust * (0.45 + 0.55 * wave))[:, None]
     for t in np.cumsum(r.gamma(2.0, 2.2, 40)):
         i = int(t * SR)
@@ -350,3 +352,206 @@ def tube_on2(r):
 
 def tube_on3(r):
     return tube_on(r, 2.5, 4)
+
+
+# ------------------------------------------------------------------------------------------------ rooms
+def air(r, n, curve, move=1.0, rate=0.25, width=0.75):
+    """Air: noise with this spectrum [(Hz, dB)], a little different on either side, its weight shifting slowly between low and high."""
+    f = np.fft.rfftfreq(n, 1 / SR)
+    x, y = np.log2([c[0] for c in curve]), [c[1] for c in curve]
+    H = amp(np.interp(np.log2(np.maximum(f, 1)), x, y)) / np.sqrt(np.maximum(f, 20))      # the curve is over pink noise
+    H[f < 25] = 0
+    def one():
+        return np.fft.irfft(np.fft.rfft(r.standard_normal(n)) * H, n)
+    both, l, q = one(), one(), one()
+    out = np.stack([both * np.sqrt(1 - width ** 2) + l * width, both * np.sqrt(1 - width ** 2) + q * width], 1)
+    out /= np.sqrt((out ** 2).mean())
+    lo = band(out, None, 300, 1)
+    return (lo * amp(move * slow(r, n, rate))[:, None] + (out - lo) * amp(move * slow(r, n, rate * 1.7))[:, None])
+
+
+def mains(r, n, parts, wander=0.05):
+    """What is plugged in: partials of 50 Hz [(multiple, dB)], each breathing on its own."""
+    t = np.arange(n) / SR
+    return pair(sum(amp(g) * np.sin(2 * np.pi * 50 * k * t + r.uniform(0, 6.28)) * (1 + wander * slow(r, n, 0.3)) for k, g in parts), 0.0)
+
+
+def passing(r, n, every, lo, hi, db):
+    """Cars on a road far away: each one comes up and goes over many seconds, and only its low rush gets here."""
+    x, t = np.zeros((n, 2)), r.uniform(0, every)
+    while t < n / SR:
+        d = r.uniform(5.0, 11.0)
+        i, k = int(t * SR), int(d * SR)
+        k = min(k, n - i)
+        u = np.linspace(0, 1, k)
+        y = unit(band(r.standard_normal(k), lo, hi * r.uniform(0.7, 1.3), 1)) * np.sin(np.pi * u) ** 2.2 * amp(db + r.uniform(-5, 2))
+        a, b = r.uniform(-0.6, 0.6), r.uniform(-0.6, 0.6)
+        g = (a + (b - a) * u + 1) * np.pi / 4
+        x[i:i + k] += np.stack([y * np.cos(g), y * np.sin(g)], 1) * 2 ** 0.5
+        t += r.gamma(2.2, every / 2.2)
+    return x
+
+
+def leaves(r, n, db, rate=0.35):
+    """Small dry leaves moving against each other, in gusts."""
+    g = np.clip(0.5 + 0.5 * slow(r, n, rate), 0, 1.6) ** 1.6
+    y = np.stack([unit(band(r.standard_normal(n), 1800, 7000, 1)) * (0.7 + 0.3 * slow(r, n, 11)) for _ in (0, 1)], 1)
+    return y * (g * amp(db))[:, None]
+
+
+QUIET = [(30, -14), (60, -4), (120, 0), (300, -5), (700, -13), (1500, -21), (4000, -31), (12000, -44)]       # a room with the window shut
+N = lambda s: int(s * SR)
+
+
+def room_record(r, seconds=26.0):
+    """The table: nobody in the room, one lamp."""
+    n = N(seconds)
+    return loop(air(r, n, QUIET, 0.5) + mains(r, n, [(2, -24), (4, -32), (6, -36)]))
+
+
+def room_kitchen(r, seconds=26.0):
+    """A kitchen at night: a fridge that runs, and the quiet round it."""
+    n = N(seconds)
+    motor = mains(r, n, [(1, -12), (2, -5), (3, -19), (4, -10), (6, -15), (8, -24), (10, -27), (14, -34)], 0.10)
+    beat = 1 + 0.10 * np.sin(2 * np.pi * 24.3 * np.arange(n) / SR + 0.7 * slow(r, n, 0.4))[:, None]
+    hiss = air(r, n, [(30, -30), (200, -6), (420, 0), (900, -9), (2500, -22), (9000, -40)], 0.4)
+    return loop(air(r, n, QUIET, 0.5) * 0.7 + motor * beat * 0.9 + 0.35 * hiss)
+
+
+def room_hall(r, seconds=26.0):
+    """A hall in a shared house at night: stairs, pipes, a road outside the door."""
+    n = N(seconds)
+    x = air(r, n, [(30, -9), (70, 0), (140, -2), (260, -6), (600, -16), (1500, -27), (6000, -42)], 0.8, 0.2)
+    return loop(x + passing(r, n, 11, 60, 260, -9))
+
+
+def room_plain(r, seconds=26.0):
+    """A bedroom that nobody lives in: shut window, grey air."""
+    n = N(seconds)
+    return loop(air(r, n, [(30, -12), (80, -1), (160, 0), (400, -7), (1000, -17), (3000, -29), (10000, -44)], 0.5) + passing(r, n, 14, 70, 330, -12))
+
+
+def room_home(r, seconds=26.0):
+    """A hall in a lived-in flat: warm, close, a fridge behind a door."""
+    n = N(seconds)
+    return loop(air(r, n, [(30, -16), (90, -3), (180, 0), (380, -5), (900, -15), (2500, -26), (9000, -43)], 0.5) + mains(r, n, [(2, -21), (4, -27)]))
+
+
+def room_lab(r, seconds=26.0):
+    """A teaching lab by day: the ventilation, rows of tubes."""
+    n = N(seconds)
+    vent = air(r, n, [(30, -10), (90, 0), (200, -1), (420, -3), (900, -8), (2000, -15), (5000, -24), (12000, -38)], 0.3)
+    return loop(vent + 0.16 * tubes(r, seconds + 2)[:n])
+
+
+def room_hospital(r, seconds=26.0):
+    """A hospital at four in the morning: the air plant, a long corridor behind a curtain. No machine that beeps."""
+    n = N(seconds)
+    x = air(r, n, [(30, -8), (60, 0), (118, -1), (240, -5), (500, -6), (900, -10), (2000, -18), (5000, -28), (12000, -42)], 0.4)
+    b, a = sg.iirpeak(118, 9, fs=SR)
+    return loop(x + 0.5 * sg.lfilter(b, a, x, axis=0) + 0.10 * tubes(r, seconds + 2)[:n])
+
+
+def room_lockers(r, seconds=26.0):
+    """A corridor of steel doors: big hard air, lamps."""
+    n = N(seconds)
+    x = air(r, n, [(30, -6), (55, 0), (110, -4), (220, -7), (450, -9), (900, -14), (2200, -22), (8000, -38)], 0.5)
+    for f, q, g in ((74, 10, 0.6), (163, 9, 0.4), (301, 11, 0.3)):
+        b, a = sg.iirpeak(f, q, fs=SR)
+        x = x + g * sg.lfilter(b, a, x, axis=0)
+    return loop(x + 0.22 * tubes(r, seconds + 2)[:n])
+
+
+def room_court(r, seconds=26.0):
+    """A large panelled room with nobody in it, in daylight."""
+    n = N(seconds)
+    return loop(air(r, n, [(30, -11), (70, -2), (150, 0), (350, -4), (800, -10), (1800, -18), (5000, -29), (12000, -43)], 0.4) + passing(r, n, 13, 80, 300, -14))
+
+
+def room_stove(r, seconds=26.0):
+    """A room with a wood stove that has burned down: a low draught, and now and then a small crack."""
+    n = N(seconds)
+    x = air(r, n, [(30, -14), (80, -1), (150, 0), (320, -5), (800, -14), (2200, -24), (9000, -42)], 0.9, 0.5)
+    t = 0.4
+    while t < seconds - 0.3:
+        for _ in range(1 + int(r.random() < 0.35)):
+            i = N(t + r.uniform(0, 0.09))
+            c = norm(burst(r, N(0.05), r.uniform(700, 1500), r.uniform(3500, 6500), r.uniform(0.0012, 0.006))) + 0.4 * norm(ring(N(0.05), [(r.uniform(240, 420), 0.008, 1)], r))
+            x[i:i + len(c)] += pair(c * amp(r.uniform(-8, 5)), r.uniform(-0.25, 0.35))[:n - i]
+        t += r.gamma(1.6, 1.1)
+    return loop(x)
+
+
+def room_snow(r, seconds=26.0):
+    """Outside, while snow comes down: nearly nothing, soft, without any edge. A little wind."""
+    n = N(seconds)
+    x = air(r, n, [(30, -16), (90, -4), (200, 0), (450, -3), (900, -9), (2000, -18), (5000, -24), (9000, -28), (14000, -40)], 1.6, 0.18)
+    return loop(x)
+
+
+def street_night(r, seconds=30.0):
+    """A damp street at night: a far road, and the wet air in between."""
+    n = N(seconds)
+    x = air(r, n, [(30, -8), (70, 0), (160, -3), (350, -8), (800, -14), (1800, -22), (5000, -31), (12000, -45)], 1.0, 0.15)
+    return loop(x + passing(r, n, 7, 70, 520, -5) + leaves(r, n, -27, 0.2))
+
+
+def street_day(r, seconds=30.0):
+    """The same street by day."""
+    n = N(seconds)
+    x = air(r, n, [(30, -7), (70, 0), (160, -2), (350, -5), (800, -9), (1800, -16), (5000, -27), (12000, -42)], 0.9, 0.2)
+    return loop(x + passing(r, n, 4.5, 70, 900, -2) + leaves(r, n, -24, 0.25))
+
+
+def hedge_wind(r, seconds=30.0):
+    """A road with nobody on it, and a hedge in the wind."""
+    n = N(seconds)
+    x = air(r, n, [(30, -10), (80, -2), (180, 0), (380, -3), (800, -8), (1800, -15), (5000, -24), (12000, -40)], 2.2, 0.28)
+    return loop(x + leaves(r, n, -11, 0.33))
+
+
+def patrol_idle(r, seconds=26.0):
+    """A diesel that stands with its engine running, at some distance: a soft knock thirteen times a second... and the street."""
+    n = N(seconds)
+    t = np.arange(n) / SR
+    ph = np.cumsum(26.6 * (1 + 0.004 * slow(r, n, 1.5))) / SR                 # 800 turns a minute, two of four cylinders each turn
+    k = (np.diff(np.floor(ph), prepend=0) > 0).nonzero()[0]
+    hit = np.zeros(n)
+    hit[k] = np.clip(r.normal(0.8, 0.12, len(k)), 0.4, 1.2) * np.where(np.arange(len(k)) % 2, 1, 0.82)
+    knock = sg.oaconvolve(hit, norm(burst(r, N(0.03), 240, 1500, 0.004)))[:n]
+    body = sg.oaconvolve(hit, ring(N(0.12), [(53, 0.030, 1), (80, 0.022, 0.7), (133, 0.014, 0.5), (212, 0.009, 0.3)], r))[:n]
+    x = pair(band(unit(body) + 0.28 * unit(knock), 40, 1400, 1), 0.1)
+    return loop(0.8 * x + 0.9 * street_night(r, seconds + 2)[:n])
+
+
+# ------------------------------------------------------------------------------------------------ the locker
+def shutter(r, falls=1.05, second=0.15, third=0.23):
+    """A ribbed steel roller door, about a metre wide, in a corridor with a concrete floor. It is let go, rattles down its rails for
+    `falls` seconds, faster and faster, strikes, and strikes twice more as it settles. Times from the picture (marks in the cut).
+    The strike lies `falls` seconds after the beginning of the sound."""
+    n = N(falls + 2.6)
+    x = np.zeros((n, 2))
+    steel = [(187, 0.16, 1.0), (243, 0.13, 0.8), (341, 0.11, 0.75), (478, 0.085, 0.6), (655, 0.065, 0.5), (911, 0.05, 0.38), (1290, 0.036, 0.3), (1870, 0.026, 0.2), (2710, 0.017, 0.13)]
+    def clank(size, bright, d=1.0):
+        m = N(0.6)
+        y = ring(m, [(f * r.uniform(0.96, 1.04), t * d, a * (1 if f < 700 else bright)) for f, t, a in steel], r)
+        return norm(y) * size + norm(burst(r, m, 500, 5200, 0.012 * d)) * size * 0.45 * bright
+    u = 0.0
+    slat = 0.0
+    while True:                                                           # a slat leaves the roll every eight centimetres of the way
+        slat += 0.08
+        u = falls * (slat / 1.38) ** (1 / 1.9)
+        if u > falls - 0.02:
+            break
+        v = (u / falls) ** 0.9
+        y = clank(amp(-27 + 15 * v), 0.5 + 0.5 * v, 0.35)
+        i = N(u + r.uniform(-0.004, 0.004))
+        x[i:i + len(y)] += pair(y, r.uniform(-0.25, 0.25))[:n - i]
+    k = N(falls)
+    e = (np.linspace(0, 1, k) ** 1.5)[:, None]                            # the rush of the curtain in its rails
+    x[:k] += pair(unit(band(r.standard_normal(k), 700, 4200, 1)), 0) * e * amp(-27)
+    for t, g, b in ((falls, 0, 1.0), (falls + second, -11, 0.7), (falls + third, -19, 0.5)):
+        y = clank(amp(g), b) + amp(g - 5) * _tap(r, 1.5, 0.3)[np.minimum(np.arange(N(0.6)), N(0.34) - 1)] * (np.arange(N(0.6)) < N(0.34))
+        i = N(t)
+        x[i:i + len(y)] += pair(y, 0)[:n - i]
+    return small_room(x, r, 1.15, -7, 3200)

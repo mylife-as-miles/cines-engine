@@ -118,7 +118,7 @@ class GoldRow(Threads):
 
     def light(s, t):
         p, o = s.spot(t); p = p * (1 - o) + np.array((-26, -50)) * o; a = ease(s.cue["on"][0] - .30, s.cue["on"][0] + .05, t)
-        return dict(lamp=lamp((-.060, .070, .330), (p[0] * MM, p[1] * MM, 0), 17 + 24 * o, 14.5 * a, t), room=tuple(5.0 * q * k for q, k in zip(ROOM, (.86, 1.0, 1.12))), wall=(.055, .052, .048), ground=(.010, .020, .013))
+        return dict(lamp=lamp((-.060, .070, .330), (p[0] * MM, p[1] * MM, 0), 18.5 + 22.5 * o, 16.5 * a, t), room=tuple(7.0 * q * k for q, k in zip(ROOM, (.86, 1.0, 1.12))), wall=(.055, .052, .048), ground=(.010, .020, .013))
 
 
 # ---------------------------------------------------------------- phones
@@ -488,11 +488,14 @@ def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0
 def draw(name, t, w=1920, h=1080, frame=0, n=14, ev=-1.0): return F.finish(engine(w, h).draw(shot(name, w, h), t, n), frame, ev=ev, glow=.03, **LOOK)
 
 
-if __name__ == "__main__":
-    a = sys.argv[1:]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d; w, h = (int(q) for q in opt("--size", "1920x1080").split("x"))
+def main(a):
+    opt = lambda k, d: a[a.index(k) + 1] if k in a else d; w, h = (int(q) for q in opt("--size", "1920x1080").split("x"))
     if a[0] == "list": print("\n".join(f"{k:18s} {LONG.get(k, c.seconds):5.1f} s  {next((i for i, n in IDS.items() if n == k), ""):6s}  {(c.__doc__ or '').split('.')[0]}" for k, c in SHOTS.items()))
     elif a[0] == "still": F.still(draw(a[1], float(a[2]), w, h, 0, int(opt("--n", 40))), a[3])
     elif a[0] == "final":
         for i in a[1:]:
             if i in IDS: c = SHOTS[IDS[i]]; clip(IDS[i], K.P.ROOT / f"out/clips/{i}.mp4", 1920, 1080, getattr(c, "n", 16), getattr(c, "step", 4), 0.0, LONG[IDS[i]] + 1.0)
     else: clip(a[1], a[2], w, h, int(opt("--n", 16)), int(opt("--step", getattr(SHOTS[a[1]], "step", 4))), float(opt("--from", 0)), float(opt("--to", shot(a[1], w, h).seconds)))
+
+
+if __name__ == "__main__": main(sys.argv[1:])

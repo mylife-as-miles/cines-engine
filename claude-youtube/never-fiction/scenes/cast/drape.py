@@ -417,6 +417,39 @@ def _edge_hits(x: wp.array(dtype=wp.vec3), e: wp.array2d(dtype=int), t: wp.array
             hit[i] = 1
 
 
+def split_mesh(T, pick):
+    """Divide the picked triangles in four and the ones beside them in two, so that no point hangs on an edge. Returns
+    the new triangles as corners (each corner a pair of old points, halfway between which it lies), the triangle every new
+    one comes from, and for the pairs that are divided the number of their new point."""
+    n = int(T.max()) + 1
+    E = np.sort(np.stack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]], 1), 2).astype(np.int64)
+    u, inv = np.unique(E[..., 0] * n + E[..., 1], return_inverse=True)
+    inv, red = inv.reshape(-1, 3), np.array(pick, bool)
+    while True:
+        cut = np.zeros(len(u), bool)
+        cut[inv[red]] = True
+        k = cut[inv].sum(1)
+        more = ~red & (k >= 2)
+        if not more.any():
+            break
+        red |= more
+    ids = np.flatnonzero(cut)
+    mid = {(int(c // n), int(c % n)): n + i for i, c in enumerate(u[ids])}
+    out, of = [], []
+    for i in np.flatnonzero(~red & (k == 0)):
+        out.append([(0, 0), (1, 1), (2, 2)])
+        of.append(i)
+    for i in np.flatnonzero(red):
+        out += [[(0, 0), (0, 1), (0, 2)], [(0, 1), (1, 1), (1, 2)], [(0, 2), (1, 2), (2, 2)], [(0, 1), (1, 2), (0, 2)]]
+        of += [i] * 4
+    for i in np.flatnonzero(~red & (k == 1)):
+        a = int(np.flatnonzero(cut[inv[i]])[0])
+        b, c = (a + 1) % 3, (a + 2) % 3
+        out += [[(a, a), (a, b), (c, c)], [(a, b), (b, b), (c, c)]]
+        of += [i] * 2
+    return np.array(out), np.array(of), mid
+
+
 def _whole_edges(piece, whole):
     out = {}
     for k, v in piece.edges.items():
@@ -520,6 +553,35 @@ class Sewn:
         i = np.flatnonzero(b["owner"] == b["names"].index(piece))
         return int(i[np.argmin(np.hypot(b["uv"][i, 0] - s, b["uv"][i, 1] - y))])
 
+    def finer(self, x, where, bend=1.0):
+        """Halve the net where the folds are to be fine. where(piece name, flat points) -> which; bend: how much of its
+        stiffness the cloth keeps there. What is kept by number (pins, tacks) stays as it is; seams get the new points."""
+        c = self.flat.mean(1)
+        pick = np.zeros(len(self.tri), bool)
+        for i, n in enumerate(self.names):
+            m = self.piece == i
+            pick[m] = where(n, c[m])
+        corner, of, mid = split_mesh(self.tri, pick)
+        n0 = len(x)
+        a, b = self.tri[of[:, None], corner[..., 0]], self.tri[of[:, None], corner[..., 1]]
+        T = np.array([[p if p == q else mid[(min(p, q), max(p, q))] for p, q in zip(r, s)] for r, s in zip(a.tolist(), b.tolist())])
+        flat = 0.5 * (self.flat[of[:, None], corner[..., 0]] + self.flat[of[:, None], corner[..., 1]])
+        ends = np.array(list(mid), int)
+        half = lambda v: np.concatenate([v, 0.5 * (v[ends[:, 0]] + v[ends[:, 1]])])      # noqa: E731
+        soft = self.vert_cloth.copy()
+        inner = np.zeros(n0, bool)
+        inner[self.tri[pick]] = True
+        soft[inner, 0] *= bend
+        self.vert_cloth = half(soft)
+        self.x, self.tri, self.flat, self.piece = half(x), T, flat, self.piece[of]
+        uv = half(self.vert_uv)
+        uv[T.ravel()[::-1]] = flat.reshape(-1, 2)[::-1]              # on a seam the middle of one side, not of both
+        uv[:n0] = self.vert_uv
+        self.vert_uv, self.vert_piece = uv, np.r_[self.vert_piece, self.vert_piece[ends[:, 0]]]
+        self.tri_cloth = {k: v[of] for k, v in self.tri_cloth.items()}
+        self.mid = {**getattr(self, "mid", {}), **mid}
+        self.log(f"  finer: {n0} -> {len(self.x)} points, {len(T)} triangles")
+
     def cloth(self, damping=1.0, folds=True, guided=False):
         f = dict(self.tri_cloth, bend=self.vert_cloth[:, 0], stretch=self.vert_cloth[:, 1], damping=damping)
         return Cloth(self.x, self.tri, self.flat, self.body, self.faces, f, pins=np.union1d(self.pins, self.guided).astype(int) if guided else self.pins,
@@ -527,7 +589,15 @@ class Sewn:
 
     def edge(self, piece, name):
         """Welded points along a piece's edge."""
-        return self.new[self.g.ids(piece, name)]
+        return self.along(self.new[self.g.ids(piece, name)])
+
+    def along(self, path):
+        """A path of points with the ones that finer() put between them."""
+        mid, out = getattr(self, "mid", None), [int(path[0])]
+        for p, q in zip(path[:-1].tolist(), path[1:].tolist()):
+            m = mid.get((min(p, q), max(p, q))) if mid else None
+            out += [q] if m is None else [m, q]
+        return np.array(out)
 
     def save(self, path, x, **more):
         whole = lambda k: k.rsplit(".", 1)[0] if k.rsplit(".", 1)[-1].isdigit() else k  # noqa: E731
@@ -535,7 +605,7 @@ class Sewn:
         self.g.info["cut"] = {f"{p}:{e}": np.vstack([v[:-1] for v in P] + [P[-1][-1:]]).tolist()
                               for p, q in self.g.pieces.items()
                               for e, P in _whole_edges(q, whole).items()}
-        lines = {f"{p}:{l}": self.new[v] for p in self.names for l, v in self.g.lines_at[p].items()}
+        lines = {f"{p}:{l}": self.along(self.new[v]) for p in self.names for l, v in self.g.lines_at[p].items()}
         import json
         np.savez_compressed(path, x=x.astype(np.float32), tri=self.tri.astype(np.int32), flat=self.flat.astype(np.float32),
                             piece=self.piece.astype(np.int16), names=np.array(self.names),

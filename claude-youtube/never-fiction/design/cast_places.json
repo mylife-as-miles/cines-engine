@@ -47,7 +47,8 @@
    "cameras": [
     "nurse"
    ],
-   "note": "Stands at the curtain's free edge, x -1.10 at y 3.20, and draws it. The rail is at y 3.20; the cloth hangs from 2.18 m down to 0.26 m, folds up to 0.20 m deep behind the rail (away from us)."
+   "note": "Stands at the curtain's free edge, x -1.10 at y 3.20, and draws it. The rail is at y 3.20; the cloth hangs from 2.18 m down to 0.26 m, folds up to 0.20 m deep behind the rail (away from us).",
+   "wish": "2.27a shows her drawing the curtain. Wanted: three poses with the feet in the same place and the same clothes (draw_0, draw_1, draw_2), so that they can be blended: her right or left hand, closed on the edge of the cloth at 1.40 m height, goes from x -1.40 to x -0.93 at y 3.18; seen from her own spot that is from 0.38 m to her left to 0.09 m to her right, 0.28 m in front of her. She leans a little with it. The curtain follows the hand."
   },
   {
    "place": "hospital_bay",
@@ -163,7 +164,8 @@
    "cameras": [
     "wide"
    ],
-   "note": "Where he is a tenth of the picture high. He walks here from student_from while the lamps wake over him."
+   "note": "Where he is a tenth of the picture high. He walks here from student_from while the lamps wake over him.",
+   "wish": "2.08a shows him walking for 6.2 to 6.7 s, 110 to 155 pixels high, from behind. One draped pose can't walk. Wanted: eight poses of one walking cycle, evenly spaced in time (walk_0 .. walk_7, walk_0 = right heel touches the floor), in the same clothes, so the same points in the same order: the places helper blends from one to the next and moves him along the corridor. Calm walk: 1.18 m a second, a cycle (two steps) of 1.08 s is 1.28 m. Written on the spot: the hips stay over x 0, y 0. Hands at his sides or one in a pocket, nothing in them."
   },
   {
    "place": "lockers",

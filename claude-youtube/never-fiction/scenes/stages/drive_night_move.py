@@ -181,12 +181,13 @@ def main(a):
     lut = cube(os.path.join(tmp, "agx.cube"))
     enc = lambda x: (np.clip((np.log2(np.maximum(x, 2.0 ** LO)) - LO) / (HI - LO), 0, 1) * 65535 + 0.5).astype(np.uint16)
     vf = f"lut3d=file={lut}:interp=tetrahedral"
-    ready = lambda z: f",zoompan=z='{z}':x='(iw-iw/zoom)*{cx}':y='(ih-ih/zoom)*{cy}':d=1:s={W}x{H}:fps={fps:g}" if z != "1" else f",scale={W}:{H}:flags=lanczos"
+    crisp = ",unsharp=5:5:0.35:5:5:0" if W > F.w else ""                                       # as scenes/shoot.py does when it enlarges
+    ready = lambda z: (f",zoompan=z='{z}':x='(iw-iw/zoom)*{cx}':y='(ih-ih/zoom)*{cy}':d=1:s={W}x{H}:fps={fps:g}" if z != "1" else f",scale={W}:{H}:flags=lanczos") + crisp
     tail = "" if "--nograde" in a else "," + grade()
     src = ["-f", "rawvideo", "-pix_fmt", "rgb48le", "-s", f"{F.w}x{F.h}", "-r", f"{fps:g}", "-i", "-"]
     if "--still" in a:
         t, png = float(o("--still", 0)), a[a.index("--still") + 2]
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *src, "-vf", vf + ready("1") + tail, "-frames:v", "1", png], input=enc(F.frame(PROGRAMMES[name](t, T, **kw))).tobytes(), check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *src, "-vf", vf + ready("1") + tail, "-frames:v", "1", "-pix_fmt", "rgb24", png], input=enc(F.frame(PROGRAMMES[name](t, T, **kw))).tobytes(), check=True)
         print("MOVE still", png)
         return
     n = int(round(T * fps))

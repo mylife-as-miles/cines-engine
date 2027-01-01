@@ -77,7 +77,7 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
     lamps = [(l, l.energy) for l in bpy.data.lights]
     keep = [(o, k, getattr(o, k)) for o, ks in (
         (cy, ("samples", "use_adaptive_sampling", "max_bounces", "diffuse_bounces", "glossy_bounces", "transmission_bounces", "volume_bounces", "pixel_filter_type", "filter_width")),
-        (r, ("resolution_x", "resolution_y", "filepath", "use_compositing")), (cam.dof, ("use_dof",)), (vl, ("use_pass_z",)), (vl.cycles, ("denoising_store_passes",))) for k in ks]
+        (r, ("resolution_x", "resolution_y", "filepath", "use_compositing", "use_border", "use_crop_to_border")), (cam.dof, ("use_dof",)), (vl, ("use_pass_z",)), (vl.cycles, ("denoising_store_passes",))) for k in ks]
     groups = [q.name for q in vl.lightgroups]
     tmp = tempfile.mkdtemp(prefix="depth_")
     tree = bpy.data.node_groups.new("depth", "CompositorNodeTree")
@@ -94,6 +94,7 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
         cy.max_bounces = cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = cy.volume_bounces = 0
         cy.pixel_filter_type, cy.filter_width = "BOX", 0.01
         r.resolution_x, r.resolution_y, r.use_compositing, r.filepath = res[0], res[1], True, os.path.join(tmp, "plate.png")
+        r.use_border = r.use_crop_to_border = True                                           # in four quarters: a whole one at this size takes a gigabyte
         tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
         rl, out, wr = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("NodeGroupOutput"), tree.nodes.new("CompositorNodeOutputFile")
         rl.scene = sc
@@ -104,15 +105,24 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
         it = wr.file_output_items.new("RGBA", "depth")
         tree.links.new({s.name: s for s in rl.outputs}["Depth"], wr.inputs[it.name])
         sc.compositing_node_group = tree
-        bpy.ops.render.render(write_still=True)
-        f = next(os.path.join(d, q) for d, _, fs in os.walk(tmp) for q in fs if q.endswith(".exr"))
-        img = bpy.data.images.load(f)
-        img.colorspace_settings.name = "Non-Color"
-        px = np.empty(res[0] * res[1] * 4, np.float32)
-        img.pixels.foreach_get(px)
-        bpy.data.images.remove(img)
-        z = px.reshape(res[1], res[0], 4)[::-1, :, 0].copy()
-        del px
+        w, h = res[0] // 2, res[1] // 2
+        z = np.zeros((res[1], res[0]), np.float32)
+        for i in range(4):
+            x, y = i % 2, i // 2
+            r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = x / 2, (x + 1) / 2, (1 - y) / 2, (2 - y) / 2
+            for d, _, fs in os.walk(tmp):
+                for q in fs:
+                    os.unlink(os.path.join(d, q))
+            bpy.ops.render.render(write_still=True)
+            f = next(os.path.join(d, q) for d, _, fs in os.walk(tmp) for q in fs if q.endswith(".exr"))
+            img = bpy.data.images.load(f, check_existing=False)
+            img.colorspace_settings.name = "Non-Color"
+            if tuple(img.size) != (w, h):
+                raise RuntimeError(f"depth: a quarter came out as {tuple(img.size)}, not {(w, h)}")
+            px = np.empty(w * h * 4, np.float32)
+            img.pixels.foreach_get(px)
+            bpy.data.images.remove(img)
+            z[y * h:(y + 1) * h, x * w:(x + 1) * w] = px.reshape(h, w, 4)[::-1, :, 0]
     finally:
         sc.compositing_node_group = None
         bpy.data.node_groups.remove(tree)

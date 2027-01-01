@@ -458,6 +458,72 @@ def render_layers(samples, res, tmp, threshold=None):
     return L
 
 
+def clean_passes(res, tmp):
+    """What the desk needs to let a new light cross the picture: how far everything is, which way it faces and its own colour, seen with a pinhole
+    so that nothing is smeared by the lens: {"s_depth", "s_normal", "s_albedo"}. A few seconds."""
+    import bpy
+    sc, vl = bpy.context.scene, bpy.context.view_layer
+    c, cam = sc.cycles, sc.camera.data
+    was = (c.samples, c.use_adaptive_sampling, cam.dof.use_dof, sc.compositing_node_group, sc.render.filepath, c.max_bounces)
+    vl.use_pass_normal = vl.use_pass_z = vl.cycles.denoising_store_passes = True
+    c.samples, c.use_adaptive_sampling, cam.dof.use_dof, c.max_bounces = 6, False, False, 1
+    d = os.path.join(tmp, "clean")
+    os.makedirs(d, exist_ok=True)
+    tree = bpy.data.node_groups.new("clean passes", "CompositorNodeTree")
+    try:
+        tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        rl, out, wr = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("NodeGroupOutput"), tree.nodes.new("CompositorNodeOutputFile")
+        rl.scene = sc
+        tree.links.new(rl.outputs["Image"], out.inputs["Image"])
+        wr.format.media_type, wr.format.file_format = "IMAGE", "OPEN_EXR"
+        wr.format.color_mode, wr.format.color_depth, wr.format.exr_codec = "RGB", "32", "ZIP"
+        wr.file_output_items.clear()
+        wr.directory, wr.file_name = d, "g_"
+        sock = {s.name: s for s in rl.outputs}
+        for n, q in (("s_depth", "Depth"), ("s_normal", "Normal"), ("s_albedo", "Denoising Albedo")):
+            tree.links.new(sock[q], wr.inputs[wr.file_output_items.new("RGBA", "lg_" + n).name])
+        sc.compositing_node_group = tree
+        sc.render.filepath = os.path.join(d, "plate.png")
+        bpy.ops.render.render(write_still=True)
+        L = {}
+        for n in ("s_depth", "s_normal", "s_albedo"):
+            hit = [os.path.join(a, f) for a, _, fs in os.walk(d) for f in fs if f.endswith(".exr") and f"lg_{n}" in f]
+            L[n] = np.nan_to_num(_array(hit[0], res))
+        L["s_depth"] = L["s_depth"][..., :1]
+        print("CLEAN passes " + ", ".join(f"{n} {a.mean():.3f}" for n, a in L.items()), flush=True)
+    finally:
+        sc.compositing_node_group = was[3]
+        bpy.data.node_groups.remove(tree)
+        c.samples, c.use_adaptive_sampling, cam.dof.use_dof, _, sc.render.filepath, c.max_bounces = was
+    return L
+
+
+def shapes(box):
+    """Every triangle that can throw a shadow inside a box ((x0, x1), (y0, y1), (z0, z1)), as the render sees it (n, 3, 3)."""
+    import bpy
+    dg = bpy.context.evaluated_depsgraph_get()
+    T = []
+    lo, hi = np.array(box).T
+    for o in bpy.context.scene.objects:
+        if o.type != "MESH" or o.hide_render or not o.visible_shadow or o.name.startswith("matte_"):
+            continue
+        e = o.evaluated_get(dg)
+        me = e.to_mesh()
+        if me is not None and len(me.polygons):
+            me.calc_loop_triangles()
+            v = np.empty(len(me.vertices) * 3, np.float32)
+            f = np.empty(len(me.loop_triangles) * 3, np.int32)
+            me.vertices.foreach_get("co", v)
+            me.loop_triangles.foreach_get("vertices", f)
+            M = np.array(e.matrix_world, np.float64)
+            w = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+            if (w.max(0) > lo).all() and (w.min(0) < hi).all():
+                q = w[f.reshape(-1, 3)]
+                T.append(q[((q.max(1) > lo) & (q.min(1) < hi)).all(1)].astype(np.float32))
+        e.to_mesh_clear()
+    return np.concatenate(T)
+
+
 def install(cameras, grade=None, exposure=0.0):
     """Make this the way setkit renders. If a layer goes wrong the plain render is made instead: a picture is never lost."""
     import shutil
@@ -491,6 +557,12 @@ def install(cameras, grade=None, exposure=0.0):
             base = c.get("gains", {})
             meta = dict(cam=cam, alive=items, gains=base, states=c.get("states", {}), exposure=exposure)
             L = render_layers(samples, res, tmp, kw.get("noise_threshold"))
+            if c.get("sweep"):                                     # a passing light is drawn at the desk (her_kitchen_sweep.py)
+                try:
+                    np.savez_compressed(path.replace(".png", ".sweep.npz"), shapes=shapes(c["sweep"]), meta=np.array(json.dumps(meta)), **clean_passes(res, tmp))
+                except Exception:
+                    print("BROKEN sweep: the picture goes on without it", flush=True)
+                    traceback.print_exc(file=sys.stdout)
             np.savez_compressed(path.replace(".png", ".layers.npz"), meta=np.array(json.dumps(meta)), **{n: np.minimum(a, 6.0e4).astype(np.float16) for n, a in L.items()})
             if os.path.basename(path).startswith("final_"):        # for the editor: every state by its own name, at the film's size
                 kept_ = path.replace(".png", ".layers.npz")

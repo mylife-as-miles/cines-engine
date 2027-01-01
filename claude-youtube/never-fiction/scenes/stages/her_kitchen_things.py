@@ -161,7 +161,7 @@ def materials():
         "mug cream": rr.glaze("mug cream", (0.620, 0.560, 0.420), (0.500, 0.430, 0.300), 0.10), "mug blue": rr.glaze("mug blue", (0.050, 0.135, 0.200), (0.022, 0.066, 0.110), 0.10),
         "coffee": coffee_mat(), "cigarette": cigarette_mat(), "dial": dial_mat(), "clock rim": rr.glaze("clock rim", (0.240, 0.036, 0.026), (0.120, 0.016, 0.012), 0.16), "clock hand": room.plastic("clock hand", (0.030, 0.016, 0.010), 0.35, 0.0),
         "clock pane": ware.clear("clock pane", (0.985, 0.985, 0.975), 1.45, smear=0.25, shadow=0.95), "oat rib": soft.knit("oat rib", (0.440, 0.300, 0.160), (0.520, 0.370, 0.215), 0.0082), "horn": room.plastic("horn button", (0.120, 0.060, 0.028), 0.22, 0.2),
-        "tea": ware.clear("tea", (0.420, 0.120, 0.022), 1.33, smear=0.0, shadow=0.6), "phone body": room.plastic("phone body", (0.020, 0.022, 0.028), 0.22, 0.1), "phone case": room.plastic("phone case", (0.230, 0.052, 0.030), 0.5, 0.2), "pottery small": ware.porcelain("pottery small", "pottery", 0.048, 0.14, gold=False),
+        "tea": ware.clear("tea", (0.420, 0.120, 0.022), 1.33, smear=0.0, shadow=0.6), "phone edge": ware.metal("phone edge", (0.420, 0.400, 0.370), 0.24, (0.300, 0.280, 0.250), 0.15, False), "phone rim": room.plastic("phone rim", (0.004, 0.0045, 0.006), 0.07, 0.2), "pottery small": ware.porcelain("pottery small", "pottery", 0.048, 0.14, gold=False),
         "table top": ware.varnish("table top lie", (0.430, 0.240, 0.105), (0.230, 0.105, 0.040), 0.30, (0.520, 0.330, 0.170)), "table leg": ware.varnish("table leg up", (0.430, 0.240, 0.105), (0.230, 0.105, 0.040), 0.34),
         "oat knit": soft.knit("oat knit", (0.420, 0.285, 0.150), (0.520, 0.370, 0.215), 0.0046), "jersey": stripes("striped jersey", (0.560, 0.520, 0.440), (0.030, 0.050, 0.095)),
         "pillow": stripes("pillowcase", (0.600, 0.540, 0.440), (0.420, 0.170, 0.150), 0.022, 0.005, 0), "tea towel": rr.cloth("tea towel", (0.600, 0.570, 0.490), (0.055, 0.170, 0.165), ((0.03, 0.05), (0.06, 0.066), (0.60, 0.62), (0.63, 0.636)), pitch=0.0016),
@@ -232,27 +232,25 @@ def mug(name, loc, turn=0.0, m="mug cream", r=0.0405, h=0.091, fill=0.0):
 
 
 def phone(loc, turn):
-    """A telephone lying on its back, its screen on. Bare glass, no marks."""
+    """A telephone lying on its back, its screen dark. Bare glass, no marks: a satin metal edge as round as a pencil, which is what the lamp
+    draws its line along, and the glass let into it with a rim of its own."""
     g = k.empty("phone_at", loc, turn)
-    w, l, t = 0.0716, 0.1480, 0.0080
-    rows = []
-    for e, z in ((-0.0026, 0.0), (-0.0006, 0.0008), (0.0, 0.0026), (0.0, t - 0.0026), (-0.0006, t - 0.0008), (-0.0022, t)):
-        q = k.rrect(w + 2 * e, l + 2 * e, 0.0105 + e, 8)
-        rows.append(np.column_stack([q, np.full(len(q), z)]))
-    R = np.array(rows)
+    w, l, t = 0.0716, 0.1480, 0.0084
+    a = np.linspace(-math.pi / 2, math.pi / 2, 15)
+    R = np.array([np.column_stack([q, np.full(len(q), t / 2 + t / 2 * math.sin(v))]) for v in a for q in (k.rrect(w - 2 * (t / 2) * (1 - math.cos(v)), l - 2 * (t / 2) * (1 - math.cos(v)), 0.0118 - (t / 2) * (1 - math.cos(v)), 10),)])
     n = R.shape[1]
-    k.mesh("phone", R.reshape(-1, 3), [k.grid_faces(n, 6, wrap=True), np.arange(n)[::-1][None].astype(np.int32), (np.arange(n) + 5 * n)[None].astype(np.int32)], M["phone body"], parent=g)
-    q = k.rrect(w - 0.0064, l - 0.0064, 0.0078, 8)
-    k.mesh("phone_screen", np.column_stack([q, np.full(len(q), t + 0.00012)]), [np.arange(len(q))[None].astype(np.int32)], M["screen"], False, parent=g)
-    rows = []                                                      # a soft case round its edge
-    for e, z in ((0.0004, 0.0), (0.0014, 0.0008), (0.0016, 0.0040), (0.0013, t + 0.0004), (0.0004, t + 0.0009), (-0.0007, t + 0.0006), (-0.0008, t - 0.0004)):
-        q = k.rrect(w + 2 * e, l + 2 * e, 0.0110 + e, 8)
-        rows.append(np.column_stack([q, np.full(len(q), z)]))
-    k.mesh("phone_case", np.array(rows).reshape(-1, 3), k.grid_faces(n, 7, wrap=True), M["phone case"], parent=g)
+    k.mesh("phone", R.reshape(-1, 3), [k.grid_faces(n, len(a), wrap=True), np.arange(n)[::-1][None].astype(np.int32), (np.arange(n) + (len(a) - 1) * n)[None].astype(np.int32)], M["phone edge"], parent=g)
+    rows = []
+    for e, z in ((0.0021, -0.0008), (0.0023, -0.0002), (0.0027, 0.0003), (0.0034, 0.0006), (0.0044, 0.00075)):
+        q = k.rrect(w - 2 * e, l - 2 * e, 0.0118 - e, 10)
+        rows.append(np.column_stack([q, np.full(len(q), t + z)]))
+    k.mesh("phone_glass", np.array(rows).reshape(-1, 3), k.grid_faces(n, 5, wrap=True), M["phone rim"], parent=g)
+    q = k.rrect(w - 0.0088, l - 0.0088, 0.0074, 10)
+    k.mesh("phone_screen", np.column_stack([q, np.full(len(q), t + 0.00075)]), [np.arange(len(q))[None].astype(np.int32)], M["screen"], False, parent=g)
     return g
 
 
-PHONE = (-0.955, -0.400, -9.0)
+PHONE = (-1.015, -0.475, -12.0)
 
 
 BOWL = (-1.232, -0.315)
@@ -262,17 +260,23 @@ def laid(on):
     """What is always there, and the two settings of the table: coffee for two on an afternoon, and the dinner kept warm that night."""
     o = lambda x, y, up=0.0005: on(x, y) + up
     # clementines, a few walnuts from home
+    k.only("dusk set night street -near -place", lambda: fruit(o))
+    for n, x, y, m in (("salt", -1.285, -0.120, "enamel white"), ("pepper", -1.270, -0.075, "mug blue")):
+        k.lathe(n, k.curve([(0.0, 0.0), (0.017, 0.0), (0.0185, 0.004), (0.016, 0.040), (0.0125, 0.052), (0.0135, 0.058), (0.0100, 0.068), (0.0, 0.070)], 5), M[m], 48).location = (x, y, o(x, y))
+    k.only("night street set", lambda: dinner_kept(o))
+    k.only("night street set -near", lambda: mug("mug_hers", (-1.172, -0.115, o(-1.172, -0.115)), 145, "mug blue"))
+    k.only("night street set -near", lambda: ware.knife("k_knife", -1.180, 0.015, o(-1.180, 0.015), 180 - 2))
+    k.only("night street -place", lambda: waiting(o))
+    k.only("set", lambda: other_place(o))
+    k.only("dusk", lambda: coffee(o))
+
+
+def fruit(o):
     bx, by = BOWL
     z = o(bx, by)
     ware.bowl("k_bowl", bx, by, z, 0.088, 0.052, turn=15)
     for i, (x, y, zz, r) in enumerate(((-0.030, -0.018, 0.040, 0.0270), (0.030, -0.020, 0.040, 0.0282), (0.002, 0.034, 0.040, 0.0275), (0.002, -0.004, 0.080, 0.0270))):
         food.orange(f"clementine_{i}", (bx + x, by + y, z + zz), r, tuple(np.random.default_rng(40 + i).uniform(-1, 1, 3)), seed=i + 5)
-    for n, x, y, m in (("salt", -1.285, -0.120, "enamel white"), ("pepper", -1.270, -0.075, "mug blue")):
-        k.lathe(n, k.curve([(0.0, 0.0), (0.017, 0.0), (0.0185, 0.004), (0.016, 0.040), (0.0125, 0.052), (0.0135, 0.058), (0.0100, 0.068), (0.0, 0.070)], 5), M[m], 48).location = (x, y, o(x, y))
-    k.only("night street set", lambda: dinner_kept(o))
-    k.only("night street", lambda: waiting(o))
-    k.only("set", lambda: other_place(o))
-    k.only("dusk", lambda: coffee(o))
 
 
 def other_place(o):
@@ -292,15 +296,13 @@ def dinner_kept(o):
     up = ware.plate("cover", hx + 0.003, hy - 0.002, z + 0.0243 + 0.0236, "plate", turn=-35)
     up.rotation_euler = (math.pi + math.radians(0.9), math.radians(0.7), math.radians(35))
     k.empty("cover_mark", (hx, hy - 0.05, z + 0.045))
-    ware.fork("k_fork", hx + 0.158, hy + 0.012, o(hx + 0.158, hy + 0.012), 180 + 2)
-    ware.knife("k_knife", hx - 0.158, hy + 0.010, o(hx - 0.158, hy + 0.01), 180 - 2)
-    soft.folded_napkin("k_napkin", (hx + 0.205, hy - 0.075, o(hx + 0.205, hy - 0.075)), 82, w=0.13, d=0.085)
-    mug("mug_hers", (hx - 0.150, hy - 0.120, o(hx - 0.15, hy - 0.12)), 145, "mug blue")
+    ware.fork("k_fork", hx + 0.166, hy + 0.004, o(hx + 0.166, hy + 0.004) + 0.0086, 180 + 2)
+    soft.folded_napkin("k_napkin", (hx + 0.168, hy + 0.002, o(hx + 0.168, hy + 0.002)), 86, w=0.145, d=0.082)
 
 
 def waiting(o):
     """Where somebody sat and waited: tea gone cold, and the telephone, face up and dark."""
-    mug("mug_cold", (-0.790, -0.235, o(-0.79, -0.235)), -25, "mug cream", r=0.043, h=0.086, fill=0.55)
+    mug("mug_cold", (-0.800, -0.120, o(-0.800, -0.120)), -25, "mug cream", r=0.043, h=0.086, fill=0.55)
     x, y, t = PHONE
     phone((x, y, o(x, y, 0.0004)), t)
     k.empty("phone_mark", (x, y - 0.02, o(x, y) + 0.008))
@@ -500,6 +502,10 @@ def clutter():
     for i, (x, zc, s) in enumerate(((-0.215, 1.820, 0.155), (-0.020, 1.935, 0.110), (0.120, 1.845, 0.085), (-0.285, 1.665, 0.080))):
         o = k.mesh("paper_flake", [(-s / 2, 0, -s / 2), (s / 2, 0, -s / 2), (s / 2, 0, s / 2), (-s / 2, 0, s / 2)], np.array([[0, 1, 2, 3]]), M["flake"], False, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
         o.location, o.rotation_euler = (x, yg, zc), (0, 0.4 * i + 0.2, 0)
+    k.only("night dusk set street -near", oven_towel)
+
+
+def oven_towel():
     # tea towel over the oven's bar
     V, F, uv, nu, nv = k.sheet(0.34, 0.62, 0.0125)
     xb = room.X1 - 0.600 - 0.046
@@ -647,16 +653,16 @@ def cardigan(at, turn, high=0.93, seat_h=0.455):
                 cloth=dict(mass=0.48, tension_stiffness=14.0, compression_stiffness=14.0, shear_stiffness=5.0, bending_stiffness=1.3, air_damping=2.5, quality=9),
                 collide=dict(distance_min=0.003, use_self_collision=True, self_distance_min=0.005, collision_quality=4))
     W = k.place(P, (*at, 0), (0, 0, math.radians(turn)))
-    vee = (L[F] > 0.5).all(1) & (y[F].mean(1) > 0.405) & (np.abs(x[F].mean(1)) < 0.006 + 0.074 * (y[F].mean(1) - 0.405) / 0.225)
+    vee = (L[F] > 0.5).all(1) & (y[F].mean(1) > 0.512) & (np.abs(x[F].mean(1)) < 0.006 + 0.074 * (y[F].mean(1) - 0.512) / 0.118)
     ob = k.mesh("cardigan", W, F[~vee], M["oat knit"], uv=np.stack([x + 1.3 * (L < 0), y], 1))
     k.solid(ob, 0.0034, 0.0)
     k.subdiv(ob)
     h = Hung(U, L, F, W)
     ln = np.linspace
-    X, Y_ = ruled([(-0.018, 0.004), (-0.018, 0.405)], [(0.018, 0.004), (0.018, 0.405)], 7, 44)
+    X, Y_ = ruled([(-0.018, 0.004), (-0.018, 0.512)], [(0.018, 0.004), (0.018, 0.512)], 7, 54)
     h.patch("cardigan_band", X, Y_, 0.0042, "oat rib", 0.0036)
     for s_ in (-1, 1):
-        X, Y_ = ruled([(s_ * 0.002, 0.395), (s_ * 0.042, 0.520), (s_ * 0.076, 0.640)], [(s_ * 0.036, 0.385), (s_ * 0.078, 0.510), (s_ * 0.112, 0.630)], 7, 30)
+        X, Y_ = ruled([(s_ * 0.002, 0.502), (s_ * 0.040, 0.572), (s_ * 0.076, 0.640)], [(s_ * 0.034, 0.486), (s_ * 0.076, 0.560), (s_ * 0.112, 0.630)], 7, 24)
         h.patch("cardigan_neck", X, Y_, 0.0050 + 0.0030 * np.sin(ln(0, 1, 7)[None] * math.pi), "oat rib", 0.0038)
         a, b = np.array((s_ * 0.452, 0.1425)), np.array((s_ * 0.548, 0.1975))
         ax = np.array((s_ * 0.5, -0.866))
@@ -668,7 +674,7 @@ def cardigan(at, turn, high=0.93, seat_h=0.455):
     X, Y_ = np.meshgrid(ln(-0.250, 0.250, 40), ln(0.002, 0.056, 6))
     h.patch("cardigan_hem", X, Y_, 0.0026, "oat rib", 0.0034)
     V, Fb = k.lathe_geo([(0.0, 0.0), (0.0096, 0.0), (0.0104, 0.0012), (0.0100, 0.0026), (0.0078, 0.0022), (0.0, 0.0018)], 24)
-    for i, yy in enumerate(ln(0.045, 0.375, 5)):
+    for i, yy in enumerate(ln(0.045, 0.478, 6)):
         p, n = h.at(np.array([0.0]), np.array([yy]))
         o = k.mesh("cardigan_button", V, Fb, M["horn"])
         o.location = tuple(p[0] + n[0] * 0.0088)

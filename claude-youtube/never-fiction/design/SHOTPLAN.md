@@ -48,7 +48,7 @@ Made from `script/script.json` and `script/tools/shots.py`; change those, not th
 | 2.05a | 2:13.8 | 7.7 | student_room | day | day |  | His room by day: a mug, a duvet, a rucksack. It could be anybody's. | drift left |
 | 2.06a | 2:21.5 | 6.1 | evidence_table | sheet_decision | lamp |  | A plain sheet with one line on it. The lamp moves along the words: “murder a stranger without getting caught”. | the light moves |
 | 2.07a | 2:27.6 | 6.0 | evidence_table | face_down | lamp | hand | A phone on the oak. A hand turns it face down and leaves. | still |
-| 2.08a | 2:33.6 | 6.2 | lockers | wide | night | student | A corridor of plain doors. He is far down it, from behind, and the lamps wake one by one as he walks. | still, the lamps move |
+| 2.08a | 2:33.6 | 6.2 | lockers | wide | night | student | A dark corridor of plain doors, nobody in it. The lamps wake one after another, away from us, as if someone were passing under them. The last one finds him far down, still, his back to us, at his door. | still, the lamps move |
 | 2.08b | 2:39.8 | 2.9 | lockers | door | night |  | A metal door comes down. Nothing is said over it. | still |
 | 2.10a | 2:42.7 | 3.5 | student_room | wall | tv |  | The light on the wall stops dead, as if somebody had pressed pause. | still |
 | 2.11a | 2:46.2 | 12.5 | real | judge_5 |  |  | The judge, filmed in court. His words and their sound wave. |  |
@@ -72,7 +72,7 @@ Made from `script/script.json` and `script/tools/shots.py`; change those, not th
 | 2.24a | 4:15.6 | 3.0 | real | bodycam_a |  |  | The police's own film, as it is. Where it goes close on his hand, we only hear it. |  |
 | 2.25a | 4:18.6 | 12.0 | real | bodycam_b |  |  | It goes on after a cut you can see. We have heard the last sentence before. |  |
 | 2.26a | 4:30.6 | 5.5 | real | bodycam_c |  |  | The police film ends here. |  |
-| 2.27a | 4:36.1 | 4.6 | hospital_bay | nurse | night | nurse, student | A nurse from behind draws the curtain. Past her, his back is a quarter of the picture. | the curtain moves |
+| 2.27a | 4:36.1 | 4.6 | hospital_bay | nurse | night | nurse, student | A nurse from behind, her hand still on the curtain she has just drawn. The cloth swings and settles. Past her, his back is a quarter of the picture. | the curtain settles |
 | 2.27b | 4:40.7 | 4.6 | hospital_bay | him | night | student | The first shot of the film again, from further away. The clock is bigger than he is. | push 3% |
 | 2.28a | 4:45.3 | 2.6 | shared_hall | landing | police | officer_a | The picture from the opening: the shut door, the white light under it, an officer's back. He thinks he's going back there. | still |
 | 2.29a | 4:47.9 | 2.6 | student_room | chair | tv goes off |  | The light on his wall clicks off. An empty chair, a street lamp through the blind. | still |

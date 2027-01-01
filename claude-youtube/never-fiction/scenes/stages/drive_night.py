@@ -169,7 +169,7 @@ ALSO = {"arrive": tuple(f"head{i}" for i in range(6)), "step": ("porch",), "far_
 ALIAS = {"frost": "mist", "day": "afternoon"}
 
 # strengths of the light groups in the mix (linear); a state, then a camera, may have its own
-GAINS = dict(tail=0.10, gold=1.5, near_wall=2.6, near_car=0.95, near_glass=0.25, near_floor=0.45)
+GAINS = dict(tail=0.10, gold=1.5, near_wall=2.6, near_car=1.10, near_glass=0.25, near_floor=0.45)
 STATE_GAINS = {
     "blue": {f"blue{i}": k for i, k in enumerate((1.0, 0.25, 0.0, 0.0, 0.0, 0.25))},
     "lit": {f"blue{i}": k for i, k in enumerate((0.6, 1.0, 0.25, 0.0, 0.0, 0.0))},
@@ -249,7 +249,7 @@ def build(cast=True):
     st.manhole(9.4, 0.15)
     told("ground")
     # ---- the two cars
-    her = cars.car("her", cars.HERS, mt.car_mats("her", "#86A8C4", 0.50, 0.80))
+    her = cars.car("her", cars.HERS, mt.car_mats("her", "#86A8C4", 0.50, 1.30))
     cars.place(her, *HER_AT, 90.0, st.ground)
     red = cars.car("red", cars.RED, mt.car_mats("red", "#5E1517", 0.20, 1.15))
     cars.place(red, *RED_AT, 90.6, st.ground)

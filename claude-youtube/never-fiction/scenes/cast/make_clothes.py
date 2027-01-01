@@ -153,7 +153,15 @@ def drape(w, cid, pose, name, log=print, seconds=None, settle=300, save=True):
         C = s.cloth(guided=led)
         still = D.follow(s.x[C.pins], B[0][:len(w.P)], w.F, [b[:len(w.P)] for b in B]) if len(C.pins) else None
         C.run([B[0]], 60, targets=None if still is None else still[:1], label=f"{name} settles")
-        C.run(B, int(300 * seconds), targets=still, label=f"{name} into {pose}")
+        fine = r.get("fine")                                     # the last of the way with a finer net, where the folds are to be soft
+        k = int(round((len(B) - 1) * (fine.get("at", 0.7) if fine else 1)))
+        C.run(B[:k + 1], int(300 * seconds * k / (len(B) - 1)), targets=None if still is None else still[:k + 1], label=f"{name} into {pose}")
+        if fine:
+            s.body = B[k]
+            s.finer(D.to_world(C.x), fine["where"], fine.get("bend", 1.0))
+            sewn = np.concatenate([sewn, s.x[len(sewn):]])
+            C = s.cloth(guided=led)
+            C.run(B[k:], int(300 * seconds * (1 - k / (len(B) - 1))) + 30, targets=None if still is None else still[k:], label=f"{name} on into {pose}, finer")
         if led:
             keep = np.isin(C.pins, s.pins)
             still = still[:, keep] if len(s.pins) else None

@@ -52,7 +52,9 @@ def flat(tk, pick):
         if re.search(r'\d', w):
             r = readings(w); w = r[pick[k] % len(r)]; k += 1
         out += [(x, raw) for x in w.split()]
-    return out
+    big = ('hundred', 'thousand')                              # "a hundred and seventy" = "one hundred seventy"
+    out = [('one', r) if x == 'a' and i + 1 < len(out) and out[i + 1][0] in big else (x, r) for i, (x, r) in enumerate(out)]
+    return [(x, r) for i, (x, r) in enumerate(out) if not (x == 'and' and i and out[i - 1][0] in big)]
 
 
 def compare(script, heard):
@@ -122,20 +124,18 @@ def main():
         e, A, B, ops = compare(l['spoken'], heard); errs += e; total += len(A)
         diffs = [(' '.join(x for x, _ in A[i1:i2]), ' '.join(x for x, _ in B[j1:j2])) for op, i1, i2, j1, j2 in ops if op != 'equal']
         x = decode(D / l['file'], 24000).astype(float); c, at = click(x, 24000); ph, pa = shape(x, 24000)
-        raw = l['spoken'].split(); rests = []                      # each pause, and whether the script has a mark where it falls
-        for s, ln in pa:
-            k = min(range(len(words)), key=lambda i: abs(words[i].end - s)) if words else None
-            w = words[k].word.strip() if k is not None else '?'; key = re.sub(r"[^\w']", '', w.lower())
-            mark = any(re.sub(r"[^\w']", '', r.lower().replace('’', "'")) == key and re.search(r'[.,;:?!…”—]$', r) for r in raw)
-            rests.append({'after': w, 'at': round(s, 2), 'length': round(ln, 2), 'mark': mark})
+        near = lambda t: min(words, key=lambda w: abs(w.end - t)).word.strip() if words else '?'      # roughly: its word times are loose
+        rests = [{'at': round(t, 2), 'length': round(n, 2), 'after': near(t)} for t, n in pa]
+        marks = len(re.findall(r'[.,;:?!…—–](?=[”"’)]*\s)', l['spoken']))
         lev = [p[2] for p in ph]; levels += lev
         rep = {'id': l['id'], 'heard': heard, 'differences': diffs, 'wpm': round(l['words'] / l['duration'] * 60), 'click': round(c, 1), 'pauses': rests,
                'phrase_levels_db': [round(v, 1) for v in lev], 'word_times': [[w.word.strip(), round(float(w.start), 2), round(float(w.end), 2)] for w in words]}
         report.append(rep)
         print(f"{l['id']:6s}{'word for word' if not diffs else str(len(diffs)) + ' difference(s)':16s}{rep['wpm']:4d} wpm   pauses "
-              + (', '.join(f"{r['length']:.2f} after “{r['after']}”" for r in rests) or 'none'), flush=True)
+              + (', '.join(f"{r['length']:.2f}" for r in rests) or 'none'), flush=True)
         look += [f"{l['id']} the script has “{p}”, heard “{q}”" for p, q in diffs]
-        look += [f"{l['id']} a pause of {r['length']:.2f} s after “{r['after']}”, where the script has no mark" for r in rests if not r['mark'] and r['length'] >= 0.2]
+        long = [r for r in rests if r['length'] >= .2]
+        if len(long) > marks: look.append(f"{l['id']} {len(long)} pauses for {marks} marks in the text: " + ', '.join(f"{r['length']:.2f} s at {r['at']:.1f} (near “{r['after']}”)" for r in long))
         if c > 10: look.append(f"{l['id']} a click at {at:.2f} s (stands {c:.0f} times above the sound round it)")
         if max(abs(x[0]), abs(x[-1])) > .002 or np.abs(x).max() > .99: look.append(f"{l['id']} the take starts or ends abruptly, or clips")
         if lev and max(lev) - min(lev) > 5: look.append(f"{l['id']} phrase levels differ by {max(lev) - min(lev):.1f} dB")

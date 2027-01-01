@@ -2,11 +2,12 @@
 """The film: every shot of the cut -> out/film/shots/, joined with straight cuts, the sound under it.
 
     <gfx python> edit/film.py [--from 0.01] [--to 0.07] [--size 1920x1080] [--silent] [--phone] [--as-planned] [--only 0.05b,0.06a]
-                              [--again] [--out FILE]
+                              [--again] [--out FILE] [--look sheet.png]
 
 --from and --to take a row (0.07) or a shot (0.05b); without them it is the whole film. It cuts whatever is finished: cut.py says
 which picture every shot has today, and out/film/missing.txt lists what only stands in. A shot is made again only if its picture,
 its length, its move or its print has changed. --silent leaves the sound out, --phone adds the 720p copy for a telephone.
+--look sheet.png makes no film: it puts the first, middle and last frame of every shot into one picture, in seconds.
 
 On the shared machine (it stops after GFX_BUDGET seconds and goes on in its next turn):
     HEAVY_PRIO=4 HEAVY_NAME=edit gfx/long.sh /root/venv-gfx/bin/python edit/film.py ...
@@ -114,26 +115,10 @@ def recipe(s, spec, size, hold):
     return dict(v=VERSION, size=size, frames=s["frames"], picture={k: v for k, v in p.items() if k != "width"}, files=[x for x in map(st, files) if x], spec=spec, hold=hold, grade=grade, captions=s.get("captions"))
 
 
-def make(s, spec, size, f, hold):
-    """One shot -> one file with exactly its frames."""
-    p, n, (w, h) = s["picture"], s["frames"], size
+def still(s, spec, size, hold):
+    """The camera in front of a picture: a function that gives frame i (0..) of the shot, the print that goes over it, and a note."""
+    p, n, (w, h), note = s["picture"], s["frames"], size, None
     seed = 1000 + zlib.crc32(s["id"].encode()) % 90000
-    enc = [*encoder(size), "-video_track_timescale", "12288", "-an", "-movflags", "+faststart", f]
-    words = captions(s)
-    over = lambda vf: ["-vf", f"{vf},{TO_YUV}"] if not words else [x for q in words for x in ("-i", q)] + ["-filter_complex", layers(vf, len(words), size), "-map", "[v]"]
-    if p["source"] in ("a", "real"):
-        src = p["file"] if p["source"] == "a" else p["clip"]
-        have = frames_in(P(src))
-        if p["source"] == "a":
-            vf = f"scale={w}:{h}:flags=lanczos,tpad=stop_mode=clone:stop_duration=30"
-            if have < n: print(f"   {s['id']}: its clip has {have} pictures, the cut needs {n}: the last one is held", flush=True)
-            cmd = ["-i", P(src), *over(vf)]
-        else:                                                         # real footage: as it is, whole, on a dark ground if it has another shape
-            vf = f"fps={FPS}:round=near,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,pad={w}:{h}:-1:-1:0x0B0D0E,tpad=stop_mode=clone:stop_duration=30"
-            a = C.load(os.path.join(HERE, "real.json"))[p["row"]]
-            cmd = ["-ss", f"{a['from'] + p['offset']:.4f}", "-i", P(src), *over(vf)]
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *cmd, "-frames:v", str(n), *enc], check=True)
-        return
     if p["source"] == "e": a, vf = cloth(s["place"], s["cam"], (int(w * 1.12), int(h * 1.12))), moving(print_of(s["place"]), seed)
     elif p.get("printed") and not p.get("flat"): a, vf = see(p["file"], size), moving(print_of(s["place"]), seed)          # the picture before its print: so the grain moves
     else: a, vf = see(p["file"], size), GRAIN.format(seed=seed)
@@ -143,15 +128,52 @@ def make(s, spec, size, f, hold):
     if p.get("depth") and any(m.values()):
         z, lens = D.load([p["depth"][0], P(p["depth"][1])], size)
         cam = M.Deep(a, {**m, "circles": spec.get("circles")}, size, z, lens, hold.get("hold"), **more)
-        if cam.share < .99: print(f"   {s['id']}: {cam.share:.0%} of the move, or the picture's border would show", flush=True)
+        if cam.share < .99: note = f"only {cam.share:.0%} of the move, or the picture's border would show"
     else: cam = M.Flat(a, m, size, tuple(hold.get("hold", (.5, .5))), hold.get("frame", 0.0))
-    ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", *over(vf), *enc], stdin=subprocess.PIPE)
-    last, was = None, None
-    for q in u:
-        if last is None or q != was: last, was = cam.frame(q).tobytes() if any(m.values()) or last is None else last, q
-        ff.stdin.write(last)
-    ff.stdin.close()
-    if ff.wait(): raise SystemExit(f"{s['id']}: ffmpeg failed")
+    first = None if any(m.values()) else cam.frame(u[0])              # a still is a still
+    return (lambda i: cam.frame(u[i]) if first is None else first), vf, note
+
+
+def make(s, spec, size, f, hold):
+    """One shot -> one file with exactly its frames. Returns what the lead should know about it, or nothing."""
+    p, n, (w, h), note = s["picture"], s["frames"], size, None
+    enc = [*encoder(size), "-video_track_timescale", "12288", "-an", "-movflags", "+faststart", f]
+    words = captions(s)
+    over = lambda vf: ["-vf", f"{vf},{TO_YUV}"] if not words else [x for q in words for x in ("-i", q)] + ["-filter_complex", layers(vf, len(words), size), "-map", "[v]"]
+    if p["source"] == "a":
+        have = frames_in(P(p["file"]))
+        if have < n: note = f"its clip has {have} pictures, the cut needs {n}: the last one is held for {(n - have) / FPS:.1f} s"
+        cmd = ["-i", P(p["file"]), *over(f"scale={w}:{h}:flags=lanczos,tpad=stop_mode=clone:stop_duration=30")]
+    elif p["source"] == "real":                                       # real footage: as it is, whole, on a dark ground if it has another shape
+        a = C.load(os.path.join(HERE, "real.json"))[p["row"]]
+        cmd = ["-ss", f"{a['from'] + p['offset']:.4f}", "-i", P(p["clip"]), *over(f"fps={FPS}:round=near,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,pad={w}:{h}:-1:-1:0x0B0D0E,tpad=stop_mode=clone:stop_duration=30")]
+    else:
+        frame, vf, note = still(s, spec, size, hold)
+        ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", *over(vf), *enc], stdin=subprocess.PIPE)
+        for i in range(n): ff.stdin.write(frame(i).tobytes())
+        ff.stdin.close()
+        if ff.wait(): raise SystemExit(f"{s['id']}: ffmpeg failed")
+        return note
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *cmd, "-frames:v", str(n), *enc], check=True)
+    return note
+
+
+def look(cut, take, size, out):
+    """First, middle and last frame of each shot beside each other, without making the shot."""
+    import check
+    hold, rows = M.settings(), []
+    for k in take:
+        s = cut["shots"][k]; p, n = s["picture"], s["frames"]; row = []; at = (0, n // 2, n - 1)
+        how = {**hold.get(f"{s['place']}/{s['cam']}", {}), **hold.get(s["id"], {})}
+        if p["source"] in ("a", "real"):
+            f, t0 = (P(p["file"]), 0.0) if p["source"] == "a" else (P(p["clip"]), C.load(os.path.join(HERE, "real.json"))[p["row"]]["from"] + p["offset"])
+            row = [check.grab(f, t0 + i / FPS, size) for i in at]
+        else:
+            frame, vf, note = still(s, M.spec(cut["shots"], k), size, how)
+            for i in at: row.append(np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{size[0]}x{size[1]}", "-i", "-", "-vf", vf + ",format=rgb24", "-f", "rawvideo", "-"], input=frame(i).tobytes(), capture_output=True, check=True).stdout, np.uint8).reshape(size[1], size[0], 3))
+            if note: print(f"{s['id']}: {note}")
+        rows.append(row)
+    check.sheet(rows, out); print(out, [cut["shots"][k]["id"] for k in take])
 
 
 def captions(s):
@@ -193,13 +215,13 @@ def segments(cut, take, size, again=False):
         how = {**hold.get(f"{s['place']}/{s['cam']}", {}), **hold.get(s["id"], {})}
         key = hashlib.sha1(json.dumps(recipe(s, spec, size, how), sort_keys=True).encode()).hexdigest()[:16]
         out.append(f)
-        if not again and made.get(s["id"]) == key and os.path.exists(f): continue
+        if not again and made.get(s["id"], [0])[0] == key and os.path.exists(f): continue
         if new and time.time() - START > BUDGET: print(f"gives the machine back after {time.time() - START:.0f} s, {len(out) - 1} of {len(take)} shots are there", flush=True); sys.exit(3)
-        t = time.time(); make(s, spec, size, f + ".part.mp4", how); os.replace(f + ".part.mp4", f)
-        made[s["id"]] = key; new += 1
+        t = time.time(); note = make(s, spec, size, f + ".part.mp4", how); os.replace(f + ".part.mp4", f)
+        made[s["id"]] = [key, note]; new += 1
         json.dump(made, open(book + ".tmp", "w"), indent=0, sort_keys=True); os.replace(book + ".tmp", book)
-        print(f"{s['id']:7s} {s['frames']:4d} frames  {s['picture']['source']:4s} {s['place']}/{s['cam']}  {s['move'] or 'footage'}  {time.time() - t:.1f} s", flush=True)
-    return out
+        print(f"{s['id']:7s} {s['frames']:4d} frames  {s['picture']['source']:4s} {s['place']}/{s['cam']}  {s['move'] or 'footage'}  {time.time() - t:.1f} s{'  ' + note if note else ''}", flush=True)
+    return out, [f"  {cut['shots'][k]['id']:7s} {made[cut['shots'][k]['id']][1]}" for k in take if made[cut["shots"][k]["id"]][1]]
 
 
 # ------------------------------------------------------------------------------------------------ the film
@@ -207,7 +229,7 @@ def join(files, sound, f):
     """One after the other, straight cuts, nothing encoded again."""
     lst = f + ".list.txt"
     with open(lst, "w") as o: o.writelines(f"file '{x}'\n" for x in files)
-    a = ["-i", sound, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "256k", "-ar", "48000"] if sound and not sound.endswith(".m4a") else ["-i", sound, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "copy"] if sound else []
+    a = ["-i", sound, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "256k", "-ar", "48000"] if sound else []      # as mix.py has measured it
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *a, "-c:v", "copy", "-movflags", "+faststart", f + ".part.mp4"], check=True)
     os.replace(f + ".part.mp4", f); os.remove(lst)
 
@@ -227,12 +249,14 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b"); a.add_argument("--only"); a.add_argument("--size", default="1920x1080")
     for k in ("silent", "phone", "as-planned", "again"): a.add_argument("--" + k, action="store_true")
-    a.add_argument("--out"); a = a.parse_args()
+    a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a = a.parse_args()
     size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
     subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if a.as_planned else []), check=True)
     cut = C.load(P("out/edit/cut_planned.json") if a.as_planned else os.path.join(HERE, "cut.json"))
     take = shots_of(cut, a.a, a.b, only)
-    files = segments(cut, take, size, a.again)
+    if a.look: look(cut, take, size, a.look); return
+    files, notes = segments(cut, take, size, a.again)
+    if notes: open(os.path.join(OUT, f"missing{'_planned' if a.as_planned else ''}.txt"), "a", encoding="utf8").write("\nSEEN WHILE MAKING THE SHOTS\n" + "\n".join(notes) + "\n")
     if only: print(f"{len(files)} shots in {os.path.dirname(files[0])}"); return
     part = bool(a.a or a.b)
     name = "never_fiction" + (f"_{a.a or 'start'}-{a.b or 'end'}" if part else "") + ("_planned" if a.as_planned else "") + ("" if size[1] == 1080 else f"_{size[1]}p") + ("_silent" if a.silent else "")

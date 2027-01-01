@@ -63,6 +63,30 @@ def only(tag, *roots):
     return roots
 
 
+def person(who, pose, at, cameras, tag=None):
+    """Somebody of the cast on a marked place (scenes/cast_link.py), loaded only when a camera of this run has the tag (their name) in
+    its `show`. None while they are not made yet; a final of such a camera is refused then."""
+    import sys
+    tag, a = tag or who, sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    run = a[1].split(",") if len(a) > 1 and a[1] != "all" else list(cameras)
+    see = [n for n in run if n in cameras and tag in cameras[n].get("show", ())]
+    if not see:
+        return None
+    sys.path.insert(0, os.path.join(HERE, ".."))
+    import cast_link
+    if pose not in cast_link.poses().get(who, []):
+        if len(a) > 2 and os.path.basename(a[2]).startswith("final"):
+            raise SystemExit(f"{see}: {who} ({pose}) is not made yet, so no final of this camera")
+        print(f"PERSON {who} ({pose}) is not made yet: {see} without them", flush=True)
+        return None
+    p = cast_link.place(who, pose, at=at)
+    for o in p.objects:
+        if not o.get("never_rendered"):
+            o["only"] = tag
+    print(f"PERSON {who} ({pose}) at {at}: " + ", ".join(f"{n} {p.behind(cameras[n]['loc']):.0f} degrees from their front" for n in see), flush=True)
+    return p
+
+
 def mesh(name, V, F, m=None, smooth=35.0, uv=None, idx=None, parent=None, loc=None, rot=None, attrs=None):
     """V (n, 3); F an (k, 3|4) int array or a list of tuples; uv per vertex; smooth: sharp edges over this angle, None flat."""
     V = np.asarray(V, np.float32).reshape(-1, 3)

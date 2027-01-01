@@ -4,9 +4,10 @@ Every tube is a light group of its own (t1 nearest .. t8), so one render gives t
 other, or going out again. The cool light is a loading door's window at the far end.
 
 Cameras: wide (low, close to the doors, the corridor running away; somebody far down it), door (one door coming down: door is shut,
-door_up is the same picture with it open; lockers_door.py makes the clip from the two), lock (the only padlock). Places: student_spot
-(where he is a tenth of the picture's height in `wide`), student_from (where he is when the shot begins), both facing away.
-him_size: `wide` with a stand-in.
+door_up is the same picture with it open; lockers_door.py makes the clip from the two), lock (the only padlock). Place: student_spot,
+far down the corridor in front of his open door, his back to us, a tenth of the picture's height in `wide`. We don't see him walk: the
+lamps wake one after the other, away from us, as if somebody were passing under them, and the last one finds him standing there
+(hospital_bay_relight.py, program wake). him_size: `wide` with a stand-in.
 
     heavy <bpy python> -I scenes/shoot.py -- lockers wide out/stages/lockers/prev_wide.png --res 960x540 --spp 24
 """
@@ -26,7 +27,7 @@ import hospital_bay_kit as kit  # noqa: E402
 import hospital_bay_layers as ll  # noqa: E402
 import hospital_bay_mats as mats  # noqa: E402
 import setkit as sk  # noqa: E402
-from hospital_bay_kit import M, Mat, dup, holder, lathe, light, loft, mesh, only, prism, quads, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
+from hospital_bay_kit import M, Mat, dup, holder, lathe, light, loft, mesh, only, person, prism, quads, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
@@ -35,6 +36,7 @@ ROOF = 3.35
 TUBES = [0.9 + 3.35 * k for k in range(8)]
 N_DOORS = int((Y1 - Y0) / PITCH)
 MOVES, UP = (1, 5), 1.38                                                            # the door that comes down: right wall, sixth from the near end; how far up it starts
+HIS, OPEN = (0.20, 24.72), (1, 22)                                                  # where he stands, under the last lamp, and his door beside him, open
 WHITE = (0.82, 1.00, 0.82)
 
 
@@ -194,6 +196,10 @@ def unit(h, k, side, locked):
     if (side, k_of(k, side)) == MOVES:
         only("down", curtain(o, a + 0.003, w, 2, 0.0, False))
         only("up", curtain(o, a + 0.003, w, 2, UP, False))
+        inside(o, a)
+        return o
+    if (side, k_of(k, side)) == OPEN:
+        curtain(o, a + 0.003, w, q, 1.86, False)
         inside(o, a)
         return o
     curtain(o, a + 0.003, w, q, 0.004 * (rng.random() < 0.3), locked)
@@ -408,22 +414,21 @@ STATES = {**{f"s{n}": lit(n) for n in range(1, 8)}, "out": lit(0)}
 Y_LOCK = Y0 + PITCH * 4.5
 Y_DOOR = Y0 + PITCH * (MOVES[1] + 0.5)
 WIDE = dict(loc=(-0.50, 0.62, 1.02), aim=(0.20, 8.0, 0.98), lens=26, focus="student_spot", fstop=5.6, shift=(0.0, -0.01))
-TENTH = WIDE["loc"][1] + 1.78 * 10 * 26 / 20.25                                     # where somebody 1.78 m tall is a tenth of its height
 DOOR_CAM = dict(loc=(-0.72, Y_DOOR - 0.98, 0.60), aim=(0.80, Y_DOOR + 0.12, 0.60), lens=29, shift=(0.0, -0.075), focus="door mark", fstop=4.0, gains=lit(4), skip=("t6", "t7", "t8"))
 CAMERAS = {
-    "wide": dict(WIDE, gains=lit(5), states=STATES),
+    "wide": dict(WIDE, gains=dict(lit(8), yard=0.12), states=STATES, show=("down", "student")),
     "door": dict(DOOR_CAM),
     "door_up": dict(DOOR_CAM, show=("up",)),
     "lock": dict(loc=(0.34, 2.72, 1.10), aim=(0.772, 3.40, 0.955), lens=70, focus="padlock", fstop=3.2, gains=lit(2), states=STATES),
 }
-CAMERAS["him_size"] = dict(CAMERAS["wide"], show=("down", "figure"), gains=lit(7))
+CAMERAS["him_size"] = dict(CAMERAS["wide"], show=("down", "figure"))
 for c_ in CAMERAS.values():
     c_["before"] = look
 
 
-def stand_in(y):
+def stand_in(x, y):
     """Somebody standing with the back to us, only as big as he will be."""
-    h = holder("stand in", (0.10, y, 0), 0)
+    h = holder("stand in", (x, y, 0), -30)
     for z0, z1, w, d in ((0.0, 0.86, 0.30, 0.20), (0.84, 1.50, 0.44, 0.24)):
         rbox("body", (w, d, z1 - z0), (0, 0, (z0 + z1) / 2), M["grey plastic"], 0.08, 4, parent=h)
     lathe("head", [(0, -0.12), (0.06, -0.10), (0.085, -0.03), (0.088, 0.03), (0.07, 0.09), (0.03, 0.118), (0, 0.12)], M["black plastic"], 24, parent=h, loc=(0, 0, 1.66), smooth=60)
@@ -434,8 +439,8 @@ def build(cast=True):
     build_mats()
     shell()
     lamps()
-    spot("student_spot", (0.10, TENTH, 0.0), (0.0, 1.0))
-    spot("student_from", (0.10, TENTH - 7.3, 0.0), (0.0, 1.0))
+    spot("student_spot", (*HIS, 0.0), (0.50, 0.87))                                 # away from us, turned a little to his door
     holder("door mark", (HALF, Y_DOOR - 0.1, 0.5))
-    only("figure", stand_in(TENTH))
+    only("figure", stand_in(*HIS))
+    person("student", "stand", "student_spot", CAMERAS)
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)

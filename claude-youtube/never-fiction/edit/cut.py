@@ -24,6 +24,7 @@ import os
 import re
 import struct
 import sys
+import textwrap
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -164,7 +165,7 @@ def best(pics, cam, cams, state=None, final=None):
     return max(hit, key=lambda h: h[:4]) if hit else None
 
 
-def picture(shot, place, cam, state, uses, cams):
+def picture(shot, place, cam, state, uses, cams, light):
     """Where the picture comes from: a a finished clip, b a final still, c the best look at the same camera, d the nearest picture
     of the same place, e dark cloth."""
     s, c = slug(state or ""), P("out/clips")
@@ -174,13 +175,19 @@ def picture(shot, place, cam, state, uses, cams):
         if os.path.exists(f): return dict(source="a", file=rel(f), own=n == shot)
     if place == "real": return dict(source="e")
     pics = shelf(place)
+    if place == "photo":
+        h = next((q for n in dict(first=["first"], tune=["tune", "later"]).get(cam, [cam]) for q in pics if q[0] == n), None)
+        if h: return dict(source="c", file=rel(h[5]), printed=rel(h[5]), width=h[3], flat=True)
     for source, final in (("b", True), ("c", False)):
         h = best(pics, cam, cams, s, final) if place != "photo" else None
+        if h and final and not h[1] and h[6][len(cam) + 1:] in light.get((place, cam), ()):            # finished, but in another light than this shot's
+            source = "c"
         if h:
             q = dict(source=source, file=rel(h[4]), printed=rel(h[5]) if h[5] else None, width=h[3])
             deep = depth.find(h[4], cam)
             if deep: q["depth"] = [deep[0], rel(deep[1])]
             if s and h[1] < 2: q["state_not_sure"] = True
+            if source == "c" and final: q["other_light"] = h[6][len(cam) + 1:].replace("_", " ")
             return q
     near = NEAR.get(place, {})
     if near is None: return dict(source="e")
@@ -210,7 +217,7 @@ def build(as_planned=False):
     on, uses, cams, shots = moves_on(plan), {}, {}, []
     for q in plan:
         for w in [q] + ([dict(q["alt"], state="")] if q.get("alt") else []): uses.setdefault((w["place"], w["cam"]), set()).add(w["state"]); cams.setdefault(w["place"], set()).add(w["cam"])
-    uses = {k: len(v) for k, v in uses.items()}
+    light = {k: {slug(x) for x in v if x} for k, v in uses.items()}; uses = {k: len(v) for k, v in uses.items()}
     table_marks = {c: {**({"wakes": v["wake"]} if "wake" in v else {}), **{f"lights up {i + 1}": x for i, x in enumerate(v.get("on", []))}} for c, v in load(P("gfx/table/times.json"), {}).items() if isinstance(v, dict)}
     for r in rows:
         mine, whole, at = by[r["id"]], sum(q["sec"] for q in by[r["id"]]), [r["t"]]
@@ -224,7 +231,7 @@ def build(as_planned=False):
                 place, cam, state, alt = q["alt"]["place"], q["alt"]["cam"], "", True
             s = dict(id=q["id"], row=r["id"], place=place, cam=cam, state=state, move=q["move"] or ("" if place == "real" else "push 2%"), start=frame(t), end=frame(t1))
             if alt: s["stands_for"] = q["cam"]
-            s["picture"] = dict(source="real", clip=r["clip"]["file"], row=r["id"], offset=round(t - r["t"], 4)) if place == "real" and r.get("clip") else picture(q["id"], place, cam, state, uses, cams[place])
+            s["picture"] = dict(source="real", clip=r["clip"]["file"], row=r["id"], offset=round(t - r["t"], 4)) if place == "real" and r.get("clip") else picture(q["id"], place, cam, state, uses, cams[place], light)
             m = {**table_marks.get({"2.22a": "owner_phone_days"}.get(q["id"], cam), {}), **MARKS.get(q["id"], {})} if place != "real" else {}
             if m: s["marks"] = m
             shots.append(s)
@@ -369,17 +376,23 @@ def missing(cut, f):
     for s in S:
         p, name = s["picture"], f"{s['place']} / {s['cam']}" + (f" / {s['state']}" if s["state"] else "")
         note = []
-        if p["source"] in "cde" and p["source"] != "real": note.append(SAYS[p["source"]] + (f": {p['file']}" if p.get("file") else ""))
+        if p["source"] in ("c", "d", "e"): note.append((SAYS[p["source"]] if not p.get("other_light") else f"the same camera in another light ({p['other_light']})") + (f": {p['file']}" if p.get("file") else ""))
         if s.get("stands_for"): note.append(f"stands for the footage '{s['stands_for']}'")
         if p["source"] == "b" and not p.get("depth") and not re.match("still|$", s["move"]): note.append("no depth beside it: a flat move")
         if p.get("state_not_sure") and p["source"] == "b": note.append("the file's name does not say which state it is")
         if p["source"] in "bcd" and p.get("width", 1920) < 1600: note.append(f"only {p['width']} pixels wide")
         if note: L.append(f"  {s['id']:7s} {name:44s} {'; '.join(note)}")
-    L += ["", "VOICES"]
-    for r in cut["rows"]:
-        if r["kind"] in "nq" and r["voice"] != "take": L.append(f"  {r['id']:6s} narrator, not recorded" + (" in these words: the take is of older words" if r.get("stale") else "") + (" (instead of a recording that has not come)" if r.get("instead") and r["id"] != "4.16" else ""))
-        if r["kind"] == "v" and r["voice"] != "real": L.append(f"  {r['id']:6s} real recording, not here: silent")
-    for g in cut["left_out"]: L.append(f"  {g['id']:6s} left out: the recording is not here")
+    halves_ = [(a, b) for a, b in zip(S, S[1:]) if b.get("goes_on") == "same camera" and (a["picture"]["source"] == "a") != (b["picture"]["source"] == "a")]
+    if halves_: L += ["", "ONE MOVE, TWO SOURCES  look at the cut: one half is a finished clip, the other is moved here"] + [f"  {a['id']} > {b['id']}" for a, b in halves_]
+    R, L = cut["rows"], L + ["", "VOICES"]
+    def those(say, ids):
+        if ids: L.extend(textwrap.wrap(f"{say} ({len(ids)}): " + "  ".join(ids), 150, initial_indent="  ", subsequent_indent="      "))
+    mine = [r for r in R if r["kind"] in "nq" and r["voice"] != "take"]
+    those("the narrator, not recorded", [r["id"] for r in mine if not r.get("stale")])
+    those("the narrator, recorded in older words, silent here", [r["id"] for r in mine if r.get("stale")])
+    those("the narrator speaks here because a recording has not come", [r["id"] for r in R if r.get("instead") and r["id"] != "4.16"])
+    those("a real recording, not here: silent", [r["id"] for r in R if r["kind"] == "v" and r["voice"] != "real"])
+    those("left out, because the recording is not here", [g["id"] for g in cut["left_out"]])
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w", encoding="utf8").write("\n".join(L) + "\n")
     return count

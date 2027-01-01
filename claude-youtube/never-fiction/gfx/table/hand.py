@@ -85,12 +85,14 @@ EASY = dict(index=(22, 30, 14, 0), middle=(26, 34, 16, 0), ring=(30, 36, 18, 0),
 SPAN = dict(finger=((-25, 85), (-5, 100), (-10, 65), (-14, 14)), thumb=((-35, 40), (-35, 45), (-12, 50), (-15, 70)))
 
 
-def fit(h, tips, at, along, back, pose=None, box=None, root=None, wrist=(0, 0, 0), hold_at=4.0, free_at=True, rounds=26):
+def fit(h, tips, at, along, back, pose=None, box=None, floor=None, wrist=(0, 0, 0), ease=1.0, rounds=40, tries=6, keep=(1.0, 1.0), seed=3, name=""):
     """The pose in which fingertips stand where they are wanted. tips: {finger: (x, y, z[, nx, ny, nz])} in mm, where the pad touches and which way
-    it presses; box: (half x, half y, half z) of a thing round the origin that no finger may enter. All in the frame of root (a 4 x 4, or the
-    table). Returns dict(at, along, back, index=..., ..., wrist) for Hand.items, still in that frame: see placed()."""
-    p0 = {**EASY, **(pose or {})}; x0 = np.array([0, 0, 0, 0, 0, 0] + [(list(p0[f]) + [0])[k] for f, k in FREE], float); R0 = np.stack([np.array(along, float) / np.linalg.norm(along), np.array(back, float)], 0); R0[1] -= R0[0] * (R0[0] @ R0[1]); R0[1] /= np.linalg.norm(R0[1])
-    lo = np.array([-60] * 3 + [-50] * 3 + [SPAN["thumb" if f == "thumb" else "finger"][k][0] for f, k in FREE], float); hi = np.array([60] * 3 + [50] * 3 + [SPAN["thumb" if f == "thumb" else "finger"][k][1] for f, k in FREE], float)
+    it presses; at, along, back: a first guess of where the hand stands; box: (half x, half y, half z) of a thing round the origin that no part of
+    the hand may enter; floor: nothing may sink under this height (mm). All in the frame of the thing that is held. ease: how strongly the
+    fingers want to lie as in `pose`; keep: how strongly the hand wants to stay at its guess (place, turning). Returns dict(at, along, back,
+    index=..., ..., wrist) for Hand.items, still in that frame: see placed()."""
+    p0 = {**EASY, **(pose or {})}; x0 = np.array([0] * 6 + [(list(p0[f]) + [0])[k] for f, k in FREE], float); R0 = np.stack([np.array(along, float) / np.linalg.norm(along), np.array(back, float)], 0); R0[1] -= R0[0] * (R0[0] @ R0[1]); R0[1] /= np.linalg.norm(R0[1])
+    span = lambda e: [SPAN["thumb" if f == "thumb" else "finger"][k][e] for f, k in FREE]; lo, hi = np.array([-60] * 3 + [-60] * 3 + span(0), float), np.array([60] * 3 + [60] * 3 + span(1), float); own = np.array([.55 if f in tips else 1.6 for f, k in FREE]) * np.array([1.6 if k == 3 and f != "thumb" else 1.0 for f, k in FREE])
 
     def full(x):
         r = turn("x", x[3])[:3, :3] @ turn("y", x[4])[:3, :3] @ turn("z", x[5])[:3, :3]; d = {f: [0, 0, 0, 0] for f in (*FINGERS, "thumb")}
@@ -100,20 +102,32 @@ def fit(h, tips, at, along, back, pose=None, box=None, root=None, wrist=(0, 0, 0
     def miss(x):
         q = full(x); G = h.now = h.bones(**q); e = []
         for f, t in tips.items():
-            e += list((h.tip(f) - np.array(t[:3])) * .9)
-            if len(t) > 3: n = -G[f"{f}_03_r"][:3, 1]; e += list((n - np.array(t[3:]) / np.linalg.norm(t[3:])) * 5.0)
-        if box is not None:
-            b = np.array(box, float)
-            for f in (*FINGERS, "thumb"):
-                P = [G[f"{f}_0{k}_r"][:3, 3] / MM for k in (1, 2, 3)]; P = P[1:] if f == "thumb" else P; r = 9.5 if f == "thumb" else 8.0
-                for a in P + [(P[i] + P[i + 1]) / 2 for i in range(len(P) - 1)]: d = np.abs(a) - b; out = np.linalg.norm(np.maximum(d, 0)) + min(d.max(), 0); e.append(max(r - out, 0) * 1.3)
-        return np.array(e + list((x[:3]) / (12.0 if free_at else .2)) + list(x[3:6] / (14.0 if free_at else .5)) + list((x[6:] - x0[6:]) / (hold_at * 6.0)))
-    x, lam, r = x0.copy(), 3.0, miss(x0)
-    for _ in range(rounds):
-        J = np.stack([(miss(x + np.eye(len(x))[i] * .5) - r) / .5 for i in range(len(x))], 1); A = J.T @ J; step = np.linalg.solve(A + lam * np.diag(np.diag(A) + 1e-3), -J.T @ r); y = np.clip(x + step, lo, hi); q = miss(y)
-        if q @ q < r @ r: x, r, lam = y, q, lam * .4
-        else: lam *= 4
-    o = full(x); h.now = h.bones(**o); print("hold:", {f: round(float(np.linalg.norm(h.tip(f) - np.array(t[:3]))), 1) for f, t in tips.items()}, "mm from where they should touch", flush=True); return o
+            e += list((h.tip(f) - np.array(t[:3])) * 1.1)
+            if len(t) > 3: n = -G[f"{f}_03_r"][:3, 1]; e += list((n - np.array(t[3:]) / np.linalg.norm(t[3:])) * 4.0)
+        b = None if box is None else np.array(box, float)
+        for f in (*FINGERS, "thumb"):
+            J = [G[f"{f}_0{k}_r"][:3, 3] / MM for k in (1, 2, 3)]; end = h.tip(f) + G[f"{f}_03_r"][:3, 1] * 6.0 + G[f"{f}_03_r"][:3, 0] * 3.0; r = (13.0, 10.5, 9.5, 7.5) if f == "thumb" else (11.0, 9.0, 8.0, 6.5); P = J + [end]
+            for i, a in enumerate(P + [(P[i] + P[i + 1]) / 2 for i in range(3)]):
+                w = r[i] if i < 4 else (r[i - 4] + r[i - 3]) / 2
+                if b is not None: d = np.abs(a) - b; e.append(max(w - np.linalg.norm(np.maximum(d, 0)) - min(d.max(), 0), 0) * 1.5)
+                if floor is not None: e.append(max(floor + w - a[2], 0) * 1.5)
+        w = G["hand_r"][:3, 3] / MM
+        if b is not None: d = np.abs(w) - b; e.append(max(21 - np.linalg.norm(np.maximum(d, 0)) - min(d.max(), 0), 0))
+        if floor is not None: e.append(max(floor + 20 - w[2], 0))
+        return np.array(e + list(x[:3] / 9.0 * keep[0]) + list(x[3:6] / 8.0 * keep[1]) + list((x[6:] - x0[6:]) / 13.0 * own * ease))
+    best = None; rng = np.random.default_rng(seed)
+    for k in range(tries):
+        x = x0.copy(); x[:6] += rng.normal(0, 1, 6) * (k > 0) * np.array([12, 12, 12, 14, 14, 14]); x[6:] += rng.normal(0, 9, len(FREE)) * (k > 0); x = np.clip(x, lo, hi); lam, r = 1.0, miss(x)
+        for _ in range(rounds):
+            J = np.stack([(miss(x + np.eye(len(x))[i] * .4) - r) / .4 for i in range(len(x))], 1); A = J.T @ J; y = np.clip(x + np.linalg.solve(A + lam * np.diag(np.diag(A) + 1e-3), -J.T @ r), lo, hi); q = miss(y)
+            if q @ q < r @ r:
+                done = r @ r - q @ q < 1e-3 * (r @ r); x, r, lam = y, q, max(lam * .35, 1e-5)
+                if done: break
+            else:
+                lam *= 5
+                if lam > 1e6: break
+        if best is None or r @ r < best[0]: best = (r @ r, x)
+    o = full(best[1]); h.now = h.bones(**o); print(f"hold {name}: cost {best[0]:.1f},", {f: round(float(np.linalg.norm(h.tip(f) - np.array(t[:3]))), 1) for f, t in tips.items()}, "mm off", flush=True); return o
 
 
 def placed(o, root):
