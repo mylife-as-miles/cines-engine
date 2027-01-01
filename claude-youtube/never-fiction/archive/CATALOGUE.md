@@ -83,6 +83,8 @@ written report, and each entry says which.
 - **Privacy:** check the background for other people or a recognisable place.
 - **In the film:** the first time we say her name, and the gold ending. Used as it is, never cut out or animated.
 - **How to get it:** press and hold on the picture in the PA page; better, the original from the newsdesk.
+- **Saved, 1 January 2027, on the author's word ("Use her photo"):** `out/archive/photos/maria_released_wmp.jpg`, 1845x2165, from the SWNS page,
+  whose caption credits West Midlands Police. Looked at: one adult, alone, in an ordinary bedroom; no other person, name, address or place to read.
 
 ### M2. Ina Suci's words, BBC News clip
 - **Heard or shown:** the caption says: "Ahead of sentencing, the sister of Maria Saceanu's partner said 'losing her has

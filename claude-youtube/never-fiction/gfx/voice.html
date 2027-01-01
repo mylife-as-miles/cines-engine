@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>a real voice: its words and its wave</title>
+<style>
+@font-face{font-family:"Record";src:url("fonts/stix/STIXTwoText%5Bwght%5D.ttf") format("truetype");font-weight:400 700}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+// The real people's own words over the picture. Started from the last film's page (521-days-missing/gfx/voice.html), the
+// same rules, this film's look: the words are set in the record's own type (STIX Two Text, the letter of the judge's page
+// and of the time slips), in the warm white of paper under the lamp, and they come as light comes: a word is there, dim,
+// one breath before it is heard and brightens with the voice. Nothing slides in, nothing lands. A heavy line is the same
+// letter, half as large again. Older lines stay above and dim. Under them runs the voice itself, a fine line of bars, one
+// for every 1/48 s of the recording, its height the recording's loudness. Transparent but for a soft dark column behind
+// the words, on their side only, as strong as the picture under it needs.
+//   window.PLAN is written by tools/voice_cards.py (never by hand). All times are on the passage's own clock, which is the
+//   same in every shot under the passage, so the words stand still over a cut:
+//     lines [[page, heavy, [[word, t], ...]], ...]   a page is a sentence or a part of one; when the next page begins, the
+//                                                    old one moves up and leaves
+//     x, ya, maxw    left edge, baseline of the newest line, width (a longer line is set smaller, never broken here)
+//     keep           how many lines of a page stand at most; older ones leave at the top
+//     scale          of all type (1 = 58 and 86 px)
+//     wy, wn         centre of the wave and its number of bars (pitch 6 px, 2 px wide, at most 56 px high)
+//     env, e0        loudness, one base64 letter (0..63) per 1/48 s; the first letter stands at e0/48 s of the clock
+//     side, veil, vx, vy    the column: side, strength 0..1, [where it begins, where it is full], and for a picture that
+//                    must stay clear above: [y where it begins, y where it is full]
+//     shade          a soft shadow close around the letters, 0..1
+// Paper-white ink only. No name, no source, no quotation marks. Nothing stands below y 910 (the player's own bar and subtitles).
+const W = 1920, H = 1080, FPS = 24, PER = 48;
+const INK = a => `rgba(245,238,224,${a})`;
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, u) => a + (b - a) * u;
+const ramp = (t, a, b) => cl((t - a) / (b - a));
+const smooth = u => u * u * (3 - 2 * u);
+const LEAD = 2 / FPS, OPEN = LEAD + .26;                 // a word begins two frames early; its line makes room before that
+const P = () => window.PLAN || {};
+const tw = s => ctx.measureText(s).width;
+function setFont(w, s, ls = 0) { ctx.font = `${w} ${s}px Record`; ctx.letterSpacing = ls + 'px'; }
+function shadow(pl, a, size) {
+  const s = (pl.shade == null ? .55 : pl.shade) * a;
+  ctx.shadowColor = s > 0.01 ? `rgba(4,6,9,${s.toFixed(3)})` : 'transparent'; ctx.shadowBlur = size * .34; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+}
+// one word: p = 0..1 from a little before it is heard. First a trace of it, then its light; a faint glow that settles.
+function come(pl, text, x, y, size, p, heavy) {
+  if (p <= 0) return;
+  const e = smooth(cl(p)), g = Math.exp(-Math.pow((p - .62) / .34, 2));
+  ctx.save(); ctx.globalAlpha *= .10 * cl(p * 6) + .90 * e;
+  shadow(pl, e, size * (heavy ? .8 : 1)); ctx.fillText(text, x, y + (1 - e) * size * .045);
+  if (g > .02) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .34 * g; ctx.shadowColor = 'rgba(255,214,150,.9)'; ctx.shadowBlur = size * .30; ctx.fillText(text, x, y + (1 - e) * size * .045); }
+  ctx.restore();
+}
+const styleOf = (L, pl) => { const k = pl.scale || 1; return L[1] ? { w: 600, s: 86 * k, ls: -86 * k * .006 } : { w: 450, s: 58 * k, ls: 58 * k * .004 }; };
+// a line as it is set: its size after it was made to fit the width, and where each word stands
+function setLine(L, pl) {
+  const st = styleOf(L, pl), maxw = pl.maxw || 700;
+  setFont(st.w, st.s, st.ls);
+  let full = 0; L[2].forEach(([w], i) => { full += tw(w) + (i ? st.s * .26 : 0); });
+  const k = full > maxw ? maxw / full : 1, size = st.s * k, xs = [];
+  setFont(st.w, size, st.ls * k);
+  let x = pl.x || 140; for (const [w] of L[2]) { xs.push(x); x += tw(w) + size * .26; }
+  return { w: st.w, size, ls: st.ls * k, xs, width: x - size * .26 - (pl.x || 140) };
+}
+function gapOf(a, b, A, B) { return .98 * B.size + .26 * A.size + 8; }
+let memo = null;
+function setAll(pl) {
+  if (memo && memo.pl === pl) return memo.set;
+  const set = pl.lines.map(L => setLine(L, pl)); memo = { pl, set }; return set;
+}
+function stack(pl, t) {
+  const lines = pl.lines || [], set = setAll(pl), n = lines.length, YA = pl.ya || 745, keep = pl.keep || 4;
+  const act = lines.map(L => L[2][0][1] - OPEN);
+  for (let i = 0; i < n; i++) {
+    if (t < act[i]) break;
+    const L = lines[i], S = set[i];
+    let y = YA;
+    for (let j = i + 1; j < n; j++) if (t >= act[j]) y -= gapOf(lines[j - 1], lines[j], set[j - 1], set[j]) * smooth(ramp(t, act[j] - .12, act[j] + .50));
+    let alpha = 1;
+    if (i + 1 < n && lines[i + 1][0] === L[0]) alpha = lerp(1, L[1] ? .86 : .62, smooth(ramp(t, act[i + 1], act[i + 1] + .6)));
+    // it leaves with its page (its last words stay until the next one is spoken), or, quicker, when `keep` newer lines
+    // stand under it
+    let out = lines.findIndex((M, j) => j > i && M[0] !== L[0]), full = i + keep < n && (out < 0 || i + keep < out);
+    if (full) out = i + keep;
+    if (out > 0) alpha *= 1 - smooth(full ? ramp(t, act[out] - .06, act[out] + .22) : ramp(t, act[out] + .2, act[out] + .5));
+    if (alpha <= 0) continue;
+    setFont(S.w, S.size, S.ls);
+    L[2].forEach(([word, wt], q) => {
+      ctx.globalAlpha = alpha; ctx.fillStyle = INK(1);
+      come(pl, word, S.xs[q], y, S.size, ramp(t, wt - LEAD - .05, wt - LEAD + .33), L[1]);
+      ctx.globalAlpha = 1;
+    });
+  }
+}
+function wave(pl, t) {
+  if (!pl.env) return;
+  const n = pl.wn || 112, f = t * PER, i1 = Math.floor(f + 1e-6), x0 = pl.x || 140, y0 = pl.wy || 868;
+  ctx.save(); ctx.shadowColor = `rgba(4,6,9,${pl.shade == null ? .55 : pl.shade})`; ctx.shadowBlur = 9; ctx.lineCap = 'round'; ctx.lineWidth = 2.2;
+  for (let k = 0; k < n; k++) {
+    const i = i1 - (n - 1 - k) - (pl.e0 || 0), v = i >= 0 && i < pl.env.length ? B64.indexOf(pl.env[i]) / 63 : 0, h = 1 + v * 54, u = k / (n - 1);
+    ctx.strokeStyle = INK((u > .975 ? 1 : .16 + .62 * u * u).toFixed(3)); ctx.beginPath(); ctx.moveTo(x0 + k * 6 + 1, y0 - h / 2); ctx.lineTo(x0 + k * 6 + 1, y0 + h / 2); ctx.stroke();
+  }
+  ctx.restore();
+}
+let vc = null;
+function column(pl) {
+  const a = pl.veil || 0; if (a <= 0) return;
+  const right = pl.side === 'right', x = pl.x || 140, [b, f] = pl.vx || (right ? [x - 420, x - 20] : [x + (pl.maxw || 700) + 340, x + (pl.maxw || 700) * .62]);
+  if (!vc) { vc = document.createElement('canvas'); vc.width = W; vc.height = H; }
+  const g = vc.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H);
+  const edge = right ? W : 0, q = g.createLinearGradient(b, 0, edge, 0), at = u => Math.abs(f - b) / Math.abs(edge - b) * u;
+  for (let i = 0; i <= 12; i++) q.addColorStop(at(i / 12), `rgba(5,6,8,${(.74 * a * smooth(i / 12)).toFixed(4)})`);
+  q.addColorStop(1, `rgba(5,6,8,${(.86 * a).toFixed(4)})`);
+  g.fillStyle = q; g.fillRect(right ? b : 0, 0, right ? W - b : b, H);
+  if (pl.vy) {
+    const v = g.createLinearGradient(0, pl.vy[0], 0, pl.vy[1]);
+    for (let i = 0; i <= 12; i++) v.addColorStop(i / 12, `rgba(0,0,0,${smooth(i / 12).toFixed(4)})`);
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = v; g.fillRect(0, 0, W, H);
+  }
+  ctx.drawImage(vc, 0, 0);
+}
+window.draw = (mode, t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.letterSpacing = '0px';
+  ctx.shadowColor = 'transparent'; ctx.textBaseline = 'alphabetic';
+  const pl = P(); if (mode !== 'card' || !pl.lines) return;
+  column(pl); stack(pl, t); wave(pl, t);
+};
+// for tools and tests: every line's box and size as it is set
+window.boxes = () => { const pl = P(); return setAll(pl).map((S, i) => ({ text: pl.lines[i][2].map(w => w[0]).join(' '), page: pl.lines[i][0], heavy: !!pl.lines[i][1], size: +S.size.toFixed(1), width: Math.round(S.width) })); };
+Promise.all(['450 58px Record', '600 86px Record'].map(f => document.fonts.load(f))).then(() => { window.READY = true; });
+</script></body></html>

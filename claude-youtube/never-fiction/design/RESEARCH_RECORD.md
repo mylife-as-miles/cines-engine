@@ -228,3 +228,10 @@ Read whole: the judge's remarks, the CPS statement and two CPS guidance pages, C
 PA (two reports), Sky, ITV (two), the Independent (two), Birmingham Live (four) and People. Not open to this session: the
 BBC, the Guardian, the Irish Times, AOL, the Romanian sites, the smaller sites, Parliament, the ONS and the journal. The West
 Midlands Police site shows a bot check, so I left it. Everything from those is marked †. No fact here came from saved memory.
+
+**Checked a second time, 1 January 2027, by the lead, through separate searches** (still from search extracts, so still
+marked †): her father gave the judge a statement and asked that it stay private (UKNIP and another outlet); Ina Suci is
+the sister of Maria's partner and her statement was read to the court (the BBC report as carried by Yahoo); the cousin
+missed a call at about 8pm that night; Maria was an only child from Alexandria whose mother died in 2023. The figure of
+180 people murdered from 1990 to 2016, 110 of them while working, is confirmed from the paper's own abstract. Not
+confirmed a second time: that she was packing to travel. The film says what the judge says: she went home every year.

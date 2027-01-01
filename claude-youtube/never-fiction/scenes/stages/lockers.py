@@ -1,0 +1,358 @@
+"""Stage: a self-storage corridor at night. Identical plain doors, a concrete floor, and lamps that wake only when somebody walks.
+
+Every tube is a light group of its own (t1 nearest .. t8), so one render gives the whole walk: the lamps lighting one after the
+other, or going out again. The cool light is a loading door's window at the far end.
+
+Cameras: wide (low, close to the doors, the corridor running away), door (one among the others), lock (the only padlock).
+States beside a final: _s1 .. _s7 (lit as far as that tube), _out (nobody has moved for a minute).
+
+    heavy <bpy python> -I scenes/shoot.py -- lockers wide out/stages/lockers/prev_wide.png --res 960x540 --spp 24
+"""
+import math
+import os
+import random
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import bpy  # noqa: E402
+import numpy as np  # noqa: E402
+
+import hospital_bay_kit as kit  # noqa: E402
+import hospital_bay_layers as ll  # noqa: E402
+import hospital_bay_mats as mats  # noqa: E402
+import setkit as sk  # noqa: E402
+from hospital_bay_kit import M, Mat, dup, holder, lathe, light, loft, mesh, prism, quads, rbox, round_rect, span, sweep, tube  # noqa: E402
+
+GRADE = ll.GRADE
+EXPOSURE = -2.0
+HALF, Y0, Y1, DOOR, PITCH, TOP, H = 0.80, -2.6, 27.4, 0.98, 1.24, 2.12, 2.52, 
+ROOF = 3.35
+TUBES = [0.9 + 3.35 * k for k in range(8)]
+WHITE = (0.82, 1.00, 0.82)
+
+
+# ---------------------------------------------------------------- materials
+def tex(kind, seed):
+    p = os.path.join(kit.OUT, "lockers", "tex", f"{kind}_{seed}.png")
+    if not os.path.exists(p):
+        import subprocess
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        subprocess.run([mats.GFXPY, "-I", os.path.join(HERE, "lockers_tex.py"), kind, p, str(seed)], check=True)
+    return kit.picture(f"{kind}_{seed}", p)
+
+
+def concrete_floor():
+    """Power-floated, sealed, years of wheels: cloudy, green-grey, still glossy down the middle, dusty along the doors."""
+    base = (0.165, 0.190, 0.178)
+    m = Mat("concrete floor", base, 0.5)
+    p = m.world()
+    x, y, _ = m.xyz(p)
+    uv = m.comb(m.mr(x, -1.2, 1.2, 0, 1), m.fract(m.math("DIVIDE", m.add(y, 2.6), 12.0)), 0)
+    dark, gloss, crack = m.xyz(m.image(tex("concrete", 4), uv, extend="REPEAT"))
+    c1 = m.noise(p, 1.3, 7.0, 0.62, warp=0.6)
+    c2 = m.noise(p, 6.5, 6.0, 0.66, warp=0.3)
+    col = m.ramp(c1, [(0.28, (0.098, 0.118, 0.112)), (0.48, base), (0.66, (0.235, 0.258, 0.240)), (0.80, (0.160, 0.182, 0.168))])
+    col = m.mix(m.mr(c2, 0.40, 0.72, 0.0, 0.50), col, (0.095, 0.110, 0.104))
+    fleck = m.vor(p, 210.0)
+    col = m.mix(m.mr(fleck, 0.10, 0.20, 0.40, 0.0), col, (0.30, 0.32, 0.30))
+    col = m.mix(m.mr(m.noise(p, 90.0, 4.0, 0.7), 0.56, 0.72, 0.0, 0.45), col, (0.065, 0.075, 0.072))
+    dark = m.clip(m.mul(dark, 1.3))
+    col = m.mix(m.mul(dark, 0.86), col, (0.014, 0.016, 0.016))
+    col = m.mix(m.mul(crack, 0.85), col, (0.020, 0.022, 0.021))
+    j = m.abs(m.sub(m.fract(m.math("DIVIDE", m.add(y, 2.6 - 1.35 + 3.0), 3.0)), 0.0))
+    j = m.lo(j, m.inv(j))
+    cut = m.mr(m.mul(j, 3.0), 0.0022, 0.0030, 1.0, 0.0)
+    col = m.mix(m.mul(cut, 0.9), col, (0.016, 0.018, 0.017))
+    gloss = m.mul(gloss, m.mr(c2, 0.3, 0.7, 1.0, 0.72))
+    rough = m.add(m.lerp(gloss, 0.56, 0.155), m.mul(dark, 0.14), m.mul(m.sub(m.noise(p, 30.0, 5.0, 0.7), 0.5), 0.16))
+    m.set(base=col, rough=m.clip(rough, 0.11, 0.9), spec=0.5)
+    n1 = m.bump(m.add(m.noise(p, 1.6, 3.0, 0.5), m.mul(m.noise(p, 9.0, 4.0, 0.6), 0.10)), 1.0, 0.0028, last=False)
+    m.bump(m.add(m.mul(m.noise(p, 170.0, 4.0, 0.66), 0.5), m.mul(crack, -2.2), m.mul(cut, -2.5), m.mul(m.mr(fleck, 0.08, 0.16, -0.5, 0.0), 1.0)), 0.30, 0.0009, normal=n1)
+    return m.cheap((0.17, 0.195, 0.182)).m
+
+
+def door_paint(name="locker door", rgb=(0.030, 0.150, 0.150)):
+    """Powder-coated sheet steel, deep sea green. Each door takes its own quarter of the wear picture; the sheet is never flat."""
+    m = Mat(name, rgb, 0.40)
+    uv = m.uv()
+    dirt, scr, dent = m.xyz(m.image(tex("doors", 6), uv))
+    p = m.world()
+    o = m.obj()
+    a = m.noise(p, 2.1, 5.0, 0.62)
+    col = m.mix(m.mr(a, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.86 for c in rgb), tuple(c * 1.14 for c in rgb))
+    col = m.mix(m.mul(m.sub(m.rnd(), 0.5), 0.30), col, (0.040, 0.165, 0.180))
+    fade = m.mr(m.noise(p, 5.0, 6.0, 0.68), 0.44, 0.74, 0.0, 0.26)
+    col = m.mix(fade, col, (0.085, 0.205, 0.198))
+    dirt = m.clip(m.mul(dirt, 1.35))
+    col = m.mix(m.mul(dirt, 0.80), col, (0.016, 0.020, 0.019))
+    col = m.mix(m.mul(scr, 0.85), col, (0.33, 0.37, 0.355))
+    m.set(base=col, rough=m.clip(m.add(0.36, m.mul(m.sub(a, 0.5), 0.14), m.mul(fade, 0.5), m.mul(dirt, 0.22)), 0.2, 0.85), metal=m.mul(scr, 0.5), spec=0.5)
+    sheet = m.add(m.mul(m.noise(o, 1.9, 1.5, 0.45, map=(1, 1, 0.7)), 1.0), m.mul(m.sub(dent, 0.5), 2.6))
+    n1 = m.bump(sheet, 1.0, 0.0062, last=False)
+    m.bump(m.add(m.noise(p, 620.0, 2.0, 0.5), m.mul(scr, -0.8)), 0.13, 0.0004, normal=n1)
+    return m.cheap(tuple(c * 1.1 for c in rgb)).m
+
+
+def steel(name, rgb=(0.420, 0.470, 0.440), rough=0.42, wobble=0.004):
+    """White-grey coated steel between and above the doors, grimy at the foot and along its edges."""
+    m = Mat(name, rgb, rough)
+    p = m.world()
+    _, _, z = m.xyz(p)
+    a = m.noise(p, 1.6, 6.0, 0.64)
+    col = m.mix(m.mr(a, 0.3, 0.72, 0.0, 1.0), tuple(c * 0.86 for c in rgb), tuple(c * 1.08 for c in rgb))
+    low = m.mul(m.mr(z, 0.0, 0.5, 1.0, 0.0, soft=True), m.mr(m.noise(p, 9.0, 6.0, 0.68), 0.36, 0.70, 0.0, 1.0))
+    col = m.mix(m.mul(low, 0.55), col, (0.085, 0.095, 0.088))
+    sm = m.mr(m.noise(p, 20.0, 6.0, 0.72, map=(1, 1, 0.35)), 0.60, 0.76, 0.0, 0.5)
+    col = m.mix(sm, col, tuple(c * 0.55 for c in rgb))
+    col = m.mix(m.mr(m.ao(0.05, 3), 0.3, 0.9, 0.45, 0.0), col, tuple(c * 0.3 for c in rgb))
+    m.set(base=col, rough=m.add(rough, m.mul(m.sub(a, 0.5), 0.2), m.mul(low, 0.2)))
+    n1 = m.bump(m.noise(p, 2.3, 2.0, 0.5), 0.9, wobble, last=False)
+    m.bump(m.noise(p, 600.0, 2.0, 0.5), 0.10, 0.0004, normal=n1)
+    return m.cheap(tuple(c * 0.95 for c in rgb)).m
+
+
+def galvanised(name="galvanised", rough=0.36):
+    """Hot-dip zinc: flakes at their own angles, dulled white."""
+    m = Mat(name, (0.46, 0.49, 0.49), rough, 1.0)
+    p = m.world()
+    c = m.vor(m.vadd(p, m.noise(p, 30.0, 3.0, 0.6, color=True), 0.012), 62.0, out="Color")
+    r, g, b = m.xyz(c)
+    dull = m.mr(m.noise(p, 7.0, 6.0, 0.68), 0.38, 0.70, 0.0, 1.0)
+    col = m.mix(r, (0.36, 0.39, 0.40), (0.58, 0.61, 0.60))
+    m.set(base=m.mix(m.mul(dull, 0.45), col, (0.27, 0.29, 0.285)), rough=m.add(rough - 0.06, m.mul(g, 0.16), m.mul(dull, 0.22)))
+    return m.m
+
+
+def build_mats():
+    concrete_floor()
+    door_paint()
+    steel("partition steel")
+    steel("header steel", (0.400, 0.450, 0.424), 0.46, 0.006)
+    galvanised()
+    galvanised("galvanised bright", 0.26)
+    mats.metal("padlock steel", (0.44, 0.46, 0.46), 0.30, 0.10, dull=0.3)
+    mats.metal("shackle", (0.64, 0.66, 0.66), 0.13, dull=0.2)
+    mats.metal("keyway", (0.30, 0.31, 0.31), 0.35)
+    mats.black()
+    mats.rubber()
+    mats.enamel("white enamel", (0.540, 0.590, 0.550), 0.36, 0.3)
+    mats.plastic("grey plastic", (0.235, 0.270, 0.268), 0.46, 0.3)
+    mats.plastic("white plastic", (0.565, 0.600, 0.545), 0.36, 0.12, age=0.4)
+    mats.plastic("number plate", (0.46, 0.51, 0.49), 0.36, 0.08, dirt=0.25)
+    mats.plastic("roof steel", (0.060, 0.078, 0.080), 0.6, 0.2, 60.0, dirt=0.5)
+    mats.dead_cover("cover off y", along="y")
+
+
+# ---------------------------------------------------------------- the corridor
+def ribs(x0, x1, pitch=0.185, deep=0.026, flat=0.55):
+    """Plan outline of a profiled sheet from x0 to x1: [(x, d)]."""
+    P, x = [], x0
+    while x < x1 - 1e-6:
+        for f, d in ((0.0, 0.0), (flat * 0.5, 0.0), (flat * 0.5 + 0.11, deep), (1.0 - 0.11 - flat * 0.5 + 0.10, deep), (1.0 - flat * 0.5 + 0.10, 0.0)):
+            q = x + pitch * min(f, 1.0)
+            if q <= x1:
+                P.append((q, d))
+        x += pitch
+    P.append((x1, 0.0))
+    return P
+
+
+def unit(h, k, side, locked):
+    """One door in its frame: x along the corridor from 0, the face at y 0, the corridor at -y."""
+    o = holder("unit", (PITCH * k, 0, 0), 0, h)
+    a = (PITCH - DOOR) / 2
+    rng = random.Random(100 * (side > 0) + k)
+    # frame: a folded channel each side and over the top
+    for x0, x1 in ((a - 0.045, a + 0.002), (a + DOOR - 0.002, a + DOOR + 0.045)):
+        span("jamb", (x0, x1), (-0.012, 0.05), (0.0, TOP + 0.045), M["galvanised"], 0.0025, 2, o)
+    span("head", (a - 0.045, a + DOOR + 0.045), (-0.0125, 0.05), (TOP, TOP + 0.046), M["galvanised"], 0.0025, 2, o)
+    for x0, x1 in ((0.0, a - 0.045), (a + DOOR + 0.045, PITCH)):
+        span("pilaster", (x0, x1), (-0.002, 0.03), (0.0, H), M["partition steel"], 0.0015, 2, o)
+    # the leaf: a shallow tray of sheet steel with a turned edge, hung a hair out of true
+    d = holder("leaf", (a + 0.005, 0.012, 0.012), 0, o)
+    d.rotation_euler = (math.radians(rng.gauss(0, 0.05)), 0, math.radians(rng.choice([0.0, 0.0, 0.25, 0.5]) * (0 if locked else 1)))
+    w, t, r = DOOR - 0.010, TOP - 0.018, 0.007
+    q = rng.randrange(4) if not locked else 1
+    nx, nz = 9, 15
+    ol = [(0.0, 0.030), (0.0, r)] + [(r - r * math.cos(s), r - r * math.sin(s)) for s in (0.4, 0.8, 1.2)] + [(x, 0.0) for x in np.linspace(r, w - r, nx)] + \
+         [(w - r + r * math.sin(s), r - r * math.cos(s)) for s in (0.4, 0.8, 1.2)] + [(w, r), (w, 0.030)]
+    P = np.array([[(x, y, z) for x, y in ol] for z in np.linspace(0, t, nz)])
+    uv = np.array([[((q + min(max(x / w, 0.002), 0.998)) / 4, z / 2.1) for x, y in ol] for z in np.linspace(0, t, nz)])
+    mesh("door", P.reshape(-1, 3), quads(nz, len(ol)), M["locker door"], smooth=40, uv=uv.reshape(-1, 2), parent=d)
+    span("door edge", (r, w - r), (0.0005, 0.030), (t - 0.001, t), M["locker door"], 0, parent=d)
+    for z in (0.10, 1.10, t - 0.12):                                                # pressed stiffening folds and the hinges
+        tube("hinge", [(-0.004, -0.008, z), (-0.004, -0.008, z + 0.075)], 0.0062, M["galvanised bright"], parent=d, seg=12)
+        rbox("hinge flap", (0.034, 0.0022, 0.068), (0.016, -0.0012, z + 0.0375), M["galvanised bright"], 0.0008, 1, parent=d)
+    pl = prism("plate", round_rect(0.090, 0.058, 0.004, 4), 0.0014, M["number plate"], 0.0004, 1, parent=d, loc=(0.125, 0.0, 1.66), rot=(math.pi / 2, 0, 0))
+    pl.rotation_euler.y = math.radians(rng.gauss(0, 0.5))
+    for dx in (-0.038, 0.038):
+        lathe("rivet", [(0, 0.0032), (0.0022, 0.0026), (0.0034, 0.0012), (0.0034, 0), (0, 0)], M["galvanised bright"], 12, parent=d, loc=(0.125 + dx, -0.0003, 1.66), rot=(math.pi / 2, 0, 0))
+    bolt(d, w, locked)
+    return o
+
+
+def bolt(d, w, locked):
+    """A slide bolt: two keeps on the door, one on the frame, the bar with its eye. The padlock goes through the eye and the hasp."""
+    z, x1 = 1.02, w
+    b = holder("bolt", (x1 - 0.105, 0, z), 0, d)
+    g = M["galvanised bright"]
+    rbox("bolt plate", (0.165, 0.0025, 0.066), (-0.010, -0.0012, 0), g, 0.0008, 1, parent=b)
+    for x in (-0.085, 0.010, 0.058):
+        for dz in (-0.024, 0.024):
+            lathe("bolt head", [(0, 0.0045), (0.003, 0.0042), (0.0055, 0.0022), (0.0060, 0), (0, 0)], g, 14, parent=b, loc=(x, -0.0024, dz), rot=(math.pi / 2, 0, 0))
+    slide = 0.052
+    for x in (-0.062, 0.036):
+        ring = [(-0.0165, 0.0), (-0.0165, -0.0150)] + [(-0.0115 * math.cos(q) * 1.0, -0.0150 - 0.0085 * math.sin(q)) for q in np.linspace(0.2, math.pi - 0.2, 8)] + [(0.0165, -0.0150), (0.0165, 0.0), (0.0135, 0.0), (0.0135, -0.0140)] + \
+               [(0.0090 * math.cos(q), -0.0140 - 0.0072 * math.sin(q)) for q in np.linspace(0.2, math.pi - 0.2, 8)] + [(-0.0135, -0.0140), (-0.0135, 0.0)]
+        loft("keep", [[(x + s * 0.008, yy - 0.0025, zz) for zz, yy in ring] for s in (-1, 1)], g, parent=b, smooth=30)
+    tube("bar", [(-0.100 + slide, -0.0145, 0), (0.072 + slide, -0.0145, 0)], 0.0072, M["shackle"], parent=b, seg=18)
+    # the eye, a flat tongue welded to the bar; the staple it drops over
+    tg = prism("tongue", [(-0.013, -0.058), (-0.008, -0.064), (0.008, -0.064), (0.013, -0.058), (0.013, 0.0), (-0.013, 0.0)], 0.0040, g, 0.0008, 1, parent=b, loc=(-0.012, -0.0165, 0.0), rot=(math.pi / 2, 0, 0))
+    del tg
+    st = tube("staple", [(-0.012, -0.002, -0.034), (-0.012, -0.030, -0.034), (-0.012, -0.030, -0.056), (-0.012, -0.002, -0.056)], 0.0036, g, bend=0.008, parent=b, seg=12)
+    del st
+    # a bent pull handle below
+    tube("pull handle", [(-0.030, -0.001, -0.155), (-0.030, -0.040, -0.155), (-0.030, -0.040, -0.275), (-0.030, -0.001, -0.275)], 0.0058, g, bend=0.014, parent=b, seg=14)
+    for zz in (-0.155, -0.275):
+        lathe("handle foot", [(0, 0.003), (0.012, 0.0026), (0.0135, 0.0010), (0.0135, 0), (0, 0)], g, 20, parent=b, loc=(-0.030, 0, zz), rot=(math.pi / 2, 0, 0))
+    if locked:
+        padlock(b, (-0.012, -0.0270, -0.045))
+
+
+def padlock(p, at):
+    """Laminated steel, twelve plates between two covers, on five rivets; a hardened shackle. No name, no number."""
+    k = holder("padlock", at, 0, p)
+    k.rotation_euler = (math.radians(3), math.radians(-5), math.radians(7))
+    W, D, n, t = 0.0445, 0.0215, 13, 0.0026
+    zt = -0.0135
+    for j in range(n):
+        s = 1.0 if j not in (0, n - 1) else 1.02
+        rng = random.Random(j)
+        pl = prism("lamina", round_rect(W * s, D * s, 0.0052, 7), t - 0.00035, M["padlock steel"], 0.00042, 2, parent=k, loc=(rng.gauss(0, 0.00012), rng.gauss(0, 0.00012), zt - t * (j + 1)))
+        del pl
+    for x in (-0.0155, 0.0, 0.0155):
+        for y in (-0.0062, 0.0062):
+            if x == 0.0 and y < 0:
+                continue
+            for z, s in ((zt, 1), (zt - t * n, -1)):
+                lathe("rivet", [(0, 0.0011 * s), (0.0014, 0.0009 * s), (0.0021, 0.0002 * s), (0.0021, 0), (0, 0)], M["shackle"], 16, parent=k, loc=(x, y, z))
+    r = 0.0037
+    up = [(-0.0132, 0, zt - 0.004), (-0.0132, 0, zt + 0.0120)] + [(-0.0132 * math.cos(q), 0, zt + 0.0120 + 0.0150 * math.sin(q)) for q in np.linspace(0.15, math.pi - 0.15, 17)] + [(0.0132, 0, zt + 0.0120), (0.0132, 0, zt - 0.004)]
+    tube("shackle", up, r, M["shackle"], parent=k, seg=24)
+    for x in (-0.0132, 0.0132):
+        lathe("shackle bore", [(0, 0.0003), (0.0050, 0.0003), (0.0053, 0), (0, 0)], M["black plastic"], 24, parent=k, loc=(x, 0, zt))
+    lathe("key barrel", [(0, -0.0012), (0.0058, -0.0012), (0.0066, -0.0004), (0.0066, 0.0), (0, 0)], M["keyway"], 32, parent=k, loc=(0.0, -0.0008, zt - t * n))
+    return k
+
+
+def shell():
+    mesh("floor", [(-HALF - 0.1, Y0, 0), (HALF + 0.1, Y0, 0), (HALF + 0.1, Y1, 0), (-HALF - 0.1, Y1, 0)], [(0, 1, 2, 3)], M["concrete floor"], smooth=None)
+    n = int((Y1 - Y0) / PITCH)
+    for side in (-1, 1):
+        # -1: the left wall, +x along +y; 1: the right wall, seen from the corridor, runs the other way
+        h = holder("wall", (side * HALF, Y0 if side < 0 else Y0 + n * PITCH, 0), 90 if side < 0 else -90)
+        for k in range(n):
+            y = Y0 + PITCH * (k + 0.5) if side < 0 else Y0 + PITCH * (n - k - 0.5)
+            unit(h, k, side, locked=side > 0 and abs(y - (Y0 + PITCH * 4.5)) < 0.1)
+        L = n * PITCH
+        prof = ribs(0, L)
+        P = np.array([[(x, -0.004 - d, z) for x, d in prof] for z in (TOP + 0.05, H - 0.02)])
+        mesh("header", P.reshape(-1, 3), quads(2, len(prof)), M["header steel"], smooth=20, parent=h)
+        for z0, z1, y0 in ((TOP + 0.042, TOP + 0.060, -0.034), (H - 0.030, H + 0.010, -0.036)):
+            span("header trim", (0, L), (y0, 0.02), (z0, z1), M["galvanised"], 0.002, 2, h)
+        sec = [(0.0, 0.0), (0.0045, 0.0), (0.0045, 0.148), (0.0, 0.152)]                # a steel kick rail on the pilasters' feet
+        for k in range(n + 1):
+            x0, x1 = PITCH * k - (PITCH - DOOR) / 2 + 0.046, PITCH * k + (PITCH - DOOR) / 2 - 0.046
+            sweep("kick", [(max(0, x0), 0), (min(L, x1), 0)], [(d + 0.002, z) for d, z in sec], M["galvanised"], parent=h)
+        # wire mesh over the units, seen from below as a veil
+        mesh("void", [(0, 0.0, H), (L, 0.0, H), (L, 1.2, H), (0, 1.2, H)], [(0, 1, 2, 3)], M["roof steel"], smooth=None, parent=h)
+    # the roof: dark sheeting on purlins, far enough up to be guessed
+    prof = ribs(Y0, Y1, 0.25, 0.045)
+    P = np.array([[(x, y, ROOF + d) for y, d in prof] for x in (-2.2, 2.2)])
+    mesh("roof", P.reshape(-1, 3), quads(2, len(prof)), M["roof steel"], smooth=20)
+    for k in range(12):
+        y = Y0 + 1.1 + 2.6 * k
+        span("purlin", (-2.2, 2.2), (y - 0.035, y + 0.035), (ROOF - 0.15, ROOF - 0.005), M["galvanised"], 0.004, 2)
+    for s in (-1, 1):
+        mesh("upper wall", [(s * 2.2, Y0, H), (s * 2.2, Y1, H), (s * 2.2, Y1, ROOF), (s * 2.2, Y0, ROOF)], [(0, 1, 2, 3)], M["roof steel"], smooth=None)
+    tray = []
+    for x in (-0.46, -0.30):
+        tray.append(span("tray side", (x - 0.001, x + 0.001), (Y0, Y1), (2.86, 2.91), M["galvanised"], 0))
+    span("tray bed", (-0.46, -0.30), (Y0, Y1), (2.858, 2.860), M["galvanised"], 0)
+    rng = np.random.RandomState(5)
+    for k in range(5):
+        x = -0.435 + 0.026 * k
+        pts = [(x + 0.008 * rng.normal(), y, 2.868 + 0.004 * rng.rand()) for y in np.arange(Y0, Y1, 1.1)]
+        tube("cable", pts, 0.0062, M["black plastic" if k % 2 else "grey plastic"], seg=8)
+    # the far end: a loading door with wired panes and the yard's light behind it
+    span("end wall", (-2.2, 2.2), (Y1, Y1 + 0.1), (0, ROOF), M["partition steel"], 0)
+    for s in (-1, 1):
+        x0, x1 = (s * 0.02, s * 0.74) if s > 0 else (-0.74, -0.02)
+        for a, b, c, d in ((x0, x1, 0.01, 1.05), (x0, x1, 1.92, 2.10), (x0, x0 + 0.14, 1.05, 1.92), (x1 - 0.14, x1, 1.05, 1.92)):
+            span("end door", (a, b), (Y1 - 0.045, Y1 - 0.002), (c, d), M["locker door"], 0)
+    span("back wall", (-2.2, 2.2), (Y0 - 0.1, Y0), (0, ROOF), M["partition steel"], 0)
+
+
+def batten(k, y):
+    """A bare-looking fitting on two wires: white spine, ribbed cover, its own group; a motion sensor on the first and every second."""
+    name = f"t{k}"
+    h = holder("lamp " + name, (0.06, y, 2.74))
+    h.rotation_euler = (0, math.radians((0.8, -0.6, 0.3, -1.1, 0.5, 0.2, -0.4, 0.6)[k - 1]), math.radians((0.3, -0.2, 0.4, 0.1, -0.5, 0.2, 0.3, -0.1)[k - 1]))
+    L, w = 1.52, 0.118
+    span("spine", (-w / 2, w / 2), (-L / 2, L / 2), (-0.030, 0.022), M["white enamel"], 0.004, 2, h)
+    c = [(w / 2 * 0.90 * math.cos(q), -0.030 - 0.050 * math.sin(q) ** 0.8) for q in np.linspace(0.0, math.pi, 15)]
+    P = np.array([[(a, yy, b) for a, b in c] for yy in np.linspace(-L / 2 + 0.03, L / 2 - 0.03, 9)])
+    m = mats.lit_tube(name + " cover", WHITE, 30.0, L / 2 - 0.03, "y", 0.34, end=0.13, dirt=0.5, ribs=0.010)
+    cov = mesh(name, P.reshape(-1, 3), quads(9, len(c))[:, ::-1], m, smooth=60, parent=h)
+    for s in (-1, 1):
+        pts = [(-w / 2, 0.022), (-w / 2, -0.030)] + [(w / 2 * 0.95 * math.cos(q), -0.030 - 0.053 * math.sin(q) ** 0.8) for q in np.linspace(math.pi, 0, 13)] + [(w / 2, -0.030), (w / 2, 0.022)]
+        prism("lamp end", pts, 0.032, M["grey plastic"], 0.003, 2, parent=h, rot=(math.pi / 2, 0, 0), loc=(0, s * (L / 2 - 0.014) + 0.016, 0))
+        tube("wire", [(0, s * 0.52, 0.02), (0, s * 0.52, ROOF - 2.74 - 0.02)], 0.0016, M["galvanised"], parent=h, seg=6)
+    lathe("sensor", [(0, -0.034), (0.010, -0.0335), (0.021, -0.028), (0.027, -0.018), (0.028, -0.008), (0.034, -0.006), (0.035, 0.0), (0, 0)], M["white plastic"], 32, parent=h, loc=(0, -L / 2 - 0.075, -0.008))
+    rbox("sensor box", (0.070, 0.085, 0.030), (0, -L / 2 - 0.058, 0.006), M["white plastic"], 0.005, 2, parent=h)
+    ll.group(name, cov)
+
+
+def lamps():
+    for k, y in enumerate(TUBES, 1):
+        batten(k, y)
+    yard = light("yard", "AREA", (0, Y1 + 0.9, 1.55), 46.0, (0.13, 0.42, 0.62), (1.5, 1.0), aim=(0, 14.0, 0.0))
+    spill = light("office", "AREA", (-0.3, Y0 + 0.12, 2.2), 5.0, (0.10, 0.40, 0.54), (1.0, 0.7), aim=(0.1, 4.0, 0.4))
+    pane = rbox("yard glow", (1.5, 0.01, 1.1), (0, Y1 + 0.02, 1.48), None, 0)
+    m = Mat("yard pane")
+    e = m.n("ShaderNodeEmission")
+    _, _, z = m.xyz(m.obj())
+    x, _, _ = m.xyz(m.obj())
+    wire = m.hi(m.band(m.fract(m.mul(x, 78.0)), 0.5, 0.05, 0.04), m.band(m.fract(m.mul(z, 78.0)), 0.5, 0.05, 0.04))
+    m.put(e.inputs["Color"], (0.15, 0.46, 0.66))
+    m.put(e.inputs["Strength"], m.mul(m.mr(z, -0.5, 0.5, 0.5, 1.7), m.mr(wire, 0, 1, 1.0, 0.45)))
+    m.surface(e.outputs[0])
+    m.m.cycles.emission_sampling = "NONE"
+    pane.data.materials.clear()
+    pane.data.materials.append(m.m)
+    ll.group("yard", yard, pane)
+    ll.group("cool", spill)
+
+
+def lit(n, last=1.0):
+    """Gains with the first n tubes on."""
+    return {f"t{k}": (1.0 if k < n else last if k == n else 0.0) for k in range(1, 9)}
+
+
+STATES = {**{f"s{n}": lit(n) for n in range(1, 8)}, "out": lit(0)}
+Y_LOCK = Y0 + PITCH * 4.5
+CAMERAS = {
+    "wide": dict(loc=(-0.50, 0.62, 1.02), aim=(0.20, 8.0, 0.98), lens=26, focus="padlock", fstop=4.5, shift=(0.0, -0.01), gains=lit(4), states=STATES),
+    "door": dict(loc=(-0.62, 1.28, 1.34), aim=(0.80, 3.10, 1.06), lens=30, focus="padlock", fstop=3.5, gains=lit(2), states=STATES),
+    "lock": dict(loc=(0.34, 2.72, 1.10), aim=(0.772, 3.40, 0.955), lens=70, focus="padlock", fstop=3.2, gains=lit(2), states=STATES),
+}
+
+
+def build(cast=True):
+    build_mats()
+    shell()
+    lamps()
+    sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)

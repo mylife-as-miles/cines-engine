@@ -1,0 +1,11 @@
+{
+ "about": "The people of 'The Murder That Was Never Fiction'. Each record has the form of Beyond Engine's own preset adults (src/content/characters/cast.js): a seed and plain settings for the character generator, a hairstyle of its original library and an outfit. Generic adults, no likeness of anyone. behind: may only ever be seen from behind (never within 100 degrees of the front).",
+ "characters": {
+  "maria": {"behind": true, "record": {"name": "Cast maria", "sex": "female", "age": 24, "height": 167, "build": {"fat": -0.25, "muscle": -0.1, "frame": -0.2}, "tone": 0.3, "eyes": "brown",
+    "hair": "long-layers", "hairColor": "#241812", "brows": "natural", "lashes": "natural",
+    "outfit": ["cargo", "oxfordKnit", "boots", {"id": "oxfordCoat", "color": "#4a1f3d"}, {"id": "oxfordScarf", "color": "#8c7a68"}]}},
+  "student": {"behind": true, "record": {"name": "Cast student", "sex": "male", "age": 20, "height": 179, "build": {"fat": -0.3, "muscle": 0.05, "frame": 0.0}, "tone": 0.16, "eyes": "hazel",
+    "hair": "wavy-crop", "hairColor": "#4a3526", "brows": "natural", "lashes": "shortNatural",
+    "outfit": [{"id": "cargo", "color": "#2b303a"}, {"id": "hoodie", "color": "#66788a"}, "oxfordCourt"]}}
+ }
+}

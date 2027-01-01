@@ -1,0 +1,374 @@
+"""romania_table's cloth things and small furniture: napkins, the plum cushion, a shawl left on a chair, an apron, the rolled towel that stops
+the draught, the Christmas cactus on the sill, the lamp and its low cupboard. Whatever hangs was hung by the cloth solver.
+"""
+import math
+
+import bpy  # first
+import numpy as np
+
+import romania_table_kit as k
+import romania_table_shape as sh
+import romania_table_ware as ware
+from romania_table_kit import M, GOLD, fractal, smooth
+
+
+# ---------------------------------------------------------------- materials
+def napkin_mat():
+    """The same homespun as the cloth, one narrow woven band near the edge. Its own flat metres; the band runs along x at v = 0.030."""
+    m, nt, b = k.new("napkin")
+    uv = k.uvs(nt)
+    u, v, _ = k.xyz(nt, uv)
+    t = sh.LINEN_TILE
+    lin, _ = k.image(nt, "linen", k.moved(nt, uv, scale=(1 / t, 1 / t, 1), loc=(0.2, 0.7, 0)), data=True)
+    tone, lh, _ = k.xyz(nt, lin)
+    c = k.shade(nt, k.mix(nt, k.ramp(nt, k.nz(nt, uv, 6.0, 3), 0.35, 0.7), (0.770, 0.735, 0.655), (0.700, 0.660, 0.575)), k.ramp(nt, tone, 0.55, 1.0, 0.74, 1.06))
+    h = k.mul(nt, lh, 0.55)
+    d = 11 * sh.BAND_DEPTH / 45
+    for at in (0.030,):
+        y = k.math_(nt, "DIVIDE", k.sub(nt, v, at), d)
+        p = k.vec(nt, k.math_(nt, "DIVIDE", u, sh.BAND_REPEAT * sh.BAND_REPEATS), y)
+        col, al = k.image(nt, "line", p)
+        hb, _ = k.image(nt, "line_h", p, data=True)
+        al = k.mul(nt, al, k.mul(nt, k.math_(nt, "GREATER_THAN", y, 0.0), k.math_(nt, "LESS_THAN", y, 1.0)))
+        c = k.mix(nt, al, c, col)
+        h = k.add(nt, k.mul(nt, h, k.sub(nt, 1.0, al)), k.mul(nt, k.mul(nt, hb, al), 1.25))
+    k.put(nt, c, b.inputs["Base Color"])
+    k.set_(b, rough=0.86, spec=0.22, sheen=0.12)
+    k.bump(nt, b, h, 0.7, 0.00060)
+    return m
+
+
+def knit(name, rgb, rgb2, pitch=0.0052):
+    """Plain knitting: columns of little Vs, fuzz over them. Flat metres; the columns run along v."""
+    m, nt, b = k.new(name)
+    uv = k.uvs(nt)
+    u, v, _ = k.xyz(nt, uv)
+    wob = k.mul(nt, k.sub(nt, k.nz(nt, uv, 60.0, 2), 0.5), 0.0016)
+    a = k.math_(nt, "FRACT", k.math_(nt, "DIVIDE", k.add(nt, u, wob), pitch))
+    d = k.math_(nt, "ABSOLUTE", k.sub(nt, a, 0.5))                 # 0 in the middle of a column .. 0.5 between two
+    vv = k.math_(nt, "FRACT", k.add(nt, k.math_(nt, "DIVIDE", v, pitch * 0.78), k.mul(nt, d, 1.5)))
+    strand = k.mul(nt, k.math_(nt, "SINE", k.mul(nt, vv, math.pi)), k.ramp(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, d, 0.25)), 0.25, 0.02, 0.0, 1.0))
+    fuzz = k.nz(nt, uv, 900.0, 3, 0.7)
+    slow = k.nz(nt, uv, 9.0, 3)
+    c = k.mix(nt, k.ramp(nt, slow, 0.3, 0.7), rgb, rgb2)
+    c = k.shade(nt, c, k.add(nt, k.ramp(nt, strand, 0.0, 0.8, 0.28, 1.05), k.mul(nt, k.sub(nt, fuzz, 0.5), 0.5)))
+    k.put(nt, c, b.inputs["Base Color"])
+    k.set_(b, rough=0.95, spec=0.10, sheen=0.55, sheen_rough=0.45)
+    k.bump(nt, b, k.add(nt, strand, k.mul(nt, fuzz, 0.25)), 0.9, 0.0022)
+    return m
+
+
+def wool(name, rgb, scale=1.0):
+    """A felted wool: fine fibres, a soft edge of light round it."""
+    m, nt, b = k.new(name)
+    o = k.obj(nt)
+    f, s = k.nz(nt, o, 700.0 * scale, 4, 0.75), k.nz(nt, o, 24.0 * scale, 3)
+    c = k.shade(nt, k.mix(nt, k.ramp(nt, s, 0.3, 0.7), tuple(q * 0.80 for q in rgb), tuple(q * 1.15 for q in rgb)), k.ramp(nt, f, 0.3, 0.7, 0.70, 1.22))
+    k.put(nt, c, b.inputs["Base Color"])
+    k.set_(b, rough=0.95, spec=0.12, sheen=0.5, sheen_rough=0.4)
+    b.inputs["Sheen Tint"].default_value = (*[min(1, 0.35 + q) for q in rgb], 1)
+    k.bump(nt, b, k.add(nt, f, s), 0.45, 0.0009)
+    return m
+
+
+def shade_mat():
+    """The lamp's shade: waxed linen, the bulb's light coming through it."""
+    m = bpy.data.materials.new("lamp shade")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    o = k.obj(nt)
+    n = k.nz(nt, o, 260.0, 3, 0.6, stretch=(1, 1, 0.12))
+    c = k.mix(nt, k.ramp(nt, n, 0.3, 0.7), (0.560, 0.430, 0.270), (0.700, 0.570, 0.390))
+    d, t, s = (k.node(nt, q) for q in ("ShaderNodeBsdfDiffuse", "ShaderNodeBsdfTranslucent", "ShaderNodeMixShader"))
+    k.put(nt, c, d.inputs[0])
+    k.put(nt, c, t.inputs[0])
+    s.inputs[0].default_value = 0.60
+    nt.links.new(d.outputs[0], s.inputs[1])
+    nt.links.new(t.outputs[0], s.inputs[2])
+    nt.links.new(s.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+def leaf(name, rgb, rgb2, rough=0.4):
+    m, nt, b = k.new(name)
+    o = k.obj(nt)
+    n = k.nz(nt, o, 60.0, 3)
+    k.put(nt, k.mix(nt, k.ramp(nt, n, 0.3, 0.7), rgb, rgb2), b.inputs["Base Color"])
+    k.set_(b, rough=rough, spec=0.45, sss=0.3, sss_scale=0.004)
+    return m
+
+
+def materials():
+    import romania_table_room as room
+    M.update({
+        "napkin": napkin_mat(), "shawl": knit("shawl", (0.330, 0.245, 0.150), (0.430, 0.330, 0.215)), "plum wool": wool("plum wool", ware.PLUM),
+        "apron": room.cloth("apron", (0.165, 0.215, 0.270), (0.560, 0.540, 0.480), ((0.020, 0.024), (0.030, 0.034)), pitch=0.0014, sheen=0.1),
+        "sill towel": room.cloth("sill towel", (0.420, 0.320, 0.200), (0.240, 0.060, 0.040), ((0.10, 0.14),), pitch=0.0030, bump=0.8), "shade": shade_mat(),
+        "cactus": leaf("christmas cactus", (0.030, 0.085, 0.022), (0.060, 0.130, 0.035)), "bloom": leaf("cactus flower", (0.620, 0.045, 0.110), (0.720, 0.130, 0.190), 0.5),
+        "pot": room.iron("plant pot", (0.330, 0.130, 0.065), 0.8), "soil": ware.k_plain("soil", (0.022, 0.015, 0.010), 0.95, scale=120.0, bump=0.9, dist=0.004),
+        "cupboard": room.paint("cupboard paint", (0.088, 0.150, 0.155), (0.24, 0.15, 0.085), 0.36, 0.9), "enamel": room.glaze("enamel", (0.620, 0.600, 0.520), (0.520, 0.500, 0.420), 0.16),
+        "lamp base": room.glaze("lamp base", (0.060, 0.150, 0.130), (0.020, 0.062, 0.056), 0.12), "lamp bulb": k.glow_mat("lamp bulb", GOLD, 30.0)})
+    M["pot"].node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.0
+
+
+# ---------------------------------------------------------------- napkins
+def folded_napkin(name, loc, turn, w=0.150, d=0.098, parent=None, lift=0.0):
+    """Folded in four and laid down with care: a sheet carried back and forth over itself, its folds round, the top layer with a little air
+    under it. The band lies along the front edge."""
+    t, gap = 0.00085, 0.0010
+    nx = 44
+    path, flat = [], []                                            # (y, z) along the fold, and how far along the cloth
+    z, s = 0.0005, 0.0
+    layers = 4
+    for i in range(layers):
+        ys = np.linspace(-d / 2, d / 2, 26) if i % 2 == 0 else np.linspace(d / 2, -d / 2, 26)
+        ins = 0.0006 * i
+        for y in ys:
+            path.append((y * (1 - ins / d), z + (0.0016 * i / 3) * (1 - (2 * y / d) ** 2)))
+        if i < layers - 1:
+            e = ys[-1] * (1 - ins / d)
+            sg = 1 if i % 2 == 0 else -1
+            for a in np.linspace(-90, 90, 9)[1:-1]:
+                path.append((e + sg * (gap + t) * 0.62 * math.cos(math.radians(a)), z + (gap + t) / 2 * (1 + math.sin(math.radians(a)))))
+        z += gap + t
+    P = np.array(path)
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
+    x = np.linspace(-w / 2, w / 2, nx)
+    X, S = np.meshgrid(x, s)
+    Y, Z = np.repeat(P[:, :1], nx, 1), np.repeat(P[:, 1:], nx, 1)
+    top = Z / Z.max()
+    Z = Z + 0.0016 * top * fractal(X / 0.05, Y / 0.04, 501, 2) + 0.0014 * top ** 2 * (np.abs(X) * 2 / w) ** 3
+    Y = Y + 0.0009 * np.sin(X * 40 + Z * 900)
+    V = np.stack([X * (1 + 0.006 * np.sin(S * 50)), Y, Z], -1).reshape(-1, 3)
+    vv = s[-1] - S                                                 # the free edge with the band ends up on top, at the front
+    ob = k.mesh(name, V, k.grid_faces(nx, len(s)), M["napkin"], uv=np.stack([X + 0.3, vv], -1).reshape(-1, 2), parent=parent)
+    k.solid(ob, t, 0.0)
+    k.subdiv(ob)
+    ob.location, ob.rotation_euler = loc, (0, 0, math.radians(turn))
+    ob.location[2] += lift
+    return ob
+
+
+def dropped_napkin(name, loc, turn, seed=1, size=0.36, tight=0.52, z_table=0.0):
+    """Used and put down by somebody getting up: gathered in a hand, let go, settled by the solver on the table."""
+    V, F, uv, nu, nv = k.sheet(size, size, 0.0085)
+    rng = np.random.default_rng(seed)
+    q = V.copy()
+    r = np.hypot(q[:, 0], q[:, 1]) / (size / 2)
+    a = np.arctan2(q[:, 1], q[:, 0])
+    ph = rng.uniform(0, 6.28, 3)
+    fold = np.sin(7 * a + ph[0] + 1.5 * r) * 0.5 + np.sin(4 * a + ph[1]) * 0.5
+    k_ = tight + 0.18 * np.sin(2 * a + ph[2])
+    q[:, 0] *= k_
+    q[:, 1] *= k_ * 0.9
+    q[:, 2] = 0.050 + 0.030 * fold * np.minimum(1, r * 1.5) + 0.020 * (1 - r) + 0.008 * fractal(V[:, 0] / 0.05, V[:, 1] / 0.05, 510 + seed, 2)
+    P = k.drape(f"napkin_{name}", q, F, [(*k.block_geo((1.0, 1.0, 0.05), (0, 0, -0.025)), 0.002, 30.0)], frames=55, rest=V,
+                cloth=dict(mass=0.18, tension_stiffness=14.0, compression_stiffness=14.0, shear_stiffness=5.0, bending_stiffness=0.65, air_damping=2.5, quality=9),
+                collide=dict(distance_min=0.002, use_self_collision=True, self_distance_min=0.0025, collision_quality=4))
+    ob = k.mesh(name, P - (0, 0, 0.0012), F, M["napkin"], uv=uv)
+    k.solid(ob, 0.0008, 0.0)
+    k.subdiv(ob)
+    ob.location, ob.rotation_euler = loc, (0, 0, math.radians(turn))
+    return ob
+
+
+# ---------------------------------------------------------------- on the chairs
+def cushion(parent, seat_h=0.455, size=0.36, h=0.052, m="plum wool"):
+    """The plum cushion on her chair, plumped up, tied at the back with two tapes; nobody has sat on it today."""
+    n = 64
+    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n))
+    c = np.abs(u) ** 5 + np.abs(v) ** 5
+    dome = np.clip(1 - np.abs(u) ** 3.2, 0, 1) ** 0.62 * np.clip(1 - np.abs(v) ** 3.2, 0, 1) ** 0.62
+    pull = 1 + 0.035 * (np.abs(u) * np.abs(v)) ** 3 - 0.030 * ((1 - v * v) * np.abs(u) ** 4 + (1 - u * u) * np.abs(v) ** 4)
+    x, y = u * pull * size / 2, v * pull * size / 2
+    r = np.hypot(np.abs(u) - 1, np.abs(v) - 1)
+    a = np.arctan2(1 - np.abs(v), 1 - np.abs(u))
+    wr = 0.0045 * np.sin(a * 13 + 2.0 * np.sign(u) + np.sign(v)) * np.exp(-r / 0.35) * smooth(r / 0.10) + 0.0030 * fractal(u * 2.1, v * 2.1, 521, 3) * dome
+    button = np.exp(-(np.hypot(u, v) / 0.10) ** 2)
+    zt = h * 0.62 * dome + wr - 0.011 * button * 0
+    zb = -h * 0.38 * dome
+    z0 = seat_h + 0.014 + h * 0.38
+    V = np.concatenate([np.stack([x, y, zt + z0], -1).reshape(-1, 3), np.stack([x, y, np.maximum(zb, -h * 0.34) + z0], -1).reshape(-1, 3)])
+    f = k.grid_faces(n, n)
+    k.mesh("cushion", V, [np.concatenate([f, f[:, ::-1] + n * n])], M[m], parent=parent)
+    e = np.concatenate([np.arange(n), np.arange(2, n + 1) * n - 1, np.arange(n * n - 2, (n - 1) * n - 1, -1), np.arange((n - 2) * n, 0, -n)])
+    k.sweep("cushion_piping", V[e], k.ring(0.0034, 8), M[m], closed=True, parent=parent)
+    for s in (-1, 1):
+        p = k.curve([(s * 0.160, -0.165, z0), (s * 0.172, -0.190, z0 + 0.006), (s * 0.196, -0.200, z0 - 0.002), (s * 0.190, -0.225, z0 - 0.018), (s * 0.168, -0.226, z0 - 0.060), (s * 0.160, -0.230, z0 - 0.105)], 6)
+        k.sweep("cushion_tape", p, k.rrect(0.011, 0.0014, 0.0005, 2), M[m], parent=parent)
+
+
+def over_chair(name, at, turn, w, h, m, slip=0.0, front=0.5, seed=1, high=1.03, seat_h=0.455, step=0.013, skew=0.0, t=0.0022, mass=0.35, bend=0.5, frames=75):
+    """A cloth thrown over a chair's back: `front` of its length hangs on the sitter's side. `at`, `turn`: the chair's."""
+    V, F, uv, nu, nv = k.sheet(w, h, step, seed=seed)
+    s = uv[:, 1] - h * front                                       # 0 on the top rail, below 0 in front (toward +y of the chair)
+    x = V[:, 0] * 0.90 + slip + skew * s
+    top = high + 0.016
+    flare = 0.020 + 0.30 * np.abs(s)
+    y = -0.298 + np.where(s < 0, flare, -flare)
+    z = top + 0.018 - np.abs(s) * 0.93 + 0.006 * np.sin(x * 60 + seed)
+    y = y + 0.008 * fractal(x / 0.08, s / 0.3, 530 + seed, 2)
+    q = np.stack([x, y, z], 1)
+    c = k.place(q, (*at, 0), (0, 0, math.radians(turn)))
+    bV, bF = ware.chair_back_geo(at, turn, high, seat_h)
+    P = k.drape("over_" + name, c, F, [(bV, bF, 0.003, 30.0)], frames=frames,
+                cloth=dict(mass=mass, tension_stiffness=18.0, compression_stiffness=18.0, shear_stiffness=6.0, bending_stiffness=bend, air_damping=2.0, quality=9),
+                collide=dict(distance_min=0.003, use_self_collision=True, self_distance_min=0.004, collision_quality=4))
+    ob = k.mesh(name, P, F, M[m], uv=uv)
+    k.solid(ob, t, 0.0)
+    k.subdiv(ob)
+    return ob, P, nu, nv
+
+
+def fringe(P, nu, nv, m, every=2, length=0.055, seed=5, ends=(0, 1)):
+    """Knotted threads along the two short ends of a shawl."""
+    rng = np.random.default_rng(seed)
+    G = P.reshape(nv, nu, 3)
+    parts = []
+    for e in ends:
+        row, inner = (G[0], G[3]) if e == 0 else (G[-1], G[-4])
+        for i in range(0, nu, every):
+            d = row[i] - inner[i]
+            d = d / (np.linalg.norm(d) + 1e-9)
+            for _ in range(3):
+                L = length * rng.uniform(0.85, 1.12)
+                p0 = row[i] + rng.normal(0, 0.0012, 3)
+                j = rng.normal(0, 0.006, 3)
+                p = np.array([p0, p0 + d * L * 0.30 + (0, 0, -0.002), p0 + d * L * 0.45 + np.array((0, 0, -0.35)) * L + j * 0.5, p0 + d * L * 0.25 + np.array((0, 0, -0.95)) * L + j])
+                parts.append(k.sweep_geo(k.curve(p, 3), k.ring(0.0010, 5)))
+    k.mesh("shawl_fringe", *k.join(parts), M[m])
+
+
+# ---------------------------------------------------------------- the sill
+def draught_roll(y, z, x0=-1.30, x1=-0.22):
+    """A rolled-up towel along the foot of the window: old houses leak."""
+    n, s = 70, 44
+    t = np.linspace(0, 1, n)
+    a = np.linspace(0, 2 * np.pi, s, endpoint=False)
+    V, uv = [], []
+    for i, q in enumerate(t):
+        r = 0.027 * (1 + 0.07 * math.sin(9 * q + 1)) * (1 - 0.10 * (abs(2 * q - 1) > 0.97))
+        spiral = 1 + 0.07 * smooth((a - 0.6) / 0.3) * np.exp(-(a - 0.6).clip(0) / 1.6)
+        rr = r * spiral + 0.0011 * fractal(q * 40 + np.cos(a), np.sin(a) * 1.5 + q * 10, 540, 3)
+        cx = x0 + (x1 - x0) * q
+        V.append(np.stack([np.full(s, cx) + 0.004 * np.cos(a * 2), y + 0.007 * math.sin(4 * q) + rr * np.cos(a), np.maximum(z + 0.0235 + rr * np.sin(a) * 0.92, z)], 1))
+        uv.append(np.stack([a * 0.027, np.full(s, q * (x1 - x0))], 1))
+    V, uv = np.concatenate(V), np.concatenate(uv)
+    F = [k.grid_faces(s, n, wrap=True), np.arange(s)[::-1][None].astype(np.int32), (np.arange(s) + (n - 1) * s)[None].astype(np.int32)]
+    k.mesh("draught_roll", V, F, M["sill towel"], uv=uv)
+
+
+def cactus(x, y, z, seed=4):
+    """A Christmas cactus in a clay pot with its saucer, in flower as it should be."""
+    P = k.curve([(0.0, 0.006), (0.040, 0.004), (0.043, 0.006), (0.052, 0.072), (0.0565, 0.073), (0.058, 0.090), (0.053, 0.091), (0.050, 0.080), (0.0, 0.078)], 5)
+    o = k.lathe("pot", [(max(0.0, q[0]), q[1]) for q in P], M["pot"], 56)
+    o.location = (x, y, z + 0.004)
+    o = k.lathe("pot_soil", [(0.0, 0.0805), (0.030, 0.0815), (0.0505, 0.079)], M["soil"], 40)
+    o.location = (x, y, z + 0.004)
+    o = k.lathe("pot_saucer", [(0.0, 0.0), (0.056, 0.0), (0.064, 0.010), (0.061, 0.011), (0.054, 0.004), (0.0, 0.004)], M["pot"], 56)
+    o.location = (x, y, z)
+    rng = np.random.default_rng(seed)
+    # one joint: flat, widest past the middle, two soft teeth each side
+    nj, nk = 14, 9
+    t = np.linspace(0, 1, nj)
+    half = 0.0105 * np.sin(np.pi * np.clip(0.06 + 0.84 * t, 0, 1)) ** 0.7 * (1 + 0.16 * np.sin(t * 19))
+    c = np.linspace(-1, 1, nk)
+    J = np.stack([np.repeat(c[None], nj, 0) * half[:, None], 0.0011 * (1 - c ** 2)[None] * np.ones((nj, 1)) + 0.0010 * np.exp(-(c / 0.15) ** 2)[None], np.repeat(t[:, None], nk, 1) * 0.036], -1)
+    JF = k.grid_faces(nk, nj)
+    green, red = [], []
+    for s in range(34):
+        a = rng.uniform(0, 6.28)
+        r0 = 0.030 * math.sqrt(rng.random())
+        p = np.array((x + r0 * math.cos(a), y + r0 * math.sin(a), z + 0.083))
+        el, tw = rng.uniform(1.0, 1.5), rng.uniform(-0.6, 0.6)
+        n = int(rng.integers(4, 8))
+        for j in range(n):
+            d = np.array((math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el)))
+            side = np.array((-math.sin(a), math.cos(a), 0))
+            side = side * math.cos(tw) + np.cross(d, side) * math.sin(tw)
+            nrm = np.cross(side, d)
+            sc = rng.uniform(0.85, 1.1)
+            Q = p + sc * (J[..., :1] * side + J[..., 1:2] * nrm + J[..., 2:] * d)
+            green.append((Q.reshape(-1, 3), [JF]))
+            p = p + d * 0.034 * sc
+            el -= rng.uniform(0.22, 0.48)
+            tw += rng.normal(0, 0.25)
+        if s % 3 != 2:                                             # a flower at the end: a hanging tube of petals turned back in two tiers
+            d = np.array((math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el)))
+            sd = np.array((-math.sin(a), math.cos(a), 0))
+            nr = np.cross(sd, d)
+            open_ = rng.uniform(0.35, 1.0)
+            for tier, m_ in ((0.006, 6), (0.019, 7)):
+                for i in range(m_):
+                    b = 2 * math.pi * i / m_ + rng.normal(0, 0.1)
+                    o_ = sd * math.cos(b) + nr * math.sin(b)
+                    w_ = np.cross(d, o_)
+                    u = np.linspace(0, 1, 6)[:, None]
+                    mid = p + d * (tier + 0.011 * u - 0.006 * open_ * u ** 2) + o_ * (0.0020 + 0.0100 * open_ * u ** 1.6)
+                    wd = 0.0026 * np.sin(np.pi * (0.15 + 0.80 * u)) + 0.0002
+                    V = np.stack([mid - w_ * wd, mid + o_ * 0.0006, mid + w_ * wd], 1).reshape(-1, 3)
+                    red.append((V, [k.grid_faces(3, 6)]))
+            red.append(k.sweep_geo([p, p + d * 0.022], k.ring(0.0022, 8)))
+    k.solid(k.mesh("cactus", *k.join(green), M["cactus"]), 0.0012, 0.0)
+    k.mesh("cactus_flowers", *k.join(red), M["bloom"])
+
+
+# ---------------------------------------------------------------- the near wall: a low cupboard and the lamp
+def cupboard(x0=-1.92, x1=-0.62, y0=-2.285, y1=-1.86, h=0.86):
+    """An old painted kitchen cupboard, two doors, two drawers."""
+    w = x1 - x0
+    k.span("cupboard", (x0, x1), (y0, y1), (0.07, h - 0.030), M["cupboard"], 0.004)
+    k.span("cupboard_top", (x0 - 0.020, x1 + 0.020), (y0, y1 + 0.022), (h - 0.030, h), M["wood lie"], 0.006)
+    k.span("cupboard_foot", (x0 + 0.02, x1 - 0.02), (y0, y1 - 0.03), (0.0, 0.07), M["cupboard"], 0.002)
+    for i in range(2):
+        a, b = x0 + 0.030 + i * (w - 0.045) / 2, x0 + 0.015 + (i + 1) * (w - 0.045) / 2
+        k.span("cupboard_drawer", (a, b), (y1 - 0.002, y1 + 0.014), (h - 0.185, h - 0.055), M["cupboard"], 0.004)
+        k.span("cupboard_door", (a, b), (y1 - 0.002, y1 + 0.014), (0.090, h - 0.200), M["cupboard"], 0.004)
+        k.span("cupboard_panel", (a + 0.065, b - 0.065), (y1 + 0.014, y1 + 0.020), (0.155, h - 0.265), M["cupboard"], 0.005)
+        for q, z in (((a + b) / 2, h - 0.120), (b - 0.028 if i == 0 else a + 0.028, h - 0.330)):
+            o = k.mesh("cupboard_knob", *k.lathe_geo([(0.0, 0.0), (0.006, 0.0), (0.006, 0.010), (0.0125, 0.016), (0.0125, 0.022), (0.0, 0.027)], 20), M["brass"])
+            o.location, o.rotation_euler = (q, y1 + 0.013, z), (-math.pi / 2, 0, 0)
+    return h
+
+
+def lamp(x, y, z, watts=14.0):
+    """A small table lamp: green glazed foot, linen shade, one warm bulb."""
+    P = k.curve([(0.0, 0.0), (0.052, 0.0), (0.056, 0.006), (0.050, 0.016), (0.030, 0.030), (0.046, 0.065), (0.058, 0.100), (0.046, 0.140), (0.020, 0.165), (0.013, 0.180), (0.014, 0.200), (0.0, 0.200)], 7)
+    o = k.lathe("lamp_base", [(max(0.0, q[0]), q[1]) for q in P], M["lamp base"], 64)
+    o.location = (x, y, z)
+    k.tube("lamp_stem", [(x, y, z + 0.195), (x, y, z + 0.255)], 0.006, M["brass"], 12)
+    n = 90
+    V, F = k.lathe_geo([(0.128, 0.215), (0.115, 0.265), (0.100, 0.325), (0.086, 0.385)], n, jitter=lambda a, h: 1 + 0.010 * np.sin(30 * a))
+    s = k.mesh("lamp_shade", V, F, M["shade"])
+    s.location = (x, y, z)
+    k.solid(s, 0.0012, 0.0)
+    for r, h in ((0.1285, 0.215), (0.0865, 0.385)):
+        a = np.linspace(0, 2 * np.pi, 60, endpoint=False)
+        k.tube("lamp_rim", np.stack([x + r * np.cos(a), y + r * np.sin(a), np.full(60, z + h)], 1), 0.0026, M["thread"] if "thread" in M else M["brass"], 8, closed=True)
+    b = k.mesh("lamp_bulb", *k.ball_geo(0.026, 24, 16), M["lamp bulb"])
+    b.location = (x, y, z + 0.290)
+    b.visible_shadow = False
+    return k.light("lamp_light", "POINT", (x, y, z + 0.290), GOLD, watts, shadow_soft_size=0.026)
+
+
+def stool(x, y, h=0.40, r=0.155):
+    """The stool the fir stands on, a cloth tacked round its bucket."""
+    k.mesh("stool_top", *k.lathe_geo([(0.0, h - 0.028), (r, h - 0.028), (r + 0.004, h - 0.022), (r + 0.004, h - 0.006), (r - 0.002, h), (0.0, h)], 64), M["wood lie"]).location = (x, y, 0)
+    for i in range(4):
+        a = math.pi / 4 + i * math.pi / 2
+        k.tube("stool_leg", [(x + 0.100 * math.cos(a), y + 0.100 * math.sin(a), h - 0.02), (x + 0.155 * math.cos(a), y + 0.155 * math.sin(a), 0.0)], [0.017, 0.013], M["wood up"], 14)
+    for i in range(4):
+        a, b = math.pi / 4 + i * math.pi / 2, math.pi / 4 + (i + 1) * math.pi / 2
+        z = 0.15
+        q = 0.155 - 0.055 * z / h
+        k.tube("stool_rung", [(x + q * math.cos(a), y + q * math.sin(a), z), (x + q * math.cos(b), y + q * math.sin(b), z)], 0.0085, M["wood lie"], 10)
+
+
+def bucket(x, y, z, h=0.17, r=0.105):
+    """An enamel bucket with sand for the fir."""
+    P = k.curve([(0.0, 0.010), (r * 0.80, 0.008), (r * 0.985, h - 0.006), (r * 1.01, h + 0.002), (r * 1.035, h), (r * 1.03, h - 0.007), (r * 1.00, h - 0.012), (r * 0.83, 0.004), (r * 0.80, 0.0), (0.0, 0.002)], 5)
+    o = k.lathe("bucket", [(max(0.0, q[0]), q[1]) for q in P], M["enamel"], 72)
+    o.location = (x, y, z)
+    o = k.lathe("bucket_sand", [(0.0, h * 0.80), (r * 0.5, h * 0.79), (r * 0.955, h * 0.77)], M["soil"], 40)
+    o.location = (x, y, z)
