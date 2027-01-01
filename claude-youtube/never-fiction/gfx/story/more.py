@@ -51,7 +51,7 @@ def the_night_she_died(c, t):
             c.drawPath(l.path(32, 68), ink((26, 28, 28)))
         C.put(c, cam, paint, alpha=min(1, u * 2), shadow=.5, floor=30, soft=.35, edge=(150, 144, 130), light=.05)
     a = smooth(.0, 1.6, t) * (1 - smooth(4.0, 5.3, t))
-    if a > 0: c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Shader=skia.GradientShader.MakeRadial((900, 500), 1150, [skia.Color(*[int(mix(255, v, a)) for v in q]) for q in ((176, 158, 132), (112, 96, 80), (30, 27, 27))], [0, .45, 1])))
+    if a > 0: c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Shader=skia.GradientShader.MakeRadial((900, 500), 1150, [skia.Color(*[int(mix(255, v, a)) for v in q]) for q in (((176, 158, 132), (112, 96, 80), (30, 27, 27)) if DARK else ((228, 210, 178), (170, 148, 122), (64, 56, 54)))], [0, .45, 1])))
     if 3.9 < t < 5.6: p = np.array([(front + 190 * math.sin(v * 3.1) - 60, y, -300) for v, y in zip(np.linspace(0, 1, 120), np.linspace(-200, 1300, 120))]); thread(c, cam, p, wide=9, floor=30)
 
 

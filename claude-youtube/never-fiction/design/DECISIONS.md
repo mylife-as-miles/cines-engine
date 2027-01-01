@@ -29,3 +29,4 @@ Read before changing anything. Started 1 January 2027.
 | The sentence | The judge says it himself (4.10), instead of the narrator |
 | Gold | Maria's, and of those who looked for her or answered for her: the partner, the friend, the officers, the judge, the detective. The thread turns cold while he speaks |
 | How far the graphics go | The author, later that evening: "don't make it too much on everything ... It should be a serious dark stuff too, that feels dark and also lively ... since it's a crime channel." Darker grounds, smaller type, thin thread, fewer effects and sounds: `GRAPHICS.md`, "Serious first" |
+| The darker ground | On hold. The author: "Wait on the darker until I watch the video". The calmer type, thread and sounds stay; `DARK=1` in `gfx/story` draws the darker look. Six frames of both were sent side by side |

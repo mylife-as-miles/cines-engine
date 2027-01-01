@@ -15,7 +15,7 @@ Not taken: their logos, their labels and source lines, their mannequins, red dan
 ## Serious first
 The author, the same evening, while these scenes were being filmed: "don't make it too much on everything. It should still be serious. It should be a serious dark stuff too,
 that feels dark and also lively to this too ... since it's a crime channel." So everything below is held back: one idea at a time; the ground is nearly black with a deep colour
-in it, and the recording is the light; type at two thirds of its first size; the thread is thin; no swinging pictures, no number wheels, no sound for every move.
+in it, and the recording is the light; (this darker ground waits for the author's yes: `DARK=1`); type at two thirds of its first size; the thread is thin; no swinging pictures, no number wheels, no sound for every move.
 What lives is the recording itself, its light on the dark, smoke that hardly moves, and a slow camera. Brightness of a picture: 24 to 75 on average.
 
 ## The rules here

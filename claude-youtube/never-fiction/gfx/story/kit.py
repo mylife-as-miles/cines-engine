@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "gfx")]
 import film as F  # noqa: E402
 W, H, FPS, D0 = 1920, 1080, F.FPS, 1700.0
 V = ROOT / "out/archive/video"; BODY, NEWS, COURT = V / "sky_bodycam_nov.mp4", V / "sky_report_dec.mp4", V / "sky_judge_sentence.mp4"
+DARK = os.environ.get("DARK") == "1"                          # the darker look waits for the author: DARK=1 draws it
 GOLD, PAPER, COLD, INK = (222, 170, 84), (232, 227, 216), (146, 190, 182), (22, 26, 26)
 GROUND = dict(cold=((16, 58, 62), (5, 20, 26)), home=((150, 88, 34), (52, 26, 14)), record=((44, 78, 58), (14, 28, 22)), night=((34, 50, 84), (10, 15, 30)))
 SAMPLE = skia.SamplingOptions(skia.CubicResampler.Mitchell()); LIN = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
@@ -172,7 +173,7 @@ def weave():
 
 def ground(c, cam, mood, glow=(), t=0.0, level=1.0, z=420.0):
     """The coloured cloth behind everything. glow: [(image of the recording, x, y, size, strength)], its own light thrown on the cloth."""
-    hi, lo = [np.array(v) for v in (GROUND[mood] if isinstance(mood, str) else mood)]; hi, lo = hi * .40, lo * .42; c.clear(skia.Color(*[int(v * level) for v in lo]))
+    hi, lo = [np.array(v) for v in (GROUND[mood] if isinstance(mood, str) else mood)]; hi, lo = (hi * .40, lo * .42) if DARK else (hi, lo); c.clear(skia.Color(*[int(v * level) for v in lo]))
     (x, y), k = cam.point((960 + 90 * math.sin(t * .11), 430, z)); p = skia.Paint(Shader=skia.GradientShader.MakeRadial((float(x), float(y)), 1500 * k, [skia.Color(*[int(v * level) for v in hi]), skia.Color(*[int(v * level) for v in (hi * .45 + lo * .55)]), skia.Color(*[int(v * level) for v in lo])], [0, .5, 1])); c.drawPaint(p)
     for im, gx, gy, size, s in glow:
         (x, y), k = cam.point((gx, gy, z)); r = size * k; c.save(); q = skia.Paint(Alphaf=s, BlendMode=skia.BlendMode.kScreen); m = skia.Image.fromarray(light_of(im, r), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType) if isinstance(im, np.ndarray) else im
@@ -252,10 +253,10 @@ GRAIN = np.array([1.5 + 2.4 * math.sin(math.pi * min(1, (v / 255) ** .7)) for v 
 
 
 _vig = None
-def finish(a, glow=.10, i=0):
+def finish(a, glow=.10 if DARK else .16, i=0):
     """Light that is brighter than paper spreads a little; the corners fall off."""
     global _vig
-    if _vig is None: yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = ((xx / W - .5) ** 2 * 1.15 + (yy / H - .5) ** 2) * 2; _vig = np.clip(1 - .52 * d ** 1.1, 0, 1)[..., None]
+    if _vig is None: yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = ((xx / W - .5) ** 2 * 1.15 + (yy / H - .5) ** 2) * 2; _vig = np.clip(1 - (.52 if DARK else .26) * d ** 1.1, 0, 1)[..., None]
     a = a.astype(np.float32); s = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); s = np.maximum(s - 120, 0); s = cv2.GaussianBlur(s, (0, 0), 5) * .5 + cv2.GaussianBlur(s, (0, 0), 22) * .5; a += cv2.resize(s, (W, H)) * glow
     return np.clip(grained(a * _vig, i) + .5, 0, 255).astype(np.uint8)
 
