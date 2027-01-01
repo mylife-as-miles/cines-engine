@@ -9,7 +9,7 @@ The author asked for everything that is finished in one video, and then a pause.
 - Characters: student, both officers, other guest, partner, nurse, Maria at the window. Nobody is made for the detective, who is a real, named person.
 
 `out/film/merged.mp4` joins all of these: 0.01 to 1.05 as they stand in the film, then the later shots one after another with their own lines, on one unbroken
-stretch of the music. It is a showing of finished parts, not a cut of the film.
+stretch of the music (`edit/merged.py`). It is a showing of finished parts, not a cut of the film.
 
 ## Next, in this order
 1. Chapter one: Maria in the hall (1.06a and b; her hair is being laid over the scarf), her partner at the window (1.07a), her arrival in the street (1.08a and b).
